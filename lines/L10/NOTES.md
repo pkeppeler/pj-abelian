@@ -435,7 +435,8 @@ lam^n int_{-inf}^c X); the rescaling divides linear parts by lam^n and constants
 Hessian label. So every X factor becomes 1 and every Y factor (mu/lam)^n: the Y amplitude is eps_n. Wall pieces: seeds
 w_n, g_n are linear in the mode data, the recursion (Thm 3) is linear with coefficients depending only on the Farey
 address: same conclusion. Fills: R is a dilation plus the c-shift, which maps the band packing to itself and preserves
-tangency and C^1 contact; the fill of a gap is unique given its three contact points (LPS Thm 6.3 / Cor 1.4), so the
+tangency and C^1 contact; the fill of a gap is unique given its three contact points (elementary uniqueness of L9 PROOF
+sec. 4.3, which supersedes the earlier citation of LPS Thm 6.3 / Cor 1.4), so the
 fill of the image is the image of the fill. Numerically (`corner_cov.py`): coefficient differences <= 3.3e-16 at
 n = 1, 3, 6 for q, P, Y pieces and wall pieces. []
 
@@ -531,7 +532,8 @@ one family) are pairwise disjoint except that two regions sharing a contact poin
 region meets the seam (resp. wall).
 (A) each fill region is compact convex with boundary the union of three simple arcs (Apollonian curves) meeting only at
 the three contacts [R: LPS Thm 5.5, Def 5.6 and the remark after it, Thm 7.1].
-(G3) [proved] fills of the subtree of [a, b] lie within 2.17 (dX + dY) of S(a) (diam hexagon = diam triangle, sec. 6.2).
+(G3) [proved] fills of the subtree of [a, b] lie within 6.51 (dX + dY) of S(a) (contacts within 2.17 (dX + dY); hexagons
+within diam(T) of their z_ab, sec. 8.1-8.2; the earlier constant 2.17 applied to contacts only).
 (H-L') adjacency of the two fill corners at each contact (sec. 7.3).
 
 Definitions. For Farey neighbours x, y and the chain d_1 = y, d_{j+1} = x (+) d_j (-> x), let alpha_j be the arc of
@@ -774,3 +776,121 @@ of 267 rows. L6's earlier width measure counted only one side of it. So the data
 Remark on the strip: xi = S_xi(m) is exactly the line where P_m - q_m = (xi - S_xi(m))^2/2k^2 vanishes to second order
 (the rank-one degeneracy of P_m against the seam family). A lattice phase defect of the P_m tiling along that line is
 plausible. It has measure zero in the continuum and does not affect u*. [open, lattice level only]
+
+## 11. Lemma G: global assembly of the quadrant (referee 2, issue 1), and the face fix (issue 4)
+
+Notation. Q = [0, 1/2] x [0, 3/4] (top-left quadrant), h = I_xi(0), beta = S_eta(0). Families: seam-P, seam-Y (Ford pieces of
+each unit interval [n, n+1], n <= -1), top wall (W_c, c in [n, n+1]), left wall (mirror). Y_n is a member of both the seam-Y and
+top-wall families, and P_n of both seam-P and left-wall. Wall touches: w_n = I_eta(n) (top), v_n = I_xi(n) (left). Chains as
+in sec. 7.4: Gamma^S_{Y_n}(n +- 1) (seam-Y family, from z^Y to S(n)), Gamma^W_{Y_n}(n +- 1) (top-wall family, from
+z^Y_{n,n+-1} to (w_n, 0)); same for P_n with the left wall.
+
+### 11.1 Exact facts used  [proved]
+
+(E1) w_0 = 1/2 for every tau. I_X(0) = X0 (lam + thX(1)(1 - lam))/(1 - lam) = tau X0 iff lam/(1 - lam) = tau^2/(tau + 1)
+     iff lam K = tau^2, true by lam = tau^2/K. I_Y(0) = Y0 (mu + thY(1)(1 - mu))/(1 - mu) = Y0/tau iff mu K = 1. Then
+     w_0 = I_eta(0) = (tau X0 - Y0/tau)/2 = ((tau^2 + tau) - (tau - 1))... = (tau^2 + 1)/(2(tau^2 + 1)) = 1/2 (sympy: 0
+     residual for general t). These two lines also discharge referee issue 6 (Seam.lean's centre_closure hypotheses).
+(E2) v_0 = I_xi(0) = h by definition. P_0 - b = (eta - h)^2/2 is the c = 0 wall law (sec. 2.0, residual 6e-17).
+(E3) The seam lies strictly inside (0, h) in eta for xi in (0, 1/2]: S_eta = (X - Y)/2 > 0 (on [n, n+1], X >= X(n) =
+     X0 lam^k > Y0 mu^{k-1} >= Y, for k = -n >= 1, since X0 lam > Y0 and lam > mu), and S_eta <= X/2 <= X0/2 = 0.344 < h.
+     S(0) = (1/2, beta) is on the axis. The seam meets the top wall only at the corner (0, 0).
+(B1) Top-wall hexagons of [c, c'] lie in (w_c, w_c') x [Dw/3, Dw], with Dw = w_c' - w_c. Proof: Z = z_ab + Dw/(3(1+r)) H(r).
+     The xi-offsets of H(r) range over [-2, 2r], attained at z_am, z_mb, whose xi are weighted means of touches in
+     (w_c, w_c'). The eta-offsets range over [-2(r+1), 0], so eta is in [Dw/3, Dw]. Left wall: the mirror,
+     (0, Dv] x (v_c, v_c') in (xi, eta). With (E1), (E2): top-wall Z is in {0 < xi < 1/2, eta > 0} and left-wall Z in
+     {xi > 0, eta < h}. Hexagons of different unit intervals lie in disjoint open strips.
+(B2) Seam-P hexagons of [a, b] lie in the open strip S_xi(a) < xi < S_xi(b), with eta <= eta(z^P_ab). Proof: the xi-extremes
+     of H(r) are at z_am, z_mb, whose xi are means of the strictly increasing S_xi over [a, m], [m, b]. The eta-offsets of H are
+     <= 0 and Lam_P > 0. Every subtree contact has eta <= that of its parent's z_ab (same reason), so the whole subtree is
+     below eta(z^P_{n,n+1}) = 0.448919 lam^k + 0.053368 mu^k (k = -n - 1; exact two-mode form, both coefficients > 0),
+     at most 0.50229 < h. Consequences: seam-P Z is in {eta < h}; seam-P hexagons of different unit intervals are disjoint;
+     and inside one interval the two child subtrees are separated by the line xi = S_xi(m).
+(B4) Local structure at z^Y_{n,n+1} (num, exact form): the seam-Y hexagon and the top-wall hexagon of the triple
+     (n, n + 1/2, n + 1) both have their corner at z^Y_{n,n+1} between the tangent lines of Y_n and Y_{n+1} there (same
+     circles, so same lines). They occupy ADJACENT sectors sharing Y_n's ray: seam-Y rays (-1,-1), (-1,1); wall rays (-1,-1),
+     (1,-1) (normalised; n = -1, -2; overlap is a segment of length 0.016, 0.0136). So Y_n has a cusp at z_{n,n+1} and Y_{n+1}
+     is smooth there. Same on the P side by symmetry.
+
+### 11.2 Inputs certified elsewhere (L11)
+
+(G2c-side) for each of the four families, within each unit interval; (alpha_Y), (alpha_P), (beta3), (gamma_Y) as sent to the
+orchestrator 2026-12-12 (closed hexagons of seam-Y vs top wall disjoint except the pair at z^Y_{n,n+1}, which meet on
+Y_n's ray; the same for P vs the left wall; top-wall Z in the Y side, left-wall Z in the P side; seam-Y hexagons of different
+unit intervals disjoint, e.g. via the diagonal strip X(a) < xi + eta < X(b), [num] at depth 10).
+By the 9.2 strict-convexity step, closed FILLS of the pair at z^Y_{n,n+1} meet only at z^Y_{n,n+1}.
+
+### 11.3 Lemma G
+
+Under 11.1 and 11.2, Q is the union of the closures of:
+G^Y(n, n+1), G_W(n, n+1), G^P(n, n+1), G^L(n, n+1) (n <= -1); the integer patches Y_n, P_n (n <= -1); the patches Y_0, P_0;
+the band B = [0, 1/2] x [h, 3/4]; and the corner point. Their interiors are pairwise disjoint. Each closed region is bounded by
+a Jordan curve:
+* Y_n (n <= -1): S(n) -Gamma^S_{Y_n}(n+1)-> z^Y_{n,n+1} -Gamma^W_{Y_n}(n+1)-> (w_n, 0) -Gamma^W_{Y_n}(n-1)-> z^Y_{n-1,n}
+  -Gamma^S_{Y_n}(n-1)-> S(n).
+* Y_0: S(0) -Gamma^S_{Y_0}(-1)-> z^Y_{-1,0} -Gamma^W_{Y_0}(-1)-> (1/2, 0) -axis-> S(0).
+* P_n: the mirror, with left-wall touch (0, v_n). P_0: S(0) -Gamma^S_{P_0}(-1)-> z^P_{-1,0} -Gamma^L_{P_0}(-1)-> (0, h)
+  -line eta = h-> (1/2, h) -axis-> S(0).
+* G^Y(n, n+1): J of sec. 7.4. G_W(n, n+1): Gamma^W_{Y_n}(n+1), Gamma^W_{Y_{n+1}}(n), wall segment [w_n, w_{n+1}].
+* Inside each gap, Lemma T (sec. 7.4/9.2) gives the tiling into fills, Ford patches and subgaps.
+
+Proof (sequential cross-cuts).
+Step 0 (cap / band). The line eta = h from (0, h) to (1/2, h) is a cross-cut of Q. Below it is B; above it is the cap
+C = [0, 1/2] x [0, h]. Nothing else meets B: every piece region lies in {eta < h} ((B1), (B2), (E3), and seam-Y/top-wall
+material is above the seam, (G2c-side)(2), (beta3)).
+Step 1 (seam). By (E3) the seam is a simple arc from the corner (0, 0) to S(0) on the axis, with interior in int C. So it
+is a cross-cut: C = C_Y u C_P, with C_Y bounded by the top wall, the axis segment [(1/2, 0), S(0)] and the seam, and C_P
+bounded by the seam, the axis segment [S(0), (1/2, h)], the line eta = h and the left wall segment [(0, 0), (0, h)]. By
+(G2c-side)(2) and (beta3), all seam-Y and top-wall material lies in C_Y and all seam-P and left-wall material in C_P.
+Step 2 (Y side, induction downward from n = 0). Put R_0 = C_Y. Given R_{n+1}, bounded by the top wall [0, w_{n+1}], the chain
+Gamma^W_{Y_{n+1}}(n) from (w_{n+1}, 0) to z_{n,n+1}, the chain Gamma^S_{Y_{n+1}}(n) from z_{n,n+1} to S(n+1), and the seam
+from S(n+1) to the corner. (For n + 1 = 0 this is C_Y cut by the first cross-cut below.) Make three cuts:
+  (a) Gamma^S_{Y_n}(n+1), from z_{n,n+1} (on the boundary) to S(n) (on the seam): it cuts off G^Y(n, n+1);
+  (b) Gamma^W_{Y_n}(n+1), from z_{n,n+1} to (w_n, 0) (on the wall): it cuts off G_W(n, n+1);
+  (c) Gamma^S_{Y_n}(n-1) u Gamma^W_{Y_n}(n-1), from S(n) through z_{n-1,n} to (w_n, 0): it cuts off the patch Y_n.
+  What is left is R_n. Start (n + 1 = 0): first cut C_Y by Gamma^S_{Y_0}(-1) u Gamma^W_{Y_0}(-1) from S(0) to (1/2, 0),
+  which cuts off Y_0 against the axis.
+Each cut is a valid cross-cut, i.e. a simple arc with endpoints on the current boundary and relative interior in the
+current open region:
+* Simplicity: each chain is simple (Lemma T (i) for seam chains; the same proof for wall chains, using (G2c-side) of the
+  wall family and the box bound (B1) for diameters, which go to 0 at the touch). The two chains of a cut meet only at their
+  common point: z_{n-1,n} for (c) by (alpha_Y) + 11.2 (closed fills of different families meet only at z), and S(n) or
+  (w_n, 0) otherwise, because the seam family stays off the wall and vice versa ((B1), (E3), (beta3)).
+* Not meeting the current boundary except at the endpoints: the boundary consists of the top wall (wall chains touch it
+  only at their touch points; seam material is above the seam, hence off the wall by (E3)), the seam (only S(n)), and the
+  chains of Y_{n+1}. Material of different unit intervals is disjoint by (gamma_Y) and by (B1) for the walls. Seam vs wall
+  material is disjoint except at z_{n,n+1} by (alpha_Y). Within one family and one unit interval, by (G2c-side)(1).
+* Inside, not outside: each cut starts at a boundary point with a known one-sided direction into the region. (a) leaves
+  S(n) along Y_n's horizontal tangent into the Y side (sec. 2.3; it lies in Y-side hexagons). (b) leaves (w_n, 0) along the
+  vertical into eta > 0. At z_{n,n+1} both leave into the open sectors not occupied by Y_{n+1}'s smooth boundary (B4).
+  A connected open arc missing the boundary and having points inside is inside.
+* The theta-curve theorem gives each piece as a Jordan domain bounded by the arcs listed above.
+Step 3 (corner). R_n lies in the disc of radius C lam^{-n} about the corner: its boundary is the wall segment [0, w_n] plus
+chains of Y_n of size O(lam^{-n}) (G3 and B1 scale with the unit interval's increments, lam^{-n} X0 and mu^{-n} Y0). So
+the intersection of all R_n is the corner point, and Q minus the corner is covered.
+Step 4 (P side). The mirror, with v_n, the left wall, (B2) for {eta < h}, and P_0 cut off against the axis and the line
+eta = h.
+The inclusion of each family's chain material in the right region, used in Steps 1-2, is exactly (G2c-side)(2) + (beta3)
++ (B1) + (B2). []
+
+Corner, two-sided localisation (referee issue 2): by Step 3, level-n regions lie in R_{n-1} \ int R_{n+1}. R_{n+1} is in the
+disc of radius C lam^{-(n+1)}. The complement of R_n contains the annulus between radii C' lam^{-n} and ..., because the
+boundary chains of Y_n are the Proposition K images (scale lam^{-n}, Y amplitude eps_n in [0, Y0]) of a fixed level-0
+picture. The distance of those chains from the corner is a continuous positive function of eps on the compact [0, Y0],
+hence >= c lam^{-n} with c > 0. So level-n pieces sit at distance in [c lam^{-n}, C lam^{-n}] from the corner. As the
+referee suggests, L9 NOTES 4.12 is an alternative route that needs only the outer bound.
+
+### 11.4 Issue 4 (which face the fill lies in), all three families  [proved given 9.1 / 11.1]
+
+At z = z_am (P side, child-cusp), three C^1 arcs leave z: alpha_1(a) = a's arc of fill(a, m, b), tangent ray rho_a;
+alpha_2(a) = a's arc of the chain fill fill(a, a (+) m, m), ray -rho_a (a is smooth through z); A1 = m's chain arc, ray rho_m
+(the same ray as m's arc of fill(a, m, b): m's cusp). The fill(a, m, b) corner is the sector (rho_a, rho_m), and the chain fill's
+corner is the sector (rho_m, -rho_a). The chain fill lies in G(a, m) = int J_am (Lemma T applied to [a, m]). So the sector
+next to alpha_2(a) on the rho_m side belongs to int J_am, and the sector (rho_a, rho_m) is on the other side of A1, i.e. in
+D (or in int J_mb, which is excluded at z_mb by the same argument). Hence int fill(a, m, b) is in D.
+Top wall: identical with the wall family (positive scales, child-cusp at every contact, 9.1).
+Y side: where Lam_Y has the same sign in the two gaps, identical with swapped coordinates. Where the signs differ (Q crosses
+1, parent-cusp): a's two arcs leave z along the same ray rho_a (a's cusp), and m's arcs leave along rho_m and -rho_m (m
+smooth), with A1 on -rho_m. The fill(a, m, b) corner is (rho_a, rho_m) and the chain fill's corner is (rho_a, -rho_m). The
+chain fill is in int J_am, on the -rho_m side of m's smooth boundary. A1 runs along -rho_m and separates the chain fill's
+sector from the cusp of a. The fill(a, m, b) sector is on the rho_m side, hence across m's boundary from int J_am, i.e. in D.
