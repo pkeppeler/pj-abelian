@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 189 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 203 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -164,6 +164,18 @@ global uniqueness (`tree_unique`). It applies to the symmetric corner (Y = 0), e
 
 Not formalized from L10 Theorem 1: the continuous extension and Hoelder modulus (b, second half), the graph/Lipschitz
 statement (d), and sharpness (e).
+
+## Phase C, contact triangles (`SandpileL8/Contact.lean`): L10 Theorem 2, P side, proved
+
+| theorem | content |
+|---|---|
+| `zPx`, `zPy`, `zPx_lin`, `zPy_lin` | P_a/P_b contact point with tau-profile means (parameter `t`); affine in `(Xa, Ya)`, linear in `(dX, dY)` |
+| `E_*_eq` (8 lemmas), `contact_defects` | for general `t`, each component defect of `z_am - z_ab - c Λ_P (-2, -(2r+1))` and `z_mb - z_ab - c Λ_P (2r, -(r+2))` is `dX·q1·p(t)/Den + dY·q2·p(t)/Den` |
+| **`contact_triangle_tau`** | at `t = tau`, for every `r > 0` and all data: `z_am - z_ab = c Λ_P (-2, -(2r+1))`, `z_mb - z_ab = c Λ_P (2r, -(r+2))` |
+| **`rigidity`** | for `t > 0`: the first identity at `r = 1`, `dX = 1`, `dY = 0` forces `p(t) = 0`, i.e. `t = tau`. The cubic is exactly what makes the contact triangles rigid |
+| **`T_angles`** | every angle of `T(r)` has cosine in `[5/13, 3/5]` (angles in `[53.13°, 67.38°]`) for all `r > 0`: uniformly acute |
+
+Not yet formalized: the Y-side identities (with `Λ_Y`), and L10 Theorem 3 (wall family).
 
 ## Phase C, piece level (`SandpileL8/Pieces.lean`): L7 Lemmas 1-3, all proved, unconditional identities
 
