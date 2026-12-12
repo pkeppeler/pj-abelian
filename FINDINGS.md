@@ -2,6 +2,36 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (later still): closed form from the seam system
+
+**Candidate answer (derived from the brief's seam system, which is itself conjectural input):**
+switch ratio = real root of **13 x^3 + 23 x^2 - 21 x - 47 = 0**, x = 1.362794139866...
+Equivalently beta = (1 + 2 tau - tau^2) / (2 (1 + tau^2)) = 0.188939231201 (minimal polynomial
+104 x^3 + 60 x^2 + 22 x - 7), y0 = sqrt(1/2 - beta^2) = 0.681397069933, with tau = real root of
+2 t^3 - t^2 - 3 t - 2 = 1.714805916734. (Algebra re-checked by the orchestrator with sympy, 30 digits.)
+
+* **L3c (derived; commit bd28b3b on claude/line-L3c-corner).** In X/Y coordinates the per-coordinate Farey
+  laws give a scalar law r A1^2 - (1 - A1)^2 / r = 2 Var on the Calkin-Wilf tree (children 1 + r, r/(1+r)),
+  solved in closed form by A1 = tau/(tau + r), sigma(r) = tau^2 (r + tau + 1) / ((r + tau)(tau^2 + tau + 1)).
+  Wall law -> corner ratio **lambda = real root of 7 l^3 - 10 l^2 + 11 l - 4 = 0.5199592250**. Asymmetric
+  (Y) mode is the mirror profile, theta_Y = 1/(1 + r tau), exact at any amplitude; **mu = root of
+  7 m^3 - 26 m^2 + 27 m - 4**, Y/X decay per level mu/lambda = 0.340071. I_X/X = tau, I_Y/Y = 1/tau at
+  integers. Centre conditions then give the beta above, i.e. shoot.py's number exactly.
+  All three cubics live in one cubic field (discriminants -431, -6896, -6896 = -431 * 16).
+* **L3c (measured).** Exact fits of P_n, Y_n on the integer potential of 19 identities (W = 150..7200):
+  lambda pooled 1/L fit (W >= 600) = **0.519987 +/- 0.00014** (prediction 0.519959, pull +0.2);
+  mu/lambda pooled **0.3411 +/- 0.0021** (0.340071, pull +0.5); L * (measured - predicted) bounded with no
+  trend for lambda, tau, beta, mu/lambda (pulls +0.19, -0.45, +0.35, +0.50). Seam points inside unit
+  intervals: rms 1.0e-3 (W = 4800) -> 6e-4 (7200).
+* **Numerical uniqueness (L3c):** a bottom-up tree solve forgets the leaf closure at ~0.18 per level;
+  6 admissible closures agree to machine precision by depth 16. Prescribed rules fail the law
+  (sigma = 1/2 residual -0.27, sigma = 1/(1+r) residual -0.32).
+* **Open:** (1) L3's 'separation' question: with only the brief's two laws per split (cross + sum), is
+  constant tau still selected? (2) Uniqueness proof. (3) The seam system itself is fitted structure, not
+  derived: new line L7 is writing the chain as hypotheses + lemmas and deriving what it can from
+  minimality + LPS. (4) L6 pivoted to building u* explicitly and checking it is admissible, which would
+  give the matching upper bound cap <= y0* for the continuum problem.
+
 ## 2026-12-12 (later): the baseline model becomes a serious candidate
 
 * **Correction (measured, checked by orchestrator after L3 flagged it).** A linear fit of the 10 caps

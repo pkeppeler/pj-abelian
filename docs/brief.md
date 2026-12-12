@@ -84,6 +84,12 @@ has a striking shape:
    but the X/Y 'separation' of the sum law is an extra assumption. The ratio 1.362794 is within 0.5 sigma
    of the corrected cap fit. Serious candidate; the remaining steps (corner, walls, centre) are being audited.
 
+## 3b. Current candidate (2026-12-12)
+
+The seam system has an exact, numerically unique solution: ratio = real root of 13x^3 + 23x^2 - 21x - 47
+= 1.362794 (tau, lambda, mu, beta in closed form; see FINDINGS.md). Status: derived from the seam
+system; the seam system itself and uniqueness are not yet proved.
+
 ## 4. Repository map
 
 * `solver/`: `fastid` (identity from an integer potential guess, rigorously verified), `brute`
