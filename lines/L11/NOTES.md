@@ -5,7 +5,7 @@ Branch `claude/line-L11-containment`. Tags as in L10: **[proved]** (script exits
 
 ## 1. Wall (G2')  [proved]  (script `wall_proof.py`, log `wall_proof.log`)
 
-### 1.1 Statement
+### 1.1 Statement (triangles T; the hexagon version is sec. 1.5)
 
 **Theorem W.** For each wall family (top wall from Y_n, left wall from P_n, L10 sec. 3.1) and every depth, the Farey
 contact triangles are pairwise interior-disjoint and lie strictly off the wall. More precisely, for Farey neighbours
@@ -88,7 +88,7 @@ Z = z_ab + Dw/(3(1+r)) H(r), H(r) - z_ab = [(0,0), (-1,-r), (-2,-(2r+1)), (r-1,-
   which are not adjacent to [z_ab, c_b] in the convex hexagon; hexagons in different children (or different unit
   intervals) lie in disjoint open strips (w_a, w_m), (w_m, w_b); (2) every Z lies in {y >= Dw/3} > 0, off the wall.
 
-## 2. P side of (G2)  [proved for triangles T; hexagon version in progress]  (scripts `pside_proof.py`, `certify.py`; log `pside_proof.log`)
+## 2. P side of (G2)  [proved, for triangles T (2.1-2.4) and for the LPS hexagons Z (2.5)]  (scripts `pside_proof.py`, `certify.py`; log `pside_proof.log`)
 
 ### 2.1 Statement
 
@@ -148,6 +148,28 @@ every ancestor's Minkowski polygon), 0 violations at tolerance 1e-9 (dX + dY).
 
 Not claimed: disjointness of P-side triangles from Y-side ones (not part of (G2) as stated by L10; delta_check.py
 tests each side separately).
+
+### 2.5 Hexagon version  [proved]  (`pside_hex_proof.py`, `pside_hex_proof.log`)
+
+Z = z_ab + c Lam_P H(r) (L10 Thm 5). In each pure-mode shear frame the container is the wall's:
+Pi_Z = conv{(0,0), (1,0), B, c_b, z_ab, c_a, A}, roof along Z's upper chain, vertical sides at the seam endpoints.
+Certified (exact mod the cubic, Bernstein + arb, 704 cells, smallest certified coefficient 0.817), both modes, all
+s in (0,1): the hexagon contacts reproduce the children's z_ab exactly; Pi_Z convex; Z and both child containers
+inside Pi_Z; Z and the left child container on opposite closed sides of Z's side line z_am c_m, the child container
+meeting it exactly in its edge [z_am, c_b(left)] (others strictly beyond), same at z_mb; children on either side of
+x = sigma; every vertex of Z strictly inside 0 < x < 1 and y > 0; z_am.x <= sigma <= z_mb.x. Common normals: the
+side lines z_am c_m and z_mb c_m have the same real direction and orientation in both modes (Z_X, Z_Y homothetic).
+
+General (dX, dY): the real Z is the Minkowski sum dX Z_X + dY Z_Y (homothets), the real child container
+dX L_X Pi^L_X + dY L_Y Pi^L_Y; the orientation w.r.t. the common line is a positive combination of the two mode
+orientations, so it vanishes only on the Minkowski sum of the two on-line edges, which is the real edge
+[z_am, c_b(left)] = a side of Z_left. Hence, exactly as for the wall (sec. 1.5): (1b) parent/child hexagons meet only
+on their common tangent line, inside Z_child's side [z_ab, c_b] (resp. [z_ab, c_a]); (1a) all other pairs are
+disjoint as closed sets (non-adjacent sides of Z_child; open xi-slabs S_xi(a) < xi < S_xi(b) for different children
+and different unit intervals). (2) Z avoids the seam: seam arcs lie in grandchild containers, which meet Z_node in
+the empty intersection of two non-adjacent sides of Z_child; Z is connected, lies in the open slab, and contains a
+point directly above S(m) (the vertical through S(m) crosses Z_X and Z_Y at y > 0, add them), so
+Z subset {S_xi(a) < xi < S_xi(b), eta > f(xi)}, and these slabs lie in (0, 1/2).
 
 ## 3. Y side of (G2)  [proved for triangles T; hexagon version not yet done]  (scripts `yside_proof.py`, `bern2.py`, `certify.py`; log `yside_proof.log`)
 
