@@ -150,3 +150,54 @@ tau = 1.7148059: rho* = 1.3627941, beta = 0.1889392, rates 1.14898 / 1.56582, sq
 So the switch is a function of ONE corner constant tau (= int/endpoint ratio of the self-similar
 symmetric seam), measurable on square grids. Deriving tau itself is the remaining seam problem (it is
 what the constant-tau ansatz fixes by the r = 1 mediant split; that ansatz is still unjustified).
+
+### 5b. Compact form (D)
+
+Write S_+- = S_xi +- S_eta and use the centre data int S_+(0) = (rho + 1)/2, int S_-(0) = (rho - 1)/2.
+The c = 0 wall law in these variables reads int S_+ * int S_- = S_+ * S_- (exact, section 1). So if the
+symmetric mode has S_+(0) = int S_+(0) / tau, the antisymmetric mode must have S_-(0) = tau * int S_-(0):
+
+    xiL  = [ (1 + rho)/tau + tau (rho - 1) ] / 4
+    etaT = [ (1 + rho)/tau - tau (rho - 1) ] / 4
+
+Linear in rho with no further input. Death xiL = 1/2 gives rho* = (tau^2 + 2 tau - 1)/(tau^2 + 1).
+What drives the motion: the centre condition int S_xi(0) = rho/2 feeds the two corner modes with amplitudes
+(rho + 1)/2 (symmetric, lambda = 0.520 per level) and (rho - 1)/2 (antisymmetric, mu = 0.177 per level).
+Everything is linear because the two modes do not feed back into each other (exact in the model; in the
+data the symmetric ratio x0 is rho-independent to ~1e-4 relative, see the fig).
+
+## 6. Pinch (M)
+
+`pinch.py` (exact fits; band side: y0 = centre of P0 in eta, beta = Y0/P0 contact on the centre column).
+
+W = 2400 (H = 3266 ... 3280):
+| H | state | detail |
+|---|---|---|
+| 3266 | pillar w=6 | etaT 0.18930 |
+| 3268 | pillar w=4 | etaT 0.18888 |
+| 3270 | pillar w=2 | etaT 0.18888 |
+| 3272 | none | P0 spans the centre, y0 = 0.68159 = ec exactly, beta 0.18846 |
+| 3274.. | band h=2,4,8 | y0 = 0.68159 (frozen), beta = 0.18846 |
+
+So at W = 2400 pillar death and band birth happen at the SAME H (3272): the "none" state is both the
+dead pillar (xiL = 1/2, int S_xi = ec) and the zero-height band (y0 = ec). Pillar top before death 0.18888
+vs beta 0.18846 (1 cell). Law prediction for death with the local x0 (0.29143): H1 = 3272.5. OK.
+W = 1200: pillar w=4 at 1632, none at 1636 (y0 = ec = 0.68152, beta 0.18776), band from 1640 with frozen
+y0 = 0.68235 (> ec(1636)): a ~2-row gap at 1200, 0 at 2400. => death = birth and top = beta in the limit
+(continuum argument: the pillar family at xiL = 1/2 satisfies the band centre conditions S_xi(0) = 1/2,
+int S_eta(0) = 1/2, so it IS the frozen cap if that is unique).
+
+Band-side 2 y0 (frozen caps, H/W = 1.5, exact P0 fits): 1.36385 (840), 1.36364 (1000), 1.36470 (1200),
+1.36364 (1440), 1.36407 (1680), 1.36382 (2000), 1.36318 (2400), 1.36307 (2880), 1.36326 (4800),
+1.36301 (7200). y0^2 + beta^2 - 1/2 = O(1e-4) on all.
+
+## 7. x0 with more squares (M)
+
+31 verified squares (`corner_sq*.json`): doubling chains from brute 250..425, and 16 widths 2400..2431
+generated from the 2400 identity (near-size guesses verify in 10-100 s). Odd W have integer XL and an
+offset ~0.7 cell lower than even W (the centre defect cross), so fit XL = x0 W1 + b_parity:
+* W >= 1000 (n = 30): x0 = 0.291546 +- 0.000056, rms 0.30 cell -> rho* = 1.36283 +- 0.00006
+* W >= 2000 (n = 23): x0 = 0.291488 +- 0.000079 -> rho* = 1.36290 +- 0.00009
+* single offset: 0.291555 +- 0.000089 (W >= 1000), 0.291661 +- 0.000123 (W >= 2000)
+Model 1/(2 tau) = 0.2915782 is within 0.6 / 1.1 sigma. (Errors are LSQ statistical only; the residual
+pattern is quasi-random at the 0.3-cell level, slow finite-size drifts are not excluded.)
