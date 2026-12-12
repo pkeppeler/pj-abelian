@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 19:28Z (L11 665017c, L8 92ed2b6, orchestrator + L10): Y-side interiors proved; the hexagon input reduces to interiors plus contact injectivity
+- L11 665017c, Y side for the hexagons Z, lines/L11/yside_hex_proof.py, NOTES sec. 3.7. Proved for all depths and all j: Y hexagons of distinct triples have disjoint interiors, and no seam point lies inside any Z.
+  - Method: octagon containers, 16 bands from 15 exact curves, 2272 relations certified exactly modulo the cubic (11294 Bernstein cells, smallest certified coefficient 12.0). The cone argument across unit intervals is redone for octagons.
+  - Real-tree cross-check: 35,860 tests, 0 violations.
+  - Orchestrator rerun: in progress.
+- Reduction (orchestrator proposal, confirmed by L10). Lemma T and Lemma G use only the fill-level statement, plus placement and diameters. The fill-level statement follows from:
+  - (a) R cap dZ = {the three contacts}. Each side of Z is a side of exactly one outer degenerate triangle, and the arc there is strictly convex and tangent at its ends (LPS Thm 5.5).
+  - (I) interior disjointness of hexagons of distinct triples.
+  - (II) injectivity of contacts: different contact pairs are different points.
+  - Proof: (I) gives Z cap Z' in dZ cap dZ'. So R cap R' lies in contacts(t) cap contacts(t'), which by (II) is the shared contact or empty.
+  - So the closed-set clause (1a) and the tangent-ray clause (1b) are no longer needed. The one-sided directions at z come from the arcs' closed forms (Thm 5), not from (1b).
+- (II) status:
+  - Proved (L10) for seam-P and both walls: disjoint strips, and eta strictly decreasing under nesting.
+  - Open for seam-Y, where there is no monotone coordinate.
+  - Open cross-family, away from z_{n,n+1}.
+- Remaining inputs, all with L11:
+  - (I) cross-family, seam-Y vs top wall and seam-P vs left wall;
+  - (II) for seam-Y and cross-family;
+  - Y (2), placing Y hexagons below the seam;
+  - (beta3), placing each wall family on its side of the seam.
+- L8 92ed2b6 merged (CI 49015339569; 256 theorems). switch_ratio_of_construction has no hypotheses. The infinite sums over unit intervals are evaluated exactly. The unit-interval closed-form moments are taken as the construction's definitions; the Riemann-sum identification with integrals of the profile is not in Lean.
+
 ## 2026-12-12 19:21Z (L10 473ece6, L9 4a0ce79): (B4) proved for all n; L9 PROOF synced with Lemma G
 - L9 flagged that (B4), the sectors at z_{n,n+1}, was only numerical, yet Lemma G uses it to fix the directions of the cuts. L10 has now proved it for all n.
   - At an integer triple, r = 1 in all four families.
