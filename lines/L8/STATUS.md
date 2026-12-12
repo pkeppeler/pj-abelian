@@ -2,9 +2,11 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 97 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 111 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
-first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems).
+first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
+https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
+https://github.com/pkeppeler/pj-abelian/actions/runs/49001691537 (commit 2d64445, 103 theorems).
 
 Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
 statement carries an explicit hypothesis that is not proved here.
@@ -62,6 +64,11 @@ Not formalized:
 | `a1W`, `a2W`, `GW`, `wall_key`, `GW_mul`, `GA_mul`, `a1W_pos` | unit-interval moments of the tau profile (r = 1); key identity holds for every tau | |
 | `wall_recursion` | L3c sec. 9: symmetric wall laws `J = (I^2 - X^2)/2` at all integers + unit-interval moment additivity => `ell_n = psi(ell_{n+1})` | wall laws, tau profile on unit intervals |
 | `levels_eq_lam` | the same hypotheses => every level ratio is lambda (root of `7l^3-10l^2+11l-4`) | same |
+| `sigma_closed` | mediant rule at the fixed point: `N/E = tau^2 (r+tau+1)/((r+tau)(tau^2+tau+1))` | |
+| `cross_wall_IY` | cross wall `I_X I_Y = X Y` and `I_X = tau X` => `tau I_Y = Y` | cross wall |
+| `mu_of_cross` | Y-mode level ratio is `mu = 1/(tau^2+tau+1)` | `tau I_Y = Y` at consecutive integers; **separation (S5)**: mirrored profile on unit intervals |
+| `IX_eq_tau` | `I_X = tau X` at every integer, including c = 0 | wall laws, tau profile on unit intervals |
+| `switch_ratio_of_walls` | **composed:** X-mode wall hypotheses + cross wall at 0 + centre conditions => `S_eta(0) = beta`, `2 I_xi(0) = ratio`, cubic, enclosure | all listed in the docstring |
 | `centre_closure` | `I_X = t X0`, `t I_Y = Y0`, `S_xi(0) = 1/2`, `I_eta(0) = 1/2`  =>  closed forms of beta, h | all four |
 | `centre_wall` | c = 0 wall law + centre conditions => `h^2 + beta^2 = 1/2` | wall law, centre |
 | `switch_ratio_of_seam` | corner closure at tau + centre conditions => `S_eta(0) = beta`, `2 I_xi(0) = ratio`, cubic, enclosure | corner + centre |
@@ -72,14 +79,39 @@ gives `t = F(t_L, t_R)`. `tree_unique` gives `t = tau` everywhere. This is now a
 admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The composition into a single
 "tree of intervals" theorem is not yet written as one Lean statement. The three pieces are proved separately.
 
+## Phase C, composed (`SandpileL8/Tree.lean`): proved
+
+| theorem | content | hyp |
+|---|---|---|
+| `child_L`, `child_R` | the children's law-manifold moments at `r_L = 1+r`, `r_R = r/(1+r)` are `a1L`, `m2L`, `a1R`, `m2R` | |
+| `tree_of_intervals` | **any family of intervals** (index type, Calkin-Wilf children) with the interval law, `0 < A1 < 1`, `V >= 0`, `σ ∈ [0,1]` and mediant moment additivity has, on every interval, `A1 = tau/(tau+r)`, `V = r(tau^2-1)/(2(tau+r)^2)`, `σ = tau^2(r+tau+1)/((r+tau)(tau^2+tau+1))` | (H1) law, (H2) ranges, moment additivity |
+
+This is L3c sec. 8.1 in one statement: existence of `t ≥ 1` (`law_param`), the node equation (`node_equation`), and
+global uniqueness (`tree_unique`). It applies to the symmetric corner (Y = 0), equivalently the separated X law.
+
+## Phase C, piece level (`SandpileL8/Pieces.lean`): L7 Lemmas 1-3, all proved, unconditional identities
+
+| theorem | content |
+|---|---|
+| `ford_formula`, `ford_crit`, `qP_hessian` | L7 Lemma 1: `s = (k^2(h1-g1), k^2(g2-h2))` is the critical point of `P_c - Y_c`. `P - (ξ-s_ξ)^2/2k^2` and `Y - (η-s_η)^2/2k^2` differ by the constant gap, and both have Hessian `H(c)` |
+| `q_diff` | `q_a - q_b = -D((ξ - m_ξ)(η - m_η) + C)` under the `(m, C)` reparametrisation |
+| `farey_gap` | L7 Lemma 2: `z = (m_ξ, η_z)` is the critical point of `P_a - P_b` (the expansion has no linear term), and **gap = +law/(2 k_a^2 k_b^2)** |
+| `cross_sum` | L7 Lemma 3: `law_ξ - law_η` = cross law, `2(law_ξ + law_η)` = sum law |
+
+**Sign typo in L7 (reported):** `lines/L7/derivation.md` Lemma 4 and the assert message in `algebra.py` say
+`gap = -1/(2 k_a^2 k_b^2) [law]`. The script's own computed ratio (printed in `algebra.log`) is `+1/(2 k_a^2 k_b^2)`, and
+`farey_gap` proves `+`. This is harmless for `gap = 0 <=> law = 0`, which is all that is used.
+
 Statement-only (not yet in Lean):
-* The mediant split's mean equation giving `sigma(r)` in closed form, and `I_X/X = tau`, `I_Y/Y = 1/tau` at
-  integers from the walls.
-* L7 Lemmas 1-3 and 5 (Ford-piece formula, Farey gap formula, cross/sum split, divisibility of the split residual).
+* Linking `tree_of_intervals` (moments of every Farey interval) to `wall_recursion`'s unit-interval inputs `a1W`, `a2W`.
+  At `r = 1` the tree gives `A1 = tau/(tau+1)` and `V = (tau-1)/(2(tau+1))`, which are exactly the constants in `a1W`,
+  `a2W`. The identification of the unit-interval profile with the X seam on `[-n-1, -n]` (geometric scaling of
+  amplitudes) is modelling, not a Lean statement.
+* L7 Lemma 5 (mediant additivity: split residual divisible by the tau cubic), and Lemma 8 (envelope).
 * The asymmetric (coupled) problem. L3c shows separation is a genuine selection (S5); nothing here bears on that.
 
 Which node map: `F` is L3c's map for the symmetric corner (Y = 0), equivalently the X law under separation.
 It is not the unseparated coupled relation of L3.
 
-Gaps found in L7/L3c: none so far. All algebra used by L3c 8.1 steps 1-7 and sec. 9's uniqueness step checks out. My
+Gaps found in L7/L3c: no substantive gap; one sign typo (above). All algebra used by L3c 8.1 steps 1-7 and sec. 9's uniqueness step checks out. My
 contraction constant (3/4 for F, 1/2 for psi) is cruder than L3c's (0.1998, 0.1098), but it needs no interval arithmetic.
