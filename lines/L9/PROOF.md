@@ -7,8 +7,9 @@ independently by the orchestrator with an identical log (not Lean); **written** 
 named lines, listed for the referee in sec. 7); **cited** a published statement (C1-C3). Older tags [proved] in secs. 1-3
 mean "written, with every inequality, and refereed" (referee 1 on NOTES secs. 1-3, referee 2 on this file).
 
-**Status of the whole: complete modulo referee.** Every input of every step is Lean, cert, written or cited; nothing is
-open. The written steps of this version have not yet been read by an independent referee (sec. 7).
+**Status of the whole: complete; written steps refereed by referee 3a (`docs/referee_3a.md`), certificates audited by
+referee 3b (`docs/referee_3b.md`); all findings closed.** This is conditional on the trust base of sec. 0.1, not
+"proved" unconditionally. Every input of every step is Lean, cert, written or cited; nothing is open.
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -19,8 +20,9 @@ tau = the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.7148059167...), and
 
     h := (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699...,      2h = 1.3627941...
 
-**Main Theorem (complete modulo referee: given the cited results C1-C3, the certificates and the written arguments of the
-ledger in sec. 4.2; no open input).** Let
+**Main Theorem (complete; written steps refereed by referee 3a, certificates audited by referee 3b; all findings
+closed. Conditional on the trust base of sec. 0.1: C1-C3, the certificates and the written arguments of the ledger in
+sec. 4.2. No open input.)** Let
 H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). Then
 
     H_switch(W) / W  ->  2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      cap_rows(W) / W -> h      (W -> inf).
@@ -34,7 +36,33 @@ The chain is:
 Algebra (h = closed form, 2h in (1.3627941, 1.3627942)): [Lean] L8 `Algebra.lean`: `tau_existsUnique`, `ratio_cubic`
 (root of 13x^3 + 23x^2 - 21x - 47), `ratio_mem`, `ratio_eq_two_h`, `h_sq_add_beta_sq`.
 
----------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------### 0.1 Trust base
+
+**Lean (L8, CI green, standard axioms only):**
+* Step A (sec. 1);
+* the algebra of tau, h and the ratio;
+* the centre closure D0 (f3de583);
+* Lam_Y != 0 (ledger L), the explicit hexagons (ledger H), the chord rule;
+* the wall hexagon lemma FI-W (`CertPilot.lean` `lemma_WZ`, 27a84db / 4b4d904, CI 49030818351).
+
+**Beyond Lean, the result rests on:**
+* (a) **Cited results C1-C3** (sec. 6): LPS (GAFA arXiv v2 and Annals), Crandall-Ishii-Lions, Federer. Flag: the C^{1,1}
+  extension in LPS Thm 7.2 has a one-sentence proof in LPS (sec. 4.6).
+* (b) **Exact-arithmetic Python certificates**: every cert row of the ledger except FI-W, which is now Lean (its Python
+  certificate is kept as a cross-check). These are rationals, Q(tau) exact, arb intervals and Bernstein, audited by
+  referee 3b (`docs/referee_3b.md`, with follow-up at 411fd6e) including mutation tests. The orchestrator has rerun all
+  of them cleanly, with identical logs.
+* (c) **Hand-written topology**, refereed by referee 3a (`docs/referee_3a.md`; fixes L10 d2f1c69, 2b7c47d): Lemma G,
+  Lemma T, the fill reduction F, Y-side (2), and the derivation of (II) from S1-S4. Mathlib has no Jordan curve
+  theorem (`docs/literature_apollonian.md` Q4), so these steps are not formalisable at present without new library work.
+* (d) **Steps B and C** (convergence and cap convergence): written, refereed twice (referee subagent on NOTES secs. 1-3;
+  referee 2 on this file).
+
+**Novelty.** The literature search (`docs/literature_apollonian.md` Q3) found no prior statement of the switch ratio
+(tau^2 + 2tau - 1)/(tau^2 + 1), of the cubic 2t^3 - t^2 - 3t - 2 or 13x^3 + 23x^2 - 21x - 47, or of the cap constant
+h = 0.68139....
+
+---------------
 
 ## 1. Step A: the switch is exactly 2c(W) + 3  [Lean, hypothesis-free]
 
@@ -179,25 +207,25 @@ Paths: "L10" = `lines/L10/NOTES.md`, "L11" = `lines/L11/NOTES.md`, on branch cla
 | T | Lemma T: inside one gap, the arcs are simple and tile the gap as stated (G4) | written; refereed by referee 3a (`docs/referee_3a.md`, abc801e), fixes in L10 d2f1c69 | L10 7.4, 9.2 | - | 8fa99e6, 60176f1, d2f1c69 |
 | F | fill-level input of T and G: closed fills of distinct triples meet only at shared contacts. Reduction: (I) + (II') + (a) | written | L10 11.5 | - | ce3eb89 |
 | Fa | (a) R cap dZ = the three contacts | written, given C1(b) | L10 11.5 (a) | - | ce3eb89 |
-| FI-W | (I) wall hexagons: closed (1a)/(1b) and in {eta >= Dw/3}, all depths, all r | cert | L11 1.5 (Lemma WZ) | `wall_hex_proof.py` / `.log` | 57ff7e0 |
-| FI-P | (I) seam-P hexagons: (1a)/(1b), and Z in {S_xi(a) < xi < S_xi(b), eta > f(xi)} | cert + written (Minkowski-sum step) | L11 2.5 | `pside_hex_proof.py` / `.log` | db4e56d |
-| FI-Y | (I) seam-Y hexagons: disjoint interiors at all depths and all j; no seam point inside any Z; unit intervals by the 135-degree cones | cert | L11 3.7 | `yside_hex_proof.py` / `.log` | 665017c (script ed48263) |
+| FI-W | (I) wall hexagons: closed (1a)/(1b) and in {eta >= Dw/3}, all depths, all r | **Lean** (`CertPilot.lean` `lemma_WZ`, CI 49030818351); Python cert kept as cross-check (referee 3b) | L11 1.5 (Lemma WZ) | `wall_hex_proof.py` / `.log` | 57ff7e0; Lean 27a84db / 4b4d904 |
+| FI-P | (I) seam-P hexagons: (1a)/(1b), and Z in {S_xi(a) < xi < S_xi(b), eta > f(xi)} | cert + written (Minkowski-sum step); audited by referee 3b | L11 2.5 | `pside_hex_proof.py` / `.log` | db4e56d |
+| FI-Y | (I) seam-Y hexagons: disjoint interiors at all depths and all j; no seam point inside any Z; unit intervals by the 135-degree cones | cert; audited by referee 3b | L11 3.7; three-arc test, heptagon pieces (108 strict relations on 9 pieces) | `yside_hex_proof.py` / `.log` | 665017c (script ed48263); L11 ea39733 |
 | FII-PW | (II') contacts injective, seam-P and walls (disjoint intervals: open strips; nested: strictly decreasing eta) | written | L10 11.5 (II') | `lemmaG_checks.py` | ce3eb89 |
-| FII-Y | (II) seam-Y within a unit interval: S1-S4 at every real node (96 strict relations on the real covering j <= -3, j = -2..3, j >= 4); derivation of (II) from S1-S4 | cert (S1-S4) + written (derivation) | statement and derivation L10 12.5; certificate L11 3.8 | `ystrict_proof.py` / `.log`, `bern2.py` | 18ddd60 (script 2c5e7f4); L10 cfd7cff |
-| FII-S3 | S3 corner: exact r^2 asymptotics; the degenerate points Q = tau^-5, tau^5 are not real | cert (supporting; absorbed into FII-Y) | L10 12.2, 12.4 | `s3_asym.py`, `s3_check.py`, `s3_corner.py` | a82d813, 2625b25 |
-| FII-U | (II) seam-Y across unit intervals: root contacts of I_n strictly inside / outside the 135-degree cones | cert | L11 4.4 | `yunit_contacts.py` / `.log` | 8299b02 |
-| FII-X | cross-family contact distinctness: seam and wall contacts coincide only at z_(n,n+1) | cert | L11 4.5 | `crosscontacts.py` / `.log` | 0525507, log f49074c |
+| FII-Y | (II) seam-Y within a unit interval: S1-S4 at every real node (96 strict relations on the real covering j <= -3, j = -2..3, j >= 4); derivation of (II) from S1-S4 | cert (S1-S4) + written (derivation); audited by referee 3b | statement and derivation L10 12.5; certificate L11 3.8 | `ystrict_proof.py` / `.log`, `bern2.py` | 18ddd60 (script 2c5e7f4); L10 cfd7cff; L11 ea39733 (three-arc test, heptagon pieces) |
+| FII-S3 | S3 corner: exact r^2 asymptotics; the degenerate points Q = tau^-5, tau^5 are not real | cert (supporting; absorbed into FII-Y); audited by referee 3b | L10 12.2, 12.4 | `s3_asym.py`, `s3_check.py`, `s3_corner.py` | a82d813, 2625b25 |
+| FII-U | (II) seam-Y across unit intervals: root contacts of I_n strictly inside / outside the 135-degree cones | cert; audited by referee 3b | L11 4.4 | `yunit_contacts.py` / `.log` | 8299b02 |
+| FII-X | cross-family contact distinctness: seam and wall contacts coincide only at z_(n,n+1) | cert; audited by referee 3b | L11 4.5 | `crosscontacts.py` / `.log` | 0525507, log f49074c |
 | S-W | (2) walls: top-wall Z in {0 < xi < 1/2, eta > 0}, left wall in {xi > 0, eta < h} | written + check (B1 with E1, E2) | L10 11.1 (B1); L11 1.5 | `lemmaG_checks.py` | 473ece6 |
-| S-P | (2) seam-P: Z in {eta > f(xi)} and {eta < h} | cert (FI-P) + written (B2) | L11 2.5; L10 11.1 (B2) | `pside_hex_proof.py`, `lemmaG_checks.py` | db4e56d, 473ece6 |
-| S-Y | (2) seam-Y: every fill in {0 < eta < f(xi)}: (i) fills avoid the seam, (ii) connectivity, (iii) root contact below the seam, (iv) unit containers in eta > 0, 0 < xi < 1/2 | cert ((iii), (iv)) + written ((i), (ii), component step) | L11 4.2; critical reading L10 12.6 (items (a)-(d)) | `yside2_parts.py` / `.log` | e1e4449; L10 7d862c5 |
+| S-P | (2) seam-P: Z in {eta > f(xi)} and {eta < h} | cert (FI-P) + written (B2); audited by referee 3b | L11 2.5; L10 11.1 (B2) | `pside_hex_proof.py`, `lemmaG_checks.py` | db4e56d, 473ece6 |
+| S-Y | (2) seam-Y: every fill in {0 < eta < f(xi)}: (i) fills avoid the seam, (ii) connectivity, (iii) root contact below the seam, (iv) unit containers in eta > 0, 0 < xi < 1/2 | cert ((iii), (iv)) + written ((i), (ii), component step); audited by referee 3b | L11 4.2; critical reading L10 12.6 (items (a)-(d)) | `yside2_parts.py` / `.log` | e1e4449; L10 7d862c5 |
 | G-E | (E1) w_0 = 1/2, (E2) v_0 = h, (E3) seam in 0 < eta < h | written + check | L10 11.1 | `lemmaG_checks.py` | 473ece6 |
 | G-B | (B1) wall boxes, (B2) seam-P strip and eta <= 0.50229 < h | written + check | L10 11.1 | `lemmaG_checks.py` | 473ece6 |
 | G-B4 | (B4) sectors at z_(n,n+1) from H(1), all n (Lam_Y > 0 there) | written (Lean: `Hexagon.lean`, `Hexagon2.lean` give the apexes) | L10 11.1 (B4) | - | 87698b6, 473ece6 |
-| G-aY | (alpha_Y) seam-Y vs top-wall containers: disjoint interiors, all unit-interval pairs | cert | L11 4.3 | `alpha_proof.py` / `.log` | 1bbc107, ecbe4f5 |
-| G-aP | (alpha_P) seam-P vs left-wall containers: disjoint interiors | cert | L11 4.3 | `alphaP_proof.py` / `.log` | ecbe4f5 |
-| G-b3T | (beta3) top-wall Z strictly below the seam graph, all n | cert | L11 4.1 | `topwall_beta3.py` / `.log` | 52a7fab |
-| G-b3L | (beta3) left-wall Z on the P side, all n | cert (interval arithmetic) | L10 12.1 | `leftwall_beta3.py` | 2625b25 |
-| G-gY | (gamma_Y) seam-Y hexagons of different unit intervals disjoint | cert (cone nesting in FI-Y, contacts in FII-U) | L11 3.7, 4.4 | `yside_hex_proof.py`, `yunit_contacts.py` | 665017c, 8299b02 |
+| G-aY | (alpha_Y) seam-Y vs top-wall containers: disjoint interiors, all unit-interval pairs | cert; audited by referee 3b | L11 4.3 | `alpha_proof.py` / `.log` | 1bbc107, ecbe4f5 |
+| G-aP | (alpha_P) seam-P vs left-wall containers: disjoint interiors | cert; audited by referee 3b | L11 4.3 | `alphaP_proof.py` / `.log` | ecbe4f5 |
+| G-b3T | (beta3) top-wall Z strictly below the seam graph, all n | cert; audited by referee 3b | L11 4.1 | `topwall_beta3.py` / `.log` | 52a7fab |
+| G-b3L | (beta3) left-wall Z on the P side, all n | cert (interval arithmetic); audited by referee 3b | L10 12.1 | `leftwall_beta3.py` | 2625b25, 611f26e |
+| G-gY | (gamma_Y) seam-Y hexagons of different unit intervals disjoint | cert (cone nesting in FI-Y, contacts in FII-U); audited by referee 3b | L11 3.7, 4.4 | `yside_hex_proof.py`, `yunit_contacts.py` | 665017c, 8299b02 |
 | G | Lemma G: Q is tiled by gaps, integer patches, P0, Y0, band and corner (sequential cross-cuts, theta-curve theorem); outer corner localisation; face fix | written; refereed by referee 3a (`docs/referee_3a.md`, abc801e), fixes in L10 d2f1c69 | L10 11.3, 11.4 | `lemmaG_checks.py` (numbers only) | 709684b, 04dd5f8, d2f1c69 |
 | L | Lam_Y != 0 (Q = rho_0 tau^{2j} != 1) | Lean (`Lambda.lean`: `Q_left`, `Q_right`, `Q_node`, `rho0_eq`, `rho0_mem`, `lamY_ne_zero`) | L10 7.1 (Thm 4) | `lamY.py` | 8fa99e6 |
 | H | explicit hexagons H(r), right angles, apexes (P, Y, walls) | Lean (`Hexagon.lean`, `Hexagon2.lean`) | L10 Thm 5, sec. 8 | `hexagon_area.py` | 1892e5f |
@@ -346,16 +374,17 @@ any statement about the pillar regime.
 
 ---------------------------------------------------------------------------------------------------------------------
 
-## 7. What a referee must check (hand-written steps, highest risk first)
+## 7. What a referee must check (hand-written steps, highest risk first) -- status: items 1-6 refereed
 
-The certificates (cert) were rerun independently. What has not been checked by anyone outside the authoring lines in
-this version is the written glue between them, and the interface between each script and the objects it claims to certify.
+The certificates (cert) were rerun independently and audited by referee 3b; the written glue (items 1, 3-6) was refereed by
+referee 3a. All findings are closed. The list stays as the reading order for any further referee.
 
-1. **Lemma G** (L10 11.3, 11.4).
+1. **Lemma G** (L10 11.3, 11.4). [Refereed: referee 3a, `docs/referee_3a.md`; fixes L10 d2f1c69, 2b7c47d.]
    * Sequential cross-cuts of Q; per cut: simplicity, boundary avoidance and "inside not outside".
    * The theta-curve step; the corner step (R_n shrinks to the corner); the face fix for all three families.
    * Topological, many cases, and new. It consumes exactly the ledger rows S-*, G-*, F and FII-X.
-2. **Script-to-object interface of the certificates.** For each cert row, check that:
+2. **Script-to-object interface of the certificates.** [Refereed: referee 3b, `docs/referee_3b.md` and follow-up 411fd6e; all
+   11 cert rows sound; B1, B2 fixed by L11 f2197dd, bb31091, ea39733.] For each cert row, check that:
    * the script's normalised object (the octagon / pentagon / Minkowski containers, H(r), the eps or (s, q)
      parametrisation) is exactly L10's definition;
    * the real nodes are covered by the parameter set certified. For the Y side: Q = rho_0 tau^{2j} only (L10 Thm 4,
@@ -365,13 +394,13 @@ this version is the written glue between them, and the interface between each sc
    * "every node is an instance" (induction over the tree) is valid.
 
    This is the most likely place for a silent mismatch.
-3. **Y-side (2)** (L11 4.2 with L10 12.6 (a)-(d)): fills avoid the seam; connectivity; the component step (needs every
+3. **Y-side (2)** (L11 4.2 with L10 12.6 (a)-(d)) [Refereed: referee 3a; fixes L10 d2f1c69]: fills avoid the seam; connectivity; the component step (needs every
    fill in {xi > 0}, now certified).
-4. **Derivation of (II) from S1-S4** (L10 12.5): case split by tree position (ancestor, depth 1, depth 2, deeper); the
+4. **Derivation of (II) from S1-S4** (L10 12.5) [Refereed: referee 3a; fixes L10 d2f1c69]: case split by tree position (ancestor, depth 1, depth 2, deeper); the
    step "U_R is the closure of its interior"; the unit-interval separation.
-5. **Fill-level reduction F** (L10 11.5): (I) + (II') + (a) => closed fills meet only at shared contacts. This includes (a)
+5. **Fill-level reduction F** (L10 11.5) [Refereed: referee 3a; fixes L10 d2f1c69]: (I) + (II') + (a) => closed fills meet only at shared contacts. This includes (a)
    from LPS strict convexity, and the written (II') for seam-P and walls (strips plus strictly decreasing eta).
-6. **Lemma T** (L10 7.4, 9.2): the arcs Gamma are simple, J_ab is a Jordan curve, and the faces are as stated.
+6. **Lemma T** (L10 7.4, 9.2) [Refereed: referee 3a; fixes L10 d2f1c69]: the arcs Gamma are simple, J_ab is a Jordan curve, and the faces are as stated.
 7. **Sec. 4.4 fill matching** (LPS Lemma 7.5 route or L10 Thm 6, plus uniqueness up to a common affine function) and
    **sec. 4.5 corner route** (the Fubini step for Lipschitz Du* along rays).
 8. **Theorem I / V, Lemma R, Lemma S** (L9 NOTES 4.0-4.13). Read by referee 2; the verdict was "holds up".
