@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 19:02Z (L11 57ff7e0): wall (G2c-side) proved exactly for the true hexagons Z; seam sides proved for triangles only
+- Walls, hexagon version: lines/L11/wall_hex_proof.py, NOTES sec. 1.5. Exact over Q(s), s = r/(1+r), no floating point. The orchestrator reran it here: exit 0, and the log is identical to the committed one.
+  - Container: Pi_Z(s) = conv{(0,0), (1,0), B, c_b, z_ab, c_a, A}. The roof runs along Z's upper chain, with vertical sides at the two wall touches. It is exactly invariant under the child maps.
+  - Exact facts: z_am is the child's z_ab, the right angles at the contacts hold, and c_m = (sW, 1/3), so the apex between the children lies directly above the touch.
+  - Separation: Z and the left child's container lie on opposite closed sides of Z's side line z_am c_m, which is the common tangent line at z_am. The container meets that line exactly in its edge [z_am, c_b(left)], which is the child hexagon's side; every other vertex is beyond the line by at least 2/27. The same holds at z_mb.
+- How the three required properties follow, at all depths and all r:
+  - (1b) A parent and child hexagon have disjoint interiors and meet only on the common tangent line.
+  - (1a) A deeper descendant G meets Z only inside the child's side [z_ab, c_b]. By the same lemma one level down, G meets the child hexagon only inside that hexagon's sides [z_am, c_m] or [c_m, z_mb]. Neither of those is adjacent to [z_ab, c_b] in a strictly convex hexagon, so G and Z are disjoint. Hexagons in different children lie in disjoint open strips, because all vertices have 0 < x < 1 strictly.
+  - (2) Z lies in {y >= Dw/3}, so off the wall.
+  - The orchestrator checked this argument by hand and it holds as written.
+- Seam P side (pside_proof.py) and Y side (yside_proof.py, df58c31) are proved for the contact TRIANGLES only; NOTES now say so. The Y-side triangle proof uses non-convex containers and splits the (s, q) square into 12 bands by 11 exact curves, with 864 relations certified by exact 2D Bernstein bounds over Q(tau). It covers all j including Lam_Y = 0. Three mutation tests fail as they should. Orchestrator reruns of both are in progress.
+- Remaining for (G2c-side): P side for Z, Y side for Z (reusing the band engine), and P-vs-Y cross-disjointness.
+
 ## 2026-12-12 18:45Z (L6 8c91bc1, DONE): the construction tiles the quadrant; the P_{-1/2} boundary matches the model within 4 cells at both W
 - Centre-line gap: a grid artefact and a reporting error. "(0.49, 0.34)" was the centroid of the uncovered set, not a location. The set is one grid column at xi = 0.5001 / 0.50007, just past the symmetry line, plus the truncated corner (19 / 8 cells, area 7e-6 / 2.5e-6). Coverage on xi <= 1/2 is 0.99998 (W = 4800) and 0.999993 (W = 7200). No hole and no omitted piece. Numerical, at two W.
 - P_{-1/2} overlay on L10's outline (3e45dee, 30-step chains), NOTES sec. 19:
