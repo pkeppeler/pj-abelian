@@ -1,0 +1,7 @@
+[1] gamma(2^-n) = (1-(n+1)/3^n, 3^-n), tangent u(2^-n) = 1/(n+1) for n<=12: True
+    => l1 arc length (n+2)/3^n, tangent span 1/(n+1): dtheta/dsigma -> inf at p1; modulus >= c/log(1/delta)
+[2] max_grid G = 0.396451, rigorous bound 0.396455 < log(3/2) = 0.405465: True
+[3a] Lebesgue-t: (1/n)log(q+q'), n=4000: mean 0.3964 sd 0.0022  (log 1.5 = 0.4055)
+[3b] Lebesgue-u: log(qq')/n at n=500,1000,2000: [0.2773 0.2718 0.2524]  (-> 0 slowly; nu(I)<=(2/3)^n so nu/Leb_u -> 0)
+[3c] nu-typical local exponent of theta(sigma): mean 1.2059 sd 0.0079 (n=4000)
+PASS

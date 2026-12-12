@@ -1,0 +1,7 @@
+[1] D=22: max |IFS(mpmath 60 dps) - Stern formula| over 2000 dyadic t = 7.78e-62
+[2] max |y(t) - ?(t)| = 0.2316
+[2] max |y(t) - ?^-1(t)| = 0.2392
+[2] max |y(t) - t^2| = 0.1139
+[2] curves x^p+y^p=1 tangent to both axes (p=1/2: the parabola = quadratic Bezier): best p = 0.6490, max residual 1.98e-02 (no match)
+[3] n=12: l1 arc on each depth-n interval = 3^-n (q_j + q_(j+1)) exactly: True
+PASS
