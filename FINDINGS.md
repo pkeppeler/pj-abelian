@@ -2,6 +2,24 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L3c): symmetric corner proved; coupled selection is a discrete branch choice
+
+* **Proved (given the seam laws; commit a50adcc, lines/L3c/NOTES.md sec. 8, prove_unique.py).** In the
+  symmetric corner every interval has t >= 1; the parent law factors into two linear factors in sigma, one
+  never admissible. The node map is independent of r:
+  F(tL, tR) = (5 tL tR + 2 tL + 2 tR + 2) / (2 tL tR + 2 tL + 2 tR + 1), with F(t, t) - t =
+  -(2t^3 - t^2 - 3t - 2)/(2t^2 + 4t + 1). F maps [1, inf)^2 into [11/7, 5/2), and an arb branch-and-bound
+  certifies F_L + F_R <= 0.1998 there, so the mean value theorem forces t = tau at every node: **the
+  interval shape is unique**. (Orchestrator re-checked the fixed-point factorisation.) Still numerical:
+  uniqueness of the integer-level wall recursion (upward contraction).
+* **Correction (L3c retracts 'separation is an output').** The coupled (finite rho = dY/dX) system has the
+  separated branch at every node, but a second admissible root in a band around rho = 1 (where the eta-law
+  degenerates). On the actual corner tree, 145 of 8191 nodes to depth 12 admit it (shallowest depth 6).
+  Each switch gives another exact solution, so separation is an extra selection, as L3 said; the freedom is
+  a discrete branch choice, not a continuous parameter. **Numerical effect: switching all 145 moves t by
+  -5.9e-7, lambda by +4.7e-9; beta and the ratio move < 1e-8.** The predicted ratio is insensitive to the
+  selection; the selection itself is a conceptual gap (which branch does the identity realise?).
+
 ## 2026-12-12 (L4): literature
 
 Full report: `docs/literature.md` (5 local PDFs read in full; arXiv and aimsciences were unreachable, so
