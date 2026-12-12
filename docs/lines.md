@@ -14,11 +14,12 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
 | L5 | session_01Vp5YgVW6L2WWM6EokX8DiD | claude/line-L5-pillar | DONE (final 7065db9): square regime rigid given tau; 57 squares tau = 1.71473 +- 0.0002; 4800 pinch (1.36242, 1.36284] |
-| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | 9be1c27: wall law forced to depth 5; interiors exact; next: model-built [-1,0] sector (clean C^1 + residual), then left wall |
+| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | ade7ff9: local-min holds only in tight neighbourhoods; Lemma M' domains wait on L10 shapes; now: Theorem I exact checks (P3, corner C2, P1b), then v_d |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 0a7aafe merged: 97 theorems, CI green (run 49001105985); phase C continuing (sigma(r), mu, L7 lemmas) |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 0e6d029: T4 proved; T1 proved modulo CIL; T3 proved given T1; next: T2 verification theorem (regularity conditions) |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | f8d579d merged: 124 theorems, CI green (run 49005308221); U >= B unconditional; next: T4 |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 828d679: Theorem I (identification checklist), K_L limit, corners reduced to one annulus (Prop C); now: K_L subsolution certificate |
+| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | ad2962d: seam is a strict 1-Lipschitz graph, continuous, monotone X and Y (proved); next: seam gap fill |
 
 ---
 
@@ -198,3 +199,37 @@ Tasks, in order:
 
 Output: `lines/L9/NOTES.md` (statements, proofs, status of each step: proved / reconstructed from source / open) and
 scripts for any numerical checks. Do not claim a step proved unless every inequality is written out. Report failures.
+
+## L10: the degenerate-side Apollonian construction (seam and wall gaps)  (branch `claude/line-L10-seam-fill`)
+
+Why: the lower bound on the switch ratio (and the identification u* = limit) goes through L9's Theorem V / Theorem L:
+build u* explicitly and show it is C^{1,1} inside, with Hessians on dGamma_3 a.e., continuous and 0 on the boundary.
+LPS (GAFA, Secs. 5-7; summary in docs/literature.md "Addendum 2") construct the fill of every ACUTE gap between three
+mutually tangent pieces. They do not cover gaps with one side on a LINE of the packing: in our domain the seam
+(line x = 0, degenerate pieces q_c that touch only along the curve S) and the walls (lines x = +-2). That is the new
+ingredient (L7 derivation.md sec. 10, item 3). With it, S1-S3 of L7 become properties of the constructed u*, not
+hypotheses about the limit.
+
+Inputs: L7 `lines/L7/derivation.md` (pieces, Ford formula, Farey/wall/centre laws); L8 `lines/L8/SandpileL8/Tree.lean`
+(per Farey interval with Calkin-Wilf parameter r: A1 = tau/(tau+r), V = r(tau^2-1)/(2(tau+r)^2), sigma closed form,
+proved unique); L3/L3c (seam numerics to depth 12, corner self-similarity); L6 NOTES 7.1-7.9 (model pieces; P_a meets
+q_a along the line xi = S_xi(a); gasket pieces match data; acuteness of 3060 interior triangles, angles 53-67 deg);
+L9 NOTES sec. 4 (Theorem V, Lemma R, checklist 4.5: what u* must satisfy).
+
+Tasks, in order:
+1. Seam curve. From the per-interval closed forms, define S at all Farey nodes of (-inf, 0] recursively (with the
+   corner self-similarity for c -> -inf). Prove: S extends continuously (contraction ratio < 1, as in LPS Thm 5.4);
+   S_xi is strictly increasing; S is a 1-Lipschitz graph eta = f(xi) (numerically chord slopes in [-1, 1], L9). These
+   are exact algebra on explicit formulas: aim for proofs, with interval-arithmetic checks only where unavoidable.
+2. Seam gap fill. For Farey neighbours a < b, the region bounded by the P_a and P_b patches and the seam arc S([a,b])
+   on the P side (mirror on the Y side): show it is filled by P_m (m the mediant, touching P_a, P_b at the Farey
+   contacts and the seam along/at S(m)), an LPS triangulation in the acute gap (P_a, P_m, P_b), and two smaller seam
+   gaps. Give the patch boundaries explicitly (where P_a meets q_a, P_a meets Y_a: P_a - Y_a vanishes on the 45-degree
+   lines through S(a)). Prove C^1 across every interface and that unfilled area -> 0.
+3. The same for the wall gaps (lines x = +-2, i.e. the top and side walls), using the wall families of L6 7.5-7.8.
+4. Output the hypotheses of L9's Lemma R for the assembled u*: pieces, open domains D_j with Du Lipschitz in each,
+   residual met countably by a.e. line in two directions.
+Do NOT re-derive what LPS prove for acute interior gaps: cite Cor. 1.4 / Thm 7.2 and check only acuteness.
+
+Output: `lines/L10/NOTES.md` (statements, proofs, status per step: proved / numerical / open), scripts, and exact
+formulas usable by L6 (finite-depth objects) and L8 (formalisation). Report failures plainly.

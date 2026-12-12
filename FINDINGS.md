@@ -4,6 +4,175 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:52Z (L6 ade7ff9, NOTES sec. 9): u is locally the min of its pieces, but only in tight neighbourhoods
+
+W = 4800, units 1/L; every patch carries a uniform finite-size offset of about -0.25/L.
+* (Numerical, negative at the scale asked) At twice the patch diameter the large pieces dip far below u: P_-1 -121,
+  left-wall -1/2 -147, P_0 -85, Y_-1 -67, Y_0 -53, P_-2 -33, ..., near the edge of the neighbourhood. Small pieces
+  (diameter <~ 0.015) pass (>= -0.4).
+* (Numerical, positive) For the 8 largest seam pieces, min(q - u) stays at the offset out to 48-96 cells
+  (0.01-0.02 in continuum units) from the matched patch, then drops (-0.4 .. -2.4 at 0.04). **u is locally the min
+  of its pieces in tight neighbourhoods.**
+* (Numerical, positive) In three gasket gaps the min of the three parents is >= u on the gasket-patch cells (min -0.19
+  to -0.25, i.e. the offset; medians +1.75, +0.01, -0.06). So min-of-parents is an admissible placeholder fill.
+* Verdict: the Lemma M' upper bound is viable, but its domains must be tight dilations of the true patches. That needs
+  LPS Apollonian triangles (gaskets) and L10's seam and wall gap shapes. L6 now does the exact checks for Theorem I
+  (P3 packing certificates, corner (C2) per level, P1b sandwich) until L10's shapes land.
+
+## 2026-12-12 17:51Z (L9 9d9a914 + 828d679, NOTES sec. 6): corners reduced to one annulus; Hessian growth 1.529 ln(1/r) derived
+
+* (Proved, L9) The only renormalisation taking q_c to q_{c-1} for all c is the isotropic R f = lam^2 f(x/lam) - xi eta.
+  It is exact for the X mode, for every Hessian, for the walls (xi eta = 0 there) and for the packing (invariant under
+  c -> c-1), so wall families and LPS fills are covariant. It fails only through the Y mode, because the seam map is
+  anisotropic (mu vs lam): **the corner is asymptotically, not exactly, self-similar.** On L6's integer pieces the
+  defect q_{-n-1} - R q_{-n} is affine, with linear part along (-1,1) of size 0.0599, 0.0204, 0.0069 (ratio
+  mu/lam = 0.3401) and constant part shrinking by (mu/lam)^2 = 0.1156 per level.
+* (Proved, L9 Proposition C) If the rescaled functions u_n(y) = lam^-2n u*(lam^n y) + n y1 y2 on one fundamental
+  annulus have uniformly bounded Hessians (C1) and bounded values and gradients (C2), then near the corner
+  |u*| <= C r^2 (1 + ln 1/r), |Du*| <= C r (1 + ln 1/r) and |D^2 u*| <= M + ln(r0/r)/ln(1/lam). So P1 holds at the
+  corners. **The predicted Hessian growth 1/ln(1/lam) = 1.529 per unit of ln(1/r) matches the brief's measured
+  "cross-curvature ~1.5 ln(1/r)"**, which was a data observation before this.
+* Remaining corner inputs: (C1) Hessians bounded up to the walls on the annulus plus C^{1,1} there (from L10);
+  (C2) rescaled linear/constant coefficients bounded over levels, i.e. the (mu/lam)^n decay for Ford pieces, wall
+  families and fills (L10 to prove, L6 to check per level).
+
+## 2026-12-12 17:48Z (L9 28e290c, L6 0c7db4f): K_L limit proved without LPS; generic finite supersolutions stuck at sqrt2
+
+* (Proved modulo CIL comparison, L9 sec. 5) **Limit of the integrality relaxation K_L.** L6's class K_L has a least
+  element U_L <= U_id (so c(W) >= c_L(W)), and n^-2 U_L -> u_L, the unique viscosity solution of the obstacle
+  problem u >= b, D^2u in Gamma_L = {a + ceil(b) <= 3}. Hence **liminf c(W)/W >= h_L := top(u_L - b)**, with no LPS
+  input. h_L ~ 0.6708 is numerical (L6's runs of exactly U_L), so the switch ratio is >= ~1.3417, with the value
+  still numerical. Making the number rigorous needs one max-type subsolution certificate for the K_L problem (L9 next,
+  after the corners).
+* (Negative, L6 sec. 8) A C^1 piecewise-quadratic spline on a criss-cross mesh, one Gamma-bar cone per triangle,
+  reproduces LB-R exactly (feasible at H = 0.7072, not at 0.700). With cones copied from the fine solution it is
+  infeasible, and greedy continuation stays at LB-R, which is a fixed point of the cone assignment. A hand seed reaches
+  ~0.7068 (ratio ~1.4137), uncertified. Conclusion: a generic mesh cannot hold the wall layers and Ford structure.
+  L6 is redirected to the min-of-model-pieces construction (Lemma M'), which needs neither C^1 nor a mesh.
+
+## 2026-12-12 17:47Z (L10 ad2962d, milestone 1; L8 f8d579d CI green): the seam is a strict 1-Lipschitz graph (proved)
+
+* (Proved, L10 sec. 1.2, for the constructed seam) In rotated coordinates X = S_xi + S_eta, Y = S_xi - S_eta, the
+  seam is defined by X(-n) = X0 lam^n, Y(-n) = Y0 mu^n and the mediant rule X(m) = X(a) + sX(r) dX,
+  Y(m) = Y(a) + sY(r) dY with sX = tau^2(r+tau+1)/((r+tau)K), sY = 1 - sX(1/r), K = tau^2+tau+1, r = k_b/k_a.
+  All of sX, 1-sX, sY, 1-sY lie in (0, 1 - mu) = (0, 0.8232) (positive-coefficient certificates; checked here
+  independently: sX in (0.51996, 0.82318), sY in (0.17682, 0.48004) over r in [1e-12, 1e12]). Hence every Farey
+  increment of X and of Y is positive and shrinks by <= 0.8232 per level: X, Y extend to continuous strictly
+  increasing functions (Hoelder >= 0.20), with exact corner self-similarity X(c-1) = lam X(c), Y(c-1) = mu Y(c).
+  **Since dX, dY > 0, |dS_eta| = |dX - dY|/2 < (dX + dY)/2 = dS_xi**: the seam is the graph eta = f(xi) of a strict
+  1-Lipschitz f on [0, 1/2] with f(0) = 0, f(1/2) = beta; length <= sqrt2/2; the constant 1 is sharp. This settles
+  checklist item 3 / P5 for the seam (no longer numerical). Matches L6's seam code to 2.5e-16.
+* (Numerical, L10) Chord slopes concentrate at +-1 with depth (fraction with |slope| > 0.9: 0.18, 0.50, 0.69, 0.81 at
+  depths 4, 8, 12, 16). Conjecture: f' = +-1 a.e. (dX, dY mutually singular). Not needed for Theorem I.
+* (Proved here, exact) The lower end of the sX range is lam: lam = tau^2/(tau^2+tau+1), so lam = tau^2 mu. The
+  resultant of 2t^3 - t^2 - 3t - 2 and l(t^2+t+1) - t^2 in t is exactly 7l^3 - 10l^2 + 11l - 4 (sympy), and the
+  values agree to 1e-42. So sX(r) -> lam as r -> inf and sX(0) = 1 - mu: the corner ratios are the extreme split ratios.
+* (Machine-checked, L8 f8d579d, CI run 49005308221 green) U >= B on every grid: 124 theorems, standard axioms.
+
+## 2026-12-12 17:46Z (L9 1509095/9a1f8cb, L8 f8d579d): the identification theorem as one checklist; U >= B in Lean
+
+* (Proved, L9 sec. 4.0) **Theorem I (identification).** Let u* be built on the top-left quadrant and reflected, with
+  P1 (walls/corners: |Du*| bounded and u* -> 0 on a dense set of wall points, OR the barrier sandwich
+  max(2xi(xi-1), 2eta(eta-3/2)) <= u* <= 0), P2 (C^1), P2-axis (zero normal derivative on the axes), P3 (every piece
+  Hessian certified on dGamma_3: integer with a+b = 3, diag(2,0), a packing centre via LPS Thm 1.2, or an LPS fill of
+  an acute triangle via LPS Thm 7.2), P4 (local Hessian bounds), P5 (residual inside countably many rectifiable curves)
+  and P6 (u* = b on the band, cap edge at h). **Then u* = lim u_n, c/W -> h, and switch ratio = 2h = 1.3627941...**
+  With T1, T3 and T4 proved, this is the whole remaining gap, split by line: L10 (P2, P4, P5 on seam and walls),
+  L6 (exact checks: P1 sandwich, P3 packing membership, P4), L9 (P1 reductions, P2-axis done: P0, Y0, b symmetric),
+  L8 (integer witnesses, P6 algebra).
+* (Machine-checked, L8 f8d579d, local build; CI pending) **U >= B on every W x H grid** (Le Borgne-Rossin), with no
+  hypotheses, in SandpileL8/Identity.lean, following L9 sec. 1.1. One simplification: every s >= 2 is FSC-free (the
+  lex-least site of a forbidden subconfiguration has <= 2 neighbours in it), so L9's Lemma C is not needed in row form.
+  band_rows and the integrality lemma are now hypothesis-free. The only unformalised grid-side link is
+  "Ustar = the identity's potential". Next in Lean: T4.
+
+## 2026-12-12 17:44Z (L9 7e03ecd; orchestrator): finite-depth upper bound proved in principle; lower bound needs identification; L10 opened
+
+* (Proved, L9 4.9) **Lemma M'**: v = min{q_i : x in D_i} (closed domains) is lsc, is continuous wherever some active
+  piece is interior to its domain (condition W), and is a supersolution if W holds on Omega and the Hessians are in
+  cl Gamma_3. Mirror for max/subsolutions. **Corollary U**: if such v is >= 0 on the boundary and equals b on the strip
+  h' <= eta <= 3/2 - h', then h_inf <= h' (switch ratio <= 2h'), with no limit theorem. Band junction with P_0 as the
+  witness on eta = h checked. Every integer Hessian (a,b,c) with a+b <= 3 is in Gamma_3 (witness
+  a x(x-1)/2 + b y(y-1)/2 + cxy); this covers b, P_0, Y_0, P_n, Y_n.
+* (Assessment, L9 4.10; agreed) **Lower bounds need non-membership information**, and explicit finite subsolutions
+  are obstructed. A finite max-type object must cap every unresolved gap with a piece outside int Gamma_3 that is
+  strictly inactive on the gap boundary. The natural cap (the next Soddy piece) leaves new gaps, and shifted pieces
+  fail at indefinite contacts. With only trace >= 3 pieces plus b one gets top ~ 0.36. The working route is
+  identification: build u* and apply Theorem V (interior half = LPS Prop. 2.8) with the LPS packing theorem as the
+  non-membership input. LPS-free partial: a limit theorem for L6's K_L relaxation would make ratio >= 1.342 rigorous.
+* (Literature) LPS GAFA Secs. 5-7 read for shapes (docs/literature.md, Addendum 2): gasket patches are Apollonian
+  triangles (cusped, 4/7 of the vertex triangle, median tangents), children touch parents beyond the parents' contact
+  triangle (explains L6's edge parameters > 1), and m(C) with C in the band packing is certified on dGamma by the
+  depth function. LPS do not cover gaps with a side on a line of the packing (our seam x = 0, walls x = +-2).
+* (New line) **L10** (session_01Vp5YgTk8sjzBw6Fu6aNqPr): the degenerate-side construction (seam and wall gaps).
+  It turns L7's structural hypotheses S1-S3 into properties of an explicitly constructed u*: seam a Lipschitz graph,
+  C^1 across interfaces, full measure.
+
+## 2026-12-12 17:37Z (L8 9f750fe, CI run 49004369240 green, 111 theorems): the interval tree composed in Lean
+
+* (Machine-checked, standard axioms only) **tree_of_intervals** (SandpileL8/Tree.lean): for any index type with
+  Calkin-Wilf children (r(L i) = 1 + r, r(R i) = r/(1+r)), if every interval satisfies the law
+  r A1^2 - (1-A1)^2/r = 2V with 0 < A1 < 1, V >= 0, sigma in [0,1], and mediant additivity of mean and second moment,
+  then every interval has A1 = tau/(tau+r), V = r(tau^2-1)/(2(tau+r)^2) and
+  sigma = tau^2(r+tau+1)/((r+tau)(tau^2+tau+1)). This is L3c 8.1 as one theorem: uniqueness, no assumed bound on t.
+* Also checked: IX_eq_tau (I_X = tau X at every integer, from the wall hypotheses); switch_ratio_of_walls (X-mode
+  wall hypotheses + cross wall at 0 + centre conditions give beta, 2h = ratio, the cubic and its enclosure);
+  mu_of_cross (mu from the cross wall, assuming separation); sigma(r) in closed form.
+* Scope, unchanged: these formalise the algebra from the model's local laws to the constants. They do not prove that
+  the sandpile satisfies those laws; that is T2. Next in Lean: U >= B (L9 sec. 1.1), then T4.
+
+## 2026-12-12 17:35Z (L9 7f305ae + 60fece2, L6 1851a34; orchestrator): one-sided lemmas make the bounds track shape-free
+
+* (Proved, L9 sec. 4.1, modulo Jensen = CIL Lemma A.3) **Theorem V**: u continuous on the closed rectangle, 0 on the
+  boundary, W^{2,inf}_loc, D^2u in dGamma_3 a.e. => u is the T1 limit. Corners and walls need only continuity with
+  value 0; ln(1/r) Hessian growth at the corners is harmless (sec. 4.8).
+* (Example, one input from LPS not re-checked) **The Cantor obstruction is real**: b + kappa F((xi+eta)/sqrt2), F' the
+  Cantor function, is C^1 with Hessian diag(2,0) a.e. but is not a supersolution. So "C^1 + pieces of full measure"
+  is not enough; Lemma R (proved) recovers W^{2,inf} if the residual meets a.e. line of two directions countably,
+  which holds if the seam is a 1-Lipschitz graph (numerically true at depths 4, 6, 8; chord slopes in [-0.999, 1.000]).
+* (Proved) diag(2,0) is in dGamma_3 (T4 + T1: the limit equals b on an open strip). Gamma_3 lies in {tr <= 3}, so any
+  Hessian with trace 3 is certified "not in int Gamma_3" by one line.
+* (Proved, L9 sec. 4.6) **Lemma V** (one-sided Theorem V) and **Lemma M**: a local finite min of C^2 pieces with
+  Hessians in cl Gamma_3 is a supersolution, a local finite max of pieces with Hessians outside int Gamma_3 is a
+  subsolution. Concave creases are allowed in supersolutions, convex creases in subsolutions; no C^1 needed.
+  With comparison and u >= b (proved): supersolution v >= 0 on the boundary gives h_inf <= top{v > b}; subsolution
+  s <= 0 on the boundary gives h_inf >= top{s > b}. **Theorem L** (proved): limits of finite objects with uniform
+  interior C^{1,1} bounds and a.e. convergent Hessians in dGamma_3 are the T1 solution.
+* (Numerical, L6 7.9) Gasket pieces built from the model match the identity: the curvature-12 Descartes piece
+  (4/3, 3/4, -1/2) in the gap of (P_-1, P_-1/2, P_0) matches W = 4800 within 0.244/L on all 322 Hessian-matched cells
+  (its other root is off by 4.6/L); curvature-28 pieces within 0.18-0.41/L; a Y-side analogue within 0.11-0.26/L.
+* (Negative, L6) The naive patch geometry is false: a piece's patch is not the triangle of its three contacts (gasket
+  contacts sit at edge parameters up to 1.62), and P_a meets the degenerate seam piece q_a along the line
+  xi = S_xi(a), not at the point S(a). Tangent pieces with an indefinite Hessian difference share only the contact
+  point, so patches touch at points with a residual set between them. L6 was blocked on the true patch shapes.
+* (Orchestrator, argument) **The bounds do not need the true shapes.** Lemma M with domains: put
+  v(x) = min{q_i(x) : x in D_i} with closed domains D_i, and require at each boundary point of a domain either q_i > v
+  (piece strictly inactive) or a witness piece j, interior there, with v <= q_j nearby. Then v is locally a finite min,
+  so it is a supersolution, and the shapes come out of the min. Baseline check: v = b + (eta1 - eta)^2/2 above
+  eta1 and b below has Hessian (2,1,0) in dGamma_3, joins b C^1, and is >= 0 on the top wall iff eta1 >= 1/sqrt2.
+  That reproduces the known ratio <= sqrt2 in one line. Prospect: if the model pieces of depth <= d with domains
+  around their patches give a valid v with v = b on the band (P_0 is tangent to b along eta = h and is the witness
+  there), then **top(v) = h exactly at finite depth**, i.e. switch ratio <= 2h rigorously, with no limit theorem. The
+  test that decides it: is each model piece >= u on a neighbourhood of its patch, i.e. is u locally the min of its
+  pieces (with the rank-one junctions handled by witnesses)? Only b is known to dip below u (in the cap), and it is
+  handled by the witness P_0. The lower bound looks harder: shifting all pieces down by eps_d gives s <= 0 on the walls
+  and top(s) >= h - sqrt(2 eps_d), but at indefinite contacts a max of two tangent pieces exceeds u on one patch, so
+  the shifts have to separate the pieces. Not yet checked.
+
+## 2026-12-12 17:29Z (orchestrator): plan for the last link (T2): finite-depth super/subsolutions, Pegden-Smart style
+
+Pegden-Smart (1708.09432 sec. 4) handle the explicit square solution (cutoff 2) through a sequence of supersolutions
+with finitely many quadratic pieces, decreasing to the solution. Adopted for T2:
+* L9: Lemma V. C^{1,1} with D^2 v in cl(Gamma_3) a.e. => viscosity supersolution; outside int(Gamma_3) a.e. =>
+  subsolution (Jensen's lemma). A finite C^1 piecewise-quadratic function is automatically C^{1,1}, so there is no
+  Cantor issue at finite depth. Corollary with T1's comparison and u >= b: a supersolution v (0 on the boundary) gives
+  h_inf <= top of {v > b}; a subsolution s (<= 0 on the boundary) gives h_inf >= top of {s > b}. Then a limit theorem
+  (uniform interior C^{1,1} bounds, a.e. eventual stabilisation of Hessians in dGamma_3).
+* L6: build v_d and s_d from the model to finite depth (C^1 placeholder fills in unresolved gaps, with Hessians
+  strictly inside cl(Gamma_3) for v_d, outside int(Gamma_3) for s_d). **Every finite stage is a rigorous two-sided
+  bound on the switch ratio**, to compare with the current rigorous bracket [~1.342, sqrt2]. Route (ii), the restricted
+  scheme, was dropped.
+
 ## 2026-12-12 17:27Z (L6 2d84b48, NOTES 7.8): left-wall family consistent; top of supp(u* - b) is eta = h in the model
 
 * (Numerical, model only) Left-wall family (2, 1/k^2, c): C^1-consistent to depth 4 on [-1,0] and [-2,-1], integer
