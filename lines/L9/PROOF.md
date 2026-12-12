@@ -14,7 +14,7 @@ tau = the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.7148059167...), and
 
     h := (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699...,      2h = 1.3627941...
 
-**Main Theorem (conditional on the open inputs O1-O3 of sec. 6, and the cited results C1-C4).** Let
+**Main Theorem (conditional on ONE open input, (G2c-side) of sec. 6, and the cited results C1-C3).** Let
 H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). Then
 
     H_switch(W) / W  ->  2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      cap_rows(W) / W -> h      (W -> inf).
@@ -40,11 +40,10 @@ integer v >= 0 on the half-strip {1..W} x {1, 2, ...} with Lap v <= 1, data x(W+
 **e = Lap Ustar is the identity** [Lean, `Burning.lean`, `sandpile_identity`]: e is stable (0 <= e <= 3), equivalent to 0
 (`e_equiv_zero`: e = redLap Ustar over Z), passes Dhar's burning test (`identity_burns`), and is the unique stable
 configuration of the form Lap V (V integer, 0 off G) that passes it.
-* Caveat [cited, C4]: `Burns` asks for *some* legal order in which every site topples exactly once. That this is
-  equivalent to "the stabilisation of e + beta topples every site exactly once", and to recurrence in the Markov-chain
-  sense, is Dhar's theorem plus the abelian property (Dhar, PRL 64 (1990); textbook treatment in Holroyd-Levine-Meszaros-Peres-Propp-Wilson
-  2008; exact theorem numbers not checked here). These are not formalised. The Lean theorem is exactly the statement the burning
-  algorithm checks.
+* The burning test is the textbook one [Lean, L8 206e5e5, merge pending CI]: `least_action` (every stabilisation has
+  the same odometer) and `burns_iff_odometer_one` (for stable s: `Burns s` iff stabilising s + beta topples every site
+  exactly once). The link to Markov-chain recurrence (Dhar 1990) is the standard definition of the identity and is
+  not needed beyond this characterisation. (Former citation C4, now closed.)
 
 **Le Borgne-Rossin** Ustar >= B [Lean, `Identity.lean`, `Ustar_ge_B`; written proof L9 NOTES 1.1].
 
@@ -140,19 +139,19 @@ wall families; LPS fills of acute gaps; P0, Y0; band. The parameter h of the con
 
 | P | what is needed | status | where |
 |---|---|---|---|
-| P1 corners | sup \|Du*\| bounded near the corners | [proved] for Ford and wall pieces. Fills: by covariance (no uniqueness needed, 4.3). C^{1,1} on the fundamental annulus is conditional on O1-O3 | L10 6.5 (Prop. K: exact covariance u_n = u*[eps_n]), L9 NOTES 6.2 (Prop. C), 4.12 (Lemma B1) |
+| P1 corners | sup \|Du*\| bounded near the corners | [proved] for Ford and wall pieces. Fills: by covariance (no uniqueness needed, 4.3). C^{1,1} on the fundamental annulus is conditional on (G2c-side) | L10 6.5 (Prop. K: exact covariance u_n = u*[eps_n]), L9 NOTES 6.2 (Prop. C), 4.12 (Lemma B1) |
 | P1 walls | u* -> 0 on a dense set of wall points; Hessians bounded up to the walls | [proved] | L10 6.6 (touches dense, each touching piece has min 0); L10 6.5 (C1) |
 | P2 Farey contacts | gap = 0 at every contact | [proved] | L10 4.2 item 2a (L7 Lemma 4, exact moments; wall Thm 3) |
 | P2 acute gaps | C^1 across the fill | [cited C1(e)] + acuteness [proved] | LPS Thm 7.2; L10 Thm 2, Thm 3(c) |
-| P2 seam | Du* extends continuously to the seam | [proved given O1, O3, C1(d)] | L10 2.4 (oscillation O(dX + dY) via (G3) [proved]) |
-| P2 walls | C^1 up to the walls | [proved given O2, O3, C1(d)] | L10 3.2 |
+| P2 seam | Du* extends continuously to the seam | [proved given (G2c-side), C1(d)] | L10 2.4 (oscillation O(dX + dY) via (G3) [proved]) |
+| P2 walls | C^1 up to the walls | [proved given (G2c-side), C1(d)] | L10 3.2 |
 | P2-axis, eta = h | symmetric axis pieces; P0 - b = (eta - h)^2/2 | [proved] | L10 4.2 item 2e; L9 NOTES 4.13 |
 | P3 Ford / wall pieces | Hessian = centre of a band-packing circle (Ford circles tangent to x = 0, -2, 2) | [proved] that they are such centres (radius 1/k^2, tangent at 2p/k, Farey denominators); on dGamma_3 by [cited C1(a)] | L9 NOTES 4.11; L6 7(a) (1e-9 check) |
 | P3 integer pieces, band | elementary | [proved] (integer witnesses with a + b = 3; tr <= 3 lemma; diag(2,0) via T1 + T4) | L9 NOTES 4.6, 4.9, 4.5 (1a) |
 | P3 gasket pieces | Hessians on dGamma inside fills | [cited C1(e)] | LPS Thm 7.2 |
 | P4 | piece entries <= \|c\| + 3, and a compact K avoids levels below -N_K | [proved] | L10 4.2 item 4 |
-| P5 | seam is a 1-Lipschitz graph; fill arcs are convex Apollonian curves; walls are segments | seam [proved] (L10 Thm 1); arcs [cited C1(b)]; that N' consists of exactly these is O3 | L10 6.4 |
-| \|N'\| = 0 | unfilled area -> 0 | [proved given O1, O3] + LPS full measure inside fills [cited C1(f)] | L10 2.4, 3.2 |
+| P5 | seam is a 1-Lipschitz graph; fill arcs are convex Apollonian curves; walls are segments | seam [proved] (L10 Thm 1); arcs [cited C1(b)]; that N' consists of exactly these is (G4) = Lemma T given (G2c-side) | L10 6.4 |
+| \|N'\| = 0 | unfilled area -> 0 | [proved given (G2c-side)] + LPS full measure inside fills [cited C1(f)] | L10 2.4, 3.2 |
 | P6 | band below h, P0 above | [proved] by construction | L10 4.2 item 8 |
 
 ### 4.3 The LPS statements we actually use, and the Cor. 1.4 question
@@ -179,8 +178,8 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
   region Z: **only through (G4)**. Our patches are defined as the regions between consecutive fill arcs and seam or
   wall points. That they are connected, that their closures meet only at contacts, and that each U_i contains the LPS
   outer region next to Z (the degenerate Apollonian triangle between its arc and the two end tangents, Sec. 7.1) are
-  the tiling statement O3. They are not implied by the local data. (G2) with hexagons (O1, O2) gives the disjointness
-  of the Z's, the prerequisite.
+  the tiling statement (G4). They are not implied by the local data; L10 Lemma T (NOTES 9.2) derives them from
+  (G2c-side) + LPS (A).
 * Region: the fill lives in the hexagon Z, not in the contact triangle (orchestrator's correction, LPS Def. 5.7, Thm 7.1,
   Sec. 7.2). L10 6.2 [num]: hexagons convex and pairwise disjoint to depth 12; orchestrator's
   `analysis/check_lps_hexagons.py`: the chord rule holds exactly with L10's contacts, hexagons disjoint to depth 8.
@@ -202,34 +201,53 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
 
 ## 6. Open inputs and citations: the complete list
 
-**Open (not proved by anyone in this project):**
-* **O1 (G2), seam gaps, all depths.** The LPS gap regions (hexagons Z) of all Farey triples on the P side and on the
-  Y side are pairwise interior-disjoint and do not meet the seam.
-  * [num] depth 12 (L10 6.2), depth 8 (orchestrator).
-  * P side: reduced to two one-parameter pure-mode families (L10 sec. 5); a common separating direction is [num] at
-    9 values of r; proof [OPEN].
-  * Y side: the pure-mode reduction fails (Lam_Y changes sign between modes). Strategy (L11): Q = rho_0 tau^{2j} is
-    discrete (O4 entry), so the two-parameter cover becomes countably many one-parameter families (r, j), and large
-    |j| are perturbations of the pure modes. [OPEN]
-  * L11 is working on this.
-* **O2 (G2'), wall gaps.** L11 Theorem W [proved, exact rational arithmetic] for the **contact triangles** (pentagon
-  containment Pi(r)). [OPEN, probably small]: the same with the hexagons Z, since Z bulges beyond the contact triangle.
-  Either check that Z(r) fits in Pi(r) after the recursion, or enlarge Pi.
-* **O3 tiling, restated (orchestrator 18:24Z).** L10 Lemma T (L10 NOTES 7.4) proves (G4) from:
-  * (G2c), the closed form of (G2): closed fill regions pairwise disjoint except at shared contacts, none meeting the
-    seam or wall. This comes from O1/O2.
-  * (A): each fill region is compact convex, bounded by three Apollonian arcs [cited C1(b), (d)].
-  * (G3) [proved].
-  * (H-L'), adjacency of the fill corners at each contact (L10 7.3).
-  * a local side condition **(S)**: each fill region lies on the seam (wall) side of its outer pieces' chain
-    boundaries. [num]; L10/L11 to certify.
+**Open: exactly one input.**
 
-  So O3 = **(S)** (plus (H-L') as stated in L10 7.3), with (G2c) supplied by O1/O2.
-* **O4 Lam_Y != 0: CLOSED** [proved, L10 Theorem 4, NOTES 7.1, `lamY.py`, commit 8fa99e6]. The quantity
-  Q := rho (r + tau)/(r tau + 1) satisfies Q_L = Q/tau^2 and Q_R = tau^2 Q exactly. So Q = rho_0 tau^{2j} with
-  rho_0 = 0.7742 in (tau^-2, 1), hence Q != 1, Lam_Y != 0, and |Lam_Y|/Lam_P >= 0.127239. The orchestrator verified the
-  identity to 1e-60. Q being discrete also gives O1's Y side a strategy (countably many 1-D families (r, j); large |j|
-  perturbs the pure modes; L11).
+* **(G2c-side), all depths, four families** (seam P side, seam Y side, top wall, left wall): closed LPS hexagons of
+  distinct Farey triples meet only at shared contacts, and each hexagon lies strictly on its own side. L11 is
+  certifying it. Exact form in 6.1.
+  * Status [num]: depth 12 (L10 6.2), depth 8 (orchestrator).
+  * Walls: L11 Theorem W covers the contact triangles (pentagons Pi(r), exact rational); the hexagon version is pending.
+  * P side: reduced to pure modes (L10 sec. 5).
+  * Y side: discrete invariant Q = rho_0 tau^{2j} (L10 Thm 4) gives countably many 1-D families.
+
+**Closed since the first pass (for the record):**
+* O4 Lam_Y != 0 [proved, L10 Theorem 4, NOTES 7.1]: Q := rho(r + tau)/(r tau + 1) has Q_L = Q/tau^2, Q_R = tau^2 Q,
+  so Q = rho_0 tau^{2j} with rho_0 = 0.7742 in (tau^-2, 1), Q != 1, |Lam_Y|/Lam_P >= 0.127239.
+* (H-L') [proved, L10 NOTES 9.1, from Theorem 5's explicit rational hexagons].
+* (S) eliminated [L10 NOTES 9.2]: Lemma T now gives (G4) from (G2c-side) + LPS (A) alone.
+* C4 (burning test = stabilisation topples every site once) [Lean, L8 206e5e5, merge pending CI].
+
+### 6.1 What L11 must deliver (the exact form L10 Lemma T, NOTES 9.2, consumes)
+
+Notation:
+* Farey triple (a, m, b): a < b Farey neighbours in [n, n+1], n <= -1 (seam: c <= 0), m the mediant.
+* Z(a, m, b) := the closed convex hexagon conv{z_am, c_m', z_mb, c_b', z_ab, c_a'}, built from the three contacts
+  z_am, z_mb, z_ab of the outer pieces and the apexes c_i (intersection of outer piece i's two end tangents).
+  * Explicit form: L10 Theorem 5 and NOTES 8, H(r) in Theorem 2's frame, apexes c_a = (-1, -r), c_m = (r-1, -2(r+1)),
+    c_b = (r, -1), scaled and translated by the node's (dX, dY) data (Lam_P for P, Lam_Y for Y, Dw for walls).
+* f: the seam graph (L10 Thm 1).
+
+**Statement (G2c-side).** For each of the four families F in {seam-P, seam-Y, top wall, left wall}:
+1. (disjointness) for distinct Farey triples t != t' of F (any unit intervals, any depths), Z(t) cap Z(t') is empty
+   if t and t' share no contact point, and equals that single point if they share one (fill(a, m, b) shares z_ab with
+   its parent triple, z_am with (a, a (+) m, m) and z_mb with (m, m (+) b, b); no other pairs share a contact);
+2. (side) every Z(t) lies in the open region of its family:
+   * seam-P: {0 < xi < 1/2, eta > f(xi)} (below the seam, eta down);
+   * seam-Y: {0 < xi < 1/2, 0 < eta < f(xi)};
+   * top wall: {eta > 0};
+   * left wall: {xi > 0}.
+
+   (Hexagons touching the seam or wall at a vertex would violate "strictly". Contacts are strictly inside, cusps sit at
+   seam points or wall touches, and those are not hexagon points.)
+
+Checks when L11's statement arrives:
+* it is about the hexagons Z, not the contact triangles;
+* it covers all depths and all unit intervals [n, n+1] (cross-interval disjointness included, as in Theorem W's strip
+  argument);
+* both seam sides, with the Y side for all j in Q = rho_0 tau^{2j} (both signs of Lam_Y);
+* the "only at shared contacts" clause is in closed form (meeting exactly in the contact, not just disjoint interiors);
+* "strictly on its side" is open-region containment.
 
 **Cited (published, used as stated; we have the orchestrator's reading of the PDFs, not our own):**
 * **C1 Levine-Pegden-Smart, GAFA 2017 (arXiv 1208.4839):**
@@ -246,10 +264,10 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
 * **C2 Crandall-Ishii-Lions 1992**, Lemma 3.1, Theorem 3.2, sec. 2 (jets); Lemma A.3 (Jensen), only if C1(c) is not used.
 * **C3 Federer 2.10.25** (Eilenberg's inequality): for E with H^1(E) < inf, the number of points of E on a.e. line in a
   fixed direction is finite. Standard geometric measure theory.
-* **C4 Dhar 1990, abelian property / burning test** (sec. 1 caveat). Standard. It links the Lean `Burns` to the textbook
+* (C4, Dhar / abelian property: now closed in Lean, see sec. 1.) Previously: it linked the Lean `Burns` to the textbook
   definition of recurrence.
 
-**Numerical-only inputs remaining in the chain:** none besides O1, O2-hexagon and (S) in O3 (all numerically verified). All other [num] items in L6/L10 are cross-checks, not inputs.
+**Numerical-only inputs remaining in the chain:** only (G2c-side), verified numerically to depth 12. All other [num] items in L6/L10 are cross-checks, not inputs.
 
 **Not needed:** the seam laws as hypotheses (u* is defined by the construction; its h is the closed form by
 `centre_closure`); a convergence rate; C^{1,alpha} up to the boundary; Cor. 1.4's uniqueness; Kaiser-type rigidity;
