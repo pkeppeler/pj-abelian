@@ -17,10 +17,12 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 92ed2b6 merged (CI 49015339569), 256 theorems: switch_ratio_of_construction hypothesis-free (unit-interval closed-form moments taken as definitions); idle |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | revising PROOF sec. 6 after referee 2 (open list, tags, corner route, issues 3/6/7) |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 92ed2b6 merged (CI 49015339569), 256 theorems; asked: lam K = tau^2 and the I_X(0), I_Y(0) identities (ledger row D0) |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 171fef2 merged: PROOF.md final retag (Step D ledger, sec. 7 referee checklist, "complete modulo referee") |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 7d862c5 merged: S1-S4 statement (12.5) and critical read of L11 4.2 (12.6, one gap, closed by L11); idle |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | e1e4449 merged: S1-S4 certified on real set, cross-family contacts certified, (2)-for-Y xi>0 added; all reruns identical; idle |
+| R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | referee 3a: written glue of Step D (PROOF sec. 7 items 1, 3-6) |
+| R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | referee 3b: certificate scripts vs objects (PROOF sec. 7 item 2) |
 
 ---
 

@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:08Z (orchestrator): PROOF.md retagged (L9 171fef2); referee 3 launched as two independent sessions
+
+- L9's PROOF.md now has one Step D ledger, about 40 rows. Each row gives the input, its status (Lean / cert / written / cited), file and section, script and log, and commit. The header reads "complete modulo referee". Sec. 7 lists the hand-written steps by risk.
+- Two fresh referees, each in its own cloud session, given the files and not our conclusions:
+  - R3a (`claude/referee-3a`): the written glue. Lemma G, Y-side (2), (II) from S1-S4, the F reduction, Lemma T.
+  - R3b (`claude/referee-3b`): every cert row. Object match against L10's definitions with independent code, covering of all real nodes, statement match (strict/closed/sides), certifier soundness with mutation tests, and the induction "every node is an instance".
+- L8 has been asked to formalise lam K = tau^2 and the two moment identities. This is the only "written" part of ledger row D0.
+
 ## 2026-12-12 21:04Z (L11 18ddd60, 0525507/f49074c, e1e4449; L10 7d862c5; orchestrator reruns): every listed input of the tiling proof is now certified
 
 - **Y-side (II), S1-S4: all 96 strict relations certified on the real parameter set** (`lines/L11/ystrict_proof.py`, NOTES 3.8). It uses L10's covering: region j <= -3, curves j = -2..3, region j >= 4.
