@@ -1,0 +1,2 @@
+guess for 9600x14400 from 4800x7200 ready in 11s
+[W=9600 H=14400 margin 2880] 9600x14400 (quarter 4800x7200): start had 551869 negative cells; 57359695929 topplings; odometer min 0 mean 1659.7 max 3327; final range [0,3]; burning test FAIL => NOT the identity (guess overshot); cpu 531.6s (run 536s, total 536s)

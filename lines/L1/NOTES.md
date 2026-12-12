@@ -1,0 +1,56 @@
+# L1 notes: large grids and precise constants
+
+Running log, newest results at the bottom of each section. "Verified" = burning test PASS in the quarter
+domain on Lap(integer U0) (see qid.c), which by symmetry is the full burning test.
+
+## 1. Quarter-symmetric solver (done, verified)
+
+* `qid.c`: stabilises Lap(U0) on orbit representatives (Wq = ceil(W/2), Hq = ceil(H/2)) with mirror
+  transfers (even L: self-loop on the last rep; odd L: centre receives 2q from c-1, sends q back), then
+  the burning test in the quarter. Writes the quarter identity and the exact potential U = U0 + odometer.
+* `qpipe.py`: quarter Poisson (DST-I axis by axis on the symmetric extension, odd modes only, memory a few
+  quarter arrays), quarter Laplacian, bilinear coarse density, margin loop.
+* `validate.py` (result in `validate_result.json`): qid == fastid == brute cell for cell, and U exact, on
+  30x45, 31x45, 30x47, 31x46, 1x1, 2x3, 3x2, 57x80, 80x120, 101x137, 120x163, 151x226 (all parity
+  combinations). A +1 overshoot of U0 at one symmetric orbit is rejected in every case. Quarter Poisson
+  agrees with the full DST solve to 2e-12.
+* Pipeline reproduces the stored verified 2400x3600 and 4800x7200 identities cell for cell.
+
+## 2. Guesses, cost
+
+* Speed: ~1.1e8 topplings/s single core (stack-based, multi-toppling). 4800x7200: 88 s, 1.05e10 topplings,
+  ~1.2 GB peak. Cost ~ (quarter cells) x (mean odometer) and the mean odometer ~ margin - mean(guess err).
+* Raw guess error (Poisson of the bilinear coarse density minus exact U):
+  - doubling 1200->2400: max 629 (0.262 W), mean 247, min -112; 2400->4800: max 1361 (0.284 W).
+  - The correction learned at the previous doubling does not transfer: subtracting lam * upsampled d gives
+    residual spread 765 (lam 1) .. 1210 (lam 4) vs raw 741 at 2400. Scaling the coarse exact U directly
+    (s^2 U_c(x/s)) has the same O(W) error; Richardson extrapolation in W is worse (error not smooth in W).
+  - The error is piecewise affine with kinks along patch boundaries (misplaced pieces, O(1) cells).
+  - Ratio matters a lot: 4800->5000 (x1.04) max 382 (0.076 W); 4800->6000 (x1.25) max 659 (0.110 W),
+    min -1328; 4800->3600 (x0.75) max 325, mean -651.
+  - => chains of ~x1.2 steps with margin ~0.14 W (`chain.sh`), instead of doublings with 0.30 W.
+* 9600 with margin 0.30 W (2880) from 4800 overshot (536 s wasted), retried at 4032.
+
+## 3. Measurement definitions (measure.py) and a caveat
+
+* cap = rows above the central full-width band of 2s (as sandpile.core.cap_rows).
+* The Y0 = (1,2,0) and P0 = (2,1,0) regions are split by single-row lattice defect lines into sub-pieces
+  whose linear parts differ by one lattice unit. "Largest component" fits (legacy seam.py) can therefore pair
+  pieces that do not touch: gap 108 (W=2400) to 1288 (W=4800) lattice units. Fix: fit the 6 largest
+  components of each Hessian class and take the P/Y pair with minimal |gap|. Exact contacts then have
+  |gap| ~ 1e-7 lattice units and the contact point is always at half-integer lattice coordinates.
+  Non-touching cases (min gap >= 1 lattice unit) are kept in the table but excluded from fits.
+* beta_crease = (last Y0 row above the P0 run on the centre column + 1.5)/(W+1). Equal to S_eta(0) of
+  the exact contact whenever it exists (all W >= 3000 so far).
+* At some widths a segment with dyy = 1 that is not P0 (a (1,1,0) needle) sits between Y0 and P0 on the
+  centre column: 107 rows at W = 2400 (P0 and Y0 do not touch, min gap 108), 182 rows at W = 5401,
+  1-2 rows elsewhere. Non-monotone in W.
+* Odd W: at the exact centre column Y0 has period-2 dxx (0/2), so the crease uses dyy only; the touching
+  sub-pieces are then just off the centre column (S_xi(0) = 0.49983 at W = 3001).
+* The P0 vertex (y0_fit) of the sub-piece touching Y0 is always exactly cap +- 0.5 cells: it carries no
+  information beyond the integer cap. Not used as an independent estimator.
+
+## 4. Check of the brief's cap fit
+
+* Brief: cap = 0.68147 W + 0.77 (W >= 840), ratio 1.36294. Ordinary least squares on the same ten points
+  (840 ... 7200) gives **cap = 0.681425 W + 0.855**, ratio 1.362850. The brief's number does not reproduce.

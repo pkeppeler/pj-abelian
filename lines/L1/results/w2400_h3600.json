@@ -184,22 +184,5 @@
  "y0_fit": 0.6815910037484467,
  "y0^2+beta^2": 0.5000846516646663,
  "ratio_cap": 1.3633333333333333,
- "run": {
-  "margin": 700.0,
-  "tries": 1,
-  "seconds": 8.161428451538086,
-  "last": "2400x3600 (quarter 1200x1800): start had 34401 negative cells; 978971087 topplings; odometer min 71 mean 453.2 max 812; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 8.1s",
-  "guess_seconds": 0.2567627429962158,
-  "guess_err_max": 629.280492167687,
-  "guess_err_mean": 247.27281997893317,
-  "guess_err_min": -111.9151953139808,
-  "measure_seconds": 0.39881277084350586,
-  "total_seconds": 8.826848030090332,
-  "maxrss_self_MB": 184.671875,
-  "maxrss_children_MB": 133.015625
- },
- "coarse": [
-  1200,
-  1800
- ]
+ "run": "stored identity (data/identities), exact_U"
 }

@@ -103,9 +103,9 @@ def measure(eq, Uq, W, H, nmax=2, k=8, frac=0.62):
             y -= 1
         out["crease_first_P0_row"] = y
         yy = y - 1
-        while not (dxx[yy] == 1 and dyy[yy] == 2):
+        while yy > 0 and dyy[yy] != 2:   # Y0 has dyy = 2 (dxx is period-2 at the exact centre when W is odd)
             yy -= 1
-        out["crease_last_Y0_row"] = yy   # rows strictly between: (1,1,0) segment (finite-size)
+        out["crease_last_Y0_row"] = yy   # rows strictly between: dyy = 1 but not P0, e.g. (1,1,0) (finite-size)
         out["beta_crease"] = (yy + 1.5) / L
         out["centre_profile"] = _runs(dxx, dyy, out["cap"] + 2 if out["cap"] else len(col) - 1)
     # piece fits in the top-left N x N block
