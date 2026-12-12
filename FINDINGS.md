@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:19Z (L8 f3de583, CI 49026868299 green): ledger row D0 is now fully Lean
+
+- `Construction.lean` adds `lam_mul_K` (lam K = tau^2, proved by linear_combination with (3 tau + 1)/7 times the cubic; checked by hand), `lam_ratio_eq` and `mu_ratio_eq`.
+- With the existing `IX0_eq`, `IY0_eq` and `mu_mul`, the centre closure of the construction (h = closed form) has no written step left. 259 theorems, standard axioms only. Merged by exact SHA after green CI.
+- PROOF.md row D0 still says "Lean + written". It will be retagged in the post-referee pass.
+
 ## 2026-12-12 21:08Z (orchestrator): PROOF.md retagged (L9 171fef2); referee 3 launched as two independent sessions
 
 - L9's PROOF.md now has one Step D ledger, about 40 rows. Each row gives the input, its status (Lean / cert / written / cited), file and section, script and log, and commit. The header reads "complete modulo referee". Sec. 7 lists the hand-written steps by risk.
