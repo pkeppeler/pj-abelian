@@ -21,3 +21,11 @@ left-wall box n=-10: v_n=0.000853 Dv=0.000788 X(c)/2=0.000788 at c=-6357/661: be
 left-wall box n=-11: v_n=0.000444 Dv=0.000410 X(c)/2=0.000410 at c=-10957/1032: below seam: True
 Y unit-interval strip [-1,0]: xi+eta in [0.36187, 0.68873] vs (X(n), X(n+1)) = (0.35822, 0.68894)
 Y unit-interval strip [-2,-1]: xi+eta in [0.18816, 0.35822] vs (X(n), X(n+1)) = (0.18626, 0.35822)
+B4 n=-1 Y: z = [0.395551 0.208898] (wall copy [0.395551 0.208898]); seam rays [-0.707107 -0.707107], [-0.707107  0.707107]; wall rays [-0.707107 -0.707107], [ 0.707107 -0.707107]; overlap area 0.0e+00; shared segment length min(|z c_a|) = 0.0080
+B4 n=-1 P: z = [0.35822  0.502287] (wall copy [0.35822  0.502287]); seam rays [-0.707107 -0.707107], [ 0.707107 -0.707107]; wall rays [-0.707107 -0.707107], [-0.707107  0.707107]; overlap area 0.0e+00; shared segment length min(|z c_a|) = 0.0629
+B4 n=-2 Y: z = [0.223983 0.134238] (wall copy [0.223983 0.134238]); seam rays [-0.707107 -0.707107], [-0.707107  0.707107]; wall rays [-0.707107 -0.707107], [ 0.707107 -0.707107]; overlap area 0.0e+00; shared segment length min(|z c_a|) = 0.0136
+B4 n=-2 P: z = [0.160641 0.242856] (wall copy [0.160641 0.242856]); seam rays [-0.707107 -0.707107], [ 0.707107 -0.707107]; wall rays [-0.707107 -0.707107], [-0.707107  0.707107]; overlap area 0.0e+00; shared segment length min(|z c_a|) = 0.0233
+B4 n=-3 Y: z = [0.1197   0.074328] (wall copy [0.1197   0.074328]); seam rays [-0.707107 -0.707107], [-0.707107  0.707107]; wall rays [-0.707107 -0.707107], [ 0.707107 -0.707107]; overlap area 0.0e+00; shared segment length min(|z c_a|) = 0.0087
+B4 n=-3 P: z = [0.078997 0.123037] (wall copy [0.078997 0.123037]); seam rays [-0.707107 -0.707107], [ 0.707107 -0.707107]; wall rays [-0.707107 -0.707107], [-0.707107  0.707107]; overlap area 0.0e+00; shared segment length min(|z c_a|) = 0.0104
+B4 n=-4 Y: z = [0.062812 0.039449] (wall copy [0.062812 0.039449]); seam rays [-0.707107 -0.707107], [-0.707107  0.707107]; wall rays [-0.707107 -0.707107], [ 0.707107 -0.707107]; overlap area 0.0e+00; shared segment length min(|z c_a|) = 0.0048
+B4 n=-4 P: z = [0.040274 0.063402] (wall copy [0.040274 0.063402]); seam rays [-0.707107 -0.707107], [ 0.707107 -0.707107]; wall rays [-0.707107 -0.707107], [-0.707107  0.707107]; overlap area 0.0e+00; shared segment length min(|z c_a|) = 0.0051
