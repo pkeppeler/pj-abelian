@@ -400,3 +400,27 @@ a lattice boundary layer (O(1) rows, or o(L)) decides whether u* as "pieces + ta
   tangency tree above must be replaced by contacts on the wall itself.
 Either way, **criterion item 2 at the walls is the open point**. The seam side (P/Y families, interior
 triangles) passes every check made.
+
+### 7.3 Y_n does reach the wall (thickness of the wall layer at the touch points)
+
+`ustar/touchdepth.py`: Y_n = (1, 2, n) is an integer quadratic, so its cells are detected exactly
+(dxx = 1, dyy = 2, |dxy| = |n| on a 3 x 3 block). The table gives the minimum depth of the Y_n patch over
+columns within 0.01 L of the closed-form touch point xi_n, as rows (depth/L) and the column where it is attained.
+
+| W | Y_-1 (xi_n = 0.29110) | Y_-2 (0.15686) | Y_-3 (0.08156) |
+|---|---|---|---|
+| 1200 | 7 (0.0058) at 0.29059 | 7 (0.0058) at 0.15654 | 10 at 0.08077 |
+| 2400 | 13 (0.0054) at 0.29030 | 12 (0.0050) at 0.15618 | 7 at 0.08205 |
+| 4800 | 8 (0.0017) at 0.29098 | 13 (0.0027) at 0.15643 | 12 at 0.08186 |
+| 7200 | 15 (0.0021) at 0.29079 | 14 (0.0019) at 0.15651 | 13 at 0.08221 |
+
+The gap between Y_n and the wall stays at 7-15 rows while L grows sixfold, so depth/L -> 0. The touch column
+agrees with the closed form to <= 7e-4. So **Y_n touches the wall in the continuum, at the predicted point**
+(S2c, the input of the integer wall laws, confirmed directly), and the degenerate layer is a lattice boundary
+layer, at least at the touch points.
+
+That makes the failure in 7.2 sharper. The wall Ford pieces next to Y_n (W_{-3/4}, W_{-5/4}, ...) exist in the
+data, but tangency with both Farey parents puts their contact points above the wall. Either their contacts with
+Y_n and the neighbouring wall piece lie on the wall itself (a boundary contact, not an interior tangency), or
+the Farey-parent assignment near a wall-touch point differs from the LPS strip picture. Open; this is the item
+that blocks "u* C^1 everywhere" (criterion 2 of 7.1) at the walls.
