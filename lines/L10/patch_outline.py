@@ -13,10 +13,10 @@ Usage: python3 patch_outline.py [a_num a_den b_num b_den] [chain_len]"""
 import json, sys
 import numpy as np
 from fractions import Fraction as Fr
-from l10core import Seam, gap
+from l10core import SeamPath, gap
 from lps_check import circ, med
 from lps_check2 import tangent_line_intersect
-s = Seam(14)
+s = SeamPath()
 def ang(v): return np.arctan2(v[1], v[0])
 def arc(p1, c, p2, depth=7):
     if depth == 0: return [p1, p2]

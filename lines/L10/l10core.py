@@ -108,3 +108,48 @@ def crit(p):
 
 def gap(p, q):
     return crit(sub(p, q))
+
+
+class SeamPath(Seam):
+    """Same data as Seam, but any Farey point is computed on demand by descending its Stern-Brocot path
+    (exact closed-form interval integrals; O(depth) per point). Use for deep chains."""
+    def __init__(self):
+        Seam.__init__(self, D=1)
+        self.cache = {}
+    def _unit(self, c):
+        """c in [-1, 0]: returns k, X, Y, IX, IY, IX2, IY2."""
+        if c in self.cache: return self.cache[c]
+        a, b = Fr(-1), Fr(0); ka, kb = 1, 1
+        Xa, Xb, Ya, Yb = X0 * LAM, X0, Y0 * MU, Y0
+        IX, IY, IX2, IY2 = self.pts[Fr(-1)][3:7]
+        if c == a: res = (1, Xa, Ya, IX, IY, IX2, IY2)
+        else:
+            while True:
+                if c == b:
+                    # integral over [a, b]
+                    r = kb / ka; L = float(b - a); dX, dY = Xb - Xa, Yb - Ya
+                    mX, mY = Xa + thX(r) * dX, Ya + thY(r) * dY
+                    res = (kb, Xb, Yb, IX + L * mX, IY + L * mY, IX2 + L * (vX(r) * dX * dX + mX * mX),
+                           IY2 + L * (vY(r) * dY * dY + mY * mY))
+                    break
+                r = kb / ka
+                m = Fr(a.numerator + b.numerator, a.denominator + b.denominator); km = ka + kb
+                Xm, Ym = Xa + sX(r) * (Xb - Xa), Ya + sY(r) * (Yb - Ya)
+                if c <= m:
+                    b, kb, Xb, Yb = m, km, Xm, Ym
+                else:
+                    rL = km / ka; L = float(m - a); dX, dY = Xm - Xa, Ym - Ya
+                    mX, mY = Xa + thX(rL) * dX, Ya + thY(rL) * dY
+                    IX += L * mX; IY += L * mY
+                    IX2 += L * (vX(rL) * dX * dX + mX * mX); IY2 += L * (vY(rL) * dY * dY + mY * mY)
+                    a, ka, Xa, Ya = m, km, Xm, Ym
+        self.cache[c] = res
+        return res
+    def at(self, c):
+        c = Fr(c); n = 0
+        while c < -1: c += 1; n += 1
+        k, X, Y, IX, IY, IX2, IY2 = self._unit(c)
+        if n:
+            X, Y, IX, IY = X * LAM ** n, Y * MU ** n, IX * LAM ** n, IY * MU ** n
+            IX2, IY2 = IX2 * LAM ** (2 * n), IY2 * MU ** (2 * n)
+        return k, (X + Y) / 2, (X - Y) / 2, (IX + IY) / 2, (IX - IY) / 2, (IX2 - IY2) / 4

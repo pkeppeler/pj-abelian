@@ -742,3 +742,23 @@ monotonically through exactly 2 pi, with all corner angles <= pi. Such a curve b
 (The same argument with the outer degenerate triangles added back gives the convexity of Z, LPS Thm 7.1.) Lemma T uses
 only that R, i.e. the closed fill, is a compact set bounded by the three arcs, and that it is connected. Convexity is
 used only in the 9.2 step "fill ∩ l = {z}", where R in Z is enough.
+
+### 10.3 Shape of the P_m cusp at S(m): logarithmic, not power-law  [num + heuristic]
+
+`l10core.SeamPath` computes any Farey point exactly by descending its Stern-Brocot path, so chains of depth 30+ are
+cheap. `patch_outline.py` now uses it. `patch_outlines_-1_0.json` was regenerated with 30 chain steps per side.
+Width of the model P_{-1/2} patch at depth delta below S(-1/2) (horizontal cut of the outline):
+
+| delta | 1e-2 | 1e-3 | 1e-4 | 1e-5 | 1e-6 | 1e-7 |
+|---|---|---|---|---|---|---|
+| width/delta | 0.294 | 0.181 | 0.133 | 0.106 | 0.088 | 0.076 |
+| (width/delta) ln(1/delta) | 1.35 | 1.25 | 1.22 | 1.217 | 1.216 | 1.218 |
+
+So **width ~ 1.22 delta / ln(1/delta)**: the boundary is tangent to xi = S_xi(m) (a cusp in the sense of zero angle), but
+it is only logarithmically thinner than a wedge. Heuristic: the chain contacts sit at heights v_j ~ C q^j with
+horizontal offsets ~ v_j / r_j and r_j ~ j, so width ~ 2 ln(1/q) delta / ln(1/delta); q ~ lam gives 1.31.
+Consequence for data (L6 sec. 16): over any finite window the P_m patch looks like a wedge whose apparent slope
+decreases slowly as smaller delta is resolved. That matches L6's 0.31 (W = 4800) -> 0.20 (W = 7200) and the
+"linear, exponent 0.9-1.0" fit. Two widths cannot distinguish this from a corner. The prediction to test is the
+1/ln(1/delta) drift of width/delta, e.g. by overlaying the outline. Y_m: smooth horizontal boundary, no pinch
+(confirmed by L6).
