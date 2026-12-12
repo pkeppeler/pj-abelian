@@ -396,3 +396,175 @@ Hence c/n -> h_inf, and c/W -> h_inf. By T4, H_switch(W)/W = (2c + 2)/W -> 2 h_i
   1.011, decreasing with W: 1.10, 1.057, 1.031, 1.021, 1.011 for W = 50 .. 600). So M(y0) ~ (h n - y0)^2/2: the
   quadratic growth of the P0 piece (v_etaeta = 1) right up to the band, matching the barrier's curvature. Not needed
   for the proof; it says the bound of Lemma 3.1 is asymptotically tight, not just sufficient.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 4. T2, analytic side: when is an explicit u the viscosity solution?
+
+Orchestrator's task (17:23Z): give the cleanest sufficient condition, say what extra structure of the piece
+decomposition makes it hold, and say what is needed at walls and corners. The construction and its numerics stay
+with L6. Notation: Omega = (0,1) x (0, rho), rho = 3/2 (any rho > sqrt2 works, sec. 2.7). "D^2u(x) in dGamma_3" means
+D^2u(x) in cl(Gamma_3) and D^2u(x) not in int Gamma_3.
+
+### 4.1 Verification theorem  [proved, modulo Jensen's lemma = CIL Lemma A.3]
+
+**Theorem V.** Let u in C(cl Omega) with u = 0 on dOmega, u in W^{2,inf}_loc(Omega) (equivalently Du locally
+Lipschitz in Omega), and D^2u(x) in dGamma_3 for a.e. x in Omega. Then u is a viscosity solution, so by T1 it is the
+scaling limit: u = lim u_n, and (T3) c(W)/W -> sup{eta : (u - b)(., eta) is not identically 0}.
+
+Proof. Two order facts: cl(Gamma_3) is downward closed (G1), and the complement of int Gamma_3 is upward closed
+(if B >= A and B in int Gamma_3, then a ball around B lies in Gamma_3 and A + E <= B + E puts a ball around A
+in Gamma_3). Both sets are closed. u is twice (Peano) differentiable a.e. (Rademacher applied to Du), with
+pointwise Hessian = the a.e. weak Hessian.
+* Subsolution. phi in C^2 touches u from above at x0; WLOG strictly on cl B(x0, r). u - phi is semiconvex near x0
+  (u in C^{1,1}, phi in C^2). Jensen's lemma: for small delta, the set K of points x in B(x0, r) at which
+  u - phi + p.x has a local max for some |p| <= delta has positive measure. So K contains a point x where u is twice
+  differentiable and D^2u(x) is not in int Gamma_3. At that local max, D^2u(x) <= D^2phi(x). By upward closedness,
+  D^2phi(x) is not in int Gamma_3. Let r, delta -> 0: such x -> x0, D^2phi(x) -> D^2phi(x0), and the complement of
+  int Gamma_3 is closed. So D^2phi(x0) is not in int Gamma_3.
+* Supersolution. phi touches from below: phi - u has a local max and is semiconvex (u is semiconcave). The same
+  argument gives D^2phi(x) <= D^2u(x) in cl(Gamma_3), so D^2phi(x) in cl(Gamma_3) (downward closed), and in the
+  limit (closed) D^2phi(x0) in cl(Gamma_3).
+* Boundary: u = 0 on dOmega by hypothesis. T1's uniqueness concludes. []
+
+Degenerate ellipticity costs nothing: only the two order facts and closedness are used. Nothing is assumed at the
+corners or walls beyond continuity up to dOmega with zero values (W^{2,inf} is required only on compact subsets of
+the open rectangle).
+
+### 4.2 Why "C^1 + quadratic pieces of full measure" is not enough  [example; one input recon]
+
+1-D obstruction: F(s) = int_0^s Cantor(t) dt is C^1, F'' = 0 a.e., but F' has a Cantor part. 2-D version for our
+equation: u = b(xi) + kappa F((xi + eta)/sqrt2) is C^1 with D^2u = diag(2, 0) in dGamma_3 a.e. At s0 = 1/4 (= 0.020202..._3, a two-sided
+accumulation point of the Cantor set, self-similar under s -> 1/4 + (s - 1/4)/9 with Cantor(s) scaled by 1/4), the
+mean increase of Cantor on [s0, s] is of order |s - s0|^{log 2/log 3} on both sides, so F lies above its tangent by >= M(s - s0)^2/2
+locally, for every M. So phi = b + kappa(tangent + M(s - s0)^2/2) touches from below with
+D^2phi = diag(2, 0) + kappa M e e^T, e = (1,1)/sqrt2. In the brief's coordinates z = (2, kappa M), t = 2 + kappa M,
+and m(2, z2) = 0 for small z2 (the line x = 2 of the band packing): D^2phi is not in cl(Gamma_3), so u is not a
+supersolution. [The value m(2, small) = 0 uses the LPS description cl(Gamma_3) = {t <= 2 + m(z)} (L6 sec. 2, numerical
+check of the normalisation); not proved here.] So Theorem V genuinely needs W^{2,inf}, i.e. no singular part in D(Du).
+
+### 4.3 Lemma R: W^{2,inf} from a piece decomposition  [proved]
+
+**Lemma R.** Let u in C^1(Omega). Suppose Omega = (union of disjoint open sets D_j) union N', and fix two linearly
+independent directions e1, e2. Assume for every compact K in Omega there is C_K with:
+(i) |Du(x) - Du(y)| <= C_K |x - y| whenever the segment [x, y] lies in D_j cap K for one j;
+(ii) for i = 1, 2 and a.e. line l in direction e_i, N' cap l cap K is countable.
+Then Du is Lipschitz on every compact parallelogram P in Omega with sides parallel to e1, e2, with constant
+kappa C_P (kappa depends only on the angle between e1 and e2). Hence u in W^{2,inf}_loc(Omega). If moreover |N'| = 0
+and on each D_j the a.e. Hessian lies in dGamma_3, then all hypotheses of Theorem V hold in Omega.
+
+Proof. 1-D fact: if f is continuous on [a, b] and D^+f(t) := limsup_{s -> t+} (f(s) - f(t))/(s - t) <= 0 for all t
+outside a countable set E, then f is nonincreasing. [Suppose f(b) - f(a) = delta > 0. Put eps = delta/(2(b - a)) and
+F(t) = f(t) - f(a) - eps(t - a). Then F(a) = 0 and F(b) = delta/2. Pick y in (0, delta/2) outside the countable set
+F(E), and t* = sup{t : F(t) <= y}. Then t* < b, F(t*) = y, so t* is not in E, and F > y on (t*, b]. Hence
+D^+F(t*) >= 0, i.e. D^+f(t*) >= eps > 0. Contradiction.]
+Take a line l = {x + t e1} meeting P in a segment, with N' cap l cap P countable (a.e. line, by (ii)). Let
+g(t) = Du(x + t e1). At t with x + t e1 outside N', the point lies in some open D_j; a small segment around it lies
+in D_j cap K, so by (i) limsup_{s -> t} |g(s) - g(t)|/|s - t| <= C |e1|. For any unit nu, apply the 1-D fact to
+t -> +-<g(t), nu> - C|e1| t. This gives |g(s) - g(t)| <= C |e1| |s - t| on l cap P. Continuity of Du extends this
+from a.e. line to every line in direction e1 meeting P; likewise for e2. For x, y in P, go from x along e1 to a
+point z and then along e2 to y, staying in P. Then |x - z| + |z - y| <= kappa |x - y|. []
+
+### 4.4 What the piece structure of u* must provide (application of Lemma R)
+
+Take e1 = vertical and e2 = a direction of slope 2 (any two directions steeper than 45 degrees). Expected
+decomposition: D_j = the open P_c/Y_c/integer pieces, the open acute LPS triangles (filled by Apollonian
+triangulations), the wall-layer pieces and triangles, the band and its reflection; N' = the seam curve, triangle
+edges, contact points, crease lines, and the line eta = h. Then:
+* Countably many segments and points meet a.e. line in a countable set.
+* **The seam must not be "Cantor-like" for lines in e1, e2.** It suffices that the seam is a 1-Lipschitz graph
+  eta = f(xi): then it meets every line steeper than 45 degrees in at most one point. Numerically it is.
+  `S_xi` is strictly increasing in c, and the chord slopes between consecutive Farey seam points lie in [-1, 1] at
+  depths 4, 6, 8 (range -0.999 .. 1.000 at depth 8 on [-1, 0]; L6's `seam.py`, run by L9). Structural reason
+  (conjectural): P_c - Y_c = ((xi - S_xi)^2 - (eta - S_eta)^2)/2k^2 vanishes on the two 45-degree lines through S(c),
+  so a seam built from P/Y contacts stays in the cones |d eta| <= |d xi|. Consequence: the seam is rectifiable.
+  Total variation of S_eta on [-1, 0] is 0.228 at depth 8, below the S_xi span 0.293. The polygonal length on
+  [-1, 0] grows 0.3546, 0.3629, 0.3691, 0.3750, 0.3796 over depths 4..8 and is bounded by sqrt2 * 0.293 = 0.415.
+* Inside each LPS triangle, W^{2,inf} with Hessians in dGamma_3 must come from LPS (Thm 1.3 / 7.2: piecewise-quadratic
+  C^{1,1} fillings with Hessians on the packing). [recon: I have not seen the proof; the constant in (i) is then the
+  max piece Hessian, which is bounded on compacts away from the corners.]
+
+### 4.6 One-sided version (Lemma V) and finite objects  [proved, modulo Jensen]
+
+**Lemma V.** Let v in C^{1,1}_loc(Omega) be continuous on cl Omega.
+(a) If D^2 v in cl(Gamma_3) a.e., then v is a viscosity supersolution in Omega.
+(b) If D^2 v is not in int Gamma_3 a.e., then v is a viscosity subsolution in Omega.
+Proof: the two bullets of the proof of Theorem V, each separately (each uses only its own one-sided a.e. condition
+and its own order fact). Degenerate ellipticity causes no trouble. []
+
+**Lemma M (finite min / max, no regularity needed).** If locally v = min_i q_i, a finite min of C^2 functions with
+D^2 q_i in cl(Gamma_3) everywhere (e.g. quadratics with Hessian in cl Gamma_3), then v is a supersolution. If locally
+s = max_i q_i with D^2 q_i never in int Gamma_3, then s is a subsolution.
+Proof. If phi touches min_i q_i from below at x0 and q_j is active at x0, then phi <= v <= q_j with equality at x0, so
+phi touches q_j from below and D^2 phi(x0) <= D^2 q_j(x0) in cl Gamma_3. Max: phi >= s >= q_j, so
+D^2 phi(x0) >= D^2 q_j(x0), which is not in int Gamma_3, and the complement of int Gamma_3 is upward closed. []
+So concave creases are allowed in supersolutions and convex creases in subsolutions. A C^1 finite piecewise-quadratic
+v with pieces bounded by finitely many algebraic curves is C^{1,1}_loc by Lemma R (an algebraic curve of bounded degree
+meets a.e. line in boundedly many points), so Lemma V applies to it too.
+
+**Continuum obstacle [proved].** u >= b on cl Omega, b = xi(xi - 1): U_n >= B (Prop. 1.1), so
+u_n(xi, eta) >= B(round(n xi))/n^2 -> b uniformly, hence u = lim u_n >= b.
+
+**Corollary (rigorous two-sided bounds from finite objects).** Let u be the T1 solution (rho = 3/2) and, for a
+function f, let top(f) := sup{eta <= 3/4 : f(xi, eta) > b(xi) for some xi}. Then h_inf = top(u) (T3; u >= b), and:
+* if v is a supersolution (Lemma V(a) or M), continuous on cl Omega, with v >= 0 on dOmega, then u <= v
+  (comparison, sec. 2.6, with ubar = u), so {u > b} is inside {v > b} and **h_inf <= top(v)**;
+* if s is a subsolution, continuous, with s <= 0 on dOmega, then s <= u, so **h_inf >= top(s)**.
+Switch ratio in [2 top(s), 2 top(v)]. Both are certified by finitely many checks: each piece Hessian in cl Gamma_3
+(resp. not in int Gamma_3), C^1 or the correct-sign creases, and the boundary signs.
+
+How to certify membership of a Hessian, finitely:
+* A in Gamma_3: exhibit an integer w with Lap w <= 3 and w - q_A bounded (for rational A, periodic, so one period
+  is a finite check; LPS Lemma 3.1 / L6's torus check).
+* A not in int Gamma_3: elementary if tr A = 3, because **Gamma_3 is inside {tr <= 3}** [proved: if tr A > 3 and w
+  witnesses A, take A' = A - delta I with tr A' > 3; then w - q_{A'} >= delta|x|^2/2 - o(|x|^2) -> +inf attains a global
+  min at some x0, where 0 <= Lap(w - q_{A'})(x0) = Lap w(x0) - tr A' < 3 - 3: contradiction. The discrete Laplacian of
+  q_{A'} is exactly tr A'.] Hence int Gamma_3 is inside {tr < 3}. Also diag(2,0) (sec. 4.5, 1a). For other boundary
+  Hessians (trace in (2,3)), an obstruction certificate is needed, e.g. from LPS's description of the packing [R].
+
+### 4.7 Limit theorem  [proved]
+
+**Theorem L.** Let v_d in C(cl Omega) with v_d = 0 on dOmega, v_d -> v uniformly on cl Omega. Assume that for every
+compact K in Omega, sup_d ||D^2 v_d||_{L^inf(K)} < inf, and that for a.e. x, D^2 v_d(x) converges to some
+A(x) in dGamma_3 (e.g. eventually constant, with the constant in dGamma_3). Then v is the T1 solution.
+
+Proof. On K, the Dv_d are equi-Lipschitz and v_d converges uniformly, so Dv_d -> Dv uniformly on compacts (Arzela-Ascoli
+plus uniqueness of the limit), and Dv is Lipschitz: v in C^{1,1}_loc. D^2 v_d -> D^2 v in distributions, and
+D^2 v_d -> A a.e. with a uniform bound on K, so by dominated convergence D^2 v_d -> A in L^1(K). Hence D^2 v = A a.e.,
+which lies in dGamma_3 (a closed set: cl Gamma_3 minus the open int Gamma_3). Theorem V applies. []
+Why each hypothesis is there: the uniform C^{1,1} bound excludes a Cantor part in the limit (sec. 4.2). A.e. convergence
+of the Hessians is needed because dGamma_3 is not convex, and weak-* limits of Hessians in dGamma_3 can leave it
+(example: Y0 = (1,2,0) and P0 = (2,1,0) are both on dGamma_3, but their average (3/2, 3/2, 0) has z = (0,0),
+t = 3 > 2 = 2 + m(0,0), so it is outside cl Gamma_3 altogether [R: m from the LPS description]). Without it, if the v_d are supersolutions, one only gets that v is a
+supersolution (stability of supersolutions under uniform limits, cl Gamma_3 closed), which by itself gives h_inf <= top(v).
+
+### 4.8 Corners and walls
+
+Nothing in 4.1, 4.6, 4.7 needs Hessian bounds up to dOmega. Theorem V, Lemma V and Theorem L use C^{1,1} only on
+compact subsets of the open rectangle, and the boundary enters only through continuity on cl Omega and the boundary
+values (= 0, or the sign condition in the Corollary). Comparison (2.6) needs only semicontinuity up to the boundary.
+So ln(1/r) Hessian growth at the four corners is harmless, **provided v is continuous at the corners with value 0**
+(for u*: sup over |x - corner| = r of |u*| -> 0). The same holds along the walls (the wall-layer Hessians may be
+unbounded toward the walls without harm).
+
+### 4.5 Checklist for u* (for L6)
+
+Status: V = verified (by whom), N = numerical, O = open, R = from a source not checked here.
+
+| # | Property (on the rectangle 1 x 3/2, by symmetry from the top-left quadrant) | Status |
+|---|---|---|
+| 1 | Every piece Hessian is in dGamma_3 (Ford centres P_c, Y_c, integer pieces, wall Ford family, LPS gasket pieces) | P/Y: N (L6 7(a), 1e-9) + R (LPS circle description); wall family and gasket: O |
+| 1a | Band Hessian diag(2,0) is in dGamma_3 | **V (L9)**: in Gamma_3 via the witness B; not in int Gamma_3 because by T4 + T1 the true limit equals b on an open strip (rows c+1..H-c, c/n <= 1/sqrt2 + o(1)), and a viscosity subsolution touched by phi = b from above forces diag(2,0) not in int Gamma_3 |
+| 2 | u* in C^1(Omega): every adjacency is a tangency, including the reflections across xi = 1/2 (needs d_xi u* = 0 there) and eta = 3/4 | Farey neighbours: N (L6, 2e-16); centre line and accumulation at the seam: O |
+| 3 | Decomposition as in 4.4 with \|N'\| = 0; seam a 1-Lipschitz graph over xi | Lipschitz graph: N (L9, depth 8); a proof from the P/Y cone structure: O |
+| 4 | Piece Hessians bounded on compacts of the open rectangle (\|c\| -> inf only at the corners) | N (by construction); O as a statement for the wall layers |
+| 5 | Each acute contact triangle is filled with a C^{1,1} Apollonian triangulation whose pieces are in dGamma_3 | R (LPS Cor 1.4, Thm 7.2) + N (acuteness, L6: 3060 triangles, angles 53-67 deg) |
+| 6 | Wall layers exist and satisfy 1-5 | O (L6 7.2-7.4: consistent on [-1,0] to depth 4) |
+| 7 | u* continuous on the closed rectangle, = 0 on the walls, -> 0 at the four corners | walls: N partly (P_n, Y_n touch the walls); corners: O (need sup over \|x - corner\| = r of \|u*\| -> 0; the ln(1/r) Hessian growth is harmless for Theorem V) |
+| 8 | u* - b = 0 exactly for h <= eta <= 3/2 - h, and not identically 0 on rows just above h | V by construction (P0 - b = (eta - h)^2/2, L6) given 1-7 |
+
+| 9 | Finite-depth objects (L6, PS-style): each supersolution v_d is a min of quadratics with Hessians in Gamma_3 (or C^1 with them), each subsolution a max with Hessians not in int Gamma_3; v_d >= 0, s_d <= 0 on the walls | per object: finite exact checks (Lemma M, Corollary 4.6); certify Hessians by periodic witnesses (in Gamma_3) or tr = 3 / LPS (not in int) |
+| 10 | For the limit route (Theorem L): uniform interior Hessian bounds over depth, and a.e. convergence of D^2 v_d to a point of dGamma_3 | O |
+
+If 1-7 hold, Theorem V + T1 give u* = lim u_n, and T3 gives c(W)/W -> h = 0.6813970699..., switch ratio 2h.
+Nothing in this chain needs a rate or C^{1,alpha} up to the boundary.
