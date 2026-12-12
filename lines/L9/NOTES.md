@@ -819,3 +819,72 @@ one needs a subsolution certificate for the K_L obstacle problem: s <= 0 on dOme
 where s > b, so s <= u_L and h_L >= top(s - b). Here int Gamma_L's complement is explicit ({a + ceil(b) >= 3} union
 {b integer, a + b >= 2}), so a piecewise-quadratic max-type s (Lemma M' mirror) is a finite exact check with no LPS.
 [open; a natural next task for L6's K_L code]
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 6. Corners (Theorem I, P1 and P4 near the four corners)
+
+### 6.1 What is exactly self-similar and what is not  [proved algebra + num]
+
+Seam (L10 sec. 1, [proved there]): with X = S_xi + S_eta, Y = S_xi - S_eta, X(c - 1) = lam X(c), Y(c - 1) = mu Y(c)
+exactly, lam = 0.5199592, mu = 1/K = 0.1768232, mu/lam = 0.340071. So S(c - 1) = L S(c) with L = lam on the
+diagonal (1,1) and mu on the antidiagonal (1,-1): anisotropic.
+
+Pieces: q_c(x) = x.A_c x/2 - (J I_c).x + K_c with A_c = [[1, c], [c, 1]], I_c = int_{-inf}^c S, K_c = int S_xi S_eta.
+Try a renormalisation of the form q_{c-1}(x) = alpha q_c(Mx) + beta xi eta. In the basis (1,1), (1,-1), A_c = diag(1 + c, 1 - c)
+and xi eta is diag(1, -1)/2-type. Matching the c-dependent part for all c forces alpha M^T diag(1,-1) M = diag(1,-1), so
+M is isotropic: M = m I, alpha = m^-2. The constant part then forces beta = -1. So the only candidate is
+
+    R f(x) := lam^2 f(x/lam) - xi eta      (m = 1/lam fixed by the X-mode linear parts: I_{c-1} = L I_c).
+
+It is exact for the X (symmetric) mode and fails only through the Y mode, because I_{c-1} = L I_c is not lam I_c.
+**Hessians transform exactly** (D^2 R f(x) = D^2 f(x/lam) - [[0,1],[1,0]]: c -> c - 1). The walls are preserved
+(xi eta = 0 on both walls). The band packing is invariant under z2 -> z2 - 2 (c -> c - 1), so wall Ford families and
+LPS fills (determined by tangency data, LPS Cor 1.4 uniqueness) transform covariantly up to the Y-mode shift.
+Numerical check on L6's piece table (integer q pieces, c = -n): the affine residual q_{-n-1} - R q_{-n}, scaled to the
+level, has linear part (-1, +1) x 0.0599, 0.0204, 0.00692, 0.00235, 8.0e-4, ..., 4.0e-6 (n = 0..9), ratio 0.3401 per
+level = mu/lam, along the Y direction exactly. The constant part decays by 0.1156 = (mu/lam)^2. So the corner is
+**asymptotically** exactly self-similar under R, with geometric error (mu/lam)^n. It is not exactly self-similar.
+
+### 6.2 Proposition C (corner reduction)  [proved]
+
+Corner at 0, quadrant Q0 = {xi, eta >= 0} cap {|x| < r0}, annulus A = {lam r0 <= |x| <= r0} cap Q0. Define the
+rescaled level-n pictures u_n(y) := lam^{-2n} u*(lam^n y) + n y1 y2 for y in A. Assume:
+(C1) u_n in C^{1,1}(A) with sup_n ess sup_A |D^2 u_n| =: M2 < inf;
+(C2) sup_n sup_A (|u_n| + |Du_n|) =: M0 < inf.
+Then for 0 < |x| = r <= r0 in Q0, with N(r) = ln(r0/r)/ln(1/lam) + 1:
+    |u*(x)| <= C r^2 (1 + ln(1/r)),  |Du*(x)| <= C r (1 + ln(1/r)),  |D^2 u*(x)| <= M2 + N(r)  a.e.,
+with C depending on M0, r0, lam. In particular u* -> 0 and Du* -> 0 at the corner, Du* is bounded near the corner
+(P1a), and the Hessian grows like ln(1/r)/ln(1/lam) = 1.529 ln(1/r). That matches the measured "cross curvature
+~1.5 ln(1/r)" (brief 3.6), a consistency check on the identification of R.
+
+Proof. Every x in Q0 with 0 < |x| <= r0 is x = lam^n y with y in A, n = n(x) >= 0, and lam^{n+1} r0 <= r <= lam^n r0, so
+n <= ln(r0/r)/ln(1/lam) <= N. From the definition, u*(lam^n y) = lam^{2n}(u_n(y) - n y1 y2), so
+|u*(x)| <= lam^{2n}(M0 + n r0^2/2) and lam^{2n} <= r^2/(lam^2 r0^2). Differentiating, Du*(x) = lam^n (Du_n(y) - n (y2, y1)),
+so |Du*(x)| <= lam^n (M0 + n r0) <= r (M0 + n r0)/(lam r0). And D^2 u*(x) = D^2 u_n(y) - n [[0,1],[1,0]], so
+|D^2 u*(x)| <= M2 + n a.e. []
+
+### 6.3 What must be supplied (for L10 / L6), and why it should hold
+
+* (C1) comes almost for free from Hessian covariance: D^2 u_n(y) = D^2 u*(lam^n y) + n sigma (sigma = [[0,1],[1,0]]).
+  At level n the pieces have c in [-n-1, -n] + O(1). Adding n sigma shifts them back to the level-0 labels, so the set of
+  Hessian values on A is the same finite-parameter family at every n (P_c, Y_c with c in a bounded window, wall Ford
+  families (1/k^2, 2, p/k), (2, 1/k^2, p/k) with p/k in a bounded window, LPS fill Hessians), all bounded.
+  Needed: the Hessians are bounded on the level-0 annulus up to the walls, and C^{1,1} within A holds (Lemma R on A,
+  i.e. P2, P5 there).
+* (C2): u_n is affine-close to u_{n+1} on each piece, with error O((mu/lam)^n) by 6.1 (numerically for the integer
+  q pieces; L10 should confirm for P/Y Ford pieces, wall families and fills, which are built from the same seam data
+  by covariant rules). Then u_n is Cauchy in C^1(A), hence bounded. The pattern of domains also moves by
+  O((mu/lam)^n) (seam positions), which is harmless for (C2) because u* is C^1 and the pieces agree to first order
+  at the interfaces.
+* Alternative without any convergence: (C2) holds if every piece meeting level n, after rescaling, has linear and
+  constant coefficients bounded uniformly in n. This is a finite check per level that L6 can run to n = 20 or so.
+  The bound in 6.1 shows decay.
+* Walls near the corner: (C1) needs Hessians bounded up to the walls on A. The wall-layer families have bounded
+  Hessians at fixed level (b = 2 or a = 2, the other entry 1/k^2 <= 1, cross p/k in a window), so nothing blows up at
+  the walls away from the corner.
+
+Conclusion: with (C1) and (C2), P1 holds at the corners by Lemma B1 (u* = 0 on the walls near the corner, Du* bounded)
+or directly (|u*| <= C r^2 ln(1/r) -> 0). Also P4 is irrelevant at the corners (compacts avoid them) and Theorem I's
+hypotheses near the corners reduce to the level-0 annulus. "Exact self-similarity" is not needed: the Y mode breaks it
+by (mu/lam)^n, and only uniform boundedness of the level pictures is used.
