@@ -237,3 +237,57 @@ eps-families include eps -> 0 as a closed endpoint.
 | `arc_fan_test.py`, `arc_rerun.log` | B2 fix and rerun |
 
 The mutation and rerun scripts take a sandbox directory, because the L11 scripts write their logs next to themselves.
+
+## Follow-up (orchestrator request): L11's fixes at claude/sleepy-newton-ik980m c247310 (commits f2197dd, bb31091, ea39733)
+
+Checked against `git diff e560ee2 c247310 -- lines/L10 lines/L11`, plus reruns in a sandbox copy of c247310.
+
+1. **B1 is applied as my patch.** `certify.py` saves `iz_num` before the denominator call and requires `not iz_num`. The
+   change is identical to `certify_flag_fix.patch`.
+2. **The three-arc test is implemented as specified** in `yside_hex_proof.py` and `ystrict_proof.py`:
+   * the split list is `SPLITS = [(a, b), 1 <= a < b <= 5]`;
+   * for each arc [p, q] the test checks `orient(v, V_p, V_j) >= 0` for j = p+2..q;
+   * the exterior wedge is kept, and up to 12 candidate fans are tried.
+
+   ystrict generalises the test to any vertex count through `splits(len(Vs) - 1)`, which is needed for the heptagons.
+   I reran both on c247310: exit 0, and both logs are identical to the committed ones (timings ignored).
+3. **The heptagon handling is sound, and the covering is complete.**
+   * **The vertex-at-centre certificate.** For every fan, L11 now certifies strictly that no vertex coincides with the
+     fan centre: a squared distance > 0 on the piece minus its open edges, using Cert2.positive. This is the right
+     extra condition. Without it, a ray from the centre can be undefined, and that is exactly what happened: on j = -2
+     the P fan is centred at S(b), and B = S(b) there.
+   * **The three coincidences.** On j = -3 B_R = S(b), on j = -2 B = S(b), and on j = -1 B_L = S(m). Each one is
+     certified as an exact identity on its curve: `band_poly` of the coordinate differences reduces to 0 mod the cubic.
+     In each case the dropped vertex is adjacent in the CCW list to the vertex it equals (B_R before S(b), B before
+     S(b), B_L before S(m)). So the heptagon is the same closed point set as the octagon, and every S1-S4 statement
+     about U is unchanged.
+   * **Independent check** (`followup_coincidence.py` / `.log`, real nodes, 5 unit intervals, depth 9). The three
+     coincidences hold to 1e-57 on exactly those curves and fail off them, with relative gaps of at least 7.3e-4, 3.5e-3
+     and 1.3e-2.
+   * **Covering.**
+     * The region j < -3 is band 0 with its edges q = 0 and j = -3 open. Real nodes with j <= -4 have
+       0 < Q < rho_0 tau^-6, so they lie strictly inside; Q is increasing in q at fixed s.
+     * j = -3 is now the zero-width piece on R4, which is exactly Qm3 (certified).
+     * Then come the curves j = -2..3 and the region j >= 4.
+     * Every real node has an integer j, so it lies in exactly one of the nine pieces. Real-node counts per piece at
+       depth 9: j <= -4: 1872; curves j = -3..3: 572, 560, 569, 470, 407, 267, 200; j >= 4: 198.
+     * 108 = 9 x 12 strict relations, all certified.
+   * **Minor wording (C).** The new ystrict docstring says winding 1 holds "directly (no continuity argument)". With the
+     three-arc test and no vertex at the centre, winding 2 still needs every arc and the exterior to be exactly 180 deg.
+     That is a degenerate collinear configuration, and excluding it still takes the one-line continuity argument (the
+     total angle is continuous on a connected piece). The certificate is fine; the sentence is slightly overstated.
+4. **C2 is fixed.** `exact_fan_ok` in alpha_proof (D) and crosscontacts (m = -1) is exact at eps = 1:
+   * zero tests mod the cubic, and arb signs that count an undecided sign as failure;
+   * no vertex equal to the centre;
+   * fan triangles and the exterior wedge >= 0;
+   * a three-arc split.
+
+   Both scripts pass on c247310. C3 (the vacuous line) is replaced by a real identity check in both cases, and C1 is
+   fixed: leftwall_beta3 now exits 1 on failure and writes its log next to itself.
+5. **Mutation tests rerun on c247310** (`mutation_followup.log`).
+   * All 12 earlier mutations are rejected with exit 1, now including leftwall_beta3.
+   * A new mutation of the heptagon step (on j = -3, declare B_R = S(m), which is false) is rejected: the
+     exact-coincidence check fails, exit 1.
+   * The control (roof raised below the margin) passes.
+
+**Follow-up verdict: all fixes verified. No new issue beyond the docstring wording in item 3.**
