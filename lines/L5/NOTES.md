@@ -54,3 +54,99 @@ Seam points from the fits (S_xi(-1) = -l1(P1) + l1(Y1), S_eta(-1) = -l2(Y1) + l2
 Grid unit = 1/1201 = 0.00083. Every column is linear in rho at grid precision
 (S_xi(-1) slope 0.1499, S_eta(-1) slope ~0, int S_xi(-1) slope 0.1749, int S_eta(-1) slope 0.087).
 At rho = 1 the seam point lies on the diagonal (transpose symmetry), as it must.
+
+## 3. The corner law: x0 is the same for every rho (M)
+
+Pillar corner (XL, YT) from the piece vertices (cells, half-integers). Define x0 = (XL + YT) / (W1 + H1).
+`corner.py` over all verified pillar identities (`corner_all.json`, `corner_sq.json`):
+
+| W | rho = 1 | rho in (1, 1.36]: values | mean |
+|---|---|---|---|
+| 600 | 0.290349 | .290808 .291091 .290611 .290883 .291013 .291076 .290960 .291255 | 0.29096 |
+| 1200 | 0.291007 | .291435 .291314 .291573 .291455 .291577 .291283 .291519 .291461 | 0.29145 |
+| 2400 | 0.291337 | .291353 .291426 .291309 .291380 .291325 .291386 .291446 .291387 | 0.29138 |
+| 4800 | 0.291502 | .291510 (1.1) .291579 (1.1667) | |
+
+Quantisation: one cell in XL + YT moves x0 by 1/(W1 + H1) (1.8e-4 at 2400, 9e-5 at 4800).
+At fixed W, x0 does not depend on rho beyond that quantisation: no trend over rho in [1, 1.36].
+
+D: x0 constant + the exact wall law XL^2 - YT^2 = (H1^2 - W1^2)/4 give, in cells,
+
+    XL + YT = x0 (W1 + H1),    XL - YT = (H1 - W1) / (4 x0),
+
+i.e. **both pillar edges are exactly linear in H** (and the law is symmetric under W <-> H, so it is
+analytic through rho = 1). In units of W:
+* half-width: 1/2 - xiL, rate d(width)/d rho = x0 + 1/(4 x0)      (= 1.1490 at x0 = 0.29155; measured 1.150)
+* height: rho - 2 etaT, rate = 1 + 1/(4 x0) - x0                   (= 1.5659; measured 1.570 at 1200, 1.578 at 600)
+* intercept at rho = 1: side = 1 - 2 x0                              (= 0.4169; measured 0.4170)
+* pillar death (xiL = 1/2):  **rho* = (1 + 4 x0 - 4 x0^2) / (1 + 4 x0^2)**,
+  pillar top at death etaT* = x0 (1 + rho*) - 1/2, and etaT*^2 + (rho*/2)^2 = 1/2.
+
+So the whole pillar regime, including the death ratio, is fixed by ONE number: x0 = the corner of the
+central square of the SQUARE grid. The rates 1.150 / 1.570 and the intercept are not independent data.
+
+## 4. x0 from square grids (M)
+
+Verified squares (brute 250, 350 then doubling; plus the 300/600/1200 set and 2400, 4800):
+
+| W | 250 | 300 | 350 | 500 | 600 | 700 | 1000 | 1200 | 1400 | 2000 | 2400 | 2800 | 4800 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| XL | 72.5 | 87.5 | 102.5 | 145.5 | 174.5 | 204.5 | 291.5 | 349.5 | 408.5 | 583.5 | 699.5 | 816.5 | 1399.5 |
+
+Warning, checked and rejected: for W = 600, 1200, 2400, 4800 (multiples of 24) XL = 7W/24 - 1/2 exactly,
+which suggests x0 = 7/24 (side 5/12). The other widths break it: no a, b fit XL = a W1 + b within the
++-0.25 rounding band; least squares give a = 0.291602 (W >= 500), 0.291577 (W >= 1000), 0.291509
+(W >= 2000), residuals up to 0.47 cells. So 7/24 is NOT supported; x0 = 0.29155 +- 0.0001 (fit spread).
+rho*(x0): 0.29151 -> 1.36287, 0.29155 -> 1.36282, 0.29160 -> 1.36277 (d rho*/d x0 = -1.12).
+(7/24 would give rho* = 263/193 = 1.36269, which the direct measurement 1.3629 +- 1e-4 disfavours.)
+
+More squares (4000: XL = 1166.5). `x0fit.py`: LSQ x0 = 0.291620 +- 0.000069 (W >= 500, 11 grids),
+0.291601 +- 0.000079 (W >= 1000), 0.291544 +- 0.000119 (W >= 2000); residuals |r| <= 0.72 cells.
+Exact-looking doubling chains (XL(2W) = 2 XL(W) +- 1/2) are just half-integer rounding: the 250-chain
+breaks at 4000. => **x0 = 0.29160 +- 0.0001, rho* = 1.36277 +- 0.0001** (square-based, conditional on
+linearity).
+
+## 5. Why it is linear: the square-regime seam is the pure self-similar corner solution (M + model)
+
+Seam data at integer c on the SQUARE (W = 4800, from the P_n fits; by symmetry S_xi = S_eta):
+
+| c | S(c) | int S(c) | ratio S(c)/S(c+1) | ratio int | int/S |
+|---|---|---|---|---|---|
+| 0 | 0.291502 | 0.5 | | | 1.7153 |
+| -1 | 0.151323 | 0.26005 | 0.5191 | 0.5201 | 1.7185 |
+| -2 | 0.078421 | 0.135284 | 0.5182 | 0.5202 | 1.7251 |
+| -3 | 0.040721 | 0.070298 | 0.5193 | 0.5196 | 1.7263 |
+
+(one cell = 2e-4 in S; deeper levels have larger relative quantisation and finite-size error.)
+So from the pillar corner (c = 0) down to the rectangle corner the symmetric seam is geometric with the
+corner ratio lambda = 0.520 (brief: 0.519 +- 0.003 in the band corner). The corner self-similarity
+reaches all the way up to the pillar.
+
+Antisymmetric part y = S_xi - S_eta, per unit rho, from the W = 2400 sweep (linear fits):
+y(0) = 1/(4 x0) = 0.858, y(-1) = 0.1528, y(-2) = 0.0268, y(-3) = 0.0052: ratios 0.178, 0.175, (0.19).
+
+Baseline constant-tau model (`legacy/agentB_unfinished/shoot.py`), rerun with PILLAR centre data
+(`model/shoot_pillar.py`: int S_eta(0) = 1/2, int S_xi(0) = rho/2, S(0) free). Its seam is exactly the two
+corner modes: x = S_xi + S_eta = lambda^n, y = S_xi - S_eta = eps mu^n (the step solver returns exactly
+X/lambda, Y/mu at every level), lambda = 0.5199592250, mu = 0.1768232388. Consequences in the model:
+* the family is exactly linear in (int S_eta, int S_xi): x0 = (xiL + etaT)/(1 + rho) = 0.2915782 for
+  every eps (checked to 1e-7 for rho in [1, 1.36]); wall law residual 1e-16;
+* x0 = S_+(0) / (2 int S_+(0)) = **1 / (2 tau)**, tau = int_{-inf}^0 S_+ / S_+(0) = 1.7148059167;
+* pillar death at the same point as band birth: rho* = 1.36279414, etaT* = beta = 0.18893923
+  (identical to shoot.py's band-regime output).
+
+Model vs square data (the model was built for the band cap; the square is an independent test):
+* x0: model 0.2915782, measured 0.29160 +- 0.00008 (LSQ W >= 1000), 0.29154 +- 0.00012 (W >= 2000). Agrees.
+* lambda: model 0.51996, measured 0.5200 (int S ratios), 0.519 (S ratios). Agrees.
+* mu: model 0.1768, measured 0.178, 0.175. Agrees.
+
+D (algebra, given: decoupled modes, i.e. S_+ depends only on int S_xi + int S_eta, plus the exact wall
+law at c = 0): with tau := int S_+(0) / S_+(0),
+
+    x0 = 1/(2 tau),   rho* = (tau^2 + 2 tau - 1)/(tau^2 + 1),   beta = (tau + 1)/(tau^2 + 1) - 1/2,
+    width rate = x0 + 1/(4 x0) = (1 + tau^2)/(2 tau),  height rate = 1 + (tau^2 - 1)/(2 tau).
+
+tau = 1.7148059: rho* = 1.3627941, beta = 0.1889392, rates 1.14907 / 1.56573.
+So the switch is a function of ONE corner constant tau (= int/endpoint ratio of the self-similar
+symmetric seam), measurable on square grids. Deriving tau itself is the remaining seam problem (it is
+what the constant-tau ansatz fixes by the r = 1 mediant split; that ansatz is still unjustified).
