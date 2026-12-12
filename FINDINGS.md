@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:37Z (L8 9f750fe, CI run 49004369240 green, 111 theorems): the interval tree composed in Lean
+
+* (Machine-checked, standard axioms only) **tree_of_intervals** (SandpileL8/Tree.lean): for any index type with
+  Calkin-Wilf children (r(L i) = 1 + r, r(R i) = r/(1+r)), if every interval satisfies the law
+  r A1^2 - (1-A1)^2/r = 2V with 0 < A1 < 1, V >= 0, sigma in [0,1], and mediant additivity of mean and second moment,
+  then every interval has A1 = tau/(tau+r), V = r(tau^2-1)/(2(tau+r)^2) and
+  sigma = tau^2(r+tau+1)/((r+tau)(tau^2+tau+1)). This is L3c 8.1 as one theorem: uniqueness, no assumed bound on t.
+* Also checked: IX_eq_tau (I_X = tau X at every integer, from the wall hypotheses); switch_ratio_of_walls (X-mode
+  wall hypotheses + cross wall at 0 + centre conditions give beta, 2h = ratio, the cubic and its enclosure);
+  mu_of_cross (mu from the cross wall, assuming separation); sigma(r) in closed form.
+* Scope, unchanged: these formalise the algebra from the model's local laws to the constants. They do not prove that
+  the sandpile satisfies those laws; that is T2. Next in Lean: U >= B (L9 sec. 1.1), then T4.
+
 ## 2026-12-12 17:35Z (L9 7f305ae + 60fece2, L6 1851a34; orchestrator): one-sided lemmas make the bounds track shape-free
 
 * (Proved, L9 sec. 4.1, modulo Jensen = CIL Lemma A.3) **Theorem V**: u continuous on the closed rectangle, 0 on the
