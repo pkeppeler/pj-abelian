@@ -1,0 +1,83 @@
+# L8 status: Lean 4 + Mathlib formalization
+
+Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
+Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
+lists all 91 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub.
+
+Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
+statement carries an explicit hypothesis that is not proved here.
+
+Local setup note: the GitHub API is gated in this session, so elan cannot resolve toolchains itself. The
+Lean v4.21.0 release tarball was downloaded directly and linked with `elan toolchain link`. CI uses plain elan.
+
+## Phase A (`SandpileL8/Algebra.lean`): unconditional, all proved
+
+| theorem | content |
+|---|---|
+| `tau_existsUnique`, `tau_unique` | `2t^3 - t^2 - 3t - 2` has exactly one real root (IVT on [1,2]; `p < 0` on `(-inf,1]`; strictly increasing on `[1,inf)`) |
+| `tau_mem` | `1.7148059167 < tau < 1.7148059168` |
+| `ratio_poly`, `ratio_cubic` | `ratio = (tau^2+2tau-1)/(tau^2+1)` is a root of `13x^3+23x^2-21x-47` |
+| `ratio_mem` | `1.3627941 < ratio < 1.3627942` |
+| `beta_poly`, `beta_cubic` | `beta = (1+2tau-tau^2)/(2(1+tau^2)) = (1+16tau-8tau^2)/26`, root of `104x^3+60x^2+22x-7` |
+| `sum_sq_identity` | `2(1+t^2)^2 = (1+2t-t^2)^2 + (t^2+2t-1)^2` |
+| `h_sq_add_beta_sq_general`, `h_sq_add_beta_sq` | `h^2 + beta^2 = 1/2`, identically in t |
+| `ratio_eq_two_h`, `ratio_eq_two_sqrt` | `ratio = 2h = 2 sqrt(1/2 - beta^2)` |
+| `lam_cubic`, `lam_wall` | `lambda = (6tau^2-7tau-2)/7`: root of `7l^3-10l^2+11l-4` and of the wall quadratic |
+| `mu_cubic`, `mu_mul`, `mu_eq_inv` | `mu = (13-4tau^2)/7 = 1/(tau^2+tau+1)`, root of `7m^3-26m^2+27m-4` |
+| `F_diag_fixed_iff`, `F_tau` | node map `F(t,t) = t` iff `p(t) = 0` (t >= 0) |
+| `pillar_wall`, `pillar_square`, `pillar_width_linear`, `pillar_height_linear`, `pillar_death`, `pillar_death_tau` | L7 Lemma 12: c=0 wall identity, square side `1 - 1/t`, slopes `-(1+t^2)/(2t)` and `1+(t^2-1)/(2t)`, width = 0 iff rho = ratio |
+
+## Phase B (`SandpileL8/Grid.lean`): finite grid, all proved
+
+| theorem | content | hyp |
+|---|---|---|
+| `admissible_min` | admissible potentials (U = 0 off grid, Lap U <= 3 on grid) are closed under min | |
+| `phi_le` | admissible U >= 2x(x-W-1) on the grid (discrete maximum principle) | |
+| `exists_least`, `least_unique`, `Ustar_isLeast` | a unique least admissible integer potential `Ustar` exists | |
+| `T_sd`, `tri_nonneg`, `two_mul_tri` | triangle profile facts | |
+| `lbr_admissible` | LB-R `V = B + T(y) + T(H+1-y)` is admissible if `2 yb <= H` and `tri yb >= x(W+1-x)` | |
+| `band_rows` | `Ustar = B` on rows `yb <= y <= H+1-yb` | **hyp: `Ustar >= B` on the grid** (Le Borgne-Rossin) |
+| `ybOK_of_sq`, `exists_yb_sqrt2` | a valid `yb < (W+1)/sqrt 2 + 1` exists (the sqrt 2 bound) | |
+| `integrality_lemma` | L6 sec. 5.1: `Phi <= U` | **hyp: `U >= B` on the grid** |
+
+Not formalized:
+* `Ustar` = potential of the sandpile identity. Sandpiles and recurrence are not defined here.
+* Le Borgne-Rossin `U_id >= B`. It enters only as the hypotheses above.
+
+## Phase C (`SandpileL8/Seam.lean`): local seam statements, all proved; seam laws are hypotheses
+
+| theorem | content | hyp |
+|---|---|---|
+| `X_family_law`, `Y_family_law`, `cross_law`, `thY_mirror` | L7 Lemma 4: interval families solve the separated laws; shared t <=> cross law; Y = mirrored X | |
+| `law_param` | L3c 8.1 step 1: law + `A1 in (0,1)` + `Var >= 0` => `t := r A1/(1-A1) >= 1`, `A1 = t/(t+r)`, `Var = r(t^2-1)/(2(t+r)^2)` | law as input |
+| `a1L_eq`, `a1R_eq` | children's means are the family at `r_L = 1+r`, `r_R = r/(1+r)` | |
+| `nodeP1_frac`, `nodeP2_frac`, `law_abstract`, `node_law_factor` | L3c step 2: the parent law equals `r f1 (E sigma - N)/((tL+1+r)^2 (tR(1+r)+r)^2)` exactly | |
+| `node_equation` | L3c steps 2-3: if `tL, tR >= 1`, `sigma in [0,1]` and the parent law holds, then `sigma = N/E` (unique) and `t_parent = F(tL, tR)` (independent of r) | law as input |
+| `F_symm`, `F_sub_left`, `F_lip_left`, `F_lip`, `F_lt` | `|F(a,b)-F(c,d)| <= 3/8|a-c| + 3/8|b-d|` on `[1,inf)^4`; `F < 5/2` | |
+| `tree_unique` | any tree with `t_i >= 1` and `t_i = F(t_Li, t_Ri)` has `t_i = tau` everywhere | node equation |
+| `psi_den_ge`, `psi_sub`, `psi_lip`, `psi_lam`, `lam_mem` | wall map: contraction 1/2 on `(-inf,1]`, `psi(lambda) = lambda`, `0.51 < lambda < 0.53` | |
+| `wall_unique` | every `ell : N -> [0,1]` with `ell_n = psi(ell_{n+1})` is constantly lambda | level recursion |
+| `centre_closure` | `I_X = t X0`, `t I_Y = Y0`, `S_xi(0) = 1/2`, `I_eta(0) = 1/2`  =>  closed forms of beta, h | all four |
+| `centre_wall` | c = 0 wall law + centre conditions => `h^2 + beta^2 = 1/2` | wall law, centre |
+| `switch_ratio_of_seam` | corner closure at tau + centre conditions => `S_eta(0) = beta`, `2 I_xi(0) = ratio`, cubic, enclosure | corner + centre |
+
+How it chains (symmetric corner, L3c 8.1). Assume (H1) the law on every interval, (H2) `A1 in (0,1)` with
+`Var >= 0`, and the mediant moment recursion. `law_param` puts every node on the manifold with `t >= 1`. `node_equation`
+gives `t = F(t_L, t_R)`. `tree_unique` gives `t = tau` everywhere. This is now a machine-checked proof for all
+admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The composition into a single
+"tree of intervals" theorem is not yet written as one Lean statement. The three pieces are proved separately.
+
+Statement-only (not yet in Lean):
+* L3c sec. 9: derivation of `ell_{n-1} = psi(ell_n)` from consecutive wall laws and the tau profile (the uniqueness
+  given the recursion is proved: `wall_unique`).
+* The mediant split's mean equation giving `sigma(r)` in closed form, and `I_X/X = tau`, `I_Y/Y = 1/tau` at
+  integers from the walls.
+* L7 Lemmas 1-3 and 5 (Ford-piece formula, Farey gap formula, cross/sum split, divisibility of the split residual).
+* The asymmetric (coupled) problem. L3c shows separation is a genuine selection (S5); nothing here bears on that.
+
+Which node map: `F` is L3c's map for the symmetric corner (Y = 0), equivalently the X law under separation.
+It is not the unseparated coupled relation of L3.
+
+Gaps found in L7/L3c: none so far. All algebra used by L3c 8.1 steps 1-7 and sec. 9's uniqueness step checks out. My
+contraction constant (3/4 for F, 1/2 for psi) is cruder than L3c's (0.1998, 0.1098), but it needs no interval arithmetic.
