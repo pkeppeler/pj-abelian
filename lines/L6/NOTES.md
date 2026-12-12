@@ -558,3 +558,38 @@ branch at delta = 0. Self-similar: identical at all nodes of a level.
   The configuration approaches a double root (fold) at the integer wall contact. This is why the 2-D scan missed roots
   there, and it is the bifurcation structure a proof of S2c has to handle. On the generic interior nodes the roots are
   transversal (the orchestrator's probe: slope ~5e-4 per unit xw at -4/5).
+
+### 7.8 Left-wall family and the cap corner (orchestrator's (c), plus item 4 of (b))
+
+`ustar/leftwall.py` (`leftwall_D4.json`): the exact-branch solver run in swapped coordinates (P_n plays Y_n's role).
+Wall pieces have Hessian (2, 1/k^2, c).
+* **Consistent to depth 4 on [-1, 0] and [-2, -1]** (15/15 nodes each, unique admissible roots, all contacts in
+  the domain), with the exact integer wall law.
+* P_n wall touches: P_-2 at eta = 0.162536, P_-1 at 0.323177, P_0 at 0.681397 = h, the cap corner.
+* q - band > 0 at every contact of every wall piece (smallest values come from the pieces next to the corner).
+
+Cap corner (0, h) (`ustar/cornerchain.py`): the chain W_{-1/m} accumulates at P_0's wall touch.
+
+| piece | wall touch eta | P_0 contact (xi, eta) | h - eta_contact | gap(W, band) |
+|---|---|---|---|---|
+| W_-1/2 | 0.502287 | (0.17911, 0.62169) | 5.97e-2 | 1.78e-3 |
+| W_-1/3 | 0.601793 | (0.07960, 0.66150) | 1.99e-2 | 1.98e-4 |
+| W_-1/4 | 0.648229 | (0.03317, 0.67476) | 6.63e-3 | 2.20e-5 |
+| W_-1/5 | 0.668130 | (0.01327, 0.67919) | 2.21e-3 | 2.45e-6 |
+| W_-1/6 | 0.676238 | (0.00516, 0.68066) | 7.37e-4 | 2.72e-7 |
+| W_-1/7 | 0.679432 | (0.00197, 0.68115) | 2.46e-4 | 3.02e-8 |
+| W_-1/8 | 0.680660 | (0.00074, 0.68132) | 8.19e-5 | 3.35e-9 |
+
+* h - eta shrinks x 1/3 per step: the same fold rate as at the top-wall integer contacts.
+* **gap(W, band) > 0 for every corner piece**, and equals 1/2 (h - eta_contact)^2 exactly. So no wall piece touches
+  the band: W - b >= gap > 0 everywhere. Only P_0 touches the band, along eta = h, where P_0 - b = 1/2 (h - eta)^2
+  identically.
+* min of W - b on the segment from each wall touch to its P_0 contact is 0, attained at the wall, where u = b = 0.
+* **Item 4 (strict positivity, growth at the cap edge), model-level:**
+  * inside the cap, u* - b > 0 on every constructed piece;
+  * u* - b vanishes only on the band line eta >= h and on the side wall (where u = b = 0);
+  * at the cap edge the growth is exactly quadratic, 1/2 (h - eta)^2, on the P_0 patch;
+  * near the corner the adjacent wall pieces sit at heights >= 1/2 (h - eta_contact)^2 above b, with contacts
+    approaching the corner geometrically.
+  * This is consistent with L9's discrete growth (c - y)^2/2. Positivity on the patches is shown here only at the
+    contacts and along the constructed segments, not on full patch polygons (geometry not built).
