@@ -1,10 +1,10 @@
 # Findings log
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
-Times are UTC, taken from the commit that first added the entry (headings corrected at 17:05Z; some
+Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
-## 2026-12-12 17:05Z (orchestrator): log housekeeping and a caveat on the W = 14400 pre-registration
+## 2026-12-12 16:59Z (orchestrator): log housekeeping and a caveat on the W = 14400 pre-registration
 
 * Heading times now come from the commit that first added each entry, and entries are in commit order. Nine headings
   written between 16:01Z and 16:56Z carried hand-typed times 7-34 min ahead of their commits; two entries from
