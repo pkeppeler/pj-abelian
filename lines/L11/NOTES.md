@@ -281,8 +281,11 @@ the family is continuous across Lam_Y = 0 (Z collapses to z_ab there).
   sets involved (unions of fan triangles, Z) depend continuously on the parameters in the Hausdorff metric. So
   containment and "intersection has zero area" pass from the band interiors to the boundary: if C(p) subset U(p) and
   area(A(p) cap B(p)) = 0 for p in the open band, then also at its boundary points. The strict point facts of
-  sec. 3.8 do not use this continuity argument: there winding 1 is certified on the real pieces themselves, together
-  with a strict check that no vertex coincides with the chosen fan centre.
+  sec. 3.8 use this argument only in one degenerate case: there winding 1 is certified on the real pieces themselves,
+  together with a strict check that no vertex coincides with the chosen fan centre, but where all fan rays become
+  collinear (total fan angle exactly 180 or 360 deg, a closed condition allowed by the >= 0 tests) the identification
+  "union of fan triangles = polygon region" at that point still needs the one-line continuity step above (the region
+  is the Hausdorff limit of the winding-1 regions nearby). Referee 3b follow-up.
 * Certified: 2272 relations (containment of every child piece and of Z against the 7 complement regions of U_P;
   separation of every pair among Z, left pieces, right pieces), 28 relations needed band splits (4 to 31 boxes),
   11591 polynomials, 11294 Bernstein cells, smallest certified (unnormalised) Bernstein coefficient 12.0. Four relations
