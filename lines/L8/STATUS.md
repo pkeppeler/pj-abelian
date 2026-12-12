@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 224 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 225 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -196,8 +196,9 @@ statement (d), and sharpness (e).
 | `wall_child` | the mediant touch is forced: `w_m = w_a + (2+r)/(3(1+r)) (w_b - w_a)` (tau-free) |
 | `wall_triangle` | the wall contact triangle is `Dw/(3(1+r)) · T(r)`, the same universal triangle as on the seam |
 
-Not formalized from Theorem 3: the branch selection in (a) (that branch '+' puts the contact outside the domain) and
-(d)-(e).
+| `wall_branch` | branch selection in (a): a zero-gap critical point with ordered touches and `η* >= 0` is the branch-'-' contact; branch '+' gives `η* = w_a - w_b < 0` |
+
+Not formalized from Theorem 3: (d)-(e).
 
 ## Phase C, piece level (`SandpileL8/Pieces.lean`): L7 Lemmas 1-3, all proved, unconditional identities
 

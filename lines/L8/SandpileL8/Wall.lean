@@ -98,4 +98,31 @@ theorem wall_triangle {ka kb wa wb : ℝ} (ha : 0 < ka) (hb : 0 < kb) :
   simp only [r, wm, s, xiStar]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> (field_simp; ring)
 
+/-- **Branch selection (L10 Theorem 3 (a)).** Let `(ξ*, η*)` be the critical point of `W_a - W_b` for Farey neighbours
+(`b - a = 1/(k_a k_b)`). In cleared form, `η* k_a k_b = k_b^2 (ξ* - w_a) - k_a^2 (ξ* - w_b)` (the ξ-derivative
+vanishes), and the gap is zero: `k_b^2 (ξ* - w_a)^2 = k_a^2 (ξ* - w_b)^2`. If the touches are ordered (`w_a < w_b`)
+and the contact is in the closed domain (`η* ≥ 0`), it is the branch-'-' contact:
+`ξ* = (k_b w_a + k_a w_b)/(k_a + k_b)` and `η* = w_b - w_a`. Branch '+' would give `η* = w_a - w_b < 0`. -/
+theorem wall_branch {ka kb wa wb xs eta : ℝ} (ha : 0 < ka) (hb : 0 < kb) (hw : wa < wb)
+    (hcrit : eta * ka * kb = kb ^ 2 * (xs - wa) - ka ^ 2 * (xs - wb))
+    (hgap : kb ^ 2 * (xs - wa) ^ 2 = ka ^ 2 * (xs - wb) ^ 2) (heta : 0 ≤ eta) :
+    xs = xiStar ka kb wa wb ∧ eta = wb - wa := by
+  have hfac : (kb * (xs - wa) - ka * (xs - wb)) * (kb * (xs - wa) + ka * (xs - wb)) = 0 := by
+    linear_combination hgap
+  have hkk : 0 < ka * kb := mul_pos ha hb
+  rcases mul_eq_zero.1 hfac with h | h
+  · -- branch '+': eta = wa - wb < 0
+    exfalso
+    have : eta * (ka * kb) = (wa - wb) * (ka * kb) := by
+      linear_combination hcrit + (ka + kb) * h
+    have := mul_right_cancel₀ hkk.ne' this
+    linarith
+  · have hx : xs * (ka + kb) = kb * wa + ka * wb := by linear_combination h
+    have hxs : xs = xiStar ka kb wa wb := by
+      unfold xiStar; rw [eq_div_iff (by positivity)]; exact hx
+    refine ⟨hxs, ?_⟩
+    have : eta * (ka * kb) = (wb - wa) * (ka * kb) := by
+      linear_combination hcrit + (kb - ka) * h
+    exact mul_right_cancel₀ hkk.ne' this
+
 end SandpileL8

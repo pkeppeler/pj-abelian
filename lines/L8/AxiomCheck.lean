@@ -226,3 +226,4 @@ import SandpileL8
 #print axioms SandpileL8.wall_contact
 #print axioms SandpileL8.wall_child
 #print axioms SandpileL8.wall_triangle
+#print axioms SandpileL8.wall_branch
