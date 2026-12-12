@@ -696,3 +696,14 @@ Theorem 4 is short exact algebra, Lean-ready:
 * Then Q = rho_0 t^{2j} != 1 for every integer j: if j >= 0, Q >= rho_0 > t^{-2}... precisely: for j = 0, Q = rho_0 < 1;
   j >= 1, Q >= rho_0 t^2 > 1; j <= -1, Q <= rho_0 t^{-2} < 1.
 Theorem 5 (apexes) and Theorem 3 (wall recursion) are also finite rational algebra.
+
+### 9.4 Data check of the model patch outlines (L6, lines/L6/NOTES.md sec. 14 on claude/line-L6-bounds)  [num]
+
+The outlines of sec. 6.3 (no fitted inputs) were tested by L6 against the verified W = 7200 identity, window-8 Hessian
+labels:
+* P_{-1/2}: 99.65% of 324319 matched cells lie inside the outline, the rest at most 2.8 cells outside; 93.6% of the interior
+  is labelled (window erosion, cusp at S(m)). Predicted extent xi [0.2693, 0.4472], eta [0.2323, 0.3688]; data cells
+  xi [0.2726, 0.4415], eta [0.2386, 0.3673].
+* Y_{-1/2}: 99.98% of 30651 cells inside, at most 1 cell outside.
+* Piece values minus u on the patches: -0.24..-0.18/L (P) and -0.25..-0.23/L (Y). This is the uniform finite-size offset.
+* All 4041 curvature-12 gasket cells (4/3, 3/4, -1/2) lie inside the predicted fill region of (-1, -1/2, 0).
