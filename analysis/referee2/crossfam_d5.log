@@ -1,0 +1,8 @@
+[-1,0] seam-Y vs top wall: 31 x 31 hexagons, overlapping pairs 0 (worst rel area 0.000e+00), touching-only pairs 1
+[-1,0] seam-P vs left wall: 31 x 31 hexagons, overlapping pairs 0 (worst rel area 0.000e+00), touching-only pairs 1
+  left-wall hexagons meeting the seam: 0  top-wall hexagons meeting the seam: 0
+  max eta over seam-P hexagons: 0.502286915556766  max eta over left-wall hexagons: 0.6806599911084326
+[-2,-1] seam-Y vs top wall: 31 x 31 hexagons, overlapping pairs 0 (worst rel area 0.000e+00), touching-only pairs 1
+[-2,-1] seam-P vs left wall: 31 x 31 hexagons, overlapping pairs 0 (worst rel area 0.000e+00), touching-only pairs 1
+  left-wall hexagons meeting the seam: 0  top-wall hexagons meeting the seam: 0
+  max eta over seam-P hexagons: 0.24285620939645108  max eta over left-wall hexagons: 0.32284622393036727

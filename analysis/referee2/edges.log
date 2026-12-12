@@ -1,0 +1,26 @@
+[-1,0] seam-Y vs top wall: 127 x 127 hexagons, overlapping pairs 0 (worst rel area 0.000e+00), touching-only pairs 1
+[-1,0] seam-P vs left wall: 127 x 127 hexagons, overlapping pairs 0 (worst rel area 0.000e+00), touching-only pairs 1
+  left-wall hexagons meeting the seam: 0  top-wall hexagons meeting the seam: 0
+  max eta over seam-P hexagons: 0.5022869155567666  max eta over left-wall hexagons: 0.6813151722858519
+[-2,-1] seam-Y vs top wall: 127 x 127 hexagons, overlapping pairs 0 (worst rel area 0.000e+00), touching-only pairs 1
+[-2,-1] seam-P vs left wall: 127 x 127 hexagons, overlapping pairs 0 (worst rel area 0.000e+00), touching-only pairs 1
+  left-wall hexagons meeting the seam: 0  top-wall hexagons meeting the seam: 0
+  max eta over seam-P hexagons: 0.24285620939645108  max eta over left-wall hexagons: 0.3231400348193807
+top wall -> axis xi=1/2
+  triple (-1,-1/2,0): max coord 0.465183590627  limit 0.500000000000  excess -3.482e-02  (triangle max -3.482e-02)
+  triple (-1/4,-1/5,0): max coord 0.498710503357  limit 0.500000000000  excess -1.289e-03  (triangle max -1.289e-03)
+  triple (-1/7,-1/8,0): max coord 0.499952240865  limit 0.500000000000  excess -4.776e-05  (triangle max -4.776e-05)
+  triple (-1/10,-1/11,0): max coord 0.499998231143  limit 0.500000000000  excess -1.769e-06  (triangle max -1.769e-06)
+  triple (-1/13,-1/14,0): max coord 0.499999934487  limit 0.500000000000  excess -6.551e-08  (triangle max -6.551e-08)
+  triple (-1/16,-1/17,0): max coord 0.499999997574  limit 0.500000000000  excess -2.426e-09  (triangle max -2.426e-09)
+  triple (-1/19,-1/20,0): max coord 0.499999999910  limit 0.500000000000  excess -8.984e-11  (triangle max -8.984e-11)
+  triple (-1/22,-1/23,0): max coord 0.499999999997  limit 0.500000000000  excess -3.299e-12  (triangle max -3.299e-12)
+left wall -> band eta=h
+  triple (-1,-1/2,0): max coord 0.621693685141  limit 0.681397069933  excess -5.970e-02  (triangle max -5.970e-02)
+  triple (-1/4,-1/5,0): max coord 0.679185833459  limit 0.681397069933  excess -2.211e-03  (triangle max -2.211e-03)
+  triple (-1/7,-1/8,0): max coord 0.681315172286  limit 0.681397069933  excess -8.190e-05  (triangle max -8.190e-05)
+  triple (-1/10,-1/11,0): max coord 0.681394036687  limit 0.681397069933  excess -3.033e-06  (triangle max -3.033e-06)
+  triple (-1/13,-1/14,0): max coord 0.681396957591  limit 0.681397069933  excess -1.123e-07  (triangle max -1.123e-07)
+  triple (-1/16,-1/17,0): max coord 0.681397065772  limit 0.681397069933  excess -4.161e-09  (triangle max -4.161e-09)
+  triple (-1/19,-1/20,0): max coord 0.681397069779  limit 0.681397069933  excess -1.541e-10  (triangle max -1.541e-10)
+  triple (-1/22,-1/23,0): max coord 0.681397069927  limit 0.681397069933  excess -5.697e-12  (triangle max -5.697e-12)

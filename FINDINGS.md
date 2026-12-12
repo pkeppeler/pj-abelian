@@ -4,6 +4,37 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 19:12Z (orchestrator, referee 2): "one open input" was wrong; the global tiling needs cross-family inputs and an assembly lemma
+- An independent referee (fresh agent, given the files and primary sources, not my conclusions) reviewed everything marked proved except L11's certificates. Report: docs/referee_2.md. Scripts: analysis/referee2/, rerun by me.
+- Holds: Steps A-C. Also the analytic core of D: Theorem I and V, Lemma R, Lemma S, and the sec. 4.4 fill matching. No circularity. The C1 citations match LPS v2; C2 and C3 are standard.
+- **Main finding (real gap):** (G2c-side) + Lemma T tiles the inside of ONE gap. Nothing proves that Q is the union of:
+  - the gaps (four families);
+  - the integer patches Y_n and P_n (each bounded by chains from a seam family and a wall family);
+  - P0 and Y0, the band, and the corner limit.
+  L10 NOTES 302 deferred this to (G4), and 9.2 later narrowed (G4) to the inside of one gap. I had repeated "exactly one open input" in FINDINGS, lines.md and the write-up. That was an overstatement and is withdrawn.
+- Missing inputs:
+  - (alpha) cross-family disjointness, seam-Y vs top wall and seam-P vs left wall. The triple (n, n+1/2, n+1) exists in both families and shares z_{n,n+1}.
+  - (beta) region bounds: top-wall Z in {xi < 1/2}; left-wall Z in {eta < h} and on the P side; seam-P Z in {eta < h}.
+  - (gamma) the Jordan-curve argument for different unit intervals, unwritten.
+- Numerics (referee, rerun by me, floats, depth 5-7 on [-1,0] and [-2,-1]):
+  - 0 cross-family overlaps; the only contact is z_{n,n+1}; no wall hexagon meets the seam.
+  - Max eta over seam-P hexagons is 0.502, against h = 0.681.
+  - Left-wall chain hexagons approach eta = h from below: excess -4.2e-9, -1.5e-10, -5.7e-12 at chain depths 16, 19, 22. These are float-level, so exactness of the limit needs v_0 = h exactly (float difference 1.4e-15).
+  - Probably true, but they need certificates and the assembly argument.
+- Smaller issues:
+  - (2) Corner: the two-sided label localisation is unstated. Fix via L9 NOTES 4.12 (log bound on D^2 u*, then Lemma B1).
+  - (3) The C^{1,1} extension in LPS Thm 7.2 rests on a one-sentence proof in LPS. Cite it explicitly as taken.
+  - (4) Lemma T: why the fill lies in face D. The referee supplied the fix.
+  - (5) Status tags: P1 at the walls and the P4 localisation depend on the tiling.
+  - (6) Lean's centre_closure takes I_X(0) = tau X0 and tau I_Y(0) = Y0 as hypotheses. They are equivalent to lam K = tau^2 and mu K = 1, both immediate.
+  - (7) Stale references.
+- Assigned:
+  - L10: write the global assembly as Lemma G, with an exact minimal input list; fix issues 4 and 7.
+  - L11: (alpha)/(beta) certificates after the Y side for Z.
+  - L9: rewrite PROOF sec. 6 honestly; fix issues 2, 3, 5, 6, 7.
+  - L8: issue 6 in Lean.
+- Corrected status: the proof is complete modulo (G2c-side) Y side, (alpha)/(beta), and Lemma G. All three are numerically supported, and none is proved yet.
+
 ## 2026-12-12 19:07Z (L11 db4e56d): P side of (G2c-side) proved exactly for the hexagons Z; only the Y side and P-vs-Y remain
 - lines/L11/pside_hex_proof.py, NOTES sec. 2.5. In each pure-mode shear frame (X, Y) the container is the wall's roof container. The certificates are exact modulo the tau cubic, using Bernstein bounds plus arb: 704 cells, smallest certified coefficient 0.817.
   - Certified for all s in (0,1), both modes: the hexagon contacts reproduce the children's z_ab exactly; containment; separation of Z from each child container by Z's side line through the shared contact. On that line the child container meets it exactly in the child hexagon's side, and every other vertex is strictly beyond.
