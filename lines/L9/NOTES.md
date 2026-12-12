@@ -175,3 +175,213 @@ Existing: `Admissible`, `Ustar`, `B`, `lbr_admissible`, `band_rows` (hypothesis 
 2. `HalfAdm W v` := (v >= 0 on S) and (Lap with data g on row 0, 0 on the sides) <= 1; `vinf` = pointwise inf
    (Nat-valued, so `sInf` per site works); `vinf_le_T`; `c W` := last nonzero row (exists since vinf = 0 on rows >= yb).
 3. Lemma D, Lemma E, Theorem (i)-(iii). All arguments are finite case splits and linear inequalities over Z.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 2. T1: convergence to the viscosity solution, cutoff 3, rectangle and half-strip
+
+### 2.0 Summary
+
+For the rectangle Omega = (0,1) x (0, rho), n = W + 1, grid G_n = Z^2 cap n Omega = {1..n-1} x {1..H_n},
+H_n = ceil(rho n) - 1, the rescaled potentials u_n(zeta) = n^-2 U_n(round(n zeta)) converge **uniformly on the closed
+rectangle** to the unique continuous viscosity solution of D^2 u in dGamma_3 in Omega, u = 0 on dOmega. The half-strip
+(cap) version follows from the rectangle one through T4 (sec. 2.7).
+
+The proof follows Pegden-Smart's structure (Gamma defined by integer witnesses; half-relaxed limits; comparison), but
+on a bounded domain with explicit barriers it is short and self-contained. I could not see their Duke proof, so this
+is **my reconstruction, not theirs**; every step is written out below. External inputs: the Crandall-Ishii-Lions
+theorem of sums (User's Guide, Bull. AMS 1992, Lemma 3.1 and Theorem 3.2) and the textbook equivalence of test-function
+and semijet definitions [both standard, assumed]. Nothing from Pegden-Smart's Prop. 6 (the trace bounds) is needed.
+Status: **[proved] modulo those two standard citations**. Please scrutinise steps 2.3 and 2.4: they are where the
+integer structure enters.
+
+### 2.1 Gamma_3 and the equation  [proved]
+
+Gamma_3 := {A symmetric 2x2 : there is w: Z^2 -> Z with Lap w <= 3 on Z^2 and w(y) >= y.Ay/2 - o(|y|^2)}.
+(o(|y|^2): liminf_{|y| -> inf} (w(y) - q_A(y))/|y|^2 >= 0, q_A(y) = y.Ay/2.)
+
+* (G1) Downward closed: B <= A, w a witness for A => w is a witness for B (q_B <= q_A). Hence the closure is downward
+  closed too.
+* (G2) For every eps > 0: cl(Gamma_3) - eps I is contained in int Gamma_3. Proof: let A in cl(Gamma_3). For |E| < eps/2
+  (operator norm), A - eps I + E <= A - (eps/2) I. Pick C in Gamma_3 with |C - A| < eps/2; then C >= A - (eps/2) I, so
+  A - (eps/2) I and everything below it is in Gamma_3 (G1). So the ball of radius eps/2 around A - eps I lies in
+  Gamma_3. []
+* (G3) Gamma_3 = Gamma_PS + diag(1, 0), where Gamma_PS is Pegden-Smart's set (cutoff 2): s(y) = y1(y1 - 1)/2 is
+  integer-valued with Lap s = 1 and s = q_diag(1,0) + O(|y|), so v -> v + s maps cutoff-2 witnesses to cutoff-3
+  witnesses and back. (Hence also Gamma_PS + diag(1,0) = Gamma_PS + diag(0,1).) With the normalisation of the brief,
+  cl(Gamma_3) = {t <= 2 + m(z)} (L6 sec. 2, checked numerically there, not here).
+* Linear terms are free: p.y = o(|y|^2), so the witness condition only constrains the quadratic part.
+
+Viscosity notions (Omega open, test functions phi in C^2):
+* u lower semicontinuous is a **supersolution** if phi touching u from below at x0 in Omega (u - phi has a local min
+  at x0) implies D^2 phi(x0) in cl(Gamma_3).
+* u upper semicontinuous is a **subsolution** if phi touching from above at x0 implies D^2 phi(x0) not in int Gamma_3.
+* A **solution** of "D^2 u in dGamma_3" is a continuous function that is both.
+
+### 2.2 Barriers  [proved]
+
+0 is admissible, so U_n <= 0. phi1(x, y) = 2x(x - n) and phi2(x, y) = 2y(y - H_n - 1) have Lap = 4 > 3 and are <= 0 on
+the sink lines; the maximum-principle argument of Lean `phi_le` (applied to each) gives U_n >= max(phi1, phi2) on G_n.
+So with xi_n = round(n xi)/n etc.:
+
+    max(2 xi_n (xi_n - 1), 2 eta_n (eta_n - (H_n + 1)/n)) <= u_n(xi, eta) <= 0.
+
+Consequences: |u_n| <= C (C = max(1, rho^2)/2), and both half-relaxed limits (below) are 0 on dOmega.
+
+Half-relaxed limits on cl(Omega): u^*(zeta) = limsup_{n -> inf, zeta' -> zeta} u_n(zeta'),
+u_*(zeta) = liminf_{...}. u^* is usc, u_* is lsc, u_* <= u^*, and both vanish on dOmega by the barriers.
+
+### 2.3 Lemma L (local witnesses give global ones)  [proved]
+
+Let A be symmetric, R_j -> inf, and v_j: Z^2 -> Z with v_j(0) = 0, Lap v_j <= 3 at every point of B_{R_j}, and
+v_j(y) >= p_j.y + q_A(y) on B_{R_j} for some p_j in R^2. Then A in Gamma_3.
+
+Proof. Replace v_j by v_j - floor(p_j).y (integer, same Laplacian) and p_j by its fractional part, so p_j in [0,1)^2.
+Lower bounds: v_j(y) >= L(y) := min_{p in [0,1]^2} p.y + q_A(y), independent of j. Upper bounds by induction on |y|_1:
+K(0) = 0; if y ~ y' with |y'|_1 = |y|_1 - 1 and v_j(y') <= K(y') for all large j, then Lap v_j(y') <= 3 gives
+v_j(y) <= 4 v_j(y') + 3 - (sum of the other three neighbours) <= 4K(y') + 3 - 3 min_{z ~ y'} L(z) =: K(y).
+So for each y, v_j(y) ranges in a finite set of integers. A diagonal subsequence has v_j(y) eventually constant
+=: v(y) for every y, and p_j -> p. Every inequality involves finitely many values, so Lap v <= 3 on Z^2 and
+v(y) >= p.y + q_A(y) >= q_A(y) - sqrt2 |y| on Z^2. So v witnesses A in Gamma_3. []
+
+### 2.4 Step 1: u_* is a supersolution  [proved]
+
+Let phi in C^2 touch u_* from below at x0 in Omega; WLOG strictly on cl B(x0, d0) contained in Omega (subtract
+|x - x0|^4). Put A = D^2 phi(x0), fix eps > 0, and d1 <= d0/2 with |D^2 phi - A| <= eps on B(x0, 2 d1).
+Standard half-relaxed-limit lemma (proof: take zeta_k -> x0, n_k with u_{n_k}(zeta_k) -> u_*(x0); minimise
+D_k(x) := U_{n_k}(x) - n_k^2 phi(x/n_k) over Z^2 cap cl B(n_k x0, d0 n_k); any limit point of the minimisers divided by
+n_k is a minimum point of u_* - phi on the ball, hence x0 by strictness): there are n = n_k -> inf and minimisers x_k
+with x_k/n -> x0. For |y| <= d1 n and k large (|x_k/n - x0| <= d1), Taylor with mean-value remainder gives
+    U(x_k + y) - U(x_k) >= n^2 [phi((x_k + y)/n) - phi(x_k/n)] = p_k.y + y.D^2phi(z*)y/2 >= p_k.y + q_{A - eps I}(y),
+p_k = n Dphi(x_k/n), z* on the segment, inside B(x0, 2 d1). v_k(y) := U(x_k + y) - U(x_k) is integer, v_k(0) = 0,
+Lap v_k <= 3 on B_{d1 n} (those points are in G_n). Lemma L: A - eps I in Gamma_3. eps -> 0: A in cl(Gamma_3). []
+
+### 2.5 Step 2: u^* is a subsolution  [proved]
+
+Let phi touch u^* from above at x0 in Omega, strictly on cl B(x0, d0) in Omega, A = D^2 phi(x0), and suppose
+A in int Gamma_3. Pick eps > 0 with A + 2 eps I in Gamma_3 and a witness w: Lap w <= 3 on Z^2,
+w(y) >= q_{A + 2eps I}(y) - t(|y|)|y|^2 with t(r) -> 0 as r -> inf. Pick d <= d0 with |D^2 phi - A| <= eps on
+B(x0, 2d), and eta := (u^* - phi)(x0) - max_{d/2 <= |z - x0| <= d} (u^* - phi)(z) > 0 (strict max, usc, compact annulus).
+Half-relaxed lemma (as in 2.4, with max): n = n_k -> inf, maximisers x_k of D_k over Z^2 cap cl B(n x0, d n),
+x_k/n -> x0, D_k(x_k)/n^2 -> (u^* - phi)(x0), and (usc of limsup*) for k large D_k(x) <= D_k(x_k) - eta n^2/2 on the
+lattice annulus An_k = {x: d n/2 <= |x - n x0| <= d n}; also |x_k - n x0| <= d n/4.
+
+Competitor: m_k := round(p_k) in Z^2 (p_k = n Dphi(x_k/n)), and
+    W_k(x) := U(x_k) - 1 + w(x - x_k) - w(0) + m_k.(x - x_k),
+integer with Lap W_k <= 3 on Z^2. For x in An_k, y = x - x_k (so d n/4 <= |y| <= 5 d n/4):
+    U(x) = D_k(x) + n^2 phi(x/n) <= U(x_k) - eta n^2/2 + p_k.y + q_{A + eps I}(y)       (Taylor, |D^2phi - A| <= eps),
+    W_k(x) >= U(x_k) - 1 - w(0) + m_k.y + q_{A + 2 eps I}(y) - t(d n/4)|y|^2,
+    W_k(x) - U(x) >= eta n^2/2 - 1 - w(0) - |m_k - p_k| |y| + (eps/2 - t(d n/4))|y|^2
+                  >= eta n^2/2 - 1 - w(0) - (5 sqrt2/8) d n > 0          for k large (t(d n/4) <= eps/2).
+Define U~ = min(U, W_k) on Z^2 cap cl B(n x0, d n), U~ = U elsewhere. On An_k, U~ = U. A point with W_k(x) < U(x) lies
+in |x - n x0| < d n/2, so its 4 neighbours are in the ball and U~ <= W_k there: Lap U~(x) <= Lap W_k(x) <= 3. At points
+with U~ = U: Lap U~ <= Lap U <= 3 (on G_n). U~ = U = 0 off G_n (the ball is inside n Omega). So U~ is admissible and
+U~(x_k) <= U(x_k) - 1, contradicting the leastness of U. Hence A is not in int Gamma_3. []
+
+Remark: the slope mismatch |m_k - p_k| <= 1 costs O(n) against a gain of order n^2. That is why the non-integer linear
+part of the touching function is harmless; no fine Diophantine approximation is needed at this scale.
+
+### 2.6 Step 3: comparison, and the theorem  [proved modulo CIL]
+
+**Comparison.** Omega bounded. ubar usc on cl(Omega) a subsolution in Omega, u lsc on cl(Omega) a supersolution in
+Omega, ubar <= u on dOmega. Then ubar <= u on cl(Omega).
+
+Proof. Suppose s := max (ubar - u) > 0. Let q(z) = |z|^2/2, Q = max_{cl Omega} q, choose eps with eps Q < s, and
+u_eps = u - eps q. If psi touches u_eps from below at z, psi + eps q touches u from below, so
+D^2 psi in cl(Gamma_3) - eps I (strict supersolution). ubar - u_eps >= ubar - u, so its max is >= s, while on dOmega it
+is <= eps Q < s. Doubling: Phi_a(z, z') = ubar(z) - u_eps(z') - |z - z'|^2/(2a), maximised at (z_a, z'_a). By CIL
+Lemma 3.1, |z_a - z'_a|^2/a -> 0 and limit points are max points of ubar - u_eps, which are interior; so z_a, z'_a are
+in Omega for small a. CIL Theorem 3.2 gives X, Y with (p, X) in the closed superjet of ubar at z_a, (p, Y) in the closed
+subjet of u_eps at z'_a, and X <= Y. The sub/super conditions pass to closed semijets because the complement of
+int Gamma_3 and cl(Gamma_3) - eps I are closed sets. So X not in int Gamma_3, while Y in cl(Gamma_3) - eps I, hence
+(downward closed) X in cl(Gamma_3) - eps I, which is inside int Gamma_3 by (G2). Contradiction. []
+
+**Theorem T1 (rectangle).** For every rho > 0: u_n -> u uniformly on cl(Omega), where u in C(cl Omega) is the unique
+viscosity solution of D^2 u in dGamma_3 in Omega with u = 0 on dOmega. In addition max(2xi(xi-1), 2eta(eta-rho)) <= u <= 0.
+
+Proof. u^* is a usc subsolution (2.5), u_* a lsc supersolution (2.4), u^* <= 0 <= u_* on dOmega (2.2). Comparison:
+u^* <= u_*, so u^* = u_* =: u is continuous; equality of the half-relaxed limits on a compact set gives uniform
+convergence (if sup |u_n - u| >= delta along a subsequence at points z_n -> z, then u^*(z) >= u(z) + delta or
+u_*(z) <= u(z) - delta). Uniqueness: two continuous solutions with zero boundary data compare both ways. []
+
+What this does NOT give: any rate, any regularity beyond continuity (Pegden-Smart get C^{1,alpha} from 1 <= tr <= 2 via
+their Prop. 6; the analogue 2 <= tr <= 3 needs Prop. 6's tr <= 1 part, which I could not reconstruct and did not need),
+and nothing about which explicit function u is. That is T2 (L6).
+
+### 2.7 Half-strip (cap) version  [proved]
+
+Let v_inf be as in sec. 1 and v-hat_n(xi, eta) := n^-2 v_inf(round(n xi), round(n eta)), n = W + 1. Take rho = 3/2.
+For n >= 35, 2c + 2 <= 2 yb <= sqrt2 n + 2 <= H_n (sec. 1, yb the LB-R depth), so by T4, v_inf = U_n - B on rows
+y <= H_n/2. Hence, by T1,
+
+    v-hat_n -> vbar := u_{3/2} - xi(xi - 1)   uniformly on [0, 1] x [0, 3/4],
+
+and vbar = 0 for eta >= 1/sqrt2 (v_inf <= T_yb); extend vbar by 0 to the half-strip. The same argument with any
+rho >= 3/2 shows that the top half of u_rho does not depend on rho. vbar >= 0, vbar = xi(1 - xi) on eta = 0.
+
+### 2.8 Numerical illustration [num]
+
+`t1_conv.py`: v_inf at n = 150, 300, 600, 1200 on nested lattices; sup |v-hat_n - v-hat_2n| and the centre-column
+profile against (h - eta)^2/2. Results in sec. 3.3.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 3. T3: the discrete cap converges to the continuum cap
+
+### 3.0 Summary
+
+**Theorem T3.** c(W)/W -> h_inf := sup{eta : vbar(., eta) is not identically 0}, the top of the support of
+vbar = u - xi(xi - 1) for the viscosity solution u of T1 (h_inf := 0 if vbar = 0). Consequently (T4) the switch
+ratio exists and equals 2 h_inf, and cap_rows/W -> h_inf.
+
+Status: **[proved] given T1** (sec. 2). No nondegeneracy estimate and no Kaiser-type rigidity is needed: the
+discrete exactness of the band comes from a one-line barrier (Lemma 3.1), the same LB-R parabola that gives the
+sqrt2 bound, re-applied below an arbitrary row. **The numerical value h_inf = 0.681397... is [assumed]: it is T2
+(L6), i.e. that the closed-form u* is the viscosity solution and that u* - b vanishes exactly on eta >= h.**
+
+### 3.1 Lemma (barrier below any row)  [proved]
+
+Let y0 >= 1, M := max_x v_inf(x, y0), and k >= 0 an integer with k(k + 1)/2 >= M. Then v_inf = 0 on all rows
+y >= y0 + k. In particular c(W) <= y0 + ceil((sqrt(8M + 1) - 1)/2) <= y0 + sqrt(2M) + 1.
+
+Proof. T(y) := tri(y0 + k - y) for y <= y0 + k, 0 for y >= y0 + k (tri(j) = j(j+1)/2). Its second difference in y is
+1 for y <= y0 + k and 0 beyond; it is constant in x. Define v~ = v_inf on rows <= y0 and v~ = min(v_inf, T(y)) on rows
+> y0. Then v~ >= 0, integer, same boundary data (row 0 untouched). Check Lap v~ <= 1 at p = (x, y):
+* p on a row <= y0, or v~(p) = v_inf(p): v~ <= v_inf at the neighbours, so Lap v~(p) <= Lap v_inf(p) <= 1.
+* y > y0 and v~(p) = T(y) < v_inf(p): neighbours (x +- 1, y) have v~ <= T(y) (or the side datum 0 <= T(y)); (x, y + 1)
+  has v~ <= T(y + 1); (x, y - 1) has v~ <= T(y - 1) if y - 1 > y0, and if y - 1 = y0 then v~ = v_inf(x, y0) <= M <=
+  tri(k) = T(y0). So Lap v~(p) <= T(y + 1) + T(y - 1) - 2T(y) <= 1.
+So v~ is in V_inf and v~ <= v_inf; leastness gives v_inf = v~ <= T on rows > y0, and T = 0 on rows >= y0 + k. []
+
+(y0 = 0 with M = max g is exactly Le Borgne-Rossin's sqrt2 bound. The same proof works verbatim in V_H on the top
+half of a rectangle.)
+
+Why this is special to the band: it needs a global obstacle (U >= B, i.e. v >= 0, from sec. 1.1) whose coincidence set
+is the band, and a 1-D integer barrier with Lap = 1 that matches the obstacle exactly below a row. For Kaiser's central
+square (piece (1,1,0)) there is no such global obstacle, which is presumably why he needs the trace/recurrence
+rigidity machinery. For our cap the obstacle structure makes the "limsup" direction elementary.
+
+### 3.2 Proof of T3  [proved given T1]
+
+n = W + 1. By 2.7, v-hat_n -> vbar uniformly on [0,1] x [0, 3/4], vbar continuous, vbar = 0 for eta >= 1/sqrt2,
+so h_inf <= 1/sqrt2.
+
+liminf: let eta < h_inf. By definition of sup there are eta' in (eta, h_inf] and xi' with a := vbar(xi', eta') > 0.
+For n large, v_inf(round(n xi'), round(n eta')) > a n^2/2 > 0, so c >= round(n eta') >= n eta' - 1/2 > n eta. Hence
+liminf c/n >= eta for every eta < h_inf.
+
+limsup: let eta0 in (h_inf, 3/4) and y0 := ceil(n eta0). vbar(., eta0') = 0 for eta0' >= h_inf, so by uniform
+convergence (and continuity of vbar), M_n := max_x v_inf(x, y0) = o(n^2). Lemma 3.1: c <= y0 + sqrt(2 M_n) + 1 =
+n eta0 + o(n). So limsup c/n <= eta0 for every eta0 > h_inf.
+
+Hence c/n -> h_inf, and c/W -> h_inf. By T4, H_switch(W)/W = (2c + 2)/W -> 2 h_inf and cap_rows/W = (c + 1)/W -> h_inf. []
+
+### 3.3 Measurements [num, exact integers]
+
+* Lemma 3.1 is sharp to one row at every tested width: min over y0 of (y0 + k(y0)) equals c + 1 for W = 50, 100, 200,
+  300, 600 (`t3_decay.py`, `t3_decay.json`). The last rows have M = 1, 3 (= tri(1), tri(2)), i.e. the column maximum
+  is an exact integer parabola at the bottom of the cap.
+* Nondegeneracy profile: with d = c + 1 - y0, 2M(y0)/d^2 lies in [1.002, 1.2] for 5 <= d <= 0.3 W (W = 600; median
+  1.011, decreasing with W: 1.10, 1.057, 1.031, 1.021, 1.011 for W = 50 .. 600). So M(y0) ~ (h n - y0)^2/2: the
+  quadratic growth of the P0 piece (v_etaeta = 1) right up to the band, matching the barrier's curvature. Not needed
+  for the proof; it says the bound of Lemma 3.1 is asymptotically tight, not just sufficient.
