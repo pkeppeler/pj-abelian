@@ -1,0 +1,74 @@
+[
+ {
+  "W": 30,
+  "H": 45,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 31,
+  "H": 45,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 30,
+  "H": 47,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 31,
+  "H": 46,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 1,
+  "H": 1,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 2,
+  "H": 3,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 3,
+  "H": 2,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 57,
+  "H": 80,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 80,
+  "H": 120,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 101,
+  "H": 137,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 120,
+  "H": 163,
+  "match": true,
+  "overshoot_rejected": true
+ },
+ {
+  "W": 151,
+  "H": 226,
+  "match": true,
+  "overshoot_rejected": true
+ }
+]
