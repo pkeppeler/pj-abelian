@@ -54,7 +54,7 @@ def to_cont(sol, W, hess):
 
 
 def pillar_box(a):
-    H, W = a.shape; cy, cx = H // 2, W // 2
+    H, W = a.shape; cy, cx = H // 2 - (H % 2), W // 2 - (W % 2)   # odd sizes: avoid the centre defect cross
     r, c = a[cy], a[:, cx]
     lo = hi = cx
     while r[lo - 1] == 2: lo -= 1
@@ -70,7 +70,7 @@ def centre_pieces(W, H, path=None):
     (l1, l2, k) for u = hess-quadratic(xi, eta) + l1 xi + l2 eta + k, plus pillar box."""
     a, U, D = get(W, H, path)
     lo, hi, t, b = pillar_box(a)
-    cy, cx = H // 2, W // 2
+    cy, cx = H // 2 - (H % 2), W // 2 - (W % 2)
     out = dict(W=W, H=H, box=(lo, hi, t, b))
     for name, h, seed in [("Q0", (1, 1, 0), (cy, cx)), ("P0L", (2, 1, 0), (cy, lo - 4)), ("P0R", (2, 1, 0), (cy, hi + 4)),
                           ("Y0T", (1, 2, 0), (t - 4, cx)), ("Y0B", (1, 2, 0), (b + 4, cx))]:
@@ -81,6 +81,9 @@ def centre_pieces(W, H, path=None):
                 if m is None: m = component(D, h, sd, erode=0)
                 if m is not None: break
             if m is not None: break
+        if m is None:
+            if name in ("P0R", "Y0B"): continue   # odd sizes: the centre defect cross hides them
+            raise ValueError(f"{name} not found")
         sol, res = fit(U, m, h)
         out[name] = dict(coef=to_cont(sol, W, h), res=res, n=int(m.sum()))
     return out
