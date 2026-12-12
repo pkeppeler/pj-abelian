@@ -61,7 +61,7 @@ So the only remaining unformalized link in phase B is "`Ustar` = potential of th
 
 Not formalized:
 * `Ustar` = potential of the sandpile identity. Sandpiles and recurrence are not defined here.
-* Le Borgne-Rossin `U_id >= B`. It enters only as the hypotheses above.
+* Le Borgne-Rossin `U >= B`: no longer a hypothesis for `Ustar` (`Ustar_ge_B`, `band_rows'`, `integrality_lemma'`).
 
 ## Phase C (`SandpileL8/Seam.lean`): local seam statements, all proved; seam laws are hypotheses
 
