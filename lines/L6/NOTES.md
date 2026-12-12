@@ -285,3 +285,63 @@ What failed / open:
 * Continuum barrier (max of quadratics with Hessians outside Gamma-bar) cannot certify anything at all:
   a single such piece either has a > 2 (then it cannot beat the band at the centre, given the side walls)
   or b > 0 (then {q > band} is unbounded). The useful certificates are the non-quadratic ones of section 5.
+
+K_L at W = 400 and 600 was stopped after 26 CPU-minutes without converging: the nested policy iteration
+stalls into its Gauss-Seidel fallback at these sizes. Per the orchestrator, no further K_L sweeps.
+The bound stands on W <= 300 (certified) and the converged continuum value 0.6708.
+
+## 7. Candidate solution u* from the closed form (orchestrator task, in progress)
+
+Code: `ustar/`. `seam_solver.py` is L3's, copied verbatim. `seam.py` rebuilds S, int S and int S_xi S_eta at every
+Farey point (depth 8 under each unit interval, c in [-30, 0]) with constant tau, and `pieces.py` builds
+q_c, P_c, Y_c from them (L7 sec. 1 conventions, top-left quadrant, c <= 0).
+
+Checked:
+* Reconstruction: beta = 0.1889392312, h = 0.6813970699. The wall laws at n = 0..3 and the centre law
+  R(0) + 1/8 = h^2/2 hold to 1e-16.
+* (a) Every P_c / Y_c Hessian (5882 pieces, k <= 20) lies on dGamma-bar: |t - 2 - m(z)| <= 1e-9 (the 1e-9 is
+  the precision of the circle list). True by construction: they are Ford-circle centres.
+* (c) Every tangent contact is exactly C^1. |gap| <= 2e-16 over 3073 P_c/Y_c pairs, 6132 P/P and 6132 Y/Y
+  Farey-neighbour pairs (c >= -12); P_n and Y_n touch their walls (min on the wall = 0, n = 0..12);
+  P_0 - [xi(xi-1) + (eta-h)^2/2] = 0 identically (`contacts_check.py`). This confirms the reconstruction is
+  exact; it is not independent of the seam laws.
+* LPS fillability: every Farey triple (a, mediant, b) of P (and of Y) pieces gives a triangle of the three
+  pairwise contact points. All 3060 (c in [-6, 0]) are acute, angles in [53.26, 67.38] deg, identical for P
+  and Y (`triangles.py`, `triangles.json`). So the interior Apollonian triangulation that LPS
+  (Cor. 1.4 / Thm 7.2) fill such triangles with exists in each; that is where interior-circle pieces such as
+  (4/3, 3/4, +-1/2) (curvature 12, seen in the W = 1200 Hessian map) live. Their quadratics are then fixed
+  by tangency to the three corner pieces.
+* Data, W = 4800 (`hesslabel.py`): take sample points whose window-averaged (60 x 60) Hessian identifies a
+  closed-form piece to L1 distance < 0.01 (32% of samples; i.e. points well inside a patch). The closed-form
+  piece's value matches U/L^2 within 0.277/L everywhere, median 0.155/L. So the linear and constant parts
+  from int S and int S_xi S_eta are confirmed, not only the Hessians. The few label pairs flagged as
+  non-tangent neighbours (1-3 samples each) are non-neighbour fractions with a small unresolved patch between
+  them: resolution artefacts, not evidence of non-tangent contacts.
+* A global formula does not exist in the simple sense: neither min nor max over the pieces reproduces u (far
+  pieces with large |c| go to -inf). u* must be assembled patch by patch.
+
+Wall layers: the structural gap.
+* Between consecutive Y_n wall contacts the top wall carries a second Ford family, (1/k^2, 2, p/k) (circles
+  tangent to the line x = -2), plus its gaskets. The left wall carries (2, 1/k^2, p/k) likewise. L3/L7's
+  system does not contain these. In the data, u = eta^2 + eta psi(xi) holds to 1e-5 over the first 60 rows
+  at xi = 0.125, 0.25, 0.375, 0.5 (`walllayer.py`). Patches with Hessian on the wall lines cover about 0.5%
+  (top) and 1.7% (left) of the quadrant cap at 16-32 window resolution.
+* `wallfamily.py` builds the top-wall family recursively. Each wall piece W_{p/k} is fixed by gap = 0 with
+  its two Farey parents (level 0: Y_n, Y_{n+1}) plus min on the wall = 0, i.e. 3 equations for 3 unknowns.
+  On [-1, 0] and [-2, -1] to depth 4:
+  * 22 of 26 nodes: unique valid solution; wall contacts ordered; contacts inside the domain; triangles
+    acute (53.8-67.4 deg).
+  * 4 nodes have no valid solution: c = -3/4, -5/4, -1/5, -9/5, all children of an integer Y_n at depth
+    2-3. The tangency equations do have solutions there, but the contact points lie above the wall
+    (eta < 0) or the wall contact falls outside its parents' range.
+  * Reading: near the Y_n wall-touch points, the wall pieces cannot meet their parents by tangency inside the
+    domain. All wall pieces have b = 2, and L7's Lemma 1 allows concave creases exactly along e2 when b = 2.
+    So the wall layer is presumably glued partly by vertical min-creases, not only by tangencies. Its geometry
+    is then not fixed by tangency laws; it needs the minimality (obstacle-like) condition at the wall.
+* What this means for the closed form: the seam laws use the walls only through "Y_n touches the top wall"
+  (S2c), i.e. min of Y_n on the wall = 0. That is consistent with the data (one-sided wall gaps, L7 sec. 5).
+  Whether a complete admissible wall layer exists next to these Y_n is not yet shown. That is the one place
+  where u* could still fail.
+
+Not done yet: the monotone-scheme residual of the assembled u* (it needs the wall layer and the gasket
+fillings) and the left-wall family.
