@@ -4,10 +4,11 @@ import sys, json, time, numpy as np
 from fractions import Fraction as Fr
 from pieces import Field, piece
 W, Qmax, cmin, out = int(sys.argv[1]), int(sys.argv[2]), Fr(sys.argv[3]), sys.argv[4]
+Qmin = int(sys.argv[5]) if len(sys.argv) > 5 else 1
 U = np.load(f"/tmp/claude-0/s/044447033645/scratchpad/big/U{W}.npy"); L = W + 1
 F = Field(U, L)
 def Hc(c): return np.array([[1, c], [c, 1.]])
-fracs = sorted({Fr(p, q) for q in range(1, Qmax+1) for p in range(int(np.floor(float(cmin)*q)), 1)
+fracs = sorted({Fr(p, q) for q in range(Qmin, Qmax+1) for p in range(int(np.floor(float(cmin)*q)), 1)
                 if Fr(p, q) >= cmin and Fr(p, q).denominator == q}, key=lambda f: (f.denominator, -f))
 rows = []; t0 = time.time()
 for c in fracs:

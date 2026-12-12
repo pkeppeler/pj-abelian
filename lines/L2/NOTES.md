@@ -1,5 +1,27 @@
 # L2 running log: seam geometry measurements
 
+## Verdicts (summary; details and numbers in the sections below)
+
+| claim | verdict | where |
+|---|---|---|
+| Ford pieces are exact quadratic + Lambda-periodic, Lambda = {v : A v in Z^2} | **verified** (exact fits, residual ~1e-8, all q <= 16 found) | 0 |
+| Farey contact law per coordinate | consistent: residual 1e-5 to 3e-4, random in W | 3 |
+| Wall laws at c = 0, -1, -2 | consistent: residual <= 7.5e-5 | 3 |
+| Centre: S_xi(0) = 1/2, int S_eta = 1/2 | **exact** at all 12 widths; h^2 + beta^2 = 1/2 to 1e-4 | 3 |
+| beta = S_eta(0) | **0.18864 +- 0.0001** (plateau W >= 2000) -> 2 sqrt(1/2 - beta^2) = 1.36295 +- 0.00006 | 3 |
+| Baseline beta 0.188939 | excluded (~3 sigma); its S_eta is too high at c = 0, -1, -2 while int S, rho agree | 3, 7 |
+| Baseline constant tau = 1.7148 | consistent within +-0.02-0.1 where measurable; [-1,0] gives tau_X = 1.722 +- 0.002 (w-based), but an O(1/L) inconsistency of the same size makes this only suggestive | 2 |
+| Baseline mediant split sigma(r) | **consistent** with all 48 measured seam points on [-1,0] at noise level (rms 0.003 / 0.005) | 4, 8 |
+| X/Y separation of the Farey law | consistent at ~1% (cannot test better) | 2 |
+| S is a Minkowski ?-function | **no** (rms 0.18); gap ratios 0.71, 0.65, 0.63, 0.62, 0.59 follow the baseline sigma, asymptote ~0.52 | 4 |
+| 45-degree staircase at all scales | only asymptotically: off-diagonal chord share flat at 0.27 for Q = 5-9, diagonal directions enriched 2.4x on the contour | 4, 6 |
+| P_a-P_b, Y_a-Y_b, P_c-Y_c creases straight (contact) | **yes** (hyperbola offset O(10) cells, not growing with L) | 5 |
+| P_a-Y_b (a != b) cross contact | **no** (offset grows like L, median 5e-3 L); finite-W cross adjacencies retreat to the resolution limit | 5, 9 |
+
+Main limitation: at finite W each seam point is quantised at the lattice scale (error ~1/L at q = 1, ~1e-3 at q ~ 10).
+Interval shapes (theta, tau) are measurable only for k_a k_b <= ~4.
+
+
 Conventions as in docs/brief.md: X = col+1, Y = row+1 lattice coordinates, xi = X/L, eta = Y/L, L = W+1, u = U/L^2.
 Seam coordinates used in the baseline model: X = xi + eta, Y = xi - eta (context makes clear which X).
 
@@ -141,3 +163,45 @@ Otherwise the crease is a hyperbola with vertex offset d = sqrt(2|gap|/|lambda|)
 * Cross pairs P_a-Y_b and Y_a-P_b (Farey neighbours, 172 pairs): d*L grows exactly like L (e.g. P_{-1}-Y_0: 177, 294, 443;
   ratios 1.66, 1.50 = L ratios). Median d/L = 5e-3. **No contact**: a P_a / Y_b crease, where such pieces are adjacent,
   is a genuine hyperbola arc, not a straight segment. (Consistent with the brief's 'extra cross-seam contact: refuted'.)
+
+## 6. Task 1a: P/Y boundary contour, chord angles  [contour.py, data/contour_report.txt, data/contour_stats.json]
+
+Zero contour of Gaussian-smoothed (dxx - dyy) in the seam window xi in [0.19, 0.52], eta in [0.12, 0.26] (c in [-1, 0]),
+smoothing and chord lengths in units of L so that W = 4800 and 7200 compare at equal physical scales.
+* Contour length converges once smoothing >= 0.002 L: 0.420 / 0.394 L (4800), 0.418 / 0.394 L (7200).
+* Share of chords within 7.5 deg of +-45 deg (uniform: 0.167), smoothing 0.002 L, chord 0.002 / 0.004 / 0.008 / 0.016 / 0.032 L:
+  4800: 0.38 0.40 0.41 0.36 0.33; 7200: 0.41 0.40 0.47 0.32 0.25 (n = 208 ... 12 chords). Axis-parallel share 0.06-0.17.
+* Reading: a 2.4x enrichment of diagonal directions at every resolvable scale, the same at both widths, but far from a pure
+  staircase (share 1). Matches the seam-point chord statistic (section 4) and the baseline curve, whose off-diagonal share
+  decays only slowly with depth. The large-scale chords (>= 0.016 L, the q <= 3 structure) are mixed-direction.
+
+## 7. Baseline vs data at integer c (all W-stable quantities)  [baseline_vs_data.py, data/baseline_vs_data.txt]
+
+| c | qty | baseline | 2880 | 4800 | 7200 |
+|---|---|---|---|---|---|
+| 0 | S_eta (beta) | 0.188939 | 0.188650 | 0.188607 | 0.188654 |
+| 0 | int S_xi (h) | 0.681397 | 0.681534 | 0.681421 | 0.681503 |
+| 0 | rho | 0.107151 | 0.107244 | 0.107209 | 0.107223 |
+| -1 | S_xi | 0.206612 | 0.206699 | 0.206519 | 0.206569 |
+| -1 | S_eta | 0.151609 | 0.151163 | 0.151323 | 0.151437 |
+| -1 | int S_xi / int S_eta | 0.323177 / 0.291102 | 0.323325 / 0.291045 | 0.323162 / 0.291085 | 0.323219 / 0.291140 |
+| -2 | S_xi | 0.097993 | 0.097362 | 0.097376 | 0.097973 |
+| -2 | S_eta | 0.088267 | 0.087643 | 0.087794 | 0.087974 |
+
+* The baseline's S_eta is above every measured value at all three integer points (by 2.9e-4, 1.7e-4, 2.9e-4 at 7200).
+  The integrals (int S, rho) and S_xi agree to ~1e-4, which is within the scatter. So the baseline's error is concentrated in
+  the eta coordinate of the integer seam points (X too high, Y too low by the same amount), not in the moments.
+
+## 8. Extra seam points q = 13-16 at 7200  [data/seam_W7200_q13_16.json, merged into seam_points.json, 71 points]
+8 found (-2/13, -11/13, -3/14, -5/14, -9/14, -11/14, -4/15, -11/15). Distance to the baseline split-rule curve:
+0.0002-0.0025 (max-norm). This is consistent with the expected error at q ~ 14 (~1.5e-3, no second width).
+
+## 9. Cross P_a/Y_b adjacency: real or a resolution artifact?  [labelmap.py, adjacency.py, data/adjacency_W*.{json,txt}]
+All exact Ford pieces painted (4800: q <= 8, 82 pieces; 7200: q <= 13, 143 pieces). Pieces within 3 cells count as adjacent.
+* Cross adjacencies P_c|Y_c (same c, straight 45-degree creases through S(c)): 23 pairs at 4800, 46 at 7200.
+* Cross P_a|Y_b with a != b: 30 at 4800, 63 at 7200. **Pairs with both q <= 7: 21 at 4800 -> 6 at 7200.** Most shallow ones
+  vanish once the mediants are resolved (e.g. P-1/6|Y-1/7 (160 cells) is replaced by P-1/7|Y-2/13 and Y-1/7|P-2/13).
+  The survivors are in the c < -1 level (P-11/6|Y-13/7, P/Y-7/5|-10/7, ...), where pieces are smaller by lambda ~ 0.52 and
+  therefore less resolved.
+* Reading (conjectural): the P/Y interface is P_c|Y_c straight creases plus a cross crease at the resolution limit, which
+  moves deeper as W grows. Consistent with "no cross contact" (section 5). Not proven at this resolution.
