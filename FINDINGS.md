@@ -4,7 +4,7 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
-## 2026-12-12 17:09Z (L8 2d64445 report; orchestrator fix in lines/L7): Lemma 4 sign
+## 2026-12-12 17:07Z (L8 2d64445 report; orchestrator fix in lines/L7): Lemma 4 sign
 
 * L8 proved L7 Lemmas 1-3 as exact identities in Lean (Pieces.lean: ford_formula, farey_gap, cross_sum; 103 theorems
   locally, CI pending; merged once green).
