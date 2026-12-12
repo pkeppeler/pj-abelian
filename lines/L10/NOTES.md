@@ -92,3 +92,114 @@ nodes, (c)-(d) survive as long as the replaced sigma's stay in (0, 1): positivit
   measures of the Stern-Brocot tree with different weights sX(r) != sY(r)). If true, the seam is a 45-degree zigzag
   at every scale: locally along one of the two zero lines of P_c - Y_c. Not needed for Lemma R; relevant for the
   shape of seam gaps (sec. 2).
+
+## 2. Seam gaps  (task 2; scripts `l10core.py`, `gapgeom.py`, `contact_shape.py`, `tiling_check.py`, `delta_check.py`)
+
+### 2.0 Moments are exact  [proved]
+
+The closed-form interval moments (mean X = X(a) + thX(r) dX with thX = tau/(tau + r), Var X = vX(r) dX^2 with
+vX = r(tau^2 - 1)/(2(tau + r)^2); Y: thY = 1/(1 + r tau), vY(r) = vX(1/r)) are the true moments of the limit profile on
+every Farey interval. Proof: they are additive under the mediant split (L3c sec. 8.1; mean additivity defines sX, sY,
+second-moment additivity is the cubic for tau; for Y use sY(r) = 1 - sX(1/r), i.e. the Y profile on [a, b] is the
+reversed X profile of an interval with ratio 1/r, so its moments are the reversed X moments). Summing over the depth-d
+leaves of [a, b] gives the closed form exactly at every depth; each leaf's closed-form mean lies in its range
+[X(a_leaf), X(b_leaf)] (thX in (0, 1)), so the closed form differs from the Riemann sums by at most
+(b - a) max_leaf dX -> 0 (sec. 1.2 (b)). Same for second moments. Numerical check: int X^2 and int Y^2 on [-1, 0]
+inside the depth-16 Riemann bracket (`l10core.py` cross-check). `l10core.py` therefore computes I, R exactly (no
+truncation): wall laws at c = 0, -1, -2 hold to 4e-16, I_X/X = tau at c = 0, max |Farey gap| 7e-16, P/Y contacts at S(c).
+
+### 2.1 Contact points (explicit)  [proved, algebra in L7 Lemma 4]
+
+For Farey neighbours a < b (r = k_b/k_a), with m = mean of S on [a, b]:
+* P_a/P_b contact: z^P_ab = (m_xi, m_eta + r (m_xi - S_xi(a)) + (S_xi(b) - m_xi)/r).
+* Y_a/Y_b contact: z^Y_ab = (m_xi + r (m_eta - S_eta(a)) + (S_eta(b) - m_eta)/r, m_eta).
+(critical points of P_a - P_b, Y_a - Y_b; checked against direct critical-point solves to 1e-15.)
+In particular z^P_ab - S(a) has eta-offset beyond the mean of exactly
+o = [dX (r tau + 1)/(tau + r) + dY (r + tau)/(1 + r tau)]/2 > 0.
+
+### 2.2 Theorem 2 (universal shape of the Farey contact triangles; acuteness for every Farey triple)  [proved]
+
+For every Farey triple (a, m, b) (m the mediant, r = k_b/k_a), put Lam_P = dX (r tau + 1) + dY (r + tau),
+Lam_Y = dX (r tau + 1) - dY (r + tau), c(r) = tau (tau + 1)/D2(r),
+D2(r) = (6tau^2 + 10tau + 4) r^2 + (17tau^2 + 17tau + 10) r + (6tau^2 + 10tau + 4) > 0. Then
+
+    P side:  z_am - z_ab = c Lam_P (-2, -(2r+1)),     z_mb - z_ab = c Lam_P (2r, -(r+2)),
+    Y side:  z_am - z_ab = c Lam_Y (-(2r+1), -2),     z_mb - z_ab = c Lam_Y (-(r+2), 2r).
+
+So every P-side contact triangle (z_am, z_mb, z_ab) is similar (same orientation) to
+T(r) = {(0,0), (-2, -(2r+1)), (2r, -(r+2))}, and every Y-side one to the coordinate swap of T(r), scaled by Lam_Y
+(point-reflected when Lam_Y < 0). Every angle of T(r) lies in [arccos(3/5), arccos(5/13)] = [53.13, 67.38] degrees
+for all r > 0. Hence **every P-side Farey contact triangle is acute, uniformly**, and so is every Y-side one with
+Lam_Y != 0.
+
+Proof. `contact_shape.py`: each of the 8 component identities, with general S(a), dX, dY, r, has numerator that
+vanishes modulo 2t^3 - t^2 - 3t - 2 (it does not vanish for general t: the shape is universal exactly at tau).
+Angles: dot products of T(r)'s edge vectors at its three vertices are 2r^2 + r + 2, 2r^2 + 3r + 3, 3r^2 + 3r + 2 > 0.
+For the bounds, with u, v the two edge vectors at a vertex, 169 (u.v)^2 - 25|u|^2|v|^2 and 9|u|^2|v|^2 - 25 (u.v)^2
+factor as 16 (r-1)^2 (11r^2+8r+11), 16 (r+1)^2 (5r^2+4r+5) (vertex z_ab), 16 (r+2)^2 (11r^2+14r+14),
+16 r^2 (5r^2+6r+6) (z_am), 16 (2r+1)^2 (14r^2+14r+11), 16 (6r^2+6r+5) (z_mb): all >= 0. []
+
+Remarks.
+* This is LPS's acuteness hypothesis (Cor. 1.4 / Thm 7.2) for **every** Farey triple, not only the 3060 L6 checked
+  (L6's range [53.26, 67.38] is inside the proved [53.13, 67.38]; 53.13 is the r -> 0, inf limit, 67.38 is r = 1).
+* Lam_P > 0 always. Lam_Y can vanish only if rho = dY/dX = (r tau + 1)/(r + tau); then the three Y contacts coincide
+  (degenerate gap, nothing to fill). Numerically [num] |Lam_Y|/Lam_P >= 0.127 on all 4095 nodes of depth <= 12 in
+  [-1, 0], with Lam_Y < 0 at 1872 of them. A proof that Lam_Y never vanishes: [open] (on unit intervals r = 1 it would
+  need rho = 1, and there rho = (Y0/X0)((1-mu)/(1-lam))(mu/lam)^n <= 0.774 < 1).
+* Interpretation: the cubic for tau is exactly the condition that makes the contact geometry rigid (r-dependent
+  shape only, no dependence on the seam's local aspect ratio rho).
+
+### 2.3 Local structure at a rational seam point S(a)  [proved]
+
+Let c_j -> a be the Farey neighbours of a on one side (r -> inf on the right, r -> 0 on the left).
+* Seam: one-sided chord slopes -> -1 from the left and +1 from the right, uniformly over all c between consecutive
+  c_j (the Y increment of [c_{j+1}, a] is at least (1 - sY) >= 0.52 of that of [c_j, a], while dX/dY -> 0 along the
+  chain by sec. 1.2 (e)). So **the seam has a corner at every rational point**: a local minimum of eta (peak toward
+  the top wall) with one-sided slopes -+1. [num: slopes -0.9979/+0.9988 at j = 8, -1.0/+1.0 at j = 16, a = -1/2.]
+* P_a/P_{c_j} contacts approach S(a) vertically from below: z - S(a) = (O(1/r), (tau dX + dY/tau)/2 + O(1/r)) on the
+  right (r -> inf), (O(r), (dX/tau + tau dY)/2 + O(r)) on the left. So the P_a patch has a **cusp at S(a) tangent to
+  the line xi = S_xi(a)** (the line where P_a - q_a = (xi - S_xi(a))^2/2k^2 vanishes), inside the 90-degree wedge
+  below the seam corner.
+* Y_a/Y_{c_j} contacts approach S(a) horizontally from both sides: the Y_a patch boundary is tangent to
+  eta = S_eta(a) at S(a) (a smooth boundary point, not a cusp). [num: directions (+-0.9985, 0.055) at j = 16.]
+* So the P-side seam gaps at S(a) have a 45-degree corner between the P_a cusp and the seam arm; so do the Y-side ones
+  between the Y_a tangent and the seam arm.
+
+### 2.4 The decomposition of a seam gap, and what is proved about it
+
+Picture (LPS-type, one side degenerate). The P-side seam gap G(a, b) is the region bounded by the patch boundary of
+P_a from S(a) to z_ab, that of P_b from z_ab to S(b), and the seam arc S([a, b]). It splits into
+the P_m patch (curvilinear triangle with vertices z_am, z_mb, S(m), cusp at S(m)), the acute gap Delta(a, m, b)
+(vertices z_am, z_mb, z_ab; LPS fill), and G(a, m), G(m, b). The boundary of P_a facing G(a, b) runs through the
+contacts z_{a, c_j} and, between consecutive ones, along the P_a side of the acute gap Delta(a, c_{j+1}, c_j).
+
+Status:
+* (G1) [R: LPS Thm 5.5, Lemma 6.1, Sec. 7] each acute gap's region lies in its closed contact triangle; its fill is
+  C^{1,1} with Hessians on dGamma; its boundary arcs are the outer pieces' patch boundaries. Acuteness: Theorem 2.
+* (G2) [num] contact triangles of all Farey triples are pairwise interior-disjoint and do not meet the seam:
+  depth 12 on [-1, 0], 4095 triangles per side, 0 overlapping pairs, 0 meeting the seam (`delta_check.py`).
+  (The straight vertex triangles (z_am, z_mb, S(m)) do overlap their descendants: the Ford patches are not inside
+  their vertex triangles, because of the cusp at S(m). Expected, not a defect: `tiling_check.log`.)
+* (G3) [proved] every contact z_cc' with [c, c'] in [a, b] satisfies |z_cc' - S(a)| <= 2.17 (dX + dY):
+  |S(c) - S(a)| <= (dX + dY)/sqrt2 (|dS_eta| <= dS_xi), and |z_cc' - S(c)| <= (dX' + dY') sqrt(1/4 + (1 + tau)^2/4)
+  <= 1.46 (dX + dY), from sec. 2.1 using (r tau + 1)/(tau + r) <= tau and (r + tau)/(1 + r tau) <= tau.
+  [num: the sup of |z - S(a)|/(dX + dY) is 0.885 at depth 9.]
+* (G4) [open] the topological statement: the curves above are simple and bound regions that tile G(a, b) as stated.
+  Follows from (G1)-(G2) if (G2) holds at all depths (then the arcs lie in disjoint closed triangles, meet only at
+  shared contact points, and accumulate only at seam points).
+
+Consequences, conditional on (G1), (G2) for all depths and (G4):
+* **Unfilled area -> 0.** By (G1)/(G3), G(a, b) lies in the convex hull of S([a, b]) and the subtree contacts, so in
+  the disc of radius 2.17 (dX + dY) about S(a). The depth-d seam gaps in a unit interval have total area
+  <= pi (2.17)^2 sum (dX + dY)^2 <= pi (2.17)^2 * 2 kappa^d * (dX_0 + dY_0) * (dX_0 + dY_0) -> 0 geometrically
+  (kappa = 0.823). Everything not in a depth-d seam gap is in a Ford patch, an acute gap (LPS: full measure), or on
+  countably many curves. Intersection over d of the depth-d seam gaps = the seam (diameters -> 0).
+* **C^1 across the seam.** Each piece Q whose patch lies in cl G(a, b) satisfies
+  |DQ(x) - Dq_a(S(a))| <= M diam G(a, b) + |DP_c(z) - Dq_a(S(a))| for a contact z of the subtree, M a Hessian bound
+  on compacts. DP_c(z) = Dq_c(z) + ((z_xi - S_xi(c))/k^2, 0), Dq_c(z) = H(c) z - J I(c) is continuous in (c, z), and
+  |z_xi - S_xi(c)| <= 2.17 (dX + dY). So the oscillation of Du* over G(a, b) is O(dX + dY) (M bounded on compacts),
+  and Du* extends continuously to the seam with Du*(S(c)) = Dq_c(S(c)) for every real c.
+* **Lemma R hypotheses** then hold near the seam: D_j = open Ford patches and open acute-gap regions (Du Lipschitz with
+  the Hessian bound; inside acute gaps by LPS Thm 7.2 [R]); N' = seam (meets steep lines once, Theorem 1) plus
+  countably many patch-boundary arcs (each an LPS curve with monotone tangent angle [R], so finitely many hits per
+  line) plus contact points.
