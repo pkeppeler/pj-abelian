@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:29Z (orchestrator): plan for the last link (T2): finite-depth super/subsolutions, Pegden-Smart style
+
+Pegden-Smart (1708.09432 sec. 4) handle the explicit square solution (cutoff 2) through a sequence of supersolutions
+with finitely many quadratic pieces, decreasing to the solution. Adopted for T2:
+* L9: Lemma V. C^{1,1} with D^2 v in cl(Gamma_3) a.e. => viscosity supersolution; outside int(Gamma_3) a.e. =>
+  subsolution (Jensen's lemma). A finite C^1 piecewise-quadratic function is automatically C^{1,1}, so there is no
+  Cantor issue at finite depth. Corollary with T1's comparison and u >= b: a supersolution v (0 on the boundary) gives
+  h_inf <= top of {v > b}; a subsolution s (<= 0 on the boundary) gives h_inf >= top of {s > b}. Then a limit theorem
+  (uniform interior C^{1,1} bounds, a.e. eventual stabilisation of Hessians in dGamma_3).
+* L6: build v_d and s_d from the model to finite depth (C^1 placeholder fills in unresolved gaps, with Hessians
+  strictly inside cl(Gamma_3) for v_d, outside int(Gamma_3) for s_d). **Every finite stage is a rigorous two-sided
+  bound on the switch ratio**, to compare with the current rigorous bracket [~1.342, sqrt2]. Route (ii), the restricted
+  scheme, was dropped.
+
 ## 2026-12-12 17:27Z (L6 2d84b48, NOTES 7.8): left-wall family consistent; top of supp(u* - b) is eta = h in the model
 
 * (Numerical, model only) Left-wall family (2, 1/k^2, c): C^1-consistent to depth 4 on [-1,0] and [-2,-1], integer
