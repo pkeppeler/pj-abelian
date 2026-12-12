@@ -17,7 +17,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   - Each cut is checked to be simple, to meet the current boundary only at its endpoints, and to lie inside the current region (one-sided directions at its endpoints). The proof names which input each check uses.
   - Corner: the R_n shrink in discs of radius O(lam^|n|). Two-sided localisation comes from Prop K images with the Y amplitude in a compact range.
 - 11.4: referee issue 4 (which face the fill lies in) is written out for P, the walls and Y, including the Y parent-cusp case.
-- Orchestrator reading: the structure is sound. It consumes exactly (G2c-side) plus (alpha_Y), (alpha_P), (beta3), (gamma_Y). Correction pending: 11.2 still cites the per-interval diagonal strip for (gamma_Y), which is false (previous entry); L10 has been told. A final independent referee pass is planned once L11's certificates land.
+- Orchestrator reading: the structure is sound. It consumes exactly (G2c-side) plus (alpha_Y), (alpha_P), (beta3), (gamma_Y). Correction done in 04dd5f8. (gamma_Y) is now plain disjointness across unit intervals, and the strip claim is withdrawn in 11.2. Every number in sec. 11 comes from lemmaG_checks.py; the orchestrator's rerun matches the committed log. Margins: B1 >= 3.4e-6 in xi; B2 >= 4.7e-6 in xi; the left-wall box bound holds for n = -1..-11 with about 8% margin. A final independent referee pass is planned once L11's certificates land.
 
 ## 2026-12-12 19:18Z (L11 check, orchestrator confirm): L10's per-interval diagonal strip for Y is false; the unit-interval version holds numerically
 - L10's (gamma_Y) note said every Y hexagon of a Farey interval [a,b] lies in X(a) < xi + eta < X(b). L11 found this false (1475 of 2046 hexagons leave, depth 10).
