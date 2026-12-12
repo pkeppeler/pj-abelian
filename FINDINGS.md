@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:30Z (L6 a4a70c9, L9 c26d0ad, L10 03cbfd8/98b89c4, L8 a6fb65c pending CI): predicted patch outlines confirmed by data; hexagon-to-fill step written
+
+* **L6 sec. 14:** L10's predicted patch outlines for seam gap (-1, 0), built from contact points and the LPS curve recursion only, are confirmed by the W = 7200 identity at lattice resolution. 99.65% of P_-1/2's 324k cells lie inside the predicted outline, and the rest are at most 2.8 cells out. Y_-1/2: 99.98%, at most 1 cell out. All 4041 curvature-12 gasket cells lie inside L10's fill region. Together with sec. 13, the constructed u* matches the identity in values and in patch geometry wherever tested.
+* **(G2c-side) restated** in L10 9.2 and L9 PROOF 6.1 as (1a)/(1b)/(2), with the hexagon-to-fill step. Z is convex with an edge on the tangent line l at z (l_m for a child cusp, l_a for a parent cusp). The fill arc tangent to l is strictly convex (LPS Thm 5.5), so closed fills sharing z meet exactly in {z}. L10 checked that J_ab, the arcs and the theta-curve cuts use only closed fills. Hexagons enter only through (2) and the diameter bound (G3).
+* **L8:** 432ba34 (L10 Theorems 2-3) is CI green. a6fb65c (225 theorems) adds Theorem 3's branch selection: branch '+' gives eta* = w_a - w_b < 0. It contains 206e5e5 (Burns caveat closed); CI is pending for both.
+
 ## 2026-12-12 18:30Z (L11, interim, no commit): convex containers cannot close the Y side
 
 * At reachable nodes the Y-side subtrees wrap around their endpoint. Node [-1, -1/2], m = -2/3: the left-child subtree spans 188 deg of directions around S(m), so its convex hull overlaps the right child's hull, and the right-child hull covers 2.2% of int T. Node [-1/2, 0]: 7.9%. In the normalised model, child hulls overlap at 269 of 381 nodes (depth <= 6). Mechanism: Y contacts approach S(m) horizontally (L10 2.3), and descendants with flipped Lam_Y (Q past 1) land on the other side of the chord. The actual triangles and hexagons remain disjoint (L10, depth 12). **This is a failure of the method, not of (G2).**
