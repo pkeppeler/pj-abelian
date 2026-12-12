@@ -53,6 +53,27 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 16:35Z (L6 u* milestone 7203572; orchestrator correction on creases)
+
+* (L6) K_L runs at W = 400 / 600 stalled and were stopped; the bound rests on certified W <= 300 and continuum 0.6708.
+* (L6) u* check as in the 16:25Z entry, now committed (NOTES sec. 7, `lines/L6/ustar/`). u* is not a global min or max
+  of its pieces; it must be assembled patch by patch.
+* (L6) Wall layer: built the top-wall Ford family (1/k^2, 2, p/k) recursively (gap 0 with both Farey parents, starting
+  from Y_n, Y_{n+1}, min on the wall = 0). 22 of 26 nodes on [-2, 0] (depth 4) have a unique valid solution with acute
+  triangles; **4 nodes adjacent to an integer wall contact (c = -3/4, -5/4, -1/5, -9/5) have no valid tangency solution**
+  (contact points fall outside the domain, eta < 0). L6 proposed vertical min-creases there, citing L7 Lemma 1.
+* **(Orchestrator, correction) The continuum limit has no creases of any kind.** Elementary: 0 <= e = Lap U <= 3, so the
+  limit satisfies 0 <= Delta u <= 3 in the sense of distributions; hence u is in W^{2,p} for all p < inf and C^{1,alpha}
+  (as Pegden-Smart also state). A gradient jump across a curve would put a singular measure (of either sign) into
+  Delta u. L7's Lemma 1 errs in its sup: Gamma-bar contains the trace floor {t <= 2}, so sup of t.A.t over Gamma-bar is
+  +inf for every direction t, and its own argument then excludes concave creases in every direction, not only oblique
+  ones. Lemma 1 is not used elsewhere in derivation.md. Discrete creases (e.g. the one-row defect lines) carry gradient
+  jumps O(1/L) and vanish in the limit.
+* Consequence: the wall layer must be C^1. The 4 failing nodes mean the simple Farey tangency family is incomplete near
+  integer wall contacts (missing pieces, truncation by the wall, or a different contact order), not that creases appear.
+  This is an existence question for the wall layer (S2c). It does not move beta: the seam system uses the walls only via
+  "Y_n (P_n) touches the wall", which the data supports.
+
 ## 2026-12-12 16:25Z (L6 interim, not yet committed by L6): closed-form u* check, first results
 
 * (Checked) u* pieces built from L3's seam_solver (constant tau, Farey depth 8 per unit interval, c in [-30, 0]; walls and
