@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:23Z (L10 8fa99e6): Lam_Y != 0 proved via an exact tree invariant; Y side becomes countably many 1-parameter families; topology lemma (G2) => (G4)
+
+* **Theorem 4 [proved]** (NOTES 7.1, `lamY.py`). Q := rho (r + tau)/(r tau + 1), with rho = dY/dX, satisfies **Q(left child) = Q/tau^2, Q(right child) = tau^2 Q**, identically in r and rho. So on every Farey interval Q = rho_0 tau^(2j), with j = #right - #left - n and rho_0 = Y0(1 - mu)/(X0(1 - lam)) = 0.7742465847. Then Lam_Y/Lam_P = (1 - Q)/(1 + Q). Since tau^-2 < rho_0 < 1, Q != 1 for every j, so **Lam_Y never vanishes**, with |Lam_Y|/Lam_P >= 0.127239 (j = 0, exactly the depth-12 numerical minimum). The Y triangles are flipped exactly for j >= 1. Orchestrator check: the identity holds to 1e-60 at 60 digits with exact tau.
+* **Y-side cover collapses.** The configuration depends on (r, Q), and Q takes only the discrete values rho_0 tau^(2j). So the two-parameter Y problem is countably many one-parameter families in r. Large |j| are small perturbations of the pure modes, which separate on their own. Sent to L11. Negative: the basis {pure X, Q = 1, pure Y} does not work.
+* **Local structure [num].** At every Ford-Ford contact the two fill corners sit in adjacent right-angle sectors. On the P side and the walls the contact is always a child cusp (LPS Remark 5.9). On the Y side, 43 of 254 contacts at depth 7 are parent cusps, exactly those where the two adjacent gaps have Q on opposite sides of 1 (254/254).
+* **Lemma T, (G2) => (G4).** The arcs are simple, J_ab is a Jordan curve, and three theta-curve cuts split G(a, b) into fill, P_m patch, G(a, m) and G(m, b). Hypotheses: closed (G2c), LPS Thm 5.5 / Def 5.6, (G3), (H-L'). **Flagged gap:** a side condition (S), that each fill lies on the seam side of its outer pieces' chain boundaries. It is local and numerically true, and L11's polygons can certify it.
+* Remaining open inputs for the identification: (G2c) at all depths (wall: L11, extending to hexagons; P side: two pure modes; Y side: pure modes plus finitely many j), and (S).
+
 ## 2026-12-12 18:22Z (L10 6adc4ae, L11 2d7eb7e): corners proved (Prop K), construction = LPS exactly, wall disjointness proved for triangles
 
 **L10 round 2** (NOTES sec. 6):
