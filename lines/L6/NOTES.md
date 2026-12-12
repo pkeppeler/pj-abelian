@@ -31,7 +31,7 @@ Le Borgne-Rossin, v_id >= 0). Lattice units unless stated; continuum xi = x/(W+1
 * **P1b (sec. 10.3).** The barrier sandwich holds for all 113 pieces on their matched cells; the worst margin is 1.9e-3.
 * **v_d, Lemma M' min construction.**
   * Corner-free window (sec. 12-13): coverage 0.9997, no undercut, top of supp(v - b) = h.
-  * Full quadrant with L10's exact contact chains and LPS hexagons (sec. 15):
+  * Full quadrant with L10's exact contact chains and LPS hexagons (sec. 15, 18), tiling everything except the truncated corner:
     * W = 4800: coverage 0.9988, min(v - u) -0.37/L, 0 undercut cells, (W) interior margin 0.925.
     * W = 7200: coverage 0.9990, min(v - u) -0.44/L, 0 undercut cells, (W) interior margin 0.933.
     * Top of supp at the centre: 0.68132 and 0.68116, vs h = 0.68140.
@@ -41,8 +41,14 @@ Le Borgne-Rossin, v_id >= 0). Lattice units unless stated; continuum xi = x/(W+1
     "v matches u" therefore holds on the Ford, wall and band patches, not inside unfilled acute gaps.
 * **L10's patch outlines (sec. 14).** For seam gap (-1, 0), 99.65% (P) and 99.98% (Y) of the data-labelled cells lie
   inside the predicted outlines, and every outlier is within 3 cells.
-* **Cusp at S(-1/2) (sec. 16).** Y is smooth and wide at S. The P cusp is **inconclusive**: after erosion correction,
-  the wedge slope is 0.31 at W = 4800 and 0.20 at W = 7200, which two widths cannot resolve. The earlier p ~ 2 is withdrawn.
+* **Cusp at S(-1/2) (sec. 16, 19).** Y is smooth and wide at S.
+  * The data P_{-1/2} boundary tracks L10's regenerated outline within 4 lattice cells at every depth, at W = 4800 and
+    7200. The distance is constant in cells, i.e. O(1/W).
+  * The apparent slope drop 0.31 -> 0.20 was a measurement artefact: a lattice-width defect strip on xi = S_xi splits the
+    labelled run.
+  * The data are consistent with L10's log cusp but cannot separate it from a power law. The earlier p ~ 2 is withdrawn.
+* **Centre-line "gap" (sec. 18).** It is a grid artefact: one grid column at xi = 0.5001, outside the quadrant. Coverage on
+  xi <= 1/2 is 0.99998 (4800) and 0.999993 (7200), with only the truncated corner left. No hole and no omitted piece.
 
 **Failures and withdrawn claims:**
 * No explicit supersolution beats sqrt 2. The spline route gets stuck at the LB-R fixed point (sec. 8).
@@ -56,7 +62,7 @@ Le Borgne-Rossin, v_id >= 0). Lattice units unless stated; continuum xi = x/(W+1
 * Chain polygon edges are straight.
 * The construction is truncated: corner levels at 8-9; wall and seam depth at 4.
 * The first LPS gasket level inside acute gaps is not added (sec. 17).
-* About 0.1% of cells are uncovered: near (0.49, 0.34) and at r < 0.005 from the corner.
+* Uncovered: only r < 0.003 at the corner (sec. 18).
 * All v_d results are at two widths only.
 
 ## 1. Obstacle-relaxation lower bound (milestone 1)
@@ -1006,8 +1012,8 @@ Y(c-n) = mu^n Y(c), which is L10's Proposition K. Per level:
 * **No undercut anywhere on the quadrant at either W.** The minimum (in a seam-gap polygon near c = -3/4) is
   -0.37 / -0.44, i.e. the uniform finite-size offset (q01 -0.275 / -0.249 in units 1/L), which is O(1/W) in
   continuum units.
-* **The only uncovered cells (0.1%)** are a small set near (0.49, 0.34) next to the centre line, plus the innermost
-  r < 0.005 of the corner (below the resolved levels).
+* **The only uncovered cells (0.1%)** are one grid column at xi = 0.5001 outside the quadrant, plus the innermost
+  r < 0.005 of the corner (below the resolved levels). Sec. 18 corrects the earlier "near (0.49, 0.34)", which was the centroid of this set.
 * **v_d's support ends at h** on the centre column.
 * **Taken together:** a construction with no fitted inputs (L3c/L10 laws, LPS hexagons, Farey contact chains, wall
   trees) reproduces the verified identity on the whole quadrant to O(1/W), with no undercut.
@@ -1068,3 +1074,60 @@ units 1/L; quadrant grid, stride 3 / 4). Fractions are of the whole quadrant (xi
   acute hexagon (P and Y side, all levels), splitting each hexagon into the child's domain and the three new
   sub-gaps, and rerunning. That is more than the one-hour budget, so I skipped it per the instruction. How much it would shrink the
   overshoot is not measured.
+
+## 18. The "centre-line gap near (0.49, 0.34)": a grid artefact, case (a)
+
+From the saved coverage grids of sec. 15. The uncovered set at each W has exactly two connected components:
+
+| W | component | cells | area (continuum) | extent |
+|---|---|---|---|---|
+| 4800 | corner | 19 | 7.4e-6 | xi, eta <= 0.0027 |
+| 4800 | last grid column | 1091 | 4.3e-4 | xi = 0.50010, eta in [0.0002, 0.6813] |
+| 7200 | corner | 8 | 2.5e-6 | xi, eta <= 0.0012 |
+| 7200 | last grid column | 1227 | 3.8e-4 | xi = 0.50007, eta in [0.0001, 0.6812] |
+
+* The column component is the single grid column whose centre is (i st + 1)/L > 1/2. That is outside the quadrant
+  xi in (0, 1/2], where the domains end at the symmetry line. Above eta = h it is covered by the band, which is defined
+  everywhere. Its area is h st / L, one grid stride wide.
+* On xi <= 1/2, coverage is 0.99998 at W = 4800 and 0.999993 at W = 7200. Only the corner cells remain, and they shrink as levels are added.
+* "(0.49, 0.34)" was the **centroid** of the uncovered set: that column (mean eta = h/2 = 0.34) plus the corner cells.
+  It was never a place. I misreported it in sec. 15 and to the orchestrator as a localised gap.
+* **Verdict: (a).** There is no hole and no omitted piece. The construction tiles the quadrant up to the truncated corner.
+
+## 19. Overlay of the data P_{-1/2} patch on L10's regenerated outline (commit 3e45dee, 30 chain steps)
+
+`ustar/overlay.py` and `ustar/overlay2.py` (outputs `overlay_*.json`, `overlay2_*.json`). The outline is copied to
+`ustar/l10/patch_outlines_-1_0_3e45dee.json`.
+Method: for each row at depth delta below S(-1/2), take the model horizontal cut [ml, mr] of P.patch_m. Then take the
+outermost P-labelled cells (window 4) within +-12 cells of the cut, and record unlabelled runs inside the span separately.
+
+| delta | delta (cells) 4800 / 7200 | model cut (cells) 4800 / 7200 | offset left, right (cells, + = data inside) 4800 | 7200 |
+|---|---|---|---|---|
+| 0.003 | 14 / 22 | 4.5 / 5 | +3, -1 | -4, -3 |
+| 0.005 | 24 / 36 | 7 / 10 | +3, 0 | -3, -3 |
+| 0.010 | 48 / 72 | 15 / 22 | +3, 0 | -3, -2 |
+| 0.015 | 72 / 108 | 25 / 37 | +4, 0 | -3, -2 |
+| 0.020 | 96 / 144 | 36 / 54 | +1, -1 | -3, -2 |
+| 0.030 | 144 / 216 | 64 / 96 | +1, 0 | -3, -2 |
+
+All rows from 3 cells to delta = 0.03: W = 4800 offL median +1 (5-95%: 0..3.4), offR 0 (-1..0); W = 7200 offL -3 (-4..-2), offR -2 (-4..-1).
+
+* **The data boundary tracks L10's outline to within 4 lattice cells on both sides, at every delta, at both W.** The offset
+  has no trend in delta and is constant in cells, so the continuum distance scales like 1/W. This passes the
+  orchestrator's test. The sign differs between the two W (data 0-3 cells inside at 4800, 2-4 outside at 7200), which is
+  within window erosion (w/2 = 2) plus cell-centre rounding. I do not read anything into it.
+* **This explains the 0.31 -> 0.20 slope of sec. 16, as a measurement artefact.** At W = 7200 a vertical unlabelled
+  strip, 8 cells wide at window 4 (so about 4 columns of actual defect), runs at xi = 0.3611 = S_xi(-1/2). It goes
+  from 19 cells below S down through the whole patch and is present on 251 of 267 rows. Sec. 16 measured the labelled
+  run **nearest S's column**, so at 7200 it counted only one half of the split patch. At W = 4800 a 4-cell strip at
+  xi = 0.3590 appears only from 77 cells below S, so the nearest run there was the whole patch for delta < 0.016.
+  Measured as the outer span, the data follow the model cut (+-4 cells) at both W, and the 0.20 value disappears.
+  Sec. 16's P slope numbers should be read with this correction.
+* **The defect strip is lattice-scale.** Its width in cells is the same order at both W, so it has zero continuum width
+  and does not affect u. Its Hessian label at window 4 is about (1, 1, -1/2), a window straddling a phase shift of the
+  period-2 P pattern. I did not resolve its exact lattice structure. Its position (on the vertical through S(m) at 7200,
+  2e-3 left of it at 4800) is an observation only.
+* **Log versus power law:** the model width/delta drifts from 0.22 (delta = 0.003) to 0.44 (delta = 0.03) over this window.
+  The data match it up to the constant cell offset. A +-4-cell offset swamps the difference between delta/ln(1/delta)
+  and delta^p at delta below about 0.005, so the data cannot separate the two laws. They are consistent with L10's log cusp
+  and support it in the sense that matters: the boundary is the model boundary to O(1/W).
