@@ -110,7 +110,7 @@ def solve(W, H, guess_q, out_prefix, margin, grow=1.4, log=print, keep_U=True):
     Uf = out_prefix + ".U.int64"
     tries = 0
     while True:
-        np.floor(guess_q - margin).astype(np.int64).tofile(tmp)
+        np.floor(guess_q.astype(np.float64) - margin).astype(np.int64).tofile(tmp)
         t1 = time.time()
         args = [QID, str(W), str(H), tmp, raw] + ([Uf] if keep_U else [])
         r = subprocess.run(args, capture_output=True, text=True)
