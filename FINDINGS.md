@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 20:28Z (L11 52ea3d2): Y-side contact injectivity (II) partial, 106 of 108; two mirror corner relations fail
+- lines/L11/ystrict_proof.py, NOTES sec. 3.8. (II) on the Y side follows from four strict point facts per node:
+  - S1: z_ab is strictly outside the child containers.
+  - S2: z_am is strictly outside U_R, and z_mb strictly outside U_L.
+  - S3: the grandchild contacts are strictly inside U_mu.
+  - S4: left grandchild contacts are strictly outside U_R, and vice versa.
+- These are certified only on the real parameter set, Q = rho_0 tau^(2j) (L10 Thm 4). Near Q = 1, S1 is genuinely false, but Q = 1 is not reached.
+- The certifier is a new strict 2D Bernstein criterion. 106 of 108 relations are certified.
+- **The two failures** are mirror images: S3 for the right child's z_mb as s -> 0 (band 1), and for the left child's z_am as s -> 1 (band 18).
+  - Numerical diagnosis: the grandchild contact converges to the fan centre S(b), and its direction approaches the edge of the exterior wedge at one band coordinate w*.
+  - So every finite cover has margin -> 0 at that corner. Not resolved.
+- Not yet certified: the unit-interval part of (II). Numerical margins are 0.078 / 0.0069.
+- Reassignment:
+  - L10: the S3 corner, by exact asymptotics in s, an alternative interior statement, or a proof that the strict form fails; and (beta3) for the left wall, made exact for all n.
+  - L11 now works in this order:
+    1. (beta3) for the top wall. This is the tight one, and it carries unknown risk.
+    2. Y (2).
+    3. (alpha_Y) and (alpha_P).
+    4. The unit-interval part of (II).
+
 ## 2026-12-12 19:47Z (orchestrator, side observation, outside the proof): LPS Apollonian curves are de Rham trisection curves; no arc is C^2 with nonzero curvature
 - Context: LPS 1208.4839v2 sec. 8, Problem 2: "Is there a closed-form characterization of Apollonian curves?" Our proof does not touch this. It uses Apollonian curves only through LPS's existence result and strict convexity (Thm 5.5).
 - Observation: LPS sec. 6's recursion is exactly de Rham's trisection corner cutting applied to the tangent polygon (2p1 - c, c, 2p2 - c). The recursion splits at the centroid s of (p1, p2, c), with c1, c2 at 1/3 along p1c and p2c, then recurses.

@@ -19,8 +19,8 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 92ed2b6 merged (CI 49015339569), 256 theorems: switch_ratio_of_construction hypothesis-free (unit-interval closed-form moments taken as definitions); idle |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | revising PROOF sec. 6 after referee 2 (open list, tags, corner route, issues 3/6/7) |
-| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 709684b: Lemma G written (NOTES sec. 11); correcting gamma_Y wording |
-| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 665017c: Y side interior-disjointness for Z proved (16 bands); next Y (2), (1a)/(II), alpha_Y/P, beta3, gamma_Y closed |
+| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | Lemma G done (04dd5f8, 473ece6); now S3 corner asymptotics for L11 (II) and beta3 left wall exact |
+| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 52ea3d2: Y (II) 106/108 (S3 corner open, with L10); now beta3 top wall, Y (2), alpha_Y/P, unit-interval (II) |
 
 ---
 
