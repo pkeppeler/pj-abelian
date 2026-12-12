@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:27Z (L6 2d84b48, NOTES 7.8): left-wall family consistent; top of supp(u* - b) is eta = h in the model
+
+* (Numerical, model only) Left-wall family (2, 1/k^2, c): C^1-consistent to depth 4 on [-1,0] and [-2,-1], integer
+  wall law exact. P_n wall touches: P_-2 0.162536, P_-1 0.323177, **P_0 0.681397 = h** (the cap corner).
+* (Numerical, model only) At the cap corner the wall chain W_{-1/m} accumulates at (0, h); contact heights
+  h - eta = 5.97e-2, 1.99e-2, ..., 8.2e-5 (x 1/3 per step, the same fold rate as on the top wall). Every wall piece
+  clears the band by exactly 1/2 (h - eta_contact)^2 > 0; only P_0 touches the band, along eta = h, where
+  P_0 - b = 1/2 (h - eta)^2 identically. So in the model u* - b > 0 inside the cap (checked at contacts and along
+  wall-touch-to-contact segments, not over full patch polygons) and the growth at the cap edge is exactly
+  1/2 (h - eta)^2, matching the discrete 2M/d^2 -> 1 (L9 sec. 3.3). This is the T2 input T3 needs, at model level.
+* Open in the construction: full patch polygons and the LPS gasket fill between Farey triples, hence a clean
+  model-only residual.
+
 ## 2026-12-12 17:24Z (L1 715592c, L6 29d2655, L9 8448d76): fourth pre-registered hit; wall-law windows centred on 0; T1 refereed
 
 * (L1, pre-registered 15:36Z) W = 16800 (98 min, 5.1e11 topplings, verified): cap 11449 = the model's prediction.
