@@ -49,7 +49,7 @@ affine maps fixed by (p1, c, p2) -> (p1, c1, s) and (p1, c, p2) -> (s, c2, p2).
     f0(x, y) = (2/3 + (x - y)/3, y/3),    f1(x, y) = (x/3, 2/3 + (y - x)/3),
     linear parts (1/3)[[1,-1],[0,1]] and (1/3)[[1,0],[-1,1]];  gamma(t/2) = f0(gamma(t)), gamma((1+t)/2) = f1(gamma(t)).
 
-**Corollary 2 (exact points and tangents)** [known: de Rham 1947 sec. 5 (sides = (2/3^n) Stern-Brocot vectors), sec. 8 (Stern's sequence, m(h/2^n) = u_h/u_{2^n-h}), sec. 7 (Minkowski's ?); re-proved here. The partial-sum form y = 3^-n sum s(2j+1) is immediate from 1947 secs. 2, 5, 8, not stated there; `t1_identity.py` (B), (C) to n = 10 in exact arithmetic].
+**Corollary 2 (exact points and tangents)** [known: de Rham 1947 sec. 5 (sides = (2/3^n) Stern-Brocot vectors), sec. 8 (Stern's sequence, m(h/2^n) = u_h/u_{2^n-h}), sec. 7 (Minkowski's ?); re-proved here. The partial-sum form y = 3^-n sum s(2j+1): known in substance from Baake-Coons, Acta Arith. 2018 (arXiv 1706.00187) Prop. 3.1 via Dumas 2013 (Stern's summatory function is governed by the trisection maps; y(t) = 2 f0(t) in their notation); that this function is the l1-arclength/coordinate of de Rham's curve is not stated there; `t1_identity.py` (B), (C) to n = 10 in exact arithmetic].
 In the normal frame, with v_j = (-s(2^n - j), s(j)):
 
     gamma(k/2^n) = (1, 0) + 3^{-n} sum_{j=0}^{k-1} (v_j + v_{j+1}),   i.e.   y(k/2^n) = 3^{-n} sum_{j<k} s(2j+1),
@@ -92,7 +92,7 @@ whereas Minkowski's measure is d?(I) = 2^{-depth(I)}.
     cones shrink (width <= 1/(n+1)) and whose lengths shrink (<= 2 F_{n+2} 3^-n by Lemma 3, as q, q' <= F_{n+2}), so the
     tangent exists and is continuous; every nondegenerate sub-arc contains some A_{n,j}, whose tangent interval has
     positive length, so there is no segment.
-(b) [upper bound known: de Rham 1947 sec. 5(l); sharpness at dyadic points: heuristic in Paoletti App. C, implicit in de Rham 1947 sec. 4; proved here; Protasov 2004 not read] Modulus of the tangent angle as a function of arclength: omega(delta) is of exact order 1/log(1/delta).
+(b) [known: global exponent 0 in Protasov 2004 (local exponents in [0, 1.558]); upper bound de Rham 1947 sec. 5(l); sharpness at dyadic points heuristic in Paoletti App. C, implicit in de Rham 1947 sec. 4; the explicit 1/log modulus re-proved here] Modulus of the tangent angle as a function of arclength: omega(delta) is of exact order 1/log(1/delta).
     Lower: gamma(2^-n) = (1 - (n+1)/3^n, 3^-n) and u(2^-n) = 1/(n+1) (Cor. 2), so the arc from p1 of length (n+2)/3^n
     turns by u-amount 1/(n+1). Upper: every depth-n arc has sigma >= 2 * 3^-n (Lemma 3), so two points within
     sigma-distance 2 * 3^-n lie in one or two adjacent depth-n arcs and their u differ by <= 2/(n+1).
@@ -126,9 +126,14 @@ whereas Minkowski's measure is d?(I) = 2^{-depth(I)}.
     with bounded increments, hence limsup (1/n) log(q+q') <= 0.39646 a.s., and sigma(A_n)/2^-n = (2/3)^n (q+q') -> 0
     for a.e. t. So x(t), y(t) are strictly monotone singular functions of t (derivative 0 a.e.), like ? itself.
     (Without h the bound is exactly log(3/2), the borderline: the correction h is needed.)
-(g) [numerical] Lyapunov exponent of that walk 0.3964 (MC, sd 0.002 over 200 paths of length 4000; consistent with
-    the known value for the Stern-Brocot/Minkowski walk). Local exponent of theta(sigma) at nu-typical points
-    (log|I_n| / log nu(I_n) along nu-random paths): 1.206 +- 0.008 (> 1, matching curvature 0 sigma-a.e.). At
+(g) [numerical] Definitions. 't-typical' Lyapunov exponent: lambda_t = lim (1/n) log(q_n + q'_n) along a uniformly random
+    binary path (Lebesgue in LPS's t = Minkowski measure in the tangent variable), i.e. of random products of
+    A = [[1,0],[1,1]], B = [[1,1],[0,1]] with probability 1/2 each: lambda_t = 0.3964 (MC, sd 0.002, 200 paths of length
+    4000; consistent with the known value for the Stern-Brocot/Minkowski walk). 'Arclength-typical': the same limit along
+    nu-random paths (left-step probability (2q_a + q_b)/(3(q_a + q_b))): lambda_nu = 0.413 (derived from the exponent below
+    via e = 2 lambda_nu/(log 3 - lambda_nu)). Local exponent of theta(sigma) at nu-typical points (log|I_n| / log nu(I_n)
+    along nu-random paths): e = 1.206 +- 0.008 (> 1, matching curvature 0 sigma-a.e.; consistent with Protasov 2004's
+    bound >= log2(9/4) = 1.170 at arclength-typical points and range [0, 1.558]). At
     Lebesgue-typical directions the exponent is 0 (by (d)).
 
 Summary of the curvature picture: curvature exists and is 0 at sigma-almost every point; it is +infinite at every dyadic
@@ -337,7 +342,9 @@ Full references and access levels are in that file; here only what it changes in
   So **secs. 1-3 here are known in substance**, LPS Problem 2 was essentially answered in 1947, and what is added here is bookkeeping:
   the explicit level-n indexing of Thm 1 (de Rham 1947 sec. 2 has the rule itself), plus one-line corollaries (Stern
   partial-sum form, Lemma 3 length formula, Thm 4(d) second half, the Lyapunov certificate as a proof of Thm 4(f)).
-* **Derived here; literature check running (de Rham 1957, Protasov):** the family D_{alpha,beta} with alpha + beta + sqrt(alpha beta) = 1 (sec. 4-5), and all seam results (Thms 6-7,
-  Cor. 8, Thm 9).
+* **Derived here; not found in the literature** (lit line round 2): the family alpha U, beta U^T with
+  alpha + beta + sqrt(alpha beta) = 1 (sec. 4-5; not de Rham's two-ratio trisection; possibly inside de Rham 1957's
+  general class, unread), and all seam results (Thms 6-7, Cor. 8, Thm 9). For mutual singularity (Cor. 8) a general
+  ergodic-theory route exists (Feng; Walters Thm 6.10), but no statement for these curves was found.
 * **Answer to LPS Problem 2 in context.** No published work on Problem 2 was found, but de Rham 1947 already gives the
   closed form (tangent through ?, position through explicit series / Stern vectors) and 1959 the regularity.
