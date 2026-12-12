@@ -77,3 +77,28 @@ Verdict (measured):
   ratio 1.362881 / 1.363005. d(ratio)/d(tau_X) ~ +0.02. The measured beta at 7200 is S_eta(0) = 0.188654 (4800: 0.188607).
   So the baseline's 1.5 sigma miss is of the size produced by the one shape number the data contradict. This is a plug-in of
   a measured number, not a derivation.
+
+## 3. Task 2: seam points with errors, and the exact laws  [seam_points.json, task2.py, data/task2_report.txt]
+
+* seam_points.json: 63 fractions at W = 7200 (54 also at 4800); err = max|S(7200) - S(4800)|: median by q:
+  q=1 1.1e-4, 2 3.3e-4, 3 4.2e-4, 4 5.9e-4, 5 8.0e-4, 6-7 ~9e-4, 8-12 1.0-1.8e-3 (max 5.3e-3).
+  The per-point error is lattice quantisation at the piece scale (pieces at q ~ 10 are ~20 cells across), not a smooth 1/L.
+* Farey contact law, all 26 edges with k_a k_b <= 6, four widths: (LHS - RHS)/(k_a k_b) within +-3e-4 absolute,
+  typically 1e-5 - 1e-4, sign random in W, versus |dS|^2 scales 4e-5 - 9e-2. Frequently one coordinate is exactly 0 at a
+  given W (the two contact pieces touch exactly). Consistent with exact laws + lattice noise; no systematic violation.
+* Wall laws at c = 0, -1, -2: residuals within +-75e-6 at all four W (one coordinate often exactly 0); no trend.
+* Centre: S_xi(0) = 1/2 and int S_eta = -w_xi(0) = 1/2 hold **exactly** at every W (12 widths, 600 - 7200; symmetry plus
+  exact piece fits). h^2 + beta^2 = 1/2 holds to +-3e-4 (W >= 720), +-1e-4 (W >= 2000).
+
+### beta = S_eta(0) vs W (exact P0/Y0 fits, centre.py, data/centre_vs_W.json)
+
+| W | 600 | 720 | 840 | 1000 | 1200 | 1440 | 1680 | 2000 | 2400 | 2880 | 4800 | 7200 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| beta | .187188 | .187933 | .187277 | .188312 | .187760 | .187717 | .188281 | .188656 | .188463 | .188650 | .188607 | .188654 |
+| 2h | 1.36273 | 1.36338 | 1.36385 | 1.36364 | 1.36303 | 1.36364 | 1.36288 | 1.36282 | 1.36318 | 1.36307 | 1.36284 | 1.36301 |
+
+* beta rises up to W ~ 2000 and then sits at 0.18861 - 0.18866 (2400 low at 0.18846). Not a clean 1/L law.
+  Estimate: beta_inf = 0.18864, error +-0.0001 (conservative, allows a slow residual drift).
+  Then 2 sqrt(1/2 - beta^2) = 1.36295 +- 0.00006, consistent with the cap fit 1.36294 and with 2h (1.3630 +- 0.0002).
+* Baseline beta 0.188939 is 3.0e-4 above: excluded at ~3 sigma (conservative error), more with the plateau scatter (5e-5).
+  (The brief's crease-based 0.18854 at 4800 is 7e-5 below this exact-fit value 0.188607.)
