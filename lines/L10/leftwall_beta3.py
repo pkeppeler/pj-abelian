@@ -8,6 +8,7 @@ fixed) and dividing by lam^(k-1) (k = -n), with eps = (mu/lam)^(k-1) in (0, 1]:
 Both are affine in eps, so they hold on [0, 1] iff they hold at eps = 0 and eps = 1. Here X(d), Y(d) are the seam values at d.
 Certified with mpmath interval arithmetic for d = -41/76. Log: leftwall_beta3.log"""
 import mpmath as mp
+import os, sys
 from fractions import Fraction as Fr
 iv = mp.iv; iv.dps = 40
 f = lambda x: 2*x**3 - x**2 - 3*x - 2
@@ -31,7 +32,8 @@ def seam_at(c):
         else: a, ka, Xa, Ya = m, ka + kb, Xm, Ym
 d = Fr(-41, 76)
 Xd, Yd = seam_at(d)
-out = open("leftwall_beta3.log", "w")
+out = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "leftwall_beta3.log"), "w")
+OK = True
 def log(*x):
     s = " ".join(str(v) for v in x); print(s); out.write(s + "\n")
 log("d =", d, " X(d) in", Xd, " Y(d) in", Yd)
@@ -39,4 +41,7 @@ for eps in (iv.mpf(0), iv.mpf(1)):
     i_ = Xd + eps*Yd - (T*X0*(1 - LAM) + eps*Y0*(1 - MU)/T)
     ii = T*X0*LAM + eps*Y0*MU/T - Xd
     log(f"eps = {eps}: (i) in {i_}  certified > 0: {i_.a > 0};   (ii) in {ii}  certified > 0: {ii.a > 0}")
+    OK = OK and bool(i_.a > 0) and bool(ii.a > 0)
+log("ALL CERTIFIED" if OK else "FAILURE")
 out.close()
+sys.exit(0 if OK else 1)
