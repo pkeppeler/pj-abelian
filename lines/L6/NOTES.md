@@ -120,3 +120,78 @@ value 0.5907 of the obstacle problem is numerical, the per-W statements are cert
   contact points. C^1 seams need a trace jump (e.g. P0 = (2,1,0) over the band (2,0,0)).
 So any construction beating sqrt 2 needs a genuinely 2-D piece arrangement (as the identity has: Y0 above
 the centre crease, P0 below it, side pieces in between), not a min of simple blocks.
+
+## 4. The continuum problem: formulation and numerical validation
+
+### 4.1 Candidate scaling limit
+
+u = minimal function on [0,1] x [0, rho] with u = 0 on the walls and D^2 u in Gamma-bar in the viscosity
+sense (every smooth psi touching u from below has D^2 psi in Gamma-bar), optionally with the obstacle
+u >= band = xi(xi - 1) (the continuum image of Le Borgne-Rossin's v_id >= 0). Using the union-of-cones form
+of section 2, "D^2 u in Gamma-bar" = "at each point, D^2 u <= N_C for some circle C, or tr D^2 u <= 2".
+
+### 4.2 Monotone wide-stencil scheme (`monotone.py`, `mono_nb.py`, `howard2.py`)
+
+Grid h = 1/N. A <= N_C is imposed along the lattice directions e with |e| <= R (second differences with
+truncated arms at the walls, so the scheme is monotone); the floor option is the 5-point Laplacian
+<= 2 + floor. The minimal discrete solution is the least fixed point of u <- max(band, min_o T_o u)
+(T_o monotone), reached by nested policy iteration (outer: option per point; inner: Howard on the
+directional max, exact sparse solves), certified by the Gauss-Seidel residual (<= 5e-16 everywhere).
+Variants:
+* **outer(r0)**: circles with r >= r0 (all periodic copies with |z1| <= 5, |z2| <= 14) and floor r0.
+  m' = max(r0, m_{r>=r0}) >= m, so Gamma' contains Gamma-bar: in the limit h -> 0 the minimal u is a
+  lower bound on the Gamma-bar one (cap smaller). Finite R relaxes further (also a lower bound).
+* **inner(r0)**: same circles, floor 0: Gamma' inside Gamma-bar (cap larger) once R -> infinity.
+* **gz**: integer Hessians only (unit circles + the t = 2 lattice points (2Z)^2), no floor.
+Sanity: outer(1) (= Lap <= 3) reproduces the obstacle value (0.5878 at N = 40, 0.5902 at N = 80).
+
+### 4.3 Results (centre column; h = median of eta + sqrt(2v) on the stretch with v_etaeta = 1;
+beta = crease, intersection of linear fits of v_eta on the v_etaeta = 2 and = 1 stretches)
+
+Every solution has exactly the identity's centre-column structure: v_etaeta = 2 (Y0) from the wall to
+beta, = 1 (P0) from beta to h, = 0 (band) below; and **h^2 + beta^2 = 1/2 to <= 1e-4 in every run**
+(`colstats.json`). Cap heights h (measured: 0.68147, beta 0.1885-0.1890):
+
+| variant | R | N=40 | N=80 | N=160 |
+|---|---|---|---|---|
+| outer r0=1/4 | 2 | 0.67710 | 0.67712 | 0.67705 |
+| outer r0=1/4 | 3 | 0.67812 | 0.67787 | 0.67775 |
+| outer r0=1/4 | 4 | 0.67900 | 0.67808 | 0.67784 |
+| outer r0=1/9 | 2 | 0.68005 | 0.67966 | |
+| outer r0=1/16 | 3 | 0.68194 | 0.68139 | 0.68121 |
+| outer r0=1/16 | 4 | 0.68347 | 0.68177 | 0.68139 |
+| inner r0=1/4 | 3 | 0.68252 | 0.68184 | 0.68160 |
+| inner r0=1/4 | 4 | 0.68415 | 0.68241 | 0.68187 |
+| gz (integer Hessians) | 2 | 0.68085 | 0.68057 | 0.68047 |
+| gz | 3 | 0.68657 | 0.68617 | 0.68608 |
+
+Reading (numerical, not proved): values decrease with N (wide-stencil error, roughly 1/N^1.5) and increase
+with R and with smaller r0, as they should. outer(1/16) sits at ~0.6812-0.6814 (N -> inf), inner(1/4) at
+~0.6816-0.6819: **the measured 0.68147 is bracketed by the continuum relaxations to ~3e-4**.
+The integer-Hessian-only model gz is clearly too stiff (>= 0.686 and rising with R): the Ford pieces
+(circles of radius 1/4 and below) lower the cap by >= 0.005.
+
+### 4.4 Square and pillar regime from the same continuum problem (full rectangle, inner r0=1/16, R=3, N=80)
+
+| rho | centre block width (continuum) | height | identity fit (W=1200): width, height |
+|---|---|---|---|
+| 1.00 | 0.4125 | 0.4125 | 0.4170, 0.4171 |
+| 1.10 | 0.2875 | 0.5625 | 0.3020, 0.5741 |
+| 1.20 | 0.1875 | 0.7125 | 0.1870, 0.7311 |
+| 1.30 | 0.0625 | 0.8875 | 0.0720, 0.8881 |
+| 1.35 | 0.0125 | 0.9625 | 0.0145, 0.9670 |
+
+(grid resolution 1/80 = 0.0125). The continuum problem reproduces the whole phase diagram (square, linear
+pillar laws, pinch near 1.36, cap) with no fitted input.
+
+### 4.5 Is u >= band a consequence? (task 1)
+
+Full rectangle rho = 1.5, no obstacle imposed:
+* outer(r0) (floor r0 > 0): u dips below the band in the middle by 1.6e-3 (r0 = 1/4), 3.3e-4 (1/9),
+  1.8e-4 (1/16) at N = 40; N = 80 gives 1.5e-3 for r0 = 1/4. The dip shrinks with the floor.
+* inner(r0) (exact floor t <= 2) and gz: **no dip** (min(u - band) = 0 to 1e-16), and the solution equals
+  the obstacle solution.
+So numerically the obstacle is implied by Gamma-bar plus the walls; the dip is an artefact of the
+relaxed floor. (Not proved: near the band point z = (2,0) Gamma-bar is degenerate, (1+e) band is itself
+admissible, so no local maximum-principle argument works; the mechanism is global, through the caps.)
+The 1.5 xi(xi-1) strip profile never appears.

@@ -6,7 +6,7 @@ from apollo import circles
 N, rho, r0, R = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4])
 gz = len(sys.argv) > 5 and sys.argv[5] == "gz"
 C = circles(0.01)
-opts = option_list(C, r0); floor = r0
+opts = option_list(C, r0); floor = r0 if len(sys.argv) <= 6 else float(sys.argv[6])
 if gz:
     opts = np.array([(1.0 if (j % 2) else 0.0, j, 2 * k) for j in range(-3, 6) for k in range(-7, 8)]); floor = -1e9
 out = {}

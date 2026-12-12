@@ -12,9 +12,10 @@ ap.add_argument("--L", type=float, default=1.0)
 ap.add_argument("--gz", action="store_true")
 ap.add_argument("--noobst", action="store_true")
 ap.add_argument("--tag", default="")
+ap.add_argument("--floor", type=float, default=None)
 a = ap.parse_args()
 C = circles(min(a.r0, 0.01))
-opts = option_list(C, a.r0); floor = a.r0
+opts = option_list(C, a.r0); floor = a.r0 if a.floor is None else a.floor
 if a.gz:
     opts = np.array([(1.0 if (j % 2) else 0.0, j, 2 * k) for j in range(-3, 6) for k in range(-7, 8)]); floor = -1e9
 print("options", len(opts), flush=True)
@@ -32,5 +33,5 @@ for N in a.N:
     r = dict(N=N, r0=a.r0, R=a.R, gz=a.gz, pi=npi, gs=ngs, res=float(res), depth=(k + 1) / N,
              h_fit=float(-p[1] / p[0]), umin_centre=float(u[:, i0].min()), secs=round(time.time() - t, 1))
     print(r, flush=True); rows.append(r); prev = (N, u)
-    np.save(f"/tmp/claude-0/s/341368454067/scratchpad/h{a.tag}_N{N}_r{a.r0}_R{a.R}_gz{int(a.gz)}.npy", u)
+    np.save(f"/tmp/claude-0/s/341368454067/scratchpad/h{a.tag}_N{N}_r{a.r0}_R{a.R}_gz{int(a.gz)}" + ("_fl%g" % floor if a.floor is not None else "") + ".npy", u)
 json.dump(rows, open(f"howard{a.tag}_r{a.r0}_R{a.R}_gz{int(a.gz)}.json", "w"), indent=1)
