@@ -9,12 +9,12 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 
 | line | session | branch | status |
 |---|---|---|---|
-| L1 | session_01Vp5YgWmqu1iWStDgT7HPGg | claude/line-L1-large-grids | started 2026-12-12 |
-| L2 | session_01Vp5YgWs3gXEuU9eC9UjXsF | claude/line-L2-seam-geometry | started 2026-12-12 |
+| L1 | session_01Vp5YgWmqu1iWStDgT7HPGg | claude/line-L1-large-grids | running: decisive beta at W = 9600-14400 (exact P0/Y0 fits) + fixed-scale lattice scatter |
+| L2 | session_01Vp5YgWs3gXEuU9eC9UjXsF | claude/line-L2-seam-geometry | milestone 2 (de4d915): laws hold to lattice noise; beta(W) table; running: lattice scatter, cross-adjacency, summary |
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
 | L5 | session_01Vp5YgVW6L2WWM6EokX8DiD | claude/line-L5-pillar | started 2026-12-12 |
-| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | milestone 1 (obstacle bound) done; pivoted to constructing u* (upper bound) |
+| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | milestone 2 (86eeaed): bracket 1.1814 <= ratio <= sqrt2 proved; continuum solver +-3e-4; running: verify closed-form u* is the viscosity solution |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 
