@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:45Z (L6 8c91bc1, DONE): the construction tiles the quadrant; the P_{-1/2} boundary matches the model within 4 cells at both W
+- Centre-line gap: a grid artefact and a reporting error. "(0.49, 0.34)" was the centroid of the uncovered set, not a location. The set is one grid column at xi = 0.5001 / 0.50007, just past the symmetry line, plus the truncated corner (19 / 8 cells, area 7e-6 / 2.5e-6). Coverage on xi <= 1/2 is 0.99998 (W = 4800) and 0.999993 (W = 7200). No hole and no omitted piece. Numerical, at two W.
+- P_{-1/2} overlay on L10's outline (3e45dee, 30-step chains), NOTES sec. 19:
+  - The true patch boundary (outer span of P labels, window 4) is within 4 lattice cells of the model's horizontal cut, on both sides, for every delta from 3 cells to 0.03 L, at both W.
+  - Median offsets in cells (left, right; + = data inside): +1, 0 at W = 4800 and -3, -2 at W = 7200. They have no trend in delta and are constant in cells, so the continuum distance is O(1/W). The test passes.
+  - Example row, delta = 0.01: model cut 15 / 22 cells, so width/delta 0.31, against L10's 0.294 at that delta.
+- The 0.31 -> 0.20 slope drop (sec. 16) was a measurement artefact. At W = 7200 a lattice-scale unlabelled strip (about 4 defect columns) runs vertically at xi = S_xi(-1/2) through 251 of the patch's 267 rows. Sec. 16 measured only the labelled run nearest S's column, so it got half the patch. At W = 4800 the strip starts only 77 cells below S. The strip has zero continuum width; its lattice structure (apparently a phase shift of the period-2 pattern) is not resolved.
+- Log cusp vs power law: the data follow the model cut up to the constant offset, so they are consistent with 1.22 delta/ln(1/delta). A 4-cell offset cannot separate the two laws below delta ~ 0.005.
+- Net: the explicit construction now agrees with the verified identities on coverage (all but the truncated corner), on values outside acute gaps (O(1/W), no undercut), and on patch boundaries at a deep seam point (O(1/W)).
+
 ## 2026-12-12 18:43Z (L6 6702cc0, L10 3e45dee, L8 38bd897 pending CI): overshoot in acute gaps is O(1), as expected; L8 at 248
 - L6 sec. 17. Where the reconstruction v_d lies above the true potential u:
   - Measured in continuum units, the fractions and the maximum do not change with W, so this is a continuum effect, not a finite-size one. Excess > 2e-4 on 3.7% / 4.0% of the quadrant (W = 4800 / 7200), > 1e-3 on 0.22% / 0.24%, maximum 1.45e-3 / 1.48e-3, nothing above 2e-3.

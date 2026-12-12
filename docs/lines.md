@@ -14,7 +14,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
 | L5 | session_01Vp5YgVW6L2WWM6EokX8DiD | claude/line-L5-pillar | DONE (final 7065db9): square regime rigid given tau; 57 squares tau = 1.71473 +- 0.0002; 4800 pinch (1.36242, 1.36284] |
-| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | sec. 17 overshoot + sec. 0 summary (6702cc0); finishing centre-line gap check and P overlay |
+| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | a6fb65c merged (CI green): 225 theorems; Burns caveat closed (least_action); L10 Thms 2-3 incl. branch selection; next L10 Thm 4 (Q), Thm 5 (hexagons), L11 wall Z-version |
