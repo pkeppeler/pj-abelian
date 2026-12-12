@@ -65,6 +65,14 @@ Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke p
   convergence and uniqueness arguments use only the structural properties of Gamma, which shift to
   Gamma_3 = Gamma + diag(1, 0); the paper calls them "relatively soft" and general. Status of S0 for the identity:
   same proof, not checked line by line.
+* Viscosity sense (Pegden-Smart): test function from below -> Hessian in Gamma, from above -> Hessian in the closure
+  of the complement. So a solution has no kinks of either sign: a concave kink fails the subsolution side and a convex
+  kink the supersolution side (consistent with their C^{1,alpha}). At a C^1 crease between pieces with Hessians A, B on
+  boundary(Gamma_3) (A - B rank one), test Hessians satisfy <= min(A, B) from below and >= max(A, B) from above, and
+  downward closure of Gamma_3 gives both conditions. **So the u* check is: piece Hessians on boundary(Gamma_3); u* C^1
+  everywhere (every limiting adjacency is a tangency, which is L7's S2 and matches L2's finding that cross pairs never
+  touch and retreat to the resolution limit); walls; C^1 at accumulation points (seam, corners, cap tip).**
+  (Corrects an earlier instruction to L6 that allowed stable concave kinks.)
 * Consequence for the proof route: if the closed-form u* is a viscosity solution of D^2 u in boundary(Gamma_3) on the
   rectangle with u = 0 on the walls (L6's running check), uniqueness makes it the scaling limit. Three things would
   then remain: (a) S0 for cutoff 3; (b) making the infinite Farey construction of u* rigorous (contraction bound plus
