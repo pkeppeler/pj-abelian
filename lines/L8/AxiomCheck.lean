@@ -52,6 +52,9 @@ import SandpileL8
 #print axioms SandpileL8.Grid.sandpile_identity
 #print axioms SandpileL8.Grid.lap_Ustar_symm
 #print axioms SandpileL8.Grid.band_of_twos_iff
+#print axioms SandpileL8.lam_mul_K
+#print axioms SandpileL8.lam_ratio_eq
+#print axioms SandpileL8.mu_ratio_eq
 #print axioms SandpileL8.lam_pos_lt
 #print axioms SandpileL8.mu_pos_lt
 #print axioms SandpileL8.unitIntX_eq

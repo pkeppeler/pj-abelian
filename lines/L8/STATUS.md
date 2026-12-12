@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 256 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 259 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -156,6 +156,7 @@ admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The 
 | theorem | content |
 |---|---|
 | `unitIntX`, `unitIntY` (definitions) | integral of X (Y) over `[-n-1, -n]`: `X(-n-1) + th_X(1) dX` with `th_X(1) = tau/(tau+1)` (`th_Y(1) = 1/(1+tau)`), `X(-n) = X0 λ^n`, `Y(-n) = Y0 μ^n` |
+| `lam_mul_K`, `lam_ratio_eq`, `mu_ratio_eq` | `λK = tau^2`; `λ/(1-λ) = tau^2/(tau+1)`; `μ/(1-μ) = 1/(tau(tau+1))` (`μK = 1` is `mu_mul`) |
 | `IX0`, `IY0` (definitions) | `I_X(0)`, `I_Y(0)` as infinite sums (`tsum`) over the unit intervals |
 | `IX0_eq`, `IY0_eq` | **`I_X(0) = tau X0`** and **`tau I_Y(0) = Y0`** (geometric series; equivalent to `λK = tau^2`, `μK = 1`) |
 | `centre_conditions` | `S_xi(0) = 1/2` and `I_eta(0) = 1/2` hold for the construction |
