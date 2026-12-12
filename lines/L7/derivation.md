@@ -1,334 +1,344 @@
 # L7: the switch ratio as a derivation, with the status of every input
 
-Line L7, 2026-12-12. Branch `claude/line-L7-derivation`. Scripts: `algebra.py` (every algebraic step, sympy, 38 asserts,
-log in `algebra.log`), `contacts.py` (data checks of the contact hypotheses, log `contacts.log`, table `contacts.json`),
-`envelope_check.py` (envelope identity on the W = 7200 Ford fits).
+Line L7, 2026-12-12, branch `claude/line-L7-derivation`. Self-contained. Scripts in this folder:
 
-Labels: **[D]** derived here (proof given, algebra checked in `algebra.py`), **[D|H]** derived from the named
-hypotheses, **[M]** measured, **[N]** numerical evidence, not a proof, **[A]** assumed.
+* `algebra.py`: every algebraic step, sympy, 44 asserts. Log in `algebra.log`.
+* `contacts.py`: data checks of the contact hypotheses. Log `contacts.log`, table `contacts.json`.
+* `envelope_check.py`: envelope identity and localisation on the W = 7200 Ford fits. Log `envelope_check.log`.
 
----
+The uniqueness proofs are L3c's (`lines/L3c/prove_unique.py`, `prove_wall.py`, merged). The pillar regime is from L5
+plus the orchestrator.
 
-## 0. Summary
+Labels:
+* **[P]** proved (symbolic identity or elementary inequality, script named).
+* **[D|H]** derived from the named hypotheses (argument given here).
+* **[C]** cited.
+* **[M]** measured.
+* **[N]** numerical evidence, not a proof.
+* **[A]** assumed.
 
-The closed form
-
-    tau:   2 t^3 - t^2 - 3 t - 2 = 0                      tau    = 1.714805916733986
-    lambda: 7 l^3 - 10 l^2 + 11 l - 4 = 0                 lambda = 0.519959225036775
-    mu = 1/(tau^2 + tau + 1):  7 m^3 - 26 m^2 + 27 m - 4  mu     = 0.176823238819493
-    beta = (1 + 2 tau - tau^2) / (2 (1 + tau^2)):  104 x^3 + 60 x^2 + 22 x - 7 = 0,   beta = 0.188939231200642
-    h = (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = cap / W,  h^2 + beta^2 = 1/2
-    switch ratio 2h:  13 x^3 + 23 x^2 - 21 x - 47 = 0,    2h = 1.362794139866048
-
-follows from six hypotheses H0 to H5 (sec. 2) by the lemmas of secs. 3 to 5. Every algebraic step is re-derived in
-`algebra.py`. The brief's seam system (sec. 3.6) has five ingredients. Here is where each one comes from:
-
-| brief ingredient | status here | from |
-|---|---|---|
-| Ford piece formula P = q_c + (xi - S_xi)^2/2k^2, Y = q_c + (eta - S_eta)^2/2k^2 | **not an input**: equivalent to "P_c and Y_c touch" (gap 0) | Lemma 3 [D\|H2a] |
-| q_c linear part -J int S, constant int S_xi S_eta | **not an input**: exact telescoping identity + localisation of contact points | Lemmas 5, 6 [D\|H2, H3] |
-| Farey contact law per coordinate | gap(P_a, P_b) = 0 and gap(Y_a, Y_b) = 0, exactly | Lemma 4 [D\|H2b] |
-| wall laws at integers | "P_n touches the side wall, Y_n the top wall" (circle tangent to x = +-2) | Lemma 7 [D\|H2c] |
-| centre S_xi(0) = 1/2, int S_eta = 1/2 | reflection symmetry of the c = 0 pieces + envelope | Lemma 8 [D\|H0, H4] |
-| corner self-similarity, lambda | **not an input**: forced by the walls and the interval laws | Lemma 11 [D\|H5] |
-| "separation" of the X and Y laws | **not needed**: constant tau satisfies the exact (unseparated) laws | Lemma 10 [D]; selection is H5 |
-
-What first principles give (sec. 3): minimality of U plus Levine-Pegden-Smart (LPS) imply that the limit u has **no
-concave crease except along the coordinate axes, and then only between pieces with u_xixi = 2 (resp. u_etaeta = 2)**
-(Lemma 1). So u is C^1 wherever Ford pieces meet. Any two patches whose closures meet then agree to first order at the
-meeting point (gap = 0) (Lemma 2). This is the whole local content: it explains *why each contact is a gap = 0 equation*.
-It does **not** explain *which* patches meet.
-
-What is not derived:
-* **H1 + H2 (inventory and contact graph)**: the Ford pieces occur, and patches meet exactly when their LPS circles are
-  tangent (walls = the lines x = +-2, seam = the line x = 0). This is the real structural input. Data: tangent pairs have
-  continuum gap <= 0.40/L at all 19 widths (lattice-exact in 13-72% of cases, depending on the pair type). Non-tangent controls converge to finite gaps
-  (P_0/P_2: 0.0256 at every W from 1200 to 7200).
-* **H3 (seam regularity, localisation)**: contact points of shrinking Farey intervals converge to the seam point. Data:
-  interval means sit where the model puts them (on [-1, 0], theta_X = 0.6325 measured vs 0.6316 model at W = 7200). The
-  w-derived integrals lie inside the Riemann brackets of the measured seam on all four tested intervals.
-* **H0 (continuum limit is the Perron solution)**: standard type of statement, not proved for the identity here.
-* **H5 (selection)**: the infinite Farey/wall system has the constant-tau solution as its unique admissible solution.
-  Linearised uniqueness is exact (L3, L3c). Global uniqueness is numerical (grid contraction 0.20, L3c), not proved.
-  This is where L3's separation question now lives: separation is not used, but uniqueness of the unseparated system is
-  needed and is open.
-
-Data vs prediction (from L3c, 1/L extrapolation over W = 600..7200): beta 0.18903 +/- 0.00026 vs 0.188939 (pull +0.35),
-lambda 0.519987 +/- 0.00014 vs 0.519959 (+0.19), cap ratio 1.36285 +/- 0.00011 vs 1.362794 (+0.5).
+Structure: scaling limit (sec. 2) -> structural hypotheses and the derivation of the seam laws from them (secs. 3-5) ->
+proved algebra (sec. 6) -> both regimes (sec. 7) -> predictions with pulls (sec. 8) -> status table and the remaining gap
+(secs. 9-10).
 
 ---
 
-## 1. Setting and notation
+## 0. Result in one paragraph
 
-* L = W + 1, xi = x/L from the left wall, eta = y/L down from the top wall, u = lim U/L^2 (H0). Work in the top-left
-  quadrant of the cap. Reflection M(xi, eta) = (1 - xi, eta).
+Let tau be the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.714805916733986). Under hypotheses S0 to S5 below:
+* the identity on a W x H grid has a full-width band for H/W > rho*, and a central pillar for H/W < rho*;
+* rho* = (tau^2 + 2tau - 1)/(tau^2 + 1) = 1.3627941398660 (root of 13x^3 + 23x^2 - 21x - 47);
+* the cap height is (rho*/2)(W + 1) + O(1);
+* on the square the central square has side (1 - 1/tau) W = 0.41684 W.
+
+With tau = tan(theta): rho* = sin 2theta - cos 2theta.
+
+The brief's seam laws are not hypotheses here. Each is a consequence of one statement: Ford pieces touch (C^1) exactly
+when their LPS circles are tangent, with walls and seam included as lines of the packing (S2). Add a regularity
+statement (S3), symmetry (S4) and a branch selection (S5).
+
+What is still assumed:
+* **S2, the contact graph.** This is the key remaining gap. The closest theorem is LPS's Apollonian-triangulation
+  corollary, which covers the analogous statement in the interior of an acute triangle, not at a degenerate side.
+* **S3, localisation.**
+* **S0, the scaling limit.** Cited framework; not checked for cutoff 3.
+
+All predictions agree with the data within 0.6 sigma.
+
+---
+
+## 1. Notation
+
+* L = W + 1. Coordinates: xi = x/L from the left wall, eta = y/L down from the top wall. u = lim U/L^2.
+* Work in the top-left quadrant of the cap. M(xi, eta) = (1 - xi, eta) is the left-right reflection.
 * A piece is a quadratic 1/2 x.A.x + g.x + r. Hessian triple (a, b, c) = (u_xixi, u_etaeta, u_xieta).
-  H(c) = [[1, c], [c, 1]], J = [[0, 1], [1, 0]], e1 = (1, 0), e2 = (0, 1).
-* LPS picture: (a, b, c) -> centre p = (a - b, 2c), radius a + b - 2. Gamma-bar is the union of the downward light cones
-  {s' <= s - |p' - p|} (s = a + b) over the circles of the Apollonian band packing in -2 <= a - b <= 2.
-  In these coordinates tau.A.tau = s/2 + p.e(2 phi)/2 for tau = (cos phi, sin phi) (`algebra.py`, Lemma 11).
-* Ford pieces at c = p/k <= 0: P_c with Hessian H(c) + e1 e1^T/k^2 (circle tangent to x = 0 at (0, 2c) from the right,
-  radius 1/k^2), Y_c with H(c) + e2 e2^T/k^2 (mirror). k = 1: P_n = (2, 1, n), Y_n = (1, 2, n), unit circles.
-* Seam quadratics q_c = 1/2 x.H(c).x + w(c).x + rho(c) (Hessian = the degenerate circle (0, 2c) on the line x = 0).
-* gap(f, g) for two quadratics with indefinite Hessian difference = critical value of f - g. gap = 0 iff f - g is a
-  product of two linear forms vanishing at a common point, i.e. f and g agree to first order there.
-* Farey neighbours a < b, denominators k_a, k_b, D = b - a = 1/(k_a k_b), r = k_b/k_a.
+  H(c) = [[1, c], [c, 1]], J = [[0, 1], [1, 0]].
+* LPS picture: (a, b, c) maps to the circle with centre p = (a - b, 2c) and radius a + b - 2. Gamma-bar is the union of
+  the downward light cones {s' <= s - |p' - p|}, s = a + b, over the circles of the Apollonian band packing between
+  a - b = -2 and a - b = 2. Identity: t.A.t = s/2 + p.e(2 phi)/2 for t = (cos phi, sin phi).
+* Lines of the packing:
+  * x = 0 (points (1, 1, c)): the seam family.
+  * x = 2 (points (2, 0, c)): Hessians of xi(xi + 2c eta + alpha). These vanish on the left wall.
+  * x = -2: the same for the top wall.
+* Ford pieces at c = p/k <= 0:
+  * P_c: Hessian H(c) + e1 e1^T/k^2, the circle tangent to x = 0 at (0, 2c) from the right.
+  * Y_c: Hessian H(c) + e2 e2^T/k^2, the mirror circle.
+  * k = 1 gives the unit circles P_n = (2, 1, n), Y_n = (1, 2, n).
+* q_c = 1/2 x.H(c).x + w(c).x + rho(c).
+* gap(f, g) = critical value of f - g, defined when the Hessian difference is indefinite. gap = 0 iff f and g agree to
+  first order at the critical point.
+* Farey neighbours a < b: denominators k_a, k_b, D = b - a = 1/(k_a k_b), r = k_b/k_a.
+* Seam: S(c). X = S_xi + S_eta, Y = S_xi - S_eta, I = int_{-inf}^c S.
 
-## 2. Hypotheses
+## 2. The scaling limit (S0) [C, A]
 
-**H0 (continuum limit) [A].** U/L^2 -> u uniformly, and u is the Perron solution: the least continuous viscosity
-supersolution of D^2 u in Gamma-bar on the rectangle with u >= 0 on the boundary. By uniqueness u is symmetric under M.
-*Status:* the template is Pegden-Smart's convergence theorem with LPS's Gamma. Their theorem is stated for stabilising
-bounded densities. The identity (Le Borgne-Rossin: stab of 2 plus end-row loads, equivalently the least integer U with
-Lap U <= 3, U = 0 on the sink) has the same structure, but I have not checked the proof for this case. *Data:* U is exactly
-symmetric. Every measured observable converges at O(1/L) (L3c table, 19 widths).
+**S0.** U/L^2 -> u uniformly on the rectangle R = [0,1] x [0, rho]. Here u is the unique viscosity solution of
+D^2 u in d(Gamma-bar), u = 0 on dR. Equivalently it is the least continuous viscosity supersolution of D^2 u in Gamma-bar
+with u >= 0 on dR (Perron). By uniqueness, u is M-symmetric.
 
-**H1 (inventory) [M].** In the top-left cap there is, for every rational c <= 0, an open patch where u = P_c and an
-open patch where u = Y_c (the Ford pieces with exactly the Hessians of sec. 1). Other patches may exist; they are not used.
-*Data:* P_n, Y_n patches are exact (U minus the quadratic is affine to 1e-6 on 100% of fitted cells, every level, all 19
-widths, L3c). The Ford pieces are fitted to q = 12 at W = 7200: 52 points, 49 with >= 300 cells (legacy/agentA).
+*Source.* Pegden-Smart, "Stability of patterns in the Abelian sandpile" (arXiv:1708.09432), problem (1): the least
+integer u_n with Lap u_n <= 2 in n Omega, u_n >= 0 outside. This is our problem with cutoff 2 instead of 3. They state
+that by [Pegden-Smart, Convergence of the Abelian sandpile, arXiv:1105.0111] u_n/n^2 converges uniformly to the solution
+of D^2 u in d(Gamma) in Omega, u = 0 outside, for bounded Omega with the exterior ball condition, by "relatively soft"
+arguments. Their Sec. 2.5 says cutoffs 2 and 3 differ by adding multiples of x1(x1 + 1)/2, and that cutoff 3 is the
+identity; they did not prove the cutoff-3 square case (Sportiello's ansatz). A rectangle satisfies the exterior ball
+condition.
 
-**H2 (contact graph = tangency graph) [M].** The closures of the following pairs of patches meet:
-  (a) P_c and Y_c, for every rational c <= 0 (their circles touch at (0, 2c));
-  (b) P_a and P_b, Y_a and Y_b, for Farey neighbours a < b <= 0 (Ford circles of Farey neighbours are tangent);
-  (c) P_n and the left wall, Y_n and the top wall, for integers n <= 0 (circle P_n is tangent to the line x = 2 at
-      (2, -2n). That point is the Hessian (2, 0, -n) of the sheared bands xi(xi - n eta + alpha), which all vanish
-      on the wall).
-In one sentence: **two pieces are in C^1 contact iff their LPS circles are tangent, with the walls as the lines x = +-2
-and the seam as the line x = 0.** In all these cases det(A_1 - A_2) = -r_1 r_2 (`algebra.py`, Lemma 10). Only the
-direction "tangent => contact" is used.
+*Status:* cited framework; the cutoff-3 / identity case is not checked here.
 
-**H3 (seam regularity) [M].** (a) The contact point S(c) of H2a extends to a Hoelder-continuous curve on (-inf, 0].
-(b) Localisation: for Farey neighbours a <= c <= b, the xi-coordinate of the P_a/P_b contact point and the eta-coordinate
-of the Y_a/Y_b contact point tend to S(c) as b - a -> 0, uniformly in c on compacts. (c) At the corner, S(c) -> 0 and
-c S(c) -> 0 as c -> -inf, and u is C^1 at the corner.
+*Data:* U is exactly M-symmetric, and every observable converges at O(1/L) (L3c, 19 widths).
 
-**H4 (centre) [M].** The c = 0 pieces each occupy one patch of the cap that meets the symmetry axis xi = 1/2, so P_0 and
-Y_0 are M-invariant. *Data:* the fitted linear coefficients satisfy p_P0 = -L and p_Y0 = -L/2 to 1.4e-10 cells at all
-19 widths, i.e. exact M-invariance.
+**Lemma 1 (no oblique creases) [D|S0].** Let u = min(Q1, Q2) near x0, with grad Q1(x0) != grad Q2(x0) (a concave
+crease with tangent t). Then t is a coordinate direction, and both pieces have a = 2 (t = e1) or b = 2 (t = e2).
+Convex creases and cone points do not occur.
 
-**H5 (selection) [N].** The system of secs. 4 and 5 (Farey laws on every Farey interval of (-inf, 0], walls at every integer,
-admissible profiles: normalised means in (0, 1), nonnegative variances) has the constant-tau solution as its only
-admissible bounded solution.
+*Proof.*
+* Convex creases. Lower test functions at a convex crease can have D^2 phi = A + M n n^T for any M. Then
+  trace > 3 >= sup trace over Gamma-bar, so the supersolution property fails.
+* Concave creases, subsolution test. phi = Q2 + theta(Q1 - Q2) + y.B.y/2, theta in [0, 1], touches from above whenever
+  t.B.t > 0, since |Q1 - Q2| grows linearly across the crease.
+* Take B = eps t t^T - M n n^T. If some A' in Gamma-bar has t.A'.t > t.A_theta.t + eps, then A_theta + B < A' for
+  large M. So D^2 phi lies in int Gamma-bar, which contradicts the subsolution property. That property is the Perron
+  bump argument: min(u, phi + kappa|x - x0|^2 - delta) would be a smaller supersolution.
+* sup over Gamma-bar of t.A.t: the packing is invariant under c -> c + 1 (adding the integer-valued harmonic xy), so
+  this sup is +inf unless e(2 phi) = (+-1, 0). For t = e1 it equals max a = 2, because every circle has
+  x_centre + r <= 2.
+* On a straight crease, t is a null direction of A1 - A2, so t.A1.t = t.A2.t = 2.
+* Cone points admit upper test functions with any Hessian.
 
-## 3. What minimality and LPS give
+QED (`algebra.py`, Lemma 11).
 
-**Lemma 1 (no oblique creases) [D|H0].** Let u be as in H0 and let x0 be a point where u = min(Q1, Q2) near x0 for two
-quadratics with Q1(x0) = Q2(x0), grad Q1(x0) != grad Q2(x0) (a concave crease with tangent direction t at x0). Then t is
-a coordinate direction. For t = e1 both pieces have a = 2, and for t = e2 both have b = 2. Convex creases (max) never
-occur, and neither do cone points.
+*Consequence.* Ford pieces with k >= 2 have a, b < 2. Where finitely many of them meet, u is C^1.
 
-*Proof.* Supersolution: if phi touches u from below, D^2 phi(x0) in Gamma-bar. At a convex crease max(Q1, Q2) one can touch
-from below with D^2 phi = A_theta + M n n^T for any M, and trace(A + M nn^T) > 3 >= sup trace(Gamma-bar). So convex
-creases are impossible. Subsolution (the Perron property, standard bump argument: if phi touches from above with
-D^2 phi(x0) in int Gamma-bar, then min(u, phi + kappa|x - x0|^2 - delta) is a smaller supersolution): at a concave crease,
-phi = Q2 + theta (Q1 - Q2) + 1/2 (y.B.y), theta in [0, 1], touches from above whenever t.B.t > 0 (the normal part of B is
-free, since |Q1 - Q2| grows linearly across the crease). Take B = eps t t^T - M n n^T. If some A' in Gamma-bar has
-t.A'.t > t.A_theta.t + eps, then A_theta + B < A' for large M, so D^2 phi is in int Gamma-bar: contradiction. Now
-sup over Gamma-bar of t.A.t = sup over circles of (2 + r + p.e(2 phi))/2. Because the packing is invariant under
-c -> c + 1 (adding the integer-valued harmonic xy), this sup is +inf unless e(2 phi) = (+-1, 0), i.e. t = e1 or e2. For
-t = e1 the sup is max a = (2 + r + x_centre)/2 = 2 (every circle lies in a - b <= 2). So a creased point needs
-t.A_theta.t >= 2 for all theta. On a straight crease t is a null direction of A1 - A2, so t.A1.t = t.A2.t, and the
-condition is a1 = a2 = 2. A cone point admits upper test functions with arbitrary Hessian. QED.
+**Lemma 2 (contact => first-order agreement) [D].** Suppose u is C^1 near z, and z lies in the closures of a Q1-patch
+and a Q2-patch. Then Q1 and Q2 agree in value and gradient at z.
+* If A1 - A2 is indefinite: z is the critical point of Q1 - Q2 and gap = 0.
+* If A1 - A2 has rank one: Q1 - Q2 = k(l.(x - z))^2, so the contact is along a line.
 
-*Consequence.* Near the seam every Ford piece has a = 1 + 1/k^2 < 2 (k >= 2) or a = 1 (Y side), and b < 2 likewise.
-So where finitely many Ford patches meet, u is C^1. Creases are possible only between pieces with u_xixi = 2 along
-horizontal lines (P_n, P_m, sheared bands) or with u_etaeta = 2 along vertical lines. The data show none in the cap
-(P_n/P_n+1 meet at a point, sec. 6).
+## 3. Structural hypotheses
 
-**Lemma 2 (contact => first-order agreement) [D].** If u is C^1 near z and z lies in the closure of a Q1-patch and of a
-Q2-patch, then Q1(z) = Q2(z) and grad Q1(z) = grad Q2(z). If A1 - A2 is indefinite, z is the critical point of Q1 - Q2
-and gap(Q1, Q2) = 0. If A1 - A2 is rank one, Q1 - Q2 = k (l.x - l.z)^2 and the contact is along a whole line. *Proof:*
-continuity of u and grad u. QED.
+**S1 (pieces) [M].** In the top-left cap, for every rational c <= 0 there are open patches on which u = P_c and u = Y_c.
+Other patches may exist; they are not used.
+* Data: P_n, Y_n are exact on 100% of fitted cells, for all levels and all 19 widths (L3c).
+* Ford pieces: fitted to q = 12 at W = 7200, 49 of 52 with >= 300 cells.
 
-So, given H0, each contact in H2 is exactly one equation "gap = 0" (indefinite pairs) or "touch along a line" (rank-one
-pairs: wall contacts). The next two sections turn these equations into the brief's system.
+**S2 (contact graph = tangency graph) [M].** The patch closures of the following pairs meet:
+* (a) P_c and Y_c, for every rational c <= 0. The circles touch at (0, 2c).
+* (b) P_a and P_b, and Y_a and Y_b, for Farey neighbours. These Ford circles are tangent.
+* (c) P_n and the left wall, Y_n and the top wall, for integers n <= 0. The circle P_n touches the line x = 2 at
+  (2, -2n).
 
-## 4. From contacts to the seam system
+Equivalently: tangent LPS circles touch in the domain, with walls = x = +-2 and seam = x = 0. For every pair used,
+det(A1 - A2) = -r1 r2 (`algebra.py`, Lemma 10).
 
-**Lemma 3 (the Ford piece formula is the P/Y contact) [D|H2a].** For fixed c = p/k, gap(P_c, Y_c) = 0 iff there is a
-quadratic q_c with Hessian H(c) such that
+**S3 (seam regularity) [M].**
+* (a) S extends to a Hoelder-continuous curve on (-inf, 0]; X and Y increase in c (L3c's H2).
+* (b) Localisation: for Farey neighbours a <= c <= b, the xi of the P_a/P_b contact and the eta of the Y_a/Y_b
+  contact tend to S(c) as b - a -> 0.
+* (c) S, cS -> 0 at the corner; u is C^1 at the corner.
 
-    P_c = q_c + (xi - S_xi)^2 / 2k^2,     Y_c = q_c + (eta - S_eta)^2 / 2k^2,
+**S4 (centre) [M].** The c = 0 pieces each form one patch meeting the axis xi = 1/2.
+* Band regime: P_0 and Y_0 are M-invariant.
+* Pillar regime (L5): the four pillar neighbours are pinned at the wall midpoints; see sec. 7.
+* Data: p_P0 = -L and p_Y0 = -L/2 to 1.4e-10 cells at all 19 widths.
 
-where S(c) is the critical point of P_c - Y_c. Then q_c agrees with P_c, Y_c and u to first order at S(c).
-*Proof.* P - Y has Hessian diag(1, -1)/k^2. With s its critical point, P - Y = [(xi - s_xi)^2 - (eta - s_eta)^2]/2k^2 + gap.
-So P - (xi - s_xi)^2/2k^2 = Y - (eta - s_eta)^2/2k^2 + gap: the two candidates for q_c differ by the constant gap
-(`algebra.py`, Lemma 1). QED.
+**S5 (branch selection) [N].** Each Farey interval satisfies the X law and the mirrored Y law separately
+("separation").
+* L3c: without S5 the per-coordinate laws have extra exact solutions (second roots at 145 of 8191 nodes to depth 12,
+  near-degenerate nodes with rho ~ 1).
+* Switching all of them moves lambda by 4.7e-9 and the ratio by < 1e-8. So S5 selects among solutions that are
+  numerically identical at the precision of any measurement.
 
-So S(c) is *defined* as the P/Y contact point, and the brief's "Ford piece formula" carries no information beyond H2a.
-Unknowns per rational c: S(c) (2 numbers) and q_c (w: 2, rho: 1).
+## 4. Deriving the seam laws from S0-S4
 
-**Lemma 4 (Farey law = neighbour contact, exact form) [D|H2b].** For any a < b define (from the q's alone)
+**Lemma 3 (Ford piece formula = P/Y contact) [D|S2a; `algebra.py` L1].** gap(P_c, Y_c) = 0 iff there is a q_c with
+Hessian H(c) such that
 
-    m := J (w_a - w_b) / D,     C := (rho_b - rho_a) / D - m_xi m_eta.
+    P_c = q_c + (xi - S_xi)^2/2k^2,    Y_c = q_c + (eta - S_eta)^2/2k^2,    S(c) = critical point of P_c - Y_c.
 
-Then q_a - q_b = -D [(xi - m_xi)(eta - m_eta) + C] identically. The critical point of P_a - P_b has xi = m_xi, the
-critical point of Y_a - Y_b has eta = m_eta, and
+*Proof.* P - Y = [(xi - s_xi)^2 - (eta - s_eta)^2]/2k^2 + gap. The two candidates for q_c differ by the constant gap.
 
-    gap(P_a, P_b) = -1/(2 k_a^2 k_b^2) [ k_b^2 (m_xi - S_xi(a))^2 - k_a^2 (m_xi - S_xi(b))^2 - 2 k_a^2 k_b^2 D C ],
+So S(c) is defined as the P/Y contact point, and q_c touches u to first order at S(c).
 
-and the same in eta for gap(Y_a, Y_b) (`algebra.py`, Lemma 2). For Farey neighbours, D = 1/(k_a k_b) turns the last
-term into the brief's 2 k_a k_b C. So the brief's per-coordinate Farey law is *exactly* gap = 0 for the two neighbour
-pairs, once m and C are identified with the mean of S and Cov(S_xi, S_eta) on [a, b] (Lemma 5).
+**Lemma 4 (Farey law = neighbour contact, exact) [D|S2b; `algebra.py` L2].** For any a < b put
 
-**Lemma 5 (the envelope is a telescoping identity plus localisation) [D|H2, H3a, H3b].**
-(i) *Exact, no hypothesis:* D m = J (w_a - w_b) and D (m_xi m_eta + C) = rho_b - rho_a are differences of a function of the
-endpoint. So they are **additive** under any subdivision: for a Farey partition a = c_0 < ... < c_N = b,
-J(w_a - w_b) = sum_i D_i m_i and rho_b - rho_a = sum_i D_i (m_i,xi m_i,eta + C_i), *exactly*, for every N.
-(ii) By Lemma 4, m_i,xi is the xi-coordinate of the P contact and m_i,eta the eta-coordinate of the Y contact on
-[c_{i-1}, c_i]. Under H3b these tags tend to S uniformly as the mesh -> 0, so the first sum is a Riemann sum:
+    m := J(w_a - w_b)/D,    C := (rho_b - rho_a)/D - m_xi m_eta.
 
-    w_b - w_a = -J int_a^b S dc.
+Then:
+* q_a - q_b = -D[(xi - m_xi)(eta - m_eta) + C].
+* The critical point of P_a - P_b has xi = m_xi; that of Y_a - Y_b has eta = m_eta.
+* The gap is
 
-(iii) From gap(P) = 0 with D = 1/(k_a k_b): 2 D C = (m - S(a))_xi^2 / k_a^2 - (m - S(b))_xi^2 / k_b^2. Hence
-D_i |C_i| <= osc_i^2 (1/k_a^2 + 1/k_b^2)/2. Over a Farey partition of order N, sum (1/k^2) = O(log N) and osc_i <= omega(1/N)
-(Hoelder, H3a, plus H3b). So sum D_i |C_i| = O(omega(1/N)^2 log N) -> 0 and
+      gap(P_a, P_b) = -1/(2k_a^2 k_b^2) [k_b^2 (m_xi - S_xi(a))^2 - k_a^2 (m_xi - S_xi(b))^2 - 2k_a^2 k_b^2 D C],
 
-    rho_b - rho_a = int_a^b S_xi S_eta dc.
+  and similarly in eta for Y.
 
-So **the linear part and constant of q_c are -J int S and int S_xi S_eta**, with m and C the mean and covariance of S on
-each interval. Equivalently (`algebra.py`, Lemma 8): d grad u(S(c)) = H(c) dS(c) <=> w' = -J S, and then value matching
-gives rho' = S_xi S_eta. The brief's "envelope dv = H(c) dS" is this statement. It does not involve int S_xi^2 or
-int S_eta^2 at all.
+For Farey neighbours, D k_a k_b = 1, which gives the brief's right side 2 k_a k_b C.
 
-**Lemma 6 (integrals start at the corner) [D|H3c].** w(c) = grad u(S(c)) - H(c) S(c) and
-rho(c) = u(S(c)) - 1/2 S.H(c).S - w.S. Both tend to 0 as c -> -inf, because u = 0 on both walls, u is C^1 at the corner
-(so u, grad u -> 0) and S, c S -> 0. Hence w(c) = -J int_{-inf}^c S and rho(c) = int_{-inf}^c S_xi S_eta (the improper
-integrals converge because w and rho have limits).
+**Lemma 5 (envelope = telescoping + localisation) [D|S2, S3a,b].**
+1. Exact, with no hypothesis: D m = J(w_a - w_b) and D(m_xi m_eta + C) = rho_b - rho_a are additive over any
+   subdivision.
+2. Under S3b the sums over a Farey partition are Riemann sums, so w_b - w_a = -J int_a^b S.
+3. Using gap(P) = 0: 2 D C = (m - S_a)_xi^2/k_a^2 - (m - S_b)_xi^2/k_b^2. Over a Farey partition of order N,
+   sum D_i |C_i| = O(omega(1/N)^2 log N) -> 0. Hence rho_b - rho_a = int_a^b S_xi S_eta.
+4. Equivalently: d grad u(S) = H dS <=> w' = -JS, and then rho' = S_xi S_eta (`algebra.py` L8).
 
-**Lemma 7 (wall laws = wall contacts) [D|H2c].** With q_n as in Lemma 5 to 6 (I = int_{-inf}^n S, R = int S_xi S_eta):
-P_n restricted to xi = 0 is 1/2 eta^2 - I_xi eta + R + S_xi^2/2. The following are equivalent (`algebra.py`, Lemma 9):
-  * the P_n patch closure meets the left wall (u = 0 there, u C^1 up to the wall, so P_n and d_eta P_n vanish at the
-    contact point);
-  * min over eta of P_n(0, eta) = 0;
-  * P_n - xi(xi - n eta + alpha) = 1/2 (eta - I_xi)^2 for the right alpha: rank-one contact along a horizontal line with
-    a sheared band (the circle P_n is tangent to the line x = 2);
-  * **R = 1/2 (I_xi^2 - S_xi^2)** (P-wall law).
-The Y_n/top-wall contact gives R = 1/2 (I_eta^2 - S_eta^2) in the same way. At n = 0 the P-wall law says
-P_0 = xi(xi - 1) + 1/2 (eta - h)^2 with h = I_xi(0). So P_0 touches the band along eta = h, and **h is the cap height**.
+Only int S and int S_xi S_eta enter. int S_xi^2 and int S_eta^2 never appear.
 
-**Lemma 8 (centre) [D|H0, H4, Lemma 5-6].** By H4, P_0 and Y_0 are M-invariant, hence so is P_0 - Y_0 and its critical
-point: **S_xi(0) = 1/2**. q_0 = Y_0 - (eta - S_eta)^2/2 is M-invariant, so its xi-linear coefficient is -1/2:
-w_xi(0) = -1/2. By Lemma 6, w_xi(0) = -int_{-inf}^0 S_eta, so **int S_eta = 1/2**. The two wall laws at c = 0 then give
-I_xi^2 - 1/4 = 1/4 - S_eta^2, i.e. **h^2 + beta^2 = 1/2** with beta = S_eta(0).
+**Lemma 6 (corner normalisation) [D|S3c].** w = grad u(S) - H S and rho = u(S) - S.H.S/2 - w.S both tend to 0 at the
+corner. Hence I = int_{-inf}^c S.
 
-## 5. Solving the system
+**Lemma 7 (wall law = wall contact) [D|S2c; `algebra.py` L9].** P_n restricted to xi = 0 is
+1/2 eta^2 - I_xi eta + R + S_xi^2/2, with R = int S_xi S_eta. The following are equivalent:
+* the P_n patch reaches the wall (u = 0, C^1 up to the wall);
+* the minimum of P_n on the wall is 0;
+* P_n - xi(xi - n eta + alpha) = 1/2 (eta - I_xi)^2: rank-one contact with a sheared band;
+* R = 1/2 (I_xi^2 - S_xi^2).
 
-**Lemma 9 (X/Y form) [D].** With X = xi + eta, Y = xi - eta and Cov = (Var X - Var Y)/4, the two per-coordinate laws are
-equivalent to (`algebra.py`, Lemma 3)
+The same holds for Y_n and the top wall. At c = 0: P_0 = xi(xi - 1) + 1/2 (eta - h)^2 with h = I_xi(0), so h is the
+cap height.
 
-    (cross) k_b^2 dX_a dY_a = k_a^2 dX_b dY_b,
-    (sum)   k_b^2 (dX_a^2 + dY_a^2) - k_a^2 (dX_b^2 + dY_b^2) = 2 k_a k_b (Var X - Var Y),
+**Lemma 8 (centre) [D|S0, S4].**
+* M-invariance of P_0 and Y_0 puts their contact on the axis: S_xi(0) = 1/2.
+* It also makes q_0's xi-coefficient -1/2. By Lemma 6 that coefficient is -int S_eta, so int S_eta = 1/2.
 
-with dZ_a = m_Z - Z(a). The additive quantities are E[X], E[Y] and E[X^2] - E[Y^2] = 4 E[S_xi S_eta] (Lemma 5).
-E[X^2] and E[Y^2] are not separately constrained.
+**Lemma 9 (X/Y form) [P; `algebra.py` L3].** The two per-coordinate laws are equivalent to:
 
-**Lemma 10 (constant tau) [D].** Normalise each coordinate on [a, b]: theta = normalised mean, v = normalised variance.
-  * theta_X = t/(t + r), v_X = r(t^2 - 1)/(2(t + r)^2) solves the separated X law r theta^2 - (1 - theta)^2/r = +2v.
-    theta_Y = 1/(1 + r t), v_Y = r(t^2 - 1)/(2(1 + r t)^2) solves the separated Y law with -2v.
-    A shared t is exactly the cross law, and theta_Y(r) = 1 - theta_X(1/r) (`algebra.py`, Lemma 4).
-  * Mediant split: children r_L = 1 + r (weight r/(1 + r)) and r_R = r/(1 + r) (weight 1/(1 + r)), sigma = normalised
-    value at the mediant. With t constant on parent and children, additivity of the mean fixes
-    sigma_X(r) = t^2 (r + t + 1)/((r + t)(t^2 + t + 1)), sigma_Y(r) = (r t + t + 1)/((r t + 1)(t^2 + t + 1)).
-    The second-moment residual is then -r t (t + 1)(2t^3 - t^2 - 3t - 2)/(2 (r + t)^2 (t^2 + t + 1)^2) (X), and the same
-    with (r t + 1)^2 (Y). So **one cubic, 2t^3 - t^2 - 3t - 2 = 0, makes every node consistent for every r**.
-    tau = 1.71480591673398647 is its only real root (discriminant -431).
-  * The solution satisfies E[X^2] and E[Y^2] additivity separately ("separation"). It therefore satisfies the exact
-    system, which only needs the difference. Separation is a property of this solution, not an assumption of the
-    derivation. Whether it is the only solution is H5.
+    (cross)  k_b^2 dX_a dY_a = k_a^2 dX_b dY_b,
+    (sum)    Q_X + Q_Y = 2 k_a k_b (Var X - Var Y).
 
-**Lemma 11 (integer levels) [D].** On a unit interval [n - 1, n] (r = 1) let X(n - 1) = lambda X(n), Y(n - 1) = mu Y(n)
-(geometric toward the corner). With the r = 1 profiles of Lemma 10:
-  * symmetric wall J_X = (I_X^2 - X^2)/2 has numerator (T + lambda)(lambda - 1)[(2T - 1) lambda^2 - (7T + 3) lambda + (3T + 2)].
-    At T = tau the real roots are -tau, 1, **lambda = 0.5199592250367745** and 5.6553652. Only lambda lies in (0, 1),
-    i.e. decays toward the corner. The resultant with the tau cubic is
-    (4l^3 - 27l^2 + 26l - 7)(7l^3 - 10l^2 + 11l - 4). The second factor carries lambda, the first the root 5.655.
-  * at lambda: I_X/X = tau exactly;
-  * cross wall I_X I_Y = X Y gives I_Y/Y = 1/tau, i.e. **mu = 1/(tau^2 + tau + 1) = 0.1768232388194927**, root of
-    7m^3 - 26m^2 + 27m - 4;
-  * both coordinate wall laws then hold for every pair of amplitudes (X_n, Y_n) (coefficients < 1e-31). The X-mode +
-    Y-mode superposition is exact, not linearised. mu/lambda = 0.340071356 is the per-level decay of the P/Y asymmetry.
-  * that the geometric modes are *the* solution, and not one of a family, is part of H5. L3c (`climb.py`) shows the upward
-    wall recursion contracts any start onto the lambda mode by lambda/5.655 = 0.092 per level, and the Y recursion
-    converges in one step. So the c = 0 data do not depend on the corner tail.
+So the additive quantities are E[X], E[Y] and E[X^2] - E[Y^2].
 
-**Theorem (switch ratio) [D|H0-H5].** At c = 0: S_xi(0) = 1/2 gives X0 + Y0 = 1. int S_eta = 1/2 gives
-(tau X0 - Y0/tau)/2 = 1/2. Hence X0 = (tau + 1)/(tau^2 + 1), Y0 = tau(tau - 1)/(tau^2 + 1),
+Lemmas 3-8 are the brief's whole sec. 3.6 system: Ford formula, envelope, Farey laws, walls and centre. **The seam laws
+are therefore derived from S0-S4.**
 
-    beta = S_eta(0) = (1 + 2 tau - tau^2) / (2 (1 + tau^2)) = 0.1889392312006416   (104 x^3 + 60 x^2 + 22 x - 7)
-    h    = I_xi(0)  = (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699330241,
+## 5. Data for the contact hypotheses (`contacts.log`, `envelope_check.log`)
 
-and h^2 + beta^2 = 1/2 holds identically in tau. By Lemma 7, h is the cap height in units of W + 1, so the switch ratio is
+"gap x L" is the continuum gap times L; a lattice effect gives O(1).
 
-    2h = 1.3627941398660481,   the real root of 13 x^3 + 23 x^2 - 21 x - 47.
+| pair type | where | result |
+|---|---|---|
+| P_n/Y_n (S2a) | 19 widths, n <= 4 | gap x L <= 0.40; lattice-exact 13% |
+| P_n/P_n+1, Y_n/Y_n+1 (S2b) | 19 widths | gap x L <= 0.18 / 0.13; lattice-exact 49% / 45% |
+| walls (S2c) | 19 widths | gap x L <= 0.18 / 0.15; lattice-exact 72% / 59%; **never negative** (0 of 170): one-sided |
+| Ford P/Y (S2a) | W = 7200, 49 points | median 1.8e-8, gap x L <= 0.13 |
+| Ford neighbours (S2b) | W = 7200, 188 pairs | median 6.0e-8, gap x L <= 0.13 |
+| Ford non-neighbours | W = 7200, 2164 pairs | median 2.3e-4, gap x L median 1.6 |
+| controls P_0/P_2, Y_0/Y_2, P_1/P_3 | W = 1200 .. 7200 | 0.0256, 0.0064, 0.0049 (continuum), constant in W |
+| localisation (S3b), big intervals | W = 7200 | [-1, 0]: theta_X 0.6325 vs model 0.6316, theta_Y 0.3680 vs 0.3684 |
+| localisation, all neighbour intervals | W = 7200, 188 (X and Y) | theta in [0, 1] for 145; of the 43 outside, 35 have spans < 20 cells (noise); 8 with spans 20-85 cells are off by up to 0.36 (e.g. [-1/3,-2/7]: theta_Y -0.07 vs 0.20) |
+| envelope (Lemma 5) | [-1,0], [-2,-1], [-1,-1/2], [-1/2,0] | J(w_a - w_b) inside the Riemann bracket in all 8 coordinates; deviation from the trapezoid value <= 7e-4 |
 
-(`algebra.py`, Lemma 7.) Note that the c = 0 wall law (h^2 + beta^2 = 1/2) is not an extra constraint once I_X = tau X
-and I_Y = Y/tau. The number comes from tau and the two centre conditions alone.
+Remarks:
+* The legacy "scaled gap" anomaly at pairs [-1/q, 0] is a normalisation artefact. The absolute gaps are ~1e-5
+  (gap x L <= 0.14).
+* Per-coordinate betweenness (xi of the P contact between S_xi(a) and S_xi(b)) is false even in the model. On [-1, 0]
+  the model gives theta_eta = 1.53 because S_eta is not monotone. So S3b must be stated as a limit, or as betweenness in
+  X and Y.
 
-## 6. Hypothesis by hypothesis: derivation status and data
+## 6. Proved algebra (given the seam laws)
 
-Numbers from `contacts.log` unless noted. "gap x L" = continuum gap times L; a lattice effect gives O(1).
+**Lemma 10 (interval laws) [P; L3c `prove_unique.py`, `algebra.py` L4-5].**
+* Normalised families: theta_X = t/(t + r), v_X = r(t^2 - 1)/(2(t + r)^2) and the mirror Y family. They solve the
+  separated laws; a shared t is the cross law.
+* With constant t, mediant additivity fixes sigma_X(r) = t^2(r + t + 1)/((r + t)(t^2 + t + 1)). The second-moment
+  residual is -r t (t + 1)(2t^3 - t^2 - 3t - 2)/(2(r + t)^2(t^2 + t + 1)^2) for every r.
+* L3c proved uniqueness. The node map t = (5 t_L t_R + 2 t_L + 2 t_R + 2)/(2 t_L t_R + 2 t_L + 2 t_R + 1) is
+  r-independent and contracts (F_L + F_R <= 48/49 on [1, inf)^2, arb-certified on its range). So t = tau on every
+  interval.
 
-| | claim | derived? | data |
+**Lemma 11 (integer levels) [P; L3c `prove_wall.py`, `algebra.py` L6].**
+* Subtracting consecutive walls gives ell_{n-1} = psi(ell_n), with psi(l) = (3tau + 2)/(7tau + 3 - (2tau - 1) l). This
+  is a Moebius contraction of [0, 1] (psi' <= 0.1098).
+* So lambda = 0.5199592250 (root of 7l^3 - 10l^2 + 11l - 4) at every level, and I_X/X = tau.
+* The cross wall gives I_Y/Y = 1/tau, so mu = 1/(tau^2 + tau + 1) = 0.1768232388. With S5, the X + Y superposition
+  satisfies both walls for any amplitudes.
+
+**Theorem A (band side) [P given the laws; `algebra.py` L7].** The centre conditions give X0 + Y0 = 1 and
+(tau X0 - Y0/tau)/2 = 1/2. Hence
+
+    beta = (1 + 2tau - tau^2)/(2(1 + tau^2)) = 0.1889392312   (104x^3 + 60x^2 + 22x - 7)
+    h    = (tau^2 + 2tau - 1)/(2(1 + tau^2)) = 0.6813970699,
+
+and h^2 + beta^2 = 1/2 holds identically in tau. The switch ratio is 2h = 1.3627941399 (13x^3 + 23x^2 - 21x - 47).
+
+## 7. Both regimes
+
+**Pillar regime (rho < rho*) [D|L5 structure; `algebra.py` L12].** L5's exact fits establish:
+* the pillar is the piece Q0 = (1, 1, 0) = q_0;
+* its neighbours are pinned at the wall midpoints;
+* they have rank-one contact with Q0;
+* hence S(0) = pillar corner (XL, YT), int S(0) = (rho/2, 1/2), and the c = 0 wall law.
+
+So the pillar is the same seam family as the band. Only the centre condition changes: the integrals are fixed instead
+of S_xi(0). With I_X/X = tau and I_Y/Y = 1/tau at c = 0:
+
+    XL + YT = (1 + rho)/(2tau),    XL - YT = tau(rho - 1)/2.
+
+The c = 0 wall law then holds identically. Consequences:
+* square (rho = 1): central square side 1 - 1/tau = 0.4168436 W, corner x0 = 1/(2tau) = 0.2915782;
+* pillar width 1 - 1/tau - ((1 + tau^2)/(2tau))(rho - 1): slope -1.1489811;
+* pillar height 1 - 1/tau + (1 + (tau^2 - 1)/(2tau))(rho - 1): slope +1.5658248;
+* pillar death at rho* = (tau^2 + 2tau - 1)/(tau^2 + 1), equal to the band side's 2h for every tau, because
+  2(1 + tau^2)^2 = (1 + 2tau - tau^2)^2 + (tau^2 + 2tau - 1)^2.
+
+So the pillar dies exactly where the band is born. The transition is continuous in the continuum.
+
+## 8. Predictions vs measurement
+
+Pulls = (measured - predicted)/sigma. Sources: L3c (1/L-extrapolated, W >= 600), L5, FINDINGS.
+
+| quantity | prediction | measured | pull / difference |
 |---|---|---|---|
-| H0 | u = Perron solution, symmetric | no (standard template; identity case unchecked) | exact lattice symmetry; O(1/L) convergence of all observables (L3c) |
-| (L1) | no oblique creases, u C^1 at Ford contacts | **yes**, from H0 + LPS | no creases seen between Ford pieces; P_n/P_n+1 meet with gap x L <= 0.18 (a crease would not need gap 0) |
-| H1 | Ford pieces exist | no | P_n, Y_n exact on 100% of fitted cells, 19 widths; Ford fits to q = 12 (W = 7200) |
-| H2a | P_c ~ Y_c (=> Ford formula) | no (gap = 0 given contact: yes) | integer levels: gap x L <= 0.40 (lattice-exact 13%); Ford: median 1.8e-8, max 1.8e-5 (gap x L <= 0.13) |
-| H2b | Farey-neighbour contacts | no (gap = 0 given contact: yes) | integer: P_n/P_n+1 gap x L <= 0.18, Y_n/Y_n+1 <= 0.13 (lattice-exact ~47%). Ford, W = 7200: neighbours median 6.0e-8, gap x L <= 0.13 (188 pairs); non-neighbours median 2.3e-4, gap x L median 1.6 (2164 pairs) |
-| H2c | wall contacts at integers | no (law given contact: yes) | gap x L <= 0.18; lattice-exact 72% (P), 59% (Y); **one-sided**: never below the lattice value 1/8 cell^2 (0 negative of 85+85) |
-| controls | non-tangent pairs do not touch | | P_0/P_2 = 0.0256, Y_0/Y_2 = 0.0064, P_1/P_3 = 0.0049 (continuum), constant from W = 1200 to 7200 |
-| H3a,b | seam continuity, localisation | no | theta in (0, 1) on 84/94 neighbour intervals (failures: |dX| or |dY| < 0.01, i.e. noise); [-1,0]: theta_X 0.6325 / theta_Y 0.3680 vs model 0.6316 / 0.3684; envelope: J(w_a - w_b) inside the Riemann bracket on [-1,0], [-2,-1], [-1,-1/2], [-1/2,0] (all 8 coordinates inside; deviation from the trapezoid value <= 7e-4) |
-| H3c | corner decay | consistent (the derived S decays like lambda^|c|) | lambda measured 0.519987 +/- 0.00014 (L3c) |
-| H4 | P_0, Y_0 reflection-invariant | no (it is "one patch each") | p_P0 = -L, p_Y0 = -L/2 to 1.4e-10 cells, all 19 widths |
-| H5 | uniqueness of the admissible solution | linear: **yes** (kappa = 0.0919 per child, exact, L3/L3c); global: no | grid contraction 0.2006 (L3c), leaf-closure insensitivity to 1e-10 (L3c); per-interval t from data 1.717-1.772 vs tau = 1.7148 (L3) |
+| switch ratio (cap slope, W >= 840) | 1.3627941 | 1.36285 +/- 0.00011 | +0.5 |
+| beta = S_eta(0) | 0.1889392 | 0.18903 +/- 0.00026 | +0.35 |
+| lambda (level ratio) | 0.5199592 | 0.519987 +/- 0.00014 | +0.19 |
+| I_X/X at c = 0 (= tau) | 1.7148059 | 1.71443 +/- 0.00083 | -0.45 |
+| mu/lambda (asymmetry decay) | 0.3400714 | 0.3411 +/- 0.0021 | +0.50 |
+| cap residual cap - h(W + 1) | O(1), no trend | -0.10 .. +0.64 rows, W = 840..7200 | no trend |
+| square side / W | 0.4168436 | 0.4170, 0.4176 (intercepts, W = 1200, 600) | +2e-4, +8e-4 |
+| square corner x0 | 0.2915782 | 0.29155 +/- 0.0001 (13 squares) | -0.3 |
+| pillar width slope | -1.1489811 | -1.150, -1.149 | -1e-3, 0 |
+| pillar height slope | +1.5658248 | +1.570, +1.566 | +4e-3, 0 |
+| seam points inside [-2, 0] | model curve | rms 6.2e-4 (7200), 1.02e-3 (4800) | shrinking with W |
 
-The derivation is only as good as H1 + H2. The data support them at the level of lattice corrections: every tangent pair
-in the tables has gap = O(1/L) and every tested non-tangent pair has an O(1) gap. Two observations matter for a proof:
+No measured quantity deviates from the prediction by more than 0.6 sigma (or by more than its finite-size scatter where
+no sigma is quoted).
 
-* **Walls are one-sided.** The wall residual min_eta P_n(0, eta) is either the lattice value (-1/8 cell^2) or positive,
-  never negative. So the P_n extension stays >= 0 = u on the wall. This is an inequality a proof could exploit; an
-  obstacle-type touching condition would produce exactly this one-sided pattern.
-* The legacy "scaled gap" anomaly at pairs [-1/q, 0] (scaled gap -1.26 at q = 7, W = 7200) is an artefact of the
-  scaling D |dS|^2, which vanishes on short intervals near c = 0. In absolute terms these gaps are 1e-5 (gap x L <= 0.14),
-  the same size as all other tangent pairs, and at W = 4800 they are 4e-8.
+## 9. Status of every input
 
-## 7. The three specific questions
+| | statement | derived from first principles? | data |
+|---|---|---|---|
+| S0 | scaling limit, Perron, symmetric | cited (Pegden-Smart framework); cutoff 3 unchecked | O(1/L) convergence; exact symmetry |
+| L1 | no oblique creases; C^1 at Ford contacts | **yes**, from S0 + LPS | no creases seen |
+| S1 | Ford pieces exist | no | exact / fitted, sec. 3 |
+| S2 | tangency <=> contact | no; LPS analogue in the interior (sec. 10) | sec. 5: tangent pairs gap x L <= 0.4, controls O(1) |
+| Ford formula, envelope, Farey laws, walls, centre | | **yes, from S0-S4** (Lemmas 3-8) | |
+| S3 | localisation, monotone X and Y | no | large intervals 1e-3; 8 thin intervals off by up to 0.36 in theta (open) |
+| S4 | single symmetric c = 0 patches | no ("one patch" is geometric) | exact to 1e-10 |
+| corner self-similarity, tau, lambda, mu, beta | | **proved given the laws** (L3c) | pulls <= 0.5 |
+| S5 | separation | no; affects the ratio by < 1e-8 | |
 
-**Why is the Farey contact law the condition that neighbouring Ford pieces touch?** By Lemma 4. Both Ford pieces of a
-Farey pair are q_c plus a rank-one term. Their difference therefore has Hessian (1/k_a^2 - 1/k_b^2, 0, a - b), which is
-indefinite with determinant -D^2 = -r_a r_b (tangent circles). Its critical point sits at xi = m_xi, and its critical
-value is -1/(2 k_a^2 k_b^2) times [k_b^2 (m_xi - S_xi(a))^2 - k_a^2 (m_xi - S_xi(b))^2 - 2 k_a k_b C]. "Touch" means
-gap = 0 (Lemma 2), and Lemma 2 applies because u is C^1 there (Lemma 1). The Farey determinant enters through
-D k_a k_b = 1: for a non-neighbour pair the same contact would read 2 k_a^2 k_b^2 D C.
+## 10. The remaining gap: deriving S2 (and S3)
 
-**Why are the linear part and constant of q_c given by -J int S and int S_xi S_eta?** By Lemmas 5 and 6. Exactly, and
-without any envelope assumption, D m and D(m_xi m_eta + C) telescope (they are differences of w and rho), and m is the
-pair (xi of the P contact, eta of the Y contact). If the contact points localise on the seam (H3b), these exact sums are
-Riemann sums. Their limits are int S and int S_xi S_eta, where the C-term vanishes like omega(mesh)^2 log(1/mesh).
-The constants of integration vanish at the corner because u and grad u vanish there and c S(c) -> 0. The "envelope"
-is therefore a regularity statement about the seam, not an additional law. It is tested in `envelope_check.py`.
+Lemmas 1-2 give the local content of minimality: if two patches meet, they meet with gap 0. They do not say which
+patches meet. Notes toward closing this:
 
-**What forces the wall law at integer c and the centre conditions?** The wall law is the statement that the P_n patch
-reaches the side wall (Y_n: top wall). With u = 0 on the wall and u C^1 up to it, Lemma 7 turns this into
-R = 1/2 (I^2 - S^2). In the LPS picture it is the tangency of the unit circle P_n with the line x = 2, whose points
-(2, 2c) are the Hessians of quadratics xi(xi + 2c eta + alpha) vanishing on the wall. Only integer c have such
-tangencies, which is why walls occur exactly at integers. The centre conditions are reflection symmetry. P_0 and Y_0
-are each a single patch straddling the axis, so they are invariant. That forces the P/Y contact onto the axis
-(S_xi(0) = 1/2) and forces the xi-linear coefficient of q_0 to be -1/2, which Lemma 6 converts into int S_eta = 1/2.
-At c = 0 the P-wall law reads P_0 = band + 1/2 (eta - h)^2, so h is literally the cap height.
-
-## 8. What would close the remaining gaps
-
-1. **H2 from minimality.** The missing piece is a mechanism forcing tangent pieces to touch. Lemma 1 shows the local
-   theory gives only "contact => gap = 0". Candidate route: LPS construct integer representatives for tangent triples of
-   circles that can be glued. If the cap solution is built from such gluings, tangency => contact would follow from the
-   construction plus uniqueness of the Perron solution. The one-sided wall data suggest formulating each contact as an
-   obstacle-type inequality (piece >= neighbour, with touching).
-2. **H3b (localisation)** would follow from a modulus of continuity for grad u along the seam. One possible route: u is
-   C^{1,alpha} near the seam because the Hessians there stay bounded (|c| bounded away from the corner).
-3. **H5 (global uniqueness)** is a finite-dimensional problem per node. Interval arithmetic on L3c's node map
-   F(r; t_L, t_R) over r in (0, inf), t in [1, inf) would make it rigorous. L3 is building the unseparated solver;
-   its result decides whether "separation" ever mattered.
-4. **H0** for the identity: adapt Pegden-Smart to Lap U <= 3, U = 0 on the sink.
+1. **Closest theorem: LPS (GAFA), Corollary 1.4 / Theorem 7.2.** Suppose u is quadratic on three regions with pairwise
+   tangent Hessians in the packing, meeting pairwise at single points of an acute triangle. Then u is piecewise
+   quadratic inside, and the pieces form the Apollonian triangulation. In it, every pair of tangent circles touches at
+   a point. That is exactly "tangent => contact", proved in the interior of a triangle.
+2. **Our case is the degenerate side.** The Ford circles between P_a, P_b and the line x = 0 fill a curvilinear triangle
+   with one side on a line of the packing. In the domain, this side is the seam curve: the degenerate piece q_c has no
+   open patch, only the point S(c). The walls are the same with the lines x = +-2.
+3. **Needed extension.** Corollary 1.4 for triangles with one side a line of the packing, seeded by P_a, P_b
+   (contact z_ab) and the seam arc S([a, b]). The seam lemma (LPS Lemma 7.5) applies to every Farey triple
+   (P_a, P_m, P_b). The new ingredient is the boundary condition along the seam arc. This would give S2b recursively
+   from S2a and the integer-level structure. S2c is the same statement with the band line x = 2.
+4. **One-sided walls.** The wall residual is never below the lattice value. So each wall contact behaves like an
+   obstacle condition (P_n >= 0 on the wall, with touching). An obstacle formulation of each contact (piece >=
+   neighbour along the common boundary, with equality somewhere) would make S2 a variational statement. If the
+   tangency rule is a free-boundary condition, this is the natural form in which to prove it.
+5. **S3b.** Localisation is implied by betweenness in X and Y plus continuity of S. Betweenness holds on all large
+   intervals but not on 8 thin ones at W = 7200 (sec. 5). Whether that is fit noise (small patches) or a real feature
+   is open; a refit of those Ford pieces at W = 7200 with exact-patch masks would decide it.
