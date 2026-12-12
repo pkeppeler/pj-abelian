@@ -214,4 +214,28 @@ ok(sp.diff(dif2, xi) == 0, "P_n - xi(xi - n eta + alpha*) depends on eta only (r
 mn = sp.simplify(dif2.subs(eta, sp.solve(sp.diff(dif2, eta), eta)[0]))
 ok(Z(mn - (R0 + s1**2 / 2 - I1**2 / 2)), "its minimum is R + S_xi^2/2 - I_xi^2/2: zero <=> wall law")
 ok(Z(sp.simplify(Pn.subs(xi, 0)) - dif2.subs(xi, 0)), "and P_n restricted to the wall xi = 0 is the same function of eta")
+print("== Lemma 10: tangency in the LPS picture <=> det(A1 - A2) = -r1 r2 (the pairs H2 uses)")
+pp, qq, kk1, kk2 = sp.symbols("p q k1 k2", positive=True)
+def circ(A):   # LPS: centre (a - b, 2c), radius a + b - 2
+    return (A[0, 0] - A[1, 1], 2 * A[0, 1]), A[0, 0] + A[1, 1] - 2
+def tangent_gap(A1, A2):
+    (x1, y1), r1 = circ(A1); (x2, y2), r2 = circ(A2)
+    return sp.simplify((x1 - x2)**2 + (y1 - y2)**2 - (r1 + r2)**2), sp.simplify((A1 - A2).det() + r1 * r2)
+FP = lambda cc_, kk: H(cc_) + e1e1 / kk**2
+FY = lambda cc_, kk: H(cc_) + e2e2 / kk**2
+tg, dg = tangent_gap(FP(a, ka), FP(a + 1 / (ka * kb), kb))
+ok(Z(tg) and Z(dg), "Ford P circles of Farey neighbours are tangent and det(A_a - A_b) = -r_a r_b")
+tg, dg = tangent_gap(FP(c, k), FY(c, k))
+ok(Z(tg) and Z(dg), "P_c and Y_c circles are tangent (at the point (0, 2c)) and det = -r^2")
+band_n = sp.Matrix([[2, -n_], [-n_, 0]])
+tg, dg = tangent_gap(H(-n_) + e1e1, band_n)
+ok(Z(tg) and Z(dg), "P_n (unit circle at (1,-2n)) is tangent to the wall point (2,-2n) = sheared band (2,0,-n); det = 0")
+tg, dg = tangent_gap(FP(a, ka), FP(a + 2 / (ka * kb), kb))
+ok(not Z(tg), "control: |det| = 2 pair is not tangent")
+print("== Lemma 11: creases. tau^T A tau = s/2 + p.e(2 phi)/2 (s = a + b, p = (a - b, 2c))")
+ph = sp.symbols("phi", real=True); aa, bb, c2 = sp.symbols("a b c", real=True)
+tv = sp.Matrix([sp.cos(ph), sp.sin(ph)]); A = sp.Matrix([[aa, c2], [c2, bb]])
+ok(Z(sp.simplify((tv.T * A * tv)[0] - ((aa + bb) / 2 + ((aa - bb) * sp.cos(2 * ph) + 2 * c2 * sp.sin(2 * ph)) / 2))), "identity")
+ok(sp.limit(((tv.T * H(c2) * tv)[0]).subs(ph, sp.pi / 4), c2, sp.oo) == sp.oo,
+   "sup over Gamma-bar of tau^T A tau is infinite for oblique tau (A = H(c), c -> +-inf); for tau = e1 it is max a = 2")
 print("\nall checks passed")

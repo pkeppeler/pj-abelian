@@ -57,5 +57,13 @@
   [ok] P_n - xi(xi - n eta + alpha*) depends on eta only (rank-one difference (0,1,0))
   [ok] its minimum is R + S_xi^2/2 - I_xi^2/2: zero <=> wall law
   [ok] and P_n restricted to the wall xi = 0 is the same function of eta
+== Lemma 10: tangency in the LPS picture <=> det(A1 - A2) = -r1 r2 (the pairs H2 uses)
+  [ok] Ford P circles of Farey neighbours are tangent and det(A_a - A_b) = -r_a r_b
+  [ok] P_c and Y_c circles are tangent (at the point (0, 2c)) and det = -r^2
+  [ok] P_n (unit circle at (1,-2n)) is tangent to the wall point (2,-2n) = sheared band (2,0,-n); det = 0
+  [ok] control: |det| = 2 pair is not tangent
+== Lemma 11: creases. tau^T A tau = s/2 + p.e(2 phi)/2 (s = a + b, p = (a - b, 2c))
+  [ok] identity
+  [ok] sup over Gamma-bar of tau^T A tau is infinite for oblique tau (A = H(c), c -> +-inf); for tau = e1 it is max a = 2
 
 all checks passed
