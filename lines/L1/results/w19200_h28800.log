@@ -1,1 +1,2 @@
 guess for 19200x28800 from 14400x21600 ready in 68s
+[W=19200 H=28800 margin 6900] 19200x28800 (quarter 9600x14400): start had 21487989 negative cells; 851208081375 topplings; odometer min 0 mean 6157.5 max 16102; final range [0,3]; burning test FAIL => NOT the identity (guess overshot); cpu 11478.3s (run 11557s, total 11560s)
