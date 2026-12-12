@@ -17,6 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | milestone 3 (f466d11): K_L lower bound ~1.342 (per-W certified); bracket <= sqrt2; continuum solver +-3e-4; running: verify closed-form u* is the viscosity solution |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
+| L8 | (starting) | claude/line-L8-lean | started 2026-12-12 (env "pj-abelian (Lean)") |
 
 ---
 
@@ -139,3 +140,25 @@ Why: the closed form (ratio = real root of 13x^3 + 23x^2 - 21x - 47) follows fro
 seam system is fitted structure. Write the chain as hypotheses H1..Hk and lemmas, re-derive all algebra,
 derive each hypothesis from minimality + Levine-Pegden-Smart where possible, quantify data support for
 the rest. Deliverable: `lines/L7/derivation.md`.
+
+## L8: Lean 4 formalization  (branch `claude/line-L8-lean`, environment "pj-abelian (Lean)")
+
+Why: make the algebraic and finite parts machine-checked, and state the conditional theorem with the structural
+assumptions as explicit Lean hypotheses (that forces every hidden assumption into the open). The analytic chain
+(Pegden-Smart scaling limit, LPS Apollonian structure, wall layer) is out of scope: it needs a paper proof first.
+Setup: Lean 4 + Mathlib via elan and `lake exe cache get` (the environment allows the Mathlib cache hosts).
+Rules: write only under `lines/L8/`; pin the Mathlib version; `lines/L8/STATUS.md` lists every theorem as
+proved / sorry / statement-only; nothing marked proved may depend on `sorry` (check with `#print axioms`).
+* Phase A (algebra): tau := the unique real root of 2t^3 - t^2 - 3t - 2 (existence and uniqueness proved); then
+  ratio = (tau^2 + 2tau - 1)/(tau^2 + 1) is a root of 13x^3 + 23x^2 - 21x - 47; beta = (1 + 2tau - tau^2)/(2(1 + tau^2))
+  = (1 + 16tau - 8tau^2)/26 is a root of 104x^3 + 60x^2 + 22x - 7; h^2 + beta^2 = 1/2; lambda = (6tau^2 - 7tau - 2)/7 is a
+  root of 7l^3 - 10l^2 + 11l - 4; mu = (13 - 4tau^2)/7 is a root of 7m^3 - 26m^2 + 27m - 4; the identity
+  2(1 + tau^2)^2 = (1 + 2tau - tau^2)^2 + (tau^2 + 2tau - 1)^2; node map F(t, t) = t iff 2t^3 - t^2 - 3t - 2 = 0;
+  pillar formulas; rational enclosures ratio in [1.3627941, 1.3627942].
+* Phase B (finite grid): definitions (grid, sink, integer Laplacian), the least integer U with Lap U <= 3 and U = 0
+  on the sink (closure under min); the Le Borgne-Rossin explicit V is admissible, hence cap <= yb (sqrt 2 bound, with
+  U >= band as a stated hypothesis unless proved); L6's integrality lemma (lines/L6/NOTES.md sec. 5.1). The link
+  "least integer potential = sandpile identity" may be a stated hypothesis; say so.
+* Phase C (conditional seam theorem): from lines/L7/derivation.md and lines/L3c/NOTES.md, formalize the seam-law
+  system and prove the local statements L3c proved (interval laws, integer levels, corner fixed point lambda, mu,
+  local contraction dt_parent = 0.0919 (dt_L + dt_R)), with the seam laws as hypotheses.
