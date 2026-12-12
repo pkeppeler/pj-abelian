@@ -37,6 +37,10 @@ Part 2: band structure
   ok   Q-curve: denominator of constant sign on (0,1)
   ok   Q-curve: denominator of constant sign on (0,1)
   ok   Q-curve: denominator of constant sign on (0,1)
+  ok   Q-curve: denominator of constant sign on (0,1)
+  ok   Q-curve: denominator of constant sign on (0,1)
+  ok   Q-curve: denominator of constant sign on (0,1)
+  ok   Q-curve: denominator of constant sign on (0,1)
   ok   curve R4: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
   ok   curve P4: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
   ok   curve R3: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
@@ -55,7 +59,9 @@ Part 2: band structure
   ok   curve L2: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
   ok   curve Qhi: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
   ok   curve P1: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve Q3: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
   ok   curve L1: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve Q4: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
   ok   band 0: lower boundary <= upper boundary on [0,1]
   ok   band 1: lower boundary <= upper boundary on [0,1]
   ok   band 2: lower boundary <= upper boundary on [0,1]
@@ -76,43 +82,43 @@ Part 2: band structure
   ok   band 17: lower boundary <= upper boundary on [0,1]
   ok   band 18: lower boundary <= upper boundary on [0,1]
   ok   band 19: lower boundary <= upper boundary on [0,1]
+  ok   band 20: lower boundary <= upper boundary on [0,1]
+  ok   band 21: lower boundary <= upper boundary on [0,1]
   ok   curve Q = rho_0/tau^2 coincides exactly with curve L4 (B of the left child = S(m))  [observation]
-Part 3 (strict): real parameter set = bands 0, 1, 2, 3, 17, 18, 19 (Q <= rho_0/tau^2 or Q >= rho_0 tau^4) and the two curves Q = rho_0, rho_0 tau^2
-  ok   [2D 0] P: fan from Sb valid
-  ok   [2D 0] L: fan from Sm valid
-  ok   [2D 0] R: fan from Sb valid
-  ok   [2D 0] S1-S4 (12 strict point relations) certified [52s]
-  ok   [2D 1] P: fan from Sb valid
-  ok   [2D 1] L: fan from Sm valid
-  ok   [2D 1] R: fan from BR valid
-  FAIL [2D 1] S3: gRmb strictly inside U_P
-  ok   [2D 2] P: fan from B valid
-  ok   [2D 2] L: fan from Sm valid
-  ok   [2D 2] R: fan from BR valid
-  ok   [2D 2] S1-S4 (12 strict point relations) certified [82s]
-  ok   [2D 3] P: fan from B valid
-  ok   [2D 3] L: fan from Sm valid
-  ok   [2D 3] R: fan from cbR valid
-  ok   [2D 3] S1-S4 (12 strict point relations) certified [65s]
-  ok   [2D 17] P: fan from A valid
-  ok   [2D 17] L: fan from AL valid
-  ok   [2D 17] R: fan from Sm valid
-  ok   [2D 17] S1-S4 (12 strict point relations) certified [81s]
-  ok   [2D 18] P: fan from Sa valid
-  ok   [2D 18] L: fan from AL valid
-  ok   [2D 18] R: fan from Sm valid
-  FAIL [2D 18] S3: gLam strictly inside U_P
-  ok   [2D 19] P: fan from Sa valid
-  ok   [2D 19] L: fan from Sa valid
-  ok   [2D 19] R: fan from Sm valid
-  ok   [2D 19] S1-S4 (12 strict point relations) certified [58s]
-  ok   [curve Q = rho_0 (j = 0) 21] P: fan from cb valid
-  ok   [curve Q = rho_0 (j = 0) 21] L: fan from BL valid
-  ok   [curve Q = rho_0 (j = 0) 21] R: fan from AR valid
-  ok   [curve Q = rho_0 (j = 0) 21] S1-S4 (12 strict point relations) certified [39s]
-  ok   [curve Q = rho_0 tau^2 (j = 1) 23] P: fan from A valid
-  ok   [curve Q = rho_0 tau^2 (j = 1) 23] L: fan from cbL valid
-  ok   [curve Q = rho_0 tau^2 (j = 1) 23] R: fan from AR valid
-  ok   [curve Q = rho_0 tau^2 (j = 1) 23] S1-S4 (12 strict point relations) certified [41s]
-Part 3 summary: 108 strict relations; 2D certifier 1586 polynomials, 1593 cells, smallest certified coefficient 4.370e-14
-RESULT: 2 FAILED  [617s]
+  ok   curve Qm3 (Q = rho_0 tau^(2j)) coincides exactly with transition curve R4  [observation]
+  ok   curve Qm2 (Q = rho_0 tau^(2j)) coincides exactly with transition curve P4  [observation]
+Part 3 (strict): real parameter set = 2D region j <= -3; 2D region j >= 4; curve j = -2; curve j = -1; curve j = 0; curve j = 1; curve j = 2; curve j = 3
+  ok   [2D region j <= -3 0] P: fan from Sb valid
+  ok   [2D region j <= -3 0] L: fan from Sm valid
+  ok   [2D region j <= -3 0] R: fan from Sb valid
+  ok   [2D region j <= -3 0] S1-S4 (12 strict point relations) certified [56s]
+  ok   [2D region j >= 4 21] P: fan from Sa valid
+  ok   [2D region j >= 4 21] L: fan from Sa valid
+  ok   [2D region j >= 4 21] R: fan from Sm valid
+  ok   [2D region j >= 4 21] S1-S4 (12 strict point relations) certified [55s]
+  ok   [curve j = -2 23] P: fan from Sb valid
+  ok   [curve j = -2 23] L: fan from Sm valid
+  ok   [curve j = -2 23] R: fan from BR valid
+  ok   [curve j = -2 23] S1-S4 (12 strict point relations) certified [54s]
+  ok   [curve j = -1 25] P: fan from B valid
+  ok   [curve j = -1 25] L: fan from Sm valid
+  ok   [curve j = -1 25] R: fan from cbR valid
+  ok   [curve j = -1 25] S1-S4 (12 strict point relations) certified [83s]
+  ok   [curve j = 0 27] P: fan from cb valid
+  ok   [curve j = 0 27] L: fan from BL valid
+  ok   [curve j = 0 27] R: fan from AR valid
+  ok   [curve j = 0 27] S1-S4 (12 strict point relations) certified [40s]
+  ok   [curve j = 1 29] P: fan from A valid
+  ok   [curve j = 1 29] L: fan from cbL valid
+  ok   [curve j = 1 29] R: fan from AR valid
+  ok   [curve j = 1 29] S1-S4 (12 strict point relations) certified [45s]
+  ok   [curve j = 2 31] P: fan from A valid
+  ok   [curve j = 2 31] L: fan from AL valid
+  ok   [curve j = 2 31] R: fan from Sm valid
+  ok   [curve j = 2 31] S1-S4 (12 strict point relations) certified [45s]
+  ok   [curve j = 3 33] P: fan from Sa valid
+  ok   [curve j = 3 33] L: fan from AL valid
+  ok   [curve j = 3 33] R: fan from Sm valid
+  ok   [curve j = 3 33] S1-S4 (12 strict point relations) certified [51s]
+Part 3 summary: 96 strict relations; 2D certifier 802 polynomials, 806 cells, smallest certified coefficient 2.457e+02
+RESULT: ALL CHECKS PASSED  [448s]
