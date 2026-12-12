@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:27Z (L10 60176f1): local structure proved, side condition (S) eliminated. One geometric input remains
+
+* **(H-L') [proved]** (NOTES 9.1). The local structure at contacts follows from Theorem 5. At z_am, fill(a, m, b) has corner rays (1, r+1) along l_a and (r+1, -1) along l_m. The chain fill is z_am + (positive) H(1+r), with rays (-1, -(r+1)) and (r+1, -1). So the corners are adjacent sectors and the child is cusped. On the Y side, the product of the two Lam_Y signs, sign(1 - Q) on each side, decides which piece is cusped. This explains the 254/254 numerical finding.
+* **Lemma T revised: (G2c-side) => (G4)** (NOTES 9.2). The only input is now: closed hexagons of distinct triples meet only at shared contacts, and each hexagon lies strictly on its own side (P side {eta > f(xi)}, Y side {eta < f(xi)}, walls {eta > 0} / {xi > 0}). "Inside" follows from a vertical segment that crosses J_ab once at a seam point, plus the first ray of A1 at z_am. **The side condition (S) is no longer needed.**
+* **State of the identification:** everything in L9's PROOF.md chain is now proved or cited, except **(G2c-side) at all depths**. L11 is certifying that, exactly, for the LPS hexagons: wall and P side are being redone from the triangle version, then the Y side through the countable (r, j) families. The LPS citations are being checked by an independent referee.
+
 ## 2026-12-12 18:27Z (L6 sec. 13; L8 206e5e5 pending CI): the explicit construction reproduces the verified identity end to end; Burns caveat closed in Lean
 
 **L6 v_d with exact contact-chain domains** (NOTES sec. 13, `ustar/vdchain4.py`, `vd_chain.png`). Corner-free window xi in [0.2, 0.5], eta in [0.15, 0.7], W = 4800. **Model only:** L10's seam and Ford pieces, both wall families from L6's exact solver, nothing taken from data. Domains: Ford patches = polygons through S(a) and the Farey-neighbour contact chains to depth D; acute contact triangles = min of their parents; wall pieces; depth-d seam gaps = polygon S(a) -> P_a chain -> z_ab -> P_b chain -> S(b) -> seam arc, with min(P_a, P_b, Y_a, Y_b); band on eta >= h. Compared with the verified W = 4800 identity:
