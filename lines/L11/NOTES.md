@@ -334,8 +334,9 @@ with the transition curve R4, certified), the curves j = -2, ..., 3 (j = -2, -1 
 2D region j >= 4 (Q >= rho_0 tau^8). Near r -> 0 on j <= -3 the grandchild contact is strictly inside U_mu, but at
 second order: about 0.019 s^2 from the edge c_b B, matching L10's exact a2(q) (cross(u, g - B) = a2 r^2 + O(r^3)).
 The strict criterion handles the exact s^2 factor (exactly vanishing edge coefficients at the non-real edge s = 0).
-**Result (after referee 3b's B2 fix): all 108 strict relations S1-S4 certified on the real set** (1136 polynomials,
-1146 cells, smallest certified coefficient 14.7). Pieces: the open-topped 2D region j < -3, the curves j = -3, ..., 3,
+**Result (after referee 3b's B2 fix and degenerate-fan audit): all 108 strict relations S1-S4 certified on the real
+set, and Lemma Y (ii)/(iii) re-certified on the same real pieces with the same strictly non-degenerate fans: 1210
+relations** (5831 polynomials, 5688 cells in total, smallest certified coefficient 244.9). Pieces: the open-topped 2D region j < -3, the curves j = -3, ..., 3,
 and the 2D region j >= 4. On each piece the fan of every container is certified with the three-arc winding test and
 a strict check that no vertex coincides with the fan centre. On the curves j = -3, -2, -1 one octagon vertex
 coincides exactly with another (B_R = S(b), B = S(b), B_L = S(m): certified identities), so that container is a
