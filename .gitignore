@@ -1,0 +1,10 @@
+solver/fastid
+solver/brute
+solver/verify
+__pycache__/
+*.pyc
+work/
+*.raw
+*.int64
+*.npy
+!data/**/*.npy

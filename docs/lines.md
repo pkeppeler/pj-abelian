@@ -1,0 +1,121 @@
+# Research lines
+
+Each line runs in its own cloud session on its own branch, writes only under `lines/<ID>/`
+(code, small data, `lines/<ID>/NOTES.md` = that line's running log), and reports to the orchestrator.
+The orchestrator merges, synthesises into `FINDINGS.md`, and kills or redirects lines.
+Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C solver`.
+
+---
+
+## L1: large grids and precise constants  (branch `claude/line-L1-large-grids`)
+
+Why: models are now separated by ~1e-4 in the ratio (baseline `shoot.py` gives 1.362794; cap fit
+1.36294 +/- 1e-4). We need the limit ratio and beta to ~1e-5 with honest error bars.
+
+Tasks:
+1. Quarter-symmetric verified solver: the identity is symmetric under both reflections, so work on
+   ceil(W/2) x ceil(H/2) with mirror transfers (even W: the last column's mirror neighbour is itself;
+   odd W: the centre column receives 2q from x = c-1 when c-1 topples q times, and sends q back).
+   Same for rows. Burning test in the quarter domain. Validate cell-for-cell against `solver/fastid`
+   on several sizes, both parities.
+2. Better guesses: margin grew to ~1361 at 4800 with the plain pipeline; use the correction learned at
+   the previous doubling and measure the guess error vs W. Report time and memory per size.
+3. Compute H/W = 1.5 identities at W = 9600 and 14400 (more if feasible), plus non-doubling widths for
+   finite-size fits. Measure cap, beta (centre crease height: last row of Y0 = (1,2,0) on the centre
+   column), S(-1), S(-2) (P/Y contact points, see `legacy/code/seam.py`), and the pinch point
+   (pillar death / band birth) at one or two widths.
+4. Finite-size scaling: fit cap/W and beta vs 1/W with several ansaetze, quote the spread. State the
+   limit ratio with a defensible error bar.
+Deliverables: `lines/L1/` solver code, a table of (W, cap, beta, S(-1), S(-2), seconds), fits, compressed
+identities if < 5 MB each (else keep only measurements and the derived seam JSON).
+
+## L2: seam geometry measurements  (branch `claude/line-L2-seam-geometry`)
+
+Why: the seam theory and the baseline model make specific geometric claims; test them at the highest
+precision the data allows, and measure what a solver must reproduce.
+
+Tasks:
+1. Trace the P/Y boundary in the verified 4800x7200 and 7200x10800 identities. Test the 45-degree
+   staircase at all scales (agentA's contour chord statistics), and whether P/Y creases are exactly
+   straight segments between contact points.
+2. Seam points S(p/q) for all fractions with q <= 12 (more if resolvable) in [-2, 0], at both widths;
+   use the W difference to estimate finite-size error per point. Check every Farey contact law,
+   wall law and the centre conditions with these errors.
+3. Test the baseline model's assumptions directly: per Farey interval, the normalised mean (theta) and
+   variance of X = xi + eta and Y = xi - eta of the seam, and the mediant split sigma(r). Is the shape
+   parameter tau constant (= 1.7148)? Does sigma depend on r as the model says?
+4. Quantify the ?-function structure: relation between S(c) and Minkowski ?(c) (or a two-coordinate
+   analogue); scaling of S(0) - S(-1/n), S(-1) - S(-1 + 1/n).
+Deliverables: `lines/L2/seam_points.json` (with error estimates), test tables, a short verdict per claim.
+
+## L3: self-consistent seam solver  (branch `claude/line-L3-seam-solver`)
+
+Why: the exact seam system (brief section 3.6) is believed to determine beta, but mesh solves drifted.
+The baseline `shoot.py` closes it with an unjustified constant-tau interval shape and lands at
+beta = 0.188939.
+
+Tasks:
+1. Understand `legacy/agentB_unfinished/{recur,shoot,verify,constT}.py`: where do th(r, t, s) (interval
+   mean/variance as a function of a shape parameter t) and the split equations come from? Derive or
+   refute them from the exact system. Is constant tau forced?
+2. Build a solver for ?-type seam functions that treats walls, centre and additivity of integrals as
+   hard constraints and resolves each Farey interval self-consistently (nested recursion, no linear
+   interpolation closures). Success = beta stable under refinement depth and starting point.
+3. Report beta with convergence evidence; compare to 0.1886 (measured, rising with W) and 0.188939.
+   If the system is underdetermined, find the missing condition and say so.
+
+## L3c: corner renormalisation  (branch `claude/line-L3c-corner`)
+
+Why: the corner is self-similar (u -> lambda^-2 u(lambda x) - xi eta per unit of c), measured
+lambda = 0.519 +/- 0.003, P/Y asymmetry decays 18% -> 0.4% over five levels. A closed corner equation
+fixes the tail every global solver needs.
+
+Tasks:
+1. Formulate the symmetric corner limit (P/Y asymmetry -> 0) as a scalar equation for lambda from the
+   exact seam laws (handoff next step: solve it with a universal mediant rule sigma(r), check existence,
+   compare sigma = 1/2 and sigma = 1/(1+r); `legacy/agentC_unfinished/sigma.py` started this).
+2. Solve it; compare with 0.519 and with the baseline's 'diagonal mode' lambda.
+3. Linearise around the symmetric fixed point: decay rate of the P/Y asymmetry (measured ~0.4% after
+   five levels). Compare with data.
+4. Measure lambda more precisely in the 7200x10800 identity (levels c = 0..-5) to test the prediction.
+
+## L5: square regime and the pillar  (branch `claude/line-L5-pillar`)
+
+Why: pillar width/W = 0.4170 - 1.150 (rho - 1) and height/W = 0.4171 + 1.570 (rho - 1) are linear from
+rho = 1, and the width reaches 0 at rho ~ 1.3625-1.3634, i.e. at the switch. If the square regime is
+rigid (pieces move linearly in rho), the switch may be derivable from the square side.
+
+Tasks:
+1. Compute identities for rho in [1, 1.37] at W = 600, 1200, 2400 (finer rho steps near the end; use the
+   from-coarse pipeline, or the 2400 pinch identities in `data/identities`). Measure width and height to
+   the cell; test exact linearity (residuals vs W) and the intercept at rho = 1.
+2. Identify the pieces bounding the pillar (expect P0 left/right along vertical creases, Y0 above/below
+   along horizontal creases) and fit their linear parts and constants as functions of rho. Are they
+   linear in rho? What drives the motion?
+3. Derive the rates (1.150, 1.570) and the intercept from the piece geometry, without numerology.
+4. Pinch-off: does pillar death coincide with band birth in the limit (gap ~2 rows at finite W)?
+   At death, is the pillar top exactly at beta of the band side?
+
+## L6: continuum formulation and rigorous bounds  (branch `claude/line-L6-bounds`)
+
+Why: a provable bracket on the ratio is a solid result on its own, and the continuum problem needs to
+be pinned down for any derivation.
+
+Tasks:
+1. State the candidate scaling limit: u = min{u : u = 0 on the boundary, D^2 u in Gamma-bar (LPS)} on
+   [0,1] x [0, rho]. Check against data that U_id/(W+1)^2 behaves like it (e.g. the obstacle u >= band
+   and the absence of the 1.5 x(x-1) strip profile should be consequences; test that they are).
+2. Lower bound on the cap: every integer admissible function is admissible for relaxed problems, so
+   U_id >= min of the relaxed problem. The classical obstacle problem (v >= 0, Lap v <= 1, v = x(1-x)
+   on the top wall) gives a rigorous lower bound on cap/W; tighten with any convex relaxation of
+   Gamma_LPS (e.g. its convex hull) that you can justify.
+3. Upper bound: any explicit integer admissible V on the W x H grid gives U_id <= V; if V equals the
+   band on rows [y1, H - y1] then cap <= y1 + 1. Build explicit (continuum, then discretised and checked)
+   piecewise-quadratic constructions with Hessians in Gamma-bar to bound the cap from above.
+4. Report the best rigorous bracket on the switch ratio, with proofs written out.
+
+## L4: literature  (local agent, orchestrator's session)
+
+Uploaded papers + web search: anything on the identity on rectangles beyond Le Borgne-Rossin / Marguin;
+scaling limits of the identity; seams between Apollonian pieces; Melchionna; Paoletti; Kalinin-Shkolnikov.
+Output: `docs/literature.md`.
