@@ -212,3 +212,32 @@ the 1e-3 level only.
 * For the global problem the corner is now fixed. Any remaining discrepancy with the data would have to come from the
   seam laws themselves or from the centre conditions, not from the corner closure. At present there is no discrepancy
   beyond O(1/L).
+
+## 7. Reconciliation with L3 (equation count; is "separation" assumed?)
+
+**Which equations are imposed per split.** Unknowns per mediant: (sigma_X, sigma_Y), i.e. S_xi and S_eta at the
+mediant. Equations per Farey interval: the brief's two per-coordinate laws, equivalently
+(D) cross law r^2 A1 B1 = (1-A1)(1-B1) and (S) sum law [X-part] + rho^2 [Y-part] = 0 (NOTES sec. 2).
+Moments A1, A2, B1, B2 of an interval are *not* unknowns: they are the actual moments of the profile, given by the
+moment recursion from the sigmas below. The Calkin-Wilf tree has one interval per mediant, so there are 2 unknowns
+against 2 equations per split.
+
+**Where L3's "one free parameter per split" can come from.** If the moments are treated as independent unknowns (or the
+tree is truncated), the free data sit at the leaves: 4 moment numbers per leaf minus 2 laws leaves 2 free numbers per leaf.
+These are exactly the data the bottom-up solve shows to be forgotten: factor 2 kappa = 0.184 per level for the symmetric
+part (exact linearisation), and about the same in the coupled runs (1e-5 -> 1e-8 -> 1e-10 at depth 6/10/14). In the
+infinite tree the free leaf data do not survive. The "free parameter per split" is a property of finite truncations.
+
+**Is separation assumed?**
+* Symmetric problem (sec. 2-3): Y = 0, so (S) reduces to the X law. No separation is involved: r A1^2 - (1-A1)^2/r =
+  2 Var is the sum law at Y = 0. lambda and the uniqueness statement for the symmetric corner do not use separation.
+* Coupled problem (`coupled.py`): only (D) and the full (S) with rho^2 coupling are imposed. Separation (X-part = 0 and
+  Y-part = 0 separately) is NOT imposed. Starting from non-separated leaf data (X and Y closures off their manifolds,
+  rho = 0.774 and 3), the solution converges to the separated tau solution. Separation is therefore an output
+  (numerically), not an input.
+* The two-mode wall analysis (sec. 4) uses the separated profiles. Given the coupled result, these are the solution.
+
+**Same equation as globalsolve.py / shoot.py.** Yes. Its corner equation a2(l)/(1-l^2) = (1/2)(a1(l)^2/(1-l)^2 - 1),
+with a1 = l + thX(1-l), a2 = l^2 + 2 l thX (1-l) + qX (1-l)^2, is my X-wall with the unit-interval moments of the tau profile.
+Root 0.5199592250367745 = real root of 7 l^3 - 10 l^2 + 11 l - 4 (sec. 2). Measured per level and W-trend: sec. 1 and sec. 5
+(pooled 1/L fit 0.519987 +/- 0.00014, pull +0.19; L*(meas - pred) bounded with no trend over W = 150..7200).
