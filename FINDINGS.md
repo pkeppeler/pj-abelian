@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 20:33Z (L10 2625b25): (beta3) for the left wall proved; the S3 corner sits at a non-real parameter point
+- (beta3), left wall, all n: [proved by interval arithmetic], lines/L10/leftwall_beta3.py, NOTES sec. 12.
+  - Left-wall hexagons of [c, c'] lie in [Dv/3, Dv] x (v_c, v_c'), and f(x) <= X(c1)/2 for x <= S_xi(c1).
+  - So it suffices to find c1 = n+1+d with S_xi(c1) >= Dv_n and X(c1)/2 < v_n.
+  - Divided by lam^(k-1), both conditions are affine in eps = (mu/lam)^(k-1) in (0, 1] (exact two-mode forms), so checking eps = 0 and 1 covers all n.
+  - With d = -41/76 all four margins are certified > 0: 2.6e-2, 8.0e-5, 2.1e-2, 5.3e-2. The 8.0e-5 margin has an interval of width 7e-12.
+  - Orchestrator rerun: exit 0, log identical.
+- S3 corner, from L11's (II), s3_corner.py (orchestrator rerun: log identical):
+  - The exact expansion as r -> 0 shows the grandchild contact g approaches S(b) tangent to the horizontal, with the same first-order slope as the container edge, so separation is second order.
+  - The leading term flips sign at Q = tau^-5 = 0.0674, which is not a real parameter value (real Q = rho_0 tau^(2j), and rho_0 != 1/tau). The nearest real values are 0.0895 and 0.0305, one on each side. The mirror corner is at Q = tau^5, also not real.
+  - Fix: split L11's region into the curves j = -1, -2 plus Q <= rho_0 tau^-6.
+  - Caveat: for j <= -3, real nodes put g to the right of and above S(b), e.g. (+4.1e-6, -8.0e-7). Strict S3 holds there only if the container extends to the right of S(b) in that band. L11 is checking.
+  - Backup if not: (II) follows from (N), gap(Y_x, Y_y) != 0 for non-adjacent x, y. (N) is unproved.
+
 ## 2026-12-12 20:28Z (L11 52ea3d2): Y-side contact injectivity (II) partial, 106 of 108; two mirror corner relations fail
 - lines/L11/ystrict_proof.py, NOTES sec. 3.8. (II) on the Y side follows from four strict point facts per node:
   - S1: z_ab is strictly outside the child containers.
