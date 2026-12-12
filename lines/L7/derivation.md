@@ -169,9 +169,10 @@ Then:
 * The critical point of P_a - P_b has xi = m_xi; that of Y_a - Y_b has eta = m_eta.
 * The gap is
 
-      gap(P_a, P_b) = -1/(2k_a^2 k_b^2) [k_b^2 (m_xi - S_xi(a))^2 - k_a^2 (m_xi - S_xi(b))^2 - 2k_a^2 k_b^2 D C],
+      gap(P_a, P_b) = +1/(2k_a^2 k_b^2) [k_b^2 (m_xi - S_xi(a))^2 - k_a^2 (m_xi - S_xi(b))^2 - 2k_a^2 k_b^2 D C],
 
-  and similarly in eta for Y.
+  and similarly in eta for Y. (Sign corrected 2026-12-12: an earlier version had -1/(2k_a^2 k_b^2); found by L8,
+  proved in Lean as `farey_gap`. Only gap = 0 <=> law = 0 is used, so nothing downstream changes.)
 
 For Farey neighbours, D k_a k_b = 1, which gives the brief's right side 2 k_a k_b C.
 

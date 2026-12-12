@@ -1,0 +1,29 @@
+{
+ "6528": {
+  "ratio": 1.36,
+  "kind": "pillar",
+  "width": 16,
+  "height": 4708,
+  "cap": null,
+  "seconds": 105.4338698387146,
+  "tries": 2
+ },
+ "6536": {
+  "ratio": 1.3616666666666666,
+  "kind": "pillar",
+  "width": 6,
+  "height": 4722,
+  "cap": null,
+  "seconds": 919.2912356853485,
+  "tries": 6
+ },
+ "6540": {
+  "ratio": 1.3625,
+  "kind": "pillar",
+  "width": 2,
+  "height": 4728,
+  "cap": null,
+  "seconds": 731.315831899643,
+  "tries": 7
+ }
+}

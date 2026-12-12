@@ -9,7 +9,7 @@
   [ok] critical point of P_a - P_b has xi = m_xi
   [ok] critical point of Y_a - Y_b has eta = m_eta
     gap(P_a,P_b) / lawP = 1/(2*k_a**2*k_b**2)     gap(Y_a,Y_b) / lawY = 1/(2*k_a**2*k_b**2)
-  [ok] gap = -1/(2 k_a^2 k_b^2) * [k_b^2 (m - S(a))^2 - k_a^2 (m - S(b))^2 - 2 k_a^2 k_b^2 D C], per coordinate
+  [ok] gap = +1/(2 k_a^2 k_b^2) * [k_b^2 (m - S(a))^2 - k_a^2 (m - S(b))^2 - 2 k_a^2 k_b^2 D C], per coordinate
     with the Farey relation D = 1/(k_a k_b) the right side is the brief's 2 k_a k_b Cov.
     P contact point eta = (Sa_xi*k_b**2 - Sb_xi*k_a**2 + k_a**2*m_xi - k_b**2*m_xi)/(k_a**2*k_b**2*(a - b)) + m_eta
 == Lemma 3: per-coordinate laws <=> (cross) and (sum) in X = xi + eta, Y = xi - eta

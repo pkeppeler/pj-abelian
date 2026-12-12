@@ -1,59 +1,294 @@
 # Findings log
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
+Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
+earlier hand-written times ran up to 34 min ahead of the commit).
 
-## 2026-12-12 (L6 milestone 2): rigorous bracket and the continuum Gamma-bar problem
+## 2026-12-12 17:27Z (L6 2d84b48, NOTES 7.8): left-wall family consistent; top of supp(u* - b) is eta = h in the model
 
-Commit 86eeaed (`lines/L6/NOTES.md` secs. 1-4).
-* (Proved) Lower bound: the odometer v = U - B dominates the minimal v >= 0 with Lap v <= 1 (obstacle relaxation),
-  certified in exact integers for W = 150, 300, 600, 1200 (cap >= 89, 178, 355, 709). Continuum value of the relaxation
-  h_obs = 0.5907 +- 1e-4 (numerical), so ratio >= 1.1814.
-* (Proved, re-derived from Le Borgne-Rossin, exact-integer check W = 150..4800) Upper bound ratio <= sqrt 2 via the explicit
-  V = B + T(y) + T(H+1-y). Rigorous bracket: **1.1814 <= ratio <= 1.4142**.
-* (Proved, elementary) Obstructions: a min of blocks cannot beat a block's own wall condition; t = 3 integer pieces cannot
-  share C^1 seams. Beating sqrt 2 explicitly needs a genuinely 2-D arrangement.
-* (Verified) Gamma-bar normalisation on the W = 1200 identity: well-fitted 24x24 windows lie on t = 2 + m(z) (max excess
-  0.0015, none outside).
-* (Numerical) Continuum problem "minimal u, D^2 u in Gamma-bar (viscosity), u = 0 on the walls", monotone wide-stencil
-  scheme + nested policy iteration, outer/inner relaxations of Gamma-bar. Every run reproduces the centre column
-  (Y0 / P0 / band) and h^2 + beta^2 = 1/2 to 1e-4. Cap h bracketed by outer(1/16) ~0.6812-0.6814 and inner(1/4)
-  ~0.6816-0.6819 (N -> inf): resolution ~3e-4, not yet able to separate beta = 0.188939 from 0.18865 (needs ~2e-5 in h).
-  The full rectangle reproduces the square side (0.4125 vs 0.417, grid 1/80) and the linear pillar laws at rho = 1.1-1.35
-  with no fitted input. Integer-Hessian-only Gamma is too stiff (h >= 0.686): Ford pieces matter at the 0.005 level.
-* (Numerical) u >= band is implied by Gamma-bar + walls (no dip with the exact floor; the dip with a relaxed floor shrinks
-  with it). Not proved.
+* (Numerical, model only) Left-wall family (2, 1/k^2, c): C^1-consistent to depth 4 on [-1,0] and [-2,-1], integer
+  wall law exact. P_n wall touches: P_-2 0.162536, P_-1 0.323177, **P_0 0.681397 = h** (the cap corner).
+* (Numerical, model only) At the cap corner the wall chain W_{-1/m} accumulates at (0, h); contact heights
+  h - eta = 5.97e-2, 1.99e-2, ..., 8.2e-5 (x 1/3 per step, the same fold rate as on the top wall). Every wall piece
+  clears the band by exactly 1/2 (h - eta_contact)^2 > 0; only P_0 touches the band, along eta = h, where
+  P_0 - b = 1/2 (h - eta)^2 identically. So in the model u* - b > 0 inside the cap (checked at contacts and along
+  wall-touch-to-contact segments, not over full patch polygons) and the growth at the cap edge is exactly
+  1/2 (h - eta)^2, matching the discrete 2M/d^2 -> 1 (L9 sec. 3.3). This is the T2 input T3 needs, at model level.
+* Open in the construction: full patch polygons and the LPS gasket fill between Farey triples, hence a clean
+  model-only residual.
 
-## 2026-12-12 (L2 milestone 2): beta from exact P0/Y0 fits; open beta tension
+## 2026-12-12 17:24Z (L1 715592c, L6 29d2655, L9 8448d76): fourth pre-registered hit; wall-law windows centred on 0; T1 refereed
 
-Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_points.json`).
-* (L2 correction) Its milestone-1 "tau_X = 1.722 on [-1, 0]" is withdrawn as established: two estimates of mean X on
-  [-1, 0] (from piece linear parts: 0.56714-0.56717; from integrating measured seam points: 0.56611 at 4800, 0.56665-0.56671
-  at 7200, moving toward the first) disagree by ~4 lattice cells, the same size as the 3e-4 effect. Baseline: 0.56687.
-* (Measured) Centre conditions S_xi(0) = 1/2 and int S_eta = 1/2 hold exactly at all 12 widths (600-7200). Farey law
-  (26 edges, k_a k_b <= 6) and wall laws at c = 0, -1, -2: residuals 1e-5 to 3e-4, random sign in W (lattice noise).
-* (Measured) The baseline mediant-split rule reproduces all 40 seam points on [-1, 0] (q <= 12) at noise level (rms 0.0027 /
-  0.0048); Minkowski ?(c+1) is off by rms 0.18, so the "?-function" description is wrong in detail (gap ratios
-  0.712, 0.654, 0.626, 0.617, 0.590 vs baseline 0.7115, 0.660, 0.630, 0.611, 0.597; not 1/2). Seam points are insensitive
-  to tau (tau_X 1.722 moves sigma_X(1) by 0.0014), so they cannot fix tau.
-* (Measured) 45-degree staircase: off-diagonal chord ratio 0.41 (Q = 2-4), then 0.27 flat (Q = 5-9); baseline curve gives
-  0.27 at Q = 8, decaying slowly (0.13 at Q = 60). Staircase is asymptotic only; data match the baseline as far as resolved.
-* (Measured) Creases: P_a|P_b, Y_a|Y_b (Farey neighbours) and P_c|Y_c contacts are straight (offset O(10) cells, not growing);
-  cross pairs P_a|Y_b have offset growing like L (do not touch in the limit); at finite W they can be adjacent along a
-  hyperbola arc.
-* (Measured, L2) beta = S_eta(0) at 12 widths: .187188 .187933 .187277 .188312 .187760 .187717 .188281 .188656 .188463
-  .188650 .188607 .188654 (W = 600 ... 7200). L2 reads a plateau for W >= 2000 and estimates beta_inf = 0.18864 +- 0.0001,
-  i.e. baseline 0.188939 excluded at ~3 sigma.
-* (Orchestrator reanalysis, same data) The conclusion depends on the width cut. Offsets of the measured beta below the model
-  in lattice cells, (0.188939 - beta)(W + 1): 1.05 0.73 1.40 0.63 1.42 1.76 1.11 0.57 1.14 0.83 1.60 2.05, i.e. a 1/L
-  correction of ~1.2 +- 0.45 cells is consistent with all 12 widths. Fits beta = beta_inf - a/(W+1):
-  all W: beta_inf = 0.18883 +- 0.00017 (model +0.7 sigma, alternative 0.188671 -0.9 sigma);
-  W >= 1000: 0.18882 +- 0.00021; W >= 2000 (5 points): 0.18865 +- 0.00011 (model +2.7 sigma, alternative +0.2).
-  The h-offsets (h - 0.681397)(W + 1) are 0.0-0.8 cells at every width, no trend. So beta at <= 7200 does not separate
-  "model + O(1)-cell lattice offset" from "beta_inf ~ 0.18865". Status: OPEN, decisive data = beta at W = 9600-14400 (L1).
-  If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
-  completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
+* (L1, pre-registered 15:36Z) W = 16800 (98 min, 5.1e11 topplings, verified): cap 11449 = the model's prediction.
+  Residual vs model +0.85, vs alternative -0.41 (11448 would have excluded the model's side; 11449 is allowed by both,
+  so this point is consistent, not discriminating). beta 0.188888, offset vs model +0.87 cells, vs alternative -3.64.
+  Fits (32 widths): cap W >= 840 linear + 1/L: **h = 0.681397 +- 0.000021 (model 0.6813971: pull 0.0; alternative
+  -3.5)**; W >= 3000 linear: ratio 1.362798 (pull +0.1). beta W >= 3000: 0.188972 +- 0.000046 (model +0.7,
+  alternative +6.5). W = 19200 running.
+* (L6, numerical) Per-node bisection of the wall-law window on [-1,0]: widths 1.1e-3, 1.0e-4, 9.8e-6, 1.0e-6 at depths
+  2-5, centre/width -0.08, -0.009, 0.000, 0.000; node gap scale shrinks by exactly 1/9 per level and is the same at
+  every node of a level. On [-2,-1] the windows are lopsided by a fixed fraction (centre/width -0.36) but the centre
+  itself shrinks with the width (-1.0e-3, -5.0e-5, -5.2e-6). No drift to a delta* != 0: the infinite wall tree closes
+  only at the integer wall law. Fold structure: along the chain toward each integer wall contact the two tangency roots
+  merge, separation x 1/3 per step (why naive root scans missed roots there); interior nodes are transversal.
+* (L9) An independent referee subagent read secs. 1-3 line by line: no fatal error; fixable gaps (domain of the T4
+  identification, monotone witness tail, closed balls, barrier constant, lattice rounding) fixed in 8448d76. T3 needs
+  from T2 only that the top of supp(u* - b) is eta = h.
 
-## 2026-12-12 16:55Z (L6 correction, not yet committed by L6): wall-family "inconsistency" was a root-finding artefact
+## 2026-12-12 17:23Z (L9 0e6d029, L1 7dbcfb3): convergence proved; the whole question reduces to T2
+
+* **(Proved modulo two textbook citations; L9 NOTES sec. 2, orchestrator checked 2.1-2.7 line by line.)** T1: on the
+  rectangle (0,1) x (0,rho), u_n = U/(W+1)^2 -> u uniformly on the closed rectangle, u the unique viscosity solution of
+  D^2 u in dGamma_3, u = 0 on the boundary; Gamma_3 = {A : some integer w with Lap w <= 3 on Z^2 has
+  w >= q_A - o(|y|^2)} = Gamma_PS + diag(1,0). Structure: explicit barriers 2x(x-n), 2y(y-H-1) (Lap 4 > 3) give
+  boundary values; half-relaxed limits; supersolution via a compactness lemma for integer local witnesses (linear parts
+  normalised by integer shifts, values pinned between a quadratic lower bound and an inductive upper bound from
+  Lap <= 3); subsolution via the competitor min(U, U(x_k) - 1 + w(. - x_k) - w(0) + round(p_k).(. - x_k)), where
+  the rounding error O(n) loses to the O(n^2) gap on an annulus, contradicting leastness; comparison by doubling
+  variables with only downward-closedness and cl(Gamma_3) - eps I in int Gamma_3. External inputs: Crandall-Ishii-Lions
+  Lemma 3.1 / Theorem 3.2, and the test-function / semijet equivalence. Half-strip version through T4.
+* **(Proved given T1; L9 sec. 3)** T3: c(W)/W -> h_inf := top of the support of u - xi(xi - 1). Liminf from uniform
+  convergence directly (h_inf is defined as the top of the support, so no strict positivity is needed); limsup from the
+  barrier lemma, c <= y0 + sqrt(2 M) + 1. Barrier sharp to one row at W = 50..600; 2M/d^2 -> 1 (the P0 piece's
+  eta-curvature 1 continues right up to the band).
+* **Consequence (proved, modulo CIL): the switch ratio exists and equals 2 h_inf, where h_inf is a property of the
+  unique viscosity solution.** The only remaining link is T2: the closed-form u* (built from the seam laws) is that
+  solution, so h_inf = 0.6813970699 and the ratio is the root of 13x^3 + 23x^2 - 21x - 47.
+* (L1, pre-registered) W = 13200: cap 8995. The 15:36Z pre-registration said "8995 would exclude the alternative;
+  8996 is neutral". Model residual -0.12, alternative -1.11. beta = 0.188963 (offset vs model -0.31 cells, vs
+  alternative -3.85). Fits (commit 7dbcfb3): beta W >= 3000 0.188978 +- 0.000051 (model +0.8 sigma, alternative
+  +6.0); cap W >= 3000 linear h = 0.681380 +- 0.000022 (ratio 1.362759; model -0.8 sigma, alternative -4.2).
+  16800 and 19200 still running (pre-registered 11449, 13084).
+
+## 2026-12-12 17:20Z (orchestrator): write-up artifact revised
+
+The write-up (claude.ai artifact 7EdDiF875e535HvoG7egS5, version 1797096044-e6da) now states the closed form and its
+derivation, the 30-width measurement and the pre-registered tests (with the 14400 timing caveat), the exact switch
+theorem, a five-link proof-status list (Lean-proved / proved / reduced / being written / open), the L5 rates, Kaiser and
+the Pegden-Smart/Sportiello remark, and the mistakes made in this session. The earlier "closed form unlikely" and the
+mesh-solve status are marked superseded rather than deleted.
+
+## 2026-12-12 17:17Z (L6 9be1c27, L5 final 7065db9): wall law forced to depth 5; square regime rigid; L5 stopped
+
+* (L6, numerical) Wall-law window on [-1,0]: depth 3 accepts |delta| <= 1e-5, depth 4 rejects 1e-5 (5 of 6 cases),
+  **depth 5: delta = 0 consistent (31/31 nodes), +-1e-6 rejected** (dies at c = -5/6, min |gap| 1e-7, no sign change).
+  The window shrinks ~10x per level and stays around 0, so the centring concern in the previous entry is answered as
+  far as depth 5 goes (the per-node bisection would still make it sharper).
+  Logical note: forcing is not needed for the proof. If the u* built with this law satisfies the viscosity conditions,
+  uniqueness (T1) makes it the limit whatever other laws might do locally. Forcing is evidence that the law is the
+  only consistent one, i.e. that nothing was fitted.
+* (L6) Scheme residual of the assembled u* (inner scheme, N = 80/160/320): exactly 0 in patch interiors at every N
+  (each piece is an exact fixed point); the data itself: median <= 1e-3 h^2. Patch edges: not a clean test, because the
+  window labelling leaves a ~30-cell unlabelled band at every boundary, so edge stencils mix model and data. A clean edge
+  test needs model-built patch geometry. L6's criterion status: piece Hessians on dGamma_3 verified; C^1 verified at
+  every constructed tangency (seam Farey tree, P/Y, P0/band, top-wall tree); complete tiling (gaskets, left wall)
+  not verified; behaviour at accumulation points not addressed. Directed to the model-built [-1,0] sector next.
+* (L5 final, DONE) Square/pillar regime: pieces Q0 = (1,1,0) pillar, P0 = (2,1,0) and Y0 = (1,2,0) pinned at the wall
+  midpoints and tangent to Q0, then P_n, Y_n wall-touching. The rest is the self-similar corner seam with two decoupled
+  modes of amplitudes (rho+1)/2 and (rho-1)/2, which is why every linear part is affine in rho. Derived, given tau:
+  width rate (1+tau^2)/(2tau), height rate 1+(tau^2-1)/(2tau), square side 1-1/tau, death rho* = (tau^2+2tau-1)/(tau^2+1),
+  pillar top at death = beta. 57 verified squares: tau = 1.71473 +- 0.0002, rho* = 1.36278 +- 0.00004 (0.4 sigma from
+  the closed form; independent of the band data). Pinch at W = 4800: pillar w = 2 at H = 6540, 'none' at 6542 and 6544,
+  band from 6546: death ratio in (1.36242, 1.36284]. Consistent with L9's theorem (2c + 2 = 6544, 'none'; band of 2s
+  from 2c + 3). Not derived by L5: tau itself (it is L3/L3c's object) and exactness of the mode decoupling (data bound
+  < 5e-5 on rho*). Rejected along the way: x0 = 7/24.
+
+## 2026-12-12 17:16Z (L9 56af23a): switch height = 2c + 2 exactly (proved); cap convergence reduces to uniform convergence
+
+* **(Proved, L9 NOTES sec. 1; orchestrator re-checked every step)** Let v_inf be the least integer v >= 0 on the
+  half-strip {1..W} x {1, 2, ...} with Lap v <= 1, top data g(x) = x(W+1-x), zero side data, and c(W) its last nonzero
+  row. For every W, H: a row with U_H = B exists iff H >= 2c + 2; then U_H = B + v_inf(y) + v_inf(H+1-y), the U = B rows
+  are exactly c+1..H-c, caps are frozen; the full band of 2s exists iff H >= 2c + 3, and cap_rows = c + 1. No O(1)
+  slack. So **switch ratio = 2 lim c(W)/W** (when the limit exists), and every cap in the brief is a half-strip
+  quantity. Ingredients: Le Borgne-Rossin U >= B reproved in half a page (stabilise 2 + g [end rows]; the floor is
+  free of forbidden subconfigurations and toppling preserves that; Dhar comparison), truncation at a zero row, domain
+  monotonicity by extending with g. Elementary; L8 can formalise it, which also discharges the U >= B hypothesis in
+  `band_rows` and `integrality_lemma`.
+* (Orchestrator, independent code `analysis/check_t4_switch.py`: own v_inf by monotone fixed-point iteration, own DST
+  potential, only `solver/brute` shared) W = 7, 23, 41, 64, 97, H = 2c-2 .. 2c+4: exact array equality with the sum
+  formula, zero rows exactly c+1..H-c, no zero row below 2c+2. 0 failures. (L9 checked all W <= 60 exhaustively, and
+  W = 100-300; W = 600 half-strip gives cap 410 as in the brief.)
+* **(L9, proof sketch; orchestrator checked the argument) Barrier lemma:** for every row y0,
+  c <= y0 + ceil(sqrt(2 max_x v_inf(x, y0))). Proof: below y0 replace v_inf by min(v_inf, tri(y0 + k - y)) with
+  tri(k) = k(k+1)/2 >= max v_inf(., y0); tri has y-second difference 1 (so Lap <= 1) and vanishes below y0 + k; the
+  result is in the class and vanishes from row y0 + k + 1, so v_inf does too. Numerically the bound holds at every row
+  with slack exactly 2 near the cap edge (W = 97, 200, 301), i.e. v_inf grows like (c - y)^2 / 2 below the edge.
+  Consequence: **T3 (cap/W -> h) no longer needs a Kaiser-type rigidity argument.** Uniform convergence
+  v_inf / W^2 -> continuum v with v = 0 beyond row hW gives limsup c/W <= h; strict positivity of v inside the
+  continuum cap gives liminf c/W >= h. The chain is now: T1 (convergence, cutoff 3) + T2 (the closed-form u* is the
+  limit, with u* > b in the cap) => ratio = 2h = (tau^2 + 2tau - 1)/(tau^2 + 1).
+
+## 2026-12-12 17:14Z (L6 90cef95, NOTES 7.5): wall family consistent on [-3,0]; how strongly the wall law is selected
+
+* (L6, numerical) Exact-branch solver (for fixed wall touch xw the gap is quadratic in the free linear coefficient, so
+  both branches are closed form). With the integer wall law the top-wall Ford family is C^1-consistent to depth 4 on
+  [-1,0], [-2,-1], [-3,-2]: 15/15 nodes each, one admissible root, touches ordered, every tangency inside the domain,
+  matching W = 7200 where checked. The 7.4 stall on [-2,-1] was a missed near-double root.
+* (L6) Shifting the Y_n wall offsets by delta: +-1e-4 fails by depth 3 on all three intervals; +-1e-5 passes depth 3 and
+  fails at depth 4 in 5 of 6 cases. Failures are "no root" or a tangency pushed off the real axis.
+* (Orchestrator probe, `analysis/probe_l6_wall_window.py`, node -4/5 on [-1,0]) The whole gap curve along the admissible
+  branch spans only [-2.5e-6, +7.5e-6] at delta = 0, so the node's natural gap scale is ~1e-5. The delta = 0 root is
+  transversal (slope ~5e-4 per unit xw) and survives delta = +-1e-6 (root moves 1.5e-3 in xw); at delta = +-1e-5 the
+  curves sit entirely on one side (min |gap| 8e-7 to 1.1e-6). So the window at a node is of the order of that node's
+  gap scale, and the shrinking with depth is at least partly because deeper nodes have smaller gap scales.
+  Reading: that is still forcing in the limit (an infinite tree whose windows shrink to 0 admits only delta = 0), but
+  only if the windows are centred on 0 and not on some tiny delta* != 0. Asked L6 to measure the window edges per node
+  (bisection) and normalise by the node's gap scale; the depth-5 run (1e-6, 1e-7) is a first test.
+* Independent support for the same law: 7.3, Y_n reaches the wall at the predicted column with a 7-15-row lattice layer
+  that does not grow with W (so the continuum offset is 0 to ~1e-3 at W = 7200).
+
+## 2026-12-12 17:07Z (L8 2d64445 report; orchestrator fix in lines/L7): Lemma 4 sign
+
+* L8 proved L7 Lemmas 1-3 as exact identities in Lean (Pieces.lean: ford_formula, farey_gap, cross_sum; 103 theorems
+  locally, CI pending; merged once green).
+* (Correction) L7 derivation.md Lemma 4 / algebra.py stated gap = -1/(2 k_a^2 k_b^2)[law]; the script's own printed ratio
+  and the Lean proof give +1/(2 k_a^2 k_b^2). Harmless: only gap = 0 <=> law = 0 is used. Fixed in lines/L7
+  (derivation.md, algebra.py now asserts the exact ratio, algebra.log regenerated: 44 [ok]).
+
+## 2026-12-12 17:06Z (L8 0a7aafe): 97 theorems; the corner level ratio follows from the wall laws
+
+* CI run 49001105985 on 0a7aafe: "theorems checked: 97", standard axioms only. Merged.
+* New: wall_recursion. Hypotheses: positive level sizes X_n with X_{n+1} = ell_n X_n, 0 <= ell_n <= 1, moment additivity
+  I_n = I_{n+1} + X_n a1(ell_n), J_n = J_{n+1} + X_n^2 a2(ell_n) (tau profile on each unit interval), and the symmetric
+  wall law J_n = (I_n^2 - X_n^2)/2 at every integer. Conclusion: ell_n = psi(ell_{n+1}). levels_eq_lam: with
+  wall_unique, every ell_n = lambda (root of 7l^3 - 10l^2 + 11l - 4). The key identity holds for every tau.
+* Scope unchanged: symmetric corner, laws as hypotheses. Still open in Lean: closed-form sigma(r), I_Y/Y = 1/tau and mu
+  (needs separation, S5), L7 Lemmas 1-3 and 5, one composed statement over the interval tree.
+
+## 2026-12-12 17:04Z (orchestrator): L8 green on the main branch; L9 opened for the grid-to-continuum links
+
+* CI run 49000779350 on d530d63 (this branch, after merging L8): build and axiom check pass.
+* The chain from "local seam laws" to "the ratio on real grids" has five links. Status:
+  T5 laws => closed form: proved in Lean (L8), in the separated model; L3's coupled solver agrees to 1e-8.
+  T2 the closed-form u* is the continuum viscosity solution: L6, numerical checks running; no proof.
+  T1 grids converge to that continuum problem (cutoff 3): Pegden-Smart prove cutoff 2; transfer not written. -> L9.
+  T3 cap/W -> continuum cap h: uniform convergence is not enough (needs exactness of the band region). -> L9,
+     adapting Kaiser's exact-2-square argument (arXiv 2612.11003).
+  T4 switch height = 2 x frozen cap (discrete, elementary). -> L9, then L8 to formalise.
+
+## 2026-12-12 16:59Z (orchestrator): log housekeeping and a caveat on the W = 14400 pre-registration
+
+* Heading times now come from the commit that first added each entry, and entries are in commit order. Nine headings
+  written between 16:01Z and 16:56Z carried hand-typed times 7-34 min ahead of their commits; two entries from
+  15:31Z/15:34Z sat above later ones. No entry text changed.
+* Caveat, stated for the record: the W = 14400 prediction (1725cbf, 15:36:49Z) was committed while L1's 35-minute run
+  was already in progress; L1 committed the result (db1eea0) at 15:41:54Z. The orchestrator did not have the result
+  when writing the prediction, but the timing alone does not prove that. What is not sensitive to it: the prediction is
+  the fixed formula h(W+1) = 9812.80 (model) vs 9813.87 (alternative), and the observed 9813 is closer to the model with
+  no band chosen. The 10800 prediction (cap 7360, hit at 108caf5, 16:48Z) has a clean ordering, and L1's own window
+  predictions (c6d5cb5, 15:27Z) also preceded the result.
+
+## 2026-12-12 16:58Z (L8 081aee8): Lean build green, 91 theorems machine-checked
+
+Independent check: GitHub Actions run 48999684646 on 081aee8 (fresh runner, Mathlib cache,
+`lake build`, `#print axioms` on every listed theorem): success, "theorems checked: 91",
+every one uses only propext, Classical.choice, Quot.sound. No `sorry`, `native_decide` or
+`axiom` in lines/L8 (grep). Merged into this branch; no files outside lines/L8.
+
+What is proved (read against the statements, not the names):
+- Phase A algebra: tau is the unique real root of 2t^3-t^2-3t-2 in the stated range;
+  switch ratio (tau^2+2tau-1)/(tau^2+1) is a root of 13x^3+23x^2-21x-47 and lies in
+  (1.3627941, 1.3627942); lambda, mu, beta, h as polynomials in tau.
+- Phase B grid facts: least admissible potential exists and is the pointwise min;
+  Le Borgne-Rossin band potential is admissible; sqrt2 upper bound (a valid band start
+  yb < (W+1)/sqrt2 + 1); band rows and the L6 integrality lemma, both under the HYPOTHESIS
+  U >= band (Le Borgne-Rossin's U_id >= B is not formalized).
+- Phase C: law_param (wall/Farey law plus 0<A1<1, V>=0 gives shape t>=1); node_equation
+  (mediant split sigma = N/E gives parent shape F(tL,tR)); tree_unique (every infinite
+  Farey tree with all t>=1 and t = F(children) is constant tau); wall_unique;
+  centre_closure; switch_ratio_of_seam (I_X = tau X0, tau I_Y = Y0 plus centre conditions
+  imply beta, h, ratio).
+
+What is NOT proved (honest scope):
+- F here is the separated/symmetric-corner node map from L3c, not L3's full coupled seam
+  relation. The coupled problem, and the step "the seam of the real identity satisfies the
+  hypotheses of switch_ratio_of_seam", are open.
+- Statement-only: I_X/X = tau at every integer, the psi recursion from the walls, closed
+  form sigma(r), L7 lemmas. Nothing links the Lean model to the sandpile scaling limit.
+So the Lean side certifies: IF the seam obeys these local laws, THEN the ratio is exactly
+the cubic root above. The IF is the open part.
+
+## 2026-12-12 16:56Z (L1 840e606): exact-floor cap model refuted; neighbour-width scatter
+
+* (Measured, all verified) W = 4800..4804: caps 3272, 3273, 3273, 3274, 3274; residuals vs model h(W+1): +0.61, +0.93,
+  +0.25, +0.57, -0.11 (span 1.04 cells > 1). So cap is linear + bounded lattice noise (~+-0.55 cells), not an exact
+  rounded line. **The floor window [1.3627976, 1.3628655] is withdrawn as a bound** (and with it the "model 0.01 cell
+  outside the window" caveat in the 15:50Z entry).
+* Pre-registration note: 4801 (+0.93) and 4804 (-0.11) fall just outside the empirical model band [-0.10, 0.91] used to
+  pre-register; the band was empirical, not a derived bound. The two pre-registered outcomes are unaffected: model
+  residuals +0.20 (14400) and +0.23 (10800) sit mid-band, while the alternative's are -0.87 and -0.57. OLS fits and
+  the model-vs-alternative conclusion are unchanged.
+* (Measured) beta scatter at fixed scale, 4800..4804: offsets vs model 0.60, 1.79, 0.98, 1.16, 0.35 cells (4804: no
+  exact P0/Y0 contact, min gap 40 lattice units). So lattice scatter in beta is ~0.5 cell rms at fixed W.
+
+## 2026-12-12 16:52Z (L5 2c1b346): 57 squares give tau independently
+
+* (Measured) 57 verified squares W = 250..8000 (incl. 16 consecutive widths 2401-2431 and 13 at 4801-4846), fit
+  XL = x0 W1 + b_parity (odd W sit 0.7 cell lower: centre defect cross; rms 0.31 cell): **x0 = 0.291591 +- 0.000031**
+  (W >= 1000, n = 43), 0.291599 +- 0.000040 (W >= 2400). So tau = 1/(2 x0) = 1.71473 +- 0.0002 and, through the linear
+  pillar law, rho* = 1.36278 +- 0.00004 (statistical). Model: x0 = 0.2915782, tau = 1.7148059, rho* = 1.3627941
+  (0.4 sigma). An independent route to the switch ratio from square grids only.
+* (Measured) Mode ratios at wall levels c = 0, -1, -2, -3 for 7 values of rho (W = 4800): S_+/int S_+ = 0.582-0.583
+  (1/tau = 0.58316), S_-/int S_- = 1.71 (tau).
+* (Measured) Frozen band cap = the "none" state at the last H before the band appears, y0 = ec(H_none) exactly
+  (2400: 0.68159 = ec(3272); 4800: 0.68163 = ec(6544), 4800 x 6544 verified "none"). So band-side 2 y0 is an upper bound on
+  pillar death, with a 0-2 row death/birth gap that vanishes like 1/W; this explains the earlier 2-5e-4 band-side excess.
+
+## 2026-12-12 16:48Z (L1 108caf5): second pre-registered cap hit; beta and cap fits pin the model
+
+* (Measured, verified) 9001 -> 6134, 10800 -> **7360**, 12000 -> 8178. W = 10800 was pre-registered (commit 1725cbf):
+  model 7360, alternative 7361. Hit. (12000: both predicted 8178, neutral.) 13200, 16800, 19200 running (L1 predictions
+  8996 / 11449 / 13084; 8995 or 11448 would also exclude the alternative).
+* (Measured) beta from the min-gap touching P0/Y0 pair: exact contact (gap < 1e-6) at every width >= 3001; contact
+  always at half-integer lattice coordinates, so beta has no sub-cell information. Offsets (0.188939 - beta)(W + 1) in
+  cells stay in [0, 1.6] while W triples (4800 ... 14400: 0.60 0.39 0.15 0.32 0.88 0.05 1.60 0.78 0.33 1.51 0.23 0.96
+  0.41); against the alternative 0.188671 they grow ~linearly to -3.45.
+* (Fits, L1) beta = a + b/L, W >= 3000 (n = 16, all touching): 0.188957 +- 0.000048 (model +0.4 sigma, alternative
+  +6.0); with c/L^2: 0.188918 +- 0.00012. Cap slope h: W >= 3000 linear 0.681394 +- 0.000023 (model -0.1, alternative
+  -3.4); W >= 840 linear + 1/L 0.681393 +- 0.000026.
+* cap - h(W + 1) for the model lies in [-0.10, +0.91] at all 30 widths; for the alternative it drifts to -0.88 at 14400.
+
+## 2026-12-12 16:45Z (L2 final, 9c10714): exact-contact seam points; L2 stopped
+
+* (Measured) `lines/L2/seam_points_exact.json`: 41 points at W = 7200 (q <= 8) with an exact-contact pairing rule
+  (sub-pieces >= max(100, 3q^2 + 20) cells; contact point within 3 cells of both pieces; among exactly touching pairs,
+  |gap| L^2 < 1e-3, take the one whose smaller piece is largest). Each point records the pairing, contact multiplicity
+  and shift from the old pairing. Simpler rules failed ("smallest |gap|" is arbitrary among exact pairs and picked
+  fragments 33-48 cells away).
+* (Measured) Exact contacts are generic, not unique: multiplicity > 1 for 35 of 41 points (up to 8). Versus the old file:
+  median shift 2 cells, 24 of 41 moved >= 1 cell, largest 24 / 20 / 15 cells (-5/8, -1/7, -3/4 and -1/8).
+* (Measured, [-1, 0] at 7200, final rule) theta_X = 0.63213 (model 0.631650), theta_Y = 0.36836 (0.368350),
+  I_X/X = 1.71443 at c = 0 and 1.71528 at c = -1 (tau 1.714806), beta = 0.188932 (0.188939): all within 5e-4.
+* L7's thin intervals (43 X/Y intervals spanning 20-85 cells, q <= 8): theta moves by up to 0.56 between pairings
+  (e.g. [-1/7, -1/8] Y: 0.111 -> 0.671, model 0.338). With the exact rule 3 remain outside [0, 1]. Verdict: unresolved at
+  this resolution; no evidence against the model.
+
+## 2026-12-12 16:37Z (L6 3a771e7, NOTES 7.4): wall family consistent on [-1, 0]; the integer wall law is selected
+
+* (Numerical, exhaustive branch search, robust nested 1-D root finding) With the exact integer wall law, the top-wall
+  Ford family on [-1, 0] is **consistent to depth 4**: 15/15 nodes have exactly one admissible root, wall touches are
+  ordered, all tangency contacts lie inside the domain. Touch points vs W = 7200 maps: -3/2 0.22398 vs 0.2239;
+  -4/3 0.26127 vs 0.2604-0.2623; -3/4 0.31044 vs 0.307-0.309 (estimator biased low); -2/3 0.33752 vs 0.3363-0.3368;
+  -1/2 0.39555 vs 0.3951-0.3963. The 16:45Z obstruction is withdrawn for [-1, 0].
+* **(Numerical) The wall law is selected, not just accepted:** shifting the Y_n constants so that min of Y_n on the wall
+  = delta = +-1e-3 leaves the first wall node with no admissible root. So, at least at this resolution, existence of a
+  C^1 wall layer forces "Y_n touches the wall", the input behind the integer wall laws. Width of the consistency window
+  (delta scan 1e-7 .. 1e-4) pending.
+* Open: on [-2, -1] the solver still stops after 5 nodes (suspected the same near-endpoint root miss); then the
+  scheme residual on the centre column and the [-1, 0] sector.
+
+## 2026-12-12 16:26Z (L8 c474266): Lean drafts pushed, not compiled
+
+* L8's session refused (local permission classifier, not the network) to run the elan installer, so nothing is compiled
+  yet. Pushed to claude/line-L8-lean: Lake project pinned to Lean / Mathlib v4.21.0 and full drafts (no `sorry` in the
+  source, NOT compiled) of phase A (tau existence and uniqueness, the cubics, ratio enclosure, node-map fixed point,
+  pillar formulas), phase B (least admissible potential, LB-R V, sqrt 2 bound under the explicit hypothesis U >= B,
+  L6 integrality lemma) and phase C parts. Drafted claim of note: the node map F is a 3/4-contraction on [1, inf)^2,
+  which would make tree uniqueness for all node shapes t >= 1 a theorem (L3 has it numerically on [0.5, 20]; t < 1 not
+  covered). STATUS.md marks everything "drafted"; **nothing counts as proved until the CI build is green.**
+* Next: L8 compiles via the approved GitHub Actions check while the user decides on approving the local install.
+
+## 2026-12-12 16:17Z (L6 correction, not yet committed by L6): wall-family "inconsistency" was a root-finding artefact
 
 * At c = -3/4 the two tangency conics are nearly tangent and the 2-D grid scan missed a close pair of roots. Solved as
   nested 1-D problems, W_{-3/4} exists: wall touch xi = 0.310444, tangent to Y_{-1} at (0.29497, 0.01934) and to
@@ -67,7 +302,7 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   unit intervals, plus +-1e-3 shifts of the Y_n offsets to test whether the wall family forces or merely accepts the
   integer wall laws).
 
-## 2026-12-12 16:50Z (L6 2ccccb9): Y_n reaches the wall at the predicted point (input of the wall laws confirmed)
+## 2026-12-12 16:13Z (L6 2ccccb9): Y_n reaches the wall at the predicted point (input of the wall laws confirmed)
 
 * (Measured, exact cell detection: Y_n = (1, 2, n) is an integer quadratic) For n = -1, -2, -3 and W = 1200, 2400, 4800,
   7200, the Y_n patch comes within 7-15 rows of the top wall at the closed-form touch column (agreement <= 7e-4 in xi),
@@ -78,7 +313,7 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   point (their Farey-parent tangencies fall outside the domain). Either they meet Y_n / each other on the wall line
   itself, or the parent assignment differs from the LPS strip picture. L6 is fitting the empirical contact graph.
 
-## 2026-12-12 16:45Z (L6 72e6509): tangency-only wall family is inconsistent; wall layer open
+## 2026-12-12 16:11Z (L6 72e6509): tangency-only wall family is inconsistent; wall layer open
 
 * (L6, exhaustive branch search, all real roots) The top-wall Ford family W_{p/k} = (1/k^2, 2, p/k) built from tangency
   with both Farey parents (starting from Y_n = W_{-n/1}, Y_{n+1}) plus min on the wall = 0 has **no consistent branch
@@ -97,7 +332,7 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   assignment near integer contacts, not to missing physics. Status: wall layer (S2c) OPEN; seam side passes everything
   checked so far.
 
-## 2026-12-12 16:35Z (L6 u* milestone 7203572; orchestrator correction on creases)
+## 2026-12-12 16:09Z (L6 u* milestone 7203572; orchestrator correction on creases)
 
 * (L6) K_L runs at W = 400 / 600 stalled and were stopped; the bound rests on certified W <= 300 and continuum 0.6708.
 * (L6) u* check as in the 16:25Z entry, now committed (NOTES sec. 7, `lines/L6/ustar/`). u* is not a global min or max
@@ -118,7 +353,7 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   This is an existence question for the wall layer (S2c). It does not move beta: the seam system uses the walls only via
   "Y_n (P_n) touches the wall", which the data supports.
 
-## 2026-12-12 16:25Z (L6 interim, not yet committed by L6): closed-form u* check, first results
+## 2026-12-12 16:06Z (L6 interim, not yet committed by L6): closed-form u* check, first results
 
 * (Checked) u* pieces built from L3's seam_solver (constant tau, Farey depth 8 per unit interval, c in [-30, 0]; walls and
   centre laws to 1e-16; beta = 0.1889392312, h = 0.6813970699):
@@ -138,7 +373,7 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   must come from or be contradicted (L7's S2c). L6 is constructing the wall family recursively (tangency to Farey
   parents, u = 0 on the wall) to test consistency, then the scheme residual of the assembled u*.
 
-## 2026-12-12 16:20Z (orchestrator, exact algebra): every constant is a polynomial in tau
+## 2026-12-12 16:04Z (orchestrator, exact algebra): every constant is a polynomial in tau
 
 Radical forms (Cardano; checked to 30 digits against the cubics):
 tau   = (1 + cbrt(136 + 3 sqrt 1293) + cbrt(136 - 3 sqrt 1293)) / 6 = 1.71480591673398647...
@@ -154,7 +389,7 @@ Q(tau) (discriminants -431 / -6896 are consistent with one field). The mediant s
 and the integer-level seam points are Q(tau)-combinations of lambda^n and mu^n, so (given the split rule) every seam point
 S(p/q) is an exact element of Q(tau) reached by a finite recursion.
 
-## 2026-12-12 16:10Z (orchestrator): what the cited scaling limit does and does not give
+## 2026-12-12 16:02Z (orchestrator): what the cited scaling limit does and does not give
 
 Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke paper [15]).
 * Stated: for bounded open Omega with the exterior ball condition (rectangles qualify), the pointwise least integer
@@ -180,7 +415,7 @@ Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke p
   interval arithmetic); (c) passing from uniform convergence of u to the discrete cap position (needs pattern-level
   convergence near the cap; Pegden-Smart's stability results are the natural tool).
 
-## 2026-12-12 16:00Z (L5 6eac173, L2 160fe0d): pinch, more squares, mode ratios at every level
+## 2026-12-12 16:01Z (L5 6eac173, L2 160fe0d): pinch, more squares, mode ratios at every level
 
 * (Measured, L5) Pinch at W = 2400: pillar death and band birth at the same H (3272); the "none" state is both the dead
   pillar (xiL = 1/2) and the zero-height band. W = 1200: ~2-row gap. So death = birth in the limit (continuum reason:
@@ -196,7 +431,7 @@ Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke p
 * (L2) Old-pairing data restored under data/v1 with a header note in seam_points.json; exact-contact re-run
   (W = 7200, q <= 8, 90-min cap) in progress.
 
-## 2026-12-12 (L2): theta_X excess on [-1, 0] was the same pairing artefact; last data tension closed
+## 2026-12-12 15:51Z (L2): theta_X excess on [-1, 0] was the same pairing artefact; last data tension closed
 
 * (Measured, L2) theta_X decomposition under both sub-piece conventions (W = 2400, 2880, 4800, 7200).
   Old (largest components, not touching at c = 0): X(0) = .688463 .688650 .688607 .688654, theta_X = .63270 .63274
@@ -212,7 +447,7 @@ Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke p
 * Data caveat: q >= 2 points in `lines/L2/seam_points.json` still use the old pairing (1-5 cell ambiguity) until L2's
   re-measurement is appended.
 
-## 2026-12-12 (L6 status, a82cedb): bracket summary
+## 2026-12-12 15:46Z (L6 status, a82cedb): bracket summary
 
 * (Proved per W) K_L certificates now W = 50..300: cap >= 101 / 135 / 202 rows at W = 150 / 200 / 300 (measured 103 /
   137 / 205). Continuum K_L: h_L = 0.6708 +- 1e-4 (W = 100..300 agree) -> ratio >= 1.3417 (limit step numerical).
@@ -222,7 +457,7 @@ Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke p
 * (Failed) No explicit construction beats sqrt 2 (obstructions in L6 NOTES 3.1); quadratic continuum barriers cannot
   certify anything (a single piece with Hessian outside Gamma-bar has a > 2 or b > 0).
 
-## 2026-12-12 (L2 final, 498d91d): verdict table; its beta claim superseded
+## 2026-12-12 15:45Z (L2 final, 498d91d): verdict table; its beta claim superseded
 
 * (Measured, L2) Ford pieces are exact quadratic + Lambda-periodic (Lambda = {v : A v in Z^2}); exact fits (residual
   ~1e-8) for all q <= 16. Deliverable `lines/L2/seam_points.json`: 71 seam points with errors (63 with q <= 12 at 7200,
@@ -247,7 +482,7 @@ Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke p
   the 3-sigma claim. The same pairing error affects its q <= 3 seam points, including w(0), w(-1) and probably the
   theta_X excess; L2 is re-measuring with min-gap pairing.
 
-## 2026-12-12 15:50Z (L1 milestone 2, db1eea0): pre-registered cap test at W = 14400 passed by the model
+## 2026-12-12 15:42Z (L1 milestone 2, db1eea0): pre-registered cap test at W = 14400 passed by the model
 
 * (Measured, verified) New identities 7801, 8400, 9001, 14400 (14400 x 21600: quarter burning test PASS, 35 min,
   2.1e11 topplings, ~6 GB). Now 28 verified widths 300-14400.
@@ -272,7 +507,7 @@ Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke p
   0.1886-0.18867 alternatives are disfavoured at ~2.5-3 sigma. The remaining gap is proof (walls, centre, completeness
   of the local system; L6 is checking the closed-form u* against the continuum problem).
 
-## 2026-12-12 (L6 milestone 3, f466d11): integrality relaxation K_L, lower bound ~1.342
+## 2026-12-12 15:41Z (L6 milestone 3, f466d11): integrality relaxation K_L, lower bound ~1.342
 
 * (Proved; orchestrator re-checked the argument) Lemma: if Phi = 0 on the sink and at every site with Phi > B
   dxx Phi + ceil(dyy Phi) > 3, then Phi <= U_id. Proof: at a maximiser x0 of Phi - U_id (> 0), Phi > U_id >= B
@@ -312,7 +547,58 @@ Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke p
   W = 13200: 8995 would exclude the alternative; 8996 is neutral. W = 19200: 13084 would exclude the alternative.
   L1's own floor-window predictions (c6d5cb5): 10800 -> 7360, 14400 -> 9813 or 9814.
 
-## 2026-12-12 (L3 final): the exact seam system selects constant tau
+## 2026-12-12 15:34Z (L6 milestone 2): rigorous bracket and the continuum Gamma-bar problem
+
+Commit 86eeaed (`lines/L6/NOTES.md` secs. 1-4).
+* (Proved) Lower bound: the odometer v = U - B dominates the minimal v >= 0 with Lap v <= 1 (obstacle relaxation),
+  certified in exact integers for W = 150, 300, 600, 1200 (cap >= 89, 178, 355, 709). Continuum value of the relaxation
+  h_obs = 0.5907 +- 1e-4 (numerical), so ratio >= 1.1814.
+* (Proved, re-derived from Le Borgne-Rossin, exact-integer check W = 150..4800) Upper bound ratio <= sqrt 2 via the explicit
+  V = B + T(y) + T(H+1-y). Rigorous bracket: **1.1814 <= ratio <= 1.4142**.
+* (Proved, elementary) Obstructions: a min of blocks cannot beat a block's own wall condition; t = 3 integer pieces cannot
+  share C^1 seams. Beating sqrt 2 explicitly needs a genuinely 2-D arrangement.
+* (Verified) Gamma-bar normalisation on the W = 1200 identity: well-fitted 24x24 windows lie on t = 2 + m(z) (max excess
+  0.0015, none outside).
+* (Numerical) Continuum problem "minimal u, D^2 u in Gamma-bar (viscosity), u = 0 on the walls", monotone wide-stencil
+  scheme + nested policy iteration, outer/inner relaxations of Gamma-bar. Every run reproduces the centre column
+  (Y0 / P0 / band) and h^2 + beta^2 = 1/2 to 1e-4. Cap h bracketed by outer(1/16) ~0.6812-0.6814 and inner(1/4)
+  ~0.6816-0.6819 (N -> inf): resolution ~3e-4, not yet able to separate beta = 0.188939 from 0.18865 (needs ~2e-5 in h).
+  The full rectangle reproduces the square side (0.4125 vs 0.417, grid 1/80) and the linear pillar laws at rho = 1.1-1.35
+  with no fitted input. Integer-Hessian-only Gamma is too stiff (h >= 0.686): Ford pieces matter at the 0.005 level.
+* (Numerical) u >= band is implied by Gamma-bar + walls (no dip with the exact floor; the dip with a relaxed floor shrinks
+  with it). Not proved.
+
+## 2026-12-12 15:31Z (L2 milestone 2): beta from exact P0/Y0 fits; open beta tension
+
+Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_points.json`).
+* (L2 correction) Its milestone-1 "tau_X = 1.722 on [-1, 0]" is withdrawn as established: two estimates of mean X on
+  [-1, 0] (from piece linear parts: 0.56714-0.56717; from integrating measured seam points: 0.56611 at 4800, 0.56665-0.56671
+  at 7200, moving toward the first) disagree by ~4 lattice cells, the same size as the 3e-4 effect. Baseline: 0.56687.
+* (Measured) Centre conditions S_xi(0) = 1/2 and int S_eta = 1/2 hold exactly at all 12 widths (600-7200). Farey law
+  (26 edges, k_a k_b <= 6) and wall laws at c = 0, -1, -2: residuals 1e-5 to 3e-4, random sign in W (lattice noise).
+* (Measured) The baseline mediant-split rule reproduces all 40 seam points on [-1, 0] (q <= 12) at noise level (rms 0.0027 /
+  0.0048); Minkowski ?(c+1) is off by rms 0.18, so the "?-function" description is wrong in detail (gap ratios
+  0.712, 0.654, 0.626, 0.617, 0.590 vs baseline 0.7115, 0.660, 0.630, 0.611, 0.597; not 1/2). Seam points are insensitive
+  to tau (tau_X 1.722 moves sigma_X(1) by 0.0014), so they cannot fix tau.
+* (Measured) 45-degree staircase: off-diagonal chord ratio 0.41 (Q = 2-4), then 0.27 flat (Q = 5-9); baseline curve gives
+  0.27 at Q = 8, decaying slowly (0.13 at Q = 60). Staircase is asymptotic only; data match the baseline as far as resolved.
+* (Measured) Creases: P_a|P_b, Y_a|Y_b (Farey neighbours) and P_c|Y_c contacts are straight (offset O(10) cells, not growing);
+  cross pairs P_a|Y_b have offset growing like L (do not touch in the limit); at finite W they can be adjacent along a
+  hyperbola arc.
+* (Measured, L2) beta = S_eta(0) at 12 widths: .187188 .187933 .187277 .188312 .187760 .187717 .188281 .188656 .188463
+  .188650 .188607 .188654 (W = 600 ... 7200). L2 reads a plateau for W >= 2000 and estimates beta_inf = 0.18864 +- 0.0001,
+  i.e. baseline 0.188939 excluded at ~3 sigma.
+* (Orchestrator reanalysis, same data) The conclusion depends on the width cut. Offsets of the measured beta below the model
+  in lattice cells, (0.188939 - beta)(W + 1): 1.05 0.73 1.40 0.63 1.42 1.76 1.11 0.57 1.14 0.83 1.60 2.05, i.e. a 1/L
+  correction of ~1.2 +- 0.45 cells is consistent with all 12 widths. Fits beta = beta_inf - a/(W+1):
+  all W: beta_inf = 0.18883 +- 0.00017 (model +0.7 sigma, alternative 0.188671 -0.9 sigma);
+  W >= 1000: 0.18882 +- 0.00021; W >= 2000 (5 points): 0.18865 +- 0.00011 (model +2.7 sigma, alternative +0.2).
+  The h-offsets (h - 0.681397)(W + 1) are 0.0-0.8 cells at every width, no trend. So beta at <= 7200 does not separate
+  "model + O(1)-cell lattice offset" from "beta_inf ~ 0.18865". Status: OPEN, decisive data = beta at W = 9600-14400 (L1).
+  If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
+  completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
+
+## 2026-12-12 15:29Z (L3 final): the exact seam system selects constant tau
 
 Commit 335a826 (`lines/L3/NOTES.md`, `seam_solver.py`, `tests.py`).
 * (Numerical) Free shape parameter t on every node of a depth-d Stern-Brocot subtree, exact node relation solved
@@ -339,7 +625,7 @@ Commit 335a826 (`lines/L3/NOTES.md`, `seam_solver.py`, `tests.py`).
 * Still assumed in L3 (as in L3c/L7): wall laws at integers (hold to 2.5e-5 at W = 7200), centre conditions, and
   completeness of Ford contacts + envelope.
 
-## 2026-12-12 (L7 update): derivation restructured
+## 2026-12-12 15:26Z (L7 update): derivation restructured
 
 Commit 13d6395. `lines/L7/derivation.md` now runs: cited scaling limit (S0: Pegden-Smart arXiv:1708.09432 / 1105.0111)
 -> structural statements S2 (contact graph = LPS tangency graph; walls = lines x = +-2; seam = line x = 0), S3
@@ -350,7 +636,7 @@ at W = 7200 have their mean inside; 35 of the 43 outliers span < 20 cells; 8 thi
 to 0.36 in theta (open: fit noise or real). Route to S2: LPS GAFA Cor. 1.4 proves tangent => contact for Apollonian
 triangulations in acute triangles; ours is the degenerate case with one side on a packing line (possibly an obstacle form).
 
-## 2026-12-12 (L5 milestone 2): square grids measure tau independently
+## 2026-12-12 15:25Z (L5 milestone 2): square grids measure tau independently
 
 Commit 6ceff3e (lines/L5/NOTES.md secs. 4-5).
 * (Measured) On squares (W = 4800) the symmetric seam at integer c is geometric from the corner up to the pillar corner:
@@ -371,7 +657,7 @@ Commit 6ceff3e (lines/L5/NOTES.md secs. 4-5).
 * L5's flagged band-side tension (2 y0 from P0 fits ~1.3631, flat over W) is explained: cap + 1/2 - h(W + 1) ~ +0.74
   cells with no trend, so 2(cap + 1/2)/(W + 1) = 2h + ~1.48/L; observed values are within one row of that at all widths.
 
-## 2026-12-12 (L2 milestone 1): an open tension at the 1e-3 level
+## 2026-12-12 15:23Z (L2 milestone 1): an open tension at the 1e-3 level
 
 Commit 521592f (lines/L2/NOTES.md sec. 2). Exact Ford-piece fits (periodic part over the piece's lattice; residual
 ~1e-8) for 63 fractions q <= 12 on [-2, 0] at W = 7200 (55 at 4800). Seam-point error ~1e-4..5e-4, erratic in W.
@@ -388,7 +674,7 @@ Commit 521592f (lines/L2/NOTES.md sec. 2). Exact Ford-piece fits (periodic part 
   Decisive measurements: L1's multi-width beta and y0 (model 0.188939 / 0.681397 vs tau_X = 1.722 plug-in
   0.188671 / 0.681472).
 
-## 2026-12-12 (L7 final): derivation document
+## 2026-12-12 15:21Z (L7 final): derivation document
 
 `lines/L7/derivation.md` (commit 49f7020; algebra.py, 38 sympy asserts). The closed form follows from six
 hypotheses by proved lemmas:
@@ -409,7 +695,7 @@ hypotheses by proved lemmas:
   u_xixi = 2 (resp. u_etaeta = 2); hence u is C^1 wherever Ford pieces meet, so each contact is a gap = 0 equation.
   What minimality does not (yet) give: which patches meet.
 
-## 2026-12-12 (L7 milestone 1): the seam laws reduce to contact conditions
+## 2026-12-12 15:18Z (L7 milestone 1): the seam laws reduce to contact conditions
 
 Commit 9bc9670 (lines/L7/algebra.py: 32 sympy asserts re-deriving tau, sigma_X/Y, lambda, mu, beta, ratio cubic).
 * (Derived) The Ford piece formula is not separate input: it is equivalent to gap(P_c, Y_c) = 0 (P and Y pieces at
@@ -426,7 +712,7 @@ Commit 9bc9670 (lines/L7/algebra.py: 32 sympy asserts re-deriving tau, sigma_X/Y
 * So the remaining structural input is "which pieces touch which" (a contact graph), plus minimality lemmas
   that should turn adjacency into C^1 contact (gap 0). L7 is writing derivation.md.
 
-## 2026-12-12 (orchestrator + L5): one parameter, both regimes; the square answer
+## 2026-12-12 15:18Z (orchestrator + L5): one parameter, both regimes; the square answer
 
 **Derived (orchestrator, sympy-checked), from L5's pillar structure + L3c's I_X/X = tau:**
 In the pillar regime L5 showed (exact piece fits) that the seam's c = 0 point is the pillar corner
@@ -456,7 +742,7 @@ hypothesis for rectangles is supported by their framework; we have not checked t
 **Kaiser, arXiv:2612.11003v1:** proves a central 2-square of side >= c * box for even squares; Sec. 7 asks for
 lim L_m/(2m) explicitly. Prediction from the seam solution: 1 - 1/tau = 0.4168436263.
 
-## 2026-12-12 (L3c final): the seam system is solved; status of the chain
+## 2026-12-12 15:15Z (L3c final): the seam system is solved; status of the chain
 
 L3c closed (summary at the top of `lines/L3c/NOTES.md`; proofs `prove_unique.py`, `prove_wall.py`).
 Given (H1) the brief's seam laws, (H2) X = S_xi + S_eta increasing in c with finite integrals, and
@@ -470,7 +756,7 @@ Given (H1) the brief's seam laws, (H2) X = S_xi + S_eta increasing in c with fin
   near-degenerate nodes; effect on the ratio < 1e-8), the scaling limit U/(W+1)^2 -> continuum.
 * **Measured support:** 19 widths, pulls < 0.6 for lambda, tau, beta, mu/lambda, cap slope.
 
-## 2026-12-12 (L3c): symmetric corner proved; coupled selection is a discrete branch choice
+## 2026-12-12 15:13Z (L3c): symmetric corner proved; coupled selection is a discrete branch choice
 
 * **Proved (given the seam laws; commit a50adcc, lines/L3c/NOTES.md sec. 8, prove_unique.py).** In the
   symmetric corner every interval has t >= 1; the parent law factors into two linear factors in sigma, one
@@ -488,7 +774,7 @@ Given (H1) the brief's seam laws, (H2) X = S_xi + S_eta increasing in c with fin
   -5.9e-7, lambda by +4.7e-9; beta and the ratio move < 1e-8.** The predicted ratio is insensitive to the
   selection; the selection itself is a conceptual gap (which branch does the identity realise?).
 
-## 2026-12-12 (L4): literature
+## 2026-12-12 15:04Z (L4): literature
 
 Full report: `docs/literature.md` (5 local PDFs read in full; arXiv and aimsciences were unreachable, so
 several items are from search snippets and marked as such).
@@ -506,7 +792,7 @@ several items are from search snippets and marked as such).
   no Minkowski ?-function link; Le Borgne-Rossin's p > 2q split bound is the only rectangle theorem.
 * Needed in full text: Pegden-Smart 1708.09432, Kaiser 2612.11003, Sportiello's ICERM slides.
 
-## 2026-12-12 (merge 1): L1 solver, L3c closed, L5 structure
+## 2026-12-12 15:04Z (merge 1): L1 solver, L3c closed, L5 structure
 
 * **L1 (verified).** Quarter-symmetric solver `lines/L1/qid.c` (mirror transfers, quarter burning test,
   exact U output) matches `solver/fastid`/`brute` cell-for-cell on 12 sizes, both parities; reproduces the
@@ -533,7 +819,7 @@ several items are from search snippets and marked as such).
   precision over the whole pillar regime. Consequence to check: pillar death (S_xi(0) -> 1/2) then occurs
   exactly at rho = 2 int S_xi(0) of the band solution = 2 y0, i.e. pillar death and band birth coincide.
 
-## 2026-12-12 (later still): closed form from the seam system
+## 2026-12-12 15:03Z (later still): closed form from the seam system
 
 **Candidate answer (derived from the brief's seam system, which is itself conjectural input):**
 switch ratio = real root of **13 x^3 + 23 x^2 - 21 x - 47 = 0**, x = 1.362794139866...
@@ -563,7 +849,7 @@ Equivalently beta = (1 + 2 tau - tau^2) / (2 (1 + tau^2)) = 0.188939231201 (mini
   minimality + LPS. (4) L6 pivoted to building u* explicitly and checking it is admissible, which would
   give the matching upper bound cap <= y0* for the continuum problem.
 
-## 2026-12-12 (later): the baseline model becomes a serious candidate
+## 2026-12-12 15:00Z (later): the baseline model becomes a serious candidate
 
 * **Correction (measured, checked by orchestrator after L3 flagged it).** A linear fit of the 10 caps
   W = 840..7200 gives cap = 0.681425 W + 0.86, slope +/- 0.000055, **ratio 1.36285 +/- 0.00011**
@@ -589,7 +875,7 @@ Equivalently beta = (1 + 2 tau - tau^2) / (2 (1 + tau^2)) = 0.188939231201 (mini
   and centre -> beta = 0.188939 -> ratio 2 sqrt(1/2 - beta^2) = 1.362794. Open: separation assumption,
   corner/wall/centre steps (L3 audit, L3c), uniqueness, and a sharper measurement of y0, beta (L1).
 
-## 2026-12-12 (orchestrator): infrastructure, re-derivations, baselines
+## 2026-12-12 14:47Z (orchestrator): infrastructure, re-derivations, baselines
 
 **Infrastructure (verified).**
 * `solver/fastid` ported (int32 indices, shared `stab.h`); cross-checked against `solver/brute` on

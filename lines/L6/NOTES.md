@@ -424,3 +424,172 @@ data, but tangency with both Farey parents puts their contact points above the w
 Y_n and the neighbouring wall piece lie on the wall itself (a boundary contact, not an interior tangency), or
 the Farey-parent assignment near a wall-touch point differs from the LPS strip picture. Open; this is the item
 that blocks "u* C^1 everywhere" (criterion 2 of 7.1) at the walls.
+
+### 7.4 CORRECTION to 7.2: the wall family is consistent on [-1, 0]; the failure was numerical
+
+At c = -3/4 the two tangency conics are nearly tangent, and the 2-D grid scan of `wallroots.py` missed a close pair of
+roots. `ustar/wall1d.py` solves each node as nested 1-D problems instead:
+* parametrise W_c by its wall-touch point xw (min on the wall = 0 fixes gx and r0);
+* solve ge(xw) from tangency to one parent;
+* bracket xw on gap with the other parent.
+
+Results (depth 4, exhaustive over branches):
+* **[-1, 0], exact integer wall law: consistent.** All 15 nodes have exactly one admissible root: wall-touch
+  ordered, both contacts inside the domain. Touch points:
+  -4/5: 0.298839, -3/4: 0.310444, -5/7: 0.324628, -2/3: 0.337523, -5/8: 0.351708, -3/5: 0.368471,
+  -4/7: 0.383945, -1/2: 0.395551, -3/7: 0.407156, -2/5: 0.422630, -3/8: 0.439394, -1/3: 0.453578,
+  -2/7: 0.466473, -1/4: 0.480658, -1/5: 0.492263.
+  The contact heights repeat in a mirrored pattern (e.g. -4/5: (0.00774, 0.01161) vs -1/5: (0.01161, 0.00774)).
+* **Data (W = 7200, window-60 maps) agrees:**
+
+  | c | data (window 60) | closed form |
+  |---|---|---|
+  | -3/2 | 0.2239 | 0.22398 |
+  | -4/3 | 0.2604-0.2623 | 0.26127 |
+  | -3/4 | 0.307-0.309 | 0.31044 |
+  | -2/3 | 0.3363-0.3368 | 0.33752 |
+  | -1/2 | 0.3951-0.3963 | 0.39555 |
+
+  The window estimator is biased by the wedge shape. All patch tops shrink with W.
+* **Wall law forced, not just accepted (on [-1, 0]):** shifting both Y_n constants by delta = +-1e-3 (so min of Y_n
+  on the wall = delta) makes the very first node unsolvable. A finer delta scan is running.
+* **[-2, -1]:** the same solver fails after 5 nodes (c = -9/5 is found, a later node has no root). Being diagnosed
+  with a finer xw grid; possibly the same near-endpoint miss.
+
+The obstruction reported in 7.2 is withdrawn for [-1, 0].
+
+### 7.5 Exact-branch wall solver: consistent on [-1,0], [-2,-1], [-3,-2]; the wall law is selected
+
+`ustar/wallexact.py`: for fixed wall-touch xw, gap(W, F) is a quadratic polynomial in ge, so both branches are in
+closed form. No more missed near-double roots; the [-2,-1] failure in 7.4 was one of them.
+
+Depth 4, exhaustive over branches (`wallexact_D4.json`):
+
+| interval | delta = 0 | +1e-5 | -1e-5 | +1e-4 | -1e-4 |
+|---|---|---|---|---|---|
+| [-1, 0] | **consistent** (15/15) | fails at -4/5 | fails at -4/5 | fails at -3/4 | fails at -3/4 |
+| [-2, -1] | **consistent** (15/15) | fails at -9/5 | consistent | fails at -7/4 | fails at -9/5 |
+| [-3, -2] | **consistent** (15/15) | fails at -11/4 | fails at -11/4 | fails at -8/3 | fails at -8/3 |
+
+delta = shift of the Y_n constants, i.e. min of Y_n on the wall = delta (delta = 0 is the integer wall law
+R = 1/2(I_xi^2 - S_xi^2), resp. the eta version). At depth 3, |delta| <= 1e-5 was still consistent (on [-1,0]).
+So the admissible window in delta shrinks with depth. Depth 5 with 1e-6 and 1e-7 is running.
+
+Reading:
+* **The top-wall Ford family exists, is C^1-consistent (every adjacency a tangency inside the domain), and
+  matches the data, given the closed-form Y_n.**
+* **Its consistency selects the integer wall law**: deviations of the Y_n wall offsets are rejected, with a
+  tolerance that shrinks with the depth of the wall tree. This is the forcing direction the orchestrator asked
+  about, shown numerically to depth 4 (5 running), not proved.
+* The failure modes at delta != 0 are of two kinds: no root at all ('inf'), or a branch whose gap reaches a
+  minimum |gap| ~ 4e-7 .. 8e-6 without changing sign (near-double root). The second kind means delta moves a
+  tangency off the real axis.
+
+### 7.6 Scheme residual of the assembled u* (centre column + quadrant cap, wall layer from data)
+
+`ustar/residual.py`, `residual.json`. Setup:
+* u* is the closed-form piece wherever the W = 7200 window-60 Hessian identifies one. Library: 993 pieces, i.e.
+  P_c, Y_c with c in [-12, 0] and k <= 12, the 30 wall pieces of 7.5, P_0, band. That covers ~31-33% of grid points.
+* Elsewhere u* takes the data value U/L^2.
+* Operator: the inner scheme of section 4 (circles r >= 1/16, floor 0, R = 3), full width by mirror symmetry,
+  eta < h - 4/N.
+* Residual |T u - u| in units of h^2:
+
+| N | data, all points (median / 99% / max) | u* patch interiors | u* at patch edges | u* unlabelled |
+|---|---|---|---|---|
+| 80 | 0.0009 / 0.039 / 0.110 | 0 / 0 / 0 | 0.078 / 0.22 / 0.22 | 0.004 / 0.10 / 0.13 |
+| 160 | 0.0001 / 0.032 / 0.102 | 0 / 0 / 0 | 0.24 / 0.71 / 0.90 | 0.003 / 0.37 / 0.84 |
+| 320 | 0.0005 / 0.032 / 0.101 | 0 / 0 / 0 | 0.25 / 2.6 / 3.5 | 0.002 / 1.4 / 2.6 |
+
+* **Patch interiors: residual exactly 0** at all N. Each closed-form piece is an exact fixed point of the scheme,
+  since its Hessian lies on dGamma-bar.
+* **The data itself is a near fixed point**: median <= 1e-3 h^2, max 0.10 h^2, flat in N.
+* **Patch edges: not a clean test.** No edge stencil is entirely closed-form: the window labelling leaves a band of
+  ~30 cells unlabelled along every boundary. The edge residual therefore measures the O(1/L) data-model offset
+  (~0.25/L, matching the value checks of 7) divided by h^2; that is why it grows like N. It carries no information
+  about the C^1 gluing.
+* A clean edge test needs patch boundaries built from the model: the sector geometry at each tangent contact plus
+  the LPS gasket fillings. Not done.
+
+Status of the orchestrator's criterion (7.1):
+1. every piece's Hessian in dGamma-bar: **verified** (by construction; P/Y families and the wall family);
+2. C^1 everywhere:
+   * **verified at every tangent contact** of the constructed families: seam Farey tree, P_c/Y_c, P_0/band,
+     top-wall tree to depth 4 on [-3, 0];
+   * **not verified as a complete tiling**: gasket fillings, left wall, and the edge geometry are assumed from
+     LPS/data;
+3. u* = 0 on the walls: touch points verified (Y_n, wall family); between touches, the wall layer is the
+   accumulating wall family;
+4. accumulation sets (seam, corner, cap tip): not addressed beyond what L3c/L7 proved for the seam laws.
+
+### 7.7 Window analysis: the integer wall law is selected (windows shrink to {0} geometrically)
+
+`ustar/wallbisect.py`, `wallbisect_-1.json`, `wallbisect_-2.json`. delta = common shift of the Y_n constants (min of
+Y_n on the wall). The window [delta_-, delta_+] is the set of delta for which the wall tree is consistent to depth D,
+found by bisection with every ancestor held at the same delta. Gap scale = max |gap| along a node's admissible
+branch at delta = 0. Self-similar: identical at all nodes of a level.
+
+| interval | D | delta_+ | delta_- | centre | width | centre/width | gap scale at depth D |
+|---|---|---|---|---|---|---|---|
+| [-1,0] | 1 | 1.78e-3 | < -1e-2 | | | | 5.45e-3 |
+| | 2 | 4.53e-4 | -6.26e-4 | -8.7e-5 | 1.08e-3 | -0.080 | 6.06e-4 |
+| | 3 | 4.87e-5 | -5.05e-5 | -8.9e-7 | 9.92e-5 | -0.009 | 6.73e-5 |
+| | 4 | 4.87e-6 | -4.87e-6 | 0 | 9.74e-6 | 0.000 | 7.48e-6 |
+| | 5 | 5.05e-7 | -5.05e-7 | 0 | 1.01e-6 | 0.000 | 8.31e-7 |
+| [-2,-1] | 1 | 7.50e-4 | < -1e-2 | | | | 2.25e-3 |
+| | 2 | 1.91e-4 | -2.21e-3 | -1.0e-3 | 2.40e-3 | -0.42 | 2.50e-4 |
+| | 3 | 1.98e-5 | -1.20e-4 | -5.0e-5 | 1.40e-4 | -0.36 | 2.78e-5 |
+| | 4 | 2.05e-6 | -1.24e-5 | -5.2e-6 | 1.45e-5 | -0.36 | 3.09e-6 |
+
+(Bisection resolution: ratio 1.05.)
+
+* **Gap scale per level: exactly x 1/9** (5.45e-3, 6.06e-4, 6.73e-5, 7.48e-6, 8.31e-7). Window width per level:
+  x ~0.09-0.1. Width/scale stays O(1) (0.9-1.6). So, as the orchestrator noted, each window is set by its own node's
+  gap scale.
+* **Centring.**
+  * [-1,0]: the windows are centred; centre/width -> 0.
+  * [-2,-1]: the windows are lopsided (centre/width ~ -0.36, constant), but the centre shrinks with the width
+    (-1.0e-3, -5.0e-5, -5.2e-6). It goes to 0, not to some delta* != 0.
+* **Conclusion (numerical): the infinite wall tree is consistent only at delta = 0.** Consistency of the C^1 top-wall
+  Ford layer therefore selects the integer wall law exactly. Extrapolated: window ~ 1e-3 x 10^-(D-2) -> {0}.
+* **Fold at the integer contacts.** Follow the chain W_{-1/2}, W_{-2/3}, W_{-3/4}, ... toward Y_{-1}'s touch point
+  0.291102 (touches 0.395551, 0.337523, 0.310444, 0.298839, 0.294110, 0.292248). The two tangency roots in ge at the
+  admissible xw are separated by 6.96e-2, 2.32e-2, 7.74e-3, 2.58e-3, 8.60e-4, 2.87e-4: **ratio exactly 1/3 per step**.
+  The configuration approaches a double root (fold) at the integer wall contact. This is why the 2-D scan missed roots
+  there, and it is the bifurcation structure a proof of S2c has to handle. On the generic interior nodes the roots are
+  transversal (the orchestrator's probe: slope ~5e-4 per unit xw at -4/5).
+
+### 7.8 Left-wall family and the cap corner (orchestrator's (c), plus item 4 of (b))
+
+`ustar/leftwall.py` (`leftwall_D4.json`): the exact-branch solver run in swapped coordinates (P_n plays Y_n's role).
+Wall pieces have Hessian (2, 1/k^2, c).
+* **Consistent to depth 4 on [-1, 0] and [-2, -1]** (15/15 nodes each, unique admissible roots, all contacts in
+  the domain), with the exact integer wall law.
+* P_n wall touches: P_-2 at eta = 0.162536, P_-1 at 0.323177, P_0 at 0.681397 = h, the cap corner.
+* q - band > 0 at every contact of every wall piece (smallest values come from the pieces next to the corner).
+
+Cap corner (0, h) (`ustar/cornerchain.py`): the chain W_{-1/m} accumulates at P_0's wall touch.
+
+| piece | wall touch eta | P_0 contact (xi, eta) | h - eta_contact | gap(W, band) |
+|---|---|---|---|---|
+| W_-1/2 | 0.502287 | (0.17911, 0.62169) | 5.97e-2 | 1.78e-3 |
+| W_-1/3 | 0.601793 | (0.07960, 0.66150) | 1.99e-2 | 1.98e-4 |
+| W_-1/4 | 0.648229 | (0.03317, 0.67476) | 6.63e-3 | 2.20e-5 |
+| W_-1/5 | 0.668130 | (0.01327, 0.67919) | 2.21e-3 | 2.45e-6 |
+| W_-1/6 | 0.676238 | (0.00516, 0.68066) | 7.37e-4 | 2.72e-7 |
+| W_-1/7 | 0.679432 | (0.00197, 0.68115) | 2.46e-4 | 3.02e-8 |
+| W_-1/8 | 0.680660 | (0.00074, 0.68132) | 8.19e-5 | 3.35e-9 |
+
+* h - eta shrinks x 1/3 per step: the same fold rate as at the top-wall integer contacts.
+* **gap(W, band) > 0 for every corner piece**, and equals 1/2 (h - eta_contact)^2 exactly. So no wall piece touches
+  the band: W - b >= gap > 0 everywhere. Only P_0 touches the band, along eta = h, where P_0 - b = 1/2 (h - eta)^2
+  identically.
+* min of W - b on the segment from each wall touch to its P_0 contact is 0, attained at the wall, where u = b = 0.
+* **Item 4 (strict positivity, growth at the cap edge), model-level:**
+  * inside the cap, u* - b > 0 on every constructed piece;
+  * u* - b vanishes only on the band line eta >= h and on the side wall (where u = b = 0);
+  * at the cap edge the growth is exactly quadratic, 1/2 (h - eta)^2, on the P_0 patch;
+  * near the corner the adjacent wall pieces sit at heights >= 1/2 (h - eta_contact)^2 above b, with contacts
+    approaching the corner geometrically.
+  * This is consistent with L9's discrete growth (c - y)^2/2. Positivity on the patches is shown here only at the
+    contacts and along the constructed segments, not on full patch polygons (geometry not built).

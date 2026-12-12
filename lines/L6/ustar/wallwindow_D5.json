@@ -1,0 +1,100 @@
+[
+ {
+  "n": -1,
+  "delta": 0.0,
+  "D": 5,
+  "ok": true,
+  "nodes": 31
+ },
+ {
+  "n": -1,
+  "delta": 1e-06,
+  "D": 5,
+  "ok": false,
+  "nodes": 5
+ },
+ {
+  "n": -1,
+  "delta": -1e-06,
+  "D": 5,
+  "ok": false,
+  "nodes": 5
+ },
+ {
+  "n": -1,
+  "delta": 1e-07,
+  "D": 5,
+  "ok": true,
+  "nodes": 31
+ },
+ {
+  "n": -1,
+  "delta": -1e-07,
+  "D": 5,
+  "ok": true,
+  "nodes": 31
+ },
+ {
+  "n": -1,
+  "delta": 1e-05,
+  "D": 5,
+  "ok": false,
+  "nodes": 4
+ },
+ {
+  "n": -1,
+  "delta": -1e-05,
+  "D": 5,
+  "ok": false,
+  "nodes": 4
+ },
+ {
+  "n": -2,
+  "delta": 0.0,
+  "D": 5,
+  "ok": true,
+  "nodes": 31
+ },
+ {
+  "n": -2,
+  "delta": 1e-06,
+  "D": 5,
+  "ok": false,
+  "nodes": 5
+ },
+ {
+  "n": -2,
+  "delta": -1e-06,
+  "D": 5,
+  "ok": true,
+  "nodes": 31
+ },
+ {
+  "n": -2,
+  "delta": 1e-07,
+  "D": 5,
+  "ok": true,
+  "nodes": 31
+ },
+ {
+  "n": -2,
+  "delta": -1e-07,
+  "D": 5,
+  "ok": true,
+  "nodes": 31
+ },
+ {
+  "n": -2,
+  "delta": 1e-05,
+  "D": 5,
+  "ok": false,
+  "nodes": 4
+ },
+ {
+  "n": -2,
+  "delta": -1e-05,
+  "D": 5,
+  "ok": false,
+  "nodes": 5
+ }
+]

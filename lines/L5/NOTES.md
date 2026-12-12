@@ -1,3 +1,57 @@
+# L5 one-page summary (final)
+
+Reference values (closed form from L3c, NOT used in any fit here): tau = 1.7148059167,
+x0 = 1/(2 tau) = 0.2915782, rho* = 1.3627941, side 1 - 1/tau = 0.4168436, rates 1.148981 / 1.565825.
+
+**Measured** (verified identities, exact integer piece fits)
+* Centre pieces: pillar Q0 (1,1,0). P0 (2,1,0) is pinned at the side-wall midpoints and Y0 (1,2,0) at the
+  end-wall midpoints. Both are C^1-tangent to Q0, and the P0/Y0 crease is the 45-degree ray from the
+  pillar corner. Holds for W = 300..4800, rho in [1, 1.36], to ~1 cell.
+* x0 = (XL+YT)/(W1+H1) does not depend on rho at fixed W: at W = 4800 the 7 values for rho in [1, 1.35]
+  lie in 0.291502..0.291579 (one cell = 9e-5).
+* x0 from 57 squares, W = 250..8000, parity-aware LSQ: **0.291591 +- 0.000031** (W >= 1000),
+  0.291599 +- 0.000040 (W >= 2400). Pull vs 1/(2 tau): **+0.42**. So tau = 1.71473 +- 0.0002 (pull -0.4).
+  Square side 1 - 2 x0 = 0.416818 +- 0.00006 (pull -0.4).
+* Mode ratios per level (sections 5 and 8): S_+/int S_+ = 0.582-0.583 (1/tau = 0.58316) at c = 0..-3, for
+  every rho. S_-/int S_- = 1.71 (tau) at c = -1. Per level the ratios are lambda = 0.520 and mu = 0.175-0.178.
+* Finite-W slopes (corner fits; error floored at the half-cell quantisation):
+  - W = 2400: width -1.14987 +- 0.0005 (pull -1.7), height 1.56639 +- 0.0006 (pull +0.9).
+  - W = 4800: width -1.15000 +- 0.0003 (pull -3.1), height 1.56659 +- 0.0004 (pull +2.1).
+  The 4800 deviations are ~1e-3, i.e. a ~1.5-cell drift over the sweep. The errors are optimistic:
+  cell-level offsets vary with H. Not a sign of nonlinearity, since x0 itself is flat in rho there.
+* Pinch:
+  - W = 2400: pillar w = 2 at H = 3270, 'none' at 3272, band from 3274. So death = birth at 3272.
+  - W = 4800: pillar w = 2 at 6540 (XL, YT within 0.7 cell of the law), 'none' at 6542 and 6544. Death
+    ratio (H1/W1) is in (1.36242, 1.36284], which contains 1.36279. The 6546 run was not finished
+    (stopped to close the line), so birth at 4800 is only known to be >= 6546.
+  - The frozen band cap is the last 'none' state (y0 = ec(H_none) exactly at 2400 and 4800).
+  - Pillar top just before death vs band beta: 0.18888 vs 0.18846 (2400) and 0.18881 vs 0.18840 (4800),
+    one cell apart.
+
+**Derived** (stated assumptions)
+* Exact, from pins + tangency: XL^2 - YT^2 = (H1^2 - W1^2)/4. This is the seam wall law at c = 0 with
+  int S = (rho/2, 1/2) and S(0) = pillar corner, so the pillar regime is the band's seam family with a
+  different centre condition.
+* With S_+(0) = int S_+(0)/tau (L3c's I_X/X = tau at integer levels):
+  xiL = [(1+rho)/tau + tau(rho-1)]/4 and etaT = [(1+rho)/tau - tau(rho-1)]/4, exactly linear in rho.
+  Death at rho* = (tau^2+2tau-1)/(tau^2+1), which is identical to the band side's 2 sqrt(1/2 - beta^2).
+  This gives death = birth and top = beta in the limit.
+* Square-side death estimate, conditional on linearity: **rho* = 1.36278 +- 0.00004** (statistical),
+  pull -0.35 vs 1.362794.
+
+**Open**
+* No proof that the symmetric and antisymmetric modes stay decoupled (that is what makes x0 rho-independent).
+  Data bound: x0(rho) = x0 (1 + kappa t^2), t = (rho-1)/(rho+1), with |kappa| < ~0.01, i.e. < ~6e-5 on rho*.
+* Finite-size model of the square offsets: even/odd W differ by 0.7 cell, rms 0.3 cell. A slow drift below
+  0.3 cell over W = 1000..8000 is not excluded, so the x0 error bar is statistical.
+* Rejected along the way: x0 = 7/24. It holds exactly for W = 600, 1200, 2400 and 4800, but other widths
+  break it.
+* Correction to section 9/10: the cap-fit value 1.36294 quoted there is superseded by L1's
+  h = 0.681394 +- 0.000023 (ratio 1.362788). The band-side 'tension' discussed there is only the 0-2 row
+  death/birth gap plus a constant cell offset.
+
+---
+
 # L5 notes: square regime and the pillar
 
 Running log, newest at the bottom. M = measured, D = derived (argument given), C = conjectured.
@@ -215,3 +269,72 @@ W = 2400 gives the same pattern (c = -1: 0.5808 - 0.5826).
 Model: 1/tau = 0.583158 and tau = 1.714806. So at every wall level the symmetric ratio is 1/tau, independent
 of rho (decoupling), and the antisymmetric ratio is tau (forced by the wall law int S_+ int S_- = S_+ S_-).
 Deeper levels sit ~0.1-0.3% low (fewer cells per level: ~370 cells at c = -2, W = 4800).
+
+## 9. x0 from 57 verified squares (M)
+
+Added 16 widths 2401..2431 (from the 2400 identity), 13 widths 4801..4846 (from 4800), doubling chains
+from brute 275/325/375/425/550../850.., and 5600, 8000. `x0fit2.py` (XL = x0 W1 + b_even/odd):
+
+| cut | n | x0 | tau = 1/(2 x0) | rho* |
+|---|---|---|---|---|
+| W >= 1000 | 43 | 0.291591 +- 0.000031 | 1.71473 | 1.36278 +- 0.00003 |
+| W >= 2000 | 36 | 0.291589 +- 0.000038 | 1.71474 | 1.36278 +- 0.00004 |
+| W >= 2400 | 34 | 0.291599 +- 0.000040 | 1.71468 | 1.36277 +- 0.00004 |
+
+rms residual 0.31 cell, offsets even -0.31 / odd -0.98 cell, stable across cuts (no visible drift from
+1000 to 8000). Errors are statistical (LSQ); a residual finite-size drift below ~0.3 cell over the range
+cannot be excluded. Model (constant tau): x0 = 0.2915782, tau = 1.7148059, rho* = 1.3627941, i.e. 0.4 sigma.
+
+So, conditional on the linear law (x0 rho-independent), the SQUARE grids give rho* = 1.36278 +- 0.00004.
+Tension: band-side 2 y0 at H/W = 1.5 is 1.36318 (2400), 1.36307 (2880), 1.36326 (4800), 1.36301 (7200),
+and the cap fit gives 1.36294 +- 1e-4: 2-5e-4 higher, i.e. 1-2.5 rows at these W. Either the band side
+converges slowly from above, or x0 picks up a small rho-dependence near death in the limit. The 4800 pinch
+(running) tests this directly at one W.
+
+## 10. Band-side numbers are upper bounds on death (M)
+
+The frozen cap is the 'none' state at the last H before the band appears: its y0 equals ec(H_none)
+exactly (2400: y0 = 0.68159 = ec(3272); 4800: y0 = 0.68163 = ec(6544), and 4800 x 6544 is verified 'none').
+Hence band-side 2 y0 = H1_birth / W1 >= death ratio, with a 0-2 row 'none' gap (2 at 1200, 0 at 2400).
+At 7200: band 2 y0 = 1.36301 (H1 = 9815.0) vs square-law death 1.36278 (H1 = 9813.4): 1.6 rows. The
+2-5e-4 offset between band-side and square-side values is this O(1 row)/W gap, not a conflict.
+
+W = 4800 pinch (verified, `pinch.py`):
+| H | state | detail |
+|---|---|---|
+| 6480 | pillar w=70 | x0 0.291526 |
+| 6540 | pillar w=2 | XL 2399.5 (law with x0 = 0.291535: 2399.3), YT 906.5 (law 907.2), etaT 0.18881 |
+| 6542 | none | P0 spans, y0 = ec = 0.68142, beta 0.18861 |
+| 6544 | none | y0 = ec = 0.68163 = frozen band y0 (4800 x 7200), beta 0.18840 |
+So death at W = 4800 is in (H1/W1) (1.36242, 1.36284]; band birth >= 6546, i.e. >= 1.36326 (the 'none'
+range is >= 2 rows here). The square-side limit 1.36278 and the model 1.362794 fall inside the death
+interval; the band-side 2 y0 (and so the cap-fit ratio) measures birth, an upper bound.
+
+## SUMMARY (answers to the L5 tasks)
+
+1. Linearity (M). Corner positions from exact piece vertices, W = 300 ... 4800, rho in [1, 1.36]:
+   XL + YT = x0 (W1 + H1) with x0 rho-independent to quantisation (W = 4800: 0.291502 ... 0.291579 over
+   7 rho values), and XL^2 - YT^2 = (H1^2 - W1^2)/4. Intercept at rho = 1: side = 1 - 2 x0.
+2. Pieces (M). Pillar Q0 (1,1,0); P0 (2,1,0) left/right pinned at the side-wall midpoints, Y0 (1,2,0)
+   top/bottom pinned at the end-wall midpoints, both C^1-tangent to Q0 (pillar edges = tangency lines),
+   P0/Y0 crease = 45-degree ray from the pillar corner. Further out P_n = (2,1,-n), Y_n = (1,2,-n), wall-
+   touching. Every linear part is affine in rho (curvature consistent with 0 at W = 2400: e.g. xiL
+   +0.0001 +- 0.0013). Driver: the centre datum int S_xi(0) = rho/2 sets the amplitudes of the two corner
+   modes, (rho+1)/2 symmetric and (rho-1)/2 antisymmetric.
+3. Rates (D, given the two-mode structure + the exact c = 0 wall law): tau := int S_+(0)/S_+(0),
+   width rate (1 + tau^2)/(2 tau), height rate 1 + (tau^2 - 1)/(2 tau), side at rho = 1: 1 - 1/tau,
+   death rho* = (tau^2 + 2 tau - 1)/(tau^2 + 1), top at death beta = (tau + 1)/(tau^2 + 1) - 1/2.
+   tau from 57 squares: 1.71473 +- 0.0002 -> rates 1.14898 / 1.5658, side 0.4168, rho* 1.36278 +- 0.00004.
+   (Measured rates 1.150 / 1.567 at W = 4800.) No closed form is proposed for tau.
+4. Pinch (M + D). Death = birth and pillar top = beta in the limit: at W = 2400 both happen at H = 3272
+   (y0 of the frozen cap = ec(3272)); the gap is 0-2 rows at finite W. Pillar top just before death is
+   within 1 cell of the band's beta (0.18888 vs 0.18846 at 2400).
+
+Key question. The square regime IS rigid in the sense asked: finitely many centre pieces (Q0, P0, Y0)
+with exactly known pins/tangencies, and the rest of the quadrant is the self-similar corner seam with two
+decoupled modes whose amplitudes are linear in rho. The death ratio is computable from it, given one
+corner constant tau. What is NOT derived: (a) tau itself (the constant-tau ansatz fixes 1.7148059 and the
+squares agree to 0.4 sigma, but the ansatz is unjustified); (b) exactness of the mode decoupling (exact in
+the model, measured to ~1e-4 relative; no proof). If linearity fails anywhere, it is a feedback of the
+antisymmetric mode into the symmetric one at O(((rho-1)/(rho+1))^2); data bound |kappa| < ~0.01 for
+x0(rho) = x0 (1 + kappa t^2), t = (rho-1)/(rho+1), i.e. < ~5e-5 on rho*.
