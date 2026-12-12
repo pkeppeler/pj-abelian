@@ -53,6 +53,17 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 17:00Z (L8 c474266): Lean drafts pushed, not compiled
+
+* L8's session refused (local permission classifier, not the network) to run the elan installer, so nothing is compiled
+  yet. Pushed to claude/line-L8-lean: Lake project pinned to Lean / Mathlib v4.21.0 and full drafts (no `sorry` in the
+  source, NOT compiled) of phase A (tau existence and uniqueness, the cubics, ratio enclosure, node-map fixed point,
+  pillar formulas), phase B (least admissible potential, LB-R V, sqrt 2 bound under the explicit hypothesis U >= B,
+  L6 integrality lemma) and phase C parts. Drafted claim of note: the node map F is a 3/4-contraction on [1, inf)^2,
+  which would make tree uniqueness for all node shapes t >= 1 a theorem (L3 has it numerically on [0.5, 20]; t < 1 not
+  covered). STATUS.md marks everything "drafted"; **nothing counts as proved until the CI build is green.**
+* Next: L8 compiles via the approved GitHub Actions check while the user decides on approving the local install.
+
 ## 2026-12-12 16:55Z (L6 correction, not yet committed by L6): wall-family "inconsistency" was a root-finding artefact
 
 * At c = -3/4 the two tangency conics are nearly tangent and the 2-D grid scan missed a close pair of roots. Solved as
