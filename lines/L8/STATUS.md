@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 219 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 224 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -102,12 +102,22 @@ So "switch ratio = 2 lim c(W)/W" is a theorem about `Ustar`, and only the link `
 | `lap_Ustar_symm`, **`band_of_twos_iff`** | in the identity, a band row (`Ustar = B`) made of 2s exists iff `H >= 2c(W) + 3` |
 
 So the grid side is now a formal statement about the identity of the sandpile group of the `W x H` grid, with c(W)
-the cap of the least half-strip function. Caveat on definitions: `Burns` asks for a legal order in which every site
-topples exactly once. That this equals "the stabilisation of `s + beta` topples every site exactly once" is the abelian
-property (least-action principle), which is not formalized. `Burns` is the form the burning algorithm actually checks.
+the cap of the least half-strip function.
+
+Least action (`SandpileL8/LeastAction.lean`), which closes the definitional caveat:
+
+| theorem | content |
+|---|---|
+| `LegalSeq`, `legal_le_odo` | a legal toppling sequence (sites may repeat) keeps the odometer below the least odometer `o` (`o >= 0`, `c + Lap o <= 3`) |
+| **`least_action`** | a legal sequence from 0 that ends stable has odometer exactly `o`: every stabilisation has the same odometer |
+| `legalFrom_to_seq` | a burning order is a legal sequence for `s + beta` from 0 to `1_G` |
+| **`burns_iff_odometer_one`** | for stable `s`: `Burns s` iff the stabilisation odometer of `s + beta` is `1_G`, i.e. stabilising `s + beta` topples every site exactly once |
+
+Not formalized: the existence of a terminating stabilisation for arbitrary `c` as a sequence. It is not needed: the
+odometer `o` exists (`exists_least_odo`), and any legal sequence that ends stable reaches it.
 
 Not formalized:
-* Markov-chain recurrence (skipped on request). The abelian property / least-action principle.
+* Markov-chain recurrence (skipped on request).
 * Le Borgne-Rossin `U >= B`: no longer a hypothesis for `Ustar` (`Ustar_ge_B`, `band_rows'`, `integrality_lemma'`).
 
 ## Phase C (`SandpileL8/Seam.lean`): local seam statements, all proved; seam laws are hypotheses

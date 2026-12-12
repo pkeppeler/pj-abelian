@@ -113,6 +113,11 @@ import SandpileL8
 #print axioms SandpileL8.Grid.Ustar_ge_B
 #print axioms SandpileL8.Grid.band_rows'
 #print axioms SandpileL8.Grid.integrality_lemma'
+#print axioms SandpileL8.Grid.legal_le_odo
+#print axioms SandpileL8.Grid.least_action
+#print axioms SandpileL8.Grid.lap_oneG
+#print axioms SandpileL8.Grid.legalFrom_to_seq
+#print axioms SandpileL8.Grid.burns_iff_odometer_one
 #print axioms SandpileL8.Pieces.ford_formula
 #print axioms SandpileL8.Pieces.ford_crit
 #print axioms SandpileL8.Pieces.qP_hessian
