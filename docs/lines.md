@@ -19,8 +19,8 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 92ed2b6 merged (CI 49015339569), 256 theorems: switch_ratio_of_construction hypothesis-free (unit-interval closed-form moments taken as definitions); idle |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | revising PROOF sec. 6 after referee 2 (open list, tags, corner route, issues 3/6/7) |
-| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 751e9dd merged: S1-S4 statement + (II) derivation (NOTES 12.5) for the referee; nothing pending |
-| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 8299b02 merged (Y (II) unit-interval). In progress: S3 certificate via the 12.2 split + s^2 factoring (2c5e7f4 pending log); cross-family contact distinctness (asked) |
+| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 7d862c5 merged: S1-S4 statement (12.5) and critical read of L11 4.2 (12.6, one gap, closed by L11); idle |
+| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | e1e4449 merged: S1-S4 certified on real set, cross-family contacts certified, (2)-for-Y xi>0 added; all reruns identical; idle |
 
 ---
 

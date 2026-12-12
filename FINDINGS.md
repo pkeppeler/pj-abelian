@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:04Z (L11 18ddd60, 0525507/f49074c, e1e4449; L10 7d862c5; orchestrator reruns): every listed input of the tiling proof is now certified
+
+- **Y-side (II), S1-S4: all 96 strict relations certified on the real parameter set** (`lines/L11/ystrict_proof.py`, NOTES 3.8). It uses L10's covering: region j <= -3, curves j = -2..3, region j >= 4.
+  - The three curve identities (Q = rho_0 tau^-6, j = -2, j = -1) are certified exactly.
+  - The r -> 0 corner closes at the r^2 order that L10 predicted. The Bernstein criterion in `bern2.py` (Cert2.positive) allows only EXACT zero coefficients: Q(tau) elements stored as three rationals, which is valid because the cubic is irreducible. It requires a positive coefficient on every closed edge and corner that must hold. Signs are decided by arb intervals.
+  - Orchestrator rerun: exit 0 in 462 s; log identical apart from timings.
+- **Cross-family contact distinctness certified** (`lines/L11/crosscontacts.py`, NOTES 4.5). Containers of different families meet only on the separating lines of 4.3, and the only contact on each such line is the shared z_(n,n+1).
+  - Orchestrator rerun: exit 0 in 212 s; log identical.
+- **(2) for the Y side: argument reviewed, one gap found and closed.**
+  - L10 (NOTES 12.6) read L11 4.2 critically and wrote out (a) contacts are not seam points, (b) fills meet child containers only at contacts, (c) seam points lie in containers, (d) the component step.
+  - Gap: the component step needs every fill in {xi > 0}, which had not been certified.
+  - L11 added the check: all 8 octagon vertices of every unit container have xi > 0, in both eps cases (`yside2_parts.py`). The 135-degree cone alone does not give this.
+  - Orchestrator rerun: exit 0; log identical.
+  - Wording fixed: "below the seam" means eta < f(xi).
+- **Where the proof stands.** Every input named for Lemmas T and G is now proved or certified, and each certificate has been rerun independently.
+  - The certificates are exact-arithmetic Python (rational + arb), not Lean.
+  - The step from certificates to theorem is a written argument in L9 PROOF.md and L10/L11 NOTES. Two referees have read earlier versions; none has read this one.
+  - Next: L9 retags PROOF.md with every input and its commit/script. Then a third referee, with no prior context, reads the whole chain.
+  - Until that pass, call this "complete modulo referee", not "proved".
+
 ## 2026-12-12 20:47Z (L10 cfd7cff, 751e9dd): one-page statement of S1-S4 and the derivation of (II)
 
 - `lines/L10/NOTES.md` sec. 12.5 is now the single reference for the final referee pass. It contains:
