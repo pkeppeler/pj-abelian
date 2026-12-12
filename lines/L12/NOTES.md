@@ -2,8 +2,8 @@
 
 Side line, outside the main proof (lines/L9/PROOF.md does not depend on anything here).
 Branch `claude/line-L12-apollonian`. Labels: **[proved]** (argument written out; finite identities checked by the named
-script), **[numerical]**, **[conjecture]**. No novelty is claimed: de Rham, Stern's sequence and Minkowski's ? are classical,
-and the literature line decides what is known.
+script), **[numerical]**, **[conjecture]**. Everything below is **derived here**; novelty is open and left to the
+literature line (de Rham himself related his curves to ?, so parts of secs. 1-3 may well be classical).
 
 Notation. T = de Rham trisection: an open polygon (V_0, ..., V_m) becomes the polygon whose vertices are
 (2V_i + V_{i+1})/3, (V_i + 2V_{i+1})/3 for i = 0..m-1, in order. s(n) = Stern's diatomic sequence
@@ -224,3 +224,91 @@ these path sets are disjoint, so dX and dY are mutually singular (paths <-> c is
 and neither measure has atoms). With xi = (X+Y)/2, eta = (X-Y)/2: d eta/d xi = +1 on a set carrying dX and -1 on one
 carrying dY, so the seam function f = eta o xi^{-1} (1-Lipschitz, L10 Thm 1(d)) has f' = +-1 at Lebesgue-a.e. xi.
 MC check `t4_seam.py` [4]: left-step frequency 0.671 under dX, 0.328 under dY (20000 steps, 10 paths each).
+
+## 5. Task 4 made strict (orchestrator follow-up); regularity of the seam curves
+Scripts `t5_strict.py` (log), `t6_family_regularity.py` (log).
+
+### 5.1 Exact statement, per unit interval and globally  [proved]
+
+Fix the curves (alpha = tau^2/K, beta = 1/K, U = [[1,1],[0,1]]):
+  Phi_X = attractor of f0(v) = alpha U v, f1(v) = beta U^T v + alpha U piX, piX = (tau, 1), Phi_X(0) = 0, Phi_X(1) = piX;
+  Phi_Y = the same with alpha <-> beta and piY = (1, tau).
+All points of both curves lie in the closed positive quadrant, so |v|_1 = v_1 + v_2 is a LINEAR functional there.
+For n >= 0 and c in [-n-1, -n], with t = ?(c + n + 1) (Minkowski on [0,1]):
+
+    X(c) = X0 lam^n [ lam + (1 - lam) (v_1 + v_2)/(tau + 1) ],  v = Phi_X(t),
+    Y(c) = Y0 mu^n  [ mu  + (1 - mu)  (v_1 + v_2)/(tau + 1) ],  v = Phi_Y(t),
+    S(c) = ((X + Y)/2, (X - Y)/2).
+
+So "up to an affine change" means exactly this: on every unit interval the SAME two curves Phi_X, Phi_Y are used; X is
+an affine function of the linear functional (1,1).Phi_X, with slope X0 lam^n (1 - lam)/(tau + 1) and offset X0 lam^{n+1};
+Y likewise with mu. Going one unit interval down multiplies the slopes and offsets by lam (for X) and mu (for Y), i.e.
+S on [-n-2, -n-1] is S on [-n-1, -n] shifted by -1 in c and transformed by diag(lam, mu) in (X, Y) coordinates (L10's
+corner law; lam != mu, so this is not a similarity). Consistency at integers: t = 1 gives (1,1).piX = tau + 1, so
+X(-n) = X0 lam^n from both sides. As c -> -inf, X, Y -> 0. Globally:
+S|[-n-1,-n] = A_n o (Phi_X, Phi_Y) o ?(. + n + 1), with A_n: R^4 -> R^2 the affine map above.
+
+**Without ?.** The tangent of Phi_X (indeed of every D_{alpha,beta}) at parameter t is (1 - u, u) with u = ?^{-1}(t);
+at the node with Stern-Brocot mediant c the tangent is L_w (1,1), and u = c + 1 exactly (`t6` [4], all nodes of depth
+<= 12, rational arithmetic). Hence, with sigma_X(u) = l1 arclength of Phi_X from 0 to its point of tangent (1-u, u):
+
+    X(c) = X0 lam^n [ lam + (1 - lam) sigma_X(c - floor c)/(tau + 1) ]    (c - floor c in [0,1), endpoint c = -n as above)
+
+**The seam coordinate X is the arclength of the convex de Rham curve D_{tau^2/K, 1/K} as a function of its tangent
+slope parameter u = c - floor c.** Y is the same for the mirror curve D_{1/K, tau^2/K}. (Using |.|_1 = sum of coordinates
+as arclength needs both coordinates monotone along the curve: true, all increments L_w pi are positive vectors.)
+
+### 5.2 Checked against the actual seam, not only the derived rule  [numerical, high precision]
+* `t5` [1]: L10's mediant rule (sX, sY as written in L10 NOTES 1.1, recomputed in mpmath at 50 digits, tau and lam
+  from their cubics) vs the IFS formula above (mpmath matrices) at all 16380 Farey points of depth <= 12 in [-4, 0]
+  (four unit intervals): max error 2.7e-51.
+* `t5` [2a]: the project's code `l10core.Seam(D=14).at(c)` (S_xi, S_eta) vs the formula at 16388 Farey points in [-4, 0]:
+  max error 1.7e-16 (float64 floor).
+* `t5` [2b]: L6 `ustar/seam.py` `seam_data` (a different code path: integer values from L3's solver, mediant ratios from
+  `seam_solver.sigma`), seam_data(N=6, depth=6): 385 Farey points in [-6, 0], max error 1.1e-16 in (S_xi, S_eta).
+  (So the solver's integer values agree with X0 lam^n, Y0 mu^n to float precision on six unit intervals.)
+
+### 5.3 Forced or just observed?  [proved, except where marked]
+1. **The 2D linear model is forced.** The X increment series w -> dX(w) has rank exactly 2 (it is realised in dimension 2
+   by Lemma 5, and rank 1 would mean sX constant). By the uniqueness of minimal realisations of rational series
+   (Schuetzenberger; classical), every 2-dimensional linear representation (functional, L0, L1, chord) of it is
+   conjugate by a fixed GL2 change of basis to ((1,1), alpha U, beta U^T, piX). So any planar de Rham curve whose linear
+   functional reproduces X with this address structure is a linear image of Phi_X. Numerically (`t5` [3]): a Ho-Kalman
+   realisation built from the Hankel matrix of L10's raw sX products alone has (tr, det) of L0, L1, L0L1 equal to those of
+   alpha U, beta U^T to 1e-8.
+2. **U, U^T are forced** by the Farey-denominator recursion (k_a, k_b) -> (k_a, k_a + k_b), (k_a + k_b, k_b); the scalars
+   alpha = tau^2/K, beta = 1/K are forced by Lemma 5 (they are sX(inf) and 1 - sX(0)).
+3. **alpha + beta + sqrt(alpha beta) = 1 is forced, not observed.** A de Rham curve with linear parts alpha U, beta U^T
+   needs a chord pi with (alpha U + beta U^T) pi = pi. The eigenvalues of [[alpha+beta, alpha],[beta, alpha+beta]] are
+   alpha + beta +- sqrt(alpha beta), with eigenvectors (sqrt alpha, +-sqrt beta). The '-' vector is not in the positive
+   quadrant, which would make increments change sign (X not monotone). So pi = (sqrt alpha, sqrt beta) up to scale and
+   alpha + beta + sqrt(alpha beta) = 1. For the seam this reads (tau^2 + 1 + tau)/K = 1, i.e. it is the definition of K;
+   it holds for any constant t in L10's formulas (with alpha/beta = t^2). The cubic for tau is NOT used: the family is
+   one-parameter (rho = alpha/beta), with Apollonian rho = 1, seam X rho = tau^2, seam Y rho = tau^-2.
+
+### 5.4 Regularity of D_{alpha,beta} and of the seam coordinates  (both curves)
+Theorem 9 [proved] for D = Phi_X, Phi_Y (and the Apollonian D_{1/3,1/3}, sec. 2); u = tangent variable:
+(a) C^1 and strictly convex; tangent at t is ?^{-1}(t) (independent of alpha, beta). Arc of address w: tangent cone =
+    Farey interval of width 1/(q q') <= 1/(n+1); l1 length = alpha^l beta^r (k_b + tau k_a)(const) <= C (alpha phi)^n,
+    alpha phi = 0.841 < 1.
+(b) Tangent modulus of order exactly 1/log(1/delta): at the end 0 the f0^n-arc has l1 length alpha^n (tau + 1 + n)
+    (`t6` [2]) and tangent span 1/(n+1); every depth-n arc has length >= c beta^n. Not Hoelder for any exponent.
+(c) Curvature +inf at every dyadic point. Equivalently **X'(c) = 0 at every rational c** (both sides): X'(c) = d sigma/du
+    is the radius of curvature.
+(d) Arclength is singular w.r.t. Lebesgue in u: nu(I)/|I| = alpha^l beta^r g qq' <= alpha^n e^{o(n)} -> 0 for a.e. u
+    (CF argument of Thm 4(d)). So **X and Y are singular functions of c (X' = Y' = 0 Lebesgue-a.e.)**; curvature of
+    Phi_X is 0 at arclength-a.e. point, i.e. X'(c) = +inf dX-a.e.
+(e) No point of finite nonzero curvature, i.e. **X'(c) is never finite and nonzero**. Generalised Lemma: at a point of
+    finite nonzero curvature the affine-normalised small arcs (triangle (A, C, B) of chord ends and tangent
+    intersection sent to a fixed triangle) converge to the quadratic Bezier with that control triangle, including
+    tangent slopes (errors o(l^2) normal, o(l) tangential, normalised by 1/l^2 and 1/l). The depth-n arcs are exact affine
+    images of the whole curve, whose point with tangent (1,1), M = f0(pi), is off the Bezier: y-gap
+    alpha sqrt beta (1 - 1/(sqrt alpha + sqrt beta)^2) and (sqrt alpha + sqrt beta)^2 = 1 + sqrt(alpha beta) > 1 on the
+    family (`t5` [4], sympy). Contradiction. (For alpha = beta = 1/3 this is the 1/3-vs-1/2 height argument.)
+(f) Singular w.r.t. t too: (1/n) log(dX/2^-n) <= log 2 + (1/2) log(alpha beta) + 0.39646 = -0.104 < 0 a.s. (`t6` [1];
+    same certificate as Thm 4(f); for the Apollonian curve the margin is -0.009).
+(g) dX ⊥ dY (Cor. 8), and both ⊥ Lebesgue(c).
+
+[numerical] Global Hoelder exponents, finite-depth minima over all depth-n intervals (`t6` [3], n = 8..20):
+X(c), Y(c) in c: 0.646-0.652 (L10 Thm 1(b) proves 0.20); X, Y in t: 0.686 -> 0.717 (still rising with n); Apollonian
+y(t) in t: 0.900 -> 0.895 (slowly falling). These are proxies; limits not determined.
