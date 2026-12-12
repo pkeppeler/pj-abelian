@@ -626,3 +626,60 @@ So each subtree hexagon lies within 2.17 + 4.34 = 6.51 times (dX + dY) of S(a), 
 6.51 (dX + dY) about S(a). The area bound of depth-d seam gaps becomes pi (6.51)^2 kappa^d (dX0 + dY0)^2 -> 0. Same
 conclusion; only the constant changes. Wall: the subtree hexagons lie within 2 sqrt2 Dw = 2.83 Dw of (w_a, 0) by the same argument,
 since the contacts are in the box [w_a, w_b] x (0, Dw] and the triangle diameters are <= sqrt2 Dw, and the contact z_ab itself is within sqrt2 Dw of (w_a, 0).
+
+## 9. Lemma T without (S); local structure (H-L') proved  (round 4)
+
+### 9.1 (H-L') from Theorem 5  [proved]
+
+At the contact z_am (parent a, child m): fill(a, m, b) has its corner there, with rays toward c_a and c_m. In
+Theorem 5's normalisation these are c_a - z_am = (1, r+1) (along l_a) and c_m - z_am = (r+1, -1) (along l_m). The chain fill
+fill(a, a (+) m, m) is the triple (a', b') = (a, m) with r' = 1 + r and z_{a'b'} = z_am. By Theorem 5 it is
+z_am + (positive) H(1 + r), and its rays at z_am point toward c_a' and c_b', i.e. along (-1, -(r+1)) (l_a, the opposite
+ray) and (r+1, -1) (l_m, the same ray). So on the P side and the walls (positive scale factors):
+* a's two arcs leave z_am in opposite directions along l_a (a smooth);
+* m's two arcs leave along the same ray of l_m (m has a cusp);
+* the two fills lie in adjacent sectors on the same side of l_a.
+Same at z_mb: rays of fill(a, m, b) are (-(r+1), -r) (l_m) and (-r, r+1) (l_b); fill(m, m (+) b, b) has
+r'' = r/(1+r), and its rays, after multiplying by (1+r), are (-(r+1), -r) (l_m, same ray) and (r, -(r+1)) (l_b, opposite).
+Child cusp again. Y side: the same with swapped coordinates, each fill scaled by its own Lam_Y. If the two gaps' Lam_Y
+have the same sign, the pattern is child-cusp; if opposite (Q on opposite sides of 1), one fill is point-reflected, which
+turns it into the parent-cusp pattern. This explains sec. 7.3's 254/254 exactly. In every case the two fill corners
+are adjacent right-angle sectors.
+
+### 9.2 Lemma T, revised: (G2c-side) => (G4)  [proved, given LPS (A) and (G2c-side)]
+
+The single input from L11:
+(G2c-side) closed hexagons of distinct Farey triples meet only at shared contacts, and every P-side (Y-side) hexagon
+lies in the open P side {0 < xi < 1/2, eta > f(xi)} (resp. Y side {eta < f(xi)}), f the seam graph (Theorem 1).
+For the walls: in {eta > 0} (top), {xi > 0} (left).
+
+Changes to sec. 7.4, step (iii):
+* A1, A2 inside J_ab. J_ab lies in the closed P side: the Gammas lie in hexagons, and the seam arc is on the graph. Take
+  p just below a seam point S(c), c in (a, b), c != m, and q far above it. The vertical segment [p, q] meets J_ab only
+  at the seam point x0 above p, because above the graph there are no P-side points. Near x0, J_ab is the graph alone
+  (the Gammas are compact and disjoint from the seam). The two local sides of an arc of a Jordan curve lie in different
+  complementary components. q is in the unbounded one, so p is inside. Hence the open region just below the seam arc
+  lies in int J_ab. A1 and A2 leave S(m) into the P side (they lie in P-side hexagons), so they meet int J_ab. Being
+  connected and disjoint from J_ab, they lie inside.
+* fill(a, m, b) inside, not via (S). By 9.1, at z_am the curve J_ab is the union of a's two arcs, both tangent to l_a
+  there (C^1 through z_am in the child-cusp case). A1's first arc leaves z_am along l_m on the side of l_a that contains
+  the fill corner (same ray as the fill's m-side). A1 is inside J_ab, so that local side of J_ab at z_am is
+  int J_ab. The fill's corner lies on that side, so int fill(a, m, b) meets int J_ab. Since int fill(a, m, b) is
+  connected and misses J_ab, A1 and A2, it lies in the face D of sec. 7.4. Parent-cusp case: J_ab has a cusp at z_am
+  (a's two arcs on one ray). A1 leaves along l_m, perpendicular to the cusp, into the complement of the thin cusp
+  region, so that complement is the inside. The fill's corner is a right-angle sector in the same complement.
+* Y side: the same with the vertical segment going downward.
+Everything else in sec. 7.4 is unchanged. So **(G4) is a plain consequence of (G2c-side) + LPS (A)**. The extra
+hypothesis (S) of sec. 7.4 is no longer needed.
+
+### 9.3 For L8 (added to the hand-off list of sec. 4.3)
+
+Theorem 4 is short exact algebra, Lean-ready:
+* Q := rho (r + t)/(r t + 1). With sX, sY as in sec. 1.1, Q(1 + r, rho sY/sX) = Q(r, rho)/t^2 and
+  Q(r/(1 + r), rho (1 - sY)/(1 - sX)) = t^2 Q(r, rho), as rational-function identities (any t > 0).
+* rho_0 = Y0(1 - mu)/(X0(1 - lam)) with X0 = (t+1)/(t^2+1), Y0 = 1 - X0, mu = 1/(t^2+t+1), lam = t^2 mu. The bound
+  t^{-2} < rho_0 < 1 at the root of 2t^3 - t^2 - 3t - 2 is a two-sided polynomial sign check on an interval enclosing
+  tau, e.g. [1.714805916733985, 1.714805916733987], or nlinarith with the cubic.
+* Then Q = rho_0 t^{2j} != 1 for every integer j: if j >= 0, Q >= rho_0 > t^{-2}... precisely: for j = 0, Q = rho_0 < 1;
+  j >= 1, Q >= rho_0 t^2 > 1; j <= -1, Q <= rho_0 t^{-2} < 1.
+Theorem 5 (apexes) and Theorem 3 (wall recursion) are also finite rational algebra.
