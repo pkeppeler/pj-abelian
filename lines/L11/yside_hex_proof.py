@@ -276,6 +276,20 @@ def cands_tri(t1, t2):
                 C.append([("o", a, b, x, sg) for x in t1] + [("o", a, b, y, -sg) for y in t2])
     return C
 
+def cands_region_lines(tau, reg):
+    """fallback: line through two named points with tau on one closed side, region vertices and recession
+    directions on the other."""
+    kind, v, P1, P2 = reg
+    verts = [P1, P2] if kind == "E" else [v]
+    pool = sorted(HOM); C = []
+    for i in range(len(pool)):
+        for j in range(i + 1, len(pool)):
+            a, b = pool[i], pool[j]
+            for sg in (1, -1):
+                C.append([("o", a, b, x, sg) for x in tau] + [("o", a, b, x, -sg) for x in verts] +
+                         [("d", a, b, v, P1, -sg), ("d", a, b, v, P2, -sg)])
+    return C
+
 def cands_lines(t1, t2):
     """fallback: separating lines through any two named points (not only edges of t1, t2)."""
     pool = sorted(HOM)
@@ -369,6 +383,10 @@ for k in range(NB):
         for i, tau in enumerate(tris):
             for j, reg in enumerate(regs):
                 res = certify_relation(cands_region(tau, reg), k)
+                if res is None:
+                    res = certify_relation(cands_region_lines(tau, reg), k)
+                    if res is not None: log(f"  note band {k}: {nm} piece {i} vs region {j} separated by a line through two named points: "
+                                            + ", ".join(f"line {c[4][0][1]}-{c[4][0][2]}" for c in res))
                 NREL += 1
                 if res is None: check(False, f"band {k} ({band}): {nm} piece {i} vs complement region {j} of U_P")
                 elif len(res) > 1: NSPLIT += 1; NCELLS.append(len(res))

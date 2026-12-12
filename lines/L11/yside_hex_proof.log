@@ -72,3 +72,53 @@ Part 3: Lemma Y, band by band
   ok   band 2 P: fan from B valid
   ok   band 2 L: fan from Sm valid
   ok   band 2 R: fan from BR valid
+  ok   band 2 (B/Sm/BR/): containment and disjointness certified [17s]
+  ok   band 3 P: fan from B valid
+  ok   band 3 L: fan from Sm valid
+  ok   band 3 R: fan from cbR valid
+  ok   band 3 (B/Sm/cbR/): containment and disjointness certified [23s]
+  ok   band 4 P: fan from B valid
+  ok   band 4 L: fan from BL valid
+  ok   band 4 R: fan from cbR valid
+  note band 4: L2 vs R2 separated by a line through two named points: s in [0.0000,1.0000] w in [0.000,1.000]: line AR-BL
+  ok   band 4 (B/BL/cbR/): containment and disjointness certified [36s]
+  ok   band 5 P: fan from B valid
+  ok   band 5 L: fan from BL valid
+  ok   band 5 R: fan from caR valid
+  ok   band 5 (B/BL/caR/): containment and disjointness certified [17s]
+  ok   band 6 P: fan from cb valid
+  ok   band 6 L: fan from BL valid
+  ok   band 6 R: fan from caR valid
+  ok   band 6 (cb/BL/caR/): containment and disjointness certified [26s]
+  ok   band 7 P: fan from cb valid
+  ok   band 7 L: fan from BL valid
+  ok   band 7 R: fan from AR valid
+  FAIL band 7 (cb/BL/AR/): L piece 4 vs complement region 6 of U_P
+  ok   band 8 P: fan from ca valid
+  ok   band 8 L: fan from BL valid
+  ok   band 8 R: fan from AR valid
+  FAIL band 8 (ca/BL/AR/): R piece 1 vs complement region 6 of U_P
+  ok   band 9 P: fan from ca valid
+  ok   band 9 L: fan from cbL valid
+  ok   band 9 R: fan from AR valid
+  ok   band 9 (ca/cbL/AR/): containment and disjointness certified [30s]
+  ok   band 10 P: fan from A valid
+  ok   band 10 L: fan from cbL valid
+  ok   band 10 R: fan from AR valid
+  ok   band 10 (A/cbL/AR/): containment and disjointness certified [19s]
+  ok   band 11 P: fan from A valid
+  ok   band 11 L: fan from caL valid
+  ok   band 11 R: fan from AR valid
+  note band 11: L3 vs R3 separated by a line through two named points: s in [0.0000,1.0000] w in [0.000,1.000]: line AR-BL
+  ok   band 11 (A/caL/AR/): containment and disjointness certified [47s]
+  ok   band 12 P: fan from A valid
+  ok   band 12 L: fan from caL valid
+  ok   band 12 R: fan from Sm valid
+  ok   band 12 (A/caL/Sm/): containment and disjointness certified [23s]
+  ok   band 13 P: fan from A valid
+  ok   band 13 L: fan from AL valid
+  ok   band 13 R: fan from Sm valid
+  ok   band 13 (A/AL/Sm/): containment and disjointness certified [18s]
+  ok   band 14 P: fan from Sa valid
+  ok   band 14 L: fan from AL valid
+  ok   band 14 R: fan from Sm valid
