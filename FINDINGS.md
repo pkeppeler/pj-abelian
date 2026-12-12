@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:04Z (orchestrator): L8 green on the main branch; L9 opened for the grid-to-continuum links
+
+* CI run 49000779350 on d530d63 (this branch, after merging L8): build and axiom check pass.
+* The chain from "local seam laws" to "the ratio on real grids" has five links. Status:
+  T5 laws => closed form: proved in Lean (L8), in the separated model; L3's coupled solver agrees to 1e-8.
+  T2 the closed-form u* is the continuum viscosity solution: L6, numerical checks running; no proof.
+  T1 grids converge to that continuum problem (cutoff 3): Pegden-Smart prove cutoff 2; transfer not written. -> L9.
+  T3 cap/W -> continuum cap h: uniform convergence is not enough (needs exactness of the band region). -> L9,
+     adapting Kaiser's exact-2-square argument (arXiv 2612.11003).
+  T4 switch height = 2 x frozen cap (discrete, elementary). -> L9, then L8 to formalise.
+
 ## 2026-12-12 16:59Z (orchestrator): log housekeeping and a caveat on the W = 14400 pre-registration
 
 * Heading times now come from the commit that first added each entry, and entries are in commit order. Nine headings

@@ -18,7 +18,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | milestones 1-3 merged (081aee8): 91 theorems, CI green (run 48999684646), standard axioms only; phase C continuing |
-| L9 | (starting) | claude/line-L9-transfer | started 2026-12-12 17:02Z: T4 switch = 2 cap, T1 convergence for cutoff 3, T3 cap convergence |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | started 2026-12-12 17:02Z: T4 switch = 2 cap, T1 convergence for cutoff 3, T3 cap convergence |
 
 ---
 
