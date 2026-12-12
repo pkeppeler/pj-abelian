@@ -4,7 +4,7 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
-## 2026-12-12 17:07Z (L8 0a7aafe): 97 theorems; the corner level ratio follows from the wall laws
+## 2026-12-12 17:06Z (L8 0a7aafe): 97 theorems; the corner level ratio follows from the wall laws
 
 * CI run 49001105985 on 0a7aafe: "theorems checked: 97", standard axioms only. Merged.
 * New: wall_recursion. Hypotheses: positive level sizes X_n with X_{n+1} = ell_n X_n, 0 <= ell_n <= 1, moment additivity
