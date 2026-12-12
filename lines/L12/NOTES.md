@@ -89,7 +89,7 @@ whereas Minkowski's measure is d?(I) = 2^{-depth(I)}.
 
 **Theorem 4.**
 (a) [proved] C^1 and strictly convex (re-proof of LPS Thm 5.5 in this frame): each point lies in nested arcs whose tangent
-    cones shrink (width <= 1/(n+1)) and whose lengths shrink (<= 2 (2/3)^n... by Lemma 3 with q + q' <= 2 F_{n+2}), so the
+    cones shrink (width <= 1/(n+1)) and whose lengths shrink (<= 2 F_{n+2} 3^-n by Lemma 3, as q, q' <= F_{n+2}), so the
     tangent exists and is continuous; every nondegenerate sub-arc contains some A_{n,j}, whose tangent interval has
     positive length, so there is no segment.
 (b) [proved] Modulus of the tangent angle as a function of arclength: omega(delta) is of exact order 1/log(1/delta).
@@ -159,3 +159,68 @@ So: Apollonian curves have a closed form in classical terms, but not an elementa
 measure (equivalently, explicit finite Stern sums at dyadic parameters). Whether this measure/function is already
 named in the literature (it is a de Rham curve, and normalised partial sums of Stern's sequence have been studied)
 is for the literature line.
+
+## 4. The L10 seam as projections of de Rham curves (task 4)  script `t4_seam.py`, log `t4_seam.log`
+
+Setting: L10 NOTES sec. 1.1. On [-1, 0], Farey interval [a, b] with denominators (k_a, k_b), r = k_b/k_a; mediant split
+X(m) = X(a) + sX(r) dX, Y(m) = Y(a) + sY(r) dY; children (k_a, k_a + k_b) (left), (k_a + k_b, k_b) (right).
+alpha = tau^2/K = 0.519959, beta = 1/K = mu = 0.176823.
+
+**Lemma 5 (telescoping)** [proved]. With g(k_a, k_b) = k_b + tau k_a and g'(k_a, k_b) = tau k_b + k_a:
+
+    sX(r) = alpha g(left)/g(parent),  1 - sX(r) = beta g(right)/g(parent),
+    sY(r) = beta g'(left)/g'(parent), 1 - sY(r) = alpha g'(right)/g'(parent).
+
+Proof: divide by k_a. g(left)/g = (k_b + (tau+1) k_a)/(k_b + tau k_a) = (r + tau + 1)/(r + tau) and
+g(right)/g = (r(tau+1) + tau)/(r + tau), matching L10's sX = tau^2 (r+tau+1)/((r+tau)K), 1 - sX = (rt + r + t)/((r+t)K);
+the Y identities are the mirror (L10: sY(r) = 1 - sX(1/r)). []
+
+**Theorem 6 (closed form of the seam in tau)** [proved; `t4_seam.py` [1]: all 16383 Farey points of depth <= 14
+agree with L10's rule to 4.4e-16]. If [a, b] in [-n-1, -n] is reached from [-n-1, -n] by l left and r right
+Stern-Brocot steps, then
+
+    X(b) - X(a) = X0 lam^n (1 - lam) alpha^l beta^r (k_b + tau k_a)/(tau + 1),
+    Y(b) - Y(a) = Y0 mu^n (1 - mu)  beta^l alpha^r (tau k_b + k_a)/(tau + 1).
+
+(Telescope Lemma 5 down the path; at the root g = g' = tau + 1. The unit-interval factors are L10's corner law.)
+
+**Theorem 7 (de Rham form)** [proved; `t4_seam.py` [2], 3e-16 at 16383 points]. Let U = [[1,1],[0,1]] and, for
+alpha, beta > 0 with alpha + beta + sqrt(alpha beta) = 1, let D_{alpha,beta} be the de Rham curve from 0 to
+pi = (sqrt alpha, sqrt beta) (up to scale) given by
+
+    f0(x) = alpha U x,    f1(x) = beta U^T x + alpha U pi      ((alpha U + beta U^T) pi = pi; the condition on
+                                                              alpha, beta says exactly that 1 is an eigenvalue).
+
+Its increments are alpha^l beta^r U-words applied to pi, all in the positive quadrant with slopes ordered along the
+curve, so D_{alpha,beta} is a convex arc tangent to e1 at 0 and to e2 at pi. Then:
+* The LPS Apollonian curve is D_{1/3,1/3} (normal frame of sec. 1, conjugated by diag(1, -1): f0 = (1/3)U,
+  f1 = (1/3)U^T up to translation; chord (1,1)).
+* **Seam X coordinate**: for c in [-n-1, -n],
+      X(c) = X0 lam^n [ lam + (1 - lam) |Phi_X(?(c + n + 1))|_1 / (tau + 1) ],
+  where Phi_X is D_{alpha,beta} with alpha = tau^2/K, beta = 1/K, scaled so pi = (tau, 1), and |.|_1 = x + y.
+  So X is (an affine function of) the l1 arclength of the convex de Rham curve D_{tau^2/K, 1/K}, read at the Minkowski
+  parameter t = ?(c - floor c).
+* **Seam Y coordinate**: the same with mu in place of lam, Y0 for X0, and the mirror curve D_{1/K, tau^2/K} with
+  pi = (1, tau).
+* Hence the seam S = ((X+Y)/2, (X-Y)/2) on each unit interval is a fixed linear image of the 4-dimensional de Rham curve
+  Phi_X (+) Phi_Y (block-diagonal maps), at parameter ?(c - floor c); unit intervals are related by the corner law
+  (diag(lam, mu) on (X, Y)). This is the closed-form characterisation in tau. The "looks like ?" observation is exactly
+  this: the parameter of the de Rham curve is ?(c).
+
+Check of the family condition: alpha + beta + sqrt(alpha beta) = (tau^2 + 1 + tau)/K = 1, for every t, not only tau.
+So the de Rham form itself does not use the cubic for tau; tau enters only through alpha/beta = tau^2. (The cubic is what
+makes L10's second moments additive and the contact shapes universal, L10 sec. 2.)
+
+**Negative [proved for the address structure; numerical rank]:** the joint increment series (dX, dY) has Hankel rank 4
+(`t4_seam.py` [3]; X alone 2, Y alone 2). So there are no 2x2 affine maps of the plane reproducing the seam's
+Farey-indexed subdivision: the seam is not a planar two-map de Rham curve with this parametrisation; it is a planar
+projection of a 4D one. (It does not exclude some other, unrelated self-affine description of the seam as a set.)
+
+**Corollary 8 (L10 sec. 1.3 conjecture: f' = +-1 a.e.)** [proved]. Read dX, dY as probability measures on binary paths
+(normalised on one unit interval). Under dX the conditional probability of a left step is sX(r) >= alpha = 0.51996 > 1/2
+for every r (L10 Thm 1(a): sX decreasing, limit tau^2/K at r = inf); under dY it is sY(r) <= (tau+1)/K = 0.48004 < 1/2.
+By the strong law for bounded martingale differences, liminf (#left/n) >= alpha dX-a.s. and limsup <= (tau+1)/K dY-a.s.;
+these path sets are disjoint, so dX and dY are mutually singular (paths <-> c is a bijection off the countable Farey set,
+and neither measure has atoms). With xi = (X+Y)/2, eta = (X-Y)/2: d eta/d xi = +1 on a set carrying dX and -1 on one
+carrying dY, so the seam function f = eta o xi^{-1} (1-Lipschitz, L10 Thm 1(d)) has f' = +-1 at Lebesgue-a.e. xi.
+MC check `t4_seam.py` [4]: left-step frequency 0.671 under dX, 0.328 under dY (20000 steps, 10 paths each).
