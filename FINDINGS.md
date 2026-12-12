@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 19:21Z (L10 473ece6, L9 4a0ce79): (B4) proved for all n; L9 PROOF synced with Lemma G
+- L9 flagged that (B4), the sectors at z_{n,n+1}, was only numerical, yet Lemma G uses it to fix the directions of the cuts. L10 has now proved it for all n.
+  - At an integer triple, r = 1 in all four families.
+  - Every scale factor is positive at the integer level. In particular Lam_Y > 0 on every unit interval, because Q = rho_0 tau^{-2k} <= rho_0 < 1 (the sign changes only inside unit intervals). So there is no case split.
+  - The corner rays come straight from H(1) and swap(H(1)):
+    - seam-Y: (-1,-1), (-1,1); top wall: (-1,-1), (1,-1). These cones are adjacent along Y_n's ray, so Y_n has a cusp at z and Y_{n+1} is smooth through it.
+    - P side mirrored: seam-P (-1,-1), (1,-1); left wall (-1,-1), (-1,1).
+  - Orchestrator check: the rays, and Lam_Y/Lam_P = 0.1272 > 0 at k = 0.
+- The shared segment at n = -1 on the Y side is 0.0080 long (corrected from 0.016). n = -2: 0.0136. P side: 0.0629 and 0.0233.
+- L9 4a0ce79 (merged): PROOF sec. 6 cites L10 sec. 11 at 04dd5f8. E1-E3, B1 and B2 are tagged proved and checked. Lemma G is proved, given L11's inputs. (B4) will be retagged as proved.
+- Remaining for the tiling: L11's certificates. These are (G2c-side) for the Y side for Z, (alpha_Y), (alpha_P), (beta3) and (gamma_Y).
+
 ## 2026-12-12 19:19Z (L10 709684b): Lemma G (global assembly) written, NOTES sec. 11
 - 11.1, exact facts [proved]:
   - (E1) w_0 = 1/2 for every tau. It needs lam K = tau^2 and mu K = 1, both true by definition, and this also discharges Lean's centre_closure hypotheses (referee issue 6).
