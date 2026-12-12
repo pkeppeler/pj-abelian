@@ -1,23 +1,42 @@
 ystrict prefix loaded [13s]
-  ok   [2D region j < -3 (its top edge j = -3 is the next piece)] P: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [2D region j < -3 (its top edge j = -3 is the next piece)] L: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [2D region j < -3 (its top edge j = -3 is the next piece)] R: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [2D region j < -3 (its top edge j = -3 is the next piece)] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
-  ok   [2D region j >= 4] P: fan from Sa: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [2D region j >= 4] L: fan from Sa: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [2D region j >= 4] R: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
+  ok   [2D region j < -3 (its top edge j = -3 is the next piece)] P: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [2D region j < -3 (its top edge j = -3 is the next piece)] L: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [2D region j < -3 (its top edge j = -3 is the next piece)] R: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [2D region j < -3 (its top edge j = -3 is the next piece)] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [7s]
+  ok   [2D region j >= 4] P: fan from Sa: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [2D region j >= 4] L: fan from Sa: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [2D region j >= 4] R: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
   ok   [2D region j >= 4] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
   ok   [curve j = -3] BR = Sb exactly: container R is a heptagon
-  ok   [curve j = -3] P: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [curve j = -3] L: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [curve j = -3] R: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [curve j = -3] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [5s]
+  ok   [curve j = -3] P: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = -3] L: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = -3] R: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = -3] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
   ok   [curve j = -2] B = Sb exactly: container P is a heptagon
-  ok   [curve j = -2] P: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [curve j = -2] L: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [curve j = -2] R: fan from BR: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
+  ok   [curve j = -2] P: fan from Sb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = -2] L: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = -2] R: fan from BR: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
   ok   [curve j = -2] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
   ok   [curve j = -1] BL = Sm exactly: container L is a heptagon
-  ok   [curve j = -1] P: fan from B: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [curve j = -1] L: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
-  ok   [curve j = -1] R: fan from cbR: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (ystrict used None)
+  ok   [curve j = -1] P: fan from B: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = -1] L: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = -1] R: fan from cbR: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = -1] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [11s]
+  ok   [curve j = 0] P: fan from cb: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 0] L: fan from BL: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 0] R: fan from AR: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 0] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
+  ok   [curve j = 1] P: fan from A: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 1] L: fan from cbL: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 1] R: fan from AR: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 1] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [7s]
+  ok   [curve j = 2] P: fan from A: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 2] L: fan from AL: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 2] R: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 2] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [7s]
+  ok   [curve j = 3] P: fan from Sa: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 3] L: fan from AL: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 3] R: fan from Sm: three-arc valid, every fan triangle and the exterior wedge STRICTLY non-degenerate on the real piece (same centre as ystrict)
+  ok   [curve j = 3] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
+1210 containment/disjointness relations on the real pieces
+RESULT: ALL CHECKS PASSED [76s]

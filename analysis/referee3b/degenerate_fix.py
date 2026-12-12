@@ -26,6 +26,7 @@ def rep(ok, msg):
     if not ok: BAD.append(msg)
 T0 = time.time()
 src = open(os.path.join(SBX, "ystrict_proof.py")).read()
+ys_log = open(os.path.join(SBX, "ystrict_proof.log")).read()
 g = {"__file__": os.path.join(SBX, "ystrict_proof.py"), "__name__": "prefix"}
 os.chdir(SBX); sys.path.insert(0, SBX)
 exec(compile(src[:src.index("TOT = 0")], "ystrict_prefix", "exec"), g)
@@ -36,9 +37,8 @@ certify_relation, certify_strict, margin = g["certify_relation"], g["certify_str
 region_list, cands_region, cands_region_lines = g["region_list"], g["cands_region"], g["cands_region_lines"]
 cands_tri, cands_lines, TRI_T = g["cands_tri"], g["cands_lines"], g["TRI_T"]
 band_poly, red, NB = g["band_poly"], g["red"], g["NB"]
-# ystrict's own choices, from its committed log
+# ystrict's own choices, from its committed log (read before the prefix exec truncates it)
 import re
-ys_log = open(os.path.join(SBX, "ystrict_proof.log")).read()
 YS = {}
 for m in re.finditer(r"\[(.*?) (\d+)\] ([PLR]): fan from (\S+) valid", ys_log):
     YS[(int(m.group(2)), m.group(3))] = m.group(4)
