@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 20:36Z (L11 52a7fab): (beta3) for the top wall proved, the tight case, with margin
+- lines/L11/topwall_beta3.py, NOTES sec. 4.1. Proves that every top-wall hexagon lies strictly below the seam, {eta < f(xi)}, for all unit intervals.
+  - All top-wall hexagons of [n, n+1] lie in the root wall container.
+  - The seam is strictly 1-Lipschitz (L10 Thm 1(d)), so each exact seam point gives a cone lower bound for f. Each roof piece of the container is certified to lie under one such cone.
+  - Normalised by lam^k, everything is affine in eps = (mu/lam)^k = tau^(-2k). eps = 1 ([-1,0]) is checked exactly, and eps in [0, tau^-2] by 1D Bernstein, which covers every n.
+- Margins:
+  - Smallest normalised margin 0.038.
+  - Worst real hexagon to depth 12: the top hexagon of [-1,0], whose vertex (0.3956, 0.2089) sits against f = 0.2504.
+  - A mutation test (z_ab raised by 0.06) fails as it should.
+- Orchestrator rerun: exit 0, log identical.
+- (beta3) is now proved for both walls.
+- Remaining open inputs:
+  - Y-side (II): the S3 corner on the j <= -3 piece, which depends on the container's shape at S(b), plus the unit-interval part;
+  - Y (2);
+  - (alpha_Y) and (alpha_P).
+
 ## 2026-12-12 20:33Z (L10 2625b25): (beta3) for the left wall proved; the S3 corner sits at a non-real parameter point
 - (beta3), left wall, all n: [proved by interval arithmetic], lines/L10/leftwall_beta3.py, NOTES sec. 12.
   - Left-wall hexagons of [c, c'] lie in [Dv/3, Dv] x (v_c, v_c'), and f(x) <= X(c1)/2 for x <= S_xi(c1).
