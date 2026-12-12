@@ -1,3 +1,39 @@
+# L3 summary (one page)
+
+**Question.** Does the exact seam system (brief 3.6: per Farey pair the P-side and Y-side contact laws, plus walls, centre, corner)
+determine beta without the legacy constant-tau ansatz?
+
+**Answer.** Yes, as far as tested numerically: the unseparated system lands on the constant-tau tree and
+**beta = 0.188939231201 = (1 + 2tau - tau^2)/(2(1 + tau^2))**, ratio 1.36279413987, lambda = 0.5199592250, where tau is the real
+root of 2t^3 - t^2 - 3t - 2 (1.714805916734).
+
+1. **What recur.py assumed [derived].** In X = xi+eta, Y = xi-eta the two exact laws per Farey pair are equivalent to
+   a cross law and a sum law. th(r,t,s) parametrises the per-coordinate law, a shared t is exactly the cross law, and split_eqs is
+   additivity. The legacy "separation" (separate X and Y laws) is extra: it involves int(xi^2+eta^2), which no piece formula
+   contains, so no contact or wall condition can imply it. Without it there is 1 free parameter per split.
+2. **Constant tau [derived].** It is an exact solution of the unseparated system for every interval ratio r and aspect ratio rho
+   (sympy: e2 is proportional to 2t^3 - t^2 - 3t - 2), with closed-form splits sigma_X, sigma_Y. Linearisation:
+   dt_parent = 0.0919409 (dt_L + dt_R) for all r and rho, so it is locally the unique bounded solution. The free parameter is fixed by
+   existence of the infinite tree, not by a new law.
+3. **Free-t solver [numerical].** `seam_solver.py`: t free on every node of depth-d Farey trees, arbitrary leaf closure, exact node
+   relation solved bottom-up, walls/centre/corner hard. Known-answer tests pass (`tests.py`). For leaf closures t = 0.8 ... 10 and
+   random, beta converges geometrically (x0.184 per level) to the value above. Spread at d = 10 is |d beta| <= 4e-9 and
+   |d lambda| <= 1e-9 (final_spread.txt). Starts t = 1.3, tau, 2.5 and corner depth N = 20..60 agree to 1e-12. **No run landed on a non-tau solution:
+   no beta differs from the closed form by more than 4e-9, and that residual is closure error decaying with d.** Box-image test: any
+   solution with node t in [0.5, 20] has t = tau (root deviation 0.32 -> 7e-5 over d = 1..6). This is evidence, not a proof. It is
+   consistent with L3c's finding of discrete second roots only at near-degenerate rho ~ 1 nodes with effect < 1e-8. My bottom-up
+   solver uses nearest-root continuation and never selected them.
+4. **Data [measured].** Caps follow h(W+1) + O(1) (residuals -0.10..0.64, no trend; the brief's 1.3629 fit was not reproducible).
+   Beta measurements sit a constant 1.5-2.5 cells below the model (O(1/W)). Per-interval t drifts toward tau with W, and the cross law
+   holds to 0.3%.
+5. **Not derived by L3.** The wall laws (hold in the data to 2.5e-5), the centre conditions, and completeness of the local system.
+
+Files: `seam_solver.py`, `tests.py` (+`tests_output.txt`), `run_convergence.py` (`convergence.txt`), `run_robust.py`
+(`robust.txt`), `adversarial.py`/`adv_wide.py` (`adv_*.txt`), `node_lin.py`, `sym1.py`, `sym2.py`, `upmap.py`, `greedy.py`,
+`measure_t.py`, `compare_B.py`, `final_spread.txt`. Detailed log below.
+
+---
+
 # L3 running log: self-consistent seam solver
 
 Labels: **[D]** derived (argument given, checked numerically), **[M]** measured, **[N]** numerical evidence
