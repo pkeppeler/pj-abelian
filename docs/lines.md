@@ -17,9 +17,9 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | 1851a34: gasket pieces match data; true patch shapes open; next: local-min test (is u the local min of its model pieces?), then finite-depth super/subsolutions via Lemma M with domains |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 9f750fe merged: 111 theorems, CI green (run 49004369240); tree_of_intervals composed; next: U >= B, then T4 |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | f8d579d merged: 124 theorems, CI green (run 49005308221); U >= B unconditional; next: T4 |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 7e03ecd: Lemma M', Corollary U (finite-depth upper bound), lower bound needs identification; next: identification interface spec, walls/corners continuity, centre line, K_L limit |
-| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | new: degenerate-side Apollonian construction (seam and wall gaps), for identification |
+| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | ad2962d: seam is a strict 1-Lipschitz graph, continuous, monotone X and Y (proved); next: seam gap fill |
 
 ---
 

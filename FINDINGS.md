@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:47Z (L10 ad2962d, milestone 1; L8 f8d579d CI green): the seam is a strict 1-Lipschitz graph (proved)
+
+* (Proved, L10 sec. 1.2, for the constructed seam) In rotated coordinates X = S_xi + S_eta, Y = S_xi - S_eta, the
+  seam is defined by X(-n) = X0 lam^n, Y(-n) = Y0 mu^n and the mediant rule X(m) = X(a) + sX(r) dX,
+  Y(m) = Y(a) + sY(r) dY with sX = tau^2(r+tau+1)/((r+tau)K), sY = 1 - sX(1/r), K = tau^2+tau+1, r = k_b/k_a.
+  All of sX, 1-sX, sY, 1-sY lie in (0, 1 - mu) = (0, 0.8232) (positive-coefficient certificates; checked here
+  independently: sX in (0.51996, 0.82318), sY in (0.17682, 0.48004) over r in [1e-12, 1e12]). Hence every Farey
+  increment of X and of Y is positive and shrinks by <= 0.8232 per level: X, Y extend to continuous strictly
+  increasing functions (Hoelder >= 0.20), with exact corner self-similarity X(c-1) = lam X(c), Y(c-1) = mu Y(c).
+  **Since dX, dY > 0, |dS_eta| = |dX - dY|/2 < (dX + dY)/2 = dS_xi**: the seam is the graph eta = f(xi) of a strict
+  1-Lipschitz f on [0, 1/2] with f(0) = 0, f(1/2) = beta; length <= sqrt2/2; the constant 1 is sharp. This settles
+  checklist item 3 / P5 for the seam (no longer numerical). Matches L6's seam code to 2.5e-16.
+* (Numerical, L10) Chord slopes concentrate at +-1 with depth (fraction with |slope| > 0.9: 0.18, 0.50, 0.69, 0.81 at
+  depths 4, 8, 12, 16). Conjecture: f' = +-1 a.e. (dX, dY mutually singular). Not needed for Theorem I.
+* (Proved here, exact) The lower end of the sX range is lam: lam = tau^2/(tau^2+tau+1), so lam = tau^2 mu. The
+  resultant of 2t^3 - t^2 - 3t - 2 and l(t^2+t+1) - t^2 in t is exactly 7l^3 - 10l^2 + 11l - 4 (sympy), and the
+  values agree to 1e-42. So sX(r) -> lam as r -> inf and sX(0) = 1 - mu: the corner ratios are the extreme split ratios.
+* (Machine-checked, L8 f8d579d, CI run 49005308221 green) U >= B on every grid: 124 theorems, standard axioms.
+
 ## 2026-12-12 17:46Z (L9 1509095/9a1f8cb, L8 f8d579d): the identification theorem as one checklist; U >= B in Lean
 
 * (Proved, L9 sec. 4.0) **Theorem I (identification).** Let u* be built on the top-left quadrant and reflected, with
