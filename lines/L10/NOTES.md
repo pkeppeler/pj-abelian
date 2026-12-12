@@ -1078,3 +1078,72 @@ j = 0, 1). The 2 open ones (S3 for g_RR as s -> 0, and for g_LL as s -> 1) are e
   cross(u, g_RR - B) = a2(q) r^2 + O(r^3) and a2 < 0 on the real pieces (exact formula in 12.4). L11 measures 0.019 s^2.
 * L11 is recertifying them on the new covering. The s^2 factor is exact, so the quotient has a positive s = 0 edge.
 The mirror (g_LL, s -> 1) is the same with Q = tau^5 between j = 2 and j = 3.
+
+### 12.6 Critical reading of L11 NOTES 4.2 ("(2) for the Y side")
+
+Inputs used below (all certified by L11 on the real covering, for every node by the (s, q) family plus induction):
+(N1) nesting: U_L, U_R and Z lie in U_mu (3.7 (ii));
+(N2) interior-disjointness: Z, U_L, U_R pairwise, via separating lines; so any two of them meet only on their boundaries (3.7 (iii));
+(N3) S1-S4 (sec. 12.5);
+(N4) unit intervals: int U(I_n) misses U(I_m) for m != n (135-degree cone nesting, 3.6/3.7: U(I_n) lies in S(-n-1) + cl C, and
+     U(I_m), m > n, lies in S(-n-1) + C^c, with C open; similarly at S(-n) for m < n); the root contacts of I_n lie in no other
+     unit container (4.4);
+(N5) (iv): every unit container lies in {eta > 0} and in {xi < 1/2}, except the vertex S(0) for n = -1;
+(N6) (iii): the root contact z^Y(I_n) has eta < f(xi). L11 writes "strictly below the seam" meaning smaller eta (eta points
+     down); this wording should be fixed.
+Also L10 11.5 (a): R ∩ ∂Z = the three contacts. And U = closure of int U for every container (simple polygons).
+
+(c) Seam points lie in containers [proved, from (N1)]. For a node [a, b], S(a) and S(b) are vertices of U_[a,b]. Every Farey
+    c in [a, b] is an endpoint of some descendant node, hence S(c) is in U_desc, which lies in U_[a,b] by (N1). An irrational
+    c in [a, b] is a limit of Farey points of [a, b], S is continuous (Thm 1) and U is closed, so S(c) is in U_[a,b] too.
+    So S([a, b]) is in U_[a,b]. (L11 3.6 states this in one line; this is the full version.)
+
+(b) R meets the child containers only at contacts [proved]: Z ∩ U_L lies in ∂Z ∩ ∂U_L by (N2). R is in Z and R ∩ ∂Z =
+    contacts (11.5 (a)), so R ∩ U_L is contained in the contacts of mu; same for U_R. This holds at every node and depth:
+    the certificate is over the whole (s, q) square, so every node is an instance.
+
+(a) Contacts are not seam points [proved, from (N1)-(N4)]. Let h be a contact of a node nu, say h = z_ab(nu) (every contact
+    is the root contact of exactly one node), and let c <= 0.
+    * c in [a_nu, b_nu]: c lies in the closed interval of a child of nu, so S(c) is in U_L(nu) or U_R(nu) by (c). By S1,
+      h is in neither, so h != S(c). This covers c = a_nu, b_nu, m_nu, and irrational c.
+    * c in the same unit interval I_n but outside [a_nu, b_nu]: follow the chain from the root node of I_n down to nu. Let
+      lambda be the last node on it whose closed interval contains c, kappa its child toward nu, and kappa' the other child.
+      Then c is not in cl(kappa), c is in kappa', and S(c) is in U_kappa' by (c).
+      - If nu = kappa, then h is z_am or z_mb of lambda: S2.
+      - If nu is a child of kappa, then h is a grandchild contact of lambda: S4.
+      - Otherwise h is a grandchild contact of some node nu' strictly inside kappa's subtree. By S3, h is in int U_nu', which
+        lies in int U_kappa (N1). int U_kappa misses U_kappa', because the two have disjoint interiors (N2) and U_kappa' is the
+        closure of its interior.
+      In every case h is not in U_kappa', which contains S(c).
+    * c in another unit interval I_m: S(c) is in U(I_m) by (c). If h is a root contact of I_n (z_ab, z_am, z_mb of the
+      root), then (N4, 4.4) gives h not in U(I_m). Otherwise h is a grandchild contact of a node of I_n, so h is in
+      int U(I_n) by S3 + (N1), which misses U(I_m) by (N4).
+    * Integer c = -n (the junction): c is an endpoint of both I_{n-1} and I_n, so it falls under the first or second case for
+      contacts of either interval, and under the third for all others. The corner c -> -inf is not a point of the domain.
+
+(i) Fills avoid the seam [proved]. Let R be the fill of node nu and S(c) a seam point. By (a), R's contacts are not S(c).
+    Other points of R lie in int Z, which is in int U_nu (N1).
+    * If c is in [a_nu, b_nu], S(c) is in U_L ∪ U_R, and R meets these only at contacts (b).
+    * If c is in the same unit interval but outside, then with lambda, kappa, kappa' as in (a): int U_nu is in int U_kappa,
+      which misses U_kappa', and U_kappa' contains S(c).
+    * If c is in another unit interval: int U(I_n) misses U(I_m) (N4).
+
+(d) Component step [proved, with one small certified input missing, see GAP]. R is convex, hence connected.
+    * R is in {eta > 0} by (N5).
+    * R is in {xi < 1/2}: points of R other than contacts are in int Z, which is in int U(I_n). That lies in {xi < 1/2}
+      because U(I_n) is in {xi <= 1/2} and touches the line only at the vertex S(0). Contacts are in U and are not S(0) by
+      (a), since S(0) is a seam point.
+    * So S(0) causes no problem: no fill contains it.
+    The seam is the graph of a continuous f on [0, 1/2] with f > 0 on (0, 1/2] (Thm 1 (d), 11.1 (E3)). So
+    {0 < xi < 1/2, eta > 0} minus the graph has exactly the two components {0 < eta < f(xi)} and {eta > f(xi)}.
+    * Each fill lies in one of them, by (i) and connectedness.
+    * The fills of I_n form a connected union: a parent fill and its chain child fill both contain the shared contact.
+    * The union contains the root contact, which is in {eta < f} (N6). So every fill of I_n is in {0 < eta < f(xi)}.
+    GAP (small): the argument needs R to lie in {xi > 0}, so that it sits in the strip where f is the boundary. (N5) as
+    stated gives eta > 0 and xi < 1/2 but not xi > 0. Numerically every container and hexagon vertex has
+    xi >= 0.950 S_xi(a) of its own node (depth 7 on the first 7 unit intervals), but this is not certified. Fix: add
+    "all octagon vertices of every unit container have xi > 0" to yside2_parts.py, the same affine-in-eps vertex check as
+    (N5). Alternatively the left-hand container vertices could be bounded by S_xi(a) - (something) using the cone at
+    S(-n-1), but the cone (0, 135 deg) allows xi to decrease, so it does not suffice alone.
+Also: L11 4.2's status header still says "one input open (S3)"; with 12.4/12.5 recertified, only the xi > 0 vertex check
+above remains.
