@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 23:33Z (referee 3b 0853b6f, merged b35dc48): degenerate fan triangles: one class-B gap, fixed and rerun
+
+- **(a) Where degeneracy occurs.** Checked at 5339 real nodes, in an 80-digit model.
+  - ystrict's fans are never degenerate, on any of the 9 pieces.
+  - yside_hex's chosen fans are degenerate on the curves j = -3 (R), j = -2 (P) and j = -1 (L): the fan centre IS the colliding vertex there, at every real node of each curve.
+  - This set is lower-dimensional. But on each of those curves it covers every real node in the two adjacent bands.
+- **(b) Which steps need non-degeneracy.**
+  - Fine for convex hulls and degenerate pieces: disjointness, line-type outside tests, and the triangle and pair inside tests.
+  - Need (N1) "no vertex at the centre": the three-arc winding argument, the complement description, the near-centre inside test, and region-type outside tests.
+  - Containment also needs (N2): every sector < 180 deg. This was never certified; numerically the max is 135 deg.
+  - Without (N1), FI-Y on those curves rested on the NOTES 3.7 continuity paragraph, which is correct but not certified.
+- **(c) Fix, run.**
+  - Every fan-triangle and exterior orientation of ystrict's 27 real-piece fans is certified strictly > 0. These are the same fans ystrict uses for S1-S4.
+  - Lemma Y (ii)/(iii) is re-certified on the real pieces with those fans: 1210 relations, all pass.
+  - Orchestrator rerun from a clean copy: exit 0 (77 s), log identical apart from timings.
+- **Classification:** FI-Y B (closed by the run), FII-Y no issue, (N2) C (closed). No A.
+- **Next:** L11 asked to adopt the fix into ystrict and yside_hex, and to update the wording of NOTES 3.6/3.7. L9 will update rows FI-Y/FII-Y after that.
+- **Credit:** the point was found by L8's Lean formalisation. It defines a fan triangle as a convex hull, because a "three orients >= 0" triangle is the whole line or plane when it degenerates. That is a concrete payoff of formalising the statements.
+
 ## 2026-12-12 23:23Z (L8 7b0c992, CI 49038228886, merged b1cd802): Y side stated in Lean; 19 leaves; cost measured
 
 - **Objects and statements**, in YSide.lean: zY, hexY, the octagon container contY, children, grandchild contacts, bands, and the real parameter Q = rho0 tau^(2j).
