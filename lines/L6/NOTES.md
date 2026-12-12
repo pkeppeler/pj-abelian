@@ -3,6 +3,62 @@
 Conventions as in `docs/brief.md`. B(x) = x(x - W - 1) (the band), v = U - B (odometer of
 Le Borgne-Rossin, v_id >= 0). Lattice units unless stated; continuum xi = x/(W+1), eta = y/(W+1).
 
+## 0. Summary of L6 (status: DONE)
+
+**Proved (proofs written out in the cited sections):**
+* **Lower bound, obstacle relaxation (sec. 1).** v_id >= v_obs. Exact int64 certificates give cap(W) >= depth(W) at
+  W = 150, 300, 600, 1200. Continuum value: cap/W -> 0.5907, ratio >= 1.1814.
+* **Lower bound, integrality relaxation K_L (sec. 5).** dxx + ceil(dyy) <= 3. Certified at W = 50..300, giving
+  cap(W) >= 101, 135, 202 at W = 150, 200, 300 (measured 103, 137, 205). **Per-W rigorous ratio lower bound 1.3417
+  in the limit.** The limit value 0.6708 rests on converged numerics.
+* **Upper bound ratio <= sqrt 2 (sec. 3).** LB-R construction, re-derived and machine-checked. Structural obstructions
+  (sec. 3.1) explain why simple explicit constructions cannot beat it: min-gluing never repairs a wall condition, and
+  integer t = 3 pieces share no C^1 seams.
+* **Best bracket: 1.3417 <= ratio <= 1.4142.** Measured 1.3629.
+* **Gamma-bar (sec. 2).** It is a union of translated negative cones {A <= M(z_C) + (1 + r_C/2) I}, and its convex hull
+  is {t <= 3}. So no convex relaxation beats the obstacle bound.
+* **P3 (sec. 10.1), exact in Fractions.** All 1467 Ford pieces, the integer pieces and the 8 gaskets have Hessians on
+  dGamma_3; every one is a Descartes circle of the band packing.
+
+**Numerically supported (verified data, not proofs):**
+* **Continuum Gamma-bar problem (sec. 4).** The monotone wide-stencil scheme reproduces cap = 0.6812-0.6814 vs 0.68147
+  measured, h^2 + beta^2 = 1/2, and the pillar regime. Under exact Gamma-bar, u >= band comes out with no obstacle imposed.
+* **u* closed form (sec. 7).**
+  * Seam, Ford, wall and gasket pieces were reconstructed from the L3/L7/L10 laws.
+  * The integer wall law is selected: consistency windows shrink to {0} by about x0.1 per level (sec. 7.5-7.7).
+  * The left-wall family is consistent, and only P_0 touches the band at the cap corner (sec. 7.8).
+* **C2 (sec. 10.2).** Corner rescaling R^n converges at rate exactly mu/lam = 0.3401.
+* **P1b (sec. 10.3).** The barrier sandwich holds for all 113 pieces on their matched cells; the worst margin is 1.9e-3.
+* **v_d, Lemma M' min construction.**
+  * Corner-free window (sec. 12-13): coverage 0.9997, no undercut, top of supp(v - b) = h.
+  * Full quadrant with L10's exact contact chains and LPS hexagons (sec. 15):
+    * W = 4800: coverage 0.9988, min(v - u) -0.37/L, 0 undercut cells, (W) interior margin 0.925.
+    * W = 7200: coverage 0.9990, min(v - u) -0.44/L, 0 undercut cells, (W) interior margin 0.933.
+    * Top of supp at the centre: 0.68132 and 0.68116, vs h = 0.68140.
+  * Overshoot (sec. 17): v - u > 1/L on 3.6% / 5.1% of the quadrant. In continuum units the excess is
+    W-independent: 3.7% / 4.0% of the area has excess above 2e-4, and the maximum is 1.45e-3 / 1.48e-3.
+    It sits in a few large acute gaps where v is the parents' min, the largest at xi 0.2-0.33, eta 0.42-0.59.
+    "v matches u" therefore holds on the Ford, wall and band patches, not inside unfilled acute gaps.
+* **L10's patch outlines (sec. 14).** For seam gap (-1, 0), 99.65% (P) and 99.98% (Y) of the data-labelled cells lie
+  inside the predicted outlines, and every outlier is within 3 cells.
+* **Cusp at S(-1/2) (sec. 16).** Y is smooth and wide at S. The P cusp is **inconclusive**: after erosion correction,
+  the wedge slope is 0.31 at W = 4800 and 0.20 at W = 7200, which two widths cannot resolve. The earlier p ~ 2 is withdrawn.
+
+**Failures and withdrawn claims:**
+* No explicit supersolution beats sqrt 2. The spline route gets stuck at the LB-R fixed point (sec. 8).
+* K_L at W = 400/600 stalled and was stopped.
+* The first wall-family "inconsistency" (sec. 7.2) was a root-finding artefact and is withdrawn (sec. 7.4).
+* The vertical-crease kink reading is withdrawn.
+* L10's (G3) disc is not usable as a domain: it undercuts by 12.6/L.
+
+**Caveats on the v_d results:**
+* (W) is checked numerically, not certified exactly, on domain boundaries.
+* Chain polygon edges are straight.
+* The construction is truncated: corner levels at 8-9; wall and seam depth at 4.
+* The first LPS gasket level inside acute gaps is not added (sec. 17).
+* About 0.1% of cells are uncovered: near (0.49, 0.34) and at r < 0.005 from the corner.
+* All v_d results are at two widths only.
+
 ## 1. Obstacle-relaxation lower bound (milestone 1)
 
 ### 1.1 Statement (proved)
@@ -988,3 +1044,27 @@ falling to 0 as W grows. The data are compatible with the cusp, with a lattice s
 but do not establish it. Two W values cannot tell slope -> 0 from slope -> c > 0.
 Status: Y smooth at S is supported. P cusp is not confirmed and not refuted. The previously quoted p of about 2 is withdrawn.
 Deciding it would need W = 9600+ or a direct comparison of P's boundary with the predicted tangency curve.
+
+## 17. Overshoot of v_d: area where v - u > 1/L (orchestrator's last item)
+
+From the saved full-quadrant v_d - u grids of sec. 15 (same runs: W = 4800, 8 levels; W = 7200, 9 levels;
+units 1/L; quadrant grid, stride 3 / 4). Fractions are of the whole quadrant (xi in (0, 1/2], eta in (0, 3/4]).
+
+| W | v - u > 1/L | > 2/L | > 5/L | continuum excess > 2e-4 | > 5e-4 | > 1e-3 | > 2e-3 | max excess (continuum) |
+|---|---|---|---|---|---|---|---|---|
+| 4800 | 0.0361 | 0.0176 | 0.0018 | 0.0373 | 0.0134 | 0.0022 | 0 | 1.45e-3 |
+| 7200 | 0.0513 | 0.0301 | 0.0074 | 0.0399 | 0.0143 | 0.0024 | 0 | 1.48e-3 |
+
+* The lattice-unit fraction grows with W. The continuum-unit fractions and the maximum are stable across W,
+  so the overshoot is a genuine O(1) continuum gap error, not a finite-size effect.
+* It is concentrated in 4 (W = 4800) or 7 (W = 7200) connected regions. The larger ones are:
+  * xi 0.20-0.33, eta 0.42-0.59: area 0.026 / 0.033, max 1.5e-3;
+  * xi 0.31-0.41, eta 0.39-0.47: area 0.008 / 0.012, max 8e-4;
+  * xi 0.36-0.43, eta 0.13-0.18: area 0.002 / 0.005, max 4.8e-4;
+  * xi 0.11-0.13, eta 0.23-0.26: max 2.8e-4.
+
+  These are the bright acute-gap triangles of vd_full_7200.png, where v is the parents' min.
+* **First LPS gasket level inside each acute gap: not done.** Adding it means building the gasket pieces in every
+  acute hexagon (P and Y side, all levels), splitting each hexagon into the child's domain and the three new
+  sub-gaps, and rerunning. That is more than the one-hour budget, so I skipped it per the instruction. How much it would shrink the
+  overshoot is not measured.
