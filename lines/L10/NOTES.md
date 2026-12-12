@@ -707,3 +707,38 @@ labels:
 * Y_{-1/2}: 99.98% of 30651 cells inside, at most 1 cell outside.
 * Piece values minus u on the patches: -0.24..-0.18/L (P) and -0.25..-0.23/L (Y). This is the uniform finite-size offset.
 * All 4041 curvature-12 gasket cells (4/3, 3/4, -1/2) lie inside the predicted fill region of (-1, -1/2, 0).
+
+## 10. Two items for the LPS referee (docs/referee_C1.md)
+
+### 10.1 Theorem 6 (LPS chord rule for every Farey contact triangle)  [proved]  (`chord_rule.py`)
+
+For every Farey triple (a, m, b), in each family (P, Y, wall), every edge of the contact triangle is parallel to the
+half-angle line l^{1/2}(c_G - c_i) of the parent i whose two contacts it joins. Here G is the inner Soddy circle of
+the triple and c the packing centre (A - B, 2C). Proof: normalise k_a = 1, k_b = r, k_m = 1 + r, a = 0 (Farey triples are
+similar up to this, and the shape identity of Theorem 2 is in these units). Then:
+* G is rational: curvature 4(k_a^2 + k_a k_b + k_b^2), using the identity
+  k_a^2 k_m^2 + k_m^2 k_b^2 + k_b^2 k_a^2 = (k_a^2 + k_a k_b + k_b^2)^2 for k_m = k_a + k_b. P side: centre
+  (7/(4(r^2+r+1)), (2r+1)/(r^2+r+1)) and radius 1/(4(r^2+r+1)), tangent to all three circles (exact residual 0).
+* |c_G - c_i| = rho_G + rho_i is rational, so the half-angle direction (|w| + p, q) of w = c_G - c_i is rational.
+* The cross product of each edge of T(r) (Theorem 2; Y side: coordinate swap) with the corresponding half-angle
+  direction is identically 0 in r (sympy).
+* Walls: the centres are those of the P side shifted by (-2, 0), so the identity is the P one.
+The scalar factors c Lam_P, c Lam_Y (either sign), Dw/(3(1+r)) do not affect parallelism. Together with Theorem 2 (which
+is exact modulo the cubic), the chord rule is exact on our contacts. This makes sec. 6.1 (i) [proved]. The referee's
+route (LPS Lemma 7.5 / Obs. 2.6 applied to the proved C^1 matching at non-collinear contacts) gives the same conclusion
+independently.
+
+### 10.2 Convexity of the filled region R = Z minus the outer degenerate triangles  [proved, given LPS Thm 5.5]
+
+R is bounded by the three Apollonian arcs gamma_i (outer piece i's arc from x_j to x_k). By Thm 5.5 the tangent angle along
+each gamma_i is monotone, and its end tangents are the hexagon sides x_j c_i and c_i x_k. So gamma_i lies in the outer
+triangle (x_j, c_i, x_k), and traversed from x_j to x_k its tangent turns monotonically by pi - angle(c_i) in the same
+rotational sense as the traversal of the hexagon. At each contact x_k the two arcs are tangent to the two perpendicular
+hexagon sides (Theorem 5: right angles), so the corner of R there has interior angle pi/2 and exterior turn pi/2, in the
+same sense. Total turning of ∂R = sum_i (pi - angle(c_i)) + 3 pi/2. The hexagon's angles sum to 4 pi = 3 (pi/2) +
+sum_i angle(c_i), so sum_i angle(c_i) = 5 pi/2 and the total turning is 3 pi - 5 pi/2 + 3 pi/2 = 2 pi. So ∂R is a
+simple closed curve (the three arcs meet only at the contacts, LPS Def. 5.6 remark) whose tangent direction turns
+monotonically through exactly 2 pi, with all corner angles <= pi. Such a curve bounds a convex region. Hence R is convex.
+(The same argument with the outer degenerate triangles added back gives the convexity of Z, LPS Thm 7.1.) Lemma T uses
+only that R, i.e. the closed fill, is a compact set bounded by the three arcs, and that it is connected. Convexity is
+used only in the 9.2 step "fill ∩ l = {z}", where R in Z is enough.

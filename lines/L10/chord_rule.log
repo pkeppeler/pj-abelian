@@ -1,0 +1,10 @@
+identity k_a^2 k_m^2 + k_m^2 k_b^2 + k_b^2 k_a^2 - (k_a^2 + k_a k_b + k_b^2)^2 = 0
+P inner Soddy circle: centre [7/(4*(r**2 + r + 1)), (2*r + 1)/(r**2 + r + 1)] radius 1/(4*r**2 + 4*r + 4)  tangency residuals: [0, 0, 0]
+  P: edge z_am-ab parallel to half-angle line of c_G - c_a: cross product = 0
+  P: edge z_mb-ab parallel to half-angle line of c_G - c_b: cross product = 0
+  P: edge z_mb-am parallel to half-angle line of c_G - c_m: cross product = 0
+Y inner Soddy circle: centre [-7/(4*r**2 + 4*r + 4), (2*r + 1)/(r**2 + r + 1)] radius 1/(4*r**2 + 4*r + 4)  tangency residuals: [0, 0, 0]
+  Y: edge z_am-ab parallel to half-angle line of c_G - c_a: cross product = 0
+  Y: edge z_mb-ab parallel to half-angle line of c_G - c_b: cross product = 0
+  Y: edge z_mb-am parallel to half-angle line of c_G - c_m: cross product = 0
+walls: centres differ from P by the constant (-2, 0), so all differences and the inner circle shift together: same result as P.
