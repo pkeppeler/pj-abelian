@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 178 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 189 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -57,7 +57,7 @@ Lean v4.21.0 release tarball was downloaded directly and linked with `elan toolc
 | **`Ustar_ge_B`** | **`B(x) <= Ustar(x, y)` on the grid, for every W, H** |
 | `band_rows'`, `integrality_lemma'` | `band_rows` and the L6 integrality lemma with the LB-R hypothesis discharged |
 
-With `identity_char`, the only remaining unformalized link in phase B is FSC-free <=> recurrent.
+Phase B has no remaining hypotheses: see `sandpile_identity` and `band_of_twos_iff` below.
 
 ### T4, the exact switch theorem (`SandpileL8/Switch.lean`): proved, unconditional (L9 NOTES secs. 1.2-1.4)
 
@@ -89,12 +89,25 @@ So "switch ratio = 2 lim c(W)/W" is a theorem about `Ustar`, and only the link `
 | `identity_unique` | any integer `V`, zero off the grid, with `Lap V <= 3` and `Lap V` FSC-free, equals `Ustar` |
 | **`identity_char`** | `e` is the unique stable FSC-free configuration of the form `Lap V` (V integer, 0 off grid), i.e. in the class of 0 |
 
-Reading: with "recurrent" = FSC-free, `e` is the sandpile identity. The equivalence FSC-free <=> recurrent (the
-Majumdar-Dhar burning theorem) is not formalized (tier 2).
+### Tier 2, Dhar's burning test (`SandpileL8/Burning.lean`): proved, unconditional
+
+| theorem | content |
+|---|---|
+| `beta`, `LegalFrom`, `Burns` | burning test: some ordering of all grid sites, each toppling exactly once, is legal for `s + beta` (each site has value `>= 4` when it topples) |
+| `burn_returns` | after the burn the configuration is `s` again (`s + beta + Lap 1_G = s`) |
+| `legal_no_fsc`, `fsc_legal`, **`burns_iff_fscFree`** | Dhar's theorem (grid): `Burns s <=> FSCFree s` |
+| `identity_burns` | `e = Lap Ustar` passes the burning test |
+| `redLap`, **`e_equiv_zero`** | `e = redLap Ustar` on the grid: `e` is in the image of the reduced Laplacian over Z (equivalent to 0) |
+| **`sandpile_identity`** | `e` is stable, passes the burning test, and is equivalent to 0. It is the unique such configuration: any stable `Lap V` (V integer, 0 off grid) passing the burning test equals `e` |
+| `lap_Ustar_symm`, **`band_of_twos_iff`** | in the identity, a band row (`Ustar = B`) made of 2s exists iff `H >= 2c(W) + 3` |
+
+So the grid side is now a formal statement about the identity of the sandpile group of the `W x H` grid, with c(W)
+the cap of the least half-strip function. Caveat on definitions: `Burns` asks for a legal order in which every site
+topples exactly once. That this equals "the stabilisation of `s + beta` topples every site exactly once" is the abelian
+property (least-action principle), which is not formalized. `Burns` is the form the burning algorithm actually checks.
 
 Not formalized:
-* FSC-free <=> recurrent (burning test / Markov-chain recurrence). It is the only step between `identity_char` and
-  "`e` is the sandpile identity".
+* Markov-chain recurrence (skipped on request). The abelian property / least-action principle.
 * Le Borgne-Rossin `U >= B`: no longer a hypothesis for `Ustar` (`Ustar_ge_B`, `band_rows'`, `integrality_lemma'`).
 
 ## Phase C (`SandpileL8/Seam.lean`): local seam statements, all proved; seam laws are hypotheses
