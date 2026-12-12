@@ -89,3 +89,4 @@ import SandpileL8
 #print axioms SandpileL8.centre_closure
 #print axioms SandpileL8.centre_wall
 #print axioms SandpileL8.switch_ratio_of_seam
+#print axioms SandpileL8.law_param

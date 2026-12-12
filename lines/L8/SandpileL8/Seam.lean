@@ -163,6 +163,42 @@ theorem tree_unique {ι : Type*} (L R : ι → ι) (t : ι → ℝ) (h1 : ∀ i,
   have := eq_zero_of_abs_le_pow (by norm_num) (by norm_num) (fun n => hn n i)
   linarith
 
+/-! ## L3c sec. 8.1 step 1: every interval obeying the law has a parameter `t ≥ 1` -/
+
+/-- **Law manifold (L3c step 1).** If an interval's normalised mean `A1 ∈ (0,1)` and variance
+`V ≥ 0` satisfy the (symmetric / separated X) interval law `r A1^2 - (1 - A1)^2/r = 2 V`, then
+`t := r A1/(1 - A1)` satisfies `t ≥ 1`, `A1 = t/(t + r)` and `V = r (t^2 - 1)/(2 (t + r)^2)`.
+So `t < 1` cannot occur: it would force `V < 0`. -/
+theorem law_param {r A1 V : ℝ} (hr : 0 < r) (h0 : 0 < A1) (h1 : A1 < 1)
+    (hlaw : r * A1 ^ 2 - (1 - A1) ^ 2 / r = 2 * V) (hV : 0 ≤ V) :
+    1 ≤ r * A1 / (1 - A1) ∧ A1 = (r * A1 / (1 - A1)) / (r * A1 / (1 - A1) + r) ∧
+      V = r * ((r * A1 / (1 - A1)) ^ 2 - 1) / (2 * (r * A1 / (1 - A1) + r) ^ 2) := by
+  have hb : (0:ℝ) < 1 - A1 := by linarith
+  have hb0 : (1 - A1) ≠ 0 := hb.ne'
+  have hr0 : r ≠ 0 := hr.ne'
+  have htr : r * A1 / (1 - A1) + r = r / (1 - A1) := by
+    field_simp; ring
+  have hA : A1 = (r * A1 / (1 - A1)) / (r * A1 / (1 - A1) + r) := by
+    rw [htr]; field_simp
+  have hVe : V = r * ((r * A1 / (1 - A1)) ^ 2 - 1) / (2 * (r * A1 / (1 - A1) + r) ^ 2) := by
+    have hV2 : V = (r * A1 ^ 2 - (1 - A1) ^ 2 / r) / 2 := by linarith
+    rw [hV2, htr]
+    field_simp
+    ring
+  refine ⟨?_, hA, hVe⟩
+  -- r (t^2 - 1) = 2 V (t + r)^2 ≥ 0 and t > 0
+  set t := r * A1 / (1 - A1) with ht
+  have htpos : 0 < t := div_pos (mul_pos hr h0) hb
+  have hden : 0 < 2 * (t + r) ^ 2 := by positivity
+  have hmul : V * (2 * (t + r) ^ 2) = r * (t ^ 2 - 1) := by
+    rw [hVe, div_mul_cancel₀ _ hden.ne']
+  have hnn : 0 ≤ r * (t ^ 2 - 1) := by rw [← hmul]; positivity
+  have hsq : 0 ≤ t ^ 2 - 1 := by
+    by_contra hc; push_neg at hc
+    have := mul_neg_of_pos_of_neg hr hc
+    linarith
+  nlinarith
+
 /-! ## L3c sec. 8.1 steps 2-3: the node equation from the interval law
 
 An interval with denominator ratio `r` splits at its mediant into a left child (ratio `1 + r`,
