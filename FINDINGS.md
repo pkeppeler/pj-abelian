@@ -2,6 +2,24 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L4): literature
+
+Full report: `docs/literature.md` (5 local PDFs read in full; arXiv and aimsciences were unreachable, so
+several items are from search snippets and marked as such).
+* No source describes the square-to-band transition, a ratio near 1.36 or a cap near 0.68 W.
+* **Closest rigorous framework: Pegden-Smart, "Stability of patterns in the Abelian sandpile",
+  Ann. Henri Poincare 21 (2020), arXiv:1708.09432** [snippets]: least integer function with Laplacian
+  <= cutoff (cutoff 3 = identity, our characterisation). They prove the continuum limit on the unit square
+  for cutoff 2 (explicit piecewise-quadratic, Sierpinski-like) and say Sportiello's ansatz would give the
+  cutoff-3 (identity) square case. Sportiello announced the limit shape on squares (ICERM 2015), no
+  written version found.
+* Kaiser, arXiv:2612.11003 (Dec 2026, unrefereed): the central 2-square on even squares has side a positive
+  fraction of the box; exact size open (cf. L5's 0.4170 W).
+* Melchionna (DCDS 2022): identity scaling limit only on ellipses matched to a single LPS peak (no seams).
+* No proof that U/W^2 converges on squares or rectangles; no closed form for Apollonian curves (LPS Problem 2);
+  no Minkowski ?-function link; Le Borgne-Rossin's p > 2q split bound is the only rectangle theorem.
+* Needed in full text: Pegden-Smart 1708.09432, Kaiser 2612.11003, Sportiello's ICERM slides.
+
 ## 2026-12-12 (merge 1): L1 solver, L3c closed, L5 structure
 
 * **L1 (verified).** Quarter-symmetric solver `lines/L1/qid.c` (mirror transfers, quarter burning test,
