@@ -23,7 +23,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | ba8b694 merged: NOTES status headers current; idle pending referee 3b |
 | R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0 + follow-up f20a996, merged): no class A; B1-B3, C1-C5 closed (L10 d2f1c69, L9 dc9eec2) |
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | referee 3b: certificate scripts vs objects (PROOF sec. 7 item 2) |
-| L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | side line: Apollonian curves = de Rham trisection (exact), regularity, closed form via ?(x), is the seam a de Rham curve |
+| L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | 8633ac6 merged: tasks 1-3 done (exact de Rham identification; Stern/? closed form; regularity); task 4 (seam as de Rham curve) in progress |
 | L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | literature (unrestricted-network env): Apollonian closed form, de Rham regularity, prior art for the switch ratio, Lean certificate tooling and Jordan curve theorem |
 
 ---

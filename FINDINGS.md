@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:38Z (L12 8633ac6): regularity of Apollonian curves and the closed form, written out
+
+- Status: proved by L12, not refereed. Scripts `t2_regularity.py` and `t3_closed_form.py` rerun by the orchestrator: PASS.
+- Spot check by the orchestrator with its own exact LPS recursion: gamma(2^-n) = (1 - (n+1)/3^n, 3^-n) for n = 3, 5, 8.
+- Key lemma: the depth-n arc over the Farey interval [p/q, p'/q'] has l1-length exactly (q + q') 3^-n. The Minkowski measure gives that arc 2^-n.
+- Regularity (normal frame; the statements are affine-invariant):
+  - C^1 and strictly convex.
+  - The tangent's modulus of continuity is of exact order 1/log(1/delta), so it is not Hoelder for any exponent.
+  - Curvature is +inf at every dyadic point and at a.e. tangent direction, 0 at arclength-a.e. point, and finite and nonzero NOWHERE, even one-sided. So no arc is analytic or algebraic.
+  - Arclength is singular w.r.t. LPS's parameter (the Minkowski measure). The proof is a supermartingale certificate with Lyapunov bound 0.39646 < log(3/2) = 0.405. The margin is thin but the bound is rigorous as written.
+- Closed form: y(t) = lim 3^-n sum_{j < t 2^n} s(2j+1), x(t) = y(1 - t); the tangent is (-(1-u), u) with u = ?^{-1}(t).
+  - Matches the IFS at depth 22 to 8e-62 (mpmath).
+  - Proved negative: y is not phi(t) or phi(?^{-1}(t)) for any absolutely continuous phi.
+- Novelty: unknown. The literature line has the exact list of items to check (incl. Northshield's Monthly article on Stern's sequence, and de Rham 1947/1957).
+
 ## 2026-12-12 21:35Z (L12 d5b13bc, orchestrator check): Apollonian curves = de Rham trisection, proved; explicit closed form via Stern's sequence and Minkowski's ?
 
 - [proved, L12 NOTES sec. 1; `lines/L12/t1_identity.py` PASS, exact to n = 10] For every n, the level-n LPS triangles are (mid(V_{i-1} V_i), V_i, mid(V_i V_{i+1})), where V = T^n(2p1 - c, c, 2p2 - c) and T is trisection corner-cutting. The proof is four linear identities per triple. The limit follows because edge lengths are <= (2/3)^n.
