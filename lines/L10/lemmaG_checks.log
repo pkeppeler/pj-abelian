@@ -1,0 +1,23 @@
+E1: lam/(1-lam) + t/(t+1) - t = 0 ; mu/(1-mu) + 1/(1+t) - 1/t = 0 ; (t X0 - Y0/t)/2 - 1/2 = 0
+h = I_xi(0) = 0.681397069933028; w_0 = I_eta(0) = 0.500000000000003
+E3: over Farey points of [-6,0] (depth 15): min S_eta = 6.805e-03 (> 0), max S_eta = 0.253827 (< h)
+B1 top wall [-1,0] (in its own swapped frame for 'left'): min margin into (w_a, w_b): 5.307e-06; min margin into [Dw/3, Dw]: -4.790e-13  (both >= 0 up to rounding)
+B1 top wall [-2,-1] (in its own swapped frame for 'left'): min margin into (w_a, w_b): 3.410e-06; min margin into [Dw/3, Dw]: -2.413e-13  (both >= 0 up to rounding)
+B1 left wall [-1,0] (in its own swapped frame for 'left'): min margin into (w_a, w_b): 9.100e-06; min margin into [Dw/3, Dw]: -6.596e-13  (both >= 0 up to rounding)
+B1 left wall [-2,-1] (in its own swapped frame for 'left'): min margin into (w_a, w_b): 4.081e-06; min margin into [Dw/3, Dw]: -4.491e-13  (both >= 0 up to rounding)
+B2 seam-P [-1,0]: min margin into (S_xi(a), S_xi(b)) over all triples: 1.843e-05; min (eta(z_ab) - eta): 0.000e+00
+B2 seam-P [-2,-1]: min margin into (S_xi(a), S_xi(b)) over all triples: 4.657e-06; min (eta(z_ab) - eta): 0.000e+00
+B2: eta(z^P_(n,n+1)) = 0.448919 lam^k + 0.053368 mu^k, k = -n-1; max residual of the fit over n = -1..-7: 2.1e-16; value at n = -1: 0.50229 < h
+left-wall box n=-1: v_n=0.323177 Dv=0.358220 X(c)/2=0.296738 at c=-41/76: below seam: True
+left-wall box n=-2: v_n=0.162536 Dv=0.160641 X(c)/2=0.152270 at c=-1042/659: below seam: True
+left-wall box n=-3: v_n=0.083539 Dv=0.078997 X(c)/2=0.077580 at c=-729/281: below seam: True
+left-wall box n=-4: v_n=0.043265 Dv=0.040274 X(c)/2=0.040047 at c=-3328/921: below seam: True
+left-wall box n=-5: v_n=0.022465 Dv=0.020799 X(c)/2=0.020760 at c=-1855/402: below seam: True
+left-wall box n=-6: v_n=0.011676 Dv=0.010790 X(c)/2=0.010783 at c=-865/154: below seam: True
+left-wall box n=-7: v_n=0.006070 Dv=0.005606 X(c)/2=0.005605 at c=-3613/546: below seam: True
+left-wall box n=-8: v_n=0.003156 Dv=0.002914 X(c)/2=0.002914 at c=-8219/1079: below seam: True
+left-wall box n=-9: v_n=0.001641 Dv=0.001515 X(c)/2=0.001515 at c=-5696/661: below seam: True
+left-wall box n=-10: v_n=0.000853 Dv=0.000788 X(c)/2=0.000788 at c=-6357/661: below seam: True
+left-wall box n=-11: v_n=0.000444 Dv=0.000410 X(c)/2=0.000410 at c=-10957/1032: below seam: True
+Y unit-interval strip [-1,0]: xi+eta in [0.36187, 0.68873] vs (X(n), X(n+1)) = (0.35822, 0.68894)
+Y unit-interval strip [-2,-1]: xi+eta in [0.18816, 0.35822] vs (X(n), X(n+1)) = (0.18626, 0.35822)
