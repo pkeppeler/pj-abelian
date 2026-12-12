@@ -1,0 +1,6 @@
+Q_left - Q/t^2  == 0 for all t: True
+Q_right - t^2 Q == 0 for all t: True
+rho_0 = 0.774246584668099; log_{tau^2} rho_0 = -0.237219465810721 (not an integer)
+numerical check, depth 10 on [-3, 0]: max |Q/(rho_0 tau^(2j)) - 1| = 3.50e-09
+min over j of |1 - Q|/(1 + Q) = 0.127239
+interval: rho_0 in [0.77424658466809321251391384616793954, 0.7742465846681029015459543853787373], tau^-2 in [0.34007135618564446538964173295208185, 0.34007135618564525801472279100247415]; certified tau^-2 < rho_0 < 1: True
