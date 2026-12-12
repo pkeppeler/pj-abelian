@@ -928,3 +928,26 @@ sector of the chain fill, back to rho_a. Near z, J_am consists of A1 (-rho_m) an
 the sector between them that contains the chain fill. The sector of fill(a, m, b) is across the ray rho_a, hence not in
 int J_am. It is also not in int J_mb (same argument at z_mb) and not outside J_ab (it borders alpha_1(a) from the side
 that A1 enters). So it is in D.
+
+### 11.5 Reduction of the fill-level input (orchestrator's proposal, checked)
+
+Claim. "Closed fills of distinct triples meet only at shared contacts" (used by Lemmas T and G) follows from:
+(I) hexagons Z of distinct triples have disjoint interiors (all families, all unit intervals);
+(II') contacts of different contact pairs are different points (injectivity);
+(a) R ∩ ∂Z = {x1, x2, x3} for every fill R.
+Proof: R ⊂ Z, and by (I) Z ∩ Z' ⊂ ∂Z ∩ ∂Z' (convex sets with disjoint interiors). So by (a), R ∩ R' is contained in
+contacts(t) ∩ contacts(t'), which by (II') consists of shared contacts. []
+(a) [proved, given LPS Thm 5.5]: each of the six sides x_j c_i, c_i x_k of Z is a side of exactly one outer triangle
+(x_j, c_i, x_k). gamma_i lies in that triangle, is tangent to its two sides at x_j, x_k, and is strictly convex (tangent angle
+alpha/2 strictly monotone), so it meets those sides only at x_j, x_k. The rest of R (the contact triangle and the regions between
+chords and arcs) meets ∂Z only at the x_i.
+(II') status:
+* [proved] seam-P and both walls. Farey intervals are nested or interior-disjoint. Disjoint intervals: their contacts lie in
+  disjoint open strips (xi in (S_xi(c), S_xi(d)) for seam-P, since the contact xi is the mean of the strictly increasing S_xi;
+  (w_c, w_d) for the walls, by B1). Nested intervals: every child contact has strictly smaller eta than the parent's z_ab
+  (seam-P: H eta-offsets -(2r+1), -(r+2) < 0 with Lam_P > 0; walls: heights Dw strictly decrease).
+* [open] seam-Y within the family: no monotone coordinate (z^Y has eta = mean of S_eta, which is not monotone; offsets flip
+  with sign Lam_Y).
+* [open] cross-family (seam-Y vs top wall, seam-P vs left wall) away from z_{n,n+1}.
+With this, the tangent-ray clause of (1b) is no longer used anywhere: the one-sided directions at contacts (9.1, B4, 11.4)
+come from the closed forms of Theorem 5.
