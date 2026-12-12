@@ -648,10 +648,23 @@ are adjacent right-angle sectors.
 
 ### 9.2 Lemma T, revised: (G2c-side) => (G4)  [proved, given LPS (A) and (G2c-side)]
 
-The single input from L11:
-(G2c-side) closed hexagons of distinct Farey triples meet only at shared contacts, and every P-side (Y-side) hexagon
-lies in the open P side {0 < xi < 1/2, eta > f(xi)} (resp. Y side {eta < f(xi)}), f the seam graph (Theorem 1).
-For the walls: in {eta > 0} (top), {xi > 0} (left).
+The single input from L11 (wording corrected per orchestrator 18:29Z; adjacent hexagons may share a segment of the
+common tangent ray at a shared contact, e.g. Z(-1,-1/2,0) and its P-side chain children share segments of length
+0.037 and 0.065, as 9.1 predicts):
+(G2c-side) (1a) hexagons Z of two Farey triples with no shared contact are disjoint (closed);
+(1b) hexagons with a shared contact z have disjoint interiors, and their intersection lies on a tangent line through z
+     (l_m in the child-cusp pattern, l_a in the parent-cusp pattern);
+(2)  every P-side (Y-side) hexagon lies in the open P side {0 < xi < 1/2, eta > f(xi)} (resp. {eta < f(xi)}), with f the
+     seam graph (Theorem 1). Walls: {eta > 0} (top), {xi > 0} (left).
+Step from hexagons to closed fills [proved, given LPS Thm 5.5 (A)]: a fill F lies in its hexagon Z, and F meets the
+line l through a contact z only at z. Reason: Z is convex with an edge on l (its corner at z has a side on l), so the only
+points of Z on l form the edge [z, apex]. The arc of F tangent to l at z is an Apollonian curve, strictly convex
+(tangent angle alpha/2 strictly monotone), so it touches l only at z. The other two arcs lie in their outer triangles
+and the contact triangle. Those are spanned by vertices of Z that are not on l, plus z, so they meet l at most in z.
+Hence by (1b) two closed fills sharing z meet exactly in {z}, and by (1a) closed fills without a shared contact are
+disjoint. This is the 'closed fills meet only at shared contacts' statement (G2c) used in sec. 7.4. The Jordan curve J_ab
+and the theta-curve cuts of sec. 7.4 / below use only closed fills (arcs lie in closed fills), never hexagons. Hexagons
+enter only through (2), to place fills on their side of the seam, and through (G3) for diameters.
 
 Changes to sec. 7.4, step (iii):
 * A1, A2 inside J_ab. J_ab lies in the closed P side: the Gammas lie in hexagons, and the seam arc is on the graph. Take
@@ -683,3 +696,49 @@ Theorem 4 is short exact algebra, Lean-ready:
 * Then Q = rho_0 t^{2j} != 1 for every integer j: if j >= 0, Q >= rho_0 > t^{-2}... precisely: for j = 0, Q = rho_0 < 1;
   j >= 1, Q >= rho_0 t^2 > 1; j <= -1, Q <= rho_0 t^{-2} < 1.
 Theorem 5 (apexes) and Theorem 3 (wall recursion) are also finite rational algebra.
+
+### 9.4 Data check of the model patch outlines (L6, lines/L6/NOTES.md sec. 14 on claude/line-L6-bounds)  [num]
+
+The outlines of sec. 6.3 (no fitted inputs) were tested by L6 against the verified W = 7200 identity, window-8 Hessian
+labels:
+* P_{-1/2}: 99.65% of 324319 matched cells lie inside the outline, the rest at most 2.8 cells outside; 93.6% of the interior
+  is labelled (window erosion, cusp at S(m)). Predicted extent xi [0.2693, 0.4472], eta [0.2323, 0.3688]; data cells
+  xi [0.2726, 0.4415], eta [0.2386, 0.3673].
+* Y_{-1/2}: 99.98% of 30651 cells inside, at most 1 cell outside.
+* Piece values minus u on the patches: -0.24..-0.18/L (P) and -0.25..-0.23/L (Y). This is the uniform finite-size offset.
+* All 4041 curvature-12 gasket cells (4/3, 3/4, -1/2) lie inside the predicted fill region of (-1, -1/2, 0).
+
+## 10. Two items for the LPS referee (docs/referee_C1.md)
+
+### 10.1 Theorem 6 (LPS chord rule for every Farey contact triangle)  [proved]  (`chord_rule.py`)
+
+For every Farey triple (a, m, b), in each family (P, Y, wall), every edge of the contact triangle is parallel to the
+half-angle line l^{1/2}(c_G - c_i) of the parent i whose two contacts it joins. Here G is the inner Soddy circle of
+the triple and c the packing centre (A - B, 2C). Proof: normalise k_a = 1, k_b = r, k_m = 1 + r, a = 0 (Farey triples are
+similar up to this, and the shape identity of Theorem 2 is in these units). Then:
+* G is rational: curvature 4(k_a^2 + k_a k_b + k_b^2), using the identity
+  k_a^2 k_m^2 + k_m^2 k_b^2 + k_b^2 k_a^2 = (k_a^2 + k_a k_b + k_b^2)^2 for k_m = k_a + k_b. P side: centre
+  (7/(4(r^2+r+1)), (2r+1)/(r^2+r+1)) and radius 1/(4(r^2+r+1)), tangent to all three circles (exact residual 0).
+* |c_G - c_i| = rho_G + rho_i is rational, so the half-angle direction (|w| + p, q) of w = c_G - c_i is rational.
+* The cross product of each edge of T(r) (Theorem 2; Y side: coordinate swap) with the corresponding half-angle
+  direction is identically 0 in r (sympy).
+* Walls: the centres are those of the P side shifted by (-2, 0), so the identity is the P one.
+The scalar factors c Lam_P, c Lam_Y (either sign), Dw/(3(1+r)) do not affect parallelism. Together with Theorem 2 (which
+is exact modulo the cubic), the chord rule is exact on our contacts. This makes sec. 6.1 (i) [proved]. The referee's
+route (LPS Lemma 7.5 / Obs. 2.6 applied to the proved C^1 matching at non-collinear contacts) gives the same conclusion
+independently.
+
+### 10.2 Convexity of the filled region R = Z minus the outer degenerate triangles  [proved, given LPS Thm 5.5]
+
+R is bounded by the three Apollonian arcs gamma_i (outer piece i's arc from x_j to x_k). By Thm 5.5 the tangent angle along
+each gamma_i is monotone, and its end tangents are the hexagon sides x_j c_i and c_i x_k. So gamma_i lies in the outer
+triangle (x_j, c_i, x_k), and traversed from x_j to x_k its tangent turns monotonically by pi - angle(c_i) in the same
+rotational sense as the traversal of the hexagon. At each contact x_k the two arcs are tangent to the two perpendicular
+hexagon sides (Theorem 5: right angles), so the corner of R there has interior angle pi/2 and exterior turn pi/2, in the
+same sense. Total turning of ∂R = sum_i (pi - angle(c_i)) + 3 pi/2. The hexagon's angles sum to 4 pi = 3 (pi/2) +
+sum_i angle(c_i), so sum_i angle(c_i) = 5 pi/2 and the total turning is 3 pi - 5 pi/2 + 3 pi/2 = 2 pi. So ∂R is a
+simple closed curve (the three arcs meet only at the contacts, LPS Def. 5.6 remark) whose tangent direction turns
+monotonically through exactly 2 pi, with all corner angles <= pi. Such a curve bounds a convex region. Hence R is convex.
+(The same argument with the outer degenerate triangles added back gives the convexity of Z, LPS Thm 7.1.) Lemma T uses
+only that R, i.e. the closed fill, is a compact set bounded by the three arcs, and that it is connected. Convexity is
+used only in the 9.2 step "fill ∩ l = {z}", where R in Z is enough.

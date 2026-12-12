@@ -4,6 +4,35 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:37Z (L10 b0735cc, L8 6e55bd5 pending CI): chord rule proved exactly; R convex; Lam_Y and hexagons in Lean
+
+* **L10 Theorem 6 [proved]** (NOTES sec. 10, `chord_rule.py`): the LPS chord rule holds for every Farey triple, on the P side, Y side and walls. Direct algebra: normalise k_a = 1, k_b = r. The inner Soddy circle is rational, with curvature 4(r^2+r+1) and P-centre (7/(4(r^2+r+1)), (2r+1)/(r^2+r+1)). |c_G - c_i| is rational, so the half-angle direction is rational. Each edge of T(r) is exactly parallel to its half-angle line. This independently confirms the referee's Lemma 7.5 route, and moves PROOF 4.4(i) off any numerical input.
+* **Convexity of R [proved given LPS Thm 5.5]** (NOTES 10.2): the arcs have monotone tangent angle, the corners are right angles (Thm 5), and the total turning is exactly 2 pi, so R is convex.
+* **L8 6e55bd5** (240 theorems, CI pending). `Lambda.lean`: the Q recursion, Lam_Y = dX(rt+1)(1 - Q), Lam_P = dX(rt+1)(1 + Q), and **rho0 = 2 + tau - tau^2 exactly**, with tau^-2 < rho0 < 1 and `lamY_ne_zero` at every node. `Hexagon.lean`, with the LPS tangent rule as a stated definition: the half-angle directions are rational for Farey neighbours; the apexes; exact right angles; area H(r) = 3(r^2+r+1) = (3/2) area T(r). Not yet: the Y and wall versions of Thm 5, and the disc bound.
+
+## 2026-12-12 18:35Z (referee): independent check of the LPS citations
+
+A fresh agent read LPS arXiv 1208.4839v2 directly and checked PROOF.md's citations C1(a)-(f). Report: `docs/referee_C1.md`, scripts `analysis/referee/`.
+* **Normalisation correct.** Two LPS printing traps are avoided: the rotated Ford formula in Sec. 4, and the A^- typo in Sec. 2.2.
+* **(a), (b), (c), (d): OK.** Fixes: cite LPS Annals 2017 for Thm 1.2 (GAFA only quotes it), read cl Gamma as cl(P-down), and note that convexity of the fill region R is derivable but not stated by LPS.
+* **(e) Thm 7.2: missing step, claim true.** "The fill matches our outer pieces" needs two things. (i) The contact triangle is forced up to translation and real scaling, and here that is automatic: by LPS Lemma 7.5 / Obs. 2.6, C^1 matching at three non-collinear contacts forces the LPS shape, since the only other root for Ford triples is collinear (`roots2.py`). (ii) C^1-matched quadratics are unique up to a common affine function. This turns L10's [num] chord-rule check into a proof route.
+* **(f): overstated, harmless.** "4/21" is an unproved remark; LPS prove a universal kappa.
+* Confirms the earlier correction: "gap inside its contact triangle" contradicts LPS Sec. 7.2 / Lemma 7.4. Rows of PROOF.md that used it must cite the hexagon version (L10 secs. 8-9). Rigorous bound: apex height <= (3/8) edge.
+* LPS text defects noted: Lemma 7.4 constants, the A^- typo, the rotated Ford formula. We use arXiv v2, not the published GAFA text.
+* Sent to L9 (fold into PROOF.md) and L10 (prove the LPS shape from C^1 matching; one-line convexity of R).
+
+## 2026-12-12 18:30Z (L6 a4a70c9, L9 c26d0ad, L10 03cbfd8/98b89c4, L8 a6fb65c pending CI): predicted patch outlines confirmed by data; hexagon-to-fill step written
+
+* **L6 sec. 14:** L10's predicted patch outlines for seam gap (-1, 0), built from contact points and the LPS curve recursion only, are confirmed by the W = 7200 identity at lattice resolution. 99.65% of P_-1/2's 324k cells lie inside the predicted outline, and the rest are at most 2.8 cells out. Y_-1/2: 99.98%, at most 1 cell out. All 4041 curvature-12 gasket cells lie inside L10's fill region. Together with sec. 13, the constructed u* matches the identity in values and in patch geometry wherever tested.
+* **(G2c-side) restated** in L10 9.2 and L9 PROOF 6.1 as (1a)/(1b)/(2), with the hexagon-to-fill step. Z is convex with an edge on the tangent line l at z (l_m for a child cusp, l_a for a parent cusp). The fill arc tangent to l is strictly convex (LPS Thm 5.5), so closed fills sharing z meet exactly in {z}. L10 checked that J_ab, the arcs and the theta-curve cuts use only closed fills. Hexagons enter only through (2) and the diameter bound (G3).
+* **L8:** 432ba34 (L10 Theorems 2-3) is CI green. a6fb65c (225 theorems) adds Theorem 3's branch selection: branch '+' gives eta* = w_a - w_b < 0. It contains 206e5e5 (Burns caveat closed); CI is pending for both.
+
+## 2026-12-12 18:30Z (L11, interim, no commit): convex containers cannot close the Y side
+
+* At reachable nodes the Y-side subtrees wrap around their endpoint. Node [-1, -1/2], m = -2/3: the left-child subtree spans 188 deg of directions around S(m), so its convex hull overlaps the right child's hull, and the right-child hull covers 2.2% of int T. Node [-1/2, 0]: 7.9%. In the normalised model, child hulls overlap at 269 of 381 nodes (depth <= 6). Mechanism: Y contacts approach S(m) horizontally (L10 2.3), and descendants with flipped Lam_Y (Q past 1) land on the other side of the chord. The actual triangles and hexagons remain disjoint (L10, depth 12). **This is a failure of the method, not of (G2).**
+* Next (agreed): non-convex containers. These are chain polygons through the exact contacts and apexes, truncated at depth k, closed off by the seam's 1-Lipschitz cone. L6 found these tight as domains (99.97% coverage, 0 undercut). Plus a breakdown by j, so that large |j| goes through the pure-mode argument. Wall and P side for hexagons come first.
+* Honest status: the Y side is the one place where the proof strategy is not yet known to close.
+
 ## 2026-12-12 18:29Z (L9 ba4336c; orchestrator check): main theorem conditional on one input; its exact form corrected
 
 * **L9 PROOF.md** (ba4336c): the Main Theorem (switch ratio = 2h = (tau^2 + 2tau - 1)/(tau^2 + 1)) is conditional on **one open input, (G2c-side)**, plus citations C1-C3 (LPS, CIL, Eilenberg). C4 (Dhar/abelian) is closed in Lean, merge pending CI. New sec. 6.1 states what L11 must deliver for each of the four families, with a checklist.

@@ -142,16 +142,16 @@ wall families; LPS fills of acute gaps; P0, Y0; band. The parameter h of the con
 | P1 corners | sup \|Du*\| bounded near the corners | [proved] for Ford and wall pieces. Fills: by covariance (no uniqueness needed, 4.3). C^{1,1} on the fundamental annulus is conditional on (G2c-side) | L10 6.5 (Prop. K: exact covariance u_n = u*[eps_n]), L9 NOTES 6.2 (Prop. C), 4.12 (Lemma B1) |
 | P1 walls | u* -> 0 on a dense set of wall points; Hessians bounded up to the walls | [proved] | L10 6.6 (touches dense, each touching piece has min 0); L10 6.5 (C1) |
 | P2 Farey contacts | gap = 0 at every contact | [proved] | L10 4.2 item 2a (L7 Lemma 4, exact moments; wall Thm 3) |
-| P2 acute gaps | C^1 across the fill | [cited C1(e)] + acuteness [proved] | LPS Thm 7.2; L10 Thm 2, Thm 3(c) |
-| P2 seam | Du* extends continuously to the seam | [proved given (G2c-side), C1(d)] | L10 2.4 (oscillation O(dX + dY) via (G3) [proved]) |
-| P2 walls | C^1 up to the walls | [proved given (G2c-side), C1(d)] | L10 3.2 |
+| P2 acute gaps | C^1 across the fill, matching the outer pieces | [proved, sec. 4.4] from C1(e) + LPS Lemma 7.5 / Obs. 2.6 / (7.6)-(7.7) + C^1 matching at non-collinear contacts (L10 2a) | sec. 4.4; LPS Thm 7.2 |
+| P2 seam | Du* extends continuously to the seam | [proved given (G2c-side), C1(d)] | L10 2.4 with the hexagon version of (G3) (L10 NOTES 8-9, Thm 5: diam Z = diam of contact triangle up to the outer triangles; contact angles exactly 90 deg, so apex height <= (3/8) edge) |
+| P2 walls, u* -> 0 at walls | C^1 up to the walls | [proved given (G2c-side), C1(d)] | L10 3.2, hexagon version (L10 8-9) |
 | P2-axis, eta = h | symmetric axis pieces; P0 - b = (eta - h)^2/2 | [proved] | L10 4.2 item 2e; L9 NOTES 4.13 |
 | P3 Ford / wall pieces | Hessian = centre of a band-packing circle (Ford circles tangent to x = 0, -2, 2) | [proved] that they are such centres (radius 1/k^2, tangent at 2p/k, Farey denominators); on dGamma_3 by [cited C1(a)] | L9 NOTES 4.11; L6 7(a) (1e-9 check) |
 | P3 integer pieces, band | elementary | [proved] (integer witnesses with a + b = 3; tr <= 3 lemma; diag(2,0) via T1 + T4) | L9 NOTES 4.6, 4.9, 4.5 (1a) |
-| P3 gasket pieces | Hessians on dGamma inside fills | [cited C1(e)] | LPS Thm 7.2 |
+| P3 gasket pieces | Hessians on dGamma inside fills | [cited C1(e)]: D^2 u = m(C), C in B, on each T_C; on dGamma by C1(a) | LPS Thm 7.2 |
 | P4 | piece entries <= \|c\| + 3, and a compact K avoids levels below -N_K | [proved] | L10 4.2 item 4 |
 | P5 | seam is a 1-Lipschitz graph; fill arcs are convex Apollonian curves; walls are segments | seam [proved] (L10 Thm 1); arcs [cited C1(b)]; that N' consists of exactly these is (G4) = Lemma T given (G2c-side) | L10 6.4 |
-| \|N'\| = 0 | unfilled area -> 0 | [proved given (G2c-side)] + LPS full measure inside fills [cited C1(f)] | L10 2.4, 3.2 |
+| \|N'\| = 0 | unfilled area -> 0 | [proved given (G2c-side)] + LPS full measure inside fills [cited C1(f)] | L10 2.4, 3.2 with hexagon areas (L10 8, `hexagon_area.py`) |
 | P6 | band below h, P0 above | [proved] by construction | L10 4.2 item 8 |
 
 ### 4.3 The LPS statements we actually use, and the Cor. 1.4 question
@@ -164,6 +164,7 @@ Our route uses LPS's **construction** of fills, not Cor. 1.4.
   packing, C^1-matched at the three contacts of an acute triangle, there is a piecewise-quadratic C^{1,1} function on
   the gap region Z (the convex hexagon of contacts and tangent apexes, right angles at the contacts) that matches the
   outer pieces to first order on dZ, with Hessians on the packing (Def. 5.7, Thm 7.1, Thm 7.2, Sec. 7.2 full measure).
+  (That the fill matches OUR outer pieces is not literally Thm 7.2; it is sec. 4.4.)
 * L10's Prop. K cited "fill uniqueness (LPS Thm 6.3 / Cor. 1.4)" for covariance. That is not needed: define the fill of
   the image gap as the image of the fill. R is a dilation composed with c -> c - 1, which maps the band packing to itself
   and preserves C^1 contact, so the image is a valid fill. (Agreed by the orchestrator 18:24Z and passed to L10.)
@@ -180,11 +181,34 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
   outer region next to Z (the degenerate Apollonian triangle between its arc and the two end tangents, Sec. 7.1) are
   the tiling statement (G4). They are not implied by the local data; L10 Lemma T (NOTES 9.2) derives them from
   (G2c-side) + LPS (A).
-* Region: the fill lives in the hexagon Z, not in the contact triangle (orchestrator's correction, LPS Def. 5.7, Thm 7.1,
+* Region: the fill lives in the hexagon Z, not in the contact triangle (orchestrator's correction, confirmed by the referee: LPS
+  contradict "gap inside its contact triangle", since the child vertices lie beyond it; LPS Def. 5.7, Thm 7.1,
   Sec. 7.2). L10 6.2 [num]: hexagons convex and pairwise disjoint to depth 12; orchestrator's
   `analysis/check_lps_hexagons.py`: the chord rule holds exactly with L10's contacts, hexagons disjoint to depth 8.
 
----------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------### 4.4 Matching LPS's fill to our outer pieces (the step the referee found missing)  [proved, given C1]
+
+Setting: an acute gap of our construction is bounded by three outer quadratics phi_a, phi_m, phi_b with Ford-triple
+Hessians (pairwise tangent circles of B), C^1-matched at the three contacts z_am, z_mb, z_ab. These are
+non-collinear: the contact triangle is c Lam T(r), nondegenerate by L10 Thm 2, Thm 3, and Lam_Y != 0 (L10 Thm 4).
+LPS Thm 7.2 provides a fill u_LPS on its own hexagon S, matching its own outer pieces u_0 of (7.1). We need a fill
+matching ours.
+* (i) **The contact triangle is forced (up to translation and real scaling, point reflection included).** By LPS Lemma 7.5
+  / Obs. 2.6, three quadratics C^1-matched at three non-collinear points p_1, p_2, p_3 have
+  D^2 phi_i = B^- + alpha_i q_i-perp (x) q_i-perp, with q_i = p_j - p_k and B^- corresponding to a Soddy circle of the
+  three Hessian circles. For a Ford triple the two Soddy "circles" are the inner circle G and the common tangent line.
+  The line root corresponds to a collinear configuration, excluded here. So B^- = G, and each edge p_j p_k is parallel to
+  l^{1/2}(c_G - c_i): this is LPS's chord rule, so our triangle is LPS's vertex triangle up to translation and real
+  scaling. Cross-checks: referee `roots2.py` (exactly two shapes, LPS's and the collinear one), `chord.py` (chord rule
+  to 1e-9 deg on both seam sides). This replaces L10 6.1's numerical chord-rule check as an input.
+* (ii) **Uniqueness of the outer data.** Given the vertices and the three Hessians, C^1-matched quadratics are unique
+  up to one common affine function (LPS (7.6)-(7.7)). So our (phi_a, phi_m, phi_b) = (u_0 pieces) + A for an affine A,
+  after the similarity of (i). Real scaling by s (including s < 0) maps C^{1,1} fills to C^{1,1} fills with the same
+  Hessians (D^2[s^2 u(x/s)] = D^2 u).
+* (iii) Hence u_LPS + A (transported by the similarity) is a C^{1,1} fill of our gap with Hessians m(C), C in B, matching
+  our outer pieces to first order on the boundary of R. That is P2 across acute gaps, and P3 for gasket pieces.
+
+---------------
 
 ## 5. What is proved unconditionally along the way
 
@@ -211,6 +235,9 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
   * P side: reduced to pure modes (L10 sec. 5).
   * Y side: discrete invariant Q = rho_0 tau^{2j} (L10 Thm 4) gives countably many 1-D families.
 
+**Pending small item (derivable, not counted as an open input):** convexity of the filled set R = Z minus the outer
+degenerate triangles (used by L10 Lemma T; not stated by LPS; L10 asked for the proof).
+
 **Closed since the first pass (for the record):**
 * O4 Lam_Y != 0 [proved, L10 Theorem 4, NOTES 7.1]: Q := rho(r + tau)/(r tau + 1) has Q_L = Q/tau^2, Q_R = tau^2 Q,
   so Q = rho_0 tau^{2j} with rho_0 = 0.7742 in (tau^-2, 1), Q != 1, |Lam_Y|/Lam_P >= 0.127239.
@@ -228,39 +255,66 @@ Notation:
     c_b = (r, -1), scaled and translated by the node's (dX, dY) data (Lam_P for P, Lam_Y for Y, Dw for walls).
 * f: the seam graph (L10 Thm 1).
 
-**Statement (G2c-side).** For each of the four families F in {seam-P, seam-Y, top wall, left wall}:
-1. (disjointness) for distinct Farey triples t != t' of F (any unit intervals, any depths), Z(t) cap Z(t') is empty
-   if t and t' share no contact point, and equals that single point if they share one (fill(a, m, b) shares z_ab with
-   its parent triple, z_am with (a, a (+) m, m) and z_mb with (m, m (+) b, b); no other pairs share a contact);
-2. (side) every Z(t) lies in the open region of its family:
-   * seam-P: {0 < xi < 1/2, eta > f(xi)} (below the seam, eta down);
-   * seam-Y: {0 < xi < 1/2, 0 < eta < f(xi)};
-   * top wall: {eta > 0};
-   * left wall: {xi > 0}.
+**Statement (G2c-side)** (corrected 18:29Z: closed hexagons of adjacent triples can share a boundary SEGMENT on the
+common ray, e.g. Z(-1,-1/2,0) and its left chain child share 0.037 of edge at hexagon size 0.13; this is forced by the
+adjacent right-angle sectors of L10 9.1). For each of the four families F in {seam-P, seam-Y, top wall, left wall}:
+* (1a) if Farey triples t != t' of F share no contact point, then Z(t) and Z(t') are disjoint as closed sets (any unit
+  intervals, any depths). The only sharing pairs are fill(a, m, b) with its parent (at z_ab), with (a, a (+) m, m)
+  (at z_am) and with (m, m (+) b, b) (at z_mb).
+* (1b) if t, t' share the contact z, then int Z(t) and int Z(t') are disjoint, and Z(t) cap Z(t') lies on the common
+  tangent line L_z through z (the shared ray of L10 9.1).
+* (2) every Z(t) lies in the open region of its family:
+  * seam-P: {0 < xi < 1/2, eta > f(xi)} (below the seam, eta down);
+  * seam-Y: {0 < xi < 1/2, 0 < eta < f(xi)};
+  * top wall: {eta > 0};
+  * left wall: {xi > 0}.
 
-   (Hexagons touching the seam or wall at a vertex would violate "strictly". Contacts are strictly inside, cusps sit at
-   seam points or wall touches, and those are not hexagon points.)
+**From hexagons to fills (the form Lemma T uses: closed fill regions meet only at shared contacts)** [proved, given
+(1a), (1b), C1(b), C1(d)]. Fills lie in their hexagons (C1(d)), so (1a) gives disjoint fills when there is no shared
+contact. Shared contact z:
+* Z(t) is convex with a corner at z, one of whose edges lies on L_z: L_z = l_m in the child-cusp case and l_a (the
+  parent's line) in the parent-cusp case, and both corners at z have an edge on L_z [proved, L10 NOTES 9.1-9.2, 03cbfd8]. So Z(t), and hence fill(t), lies in a closed half-plane of L_z; likewise for t'. By (1b),
+  fill(t) cap fill(t') lies in L_z.
+* fill(t) cap L_z is a convex set (a segment) containing z. It lies in the boundary of fill(t), since fill(t) is on
+  one side of L_z.
+* If it contained a point p != z, the boundary of fill(t) would contain the straight segment [z, p], i.e. the
+  boundary arc leaving z along L_z would contain a line segment. That arc is an Apollonian curve with strictly
+  monotone tangent angle (C1(b), LPS Thm 5.5), so it meets its tangent line L_z only at z. Contradiction.
+* So fill(t) cap L_z = {z}, and fill(t) cap fill(t') = {z}.
 
 Checks when L11's statement arrives:
 * it is about the hexagons Z, not the contact triangles;
 * it covers all depths and all unit intervals [n, n+1] (cross-interval disjointness included, as in Theorem W's strip
   argument);
 * both seam sides, with the Y side for all j in Q = rho_0 tau^{2j} (both signs of Lam_Y);
-* the "only at shared contacts" clause is in closed form (meeting exactly in the contact, not just disjoint interiors);
+* the hexagon clauses are (1a) closed disjointness without a shared contact and (1b) disjoint interiors plus
+  intersection on L_z with a shared contact. Do not ask for "meet only at the contact": that is false for hexagons. The
+  fill-level statement follows by the strict-convexity step above;
 * "strictly on its side" is open-region containment.
 
-**Cited (published, used as stated; we have the orchestrator's reading of the PDFs, not our own):**
-* **C1 Levine-Pegden-Smart, GAFA 2017 (arXiv 1208.4839):**
-  * (a) Thm 1.2: cl Gamma = P-down, i.e. cl Gamma = {t <= 2 + m(z)}. Hence the Hessian at the centre of a packing
-    circle is on dGamma (L9 NOTES 4.11, normalisation checked against four independent facts).
-  * (b) Thm 5.5 / Lemma 6.1: Apollonian curves have monotone tangent angle (convex), with end tangents and splitting
-    points as stated.
-  * (c) Prop. 2.8: C^{1,1} + D^2 u in dGamma a.e. => viscosity sense. We also have our own proof.
-  * (d) Def. 5.6-5.8, Thm 7.1: gap region = convex hexagon Z; outer pieces on degenerate Apollonian triangles.
-  * (e) Thm 7.2: the fill is piecewise quadratic, C^{1,1}, Hessians on the packing, matching the outer pieces.
-  * (f) Sec. 7.2: the fill has full measure (each child takes a fixed fraction, 4/21, of its gap).
-  * Caveat noted by the orchestrator: the printed Lemma 7.4 is internally inconsistent about beta / tr B (we do not use
-    Lemma 7.4).
+**Cited (published).** C1 has been **independently refereed** against the arXiv v2 text (fresh agent, `docs/referee_C1.md`,
+scripts `analysis/referee/`). We use arXiv 1208.4839v2, not the published GAFA version; numbering may differ.
+* **C1 Levine-Pegden-Smart, GAFA 2017 (arXiv 1208.4839v2), plus LPS Annals 2017 (arXiv 1309.3267) for (a):**
+  * (a) cl Gamma = cl(P-down), i.e. cl Gamma = {t <= 2 + m(z)} with m(z) = sup over circles C of B of
+    (r_C - |z - centre_C|). Stated as Thm 1.2 in GAFA and **proved in LPS Annals** (1309.3267). Hence the Hessian at the
+    centre of a packing circle is on dGamma. Referee: OK. Normalisation is checked in L9 NOTES 4.11; the referee
+    confirms M(a,b,c) and the Ford/wall circles in B.
+  * (b) Thm 5.5: Apollonian curves have strictly monotone tangent angle (strictly convex). Lemma 6.1 is the
+    medians/centroid statement; the splitting-point rule is the unnumbered paragraph after it. Referee: OK.
+  * (c) Prop. 2.8 (U open, u in C^{1,1}(U), D^2 u in dGamma a.e. => viscosity sense). LPS write out only the
+    supersolution half; we have our own proof of both (L9 NOTES 4.1). Referee: OK.
+  * (d) Def. 5.6-5.8, Thm 7.1, Sec. 7.2: Z = cl S is the convex hexagon, including the three outer degenerate
+    Apollonian triangles. The newly filled set is R = Z minus those triangles, bounded by three Apollonian arcs.
+    Referee: OK. **Convexity of R** (used by L10 Lemma T) is not stated by LPS; it is derivable, and L10 has been asked
+    for the one-line proof [pending, L10].
+  * (e) Thm 7.2: existence of SOME C^{1,1} function on cl S with D^2 u = m(C) on each T_C. **Matching our outer pieces
+    needs sec. 4.4** (referee: "missing step, claim true"; now written).
+  * (f) Sec. 7.2: the unfilled set shrinks geometrically, mu(V) >= kappa mu(R) for a universal kappa > 0, so the fill has
+    full measure. (The figure 4/21 is an unproved remark in LPS, and a fraction of the contact triangle; not used.)
+  * LPS text defects, all avoided here:
+    * printed Lemma 7.4 constants inconsistent (beta vs tr B; not used);
+    * Sec. 2.2 "A^-" should read A - (tr A - 2) I;
+    * the Ford formula in Sec. 4 is rotated (we use the referee's normalisation).
 * **C2 Crandall-Ishii-Lions 1992**, Lemma 3.1, Theorem 3.2, sec. 2 (jets); Lemma A.3 (Jensen), only if C1(c) is not used.
 * **C3 Federer 2.10.25** (Eilenberg's inequality): for E with H^1(E) < inf, the number of points of E on a.e. line in a
   fixed direction is finite. Standard geometric measure theory.
