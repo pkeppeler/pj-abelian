@@ -761,3 +761,61 @@ Accumulation point S(0) = (1/2, beta): the non-symmetric Farey pieces P_{-1/q}, 
 one point needs Du* continuous at S(0) from the quadrant, which is part of P2 (L10), with limit Du(Y0) = Du(P0)
 there. d_xi of Y0 vanishes on the axis, so Lemma S applies.
 eta = 3/4 lies inside the band (h < 3/4), where u* = b does not depend on eta. Nothing to check there.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 5. LPS-free lower bound: the K_L relaxation in the limit
+
+### 5.1 Setting (L6 sec. 5)
+
+K_L(n) = real functions U on Z^2 with U = 0 off G_n, U >= B on G_n, and at every p in G_n some integer k with
+dxx U(p) <= 3 - k and dyy U(p) <= k (axis second differences, sink values 0). Facts:
+* U_id is in K_L (it is integer with dxx + dyy = e <= 3, take k = dyy U_id; and U_id >= B by Prop. 1.1). [proved]
+* K_L is closed under pointwise min (same k at a point where the min is attained). Its elements satisfy
+  max(B, 2y(y - H - 1)) <= U <= 0: the zero function is in K_L with k = 0. For the lower bound, at a minimum of
+  U - 2y(y - H - 1): dxx U >= 0 and dyy U >= 4, so k >= 4 and dxx U <= -1, a contradiction. So second differences are
+  bounded on G_n, only finitely many k occur, and a decreasing sequence has a limit in K_L (pass to a subsequence with
+  constant k at each of the finitely many sites). Hence a least element U_L exists. [proved]
+* U_L <= U_id, so rows where U_L > B are rows where U_id > B: **c(W) >= c_L(W)** := last row with U_L > B. [proved]
+
+Continuum set: Gamma_L = {A = (a, b, c) : a + ceil(b) <= 3}, c free. Gamma_L is closed and downward closed
+(a' <= a, b' <= b), and G2 holds for it with the same proof.
+
+### 5.2 Theorem T1_L (convergence, obstacle form)  [proved, modulo CIL as in 2.6]
+
+u_{L,n}(zeta) := n^-2 U_L(round(n zeta)) -> u_L uniformly on cl Omega (rho = 3/2), where u_L is the unique continuous
+function with u_L = 0 on dOmega, u_L >= b, which is a viscosity supersolution of "D^2 u in Gamma_L" in Omega and a
+viscosity subsolution of "D^2 u not in int Gamma_L" in {u_L > b}.
+
+Proof (changes from sec. 2 only).
+* Barriers: max(b_n, 2 eta(eta - (H_n + 1)/n)) <= u_{L,n} <= 0, so u^* = u_* = 0 on dOmega (b < 0 but the max -> 0).
+* Supersolution (local, no compactness lemma needed): if phi touches u_* from below at x0, then at the discrete minimum
+  points x_k of U_L - n^2 phi(./n), dxx U_L(x_k) >= dxx[n^2 phi(./n)](x_k) = a_k and dyy U_L(x_k) >= b_k, where
+  (a_k, b_k) -> (a, b) = the diagonal of D^2 phi(x0) (Taylor). With the k of U_L at x_k: a_k <= 3 - k and b_k <= k,
+  so a_k + ceil(b_k) <= 3. In the limit a + ceil(b - eps) <= 3 for every eps > 0, i.e. D^2 phi(x0) - eps I is in
+  Gamma_L for every eps; closedness gives D^2 phi(x0) in Gamma_L. Also u_* >= b.
+* Subsolution in {u^* > b}: if phi touches u^* from above at x0 with u^*(x0) > b(x0) and A = D^2 phi(x0) is in
+  int Gamma_L, pick eps, k with a + 2 eps <= 3 - k and b + 2 eps <= k. The competitor
+  Phi(x) = U(x_k) - 1 + n^2[phi(x/n) - phi(x_k/n)] + eps|x - x_k|^2/2 is real-valued (no rounding needed), and its
+  axis second differences are <= a + 2 eps and b + 2 eps near x_k for n large, with the same k. As in 2.5,
+  Phi > U on the annulus. min(U, Phi) stays >= B where Phi < U, because there U >= B + c n^2 (u^*(x0) > b(x0)) while
+  U - Phi <= O(eta' n^2) with eta' small. So min(U, Phi) is in K_L and is smaller at x_k, a contradiction.
+* Comparison (obstacle version): as in 2.6. At the doubling maximum, ubar(z_a) > u_eps(z'_a) + s/2 >= b(z'_a) - eps Q + s/2,
+  so for eps, a small, ubar(z_a) > b(z_a), and the subsolution condition applies there. The rest is unchanged.
+  Uniqueness and convergence follow as in 2.6. []
+
+### 5.3 Consequence
+
+**liminf c(W)/W >= h_L := top(u_L - b)** (the liminf argument of 3.2 applied to U_L: any point with u_L - b > 0 forces
+U_L > B, hence U_id > B, on that row for n large). Also c_L(W)/W -> h_L: the barrier lemma 3.1 works verbatim in K_L
+(T has dxx = 0 <= 3 - 1 and dyy <= 1 = k).
+
+Value: L6's K_L computation is exactly the discrete problem U_L (their monotone scheme at N = W + 1, lattice units),
+with h_L (centre column, sub-grid) = 0.67010, 0.67081, 0.67087, 0.67085, 0.67079 for W = 50 .. 300, and certified
+discrete depths 67/101, 100/151, 134/201, 201/301 rows. With T1_L these numbers are now known to converge to the
+continuum h_L, so the numerically supported statement is **switch ratio >= 2 h_L ~ 1.3417, using no LPS input**.
+Status: the inequality liminf c/W >= h_L is [proved]; the value h_L ~ 0.6708 is [num]. To make it a rigorous number,
+one needs a subsolution certificate for the K_L obstacle problem: s <= 0 on dOmega, s usc, with D^2 not in int Gamma_L
+where s > b, so s <= u_L and h_L >= top(s - b). Here int Gamma_L's complement is explicit ({a + ceil(b) >= 3} union
+{b integer, a + b >= 2}), so a piecewise-quadratic max-type s (Lemma M' mirror) is a finite exact check with no LPS.
+[open; a natural next task for L6's K_L code]
