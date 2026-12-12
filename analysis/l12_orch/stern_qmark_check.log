@@ -1,0 +1,4 @@
+n=4: Stern formula True; ?(u)=k/2^n at all 16 dyadic points True
+n=8: Stern formula True; ?(u)=k/2^n at all 256 dyadic points True
+n=11: Stern formula True; ?(u)=k/2^n at all 2048 dyadic points True
+PASS

@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:35Z (L12 d5b13bc, orchestrator check): Apollonian curves = de Rham trisection, proved; explicit closed form via Stern's sequence and Minkowski's ?
+
+- [proved, L12 NOTES sec. 1; `lines/L12/t1_identity.py` PASS, exact to n = 10] For every n, the level-n LPS triangles are (mid(V_{i-1} V_i), V_i, mid(V_i V_{i+1})), where V = T^n(2p1 - c, c, 2p2 - c) and T is trisection corner-cutting. The proof is four linear identities per triple. The limit follows because edge lengths are <= (2/3)^n.
+- [proved by L12; checked independently by the orchestrator with its own code, exact rationals, n = 4, 8, 11: `analysis/l12_orch/stern_qmark_check.py`] Take the frame c = 0, p1 = e1, p2 = e2.
+  - gamma(k/2^n) = e1 + 3^-n sum_{j<k} (v_j + v_{j+1}), with v_j = (-s(2^n - j), s(j)) and s = Stern's diatomic sequence.
+  - At gamma(t) the tangent has u = y'/(y' - x') = ?^{-1}(t): at every dyadic point, ?(u) = k/2^n exactly.
+- Meaning: this is an explicit closed form for Apollonian curves (LPS Problem 2) through Minkowski's question-mark function.
+- NOVELTY NOT ESTABLISHED. De Rham studied trisection curves and the ? function himself, and LPS already remark that the curves are Paoletti's 1/3-Bezier curves. L12-lit is checking whether this closed form is already known. Until it reports, call it "derived here", not "new".
+- Preview from L12 (unverified): each seam coordinate looks like, up to an affine change, the l1-arclength of a de Rham curve in the same two-parameter family. That family has linear parts alpha [[1,1],[0,1]] and beta [[1,0],[1,1]], with alpha + beta + sqrt(alpha beta) = 1.
+  - Apollonian: alpha = beta = 1/3.
+  - Seam X: alpha = lam = tau^2/K, beta = mu = 1/K. This satisfies the constraint, since lam + mu + sqrt(lam mu) = (tau^2 + 1 + tau)/K = 1.
+  - If it holds, it would also prove L10's open conjecture that the seam has slope +-1 a.e. L12 is verifying.
+
 ## 2026-12-12 21:29Z (orchestrator): new lines L12, L12-lit, and a Lean certificate pilot (user request)
 
 - L12 (side question, outside the proof): Apollonian curves.
