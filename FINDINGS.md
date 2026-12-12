@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:51Z (L9 9d9a914 + 828d679, NOTES sec. 6): corners reduced to one annulus; Hessian growth 1.529 ln(1/r) derived
+
+* (Proved, L9) The only renormalisation taking q_c to q_{c-1} for all c is the isotropic R f = lam^2 f(x/lam) - xi eta.
+  It is exact for the X mode, for every Hessian, for the walls (xi eta = 0 there) and for the packing (invariant under
+  c -> c-1), so wall families and LPS fills are covariant. It fails only through the Y mode, because the seam map is
+  anisotropic (mu vs lam): **the corner is asymptotically, not exactly, self-similar.** On L6's integer pieces the
+  defect q_{-n-1} - R q_{-n} is affine, with linear part along (-1,1) of size 0.0599, 0.0204, 0.0069 (ratio
+  mu/lam = 0.3401) and constant part shrinking by (mu/lam)^2 = 0.1156 per level.
+* (Proved, L9 Proposition C) If the rescaled functions u_n(y) = lam^-2n u*(lam^n y) + n y1 y2 on one fundamental
+  annulus have uniformly bounded Hessians (C1) and bounded values and gradients (C2), then near the corner
+  |u*| <= C r^2 (1 + ln 1/r), |Du*| <= C r (1 + ln 1/r) and |D^2 u*| <= M + ln(r0/r)/ln(1/lam). So P1 holds at the
+  corners. **The predicted Hessian growth 1/ln(1/lam) = 1.529 per unit of ln(1/r) matches the brief's measured
+  "cross-curvature ~1.5 ln(1/r)"**, which was a data observation before this.
+* Remaining corner inputs: (C1) Hessians bounded up to the walls on the annulus plus C^{1,1} there (from L10);
+  (C2) rescaled linear/constant coefficients bounded over levels, i.e. the (mu/lam)^n decay for Ford pieces, wall
+  families and fills (L10 to prove, L6 to check per level).
+
 ## 2026-12-12 17:48Z (L9 28e290c, L6 0c7db4f): K_L limit proved without LPS; generic finite supersolutions stuck at sqrt2
 
 * (Proved modulo CIL comparison, L9 sec. 5) **Limit of the integrality relaxation K_L.** L6's class K_L has a least
