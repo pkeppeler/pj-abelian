@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 189 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 224 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -102,12 +102,22 @@ So "switch ratio = 2 lim c(W)/W" is a theorem about `Ustar`, and only the link `
 | `lap_Ustar_symm`, **`band_of_twos_iff`** | in the identity, a band row (`Ustar = B`) made of 2s exists iff `H >= 2c(W) + 3` |
 
 So the grid side is now a formal statement about the identity of the sandpile group of the `W x H` grid, with c(W)
-the cap of the least half-strip function. Caveat on definitions: `Burns` asks for a legal order in which every site
-topples exactly once. That this equals "the stabilisation of `s + beta` topples every site exactly once" is the abelian
-property (least-action principle), which is not formalized. `Burns` is the form the burning algorithm actually checks.
+the cap of the least half-strip function.
+
+Least action (`SandpileL8/LeastAction.lean`), which closes the definitional caveat:
+
+| theorem | content |
+|---|---|
+| `LegalSeq`, `legal_le_odo` | a legal toppling sequence (sites may repeat) keeps the odometer below the least odometer `o` (`o >= 0`, `c + Lap o <= 3`) |
+| **`least_action`** | a legal sequence from 0 that ends stable has odometer exactly `o`: every stabilisation has the same odometer |
+| `legalFrom_to_seq` | a burning order is a legal sequence for `s + beta` from 0 to `1_G` |
+| **`burns_iff_odometer_one`** | for stable `s`: `Burns s` iff the stabilisation odometer of `s + beta` is `1_G`, i.e. stabilising `s + beta` topples every site exactly once |
+
+Not formalized: the existence of a terminating stabilisation for arbitrary `c` as a sequence. It is not needed: the
+odometer `o` exists (`exists_least_odo`), and any legal sequence that ends stable reaches it.
 
 Not formalized:
-* Markov-chain recurrence (skipped on request). The abelian property / least-action principle.
+* Markov-chain recurrence (skipped on request).
 * Le Borgne-Rossin `U >= B`: no longer a hypothesis for `Ustar` (`Ustar_ge_B`, `band_rows'`, `integrality_lemma'`).
 
 ## Phase C (`SandpileL8/Seam.lean`): local seam statements, all proved; seam laws are hypotheses
@@ -164,6 +174,30 @@ global uniqueness (`tree_unique`). It applies to the symmetric corner (Y = 0), e
 
 Not formalized from L10 Theorem 1: the continuous extension and Hoelder modulus (b, second half), the graph/Lipschitz
 statement (d), and sharpness (e).
+
+## Phase C, contact triangles (`SandpileL8/Contact.lean`): L10 Theorem 2, P side, proved
+
+| theorem | content |
+|---|---|
+| `zPx`, `zPy`, `zPx_lin`, `zPy_lin` | P_a/P_b contact point with tau-profile means (parameter `t`); affine in `(Xa, Ya)`, linear in `(dX, dY)` |
+| `E_*_eq` (8 lemmas), `contact_defects` | for general `t`, each component defect of `z_am - z_ab - c Λ_P (-2, -(2r+1))` and `z_mb - z_ab - c Λ_P (2r, -(r+2))` is `dX·q1·p(t)/Den + dY·q2·p(t)/Den` |
+| **`contact_triangle_tau`** | at `t = tau`, for every `r > 0` and all data: `z_am - z_ab = c Λ_P (-2, -(2r+1))`, `z_mb - z_ab = c Λ_P (2r, -(r+2))` |
+| **`rigidity`** | for `t > 0`: the first identity at `r = 1`, `dX = 1`, `dY = 0` forces `p(t) = 0`, i.e. `t = tau`. The cubic is exactly what makes the contact triangles rigid |
+| **`T_angles`** | every angle of `T(r)` has cosine in `[5/13, 3/5]` (angles in `[53.13°, 67.38°]`) for all `r > 0`: uniformly acute |
+
+| `zYx`, `zYy`, `E_y*_eq`, `contact_defects_Y`, **`contact_triangle_Y_tau`** (`ContactY.lean`) | Y side: `z_am - z_ab = c Λ_Y (-(2r+1), -2)`, `z_mb - z_ab = c Λ_Y (-(r+2), 2r)` at tau (coordinate swap of `T(r)`) |
+
+### L10 Theorem 3, the wall family (`SandpileL8/Wall.lean`): proved
+
+| theorem | content |
+|---|---|
+| `wall_form` | a quadratic with Hessian `(1/k^2, 2, c)` vanishing to first order at `(w, 0)` along the wall is `W = η(η + cξ + g) + (ξ - w)^2/(2k^2)` |
+| `wall_contact` | for Farey neighbours, if `g_a - g_b = (b-a) ξ*` with `ξ* = (k_b w_a + k_a w_b)/(k_a + k_b)`, then `(ξ*, w_b - w_a)` is a critical point of `W_a - W_b` with value 0 (no constant or linear term) |
+| `wall_child` | the mediant touch is forced: `w_m = w_a + (2+r)/(3(1+r)) (w_b - w_a)` (tau-free) |
+| `wall_triangle` | the wall contact triangle is `Dw/(3(1+r)) · T(r)`, the same universal triangle as on the seam |
+
+Not formalized from Theorem 3: the branch selection in (a) (that branch '+' puts the contact outside the domain) and
+(d)-(e).
 
 ## Phase C, piece level (`SandpileL8/Pieces.lean`): L7 Lemmas 1-3, all proved, unconditional identities
 
