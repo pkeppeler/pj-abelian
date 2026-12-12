@@ -36,7 +36,9 @@ The chain is:
 Algebra (h = closed form, 2h in (1.3627941, 1.3627942)): [Lean] L8 `Algebra.lean`: `tau_existsUnique`, `ratio_cubic`
 (root of 13x^3 + 23x^2 - 21x - 47), `ratio_mem`, `ratio_eq_two_h`, `h_sq_add_beta_sq`.
 
-------------------------------------------------------------------------------------------------------### 0.1 Trust base
+------------------------------------------------------------------------------------------------------
+
+### 0.1 Trust base
 
 **Lean (L8, CI green, standard axioms only):**
 * Step A (sec. 1);

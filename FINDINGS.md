@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 22:41Z (L9 b75f2bf): MILESTONE. The switch-ratio theorem is complete and refereed, conditional on an explicit trust base
+
+- PROOF.md status: "complete; written steps refereed by referee 3a, certificates audited by referee 3b; all findings closed". It is explicitly conditional on the trust base in sec. 0.1:
+  - **Lean** (CI green, standard axioms):
+    - Step A, H_switch = 2c(W) + 3;
+    - the algebra of tau, h and the ratio;
+    - the centre closure;
+    - Lam_Y != 0, the hexagons, the chord rule;
+    - the wall-hexagon certificate FI-W.
+  - **Beyond Lean:**
+    - (a) cited results: LPS, Crandall-Ishii-Lions, Federer. Flag: LPS Thm 7.2's one-sentence C^{1,1} proof.
+    - (b) the exact-arithmetic Python certificates, audited by referee 3b with mutation tests; orchestrator reruns identical.
+    - (c) the hand-written topology (Lemmas G and T, F, Y-side (2), (II) from S1-S4), refereed by 3a. It cannot be formalised now, because Mathlib has no Jordan curve theorem.
+    - (d) Steps B and C, refereed twice.
+- Novelty: the literature search found no prior statement of the ratio, the cubic or the cap constant.
+- Orchestrator fix: a separator line and the "### 0.1 Trust base" heading had merged onto one line in L9's commit; split them.
+
 ## 2026-12-12 22:40Z (referee 3b follow-up 411fd6e): all referee findings closed; both halves of Step D independently refereed
 
 - Referee 3b checked L11's fixes at c247310:
