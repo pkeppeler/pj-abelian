@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:16Z (L9 56af23a): switch height = 2c + 2 exactly (proved); cap convergence reduces to uniform convergence
+
+* **(Proved, L9 NOTES sec. 1; orchestrator re-checked every step)** Let v_inf be the least integer v >= 0 on the
+  half-strip {1..W} x {1, 2, ...} with Lap v <= 1, top data g(x) = x(W+1-x), zero side data, and c(W) its last nonzero
+  row. For every W, H: a row with U_H = B exists iff H >= 2c + 2; then U_H = B + v_inf(y) + v_inf(H+1-y), the U = B rows
+  are exactly c+1..H-c, caps are frozen; the full band of 2s exists iff H >= 2c + 3, and cap_rows = c + 1. No O(1)
+  slack. So **switch ratio = 2 lim c(W)/W** (when the limit exists), and every cap in the brief is a half-strip
+  quantity. Ingredients: Le Borgne-Rossin U >= B reproved in half a page (stabilise 2 + g [end rows]; the floor is
+  free of forbidden subconfigurations and toppling preserves that; Dhar comparison), truncation at a zero row, domain
+  monotonicity by extending with g. Elementary; L8 can formalise it, which also discharges the U >= B hypothesis in
+  `band_rows` and `integrality_lemma`.
+* (Orchestrator, independent code `analysis/check_t4_switch.py`: own v_inf by monotone fixed-point iteration, own DST
+  potential, only `solver/brute` shared) W = 7, 23, 41, 64, 97, H = 2c-2 .. 2c+4: exact array equality with the sum
+  formula, zero rows exactly c+1..H-c, no zero row below 2c+2. 0 failures. (L9 checked all W <= 60 exhaustively, and
+  W = 100-300; W = 600 half-strip gives cap 410 as in the brief.)
+* **(L9, proof sketch; orchestrator checked the argument) Barrier lemma:** for every row y0,
+  c <= y0 + ceil(sqrt(2 max_x v_inf(x, y0))). Proof: below y0 replace v_inf by min(v_inf, tri(y0 + k - y)) with
+  tri(k) = k(k+1)/2 >= max v_inf(., y0); tri has y-second difference 1 (so Lap <= 1) and vanishes below y0 + k; the
+  result is in the class and vanishes from row y0 + k + 1, so v_inf does too. Numerically the bound holds at every row
+  with slack exactly 2 near the cap edge (W = 97, 200, 301), i.e. v_inf grows like (c - y)^2 / 2 below the edge.
+  Consequence: **T3 (cap/W -> h) no longer needs a Kaiser-type rigidity argument.** Uniform convergence
+  v_inf / W^2 -> continuum v with v = 0 beyond row hW gives limsup c/W <= h; strict positivity of v inside the
+  continuum cap gives liminf c/W >= h. The chain is now: T1 (convergence, cutoff 3) + T2 (the closed-form u* is the
+  limit, with u* > b in the cap) => ratio = 2h = (tau^2 + 2tau - 1)/(tau^2 + 1).
+
 ## 2026-12-12 17:14Z (L6 90cef95, NOTES 7.5): wall family consistent on [-3,0]; how strongly the wall law is selected
 
 * (L6, numerical) Exact-branch solver (for fixed wall touch xw the gap is quadratic in the free linear coefficient, so
