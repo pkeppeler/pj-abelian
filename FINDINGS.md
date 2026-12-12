@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:56Z (L6 a79feb9, NOTES sec. 10): Theorem I exact checks P3, corner C2, P1b
+
+* (Exact, rational arithmetic) **P3.** 1467 Ford pieces (k = 2..40, c in [-3, 0]) map to circles with centre
+  (1/k^2, 2p/k) and radius 1/k^2. Each is tangent to x = 0 and exactly tangent to both Farey parents, so it is a
+  Descartes circle of the band packing. Y, top-wall and left-wall pieces are images under the packing's symmetries.
+  Eight gasket triples give exact Descartes circles (integer curvatures 12, 28, 52, 76, 148, rational centres, tangent
+  to all three parents). Integer pieces have a + b = 3. **No piece lies outside the packing.** In general: Ford circles
+  of this form are all in the band packing (classical), and gasket circles are Descartes successors by construction.
+  So P3 holds for the whole model, not only to k = 40.
+* (Numerical) **Corner (C2).** Under R^n, consecutive-level coefficient differences of the P and Y families are
+  5.99e-2, 2.04e-2, 6.92e-3, ..., 5.6e-9 (n up to 15), ratio 0.3401 at every step = mu/lam = 0.340071. The rescaled
+  coefficients stay bounded and converge. Wall families and gaskets inherit this through their covariant tangency
+  equations (not tabulated).
+* (Numerical, W = 4800) **P1b.** max(2xi(xi-1), 2eta(eta-3/2)) <= q <= 0 holds on the matched cells of all 113
+  pieces tested (seam P/Y to k = 8, P_0, wall trees to depth 3, gaskets). Worst margins: max q = -1.88e-3, lower
+  margin +3.02e-3; gaskets >= 0.145. Caveat: matched cells, not full patch closures.
+
 ## 2026-12-12 17:52Z (L6 ade7ff9, NOTES sec. 9): u is locally the min of its pieces, but only in tight neighbourhoods
 
 W = 4800, units 1/L; every patch carries a uniform finite-size offset of about -0.25/L.
