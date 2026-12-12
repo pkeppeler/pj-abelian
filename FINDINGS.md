@@ -2,6 +2,33 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (merge 1): L1 solver, L3c closed, L5 structure
+
+* **L1 (verified).** Quarter-symmetric solver `lines/L1/qid.c` (mirror transfers, quarter burning test,
+  exact U output) matches `solver/fastid`/`brute` cell-for-cell on 12 sizes, both parities; reproduces the
+  stored 2400x3600 and 4800x7200 identities. 4800x7200 from 2400: 88 s, 1.2 GB. Guess error ~0.1 W mean,
+  0.26 W max; the learned correction does not reduce it (margin ~0.3 W needed).
+* **L1 (measured), W = 4800.** P0/Y0 sub-pieces split by single-row lattice defects; picking the touching
+  pair gives exact contacts at half-integer lattice points: S(0) = (0.5, 0.188815), S(-1) =
+  (0.206519, 0.151323), S(-2) = (0.098209, 0.088419), P0 vertex y0 = 0.681421, y0^2 + beta^2 = 0.499985.
+  Candidate: y0 0.681397 (diff +0.12 cell), beta 0.188939 (diff -0.6 cell). At W = 2400 a (1,1,0) segment
+  of 107 rows separates P0 and Y0 on the centre column (finite-size structure to be explained).
+  beta and cap are half-cell quantised: precision must come from many widths (running: 9600, 14400, more).
+* **L3c (done).** Exact linearisation: d t_parent / d t_child = kappa = lambda^2 (2 tau - 1)/(3 tau + 2)
+  = 0.0919409 for every r (leaf data forgotten at 2 kappa = 0.184 per level). Grid check: F maps
+  t in [1, 100] into [1.29, 2.47] with |F - tau| <= 0.2006 max|t_child - tau| for r in [1e-4, 1e4]
+  (not yet rigorous; L3c now attempting an interval-arithmetic proof). Coupled X/Y problem imposing only
+  the brief's two laws (cross + full sum, rho^2 coupling) converges to the separated tau solution
+  (1e-10 at depth 14): **separation is an output, numerically, not an input** (pending L3's independent test).
+* **L5 (measured, exact fits on W = 300..2400).** The pillar Q0 (1,1,0) is bounded by P0 (left/right,
+  rank-one tangency along vertical edges) and Y0 (top/bottom); P0 is pinned to 0 at the left-wall midpoint,
+  Y0 at the top-wall midpoint; the P0/Y0 crease is the 45-degree ray from the pillar corner. Derived:
+  xiL^2 + 1/4 = etaT^2 + ec^2 (ec = rho/2), which is the seam theory's c = 0 wall law with S(0) = pillar
+  corner. So the pillar regime is the same seam family with a different centre condition
+  (band: S_xi(0) = 1/2; pillar: int S_xi(0) = rho/2). Seam data S(-1), int S(-1) are linear in rho at grid
+  precision over the whole pillar regime. Consequence to check: pillar death (S_xi(0) -> 1/2) then occurs
+  exactly at rho = 2 int S_xi(0) of the band solution = 2 y0, i.e. pillar death and band birth coincide.
+
 ## 2026-12-12 (later still): closed form from the seam system
 
 **Candidate answer (derived from the brief's seam system, which is itself conjectural input):**
