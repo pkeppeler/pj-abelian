@@ -14,7 +14,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
 | L5 | session_01Vp5YgVW6L2WWM6EokX8DiD | claude/line-L5-pillar | started 2026-12-12 |
-| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | milestone 3 (f466d11): K_L lower bound ~1.342 (per-W certified); bracket <= sqrt2; continuum solver +-3e-4; running: verify closed-form u* is the viscosity solution |
+| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | 90cef95: wall family C^1-consistent on [-3,0] to depth 4, wall law selected (window ~ node gap scale); next: centre-column and [-1,0] sector residuals |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 0a7aafe merged: 97 theorems, CI green (run 49001105985); phase C continuing (sigma(r), mu, L7 lemmas) |

@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:14Z (L6 90cef95, NOTES 7.5): wall family consistent on [-3,0]; how strongly the wall law is selected
+
+* (L6, numerical) Exact-branch solver (for fixed wall touch xw the gap is quadratic in the free linear coefficient, so
+  both branches are closed form). With the integer wall law the top-wall Ford family is C^1-consistent to depth 4 on
+  [-1,0], [-2,-1], [-3,-2]: 15/15 nodes each, one admissible root, touches ordered, every tangency inside the domain,
+  matching W = 7200 where checked. The 7.4 stall on [-2,-1] was a missed near-double root.
+* (L6) Shifting the Y_n wall offsets by delta: +-1e-4 fails by depth 3 on all three intervals; +-1e-5 passes depth 3 and
+  fails at depth 4 in 5 of 6 cases. Failures are "no root" or a tangency pushed off the real axis.
+* (Orchestrator probe, `analysis/probe_l6_wall_window.py`, node -4/5 on [-1,0]) The whole gap curve along the admissible
+  branch spans only [-2.5e-6, +7.5e-6] at delta = 0, so the node's natural gap scale is ~1e-5. The delta = 0 root is
+  transversal (slope ~5e-4 per unit xw) and survives delta = +-1e-6 (root moves 1.5e-3 in xw); at delta = +-1e-5 the
+  curves sit entirely on one side (min |gap| 8e-7 to 1.1e-6). So the window at a node is of the order of that node's
+  gap scale, and the shrinking with depth is at least partly because deeper nodes have smaller gap scales.
+  Reading: that is still forcing in the limit (an infinite tree whose windows shrink to 0 admits only delta = 0), but
+  only if the windows are centred on 0 and not on some tiny delta* != 0. Asked L6 to measure the window edges per node
+  (bisection) and normalise by the node's gap scale; the depth-5 run (1e-6, 1e-7) is a first test.
+* Independent support for the same law: 7.3, Y_n reaches the wall at the predicted column with a 7-15-row lattice layer
+  that does not grow with W (so the continuum offset is 0 to ~1e-3 at W = 7200).
+
 ## 2026-12-12 17:07Z (L8 2d64445 report; orchestrator fix in lines/L7): Lemma 4 sign
 
 * L8 proved L7 Lemmas 1-3 as exact identities in Lean (Pieces.lean: ford_formula, farey_gap, cross_sum; 103 theorems
