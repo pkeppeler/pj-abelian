@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:09Z (L8 2d64445 report; orchestrator fix in lines/L7): Lemma 4 sign
+
+* L8 proved L7 Lemmas 1-3 as exact identities in Lean (Pieces.lean: ford_formula, farey_gap, cross_sum; 103 theorems
+  locally, CI pending; merged once green).
+* (Correction) L7 derivation.md Lemma 4 / algebra.py stated gap = -1/(2 k_a^2 k_b^2)[law]; the script's own printed ratio
+  and the Lean proof give +1/(2 k_a^2 k_b^2). Harmless: only gap = 0 <=> law = 0 is used. Fixed in lines/L7
+  (derivation.md, algebra.py now asserts the exact ratio, algebra.log regenerated: 44 [ok]).
+
 ## 2026-12-12 17:06Z (L8 0a7aafe): 97 theorems; the corner level ratio follows from the wall laws
 
 * CI run 49001105985 on 0a7aafe: "theorems checked: 97", standard axioms only. Merged.

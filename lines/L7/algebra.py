@@ -67,8 +67,9 @@ lawPg = kb**2 * (mx - sa1)**2 - ka**2 * (mx - sb1)**2 - 2 * ka**2 * kb**2 * D * 
 lawYg = kb**2 * (my - sa2)**2 - ka**2 * (my - sb2)**2 - 2 * ka**2 * kb**2 * D * CC0
 ratioP = sp.factor(sp.simplify(gP / lawPg)); ratioY = sp.factor(sp.simplify(gY / lawYg))
 print("    gap(P_a,P_b) / lawP =", ratioP, "    gap(Y_a,Y_b) / lawY =", ratioY)
-ok(ratioP == ratioY and ratioP.free_symbols <= {ka, kb},
-   "gap = -1/(2 k_a^2 k_b^2) * [k_b^2 (m - S(a))^2 - k_a^2 (m - S(b))^2 - 2 k_a^2 k_b^2 D C], per coordinate")
+# Sign corrected by the orchestrator 2026-12-12 (found by L8, proved in Lean): the ratio is +1/(2 k_a^2 k_b^2).
+ok(ratioP == ratioY and sp.simplify(ratioP - 1 / (2 * ka**2 * kb**2)) == 0,
+   "gap = +1/(2 k_a^2 k_b^2) * [k_b^2 (m - S(a))^2 - k_a^2 (m - S(b))^2 - 2 k_a^2 k_b^2 D C], per coordinate")
 print("    with the Farey relation D = 1/(k_a k_b) the right side is the brief's 2 k_a k_b Cov.")
 # where is the P contact point? eta-coordinate:
 print("    P contact point eta =", sp.factor(sp.simplify(zP[eta] - my)), "+ m_eta")
