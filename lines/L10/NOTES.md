@@ -812,11 +812,28 @@ residual 2e-16; left-wall box bound true for n = -1..-11 (relative margin ~8%); 
      below eta(z^P_{n,n+1}) = 0.448919 lam^k + 0.053368 mu^k (k = -n - 1; exact two-mode form, both coefficients > 0),
      at most 0.50229 < h. Consequences: seam-P Z is in {eta < h}; seam-P hexagons of different unit intervals are disjoint;
      and inside one interval the two child subtrees are separated by the line xi = S_xi(m).
-(B4) Local structure at z^Y_{n,n+1} (num, exact form): the seam-Y hexagon and the top-wall hexagon of the triple
-     (n, n + 1/2, n + 1) both have their corner at z^Y_{n,n+1} between the tangent lines of Y_n and Y_{n+1} there (same
-     circles, so same lines). They occupy ADJACENT sectors sharing Y_n's ray: seam-Y rays (-1,-1), (-1,1); wall rays (-1,-1),
-     (1,-1) (normalised; n = -1, -2; overlap is a segment of length 0.016, 0.0136). So Y_n has a cusp at z_{n,n+1} and Y_{n+1}
-     is smooth there. Same on the P side by symmetry.
+(B4) Local structure at the integer contacts z^Y_{n,n+1}, z^P_{n,n+1}, all n <= -1  [proved]. The triple (n, n + 1/2, n + 1)
+     has r = 1 in every family. Signs: Lam_P > 0 always; Lam_Y > 0 on every unit interval, since there Q = rho_0 tau^{-2k} < 1
+     (Theorem 4, k = -n - 1 >= 0); Dw = w_{n+1} - w_n > 0 and Dv = v_{n+1} - v_n > 0 (6.6). So all four scale factors are
+     positive for every n, and the sector picture is the same at every integer level (no case split). H(1) =
+     {(0,0), c_a = (-1,-1), z_am = (-2,-3), c_m = (0,-4), z_mb = (2,-3), c_b = (1,-1)} (Theorem 5).
+     * Y side. Seam-Y hexagon: z + c Lam_Y swap(H(1)). Its corner rays at z are swap(c_a) = (-1,-1) (along Y_n's tangent, Y_n
+       being the 'a' piece) and swap(c_b) = (-1, 1) (Y_{n+1}'s tangent). Top-wall hexagon: z + (Dw/6) H(1), with rays
+       c_a = (-1,-1) (W_n = Y_n) and c_b = (1,-1) (W_{n+1} = Y_{n+1}). Both families use the same circles for Y_n, Y_{n+1} (W_n = Y_n
+       as quadratics), so the tangent lines are the same. The two corners are the cones {(-1,-1), (-1,1)} (left) and
+       {(-1,-1), (1,-1)} (up), which are adjacent and share Y_n's ray (-1,-1). Y_n's two arcs leave z along the same ray (-1,-1):
+       Y_n has a cusp. Y_{n+1}'s arcs leave along (-1,1) and (1,-1), opposite rays: Y_{n+1} is smooth through z, and its patch is
+       the half-plane side containing (1,1).
+     * P side. Seam-P hexagon: z + c Lam_P H(1), rays (-1,-1) (P_n) and (1,-1) (P_{n+1}). Left-wall hexagon: the xi <-> eta
+       mirror of the wall form, z + (Dv/6) swap(H(1)), rays (-1,-1) (P_n) and (-1,1) (P_{n+1}). The corners are the up cone and the
+       left cone, adjacent along P_n's ray (-1,-1). P_n has a cusp there and P_{n+1} is smooth, with its patch on the (1,1) side.
+     * Numerical confirmation (n = -1, -2, lemmaG_checks / sec. 11 session log): seam-Y rays (-0.7071,-0.7071), (-0.7071,0.7071);
+       wall rays (-0.7071,-0.7071), (0.7071,-0.7071); overlap segment along the shared ray of length 0.016 (n = -1), 0.0136 (n = -2).
+     Consequence for Lemma G Step 2: at z_{n,n+1} the cuts leave as follows. Cut (a) (Y_n's seam chain) leaves along the
+     shared ray (-1,-1)'s seam side, i.e. bounding the left cone. Cut (b) (Y_n's wall chain) bounds the up cone along the same
+     ray. The boundary already present at that stage, Y_{n+1}'s chains, is the straight-through line (-1,1)/(1,-1). So both
+     cuts enter the open region on the (-1,-1) side of Y_{n+1}'s line, which is the current region. The P side is the same
+     with the cones swapped.
 
 ### 11.2 Inputs certified elsewhere (L11)
 
