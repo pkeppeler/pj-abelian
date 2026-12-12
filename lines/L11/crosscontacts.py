@@ -106,10 +106,22 @@ E = {"YP": [ev1(p) for p in YP], "YL": [ev1(p) for p in YL], "YR": [ev1(p) for p
      "WP": [ev1(p) for p in WP], "WL": [ev1(p) for p in WL], "WR": [ev1(p) for p in WR]}
 def orient(a, b, c): return red(sp.together((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])))
 def sgn(x): return 0 if x == 0 else (1 if arbval(x) > 0 else -1)
+def exact_fan_ok(v, Vs):
+    """exact winding-1 fan test (referee 3b, C2): fan triangles >= 0, exterior wedge convex, no vertex equal to the
+    centre, and the fan angles split into three consecutive arcs each <= 180 deg."""
+    n_ = len(Vs)
+    if any(red(sp.together(p[0] - v[0])) == 0 and red(sp.together(p[1] - v[1])) == 0 for p in Vs): return False
+    if not (all(sgn(orient(v, Vs[j], Vs[j + 1])) >= 0 for j in range(n_ - 1)) and sgn(orient(v, Vs[-1], Vs[0])) >= 0):
+        return False
+    for a_ in range(1, n_ - 1):
+        for b_ in range(a_ + 1, n_ - 1):
+            if all(sgn(orient(v, Vs[p_], Vs[j])) >= 0 for (p_, q_) in ((0, a_), (a_, b_), (b_, n_ - 1)) for j in range(p_ + 2, q_ + 1)):
+                return True
+    return False
 def fan_pieces(V):
     for ci in range(len(V)):
         v = V[ci]; Vs = [V[(ci + j) % len(V)] for j in range(1, len(V))]
-        if all(sgn(orient(v, Vs[j], Vs[j + 1])) >= 0 for j in range(len(Vs) - 1)) and sgn(orient(v, Vs[-1], Vs[0])) >= 0:
+        if exact_fan_ok(v, Vs):
             return [(v, Vs[j], Vs[j + 1]) for j in range(len(Vs) - 1)]
     return None
 def strictly_separated(P1, P2, pool):
@@ -122,12 +134,12 @@ def strictly_separated(P1, P2, pool):
                 return True
     return False
 pool = E["YP"] + E["WP"] + E["WL"] + E["WR"] + E["YL"] + E["YR"]
-pcs = fan_pieces(E["YP"]); check(pcs is not None, "Y root octagon of [-1,0]: valid fan (exact)")
+pcs = fan_pieces(E["YP"]); check(pcs is not None, "Y root octagon of [-1,0]: valid fan (winding 1: three-arc test, exact)")
 for nm in ("WL", "WR"):
     ok = all(strictly_separated(list(pc), E[nm], pool) for pc in pcs)
     check(ok, f"wall {nm[1:]} child container strictly off every fan piece of the Y root octagon")
 for nm in ("YL", "YR"):
-    pcc = fan_pieces(E[nm]); check(pcc is not None, f"Y {nm[1:]} child octagon: valid fan (exact)")
+    pcc = fan_pieces(E[nm]); check(pcc is not None, f"Y {nm[1:]} child octagon: valid fan (winding 1: three-arc test, exact)")
     ok = all(strictly_separated(E["WP"], list(pc), pool) for pc in pcc)
     check(ok, f"Y {nm[1:]} child container strictly off the wall root container")
 # ---------------- (Y m, wall m-1): root wall contact z_(m-1,m) height = Dw_(m-1); non-root heights smaller

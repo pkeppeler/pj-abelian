@@ -1,6 +1,9 @@
 """L11: (II) for the Y side: contact points of distinct Farey pairs are distinct (point-level strict facts S1-S4,
-on the REAL parameter set: Q = rho (r+tau)/(r tau+1) in {rho_0 tau^(2j)} (L10 Thm 4), i.e. the 2D regions
-Q <= rho_0/tau^2, Q >= rho_0 tau^4 and the curves Q = rho_0, Q = rho_0 tau^2). With the interior-disjointness of
+on the REAL parameter set: Q = rho (r+tau)/(r tau+1) in {rho_0 tau^(2j)} (L10 Thm 4), covered by the 2D region
+j <= -3 (Q <= rho_0 tau^-6, which is exactly band 0), the curves j = -2, ..., 3 (j = -2, -1 coincide exactly with the
+transition curves P4, L4) and the 2D region j >= 4 (Q >= rho_0 tau^8); split per L10 NOTES 12.2). Fan validity: the
+three-arc winding test (referee 3b) plus a strict check that no vertex coincides with the fan centre on the real
+piece, so winding 1 holds there directly (no continuity argument). With the interior-disjointness of
 yside_hex_proof.py and the fill reduction (fills meet dZ only at contacts), this gives fill-level (1a)/(1b).
 Log: ystrict_proof.log.  Base (containers, bands) copied from yside_hex_proof.py:
 
@@ -263,12 +266,24 @@ def fan(key, k):
     nm = NAMES[key]
     v = nm[k]; Vs = [nm[(k + i) % NV] for i in range(1, NV)]
     return v, Vs
+SPLITS = [(a, b) for a in range(1, 6) for b in range(a + 1, 6)]   # referee 3b (B2): three arcs [0,a], [a,b], [b,6]
 def tests_valid(v, Vs, pair):
+    """fan triangles >= 0, exterior wedge convex, and the 6 fan angles split into three consecutive arcs each of total
+    angle <= 180 deg (cross(V_p - v, V_j - v) >= 0 for all j in the arc): total angle in [180, 360], winding 1."""
     T = [("o", v, Vs[i], Vs[i + 1], 1) for i in range(NV - 2)]
     T.append(("o", v, Vs[-1], Vs[0], 1))                # exterior wedge at v convex
-    T.append(("o", v, Vs[pair], Vs[pair + 2], 1))       # two consecutive fan angles sum <= 180 deg
+    a, b = SPLITS[pair]
+    for (p, q) in ((0, a), (a, b), (b, NV - 2)):         # each arc of consecutive fan angles <= 180 deg
+        for j in range(p + 2, q + 1):
+            T.append(("o", v, Vs[p], Vs[j], 1))
     return T
+def dist2(a, b):
+    """positive multiple of |b - a|^2 (homogeneous weights cleared)."""
+    Xa, Ya, Wa, _ = HOM[a]; Xb, Yb, Wb, _ = HOM[b]
+    return (Xb * Wa - Xa * Wb)**2 + (Yb * Wa - Ya * Wb)**2
 def poly_of(test):
+    if test[0] == "n":
+        return dist2(test[1], test[2]) if test[1] != test[2] else None
     if test[0] == "o":
         _, a, b, x, sg = test
         if x in (a, b) or a == b: return None
@@ -469,11 +484,17 @@ for (k, kind) in ACTIVE:
     open_edges = frozenset(open_edges)
     fans = {}
     for key in "PLR":
-        opts = sorted([(margin(tests_valid(*fan(key, c), pair), k), c, pair) for c in range(NV) for pair in range(NV - 3)], reverse=True)
+        opts = sorted([(margin(tests_valid(*fan(key, c), pair), k), c, pair) for c in range(NV) for pair in range(len(SPLITS))], reverse=True)
         best = None
-        for (mg, c, pair) in opts[:6]:
-            if certify_relation([tests_valid(*fan(key, c), pair)], k) is not None: best = c; break
-        check(best is not None, f"[{kind} {k}] {key}: fan from {NAMES[key][best] if best is not None else '-'} valid")
+        for (mg, c, pair) in opts[:12]:
+            if certify_relation([tests_valid(*fan(key, c), pair)], k) is None: continue
+            v_, Vs_ = fan(key, c)
+            # no other vertex coincides with the fan centre anywhere on the real piece (strict): all rays from v are
+            # defined, so the arc test gives winding 1 here directly, also on band boundaries / curves
+            if all(certify_strict([([("n", v_, x)], [])], k, open_edges) is not None for x in Vs_ if x != v_):
+                best = c; break
+        check(best is not None, f"[{kind} {k}] {key}: fan from {NAMES[key][best] if best is not None else '-'} valid, "
+              f"winding 1 (three-arc test), no vertex coincides with the centre (strict)")
         if best is not None: fans[key] = fan(key, best)
     if len(fans) < 3: continue
     rels = [("S1", "Z", "L", "out"), ("S1", "Z", "R", "out"), ("S2", "ZL", "R", "out"), ("S2", "ZR", "L", "out"),

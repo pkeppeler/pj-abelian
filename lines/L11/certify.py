@@ -96,6 +96,7 @@ class Cert:
         num, den = sp.fraction(expr)
         a = self.poly_sign(num, lo, hi)
         if a == 0: return True, "0 (exact)"
+        iz_num = self.interior_zero          # referee 3b (B1): poly_sign(den) below resets the flag
         b = self.poly_sign(den, lo, hi)
-        ok = a is not None and b is not None and b != 0 and a * b == 1 and not self.interior_zero
+        ok = a is not None and b is not None and b != 0 and a * b == 1 and not self.interior_zero and not iz_num
         return ok, ("> 0" if ok else f"UNDECIDED/NEGATIVE (num sign {a}, den sign {b})")

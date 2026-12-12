@@ -238,10 +238,16 @@ def fan(key, k):
     nm = NAMES[key]
     v = nm[k]; Vs = [nm[(k + i) % NV] for i in range(1, NV)]
     return v, Vs
+SPLITS = [(a, b) for a in range(1, 6) for b in range(a + 1, 6)]   # referee 3b (B2): three arcs [0,a], [a,b], [b,6]
 def tests_valid(v, Vs, pair):
+    """fan triangles >= 0, exterior wedge convex, and the 6 fan angles split into three consecutive arcs each of total
+    angle <= 180 deg (cross(V_p - v, V_j - v) >= 0 for all j in the arc): total angle in [180, 360], winding 1."""
     T = [("o", v, Vs[i], Vs[i + 1], 1) for i in range(NV - 2)]
     T.append(("o", v, Vs[-1], Vs[0], 1))                # exterior wedge at v convex
-    T.append(("o", v, Vs[pair], Vs[pair + 2], 1))       # two consecutive fan angles sum <= 180 deg
+    a, b = SPLITS[pair]
+    for (p, q) in ((0, a), (a, b), (b, NV - 2)):         # each arc of consecutive fan angles <= 180 deg
+        for j in range(p + 2, q + 1):
+            T.append(("o", v, Vs[p], Vs[j], 1))
     return T
 def poly_of(test):
     if test[0] == "o":
@@ -364,10 +370,10 @@ for k in range(NB):
     # (i) fan validity: choose centre and consecutive pair (numerically best first), certify
     fans = {}
     for key in "PLR":
-        opts = [(margin(tests_valid(*fan(key, c), pair), k), c, pair) for c in range(NV) for pair in range(NV - 3)]
+        opts = [(margin(tests_valid(*fan(key, c), pair), k), c, pair) for c in range(NV) for pair in range(len(SPLITS))]
         opts.sort(reverse=True)
         best = None
-        for (mg, c, pair) in opts[:6]:
+        for (mg, c, pair) in opts[:12]:
             res = certify_relation([tests_valid(*fan(key, c), pair)], k)
             if res is not None: best = (c, pair); break
         if best is not None: fans[key] = fan(key, best[0]); band += fans[key][0] + "/"
