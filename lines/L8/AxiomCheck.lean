@@ -66,6 +66,18 @@ import SandpileL8
 #print axioms SandpileL8.contact_triangle_tau
 #print axioms SandpileL8.rigidity
 #print axioms SandpileL8.T_angles
+#print axioms SandpileL8.zYx_lin
+#print axioms SandpileL8.zYy_lin
+#print axioms SandpileL8.E_yam_x_X_eq
+#print axioms SandpileL8.E_yam_x_Y_eq
+#print axioms SandpileL8.E_yam_y_X_eq
+#print axioms SandpileL8.E_yam_y_Y_eq
+#print axioms SandpileL8.E_ymb_x_X_eq
+#print axioms SandpileL8.E_ymb_x_Y_eq
+#print axioms SandpileL8.E_ymb_y_X_eq
+#print axioms SandpileL8.E_ymb_y_Y_eq
+#print axioms SandpileL8.contact_defects_Y
+#print axioms SandpileL8.contact_triangle_Y_tau
 #print axioms SandpileL8.Grid.admissible_zero
 #print axioms SandpileL8.Grid.admissible_min
 #print axioms SandpileL8.Grid.mem_gridFinset
@@ -205,3 +217,7 @@ import SandpileL8
 #print axioms SandpileL8.child_L
 #print axioms SandpileL8.child_R
 #print axioms SandpileL8.tree_of_intervals
+#print axioms SandpileL8.wall_form
+#print axioms SandpileL8.wall_contact
+#print axioms SandpileL8.wall_child
+#print axioms SandpileL8.wall_triangle

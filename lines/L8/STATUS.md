@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 203 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 220 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -175,7 +175,19 @@ statement (d), and sharpness (e).
 | **`rigidity`** | for `t > 0`: the first identity at `r = 1`, `dX = 1`, `dY = 0` forces `p(t) = 0`, i.e. `t = tau`. The cubic is exactly what makes the contact triangles rigid |
 | **`T_angles`** | every angle of `T(r)` has cosine in `[5/13, 3/5]` (angles in `[53.13°, 67.38°]`) for all `r > 0`: uniformly acute |
 
-Not yet formalized: the Y-side identities (with `Λ_Y`), and L10 Theorem 3 (wall family).
+| `zYx`, `zYy`, `E_y*_eq`, `contact_defects_Y`, **`contact_triangle_Y_tau`** (`ContactY.lean`) | Y side: `z_am - z_ab = c Λ_Y (-(2r+1), -2)`, `z_mb - z_ab = c Λ_Y (-(r+2), 2r)` at tau (coordinate swap of `T(r)`) |
+
+### L10 Theorem 3, the wall family (`SandpileL8/Wall.lean`): proved
+
+| theorem | content |
+|---|---|
+| `wall_form` | a quadratic with Hessian `(1/k^2, 2, c)` vanishing to first order at `(w, 0)` along the wall is `W = η(η + cξ + g) + (ξ - w)^2/(2k^2)` |
+| `wall_contact` | for Farey neighbours, if `g_a - g_b = (b-a) ξ*` with `ξ* = (k_b w_a + k_a w_b)/(k_a + k_b)`, then `(ξ*, w_b - w_a)` is a critical point of `W_a - W_b` with value 0 (no constant or linear term) |
+| `wall_child` | the mediant touch is forced: `w_m = w_a + (2+r)/(3(1+r)) (w_b - w_a)` (tau-free) |
+| `wall_triangle` | the wall contact triangle is `Dw/(3(1+r)) · T(r)`, the same universal triangle as on the seam |
+
+Not formalized from Theorem 3: the branch selection in (a) (that branch '+' puts the contact outside the domain) and
+(d)-(e).
 
 ## Phase C, piece level (`SandpileL8/Pieces.lean`): L7 Lemmas 1-3, all proved, unconditional identities
 
