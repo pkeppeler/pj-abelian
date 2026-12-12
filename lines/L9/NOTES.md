@@ -409,7 +409,7 @@ decomposition makes it hold, and say what is needed at walls and corners. The co
 with L6. Notation: Omega = (0,1) x (0, rho), rho = 3/2 (any rho > sqrt2 works, sec. 2.7). "D^2u(x) in dGamma_3" means
 D^2u(x) in cl(Gamma_3) and D^2u(x) not in int Gamma_3.
 
-### 4.1 Verification theorem  [proved, modulo Jensen's lemma = CIL Lemma A.3]
+### 4.1 Verification theorem  [proved; interior part = LPS GAFA Prop. 2.8]
 
 **Theorem V.** Let u in C(cl Omega) with u = 0 on dOmega, u in W^{2,inf}_loc(Omega) (equivalently Du locally
 Lipschitz in Omega), and D^2u(x) in dGamma_3 for a.e. x in Omega. Then u is a viscosity solution, so by T1 it is the
@@ -430,11 +430,17 @@ pointwise Hessian = the a.e. weak Hessian.
   limit (closed) D^2phi(x0) in cl(Gamma_3).
 * Boundary: u = 0 on dOmega by hypothesis. T1's uniqueness concludes. []
 
+Citation: LPS GAFA (arXiv 1208.4839) Prop. 2.8 proves exactly the interior statement (u in C^{1,1}, D^2u in dGamma
+a.e. => D^2u in dGamma in the viscosity sense) with a self-contained proof: perturb by -eps|x|^2/2 + p.x, and the
+touching set has positive measure because the slope map is Lipschitz onto a ball. That is Jensen's lemma proved in
+place (orchestrator's reading; I have not seen the PDF). The one-sided versions (Lemma V) follow from the same proof,
+because each inclusion uses only its own one-sided a.e. condition. CIL remains cited only for comparison (sec. 2.6);
+LPS Prop. 2.7 states comparison without proof.
 Degenerate ellipticity costs nothing: only the two order facts and closedness are used. Nothing is assumed at the
 corners or walls beyond continuity up to dOmega with zero values (W^{2,inf} is required only on compact subsets of
 the open rectangle).
 
-### 4.2 Why "C^1 + quadratic pieces of full measure" is not enough  [example; one input recon]
+### 4.2 Why "C^1 + quadratic pieces of full measure" is not enough  [example; uses LPS Thm 1.2 via 4.11]
 
 1-D obstruction: F(s) = int_0^s Cantor(t) dt is C^1, F'' = 0 a.e., but F' has a Cantor part. 2-D version for our
 equation: u = b(xi) + kappa F((xi + eta)/sqrt2) is C^1 with D^2u = diag(2, 0) in dGamma_3 a.e. At s0 = 1/4 (= 0.020202..._3, a two-sided
@@ -443,8 +449,8 @@ mean increase of Cantor on [s0, s] is of order |s - s0|^{log 2/log 3} on both si
 locally, for every M. So phi = b + kappa(tangent + M(s - s0)^2/2) touches from below with
 D^2phi = diag(2, 0) + kappa M e e^T, e = (1,1)/sqrt2. In the brief's coordinates z = (2, kappa M), t = 2 + kappa M,
 and m(2, z2) = 0 for small z2 (the line x = 2 of the band packing): D^2phi is not in cl(Gamma_3), so u is not a
-supersolution. [The value m(2, small) = 0 uses the LPS description cl(Gamma_3) = {t <= 2 + m(z)} (L6 sec. 2, numerical
-check of the normalisation); not proved here.] So Theorem V genuinely needs W^{2,inf}, i.e. no singular part in D(Du).
+supersolution. [m(2, z2) = 0 for |z2| < 1: the point (2, z2) lies on the packing line x = 2 and inside no circle
+(the nearest circles are the unit circles centred (1, 0), (3, 0), (1, +-2), (3, +-2)); certificate of sec. 4.11.] So Theorem V genuinely needs W^{2,inf}, i.e. no singular part in D(Du).
 
 ### 4.3 Lemma R: W^{2,inf} from a piece decomposition  [proved]
 
@@ -487,7 +493,7 @@ edges, contact points, crease lines, and the line eta = h. Then:
   C^{1,1} fillings with Hessians on the packing). [recon: I have not seen the proof; the constant in (i) is then the
   max piece Hessian, which is bounded on compacts away from the corners.]
 
-### 4.6 One-sided version (Lemma V) and finite objects  [proved, modulo Jensen]
+### 4.6 One-sided version (Lemma V) and finite objects  [proved]
 
 **Lemma V.** Let v in C^{1,1}_loc(Omega) be continuous on cl Omega.
 (a) If D^2 v in cl(Gamma_3) a.e., then v is a viscosity supersolution in Omega.
@@ -523,7 +529,7 @@ How to certify membership of a Hessian, finitely:
   witnesses A, take A' = A - delta I with tr A' > 3; then w - q_{A'} >= delta|x|^2/2 - o(|x|^2) -> +inf attains a global
   min at some x0, where 0 <= Lap(w - q_{A'})(x0) = Lap w(x0) - tr A' < 3 - 3: contradiction. The discrete Laplacian of
   q_{A'} is exactly tr A'.] Hence int Gamma_3 is inside {tr < 3}. Also diag(2,0) (sec. 4.5, 1a). For other boundary
-  Hessians (trace in (2,3)), an obstruction certificate is needed, e.g. from LPS's description of the packing [R].
+  Hessians (trace in (2,3)): the LPS certificate of sec. 4.11 (A = m(C), C in the band packing, is on dGamma_3).
 
 ### 4.7 Limit theorem  [proved]
 
@@ -538,7 +544,7 @@ which lies in dGamma_3 (a closed set: cl Gamma_3 minus the open int Gamma_3). Th
 Why each hypothesis is there: the uniform C^{1,1} bound excludes a Cantor part in the limit (sec. 4.2). A.e. convergence
 of the Hessians is needed because dGamma_3 is not convex, and weak-* limits of Hessians in dGamma_3 can leave it
 (example: Y0 = (1,2,0) and P0 = (2,1,0) are both on dGamma_3, but their average (3/2, 3/2, 0) has z = (0,0),
-t = 3 > 2 = 2 + m(0,0), so it is outside cl Gamma_3 altogether [R: m from the LPS description]). Without it, if the v_d are supersolutions, one only gets that v is a
+t = 3 > 2 = 2 + m(0,0), so it is outside cl Gamma_3 altogether [sec. 4.11]). Without it, if the v_d are supersolutions, one only gets that v is a
 supersolution (stability of supersolutions under uniform limits, cl Gamma_3 closed), which by itself gives h_inf <= top(v).
 
 ### 4.8 Corners and walls
@@ -620,7 +626,7 @@ Gamma_3 were replaced by a larger downward-closed Gamma' (keeping b's Hessian on
 would decrease, and so would top(u). Supersolutions and witnesses only certify membership, so they can only give upper
 bounds. A lower bound needs that certain Hessians are not in int Gamma_3. Elementary certificates exist only for
 tr = 3 (sec. 4.6) and diag(2,0) (sec. 4.5, 1a). The Ford-centre Hessians (trace in (2,3)) need LPS's description of
-cl Gamma as the Apollonian band packing set [R: Annals 2017, refereed]. This is the irreducible external input for
+cl Gamma as the Apollonian band packing set (LPS GAFA Thm 1.2; certificate in sec. 4.11). This is the irreducible external input for
 h_inf >= h.
 
 (ii) **Explicit finite subsolutions look obstructed.** With only tr >= 3 pieces plus b, the best one can do is roughly
@@ -645,3 +651,29 @@ constructed. That is, the "soft argument" is identification, and it needs exactl
 per W is proved (L6 5.1), and K_L's depth gives cap/W >= 0.6708 numerically. Making it a limit statement needs a
 T1-type convergence for the K_L class. The proof of sec. 2 should adapt, since K_L is defined by local integer
 conditions with a least element. Then the switch ratio is >= 2 h_L ~ 1.342 rigorously, but well short of 1.3628. [open, not attempted]
+
+### 4.11 Exact dGamma_3 certificate from LPS Thm 1.2, and the normalisation check
+
+Source (orchestrator's reading of LPS GAFA, docs/literature.md Addendum 2): cl Gamma = P-down, with the
+parametrisation A = M(x, y, t) <-> (z, t) = ((a - b, 2c), a + b), gives
+
+    cl Gamma = {(z, t) : t <= 2 + m(z)},   m(z) = max over circles C of the band packing B of (r_C - |z - centre_C|)
+
+(m is taken as the positive part). For A = m(C), the Hessian at the centre of C in B, t = 2 + r_C and m(centre_C) = r_C,
+because packing interiors are disjoint and no other circle contains centre_C. So A is in cl Gamma, and A + eps I
+(t + 2 eps at the same z) is not, so **A is on dGamma**. This certifies every Ford-centre piece (P_c, Y_c, the wall
+Ford families, LPS gasket pieces) as on dGamma_3, provided the circles are exactly in B.
+
+**Normalisation (Gamma_3 here vs LPS's Gamma).** (a) Closures and interiors agree whatever the witness convention:
+"w >= q_A - o(|x|^2)" vs LPS's exact "w >= q_A". If w witnesses A in the o-sense, then w + C_eps >= q_{A - eps I} exactly,
+and integer constants keep Lap. (b) Cutoff and Laplacian: everything I have proved independently agrees with
+t <= 2 + m and with no other normalisation:
+* Gamma_3 is inside {tr <= 3} (sec. 4.6) <-> max m = 1 (unit circles);
+* every integer (a, b, c) with a + b <= 3 is in Gamma_3 (sec. 4.9): (3,0,0) -> z = (3,0), the centre of a unit circle,
+  t = 3 = 2 + 1; (2,1,-n) -> z = (1,-2n), a unit-circle centre, t = 3; (1,2,-n) -> (-1,-2n), likewise; trace <= 2
+  always satisfies t <= 2 <= 2 + m;
+* diag(2,0) is on dGamma_3 (sec. 4.5, 1a, via T1 + T4) <-> z = (2,0) is a tangency point of the circles centred
+  (1,0) and (3,0), so m = 0 and t = 2 = 2 + m;
+* L6 sec. 2: well-fitted Hessians of U_id (our cutoff-3 object, unnormalised Laplacian) lie on t = 2 + m(z) to 1.5e-3.
+A factor-of-scale error (e.g. a normalised Laplacian, cutoff 3/4) would break the first two items. So Gamma_3 here is
+LPS's cl Gamma in the brief's coordinates. [consistency verified; the identification itself rests on LPS Thm 1.2]
