@@ -889,8 +889,11 @@ corner is the sector (rho_m, -rho_a). The chain fill lies in G(a, m) = int J_am 
 next to alpha_2(a) on the rho_m side belongs to int J_am, and the sector (rho_a, rho_m) is on the other side of A1, i.e. in
 D (or in int J_mb, which is excluded at z_mb by the same argument). Hence int fill(a, m, b) is in D.
 Top wall: identical with the wall family (positive scales, child-cusp at every contact, 9.1).
-Y side: where Lam_Y has the same sign in the two gaps, identical with swapped coordinates. Where the signs differ (Q crosses
-1, parent-cusp): a's two arcs leave z along the same ray rho_a (a's cusp), and m's arcs leave along rho_m and -rho_m (m
-smooth), with A1 on -rho_m. The fill(a, m, b) corner is (rho_a, rho_m) and the chain fill's corner is (rho_a, -rho_m). The
-chain fill is in int J_am, on the -rho_m side of m's smooth boundary. A1 runs along -rho_m and separates the chain fill's
-sector from the cusp of a. The fill(a, m, b) sector is on the rho_m side, hence across m's boundary from int J_am, i.e. in D.
+Y side: where Lam_Y has the same sign in the two gaps, the argument is the same with swapped coordinates. Where the
+signs differ (Q crosses 1, parent-cusp, 9.1), a's arcs of both fills leave z along the same ray rho_a (a has a cusp),
+and m's arcs leave along rho_m (fill(a, m, b)) and -rho_m (chain fill), so m is smooth. A1 is m's chain arc, along -rho_m.
+In cyclic order around z: ray rho_a, sector of fill(a, m, b), ray rho_m, the half-plane of m's patch, ray -rho_m (A1),
+sector of the chain fill, back to rho_a. Near z, J_am consists of A1 (-rho_m) and a's chain arc (rho_a), and int J_am is
+the sector between them that contains the chain fill. The sector of fill(a, m, b) is across the ray rho_a, hence not in
+int J_am. It is also not in int J_mb (same argument at z_mb) and not outside J_ab (it borders alpha_1(a) from the side
+that A1 enters). So it is in D.
