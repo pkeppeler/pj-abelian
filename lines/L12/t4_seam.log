@@ -1,0 +1,9 @@
+tau=1.714805916733987 K=5.655365248800 alpha=tau^2/K=0.519959225037 beta=1/K=0.176823238819
+alpha+beta+sqrt(alpha beta)-1 = 0.00e+00
+(L0+L1)pi = pi: X 0.0e+00, Y 0.0e+00
+[1] closed-form increments vs L10 mediant rule, all Farey points depth <= 14: max err 4.44e-16
+[2] X = X(-1) + dX0 |Phi_X(?(c+1))|_1/(tau+1), Y likewise, at 16383 Farey points: max err 3.33e-16
+[3] Hankel ranks: X 2, Y 2, joint (X,Y) 4
+[4] min sX(r) = 0.519960 (bound tau^2/K = 0.519959), max sY(r) = 0.480040 (bound (tau+1)/K = 0.480041)
+[4] fraction of left steps: dX-random 0.6714, dY-random 0.3281 (disjoint => dX ⊥ dY)
+PASS
