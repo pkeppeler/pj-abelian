@@ -53,6 +53,26 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 16:25Z (L6 interim, not yet committed by L6): closed-form u* check, first results
+
+* (Checked) u* pieces built from L3's seam_solver (constant tau, Farey depth 8 per unit interval, c in [-30, 0]; walls and
+  centre laws to 1e-16; beta = 0.1889392312, h = 0.6813970699):
+  - every P_c / Y_c Hessian lies on boundary(Gamma-bar): |t - 2 - m(z)| <= 1e-9 (circle-list precision), 5882 pieces;
+  - every tangent contact is exactly C^1 (|gap| <= 2e-16): 3073 P_c/Y_c, 6132 P/P and 6132 Y/Y Farey pairs, P_n / Y_n at
+    the walls (n = 0..12), P_0 / band (rank one). This is by construction; it confirms the reconstruction is exact;
+  - every Farey triple (a, mediant, b) gives an acute triangle of contact points (3060 triangles, c in [-6, 0], angles
+    53.3-67.4 deg), so the LPS Apollonian filling exists in each;
+  - against the W = 4800 identity, where the local Hessian identifies a piece uniquely (32% of samples, window 60), the
+    closed-form piece matches U/L^2 within 0.28/L (median 0.155/L): values, not just Hessians. No genuinely non-tangent
+    adjacency found.
+* **Structural gap found:** u* is more than P/Y/integer pieces + band. The identity also contains (i) interior Apollonian
+  pieces (e.g. curvature-12 circle (4/3, 3/4, +-1/2)), which are the LPS fillings of the Farey triangles and so are
+  determined; and (ii) wall Ford families (1/k^2, 2, p/k) along the top wall and (2, 1/k^2, p/k) along the side wall,
+  between consecutive Y_n (P_n) wall contacts; near the top wall u = eta^2 + eta psi(xi) to 1e-5 over 60 rows.
+  The seam system says nothing about (ii), and the wall laws at integers were an input. So (ii) is where the wall laws
+  must come from or be contradicted (L7's S2c). L6 is constructing the wall family recursively (tangency to Farey
+  parents, u = 0 on the wall) to test consistency, then the scheme residual of the assembled u*.
+
 ## 2026-12-12 16:20Z (orchestrator, exact algebra): every constant is a polynomial in tau
 
 tau = real root of 2t^3 - t^2 - 3t - 2 (fixed point of the node map F(t, t) = t). PSLQ at 60 digits, then verified exactly
