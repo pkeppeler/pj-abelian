@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 240 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 248 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -209,6 +209,16 @@ Definition (from LPS Thm 5.5, not derived here): the tangent of piece i at its c
 | `apex_a`, `apex_m`, `apex_b` | in Theorem 2's frame (scale `s`): `c_a = s(-1,-r)`, `c_m = s(r-1,-2(r+1))`, `c_b = s(r,-1)` lie on both end tangents of their piece |
 | `right_angles` | the two tangents at each contact are perpendicular |
 | `hexagon_area` | shoelace: `area H(r) = 3(r^2+r+1) = (3/2) area T(r)` |
+
+### L10 Theorem 5 (Y side, walls) and Theorem 6, the chord rule (`SandpileL8/Hexagon2.lean`): proved
+
+| theorem | content |
+|---|---|
+| `wall_tangentDir` | wall centres `(1/k^2 - 2, 2c)` are the P centres shifted, so the tangent directions coincide (apexes: `apex_a/m/b` with `s = Dw/(3(1+r))`, frame of `wall_triangle`) |
+| `halfDir_fordY`, `apexY_a`, `apexY_m`, `apexY_b` | Y side: directions `(2/k_i^2, ±2/(k_i k_j))`; the apexes are the coordinate-swapped P apexes, for any real scale `s` (`Λ_Y` of either sign) |
+| **`chord_rule_P`**, **`chord_rule_Y`** | Theorem 6: the inner Soddy circle (centre `(±7/(4K), (2r+1)/K)`, radius `1/(4K)`, `K = r^2+r+1`) is tangent to the three Ford circles, and each edge of the contact triangle is parallel to the half-angle line of `c_G - c_i` |
+
+Not formalized from Theorem 5: the disc bound on Z.
 
 ### L10 Theorem 3, the wall family (`SandpileL8/Wall.lean`): proved
 

@@ -106,6 +106,14 @@ import SandpileL8
 #print axioms SandpileL8.apex_b
 #print axioms SandpileL8.right_angles
 #print axioms SandpileL8.hexagon_area
+#print axioms SandpileL8.halfDir_of_norm
+#print axioms SandpileL8.wall_tangentDir
+#print axioms SandpileL8.halfDir_fordY
+#print axioms SandpileL8.apexY_a
+#print axioms SandpileL8.apexY_m
+#print axioms SandpileL8.apexY_b
+#print axioms SandpileL8.chord_rule_P
+#print axioms SandpileL8.chord_rule_Y
 #print axioms SandpileL8.Grid.le_of_fscFree
 #print axioms SandpileL8.Grid.fscFree_of_two_le
 #print axioms SandpileL8.Grid.ind_erase
