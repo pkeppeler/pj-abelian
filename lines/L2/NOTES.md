@@ -141,3 +141,14 @@ Otherwise the crease is a hyperbola with vertex offset d = sqrt(2|gap|/|lambda|)
 * Cross pairs P_a-Y_b and Y_a-P_b (Farey neighbours, 172 pairs): d*L grows exactly like L (e.g. P_{-1}-Y_0: 177, 294, 443;
   ratios 1.66, 1.50 = L ratios). Median d/L = 5e-3. **No contact**: a P_a / Y_b crease, where such pieces are adjacent,
   is a genuine hyperbola arc, not a straight segment. (Consistent with the brief's 'extra cross-seam contact: refuted'.)
+
+## 6. Task 1a: P/Y boundary contour, chord angles  [contour.py, data/contour_report.txt, data/contour_stats.json]
+
+Zero contour of Gaussian-smoothed (dxx - dyy) in the seam window xi in [0.19, 0.52], eta in [0.12, 0.26] (c in [-1, 0]),
+smoothing and chord lengths in units of L so that W = 4800 and 7200 compare at equal physical scales.
+* Contour length converges once smoothing >= 0.002 L: 0.420 / 0.394 L (4800), 0.418 / 0.394 L (7200).
+* Share of chords within 7.5 deg of +-45 deg (uniform: 0.167), smoothing 0.002 L, chord 0.002 / 0.004 / 0.008 / 0.016 / 0.032 L:
+  4800: 0.38 0.40 0.41 0.36 0.33; 7200: 0.41 0.40 0.47 0.32 0.25 (n = 208 ... 12 chords). Axis-parallel share 0.06-0.17.
+* Reading: a 2.4x enrichment of diagonal directions at every resolvable scale, the same at both widths, but far from a pure
+  staircase (share 1). Matches the seam-point chord statistic (section 4) and the baseline curve, whose off-diagonal share
+  decays only slowly with depth. The large-scale chords (>= 0.016 L, the q <= 3 structure) are mixed-direction.
