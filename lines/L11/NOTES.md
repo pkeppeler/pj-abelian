@@ -127,3 +127,92 @@ every ancestor's Minkowski polygon), 0 violations at tolerance 1e-9 (dX + dY).
 
 Not claimed: disjointness of P-side triangles from Y-side ones (not part of (G2) as stated by L10; delta_check.py
 tests each side separately).
+
+## 3. Y side of (G2)  [proved]  (scripts `yside_proof.py`, `bern2.py`, `certify.py`; log `yside_proof.log`)
+
+### 3.1 Statement
+
+**Theorem Y.** At every depth, the Y-side Farey contact triangles of the seam construction (c <= 0) are pairwise
+interior-disjoint, and no seam point lies in the interior of any of them. This holds at every node, including nodes
+with Lam_Y = 0 (degenerate triangle), so the L10 open item "Lam_Y != 0" is **not needed** for (G2).
+
+### 3.2 Why convex containers cannot work (finding, `[num]`, L10's own code path)
+
+At reachable nodes the subtree of a left child wraps more than a half-plane around its right endpoint S(m): node
+[-1,-1/2], m = -2/3: the left-child subtree occupies directions [135, 323.1] deg around S(m), the right child [4.3, 45].
+The convex hulls of the two child subtrees overlap (rel. area 2.5e-6) and the right-child hull covers 2.2% of int T;
+at [-1/2, 0] the left-child hull covers 7.9% of int T. In the normalised model, child hulls overlap at 269 of 381
+nodes of depth <= 6. Mechanism: Y contacts approach S(m) horizontally (L10 sec. 2.3), so a left child's floor runs
+past S(m) underneath the right child. Any convex containment family fails; the containers must be non-convex.
+
+### 3.3 The container family
+
+Normalise dX + dY = 1, q = dY in [0, 1], S(a) = 0, r = s/(1-s). Every subtree point is affine in q for fixed s (L10
+sec. 5), and the children are the same construction with (r', dX', dY', origin) = (1+r, sX dX, sY dY, 0) and
+(r/(1+r), (1-sX) dX, (1-sY) dY, S(m)): in real coordinates the child maps are homotheties, so this is a
+two-parameter self-similar family on the compact square (s, q) in [0,1]^2. Container = hexagon (CCW)
+
+    S(a), A, Z = z_ab, B, S(b), Ap,
+    A = Z + lambda (2r+1, 2) on eta = S_eta(a),   B = Z + mu (r+2, -2r) on eta = S_eta(b),
+    Ap = apex of the 1-Lipschitz box over the seam chord (slope +1 through S(a), slope -1 through S(b)).
+
+(2r+1, 2) and (r+2, -2r) are the edge directions of T at z_ab (L10 Thm 2, re-checked exactly), so A, B are defined
+and continuous also across Lam_Y = 0. Horizontal edges at the endpoints play the role of the P side's vertical sides
+(Y patches are tangent to the horizontal at seam points, L10 sec. 2.3). The hexagon has exactly one reflex vertex v,
+moving S(b) -> B -> Z -> A -> S(a) as q increases; U = union of the 4 fan triangles from v.
+
+### 3.4 Bands (Part 2)
+
+The reflex vertex of the node and of both children changes only on curves q = g(s) where two hexagon vertices
+coincide (A = S(a), A = Z, B = Z, B = S(b)); each such condition is linear in q, so g is an explicit rational function
+of (s, tau). Together with Lam_Y = 0 these are 13 curves, of which two pairs coincide exactly (z_ab at height
+S_eta(b) iff z_mb at height S_eta(m); z_ab at height S_eta(a) iff z_am at height S_eta(m): checked mod the cubic).
+The 11 distinct curves are ordered on all of [0, 1] (certified), cutting the square into 12 bands with fixed reflex
+pattern (node, left, right): SSS | SSb | bSb | bSz | bbz | zba | zba | aza | azs | aas | sas | sss (Lam_Y = 0
+separates the two zba bands). In band k, q = g_k(s) + w (g_{k+1}(s) - g_k(s)), w in [0,1].
+
+### 3.5 Lemma Y (Part 3; for every band and all (s, w) in [0,1]^2)
+
+(i) Each of U_P, U_L, U_R is a valid fan: 4 fan triangles nonnegatively oriented, exterior wedge at v convex, and one
+    consecutive pair of fan angles summing to <= 180 deg; this forces the total fan angle into [180, 360], so U is a
+    simple star-shaped polygon and its complement is the union of 5 convex regions (the exterior wedge, and for each
+    fan triangle the part of its cone beyond its outer edge).
+(ii) Containment U_L, U_R, T subset U_P: every fan triangle of U_L, U_R and T avoids the interior of each of the 5
+    complement regions of U_P (separating-line certificate: a bounding line of the region, or an edge line of the
+    triangle with the region's vertices and recession directions on the other side). 45 relations per band.
+(iii) T, U_L, U_R pairwise interior-disjoint: a separating line between every pair of pieces (an edge line of one
+    of them; for two relations, in bands 4 and 7, a line through two other named points: Ap-B_L, S(m)-Z_R).
+    24 relations per band.
+Every condition is closed (>= 0), a polynomial in (s, w) over Q(tau) after clearing the (certified-sign) homogeneous
+weights and the band denominator Qd^2 > 0, and is certified by `bern2.py`: exact reduction mod the cubic, exact
+tensor-Bernstein coefficients on the box (fmpq_mat), signs by arb with tau enclosed to 1e-58, exact zeros recognised
+exactly; boxes are quad-split when needed. Totals: 864 relations, 4 needed a split (into 7, 4, 4, 7 boxes),
+3719 polynomials, 3500 Bernstein cells; smallest certified (unnormalised) Bernstein coefficient 4.5e-16 (decided at
+200-bit precision; it is not a normalised geometric margin, and I have not computed one rigorously). Zero margins occur only
+at exact incidences (shared vertices, collinear shared edges such as A_L on the edge S(a)A, Ap_L on S(a)Ap, z_mb on
+ZB), recognised as exact zeros.
+
+### 3.6 Proof of Theorem Y
+
+Induction on depth exactly as in sec. 1.4, now with the non-convex containers: triangles of the subtree of a node lie
+in U(node); two triangles are separated at their lowest common ancestor by (iii) (pieces of U_L, U_R, T), using
+(ii) for the descendants. Seam points of a subtree are vertices of descendant containers, hence (closedness) the
+seam arc of [a, m] lies in U_L, and int T misses it; seam points of other subtrees lie in containers with interiors
+disjoint from U(node) (a polygon is the closure of its interior).
+
+Different unit intervals (Part 4, 1D certificates in q on [0, q_0], q_0 = 0.436380 the q of [-1, 0]; q_n decreases
+to 0): with C the open cone of directions (0, 135) deg at S(-n-1): (a) every vertex of U(I_n) lies in closure(C)
+(convex), (b) no hexagon edge of U(I_{n+1}) meets C (so the simple polygon U(I_{n+1}) misses C), (c) S(-n-1) - S(-n-2)
+lies in C (dX > dY). By (c), S(-m) + C^c is contained in S(-m+1) + C^c, so every U(I_m), m > n, lies in
+S(-n-1) + C^c while U(I_n) lies in S(-n-1) + closure(C). All 17 conditions certified. []
+
+Cross-check [num] (Part 5): real Y-side tree on [-2,-1] and [-1,0] to depth 8 from `l10core.Seam` (contacts as
+critical points of Y_a - Y_b): 510 nodes, 25102 point-in-container tests (all descendant contact vertices, triangle
+centroids and seam points in every ancestor's hexagon), 0 violations at tolerance 1e-9 (dX + dY).
+Mutation tests (scratch copies, not committed): shrinking A toward Z by 3% makes 41 checks fail (containment).
+
+Side results: lam = tau^2/(tau^2 + tau + 1), i.e. lam/mu = tau^2 exactly (Part 0). Each positive rational r has a
+unique Calkin-Wilf path, so the reachable rho = dY/dX at r is rho_0 Phi(r) tau^(-2n); not needed for the proof, since
+Lemma Y holds on the whole (s, q) square.
+
+Not claimed: disjointness of Y-side triangles from P-side ones; the c > 0 / band side of the domain.
