@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:37Z (L10 b0735cc, L8 6e55bd5 pending CI): chord rule proved exactly; R convex; Lam_Y and hexagons in Lean
+
+* **L10 Theorem 6 [proved]** (NOTES sec. 10, `chord_rule.py`): the LPS chord rule holds for every Farey triple, on the P side, Y side and walls. Direct algebra: normalise k_a = 1, k_b = r. The inner Soddy circle is rational, with curvature 4(r^2+r+1) and P-centre (7/(4(r^2+r+1)), (2r+1)/(r^2+r+1)). |c_G - c_i| is rational, so the half-angle direction is rational. Each edge of T(r) is exactly parallel to its half-angle line. This independently confirms the referee's Lemma 7.5 route, and moves PROOF 4.4(i) off any numerical input.
+* **Convexity of R [proved given LPS Thm 5.5]** (NOTES 10.2): the arcs have monotone tangent angle, the corners are right angles (Thm 5), and the total turning is exactly 2 pi, so R is convex.
+* **L8 6e55bd5** (240 theorems, CI pending). `Lambda.lean`: the Q recursion, Lam_Y = dX(rt+1)(1 - Q), Lam_P = dX(rt+1)(1 + Q), and **rho0 = 2 + tau - tau^2 exactly**, with tau^-2 < rho0 < 1 and `lamY_ne_zero` at every node. `Hexagon.lean`, with the LPS tangent rule as a stated definition: the half-angle directions are rational for Farey neighbours; the apexes; exact right angles; area H(r) = 3(r^2+r+1) = (3/2) area T(r). Not yet: the Y and wall versions of Thm 5, and the disc bound.
+
 ## 2026-12-12 18:35Z (referee): independent check of the LPS citations
 
 A fresh agent read LPS arXiv 1208.4839v2 directly and checked PROOF.md's citations C1(a)-(f). Report: `docs/referee_C1.md`, scripts `analysis/referee/`.
