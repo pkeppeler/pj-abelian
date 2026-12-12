@@ -2,6 +2,27 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L5 milestone 2): square grids measure tau independently
+
+Commit 6ceff3e (lines/L5/NOTES.md secs. 4-5).
+* (Measured) On squares (W = 4800) the symmetric seam at integer c is geometric from the corner up to the pillar corner:
+  S(0..-3) = 0.29150, 0.15132, 0.07842, 0.04072, int S = 0.5, 0.26005, 0.13528, 0.07030 (ratios 0.519-0.520 = lambda).
+  The antisymmetric part per unit rho decays by 0.178, 0.175 (mu = 0.1768). So the pillar quadrant is the pure
+  self-similar two-mode corner solution, which is why the pillar regime is linear in rho.
+* (Model, shoot_pillar.py) The constant-tau model with the pillar centre condition: x0 constant to 1e-7 over rho in
+  [1, 1.36], x0 = 1/(2 tau); death exactly at band birth 1.362794 with top = beta = 0.188939.
+* (Measured) **x0 = 0.29160 +/- 0.00008** (8 squares, W >= 1000; 0.29154 +/- 0.00012 for W >= 2000), so the integer-level
+  ratio **I_X/X = 1/(2 x0) = 1.71468 +/- 0.00047** vs tau = 1.714806 (pull -0.3). This is an independent measurement of
+  tau and rejects tau = 1.722 for the integer ratio by ~15 sigma.
+* (Orchestrator, algebra) With I_X/X = tau at c = 0 and c = -1 and X(-1) = lambda X(0), theta_X on [-1, 0] equals
+  tau - lambda/(1 - lambda), which is identically tau/(1 + tau). So L2's theta_X = 0.6327 would need I_X/X off by ~1e-3
+  at an integer, excluded at ~2 sigma by the squares: most likely a systematic in the interval-mean measurement.
+  L2 is decomposing it.
+* (Measured) Pinch: W = 1200 pillar death at H1 ~ 1636.9, band birth 1639 (2-row gap); W = 2400 death ~3272.6, birth 3273.0
+  (0.4 rows), pillar top at death 0.18852 vs band beta 0.18846. Death = birth and top = beta in the limit.
+* L5's flagged band-side tension (2 y0 from P0 fits ~1.3631, flat over W) is explained: cap + 1/2 - h(W + 1) ~ +0.74
+  cells with no trend, so 2(cap + 1/2)/(W + 1) = 2h + ~1.48/L; observed values are within one row of that at all widths.
+
 ## 2026-12-12 (L2 milestone 1): an open tension at the 1e-3 level
 
 Commit 521592f (lines/L2/NOTES.md sec. 2). Exact Ford-piece fits (periodic part over the piece's lattice; residual
