@@ -315,3 +315,38 @@ arXiv:1711.04285v1 (12 Nov 2017). Later published in Comm. Math. Phys. (2020); n
   lim L_m / 2m and to identify its value explicitly." (Our conditional prediction: 1 - 1/tau = 0.41684.)
 * Also uploaded but not relevant here: Colomo-Sportiello, arXiv:1605.01388 (six-vertex arctic curves, tangent method);
   Betea, "Limit shapes in the Schur process" (ICERM 2015 slides).
+
+## Addendum 2 (2026-12-12): LPS GAFA Sec. 2.3, 5-7 read for patch shapes and certificates (orchestrator)
+
+The user uploaded arXiv:1208.4839v2 again. (L4 already had a copy; sec. 1.2 above covers the statements, but nobody had
+mined Secs. 5-7 for the geometry L6 needs.) Summary in my words; page numbers are those of the arXiv PDF.
+
+* **Prop. 2.8, p. 9 (with proof, no Jensen):** u in C^{1,1}(U), D^2u(x) in dGamma for a.e. x => D^2u in dGamma in the
+  viscosity sense. The proof perturbs a touching quadratic by -eps|x|^2/2 + p.x, uses that the touching-point set A
+  maps onto a ball of slopes by a Lipschitz map (so |A| > 0), and picks a point of A where D^2u exists. This is the
+  interior half of L9's Theorem V with a self-contained published proof. Prop. 2.7 (comparison) is stated without
+  proof ("standard machinery").
+* **Certificate for dGamma (derived from Thm 1.2 + (1.5)).** M(x,y,t) <= m(C) iff r_C + 2 - t >= |(x,y) - centre(C)|.
+  So cl Gamma = {M(x,y,t) : t <= 2 + m(x,y)} with m(z) = max over C in B of (r_C - |z - centre(C)|) (the depth of z inside
+  the packing). For A = m(C) with C in B, the centre of C lies in no other circle (disjoint interiors), so
+  m(centre) = r_C and A is exactly on dGamma. Every model Hessian whose circle is in the band packing (plus translates)
+  is therefore certified, given LPS Thm 1.2 ([17]).
+* **Patch shape = Apollonian triangle (Defs. 5.6-5.8, Thm. 5.5, Lemma 6.1, Lemma 6.4).** Bounded by three Apollonian
+  curves that meet tangentially at the three vertices (interior angles 0, cusps). Each curve has a monotone tangent
+  angle (alpha/2), and the curves bow into the patch, so the patch lies strictly inside the Euclidean triangle of its
+  vertices. Area 4/7 of that triangle. Tangent lines at the vertices are the medians of the vertex triangle. Each
+  curve is the 1/3 Bezier recursion of sec. 1.2 from its endpoints and the intersection of its end tangents.
+* **Outer pieces = degenerate Apollonian triangles (Def. 5.7, Sec. 7.1).** The three pieces bounding the gap occupy,
+  near it, the region between one Apollonian curve and the two tangent lines at its ends. Straight sides of adjacent
+  outer pieces meet at right angles. Starting function (7.1): u_0 = 1/2 x^t A_4^- x + 1/2 (v_i.(x - p_j))^2 on T_{A_i}, where
+  A_i = A_4^- + v_i (x) v_i and A_4 is the successor.
+* **Where a child touches its parents (Remark 5.9, Claim in 7.1, Lemma 7.4).** A child triangle meets each parent at
+  one of its own vertices, which lies on the parent's facing boundary curve (the right-angle condition). Lemma 7.4
+  gives the child explicitly. With p_i the parents' mutual contacts and v_i perpendicular to p_j - p_k, the child piece
+  is phi_0 = 1/2 x^t B^- x + 1/2 tr(B)|x - X_0|^2 + b.x + c (Hessian B). It touches parent i at y_i = X_0 + t_i v_i with
+  t_i/(v_i.p_j) > 1, i.e. **beyond the parents' contact triangle**, on the ray from X_0 perpendicular to the opposite
+  side. X_0 has trilinear coordinates ((tr A_i - tr B)/tr A_i)^(-1/2). This explains L6's edge parameters > 1.
+* **Full measure (Sec. 7.2).** Each child takes a fixed fraction of its gap (4/21 of the parents' contact triangle), so
+  the unfilled area at level t is at most (1 - kappa)^t times the initial gap. The fill is C^{1,1} (Thm 7.2).
+* **Scope (p. 6).** LPS cover only fills of acute three-piece gaps from local boundary data. Gaps that involve our seam
+  (degenerate pieces q_c) or the walls are outside LPS; those are ours to prove.
