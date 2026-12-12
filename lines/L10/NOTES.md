@@ -757,8 +757,10 @@ Width of the model P_{-1/2} patch at depth delta below S(-1/2) (horizontal cut o
 So **width ~ 1.22 delta / ln(1/delta)**: the boundary is tangent to xi = S_xi(m) (a cusp in the sense of zero angle), but
 it is only logarithmically thinner than a wedge. Heuristic: the chain contacts sit at heights v_j ~ C q^j with
 horizontal offsets ~ v_j / r_j and r_j ~ j, so width ~ 2 ln(1/q) delta / ln(1/delta); q ~ lam gives 1.31.
-Consequence for data (L6 sec. 16): over any finite window the P_m patch looks like a wedge whose apparent slope
-decreases slowly as smaller delta is resolved. That matches L6's 0.31 (W = 4800) -> 0.20 (W = 7200) and the
-"linear, exponent 0.9-1.0" fit. Two widths cannot distinguish this from a corner. The prediction to test is the
-1/ln(1/delta) drift of width/delta, e.g. by overlaying the outline. Y_m: smooth horizontal boundary, no pinch
+Consequence for data (L6 sec. 16), corrected per orchestrator 18:42Z: the log cusp explains why the P_m patch looks
+linear (a wedge) over a finite window, and it explains L6's W = 4800 slope. A least-squares line through
+1.22 d/ln(1/d) over L6's continuum window [~2 cells, 0.02 L] has slope 0.322 at W = 4800 and 0.320 at W = 7200; the model is
+the same in continuum units at every W. So the model does NOT explain the drop to 0.20 at W = 7200 (60% below the model).
+That value is unexplained until L6's overlay of the regenerated outline is done.
+Y_m: smooth horizontal boundary, no pinch
 (confirmed by L6).
