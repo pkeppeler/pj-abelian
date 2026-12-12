@@ -764,3 +764,13 @@ the same in continuum units at every W. So the model does NOT explain the drop t
 That value is unexplained until L6's overlay of the regenerated outline is done.
 Y_m: smooth horizontal boundary, no pinch
 (confirmed by L6).
+
+Update (L6 sec. 19, commit 8c91bc1 on claude/line-L6-bounds): the overlay is done. The outer span of the data P_{-1/2}
+labels follows the model outline's horizontal cut within 4 cells on both sides, for delta from 3 cells to 0.03, at
+W = 4800 and W = 7200, with no trend in delta (an O(1/W) offset). The 7200 slope of 0.20 was a measurement artefact. An
+unlabelled strip of lattice width (8 cells at window 4) runs vertically through the patch at xi = S_xi(-1/2), on 251
+of 267 rows. L6's earlier width measure counted only one side of it. So the data agree with the model cut (width/delta
+0.22 -> 0.44 over delta 0.003 -> 0.03), consistent with the log law. A +-4-cell offset cannot separate it from a power law.
+Remark on the strip: xi = S_xi(m) is exactly the line where P_m - q_m = (xi - S_xi(m))^2/2k^2 vanishes to second order
+(the rank-one degeneracy of P_m against the seam family). A lattice phase defect of the P_m tiling along that line is
+plausible. It has measure zero in the continuum and does not affect u*. [open, lattice level only]
