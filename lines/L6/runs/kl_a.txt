@@ -1,0 +1,1 @@
+{'W': 200, 'res': 4.163336342344337e-16, 'centre_depth_rows': 134, 'max_depth_rows': 134, 'depth_frac': 0.6666666666666666, 'secs': 133.7}

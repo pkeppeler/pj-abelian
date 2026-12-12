@@ -234,3 +234,24 @@ round-off; the certificate itself is exact).
 
 Every K_L solution has the identity's centre-column structure (dyy U = 2, then 1, then 0) and
 h^2 + beta^2 = 1/2 again.
+
+### 5.3 Results
+
+| W | K_L odometer depth (rows, certified) | identity odometer depth | h_L (sub-grid, centre column) | beta_L | h^2 + beta^2 |
+|---|---|---|---|---|---|
+| 50 | 33 | | 0.67010 | 0.22549 | 0.49988 |
+| 100 | 67 | | 0.67081 | 0.22353 | 0.49996 |
+| 150 | 100 | 102 | 0.67087 | 0.22341 | 0.49997 |
+| 200 | 134 (cert. pending) | 136 | 0.67085 | 0.22349 | 0.49999 |
+
+(certificates: `kl_cert_*.json`; W = 300, 400, 600 appended below when done.)
+
+**Continuum K_L value: h_L = 0.67086 +/- 5e-5** (W = 100, 150, 200 agree; the discrete depth sits
+~1 row above the continuum free boundary). Hence **switch ratio >= 2 h_L = 1.3417**, versus 1.1814 from
+the obstacle problem and the measured 1.3629: the integrality relaxation closes 87% of the gap.
+What K_L ignores: the cross term (c free) and the smaller circles; its crease sits at beta_L = 0.2235
+instead of the measured 0.1885, and h^2 + beta^2 = 1/2 converts that into the 0.0106 cap deficit.
+
+Status of the claim: per-W bounds are proved (exact certificate). The limit statement
+liminf cap/W >= 0.67086 rests on the numerically observed convergence of the discrete K_L problems
+(a monotone, consistent scheme for the continuum Gamma_L problem), not on a proof.
