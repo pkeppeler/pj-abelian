@@ -67,7 +67,28 @@ Remarks.
 * The pentagon also bounds the whole subtree (contacts and wall endpoints), hence (given LPS (G1)) the wall gap
   G_W(a, b) itself, which sharpens L10's box [w_a, w_b] x [0, Dw].
 
-## 2. P side of (G2)  [proved]  (scripts `pside_proof.py`, `certify.py`; log `pside_proof.log`)
+### 1.5 Hexagon version (the actual target: LPS fill hexagons Z)  [proved]  (`wall_hex_proof.py`, `wall_hex_proof.log`)
+
+Secs. 1.1-1.4 above are about the contact TRIANGLES T. The fill of an acute gap lives in the LPS hexagon
+Z = z_ab + Dw/(3(1+r)) H(r), H(r) - z_ab = [(0,0), (-1,-r), (-2,-(2r+1)), (r-1,-2(r+1)), (2r,-(r+2)), (r,-1)] for
+[z_ab, c_a, z_am, c_m, z_mb, c_b] (L10 Thm 5), which bulges past every edge of T. Redone for Z:
+* Container Pi_Z(s) = conv{(0,0), (1,0), B, c_b, z_ab, c_a, A}, roof along Z's upper chain, A = line(z_am, c_a) at
+  x = 0, B = line(c_b, z_mb) at x = 1. Exactly invariant again (all zero margins are exact incidences).
+* Exact facts: z_am = A_L z_ab(child), z_mb = A_R z_ab(child), right angles of Z at the three contacts, and
+  c_m = (sW, 1/3): the apex between the children sits directly above the touch w_m.
+* Lemma WZ (all s in (0,1), exact Bernstein-type certificates in Q(s)): Pi_Z convex; Z, A_L Pi_Z(s_L), A_R Pi_Z(s_R)
+  inside Pi_Z(s); Z and the left child container lie on opposite closed sides of the line z_am c_m (Z's side, the
+  common tangent line at z_am), and the left container meets that line exactly in its edge [z_am, c_b(left)] (its
+  vertices 3, 4 exactly on the line, all others strictly beyond, margins >= 2/27); same at z_mb with the line
+  z_mb c_m; children on either side of x = sW; every vertex of Z has y >= 1/3 and 0 < x < 1 strictly.
+* Consequences, all depths and all r: (1b) a parent and child hexagon (sharing z_am) have disjoint interiors and
+  meet inside Z_child's side [z_ab, c_b] on the common tangent line z_am c_m; (1a) any other two hexagons are
+  disjoint as closed sets: hexagons below the left child meet Z only inside Z_child's side [z_ab, c_b], while their
+  own intersection with Z_child lies in Z_child's sides [z_am, c_m], [z_mb, c_m] (by the same lemma one level down),
+  which are not adjacent to [z_ab, c_b] in the convex hexagon; hexagons in different children (or different unit
+  intervals) lie in disjoint open strips (w_a, w_m), (w_m, w_b); (2) every Z lies in {y >= Dw/3} > 0, off the wall.
+
+## 2. P side of (G2)  [proved for triangles T; hexagon version in progress]  (scripts `pside_proof.py`, `certify.py`; log `pside_proof.log`)
 
 ### 2.1 Statement
 
@@ -128,7 +149,7 @@ every ancestor's Minkowski polygon), 0 violations at tolerance 1e-9 (dX + dY).
 Not claimed: disjointness of P-side triangles from Y-side ones (not part of (G2) as stated by L10; delta_check.py
 tests each side separately).
 
-## 3. Y side of (G2)  [proved]  (scripts `yside_proof.py`, `bern2.py`, `certify.py`; log `yside_proof.log`)
+## 3. Y side of (G2)  [proved for triangles T; hexagon version not yet done]  (scripts `yside_proof.py`, `bern2.py`, `certify.py`; log `yside_proof.log`)
 
 ### 3.1 Statement
 
