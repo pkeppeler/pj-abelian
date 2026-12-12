@@ -1,0 +1,242 @@
+[
+ {
+  "W": 100,
+  "c": 68,
+  "last_row_max": 1,
+  "H": {
+   "135": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "136": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "137": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "138": {
+    "zero_rows": [
+     69,
+     70,
+     2
+    ],
+    "two_rows": [],
+    "cap_rows": null,
+    "exact_sum_formula": true
+   },
+   "139": {
+    "zero_rows": [
+     69,
+     71,
+     3
+    ],
+    "two_rows": [
+     70,
+     70,
+     1
+    ],
+    "cap_rows": 69,
+    "exact_sum_formula": true
+   },
+   "140": {
+    "zero_rows": [
+     69,
+     72,
+     4
+    ],
+    "two_rows": [
+     70,
+     71,
+     2
+    ],
+    "cap_rows": 69,
+    "exact_sum_formula": true
+   }
+  }
+ },
+ {
+  "W": 150,
+  "c": 102,
+  "last_row_max": 1,
+  "H": {
+   "203": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "204": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "205": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "206": {
+    "zero_rows": [
+     103,
+     104,
+     2
+    ],
+    "two_rows": [],
+    "cap_rows": null,
+    "exact_sum_formula": true
+   },
+   "207": {
+    "zero_rows": [
+     103,
+     105,
+     3
+    ],
+    "two_rows": [
+     104,
+     104,
+     1
+    ],
+    "cap_rows": 103,
+    "exact_sum_formula": true
+   },
+   "208": {
+    "zero_rows": [
+     103,
+     106,
+     4
+    ],
+    "two_rows": [
+     104,
+     105,
+     2
+    ],
+    "cap_rows": 103,
+    "exact_sum_formula": true
+   }
+  }
+ },
+ {
+  "W": 200,
+  "c": 136,
+  "last_row_max": 1,
+  "H": {
+   "271": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "272": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "273": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "274": {
+    "zero_rows": [
+     137,
+     138,
+     2
+    ],
+    "two_rows": [],
+    "cap_rows": null,
+    "exact_sum_formula": true
+   },
+   "275": {
+    "zero_rows": [
+     137,
+     139,
+     3
+    ],
+    "two_rows": [
+     138,
+     138,
+     1
+    ],
+    "cap_rows": 137,
+    "exact_sum_formula": true
+   },
+   "276": {
+    "zero_rows": [
+     137,
+     140,
+     4
+    ],
+    "two_rows": [
+     138,
+     139,
+     2
+    ],
+    "cap_rows": 137,
+    "exact_sum_formula": true
+   }
+  }
+ },
+ {
+  "W": 300,
+  "c": 204,
+  "last_row_max": 1,
+  "H": {
+   "407": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "408": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "409": {
+    "zero_rows": [],
+    "two_rows": [],
+    "cap_rows": null
+   },
+   "410": {
+    "zero_rows": [
+     205,
+     206,
+     2
+    ],
+    "two_rows": [],
+    "cap_rows": null,
+    "exact_sum_formula": true
+   },
+   "411": {
+    "zero_rows": [
+     205,
+     207,
+     3
+    ],
+    "two_rows": [
+     206,
+     206,
+     1
+    ],
+    "cap_rows": 205,
+    "exact_sum_formula": true
+   },
+   "412": {
+    "zero_rows": [
+     205,
+     208,
+     4
+    ],
+    "two_rows": [
+     206,
+     207,
+     2
+    ],
+    "cap_rows": 205,
+    "exact_sum_formula": true
+   }
+  }
+ }
+]
