@@ -335,3 +335,20 @@ Certified here: (iii) by Lipschitz cones of exact seam points (margins 0.038 at 
 Y-dominated nodes, q -> 1, where z^Y lies far left of its own interval), which is why the argument goes through
 connectivity. Open input: "contacts are not seam points" and the deeper cases of (i) use S1-S4 of sec. 3.8, so
 (2) for Y inherits the two open S3 corner relations (r -> 0, r -> inf), now with L10.
+
+### 4.3 (alpha_Y), (alpha_P): seam vs wall containers, interior disjointness  [proved]  (`alpha_proof.py`, `alphaP_proof.py`)
+
+Top wall vs seam-Y (Y container of I_m, wall container of [n, n+1]), eps-family as in 4.1:
+* n <= m-2 or n >= m+1: vertical lines; all Y_m octagon vertices have w_(m-1) <= xi <= w_(m+1).
+* n = m-1: the horizontal line eta = S_eta(m): wall_(m-1) vertices have eta <= S_eta(m), Y_m vertices >= (exact
+  zero margin: the two containers touch along it).
+* n = m: z_wall(m) = z^Y(m) identically in eps; for m <= -2 the line through z of direction (1,1) (the shared tangent
+  ray) separates all vertices; for m = -1 (eps = 1) each of the 6 fan triangles of the Y octagon is separated from
+  the convex wall container by an exact line (z c_b, S(a) z, A z, c_a z).
+Left wall vs seam-P (P container = Minkowski sum, vertices among 49 sums; left-wall heptagon with (along, height) =
+(eta, xi)):
+* n <= m-1: wall heights <= Dv_(m-1) <= S_xi(m) <= xi on the P container (Dv_n increasing in n, checked).
+* n >= m+1: P-container eta <= v_(m+1).
+* n = m: z_wall = z^P identically; the line through z of direction (1,1) separates (all m, including m = -1).
+Hence seam-Y vs top-wall and seam-P vs left-wall hexagons have pairwise disjoint interiors, for all unit intervals.
+Not covered here: contact distinctness across families away from z_(n,n+1) (needs the strict point facts).
