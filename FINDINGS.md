@@ -53,6 +53,22 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 (L2): theta_X excess on [-1, 0] was the same pairing artefact; last data tension closed
+
+* (Measured, L2) theta_X decomposition under both sub-piece conventions (W = 2400, 2880, 4800, 7200).
+  Old (largest components, not touching at c = 0): X(0) = .688463 .688650 .688607 .688654, theta_X = .63270 .63274
+  .63287 .63251 (stable, too high). New (exactly touching pairs, |gap| < 1e-7, sub-pieces >= 100 cells): X(0) = .689713
+  .691079 .688815 .689071, theta_X = .63112 .62813 .63247 .63058 -> **theta_X = 0.6306 +- 0.0019** (model tau/(1+tau) =
+  0.631650); I_X/X = 1.7129 +- 0.0026 at c = 0 and 1.7142 +- 0.0037 at c = -1 (model tau = 1.714806).
+* The excess came from the endpoints: the old pairing put X(0) 1-2 cells low. Exact contacts are not unique, and the
+  choice moves seam points by 1-5 cells (1e-4 to 7e-4 at these widths), so tau_X = 1.7148 vs 1.722 is not resolvable
+  from seam data at W <= 7200. L2 withdrew the tau_X excess and the beta plateau. m_X offset (2880-4800 ~3e-4 absolute)
+  rests on the same ambiguous linear parts; not read as a deviation.
+* Status: **no measured quantity is now in tension with the closed form.** The orchestrator's earlier "likely a
+  measurement systematic" reading (L5 squares entry) is confirmed.
+* Data caveat: q >= 2 points in `lines/L2/seam_points.json` still use the old pairing (1-5 cell ambiguity) until L2's
+  re-measurement is appended.
+
 ## 2026-12-12 (L6 status, a82cedb): bracket summary
 
 * (Proved per W) K_L certificates now W = 50..300: cap >= 101 / 135 / 202 rows at W = 150 / 200 / 300 (measured 103 /
