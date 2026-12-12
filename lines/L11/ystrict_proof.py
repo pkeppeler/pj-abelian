@@ -3,7 +3,8 @@ on the REAL parameter set: Q = rho (r+tau)/(r tau+1) in {rho_0 tau^(2j)} (L10 Th
 j <= -3 (Q <= rho_0 tau^-6, which is exactly band 0), the curves j = -2, ..., 3 (j = -2, -1 coincide exactly with the
 transition curves P4, L4) and the 2D region j >= 4 (Q >= rho_0 tau^8); split per L10 NOTES 12.2). Fan validity: the
 three-arc winding test (referee 3b) plus a strict check that no vertex coincides with the fan centre on the real
-piece, so winding 1 holds there directly (no continuity argument). With the interior-disjointness of
+piece, so winding 1 holds there directly (except in the fully degenerate collinear case, which needs the one-line
+continuity step of NOTES 3.7). With the interior-disjointness of
 yside_hex_proof.py and the fill reduction (fills meet dZ only at contacts), this gives fill-level (1a)/(1b).
 Log: ystrict_proof.log.  Base (containers, bands) copied from yside_hex_proof.py:
 
