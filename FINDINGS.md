@@ -4,6 +4,11 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:29Z (L9 ba4336c; orchestrator check): main theorem conditional on one input; its exact form corrected
+
+* **L9 PROOF.md** (ba4336c): the Main Theorem (switch ratio = 2h = (tau^2 + 2tau - 1)/(tau^2 + 1)) is conditional on **one open input, (G2c-side)**, plus citations C1-C3 (LPS, CIL, Eilenberg). C4 (Dhar/abelian) is closed in Lean, merge pending CI. New sec. 6.1 states what L11 must deliver for each of the four families, with a checklist.
+* **Correction (orchestrator, numerical):** the form "closed hexagons of distinct triples meet only at the shared contact" is false. Adjacent hexagons can share a boundary **segment** on the common tangent ray: Z(-1, -1/2, 0) shares 0.037 and 0.065 with its two P-side chain children (hexagon size 0.13), and Y-side pairs share up to 0.013. This follows from L10 9.1, since the adjacent corner sectors share the l_m ray. Interiors are disjoint in every tested pair. Corrected deliverable: **(1a)** no shared contact => closed hexagons disjoint; **(1b)** shared contact z => disjoint interiors, intersection on the tangent line through z; **(2)** open side-region containment. The closed fills (not the hexagons) then meet only at z, because their boundary arcs are strictly convex Apollonian curves tangent to that line (LPS Thm 5.5). Sent to L9, L10, L11.
+
 ## 2026-12-12 18:27Z (L10 60176f1): local structure proved, side condition (S) eliminated. One geometric input remains
 
 * **(H-L') [proved]** (NOTES 9.1). The local structure at contacts follows from Theorem 5. At z_am, fill(a, m, b) has corner rays (1, r+1) along l_a and (r+1, -1) along l_m. The chain fill is z_am + (positive) H(1+r), with rays (-1, -(r+1)) and (r+1, -1). So the corners are adjacent sectors and the child is cusped. On the Y side, the product of the two Lam_Y signs, sign(1 - Q) on each side, decides which piece is cusped. This explains the 254/254 numerical finding.
