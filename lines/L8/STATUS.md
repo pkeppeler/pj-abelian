@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 106 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 108 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -67,6 +67,8 @@ Not formalized:
 | `sigma_closed` | mediant rule at the fixed point: `N/E = tau^2 (r+tau+1)/((r+tau)(tau^2+tau+1))` | |
 | `cross_wall_IY` | cross wall `I_X I_Y = X Y` and `I_X = tau X` => `tau I_Y = Y` | cross wall |
 | `mu_of_cross` | Y-mode level ratio is `mu = 1/(tau^2+tau+1)` | `tau I_Y = Y` at consecutive integers; **separation (S5)**: mirrored profile on unit intervals |
+| `IX_eq_tau` | `I_X = tau X` at every integer, including c = 0 | wall laws, tau profile on unit intervals |
+| `switch_ratio_of_walls` | **composed:** X-mode wall hypotheses + cross wall at 0 + centre conditions => `S_eta(0) = beta`, `2 I_xi(0) = ratio`, cubic, enclosure | all listed in the docstring |
 | `centre_closure` | `I_X = t X0`, `t I_Y = Y0`, `S_xi(0) = 1/2`, `I_eta(0) = 1/2`  =>  closed forms of beta, h | all four |
 | `centre_wall` | c = 0 wall law + centre conditions => `h^2 + beta^2 = 1/2` | wall law, centre |
 | `switch_ratio_of_seam` | corner closure at tau + centre conditions => `S_eta(0) = beta`, `2 I_xi(0) = ratio`, cubic, enclosure | corner + centre |
@@ -91,8 +93,9 @@ admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The 
 `farey_gap` proves `+`. This is harmless for `gap = 0 <=> law = 0`, which is all that is used.
 
 Statement-only (not yet in Lean):
-* `I_X/X = tau` at integers as one stated consequence of the walls (L3c: `I_X/X = a1/(1-lambda)`). The ingredients are
-  proved: `wall_recursion` gives `I_{n+1} = X_n G(ell_n)`, and `levels_eq_lam` gives `ell = lambda`.
+* The bridge from the per-coordinate Farey laws on every interval (H1) to the unit-interval tau profile used as a
+  hypothesis in `wall_recursion` / `switch_ratio_of_walls`. Its pieces are proved separately (`law_param`, `node_equation`,
+  `tree_unique`, `sigma_closed`), but there is no single Lean statement over the Calkin-Wilf tree of a seam function yet.
 * L7 Lemma 5 (mediant additivity: split residual divisible by the tau cubic), and Lemma 8 (envelope).
 * The asymmetric (coupled) problem. L3c shows separation is a genuine selection (S5); nothing here bears on that.
 

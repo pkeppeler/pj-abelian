@@ -533,6 +533,40 @@ theorem levels_eq_lam (X I J ell : ℕ → ℝ) (hX : ∀ n, 0 < X n) (h01 : ∀
   have h := wall_unique ell h01 (wall_recursion X I J ell hX h01 hstep hI hJ hwall) n
   exact ⟨h, by rw [h]; exact lam_cubic⟩
 
+/-- **`I_X = tau X` at every integer (L3c sec. 2/9).** Under the hypotheses of `wall_recursion`,
+`I n = tau * X n` for every level `n` (including `c = 0`, `n = 0`). This is the corner input of
+`switch_ratio_of_seam`. -/
+theorem IX_eq_tau (X I J ell : ℕ → ℝ) (hX : ∀ n, 0 < X n) (h01 : ∀ n, 0 ≤ ell n ∧ ell n ≤ 1)
+    (hstep : ∀ n, X (n + 1) = ell n * X n)
+    (hI : ∀ n, I n = I (n + 1) + X n * a1W (ell n))
+    (hJ : ∀ n, J n = J (n + 1) + X n ^ 2 * a2W (ell n))
+    (hwall : ∀ n, J n = (I n ^ 2 - X n ^ 2) / 2) :
+    ∀ n, I n = tau * X n := by
+  have hl : ∀ n, ell n = lam := fun n => (levels_eq_lam X I J ell hX h01 hstep hI hJ hwall n).1
+  -- from the proof of `wall_recursion`: I (n+1) = X n * GW (ell n)
+  have step : ∀ n, I (n + 1) = X n * GW (ell n) := by
+    intro n
+    have e : 2 * a1W (ell n) * X n * (I (n + 1) - X n * GW (ell n)) = 0 := by
+      linear_combination (-2) * hwall n + 2 * hwall (n + 1) + 2 * hJ n
+        - (I n + I (n + 1) + X n * a1W (ell n)) * hI n
+        - (X (n + 1) + ell n * X n) * hstep n + X n ^ 2 * wall_key (ell n)
+    have hne : 2 * a1W (ell n) * X n ≠ 0 :=
+      mul_ne_zero (mul_ne_zero two_ne_zero (a1W_pos (h01 n).1 (h01 n).2).ne') (hX n).ne'
+    have := (mul_eq_zero.1 e).resolve_left hne
+    linarith
+  have ht := one_lt_tau
+  have hG : GW lam * (2 * (tau + 1)) = tau * lam * (2 * (tau + 1)) := by
+    rw [GW_mul]; unfold lam
+    linear_combination (-6 / 7 * tau - 8 / 7) * tau_root'
+  have hG' : GW lam = tau * lam := mul_right_cancel₀ (by linarith) hG
+  have hA : (GW lam + a1W lam) * (2 * (tau + 1)) = tau * (2 * (tau + 1)) := by
+    rw [GA_mul]; unfold lam
+    linear_combination (-6 / 7) * tau_root'
+  have hA' : GW lam + a1W lam = tau := mul_right_cancel₀ (by linarith) hA
+  intro n
+  rw [hI n, step n, hl n]
+  linear_combination X n * hA'
+
 /-! ## Closed-form mediant rule and the Y mode -/
 
 /-- **Mediant rule (L3c sec. 2).** At the fixed point `tL = tR = tau` the unique admissible mediant
@@ -616,5 +650,35 @@ theorem switch_ratio_of_seam {X0 Y0 IX IY : ℝ} (hIX : IX = tau * X0) (hIY : ta
   refine ⟨h1, h2, ?_, ratio_cubic, ratio_mem.1, ratio_mem.2⟩
   rw [h2, ratio_eq_two_h]
   rfl
+
+end SandpileL8
+
+namespace SandpileL8
+
+/-- **Composed conditional theorem (symmetric-corner walls + cross wall + centre).**
+Hypotheses, all explicit:
+* X mode (L3c secs. 8-9): level data `X, I, J, ell` with `X > 0` and `ell ∈ [0,1]`. Unit intervals
+  add the tau-profile moments; the symmetric wall law holds at every integer.
+* Y mode at `c = 0`: the cross wall `I_X(0) I_Y(0) = X(0) Y(0)`.
+* Centre (S4): `S_xi(0) = (X(0) + Y(0))/2 = 1/2` and `I_eta(0) = (I_X(0) - I_Y(0))/2 = 1/2`.
+Conclusion: `S_eta(0) = beta`, `I_xi(0) = h`, `2 I_xi(0) = ratio`, `ratio` is the real root of
+`13x^3 + 23x^2 - 21x - 47`, and `1.3627941 < ratio < 1.3627942`.
+Not covered here: that the per-coordinate seam laws reduce to these hypotheses. That reduction goes
+through the tree results `law_param`, `node_equation`, `tree_unique`, and `r = 1` gives the tau
+profile on unit intervals. -/
+theorem switch_ratio_of_walls (X I J ell : ℕ → ℝ) (hX : ∀ n, 0 < X n)
+    (h01 : ∀ n, 0 ≤ ell n ∧ ell n ≤ 1)
+    (hstep : ∀ n, X (n + 1) = ell n * X n)
+    (hI : ∀ n, I n = I (n + 1) + X n * a1W (ell n))
+    (hJ : ∀ n, J n = J (n + 1) + X n ^ 2 * a2W (ell n))
+    (hwall : ∀ n, J n = (I n ^ 2 - X n ^ 2) / 2)
+    {Y0 IY : ℝ} (hcross : I 0 * IY = X 0 * Y0)
+    (hSxi : (X 0 + Y0) / 2 = 1 / 2) (hIeta : (I 0 - IY) / 2 = 1 / 2) :
+    (X 0 - Y0) / 2 = beta ∧ (I 0 + IY) / 2 = hcap ∧ 2 * ((I 0 + IY) / 2) = ratio ∧
+      13 * ratio ^ 3 + 23 * ratio ^ 2 - 21 * ratio - 47 = 0 ∧
+      (1.3627941 : ℝ) < ratio ∧ ratio < 1.3627942 := by
+  have hIX := IX_eq_tau X I J ell hX h01 hstep hI hJ hwall 0
+  have hIY := cross_wall_IY (hX 0) hIX hcross
+  exact switch_ratio_of_seam hIX hIY hSxi hIeta
 
 end SandpileL8
