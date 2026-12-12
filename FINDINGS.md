@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:13Z (L8 ef119a0 + b2ec588, CI green): the grid side is machine-checked end to end
+
+189 theorems in Lean 4 + Mathlib, no sorry, standard axioms only. CI runs 49007494220 (ef119a0) and 49007943513 (b2ec588), both green.
+* `sandpile_identity`: e := lap(Ustar), with Ustar the least integer function, 0 off the grid, Lap <= 3. Proved: e is stable (0..3); it passes the burning test; it is a reduced-Laplacian image (equivalent to the empty grid); and it is the **unique** such configuration. Every lap V with V = 0 off the grid that is stable and burns equals e.
+* `burns_iff_fscFree`: Dhar's criterion on the grid. A configuration burns iff it has no forbidden subconfiguration.
+* `band_of_twos_iff` (any W, H >= 1, **no hypotheses**): the identity has a full row equal to the band profile B with all values 2 iff H >= 2c(W) + 3. Here c(W) is the cap of the half-strip problem, which depends on W only.
+* **Caveat (documented in lines/L8/STATUS.md):** "Burns" means there exists a legal order that topples each site exactly once. That this matches the result of actual stabilisation, as our C solver computes it, is the standard abelian property. It is not formalised yet. Closing it is on L8's list if it is under ~300 lines.
+* So: from the definition of the sandpile identity to "band of 2s iff H >= 2c(W) + 3", every step is machine-checked, modulo that caveat. What is not in Lean is the continuum side: c(W)/W -> h_inf (T1/T3, paper proofs) and h_inf = h (identification, L9/L10/L11).
+
 ## 2026-12-12 18:11Z (L6 428d48b, L10 ca59924): first assembled v_d; P side of (G2) reduced to two 1-parameter problems
 
 **L6, first numerical v_d** (NOTES sec. 12). Corner-free window xi in [0.2, 0.5], eta in [0.15, 0.7], W = 4800. Model pieces only (Ford P/Y at Farey depth <= 3, integer pieces, first-level gaskets, band). v = min over the pieces whose domain contains x.

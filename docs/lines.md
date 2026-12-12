@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | 428d48b: v_d with parent-contact hulls clean (v >= u) but 53% coverage; dilation undercuts; next: exact contact-chain polygon domains (L10 formulas), (W) margin vs D |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | ab6bdd0 merged: 172 theorems, CI green; T4 incl. band of 2s at 2c+3, seam theorem at finite depth; next: Ustar = identity (tier 1, then burning test) |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | b2ec588 merged (CI green): 189 theorems; sandpile_identity, burns_iff_fscFree, band_of_twos_iff hypothesis-free; caveat: abelian property not formalised; next: L10 Thm 2/3 algebra |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 828d679: Theorem I (identification checklist), K_L limit, corners reduced to one annulus (Prop C); now: K_L subsolution certificate |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | ca59924: Thms 1-3 proved; P side of (G2) reduced to two 1-parameter pure modes (num common normal), Y side needs 2-parameter argument; open: (G2) proofs, (G4), Lam_Y |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | opened: interval-arithmetic containment-polygon proofs of (G2) P/Y and (G2') |
