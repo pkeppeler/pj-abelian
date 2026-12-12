@@ -897,3 +897,29 @@ Not yet a proof. The polygon edges are straight between consecutive contacts, wh
 acute-gap triangles (G1). Condition (W) is not certified exactly (93.5% of cells have the interior margin; the rest
 are on domain boundaries, where Lemma M' needs a tied interior witness). The corners and the [-2, -1] side are
 outside the window.
+
+## 14. Test of L10's predicted patch outlines (seam gap (-1, 0)) against W = 7200
+
+`ustar/test_outline.py` (`test_outline.json`). Input: L10's lines/L10/patch_outlines_-1_0.json (branch
+claude/line-L10-seam-fill, commit 6adc4ae), built from contact points and the LPS Apollonian-curve recursion only.
+Data labels: window-8 mean Hessian within L1 0.03 of (5/4, 1, -1/2) (P_-1/2), (1, 5/4, -1/2) (Y_-1/2), and the
+curvature-12 gasket (4/3, 3/4, -1/2).
+
+| | P_-1/2 | Y_-1/2 |
+|---|---|---|
+| predicted outline xi range | [0.2693, 0.4472] | [0.3360, 0.4012] |
+| predicted outline eta range | [0.2323, 0.3688] | [0.1976, 0.2429] |
+| data-labelled cells near the outline | 324319 | 30651 |
+| **fraction of labelled cells inside the outline** | **0.9965** | **0.9998** |
+| labelled cells outside: distance in cells (median / 99% / max) | 1 / 2.2 / 2.8 | 1 / 1 / 1 |
+| fraction of the outline interior labelled | 0.936 | 0.867 |
+| closed-form piece minus u on the patch (1/L): min / median / max | -0.24 / -0.22 / -0.18 | -0.25 / -0.24 / -0.23 |
+
+* Every data cell of these patches lies inside L10's predicted outline up to <= 3 lattice cells.
+* The interior is filled except for a boundary band, consistent with the window erosion (w/2 = 4 cells along the
+  perimeter) and with the cusp at S(m), which no window resolves.
+* The piece values sit at the uniform finite-size offset.
+* Fill region of (-1, -1/2, 0): all 4041 curvature-12 gasket cells nearby lie inside L10's fill_abm region
+  (fraction 1.0000).
+
+**L10's outlines are confirmed by the identity to lattice resolution.**
