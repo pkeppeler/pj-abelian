@@ -18,10 +18,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | f3de583 merged (CI 49026868299), 259 theorems: D0 fully Lean (lam_mul_K, lam/mu ratio identities); idle |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 171fef2 merged: PROOF.md final retag (Step D ledger, sec. 7 referee checklist, "complete modulo referee") |
-| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | fixing referee 3a B1-B3, C1-C4 in NOTES 11.3-11.5, 7.4, 12.6 |
-| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | e1e4449 merged: S1-S4 certified on real set, cross-family contacts certified, (2)-for-Y xi>0 added; all reruns identical; idle |
-| R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0, merged): no class A; B1-B3 fillable (to L10), C items (L10/L11/L9) |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | dc9eec2 merged: PROOF.md referee-3a pass (C2, C5, D0 Lean); header "complete modulo referee"; waiting on R3b |
+| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 2b7c47d merged: referee 3a fixes B1-B3, C1-C4 (confirmed closed by referee); idle |
+| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | ba8b694 merged: NOTES status headers current; idle pending referee 3b |
+| R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0 + follow-up f20a996, merged): no class A; B1-B3, C1-C5 closed (L10 d2f1c69, L9 dc9eec2) |
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | referee 3b: certificate scripts vs objects (PROOF sec. 7 item 2) |
 
 ---

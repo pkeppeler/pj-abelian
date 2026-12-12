@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:24Z (L10 d2f1c69/2b7c47d, L11 ba8b694, L9 dc9eec2, referee 3a follow-up f20a996): referee 3a items all closed
+
+- L10 fixed B1-B3 and C1-C4 in NOTES 7.4, 11.3-11.5 and 12.6, as the referee proposed.
+- Referee 3a re-checked them: B1, B2, B3, C1, C3 and C4 closed, no new issues.
+  - Nits: J' is used both as a curve and as a face; the half-plane order relies on the 9.1 sign rule, which should be cited.
+- The referee flagged C2 and C5 as open in PROOF.md, but it read 5fd758a, before L9's dc9eec2. That commit closes both:
+  - rows P4 and G say "outer";
+  - the 4.3 sentence is dropped and replaced by a note.
+  Checked by grep.
+- L11 updated its stale NOTES status headers (ba8b694; the hash L11 first quoted, f2e7bf4, was wrong and it corrected itself).
+- L9: D0 retagged as Lean; rows T and G cite referee 3a and the fix commit.
+- The written glue of Step D has now passed an independent referee with its follow-up. Referee 3b (certificate scripts vs objects) is still out. Status: "complete modulo referee 3b".
+
 ## 2026-12-12 21:22Z (referee 3a, cde9ae0): written glue of Step D, no breaking error; three fillable gaps
 
 - Scope: Lemma G, Lemma T, the reduction F, (II) from S1-S4, Y-side (2), and sec. 4.5. Cert rows were taken as given. Report: `docs/referee_3a.md`; scripts: `analysis/referee3a/`.
