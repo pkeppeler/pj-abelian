@@ -1,0 +1,48 @@
+Y chain of -1/2 toward 0 (claimed tangent: 0 / 180 (horizontal))
+   j= 1: contacts  -34.868   14.751   apex c_x   -1.951   |c_x - S|/|z - S| = 1.088
+   j= 2: contacts   14.751   13.269   apex c_x   13.870   |c_x - S|/|z - S| = 0.957
+   j= 4: contacts   11.028    9.312   apex c_x   10.090   |c_x - S|/|z - S| = 0.840
+   j= 8: contacts    6.282    5.664   apex c_x    5.957   |c_x - S|/|z - S| = 0.801
+   j=16: contacts    3.350    3.165   apex c_x    3.255   |c_x - S|/|z - S| = 0.782
+   j=32: contacts    1.731    1.681   apex c_x    1.706   |c_x - S|/|z - S| = 0.771
+   j=40: contacts    1.396    1.366   apex c_x    1.380   |c_x - S|/|z - S| = 0.774
+Y chain of -1/2 toward -1 (claimed tangent: 0 / 180 (horizontal))
+   j= 1: contacts  170.106  -63.435   apex c_x  -63.435   |c_x - S|/|z - S| = 0.813
+   j= 2: contacts  167.145  170.106   apex c_x  168.227   |c_x - S|/|z - S| = 0.893
+   j= 4: contacts  170.705  169.045   apex c_x  169.956   |c_x - S|/|z - S| = 1.301
+   j= 8: contacts  174.336  173.718   apex c_x  174.043   |c_x - S|/|z - S| = 1.389
+   j=16: contacts  176.835  176.650   apex c_x  176.745   |c_x - S|/|z - S| = 1.421
+   j=32: contacts  178.319  178.269   apex c_x  178.294   |c_x - S|/|z - S| = 1.440
+   j=40: contacts  178.658  178.612   apex c_x  178.633   |c_x - S|/|z - S| = 1.532
+Y chain of -1 toward -2 (claimed tangent: 0 / 180 (horizontal))
+   j= 1: contacts  170.886  -45.000   apex c_x  -45.000   |c_x - S|/|z - S| = 0.948
+   j= 2: contacts  168.424  170.886   apex c_x  169.311   |c_x - S|/|z - S| = 0.886
+   j= 4: contacts  171.397  169.991   apex c_x  170.758   |c_x - S|/|z - S| = 1.308
+   j= 8: contacts  174.602  174.043   apex c_x  174.337   |c_x - S|/|z - S| = 1.393
+   j=16: contacts  176.920  176.745   apex c_x  176.835   |c_x - S|/|z - S| = 1.422
+   j=32: contacts  178.344  178.294   apex c_x  178.319   |c_x - S|/|z - S| = 1.440
+   j=40: contacts  178.648  178.620   apex c_x  178.635   |c_x - S|/|z - S| = 1.422
+P chain of -1/2 toward 0 (claimed tangent: 90 (vertical))
+   j= 1: contacts   57.798   70.430   apex c_x   64.985   |c_x - S|/|z - S| = 0.834
+   j= 2: contacts   70.430   75.854   apex c_x   73.418   |c_x - S|/|z - S| = 0.829
+   j= 4: contacts   78.778   80.642   apex c_x   79.785   |c_x - S|/|z - S| = 0.825
+   j= 8: contacts   83.717   84.336   apex c_x   84.042   |c_x - S|/|z - S| = 0.801
+   j=16: contacts   86.650   86.835   apex c_x   86.745   |c_x - S|/|z - S| = 0.782
+   j=32: contacts   88.269   88.319   apex c_x   88.294   |c_x - S|/|z - S| = 0.771
+   j=40: contacts   88.608   88.643   apex c_x   88.625   |c_x - S|/|z - S| = 0.769
+P chain of -1/2 toward -1 (claimed tangent: 90 (vertical))
+   j= 1: contacts  110.254  123.958   apex c_x  116.173   |c_x - S|/|z - S| = 1.776
+   j= 2: contacts  104.360  110.254   apex c_x  107.037   |c_x - S|/|z - S| = 1.559
+   j= 4: contacts   99.373  101.280   apex c_x  100.253   |c_x - S|/|z - S| = 1.386
+   j= 8: contacts   95.664   96.283   apex c_x   95.958   |c_x - S|/|z - S| = 1.390
+   j=16: contacts   93.165   93.350   apex c_x   93.255   |c_x - S|/|z - S| = 1.421
+   j=32: contacts   91.681   91.731   apex c_x   91.706   |c_x - S|/|z - S| = 1.440
+   j=40: contacts   91.374   91.400   apex c_x   91.386   |c_x - S|/|z - S| = 1.420
+P chain of -1 toward -2 (claimed tangent: 90 (vertical))
+   j= 1: contacts  107.303  116.739   apex c_x  111.531   |c_x - S|/|z - S| = 1.834
+   j= 2: contacts  102.787  107.303   apex c_x  104.881   |c_x - S|/|z - S| = 1.588
+   j= 4: contacts   98.670  100.280   apex c_x   99.419   |c_x - S|/|z - S| = 1.396
+   j= 8: contacts   95.398   95.958   apex c_x   95.664   |c_x - S|/|z - S| = 1.394
+   j=16: contacts   93.080   93.255   apex c_x   93.165   |c_x - S|/|z - S| = 1.422
+   j=32: contacts   91.656   91.706   apex c_x   91.681   |c_x - S|/|z - S| = 1.441
+   j=40: contacts   91.340   91.376   apex c_x   91.358   |c_x - S|/|z - S| = 1.461
