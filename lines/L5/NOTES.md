@@ -146,7 +146,7 @@ law at c = 0): with tau := int S_+(0) / S_+(0),
     x0 = 1/(2 tau),   rho* = (tau^2 + 2 tau - 1)/(tau^2 + 1),   beta = (tau + 1)/(tau^2 + 1) - 1/2,
     width rate = x0 + 1/(4 x0) = (1 + tau^2)/(2 tau),  height rate = 1 + (tau^2 - 1)/(2 tau).
 
-tau = 1.7148059: rho* = 1.3627941, beta = 0.1889392, rates 1.14907 / 1.56573.
+tau = 1.7148059: rho* = 1.3627941, beta = 0.1889392, rates 1.14898 / 1.56582, square side 1 - 1/tau = 0.41684.
 So the switch is a function of ONE corner constant tau (= int/endpoint ratio of the self-similar
 symmetric seam), measurable on square grids. Deriving tau itself is the remaining seam problem (it is
 what the constant-tau ansatz fixes by the r = 1 mediant split; that ansatz is still unjustified).

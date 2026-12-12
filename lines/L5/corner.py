@@ -17,7 +17,7 @@ for f in sorted(files, key=lambda f: tuple(map(int, re.search(r"w(\d+)_h(\d+)", 
     if (W, H) in seen or H < W: continue
     seen.add((W, H))
     a = load(f, W, H)
-    if a[H // 2, W // 2] != 2 or np.all(a[H // 2] == 2): continue
+    if a[H // 2 - (H % 2), W // 2 - (W % 2)] != 2 or np.all(a[H // 2 - (H % 2)] == 2): continue
     try:
         o = centre_pieces(W, H, f)
     except Exception as e:
@@ -26,11 +26,9 @@ for f in sorted(files, key=lambda f: tuple(map(int, re.search(r"w(\d+)_h(\d+)", 
     W1, H1 = W + 1, H + 1
     XL = -(o['P0L']['coef'][0] + 0.5) * s
     YT = -(o['Y0T']['coef'][1] + H1 / (2 * s)) * s
-    XR = (o['P0R']['coef'][0] + 0.5) * s + W1  # vertex of P0R - Q0 measured from left
-    YB = (o['Y0B']['coef'][1] + H1 / (2 * s)) * s + H1
     lo, hi, t, b = o['box']
-    r = dict(W=W, H=H, XL=XL, YT=YT, XR=XR, YB=YB, box=[lo, hi, t, b], x0=(XL + YT) / (W1 + H1),
+    r = dict(W=W, H=H, XL=XL, YT=YT, box=[lo, hi, t, b], x0=(XL + YT) / (W1 + H1),
              wall=(XL ** 2 - YT ** 2) - (H1 ** 2 - W1 ** 2) / 4, res=max(o[k]['res'] for k in ['Q0', 'P0L', 'Y0T']))
     rows.append(r)
-    print(f"{W} {H} rho={H/W:.4f} XL={XL:.1f} YT={YT:.1f} XR'={W1-XR:.1f} YB'={H1-YB:.1f} box={lo+1},{t+1} x0={r['x0']:.6f} wall={r['wall']:.1f} (XL units: {r['wall']/(2*XL):.2f})", flush=True)
+    print(f"{W} {H} rho={H/W:.4f} XL={XL:.1f} YT={YT:.1f} box={lo+1},{t+1} x0={r['x0']:.6f} wall={r['wall']:.1f} (XL units: {r['wall']/(2*XL):.2f})", flush=True)
 json.dump(rows, open(sys.argv[1], "w"), indent=1)
