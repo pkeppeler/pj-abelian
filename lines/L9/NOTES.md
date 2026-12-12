@@ -409,6 +409,50 @@ decomposition makes it hold, and say what is needed at walls and corners. The co
 with L6. Notation: Omega = (0,1) x (0, rho), rho = 3/2 (any rho > sqrt2 works, sec. 2.7). "D^2u(x) in dGamma_3" means
 D^2u(x) in cl(Gamma_3) and D^2u(x) not in int Gamma_3.
 
+### 4.0 Interface: Theorem I (identification) -- the statement all lines target
+
+Omega = (0,1) x (0, 3/2), b = xi(xi - 1), h = 0.6813970699... (L6/L7 closed form). u* is built on the closed top-left
+quadrant Q = [0, 1/2] x [0, 3/4] and extended to cl Omega by the reflections xi -> 1 - xi, eta -> 3/2 - eta.
+
+**Theorem I.** Suppose u* on Q has a decomposition Q cap Omega = (union_j D_j) union N', with D_j pairwise disjoint,
+relatively open in Q cap Omega, and u* = F_j on D_j, satisfying:
+
+* **P1 (walls and corners).** Either (P1a) sup |Du*| < inf on Q cap Omega and u* -> 0 at a dense set of points of
+  Q cap dOmega; or (P1b) max(2 xi(xi - 1), 2 eta(eta - 3/2)) <= u* <= 0 on Q. [sec. 4.12]
+* **P2 (C^1).** u* in C^1(Q cap Omega), with Du* continuous up to the axes xi = 1/2 and eta = 3/4 (inside Omega).
+* **P2-axis.** d_xi u* = 0 on {xi = 1/2} and d_eta u* = 0 on {eta = 3/4}. Sufficient: every piece whose closure meets
+  the axis is symmetric there (c = 0 and gx = -a/2; for eta = 3/4: c = 0 and ge = -(3/4) b, b = the eta-eta coefficient). Checked for Y0, P0, b (sec. 4.13).
+* **P3 (Hessians on dGamma_3).** Each F_j is either a quadratic whose Hessian is on dGamma_3, certified by:
+  an integer (a, b, c) with a + b = 3 (on dGamma by sec. 4.6 and 4.9); or diag(2,0) (sec. 4.5); or a Ford/packing
+  centre m(C), C in the band packing (sec. 4.11, LPS Thm 1.2). Or D_j is an acute contact triangle and F_j is the LPS
+  Apollonian fill (LPS GAFA Thm 7.2: C^{1,1}, Hessians in dGamma a.e.).
+* **P4 (local Hessian bound).** For every compact K in Omega, sup_j ess sup_{D_j cap K} |D^2 F_j| < inf.
+* **P5 (small residual).** For every compact K, N' cap K lies in a countable union of rectifiable curves (segments,
+  Apollonian arcs, the seam, contact points). Then |N'| = 0, and a.e. line in every direction meets N' cap K in a
+  countable set (Eilenberg's inequality, Federer 2.10.25).
+* **P6 (band and cap edge).** u* = b on {h <= eta <= 3/4}, and for every eta < h there are xi and eta' in (eta, h) with
+  u*(xi, eta') > b(xi) (e.g. P0 = b + (eta - h)^2/2 on the centre column just above h).
+
+Then u* = lim u_n uniformly (T1), c(W)/W -> h and cap_rows/W -> h (T3), and H_switch(W)/W = (2c + 2)/W -> 2h (T4):
+**switch ratio = 2h = 1.3627941...**
+
+Proof. P5 and Lemma R (any two directions) with P4 and P2 give u* in C^{1,1}_loc on the open quadrant; the reflections
+preserve C^{1,1} across the axes by P2-axis (sec. 4.13). P3 gives D^2 u* in dGamma_3 a.e.; reflected Hessians stay on
+dGamma_3 because Gamma_3 is invariant under the lattice reflections (w(x, y) -> w(-x, y) maps witnesses of (a, b, c) to
+witnesses of (a, b, -c)). P1 gives continuity on cl Omega with zero boundary values (sec. 4.12). Theorem V: u* is the T1
+solution. P6: top(u* - b) = h, and T3, T4 finish. []
+
+Who checks what:
+| P | construction / proof | exact or numerical checks | Lean |
+|---|---|---|---|
+| P1 | L10 (wall fills), L9 (sec. 4.12 reduction) | L6: sup \|Du*\| or the barrier sandwich, piece by piece | - |
+| P2 | L10 (seam, walls, Farey interfaces) | L6: gap = 0 at contacts (2e-16 already) | - |
+| P2-axis | L9 (sec. 4.13) | L6: symmetry of axis pieces (done for Y0, P0, b) | easy |
+| P3 | LPS (cited) | L6: each circle in the band packing (exact rational arithmetic) | L8: integer witnesses, tr <= 3 lemma |
+| P4 | L10 | L6: max piece Hessian on compacts away from the corners | - |
+| P5 | L10 (seam Lipschitz graph, Apollonian arcs) | L6/L9 numerics (chord slopes in [-1, 1]) | - |
+| P6 | L6/L7 (P0 - b = (eta - h)^2/2) | exact algebra | L8 |
+
 ### 4.1 Verification theorem  [proved; interior part = LPS GAFA Prop. 2.8]
 
 **Theorem V.** Let u in C(cl Omega) with u = 0 on dOmega, u in W^{2,inf}_loc(Omega) (equivalently Du locally
@@ -641,11 +685,11 @@ pieces down by eps_i does not help at indefinite contacts: whichever piece has t
 whole cone that reaches into the other's patch, where it exceeds u. That contradicts s <= u, which comparison forces.
 I found no way around this and believe the explicit finite-subsolution route is the wrong tool. [assessment, not a theorem]
 
-(iii) **The route that does work: identification.** Lower bound = Theorem L (or Theorem V) applied to L6's decreasing
-supersolutions v_d (or to u* directly). Then v_d -> u* = u, and top(u) = h exactly. This needs: uniform interior
-Hessian bounds over depth; a.e. stabilisation of D^2 v_d at points of dGamma_3 (for Ford pieces, non-interiority is the
-LPS input of (i)); and continuity of the limit with value 0 on the walls and at the corners. No subsolution is
-constructed. That is, the "soft argument" is identification, and it needs exactly checklist items 1-7.
+(iii) **The route that does work: identification through u* itself.** Lower bound = Theorem I (top of sec. 4)
+applied to u*, which gives top(u) = h exactly. (Correction, orchestrator 17:44Z: Theorem L does not apply to L6's
+min-type v_d. Their concave creases put a negative singular part in D^2 v_d, so there is no uniform W^{2,inf} bound.
+Theorem L is for C^1 finite objects only.) No subsolution is constructed. The non-interiority of the Ford Hessians enters
+through LPS Thm 1.2 (sec. 4.11).
 
 (iv) A partial, LPS-free lower bound is available in principle: L6's K_L relaxation uses only integrality. U_id >= U_L
 per W is proved (L6 5.1), and K_L's depth gives cap/W >= 0.6708 numerically. Making it a limit statement needs a
@@ -677,3 +721,43 @@ t <= 2 + m and with no other normalisation:
 * L6 sec. 2: well-fitted Hessians of U_id (our cutoff-3 object, unnormalised Laplacian) lie on t = 2 + m(z) to 1.5e-3.
 A factor-of-scale error (e.g. a normalised Laplacian, cutoff 3/4) would break the first two items. So Gamma_3 here is
 LPS's cl Gamma in the brief's coordinates. [consistency verified; the identification itself rests on LPS Thm 1.2]
+
+### 4.12 Checklist item 7: walls and corners  [proved reductions]
+
+**Lemma B1 (Lipschitz route).** If u* is in C^1(Q cap Omega) with |Du*| <= G there, then u* is G-Lipschitz on the convex
+set Q cap Omega, so it extends uniquely and continuously to Q. If u* -> 0 at a dense set of boundary points of Q in
+dOmega, the extension is 0 on all of Q cap dOmega. []
+How to get sup |Du*| < inf despite ln(1/r) Hessians: on compacts away from the corners, Du* is Lipschitz (P4, P5,
+Lemma R). Suppose |D^2 u*| <= C(1 + ln(1/r)) a.e. near a corner (r = distance to the corner) and Du* is bounded at
+one point. Integrating along a ray toward the corner gives |Du*| <= |Du*(x1)| + C int_0^1 (1 + ln(1/r)) dr < inf,
+since ln is integrable at 0. Lemma R makes this rigorous: Du* is Lipschitz with constant sup over the segment of the
+bound, applied on short segments. Near the walls away from the corners the wall-layer Hessians must be bounded (P4 up to
+the wall), or have an integrable blow-up of the same kind.
+What L10/L6 must supply: (i) a bound |D^2 F_j| <= C(1 + ln(1/dist(x, corners))) on every patch near the four corners
+(measured: cross curvature ~ 1.5 ln(1/r)) and up to the walls; (ii) every wall-adjacent piece -> 0 at its wall
+points, e.g. Y_n, P_n and the wall Ford pieces touch the wall with min = 0 (L6: done for n = 0..12), and the wall
+contacts are dense on the walls.
+
+**Lemma B2 (barrier route).** If L <= u* <= 0 on Q with L = max(2 xi(xi - 1), 2 eta(eta - 3/2)), then u* is continuous
+on Q cap dOmega with value 0. Proof: L is continuous and vanishes on dOmega. [] This needs no Hessian information
+at all. The sandwich is necessary for the true solution (T1 theorem), so it is a fair test. It is checkable piece by
+piece: each quadratic F_j satisfies F_j <= 0 and F_j >= L on its patch, and both are quadratic inequalities on a patch.
+Near a corner, L ~ -2 min(xi, eta) and u* must be O(r) with slope <= 2 in each direction. In the self-similar corner
+(u -> lambda^-2 u(lambda x) - xi eta per level), u* = O(r^2 ln(1/r)), so the sandwich should hold with room.
+[the O(r^2 ln) is my reading of the brief's corner scaling: per level of c, u gains -xi eta, which is O(r^2) times the
+number of levels ~ ln(1/r); not verified]
+
+### 4.13 Centre lines (P2-axis)  [proved]
+
+**Lemma S.** Let f be C^1 on [a, 1/2] x I (Du continuous up to xi = 1/2), d_xi f(1/2, eta) = 0 for eta in I. Its even
+reflection f(1 - xi, eta) is C^1 on [a, 1 - a] x I. If Df is also Lipschitz on the half, the reflection has Lipschitz
+gradient (constant at most doubled). Proof: d_eta f and xi -> d_xi f are continuous across xi = 1/2. The reflected
+d_xi changes sign and agrees (= 0) on the axis, and d_eta agrees by symmetry. For the Lipschitz claim, split a segment
+at its axis crossing. []
+**Sufficient piece condition:** every piece whose closure meets xi = 1/2 inside Omega is a quadratic symmetric about
+xi = 1/2 (cross term c = 0 and gx = -a/2). Then the reflection reproduces the same quadratic and there is no interface
+at all. Checked on L6's table: P0: a = 2, gx = -1.0; Y0: a = 1, gx = -0.5; band b: a = 2, gx = -1. All exact.
+Accumulation point S(0) = (1/2, beta): the non-symmetric Farey pieces P_{-1/q}, Y_{-1/q} accumulate there. C^1 at that
+one point needs Du* continuous at S(0) from the quadrant, which is part of P2 (L10), with limit Du(Y0) = Du(P0)
+there. d_xi of Y0 vanishes on the axis, so Lemma S applies.
+eta = 3/4 lies inside the band (h < 3/4), where u* = b does not depend on eta. Nothing to check there.
