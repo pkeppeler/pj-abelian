@@ -1,5 +1,27 @@
 # L2 running log: seam geometry measurements
 
+## Verdicts (summary; details and numbers in the sections below)
+
+| claim | verdict | where |
+|---|---|---|
+| Ford pieces are exact quadratic + Lambda-periodic, Lambda = {v : A v in Z^2} | **verified** (exact fits, residual ~1e-8, all q <= 16 found) | 0 |
+| Farey contact law per coordinate | consistent: residual 1e-5 to 3e-4, random in W | 3 |
+| Wall laws at c = 0, -1, -2 | consistent: residual <= 7.5e-5 | 3 |
+| Centre: S_xi(0) = 1/2, int S_eta = 1/2 | **exact** at all 12 widths; h^2 + beta^2 = 1/2 to 1e-4 | 3 |
+| beta = S_eta(0) | **0.18864 +- 0.0001** (plateau W >= 2000) -> 2 sqrt(1/2 - beta^2) = 1.36295 +- 0.00006 | 3 |
+| Baseline beta 0.188939 | excluded (~3 sigma); its S_eta is too high at c = 0, -1, -2 while int S, rho agree | 3, 7 |
+| Baseline constant tau = 1.7148 | consistent within +-0.02-0.1 where measurable; [-1,0] gives tau_X = 1.722 +- 0.002 (w-based), but an O(1/L) inconsistency of the same size makes this only suggestive | 2 |
+| Baseline mediant split sigma(r) | **consistent** with all 48 measured seam points on [-1,0] at noise level (rms 0.003 / 0.005) | 4, 8 |
+| X/Y separation of the Farey law | consistent at ~1% (cannot test better) | 2 |
+| S is a Minkowski ?-function | **no** (rms 0.18); gap ratios 0.71, 0.65, 0.63, 0.62, 0.59 follow the baseline sigma, asymptote ~0.52 | 4 |
+| 45-degree staircase at all scales | only asymptotically: off-diagonal chord share flat at 0.27 for Q = 5-9, diagonal directions enriched 2.4x on the contour | 4, 6 |
+| P_a-P_b, Y_a-Y_b, P_c-Y_c creases straight (contact) | **yes** (hyperbola offset O(10) cells, not growing with L) | 5 |
+| P_a-Y_b (a != b) cross contact | **no** (offset grows like L, median 5e-3 L); finite-W cross adjacencies retreat to the resolution limit | 5, 9 |
+
+Main limitation: at finite W each seam point is quantised at the lattice scale (error ~1/L at q = 1, ~1e-3 at q ~ 10).
+Interval shapes (theta, tau) are measurable only for k_a k_b <= ~4.
+
+
 Conventions as in docs/brief.md: X = col+1, Y = row+1 lattice coordinates, xi = X/L, eta = Y/L, L = W+1, u = U/L^2.
 Seam coordinates used in the baseline model: X = xi + eta, Y = xi - eta (context makes clear which X).
 
