@@ -53,6 +53,19 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 17:30Z (L1 840e606): exact-floor cap model refuted; neighbour-width scatter
+
+* (Measured, all verified) W = 4800..4804: caps 3272, 3273, 3273, 3274, 3274; residuals vs model h(W+1): +0.61, +0.93,
+  +0.25, +0.57, -0.11 (span 1.04 cells > 1). So cap is linear + bounded lattice noise (~+-0.55 cells), not an exact
+  rounded line. **The floor window [1.3627976, 1.3628655] is withdrawn as a bound** (and with it the "model 0.01 cell
+  outside the window" caveat in the 15:50Z entry).
+* Pre-registration note: 4801 (+0.93) and 4804 (-0.11) fall just outside the empirical model band [-0.10, 0.91] used to
+  pre-register; the band was empirical, not a derived bound. The two pre-registered outcomes are unaffected: model
+  residuals +0.20 (14400) and +0.23 (10800) sit mid-band, while the alternative's are -0.87 and -0.57. OLS fits and
+  the model-vs-alternative conclusion are unchanged.
+* (Measured) beta scatter at fixed scale, 4800..4804: offsets vs model 0.60, 1.79, 0.98, 1.16, 0.35 cells (4804: no
+  exact P0/Y0 contact, min gap 40 lattice units). So lattice scatter in beta is ~0.5 cell rms at fixed W.
+
 ## 2026-12-12 17:25Z (L5 2c1b346): 57 squares give tau independently
 
 * (Measured) 57 verified squares W = 250..8000 (incl. 16 consecutive widths 2401-2431 and 13 at 4801-4846), fit
