@@ -578,3 +578,51 @@ region bounded by the polygon z_ab -> chain contacts of a -> S(a) -> seam -> S(b
 With (S), (iii) is complete. The Y side is the same with the parent-cusp pattern at the Q-flip contacts: the cut arcs
 then leave S(m) horizontally into the Y side (Y_m's tangent there is horizontal and the patch lies above), and the
 adjacency argument is unchanged.
+
+## 8. Correction of (G1), (G2), (G2'): the fill region is the LPS hexagon Z, and Z is explicit  (`hexagon_area.py`)
+
+Orchestrator 18:20Z, from the LPS text (Def 5.7, Thm 7.1, Sec. 7.2, Lemma 7.4): the closure of an acute-gap fill is the
+convex hexagon Z = conv{x1, c3, x2, c1, x3, c2}, with c_i the intersection of outer piece i's end tangents. Z has right
+angles at the contacts and bulges past every edge of the contact triangle. Sec. 2.4's (G1) ("the region lies in its
+contact triangle") was wrong as stated. Corrected statements (these supersede secs. 2.4, 3.2, 4.2 where they differ):
+* (G1) [R: LPS Def 5.7, Thm 7.1, Sec. 7.2] the fill of an acute gap lies in its hexagon Z, is C^{1,1} with Hessians on
+  dGamma, and its boundary arcs are the outer pieces' patch boundaries.
+* (G2) / (G2') [num; L11 to prove] the hexagons Z of all Farey triples (seam P side, seam Y side, each wall family) are
+  pairwise interior-disjoint, meet only at shared contacts, and do not meet the seam (wall). Numerically:
+  sec. 6.2 (depth 12, 4095 per family, 0 violations) already used these Z.
+* (G3) holds with Z in place of the contacts, with a larger constant (below). Sec. 2.4's containment "G(a, b) lies in
+  the convex hull of S([a, b]) and the subtree contacts" needs the apexes added. With them included it is
+  G(a, b) in conv(S([a, b]) u subtree hexagons).
+
+### 8.1 Theorem 5 (the hexagon in closed form)  [proved, given LPS's tangent rule]
+
+With LPS's tangent rule (Thm 5.5: tangent of piece i at its contact with j at physical angle arg(C_j - C_i)/2; circle
+centre (A - B, 2C)) and the half-angle direction of w = (p, q) being (|w| + p, q): for Ford neighbours the centre
+difference is proportional to (x - 1/x, +-2) with x = k_i/k_j, so |w| is proportional to x + 1/x and **all tangent
+directions are rational in r**. Normalising the P-side triple as in Theorem 2 (z_ab = 0, z_am = (-2, -(2r+1)),
+z_mb = (2r, -(r+2))), sympy gives the apexes
+
+    c_a = (-1, -r),   c_m = (r - 1, -2(r + 1)),   c_b = (r, -1),
+
+so Z = z_ab + c Lam_P H(r), with H(r) = {(0,0), (-1,-r), (-2,-(2r+1)), (r-1,-2(r+1)), (2r,-(r+2)), (r,-1)}. Also:
+* right angles at all three contacts (exact);
+* **area(Z) = 3 (r^2 + r + 1) = (3/2) area(T)** exactly. The three outer triangles have areas 1, (r+1)^2 and r^2
+  times area(T)/(4(r^2 + r + 1)), which sum to area(T)/2. (This is the orchestrator's 3/2 at 1e-12, now an identity.)
+* Y side: Z = z_ab + c Lam_Y swap(H(r)) (coordinates swapped, point-reflected when Lam_Y < 0). Top wall:
+  Z = z_ab + Dw/(3(1 + r)) H(r) (the wall centres differ from the P ones by a constant shift, so the tangents are the same,
+  and the contact triangle is the same T(r)). Checked against the constructed hexagons over depth 8: relative error
+  <= 7e-9 (all three families).
+* Z lies in the disc of radius diam(T) about z_ab: the squared distances from z_ab to the five other vertices are
+  r^2 + 1, 4r^2 + 4r + 5, 5r^2 + 6r + 5, 5r^2 + 4r + 4, r^2 + 1, all <= 5r^2 + 6r + 5 = |z_am - z_mb|^2.
+
+For L11: every hexagon is an explicit rational polygon in r, scaled by the linear form Lam (P, Y) or Dw (wall) and
+placed at z_ab. Hexagons of gaps that share a contact have straight sides along the same tangent line there, with zero
+margin. They should be separated by that exact line.
+
+### 8.2 Updated (G3) constant
+
+Each subtree contact is within 2.17 (dX + dY) of S(a). Each subtree triangle has diam <= 4.34 (dX' + dY') <= 4.34 (dX + dY).
+So each subtree hexagon lies within 2.17 + 4.34 = 6.51 times (dX + dY) of S(a), and G(a, b) lies in the disc of radius
+6.51 (dX + dY) about S(a). The area bound of depth-d seam gaps becomes pi (6.51)^2 kappa^d (dX0 + dY0)^2 -> 0. Same
+conclusion; only the constant changes. Wall: the subtree hexagons lie within 2 Dw of (w_a, 0) by the same argument,
+since the contacts are in the box [w_a, w_b] x (0, Dw] and the triangle diameters are <= sqrt2 Dw.
