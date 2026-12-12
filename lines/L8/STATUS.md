@@ -2,10 +2,11 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 103 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 106 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
-https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems).
+https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
+https://github.com/pkeppeler/pj-abelian/actions/runs/49001691537 (commit 2d64445, 103 theorems).
 
 Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
 statement carries an explicit hypothesis that is not proved here.
@@ -63,6 +64,9 @@ Not formalized:
 | `a1W`, `a2W`, `GW`, `wall_key`, `GW_mul`, `GA_mul`, `a1W_pos` | unit-interval moments of the tau profile (r = 1); key identity holds for every tau | |
 | `wall_recursion` | L3c sec. 9: symmetric wall laws `J = (I^2 - X^2)/2` at all integers + unit-interval moment additivity => `ell_n = psi(ell_{n+1})` | wall laws, tau profile on unit intervals |
 | `levels_eq_lam` | the same hypotheses => every level ratio is lambda (root of `7l^3-10l^2+11l-4`) | same |
+| `sigma_closed` | mediant rule at the fixed point: `N/E = tau^2 (r+tau+1)/((r+tau)(tau^2+tau+1))` | |
+| `cross_wall_IY` | cross wall `I_X I_Y = X Y` and `I_X = tau X` => `tau I_Y = Y` | cross wall |
+| `mu_of_cross` | Y-mode level ratio is `mu = 1/(tau^2+tau+1)` | `tau I_Y = Y` at consecutive integers; **separation (S5)**: mirrored profile on unit intervals |
 | `centre_closure` | `I_X = t X0`, `t I_Y = Y0`, `S_xi(0) = 1/2`, `I_eta(0) = 1/2`  =>  closed forms of beta, h | all four |
 | `centre_wall` | c = 0 wall law + centre conditions => `h^2 + beta^2 = 1/2` | wall law, centre |
 | `switch_ratio_of_seam` | corner closure at tau + centre conditions => `S_eta(0) = beta`, `2 I_xi(0) = ratio`, cubic, enclosure | corner + centre |
@@ -87,8 +91,8 @@ admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The 
 `farey_gap` proves `+`. This is harmless for `gap = 0 <=> law = 0`, which is all that is used.
 
 Statement-only (not yet in Lean):
-* The mediant split's mean equation giving `sigma(r)` in closed form, and `I_X/X = tau`, `I_Y/Y = 1/tau` at
-  integers from the walls.
+* `I_X/X = tau` at integers as one stated consequence of the walls (L3c: `I_X/X = a1/(1-lambda)`). The ingredients are
+  proved: `wall_recursion` gives `I_{n+1} = X_n G(ell_n)`, and `levels_eq_lam` gives `ell = lambda`.
 * L7 Lemma 5 (mediant additivity: split residual divisible by the tau cubic), and Lemma 8 (envelope).
 * The asymmetric (coupled) problem. L3c shows separation is a genuine selection (S5); nothing here bears on that.
 
