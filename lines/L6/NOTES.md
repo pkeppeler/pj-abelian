@@ -700,3 +700,117 @@ is present on every patch (the on-patch medians are -0.1 .. -0.3); read the numb
 Reading: the Lemma M route is viable, but only with tight domains D_i around the true patches. For gaskets these are
 LPS's Apollonian triangles (now described in docs/literature.md, Addendum 2). The seam and wall gaps need their own
 shapes (L10). Gap placeholders = min of the three parents passes the test in the three gaps checked.
+
+## 10. Checklist items for L9's Theorem I (orchestrator's narrower tasks)
+
+### 10.1 P3: every piece's Hessian is on dGamma_3, certified exactly (`ustar/p3_exact.py`, `p3_exact.json`)
+
+All in Fractions.
+* **Ford pieces:** 1467 pieces with k = 2..40, c in [-3, 0]. Circle ((1/k^2, 2p/k), 1/k^2), with centre_x = r
+  (tangent to x = 0) and exactly tangent to the circles of both Farey parents. It is therefore the Descartes circle
+  of (parent, parent, line x = 0), a member of the band packing, and A = m(C) is on dGamma_3. The Y pieces, the top
+  wall pieces and the left wall pieces are the images of these circles under the packing symmetries:
+  * top wall: (x, y) -> (x - 2, y);
+  * Y: (x, y) -> (-x, y), i.e. the reflection x -> 2 - x followed by the translation by -2;
+  * left wall: x -> 2 - x.
+
+  0 failures.
+* **Integer pieces (k = 1):** (2, 1, n), (1, 2, n) have a + b = 3. Witness: the integer quadratic
+  x^2 + y(y-1)/2 + n x y (and its mirror), with Lap = 3.
+* **Gaskets:** 8 triples checked. Each is an exact Descartes circle (rational centre, integer curvature), exactly
+  tangent to all three parents and not tangent to x = 0:
+
+  | triple | curvature | Hessian |
+  |---|---|---|
+  | (-1, -1/2, 0) | 12 | (4/3, 3/4, -1/2) |
+  | (-2, -3/2, -1) | 12 | (4/3, 3/4, -3/2) |
+  | (-1, -2/3, -1/2) | 28 | (8/7, 25/28, -9/14) |
+  | (-1/2, -1/3, 0) | 28 | (8/7, 25/28, -5/14) |
+  | (-1/3, -1/4, 0) | 52 | (14/13, 49/52, -7/26) |
+  | (-1, -3/4, -2/3) | 52 | (14/13, 49/52, -19/26) |
+  | (-2/3, -3/5, -1/2) | 76 | (20/19, 73/76, -23/38) |
+  | (-3/4, -5/7, -2/3) | 148 | (38/37, 145/148, -53/74) |
+
+* **No piece outside the packing.**
+
+### 10.2 (C2) Corner self-similarity (`ustar/corner_c2.json`)
+
+Rescaling: R^n q := q_{c0-n}(lam^n x)/lam^{2n} + n xi eta. This maps the level-n piece of a family back to cross
+term c0. lam = 0.5199592250, mu = 0.1768232388.
+
+For the P and Y Ford families, base fractions c0 in (-1, 0] with k <= 8, n = 0..15:
+* max over c0 of |coeffs(R^{n+1}) - coeffs(R^n)| (linear part and constant) goes 5.99e-2, 2.04e-2, 6.92e-3, ...,
+  5.63e-9. **Ratio 0.3401 at every step = mu/lam = 0.340071**;
+* the rescaled coefficients stay bounded and converge (max |coeff| -> 0.9352).
+
+The wall families and gaskets are fixed by their parents through covariant tangency equations, so they inherit this.
+Not tabulated separately: I only built the wall trees on [-3, 0].
+
+### 10.3 P1b: barrier sandwich on the matched patches (`ustar/p1b.py`, `p1b.json`)
+
+Check: max(2 xi(xi-1), 2 eta(eta - 3/2)) <= q <= 0 for the closed-form q, on each piece's Hessian-matched patch cells
+at W = 4800. Pieces: seam P/Y with c in [-2, 0], k <= 8; P_0; wall families on [-2, 0] to depth 3; the gasket roots
+that match the data.
+* **Passes for all 113 pieces.**
+* Worst margins: max q = -1.88e-3 (Wtop_-8/5), min(q - barrier) = +3.02e-3 (Wleft_-2/5).
+* Gaskets have large margins: q <= -0.145, q - barrier >= +0.24.
+* Caveat: checked on the matched cells (patch interiors at window resolution), not on full patch closures.
+
+## 11. Data side of the seam-gap geometry (for L10), W = 7200
+
+`ustar/gapmap.py` (`gapmap_7200.json`, plot `gapmap_7200.png`): per-cell piece labels from the window-24 mean Hessian
+(L1 < 0.01) against Ford P/Y (k <= 12), the exact gaskets of 10.1, and the band. Region xi in [0.14, 0.5],
+eta in [0.08, 0.5]. Also the model seam S(c), c in [-1, 0], and the model Farey contacts.
+
+![gap map](gapmap_7200.png)
+
+What is in the P-side seam gaps of [-1, 0] (counts are cells at W = 7200):
+* **Every patch is a curvilinear triangle with cusped vertices** (LPS's Apollonian triangles), for Ford and gasket
+  pieces alike. The white straight lines inside the big patches are lattice-level phase lines of the periodic
+  patterns, not continuum creases.
+* **The model Farey contacts sit at shared vertices**:
+  * P_-1|P_0 at (0.358, 0.502): the bottom tip of P_-1 / left foot of P_0;
+  * P_-1|P_-1/2 at (0.269, 0.369);
+  * P_-1/2|P_0 at (0.447, 0.369);
+  * P_-2/3|P_-1/2 at (0.335, 0.303);
+  * P_-1/2|P_-1/3 at (0.389, 0.311).
+* **Gaskets fill the gaps between P triangles, below the seam**, exactly the circles certified in 10.1:
+  * curvature 12 for (P_-1, P_-1/2, P_0): 79715 cells, xi 0.32-0.39, eta 0.36-0.44;
+  * curvature 28: (-1, -2/3, -1/2) and (-1/2, -1/3, 0);
+  * curvature 52: (-1/3, -1/4, 0) and (-1, -3/4, -2/3);
+  * curvature 76: (-2/3, -3/5, -1/2);
+  * curvature 148: (-3/4, -5/7, -2/3).
+
+  No unexpected Hessians were seen.
+* **The model seam runs through a thin band of tiny high-k P/Y pieces.** Y triangles sit above it and P triangles
+  below it; 74872 cells with Hessian near (1, 1, c) (the degenerate family) lie along it.
+* **P_a vs q_a:** the P_a patches extend well to the right of xi = S_xi(a):
+
+  | piece | S_xi(a) | patch right edge xi |
+  |---|---|---|
+  | P_-1 | 0.2066 | 0.334 |
+  | P_-1/2 | 0.3612 | 0.4236 |
+  | P_-2/3 | 0.2933 | 0.3276 |
+  | P_-1/3 | 0.4282 | 0.4690 |
+
+  So the patch is not bounded by the line xi = S_xi(a). That line enters only as the axis of the P_a tip (below).
+* **Tips at the seam** (`ustar/tips.py`, window 12; distance from S(c) to the nearest matched cell, tip direction as
+  an angle from +xi, eta down):
+
+  | c | S(c) | Y_c dist (rows, 7200 / 4800) | P_c dist /L (7200 / 4800) | P_c tip dir |
+  |---|---|---|---|---|
+  | -1 | (0.2066, 0.1516) | 5.7 / 6.9 | 0.0097 / 0.0092 | 93 deg |
+  | -3/4 | (0.2576, 0.1985) | 12.1 / 6.4 | 0.0034 / 0.0021 | 98 deg |
+  | -2/3 | (0.2933, 0.2202) | 5.9 / 11.6 | 0.0057 / 0.0070 | 95 deg |
+  | -1/2 | (0.3612, 0.2323) | 4.9 / 6.7 | 0.0094 / 0.0081 | 91 deg |
+  | -1/3 | (0.4282, 0.2374) | 7.2 / 5.5 | 0.0063 / 0.0080 | 86 deg |
+  | -1/4 | (0.4595, 0.2242) | 14.1 / 7.6 | 0.0031 / 0.0043 | 79 deg |
+  | -3/5 | (0.3317, 0.2409) | 2.5 / 0.9 | 0.0010 / 0.0008 | 113 deg |
+  | -2/5 | (0.3939, 0.2488) | 2.5 / 2.2 | 0.0001 / 0.0008 | 149 deg |
+
+  * **Y_c reaches S(c)** within a few lattice rows, not growing with W.
+  * **The P_c tip points straight down from S(c)** (85-98 deg for the large pieces), i.e. along the line xi = S_xi(c),
+    where P_c - q_c = (xi - S_xi)^2/2k^2 vanishes.
+  * But the measured P_c tip stops about 0.006-0.010 L below S(c) for c = -1, -1/2, -1/3, -2/3, with no clear W-trend.
+    This is inconclusive: a cusp narrower than the window is invisible, so the detection distance of a cusp tip can be
+    O(1) in L units. It needs an exact (window-free) test along the line xi = S_xi(c).

@@ -1,0 +1,6 @@
+=== depth 6 ===
+P: 126 triangles; overlapping pairs 228 (worst relative overlap 1.00e+00); triangles whose interior meets the seam 9; sup |z - S(a)|/(dX+dY) = 0.8423
+Y: 126 triangles; overlapping pairs 112 (worst relative overlap 6.40e-01); triangles whose interior meets the seam 0; sup |z - S(a)|/(dX+dY) = 0.8335
+=== depth 9 ===
+P: 1022 triangles; overlapping pairs 2034 (worst relative overlap 1.00e+00); triangles whose interior meets the seam 59; sup |z - S(a)|/(dX+dY) = 0.8850
+Y: 1022 triangles; overlapping pairs 1241 (worst relative overlap 7.88e-01); triangles whose interior meets the seam 5; sup |z - S(a)|/(dX+dY) = 0.8744

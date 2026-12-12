@@ -1,0 +1,15 @@
+P z_am - z_ab component 0: identity holds mod minpoly: True (holds for all t: False)
+P z_am - z_ab component 1: identity holds mod minpoly: True (holds for all t: False)
+P z_mb - z_ab component 0: identity holds mod minpoly: True (holds for all t: False)
+P z_mb - z_ab component 1: identity holds mod minpoly: True (holds for all t: False)
+Y z_am - z_ab component 0: identity holds mod minpoly: True (holds for all t: False)
+Y z_am - z_ab component 1: identity holds mod minpoly: True (holds for all t: False)
+Y z_mb - z_ab component 0: identity holds mod minpoly: True (holds for all t: False)
+Y z_mb - z_ab component 1: identity holds mod minpoly: True (holds for all t: False)
+dot at z_ab : 2*r**2 + r + 2
+dot at z_am : 2*r**2 + 3*r + 3
+dot at z_mb : 3*r**2 + 3*r + 2
+D2 coefficients positive for t > 0: yes (6t^2+10t+4, 17t^2+17t+10, 6t^2+10t+4)
+angle at z_ab: 169 dot^2 - 25 |u|^2|v|^2 = 16*(r - 1)**2*(11*r**2 + 8*r + 11);  9|u|^2|v|^2 - 25 dot^2 = 16*(r + 1)**2*(5*r**2 + 4*r + 5)
+angle at z_am: 169 dot^2 - 25 |u|^2|v|^2 = 16*(r + 2)**2*(11*r**2 + 14*r + 14);  9|u|^2|v|^2 - 25 dot^2 = 16*r**2*(5*r**2 + 6*r + 6)
+angle at z_mb: 169 dot^2 - 25 |u|^2|v|^2 = 16*(2*r + 1)**2*(14*r**2 + 14*r + 11);  9|u|^2|v|^2 - 25 dot^2 = 16*(6*r**2 + 6*r + 5)

@@ -4,6 +4,100 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:05Z (L10 28d372d + 980cf86, milestone 3): wall families are explicit and linear; same universal triangles
+
+* (Proved, L10 Theorem 3) A piece with Hessian (1/k^2, 2, c) touching the top wall at xi = w is exactly
+  W = eta(eta + c xi + g) + (xi - w)^2/(2k^2). Y_n has this form (k = 1) by the integer wall law, with
+  w_n = (tau X(n) - Y(n)/tau)/2. For Farey neighbours, gap(W_a, W_b) = 0 has two branches; the contact lies in the
+  domain iff it is the "between" branch, at ((k_b w_a + k_a w_b)/(k_a+k_b), w_b - w_a). The child is unique:
+  w_m = w_a + sW(r)(w_b - w_a), sW(r) = (2+r)/(3(1+r)) in (1/3, 2/3), g_m = g_a - (m-a) xi*_am. **The wall layer
+  is a rational de Rham curve seeded by the integer touches; tau enters only through the seeds.** It matches L6's
+  numerically solved wall touches to 2.5e-12 (|gap| <= 4e-17 to depth 9). In one line each, this explains L6's
+  earlier findings: why the admissible root is unique (branch + ordering), the x1/3 fold rate (sW -> 1/3 along
+  chains) and why the integer wall law is selected (only wall-touching seeds have the form W).
+* (Proved) The wall contact triangles have the same universal shape T(r) as the seam ones, scaled by Dw/(3(1+r)):
+  all angles in [53.13, 67.38] deg, so LPS applies to every wall-gap triple.
+* (Proved, given LPS containment) Subtree contacts of [a, b] lie in [w_a, w_b] x (0, w_b - w_a]; touch increments
+  contract by < 2/3 per level, so the depth-d wall-gap area is <= (2/3)^d (w_{n+1} - w_n)^2. W_a has a vertical cusp
+  at its wall touch. u* = O(Dw) near the wall, so u* -> 0 there (P1); Du* -> (0, psi(xi)) with psi(w_c) = c w_c + g_c,
+  the continuum form of the data's eta^2 + eta psi wall layer.
+* (Numerical) Wall contact triangles are pairwise disjoint and above the wall (depth 12, 4095 per unit interval).
+  Disjointness at all depths is open; L10 will try a self-similar containment polygon, using the bulged LPS regions.
+
+## 2026-12-12 18:05Z (L8 3866887 + ab6bdd0, CI green, 172 theorems): band of 2s at H = 2c+3 and the seam theorem in Lean
+
+* (Machine-checked) T4 (iii), e_values: for H >= 2c+2, e = 2 on rows c+2..H-c-1, and on row c+1, e = 2 + v_inf(x, c),
+  which is in {2, 3} with a 3 somewhere. So **the band of 2s exists iff H >= 2c+3**, and at H = 2c+2 the middle rows
+  contain a 3. The write-up's "the band first appears at H = 2c+3" is now a Lean theorem, given Ustar.
+* (Machine-checked, finite depth) L10's Theorem 1 (a)-(c), SandpileL8/SeamCurve.lean: seam_bounds (split ratios in
+  (0, 1-mu)), node_bounds (depth-d increments of X, Y positive and <= kappa^d times the root increment), dS_eta_lt
+  (|dS_eta| < dS_xi at every node), lam_eq (lam = tau^2/(tau^2+tau+1)). Not formalised: the continuous extension.
+* Next in Lean: Ustar = the identity potential. Tier 1: stable, FSC-free, unique. Tier 2: equivalence with the
+  burning test.
+
+## 2026-12-12 18:04Z (L10 36bb851, milestone 2): seam-gap contact geometry is universal and acute
+
+* (Proved, L10 Theorem 2) For every Farey triple (a, m, b), r = k_b/k_a, on the P side the contact triangle is
+  z_am - z_ab = c Lam_P (-2, -(2r+1)), z_mb - z_ab = c Lam_P (2r, -(r+2)), with Lam_P = dX(r tau+1) + dY(r+tau) > 0,
+  c = tau(tau+1)/D2(r) and D2 a positive quadratic. **These identities hold modulo 2t^3 - t^2 - 3t - 2 and fail for
+  general t: the cubic is exactly what makes the triangle's shape depend on r alone.** All angles of
+  T(r) = {0, (-2,-(2r+1)), (2r,-(r+2))} lie in [arccos 3/5, arccos 5/13] = [53.13, 67.38] deg for every r > 0, so
+  LPS's acuteness hypothesis holds for every P-side Farey triple. The Y side is the same with Lam_Y =
+  dX(r tau+1) - dY(r+tau); it is acute whenever Lam_Y != 0. Numerically |Lam_Y|/Lam_P >= 0.127 over 4095 nodes; Lam_Y < 0
+  (point-reflected triangle) at 1872 nodes; nonvanishing at all nodes is open.
+* (Proved) The closed-form interval moments are exact for the limit profile. At each rational S(a) the seam has a
+  corner with one-sided slopes -1 and +1 (a peak toward the top wall). P contacts approach S(a) vertically: the P_a
+  patch has a cusp tangent to xi = S_xi(a). Y contacts approach horizontally: Y_a's boundary is tangent to
+  eta = S_eta(a). Every subtree contact lies within 2.17(dX+dY) of S(a).
+* (Numerical) Contact triangles of all Farey triples are pairwise interior-disjoint and off the seam (depth 12,
+  4095 per side).
+* (Conditional) Given LPS fills and disjointness at all depths: unfilled area of depth-d seam gaps
+  <= 4.71 pi kappa^d (dX0+dY0)^2 -> 0, Du* extends continuously to the seam with Du*(S(c)) = Dq_c(S(c)), and Lemma R's
+  hypotheses hold near the seam.
+* (Orchestrator correction, sent to L10 with LPS verbatim) LPS gap regions are not inside the contact triangle. They
+  are convex, have right-angle corners at the contacts, and bulge outward (children touch beyond the edges, Lemma 7.4).
+  So the disjointness check must use the contact triangle plus the three outer tangent triangles.
+
+## 2026-12-12 17:59Z (L6 5b91ffb, NOTES sec. 11, gapmap_7200.png): seam-gap geometry from data
+
+* (Numerical, W = 7200) All patches in the P-side seam gaps of [-1, 0] are cusped curvilinear triangles (LPS
+  Apollonian-triangle type). The model's Farey contacts sit at shared vertices. Gaskets fill the gaps below the seam
+  with certified curvatures 12/28/52/76/148; nothing unexpected. The seam runs through a thin band of high-k P/Y
+  pieces.
+* (Correction of an earlier reading) P_a's patch is not bounded by the line xi = S_xi(a) (where P_a = q_a to second
+  order); it extends well to the right of it. That line is the axis of P_a's cusp at S(a). Y_c reaches S(c) to within
+  a few rows; the P_c cusp points straight down from S(c) but is detected only 0.006-0.010 (in units of L) below it,
+  with no trend in W. The averaging window cannot resolve thin cusps, so this is open.
+* Sent to L10 directly; L6 offered cell-by-cell tests of L10's candidate outlines against the 7200 identity.
+
+## 2026-12-12 17:56Z (L8 6cb3981, CI run 49006341753 green, 154 theorems): T4 machine-checked
+
+* (Machine-checked, unconditional, SandpileL8/Switch.lean) For W, H >= 1 and c = capC W, the last nonzero row of the
+  least half-strip function v_inf:
+  - switch_iff: some row has Ustar = B iff H >= 2c + 2;
+  - sum_formula: if H >= 2c + 2 then Ustar = B + v_inf(y) + v_inf(H+1-y), so the caps are frozen;
+  - band_row_iff: row y has Ustar = B iff c+1 <= y <= H-c;
+  - cap_lt_sqrt2: c(W) < (W+1)/sqrt2 + 1.
+  L9's argument checked out with no gaps. The e-values on the band rows (T4 iii: band of 2s iff H >= 2c+3) are in
+  3866887 (157 theorems), CI pending. The only informal grid-side link left is "Ustar = the identity's potential".
+
+## 2026-12-12 17:56Z (L6 a79feb9, NOTES sec. 10): Theorem I exact checks P3, corner C2, P1b
+
+* (Exact, rational arithmetic) **P3.** 1467 Ford pieces (k = 2..40, c in [-3, 0]) map to circles with centre
+  (1/k^2, 2p/k) and radius 1/k^2. Each is tangent to x = 0 and exactly tangent to both Farey parents, so it is a
+  Descartes circle of the band packing. Y, top-wall and left-wall pieces are images under the packing's symmetries.
+  Eight gasket triples give exact Descartes circles (integer curvatures 12, 28, 52, 76, 148, rational centres, tangent
+  to all three parents). Integer pieces have a + b = 3. **No piece lies outside the packing.** In general: Ford circles
+  of this form are all in the band packing (classical), and gasket circles are Descartes successors by construction.
+  So P3 holds for the whole model, not only to k = 40.
+* (Numerical) **Corner (C2).** Under R^n, consecutive-level coefficient differences of the P and Y families are
+  5.99e-2, 2.04e-2, 6.92e-3, ..., 5.6e-9 (n up to 15), ratio 0.3401 at every step = mu/lam = 0.340071. The rescaled
+  coefficients stay bounded and converge. Wall families and gaskets inherit this through their covariant tangency
+  equations (not tabulated).
+* (Numerical, W = 4800) **P1b.** max(2xi(xi-1), 2eta(eta-3/2)) <= q <= 0 holds on the matched cells of all 113
+  pieces tested (seam P/Y to k = 8, P_0, wall trees to depth 3, gaskets). Worst margins: max q = -1.88e-3, lower
+  margin +3.02e-3; gaskets >= 0.145. Caveat: matched cells, not full patch closures.
+
 ## 2026-12-12 17:52Z (L6 ade7ff9, NOTES sec. 9): u is locally the min of its pieces, but only in tight neighbourhoods
 
 W = 4800, units 1/L; every patch carries a uniform finite-size offset of about -0.25/L.
