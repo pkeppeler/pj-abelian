@@ -1,5 +1,56 @@
 # L1 notes: large grids and precise constants
 
+## SUMMARY (read this first; details and the running log below)
+
+**Verified identities** (quarter burning test on Lap(integer U0); solver validated cell for cell vs fastid/brute
+on 12 sizes of every parity combination and vs the stored 2400x3600, 4800x7200): H = round(1.5 W) at
+W = 3001, 3600, 4201, 4800, 4801, 4802, 4803, 4804, 5000, 5401, 6000, 6601, 7801, 8400, 9001, 9600, 10800,
+12000, 13200, 14400, 16800 (19200 running), plus 4800 x {6528, 6536, 6540} (pinch). With the stored ones:
+34 widths 300..16800 at H/W = 1.5. Quarter identities in data/ (all < 1 MB), measurements in results/,
+table.md / pulls.md / fits.txt.
+
+**Limit, with error bars** (cell counts regressed on L = W+1, lattice quantisation treated as noise;
+error = OLS se from residual scatter, "spread" = over minimum width 840/2000/3000/4800 and ansatz lin / +1/L):
+
+| quantity | preferred fit | value | spread over fits | model (const tau) | alternative (L2 tau_X) |
+|---|---|---|---|---|---|
+| h = cap/W | cap = hL + c + d/L, W>=2000 (n=25) | 0.681401 +- 0.000032 | 0.681397 .. 0.681426 | 0.681397 (pull +0.1) | 0.681472 (pull -2.2) |
+| ratio = 2h | same | **1.36280 +- 0.00006** | 1.36279 .. 1.36285 | 1.362794 | 1.362943 |
+| beta = S_eta(0) | a + b/L, exact contacts, W>=2000 (n=22) | 0.188932 +- 0.000038 | 0.18885 .. 0.18903 | 0.188939 (pull -0.2) | 0.188671 (pull +6.8) |
+
+* Pulls vs the model are within +-1.8 sigma in every fit (pulls.md); vs the alternative 0.7..6.8 sigma,
+  beta fits 3.4..6.8 sigma.
+* Model-independent test: the beta offset (beta_model - beta)(W+1) stays in [-0.3, +1.8] cells from
+  W = 500 to 16800, with no growth. Against the alternative it grows roughly in proportion to W
+  (-0.7 at 4800, -2.7 at 10800, -3.5 at 14400, -3.9 at 13200, -3.6 at 16800). cap - h(W+1) stays in
+  [-0.12, +0.93] for the model at all 34 widths; for the alternative it drifts to -0.9 / -1.1 at 14400 / 13200.
+* **Verdict: the measurements support the constant-tau baseline (ratio 1.362794, beta 0.188939) and exclude
+  the L2 tau_X alternative and the brief's 1.36294. Measured ratio 1.36280 +- 0.00006.**
+
+**Caveats.**
+* beta and the cap are quantised: every exact P0/Y0 contact sits at half-integer lattice coordinates, and
+  the P0 vertex is always cap +- 0.5 (no sub-cell information). Precision comes only from many widths.
+  Lattice scatter at fixed W (4800..4804): beta*L range 1.4 cells, cap residual range 1.04 cells.
+* Sub-piece pairing: Y0 and P0 are split by one-row defect lines into sub-pieces with linear parts differing
+  by one lattice unit. "Largest component" fits (legacy seam.py) pair pieces that do not touch (gaps
+  100..1300 lattice). I fit the 6 largest components per class and take the min-|gap| pair. Exact contact
+  (|gap| < 1e-6 lattice) at every W >= 3001 except 4804; no contact at 300, 360, 420, 840, 1000, 1440, 2400,
+  2880, 4804 (min gaps 5..118 lattice). Below the contact the centre column often carries a long dyy = 1
+  non-P0 segment (e.g. 2151 rows at 14400): the touching P0 sub-piece is then off-axis. Per-width record in pulls.md.
+* The "cap = floor(aW + b) exactly" model (section 5) passed 6 out-of-sample predictions but is REFUTED
+  by W = 4800..4804 (section 8). Its window [1.3627976, 1.3628655] is withdrawn; it was only ever
+  0.01 cell away from excluding the model anyway.
+* The brief's cap fit (0.68147 W + 0.77, ratio 1.36294) does not reproduce: OLS on the same points gives
+  0.681425 W + 0.855.
+
+**Costs** (1 core per run, ~0.9-1.1e8 topplings/s; RSS python + qid):
+4800: 88 s, 0.8 GB; 9600: 1371 s (2 tries), 2.8 GB; 12000: 1950 s, 3.8 GB; 14400: 2132 s, 5.9 GB;
+16800: 5884 s, 8.1 GB. Doubling guesses have max error 0.26-0.39 W, so margins of 0.30-0.42 W are
+needed. Steps of 1.1-1.25x need about 0.12-0.29 W, but the error is erratic (7200->8400 took 4 tries).
+The correction learned at the previous doubling does not transfer.
+
+---
+
 Running log, newest results at the bottom of each section. "Verified" = burning test PASS in the quarter
 domain on Lap(integer U0) (see qid.c), which by symmetry is the full burning test.
 
