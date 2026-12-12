@@ -4,12 +4,12 @@
   ok   Y left child: all vertices strictly on its side of l
   ok   Y right child: all vertices strictly on its side of l
 === top wall vs seam-Y, n = m = -1 (eps = 1): strict separations
-  ok   Y root octagon of [-1,0]: valid fan (exact)
+  ok   Y root octagon of [-1,0]: valid fan (winding 1: three-arc test, exact)
   ok   wall L child container strictly off every fan piece of the Y root octagon
   ok   wall R child container strictly off every fan piece of the Y root octagon
-  ok   Y L child octagon: valid fan (exact)
+  ok   Y L child octagon: valid fan (winding 1: three-arc test, exact)
   ok   Y L child container strictly off the wall root container
-  ok   Y R child octagon: valid fan (exact)
+  ok   Y R child octagon: valid fan (winding 1: three-arc test, exact)
   ok   Y R child container strictly off the wall root container
 === (Y m, wall m-1): line eta = S_eta(m)
   ok   case 1: child wall heights sW Dw, (1-sW) Dw < Dw (so only the root wall contact reaches eta = Dw_(m-1))

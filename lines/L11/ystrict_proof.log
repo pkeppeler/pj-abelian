@@ -88,37 +88,34 @@ Part 2: band structure
   ok   curve Qm3 (Q = rho_0 tau^(2j)) coincides exactly with transition curve R4  [observation]
   ok   curve Qm2 (Q = rho_0 tau^(2j)) coincides exactly with transition curve P4  [observation]
 Part 3 (strict): real parameter set = 2D region j <= -3; 2D region j >= 4; curve j = -2; curve j = -1; curve j = 0; curve j = 1; curve j = 2; curve j = 3
-  ok   [2D region j <= -3 0] P: fan from Sb valid
-  ok   [2D region j <= -3 0] L: fan from Sm valid
-  ok   [2D region j <= -3 0] R: fan from Sb valid
-  ok   [2D region j <= -3 0] S1-S4 (12 strict point relations) certified [56s]
-  ok   [2D region j >= 4 21] P: fan from Sa valid
-  ok   [2D region j >= 4 21] L: fan from Sa valid
-  ok   [2D region j >= 4 21] R: fan from Sm valid
-  ok   [2D region j >= 4 21] S1-S4 (12 strict point relations) certified [55s]
-  ok   [curve j = -2 23] P: fan from Sb valid
-  ok   [curve j = -2 23] L: fan from Sm valid
-  ok   [curve j = -2 23] R: fan from BR valid
-  ok   [curve j = -2 23] S1-S4 (12 strict point relations) certified [54s]
-  ok   [curve j = -1 25] P: fan from B valid
-  ok   [curve j = -1 25] L: fan from Sm valid
-  ok   [curve j = -1 25] R: fan from cbR valid
-  ok   [curve j = -1 25] S1-S4 (12 strict point relations) certified [83s]
-  ok   [curve j = 0 27] P: fan from cb valid
-  ok   [curve j = 0 27] L: fan from BL valid
-  ok   [curve j = 0 27] R: fan from AR valid
-  ok   [curve j = 0 27] S1-S4 (12 strict point relations) certified [40s]
-  ok   [curve j = 1 29] P: fan from A valid
-  ok   [curve j = 1 29] L: fan from cbL valid
-  ok   [curve j = 1 29] R: fan from AR valid
-  ok   [curve j = 1 29] S1-S4 (12 strict point relations) certified [45s]
-  ok   [curve j = 2 31] P: fan from A valid
-  ok   [curve j = 2 31] L: fan from AL valid
-  ok   [curve j = 2 31] R: fan from Sm valid
+  ok   [2D region j <= -3 0] P: fan from Sb valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [2D region j <= -3 0] L: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  FAIL [2D region j <= -3 0] R: fan from - valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [2D region j >= 4 21] P: fan from Sa valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [2D region j >= 4 21] L: fan from Sa valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [2D region j >= 4 21] R: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [2D region j >= 4 21] S1-S4 (12 strict point relations) certified [51s]
+  FAIL [curve j = -2 23] P: fan from - valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = -2 23] L: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = -2 23] R: fan from BR valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = -1 25] P: fan from B valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  FAIL [curve j = -1 25] L: fan from - valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = -1 25] R: fan from cbR valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 0 27] P: fan from cb valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 0 27] L: fan from BL valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 0 27] R: fan from AR valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 0 27] S1-S4 (12 strict point relations) certified [38s]
+  ok   [curve j = 1 29] P: fan from A valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 1 29] L: fan from cbL valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 1 29] R: fan from AR valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 1 29] S1-S4 (12 strict point relations) certified [41s]
+  ok   [curve j = 2 31] P: fan from A valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 2 31] L: fan from AL valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 2 31] R: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
   ok   [curve j = 2 31] S1-S4 (12 strict point relations) certified [45s]
-  ok   [curve j = 3 33] P: fan from Sa valid
-  ok   [curve j = 3 33] L: fan from AL valid
-  ok   [curve j = 3 33] R: fan from Sm valid
-  ok   [curve j = 3 33] S1-S4 (12 strict point relations) certified [51s]
-Part 3 summary: 96 strict relations; 2D certifier 802 polynomials, 806 cells, smallest certified coefficient 2.457e+02
-RESULT: ALL CHECKS PASSED  [448s]
+  ok   [curve j = 3 33] P: fan from Sa valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 3 33] L: fan from AL valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 3 33] R: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = 3 33] S1-S4 (12 strict point relations) certified [48s]
+Part 3 summary: 60 strict relations; 2D certifier 1940 polynomials, 1489 cells, smallest certified coefficient 1.448e-14
+RESULT: 3 FAILED  [248s]

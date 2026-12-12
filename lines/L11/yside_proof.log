@@ -61,12 +61,12 @@ Part 3: Lemma Y, band by band
   ok   band 3 (bSz) P: fan from B valid (pair 2)
   ok   band 3 (bSz) L: fan from Sm valid (pair 1)
   ok   band 3 (bSz) R: fan from ZR valid (pair 1)
-  ok   band 3 (bSz): containment (45 relations) and disjointness (24 relations) certified [3s]
+  ok   band 3 (bSz): containment (45 relations) and disjointness (24 relations) certified [2s]
   ok   band 4 (bbz) P: fan from B valid (pair 2)
   ok   band 4 (bbz) L: fan from BL valid (pair 2)
   ok   band 4 (bbz) R: fan from ZR valid (pair 1)
   note band 4: L2 vs R2 separated by a line through two named points: s in [0.0000,1.0000] w in [0.000,1.000]: line Ap-BL
-  ok   band 4 (bbz): containment (45 relations) and disjointness (24 relations) certified [5s]
+  ok   band 4 (bbz): containment (45 relations) and disjointness (24 relations) certified [4s]
   ok   band 5 (zba) P: fan from Z valid (pair 1)
   ok   band 5 (zba) L: fan from BL valid (pair 2)
   ok   band 5 (zba) R: fan from AR valid (pair 1)
@@ -79,7 +79,7 @@ Part 3: Lemma Y, band by band
   ok   band 7 (aza) L: fan from ZL valid (pair 1)
   ok   band 7 (aza) R: fan from AR valid (pair 1)
   note band 7: L1 vs R1 separated by a line through two named points: s in [0.0000,1.0000] w in [0.000,1.000]: line Sm-ZR
-  ok   band 7 (aza): containment (45 relations) and disjointness (24 relations) certified [6s]
+  ok   band 7 (aza): containment (45 relations) and disjointness (24 relations) certified [4s]
   ok   band 8 (azs) P: fan from A valid (pair 1)
   ok   band 8 (azs) L: fan from ZL valid (pair 1)
   ok   band 8 (azs) R: fan from Sm valid (pair 1)
@@ -95,7 +95,7 @@ Part 3: Lemma Y, band by band
   ok   band 11 (sss) P: fan from Sa valid (pair 1)
   ok   band 11 (sss) L: fan from Sa valid (pair 1)
   ok   band 11 (sss) R: fan from Sm valid (pair 1)
-  ok   band 11 (sss): containment (45 relations) and disjointness (24 relations) certified [2s]
+  ok   band 11 (sss): containment (45 relations) and disjointness (24 relations) certified [1s]
 Part 3 summary: 864 relations, 4 needed a split of the band (cells used: [7, 4, 4, 7]); 2D certifier: 3719 polynomials, 3500 Bernstein cells, smallest certified Bernstein coefficient 4.512e-16
 Part 4: unit intervals I_n = [-n-1, -n] (r = 1); all their containers pairwise interior-disjoint
   normalise by I_n (dX + dY = 1, q = q_n, S(-n-1) = 0); then I_{n+1} has increments (lam(1-q), mu q) and
@@ -126,4 +126,4 @@ Part 4: unit intervals I_n = [-n-1, -n] (r = 1); all their containers pairwise i
 Part 5 [num]: real Y-side tree (L10 l10core.Seam, contacts = critical points of Y_a - Y_b, an independent code
   path) on [-2,0]: every contact triangle (and seam point) of every subtree inside that node's container
   ok   510 nodes (depth 8, [-2,-1] and [-1,0]), 25102 point-in-container tests (vertices, centroids, seam points), 0 violations (tol 1e-9 (dX+dY))
-RESULT: ALL CHECKS PASSED  [38s]
+RESULT: ALL CHECKS PASSED  [31s]

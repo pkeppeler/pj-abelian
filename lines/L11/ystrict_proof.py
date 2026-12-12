@@ -262,18 +262,23 @@ def band_poly(p, k):
 
 # ------------------------------------------------------------------ relations and certificates
 NV = 8
+CUR = {}          # per real piece: the vertex list of each container (a coincident vertex dropped on its curve)
+def verts(key): return CUR.get(key, NAMES[key])
 def fan(key, k):
-    nm = NAMES[key]
-    v = nm[k]; Vs = [nm[(k + i) % NV] for i in range(1, NV)]
+    nm = verts(key); n_ = len(nm)
+    v = nm[k]; Vs = [nm[(k + i) % n_] for i in range(1, n_)]
     return v, Vs
-SPLITS = [(a, b) for a in range(1, 6) for b in range(a + 1, 6)]   # referee 3b (B2): three arcs [0,a], [a,b], [b,6]
+def splits(nang): return [(a, b) for a in range(1, nang) for b in range(a + 1, nang)]
+SPLITS = splits(6)
 def tests_valid(v, Vs, pair):
-    """fan triangles >= 0, exterior wedge convex, and the 6 fan angles split into three consecutive arcs each of total
-    angle <= 180 deg (cross(V_p - v, V_j - v) >= 0 for all j in the arc): total angle in [180, 360], winding 1."""
-    T = [("o", v, Vs[i], Vs[i + 1], 1) for i in range(NV - 2)]
+    """fan triangles >= 0, exterior wedge convex, and the fan angles split into three consecutive arcs each of total
+    angle <= 180 deg (cross(V_p - v, V_j - v) >= 0 for all j in the arc): total angle in [180, 360], winding 1
+    (referee 3b, B2). Works for any number of vertices."""
+    nang = len(Vs) - 1
+    T = [("o", v, Vs[i], Vs[i + 1], 1) for i in range(nang)]
     T.append(("o", v, Vs[-1], Vs[0], 1))                # exterior wedge at v convex
-    a, b = SPLITS[pair]
-    for (p, q) in ((0, a), (a, b), (b, NV - 2)):         # each arc of consecutive fan angles <= 180 deg
+    a, b = splits(nang)[pair]
+    for (p, q) in ((0, a), (a, b), (b, nang)):            # each arc of consecutive fan angles <= 180 deg
         for j in range(p + 2, q + 1):
             T.append(("o", v, Vs[p], Vs[j], 1))
     return T
@@ -291,7 +296,7 @@ def poly_of(test):
     _, a, b, c, d, sg = test
     return crossdiff(a, b, c, d) * sg
 def region_list(v, Vs):
-    regs = [("E", v, Vs[i], Vs[i + 1]) for i in range(NV - 2)] + [("W", v, Vs[-1], Vs[0])]
+    regs = [("E", v, Vs[i], Vs[i + 1]) for i in range(len(Vs) - 1)] + [("W", v, Vs[-1], Vs[0])]
     return regs
 def cands_region(tau, reg):
     kind, v, P1, P2 = reg
@@ -407,9 +412,12 @@ for a_, b_ in (("Qm3", "R4"), ("Qm2", "P4")):
 #   j >= 4: the region Q >= rho_0 tau^8 = the last band [Q4, 1].
 # The excluded open pieces contain the non-real degenerate points (Lam_Y = 0 and the S3 corner Q = tau^(+-5)).
 ORD_IDX = {nm: i + 1 for i, nm in enumerate(ORDER)}
-ACTIVE = [(0, "2D region j <= -3"), (NB - 1, "2D region j >= 4")]
-for nm, j in (("P4", -2), ("L4", -1), ("Q0", 0), ("Q1", 1), ("Qhi", 2), ("Q3", 3)):
+ACTIVE = [(0, "2D region j < -3 (its top edge j = -3 is the next piece)"), (NB - 1, "2D region j >= 4")]
+DROP = {}         # zero-width band index -> (container key, dropped vertex, the vertex it coincides with)
+for nm, j, drop in (("R4", -3, ("R", "BR", "Sb")), ("P4", -2, ("P", "B", "Sb")), ("L4", -1, ("L", "BL", "Sm")),
+                    ("Q0", 0, None), ("Q1", 1, None), ("Qhi", 2, None), ("Q3", 3, None)):
     i_ = len(BOUND); BOUND += [CURVES[nm], CURVES[nm]]; ACTIVE.append((i_, f"curve j = {j}"))
+    if drop: DROP[i_] = drop
 log("Part 3 (strict): real parameter set = " + "; ".join(k for _, k in ACTIVE))
 
 def strict_ok(test, k, box, open_edges):
@@ -479,12 +487,20 @@ TOT = 0
 for (k, kind) in ACTIVE:
     tb = time.time()
     open_edges = {("s", 0), ("s", 1)}
-    if k == 0: open_edges.add(("w", 0))          # q = 0 is not a real parameter
+    if k == 0: open_edges |= {("w", 0), ("w", 1)}   # q = 0 is not real; the top edge (j = -3) is its own piece
+    CUR.clear()
+    if k in DROP:
+        key_, dv, cv = DROP[k]
+        Xd = band_poly(HOM[dv][0] * HOM[cv][2] - HOM[cv][0] * HOM[dv][2], k)    # xi(dv) - xi(cv), weights cleared
+        Yd = band_poly(HOM[dv][1] * HOM[cv][2] - HOM[cv][1] * HOM[dv][2], k)    # eta(dv) - eta(cv)
+        check(red(Xd).is_zero() and red(Yd).is_zero(), f"[{kind} {k}] {dv} = {cv} exactly on this curve: container {key_} is a heptagon here")
+        CUR[key_] = [x for x in NAMES[key_] if x != dv]
     if k == NB - 1: open_edges.add(("w", 1))     # q = 1 is not a real parameter
     open_edges = frozenset(open_edges)
     fans = {}
     for key in "PLR":
-        opts = sorted([(margin(tests_valid(*fan(key, c), pair), k), c, pair) for c in range(NV) for pair in range(len(SPLITS))], reverse=True)
+        nv_ = len(verts(key))
+        opts = sorted([(margin(tests_valid(*fan(key, c), pair), k), c, pair) for c in range(nv_) for pair in range(len(splits(nv_ - 2)))], reverse=True)
         best = None
         for (mg, c, pair) in opts[:12]:
             if certify_relation([tests_valid(*fan(key, c), pair)], k) is None: continue
@@ -493,7 +509,7 @@ for (k, kind) in ACTIVE:
             # defined, so the arc test gives winding 1 here directly, also on band boundaries / curves
             if all(certify_strict([([("n", v_, x)], [])], k, open_edges) is not None for x in Vs_ if x != v_):
                 best = c; break
-        check(best is not None, f"[{kind} {k}] {key}: fan from {NAMES[key][best] if best is not None else '-'} valid, "
+        check(best is not None, f"[{kind} {k}] {key}: fan from {verts(key)[best] if best is not None else '-'} valid, "
               f"winding 1 (three-arc test), no vertex coincides with the centre (strict)")
         if best is not None: fans[key] = fan(key, best)
     if len(fans) < 3: continue
