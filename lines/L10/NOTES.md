@@ -270,7 +270,8 @@ wall), the acute gap (W_a, W_m, W_b) (LPS), and G_W(a, m), G_W(m, b).
   placed inside P(r) and disjoint from T(r) would prove it; the box of (d) is not enough: for r < 1, T(r) dips into
   the box of [a, m]).
 * C^1 at the wall and u* = 0 there: every degenerate wall piece l_c = eta(eta + c xi + g_c) vanishes on eta = 0; on
-  pieces whose patch lies in cl G_W(a, b), |u*| <= (max Hessian) Dw^2 + |W_a| on the box, and W_a <= Dw^2(1/2k^2 + 1 +
-  |c|) there: u* -> 0 at the wall. Du* on G_W(a, b) is within O(Dw) of (0, c w + g_c)|_{c = a}: Du* extends
+  pieces whose patch lies in cl G_W(a, b), u* agrees with W_a to first order at a contact in the box, so
+  |u* - W_a| <= M Dw^2 there (M a Hessian bound), and |W_a| <= Dw (|psi(w_a)| + O(Dw)) on the box (W_a = 0 and
+  D W_a = (0, psi(w_a)) at (w_a, 0)): u* = O(Dw) on G_W(a, b), so u* -> 0 at the wall. Du* on G_W(a, b) is within O(Dw) of (0, c w + g_c)|_{c = a}: Du* extends
   continuously to the wall with Du* = (0, psi(xi)), psi(w_c) = c w_c + g_c. This is the continuum version of the data's
   boundary layer u = eta^2 + eta psi(xi) (L6 7.2).
