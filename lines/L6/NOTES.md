@@ -457,3 +457,30 @@ Results (depth 4, exhaustive over branches):
   with a finer xw grid; possibly the same near-endpoint miss.
 
 The obstruction reported in 7.2 is withdrawn for [-1, 0].
+
+### 7.5 Exact-branch wall solver: consistent on [-1,0], [-2,-1], [-3,-2]; the wall law is selected
+
+`ustar/wallexact.py`: for fixed wall-touch xw, gap(W, F) is a quadratic polynomial in ge, so both branches are in
+closed form. No more missed near-double roots; the [-2,-1] failure in 7.4 was one of them.
+
+Depth 4, exhaustive over branches (`wallexact_D4.json`):
+
+| interval | delta = 0 | +1e-5 | -1e-5 | +1e-4 | -1e-4 |
+|---|---|---|---|---|---|
+| [-1, 0] | **consistent** (15/15) | fails at -4/5 | fails at -4/5 | fails at -3/4 | fails at -3/4 |
+| [-2, -1] | **consistent** (15/15) | fails at -9/5 | consistent | fails at -7/4 | fails at -9/5 |
+| [-3, -2] | **consistent** (15/15) | fails at -11/4 | fails at -11/4 | fails at -8/3 | fails at -8/3 |
+
+delta = shift of the Y_n constants, i.e. min of Y_n on the wall = delta (delta = 0 is the integer wall law
+R = 1/2(I_xi^2 - S_xi^2), resp. the eta version). At depth 3, |delta| <= 1e-5 was still consistent (on [-1,0]).
+So the admissible window in delta shrinks with depth. Depth 5 with 1e-6 and 1e-7 is running.
+
+Reading:
+* **The top-wall Ford family exists, is C^1-consistent (every adjacency a tangency inside the domain), and
+  matches the data, given the closed-form Y_n.**
+* **Its consistency selects the integer wall law**: deviations of the Y_n wall offsets are rejected, with a
+  tolerance that shrinks with the depth of the wall tree. This is the forcing direction the orchestrator asked
+  about, shown numerically to depth 4 (5 running), not proved.
+* The failure modes at delta != 0 are of two kinds: no root at all ('inf'), or a branch whose gap reaches a
+  minimum |gap| ~ 4e-7 .. 8e-6 without changing sign (near-double root). The second kind means delta moves a
+  tangency off the real axis.
