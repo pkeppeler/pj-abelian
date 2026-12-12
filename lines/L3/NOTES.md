@@ -111,3 +111,86 @@ Global uniqueness is supported numerically, not proved.
 Build a solver that does not assume constant t: unknown t on every node of a deep Farey tree under each unit interval, arbitrary
 leaf closure, exact node relation solved bottom-up (contracting direction), sigma/rho top-down, walls + centre + corner tail as hard
 constraints. Test: insensitivity to leaf closure, depth, tail length, start.
+
+## Milestone 2: exact-system solver (`seam_solver.py`)
+
+Unknowns: X, Y at integers 0..-N, corner-tail amplitude eps, and a free shape t on **every node** of a full Stern-Brocot
+subtree of depth d under each unit interval (2^d leaves each). No constant-t assumption, no interpolation closure:
+* per node the exact relation e2X - rho^2 e2Y = 0 (sigma eliminated by the exact mean equations), solved **bottom-up**
+  for the parent t (the contracting direction), sigma and children rho top-down, iterated to 1e-14;
+* leaf t = arbitrary closure (input), to be shown irrelevant;
+* walls at every integer (2 eqs), centre S_xi(0) = 1/2 and int S_eta = 1/2 (hard), corner tail = the two linear corner
+  modes of the wall recursion (lambda, mu) at the deepest interval's t, shooting in eps (brentq, xtol 1e-15);
+* outer loop: unit-interval t's -> walls/centre -> rho per unit interval -> subtrees -> t's, until |d beta| < 1e-13.
+
+### Known-answer tests (`tests.py`, output in `tests_output.txt`)
+* T1: trees built **top-down by an independent path** (brentq on t_R for chosen t_L, values up to |log t/tau| = 0.60, depth 3-4):
+  the bottom-up solver, given only the leaves and the root rho, recovers every node t to 1e-15 and every rho to 1e-14.
+  (Top-down construction itself fails beyond depth ~4-5: deviations grow ~5x per level, which is the instability of 1.4.)
+* T2: the real function built from the closed-form tau split rule on [-1, 0], integrated numerically: interval t's match tau and
+  the separated laws hold for 255 Farey pairs, with residual falling with construction depth: max |t/tau - 1| = 2.8e-2, 4.4e-3,
+  6.9e-4, 2.0e-4 at depth 14, 17, 20, 22 (only discretisation error). So the constant-tau seam is a genuine function obeying the laws.
+* T3: leaves = tau reproduce legacy shoot.py exactly: beta 0.1889392312, ratio 1.3627941399, h^2 + beta^2 - 1/2 = 1e-16.
+
+### Convergence (`run_convergence.py` -> `convergence.txt`, `run_robust.py` -> `robust.txt`)
+beta - 0.18893923120064 versus subtree depth d (N = 40):
+
+| leaf closure | d=1 | d=2 | d=3 | d=4 | d=6 | d=8 | d=10 |
+|---|---|---|---|---|---|---|---|
+| t = 0.8 | +6.9e-3 | +1.2e-3 | +2.2e-4 | +4.1e-5 | +1.4e-6 | +4.7e-8 | +1.6e-9 |
+| t = 1.2 | +3.7e-3 | +6.7e-4 | +1.2e-4 | +2.3e-5 | +7.7e-7 | +2.6e-8 | +8.8e-10 |
+| t = 1.5 | +1.5e-3 | +2.7e-4 | +4.9e-5 | +9.0e-6 | +3.0e-7 | +1.0e-8 | +3.5e-10 |
+| t = 2.5 | -4.2e-3 | -7.9e-4 | -1.5e-4 | -2.7e-5 | -9.0e-7 | -3.1e-8 | -1.0e-9 |
+| t = 4.0 | -9.0e-3 | -1.7e-3 | -3.2e-4 | -5.9e-5 | -2.0e-6 | -6.7e-8 | -2.3e-9 |
+| t = 10 | -1.6e-2 | -3.0e-3 | -5.6e-4 | -1.0e-4 | -3.5e-6 | -1.2e-7 | -4.0e-9 |
+| random log-unif [1.2,3] | -6.9e-4 | +2.2e-4 | -4.0e-5 | -5.7e-6 | -1.8e-7 | -8.6e-9 | -2.5e-10 |
+| t = tau | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Ratio of successive errors = 0.182-0.184 per level = 2 x 0.0919 (the linear constant of 1.4), for every closure.
+Corner depth N = 20, 30, 40, 60 and start t = 1.3, tau, 2.5: identical beta to 1e-12 at fixed closure (robust.txt).
+All nodes admissible (sigma in (0,1)) in every run.
+
+**Result [D, modulo global uniqueness]: beta = 0.18893923120 +/- 1e-11 (closure spread at d = 10 is 4e-9; extrapolated in d it
+goes to 0), switch ratio 2 sqrt(1/2 - beta^2) = 1.36279413987, h = 0.68139706993.** Identical to the legacy baseline: the
+self-consistent exact system lands on the constant-tau tree, it does not merely assume it.
+
+### Comparison with measurements [M]
+* Offsets in cells, (beta_model - beta_measured)(W+1): centre crease 1.73 (W=1200), 1.46 (2400), 1.92 (4800); Ford-fit S_eta(0)
+  2.59 (4800), 2.08 (7200). Roughly constant 1.5-2.5 cells, i.e. an O(1/W) finite-size offset, not a drift away from the model.
+  The "measured limit 0.1886" depends entirely on the assumed convergence law: 1/W fits of the crease data give 0.18875-0.18889,
+  a W^-2 fit gives 0.18861. With cell quantisation (+-0.5 cell = +-1e-4 at W=4800) the data cannot separate these. The model
+  value 0.188939 is consistent with an O(1/W) approach.
+* Caps: cap - h_model(W+1) in [-0.10, +0.64] for all ten W in 840..7200, no trend (1.5).
+* h = int S_xi(0) from Ford fits: 0.68163 (4800), 0.68150 (7200) vs model 0.681397.
+* Corner ratio lambda: model 0.5199592 (from tau) vs measured 0.519 +/- 0.003.
+* Walls at c = 0, -1, -2 hold in the W=7200 data to 2.5e-5; centre int S_eta(0) = 0.50000.
+
+### Global uniqueness probe (`adversarial.py`, `adv_wide.py`) [N]
+Root t of one unit-interval subtree as a function of its depth-d leaves (all other nodes solved exactly), worst case over leaf sets:
+constants, log-uniform random, alternating extremes, half/half, plus (for [1.05, 4]) a greedy search that flips leaves to maximise
+the root deviation.
+
+| leaves in | d=1 | d=2 | d=3 | d=4 | d=6 |
+|---|---|---|---|---|---|
+| [1.05, 4], rho = 0.1 / 0.77 / 3 | 1.5e-1 | 2.9e-2 | 5.3e-3 | 9.7e-4 | 3.3e-5 |
+| [0.5, 20] (admissible sets only), rho = 0.1 / 0.77 / 3 | 3.2e-1 | 6.0e-2 | 1.1e-2 | 2.0e-3 | 6.9e-5 |
+
+(max |log t_root/tau|; identical for the three rho; the search never beat the constant-leaf extremes.) The image of a large leaf box
+shrinks by ~0.185 per level, so any exact solution whose node t's stay in [0.5, 20] has t = tau at every node (each node is the root
+of a subtree whose depth-d values lie in the box, for every d). Leaf sets with t <= 0.5 at the bottom are often non-admissible (the
+only parent solutions have sigma = 0 or 1, i.e. a jump). Not covered: trees with t escaping to 0 or infinity along paths
+(degenerate, discontinuous seams), and node values outside the sampled sets. This is numerical evidence, not a proof.
+
+## Summary (L3)
+* recur.py's th(r,t,s) = parametrised solutions of the per-coordinate Farey law; shared t = exact cross law; separate X/Y laws =
+  unjustified "separation" ansatz; split_eqs = additivity. Exact system has 1 free parameter per split.
+* Constant tau (root of 2t^3 - t^2 - 3t - 2) is an exact solution of the exact system, with closed-form splits, and it is the
+  unique bounded one: linearly proved (dt = 0.0919 (dt_L + dt_R)), globally supported numerically (box images shrink x0.185/level).
+  The missing condition behind "5 unknowns vs 4 equations" is the existence of the infinite tree (instability selects tau);
+  no extra local law is needed.
+* Self-consistent solver with free t per node, arbitrary leaf closure, walls/centre/corner hard: **beta = 0.18893923120,
+  ratio = 1.36279413987**, closure/depth/start/N spread < 4e-9 at depth 10, converging geometrically (x0.184/level) to the same value.
+* Data are consistent: caps follow h(W+1) + O(1) with no trend, beta measurements sit a constant ~1.5-2.5 cells below the model
+  (O(1/W) offset), per-interval t drifts toward tau with W.
+* Still assumed, not derived here: the wall laws at integers (hold in data to 2.5e-5), the centre conditions, and the claim that
+  Ford contacts + envelope are the complete local system (brief 3.6).
