@@ -54,3 +54,17 @@ domain on Lap(integer U0) (see qid.c), which by symmetry is the full burning tes
 
 * Brief: cap = 0.68147 W + 0.77 (W >= 840), ratio 1.36294. Ordinary least squares on the same ten points
   (840 ... 7200) gives **cap = 0.681425 W + 0.855**, ratio 1.362850. The brief's number does not reproduce.
+
+## 5. The cap is an exact rounded line so far (beatty.py)
+
+* Hypothesis H_floor: cap(W) = floor(a W + b) exactly (no fluctuation beyond rounding).
+* All 24 widths 300 ... 9600 (stored + new) are consistent with H_floor. Feasible slopes (exact rational
+  pairwise bounds): 4579/6720 = 0.6813988 < a < 1799/2640 = 0.6814394, i.e. **ratio in [1.3627976, 1.3628788]**.
+  Lower edge set by the pair (2880, 9600), upper by (720, 6000). OLS residuals are all within +-0.54 cells.
+* The baseline h = 0.681397 (ratio 1.362794) is outside this window by only 0.01 cell at the binding pair:
+  not decisive.
+* beta (last Y0 row on the centre column) is NOT an exact rounded line: min extra slack 0.38 cells (all W),
+  0.26 cells (W >= 2400). The crease has O(1)-cell excursions, the cap does not (so far).
+* **Out-of-sample predictions, written before these runs finished** (commit time is the timestamp):
+  7801 -> 5317, 8400 -> 5725, 9001 -> 6134, 10800 -> 7360, 12000 -> 8178, 13200 -> 8996,
+  14400 -> 9813 or 9814, 16800 -> 11449, 19200 -> 13084.
