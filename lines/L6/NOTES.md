@@ -814,3 +814,86 @@ What is in the P-side seam gaps of [-1, 0] (counts are cells at W = 7200):
   * But the measured P_c tip stops about 0.006-0.010 L below S(c) for c = -1, -1/2, -1/3, -2/3, with no clear W-trend.
     This is inconclusive: a cusp narrower than the window is invisible, so the detection distance of a cusp tip can be
     O(1) in L units. It needs an exact (window-free) test along the line xi = S_xi(c).
+
+## 12. First numerical v_d (Lemma M' min construction), corner-free window
+
+Window xi in [0.2, 0.5], eta in [0.15, 0.7] (touches no wall). W = 4800, units 1/L; the uniform offset is about -0.25.
+`ustar/vd.py` uses disc domains, `ustar/vdhull.py` convex-hull domains.
+* Pieces: model only. Ford P_c, Y_c at Farey depth <= 3 in [-1, 0]; the integer P_-1, P_0, Y_-1, Y_0; the
+  first-level gaskets (P side), as Descartes circles with 3 tangencies, the root chosen by a geometric rule;
+  the band on eta >= h.
+* Domains: the piece's vertex set (contacts with its parents, plus S(c)), as a disc or as the convex hull, dilated
+  by rho about its centroid.
+* v = min over the pieces whose domain contains x.
+
+| domains | rho | coverage | min (v - u) | 99% (v - u) | dips < -1 (cells, by piece) | top supp(v - b), centre |
+|---|---|---|---|---|---|---|
+| discs | 1.00 | 0.88 | -3.83 | +15.7 | P_0: 1154 (above the crease, xi ~ 0.5, eta ~ 0.15) | 0.6813 |
+| discs | 1.30 | 0.98 | -13.1 | +10.3 | P_-1 10648, P_-1/2 3401, Y_0 3048, P_0 1154, ... | 0.6813 |
+| hulls | 1.00 | 0.53 | **-0.28** | +0.62 | none | 0.6807 |
+| hulls | 1.15 | 0.62 | -2.67 | +0.91 | P_0 130, P_-1 71 | 0.6813 |
+| hulls | 1.30 | 0.69 | -10.1 | +1.12 | P_-1 774, P_0 771, P_-1/2 395 | 0.6813 |
+
+Reading:
+* With the tight hull domains the min construction is clean: **v >= u everywhere it is defined**, up to the uniform
+  offset. The top of supp(v - b) on the centre column is h to grid resolution.
+* But coverage is only 53%. The big Ford pieces (P_0, P_-1, P_-1/2, Y_0) have patches much larger than the hull of
+  their contact vertices: the patches are cusped Apollonian triangles reaching far past the vertex triangle.
+* Any enlargement large enough to cover them makes the big pieces undercut their neighbours: P_0 above the
+  Y_0/P_0 crease; P_-1 inside P_0's region near (0.39, 0.56).
+* **So v_d needs the true patch outlines of the big Ford pieces**, i.e. LPS's Apollonian curves (1/3-Bezier
+  recursion), with L10's cusp data at S(a) (L10 2.3). Generic dilations do not work, and the data rules out the
+  cheap shortcut.
+
+## 13. v_d from L10's exact contact chains: end-to-end check on the corner-free window
+
+`ustar/vdchain4.py` (`vdchain4_3_{4,8}.json`, plot `vd_chain.png`; earlier stages `vdchain.py` .. `vdchain3.py`).
+Window xi in [0.2, 0.5], eta in [0.15, 0.7], W = 4800, units 1/L. Everything is model-only: L10's l10core for the
+seam and Ford pieces, my exact-branch wall solver for both wall families. No data enters the construction.
+
+Domains (v = min over the domains containing x):
+* **Ford P_a, Y_a** (Farey depth <= d = 3 in [-1, 0], plus the integer pieces): the polygon S(a) -> z_{a,c} over the
+  Farey-neighbour chains of a on both sides, down to D past the parents.
+  * P_0 also passes through its left-wall-family contacts, down to the corner (0, h), and the band edge eta = h.
+  * P_-1 passes through its left-wall contacts and its wall touch (0, 0.3232).
+  * Y_-1 and Y_0 pass through their top-wall touches.
+* **Acute gaps:** every P-side and Y-side Farey contact triangle (z_am, z_mb, z_ab) down to depth d + D with diameter
+  > 3e-4. Piece = min of the three parents.
+* **Wall families** (left wall on [-1, 0], top wall on [-1, 0], depth 4):
+  * piece domain = triangle (wall touch, contact with parent a, contact with parent b);
+  * gap = contact triangle with the min of the three.
+* **Seam gaps** at depth d: the polygon S(a) -> P_a chain -> z_ab -> P_b chain -> S(b) -> seam arc back to S(a), and
+  its Y-side mirror. Piece = min(P_a, P_b, Y_a, Y_b).
+  * **L10's (G3) disc of radius 2.17 (dX + dY) is NOT usable as a domain.** It is a valid enclosure, but it spills
+    into the neighbouring Ford patches, where min(P_a, P_b, Y_a, Y_b) undercuts u by up to 12.6/L (113k cells,
+    vdchain3).
+* **Band** on eta >= h.
+
+Results:
+
+| stage | D | coverage | min (v - u) | undercut cells (< -1) | (W) margin | top supp(v - b), centre |
+|---|---|---|---|---|---|---|
+| Ford + acute gaps (vdchain) | 4 / 8 | 0.941 / 0.918 | -0.89 / -0.28 | 0 / 0 | 0.94 / 0.93 | 0.68132 |
+| + left-wall family (vdchain2) | 4 / 8 | 0.992 / 0.969 | -0.89 / -0.28 | 0 / 0 | 0.94 / 0.93 | 0.68132 |
+| + top wall, depth-d seam discs (vdchain3) | 4 / 8 | 1.000 / 1.000 | -12.6 / -12.6 | 112819 (all in discs) | 0.97 | 0.68132 |
+| **+ seam-gap polygons (vdchain4)** | 4 / 8 | **0.9997 / 0.9997** | **-0.37 / -0.37** | **0** | **0.937 / 0.935** | **0.68132** |
+
+The uniform finite-size offset is about -0.28 (q01 = -0.279); median v - u = -0.18; q99 = +3.98, attained in the
+gasket gaps, where v is the min of the three parents and sits above u, as it may.
+
+(W) margin = fraction of covered cells where the active piece is more than 2 grid cells inside its own domain, or a
+tied piece is.
+
+**Reading.** With L10's exact contact chains as domains, the min construction built from the model alone:
+* reproduces the verified identity on the whole window, to the uniform O(1/L) offset;
+* has no undercut anywhere;
+* has 99.97% coverage; the only uncovered cells are at the window corner (0.20, 0.158), next to the [-2, -1] interval,
+  which is not built;
+* puts the top of supp(v - b) at h on the centre column, to grid resolution.
+
+This is the end-to-end numerical check of L10's construction the orchestrator asked for.
+
+Not yet a proof. The polygon edges are straight between consecutive contacts, which is exact only up to the
+acute-gap triangles (G1). Condition (W) is not certified exactly (93.5% of cells have the interior margin; the rest
+are on domain boundaries, where Lemma M' needs a tied interior witness). The corners and the [-2, -1] side are
+outside the window.

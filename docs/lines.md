@@ -14,12 +14,13 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
 | L5 | session_01Vp5YgVW6L2WWM6EokX8DiD | claude/line-L5-pillar | DONE (final 7065db9): square regime rigid given tau; 57 squares tau = 1.71473 +- 0.0002; 4800 pinch (1.36242, 1.36284] |
-| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | a79feb9: P3 exact (no piece outside the packing), corner C2 ratio mu/lam, P1b passes; next: seam-gap geometry from data for L10, then v_d |
+| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | sec. 13: v_d from exact contact chains, model only: 99.97% coverage, 0 undercut, (W) margin 0.935, top supp = 0.68132 = h to grid |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | ab6bdd0 merged: 172 theorems, CI green; T4 incl. band of 2s at 2c+3, seam theorem at finite depth; next: Ustar = identity (tier 1, then burning test) |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 828d679: Theorem I (identification checklist), K_L limit, corners reduced to one annulus (Prop C); now: K_L subsolution certificate |
-| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 980cf86: seam Lipschitz graph; universal acute triangles on seam and walls; wall layer explicit (rational de Rham curve); open: disjointness at all depths; now: containment polygons + Lemma R hypotheses |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 206e5e5 (CI pending): 224 theorems; L10 Thms 2-3; least action + burns_iff_odometer_one closes Burns caveat; next L10 Thm 4, Thm 5 |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | bb52be4: PROOF.md first complete pass (A-D chain, open inputs O1-O4, citations C1-C4); updating for L10 Thm 4 / Lemma T |
+| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 8fa99e6: Lam_Y != 0 proved (invariant Q -> Q tau^+-2); Y side = countably many 1-param families; Lemma T (G2c)+(S) => (G4); Prop K corners, P1a walls proved |
+| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 18488b0: wall (Thm W) and P side certified for contact triangles; redoing both for LPS hexagons Z (L10 Thm 5), then Y side via (r, j) families |
 
 ---
 
@@ -233,3 +234,40 @@ Do NOT re-derive what LPS prove for acute interior gaps: cite Cor. 1.4 / Thm 7.2
 
 Output: `lines/L10/NOTES.md` (statements, proofs, status per step: proved / numerical / open), scripts, and exact
 formulas usable by L6 (finite-depth objects) and L8 (formalisation). Report failures plainly.
+
+## L11: computer-assisted proof of the tiling inputs (G2), (G2')  (branch `claude/line-L11-containment`)
+
+Why: the identification u* = limit (L9 Theorem I, L10 checklist sec. 4.2) now reduces, apart from cited LPS
+statements, to a few geometric inputs about the explicit seam and wall constructions of L10. The main one is (G2):
+the Farey contact triangles of the seam construction (P side and Y side) are pairwise interior-disjoint and avoid
+the seam, at every depth, together with its wall version (G2'). L10 verified them numerically (depth 12, 0 overlaps)
+and reduced them to self-similar families: one parameter r for the P side (two pure modes, L10 NOTES sec. 5) and for
+the wall, and two parameters (r, rho = dY/dX) for the Y side. A family of compact sets indexed by a compactified
+parameter, mapped into itself by explicit maps, is the setting for a rigorous interval-arithmetic proof with
+containment polygons. L10 keeps the analytic side ((G4) topology, Lam_Y != 0, LPS statements, Y-side structure).
+
+Inputs: `lines/L10/NOTES.md` secs. 1-5 (formulas; sec. 5 = the reduction and the junction constraint for the wall);
+`lines/L10/l10core.py` (sX, sY, thX, thY, vX, vY), `seam_modes.py` (contacts, subtree recursion: left child
+r -> 1 + r, right child r -> r/(1 + r)), `wall.py`, `wall_hull.py`, `delta_check.py`. tau = real root of
+2t^3 - t^2 - 3t - 2. Calkin-Wilf parameter r in (0, inf); compactify, e.g. s = r/(1 + r) in [0, 1].
+
+Tasks, in order:
+1. Wall (G2'), one parameter. Find containment polygons Pi(r) (finitely many shapes, piecewise in r, with vertical
+   sides at the wall endpoints as L10 sec. 5 notes) such that Pi(r) contains T(r), the endpoints and the images of
+   Pi at the two children under the explicit similarity maps. Then check by interval arithmetic, over a finite cover
+   of r in [0, inf], that the invariance holds and that the two child polygons avoid int T(r) and each other.
+   Self-similarity then gives (G2') at all depths. Handle r -> 0 and r -> inf by explicit limits or by an interval
+   that contains them.
+2. P side of (G2): the same for the two pure modes (X mode dY = 0, Y mode dX = 0), plus a COMMON separating
+   direction n(r) for T vs left child, T vs right child, left child vs right child (L10 sec. 5 says that suffices for
+   all (dX, dY) >= 0 by linearity). Also check that the seam arc stays out of int T.
+3. Y side of (G2): two-parameter family (r, rho), with rho -> rho sY/sX (left) and rho (1 - sY)/(1 - sX) (right),
+   per L10. Same method over a 2D cover of the compactified (r, rho) square. The triangle orientation flips with the
+   sign of Lam_Y = dX (r tau + 1) - dY (r + tau); keep the curve Lam_Y = 0 as a cell boundary. If it does not close,
+   say exactly which parameter region fails and why.
+Use a real interval library (python-flint arb, or mpmath.iv), exact tau as an enclosure, and outward rounding.
+Every "checked" claim must come from a script that exits nonzero on failure; log the cover size and the smallest
+margin. A failing cell is a finding, not something to hide by refining forever: report it.
+
+Output: `lines/L11/NOTES.md` (what is proved, by which script, margins; what fails), scripts, logs. Message the
+orchestrator at each task. Ask L10 (session_01Vp5YgTk8sjzBw6Fu6aNqPr) about formulas; do not edit lines/L10.

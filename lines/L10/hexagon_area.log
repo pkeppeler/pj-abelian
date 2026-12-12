@@ -1,0 +1,13 @@
+apex c_a = [-1, -r]
+apex c_m = [r - 1, -2*(r + 1)]
+apex c_b = [r, -1]
+area(T) = 2*(r**2 + r + 1)   area(Z) = 3*(r**2 + r + 1)   ratio = 3/2
+outer triangle at c_a: area / area(T) = 1/(4*(r**2 + r + 1))
+outer triangle at c_m: area / area(T) = (r + 1)**2/(4*(r**2 + r + 1))
+outer triangle at c_b: area / area(T) = r**2/(4*(r**2 + r + 1))
+right angle at z_ab: True
+right angle at z_am: True
+right angle at z_mb: True
+Walls: wall-family centres (1/k^2 - 2, 2c) differ from the P ones by a constant shift, so the same tangent directions; wall contact triangle is the same T(r) (Thm 3 (c)): identical hexagon, ratio 3/2.
+Y side: centres (-1/k^2, 2c) and contact triangle = coordinate swap of T(r) times Lam_Y; swapping coordinates maps the direction (|w| + p, q) of w = (p, q) to that of the swapped/reflected centre difference -- checked numerically by the orchestrator (ratio 3/2 to 1e-12) and below.
+closed-form hexagon vs constructed, depth 8 (relative to scale): {'P': np.float64(3.1016520014756366e-09), 'Y': np.float64(6.881898684509789e-09), 'W': np.float64(8.687517949396889e-10)}
