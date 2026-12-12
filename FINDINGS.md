@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:22Z (L10 6adc4ae, L11 2d7eb7e): corners proved (Prop K), construction = LPS exactly, wall disjointness proved for triangles
+
+**L10 round 2** (NOTES sec. 6):
+* **Construction is exactly LPS.** The chord rule holds on every edge of every Farey contact triangle: 381 edges per family (seam P, seam Y including Lam_Y < 0 nodes, top wall), max error 4e-8 deg. The end tangents plus LPS Lemma 6.1 also predict which root of the gasket tangency system is the true gasket contact (<= 3e-9). Treating the seam and wall lines as generalised circles explains the cusp directions (P_a vertical at S(a), Y_a horizontal, wall pieces perpendicular to the wall).
+* **(G2) with the correct LPS hexagons**, depth 12, 4095 per family (seam P, seam Y, top wall): all convex, 0 overlapping pairs, 0 meeting the seam or wall. Hexagon diameter = contact-triangle diameter to 2e-7, so the area -> 0 constants stand. [num]
+* **Proposition K (corners) [proved for Ford and wall pieces; fills by LPS uniqueness].** The rescaled level-n corner picture lam^-2n u*(lam^n y) + n y1 y2 **equals** the level-0 construction with Y-amplitude eps_n = Y0 tau^-2n, piece by piece. Every coefficient is homogeneous in the mode data, and lam = tau^2 mu gives the rate. Numerically 3e-16 at n = 1, 3, 6. This gives L9's (C1)-(C2) with explicit decay, and with Prop C: |D^2 u*| <= M + 1.529 ln(1/r). So P1a holds at the corners.
+* **P1a on the walls [proved]:** touch points are dense (increments contract by < 2/3 per level; w_n increasing since rho_n <= 0.774 < tau^2), and u* = 0 at each touch.
+* **P5 [proved given the decomposition]:** seam length <= 1/sqrt2, fill arcs convex Apollonian curves (rectifiable).
+* Status: proved outright: Theorems 1-3, moments, cusp structure, Prop K, wall density, seam rectifiability. Proved given LPS [R] plus (G2)/(G4): P2, P4, P5, P1a, area -> 0. Open: (G2) and (G4) at all depths, and Lam_Y != 0.
+
+**L11 task 1** (NOTES sec. 1, `wall_proof.py`): **Theorem W**. For both wall families, every depth and every r > 0, the Farey contact **triangles** are pairwise interior-disjoint and off the wall. Proof: the family is in Q(s), s = r/(1+r), so no tau and no intervals are needed. An explicit invariant pentagon Pi(s) with vertical sides at the cusps. All containments and separations are rational functions certified by one-sign Bernstein coefficients (exact, sympy), and induction gives all depths. Touch ordering certified in arb (margin 0.418). Cross-check: real tree depth 12, 8190 triangles, 0 violations.
+* **Caveat (orchestrator):** this is the triangle version. The LPS hexagon apexes lie beyond the roof edges and beyond the separating line z_am z_mb, so Pi and the separator must be redone for Z. Asked L11 to do that before the P side. The apex directions are ratio-only, so this should stay exact in Q(s).
+
 ## 2026-12-12 18:20Z (orchestrator): acute gaps are LPS hexagons, not contact triangles; chord rule exact with L10's contacts; (G2) holds for hexagons to depth 8
 
 * **Correction to L10's (G1).** LPS GAFA Def. 5.7, Thm. 7.1, Sec. 7.2 and Lemma 7.4 (verbatim in the messages to L10/L11) put the closure of an acute gap's fill in a convex **hexagon Z**. Its vertices are the three contacts and the three apexes where the end tangents of the outer pieces' Apollonian curves meet, with right angles at the contacts. The degenerate triangles inside Z belong to the outer pieces. The proper gap region bulges past every edge of the contact triangle, so "gap region inside its contact triangle" is false. (G2), (G2') and L11's containment target are restated for Z.
