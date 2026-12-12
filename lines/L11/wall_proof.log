@@ -1,0 +1,75 @@
+Part 1: exact normalisation from L10 sec. 3.1 formulas
+  ok   z_ab = (1/(1+r), 1)
+  ok   z_am = A_L(z(1+r)), A_L(p) = sW p, child ratio 1 + r
+  ok   z_mb = A_R(z(r/(1+r))), A_R(p) = (sW, 0) + (1 - sW) p, child ratio r/(1+r)
+  ok   Calkin-Wilf child ratios
+  ok   sW = (2 - s)/3
+  ok   left child s_L = 1/(2 - s)
+  ok   right child s_R = s/(1 + s)
+  ok   s_L - 1/2 = -s/(2*(s - 2)) >= 0 on [0,1]  (children stay in (0,1))
+  ok   1 - s_L = (s - 1)/(s - 2) >= 0 on [0,1]  (children stay in (0,1))
+  ok   s_R = s/(s + 1) >= 0 on [0,1]  (children stay in (0,1))
+  ok   1/2 - s_R = -(s - 1)/(2*(s + 1)) >= 0 on [0,1]  (children stay in (0,1))
+  ok   z_am = ((1-s)/3, (2-s)/3)
+  ok   z_mb = (1 - s/3, (1+s)/3)
+  ok   Z = z_ab
+Lemma W (for every s in (0,1)): (i) Pi(s) convex, CCW; (ii) T(s), A_L Pi(s_L), A_R Pi(s_R) subset Pi(s);
+  (iii) line z_am z_mb has z_ab strictly on its left and both child pentagons on its closed right;
+  (iv) A_L Pi(s_L) in {x <= sW}, A_R Pi(s_R) in {x >= sW}; (v) T(s) in {y > 0}.
+(i) convexity: orient of consecutive vertex triples
+  ok   orient(V0,V1,V2) = s/2 >= 0 on [0,1]
+  ok   orient(V1,V2,V3) = s**2/2 >= 0 on [0,1]
+  ok   orient(V2,V3,V4) = s**2 - s + 1 >= 0 on [0,1]
+  ok   orient(V3,V4,V5) = (s - 1)**2/2 >= 0 on [0,1]
+  ok   orient(V4,V5,V6) = -(s - 1)/2 >= 0 on [0,1]
+(ii) containment: orient(edge, point) >= 0 for the 5 edges of Pi(s)
+  ok   T vertex 0 = [1/3 - s/3, 2/3 - s/3]: -(s - 2)/3, s*(s + 2)/6, 2*(s**2 - s + 1)/3, identically 0, (s - 1)**2/6
+  ok   T vertex 1 = [1 - s, 1]: 1, s**2/2, identically 0, identically 0, (s - 1)**2/2
+  ok   T vertex 2 = [1 - s/3, s/3 + 1/3]: (s + 1)/3, s**2/6, identically 0, 2*(s**2 - s + 1)/3, (s - 3)*(s - 1)/6
+  ok   A_L Pi(s_L) vertex 0 = [0, 0]: identically 0, s/2, (s**2 - s + 2)/2, (s - 1)**2/2, identically 0
+  ok   A_L Pi(s_L) vertex 1 = [2/3 - s/3, 0]: identically 0, s*(s + 1)/6, (2*s**2 + s + 2)/6, (2*s**2 - 5*s + 5)/6, (s - 2)*(s - 1)/6
+  ok   A_L Pi(s_L) vertex 2 = [2/3 - s/3, 1/6]: 1/6, s*(s + 1)/6, (s**2 + 1)/3, (s**2 - 2*s + 2)/3, (s - 2)*(s - 1)/6
+  ok   A_L Pi(s_L) vertex 3 = [1/3 - s/3, 2/3 - s/3]: -(s - 2)/3, s*(s + 2)/6, 2*(s**2 - s + 1)/3, identically 0, (s - 1)**2/6
+  ok   A_L Pi(s_L) vertex 4 = [0, 1/6 - s/6]: -(s - 1)/6, s/2, (2*s**2 - 2*s + 3)/3, (s - 1)**2/3, identically 0
+  ok   A_R Pi(s_R) vertex 0 = [2/3 - s/3, 0]: identically 0, s*(s + 1)/6, (2*s**2 + s + 2)/6, (2*s**2 - 5*s + 5)/6, (s - 2)*(s - 1)/6
+  ok   A_R Pi(s_R) vertex 1 = [1, 0]: identically 0, identically 0, s**2/2, (s**2 - s + 2)/2, -(s - 1)/2
+  ok   A_R Pi(s_R) vertex 2 = [1, s/6]: s/6, identically 0, s**2/3, (2*s**2 - 2*s + 3)/3, -(s - 1)/2
+  ok   A_R Pi(s_R) vertex 3 = [1 - s/3, s/3 + 1/3]: (s + 1)/3, s**2/6, identically 0, 2*(s**2 - s + 1)/3, (s - 3)*(s - 1)/6
+  ok   A_R Pi(s_R) vertex 4 = [2/3 - s/3, 1/6]: 1/6, s*(s + 1)/6, (s**2 + 1)/3, (s**2 - 2*s + 2)/3, (s - 2)*(s - 1)/6
+(iii) separation of T from the children by the line through z_am, z_mb
+  ok   orient(z_am, z_mb, z_ab) = 4*(s**2 - s + 1)/9 > 0 on (0,1)  (T nondegenerate, on the left)
+  ok   A_L Pi(s_L) vertex 0: -orient = (2*s**2 - 5*s + 5)/9 >= 0
+  ok   A_L Pi(s_L) vertex 1: -orient = 1/3 >= 0
+  ok   A_L Pi(s_L) vertex 2: -orient = 2/9 >= 0
+  ok   A_L Pi(s_L) vertex 3: -orient = identically 0 >= 0
+  ok   A_L Pi(s_L) vertex 4: -orient = 2*(s**2 - 2*s + 2)/9 >= 0
+  ok   A_R Pi(s_R) vertex 0: -orient = 1/3 >= 0
+  ok   A_R Pi(s_R) vertex 1: -orient = (2*s**2 + s + 2)/9 >= 0
+  ok   A_R Pi(s_R) vertex 2: -orient = 2*(s**2 + 1)/9 >= 0
+  ok   A_R Pi(s_R) vertex 3: -orient = identically 0 >= 0
+  ok   A_R Pi(s_R) vertex 4: -orient = 2/9 >= 0
+(iv) children on either side of x = sW
+  ok   left vertex 0: sW - x = -(s - 2)/3 >= 0
+  ok   left vertex 1: sW - x = identically 0 >= 0
+  ok   left vertex 2: sW - x = identically 0 >= 0
+  ok   left vertex 3: sW - x = 1/3 >= 0
+  ok   left vertex 4: sW - x = -(s - 2)/3 >= 0
+  ok   right vertex 0: x - sW = identically 0 >= 0
+  ok   right vertex 1: x - sW = (s + 1)/3 >= 0
+  ok   right vertex 2: x - sW = (s + 1)/3 >= 0
+  ok   right vertex 3: x - sW = 1/3 >= 0
+  ok   right vertex 4: x - sW = identically 0 >= 0
+(v) T above the wall
+  ok   T vertex 0: y = -(s - 2)/3 > 0 on (0,1)
+  ok   T vertex 1: y = 1 > 0 on (0,1)
+  ok   T vertex 2: y = (s + 1)/3 > 0 on (0,1)
+Part 2: integer touches strictly increasing (arb, 200 bits)
+  ok   2t^3 - t^2 - 3t - 2 has exactly one real root
+  ok   7l^3 - 10l^2 + 11l - 4 has exactly one real root
+  tau in [1.714805916733986472570808927716151993288683380817814443458 +/- 2.87e-58], lam in [0.5199592250367744537682132707611221153684927201431497856698 +/- 7.64e-59], mu in [0.1768232388194927157739852010151505942285492660260238472482 +/- 3.86e-59]
+  ok   lam > mu: lam - mu in [0.3431359862172817379942280697459715211399434541171259384216 +/- 9.04e-59]
+  ok   tau X0 (1-lam) - Y0 (1-mu)/tau in [0.417796912474832106149406207496901170107648810859327644940 +/- 5.69e-58] > 0  => top-wall touches w_n strictly increasing
+  ok   X0, Y0 > 0, lam, mu < 1 => left-wall touches v_n = (tau X(n) + Y(n)/tau)/2 strictly increasing
+Part 3 [num]: real wall tree vs the pentagons (touch seeds from float64 tau, lam; tree in exact rationals)
+  ok   8190 real contact triangles (depth 12, two unit intervals), each inside every ancestor pentagon (exact rational test, no tolerance): 0 violations
+RESULT: ALL CHECKS PASSED
