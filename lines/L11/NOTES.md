@@ -284,3 +284,27 @@ Consequence (induction as in sec. 3.6): Y-side hexagons of distinct triples have
 depths, and no seam point lies in the interior of any of them. NOT yet certified for the Y side: the strict version
 (1a) (closed disjointness for non-adjacent pairs, "intersection lies on the common tangent ray" for adjacent ones)
 and the side region (2) {eta < f(xi)}; nor (alpha_Y), (beta3) of L10's Lemma G.
+
+### 3.8 Contact injectivity (II) on the Y side  [partial: 106 of 108 relations]  (`ystrict_proof.py`, log `ystrict_proof.log`)
+
+Route agreed with the orchestrator/L10: fills meet dZ only at their contacts, so interior-disjointness (3.7) plus
+(II) "contacts of distinct Farey pairs are distinct points" gives the fill-level statement. (II) follows from four
+strict point facts at every node mu (contacts z = z_ab(mu), z_am, z_mb; grandchild contacts g):
+(S1) z strictly outside U_L and U_R; (S2) z_am strictly outside U_R, z_mb strictly outside U_L; (S3) the four g strictly
+inside U_mu; (S4) left g strictly outside U_R, right g strictly outside U_L. (Ancestor/descendant pairs by S1; pairs in
+different subtrees: depth 1 by S2, depth 2 by S4, deeper ones lie in int U(grandparent) by S3, which misses U_R.)
+They are certified only on the REAL parameter set: Q = rho (r+tau)/(r tau+1) takes the values rho_0 tau^(2j) (L10
+Thm 4), i.e. the 2D regions Q <= rho_0/tau^2, Q >= rho_0 tau^4 and the curves Q = rho_0, rho_0 tau^2 (near Q = 1
+S1 genuinely fails: z_ab = z_am = z_mb at Lam_Y = 0). Strict 2D criterion (bern2.Cert2.positive): all Bernstein
+coefficients >= 0 and positive edge/corner coefficients on every real edge; s = 0, 1 and q = 0, 1 are not real.
+Observation (exact): the curve Q = rho_0/tau^2 coincides with the transition curve L4.
+
+Result: 106 of 108 relations certified. **Two fail**, mirror images of each other: S3 for the right child's z_mb in band
+1 (s -> 0, i.e. r -> 0) and for the left child's z_am in band 18 (s -> 1). Diagnosis [num]: as s -> 0 the grandchild
+contact converges to the fan centre v = S(b) of U_mu, and its direction from v appears to approach the boundary of the
+exterior wedge at one value w* of the band coordinate; every certificate tried (single fan triangle, two adjacent
+triangles, "inside all outer edges and outside W") has margin -> 0 near (s, w) = (0, w*). Not resolved; candidates:
+an asymptotic expansion in s at that corner, or replacing S3 for these two grandchildren by a different
+interior statement (e.g. at the great-grandparent).
+Unit intervals for (II): the three contacts of I_n are strictly inside the open 135-degree cone at S(-n-1) and
+strictly outside the closed one at S(-n) [num: margins 0.078, 0.0069]; not yet certified in the script.

@@ -104,3 +104,64 @@ class Cert2:
         if d >= self.maxdepth: return False
         m = (s0 + s1) / 2
         return self._rec(mats, ds, dw, Mw, s0, m, d + 1) and self._rec(mats, ds, dw, Mw, m, s1, d + 1)
+
+    # ---------------------------------------------------------------- strict version
+    def positive(self, p, s0=F(0), s1=F(1), w0=F(0), w1=F(1), open_edges=frozenset()):
+        """p > 0 on the box [s0,s1] x [w0,w1] minus the global edges listed in open_edges, a subset of
+        {('s',0), ('s',1), ('w',0), ('w',1)} (meaning s = 0, s = 1, w = 0, w = 1 of the UNIT square are not
+        required). Criterion on each leaf: all Bernstein coefficients >= 0 (exact zeros allowed), some coefficient
+        > 0, and for every required (closed) edge of the leaf its edge row/column has a positive coefficient and
+        every required corner has a positive corner coefficient. This implies p > 0 on the required set
+        (Bernstein basis functions are positive on the open box and on the open edges)."""
+        p = reduce(p)
+        self.polys += 1
+        if p.is_zero(): return False
+        ds, dw, comps = components(p)
+        mats = []
+        for comp in comps:
+            A = fmpq_mat(ds + 1, dw + 1)
+            for (i, j), c in comp.items(): A[i, j] = c
+            mats.append(A)
+        Mw = mono_to_bern(dw, w0, w1) if dw > 0 else None
+        req_w0 = not (w0 == 0 and ("w", 0) in open_edges)
+        req_w1 = not (w1 == 1 and ("w", 1) in open_edges)
+        return self._prec(mats, ds, dw, Mw, s0, s1, req_w0, req_w1, open_edges, 0)
+
+    def _prec(self, mats, ds, dw, Mw, s0, s1, rw0, rw1, open_edges, d):
+        Ms = mono_to_bern(ds, s0, s1) if ds > 0 else None
+        Bs = []
+        for A in mats:
+            B = A
+            if Ms is not None: B = Ms * B
+            if Mw is not None: B = B * Mw.transpose()
+            Bs.append(B)
+        sgn = [[0] * (dw + 1) for _ in range(ds + 1)]
+        ok = True; mn = None
+        for i in range(ds + 1):
+            for j in range(dw + 1):
+                c = [Bs[k][i, j] for k in range(3)]
+                if all(x == 0 for x in c): continue
+                v = sum((arb(int(x.p)) / int(x.q)) * TPOW[k] for k, x in enumerate(c) if x != 0)
+                if v > 0:
+                    sgn[i][j] = 1; lo = float(v.lower()); mn = lo if mn is None else min(mn, lo)
+                else:
+                    ok = False; break
+            if not ok: break
+        rs0 = not (s0 == 0 and ("s", 0) in open_edges)
+        rs1 = not (s1 == 1 and ("s", 1) in open_edges)
+        if ok:
+            ok = any(any(row) for row in sgn)
+            if rs0: ok = ok and any(sgn[0][j] for j in range(dw + 1))
+            if rs1: ok = ok and any(sgn[ds][j] for j in range(dw + 1))
+            if rw0: ok = ok and any(sgn[i][0] for i in range(ds + 1))
+            if rw1: ok = ok and any(sgn[i][dw] for i in range(ds + 1))
+            for (ri, rj, ii, jj) in ((rs0, rw0, 0, 0), (rs0, rw1, 0, dw), (rs1, rw0, ds, 0), (rs1, rw1, ds, dw)):
+                if ri and rj: ok = ok and sgn[ii][jj] == 1
+        if ok:
+            self.cells += 1
+            if mn is not None: self.minpos = mn if self.minpos is None else min(self.minpos, mn)
+            return True
+        if d >= self.maxdepth: return False
+        m = (s0 + s1) / 2
+        return (self._prec(mats, ds, dw, Mw, s0, m, rw0, rw1, open_edges, d + 1) and
+                self._prec(mats, ds, dw, Mw, m, s1, rw0, rw1, open_edges, d + 1))
