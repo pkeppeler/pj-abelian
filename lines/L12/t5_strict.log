@@ -1,0 +1,7 @@
+[1] 50 digits: L10 rule vs de Rham closed form at 16380 Farey points (depth <= 12, c in [-4,0]): max err 2.67e-51
+[2a] l10core.Seam(D=14).at(c) (S_xi, S_eta) vs closed form at 16388 Farey points in [-4,0]: max err 1.67e-16
+[2b] L6 ustar/seam.py seam_data(N=6, depth=6) (S_xi, S_eta) vs closed form at 385 Farey points in [-6,0]: max err 1.11e-16
+[3] Hankel rank 2; recovered (tr,det) of L0, L1, L0L1 match alpha U, beta U^T up to 1.7e-16
+[4] y(M) - y(Bezier point with tangent (1,1)) = a*sqrt(b)*(2*sqrt(a)*sqrt(b) + a + b - 1)/(sqrt(a) + sqrt(b))**2;  on the family it vanishes iff sqrt(ab) = 0
+    (sqrt a + sqrt b)^2 - 1 = sqrt(ab) + (a + b + sqrt(ab) - 1): identity check True
+PASS
