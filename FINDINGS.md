@@ -53,6 +53,21 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 17:15Z (L2 final, 9c10714): exact-contact seam points; L2 stopped
+
+* (Measured) `lines/L2/seam_points_exact.json`: 41 points at W = 7200 (q <= 8) with an exact-contact pairing rule
+  (sub-pieces >= max(100, 3q^2 + 20) cells; contact point within 3 cells of both pieces; among exactly touching pairs,
+  |gap| L^2 < 1e-3, take the one whose smaller piece is largest). Each point records the pairing, contact multiplicity
+  and shift from the old pairing. Simpler rules failed ("smallest |gap|" is arbitrary among exact pairs and picked
+  fragments 33-48 cells away).
+* (Measured) Exact contacts are generic, not unique: multiplicity > 1 for 35 of 41 points (up to 8). Versus the old file:
+  median shift 2 cells, 24 of 41 moved >= 1 cell, largest 24 / 20 / 15 cells (-5/8, -1/7, -3/4 and -1/8).
+* (Measured, [-1, 0] at 7200, final rule) theta_X = 0.63213 (model 0.631650), theta_Y = 0.36836 (0.368350),
+  I_X/X = 1.71443 at c = 0 and 1.71528 at c = -1 (tau 1.714806), beta = 0.188932 (0.188939): all within 5e-4.
+* L7's thin intervals (43 X/Y intervals spanning 20-85 cells, q <= 8): theta moves by up to 0.56 between pairings
+  (e.g. [-1/7, -1/8] Y: 0.111 -> 0.671, model 0.338). With the exact rule 3 remain outside [0, 1]. Verdict: unresolved at
+  this resolution; no evidence against the model.
+
 ## 2026-12-12 17:10Z (L6 3a771e7, NOTES 7.4): wall family consistent on [-1, 0]; the integer wall law is selected
 
 * (Numerical, exhaustive branch search, robust nested 1-D root finding) With the exact integer wall law, the top-wall
