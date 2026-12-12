@@ -53,6 +53,16 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 (L6 status, a82cedb): bracket summary
+
+* (Proved per W) K_L certificates now W = 50..300: cap >= 101 / 135 / 202 rows at W = 150 / 200 / 300 (measured 103 /
+  137 / 205). Continuum K_L: h_L = 0.6708 +- 1e-4 (W = 100..300 agree) -> ratio >= 1.3417 (limit step numerical).
+  Proved for all W: ratio <= sqrt 2. Bracket: **1.3417 <= ratio <= 1.4142** (lower end per-W rigorous, limit numerical).
+* (Numerical) h^2 + beta^2 = 1/2 in every L6 model, so each relaxation's cap deficit is exactly its crease shift
+  (K_L: beta = 0.2235 vs 0.1889).
+* (Failed) No explicit construction beats sqrt 2 (obstructions in L6 NOTES 3.1); quadratic continuum barriers cannot
+  certify anything (a single piece with Hessian outside Gamma-bar has a > 2 or b > 0).
+
 ## 2026-12-12 (L2 final, 498d91d): verdict table; its beta claim superseded
 
 * (Measured, L2) Ford pieces are exact quadratic + Lambda-periodic (Lambda = {v : A v in Z^2}); exact fits (residual
