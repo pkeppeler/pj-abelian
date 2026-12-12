@@ -1,1 +1,3 @@
 guess for 8400x12600 from 7200x10800 ready in 11s
+[W=8400 H=12600 margin 1176] 8400x12600 (quarter 4200x6300): start had 434343 negative cells; 17937083932 topplings; odometer min 0 mean 677.9 max 1302; final range [0,3]; burning test FAIL => NOT the identity (guess overshot); cpu 160.2s (run 162s, total 162s)
+[W=8400 H=12600 margin 1646] 8400x12600 (quarter 4200x6300): start had 435889 negative cells; 26909628563 topplings; odometer min 0 mean 1017.0 max 1727; final range [0,3]; burning test FAIL => NOT the identity (guess overshot); cpu 271.9s (run 274s, total 437s)
