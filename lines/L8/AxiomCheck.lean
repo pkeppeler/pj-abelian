@@ -89,7 +89,13 @@ import SandpileL8
 #print axioms SandpileL8.psi_lip
 #print axioms SandpileL8.lam_mem
 #print axioms SandpileL8.psi_lam
+#print axioms SandpileL8.wall_key
+#print axioms SandpileL8.GW_mul
+#print axioms SandpileL8.GA_mul
+#print axioms SandpileL8.a1W_pos
+#print axioms SandpileL8.wall_recursion
 #print axioms SandpileL8.wall_unique
+#print axioms SandpileL8.levels_eq_lam
 #print axioms SandpileL8.centre_closure
 #print axioms SandpileL8.centre_wall
 #print axioms SandpileL8.switch_ratio_of_seam
