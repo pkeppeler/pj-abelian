@@ -1066,6 +1066,5 @@ units 1/L; quadrant grid, stride 3 / 4). Fractions are of the whole quadrant (xi
   These are the bright acute-gap triangles of vd_full_7200.png, where v is the parents' min.
 * **First LPS gasket level inside each acute gap: not done.** Adding it means building the gasket pieces in every
   acute hexagon (P and Y side, all levels), splitting each hexagon into the child's domain and the three new
-  sub-gaps, and rerunning. That is more than the one-hour budget, so I skipped it per the instruction. Expectation, not measured:
-  the first child should remove most of each gap's excess, since the child's patch fills the bulk of the hexagon
-  and the residual sub-gaps are about x1/4 smaller.
+  sub-gaps, and rerunning. That is more than the one-hour budget, so I skipped it per the instruction. How much it would shrink the
+  overshoot is not measured.
