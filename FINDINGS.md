@@ -2,6 +2,23 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L7 milestone 1): the seam laws reduce to contact conditions
+
+Commit 9bc9670 (lines/L7/algebra.py: 32 sympy asserts re-deriving tau, sigma_X/Y, lambda, mu, beta, ratio cubic).
+* (Derived) The Ford piece formula is not separate input: it is equivalent to gap(P_c, Y_c) = 0 (P and Y pieces at
+  the same c touch), with q_c defined by it.
+* (Derived) The neighbour gap equals -1/(2 ka^2 kb^2) [kb^2 (m - S_a)^2 - ka^2 (m - S_b)^2 - 2 ka^2 kb^2 D C] exactly
+  (m = J(w_a - w_b)/D, D = Farey determinant span 1/(ka kb)), so the Farey law <=> neighbouring Ford pieces touch.
+* (Derived) The envelope (linear part -J int S, constant int S_xi S_eta) telescopes: it holds iff contact points
+  localise onto the seam (S Hoelder).
+* (Derived) Wall law at integer n <=> P_n has rank-one contact with a sheared band xi(xi - n eta + alpha),
+  i.e. circle P_n tangent to the line x = 2 of the packing.
+* (Measured) Tangent pairs (P/Y, P_n/P_n+1, Y_n/Y_n+1, walls) have continuum gap <= 0.4/L at all 19 widths
+  (lattice-exact in 13-72% of cases); walls are one-sided; non-tangent controls converge to finite gaps
+  (P_n/P_n+2: 0.0256 at n = 0, constant from W = 1200 to 7200).
+* So the remaining structural input is "which pieces touch which" (a contact graph), plus minimality lemmas
+  that should turn adjacency into C^1 contact (gap 0). L7 is writing derivation.md.
+
 ## 2026-12-12 (orchestrator + L5): one parameter, both regimes; the square answer
 
 **Derived (orchestrator, sympy-checked), from L5's pillar structure + L3c's I_X/X = tau:**
