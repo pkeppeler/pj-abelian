@@ -1,6 +1,6 @@
 import SandpileL8
 
-/-! Axiom check: one line per theorem that STATUS.md marks proved (see STATUS.md). -/
+/-! Axiom check: one line per theorem that STATUS.md marks proved. -/
 
 #print axioms SandpileL8.pT_neg_of_le_one
 #print axioms SandpileL8.pT_sub
@@ -74,8 +74,12 @@ import SandpileL8
 #print axioms SandpileL8.F_lip
 #print axioms SandpileL8.F_lt
 #print axioms SandpileL8.tree_unique
+#print axioms SandpileL8.law_param
 #print axioms SandpileL8.a1L_eq
 #print axioms SandpileL8.a1R_eq
+#print axioms SandpileL8.nodeP1_frac
+#print axioms SandpileL8.nodeP2_frac
+#print axioms SandpileL8.law_abstract
 #print axioms SandpileL8.node_law_factor
 #print axioms SandpileL8.nodeE_pos
 #print axioms SandpileL8.nodeP1_at
@@ -89,4 +93,3 @@ import SandpileL8
 #print axioms SandpileL8.centre_closure
 #print axioms SandpileL8.centre_wall
 #print axioms SandpileL8.switch_ratio_of_seam
-#print axioms SandpileL8.law_param

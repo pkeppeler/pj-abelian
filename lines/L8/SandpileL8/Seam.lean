@@ -235,7 +235,6 @@ theorem a1R_eq {r tR : ℝ} (hr : 0 < r) (ht : 0 ≤ tR) : a1R r tR = thX (r / (
     exact this.ne'
   unfold a1R thX
   field_simp
-  ring
 
 /-- Factor not vanishing on `[0,1]`. -/
 noncomputable def nodeF1 (r tL tR σ : ℝ) : ℝ := r * σ + r * tR - σ * tL * tR + tL * tR + tR
@@ -243,6 +242,44 @@ noncomputable def nodeF1 (r tL tR σ : ℝ) : ℝ := r * σ + r * tR - σ * tL *
 noncomputable def nodeE (r tL tR : ℝ) : ℝ :=
   2 * r * tL * tR + 2 * r * tL + 2 * r * tR + r + 5 * tL * tR + 2 * tL + 2 * tR + 2
 noncomputable def nodeN (r tL tR : ℝ) : ℝ := (3 * tR + 2) * (r + tL + 1)
+
+/-- Numerator of the parent mean over `(1+r)(tL+1+r)(tR(1+r)+r)`. -/
+noncomputable def nodeA (r tL tR σ : ℝ) : ℝ :=
+  r * σ * tL * (tR * (1 + r) + r) + (σ * (tR * (1 + r) + r) + (1 - σ) * tR * (1 + r)) * (tL + 1 + r)
+
+/-- Numerator of the parent second moment over `2(1+r)(tL+1+r)^2(tR(1+r)+r)^2`. -/
+noncomputable def nodeB (r tL tR σ : ℝ) : ℝ :=
+  r * σ ^ 2 * ((1 + r) * (tL ^ 2 - 1) + 2 * tL ^ 2) * (tR * (1 + r) + r) ^ 2 +
+    (tL + 1 + r) ^ 2 * (2 * σ ^ 2 * (tR * (1 + r) + r) ^ 2 +
+      4 * σ * (1 - σ) * tR * (1 + r) * (tR * (1 + r) + r) +
+      (1 - σ) ^ 2 * (r * (1 + r) * (tR ^ 2 - 1) + 2 * tR ^ 2 * (1 + r) ^ 2))
+
+lemma nodeP1_frac {r tL tR σ : ℝ} (hr : 0 < r) (ha : 0 ≤ tL) (hb : 0 ≤ tR) :
+    nodeP1 r tL tR σ = nodeA r tL tR σ / ((1 + r) * (tL + 1 + r) * (tR * (1 + r) + r)) := by
+  have h1 : (1 + r) ≠ 0 := by linarith
+  have h2 : tL + 1 + r ≠ 0 := by linarith
+  have h3 : tR * (1 + r) + r ≠ 0 := by nlinarith
+  unfold nodeP1 a1L a1R nodeA
+  field_simp
+  ring
+
+lemma nodeP2_frac {r tL tR σ : ℝ} (hr : 0 < r) (ha : 0 ≤ tL) (hb : 0 ≤ tR) :
+    nodeP2 r tL tR σ =
+      nodeB r tL tR σ / (2 * (1 + r) * (tL + 1 + r) ^ 2 * (tR * (1 + r) + r) ^ 2) := by
+  have h1 : (1 + r) ≠ 0 := by linarith
+  have h2 : tL + 1 + r ≠ 0 := by linarith
+  have h3 : tR * (1 + r) + r ≠ 0 := by nlinarith
+  unfold nodeP2 m2L m2R a1L a1R nodeB
+  field_simp
+  ring
+
+/-- The law in terms of numerators, with `k = 1 + r` and the child denominators `u`, `v` as atoms. -/
+lemma law_abstract {r k u v A B : ℝ} (hr : r ≠ 0) (hk : k ≠ 0) (hu : u ≠ 0) (hv : v ≠ 0) :
+    r * (A / (k * u * v)) ^ 2 - (1 - A / (k * u * v)) ^ 2 / r
+        - 2 * (B / (2 * k * u ^ 2 * v ^ 2) - (A / (k * u * v)) ^ 2)
+      = (r ^ 2 * A ^ 2 - (k * u * v - A) ^ 2 - r * k * B + 2 * r * A ^ 2) / (r * (k * u * v) ^ 2) := by
+  field_simp
+  ring
 
 /-- **The parent law factors** (L3c step 2), exactly:
 `law = r * f1 * (E σ - N) / ((tL + 1 + r)^2 (tR (1 + r) + r)^2)`. -/
@@ -255,8 +292,9 @@ theorem node_law_factor {r tL tR σ : ℝ} (hr : 0 < r) (ha : 0 ≤ tL) (hb : 0 
   have h1 : (1 + r) ≠ 0 := by linarith
   have h2 : tL + 1 + r ≠ 0 := by linarith
   have h3 : tR * (1 + r) + r ≠ 0 := by nlinarith
-  unfold nodeP1 nodeP2 a1L m2L a1R m2R nodeF1 nodeE nodeN
-  field_simp
+  rw [nodeP1_frac hr ha hb, nodeP2_frac hr ha hb, law_abstract h0 h1 h2 h3,
+    div_eq_div_iff (by positivity) (by positivity)]
+  unfold nodeA nodeB nodeF1 nodeE nodeN
   ring
 
 lemma nodeE_pos {r tL tR : ℝ} (hr : 0 < r) (ha : 0 ≤ tL) (hb : 0 ≤ tR) : 0 < nodeE r tL tR := by
