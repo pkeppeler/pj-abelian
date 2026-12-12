@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:47Z (L12-lit 37faf9f): de Rham 1947 already contains the Apollonian closed form. LPS Problem 2 is essentially answered in the literature; the project's contribution there is only the identification.
+
+- Source: G. de Rham, "Un peu de mathematiques a propos d'une courbe plane", Elem. Math. 2 (1947) 73-76, 89-97 (GDZ OCR). Read by L12-lit.
+  - Sec. 2 states LPS's centroid rule verbatim.
+  - Sec. 5: the sides of P_n are (2/3^n) times the Stern-Brocot vectors, and the y-components are Stern's sequence.
+  - Sec. 6: the tangent slope is the continued fraction of the binary run lengths, with explicit series for x(t), y(t).
+  - Sec. 7 names Minkowski's ?.
+  - Sec. 4: radius of curvature 0 at dyadic vertices; "no arc is analytic".
+  - Sec. 5(l): the 1/log bound on the tangent modulus.
+  - The 1959 paper adds curvature 0 a.e. and singular coordinates.
+  - Northshield (Monthly 2010) has the discrete ?^{-1}(k/2^n) = s(k)/s(2^n + k) and does not cite de Rham.
+- LPS cite Paoletti; Paoletti does not cite de Rham. No one found has noticed that LPS's Problem 2 is answered by de Rham 1947 secs. 6-8.
+- **Re-grading of L12 tasks 1-3 and our 19:47Z observation: known, except**
+  - the explicit statement "LPS Apollonian curves = de Rham's 1947 curve (affine images)", which LPS did not notice;
+  - the s(2j+1) partial-sum form of y(t), and the (q + q') 3^-n arc-length lemma: both immediate from de Rham sec. 5, but not written out;
+  - "+inf curvature at a.e. tangent direction": a one-line corollary of de Rham 1959 Thm IV.
+- Still candidates for genuinely new (pending lit items c-e): L12 secs. 4-5, the seam. Each seam coordinate is the arclength-vs-tangent-slope of a member of the family a + b + sqrt(ab) = 1 with a/b = tau^2, and dX ⊥ dY. These are statements about the sandpile seam, which is the project's own object, so prior work on them is unlikely, but the curve family may be de Rham 1957.
+
 ## 2026-12-12 21:46Z (L12 c8ce682): the seam as a de Rham curve, made strict; the family is forced
 
 - Status: proved by L12, not refereed. Scripts `t4_seam.py`, `t5_strict.py` and `t6_family_regularity.py` rerun by the orchestrator from a clean copy: all PASS.
