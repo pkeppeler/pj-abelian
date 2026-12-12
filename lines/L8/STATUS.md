@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 108 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 111 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -79,6 +79,16 @@ gives `t = F(t_L, t_R)`. `tree_unique` gives `t = tau` everywhere. This is now a
 admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The composition into a single
 "tree of intervals" theorem is not yet written as one Lean statement. The three pieces are proved separately.
 
+## Phase C, composed (`SandpileL8/Tree.lean`): proved
+
+| theorem | content | hyp |
+|---|---|---|
+| `child_L`, `child_R` | the children's law-manifold moments at `r_L = 1+r`, `r_R = r/(1+r)` are `a1L`, `m2L`, `a1R`, `m2R` | |
+| `tree_of_intervals` | **any family of intervals** (index type, Calkin-Wilf children) with the interval law, `0 < A1 < 1`, `V >= 0`, `σ ∈ [0,1]` and mediant moment additivity has, on every interval, `A1 = tau/(tau+r)`, `V = r(tau^2-1)/(2(tau+r)^2)`, `σ = tau^2(r+tau+1)/((r+tau)(tau^2+tau+1))` | (H1) law, (H2) ranges, moment additivity |
+
+This is L3c sec. 8.1 in one statement: existence of `t ≥ 1` (`law_param`), the node equation (`node_equation`), and
+global uniqueness (`tree_unique`). It applies to the symmetric corner (Y = 0), equivalently the separated X law.
+
 ## Phase C, piece level (`SandpileL8/Pieces.lean`): L7 Lemmas 1-3, all proved, unconditional identities
 
 | theorem | content |
@@ -93,9 +103,10 @@ admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The 
 `farey_gap` proves `+`. This is harmless for `gap = 0 <=> law = 0`, which is all that is used.
 
 Statement-only (not yet in Lean):
-* The bridge from the per-coordinate Farey laws on every interval (H1) to the unit-interval tau profile used as a
-  hypothesis in `wall_recursion` / `switch_ratio_of_walls`. Its pieces are proved separately (`law_param`, `node_equation`,
-  `tree_unique`, `sigma_closed`), but there is no single Lean statement over the Calkin-Wilf tree of a seam function yet.
+* Linking `tree_of_intervals` (moments of every Farey interval) to `wall_recursion`'s unit-interval inputs `a1W`, `a2W`.
+  At `r = 1` the tree gives `A1 = tau/(tau+1)` and `V = (tau-1)/(2(tau+1))`, which are exactly the constants in `a1W`,
+  `a2W`. The identification of the unit-interval profile with the X seam on `[-n-1, -n]` (geometric scaling of
+  amplitudes) is modelling, not a Lean statement.
 * L7 Lemma 5 (mediant additivity: split residual divisible by the tau cubic), and Lemma 8 (envelope).
 * The asymmetric (coupled) problem. L3c shows separation is a genuine selection (S5); nothing here bears on that.
 
