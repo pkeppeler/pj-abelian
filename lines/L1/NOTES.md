@@ -98,3 +98,16 @@ domain on Lap(integer U0) (see qid.c), which by symmetry is the full burning tes
   under small changes of H near the transition: the potential is far from continuous in H there.
   This is an observation from the margin loop (an overshoot proves guess > U_e somewhere), not a measured
   potential difference.
+
+## 8. Exact-floor model REFUTED by neighbouring widths; lattice scatter at fixed W
+
+* Verified 4801, 4802, 4803, 4804 (chain from 4800, margin 0.15 W). Caps for W = 4800..4804:
+  3272, 3273, 3273, 3274, 3274. A rounded line with slope 0.6814 must rise by 2 or 3 over 4 steps and
+  the 4801/4804 pair needs a < 2/3: impossible. Exact rational check (pairwise bounds): infeasible.
+  Minimal extra slack 0.022 cells (beatty.txt): residuals at 4800..4804 span 1.04 cells
+  (cap - h_model (W+1): +0.61, +0.93, +0.25, +0.57, -0.11), i.e. just outside a pure-rounding band.
+  So the cap is "linear + bounded lattice noise ~ +-0.55 cells", not an exact Beatty sequence. The
+  out-of-sample predictions of sections 5-7 were line-plus-noise successes, not evidence of exactness, and
+  the floor window [1.3627976, 1.3628655] is withdrawn as a bound.
+* beta at fixed W (4800..4804): offsets vs the model (cells) 0.60, 1.79, 0.98, 1.16, 0.35; 4804 has no
+  exact contact (min gap 40 lattice). Lattice scatter of beta*L at fixed W: ~0.5 cells rms, range 1.4.

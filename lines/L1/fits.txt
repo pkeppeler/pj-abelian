@@ -1,98 +1,98 @@
 
-== cap: 30 widths [np.int64(300), np.int64(360), np.int64(420), np.int64(500), np.int64(600), np.int64(720), np.int64(840), np.int64(1000), np.int64(1200), np.int64(1440), np.int64(1680), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(5000), np.int64(5401), np.int64(6000), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
-  W>=  840 lin      n=24 slope 0.681414 se 0.000017 jk 0.000018 rms 0.30 cells maxres 0.50  ratio = 1.362828 +- 0.000036
-  W>=  840 lin+1/W  n=24 slope 0.681393 se 0.000026 jk 0.000025 rms 0.30 cells maxres 0.51  ratio = 1.362785 +- 0.000052
-  W>= 1440 lin      n=21 slope 0.681408 se 0.000018 jk 0.000019 rms 0.29 cells maxres 0.51  ratio = 1.362817 +- 0.000038
-  W>= 1440 lin+1/W  n=21 slope 0.681400 se 0.000033 jk 0.000035 rms 0.30 cells maxres 0.51  ratio = 1.362800 +- 0.000070
-  W>= 2400 lin      n=18 slope 0.681415 se 0.000022 jk 0.000025 rms 0.30 cells maxres 0.51  ratio = 1.362830 +- 0.000050
-  W>= 2400 lin+1/W  n=18 slope 0.681360 se 0.000045 jk 0.000039 rms 0.30 cells maxres 0.49  ratio = 1.362720 +- 0.000091
-  W>= 3000 lin      n=16 slope 0.681394 se 0.000023 jk 0.000021 rms 0.29 cells maxres 0.51  ratio = 1.362788 +- 0.000046
-  W>= 3000 lin+1/W  n=16 slope 0.681396 se 0.000056 jk 0.000060 rms 0.30 cells maxres 0.51  ratio = 1.362793 +- 0.000120
-  W>= 4800 lin      n=13 slope 0.681404 se 0.000030 jk 0.000032 rms 0.30 cells maxres 0.52  ratio = 1.362809 +- 0.000064
-  W>= 4800 lin+1/W  n=13 slope 0.681351 se 0.000098 jk 0.000126 rms 0.31 cells maxres 0.48  ratio = 1.362702 +- 0.000252
+== cap: 34 widths [np.int64(300), np.int64(360), np.int64(420), np.int64(500), np.int64(600), np.int64(720), np.int64(840), np.int64(1000), np.int64(1200), np.int64(1440), np.int64(1680), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(4801), np.int64(4802), np.int64(4803), np.int64(4804), np.int64(5000), np.int64(5401), np.int64(6000), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
+  W>=  840 lin      n=28 slope 0.681413 se 0.000017 jk 0.000018 rms 0.32 cells maxres 0.60  ratio = 1.362827 +- 0.000037
+  W>=  840 lin+1/W  n=28 slope 0.681392 se 0.000026 jk 0.000024 rms 0.32 cells maxres 0.54  ratio = 1.362783 +- 0.000052
+  W>= 1440 lin      n=25 slope 0.681407 se 0.000019 jk 0.000019 rms 0.31 cells maxres 0.58  ratio = 1.362814 +- 0.000038
+  W>= 1440 lin+1/W  n=25 slope 0.681397 se 0.000033 jk 0.000033 rms 0.32 cells maxres 0.56  ratio = 1.362794 +- 0.000066
+  W>= 2400 lin      n=22 slope 0.681412 se 0.000023 jk 0.000024 rms 0.32 cells maxres 0.60  ratio = 1.362824 +- 0.000048
+  W>= 2400 lin+1/W  n=22 slope 0.681357 se 0.000045 jk 0.000037 rms 0.32 cells maxres 0.54  ratio = 1.362714 +- 0.000091
+  W>= 3000 lin      n=20 slope 0.681394 se 0.000024 jk 0.000021 rms 0.31 cells maxres 0.52  ratio = 1.362788 +- 0.000047
+  W>= 3000 lin+1/W  n=20 slope 0.681396 se 0.000058 jk 0.000056 rms 0.32 cells maxres 0.52  ratio = 1.362793 +- 0.000116
+  W>= 4800 lin      n=17 slope 0.681400 se 0.000028 jk 0.000028 rms 0.32 cells maxres 0.55  ratio = 1.362800 +- 0.000056
+  W>= 4800 lin+1/W  n=17 slope 0.681373 se 0.000097 jk 0.000119 rms 0.34 cells maxres 0.57  ratio = 1.362747 +- 0.000237
   W>= 6000 lin      n=10 slope 0.681405 se 0.000041 jk 0.000052 rms 0.32 cells maxres 0.51  ratio = 1.362810 +- 0.000104
   W>= 6000 lin+1/W  n=10 slope 0.681171 se 0.000142 jk 0.000139 rms 0.29 cells maxres 0.48  ratio = 1.362343 +- 0.000285
 
-== beta: 30 widths [np.int64(300), np.int64(360), np.int64(420), np.int64(500), np.int64(600), np.int64(720), np.int64(840), np.int64(1000), np.int64(1200), np.int64(1440), np.int64(1680), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(5000), np.int64(5401), np.int64(6000), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
-  W>=  840 lin      n=24 slope 0.188912 se 0.000028 jk 0.000029 rms 0.50 cells maxres 0.95  ratio(beta) = 1.362809
-  W>=  840 lin+1/W  n=24 slope 0.188944 se 0.000043 jk 0.000041 rms 0.50 cells maxres 0.92  ratio(beta) = 1.362792
-  W>= 1440 lin      n=21 slope 0.188931 se 0.000031 jk 0.000029 rms 0.50 cells maxres 0.94  ratio(beta) = 1.362799
-  W>= 1440 lin+1/W  n=21 slope 0.188915 se 0.000056 jk 0.000057 rms 0.51 cells maxres 0.96  ratio(beta) = 1.362807
-  W>= 2400 lin      n=18 slope 0.188914 se 0.000038 jk 0.000039 rms 0.52 cells maxres 0.96  ratio(beta) = 1.362808
-  W>= 2400 lin+1/W  n=18 slope 0.188990 se 0.000080 jk 0.000062 rms 0.52 cells maxres 0.86  ratio(beta) = 1.362766
-  W>= 3000 lin      n=16 slope 0.188946 se 0.000041 jk 0.000033 rms 0.50 cells maxres 0.91  ratio(beta) = 1.362790
-  W>= 3000 lin+1/W  n=16 slope 0.188932 se 0.000098 jk 0.000095 rms 0.52 cells maxres 0.92  ratio(beta) = 1.362798
-  W>= 4800 lin      n=13 slope 0.188913 se 0.000051 jk 0.000049 rms 0.51 cells maxres 0.98  ratio(beta) = 1.362809
-  W>= 4800 lin+1/W  n=13 slope 0.189080 se 0.000160 jk 0.000150 rms 0.50 cells maxres 0.83  ratio(beta) = 1.362716
+== beta: 34 widths [np.int64(300), np.int64(360), np.int64(420), np.int64(500), np.int64(600), np.int64(720), np.int64(840), np.int64(1000), np.int64(1200), np.int64(1440), np.int64(1680), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(4801), np.int64(4802), np.int64(4803), np.int64(4804), np.int64(5000), np.int64(5401), np.int64(6000), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
+  W>=  840 lin      n=28 slope 0.188916 se 0.000029 jk 0.000030 rms 0.54 cells maxres 1.15  ratio(beta) = 1.362807
+  W>=  840 lin+1/W  n=28 slope 0.188962 se 0.000043 jk 0.000040 rms 0.52 cells maxres 1.03  ratio(beta) = 1.362782
+  W>= 1440 lin      n=25 slope 0.188938 se 0.000032 jk 0.000029 rms 0.53 cells maxres 1.07  ratio(beta) = 1.362795
+  W>= 1440 lin+1/W  n=25 slope 0.188947 se 0.000055 jk 0.000049 rms 0.54 cells maxres 1.05  ratio(beta) = 1.362790
+  W>= 2400 lin      n=22 slope 0.188930 se 0.000039 jk 0.000038 rms 0.56 cells maxres 1.10  ratio(beta) = 1.362799
+  W>= 2400 lin+1/W  n=22 slope 0.189028 se 0.000077 jk 0.000055 rms 0.54 cells maxres 1.00  ratio(beta) = 1.362745
+  W>= 3000 lin      n=20 slope 0.188963 se 0.000040 jk 0.000032 rms 0.52 cells maxres 0.96  ratio(beta) = 1.362781
+  W>= 3000 lin+1/W  n=20 slope 0.188960 se 0.000098 jk 0.000082 rms 0.54 cells maxres 0.96  ratio(beta) = 1.362783
+  W>= 4800 lin      n=17 slope 0.188954 se 0.000047 jk 0.000041 rms 0.55 cells maxres 1.01  ratio(beta) = 1.362786
+  W>= 4800 lin+1/W  n=17 slope 0.188954 se 0.000164 jk 0.000189 rms 0.57 cells maxres 1.01  ratio(beta) = 1.362786
   W>= 6000 lin      n=10 slope 0.188946 se 0.000072 jk 0.000067 rms 0.57 cells maxres 0.89  ratio(beta) = 1.362791
   W>= 6000 lin+1/W  n=10 slope 0.189197 se 0.000279 jk 0.000189 rms 0.57 cells maxres 0.80  ratio(beta) = 1.362651
 
-== y0: 30 widths [np.int64(300), np.int64(360), np.int64(420), np.int64(500), np.int64(600), np.int64(720), np.int64(840), np.int64(1000), np.int64(1200), np.int64(1440), np.int64(1680), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(5000), np.int64(5401), np.int64(6000), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
-  W>=  840 lin      n=24 slope 0.681357 se 0.000016 jk 0.000014 rms 0.29 cells maxres 0.58  ratio(y0) = 1.362714
-  W>=  840 lin+1/W  n=24 slope 0.681389 se 0.000024 jk 0.000021 rms 0.28 cells maxres 0.52  ratio(y0) = 1.362778
-  W>= 1440 lin      n=21 slope 0.681364 se 0.000019 jk 0.000017 rms 0.30 cells maxres 0.57  ratio(y0) = 1.362728
-  W>= 1440 lin+1/W  n=21 slope 0.681408 se 0.000032 jk 0.000033 rms 0.29 cells maxres 0.52  ratio(y0) = 1.362816
-  W>= 2400 lin      n=18 slope 0.681372 se 0.000022 jk 0.000020 rms 0.31 cells maxres 0.55  ratio(y0) = 1.362743
-  W>= 2400 lin+1/W  n=18 slope 0.681435 se 0.000045 jk 0.000059 rms 0.29 cells maxres 0.54  ratio(y0) = 1.362871
-  W>= 3000 lin      n=16 slope 0.681394 se 0.000023 jk 0.000021 rms 0.29 cells maxres 0.51  ratio(y0) = 1.362788
-  W>= 3000 lin+1/W  n=16 slope 0.681396 se 0.000056 jk 0.000060 rms 0.30 cells maxres 0.51  ratio(y0) = 1.362793
-  W>= 4800 lin      n=13 slope 0.681404 se 0.000030 jk 0.000032 rms 0.30 cells maxres 0.52  ratio(y0) = 1.362809
-  W>= 4800 lin+1/W  n=13 slope 0.681351 se 0.000098 jk 0.000126 rms 0.31 cells maxres 0.48  ratio(y0) = 1.362702
+== y0: 34 widths [np.int64(300), np.int64(360), np.int64(420), np.int64(500), np.int64(600), np.int64(720), np.int64(840), np.int64(1000), np.int64(1200), np.int64(1440), np.int64(1680), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(4801), np.int64(4802), np.int64(4803), np.int64(4804), np.int64(5000), np.int64(5401), np.int64(6000), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
+  W>=  840 lin      n=28 slope 0.681356 se 0.000016 jk 0.000014 rms 0.29 cells maxres 0.60  ratio(y0) = 1.362713
+  W>=  840 lin+1/W  n=28 slope 0.681381 se 0.000024 jk 0.000020 rms 0.29 cells maxres 0.55  ratio(y0) = 1.362762
+  W>= 1440 lin      n=25 slope 0.681362 se 0.000018 jk 0.000016 rms 0.30 cells maxres 0.59  ratio(y0) = 1.362724
+  W>= 1440 lin+1/W  n=25 slope 0.681393 se 0.000031 jk 0.000030 rms 0.30 cells maxres 0.53  ratio(y0) = 1.362787
+  W>= 2400 lin      n=22 slope 0.681367 se 0.000021 jk 0.000018 rms 0.31 cells maxres 0.57  ratio(y0) = 1.362734
+  W>= 2400 lin+1/W  n=22 slope 0.681414 se 0.000043 jk 0.000046 rms 0.30 cells maxres 0.52  ratio(y0) = 1.362829
+  W>= 3000 lin      n=20 slope 0.681382 se 0.000023 jk 0.000019 rms 0.30 cells maxres 0.53  ratio(y0) = 1.362765
+  W>= 3000 lin+1/W  n=20 slope 0.681377 se 0.000056 jk 0.000047 rms 0.31 cells maxres 0.54  ratio(y0) = 1.362754
+  W>= 4800 lin      n=17 slope 0.681381 se 0.000027 jk 0.000024 rms 0.32 cells maxres 0.53  ratio(y0) = 1.362762
+  W>= 4800 lin+1/W  n=17 slope 0.681413 se 0.000094 jk 0.000138 rms 0.32 cells maxres 0.52  ratio(y0) = 1.362826
   W>= 6000 lin      n=10 slope 0.681405 se 0.000041 jk 0.000052 rms 0.32 cells maxres 0.51  ratio(y0) = 1.362810
   W>= 6000 lin+1/W  n=10 slope 0.681171 se 0.000142 jk 0.000139 rms 0.29 cells maxres 0.48  ratio(y0) = 1.362343
 
-== S1_0: 20 widths [np.int64(1000), np.int64(1440), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(5000), np.int64(5401), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
-  W>=  840 lin      n=20 slope 0.206502 se 0.000073 jk 0.000074 rms 1.19 cells maxres 2.91  
-  W>=  840 lin+1/W  n=20 slope 0.206442 se 0.000115 jk 0.000109 rms 1.21 cells maxres 2.88  
-  W>= 1440 lin      n=19 slope 0.206480 se 0.000077 jk 0.000080 rms 1.20 cells maxres 2.77  
-  W>= 1440 lin+1/W  n=19 slope 0.206485 se 0.000140 jk 0.000102 rms 1.24 cells maxres 2.77  
-  W>= 2400 lin      n=17 slope 0.206464 se 0.000091 jk 0.000105 rms 1.26 cells maxres 2.66  
-  W>= 2400 lin+1/W  n=17 slope 0.206568 se 0.000204 jk 0.000294 rms 1.29 cells maxres 2.23  
-  W>= 3000 lin      n=15 slope 0.206509 se 0.000085 jk 0.000085 rms 1.05 cells maxres 2.11  
-  W>= 3000 lin+1/W  n=15 slope 0.206324 se 0.000203 jk 0.000195 rms 1.05 cells maxres 1.99  
-  W>= 4800 lin      n=12 slope 0.206500 se 0.000112 jk 0.000104 rms 1.09 cells maxres 2.13  
-  W>= 4800 lin+1/W  n=12 slope 0.206207 se 0.000352 jk 0.000387 rms 1.10 cells maxres 1.91  
+== S1_0: 24 widths [np.int64(1000), np.int64(1440), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(4801), np.int64(4802), np.int64(4803), np.int64(4804), np.int64(5000), np.int64(5401), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
+  W>=  840 lin      n=24 slope 0.206493 se 0.000069 jk 0.000073 rms 1.15 cells maxres 2.79  
+  W>=  840 lin+1/W  n=24 slope 0.206422 se 0.000103 jk 0.000096 rms 1.15 cells maxres 2.79  
+  W>= 1440 lin      n=23 slope 0.206471 se 0.000073 jk 0.000076 rms 1.14 cells maxres 2.66  
+  W>= 1440 lin+1/W  n=23 slope 0.206452 se 0.000123 jk 0.000093 rms 1.17 cells maxres 2.69  
+  W>= 2400 lin      n=21 slope 0.206451 se 0.000083 jk 0.000093 rms 1.19 cells maxres 2.54  
+  W>= 2400 lin+1/W  n=21 slope 0.206515 se 0.000176 jk 0.000288 rms 1.21 cells maxres 2.23  
+  W>= 3000 lin      n=19 slope 0.206481 se 0.000077 jk 0.000080 rms 1.02 cells maxres 2.06  
+  W>= 3000 lin+1/W  n=19 slope 0.206281 se 0.000187 jk 0.000211 rms 1.01 cells maxres 1.94  
+  W>= 4800 lin      n=16 slope 0.206454 se 0.000089 jk 0.000086 rms 1.03 cells maxres 2.08  
+  W>= 4800 lin+1/W  n=16 slope 0.206355 se 0.000314 jk 0.000305 rms 1.07 cells maxres 2.00  
   W>= 6000 lin      n= 9 slope 0.206448 se 0.000159 jk 0.000124 rms 1.13 cells maxres 2.08  
   W>= 6000 lin+1/W  n= 9 slope 0.206047 se 0.000717 jk 0.001234 rms 1.18 cells maxres 1.85  
 
-== S1_1: 20 widths [np.int64(1000), np.int64(1440), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(5000), np.int64(5401), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
-  W>=  840 lin      n=20 slope 0.151654 se 0.000056 jk 0.000052 rms 0.92 cells maxres 2.94  
-  W>=  840 lin+1/W  n=20 slope 0.151641 se 0.000090 jk 0.000096 rms 0.95 cells maxres 2.93  
-  W>= 1440 lin      n=19 slope 0.151662 se 0.000061 jk 0.000056 rms 0.94 cells maxres 2.95  
-  W>= 1440 lin+1/W  n=19 slope 0.151587 se 0.000108 jk 0.000094 rms 0.95 cells maxres 2.85  
-  W>= 2400 lin      n=17 slope 0.151646 se 0.000072 jk 0.000061 rms 1.00 cells maxres 2.93  
-  W>= 2400 lin+1/W  n=17 slope 0.151535 se 0.000159 jk 0.000139 rms 1.01 cells maxres 2.78  
-  W>= 3000 lin      n=15 slope 0.151650 se 0.000087 jk 0.000075 rms 1.07 cells maxres 2.94  
-  W>= 3000 lin+1/W  n=15 slope 0.151416 se 0.000202 jk 0.000201 rms 1.04 cells maxres 2.63  
-  W>= 4800 lin      n=12 slope 0.151587 se 0.000118 jk 0.000095 rms 1.15 cells maxres 2.79  
-  W>= 4800 lin+1/W  n=12 slope 0.151182 se 0.000360 jk 0.000344 rms 1.13 cells maxres 2.42  
+== S1_1: 24 widths [np.int64(1000), np.int64(1440), np.int64(2000), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(4801), np.int64(4802), np.int64(4803), np.int64(4804), np.int64(5000), np.int64(5401), np.int64(6601), np.int64(7200), np.int64(7801), np.int64(8400), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(12000), np.int64(14400)]
+  W>=  840 lin      n=24 slope 0.151659 se 0.000057 jk 0.000053 rms 0.95 cells maxres 2.99  
+  W>=  840 lin+1/W  n=24 slope 0.151660 se 0.000087 jk 0.000092 rms 0.97 cells maxres 2.99  
+  W>= 1440 lin      n=23 slope 0.151668 se 0.000061 jk 0.000058 rms 0.96 cells maxres 2.99  
+  W>= 1440 lin+1/W  n=23 slope 0.151620 se 0.000103 jk 0.000094 rms 0.98 cells maxres 2.94  
+  W>= 2400 lin      n=21 slope 0.151658 se 0.000070 jk 0.000064 rms 1.01 cells maxres 2.98  
+  W>= 2400 lin+1/W  n=21 slope 0.151586 se 0.000149 jk 0.000141 rms 1.03 cells maxres 2.89  
+  W>= 3000 lin      n=19 slope 0.151667 se 0.000081 jk 0.000076 rms 1.06 cells maxres 2.99  
+  W>= 3000 lin+1/W  n=19 slope 0.151456 se 0.000195 jk 0.000223 rms 1.05 cells maxres 2.73  
+  W>= 4800 lin      n=16 slope 0.151642 se 0.000099 jk 0.000089 rms 1.15 cells maxres 2.95  
+  W>= 4800 lin+1/W  n=16 slope 0.151175 se 0.000323 jk 0.000313 rms 1.10 cells maxres 2.42  
   W>= 6000 lin      n= 9 slope 0.151468 se 0.000173 jk 0.000126 rms 1.22 cells maxres 2.44  
   W>= 6000 lin+1/W  n= 9 slope 0.151234 se 0.000794 jk 0.000656 rms 1.31 cells maxres 2.43  
 
-== S2_0: 15 widths [np.int64(840), np.int64(1680), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(6000), np.int64(7200), np.int64(7801), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(14400)]
-  W>=  840 lin      n=15 slope 0.097987 se 0.000060 jk 0.000061 rms 0.87 cells maxres 1.49  
-  W>=  840 lin+1/W  n=15 slope 0.098014 se 0.000089 jk 0.000088 rms 0.90 cells maxres 1.52  
-  W>= 1440 lin      n=14 slope 0.097998 se 0.000067 jk 0.000070 rms 0.90 cells maxres 1.55  
-  W>= 1440 lin+1/W  n=14 slope 0.098005 se 0.000131 jk 0.000240 rms 0.94 cells maxres 1.54  
-  W>= 2400 lin      n=13 slope 0.097970 se 0.000071 jk 0.000085 rms 0.89 cells maxres 1.37  
-  W>= 2400 lin+1/W  n=13 slope 0.098199 se 0.000146 jk 0.000139 rms 0.82 cells maxres 1.60  
-  W>= 3000 lin      n=11 slope 0.098002 se 0.000076 jk 0.000084 rms 0.83 cells maxres 1.39  
-  W>= 3000 lin+1/W  n=11 slope 0.098192 se 0.000176 jk 0.000234 rms 0.81 cells maxres 1.53  
-  W>= 4800 lin      n= 8 slope 0.098060 se 0.000113 jk 0.000182 rms 0.90 cells maxres 1.71  
-  W>= 4800 lin+1/W  n= 8 slope 0.098584 se 0.000247 jk 0.001006 rms 0.69 cells maxres 1.05  
+== S2_0: 19 widths [np.int64(840), np.int64(1680), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(4801), np.int64(4802), np.int64(4803), np.int64(4804), np.int64(6000), np.int64(7200), np.int64(7801), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(14400)]
+  W>=  840 lin      n=19 slope 0.097978 se 0.000061 jk 0.000058 rms 0.88 cells maxres 1.38  
+  W>=  840 lin+1/W  n=19 slope 0.097981 se 0.000085 jk 0.000091 rms 0.91 cells maxres 1.38  
+  W>= 1440 lin      n=18 slope 0.097983 se 0.000067 jk 0.000066 rms 0.91 cells maxres 1.37  
+  W>= 1440 lin+1/W  n=18 slope 0.097946 se 0.000118 jk 0.000208 rms 0.94 cells maxres 1.45  
+  W>= 2400 lin      n=17 slope 0.097954 se 0.000069 jk 0.000081 rms 0.89 cells maxres 1.44  
+  W>= 2400 lin+1/W  n=17 slope 0.098091 se 0.000141 jk 0.000156 rms 0.88 cells maxres 1.27  
+  W>= 3000 lin      n=15 slope 0.097968 se 0.000073 jk 0.000083 rms 0.87 cells maxres 1.41  
+  W>= 3000 lin+1/W  n=15 slope 0.098097 se 0.000177 jk 0.000312 rms 0.88 cells maxres 1.24  
+  W>= 4800 lin      n=12 slope 0.097963 se 0.000092 jk 0.000118 rms 0.94 cells maxres 1.42  
+  W>= 4800 lin+1/W  n=12 slope 0.098571 se 0.000236 jk 0.000739 rms 0.74 cells maxres 1.37  
   W>= 6000 lin      n= 7 slope 0.098225 se 0.000035 jk 0.000100 rms 0.24 cells maxres 0.34  
   W>= 6000 lin+1/W  n= 7 slope 0.098020 se 0.000083 jk 0.000392 rms 0.16 cells maxres 0.22  
 
-== S2_1: 15 widths [np.int64(840), np.int64(1680), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(6000), np.int64(7200), np.int64(7801), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(14400)]
-  W>=  840 lin      n=15 slope 0.088335 se 0.000059 jk 0.000090 rms 0.84 cells maxres 1.80  
-  W>=  840 lin+1/W  n=15 slope 0.088306 se 0.000086 jk 0.000134 rms 0.87 cells maxres 1.79  
-  W>= 1440 lin      n=14 slope 0.088326 se 0.000065 jk 0.000099 rms 0.87 cells maxres 1.80  
-  W>= 1440 lin+1/W  n=14 slope 0.088294 se 0.000127 jk 0.000259 rms 0.91 cells maxres 1.78  
-  W>= 2400 lin      n=13 slope 0.088340 se 0.000072 jk 0.000116 rms 0.90 cells maxres 1.80  
-  W>= 2400 lin+1/W  n=13 slope 0.088163 se 0.000157 jk 0.000260 rms 0.88 cells maxres 1.64  
-  W>= 3000 lin      n=11 slope 0.088316 se 0.000082 jk 0.000125 rms 0.91 cells maxres 1.79  
-  W>= 3000 lin+1/W  n=11 slope 0.088168 se 0.000200 jk 0.000405 rms 0.92 cells maxres 1.65  
-  W>= 4800 lin      n= 8 slope 0.088249 se 0.000134 jk 0.000183 rms 1.06 cells maxres 1.71  
-  W>= 4800 lin+1/W  n= 8 slope 0.088151 se 0.000413 jk 0.001302 rms 1.16 cells maxres 1.62  
+== S2_1: 19 widths [np.int64(840), np.int64(1680), np.int64(2400), np.int64(2880), np.int64(3001), np.int64(3600), np.int64(4201), np.int64(4800), np.int64(4801), np.int64(4802), np.int64(4803), np.int64(4804), np.int64(6000), np.int64(7200), np.int64(7801), np.int64(9001), np.int64(9600), np.int64(10800), np.int64(14400)]
+  W>=  840 lin      n=19 slope 0.088340 se 0.000067 jk 0.000091 rms 0.98 cells maxres 1.88  
+  W>=  840 lin+1/W  n=19 slope 0.088327 se 0.000094 jk 0.000138 rms 1.00 cells maxres 1.85  
+  W>= 1440 lin      n=18 slope 0.088335 se 0.000073 jk 0.000101 rms 1.00 cells maxres 1.86  
+  W>= 1440 lin+1/W  n=18 slope 0.088335 se 0.000131 jk 0.000244 rms 1.04 cells maxres 1.86  
+  W>= 2400 lin      n=17 slope 0.088350 se 0.000079 jk 0.000118 rms 1.02 cells maxres 1.91  
+  W>= 2400 lin+1/W  n=17 slope 0.088237 se 0.000166 jk 0.000270 rms 1.04 cells maxres 1.78  
+  W>= 3000 lin      n=15 slope 0.088337 se 0.000089 jk 0.000131 rms 1.05 cells maxres 1.87  
+  W>= 3000 lin+1/W  n=15 slope 0.088232 se 0.000219 jk 0.000402 rms 1.08 cells maxres 1.82  
+  W>= 4800 lin      n=12 slope 0.088327 se 0.000118 jk 0.000174 rms 1.20 cells maxres 1.84  
+  W>= 4800 lin+1/W  n=12 slope 0.088063 se 0.000394 jk 0.000973 rms 1.23 cells maxres 1.99  
   W>= 6000 lin      n= 7 slope 0.088292 se 0.000168 jk 0.000333 rms 1.14 cells maxres 1.78  
   W>= 6000 lin+1/W  n= 7 slope 0.087605 se 0.000550 jk 0.001528 rms 1.07 cells maxres 1.31  
