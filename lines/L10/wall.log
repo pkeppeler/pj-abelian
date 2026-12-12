@@ -1,0 +1,7 @@
+[-1,0]: max |w (closed form) - xw (L6 wallexact, depth 4)| over 15 nodes = 2.54e-12
+[-1,0]: Y_n/Y_n+1 contact [0.39555077 0.20889846] vs ((w_n + w_n+1)/2, w_n+1 - w_n) = (0.3955507718812918, 0.20889845623741587)
+[-2,-1]: Y_n/Y_n+1 contact [0.22398278 0.13423753] vs ((w_n + w_n+1)/2, w_n+1 - w_n) = (0.22398277877265102, 0.13423752997986566)
+[-3,-2]: Y_n/Y_n+1 contact [0.11969999 0.07432805] vs ((w_n + w_n+1)/2, w_n+1 - w_n) = (0.11969998868741143, 0.07432805019061353)
+max |gap| over all Farey pairs used (depth 9, 3 unit intervals): 4.16e-17
+max |contact - (xi*, w_b - w_a)|: 6.52e-13
+wall contact-triangle angles in [53.2310, 67.3801] deg

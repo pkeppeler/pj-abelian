@@ -203,3 +203,74 @@ Consequences, conditional on (G1), (G2) for all depths and (G4):
   the Hessian bound; inside acute gaps by LPS Thm 7.2 [R]); N' = seam (meets steep lines once, Theorem 1) plus
   countably many patch-boundary arcs (each an LPS curve with monotone tangent angle [R], so finitely many hits per
   line) plus contact points.
+
+Addendum to 2.3: the seam's one-sided tangents at a rational S(a) (slopes -1 left, +1 right) are exactly the two
+45-degree lines through S(a) on which P_a - Y_a = ((xi - S_xi)^2 - (eta - S_eta)^2)/2k^2 vanishes. So locally the
+seam follows the zero set of P_a - Y_a (the lower half of the X), with the P_a cusp inside the lower quadrant and the
+Y_a patch above the horizontal tangent.
+
+## 3. Wall gaps  (task 3; scripts `wall.py`, `wall_check.py`, logs `wall.log`, `wall_check.log`)
+
+### 3.1 Theorem 3 (the wall families are linear and explicit)  [proved]
+
+Top wall (the left wall is the same after xi <-> eta, P <-> Y). A quadratic with Hessian (1/k^2, 2, c) whose minimum on
+the wall eta = 0 is 0, attained at xi = w, is exactly
+
+    W = eta (eta + c xi + g) + (xi - w)^2/(2k^2)                        (two parameters w, g)
+
+(the eta-free part must vanish to second order at w). Y_n has this form with k = 1 by the integer wall law, and
+w_n = I_eta(n) = (tau X(n) - Y(n)/tau)/2 (minimiser of Y_n on eta = 0; I_X = tau X, I_Y = Y/tau at integers, L3c).
+
+(a) Contact of two such pieces (Farey neighbours a < b, D = b - a = 1/(k_a k_b)). W_a - W_b =
+    eta((a - b) xi + g_a - g_b) + (xi - w_a)^2/2k_a^2 - (xi - w_b)^2/2k_b^2. Its critical point has
+    xi* = (g_a - g_b)/(b - a); the critical value is (xi* - w_a)^2/2k_a^2 - (xi* - w_b)^2/2k_b^2, so gap = 0 iff
+    (xi* - w_a)/k_a = +-(xi* - w_b)/k_b. Branch '-': xi* = (k_b w_a + k_a w_b)/(k_a + k_b) (between), and then
+    eta* = k_a k_b [(xi* - w_a)/k_a^2 + (w_b - xi*)/k_b^2] = w_b - w_a. Branch '+': xi* = (k_b w_a - k_a w_b)/(k_b - k_a)
+    and eta* = -(w_b - w_a). So **with ordered touches (w_a < w_b) the contact lies in the domain iff branch '-'**, and
+    then the contact is (xi*_ab, w_b - w_a).
+(b) Child at the mediant m (k_m = k_a + k_b), unknowns (w_m, g_m): g_a - g_m = (m - a) xi*_am, g_m - g_b = (b - m) xi*_mb
+    (branch '-' for both, forced by (a) with w_a < w_m < w_b). Adding and using g_a - g_b = (b - a) xi*_ab:
+    w_m [1/(k_a + k_m) + 1/(k_m + k_b)] = w_a/(k_a + k_m) + w_b/(k_m + k_b), i.e.
+
+        w_m = w_a + sW(r) (w_b - w_a),    sW(r) = (2 + r)/(3(1 + r)) in (1/3, 2/3),    r = k_b/k_a,
+
+    and g_m = g_a - (m - a) xi*_am. Unique. tau-free: the whole wall layer is the rational de Rham curve with weights
+    sW, seeded by the integer touches w_n.
+(c) Contact triangle of (W_a, W_m, W_b): with Dw = w_b - w_a,
+    z_am - z_ab = Dw/(3(1 + r)) (-2, -(2r+1)),  z_mb - z_ab = Dw/(3(1 + r)) (2r, -(r+2)):
+    **the same universal triangle T(r) as on the seam** (sec. 2.2), hence acute with angles in [53.13, 67.38] degrees.
+    (From (a)-(b): normalised by w_a = 0, Dw = 1, z_ab = (1/(1+r), 1), z_am = (1/(3(1+r)), sW), z_mb = ((3+2r)/(3(1+r)), 1-sW).)
+(d) Every contact of the subtree of [a, b] lies in the box [w_a, w_b] x (0, w_b - w_a] (its xi* is a weighted mean of
+    two touches in [w_a, w_b], its height a touch increment). Touch increments contract by max(sW, 1 - sW) < 2/3 per level.
+(e) Local structure at a touch (w_a, 0): neighbour contacts approach vertically (xi* - w_a = Dw_j/(1 + r_j) with
+    r_j -> inf on the right; xi* - w_a = -r_j Dw_j/(1 + r_j) on the left, r_j -> 0), so the W_a patch has a cusp at
+    its wall touch tangent to the vertical. Along a chain toward a touch, heights shrink by 1 - sW -> 1/3 or sW -> 1/3
+    per step (L6's 'x 1/3 fold rate'), and the two gap branches of (a) merge as w_m -> w_a (L6's fold).
+
+Checks [num] (`wall.log`): closed-form touches = L6's numerically solved `wallexact` touches to 2.5e-12 (15 nodes);
+Y_n/Y_{n+1} contact = ((w_n + w_{n+1})/2, w_{n+1} - w_n) to 1e-15 on [-1,0], [-2,-1], [-3,-2]; |gap| <= 4e-17 for all
+Farey pairs to depth 9; contact formula to 7e-13; angles in [53.23, 67.38]. Left wall: L6's touches
+P_-1 0.323177, P_0 0.681397 give w_{-1/2} = 0.502287 and w_{-1/3} = 0.601793 by (b), as L6 found by root-finding.
+
+Consequences:
+* L6's 'the integer wall law is selected' has a one-line reason: the wall family exists in this form only if Y_n
+  touches the wall (min = 0); with min = delta != 0 the seeds are not of the form W and the tree has to absorb delta.
+* L6's uniqueness of the admissible root at every node is (a)-(b).
+
+### 3.2 Wall-gap fill, area, C^1  (same structure as sec. 2.4; the wall is a straight 'seam')
+
+The wall gap G_W(a, b) is bounded by the W_a patch boundary from (w_a, 0) to z_ab, the W_b patch boundary from z_ab to
+(w_b, 0), and the wall segment. It splits into the W_m patch (vertices z_am, z_mb, (w_m, 0), vertical cusp at the
+wall), the acute gap (W_a, W_m, W_b) (LPS), and G_W(a, m), G_W(m, b).
+* [proved] (d): G_W(a, b) is in the box [w_a, w_b] x [0, Dw] provided acute-gap regions lie in their contact
+  triangles [R: LPS]. Depth-d wall gaps in [n, n+1] have total area <= sum Dw^2 <= (2/3)^d (w_{n+1} - w_n)^2 -> 0.
+* [num] contact triangles pairwise interior-disjoint and strictly above the wall: depth 12, 4095 per unit interval on
+  [-1,0] and [-2,-1], 0 overlaps, min height 1.8e-6 > 0 (`wall_check.log`). [open] proof at all depths (the wall
+  subtree normalised by (w_a, Dw) depends on r only, so a self-similar containment polygon P(r) with P(1+r), P(r/(1+r))
+  placed inside P(r) and disjoint from T(r) would prove it; the box of (d) is not enough: for r < 1, T(r) dips into
+  the box of [a, m]).
+* C^1 at the wall and u* = 0 there: every degenerate wall piece l_c = eta(eta + c xi + g_c) vanishes on eta = 0; on
+  pieces whose patch lies in cl G_W(a, b), |u*| <= (max Hessian) Dw^2 + |W_a| on the box, and W_a <= Dw^2(1/2k^2 + 1 +
+  |c|) there: u* -> 0 at the wall. Du* on G_W(a, b) is within O(Dw) of (0, c w + g_c)|_{c = a}: Du* extends
+  continuously to the wall with Du* = (0, psi(xi)), psi(w_c) = c w_c + g_c. This is the continuum version of the data's
+  boundary layer u = eta^2 + eta psi(xi) (L6 7.2).
