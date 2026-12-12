@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:11Z (L6 428d48b, L10 ca59924): first assembled v_d; P side of (G2) reduced to two 1-parameter problems
+
+**L6, first numerical v_d** (NOTES sec. 12). Corner-free window xi in [0.2, 0.5], eta in [0.15, 0.7], W = 4800. Model pieces only (Ford P/Y at Farey depth <= 3, integer pieces, first-level gaskets, band). v = min over the pieces whose domain contains x.
+* Domains = convex hull of each piece's parent contacts plus S(c): **v >= u everywhere it is defined** (min v - u = -0.28 = the uniform offset). The top of supp(v - b) on the centre column is 0.6807 (h = 0.6814, at grid resolution). But only **53% coverage**.
+* Any enlargement undercuts. Hulls dilated 1.15x: P_0 dips to -2.7 above the Y_0/P_0 crease. Dilated 1.3x: -10. Discs: -3.8 / -13.
+* Why (orchestrator): a Ford patch is not a 3-vertex triangle. Its boundary runs through the contacts with **every** Farey neighbour, accumulating at the cusp S(a), with the acute-gap arcs between consecutive contacts. A parent-only hull keeps 2 of infinitely many vertices. Since neighbouring pieces differ by a rank-one quadratic, the lower one undercuts as soon as its domain passes the true boundary. So outlines must be exact, not dilated.
+* Next (sent): domains = polygons through L10's exact contact chains to depth D; acute gaps get min of their three parents; seam gaps below depth d get min(P_a, P_b, Y_a, Y_b) on the (G3) disc. Report coverage, undercut and the Lemma M' (W) margin vs D. Not 1/3-Bezier (approximate; outline error becomes undercut).
+
+**L10 sec. 5, toward (G2)** (all Farey contact triangles disjoint at every depth, the main open geometric input).
+* Every subtree contact is S(a) + dX u + dY v, with (u, v) depending only on the Stern-Brocot address. So a subtree lies in a Minkowski sum of two **one-parameter, self-similar pure-mode hulls** (dY = 0 and dX = 0).
+* **P side:** both modes give homothetic triangles, so one separating direction valid in both modes separates for every (dX, dY), and (G2) follows by induction over the tree. [num] Such a common direction exists at every tested r (9 values, 0.02 to 40, all three pairs). [open] A proof for all r, which needs explicit containment polygons for the pure-mode hulls.
+* **Y side:** the reduction **fails**. Lam_Y has opposite signs in the two modes, so no common direction exists. (G2) there needs a two-parameter argument. This is also where L3's branch ambiguity sat (rho near 1), so it is the delicate side.
+* **Wall (G2'):** one parameter. [num] Child hulls avoid T(r) and each other for r in [0.01, 100]. The proof constraint at the junction is explicit.
+* Status of the identification checklist (L10 sec. 4.2): C^1 at contacts, Lipschitz seam, the P_0/band junction, Hessian bounds and walls/corners are **proved**. C^1 across the seam and |N'| = 0 are proved **given (G1) [LPS], (G2), (G4)**. The open inputs are (G2) on the Y side, (G2)/(G2') proofs for all r, (G4) topology, Lam_Y != 0, and the LPS statements we cite.
+
 ## 2026-12-12 18:05Z (L10 28d372d + 980cf86, milestone 3): wall families are explicit and linear; same universal triangles
 
 * (Proved, L10 Theorem 3) A piece with Hessian (1/k^2, 2, c) touching the top wall at xi = w is exactly
