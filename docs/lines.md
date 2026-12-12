@@ -10,7 +10,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | line | session | branch | status |
 |---|---|---|---|
 | L1 | session_01Vp5YgWmqu1iWStDgT7HPGg | claude/line-L1-large-grids | running: decisive beta at W = 9600-14400 (exact P0/Y0 fits) + fixed-scale lattice scatter |
-| L2 | session_01Vp5YgWs3gXEuU9eC9UjXsF | claude/line-L2-seam-geometry | milestone 2 (de4d915): laws hold to lattice noise; beta(W) table; running: lattice scatter, cross-adjacency, summary |
+| L2 | session_01Vp5YgWs3gXEuU9eC9UjXsF | claude/line-L2-seam-geometry | DONE (498d91d): verdict table + 71 seam points; its beta 0.18864 claim superseded by L1 sub-piece pairing (reconciliation pending) |
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
 | L5 | session_01Vp5YgVW6L2WWM6EokX8DiD | claude/line-L5-pillar | started 2026-12-12 |

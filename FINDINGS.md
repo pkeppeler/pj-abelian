@@ -53,6 +53,25 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 (L2 final, 498d91d): verdict table; its beta claim superseded
+
+* (Measured, L2) Ford pieces are exact quadratic + Lambda-periodic (Lambda = {v : A v in Z^2}); exact fits (residual
+  ~1e-8) for all q <= 16. Deliverable `lines/L2/seam_points.json`: 71 seam points with errors (63 with q <= 12 at 7200,
+  54 at 4800, 8 with q = 13-16). The baseline sigma(r) split rule matches all 48 points on [-1, 0] at noise level.
+* (Measured, L2) Contour chords: ~40% within 7.5 deg of +-45 deg (17% for uniform) at chord lengths 0.002-0.008 L, same
+  at 4800 and 7200; 0.25-0.33 at >= 0.016 L. Diagonal directions enriched, not a staircase at all scales.
+* (Measured, L2; conjectural reading) Cross adjacencies P_a|Y_b (q <= 7) drop from 21 (4800, q <= 8 painted) to 6
+  (7200, q <= 13 painted); survivors sit at the resolution limit. Suggests the P/Y interface is the straight P_c|Y_c
+  creases plus a resolution-limit cross crease.
+* L2's standing summary still reads beta_inf = 0.18864 +- 0.0001 (baseline excluded ~3 sigma) and baseline S_eta too high
+  by 2.9e-4 / 1.7e-4 / 2.9e-4 at c = 0 / -1 / -2. **Superseded:** (i) its beta differs from L1's min-gap-contact beta by
+  exactly 1 or 2 whole cells at 7 widths (sub-piece pairing, see the 15:36Z entry); (ii) orchestrator check of L1's
+  exact-contact seam points at c = -1, -2 against the baseline (S(-1) = (0.206612, 0.151609), S(-2) = (0.097993,
+  0.088267)): deviations in cells at W = 2000-14400 are O(1) with no growth in W (W = 7200: -1.31, -0.24, -1.14, -1.11;
+  W = 14400: -0.92, -0.82, +0.30, -0.63 for S_xi(-1), S_eta(-1), S_xi(-2), S_eta(-2)), i.e. absolute deviations
+  <= 6e-5 at 14400; (iii) the pre-registered cap at 14400 favours the model (z = -0.4 vs -2.9 for 0.18864).
+  L2 has been asked to list all exact sub-piece contacts and reconcile; pending.
+
 ## 2026-12-12 15:50Z (L1 milestone 2, db1eea0): pre-registered cap test at W = 14400 passed by the model
 
 * (Measured, verified) New identities 7801, 8400, 9001, 14400 (14400 x 21600: quarter burning test PASS, 35 min,
