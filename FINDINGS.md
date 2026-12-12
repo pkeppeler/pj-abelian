@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 23:23Z (L8 7b0c992, CI 49038228886, merged b1cd802): Y side stated in Lean; 19 leaves; cost measured
+
+- **Objects and statements**, in YSide.lean: zY, hexY, the octagon container contY, children, grandchild contacts, bands, and the real parameter Q = rho0 tau^(2j).
+  - Referee 3b's three-arc fan test is ValidFan3.
+  - YStrict (S1-S4 plus fan validity) is STATED, not proved.
+  - Faithfulness lemmas are proved: container endpoints, and the children's z_ab equal the parent's z_am and z_mb at tau.
+- **Leaves**, in YLeaves.lean: all 19 polynomials that ystrict_proof.py certifies on band 0 (j <= -3) are proved positive in Lean. That is S1, plus all four S3 relations.
+  - Each has an exact s^2 factor (s^4 for three of them), so they are proved on the open edge s > 0, as in L11.
+- **One leaf end to end**, in YFaith.lean: the orientation of the actual Lean objects equals 1/2 x the leaf polynomial, exactly. The other 18 leaves still lack this link.
+- **Axiom check:** 531 entries, all standard axioms. No sorry, no native_decide.
+- **Measured cost:**
+  - Sign leaf: about 25 s CPU (30x the wall pilot).
+  - Faithfulness chain: about 3 min and 8.6 GB per test.
+  - Projected for ystrict (802 polynomials): about 6 h for signs plus 27-40 h for faithfulness.
+  - yside_hex: hundreds of CPU-hours.
+  - Neither fits a GitHub runner (6 h, 16 GB).
+  - Scaling needs a verified reflective checker; L8 estimates 1-2 days to build it, with unmeasured per-leaf gains.
+- **Point raised by the formalisation (open):** "three orients >= 0" is the whole line or plane for a degenerate fan triangle, and the fan-validity tests only give >= 0. So both the certificates and the paper lemma "valid fan => simple star polygon" may need a non-degeneracy step. Referee 3b has been asked to settle three things: (a) whether degeneracy occurs on the real covering; (b) whether every inference holds under convex-hull semantics; (c) the minimal fix if not. Until then, FI-Y and FII-Y carry this flag.
+
 ## 2026-12-12 22:41Z (L9 b75f2bf): MILESTONE. The switch-ratio theorem is complete and refereed, conditional on an explicit trust base
 
 - PROOF.md status: "complete; written steps refereed by referee 3a, certificates audited by referee 3b; all findings closed". It is explicitly conditional on the trust base in sec. 0.1:
