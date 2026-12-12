@@ -2,6 +2,17 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L7 update): derivation restructured
+
+Commit 13d6395. `lines/L7/derivation.md` now runs: cited scaling limit (S0: Pegden-Smart arXiv:1708.09432 / 1105.0111)
+-> structural statements S2 (contact graph = LPS tangency graph; walls = lines x = +-2; seam = line x = 0), S3
+(localisation, monotone X and Y), S4 (single symmetric c = 0 patches), S5 (branch selection; effect < 1e-8)
+-> seam laws derived (Lemmas 3-8) -> L3c's proved algebra -> both regimes (Lemma 12, sympy; 44 asserts)
+-> predictions with pulls. L7 withdrew "separation not needed" (now S5). Localisation data: in X/Y, 145/188 intervals
+at W = 7200 have their mean inside; 35 of the 43 outliers span < 20 cells; 8 thin intervals (20-85 cells) are off by up
+to 0.36 in theta (open: fit noise or real). Route to S2: LPS GAFA Cor. 1.4 proves tangent => contact for Apollonian
+triangulations in acute triangles; ours is the degenerate case with one side on a packing line (possibly an obstacle form).
+
 ## 2026-12-12 (L5 milestone 2): square grids measure tau independently
 
 Commit 6ceff3e (lines/L5/NOTES.md secs. 4-5).
