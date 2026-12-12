@@ -53,6 +53,19 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 17:25Z (L5 2c1b346): 57 squares give tau independently
+
+* (Measured) 57 verified squares W = 250..8000 (incl. 16 consecutive widths 2401-2431 and 13 at 4801-4846), fit
+  XL = x0 W1 + b_parity (odd W sit 0.7 cell lower: centre defect cross; rms 0.31 cell): **x0 = 0.291591 +- 0.000031**
+  (W >= 1000, n = 43), 0.291599 +- 0.000040 (W >= 2400). So tau = 1/(2 x0) = 1.71473 +- 0.0002 and, through the linear
+  pillar law, rho* = 1.36278 +- 0.00004 (statistical). Model: x0 = 0.2915782, tau = 1.7148059, rho* = 1.3627941
+  (0.4 sigma). An independent route to the switch ratio from square grids only.
+* (Measured) Mode ratios at wall levels c = 0, -1, -2, -3 for 7 values of rho (W = 4800): S_+/int S_+ = 0.582-0.583
+  (1/tau = 0.58316), S_-/int S_- = 1.71 (tau).
+* (Measured) Frozen band cap = the "none" state at the last H before the band appears, y0 = ec(H_none) exactly
+  (2400: 0.68159 = ec(3272); 4800: 0.68163 = ec(6544), 4800 x 6544 verified "none"). So band-side 2 y0 is an upper bound on
+  pillar death, with a 0-2 row death/birth gap that vanishes like 1/W; this explains the earlier 2-5e-4 band-side excess.
+
 ## 2026-12-12 17:20Z (L1 108caf5): second pre-registered cap hit; beta and cap fits pin the model
 
 * (Measured, verified) 9001 -> 6134, 10800 -> **7360**, 12000 -> 8178. W = 10800 was pre-registered (commit 1725cbf):
