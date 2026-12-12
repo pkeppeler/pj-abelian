@@ -30,6 +30,26 @@ Results:
 
 namespace SandpileL8
 
+/-- `λ K = tau^2`, `K = tau^2 + tau + 1` (with `λ = (6 tau^2 - 7 tau - 2)/7`). -/
+theorem lam_mul_K : lam * (tau ^ 2 + tau + 1) = tau ^ 2 := by
+  unfold lam
+  linear_combination (3 / 7 * tau + 1 / 7) * tau_root'
+
+/-- `λ/(1 - λ) = tau^2/(tau + 1)`. -/
+theorem lam_ratio_eq : lam / (1 - lam) = tau ^ 2 / (tau + 1) := by
+  have ht := one_lt_tau
+  have hl := lam_mem
+  rw [div_eq_div_iff (by linarith) (by linarith)]
+  linear_combination lam_mul_K
+
+/-- `μ/(1 - μ) = 1/(tau (tau + 1))`. -/
+theorem mu_ratio_eq : mu / (1 - mu) = 1 / (tau * (tau + 1)) := by
+  have ht := one_lt_tau
+  have hm : mu < 1 := by
+    rw [mu_eq_inv, div_lt_one (by positivity)]; nlinarith
+  rw [div_eq_div_iff (by linarith) (by positivity)]
+  linear_combination mu_mul
+
 /-- Integral of X over the unit interval `[-n-1, -n]`. -/
 noncomputable def unitIntX (n : ℕ) : ℝ :=
   X0c * lam ^ (n + 1) + tau / (tau + 1) * (X0c * lam ^ n - X0c * lam ^ (n + 1))
