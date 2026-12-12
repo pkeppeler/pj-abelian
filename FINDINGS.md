@@ -2,6 +2,27 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L7 final): derivation document
+
+`lines/L7/derivation.md` (commit 49f7020; algebra.py, 38 sympy asserts). The closed form follows from six
+hypotheses by proved lemmas:
+* **H0** continuum limit = Perron solution (least viscosity supersolution with D^2 u in Gamma-bar, u = 0 outside):
+  standard type (Pegden-Smart framework, arXiv:1105.0111 / 1708.09432), not proved for cutoff 3 here.
+* **H1 + H2** inventory and contact graph: the Ford pieces occur, and patches meet exactly when their LPS circles are
+  tangent (walls = lines x = +-2, seam = x = 0). **This is the real structural input.** Data: tangent pairs gap
+  <= 0.40/L at all 19 widths; non-tangent controls keep O(1) gaps.
+* **H3** seam regularity / localisation of contact points (data consistent: theta_X on [-1, 0] 0.6325 vs 0.6316).
+* **H4** centre: single c = 0 patches meeting the axis (reflection symmetry; exact to 1e-10).
+* **H5** selection / global uniqueness. Status by orchestrator, combining L3c's final: symmetric corner PROVED unique
+  (arb-certified contraction, prove_unique.py, prove_wall.py); coupled unseparated system has discrete second roots at
+  near-degenerate nodes, effect on the ratio < 1e-8.
+* **Derived, not input:** Ford piece formula (<=> P_c, Y_c touch), Farey law (<=> neighbour gap 0), envelope
+  (exact telescoping + localisation), wall law (<=> P_n circle tangent to x = 2), corner self-similarity, h = cap/W
+  from P_0 = band + (eta - h)^2/2. Separation is not used: constant tau satisfies the unseparated laws.
+* **From minimality + LPS (Lemma 1):** no concave crease except along coordinate axes between pieces with
+  u_xixi = 2 (resp. u_etaeta = 2); hence u is C^1 wherever Ford pieces meet, so each contact is a gap = 0 equation.
+  What minimality does not (yet) give: which patches meet.
+
 ## 2026-12-12 (L7 milestone 1): the seam laws reduce to contact conditions
 
 Commit 9bc9670 (lines/L7/algebra.py: 32 sympy asserts re-deriving tau, sigma_X/Y, lambda, mu, beta, ratio cubic).
