@@ -53,6 +53,18 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 16:20Z (orchestrator, exact algebra): every constant is a polynomial in tau
+
+tau = real root of 2t^3 - t^2 - 3t - 2 (fixed point of the node map F(t, t) = t). PSLQ at 60 digits, then verified exactly
+by reducing each claimed minimal polynomial modulo 2t^3 - t^2 - 3t - 2 (remainder 0):
+* lambda = (6 tau^2 - 7 tau - 2)/7     (root of 7l^3 - 10l^2 + 11l - 4)
+* mu     = (13 - 4 tau^2)/7             (root of 7m^3 - 26m^2 + 27m - 4)
+* beta   = (1 + 16 tau - 8 tau^2)/26    (root of 104x^3 + 60x^2 + 22x - 7; equals (1 + 2tau - tau^2)/(2(1 + tau^2)))
+So lambda, mu, beta, h, the switch ratio, the square side 1 - 1/tau and the pillar rates all lie in the cubic field
+Q(tau) (discriminants -431 / -6896 are consistent with one field). The mediant split sigma(r) is rational in tau and r,
+and the integer-level seam points are Q(tau)-combinations of lambda^n and mu^n, so (given the split rule) every seam point
+S(p/q) is an exact element of Q(tau) reached by a finite recursion.
+
 ## 2026-12-12 16:10Z (orchestrator): what the cited scaling limit does and does not give
 
 Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke paper [15]).
