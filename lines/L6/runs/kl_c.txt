@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/user/pj-abelian/lines/L6/certify_kl.py", line 47, in <module>
+    u = np.load(f"/tmp/claude-0/s/341368454067/scratchpad/kl_W{W}.npy")
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/341368454067/scratchpad/kl_W600.npy'
