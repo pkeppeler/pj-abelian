@@ -543,8 +543,9 @@ fill(x, d_{j+1}, d_j) on x's side, from z_{x d_j} to z_{x d_{j+1}}. Put Gamma_x^
 Claims.
 (i) Gamma_x^{(y)} is a simple arc from z_xy to S(x), and Gamma_x^{(y)} = alpha_1 u Gamma_x^{(x (+) y)}.
     Proof: consecutive alpha_j share exactly z_{x d_{j+1}} (G2c + (A)); non-consecutive ones lie in fills with no
-    common contact, hence are disjoint (G2c); alpha_j lies in a set of diameter <= 4.34 (dX_j + dY_j) -> 0 around
-    S(x) (G3), and S(x) is on no fill (G2c). Concatenating parametrisations on [1 - 2^{1-j}, 1 - 2^{-j}] and sending
+    common contact, hence are disjoint (G2c); alpha_j lies in a set of diameter <= 8.68 (dX_j + dY_j) -> 0 around
+    S(x) (G3: the hexagon lies within diam(T) <= 4.34 (dX_j + dY_j) of its z_ab, 8.1; corrected from 4.34 per referee 3a C3),
+    and S(x) is on no fill (G2c). Concatenating parametrisations on [1 - 2^{1-j}, 1 - 2^{-j}] and sending
     1 to S(x) gives a continuous injective map of [0, 1]. The recursion is the definition with the first arc split off.
 (ii) J_ab is a Jordan curve. The two Gammas share only the fill(a, m, b), whose a- and b-arcs meet only at z_ab (A); the
     other fills of the two chains have no common contacts (G2c). The Gammas meet the seam only at S(a), S(b) (G2c);
@@ -553,14 +554,19 @@ Claims.
     three cut arcs A1 = Gamma_m^{(a)} (S(m) to z_am), A2 = Gamma_m^{(b)} (S(m) to z_mb), A3 = arc_m(fill(a, m, b))
     (z_am to z_mb), minus their endpoints on J_ab; the P_m patch is the Jordan domain bounded by A1 u A2 u A3.
     Proof: the cut arcs are simple ((i), (A)), have endpoints on J_ab (z_am is the end of alpha_1 of Gamma_a^{(b)},
-    z_mb likewise, S(m) on the seam), and their relative interiors are disjoint from J_ab and from each other (G2c:
-    the fills involved share only the contacts z_am, z_mb; A1, A2 meet only at S(m) by the argument of (ii)). Each open
+    z_mb likewise, S(m) on the seam), and their relative interiors are disjoint from J_ab and from each other ((A) where
+    two arcs belong to the same fill, e.g. A1's first arc and alpha_2(a) are two arcs of the chain fill (a, a (+) m, m) and
+    meet only at z_am; (G2c) for arcs of different fills; A1, A2 meet only at S(m) by the argument of (ii)). Each open
     cut arc is connected and misses J_ab, so it lies wholly inside or wholly outside. A1 and A2 lie inside: near S(m)
     the curve J_ab is the seam alone (the Gammas stay at positive distance from S(m)), and A1, A2 leave S(m) along
     the vertical tangent on the P side (sec. 2.3), i.e. into the region below the seam, which near S(m) is the inside
     (J_ab's other parts lie below the seam arc and the inside of J_ab near the seam arc is the side facing them).
     The theta-curve theorem (a Jordan domain cut by an interior cross-cut is the union of two Jordan domains bounded
-    by the cut and the two complementary boundary arcs) applied to A1, then A2, gives
+    by the cut and the two complementary boundary arcs) applied to A1, then A2, gives (placement of A2, referee 3a B2:
+    after the cut by A1, int J_ab = int J_am u J' u (A1 minus endpoints). z_mb is not on J_am: it is not a seam point, and the
+    only fill of the [a, m]-subtree sharing a Farey pair with fill(a, m, b) is the chain fill (a, a (+) m, m), which meets it
+    only at z_am != z_mb (F, (II)). So a small ball around z_mb misses cl(int J_am), which lies in J_ab u int J_am. A2 starts at
+    z_mb, lies in int J_ab, so it meets J'; being connected and disjoint from J_am and A1, it lies in J'.)
     int J_ab = int J_am u int J_mb u int D u (A1 u A2 minus endpoints), with D bounded by
     alpha_1(a) u A1 u A2 u alpha_1(b). A3 lies in D: the fill(a, m, b) is connected, its interior misses J_ab, A1, A2
     (G2c), and by (H-L') its corner at z_am is the sector between alpha_1(a) (on J_ab) and A3, adjacent to the sector
@@ -895,16 +901,28 @@ current open region:
   S(n) along Y_n's horizontal tangent into the Y side (sec. 2.3; it lies in Y-side hexagons). (b) leaves (w_n, 0) along the
   vertical into eta > 0. At z_{n,n+1} both leave into the open sectors not occupied by Y_{n+1}'s smooth boundary (B4).
   A connected open arc missing the boundary and having points inside is inside.
+  (Precise version, referee 3a 1.2: for (a), S(n) is a relative-interior point of the seam piece of the boundary of
+  R_{n+1}; the side eta > f is outside C_Y, so the side eta < f is in R_{n+1}. For (b), (w_n, 0) is a relative-interior
+  point of the wall segment and eta < 0 is outside Q. The tangent directions are not needed.)
+  Cut (c), referee 3a B1 (the tangent method fails at (w_n, 0): W_n has a cusp there, so (b) and (c) leave along the same
+  vertical ray). Fix, using only (B1): the wall part of (c) lies in fills of [n-1, n], hence in the open strip
+  w_{n-1} < xi < w_n. G_W(n, n+1) is the Jordan domain of a curve in the closed strip w_n <= xi <= w_{n+1}, so it lies in
+  that strip. Near (w_n, 0) the only faces of R_{n+1} after cuts (a), (b) are R'' and G_W(n, n+1): the closure of
+  G^Y(n, n+1) misses (w_n, 0), and earlier faces meet the wall only in [w_{n+1}, 1/2]. Hence the wall chain of (c) enters R''.
+  Its relative interior is connected and misses the boundary of R'', so all of cut (c) lies in R''.
 * The theta-curve theorem gives each piece as a Jordan domain bounded by the arcs listed above.
 Step 3 (corner). R_n lies in the disc of radius C lam^{-n} about the corner: its boundary is the wall segment [0, w_n] plus
 chains of Y_n of size O(lam^{-n}) (G3 and B1 scale with the unit interval's increments, lam^{-n} X0 and mu^{-n} Y0). So
 the intersection of all R_n is the corner point, and Q minus the corner is covered.
 Step 4 (P side). The mirror, with v_n, the left wall, (B2) for {eta < h}, and P_0 cut off against the axis and the line
-eta = h.
+eta = h. For the analogue of cut (c), use the left-wall strips in eta: the wall part lies in v_{n-1} < eta < v_n and
+G^L(n, n+1) in v_n <= eta <= v_{n+1} (B1 mirrored), exactly as above.
 The inclusion of each family's chain material in the right region, used in Steps 1-2, is exactly (G2c-side)(2) + (beta3)
 + (B1) + (B2). []
 
-Corner, two-sided localisation (referee issue 2): by Step 3, level-n regions lie in R_{n-1} \ int R_{n+1}. R_{n+1} is in the
+Remark (NOT proved and NOT used; referee 3a C2): a two-sided corner localisation. P4 and L9 4.5 use only the outer bound
+of Step 3 (level-n pieces lie within C lam^{|n|} of the corner). The sketch below rests on an unproved continuity in eps of
+infinitely many fills and is kept only as a remark. By Step 3, level-n regions lie in R_{n-1} \ int R_{n+1}. R_{n+1} is in the
 disc of radius C lam^{-(n+1)}. The complement of R_n contains the annulus between radii C' lam^{-n} and ..., because the
 boundary chains of Y_n are the Proposition K images (scale lam^{-n}, Y amplitude eps_n in [0, Y0]) of a fixed level-0
 picture. The distance of those chains from the corner is a continuous positive function of eps on the compact [0, Y0],
@@ -916,12 +934,18 @@ referee suggests, L9 NOTES 4.12 is an alternative route that needs only the oute
 At z = z_am (P side, child-cusp), three C^1 arcs leave z: alpha_1(a) = a's arc of fill(a, m, b), tangent ray rho_a;
 alpha_2(a) = a's arc of the chain fill fill(a, a (+) m, m), ray -rho_a (a is smooth through z); A1 = m's chain arc, ray rho_m
 (the same ray as m's arc of fill(a, m, b): m's cusp). The fill(a, m, b) corner is the sector (rho_a, rho_m), and the chain fill's
-corner is the sector (rho_m, -rho_a). The chain fill lies in G(a, m) = int J_am (Lemma T applied to [a, m]). So the sector
+corner is the sector (rho_m, -rho_a). The chain fill lies in int J_am. This is 9.2's step "fill inside" applied at the node
+[a, m] (it uses only that A1' is inside J_am, by the S(m') argument, and the local side of J_am at z_{a, a(+)m}); it is NOT
+Lemma T (iii) at [a, m], which would regress (referee 3a B3). It also uses the elementary local fact: if three arcs leave a
+vertex of a theta-curve with distinct tangent rays, the three faces near the vertex are the three sectors. So the sector
 next to alpha_2(a) on the rho_m side belongs to int J_am, and the sector (rho_a, rho_m) is on the other side of A1, i.e. in
 D (or in int J_mb, which is excluded at z_mb by the same argument). Hence int fill(a, m, b) is in D.
 Top wall: identical with the wall family (positive scales, child-cusp at every contact, 9.1).
 Y side: where Lam_Y has the same sign in the two gaps, the argument is the same with swapped coordinates. Where the
-signs differ (Q crosses 1, parent-cusp, 9.1), a's arcs of both fills leave z along the same ray rho_a (a has a cusp),
+signs differ (Q crosses 1, parent-cusp, 9.1), a's arcs of both fills leave z along the same ray rho_a (a has a cusp).
+Tangent rays alone do not fix their order. But each arc lies in its outer triangle, which has a side on l_a, and by strict
+convexity it meets l_a only at z; so alpha_1(a) and alpha_2(a) lie in opposite open half-planes of l_a (checked numerically by
+referee 3a, test E), which fixes the cyclic order below,
 and m's arcs leave along rho_m (fill(a, m, b)) and -rho_m (chain fill), so m is smooth. A1 is m's chain arc, along -rho_m.
 In cyclic order around z: ray rho_a, sector of fill(a, m, b), ray rho_m, the half-plane of m's patch, ray -rho_m (A1),
 sector of the chain fill, back to rho_a. Near z, J_am consists of A1 (-rho_m) and a's chain arc (rho_a), and int J_am is
@@ -932,7 +956,10 @@ that A1 enters). So it is in D.
 ### 11.5 Reduction of the fill-level input (orchestrator's proposal, checked)
 
 Claim. "Closed fills of distinct triples meet only at shared contacts" (used by Lemmas T and G) follows from:
-(I) hexagons Z of distinct triples have disjoint interiors (all families, all unit intervals);
+(I) hexagons Z of distinct triples have disjoint interiors, as certified: within each family (all unit intervals), and
+    seam-Y vs top wall, seam-P vs left wall (alpha). NOT certified, and not needed: seam-P vs seam-Y and left wall vs
+    seam-Y. For those pairs the fill-level statement follows from the side regions (2): seam-P and left-wall Z lie in
+    {eta > f}, seam-Y fills in {eta < f} (referee 3a C1). Lemma G uses only this;
 (II') contacts of different contact pairs are different points (injectivity);
 (a) R ∩ ∂Z = {x1, x2, x3} for every fill R.
 Proof: R ⊂ Z, and by (I) Z ∩ Z' ⊂ ∂Z ∩ ∂Z' (convex sets with disjoint interiors). So by (a), R ∩ R' is contained in
@@ -946,9 +973,9 @@ chords and arcs) meets ∂Z only at the x_i.
   disjoint open strips (xi in (S_xi(c), S_xi(d)) for seam-P, since the contact xi is the mean of the strictly increasing S_xi;
   (w_c, w_d) for the walls, by B1). Nested intervals: every child contact has strictly smaller eta than the parent's z_ab
   (seam-P: H eta-offsets -(2r+1), -(r+2) < 0 with Lam_P > 0; walls: heights Dw strictly decrease).
-* [open] seam-Y within the family: no monotone coordinate (z^Y has eta = mean of S_eta, which is not monotone; offsets flip
-  with sign Lam_Y).
-* [open] cross-family (seam-Y vs top wall, seam-P vs left wall) away from z_{n,n+1}.
+* seam-Y within the family: no monotone coordinate here; now [certified] by L11 via S1-S4 (sec. 12.5, ystrict_proof.py).
+* cross-family (seam-Y vs top wall, seam-P vs left wall) away from z_{n,n+1}: now [certified] by L11 (NOTES 4.5,
+  commits 0525507, f49074c).
 With this, the tangent-ray clause of (1b) is no longer used anywhere: the one-sided directions at contacts (9.1, B4, 11.4)
 come from the closed forms of Theorem 5.
 
@@ -1128,7 +1155,7 @@ Also L10 11.5 (a): R ∩ ∂Z = the three contacts. And U = closure of int U for
       which misses U_kappa', and U_kappa' contains S(c).
     * If c is in another unit interval: int U(I_n) misses U(I_m) (N4).
 
-(d) Component step [proved, with one small certified input missing, see GAP]. R is convex, hence connected.
+(d) Component step [proved; the xi > 0 input is now certified, see the note after GAP]. R is convex, hence connected.
     * R is in {eta > 0} by (N5).
     * R is in {xi < 1/2}: points of R other than contacts are in int Z, which is in int U(I_n). That lies in {xi < 1/2}
       because U(I_n) is in {xi <= 1/2} and touches the line only at the vertex S(0). Contacts are in U and are not S(0) by
@@ -1147,3 +1174,5 @@ Also L10 11.5 (a): R ∩ ∂Z = the three contacts. And U = closure of int U for
     S(-n-1), but the cone (0, 135 deg) allows xi to decrease, so it does not suffice alone.
 Also: L11 4.2's status header still says "one input open (S3)"; with 12.4/12.5 recertified, only the xi > 0 vertex check
 above remains.
+    UPDATE: closed. L11 added the xi > 0 vertex check to yside2_parts.py (lines 67-68; log lines 3, 6, ...), so U(I_n) lies in
+    {xi > 0, eta > 0, xi <= 1/2} (a polygon lies in the hull of its vertices). Referee 3a checked (d) as sound.
