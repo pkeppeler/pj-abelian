@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 248 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 256 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -150,6 +150,21 @@ How it chains (symmetric corner, L3c 8.1). Assume (H1) the law on every interval
 gives `t = F(t_L, t_R)`. `tree_unique` gives `t = tau` everywhere. This is now a machine-checked proof for all
 admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The composition into a single
 "tree of intervals" theorem is not yet written as one Lean statement. The three pieces are proved separately.
+
+## Phase C, the construction's corner integrals (`SandpileL8/Construction.lean`): proved; answers referee_2 issue 6
+
+| theorem | content |
+|---|---|
+| `unitIntX`, `unitIntY` (definitions) | integral of X (Y) over `[-n-1, -n]`: `X(-n-1) + th_X(1) dX` with `th_X(1) = tau/(tau+1)` (`th_Y(1) = 1/(1+tau)`), `X(-n) = X0 λ^n`, `Y(-n) = Y0 μ^n` |
+| `IX0`, `IY0` (definitions) | `I_X(0)`, `I_Y(0)` as infinite sums (`tsum`) over the unit intervals |
+| `IX0_eq`, `IY0_eq` | **`I_X(0) = tau X0`** and **`tau I_Y(0) = Y0`** (geometric series; equivalent to `λK = tau^2`, `μK = 1`) |
+| `centre_conditions` | `S_xi(0) = 1/2` and `I_eta(0) = 1/2` hold for the construction |
+| **`switch_ratio_of_construction`** | **no hypotheses**: `S_eta(0) = beta`, `2 I_xi(0) = ratio`, cubic, enclosure |
+
+What is taken as given (stated in the file): the unit-interval moments are the closed-form ones (`th_X(1)`, `th_Y(1)`).
+That is L10 sec. 2.0. Mediant additivity is proved here (`tree_of_intervals`), but the Riemann-sum limit that identifies the
+closed-form moments with integrals of the limit profile is not. So `unitIntX`/`unitIntY` are the construction's
+definitions of the unit-interval integrals. The infinite sum over unit intervals is a genuine `tsum`, evaluated exactly.
 
 ## Phase C, composed (`SandpileL8/Tree.lean`): proved
 
