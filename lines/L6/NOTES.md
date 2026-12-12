@@ -960,3 +960,31 @@ Caveats (unchanged):
 * chain polygon edges between consecutive contacts are straight; the acute gaps are now exact hexagons;
 * (W) is not certified exactly at domain boundaries;
 * corner levels beyond 8-9, and wall/seam depths beyond 4, are truncated.
+
+## 16. Cusp check at S(-1/2) (L10's prediction), numerically supported only, and inconclusive for P
+
+Test: L10 predicts P_{-1/2} meets S(-1/2) in a cusp tangent to xi = S_xi, while Y_{-1/2} has a smooth horizontal boundary there.
+Method (ustar/cusp.py, ustar/cusp2.py): Hessian labels on the identity at W = 4800 and 7200 (window w = 4 and 8 cells),
+width of the labelled run on each row at distance delta below S(-1/2). Output: ustar/cusp_4800.json, cusp_7200.json.
+
+Y_{-1/2}: labelled from delta = 2 cells, width about 310 cells at S (W = 7200), shrinking upward away from S.
+Wide at S, no pinch. Consistent with a smooth boundary through S. This part agrees with L10.
+
+P_{-1/2}: the first raw fit gave width ~ delta^p with p = 1.97 (w = 4) and 2.86 (w = 8) at W = 7200, which looked like a cusp.
+That fit is an erosion artefact: a window-w label loses about w cells of width, so raw width = true width - O(w) and
+the log-log slope near the first labelled row is inflated. With the erosion added back (width + w) and fitting only delta < 0.02 L:
+
+| W | w | linear slope d(width)/d(delta) | log-log exponent of width + w |
+|---|---|---|---|
+| 4800 | 4 | 0.311 | 0.89 |
+| 4800 | 8 | 0.306 | 0.94 |
+| 7200 | 4 | 0.190 | 0.91 |
+| 7200 | 8 | 0.200 | 1.04 |
+
+Reading: at fixed W the corrected width is linear in delta (exponent about 1), i.e. a wedge at lattice resolution,
+not delta^2. But the wedge slope is not converged: it falls from about 0.31 to about 0.20 between W = 4800 and 7200
+(same continuum window). A true continuum corner would give a W-independent slope; a cusp would give a slope that keeps
+falling to 0 as W grows. The data are compatible with the cusp, with a lattice smoothing layer of width that scales like a fixed number of cells,
+but do not establish it. Two W values cannot tell slope -> 0 from slope -> c > 0.
+Status: Y smooth at S is supported. P cusp is not confirmed and not refuted. The previously quoted p of about 2 is withdrawn.
+Deciding it would need W = 9600+ or a direct comparison of P's boundary with the predicted tangency curve.
