@@ -14,8 +14,8 @@ Versions: python-flint 0.9.0, sympy 1.14.0, mpmath 1.3.0. Repo state: branch cla
 |---|---|---|
 | FI-W | `wall_hex_proof.py` | **sound.** Own exact sign test (no bisection), objects match L10 exactly. |
 | FI-P | `pside_hex_proof.py` + written Minkowski step | **sound**, given B1 (closed: patched rerun gives an identical log). |
-| FI-Y | `yside_hex_proof.py` | **sound for what Lemma G and FII-Y consume**: containment, separation, cone nesting. The NOTES' derivation "U is a simple star polygon" from the fan test is not valid for octagons (B2). The conclusions used do not need it (B2 explains why), and the stronger test passes (B2). |
-| FII-Y | `ystrict_proof.py`, `bern2.py` | **sound after B2.** The "strictly outside" certificates of S1/S2/S4 need U_L, U_R to have winding 1, which the committed fan test does not certify. Rerun with a sufficient fan test: see B2. Covering and objects are correct. |
+| FI-Y | `yside_hex_proof.py` | **sound.** The committed fan test does not certify winding 1 for octagons (B2). The conclusions consumed do not need it, and the script also passes with a sufficient fan test (B2, closed). |
+| FII-Y | `ystrict_proof.py`, `bern2.py` | **sound with the B2 fix.** The committed script's "strictly outside" certificates (S1/S2/S4) need winding 1 of U_L and U_R, which its fan test does not certify. With the three-arc fan test, all 96 strict relations certify (`arc_rerun.log`). Covering and objects are correct. |
 | FII-U | `yunit_contacts.py` | **sound**, given B1 (closed). |
 | FII-X | `crosscontacts.py` | **sound**, given B1 (closed). The m = -1 fan test is weaker than claimed but true at that exact instance (C2). |
 | S-Y (iii), (iv) | `yside2_parts.py` | **sound**, given B1 (closed). |
@@ -24,7 +24,7 @@ Versions: python-flint 0.9.0, sympy 1.14.0, mpmath 1.3.0. Repo state: branch cla
 | G-b3T | `topwall_beta3.py` | **sound**, given B1 (closed). |
 | G-b3L | `lines/L10/leftwall_beta3.py` | **sound.** It does not exit nonzero on failure (C1). Its float-evaluated tau bracket is correct in exact arithmetic. |
 
-No A-level issue. I found no row that certifies the wrong statement, wrong objects or the wrong parameter set.
+No A-level issue. Both B issues are closed by reruns made here. I found no row that certifies the wrong statement, wrong objects or the wrong parameter set.
 
 ## Ranked issues
 
@@ -84,9 +84,13 @@ Fix (implemented and run): replace the pair test by "the 6 fan angles split into
 <= 180 deg". It is certified by `orient(v, V_p, V_j) >= 0` for every j in each arc [p, q]. Then
 total + exterior <= 4 x 180 deg, so winding 2 needs every arc and the exterior to be exactly 180 deg. That is a
 degenerate collinear configuration, and continuity of the total angle excludes it. Any star polygon with total angle
-<= 360 deg admits such a split (greedy argument). I reran yside_hex and ystrict with this test. The result is in the
-addendum at the end of this file. If both pass, B2 is closed; the committed scripts should adopt the test, and NOTES
-3.5 (i) needs correcting.
+<= 360 deg admits such a split (greedy argument).
+
+**Result: closed.** I reran yside_hex and ystrict with this test (`arc_fan_test.py`, `arc_rerun.log`). Both pass:
+* yside_hex: ALL CHECKS PASSED, same 2272 relations, all 16 bands get certified fans;
+* ystrict: all 96 strict relations, 850 polynomials, smallest coefficient 245.7.
+
+The committed scripts should adopt the test, and NOTES 3.5 (i) needs correcting.
 
 ### C1. `lines/L10/leftwall_beta3.py` always exits 0 and writes its log relative to the cwd
 
@@ -230,6 +234,6 @@ eps-families include eps -> 0 as a closed endpoint.
 | `s3_corner_mutation.py` / `.log` | corner mutation |
 | `fan_criterion_counterexample.py` / `.log` | witness for B2 |
 | `certify_flag_fix.patch`, `rerun_patched.sh`, `patched_rerun.log` | B1 fix and rerun |
-| `arc_rerun.log` | B2 fix rerun |
+| `arc_fan_test.py`, `arc_rerun.log` | B2 fix and rerun |
 
 The mutation and rerun scripts take a sandbox directory, because the L11 scripts write their logs next to themselves.

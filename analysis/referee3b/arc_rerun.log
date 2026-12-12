@@ -1,0 +1,91 @@
+Referee 3b, B2 fix: yside_hex_proof.py and ystrict_proof.py rerun with tests_valid replaced by the three-arc fan test
+(each of three consecutive arcs of fan angles <= 180 deg, certified by orient(v, V_p, V_j) >= 0 for all j in the arc; all 10 splits tried).
+Patch applied to sandbox copies by the Python snippet reproduced in docs/referee_3b.md (B2).
+
+== yside_hex_proof.py (arc test)
+  ok   band 0 P: fan from Sb valid
+  ok   band 0 L: fan from Sm valid
+  ok   band 0 R: fan from Sb valid
+  ok   band 1 P: fan from Sb valid
+  ok   band 1 L: fan from Sm valid
+  ok   band 1 R: fan from BR valid
+  ok   band 2 P: fan from B valid
+  ok   band 2 L: fan from Sm valid
+  ok   band 2 R: fan from BR valid
+  ok   band 3 P: fan from B valid
+  ok   band 3 L: fan from Sm valid
+  ok   band 3 R: fan from cbR valid
+  ok   band 4 P: fan from B valid
+  ok   band 4 L: fan from BL valid
+  ok   band 4 R: fan from cbR valid
+  ok   band 5 P: fan from B valid
+  ok   band 5 L: fan from BL valid
+  ok   band 5 R: fan from caR valid
+  ok   band 6 P: fan from cb valid
+  ok   band 6 L: fan from BL valid
+  ok   band 6 R: fan from caR valid
+  ok   band 7 P: fan from cb valid
+  ok   band 7 L: fan from BL valid
+  ok   band 7 R: fan from AR valid
+  ok   band 8 P: fan from ca valid
+  ok   band 8 L: fan from BL valid
+  ok   band 8 R: fan from AR valid
+  ok   band 9 P: fan from ca valid
+  ok   band 9 L: fan from cbL valid
+  ok   band 9 R: fan from AR valid
+  ok   band 10 P: fan from A valid
+  ok   band 10 L: fan from cbL valid
+  ok   band 10 R: fan from AR valid
+  ok   band 11 P: fan from A valid
+  ok   band 11 L: fan from caL valid
+  ok   band 11 R: fan from AR valid
+  ok   band 12 P: fan from A valid
+  ok   band 12 L: fan from caL valid
+  ok   band 12 R: fan from Sm valid
+  ok   band 13 P: fan from A valid
+  ok   band 13 L: fan from AL valid
+  ok   band 13 R: fan from Sm valid
+  ok   band 14 P: fan from Sa valid
+  ok   band 14 L: fan from AL valid
+  ok   band 14 R: fan from Sm valid
+  ok   band 15 P: fan from Sa valid
+  ok   band 15 L: fan from Sa valid
+  ok   band 15 R: fan from Sm valid
+Part 3 summary: 2272 relations, 28 needed a split of the band (cells used: [4, 4, 7, 31, 4, 4, 7, 16, 10, 10, 7, 4, 4, 4, 4, 4, 4, 7, 10, 16, 7, 4, 4, 10, 7, 4, 31, 4]); 2D certifier: 11687 polynomials, 11390 Bernstein cells, smallest certified Bernstein coefficient 1.202e+01
+RESULT: ALL CHECKS PASSED  [311s]
+
+== ystrict_proof.py (arc test)
+  ok   [2D region j <= -3 0] P: fan from Sb valid
+  ok   [2D region j <= -3 0] L: fan from Sm valid
+  ok   [2D region j <= -3 0] R: fan from Sb valid
+  ok   [2D region j <= -3 0] S1-S4 (12 strict point relations) certified [41s]
+  ok   [2D region j >= 4 21] P: fan from Sa valid
+  ok   [2D region j >= 4 21] L: fan from Sa valid
+  ok   [2D region j >= 4 21] R: fan from Sm valid
+  ok   [2D region j >= 4 21] S1-S4 (12 strict point relations) certified [43s]
+  ok   [curve j = -2 23] P: fan from Sb valid
+  ok   [curve j = -2 23] L: fan from Sm valid
+  ok   [curve j = -2 23] R: fan from BR valid
+  ok   [curve j = -2 23] S1-S4 (12 strict point relations) certified [42s]
+  ok   [curve j = -1 25] P: fan from B valid
+  ok   [curve j = -1 25] L: fan from Sm valid
+  ok   [curve j = -1 25] R: fan from cbR valid
+  ok   [curve j = -1 25] S1-S4 (12 strict point relations) certified [59s]
+  ok   [curve j = 0 27] P: fan from cb valid
+  ok   [curve j = 0 27] L: fan from BL valid
+  ok   [curve j = 0 27] R: fan from AR valid
+  ok   [curve j = 0 27] S1-S4 (12 strict point relations) certified [30s]
+  ok   [curve j = 1 29] P: fan from A valid
+  ok   [curve j = 1 29] L: fan from cbL valid
+  ok   [curve j = 1 29] R: fan from AR valid
+  ok   [curve j = 1 29] S1-S4 (12 strict point relations) certified [31s]
+  ok   [curve j = 2 31] P: fan from A valid
+  ok   [curve j = 2 31] L: fan from AL valid
+  ok   [curve j = 2 31] R: fan from Sm valid
+  ok   [curve j = 2 31] S1-S4 (12 strict point relations) certified [35s]
+  ok   [curve j = 3 33] P: fan from Sa valid
+  ok   [curve j = 3 33] L: fan from AL valid
+  ok   [curve j = 3 33] R: fan from Sm valid
+  ok   [curve j = 3 33] S1-S4 (12 strict point relations) certified [38s]
+Part 3 summary: 96 strict relations; 2D certifier 850 polynomials, 856 cells, smallest certified coefficient 2.457e+02
+RESULT: ALL CHECKS PASSED  [333s]
