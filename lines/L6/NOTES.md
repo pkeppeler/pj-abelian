@@ -658,3 +658,45 @@ Options:
 * building the coarse stages from the model's own pieces (P_0/Y_0/P_n/Y_n + wall trees), with spline
   placeholders only in the gaps: needs the patch geometry of 7.9;
 * local mesh refinement at the top wall.
+
+## 9. Local-min test (orchestrator, for Lemma M finite-depth supersolutions)
+
+Question: is u locally the min of its model pieces, so that v_d = min{q_i on D_i} over finitely many exact pieces
+is a supersolution with top(v_d) = h? Data: W = 4800, units of 1/L. A uniform finite-size offset of about -0.25/L
+is present on every patch (the on-patch medians are -0.1 .. -0.3); read the numbers relative to it.
+
+* `ustar/localmin.py` (`localmin.json`), neighbourhood = 2 x patch diameter, 75 pieces: seam P/Y with c in [-2,0] and
+  k <= 8, wall families on [-2,0] to depth 3, gasket roots, P_0.
+  * **Small pieces pass:** min(q - u) >= -0.4 for every patch of diameter <~ 0.015.
+  * **Large pieces fail at this scale**, with continuum-size dips:
+
+    | piece | min(q - u) | piece | min(q - u) |
+    |---|---|---|---|
+    | P_-1 | -121 | Wleft_-1/2 | -147 |
+    | P_0 | -85 | Wleft_-2/3 | -29 |
+    | Y_-1 | -67 | P_-1/2 | -22 |
+    | Y_0 | -53 | Wleft_-3/2 | -19 |
+    | P_-2 | -33 | Wtop_-1/2 | -11 |
+    | P_-2/3 | -7.9 | gasket(-1,-1/2,0), data-matching root | -5.4 |
+
+    The dips are attained far from the patch, typically at the edge of the 2 x diameter box.
+* `ustar/localmin2.py` (`localmin2.json`), exact distance from the Hessian-matched patch, for the 8 largest seam pieces:
+  * min(q - u) stays at the on-patch offset (-0.19 .. -0.29) out to 48-96 lattice cells (0.01-0.02 in xi, eta);
+  * it falls to -0.4 .. -2.4 at 192 cells (0.04), a genuine continuum dip.
+  * So **u is locally the min of its pieces only in tight neighbourhoods** (~0.01-0.02 here, larger for larger
+    patches). Lemma M domains D_i must be tight dilations of the patches, not 2 x diameter boxes.
+* `ustar/gapmin.py`, gasket gaps: on the cells of the gasket patch (curvature 12 and 28), min of the three parents
+  minus u.
+
+  | gap | cells | min | median | max |
+  |---|---|---|---|---|
+  | (P_-1, P_-1/2, P_0) | 26012 | -0.19 | +1.75 | +3.41 |
+  | (P_-1, P_-2/3, P_-1/2) | 7085 | -0.22 | +0.01 | +0.29 |
+  | (P_-1/2, P_-1/3, P_0) | 4831 | -0.25 | -0.06 | +0.17 |
+
+  **So the min of the parents is >= u (up to the offset) inside these gaps.** It is an admissible placeholder fill there,
+  as the orchestrator's plan needs.
+
+Reading: the Lemma M route is viable, but only with tight domains D_i around the true patches. For gaskets these are
+LPS's Apollonian triangles (now described in docs/literature.md, Addendum 2). The seam and wall gaps need their own
+shapes (L10). Gap placeholders = min of the three parents passes the test in the three gaps checked.
