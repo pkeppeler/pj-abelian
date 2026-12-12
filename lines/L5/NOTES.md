@@ -215,3 +215,24 @@ W = 2400 gives the same pattern (c = -1: 0.5808 - 0.5826).
 Model: 1/tau = 0.583158 and tau = 1.714806. So at every wall level the symmetric ratio is 1/tau, independent
 of rho (decoupling), and the antisymmetric ratio is tau (forced by the wall law int S_+ int S_- = S_+ S_-).
 Deeper levels sit ~0.1-0.3% low (fewer cells per level: ~370 cells at c = -2, W = 4800).
+
+## 9. x0 from 57 verified squares (M)
+
+Added 16 widths 2401..2431 (from the 2400 identity), 13 widths 4801..4846 (from 4800), doubling chains
+from brute 275/325/375/425/550../850.., and 5600, 8000. `x0fit2.py` (XL = x0 W1 + b_even/odd):
+
+| cut | n | x0 | tau = 1/(2 x0) | rho* |
+|---|---|---|---|---|
+| W >= 1000 | 43 | 0.291591 +- 0.000031 | 1.71473 | 1.36278 +- 0.00003 |
+| W >= 2000 | 36 | 0.291589 +- 0.000038 | 1.71474 | 1.36278 +- 0.00004 |
+| W >= 2400 | 34 | 0.291599 +- 0.000040 | 1.71468 | 1.36277 +- 0.00004 |
+
+rms residual 0.31 cell, offsets even -0.31 / odd -0.98 cell, stable across cuts (no visible drift from
+1000 to 8000). Errors are statistical (LSQ); a residual finite-size drift below ~0.3 cell over the range
+cannot be excluded. Model (constant tau): x0 = 0.2915782, tau = 1.7148059, rho* = 1.3627941, i.e. 0.4 sigma.
+
+So, conditional on the linear law (x0 rho-independent), the SQUARE grids give rho* = 1.36278 +- 0.00004.
+Tension: band-side 2 y0 at H/W = 1.5 is 1.36318 (2400), 1.36307 (2880), 1.36326 (4800), 1.36301 (7200),
+and the cap fit gives 1.36294 +- 1e-4: 2-5e-4 higher, i.e. 1-2.5 rows at these W. Either the band side
+converges slowly from above, or x0 picks up a small rho-dependence near death in the limit. The 4800 pinch
+(running) tests this directly at one W.
