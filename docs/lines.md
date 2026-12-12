@@ -20,7 +20,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 38bd897 merged (CI 49011624403), 248 theorems: Thm 4 Q invariant, Thm 5 hexagons P/Y/walls, Thm 6 chord rule; waiting for L11 |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | bb52be4: PROOF.md first complete pass (A-D chain, open inputs O1-O4, citations C1-C4); updating for L10 Thm 4 / Lemma T |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 8fa99e6: Lam_Y != 0 proved (invariant Q -> Q tau^+-2); Y side = countably many 1-param families; Lemma T (G2c)+(S) => (G4); Prop K corners, P1a walls proved |
-| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 57ff7e0: wall for hexagons Z proved exactly; P and Y sides proved for triangles; next P/Y for Z, then P-vs-Y cross |
+| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | db4e56d: walls and P side proved exactly for hexagons Z; next Y side for Z, then P-vs-Y cross |
 
 ---
 

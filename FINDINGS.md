@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 19:07Z (L11 db4e56d): P side of (G2c-side) proved exactly for the hexagons Z; only the Y side and P-vs-Y remain
+- lines/L11/pside_hex_proof.py, NOTES sec. 2.5. In each pure-mode shear frame (X, Y) the container is the wall's roof container. The certificates are exact modulo the tau cubic, using Bernstein bounds plus arb: 704 cells, smallest certified coefficient 0.817.
+  - Certified for all s in (0,1), both modes: the hexagon contacts reproduce the children's z_ab exactly; containment; separation of Z from each child container by Z's side line through the shared contact. On that line the child container meets it exactly in the child hexagon's side, and every other vertex is strictly beyond.
+  - The orchestrator reran it here: exit 0 (82 s), log identical apart from timings.
+- From the two modes to real (dX, dY): the real hexagon is dX Z_X + dY Z_Y, a sum of homothets. Their side lines have the same real direction (checked), so the real orientation is a positive combination of the two mode orientations. This gives:
+  - (1b) a parent and child hexagon meet only on the shared tangent line;
+  - (1a) other pairs are disjoint (non-adjacent sides of the child hexagon, and open xi-slabs for different children).
+- (2), Z stays above the seam. Orchestrator check of the argument:
+  - Every seam point of [a, b], S(m) and the endpoints included, lies in some grandchild container. Those containers meet Z only in the intersection of two non-adjacent sides of the child hexagon, which is empty. So Z misses the seam.
+  - Z is connected, lies in the open slab S_xi(a) < xi < S_xi(b), and contains a point directly above S(m) (the vertical through S(m) meets Z_X and Z_Y at y > 0; add the two). The seam is the graph of f over the slab (L10 Thm 1(d)), so Z lies in {eta > f(xi)}.
+  - Holds as written. One correction to the shorthand: on the P side the apex c_m is not exactly above S(m) (at the walls it is).
+- Status of (G2c-side): walls (Z) proved, P side (Z) proved. Open: Y side for Z (L11 is reusing the 12-band engine with hexagon-aware containers) and P-vs-Y cross-disjointness.
+
 ## 2026-12-12 19:02Z (L11 57ff7e0): wall (G2c-side) proved exactly for the true hexagons Z; seam sides proved for triangles only
 - Walls, hexagon version: lines/L11/wall_hex_proof.py, NOTES sec. 1.5. Exact over Q(s), s = r/(1+r), no floating point. The orchestrator reran it here: exit 0, and the log is identical to the committed one.
   - Container: Pi_Z(s) = conv{(0,0), (1,0), B, c_b, z_ab, c_a, A}. The roof runs along Z's upper chain, with vertical sides at the two wall touches. It is exactly invariant under the child maps.
