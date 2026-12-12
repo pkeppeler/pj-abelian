@@ -1,0 +1,46 @@
+L12 literature sources (accessed 2026-12-12). See docs/literature_apollonian.md for what each says.
+
+Q1/Q2
+https://arxiv.org/abs/1208.4839                      LPS, Apollonian structure in the Abelian sandpile (GAFA 2016)
+https://arxiv.org/abs/1309.3267                      LPS, Apollonian structure of integer superharmonic matrices (Annals 2017)
+https://tesidottorato.depositolegale.it/handle/20.500.14242/127753   Paoletti PhD thesis (Pisa 2012), App. C
+https://www.e-periodica.ch/view/ens-001/1959/5/12    de Rham, Sur les courbes limites de polygones obtenus par trisection (Ens. Math. 1959), doi:10.5169/seals-35472
+https://www.e-periodica.ch/download/ens-001:1959:5/ocr-fulltext   OCR of the 1959 volume (used for quotes)
+https://eudml.org/doc/140466                         de Rham, Un peu de mathematiques a propos d'une courbe plane (Suite), Elem. Math. 2 (1947) (not read)
+https://geodesic.mathdoc.fr/item/IM2_2004_68_3_a7    Protasov, On the regularity of de Rham curves (Izv. Math. 2004), abstract
+https://arxiv.org/abs/1703.03380                     Chari-Frisch-Kelleher-Rogers (quotes Protasov Thm 2)
+https://arxiv.org/abs/1608.04558                     Barany-Kiss-Kolossvary, pointwise regularity of affine zipper curves
+https://arxiv.org/abs/2607.16332                     Khoruzhevskii, corner-cutting area (2026)
+https://arxiv.org/abs/1507.05829                     Okamura, regularity for de Rham's functional equations
+https://arxiv.org/abs/1205.3632                      Okamura, singularity results (linear fractional)
+https://linas.org/math/de_Rham.pdf                   Vepstas, A gallery of de Rham curves
+https://en.wikipedia.org/wiki/De_Rham_curve
+https://en.wikipedia.org/wiki/Minkowski%27s_question-mark_function
+https://api.openalex.org/works?filter=cites:W1911280028   citers of LPS GAFA
+https://api.openalex.org/works?filter=cites:W1522261889   citers of LPS Annals
+
+Q3
+https://hal.science/hal-00016377                     Le Borgne-Rossin (HAL version, French)
+https://doi.org/10.1016/S0012-365X(02)00347-3        Le Borgne-Rossin, Discrete Math 2002 (publisher PDF not accessed)
+https://dmtcs.episciences.org/2308/pdf               Dartois-Magnien 2003
+https://arxiv.org/abs/0809.3416                      Caracciolo-Paoletti-Sportiello 2008
+https://arxiv.org/abs/0808.1732                      Dhar-Sadhu-Chandra 2009
+https://arxiv.org/abs/1708.09432                     Pegden-Smart, Stability of patterns
+https://arxiv.org/abs/2007.05792                     Melchionna, identity on an ellipse
+https://arxiv.org/abs/1611.00411                     Levine-Peres survey
+https://arxiv.org/abs/1806.10823                     Lang-Shkolnikov, harmonic dynamics
+https://arxiv.org/abs/2612.11003                     Kaiser, central square (2026)
+https://arxiv.org/abs/1502.06284                     Kalinin-Shkolnikov, tropical curves in sandpile models
+
+Q4
+https://loogle.lean-lang.org/                        Mathlib name search (JordanCurve, Brouwer, bernstein, Polygon)
+https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Bernstein.html
+https://github.com/alerad/leancert                   LeanCert (interval arithmetic; kernel trust mode)
+https://github.com/rkirov/jordan_pick                polygonal + continuous JCT, Pick (Lean 4)
+https://github.com/alok/JordanCurveTheorem           Kanovei-Reeken nonstandard JCT (Lean 4)
+https://github.com/TuriMath/jordan-curve-theorem     JCT (Lean 4, AI-agent lab)
+https://lean-lang.org/eval/problems/jordan_curve/    lean-eval JCT statement
+https://arxiv.org/abs/2607.01734                     Reformalization of the Jordan Curve Theorem
+https://shemesh.larc.nasa.gov/fm/pvs/Bernstein       PVS Bernstein library (Munoz-Narkawicz, JAR 2013)
+https://arxiv.org/abs/1301.1702                      Solovyev-Hales, Flyspeck nonlinear inequalities
+https://core.ac.uk/download/49583275.pdf             Bertot-Guilhot-Mahboubi, Bernstein in Coq
