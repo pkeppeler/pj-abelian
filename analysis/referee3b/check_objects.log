@@ -1,0 +1,31 @@
+== 1. model consistency (independent code from the NOTES), depth 9 units [-1, -2, -3, -6]
+  ok   Thm 4: Q / (rho_0 tau^(2j)) - 1 <= 7.64e-46 over 4092 nodes; j values seen [-14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  ok   Thm 2 + 2.1: hexagon vertex z_am/z_mb = child's z_ab (P and Y), max dev 5.83e-51
+  ok   Thm 5 tangent bookkeeping: c_m, z_am, c_b(L) collinear and c_a, z_am, c_a(L) collinear; mirror at z_mb (P, Y): max 3.26e-47
+  wedge configurations at z_am / z_mb (family, sign <c_m-z_am, c_b(L)-z_am>, sign <c_a-z_am, c_a(L)-z_am>, same at z_mb):  {('P', 1, -1, 1, -1): 2044, ('Y', 1, -1, -1, 1): 232, ('Y', 1, -1, 1, -1): 1651, ('Y', -1, 1, 1, -1): 161}
+  (+,-): parent and child share the ray z_am->c_m, separating line = line z_am c_m (the one L11 1.5/2.5 use);
+  (-,+): they share the ray z_am->c_a instead (Y side only, when Lam_Y(parent), Lam_Y(child) differ in sign).
+  rho_0 = 0.77424658466809872518  tau^-1 = 0.583156373699  tau^-2 = 0.340071356186
+  ok   rho_0 in (tau^-2, 1) and != tau^-1: Q never 1, Q never tau^(odd) (S3 corners not real)
+  ok   walls: hexagon z_am/z_mb = child contact (L10 3.1 (c)), max dev 2.71e-51
+== 2a. wall_hex_proof.py: normalised hexagon / container vs L10 3.1 + Thm 5 (top and left wall)
+  ok   wall hexagon (script, normalised, mapped by (w_a + Dw x, Dw y)) = model, 4572 vertices, max dev 9.07e-49
+  ok   descendant wall hexagons (4 levels) inside the script's container Pi_Z: min signed distance/Dw -2.15e-50 (0 = touching)
+== 2b. pside_hex_proof.py: mode hexagons/containers, Minkowski recombination vs model hexP
+  ok   P hexagon: S(a) + dX L_X(Z_X) + dY L_Y(Z_Y) = model hexP, 2286 vertices, max dev 2.16e-47
+  ok   descendant P hexagons and seam points (5 levels) inside the Minkowski container: min signed dist/(dX+dY) -1.17e-50
+== 2c. yside_hex_proof.py / ystrict_proof.py: octagon container vs model octY, at the node's own (r, dX, dY, S(a))
+  ok   yside_hex_proof.py: octagon = model (L11 3.7 verbal definition), 6120 vertices, max dev 2.18e-47
+  ok   yside_hex_proof.py: normalised (s, q) objects HP, HL, HR = real node objects, max dev 3.81e-49
+  ok   ystrict_proof.py: octagon = model (L11 3.7 verbal definition), 6120 vertices, max dev 2.18e-47
+  ok   ystrict_proof.py: normalised (s, q) objects HP, HL, HR and grandchild contacts = real node objects, max dev 3.81e-49
+== 2d. eps-family scripts: objects in (t, e) at e = tau^(-2k), scaled by lam^k, vs model, k = 0..8
+  ok   topwall_beta3: root wall hexagon of [n, n+1], touches: max dev 3.38e-51
+  ok   topwall_beta3: every seam point used is a real seam point of [n,n+1] or [n+1,n+2], max dev 1.44e-50
+  ok   alpha_proof.py: Y octagon of the unit interval [n, n+1], n = -1-k: max dev 5.71e-51
+  ok   alpha_proof.py: wall containers of [m-1,m], [m,m+1] (touches, z, apexes): max dev 9.37e-51
+  ok   yside2_parts.py: Y octagon of the unit interval [n, n+1], n = -1-k: max dev 5.71e-51
+  ok   alphaP_proof.py: z^P of I_m and left-wall z of [m, m+1] (swapped): max dev 4.36e-51
+  ok   crosscontacts.py: Y root/child octagons, wall child containers, z^P, left-wall child containers: max dev 6.13e-51
+  ok   yunit_contacts.py: root contacts at q = q_n (s = q_n/q_0) = model, k = 0..8, max dev 8.46e-51
+RESULT: ALL OK

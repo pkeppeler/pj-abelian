@@ -1,0 +1,4 @@
+fan triangle orientations: [0.866025, 0.866025, 0.1736486295, 0.173648222096, 0.173648, 0.707107]
+exterior wedge orientation: 0.707107   pair (0,1) test orient(v, V0, V2): 0.866025
+all tests_valid conditions >= 0: True
+total turning of the rays V0..V6 plus the exterior wedge, in turns: 2.0 (winding 2: not a simple star polygon)
