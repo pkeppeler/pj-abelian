@@ -23,8 +23,8 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | ba8b694 merged: NOTES status headers current; idle pending referee 3b |
 | R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0 + follow-up f20a996, merged): no class A; B1-B3, C1-C5 closed (L10 d2f1c69, L9 dc9eec2) |
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | referee 3b: certificate scripts vs objects (PROOF sec. 7 item 2) |
-| L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (d69fb3b merged): exact de Rham identification; Stern/? closed form; regularity; seam = de Rham arclength at ?(c), closed form in tau; dX ⊥ dY |
-| L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | 6496a92 merged: main result not found in print; Apollonian regularity known (de Rham 1959); no JCT in Mathlib; follow-up on Stern formula, length lemma, seam family |
+| L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
+| L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | DONE (9e58055 merged): main result not found in print; Apollonian curve facts known (de Rham 1947/1959, Baake-Coons, Protasov); seam family a+b+sqrt(ab)=1 not found |
 
 ---
 

@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:50Z (L12-lit 9e58055, round 2): what is new on the curve side, finally graded
+
+- (a) The Stern partial-sum position formula is KNOWN in substance.
+  - Baake-Coons, Acta Arith. 2018 (arXiv 1706.00187), Prop. 3.1, via Dumas (LAA 2013): Stern's summatory function is governed by the trisection maps. L12-lit checked exactly that y(t) = 2 f0(t).
+  - Their singular F (Hoelder exponent log2(3/phi)) is the normalised l1-arclength of de Rham's curve, but nobody states that link.
+- (b) The (q + q') 3^-n length lemma: immediate from de Rham 1947 sec. 5(d), not stated anywhere.
+- (c) Protasov 2004 (read in Russian):
+  - at omega = 1/3 the tangent's global Hoelder exponent is 0;
+  - local exponents fill [0, 1.558];
+  - at arclength-typical points the exponent is >= log2(9/4) = 1.170.
+  - L12's numerical 1.21 is consistent with that bound. Protasov says the exact a.e. exponent is unknown except at omega = 1/4.
+- (d) **NOT FOUND: the family aU, bU^T with a + b + sqrt(ab) = 1.** It is not de Rham's two-ratio trisection (an eigenvalue argument shows that is Jordan-type only at 1:1:1). It sits trivially inside de Rham 1957's general class (not read). The constraint itself appears nowhere searched.
+- (e) Mutual singularity: PARTLY. There is a standard ergodic-theory route (matrix-product measures, Feng; Walters 6.10), but no statement for these curves. L12's proof for the seam is a direct drift argument.
+- **Net grading of novelty** (literature search, not a guarantee):
+  - New: the switch ratio and its closed form; the cap constant; the seam as arclength-vs-slope of D_{lam, mu} (family a + b + sqrt(ab) = 1, a/b = tau^2), with closed-form increments; dX ⊥ dY for the seam.
+  - Known: everything about Apollonian curves themselves (de Rham 1947/1959, Baake-Coons, Protasov). Our contribution there is noticing that LPS Problem 2 was answered by de Rham 1947.
+
 ## 2026-12-12 21:47Z (L12-lit 37faf9f): de Rham 1947 already contains the Apollonian closed form. LPS Problem 2 is essentially answered in the literature; the project's contribution there is only the identification.
 
 - Source: G. de Rham, "Un peu de mathematiques a propos d'une courbe plane", Elem. Math. 2 (1947) 73-76, 89-97 (GDZ OCR). Read by L12-lit.
