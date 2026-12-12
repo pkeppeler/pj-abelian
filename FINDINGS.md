@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:29Z (orchestrator): new lines L12, L12-lit, and a Lean certificate pilot (user request)
+
+- L12 (side question, outside the proof): Apollonian curves.
+  - Prove exactly that LPS's recursion equals de Rham trisection; so far only numerical, see the 19:47Z entry.
+  - Pin down the regularity.
+  - Test for a closed form through Minkowski's ?(x).
+  - Ask whether the seam S(c) is itself a de Rham curve (a two-map affine IFS in tau). If so, that is a closed-form characterisation of the seam.
+- L12-lit: literature check in the user's unrestricted-network environment, with strict rules on reading untrusted content. Four questions:
+  - Q1: LPS Problem 2 and the de Rham identification;
+  - Q2: de Rham trisection regularity and parametrisation;
+  - Q3: prior art for the switch ratio and tau;
+  - Q4: Lean tooling for Bernstein certificates, and whether a Jordan curve / theta-curve theorem is formalised.
+- L8 pilot: port the smallest certificate (wall_hex_proof, Lemma WZ) to Lean without native_decide. Deliverable: a feasibility verdict, measured cost, and the blockers.
+
 ## 2026-12-12 21:24Z (L10 d2f1c69/2b7c47d, L11 ba8b694, L9 dc9eec2, referee 3a follow-up f20a996): referee 3a items all closed
 
 - L10 fixed B1-B3 and C1-C4 in NOTES 7.4, 11.3-11.5 and 12.6, as the referee proposed.
