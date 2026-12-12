@@ -22,7 +22,7 @@
   ok   (B) wall_(m-1) vertex z: eta <= S_eta(m)
   ok   (B) wall_(m-1) vertex ca: eta <= S_eta(m)
   ok   (B) wall_(m-1) vertex A: eta <= S_eta(m)
-  ok   z_wall(m) = z^Y(m) (shared contact) at eps = 1
+  ok   z_wall(m) = z^Y(m) identically in eps (shared contact; exact, mod the cubic)
 === eps in [0, tau^-2] (m <= -2)
   ok   (A1) Y_m vertex Sa: xi >= w_(m-1)
   ok   (A2) Y_m vertex Sa: xi <= w_(m+1)
@@ -47,8 +47,7 @@
   ok   (B) wall_(m-1) vertex z: eta <= S_eta(m)
   ok   (B) wall_(m-1) vertex ca: eta <= S_eta(m)
   ok   (B) wall_(m-1) vertex A: eta <= S_eta(m)
-  ok   z_wall(m) = z^Y(m) (shared contact) at eps = 1
-  ok   z_wall(m) = z^Y(m) identically in eps (shared contact)
+  ok   z_wall(m) = z^Y(m) identically in eps (shared contact; exact, mod the cubic)
   ok   (C) wall_m vertex O: on the side eta - xi <= const
   ok   (C) wall_m vertex E: on the side eta - xi <= const
   ok   (C) wall_m vertex B: on the side eta - xi <= const
@@ -65,7 +64,7 @@
   ok   (C) Y_m vertex Sb: on the side eta - xi >= const
   ok   (C) Y_m vertex Ap: on the side eta - xi >= const
 === (D) m = -1, eps = 1: Y octagon fan pieces vs wall container of [-1,0]
-  ok   Y octagon of [-1,0] is a valid fan from cb (exact)
+  ok   Y octagon of [-1,0] is a valid fan (winding 1: three-arc test, exact) from cb
   ok   (D) piece ('cb', 'B', 'Sb') separated from the wall container by line ('Z', 'cb')
   ok   (D) piece ('cb', 'Sb', 'Ap') separated from the wall container by line ('Z', 'cb')
   ok   (D) piece ('cb', 'Ap', 'Sa') separated from the wall container by line ('Sa', 'Z')

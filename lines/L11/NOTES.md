@@ -219,7 +219,9 @@ separates the two zba bands). In band k, q = g_k(s) + w (g_{k+1}(s) - g_k(s)), w
 (i) Each of U_P, U_L, U_R is a valid fan: 4 fan triangles nonnegatively oriented, exterior wedge at v convex, and one
     consecutive pair of fan angles summing to <= 180 deg; this forces the total fan angle into [180, 360], so U is a
     simple star-shaped polygon and its complement is the union of 5 convex regions (the exterior wedge, and for each
-    fan triangle the part of its cone beyond its outer edge).
+    fan triangle the part of its cone beyond its outer edge). [This pair argument is valid for these HEXAGON
+    containers (4 fan angles: one pair <= 180 deg and two angles < 180 deg give a total < 540 deg). It does NOT
+    suffice for the octagons of sec. 3.7 (6 fan angles); there the three-arc test is used, see sec. 3.7. Referee 3b.]
 (ii) Containment U_L, U_R, T subset U_P: every fan triangle of U_L, U_R and T avoids the interior of each of the 5
     complement regions of U_P (separating-line certificate: a bounding line of the region, or an edge line of the
     triangle with the region's vertices and recession directions on the other side). 45 relations per band.
@@ -270,7 +272,17 @@ the family is continuous across Lam_Y = 0 (Z collapses to z_ab there).
   for node and both children; Lam_Y = 0 of the node AND of each child, which is now structural because c_a and c_b
   swap sides when a child's hexagon flips), certified ordered on [0,1]: 16 bands.
 * Per band and per octagon (node, left, right) the fan centre is chosen numerically among the 8 vertices and then
-  certified (fan validity as in sec. 3.5). Pieces: 6 fan triangles per child, and Z itself (convex).
+  certified. Pieces: 6 fan triangles per child, and Z itself (convex).
+* Fan validity for octagons (corrected after referee 3b, B2): fan triangles >= 0, exterior wedge convex, and the
+  six fan angles split into three consecutive arcs each of total angle <= 180 deg (cross(V_p - v, V_j - v) >= 0 for
+  every j in an arc). Then the total is <= 540, and with the convex exterior wedge it lies in [180, 360]: winding 1.
+  (The earlier "one consecutive pair <= 180" condition of sec. 3.5 only bounds the total by 900 deg for six angles.)
+* Band boundaries, where a vertex may coincide with the fan centre: all conditions of Lemma Y are closed, and the
+  sets involved (unions of fan triangles, Z) depend continuously on the parameters in the Hausdorff metric. So
+  containment and "intersection has zero area" pass from the band interiors to the boundary: if C(p) subset U(p) and
+  area(A(p) cap B(p)) = 0 for p in the open band, then also at its boundary points. The strict point facts of
+  sec. 3.8 do not use this continuity argument: there winding 1 is certified on the real pieces themselves, together
+  with a strict check that no vertex coincides with the chosen fan centre.
 * Certified: 2272 relations (containment of every child piece and of Z against the 7 complement regions of U_P;
   separation of every pair among Z, left pieces, right pieces), 28 relations needed band splits (4 to 31 boxes),
   11591 polynomials, 11294 Bernstein cells, smallest certified (unnormalised) Bernstein coefficient 12.0. Four relations
@@ -306,7 +318,7 @@ triangles, "inside all outer edges and outside W") has margin -> 0 near (s, w) =
 an asymptotic expansion in s at that corner, or replacing S3 for these two grandchildren by a different
 interior statement (e.g. at the great-grandparent).
 Unit intervals for (II): the three contacts of I_n are strictly inside the open 135-degree cone at S(-n-1) and
-strictly outside the closed one at S(-n) [num: margins 0.078, 0.0069]; not yet certified in the script.
+strictly outside the closed one at S(-n) [num: margins 0.078, 0.0069]; certified later in `yunit_contacts.py` (sec. 4.4).
 
 **Update (L10 NOTES 12.2/12.4).** The S3 degeneracy sits at Q = tau^(-5) (mirror tau^5), which is NOT real. The real
 set Q = rho_0 tau^(2j) is now split as: the 2D region j <= -3 (exactly band 0: the curve Q = rho_0 tau^-6 coincides
@@ -314,8 +326,12 @@ with the transition curve R4, certified), the curves j = -2, ..., 3 (j = -2, -1 
 2D region j >= 4 (Q >= rho_0 tau^8). Near r -> 0 on j <= -3 the grandchild contact is strictly inside U_mu, but at
 second order: about 0.019 s^2 from the edge c_b B, matching L10's exact a2(q) (cross(u, g - B) = a2 r^2 + O(r^3)).
 The strict criterion handles the exact s^2 factor (exactly vanishing edge coefficients at the non-real edge s = 0).
-**Result: all 96 strict relations S1-S4 certified on the real set** (802 polynomials, 806 cells, smallest certified
-coefficient 245.7). With the fill reduction this gives Y-side (II) and hence fill-level (1a)/(1b); also the inputs
+**Result (after referee 3b's B2 fix): all 108 strict relations S1-S4 certified on the real set** (1136 polynomials,
+1146 cells, smallest certified coefficient 14.7). Pieces: the open-topped 2D region j < -3, the curves j = -3, ..., 3,
+and the 2D region j >= 4. On each piece the fan of every container is certified with the three-arc winding test and
+a strict check that no vertex coincides with the fan centre. On the curves j = -3, -2, -1 one octagon vertex
+coincides exactly with another (B_R = S(b), B = S(b), B_L = S(m): certified identities), so that container is a
+heptagon there and is certified as such (the previous run, without this, failed exactly on these three curves). With the fill reduction this gives Y-side (II) and hence fill-level (1a)/(1b); also the inputs
 gating secs. 4.2 and 4.4 are now in place.
 
 ## 4. Lemma G items

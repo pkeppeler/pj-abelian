@@ -89,11 +89,9 @@ for case, name in ((1, "eps = 1 (m = -1)"), (2, "eps in [0, tau^-2] (m <= -2)"))
     for nm, p in W1.items():
         check(nonneg_case(Sa[1] - p[1], case), f"(B) wall_(m-1) vertex {nm}: eta <= S_eta(m)")
     W0 = wall_cont(0)
-    check(red(sp.together((W0["z"][0] - z[0]).subs(e, 1))) == 0 and red(sp.together((W0["z"][1] - z[1]).subs(e, 1))) == 0
-          if case == 1 else (C.nonneg(sp.together((W0["z"][0] - z[0])**2 * 0))[0]), "z_wall(m) = z^Y(m) (shared contact) at eps = 1")
+    check(sp.simplify(red(sp.together(W0["z"][0] - z[0]))) == 0 and sp.simplify(red(sp.together(W0["z"][1] - z[1]))) == 0,
+          "z_wall(m) = z^Y(m) identically in eps (shared contact; exact, mod the cubic)")
     if case == 2:
-        check(sp.simplify(red(sp.together(W0["z"][0] - z[0]))) == 0 and sp.simplify(red(sp.together(W0["z"][1] - z[1]))) == 0,
-              "z_wall(m) = z^Y(m) identically in eps (shared contact)")
         side = lambda p: (p[1] - z[1]) - (p[0] - z[0])
         for nm, p in W0.items(): check(nonneg_case(-side(p), case), f"(C) wall_m vertex {nm}: on the side eta - xi <= const")
         for nm, p in OCT.items(): check(nonneg_case(side(p), case), f"(C) Y_m vertex {nm}: on the side eta - xi >= const")
@@ -104,12 +102,24 @@ W = {k: (red(sp.together(v[0].subs(e, 1))), red(sp.together(v[1].subs(e, 1)))) f
 order = ["Sa", "A", "ca", "Z", "cb", "B", "Sb", "Ap"]
 def orient(a, b, c): return red(sp.together((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])))
 def sgn(x): return 0 if x == 0 else (1 if arbval(x) > 0 else -1)
+def exact_fan_ok(v, Vs):
+    """exact winding-1 fan test (referee 3b, C2): fan triangles >= 0, exterior wedge convex, no vertex equal to the
+    centre, and the fan angles split into three consecutive arcs each <= 180 deg."""
+    n_ = len(Vs)
+    if any(red(sp.together(p[0] - v[0])) == 0 and red(sp.together(p[1] - v[1])) == 0 for p in Vs): return False
+    if not (all(sgn(orient(v, Vs[j], Vs[j + 1])) >= 0 for j in range(n_ - 1)) and sgn(orient(v, Vs[-1], Vs[0])) >= 0):
+        return False
+    for a_ in range(1, n_ - 1):
+        for b_ in range(a_ + 1, n_ - 1):
+            if all(sgn(orient(v, Vs[p_], Vs[j])) >= 0 for (p_, q_) in ((0, a_), (a_, b_), (b_, n_ - 1)) for j in range(p_ + 2, q_ + 1)):
+                return True
+    return False
 fanc = None
 for ci in range(8):
     v = E1[order[ci]]; Vs = [E1[order[(ci + j) % 8]] for j in range(1, 8)]
-    if all(sgn(orient(v, Vs[j], Vs[j + 1])) >= 0 for j in range(6)) and sgn(orient(v, Vs[-1], Vs[0])) >= 0:
+    if exact_fan_ok(v, Vs):
         fanc = ci; break
-check(fanc is not None, f"Y octagon of [-1,0] is a valid fan from {order[fanc] if fanc is not None else '-'} (exact)")
+check(fanc is not None, f"Y octagon of [-1,0] is a valid fan (winding 1: three-arc test, exact) from {order[fanc] if fanc is not None else '-'}")
 pieces = [(order[fanc], order[(fanc + j) % 8], order[(fanc + j + 1) % 8]) for j in range(1, 7)]
 Wl = list(W.items())
 for pc in pieces:

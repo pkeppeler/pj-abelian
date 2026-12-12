@@ -7,7 +7,7 @@
 Normalisation by lam^k for [n, n+1] = [-1-k, -k]: points affine in eps = (mu/lam)^k = tau^(-2k), rho = rho_0 eps,
 real values eps = 1 or eps in (0, tau^-2]. Absolute normalised coordinates: S(n) = ((X0 lam + eps Y0 mu)/2, ...).
 These are the parts of (2) that need no node-level input; the rest of (2) needs contacts off the seam (S1-S4 of
-ystrict_proof.py, two corner relations of which are open) and the connectivity of the union of fills.
+ystrict_proof.py, certified on the real set) and the connectivity of the union of fills (NOTES 4.2).
 """
 import os, sys
 import numpy as np

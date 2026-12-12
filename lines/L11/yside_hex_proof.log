@@ -64,7 +64,7 @@ Part 3: Lemma Y, band by band
   ok   band 0 P: fan from Sb valid
   ok   band 0 L: fan from Sm valid
   ok   band 0 R: fan from Sb valid
-  ok   band 0 (Sb/Sm/Sb/): containment and disjointness certified [8s]
+  ok   band 0 (Sb/Sm/Sb/): containment and disjointness certified [9s]
   ok   band 1 P: fan from Sb valid
   ok   band 1 L: fan from Sm valid
   ok   band 1 R: fan from BR valid
@@ -72,11 +72,11 @@ Part 3: Lemma Y, band by band
   ok   band 2 P: fan from B valid
   ok   band 2 L: fan from Sm valid
   ok   band 2 R: fan from BR valid
-  ok   band 2 (B/Sm/BR/): containment and disjointness certified [16s]
+  ok   band 2 (B/Sm/BR/): containment and disjointness certified [17s]
   ok   band 3 P: fan from B valid
   ok   band 3 L: fan from Sm valid
   ok   band 3 R: fan from cbR valid
-  ok   band 3 (B/Sm/cbR/): containment and disjointness certified [22s]
+  ok   band 3 (B/Sm/cbR/): containment and disjointness certified [23s]
   ok   band 4 P: fan from B valid
   ok   band 4 L: fan from BL valid
   ok   band 4 R: fan from cbR valid
@@ -89,34 +89,34 @@ Part 3: Lemma Y, band by band
   ok   band 6 P: fan from cb valid
   ok   band 6 L: fan from BL valid
   ok   band 6 R: fan from caR valid
-  ok   band 6 (cb/BL/caR/): containment and disjointness certified [25s]
+  ok   band 6 (cb/BL/caR/): containment and disjointness certified [27s]
   ok   band 7 P: fan from cb valid
   ok   band 7 L: fan from BL valid
   ok   band 7 R: fan from AR valid
   note band 7: L piece 4 vs region 6 separated by a line through two named points: line ZL-cm
-  ok   band 7 (cb/BL/AR/): containment and disjointness certified [27s]
+  ok   band 7 (cb/BL/AR/): containment and disjointness certified [29s]
   ok   band 8 P: fan from ca valid
   ok   band 8 L: fan from BL valid
   ok   band 8 R: fan from AR valid
   note band 8: R piece 1 vs region 6 separated by a line through two named points: line Ap-ZR
-  ok   band 8 (ca/BL/AR/): containment and disjointness certified [25s]
+  ok   band 8 (ca/BL/AR/): containment and disjointness certified [28s]
   ok   band 9 P: fan from ca valid
   ok   band 9 L: fan from cbL valid
   ok   band 9 R: fan from AR valid
-  ok   band 9 (ca/cbL/AR/): containment and disjointness certified [27s]
+  ok   band 9 (ca/cbL/AR/): containment and disjointness certified [30s]
   ok   band 10 P: fan from A valid
   ok   band 10 L: fan from cbL valid
   ok   band 10 R: fan from AR valid
-  ok   band 10 (A/cbL/AR/): containment and disjointness certified [18s]
+  ok   band 10 (A/cbL/AR/): containment and disjointness certified [20s]
   ok   band 11 P: fan from A valid
   ok   band 11 L: fan from caL valid
   ok   band 11 R: fan from AR valid
   note band 11: L3 vs R3 separated by a line through two named points: s in [0.0000,1.0000] w in [0.000,1.000]: line AR-BL
-  ok   band 11 (A/caL/AR/): containment and disjointness certified [46s]
+  ok   band 11 (A/caL/AR/): containment and disjointness certified [49s]
   ok   band 12 P: fan from A valid
   ok   band 12 L: fan from caL valid
   ok   band 12 R: fan from Sm valid
-  ok   band 12 (A/caL/Sm/): containment and disjointness certified [23s]
+  ok   band 12 (A/caL/Sm/): containment and disjointness certified [25s]
   ok   band 13 P: fan from A valid
   ok   band 13 L: fan from AL valid
   ok   band 13 R: fan from Sm valid
@@ -124,12 +124,12 @@ Part 3: Lemma Y, band by band
   ok   band 14 P: fan from Sa valid
   ok   band 14 L: fan from AL valid
   ok   band 14 R: fan from Sm valid
-  ok   band 14 (Sa/AL/Sm/): containment and disjointness certified [17s]
+  ok   band 14 (Sa/AL/Sm/): containment and disjointness certified [19s]
   ok   band 15 P: fan from Sa valid
   ok   band 15 L: fan from Sa valid
   ok   band 15 R: fan from Sm valid
-  ok   band 15 (Sa/Sa/Sm/): containment and disjointness certified [9s]
-Part 3 summary: 2272 relations, 28 needed a split of the band (cells used: [4, 4, 7, 31, 4, 4, 7, 16, 10, 10, 7, 4, 4, 4, 4, 4, 4, 7, 10, 16, 7, 4, 4, 10, 7, 4, 31, 4]); 2D certifier: 11591 polynomials, 11294 Bernstein cells, smallest certified Bernstein coefficient 1.202e+01
+  ok   band 15 (Sa/Sa/Sm/): containment and disjointness certified [10s]
+Part 3 summary: 2272 relations, 28 needed a split of the band (cells used: [4, 4, 7, 31, 4, 4, 7, 16, 10, 10, 7, 4, 4, 4, 4, 4, 4, 7, 10, 16, 7, 4, 4, 10, 7, 4, 31, 4]); 2D certifier: 11687 polynomials, 11390 Bernstein cells, smallest certified Bernstein coefficient 1.202e+01
 Part 4: unit intervals I_n = [-n-1, -n] (r = 1); all their containers pairwise interior-disjoint
   normalise by I_n (dX + dY = 1, q = q_n, S(-n-1) = 0); then I_{n+1} has increments (lam(1-q), mu q) and
   ends at 0. C = open sector of directions (0, 135) deg at 0. Claims for all q in [0, q_0]:
@@ -165,4 +165,4 @@ Part 4: unit intervals I_n = [-n-1, -n] (r = 1); all their containers pairwise i
 Part 5 [num]: real Y-side tree (L10 l10core.Seam, contacts = critical points of Y_a - Y_b, an independent code
   path) on [-2,0]: every contact triangle (and seam point) of every subtree inside that node's container
   ok   510 nodes (depth 8, [-2,-1] and [-1,0]), 35860 point-in-container tests (hexagon vertices incl. apexes, centroids, seam points), 0 violations (tol 1e-9 (dX+dY))
-RESULT: ALL CHECKS PASSED  [369s]
+RESULT: ALL CHECKS PASSED  [390s]
