@@ -928,3 +928,80 @@ sector of the chain fill, back to rho_a. Near z, J_am consists of A1 (-rho_m) an
 the sector between them that contains the chain fill. The sector of fill(a, m, b) is across the ray rho_a, hence not in
 int J_am. It is also not in int J_mb (same argument at z_mb) and not outside J_ab (it borders alpha_1(a) from the side
 that A1 enters). So it is in D.
+
+### 11.5 Reduction of the fill-level input (orchestrator's proposal, checked)
+
+Claim. "Closed fills of distinct triples meet only at shared contacts" (used by Lemmas T and G) follows from:
+(I) hexagons Z of distinct triples have disjoint interiors (all families, all unit intervals);
+(II') contacts of different contact pairs are different points (injectivity);
+(a) R ∩ ∂Z = {x1, x2, x3} for every fill R.
+Proof: R ⊂ Z, and by (I) Z ∩ Z' ⊂ ∂Z ∩ ∂Z' (convex sets with disjoint interiors). So by (a), R ∩ R' is contained in
+contacts(t) ∩ contacts(t'), which by (II') consists of shared contacts. []
+(a) [proved, given LPS Thm 5.5]: each of the six sides x_j c_i, c_i x_k of Z is a side of exactly one outer triangle
+(x_j, c_i, x_k). gamma_i lies in that triangle, is tangent to its two sides at x_j, x_k, and is strictly convex (tangent angle
+alpha/2 strictly monotone), so it meets those sides only at x_j, x_k. The rest of R (the contact triangle and the regions between
+chords and arcs) meets ∂Z only at the x_i.
+(II') status:
+* [proved] seam-P and both walls. Farey intervals are nested or interior-disjoint. Disjoint intervals: their contacts lie in
+  disjoint open strips (xi in (S_xi(c), S_xi(d)) for seam-P, since the contact xi is the mean of the strictly increasing S_xi;
+  (w_c, w_d) for the walls, by B1). Nested intervals: every child contact has strictly smaller eta than the parent's z_ab
+  (seam-P: H eta-offsets -(2r+1), -(r+2) < 0 with Lam_P > 0; walls: heights Dw strictly decrease).
+* [open] seam-Y within the family: no monotone coordinate (z^Y has eta = mean of S_eta, which is not monotone; offsets flip
+  with sign Lam_Y).
+* [open] cross-family (seam-Y vs top wall, seam-P vs left wall) away from z_{n,n+1}.
+With this, the tangent-ray clause of (1b) is no longer used anywhere: the one-sided directions at contacts (9.1, B4, 11.4)
+come from the closed forms of Theorem 5.
+
+## 12. Round for L11 (orchestrator 20:28Z): left-wall (beta3) proved; the S3 corner explained
+
+### 12.1 (beta3) for the left wall, all n <= -1  [proved, interval arithmetic]  (`leftwall_beta3.py`)
+
+Left-wall hexagons of [c, c'] inside [n, n+1] lie in [Dv/3, Dv] x (v_c, v_c'), with Dv <= Dv_n := v_{n+1} - v_n and
+v_c >= v_n (B1 mirrored). For x <= S_xi(c1): f(x) = S_eta(c(x)) <= X(c(x))/2 <= X(c1)/2 (Y >= 0; X and S_xi increasing). So
+it suffices that some c1 in [n, n+1] has (i) S_xi(c1) >= Dv_n and (ii) X(c1)/2 < v_n. Take c1 = n + 1 + d with d fixed in
+[-1, 0], k = -n >= 1, and divide by lam^{k-1}. With X(c1) = lam^{k-1} X(d), Y(c1) = mu^{k-1} Y(d), v_n = (tau X(n) + Y(n)/tau)/2
+(exact, 11.1 (E1)), and eps = (mu/lam)^{k-1} in (0, 1]:
+  (i)  X(d) + eps Y(d) - tau X0 (1 - lam) - eps Y0 (1 - mu)/tau >= 0,      (ii) tau X0 lam + eps Y0 mu/tau - X(d) > 0.
+Both are affine in eps, so it suffices to check eps = 0 and eps = 1. For d = -41/76 (X(d), Y(d) computed by the mediant path
+in mpmath interval arithmetic, tau enclosed by a sign change of the cubic) all four are certified positive:
+(i) 2.64e-2 (eps = 0), 8.0e-5 (eps = 1); (ii) 2.08e-2, 5.29e-2. Hence every left-wall hexagon lies strictly in
+{eta > f(xi)}, for every n. (The eps = 0 window needs tau(1 - lam) <= X(d)/X0 < tau lam, possible since lam > 1/2.)
+
+### 12.2 The S3 corner (L11 3.8): exact asymptotics; the bad point is NOT on the real parameter set  (`s3_corner.py`)
+
+Setting: Y-side node [a, b], r = k_b/k_a -> 0. The grandchild contact g = z^Y_{m', b} (m = mediant, m' = m (+) b), in L11's
+normalisation dX = 1 - q, dY = q. With R = r/(1 + 2r) and the increments (dx, dy) of [m', b], put
+E = dx/(tau + R) - tau dy/(1 + R tau). Then exactly g - S(b) = (E/2 + O(r), -R E/2), and
+    E(r = 0) = -(q (tau^6 + 1) - 1)/(tau K^2),     eta/|xi| = r + c2(q) r^2 + O(r^3),
+    c2 = -(3q t^6 + q t^5 + q t + q - t - 1)/(q t^6 + q - 1)   (sympy).
+So g approaches S(b) tangentially to the horizontal (first-order slope r, the same as the container edge B -> Z, whose
+slope ratio is 2r/(r + 2) = r - r^2/2 + ...: the separation is second order, which is why every finite cover loses
+its margin). The approach side is set by sign E(0):
+* q > q* = 1/(tau^6 + 1) = 0.03784: from the LEFT and slightly below the horizontal (eta offset > 0);
+* q < q*: from the RIGHT and slightly above;
+* q = q*: the leading term vanishes and c2 blows up. This is the degenerate corner (s, w) = (0, w*).
+In terms of the invariant: as r -> 0, Q -> rho tau and q -> rho/(1 + rho), so q = q* iff Q = tau^{-5} = 0.0674412.
+The real set has Q = rho_0 tau^{2j}, and rho_0 tau^{2j} = tau^{-5} would need rho_0 = tau^{-5-2j}. The only odd power of
+tau in (tau^{-2}, 1) is tau^{-1} = 0.58316, while rho_0 = 0.77425 (interval-certified: rho_0 > 1/tau). So **the corner
+point is not real**. Near r = 0 the real Q values are rho_0 tau^{-4} = 0.08954 (j = -2) and rho_0 tau^{-6} = 0.03045
+(j = -3), on opposite sides of tau^{-5}. L11's region "Q <= rho_0/tau^2" contains the non-real value tau^{-5}.
+Recommendation: split it into the curves j = -1, -2 and the region Q <= rho_0 tau^{-6}; each stays a fixed distance from
+tau^{-5}, so the leading coefficient E(0) has a certified sign on each piece. Real-node check [num, SeamPath]: L^6 R^3,
+L^7 R^4, L^8 R^5, L^9 R^6 (Q = rho_0 tau^{-6}, q < q*): g is right of and above S(b), e.g. (+4.1e-6, -8.0e-7).
+L^5 R^4, L^6 R^4, L^7 R^5 (Q = rho_0 tau^{-2}, rho_0 tau^{-4}, q > q*): left of and below, e.g. (-9.9e-6, +1.2e-6).
+Mirror (band 18, left child's z_am, r -> inf): the same computation with the reversed interval puts the degenerate
+point at Q = tau^{5} = 14.83 (horizontal offset proportional to tau dx - dy/tau; rho_LL ~ rho tau^{-4}; Q -> rho/tau).
+That is also not real: rho_0 tau^4 = 6.69, rho_0 tau^6 = 19.69.
+Whether g is strictly inside U_mu on each real piece then depends on L11's container edges at S(b) in that band. The
+expansion above gives the exact first two orders to compare against. If on the q < q* piece the container does not
+extend to the right of S(b), the strict S3 would be FALSE there. (II) would then need the alternative in 12.3.
+
+### 12.3 An algebraic route to (II) (possible replacement for the strict point facts)
+
+If two distinct contact pairs {a, b}, {c, d} (same family) had the same contact point z, all of Y_a, Y_b, Y_c, Y_d would
+agree to first order at z. Hence every cross pair would have gap 0 with critical point z. Three distinct labels among
+them would be three mutually Farey-adjacent fractions, i.e. a Farey triple, with all three contacts equal. That means
+Lam_Y = 0, excluded by Theorem 4. With four labels, some cross pair (x, y) is not Farey-adjacent. So (II) follows from
+(N) gap(Y_x, Y_y) != 0 (or: no critical point of Y_x - Y_y with value 0) for every non-adjacent pair x, y.
+(N) is a statement about explicit quadratics (L7 Lemma 4's gap formula holds for any a < b, with the moments of
+sec. 2.0). I have not proved it. Data: non-neighbour gaps are O(1e-4) (L7 sec. 5).
