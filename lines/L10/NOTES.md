@@ -544,7 +544,7 @@ Claims.
 (i) Gamma_x^{(y)} is a simple arc from z_xy to S(x), and Gamma_x^{(y)} = alpha_1 u Gamma_x^{(x (+) y)}.
     Proof: consecutive alpha_j share exactly z_{x d_{j+1}} (G2c + (A)); non-consecutive ones lie in fills with no
     common contact, hence are disjoint (G2c); alpha_j lies in a set of diameter <= 8.68 (dX_j + dY_j) -> 0 around
-    S(x) (G3: the hexagon lies within diam(T) <= 4.34 (dX_j + dY_j) of its z_ab, 8.1; corrected from 4.34 per referee 3a C3),
+    S(x) (G3: the hexagon lies within diam(T) <= 4.34 (dX_j + dY_j) of its z_ab, 8.1; the diameter bound was misquoted as 4.34 before, referee 3a C3),
     and S(x) is on no fill (G2c). Concatenating parametrisations on [1 - 2^{1-j}, 1 - 2^{-j}] and sending
     1 to S(x) gives a continuous injective map of [0, 1]. The recursion is the definition with the first arc split off.
 (ii) J_ab is a Jordan curve. The two Gammas share only the fill(a, m, b), whose a- and b-arcs meet only at z_ab (A); the
