@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 20:47Z (L10 cfd7cff, 751e9dd): one-page statement of S1-S4 and the derivation of (II)
+
+- `lines/L10/NOTES.md` sec. 12.5 is now the single reference for the final referee pass. It contains:
+  - the objects (node, children, grandchild contacts, L11's octagon container with its vertices written out);
+  - the real parameter covering after the split;
+  - S1-S4 verbatim;
+  - the derivation of Y-side (II) from them.
+- The covering: curves j = -2..3 plus the regions j <= -3 and j >= 4. It avoids Q = 1 (where Lam_Y = 0) and the two S3 corner points (0, tau^-5) and (1, tau^5). None of the three is real, because rho_0 is not an integer power of tau.
+- Orchestrator read of the derivation: it is sound given two facts from L11 3.7, container nesting (U_nu in U_L) and interior disjointness of siblings. One extra step is written out: a nondegenerate container is the closure of its interior, so int U_L does not meet U_R.
+- Each contact is the root contact of some node, and the cases go by tree position:
+  - ancestor vs descendant: S1;
+  - depth 1 under the lowest common node: S2;
+  - depth 2: S4;
+  - deeper: S3 at the grandparent node.
+- Status unchanged: 106/108 certified; L11 is recertifying the 2 corner relations on the new covering.
+
 ## 2026-12-12 20:46Z (L10 a82d813, L11 cross-check, orchestrator rerun): S3-corner caveat resolved in our favour, at real nodes
 
 - Question: on the j <= -3 piece, the contact g = z^Y_{m',b} lies right of S(b). Is it still strictly inside the container U_mu? If not, strict S3 would be false there.
