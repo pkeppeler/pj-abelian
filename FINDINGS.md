@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 19:17Z (L10 message, L9 71ae069/a1715f3): Lemma G's exact input list; L9 PROOF revised
+- L10 fixed the input list of Lemma G, the global assembly. The write-up will be NOTES sec. 11; not yet pushed.
+- Proved by L10, no certificate needed:
+  - (B1) Wall hexagons lie in open strips: (w_c, w_c') x (0, Dw] for the top wall, and (0, Dv] x (v_c, v_c') for the left wall. The reason is that the xi-extremes of H(r) are at z_am and z_mb, which are weighted means, and eta ranges over [Dw/3, Dw].
+    - w_0 = 1/2 exactly: (tau X0 - Y0/tau)/2 = 1/2 holds identically. Orchestrator check: tau X0 - Y0/tau = ((tau^2 + tau) - (tau - 1))/(tau^2 + 1) = 1.
+    - v_0 = h by the c = 0 wall law.
+    - So top-wall Z lies in {xi < 1/2}, left-wall Z in {eta < h}, and (gamma) holds for the walls.
+  - (B2) Seam-P hexagons of [a,b] lie in the open strip S_xi(a) < xi < S_xi(b), with eta <= eta(z^P_ab). Here eta(z^P_{n,n+1}) = 0.44892 lam^k + 0.05337 mu^k with k = -n-1, which is at most 0.5023 < h; this matches the referee's 0.5023. That gives seam-P eta < h, (gamma) for P, and separation of the P child subtrees by xi = S_xi(m).
+- Still needed from L11, beyond (G2c-side):
+  - (alpha_Y) seam-Y vs top-wall closed hexagons are disjoint, except the pair at z^Y_{n,n+1}. Those two share a segment of Y_n's tangent ray (0.016 long at n = -1), so the condition is (1b)-type. This corrects the referee's "meet only at z".
+  - (alpha_P) the same for seam-P vs left wall.
+  - (beta3) top-wall Z lies in {eta < f(xi)}, left-wall Z in {eta > f(xi)}. For the left wall it holds numerically for n = -1..-11 via a box bound. For the top wall the box bound fails near the axis (Dw = 0.209 > beta), so it needs a real certificate.
+  - (gamma_Y) seam-Y hexagons of different unit intervals are disjoint, for example via the diagonal strip X(a) < xi + eta < X(b) (holds numerically at depth 10).
+- L10: band, axis, P0/Y0 and the corner need nothing more; exact facts cover them.
+- L9 (merged 71ae069, a1715f3):
+  - PROOF sec. 6 and the Main Theorem header now list the open inputs honestly.
+  - New sec. 4.5: the corner by the log-Hessian route, which works and no longer needs Prop C's (C1)-(C2).
+  - New sec. 4.6: LPS Thm 7.2 taken as stated.
+  - centre_closure's hypotheses derived from the L10 2.0 moments. Orchestrator check: residuals 4e-16 and 0.
+  - L9 will retag the list once L10's sec. 11 is pushed.
+
 ## 2026-12-12 19:12Z (orchestrator, referee 2): "one open input" was wrong; the global tiling needs cross-family inputs and an assembly lemma
 - An independent referee (fresh agent, given the files and primary sources, not my conclusions) reviewed everything marked proved except L11's certificates. Report: docs/referee_2.md. Scripts: analysis/referee2/, rerun by me.
 - Holds: Steps A-C. Also the analytic core of D: Theorem I and V, Lemma R, Lemma S, and the sec. 4.4 fill matching. No circularity. The C1 citations match LPS v2; C2 and C3 are standard.
