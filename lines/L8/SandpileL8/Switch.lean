@@ -479,4 +479,95 @@ theorem cap_lt_sqrt2 (hW : 1 ≤ W) : (capC W : ℝ) < ((W : ℝ) + 1) / Real.sq
   have : (capC W : ℝ) ≤ yb := by exact_mod_cast this
   linarith
 
+/-- For `H ≥ 2c + 2`, `Ustar` equals the formula `B + vinf(y) + vinf(H+1-y)` on the grid and at
+every sink neighbour of the grid. -/
+lemma Ustar_eq_formula (hW : 1 ≤ W) (hH : 2 * (capC W : ℤ) + 2 ≤ H) :
+    ∀ a b, 0 ≤ a → a ≤ W + 1 → 0 ≤ b → b ≤ H + 1 →
+      ((a = 0 ∨ a = W + 1) → 1 ≤ b ∧ b ≤ H) → ((b = 0 ∨ b = H + 1) → 1 ≤ a ∧ a ≤ W) →
+      Ustar W H a b = B W a + vinf W a b + vinf W a (H + 1 - b) := by
+  have hcs := cap_spec W hW
+  have hvm := vinf_mem W (by omega)
+  intro a b ha0 ha1 hb0 hb1 hs ht
+  by_cases hg : InGrid W H a b
+  · exact sum_formula W H hW hH a b hg
+  rw [(Ustar_isLeast W H).1.1 a b hg]
+  by_cases ha : a = 0
+  · obtain ⟨hb1', hb2'⟩ := hs (Or.inl ha); subst ha
+    rw [(hvm.2.1 b hb1').1, (hvm.2.1 (H + 1 - b) (by omega)).1]; unfold B; ring
+  by_cases ha' : a = W + 1
+  · obtain ⟨hb1', hb2'⟩ := hs (Or.inr ha'); subst ha'
+    rw [(hvm.2.1 b hb1').2, (hvm.2.1 (H + 1 - b) (by omega)).2]; unfold B; ring
+  by_cases hb : b = 0
+  · obtain ⟨hx1, hx2⟩ := ht (Or.inl hb); subst hb
+    rw [hvm.1 a hx1 hx2, hcs a (H + 1 - 0) (by omega), g_eq]; ring
+  · have hb' : b = H + 1 := by unfold InGrid at hg; omega
+    obtain ⟨hx1, hx2⟩ := ht (Or.inr hb'); subst hb'
+    rw [show H + 1 - (H + 1) = 0 by ring, hvm.1 a hx1 hx2, hcs a (H + 1) (by omega), g_eq]; ring
+
+/-- `e = Lap Ustar = 2 + Lap vinf (x, y) + Lap vinf (x, H + 1 - y)` on the grid, for `H ≥ 2c + 2`. -/
+lemma e_formula (hW : 1 ≤ W) (hH : 2 * (capC W : ℤ) + 2 ≤ H) {x y : ℤ} (hg : InGrid W H x y) :
+    lap (Ustar W H) x y = 2 + lap (vinf W) x y + lap (vinf W) x (H + 1 - y) := by
+  obtain ⟨hx1, hxW, hy1, hyH⟩ := id hg
+  have F := Ustar_eq_formula W H hW hH
+  have f0 := F x y (by omega) (by omega) (by omega) (by omega) (fun _ => ⟨hy1, hyH⟩) (fun _ => ⟨hx1, hxW⟩)
+  have f1 := F (x + 1) y (by omega) (by omega) (by omega) (by omega) (fun _ => ⟨hy1, hyH⟩) (fun h => by omega)
+  have f2 := F (x - 1) y (by omega) (by omega) (by omega) (by omega) (fun _ => ⟨hy1, hyH⟩) (fun h => by omega)
+  have f3 := F x (y + 1) (by omega) (by omega) (by omega) (by omega) (fun h => by omega) (fun _ => ⟨hx1, hxW⟩)
+  have f4 := F x (y - 1) (by omega) (by omega) (by omega) (by omega) (fun h => by omega) (fun _ => ⟨hx1, hxW⟩)
+  have hB : B W (x + 1) + B W (x - 1) - 2 * B W x = 2 := by unfold B; ring
+  have e1 : H + 1 - (y + 1) = H + 1 - y - 1 := by ring
+  have e2 : H + 1 - (y - 1) = H + 1 - y + 1 := by ring
+  simp only [lap]
+  rw [f0, f1, f2, f3, f4, e1, e2]
+  linarith
+
+/-- **T4 (iii).** For `H ≥ 2c + 2`: `e = 2` on rows `c+2 .. H-c-1`. On row `c+1`, `e = 2 + vinf(x, c)`,
+which is `2` or `3`, and equals `3` for some column. -/
+theorem e_values (hW : 1 ≤ W) (hH : 2 * (capC W : ℤ) + 2 ≤ H) :
+    (∀ x y, InGrid W H x y → (capC W : ℤ) + 2 ≤ y → y ≤ H - capC W - 1 → lap (Ustar W H) x y = 2) ∧
+    (∀ x, 1 ≤ x → x ≤ W → lap (Ustar W H) x (capC W + 1) = 2 + vinf W x (capC W) ∧
+      0 ≤ vinf W x (capC W) ∧ vinf W x (capC W) ≤ 1) ∧
+    (∃ x, 1 ≤ x ∧ x ≤ W ∧ lap (Ustar W H) x (capC W + 1) = 3) := by
+  set c := capC W with hc
+  have hcs := cap_spec W hW
+  have hvm := vinf_mem W (by omega)
+  -- Lap vinf vanishes at rows ≥ c + 2
+  have lz : ∀ a b, (c : ℤ) + 2 ≤ b → lap (vinf W) a b = 0 := by
+    intro a b hb
+    simp only [lap]
+    rw [hcs a b (by omega), hcs (a + 1) b (by omega), hcs (a - 1) b (by omega),
+      hcs a (b + 1) (by omega), hcs a (b - 1) (by omega)]
+    ring
+  -- Lap vinf at row c + 1 is vinf(x, c)
+  have lrow : ∀ x, lap (vinf W) x (c + 1) = vinf W x c := by
+    intro x
+    simp only [lap]
+    rw [hcs x (c + 1) (by omega), hcs (x + 1) (c + 1) (by omega), hcs (x - 1) (c + 1) (by omega),
+      hcs x (c + 1 + 1) (by omega), show (c : ℤ) + 1 - 1 = c by ring]
+    ring
+  have row1 : ∀ x, 1 ≤ x → x ≤ W → lap (Ustar W H) x (c + 1) = 2 + vinf W x c ∧
+      0 ≤ vinf W x c ∧ vinf W x c ≤ 1 := by
+    intro x h1 h2
+    have ef := e_formula W H hW hH (x := x) (y := c + 1) ⟨h1, h2, by omega, by omega⟩
+    rw [lrow x, lz x (H + 1 - (c + 1)) (by omega)] at ef
+    have hl := hvm.2.2.2 x (c + 1) h1 h2 (by omega)
+    rw [lrow x] at hl
+    have hnn : 0 ≤ vinf W x c := by
+      by_cases hc0 : (c : ℤ) = 0
+      · rw [hc0, hvm.1 x h1 h2]; have := g_pos W h1 h2; omega
+      · exact hvm.2.2.1 x c h1 h2 (by omega)
+    exact ⟨by rw [ef]; ring, hnn, hl⟩
+  refine ⟨fun x y hg h1 h2 => ?_, row1, ?_⟩
+  · rw [e_formula W H hW hH hg, lz x y h1, lz x (H + 1 - y) (by omega)]; ring
+  · by_cases hc0 : (c : ℤ) = 0
+    · refine ⟨1, le_rfl, hW, ?_⟩
+      obtain ⟨e, n, l⟩ := row1 1 le_rfl hW
+      have h1 := hvm.1 1 le_rfl hW
+      have h2 := g_pos W le_rfl hW
+      rw [hc0] at n l
+      rw [e, hc0]; omega
+    · obtain ⟨x, a, b, hne⟩ := vinf_row_nonzero W hW (y0 := c) (by omega) le_rfl
+      obtain ⟨e, n, l⟩ := row1 x a b
+      exact ⟨x, a, b, by rw [e]; omega⟩
+
 end SandpileL8.Grid

@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 154 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 157 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -76,8 +76,8 @@ So the only remaining unformalized link in phase B is "`Ustar` = potential of th
 | **`switch_iff`** | `W, H >= 1`: some row has `Ustar = B` **iff** `H >= 2c(W) + 2` |
 | **`band_row_iff`** | for `H >= 2c+2`, row `y` has `Ustar = B` iff `c+1 <= y <= H-c` |
 | `cap_lt_sqrt2` | `c(W) < (W+1)/sqrt 2 + 1` |
-
-Not yet formalized from L9 sec. 1.4: part (iii) (`e = 2` on rows `c+2..H-c-1`, row `c+1` has `e in {2,3}` with a 3).
+| `Ustar_eq_formula`, `e_formula` | the formula holds at sink neighbours too; `e = 2 + Lap vinf(y) + Lap vinf(H+1-y)` |
+| **`e_values`** | T4 (iii): for `H >= 2c+2`, `e = 2` on rows `c+2..H-c-1`; on row `c+1`, `e = 2 + vinf(x,c) in {2,3}`, with `e = 3` somewhere. So the full-width band of 2s exists iff `H >= 2c+3`, and `cap_rows = c+1` |
 So "switch ratio = 2 lim c(W)/W" is a theorem about `Ustar`, and only the link `Ustar` = identity potential stays informal.
 
 Not formalized:

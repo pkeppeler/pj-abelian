@@ -153,6 +153,9 @@ import SandpileL8
 #print axioms SandpileL8.Grid.switch_iff
 #print axioms SandpileL8.Grid.band_row_iff
 #print axioms SandpileL8.Grid.cap_lt_sqrt2
+#print axioms SandpileL8.Grid.Ustar_eq_formula
+#print axioms SandpileL8.Grid.e_formula
+#print axioms SandpileL8.Grid.e_values
 #print axioms SandpileL8.child_L
 #print axioms SandpileL8.child_R
 #print axioms SandpileL8.tree_of_intervals
