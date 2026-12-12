@@ -11,7 +11,7 @@ has a striking shape:
 * Square grids: a central square of 2s inside a structured frame.
 * Taller grids: the central square narrows into a **pillar**, vanishes, and reappears as a **full-width band**
   of 2s. From then on the top and bottom **caps freeze** (identical for every taller H).
-* The switch happens at **H/W = 1.3629 +/- 0.0001**.
+* The switch happens at **H/W = 1.36285 +/- 0.00011** (linear fit of caps; earlier quoted as 1.3629 +/- 0.0001).
 
 **Goal: derive this number from first principles (an exact equation or construction), not fit it.**
 
@@ -35,7 +35,9 @@ has a striking shape:
 
 1. **Caps** (rows above the central band, H/W = 1.5): 150:103, 200:137, 240:164, 300:205, 360:246, 420:287,
    500:342, 600:410, 720:492, 840:573, 1000:682, 1200:819, 1440:982, 1680:1146, 2000:1364, 2400:1636,
-   2880:1963, 4800:3272, 7200:4907. Fit (W >= 840): cap = 0.68147 W + 0.77. Widths 300-720 sit on 41/60
+   2880:1963, 4800:3272, 7200:4907. Linear fit (W >= 840, 10 caps): cap = 0.681425 W + 0.86, slope +/- 0.000055,
+   i.e. ratio 1.36285 +/- 0.00011 (rms residual 0.33 cells). [Corrected 2026-12-12: the earlier
+   '0.68147 W + 0.77, 1.3629 +/- 0.0001' is not supported by these caps.] Widths 300-720 sit on 41/60
    (exactly when 60 | W): a finite-size plateau, not the limit. Switch ratio = 2 * cap / W in the limit.
 2. **Not** 41/30, **not** (1 + sqrt 3)/2. Do not propose closed forms by matching digits.
 3. **Obstacle (Le Borgne-Rossin 2002)**: Id = stab(w) with w = 2 everywhere plus end-row loads
@@ -77,8 +79,10 @@ has a striking shape:
 8. **Near miss to scrutinise**: `legacy/agentB_unfinished/shoot.py` (constant shape parameter
    tau = 1.7148059167 for every Farey interval, universal mediant split sigma(r)) gives
    beta = 0.188939, ratio 1.362794, S(-1) = (0.20661, 0.15161) vs measured (0.20652, 0.15132), 11 seam
-   points within 0.0024 (worst at c = -1/4). The constant-tau ansatz is unjustified; the ratio is ~1.5
-   sigma below the measurement. Treat it as a baseline model, not a result.
+   points within 0.0024 (worst at c = -1/4). Update (L3): tau is exactly the real root of
+   2t^3 - t^2 - 3t - 2, constant tau solves the exact Farey laws for every r, and it is linearly forced;
+   but the X/Y 'separation' of the sum law is an extra assumption. The ratio 1.362794 is within 0.5 sigma
+   of the corrected cap fit. Serious candidate; the remaining steps (corner, walls, centre) are being audited.
 
 ## 4. Repository map
 
