@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | f3de583 merged, 259 theorems; now: time-boxed pilot porting wall_hex_proof (Lemma WZ) certificate to Lean (no native_decide) |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 4b4d904 merged (CI 49030818351): pilot DONE, Lemma WZ (FI-W) in Lean, 487 theorems; next: Y-side statement and objects (bounded) |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | dc9eec2 merged: PROOF.md referee-3a pass (C2, C5, D0 Lean); header "complete modulo referee"; waiting on R3b |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | referee 3b C1 (leftwall_beta3 exit code) + Y-side tangent-ray observation |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | adopting referee 3b B1 patch + B2 three-arc fan test; C2-C4; boundary winding case |

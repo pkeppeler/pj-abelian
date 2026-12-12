@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 22:00Z (L8 4b4d904, CI 49030818351 green): first certificate ported to Lean. Ledger row FI-W (Lemma WZ) is now Lean
+
+- `SandpileL8/CertPilot.lean`, `lemma_WZ`: for all s in (0, 1) (all r > 0), every check (i)-(vi) of `wall_hex_proof.py`:
+  - Pi_Z convex;
+  - Z and both child containers inside Pi_Z;
+  - tangent-line separation at z_am and z_mb, with exact incidences and strict margins;
+  - children on the right sides of x = sW;
+  - 0 < x < 1 and y >= 1/3 on Z.
+  Stated about Lean objects, with proved faithfulness lemmas (hexW_eq: L10 Thm 5's H(r); contW: L11's container; child maps and shared contacts).
+- Method: one Lean lemma (Bernstein-form sums with nonnegative coefficients are >= 0 on [0, 1], and > 0 inside if one is positive), then 219 generated leaf lemmas, each closed by field_simp/ring + norm_num.
+  - No decide, no native_decide; standard axioms only (487 theorems).
+  - About 3 min build plus 3.5 min axiom check.
+  - This check is independent of the Python engine, so referee 3b's B1/B2 do not apply to it.
+- Remaining interface: the points are explicit functions of s, proved equal to the L10/L11 formulas, but not derived from the sandpile. The topological consequences (1a), (1b), (2) are not formalised.
+- Projection for the Y-side certificates (yside_hex: 11591 polynomials; ystrict: 802; 2-D over Q(tau)):
+  - the same method needs about 6-30 CPU-hours (feasible but expensive);
+  - a verified kernel checker needs 1-2 weeks of development and has unmeasured kernel runtime.
+  - L8 recommends formalising the Y-side statement and objects first. That is where referee 3b's interface risk lives.
+- The topological glue still has no Lean route: Mathlib has no Jordan curve theorem (L12-lit).
+
 ## 2026-12-12 21:54Z (referee 3b, e560ee2): certificate audit. All 11 cert rows sound, no class A; two engine defects found and closed in rerun
 
 - Scope: every cert row of the Step D ledger. The audit checked object match, covering of real nodes, statement match, certifier soundness and the induction. Report: `docs/referee_3b.md`; scripts: `analysis/referee3b/`.
