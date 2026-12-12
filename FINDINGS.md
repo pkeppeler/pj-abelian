@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:48Z (L9 28e290c, L6 0c7db4f): K_L limit proved without LPS; generic finite supersolutions stuck at sqrt2
+
+* (Proved modulo CIL comparison, L9 sec. 5) **Limit of the integrality relaxation K_L.** L6's class K_L has a least
+  element U_L <= U_id (so c(W) >= c_L(W)), and n^-2 U_L -> u_L, the unique viscosity solution of the obstacle
+  problem u >= b, D^2u in Gamma_L = {a + ceil(b) <= 3}. Hence **liminf c(W)/W >= h_L := top(u_L - b)**, with no LPS
+  input. h_L ~ 0.6708 is numerical (L6's runs of exactly U_L), so the switch ratio is >= ~1.3417, with the value
+  still numerical. Making the number rigorous needs one max-type subsolution certificate for the K_L problem (L9 next,
+  after the corners).
+* (Negative, L6 sec. 8) A C^1 piecewise-quadratic spline on a criss-cross mesh, one Gamma-bar cone per triangle,
+  reproduces LB-R exactly (feasible at H = 0.7072, not at 0.700). With cones copied from the fine solution it is
+  infeasible, and greedy continuation stays at LB-R, which is a fixed point of the cone assignment. A hand seed reaches
+  ~0.7068 (ratio ~1.4137), uncertified. Conclusion: a generic mesh cannot hold the wall layers and Ford structure.
+  L6 is redirected to the min-of-model-pieces construction (Lemma M'), which needs neither C^1 nor a mesh.
+
 ## 2026-12-12 17:47Z (L10 ad2962d, milestone 1; L8 f8d579d CI green): the seam is a strict 1-Lipschitz graph (proved)
 
 * (Proved, L10 sec. 1.2, for the constructed seam) In rotated coordinates X = S_xi + S_eta, Y = S_xi - S_eta, the
