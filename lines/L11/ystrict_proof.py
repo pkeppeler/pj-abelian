@@ -447,6 +447,11 @@ def inside_cands(p, v, Vs):
     for i in range(len(Vs) - 2):
         C.append(([("o", v, Vs[i], p, 1), ("o", v, Vs[i + 2], p, -1), ("o", Vs[i], Vs[i + 1], p, 1),
                    ("o", Vs[i + 1], Vs[i + 2], p, 1)], [("o", v, Vs[i], Vs[i + 2], 1)]))
+    # near the fan centre: strictly inside every outer edge and strictly outside the exterior wedge W
+    # (then p lies in some closed sector C_i and inside its edge, hence in int U; p != v)
+    outer = [("o", Vs[i], Vs[i + 1], p, 1) for i in range(len(Vs) - 1)]
+    C.append((outer + [("o", v, Vs[-1], p, -1)], []))
+    C.append((outer + [("o", v, Vs[0], p, 1)], []))
     return C
 
 TOT = 0
