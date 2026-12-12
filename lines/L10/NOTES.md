@@ -828,7 +828,9 @@ residual 2e-16; left-wall box bound true for n = -1..-11 (relative margin ~8%); 
        mirror of the wall form, z + (Dv/6) swap(H(1)), rays (-1,-1) (P_n) and (-1,1) (P_{n+1}). The corners are the up cone and the
        left cone, adjacent along P_n's ray (-1,-1). P_n has a cusp there and P_{n+1} is smooth, with its patch on the (1,1) side.
      * Numerical confirmation (n = -1, -2, lemmaG_checks / sec. 11 session log): seam-Y rays (-0.7071,-0.7071), (-0.7071,0.7071);
-       wall rays (-0.7071,-0.7071), (0.7071,-0.7071); overlap segment along the shared ray of length 0.016 (n = -1), 0.0136 (n = -2).
+       wall rays (-0.7071,-0.7071), (0.7071,-0.7071), n = -1..-4 and both sides; the overlap is the segment from z to the nearer
+       apex c_a on the shared ray, of length 0.0080 (n = -1) and 0.0136 (n = -2) on the Y side. (Earlier I quoted 0.016 for n = -1;
+       that was the perimeter of the degenerate intersection polygon, i.e. twice the segment.)
      Consequence for Lemma G Step 2: at z_{n,n+1} the cuts leave as follows. Cut (a) (Y_n's seam chain) leaves along the
      shared ray (-1,-1)'s seam side, i.e. bounding the left cone. Cut (b) (Y_n's wall chain) bounds the up cone along the same
      ray. The boundary already present at that stage, Y_{n+1}'s chains, is the straight-through line (-1,1)/(1,-1). So both

@@ -74,3 +74,21 @@ for n in (-1, -2):
         H = np.array(hexagon(s.Yp(a), s.Yp(m), s.Yp(b))[0]); p = H.sum(1); lo = min(lo, p.min()); hi = max(hi, p.max())
     log(f"Y unit-interval strip [{n},{n+1}]: xi+eta in [{lo:.5f}, {hi:.5f}] vs (X(n), X(n+1)) = ({s.S(Fr(n)).sum():.5f}, {s.S(Fr(n+1)).sum():.5f})")
 out.close()
+
+# B4: integer-contact sectors (seam-Y vs top wall, seam-P vs left wall), n = -1..-4
+from shapely.geometry import Polygon
+out = open("lemmaG_checks.log", "a")
+for n in range(-1, -5, -1):
+    a, b, m = Fr(n), Fr(n + 1), Fr(2 * n + 1, 2)
+    for side, Fs, which in (("Y", s.Yp, "top"), ("P", s.P, "left")):
+        fam = fam_pieces(n, which)
+        Wp = lambda c: wall.W_piece(c, *fam[c])
+        hs = np.array(hexagon(Fs(a), Fs(m), Fs(b))[0])
+        hw = np.array(hexagon(Wp(a), Wp(m), Wp(b))[0])
+        if which == "left": hw = hw[:, ::-1]              # back to physical coordinates
+        z = hs[0]; u = lambda v: np.round(v / np.linalg.norm(v), 6)
+        I = Polygon(hs).intersection(Polygon(hw))
+        seg = min(np.linalg.norm(hs[1] - z), np.linalg.norm(hw[1] - z))   # shared ray: z -> c_a in both
+        log(f"B4 n={n} {side}: z = {np.round(z, 6)} (wall copy {np.round(hw[0], 6)}); seam rays {u(hs[1]-z)}, {u(hs[5]-z)}; "
+            f"wall rays {u(hw[1]-z)}, {u(hw[5]-z)}; overlap area {I.area:.1e}; shared segment length min(|z c_a|) = {seg:.4f}")
+out.close()
