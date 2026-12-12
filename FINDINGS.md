@@ -70,7 +70,13 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   0.088267)): deviations in cells at W = 2000-14400 are O(1) with no growth in W (W = 7200: -1.31, -0.24, -1.14, -1.11;
   W = 14400: -0.92, -0.82, +0.30, -0.63 for S_xi(-1), S_eta(-1), S_xi(-2), S_eta(-2)), i.e. absolute deviations
   <= 6e-5 at 14400; (iii) the pre-registered cap at 14400 favours the model (z = -0.4 vs -2.9 for 0.18864).
-  L2 has been asked to list all exact sub-piece contacts and reconcile; pending.
+  **Resolved (L2, 8c24d98): L1 is right.** L2's centre.py paired the largest P0 / Y0 components, which do not touch
+  (gap*L^2 = +11, -109, +939 at 2880 / 4800 / 7200, earlier misread as noise). Exactly touching pairs (|gap| < 1e-7)
+  reproduce L1's beta to the cell (2000: 0.188656; 2400: 0.188880; 2880: 0.188997; 4800: 0.188815; 7200: 0.188932).
+  Exact contacts are not unique (at 2400 and 7200 two P sub-pieces touch the same Y sub-piece at centre +-1 cell, same
+  beta). Exact-contact beta over 2400-7200: 0.18891 +- 0.00008 (model 0.188939). L2 withdrew the 0.18864 plateau and
+  the 3-sigma claim. The same pairing error affects its q <= 3 seam points, including w(0), w(-1) and probably the
+  theta_X excess; L2 is re-measuring with min-gap pairing.
 
 ## 2026-12-12 15:50Z (L1 milestone 2, db1eea0): pre-registered cap test at W = 14400 passed by the model
 
