@@ -1,0 +1,61 @@
+== Lemma 1: the P/Y contact at one c is the Ford piece formula
+  [ok] q_P - q_Y = gap(P,Y) identically, so a common q_c exists iff gap = 0
+  [ok] q_c := P - (xi - s_xi)^2/2k^2 has Hessian H(c)
+  [ok] P (resp. Y) - q_c vanishes to first order at s = S(c)
+  [ok] P (resp. Y) - q_c vanishes to first order at s = S(c)
+== Lemma 2: gap of Farey-neighbour Ford pieces <=> the per-coordinate Farey law
+  [ok] q_a - q_b = -D[(xi - m_xi)(eta - m_eta) + C]  (exact, no envelope)
+  [ok] reparametrisation (w_b, rho_b) <-> (m, C) is exact
+  [ok] critical point of P_a - P_b has xi = m_xi
+  [ok] critical point of Y_a - Y_b has eta = m_eta
+    gap(P_a,P_b) / lawP = 1/(2*k_a**2*k_b**2)     gap(Y_a,Y_b) / lawY = 1/(2*k_a**2*k_b**2)
+  [ok] gap = -1/(2 k_a^2 k_b^2) * [k_b^2 (m - S(a))^2 - k_a^2 (m - S(b))^2 - 2 k_a^2 k_b^2 D C], per coordinate
+    with the Farey relation D = 1/(k_a k_b) the right side is the brief's 2 k_a k_b Cov.
+    P contact point eta = (Sa_xi*k_b**2 - Sb_xi*k_a**2 + k_a**2*m_xi - k_b**2*m_xi)/(k_a**2*k_b**2*(a - b)) + m_eta
+== Lemma 3: per-coordinate laws <=> (cross) and (sum) in X = xi + eta, Y = xi - eta
+  [ok] law_xi - law_eta = k_b^2 dX_a dY_a - k_a^2 dX_b dY_b   (cross law)
+  [ok] 2(law_xi + law_eta) = Q_X + Q_Y - 2 k_a k_b (VarX - VarY)   (sum law)
+== Lemma 4: interval families th(r,t,+-1)
+  [ok] X family solves r th^2 - (1-th)^2/r = +2v  (separated X law)
+  [ok] Y family solves r th^2 - (1-th)^2/r = -2v  (separated Y law)
+  [ok] shared t <=> cross law r^2 th_X th_Y = (1-th_X)(1-th_Y)
+  [ok] theta_Y(r) = 1 - theta_X(1/r)  (Y profile = mirrored X profile)
+== Lemma 5: mediant additivity with constant t  ->  2t^3 - t^2 - 3t - 2 = 0
+    X: sigma(r) = t**2*(r + t + 1)/((r + t)*(t**2 + t + 1))
+       e2 = -r*t*(t + 1)*(2*t**3 - t**2 - 3*t - 2)/(2*(r + t)**2*(t**2 + t + 1)**2)
+  [ok] X: second-moment residual is divisible by 2t^3 - t^2 - 3t - 2 for every r
+    Y: sigma(r) = (r*t + t + 1)/((r*t + 1)*(t**2 + t + 1))
+       e2 = -r*t*(t + 1)*(2*t**3 - t**2 - 3*t - 2)/(2*(r*t + 1)**2*(t**2 + t + 1)**2)
+  [ok] Y: second-moment residual is divisible by 2t^3 - t^2 - 3t - 2 for every r
+    tau = 1.71480591673398647257080892772  (only real root; discriminant -431 )
+== Lemma 6: unit intervals and the integer walls -> lambda, mu
+    symmetric wall numerator: (T + lambda)*(lambda - 1)*(2*T*lambda**2 - 7*T*lambda + 3*T - lambda**2 - 3*lambda + 2)
+  [ok] symmetric wall = (T + lambda)(lambda - 1) * [(2T-1) l^2 - (7T+3) l + (3T+2)]
+    real lambda roots of the symmetric wall at tau: [-1.71480591673399, 0.519959225036774, 1.00000000000000, 5.65536524879987]
+    resultant_tau(quadratic wall, tau cubic) = (4*lambda**3 - 27*lambda**2 + 26*lambda - 7)*(7*lambda**3 - 10*lambda**2 + 11*lambda - 4)
+  [ok] lambda = real root of 7l^3 - 10l^2 + 11l - 4 solves the wall at tau
+  [ok] and it is a root of the symmetric wall numerator
+  [ok] I_X / X = tau at every integer
+    mu(tau) from the cross wall: [1/(T**2 + T + 1)]
+  [ok] mu = 0.176823238819493 is the real root of 7m^3 - 26m^2 + 27m - 4
+  [ok] xi-wall holds for every (X_n, Y_n) amplitude pair (max coeff 4.9e-32)
+  [ok] eta-wall holds for every (X_n, Y_n) amplitude pair (max coeff 4.9e-32)
+    lambda = 0.5199592250367745  mu = 0.1768232388194927  mu/lambda = 0.340071356186
+    other real wall roots (ratio toward the corner): [-1.7148059, 1.0000000, 5.6553653] -> |ratio| > 1 or < 0: inadmissible
+== Lemma 7: centre conditions -> beta, h, ratio
+    X0 = (T + 1)/(T**2 + 1)  Y0 = T*(T - 1)/(T**2 + 1)  beta = -(T**2 - 2*T - 1)/(2*(T**2 + 1))  h = I_xi(0) = (T**2 + 2*T - 1)/(2*(T**2 + 1))
+  [ok] beta = (1 + 2 tau - tau^2) / (2 (1 + tau^2))
+  [ok] h^2 + beta^2 = 1/2 holds identically in tau (cross wall at 0)
+    ratio = 2h = 1.3627941398660481472   minimal polynomial: 13*x**3 + 23*x**2 - 21*x - 47
+  [ok] switch ratio is the real root of 13x^3 + 23x^2 - 21x - 47
+    beta = 0.1889392312006416  h = 0.6813970699330241
+    minimal polynomial of beta: 104*x**3 + 60*x**2 + 22*x - 7
+== Lemma 8: envelope, value and gradient form
+  [ok] d grad u(S) = H dS  <=>  w' = -J S
+  [ok] then rho' = S_xi S_eta
+== Lemma 9: wall law <=> rank-one contact of P_n with a sheared band (circle P_n tangent to the line x = 2)
+  [ok] P_n - xi(xi - n eta + alpha*) depends on eta only (rank-one difference (0,1,0))
+  [ok] its minimum is R + S_xi^2/2 - I_xi^2/2: zero <=> wall law
+  [ok] and P_n restricted to the wall xi = 0 is the same function of eta
+
+all checks passed
