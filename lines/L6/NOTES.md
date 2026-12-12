@@ -345,3 +345,58 @@ Wall layers: the structural gap.
 
 Not done yet: the monotone-scheme residual of the assembled u* (it needs the wall layer and the gasket
 fillings) and the left-wall family.
+
+### 7.1 Kink criterion (Pegden-Smart viscosity sense, per orchestrator, 2026-12-12 16:06)
+
+The viscosity sense is Pegden-Smart 1708.09432, Prop. 5, with Gamma_3 = Gamma-bar here:
+* a smooth phi touching u from below has D^2 phi in Gamma_3;
+* a smooth phi touching u from above has D^2 phi in the closure of the complement.
+
+A solution of D^2 u in dGamma_3 then has **no kinks of either sign**:
+* concave kink: -M|x|^2 + p.x touches from above with Hessian in int Gamma_3;
+* convex kink: +M|x|^2 + p.x touches from below with Hessian outside Gamma_3.
+
+At a C^1 rank-one crease between A and B in dGamma_3, test Hessians satisfy <= min(A, B) from below and
+>= max(A, B) from above, and both conditions hold by downward closure.
+
+So the check on u* is:
+1. every piece in dGamma_3;
+2. u* C^1 everywhere, i.e. every adjacency is a tangency;
+3. u* = 0 on the walls;
+4. regularity at the accumulation sets: seam, corners, cap tip.
+
+This **withdraws my reading in 7** that the wall layer could be glued by vertical concave creases (Lemma 1 of
+L7 allows such creases only as concave min-kinks, and these are excluded by the subsolution side).
+
+### 7.2 Wall family: tangency-only construction is inconsistent (robust)
+
+`wallsearch.py` searches all solution branches; `wallroots.py` finds all real roots of the two conics by
+dense scan plus Newton.
+* **No branch assignment gives a consistent top-wall Ford family on [-1, 0] or [-2, -1], already at
+  depth 3.** Consistent means: wall contacts ordered, both child-parent contacts in the domain (eta >= 0).
+* The dead ends are always the nodes next to an integer Y_n wall contact: -3/4, -5/4, then -1/5, -9/5.
+* Shifting the Y_n wall offsets by delta = +-1e-4, +-1e-3, +-1e-2 (relaxing the integer wall law) does
+  not restore consistency. So **this is not evidence against the integer wall law**; the tangency-only
+  model of the wall layer is what fails.
+
+Data (W = 4800, 12-window Hessians next to Y_{-1}'s wall contact xi = 0.2911):
+* The wall Ford pieces are present: W_{-3/4} ~ (0.06, 2, -0.75) at xi 0.31-0.33, W_{-2/3} = (0.11, 2, -0.67),
+  and others with c ~ -0.78, -0.73, -0.70, -0.64.
+* W_{-3/4} sits where the second root predicts (wall contact xi = 0.3259). But that root's tangency points with
+  both parents lie above the wall (eta = -0.035 and -0.012). In the domain it therefore does not meet its
+  parents at C^1 contacts.
+* In the first ~8 rows the data shows a = 0 +- 0.06, b = 2 and c varying continuously in xi. This is the
+  degenerate line family (0, 2, c) (eta(eta + 2c xi + alpha)), i.e. u = eta^2 + eta psi(xi), the analogue of
+  q_c on the seam.
+* Depth of the top of the W_{-2/3} patch at xi = 0.345: 86 / 142 / 180 rows at W = 2400 / 4800 / 7200, i.e.
+  0.036 / 0.030 / 0.025 L. Inconclusive: it shrinks in L units but is measured away from the touch point.
+
+**Reading.** Near each Y_n wall contact the wall pieces are separated from their Farey parents by the
+degenerate layer u = eta^2 + eta psi(xi). Its Hessian is (eta psi'', 2, psi'), which lies on dGamma_3 only at
+eta = 0 or where psi'' = 0. Whether this layer survives in the continuum (thickness O(L) in lattice units) or is
+a lattice boundary layer (O(1) rows, or o(L)) decides whether u* as "pieces + tangencies" can be C^1 at the walls.
+* If it survives, items 2 and 3 of 7.1 need an explicit wall construction that is not a Ford tangency tree.
+* If it vanishes, the wall Ford patches must reach the wall with contacts accumulating there, and the
+  tangency tree above must be replaced by contacts on the wall itself.
+Either way, **criterion item 2 at the walls is the open point**. The seam side (P/Y families, interior
+triangles) passes every check made.
