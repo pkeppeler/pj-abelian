@@ -288,3 +288,22 @@ I did not re-check the Hessian bound |c| + 3 (P4, out of scope) or Lemma B1 beyo
   cancellation, dX + dY ~ 1e-9). At depth <= 7 the agreement is much tighter.
 * `tangency.py` / `.log`: angles of the two contacts and of the apex c_x along each chain, j <= 40 (float limit).
   All converge to the claimed tangent (horizontal for Y, vertical for P), like ~55/j degrees.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## Follow-up: check of the L10 fixes (d2f1c69, 2b7c47d; merged 5fd758a)
+
+Read: `git diff abc801e 5fd758a -- lines/L10/NOTES.md lines/L11/NOTES.md`, and PROOF.md at 5fd758a.
+
+| item | verdict | note |
+|---|---|---|
+| B1 (Lemma G cut (c)) | **closed** | 11.3 now uses the B1 strips. Points of the wall chain of (c) near (w_n, 0) have xi < w_n strictly. The closure of G_W(n, n+1) lies in xi >= w_n. The closure of G^Y(n, n+1) and of the earlier faces miss a neighbourhood of (w_n, 0). The argument is correct and the P mirror (eta strips v_{n-1}, v_n, v_{n+1}) is stated. The precise versions of (a) and (b) are also now written. No new issue. |
+| B2 (Lemma T, placement of A2) | **closed** | z_mb is not on J_am (F, (II)), so a ball around z_mb misses cl(int J_am), and A2 lies in J'. Correct. Nit: J' denotes a curve in 7.4 and a face here. The superseded sentence "A1, A2 leave S(m) along the vertical tangent" in 7.4 (iii) is still present, but 9.2 replaces it. No new issue. |
+| B3 (face fix) | **closed** | 11.4 now cites 9.2's "fill inside" step at [a, m], which is non-circular, and states the three-sector local lemma. The parent-cusp order is fixed by the half-plane sentence. That the two outer triangles lie on opposite sides of l_a is the 9.1 sign rule (hexagons on opposite sides), which it would be worth citing explicitly. No new issue. |
+| C1 (F, scope of (I)) | **closed** | 11.5 (I) now lists exactly the certified pairs and routes P vs Y, and left wall vs Y, through (2). |
+| C2 (two-sided localisation) | **closed in L10, not closed in PROOF.md** | L10 11.3 now labels it "NOT proved and NOT used". PROOF.md at 5fd758a still says "two-sided" in ledger rows P4 (l. 175) and G (l. 201). It should say "outer bound (Step 3)". |
+| C3 (diameter 8.68; (A) vs (G2c)) | **closed** | Both corrected in 7.4 (i), (iii). |
+| C4 (stale status text) | **closed** | L10 11.5 (II') items, L10 12.6 (d), and the L11 3.7, 3.8, 4.1-4.5 headers are all updated and consistent with the ledger. |
+| C5 (PROOF.md 4.3, outer region in U_i) | **not addressed** | Not in the fix list. PROOF.md l. 227-232 still attributes this to Lemma T. As before, I believe it is not needed. |
+
+No fix opens a new gap.
