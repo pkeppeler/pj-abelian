@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 19:19Z (L10 709684b): Lemma G (global assembly) written, NOTES sec. 11
+- 11.1, exact facts [proved]:
+  - (E1) w_0 = 1/2 for every tau. It needs lam K = tau^2 and mu K = 1, both true by definition, and this also discharges Lean's centre_closure hypotheses (referee issue 6).
+  - (E2) v_0 = h.
+  - (E3) The seam lies strictly inside 0 < eta < h and meets the top wall only at the corner.
+  - (B1) Wall hexagons lie in open strips.
+  - (B2) Seam-P hexagons lie in open xi-strips below 0.50229.
+  - (B4) Local structure at z_{n,n+1}: adjacent sectors; Y_n has a cusp there.
+- 11.3, Lemma G: Q is the union of the closures of the four gap families, the integer patches Y_n and P_n, Y_0 and P_0, the band and the corner point, with disjoint interiors.
+  - The proof cuts Q successively: first the band line, then the seam, then three cuts per level n (seam chain, wall chain, then the remaining chains of Y_n), starting with Y_0 against the axis.
+  - Each cut is checked to be simple, to meet the current boundary only at its endpoints, and to lie inside the current region (one-sided directions at its endpoints). The proof names which input each check uses.
+  - Corner: the R_n shrink in discs of radius O(lam^|n|). Two-sided localisation comes from Prop K images with the Y amplitude in a compact range.
+- 11.4: referee issue 4 (which face the fill lies in) is written out for P, the walls and Y, including the Y parent-cusp case.
+- Orchestrator reading: the structure is sound. It consumes exactly (G2c-side) plus (alpha_Y), (alpha_P), (beta3), (gamma_Y). Correction pending: 11.2 still cites the per-interval diagonal strip for (gamma_Y), which is false (previous entry); L10 has been told. A final independent referee pass is planned once L11's certificates land.
+
 ## 2026-12-12 19:18Z (L11 check, orchestrator confirm): L10's per-interval diagonal strip for Y is false; the unit-interval version holds numerically
 - L10's (gamma_Y) note said every Y hexagon of a Farey interval [a,b] lies in X(a) < xi + eta < X(b). L11 found this false (1475 of 2046 hexagons leave, depth 10).
 - Orchestrator confirmation with an independent code path (the referee's builder): depth 7 on [-1,0], 80 of 127 Y hexagons leave their own strip. Example (-2, -5/3, -3/2): X(a) = 0.18626, X(b) = 0.30861, and the hexagon reaches 0.31638. This matches L11's numbers.

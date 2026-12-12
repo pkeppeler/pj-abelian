@@ -19,7 +19,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 248 theorems merged; now referee 2 issue 6 (centre_closure hypotheses from L10 2.0 moments) |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | revising PROOF sec. 6 after referee 2 (open list, tags, corner route, issues 3/6/7) |
-| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | writing Lemma G (global assembly) + exact input list; referee 2 issues 4, 7 |
+| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 709684b: Lemma G written (NOTES sec. 11); correcting gamma_Y wording |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | db4e56d: walls and P side proved for Z; now Y side for Z; then cross-family (alpha)/(beta) |
 
 ---
