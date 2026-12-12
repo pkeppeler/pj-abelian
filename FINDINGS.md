@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:41Z (L6 881e95a): cusp check at S(-1/2), inconclusive; write-up updated
+- Y_{-1/2} has a wide labelled run right at S(-1/2) (about 310 cells at W = 7200), consistent with L10's smooth boundary. Supported.
+- P_{-1/2} cusp: not confirmed, not refuted. The earlier exponent p ~ 2 came from window erosion and is withdrawn. Corrected for erosion, the width is linear in delta at fixed W, and the slope falls from 0.31 (W = 4800) to 0.20 (W = 7200). A cusp predicts slope -> 0; two W values cannot separate that from slope -> c > 0. Next: a direct overlay against L10's predicted tangency curve, with the distance tested for 1/W scaling.
+- L6's next priority is the only uncovered spot in its full-quadrant reconstruction, near (0.49, 0.34) by the centre line. L6 is to classify it as an artefact, a piece the assembly omitted, or a real hole in the construction.
+- Write-up artifact now at version 1797100816-283b: 225 Lean theorems, link 5 reduced to the one input (G2c-side), corners, Q invariant, chord rule, hexagon area 3/2, the referee, L6's reconstruction, the hexagon correction listed under errors, and the h_L bound marked as not certified.
+
 ## 2026-12-12 18:39Z (L6 sec. 15): full-quadrant, model-only reconstruction matches the identity at W = 4800 and 7200
 
 Whole quadrant xi in (0, 1/2], eta in (0, 3/4], built only from L10's formulas: corner levels from Prop. K (exact self-similarity), Ford pieces with contact-chain polygons, acute gaps as L10's exact LPS hexagons, seam gaps as Jordan polygons, both wall families to depth 4, and the band. Compared with the verified identities (`ustar/vdfull.py`, `vd_full_7200.png`):
