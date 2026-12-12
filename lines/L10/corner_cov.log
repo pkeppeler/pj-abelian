@@ -1,0 +1,4 @@
+mu/lam = 0.340071356185645, 1/tau^2 = 0.340071356185645
+n = 1: max coefficient difference, Ford pieces 1.11e-16 (coefficient scale 2.00); wall pieces 1.11e-16
+n = 3: max coefficient difference, Ford pieces 2.22e-16 (coefficient scale 2.00); wall pieces 2.22e-16
+n = 6: max coefficient difference, Ford pieces 3.33e-16 (coefficient scale 2.00); wall pieces 3.33e-16

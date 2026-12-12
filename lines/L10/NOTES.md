@@ -365,3 +365,107 @@ recursion) and should formalise directly; Theorem 2 needs arithmetic in Q(tau) (
   wall endpoints (the cusps), so a proof needs containment polygons with vertical sides; the constraint at the
   junction is explicit: the right-side height of the left child's polygon (normalised) must satisfy
   y_R(1 + r) <= 3(1 + r)/(2(2 + r)) so that its edge from z_am stays below T's bottom edge (slope (r-1)/(2(1+r))).
+
+## 6. Round 2: LPS identification, (G2) redone, P5, corners  (after the orchestrator's 17:46-18:04 messages)
+
+Targets (L9 Theorem I, sec. 4.0 of L9 NOTES): P2 (C^1 at seam, walls, Farey interfaces), P4 (local Hessian bounds),
+P5 (residual in countably many rectifiable curves), P1a near the corners, and (C1)-(C2) of L9 Prop. C.
+
+### 6.1 The construction is LPS's, exactly  [num, 1e-8]
+
+LPS conventions (orchestrator's quotes): circle of Hessian (a, b, c) has centre (a - b, 2c), radius a + b - 2; a
+direction at packing angle alpha corresponds to physical angle alpha/2 in (xi, eta) (eta down).
+* (Def 5.1, chord rule) every edge of every Farey contact triangle, being the chord of one parent's boundary between its
+  contacts with the other two, lies along l^{1/2}(centre(G) - centre(parent)), G = inner Descartes circle of the triple:
+  381 edges per family (seam P, seam Y including Lam_Y < 0 nodes, top wall), max angle error 4e-8 deg
+  (`lps_check.py`). This is Theorem 2 seen from the packing side: T(r) depends on r only because the Ford triple's
+  circle geometry does.
+* (Thm 5.5 + Lemma 6.1, end tangents and splitting point) with the end tangent of parent i at its contact with j at
+  angle arg(C_j - C_i)/2, the predicted contact of parent a with the gasket piece G of (a, m, b),
+  centroid(z_ab, z_am, c_a), equals the true contact of one of the 3-4 roots of the tangency system for G, to
+  <= 3e-9 relative, at 6 triples x 3 families (`lps_check3.py`). So the right gasket root is "the LPS root"; the
+  others are off by >= 0.1 of the edge (consistent with L6's two-root observation, root matching the data).
+* Lines as generalised circles explain sec. 2.3 and 3.1 (e): the seam line x = 0 seen from a P centre is at packing angle
+  pi, so P_a's boundary is vertical at S(a); from a Y centre at angle 0, so Y_a's boundary is horizontal there; the wall
+  line x = -2 from a top-wall centre is at angle pi: vertical at the wall touch. The left-wall family (line x = 2 at
+  angle 0) is horizontal at its touch, i.e. perpendicular to the left wall, the mirror statement.
+* Correction accepted: the acute-gap fill region is convex and bulges outward beyond its contact triangle; it lies in
+  the hexagon conv{z_ab, c_a, z_am, c_m, z_mb, c_b} (c_i = intersection of the end tangents of parent i's arc), with
+  right-angle corners at the contacts (automatic: the two tangents at z_am are at arg(C_m - C_a)/2 and
+  arg(C_a - C_m)/2 = that + pi/2).
+
+### 6.2 (G2) with the LPS regions  [num]
+
+`lps_regions.py`, depth 12 on [-1, 0]: 4095 hexagons per family (seam P, seam Y, top wall): all convex, none smaller than
+its contact triangle, **0 overlapping pairs, 0 meeting the seam (resp. the wall)**. diam(hexagon)/diam(contact triangle)
+<= 1 + 2e-7 over depth 11, so the diameter/area bounds of secs. 2.4 and 3.2 stand with the same constants.
+Proof at all depths: still [open] (sec. 5 reduction applies unchanged to hexagons, since c_i is also linear in (dX, dY)
+for a fixed address on the P side and the tangent directions depend on r only).
+
+### 6.3 Model patch outlines  (`patch_outline.py`, `patch_outlines_-1_0.json`)
+
+From contacts + LPS recursion only (no fitting): for the seam gap [-1, 0], side P and side Y: the closed outline of the
+P_{-1/2} (resp. Y_{-1/2}) patch (arc facing the fill of (-1, -1/2, 0), then the chain boundaries facing G(-1/2, 0) and
+G(-1, -1/2), 12 chain steps each, closing at S(-1/2)); the boundaries of P_{-1}, P_0 facing G(-1, 0) down to S(-1),
+S(0); the three arcs of the (-1, -1/2, 0) fill. Checks: outlines are simple polygons; P-side curves lie on or below the
+seam, Y-side on or above, touching it only at seam points; P_{-1/2} patch spans xi in [0.2693, 0.4472],
+eta in [0.2323, 0.3688]; P_{-1}'s boundary facing G(-1, 0) reaches xi = 0.358 (data, L6: P_-1 patch to xi 0.334,
+window-limited). Sent to L6 for a cell-by-cell test against W = 7200.
+
+### 6.4 P5: rectifiability  [proved, given the decomposition]
+
+* Seam: a 1-Lipschitz graph over [0, 1/2] (Theorem 1), length <= sqrt2/2. (Rectifiability alone: S_xi monotone and
+  |dS_eta| <= dS_xi give total variation of S_eta <= 1/2, so length <= 1/sqrt2 directly.)
+* Every boundary arc of a fill region is an Apollonian curve: convex (LPS Thm 5.5), hence rectifiable, length <= the sum
+  of the two sides of its outer triangle (x_j, c_i, x_k). The Ford patch boundaries are countable unions of such arcs
+  plus their accumulation points (seam points / wall touches). The walls are segments. So N' lies in countably many
+  rectifiable curves (P5), and L9's Eilenberg route gives Lemma R in any directions.
+
+### 6.5 Corners: exact covariance, (C1), (C2), P1a  [proved for Ford and wall pieces; fills by LPS uniqueness]
+
+**Proposition K.** Let R f(y) = lam^2 f(y/lam) - y1 y2 as in L9 6.1, and let u*[eps] denote the construction with the
+X-mode amplitude X0 and Y-mode amplitude eps (X(c - n) = lam^n X(c), Y(c - n) = mu^n Y(c), Y(0) = eps). Then for every
+n >= 0 the rescaled level-n picture lam^{-2n} u*(lam^n y) + n y1 y2 equals u*[eps_n], eps_n = Y0 (mu/lam)^n =
+Y0 tau^{-2n} (orchestrator's identity lam = tau^2 mu), piece by piece, with the Hessian label c - n mapped to c.
+
+Proof. Every coefficient of q_c, P_c, Y_c is a homogeneous polynomial in the mode data: linear parts are linear in
+(I_X, I_Y, X, Y), constants are quadratic in them (int X^2, int Y^2, S_xi^2, S_eta^2), with no other dependence on the
+level. Under c -> c - n the X data scale by lam^n, the Y data by mu^n (exact, sec. 1.1, and int_{-inf}^{c-n} X =
+lam^n int_{-inf}^c X); the rescaling divides linear parts by lam^n and constants by lam^{2n}, and n y1 y2 restores the
+Hessian label. So every X factor becomes 1 and every Y factor (mu/lam)^n: the Y amplitude is eps_n. Wall pieces: seeds
+w_n, g_n are linear in the mode data, the recursion (Thm 3) is linear with coefficients depending only on the Farey
+address: same conclusion. Fills: R is a dilation plus the c-shift, which maps the band packing to itself and preserves
+tangency and C^1 contact; the fill of a gap is unique given its three contact points (LPS Thm 6.3 / Cor 1.4), so the
+fill of the image is the image of the fill. Numerically (`corner_cov.py`): coefficient differences <= 3.3e-16 at
+n = 1, 3, 6 for q, P, Y pieces and wall pieces. []
+
+Consequences:
+* (C2): u_n = u*[eps_n] with eps_n -> 0 geometrically. The X-mode part is exactly invariant; the Y-mode enters linear
+  parts with (mu/lam)^n and constants with (mu/lam)^n (XY cross terms in S_xi^2) and (mu/lam)^{2n} (Y^2 terms). So all
+  coefficients of Ford and wall pieces on the annulus are bounded uniformly in n (they are continuous in eps on the
+  compact [0, Y0]; for fills: each fill piece agrees to first order with its parents at contacts inside the annulus,
+  with Hessians bounded, so |Du_n| is bounded on each fill region by |D parent| at a contact + M2 diam).
+* (C1) Hessians: on the annulus only labels c in a fixed window occur (after the shift), so all Hessians lie in a
+  bounded set: Ford H(c) + e e^T/k^2, wall (1/k^2, 2, c) and (2, 1/k^2, c), fill circles inside Ford gaps (bounded
+  centres and radii <= 1). This includes the walls: wall-family Hessians are bounded up to the wall. C^{1,1} on the
+  annulus: the same P2/P5 argument as everywhere else (conditional on (G2), (G4)).
+* With L9 Prop. C: |D^2 u*(x)| <= M2 + ln(r0/r)/ln(1/lam) + 1, i.e. **C(1 + ln 1/r) with slope 1/ln(1/lam) = 1.529**
+  (measured 1.5 ln(1/r), brief 3.6), |Du*| <= C r(1 + ln 1/r), |u*| <= C r^2 (1 + ln 1/r): P1a at the corners.
+
+### 6.6 P1a on the walls: contacts are dense  [proved]
+
+* Top wall: w is strictly increasing on the Farey points of each [n, n+1] (increments positive, contracting by
+  max(sW, 1 - sW) < 2/3 per level, Thm 3), so consecutive depth-d touches are at most (2/3)^d (w_{n+1} - w_n) apart:
+  dense in [w_n, w_{n+1}]. w_n = (tau X(n) - Y(n)/tau)/2 increases in n: w_{n+1} - w_n = (tau dX - dY/tau)/2 > 0 iff
+  rho = dY/dX < tau^2 on [n, n+1], and rho_n = rho_0 (mu/lam)^n <= 0.774 < tau^2 = 2.94. w_n -> 0 as n -> -inf and
+  w_0 = 1/2. So the touches are dense in (0, 1/2], and each touching piece has min 0 there (u* = 0 at every touch).
+* Left wall: the same with P_n touches I_xi(n) = (tau X(n) + Y(n)/tau)/2, increasing, -> 0, = h at n = 0; below h the
+  wall borders the band b, which vanishes on xi = 0. So u* -> 0 on a dense subset of the walls (P1a's second clause),
+  and with sup |Du*| < inf (corners: 6.5; walls: wall Hessians bounded, 6.5 (C1)) L9's Lemma B1 gives continuity with
+  zero boundary values.
+
+### 6.7 Status after round 2
+
+Proved outright: Theorems 1-3, exact moments, cusp/tangent structure, Proposition K, density of wall touches,
+rectifiability of the seam. Proved given LPS [R, quotes now in hand] plus (G2)/(G4): P2, P4, P5, P1a, (C1)-(C2), area -> 0.
+Numerical only: (G2) at depth 12 with the correct LPS regions; Lam_Y != 0. Open: (G2) and (G4) at all depths.
