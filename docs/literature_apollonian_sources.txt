@@ -6,7 +6,12 @@ https://arxiv.org/abs/1309.3267                      LPS, Apollonian structure o
 https://tesidottorato.depositolegale.it/handle/20.500.14242/127753   Paoletti PhD thesis (Pisa 2012), App. C
 https://www.e-periodica.ch/view/ens-001/1959/5/12    de Rham, Sur les courbes limites de polygones obtenus par trisection (Ens. Math. 1959), doi:10.5169/seals-35472
 https://www.e-periodica.ch/download/ens-001:1959:5/ocr-fulltext   OCR of the 1959 volume (used for quotes)
-https://eudml.org/doc/140466                         de Rham, Un peu de mathematiques a propos d'une courbe plane (Suite), Elem. Math. 2 (1947) (not read)
+https://eudml.org/doc/140466                         de Rham, Un peu de mathematiques a propos d'une courbe plane (Suite), Elem. Math. 2 (1947)
+https://geodesic.mathdoc.fr/item/ELMA_1947__2_140463 record of part 1, links to GDZ
+https://gdz.sub.uni-goettingen.de/id/PPN378850199_0002   GDZ scan of Elem. Math. vol. 2; OCR read at /fulltext/PPN378850199_0002/000000NN.txt, pages 77-79, 94-101
+https://hrcak.srce.hr/826                            Urbiha, function studied by de Rham, Carlitz, Dijkstra (Math. Commun. 2001)
+https://www.researchgate.net/publication/261845041   Northshield, Stern's diatomic sequence (Amer. Math. Monthly 2010)
+https://arxiv.org/abs/1503.03433                     Northshield, Three analogues of Stern's diatomic sequence
 https://geodesic.mathdoc.fr/item/IM2_2004_68_3_a7    Protasov, On the regularity of de Rham curves (Izv. Math. 2004), abstract
 https://arxiv.org/abs/1703.03380                     Chari-Frisch-Kelleher-Rogers (quotes Protasov Thm 2)
 https://arxiv.org/abs/1608.04558                     Barany-Kiss-Kolossvary, pointwise regularity of affine zipper curves
