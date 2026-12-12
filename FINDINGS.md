@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:39Z (L6 sec. 15): full-quadrant, model-only reconstruction matches the identity at W = 4800 and 7200
+
+Whole quadrant xi in (0, 1/2], eta in (0, 3/4], built only from L10's formulas: corner levels from Prop. K (exact self-similarity), Ford pieces with contact-chain polygons, acute gaps as L10's exact LPS hexagons, seam gaps as Jordan polygons, both wall families to depth 4, and the band. Compared with the verified identities (`ustar/vdfull.py`, `vd_full_7200.png`):
+
+| | W = 4800 (8 levels) | W = 7200 (9 levels) |
+|---|---|---|
+| coverage | 0.9988 | 0.9990 |
+| min(v - u) vs uniform offset (q01) | -0.37 vs -0.275 | -0.44 vs -0.249 |
+| undercut cells (v - u < -1) | 0 | 0 |
+| Lemma M' (W) margin | 0.925 | 0.933 |
+| top of supp(v - b), centre column | 0.68132 | 0.68116 |
+
+h = 0.68140, and the grid steps are 6e-4 / 5.6e-4, so both are at grid resolution. Coverage is 100% at corner distance r >= 0.005; inside r < 0.005 it is 63% / 88% (truncation at 8-9 levels). The wall strips are 99.7-100%. The offset is O(1/W) in these units. Uncovered: 0.1% near (0.49, 0.34) by the centre line, plus r < 0.005. Caveats: straight chain edges between consecutive contacts; (W) not certified exactly at domain boundaries; truncation depths.
+So, numerically, **the explicit construction is the scaling limit of the identity on the whole quadrant**, in values, patch geometry and cap height, with no fitted inputs.
+
 ## 2026-12-12 18:37Z (L10 b0735cc, L8 6e55bd5 pending CI): chord rule proved exactly; R convex; Lam_Y and hexagons in Lean
 
 * **L10 Theorem 6 [proved]** (NOTES sec. 10, `chord_rule.py`): the LPS chord rule holds for every Farey triple, on the P side, Y side and walls. Direct algebra: normalise k_a = 1, k_b = r. The inner Soddy circle is rational, with curvature 4(r^2+r+1) and P-centre (7/(4(r^2+r+1)), (2r+1)/(r^2+r+1)). |c_G - c_i| is rational, so the half-angle direction is rational. Each edge of T(r) is exactly parallel to its half-angle line. This independently confirms the referee's Lemma 7.5 route, and moves PROOF 4.4(i) off any numerical input.
