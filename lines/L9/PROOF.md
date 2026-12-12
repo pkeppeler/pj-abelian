@@ -1,7 +1,8 @@
 # The switch ratio of the sandpile identity: integrated proof, with every dependency named
 
 L9, first complete pass (2026-12-12). Each step states: what is used, where it is proved, what is cited, and its status.
-Tags: **[Lean]** machine-checked (L8, `lake build` green, only the standard axioms); **[proved]** written proof with
+Tags: **[Lean]** machine-checked (L8, `lake build` green, only the standard axioms; L10 Thm 4-6 rows: L8 6e55bd5 +
+38bd897, CI runs 49011007620 and 49011624403, merged a377f0b, 248 theorems); **[proved]** written proof with
 every inequality, reviewed; **[cited]** a published statement we use verbatim (named); **[num]** numerical only;
 **[OPEN]** not proved. Section 6 lists every open input. Nothing else is assumed.
 
@@ -143,7 +144,7 @@ wall families; LPS fills of acute gaps; P0, Y0; band. The parameter h of the con
 | P1 walls | u* -> 0 on a dense set of wall points; Hessians bounded up to the walls | [proved] | L10 6.6 (touches dense, each touching piece has min 0); L10 6.5 (C1) |
 | P2 Farey contacts | gap = 0 at every contact | [proved] | L10 4.2 item 2a (L7 Lemma 4, exact moments; wall Thm 3) |
 | P2 acute gaps | C^1 across the fill, matching the outer pieces | [proved, sec. 4.4] from C1(e) + LPS Lemma 7.5 / Obs. 2.6 / (7.6)-(7.7) + C^1 matching at non-collinear contacts (L10 2a) | sec. 4.4; LPS Thm 7.2 |
-| P2 seam | Du* extends continuously to the seam | [proved given (G2c-side), C1(d)] | L10 2.4 with the hexagon version of (G3) (L10 NOTES 8-9, Thm 5: diam Z = diam of contact triangle up to the outer triangles; contact angles exactly 90 deg, so apex height <= (3/8) edge) |
+| P2 seam | Du* extends continuously to the seam | [proved given (G2c-side), C1(d)] | L10 2.4 with the hexagon version of (G3) (L10 NOTES 8-9, Thm 5: diam Z = diam of contact triangle up to the outer triangles; contact angles exactly 90 deg [Lean: `Hexagon.lean` `right_angles`], so apex height <= (3/8) edge [not in Lean: the disc bound on Z is not formalised]) |
 | P2 walls, u* -> 0 at walls | C^1 up to the walls | [proved given (G2c-side), C1(d)] | L10 3.2, hexagon version (L10 8-9) |
 | P2-axis, eta = h | symmetric axis pieces; P0 - b = (eta - h)^2/2 | [proved] | L10 4.2 item 2e; L9 NOTES 4.13 |
 | P3 Ford / wall pieces | Hessian = centre of a band-packing circle (Ford circles tangent to x = 0, -2, 2) | [proved] that they are such centres (radius 1/k^2, tangent at 2p/k, Farey denominators); on dGamma_3 by [cited C1(a)] | L9 NOTES 4.11; L6 7(a) (1e-9 check) |
@@ -199,7 +200,8 @@ matching ours.
   three Hessian circles. For a Ford triple the two Soddy "circles" are the inner circle G and the common tangent line.
   The line root corresponds to a collinear configuration, excluded here. So B^- = G, and each edge p_j p_k is parallel to
   l^{1/2}(c_G - c_i): this is LPS's chord rule, so our triangle is LPS's vertex triangle up to translation and real
-  scaling. Independent direct proof: **L10 Theorem 6** (NOTES sec. 10, b0735cc) [proved]. The inner Soddy circle is
+  scaling. Independent direct proof: **L10 Theorem 6** (NOTES sec. 10, b0735cc) [proved; **Lean**: `SandpileL8/Hexagon2.lean` `chord_rule_P`, `chord_rule_Y`;
+  walls via `wall_tangentDir`]. The inner Soddy circle is
   rational, and each edge of T(r) is exactly parallel to its half-angle line, for every Farey triple (P, Y, wall).
   Either route suffices. Cross-checks: referee `roots2.py` (exactly two shapes, LPS's and the collinear one),
   `chord.py`. This replaces L10 6.1's numerical chord-rule check as an input.
@@ -238,7 +240,8 @@ matching ours.
   * Y side: discrete invariant Q = rho_0 tau^{2j} (L10 Thm 4) gives countably many 1-D families.
 
 **Closed since the first pass (for the record):**
-* O4 Lam_Y != 0 [proved, L10 Theorem 4, NOTES 7.1]: Q := rho(r + tau)/(r tau + 1) has Q_L = Q/tau^2, Q_R = tau^2 Q,
+* O4 Lam_Y != 0 [proved, L10 Theorem 4, NOTES 7.1; **Lean**: `SandpileL8/Lambda.lean` `Q_left`, `Q_right`, `Q_node`,
+  `rho0_eq` (rho_0 = 2 + tau - tau^2 exactly), `rho0_mem`, `lamY_ne_zero`]: Q := rho(r + tau)/(r tau + 1) has Q_L = Q/tau^2, Q_R = tau^2 Q,
   so Q = rho_0 tau^{2j} with rho_0 = 0.7742 in (tau^-2, 1), Q != 1, |Lam_Y|/Lam_P >= 0.127239.
 * (H-L') [proved, L10 NOTES 9.1, from Theorem 5's explicit rational hexagons].
 * (S) eliminated [L10 NOTES 9.2]: Lemma T now gives (G4) from (G2c-side) + LPS (A) alone.
@@ -252,7 +255,9 @@ Notation:
 * Farey triple (a, m, b): a < b Farey neighbours in [n, n+1], n <= -1 (seam: c <= 0), m the mediant.
 * Z(a, m, b) := the closed convex hexagon conv{z_am, c_m', z_mb, c_b', z_ab, c_a'}, built from the three contacts
   z_am, z_mb, z_ab of the outer pieces and the apexes c_i (intersection of outer piece i's two end tangents).
-  * Explicit form: L10 Theorem 5 and NOTES 8, H(r) in Theorem 2's frame, apexes c_a = (-1, -r), c_m = (r-1, -2(r+1)),
+  * Explicit form: L10 Theorem 5 and NOTES 8 [**Lean**: `SandpileL8/Hexagon.lean` `apex_a`, `apex_m`, `apex_b`,
+    `right_angles`, `hexagon_area` (P side; walls verbatim via `Hexagon2.lean` `wall_tangentDir`); `Hexagon2.lean`
+    `apexY_a`, `apexY_m`, `apexY_b` (Y side, any real scale, including Lam_Y < 0)], H(r) in Theorem 2's frame, apexes c_a = (-1, -r), c_m = (r-1, -2(r+1)),
     c_b = (r, -1), scaled and translated by the node's (dX, dY) data (Lam_P for P, Lam_Y for Y, Dw for walls).
 * f: the seam graph (L10 Thm 1).
 
