@@ -53,6 +53,24 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 16:10Z (orchestrator): what the cited scaling limit does and does not give
+
+Source: Pegden-Smart arXiv:1708.09432 v2, sec. 1-2 (Prop. 5, citing their Duke paper [15]).
+* Stated: for bounded open Omega with the exterior ball condition (rectangles qualify), the pointwise least integer
+  u_n with Lap u_n <= 2 in n Omega, u_n >= 0 outside, rescales uniformly to the **unique** solution of
+  D^2 u in boundary(Gamma), u = 0 outside (viscosity sense); Gamma is degenerate elliptic with trace bounds, solutions
+  are C^{1,alpha}. Their cutoff-2 problem is the recurrent configuration equivalent to all-ones, not the identity.
+* Our identity is the least integer U with Lap U <= 3, U = 0 on the sink (equivalent to all-zeros). Adding an integer
+  quadratic with Lap = 1 moves the cutoff but also the boundary data, so Prop. 5 does not cover it verbatim. The
+  convergence and uniqueness arguments use only the structural properties of Gamma, which shift to
+  Gamma_3 = Gamma + diag(1, 0); the paper calls them "relatively soft" and general. Status of S0 for the identity:
+  same proof, not checked line by line.
+* Consequence for the proof route: if the closed-form u* is a viscosity solution of D^2 u in boundary(Gamma_3) on the
+  rectangle with u = 0 on the walls (L6's running check), uniqueness makes it the scaling limit. Three things would
+  then remain: (a) S0 for cutoff 3; (b) making the infinite Farey construction of u* rigorous (contraction bound plus
+  interval arithmetic); (c) passing from uniform convergence of u to the discrete cap position (needs pattern-level
+  convergence near the cap; Pegden-Smart's stability results are the natural tool).
+
 ## 2026-12-12 16:00Z (L5 6eac173, L2 160fe0d): pinch, more squares, mode ratios at every level
 
 * (Measured, L5) Pinch at W = 2400: pillar death and band birth at the same H (3272); the "none" state is both the dead
