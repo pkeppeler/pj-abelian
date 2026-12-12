@@ -102,3 +102,42 @@ Verdict (measured):
   Then 2 sqrt(1/2 - beta^2) = 1.36295 +- 0.00006, consistent with the cap fit 1.36294 and with 2h (1.3630 +- 0.0002).
 * Baseline beta 0.188939 is 3.0e-4 above: excluded at ~3 sigma (conservative error), more with the plateau scatter (5e-5).
   (The brief's crease-based 0.18854 at 4800 is 7e-5 below this exact-fit value 0.188607.)
+
+### Caveat on the [-1,0] theta_X deviation (consistency check, measured)
+The interval means above come from the piece linear parts (m = -J dw/dc, a seam-theory relation). Integrating the measured seam
+points directly (leaf intervals of F_Q, Q = 4..9, leaf shapes from the baseline theta; bracket = monotone leaf bounds) gives
+mean X on [-1,0] = 0.56611 (4800, Q=8), 0.56665-0.56671 (7200, Q=8/9) vs 0.56714-0.56717 from w (stable over W).
+Mean Y: 0.14995 vs 0.14942. The point-integrated mean moves toward the w value with W (gap 1.06e-3 at 4800, 0.49e-3 at 7200,
+i.e. ~4 lattice cells: an O(1/L) effect). The baseline thX corresponds to mean X 0.56687. So the theta_X deviation on [-1,0]
+(3e-4 in mean X) is the same size as the O(1/L) disagreement between the two estimates of the same mean. The w-based value
+is W-stable and is the quantity the model uses (wall laws are written in int S = -J w), but I rate the tau_X = 1.722 finding
+as **suggestive, not established**.
+
+## 4. Task 4: ?-function structure  [task4.py, data/task4_report.txt]
+
+* Approach to c = 0 from the left, D_n = S(0) - S(-1/n): for n >= 6 the X component is exactly -1/L (lattice zero), so the
+  approach is pure Y = xi - eta motion; similarly S(-1+1/n) - S(-1) is pure X motion for n >= 6. Gap ratios D_Y(n)/D_Y(n-1):
+  measured (7200 / 4800) 0.712/0.713, 0.654/0.652, 0.626/0.614, 0.617/0.633, 0.590/0.568 (n = 2..6), noise beyond;
+  baseline 1 - sigma_Y(1/(n-1)): 0.7115, 0.6599, 0.6302, 0.6109, 0.5974. Approach to -1: sigma_X ratios 0.711, 0.659, 0.627,
+  0.614, 0.592 vs baseline 0.7115, 0.6599, 0.6302, 0.6109, 0.5974. **Not Minkowski** (ratio 1/2 at every step); in the
+  baseline the ratio tends to 1 - sigma_Y(0+) = sigma_X(inf) = 0.5200 slowly, so asymptotically geometric with rate ~0.52.
+* Normalised coordinates Xhat, Yhat on [-1,0] vs ?(c+1): rms difference 0.18 (no). Vs the baseline mediant-split recursion
+  (sigma(r) at tau = 1.7148): rms 0.0027 (Xhat), 0.0048 (Yhat) over 40 points q <= 12, which is the measurement noise
+  (err/dX ~ 0.003-0.004). **The universal split rule sigma(r) reproduces every measured seam point within error.**
+  (sigma is insensitive to tau: tau 1.722 changes sigma_X(1) by +0.0014, below the resolution.)
+* Staircase (agentA chord statistic): length-weighted off-diagonal ratio 0.41, 0.41, 0.41, 0.27, 0.27, 0.27, 0.27, 0.28
+  for Q = 2..9 (complete F_Q); share of chords purely diagonal within 2 err grows 0/2 -> 15/28. The baseline curve gives
+  0.408 (Q=4), 0.271 (Q=8), 0.216 (12), 0.156 (30), 0.126 (60): the off-diagonal share decays only slowly, and the data agree
+  with it where they exist. So the "45-degree staircase at all scales" holds in the sense that the median chord becomes
+  diagonal (median ratio 0.12-0.17 at Q = 7-12; baseline 0.067 at 12, 0.006 at 60), not in the sense that every scale is
+  already a staircase.
+
+## 5. Task 1b: are creases straight?  [creases.py, data/creases_report.txt]
+
+Two pieces with indefinite Hessian difference meet along two straight lines iff the difference vanishes at its critical point.
+Otherwise the crease is a hyperbola with vertex offset d = sqrt(2|gap|/|lambda|). With exact pieces, d*L in lattice cells:
+* Same-side Farey neighbours P_a-P_b (86 pairs) and Y_a-Y_b (86): median d*L 9 / 15 / 12 (W = 2880/4800/7200), erratic,
+  no growth with L: **contact**, straight creases in the limit. Same c, P_c-Y_c (45): median 0 / 8 / 8.5: contact.
+* Cross pairs P_a-Y_b and Y_a-P_b (Farey neighbours, 172 pairs): d*L grows exactly like L (e.g. P_{-1}-Y_0: 177, 294, 443;
+  ratios 1.66, 1.50 = L ratios). Median d/L = 5e-3. **No contact**: a P_a / Y_b crease, where such pieces are adjacent,
+  is a genuine hyperbola arc, not a straight segment. (Consistent with the brief's 'extra cross-seam contact: refuted'.)
