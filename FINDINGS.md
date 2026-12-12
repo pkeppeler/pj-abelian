@@ -2,6 +2,36 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 16:58Z (L8 081aee8): Lean build green, 91 theorems machine-checked
+
+Independent check: GitHub Actions run 48999684646 on 081aee8 (fresh runner, Mathlib cache,
+`lake build`, `#print axioms` on every listed theorem): success, "theorems checked: 91",
+every one uses only propext, Classical.choice, Quot.sound. No `sorry`, `native_decide` or
+`axiom` in lines/L8 (grep). Merged into this branch; no files outside lines/L8.
+
+What is proved (read against the statements, not the names):
+- Phase A algebra: tau is the unique real root of 2t^3-t^2-3t-2 in the stated range;
+  switch ratio (tau^2+2tau-1)/(tau^2+1) is a root of 13x^3+23x^2-21x-47 and lies in
+  (1.3627941, 1.3627942); lambda, mu, beta, h as polynomials in tau.
+- Phase B grid facts: least admissible potential exists and is the pointwise min;
+  Le Borgne-Rossin band potential is admissible; sqrt2 upper bound (a valid band start
+  yb < (W+1)/sqrt2 + 1); band rows and the L6 integrality lemma, both under the HYPOTHESIS
+  U >= band (Le Borgne-Rossin's U_id >= B is not formalized).
+- Phase C: law_param (wall/Farey law plus 0<A1<1, V>=0 gives shape t>=1); node_equation
+  (mediant split sigma = N/E gives parent shape F(tL,tR)); tree_unique (every infinite
+  Farey tree with all t>=1 and t = F(children) is constant tau); wall_unique;
+  centre_closure; switch_ratio_of_seam (I_X = tau X0, tau I_Y = Y0 plus centre conditions
+  imply beta, h, ratio).
+
+What is NOT proved (honest scope):
+- F here is the separated/symmetric-corner node map from L3c, not L3's full coupled seam
+  relation. The coupled problem, and the step "the seam of the real identity satisfies the
+  hypotheses of switch_ratio_of_seam", are open.
+- Statement-only: I_X/X = tau at every integer, the psi recursion from the walls, closed
+  form sigma(r), L7 lemmas. Nothing links the Lean model to the sandpile scaling limit.
+So the Lean side certifies: IF the seam obeys these local laws, THEN the ratio is exactly
+the cubic root above. The IF is the open part.
+
 ## 2026-12-12 (L6 milestone 2): rigorous bracket and the continuum Gamma-bar problem
 
 Commit 86eeaed (`lines/L6/NOTES.md` secs. 1-4).
