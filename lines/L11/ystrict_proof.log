@@ -1,0 +1,118 @@
+Part 0: exact identities
+  ok   child endpoints: S_a(L) = S(a), S_b(L) = S_a(R) = S(m), S_b(R) = S(b)
+  ok   hexagon contacts z_am, z_mb (from H(r)) = the children's z_ab (from L10 sec. 2.1), exact mod the cubic
+  ok   lam = tau^2/(tau^2+tau+1), i.e. lam/mu = tau^2 (exact)
+  26 named points, homogeneous (X, Y, W) with W free of q
+Part 1: signs of the homogeneous weights W on s in (0,1) (1D certificates)
+  ok   W[Sa] has constant sign +1 on (0,1)
+  ok   W[A] has constant sign +1 on (0,1)
+  ok   W[ca] has constant sign +1 on (0,1)
+  ok   W[Z] has constant sign -1 on (0,1)
+  ok   W[cb] has constant sign +1 on (0,1)
+  ok   W[B] has constant sign +1 on (0,1)
+  ok   W[Sb] has constant sign +1 on (0,1)
+  ok   W[Ap] has constant sign +1 on (0,1)
+  ok   W[AL] has constant sign -1 on (0,1)
+  ok   W[caL] has constant sign -1 on (0,1)
+  ok   W[ZL] has constant sign -1 on (0,1)
+  ok   W[cbL] has constant sign -1 on (0,1)
+  ok   W[BL] has constant sign -1 on (0,1)
+  ok   W[Sm] has constant sign -1 on (0,1)
+  ok   W[ApL] has constant sign -1 on (0,1)
+  ok   W[AR] has constant sign -1 on (0,1)
+  ok   W[caR] has constant sign -1 on (0,1)
+  ok   W[ZR] has constant sign -1 on (0,1)
+  ok   W[cbR] has constant sign -1 on (0,1)
+  ok   W[BR] has constant sign -1 on (0,1)
+  ok   W[ApR] has constant sign +1 on (0,1)
+  ok   W[cm] has constant sign +1 on (0,1)
+  ok   W[gLam] has constant sign -1 on (0,1)
+  ok   W[gLmb] has constant sign -1 on (0,1)
+  ok   W[gRam] has constant sign -1 on (0,1)
+  ok   W[gRmb] has constant sign -1 on (0,1)
+Part 2: band structure
+  ok   child Lam_Y curve: denominator of constant sign on (0,1)
+  ok   child Lam_Y curve: denominator of constant sign on (0,1)
+  ok   Q-curve: denominator of constant sign on (0,1)
+  ok   Q-curve: denominator of constant sign on (0,1)
+  ok   Q-curve: denominator of constant sign on (0,1)
+  ok   Q-curve: denominator of constant sign on (0,1)
+  ok   curve R4: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve P4: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve R3: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve Qlo: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve L4: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve LamR: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve P3: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve R2: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve Q0: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve LamY: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve L3: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve P2: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve Q1: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve LamL: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve R1: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve L2: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve Qhi: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve P1: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve L1: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   band 0: lower boundary <= upper boundary on [0,1]
+  ok   band 1: lower boundary <= upper boundary on [0,1]
+  ok   band 2: lower boundary <= upper boundary on [0,1]
+  ok   band 3: lower boundary <= upper boundary on [0,1]
+  ok   band 4: lower boundary <= upper boundary on [0,1]
+  ok   band 5: lower boundary <= upper boundary on [0,1]
+  ok   band 6: lower boundary <= upper boundary on [0,1]
+  ok   band 7: lower boundary <= upper boundary on [0,1]
+  ok   band 8: lower boundary <= upper boundary on [0,1]
+  ok   band 9: lower boundary <= upper boundary on [0,1]
+  ok   band 10: lower boundary <= upper boundary on [0,1]
+  ok   band 11: lower boundary <= upper boundary on [0,1]
+  ok   band 12: lower boundary <= upper boundary on [0,1]
+  ok   band 13: lower boundary <= upper boundary on [0,1]
+  ok   band 14: lower boundary <= upper boundary on [0,1]
+  ok   band 15: lower boundary <= upper boundary on [0,1]
+  ok   band 16: lower boundary <= upper boundary on [0,1]
+  ok   band 17: lower boundary <= upper boundary on [0,1]
+  ok   band 18: lower boundary <= upper boundary on [0,1]
+  ok   band 19: lower boundary <= upper boundary on [0,1]
+  ok   curve Q = rho_0/tau^2 coincides exactly with curve L4 (B of the left child = S(m))  [observation]
+Part 3 (strict): real parameter set = bands 0, 1, 2, 3, 17, 18, 19 (Q <= rho_0/tau^2 or Q >= rho_0 tau^4) and the two curves Q = rho_0, rho_0 tau^2
+  ok   [2D 0] P: fan from Sb valid
+  ok   [2D 0] L: fan from Sm valid
+  ok   [2D 0] R: fan from Sb valid
+  ok   [2D 0] S1-S4 (12 strict point relations) certified [52s]
+  ok   [2D 1] P: fan from Sb valid
+  ok   [2D 1] L: fan from Sm valid
+  ok   [2D 1] R: fan from BR valid
+  FAIL [2D 1] S3: gRmb strictly inside U_P
+  ok   [2D 2] P: fan from B valid
+  ok   [2D 2] L: fan from Sm valid
+  ok   [2D 2] R: fan from BR valid
+  ok   [2D 2] S1-S4 (12 strict point relations) certified [82s]
+  ok   [2D 3] P: fan from B valid
+  ok   [2D 3] L: fan from Sm valid
+  ok   [2D 3] R: fan from cbR valid
+  ok   [2D 3] S1-S4 (12 strict point relations) certified [65s]
+  ok   [2D 17] P: fan from A valid
+  ok   [2D 17] L: fan from AL valid
+  ok   [2D 17] R: fan from Sm valid
+  ok   [2D 17] S1-S4 (12 strict point relations) certified [81s]
+  ok   [2D 18] P: fan from Sa valid
+  ok   [2D 18] L: fan from AL valid
+  ok   [2D 18] R: fan from Sm valid
+  FAIL [2D 18] S3: gLam strictly inside U_P
+  ok   [2D 19] P: fan from Sa valid
+  ok   [2D 19] L: fan from Sa valid
+  ok   [2D 19] R: fan from Sm valid
+  ok   [2D 19] S1-S4 (12 strict point relations) certified [58s]
+  ok   [curve Q = rho_0 (j = 0) 21] P: fan from cb valid
+  ok   [curve Q = rho_0 (j = 0) 21] L: fan from BL valid
+  ok   [curve Q = rho_0 (j = 0) 21] R: fan from AR valid
+  ok   [curve Q = rho_0 (j = 0) 21] S1-S4 (12 strict point relations) certified [39s]
+  ok   [curve Q = rho_0 tau^2 (j = 1) 23] P: fan from A valid
+  ok   [curve Q = rho_0 tau^2 (j = 1) 23] L: fan from cbL valid
+  ok   [curve Q = rho_0 tau^2 (j = 1) 23] R: fan from AR valid
+  ok   [curve Q = rho_0 tau^2 (j = 1) 23] S1-S4 (12 strict point relations) certified [41s]
+Part 3 summary: 108 strict relations; 2D certifier 1586 polynomials, 1593 cells, smallest certified coefficient 4.370e-14
+RESULT: 2 FAILED  [617s]
