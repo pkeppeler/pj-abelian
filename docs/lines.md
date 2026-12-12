@@ -9,7 +9,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 
 | line | session | branch | status |
 |---|---|---|---|
-| L1 | session_01Vp5YgWmqu1iWStDgT7HPGg | claude/line-L1-large-grids | running: decisive beta at W = 9600-14400 (exact P0/Y0 fits) + fixed-scale lattice scatter |
+| L1 | session_01Vp5YgWmqu1iWStDgT7HPGg | claude/line-L1-large-grids | 7dbcfb3: 31 widths to 14400 (+13200 cap 8995, pre-registered hit); 16800, 19200 running |
 | L2 | session_01Vp5YgWs3gXEuU9eC9UjXsF | claude/line-L2-seam-geometry | DONE (final 9c10714): verdict table, 71 seam points + 41 exact-contact points at 7200; all claimed deviations withdrawn |
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
@@ -18,7 +18,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 0a7aafe merged: 97 theorems, CI green (run 49001105985); phase C continuing (sigma(r), mu, L7 lemmas) |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 56af23a: T4 PROVED (switch H = 2c+2 exactly, LB-R reproved); barrier lemma reduces T3 to uniform convergence; writing T1 |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 0e6d029: T4 proved; T1 proved modulo CIL; T3 proved given T1; next: T2 verification theorem (regularity conditions) |
 
 ---
 

@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:23Z (L9 0e6d029, L1 7dbcfb3): convergence proved; the whole question reduces to T2
+
+* **(Proved modulo two textbook citations; L9 NOTES sec. 2, orchestrator checked 2.1-2.7 line by line.)** T1: on the
+  rectangle (0,1) x (0,rho), u_n = U/(W+1)^2 -> u uniformly on the closed rectangle, u the unique viscosity solution of
+  D^2 u in dGamma_3, u = 0 on the boundary; Gamma_3 = {A : some integer w with Lap w <= 3 on Z^2 has
+  w >= q_A - o(|y|^2)} = Gamma_PS + diag(1,0). Structure: explicit barriers 2x(x-n), 2y(y-H-1) (Lap 4 > 3) give
+  boundary values; half-relaxed limits; supersolution via a compactness lemma for integer local witnesses (linear parts
+  normalised by integer shifts, values pinned between a quadratic lower bound and an inductive upper bound from
+  Lap <= 3); subsolution via the competitor min(U, U(x_k) - 1 + w(. - x_k) - w(0) + round(p_k).(. - x_k)), where
+  the rounding error O(n) loses to the O(n^2) gap on an annulus, contradicting leastness; comparison by doubling
+  variables with only downward-closedness and cl(Gamma_3) - eps I in int Gamma_3. External inputs: Crandall-Ishii-Lions
+  Lemma 3.1 / Theorem 3.2, and the test-function / semijet equivalence. Half-strip version through T4.
+* **(Proved given T1; L9 sec. 3)** T3: c(W)/W -> h_inf := top of the support of u - xi(xi - 1). Liminf from uniform
+  convergence directly (h_inf is defined as the top of the support, so no strict positivity is needed); limsup from the
+  barrier lemma, c <= y0 + sqrt(2 M) + 1. Barrier sharp to one row at W = 50..600; 2M/d^2 -> 1 (the P0 piece's
+  eta-curvature 1 continues right up to the band).
+* **Consequence (proved, modulo CIL): the switch ratio exists and equals 2 h_inf, where h_inf is a property of the
+  unique viscosity solution.** The only remaining link is T2: the closed-form u* (built from the seam laws) is that
+  solution, so h_inf = 0.6813970699 and the ratio is the root of 13x^3 + 23x^2 - 21x - 47.
+* (L1, pre-registered) W = 13200: cap 8995. The 15:36Z pre-registration said "8995 would exclude the alternative;
+  8996 is neutral". Model residual -0.12, alternative -1.11. beta = 0.188963 (offset vs model -0.31 cells, vs
+  alternative -3.85). Fits (commit 7dbcfb3): beta W >= 3000 0.188978 +- 0.000051 (model +0.8 sigma, alternative
+  +6.0); cap W >= 3000 linear h = 0.681380 +- 0.000022 (ratio 1.362759; model -0.8 sigma, alternative -4.2).
+  16800 and 19200 still running (pre-registered 11449, 13084).
+
 ## 2026-12-12 17:20Z (orchestrator): write-up artifact revised
 
 The write-up (claude.ai artifact 7EdDiF875e535HvoG7egS5, version 1797096044-e6da) now states the closed form and its
