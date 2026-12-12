@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 20:43Z (L11 9e758d1, 1bbc107, ecbe4f5): (alpha_Y)/(alpha_P) interiors proved; Y (2) reduced to S1-S4
+- (alpha_Y), seam-Y vs top-wall containers, all unit-interval pairs: interior disjointness proved (alpha_proof.py, NOTES 4.3). The certificates are exact eps-families.
+  - Vertical lines for distant intervals; eta = S_eta(m) for adjacent intervals.
+  - For the same interval, z_wall = z^Y identically. The (1,1) line through z separates them for m <= -2; for m = -1 each of the 6 fan pieces is separated exactly.
+- (alpha_P), seam-P vs left wall (alphaP_proof.py): interior disjointness proved by height bounds, plus the (1,1) line at the shared z.
+- Y (2) (yside2_parts.py, NOTES 4.2), argued at fill level:
+  - (i) fills avoid the seam;
+  - (ii) the fills of a unit interval are connected through shared contacts;
+  - (iii) the root contact z^Y(I_n) lies strictly below the seam;
+  - (iv) the unit containers lie in eta > 0 and xi < 1/2.
+  - (iii) and (iv) are certified; (iii) has margins 0.038 and 0.065.
+  - (i) needs "contacts are not seam points" plus contacts outside other subtrees' containers, which are exactly S1-S4. So Y (2) inherits the S3 corner.
+- Orchestrator reruns of alpha_proof.py, alphaP_proof.py and yside2_parts.py: all exit 0, logs identical.
+- Remaining open, all point-level:
+  - the S3 corner (2 of 108 relations), which gates Y (II) and Y (2); L10 is checking the container shape at S(b) on the j <= -3 piece;
+  - the unit-interval part of (II) (L11);
+  - cross-family contact distinctness away from z_{n,n+1} (L11).
+- Everything at the level of regions (interior disjointness, region placement, Lemma G) is now proved.
+
 ## 2026-12-12 20:36Z (L11 52a7fab): (beta3) for the top wall proved, the tight case, with margin
 - lines/L11/topwall_beta3.py, NOTES sec. 4.1. Proves that every top-wall hexagon lies strictly below the seam, {eta < f(xi)}, for all unit intervals.
   - All top-wall hexagons of [n, n+1] lie in the root wall container.
