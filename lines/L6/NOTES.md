@@ -700,3 +700,58 @@ is present on every patch (the on-patch medians are -0.1 .. -0.3); read the numb
 Reading: the Lemma M route is viable, but only with tight domains D_i around the true patches. For gaskets these are
 LPS's Apollonian triangles (now described in docs/literature.md, Addendum 2). The seam and wall gaps need their own
 shapes (L10). Gap placeholders = min of the three parents passes the test in the three gaps checked.
+
+## 10. Checklist items for L9's Theorem I (orchestrator's narrower tasks)
+
+### 10.1 P3: every piece's Hessian is on dGamma_3, certified exactly (`ustar/p3_exact.py`, `p3_exact.json`)
+
+All in Fractions.
+* **Ford pieces:** 1467 pieces with k = 2..40, c in [-3, 0]. Circle ((1/k^2, 2p/k), 1/k^2), with centre_x = r
+  (tangent to x = 0) and exactly tangent to the circles of both Farey parents. It is therefore the Descartes circle
+  of (parent, parent, line x = 0), a member of the band packing, and A = m(C) is on dGamma_3. The Y pieces, the top
+  wall pieces and the left wall pieces are the images of these circles under the packing symmetries:
+  * top wall: (x, y) -> (x - 2, y);
+  * Y: (x, y) -> (-x, y), i.e. the reflection x -> 2 - x followed by the translation by -2;
+  * left wall: x -> 2 - x.
+
+  0 failures.
+* **Integer pieces (k = 1):** (2, 1, n), (1, 2, n) have a + b = 3. Witness: the integer quadratic
+  x^2 + y(y-1)/2 + n x y (and its mirror), with Lap = 3.
+* **Gaskets:** 8 triples checked. Each is an exact Descartes circle (rational centre, integer curvature), exactly
+  tangent to all three parents and not tangent to x = 0:
+
+  | triple | curvature | Hessian |
+  |---|---|---|
+  | (-1, -1/2, 0) | 12 | (4/3, 3/4, -1/2) |
+  | (-2, -3/2, -1) | 12 | (4/3, 3/4, -3/2) |
+  | (-1, -2/3, -1/2) | 28 | (8/7, 25/28, -9/14) |
+  | (-1/2, -1/3, 0) | 28 | (8/7, 25/28, -5/14) |
+  | (-1/3, -1/4, 0) | 52 | (14/13, 49/52, -7/26) |
+  | (-1, -3/4, -2/3) | 52 | (14/13, 49/52, -19/26) |
+  | (-2/3, -3/5, -1/2) | 76 | (20/19, 73/76, -23/38) |
+  | (-3/4, -5/7, -2/3) | 148 | (38/37, 145/148, -53/74) |
+
+* **No piece outside the packing.**
+
+### 10.2 (C2) Corner self-similarity (`ustar/corner_c2.json`)
+
+Rescaling: R^n q := q_{c0-n}(lam^n x)/lam^{2n} + n xi eta. This maps the level-n piece of a family back to cross
+term c0. lam = 0.5199592250, mu = 0.1768232388.
+
+For the P and Y Ford families, base fractions c0 in (-1, 0] with k <= 8, n = 0..15:
+* max over c0 of |coeffs(R^{n+1}) - coeffs(R^n)| (linear part and constant) goes 5.99e-2, 2.04e-2, 6.92e-3, ...,
+  5.63e-9. **Ratio 0.3401 at every step = mu/lam = 0.340071**;
+* the rescaled coefficients stay bounded and converge (max |coeff| -> 0.9352).
+
+The wall families and gaskets are fixed by their parents through covariant tangency equations, so they inherit this.
+Not tabulated separately: I only built the wall trees on [-3, 0].
+
+### 10.3 P1b: barrier sandwich on the matched patches (`ustar/p1b.py`, `p1b.json`)
+
+Check: max(2 xi(xi-1), 2 eta(eta - 3/2)) <= q <= 0 for the closed-form q, on each piece's Hessian-matched patch cells
+at W = 4800. Pieces: seam P/Y with c in [-2, 0], k <= 8; P_0; wall families on [-2, 0] to depth 3; the gasket roots
+that match the data.
+* **Passes for all 113 pieces.**
+* Worst margins: max q = -1.88e-3 (Wtop_-8/5), min(q - barrier) = +3.02e-3 (Wleft_-2/5).
+* Gaskets have large margins: q <= -0.145, q - barrier >= +0.24.
+* Caveat: checked on the matched cells (patch interiors at window resolution), not on full patch closures.
