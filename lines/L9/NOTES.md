@@ -833,7 +833,8 @@ diagonal (1,1) and mu on the antidiagonal (1,-1): anisotropic.
 Pieces: q_c(x) = x.A_c x/2 - (J I_c).x + K_c with A_c = [[1, c], [c, 1]], I_c = int_{-inf}^c S, K_c = int S_xi S_eta.
 Try a renormalisation of the form q_{c-1}(x) = alpha q_c(Mx) + beta xi eta. In the basis (1,1), (1,-1), A_c = diag(1 + c, 1 - c)
 and xi eta is diag(1, -1)/2-type. Matching the c-dependent part for all c forces alpha M^T diag(1,-1) M = diag(1,-1), so
-M is isotropic: M = m I, alpha = m^-2. The constant part then forces beta = -1. So the only candidate is
+M = m B with B a Lorentz boost (or reflection) in that basis; the constant part needs M^T M to be a multiple of I,
+which excludes boosts, so M is isotropic: M = m I (up to the xi <-> eta reflection), alpha = m^-2. The constant part then forces beta = -1. So the only candidate is
 
     R f(x) := lam^2 f(x/lam) - xi eta      (m = 1/lam fixed by the X-mode linear parts: I_{c-1} = L I_c).
 
