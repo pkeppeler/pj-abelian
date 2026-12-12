@@ -260,7 +260,7 @@ Lemma Y holds on the whole (s, q) square.
 
 Not claimed: disjointness of Y-side triangles from P-side ones; the c > 0 / band side of the domain.
 
-### 3.7 Hexagon version  [proved: interior-disjointness and seam avoidance; (1a), (2) not yet]  (`yside_hex_proof.py`, log `yside_hex_proof.log`)
+### 3.7 Hexagon version  [certified: interior-disjointness; `yside_hex_proof.py`, commit 665017c. Fill-level (1a)/(1b) via (II) in sec. 3.8 (18ddd60); (2) in sec. 4.2 (e1e4449)]
 
 Z = z_ab + c Lam_Y swap(H(r)) (L10 Thm 5). Container: octagon S(a), A, c_a, z_ab, c_b, B, S(b), Ap, with A on the
 line through c_a in direction (r+1, 1) (Z's side line at z_am) at eta = S_eta(a), and B on the line through c_b in
@@ -281,11 +281,10 @@ the family is continuous across Lam_Y = 0 (Z collapses to z_ab there).
 * Cross-check [num]: real tree on [-2,0] to depth 8: 35860 point-in-container tests (hexagon vertices including the
   apexes, centroids, seam points), 0 violations.
 Consequence (induction as in sec. 3.6): Y-side hexagons of distinct triples have pairwise disjoint interiors at all
-depths, and no seam point lies in the interior of any of them. NOT yet certified for the Y side: the strict version
-(1a) (closed disjointness for non-adjacent pairs, "intersection lies on the common tangent ray" for adjacent ones)
-and the side region (2) {eta < f(xi)}; nor (alpha_Y), (beta3) of L10's Lemma G.
+depths, and no seam point lies in the interior of any of them. The remaining Y-side items are done elsewhere: (II) and with it fill-level (1a)/(1b) in sec. 3.8 (commit 18ddd60),
+(2) in sec. 4.2 (e1e4449), (alpha_Y) in secs. 4.3/4.5 (1bbc107, f49074c), (beta3) for the top wall in sec. 4.1 (52a7fab).
 
-### 3.8 Contact injectivity (II) on the Y side  [proved; see the update at the end of this section]  (`ystrict_proof.py`, log `ystrict_proof.log`)
+### 3.8 Contact injectivity (II) on the Y side  [certified: `ystrict_proof.py`, 18ddd60; the first run's two failures and their resolution are described below]
 
 Route agreed with the orchestrator/L10: fills meet dZ only at their contacts, so interior-disjointness (3.7) plus
 (II) "contacts of distinct Farey pairs are distinct points" gives the fill-level statement. (II) follows from four
@@ -321,7 +320,7 @@ gating secs. 4.2 and 4.4 are now in place.
 
 ## 4. Lemma G items
 
-### 4.1 (beta3), top wall: every top-wall hexagon lies strictly below the seam graph  [proved]  (`topwall_beta3.py`, log)
+### 4.1 (beta3), top wall: every top-wall hexagon lies strictly below the seam graph  [certified: `topwall_beta3.py`, 52a7fab]
 
 All top-wall hexagons of [n, n+1] lie in the root container Pi_Z (sec. 1.5). The seam is a strictly 1-Lipschitz graph
 (L10 Thm 1 (d)), so each seam point P gives f(x) >= P_eta - |x - P_xi| (strict off P_xi); a roof segment is below f
@@ -332,7 +331,7 @@ is split into 4 pieces, each certified below one cone: eps = 1 by exact arb sign
 Bernstein certificate plus exact endpoint signs. Smallest numeric margin 0.038 (normalised; Dw = 0.209 at k = 0).
 This covers all n at once, including n -> -inf (eps -> 0). Mutation test: raising z_ab by 0.06 gives 10 failures.
 
-### 4.2 (2) for the Y side  [proved; inputs: secs. 3.7, 3.8, this script]  (`yside2_parts.py`, log)
+### 4.2 (2) for the Y side  [proved: argument below, inputs certified in secs. 3.7, 3.8 and `yside2_parts.py` (e1e4449); reviewed by L10 (NOTES 12.6) and referee 3a]
 
 Fill-level argument (what Lemma G uses): (i) every fill R avoids the seam: points of R other than its contacts lie
 in int Z subset int U(node), which misses every container of a disjoint subtree, hence every seam point there; seam
@@ -346,7 +345,7 @@ Y-dominated nodes, q -> 1, where z^Y lies far left of its own interval), which i
 connectivity. Inputs "contacts are not seam points" and the deeper cases of (i) come from S1-S4 (sec. 3.8), now certified on the
 real set. (L10 NOTES 12.6 reviewed this argument; the xi > 0 condition was added at its request.)
 
-### 4.3 (alpha_Y), (alpha_P): seam vs wall containers, interior disjointness  [proved]  (`alpha_proof.py`, `alphaP_proof.py`)
+### 4.3 (alpha_Y), (alpha_P): seam vs wall containers, interior disjointness  [certified: `alpha_proof.py` 1bbc107, `alphaP_proof.py` ecbe4f5]
 
 Top wall vs seam-Y (Y container of I_m, wall container of [n, n+1]), eps-family as in 4.1:
 * n <= m-2 or n >= m+1: vertical lines; all Y_m octagon vertices have w_(m-1) <= xi <= w_(m+1).
@@ -361,19 +360,19 @@ Left wall vs seam-P (P container = Minkowski sum, vertices among 49 sums; left-w
 * n >= m+1: P-container eta <= v_(m+1).
 * n = m: z_wall = z^P identically; the line through z of direction (1,1) separates (all m, including m = -1).
 Hence seam-Y vs top-wall and seam-P vs left-wall hexagons have pairwise disjoint interiors, for all unit intervals.
-Not covered here: contact distinctness across families away from z_(n,n+1) (needs the strict point facts).
+Contact distinctness across families away from z_(n,n+1): certified in sec. 4.5 (`crosscontacts.py`, f49074c).
 
-### 4.4 Unit-interval part of (II), Y side  [proved, modulo S3 for deeper contacts]  (`yunit_contacts.py`, log)
+### 4.4 Unit-interval part of (II), Y side  [certified: `yunit_contacts.py` 8299b02; deeper contacts via S3, sec. 3.8 (18ddd60)]
 
 For every n: the three root contacts z_ab, z_am, z_mb of I_n = [-n-1, -n] lie strictly inside the open 135-degree
 cone at S(-n-1) and strictly outside the closed cone at S(-n). The violated side of the second cone switches with
 q = q_n: certified on q/q_0 in [0, 1/2] and [1/2, 1] for z_ab, [0, 1/3] and [1/3, 1] for z_mb, by 1D Bernstein plus
 exact endpoint signs. With the cone nesting of sec. 3.6/3.7 (U(I_m) in S(-n-1) + C^c for m > n, in S(-n) + closure C
 for m < n), no root contact of I_n lies in another unit container. Deeper contacts of I_n lie in the interior of a
-container inside U(I_n) by S3 (sec. 3.8), hence outside all other unit containers. So the unit-interval part of (II)
-holds once the two S3 corner relations are closed.
+container inside U(I_n) by S3 (sec. 3.8), hence outside all other unit containers. S3 is certified on the real set (sec. 3.8), so the
+unit-interval part of (II) holds.
 
-### 4.5 Cross-family contact distinctness  [proved]  (`crosscontacts.py`, log)
+### 4.5 Cross-family contact distinctness  [certified: `crosscontacts.py`, script 0525507, log f49074c]
 
 Containers of seam and wall families meet only on the separating lines of 4.3. Contacts on them:
 * vertical/horizontal strip lines: wall contacts lie strictly inside the open strips of their nodes (sec. 1.5);
