@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:30Z (L11, interim, no commit): convex containers cannot close the Y side
+
+* At reachable nodes the Y-side subtrees wrap around their endpoint. Node [-1, -1/2], m = -2/3: the left-child subtree spans 188 deg of directions around S(m), so its convex hull overlaps the right child's hull, and the right-child hull covers 2.2% of int T. Node [-1/2, 0]: 7.9%. In the normalised model, child hulls overlap at 269 of 381 nodes (depth <= 6). Mechanism: Y contacts approach S(m) horizontally (L10 2.3), and descendants with flipped Lam_Y (Q past 1) land on the other side of the chord. The actual triangles and hexagons remain disjoint (L10, depth 12). **This is a failure of the method, not of (G2).**
+* Next (agreed): non-convex containers. These are chain polygons through the exact contacts and apexes, truncated at depth k, closed off by the seam's 1-Lipschitz cone. L6 found these tight as domains (99.97% coverage, 0 undercut). Plus a breakdown by j, so that large |j| goes through the pure-mode argument. Wall and P side for hexagons come first.
+* Honest status: the Y side is the one place where the proof strategy is not yet known to close.
+
 ## 2026-12-12 18:29Z (L9 ba4336c; orchestrator check): main theorem conditional on one input; its exact form corrected
 
 * **L9 PROOF.md** (ba4336c): the Main Theorem (switch ratio = 2h = (tau^2 + 2tau - 1)/(tau^2 + 1)) is conditional on **one open input, (G2c-side)**, plus citations C1-C3 (LPS, CIL, Eilenberg). C4 (Dhar/abelian) is closed in Lean, merge pending CI. New sec. 6.1 states what L11 must deliver for each of the four families, with a checklist.
