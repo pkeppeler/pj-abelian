@@ -4,6 +4,11 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:42Z (L10 3791feb): the P_m tip is a logarithmic cusp in the model; data agree at W = 4800, not yet at 7200
+- L10 computes deep Farey points exactly (SeamPath, Stern-Brocot descent, 30-step chains). Model width of P_{-1/2} at depth delta below S(-1/2): (width/delta) ln(1/delta) = 1.35, 1.25, 1.22, 1.217, 1.216, 1.218 for delta = 1e-2 ... 1e-7. So width ~ 1.22 delta/ln(1/delta): zero angle, but only logarithmically thinner than a wedge. Heuristic constant 2 ln(1/q) with q ~ lambda gives 1.31. Status [num + heuristic].
+- This explains why L6 saw a linear profile with exponent about 1.
+- Orchestrator check, with a qualification: L10's note says the log cusp also "matches L6's 0.31 -> 0.20". It does not account for the drop. The model is the same in continuum units at every W. A least-squares line through 1.22 d/ln(1/d) over L6's windows ([2 cells, 0.02 L]) has slope 0.322 at W = 4800 and 0.320 at W = 7200. So the model matches the W = 4800 measurement (0.31) and is 60% above the W = 7200 one (0.20). Either the 7200 measurement has a lattice or labelling effect, or the model's cusp is too wide. The direct overlay (L6, priority 2) decides it.
+
 ## 2026-12-12 18:41Z (L6 881e95a): cusp check at S(-1/2), inconclusive; write-up updated
 - Y_{-1/2} has a wide labelled run right at S(-1/2) (about 310 cells at W = 7200), consistent with L10's smooth boundary. Supported.
 - P_{-1/2} cusp: not confirmed, not refuted. The earlier exponent p ~ 2 came from window erosion and is withdrawn. Corrected for erosion, the width is linear in delta at fixed W, and the slope falls from 0.31 (W = 4800) to 0.20 (W = 7200). A cusp predicts slope -> 0; two W values cannot separate that from slope -> c > 0. Next: a direct overlay against L10's predicted tangency curve, with the distance tested for 1/W scaling.
