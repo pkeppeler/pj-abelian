@@ -1005,3 +1005,29 @@ Lam_Y = 0, excluded by Theorem 4. With four labels, some cross pair (x, y) is no
 (N) gap(Y_x, Y_y) != 0 (or: no critical point of Y_x - Y_y with value 0) for every non-adjacent pair x, y.
 (N) is a statement about explicit quadratics (L7 Lemma 4's gap formula holds for any a < b, with the moments of
 sec. 2.0). I have not proved it. Data: non-neighbour gaps are O(1e-4) (L7 sec. 5).
+
+### 12.4 S3 at real nodes: strictly inside; leading-order certificate for the j <= -3 piece  (`s3_check.py`, `s3_asym.py`)
+
+[num, s3_check.log] Using L11's octagon container formulas (copied from lines/L11/yside_hex_proof.py, cont_num; z_ab
+from the formula equals the gap solve to 1e-13), g = z^Y_{m', b} is strictly inside U_mu at every real node tested.
+* j <= -3 (q < q*, g right of and above S(b)): signed distance/|g - S(b)| = +0.173 (L^6R^3, r = 0.318), +0.087 (L^8R^5,
+  r = 0.196), +0.043 (L^10R^6, r = 0.164), +0.028 (L^12R^8, r = 0.124), and similarly for j = -4, -5. The nearest edge is
+  always c_b -> B, and in this piece B lies to the RIGHT of S(b) on the horizontal, which is what makes room.
+* j = -1, -2 (g left of and below S(b)): margin 0.60-0.64, nearest edge S(b) -> Ap.
+So the caveat of 12.2 does not materialise: strict S3 holds on the real set. The margin goes to 0 like r^2.
+
+[proved, symbolic] With u = (r + 1, -r) the direction of the edge c_b -> B, in the normalisation dX = 1 - q, dY = q at fixed q:
+  cross(u, g - B)    = a2(q) r^2 + a3(q) r^3 + O(r^4),
+  a2(q) = -(5q t^7 - 2q t^6 - 13q t^5 - 15q t^4 - q t^3 + 12q t^2 + 12q t + 4q + 4t^6 + 4t^5 - 12t^3 - 19t^2 - 14t - 4)
+          / (2t(3t + 2)K^2),
+  cross(u, S(b) - B) = b2(q) r^2 + ...,  b2(q) = (q t^3 + 7q t^2 - 2q t - 4q - 4t^2 + 4t + 4)/(2t(3t + 2)).
+The orders r^0 and r^1 vanish identically. a2 is affine in q, with a2(0) = -0.0213, a2(0.03) = -0.0174, a2(q*) < 0: negative on
+[0, q*]. b2 is negative there too (-0.033 at q = 0.005, -0.0146 at 0.03). So g is on the same side of the edge line as
+the adjacent vertex S(b), with separation of exact order r^2. Also g - S(b) has eta-component -R E/2 < 0 (E > 0 for q < q*),
+so g is strictly above the edge B -> S(b) at order r.
+For L11: factor the exact s^2 out of the certificate polynomial for the relation "g vs edge c_b B" (the orders 0 and 1
+vanish identically, as above). The quotient at s = 0 equals -a2(q) (times positive normalisations), which is bounded away
+from 0 on the real pieces Q <= rho_0 tau^{-6} (q <= 0.0174 at s = 0). So the 2D Bernstein certificate has a positive
+edge coefficient at s = 0, with no corner degeneracy.
+(N) route (12.3): no longer needed for this corner. Honestly, I do not see how to prove gap(Y_x, Y_y) != 0 for all
+non-adjacent pairs with the tools at hand; the container route is the realistic one.
