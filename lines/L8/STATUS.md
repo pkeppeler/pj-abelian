@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 157 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 172 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -124,6 +124,20 @@ admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The 
 
 This is L3c sec. 8.1 in one statement: existence of `t ≥ 1` (`law_param`), the node equation (`node_equation`), and
 global uniqueness (`tree_unique`). It applies to the symmetric corner (Y = 0), equivalently the separated X law.
+
+## Phase C, seam regularity (`SandpileL8/SeamCurve.lean`): L10 Theorem 1 (a)-(c), finite depth, proved
+
+| theorem | content |
+|---|---|
+| `one_sub_sX`, `one_sub_sY`, `kap_sub_*` | positive-coefficient forms of `sX`, `1-sX`, `sY`, `1-sY` and their gaps to `κ = 1 - 1/K` |
+| **`seam_bounds`** | (a): for `r > 0`, `t > 1`, each of `sX, 1-sX, sY, 1-sY` lies in `(0, κ)` |
+| `kap_tau`, `lam_eq`, `sX_tau` | `κ(tau) = 1 - mu`; `lambda = tau^2/(tau^2+tau+1)`; `sX(r, tau)` = the mediant rule of `tree_of_intervals` |
+| `sbStep`, `sbNode`, **`node_bounds`** | (b) at finite depth: on the Stern-Brocot tree, every depth-`d` increment of X and Y is `> 0` and `<= κ^d` times the root increment |
+| `children_add` | children's increments sum to the parent's |
+| **`dS_eta_lt`**, **`seam_tau`** | (c) at finite depth: `|dS_eta| < dS_xi` on every Stern-Brocot interval; the `tau` specialisation with `(1-mu)^d` |
+
+Not formalized from L10 Theorem 1: the continuous extension and Hoelder modulus (b, second half), the graph/Lipschitz
+statement (d), and sharpness (e).
 
 ## Phase C, piece level (`SandpileL8/Pieces.lean`): L7 Lemmas 1-3, all proved, unconditional identities
 
