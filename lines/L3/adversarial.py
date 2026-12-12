@@ -17,22 +17,26 @@ def leafsets(depth, lo, hi, rng):
 if __name__ == "__main__":
     lo, hi = float(sys.argv[1]), float(sys.argv[2]); rng = np.random.default_rng(0); out = {}
     for rho in (0.1, 0.77, 3.0):
-        for depth in (2, 4, 6, 8):
+        for depth in (1, 2, 3, 4, 6):
             devs = []; nbad = 0
             for name, lv in leafsets(depth, lo, hi, rng).items():
-                t, ok = root_t(depth, lv, rho); nbad += (not ok); devs.append(abs(np.log(t/TAU)))
+                t, ok = root_t(depth, lv, rho); nbad += (not ok)
+                if ok: devs.append(abs(np.log(t/TAU)))
             # random search maximising the root deviation (coordinate-wise flips between lo and hi)
             best = 0.0
             for trial in range(3):
-                lv = np.where(rng.random(2**depth) < 0.5, lo, hi)
-                cur = abs(np.log(root_t(depth, lv, rho)[0]/TAU))
+                lv = np.exp(rng.uniform(np.log(lo), np.log(hi), 2**depth))
+                t, ok = root_t(depth, lv, rho)
+                if not ok: continue
+                cur = abs(np.log(t/TAU))
                 for sweep in range(2 if depth <= 6 else 1):
-                    for i in rng.permutation(2**depth)[:min(64, 2**depth)]:
-                        lv2 = lv.copy(); lv2[i] = hi if lv[i] == lo else lo
-                        d2 = abs(np.log(root_t(depth, lv2, rho)[0]/TAU))
-                        if d2 > cur: lv, cur = lv2, d2
+                    for i in rng.permutation(2**depth)[:min(32, 2**depth)]:
+                        for newv in (lo, hi):
+                            lv2 = lv.copy(); lv2[i] = newv
+                            t2, ok2 = root_t(depth, lv2, rho)
+                            if ok2 and abs(np.log(t2/TAU)) > cur: lv, cur = lv2, abs(np.log(t2/TAU))
                 best = max(best, cur)
-            out[f"rho={rho},depth={depth}"] = dict(max_sampled=max(devs), max_search=best, nodes_not_ok=nbad)
-            print(f"leaves in [{lo},{hi}] rho {rho:4.2f} depth {depth}: max |log t_root/tau| sampled {max(devs):.3e}, adversarial {best:.3e}, "
+            out[f"rho={rho},depth={depth}"] = dict(max_sampled=max(devs) if devs else None, max_search=best, nodes_not_ok=nbad)
+            print(f"leaves in [{lo},{hi}] rho {rho:4.2f} depth {depth}: max |log t_root/tau| sampled {max(devs) if devs else float('nan'):.3e}, adversarial {best:.3e}, "
                   f"leaf sets with a non-admissible node {nbad}", flush=True)
     json.dump(out, open(f"adversarial_{lo}_{hi}.json", "w"), indent=1)

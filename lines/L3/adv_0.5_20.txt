@@ -1,2 +1,15 @@
-leaves in [0.5,20.0] rho 0.10 depth 2: max |log t_root/tau| sampled 6.015e-02, adversarial 2.414e-02, leaf sets with a non-admissible node 5
-leaves in [0.5,20.0] rho 0.10 depth 4: max |log t_root/tau| sampled 2.049e-03, adversarial 4.025e-03, leaf sets with a non-admissible node 5
+leaves in [0.5,20] rho 0.10 depth 1: admissible sets 14, non-admissible 3, max |log t_root/tau| 3.207e-01
+leaves in [0.5,20] rho 0.10 depth 2: admissible sets 12, non-admissible 5, max |log t_root/tau| 6.015e-02
+leaves in [0.5,20] rho 0.10 depth 3: admissible sets 13, non-admissible 4, max |log t_root/tau| 1.113e-02
+leaves in [0.5,20] rho 0.10 depth 4: admissible sets 12, non-admissible 5, max |log t_root/tau| 2.049e-03
+leaves in [0.5,20] rho 0.10 depth 6: admissible sets 12, non-admissible 5, max |log t_root/tau| 6.932e-05
+leaves in [0.5,20] rho 0.77 depth 1: admissible sets 12, non-admissible 5, max |log t_root/tau| 3.207e-01
+leaves in [0.5,20] rho 0.77 depth 2: admissible sets 13, non-admissible 4, max |log t_root/tau| 6.015e-02
+leaves in [0.5,20] rho 0.77 depth 3: admissible sets 12, non-admissible 5, max |log t_root/tau| 1.113e-02
+leaves in [0.5,20] rho 0.77 depth 4: admissible sets 12, non-admissible 5, max |log t_root/tau| 2.049e-03
+leaves in [0.5,20] rho 0.77 depth 6: admissible sets 12, non-admissible 5, max |log t_root/tau| 6.932e-05
+leaves in [0.5,20] rho 3.00 depth 1: admissible sets 14, non-admissible 3, max |log t_root/tau| 3.207e-01
+leaves in [0.5,20] rho 3.00 depth 2: admissible sets 13, non-admissible 4, max |log t_root/tau| 6.015e-02
+leaves in [0.5,20] rho 3.00 depth 3: admissible sets 13, non-admissible 4, max |log t_root/tau| 1.113e-02
+leaves in [0.5,20] rho 3.00 depth 4: admissible sets 12, non-admissible 5, max |log t_root/tau| 2.049e-03
+leaves in [0.5,20] rho 3.00 depth 6: admissible sets 12, non-admissible 5, max |log t_root/tau| 6.932e-05
