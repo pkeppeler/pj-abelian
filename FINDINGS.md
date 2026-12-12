@@ -2,6 +2,23 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L2 milestone 1): an open tension at the 1e-3 level
+
+Commit 521592f (lines/L2/NOTES.md sec. 2). Exact Ford-piece fits (periodic part over the piece's lattice; residual
+~1e-8) for 63 fractions q <= 12 on [-2, 0] at W = 7200 (55 at 4800). Seam-point error ~1e-4..5e-4, erratic in W.
+* **Tension (measured):** on [-1, 0] the normalised mean theta_X = 0.6327/0.6327/0.6329/0.6325 at W = 2400/2880/
+  4800/7200 vs model tau/(1+tau) = 0.631654, i.e. tau_X ~1.722 (1.721-1.725) vs 1.7148: ~3.5 sigma with sigma =
+  spread over W. tau_Y = 1.717 +/- 0.005 (consistent with both). Other low-q intervals consistent with constant tau
+  within larger noise; sigma(r) agrees to 0.002-0.01 (on [-1/2, 0] 1-2 sigma high). Separation holds at ~1%.
+* **Orchestrator assessment:** not yet decisive. (1) tau_X != tau_Y would violate the cross law itself, and the data
+  allow tau_X = tau_Y. (2) theta_X uses the measured X(0) = 1/2 + S_eta(0); S_eta(0) = 0.188654 at W = 7200 is 2 cells
+  below the model, and d theta/d X(0) ~ -1.9 explains about half of the excess. (3) lambda cannot discriminate
+  (tau 1.7148 -> 0.519959, tau 1.722 -> 0.519902; measured 0.519987 +/- 0.00014). (4) A plug-in tau_X = 1.722 would
+  give ratio 1.362943 (cap fit 1.36285 +/- 0.00011 cannot discriminate either: pulls +0.5 vs -0.8).
+  Requested from L2: the decomposition of theta_X into X(-1), X(0), m_X vs W, and I_X/X at integers directly.
+  Decisive measurements: L1's multi-width beta and y0 (model 0.188939 / 0.681397 vs tau_X = 1.722 plug-in
+  0.188671 / 0.681472).
+
 ## 2026-12-12 (L7 final): derivation document
 
 `lines/L7/derivation.md` (commit 49f7020; algebra.py, 38 sympy asserts). The closed form follows from six
