@@ -449,8 +449,8 @@ mean increase of Cantor on [s0, s] is of order |s - s0|^{log 2/log 3} on both si
 locally, for every M. So phi = b + kappa(tangent + M(s - s0)^2/2) touches from below with
 D^2phi = diag(2, 0) + kappa M e e^T, e = (1,1)/sqrt2. In the brief's coordinates z = (2, kappa M), t = 2 + kappa M,
 and m(2, z2) = 0 for small z2 (the line x = 2 of the band packing): D^2phi is not in cl(Gamma_3), so u is not a
-supersolution. [m(2, z2) = 0 for |z2| < 1: the point (2, z2) lies on the packing line x = 2 and inside no circle
-(the nearest circles are the unit circles centred (1, 0), (3, 0), (1, +-2), (3, +-2)); certificate of sec. 4.11.] So Theorem V genuinely needs W^{2,inf}, i.e. no singular part in D(Du).
+supersolution. [m(2, z2) = 0 for every z2: x = 2 is a boundary line of the band packing (period 2 in x), circles only touch it,
+so (2, z2) is inside no circle; certificate of sec. 4.11.] So Theorem V genuinely needs W^{2,inf}, i.e. no singular part in D(Du).
 
 ### 4.3 Lemma R: W^{2,inf} from a piece decomposition  [proved]
 
