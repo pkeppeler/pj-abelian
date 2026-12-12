@@ -171,7 +171,7 @@ the empty intersection of two non-adjacent sides of Z_child; Z is connected, lie
 point directly above S(m) (the vertical through S(m) crosses Z_X and Z_Y at y > 0, add them), so
 Z subset {S_xi(a) < xi < S_xi(b), eta > f(xi)}, and these slabs lie in (0, 1/2).
 
-## 3. Y side of (G2)  [proved for triangles T; hexagon version not yet done]  (scripts `yside_proof.py`, `bern2.py`, `certify.py`; log `yside_proof.log`)
+## 3. Y side of (G2)  [proved for triangles T (3.1-3.6); hexagons Z: interior-disjointness proved (3.7)]  (scripts `yside_proof.py`, `bern2.py`, `certify.py`; log `yside_proof.log`)
 
 ### 3.1 Statement
 
@@ -259,3 +259,28 @@ unique Calkin-Wilf path, so the reachable rho = dY/dX at r is rho_0 Phi(r) tau^(
 Lemma Y holds on the whole (s, q) square.
 
 Not claimed: disjointness of Y-side triangles from P-side ones; the c > 0 / band side of the domain.
+
+### 3.7 Hexagon version  [proved: interior-disjointness and seam avoidance; (1a), (2) not yet]  (`yside_hex_proof.py`, log `yside_hex_proof.log`)
+
+Z = z_ab + c Lam_Y swap(H(r)) (L10 Thm 5). Container: octagon S(a), A, c_a, z_ab, c_b, B, S(b), Ap, with A on the
+line through c_a in direction (r+1, 1) (Z's side line at z_am) at eta = S_eta(a), and B on the line through c_b in
+direction (r+1, -r) (Z's side line at z_mb) at eta = S_eta(b). These directions do not depend on the sign of Lam_Y, so
+the family is continuous across Lam_Y = 0 (Z collapses to z_ab there).
+* Bands: 15 curves q = g(s) (vertex coincidences A = S(a), c_a at height S_eta(a), c_b at height S_eta(b), B = S(b)
+  for node and both children; Lam_Y = 0 of the node AND of each child, which is now structural because c_a and c_b
+  swap sides when a child's hexagon flips), certified ordered on [0,1]: 16 bands.
+* Per band and per octagon (node, left, right) the fan centre is chosen numerically among the 8 vertices and then
+  certified (fan validity as in sec. 3.5). Pieces: 6 fan triangles per child, and Z itself (convex).
+* Certified: 2272 relations (containment of every child piece and of Z against the 7 complement regions of U_P;
+  separation of every pair among Z, left pieces, right pieces), 28 relations needed band splits (4 to 31 boxes),
+  11591 polynomials, 11294 Bernstein cells, smallest certified (unnormalised) Bernstein coefficient 12.0. Four relations
+  use a separating line through two named points (band 4 and 11: A_R-B_L; band 7: z_am-c_m, i.e. Z's own side line
+  at the shared contact, zero margin; band 8: Ap-z_mb).
+* Unit intervals: the 135-degree cone argument of sec. 3.6, redone for the octagons (all 8 edges of U(I_(n+1)) miss
+  the open cone; all vertices of U(I_n) in its closure; dX > dY): certified on [0, q_0].
+* Cross-check [num]: real tree on [-2,0] to depth 8: 35860 point-in-container tests (hexagon vertices including the
+  apexes, centroids, seam points), 0 violations.
+Consequence (induction as in sec. 3.6): Y-side hexagons of distinct triples have pairwise disjoint interiors at all
+depths, and no seam point lies in the interior of any of them. NOT yet certified for the Y side: the strict version
+(1a) (closed disjointness for non-adjacent pairs, "intersection lies on the common tangent ray" for adjacent ones)
+and the side region (2) {eta < f(xi)}; nor (alpha_Y), (beta3) of L10's Lemma G.
