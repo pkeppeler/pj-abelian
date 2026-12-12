@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | milestone 3 (f466d11): K_L lower bound ~1.342 (per-W certified); bracket <= sqrt2; continuum solver +-3e-4; running: verify closed-form u* is the viscosity solution |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | milestones 1-3 merged (081aee8): 91 theorems, CI green (run 48999684646), standard axioms only; phase C continuing |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 0a7aafe merged: 97 theorems, CI green (run 49001105985); phase C continuing (sigma(r), mu, L7 lemmas) |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | started 2026-12-12 17:02Z: T4 switch = 2 cap, T1 convergence for cutoff 3, T3 cap convergence |
 
 ---

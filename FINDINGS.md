@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:07Z (L8 0a7aafe): 97 theorems; the corner level ratio follows from the wall laws
+
+* CI run 49001105985 on 0a7aafe: "theorems checked: 97", standard axioms only. Merged.
+* New: wall_recursion. Hypotheses: positive level sizes X_n with X_{n+1} = ell_n X_n, 0 <= ell_n <= 1, moment additivity
+  I_n = I_{n+1} + X_n a1(ell_n), J_n = J_{n+1} + X_n^2 a2(ell_n) (tau profile on each unit interval), and the symmetric
+  wall law J_n = (I_n^2 - X_n^2)/2 at every integer. Conclusion: ell_n = psi(ell_{n+1}). levels_eq_lam: with
+  wall_unique, every ell_n = lambda (root of 7l^3 - 10l^2 + 11l - 4). The key identity holds for every tau.
+* Scope unchanged: symmetric corner, laws as hypotheses. Still open in Lean: closed-form sigma(r), I_Y/Y = 1/tau and mu
+  (needs separation, S5), L7 Lemmas 1-3 and 5, one composed statement over the interval tree.
+
 ## 2026-12-12 17:04Z (orchestrator): L8 green on the main branch; L9 opened for the grid-to-continuum links
 
 * CI run 49000779350 on d530d63 (this branch, after merging L8): build and axiom check pass.
