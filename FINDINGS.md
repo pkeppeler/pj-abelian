@@ -8,7 +8,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
 - L11 665017c, Y side for the hexagons Z, lines/L11/yside_hex_proof.py, NOTES sec. 3.7. Proved for all depths and all j: Y hexagons of distinct triples have disjoint interiors, and no seam point lies inside any Z.
   - Method: octagon containers, 16 bands from 15 exact curves, 2272 relations certified exactly modulo the cubic (11294 Bernstein cells, smallest certified coefficient 12.0). The cone argument across unit intervals is redone for octagons.
   - Real-tree cross-check: 35,860 tests, 0 violations.
-  - Orchestrator rerun: in progress.
+  - Orchestrator rerun: exit 0 (473 s); the log matches the committed one apart from timings.
 - Reduction (orchestrator proposal, confirmed by L10). Lemma T and Lemma G use only the fill-level statement, plus placement and diameters. The fill-level statement follows from:
   - (a) R cap dZ = {the three contacts}. Each side of Z is a side of exactly one outer degenerate triangle, and the arc there is strictly convex and tangent at its ends (LPS Thm 5.5).
   - (I) interior disjointness of hexagons of distinct triples.
