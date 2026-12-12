@@ -53,6 +53,30 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 15:45Z (L1 merge, c6d5cb5): beta convention resolved; pre-registered cap test
+
+* (Measured, L1) Verified quarter-symmetric identities at 24 widths 300-9600 (new: 3001, 3600, 4201, 5000, 5401, 6000,
+  6601, 9600; W = 9600 cap 6543). Out-of-sample: W = 7801 cap 5317 as predicted before the run.
+* (Measured, L1) The Y0 and P0 regions are split by single-row lattice defect lines into sub-pieces whose linear parts
+  differ by one lattice unit. Pairing the wrong sub-pieces shifts the measured crease by whole cells. **L1's beta (minimal
+  contact gap pairing, exact contacts with |gap| ~ 1e-7) differs from L2's beta by exactly +1.00 cell at 840, 1000, 1200,
+  1440, 2400, 2880, 4800 and +2.00 at 7200; 0 at 600, 720, 1680, 2000.** So L2's "plateau at 0.18864" is a sub-piece
+  convention artefact at the 1-2 cell level, and beta at W <= 10^4 is defined only to ~1-2 cells.
+* (Orchestrator fits, L1 beta) beta_inf - a/(W+1): W >= 1000: 0.188797 +- 0.000104 (model +1.4 sigma, alt 0.188671
+  -1.2); W >= 2000: 0.188875 +- 0.000080 (model +0.8, alt -2.5); W >= 3000: 0.188985 +- 0.000092 (model -0.5, alt -3.4).
+  Offsets (0.188939 - beta)(W+1) for W >= 3000: 0.69 0.87 1.42 0.60 0.39 0.15 0.33 0.88 0.05 1.51 cells. Model favoured;
+  not decisive.
+* (Measured, L1) Caps: all 24 widths are consistent with cap = floor(aW + b) exactly; feasible window
+  ratio in [1.3627976, 1.3628788] (model 1.3627941 outside by 0.01 cell at the binding pair; alt 1.362943 outside by
+  ~0.17 cell). OLS (W >= 840, 18 widths): ratio 1.362882 +- 0.000061 (model -1.4 sigma, alt +1.0). Residual
+  cap - h(W+1): model in [-0.10, 0.91], alt in [-0.51, 0.55]; neither trends.
+* **Pre-registered test (written before the 10800 and 14400 runs finish).** Model h(W+1): 10800 -> 7359.77,
+  14400 -> 9812.80. Alternative (beta 0.188671): 7360.57, 9813.87. With the residual bands seen so far:
+  W = 14400: model predicts cap 9813, alternative predicts 9814 (each excludes the other's value by > 0.3 cell beyond
+  its band). W = 10800: model 7360, alternative 7361 (7360 is 0.06 cell outside the alt band, so weaker).
+  W = 13200: 8995 would exclude the alternative; 8996 is neutral. W = 19200: 13084 would exclude the alternative.
+  L1's own floor-window predictions (c6d5cb5): 10800 -> 7360, 14400 -> 9813 or 9814.
+
 ## 2026-12-12 (L3 final): the exact seam system selects constant tau
 
 Commit 335a826 (`lines/L3/NOTES.md`, `seam_solver.py`, `tests.py`).
