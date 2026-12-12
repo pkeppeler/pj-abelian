@@ -1,0 +1,744 @@
+{
+ "W": 7200,
+ "note": "Seam points from exactly touching P/Y sub-piece pairs (|gap|*L^2 < 1e-3). contact_multiplicity = number of exactly touching pairs found; >1 means the point is ambiguous at the lattice scale. shift_from_old_cells = max-coordinate shift vs seam_points.json (largest-component pairing), in cells.",
+ "points": [
+  {
+   "c": "0",
+   "q": 1,
+   "S": [
+    0.5001388696014499,
+    0.1889320927649023
+   ],
+   "w": [
+    -0.5,
+    -0.6813636994861799
+   ],
+   "rho": 0.10717678283468844,
+   "gapL2": -6.332694491018032e-08,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 1 (180312 cells), Y rank 1 (197084 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 2.0000000001346763
+  },
+  {
+   "c": "-1",
+   "q": 1,
+   "S": [
+    0.20642966254685902,
+    0.15157616997639684
+   ],
+   "w": [
+    -0.2910012498264131,
+    -0.32308012776002865
+   ],
+   "rho": 0.030872806244547794,
+   "gapL2": 1.2125670701551572e-07,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 3 (8924 cells), Y rank 3 (8621 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 4,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 1.0000000000685372
+  },
+  {
+   "c": "-2",
+   "q": 1,
+   "S": [
+    0.0978336342174708,
+    0.08811276211637181
+   ],
+   "w": [
+    -0.15671434522982822,
+    -0.16240799888904323
+   ],
+   "rho": 0.008397761165922928,
+   "gapL2": -8.905351627994107e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 1 (1558 cells), Y rank 0 (80875 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 4,
+   "n_candidate_pairs": 20,
+   "shift_from_old_cells": 1.0000000000001825
+  },
+  {
+   "c": "-1/2",
+   "q": 2,
+   "S": [
+    0.36064435495071456,
+    0.23232884321621805
+   ],
+   "w": [
+    -0.3898764060547145,
+    -0.4577836411609508
+   ],
+   "rho": 0.05840597912798098,
+   "gapL2": -5.181295492651117e-08,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 3 (6192 cells), Y rank 0 (35438 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 2.999999999908608
+  },
+  {
+   "c": "-3/2",
+   "q": 2,
+   "S": [
+    0.1655325649215389,
+    0.1427579502846822
+   ],
+   "w": [
+    -0.21427579502846827,
+    -0.22635745035411758
+   ],
+   "rho": 0.016018091935918806,
+   "gapL2": -1.0794365609689827e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (47099 cells), Y rank 0 (17451 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 1,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-1/3",
+   "q": 3,
+   "S": [
+    0.42848215525621364,
+    0.23698097486460368
+   ],
+   "w": [
+    -0.43038003980928613,
+    -0.5226357450354115
+   ],
+   "rho": 0.07417951219408177,
+   "gapL2": 3.95793405688627e-08,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 3 (9249 cells), Y rank 1 (10769 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 4,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 2.000000000005961
+  },
+  {
+   "c": "-2/3",
+   "q": 3,
+   "S": [
+    0.29308429384809104,
+    0.2200388834883989
+   ],
+   "w": [
+    -0.3505300189788455,
+    -0.4019580613803645
+   ],
+   "rho": 0.045214911870186184,
+   "gapL2": -1.0794365609689827e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 1 (4584 cells), Y rank 0 (16368 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 2.999999999947782
+  },
+  {
+   "c": "-4/3",
+   "q": 3,
+   "S": [
+    0.1897653103735672,
+    0.15601999722260607
+   ],
+   "w": [
+    -0.23948062769059866,
+    -0.2558672406610196
+   ],
+   "rho": 0.02048869817812187,
+   "gapL2": 1.0794365609689827e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 1 (1099 cells), Y rank 1 (429 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 4,
+   "n_candidate_pairs": 20,
+   "shift_from_old_cells": 3.9999999999975318
+  },
+  {
+   "c": "-5/3",
+   "q": 3,
+   "S": [
+    0.14088321066518908,
+    0.12713512012220368
+   ],
+   "w": [
+    -0.19096884691940919,
+    -0.20013424061472934
+   ],
+   "rho": 0.012343976447237871,
+   "gapL2": 1.3492957012112283e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 2 (963 cells), Y rank 4 (2322 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 4,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 8.000000000093998
+  },
+  {
+   "c": "-1/4",
+   "q": 4,
+   "S": [
+    0.45965838078042864,
+    0.22344118872375773
+   ],
+   "w": [
+    -0.45004166088043496,
+    -0.5592973198166916
+   ],
+   "rho": 0.08282585822609408,
+   "gapL2": 5.0373706178552524e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 1 (3137 cells), Y rank 0 (8429 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 4,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 4.000000000055094
+  },
+  {
+   "c": "-3/4",
+   "q": 4,
+   "S": [
+    0.25940841549786064,
+    0.19830579086238487
+   ],
+   "w": [
+    -0.332592695458964,
+    -0.3785585335370086
+   ],
+   "rho": 0.04017079024063931,
+   "gapL2": -3.598121869896609e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 1 (1334 cells), Y rank 0 (33262 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 15.000000000101071
+  },
+  {
+   "c": "-5/4",
+   "q": 4,
+   "S": [
+    0.19844466046383147,
+    0.15650604082765884
+   ],
+   "w": [
+    -0.2526385224274406,
+    -0.2720108318289129
+   ],
+   "rho": 0.023037649506837454,
+   "gapL2": 7.196243739793218e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 2 (786 cells), Y rank 0 (809 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 3,
+   "n_candidate_pairs": 6,
+   "shift_from_old_cells": 3.9999999999719487
+  },
+  {
+   "c": "-7/4",
+   "q": 4,
+   "S": [
+    0.1235939452853776,
+    0.11290098597417142
+   ],
+   "w": [
+    -0.18070406887932228,
+    -0.18893209276489376
+   ],
+   "rho": 0.010961794074624444,
+   "gapL2": 8.995304674741522e-11,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (13982 cells), Y rank 0 (9318 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 1,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-1/5",
+   "q": 5,
+   "S": [
+    0.47625329815303524,
+    0.21101235939452437
+   ],
+   "w": [
+    -0.4610609637550341,
+    -0.5825718650187475
+   ],
+   "rho": 0.08795399169686681,
+   "gapL2": 3.598121869896609e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (8755 cells), Y rank 0 (6179 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 4,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-2/5",
+   "q": 5,
+   "S": [
+    0.3941813636995053,
+    0.24809054298015865
+   ],
+   "w": [
+    -0.4139563949451465,
+    -0.4950840161088732
+   ],
+   "rho": 0.06739581612368821,
+   "gapL2": -2.1588731219379653e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (10070 cells), Y rank 0 (2244 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 8,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-3/5",
+   "q": 5,
+   "S": [
+    0.33127343424524225,
+    0.2400361060963791
+   ],
+   "w": [
+    -0.36604638244688265,
+    -0.42267740591584513
+   ],
+   "rho": 0.05004463314502481,
+   "gapL2": 1.0794365609689827e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 1 (3136 cells), Y rank 1 (2153 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 6,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 2.0000000000043623
+  },
+  {
+   "c": "-4/5",
+   "q": 5,
+   "S": [
+    0.23739758366892993,
+    0.18087765588112853
+   ],
+   "w": [
+    -0.3229412581585891,
+    -0.3660463824468823
+   ],
+   "rho": 0.03775350437468171,
+   "gapL2": 1.7990609349483044e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 2 (7239 cells), Y rank 0 (19062 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 4,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 4.999999999940952
+  },
+  {
+   "c": "-6/5",
+   "q": 5,
+   "S": [
+    0.20156922649633546,
+    0.15490904041105522
+   ],
+   "w": [
+    -0.26050548534925705,
+    -0.2820024996528262
+   ],
+   "rho": 0.024609674982071457,
+   "gapL2": -5.397182804844913e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (713 cells), Y rank 0 (298 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 1,
+   "n_candidate_pairs": 12,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-7/5",
+   "q": 5,
+   "S": [
+    0.17962782946813385,
+    0.15352034439661114
+   ],
+   "w": [
+    -0.22903763366199154,
+    -0.24345229829190404
+   ],
+   "rho": 0.018543866218799884,
+   "gapL2": 8.995304674741522e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (3283 cells), Y rank 0 (1908 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 3,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-8/5",
+   "q": 5,
+   "S": [
+    0.15657547562838492,
+    0.1407443410637385
+   ],
+   "w": [
+    -0.19995833911956673,
+    -0.2100402721844189
+   ],
+   "rho": 0.013681794820077097,
+   "gapL2": 0.0,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (4291 cells), Y rank 0 (2633 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-9/5",
+   "q": 5,
+   "S": [
+    0.1139425079850014,
+    0.10311067907235104
+   ],
+   "w": [
+    -0.1751840022219136,
+    -0.18290515206221364
+   ],
+   "rho": 0.01029583496683339,
+   "gapL2": 3.598121869896609e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (7081 cells), Y rank 1 (1426 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 5.000000000005909
+  },
+  {
+   "c": "-1/6",
+   "q": 6,
+   "S": [
+    0.48646021385917554,
+    0.20233300930425707
+   ],
+   "w": [
+    -0.4680137018006758,
+    -0.598551127158265
+   ],
+   "rho": 0.0912866156811446,
+   "gapL2": 7.196243739793218e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (3774 cells), Y rank 0 (4889 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-5/6",
+   "q": 6,
+   "S": [
+    0.2239966671295898,
+    0.16983752256629597
+   ],
+   "w": [
+    -0.317016155163635,
+    -0.35826042679257586
+   ],
+   "rho": 0.036369104115122404,
+   "gapL2": 1.0794365609689827e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 2 (1612 cells), Y rank 1 (4658 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 5,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 4.99999999983862
+  },
+  {
+   "c": "-7/6",
+   "q": 6,
+   "S": [
+    0.20469379252882375,
+    0.15414525760308606
+   ],
+   "w": [
+    -0.26565754756283844,
+    -0.2887561912697313
+   ],
+   "rho": 0.025653539843795155,
+   "gapL2": -3.598121869896609e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (463 cells), Y rank 1 (463 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 4,
+   "shift_from_old_cells": 5.9999999998380025
+  },
+  {
+   "c": "-11/6",
+   "q": 6,
+   "S": [
+    0.1092903763366268,
+    0.09568115539508326
+   ],
+   "w": [
+    -0.17175855205295557,
+    -0.17916493079664864
+   ],
+   "rho": 0.009911439830593406,
+   "gapL2": -8.995304674741522e-11,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (1998 cells), Y rank 3 (872 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 5,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 12.000000000021377
+  },
+  {
+   "c": "-1/7",
+   "q": 7,
+   "S": [
+    0.4901402582972823,
+    0.1986529648660108
+   ],
+   "w": [
+    -0.4728013966314204,
+    -0.6101632709742701
+   ],
+   "rho": 0.09362158560749646,
+   "gapL2": 1.4392487479586435e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 5 (768 cells), Y rank 4 (774 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 8,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 20.000000001718114
+  },
+  {
+   "c": "-2/7",
+   "q": 7,
+   "S": [
+    0.44125815858912826,
+    0.237397583668954
+   ],
+   "w": [
+    -0.4417541214513857,
+    -0.5432082845636512
+   ],
+   "rho": 0.07909350026204383,
+   "gapL2": 7.196243739793218e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (3932 cells), Y rank 0 (2528 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 3,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-3/7",
+   "q": 7,
+   "S": [
+    0.37904457714209494,
+    0.24545202055267246
+   ],
+   "w": [
+    -0.406818497430912,
+    -0.4839903188049278
+   ],
+   "rho": 0.06462418425768543,
+   "gapL2": 0.0,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (3980 cells), Y rank 0 (3624 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 5,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-4/7",
+   "q": 7,
+   "S": [
+    0.34613248159978854,
+    0.24114706290790794
+   ],
+   "w": [
+    -0.37303350725097717,
+    -0.43233082706766907
+   ],
+   "rho": 0.05240545005888273,
+   "gapL2": -7.196243739793218e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (5032 cells), Y rank 1 (821 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 20,
+   "shift_from_old_cells": 7.000000000046048
+  },
+  {
+   "c": "-5/7",
+   "q": 7,
+   "S": [
+    0.2803082905152192,
+    0.21726149145950682
+   ],
+   "w": [
+    -0.34002221913623093,
+    -0.38817029380839974
+   ],
+   "rho": 0.042172358037573646,
+   "gapL2": -3.598121869896609e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (6574 cells), Y rank 0 (4890 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 3,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-6/7",
+   "q": 7,
+   "S": [
+    0.21753923066240802,
+    0.16240799888905055
+   ],
+   "w": [
+    -0.3130220009125716,
+    -0.3529767690995299
+   ],
+   "rho": 0.03548263282259045,
+   "gapL2": 0.0,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (3553 cells), Y rank 0 (1963 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 7,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-9/7",
+   "q": 7,
+   "S": [
+    0.19365365921399602,
+    0.15838078044714915
+   ],
+   "w": [
+    -0.24699942468307975,
+    -0.2649731188128631
+   ],
+   "rho": 0.021926491428984618,
+   "gapL2": -5.397182804844913e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 2 (411 cells), Y rank 0 (568 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 1,
+   "n_candidate_pairs": 4,
+   "shift_from_old_cells": 7.000000000006873
+  },
+  {
+   "c": "-10/7",
+   "q": 7,
+   "S": [
+    0.17448965421469353,
+    0.15074295236774302
+   ],
+   "w": [
+    -0.2246612573650485,
+    -0.2383696708790445
+   ],
+   "rho": 0.017765287941440455,
+   "gapL2": -1.7990609349483044e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 1 (1191 cells), Y rank 0 (1148 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 6,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 6.999999999987286
+  },
+  {
+   "c": "-12/7",
+   "q": 7,
+   "S": [
+    0.13421746979585908,
+    0.12352451048466356
+   ],
+   "w": [
+    -0.18492471283750275,
+    -0.19353462812704578
+   ],
+   "rho": 0.011506331665551194,
+   "gapL2": -8.995304674741522e-11,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 1 (815 cells), Y rank 1 (578 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 4,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 3.000000000098083
+  },
+  {
+   "c": "-13/7",
+   "q": 7,
+   "S": [
+    0.10297180947090406,
+    0.09297319816691939
+   ],
+   "w": [
+    -0.16951018707719165,
+    -0.17663221377983218
+   ],
+   "rho": 0.009672273653930613,
+   "gapL2": 1.7990609349483044e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (1823 cells), Y rank 0 (2020 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 9,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-1/8",
+   "q": 8,
+   "S": [
+    0.4952089987501118,
+    0.19358422441329992
+   ],
+   "w": [
+    -0.47628801555339534,
+    -0.6189765310373554
+   ],
+   "rho": 0.09534243994605676,
+   "gapL2": -7.196243739793218e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 2 (1241 cells), Y rank 2 (1241 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 7,
+   "n_candidate_pairs": 25,
+   "shift_from_old_cells": 15.000000001124395
+  },
+  {
+   "c": "-3/8",
+   "q": 8,
+   "S": [
+    0.409526454659062,
+    0.2495486737953172
+   ],
+   "w": [
+    -0.4202367726704625,
+    -0.5050860991528953
+   ],
+   "rho": 0.06990858893358454,
+   "gapL2": 5.756994991834574e-09,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (5525 cells), Y rank 0 (4125 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 30,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-5/8",
+   "q": 8,
+   "S": [
+    0.31592834328566255,
+    0.23899458408554963
+   ],
+   "w": [
+    -0.36000208304402154,
+    -0.41454311901124835
+   ],
+   "rho": 0.04807799252962633,
+   "gapL2": -7.196243739793218e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (11961 cells), Y rank 4 (1577 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 5,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 24.000000000202647
+  },
+  {
+   "c": "-7/8",
+   "q": 8,
+   "S": [
+    0.21330370781832286,
+    0.1581724760449461
+   ],
+   "w": [
+    -0.31014789612553845,
+    -0.3491181780308292
+   ],
+   "rho": 0.034861556173047994,
+   "gapL2": 0.0,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (1954 cells), Y rank 0 (1915 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 2,
+   "n_candidate_pairs": 25,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-13/8",
+   "q": 8,
+   "S": [
+    0.15095125676989873,
+    0.13761977503124
+   ],
+   "w": [
+    -0.1964484099430635,
+    -0.20616928204416046
+   ],
+   "rho": 0.013138262920176237,
+   "gapL2": -8.09577420726737e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (2275 cells), Y rank 0 (1779 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 1,
+   "n_candidate_pairs": 36,
+   "shift_from_old_cells": 0.0
+  },
+  {
+   "c": "-15/8",
+   "q": 8,
+   "S": [
+    0.10068046104704642,
+    0.09068184974312565
+   ],
+   "w": [
+    -0.16784127204554933,
+    -0.17478475211776123
+   ],
+   "rho": 0.009499593646472744,
+   "gapL2": -1.7990609349483044e-10,
+   "pairing": "exact contact (|gap| min); P sub-piece rank 0 (681 cells), Y rank 0 (867 cells) among >= max(100,3q^2+20)-cell sub-pieces",
+   "contact_multiplicity": 1,
+   "n_candidate_pairs": 4,
+   "shift_from_old_cells": 0.0
+  }
+ ]
+}
