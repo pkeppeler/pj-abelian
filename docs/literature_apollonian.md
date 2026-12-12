@@ -21,7 +21,77 @@ Date of search: 2026-12-12. Literature line L12. Companion link list: `docs/lite
 
 ---
 
+## Addendum (supersedes parts of Q1/Q2 below): de Rham 1947 already contains most of it
+
+**Source.** G. de Rham, "Un peu de mathématiques à propos d'une courbe plane", Elemente der Mathematik 2 (1947), Nr. 4, pp. 73-76 (secs. 1-4) and Nr. 5, pp. 89-97 (secs. 5-8).
+- Read in full via the Göttingen GDZ OCR of PPN378850199_0002 (scan pages 77-79 and 94-101), reached from the geodesic.mathdoc.fr records ELMA_1947__2_140463 / _140466.
+- The OCR is rough; formulas are partly garbled, prose is legible.
+- Lead found through Northshield (Monthly 2010) and Urbiha (Math. Commun. 2001, Remark 7).
+- Confidence: high for the prose statements below; medium for formula details.
+
+**What de Rham 1947 says.**
+- **Sec. 1. The construction.** He trisects a square: "Les points qui divisent en trois parties égales les côtés d'un polygone fermé ... sont les sommets d'un nouveau polygone ... disons que P' se déduit de P par trisection." The problem came from a request for "l'équation" of the curve used in shaping hammer handles. He announces that he will prove the curve "n'a aucun arc analytique", and he names Minkowski's "point d'interrogation" and the Stern sequence as the tools.
+- **Sec. 2. The centroid rule, which is LPS's 1/3 rule.**
+  - "on joint le centre de gravité du triangle d'ordre n aux deux extrémités de sa base principale, ce qui fournit les bases principales des deux triangles d'ordre n+1, et l'on mène par le centre de gravité une parallèle à la base principale."
+  - Also: "Les arcs de la courbe C contenus respectivement dans un triangle T d'ordre n et dans un triangle T' d'ordre n' sont affines."
+- **Sec. 3.** The dyadic parametrisation t -> M(t).
+- **Sec. 4. C^1 and infinite curvature.**
+  - The curve "a en chaque point une tangente", and the tangent varies continuously.
+  - At M_0 the radius of curvature is 0, and by affinity "le rayon de courbure de C est nul en chacun des sommets de tous les polygones Q_n", i.e. at every dyadic point.
+  - Hence "Aucun arc de C ne peut donc être analytique."
+- **Sec. 5. Stern-Brocot side vectors.**
+  - The sides of P_n, scaled by 3^n/2, form a sequence Pi_n of integer vectors: Pi_0 = (i, j), Pi_1 = (i, i+j, j), Pi_2 = (i, 2i+j, i+j, i+2j, j). "la suite Pi_n se déduit de Pi_{n-1} en intercalant, dans chaque intervalle compris entre deux vecteurs consécutifs ..., la somme de ces deux vecteurs."
+  - Consecutive vectors span unit area.
+  - (d) A side of P_n with slope b/a (in lowest terms) has projections 2a/3^n and 2b/3^n.
+  - The slopes form the "suites de Brocot" (Stern-Brocot).
+  - (l) The angle between consecutive sides of P_n is at most arctan(1/n).
+- **Sec. 6, Théorème. Explicit formulas.**
+  - Write t in binary as k_1 ones, then k_2 zeros, then k_3 ones, and so on.
+  - The tangent slope is the continued fraction m = k_1 + 1/(k_2 + 1/(k_3 + ...)).
+  - The coordinates x(t), y(t) are given by explicit alternating series, formulas (3) and (4). Their terms are built from the convergents A_n/B_n and powers 3^-(k_1+...+k_n).
+- **Sec. 7. Minkowski's ?.** "La fonction t de m, définie par les formules (1) et (2), a été introduite par Minkowski, qui l'a désignée par le symbole ? (point d'interrogation)." He adds that by Denjoy it has zero derivative a.e., and "Il est probable que la fonction m de x jouit de propriétés analogues". That conjecture is the one proved in 1959 (Thm III).
+- **Sec. 8. Stern's sequence.**
+  - The projections on Oy of the vectors of Pi_n are the first 2^n + 1 terms of u_0 = 0, u_1 = 1, u_{2h} = u_h, u_{2h+1} = u_h + u_{h+1}, which is Stern's diatomic sequence ("0112132314352534154738572 ...").
+  - "le terme de rang h de la suite de Brocot B_n est égal à u_h / u_{2^n - h}. C'est aussi la valeur de m(h/2^n)."
+  - Closing remark: m(t) satisfies the functional equations m((1+t)/2) = 1 + m(t) and m(t/2) = m/(1+m), and is the unique continuous solution.
+
+**Consequences for the project's claims.**
+- **LPS Apollonian curve = de Rham trisection curve: (i).** De Rham 1947 sec. 2 states LPS's centroid/parallel rule verbatim, 65 years before LPS, and sec. 1 identifies it with 1:1:1 corner cutting. LPS cite only Paoletti, and Paoletti does not cite de Rham.
+- **LPS Problem 2 ("closed-form characterization"): essentially answered in 1947.**
+  - De Rham gives the tangent slope as a continued fraction of the binary run lengths of t, equivalently Minkowski's ?.
+  - He gives the coordinates as explicit series, and the side vectors through Stern's sequence.
+  - Nobody seems to have pointed out that this answers Problem 2 (see Q1 item 5: no follow-up found).
+
+### Per-item answers to the orchestrator's follow-up (items from lines/L12/NOTES.md secs. 1-3)
+
+| Item | Status | Reference |
+|---|---|---|
+| (1) LPS curves = de Rham trisection corner cutting of the tangent polygon (2p1 - c, c, 2p2 - c), at every level | **(i)** | de Rham 1947 secs. 1-2 (centroid rule, affinity of all sub-arcs). LPS's own Lemma 6.1 / Sec. 6 is the same rule. |
+| (2) gamma(k/2^n) = e1 + 3^-n sum_{j<k}(v_j + v_{j+1}), v_j = (-s(2^n - j), s(j)); y(t) = lim 3^-n sum_{j < t 2^n} s(2j+1), x(t) = y(1-t) | **(i) in substance, (ii) as written** | De Rham 1947 sec. 5 gives side vectors = (2/3^n) x (Stern-Brocot vectors) and sec. 8 says their components are Stern's u_h. Curve points are the side midpoints (sec. 2), so consecutive dyadic points differ by 3^-n(v_j + v_{j+1}). That is the project's formula, up to frame (de Rham's frame is the square, i.e. c at the corner). The Stern partial-sum form of y(t) is not written out. His explicit x, y in sec. 6 are continued-fraction series instead. Northshield (Monthly 2010) and Urbiha (2001) do not name the normalised partial sums as a function either. |
+| (3) tangent at gamma(t) = (-(1-u), u), u = ?^{-1}(t) | **(i)** | De Rham 1947 sec. 7 (t as a function of m is Minkowski's ?) and sec. 8 (m(h/2^n) = u_h/u_{2^n-h}). Also Northshield 2010 Thm 6.1-6.2: s(k)/s(2^n+k) = ?^{-1}(k/2^n), the discrete form, since s(2^n+k) = s(k) + s(2^n-k). Our L12-lit check, ?(m/(1+m)) = t on 2047 points, agrees. |
+| (4) the depth-n arc over Farey interval [p/q, p'/q'] has l1-length (q + q') 3^-n | **(ii)**: immediate, not stated | De Rham 1947 sec. 5(d) gives a side of slope b/a projections 2a/3^n and 2b/3^n. Each depth-n arc is convex and monotone in both coordinates, so its l1-length is the l1-norm of its chord, 3^-n(v_j + v_{j+1}), which gives the stated sum. Not stated as such anywhere I found. |
+| (5a) tangent modulus ~ 1/log(1/delta), not Hölder | **(ii)** | Upper bound: de Rham 1947 sec. 5(l) (angle between consecutive sides of P_n <= arctan(1/n), with sides of length ~3^-n). Sharpness at dyadic points: Paoletti App. C (C.10), heuristic. "Zero Hölder exponent": Khoruzhevskii 2026, attributing it to de Rham. Sharp arclength exponent: Protasov 2004 (not read). |
+| (5b) curvature +inf at dyadic points | **(i)** | de Rham 1947 sec. 4 (radius of curvature 0 at every vertex of every Q_n) |
+| (5c) curvature 0 at arclength-a.e. point; finite and nonzero nowhere | **(i)** | De Rham 1959 Thm III: m(x) is singular and nowhere has a nonzero derivative. Lebesgue-a.e. x equals arclength-a.e. on arcs of bounded slope. Conjectured in 1947 sec. 7. |
+| (5d) curvature +inf at a.e. tangent direction | **(ii)**: one-line corollary | The inverse of a singular homeomorphism is singular, so dx/dm = 0 for a.e. m. Follows from 1959 Thm III; not stated there. |
+| (5e) arclength singular w.r.t. the Minkowski measure (d t = d?) | **(i)**, modulo restatement | De Rham 1959 Thm IV: x(t) and y(t) are singular functions of t when gamma_1 + gamma_2 != 1 (here 2), so ds/dt = 0 for a.e. t. Since t = ?(...) of the tangent slope, this is the stated singularity. Not phrased with "Minkowski measure". |
+
+**Other leads checked.**
+- **Northshield, "Stern's diatomic sequence 0,1,1,2,1,3,2,3,1,4,...", Amer. Math. Monthly 117 (2010) 581-598. [full text]**
+  - Row sums of the diatomic array are 3^(n-1) + 1.
+  - Sec. 6 is the Conway box function / ?^{-1} via s(k)/s(2^n+k). He writes: "The results of this section are surely known; I have seen hints ... but am unable to give a specific reference". He does not cite de Rham 1947 for it, though de Rham has it.
+  - No normalised-partial-sum singular function and no curve.
+- **Northshield, "Three analogues of Stern's diatomic sequence", Fibonacci Q. 52(5) (2014); arXiv:1503.03433. [full text grep]** Singular functions for analogues (Fig. 3, "Singular function associated with {b_n}"). No trisection curve.
+- **Urbiha, "Some properties of a function studied by de Rham, Carlitz and Dijkstra and its relation to the (Eisenstein-)Stern's diatomic sequence", Math. Commun. 6 (2001) 181-198. [full text]** Remark 7: "In the reference [R] De Rham starts with two linearly independent vectors i, j ... thus generating the Stern's diatomic sequence." Here [R] is de Rham 1947.
+- **Bacher, arXiv:1703.07268; Yamada, arXiv:2004.00278; Bettin-Drappeau-Spiegelhofer, arXiv:1704.05253.** Stern/? background. No trisection curve.
+- **Dubuc and Dyn-Levin:** not checked (low expected value now).
+- **De Rham 1957 (Torino): still unread.** 1947 sec. 8 and 1959 both point to it for the functional-equation viewpoint.
+
+---
+
 ## Q1. Apollonian curves: identification, closed form, LPS Problem 2
+
+*(Written before the 1947 paper was read. Where it says "(ii)" or "not found" for the de Rham identification or the ?-link, the Addendum above supersedes it.)*
 
 ### Sources
 
@@ -158,7 +228,7 @@ This is the key source. It defines trisection with ratios beta_1 : alpha : beta_
   - `Nikitin "harmonic measure" "de Rham's curve" ...`: paper not located online.
 - arXiv API `all:"de Rham curve"`: 4 hits (2607.16332, 2207.03425, 1703.03380, 1608.04558). None ties the trisection curve to ?.
 - **Not accessed:**
-  - de Rham 1947: the e-periodica OCR endpoint returned HTTP 503, then an empty body.
+  - ~~de Rham 1947~~: e-periodica failed, but GDZ had it. It was read later; see the Addendum.
   - de Rham 1956 (JMPA).
   - de Rham 1957 (Torino; reprinted in G. Edgar, "Classics on Fractals", 1993, pp. 285-298).
   - Protasov 2004 full text.
@@ -330,12 +400,15 @@ This is the key source. It defines trisection with ratios beta_1 : alpha : beta_
 | Claim | Status | Reference |
 |---|---|---|
 | LPS Apollonian curves = Paoletti's c = 1/3 generalized quadratic Bezier curves | (i) | LPS GAFA Sec. 6, p. 17 |
-| ... = de Rham 1:1:1 trisection (omega = 1/3) curves | (ii): each half known, link not stated | Paoletti App. C (C.5); de Rham 1959 Sec. 1 |
-| Apollonian curves are C^1, strictly convex | (i) | LPS Thm 5.5; de Rham 1959 Thm I; Protasov 2004 Thm 2 |
-| No arc is C^2 with nonzero curvature | (i), stronger: curvature 0 a.e., nowhere finite nonzero | de Rham 1959 Thm III |
-| Curvature infinite at dyadic (bisection) points; tangent modulus ~ 1/log | (ii), heuristic in Paoletti | Paoletti App. C (C.10) |
-| Tangent slope: ?(m/(1+m)) = t (closed form via Minkowski ?) | (ii): functional equation known, identification not found | de Rham 1959 eq. (13) + standard ? identities |
-| LPS Problem 2 answered or worked on | (iii) | none found |
+| ... = de Rham 1:1:1 trisection (omega = 1/3) curves | (i) | de Rham 1947 secs. 1-2 (the centroid/parallel rule verbatim) |
+| Apollonian curves are C^1, strictly convex | (i) | de Rham 1947 sec. 4; LPS Thm 5.5; Protasov 2004 Thm 2 |
+| No arc is C^2 with nonzero curvature / no analytic arc | (i), stronger: curvature 0 a.e., nowhere finite nonzero | de Rham 1947 sec. 4 (no analytic arc); de Rham 1959 Thm III |
+| Curvature infinite at dyadic points | (i) | de Rham 1947 sec. 4 |
+| Tangent modulus ~ 1/log, not Hölder | (ii) | de Rham 1947 sec. 5(l) (upper bound); Paoletti App. C; Khoruzhevskii 2026 |
+| Tangent slope via Minkowski ? (and Stern: m(h/2^n) = s(h)/s(2^n - h)) | (i) | de Rham 1947 secs. 6-8; Northshield 2010 Thm 6.2 (discrete form) |
+| Side vectors = (2/3^n) x Stern-Brocot vectors; explicit coordinates | (i) | de Rham 1947 secs. 5, 6, 8 |
+| l1-length (q + q') 3^-n of Farey arcs | (ii), immediate from de Rham 1947 sec. 5(d) | (see Addendum) |
+| LPS Problem 2 answered or worked on | No follow-up to LPS found. The question is essentially answered by de Rham 1947, which no citer of LPS notes. | de Rham 1947 sec. 6 |
 | Switch ratio 2h = 1.3627941..., cubic 2t^3 - t^2 - 3t - 2 | (iii) | none; best prior: Le Borgne-Rossin q >= 3.12 p (HAL) / p > 2q (DM) |
 | Cap height ~ 0.6814 W | (iii) | none; Le Borgne-Rossin cap bound ~1.56 p |
 | Kaiser's lim L_m/2m = 1 - 1/tau | (iii) | Kaiser 2612.11003 lists it as open |
