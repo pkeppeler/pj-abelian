@@ -1,0 +1,2 @@
+3000 random Farey c in [-4,0] (depth <= 16): max |S(c) [l10core] - S from IFS-only Phi_X, Phi_Y at ?(c - floor c)| = 2.22e-16
+PASS

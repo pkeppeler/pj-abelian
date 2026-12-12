@@ -10,7 +10,7 @@ Notation. T = de Rham trisection: an open polygon (V_0, ..., V_m) becomes the po
 (s(0)=0, s(1)=1, s(2n)=s(n), s(2n+1)=s(n)+s(n+1)). ? = Minkowski's function, normalised by ?(0)=0, ?(1)=1,
 ?(mediant(a,b)) = (?(a)+?(b))/2 for Farey neighbours a, b in [0,1].
 
-## 1. Exact identification (task 1)  [proved]; script `t1_identity.py`, log `t1_identity.log`
+## 1. Exact identification (task 1)  [proved; partly known, see sec. 6: each half published, the link not found]; script `t1_identity.py`, log `t1_identity.log`
 
 LPS sec. 6 step on a triangle (p1, c, p2): s = (p1+c+p2)/3, c1 = (2p1+c)/3, c2 = (2p2+c)/3, children (p1, c1, s), (s, c2, p2).
 Level-n LPS triangles = the 2^n triangles after n steps, ordered left to right.
@@ -49,7 +49,7 @@ affine maps fixed by (p1, c, p2) -> (p1, c1, s) and (p1, c, p2) -> (s, c2, p2).
     f0(x, y) = (2/3 + (x - y)/3, y/3),    f1(x, y) = (x/3, 2/3 + (y - x)/3),
     linear parts (1/3)[[1,-1],[0,1]] and (1/3)[[1,0],[-1,1]];  gamma(t/2) = f0(gamma(t)), gamma((1+t)/2) = f1(gamma(t)).
 
-**Corollary 2 (exact points and tangents)** [proved; `t1_identity.py` (B), (C) to n = 10 in exact arithmetic].
+**Corollary 2 (exact points and tangents)** [proved; tangent part known in substance: de Rham 1959 eq. (13) + standard ? identities; Stern position formula: literature check pending; `t1_identity.py` (B), (C) to n = 10 in exact arithmetic].
 In the normal frame, with v_j = (-s(2^n - j), s(j)):
 
     gamma(k/2^n) = (1, 0) + 3^{-n} sum_{j=0}^{k-1} (v_j + v_{j+1}),   i.e.   y(k/2^n) = 3^{-n} sum_{j<k} s(2j+1),
@@ -88,26 +88,26 @@ So in the tangent variable the arclength measure nu is a Stern-Brocot "Gibbs" me
 whereas Minkowski's measure is d?(I) = 2^{-depth(I)}.
 
 **Theorem 4.**
-(a) [proved] C^1 and strictly convex (re-proof of LPS Thm 5.5 in this frame): each point lies in nested arcs whose tangent
+(a) [known: LPS Thm 5.5, de Rham 1959 Thm I, Protasov 2004; re-proved here] C^1 and strictly convex (re-proof of LPS Thm 5.5 in this frame): each point lies in nested arcs whose tangent
     cones shrink (width <= 1/(n+1)) and whose lengths shrink (<= 2 F_{n+2} 3^-n by Lemma 3, as q, q' <= F_{n+2}), so the
     tangent exists and is continuous; every nondegenerate sub-arc contains some A_{n,j}, whose tangent interval has
     positive length, so there is no segment.
-(b) [proved] Modulus of the tangent angle as a function of arclength: omega(delta) is of exact order 1/log(1/delta).
+(b) [proved; partly known: Paoletti App. C (heuristic, ~x/|ln x| at dyadic points), Khoruzhevskii 2026 (zero exponent, attributed to de Rham 1956); Protasov 2004 sharp exponent not read] Modulus of the tangent angle as a function of arclength: omega(delta) is of exact order 1/log(1/delta).
     Lower: gamma(2^-n) = (1 - (n+1)/3^n, 3^-n) and u(2^-n) = 1/(n+1) (Cor. 2), so the arc from p1 of length (n+2)/3^n
     turns by u-amount 1/(n+1). Upper: every depth-n arc has sigma >= 2 * 3^-n (Lemma 3), so two points within
     sigma-distance 2 * 3^-n lie in one or two adjacent depth-n arcs and their u differ by <= 2/(n+1).
     **So the tangent is not Hoelder for any exponent > 0**; 1/log is the sharp global modulus. The same holds at
     every dyadic point gamma(k/2^n) (affine image of p1 from one side and of p2 from the other).
-(c) [proved] **Curvature is +infinite at every dyadic point** (from both sides): by (b), d theta/d sigma >= c 3^n / n^2
+(c) [proved; heuristic in Paoletti App. C] **Curvature is +infinite at every dyadic point** (from both sides): by (b), d theta/d sigma >= c 3^n / n^2
     on the arcs at p1, and affine images keep the ratio within constants. Dense set.
-(d) [proved] **nu is singular w.r.t. Lebesgue in the tangent variable.** For Lebesgue-a.e. u, with Farey intervals
+(d) [known: de Rham 1959 Thm III (curvature 0 a.e.); re-proved here; the 'infinite for a.e. direction' form is derived here] **nu is singular w.r.t. Lebesgue in the tangent variable.** For Lebesgue-a.e. u, with Farey intervals
     I_n(u) of depth n: if u has CF digits a_i and depth n lies in the (k+1)-st digit block, then q, q' <= q_{k+1} and
     n >= a_1 + ... + a_k; by Levy, log q_{k+1}/(k+1) -> pi^2/(12 ln 2) and by Birkhoff for the Gauss map (E a = inf)
     (a_1 + ... + a_k)/k -> inf, so log(qq')/n -> 0. Then nu(I_n)/|I_n| = (q+q') qq' 3^-n -> 0. Ratios along a generating
     nested partition converge a.e. to d nu_ac/du (martingale theorem), so nu_ac = 0.
     Consequences: radius of curvature d sigma/d theta = 0, i.e. **curvature = +infinite, for Lebesgue-a.e. tangent
     direction**; and since d theta is then singular w.r.t. d sigma, **curvature d theta/d sigma = 0 at sigma-a.e. point**.
-(e) [proved] **No point has finite nonzero curvature**, even one-sided. Suppose at x, theta(sigma) = theta(sigma_0) +
+(e) [known: de Rham 1959 Thm III; re-proved here] **No point has finite nonzero curvature**, even one-sided. Suppose at x, theta(sigma) = theta(sigma_0) +
     kappa (sigma - sigma_0) + o(|sigma - sigma_0|) with 0 < kappa < inf. Take the depth-n arcs A_n containing x (length
     l_n -> 0). On A_n, theta differs from the linear function by o(l_n) uniformly, so the arc differs from a circular arc
     of curvature kappa by o(l_n^2) in position and o(l_n) in tangent angle. For the circular arc, (height of the
@@ -118,7 +118,7 @@ whereas Minkowski's measure is d?(I) = 2^{-depth(I)}.
     Hence at every point where the curvature exists it is 0 or +infinite; **no arc is C^2 with nonzero curvature, no arc
     is real-analytic, no arc is algebraic** (a strictly convex algebraic arc has finite nonzero curvature at all but
     finitely many points). This confirms the orchestrator's argument.
-(f) [proved] **Arclength is singular w.r.t. LPS's parameter t** (equivalently w.r.t. Minkowski's measure in u). Along a
+(f) [known: de Rham 1959 Thm IV (x(t), y(t) singular); re-proved here with an explicit certificate] **Arclength is singular w.r.t. LPS's parameter t** (equivalently w.r.t. Minkowski's measure in u). Along a
     Lebesgue-random binary path the Farey denominators (q, q') follow the random product of A = [[1,0],[1,1]],
     B = [[1,1],[0,1]]. Certificate: with z = q'/(q+q') and h(z) = -(z - 1/2)^2/3,
       G(z) = (1/2)[log((2-z)(1+z)) + h(1/(2-z)) + h(z/(1+z))] - h(z) <= 0.39646 < log(3/2) = 0.40547 on [0, 1]
@@ -136,7 +136,7 @@ point and at Lebesgue-almost every tangent direction; it is never finite and non
 
 ## 3. Closed form (task 3)  script `t3_closed_form.py`, log `t3_closed_form.log`
 
-**Positive result [proved, sec. 1-2]:** in the frame c = 0, p1 = e1, p2 = e2, with t the LPS (dyadic) parameter,
+**Positive result [proved, sec. 1-2; tangent part known in substance (de Rham eq. (13)), position formula pending literature check]:** in the frame c = 0, p1 = e1, p2 = e2, with t the LPS (dyadic) parameter,
 
     y(t) = lim_n 3^{-n} sum_{0 <= j < t 2^n} s(2j+1)   (exact at dyadic t, at a finite level),    x(t) = y(1 - t),
     tangent direction at gamma(t) = (-(1 - u), u)  with  u = ?^{-1}(t),
@@ -264,6 +264,8 @@ as arclength needs both coordinates monotone along the curve: true, all incremen
   (four unit intervals): max error 2.7e-51.
 * `t5` [2a]: the project's code `l10core.Seam(D=14).at(c)` (S_xi, S_eta) vs the formula at 16388 Farey points in [-4, 0]:
   max error 1.7e-16 (float64 floor).
+* `t7_derham_standalone.py`: Phi_X, Phi_Y built from the IFS maps only, read at t = ?(c - floor c) (from the CF of c),
+  vs l10core S(c) at 3000 random Farey c in [-4, 0]: max error 2.2e-16.
 * `t5` [2b]: L6 `ustar/seam.py` `seam_data` (a different code path: integer values from L3's solver, mediant ratios from
   `seam_solver.sigma`), seam_data(N=6, depth=6): 385 Farey points in [-6, 0], max error 1.1e-16 in (S_xi, S_eta).
   (So the solver's integer values agree with X0 lam^n, Y0 mu^n to float precision on six unit intervals.)
@@ -312,3 +314,28 @@ Theorem 9 [proved] for D = Phi_X, Phi_Y (and the Apollonian D_{1/3,1/3}, sec. 2)
 [numerical] Global Hoelder exponents, finite-depth minima over all depth-n intervals (`t6` [3], n = 8..20):
 X(c), Y(c) in c: 0.646-0.652 (L10 Thm 1(b) proves 0.20); X, Y in t: 0.686 -> 0.717 (still rising with n); Apollonian
 y(t) in t: 0.900 -> 0.895 (slowly falling). These are proxies; limits not determined.
+
+## 6. Relation to the literature  (source: docs/literature_apollonian.md, literature line L12, 2026-12-12)
+
+Full references and access levels are in that file; here only what it changes in these NOTES.
+* **Known; cited, re-proved here only for self-containedness.**
+  - G. de Rham, "Sur les courbes limites de polygones obtenus par trisection", Enseign. Math. (2) 5 (1959) 29-43.
+    Thm I: C^1. Thm III: curvature 0 a.e., nowhere finite and nonzero (our Thm 4(d) first half, 4(e)). Thm IV: x(t), y(t)
+    singular (our Thm 4(f)). Eq. (13): functional equations for the tangent slope m(t). In his frame p1 = (0,0),
+    c = (1,0), p2 = (1,1) they give ?(m/(1+m)) = t (lit line's derivation), which is our "tangent = ?^{-1}(t)".
+  - G. Paoletti, PhD thesis (Pisa 2012), App. C: the c = 1/3 "generalized quadratic Bezier" rule (= LPS's rule); Jordan
+    block (1/3)[[1,1],[0,1]] (our f0 linear part up to sign); f ~ x/|ln x| at bisection points, i.e. the 1/log modulus
+    and infinite curvature at dyadic points (heuristic there; our Thm 4(b),(c) prove it).
+  - V. Yu. Protasov, Izv. Math. 68 (2004) 567-606: C^1 for omega <= 1/3 and the sharp arclength regularity exponent (not
+    read; whether it gives exactly our 1/log modulus is unchecked).
+  - LPS Thm 5.5: C^1 and strict convexity.
+* **Partly known.** The LPS <-> de Rham identification (sec. 1): LPS = Paoletti c = 1/3 and Paoletti c = 1/3 = de Rham
+  1:1:1 trisection are each published; no source found states the link. Our Thm 1 (exact at every level, with the
+  explicit polygon) is the bridge.
+* **Not yet checked by the literature line (follow-up running); status open, "derived here":** the Stern position
+  formula (Cor. 2, sec. 3), the length lemma sigma(A_{n,j}) = 3^{-n}(q + q') (Lemma 3), the Lyapunov certificate,
+  the family D_{alpha,beta} with alpha + beta + sqrt(alpha beta) = 1 (sec. 4-5), and all seam results (Thms 6-7,
+  Cor. 8, Thm 9).
+* **Answer to LPS Problem 2 in context.** No published work on Problem 2 was found. With de Rham 1959 the regularity
+  side is classical; the closed form offered here is: tangent via ?^{-1} (essentially de Rham's eq. (13)) and position
+  via the Stern sums (pending check).
