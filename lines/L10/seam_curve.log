@@ -1,0 +1,25 @@
+[1] sX from additivity == closed form: True
+[1] sY from additivity == closed form: True
+[1] reversal symmetry sY(r) = 1 - sX(1/r): True
+[2] sX > 0: numerator r*t**2 + t**3 + t**2 | denominator r*t**2 + r*t + r + t**3 + t**2 + t | numerator coeffs all >0: True, denominator coeffs all >0: True
+[2] 1 - sX > 0: numerator r*t + r + t | denominator r*t**2 + r*t + r + t**3 + t**2 + t | numerator coeffs all >0: True, denominator coeffs all >0: True
+[2] sY > 0: numerator r*t + t + 1 | denominator r*t**3 + r*t**2 + r*t + t**2 + t + 1 | numerator coeffs all >0: True, denominator coeffs all >0: True
+[2] 1 - sY > 0: numerator r*t**3 + r*t**2 + t**2 | denominator r*t**3 + r*t**2 + r*t + t**2 + t + 1 | numerator coeffs all >0: True, denominator coeffs all >0: True
+[2] d sX/dr = -t**2/((r + t)**2*(t**2 + t + 1))   d sY/dr = -t**2/((r*t + 1)**2*(t**2 + t + 1))
+[2] kappa - sX > 0: numerator r*t | denominator r*t**2 + r*t + r + t**3 + t**2 + t | numerator coeffs all >0: True, denominator coeffs all >0: True
+[2] kappa - (1 - sY) > 0: numerator t | denominator r*t**3 + r*t**2 + r*t + t**2 + t + 1 | numerator coeffs all >0: True, denominator coeffs all >0: True
+[2] kappa - (1 - sX) > 0 (t = 1+e): numerator e**3 + e**2*r + 4*e**2 + 2*e*r + 4*e + 1 | all coeffs > 0: True
+[2] kappa - sY > 0 (t = 1+e): numerator e**3*r + 4*e**2*r + e**2 + 4*e*r + 2*e + r | all coeffs > 0: True
+[2] all positivity certificates: True
+[3] tau=1.714805916733986 lam=0.519959225036774 mu=0.176823238819493 kappa=1-1/K=0.823177
+[3] X0=0.688939231200642 Y0=0.311060768799358 beta=(X0-Y0)/2=0.1889392312006
+[4] depth 16 on [-1,0]: 65536 leaf intervals; min dX=3.355e-12, min dY=2.597e-12 (both > 0)
+[4] leaf chord slopes d eta/d xi in [-1.000000, 1.000000]
+[4]   fraction of xi-length with |slope| > 0.5: 0.9481
+[4]   fraction of xi-length with |slope| > 0.9: 0.8073
+[4]   fraction of xi-length with |slope| > 0.99: 0.5901
+[5] depth  4: xi-weighted mean |slope| = 0.6108; xi-length with |slope| > 0.9: 0.1842; max leaf dX 5.98e-02, max leaf dc 2.00e-01
+[5] depth  8: xi-weighted mean |slope| = 0.7786; xi-length with |slope| > 0.9: 0.4989; max leaf dX 7.37e-03, max leaf dc 1.11e-01
+[5] depth 12: xi-weighted mean |slope| = 0.8665; xi-length with |slope| > 0.9: 0.6916; max leaf dX 9.82e-04, max leaf dc 7.69e-02
+[5] depth 16: xi-weighted mean |slope| = 0.9172; xi-length with |slope| > 0.9: 0.8073; max leaf dX 1.27e-04, max leaf dc 5.88e-02
+[6] max |S(L10) - S(L6 seam.py)| over Farey points of depth <= 6 in [-1,0]: 2.50e-16
