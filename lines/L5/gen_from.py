@@ -5,12 +5,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from sandpile.core import load
 from sandpile.identity import from_coarse
 f, Wc, Hc, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+M0 = float(os.environ.get("MARGIN0", "8"))
 ec = load(f, Wc, Hc)
 for spec in sys.argv[5:]:
     W, H = map(int, spec.split("x"))
     dst = f"{out}/w{W}_h{H}.raw"
     if os.path.exists(dst): continue
     tmp = f"{out}/tmp_w{W}_h{H}.raw"
-    a, info = from_coarse(ec, W, H, tmp, margin=8.0, verbose=False)
+    a, info = from_coarse(ec, W, H, tmp, margin=M0, verbose=False)
     os.rename(tmp, dst)
     print(f"{W}x{H} done {info}", flush=True)
