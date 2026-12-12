@@ -152,3 +152,34 @@ smoothing and chord lengths in units of L so that W = 4800 and 7200 compare at e
 * Reading: a 2.4x enrichment of diagonal directions at every resolvable scale, the same at both widths, but far from a pure
   staircase (share 1). Matches the seam-point chord statistic (section 4) and the baseline curve, whose off-diagonal share
   decays only slowly with depth. The large-scale chords (>= 0.016 L, the q <= 3 structure) are mixed-direction.
+
+## 7. Baseline vs data at integer c (all W-stable quantities)  [baseline_vs_data.py, data/baseline_vs_data.txt]
+
+| c | qty | baseline | 2880 | 4800 | 7200 |
+|---|---|---|---|---|---|
+| 0 | S_eta (beta) | 0.188939 | 0.188650 | 0.188607 | 0.188654 |
+| 0 | int S_xi (h) | 0.681397 | 0.681534 | 0.681421 | 0.681503 |
+| 0 | rho | 0.107151 | 0.107244 | 0.107209 | 0.107223 |
+| -1 | S_xi | 0.206612 | 0.206699 | 0.206519 | 0.206569 |
+| -1 | S_eta | 0.151609 | 0.151163 | 0.151323 | 0.151437 |
+| -1 | int S_xi / int S_eta | 0.323177 / 0.291102 | 0.323325 / 0.291045 | 0.323162 / 0.291085 | 0.323219 / 0.291140 |
+| -2 | S_xi | 0.097993 | 0.097362 | 0.097376 | 0.097973 |
+| -2 | S_eta | 0.088267 | 0.087643 | 0.087794 | 0.087974 |
+
+* The baseline's S_eta is above every measured value at all three integer points (by 2.9e-4, 1.7e-4, 2.9e-4 at 7200).
+  The integrals (int S, rho) and S_xi agree to ~1e-4, which is within the scatter. So the baseline's error is concentrated in
+  the eta coordinate of the integer seam points (X too high, Y too low by the same amount), not in the moments.
+
+## 8. Extra seam points q = 13-16 at 7200  [data/seam_W7200_q13_16.json, merged into seam_points.json, 71 points]
+8 found (-2/13, -11/13, -3/14, -5/14, -9/14, -11/14, -4/15, -11/15). Distance to the baseline split-rule curve:
+0.0002-0.0025 (max-norm). This is consistent with the expected error at q ~ 14 (~1.5e-3, no second width).
+
+## 9. Cross P_a/Y_b adjacency: real or a resolution artifact?  [labelmap.py, adjacency.py, data/adjacency_W*.{json,txt}]
+All exact Ford pieces painted (4800: q <= 8, 82 pieces; 7200: q <= 13, 143 pieces). Pieces within 3 cells count as adjacent.
+* Cross adjacencies P_c|Y_c (same c, straight 45-degree creases through S(c)): 23 pairs at 4800, 46 at 7200.
+* Cross P_a|Y_b with a != b: 30 at 4800, 63 at 7200. **Pairs with both q <= 7: 21 at 4800 -> 6 at 7200.** Most shallow ones
+  vanish once the mediants are resolved (e.g. P-1/6|Y-1/7 (160 cells) is replaced by P-1/7|Y-2/13 and Y-1/7|P-2/13).
+  The survivors are in the c < -1 level (P-11/6|Y-13/7, P/Y-7/5|-10/7, ...), where pieces are smaller by lambda ~ 0.52 and
+  therefore less resolved.
+* Reading (conjectural): the P/Y interface is P_c|Y_c straight creases plus a cross crease at the resolution limit, which
+  moves deeper as W grows. Consistent with "no cross contact" (section 5). Not proven at this resolution.
