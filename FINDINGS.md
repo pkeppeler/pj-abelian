@@ -53,6 +53,20 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 17:10Z (L6 3a771e7, NOTES 7.4): wall family consistent on [-1, 0]; the integer wall law is selected
+
+* (Numerical, exhaustive branch search, robust nested 1-D root finding) With the exact integer wall law, the top-wall
+  Ford family on [-1, 0] is **consistent to depth 4**: 15/15 nodes have exactly one admissible root, wall touches are
+  ordered, all tangency contacts lie inside the domain. Touch points vs W = 7200 maps: -3/2 0.22398 vs 0.2239;
+  -4/3 0.26127 vs 0.2604-0.2623; -3/4 0.31044 vs 0.307-0.309 (estimator biased low); -2/3 0.33752 vs 0.3363-0.3368;
+  -1/2 0.39555 vs 0.3951-0.3963. The 16:45Z obstruction is withdrawn for [-1, 0].
+* **(Numerical) The wall law is selected, not just accepted:** shifting the Y_n constants so that min of Y_n on the wall
+  = delta = +-1e-3 leaves the first wall node with no admissible root. So, at least at this resolution, existence of a
+  C^1 wall layer forces "Y_n touches the wall", the input behind the integer wall laws. Width of the consistency window
+  (delta scan 1e-7 .. 1e-4) pending.
+* Open: on [-2, -1] the solver still stops after 5 nodes (suspected the same near-endpoint root miss); then the
+  scheme residual on the centre column and the [-1, 0] sector.
+
 ## 2026-12-12 17:00Z (L8 c474266): Lean drafts pushed, not compiled
 
 * L8's session refused (local permission classifier, not the network) to run the elan installer, so nothing is compiled
