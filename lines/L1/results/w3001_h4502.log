@@ -1,0 +1,2 @@
+guess for 3001x4502 from 4800x7200 ready in 1s
+[W=3001 H=4502 margin 900] 3001x4502 (quarter 1501x2251): start had 58279 negative cells; 3432413632 topplings; odometer min 627 mean 1015.9 max 1555; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 32.7s (run 33s, total 33s)

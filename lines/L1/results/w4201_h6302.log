@@ -1,0 +1,2 @@
+guess for 4201x6302 from 4800x7200 ready in 1s
+[W=4201 H=6302 margin 1260] 4201x6302 (quarter 2101x3151): start had 107571 negative cells; 9868337703 topplings; odometer min 1197 mean 1490.6 max 1853; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 91.7s (run 92s, total 92s)
