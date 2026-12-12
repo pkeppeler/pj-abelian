@@ -82,3 +82,19 @@ domain on Lap(integer U0) (see qid.c), which by symmetry is the full burning tes
 * OLS (W >= 840, n = 22): cap slope 0.681415 +- 0.000020 (ratio 1.362831 +- 0.000052); with a 1/W term
   0.681391 +- 0.000031 (ratio 1.362782 +- 0.000071). beta slope 0.188906 +- 0.000041 (lin),
   0.188940 +- 0.000060 (lin + 1/W) -> ratio(beta) 1.362813 / 1.362794.
+
+## 7. More widths, predictions 6/6, pinch at W = 4800
+
+* New verified: 9001 (cap 6134), 10800 (7360), 12000 (8178). Predicted 6134, 7360, 8178. Running total of
+  out-of-sample cap predictions: 6/6 (7801, 8400, 9001, 10800, 12000, 14400).
+* 30 widths: exact-floor window unchanged, ratio in [1.3627976, 1.3628655]. OLS W >= 840 (n = 24):
+  cap lin 1.362828 +- 0.000036, lin + 1/W 1.362785 +- 0.000052; beta lin 0.188912 +- 0.000029
+  (ratio 1.362809), lin + 1/W 0.188944 +- 0.000043 (ratio 1.362792). Figure: fits.png.
+* Pinch at W = 4800 (pinch.py, results/pinch_w4800.json): pillar width 16 at H = 6528, 6 at 6536,
+  2 at 6540 (H/W = 1.3625). Pillar death therefore at H = 6541-6542 (ratio 1.3627-1.3629), consistent
+  with 2 h W = 6541.6. Not continued past 6540 (cost, see next point).
+* Near the pinch the guess fails badly even from a 4-row-shorter verified identity (6536 -> 6540 needed
+  margin ~4300 = 0.9 W after six overshoots; 2400x3264 -> 4800x6536 needed 7745). So U_e changes by O(W)
+  under small changes of H near the transition: the potential is far from continuous in H there.
+  This is an observation from the margin loop (an overshoot proves guess > U_e somewhere), not a measured
+  potential difference.
