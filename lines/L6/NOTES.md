@@ -923,3 +923,40 @@ curvature-12 gasket (4/3, 3/4, -1/2).
   (fraction 1.0000).
 
 **L10's outlines are confirmed by the identity to lattice resolution.**
+
+## 15. Model-only v_d on the full quadrant (both walls, corner), W = 4800 and 7200
+
+`ustar/vdfull.py` (`vdfull_*.json`, plot `vd_full_7200.png`). Quadrant xi in (0, 1/2], eta in (0, 3/4].
+Levels [-n-1, -n], n = 0..NL-1, from l10core: c < -1 is evaluated exactly through X(c-n) = lam^n X(c),
+Y(c-n) = mu^n Y(c), which is L10's Proposition K. Per level:
+* Ford P/Y, Farey depth <= d = 3, plus the integer pieces, with contact-chain polygons (D = 4). The integer pieces are
+  closed through their wall-family contacts and wall touches; P_0 also through the band corner (0, h).
+* Acute gaps: **L10's exact LPS hexagons** Z = z_ab + c(r) Lam H(r) (P side; Y side swapped, with Lam_Y), down to
+  depth d + D. Piece = min of the three parents.
+* Seam gaps at depth d: Jordan polygons, with min(P_a, P_b, Y_a, Y_b).
+* Left- and top-wall Ford families (exact-branch solver, depth 4):
+  * (touch, parent contacts) triangles;
+  * their contact triangles;
+  * **wall gaps**: (touch_i, contact_{i,i+1}, touch_{i+1}) with min of the two pieces.
+* Band on eta >= h.
+
+| W | levels | domains | coverage | min (v - u) | q01 (offset) | undercut (< -1) | (W) margin | top supp(v - b), centre | corner coverage, r < 0.005 / r >= 0.005 | wall strips (0.01), left / top |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4800 | 8 | 2041 | 0.9988 | -0.37 | -0.275 | **0** | 0.925 | 0.68132 (h = 0.68140, grid 6e-4) | 0.63 / 1.00 | 0.999 / 0.997 |
+| 7200 | 9 | 2171 | 0.9990 | -0.44 | -0.249 | **0** | 0.933 | 0.68116 (grid 5.6e-4) | 0.88 / 1.00 | 1.000 / 0.998 |
+
+(4 levels without wall gaps: coverage 0.980, wall strips ~0.5, nothing inside r < 0.04 of the corner.)
+
+* **No undercut anywhere on the quadrant at either W.** The minimum (in a seam-gap polygon near c = -3/4) is
+  -0.37 / -0.44, i.e. the uniform finite-size offset (q01 -0.275 / -0.249 in units 1/L), which is O(1/W) in
+  continuum units.
+* **The only uncovered cells (0.1%)** are a small set near (0.49, 0.34) next to the centre line, plus the innermost
+  r < 0.005 of the corner (below the resolved levels).
+* **v_d's support ends at h** on the centre column.
+* **Taken together:** a construction with no fitted inputs (L3c/L10 laws, LPS hexagons, Farey contact chains, wall
+  trees) reproduces the verified identity on the whole quadrant to O(1/W), with no undercut.
+
+Caveats (unchanged):
+* chain polygon edges between consecutive contacts are straight; the acute gaps are now exact hexagons;
+* (W) is not certified exactly at domain boundaries;
+* corner levels beyond 8-9, and wall/seam depths beyond 4, are truncated.
