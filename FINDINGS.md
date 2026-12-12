@@ -53,6 +53,22 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 (L6 milestone 3, f466d11): integrality relaxation K_L, lower bound ~1.342
+
+* (Proved; orchestrator re-checked the argument) Lemma: if Phi = 0 on the sink and at every site with Phi > B
+  dxx Phi + ceil(dyy Phi) > 3, then Phi <= U_id. Proof: at a maximiser x0 of Phi - U_id (> 0), Phi > U_id >= B
+  (Le Borgne-Rossin), second differences of Phi are <= those of U_id, which are integers summing to e <= 3, so
+  dxx Phi + ceil(dyy Phi) <= dxx U_id + dyy U_id <= 3, contradiction. Equivalently U_id lies in
+  K_L = {U >= B, U = 0 on sink, per site some integer n with dxx U <= 3 - n, dyy U <= n}; continuum
+  Gamma_L = {a + ceil(b) <= 3}, which contains Gamma-bar. This is the most one gets pointwise from integrality.
+* (Proved by exact int64 certificate) Odometer depth >= 33 / 67 / 100 rows at W = 50 / 100 / 150 (identity at W = 150:
+  102). A sabotaged certificate is rejected (484 violations).
+* (Numerical) Continuum K_L: h_L = 0.6709 (W = 100 and 150 agree to 1e-4), beta_L = 0.2234, h^2 + beta^2 = 1/2 again.
+  So **switch ratio >= ~1.342**, conditional only on discrete -> continuum convergence of K_L (per-W bounds rigorous).
+  Bracket now ~1.342 <= ratio <= sqrt 2 (measured 1.3629).
+* Note: h^2 + beta^2 = 1/2 holds in every relaxation L6 has solved (obstacle, Gamma-bar relaxations, K_L), so it is a
+  property of the centre-column structure (dyy = 2, 1, 0 stacked) and not specific to the Apollonian packing.
+
 ## 2026-12-12 15:45Z (L1 merge, c6d5cb5): beta convention resolved; pre-registered cap test
 
 * (Measured, L1) Verified quarter-symmetric identities at 24 widths 300-9600 (new: 3001, 3600, 4201, 5000, 5401, 6000,
