@@ -521,3 +521,40 @@ Status of the orchestrator's criterion (7.1):
 3. u* = 0 on the walls: touch points verified (Y_n, wall family); between touches, the wall layer is the
    accumulating wall family;
 4. accumulation sets (seam, corner, cap tip): not addressed beyond what L3c/L7 proved for the seam laws.
+
+### 7.7 Window analysis: the integer wall law is selected (windows shrink to {0} geometrically)
+
+`ustar/wallbisect.py`, `wallbisect_-1.json`, `wallbisect_-2.json`. delta = common shift of the Y_n constants (min of
+Y_n on the wall). The window [delta_-, delta_+] is the set of delta for which the wall tree is consistent to depth D,
+found by bisection with every ancestor held at the same delta. Gap scale = max |gap| along a node's admissible
+branch at delta = 0. Self-similar: identical at all nodes of a level.
+
+| interval | D | delta_+ | delta_- | centre | width | centre/width | gap scale at depth D |
+|---|---|---|---|---|---|---|---|
+| [-1,0] | 1 | 1.78e-3 | < -1e-2 | | | | 5.45e-3 |
+| | 2 | 4.53e-4 | -6.26e-4 | -8.7e-5 | 1.08e-3 | -0.080 | 6.06e-4 |
+| | 3 | 4.87e-5 | -5.05e-5 | -8.9e-7 | 9.92e-5 | -0.009 | 6.73e-5 |
+| | 4 | 4.87e-6 | -4.87e-6 | 0 | 9.74e-6 | 0.000 | 7.48e-6 |
+| | 5 | 5.05e-7 | -5.05e-7 | 0 | 1.01e-6 | 0.000 | 8.31e-7 |
+| [-2,-1] | 1 | 7.50e-4 | < -1e-2 | | | | 2.25e-3 |
+| | 2 | 1.91e-4 | -2.21e-3 | -1.0e-3 | 2.40e-3 | -0.42 | 2.50e-4 |
+| | 3 | 1.98e-5 | -1.20e-4 | -5.0e-5 | 1.40e-4 | -0.36 | 2.78e-5 |
+| | 4 | 2.05e-6 | -1.24e-5 | -5.2e-6 | 1.45e-5 | -0.36 | 3.09e-6 |
+
+(Bisection resolution: ratio 1.05.)
+
+* **Gap scale per level: exactly x 1/9** (5.45e-3, 6.06e-4, 6.73e-5, 7.48e-6, 8.31e-7). Window width per level:
+  x ~0.09-0.1. Width/scale stays O(1) (0.9-1.6). So, as the orchestrator noted, each window is set by its own node's
+  gap scale.
+* **Centring.**
+  * [-1,0]: the windows are centred; centre/width -> 0.
+  * [-2,-1]: the windows are lopsided (centre/width ~ -0.36, constant), but the centre shrinks with the width
+    (-1.0e-3, -5.0e-5, -5.2e-6). It goes to 0, not to some delta* != 0.
+* **Conclusion (numerical): the infinite wall tree is consistent only at delta = 0.** Consistency of the C^1 top-wall
+  Ford layer therefore selects the integer wall law exactly. Extrapolated: window ~ 1e-3 x 10^-(D-2) -> {0}.
+* **Fold at the integer contacts.** Follow the chain W_{-1/2}, W_{-2/3}, W_{-3/4}, ... toward Y_{-1}'s touch point
+  0.291102 (touches 0.395551, 0.337523, 0.310444, 0.298839, 0.294110, 0.292248). The two tangency roots in ge at the
+  admissible xw are separated by 6.96e-2, 2.32e-2, 7.74e-3, 2.58e-3, 8.60e-4, 2.87e-4: **ratio exactly 1/3 per step**.
+  The configuration approaches a double root (fold) at the integer wall contact. This is why the 2-D scan missed roots
+  there, and it is the bifurcation structure a proof of S2c has to handle. On the generic interior nodes the roots are
+  transversal (the orchestrator's probe: slope ~5e-4 per unit xw at -4/5).
