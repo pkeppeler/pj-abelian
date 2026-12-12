@@ -624,5 +624,5 @@ margin. They should be separated by that exact line.
 Each subtree contact is within 2.17 (dX + dY) of S(a). Each subtree triangle has diam <= 4.34 (dX' + dY') <= 4.34 (dX + dY).
 So each subtree hexagon lies within 2.17 + 4.34 = 6.51 times (dX + dY) of S(a), and G(a, b) lies in the disc of radius
 6.51 (dX + dY) about S(a). The area bound of depth-d seam gaps becomes pi (6.51)^2 kappa^d (dX0 + dY0)^2 -> 0. Same
-conclusion; only the constant changes. Wall: the subtree hexagons lie within 2 Dw of (w_a, 0) by the same argument,
-since the contacts are in the box [w_a, w_b] x (0, Dw] and the triangle diameters are <= sqrt2 Dw.
+conclusion; only the constant changes. Wall: the subtree hexagons lie within 2 sqrt2 Dw = 2.83 Dw of (w_a, 0) by the same argument,
+since the contacts are in the box [w_a, w_b] x (0, Dw] and the triangle diameters are <= sqrt2 Dw, and the contact z_ab itself is within sqrt2 Dw of (w_a, 0).
