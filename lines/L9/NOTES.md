@@ -421,7 +421,7 @@ relatively open in Q cap Omega, and u* = F_j on D_j, satisfying:
   Q cap dOmega; or (P1b) max(2 xi(xi - 1), 2 eta(eta - 3/2)) <= u* <= 0 on Q. [sec. 4.12]
 * **P2 (C^1).** u* in C^1(Q cap Omega), with Du* continuous up to the axes xi = 1/2 and eta = 3/4 (inside Omega).
 * **P2-axis.** d_xi u* = 0 on {xi = 1/2} and d_eta u* = 0 on {eta = 3/4}. Sufficient: every piece whose closure meets
-  the axis is symmetric there (c = 0 and gx = -a/2, resp. ge = -(3/4) b'). Checked for Y0, P0, b (sec. 4.13).
+  the axis is symmetric there (c = 0 and gx = -a/2; for eta = 3/4: c = 0 and ge = -(3/4) b, b = the eta-eta coefficient). Checked for Y0, P0, b (sec. 4.13).
 * **P3 (Hessians on dGamma_3).** Each F_j is either a quadratic whose Hessian is on dGamma_3, certified by:
   an integer (a, b, c) with a + b = 3 (on dGamma by sec. 4.6 and 4.9); or diag(2,0) (sec. 4.5); or a Ford/packing
   centre m(C), C in the band packing (sec. 4.11, LPS Thm 1.2). Or D_j is an acute contact triangle and F_j is the LPS
