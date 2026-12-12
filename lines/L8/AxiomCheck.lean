@@ -96,6 +96,9 @@ import SandpileL8
 #print axioms SandpileL8.wall_recursion
 #print axioms SandpileL8.wall_unique
 #print axioms SandpileL8.levels_eq_lam
+#print axioms SandpileL8.sigma_closed
+#print axioms SandpileL8.cross_wall_IY
+#print axioms SandpileL8.mu_of_cross
 #print axioms SandpileL8.centre_closure
 #print axioms SandpileL8.centre_wall
 #print axioms SandpileL8.switch_ratio_of_seam

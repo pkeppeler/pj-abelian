@@ -533,6 +533,44 @@ theorem levels_eq_lam (X I J ell : ℕ → ℝ) (hX : ∀ n, 0 < X n) (h01 : ∀
   have h := wall_unique ell h01 (wall_recursion X I J ell hX h01 hstep hI hJ hwall) n
   exact ⟨h, by rw [h]; exact lam_cubic⟩
 
+/-! ## Closed-form mediant rule and the Y mode -/
+
+/-- **Mediant rule (L3c sec. 2).** At the fixed point `tL = tR = tau` the unique admissible mediant
+value `N/E` (`node_equation`) is `sigma(r) = tau^2 (r + tau + 1)/((r + tau)(tau^2 + tau + 1))`. -/
+theorem sigma_closed {r : ℝ} (hr : 0 < r) :
+    nodeN r tau tau / nodeE r tau tau
+      = tau ^ 2 * (r + tau + 1) / ((r + tau) * (tau ^ 2 + tau + 1)) := by
+  have ht := one_lt_tau
+  have hE := nodeE_pos hr (by linarith) (by linarith : (0:ℝ) ≤ tau)
+  have h2 : 0 < (r + tau) * (tau ^ 2 + tau + 1) := by positivity
+  rw [div_eq_div_iff hE.ne' h2.ne']
+  unfold nodeN nodeE
+  linear_combination (-(r + tau + 1) * (r * tau + r + tau)) * tau_root'
+
+/-- Cross wall `I_X I_Y = X Y` with `I_X = tau X` and `X > 0` gives `tau I_Y = Y`. -/
+theorem cross_wall_IY {X Y IX IY : ℝ} (hX : 0 < X) (hIX : IX = tau * X) (hcross : IX * IY = X * Y) :
+    tau * IY = Y := by
+  rw [hIX] at hcross
+  have : X * (tau * IY - Y) = 0 := by linear_combination hcross
+  have := (mul_eq_zero.1 this).resolve_left hX.ne'
+  linarith
+
+/-- **Y mode level ratio (L3c sec. 4), under separation (S5).** At consecutive integers, assume
+`tau I_Y = Y` (from `cross_wall_IY`), `Y(n+1) = m Y(n)`, `Y(n) > 0`, and that the unit interval adds the
+mirrored profile (mean `1/(1 + tau)`). Then `m = mu = 1/(tau^2 + tau + 1)`. -/
+theorem mu_of_cross {Y0 Y1 I0 I1 m : ℝ} (hY : 0 < Y0) (hstep : Y1 = m * Y0)
+    (hI : I0 = I1 + Y0 * (m + 1 / (1 + tau) * (1 - m)))
+    (hq0 : tau * I0 = Y0) (hq1 : tau * I1 = Y1) : m = mu := by
+  have ht := one_lt_tau
+  have h1 : (1 + tau) ≠ 0 := by linarith
+  have hθ : 1 / (1 + tau) * (1 + tau) = 1 := by field_simp
+  generalize 1 / (1 + tau) = θ at hI hθ
+  have key : Y0 * (m * (tau ^ 2 + tau + 1) - 1) = 0 := by
+    linear_combination (-(1 + tau)) * (-hq0 + tau * hI + hq1 + hstep) - tau * (1 - m) * Y0 * hθ
+  have := (mul_eq_zero.1 key).resolve_left hY.ne'
+  rw [mu_eq_inv, eq_div_iff (by nlinarith)]
+  linarith
+
 /-! ## Centre closure: the conditional switch-ratio theorem -/
 
 /-- **Centre closure (L7 Lemma 7, L3c sec. 5).** Hypotheses, all at `c = 0`, in the X/Y
