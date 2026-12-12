@@ -242,11 +242,12 @@ h^2 + beta^2 = 1/2 again.
 | 50 | 33 | | 0.67010 | 0.22549 | 0.49988 |
 | 100 | 67 | | 0.67081 | 0.22353 | 0.49996 |
 | 150 | 100 | 102 | 0.67087 | 0.22341 | 0.49997 |
-| 200 | 134 (cert. pending) | 136 | 0.67085 | 0.22349 | 0.49999 |
+| 200 | 134 | 136 | 0.67085 | 0.22349 | 0.49999 |
+| 300 | 201 | 204 | 0.67079 | 0.22368 | 0.50000 |
 
-(certificates: `kl_cert_*.json`; W = 300, 400, 600 appended below when done.)
+(certificates: `kl_cert_*.json`, all exact checks passed; W = 400, 600 appended below when done.)
 
-**Continuum K_L value: h_L = 0.67086 +/- 5e-5** (W = 100, 150, 200 agree; the discrete depth sits
+**Continuum K_L value: h_L = 0.6708 +/- 1e-4** (W = 100 ... 300 agree to 8e-5; the discrete depth sits
 ~1 row above the continuum free boundary). Hence **switch ratio >= 2 h_L = 1.3417**, versus 1.1814 from
 the obstacle problem and the measured 1.3629: the integrality relaxation closes 87% of the gap.
 What K_L ignores: the cross term (c free) and the smaller circles; its crease sits at beta_L = 0.2235
@@ -255,3 +256,32 @@ instead of the measured 0.1885, and h^2 + beta^2 = 1/2 converts that into the 0.
 Status of the claim: per-W bounds are proved (exact certificate). The limit statement
 liminf cap/W >= 0.67086 rests on the numerically observed convergence of the discrete K_L problems
 (a monotone, consistent scheme for the continuum Gamma_L problem), not on a proof.
+
+## 6. Summary: bracket on the switch ratio (cap/W -> 0.68147, ratio 1.3629 measured)
+
+| bound | cap/W | ratio | status |
+|---|---|---|---|
+| obstacle (Lap <= 3, v >= 0) | 0.5907 | 1.1814 | proved per W (certified W = 150..1200); limit numerical (converged 2e-5) |
+| **integrality K_L** (dxx + ceil dyy <= 3) | **0.6708** | **1.3417** | proved per W (certified W = 50..300); limit numerical (converged 1e-4) |
+| outer continuum relaxations of Gamma-bar | 0.6812-0.6814 | 1.3624-1.3628 | numerical lower bound for the continuum Gamma-bar problem |
+| measured | 0.68147 | 1.3629 | |
+| inner continuum (circles r >= 1/4, floor 0) | 0.6819 (R=4, N=160) | 1.3638 | numerical, R -> inf not reached |
+| integer-Hessian-only continuum | >= 0.686 | >= 1.372 | numerical |
+| explicit integer V (LB-R) | 0.7071 | 1.4142 | proved for all W |
+
+Best rigorous bracket: **1.3417 <= ratio <= 1.4142**, with the lower end proved at each certified W
+(cap(W) >= 101, 135, 202 rows at W = 150, 200, 300; measured 103, 137, 205) and its limit value
+resting on converged numerics of the K_L problem. Without that numerical step the fully proved
+statement is per-W only.
+
+What failed / open:
+* No explicit construction beats sqrt 2. Section 3.1 explains why simple ones cannot: min-gluing never
+  repairs a block's wall condition, and t = 3 integer pieces share no C^1 seams. The identity escapes through
+  the (0, 2, c) wall layer with continuously varying c (rational c needs periodic patterns), Y0 in a thin
+  wedge and Ford pieces around the crease (see the Hessian map at W = 1200: (0, 1.9, c) along the top,
+  (1, 2, 0) wedge, (2, 1, 0) below, Ford (1.25, 1, +-0.5) and (1.33, 0.75, +-0.5) at the sides).
+  A wall-layer block 3 C(y,2) + y Psi(x) with Psi concave integer is admissible (Lap <= 3) and vanishes on
+  the top sink, but it cannot be glued to the band block by min or by C^1 seams.
+* Continuum barrier (max of quadratics with Hessians outside Gamma-bar) cannot certify anything at all:
+  a single such piece either has a > 2 (then it cannot beat the band at the centre, given the side walls)
+  or b > 0 (then {q > band} is unbounded). The useful certificates are the non-quadratic ones of section 5.

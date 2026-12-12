@@ -1,1 +1,4 @@
 {'W': 200, 'res': 4.163336342344337e-16, 'centre_depth_rows': 134, 'max_depth_rows': 134, 'depth_frac': 0.6666666666666666, 'secs': 133.7}
+{'W': 300, 'res': 3.608224830031759e-16, 'centre_depth_rows': 201, 'max_depth_rows': 201, 'depth_frac': 0.6677740863787376, 'secs': 243.8}
+{'W': 200, 'certified': True, 'n_violations': 0, 'certified_depth_rows': 134}
+{'W': 300, 'certified': True, 'n_violations': 0, 'certified_depth_rows': 201}
