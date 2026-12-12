@@ -18,9 +18,9 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | b2ec588 merged (CI green): 189 theorems; sandpile_identity, burns_iff_fscFree, band_of_twos_iff hypothesis-free; caveat: abelian property not formalised; next: L10 Thm 2/3 algebra |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 7397c8a: K_L certificate stopped (not certified, ~1.33 sketched); now writing integrated conditional proof PROOF.md incl. LPS Cor 1.4 hypothesis check |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | bb52be4: PROOF.md first complete pass (A-D chain, open inputs O1-O4, citations C1-C4); updating for L10 Thm 4 / Lemma T |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 8fa99e6: Lam_Y != 0 proved (invariant Q -> Q tau^+-2); Y side = countably many 1-param families; Lemma T (G2c)+(S) => (G4); Prop K corners, P1a walls proved |
-| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 2d7eb7e: Theorem W (wall G2') proved exactly in Q(s) for contact triangles; extending to LPS hexagons Z; then P side, Y side |
+| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 18488b0: wall (Thm W) and P side certified for contact triangles; redoing both for LPS hexagons Z (L10 Thm 5), then Y side via (r, j) families |
 
 ---
 
