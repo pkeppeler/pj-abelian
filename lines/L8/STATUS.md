@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 124 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 154 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -58,6 +58,27 @@ Lean v4.21.0 release tarball was downloaded directly and linked with `elan toolc
 | `band_rows'`, `integrality_lemma'` | `band_rows` and the L6 integrality lemma with the LB-R hypothesis discharged |
 
 So the only remaining unformalized link in phase B is "`Ustar` = potential of the sandpile identity".
+
+### T4, the exact switch theorem (`SandpileL8/Switch.lean`): proved, unconditional (L9 NOTES secs. 1.2-1.4)
+
+| theorem | content |
+|---|---|
+| `vH_mem`, `vH_le`, `vH_off`, `lap_vH` | the odometer `vH = Ustar - B` lies in the half-strip class `HalfAdm` (data `g` on row 0, 0 on the sides, `>= 0`, `Lap <= 1`) |
+| `Ustar_symm`, `vH_symm` | reflection symmetry `y -> H+1-y` |
+| `vinf_le`, `vinf_attained`, `vinf_mem`, `vinf_off` | `vinf` (per-site minimum over `HalfAdm`) is the least element of the class |
+| `trunc_mem` | Lemma D: truncation at a zero row stays in the class |
+| `rowsZero_of_ybOK`, `exists_rowsZero`, `cap_spec`, `cap_min` | the cap `c(W)` (`capC`): last nonzero row of `vinf` |
+| `vinf_row_nonzero` | (D1) no zero row of `vinf` in `1..c` |
+| `cap_lt_zero_row` | (D2) a zero row `y0` of the odometer has `c <= y0 - 1` |
+| `vinf_le_vH` | Lemma E |
+| **`sum_formula`** | `H >= 2c+2` => `Ustar = B + vinf(y) + vinf(H+1-y)` on the grid (caps frozen) |
+| **`no_band_row`** | `H <= 2c+1` => no grid row has `Ustar = B` |
+| **`switch_iff`** | `W, H >= 1`: some row has `Ustar = B` **iff** `H >= 2c(W) + 2` |
+| **`band_row_iff`** | for `H >= 2c+2`, row `y` has `Ustar = B` iff `c+1 <= y <= H-c` |
+| `cap_lt_sqrt2` | `c(W) < (W+1)/sqrt 2 + 1` |
+
+Not yet formalized from L9 sec. 1.4: part (iii) (`e = 2` on rows `c+2..H-c-1`, row `c+1` has `e in {2,3}` with a 3).
+So "switch ratio = 2 lim c(W)/W" is a theorem about `Ustar`, and only the link `Ustar` = identity potential stays informal.
 
 Not formalized:
 * `Ustar` = potential of the sandpile identity. Sandpiles and recurrence are not defined here.
