@@ -88,10 +88,13 @@ nodes, (c)-(d) survive as long as the replaced sigma's stay in (0, 1): positivit
 * every leaf has dX >= 3.4e-12 > 0, dY >= 2.6e-12 > 0; leaf chord slopes in [-1.000000, 1.000000] (sharpness (e)).
 * The slope distribution concentrates at +-1 with depth. xi-weighted fraction of leaves with |slope| > 0.9:
   0.18 (depth 4), 0.50 (8), 0.69 (12), 0.81 (16); xi-weighted mean |slope|: 0.61, 0.78, 0.87, 0.92.
-  **Conjecture [open]: f' = +-1 a.e. in xi**, i.e. the measures dX and dY on c are mutually singular (Gibbs-type
+  **f' = +-1 a.e. in xi [proved, L12: lines/L12/NOTES.md sec. 4, d69fb3b]** (originally stated here as an open conjecture), i.e. the measures dX and dY on c are mutually singular (Gibbs-type
   measures of the Stern-Brocot tree with different weights sX(r) != sY(r)). If true, the seam is a 45-degree zigzag
   at every scale: locally along one of the two zero lines of P_c - Y_c. Not needed for Lemma R; relevant for the
-  shape of seam gaps (sec. 2).
+  shape of seam gaps (sec. 2). L12's proof: at every node the left child gets the fraction sX(r) >= tau^2/K > 1/2 of dX
+  and sY(r) <= (tau+1)/K < 1/2 of dY, so the martingale strong law gives disjoint carrying sets for dX and dY. L12 also
+  gives the closed form dX = X0 lam^n (1 - lam) lam^l mu^r (k_b + tau k_a)/(tau + 1) for every seam increment (mirror for
+  dY), checked by the orchestrator against the mediant rule on 24573 intervals to 1.8e-43.
 
 ## 2. Seam gaps  (task 2; scripts `l10core.py`, `gapgeom.py`, `contact_shape.py`, `tiling_check.py`, `delta_check.py`)
 
