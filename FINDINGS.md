@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:54Z (referee 3b, e560ee2): certificate audit. All 11 cert rows sound, no class A; two engine defects found and closed in rerun
+
+- Scope: every cert row of the Step D ledger. The audit checked object match, covering of real nodes, statement match, certifier soundness and the induction. Report: `docs/referee_3b.md`; scripts: `analysis/referee3b/`.
+- Independent mpmath model: the script objects match L10's definitions to <= 1e-46 at real nodes. Q = rho_0 tau^{2j} holds at 4092 nodes. The covering pieces and eps families cover every real node.
+- Mutation tests: 11 of 12 false variants are rejected (exit 1). The 12th is leftwall_beta3, which logs "False" but exits 0 (C1).
+- Direct tests on the real tree (120 digits, depth 8 plus deep corner paths): all S1-S4 margins are positive, and the S3 corner margin is ~0.019 r^2 as L10 12.4 predicts.
+- **B1** (engine): `certify.Cert.nonneg` loses the numerator's interior-zero flag, so "> 0" could be reported for a polynomial with an interior zero (shown on (s - 1/2)^2). It is sound for ">= 0". With the patch, all ten certify-based scripts give identical logs and the flag is never raised, so no row changes. The patch is not yet in L11's committed code.
+- **B2** (engine): the fan-validity test does not force winding 1 for the 8-vertex containers (explicit rational witness), and FII-Y's "strictly outside" certificates need winding 1.
+  - The fix is a three-arc test.
+  - With it, yside_hex and ystrict both pass (2272 relations; 96 strict relations).
+  - Every real octagon built at depth 7 is simple.
+  - So no row changes, but the committed scripts must adopt the test.
+- C items: leftwall_beta3 exit code (C1); two fan tests without the arc condition, true at those instances (C2); a vacuous log line (C3); stale docstrings (C4); Cert2 never subdivides in w, a completeness issue only (C5).
+- Not checked by 3b: H(r) and the 2.1 contact formula from first principles (Lean row H and written row P2a); fan winding where a vertex coincides with the fan centre (argued by continuity).
+- Observation for the written Y side: when parent and child Lam_Y have opposite signs, the shared ray is z_am -> c_a, not z_am -> c_m (393 of 2044 pairs). L10 is checking that no written step uses the P-side phrase on the Y side.
+- Routing: B1, B2, C2-C4 and the boundary-winding case to L11; C1 and the observation to L10. The orchestrator will rerun everything after the fixes.
+- Status: both halves of Step D have now passed independent referees. After the committed code adopts B1/B2 and the reruns are identical, the header can change from "complete modulo referee" to "complete; refereed", with the remaining trust assumptions listed.
+
 ## 2026-12-12 21:50Z (L12-lit 9e58055, round 2): what is new on the curve side, finally graded
 
 - (a) The Stern partial-sum position formula is KNOWN in substance.
