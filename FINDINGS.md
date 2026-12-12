@@ -2,6 +2,20 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L3c final): the seam system is solved; status of the chain
+
+L3c closed (summary at the top of `lines/L3c/NOTES.md`; proofs `prove_unique.py`, `prove_wall.py`).
+Given (H1) the brief's seam laws, (H2) X = S_xi + S_eta increasing in c with finite integrals, and
+(H3) separation as a selection rule for the asymmetric part:
+* **Proved:** tau unique at every Farey interval (r-independent contracting node map, arb-certified);
+  integer-level ratio map ell_{n-1} = psi(ell_n), psi(l) = (3 tau + 2)/(7 tau + 3 - (2 tau - 1) l), a Mobius
+  contraction on [0, 1] (psi' <= 0.1098), so lambda (root of 7l^3 - 10l^2 + 11l - 4) is forced at every level;
+  given H3, I_Y/Y = 1/tau and **mu = 1/(tau^2 + tau + 1)** = 0.176823; X(0) = (tau + 1)/(tau^2 + 1);
+  beta = (1 + 2 tau - tau^2)/(2(1 + tau^2)); ratio = real root of 13x^3 + 23x^2 - 21x - 47 = 1.362794140.
+* **Not proved:** H1 itself (fitted structure; L7 working on it), H3 (a discrete branch choice at 145/8191
+  near-degenerate nodes; effect on the ratio < 1e-8), the scaling limit U/(W+1)^2 -> continuum.
+* **Measured support:** 19 widths, pulls < 0.6 for lambda, tau, beta, mu/lambda, cap slope.
+
 ## 2026-12-12 (L3c): symmetric corner proved; coupled selection is a discrete branch choice
 
 * **Proved (given the seam laws; commit a50adcc, lines/L3c/NOTES.md sec. 8, prove_unique.py).** In the
