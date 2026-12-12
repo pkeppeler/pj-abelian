@@ -1,0 +1,46 @@
+[
+ {
+  "W": 150,
+  "cert_lap_ok": true,
+  "cert_bnd_ok": true,
+  "certified_depth": 88,
+  "obstacle_depth": 88,
+  "id_odometer_depth": 102,
+  "id_cap_rows": 103,
+  "id_odometer_depth_centre_col": 102,
+  "min_slack": 7
+ },
+ {
+  "W": 300,
+  "cert_lap_ok": true,
+  "cert_bnd_ok": true,
+  "certified_depth": 177,
+  "obstacle_depth": 177,
+  "id_odometer_depth": 204,
+  "id_cap_rows": 205,
+  "id_odometer_depth_centre_col": 204,
+  "min_slack": 7
+ },
+ {
+  "W": 600,
+  "cert_lap_ok": true,
+  "cert_bnd_ok": true,
+  "certified_depth": 354,
+  "obstacle_depth": 354,
+  "id_odometer_depth": 409,
+  "id_cap_rows": 410,
+  "id_odometer_depth_centre_col": 409,
+  "min_slack": 7
+ },
+ {
+  "W": 1200,
+  "cert_lap_ok": true,
+  "cert_bnd_ok": true,
+  "certified_depth": 708,
+  "obstacle_depth": 708,
+  "id_odometer_depth": 818,
+  "id_cap_rows": 819,
+  "id_odometer_depth_centre_col": 818,
+  "min_slack": 7
+ }
+]
