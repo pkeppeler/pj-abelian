@@ -1,0 +1,29 @@
+=== top wall vs seam-Y, n = m, m <= -2 (eps in [0, tau^-2]): child containers strictly off the line l
+  ok   wall left child: all vertices strictly on its side of l
+  ok   wall right child: all vertices strictly on its side of l
+  ok   Y left child: all vertices strictly on its side of l
+  ok   Y right child: all vertices strictly on its side of l
+=== top wall vs seam-Y, n = m = -1 (eps = 1): strict separations
+  ok   Y root octagon of [-1,0]: valid fan (exact)
+  ok   wall L child container strictly off every fan piece of the Y root octagon
+  ok   wall R child container strictly off every fan piece of the Y root octagon
+  ok   Y L child octagon: valid fan (exact)
+  ok   Y L child container strictly off the wall root container
+  ok   Y R child octagon: valid fan (exact)
+  ok   Y R child container strictly off the wall root container
+=== (Y m, wall m-1): line eta = S_eta(m)
+  ok   case 1: child wall heights sW Dw, (1-sW) Dw < Dw (so only the root wall contact reaches eta = Dw_(m-1))
+  ok   case 2: child wall heights sW Dw, (1-sW) Dw < Dw (so only the root wall contact reaches eta = Dw_(m-1))
+  root wall contact z_(m-1,m) = root Y contact of I_(m-1) (alpha_proof.py), strictly outside U(I_m) (yunit_contacts.py)
+=== left wall vs seam-P
+  ok   case 1: left-wall left child: all vertices strictly on its side of l
+  ok   case 1: left-wall right child: all vertices strictly on its side of l
+  ok   case 1: P left child: all vertices strictly on its side of l
+  ok   case 1: P right child: all vertices strictly on its side of l
+  ok   case 1: (P m, left wall m-1): Dv_(m-1) < S_xi(m) strictly (containers disjoint)
+  ok   case 2: left-wall left child: all vertices strictly on its side of l
+  ok   case 2: left-wall right child: all vertices strictly on its side of l
+  ok   case 2: P left child: all vertices strictly on its side of l
+  ok   case 2: P right child: all vertices strictly on its side of l
+  ok   case 2: (P m, left wall m-1): Dv_(m-1) < S_xi(m) strictly (containers disjoint)
+RESULT: ALL CHECKS PASSED

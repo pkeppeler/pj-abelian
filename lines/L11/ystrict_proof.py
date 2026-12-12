@@ -214,10 +214,11 @@ def q_curve(cQ):
     return (mk(d.get(0, {})), mk(d.get(1, {})))
 CURVES["LamR"] = lam_curve(1 - sXr, 1 - sYr, r / (1 + r))
 CURVES["Qlo"] = q_curve(RHO0 / t**2); CURVES["Q0"] = q_curve(RHO0); CURVES["Q1"] = q_curve(RHO0 * t**2); CURVES["Qhi"] = q_curve(RHO0 * t**4)
+CURVES["Qm2"] = q_curve(RHO0 / t**4); CURVES["Qm3"] = q_curve(RHO0 / t**6); CURVES["Q3"] = q_curve(RHO0 * t**6); CURVES["Q4"] = q_curve(RHO0 * t**8)
 CUBQ = 2 * tq**3 - tq**2 - 3 * tq - 2
 def tosym(p):
     return sum(sp.Rational(int(c.p), int(c.q)) * t**m[0] * s**m[1] * q**m[2] for m, c in zip(p.monoms(), p.coeffs()))
-ORDER = ["R4", "P4", "R3", "Qlo", "L4", "LamR", "P3", "R2", "Q0", "LamY", "L3", "P2", "Q1", "LamL", "R1", "L2", "Qhi", "P1", "L1"]
+ORDER = ["R4", "P4", "R3", "Qlo", "L4", "LamR", "P3", "R2", "Q0", "LamY", "L3", "P2", "Q1", "LamL", "R1", "L2", "Qhi", "P1", "Q3", "L1", "Q4"]
 for nm in ORDER:
     c0, c1 = CURVES[nm]
     ok, txt = C1.nonneg(tosym(c1)); sg = 1
@@ -382,14 +383,19 @@ def certify_relation(cands, k, s0=F(0), s1=F(1), w0=F(0), w1=F(1), depth=0):
 
 check(((CURVES["Qlo"][0] * CURVES["L4"][1] - CURVES["L4"][0] * CURVES["Qlo"][1]) % CUBQ).is_zero(),
       "curve Q = rho_0/tau^2 coincides exactly with curve L4 (B of the left child = S(m))  [observation]")
-# zero-width bands on the curves Q = rho_0 and Q = rho_0 tau^2
-iQ0 = len(BOUND); BOUND += [CURVES["Q0"], CURVES["Q0"]]
-iQ1 = len(BOUND); BOUND += [CURVES["Q1"], CURVES["Q1"]]
+for a_, b_ in (("Qm3", "R4"), ("Qm2", "P4")):
+    check(((CURVES[a_][0] * CURVES[b_][1] - CURVES[b_][0] * CURVES[a_][1]) % CUBQ).is_zero(),
+          f"curve {a_} (Q = rho_0 tau^(2j)) coincides exactly with transition curve {b_}  [observation]")
+# real parameter set (L10 Thm 4 and L10 NOTES 12.2): Q in {rho_0 tau^(2j)}. Pieces:
+#   j <= -3: the region Q <= rho_0 tau^-6 = band 0 (its top boundary is R4 = Qm3);
+#   j = -2, -1, 0, 1, 2, 3: the curves P4 (= Qm2), L4 (= Qlo), Q0, Q1, Qhi, Q3 (zero-width bands);
+#   j >= 4: the region Q >= rho_0 tau^8 = the last band [Q4, 1].
+# The excluded open pieces contain the non-real degenerate points (Lam_Y = 0 and the S3 corner Q = tau^(+-5)).
 ORD_IDX = {nm: i + 1 for i, nm in enumerate(ORDER)}
-ACTIVE = [(k, "2D") for k in range(0, ORD_IDX["Qlo"])] + [(k, "2D") for k in range(ORD_IDX["Qhi"], NB)] + \
-         [(iQ0, "curve Q = rho_0 (j = 0)"), (iQ1, "curve Q = rho_0 tau^2 (j = 1)")]
-log("Part 3 (strict): real parameter set = bands " + ", ".join(str(k) for k, _ in ACTIVE[:-2]) +
-    " (Q <= rho_0/tau^2 or Q >= rho_0 tau^4) and the two curves Q = rho_0, rho_0 tau^2")
+ACTIVE = [(0, "2D region j <= -3"), (NB - 1, "2D region j >= 4")]
+for nm, j in (("P4", -2), ("L4", -1), ("Q0", 0), ("Q1", 1), ("Qhi", 2), ("Q3", 3)):
+    i_ = len(BOUND); BOUND += [CURVES[nm], CURVES[nm]]; ACTIVE.append((i_, f"curve j = {j}"))
+log("Part 3 (strict): real parameter set = " + "; ".join(k for _, k in ACTIVE))
 
 def strict_ok(test, k, box, open_edges):
     bp = bpoly(test, k)

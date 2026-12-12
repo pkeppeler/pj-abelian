@@ -285,7 +285,7 @@ depths, and no seam point lies in the interior of any of them. NOT yet certified
 (1a) (closed disjointness for non-adjacent pairs, "intersection lies on the common tangent ray" for adjacent ones)
 and the side region (2) {eta < f(xi)}; nor (alpha_Y), (beta3) of L10's Lemma G.
 
-### 3.8 Contact injectivity (II) on the Y side  [partial: 106 of 108 relations]  (`ystrict_proof.py`, log `ystrict_proof.log`)
+### 3.8 Contact injectivity (II) on the Y side  [proved; see the update at the end of this section]  (`ystrict_proof.py`, log `ystrict_proof.log`)
 
 Route agreed with the orchestrator/L10: fills meet dZ only at their contacts, so interior-disjointness (3.7) plus
 (II) "contacts of distinct Farey pairs are distinct points" gives the fill-level statement. (II) follows from four
@@ -308,6 +308,16 @@ an asymptotic expansion in s at that corner, or replacing S3 for these two grand
 interior statement (e.g. at the great-grandparent).
 Unit intervals for (II): the three contacts of I_n are strictly inside the open 135-degree cone at S(-n-1) and
 strictly outside the closed one at S(-n) [num: margins 0.078, 0.0069]; not yet certified in the script.
+
+**Update (L10 NOTES 12.2/12.4).** The S3 degeneracy sits at Q = tau^(-5) (mirror tau^5), which is NOT real. The real
+set Q = rho_0 tau^(2j) is now split as: the 2D region j <= -3 (exactly band 0: the curve Q = rho_0 tau^-6 coincides
+with the transition curve R4, certified), the curves j = -2, ..., 3 (j = -2, -1 coincide exactly with P4, L4), and the
+2D region j >= 4 (Q >= rho_0 tau^8). Near r -> 0 on j <= -3 the grandchild contact is strictly inside U_mu, but at
+second order: about 0.019 s^2 from the edge c_b B, matching L10's exact a2(q) (cross(u, g - B) = a2 r^2 + O(r^3)).
+The strict criterion handles the exact s^2 factor (exactly vanishing edge coefficients at the non-real edge s = 0).
+**Result: all 96 strict relations S1-S4 certified on the real set** (802 polynomials, 806 cells, smallest certified
+coefficient 245.7). With the fill reduction this gives Y-side (II) and hence fill-level (1a)/(1b); also the inputs
+gating secs. 4.2 and 4.4 are now in place.
 
 ## 4. Lemma G items
 
@@ -362,3 +372,15 @@ exact endpoint signs. With the cone nesting of sec. 3.6/3.7 (U(I_m) in S(-n-1) +
 for m < n), no root contact of I_n lies in another unit container. Deeper contacts of I_n lie in the interior of a
 container inside U(I_n) by S3 (sec. 3.8), hence outside all other unit containers. So the unit-interval part of (II)
 holds once the two S3 corner relations are closed.
+
+### 4.5 Cross-family contact distinctness  [proved]  (`crosscontacts.py`, log)
+
+Containers of seam and wall families meet only on the separating lines of 4.3. Contacts on them:
+* vertical/horizontal strip lines: wall contacts lie strictly inside the open strips of their nodes (sec. 1.5);
+* (Y m, wall m-1), eta = S_eta(m): non-root wall contacts are strictly lower (heights contract by sW, 1 - sW < 1);
+  the root wall contact z_(m-1,m) equals the root Y contact of I_(m-1), strictly outside U(I_m) (4.4);
+* (Y m, wall m) and (P m, left wall m), the (1,1) line l through the shared contact: every vertex of both child
+  containers of either root lies strictly on its own side of l (all m via the eps-family; Y m = -1 by exact strict
+  separating lines between fan pieces), so only z_(m,m+1) is on l;
+* (P m, left wall m-1): Dv_(m-1) < S_xi(m) strictly, so those containers are disjoint.
+Hence contact points of different families coincide only at the shared z_(n,n+1).
