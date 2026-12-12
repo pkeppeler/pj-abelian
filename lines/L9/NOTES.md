@@ -192,7 +192,10 @@ on a bounded domain with explicit barriers it is short and self-contained. I cou
 is **my reconstruction, not theirs**; every step is written out below. External inputs: the Crandall-Ishii-Lions
 theorem of sums (User's Guide, Bull. AMS 1992, Lemma 3.1 and Theorem 3.2) and the textbook equivalence of test-function
 and semijet definitions [both standard, assumed]. Nothing from Pegden-Smart's Prop. 6 (the trace bounds) is needed.
-Status: **[proved] modulo those two standard citations**. Please scrutinise steps 2.3 and 2.4: they are where the
+Status: **[proved] modulo those two standard citations** (plus CIL Lemma 3.1, the penalisation lemma). An independent
+referee pass (subagent, 17:2xZ) found no fatal error; its fixable gaps (domain of the T4 identification in 2.7,
+monotone tail t, closed balls for the Hessian bounds, barrier constant, lattice rounding in the half-relaxed lemma)
+are fixed in this version. Please scrutinise steps 2.3 and 2.4: they are where the
 integer structure enters.
 
 ### 2.1 Gamma_3 and the equation  [proved]
@@ -226,7 +229,7 @@ So with xi_n = round(n xi)/n etc.:
 
     max(2 xi_n (xi_n - 1), 2 eta_n (eta_n - (H_n + 1)/n)) <= u_n(xi, eta) <= 0.
 
-Consequences: |u_n| <= C (C = max(1, rho^2)/2), and both half-relaxed limits (below) are 0 on dOmega.
+Consequences: |u_n| <= C (C = (rho + 1)^2/2, since (H_n + 1)/n <= rho + 1/n), and both half-relaxed limits (below) are 0 on dOmega.
 
 Half-relaxed limits on cl(Omega): u^*(zeta) = limsup_{n -> inf, zeta' -> zeta} u_n(zeta'),
 u_*(zeta) = liminf_{...}. u^* is usc, u_* is lsc, u_* <= u^*, and both vanish on dOmega by the barriers.
@@ -247,8 +250,9 @@ v(y) >= p.y + q_A(y) >= q_A(y) - sqrt2 |y| on Z^2. So v witnesses A in Gamma_3. 
 ### 2.4 Step 1: u_* is a supersolution  [proved]
 
 Let phi in C^2 touch u_* from below at x0 in Omega; WLOG strictly on cl B(x0, d0) contained in Omega (subtract
-|x - x0|^4). Put A = D^2 phi(x0), fix eps > 0, and d1 <= d0/2 with |D^2 phi - A| <= eps on B(x0, 2 d1).
-Standard half-relaxed-limit lemma (proof: take zeta_k -> x0, n_k with u_{n_k}(zeta_k) -> u_*(x0); minimise
+|x - x0|^4). Put A = D^2 phi(x0), fix eps > 0, and d1 <= d0/2 with |D^2 phi - A| <= eps on cl B(x0, 2 d1) (inside cl B(x0, d0)).
+Standard half-relaxed-limit lemma (proof: note u_n(x/n) = n^-2 U(x) exactly at lattice points; take zeta_k -> x0, n_k with u_{n_k}(zeta_k) -> u_*(x0) and
+compare with the lattice point round(n_k zeta_k), where phi differs by o(1); minimise
 D_k(x) := U_{n_k}(x) - n_k^2 phi(x/n_k) over Z^2 cap cl B(n_k x0, d0 n_k); any limit point of the minimisers divided by
 n_k is a minimum point of u_* - phi on the ball, hence x0 by strictness): there are n = n_k -> inf and minimisers x_k
 with x_k/n -> x0. For |y| <= d1 n and k large (|x_k/n - x0| <= d1), Taylor with mean-value remainder gives
@@ -260,8 +264,9 @@ Lap v_k <= 3 on B_{d1 n} (those points are in G_n). Lemma L: A - eps I in Gamma_
 
 Let phi touch u^* from above at x0 in Omega, strictly on cl B(x0, d0) in Omega, A = D^2 phi(x0), and suppose
 A in int Gamma_3. Pick eps > 0 with A + 2 eps I in Gamma_3 and a witness w: Lap w <= 3 on Z^2,
-w(y) >= q_{A + 2eps I}(y) - t(|y|)|y|^2 with t(r) -> 0 as r -> inf. Pick d <= d0 with |D^2 phi - A| <= eps on
-B(x0, 2d), and eta := (u^* - phi)(x0) - max_{d/2 <= |z - x0| <= d} (u^* - phi)(z) > 0 (strict max, usc, compact annulus).
+w(y) >= q_{A + 2eps I}(y) - t(|y|)|y|^2, where t(r) := sup_{|y| >= r} max(0, (q_{A+2epsI}(y) - w(y))/|y|^2) is
+nonincreasing and -> 0 (witness condition). Pick d <= d0 with |D^2 phi - A| <= eps on
+cl B(x0, d) (the Taylor segments below stay in it), and eta := (u^* - phi)(x0) - max_{d/2 <= |z - x0| <= d} (u^* - phi)(z) > 0 (strict max, usc, compact annulus).
 Half-relaxed lemma (as in 2.4, with max): n = n_k -> inf, maximisers x_k of D_k over Z^2 cap cl B(n x0, d n),
 x_k/n -> x0, D_k(x_k)/n^2 -> (u^* - phi)(x0), and (usc of limsup*) for k large D_k(x) <= D_k(x_k) - eta n^2/2 on the
 lattice annulus An_k = {x: d n/2 <= |x - n x0| <= d n}; also |x_k - n x0| <= d n/4.
@@ -311,8 +316,9 @@ and nothing about which explicit function u is. That is T2 (L6).
 ### 2.7 Half-strip (cap) version  [proved]
 
 Let v_inf be as in sec. 1 and v-hat_n(xi, eta) := n^-2 v_inf(round(n xi), round(n eta)), n = W + 1. Take rho = 3/2.
-For n >= 35, 2c + 2 <= 2 yb <= sqrt2 n + 2 <= H_n (sec. 1, yb the LB-R depth), so by T4, v_inf = U_n - B on rows
-y <= H_n/2. Hence, by T1,
+For n >= 35, 2c + 2 <= 2 yb <= sqrt2 n + 2 <= H_n (sec. 1, yb the LB-R depth), so by T4(i), v_inf = U_n - B on rows
+y <= H_n - c (there v_inf(x, H_n + 1 - y) = 0, and both sides vanish on rows c + 1..H_n - c). Since
+H_n - c >= (3/2 - 1/sqrt2) n - 2 > 3n/4 + 1 for n large, this covers eta <= 3/4. Hence, by T1,
 
     v-hat_n -> vbar := u_{3/2} - xi(xi - 1)   uniformly on [0, 1] x [0, 3/4],
 
@@ -338,6 +344,11 @@ Status: **[proved] given T1** (sec. 2). No nondegeneracy estimate and no Kaiser-
 discrete exactness of the band comes from a one-line barrier (Lemma 3.1), the same LB-R parabola that gives the
 sqrt2 bound, re-applied below an arbitrary row. **The numerical value h_inf = 0.681397... is [assumed]: it is T2
 (L6), i.e. that the closed-form u* is the viscosity solution and that u* - b vanishes exactly on eta >= h.**
+
+What T2 must supply for the value: only that the top of the support of u* - b is the line eta = h, i.e.
+u* - b = 0 for eta >= h and u* - b is not identically 0 on rows arbitrarily close to h from above in the cap (e.g.
+the centre column profile (h - eta)^2/2 on the P0 stretch). This is slightly weaker than strict positivity of u* - b in
+the whole cap.
 
 ### 3.1 Lemma (barrier below any row)  [proved]
 
