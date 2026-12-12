@@ -1,0 +1,101 @@
+A. Seam chains near S(x): hexagon vertices of chain triple j, as seen from S(x): (min dist, max dist, angle range in deg).
+   Angles atan2(d eta, d xi), eta pointing down (toward the band). Horizontal = 0 / +-180, vertical = +-90.
+ Y chain of -1/2 toward 0:
+    j= 1: dist [2.12e-02, 5.17e-02] ratio     2.44; angle [ -34.868,   14.751]
+    j= 2: dist [3.65e-02, 4.14e-02] ratio     1.13; angle [  13.269,   20.582]
+    j= 4: dist [1.64e-02, 2.57e-02] ratio     1.57; angle [   9.312,   34.086]
+    j= 8: dist [2.00e-03, 3.52e-03] ratio     1.76; angle [   5.664,   34.050]
+    j=16: dist [1.91e-05, 3.55e-05] ratio     1.86; angle [   3.165,   33.232]
+    j=30: dist [3.57e-09, 6.83e-09] ratio     1.91; angle [   1.785,   32.803]
+ Y chain of -1/2 toward -1:
+    j= 1: dist [1.74e-02, 6.20e-02] ratio     3.57; angle [-148.010,  170.106]
+    j= 2: dist [2.14e-02, 2.64e-02] ratio     1.24; angle [ 167.145,  178.728]
+    j= 4: dist [1.26e-02, 1.93e-02] ratio     1.54; angle [ 146.903,  170.705]
+    j= 8: dist [1.55e-03, 2.72e-03] ratio     1.76; angle [ 145.961,  174.336]
+    j=16: dist [1.48e-05, 2.75e-05] ratio     1.86; angle [ 146.768,  176.835]
+    j=30: dist [2.77e-09, 5.28e-09] ratio     1.91; angle [ 147.196,  178.215]
+ Y chain of -1 toward 0:
+    j= 1: dist [1.76e-01, 1.97e-01] ratio     1.12; angle [  14.967,   21.751]
+    j= 2: dist [1.27e-01, 1.78e-01] ratio     1.40; angle [  12.185,   32.287]
+    j= 4: dist [5.06e-02, 8.23e-02] ratio     1.63; angle [   8.631,   34.726]
+    j= 8: dist [5.93e-03, 1.05e-02] ratio     1.77; angle [   5.398,   33.969]
+    j=16: dist [5.55e-05, 1.03e-04] ratio     1.86; angle [   3.080,   33.205]
+    j=30: dist [1.03e-08, 1.96e-08] ratio     1.91; angle [   1.758,   32.795]
+ Y chain of -1 toward -2:
+    j= 1: dist [1.10e-02, 3.83e-02] ratio     3.49; angle [-140.458,  170.886]
+    j= 2: dist [1.16e-02, 1.46e-02] ratio     1.26; angle [-178.956,  176.200]
+    j= 4: dist [6.78e-03, 1.06e-02] ratio     1.56; angle [ 147.177,  171.397]
+    j= 8: dist [8.12e-04, 1.44e-03] ratio     1.77; angle [ 146.054,  174.602]
+    j=16: dist [7.60e-06, 1.41e-05] ratio     1.86; angle [ 146.795,  176.920]
+    j=30: dist [1.40e-09, 2.69e-09] ratio     1.91; angle [ 147.205,  178.242]
+ Y chain of -2/3 toward -1/2:
+    j= 1: dist [4.44e-02, 4.94e-02] ratio     1.11; angle [  16.356,   22.732]
+    j= 2: dist [3.25e-02, 4.50e-02] ratio     1.39; angle [  13.099,   32.709]
+    j= 4: dist [1.33e-02, 2.13e-02] ratio     1.61; angle [   9.083,   34.907]
+    j= 8: dist [1.59e-03, 2.80e-03] ratio     1.76; angle [   5.572,   34.029]
+    j=16: dist [1.50e-05, 2.79e-05] ratio     1.86; angle [   3.136,   33.223]
+    j=30: dist [2.80e-09, 5.35e-09] ratio     1.91; angle [   1.776,   32.803]
+ P chain of -1/2 toward 0:
+    j= 1: dist [8.32e-02, 1.61e-01] ratio     1.94; angle [  29.051,   70.430]
+    j= 2: dist [4.71e-02, 8.32e-02] ratio     1.77; angle [  43.532,   75.854]
+    j= 4: dist [1.69e-02, 2.81e-02] ratio     1.66; angle [  53.281,   80.642]
+    j= 8: dist [2.00e-03, 3.52e-03] ratio     1.76; angle [  55.915,   84.336]
+    j=16: dist [1.91e-05, 3.55e-05] ratio     1.86; angle [  56.768,   86.835]
+    j=30: dist [3.57e-09, 6.83e-09] ratio     1.91; angle [  57.196,   88.215]
+ P chain of -1/2 toward -1:
+    j= 1: dist [7.53e-02, 1.65e-01] ratio     2.19; angle [ 110.254,  156.543]
+    j= 2: dist [3.92e-02, 7.53e-02] ratio     1.92; angle [ 104.360,  140.292]
+    j= 4: dist [1.32e-02, 2.24e-02] ratio     1.69; angle [  99.373,  127.503]
+    j= 8: dist [1.55e-03, 2.73e-03] ratio     1.76; angle [  95.664,  124.096]
+    j=16: dist [1.48e-05, 2.75e-05] ratio     1.86; angle [  93.165,  123.232]
+    j=30: dist [2.77e-09, 5.28e-09] ratio     1.91; angle [  91.785,  122.804]
+ P chain of -1 toward 0:
+    j= 1: dist [2.26e-01, 3.82e-01] ratio     1.69; angle [  42.082,   73.913]
+    j= 2: dist [1.38e-01, 2.26e-01] ratio     1.64; angle [  49.667,   77.578]
+    j= 4: dist [5.11e-02, 8.49e-02] ratio     1.66; angle [  54.384,   81.356]
+    j= 8: dist [5.93e-03, 1.05e-02] ratio     1.77; angle [  56.020,   84.602]
+    j=16: dist [5.55e-05, 1.03e-04] ratio     1.86; angle [  56.795,   86.920]
+    j=30: dist [1.03e-08, 1.96e-08] ratio     1.91; angle [  57.205,   88.242]
+ P chain of -1 toward -2:
+    j= 1: dist [4.38e-02, 1.02e-01] ratio     2.33; angle [ 107.303,  152.062]
+    j= 2: dist [2.19e-02, 4.38e-02] ratio     2.00; angle [ 102.787,  139.072]
+    j= 4: dist [7.14e-03, 1.23e-02] ratio     1.72; angle [  98.670,  127.208]
+    j= 8: dist [8.12e-04, 1.44e-03] ratio     1.77; angle [  95.398,  124.003]
+    j=16: dist [7.60e-06, 1.41e-05] ratio     1.86; angle [  93.080,  123.205]
+    j=30: dist [1.40e-09, 2.69e-09] ratio     1.91; angle [  91.758,  122.795]
+ P chain of -2/3 toward -1/2:
+    j= 1: dist [5.64e-02, 9.27e-02] ratio     1.65; angle [  40.717,   72.304]
+    j= 2: dist [3.54e-02, 5.68e-02] ratio     1.60; angle [  49.159,   76.628]
+    j= 4: dist [1.34e-02, 2.20e-02] ratio     1.64; angle [  54.201,   80.902]
+    j= 8: dist [1.59e-03, 2.80e-03] ratio     1.76; angle [  55.959,   84.428]
+    j=16: dist [1.50e-05, 2.79e-05] ratio     1.86; angle [  56.777,   86.864]
+    j=30: dist [2.80e-09, 5.35e-09] ratio     1.91; angle [  57.199,   88.224]
+ (check: max relative error of closed-form z_am, z_mb vs l10core.gap so far: 5.7e-05)
+
+B. At integer S(n): angular ranges of Y_n's chain toward n-1 (cut (c)) and toward n+1 (cut (a)), all j <= 30.
+ n=-1: toward n+1: angle in [1.76, 34.73]; toward n-1 (raw atan2, may wrap): mins -178.96, maxs 178.24; deep tail j>=15 toward n-1: [146.739, 178.242], toward n+1: [1.758, 33.261]
+ n=-2: toward n+1: angle in [1.76, 35.36]; toward n-1 (raw atan2, may wrap): mins -175.36, maxs 178.86; deep tail j>=15 toward n-1: [146.739, 178.242], toward n+1: [1.758, 33.261]
+ n=-3: toward n+1: angle in [1.76, 37.00]; toward n-1 (raw atan2, may wrap): mins -179.10, maxs 179.23; deep tail j>=15 toward n-1: [146.739, 178.242], toward n+1: [1.758, 33.261]
+
+C. Corner localisation: level n = unit interval [n, n+1]; all hexagons of depth <= 8, both seam sides.
+ n= -1: dist from corner in [2.603e-01, 6.169e-01];  /lam^k: [0.2603, 0.6169]
+ n= -2: dist from corner in [1.342e-01, 2.912e-01];  /lam^k: [0.2580, 0.5600]
+ n= -3: dist from corner in [6.972e-02, 1.462e-01];  /lam^k: [0.2579, 0.5408]
+ n= -4: dist from corner in [3.625e-02, 7.511e-02];  /lam^k: [0.2579, 0.5343]
+ n= -5: dist from corner in [1.885e-02, 3.889e-02];  /lam^k: [0.2579, 0.5321]
+ n= -6: dist from corner in [9.801e-03, 2.019e-02];  /lam^k: [0.2579, 0.5314]
+ n= -7: dist from corner in [5.096e-03, 1.050e-02];  /lam^k: [0.2579, 0.5311]
+ n= -8: dist from corner in [2.650e-03, 5.456e-03];  /lam^k: [0.2579, 0.5310]
+ n= -9: dist from corner in [1.378e-03, 2.837e-03];  /lam^k: [0.2579, 0.5310]
+ n=-10: dist from corner in [7.164e-04, 1.475e-03];  /lam^k: [0.2579, 0.5310]
+
+D. (G3): max over nodes [a,b] (depth <= 7 in [-1,0] and [-2,-1]) and all subtree hexagon vertices of |p - S(a)|/(dX+dY).
+ Y: max ratio 0.8750 at node (Fraction(-13, 7), Fraction(-11, 6)), sub-node (Fraction(-13, 7), Fraction(-11, 6))  (claimed bound 6.51)
+ P: max ratio 0.8855 at node (Fraction(-20, 11), Fraction(-9, 5)), sub-node (Fraction(-20, 11), Fraction(-9, 5))  (claimed bound 6.51)
+
+E. Local picture at z_am (9.1, 11.4): for every node of depth <= 7 in [-1,0] and [-2,-1], Y and P sides.
+   'same side of l_a' = fill(a,m,b)'s hexagon and the chain hexagon fill(a,a(+)m,m) on the same closed side of the
+   tangent line l_a = line(z_am, c_a); child-cusp expected iff sign Lam_Y equal in the two gaps.
+ Y: 254 nodes; parent-cusp (hexagons on opposite sides of l_a) at 34; each hexagon strictly on one side and pattern = sign rule at 254/254; exceptions []
+ P: 254 nodes; parent-cusp (hexagons on opposite sides of l_a) at 0; each hexagon strictly on one side and pattern = sign rule at 254/254; exceptions []
+ (final check: max relative error of closed-form z_am, z_mb vs l10core.gap: 1.3e-04)
