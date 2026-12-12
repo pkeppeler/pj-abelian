@@ -46,7 +46,7 @@ def fit_cells(U, ys, xs, Hs, m, pinv=None):
     per = np.bincount(cls, rest - gx*X - gy*Y, k)/cn
     res = rest - gx*X - gy*Y - per[cls]
     return gx, gy, per, present, res
-def piece(F, Hs, m, pinv=None, seed=None, minanchors=1, grow=True, maxcells=4_000_000):
+def piece(F, Hs, m, pinv=None, seed=None, minanchors=1, grow=True, maxcells=4_000_000, keep=False):
     """Find the largest exact piece with Hessian Hs (box/period m). Returns dict or None."""
     U, L = F.U, F.L
     anc = F.candidates(Hs, m)
@@ -84,4 +84,4 @@ def piece(F, Hs, m, pinv=None, seed=None, minanchors=1, grow=True, maxcells=4_00
     pm = per.mean()
     return dict(ok=True, A=np.array([[a, c], [c, b]]), g=np.array([gx, gy])/L, r=pm/L**2, cells=int(core.sum()),
                 maxres=float(np.abs(res).max()), ncomp=comps, bbox=(int(ys.min()), int(ys.max()), int(xs.min()), int(xs.max())),
-                peramp=float(per.max()-per.min()))
+                peramp=float(per.max()-per.min()), cells_yx=(ys, xs) if keep else None)
