@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 19:18Z (L11 check, orchestrator confirm): L10's per-interval diagonal strip for Y is false; the unit-interval version holds numerically
+- L10's (gamma_Y) note said every Y hexagon of a Farey interval [a,b] lies in X(a) < xi + eta < X(b). L11 found this false (1475 of 2046 hexagons leave, depth 10).
+- Orchestrator confirmation with an independent code path (the referee's builder): depth 7 on [-1,0], 80 of 127 Y hexagons leave their own strip. Example (-2, -5/3, -3/2): X(a) = 0.18626, X(b) = 0.30861, and the hexagon reaches 0.31638. This matches L11's numbers.
+- At the unit-interval level the strip holds numerically. At depth 7, [-1,0] gives xi + eta in [0.36958, 0.68775], inside (0.35822, 0.68894). [-2,-1] gives [0.19217, 0.35822], which reaches X(-1) only in the accumulation limit at S(-1).
+- The xi slab does NOT separate Y hexagons across unit intervals: [-2,-1] reaches xi = 0.224, beyond S_xi(-1) = 0.207.
+- Consequences:
+  - (gamma_Y) must use the unit-level strip or L11's 135-degree cone argument.
+  - Y child separation comes from L11's non-convex containers, not from a strip.
+  - L10 is restating this and rechecking the rest of the input list against the code path it will cite. Nothing marked proved is affected.
+- L11 Y side for Z: octagon containers work numerically on the whole (s, q) square. The exact run needs 16 bands, because the children's Lam_Y = 0 curves matter for octagons. WIP 1ca67e1.
+
 ## 2026-12-12 19:17Z (L10 message, L9 71ae069/a1715f3): Lemma G's exact input list; L9 PROOF revised
 - L10 fixed the input list of Lemma G, the global assembly. The write-up will be NOTES sec. 11; not yet pushed.
 - Proved by L10, no certificate needed:
