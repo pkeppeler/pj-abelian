@@ -201,3 +201,17 @@ offset ~0.7 cell lower than even W (the centre defect cross), so fit XL = x0 W1 
 * single offset: 0.291555 +- 0.000089 (W >= 1000), 0.291661 +- 0.000123 (W >= 2000)
 Model 1/(2 tau) = 0.2915782 is within 0.6 / 1.1 sigma. (Errors are LSQ statistical only; the residual
 pattern is quasi-random at the 0.3-cell level, slow finite-size drifts are not excluded.)
+
+## 8. The ratio is the same at every level and every rho (M)
+
+`seam_vs_rho.py` (W = 2400 and 4800 sweeps), at each integer c the two mode ratios:
+
+W = 4800, rho = 1.0, 1.1, 1.167, 1.233, 1.3, 1.333, 1.35:
+* c = -1: S_+/int S_+ = 0.5819 0.5826 0.5819 0.5821 0.5824 0.5822 0.5821;  S_-/int S_- = 1.714 1.729 1.717 1.711 1.711 1.711
+* c = -2: S_+/int S_+ = 0.5797 0.5811 0.5807 0.5825 0.5814 0.5826 0.5816;  S_-/int S_- = 1.62 1.83 1.72 1.77 1.72 1.77
+* c = -3: S_+/int S_+ = 0.5793 0.5805 0.5800 0.5803 0.5799 0.5807 0.5821
+* c = 0 (pillar corner): S_+/int S_+ = 2 x0 = 0.5830 (squares), all rho.
+W = 2400 gives the same pattern (c = -1: 0.5808 - 0.5826).
+Model: 1/tau = 0.583158 and tau = 1.714806. So at every wall level the symmetric ratio is 1/tau, independent
+of rho (decoupling), and the antisymmetric ratio is tau (forced by the wall law int S_+ int S_- = S_+ S_-).
+Deeper levels sit ~0.1-0.3% low (fewer cells per level: ~370 cells at c = -2, W = 4800).
