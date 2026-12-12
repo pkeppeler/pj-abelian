@@ -228,25 +228,41 @@ Notation:
     c_b = (r, -1), scaled and translated by the node's (dX, dY) data (Lam_P for P, Lam_Y for Y, Dw for walls).
 * f: the seam graph (L10 Thm 1).
 
-**Statement (G2c-side).** For each of the four families F in {seam-P, seam-Y, top wall, left wall}:
-1. (disjointness) for distinct Farey triples t != t' of F (any unit intervals, any depths), Z(t) cap Z(t') is empty
-   if t and t' share no contact point, and equals that single point if they share one (fill(a, m, b) shares z_ab with
-   its parent triple, z_am with (a, a (+) m, m) and z_mb with (m, m (+) b, b); no other pairs share a contact);
-2. (side) every Z(t) lies in the open region of its family:
-   * seam-P: {0 < xi < 1/2, eta > f(xi)} (below the seam, eta down);
-   * seam-Y: {0 < xi < 1/2, 0 < eta < f(xi)};
-   * top wall: {eta > 0};
-   * left wall: {xi > 0}.
+**Statement (G2c-side)** (corrected 18:29Z: closed hexagons of adjacent triples can share a boundary SEGMENT on the
+common ray, e.g. Z(-1,-1/2,0) and its left chain child share 0.037 of edge at hexagon size 0.13; this is forced by the
+adjacent right-angle sectors of L10 9.1). For each of the four families F in {seam-P, seam-Y, top wall, left wall}:
+* (1a) if Farey triples t != t' of F share no contact point, then Z(t) and Z(t') are disjoint as closed sets (any unit
+  intervals, any depths). The only sharing pairs are fill(a, m, b) with its parent (at z_ab), with (a, a (+) m, m)
+  (at z_am) and with (m, m (+) b, b) (at z_mb).
+* (1b) if t, t' share the contact z, then int Z(t) and int Z(t') are disjoint, and Z(t) cap Z(t') lies on the common
+  tangent line L_z through z (the shared ray of L10 9.1).
+* (2) every Z(t) lies in the open region of its family:
+  * seam-P: {0 < xi < 1/2, eta > f(xi)} (below the seam, eta down);
+  * seam-Y: {0 < xi < 1/2, 0 < eta < f(xi)};
+  * top wall: {eta > 0};
+  * left wall: {xi > 0}.
 
-   (Hexagons touching the seam or wall at a vertex would violate "strictly". Contacts are strictly inside, cusps sit at
-   seam points or wall touches, and those are not hexagon points.)
+**From hexagons to fills (the form Lemma T uses: closed fill regions meet only at shared contacts)** [proved, given
+(1a), (1b), C1(b), C1(d)]. Fills lie in their hexagons (C1(d)), so (1a) gives disjoint fills when there is no shared
+contact. Shared contact z:
+* Z(t) is convex with a corner at z, one of whose edges lies on L_z (the right-angle sector with a side on the shared
+  ray, L10 9.1). So Z(t), and hence fill(t), lies in a closed half-plane of L_z; likewise for t'. By (1b),
+  fill(t) cap fill(t') lies in L_z.
+* fill(t) cap L_z is a convex set (a segment) containing z. It lies in the boundary of fill(t), since fill(t) is on
+  one side of L_z.
+* If it contained a point p != z, the boundary of fill(t) would contain the straight segment [z, p], i.e. the
+  boundary arc leaving z along L_z would contain a line segment. That arc is an Apollonian curve with strictly
+  monotone tangent angle (C1(b), LPS Thm 5.5), so it meets its tangent line L_z only at z. Contradiction.
+* So fill(t) cap L_z = {z}, and fill(t) cap fill(t') = {z}.
 
 Checks when L11's statement arrives:
 * it is about the hexagons Z, not the contact triangles;
 * it covers all depths and all unit intervals [n, n+1] (cross-interval disjointness included, as in Theorem W's strip
   argument);
 * both seam sides, with the Y side for all j in Q = rho_0 tau^{2j} (both signs of Lam_Y);
-* the "only at shared contacts" clause is in closed form (meeting exactly in the contact, not just disjoint interiors);
+* the hexagon clauses are (1a) closed disjointness without a shared contact and (1b) disjoint interiors plus
+  intersection on L_z with a shared contact. Do not ask for "meet only at the contact": that is false for hexagons. The
+  fill-level statement follows by the strict-convexity step above;
 * "strictly on its side" is open-region containment.
 
 **Cited (published, used as stated; we have the orchestrator's reading of the PDFs, not our own):**
