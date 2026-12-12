@@ -1,0 +1,5 @@
+T1 synthetic tree depth 4: max |log t/tau| in tree 0.60; recovered all t to 1.3e-15 (log), rho to 8.5e-15
+T1 synthetic tree depth 4: max |log t/tau| in tree 0.48; recovered all t to 1.0e-15 (log), rho to 7.5e-15
+T1 synthetic tree depth 3: max |log t/tau| in tree 0.34; recovered all t to 6.7e-16 (log), rho to 4.6e-15
+T2 constructed constant-tau function (depth 20): 255 Farey pairs, max |t/tau - 1| = 6.9e-04, max law residual = 3.5e-04
+T3 pipeline with tau leaves: beta 0.1889392312 (legacy 0.1889392312), ratio 1.3627941399 (legacy 1.3627941399), h^2+beta^2-1/2 = 1.1e-16

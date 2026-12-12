@@ -1,0 +1,9 @@
+N 20 start 1.3000 leaf    1.5: beta 0.188939241465 (+1.0e-08) ratio 1.3627941342 it 3 ok True 6s
+N 20 start 1.3000 leaf random: beta 0.188939222566 (-8.6e-09) ratio 1.3627941447 it 3 ok True 21s
+N 20 start 1.7148 leaf    1.5: beta 0.188939241465 (+1.0e-08) ratio 1.3627941342 it 3 ok True 5s
+N 20 start 1.7148 leaf random: beta 0.188939222566 (-8.6e-09) ratio 1.3627941447 it 3 ok True 6s
+N 20 start 2.5000 leaf    1.5: beta 0.188939241465 (+1.0e-08) ratio 1.3627941342 it 3 ok True 38s
+N 20 start 2.5000 leaf random: beta 0.188939222566 (-8.6e-09) ratio 1.3627941447 it 3 ok True 33s
+N 30 start 1.3000 leaf    1.5: beta 0.188939241465 (+1.0e-08) ratio 1.3627941342 it 3 ok True 8s
+N 30 start 1.3000 leaf random: beta 0.188939222566 (-8.6e-09) ratio 1.3627941447 it 3 ok True 23s
+N 30 start 1.7148 leaf    1.5: beta 0.188939241465 (+1.0e-08) ratio 1.3627941342 it 3 ok True 9s

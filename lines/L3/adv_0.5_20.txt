@@ -1,0 +1,2 @@
+leaves in [0.5,20.0] rho 0.10 depth 2: max |log t_root/tau| sampled 6.015e-02, adversarial 2.414e-02, leaf sets with a non-admissible node 5
+leaves in [0.5,20.0] rho 0.10 depth 4: max |log t_root/tau| sampled 2.049e-03, adversarial 4.025e-03, leaf sets with a non-admissible node 5
