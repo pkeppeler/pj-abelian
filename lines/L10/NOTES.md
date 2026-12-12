@@ -275,3 +275,93 @@ wall), the acute gap (W_a, W_m, W_b) (LPS), and G_W(a, m), G_W(m, b).
   D W_a = (0, psi(w_a)) at (w_a, 0)): u* = O(Dw) on G_W(a, b), so u* -> 0 at the wall. Du* on G_W(a, b) is within O(Dw) of (0, c w + g_c)|_{c = a}: Du* extends
   continuously to the wall with Du* = (0, psi(xi)), psi(w_c) = c w_c + g_c. This is the continuum version of the data's
   boundary layer u = eta^2 + eta psi(xi) (L6 7.2).
+
+## 4. Lemma R / Theorem V hypotheses for the assembled u*  (task 4)
+
+Domain: Omega = (0, 1) x (0, 3/2); everything below is for the top-left quadrant Q = (0, 1/2) x (0, 3/4) and extends
+by the reflections xi -> 1 - xi, eta -> 3/2 - eta (all c = 0 pieces and the band are invariant; sec. 4.3).
+
+### 4.1 The decomposition
+
+Pieces (all Hessians on dGamma_3 a.e. where they are used):
+* seam families P_c, Y_c (c rational <= 0), from sec. 1-2; degenerate q_c only on the seam (measure 0);
+* top-wall family W_c (c rational in (n, n+1), n <= -1) and left-wall family (Hessian (2, 1/k^2, c)), sec. 3;
+  degenerate l_c only on the walls;
+* LPS gasket pieces inside every acute contact triangle (four kinds: seam P side, seam Y side, top wall, left wall);
+* the band b = xi(xi - 1) on eta > h.
+
+Open sets D_j:
+* the open patches of the Ford pieces P_c, Y_c, W_c, W^L_c (curvilinear triangles; vertices: two Farey contacts and
+  the seam point S(c) or wall touch; the integer pieces Y_n, P_n are quadrilaterals with vertices
+  z_{n-1,n}, S(n), z_{n,n+1} and the wall touch);
+* the open acute-gap regions (each filled by LPS);
+* the band {h < eta < 3/2 - h}, and P_0, Y_0 patches, which contain the symmetry axis.
+Around each pair Y_n, Y_{n+1}: they touch at z^Y_{n,n+1} = ((w_n + w_{n+1})/2, w_{n+1} - w_n) (sec. 3.1), which is a
+common vertex of the Y-side seam gap G^Y(n, n+1) and the top-wall gap G_W(n, n+1). So the Y side of Q is exactly
+union_n [Y_n patch, G^Y(n, n+1), G_W(n, n+1)] plus the corner; same for the P side with the left wall, down to the
+band. [This adjacency is proved at the level of contact points (sec. 3.1 identity); the region statement is (G4).]
+
+Residual N' = seam (and its mirror) + countably many patch-boundary arcs + countably many contact / touch points +
+the line eta = h (and its mirror) + the axis pieces' boundaries.
+
+### 4.2 Checklist (L9 sec. 4.5 numbering), status after L10
+
+| # | item | status |
+|---|---|---|
+| 1 | Hessians in dGamma_3: Ford P_c, Y_c, W_c, W^L_c are Ford circles tangent to x = 0 or x = +-2; gaskets are LPS circles; band diag(2,0) | Ford/wall: [R] LPS circle description (+ L6 num 1e-9); band [proved, L9]; gaskets [R] |
+| 2a | C^1 at every Farey contact (seam and wall families) | **[proved]**: seam (L7 Lemma 4 + exact moments, sec. 2.0); walls (sec. 3.1 (a)-(b), gap = 0 by construction) |
+| 2b | C^1 across acute gaps | [R] LPS Thm 7.2 (C^{1,1} fill), acuteness **[proved]** for every triple (Thm 2, Thm 3 (c)) |
+| 2c | C^1 across the seam (incl. irrational points) | [proved given (G1), (G2), (G4)]: sec. 2.4, oscillation O(dX + dY) |
+| 2d | C^1 at the walls, u* = 0 there | [proved given (G1), (G2'), (G4')]: sec. 3.2 |
+| 2e | P_0 / band along eta = h; axis xi = 1/2 | **[proved]**: P_0 - b = (eta - h)^2/2; q_0, P_0, Y_0 symmetric about xi = 1/2 because S_xi(0) = 1/2, I_eta(0) = 1/2 |
+| 3 | seam is a 1-Lipschitz graph; meets every line of slope >= 1 in absolute value at most once | **[proved]** (Thm 1) |
+| 3' | patch-boundary arcs meet a.e. line in e1 (vertical), e2 (slope 2) finitely often | [R] LPS (monotone tangent angle of Apollonian curves); the arcs at seam points / wall touches end with vertical or horizontal tangents (secs. 2.3, 3.1 (e)), consistent |
+| 3'' | |N'| = 0 (unfilled area -> 0) | [proved given (G1), (G2), (G4)]: seam gaps <= 4.71 pi kappa^d (dX0 + dY0)^2, wall gaps <= (2/3)^d Dw0^2; inside acute gaps [R] LPS |
+| 4 | Hessians bounded on compacts of Omega | **[proved]**: piece entries <= |c| + 3, and a compact K at positive distance from the corners meets only pieces with c >= -N_K (level n pieces lie within O(lam^n + mu^n) of the corner) |
+| 5 | acute triangles filled by LPS | acuteness **[proved]**; fill [R] |
+| 6 | wall layers exist and satisfy 1-5 | explicit **[proved]** (Thm 3); tiling as for the seam |
+| 7 | u* continuous on cl Omega, 0 on the walls and at the corners | walls: sec. 3.2 (given G'); corners: values of level-n pieces on their region are O(|n| (lam^2n + mu^2n) + lam^n + mu^n) -> 0 [proved for the pieces; region containment as (G3)] |
+| 8 | u* - b = 0 exactly for h <= eta <= 3/2 - h | **[proved]** by construction |
+
+Open geometric inputs (everything else reduces to them plus LPS):
+* (G2) all Farey contact triangles (seam P and Y sides) pairwise interior-disjoint and off the seam: [num] depth 12.
+* (G2') same for the wall families: [num] depth 12 (one-parameter self-similar, the natural first target).
+* (G4), (G4') the tiling statement (curves simple, regions as described).
+* Lam_Y != 0 at every node (else a Y-side gap degenerates to a point; harmless for the tiling, but it would need a
+  separate word in (G4)).
+* LPS statements [R] (orchestrator asked for verbatim Thm 5.5, Lemma 6.1, Defs 5.6-5.8, Cor 1.4, Thm 7.2).
+
+### 4.3 What L10 hands to L6 / L8
+
+Exact formulas (no root-finding anywhere):
+* seam: X, Y by the mediant rule with sX(r), sY(r) (sec. 1.1); exact moments thX, vX, thY, vY (sec. 2.0); q_c, P_c,
+  Y_c from I, R (`l10core.py`, class Seam: S, q, P, Yp at any Farey point, exact up to float rounding);
+* contacts: z^P_ab, z^Y_ab (sec. 2.1); contact triangles = c Lam T(r) (Thm 2);
+* walls: W_c = eta(eta + c xi + g_c) + (xi - w_c)^2/2k^2, w_m = w_a + (2+r)/(3(1+r)) (w_b - w_a),
+  g_m = g_a - (m - a) xi*_am, contact (xi*_ab, w_b - w_a), seeds w_n = I_eta(n) (`wall.py`, build()).
+For L8: Theorem 1 (a)-(c) and Theorem 3 (a)-(c) are finite algebra (positivity of explicit polynomials, linear
+recursion) and should formalise directly; Theorem 2 needs arithmetic in Q(tau) (identities mod 2t^3 - t^2 - 3t - 2).
+
+## 5. Toward (G2): reduction of the P side to two one-parameter problems  (`seam_modes.py`, `wall_hull.py`)
+
+* For a fixed Stern-Brocot address below [a, b], every subtree contact and seam point is S(a) + dX u + dY v with u, v
+  depending only on the address (all formulas of secs. 1-2 are linear in the endpoint increments). Hence the subtree
+  of [a, b] lies in S(a) + dX H_X(r) + dY H_Y(r) (Minkowski sum), where H_X(r), H_Y(r) are the hulls of the pure modes
+  dY = 0 and dX = 0. Each pure mode is a one-parameter (r) self-similar family, like the wall (children of a pure mode
+  stay pure, since rho -> rho sY/sX or rho (1 - sY)/(1 - sX) keeps 0 and inf fixed).
+* P side: T_ab = dX T_X + dY T_Y vertexwise with T_X, T_Y homothetic (Lam_P > 0 in both modes). So if one direction n
+  separates T(r) from the left-child hull in BOTH modes (and likewise for the right child, and left from right child),
+  it separates them for every (dX, dY) >= 0, and (G2) on the P side follows by induction over the tree (two triangles
+  are separated at their lowest common ancestor). [num] A common separating direction exists at every tested r in
+  {0.02, 0.1, 0.3, 0.7, 1, 1.5, 3, 8, 40}, for T vs left child, T vs right child, and left vs right child (depth-11
+  hulls, normals on a 0.05-degree grid). [open] a proof for all r (needs explicit containment polygons for the pure-mode
+  hulls, as for the wall).
+* Y side: the reduction **fails**: Lam_Y = dX (r tau + 1) - dY (r + tau) has opposite signs in the two modes, so the
+  Y-mode triangle is point-reflected and no common separating direction exists (checked: none at any tested r, for
+  any of the three pairs). The Y side genuinely depends on rho; (G2) there needs a two-parameter argument. This is
+  also where L3c's branch ambiguity lives (rho near 1), so it is the delicate side.
+* Wall (G2'): one parameter only. [num] convex hulls of the two child subtrees (with their wall endpoints) avoid the
+  interior of T(r) and each other at r in {0.01, ..., 100} (`wall_hull.py`). The hulls have vertical tangents at the
+  wall endpoints (the cusps), so a proof needs containment polygons with vertical sides; the constraint at the
+  junction is explicit: the right-side height of the left child's polygon (normalised) must satisfy
+  y_R(1 + r) <= 3(1 + r)/(2(2 + r)) so that its edge from z_am stays below T's bottom edge (slope (r-1)/(2(1+r))).
