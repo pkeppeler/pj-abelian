@@ -21,3 +21,14 @@
     -4/15: S (0.453479, 0.230176) gap*L^2 +0.00 cells 2525/2429  [84s]
     -7/15: missing P=None Y=None
     -8/15: degenerate piece
+   -11/15: S (0.265033, 0.206013) gap*L^2 +0.00 cells 4176/3797  [98s]
+   -13/15: missing P=None Y=None
+   -14/15: missing P=None Y=None
+    -1/16: missing P=None Y=None
+    -3/16: degenerate piece
+    -5/16: missing P=None Y=None
+    -7/16: degenerate piece
+    -9/16: degenerate piece
+   -11/16: missing P=None Y=None
+   -13/16: missing P=False Y=False
+   -15/16: missing P=None Y=None
