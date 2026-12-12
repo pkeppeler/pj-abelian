@@ -1,0 +1,91 @@
+Part 0: hexagon facts (L10 Thm 5 / orchestrator's H(r)), exact
+  ok   z_am = A_L(z_ab(child)) (shared contact with the left child)
+  ok   z_mb = A_R(z_ab(child))
+  ok   c_m = (sW, 1/3): directly above the touch w_m
+  ok   right angle of Z at z_ab
+  ok   right angle of Z at z_am
+  ok   right angle of Z at z_mb
+(i) Pi(s) convex (CCW O, E, B, c_b, z_ab, c_a, A)
+  ok   turn at 1: s/3 >= 0
+  ok   turn at 2: 2*s**2/9 >= 0
+  ok   turn at 3: 2*s**2/9 >= 0
+  ok   turn at 4: (2*s**2 - 2*s + 1)/9 >= 0
+  ok   turn at 5: 2*(s - 1)**2/9 >= 0
+  ok   turn at 6: 2*(s - 1)**2/9 >= 0
+  ok   turn at 7: -(s - 1)/3 >= 0
+(ii) Z, A_L Pi(s_L), A_R Pi(s_R) inside Pi(s)
+  ok   Z0 inside: 1, s**2/3, 2*s**2/9, 0 (exact), 0 (exact), 2*(s - 1)**2/9, (s - 1)**2/3
+  ok   Z1 inside: -(s - 3)/3, s*(2*s + 1)/9, 2*(2*s**2 - s + 1)/9, (2*s**2 - 2*s + 1)/9, 0 (exact), 0 (exact), 2*(s - 1)**2/9
+  ok   Z2 inside: -(s - 2)/3, s*(s + 2)/9, 2*(2*s**2 - s + 2)/9, (3*s**2 - 3*s + 2)/9, (s - 1)**2/9, 0 (exact), (s - 1)**2/9
+  ok   Z3 inside: 1/3, s*(s + 1)/9, 2*(s**2 + 1)/9, (2*s**2 - s + 1)/9, (2*s**2 - 3*s + 2)/9, 2*(s**2 - 2*s + 2)/9, (s - 2)*(s - 1)/9
+  ok   Z4 inside: (s + 1)/3, s**2/9, 0 (exact), s**2/9, (3*s**2 - 3*s + 2)/9, 2*(2*s**2 - 3*s + 3)/9, (s - 3)*(s - 1)/9
+  ok   Z5 inside: (s + 2)/3, 2*s**2/9, 0 (exact), 0 (exact), (2*s**2 - 2*s + 1)/9, 2*(2*s**2 - 3*s + 2)/9, (s - 1)*(2*s - 3)/9
+  ok   L0 inside: 0 (exact), s/3, 2*(s**2 + 3)/9, (s**2 - s + 1)/3, (s - 1)**2/3, 2*(s - 1)**2/9, 0 (exact)
+  ok   L1 inside: 0 (exact), s*(s + 1)/9, 2*(s**2 + s + 1)/9, (2*s**2 + 1)/9, (2*s**2 - 4*s + 3)/9, 2*(s**2 - 3*s + 3)/9, (s - 2)*(s - 1)/9
+  ok   L2 inside: 1/9, s*(s + 1)/9, 2*(3*s**2 + 2*s + 3)/27, (6*s**2 - s + 3)/27, (6*s**2 - 11*s + 8)/27, 2*(3*s**2 - 8*s + 8)/27, (s - 2)*(s - 1)/9
+  ok   L3 inside: -(2*s - 5)/9, s*(3*s + 5)/27, 2*(5*s**2 - 2*s + 5)/27, (8*s**2 - 7*s + 5)/27, (4*s**2 - 7*s + 4)/27, 2*(s**2 - 2*s + 2)/27, (s - 1)*(3*s - 4)/27
+  ok   L4 inside: -(s - 2)/3, s*(s + 2)/9, 2*(2*s**2 - s + 2)/9, (3*s**2 - 3*s + 2)/9, (s - 1)**2/9, 0 (exact), (s - 1)**2/9
+  ok   L5 inside: -(3*s - 5)/9, s*(2*s + 7)/27, 2*(6*s**2 - 3*s + 7)/27, (10*s**2 - 10*s + 7)/27, 4*(s - 1)**2/27, 0 (exact), 2*(s - 1)**2/27
+  ok   L6 inside: -(s - 1)/9, s/3, 2*(4*s**2 - s + 9)/27, (10*s**2 - 10*s + 9)/27, 8*(s - 1)**2/27, 4*(s - 1)**2/27, 0 (exact)
+  ok   R0 inside: 0 (exact), s*(s + 1)/9, 2*(s**2 + s + 1)/9, (2*s**2 + 1)/9, (2*s**2 - 4*s + 3)/9, 2*(s**2 - 3*s + 3)/9, (s - 2)*(s - 1)/9
+  ok   R1 inside: 0 (exact), 0 (exact), 2*s**2/9, s**2/3, (s**2 - s + 1)/3, 2*(s**2 - 2*s + 4)/9, -(s - 1)/3
+  ok   R2 inside: s/9, 0 (exact), 4*s**2/27, 8*s**2/27, (10*s**2 - 10*s + 9)/27, 2*(4*s**2 - 7*s + 12)/27, -(s - 1)/3
+  ok   R3 inside: (3*s + 2)/9, 2*s**2/27, 0 (exact), 4*s**2/27, (10*s**2 - 10*s + 7)/27, 2*(6*s**2 - 9*s + 10)/27, (s - 1)*(2*s - 9)/27
+  ok   R4 inside: (s + 1)/3, s**2/9, 0 (exact), s**2/9, (3*s**2 - 3*s + 2)/9, 2*(2*s**2 - 3*s + 3)/9, (s - 3)*(s - 1)/9
+  ok   R5 inside: (2*s + 3)/9, s*(3*s + 1)/27, 2*(s**2 + 1)/27, (4*s**2 - s + 1)/27, (8*s**2 - 9*s + 6)/27, 2*(5*s**2 - 8*s + 8)/27, (s - 1)*(3*s - 8)/27
+  ok   R6 inside: 1/9, s*(s + 1)/9, 2*(3*s**2 + 2*s + 3)/27, (6*s**2 - s + 3)/27, (6*s**2 - 11*s + 8)/27, 2*(3*s**2 - 8*s + 8)/27, (s - 2)*(s - 1)/9
+(iii) Z vs children: exact tangent-line separators at the shared contacts
+  ok   Z vs left child: separated by the line z_am c_m (Z on the left)
+  ok   Z vs right child: separated by the line z_mb c_m (Z on the right)
+(iii') strictness for closed disjointness (1a): the line through z_am, c_m meets the left container exactly in
+  its edge [z_am, c_b(left)] (vertices 3, 4 on the line, all others strictly on the far side); same on the right
+  ok   L0 strictly beyond line z_am c_m: (s**2 - 3*s + 3)/9
+  ok   L1 strictly beyond line z_am c_m: 1/9
+  ok   L2 strictly beyond line z_am c_m: 2/27
+  ok   L3 exactly on line z_am c_m
+  ok   L4 exactly on line z_am c_m
+  ok   L5 strictly beyond line z_am c_m: (s**2 - 2*s + 2)/27
+  ok   L6 strictly beyond line z_am c_m: (3*s**2 - 8*s + 8)/27
+  ok   R0 strictly beyond line z_mb c_m: 1/9
+  ok   R1 strictly beyond line z_mb c_m: (s**2 + s + 1)/9
+  ok   R2 strictly beyond line z_mb c_m: (3*s**2 + 2*s + 3)/27
+  ok   R3 strictly beyond line z_mb c_m: (s**2 + 1)/27
+  ok   R4 exactly on line z_mb c_m
+  ok   R5 exactly on line z_mb c_m
+  ok   R6 strictly beyond line z_mb c_m: 2/27
+  ok   Z0: 0 < x < 1 strictly (hexagon in the open strip of its node)
+  ok   Z1: 0 < x < 1 strictly (hexagon in the open strip of its node)
+  ok   Z2: 0 < x < 1 strictly (hexagon in the open strip of its node)
+  ok   Z3: 0 < x < 1 strictly (hexagon in the open strip of its node)
+  ok   Z4: 0 < x < 1 strictly (hexagon in the open strip of its node)
+  ok   Z5: 0 < x < 1 strictly (hexagon in the open strip of its node)
+(iv) children on either side of x = sW
+  ok   L0: sW - x = -(s - 2)/3
+  ok   L1: sW - x = 0 (exact)
+  ok   L2: sW - x = 0 (exact)
+  ok   L3: sW - x = 2/9
+  ok   L4: sW - x = 1/3
+  ok   L5: sW - x = -(s - 4)/9
+  ok   L6: sW - x = -(s - 2)/3
+  ok   R0: x - sW = 0 (exact)
+  ok   R1: x - sW = (s + 1)/3
+  ok   R2: x - sW = (s + 1)/3
+  ok   R3: x - sW = (s + 3)/9
+  ok   R4: x - sW = 1/3
+  ok   R5: x - sW = 2/9
+  ok   R6: x - sW = 0 (exact)
+(v) Z off the wall: every vertex has y >= 1/3
+  ok   Z0: y - 1/3 = 2/3
+  ok   Z1: y - 1/3 = -(s - 2)/3
+  ok   Z2: y - 1/3 = -(s - 1)/3
+  ok   Z3: y - 1/3 = 0 (exact)
+  ok   Z4: y - 1/3 = s/3
+  ok   Z5: y - 1/3 = (s + 1)/3
+(vi) Z inside the strip 0 <= x <= 1 (needed for different unit intervals)
+  ok   Z0: 0 <= x <= 1
+  ok   Z1: 0 <= x <= 1
+  ok   Z2: 0 <= x <= 1
+  ok   Z3: 0 <= x <= 1
+  ok   Z4: 0 <= x <= 1
+  ok   Z5: 0 <= x <= 1
+RESULT: ALL CHECKS PASSED
