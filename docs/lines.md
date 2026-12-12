@@ -149,6 +149,9 @@ assumptions as explicit Lean hypotheses (that forces every hidden assumption int
 Setup: Lean 4 + Mathlib via elan and `lake exe cache get` (the environment allows the Mathlib cache hosts).
 Rules: write only under `lines/L8/`; pin the Mathlib version; `lines/L8/STATUS.md` lists every theorem as
 proved / sorry / statement-only; nothing marked proved may depend on `sorry` (check with `#print axioms`).
+Independent check: `.github/workflows/lean-l8.yml` builds `lines/L8` from scratch on GitHub Actions and runs
+`lines/L8/AxiomCheck.lean`, which must contain `#print axioms` for every theorem STATUS.md marks proved; the job fails
+on sorryAx or any axiom beyond propext / Classical.choice / Quot.sound (so no native_decide).
 * Phase A (algebra): tau := the unique real root of 2t^3 - t^2 - 3t - 2 (existence and uniqueness proved); then
   ratio = (tau^2 + 2tau - 1)/(tau^2 + 1) is a root of 13x^3 + 23x^2 - 21x - 47; beta = (1 + 2tau - tau^2)/(2(1 + tau^2))
   = (1 + 16tau - 8tau^2)/26 is a root of 104x^3 + 60x^2 + 22x - 7; h^2 + beta^2 = 1/2; lambda = (6tau^2 - 7tau - 2)/7 is a
