@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 22:40Z (referee 3b follow-up 411fd6e): all referee findings closed; both halves of Step D independently refereed
+
+- Referee 3b checked L11's fixes at c247310:
+  - B1 is applied exactly as its patch.
+  - The three-arc test is implemented as specified; the sandbox rerun is identical.
+  - Heptagon pieces: sound. Each dropped vertex is adjacent to the vertex it equals, so the point set is unchanged. The coincidences hold to 1e-57 on j = -3, -2, -1 and fail elsewhere (gaps >= 7e-4). Covering is complete over 9 pieces and 108 relations.
+  - C1-C3 are fixed.
+  - Mutations: all 12 earlier ones are now rejected with exit 1 (leftwall included), the new heptagon mutation is rejected, and the control passes.
+  - Nit: the fully degenerate collinear case still needs a one-line continuity step (sent to L11).
+- **State of the proof:** every input is Lean, certified (and audited) or written (and refereed). No referee finding is open. L9 is writing the final header with an explicit trust base:
+  - cited C1-C3;
+  - Python certificates (FI-W is now also in Lean);
+  - hand-written topology, since Mathlib has no Jordan curve theorem;
+  - Steps B and C.
+
 ## 2026-12-12 22:31Z (L11 f2197dd/bb31091/ea39733, L10 611f26e; orchestrator full rerun): referee 3b fixes adopted; every certificate reruns clean
 
 - L11 adopted:
