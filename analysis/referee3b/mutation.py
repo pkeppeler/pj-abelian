@@ -5,7 +5,7 @@ Usage: python mutation.py <sandbox dir containing copies of lines/L10 and lines/
 import os, sys, shutil, subprocess, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 SBX = os.path.abspath(sys.argv[1])
-LOG = open(os.path.join(HERE, "mutation.log"), "w")
+LOG = open(os.path.join(HERE, os.environ.get("MUTLOG", "mutation.log")), "w")
 def log(*a):
     s = " ".join(str(x) for x in a); print(s); LOG.write(s + "\n"); LOG.flush()
 
@@ -34,6 +34,8 @@ M = [
   "top-wall left child container 1.5x larger (reaches across the line l)"),
  ("L11", "yunit_contacts.py", "H = [(0, 0), (-1, -r), (-2, -(2 * r + 1))", "H = [(0, 0), (-1, -r), (-2 * 3, -(2 * r + 1) * 3)",
   "z_am pushed 3x further out"),
+ ("L11", "ystrict_proof.py", '("R4", -3, ("R", "BR", "Sb"))', '("R4", -3, ("R", "BR", "Sm"))',
+  "follow-up: heptagon step on j = -3 told that B_R = S(m) (false); the exact coincidence check must fail"),
  ("L10", "leftwall_beta3.py", "i_ = Xd + eps*Yd - (T*X0*(1 - LAM) + eps*Y0*(1 - MU)/T)",
   "i_ = Xd + eps*Yd - (T*X0*(1 - LAM) + eps*Y0*(1 - MU)/T) - iv.mpf('1e-4')", "condition (i) lowered by 1e-4 (margin at eps = 1 is 8.0e-5)"),
 ]

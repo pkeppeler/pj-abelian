@@ -1,0 +1,6 @@
+wall_hex_proof.py      | container vertex A lowered by 0.01 (normalised)
+    -> exit 1, 23 FAIL lines: rejected  [2s]
+       e.g. FAIL turn at 6: (s - 1)*(100*s - 97)/450 >= 0
+wall_hex_proof.py      | left child map scaled by 1.01
+    -> exit 1, 9 FAIL lines: rejected  [2s]
+       e.g. FAIL z_am = A_L(z_ab(child)) (shared contact with the left child)
