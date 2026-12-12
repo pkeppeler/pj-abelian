@@ -17,7 +17,7 @@ Whole quadrant xi in (0, 1/2], eta in (0, 3/4], built only from L10's formulas: 
 | top of supp(v - b), centre column | 0.68132 | 0.68116 |
 
 h = 0.68140, and the grid steps are 6e-4 / 5.6e-4, so both are at grid resolution. Coverage is 100% at corner distance r >= 0.005; inside r < 0.005 it is 63% / 88% (truncation at 8-9 levels). The wall strips are 99.7-100%. The offset is O(1/W) in these units. Uncovered: 0.1% near (0.49, 0.34) by the centre line, plus r < 0.005. Caveats: straight chain edges between consecutive contacts; (W) not certified exactly at domain boundaries; truncation depths.
-So, numerically, **the explicit construction is the scaling limit of the identity on the whole quadrant**, in values, patch geometry and cap height, with no fitted inputs.
+So, numerically, **the explicit construction reproduces the identity on the whole quadrant**, with no fitted inputs. On every Ford, wall and band patch, v equals u up to the O(1/W) offset. The cap height is reproduced too. Inside acute gaps, v is by design the min of the three parents, an upper bound; in `vd_full_7200.png` these show as the bright triangles where v - u > 2. The LPS fill there is cited, not built here; sec. 14 spot-checked it at the curvature-12 gasket cells. Never below u anywhere (0 undercut cells).
 
 ## 2026-12-12 18:37Z (L10 b0735cc, L8 6e55bd5 pending CI): chord rule proved exactly; R convex; Lam_Y and hexagons in Lean
 
