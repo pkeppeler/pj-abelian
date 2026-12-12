@@ -264,6 +264,8 @@ as arclength needs both coordinates monotone along the curve: true, all incremen
   (four unit intervals): max error 2.7e-51.
 * `t5` [2a]: the project's code `l10core.Seam(D=14).at(c)` (S_xi, S_eta) vs the formula at 16388 Farey points in [-4, 0]:
   max error 1.7e-16 (float64 floor).
+* `t7_derham_standalone.py`: Phi_X, Phi_Y built from the IFS maps only, read at t = ?(c - floor c) (from the CF of c),
+  vs l10core S(c) at 3000 random Farey c in [-4, 0]: max error 2.2e-16.
 * `t5` [2b]: L6 `ustar/seam.py` `seam_data` (a different code path: integer values from L3's solver, mediant ratios from
   `seam_solver.sigma`), seam_data(N=6, depth=6): 385 Farey points in [-6, 0], max error 1.1e-16 in (S_xi, S_eta).
   (So the solver's integer values agree with X0 lam^n, Y0 mu^n to float precision on six unit intervals.)
