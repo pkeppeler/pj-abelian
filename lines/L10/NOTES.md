@@ -1061,10 +1061,13 @@ The four strict point facts, required at every node mu with real parameters:
 Consequence (II): contacts of distinct Farey pairs are distinct points. Every contact of the subtree of nu lies in U_nu
 (L11 3.7, containment), and int U_L and int U_R are disjoint (L11 3.7). Take two distinct contacts.
 * Ancestor and descendant: the descendant lies in U_L or U_R of the ancestor node, and S1 excludes it.
-* Different subtrees of a lowest common node mu, depth 1 below mu: S2.
-* Depth 2: S4.
-* Deeper: a contact strictly below a grandchild node lies in that grandchild's container, inside U_child. The S3
-  argument applied one level down puts it in int U_child, which is disjoint from the sibling's container.
+* Contacts h in the L-subtree and h' in the R-subtree of their lowest common node mu: h' is in U_R, so it suffices that
+  h is not in U_R.
+  - h = z_am (the root contact of L): S2.
+  - h a grandchild contact of mu (g_LL, g_LR): S4.
+  - h deeper: h is a grandchild contact of some node nu inside the L-subtree. By S3 at nu, h is in int U_nu, which lies in
+    int U_L (U_nu is in U_L). And int U_L ∩ U_R is empty: int U_L ∩ int U_R is empty, and U_R is the closure of its
+    interior, so a point of int U_L in U_R would have points of int U_R nearby inside int U_L.
 Unit intervals are separated by L11 4.4 (135-degree cones).
 Combined with interior-disjointness (L11 3.7) and 11.5 (a), this gives the fill-level statement used by Lemmas T and G.
 It also gives Y-side (2) via L11 4.2 (i) ("contacts are not seam points" and deeper fills off the seam).
