@@ -4,6 +4,29 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:04Z (L10 36bb851, milestone 2): seam-gap contact geometry is universal and acute
+
+* (Proved, L10 Theorem 2) For every Farey triple (a, m, b), r = k_b/k_a, on the P side the contact triangle is
+  z_am - z_ab = c Lam_P (-2, -(2r+1)), z_mb - z_ab = c Lam_P (2r, -(r+2)), with Lam_P = dX(r tau+1) + dY(r+tau) > 0,
+  c = tau(tau+1)/D2(r) and D2 a positive quadratic. **These identities hold modulo 2t^3 - t^2 - 3t - 2 and fail for
+  general t: the cubic is exactly what makes the triangle's shape depend on r alone.** All angles of
+  T(r) = {0, (-2,-(2r+1)), (2r,-(r+2))} lie in [arccos 3/5, arccos 5/13] = [53.13, 67.38] deg for every r > 0, so
+  LPS's acuteness hypothesis holds for every P-side Farey triple. The Y side is the same with Lam_Y =
+  dX(r tau+1) - dY(r+tau); it is acute whenever Lam_Y != 0. Numerically |Lam_Y|/Lam_P >= 0.127 over 4095 nodes; Lam_Y < 0
+  (point-reflected triangle) at 1872 nodes; nonvanishing at all nodes is open.
+* (Proved) The closed-form interval moments are exact for the limit profile. At each rational S(a) the seam has a
+  corner with one-sided slopes -1 and +1 (a peak toward the top wall). P contacts approach S(a) vertically: the P_a
+  patch has a cusp tangent to xi = S_xi(a). Y contacts approach horizontally: Y_a's boundary is tangent to
+  eta = S_eta(a). Every subtree contact lies within 2.17(dX+dY) of S(a).
+* (Numerical) Contact triangles of all Farey triples are pairwise interior-disjoint and off the seam (depth 12,
+  4095 per side).
+* (Conditional) Given LPS fills and disjointness at all depths: unfilled area of depth-d seam gaps
+  <= 4.71 pi kappa^d (dX0+dY0)^2 -> 0, Du* extends continuously to the seam with Du*(S(c)) = Dq_c(S(c)), and Lemma R's
+  hypotheses hold near the seam.
+* (Orchestrator correction, sent to L10 with LPS verbatim) LPS gap regions are not inside the contact triangle. They
+  are convex, have right-angle corners at the contacts, and bulge outward (children touch beyond the edges, Lemma 7.4).
+  So the disjointness check must use the contact triangle plus the three outer tangent triangles.
+
 ## 2026-12-12 17:59Z (L6 5b91ffb, NOTES sec. 11, gapmap_7200.png): seam-gap geometry from data
 
 * (Numerical, W = 7200) All patches in the P-side seam gaps of [-1, 0] are cusped curvilinear triangles (LPS

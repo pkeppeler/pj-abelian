@@ -19,7 +19,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 6cb3981 merged: 154 theorems, CI green (49006341753); T4 unconditional; 3866887 (T4 iii, 157) CI pending; next: seam theorem, then Ustar = identity |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 828d679: Theorem I (identification checklist), K_L limit, corners reduced to one annulus (Prop C); now: K_L subsolution certificate |
-| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | ad2962d: seam is a strict 1-Lipschitz graph, continuous, monotone X and Y (proved); next: seam gap fill |
+| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 36bb851: seam Lipschitz graph; Theorem 2 universal acute contact triangles (cubic makes them rigid); open: disjointness at all depths (with bulged LPS regions); now: walls |
 
 ---
 
