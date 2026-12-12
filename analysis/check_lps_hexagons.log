@@ -1,0 +1,3 @@
+P side, depth 8, 255 acute gaps: chord-rule max miss 6.09e-10 rad; area(Z)/area(tri) in [1.499999999999680, 1.500000000000185]; apexes outside the contact triangle by >= 4.65e-06; overlapping hexagon pairs 0; hexagons meeting the seam 0
+Y side, depth 8, 255 acute gaps: chord-rule max miss 1.27e-09 rad; area(Z)/area(tri) in [1.499999999999748, 1.500000000000375]; apexes outside the contact triangle by >= 1.81e-06; overlapping hexagon pairs 0; hexagons meeting the seam 0
+exit 0

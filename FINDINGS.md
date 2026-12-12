@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:20Z (orchestrator): acute gaps are LPS hexagons, not contact triangles; chord rule exact with L10's contacts; (G2) holds for hexagons to depth 8
+
+* **Correction to L10's (G1).** LPS GAFA Def. 5.7, Thm. 7.1, Sec. 7.2 and Lemma 7.4 (verbatim in the messages to L10/L11) put the closure of an acute gap's fill in a convex **hexagon Z**. Its vertices are the three contacts and the three apexes where the end tangents of the outer pieces' Apollonian curves meet, with right angles at the contacts. The degenerate triangles inside Z belong to the outer pieces. The proper gap region bulges past every edge of the contact triangle, so "gap region inside its contact triangle" is false. (G2), (G2') and L11's containment target are restated for Z.
+* **Chord rule exact.** `analysis/check_lps_hexagons.py` (log alongside), depth 8, 255 acute gaps per seam side, P and Y. With L10's explicit contacts, the LPS chord rule (Def. 5.1: chord on the half-angle line of the successor circle, angles of centre differences) holds to 1e-9 rad, which is float64 noise. So the explicit construction meets the LPS acute-gap geometry exactly, and the LPS angle conventions match our coordinates (circle centre (A - B, 2C), radius A + B - 2).
+* **(G2) for hexagons, numerically.** Depth 8: hexagons pairwise interior-disjoint, none meets the seam polyline, apexes outside the contact triangle (>= 1.8e-6).
+* **Identity:** area(Z) = (3/2) area(contact triangle) in every gap, to 1e-12. Unexplained; worth a one-line proof.
+* L10's pure-mode reduction survives. Tangent directions depend only on denominator ratios (c_m - c_a = (k_a/k_m - k_m/k_a, +-2)/(k_a k_m)), so apexes are linear in (dX, dY) for a fixed address.
+* Also decided: L9 stops the K_L certificate (hours of work for an LPS-free bound of ~1.33; recorded as not certified) and writes the integrated conditional proof `lines/L9/PROOF.md`, including a check of LPS Cor. 1.4's hypotheses for our gaps.
+
 ## 2026-12-12 18:13Z (L8 ef119a0 + b2ec588, CI green): the grid side is machine-checked end to end
 
 189 theorems in Lean 4 + Mathlib, no sorry, standard axioms only. CI runs 49007494220 (ef119a0) and 49007943513 (b2ec588), both green.
