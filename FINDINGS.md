@@ -2,6 +2,28 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L3 final): the exact seam system selects constant tau
+
+Commit 335a826 (`lines/L3/NOTES.md`, `seam_solver.py`, `tests.py`).
+* (Numerical) Free shape parameter t on every node of a depth-d Stern-Brocot subtree, exact node relation solved
+  bottom-up (the contracting direction), arbitrary leaf closure; walls at every integer, centre conditions and corner
+  modes imposed as hard constraints. beta - 0.18893923120 shrinks by 0.182-0.184 per level (= 2 x 0.0919, L3's derived
+  linear constant) for leaf t = 0.8, 1.2, 1.5, 2.5, 4, 10 and random leaves; |error| < 1e-8 by depth 10. Corner depth
+  N = 20-60 and start value agree to 1e-12. Known-answer tests: synthetic trees recovered to 1e-15; a function built from
+  the tau split rule satisfies the laws on 255 Farey pairs with residual falling with depth; tau leaves reproduce shoot.py.
+* (Orchestrator check) Reran leaf t = 10, 0.8, 3.0 at depths 2, 4, 6 with N = 30: errors -3.0e-3/-1.0e-4/-3.5e-6,
+  +1.2e-3/+4.1e-5/+1.4e-6, -1.2e-3/-3.9e-5/-1.3e-6. Same contraction (~0.184 per level). Reproduced.
+* (Numerical, not proved) Adversarial leaf search: any exact solution with all node t in [0.5, 20] has t = tau
+  (max |log t/tau| falls 0.32 -> 6.9e-5 from d = 1 to 6). Not covered: degenerate trees with t -> 0 or infinity.
+  So the "5 unknowns vs 4 equations" gap is closed by existence of the infinite tree: no extra local law needed.
+  This is consistent with, and independent of, L3c's proof route.
+* (Measured, L3) beta measurements sit a nearly constant 1.5-2.5 cells below the model (crease 1.73/1.46/1.92 at
+  W = 1200/2400/4800; Ford-fit S_eta(0) 2.59/2.08 at W = 4800/7200), i.e. an O(1/W) offset. The brief's "0.1886" relied
+  on assuming W^-2 convergence; a 1/W fit gives 0.18875-0.18889. The data cannot separate the two laws, so beta alone is
+  not a sharp test. Caps: cap - h(W+1) in [-0.10, 0.64] for all ten widths, no trend.
+* Still assumed in L3 (as in L3c/L7): wall laws at integers (hold to 2.5e-5 at W = 7200), centre conditions, and
+  completeness of Ford contacts + envelope.
+
 ## 2026-12-12 (L7 update): derivation restructured
 
 Commit 13d6395. `lines/L7/derivation.md` now runs: cited scaling limit (S0: Pegden-Smart arXiv:1708.09432 / 1105.0111)
