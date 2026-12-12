@@ -1,0 +1,6 @@
+BR=Sb: on j = -3: max |diff|/(dX+dY) = 4.91e-57;  off that curve: min |diff|/(dX+dY) = 0.000732
+B=Sb: on j = -2: max |diff|/(dX+dY) = 2.24e-57;  off that curve: min |diff|/(dX+dY) = 0.003487
+BL=Sm: on j = -1: max |diff|/(dX+dY) = 6.07e-57;  off that curve: min |diff|/(dX+dY) = 0.01264
+real nodes per ystrict piece (5 unit intervals, depth 9): {'curve j=-1': 569, 'curve j=-2': 560, 'curve j=-3': 572, 'curve j=0': 470, 'curve j=1': 407, 'curve j=2': 267, 'curve j=3': 200, 'j<=-4': 1872, 'j>=4': 198}
+every real node has an integer j, hence lies in exactly one piece: yes (j computed from the path, Q checked in check_objects)
+RESULT: OK
