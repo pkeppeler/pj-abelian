@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:46Z (L9 1509095/9a1f8cb, L8 f8d579d): the identification theorem as one checklist; U >= B in Lean
+
+* (Proved, L9 sec. 4.0) **Theorem I (identification).** Let u* be built on the top-left quadrant and reflected, with
+  P1 (walls/corners: |Du*| bounded and u* -> 0 on a dense set of wall points, OR the barrier sandwich
+  max(2xi(xi-1), 2eta(eta-3/2)) <= u* <= 0), P2 (C^1), P2-axis (zero normal derivative on the axes), P3 (every piece
+  Hessian certified on dGamma_3: integer with a+b = 3, diag(2,0), a packing centre via LPS Thm 1.2, or an LPS fill of
+  an acute triangle via LPS Thm 7.2), P4 (local Hessian bounds), P5 (residual inside countably many rectifiable curves)
+  and P6 (u* = b on the band, cap edge at h). **Then u* = lim u_n, c/W -> h, and switch ratio = 2h = 1.3627941...**
+  With T1, T3 and T4 proved, this is the whole remaining gap, split by line: L10 (P2, P4, P5 on seam and walls),
+  L6 (exact checks: P1 sandwich, P3 packing membership, P4), L9 (P1 reductions, P2-axis done: P0, Y0, b symmetric),
+  L8 (integer witnesses, P6 algebra).
+* (Machine-checked, L8 f8d579d, local build; CI pending) **U >= B on every W x H grid** (Le Borgne-Rossin), with no
+  hypotheses, in SandpileL8/Identity.lean, following L9 sec. 1.1. One simplification: every s >= 2 is FSC-free (the
+  lex-least site of a forbidden subconfiguration has <= 2 neighbours in it), so L9's Lemma C is not needed in row form.
+  band_rows and the integrality lemma are now hypothesis-free. The only unformalised grid-side link is
+  "Ustar = the identity's potential". Next in Lean: T4.
+
 ## 2026-12-12 17:44Z (L9 7e03ecd; orchestrator): finite-depth upper bound proved in principle; lower bound needs identification; L10 opened
 
 * (Proved, L9 4.9) **Lemma M'**: v = min{q_i : x in D_i} (closed domains) is lsc, is continuous wherever some active
