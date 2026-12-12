@@ -163,6 +163,135 @@ theorem tree_unique {ι : Type*} (L R : ι → ι) (t : ι → ℝ) (h1 : ∀ i,
   have := eq_zero_of_abs_le_pow (by norm_num) (by norm_num) (fun n => hn n i)
   linarith
 
+/-! ## L3c sec. 8.1 steps 2-3: the node equation from the interval law
+
+An interval with denominator ratio `r` splits at its mediant into a left child (ratio `1 + r`,
+length fraction `r/(1+r)`) and a right child (ratio `r/(1+r)`, fraction `1/(1+r)`). Each child
+carries the law-manifold moments with its own parameter (`tL`, `tR`). `σ` is the normalised seam
+value at the mediant. -/
+
+/-- Left child mean, `thX (1 + r) tL`. -/
+noncomputable def a1L (r tL : ℝ) : ℝ := tL / (tL + 1 + r)
+/-- Left child second moment, `vX (1 + r) tL + a1L^2`. -/
+noncomputable def m2L (r tL : ℝ) : ℝ := (1 + r) * (tL ^ 2 - 1) / (2 * (tL + 1 + r) ^ 2) + a1L r tL ^ 2
+/-- Right child mean, `thX (r/(1+r)) tR`. -/
+noncomputable def a1R (r tR : ℝ) : ℝ := tR * (1 + r) / (tR * (1 + r) + r)
+/-- Right child second moment, `vX (r/(1+r)) tR + a1R^2`. -/
+noncomputable def m2R (r tR : ℝ) : ℝ :=
+  r * (1 + r) * (tR ^ 2 - 1) / (2 * (tR * (1 + r) + r) ^ 2) + a1R r tR ^ 2
+
+/-- Parent mean from the mediant split. -/
+noncomputable def nodeP1 (r tL tR σ : ℝ) : ℝ :=
+  r / (1 + r) * σ * a1L r tL + 1 / (1 + r) * (σ + (1 - σ) * a1R r tR)
+/-- Parent second moment from the mediant split. -/
+noncomputable def nodeP2 (r tL tR σ : ℝ) : ℝ :=
+  r / (1 + r) * σ ^ 2 * m2L r tL +
+    1 / (1 + r) * (σ ^ 2 + 2 * σ * (1 - σ) * a1R r tR + (1 - σ) ^ 2 * m2R r tR)
+
+theorem a1L_eq {r tL : ℝ} : a1L r tL = thX (1 + r) tL := by
+  unfold a1L thX; ring_nf
+
+theorem a1R_eq {r tR : ℝ} (hr : 0 < r) (ht : 0 ≤ tR) : a1R r tR = thX (r / (1 + r)) tR := by
+  have h1 : (1 + r) ≠ 0 := by linarith
+  have h2 : tR * (1 + r) + r ≠ 0 := by nlinarith
+  have h3 : tR + r / (1 + r) ≠ 0 := by
+    have : 0 < tR + r / (1 + r) := by have := div_pos hr (by linarith : (0:ℝ) < 1 + r); linarith
+    exact this.ne'
+  unfold a1R thX
+  field_simp
+  ring
+
+/-- Factor not vanishing on `[0,1]`. -/
+noncomputable def nodeF1 (r tL tR σ : ℝ) : ℝ := r * σ + r * tR - σ * tL * tR + tL * tR + tR
+/-- `E` and `N`: the admissible root is `σ = N/E`. -/
+noncomputable def nodeE (r tL tR : ℝ) : ℝ :=
+  2 * r * tL * tR + 2 * r * tL + 2 * r * tR + r + 5 * tL * tR + 2 * tL + 2 * tR + 2
+noncomputable def nodeN (r tL tR : ℝ) : ℝ := (3 * tR + 2) * (r + tL + 1)
+
+/-- **The parent law factors** (L3c step 2), exactly:
+`law = r * f1 * (E σ - N) / ((tL + 1 + r)^2 (tR (1 + r) + r)^2)`. -/
+theorem node_law_factor {r tL tR σ : ℝ} (hr : 0 < r) (ha : 0 ≤ tL) (hb : 0 ≤ tR) :
+    r * nodeP1 r tL tR σ ^ 2 - (1 - nodeP1 r tL tR σ) ^ 2 / r
+        - 2 * (nodeP2 r tL tR σ - nodeP1 r tL tR σ ^ 2)
+      = r * nodeF1 r tL tR σ * (nodeE r tL tR * σ - nodeN r tL tR) /
+          ((tL + 1 + r) ^ 2 * (tR * (1 + r) + r) ^ 2) := by
+  have h0 : r ≠ 0 := hr.ne'
+  have h1 : (1 + r) ≠ 0 := by linarith
+  have h2 : tL + 1 + r ≠ 0 := by linarith
+  have h3 : tR * (1 + r) + r ≠ 0 := by nlinarith
+  unfold nodeP1 nodeP2 a1L m2L a1R m2R nodeF1 nodeE nodeN
+  field_simp
+  ring
+
+lemma nodeE_pos {r tL tR : ℝ} (hr : 0 < r) (ha : 0 ≤ tL) (hb : 0 ≤ tR) : 0 < nodeE r tL tR := by
+  unfold nodeE; positivity
+
+lemma nodeP1_at {r tL tR : ℝ} (hr : 0 < r) (ha : 0 ≤ tL) (hb : 0 ≤ tR) :
+    nodeP1 r tL tR (nodeN r tL tR / nodeE r tL tR) =
+      (5 * tL * tR + 2 * tL + 2 * tR + 2) / nodeE r tL tR := by
+  have hE := (nodeE_pos hr ha hb).ne'
+  have h1 : (1 + r) ≠ 0 := by linarith
+  have h2 : tL + 1 + r ≠ 0 := by linarith
+  have h3 : tR * (1 + r) + r ≠ 0 := by nlinarith
+  unfold nodeE at hE ⊢
+  unfold nodeP1 a1L a1R nodeN
+  field_simp
+  ring
+
+/-- **Node equation (L3c sec. 8.1 steps 2-3).** If the children are on the law manifold with
+parameters `tL, tR ≥ 1`, the mediant value `σ ∈ [0,1]`, and the parent satisfies the interval law
+`r A1^2 - (1 - A1)^2/r = 2 Var`, then `σ = N/E` (unique) and the parent's parameter
+`t = r A1/(1 - A1)` equals `F(tL, tR)`, independently of `r`. -/
+theorem node_equation {r tL tR σ : ℝ} (hr : 0 < r) (ha : 1 ≤ tL) (hb : 1 ≤ tR)
+    (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1)
+    (hlaw : r * nodeP1 r tL tR σ ^ 2 - (1 - nodeP1 r tL tR σ) ^ 2 / r
+        = 2 * (nodeP2 r tL tR σ - nodeP1 r tL tR σ ^ 2)) :
+    σ = nodeN r tL tR / nodeE r tL tR ∧
+      r * nodeP1 r tL tR σ / (1 - nodeP1 r tL tR σ) = F tL tR := by
+  have ha0 : 0 ≤ tL := by linarith
+  have hb0 : 0 ≤ tR := by linarith
+  have hE := nodeE_pos hr ha0 hb0
+  have hz := sub_eq_zero.mpr hlaw
+  rw [node_law_factor hr ha0 hb0] at hz
+  have hD : (tL + 1 + r) ^ 2 * (tR * (1 + r) + r) ^ 2 ≠ 0 := by
+    have : 0 < tR * (1 + r) + r := by nlinarith
+    positivity
+  have hf1 : 0 < nodeF1 r tL tR σ := by
+    have e : nodeF1 r tL tR σ = (1 - σ) * (tR * (r + tL + 1)) + σ * (r + r * tR + tR) := by
+      unfold nodeF1; ring
+    rw [e]
+    have hX : 0 < tR * (r + tL + 1) := mul_pos (by linarith) (by linarith)
+    have hY : 0 < r + r * tR + tR := by nlinarith
+    rcases le_total σ (1 / 2) with h | h
+    · nlinarith [mul_nonneg hσ0 hY.le]
+    · nlinarith [mul_nonneg (sub_nonneg.2 hσ1) hX.le]
+  have hf2 : nodeE r tL tR * σ - nodeN r tL tR = 0 := by
+    rcases div_eq_zero_iff.1 hz with h | h
+    · rcases mul_eq_zero.1 h with h' | h'
+      · rcases mul_eq_zero.1 h' with h'' | h''
+        · exact absurd h'' hr.ne'
+        · exact absurd h'' hf1.ne'
+      · exact h'
+    · exact absurd h hD
+  have hσ : σ = nodeN r tL tR / nodeE r tL tR := by
+    rw [eq_div_iff hE.ne']
+    linear_combination hf2
+  refine ⟨hσ, ?_⟩
+  rw [hσ, nodeP1_at hr ha0 hb0]
+  have hD2 : 0 < 2 * tL * tR + 2 * tL + 2 * tR + 1 := by nlinarith
+  have hsub : 1 - (5 * tL * tR + 2 * tL + 2 * tR + 2) / nodeE r tL tR
+      = r * (2 * tL * tR + 2 * tL + 2 * tR + 1) / nodeE r tL tR := by
+    have hE0 : nodeE r tL tR ≠ 0 := hE.ne'
+    field_simp
+    unfold nodeE; ring
+  rw [hsub]
+  unfold F
+  have hr0 : r ≠ 0 := hr.ne'
+  have hE0 : nodeE r tL tR ≠ 0 := hE.ne'
+  have hD20 : 2 * tL * tR + 2 * tL + 2 * tR + 1 ≠ 0 := hD2.ne'
+  field_simp
+  ring
+
 /-! ## The integer-level wall recursion (L3c sec. 9) -/
 
 /-- `psi(l) = (3 tau + 2)/(7 tau + 3 - (2 tau - 1) l)`: `ell_{n-1} = psi(ell_n)`. -/

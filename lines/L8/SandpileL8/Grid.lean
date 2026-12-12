@@ -221,7 +221,7 @@ lemma T_sd (yb y : ℤ) :
       have := Int.toNat_of_nonneg (show 0 ≤ yb - (y - 1) by linarith); omega
     simp only [T, a1, a2, a3, tri]
     push_cast
-    ring
+    try ring
   · rw [if_neg (not_le.2 h)]
     rw [T_zero_of_le (by linarith : yb ≤ y + 1), T_zero_of_le (by linarith : yb ≤ y - 1),
       T_zero_of_le h.le]
@@ -244,7 +244,7 @@ lemma Vf_nonneg_frame {yb : ℕ} (hyb : YbOK W yb) {a b : ℤ} (ha0 : 0 ≤ a) (
   have hcase : a = 0 ∨ a = W + 1 ∨ b = 0 ∨ b = H + 1 := by
     unfold InGrid at hng; omega
   have hT0 : T (yb : ℤ) 0 = tri yb := by
-    unfold T; congr 1; simp
+    unfold T; congr 1; try simp
   rcases hcase with h | h | h | h
   · subst h
     have hB0 : B W 0 = 0 := by unfold B; ring

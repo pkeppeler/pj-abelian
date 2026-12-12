@@ -1,9 +1,6 @@
 import SandpileL8
 
-/-! Axiom check. CI fails if any theorem below depends on sorryAx or a non-standard axiom.
-Candidate list: every theorem/lemma in the project. STATUS.md marks them proved only after a green CI run. -/
-
-open SandpileL8 SandpileL8.Grid
+/-! Axiom check: one line per theorem that STATUS.md marks proved (see STATUS.md). -/
 
 #print axioms SandpileL8.pT_neg_of_le_one
 #print axioms SandpileL8.pT_sub
@@ -77,6 +74,12 @@ open SandpileL8 SandpileL8.Grid
 #print axioms SandpileL8.F_lip
 #print axioms SandpileL8.F_lt
 #print axioms SandpileL8.tree_unique
+#print axioms SandpileL8.a1L_eq
+#print axioms SandpileL8.a1R_eq
+#print axioms SandpileL8.node_law_factor
+#print axioms SandpileL8.nodeE_pos
+#print axioms SandpileL8.nodeP1_at
+#print axioms SandpileL8.node_equation
 #print axioms SandpileL8.psi_den_ge
 #print axioms SandpileL8.psi_sub
 #print axioms SandpileL8.psi_lip

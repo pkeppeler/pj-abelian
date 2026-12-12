@@ -241,7 +241,7 @@ theorem mu_mul : mu * (tau ^ 2 + tau + 1) = 1 := by
   linear_combination (-2 / 7 * tau - 3 / 7) * tau_root'
 
 theorem mu_eq_inv : mu = 1 / (tau ^ 2 + tau + 1) := by
-  rw [eq_div_iff (by positivity)]
+  rw [eq_div_iff (by nlinarith [one_lt_tau] : (0:ℝ) < tau ^ 2 + tau + 1).ne']
   exact mu_mul
 
 /-! ## The node map -/
