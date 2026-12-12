@@ -53,6 +53,20 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 16:55Z (L6 correction, not yet committed by L6): wall-family "inconsistency" was a root-finding artefact
+
+* At c = -3/4 the two tangency conics are nearly tangent and the 2-D grid scan missed a close pair of roots. Solved as
+  nested 1-D problems, W_{-3/4} exists: wall touch xi = 0.310444, tangent to Y_{-1} at (0.29497, 0.01934) and to
+  W_{-2/3} at (0.32592, 0.02708), both inside the domain. Data (W = 7200 / 4800, window 60): wall touch 0.307-0.309
+  (estimator biased low by the wedge shape).
+* Data map at W = 7200 around the Y_{-1} touch: the wall Ford family is present and ordered in c on both sides
+  (-3/2, -4/3, -5/4 | Y_{-1} | -4/5, -7/9, -3/4, -5/7, -2/3, -5/8, -3/5, -1/2); every patch's depth shrinks with W.
+  Touch points, data vs closed-form recursion: -3/2: 0.2239 vs 0.22398; -4/3: 0.2604-0.2623 vs 0.26127;
+  -2/3: 0.3363-0.3368 vs 0.33752; -1/2: 0.3951-0.3963 vs 0.39555.
+* **The 16:45Z "no consistent branch assignment" result is withdrawn pending L6's rerun** (robust solver, depth 4, both
+  unit intervals, plus +-1e-3 shifts of the Y_n offsets to test whether the wall family forces or merely accepts the
+  integer wall laws).
+
 ## 2026-12-12 16:50Z (L6 2ccccb9): Y_n reaches the wall at the predicted point (input of the wall laws confirmed)
 
 * (Measured, exact cell detection: Y_n = (1, 2, n) is an integer quadratic) For n = -1, -2, -3 and W = 1200, 2400, 4800,
