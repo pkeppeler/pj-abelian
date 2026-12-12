@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 20:46Z (L10 a82d813, L11 cross-check, orchestrator rerun): S3-corner caveat resolved in our favour, at real nodes
+
+- Question: on the j <= -3 piece, the contact g = z^Y_{m',b} lies right of S(b). Is it still strictly inside the container U_mu? If not, strict S3 would be false there.
+- Answer: yes, strictly inside at every real node tested. Two lines checked this independently.
+  - L10 (`lines/L10/s3_check.py`): signed distance / |g - S(b)| runs +0.173, +0.109, ..., +0.028 along L^6R^3 ... L^12R^8. The room comes from the vertex B, which lies right of S(b) on this piece. The nearest edge is c_b -> B.
+  - L11 (its own container code): the distance to edge c_b -> B is 1.9e-6, 1.9e-8 and 1.9e-10 at s = 1e-2, 1e-3 and 1e-4 for j = -3, and about 0.021 s^2 for j = -6.
+- Exact asymptotics (`lines/L10/s3_asym.py`, NOTES 12.4): with u = (r+1, -r), cross(u, g - B) = a2(q) r^2 + a3(q) r^3 + ..., and the orders r^0 and r^1 vanish identically.
+  - a2 is affine in q. Values: a2(0) = -0.02122, a2(0.0174) = -0.01899, a2(0.03) = -0.01737. It stays negative up to q ~ 0.165.
+  - These match L11's measured 0.019 s^2 at j=-3 and 0.021 s^2 at j=-6. The two lines used different code.
+- Consequence for the certificate: factor out s^2 exactly. Then the s = 0 edge coefficient is -a2(q) > 0, so Bernstein sees no degeneracy at the corner. Together with the split away from the non-real Q = tau^-5 (NOTES 12.2), S3 should certify on the whole real set. L11 is implementing this (2c5e7f4 has the split; not merged until the rerun and log arrive).
+- Orchestrator rerun: s3_check.py and s3_asym.py both exit 0, with logs identical to the committed ones.
+- The backup route (N), gap(Y_x, Y_y) != 0 for non-adjacent pairs, is not needed. L10's view is that it is not provable with current tools.
+- Status: this is a numerical resolution plus an exact leading-order sign. It becomes a proof once L11's certificate passes.
+
 ## 2026-12-12 20:44Z (L11 8299b02, orchestrator rerun): unit-interval part of Y (II) proved for every n
 
 - Claim (L11 NOTES 4.4, `lines/L11/yunit_contacts.py`): for each n, the three root contacts of I_n lie strictly inside the open 135-degree cone at S(-n-1) and strictly outside the closed cone at S(-n). z_ab and z_mb need split ranges. The eps-affine trick covers every n.
