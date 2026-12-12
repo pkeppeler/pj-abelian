@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:22Z (referee 3a, cde9ae0): written glue of Step D, no breaking error; three fillable gaps
+
+- Scope: Lemma G, Lemma T, the reduction F, (II) from S1-S4, Y-side (2), and sec. 4.5. Cert rows were taken as given. Report: `docs/referee_3a.md`; scripts: `analysis/referee3a/`.
+- **Verdict: no class-A error.** F, the (II) derivation and L10 12.6 (a)-(d) hold as written.
+- Class B (each fixable with inputs already in the ledger, no new certificate):
+  - B1: in Lemma G Step 2, the "inside, not outside" step for cut (c) is not argued. At (w_n, 0) the wall cusp sends cuts (b) and (c) along the same vertical ray, so tangent directions cannot decide it. Fix via the B1 strips (or U(I_{n-1}) vs U(I_n)); the P side needs the same.
+  - B2: Lemma T (iii) never places the second cut A2 in the right face. One line closes it: z_mb is not on J_am, by F and (II).
+  - B3: the face fix's "Lemma T applied to [a, m]" reads as an infinite regress. Cite 9.2's "fill inside" step instead, and add a half-plane sentence for the parent-cusp order.
+- Class C:
+  - (I) is overstated as "all families";
+  - the two-sided corner localisation is unproved but unused, so the ledger should say "outer";
+  - the diameter constant is 8.68, not 4.34;
+  - stale status lines in L10 and L11;
+  - PROOF 4.3 claims something about Lemma T that Lemma T does not state.
+- Referee's own numerics on the real tree:
+  - chain tangency at S(x): angles fall like ~55/j degrees;
+  - (G3) ratio <= 0.89 against the bound 6.51;
+  - level-n hexagons lie at [0.26, 0.62] lam^k from the corner;
+  - the 9.1 cusp sign rule holds on 254/254 nodes per side.
+- Routing: B1-B3 and C1-C4 to L10; the L11 stale headers to L11; C2, C5, the D0 retag and the referee citations to L9 (after L10).
+- Referee 3b (cert scripts) is still running. Status: still "complete modulo referee".
+
 ## 2026-12-12 21:19Z (L8 f3de583, CI 49026868299 green): ledger row D0 is now fully Lean
 
 - `Construction.lean` adds `lam_mul_K` (lam K = tau^2, proved by linear_combination with (3 tau + 1)/7 times the cubic; checked by hand), `lam_ratio_eq` and `mu_ratio_eq`.
