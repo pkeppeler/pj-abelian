@@ -233,11 +233,78 @@ infinite tree the free leaf data do not survive. The "free parameter per split" 
   2 Var is the sum law at Y = 0. lambda and the uniqueness statement for the symmetric corner do not use separation.
 * Coupled problem (`coupled.py`): only (D) and the full (S) with rho^2 coupling are imposed. Separation (X-part = 0 and
   Y-part = 0 separately) is NOT imposed. Starting from non-separated leaf data (X and Y closures off their manifolds,
-  rho = 0.774 and 3), the solution converges to the separated tau solution. Separation is therefore an output
-  (numerically), not an input.
-* The two-mode wall analysis (sec. 4) uses the separated profiles. Given the coupled result, these are the solution.
+  rho = 0.774 and 3), the solution converges to the separated tau solution. [CORRECTED in sec. 8: this test started Newton on the
+  separated branch. It shows the separated branch is locally stable, NOT that it is the only solution. Sec. 8 shows
+  a second admissible branch at nodes with rho near 1, so separation is a genuine selection, as L3 says.]
+* The two-mode wall analysis (sec. 4) uses the separated profiles.
 
 **Same equation as globalsolve.py / shoot.py.** Yes. Its corner equation a2(l)/(1-l^2) = (1/2)(a1(l)^2/(1-l)^2 - 1),
 with a1 = l + thX(1-l), a2 = l^2 + 2 l thX (1-l) + qX (1-l)^2, is my X-wall with the unit-interval moments of the tau profile.
 Root 0.5199592250367745 = real root of 7 l^3 - 10 l^2 + 11 l - 4 (sec. 2). Measured per level and W-trend: sec. 1 and sec. 5
 (pooled 1/L fit 0.519987 +/- 0.00014, pull +0.19; L*(meas - pred) bounded with no trend over W = 150..7200).
+
+
+## 8. Computer-assisted proof (symmetric) and what fails for the coupled system
+
+Script `prove_unique.py` (sympy identities + python-flint arb branch-and-bound); `coupled_roots.py`, `coupled_branches.py`.
+
+### 8.1 Symmetric corner: PROVED (given the seam laws)
+
+Hypotheses. (H1) Every Farey interval [a,b] in [-1,0] satisfies the scalar law r A1^2 - (1-A1)^2/r = 2 Var (Y = 0;
+brief's per-coordinate laws at Y = 0). (H2) The normalised profile takes values in [0,1] (X monotone on each interval),
+and A1 is in (0,1) (non-degenerate). Moments are the true moments of the profile.
+
+Steps (each checked symbolically in `prove_unique.py`):
+1. Under (H1)-(H2) every interval has a parameter t >= 1 with A1 = t/(t+r), Var = r(t^2-1)/(2(t+r)^2).
+   (The law with Var >= 0 gives t^2 >= 1; A1 in (0,1) excludes t <= -1. Var <= A1(1-A1) also gives t <= 1+sqrt2, not needed.)
+2. Given the children's t_L, t_R, the parent law is, up to the positive factor r^2(r+1)^2, a product f1(sigma) f2(sigma)
+   of two factors linear in sigma. f1 has its root outside [0,1] for every r > 0, t_L, t_R >= 1 (it would need
+   r(t_R+1) + t_R <= 0). f2 gives sigma2 = (3r t_R + 2r + 3 t_L t_R + 2 t_L + 3 t_R + 2)/(2r t_L t_R + 2r t_L + 2r t_R + r + 5 t_L t_R + 2 t_L + 2 t_R + 2),
+   with 1 - sigma2 = (2 t_L - 1)(r (t_R+1) + t_R)/(...) > 0. **The admissible sigma is unique and explicit.**
+3. The parent's t = r A1/(1-A1) is then
+       **F(t_L, t_R) = (5 t_L t_R + 2 t_L + 2 t_R + 2)/(2 t_L t_R + 2 t_L + 2 t_R + 1), independent of r.**
+   So r -> 0 and r -> inf need no separate treatment. The tree equation is t(r) = F(t(1+r), t(r/(1+r))).
+4. F(tau,tau) = tau iff 2 tau^3 - tau^2 - 3 tau - 2 = 0 (F(t,t) - t = -(cubic)/(2t^2+4t+1)).
+5. F_L = (2t_R - 1)(3t_R + 2)/D^2 > 0, F_R = (2t_L - 1)(3t_L + 2)/D^2 > 0, D = 2(t_L+1)(t_R+1) - 1. With u = t_L+1,
+   v = t_R+1 >= 2: (2t-1)(3t+2) = 6x^2 - 11x + 3 <= 6x^2 and D >= 7uv/4, so
+   **F_L + F_R <= (96/49)(1/u^2 + 1/v^2) <= 48/49 < 1 on [1,inf)^2** (elementary).
+6. F is increasing in both arguments, F(1,1) = 11/7 and F < 5/2 (F - 5/2 = -(6t_L+6t_R+1)/(2D)). So every node
+   (each one is a parent) has t in [11/7, 5/2). arb branch-and-bound: F_L + F_R <= 0.1998 on [11/7, 5/2]^2
+   (233 boxes, rigorous upper bounds).
+7. Conclusion: M := sup over nodes |t - tau| <= 1 (finite by 6). By the mean value theorem on the convex box,
+   |t_node - tau| = |F(t_L,t_R) - F(tau,tau)| <= 0.1998 max(|t_L - tau|, |t_R - tau|) <= 0.1998 M, so M <= 0.1998 M,
+   M = 0. **Every interval has t = tau: the solution is unique, sigma(r) is the closed form of sec. 2.** Existence:
+   t = tau is consistent, and the moment recursion with sigma2 at every node converges (weights < 1).
+   kappa = F_L(tau,tau) = (2tau-1)(3tau+2)/(2tau^2+4tau+1)^2 = 0.0919409 (r-independent; = lambda/lambda_2).
+
+What is still numerical. The integer-level (wall) recursion: uniqueness of the geometric mode is shown by the upward
+contraction kappa (sec. 3, numerical; the quadratic's other root 5.655 is excluded because it grows toward the corner).
+A proof would apply the same treatment to the wall map. This is straightforward but not done.
+
+### 8.2 Coupled system (finite asymmetry): separation is NOT forced. Branch structure.
+
+Node state: X parameter t (any A1 gives t), Y mean fixed by (D) to B1 = 1/(1 + r t) (exact), plus a deviation
+e = EX/2 (X-law defect), with (S) EX + rho^2 EY = 0.
+* **[D] The children's deviations cancel exactly in the parent's (S)**. A child's e enters the parent's X second moment
+  as w (1-sigma_X)^2 e and its Y second moment as w (1-sigma_Y)^2 e/rho_child^2. Since rho_child = rho (1-sigma_Y)/(1-sigma_X)
+  (resp. sigma_Y/sigma_X), the rho^2-weighted sum cancels. Checked numerically to 1e-14. The same cancellation holds
+  in the sum wall (int X^2 - int Y^2). So the t's satisfy a closed node equation given rho, and e never feeds upward.
+* **[D] The separated branch exists at every node for every rho**: sigma_X = sigma2(t_L, t_R, r) makes EX = 0; the Y law
+  is the mirror problem (r -> 1/r, children swapped), whose t is F(t_R, t_L) = F(t_L, t_R) (F is symmetric), consistent with (D).
+* **[M] A second admissible root exists.** For random (r, rho, t_L, t_R) with t in [1, 1+sqrt2], 1327 of 20000 samples
+  have an extra root with sigma_X, sigma_Y in [0,1], 0 <= Var <= A1(1-A1) for X and Y, and t >= 1. It sits in a band
+  around rho = 1 (children at tau: r = 1/8: rho in [0.47, 0.95]; r = 1/3: [0.64, 1.0]; r = 3: [1.05, 1.57];
+  r = 8: [1.0, 2.1]). At r = 1, rho = 1 the root set is a whole curve.
+  Origin: rho = 1 means Delta eta = 0 on the interval, the eta-law degenerates to 0 = 0, and only one equation is left
+  for (sigma_X, sigma_Y). Near rho = 1 this unfolds into a second branch.
+* **On the actual corner tree** (rho0 = 0.774 on [-1,0], separated solution): 145 of 8191 nodes to depth 12 admit the
+  alternative branch (shallowest at depth 6: r = 3.25, rho = 1.025). Switching any of them gives another exact solution
+  of the per-coordinate laws: the ancestors stay on the separated branch, consistent because e cancels. So
+  **the brief's exact system has more than one solution; separation is an extra selection** (agreeing with L3's
+  diagnosis; here the freedom is a discrete branch choice at near-degenerate nodes, not a continuous parameter).
+* **Size of the effect.** Switching all 145 nodes (depth <= 12, rho-feedback ignored) moves the root t by -5.9e-7 and lambda
+  by +4.7e-9. Deeper switches are damped by about kappa per level. beta and the switch ratio are affected at most at the
+  1e-8 level, far below data resolution. The predicted numbers stand; the selection question is only conceptual.
+* Not done: an interval proof for the coupled system. It is not true as stated (non-uniqueness). What can be proved
+  is that the separated branch is the unique solution on the sub-tree of nodes with rho outside the two-root band,
+  plus the bound above on the effect of the others.
