@@ -484,3 +484,40 @@ Reading:
 * The failure modes at delta != 0 are of two kinds: no root at all ('inf'), or a branch whose gap reaches a
   minimum |gap| ~ 4e-7 .. 8e-6 without changing sign (near-double root). The second kind means delta moves a
   tangency off the real axis.
+
+### 7.6 Scheme residual of the assembled u* (centre column + quadrant cap, wall layer from data)
+
+`ustar/residual.py`, `residual.json`. Setup:
+* u* is the closed-form piece wherever the W = 7200 window-60 Hessian identifies one. Library: 993 pieces, i.e.
+  P_c, Y_c with c in [-12, 0] and k <= 12, the 30 wall pieces of 7.5, P_0, band. That covers ~31-33% of grid points.
+* Elsewhere u* takes the data value U/L^2.
+* Operator: the inner scheme of section 4 (circles r >= 1/16, floor 0, R = 3), full width by mirror symmetry,
+  eta < h - 4/N.
+* Residual |T u - u| in units of h^2:
+
+| N | data, all points (median / 99% / max) | u* patch interiors | u* at patch edges | u* unlabelled |
+|---|---|---|---|---|
+| 80 | 0.0009 / 0.039 / 0.110 | 0 / 0 / 0 | 0.078 / 0.22 / 0.22 | 0.004 / 0.10 / 0.13 |
+| 160 | 0.0001 / 0.032 / 0.102 | 0 / 0 / 0 | 0.24 / 0.71 / 0.90 | 0.003 / 0.37 / 0.84 |
+| 320 | 0.0005 / 0.032 / 0.101 | 0 / 0 / 0 | 0.25 / 2.6 / 3.5 | 0.002 / 1.4 / 2.6 |
+
+* **Patch interiors: residual exactly 0** at all N. Each closed-form piece is an exact fixed point of the scheme,
+  since its Hessian lies on dGamma-bar.
+* **The data itself is a near fixed point**: median <= 1e-3 h^2, max 0.10 h^2, flat in N.
+* **Patch edges: not a clean test.** No edge stencil is entirely closed-form: the window labelling leaves a band of
+  ~30 cells unlabelled along every boundary. The edge residual therefore measures the O(1/L) data-model offset
+  (~0.25/L, matching the value checks of 7) divided by h^2; that is why it grows like N. It carries no information
+  about the C^1 gluing.
+* A clean edge test needs patch boundaries built from the model: the sector geometry at each tangent contact plus
+  the LPS gasket fillings. Not done.
+
+Status of the orchestrator's criterion (7.1):
+1. every piece's Hessian in dGamma-bar: **verified** (by construction; P/Y families and the wall family);
+2. C^1 everywhere:
+   * **verified at every tangent contact** of the constructed families: seam Farey tree, P_c/Y_c, P_0/band,
+     top-wall tree to depth 4 on [-3, 0];
+   * **not verified as a complete tiling**: gasket fillings, left wall, and the edge geometry are assumed from
+     LPS/data;
+3. u* = 0 on the walls: touch points verified (Y_n, wall family); between touches, the wall layer is the
+   accumulating wall family;
+4. accumulation sets (seam, corner, cap tip): not addressed beyond what L3c/L7 proved for the seam laws.
