@@ -66,8 +66,8 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
 * (Numerical) Continuum K_L: h_L = 0.6709 (W = 100 and 150 agree to 1e-4), beta_L = 0.2234, h^2 + beta^2 = 1/2 again.
   So **switch ratio >= ~1.342**, conditional only on discrete -> continuum convergence of K_L (per-W bounds rigorous).
   Bracket now ~1.342 <= ratio <= sqrt 2 (measured 1.3629).
-* Note: h^2 + beta^2 = 1/2 holds in every relaxation L6 has solved (obstacle, Gamma-bar relaxations, K_L), so it is a
-  property of the centre-column structure (dyy = 2, 1, 0 stacked) and not specific to the Apollonian packing.
+* Note: h^2 + beta^2 = 1/2 holds in the Gamma-bar relaxations and in K_L (not checked for the obstacle relaxation), so it
+  looks like a property of the centre-column structure (dyy = 2, 1, 0 stacked), not of the Apollonian packing.
 
 ## 2026-12-12 15:45Z (L1 merge, c6d5cb5): beta convention resolved; pre-registered cap test
 
