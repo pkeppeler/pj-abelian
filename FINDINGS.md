@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:20Z (orchestrator): write-up artifact revised
+
+The write-up (claude.ai artifact 7EdDiF875e535HvoG7egS5, version 1797096044-e6da) now states the closed form and its
+derivation, the 30-width measurement and the pre-registered tests (with the 14400 timing caveat), the exact switch
+theorem, a five-link proof-status list (Lean-proved / proved / reduced / being written / open), the L5 rates, Kaiser and
+the Pegden-Smart/Sportiello remark, and the mistakes made in this session. The earlier "closed form unlikely" and the
+mesh-solve status are marked superseded rather than deleted.
+
 ## 2026-12-12 17:17Z (L6 9be1c27, L5 final 7065db9): wall law forced to depth 5; square regime rigid; L5 stopped
 
 * (L6, numerical) Wall-law window on [-1,0]: depth 3 accepts |delta| <= 1e-5, depth 4 rejects 1e-5 (5 of 6 cases),
