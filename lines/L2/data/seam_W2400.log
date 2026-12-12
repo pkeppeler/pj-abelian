@@ -1,2 +1,93 @@
-        0: S (0.500833, 0.188880) gap*L^2 -0.00 cells 1642/82432  [4s]
-       -1: S (0.206372, 0.151395) gap*L^2 -0.00 cells 3310/1731  [8s]
+        0: S (0.500000, 0.188463) gap*L^2 +108.00 cells 184360/82432  [2s]
+       -1: S (0.206372, 0.150979) gap*L^2 +63.00 cells 65120/58110  [3s]
+       -2: S (0.097251, 0.088088) gap*L^2 -47.00 cells 12554/15256  [5s]
+     -1/2: S (0.360683, 0.230321) gap*L^2 +108.00 cells 18721/3240  [18s]
+     -3/2: S (0.163265, 0.142441) gap*L^2 -51.00 cells 2353/1073  [19s]
+     -1/3: S (0.428363, 0.235527) gap*L^2 +14.00 cells 6457/2521  [24s]
+     -2/3: S (0.293003, 0.218451) gap*L^2 +11.00 cells 14342/3588  [26s]
+     -4/3: S (0.190962, 0.155144) gap*L^2 +2.00 cells 679/340  [27s]
+     -5/3: S (0.138900, 0.125573) gap*L^2 -16.00 cells 3143/1213  [28s]
+     -1/4: S (0.459808, 0.222407) gap*L^2 -0.00 cells 4531/2671  [29s]
+     -3/4: S (0.256976, 0.196168) gap*L^2 +14.00 cells 4759/4377  [30s]
+     -5/4: S (0.199500, 0.154102) gap*L^2 +7.00 cells 347/215  [31s]
+     -7/4: S (0.123698, 0.112453) gap*L^2 +2.00 cells 1949/883  [32s]
+     -1/5: S (0.477509, 0.208455) gap*L^2 -6.00 cells 2464/1068  [34s]
+     -2/5: S (0.392961, 0.245106) gap*L^2 +8.00 cells 3153/605  [34s]
+     -3/5: S (0.332986, 0.236776) gap*L^2 +8.00 cells 3258/592  [36s]
+     -4/5: S (0.233028, 0.180550) gap*L^2 -7.00 cells 1244/2177  [38s]
+     -6/5: S (0.204290, 0.153478) gap*L^2 +0.00 cells 344/246  [39s]
+     -7/5: S (0.179300, 0.153894) gap*L^2 +1.00 cells 686/447  [40s]
+     -8/5: S (0.157643, 0.141816) gap*L^2 -0.00 cells 599/422  [41s]
+     -9/5: S (0.111828, 0.102666) gap*L^2 -2.00 cells 1511/828  [41s]
+     -1/6: S (0.484798, 0.197834) gap*L^2 +1.00 cells 1277/829  [43s]
+     -5/6: S (0.220325, 0.170762) gap*L^2 -3.00 cells 965/1009  [44s]
+     -7/6: missing P=None Y=None
+    -11/6: S (0.104123, 0.095377) gap*L^2 -4.00 cells 647/511  [45s]
+     -1/7: S (0.493336, 0.194711) gap*L^2 -0.00 cells 778/978  [47s]
+     -2/7: S (0.445023, 0.237193) gap*L^2 -0.00 cells 870/1111  [47s]
+     -3/7: S (0.379633, 0.240108) gap*L^2 +0.00 cells 1371/425  [47s]
+     -4/7: S (0.346314, 0.238859) gap*L^2 -0.00 cells 2039/590  [48s]
+     -5/7: S (0.282174, 0.214286) gap*L^2 -0.00 cells 1097/908  [49s]
+     -6/7: S (0.217201, 0.162224) gap*L^2 +0.00 cells 813/795  [49s]
+     -8/7: missing P=None Y=None
+     -9/7: degenerate piece
+    -10/7: S (0.173053, 0.150562) gap*L^2 +0.00 cells 458/502  [50s]
+    -11/7: degenerate piece
+    -12/7: S (0.132237, 0.127239) gap*L^2 +0.00 cells 489/745  [50s]
+    -13/7: S (0.101000, 0.091837) gap*L^2 -0.00 cells 573/363  [51s]
+     -1/8: degenerate piece
+     -3/8: S (0.411079, 0.248646) gap*L^2 -1.00 cells 1155/678  [52s]
+     -5/8: S (0.314869, 0.234902) gap*L^2 -0.00 cells 1223/1205  [52s]
+     -7/8: missing P=None Y=None
+     -9/8: missing P=None Y=None
+    -11/8: degenerate piece
+    -13/8: S (0.149521, 0.139109) gap*L^2 -0.00 cells 1016/654  [53s]
+    -15/8: missing P=None Y=None
+     -1/9: missing P=None Y=None
+     -2/9: S (0.464598, 0.220950) gap*L^2 +0.00 cells 1203/692  [54s]
+     -4/9: S (0.368805, 0.238859) gap*L^2 +0.00 cells 850/833  [57s]
+     -5/9: degenerate piece
+     -7/9: degenerate piece
+     -8/9: missing P=None Y=None
+    -10/9: missing P=None Y=None
+    -11/9: degenerate piece
+    -13/9: degenerate piece
+    -14/9: missing P=None Y=None
+    -16/9: missing P=None Y=False
+    -17/9: missing P=None Y=None
+    -1/10: missing P=None Y=None
+    -3/10: degenerate piece
+    -7/10: missing P=False Y=True
+    -9/10: missing P=None Y=None
+   -11/10: missing P=None Y=None
+   -13/10: missing P=None Y=None
+   -17/10: degenerate piece
+   -19/10: missing P=None Y=None
+    -1/11: missing P=None Y=None
+    -2/11: degenerate piece
+    -3/11: missing P=False Y=False
+    -4/11: S (0.419617, 0.243440) gap*L^2 -0.00 cells 1129/846  [58s]
+    -5/11: degenerate piece
+    -6/11: degenerate piece
+    -7/11: missing P=True Y=False
+    -8/11: S (0.269263, 0.208871) gap*L^2 +0.00 cells 1048/1083  [60s]
+    -9/11: degenerate piece
+   -10/11: missing P=None Y=None
+   -12/11: missing P=None Y=None
+   -13/11: missing P=None Y=None
+   -14/11: missing P=None Y=None
+   -15/11: degenerate piece
+   -16/11: missing P=None Y=None
+   -17/11: missing P=None Y=None
+   -18/11: missing P=False Y=False
+   -19/11: degenerate piece
+   -20/11: missing P=None Y=None
+   -21/11: missing P=None Y=None
+    -1/12: missing P=None Y=None
+    -5/12: degenerate piece
+    -7/12: degenerate piece
+   -11/12: missing P=None Y=None
+   -13/12: missing P=None Y=None
+   -17/12: degenerate piece
+   -19/12: missing P=None Y=None
+   -23/12: missing P=None Y=None
