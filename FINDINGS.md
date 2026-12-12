@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:59Z (L6 5b91ffb, NOTES sec. 11, gapmap_7200.png): seam-gap geometry from data
+
+* (Numerical, W = 7200) All patches in the P-side seam gaps of [-1, 0] are cusped curvilinear triangles (LPS
+  Apollonian-triangle type). The model's Farey contacts sit at shared vertices. Gaskets fill the gaps below the seam
+  with certified curvatures 12/28/52/76/148; nothing unexpected. The seam runs through a thin band of high-k P/Y
+  pieces.
+* (Correction of an earlier reading) P_a's patch is not bounded by the line xi = S_xi(a) (where P_a = q_a to second
+  order); it extends well to the right of it. That line is the axis of P_a's cusp at S(a). Y_c reaches S(c) to within
+  a few rows; the P_c cusp points straight down from S(c) but is detected only 0.006-0.010 (in units of L) below it,
+  with no trend in W. The averaging window cannot resolve thin cusps, so this is open.
+* Sent to L10 directly; L6 offered cell-by-cell tests of L10's candidate outlines against the 7200 identity.
+
 ## 2026-12-12 17:56Z (L8 6cb3981, CI run 49006341753 green, 154 theorems): T4 machine-checked
 
 * (Machine-checked, unconditional, SandpileL8/Switch.lean) For W, H >= 1 and c = capC W, the last nonzero row of the
