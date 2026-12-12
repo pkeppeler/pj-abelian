@@ -412,10 +412,10 @@ def certify_strict(cands, k, open_edges, box=(F(0), F(1), F(0), F(1)), depth=0):
                 continue
             v = num_eval(red(bp), S2, W2); m = min(m, (v / (np.abs(v).max() + 1e-300)).min())
         return m
-    for c in sorted(cands, key=lambda c: -marg(c))[:6]:
+    for c in sorted(cands, key=lambda c: -marg(c))[:10]:
         if all(strict_ok(tst, k, box, open_edges) for tst in c[0]) and all(nonneg_ok(tst, k, box) for tst in c[1]):
             return 1
-    if depth >= 6: return None
+    if depth >= 10: return None
     ms, mw = (s0 + s1) / 2, (w0 + w1) / 2
     n = 0
     for b in ((s0, ms, w0, mw), (ms, s1, w0, mw), (s0, ms, mw, w1), (ms, s1, mw, w1)):
