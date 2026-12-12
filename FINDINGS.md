@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:46Z (L12 c8ce682): the seam as a de Rham curve, made strict; the family is forced
+
+- Status: proved by L12, not refereed. Scripts `t4_seam.py`, `t5_strict.py` and `t6_family_regularity.py` rerun by the orchestrator from a clean copy: all PASS.
+- **Exact normalisation.** For c in [-n-1, -n]:
+  - X(c) = X0 lam^n [lam + (1 - lam) sigma_X(c - floor c)/(tau + 1)], where sigma_X(u) is the l1-arclength of the convex de Rham curve D_{tau^2/K, 1/K} up to its point with tangent slope parameter u.
+  - Y is the same with mu, Y0 and the mirror curve.
+  - In words: **each seam coordinate is arclength as a function of tangent slope** on one fixed curve. The unit intervals differ only by the corner law diag(lam, mu).
+- **Checked against the real construction, not only L12's own rule:**
+  - L10's rule at 50 digits: 16380 points, error 2.7e-51;
+  - `l10core.Seam(D=14)`: 16388 points, 1.7e-16;
+  - L6's solver-derived seam data: 385 points in [-6, 0], 1.1e-16.
+- **Forced, not just observed:**
+  - X's increment series has Hankel rank exactly 2, so its minimal realisation is unique up to GL2 (Schuetzenberger).
+  - U and U^T come from the Farey denominator recursion.
+  - alpha = sX(inf) and beta = 1 - sX(0).
+  - a + b + sqrt(ab) = 1 is forced by positivity of the chord eigenvector. For the seam this is K = tau^2 + tau + 1.
+  - The family is one-parameter in alpha/beta: Apollonian 1, seam X tau^2, seam Y tau^-2. The cubic for tau is not used for the curve shape; it enters only through the corner closure.
+- **Regularity of the seam curves:**
+  - C^1, strictly convex, tangent ?^{-1}; modulus ~1/log, so not Hoelder.
+  - X'(c) = 0 at rationals and Lebesgue-a.e., X'(c) = +inf dX-a.e., and X' is never finite and nonzero.
+- Novelty: L12-lit's follow-up is checking this family and the seam results.
+
 ## 2026-12-12 21:42Z (L12-lit 6496a92): literature check. The main result is not found in print; most Apollonian regularity facts are de Rham 1959
 
 Report: `docs/literature_apollonian.md`, written in the user's unrestricted-network environment. It read full texts where it could; all 54 arXiv works citing LPS were grepped.
