@@ -16,7 +16,7 @@ tau = the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.7148059167...), and
     h := (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699...,      2h = 1.3627941...
 
 **Main Theorem (conditional on the open inputs of sec. 6 -- (G2c-side), (alpha_Y),
-(alpha_P), (beta3), (gamma_Y) assigned to L11, and (B4) [num]; Lemma G is proved from these (L10 sec. 11) -- and the cited results C1-C3).** Let
+(alpha_P), (beta3), (gamma_Y) assigned to L11; Lemma G is proved from these (L10 sec. 11) -- and the cited results C1-C3).** Let
 H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). Then
 
     H_switch(W) / W  ->  2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      cap_rows(W) / W -> h      (W -> inf).
@@ -288,10 +288,14 @@ global assembly was unstated):**
       gives top wall in {0 < xi < 1/2, eta > 0}, left wall in {xi > 0, eta < h}, and (gamma) for the walls.
     * (B2) seam-P hexagons of [a, b] lie in the strip S_xi(a) < xi < S_xi(b) with eta <= eta(z^P_ab) <= 0.50229 < h.
       This gives (gamma) for P and child separation by xi = S_xi(m).
-  * **(B4) [num]** (L10 11.1: "num, exact form"): at z^Y_{n,n+1} the seam-Y and top-wall hexagons of (n, n+1/2, n+1)
-    occupy adjacent sectors sharing Y_n's ray (Y_n cusp, Y_{n+1} smooth); same on the P side. **Used in Lemma G Step 2**
-    (the direction in which the cuts enter at z_{n,n+1}), so it is a numerical input until proved. It should follow from
-    Theorem 5's explicit hexagons as (H-L') did (L10 9.1).
+  * **(B4) [proved, L10 11.1 (87698b6, 473ece6), checked]**: at z^Y_{n,n+1} (and z^P_{n,n+1}) the seam and wall hexagons of
+    (n, n+1/2, n+1) occupy adjacent sectors sharing Y_n's (P_n's) ray (-1,-1); Y_n (P_n) has a cusp and Y_{n+1} (P_{n+1})
+    is smooth.
+    * The triple has r = 1 in all four families, and all scale factors are positive: Lam_P > 0; Lam_Y > 0 since
+      Q = rho_0 tau^{-2k} <= rho_0 < 1 (Theorem 4); Dw, Dv > 0. So the rays come from H(1) and swap(H(1)) (Theorem 5) with
+      no case split.
+    * The shared segment on the Y side has length 0.0080 (n = -1) and 0.0136 (n = -2).
+    * Used in Lemma G Step 2.
   * [OPEN, assigned to L11; numerics: referee 2, depth 7, 0 cross-family overlaps]:
     * **(alpha_Y)** seam-Y vs top-wall closed hexagons are disjoint, except the pair at z^Y_{n,n+1}. Their intersection
       lies on Y_n's tangent ray at z, and it is a segment, not a point (L10 corrects referee 2). By the 6.1 strict-convexity
@@ -301,12 +305,12 @@ global assembly was unstated):**
     * **(gamma_Y)** seam-Y hexagons of different unit intervals are disjoint. (No strip claim: the per-interval
       diagonal strip X(a) < xi + eta < X(b) is false for general [a, b]. Only the unit-interval version holds numerically,
       and L10 11.2 (04dd5f8) now states plain disjointness.)
-  * **Lemma G (global assembly)** [proved given (G2c-side), (alpha_Y), (alpha_P), (beta3), (gamma_Y), (B4); L10 NOTES 11.3,
+  * **Lemma G (global assembly)** [proved given (G2c-side), (alpha_Y), (alpha_P), (beta3), (gamma_Y); L10 NOTES 11.3,
     checked]. Sequential cross-cuts:
     * Step 0: band vs cap along eta = h.
     * Step 1: the seam as a cross-cut (E3).
     * Step 2: on the Y side, downward induction cutting off G^Y(n, n+1), G_W(n, n+1) and the patch Y_n by three chains;
-      validity checked for simplicity, boundary avoidance and inside-ness, using (B4) at z_{n,n+1}; the theta-curve theorem.
+      validity checked for simplicity, boundary avoidance and inside-ness, using (B4) [proved] at z_{n,n+1}; the theta-curve theorem.
     * Step 3: R_n shrinks to the corner.
     * Step 4: the P side by mirror.
     Two-sided corner localisation: level-n pieces at distance in [c lam^{|n|}, C lam^{|n|}] from the corner (lower bound
@@ -400,7 +404,7 @@ scripts `analysis/referee/`). We use arXiv 1208.4839v2, not the published GAFA v
 * (C4, Dhar / abelian property: now closed in Lean, see sec. 1.) Previously: it linked the Lean `Burns` to the textbook
   definition of recurrence.
 
-**Numerical-only inputs remaining in the chain:** the Y side of (G2c-side), (alpha_Y), (alpha_P), (beta3), (gamma_Y), (B4) (numerically verified). All other [num] items in L6/L10 are cross-checks, not inputs.
+**Numerical-only inputs remaining in the chain:** the Y side of (G2c-side), (alpha_Y), (alpha_P), (beta3), (gamma_Y) (numerically verified). All other [num] items in L6/L10 are cross-checks, not inputs.
 
 **Not needed:** the seam laws as hypotheses (u* is defined by the construction; its h is the closed form by
 `centre_closure`); a convergence rate; C^{1,alpha} up to the boundary; Cor. 1.4's uniqueness; Kaiser-type rigidity;
