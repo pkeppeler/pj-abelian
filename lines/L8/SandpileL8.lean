@@ -17,3 +17,6 @@ import SandpileL8.Hexagon
 import SandpileL8.Hexagon2
 import SandpileL8.Construction
 import SandpileL8.CertPilot
+import SandpileL8.YSide
+import SandpileL8.YLeaves
+import SandpileL8.YFaith
