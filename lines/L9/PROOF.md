@@ -199,8 +199,10 @@ matching ours.
   three Hessian circles. For a Ford triple the two Soddy "circles" are the inner circle G and the common tangent line.
   The line root corresponds to a collinear configuration, excluded here. So B^- = G, and each edge p_j p_k is parallel to
   l^{1/2}(c_G - c_i): this is LPS's chord rule, so our triangle is LPS's vertex triangle up to translation and real
-  scaling. Cross-checks: referee `roots2.py` (exactly two shapes, LPS's and the collinear one), `chord.py` (chord rule
-  to 1e-9 deg on both seam sides). This replaces L10 6.1's numerical chord-rule check as an input.
+  scaling. Independent direct proof: **L10 Theorem 6** (NOTES sec. 10, b0735cc) [proved]. The inner Soddy circle is
+  rational, and each edge of T(r) is exactly parallel to its half-angle line, for every Farey triple (P, Y, wall).
+  Either route suffices. Cross-checks: referee `roots2.py` (exactly two shapes, LPS's and the collinear one),
+  `chord.py`. This replaces L10 6.1's numerical chord-rule check as an input.
 * (ii) **Uniqueness of the outer data.** Given the vertices and the three Hessians, C^1-matched quadratics are unique
   up to one common affine function (LPS (7.6)-(7.7)). So our (phi_a, phi_m, phi_b) = (u_0 pieces) + A for an affine A,
   after the similarity of (i). Real scaling by s (including s < 0) maps C^{1,1} fills to C^{1,1} fills with the same
@@ -235,15 +237,14 @@ matching ours.
   * P side: reduced to pure modes (L10 sec. 5).
   * Y side: discrete invariant Q = rho_0 tau^{2j} (L10 Thm 4) gives countably many 1-D families.
 
-**Pending small item (derivable, not counted as an open input):** convexity of the filled set R = Z minus the outer
-degenerate triangles (used by L10 Lemma T; not stated by LPS; L10 asked for the proof).
-
 **Closed since the first pass (for the record):**
 * O4 Lam_Y != 0 [proved, L10 Theorem 4, NOTES 7.1]: Q := rho(r + tau)/(r tau + 1) has Q_L = Q/tau^2, Q_R = tau^2 Q,
   so Q = rho_0 tau^{2j} with rho_0 = 0.7742 in (tau^-2, 1), Q != 1, |Lam_Y|/Lam_P >= 0.127239.
 * (H-L') [proved, L10 NOTES 9.1, from Theorem 5's explicit rational hexagons].
 * (S) eliminated [L10 NOTES 9.2]: Lemma T now gives (G4) from (G2c-side) + LPS (A) alone.
 * C4 (burning test = stabilisation topples every site once) [Lean, L8 206e5e5, merge pending CI].
+* Convexity of R = Z minus the outer degenerate triangles [proved, L10 NOTES 10.2, given C1(b)]: total turning 2 pi,
+  right-angle corners. (Was a pending small item.)
 
 ### 6.1 What L11 must deliver (the exact form L10 Lemma T, NOTES 9.2, consumes)
 
@@ -305,8 +306,7 @@ scripts `analysis/referee/`). We use arXiv 1208.4839v2, not the published GAFA v
     supersolution half; we have our own proof of both (L9 NOTES 4.1). Referee: OK.
   * (d) Def. 5.6-5.8, Thm 7.1, Sec. 7.2: Z = cl S is the convex hexagon, including the three outer degenerate
     Apollonian triangles. The newly filled set is R = Z minus those triangles, bounded by three Apollonian arcs.
-    Referee: OK. **Convexity of R** (used by L10 Lemma T) is not stated by LPS; it is derivable, and L10 has been asked
-    for the one-line proof [pending, L10].
+    Referee: OK. **Convexity of R** (used by L10 Lemma T) is not stated by LPS; proved in L10 NOTES 10.2 from Thm 5.5.
   * (e) Thm 7.2: existence of SOME C^{1,1} function on cl S with D^2 u = m(C) on each T_C. **Matching our outer pieces
     needs sec. 4.4** (referee: "missing step, claim true"; now written).
   * (f) Sec. 7.2: the unfilled set shrinks geometrically, mu(V) >= kappa mu(R) for a universal kappa > 0, so the fill has
