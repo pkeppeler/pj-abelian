@@ -422,6 +422,78 @@ theorem psi_lam : psi lam = lam := by
   rw [div_eq_iff (by linarith)]
   linear_combination lam_wall
 
+/-! ### Derivation of the level recursion from the wall laws (L3c sec. 9) -/
+
+/-- Mean of `X / X(-n)` over the unit interval `[-n-1, -n]` when `X(-n-1) = ell X(-n)` and the
+normalised profile is the tau profile at `r = 1` (mean `tau/(tau+1)`). -/
+noncomputable def a1W (l : ℝ) : ℝ := l + tau / (tau + 1) * (1 - l)
+/-- Second moment of the same (variance of the tau profile at `r = 1`: `(tau-1)/(2(tau+1))`). -/
+noncomputable def a2W (l : ℝ) : ℝ :=
+  l ^ 2 + 2 * l * (tau / (tau + 1)) * (1 - l) +
+    ((tau - 1) / (2 * (tau + 1)) + (tau / (tau + 1)) ^ 2) * (1 - l) ^ 2
+/-- `G(ell) = ell * g(ell)`, so that `I(-n-1) = X(-n) G(ell_n)`. -/
+noncomputable def GW (l : ℝ) : ℝ := ((3 * tau + 2) - (2 * tau + 1) * l) / (2 * (tau + 1))
+
+lemma wall_key (l : ℝ) : 2 * a2W l + 1 - l ^ 2 - a1W l ^ 2 = 2 * a1W l * GW l := by
+  have h : tau + 1 ≠ 0 := by linarith [one_lt_tau]
+  unfold a2W a1W GW
+  field_simp
+  ring
+
+lemma GW_mul (l : ℝ) : GW l * (2 * (tau + 1)) = (3 * tau + 2) - (2 * tau + 1) * l := by
+  have h : 2 * (tau + 1) ≠ 0 := by linarith [one_lt_tau]
+  unfold GW
+  field_simp
+
+lemma GA_mul (l : ℝ) : (GW l + a1W l) * (2 * (tau + 1)) = (5 * tau + 2) - (2 * tau - 1) * l := by
+  have h : tau + 1 ≠ 0 := by linarith [one_lt_tau]
+  unfold GW a1W
+  field_simp
+  ring
+
+lemma a1W_pos {l : ℝ} (h0 : 0 ≤ l) (h1 : l ≤ 1) : 0 < a1W l := by
+  have ht := one_lt_tau
+  have hth : 0 < tau / (tau + 1) := div_pos (by linarith) (by linarith)
+  have hth1 : tau / (tau + 1) < 1 := by rw [div_lt_one (by linarith)]; linarith
+  unfold a1W
+  rcases le_total l (1 / 2) with h | h
+  · nlinarith [mul_le_mul_of_nonneg_left h hth.le]
+  · nlinarith [mul_nonneg hth.le (sub_nonneg.2 h1)]
+
+/-- **Level recursion from the walls (L3c sec. 9).** Level `n` is the integer `c = -n`.
+`X n > 0` is the diagonal seam coordinate there, `I n = int X` and `J n = int X^2` up to `-n`.
+`ell n = X (n+1) / X n` lies in `[0,1]`. Assume three things:
+* each unit interval adds the tau-profile moments: `I n = I (n+1) + X n * a1W (ell n)` and
+  `J n = J (n+1) + X n^2 * a2W (ell n)`;
+* the symmetric wall law `J n = (I n^2 - X n^2)/2` holds at every integer.
+Then `ell n = psi (ell (n+1))` for all `n`. With `wall_unique`, `ell n = lambda`. -/
+theorem wall_recursion (X I J ell : ℕ → ℝ) (hX : ∀ n, 0 < X n) (h01 : ∀ n, 0 ≤ ell n ∧ ell n ≤ 1)
+    (hstep : ∀ n, X (n + 1) = ell n * X n)
+    (hI : ∀ n, I n = I (n + 1) + X n * a1W (ell n))
+    (hJ : ∀ n, J n = J (n + 1) + X n ^ 2 * a2W (ell n))
+    (hwall : ∀ n, J n = (I n ^ 2 - X n ^ 2) / 2) :
+    ∀ n, ell n = psi (ell (n + 1)) := by
+  have step : ∀ n, I (n + 1) = X n * GW (ell n) := by
+    intro n
+    have e : 2 * a1W (ell n) * X n * (I (n + 1) - X n * GW (ell n)) = 0 := by
+      linear_combination (-2) * hwall n + 2 * hwall (n + 1) + 2 * hJ n
+        - (I n + I (n + 1) + X n * a1W (ell n)) * hI n
+        - (X (n + 1) + ell n * X n) * hstep n + X n ^ 2 * wall_key (ell n)
+    have hne : 2 * a1W (ell n) * X n ≠ 0 :=
+      mul_ne_zero (mul_ne_zero two_ne_zero (a1W_pos (h01 n).1 (h01 n).2).ne') (hX n).ne'
+    have := (mul_eq_zero.1 e).resolve_left hne
+    linarith
+  intro n
+  have E : X n * (GW (ell n) - ell n * (GW (ell (n + 1)) + a1W (ell (n + 1)))) = 0 := by
+    linear_combination -(step n) + hI (n + 1) + step (n + 1)
+      + (GW (ell (n + 1)) + a1W (ell (n + 1))) * hstep n
+  have E2 := (mul_eq_zero.1 E).resolve_left (hX n).ne'
+  have ht := one_lt_tau
+  have hd := psi_den_ge (h01 (n + 1)).2
+  unfold psi
+  rw [eq_div_iff (by linarith)]
+  linear_combination (-2 * (tau + 1)) * E2 - ell n * GA_mul (ell (n + 1)) + GW_mul (ell n)
+
 /-- **Wall recursion uniqueness (L3c sec. 9).** If the level ratios `ell_n = X(-n-1)/X(-n)` lie in
 `[0,1]` and satisfy `ell_n = psi(ell_{n+1})` for all `n` (the consecutive-wall relation derived in
 L3c from the wall laws and the tau profile; hypothesis here), then `ell_n = lambda` for all `n`. -/
@@ -448,6 +520,18 @@ theorem wall_unique (ell : ℕ → ℝ) (h01 : ∀ n, 0 ≤ ell n ∧ ell n ≤ 
   intro n
   have := eq_zero_of_abs_le_pow (by norm_num) (by norm_num) (fun m => hm m n)
   linarith
+
+/-- **Corner level ratio (L3c secs. 8-9 combined, symmetric corner).** Under the hypotheses of
+`wall_recursion`, every level ratio equals lambda, the real root of `7l^3 - 10l^2 + 11l - 4`. -/
+theorem levels_eq_lam (X I J ell : ℕ → ℝ) (hX : ∀ n, 0 < X n) (h01 : ∀ n, 0 ≤ ell n ∧ ell n ≤ 1)
+    (hstep : ∀ n, X (n + 1) = ell n * X n)
+    (hI : ∀ n, I n = I (n + 1) + X n * a1W (ell n))
+    (hJ : ∀ n, J n = J (n + 1) + X n ^ 2 * a2W (ell n))
+    (hwall : ∀ n, J n = (I n ^ 2 - X n ^ 2) / 2) :
+    ∀ n, ell n = lam ∧ 7 * ell n ^ 3 - 10 * ell n ^ 2 + 11 * ell n - 4 = 0 := by
+  intro n
+  have h := wall_unique ell h01 (wall_recursion X I J ell hX h01 hstep hI hJ hwall) n
+  exact ⟨h, by rw [h]; exact lam_cubic⟩
 
 /-! ## Centre closure: the conditional switch-ratio theorem -/
 

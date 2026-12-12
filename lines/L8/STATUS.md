@@ -2,8 +2,9 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 91 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
-No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub.
+lists all 97 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
+first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems).
 
 Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
 statement carries an explicit hypothesis that is not proved here.
@@ -58,6 +59,9 @@ Not formalized:
 | `tree_unique` | any tree with `t_i >= 1` and `t_i = F(t_Li, t_Ri)` has `t_i = tau` everywhere | node equation |
 | `psi_den_ge`, `psi_sub`, `psi_lip`, `psi_lam`, `lam_mem` | wall map: contraction 1/2 on `(-inf,1]`, `psi(lambda) = lambda`, `0.51 < lambda < 0.53` | |
 | `wall_unique` | every `ell : N -> [0,1]` with `ell_n = psi(ell_{n+1})` is constantly lambda | level recursion |
+| `a1W`, `a2W`, `GW`, `wall_key`, `GW_mul`, `GA_mul`, `a1W_pos` | unit-interval moments of the tau profile (r = 1); key identity holds for every tau | |
+| `wall_recursion` | L3c sec. 9: symmetric wall laws `J = (I^2 - X^2)/2` at all integers + unit-interval moment additivity => `ell_n = psi(ell_{n+1})` | wall laws, tau profile on unit intervals |
+| `levels_eq_lam` | the same hypotheses => every level ratio is lambda (root of `7l^3-10l^2+11l-4`) | same |
 | `centre_closure` | `I_X = t X0`, `t I_Y = Y0`, `S_xi(0) = 1/2`, `I_eta(0) = 1/2`  =>  closed forms of beta, h | all four |
 | `centre_wall` | c = 0 wall law + centre conditions => `h^2 + beta^2 = 1/2` | wall law, centre |
 | `switch_ratio_of_seam` | corner closure at tau + centre conditions => `S_eta(0) = beta`, `2 I_xi(0) = ratio`, cubic, enclosure | corner + centre |
@@ -69,8 +73,6 @@ admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The 
 "tree of intervals" theorem is not yet written as one Lean statement. The three pieces are proved separately.
 
 Statement-only (not yet in Lean):
-* L3c sec. 9: derivation of `ell_{n-1} = psi(ell_n)` from consecutive wall laws and the tau profile (the uniqueness
-  given the recursion is proved: `wall_unique`).
 * The mediant split's mean equation giving `sigma(r)` in closed form, and `I_X/X = tau`, `I_Y/Y = 1/tau` at
   integers from the walls.
 * L7 Lemmas 1-3 and 5 (Ford-piece formula, Farey gap formula, cross/sum split, divisibility of the split residual).
