@@ -1,0 +1,159 @@
+=== X mode ===
+  ok   hexagon contacts z_am, z_mb = children's z_ab (L10 Thm 2 contact formulas reproduced exactly mod the cubic)
+  ok   z_am.x <= sigma <= z_mb.x: the vertical through S(m) crosses Z (used for the side region (2))
+  ok   (i) Pi_Z convex at vertex 1: > 0
+  ok   (i) Pi_Z convex at vertex 2: > 0
+  ok   (i) Pi_Z convex at vertex 3: > 0
+  ok   (i) Pi_Z convex at vertex 4: > 0
+  ok   (i) Pi_Z convex at vertex 5: > 0
+  ok   (i) Pi_Z convex at vertex 6: > 0
+  ok   (i) Pi_Z convex at vertex 0: > 0
+  ok   (ii) Z0 inside Pi_Z
+  ok   (ii) Z1 inside Pi_Z
+  ok   (ii) Z2 inside Pi_Z
+  ok   (ii) Z3 inside Pi_Z
+  ok   (ii) Z4 inside Pi_Z
+  ok   (ii) Z5 inside Pi_Z
+  ok   (ii) L0 inside Pi_Z
+  ok   (ii) L1 inside Pi_Z
+  ok   (ii) L2 inside Pi_Z
+  ok   (ii) L3 inside Pi_Z
+  ok   (ii) L4 inside Pi_Z
+  ok   (ii) L5 inside Pi_Z
+  ok   (ii) L6 inside Pi_Z
+  ok   (ii) R0 inside Pi_Z
+  ok   (ii) R1 inside Pi_Z
+  ok   (ii) R2 inside Pi_Z
+  ok   (ii) R3 inside Pi_Z
+  ok   (ii) R4 inside Pi_Z
+  ok   (ii) R5 inside Pi_Z
+  ok   (ii) R6 inside Pi_Z
+  ok   (iii) Z0 on the closed Z-side of line z_am c_m
+  ok   (iii) Z1 on the closed Z-side of line z_am c_m
+  ok   (iii) Z2 on the closed Z-side of line z_am c_m
+  ok   (iii) Z3 on the closed Z-side of line z_am c_m
+  ok   (iii) Z4 on the closed Z-side of line z_am c_m
+  ok   (iii) Z5 on the closed Z-side of line z_am c_m
+  ok   (iii') L0 strictly beyond the line
+  ok   (iii') L1 strictly beyond the line
+  ok   (iii') L2 strictly beyond the line
+  ok   (iii') L3 exactly on the line
+  ok   (iii') L4 exactly on the line
+  ok   (iii') L5 strictly beyond the line
+  ok   (iii') L6 strictly beyond the line
+  ok   (iii) Z0 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z1 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z2 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z3 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z4 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z5 on the closed Z-side of line z_mb c_m
+  ok   (iii') R0 strictly beyond the line
+  ok   (iii') R1 strictly beyond the line
+  ok   (iii') R2 strictly beyond the line
+  ok   (iii') R3 strictly beyond the line
+  ok   (iii') R4 exactly on the line
+  ok   (iii') R5 exactly on the line
+  ok   (iii') R6 strictly beyond the line
+  ok   (iv) L0: x <= sigma
+  ok   (iv) L1: x <= sigma
+  ok   (iv) L2: x <= sigma
+  ok   (iv) L3: x <= sigma
+  ok   (iv) L4: x <= sigma
+  ok   (iv) L5: x <= sigma
+  ok   (iv) L6: x <= sigma
+  ok   (iv) R0: x >= sigma
+  ok   (iv) R1: x >= sigma
+  ok   (iv) R2: x >= sigma
+  ok   (iv) R3: x >= sigma
+  ok   (iv) R4: x >= sigma
+  ok   (iv) R5: x >= sigma
+  ok   (iv) R6: x >= sigma
+  ok   (v) Z0: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z1: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z2: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z3: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z4: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z5: 0 < x < 1 and y > 0 strictly
+=== Y mode ===
+  ok   hexagon contacts z_am, z_mb = children's z_ab (L10 Thm 2 contact formulas reproduced exactly mod the cubic)
+  ok   z_am.x <= sigma <= z_mb.x: the vertical through S(m) crosses Z (used for the side region (2))
+  ok   (i) Pi_Z convex at vertex 1: > 0
+  ok   (i) Pi_Z convex at vertex 2: > 0
+  ok   (i) Pi_Z convex at vertex 3: > 0
+  ok   (i) Pi_Z convex at vertex 4: > 0
+  ok   (i) Pi_Z convex at vertex 5: > 0
+  ok   (i) Pi_Z convex at vertex 6: > 0
+  ok   (i) Pi_Z convex at vertex 0: > 0
+  ok   (ii) Z0 inside Pi_Z
+  ok   (ii) Z1 inside Pi_Z
+  ok   (ii) Z2 inside Pi_Z
+  ok   (ii) Z3 inside Pi_Z
+  ok   (ii) Z4 inside Pi_Z
+  ok   (ii) Z5 inside Pi_Z
+  ok   (ii) L0 inside Pi_Z
+  ok   (ii) L1 inside Pi_Z
+  ok   (ii) L2 inside Pi_Z
+  ok   (ii) L3 inside Pi_Z
+  ok   (ii) L4 inside Pi_Z
+  ok   (ii) L5 inside Pi_Z
+  ok   (ii) L6 inside Pi_Z
+  ok   (ii) R0 inside Pi_Z
+  ok   (ii) R1 inside Pi_Z
+  ok   (ii) R2 inside Pi_Z
+  ok   (ii) R3 inside Pi_Z
+  ok   (ii) R4 inside Pi_Z
+  ok   (ii) R5 inside Pi_Z
+  ok   (ii) R6 inside Pi_Z
+  ok   (iii) Z0 on the closed Z-side of line z_am c_m
+  ok   (iii) Z1 on the closed Z-side of line z_am c_m
+  ok   (iii) Z2 on the closed Z-side of line z_am c_m
+  ok   (iii) Z3 on the closed Z-side of line z_am c_m
+  ok   (iii) Z4 on the closed Z-side of line z_am c_m
+  ok   (iii) Z5 on the closed Z-side of line z_am c_m
+  ok   (iii') L0 strictly beyond the line
+  ok   (iii') L1 strictly beyond the line
+  ok   (iii') L2 strictly beyond the line
+  ok   (iii') L3 exactly on the line
+  ok   (iii') L4 exactly on the line
+  ok   (iii') L5 strictly beyond the line
+  ok   (iii') L6 strictly beyond the line
+  ok   (iii) Z0 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z1 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z2 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z3 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z4 on the closed Z-side of line z_mb c_m
+  ok   (iii) Z5 on the closed Z-side of line z_mb c_m
+  ok   (iii') R0 strictly beyond the line
+  ok   (iii') R1 strictly beyond the line
+  ok   (iii') R2 strictly beyond the line
+  ok   (iii') R3 strictly beyond the line
+  ok   (iii') R4 exactly on the line
+  ok   (iii') R5 exactly on the line
+  ok   (iii') R6 strictly beyond the line
+  ok   (iv) L0: x <= sigma
+  ok   (iv) L1: x <= sigma
+  ok   (iv) L2: x <= sigma
+  ok   (iv) L3: x <= sigma
+  ok   (iv) L4: x <= sigma
+  ok   (iv) L5: x <= sigma
+  ok   (iv) L6: x <= sigma
+  ok   (iv) R0: x >= sigma
+  ok   (iv) R1: x >= sigma
+  ok   (iv) R2: x >= sigma
+  ok   (iv) R3: x >= sigma
+  ok   (iv) R4: x >= sigma
+  ok   (iv) R5: x >= sigma
+  ok   (iv) R6: x >= sigma
+  ok   (v) Z0: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z1: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z2: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z3: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z4: 0 < x < 1 and y > 0 strictly
+  ok   (v) Z5: 0 < x < 1 and y > 0 strictly
+common normals: z_am - c_m and z_mb - c_m are parallel with the same orientation in both modes (real coords)
+  ok   z_am - c_m: parallel in X and Y modes
+  ok   z_am - c_m: same orientation
+  ok   z_mb - c_m: parallel in X and Y modes
+  ok   z_mb - c_m: same orientation
+cover: 704 Bernstein cells; smallest certified coefficient 8.172e-01
+RESULT: ALL CHECKS PASSED
