@@ -53,6 +53,25 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 16:45Z (L6 72e6509): tangency-only wall family is inconsistent; wall layer open
+
+* (L6, exhaustive branch search, all real roots) The top-wall Ford family W_{p/k} = (1/k^2, 2, p/k) built from tangency
+  with both Farey parents (starting from Y_n = W_{-n/1}, Y_{n+1}) plus min on the wall = 0 has **no consistent branch
+  assignment on [-1, 0] or [-2, -1] already at depth 3**. Dead ends at nodes next to an integer wall contact (-3/4,
+  -5/4, then -1/5, -9/5). Shifting the Y_n wall offsets by 1e-4 to 1e-2 does not restore consistency, so this is not
+  evidence against the integer wall laws; it is the tangency-only wall model that fails. L6 withdrew its crease reading.
+* (L6, data W = 4800, next to Y_{-1}'s wall contact xi = 0.2911) W_{-3/4} ~ (0.06, 2, -0.75) sits at xi 0.31-0.33, where
+  the model's second root puts its wall contact (0.3259), but that root's tangency points with both parents lie outside
+  the domain (eta = -0.035, -0.012). The first ~8 rows show a = 0 +- 0.06, b = 2, c varying continuously in xi
+  (u ~ eta^2 + eta psi(xi), the wall analogue of q_c). Thickness of the W_{-2/3} patch top: 0.036 / 0.030 / 0.025 L at
+  W = 2400 / 4800 / 7200 (86 / 144 / 180 rows): not a fixed number of rows, slowly shrinking in L units; inconclusive.
+* (Orchestrator) A region of positive area with Hessian exactly (0, 2, c(x)) forces u_xixi = 0, u_etaeta = 2, hence c
+  constant; so a continuously varying (0, 2, c) layer of positive thickness cannot be a continuum solution. The layer must
+  be either an accumulation of W_{p/k} pieces with k -> inf toward the wall (each (1/k^2, 2, p/k) looks like (0, 2, c)
+  for large k, consistent with a = 0 +- 0.06), or a lattice effect. The failing nodes then point to a wrong parent
+  assignment near integer contacts, not to missing physics. Status: wall layer (S2c) OPEN; seam side passes everything
+  checked so far.
+
 ## 2026-12-12 16:35Z (L6 u* milestone 7203572; orchestrator correction on creases)
 
 * (L6) K_L runs at W = 400 / 600 stalled and were stopped; the bound rests on certified W <= 300 and continuum 0.6708.
