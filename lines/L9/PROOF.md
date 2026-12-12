@@ -1,10 +1,14 @@
 # The switch ratio of the sandpile identity: integrated proof, with every dependency named
 
 L9, first complete pass (2026-12-12). Each step states: what is used, where it is proved, what is cited, and its status.
-Tags: **[Lean]** machine-checked (L8, `lake build` green, only the standard axioms; L10 Thm 4-6 rows: L8 6e55bd5 +
-38bd897, CI runs 49011007620 and 49011624403, merged a377f0b, 248 theorems); **[proved]** written proof with
-every inequality, reviewed; **[cited]** a published statement we use verbatim (named); **[num]** numerical only;
-**[OPEN]** not proved. Section 6 lists every open input. Nothing else is assumed.
+Status words: **Lean** machine-checked (L8, `lake build` green, only the standard axioms; L10 Thm 4-6: L8 6e55bd5 +
+38bd897, CI runs 49011007620 and 49011624403, merged a377f0b); **cert** exact-arithmetic Python certificate, rerun
+independently by the orchestrator with an identical log (not Lean); **written** a hand-written argument (reviewed by the
+named lines, listed for the referee in sec. 7); **cited** a published statement (C1-C3). Older tags [proved] in secs. 1-3
+mean "written, with every inequality, and refereed" (referee 1 on NOTES secs. 1-3, referee 2 on this file).
+
+**Status of the whole: complete modulo referee.** Every input of every step is Lean, cert, written or cited; nothing is
+open. The written steps of this version have not yet been read by an independent referee (sec. 7).
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -15,8 +19,8 @@ tau = the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.7148059167...), and
 
     h := (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699...,      2h = 1.3627941...
 
-**Main Theorem (conditional on the open inputs of sec. 6 -- (G2c-side), (alpha_Y),
-(alpha_P), (beta3), (gamma_Y) assigned to L11; Lemma G is proved from these (L10 sec. 11) -- and the cited results C1-C3).** Let
+**Main Theorem (complete modulo referee: given the cited results C1-C3, the certificates and the written arguments of the
+ledger in sec. 4.2; no open input).** Let
 H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). Then
 
     H_switch(W) / W  ->  2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      cap_rows(W) / W -> h      (W -> inf).
@@ -148,22 +152,56 @@ Both hold since mu = 1/K and lam = tau^2 mu (L10 1.1). mu K = 1 is [Lean] `mu_mu
 mod the cubic for Lean's lam = (6 tau^2 - 7 tau - 2)/7, but not yet a named theorem. Numerically both
 ratios are 1 to 2e-16. (L8 asked to formalise these two lines.)
 
-| P | what is needed | status | where |
-|---|---|---|---|
-| P1 corners | sup \|Du*\| bounded near the corners | [proved given Lemma G], route of sec. 4.5 (outer localisation, integrate along rays, Lemma B1). Alternative route via Prop. K + Prop. C is also conditional on the tiling | sec. 4.5; L9 NOTES 4.12; L10 6.5 |
-| P1 walls | u* -> 0 on a dense set of wall points; Hessians bounded up to the walls | [proved given Lemma G] (density of touches [proved]; that the wall regions are where the construction says needs the global tiling) | L10 6.6 (touches dense, each touching piece has min 0); L10 6.5 (C1) |
-| P2 Farey contacts | gap = 0 at every contact | [proved] | L10 4.2 item 2a (L7 Lemma 4, exact moments; wall Thm 3) |
-| P2 acute gaps | C^1 across the fill, matching the outer pieces | [proved, sec. 4.4] from C1(e) + LPS Lemma 7.5 / Obs. 2.6 / (7.6)-(7.7) + C^1 matching at non-collinear contacts (L10 2a) | sec. 4.4; LPS Thm 7.2 |
-| P2 seam | Du* extends continuously to the seam | [proved given (G2c-side), C1(d)] | L10 2.4 with the hexagon version of (G3) (L10 NOTES 8-9, Thm 5: diam Z = diam of contact triangle up to the outer triangles; contact angles exactly 90 deg [Lean: `Hexagon.lean` `right_angles`], so apex height <= (3/8) edge [not in Lean: the disc bound on Z is not formalised]) |
-| P2 walls, u* -> 0 at walls | C^1 up to the walls | [proved given (G2c-side), C1(d)] | L10 3.2, hexagon version (L10 8-9) |
-| P2-axis, eta = h | symmetric axis pieces; P0 - b = (eta - h)^2/2 | [proved] | L10 4.2 item 2e; L9 NOTES 4.13 |
-| P3 Ford / wall pieces | Hessian = centre of a band-packing circle (Ford circles tangent to x = 0, -2, 2) | [proved] that they are such centres (radius 1/k^2, tangent at 2p/k, Farey denominators); on dGamma_3 by [cited C1(a)] | L9 NOTES 4.11; L6 7(a) (1e-9 check) |
-| P3 integer pieces, band | elementary | [proved] (integer witnesses with a + b = 3; tr <= 3 lemma; diag(2,0) via T1 + T4) | L9 NOTES 4.6, 4.9, 4.5 (1a) |
-| P3 gasket pieces | Hessians on dGamma inside fills | [cited C1(e)]: D^2 u = m(C), C in B, on each T_C; on dGamma by C1(a) | LPS Thm 7.2 |
-| P4 | piece entries <= \|c\| + 3, and a compact K avoids levels below -N_K | entries [proved]; the localisation (level-n regions within O(lam^n) of the corner) [proved given Lemma G] | L10 4.2 item 4 |
-| P5 | seam is a 1-Lipschitz graph; fill arcs are convex Apollonian curves; walls are segments | seam [proved] (L10 Thm 1); arcs [cited C1(b)]; that N' consists of exactly these is (G4) = Lemma T given (G2c-side) | L10 6.4 |
-| \|N'\| = 0 | unfilled area -> 0 | [proved given (G2c-side)] + LPS full measure inside fills [cited C1(f)] | L10 2.4, 3.2 with hexagon areas (L10 8, `hexagon_area.py`) |
-| P6 | band below h, P0 above | [proved] by construction | L10 4.2 item 8 |
+**Step D ledger** (state at orchestrator ee845ee). Status words:
+* **Lean**: L8, CI green.
+* **cert**: exact-arithmetic Python certificate (rationals, Q(tau) exact, arb intervals, Bernstein), rerun independently
+  by the orchestrator with a log identical to the committed one. Not Lean.
+* **written**: hand-written argument. These are listed in sec. 7 for the referee; none is upgraded to "proved" here.
+* **cited**: C1-C3 of sec. 6.
+
+Paths: "L10" = `lines/L10/NOTES.md`, "L11" = `lines/L11/NOTES.md`, on branch claude/sleepy-newton-ik980m.
+
+| # | input (one line) | status | where | script / log | commit |
+|---|---|---|---|---|---|
+| D0 | h of the construction = closed form (centre closure; I_X(0) = tau X0, tau I_Y(0) = Y0) | Lean (`centre_closure`, `switch_ratio_of_seam`, `mu_mul`) + written (two lines: lam K = tau^2, mu K = 1) | this sec. above; L10 11.1 (E1) | `lemmaG_checks.py` | 473ece6 |
+| P1c | u* -> 0 and sup \|Du*\| < inf at the corners | written (outer localisation from G, \|D^2 u*\| <= C(1 + ln 1/r), integrate along rays, Lemma B1) | sec. 4.5; L9 NOTES 4.12 | - | 71ae069 |
+| P1w | u* = 0 on the walls: wall touches dense, each touching piece has min 0; Hessians bounded up to the walls | written | L10 6.6, 6.5 (C1) | - | 6adc4ae |
+| P2a | C^1 at every Farey contact (gap = 0), seam and wall families | written (exact algebra) | L10 4.2 item 2a, 2.0, 3.1 (Thm 3); L7 Lemma 4 | `l10core.py` (cross-check 7e-16) | 6adc4ae |
+| P2g | C^1 across each acute gap, fill matching our outer pieces; gasket Hessians on dGamma | written (sec. 4.4) + cited C1(e); chord rule Lean (`Hexagon2.lean` `chord_rule_P`, `chord_rule_Y`, `wall_tangentDir`) | sec. 4.4; L10 10.1 (Thm 6) | `chord_rule.py` | b0735cc |
+| P2s | Du* continuous across the seam (oscillation O(dX + dY) over a seam gap) | written, using the hexagon diameter bound (G3) with constant 6.51 (Thm 5, 8.2; referee 2 noted the old 2.17) and Lemma G | L10 2.4, 8.2 | `hexagon_area.py` | 1892e5f |
+| P2w | C^1 up to the walls | written (hexagon version) | L10 3.2, 8 | - | 1892e5f |
+| P2x | d_xi u* = 0 on xi = 1/2; P0 - b = (eta - h)^2/2 on eta = h | written (exact) | L10 4.2 item 2e, 11.1 (E2); L9 NOTES 4.13 | `lemmaG_checks.py` | 473ece6 |
+| P3 | every Hessian on dGamma_3: Ford/wall pieces are packing-circle centres; integer pieces; band; gaskets | written + cited C1(a), C1(e) | L9 NOTES 4.5 (1a), 4.6, 4.9, 4.11; referee `docs/referee_C1.md` | - | - |
+| P4 | Hessian entries <= \|c\| + 3; compacts meet only levels >= -N_K | written; localisation from Lemma G (two-sided) | L10 4.2 item 4, 11.3 (corner) | - | 04dd5f8 |
+| P5 | N' in countably many rectifiable curves: seam (1-Lipschitz graph), Apollonian arcs, walls, eta = h | written (seam: L10 Thm 1); arcs cited C1(b); decomposition from Lemma G | L10 1.2, 6.4 | `seam_curve.py` | - |
+| N0 | \|N'\| = 0 (unfilled area -> 0) | written + cited C1(f) | L10 2.4, 3.2, 8 | `hexagon_area.py` | 1892e5f |
+| P6 | u* = b on h <= eta <= 3/4; P0 > b just above | written (exact) | L10 4.2 item 8 | - | - |
+| T | Lemma T: inside one gap, the arcs are simple and tile the gap as stated (G4) | written | L10 7.4, 9.2 | - | 8fa99e6, 60176f1 |
+| F | fill-level input of T and G: closed fills of distinct triples meet only at shared contacts. Reduction: (I) + (II') + (a) | written | L10 11.5 | - | ce3eb89 |
+| Fa | (a) R cap dZ = the three contacts | written, given C1(b) | L10 11.5 (a) | - | ce3eb89 |
+| FI-W | (I) wall hexagons: closed (1a)/(1b) and in {eta >= Dw/3}, all depths, all r | cert | L11 1.5 (Lemma WZ) | `wall_hex_proof.py` / `.log` | 57ff7e0 |
+| FI-P | (I) seam-P hexagons: (1a)/(1b), and Z in {S_xi(a) < xi < S_xi(b), eta > f(xi)} | cert + written (Minkowski-sum step) | L11 2.5 | `pside_hex_proof.py` / `.log` | db4e56d |
+| FI-Y | (I) seam-Y hexagons: disjoint interiors at all depths and all j; no seam point inside any Z; unit intervals by the 135-degree cones | cert | L11 3.7 | `yside_hex_proof.py` / `.log` | 665017c (script ed48263) |
+| FII-PW | (II') contacts injective, seam-P and walls (disjoint intervals: open strips; nested: strictly decreasing eta) | written | L10 11.5 (II') | `lemmaG_checks.py` | ce3eb89 |
+| FII-Y | (II) seam-Y within a unit interval: S1-S4 at every real node (96 strict relations on the real covering j <= -3, j = -2..3, j >= 4); derivation of (II) from S1-S4 | cert (S1-S4) + written (derivation) | statement and derivation L10 12.5; certificate L11 3.8 | `ystrict_proof.py` / `.log`, `bern2.py` | 18ddd60 (script 2c5e7f4); L10 cfd7cff |
+| FII-S3 | S3 corner: exact r^2 asymptotics; the degenerate points Q = tau^-5, tau^5 are not real | cert (supporting; absorbed into FII-Y) | L10 12.2, 12.4 | `s3_asym.py`, `s3_check.py`, `s3_corner.py` | a82d813, 2625b25 |
+| FII-U | (II) seam-Y across unit intervals: root contacts of I_n strictly inside / outside the 135-degree cones | cert | L11 4.4 | `yunit_contacts.py` / `.log` | 8299b02 |
+| FII-X | cross-family contact distinctness: seam and wall contacts coincide only at z_(n,n+1) | cert | L11 4.5 | `crosscontacts.py` / `.log` | 0525507, log f49074c |
+| S-W | (2) walls: top-wall Z in {0 < xi < 1/2, eta > 0}, left wall in {xi > 0, eta < h} | written + check (B1 with E1, E2) | L10 11.1 (B1); L11 1.5 | `lemmaG_checks.py` | 473ece6 |
+| S-P | (2) seam-P: Z in {eta > f(xi)} and {eta < h} | cert (FI-P) + written (B2) | L11 2.5; L10 11.1 (B2) | `pside_hex_proof.py`, `lemmaG_checks.py` | db4e56d, 473ece6 |
+| S-Y | (2) seam-Y: every fill in {0 < eta < f(xi)}: (i) fills avoid the seam, (ii) connectivity, (iii) root contact below the seam, (iv) unit containers in eta > 0, 0 < xi < 1/2 | cert ((iii), (iv)) + written ((i), (ii), component step) | L11 4.2; critical reading L10 12.6 (items (a)-(d)) | `yside2_parts.py` / `.log` | e1e4449; L10 7d862c5 |
+| G-E | (E1) w_0 = 1/2, (E2) v_0 = h, (E3) seam in 0 < eta < h | written + check | L10 11.1 | `lemmaG_checks.py` | 473ece6 |
+| G-B | (B1) wall boxes, (B2) seam-P strip and eta <= 0.50229 < h | written + check | L10 11.1 | `lemmaG_checks.py` | 473ece6 |
+| G-B4 | (B4) sectors at z_(n,n+1) from H(1), all n (Lam_Y > 0 there) | written (Lean: `Hexagon.lean`, `Hexagon2.lean` give the apexes) | L10 11.1 (B4) | - | 87698b6, 473ece6 |
+| G-aY | (alpha_Y) seam-Y vs top-wall containers: disjoint interiors, all unit-interval pairs | cert | L11 4.3 | `alpha_proof.py` / `.log` | 1bbc107, ecbe4f5 |
+| G-aP | (alpha_P) seam-P vs left-wall containers: disjoint interiors | cert | L11 4.3 | `alphaP_proof.py` / `.log` | ecbe4f5 |
+| G-b3T | (beta3) top-wall Z strictly below the seam graph, all n | cert | L11 4.1 | `topwall_beta3.py` / `.log` | 52a7fab |
+| G-b3L | (beta3) left-wall Z on the P side, all n | cert (interval arithmetic) | L10 12.1 | `leftwall_beta3.py` | 2625b25 |
+| G-gY | (gamma_Y) seam-Y hexagons of different unit intervals disjoint | cert (cone nesting in FI-Y, contacts in FII-U) | L11 3.7, 4.4 | `yside_hex_proof.py`, `yunit_contacts.py` | 665017c, 8299b02 |
+| G | Lemma G: Q is tiled by gaps, integer patches, P0, Y0, band and corner (sequential cross-cuts, theta-curve theorem); two-sided corner localisation; face fix | written | L10 11.3, 11.4 | `lemmaG_checks.py` (numbers only) | 709684b, 04dd5f8 |
+| L | Lam_Y != 0 (Q = rho_0 tau^{2j} != 1) | Lean (`Lambda.lean`: `Q_left`, `Q_right`, `Q_node`, `rho0_eq`, `rho0_mem`, `lamY_ne_zero`) | L10 7.1 (Thm 4) | `lamY.py` | 8fa99e6 |
+| H | explicit hexagons H(r), right angles, apexes (P, Y, walls) | Lean (`Hexagon.lean`, `Hexagon2.lean`) | L10 Thm 5, sec. 8 | `hexagon_area.py` | 1892e5f |
+| R | convexity of R = Z minus the outer degenerate triangles | written, given C1(b) | L10 10.2 | - | - |
 
 ### 4.3 The LPS statements we actually use, and the Cor. 1.4 question
 
@@ -190,14 +228,13 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
   region Z: **only through (G4)**. Our patches are defined as the regions between consecutive fill arcs and seam or
   wall points. That they are connected, that their closures meet only at contacts, and that each U_i contains the LPS
   outer region next to Z (the degenerate Apollonian triangle between its arc and the two end tangents, Sec. 7.1) are
-  the tiling statement (G4). They are not implied by the local data; L10 Lemma T (NOTES 9.2) derives them from
-  (G2c-side) + LPS (A).
+  the tiling statement (G4). They are not implied by the local data; L10 Lemma T (NOTES 9.2) derives them from the
+  fill-level statement F, the side regions (2) and LPS (A); globally, Lemma G (ledger rows T, F, S-*, G-*).
 * Region: the fill lives in the hexagon Z, not in the contact triangle (orchestrator's correction, confirmed by the referee: LPS
   contradict "gap inside its contact triangle", since the child vertices lie beyond it; LPS Def. 5.7, Thm 7.1,
-  Sec. 7.2). L10 6.2 [num]: hexagons convex and pairwise disjoint to depth 12; orchestrator's
-  `analysis/check_lps_hexagons.py`: the chord rule holds exactly with L10's contacts, hexagons disjoint to depth 8.
+  Sec. 7.2). Disjointness of the hexagons is now certified (ledger FI-W, FI-P, FI-Y).
 
-------------------------------------------------------------------------------------------------------### 4.4 Matching LPS's fill to our outer pieces (the step the referee found missing)  [proved, given C1]
+### 4.4 Matching LPS's fill to our outer pieces (the step the referee found missing)  [proved, given C1]
 
 Setting: an acute gap of our construction is bounded by three outer quadratics phi_a, phi_m, phi_b with Ford-triple
 Hessians (pairwise tangent circles of B), C^1-matched at the three contacts z_am, z_mb, z_ab. These are
@@ -222,10 +259,10 @@ matching ours.
 * (iii) Hence u_LPS + A (transported by the similarity) is a C^{1,1} fill of our gap with Hessians m(C), C in B, matching
   our outer pieces to first order on the boundary of R. That is P2 across acute gaps, and P3 for gasket pieces.
 
-### 4.5 Corners: the localisation route (referee 2, issue 2)  [proved given Lemma G]
+### 4.5 Corners: the localisation route (referee 2, issue 2)  [written; uses Lemma G]
 
 Route of L9 NOTES 4.12 (Lemma B1), written out:
-1. **Outer localisation** [given Lemma G]: the pieces of level n (Hessian label c in [-n-1, -n]) and their fills lie
+1. **Outer localisation** (from Lemma G, ledger G/P4): the pieces of level n (Hessian label c in [-n-1, -n]) and their fills lie
    within C0 lam^n of the corner (L10 4.2 item 4 and 6.5: level-n data scale by lam^n and mu^n <= lam^n). So a point x
    at distance r from the corner lies only in pieces with |c| <= N(r) := ln(C0/r)/ln(1/lam) + 1. Piece Hessian entries
    are <= |c| + 3 (L10 4.2 item 4), so **|D^2 u*(x)| <= C(1 + ln(1/r)) a.e.**
@@ -237,8 +274,8 @@ Route of L9 NOTES 4.12 (Lemma B1), written out:
    integrable at 0. So sup |Du*| < inf on the sector, and similarly near each corner.
 3. **Lemma B1.** u* is Lipschitz on Q cap Omega, hence extends continuously to Q. It vanishes at the wall touches, which
    are dense in the walls (L10 6.6 [proved]), so the extension is 0 on the walls and at the corner (limit of wall values).
-This route does not use Prop. C's uniform annulus bounds (C1)-(C2). Its only conditional steps are the localisation
-in step 1 and the decomposition behind Lemma R, both supplied by Lemma G.
+This route does not use Prop. C's uniform annulus bounds (C1)-(C2). The localisation in step 1 and the decomposition
+behind Lemma R both come from Lemma G (ledger row G).
 
 ### 4.6 Where the "no Cantor part" property comes from (referee 2, issue 3)
 
@@ -262,119 +299,16 @@ sentence. We do not re-prove it, and it is a citation-level input in the same se
 
 ---------------------------------------------------------------------------------------------------------------------
 
-## 6. Open inputs and citations: the complete list
+## 6. Citations, and how the open-input list was closed
 
-**Open inputs (referee 2: the earlier "exactly one input" was wrong; (G2c-side) plus Lemma T tiles one gap, and the
-global assembly was unstated):**
-
-* **(G2c-side), all depths, four families** (seam P side, seam Y side, top wall, left wall): closed LPS hexagons of
-  distinct Farey triples meet only at shared contacts, and each hexagon lies strictly on its own side. L11 is
-  certifying it. Exact form in 6.1.
-  * Status [num]: depth 12 (L10 6.2), depth 8 (orchestrator).
-  * Walls: L11 Theorem W covers the contact triangles (pentagons Pi(r), exact rational); the hexagon version is pending.
-  * P side: reduced to pure modes (L10 sec. 5).
-  * Y side: discrete invariant Q = rho_0 tau^{2j} (L10 Thm 4) gives countably many 1-D families.
-  * Current status (orchestrator 19:12Z): walls and P side proved for the hexagons Z (L11; orchestrator reruns pass);
-    Y side in progress.
-* **Region and cross-family inputs, and Lemma G** (L10 NOTES sec. 11, version 04dd5f8; every number there comes from
-  `lemmaG_checks.py`, and the orchestrator's rerun matches the committed log; these replace referee 2's
-  (alpha)-(gamma), `docs/referee_2.md` issue 1):
-  * [proved, L10 sec. 11.1; checked]:
-    * (E1) w_0 = 1/2: I_X(0) = tau X0 iff lam K = tau^2, and I_Y(0) = Y0/tau iff mu K = 1. These are the same two lines
-      as sec. 4.2, and they also discharge `centre_closure`'s hypotheses.
-    * (E2) v_0 = h, and P_0 - b = (eta - h)^2/2.
-    * (E3) the seam lies in 0 < eta < h for xi in (0, 1/2]. This uses X0 lam > Y0 and lam > mu; S_eta <= X0/2 = 0.344.
-    * (B1) top-wall hexagons of [c, c'] lie in (w_c, w_c') x [Dw/3, Dw], and the left wall is the mirror. With E1, E2 this
-      gives top wall in {0 < xi < 1/2, eta > 0}, left wall in {xi > 0, eta < h}, and (gamma) for the walls.
-    * (B2) seam-P hexagons of [a, b] lie in the strip S_xi(a) < xi < S_xi(b) with eta <= eta(z^P_ab) <= 0.50229 < h.
-      This gives (gamma) for P and child separation by xi = S_xi(m).
-  * **(B4) [proved, L10 11.1 (87698b6, 473ece6), checked]**: at z^Y_{n,n+1} (and z^P_{n,n+1}) the seam and wall hexagons of
-    (n, n+1/2, n+1) occupy adjacent sectors sharing Y_n's (P_n's) ray (-1,-1); Y_n (P_n) has a cusp and Y_{n+1} (P_{n+1})
-    is smooth.
-    * The triple has r = 1 in all four families, and all scale factors are positive: Lam_P > 0; Lam_Y > 0 since
-      Q = rho_0 tau^{-2k} <= rho_0 < 1 (Theorem 4); Dw, Dv > 0. So the rays come from H(1) and swap(H(1)) (Theorem 5) with
-      no case split.
-    * The shared segment on the Y side has length 0.0080 (n = -1) and 0.0136 (n = -2).
-    * Used in Lemma G Step 2.
-  * [OPEN, assigned to L11; numerics: referee 2, depth 7, 0 cross-family overlaps]:
-    * **(alpha_Y)** seam-Y vs top-wall closed hexagons are disjoint, except the pair at z^Y_{n,n+1}. Their intersection
-      lies on Y_n's tangent ray at z, and it is a segment, not a point (L10 corrects referee 2). By the 6.1 strict-convexity
-      step, the closed fills of that pair meet only at z.
-    * **(alpha_P)** the same for seam-P vs left wall.
-    * **(beta3)** top-wall Z in {eta < f(xi)}; left-wall Z in {eta > f(xi)}.
-    * **(gamma_Y)** seam-Y hexagons of different unit intervals are disjoint. (No strip claim: the per-interval
-      diagonal strip X(a) < xi + eta < X(b) is false for general [a, b]. Only the unit-interval version holds numerically,
-      and L10 11.2 (04dd5f8) now states plain disjointness.)
-  * **Lemma G (global assembly)** [proved given (G2c-side), (alpha_Y), (alpha_P), (beta3), (gamma_Y); L10 NOTES 11.3,
-    checked]. Sequential cross-cuts:
-    * Step 0: band vs cap along eta = h.
-    * Step 1: the seam as a cross-cut (E3).
-    * Step 2: on the Y side, downward induction cutting off G^Y(n, n+1), G_W(n, n+1) and the patch Y_n by three chains;
-      validity checked for simplicity, boundary avoidance and inside-ness, using (B4) [proved] at z_{n,n+1}; the theta-curve theorem.
-    * Step 3: R_n shrinks to the corner.
-    * Step 4: the P side by mirror.
-    Two-sided corner localisation: level-n pieces at distance in [c lam^{|n|}, C lam^{|n|}] from the corner (lower bound
-    via Prop. K and compactness in eps). Sec. 4.5 needs only the outer bound. L10 11.4 also closes referee 2 issue 4
-    (which face the fill lies in) for all three families [proved given 9.1 / 11.1].
-
-**Closed since the first pass (for the record):**
-* O4 Lam_Y != 0 [proved, L10 Theorem 4, NOTES 7.1; **Lean**: `SandpileL8/Lambda.lean` `Q_left`, `Q_right`, `Q_node`,
-  `rho0_eq` (rho_0 = 2 + tau - tau^2 exactly), `rho0_mem`, `lamY_ne_zero`]: Q := rho(r + tau)/(r tau + 1) has Q_L = Q/tau^2, Q_R = tau^2 Q,
-  so Q = rho_0 tau^{2j} with rho_0 = 0.7742 in (tau^-2, 1), Q != 1, |Lam_Y|/Lam_P >= 0.127239.
-* (H-L') [proved, L10 NOTES 9.1, from Theorem 5's explicit rational hexagons].
-* (S) eliminated [L10 NOTES 9.2]: Lemma T now gives (G4) from (G2c-side) + LPS (A) alone.
-* C4 (burning test = stabilisation topples every site once) [Lean, L8 206e5e5].
-* Convexity of R = Z minus the outer degenerate triangles [proved, L10 NOTES 10.2, given C1(b)]: total turning 2 pi,
-  right-angle corners. (Was a pending small item.)
-
-### 6.1 What L11 must deliver (the exact form L10 Lemma T, NOTES 9.2, consumes)
-
-Notation:
-* Farey triple (a, m, b): a < b Farey neighbours in [n, n+1], n <= -1 (seam: c <= 0), m the mediant.
-* Z(a, m, b) := the closed convex hexagon conv{z_am, c_m', z_mb, c_b', z_ab, c_a'}, built from the three contacts
-  z_am, z_mb, z_ab of the outer pieces and the apexes c_i (intersection of outer piece i's two end tangents).
-  * Explicit form: L10 Theorem 5 and NOTES 8 [**Lean**: `SandpileL8/Hexagon.lean` `apex_a`, `apex_m`, `apex_b`,
-    `right_angles`, `hexagon_area` (P side; walls verbatim via `Hexagon2.lean` `wall_tangentDir`); `Hexagon2.lean`
-    `apexY_a`, `apexY_m`, `apexY_b` (Y side, any real scale, including Lam_Y < 0)], H(r) in Theorem 2's frame, apexes c_a = (-1, -r), c_m = (r-1, -2(r+1)),
-    c_b = (r, -1), scaled and translated by the node's (dX, dY) data (Lam_P for P, Lam_Y for Y, Dw for walls).
-* f: the seam graph (L10 Thm 1).
-
-**Statement (G2c-side)** (corrected 18:29Z: closed hexagons of adjacent triples can share a boundary SEGMENT on the
-common ray, e.g. Z(-1,-1/2,0) and its left chain child share 0.037 of edge at hexagon size 0.13; this is forced by the
-adjacent right-angle sectors of L10 9.1). For each of the four families F in {seam-P, seam-Y, top wall, left wall}:
-* (1a) if Farey triples t != t' of F share no contact point, then Z(t) and Z(t') are disjoint as closed sets (any unit
-  intervals, any depths). The only sharing pairs are fill(a, m, b) with its parent (at z_ab), with (a, a (+) m, m)
-  (at z_am) and with (m, m (+) b, b) (at z_mb).
-* (1b) if t, t' share the contact z, then int Z(t) and int Z(t') are disjoint, and Z(t) cap Z(t') lies on the common
-  tangent line L_z through z (the shared ray of L10 9.1).
-* (2) every Z(t) lies in the open region of its family:
-  * seam-P: {0 < xi < 1/2, eta > f(xi)} (below the seam, eta down);
-  * seam-Y: {0 < xi < 1/2, 0 < eta < f(xi)};
-  * top wall: {eta > 0};
-  * left wall: {xi > 0}.
-
-**From hexagons to fills (the form Lemma T uses: closed fill regions meet only at shared contacts)** [proved, given
-(1a), (1b), C1(b), C1(d)]. Fills lie in their hexagons (C1(d)), so (1a) gives disjoint fills when there is no shared
-contact. Shared contact z:
-* Z(t) is convex with a corner at z, one of whose edges lies on L_z: L_z = l_m in the child-cusp case and l_a (the
-  parent's line) in the parent-cusp case, and both corners at z have an edge on L_z [proved, L10 NOTES 9.1-9.2, 03cbfd8]. So Z(t), and hence fill(t), lies in a closed half-plane of L_z; likewise for t'. By (1b),
-  fill(t) cap fill(t') lies in L_z.
-* fill(t) cap L_z is a convex set (a segment) containing z. It lies in the boundary of fill(t), since fill(t) is on
-  one side of L_z.
-* If it contained a point p != z, the boundary of fill(t) would contain the straight segment [z, p], i.e. the
-  boundary arc leaving z along L_z would contain a line segment. That arc is an Apollonian curve with strictly
-  monotone tangent angle (C1(b), LPS Thm 5.5), so it meets its tangent line L_z only at z. Contradiction.
-* So fill(t) cap L_z = {z}, and fill(t) cap fill(t') = {z}.
-
-Checks when L11's statement arrives:
-* it is about the hexagons Z, not the contact triangles;
-* it covers all depths and all unit intervals [n, n+1] (cross-interval disjointness included, as in Theorem W's strip
-  argument);
-* both seam sides, with the Y side for all j in Q = rho_0 tau^{2j} (both signs of Lam_Y);
-* the hexagon clauses are (1a) closed disjointness without a shared contact and (1b) disjoint interiors plus
-  intersection on L_z with a shared contact. Do not ask for "meet only at the contact": that is false for hexagons. The
-  fill-level statement follows by the strict-convexity step above;
-* "strictly on its side" is open-region containment.
+No input is open. Each former open input and where it was closed (details in the ledger, sec. 4.2):
+* (G2c-side) per family: walls FI-W; P side FI-P; Y side FI-Y + FII-Y + FII-U + S-Y. The hexagon-level (1a)/(1b) route of the
+  earlier sec. 6.1 is superseded for the Y side by L10 11.5: interiors (I) + contact injectivity (II') + (a) give the
+  fill-level statement F directly. The strict-convexity step of the earlier 6.1 is now 11.5 (a).
+* Referee 2's (alpha)-(gamma) and the Lemma G list: E1-E3, B1, B2, B4 (written + checks), (alpha_Y), (alpha_P), cross-family
+  contacts, (beta3) both walls, (gamma_Y) (all cert), Lemma G itself (written).
+* Earlier closures: Lam_Y != 0 (Lean); (H-L') (written, L10 9.1); (S) eliminated (L10 9.2); C4 burning test (Lean, L8
+  206e5e5); convexity of R (written, L10 10.2).
 
 **Cited (published).** C1 has been **independently refereed** against the arXiv v2 text (fresh agent, `docs/referee_C1.md`,
 scripts `analysis/referee/`). We use arXiv 1208.4839v2, not the published GAFA version; numbering may differ.
@@ -404,8 +338,49 @@ scripts `analysis/referee/`). We use arXiv 1208.4839v2, not the published GAFA v
 * (C4, Dhar / abelian property: now closed in Lean, see sec. 1.) Previously: it linked the Lean `Burns` to the textbook
   definition of recurrence.
 
-**Numerical-only inputs remaining in the chain:** the Y side of (G2c-side), (alpha_Y), (alpha_P), (beta3), (gamma_Y) (numerically verified). All other [num] items in L6/L10 are cross-checks, not inputs.
+**Numerical-only inputs remaining in the chain:** none. Every [num] item in L6/L10/L11 is a cross-check, not an input.
 
 **Not needed:** the seam laws as hypotheses (u* is defined by the construction; its h is the closed form by
 `centre_closure`); a convergence rate; C^{1,alpha} up to the boundary; Cor. 1.4's uniqueness; Kaiser-type rigidity;
 any statement about the pillar regime.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 7. What a referee must check (hand-written steps, highest risk first)
+
+The certificates (cert) were rerun independently. What has not been checked by anyone outside the authoring lines in
+this version is the written glue between them, and the interface between each script and the objects it claims to certify.
+
+1. **Lemma G** (L10 11.3, 11.4).
+   * Sequential cross-cuts of Q; per cut: simplicity, boundary avoidance and "inside not outside".
+   * The theta-curve step; the corner step (R_n shrinks to the corner); the face fix for all three families.
+   * Topological, many cases, and new. It consumes exactly the ledger rows S-*, G-*, F and FII-X.
+2. **Script-to-object interface of the certificates.** For each cert row, check that:
+   * the script's normalised object (the octagon / pentagon / Minkowski containers, H(r), the eps or (s, q)
+     parametrisation) is exactly L10's definition;
+   * the real nodes are covered by the parameter set certified. For the Y side: Q = rho_0 tau^{2j} only (L10 Thm 4,
+     Lean), with the covering j <= -3, j = -2..3, j >= 4 avoiding Q = 1 and Q = tau^(+-5) (L10 12.5);
+   * the Bernstein criteria are sound: `bern2.py` Cert2.positive with exact zero coefficients only, and
+     `certify.py`;
+   * "every node is an instance" (induction over the tree) is valid.
+
+   This is the most likely place for a silent mismatch.
+3. **Y-side (2)** (L11 4.2 with L10 12.6 (a)-(d)): fills avoid the seam; connectivity; the component step (needs every
+   fill in {xi > 0}, now certified).
+4. **Derivation of (II) from S1-S4** (L10 12.5): case split by tree position (ancestor, depth 1, depth 2, deeper); the
+   step "U_R is the closure of its interior"; the unit-interval separation.
+5. **Fill-level reduction F** (L10 11.5): (I) + (II') + (a) => closed fills meet only at shared contacts. This includes (a)
+   from LPS strict convexity, and the written (II') for seam-P and walls (strips plus strictly decreasing eta).
+6. **Lemma T** (L10 7.4, 9.2): the arcs Gamma are simple, J_ab is a Jordan curve, and the faces are as stated.
+7. **Sec. 4.4 fill matching** (LPS Lemma 7.5 route or L10 Thm 6, plus uniqueness up to a common affine function) and
+   **sec. 4.5 corner route** (the Fubini step for Lipschitz Du* along rays).
+8. **Theorem I / V, Lemma R, Lemma S** (L9 NOTES 4.0-4.13). Read by referee 2; the verdict was "holds up".
+9. **Steps A-C**:
+   * A is Lean.
+   * B: T1, convergence via half-relaxed limits and comparison. Refereed twice.
+   * C: T3, the barrier lemma. Refereed twice.
+
+   Referee 2 raised no open item in A-C.
+
+Cited, and to be accepted or checked against the sources: C1 LPS (refereed once, `docs/referee_C1.md`; in particular the
+C^{1,1} extension in Thm 7.2, whose proof in LPS is one sentence, sec. 4.6), C2 CIL, C3 Federer.
