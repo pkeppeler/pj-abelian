@@ -7,3 +7,4 @@ import SandpileL8.Identity
 import SandpileL8.Switch
 import SandpileL8.SeamCurve
 import SandpileL8.Recurrent
+import SandpileL8.Burning

@@ -41,6 +41,17 @@ import SandpileL8
 #print axioms SandpileL8.pillar_height_linear
 #print axioms SandpileL8.pillar_death
 #print axioms SandpileL8.pillar_death_tau
+#print axioms SandpileL8.Grid.ind_three
+#print axioms SandpileL8.Grid.ind_split
+#print axioms SandpileL8.Grid.legal_no_fsc
+#print axioms SandpileL8.Grid.fsc_legal
+#print axioms SandpileL8.Grid.burns_iff_fscFree
+#print axioms SandpileL8.Grid.burn_returns
+#print axioms SandpileL8.Grid.identity_burns
+#print axioms SandpileL8.Grid.e_equiv_zero
+#print axioms SandpileL8.Grid.sandpile_identity
+#print axioms SandpileL8.Grid.lap_Ustar_symm
+#print axioms SandpileL8.Grid.band_of_twos_iff
 #print axioms SandpileL8.Grid.admissible_zero
 #print axioms SandpileL8.Grid.admissible_min
 #print axioms SandpileL8.Grid.mem_gridFinset
