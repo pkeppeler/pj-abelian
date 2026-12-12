@@ -99,3 +99,9 @@ import SandpileL8
 #print axioms SandpileL8.centre_closure
 #print axioms SandpileL8.centre_wall
 #print axioms SandpileL8.switch_ratio_of_seam
+#print axioms SandpileL8.Pieces.ford_formula
+#print axioms SandpileL8.Pieces.ford_crit
+#print axioms SandpileL8.Pieces.qP_hessian
+#print axioms SandpileL8.Pieces.q_diff
+#print axioms SandpileL8.Pieces.farey_gap
+#print axioms SandpileL8.Pieces.cross_sum

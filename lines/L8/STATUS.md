@@ -2,9 +2,10 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 97 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 103 theorems/lemmas in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
-first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems).
+first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
+https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems).
 
 Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
 statement carries an explicit hypothesis that is not proved here.
@@ -72,14 +73,27 @@ gives `t = F(t_L, t_R)`. `tree_unique` gives `t = tau` everywhere. This is now a
 admissible solutions; `t < 1` is excluded by `law_param`, not assumed away. The composition into a single
 "tree of intervals" theorem is not yet written as one Lean statement. The three pieces are proved separately.
 
+## Phase C, piece level (`SandpileL8/Pieces.lean`): L7 Lemmas 1-3, all proved, unconditional identities
+
+| theorem | content |
+|---|---|
+| `ford_formula`, `ford_crit`, `qP_hessian` | L7 Lemma 1: `s = (k^2(h1-g1), k^2(g2-h2))` is the critical point of `P_c - Y_c`. `P - (ξ-s_ξ)^2/2k^2` and `Y - (η-s_η)^2/2k^2` differ by the constant gap, and both have Hessian `H(c)` |
+| `q_diff` | `q_a - q_b = -D((ξ - m_ξ)(η - m_η) + C)` under the `(m, C)` reparametrisation |
+| `farey_gap` | L7 Lemma 2: `z = (m_ξ, η_z)` is the critical point of `P_a - P_b` (the expansion has no linear term), and **gap = +law/(2 k_a^2 k_b^2)** |
+| `cross_sum` | L7 Lemma 3: `law_ξ - law_η` = cross law, `2(law_ξ + law_η)` = sum law |
+
+**Sign typo in L7 (reported):** `lines/L7/derivation.md` Lemma 4 and the assert message in `algebra.py` say
+`gap = -1/(2 k_a^2 k_b^2) [law]`. The script's own computed ratio (printed in `algebra.log`) is `+1/(2 k_a^2 k_b^2)`, and
+`farey_gap` proves `+`. This is harmless for `gap = 0 <=> law = 0`, which is all that is used.
+
 Statement-only (not yet in Lean):
 * The mediant split's mean equation giving `sigma(r)` in closed form, and `I_X/X = tau`, `I_Y/Y = 1/tau` at
   integers from the walls.
-* L7 Lemmas 1-3 and 5 (Ford-piece formula, Farey gap formula, cross/sum split, divisibility of the split residual).
+* L7 Lemma 5 (mediant additivity: split residual divisible by the tau cubic), and Lemma 8 (envelope).
 * The asymmetric (coupled) problem. L3c shows separation is a genuine selection (S5); nothing here bears on that.
 
 Which node map: `F` is L3c's map for the symmetric corner (Y = 0), equivalently the X law under separation.
 It is not the unseparated coupled relation of L3.
 
-Gaps found in L7/L3c: none so far. All algebra used by L3c 8.1 steps 1-7 and sec. 9's uniqueness step checks out. My
+Gaps found in L7/L3c: no substantive gap; one sign typo (above). All algebra used by L3c 8.1 steps 1-7 and sec. 9's uniqueness step checks out. My
 contraction constant (3/4 for F, 1/2 for psi) is cruder than L3c's (0.1998, 0.1098), but it needs no interval arithmetic.
