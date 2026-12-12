@@ -5,3 +5,4 @@ import SandpileL8.Pieces
 import SandpileL8.Tree
 import SandpileL8.Identity
 import SandpileL8.Switch
+import SandpileL8.SeamCurve
