@@ -1031,3 +1031,47 @@ from 0 on the real pieces Q <= rho_0 tau^{-6} (q <= 0.0174 at s = 0). So the 2D 
 edge coefficient at s = 0, with no corner degeneracy.
 (N) route (12.3): no longer needed for this corner. Honestly, I do not see how to prove gap(Y_x, Y_y) != 0 for all
 non-adjacent pairs with the tools at hand; the container route is the realistic one.
+
+### 12.5 S1-S4, as now used (self-contained statement, for the final referee pass)
+
+Objects. Y-side seam family. A node mu is a Farey interval [a, b], c <= 0, with mediant m, children L = [a, m] and
+R = [m, b], and grandchildren LL, LR, RL, RR. Its contacts (critical points of Y_x - Y_y, L10 sec. 2.1) are
+z = z_ab(mu), z_am, z_mb. Its grandchild contacts are g_LL = z_{a,a(+)m}, g_LR = z_{a(+)m,m} (the left child's z_am and
+z_mb) and g_RL, g_RR likewise in R. U_nu is L11's octagon container of a node nu (lines/L11/yside_hex_proof.py, function
+container / cont_num): CCW vertices S(a), A, c_a, z_ab, c_b, B, S(b), Ap, where
+  Z = z_ab + c Lam_Y swap(H(r)) (L10 Thm 5), c_a and c_b are its apexes;
+  A lies on the line through c_a with direction (r+1, 1), at eta = S_eta(a);
+  B lies on the line through c_b with direction (r+1, -r), at eta = S_eta(b);
+  Ap = apex of the 1-Lipschitz box over the seam chord (slope +1 through S(a), slope -1 through S(b)).
+Normalisation: S(a) = 0, dX + dY = 1, q = dY in [0, 1], s = r/(1+r) in (0, 1). Every point is affine in q for fixed s.
+
+Real parameter set (where the facts must hold). Q = rho (r + tau)/(r tau + 1) takes only the values rho_0 tau^{2j}, j in Z
+(L10 Thm 4). It is covered by the curves Q = rho_0 tau^{2j} for j = -2, -1, 0, 1, 2, 3, and the regions
+Q <= rho_0 tau^{-6} (j <= -3) and Q >= rho_0 tau^{8} (j >= 4), each with s in (0, 1). This covering avoids three points:
+Q = 1, where Lam_Y = 0 and S1 fails (z_ab = z_am = z_mb), which needs j with rho_0 tau^{2j} = 1, impossible; and
+(s, Q) = (0, tau^{-5}) and (1, tau^{5}), the S3 corner degeneracies of 12.2, which are not real either
+(rho_0 != tau^{odd}).
+
+The four strict point facts, required at every node mu with real parameters:
+(S1) z_ab(mu) is not in U_L and not in U_R (closed containers);
+(S2) z_am is not in U_R, and z_mb is not in U_L;
+(S3) each of g_LL, g_LR, g_RL, g_RR lies in int U_mu;
+(S4) g_LL and g_LR are not in U_R; g_RL and g_RR are not in U_L.
+
+Consequence (II): contacts of distinct Farey pairs are distinct points. Every contact of the subtree of nu lies in U_nu
+(L11 3.7, containment), and int U_L and int U_R are disjoint (L11 3.7). Take two distinct contacts.
+* Ancestor and descendant: the descendant lies in U_L or U_R of the ancestor node, and S1 excludes it.
+* Different subtrees of a lowest common node mu, depth 1 below mu: S2.
+* Depth 2: S4.
+* Deeper: a contact strictly below a grandchild node lies in that grandchild's container, inside U_child. The S3
+  argument applied one level down puts it in int U_child, which is disjoint from the sibling's container.
+Unit intervals are separated by L11 4.4 (135-degree cones).
+Combined with interior-disjointness (L11 3.7) and 11.5 (a), this gives the fill-level statement used by Lemmas T and G.
+It also gives Y-side (2) via L11 4.2 (i) ("contacts are not seam points" and deeper fills off the seam).
+
+Status. 106 of 108 relations certified by L11 (ystrict_proof.py) on the old covering (regions j <= -1, j >= 2, curves
+j = 0, 1). The 2 open ones (S3 for g_RR as s -> 0, and for g_LL as s -> 1) are explained in 12.2/12.4:
+* at real nodes g_RR is strictly inside U_mu. The relevant edge is c_b -> B, with
+  cross(u, g_RR - B) = a2(q) r^2 + O(r^3) and a2 < 0 on the real pieces (exact formula in 12.4). L11 measures 0.019 s^2.
+* L11 is recertifying them on the new covering. The s^2 factor is exact, so the quotient has a positive s = 0 edge.
+The mirror (g_LL, s -> 1) is the same with Q = tau^5 between j = 2 and j = 3.
