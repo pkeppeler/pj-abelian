@@ -19,10 +19,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 4b4d904 merged (CI 49030818351): pilot DONE, Lemma WZ (FI-W) in Lean, 487 theorems; next: Y-side statement and objects (bounded) |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | dc9eec2 merged: PROOF.md referee-3a pass (C2, C5, D0 Lean); header "complete modulo referee"; waiting on R3b |
-| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | referee 3b C1 (leftwall_beta3 exit code) + Y-side tangent-ray observation |
-| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | adopting referee 3b B1 patch + B2 three-arc fan test; C2-C4; boundary winding case |
+| L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 611f26e merged: referee 3b C1 done; Y-side tangent-ray observation has no consumer; idle |
+| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | ea39733 merged: referee 3b B1/B2/C2-C4 adopted, heptagon handling on 3 coincidence curves; full orchestrator rerun identical; idle |
 | R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0 + follow-up f20a996, merged): no class A; B1-B3, C1-C5 closed (L10 d2f1c69, L9 dc9eec2) |
-| R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | DONE (e560ee2, merged): all 11 cert rows sound, no class A; B1 (nonneg flag) and B2 (fan winding) fixed in rerun, to be adopted by L11; C1 to L10 |
+| R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | e560ee2 merged: all 11 rows sound; follow-up asked: review of L11 fixes incl. new heptagon handling |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | DONE (9e58055 merged): main result not found in print; Apollonian curve facts known (de Rham 1947/1959, Baake-Coons, Protasov); seam family a+b+sqrt(ab)=1 not found |
 

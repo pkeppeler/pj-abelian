@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 22:31Z (L11 f2197dd/bb31091/ea39733, L10 611f26e; orchestrator full rerun): referee 3b fixes adopted; every certificate reruns clean
+
+- L11 adopted:
+  - B1: the certify.py flag fix.
+  - B2: the three-arc winding test in yside_hex and ystrict.
+  - C2: an exact winding-1 test in alpha (D) and crosscontacts (m = -1).
+  - C3: a real identity check instead of the vacuous line.
+  - C4: docstrings and NOTES 3.5 (i), 3.7 and l. 309.
+- Beyond the fix, ystrict now certifies directly that no container vertex coincides with the fan centre. This exposed three exact coincidence curves (j = -3: B_R = S(b); j = -2: B = S(b); j = -1: B_L = S(m)). There the coincidence is certified as an exact identity and the container is treated as a heptagon. 108 strict relations pass; smallest coefficient 14.7. **This heptagon handling is new code**; referee 3b has been asked to review it.
+- L10: leftwall_beta3 now exits 1 on any failure (C1). It reran from a different cwd: ALL CERTIFIED.
+- **Orchestrator full rerun from a clean copy**, all 13 L11 scripts (4 in parallel): every one exits 0 with `RESULT: ALL CHECKS PASSED`, and every log is identical to the committed one apart from timings. The scripts are wall_hex, wall, pside, pside_hex, yside, yside_hex, ystrict, topwall_beta3, yside2_parts, alpha, alphaP, yunit_contacts, crosscontacts. L10's leftwall_beta3, s3_check, s3_asym and lemmaG_checks: all exit 0.
+- Process note: in my follow-up to referee 3b, I gave a wrong merge hash twice before the right one (c247310). I sent a message in parallel with the lookup, which is the same mistake I flagged in L11. Corrected in-thread.
+
 ## 2026-12-12 22:00Z (L8 4b4d904, CI 49030818351 green): first certificate ported to Lean. Ledger row FI-W (Lemma WZ) is now Lean
 
 - `SandpileL8/CertPilot.lean`, `lemma_WZ`: for all s in (0, 1) (all r > 0), every check (i)-(vi) of `wall_hex_proof.py`:
