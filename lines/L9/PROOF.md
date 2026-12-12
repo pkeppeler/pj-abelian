@@ -224,7 +224,9 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
   * a local side condition **(S)**: each fill region lies on the seam (wall) side of its outer pieces' chain
     boundaries. [num]; L10/L11 to certify.
 
-  So O3 = **(S)** (plus (H-L') as stated in L10 7.3), with (G2c) supplied by O1/O2.
+  So O3 = **(S) + (H-L')**, with (G2c) supplied by O1/O2. (H-L') is [num] only (L10 7.3, `local_check.py`, depth 7).
+  It is expected from L10 Theorem 5 (explicit rational hexagons H(r): the corner sectors at shared contacts are read
+  off from H(r) and sign(1 - Q)). L10 has been asked to prove it.
 * **O4 Lam_Y != 0: CLOSED** [proved, L10 Theorem 4, NOTES 7.1, `lamY.py`, commit 8fa99e6]. The quantity
   Q := rho (r + tau)/(r tau + 1) satisfies Q_L = Q/tau^2 and Q_R = tau^2 Q exactly. So Q = rho_0 tau^{2j} with
   rho_0 = 0.7742 in (tau^-2, 1), hence Q != 1, Lam_Y != 0, and |Lam_Y|/Lam_P >= 0.127239. The orchestrator verified the
