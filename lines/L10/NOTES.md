@@ -787,6 +787,12 @@ z^Y_{n,n+-1} to (w_n, 0)); same for P_n with the left wall.
 
 ### 11.1 Exact facts used  [proved]
 
+Code path for every number in sec. 11: `lemmaG_checks.py` (log `lemmaG_checks.log`): l10core.Seam (seam),
+wall.build (top wall; left wall = wall.build on the xi <-> eta swapped P pieces), lps_regions.hexagon (hexagons; equal to the
+Thm 5 closed form to 7e-9, hexagon_area.py), depth 9 per unit interval [-1,0], [-2,-1]. Rerun 2026-12-12: B1 margins >= 3.4e-6
+(xi) and >= -7e-13 (eta, rounding) for both walls; B2 margins >= 4.7e-6 (xi), 0 (eta, attained at z_ab); eta(z^P) two-mode fit
+residual 2e-16; left-wall box bound true for n = -1..-11 (relative margin ~8%); E3: S_eta in [6.8e-3, 0.2538] on [-6, 0].
+
 (E1) w_0 = 1/2 for every tau. I_X(0) = X0 (lam + thX(1)(1 - lam))/(1 - lam) = tau X0 iff lam/(1 - lam) = tau^2/(tau + 1)
      iff lam K = tau^2, true by lam = tau^2/K. I_Y(0) = Y0 (mu + thY(1)(1 - mu))/(1 - mu) = Y0/tau iff mu K = 1. Then
      w_0 = I_eta(0) = (tau X0 - Y0/tau)/2 = ((tau^2 + tau) - (tau - 1))... = (tau^2 + 1)/(2(tau^2 + 1)) = 1/2 (sympy: 0
@@ -814,10 +820,16 @@ z^Y_{n,n+-1} to (w_n, 0)); same for P_n with the left wall.
 
 ### 11.2 Inputs certified elsewhere (L11)
 
-(G2c-side) for each of the four families, within each unit interval; (alpha_Y), (alpha_P), (beta3), (gamma_Y) as sent to the
-orchestrator 2026-12-12 (closed hexagons of seam-Y vs top wall disjoint except the pair at z^Y_{n,n+1}, which meet on
-Y_n's ray; the same for P vs the left wall; top-wall Z in the Y side, left-wall Z in the P side; seam-Y hexagons of different
-unit intervals disjoint, e.g. via the diagonal strip X(a) < xi + eta < X(b), [num] at depth 10).
+(G2c-side) for each of the four families, within each unit interval; (alpha_Y), (alpha_P), (beta3) as sent to the
+orchestrator (closed hexagons of seam-Y vs top wall disjoint except the pair at z^Y_{n,n+1}, which meet on Y_n's ray; the same
+for P vs the left wall; top-wall Z in the Y side, left-wall Z in the P side); and
+(gamma_Y) seam-Y hexagons of DIFFERENT unit intervals are disjoint. Lemma G needs only this disjointness, not any strip.
+  Correction (orchestrator / L11, 19:18Z): my earlier suggestion that each Y hexagon of a general Farey [a, b] lies in the
+  diagonal strip X(a) < xi + eta < X(b) is FALSE (80 of 127 hexagons at depth 7 leave their own strip, e.g. (-2, -5/3, -3/2)
+  reaches 0.31638 > X(b) = 0.30861); I had only checked whole unit intervals. The "child separation at once" claim is
+  withdrawn. At the unit-interval level the strip holds numerically (lemmaG_checks.log: [-1,0] Y hexagons have xi + eta in
+  [0.36187, 0.68873] inside (0.35822, 0.68894); [-2,-1] in [0.18816, 0.35822], which touches X(-1) to 5 digits because
+  hexagons accumulate at S(-1)), so it is not a usable certificate with margin; L11's cone argument is the route.
 By the 9.2 strict-convexity step, closed FILLS of the pair at z^Y_{n,n+1} meet only at z^Y_{n,n+1}.
 
 ### 11.3 Lemma G
