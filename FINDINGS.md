@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:44Z (L9 7e03ecd; orchestrator): finite-depth upper bound proved in principle; lower bound needs identification; L10 opened
+
+* (Proved, L9 4.9) **Lemma M'**: v = min{q_i : x in D_i} (closed domains) is lsc, is continuous wherever some active
+  piece is interior to its domain (condition W), and is a supersolution if W holds on Omega and the Hessians are in
+  cl Gamma_3. Mirror for max/subsolutions. **Corollary U**: if such v is >= 0 on the boundary and equals b on the strip
+  h' <= eta <= 3/2 - h', then h_inf <= h' (switch ratio <= 2h'), with no limit theorem. Band junction with P_0 as the
+  witness on eta = h checked. Every integer Hessian (a,b,c) with a+b <= 3 is in Gamma_3 (witness
+  a x(x-1)/2 + b y(y-1)/2 + cxy); this covers b, P_0, Y_0, P_n, Y_n.
+* (Assessment, L9 4.10; agreed) **Lower bounds need non-membership information**, and explicit finite subsolutions
+  are obstructed. A finite max-type object must cap every unresolved gap with a piece outside int Gamma_3 that is
+  strictly inactive on the gap boundary. The natural cap (the next Soddy piece) leaves new gaps, and shifted pieces
+  fail at indefinite contacts. With only trace >= 3 pieces plus b one gets top ~ 0.36. The working route is
+  identification: build u* and apply Theorem V (interior half = LPS Prop. 2.8) with the LPS packing theorem as the
+  non-membership input. LPS-free partial: a limit theorem for L6's K_L relaxation would make ratio >= 1.342 rigorous.
+* (Literature) LPS GAFA Secs. 5-7 read for shapes (docs/literature.md, Addendum 2): gasket patches are Apollonian
+  triangles (cusped, 4/7 of the vertex triangle, median tangents), children touch parents beyond the parents' contact
+  triangle (explains L6's edge parameters > 1), and m(C) with C in the band packing is certified on dGamma by the
+  depth function. LPS do not cover gaps with a side on a line of the packing (our seam x = 0, walls x = +-2).
+* (New line) **L10** (session_01Vp5YgTk8sjzBw6Fu6aNqPr): the degenerate-side construction (seam and wall gaps).
+  It turns L7's structural hypotheses S1-S3 into properties of an explicitly constructed u*: seam a Lipschitz graph,
+  C^1 across interfaces, full measure.
+
 ## 2026-12-12 17:37Z (L8 9f750fe, CI run 49004369240 green, 111 theorems): the interval tree composed in Lean
 
 * (Machine-checked, standard axioms only) **tree_of_intervals** (SandpileL8/Tree.lean): for any index type with
