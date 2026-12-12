@@ -14,11 +14,11 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
 | L5 | session_01Vp5YgVW6L2WWM6EokX8DiD | claude/line-L5-pillar | DONE (final 7065db9): square regime rigid given tau; 57 squares tau = 1.71473 +- 0.0002; 4800 pinch (1.36242, 1.36284] |
-| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | 9be1c27: wall law forced to depth 5; interiors exact; next: model-built [-1,0] sector (clean C^1 + residual), then left wall |
+| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | 1851a34: gasket pieces match data; true patch shapes open; next: local-min test (is u the local min of its model pieces?), then finite-depth super/subsolutions via Lemma M with domains |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 0a7aafe merged: 97 theorems, CI green (run 49001105985); phase C continuing (sigma(r), mu, L7 lemmas) |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 0e6d029: T4 proved; T1 proved modulo CIL; T3 proved given T1; next: T2 verification theorem (regularity conditions) |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 60fece2: T4, T1 (mod CIL), T3; T2 analytic side: Theorem V, Lemma R, Lemma V/M, finite-object bounds, Theorem L; next: Lemma M with domains (witness rule), seam Lipschitz proof |
 
 ---
 

@@ -4,6 +4,44 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:35Z (L9 7f305ae + 60fece2, L6 1851a34; orchestrator): one-sided lemmas make the bounds track shape-free
+
+* (Proved, L9 sec. 4.1, modulo Jensen = CIL Lemma A.3) **Theorem V**: u continuous on the closed rectangle, 0 on the
+  boundary, W^{2,inf}_loc, D^2u in dGamma_3 a.e. => u is the T1 limit. Corners and walls need only continuity with
+  value 0; ln(1/r) Hessian growth at the corners is harmless (sec. 4.8).
+* (Example, one input from LPS not re-checked) **The Cantor obstruction is real**: b + kappa F((xi+eta)/sqrt2), F' the
+  Cantor function, is C^1 with Hessian diag(2,0) a.e. but is not a supersolution. So "C^1 + pieces of full measure"
+  is not enough; Lemma R (proved) recovers W^{2,inf} if the residual meets a.e. line of two directions countably,
+  which holds if the seam is a 1-Lipschitz graph (numerically true at depths 4, 6, 8; chord slopes in [-0.999, 1.000]).
+* (Proved) diag(2,0) is in dGamma_3 (T4 + T1: the limit equals b on an open strip). Gamma_3 lies in {tr <= 3}, so any
+  Hessian with trace 3 is certified "not in int Gamma_3" by one line.
+* (Proved, L9 sec. 4.6) **Lemma V** (one-sided Theorem V) and **Lemma M**: a local finite min of C^2 pieces with
+  Hessians in cl Gamma_3 is a supersolution, a local finite max of pieces with Hessians outside int Gamma_3 is a
+  subsolution. Concave creases are allowed in supersolutions, convex creases in subsolutions; no C^1 needed.
+  With comparison and u >= b (proved): supersolution v >= 0 on the boundary gives h_inf <= top{v > b}; subsolution
+  s <= 0 on the boundary gives h_inf >= top{s > b}. **Theorem L** (proved): limits of finite objects with uniform
+  interior C^{1,1} bounds and a.e. convergent Hessians in dGamma_3 are the T1 solution.
+* (Numerical, L6 7.9) Gasket pieces built from the model match the identity: the curvature-12 Descartes piece
+  (4/3, 3/4, -1/2) in the gap of (P_-1, P_-1/2, P_0) matches W = 4800 within 0.244/L on all 322 Hessian-matched cells
+  (its other root is off by 4.6/L); curvature-28 pieces within 0.18-0.41/L; a Y-side analogue within 0.11-0.26/L.
+* (Negative, L6) The naive patch geometry is false: a piece's patch is not the triangle of its three contacts (gasket
+  contacts sit at edge parameters up to 1.62), and P_a meets the degenerate seam piece q_a along the line
+  xi = S_xi(a), not at the point S(a). Tangent pieces with an indefinite Hessian difference share only the contact
+  point, so patches touch at points with a residual set between them. L6 was blocked on the true patch shapes.
+* (Orchestrator, argument) **The bounds do not need the true shapes.** Lemma M with domains: put
+  v(x) = min{q_i(x) : x in D_i} with closed domains D_i, and require at each boundary point of a domain either q_i > v
+  (piece strictly inactive) or a witness piece j, interior there, with v <= q_j nearby. Then v is locally a finite min,
+  so it is a supersolution, and the shapes come out of the min. Baseline check: v = b + (eta1 - eta)^2/2 above
+  eta1 and b below has Hessian (2,1,0) in dGamma_3, joins b C^1, and is >= 0 on the top wall iff eta1 >= 1/sqrt2.
+  That reproduces the known ratio <= sqrt2 in one line. Prospect: if the model pieces of depth <= d with domains
+  around their patches give a valid v with v = b on the band (P_0 is tangent to b along eta = h and is the witness
+  there), then **top(v) = h exactly at finite depth**, i.e. switch ratio <= 2h rigorously, with no limit theorem. The
+  test that decides it: is each model piece >= u on a neighbourhood of its patch, i.e. is u locally the min of its
+  pieces (with the rank-one junctions handled by witnesses)? Only b is known to dip below u (in the cap), and it is
+  handled by the witness P_0. The lower bound looks harder: shifting all pieces down by eps_d gives s <= 0 on the walls
+  and top(s) >= h - sqrt(2 eps_d), but at indefinite contacts a max of two tangent pieces exceeds u on one patch, so
+  the shifts have to separate the pieces. Not yet checked.
+
 ## 2026-12-12 17:29Z (orchestrator): plan for the last link (T2): finite-depth super/subsolutions, Pegden-Smart style
 
 Pegden-Smart (1708.09432 sec. 4) handle the explicit square solution (cutoff 2) through a sequence of supersolutions
