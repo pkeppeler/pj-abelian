@@ -195,3 +195,42 @@ So numerically the obstacle is implied by Gamma-bar plus the walls; the dip is a
 relaxed floor. (Not proved: near the band point z = (2,0) Gamma-bar is degenerate, (1+e) band is itself
 admissible, so no local maximum-principle argument works; the mechanism is global, through the caps.)
 The 1.5 xi(xi-1) strip profile never appears.
+
+## 5. Integrality relaxation K_L: a much better rigorous lower bound
+
+### 5.1 Lemma (proved)
+
+Let Phi be a real function on the W x H grid with Phi = 0 on the sink, and suppose that at every
+interior site x with Phi(x) > B(x)
+
+    dxx Phi(x) + ceil(dyy Phi(x)) > 3          (dxx, dyy = axis second differences, sink values 0).
+
+Then Phi <= U_id everywhere.
+
+**Proof.** Suppose M = max(Phi - U_id) > 0, attained at x0 (interior, since both vanish on the sink).
+Phi(x0) > U_id(x0) >= B(x0) (Le Borgne-Rossin), so the hypothesis applies at x0. Phi - M <= U_id with
+equality at x0, hence dxx Phi(x0) <= dxx U_id(x0) and dyy Phi(x0) <= dyy U_id(x0). U_id is integer,
+so dxx U_id, dyy U_id are integers with sum e(x0) <= 3, and
+dxx Phi + ceil(dyy Phi) <= dxx U_id + dyy U_id <= 3 at x0. Contradiction. []
+
+Equivalently U_id lies in K_L = {U >= B, U = 0 on sink, for each x some integer n with
+dxx U <= 3 - n, dyy U <= n}, which is closed under min; its minimal element U_L is <= U_id.
+K_L is strictly inside the obstacle class (it implies Lap U <= 3). Its continuum version is
+Gamma_L = {a + ceil(b) <= 3} (c free), a union of boxes {a <= 3 - n, b <= n}; it contains Gamma-bar
+(check: m(z) <= dist(z1, 2Z) because m is 1-Lipschitz and vanishes on the lines x in 2Z, and
+{t <= 2 + dist(a - b, 2Z)} = {a + ceil(b) <= 3}). Pointwise, this is the most one can extract at a
+touching point: the only constraint on an integer U at a single site is that its second differences are
+integers with dxx + dyy <= 3 (diagonal differences are unconstrained there).
+
+### 5.2 Computation and certificate
+
+U_L = minimal element of K_L = the monotone scheme of section 4 at N = W + 1 (lattice units), axis
+directions only, options n in [-10, 13] (`kl.py`). Certificate (`certify_kl.py`): P = floor(K Phi),
+K = 2^40, Phi = max(B, U_L + eps chi), eps = 1e-8, chi = |x - (xc, 1)|^2 - C <= 0 (adds 2 eps to both
+second differences, so the fixed-point equality becomes strict); the lemma's condition is checked on P in
+exact int64 (D1 + K ceil(D2/K) > 3K wherever P > K B). A sabotaged Phi (+1 where v > 0.5) is rejected
+(484 violations). For W = 150, U_L <= U_id holds directly against the stored identity (to 3e-10 float
+round-off; the certificate itself is exact).
+
+Every K_L solution has the identity's centre-column structure (dyy U = 2, then 1, then 0) and
+h^2 + beta^2 = 1/2 again.

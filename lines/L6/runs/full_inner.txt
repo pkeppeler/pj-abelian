@@ -8,3 +8,15 @@ max |u_noobst - u_obst| 0.0015628340130651175
 {'obst': True, 'res': 5.551115123125783e-17, 'min_u_minus_band': 0.0, 'argmin': (np.int64(26), np.int64(38)), 'centre_row_u_minus_band': 1.3877787807814457e-15, 'secs': 2.6}
 max |u_noobst - u_obst| 1.5543122344752192e-15
 {'obst': False, 'res': 5.551115123125783e-17, 'min_u_minus_band': -0.00017576830331578197, 'argmin': (np.int64(29), np.int64(19)), 'centre_row_u_minus_band': -0.00017576830331578197, 'secs': 5.1}
+{'obst': True, 'res': 2.7755575615628914e-17, 'min_u_minus_band': 0.0, 'argmin': (np.int64(27), np.int64(0)), 'centre_row_u_minus_band': 0.0, 'secs': 1.8}
+max |u_noobst - u_obst| 0.00017576830331578197
+{'obst': False, 'res': 5.551115123125783e-17, 'min_u_minus_band': 9.8879238130678e-17, 'argmin': (np.int64(64), np.int64(0)), 'centre_row_u_minus_band': 5.523359547510154e-15, 'secs': 49.4}
+{'obst': True, 'res': 5.551115123125783e-17, 'min_u_minus_band': 0.0, 'argmin': (np.int64(54), np.int64(45)), 'centre_row_u_minus_band': 0.0, 'secs': 13.6}
+max |u_noobst - u_obst| 8.992806499463768e-15
+{'obst': False, 'res': 5.551115123125783e-17, 'min_u_minus_band': -0.001512845080992864, 'argmin': (np.int64(59), np.int64(39)), 'centre_row_u_minus_band': -0.001512845080992864, 'secs': 45.2}
+{'obst': True, 'res': 5.551115123125783e-17, 'min_u_minus_band': 0.0, 'argmin': (np.int64(51), np.int64(0)), 'centre_row_u_minus_band': 0.0, 'secs': 7.8}
+max |u_noobst - u_obst| 0.001512845080992864
+{'obst': False, 'res': 5.551115123125783e-17, 'min_u_minus_band': 1.249000902703301e-16, 'argmin': (np.int64(64), np.int64(78)), 'centre_row_u_minus_band': 5.3013149425851225e-15, 'secs': 113.4}
+{'obst': True, 'res': 2.7755575615628914e-17, 'min_u_minus_band': 0.0, 'argmin': (np.int64(55), np.int64(45)), 'centre_row_u_minus_band': 0.0, 'secs': 33.1}
+max |u_noobst - u_obst| 7.549516567451064e-15
+{'obst': False, 'res': 5.551115123125783e-17, 'min_u_minus_band': -0.00017577034741644848, 'argmin': (np.int64(59), np.int64(39)), 'centre_row_u_minus_band': -0.00017577034741644848, 'secs': 139.4}

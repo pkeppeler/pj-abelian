@@ -1,0 +1,26 @@
+[
+ {
+  "W": 50,
+  "res": 1.942890293094024e-16,
+  "centre_depth_rows": 33,
+  "max_depth_rows": 33,
+  "depth_frac": 0.6470588235294118,
+  "secs": 4.6
+ },
+ {
+  "W": 100,
+  "res": 1.6653345369377348e-16,
+  "centre_depth_rows": 67,
+  "max_depth_rows": 67,
+  "depth_frac": 0.6633663366336634,
+  "secs": 16.8
+ },
+ {
+  "W": 150,
+  "res": 1.6653345369377348e-16,
+  "centre_depth_rows": 100,
+  "max_depth_rows": 100,
+  "depth_frac": 0.6622516556291391,
+  "secs": 42.1
+ }
+]

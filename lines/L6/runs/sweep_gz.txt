@@ -9,3 +9,12 @@ options 135
 options 135
 {'N': 40, 'r0': 0.25, 'R': 4, 'gz': True, 'pi': 19, 'gs': 0, 'res': 1.3877787807814457e-16, 'depth': np.float64(0.675), 'h_fit': 0.6889199679555852, 'umin_centre': -0.25, 'secs': 6.5}
 {'N': 80, 'r0': 0.25, 'R': 4, 'gz': True, 'pi': 10, 'gs': 0, 'res': 2.7755575615628914e-16, 'depth': np.float64(0.675), 'h_fit': 0.6870388117632812, 'umin_centre': -0.25, 'secs': 16.3}
+{'N': 160, 'r0': 0.25, 'R': 4, 'gz': True, 'pi': 26, 'gs': 0, 'res': 5.551115123125783e-16, 'depth': np.float64(0.68125), 'h_fit': 0.6862780915859857, 'umin_centre': -0.25, 'secs': 228.8}
+options 135
+{'N': 40, 'r0': 0.25, 'R': 5, 'gz': True, 'pi': 19, 'gs': 0, 'res': 2.220446049250313e-16, 'depth': np.float64(0.675), 'h_fit': 0.6920488059391059, 'umin_centre': -0.25, 'secs': 4.2}
+{'N': 80, 'r0': 0.25, 'R': 5, 'gz': True, 'pi': 13, 'gs': 0, 'res': 4.440892098500626e-16, 'depth': np.float64(0.675), 'h_fit': 0.6877350288591599, 'umin_centre': -0.25, 'secs': 13.8}
+{'N': 160, 'r0': 0.25, 'R': 5, 'gz': True, 'pi': 27, 'gs': 0, 'res': 1.4432899320127035e-15, 'depth': np.float64(0.68125), 'h_fit': 0.6865746832028992, 'umin_centre': -0.25, 'secs': 101.2}
+options 135
+{'N': 40, 'r0': 0.25, 'R': 6, 'gz': True, 'pi': 19, 'gs': 0, 'res': 3.3306690738754696e-16, 'depth': np.float64(0.675), 'h_fit': 0.6951666001805501, 'umin_centre': -0.25, 'secs': 6.2}
+{'N': 80, 'r0': 0.25, 'R': 6, 'gz': True, 'pi': 14, 'gs': 0, 'res': 3.608224830031759e-16, 'depth': np.float64(0.675), 'h_fit': 0.6885627615490586, 'umin_centre': -0.25, 'secs': 20.4}
+Terminated
