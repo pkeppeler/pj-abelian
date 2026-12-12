@@ -424,3 +424,36 @@ data, but tangency with both Farey parents puts their contact points above the w
 Y_n and the neighbouring wall piece lie on the wall itself (a boundary contact, not an interior tangency), or
 the Farey-parent assignment near a wall-touch point differs from the LPS strip picture. Open; this is the item
 that blocks "u* C^1 everywhere" (criterion 2 of 7.1) at the walls.
+
+### 7.4 CORRECTION to 7.2: the wall family is consistent on [-1, 0]; the failure was numerical
+
+At c = -3/4 the two tangency conics are nearly tangent, and the 2-D grid scan of `wallroots.py` missed a close pair of
+roots. `ustar/wall1d.py` solves each node as nested 1-D problems instead:
+* parametrise W_c by its wall-touch point xw (min on the wall = 0 fixes gx and r0);
+* solve ge(xw) from tangency to one parent;
+* bracket xw on gap with the other parent.
+
+Results (depth 4, exhaustive over branches):
+* **[-1, 0], exact integer wall law: consistent.** All 15 nodes have exactly one admissible root: wall-touch
+  ordered, both contacts inside the domain. Touch points:
+  -4/5: 0.298839, -3/4: 0.310444, -5/7: 0.324628, -2/3: 0.337523, -5/8: 0.351708, -3/5: 0.368471,
+  -4/7: 0.383945, -1/2: 0.395551, -3/7: 0.407156, -2/5: 0.422630, -3/8: 0.439394, -1/3: 0.453578,
+  -2/7: 0.466473, -1/4: 0.480658, -1/5: 0.492263.
+  The contact heights repeat in a mirrored pattern (e.g. -4/5: (0.00774, 0.01161) vs -1/5: (0.01161, 0.00774)).
+* **Data (W = 7200, window-60 maps) agrees:**
+
+  | c | data (window 60) | closed form |
+  |---|---|---|
+  | -3/2 | 0.2239 | 0.22398 |
+  | -4/3 | 0.2604-0.2623 | 0.26127 |
+  | -3/4 | 0.307-0.309 | 0.31044 |
+  | -2/3 | 0.3363-0.3368 | 0.33752 |
+  | -1/2 | 0.3951-0.3963 | 0.39555 |
+
+  The window estimator is biased by the wedge shape. All patch tops shrink with W.
+* **Wall law forced, not just accepted (on [-1, 0]):** shifting both Y_n constants by delta = +-1e-3 (so min of Y_n
+  on the wall = delta) makes the very first node unsolvable. A finer delta scan is running.
+* **[-2, -1]:** the same solver fails after 5 nodes (c = -9/5 is found, a later node has no root). Being diagnosed
+  with a finer xw grid; possibly the same near-endpoint miss.
+
+The obstruction reported in 7.2 is withdrawn for [-1, 0].
