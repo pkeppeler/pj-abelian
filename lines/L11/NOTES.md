@@ -352,3 +352,13 @@ Left wall vs seam-P (P container = Minkowski sum, vertices among 49 sums; left-w
 * n = m: z_wall = z^P identically; the line through z of direction (1,1) separates (all m, including m = -1).
 Hence seam-Y vs top-wall and seam-P vs left-wall hexagons have pairwise disjoint interiors, for all unit intervals.
 Not covered here: contact distinctness across families away from z_(n,n+1) (needs the strict point facts).
+
+### 4.4 Unit-interval part of (II), Y side  [proved, modulo S3 for deeper contacts]  (`yunit_contacts.py`, log)
+
+For every n: the three root contacts z_ab, z_am, z_mb of I_n = [-n-1, -n] lie strictly inside the open 135-degree
+cone at S(-n-1) and strictly outside the closed cone at S(-n). The violated side of the second cone switches with
+q = q_n: certified on q/q_0 in [0, 1/2] and [1/2, 1] for z_ab, [0, 1/3] and [1/3, 1] for z_mb, by 1D Bernstein plus
+exact endpoint signs. With the cone nesting of sec. 3.6/3.7 (U(I_m) in S(-n-1) + C^c for m > n, in S(-n) + closure C
+for m < n), no root contact of I_n lies in another unit container. Deeper contacts of I_n lie in the interior of a
+container inside U(I_n) by S3 (sec. 3.8), hence outside all other unit containers. So the unit-interval part of (II)
+holds once the two S3 corner relations are closed.

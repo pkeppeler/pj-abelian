@@ -1,0 +1,10 @@
+  ok   z_ab: eta > S_eta(-n-1) (strictly inside the open cone at S(-n-1), first side)
+  ok   z_ab: xi + eta > 0 (second side)
+  ok   z_ab: strictly outside the closed cone at S(-n) (eta < S_eta(-n) for q/q0 in [0, 1/2], xi + eta < X(-n) on [1/2, 1])
+  ok   z_am: eta > S_eta(-n-1) (strictly inside the open cone at S(-n-1), first side)
+  ok   z_am: xi + eta > 0 (second side)
+  ok   z_am: strictly outside the closed cone at S(-n) (xi + eta < X(-n))
+  ok   z_mb: eta > S_eta(-n-1) (strictly inside the open cone at S(-n-1), first side)
+  ok   z_mb: xi + eta > 0 (second side)
+  ok   z_mb: strictly outside the closed cone at S(-n) (eta < S_eta(-n) for q/q0 in [0, 1/3], xi + eta < X(-n) on [1/3, 1])
+RESULT: ALL CHECKS PASSED
