@@ -140,6 +140,10 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
 
 ## 2026-12-12 16:20Z (orchestrator, exact algebra): every constant is a polynomial in tau
 
+Radical forms (Cardano; checked to 30 digits against the cubics):
+tau   = (1 + cbrt(136 + 3 sqrt 1293) + cbrt(136 - 3 sqrt 1293)) / 6 = 1.71480591673398647...
+ratio = (-23 + cbrt(66808 + 1248 sqrt 1293) + cbrt(66808 - 1248 sqrt 1293)) / 39 = 1.36279413986604814...
+
 tau = real root of 2t^3 - t^2 - 3t - 2 (fixed point of the node map F(t, t) = t). PSLQ at 60 digits, then verified exactly
 by reducing each claimed minimal polynomial modulo 2t^3 - t^2 - 3t - 2 (remainder 0):
 * lambda = (6 tau^2 - 7 tau - 2)/7     (root of 7l^3 - 10l^2 + 11l - 4)
