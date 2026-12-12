@@ -2,6 +2,36 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L2 milestone 2): beta from exact P0/Y0 fits; open beta tension
+
+Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_points.json`).
+* (L2 correction) Its milestone-1 "tau_X = 1.722 on [-1, 0]" is withdrawn as established: two estimates of mean X on
+  [-1, 0] (from piece linear parts: 0.56714-0.56717; from integrating measured seam points: 0.56611 at 4800, 0.56665-0.56671
+  at 7200, moving toward the first) disagree by ~4 lattice cells, the same size as the 3e-4 effect. Baseline: 0.56687.
+* (Measured) Centre conditions S_xi(0) = 1/2 and int S_eta = 1/2 hold exactly at all 12 widths (600-7200). Farey law
+  (26 edges, k_a k_b <= 6) and wall laws at c = 0, -1, -2: residuals 1e-5 to 3e-4, random sign in W (lattice noise).
+* (Measured) The baseline mediant-split rule reproduces all 40 seam points on [-1, 0] (q <= 12) at noise level (rms 0.0027 /
+  0.0048); Minkowski ?(c+1) is off by rms 0.18, so the "?-function" description is wrong in detail (gap ratios
+  0.712, 0.654, 0.626, 0.617, 0.590 vs baseline 0.7115, 0.660, 0.630, 0.611, 0.597; not 1/2). Seam points are insensitive
+  to tau (tau_X 1.722 moves sigma_X(1) by 0.0014), so they cannot fix tau.
+* (Measured) 45-degree staircase: off-diagonal chord ratio 0.41 (Q = 2-4), then 0.27 flat (Q = 5-9); baseline curve gives
+  0.27 at Q = 8, decaying slowly (0.13 at Q = 60). Staircase is asymptotic only; data match the baseline as far as resolved.
+* (Measured) Creases: P_a|P_b, Y_a|Y_b (Farey neighbours) and P_c|Y_c contacts are straight (offset O(10) cells, not growing);
+  cross pairs P_a|Y_b have offset growing like L (do not touch in the limit); at finite W they can be adjacent along a
+  hyperbola arc.
+* (Measured, L2) beta = S_eta(0) at 12 widths: .187188 .187933 .187277 .188312 .187760 .187717 .188281 .188656 .188463
+  .188650 .188607 .188654 (W = 600 ... 7200). L2 reads a plateau for W >= 2000 and estimates beta_inf = 0.18864 +- 0.0001,
+  i.e. baseline 0.188939 excluded at ~3 sigma.
+* (Orchestrator reanalysis, same data) The conclusion depends on the width cut. Offsets of the measured beta below the model
+  in lattice cells, (0.188939 - beta)(W + 1): 1.05 0.73 1.40 0.63 1.42 1.76 1.11 0.57 1.14 0.83 1.60 2.05, i.e. a 1/L
+  correction of ~1.2 +- 0.45 cells is consistent with all 12 widths. Fits beta = beta_inf - a/(W+1):
+  all W: beta_inf = 0.18883 +- 0.00017 (model +0.7 sigma, alternative 0.188671 -0.9 sigma);
+  W >= 1000: 0.18882 +- 0.00021; W >= 2000 (5 points): 0.18865 +- 0.00011 (model +2.7 sigma, alternative +0.2).
+  The h-offsets (h - 0.681397)(W + 1) are 0.0-0.8 cells at every width, no trend. So beta at <= 7200 does not separate
+  "model + O(1)-cell lattice offset" from "beta_inf ~ 0.18865". Status: OPEN, decisive data = beta at W = 9600-14400 (L1).
+  If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
+  completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
+
 ## 2026-12-12 (L3 final): the exact seam system selects constant tau
 
 Commit 335a826 (`lines/L3/NOTES.md`, `seam_solver.py`, `tests.py`).
