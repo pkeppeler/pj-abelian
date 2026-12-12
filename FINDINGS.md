@@ -2,6 +2,36 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (orchestrator + L5): one parameter, both regimes; the square answer
+
+**Derived (orchestrator, sympy-checked), from L5's pillar structure + L3c's I_X/X = tau:**
+In the pillar regime L5 showed (exact piece fits) that the seam's c = 0 point is the pillar corner
+(XL, YT), with int S_xi(0) = rho/2, int S_eta(0) = 1/2 and the wall law XL^2 + 1/4 = YT^2 + (rho/2)^2.
+L3c proved I_X/X = tau at integer levels (X = S_xi + S_eta). At c = 0 this gives
+XL + YT = (1 + rho)/(2 tau), and the wall law then gives XL - YT = tau (rho - 1)/2. Hence, in units of W:
+* pillar width  = 1 - 1/tau - ((1 + tau^2)/(2 tau)) (rho - 1)   -> slope **-1.148981**  (measured -1.150, -1.149)
+* pillar height = 1 - 1/tau + (1 + (tau^2 - 1)/(2 tau)) (rho - 1) -> slope **+1.565825** (measured +1.570, +1.566)
+* **square grid (rho = 1): central square of 2s has side (1 - 1/tau) W = 0.416844 W** (measured intercepts
+  0.4170, 0.4176; L5: corner x0 = 0.29155 +/- 0.0001 from 13 squares vs 1/(2 tau) = 0.291578).
+  This answers the open question at the end of Kaiser, arXiv:2612.11003 (lim L_m/2m), conditionally.
+* pillar death: width = 0 at **rho* = (tau^2 + 2 tau - 1)/(tau^2 + 1) = 1.362794140**, identical to the band
+  side's 2 sqrt(1/2 - beta^2) for every tau, since 2(1 + tau^2)^2 = (1 + 2tau - tau^2)^2 + (tau^2 + 2tau - 1)^2.
+  So pillar death and band birth coincide exactly in the continuum, and the switch ratio has the simple form
+  **(tau^2 + 2 tau - 1)/(tau^2 + 1)**, tau = real root of 2t^3 - t^2 - 3t - 2. Writing tau = tan(theta):
+  ratio = sin 2theta - cos 2theta, 2 beta = sin 2theta + cos 2theta.
+* L5's measured invariant x0 = (XL + YT)/(W1 + H1) = const in rho is thereby explained: it equals 1/(2 tau).
+The user's open line (5), the pillar rates 1.15 / 1.57, is now derived, conditional on the seam laws.
+
+**Literature (uploads read): Pegden-Smart, Stability of patterns, arXiv:1708.09432v2.** Their problem (1) is
+exactly ours with cutoff 2 instead of 3 (least integer u with Lap u <= cutoff in n Omega, u >= 0 outside;
+cutoff 3 gives the identity, Sec. 2.5). They state that by their Duke paper [PS13, arXiv:1105.0111] the
+rescalings u_n/n^2 converge uniformly to the solution of D^2 u in dGamma in Omega, u = 0 outside, by
+arguments that are "relatively soft and apply in great generality" (bounded Omega with exterior ball
+condition), and they solve the cutoff-2 square explicitly (Sierpinski-like, triadic). So the scaling-limit
+hypothesis for rectangles is supported by their framework; we have not checked the details for cutoff 3.
+**Kaiser, arXiv:2612.11003v1:** proves a central 2-square of side >= c * box for even squares; Sec. 7 asks for
+lim L_m/(2m) explicitly. Prediction from the seam solution: 1 - 1/tau = 0.4168436263.
+
 ## 2026-12-12 (L3c final): the seam system is solved; status of the chain
 
 L3c closed (summary at the top of `lines/L3c/NOTES.md`; proofs `prove_unique.py`, `prove_wall.py`).
