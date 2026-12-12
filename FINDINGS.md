@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:40Z (L12 d69fb3b, orchestrator check): the seam has a closed form in tau; slope +-1 a.e. proved
+
+- **Closed form for seam increments** [proved by L12, NOTES sec. 4; independent orchestrator check `analysis/l12_orch/seam_closed_form_check.py`: 24573 Farey intervals (n = 0, 1, 3; depth <= 12) against L10's mediant rule, max relative error 1.8e-43 at 50 digits].
+  - For a Farey interval [a, b] in [-n-1, -n], reached from the unit interval by l left and r right steps, with denominators ka, kb, and with alpha = tau^2/K = lam, beta = 1/K = mu:
+    - dX = X0 lam^n (1 - lam) alpha^l beta^r (kb + tau ka)/(tau + 1)
+    - dY = Y0 mu^n (1 - mu) beta^l alpha^r (tau kb + ka)/(tau + 1)
+  - This comes from telescoping L10's rule: sX(r) = alpha g(L)/g(P) with g(ka, kb) = kb + tau ka; Y is the mirror.
+- **De Rham form** [proved by L12, not independently checked]:
+  - X(c) = X0 lam^n [lam + (1 - lam) |Phi_X(?(c + n + 1))|_1/(tau + 1)].
+  - Phi_X is the de Rham curve D_{alpha, beta}, in the family f0 = aU, f1 = bU^T + aU pi with U = [[1,1],[0,1]] and a + b + sqrt(ab) = 1. Y uses the mirror curve.
+  - So each seam coordinate is the l1-arclength of a convex de Rham curve, read at the Minkowski parameter ?(c).
+  - The LPS Apollonian curve is the member alpha = beta = 1/3 of the same family. The constraint holds exactly at alpha = lam, beta = mu, because lam + mu + sqrt(lam mu) = (tau^2 + 1 + tau)/K = 1. tau enters only through alpha/beta = tau^2.
+  - Negative [numerical, Hankel rank]: the planar seam is a projection of a 4-D de Rham curve, not a planar two-map one with this address structure.
+- **L10's open conjecture is settled: dX ⊥ dY, so the seam has slope d eta/d xi = +-1 a.e.** [proved by L12; argument checked by the orchestrator]
+  - The mediant rule gives the left child the fraction sX(r) >= tau^2/K = 0.51996 of dX, and the fraction sY(r) <= (tau+1)/K = 0.48004 of dY, at every node.
+  - By the martingale strong law, dX-a.e. path has left-step frequency >= 0.51996 and dY-a.e. path has <= 0.48004. The two carrying sets are disjoint, so the measures are mutually singular.
+  - With xi = (X+Y)/2 and eta = (X-Y)/2, it follows that d eta/d xi = +-1 a.e. This is not needed by the main proof.
+- Answers the brief's "S looks like Minkowski's ?-function": the seam is a de Rham arclength read at ?(c).
+- Novelty is for L12-lit to judge.
+
 ## 2026-12-12 21:38Z (L12 8633ac6): regularity of Apollonian curves and the closed form, written out
 
 - Status: proved by L12, not refereed. Scripts `t2_regularity.py` and `t3_closed_form.py` rerun by the orchestrator: PASS.

@@ -1,0 +1,3 @@
+closed form vs L10 rule: 24573 intervals (n = 0, 1, 3; depth <= 12), max relative error 1.83e-43
+alpha = 0.51995923  (tau+1)/K = 0.48004077  alpha+beta+sqrt(alpha beta)-1 = 0.0
+PASS
