@@ -32,7 +32,7 @@ Scripts (all in this folder): `extract.py` (exact U, top-left quadrant to scratc
   Cap slope (W >= 840, integer-rounding error only): ratio 1.36285 +/- 0.00010, model 1.362794 (pull 0.58).
   The model is **not** in tension with the cap data; the "1.5 sigma low" statement in brief sec. 8 does not survive
   an honest error bar on the cap slope.
-* What is not proved: uniqueness (numerical only, sec. 3); the seam laws themselves (brief sec. 6, conjectural
+* What is not proved: uniqueness (exact linearisation, kappa = 0.0919 per child for every r; global = grid-based contraction 0.20, sec. 3); the seam laws themselves (brief sec. 6, conjectural
   input). Inside the unit intervals, the seam points agree with the measured Ford points to rms 6e-4 (7200) / 1e-3 (4800),
   shrinking with W. That is consistent with finite size, but these points are noisier than the integer levels.
 
@@ -128,6 +128,23 @@ leaf data at depth D (`tree_solve.py`). Root values vs D for 6 different admissi
 * A degenerate leaf (A1 = A2 = 0.05, near a step at the left end) has no admissible root: outside the basin.
 
 So within the admissible class the symmetric corner equation has the unique solution of sec. 2.
+
+**Contraction bound (`contraction.py`).** On the law manifold a node is one number t >= 1 (A1 = t/(t+r),
+Var = r(t^2-1)/(2(t+r)^2); t >= 1 iff Var >= 0). Node map t = F(r; t_L, t_R). [D, sympy] At the fixed point
+dF/dt_L = dF/dt_R = kappa for **every** r, with kappa = lambda^2 (2 tau - 1)/(3 tau + 2) = lambda/lambda_2 = 0.0919409
+(lambda_2 = 5.655 the inadmissible wall root; the two expressions agree to 1e-16). So a leaf perturbation is damped by
+2 kappa = 0.184 per level, which matches the observed 0.18. The upward wall recursion contracts by the same kappa.
+[numerical, grid r in [1e-4, 1e4], children t in [1, 100]] F maps everything into [1.29, 2.47] and
+|F - tau| <= 0.2006 max(|t_L - tau|, |t_R - tau|). Any bounded solution therefore has sup|t - tau| <= 0.2 sup|t - tau|,
+i.e. t = tau: **uniqueness among bounded solutions, by a sup-norm contraction**. This is computer-assisted on a grid,
+not interval arithmetic, so not rigorous. (At t_L = t_R = 100 exactly there is no admissible sigma; irrelevant, since
+nothing maps there.)
+
+**Coupled asymmetric problem (`coupled.py`).** With finite asymmetry rho = dY/dX per interval (top-down,
+rho = 0.774 on [-1,0] from the data-scale solution, also tested at rho = 3), per-node unknowns (sigma_X, sigma_Y),
+laws (D) and the full (S) with rho^2 coupling, perturbed leaf closures for X and Y (linear/linear, tau 1.3 / mirror 2.5,
+tau 2.5 / mirror 1.3, exact X / linear Y): the root converges to the decoupled solution, errors 1e-5 (D = 6) ->
+1e-8 (D = 10) -> 1e-10 (D = 14). Coupled uniqueness is supported numerically.
 Prescribed rules (task 1) violate the law: sigma = 1/2 gives residual -0.27 at r = 1 (lambda would be 0.5357);
 sigma = 1/(1+r) gives -0.32 (0.5370); sigma = r/(1+r) gives -0.17 (0.5328). The brief's "S looks like
 Minkowski ?" holds only qualitatively: sigma_X(1) = 0.7115, sigma_Y(1) = 0.2885, not 1/2.
@@ -186,7 +203,12 @@ the 1e-3 level only.
 
 * The input "exact seam system" (brief sec. 6) is itself conjectural. Everything above is derived from it. The data
   agreement is the evidence that it is right.
-* Uniqueness is numerical (bottom-up contraction on the Calkin-Wilf tree). A proof would linearise the node map at
-  the tau solution and bound the contraction uniformly in r.
-* Coupled asymmetric uniqueness (finite Y in sub-intervals, both sigma_X and sigma_Y unknown) is not tested
-  separately. The decoupled solution exists exactly; local uniqueness is not checked.
+* Uniqueness: linearisation is exact (kappa constant in r). The global statement is a grid-based contraction
+  estimate; turning it into a proof needs interval arithmetic on F over r in (0, inf) (the r -> 0, inf ends look regular:
+  kappa is r-independent) and t in [1, inf).
+* Coupled asymmetric uniqueness: numerical only (sec. 3).
+* Observation, not used: the tree contraction kappa equals the upward wall contraction lambda/lambda_2. This suggests the
+  integer walls are the r -> infinity end of the same Farey structure (pair (-1/0, n/1)). Not checked.
+* For the global problem the corner is now fixed. Any remaining discrepancy with the data would have to come from the
+  seam laws themselves or from the centre conditions, not from the corner closure. At present there is no discrepancy
+  beyond O(1/L).
