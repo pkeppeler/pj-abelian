@@ -502,3 +502,14 @@ This is the key source. It defines trisection with ratios beta_1 : alpha : beta_
 | (c') typical exponent / Lyapunov at omega = 1/3 | (iii): unknown; lower bound 1.17 a.e. x | Protasov 2004 Thm 4, Prop. 7, and his remark that rho is unknown |
 | (d) family aU, bU^T with a + b + sqrt(ab) = 1 | (iii) | not de Rham's asymmetric trisection (eigenvalues) |
 | (e) mutual singularity | (ii) | standard ergodic dichotomy; specific ergodicity not referenced |
+
+### Round 3 note: de Rham 1957 (Torino) is not reachable online (checked 2026-12-12)
+- Citation: G. de Rham, "Sur quelques courbes définies par des équations fonctionnelles", Rend. Sem. Mat. Univ. Politec. Torino 16 (1956-57) 101-113.
+- Reprinted in G. de Rham, Oeuvres mathématiques (Enseign. Math., Genève 1981), and in G. A. Edgar (ed.), Classics on Fractals (Addison-Wesley 1993) pp. 285-298, as "On some curves defined by functional equations".
+- The journal's archive page for Vol. 16 (seminariomatematico.polito.it/rendiconti/cartaceo/16.html) says "Soon available. You can also mail your request to us." No PDF is linked.
+- The zbMATH query by author and year returned no review text. WebSearch (extended) found no full-text copy.
+- **So item (d) ("is this the de Rham 1957 family?") stays open as far as the 1957 paper goes.**
+  - What is known about it: Vepstas's summary (chap-takagi.pdf) describes it as the general two-affine-map construction with the continuity condition d_0(p_1) = d_1(p_0), with examples (Cesàro-Faber/Lévy, Koch-type, and Minkowski ?).
+  - So the project's family lies inside it trivially.
+  - Whether de Rham singles out the Jordan-block subfamily or the constraint a + b + sqrt(ab) = 1 needs the paper. The Edgar reprint (a library copy) is the practical route.
+- (c) and (e) were answered in round 2 above (commit 9e58055), which crossed with the orchestrator's round-3 message.
