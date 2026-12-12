@@ -15,7 +15,8 @@ tau = the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.7148059167...), and
 
     h := (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699...,      2h = 1.3627941...
 
-**Main Theorem (conditional on ONE open input, (G2c-side) of sec. 6, and the cited results C1-C3).** Let
+**Main Theorem (conditional on the open inputs of sec. 6 -- (G2c-side), the cross-family / region inputs (alpha),
+(beta), and the global assembly Lemma G -- and the cited results C1-C3).** Let
 H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). Then
 
     H_switch(W) / W  ->  2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      cap_rows(W) / W -> h      (W -> inf).
@@ -41,7 +42,7 @@ integer v >= 0 on the half-strip {1..W} x {1, 2, ...} with Lap v <= 1, data x(W+
 **e = Lap Ustar is the identity** [Lean, `Burning.lean`, `sandpile_identity`]: e is stable (0 <= e <= 3), equivalent to 0
 (`e_equiv_zero`: e = redLap Ustar over Z), passes Dhar's burning test (`identity_burns`), and is the unique stable
 configuration of the form Lap V (V integer, 0 off G) that passes it.
-* The burning test is the textbook one [Lean, L8 206e5e5, merge pending CI]: `least_action` (every stabilisation has
+* The burning test is the textbook one [Lean, L8 206e5e5]: `least_action` (every stabilisation has
   the same odometer) and `burns_iff_odometer_one` (for stable s: `Burns s` iff stabilising s + beta topples every site
   exactly once). The link to Markov-chain recurrence (Dhar 1990) is the standard definition of the identity and is
   not needed beyond this characterisation. (Former citation C4, now closed.)
@@ -137,11 +138,20 @@ Proof chain (L9 NOTES 4.0):
 Construction: L10 NOTES secs. 1-3 and 6. Seam S(c) from the mediant rule with constant tau; Ford families P_c, Y_c;
 wall families; LPS fills of acute gaps; P0, Y0; band. The parameter h of the construction equals the closed form
 (centre closure: [Lean] `centre_closure`, `switch_ratio_of_seam`; L10 sec. 1.1 seeds X0, Y0).
+Hypotheses of `centre_closure` for the construction (referee 2, issue 6) [proved, two lines]: by L10 2.0 the moments are
+exact. On a unit interval (k_a = k_b = 1, r = 1) the mean of X is X(a) + (tau/(tau+1)) dX, and that of Y is
+Y(a) + (1/(1+tau)) dY. With X(-n) = lam^n X0 and Y(-n) = mu^n Y0, summing the geometric series gives
+    I_X(0) = X0 (lam/(1 - lam) + tau/(tau + 1)),   I_Y(0) = Y0 (mu/(1 - mu) + 1/(1 + tau)).
+* I_X(0) = tau X0 iff lam/(1 - lam) = tau^2/(tau + 1) iff lam (tau^2 + tau + 1) = tau^2, i.e. lam K = tau^2.
+* tau I_Y(0) = Y0 iff mu/(1 - mu) = 1/(tau(tau + 1)) iff mu (tau^2 + tau + 1) = 1, i.e. mu K = 1.
+Both hold since mu = 1/K and lam = tau^2 mu (L10 1.1). mu K = 1 is [Lean] `mu_mul`. lam K = tau^2 is a polynomial identity
+mod the cubic for Lean's lam = (6 tau^2 - 7 tau - 2)/7, but not yet a named theorem. Numerically both
+ratios are 1 to 2e-16. (L8 asked to formalise these two lines.)
 
 | P | what is needed | status | where |
 |---|---|---|---|
-| P1 corners | sup \|Du*\| bounded near the corners | [proved] for Ford and wall pieces. Fills: by covariance (no uniqueness needed, 4.3). C^{1,1} on the fundamental annulus is conditional on (G2c-side) | L10 6.5 (Prop. K: exact covariance u_n = u*[eps_n]), L9 NOTES 6.2 (Prop. C), 4.12 (Lemma B1) |
-| P1 walls | u* -> 0 on a dense set of wall points; Hessians bounded up to the walls | [proved] | L10 6.6 (touches dense, each touching piece has min 0); L10 6.5 (C1) |
+| P1 corners | sup \|Du*\| bounded near the corners | [proved given Lemma G], route of sec. 4.5 (outer localisation, integrate along rays, Lemma B1). Alternative route via Prop. K + Prop. C is also conditional on the tiling | sec. 4.5; L9 NOTES 4.12; L10 6.5 |
+| P1 walls | u* -> 0 on a dense set of wall points; Hessians bounded up to the walls | [proved given Lemma G] (density of touches [proved]; that the wall regions are where the construction says needs the global tiling) | L10 6.6 (touches dense, each touching piece has min 0); L10 6.5 (C1) |
 | P2 Farey contacts | gap = 0 at every contact | [proved] | L10 4.2 item 2a (L7 Lemma 4, exact moments; wall Thm 3) |
 | P2 acute gaps | C^1 across the fill, matching the outer pieces | [proved, sec. 4.4] from C1(e) + LPS Lemma 7.5 / Obs. 2.6 / (7.6)-(7.7) + C^1 matching at non-collinear contacts (L10 2a) | sec. 4.4; LPS Thm 7.2 |
 | P2 seam | Du* extends continuously to the seam | [proved given (G2c-side), C1(d)] | L10 2.4 with the hexagon version of (G3) (L10 NOTES 8-9, Thm 5: diam Z = diam of contact triangle up to the outer triangles; contact angles exactly 90 deg [Lean: `Hexagon.lean` `right_angles`], so apex height <= (3/8) edge [not in Lean: the disc bound on Z is not formalised]) |
@@ -150,7 +160,7 @@ wall families; LPS fills of acute gaps; P0, Y0; band. The parameter h of the con
 | P3 Ford / wall pieces | Hessian = centre of a band-packing circle (Ford circles tangent to x = 0, -2, 2) | [proved] that they are such centres (radius 1/k^2, tangent at 2p/k, Farey denominators); on dGamma_3 by [cited C1(a)] | L9 NOTES 4.11; L6 7(a) (1e-9 check) |
 | P3 integer pieces, band | elementary | [proved] (integer witnesses with a + b = 3; tr <= 3 lemma; diag(2,0) via T1 + T4) | L9 NOTES 4.6, 4.9, 4.5 (1a) |
 | P3 gasket pieces | Hessians on dGamma inside fills | [cited C1(e)]: D^2 u = m(C), C in B, on each T_C; on dGamma by C1(a) | LPS Thm 7.2 |
-| P4 | piece entries <= \|c\| + 3, and a compact K avoids levels below -N_K | [proved] | L10 4.2 item 4 |
+| P4 | piece entries <= \|c\| + 3, and a compact K avoids levels below -N_K | entries [proved]; the localisation (level-n regions within O(lam^n) of the corner) [proved given Lemma G] | L10 4.2 item 4 |
 | P5 | seam is a 1-Lipschitz graph; fill arcs are convex Apollonian curves; walls are segments | seam [proved] (L10 Thm 1); arcs [cited C1(b)]; that N' consists of exactly these is (G4) = Lemma T given (G2c-side) | L10 6.4 |
 | \|N'\| = 0 | unfilled area -> 0 | [proved given (G2c-side)] + LPS full measure inside fills [cited C1(f)] | L10 2.4, 3.2 with hexagon areas (L10 8, `hexagon_area.py`) |
 | P6 | band below h, P0 above | [proved] by construction | L10 4.2 item 8 |
@@ -212,6 +222,31 @@ matching ours.
 * (iii) Hence u_LPS + A (transported by the similarity) is a C^{1,1} fill of our gap with Hessians m(C), C in B, matching
   our outer pieces to first order on the boundary of R. That is P2 across acute gaps, and P3 for gasket pieces.
 
+### 4.5 Corners: the localisation route (referee 2, issue 2)  [proved given Lemma G]
+
+Route of L9 NOTES 4.12 (Lemma B1), written out:
+1. **Outer localisation** [given Lemma G]: the pieces of level n (Hessian label c in [-n-1, -n]) and their fills lie
+   within C0 lam^n of the corner (L10 4.2 item 4 and 6.5: level-n data scale by lam^n and mu^n <= lam^n). So a point x
+   at distance r from the corner lies only in pieces with |c| <= N(r) := ln(C0/r)/ln(1/lam) + 1. Piece Hessian entries
+   are <= |c| + 3 (L10 4.2 item 4), so **|D^2 u*(x)| <= C(1 + ln(1/r)) a.e.**
+2. **Integrate along rays.** Du* is locally Lipschitz in Omega (Lemma R, given the decomposition). Fix x1 at distance r0
+   from the corner, and x on the segment from x1 toward the corner at distance r. On a neighbourhood of the compact
+   segment [x, x1] (away from the corner), Du* is Lipschitz and its a.e. derivative along the segment direction is
+   D^2 u* e. Fubini on parallel segments, then continuity, gives
+   |Du*(x) - Du*(x1)| <= int_r^{r0} C(1 + ln(1/s)) ds <= C(r0 + r0 ln(1/r0) + r0) < inf, uniformly in r, since ln is
+   integrable at 0. So sup |Du*| < inf on the sector, and similarly near each corner.
+3. **Lemma B1.** u* is Lipschitz on Q cap Omega, hence extends continuously to Q. It vanishes at the wall touches, which
+   are dense in the walls (L10 6.6 [proved]), so the extension is 0 on the walls and at the corner (limit of wall values).
+This route does not use Prop. C's uniform annulus bounds (C1)-(C2). Its only conditional steps are the localisation
+in step 1 and the decomposition behind Lemma R, both supplied by Lemma G.
+
+### 4.6 Where the "no Cantor part" property comes from (referee 2, issue 3)
+
+Inside each acute-gap region, C^{1,1} of the fill (no singular part of D(Du*), the property that sec. 4.2 of L9 NOTES
+shows is indispensable) is **taken from LPS Thm 7.2 as stated** (C1(e)). LPS's own proof of the C^{1,1} extension is one
+sentence. We do not re-prove it, and it is a citation-level input in the same sense as C1(a). Outside the fills,
+"no Cantor part" is Lemma R (sec. 4.1 step 2) applied to the decomposition, which is where Lemma G enters.
+
 ---------------
 
 ## 5. What is proved unconditionally along the way
@@ -229,7 +264,8 @@ matching ours.
 
 ## 6. Open inputs and citations: the complete list
 
-**Open: exactly one input.**
+**Open inputs (referee 2: the earlier "exactly one input" was wrong; (G2c-side) plus Lemma T tiles one gap, and the
+global assembly was unstated):**
 
 * **(G2c-side), all depths, four families** (seam P side, seam Y side, top wall, left wall): closed LPS hexagons of
   distinct Farey triples meet only at shared contacts, and each hexagon lies strictly on its own side. L11 is
@@ -238,6 +274,15 @@ matching ours.
   * Walls: L11 Theorem W covers the contact triangles (pentagons Pi(r), exact rational); the hexagon version is pending.
   * P side: reduced to pure modes (L10 sec. 5).
   * Y side: discrete invariant Q = rho_0 tau^{2j} (L10 Thm 4) gives countably many 1-D families.
+  * Current status (orchestrator 19:12Z): walls and P side proved for the hexagons Z (L11; orchestrator reruns pass);
+    Y side in progress.
+* **(alpha), (beta): cross-family and region inputs** [OPEN; numerically supported: referee 2 found 0 overlaps at
+  depth 7 on two unit intervals]. These are the statements that the families do not interfere with each other (seam
+  side against wall family, P against Y across the seam's neighbourhood, different unit intervals) and that the regions
+  sit where the construction places them. Exact wording: `docs/referee_2.md` and L10's Lemma G input list.
+* **Lemma G (global assembly)** [OPEN; L10 writing it, with an exact input list]: from the per-gap tilings (Lemma T) and
+  (alpha), (beta) to the decomposition of the whole quadrant Q used in Theorem I: P5, the localisation in P4 and sec. 4.5,
+  P1 at the walls, and |N'| = 0.
 
 **Closed since the first pass (for the record):**
 * O4 Lam_Y != 0 [proved, L10 Theorem 4, NOTES 7.1; **Lean**: `SandpileL8/Lambda.lean` `Q_left`, `Q_right`, `Q_node`,
@@ -245,7 +290,7 @@ matching ours.
   so Q = rho_0 tau^{2j} with rho_0 = 0.7742 in (tau^-2, 1), Q != 1, |Lam_Y|/Lam_P >= 0.127239.
 * (H-L') [proved, L10 NOTES 9.1, from Theorem 5's explicit rational hexagons].
 * (S) eliminated [L10 NOTES 9.2]: Lemma T now gives (G4) from (G2c-side) + LPS (A) alone.
-* C4 (burning test = stabilisation topples every site once) [Lean, L8 206e5e5, merge pending CI].
+* C4 (burning test = stabilisation topples every site once) [Lean, L8 206e5e5].
 * Convexity of R = Z minus the outer degenerate triangles [proved, L10 NOTES 10.2, given C1(b)]: total turning 2 pi,
   right-angle corners. (Was a pending small item.)
 
@@ -326,7 +371,8 @@ scripts `analysis/referee/`). We use arXiv 1208.4839v2, not the published GAFA v
 * (C4, Dhar / abelian property: now closed in Lean, see sec. 1.) Previously: it linked the Lean `Burns` to the textbook
   definition of recurrence.
 
-**Numerical-only inputs remaining in the chain:** only (G2c-side), verified numerically to depth 12. All other [num] items in L6/L10 are cross-checks, not inputs.
+**Numerical-only inputs remaining in the chain:** the Y side of (G2c-side) and (alpha), (beta) (numerically verified); Lemma G is
+a proof to be written. All other [num] items in L6/L10 are cross-checks, not inputs.
 
 **Not needed:** the seam laws as hypotheses (u* is defined by the construction; its h is the closed form by
 `centre_closure`); a convergence rate; C^{1,alpha} up to the boundary; Cor. 1.4's uniqueness; Kaiser-type rigidity;
