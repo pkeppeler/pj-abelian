@@ -16,7 +16,7 @@ tau = the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.7148059167...), and
     h := (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699...,      2h = 1.3627941...
 
 **Main Theorem (conditional on the open inputs of sec. 6 -- (G2c-side), the cross-family / region inputs (alpha),
-(beta), and the global assembly Lemma G -- and the cited results C1-C3).** Let
+(beta), (gamma), and the global assembly Lemma G -- and the cited results C1-C3).** Let
 H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). Then
 
     H_switch(W) / W  ->  2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      cap_rows(W) / W -> h      (W -> inf).
