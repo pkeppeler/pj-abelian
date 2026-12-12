@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 487 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 531 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -170,6 +170,37 @@ L10/L11):
 
 Not formalised: the topological consequences (1a), (1b), (2) of L11 NOTES 1.5 (paper argument from Lemma WZ).
 Cost: about 3 min of the full build (≈0.8 s per certificate lemma), plus about 3 min in the axiom check.
+
+## Y-side strict point statements S1-S4 (`YSide.lean`, `YLeaves.lean`, `YFaith.lean`): objects and statements; band-0 pilot leaves proved
+
+Port target: `lines/L11/ystrict_proof.py` (L10 NOTES 12.5, L11 `yside_hex_proof.py` containers).
+
+**Objects (`YSide.lean`, all definitions):** `Spt`; `zY` (the Y contact, `zY_eq`: literally `zYx`, `zYy` of
+`ContactY.lean`); `hexY` = `Z = z_ab + c Λ_Y swap(H(r))`; `contY` = the octagon `[S(a), A, c_a, z_ab, c_b, B, S(b), Ap]`;
+children `contL`, `contR`, `hexL`, `hexR` (CW mediant rule `sX`, `sY`); grandchild contacts `gLam`, `gLmb`, `gRam`,
+`gRmb`; `bandQ` (band reparametrisation); `RealParam` (`Q = ρ0 tau^(2j)`, L10 Thm 4); `FanTri` (closed triangle as a
+convex hull, so degenerate fans are not the whole plane), `InU`, `fanOf`; **`ValidFan3`** (referee 3b's three-arc fan
+test, `analysis/referee3b/arc_fan_test.py`, replaces the old pair test); `StrictIn`; **`YStrict`** (S1-S4 plus fan validity
+for chosen centres); **`YStrictTheorem`** (stated, NOT proved: for every real parameter `(r, q)` some fan centres
+satisfy `YStrict`).
+
+| theorem | content |
+|---|---|
+| `zY_eq`, `zYx_shift`, `zYy_shift` | `zY` is `zYx`/`zYy` of `ContactY.lean`; the contact is translation-covariant |
+| `contY_A`, `contY_B`, `contY_Ap` | `A` on the side line of `Z` through `z_am, c_a` at height `S_η(a)`; `B` on the line through `c_b, z_mb` at height `S_η(b)`; `Ap` the slope ±1 apex |
+| `child_endpoints` | `S_a(L) = S(a)`, `S_b(L) = S(m) = S_a(R)`, `S_b(R) = S(b)` |
+| `hexY_child_contacts` | at tau: the hexagon's `z_am`, `z_mb` are the children's `z_ab` (from `contact_triangle_Y_tau`) |
+| `not_InU_of_line` | a line with `x` strictly on one side and all fan vertices on the other closed side puts `x` outside `U` |
+| `ys0_*` (19 lemmas, `YLeaves.lean`) | band 0 (the 2D real region `j ≤ -3`): every strict test polynomial that `ystrict_proof.py` uses for S1 (`Z` vs `U_L`) and all four S3 relations is `> 0` on `0 < s < 1, 0 < w ≤ 1`. Each is the reduced `p(tau, s, w)`; proof: `p = bern 2 [bern N R0 s, bern N R1 s, bern N R2 s] w` by `ring`, coefficient signs from `tau_mem` (`qt_lb`). All 19 have the factor `s^2` (`s^4` for three `gRmb` tests): the S3 corner coefficients vanish exactly and positivity is on the open edge `s > 0` |
+| **`ys0_S3_gLmb_P_0_geom`** (`YFaith.lean`) | one leaf **end to end**: `orient(S(b), S(a), gLmb) > 0` for the actual Lean objects at tau, `r = s/(1-s)`, `q = w g1(s)` (band-0 top curve `R4`). Chain: `zY_child`, `scY_child` (explicit fractions), `gLmb0_rq` (`orient = Nrq/Drq`), `Nrq_red`, `bc0_red`, `bc1_red` (reduce mod the cubic first), `Nrq_band0` (band substitution), `Mx_red` (`= p/2`, `linear_combination`), `bc1_pos` |
+
+Not done: faithfulness for the other 18 leaves (each needs its own `*_rq`, band and reduction lemmas; mechanical, same
+generator); fan validity (`ValidFan3`) leaves; S2, S4, the other bands and curves; the geometric lemma "valid fan ⇒ simple
+star polygon" (paper). `YStrictTheorem` stays a statement.
+
+Cost (local, 4 cores, 15 GB): 19 sign leaves ≈ 8.7 min CPU (3.5 min wall), i.e. ≈ 25 s CPU per 2-D `Q(tau)` leaf of
+Bernstein degree (12-24, 2); the one faithfulness chain ≈ 3 min CPU and 8.6 GB peak RSS (kernel type checking 45 s,
+`ring` 15 s, linting 16 s). Without the early reduction mod the cubic it was 4 min and 11 GB.
 
 ## Phase C, the construction's corner integrals (`SandpileL8/Construction.lean`): proved; answers referee_2 issue 6
 
