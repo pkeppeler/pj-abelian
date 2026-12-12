@@ -1,0 +1,68 @@
+# Independent check of the Lean proofs in lines/L8: builds the Lake project from scratch on GitHub's
+# machines and fails if any theorem listed in lines/L8/AxiomCheck.lean depends on sorry or on an axiom
+# outside Lean's standard three (propext, Classical.choice, Quot.sound). native_decide would show up
+# as Lean.ofReduceBool and also fails.
+name: Lean proofs (lines/L8)
+
+on:
+  push:
+    paths: ["lines/L8/**", ".github/workflows/lean-l8.yml"]
+  pull_request:
+    paths: ["lines/L8/**", ".github/workflows/lean-l8.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is there a Lean project yet?
+        id: proj
+        run: |
+          if [ -f lines/L8/lean-toolchain ] && { [ -f lines/L8/lakefile.lean ] || [ -f lines/L8/lakefile.toml ]; }; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No Lake project in lines/L8 yet; nothing to check."
+          fi
+
+      - name: Install elan
+        if: steps.proj.outputs.present == 'true'
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        if: steps.proj.outputs.present == 'true'
+        working-directory: lines/L8
+        run: lake exe cache get
+
+      - name: Build
+        if: steps.proj.outputs.present == 'true'
+        working-directory: lines/L8
+        run: lake build
+
+      - name: Axiom check
+        if: steps.proj.outputs.present == 'true'
+        working-directory: lines/L8
+        run: |
+          if [ ! -f AxiomCheck.lean ]; then echo "lines/L8/AxiomCheck.lean is missing"; exit 1; fi
+          if ! lake env lean AxiomCheck.lean > axioms.txt 2>&1; then cat axioms.txt; echo "AxiomCheck.lean failed to elaborate"; exit 1; fi
+          cat axioms.txt
+          n=$(grep -cE "depends on axioms|does not depend on any axioms" axioms.txt || true)
+          echo "theorems checked: $n"
+          if [ "$n" -eq 0 ]; then echo "AxiomCheck.lean printed no axiom reports"; exit 1; fi
+          if grep -q "sorryAx" axioms.txt; then echo "A theorem listed as proved depends on sorry"; exit 1; fi
+          bad=$(grep -oE "depends on axioms: \[[^]]*\]" axioms.txt | sed -e 's/.*\[//' -e 's/\]//' | tr ',' '\n' \
+                | tr -d ' ' | grep -vE '^(propext|Classical\.choice|Quot\.sound)$' | grep -v '^$' | sort -u || true)
+          if [ -n "$bad" ]; then echo "Unexpected axioms:"; echo "$bad"; exit 1; fi
+          echo "OK: every listed theorem uses only propext, Classical.choice, Quot.sound."

@@ -53,6 +53,31 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 16:55Z (L6 correction, not yet committed by L6): wall-family "inconsistency" was a root-finding artefact
+
+* At c = -3/4 the two tangency conics are nearly tangent and the 2-D grid scan missed a close pair of roots. Solved as
+  nested 1-D problems, W_{-3/4} exists: wall touch xi = 0.310444, tangent to Y_{-1} at (0.29497, 0.01934) and to
+  W_{-2/3} at (0.32592, 0.02708), both inside the domain. Data (W = 7200 / 4800, window 60): wall touch 0.307-0.309
+  (estimator biased low by the wedge shape).
+* Data map at W = 7200 around the Y_{-1} touch: the wall Ford family is present and ordered in c on both sides
+  (-3/2, -4/3, -5/4 | Y_{-1} | -4/5, -7/9, -3/4, -5/7, -2/3, -5/8, -3/5, -1/2); every patch's depth shrinks with W.
+  Touch points, data vs closed-form recursion: -3/2: 0.2239 vs 0.22398; -4/3: 0.2604-0.2623 vs 0.26127;
+  -2/3: 0.3363-0.3368 vs 0.33752; -1/2: 0.3951-0.3963 vs 0.39555.
+* **The 16:45Z "no consistent branch assignment" result is withdrawn pending L6's rerun** (robust solver, depth 4, both
+  unit intervals, plus +-1e-3 shifts of the Y_n offsets to test whether the wall family forces or merely accepts the
+  integer wall laws).
+
+## 2026-12-12 16:50Z (L6 2ccccb9): Y_n reaches the wall at the predicted point (input of the wall laws confirmed)
+
+* (Measured, exact cell detection: Y_n = (1, 2, n) is an integer quadratic) For n = -1, -2, -3 and W = 1200, 2400, 4800,
+  7200, the Y_n patch comes within 7-15 rows of the top wall at the closed-form touch column (agreement <= 7e-4 in xi),
+  and the gap does not grow with L. So the degenerate (0, 2, c) layer is a lattice boundary layer at the touch points,
+  and "Y_n touches the wall" (the input behind the integer wall laws, S2c) holds in the continuum at the predicted
+  points.
+* Remaining open item for "u* is C^1 everywhere": the adjacency structure of the wall Ford pieces next to a Y_n touch
+  point (their Farey-parent tangencies fall outside the domain). Either they meet Y_n / each other on the wall line
+  itself, or the parent assignment differs from the LPS strip picture. L6 is fitting the empirical contact graph.
+
 ## 2026-12-12 16:45Z (L6 72e6509): tangency-only wall family is inconsistent; wall layer open
 
 * (L6, exhaustive branch search, all real roots) The top-wall Ford family W_{p/k} = (1/k^2, 2, p/k) built from tangency
@@ -114,6 +139,10 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   parents, u = 0 on the wall) to test consistency, then the scheme residual of the assembled u*.
 
 ## 2026-12-12 16:20Z (orchestrator, exact algebra): every constant is a polynomial in tau
+
+Radical forms (Cardano; checked to 30 digits against the cubics):
+tau   = (1 + cbrt(136 + 3 sqrt 1293) + cbrt(136 - 3 sqrt 1293)) / 6 = 1.71480591673398647...
+ratio = (-23 + cbrt(66808 + 1248 sqrt 1293) + cbrt(66808 - 1248 sqrt 1293)) / 39 = 1.36279413986604814...
 
 tau = real root of 2t^3 - t^2 - 3t - 2 (fixed point of the node map F(t, t) = t). PSLQ at 60 digits, then verified exactly
 by reducing each claimed minimal polynomial modulo 2t^3 - t^2 - 3t - 2 (remainder 0):
