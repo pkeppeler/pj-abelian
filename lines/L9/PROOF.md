@@ -245,8 +245,8 @@ adjacent right-angle sectors of L10 9.1). For each of the four families F in {se
 **From hexagons to fills (the form Lemma T uses: closed fill regions meet only at shared contacts)** [proved, given
 (1a), (1b), C1(b), C1(d)]. Fills lie in their hexagons (C1(d)), so (1a) gives disjoint fills when there is no shared
 contact. Shared contact z:
-* Z(t) is convex with a corner at z, one of whose edges lies on L_z (the right-angle sector with a side on the shared
-  ray, L10 9.1). So Z(t), and hence fill(t), lies in a closed half-plane of L_z; likewise for t'. By (1b),
+* Z(t) is convex with a corner at z, one of whose edges lies on L_z: L_z = l_m in the child-cusp case and l_a (the
+  parent's line) in the parent-cusp case, and both corners at z have an edge on L_z [proved, L10 NOTES 9.1-9.2, 03cbfd8]. So Z(t), and hence fill(t), lies in a closed half-plane of L_z; likewise for t'. By (1b),
   fill(t) cap fill(t') lies in L_z.
 * fill(t) cap L_z is a convex set (a segment) containing z. It lies in the boundary of fill(t), since fill(t) is on
   one side of L_z.
