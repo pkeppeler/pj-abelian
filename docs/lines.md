@@ -18,7 +18,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | b2ec588 merged (CI green): 189 theorems; sandpile_identity, burns_iff_fscFree, band_of_twos_iff hypothesis-free; caveat: abelian property not formalised; next: L10 Thm 2/3 algebra |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 828d679: Theorem I (identification checklist), K_L limit, corners reduced to one annulus (Prop C); now: K_L subsolution certificate |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | 7397c8a: K_L certificate stopped (not certified, ~1.33 sketched); now writing integrated conditional proof PROOF.md incl. LPS Cor 1.4 hypothesis check |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | ca59924: Thms 1-3 proved; P side of (G2) reduced to two 1-parameter pure modes (num common normal), Y side needs 2-parameter argument; open: (G2) proofs, (G4), Lam_Y |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | opened: interval-arithmetic containment-polygon proofs of (G2) P/Y and (G2') |
 
