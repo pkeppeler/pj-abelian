@@ -1,0 +1,4 @@
+Part 0: exact identities
+  ok   child endpoints: S_a(L) = S(a), S_b(L) = S_a(R) = S(m), S_b(R) = S(b)
+  ok   hexagon contacts z_am, z_mb (from H(r)) = the children's z_ab (from L10 sec. 2.1), exact mod the cubic
+  ok   lam = tau^2/(tau^2+tau+1), i.e. lam/mu = tau^2 (exact)
