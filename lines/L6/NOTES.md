@@ -624,3 +624,37 @@ Cap corner (0, h) (`ustar/cornerchain.py`): the chain W_{-1/m} accumulates at P_
   whose solution's patch labels then give the shapes.
 * (b)4, top of supp(u* - b) on the centre column: exactly h = 0.6813970699, since P_0 - b = 1/2 (h - eta)^2 there
   and the column above is Y_0/P_0 (section 4 and L7).
+
+## 8. Finite-piece C^{1,1} supersolutions (orchestrator route (i), Pegden-Smart style): first attempt
+
+`super/spline.py`: C^1 piecewise-quadratic spline v on the quarter [0, 1/2] x [0, H].
+* Mesh: criss-cross triangulation, one quadratic per triangle.
+* Linear constraints: C^1 across every interior edge (value at 3 points, gradient at both ends); even symmetry about
+  xi = 1/2; C^1 glue to the band b = xi(xi-1) on eta = H; v >= 0 on both walls, via nonnegative Bernstein
+  coefficients (a sufficient condition).
+* Each triangle's Hessian is constrained to one chosen cone of Gamma-bar: tr <= 2, or A <= N_C as a 2x2 PSD
+  constraint.
+* If feasible, v is a C^{1,1} supersolution with finitely many pieces. With L9's comparison, u <= v, so
+  h_inf <= H.
+
+Results (numerical solver status only; SCS, since Clarabel fails on the redundant equalities):
+* Sanity: all triangles in the P_0 cone (A <= diag(2,1)) reproduces LB-R: feasible at H = 0.7072, infeasible at 0.7000.
+* Cone assignment copied from the fine numerical continuum solution (rescaled or not): infeasible even at 0.7072
+  on 4x6 and 8x12 meshes. A coarse triangle cannot carry the fine structure (wall layers, Ford pieces) with one
+  cone.
+* Continuation from LB-R (re-assign each triangle to the cone with the largest margin for the current Hessian):
+  stuck at 0.7072. LB-R puts every Hessian at the apex of the P_0 cone, so it is a fixed point of the greedy
+  reassignment, i.e. a local optimum of the combinatorial cone choice.
+* Hand-designed seeds (Y_0 cone in a top-centre block, floor cone in a top layer, P_0 elsewhere), 8x12 mesh:
+  one seed (beta = 0.28 H, xi > 0.25, layer 0.08 H) is feasible down to H ~ 0.7068 (ratio ~1.4137, just below
+  sqrt 2 = 1.41421). The other 5 seeds are infeasible at 0.7072. Not certified: solver status
+  "optimal_inaccurate", no exact verification yet.
+
+**Status: no useful finite-piece upper bound yet.** The obstruction is combinatorial, not analytic. Beating LB-R
+needs the right arrangement of cones near the top wall: Y-type pieces over the centre, a wall layer, side pieces.
+A greedy or data-copied assignment does not find it.
+Options:
+* a mixed-integer search over a small cone menu per triangle (MISOCP; no solver installed here);
+* building the coarse stages from the model's own pieces (P_0/Y_0/P_n/Y_n + wall trees), with spline
+  placeholders only in the gaps: needs the patch geometry of 7.9;
+* local mesh refinement at the top wall.
