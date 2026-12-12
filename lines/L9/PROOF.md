@@ -14,7 +14,7 @@ tau = the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.7148059167...), and
 
     h := (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699...,      2h = 1.3627941...
 
-**Main Theorem (conditional on the open inputs O1-O4 of sec. 6, and the cited results C1-C4).** Let
+**Main Theorem (conditional on the open inputs O1-O3 of sec. 6, and the cited results C1-C4).** Let
 H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). Then
 
     H_switch(W) / W  ->  2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      cap_rows(W) / W -> h      (W -> inf).
@@ -165,9 +165,9 @@ Our route uses LPS's **construction** of fills, not Cor. 1.4.
   packing, C^1-matched at the three contacts of an acute triangle, there is a piecewise-quadratic C^{1,1} function on
   the gap region Z (the convex hexagon of contacts and tangent apexes, right angles at the contacts) that matches the
   outer pieces to first order on dZ, with Hessians on the packing (Def. 5.7, Thm 7.1, Thm 7.2, Sec. 7.2 full measure).
-* L10's Prop. K cites "fill uniqueness (LPS Thm 6.3 / Cor. 1.4)" for covariance. That is not needed: define the fill of
+* L10's Prop. K cited "fill uniqueness (LPS Thm 6.3 / Cor. 1.4)" for covariance. That is not needed: define the fill of
   the image gap as the image of the fill. R is a dilation composed with c -> c - 1, which maps the band packing to itself
-  and preserves C^1 contact, so the image is a valid fill. I recommend L10 drop the uniqueness citation.
+  and preserves C^1 contact, so the image is a valid fill. (Agreed by the orchestrator 18:24Z and passed to L10.)
 
 Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and wall-side acute gaps, as requested:
 * Hessians in P, pairwise tangent: P_a, P_m, P_b (resp. Y, wall families) for a Farey triple are Ford circles of
@@ -208,16 +208,28 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
   * [num] depth 12 (L10 6.2), depth 8 (orchestrator).
   * P side: reduced to two one-parameter pure-mode families (L10 sec. 5); a common separating direction is [num] at
     9 values of r; proof [OPEN].
-  * Y side: the reduction fails (Lam_Y changes sign between modes); a genuinely two-parameter problem with no proof
-    strategy yet [OPEN].
+  * Y side: the pure-mode reduction fails (Lam_Y changes sign between modes). Strategy (L11): Q = rho_0 tau^{2j} is
+    discrete (O4 entry), so the two-parameter cover becomes countably many one-parameter families (r, j), and large
+    |j| are perturbations of the pure modes. [OPEN]
   * L11 is working on this.
 * **O2 (G2'), wall gaps.** L11 Theorem W [proved, exact rational arithmetic] for the **contact triangles** (pentagon
   containment Pi(r)). [OPEN, probably small]: the same with the hexagons Z, since Z bulges beyond the contact triangle.
   Either check that Z(r) fits in Pi(r) after the recursion, or enlarge Pi.
-* **O3 (G4), (G4') tiling.** The patch-boundary curves are simple and bound regions that tile each seam or wall gap as
-  described. In particular each outer piece is active on the LPS outer region next to every gap it bounds (sec. 4.3).
-  Expected to follow from O1/O2 at all depths plus LPS's description of the arcs; [OPEN] as a written argument.
-* **O4 Lam_Y != 0 at every node** (otherwise a Y-side gap degenerates to a point). [num]; [OPEN].
+* **O3 tiling, restated (orchestrator 18:24Z).** L10 Lemma T (L10 NOTES 7.4) proves (G4) from:
+  * (G2c), the closed form of (G2): closed fill regions pairwise disjoint except at shared contacts, none meeting the
+    seam or wall. This comes from O1/O2.
+  * (A): each fill region is compact convex, bounded by three Apollonian arcs [cited C1(b), (d)].
+  * (G3) [proved].
+  * (H-L'), adjacency of the fill corners at each contact (L10 7.3).
+  * a local side condition **(S)**: each fill region lies on the seam (wall) side of its outer pieces' chain
+    boundaries. [num]; L10/L11 to certify.
+
+  So O3 = **(S)** (plus (H-L') as stated in L10 7.3), with (G2c) supplied by O1/O2.
+* **O4 Lam_Y != 0: CLOSED** [proved, L10 Theorem 4, NOTES 7.1, `lamY.py`, commit 8fa99e6]. The quantity
+  Q := rho (r + tau)/(r tau + 1) satisfies Q_L = Q/tau^2 and Q_R = tau^2 Q exactly. So Q = rho_0 tau^{2j} with
+  rho_0 = 0.7742 in (tau^-2, 1), hence Q != 1, Lam_Y != 0, and |Lam_Y|/Lam_P >= 0.127239. The orchestrator verified the
+  identity to 1e-60. Q being discrete also gives O1's Y side a strategy (countably many 1-D families (r, j); large |j|
+  perturbs the pure modes; L11).
 
 **Cited (published, used as stated; we have the orchestrator's reading of the PDFs, not our own):**
 * **C1 Levine-Pegden-Smart, GAFA 2017 (arXiv 1208.4839):**
@@ -237,8 +249,7 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
 * **C4 Dhar 1990, abelian property / burning test** (sec. 1 caveat). Standard. It links the Lean `Burns` to the textbook
   definition of recurrence.
 
-**Numerical-only inputs remaining in the chain:** none besides O1, O2-hexagon and O4 (which are numerically verified to
-depth 12). All other [num] items in L6/L10 are cross-checks, not inputs.
+**Numerical-only inputs remaining in the chain:** none besides O1, O2-hexagon and (S) in O3 (all numerically verified). All other [num] items in L6/L10 are cross-checks, not inputs.
 
 **Not needed:** the seam laws as hypotheses (u* is defined by the construction; its h is the closed form by
 `centre_closure`); a convergence rate; C^{1,alpha} up to the boundary; Cor. 1.4's uniqueness; Kaiser-type rigidity;
