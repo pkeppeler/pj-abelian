@@ -332,19 +332,19 @@ is split into 4 pieces, each certified below one cone: eps = 1 by exact arb sign
 Bernstein certificate plus exact endpoint signs. Smallest numeric margin 0.038 (normalised; Dw = 0.209 at k = 0).
 This covers all n at once, including n -> -inf (eps -> 0). Mutation test: raising z_ab by 0.06 gives 10 failures.
 
-### 4.2 (2) for the Y side: status  [parts proved; one input open]  (`yside2_parts.py`, log)
+### 4.2 (2) for the Y side  [proved; inputs: secs. 3.7, 3.8, this script]  (`yside2_parts.py`, log)
 
 Fill-level argument (what Lemma G uses): (i) every fill R avoids the seam: points of R other than its contacts lie
 in int Z subset int U(node), which misses every container of a disjoint subtree, hence every seam point there; seam
 points of the node's own subtree lie in the child containers, which meet R only at contacts; contacts are not seam
 points. (ii) The fills of one unit interval form a connected set (parent and child fills share their contact).
-(iii) The root contact z^Y(I_n) lies strictly below the seam. (iv) Every unit container lies in {eta > 0} and in
+(iii) The root contact z^Y(I_n) lies strictly below the seam, i.e. eta < f(xi) (throughout, "below the seam" means eta < f(xi)). (iv) Every unit container lies in {eta > 0}, {xi > 0} and in
 {xi < 1/2}, except the vertex S(0) = (1/2, beta) for n = -1. Then each fill lies in the component {0 < eta < f(xi)}.
 Certified here: (iii) by Lipschitz cones of exact seam points (margins 0.038 at eps = 1, 0.065 for eps <= tau^-2),
-(iv) all octagon vertices, both eps cases. Node-level cones do NOT work for (iii) at every node (they fail for
+(iv) all octagon vertices (eta > 0, xi > 0, xi < 1/2), both eps cases. Node-level cones do NOT work for (iii) at every node (they fail for
 Y-dominated nodes, q -> 1, where z^Y lies far left of its own interval), which is why the argument goes through
-connectivity. Open input: "contacts are not seam points" and the deeper cases of (i) use S1-S4 of sec. 3.8, so
-(2) for Y inherits the two open S3 corner relations (r -> 0, r -> inf), now with L10.
+connectivity. Inputs "contacts are not seam points" and the deeper cases of (i) come from S1-S4 (sec. 3.8), now certified on the
+real set. (L10 NOTES 12.6 reviewed this argument; the xi > 0 condition was added at its request.)
 
 ### 4.3 (alpha_Y), (alpha_P): seam vs wall containers, interior disjointness  [proved]  (`alpha_proof.py`, `alphaP_proof.py`)
 

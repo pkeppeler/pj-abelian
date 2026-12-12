@@ -65,6 +65,7 @@ for case, name in ((1, "eps = 1 ([-1,0])"), (2, "eps in [0, tau^-2] (n <= -2)"))
     log(f"case {name}")
     for nm, p in OCT.items():
         check(pos_case(p[1], case), f"(iv) {nm}: eta > 0")
+        check(pos_case(p[0], case), f"(iv) {nm}: xi > 0")
         if case == 1 and nm == "Sb":
             check(red(sp.together((sp.Rational(1, 2) - p[0]).subs(e, 1))) == 0,
                   "(iv) Sb = S(0) lies exactly on xi = 1/2 (seam endpoint on the axis; fills avoid the seam)")
