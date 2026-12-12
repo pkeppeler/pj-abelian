@@ -57,7 +57,7 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
 
 * (Measured, verified) New identities 7801, 8400, 9001, 14400 (14400 x 21600: quarter burning test PASS, 35 min,
   2.1e11 topplings, ~6 GB). Now 28 verified widths 300-14400.
-* **Pre-registered (commit 1725cbf, 15:45Z; L1's own window predictions in c6d5cb5) vs result:**
+* **Pre-registered (commit 1725cbf, 15:36Z; L1's own window predictions in c6d5cb5) vs result:**
   W = 14400 cap = **9813**. Model h(W+1) = 9812.80, residual +0.20 (model residuals at 22 widths >= 840: mean +0.33,
   sd 0.31, range [-0.10, 0.91]; z = -0.4). Alternative beta = 0.188671: residual -0.87 (its other residuals: mean -0.04,
   sd 0.36; z = -2.7). L2's 0.18864: residual -0.99 (z = -2.9). L1's floor-window predictions 7801 -> 5317,
@@ -89,7 +89,7 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
 * Note: h^2 + beta^2 = 1/2 holds in the Gamma-bar relaxations and in K_L (not checked for the obstacle relaxation), so it
   looks like a property of the centre-column structure (dyy = 2, 1, 0 stacked), not of the Apollonian packing.
 
-## 2026-12-12 15:45Z (L1 merge, c6d5cb5): beta convention resolved; pre-registered cap test
+## 2026-12-12 15:36Z (L1 merge, c6d5cb5): beta convention resolved; pre-registered cap test
 
 * (Measured, L1) Verified quarter-symmetric identities at 24 widths 300-9600 (new: 3001, 3600, 4201, 5000, 5401, 6000,
   6601, 9600; W = 9600 cap 6543). Out-of-sample: W = 7801 cap 5317 as predicted before the run.
