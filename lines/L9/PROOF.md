@@ -276,7 +276,8 @@ global assembly was unstated):**
   * Y side: discrete invariant Q = rho_0 tau^{2j} (L10 Thm 4) gives countably many 1-D families.
   * Current status (orchestrator 19:12Z): walls and P side proved for the hexagons Z (L11; orchestrator reruns pass);
     Y side in progress.
-* **Region and cross-family inputs, and Lemma G** (L10 NOTES sec. 11, merged 709684b; these replace referee 2's
+* **Region and cross-family inputs, and Lemma G** (L10 NOTES sec. 11, version 04dd5f8; every number there comes from
+  `lemmaG_checks.py`, and the orchestrator's rerun matches the committed log; these replace referee 2's
   (alpha)-(gamma), `docs/referee_2.md` issue 1):
   * [proved, L10 sec. 11.1; checked]:
     * (E1) w_0 = 1/2: I_X(0) = tau X0 iff lam K = tau^2, and I_Y(0) = Y0/tau iff mu K = 1. These are the same two lines
@@ -299,7 +300,7 @@ global assembly was unstated):**
     * **(beta3)** top-wall Z in {eta < f(xi)}; left-wall Z in {eta > f(xi)}.
     * **(gamma_Y)** seam-Y hexagons of different unit intervals are disjoint. (No strip claim: the per-interval
       diagonal strip X(a) < xi + eta < X(b) is false for general [a, b]. Only the unit-interval version holds numerically,
-      and L10 is correcting 11.2.)
+      and L10 11.2 (04dd5f8) now states plain disjointness.)
   * **Lemma G (global assembly)** [proved given (G2c-side), (alpha_Y), (alpha_P), (beta3), (gamma_Y), (B4); L10 NOTES 11.3,
     checked]. Sequential cross-cuts:
     * Step 0: band vs cap along eta = h.
