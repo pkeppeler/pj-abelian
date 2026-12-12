@@ -1,1 +1,2 @@
 guess for 13200x19800 from 12000x18000 ready in 28s
+[W=13200 H=19800 margin 2904] 13200x19800 (quarter 6600x9900): start had 4637324 negative cells; 209303347260 topplings; odometer min 2345 mean 3203.3 max 4360; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 2565.6s (run 2585s, total 2586s)
