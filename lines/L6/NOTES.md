@@ -814,3 +814,33 @@ What is in the P-side seam gaps of [-1, 0] (counts are cells at W = 7200):
   * But the measured P_c tip stops about 0.006-0.010 L below S(c) for c = -1, -1/2, -1/3, -2/3, with no clear W-trend.
     This is inconclusive: a cusp narrower than the window is invisible, so the detection distance of a cusp tip can be
     O(1) in L units. It needs an exact (window-free) test along the line xi = S_xi(c).
+
+## 12. First numerical v_d (Lemma M' min construction), corner-free window
+
+Window xi in [0.2, 0.5], eta in [0.15, 0.7] (touches no wall). W = 4800, units 1/L; the uniform offset is about -0.25.
+`ustar/vd.py` uses disc domains, `ustar/vdhull.py` convex-hull domains.
+* Pieces: model only. Ford P_c, Y_c at Farey depth <= 3 in [-1, 0]; the integer P_-1, P_0, Y_-1, Y_0; the
+  first-level gaskets (P side), as Descartes circles with 3 tangencies, the root chosen by a geometric rule;
+  the band on eta >= h.
+* Domains: the piece's vertex set (contacts with its parents, plus S(c)), as a disc or as the convex hull, dilated
+  by rho about its centroid.
+* v = min over the pieces whose domain contains x.
+
+| domains | rho | coverage | min (v - u) | 99% (v - u) | dips < -1 (cells, by piece) | top supp(v - b), centre |
+|---|---|---|---|---|---|---|
+| discs | 1.00 | 0.88 | -3.83 | +15.7 | P_0: 1154 (above the crease, xi ~ 0.5, eta ~ 0.15) | 0.6813 |
+| discs | 1.30 | 0.98 | -13.1 | +10.3 | P_-1 10648, P_-1/2 3401, Y_0 3048, P_0 1154, ... | 0.6813 |
+| hulls | 1.00 | 0.53 | **-0.28** | +0.62 | none | 0.6807 |
+| hulls | 1.15 | 0.62 | -2.67 | +0.91 | P_0 130, P_-1 71 | 0.6813 |
+| hulls | 1.30 | 0.69 | -10.1 | +1.12 | P_-1 774, P_0 771, P_-1/2 395 | 0.6813 |
+
+Reading:
+* With the tight hull domains the min construction is clean: **v >= u everywhere it is defined**, up to the uniform
+  offset. The top of supp(v - b) on the centre column is h to grid resolution.
+* But coverage is only 53%. The big Ford pieces (P_0, P_-1, P_-1/2, Y_0) have patches much larger than the hull of
+  their contact vertices: the patches are cusped Apollonian triangles reaching far past the vertex triangle.
+* Any enlargement large enough to cover them makes the big pieces undercut their neighbours: P_0 above the
+  Y_0/P_0 crease; P_-1 inside P_0's region near (0.39, 0.56).
+* **So v_d needs the true patch outlines of the big Ford pieces**, i.e. LPS's Apollonian curves (1/3-Bezier
+  recursion), with L10's cusp data at S(a) (L10 2.3). Generic dilations do not work, and the data rules out the
+  cheap shortcut.
