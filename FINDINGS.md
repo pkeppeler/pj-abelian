@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 21:42Z (L12-lit 6496a92): literature check. The main result is not found in print; most Apollonian regularity facts are de Rham 1959
+
+Report: `docs/literature_apollonian.md`, written in the user's unrestricted-network environment. It read full texts where it could; all 54 arXiv works citing LPS were grepped.
+- **Main result (switch ratio 1.3627941..., the cubic 2t^3 - t^2 - 3t - 2, cap ~0.6814 W): not found anywhere, status (iii).**
+  - The best prior work is Le Borgne-Rossin: a band for q >= 3.12 p (HAL version), conditional on a stated conjecture; the DM version reportedly says p > 2q (not accessed). Caps bounded by about 1.56 p, with no sharpness.
+  - No source states a switch ratio below 2.
+  - Kaiser's limit lim L_m/2m (our conditional value 1 - 1/tau) is listed as open in Kaiser 2612.11003.
+- **Apollonian curves:**
+  - LPS = Paoletti's c = 1/3 Bezier: LPS's own remark (i).
+  - Paoletti's rule = de Rham 1:1:1 trisection: each half is known, but nobody states the link (ii).
+  - C^1 and strict convexity: known (i).
+  - **"No arc is C^2 with nonzero curvature" is KNOWN, in a stronger form**: de Rham, Enseign. Math. 5 (1959), Thm III. Curvature is 0 a.e. and nowhere finite and nonzero. Thm IV: the coordinates are singular. Our 19:47Z observation and L12 task 2 re-prove this; they must cite de Rham.
+  - Tangent = ?^{-1}(t): de Rham 1959 eq. (13) gives the functional equation. The identification with LPS is not stated anywhere (ii). LPS Problem 2: no work found (iii).
+  - So the honest framing for Problem 2: the answer follows from LPS's own remark + Paoletti + de Rham 1959, and nobody has written it down. That is a modest contribution, not a new theorem.
+- **Lean:**
+  - Mathlib has no Jordan curve theorem (and no Brouwer).
+  - External Lean 4 repos claim JCT (polygonal and general), per their READMEs; not verified.
+  - The theta-curve theorem is not formalised in any system.
+  - Mathlib has bernsteinPolynomial, but no "positive coefficients imply positive" or subdivision lemma.
+  - The closest analogue is PVS Bernstein (Munoz-Narkawicz). LeanCert has a kernel-trust mode.
+- Follow-ups asked:
+  - lit: the Stern position formula, the (q+q') 3^-n length lemma, Protasov's sharp exponent, the two-parameter de Rham family a + b + sqrt(ab) = 1, and mutual singularity;
+  - L12: rewrite its NOTES with "[known: de Rham 1959 ...; re-proved here]" labels.
+
 ## 2026-12-12 21:40Z (L12 d69fb3b, orchestrator check): the seam has a closed form in tau; slope +-1 a.e. proved
 
 - **Closed form for seam increments** [proved by L12, NOTES sec. 4; independent orchestrator check `analysis/l12_orch/seam_closed_form_check.py`: 24573 Farey intervals (n = 0, 1, 3; depth <= 12) against L10's mediant rule, max relative error 1.8e-43 at 50 digits].

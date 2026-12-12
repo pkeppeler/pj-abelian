@@ -24,7 +24,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0 + follow-up f20a996, merged): no class A; B1-B3, C1-C5 closed (L10 d2f1c69, L9 dc9eec2) |
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | referee 3b: certificate scripts vs objects (PROOF sec. 7 item 2) |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (d69fb3b merged): exact de Rham identification; Stern/? closed form; regularity; seam = de Rham arclength at ?(c), closed form in tau; dX ⊥ dY |
-| L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | literature (unrestricted-network env): Apollonian closed form, de Rham regularity, prior art for the switch ratio, Lean certificate tooling and Jordan curve theorem |
+| L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | 6496a92 merged: main result not found in print; Apollonian regularity known (de Rham 1959); no JCT in Mathlib; follow-up on Stern formula, length lemma, seam family |
 
 ---
 
