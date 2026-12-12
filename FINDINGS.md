@@ -72,6 +72,11 @@ Commit 335a826 (`lines/L3/NOTES.md`, `seam_solver.py`, `tests.py`).
   W = 1200/2400/4800; Ford-fit S_eta(0) 2.59/2.08 at W = 4800/7200), i.e. an O(1/W) offset. The brief's "0.1886" relied
   on assuming W^-2 convergence; a 1/W fit gives 0.18875-0.18889. The data cannot separate the two laws, so beta alone is
   not a sharp test. Caps: cap - h(W+1) in [-0.10, 0.64] for all ten widths, no trend.
+* (L3 final, 2c430cc) Depth-10 spread over leaf closures t = 0.8, 10, random and starts 1.3 / 2.5: beta in
+  [0.1889392272, 0.1889392328] (|d beta| <= 4e-9 from the closed form), lambda in [0.5199592241, 0.5199592254],
+  max |log t/tau| <= 7e-8; closure error only (x0.184 per level). Separation is genuinely extra in the piece geometry
+  (it needs int(xi^2 + eta^2), which enters no piece, wall or contact formula) but irrelevant to the number. Local
+  contraction proved via dt_parent = 0.0919409 (dt_L + dt_R); global attraction of [0.5, 20] numerical.
 * Still assumed in L3 (as in L3c/L7): wall laws at integers (hold to 2.5e-5 at W = 7200), centre conditions, and
   completeness of Ford contacts + envelope.
 
