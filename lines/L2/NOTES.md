@@ -8,8 +8,8 @@
 | Farey contact law per coordinate | consistent: residual 1e-5 to 3e-4, random in W | 3 |
 | Wall laws at c = 0, -1, -2 | consistent: residual <= 7.5e-5 | 3 |
 | Centre: S_xi(0) = 1/2, int S_eta = 1/2 | **exact** at all 12 widths; h^2 + beta^2 = 1/2 to 1e-4 | 3 |
-| beta = S_eta(0) | **0.18864 +- 0.0001** (plateau W >= 2000) -> 2 sqrt(1/2 - beta^2) = 1.36295 +- 0.00006 | 3 |
-| Baseline beta 0.188939 | excluded (~3 sigma); its S_eta is too high at c = 0, -1, -2 while int S, rho agree | 3, 7 |
+| beta = S_eta(0) | **WITHDRAWN** plateau 0.18864: centre.py paired non-touching P0/Y0 sub-pieces (sec. 10). Exact-contact beta 0.18866-0.18900 at W = 2000-7200, consistent with the baseline | 3, 10 |
+| Baseline beta 0.188939 | **not excluded** (the 3 sigma claim is withdrawn); section 7 comparison also used the wrong sub-pieces, redo in sec. 10 | 7, 10 |
 | Baseline constant tau = 1.7148 | consistent within +-0.02-0.1 where measurable; [-1,0] gives tau_X = 1.722 +- 0.002 (w-based), but an O(1/L) inconsistency of the same size makes this only suggestive | 2 |
 | Baseline mediant split sigma(r) | **consistent** with all 48 measured seam points on [-1,0] at noise level (rms 0.003 / 0.005) | 4, 8 |
 | X/Y separation of the Farey law | consistent at ~1% (cannot test better) | 2 |
@@ -205,3 +205,24 @@ All exact Ford pieces painted (4800: q <= 8, 82 pieces; 7200: q <= 13, 143 piece
   therefore less resolved.
 * Reading (conjectural): the P/Y interface is P_c|Y_c straight creases plus a cross crease at the resolution limit, which
   moves deeper as W grows. Consistent with "no cross contact" (section 5). Not proven at this resolution.
+
+## 10. CORRECTION: sub-piece pairing (prompted by L1, lines/L1/NOTES.md sec. 3)
+
+Single-row lattice defect lines split the P0 and Y0 regions into sub-pieces whose linear parts differ by one lattice unit.
+centre.py and the first seam_measure.py took the **largest** component of each Hessian class. At c = 0 that pair does not
+touch: gap*L^2 = +11 (2880), -109 (4800), +939 (7200). I had read these gaps as lattice noise; that was wrong. Listing every
+P0/Y0 sub-piece pair (12 largest components each, >= 50 cells; centre_subpieces.py, data/centre_subpieces.txt), the
+exactly touching pairs (|gap| < 1e-7) are:
+
+| W | contact (X, Y) lattice | beta exact contact | beta, largest components (old) | shift (cells) |
+|---|---|---|---|---|
+| 2000 | (1000.5, 377.5) | 0.188656 | 0.188656 | 0 |
+| 2400 | (1202.5, 453.5) and (1198.5, 453.5) | 0.188880 | 0.188463 | +1 |
+| 2880 | (1446.5, 544.5), P sub-piece of 52 cells | 0.188997 | 0.188650 | +1 |
+| 4800 | (2400.5, 906.5) | 0.188815 | 0.188607 | +1 |
+| 7200 | (3601.5, 1360.5) and (3599.5, 1360.5) | 0.188932 | 0.188654 | +2 |
+
+These shifts match L1's table to the cell. Exact contacts are not unique: at 2400 and 7200 two P sub-pieces touch the same Y
+sub-piece, at X offsets of +-1 cell from the centre column, with the same beta. Exact-contact beta over 2400-7200 is
+0.18891 +- 0.00008, consistent with the baseline 0.188939. **The plateau 0.18864 and the "baseline excluded at 3 sigma"
+claim are withdrawn.** The beta measurement carries a convention/lattice ambiguity of about 1-2 cells at these widths.

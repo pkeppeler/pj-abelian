@@ -55,7 +55,7 @@ def piece(F, Hs, m, pinv=None, seed=None, minanchors=1, grow=True, maxcells=4_00
     sizes = np.bincount(lab.ravel()); sizes[0] = 0
     order = np.argsort(-sizes)
     comps = int((sizes >= minanchors).sum())
-    i = order[0] if seed is None else seed
+    i = order[0] if seed is None else order[seed]
     if sizes[i] < minanchors: return None
     core = np.zeros(U.shape, bool); ay, ax = np.nonzero(lab == i)
     for dy in range(m):
@@ -85,3 +85,15 @@ def piece(F, Hs, m, pinv=None, seed=None, minanchors=1, grow=True, maxcells=4_00
     return dict(ok=True, A=np.array([[a, c], [c, b]]), g=np.array([gx, gy])/L, r=pm/L**2, cells=int(core.sum()),
                 maxres=float(np.abs(res).max()), ncomp=comps, bbox=(int(ys.min()), int(ys.max()), int(xs.min()), int(xs.max())),
                 peramp=float(per.max()-per.min()), cells_yx=(ys, xs) if keep else None)
+
+def pieces_topk(F, Hs, m, pinv=None, k=6, minanchors=20):
+    """fits grown from each of the k largest anchor components; duplicates (same linear part) removed"""
+    out = []
+    for s in range(k):
+        try: p = piece(F, Hs, m, pinv, seed=s, minanchors=minanchors)
+        except (IndexError, np.linalg.LinAlgError): break
+        if p is None: break
+        if not p.get("ok"): continue
+        if any(np.allclose(p["g"], o["g"], atol=1e-12) and abs(p["r"]-o["r"]) < 1e-14 for o in out): continue
+        out.append(p)
+    return out
