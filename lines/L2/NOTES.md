@@ -1,29 +1,36 @@
 # L2 running log: seam geometry measurements
 
-## Verdicts (summary; details and numbers in the sections below)
+## One-page summary (final, after the sub-piece correction of sec. 10-11)
+
+**Method.** Ford pieces are exact: U = quadratic + linear + a function periodic under Lambda = {v : A v in Z^2} (index q^2).
+Fits have residual ~1e-8 (pieces.py). Defect lines split a piece region into sub-pieces whose linear parts differ by one
+lattice unit, so a seam point must come from a P/Y sub-piece pair that **exactly touches** (|gap| < 1e-7). Several such pairs
+can exist, 1-5 cells apart. This sets the real resolution: ~1e-4 to 7e-4 for q <= 2 at W = 7200, ~1e-3 at q ~ 10.
 
 | claim | verdict | where |
 |---|---|---|
-| Ford pieces are exact quadratic + Lambda-periodic, Lambda = {v : A v in Z^2} | **verified** (exact fits, residual ~1e-8, all q <= 16 found) | 0 |
-| Farey contact law per coordinate | consistent: residual 1e-5 to 3e-4, random in W | 3 |
-| Wall laws at c = 0, -1, -2 | consistent: residual <= 7.5e-5 | 3 |
-| Centre: S_xi(0) = 1/2, int S_eta = 1/2 | **exact** at all 12 widths; h^2 + beta^2 = 1/2 to 1e-4 | 3 |
-| beta = S_eta(0) | **WITHDRAWN** plateau 0.18864: centre.py paired non-touching P0/Y0 sub-pieces (sec. 10). Exact-contact beta 0.18866-0.18900 at W = 2000-7200, consistent with the baseline | 3, 10 |
-| Baseline beta 0.188939 | **not excluded** (the 3 sigma claim is withdrawn); section 7 comparison also used the wrong sub-pieces, redo in sec. 10 | 7, 10 |
-| Baseline constant tau = 1.7148 | consistent within +-0.02-0.1 where measurable; [-1,0] gives tau_X = 1.722 +- 0.002 (w-based), but an O(1/L) inconsistency of the same size makes this only suggestive | 2 |
-| Baseline mediant split sigma(r) | **consistent** with all 48 measured seam points on [-1,0] at noise level (rms 0.003 / 0.005) | 4, 8 |
+| Ford pieces exact quadratic + Lambda-periodic | **verified** (all q <= 16 found) | 0 |
+| Farey contact law, wall laws (c = 0, -1, -2) | consistent within lattice noise (residuals 1e-5 to 3e-4) | 3 |
+| Centre S_xi(0) = 1/2, int S_eta = 1/2 | exact for the symmetric pairing; h^2 + beta^2 = 1/2 to ~1e-4 | 3 |
+| beta = S_eta(0) | exact-contact 0.18866-0.18900 (W = 2000-7200), 0.18891 +- 0.00008 for 2400-7200; matches L1 to the cell. Earlier plateau 0.18864 **withdrawn** (wrong sub-pieces) | 10 |
+| Baseline beta 0.188939 | **not excluded** by these data | 10 |
+| Baseline tau = 1.7148 (interval shape) | consistent: exact-contact theta_X[-1,0] = 0.6306 +- 0.0019 (model 0.63165), I_X/X = 1.713-1.714 +- 0.003 (tau 1.7148). The earlier "tau_X = 1.722, W-stable" was a pairing artefact: **withdrawn** | 2, 11 |
+| Constant tau on other intervals | consistent within +-0.02-0.1 where measurable (k_a k_b <= 4) | 2 |
+| Mediant split sigma(r) | consistent with all 48 seam points on [-1,0] at noise level (rms 0.003 / 0.005); q = 13-16 points within 0.0025 | 4, 8 |
 | X/Y separation of the Farey law | consistent at ~1% (cannot test better) | 2 |
-| S is a Minkowski ?-function | **no** (rms 0.18); gap ratios 0.71, 0.65, 0.63, 0.62, 0.59 follow the baseline sigma, asymptote ~0.52 | 4 |
-| 45-degree staircase at all scales | only asymptotically: off-diagonal chord share flat at 0.27 for Q = 5-9, diagonal directions enriched 2.4x on the contour | 4, 6 |
-| P_a-P_b, Y_a-Y_b, P_c-Y_c creases straight (contact) | **yes** (hyperbola offset O(10) cells, not growing with L) | 5 |
-| P_a-Y_b (a != b) cross contact | **no** (offset grows like L, median 5e-3 L); finite-W cross adjacencies retreat to the resolution limit | 5, 9 |
+| S is a Minkowski ?-function | **no** (rms 0.18); gap ratios 0.71, 0.65, 0.63, 0.62, 0.59 follow the baseline sigma, which tends to 0.52 | 4 |
+| 45-degree staircase at all scales | only asymptotically: off-diagonal chord share flat at 0.27 for Q = 5-9; contour diagonal directions enriched 2.4x | 4, 6 |
+| Same-side and same-c creases straight (contact) | **yes** (hyperbola offset O(10) cells, not growing with L) | 5 |
+| Cross P_a/Y_b (a != b) contact | **no** (offset ~ 5e-3 L, grows like L); finite-W cross adjacencies retreat as mediants get resolved (21 -> 6 shallow pairs, 4800 -> 7200) | 5, 9 |
 
-Main limitation: at finite W each seam point is quantised at the lattice scale (error ~1/L at q = 1, ~1e-3 at q ~ 10).
-Interval shapes (theta, tau) are measurable only for k_a k_b <= ~4.
+**What these data cannot decide.** Anything at the 1e-3 level that depends on the integer-c seam points: beta to better than
+~1e-4, and tau_X vs tau_Y on [-1,0]. Interval shapes with k_a k_b > ~4. Deciding these needs larger W, or a
+convention-free observable such as the cap row count (L1's W = 14400 test).
 
-
-Conventions as in docs/brief.md: X = col+1, Y = row+1 lattice coordinates, xi = X/L, eta = Y/L, L = W+1, u = U/L^2.
-Seam coordinates used in the baseline model: X = xi + eta, Y = xi - eta (context makes clear which X).
+**Caveat on sections 2-9.** Sections 2-9 were written with the largest-component pairing. Their low-q seam points
+(c = 0, -1, -2, -1/2, -1/3, ...) carry 1-5 cell errors from that, which is relevant only to the 1e-3-level claims (all now
+withdrawn or downgraded above). The q <= 12 re-measurement with exact-contact pairing was started (data/seam_W*.json being
+overwritten; old files in data/v1/) but had not finished at the time of writing; seam_points.json is still the old pairing.
 
 ## 0. Method: exact Ford-piece fits (new, replaces the box-filter + least-squares fits of legacy/agentA)
 
@@ -226,3 +233,15 @@ These shifts match L1's table to the cell. Exact contacts are not unique: at 240
 sub-piece, at X offsets of +-1 cell from the centre column, with the same beta. Exact-contact beta over 2400-7200 is
 0.18891 +- 0.00008, consistent with the baseline 0.188939. **The plateau 0.18864 and the "baseline excluded at 3 sigma"
 claim are withdrawn.** The beta measurement carries a convention/lattice ambiguity of about 1-2 cells at these widths.
+
+## 11. theta_X decomposition on [-1,0], both pairings (theta_dec.py)
+
+Columns: W, X(-1), X(0), m_X (from w), theta_X, I_X/X(0), I_X/X(-1), (m_X - 0.56687)(W+1).
+OLD (largest components): 2400 .357351 .688463 .566847 .63270 1.71627 1.72028 -0.05 | 2880 .357862 .688650 .567164 .63274
+1.71573 1.71678 +0.85 | 4800 .357842 .688607 .567174 .63287 1.71567 1.71653 +1.46 | 7200 .358006 .688654 .567143 .63251 1.71567 1.71606 +1.97.
+NEW (exact contact): 2400 .357768 .689713 .567264 .63112 1.71256 1.71595 +0.95 | 2880 .357862 .691079 .567164 .62813 1.70919
+1.71581 +0.85 | 4800 .357842 .688815 .567174 .63247 1.71515 1.71653 +1.46 | 7200 .359395 .689071 .567282 .63058 1.71443 1.70866 +2.97.
+Model: X(0) .688939, theta_X .631650, tau 1.714806.
+The excess lived in the endpoints: the old convention put X(0) 1-2 cells low in a consistent way. At 7200, c = -1: the
+largest pair has gap*L^2 = 13, and the exact contact (2237/1522-cell fragments) sits 5 cells away. With exact contacts,
+theta_X and I_X/X scatter by +-0.002-0.004 around the model values.
