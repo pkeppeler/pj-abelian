@@ -1,0 +1,11 @@
+generic    n= 0: (A) LPS==trisection True (D) height ratio 1/3 True
+generic    n= 1: (A) LPS==trisection True (D) height ratio 1/3 True
+generic    n= 2: (A) LPS==trisection True (D) height ratio 1/3 True
+generic    n= 5: (A) LPS==trisection True (D) height ratio 1/3 True
+generic    n=10: (A) LPS==trisection True (D) height ratio 1/3 True
+normalised n= 0: (A) True (B) Stern formula True (C) tangent=?^-1 True (D) True
+normalised n= 1: (A) True (B) Stern formula True (C) tangent=?^-1 True (D) True
+normalised n= 2: (A) True (B) Stern formula True (C) tangent=?^-1 True (D) True
+normalised n= 5: (A) True (B) Stern formula True (C) tangent=?^-1 True (D) True
+normalised n=10: (A) True (B) Stern formula True (C) tangent=?^-1 True (D) True
+PASS
