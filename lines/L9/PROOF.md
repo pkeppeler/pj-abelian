@@ -16,7 +16,7 @@ tau = the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.7148059167...), and
     h := (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699...,      2h = 1.3627941...
 
 **Main Theorem (conditional on the open inputs of sec. 6 -- (G2c-side), the cross-family / region inputs (alpha),
-(beta), and the global assembly Lemma G -- and the cited results C1-C3).** Let
+(beta), (gamma), and the global assembly Lemma G -- and the cited results C1-C3).** Let
 H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). Then
 
     H_switch(W) / W  ->  2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      cap_rows(W) / W -> h      (W -> inf).
@@ -276,12 +276,17 @@ global assembly was unstated):**
   * Y side: discrete invariant Q = rho_0 tau^{2j} (L10 Thm 4) gives countably many 1-D families.
   * Current status (orchestrator 19:12Z): walls and P side proved for the hexagons Z (L11; orchestrator reruns pass);
     Y side in progress.
-* **(alpha), (beta): cross-family and region inputs** [OPEN; numerically supported: referee 2 found 0 overlaps at
-  depth 7 on two unit intervals]. These are the statements that the families do not interfere with each other (seam
-  side against wall family, P against Y across the seam's neighbourhood, different unit intervals) and that the regions
-  sit where the construction places them. Exact wording: `docs/referee_2.md` and L10's Lemma G input list.
+* **Cross-family and region inputs** (`docs/referee_2.md` issue 1, wording as there) [OPEN; numerics (float, depth 7,
+  intervals [-1,0] and [-2,-1]): 0 cross-family overlaps, the only contact is z_{n,n+1}; no wall hexagon meets the seam]:
+  * **(alpha) cross-family disjointness:** seam-Y hexagons vs top-wall hexagons, and seam-P hexagons vs left-wall
+    hexagons. The triple (n, n+1/2, n+1) exists in both families, and both copies share z_{n,n+1}. The four chains of an
+    integer patch form a Jordan curve only if these fills are disjoint. (1a) and (1b) are per family.
+  * **(beta) clause (2) is too weak:** top-wall hexagons need xi < 1/2; left-wall hexagons need eta < h and must lie on
+    the P side; seam-P hexagons need eta < h.
+  * **(gamma) same family, different unit intervals:** (1a) + (2) suffice, but the short Jordan-curve argument is not
+    written.
 * **Lemma G (global assembly)** [OPEN; L10 writing it, with an exact input list]: from the per-gap tilings (Lemma T) and
-  (alpha), (beta) to the decomposition of the whole quadrant Q used in Theorem I: P5, the localisation in P4 and sec. 4.5,
+  (alpha)-(gamma) to the decomposition of the whole quadrant Q used in Theorem I: P5, the localisation in P4 and sec. 4.5,
   P1 at the walls, and |N'| = 0.
 
 **Closed since the first pass (for the record):**
@@ -371,7 +376,7 @@ scripts `analysis/referee/`). We use arXiv 1208.4839v2, not the published GAFA v
 * (C4, Dhar / abelian property: now closed in Lean, see sec. 1.) Previously: it linked the Lean `Burns` to the textbook
   definition of recurrence.
 
-**Numerical-only inputs remaining in the chain:** the Y side of (G2c-side) and (alpha), (beta) (numerically verified); Lemma G is
+**Numerical-only inputs remaining in the chain:** the Y side of (G2c-side) and (alpha), (beta) (numerically verified); (gamma) is a short argument to be written; Lemma G is
 a proof to be written. All other [num] items in L6/L10 are cross-checks, not inputs.
 
 **Not needed:** the seam laws as hypotheses (u* is defined by the construction; its h is the closed form by
