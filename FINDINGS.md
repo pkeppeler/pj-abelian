@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:35Z (referee): independent check of the LPS citations
+
+A fresh agent read LPS arXiv 1208.4839v2 directly and checked PROOF.md's citations C1(a)-(f). Report: `docs/referee_C1.md`, scripts `analysis/referee/`.
+* **Normalisation correct.** Two LPS printing traps are avoided: the rotated Ford formula in Sec. 4, and the A^- typo in Sec. 2.2.
+* **(a), (b), (c), (d): OK.** Fixes: cite LPS Annals 2017 for Thm 1.2 (GAFA only quotes it), read cl Gamma as cl(P-down), and note that convexity of the fill region R is derivable but not stated by LPS.
+* **(e) Thm 7.2: missing step, claim true.** "The fill matches our outer pieces" needs two things. (i) The contact triangle is forced up to translation and real scaling, and here that is automatic: by LPS Lemma 7.5 / Obs. 2.6, C^1 matching at three non-collinear contacts forces the LPS shape, since the only other root for Ford triples is collinear (`roots2.py`). (ii) C^1-matched quadratics are unique up to a common affine function. This turns L10's [num] chord-rule check into a proof route.
+* **(f): overstated, harmless.** "4/21" is an unproved remark; LPS prove a universal kappa.
+* Confirms the earlier correction: "gap inside its contact triangle" contradicts LPS Sec. 7.2 / Lemma 7.4. Rows of PROOF.md that used it must cite the hexagon version (L10 secs. 8-9). Rigorous bound: apex height <= (3/8) edge.
+* LPS text defects noted: Lemma 7.4 constants, the A^- typo, the rotated Ford formula. We use arXiv v2, not the published GAFA text.
+* Sent to L9 (fold into PROOF.md) and L10 (prove the LPS shape from C^1 matching; one-line convexity of R).
+
 ## 2026-12-12 18:30Z (L6 a4a70c9, L9 c26d0ad, L10 03cbfd8/98b89c4, L8 a6fb65c pending CI): predicted patch outlines confirmed by data; hexagon-to-fill step written
 
 * **L6 sec. 14:** L10's predicted patch outlines for seam gap (-1, 0), built from contact points and the LPS curve recursion only, are confirmed by the W = 7200 identity at lattice resolution. 99.65% of P_-1/2's 324k cells lie inside the predicted outline, and the rest are at most 2.8 cells out. Y_-1/2: 99.98%, at most 1 cell out. All 4041 curvature-12 gasket cells lie inside L10's fill region. Together with sec. 13, the constructed u* matches the identity in values and in patch geometry wherever tested.
