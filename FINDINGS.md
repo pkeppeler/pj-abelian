@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:52Z (L6 ade7ff9, NOTES sec. 9): u is locally the min of its pieces, but only in tight neighbourhoods
+
+W = 4800, units 1/L; every patch carries a uniform finite-size offset of about -0.25/L.
+* (Numerical, negative at the scale asked) At twice the patch diameter the large pieces dip far below u: P_-1 -121,
+  left-wall -1/2 -147, P_0 -85, Y_-1 -67, Y_0 -53, P_-2 -33, ..., near the edge of the neighbourhood. Small pieces
+  (diameter <~ 0.015) pass (>= -0.4).
+* (Numerical, positive) For the 8 largest seam pieces, min(q - u) stays at the offset out to 48-96 cells
+  (0.01-0.02 in continuum units) from the matched patch, then drops (-0.4 .. -2.4 at 0.04). **u is locally the min
+  of its pieces in tight neighbourhoods.**
+* (Numerical, positive) In three gasket gaps the min of the three parents is >= u on the gasket-patch cells (min -0.19
+  to -0.25, i.e. the offset; medians +1.75, +0.01, -0.06). So min-of-parents is an admissible placeholder fill.
+* Verdict: the Lemma M' upper bound is viable, but its domains must be tight dilations of the true patches. That needs
+  LPS Apollonian triangles (gaskets) and L10's seam and wall gap shapes. L6 now does the exact checks for Theorem I
+  (P3 packing certificates, corner (C2) per level, P1b sandwich) until L10's shapes land.
+
 ## 2026-12-12 17:51Z (L9 9d9a914 + 828d679, NOTES sec. 6): corners reduced to one annulus; Hessian growth 1.529 ln(1/r) derived
 
 * (Proved, L9) The only renormalisation taking q_c to q_{c-1} for all c is the isotropic R f = lam^2 f(x/lam) - xi eta.
