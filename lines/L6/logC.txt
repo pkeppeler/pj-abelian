@@ -1,0 +1,2 @@
+options 75 floor 1.0
+{'N': 40, 'r0': 1.0, 'floor': 1.0, 'R': 2, 'its': 1184, 'res': 3.957945082788683e-14, 'depth': np.float64(0.575), 'h_fit': np.float64(0.5877910760537757), 'u_centre_min': -0.25, 'secs': 1.0}

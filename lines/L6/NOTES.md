@@ -68,3 +68,130 @@ Measured: cap/W -> 0.6815, ratio 1.3629. The relaxation loses 0.091 in cap/W (13
 Gamma-bar = {t <= 2 + m(z)} with m periodic under (2Z)^2 and max m = 1 (centres of the unit circles).
 Its convex hull is {t <= 3} = {Lap <= 3}, which is exactly the relaxation already used. Any improvement
 has to use the non-convex structure (t = 3 only at isolated z). See section 2.
+
+## 2. Gamma-bar: normalisation check (verified)
+
+`apollo.py` generates the band packing by Descartes reflections (lines x = 0, 2 carry their unit normal as
+"curvature x centre"); curvatures 1, 4, 9, 12, 16, ... as in the brief; area fraction 0.989 at r >= 1/200.
+`check_gamma.py`: least-squares quadratic fits of U_id on 24 x 24 windows of the W = 1200, H = 1800 identity
+(top half, stride 4). On the 20983 windows with rms residual < 0.3, t - 2 - m(z) has max 0.0015 and
+quantiles (1%, 50%, 99%) = (-0.001, 0.000, 0.0001): **every well-fitted patch lies on t = 2 + m(z)**
+(on the boundary of Gamma-bar, as expected for a minimal function), none outside. The normalisation
+{t <= 2 + m(z)}, (z, t) = ((a - b, 2c), a + b), m periodic under (2Z) x (2Z), is right.
+
+Useful reformulation: t + |z - z_C| = 2 lambda_max(A - M(z_C)) with M(z) = [[z1/2, z2/2], [z2/2, -z1/2]], so
+
+    Gamma-bar = {tr A <= 2}  u  U_C {A <= N_C},   N_C = M(z_C) + (1 + r_C/2) I,
+
+a union of translated negative cones, one per circle (the floor t <= 2 is the r = 0 limit).
+Convex hull of Gamma-bar = {t <= 3} (m is periodic with max 1), so **no convex relaxation beats the
+obstacle problem of section 1**.
+
+## 3. Rigorous upper bound: ratio <= sqrt 2 (Le Borgne-Rossin, re-derived and machine-checked)
+
+V = B + T(y) + T(H + 1 - y), T(y) = (yb - y)(yb - y + 1)/2 for y <= yb, 0 for y > yb, with
+yb = min{y : y(y+1)/2 >= max_x x(W + 1 - x)}.
+
+Proof that V is admissible (integer, Lap V <= 3 with sink 0) when H >= 2 yb: T is integer and its second
+difference is 1 for y <= yb and 0 for y > yb, so Lap V = 2 + 1[y <= yb] + 1[y >= H+1-yb] <= 3 (the two
+indicators are disjoint for H >= 2 yb). Replacing V's own values on the sink by 0 only lowers Lap V where
+those values are >= 0: on the side sinks V = T(y) + T(H+1-y) >= 0; on the top/bottom sink rows
+V = -x(W+1-x) + yb(yb+1)/2 >= 0 by the choice of yb. Hence U_id <= V (minimality), and since U_id >= B,
+U_id = B on rows yb .. H+1-yb: the odometer vanishes there, cap <= yb, and the band exists for H >= 2 yb.
+yb/(W+1) -> 1/sqrt 2, so the switch ratio is <= sqrt 2 = 1.41421. Checked in exact integers for
+W = 150 ... 4800 (`upper_sqrt2.py`, `upper_sqrt2.json`).
+
+**Rigorous bracket so far: 1.1814 <= switch ratio <= 1.4142** (lower bound: section 1; the continuum
+value 0.5907 of the obstacle problem is numerical, the per-W statements are certified).
+
+### 3.1 Structural obstructions for better explicit constructions (proved, elementary)
+
+* Min of blocks does not help at the wall. If V = min_i V_i with each V_i admissible on Z^2-like
+  sense (Lap V_i <= 3 at the sites where V_i is active), the sink condition at a wall-adjacent site needs
+  the active block to be >= 0 on the neighbouring sink site. In the continuum this reads
+  min_i u_i >= 0 on the walls, i.e. **every** block is >= 0 on the walls. The block that contains the band
+  must therefore satisfy the wall condition on its own; for a block of the form B + T(y) that forces
+  T(0) >= 1/4, i.e. the LB-R depth 1/sqrt 2. Taking minima only intersects supports.
+* Relative to the band, rank-one convex corrections are admissible only along the axes:
+  (2,0,0) + tau l l^T has z = (2,0) + tau (cos 2th, sin 2th), and tau <= m(z) holds for small tau only if
+  |cos 2th| = 1 (near (2,0) only the two unit circles centred (1,0), (3,0) matter).
+* Pieces with integer Hessian and t = 3 differ by trace-zero (indefinite) matrices, so two such pieces
+  can never share a C^1 seam along a line; they meet only at min-type (concave) kinks or at isolated
+  contact points. C^1 seams need a trace jump (e.g. P0 = (2,1,0) over the band (2,0,0)).
+So any construction beating sqrt 2 needs a genuinely 2-D piece arrangement (as the identity has: Y0 above
+the centre crease, P0 below it, side pieces in between), not a min of simple blocks.
+
+## 4. The continuum problem: formulation and numerical validation
+
+### 4.1 Candidate scaling limit
+
+u = minimal function on [0,1] x [0, rho] with u = 0 on the walls and D^2 u in Gamma-bar in the viscosity
+sense (every smooth psi touching u from below has D^2 psi in Gamma-bar), optionally with the obstacle
+u >= band = xi(xi - 1) (the continuum image of Le Borgne-Rossin's v_id >= 0). Using the union-of-cones form
+of section 2, "D^2 u in Gamma-bar" = "at each point, D^2 u <= N_C for some circle C, or tr D^2 u <= 2".
+
+### 4.2 Monotone wide-stencil scheme (`monotone.py`, `mono_nb.py`, `howard2.py`)
+
+Grid h = 1/N. A <= N_C is imposed along the lattice directions e with |e| <= R (second differences with
+truncated arms at the walls, so the scheme is monotone); the floor option is the 5-point Laplacian
+<= 2 + floor. The minimal discrete solution is the least fixed point of u <- max(band, min_o T_o u)
+(T_o monotone), reached by nested policy iteration (outer: option per point; inner: Howard on the
+directional max, exact sparse solves), certified by the Gauss-Seidel residual (<= 5e-16 everywhere).
+Variants:
+* **outer(r0)**: circles with r >= r0 (all periodic copies with |z1| <= 5, |z2| <= 14) and floor r0.
+  m' = max(r0, m_{r>=r0}) >= m, so Gamma' contains Gamma-bar: in the limit h -> 0 the minimal u is a
+  lower bound on the Gamma-bar one (cap smaller). Finite R relaxes further (also a lower bound).
+* **inner(r0)**: same circles, floor 0: Gamma' inside Gamma-bar (cap larger) once R -> infinity.
+* **gz**: integer Hessians only (unit circles + the t = 2 lattice points (2Z)^2), no floor.
+Sanity: outer(1) (= Lap <= 3) reproduces the obstacle value (0.5878 at N = 40, 0.5902 at N = 80).
+
+### 4.3 Results (centre column; h = median of eta + sqrt(2v) on the stretch with v_etaeta = 1;
+beta = crease, intersection of linear fits of v_eta on the v_etaeta = 2 and = 1 stretches)
+
+Every solution has exactly the identity's centre-column structure: v_etaeta = 2 (Y0) from the wall to
+beta, = 1 (P0) from beta to h, = 0 (band) below; and **h^2 + beta^2 = 1/2 to <= 1e-4 in every run**
+(`colstats.json`). Cap heights h (measured: 0.68147, beta 0.1885-0.1890):
+
+| variant | R | N=40 | N=80 | N=160 |
+|---|---|---|---|---|
+| outer r0=1/4 | 2 | 0.67710 | 0.67712 | 0.67705 |
+| outer r0=1/4 | 3 | 0.67812 | 0.67787 | 0.67775 |
+| outer r0=1/4 | 4 | 0.67900 | 0.67808 | 0.67784 |
+| outer r0=1/9 | 2 | 0.68005 | 0.67966 | |
+| outer r0=1/16 | 3 | 0.68194 | 0.68139 | 0.68121 |
+| outer r0=1/16 | 4 | 0.68347 | 0.68177 | 0.68139 |
+| inner r0=1/4 | 3 | 0.68252 | 0.68184 | 0.68160 |
+| inner r0=1/4 | 4 | 0.68415 | 0.68241 | 0.68187 |
+| gz (integer Hessians) | 2 | 0.68085 | 0.68057 | 0.68047 |
+| gz | 3 | 0.68657 | 0.68617 | 0.68608 |
+
+Reading (numerical, not proved): values decrease with N (wide-stencil error, roughly 1/N^1.5) and increase
+with R and with smaller r0, as they should. outer(1/16) sits at ~0.6812-0.6814 (N -> inf), inner(1/4) at
+~0.6816-0.6819: **the measured 0.68147 is bracketed by the continuum relaxations to ~3e-4**.
+The integer-Hessian-only model gz is clearly too stiff (>= 0.686 and rising with R): the Ford pieces
+(circles of radius 1/4 and below) lower the cap by >= 0.005.
+
+### 4.4 Square and pillar regime from the same continuum problem (full rectangle, inner r0=1/16, R=3, N=80)
+
+| rho | centre block width (continuum) | height | identity fit (W=1200): width, height |
+|---|---|---|---|
+| 1.00 | 0.4125 | 0.4125 | 0.4170, 0.4171 |
+| 1.10 | 0.2875 | 0.5625 | 0.3020, 0.5741 |
+| 1.20 | 0.1875 | 0.7125 | 0.1870, 0.7311 |
+| 1.30 | 0.0625 | 0.8875 | 0.0720, 0.8881 |
+| 1.35 | 0.0125 | 0.9625 | 0.0145, 0.9670 |
+
+(grid resolution 1/80 = 0.0125). The continuum problem reproduces the whole phase diagram (square, linear
+pillar laws, pinch near 1.36, cap) with no fitted input.
+
+### 4.5 Is u >= band a consequence? (task 1)
+
+Full rectangle rho = 1.5, no obstacle imposed:
+* outer(r0) (floor r0 > 0): u dips below the band in the middle by 1.6e-3 (r0 = 1/4), 3.3e-4 (1/9),
+  1.8e-4 (1/16) at N = 40; N = 80 gives 1.5e-3 for r0 = 1/4. The dip shrinks with the floor.
+* inner(r0) (exact floor t <= 2) and gz: **no dip** (min(u - band) = 0 to 1e-16), and the solution equals
+  the obstacle solution.
+So numerically the obstacle is implied by Gamma-bar plus the walls; the dip is an artefact of the
+relaxed floor. (Not proved: near the band point z = (2,0) Gamma-bar is degenerate, (1+e) band is itself
+admissible, so no local maximum-principle argument works; the mechanism is global, through the caps.)
+The 1.5 xi(xi-1) strip profile never appears.
