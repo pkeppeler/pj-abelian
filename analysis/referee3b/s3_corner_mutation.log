@@ -1,0 +1,19 @@
+ystrict prefix loaded [13s]; ACTIVE pieces: ['2D region j <= -3', '2D region j >= 4', 'curve j = -2', 'curve j = -1', 'curve j = 0', 'curve j = 1', 'curve j = 2', 'curve j = 3']
+band 0 (j <= -3): fan of U_P from Sb
+certificate: [('o', 'Sb', 'cb', 'gRmb', 1), ('o', 'cb', 'B', 'gRmb', 1), ('o', 'B', 'Sb', 'gRmb', 1)] | nonneg side tests: []
+test ('o', 'Sb', 'cb', 'gRmb', 1): p(s=1e-5, w)/s^2 in [0.008284, 0.02968]  (exact s^2 order at s = 0)
+   (1) original: positive = True
+   (2) p - 0.01657 s^2 (negative near s = 0): positive = False  [expected False]
+   (3) p - 0.002071 s^2 (still positive near s = 0): positive = False  [informational]
+   (4) p - 2.97e-08 s (first-order defect): positive = False  [expected False]
+test ('o', 'cb', 'B', 'gRmb', 1): p(s=1e-5, w)/s^2 in [167, 203.8]  (exact s^2 order at s = 0)
+   (1) original: positive = True
+   (2) p - 334.1 s^2 (negative near s = 0): positive = False  [expected False]
+   (3) p - 41.76 s^2 (still positive near s = 0): positive = False  [informational]
+   (4) p - 0.000204 s (first-order defect): positive = False  [expected False]
+test ('o', 'B', 'Sb', 'gRmb', 1): p(s=1e-5, w)/s^2 in [0.09878, 0.2827]  (exact s^2 order at s = 0)
+   (1) original: positive = True
+   (2) p - 0.1976 s^2 (negative near s = 0): positive = False  [expected False]
+   (3) p - 0.0247 s^2 (still positive near s = 0): positive = False  [informational]
+   (4) p - 2.83e-07 s (first-order defect): positive = False  [expected False]
+done [13s]

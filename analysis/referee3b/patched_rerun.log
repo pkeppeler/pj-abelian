@@ -1,0 +1,11 @@
+wall_hex_proof: exit 0, log identical to the committed one (timings ignored)
+pside_hex_proof: exit 0, log identical to the committed one (timings ignored)
+topwall_beta3: exit 0, log identical to the committed one (timings ignored)
+alpha_proof: exit 0, log identical to the committed one (timings ignored)
+alphaP_proof: exit 0, log identical to the committed one (timings ignored)
+crosscontacts: exit 0, log identical to the committed one (timings ignored)
+yside2_parts: exit 0, log identical to the committed one (timings ignored)
+yunit_contacts: exit 0, log identical to the committed one (timings ignored)
+yside_hex_proof: exit 0, log identical to the committed one (timings ignored)
+ystrict_proof: exit 0, log identical to the committed one (timings ignored)
+numerator interior-zero flag never raised in any run

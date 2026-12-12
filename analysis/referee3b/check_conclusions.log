@@ -1,0 +1,85 @@
+== T1: S1-S4 at real nodes (depth 8, units [-1,0], [-2,-1], [-5,-4]) and deep corner paths
+  1533 tree nodes + 486 corner-path nodes [26s]
+  ok   S1 z out U_L       min margin/(dX+dY) =     0.01959  at unit -1, path RLRRRLL (len 7), r = 2.273, j = 1
+  ok   S1 z out U_R       min margin/(dX+dY) =    5.311e-5  at unit -2, path LLLLLLLLLLLLLLLLLLLLLLLLRRRRRRRRRRRRRRRRRRRRRRRRR (len 49), r = 0.03994, j = 0
+  ok   S2 z_am out U_R    min margin/(dX+dY) =     0.03415  at unit -2, path RLR (len 3), r = 0.6, j = 0
+  ok   S2 z_mb out U_L    min margin/(dX+dY) =     0.01349  at unit -2, path LLLLLLLLLLLLLLLLLLLLLLLLRRRRRRRRRRRRRRRRRRRRRRRRR (len 49), r = 0.03994, j = 0
+  ok   S3 gLL in U        min margin/(dX+dY) =    3.669e-5  at unit -1, path RRRRRRRRRRRRRRRRRRRRRRRRLLLLLLLLLLLLLLLLLLLLL (len 45), r = 21.04, j = 3
+  ok   S3 gLR in U        min margin/(dX+dY) =     0.02275  at unit -2, path RRRRRRRRRRRRRRRRRRRRRRRRLLLLLLLLLLLLLLLLLLLLL (len 45), r = 21.04, j = 2
+  ok   S3 gRL in U        min margin/(dX+dY) =     0.02084  at unit -3, path LLLLLLLLLLLLLLLLLLLLLLLLRRRRRRRRRRRRRRRRRRRRRRRRR (len 49), r = 0.03994, j = -1
+  ok   S3 gRR in U        min margin/(dX+dY) =    2.757e-5  at unit -2, path LLLLLLLLLLLLLLLLLLLLLLLLRRRRRRRRRRRRRRRRRRRRRRRRR (len 49), r = 0.03994, j = 0
+  ok   S4 gLL out U_R     min margin/(dX+dY) =     0.05864  at unit -3, path RRRRRRRRRRRRRRRRRRRRRRRRLLLLLLLLLLLLLLLLLLLLL (len 45), r = 21.04, j = 1
+  ok   S4 gLR out U_R     min margin/(dX+dY) =     0.01288  at unit -3, path LLLLLLLLLLLLLLLLLLLLLLLLRRRRRRRRRRRRRRRRRRRRRRRRR (len 49), r = 0.03994, j = -1
+  ok   S4 gRL out U_L     min margin/(dX+dY) =    0.005312  at unit -3, path RRRRRRRRRRRRRRRRRRRRRRRRLLLLLLLLLLLLLLLLLLLLL (len 45), r = 21.04, j = 1
+  ok   S4 gRR out U_L     min margin/(dX+dY) =     0.03998  at unit -2, path LLLLLLLLLLLLLLLLLLLLLLLLRRRRRRRRRRRRRRRRRRRRRRRRR (len 49), r = 0.03994, j = 0
+== T1b: S3 along the corners. g_RR, r -> 0 with j <= -3 (L^(q+e) R^q); g_LL, r -> inf with j >= 4 (R^(q+e) L^q)
+   (L10 12.4: margin ~ a2 r^2 for g_RR; mirror for g_LL). margin normalised by dX + dY
+  unit -1 L^7 R^4: S3 gRR in U, j = -3, r = 0.2424, margin = 0.0007689, margin/r^2 = 0.01308
+  unit -1 R^8 L^4: S3 gLL in U, j = 4, r = 4.111, margin = 0.0008137, margin/r^-2 = 0.01375
+  unit -1 L^11 R^8: S3 gRR in U, j = -3, r = 0.1237, margin = 0.0002392, margin/r^2 = 0.01563
+  unit -1 R^12 L^8: S3 gLL in U, j = 4, r = 8.077, margin = 0.0002518, margin/r^-2 = 0.01643
+  unit -1 L^19 R^16: S3 gRR in U, j = -3, r = 0.06231, margin = 6.674e-5, margin/r^2 = 0.01719
+  unit -1 R^20 L^16: S3 gLL in U, j = 4, r = 16.05, margin = 7.017e-5, margin/r^-2 = 0.01807
+  unit -1 L^35 R^32: S3 gRR in U, j = -3, r = 0.03122, margin = 1.761e-5, margin/r^2 = 0.01806
+  unit -1 R^36 L^32: S3 gLL in U, j = 4, r = 32.03, margin = 1.85e-5, margin/r^-2 = 0.01898
+  unit -1 L^67 R^64: S3 gRR in U, j = -3, r = 0.01562, margin = 0.00465, margin/r^2 = 19.06
+  unit -1 R^68 L^64: S3 gLL in U, j = 4, r = 64.01, margin = 0.006448, margin/r^-2 = 26.42
+  unit -1 L^10 R^4: S3 gRR in U, j = -6, r = 0.2444, margin = 0.0008712, margin/r^2 = 0.01458
+  unit -1 R^11 L^4: S3 gLL in U, j = 7, r = 4.083, margin = 0.0008756, margin/r^-2 = 0.0146
+  unit -1 L^14 R^8: S3 gRR in U, j = -6, r = 0.124, margin = 0.0002678, margin/r^2 = 0.01743
+  unit -1 R^15 L^8: S3 gLL in U, j = 7, r = 8.063, margin = 0.0002685, margin/r^-2 = 0.01746
+  unit -1 L^22 R^16: S3 gRR in U, j = -6, r = 0.06233, margin = 7.444e-5, margin/r^2 = 0.01916
+  unit -1 R^23 L^16: S3 gLL in U, j = 7, r = 16.04, margin = 7.459e-5, margin/r^-2 = 0.0192
+  unit -1 L^38 R^32: S3 gRR in U, j = -6, r = 0.03122, margin = 1.961e-5, margin/r^2 = 0.02012
+  unit -1 R^39 L^32: S3 gLL in U, j = 7, r = 32.02, margin = 1.965e-5, margin/r^-2 = 0.02015
+  unit -1 L^70 R^64: S3 gRR in U, j = -6, r = 0.01562, margin = 0.00868, margin/r^2 = 35.57
+  unit -1 R^71 L^64: S3 gLL in U, j = 7, r = 64.01, margin = 0.008753, margin/r^-2 = 35.87
+  unit -2 L^7 R^4: S3 gRR in U, j = -4, r = 0.2424, margin = 0.0008307, margin/r^2 = 0.01413
+  unit -2 R^8 L^4: S3 gLL in U, j = 3, r = 4.111, margin = 0.0004623, margin/r^-2 = 0.007814
+  unit -2 L^11 R^8: S3 gRR in U, j = -4, r = 0.1237, margin = 0.000258, margin/r^2 = 0.01686
+  unit -2 R^12 L^8: S3 gLL in U, j = 3, r = 8.077, margin = 0.0002209, margin/r^-2 = 0.01441
+  unit -2 L^19 R^16: S3 gRR in U, j = -4, r = 0.06231, margin = 7.196e-5, margin/r^2 = 0.01854
+  unit -2 R^20 L^16: S3 gLL in U, j = 3, r = 16.05, margin = 6.161e-5, margin/r^-2 = 0.01587
+  unit -2 L^35 R^32: S3 gRR in U, j = -4, r = 0.03122, margin = 1.897e-5, margin/r^2 = 0.01946
+  unit -2 R^36 L^32: S3 gLL in U, j = 3, r = 32.03, margin = 1.625e-5, margin/r^-2 = 0.01667
+  unit -2 L^67 R^64: S3 gRR in U, j = -4, r = 0.01562, margin = 0.007404, margin/r^2 = 30.34
+  unit -2 R^68 L^64: S3 gLL in U, j = 3, r = 64.01, margin = 0.001927, margin/r^-2 = 7.898
+  unit -2 L^10 R^4: S3 gRR in U, j = -7, r = 0.2444, margin = 0.0008738, margin/r^2 = 0.01462
+  unit -2 R^11 L^4: S3 gLL in U, j = 6, r = 4.083, margin = 0.0008713, margin/r^-2 = 0.01453
+  unit -2 L^14 R^8: S3 gRR in U, j = -7, r = 0.124, margin = 0.0002686, margin/r^2 = 0.01748
+  unit -2 R^15 L^8: S3 gLL in U, j = 6, r = 8.063, margin = 0.0002673, margin/r^-2 = 0.01737
+  unit -2 L^22 R^16: S3 gRR in U, j = -7, r = 0.06233, margin = 7.465e-5, margin/r^2 = 0.01921
+  unit -2 R^23 L^16: S3 gLL in U, j = 6, r = 16.04, margin = 7.424e-5, margin/r^-2 = 0.0191
+  unit -2 L^38 R^32: S3 gRR in U, j = -7, r = 0.03122, margin = 1.967e-5, margin/r^2 = 0.02017
+  unit -2 R^39 L^32: S3 gLL in U, j = 6, r = 32.02, margin = 1.956e-5, margin/r^-2 = 0.02006
+  unit -2 L^70 R^64: S3 gRR in U, j = -7, r = 0.01562, margin = 0.008791, margin/r^2 = 36.02
+  unit -2 R^71 L^64: S3 gLL in U, j = 6, r = 64.01, margin = 0.008568, margin/r^-2 = 35.11
+== T2: (II) contact distinctness, depth 8
+  ok   unit -1, seam-Y: 511 contacts pairwise distinct, min dist/scale = 0.05248 (('LLLRRR', 'LLLRRRRR'))
+  ok   unit -1, seam-P: 511 contacts pairwise distinct, min dist/scale = 0.3079 (('LLRRR', 'LRLLLLL'))
+  ok   unit -1, top wall: 511 contacts distinct, min dist/scale = 0.2353
+  ok   unit -1, left wall: 511 contacts distinct, min dist/scale = 0.2353
+  ok   unit -2, seam-Y: 511 contacts pairwise distinct, min dist/scale = 0.05184 (('LLRRR', 'LLRRRRR'))
+  ok   unit -2, seam-P: 511 contacts pairwise distinct, min dist/scale = 0.2866 (('LRLRRR', 'LRRLLLLL'))
+  ok   unit -2, top wall: 511 contacts distinct, min dist/scale = 0.2353
+  ok   unit -2, left wall: 511 contacts distinct, min dist/scale = 0.2353
+  ok   unit -5, seam-Y: 511 contacts pairwise distinct, min dist/scale = 0.03933 (('LRRRRR', 'LRRRRRRR'))
+  ok   unit -5, seam-P: 511 contacts pairwise distinct, min dist/scale = 0.3228 (('RRRRLRRR', 'RRRRRLLL'))
+  ok   unit -5, top wall: 511 contacts distinct, min dist/scale = 0.2353
+  ok   unit -5, left wall: 511 contacts distinct, min dist/scale = 0.2353
+  ok   seam-Y vs top wall: 3 coincidences (all at root contacts z_(n,n+1)), otherwise min dist/scale = 0.07881 ('Y-1RR', 'W-1')
+  ok   seam-P vs left wall: 3 coincidences (all at root contacts z_(n,n+1)), otherwise min dist/scale = 0.4039 ('P-3L', 'L-3')
+  ok   seam-Y vs seam-P: 0 coincidences (all at root contacts z_(n,n+1)), otherwise min dist/scale = 0.4556 ('Y-3LLLRRRR', 'P-3LLLRRRR')
+  ok   top vs left wall: 0 coincidences (all at root contacts z_(n,n+1)), otherwise min dist/scale = 0.854 ('W-3', 'L-3')
+== T3: FI-Y sanity (depth 7): octagons simple; child octagon / hexagon vertices in the closed parent octagon
+  ok   765 octagons, 0 not simple
+  ok   child/hexagon vertices inside the parent octagon: min signed dist/(dX+dY) = -8.633e-118
+== T3b: FI-Y at polygon level (depth 6): no proper edge crossings child/parent; Z, U_L, U_R pairwise: no proper
+   edge crossings and no vertex strictly inside another piece (=> interiors disjoint for simple polygons)
+  ok   381 nodes: 0 proper crossings (child vs parent, and among Z, U_L, U_R)
+  ok   381 nodes: 0 vertices strictly inside another piece among Z, U_L, U_R
+== T4: unit-interval cone facts at real q_n (yside_hex Part 4, yunit_contacts), k = 0..60
+  ok   (a) U(I_n) vertices in the closed cone at S(-n-1): min 0.0 (0 = vertex S(a))
+  ok   (b) U(I_(n+1)) edges (51 samples each) outside the open cone at S(-n-1): min -2.035e-121
+  ok   root contacts of I_n: strictly inside open cone at S(-n-1), strictly outside closed cone at S(-n): min 0.01639
+RESULT: ALL OK [88s]

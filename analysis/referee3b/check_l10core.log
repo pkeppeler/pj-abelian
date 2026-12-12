@@ -1,0 +1,8 @@
+contacts, 381 nodes on [-3,0] to depth 6: max |l10core critical point - L10 2.1 closed form|/(dX+dY): P 2.38e-11, Y 2.26e-11
+n =  -6: top touch argmin Y_n(., 0) = 0.011670204475174, closed form w_n = 0.011670204475174 (diff 1.2e-17); left touch argmin P_n(0, .) = 0.011675749025307, v_n = 0.011675749025307 (diff 1.2e-17); min values 0.0e+00, 1.4e-20
+n =  -5: top touch argmin Y_n(., 0) = 0.022434114348290, closed form w_n = 0.022434114348290 (diff 2.1e-17); left touch argmin P_n(0, .) = 0.022465470804430, v_n = 0.022465470804430 (diff 1.7e-17); min values 0.0e+00, 0.0e+00
+n =  -4: top touch argmin Y_n(., 0) = 0.043087397506820, closed form w_n = 0.043087397506820 (diff 2.8e-17); left touch argmin P_n(0, .) = 0.043264729719202, v_n = 0.043264729719202 (diff 3.5e-17); min values 0.0e+00, 1.1e-19
+n =  -3: top touch argmin Y_n(., 0) = 0.082535963592105, closed form w_n = 0.082535963592105 (diff 5.6e-17); left touch argmin P_n(0, .) = 0.083538842023499, v_n = 0.083538842023499 (diff 5.6e-17); min values 8.7e-19, 8.7e-19
+n =  -2: top touch argmin Y_n(., 0) = 0.156864013782718, closed form w_n = 0.156864013782718 (diff 8.3e-17); left touch argmin P_n(0, .) = 0.162535657612395, v_n = 0.162535657612395 (diff 8.3e-17); min values 0.0e+00, 0.0e+00
+n =  -1: top touch argmin Y_n(., 0) = 0.291101543762584, closed form w_n = 0.291101543762584 (diff 1.1e-16); left touch argmin P_n(0, .) = 0.323176761180507, v_n = 0.323176761180507 (diff 1.7e-16); min values 6.9e-18, 2.1e-17
+n =   0: top touch argmin Y_n(., 0) = 0.500000000000000, closed form w_n = 0.500000000000000 (diff 5.6e-17); left touch argmin P_n(0, .) = 0.681397069933024, v_n = 0.681397069933024 (diff 0.0e+00); min values -4.2e-17, -5.6e-17
