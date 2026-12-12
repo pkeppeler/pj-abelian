@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 225 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 240 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -186,6 +186,29 @@ statement (d), and sharpness (e).
 | **`T_angles`** | every angle of `T(r)` has cosine in `[5/13, 3/5]` (angles in `[53.13°, 67.38°]`) for all `r > 0`: uniformly acute |
 
 | `zYx`, `zYy`, `E_y*_eq`, `contact_defects_Y`, **`contact_triangle_Y_tau`** (`ContactY.lean`) | Y side: `z_am - z_ab = c Λ_Y (-(2r+1), -2)`, `z_mb - z_ab = c Λ_Y (-(r+2), 2r)` at tau (coordinate swap of `T(r)`) |
+
+### L10 Theorem 4, the invariant Q and `Λ_Y ≠ 0` (`SandpileL8/Lambda.lean`): proved
+
+| theorem | content |
+|---|---|
+| `Q_left`, `Q_right` | `Q = ρ(r+t)/(rt+1)`: `Q(left) = Q/t^2`, `Q(right) = t^2 Q` for every `t > 1` |
+| `Q_node` | on the Stern-Brocot tree: `Q(node) · tau^(2 #left) = Q(root) · tau^(2 #right)` |
+| `lam_ratio` | `Λ_Y = dX(rt+1)(1-Q)`, `Λ_P = dX(rt+1)(1+Q)` |
+| `rho0_eq`, `rho0_mem` | `ρ0 = Y0(1-μ)/(X0(1-λ)) = 2 + tau - tau^2`; `tau^{-2} < ρ0 < 1` |
+| `unit_rho` | on the unit interval `[-n-1, -n]`: `Q · tau^(2n) = ρ0` |
+| **`lamY_ne_zero`** | from a unit interval, every node has `Q ≠ 1`, hence `Λ_Y ≠ 0` |
+
+### L10 Theorem 5, the LPS hexagon (`SandpileL8/Hexagon.lean`): proved, with the LPS tangent rule as a DEFINITION
+
+Definition (from LPS Thm 5.5, not derived here): the tangent of piece i at its contact with j has direction
+`halfDir(C_j - C_i)`, with `C = (A - B, 2C)` and `halfDir(p,q) = (|(p,q)| + p, q)`.
+
+| theorem | content |
+|---|---|
+| `halfDir_ford` | for Farey neighbours the tangent direction is `(2/k_j^2, ±2/(k_i k_j))`: rational |
+| `apex_a`, `apex_m`, `apex_b` | in Theorem 2's frame (scale `s`): `c_a = s(-1,-r)`, `c_m = s(r-1,-2(r+1))`, `c_b = s(r,-1)` lie on both end tangents of their piece |
+| `right_angles` | the two tangents at each contact are perpendicular |
+| `hexagon_area` | shoelace: `area H(r) = 3(r^2+r+1) = (3/2) area T(r)` |
 
 ### L10 Theorem 3, the wall family (`SandpileL8/Wall.lean`): proved
 

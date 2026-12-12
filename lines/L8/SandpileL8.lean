@@ -12,3 +12,5 @@ import SandpileL8.Contact
 import SandpileL8.Wall
 import SandpileL8.ContactY
 import SandpileL8.LeastAction
+import SandpileL8.Lambda
+import SandpileL8.Hexagon
