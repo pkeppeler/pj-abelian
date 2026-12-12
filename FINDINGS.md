@@ -53,6 +53,22 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 16:00Z (L5 6eac173, L2 160fe0d): pinch, more squares, mode ratios at every level
+
+* (Measured, L5) Pinch at W = 2400: pillar death and band birth at the same H (3272); the "none" state is both the dead
+  pillar (xiL = 1/2) and the zero-height band. W = 1200: ~2-row gap. So death = birth in the limit (continuum reason:
+  the pillar family at xiL = 1/2 satisfies the band's centre conditions).
+* (Measured, L5) 31 verified squares (incl. 16 consecutive widths 2400-2431), parity-aware fit:
+  x0 = 0.291546 +- 0.000056 (W >= 1000) -> rho* = 1.36283 +- 0.00006; model 1/(2 tau) = 0.2915782 within 0.6 sigma
+  (1.1 sigma for W >= 2000). A third independent route to the switch ratio, agreeing with caps and beta.
+* (Measured, L5) Mode ratios at every wall level c = -1, -2, -3 and every rho in [1, 1.35] (W = 4800): symmetric
+  S_+/int S_+ = 0.579-0.583 (model 1/tau = 0.583158), antisymmetric ~1.71 at c = -1 (model tau), rho-independent.
+  Constant tau at integer levels and decoupling of the two corner modes, both directly in the data.
+* (L5, D) Compact two-mode form: xiL = [(1+rho)/tau + tau(rho-1)]/4, etaT = [(1+rho)/tau - tau(rho-1)]/4, linear in
+  rho; death xiL = 1/2 gives rho* = (tau^2 + 2 tau - 1)/(tau^2 + 1).
+* (L2) Old-pairing data restored under data/v1 with a header note in seam_points.json; exact-contact re-run
+  (W = 7200, q <= 8, 90-min cap) in progress.
+
 ## 2026-12-12 (L2): theta_X excess on [-1, 0] was the same pairing artefact; last data tension closed
 
 * (Measured, L2) theta_X decomposition under both sub-piece conventions (W = 2400, 2880, 4800, 7200).
