@@ -1,0 +1,4 @@
+=== depth 12 ===
+P: 4095 contact triangles; overlapping pairs 0; meeting the seam 0; min area 2.91e-11
+Y: 4095 contact triangles; overlapping pairs 0; meeting the seam 0; min area 3.27e-12
+Y side: Lam_Y < 0 at 1872 of 4095 nodes; min |Lam_Y|/Lam_P = 1.272e-01
