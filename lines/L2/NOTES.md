@@ -14,7 +14,8 @@ can exist, 1-5 cells apart. This sets the real resolution: ~1e-4 to 7e-4 for q <
 | Centre S_xi(0) = 1/2, int S_eta = 1/2 | exact for the symmetric pairing; h^2 + beta^2 = 1/2 to ~1e-4 | 3 |
 | beta = S_eta(0) | exact-contact 0.18866-0.18900 (W = 2000-7200), 0.18891 +- 0.00008 for 2400-7200; matches L1 to the cell. Earlier plateau 0.18864 **withdrawn** (wrong sub-pieces) | 10 |
 | Baseline beta 0.188939 | **not excluded** by these data | 10 |
-| Baseline tau = 1.7148 (interval shape) | consistent: exact-contact theta_X[-1,0] = 0.6306 +- 0.0019 (model 0.63165), I_X/X = 1.713-1.714 +- 0.003 (tau 1.7148). The earlier "tau_X = 1.722, W-stable" was a pairing artefact: **withdrawn** | 2, 11 |
+| Baseline tau = 1.7148 (interval shape) | **consistent**: at 7200 with the final pairing rule (sec. 12) theta_X[-1,0] = 0.63213 (model 0.63165), theta_Y = 0.36836 (0.36835), I_X/X = 1.7144 at c=0 and 1.7153 at c=-1 (tau 1.7148). The earlier "tau_X = 1.722, W-stable" was a pairing artefact: **withdrawn** | 2, 11, 12 |
+| L7's thin intervals (spans 20-85 cells) | **unresolved**: theta there moves by up to 0.56 when the pairing changes; 3 of 43 stay outside [0,1] | 12 |
 | Constant tau on other intervals | consistent within +-0.02-0.1 where measurable (k_a k_b <= 4) | 2 |
 | Mediant split sigma(r) | consistent with all 48 seam points on [-1,0] at noise level (rms 0.003 / 0.005); q = 13-16 points within 0.0025 | 4, 8 |
 | X/Y separation of the Farey law | consistent at ~1% (cannot test better) | 2 |
@@ -27,10 +28,9 @@ can exist, 1-5 cells apart. This sets the real resolution: ~1e-4 to 7e-4 for q <
 ~1e-4, and tau_X vs tau_Y on [-1,0]. Interval shapes with k_a k_b > ~4. Deciding these needs larger W, or a
 convention-free observable such as the cap row count (L1's W = 14400 test).
 
-**Caveat on sections 2-9.** Sections 2-9 were written with the largest-component pairing. Their low-q seam points
-(c = 0, -1, -2, -1/2, -1/3, ...) carry 1-5 cell errors from that, which is relevant only to the 1e-3-level claims (all now
-withdrawn or downgraded above). The q <= 12 re-measurement with exact-contact pairing was started (data/seam_W*.json being
-overwritten; old files in data/v1/) but had not finished at the time of writing; seam_points.json is still the old pairing.
+**Caveat on sections 2-9.** Sections 2-9 were written with the old pairing (largest sub-piece of each Hessian class). Those seam
+points carry 1-24 cell ambiguity (sec. 12), which matters only for the 1e-3-level claims (all now withdrawn or downgraded above).
+seam_points.json keeps the old pairing, with a header note saying so. seam_points_exact.json holds W = 7200, q <= 8 with the final rule.
 
 ## 0. Method: exact Ford-piece fits (new, replaces the box-filter + least-squares fits of legacy/agentA)
 
@@ -245,3 +245,22 @@ Model: X(0) .688939, theta_X .631650, tau 1.714806.
 The excess lived in the endpoints: the old convention put X(0) 1-2 cells low in a consistent way. At 7200, c = -1: the
 largest pair has gap*L^2 = 13, and the exact contact (2237/1522-cell fragments) sits 5 cells away. With exact contacts,
 theta_X and I_X/X scatter by +-0.002-0.004 around the model values.
+
+## 12. Exact-contact seam points at W = 7200, q <= 8  [seam_points_exact.json, data/seam_W7200_exact.json, data/exact_report.txt]
+
+The final pairing rule has three conditions:
+* Consider sub-pieces with >= max(100, 3q^2+20) cells, from the 6 largest anchor components per Hessian class.
+* Keep only P/Y pairs whose contact point lies within 3 cells of both pieces' bounding boxes.
+* Among exactly touching pairs (|gap|*L^2 < 1e-3), take the one whose smaller piece is largest.
+Two earlier rules failed. "Smallest |gap|" is arbitrary between exact pairs (gaps ~1e-10): it picked fragment pairs 33-48 cells
+away for -2/5 and -1/5. Without the locality check, the contact point can lie away from both pieces.
+* **Contact multiplicity > 1 for 35 of 41 points** (up to 8 exactly touching pairs). An exact contact is generic, not unique.
+* Shift vs the old seam_points.json: median 2 cells, 24 of 41 shifted >= 1 cell, max 24 (-5/8), 20 (-1/7), 15 (-3/4, -1/8),
+  12 (-11/6). So a seam point at finite W is defined only up to a few cells, and up to ~20 cells for some q = 4-8.
+* [-1,0] at 7200: theta_X = 0.63213 (model 0.631650), theta_Y = 0.36836 (0.368350), I_X/X = 1.71443 (c=0), 1.71528 (c=-1),
+  tau = 1.714806; X(0) = 0.689071, X(-1) = 0.358006. Agreement to 5e-4 in theta_X and 5e-4 in I_X/X. beta(7200) = 0.188932.
+* L7's thin intervals (43 X/Y intervals with spans 20-85 cells at 7200, all with both ends at q <= 8): old / exact theta differ
+  by up to 0.56 (e.g. [-1/7,-1/8] Y: 0.111 -> 0.671, model 0.338; [-2/3,-5/8] Y: 0.000 -> 0.429, model 0.179).
+  With the exact rule, 3 remain outside [0,1]: [-15/8,-13/7] X 1.21 (span 33 cells), [-11/6,-9/5] Y 1.50 (20 cells),
+  [-9/7,-5/4] X 1.00 (21 cells). A few-cell endpoint ambiguity on a 20-80 cell span gives theta errors of 0.1-0.5.
+  **Verdict: unresolved, dominated by the pairing ambiguity. Not evidence against the model.**
