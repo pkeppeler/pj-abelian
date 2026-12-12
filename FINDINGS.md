@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:24Z (L1 715592c, L6 29d2655, L9 8448d76): fourth pre-registered hit; wall-law windows centred on 0; T1 refereed
+
+* (L1, pre-registered 15:36Z) W = 16800 (98 min, 5.1e11 topplings, verified): cap 11449 = the model's prediction.
+  Residual vs model +0.85, vs alternative -0.41 (11448 would have excluded the model's side; 11449 is allowed by both,
+  so this point is consistent, not discriminating). beta 0.188888, offset vs model +0.87 cells, vs alternative -3.64.
+  Fits (32 widths): cap W >= 840 linear + 1/L: **h = 0.681397 +- 0.000021 (model 0.6813971: pull 0.0; alternative
+  -3.5)**; W >= 3000 linear: ratio 1.362798 (pull +0.1). beta W >= 3000: 0.188972 +- 0.000046 (model +0.7,
+  alternative +6.5). W = 19200 running.
+* (L6, numerical) Per-node bisection of the wall-law window on [-1,0]: widths 1.1e-3, 1.0e-4, 9.8e-6, 1.0e-6 at depths
+  2-5, centre/width -0.08, -0.009, 0.000, 0.000; node gap scale shrinks by exactly 1/9 per level and is the same at
+  every node of a level. On [-2,-1] the windows are lopsided by a fixed fraction (centre/width -0.36) but the centre
+  itself shrinks with the width (-1.0e-3, -5.0e-5, -5.2e-6). No drift to a delta* != 0: the infinite wall tree closes
+  only at the integer wall law. Fold structure: along the chain toward each integer wall contact the two tangency roots
+  merge, separation x 1/3 per step (why naive root scans missed roots there); interior nodes are transversal.
+* (L9) An independent referee subagent read secs. 1-3 line by line: no fatal error; fixable gaps (domain of the T4
+  identification, monotone witness tail, closed balls, barrier constant, lattice rounding) fixed in 8448d76. T3 needs
+  from T2 only that the top of supp(u* - b) is eta = h.
+
 ## 2026-12-12 17:23Z (L9 0e6d029, L1 7dbcfb3): convergence proved; the whole question reduces to T2
 
 * **(Proved modulo two textbook citations; L9 NOTES sec. 2, orchestrator checked 2.1-2.7 line by line.)** T1: on the

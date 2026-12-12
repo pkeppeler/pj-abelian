@@ -9,7 +9,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 
 | line | session | branch | status |
 |---|---|---|---|
-| L1 | session_01Vp5YgWmqu1iWStDgT7HPGg | claude/line-L1-large-grids | 7dbcfb3: 31 widths to 14400 (+13200 cap 8995, pre-registered hit); 16800, 19200 running |
+| L1 | session_01Vp5YgWmqu1iWStDgT7HPGg | claude/line-L1-large-grids | 715592c: 32 widths to 16800; pre-registered 10800, 13200, 14400, 16800 all hit; h fit 0.681397 +- 0.000021; 19200 running |
 | L2 | session_01Vp5YgWs3gXEuU9eC9UjXsF | claude/line-L2-seam-geometry | DONE (final 9c10714): verdict table, 71 seam points + 41 exact-contact points at 7200; all claimed deviations withdrawn |
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
