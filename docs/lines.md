@@ -17,10 +17,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 248 theorems merged; now referee 2 issue 6 (centre_closure hypotheses from L10 2.0 moments) |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 92ed2b6 merged (CI 49015339569), 256 theorems: switch_ratio_of_construction hypothesis-free (unit-interval closed-form moments taken as definitions); idle |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | revising PROOF sec. 6 after referee 2 (open list, tags, corner route, issues 3/6/7) |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 709684b: Lemma G written (NOTES sec. 11); correcting gamma_Y wording |
-| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | db4e56d: walls and P side proved for Z; now Y side for Z; then cross-family (alpha)/(beta) |
+| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 665017c: Y side interior-disjointness for Z proved (16 bands); next Y (2), (1a)/(II), alpha_Y/P, beta3, gamma_Y closed |
 
 ---
 
