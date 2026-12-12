@@ -407,10 +407,12 @@ def certify_strict(cands, k, open_edges, box=(F(0), F(1), F(0), F(1)), depth=0):
         S2, W2 = np.meshgrid(Sg, Wg)
         for tst in c[0] + c[1]:
             bp = bpoly(tst, k)
-            if bp is None: return -np.inf if tst in c[0] else m
+            if bp is None:
+                if tst in c[0]: return -np.inf
+                continue
             v = num_eval(red(bp), S2, W2); m = min(m, (v / (np.abs(v).max() + 1e-300)).min())
         return m
-    for c in sorted(cands, key=lambda c: -marg(c))[:3]:
+    for c in sorted(cands, key=lambda c: -marg(c))[:6]:
         if all(strict_ok(tst, k, box, open_edges) for tst in c[0]) and all(nonneg_ok(tst, k, box) for tst in c[1]):
             return 1
     if depth >= 6: return None
