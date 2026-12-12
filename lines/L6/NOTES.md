@@ -593,3 +593,34 @@ Cap corner (0, h) (`ustar/cornerchain.py`): the chain W_{-1/m} accumulates at P_
     approaching the corner geometrically.
   * This is consistent with L9's discrete growth (c - y)^2/2. Positivity on the patches is shown here only at the
     contacts and along the constructed segments, not on full patch polygons (geometry not built).
+
+### 7.9 Toward model-built geometry: gasket pieces confirmed, patch shapes not yet determined
+
+* **Patches meet only at points.** No kinks are allowed (7.1). Two tangent pieces whose Hessian difference is
+  indefinite agree in value and gradient only at their contact point: along the zero lines of the difference the
+  gradients differ. So such patches can share only the contact point, never a boundary segment; segments are possible
+  only across rank-one (PSD) differences (e.g. P_0/band). The tiling is a packing of patches touching at points, with
+  a residual set in between, as in LPS.
+* **Simple triangulation guess fails** (`ustar/tritest.py`, `gasket.py`).
+  * (i) Seam gaps with vertices (z_ab, S(a), S(b)): the new contacts z_am, z_mb are not on the edges; relative
+    distance up to 0.14 (P) and 4.1 (Y). Expected: P_a meets the degenerate seam piece q_a along the whole line
+    xi = S_xi(a) (rank-one difference), not at the point S(a).
+  * (ii) Interior gaps of mutually tangent triples (P_a, P_m, P_b): the gasket piece does exist, with the
+    Descartes-circle Hessian (curvatures 12, 28, 76 for the first triples) and linear part fixed by three
+    tangencies. But its contacts are not on the edges of the contact triangle (edge parameters t up to 1.62, i.e.
+    outside the segment). So patches are not "the triangle of a piece's three contacts".
+* **Gasket pieces vs data** (`ustar/gasketdata.py`, W = 4800, window-60 Hessian match):
+  * P-side curvature 12, (4/3, 3/4, -1/2) in triple (-1, -1/2, 0): one of its two linear-part roots matches the data
+    within 0.244/L on all 322 matched cells (the other root is off by 4.6/L).
+  * Curvature 28, (8/7, 25/28, -9/14) and (8/7, 25/28, -5/14): within 0.18-0.41/L on 27 and 22 cells (several roots
+    close; small patches).
+  * Y-side analogue (25/28, 8/7, -9/14): within 0.11-0.26/L on 5 cells.
+  * Others: no matching cells at this window.
+  * So **the LPS interior fill exists in the identity with the model's values** (orchestrator's step 2, done as a
+    spot check).
+* **Not done: patch shapes**, hence no unfilled-area-per-depth, no Cantor-part segment sums, and no clean model-only
+  residual. Either of these would fix the shapes: LPS's explicit description of patch shapes in an Apollonian
+  triangulation (paper needed), or a numerical route, i.e. the monotone scheme restricted to the model's Hessians,
+  whose solution's patch labels then give the shapes.
+* (b)4, top of supp(u* - b) on the centre column: exactly h = 0.6813970699, since P_0 - b = 1/2 (h - eta)^2 there
+  and the column above is Y_0/P_0 (section 4 and L7).
