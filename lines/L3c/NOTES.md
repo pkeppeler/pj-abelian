@@ -1,5 +1,55 @@
 # L3c: corner renormalisation. Running log
 
+## SUMMARY (final; one page)
+
+**Hypotheses** (everything below is conditional on these):
+* (H1) The brief's exact seam system (sec. 6 of the brief): the two per-coordinate Farey laws on every Farey interval of
+  (-inf, 0], the two wall laws at every integer c <= 0, and the centre conditions S_xi(0) = 1/2, int S_eta = 1/2.
+  These are conjectural input from the earlier analysis, supported by data, not derived here.
+* (H2) Regularity: X = S_xi + S_eta increases in c, so normalised profiles take values in [0,1] (non-degenerate:
+  0 < A1 < 1); X -> 0 at the corner with finite integrals.
+* (H3) For the asymmetric part only: separation (each Farey interval satisfies the X law and the mirrored Y law
+  separately). This is a selection rule, not a consequence of (H1); see caveat.
+
+**Proved** (symbolic identities + elementary inequalities; one bound certified with arb interval arithmetic).
+Scripts: `prove_unique.py`, `prove_wall.py`.
+1. Symmetric corner, interval structure (sec. 8.1). The law at each split factors; exactly one root lies in [0,1]. The node
+   map is r-independent: t = F(t_L, t_R) = (5 t_L t_R + 2 t_L + 2 t_R + 2)/(2 t_L t_R + 2 t_L + 2 t_R + 1), and it contracts
+   (F_L + F_R <= 48/49 on [1,inf)^2; <= 0.1998 on its range [11/7, 5/2)^2, arb-certified). So t = tau at every interval:
+   tau is the real root of 2 tau^3 - tau^2 - 3 tau - 2, and the mediant rule is
+   sigma(r) = tau^2 (r + tau + 1)/((r + tau)(tau^2 + tau + 1)). **Unique.**
+2. Symmetric corner, integer levels (sec. 9). Subtracting consecutive walls, the level ratio ell_n = X(-n-1)/X(-n)
+   obeys ell_{n-1} = psi(ell_n), psi(l) = (3 tau + 2)/(7 tau + 3 - (2 tau - 1) l). psi maps [0,1] into [0.476, 0.568] with
+   0 < psi' <= 0.1098. Every admissible sequence therefore has ell_n = lambda at every level:
+   **lambda = real root of 7 l^3 - 10 l^2 + 11 l - 4 = 0.519959225036774**, and I_X/X = tau at every integer. **Unique.**
+3. Asymmetric mode, given (H3): the cross wall forces I_Y/Y = 1/tau at every integer, and the level ratio is then the unique
+   solution of a linear equation: **mu = 1/(tau^2 + tau + 1) = 0.176823238819** (also the root of 7 mu^3 - 26 mu^2 + 27 mu - 4).
+   The Y self-wall holds identically, so the two-mode superposition is exact for any amplitude.
+   Asymmetry decay mu/lambda = 0.340071 per level.
+4. With the centre conditions: X(0) = (tau+1)/(tau^2+1), **beta = (1 + 2 tau - tau^2)/(2(1 + tau^2)) = 0.188939231**,
+   **switch ratio = 2 sqrt(1/2 - beta^2) = 1.362794140** (orchestrator: real root of 13x^3 + 23x^2 - 21x - 47).
+   This equals the legacy shoot.py baseline, which is therefore the solution of the seam system, not an ansatz.
+
+**Numerical / measured, not proved:**
+* Data agreement (sec. 1, 5): exact integer fits of P_n, Y_n on 19 verified identities (W = 150..7200). (meas - pred) * L stays
+  bounded with no trend for lambda, tau, beta and mu/lambda. 1/L-extrapolated pulls: +0.19, -0.45, +0.35, +0.50.
+  lambda per level at W = 7200: 0.51994, 0.51957, 0.51952, 0.51958 (n = 0..3); pooled 0.519987 +/- 0.00014.
+  Cap slope (W >= 840): ratio 1.36285 +/- 0.00010 vs 1.362794 (pull 0.58).
+* Seam points inside unit intervals: rms 6e-4 (W = 7200), 1.0e-3 (4800), shrinking with W. Consistent, but coarser than
+  the integer-level checks.
+
+**Caveat: branch selection (sec. 8.2).** Without (H3), the per-coordinate laws (H1) are not uniquely solvable.
+* Mechanism: at nodes where rho = dY/dX is near 1 (Delta eta ~ 0, so the eta-law nearly degenerates) there is a
+  second admissible root. On the corner tree this affects 145 of 8191 nodes to depth 12, the shallowest at depth 6.
+  Each switch gives another exact solution, so separation is an extra selection.
+* Effect: children's deviations cancel exactly in ancestors' laws and in the walls, so a switch at depth d moves the
+  root by about kappa^d (kappa = 0.0919). Switching all 145 moves lambda by +4.7e-9, so beta and the ratio move below
+  ~1e-8. **The numbers stand; which branch nature selects (presumably via the full piece geometry) is open but
+  numerically irrelevant.**
+* My earlier claim that separation is an output (coupled.py) was wrong: that test started on the separated branch.
+
+---
+
 Labels: **[M]** measured, **[D]** derived (argument given, checked symbolically or numerically), **[C]** conjectured / not proved.
 
 Units: L = W + 1, xi = X/L from the left wall, eta = Y/L down from the top wall. X = S_xi + S_eta (diagonal),
@@ -308,3 +358,16 @@ e = EX/2 (X-law defect), with (S) EX + rho^2 EY = 0.
 * Not done: an interval proof for the coupled system. It is not true as stated (non-uniqueness). What can be proved
   is that the separated branch is the unique solution on the sub-tree of nodes with rho outside the two-root band,
   plus the bound above on the effect of the others.
+
+
+## 9. Integer-level wall recursion: PROVED (`prove_wall.py`)
+
+Walls at -n and -(n+1), with unit-interval moments a1(ell), a2(ell) of the tau profile (proved, sec. 8.1). Subtracting and
+dividing by X_n^2: q_{n+1} := I_{n+1}/X_{n+1} = g(ell_n) = ((3tau+2) - (2tau+1) ell)/(2(tau+1) ell), and
+q_n = ell_n q_{n+1} + a1 = h(ell_n) = ((5tau+2) - (2tau-1) ell)/(2(tau+1)). Since q_n = g(ell_{n-1}) and g is strictly
+decreasing: ell_{n-1} = psi(ell_n) = (3tau+2)/(7tau+3 - (2tau-1) ell_n). On [0,1], psi is increasing, the denominator is
+>= 5tau + 4 > 0, psi([0,1]) = [0.4762, 0.5682], and psi' <= psi'(1) = (3tau+2)(2tau-1)/(5tau+4)^2 = 0.1098. Every admissible
+sequence (ell_n in (0,1) for all n >= 0) gives ell_0 = psi^N(ell_N), so |ell_0 - lambda| <= 0.1098^N -> 0, and likewise at
+every level. Fixed points of psi: (2tau-1) l^2 - (7tau+3) l + (3tau+2) = 0, lambda = 0.5199592 (the other root 5.655 is
+outside [0,1]). psi'(lambda) = kappa = 0.0919409. Y mode (given separation): I_Y/Y = 1/tau at each integer from the cross
+wall, then 1/tau = m/tau + m + theta_Y (1-m) gives m = mu = 1/(tau^2 + tau + 1) uniquely.
