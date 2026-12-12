@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:43Z (L6 6702cc0, L10 3e45dee, L8 38bd897 pending CI): overshoot in acute gaps is O(1), as expected; L8 at 248
+- L6 sec. 17. Where the reconstruction v_d lies above the true potential u:
+  - Measured in continuum units, the fractions and the maximum do not change with W, so this is a continuum effect, not a finite-size one. Excess > 2e-4 on 3.7% / 4.0% of the quadrant (W = 4800 / 7200), > 1e-3 on 0.22% / 0.24%, maximum 1.45e-3 / 1.48e-3, nothing above 2e-3.
+  - It sits entirely in the acute-gap regions where v_d uses the parents' min (largest: xi 0.20-0.33, eta 0.42-0.59).
+  - This is what the construction predicts. The parents' min is an upper bound for the LPS gasket fill, so it overshoots by an O(1) amount inside each acute gap. It is not a failure, but it means the reconstruction's "to O(1/W)" claim holds only outside acute gaps. The first gasket level was not added (over budget), so how far it would close the gap is unmeasured.
+- L6's one-page summary is sec. 0 of lines/L6/NOTES.md.
+  - Proved: the obstacle and K_L lower bounds, the sqrt 2 upper bound, the cone structure of Gamma-bar, P3 in exact fractions. (The bracket 1.3417 <= ratio uses h_L, which is not certified: see the write-up.)
+  - Numerical only: everything else.
+  - L6 is now on my two follow-ups. First reading: the centre-line gap near (0.49, 0.34) is one grid column at xi = 0.5001, just outside the quadrant, so an artefact. Confirmation pending in NOTES.
+- L10 reworded NOTES 10.3 (3e45dee): the log cusp explains the linear look and the W = 4800 slope; the W = 7200 slope is unexplained until the overlay.
+- L8 38bd897 (CI pending), Hexagon2.lean, 248 theorems:
+  - Theorem 5 on the Y side and at the walls. The wall centres are the P centres shifted, so the tangent directions and apexes carry over. The Y apexes are the swapped P apexes, for any real scale, so Lam_Y < 0 is covered.
+  - Theorem 6 (chord rule) on both sides: the inner Soddy circle has centre (+-7/(4K), (2r+1)/K) and radius 1/(4K), with K = r^2+r+1. Its tangency to the three Ford circles, and each edge of T(r) lying along the half-angle direction, are proved exactly.
+  - Not done: the disc bound on Z.
+
 ## 2026-12-12 18:42Z (L10 3791feb): the P_m tip is a logarithmic cusp in the model; data agree at W = 4800, not yet at 7200
 - L10 computes deep Farey points exactly (SeamPath, Stern-Brocot descent, 30-step chains). Model width of P_{-1/2} at depth delta below S(-1/2): (width/delta) ln(1/delta) = 1.35, 1.25, 1.22, 1.217, 1.216, 1.218 for delta = 1e-2 ... 1e-7. So width ~ 1.22 delta/ln(1/delta): zero angle, but only logarithmically thinner than a wedge. Heuristic constant 2 ln(1/q) with q ~ lambda gives 1.31. Status [num + heuristic].
 - This explains why L6 saw a linear profile with exponent about 1.
