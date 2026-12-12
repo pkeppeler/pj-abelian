@@ -88,7 +88,9 @@ has a striking shape:
 
 The seam system has an exact, numerically unique solution: ratio = real root of 13x^3 + 23x^2 - 21x - 47
 = 1.362794 (tau, lambda, mu, beta in closed form; see FINDINGS.md). Status: derived from the seam
-system; the seam system itself and uniqueness are not yet proved.
+system; the seam system itself and uniqueness are not yet proved. Measurement (28 verified widths to 14400, L1):
+cap ratio 1.362831 +- 0.000052 (linear) / 1.362782 +- 0.000071 (+1/W), beta 0.188940 +- 0.00006 (+1/W); the
+pre-registered cap at W = 14400 (model 9813, alternative 9814) came out 9813.
 
 ## 4. Repository map
 

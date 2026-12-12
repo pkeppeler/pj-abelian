@@ -53,6 +53,26 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 15:50Z (L1 milestone 2, db1eea0): pre-registered cap test at W = 14400 passed by the model
+
+* (Measured, verified) New identities 7801, 8400, 9001, 14400 (14400 x 21600: quarter burning test PASS, 35 min,
+  2.1e11 topplings, ~6 GB). Now 28 verified widths 300-14400.
+* **Pre-registered (commit 1725cbf, 15:45Z; L1's own window predictions in c6d5cb5) vs result:**
+  W = 14400 cap = **9813**. Model h(W+1) = 9812.80, residual +0.20 (model residuals at 22 widths >= 840: mean +0.33,
+  sd 0.31, range [-0.10, 0.91]; z = -0.4). Alternative beta = 0.188671: residual -0.87 (its other residuals: mean -0.04,
+  sd 0.36; z = -2.7). L2's 0.18864: residual -0.99 (z = -2.9). L1's floor-window predictions 7801 -> 5317,
+  8400 -> 5725, 14400 -> 9813/9814 were all met.
+* (Fits, L1, 22 widths >= 840) cap: ratio 1.362831 +- 0.000052 (linear), 1.362782 +- 0.000071 (linear + 1/W).
+  beta (min-gap contacts): 0.188906 +- 0.00004 (linear), 0.188940 +- 0.00006 (linear + 1/W; model 0.188939).
+  W = 14400: beta = 0.188910 (exact P0/Y0 contact at lattice (7200.5, 2719.5)), 0.42 cells below the model;
+  S(-1) = (0.206548, 0.151552), S(-2) = (0.098014, 0.088223).
+* (Measured) All 28 caps are consistent with an exact rounded line floor(aW + b): ratio window [1.3627976, 1.3628655].
+  The model (1.3627941) sits 0.01 cell outside at the binding pair (2880, 9600): either a tiny O(1)-cell wobble or a
+  slope marginally above h; not decisive either way. beta is not an exact rounded line (O(1)-cell excursions).
+* Status: measurement now agrees with the closed form at < 1 sigma on cap, beta and the pre-registered point; the
+  0.1886-0.18867 alternatives are disfavoured at ~2.5-3 sigma. The remaining gap is proof (walls, centre, completeness
+  of the local system; L6 is checking the closed-form u* against the continuum problem).
+
 ## 2026-12-12 (L6 milestone 3, f466d11): integrality relaxation K_L, lower bound ~1.342
 
 * (Proved; orchestrator re-checked the argument) Lemma: if Phi = 0 on the sink and at every site with Phi > B
