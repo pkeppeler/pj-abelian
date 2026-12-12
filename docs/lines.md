@@ -5,6 +5,18 @@ Each line runs in its own cloud session on its own branch, writes only under `li
 The orchestrator merges, synthesises into `FINDINGS.md`, and kills or redirects lines.
 Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C solver`.
 
+## Status
+
+| line | session | branch | status |
+|---|---|---|---|
+| L1 | session_01Vp5YgWmqu1iWStDgT7HPGg | claude/line-L1-large-grids | started 2026-12-12 |
+| L2 | session_01Vp5YgWs3gXEuU9eC9UjXsF | claude/line-L2-seam-geometry | started 2026-12-12 |
+| L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | started 2026-12-12 |
+| L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | started 2026-12-12 |
+| L5 | session_01Vp5YgVW6L2WWM6EokX8DiD | claude/line-L5-pillar | started 2026-12-12 |
+| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | started 2026-12-12 |
+| L4 | local agent | (orchestrator) | started 2026-12-12 |
+
 ---
 
 ## L1: large grids and precise constants  (branch `claude/line-L1-large-grids`)
