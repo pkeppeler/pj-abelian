@@ -343,9 +343,11 @@ mined Secs. 5-7 for the geometry L6 needs.) Summary in my words; page numbers ar
 * **Where a child touches its parents (Remark 5.9, Claim in 7.1, Lemma 7.4).** A child triangle meets each parent at
   one of its own vertices, which lies on the parent's facing boundary curve (the right-angle condition). Lemma 7.4
   gives the child explicitly. With p_i the parents' mutual contacts and v_i perpendicular to p_j - p_k, the child piece
-  is phi_0 = 1/2 x^t B^- x + 1/2 tr(B)|x - X_0|^2 + b.x + c (Hessian B). It touches parent i at y_i = X_0 + t_i v_i with
-  t_i/(v_i.p_j) > 1, i.e. **beyond the parents' contact triangle**, on the ray from X_0 perpendicular to the opposite
-  side. X_0 has trilinear coordinates ((tr A_i - tr B)/tr A_i)^(-1/2). This explains L6's edge parameters > 1.
+  is phi_0 = 1/2 x^t B^- x + (beta/2)|x - X_0|^2 + linear, with beta = 2(tr B - 2) so that the Hessian is B. (The
+  printed lemma writes "tr(B)" for beta and is not consistent about it; rederive before use.) It touches parent i at
+  y_i = X_0 + t_i v_i with t_i/(v_i.p_j) > 1, i.e. **beyond the parents' contact triangle**, on the ray from X_0
+  perpendicular to the opposite side. As printed, X_0 has trilinear coordinates ((tr A_i - tr B)/tr A_i)^(-1/2), with
+  the same notational caveat. This explains L6's edge parameters > 1.
 * **Full measure (Sec. 7.2).** Each child takes a fixed fraction of its gap (4/21 of the parents' contact triangle), so
   the unfilled area at level t is at most (1 - kappa)^t times the initial gap. The fill is C^{1,1} (Thm 7.2).
 * **Scope (p. 6).** LPS cover only fills of acute three-piece gaps from local boundary data. Gaps that involve our seam
