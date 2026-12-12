@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:05Z (L8 3866887 + ab6bdd0, CI green, 172 theorems): band of 2s at H = 2c+3 and the seam theorem in Lean
+
+* (Machine-checked) T4 (iii), e_values: for H >= 2c+2, e = 2 on rows c+2..H-c-1, and on row c+1, e = 2 + v_inf(x, c),
+  which is in {2, 3} with a 3 somewhere. So **the band of 2s exists iff H >= 2c+3**, and at H = 2c+2 the middle rows
+  contain a 3. The write-up's "the band first appears at H = 2c+3" is now a Lean theorem, given Ustar.
+* (Machine-checked, finite depth) L10's Theorem 1 (a)-(c), SandpileL8/SeamCurve.lean: seam_bounds (split ratios in
+  (0, 1-mu)), node_bounds (depth-d increments of X, Y positive and <= kappa^d times the root increment), dS_eta_lt
+  (|dS_eta| < dS_xi at every node), lam_eq (lam = tau^2/(tau^2+tau+1)). Not formalised: the continuous extension.
+* Next in Lean: Ustar = the identity potential. Tier 1: stable, FSC-free, unique. Tier 2: equivalence with the
+  burning test.
+
 ## 2026-12-12 18:04Z (L10 36bb851, milestone 2): seam-gap contact geometry is universal and acute
 
 * (Proved, L10 Theorem 2) For every Farey triple (a, m, b), r = k_b/k_a, on the P side the contact triangle is
