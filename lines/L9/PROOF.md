@@ -142,15 +142,15 @@ Proof chain (L9 NOTES 4.0):
 Construction: L10 NOTES secs. 1-3 and 6. Seam S(c) from the mediant rule with constant tau; Ford families P_c, Y_c;
 wall families; LPS fills of acute gaps; P0, Y0; band. The parameter h of the construction equals the closed form
 (centre closure: [Lean] `centre_closure`, `switch_ratio_of_seam`; L10 sec. 1.1 seeds X0, Y0).
-Hypotheses of `centre_closure` for the construction (referee 2, issue 6) [proved, two lines]: by L10 2.0 the moments are
+Hypotheses of `centre_closure` for the construction (referee 2, issue 6) [**Lean**: L8 f3de583, CI 49026868299: `lam_mul_K`,
+`lam_ratio_eq`, `mu_ratio_eq`, `IX0_eq`, `IY0_eq`, `mu_mul`; written version kept below]: by L10 2.0 the moments are
 exact. On a unit interval (k_a = k_b = 1, r = 1) the mean of X is X(a) + (tau/(tau+1)) dX, and that of Y is
 Y(a) + (1/(1+tau)) dY. With X(-n) = lam^n X0 and Y(-n) = mu^n Y0, summing the geometric series gives
     I_X(0) = X0 (lam/(1 - lam) + tau/(tau + 1)),   I_Y(0) = Y0 (mu/(1 - mu) + 1/(1 + tau)).
 * I_X(0) = tau X0 iff lam/(1 - lam) = tau^2/(tau + 1) iff lam (tau^2 + tau + 1) = tau^2, i.e. lam K = tau^2.
 * tau I_Y(0) = Y0 iff mu/(1 - mu) = 1/(tau(tau + 1)) iff mu (tau^2 + tau + 1) = 1, i.e. mu K = 1.
-Both hold since mu = 1/K and lam = tau^2 mu (L10 1.1). mu K = 1 is [Lean] `mu_mul`. lam K = tau^2 is a polynomial identity
-mod the cubic for Lean's lam = (6 tau^2 - 7 tau - 2)/7, but not yet a named theorem. Numerically both
-ratios are 1 to 2e-16. (L8 asked to formalise these two lines.)
+Both hold since mu = 1/K and lam = tau^2 mu (L10 1.1). Both identities, and the resulting I_X(0) = tau X0,
+tau I_Y(0) = Y0, are now Lean theorems (list above).
 
 **Step D ledger** (state at orchestrator ee845ee). Status words:
 * **Lean**: L8, CI green.
@@ -163,7 +163,7 @@ Paths: "L10" = `lines/L10/NOTES.md`, "L11" = `lines/L11/NOTES.md`, on branch cla
 
 | # | input (one line) | status | where | script / log | commit |
 |---|---|---|---|---|---|
-| D0 | h of the construction = closed form (centre closure; I_X(0) = tau X0, tau I_Y(0) = Y0) | Lean (`centre_closure`, `switch_ratio_of_seam`, `mu_mul`) + written (two lines: lam K = tau^2, mu K = 1) | this sec. above; L10 11.1 (E1) | `lemmaG_checks.py` | 473ece6 |
+| D0 | h of the construction = closed form (centre closure; I_X(0) = tau X0, tau I_Y(0) = Y0) | Lean (`centre_closure`, `switch_ratio_of_seam`, `lam_mul_K`, `lam_ratio_eq`, `mu_ratio_eq`, `IX0_eq`, `IY0_eq`, `mu_mul`; L8 f3de583, CI 49026868299) | this sec. above; L10 11.1 (E1) | `lemmaG_checks.py` | 473ece6 |
 | P1c | u* -> 0 and sup \|Du*\| < inf at the corners | written (outer localisation from G, \|D^2 u*\| <= C(1 + ln 1/r), integrate along rays, Lemma B1) | sec. 4.5; L9 NOTES 4.12 | - | 71ae069 |
 | P1w | u* = 0 on the walls: wall touches dense, each touching piece has min 0; Hessians bounded up to the walls | written | L10 6.6, 6.5 (C1) | - | 6adc4ae |
 | P2a | C^1 at every Farey contact (gap = 0), seam and wall families | written (exact algebra) | L10 4.2 item 2a, 2.0, 3.1 (Thm 3); L7 Lemma 4 | `l10core.py` (cross-check 7e-16) | 6adc4ae |
@@ -172,11 +172,11 @@ Paths: "L10" = `lines/L10/NOTES.md`, "L11" = `lines/L11/NOTES.md`, on branch cla
 | P2w | C^1 up to the walls | written (hexagon version) | L10 3.2, 8 | - | 1892e5f |
 | P2x | d_xi u* = 0 on xi = 1/2; P0 - b = (eta - h)^2/2 on eta = h | written (exact) | L10 4.2 item 2e, 11.1 (E2); L9 NOTES 4.13 | `lemmaG_checks.py` | 473ece6 |
 | P3 | every Hessian on dGamma_3: Ford/wall pieces are packing-circle centres; integer pieces; band; gaskets | written + cited C1(a), C1(e) | L9 NOTES 4.5 (1a), 4.6, 4.9, 4.11; referee `docs/referee_C1.md` | - | - |
-| P4 | Hessian entries <= \|c\| + 3; compacts meet only levels >= -N_K | written; localisation from Lemma G (two-sided) | L10 4.2 item 4, 11.3 (corner) | - | 04dd5f8 |
+| P4 | Hessian entries <= \|c\| + 3; compacts meet only levels >= -N_K | written; outer localisation from Lemma G (the two-sided version is unproved and unused; referee 3a C2) | L10 4.2 item 4, 11.3 (corner) | - | 04dd5f8 |
 | P5 | N' in countably many rectifiable curves: seam (1-Lipschitz graph), Apollonian arcs, walls, eta = h | written (seam: L10 Thm 1); arcs cited C1(b); decomposition from Lemma G | L10 1.2, 6.4 | `seam_curve.py` | - |
 | N0 | \|N'\| = 0 (unfilled area -> 0) | written + cited C1(f) | L10 2.4, 3.2, 8 | `hexagon_area.py` | 1892e5f |
 | P6 | u* = b on h <= eta <= 3/4; P0 > b just above | written (exact) | L10 4.2 item 8 | - | - |
-| T | Lemma T: inside one gap, the arcs are simple and tile the gap as stated (G4) | written | L10 7.4, 9.2 | - | 8fa99e6, 60176f1 |
+| T | Lemma T: inside one gap, the arcs are simple and tile the gap as stated (G4) | written; refereed by referee 3a (`docs/referee_3a.md`, abc801e), fixes in L10 d2f1c69 | L10 7.4, 9.2 | - | 8fa99e6, 60176f1, d2f1c69 |
 | F | fill-level input of T and G: closed fills of distinct triples meet only at shared contacts. Reduction: (I) + (II') + (a) | written | L10 11.5 | - | ce3eb89 |
 | Fa | (a) R cap dZ = the three contacts | written, given C1(b) | L10 11.5 (a) | - | ce3eb89 |
 | FI-W | (I) wall hexagons: closed (1a)/(1b) and in {eta >= Dw/3}, all depths, all r | cert | L11 1.5 (Lemma WZ) | `wall_hex_proof.py` / `.log` | 57ff7e0 |
@@ -198,7 +198,7 @@ Paths: "L10" = `lines/L10/NOTES.md`, "L11" = `lines/L11/NOTES.md`, on branch cla
 | G-b3T | (beta3) top-wall Z strictly below the seam graph, all n | cert | L11 4.1 | `topwall_beta3.py` / `.log` | 52a7fab |
 | G-b3L | (beta3) left-wall Z on the P side, all n | cert (interval arithmetic) | L10 12.1 | `leftwall_beta3.py` | 2625b25 |
 | G-gY | (gamma_Y) seam-Y hexagons of different unit intervals disjoint | cert (cone nesting in FI-Y, contacts in FII-U) | L11 3.7, 4.4 | `yside_hex_proof.py`, `yunit_contacts.py` | 665017c, 8299b02 |
-| G | Lemma G: Q is tiled by gaps, integer patches, P0, Y0, band and corner (sequential cross-cuts, theta-curve theorem); two-sided corner localisation; face fix | written | L10 11.3, 11.4 | `lemmaG_checks.py` (numbers only) | 709684b, 04dd5f8 |
+| G | Lemma G: Q is tiled by gaps, integer patches, P0, Y0, band and corner (sequential cross-cuts, theta-curve theorem); outer corner localisation; face fix | written; refereed by referee 3a (`docs/referee_3a.md`, abc801e), fixes in L10 d2f1c69 | L10 11.3, 11.4 | `lemmaG_checks.py` (numbers only) | 709684b, 04dd5f8, d2f1c69 |
 | L | Lam_Y != 0 (Q = rho_0 tau^{2j} != 1) | Lean (`Lambda.lean`: `Q_left`, `Q_right`, `Q_node`, `rho0_eq`, `rho0_mem`, `lamY_ne_zero`) | L10 7.1 (Thm 4) | `lamY.py` | 8fa99e6 |
 | H | explicit hexagons H(r), right angles, apexes (P, Y, walls) | Lean (`Hexagon.lean`, `Hexagon2.lean`) | L10 Thm 5, sec. 8 | `hexagon_area.py` | 1892e5f |
 | R | convexity of R = Z minus the outer degenerate triangles | written, given C1(b) | L10 10.2 | - | - |
@@ -226,9 +226,9 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
   Thm 3(c) for walls).
 * U_i connected open sets whose closures meet pairwise in single points (the contacts) and which bound the convex gap
   region Z: **only through (G4)**. Our patches are defined as the regions between consecutive fill arcs and seam or
-  wall points. That they are connected, that their closures meet only at contacts, and that each U_i contains the LPS
-  outer region next to Z (the degenerate Apollonian triangle between its arc and the two end tangents, Sec. 7.1) are
-  the tiling statement (G4). They are not implied by the local data; L10 Lemma T (NOTES 9.2) derives them from the
+  wall points. That they are connected and that their closures meet only at contacts are the tiling statement (G4).
+  (Step D does not need "each U_i contains the LPS outer region next to Z": first-order matching on the arcs comes from
+  u_LPS = u_0 on the closed outer triangles and sec. 4.4 (ii)-(iii). Referee 3a, C5.) They are not implied by the local data; L10 Lemma T (NOTES 9.2) derives them from the
   fill-level statement F, the side regions (2) and LPS (A); globally, Lemma G (ledger rows T, F, S-*, G-*).
 * Region: the fill lives in the hexagon Z, not in the contact triangle (orchestrator's correction, confirmed by the referee: LPS
   contradict "gap inside its contact triangle", since the child vertices lie beyond it; LPS Def. 5.7, Thm 7.1,
