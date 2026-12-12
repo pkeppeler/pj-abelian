@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | a6fb65c merged (CI green): 225 theorems; Burns caveat closed (least_action); L10 Thms 2-3 incl. branch selection; next L10 Thm 4 (Q), Thm 5 (hexagons), L11 wall Z-version |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 38bd897 merged (CI 49011624403), 248 theorems: Thm 4 Q invariant, Thm 5 hexagons P/Y/walls, Thm 6 chord rule; waiting for L11 |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | bb52be4: PROOF.md first complete pass (A-D chain, open inputs O1-O4, citations C1-C4); updating for L10 Thm 4 / Lemma T |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 8fa99e6: Lam_Y != 0 proved (invariant Q -> Q tau^+-2); Y side = countably many 1-param families; Lemma T (G2c)+(S) => (G4); Prop K corners, P1a walls proved |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 18488b0: wall (Thm W) and P side certified for contact triangles; redoing both for LPS hexagons Z (L10 Thm 5), then Y side via (r, j) families |
