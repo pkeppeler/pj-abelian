@@ -53,6 +53,17 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 16:50Z (L6 2ccccb9): Y_n reaches the wall at the predicted point (input of the wall laws confirmed)
+
+* (Measured, exact cell detection: Y_n = (1, 2, n) is an integer quadratic) For n = -1, -2, -3 and W = 1200, 2400, 4800,
+  7200, the Y_n patch comes within 7-15 rows of the top wall at the closed-form touch column (agreement <= 7e-4 in xi),
+  and the gap does not grow with L. So the degenerate (0, 2, c) layer is a lattice boundary layer at the touch points,
+  and "Y_n touches the wall" (the input behind the integer wall laws, S2c) holds in the continuum at the predicted
+  points.
+* Remaining open item for "u* is C^1 everywhere": the adjacency structure of the wall Ford pieces next to a Y_n touch
+  point (their Farey-parent tangencies fall outside the domain). Either they meet Y_n / each other on the wall line
+  itself, or the parent assignment differs from the LPS strip picture. L6 is fitting the empirical contact graph.
+
 ## 2026-12-12 16:45Z (L6 72e6509): tangency-only wall family is inconsistent; wall layer open
 
 * (L6, exhaustive branch search, all real roots) The top-wall Ford family W_{p/k} = (1/k^2, 2, p/k) built from tangency
