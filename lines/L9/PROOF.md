@@ -42,8 +42,8 @@ integer v >= 0 on the half-strip {1..W} x {1, 2, ...} with Lap v <= 1, data x(W+
 configuration of the form Lap V (V integer, 0 off G) that passes it.
 * Caveat [cited, C4]: `Burns` asks for *some* legal order in which every site topples exactly once. That this is
   equivalent to "the stabilisation of e + beta topples every site exactly once", and to recurrence in the Markov-chain
-  sense, is Dhar's theorem plus the abelian property (Dhar, PRL 64 (1990); Holroyd-Levine-Meszaros-Peres-Propp-Wilson
-  2008, Lemma 4.2 / Thm 2.?). These are not formalised. The Lean theorem is exactly the statement the burning
+  sense, is Dhar's theorem plus the abelian property (Dhar, PRL 64 (1990); textbook treatment in Holroyd-Levine-Meszaros-Peres-Propp-Wilson
+  2008; exact theorem numbers not checked here). These are not formalised. The Lean theorem is exactly the statement the burning
   algorithm checks.
 
 **Le Borgne-Rossin** Ustar >= B [Lean, `Identity.lean`, `Ustar_ge_B`; written proof L9 NOTES 1.1].
@@ -190,7 +190,7 @@ Checking the hypotheses of Cor. 1.4 (and of Thm 7.1/7.2) for our seam-side and w
 ## 5. What is proved unconditionally along the way
 
 * H_switch(W) = 2c(W) + 3 exactly, and cap_rows = c + 1 [Lean].
-* 1.1814 <= liminf ... : superseded. LPS-free: **liminf c(W)/W >= h_L**, the K_L relaxation's continuum cap
+* LPS-free lower bound: **liminf c(W)/W >= h_L**, the K_L relaxation's continuum cap
   (L9 NOTES 5.1-5.3) [proved modulo C2]. h_L ~ 0.6708 [num]. A certified subsolution would make it a number
   (switch >= ~1.33); not done, method sketched (NOTES 5.4).
 * limsup c(W)/W <= 1/sqrt2 [Lean, `cap_lt_sqrt2`].
