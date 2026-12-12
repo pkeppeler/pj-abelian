@@ -889,3 +889,44 @@ Conclusion: with (C1) and (C2), P1 holds at the corners by Lemma B1 (u* = 0 on t
 or directly (|u*| <= C r^2 ln(1/r) -> 0). Also P4 is irrelevant at the corners (compacts avoid them) and Theorem I's
 hypotheses near the corners reduce to the level-0 annulus. "Exact self-similarity" is not needed: the Y mode breaks it
 by (mu/lam)^n, and only uniform boundedness of the level pictures is used.
+
+### 5.4 K_L subsolution certificate: STOPPED (orchestrator, 18:20Z). The ~1.33 bound is not certified; the method is only sketched.
+
+Goal: a max-type subsolution s for the K_L obstacle problem (Lemma M' mirror), s <= 0 on the walls, with
+top(s - b) as large as possible. This would certify h_L >= top(s - b) and switch ratio >= 2 top(s - b), with no LPS.
+
+Facts established [proved]:
+* The complement of int Gamma_L contains the "staircase" {a >= 2, b >= 0} u {a >= 1, b >= 1} u {a >= 0, b >= 2}
+  (c free), and equals it for b >= 0. Every C^2 piece with Hessian in the staircase is a classical subsolution, and
+  finite maxes are too (Lemma M). All model pieces of u* except LPS gasket pieces are in the staircase (P_c, Y_c,
+  q_c, wall Ford families, integer pieces, band). The gasket pieces, e.g. (4/3, 3/4, +-1/2), are not; necessarily
+  so, since h > h_L.
+* Domain-free pieces cannot work. Each piece is convex along vertical lines (b >= 0), so a piece that is <= 0 on the
+  top and bottom walls and > b near the cap edge is impossible. Global quadratics give top ~ 0.19, and separable or
+  1-D-in-eta pieces give top <= 1/2.
+
+Structure of the discrete K_L solution [num, `kl/kl_discrete.py`, W = 60, 100, full 1 x 1.5 rectangle, Jacobi
+fixed point to 1e-11]: C^{1,1}, four smoothly glued regions in the top-left quadrant, whose boundaries are near-straight
+rays from the corner:
+* side region: dxx = 2, dyy in (0, 1); u = xi^2 + gamma(eta) xi; dxy ~ -2.5 at the wall.
+* P region: dyy = 1, dxx in (1, 2); u = eta^2/2 + p(xi) eta + r(xi).
+* transition: dxx = 1, dyy in (1, 2); u = xi^2/2 + phi(eta) xi + psi(eta).
+* Y region: dyy = 2, dxx in (0, 1); u = eta^2 + alpha(xi) eta.
+All four Hessian types lie in the staircase, and the regions meet tangentially (C^1). A max-type subsolution must
+therefore reproduce these tangency curves almost exactly: each piece's domain must end on a curve where it ties a
+neighbouring piece whose domain continues. That is a free-boundary construction, comparable in size to the K_L
+solve itself.
+
+Attempts [num]: differential-evolution searches over polynomial families with horizontal domain boundaries
+(11 parameters) and with ray domain boundaries (16 parameters, 3 regions, no transition region), checked on a
+321 x 161 grid with margin 2e-3, both plateau at top = 0.455. This is not certified, and it is far below
+h_L ~ 0.67. Diagnosis: no transition region, and too few degrees of freedom to place the tangency curves.
+
+Plan if pursued:
+(i) Take the four region forms with 1-D coefficient functions as splines.
+(ii) Fit them to the discrete U_L at W = 300 (L6's certified run).
+(iii) Lower everything by a small eps relative to b, and set domains as the fitted regions plus overlaps, with
+    explicit tie and strictness checks.
+(iv) Verify the staircase conditions, the wall signs and the (W) condition exactly: univariate polynomial
+    inequalities on segments plus 2-D polynomial checks on boxes by interval arithmetic.
+Expected outcome: a certified bound a few 1e-3 below 0.6708. Effort: substantial.
