@@ -308,3 +308,16 @@ an asymptotic expansion in s at that corner, or replacing S3 for these two grand
 interior statement (e.g. at the great-grandparent).
 Unit intervals for (II): the three contacts of I_n are strictly inside the open 135-degree cone at S(-n-1) and
 strictly outside the closed one at S(-n) [num: margins 0.078, 0.0069]; not yet certified in the script.
+
+## 4. Lemma G items
+
+### 4.1 (beta3), top wall: every top-wall hexagon lies strictly below the seam graph  [proved]  (`topwall_beta3.py`, log)
+
+All top-wall hexagons of [n, n+1] lie in the root container Pi_Z (sec. 1.5). The seam is a strictly 1-Lipschitz graph
+(L10 Thm 1 (d)), so each seam point P gives f(x) >= P_eta - |x - P_xi| (strict off P_xi); a roof segment is below f
+if both endpoints are below one such cone. Normalising [-1-k, -k] by lam^k, every point is affine in
+eps = (mu/lam)^k = tau^(-2k); real values eps = 1 or eps in (0, tau^-2]. Seam points: Farey points of the unit interval
+to depth 5 (33 points, exact in Q(tau)), plus those of the next unit interval for k >= 1. Each of the 4 roof segments
+is split into 4 pieces, each certified below one cone: eps = 1 by exact arb signs, eps in [0, tau^-2] by the 1D
+Bernstein certificate plus exact endpoint signs. Smallest numeric margin 0.038 (normalised; Dw = 0.209 at k = 0).
+This covers all n at once, including n -> -inf (eps -> 0). Mutation test: raising z_ab by 0.06 gives 10 failures.
