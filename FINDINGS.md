@@ -62,6 +62,11 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   sd 0.31, range [-0.10, 0.91]; z = -0.4). Alternative beta = 0.188671: residual -0.87 (its other residuals: mean -0.04,
   sd 0.36; z = -2.7). L2's 0.18864: residual -0.99 (z = -2.9). L1's floor-window predictions 7801 -> 5317,
   8400 -> 5725, 14400 -> 9813/9814 were all met.
+* (Orchestrator, independent verification of the decisive point) Unfolded L1's quarter file to the full 14400 x 21600
+  grid with my own script (`analysis/unfold_quarter.py`): cap = 9813 rows. `solver/verify` (full-grid burning test, not
+  L1's quarter code): range ok, burning PASS. `analysis/check_integer_potential.py`: DST-I Poisson solve, round, exact
+  int64 recheck: Lap(R) = e at all 311,040,000 cells, R integer, R = 0 on the sink (max |U - round U| = 0.0195 before
+  rounding; R in [-51847200, -14]). So it is the identity (stable, recurrent, in the class of 0).
 * (Fits, L1, 22 widths >= 840) cap: ratio 1.362831 +- 0.000052 (linear), 1.362782 +- 0.000071 (linear + 1/W).
   beta (min-gap contacts): 0.188906 +- 0.00004 (linear), 0.188940 +- 0.00006 (linear + 1/W; model 0.188939).
   W = 14400: beta = 0.188910 (exact P0/Y0 contact at lattice (7200.5, 2719.5)), 0.42 cells below the model;
