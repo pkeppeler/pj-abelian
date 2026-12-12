@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 19:47Z (orchestrator, side observation, outside the proof): LPS Apollonian curves are de Rham trisection curves; no arc is C^2 with nonzero curvature
+- Context: LPS 1208.4839v2 sec. 8, Problem 2: "Is there a closed-form characterization of Apollonian curves?" Our proof does not touch this. It uses Apollonian curves only through LPS's existence result and strict convexity (Thm 5.5).
+- Observation: LPS sec. 6's recursion is exactly de Rham's trisection corner cutting applied to the tangent polygon (2p1 - c, c, 2p2 - c). The recursion splits at the centroid s of (p1, p2, c), with c1, c2 at 1/3 along p1c and p2c, then recurses.
+  - Proof sketch: at every level each tangent-polygon edge keeps its middle third, with its touch point at the midpoint, and the new edge c1c2 has s at its midpoint.
+  - Numerical check (analysis/apollonian_derham_check.py): 4097 LPS points coincide with the trisection edge midpoints to 4.4e-16.
+  - This matches LPS's own remark that Apollonian curves are Paoletti's "generalized quadratic Bezier curves with constant 1/3".
+- Elementary consequence, written as an argument, not yet refereed:
+  - On every sub-arc of the subdivision, the point whose tangent is parallel to the chord sits at exactly 1/3 of the height of the tangent intersection above the chord. A parabola gives 1/2 on every chord. Any C^2 arc with nonzero curvature gives ratios -> 1/2 on small chords.
+  - So no arc of an Apollonian curve is C^2 with nonzero curvature. Since the curve is strictly convex, no arc is real-analytic, which rules out an elementary closed form (conic, algebraic, analytic).
+  - The natural characterisation is then a de Rham functional equation (two explicit affine maps).
+- Literature status: not checked properly. One web search did not establish whether the trisection curve has a known explicit parametrisation, e.g. via a ?-type singular function. Not pursued unless the user asks.
+
 ## 2026-12-12 19:28Z (L11 665017c, L8 92ed2b6, orchestrator + L10): Y-side interiors proved; the hexagon input reduces to interiors plus contact injectivity
 - L11 665017c, Y side for the hexagons Z, lines/L11/yside_hex_proof.py, NOTES sec. 3.7. Proved for all depths and all j: Y hexagons of distinct triples have disjoint interiors, and no seam point lies inside any Z.
   - Method: octagon containers, 16 bands from 15 exact curves, 2272 relations certified exactly modulo the cubic (11294 Bernstein cells, smallest certified coefficient 12.0). The cone argument across unit intervals is redone for octagons.
