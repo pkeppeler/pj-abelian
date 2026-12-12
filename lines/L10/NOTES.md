@@ -469,3 +469,112 @@ Consequences:
 Proved outright: Theorems 1-3, exact moments, cusp/tangent structure, Proposition K, density of wall touches,
 rectifiability of the seam. Proved given LPS [R, quotes now in hand] plus (G2)/(G4): P2, P4, P5, P1a, (C1)-(C2), area -> 0.
 Numerical only: (G2) at depth 12 with the correct LPS regions; Lam_Y != 0. Open: (G2) and (G4) at all depths.
+
+## 7. Round 3: Lam_Y != 0 (proved), the invariant Q, local structure, the topology lemma
+
+Work split (orchestrator 18:13Z): L11 builds the containment polygons + interval arithmetic for (G2); L10 does
+Lam_Y != 0, the topology (G4), and analytic structure for the Y side.
+
+### 7.1 Theorem 4 (an exact invariant of the tree; Lam_Y never vanishes)  [proved]  (`lamY.py`, `lamY.log`)
+
+Put Q := rho (r + tau)/(r tau + 1) on each Farey interval (rho = dY/dX, r = k_b/k_a). Then
+
+    Q(left child) = Q/tau^2,      Q(right child) = tau^2 Q,
+
+as identities in r, rho and t (sympy; they hold for every t, not only at tau). On the unit interval [-n-1, -n]:
+r = 1, rho = rho_0 (mu/lam)^n = rho_0 tau^{-2n} (lam = tau^2 mu), so Q = rho_0 tau^{-2n}. Hence on every Farey interval
+
+    Q = rho_0 tau^{2j},   j = (#right steps) - (#left steps) - n,   rho_0 = Y0(1 - mu)/(X0(1 - lam)) = 0.774246584668...
+
+and Lam_Y/Lam_P = (1 - Q)/(1 + Q). Interval arithmetic: tau^{-2} < rho_0 < 1 (rho_0 in [0.7742465846680932,
+0.7742465846681030], tau^{-2} = 0.340071...). So Q != 1 for every j: **Lam_Y != 0 at every node**, and uniformly
+|Lam_Y|/Lam_P >= min((1 - rho_0)/(1 + rho_0), (rho_0 tau^2 - 1)/(rho_0 tau^2 + 1)) = 0.127239 (attained at j = 0;
+the depth-12 numerical minimum was 0.127). The Y-side triangle orientation is sign(1 - Q): uniform (Lam_Y > 0) for
+j <= 0, flipped for j >= 1. Numerical check: Q/(rho_0 tau^{2j}) = 1 to 3.5e-9 over depth 10 on [-3, 0].
+Proof of the recursion: with sY/sX = (r tau + tau + 1)(r + tau)/((r tau + 1) tau^2 (r + tau + 1)) and
+(1 - sY)/(1 - sX) = tau^2 (r tau + r + 1)(r + tau)/((r tau + 1)(r tau + r + tau)), the factors (1 + r + tau)/((1 + r) tau + 1)
+and (r + tau + r tau)/(r tau + 1 + r) of Q at the children cancel everything except tau^{-2}, resp. tau^2.
+
+### 7.2 Consequences for the Y-side cover (passed to L11)
+
+* The normalised Y-side configuration at a node is a function of (r, Q) (rho = Q (r tau + 1)/(r + tau)), and Q only
+  takes the discrete values rho_0 tau^{2j}. So the two-parameter (r, rho) cover becomes **countably many one-parameter
+  families r -> config(r, j)**. Since rho is in (Q/tau, Q tau) for all r, |j| large means rho -> 0 (j -> -inf) or
+  rho -> inf (j -> +inf), i.e. small perturbations of the pure X / pure Y modes, which are separable on their own
+  (sec. 5: each pure mode alone has separating directions at every tested r). Hence: pure modes with a uniform margin,
+  plus finitely many j in between, each a one-parameter cover in r. (r and j are not tied: L^k R^k returns to j = 0 with
+  r -> 0, R^k L^k with r -> inf; so every j occurs with r ranging over a dense set.)
+* Negative result: writing (dX, dY) as a nonnegative combination of mode A (pure X), mode B (Q = 1, rho = rho_1(r),
+  the degenerate configuration) and mode C (pure Y) does not help: mode B alone is not separable (its triangle is a
+  point surrounded by the children's hulls: no separating direction for T vs left child at r = 0.1, 1, 8). (`ymodes.py`)
+
+### 7.3 Local structure at Ford-Ford contacts  [num, `local_check.py`]
+
+At a parent-child contact z (parent c, child m), the two fill regions with a corner at z (fill(a, m, b) and the chain
+fill on the other side) occupy two ADJACENT right-angle sectors of the cross formed by the two tangent lines
+l_c, l_m (angles arg(C_m - C_c)/2 and that + pi/2). Two patterns:
+* child-cusp (LPS Remark 5.9): both fills on the child's side of l_c, opposite sides of l_m; the parent's boundary is
+  smooth through z, the child has a cusp along l_m. All P-side and wall contacts (254 + 254 at depth 7).
+* parent-cusp: both fills on the same side of l_m, opposite sides of l_c; the child's boundary is smooth, the parent
+  has a cusp. Occurs only on the Y side: 43 of 254 contacts, and **exactly** at the contacts whose two adjacent gaps have
+  Q on opposite sides of 1 (254 of 254 agree), i.e. where the triangle orientation flips. Not a contradiction with LPS:
+  Remark 5.9 is about pieces inside one triangulation; here the two fills are different triangulations sharing two
+  outer pieces.
+So (H-L'): "the two fill corners at a contact are adjacent sectors" holds everywhere; which piece is cusped is decided by
+sign(1 - Q) on the two sides.
+
+### 7.4 Lemma T (topology: (G2) => (G4))  [proof given here; uses (G2c), (H-L'), (G3), LPS Thm 5.5 / Def 5.6]
+
+Hypotheses.
+(G2c) (closed form of (G2), the statement L11 should certify): the closed fill regions of all Farey triples (one side,
+one family) are pairwise disjoint except that two regions sharing a contact point meet exactly in that point; no fill
+region meets the seam (resp. wall).
+(A) each fill region is compact convex with boundary the union of three simple arcs (Apollonian curves) meeting only at
+the three contacts [R: LPS Thm 5.5, Def 5.6 and the remark after it, Thm 7.1].
+(G3) [proved] fills of the subtree of [a, b] lie within 2.17 (dX + dY) of S(a) (diam hexagon = diam triangle, sec. 6.2).
+(H-L') adjacency of the two fill corners at each contact (sec. 7.3).
+
+Definitions. For Farey neighbours x, y and the chain d_1 = y, d_{j+1} = x (+) d_j (-> x), let alpha_j be the arc of
+fill(x, d_{j+1}, d_j) on x's side, from z_{x d_j} to z_{x d_{j+1}}. Put Gamma_x^{(y)} := closure of union_j alpha_j
+(from z_xy to S(x)). For [a, b] with mediant m: J_ab := Gamma_a^{(b)} u Gamma_b^{(a)} u S([a, b]).
+
+Claims.
+(i) Gamma_x^{(y)} is a simple arc from z_xy to S(x), and Gamma_x^{(y)} = alpha_1 u Gamma_x^{(x (+) y)}.
+    Proof: consecutive alpha_j share exactly z_{x d_{j+1}} (G2c + (A)); non-consecutive ones lie in fills with no
+    common contact, hence are disjoint (G2c); alpha_j lies in a set of diameter <= 4.34 (dX_j + dY_j) -> 0 around
+    S(x) (G3), and S(x) is on no fill (G2c). Concatenating parametrisations on [1 - 2^{1-j}, 1 - 2^{-j}] and sending
+    1 to S(x) gives a continuous injective map of [0, 1]. The recursion is the definition with the first arc split off.
+(ii) J_ab is a Jordan curve. The two Gammas share only the fill(a, m, b), whose a- and b-arcs meet only at z_ab (A); the
+    other fills of the two chains have no common contacts (G2c). The Gammas meet the seam only at S(a), S(b) (G2c);
+    S([a, b]) is a simple arc (Theorem 1).
+(iii) The interior of J_ab is the disjoint union of int fill(a, m, b), int P_m-patch, int G(a, m), int G(m, b), and the
+    three cut arcs A1 = Gamma_m^{(a)} (S(m) to z_am), A2 = Gamma_m^{(b)} (S(m) to z_mb), A3 = arc_m(fill(a, m, b))
+    (z_am to z_mb), minus their endpoints on J_ab; the P_m patch is the Jordan domain bounded by A1 u A2 u A3.
+    Proof: the cut arcs are simple ((i), (A)), have endpoints on J_ab (z_am is the end of alpha_1 of Gamma_a^{(b)},
+    z_mb likewise, S(m) on the seam), and their relative interiors are disjoint from J_ab and from each other (G2c:
+    the fills involved share only the contacts z_am, z_mb; A1, A2 meet only at S(m) by the argument of (ii)). Each open
+    cut arc is connected and misses J_ab, so it lies wholly inside or wholly outside. A1 and A2 lie inside: near S(m)
+    the curve J_ab is the seam alone (the Gammas stay at positive distance from S(m)), and A1, A2 leave S(m) along
+    the vertical tangent on the P side (sec. 2.3), i.e. into the region below the seam, which near S(m) is the inside
+    (J_ab's other parts lie below the seam arc and the inside of J_ab near the seam arc is the side facing them).
+    The theta-curve theorem (a Jordan domain cut by an interior cross-cut is the union of two Jordan domains bounded
+    by the cut and the two complementary boundary arcs) applied to A1, then A2, gives
+    int J_ab = int J_am u int J_mb u int D u (A1 u A2 minus endpoints), with D bounded by
+    alpha_1(a) u A1 u A2 u alpha_1(b). A3 lies in D: the fill(a, m, b) is connected, its interior misses J_ab, A1, A2
+    (G2c), and by (H-L') its corner at z_am is the sector between alpha_1(a) (on J_ab) and A3, adjacent to the sector
+    of the chain fill, which lies in int J_am; so int fill(a, m, b) is not in int J_am, not in int J_mb (same argument at
+    z_mb), and not outside J_ab (it borders alpha_1(a) from the side opposite to P_a's cusp-free side... see the
+    caveat), hence in D. Cutting D by A3 gives fill(a, m, b) and the P_m patch.
+(iv) Iterating (iii), the depth-d residual of G(a, b) (complement of the open fills, open Ford patches, and the
+    depth-d seam gaps) is contained in the countable union of the arcs; intersecting over d with (G3) gives that every
+    point of cl G(a, b) is in an open fill, an open patch, on an arc, or on the seam.
+
+Caveat (honest): the step "int fill(a, m, b) lies in D and not outside J_ab" uses the side of alpha_1(a) on which the
+fill lies, which is local data at z_am and z_ab given by (H-L') and the tangent directions; I have checked it
+numerically as part of `local_check.py` (adjacent sectors) and `lps_regions.py` (fills off the seam), but a clean
+statement needs one more explicit hypothesis that L11 can certify with its polygons: (S) each fill region lies on the
+seam side of the arcs of its outer pieces' chain boundaries (equivalently: fill(a, m, b) is contained in the closed
+region bounded by the polygon z_ab -> chain contacts of a -> S(a) -> seam -> S(b) -> chain contacts of b -> z_ab).
+With (S), (iii) is complete. The Y side is the same with the parent-cusp pattern at the Q-flip contacts: the cut arcs
+then leave S(m) horizontally into the Y side (Y_m's tangent there is horizontal and the patch lies above), and the
+adjacency argument is unchanged.
