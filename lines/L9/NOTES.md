@@ -890,7 +890,7 @@ or directly (|u*| <= C r^2 ln(1/r) -> 0). Also P4 is irrelevant at the corners (
 hypotheses near the corners reduce to the level-0 annulus. "Exact self-similarity" is not needed: the Y mode breaks it
 by (mu/lam)^n, and only uniform boundedness of the level pictures is used.
 
-### 5.4 K_L subsolution certificate: status (attempted, not done)
+### 5.4 K_L subsolution certificate: STOPPED (orchestrator, 18:20Z). The ~1.33 bound is not certified; the method is only sketched.
 
 Goal: a max-type subsolution s for the K_L obstacle problem (Lemma M' mirror), s <= 0 on the walls, with
 top(s - b) as large as possible. This would certify h_L >= top(s - b) and switch ratio >= 2 top(s - b), with no LPS.
