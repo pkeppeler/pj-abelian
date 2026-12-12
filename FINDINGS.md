@@ -53,6 +53,20 @@ Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_po
   If beta stays at 0.18864 +- 0.00005 at 14400 (offset 4 cells), the model as stated fails somewhere (walls, centre, or
   completeness of the local system); if it moves toward 0.1888-0.1889, the model holds.
 
+## 2026-12-12 17:20Z (L1 108caf5): second pre-registered cap hit; beta and cap fits pin the model
+
+* (Measured, verified) 9001 -> 6134, 10800 -> **7360**, 12000 -> 8178. W = 10800 was pre-registered (commit 1725cbf):
+  model 7360, alternative 7361. Hit. (12000: both predicted 8178, neutral.) 13200, 16800, 19200 running (L1 predictions
+  8996 / 11449 / 13084; 8995 or 11448 would also exclude the alternative).
+* (Measured) beta from the min-gap touching P0/Y0 pair: exact contact (gap < 1e-6) at every width >= 3001; contact
+  always at half-integer lattice coordinates, so beta has no sub-cell information. Offsets (0.188939 - beta)(W + 1) in
+  cells stay in [0, 1.6] while W triples (4800 ... 14400: 0.60 0.39 0.15 0.32 0.88 0.05 1.60 0.78 0.33 1.51 0.23 0.96
+  0.41); against the alternative 0.188671 they grow ~linearly to -3.45.
+* (Fits, L1) beta = a + b/L, W >= 3000 (n = 16, all touching): 0.188957 +- 0.000048 (model +0.4 sigma, alternative
+  +6.0); with c/L^2: 0.188918 +- 0.00012. Cap slope h: W >= 3000 linear 0.681394 +- 0.000023 (model -0.1, alternative
+  -3.4); W >= 840 linear + 1/L 0.681393 +- 0.000026.
+* cap - h(W + 1) for the model lies in [-0.10, +0.91] at all 30 widths; for the alternative it drifts to -0.88 at 14400.
+
 ## 2026-12-12 17:15Z (L2 final, 9c10714): exact-contact seam points; L2 stopped
 
 * (Measured) `lines/L2/seam_points_exact.json`: 41 points at W = 7200 (q <= 8) with an exact-contact pairing rule
