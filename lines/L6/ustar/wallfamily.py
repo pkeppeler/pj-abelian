@@ -51,46 +51,47 @@ def angles(z1, z2, z3):
         a.append(np.degrees(np.arccos(np.clip(u @ w / np.linalg.norm(u) / np.linalg.norm(w), -1, 1))))
     return a
 
-report = dict(levels=[], problems=[])
-depth = int(sys.argv[1]) if len(sys.argv) > 1 else 5
-for n in (-1, -2):
-    fa, fb = Yq(n), Yq(n + 1)
-    print("interval [%d, %d]: Y wall contacts xi = %.6f, %.6f; Y/Y contact z = %s" % (n, n + 1, wall_contact(fa), wall_contact(fb), gapz(fa, fb)[1].round(6)))
-    stack = [(fa, fb, 0)]
-    nsol = []; nodes = 0
-    while stack:
-        fa, fb, d = stack.pop()
-        if d >= depth: continue
-        c = Fraction(fa["c"].numerator + fb["c"].numerator, fa["c"].denominator + fb["c"].denominator)
-        k = fa["k"] + fb["k"]
-        sols = solve_child(fa, fb, c, k)
-        xa, xb = wall_contact(fa), wall_contact(fb)
-        za, zb, zab = gapz(fa, fb)[1], None, None
-        good = []
-        for f in sols:
-            xw = wall_contact(f)
-            z1 = gapz(f, fa)[1]; z2 = gapz(f, fb)[1]
-            between = min(xa, xb) < xw < max(xa, xb)
-            below = z1[1] > 0 and z2[1] > 0
-            good.append((between and below, f, xw, z1, z2))
-        ok = [g for g in good if g[0]]
-        nsol.append(len(ok)); nodes += 1
-        if len(ok) != 1:
-            report["problems"].append(dict(c=str(c), n_solutions=len(sols), n_valid=len(ok),
-                                           sols=[(round(g[2], 6), g[3].round(6).tolist(), g[4].round(6).tolist()) for g in good]))
-            if not ok: continue
-        _, f, xw, z1, z2 = ok[0]
-        # triangle: parent-parent contact, and the two child-parent contacts
-        zab = gapz(fa, fb)[1]
-        ang = angles(z1, z2, zab)
-        report["levels"].append(dict(c=str(c), k=k, xi_wall=xw, z_a=z1.tolist(), z_b=z2.tolist(), angles=ang))
-        stack.append((fa, f, d + 1)); stack.append((f, fb, d + 1))
-    print("  nodes %d, unique valid solution at %d, none at %d, several at %d" % (nodes, sum(1 for s in nsol if s == 1), sum(1 for s in nsol if s == 0), sum(1 for s in nsol if s > 1)))
-L_ = report["levels"]
-angs = np.array([l["angles"] for l in L_])
-print("triangles (parent contact + two child contacts): min angle %.2f, max angle %.2f" % (angs.min(), angs.max()))
-print("problems:", len(report["problems"]))
-for p in report["problems"][:8]: print("  ", p)
-for l in sorted(L_, key=lambda l: float(Fraction(l["c"])))[:12]:
-    print("  c=%s k=%d wall xi=%.6f z_a=%s z_b=%s" % (l["c"], l["k"], l["xi_wall"], np.round(l["z_a"], 5), np.round(l["z_b"], 5)))
-json.dump(report, open("wallfamily.json", "w"), indent=1, default=float)
+if __name__ == "__main__":
+    report = dict(levels=[], problems=[])
+    depth = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+    for n in (-1, -2):
+        fa, fb = Yq(n), Yq(n + 1)
+        print("interval [%d, %d]: Y wall contacts xi = %.6f, %.6f; Y/Y contact z = %s" % (n, n + 1, wall_contact(fa), wall_contact(fb), gapz(fa, fb)[1].round(6)))
+        stack = [(fa, fb, 0)]
+        nsol = []; nodes = 0
+        while stack:
+            fa, fb, d = stack.pop()
+            if d >= depth: continue
+            c = Fraction(fa["c"].numerator + fb["c"].numerator, fa["c"].denominator + fb["c"].denominator)
+            k = fa["k"] + fb["k"]
+            sols = solve_child(fa, fb, c, k)
+            xa, xb = wall_contact(fa), wall_contact(fb)
+            za, zb, zab = gapz(fa, fb)[1], None, None
+            good = []
+            for f in sols:
+                xw = wall_contact(f)
+                z1 = gapz(f, fa)[1]; z2 = gapz(f, fb)[1]
+                between = min(xa, xb) < xw < max(xa, xb)
+                below = z1[1] > 0 and z2[1] > 0
+                good.append((between and below, f, xw, z1, z2))
+            ok = [g for g in good if g[0]]
+            nsol.append(len(ok)); nodes += 1
+            if len(ok) != 1:
+                report["problems"].append(dict(c=str(c), n_solutions=len(sols), n_valid=len(ok),
+                                               sols=[(round(g[2], 6), g[3].round(6).tolist(), g[4].round(6).tolist()) for g in good]))
+                if not ok: continue
+            _, f, xw, z1, z2 = ok[0]
+            # triangle: parent-parent contact, and the two child-parent contacts
+            zab = gapz(fa, fb)[1]
+            ang = angles(z1, z2, zab)
+            report["levels"].append(dict(c=str(c), k=k, xi_wall=xw, z_a=z1.tolist(), z_b=z2.tolist(), angles=ang))
+            stack.append((fa, f, d + 1)); stack.append((f, fb, d + 1))
+        print("  nodes %d, unique valid solution at %d, none at %d, several at %d" % (nodes, sum(1 for s in nsol if s == 1), sum(1 for s in nsol if s == 0), sum(1 for s in nsol if s > 1)))
+    L_ = report["levels"]
+    angs = np.array([l["angles"] for l in L_])
+    print("triangles (parent contact + two child contacts): min angle %.2f, max angle %.2f" % (angs.min(), angs.max()))
+    print("problems:", len(report["problems"]))
+    for p in report["problems"][:8]: print("  ", p)
+    for l in sorted(L_, key=lambda l: float(Fraction(l["c"])))[:12]:
+        print("  c=%s k=%d wall xi=%.6f z_a=%s z_b=%s" % (l["c"], l["k"], l["xi_wall"], np.round(l["z_a"], 5), np.round(l["z_b"], 5)))
+    json.dump(report, open("wallfamily.json", "w"), indent=1, default=float)
