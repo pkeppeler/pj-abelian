@@ -245,6 +245,17 @@ Hence band-side 2 y0 = H1_birth / W1 >= death ratio, with a 0-2 row 'none' gap (
 At 7200: band 2 y0 = 1.36301 (H1 = 9815.0) vs square-law death 1.36278 (H1 = 9813.4): 1.6 rows. The
 2-5e-4 offset between band-side and square-side values is this O(1 row)/W gap, not a conflict.
 
+W = 4800 pinch (verified, `pinch.py`):
+| H | state | detail |
+|---|---|---|
+| 6480 | pillar w=70 | x0 0.291526 |
+| 6540 | pillar w=2 | XL 2399.5 (law with x0 = 0.291535: 2399.3), YT 906.5 (law 907.2), etaT 0.18881 |
+| 6542 | none | P0 spans, y0 = ec = 0.68142, beta 0.18861 |
+| 6544 | none | y0 = ec = 0.68163 = frozen band y0 (4800 x 7200), beta 0.18840 |
+So death at W = 4800 is in (H1/W1) (1.36242, 1.36284]; band birth >= 6546, i.e. >= 1.36326 (the 'none'
+range is >= 2 rows here). The square-side limit 1.36278 and the model 1.362794 fall inside the death
+interval; the band-side 2 y0 (and so the cap-fit ratio) measures birth, an upper bound.
+
 ## SUMMARY (answers to the L5 tasks)
 
 1. Linearity (M). Corner positions from exact piece vertices, W = 300 ... 4800, rho in [1, 1.36]:
