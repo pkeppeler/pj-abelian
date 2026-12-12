@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:17Z (L6 9be1c27, L5 final 7065db9): wall law forced to depth 5; square regime rigid; L5 stopped
+
+* (L6, numerical) Wall-law window on [-1,0]: depth 3 accepts |delta| <= 1e-5, depth 4 rejects 1e-5 (5 of 6 cases),
+  **depth 5: delta = 0 consistent (31/31 nodes), +-1e-6 rejected** (dies at c = -5/6, min |gap| 1e-7, no sign change).
+  The window shrinks ~10x per level and stays around 0, so the centring concern in the previous entry is answered as
+  far as depth 5 goes (the per-node bisection would still make it sharper).
+  Logical note: forcing is not needed for the proof. If the u* built with this law satisfies the viscosity conditions,
+  uniqueness (T1) makes it the limit whatever other laws might do locally. Forcing is evidence that the law is the
+  only consistent one, i.e. that nothing was fitted.
+* (L6) Scheme residual of the assembled u* (inner scheme, N = 80/160/320): exactly 0 in patch interiors at every N
+  (each piece is an exact fixed point); the data itself: median <= 1e-3 h^2. Patch edges: not a clean test, because the
+  window labelling leaves a ~30-cell unlabelled band at every boundary, so edge stencils mix model and data. A clean edge
+  test needs model-built patch geometry. L6's criterion status: piece Hessians on dGamma_3 verified; C^1 verified at
+  every constructed tangency (seam Farey tree, P/Y, P0/band, top-wall tree); complete tiling (gaskets, left wall)
+  not verified; behaviour at accumulation points not addressed. Directed to the model-built [-1,0] sector next.
+* (L5 final, DONE) Square/pillar regime: pieces Q0 = (1,1,0) pillar, P0 = (2,1,0) and Y0 = (1,2,0) pinned at the wall
+  midpoints and tangent to Q0, then P_n, Y_n wall-touching. The rest is the self-similar corner seam with two decoupled
+  modes of amplitudes (rho+1)/2 and (rho-1)/2, which is why every linear part is affine in rho. Derived, given tau:
+  width rate (1+tau^2)/(2tau), height rate 1+(tau^2-1)/(2tau), square side 1-1/tau, death rho* = (tau^2+2tau-1)/(tau^2+1),
+  pillar top at death = beta. 57 verified squares: tau = 1.71473 +- 0.0002, rho* = 1.36278 +- 0.00004 (0.4 sigma from
+  the closed form; independent of the band data). Pinch at W = 4800: pillar w = 2 at H = 6540, 'none' at 6542 and 6544,
+  band from 6546: death ratio in (1.36242, 1.36284]. Consistent with L9's theorem (2c + 2 = 6544, 'none'; band of 2s
+  from 2c + 3). Not derived by L5: tau itself (it is L3/L3c's object) and exactness of the mode decoupling (data bound
+  < 5e-5 on rho*). Rejected along the way: x0 = 7/24.
+
 ## 2026-12-12 17:16Z (L9 56af23a): switch height = 2c + 2 exactly (proved); cap convergence reduces to uniform convergence
 
 * **(Proved, L9 NOTES sec. 1; orchestrator re-checked every step)** Let v_inf be the least integer v >= 0 on the
