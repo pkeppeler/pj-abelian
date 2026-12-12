@@ -341,3 +341,27 @@ Exact formulas (no root-finding anywhere):
   g_m = g_a - (m - a) xi*_am, contact (xi*_ab, w_b - w_a), seeds w_n = I_eta(n) (`wall.py`, build()).
 For L8: Theorem 1 (a)-(c) and Theorem 3 (a)-(c) are finite algebra (positivity of explicit polynomials, linear
 recursion) and should formalise directly; Theorem 2 needs arithmetic in Q(tau) (identities mod 2t^3 - t^2 - 3t - 2).
+
+## 5. Toward (G2): reduction of the P side to two one-parameter problems  (`seam_modes.py`, `wall_hull.py`)
+
+* For a fixed Stern-Brocot address below [a, b], every subtree contact and seam point is S(a) + dX u + dY v with u, v
+  depending only on the address (all formulas of secs. 1-2 are linear in the endpoint increments). Hence the subtree
+  of [a, b] lies in S(a) + dX H_X(r) + dY H_Y(r) (Minkowski sum), where H_X(r), H_Y(r) are the hulls of the pure modes
+  dY = 0 and dX = 0. Each pure mode is a one-parameter (r) self-similar family, like the wall (children of a pure mode
+  stay pure, since rho -> rho sY/sX or rho (1 - sY)/(1 - sX) keeps 0 and inf fixed).
+* P side: T_ab = dX T_X + dY T_Y vertexwise with T_X, T_Y homothetic (Lam_P > 0 in both modes). So if one direction n
+  separates T(r) from the left-child hull in BOTH modes (and likewise for the right child, and left from right child),
+  it separates them for every (dX, dY) >= 0, and (G2) on the P side follows by induction over the tree (two triangles
+  are separated at their lowest common ancestor). [num] A common separating direction exists at every tested r in
+  {0.02, 0.1, 0.3, 0.7, 1, 1.5, 3, 8, 40}, for T vs left child, T vs right child, and left vs right child (depth-11
+  hulls, normals on a 0.05-degree grid). [open] a proof for all r (needs explicit containment polygons for the pure-mode
+  hulls, as for the wall).
+* Y side: the reduction **fails**: Lam_Y = dX (r tau + 1) - dY (r + tau) has opposite signs in the two modes, so the
+  Y-mode triangle is point-reflected and no common separating direction exists (checked: none at any tested r, for
+  any of the three pairs). The Y side genuinely depends on rho; (G2) there needs a two-parameter argument. This is
+  also where L3c's branch ambiguity lives (rho near 1), so it is the delicate side.
+* Wall (G2'): one parameter only. [num] convex hulls of the two child subtrees (with their wall endpoints) avoid the
+  interior of T(r) and each other at r in {0.01, ..., 100} (`wall_hull.py`). The hulls have vertical tangents at the
+  wall endpoints (the cusps), so a proof needs containment polygons with vertical sides; the constraint at the
+  junction is explicit: the right-side height of the left child's polygon (normalised) must satisfy
+  y_R(1 + r) <= 3(1 + r)/(2(2 + r)) so that its edge from z_am stays below T's bottom edge (slope (r-1)/(2(1+r))).
