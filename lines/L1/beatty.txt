@@ -1,0 +1,4 @@
+cap: W>=0, n=28, widths 300..14400
+   exact floor model FEASIBLE: a in [0.6813988, 0.6814327] (width 3.4e-05); ratio in [1.3627976, 1.3628655]
+beta: W>=0, n=28, widths 300..14400
+   exact floor model INFEASIBLE; min extra slack 0.387 cells at a=0.1888652, b=-1.235

@@ -48,14 +48,17 @@ def main():
     ec = load_any(coarse, Wc, Hc)
     rho = coarse_density_quarter(ec, W, H)
     del ec
-    G = quarter_poisson(rho, W, H)
+    G = quarter_poisson(rho, W, H).astype(np.float32)  # float32 halves memory; abs error ~ |G| * 6e-8 << margin
     del rho
     tg = time.time() - t0
     log(f"guess for {W}x{H} from {Wc}x{Hc} ready in {tg:.0f}s")
     prefix = os.path.join(SCR, f"w{W}_h{H}")
     eq, Uq, info = solve(W, H, G, prefix, margin, log=log)
-    d = G - Uq
-    info.update(guess_seconds=tg, guess_err_max=float(d.max()), guess_err_mean=float(d.mean()), guess_err_min=float(d.min()))
+    mx, mn, sm = -np.inf, np.inf, 0.0
+    for r0 in range(0, G.shape[0], 512):
+        d = G[r0:r0 + 512].astype(np.float64) - Uq[r0:r0 + 512]
+        mx, mn, sm = max(mx, d.max()), min(mn, d.min()), sm + d.sum()
+    info.update(guess_seconds=tg, guess_err_max=float(mx), guess_err_mean=float(sm / G.size), guess_err_min=float(mn))
     del d, G
     if "--compare" in opt:
         f = opt[opt.index("--compare") + 1]

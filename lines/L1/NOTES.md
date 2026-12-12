@@ -68,3 +68,17 @@ domain on Lap(integer U0) (see qid.c), which by symmetry is the full burning tes
 * **Out-of-sample predictions, written before these runs finished** (commit time is the timestamp):
   7801 -> 5317, 8400 -> 5725, 9001 -> 6134, 10800 -> 7360, 12000 -> 8178, 13200 -> 8996,
   14400 -> 9813 or 9814, 16800 -> 11449, 19200 -> 13084.
+
+## 6. W = 14400 and first out-of-sample checks (verified identities)
+
+* 14400x21600 from 7200 (doubling), margin 4320 passed first try: 2.1e11 topplings, 2132 s, peak RSS
+  python 4.1 GB + qid 2.0 GB. cap 9813, beta (exact contact) 2720.5/14401 = 0.188910,
+  S(-1) = (0.206548, 0.151552), S(-2) = (0.098014, 0.088223). On the centre column a 2150-row dyy = 1 segment
+  sits between the contact and the P0 run (P0 tip far below the contact; the touching P0 sub-piece is off-axis).
+* 9600x14400 (from 4800): margin 2880 overshot, 4032 passed; cap 6543, beta 0.188782.
+* Predictions from section 5 vs results: 7801 -> 5317 (got 5317), 8400 -> 5725 (got 5725),
+  14400 -> 9813/9814 (got 9813). 3/3.
+* With 28 widths (300 ... 14400) the exact-floor model is still feasible: ratio in [1.3627976, 1.3628655].
+* OLS (W >= 840, n = 22): cap slope 0.681415 +- 0.000020 (ratio 1.362831 +- 0.000052); with a 1/W term
+  0.681391 +- 0.000031 (ratio 1.362782 +- 0.000071). beta slope 0.188906 +- 0.000041 (lin),
+  0.188940 +- 0.000060 (lin + 1/W) -> ratio(beta) 1.362813 / 1.362794.
