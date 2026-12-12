@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:27Z (L6 sec. 13; L8 206e5e5 pending CI): the explicit construction reproduces the verified identity end to end; Burns caveat closed in Lean
+
+**L6 v_d with exact contact-chain domains** (NOTES sec. 13, `ustar/vdchain4.py`, `vd_chain.png`). Corner-free window xi in [0.2, 0.5], eta in [0.15, 0.7], W = 4800. **Model only:** L10's seam and Ford pieces, both wall families from L6's exact solver, nothing taken from data. Domains: Ford patches = polygons through S(a) and the Farey-neighbour contact chains to depth D; acute contact triangles = min of their parents; wall pieces; depth-d seam gaps = polygon S(a) -> P_a chain -> z_ab -> P_b chain -> S(b) -> seam arc, with min(P_a, P_b, Y_a, Y_b); band on eta >= h. Compared with the verified W = 4800 identity:
+* coverage **99.97%** (the only uncovered bit is the window corner next to the unbuilt [-2, -1] side);
+* min(v - u) = -0.37 against the uniform offset -0.28; **0 undercut cells** (v - u < -1);
+* Lemma M' (W) margin 0.935;
+* top of supp(v - b) on the centre column = **0.68132**, vs h = 0.68140, within grid resolution (1/4800 = 0.0002).
+So on this window the explicit construction, with no fitted inputs, sits on the true potential to within the lattice offset, and puts the cap at h. Caveats: polygon edges are straight between consecutive contacts (exact only up to the acute-gap hexagons); (W) is not certified exactly at domain boundaries; the corners and the [-2, -1] side are outside the window. Negative: L10's (G3) disc is too large as a seam-gap domain (undercut up to 12.6/L); the true gap polygon works.
+
+**L8 206e5e5** (224 theorems, CI pending): `LeastAction.lean` proves least action (every legal sequence that ends stable has the least odometer) and `burns_iff_odometer_one` (Burns s iff stabilising s + beta topples every site exactly once). So the Lean identity theorem uses exactly Dhar's definition, and **the Burns/abelian caveat (C4) is closed**. Next for L8: L10 Thm 4 (Q invariant, Lam_Y != 0), Thm 5 (rational hexagons), then L11's wall theorem.
+
 ## 2026-12-12 18:25Z (L11 18488b0, L10 1892e5f/2c58f28, L9 e8c8e27/bb52be4): P-side separation for triangles; hexagons explicit and rational; integrated proof document
 
 * **L11 task 2: P side, triangle version** (NOTES sec. 2, `pside_proof.py`, `certify.py`). In shear frames each pure mode is wall-like, and the same roof pentagon is invariant in both modes. Common normals are automatic, because T_X and T_Y are positive homothets (rechecked exactly). Child-vs-child separation uses the vertical xi = S_xi(m). Certification is exact mod the tau cubic, plus Bernstein coefficients in arb (200 bits) and exact-rational bisection of s: 190 tests, 294 cells, min certified coefficient 0.857. A mutation test fails as it should, and the cross-check against the real tree (depth 9, 24582 tests) finds 0 violations. **Like Theorem W, this proves disjointness of contact triangles, not of the LPS hexagons Z.** L11 is asked to redo the wall and the P side for Z before starting the Y side. P-vs-Y cross-disjointness is not yet claimed.

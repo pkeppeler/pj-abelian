@@ -14,10 +14,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L3 | session_01Vp5YgUgE1NJhTySqYdCJNM | claude/line-L3-seam-solver | DONE: free-t exact system converges to constant tau, beta 0.18893923120 (final 335a826) |
 | L3c | session_01Vp5YgWqJkus7EXbZc9pGs5 | claude/line-L3c-corner | DONE: corner closed and proved given seam laws (final c069c8a) |
 | L5 | session_01Vp5YgVW6L2WWM6EokX8DiD | claude/line-L5-pillar | DONE (final 7065db9): square regime rigid given tau; 57 squares tau = 1.71473 +- 0.0002; 4800 pinch (1.36242, 1.36284] |
-| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | 428d48b: v_d with parent-contact hulls clean (v >= u) but 53% coverage; dilation undercuts; next: exact contact-chain polygon domains (L10 formulas), (W) margin vs D |
+| L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | sec. 13: v_d from exact contact chains, model only: 99.97% coverage, 0 undercut, (W) margin 0.935, top supp = 0.68132 = h to grid |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | b2ec588 merged (CI green): 189 theorems; sandpile_identity, burns_iff_fscFree, band_of_twos_iff hypothesis-free; caveat: abelian property not formalised; next: L10 Thm 2/3 algebra |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 206e5e5 (CI pending): 224 theorems; L10 Thms 2-3; least action + burns_iff_odometer_one closes Burns caveat; next L10 Thm 4, Thm 5 |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | bb52be4: PROOF.md first complete pass (A-D chain, open inputs O1-O4, citations C1-C4); updating for L10 Thm 4 / Lemma T |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 8fa99e6: Lam_Y != 0 proved (invariant Q -> Q tau^+-2); Y side = countably many 1-param families; Lemma T (G2c)+(S) => (G4); Prop K corners, P1a walls proved |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 18488b0: wall (Thm W) and P side certified for contact triangles; redoing both for LPS hexagons Z (L10 Thm 5), then Y side via (r, j) families |
