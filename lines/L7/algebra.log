@@ -65,5 +65,13 @@
 == Lemma 11: creases. tau^T A tau = s/2 + p.e(2 phi)/2 (s = a + b, p = (a - b, 2c))
   [ok] identity
   [ok] sup over Gamma-bar of tau^T A tau is infinite for oblique tau (A = H(c), c -> +-inf); for tau = e1 it is max a = 2
+== Lemma 12: pillar regime (L5 centre condition int S = (rho/2, 1/2), S(0) = pillar corner)
+  [ok] c = 0 wall law XL^2 + 1/4 = YT^2 + rho^2/4 holds identically (cross wall)
+  [ok] square (rho = 1): central square side 1 - 1/tau
+  [ok] pillar slopes
+  [ok] pillar death at rho* = (tau^2 + 2tau - 1)/(tau^2 + 1)
+  [ok] rho* equals the band-side ratio 2h for every tau
+  [ok] 2(1+t^2)^2 = (1+2t-t^2)^2 + (t^2+2t-1)^2
+    slopes: -1.148981145 1.565824772  square side: 0.4168436263  corner x0 = 1/(2 tau): 0.2915781869
 
 all checks passed

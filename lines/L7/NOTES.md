@@ -42,3 +42,17 @@ unseparated system), linearly proved (kappa = 0.0919), globally numerical.
 
 Not derived (the honest gap): H1 + H2 (which pieces exist and which touch: "tangent circles <=> C^1 contact"),
 H3 (localisation), H0 for the identity, H5 globally.
+
+## 2026-12-12, session 1 (continued, after orchestrator relays)
+
+* Restructured derivation.md as requested: scaling limit (cited Pegden-Smart arXiv:1708.09432 / 1105.0111) ->
+  structural hypotheses S0-S5 -> seam laws derived (Lemmas 3-8) -> proved algebra (L3c) -> both regimes -> pulls.
+* Corrected: "separation not needed" was too strong. L3c (final) showed the unseparated laws have extra exact branches
+  (145/8191 nodes); they move the ratio by < 1e-8. Now hypothesis S5 (selection), numerically irrelevant.
+* `algebra.py` Lemma 12 (44 asserts total): pillar regime from L5's centre condition; square side 1 - 1/tau,
+  slopes -1.1489811 / +1.5658248, death at rho* = (tau^2+2tau-1)/(tau^2+1) = band ratio identically.
+* `envelope_check.py`: betweenness. Per coordinate (xi, eta) it is false even in the model (S_eta not monotone;
+  theta_eta = 1.53 on [-1,0]). In X/Y: 145/188 inside [0,1] at W = 7200; 35 of the 43 outside have spans < 20 cells;
+  8 with spans 20-85 cells are off by up to 0.36 (theta_Y ~ 0 where the model says 0.14-0.21). Open: fit noise vs real.
+* Remaining gap (sec. 10): S2 = tangency <=> contact. Closest theorem: LPS GAFA Cor. 1.4 (Apollonian triangulation in an
+  acute triangle); ours is the degenerate case with one side on a packing line (seam x = 0, walls x = +-2).

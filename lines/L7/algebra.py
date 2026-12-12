@@ -238,4 +238,20 @@ tv = sp.Matrix([sp.cos(ph), sp.sin(ph)]); A = sp.Matrix([[aa, c2], [c2, bb]])
 ok(Z(sp.simplify((tv.T * A * tv)[0] - ((aa + bb) / 2 + ((aa - bb) * sp.cos(2 * ph) + 2 * c2 * sp.sin(2 * ph)) / 2))), "identity")
 ok(sp.limit(((tv.T * H(c2) * tv)[0]).subs(ph, sp.pi / 4), c2, sp.oo) == sp.oo,
    "sup over Gamma-bar of tau^T A tau is infinite for oblique tau (A = H(c), c -> +-inf); for tau = e1 it is max a = 2")
+print("== Lemma 12: pillar regime (L5 centre condition int S = (rho/2, 1/2), S(0) = pillar corner)")
+rho_ = sp.symbols("rho", positive=True)
+X0p = (1 + rho_) / (2 * T)            # I_X = tau X0 with I_X = (rho + 1)/2
+Y0p = T * (rho_ - 1) / 2              # I_Y = Y0 / tau with I_Y = (rho - 1)/2
+XL, YT = (X0p + Y0p) / 2, (X0p - Y0p) / 2
+wallres = sp.simplify(((rho_ / 2)**2 - XL**2) - (sp.Rational(1, 4) - YT**2))   # I_xi^2 - S_xi^2 = I_eta^2 - S_eta^2
+ok(Z(wallres), "c = 0 wall law XL^2 + 1/4 = YT^2 + rho^2/4 holds identically (cross wall)")
+width = 1 - 2 * XL; height = rho_ - 2 * YT
+ok(Z(width.subs(rho_, 1) - (1 - 1 / T)) and Z(height.subs(rho_, 1) - (1 - 1 / T)), "square (rho = 1): central square side 1 - 1/tau")
+ok(Z(sp.diff(width, rho_) + (1 + T**2) / (2 * T)) and Z(sp.diff(height, rho_) - (1 + (T**2 - 1) / (2 * T))), "pillar slopes")
+rstar = sp.solve(width, rho_)[0]
+ok(Z(rstar - (T**2 + 2 * T - 1) / (T**2 + 1)), "pillar death at rho* = (tau^2 + 2tau - 1)/(tau^2 + 1)")
+ok(Z(rstar - 2 * hh), "rho* equals the band-side ratio 2h for every tau")
+ok(Z(2 * (1 + T**2)**2 - (1 + 2 * T - T**2)**2 - (T**2 + 2 * T - 1)**2), "2(1+t^2)^2 = (1+2t-t^2)^2 + (t^2+2t-1)^2")
+print("    slopes:", sp.N(sp.diff(width, rho_).subs(T, tau_n), 10), sp.N(sp.diff(height, rho_).subs(T, tau_n), 10),
+      " square side:", sp.N(1 - 1 / tau_n, 10), " corner x0 = 1/(2 tau):", sp.N(1 / (2 * tau_n), 10))
 print("\nall checks passed")
