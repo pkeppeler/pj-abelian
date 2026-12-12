@@ -10,3 +10,4 @@ max |u_noobst - u_obst| 0.001512845080992864
 {'obst': False, 'res': 2.7755575615628914e-17, 'min_u_minus_band': -6.245004513516506e-17, 'argmin': (np.int64(58), np.int64(77)), 'centre_row_u_minus_band': 1.3322676295501878e-15, 'secs': 57.9}
 {'obst': True, 'res': 5.551115123125783e-17, 'min_u_minus_band': 0.0, 'argmin': (np.int64(54), np.int64(41)), 'centre_row_u_minus_band': 0.0, 'secs': 1.8}
 max |u_noobst - u_obst| 2.4980018054066022e-15
+{'obst': False, 'res': 1.4394863356859133e-09, 'min_u_minus_band': -0.001544022825505531, 'argmin': (np.int64(119), np.int64(79)), 'centre_row_u_minus_band': -0.001544022825505531, 'secs': 1235.4}
