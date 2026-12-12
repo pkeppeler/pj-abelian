@@ -28,12 +28,18 @@ for c in fracs:
     if best is None:
         print(f"  {str(c):>7}: missing P={len(Ps)} Y={len(Ys)}", flush=True); continue
     _, Pq, Yq = best; npairs = len(Ps)*len(Ys)
+    nexact = 0
+    for Pc in Ps:
+        for Yc in Ys:
+            A = Pc["A"] - Yc["A"]; g = Pc["g"] - Yc["g"]; S_ = np.linalg.solve(A, -g)
+            if abs((0.5*S_@A@S_ + g@S_ + Pc["r"] - Yc["r"])*L*L) < 1e-3: nexact += 1
+    rankP = Ps.index(Pq); rankY = Ys.index(Yq)
     A = Pq["A"] - Yq["A"]; g = Pq["g"] - Yq["g"]; S = np.linalg.solve(A, -g)
     gap = 0.5*S@A@S + g@S + Pq["r"] - Yq["r"]
     v = Pq["A"]@S + Pq["g"]; u0 = 0.5*S@Pq["A"]@S + Pq["g"]@S + Pq["r"]
     cf = float(c); w = v - Hc(cf)@S; rho = u0 - v@S + 0.5*S@Hc(cf)@S
     rows.append(dict(c=cf, p=c.numerator, q=q, S=S.tolist(), v=v.tolist(), u=u0, w=w.tolist(), rho=rho, gap=gap, gapL2=gap*L*L,
-                     npairs=npairs, cells=[Pq["cells"], Yq["cells"]], ncomp=[Pq["ncomp"], Yq["ncomp"]], bboxP=Pq["bbox"], bboxY=Yq["bbox"],
+                     npairs=npairs, nexact=nexact, rankP=rankP, rankY=rankY, cells=[Pq["cells"], Yq["cells"]], ncomp=[Pq["ncomp"], Yq["ncomp"]], bboxP=Pq["bbox"], bboxY=Yq["bbox"],
                      P=dict(g=Pq["g"].tolist(), r=Pq["r"]), Y=dict(g=Yq["g"].tolist(), r=Yq["r"])))
     json.dump(dict(W=W, L=L, rows=rows), open(out, "w"), indent=0)
     print(f"  {str(c):>7}: S ({S[0]:.6f}, {S[1]:.6f}) gap*L^2 {gap*L*L:+.2f} cells {Pq['cells']}/{Yq['cells']}  [{time.time()-t0:.0f}s]", flush=True)
