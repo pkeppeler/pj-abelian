@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 20:44Z (L11 8299b02, orchestrator rerun): unit-interval part of Y (II) proved for every n
+
+- Claim (L11 NOTES 4.4, `lines/L11/yunit_contacts.py`): for each n, the three root contacts of I_n lie strictly inside the open 135-degree cone at S(-n-1) and strictly outside the closed cone at S(-n). z_ab and z_mb need split ranges. The eps-affine trick covers every n.
+- Orchestrator rerun from a clean copy: exit 0, `RESULT: ALL CHECKS PASSED`. The log matches the committed one apart from timings.
+- L11 first gave the hash e83e0d0 for this commit; the right one is 8299b02.
+- Status of Y (II): every relation is certified except the S3 corner (2 of 108). L10 is checking whether the container U_mu has room to the right of S(b) on the j <= -3 piece (caveat in the 15:xx entries).
+- Asked L11 to also certify cross-family contact distinctness away from z_{n,n+1}. Lemma G needs it, and so far it is argued but not certified.
+
 ## 2026-12-12 20:43Z (L11 9e758d1, 1bbc107, ecbe4f5): (alpha_Y)/(alpha_P) interiors proved; Y (2) reduced to S1-S4
 - (alpha_Y), seam-Y vs top-wall containers, all unit-interval pairs: interior disjointness proved (alpha_proof.py, NOTES 4.3). The certificates are exact eps-families.
   - Vertical lines for distant intervals; eta = S_eta(m) for adjacent intervals.

@@ -20,7 +20,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 92ed2b6 merged (CI 49015339569), 256 theorems: switch_ratio_of_construction hypothesis-free (unit-interval closed-form moments taken as definitions); idle |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | revising PROOF sec. 6 after referee 2 (open list, tags, corner route, issues 3/6/7) |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | 2625b25: beta3 left wall proved; S3 corner analysed (non-real degeneracy), now checking container shape at S(b) for j <= -3 |
-| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | ecbe4f5: beta3 top wall, alpha_Y/P interiors, Y (2) parts proved; open: unit-interval (II), cross-family distinctness; S3 corner with L10 |
+| L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | 8299b02 merged: Y (II) unit-interval done; open: S3 corner (with L10), cross-family contact distinctness (asked) |
 
 ---
 
