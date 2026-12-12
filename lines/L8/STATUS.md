@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 111 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 124 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -43,6 +43,21 @@ Lean v4.21.0 release tarball was downloaded directly and linked with `elan toolc
 | `band_rows` | `Ustar = B` on rows `yb <= y <= H+1-yb` | **hyp: `Ustar >= B` on the grid** (Le Borgne-Rossin) |
 | `ybOK_of_sq`, `exists_yb_sqrt2` | a valid `yb < (W+1)/sqrt 2 + 1` exists (the sqrt 2 bound) | |
 | `integrality_lemma` | L6 sec. 5.1: `Phi <= U` | **hyp: `U >= B` on the grid** |
+
+### Le Borgne-Rossin `Ustar >= B` (`SandpileL8/Identity.lean`): proved, unconditional (L9 NOTES sec. 1.1)
+
+| theorem | content |
+|---|---|
+| `le_of_fscFree` | Lemma A: `V = 0` off grid and `Lap V` FSC-free => `V <= U` for every admissible `U` |
+| `fscFree_of_two_le` | any configuration `>= 2` on the grid is FSC-free (replaces L9's Lemma C; `w = Lap_0(B 1_G) >= 2`) |
+| `fscFree_topple`, `ind_erase` | Lemma B(ii): toppling an unstable site preserves FSC-freeness |
+| `odoAdm_min`, `exists_least_odo` | the least odometer `o` (`o >= 0`, `w + Lap o <= 3`) exists |
+| `loop` | toppling loop from `u = 0`: invariant `0 <= u <= o`, FSC-free; it ends at `u = o`, so `w + Lap o` is FSC-free |
+| `B_nonpos`, `Bg_ge`, `lap_Bg_ge_two` | `w = Lap_0(B 1_G) >= 2` on the grid |
+| **`Ustar_ge_B`** | **`B(x) <= Ustar(x, y)` on the grid, for every W, H** |
+| `band_rows'`, `integrality_lemma'` | `band_rows` and the L6 integrality lemma with the LB-R hypothesis discharged |
+
+So the only remaining unformalized link in phase B is "`Ustar` = potential of the sandpile identity".
 
 Not formalized:
 * `Ustar` = potential of the sandpile identity. Sandpiles and recurrence are not defined here.
