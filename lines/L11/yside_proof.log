@@ -1,0 +1,129 @@
+Part 0: exact identities
+  ok   child endpoints: S_a(L) = S(a), S_b(L) = S_a(R) = S(m), S_b(R) = S(b)
+  ok   z_am - z_ab || (2r+1, 2), z_mb - z_ab || (r+2, -2r)  (so A, B are well defined also at Lam_Y = 0)
+  ok   lam = tau^2/(tau^2+tau+1), i.e. lam/mu = tau^2 (exact)
+  15 named points, homogeneous (X, Y, W) with W free of q
+Part 1: signs of the homogeneous weights W on s in (0,1) (1D certificates)
+  ok   W[Sa] has constant sign +1 on (0,1)
+  ok   W[A] has constant sign -1 on (0,1)
+  ok   W[Z] has constant sign -1 on (0,1)
+  ok   W[B] has constant sign -1 on (0,1)
+  ok   W[Sb] has constant sign +1 on (0,1)
+  ok   W[Ap] has constant sign +1 on (0,1)
+  ok   W[AL] has constant sign -1 on (0,1)
+  ok   W[ZL] has constant sign -1 on (0,1)
+  ok   W[BL] has constant sign -1 on (0,1)
+  ok   W[Sm] has constant sign -1 on (0,1)
+  ok   W[ApL] has constant sign -1 on (0,1)
+  ok   W[AR] has constant sign -1 on (0,1)
+  ok   W[ZR] has constant sign -1 on (0,1)
+  ok   W[BR] has constant sign -1 on (0,1)
+  ok   W[ApR] has constant sign +1 on (0,1)
+Part 2: band structure
+  ok   curve P3 (z_ab at height S_eta(b)) == curve R2 (z_mb at height S_eta(m)) exactly
+  ok   curve P2 (z_ab at height S_eta(a)) == curve L3 (z_am at height S_eta(m)) exactly
+  ok   curve R4: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve P4: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve R3: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve L4: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve P3: q-coefficient has constant sign +1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve LamY: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve P2: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve R1: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve L2: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve P1: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   curve L1: q-coefficient has constant sign -1 on (0,1) (so g = -c0/c1 is well defined)
+  ok   band 0: lower boundary <= upper boundary on [0,1]
+  ok   band 1: lower boundary <= upper boundary on [0,1]
+  ok   band 2: lower boundary <= upper boundary on [0,1]
+  ok   band 3: lower boundary <= upper boundary on [0,1]
+  ok   band 4: lower boundary <= upper boundary on [0,1]
+  ok   band 5: lower boundary <= upper boundary on [0,1]
+  ok   band 6: lower boundary <= upper boundary on [0,1]
+  ok   band 7: lower boundary <= upper boundary on [0,1]
+  ok   band 8: lower boundary <= upper boundary on [0,1]
+  ok   band 9: lower boundary <= upper boundary on [0,1]
+  ok   band 10: lower boundary <= upper boundary on [0,1]
+  ok   band 11: lower boundary <= upper boundary on [0,1]
+Part 3: Lemma Y, band by band
+  ok   band 0 (SSS) P: fan from Sb valid (pair 1)
+  ok   band 0 (SSS) L: fan from Sm valid (pair 1)
+  ok   band 0 (SSS) R: fan from Sb valid (pair 1)
+  ok   band 0 (SSS): containment (45 relations) and disjointness (24 relations) certified [1s]
+  ok   band 1 (SSb) P: fan from Sb valid (pair 1)
+  ok   band 1 (SSb) L: fan from Sm valid (pair 1)
+  ok   band 1 (SSb) R: fan from BR valid (pair 2)
+  ok   band 1 (SSb): containment (45 relations) and disjointness (24 relations) certified [2s]
+  ok   band 2 (bSb) P: fan from B valid (pair 2)
+  ok   band 2 (bSb) L: fan from Sm valid (pair 1)
+  ok   band 2 (bSb) R: fan from BR valid (pair 2)
+  ok   band 2 (bSb): containment (45 relations) and disjointness (24 relations) certified [2s]
+  ok   band 3 (bSz) P: fan from B valid (pair 2)
+  ok   band 3 (bSz) L: fan from Sm valid (pair 1)
+  ok   band 3 (bSz) R: fan from ZR valid (pair 1)
+  ok   band 3 (bSz): containment (45 relations) and disjointness (24 relations) certified [3s]
+  ok   band 4 (bbz) P: fan from B valid (pair 2)
+  ok   band 4 (bbz) L: fan from BL valid (pair 2)
+  ok   band 4 (bbz) R: fan from ZR valid (pair 1)
+  note band 4: L2 vs R2 separated by a line through two named points: s in [0.0000,1.0000] w in [0.000,1.000]: line Ap-BL
+  ok   band 4 (bbz): containment (45 relations) and disjointness (24 relations) certified [5s]
+  ok   band 5 (zba) P: fan from Z valid (pair 1)
+  ok   band 5 (zba) L: fan from BL valid (pair 2)
+  ok   band 5 (zba) R: fan from AR valid (pair 1)
+  ok   band 5 (zba): containment (45 relations) and disjointness (24 relations) certified [2s]
+  ok   band 6 (zba) P: fan from Z valid (pair 1)
+  ok   band 6 (zba) L: fan from BL valid (pair 2)
+  ok   band 6 (zba) R: fan from AR valid (pair 1)
+  ok   band 6 (zba): containment (45 relations) and disjointness (24 relations) certified [2s]
+  ok   band 7 (aza) P: fan from A valid (pair 1)
+  ok   band 7 (aza) L: fan from ZL valid (pair 1)
+  ok   band 7 (aza) R: fan from AR valid (pair 1)
+  note band 7: L1 vs R1 separated by a line through two named points: s in [0.0000,1.0000] w in [0.000,1.000]: line Sm-ZR
+  ok   band 7 (aza): containment (45 relations) and disjointness (24 relations) certified [6s]
+  ok   band 8 (azs) P: fan from A valid (pair 1)
+  ok   band 8 (azs) L: fan from ZL valid (pair 1)
+  ok   band 8 (azs) R: fan from Sm valid (pair 1)
+  ok   band 8 (azs): containment (45 relations) and disjointness (24 relations) certified [3s]
+  ok   band 9 (aas) P: fan from A valid (pair 1)
+  ok   band 9 (aas) L: fan from AL valid (pair 1)
+  ok   band 9 (aas) R: fan from Sm valid (pair 1)
+  ok   band 9 (aas): containment (45 relations) and disjointness (24 relations) certified [2s]
+  ok   band 10 (sas) P: fan from Sa valid (pair 1)
+  ok   band 10 (sas) L: fan from AL valid (pair 1)
+  ok   band 10 (sas) R: fan from Sm valid (pair 1)
+  ok   band 10 (sas): containment (45 relations) and disjointness (24 relations) certified [2s]
+  ok   band 11 (sss) P: fan from Sa valid (pair 1)
+  ok   band 11 (sss) L: fan from Sa valid (pair 1)
+  ok   band 11 (sss) R: fan from Sm valid (pair 1)
+  ok   band 11 (sss): containment (45 relations) and disjointness (24 relations) certified [2s]
+Part 3 summary: 864 relations, 4 needed a split of the band (cells used: [7, 4, 4, 7]); 2D certifier: 3719 polynomials, 3500 Bernstein cells, smallest certified Bernstein coefficient 4.512e-16
+Part 4: unit intervals I_n = [-n-1, -n] (r = 1); all their containers pairwise interior-disjoint
+  normalise by I_n (dX + dY = 1, q = q_n, S(-n-1) = 0); then I_{n+1} has increments (lam(1-q), mu q) and
+  ends at 0. C = open sector of directions (0, 135) deg at 0. Claims for all q in [0, q_0]:
+  (a) every vertex of U(I_n) lies in the closed sector [0, 135] (convex), so U(I_n) does;
+  (b) no edge of the hexagon of U(I_{n+1}) meets the open cone C (U(I_{n+1}) is a simple polygon by Lemma Y (i),
+      bounded, so then C misses its interior);  (c) S(-n-1) - S(-n-2) lies in C (needs dX > dY).
+  Then U(I_m) subset S(-m) + C^c subset S(-m+1) + C^c subset ... subset S(-n-1) + C^c for every m > n, while
+  U(I_n) subset S(-n-1) + closure(C): disjoint interiors.
+  q_0 = q of [-1,0] = 0.436380; q_(n+1) = mu q_n/(lam(1-q_n) + mu q_n) < q_n, so q_n in (0, q_0]
+  ok   (a) A of U(I_n): eta >= 0: 0 (exact)
+  ok   (a) A of U(I_n): right of the 135-deg line (xi + eta >= 0): > 0
+  ok   (a) Z of U(I_n): eta >= 0: > 0
+  ok   (a) Z of U(I_n): right of the 135-deg line (xi + eta >= 0): > 0
+  ok   (a) B of U(I_n): eta >= 0: > 0
+  ok   (a) B of U(I_n): right of the 135-deg line (xi + eta >= 0): > 0
+  ok   (a) Sb of U(I_n): eta >= 0: > 0
+  ok   (a) Sb of U(I_n): right of the 135-deg line (xi + eta >= 0): > 0
+  ok   (a) Ap of U(I_n): eta >= 0: > 0
+  ok   (a) Ap of U(I_n): right of the 135-deg line (xi + eta >= 0): > 0
+  ok   (b) edge Sa->A of U(I_(n+1)) misses C: eta <= 0
+  ok   (b) edge A->Z of U(I_(n+1)) misses C: eta <= 0
+  ok   (b) edge Z->B of U(I_(n+1)) misses C: eta <= 0
+  ok   (b) edge B->Sb of U(I_(n+1)) misses C: eta <= 0
+  ok   (b) edge Sb->Ap of U(I_(n+1)) misses C: xi + eta <= 0
+  ok   (b) edge Ap->Sa of U(I_(n+1)) misses C: xi + eta <= 0
+  ok   (c) dX > dY for I_(n+1) (eta-increment of S(-n-1) - S(-n-2) > 0): > 0
+Part 5 [num]: real Y-side tree (L10 l10core.Seam, contacts = critical points of Y_a - Y_b, an independent code
+  path) on [-2,0]: every contact triangle (and seam point) of every subtree inside that node's container
+  ok   510 nodes (depth 8, [-2,-1] and [-1,0]), 25102 point-in-container tests (vertices, centroids, seam points), 0 violations (tol 1e-9 (dX+dY))
+RESULT: ALL CHECKS PASSED  [38s]
