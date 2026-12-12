@@ -1,0 +1,221 @@
+Part 1: P-side contact (L10 sec. 2.1) in general position, decomposition into pure modes
+  ok   z_ab - S(a) = dX u_X(r) + dY u_Y(r) (linear, no X_a, Y_a)
+  ok   X mode: z_ab = (tau/(tau+r), (r tau+1)/(tau+r))
+  ok   Y mode: z_ab = (1/(1+r tau), (r+tau)/(1+r tau))
+  ok   seam of [a,b]: (0,0) -> (1,0) in both shear frames
+  children (L10 sec. 1.1): left [a,m] increments (sX dX, sY dY), ratio 1+r; right [m,b] start S(m), increments
+  ((1-sX) dX, (1-sY) dY), ratio r/(1+r). By induction every subtree point is S(a) + dX u + dY v with u (v) the
+  same-address point of the X (Y) mode; each mode is the one-parameter family with maps A_L, A_R below.
+Part 2 (X mode): Lemma P_X, for all s in (0,1)
+  ok   child pentagons' apexes are z_am, z_mb (exact)
+  ok   sigma > 0: > 0
+  ok   1 - sigma > 0: > 0
+ (i) convexity of Pi(s) (CCW O, E, B, Z, A)
+  ok   orient(V0,V1,V2) >= 0: > 0
+  ok   orient(V1,V2,V3) >= 0: > 0
+  ok   orient(V2,V3,V4) >= 0: > 0
+  ok   orient(V3,V4,V5) >= 0: > 0
+  ok   orient(V4,V5,V6) >= 0: > 0
+ (ii) T, A_L Pi(s_L), A_R Pi(s_R) inside Pi(s)
+  ok   T0 vs edge 0: > 0
+  ok   T0 vs edge 1: > 0
+  ok   T0 vs edge 2: > 0
+  ok   T0 vs edge 3: 0 (exact)
+  ok   T0 vs edge 4: > 0
+  ok   T1 vs edge 0: > 0
+  ok   T1 vs edge 1: > 0
+  ok   T1 vs edge 2: 0 (exact)
+  ok   T1 vs edge 3: 0 (exact)
+  ok   T1 vs edge 4: > 0
+  ok   T2 vs edge 0: > 0
+  ok   T2 vs edge 1: > 0
+  ok   T2 vs edge 2: 0 (exact)
+  ok   T2 vs edge 3: > 0
+  ok   T2 vs edge 4: > 0
+  ok   L0 vs edge 0: 0 (exact)
+  ok   L0 vs edge 1: > 0
+  ok   L0 vs edge 2: > 0
+  ok   L0 vs edge 3: > 0
+  ok   L0 vs edge 4: 0 (exact)
+  ok   L1 vs edge 0: 0 (exact)
+  ok   L1 vs edge 1: > 0
+  ok   L1 vs edge 2: > 0
+  ok   L1 vs edge 3: > 0
+  ok   L1 vs edge 4: > 0
+  ok   L2 vs edge 0: > 0
+  ok   L2 vs edge 1: > 0
+  ok   L2 vs edge 2: > 0
+  ok   L2 vs edge 3: > 0
+  ok   L2 vs edge 4: > 0
+  ok   L3 vs edge 0: > 0
+  ok   L3 vs edge 1: > 0
+  ok   L3 vs edge 2: > 0
+  ok   L3 vs edge 3: 0 (exact)
+  ok   L3 vs edge 4: > 0
+  ok   L4 vs edge 0: > 0
+  ok   L4 vs edge 1: > 0
+  ok   L4 vs edge 2: > 0
+  ok   L4 vs edge 3: > 0
+  ok   L4 vs edge 4: 0 (exact)
+  ok   R0 vs edge 0: 0 (exact)
+  ok   R0 vs edge 1: > 0
+  ok   R0 vs edge 2: > 0
+  ok   R0 vs edge 3: > 0
+  ok   R0 vs edge 4: > 0
+  ok   R1 vs edge 0: 0 (exact)
+  ok   R1 vs edge 1: 0 (exact)
+  ok   R1 vs edge 2: > 0
+  ok   R1 vs edge 3: > 0
+  ok   R1 vs edge 4: > 0
+  ok   R2 vs edge 0: > 0
+  ok   R2 vs edge 1: 0 (exact)
+  ok   R2 vs edge 2: > 0
+  ok   R2 vs edge 3: > 0
+  ok   R2 vs edge 4: > 0
+  ok   R3 vs edge 0: > 0
+  ok   R3 vs edge 1: > 0
+  ok   R3 vs edge 2: 0 (exact)
+  ok   R3 vs edge 3: > 0
+  ok   R3 vs edge 4: > 0
+  ok   R4 vs edge 0: > 0
+  ok   R4 vs edge 1: > 0
+  ok   R4 vs edge 2: > 0
+  ok   R4 vs edge 3: > 0
+  ok   R4 vs edge 4: > 0
+ (iii) line z_am -> z_mb: z_ab strictly left, child pentagons on the closed right
+  ok   orient(z_am, z_mb, z_ab) > 0: > 0
+  ok   L0: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   L1: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   L2: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   L3: -orient(z_am, z_mb, .) >= 0: 0 (exact)
+  ok   L4: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   R0: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   R1: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   R2: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   R3: -orient(z_am, z_mb, .) >= 0: 0 (exact)
+  ok   R4: -orient(z_am, z_mb, .) >= 0: > 0
+ (iv) children on either side of x = sigma
+  ok   L0: sigma - x >= 0: > 0
+  ok   L1: sigma - x >= 0: 0 (exact)
+  ok   L2: sigma - x >= 0: 0 (exact)
+  ok   L3: sigma - x >= 0: > 0
+  ok   L4: sigma - x >= 0: > 0
+  ok   R0: x - sigma >= 0: 0 (exact)
+  ok   R1: x - sigma >= 0: > 0
+  ok   R2: x - sigma >= 0: > 0
+  ok   R3: x - sigma >= 0: > 0
+  ok   R4: x - sigma >= 0: 0 (exact)
+Part 2 (Y mode): Lemma P_Y, for all s in (0,1)
+  ok   child pentagons' apexes are z_am, z_mb (exact)
+  ok   sigma > 0: > 0
+  ok   1 - sigma > 0: > 0
+ (i) convexity of Pi(s) (CCW O, E, B, Z, A)
+  ok   orient(V0,V1,V2) >= 0: > 0
+  ok   orient(V1,V2,V3) >= 0: > 0
+  ok   orient(V2,V3,V4) >= 0: > 0
+  ok   orient(V3,V4,V5) >= 0: > 0
+  ok   orient(V4,V5,V6) >= 0: > 0
+ (ii) T, A_L Pi(s_L), A_R Pi(s_R) inside Pi(s)
+  ok   T0 vs edge 0: > 0
+  ok   T0 vs edge 1: > 0
+  ok   T0 vs edge 2: > 0
+  ok   T0 vs edge 3: 0 (exact)
+  ok   T0 vs edge 4: > 0
+  ok   T1 vs edge 0: > 0
+  ok   T1 vs edge 1: > 0
+  ok   T1 vs edge 2: 0 (exact)
+  ok   T1 vs edge 3: 0 (exact)
+  ok   T1 vs edge 4: > 0
+  ok   T2 vs edge 0: > 0
+  ok   T2 vs edge 1: > 0
+  ok   T2 vs edge 2: 0 (exact)
+  ok   T2 vs edge 3: > 0
+  ok   T2 vs edge 4: > 0
+  ok   L0 vs edge 0: 0 (exact)
+  ok   L0 vs edge 1: > 0
+  ok   L0 vs edge 2: > 0
+  ok   L0 vs edge 3: > 0
+  ok   L0 vs edge 4: 0 (exact)
+  ok   L1 vs edge 0: 0 (exact)
+  ok   L1 vs edge 1: > 0
+  ok   L1 vs edge 2: > 0
+  ok   L1 vs edge 3: > 0
+  ok   L1 vs edge 4: > 0
+  ok   L2 vs edge 0: > 0
+  ok   L2 vs edge 1: > 0
+  ok   L2 vs edge 2: > 0
+  ok   L2 vs edge 3: > 0
+  ok   L2 vs edge 4: > 0
+  ok   L3 vs edge 0: > 0
+  ok   L3 vs edge 1: > 0
+  ok   L3 vs edge 2: > 0
+  ok   L3 vs edge 3: 0 (exact)
+  ok   L3 vs edge 4: > 0
+  ok   L4 vs edge 0: > 0
+  ok   L4 vs edge 1: > 0
+  ok   L4 vs edge 2: > 0
+  ok   L4 vs edge 3: > 0
+  ok   L4 vs edge 4: 0 (exact)
+  ok   R0 vs edge 0: 0 (exact)
+  ok   R0 vs edge 1: > 0
+  ok   R0 vs edge 2: > 0
+  ok   R0 vs edge 3: > 0
+  ok   R0 vs edge 4: > 0
+  ok   R1 vs edge 0: 0 (exact)
+  ok   R1 vs edge 1: 0 (exact)
+  ok   R1 vs edge 2: > 0
+  ok   R1 vs edge 3: > 0
+  ok   R1 vs edge 4: > 0
+  ok   R2 vs edge 0: > 0
+  ok   R2 vs edge 1: 0 (exact)
+  ok   R2 vs edge 2: > 0
+  ok   R2 vs edge 3: > 0
+  ok   R2 vs edge 4: > 0
+  ok   R3 vs edge 0: > 0
+  ok   R3 vs edge 1: > 0
+  ok   R3 vs edge 2: 0 (exact)
+  ok   R3 vs edge 3: > 0
+  ok   R3 vs edge 4: > 0
+  ok   R4 vs edge 0: > 0
+  ok   R4 vs edge 1: > 0
+  ok   R4 vs edge 2: > 0
+  ok   R4 vs edge 3: > 0
+  ok   R4 vs edge 4: > 0
+ (iii) line z_am -> z_mb: z_ab strictly left, child pentagons on the closed right
+  ok   orient(z_am, z_mb, z_ab) > 0: > 0
+  ok   L0: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   L1: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   L2: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   L3: -orient(z_am, z_mb, .) >= 0: 0 (exact)
+  ok   L4: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   R0: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   R1: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   R2: -orient(z_am, z_mb, .) >= 0: > 0
+  ok   R3: -orient(z_am, z_mb, .) >= 0: 0 (exact)
+  ok   R4: -orient(z_am, z_mb, .) >= 0: > 0
+ (iv) children on either side of x = sigma
+  ok   L0: sigma - x >= 0: > 0
+  ok   L1: sigma - x >= 0: 0 (exact)
+  ok   L2: sigma - x >= 0: 0 (exact)
+  ok   L3: sigma - x >= 0: > 0
+  ok   L4: sigma - x >= 0: > 0
+  ok   R0: x - sigma >= 0: 0 (exact)
+  ok   R1: x - sigma >= 0: > 0
+  ok   R2: x - sigma >= 0: > 0
+  ok   R3: x - sigma >= 0: > 0
+  ok   R4: x - sigma >= 0: 0 (exact)
+Part 3: the separating directions are common to both modes
+  ok   z_mb - z_am (real coords) parallel in the X and Y modes (exact mod cubic)
+  ok   and positively oriented (dot > 0): > 0
+  ok   z_ab - z_am parallel in both modes (T_X, T_Y homothetic)
+  shear maps (x,y) -> real have det 1/4 > 0 in both modes, so orientation signs transfer; vertical lines
+  x = const are vertical in both frames (x = 2 xi).
+Part 4: different unit intervals: every pentagon lies in 0 <= x <= 1, i.e. S_xi(a) <= xi <= S_xi(b);
+  S_xi is strictly increasing (L10 Thm 1 (c)), so subtrees of different unit intervals lie in interior-disjoint
+  vertical slabs.
+Part 5 [num]: real P-side tree (L10 l10core.Seam, contacts as critical points of P_a - P_b, an independent code
+  path) on [-1,0]: every contact triangle and seam point of every subtree inside that node's real polygon
+  S(a) + dX Pi_X + dY Pi_Y (Minkowski sum, mapped back from the shear frames)
+  ok   511 nodes (depth 9), 24582 point-in-polygon tests, 0 violations (tol 1e-9 (dX+dY))
+certification cover: 294 Bernstein cells in total; smallest certified |Bernstein coefficient| (unnormalised numerators) = 8.574e-01
+RESULT: ALL CHECKS PASSED
