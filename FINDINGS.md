@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 18:05Z (L10 28d372d + 980cf86, milestone 3): wall families are explicit and linear; same universal triangles
+
+* (Proved, L10 Theorem 3) A piece with Hessian (1/k^2, 2, c) touching the top wall at xi = w is exactly
+  W = eta(eta + c xi + g) + (xi - w)^2/(2k^2). Y_n has this form (k = 1) by the integer wall law, with
+  w_n = (tau X(n) - Y(n)/tau)/2. For Farey neighbours, gap(W_a, W_b) = 0 has two branches; the contact lies in the
+  domain iff it is the "between" branch, at ((k_b w_a + k_a w_b)/(k_a+k_b), w_b - w_a). The child is unique:
+  w_m = w_a + sW(r)(w_b - w_a), sW(r) = (2+r)/(3(1+r)) in (1/3, 2/3), g_m = g_a - (m-a) xi*_am. **The wall layer
+  is a rational de Rham curve seeded by the integer touches; tau enters only through the seeds.** It matches L6's
+  numerically solved wall touches to 2.5e-12 (|gap| <= 4e-17 to depth 9). In one line each, this explains L6's
+  earlier findings: why the admissible root is unique (branch + ordering), the x1/3 fold rate (sW -> 1/3 along
+  chains) and why the integer wall law is selected (only wall-touching seeds have the form W).
+* (Proved) The wall contact triangles have the same universal shape T(r) as the seam ones, scaled by Dw/(3(1+r)):
+  all angles in [53.13, 67.38] deg, so LPS applies to every wall-gap triple.
+* (Proved, given LPS containment) Subtree contacts of [a, b] lie in [w_a, w_b] x (0, w_b - w_a]; touch increments
+  contract by < 2/3 per level, so the depth-d wall-gap area is <= (2/3)^d (w_{n+1} - w_n)^2. W_a has a vertical cusp
+  at its wall touch. u* = O(Dw) near the wall, so u* -> 0 there (P1); Du* -> (0, psi(xi)) with psi(w_c) = c w_c + g_c,
+  the continuum form of the data's eta^2 + eta psi wall layer.
+* (Numerical) Wall contact triangles are pairwise disjoint and above the wall (depth 12, 4095 per unit interval).
+  Disjointness at all depths is open; L10 will try a self-similar containment polygon, using the bulged LPS regions.
+
 ## 2026-12-12 18:05Z (L8 3866887 + ab6bdd0, CI green, 172 theorems): band of 2s at H = 2c+3 and the seam theorem in Lean
 
 * (Machine-checked) T4 (iii), e_values: for H >= 2c+2, e = 2 on rows c+2..H-c-1, and on row c+1, e = 2 + v_inf(x, c),
