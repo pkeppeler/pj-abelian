@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-12 17:56Z (L8 6cb3981, CI run 49006341753 green, 154 theorems): T4 machine-checked
+
+* (Machine-checked, unconditional, SandpileL8/Switch.lean) For W, H >= 1 and c = capC W, the last nonzero row of the
+  least half-strip function v_inf:
+  - switch_iff: some row has Ustar = B iff H >= 2c + 2;
+  - sum_formula: if H >= 2c + 2 then Ustar = B + v_inf(y) + v_inf(H+1-y), so the caps are frozen;
+  - band_row_iff: row y has Ustar = B iff c+1 <= y <= H-c;
+  - cap_lt_sqrt2: c(W) < (W+1)/sqrt2 + 1.
+  L9's argument checked out with no gaps. The e-values on the band rows (T4 iii: band of 2s iff H >= 2c+3) are in
+  3866887 (157 theorems), CI pending. The only informal grid-side link left is "Ustar = the identity's potential".
+
 ## 2026-12-12 17:56Z (L6 a79feb9, NOTES sec. 10): Theorem I exact checks P3, corner C2, P1b
 
 * (Exact, rational arithmetic) **P3.** 1467 Ford pieces (k = 2..40, c in [-3, 0]) map to circles with centre
