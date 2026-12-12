@@ -484,6 +484,69 @@ edges, contact points, crease lines, and the line eta = h. Then:
   C^{1,1} fillings with Hessians on the packing). [recon: I have not seen the proof; the constant in (i) is then the
   max piece Hessian, which is bounded on compacts away from the corners.]
 
+### 4.6 One-sided version (Lemma V) and finite objects  [proved, modulo Jensen]
+
+**Lemma V.** Let v in C^{1,1}_loc(Omega) be continuous on cl Omega.
+(a) If D^2 v in cl(Gamma_3) a.e., then v is a viscosity supersolution in Omega.
+(b) If D^2 v is not in int Gamma_3 a.e., then v is a viscosity subsolution in Omega.
+Proof: the two bullets of the proof of Theorem V, each separately (each uses only its own one-sided a.e. condition
+and its own order fact). Degenerate ellipticity causes no trouble. []
+
+**Lemma M (finite min / max, no regularity needed).** If locally v = min_i q_i, a finite min of C^2 functions with
+D^2 q_i in cl(Gamma_3) everywhere (e.g. quadratics with Hessian in cl Gamma_3), then v is a supersolution. If locally
+s = max_i q_i with D^2 q_i never in int Gamma_3, then s is a subsolution.
+Proof. If phi touches min_i q_i from below at x0 and q_j is active at x0, then phi <= v <= q_j with equality at x0, so
+phi touches q_j from below and D^2 phi(x0) <= D^2 q_j(x0) in cl Gamma_3. Max: phi >= s >= q_j, so
+D^2 phi(x0) >= D^2 q_j(x0), which is not in int Gamma_3, and the complement of int Gamma_3 is upward closed. []
+So concave creases are allowed in supersolutions and convex creases in subsolutions. A C^1 finite piecewise-quadratic
+v with pieces bounded by finitely many algebraic curves is C^{1,1}_loc by Lemma R (an algebraic curve of bounded degree
+meets a.e. line in boundedly many points), so Lemma V applies to it too.
+
+**Continuum obstacle [proved].** u >= b on cl Omega, b = xi(xi - 1): U_n >= B (Prop. 1.1), so
+u_n(xi, eta) >= B(round(n xi))/n^2 -> b uniformly, hence u = lim u_n >= b.
+
+**Corollary (rigorous two-sided bounds from finite objects).** Let u be the T1 solution (rho = 3/2) and, for a
+function f, let top(f) := sup{eta <= 3/4 : f(xi, eta) > b(xi) for some xi}. Then h_inf = top(u) (T3; u >= b), and:
+* if v is a supersolution (Lemma V(a) or M), continuous on cl Omega, with v >= 0 on dOmega, then u <= v
+  (comparison, sec. 2.6, with ubar = u), so {u > b} is inside {v > b} and **h_inf <= top(v)**;
+* if s is a subsolution, continuous, with s <= 0 on dOmega, then s <= u, so **h_inf >= top(s)**.
+Switch ratio in [2 top(s), 2 top(v)]. Both are certified by finitely many checks: each piece Hessian in cl Gamma_3
+(resp. not in int Gamma_3), C^1 or the correct-sign creases, and the boundary signs.
+
+How to certify membership of a Hessian, finitely:
+* A in Gamma_3: exhibit an integer w with Lap w <= 3 and w - q_A bounded (for rational A, periodic, so one period
+  is a finite check; LPS Lemma 3.1 / L6's torus check).
+* A not in int Gamma_3: elementary if tr A = 3, because **Gamma_3 is inside {tr <= 3}** [proved: if tr A > 3 and w
+  witnesses A, take A' = A - delta I with tr A' > 3; then w - q_{A'} >= delta|x|^2/2 - o(|x|^2) -> +inf attains a global
+  min at some x0, where 0 <= Lap(w - q_{A'})(x0) = Lap w(x0) - tr A' < 3 - 3: contradiction. The discrete Laplacian of
+  q_{A'} is exactly tr A'.] Hence int Gamma_3 is inside {tr < 3}. Also diag(2,0) (sec. 4.5, 1a). For other boundary
+  Hessians (trace in (2,3)), an obstruction certificate is needed, e.g. from LPS's description of the packing [R].
+
+### 4.7 Limit theorem  [proved]
+
+**Theorem L.** Let v_d in C(cl Omega) with v_d = 0 on dOmega, v_d -> v uniformly on cl Omega. Assume that for every
+compact K in Omega, sup_d ||D^2 v_d||_{L^inf(K)} < inf, and that for a.e. x, D^2 v_d(x) converges to some
+A(x) in dGamma_3 (e.g. eventually constant, with the constant in dGamma_3). Then v is the T1 solution.
+
+Proof. On K, the Dv_d are equi-Lipschitz and v_d converges uniformly, so Dv_d -> Dv uniformly on compacts (Arzela-Ascoli
+plus uniqueness of the limit), and Dv is Lipschitz: v in C^{1,1}_loc. D^2 v_d -> D^2 v in distributions, and
+D^2 v_d -> A a.e. with a uniform bound on K, so by dominated convergence D^2 v_d -> A in L^1(K). Hence D^2 v = A a.e.,
+which lies in dGamma_3 (a closed set: cl Gamma_3 minus the open int Gamma_3). Theorem V applies. []
+Why each hypothesis is there: the uniform C^{1,1} bound excludes a Cantor part in the limit (sec. 4.2). A.e. convergence
+of the Hessians is needed because dGamma_3 is not convex, and weak-* limits of Hessians in dGamma_3 can leave it
+(example: Y0 = (1,2,0) and P0 = (2,1,0) are both on dGamma_3, but their average (3/2, 3/2, 0) has z = (0,0),
+t = 3 > 2 = 2 + m(0,0), so it is outside cl Gamma_3 altogether [R: m from the LPS description]). Without it, if the v_d are supersolutions, one only gets that v is a
+supersolution (stability of supersolutions under uniform limits, cl Gamma_3 closed), which by itself gives h_inf <= top(v).
+
+### 4.8 Corners and walls
+
+Nothing in 4.1, 4.6, 4.7 needs Hessian bounds up to dOmega. Theorem V, Lemma V and Theorem L use C^{1,1} only on
+compact subsets of the open rectangle, and the boundary enters only through continuity on cl Omega and the boundary
+values (= 0, or the sign condition in the Corollary). Comparison (2.6) needs only semicontinuity up to the boundary.
+So ln(1/r) Hessian growth at the four corners is harmless, **provided v is continuous at the corners with value 0**
+(for u*: sup over |x - corner| = r of |u*| -> 0). The same holds along the walls (the wall-layer Hessians may be
+unbounded toward the walls without harm).
+
 ### 4.5 Checklist for u* (for L6)
 
 Status: V = verified (by whom), N = numerical, O = open, R = from a source not checked here.
@@ -499,6 +562,9 @@ Status: V = verified (by whom), N = numerical, O = open, R = from a source not c
 | 6 | Wall layers exist and satisfy 1-5 | O (L6 7.2-7.4: consistent on [-1,0] to depth 4) |
 | 7 | u* continuous on the closed rectangle, = 0 on the walls, -> 0 at the four corners | walls: N partly (P_n, Y_n touch the walls); corners: O (need sup over \|x - corner\| = r of \|u*\| -> 0; the ln(1/r) Hessian growth is harmless for Theorem V) |
 | 8 | u* - b = 0 exactly for h <= eta <= 3/2 - h, and not identically 0 on rows just above h | V by construction (P0 - b = (eta - h)^2/2, L6) given 1-7 |
+
+| 9 | Finite-depth objects (L6, PS-style): each supersolution v_d is a min of quadratics with Hessians in Gamma_3 (or C^1 with them), each subsolution a max with Hessians not in int Gamma_3; v_d >= 0, s_d <= 0 on the walls | per object: finite exact checks (Lemma M, Corollary 4.6); certify Hessians by periodic witnesses (in Gamma_3) or tr = 3 / LPS (not in int) |
+| 10 | For the limit route (Theorem L): uniform interior Hessian bounds over depth, and a.e. convergence of D^2 v_d to a point of dGamma_3 | O |
 
 If 1-7 hold, Theorem V + T1 give u* = lim u_n, and T3 gives c(W)/W -> h = 0.6813970699..., switch ratio 2h.
 Nothing in this chain needs a rate or C^{1,alpha} up to the boundary.
