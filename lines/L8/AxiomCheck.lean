@@ -82,6 +82,12 @@ import SandpileL8
 #print axioms SandpileL8.Pieces.q_diff
 #print axioms SandpileL8.Pieces.farey_gap
 #print axioms SandpileL8.Pieces.cross_sum
+#print axioms SandpileL8.Grid.nbInd_nonneg
+#print axioms SandpileL8.Grid.e_le_three
+#print axioms SandpileL8.Grid.e_nonneg
+#print axioms SandpileL8.Grid.e_fscFree
+#print axioms SandpileL8.Grid.identity_unique
+#print axioms SandpileL8.Grid.identity_char
 #print axioms SandpileL8.eq_zero_of_abs_le_pow
 #print axioms SandpileL8.X_family_law
 #print axioms SandpileL8.Y_family_law

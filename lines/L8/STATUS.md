@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 172 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 178 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -57,7 +57,7 @@ Lean v4.21.0 release tarball was downloaded directly and linked with `elan toolc
 | **`Ustar_ge_B`** | **`B(x) <= Ustar(x, y)` on the grid, for every W, H** |
 | `band_rows'`, `integrality_lemma'` | `band_rows` and the L6 integrality lemma with the LB-R hypothesis discharged |
 
-So the only remaining unformalized link in phase B is "`Ustar` = potential of the sandpile identity".
+With `identity_char`, the only remaining unformalized link in phase B is FSC-free <=> recurrent.
 
 ### T4, the exact switch theorem (`SandpileL8/Switch.lean`): proved, unconditional (L9 NOTES secs. 1.2-1.4)
 
@@ -80,8 +80,21 @@ So the only remaining unformalized link in phase B is "`Ustar` = potential of th
 | **`e_values`** | T4 (iii): for `H >= 2c+2`, `e = 2` on rows `c+2..H-c-1`; on row `c+1`, `e = 2 + vinf(x,c) in {2,3}`, with `e = 3` somewhere. So the full-width band of 2s exists iff `H >= 2c+3`, and `cap_rows = c+1` |
 So "switch ratio = 2 lim c(W)/W" is a theorem about `Ustar`, and only the link `Ustar` = identity potential stays informal.
 
+### `e = Lap Ustar` is the identity, tier 1 (`SandpileL8/Recurrent.lean`): proved, unconditional
+
+| theorem | content |
+|---|---|
+| `e_nonneg`, `e_le_three` | `e` is stable: `0 <= e <= 3` on the grid |
+| `e_fscFree` | `e` has no forbidden subconfiguration |
+| `identity_unique` | any integer `V`, zero off the grid, with `Lap V <= 3` and `Lap V` FSC-free, equals `Ustar` |
+| **`identity_char`** | `e` is the unique stable FSC-free configuration of the form `Lap V` (V integer, 0 off grid), i.e. in the class of 0 |
+
+Reading: with "recurrent" = FSC-free, `e` is the sandpile identity. The equivalence FSC-free <=> recurrent (the
+Majumdar-Dhar burning theorem) is not formalized (tier 2).
+
 Not formalized:
-* `Ustar` = potential of the sandpile identity. Sandpiles and recurrence are not defined here.
+* FSC-free <=> recurrent (burning test / Markov-chain recurrence). It is the only step between `identity_char` and
+  "`e` is the sandpile identity".
 * Le Borgne-Rossin `U >= B`: no longer a hypothesis for `Ustar` (`Ustar_ge_B`, `band_rows'`, `integrality_lemma'`).
 
 ## Phase C (`SandpileL8/Seam.lean`): local seam statements, all proved; seam laws are hypotheses
