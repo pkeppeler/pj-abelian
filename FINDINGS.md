@@ -2,6 +2,27 @@
 
 Newest first. Every entry says what is measured, derived (with the argument) or conjectured.
 
+## 2026-12-12 (L6 milestone 2): rigorous bracket and the continuum Gamma-bar problem
+
+Commit 86eeaed (`lines/L6/NOTES.md` secs. 1-4).
+* (Proved) Lower bound: the odometer v = U - B dominates the minimal v >= 0 with Lap v <= 1 (obstacle relaxation),
+  certified in exact integers for W = 150, 300, 600, 1200 (cap >= 89, 178, 355, 709). Continuum value of the relaxation
+  h_obs = 0.5907 +- 1e-4 (numerical), so ratio >= 1.1814.
+* (Proved, re-derived from Le Borgne-Rossin, exact-integer check W = 150..4800) Upper bound ratio <= sqrt 2 via the explicit
+  V = B + T(y) + T(H+1-y). Rigorous bracket: **1.1814 <= ratio <= 1.4142**.
+* (Proved, elementary) Obstructions: a min of blocks cannot beat a block's own wall condition; t = 3 integer pieces cannot
+  share C^1 seams. Beating sqrt 2 explicitly needs a genuinely 2-D arrangement.
+* (Verified) Gamma-bar normalisation on the W = 1200 identity: well-fitted 24x24 windows lie on t = 2 + m(z) (max excess
+  0.0015, none outside).
+* (Numerical) Continuum problem "minimal u, D^2 u in Gamma-bar (viscosity), u = 0 on the walls", monotone wide-stencil
+  scheme + nested policy iteration, outer/inner relaxations of Gamma-bar. Every run reproduces the centre column
+  (Y0 / P0 / band) and h^2 + beta^2 = 1/2 to 1e-4. Cap h bracketed by outer(1/16) ~0.6812-0.6814 and inner(1/4)
+  ~0.6816-0.6819 (N -> inf): resolution ~3e-4, not yet able to separate beta = 0.188939 from 0.18865 (needs ~2e-5 in h).
+  The full rectangle reproduces the square side (0.4125 vs 0.417, grid 1/80) and the linear pillar laws at rho = 1.1-1.35
+  with no fitted input. Integer-Hessian-only Gamma is too stiff (h >= 0.686): Ford pieces matter at the 0.005 level.
+* (Numerical) u >= band is implied by Gamma-bar + walls (no dip with the exact floor; the dip with a relaxed floor shrinks
+  with it). Not proved.
+
 ## 2026-12-12 (L2 milestone 2): beta from exact P0/Y0 fits; open beta tension
 
 Commit de4d915 (`lines/L2/NOTES.md` secs. 3-5, `data/centre_vs_W.json`, `seam_points.json`).
