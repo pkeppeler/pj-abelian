@@ -413,3 +413,92 @@ This is the key source. It defines trisection with ratios beta_1 : alpha : beta_
 | Cap height ~ 0.6814 W | (iii) | none; Le Borgne-Rossin cap bound ~1.56 p |
 | Kaiser's lim L_m/2m = 1 - 1/tau | (iii) | Kaiser 2612.11003 lists it as open |
 | Mathlib JCT / theta-curve | Mathlib: none. JCT in external Lean 4 repos (README claims). Theta-curve: none in any system | items 28-31 |
+
+---
+
+## Follow-up (orchestrator round 2, items a-e), 2026-12-12
+
+### (a) Position through Stern's sequence: y(t) = lim 3^-n sum_{j < t 2^n} s(2j+1), x(t) = y(1-t). **(i), known, in two separate literatures that do not cite each other.**
+
+- **Baake, Coons, "A natural probability measure derived from Stern's diatomic sequence", Acta Arith. 183 (2018); arXiv:1706.00187. [full text]**
+  - They define mu_n := 3^-n sum_{m < 2^n} s(2^n + m) delta_{m/2^n}, show the weak limit mu is "purely singular continuous, with a strictly increasing, Hölder continuous distribution function" F, and prove "F is Hölder continuous with exponent log2(3/tau)", where tau is the golden ratio (Cor. 3.3).
+  - Prop. 3.1, via P. Dumas, "Joint spectral radius, dilation equations, and asymptotic behavior of radix-rational sequences", Lin. Alg. Appl. 438 (2013) 2107-2126: the Stern summatory function is sum_{n <= x} s(n) = 3^(floor(log2 x)+1) f_0(2^<log2 x> - 1) + O(x^(log2 tau + eps)).
+  - Here (f_0, f_1) is the unique solution of the dilation equation f(t) = (1/3)[S_0 f(2t) + S_1 f(2t-1)], with S_0 = [[1,0],[1,1]] = U^T and S_1 = [[1,1],[0,1]] = U, f = 0 for t <= 0 and f = (1/2, 1/2) for t >= 1.
+  - Cor. 3.4: F = f_0 + f_1.
+  - They do not mention de Rham, curves or corner cutting.
+- **My check (exact rationals, Python).** At t = 1/2, 1/4, 3/4, 3/8, 5/16, with n = 14 for the sum, the project's y(t) equals 2 f_0(t) exactly, and 1 - y(1-t) equals 2 f_1(t), with f computed from Baake-Coons' dilation equation at dyadics. So the project's coordinates are Baake-Coons' (f_0, f_1), up to the reflection and scale of the frame. Their F (distribution function of the Stern measure) is the normalised l1-arclength of the trisection curve.
+- **De Rham 1947 sec. 5 and sec. 8** (see Addendum) give the same object as a curve: side vectors (2/3^n) x (Stern-Brocot vectors) with Stern components. Sec. 6 gives the coordinates as continued-fraction series, not as Stern partial sums.
+- **Reznick, "Regularity properties of the Stern enumeration of the rationals", J. Integer Seq. 11 (2008) 08.4.1; arXiv:math/0610601. [full text]**
+  - "Apparently, de Rham [5] was the first to consider the sequence (s(n)) per se". Here [5] is de Rham 1947.
+  - (2.18): ?(s(l)/s(2^(r+1) - l)) = l/2^r.
+  - No coordinate function.
+- **Northshield, Monthly 2010 [full text]:** row sums 3^(n-1) + 1, and the box function / ?. No partial-sum function. **Urbiha 2001 [full text]:** no partial-sum function.
+- **Not checked:** Dilcher-Stolarsky (Stern polynomials, which are polynomial analogues, so a low chance of a hit); Allouche-Shallit, "The ring of k-regular sequences" (general theory: Stern is 2-regular, and Dumas's theorem is the summatory-function result for such sequences); Coons, arXiv:1511.07535.
+- **Status:** the formula is (i). It is Baake-Coons / Dumas's f_0, and its link to the trisection curve is in de Rham 1947. The explicit statement "the Baake-Coons distribution function is the l1-arclength of de Rham's trisection curve" was not found. That link is (ii) at best, and probably unpublished.
+
+### (b) The arc over a depth-n Farey interval [p/q, p'/q'] has l1-length exactly (q + q') 3^-n. **(ii): immediate from known facts, not found stated.**
+
+- **My check (exact):** for all 254 dyadic intervals [m/2^n, (m+1)/2^n] with 1 <= n <= 7, 2(F((m+1)/2^n) - F(m/2^n)) equals (s(2^n+m) + s(2^n+m+1)) 3^-n. Here F = f_0 + f_1 is Baake-Coons' function, in the project's normalisation of total l1-length 2. The tangent at m/2^n is s(m)/s(2^n+m) in lowest terms (Northshield Thm 6.1; de Rham 1947 sec. 8), so the denominators are q = s(2^n+m) and q' = s(2^n+m+1).
+- **Ingredients:** de Rham 1947 sec. 5(d) (a side of slope b/a has projections 2a/3^n and 2b/3^n) plus convexity and monotonicity of each arc. Baake-Coons compute mu on dyadic intervals only asymptotically (their proof of Thm 3.2), not in this closed form.
+
+### (c) Protasov 2004: the arclength regularity exponent at omega = 1/3. **(i) for the global exponent; partly for the typical one.**
+
+**Source.** V. Yu. Protasov, "О гладкости кривых де Рама" (Izv. RAN Ser. Mat. 68(3) (2004) 139-180; English: Izv. Math. 68 (2004) 567-606). [full text, Russian, Math-Net.Ru PDF; formulas partly garbled in text extraction]
+- **Global exponent.** Intro, translated: "for the boundary value omega = 1/3 the derivative of the curve is continuous, i.e. Gamma in C^1, although the Hölder exponent of this derivative is zero."
+  - In his convention alpha_f = k + (Hölder exponent of f^(k)), so at omega = 1/3, alpha_f = 1 and alpha_f' = 0.
+  - Prop. 3: for 1/4 <= omega <= 1/3, the joint spectral radius is rho^ = 1 - 2 omega (= 1/3 at omega = 1/3), and the lower spectral radius is rho_v = sqrt(rho(T_1 T_0)) = (omega + sqrt(4 omega - 7 omega^2))/2 (= (1 + sqrt5)/6 = 0.5393 at omega = 1/3).
+  - The local exponent of f' lies between log(omega(1-2omega))/log rho - 2 at rho = rho^ and at rho = rho_v (Cor. 4; formula (31)).
+  - At omega = 1/3 this gives alpha_min = log(1/9)/log(1/3) - 2 = **0**, attained at dyadic t (Prop. 4), and alpha_max = log(1/9)/log((1+sqrt5)/6) - 2 = **1.558...** (my evaluation of his formula).
+  - Cor. 6: every value in [alpha_min, alpha_max] is attained on a dense set.
+- **Typical exponent.**
+  - Thm 4 / Cor. 7: for omega != 1/4 the exponent at Lebesgue-a.e. t, alpha_av = log(omega(1-2omega))/log rho_bar - 2 with rho_bar a Lyapunov exponent, satisfies alpha_av > 1. Hence f'' = 0 a.e.
+  - Note that t is the dyadic corner-cutting parameter; at omega = 1/3, Lebesgue in t is the Minkowski measure on tangent directions.
+  - "Автору неизвестно точное значение rho ни для какого omega, кроме, разумеется, omega = 1/4", i.e. the exact Lyapunov exponent is unknown for every omega except 1/4. Formula (38) gives an integral representation, log rho = int_0^1 g(v(t)) dt, with g as in (37).
+- **Arclength-typical points.** Prop. 7: for a.e. x (abscissa, equivalently arclength), alpha_f'(x) >= -log2(4 omega(1 - 2omega)). At omega = 1/3 this is **log2(9/4) = 1.1699**.
+- **Comparison with the project:**
+  - The project's numerical local exponent of about **1.21 at arclength-typical points** is consistent with Protasov's lower bound of 1.17 (Prop. 7), and lies inside [0, 1.558]. Protasov gives no exact value to compare with.
+  - The project's Lyapunov exponent of about **0.3964**: I cannot map it onto Protasov's rho_bar without the project's definition. Protasov's rho_bar is the t-typical (Minkowski-measure) Lyapunov exponent of T_0, T_1. If the project's value is an arclength-typical exponent, it is a different quantity (cf. his Prop. 7 vs Thm 4).
+  - For the record, alpha_av = 1.21 would correspond under his formula to -ln rho_bar = ln 9/3.21 = 0.684.
+  - **Status:** the exact typical exponent at omega = 1/3 is (iii), not in the literature. Protasov explicitly says it is unknown.
+
+### (d) The family f_0 = aU, f_1 = bU^T + (translation), a + b + sqrt(ab) = 1. **(iii) for the constraint; the family is not de Rham's two-ratio trisection.**
+
+- **Not de Rham's two-ratio trisection.**
+  - De Rham 1959 sec. 3, eq. (13) (OCR) gives the maps of the general trisection (beta_1 : alpha : beta_2) with linear parts [[alpha, beta_1],[0, beta_1]] and [[beta_2, 0],[beta_2, alpha]].
+  - Their eigenvalue pairs {alpha, beta_1} and {alpha, beta_2} are double (Jordan-type, as aU and bU^T require) only if alpha = beta_1 = beta_2, i.e. the symmetric 1:1:1 case a = b = 1/3. That case satisfies a + b + sqrt(ab) = 1.
+  - The conditions alpha = beta_1 and alpha = beta_2 separately are exactly de Rham's C^1 boundary lines 2beta_1 + beta_2 = 1 and beta_1 + 2beta_2 = 1 (as summarised by Hormann-Mancinelli, CAGD 2024). So the asymmetric trisection curves have at most one Jordan map.
+  - Hence the project's family is not de Rham's asymmetric trisection family (eigenvalue argument, mine; confidence medium-high).
+- **Within de Rham 1957.** Any two affine contractions with f_0(P_1) = f_1(P_0) define a de Rham curve, so the family lies trivially inside de Rham's 1957 general class (Rend. Sem. Mat. Torino 16, 101-113; not read).
+- **Not found:**
+  - WebSearch `"a+b+\sqrt{ab}=1" OR "a + b + √(ab) = 1" de Rham curve Jordan block ...` and `de Rham curves asymmetric corner cutting two parameters ...` returned nothing.
+  - The nearest hits are unrelated: Hare-Sidorov arXiv:1502.07330 (Jordan-block self-affine sets with interior) and Tetenov-Kutlimuratov (self-affine Jordan arcs, Demonstr. Math. 2022).
+  - Protasov 2004 treats only the symmetric one-parameter omega family. Dubuc was not checked.
+- **Status:** the constraint a + b + sqrt(ab) = 1, and the reading of the seam as the l1-arclength of the member (tau^2/K, 1/K) at ?(c): **(iii)**.
+
+### (e) Mutual singularity of the coordinate / arclength measures of such curves (slope +-1 a.e. of a difference of arclengths). **(ii): standard ergodic-theory mechanism; no statement for these curves found.**
+
+- **Mechanism (mine, standard).**
+  - Pull back to {0,1}^N via the dyadic parameter. The l1-arclength measure of such a curve is mu(w) = 1^T A_w v / (normalisation), with A_w a product of the two linear parts and v a positive vector.
+  - When 1^T is a left eigenvector of A_0 + A_1, as for (1/3)(U + U^T), whose column sums are 1, this is a shift-invariant matrix-product measure.
+  - For positive (or eventually positive) matrices such measures are ergodic (quasi-Bernoulli / Gibbs). Two distinct ergodic shift-invariant measures are mutually singular (e.g. Walters, An Introduction to Ergodic Theory, Thm 6.10(iv)).
+  - Mutual singularity of the two arclength measures gives slope +-1 a.e. for the difference of the two arclength functions in a common parameter.
+  - Caveats: the project's maps are not literally positive; it needs to check the eventual-positivity / cone condition, and which measure is invariant for an asymmetric member.
+- **Classical special case:** de Rham-Salem singular functions with different parameters are distribution functions of distinct Bernoulli measures, hence mutually singular (Kakutani dichotomy).
+- **Related but not this:** Baake-Coons prove mu (the symmetric member) is singular w.r.t. Lebesgue. De Rham 1959 Thm IV proves singularity w.r.t. the t-parameter. Okamura (arXiv:1205.3632, 1507.05829) and "Dyadic potential theory and de Rham functions" (arXiv:2607.07344) prove singularity w.r.t. Lebesgue. None of them treats two members against each other.
+- **Not found:**
+  - arXiv API `all:"de Rham" AND all:"mutually singular"`: 0 hits.
+  - `all:"matrix product measure" AND all:ergodic`: 0 hits (query probably too narrow).
+  - WebSearch on asymmetric de Rham families and mutually singular arclength: nothing.
+- **Status:** (ii). A citable general theorem exists (distinct ergodic measures are mutually singular), but ergodicity of these specific arclength measures needs its own check or a reference. Feng's work on matrix-product (quasi-Bernoulli) measures is the place to look; not read today.
+
+### Summary of round 2
+
+| Item | Status | Key reference |
+|---|---|---|
+| (a) y(t) via Stern partial sums | (i) | Baake-Coons 2018 Prop. 3.1 + Dumas 2013 (y = 2 f_0, checked exactly); de Rham 1947 secs. 5, 8 (curve side) |
+| (a') "Baake-Coons F = l1-arclength of de Rham's curve" | (iii) as an explicit statement | none found |
+| (b) l1-length (q + q') 3^-n | (ii) | de Rham 1947 sec. 5(d); checked exactly on 254 intervals |
+| (c) global exponent of the tangent at omega = 1/3 | (i): 0 | Protasov 2004, intro and Prop. 3; local range [0, 1.558] |
+| (c') typical exponent / Lyapunov at omega = 1/3 | (iii): unknown; lower bound 1.17 a.e. x | Protasov 2004 Thm 4, Prop. 7, and his remark that rho is unknown |
+| (d) family aU, bU^T with a + b + sqrt(ab) = 1 | (iii) | not de Rham's asymmetric trisection (eigenvalues) |
+| (e) mutual singularity | (ii) | standard ergodic dichotomy; specific ergodicity not referenced |

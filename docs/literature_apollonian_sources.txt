@@ -49,3 +49,11 @@ https://arxiv.org/abs/2607.01734                     Reformalization of the Jord
 https://shemesh.larc.nasa.gov/fm/pvs/Bernstein       PVS Bernstein library (Munoz-Narkawicz, JAR 2013)
 https://arxiv.org/abs/1301.1702                      Solovyev-Hales, Flyspeck nonlinear inequalities
 https://core.ac.uk/download/49583275.pdf             Bertot-Guilhot-Mahboubi, Bernstein in Coq
+
+Round 2
+https://arxiv.org/abs/1706.00187                     Baake-Coons, natural probability measure from Stern's sequence (Acta Arith. 2018)
+https://doi.org/10.1016/j.laa.2012.11.011            Dumas, joint spectral radius, dilation equations, radix-rational sequences (LAA 2013) (not read; DOI unverified)
+https://arxiv.org/abs/math/0610601                   Reznick, regularity properties of the Stern enumeration
+https://www.mathnet.ru/eng/im489                     Protasov 2004 (full text PDF via getFT.phtml, Russian)
+https://arxiv.org/abs/2607.07344                     Dyadic potential theory and de Rham functions
+https://arxiv.org/abs/1502.07330                     Hare-Sidorov, Jordan-block self-affine sets (unrelated, nearest hit)
