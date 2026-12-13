@@ -73,6 +73,14 @@ def subs_of(p):
 
 class DiagFail(Exception): pass
 
+def _case(W, dec, k, oth, x):
+    """proof case of a DIAG step (CHAINS.md sec. 2): E1 partner owns >= 2 squares at x; E2 partner owns 1 and the
+    chosen subtile k owns >= 2; SPLIT partner owns 1 and k owns only the diagonal square (corner case)."""
+    sq = sqs_at(x)
+    no = sum(1 for s_ in sq if s_ in oth[3]); nk = sum(1 for s_ in sq if s_ in k[3])
+    c = "E1" if no >= 2 else ("E2" if nk >= 2 else "SPLIT")
+    DIAG_STATS["case %s at %s" % (c, kind_of(W, dec[0]))] += 1
+
 from collections import Counter as _Counter
 DIAG_STATS = _Counter()   # kinds of pieces DIAG decomposes ("gen", "ford", "diamond")
 
@@ -90,6 +98,12 @@ def diag(W, pA, pB, sA, sB, trace=None, depth=0):
     r = W.rel(pA, pB)
     if trace is not None: trace.append((depth, pA[0][0], pB[0][0], "".join(sorted(r))))
     if "L*" in r: return pA, pB, depth
+    # stop rule (DIAG'): a member owning exactly 3 squares at x is by itself a chain (Lemma C1)
+    _x0 = next(iter(set(verts_of({sA})) & set(verts_of({sB}))))
+    for _P in (pA, pB):
+        if sum(1 for s_ in sqs_at(_x0) if s_ in _P[3]) == 3:
+            DIAG_STATS["stop: a member owns 3 squares"] += 1
+            return _P, _P, depth
     if "R" in r:
         # Lemma 9.6, R part: a subtile of pA that meets pB is S-adjacent to pB (pA's circle = pB's circle).
         # R is symmetric: decompose the piece owning FEWER squares at x (needed for Ford tiles, see lemma96.py).
@@ -100,6 +114,7 @@ def diag(W, pA, pB, sA, sB, trace=None, depth=0):
         DIAG_STATS["R-step decomposes " + kind_of(W, pA[0])] += 1
         for k in ks:
             if "S" not in W.rel(k, pB): raise DiagFail(("9.6R violated", pA[0], pB[0]))
+        _case(W, pA, ks[0], pB, _x0)
         return diag(W, ks[0], pB, sA, sB, trace, depth + 1)
     if "S" in r:
         # the larger-curvature piece is the one decomposed (the S-adjacent piece is of a parent circle)
@@ -112,11 +127,13 @@ def diag(W, pA, pB, sA, sB, trace=None, depth=0):
             for k in ks:
                 rr = W.rel(k, pB)
                 if not (rr & {"L*", "S"}): raise DiagFail(("9.6S violated", pA[0], pB[0], k[0], rr))
+            _case(W, pA, ks[0], pB, _x0)
             return diag(W, ks[0], pB, sA, sB, trace, depth + 1)
         else:
             ks = [k for (k, lab) in subs_of(pB) if sB in k[3]]
             for k in ks:
                 rr = W.rel(pA, k)
                 if not (rr & {"L*", "S"}): raise DiagFail(("9.6S violated", pB[0], pA[0], k[0], rr))
+            _case(W, pB, ks[0], pA, _x0)
             return diag(W, pA, ks[0], sA, sB, trace, depth + 1)
     raise DiagFail(("not admissible", pA[0], pB[0], tuple(sorted(r))))

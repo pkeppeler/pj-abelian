@@ -50,7 +50,7 @@ def main():
     VG = Sy.versions_min(k)
     owner = np.full(Sy.n, -1, np.int64)
     att_cells = {}
-    for gi, (cl, F) in enumerate(Sy.groups):
+    for gi, cl, F in Sy.iter_groups():
         v0 = Sy.gfirst[gi]
         for j in range(len(F)):
             a = ((k[v0 + j] + F[j]) == VG[cl]) & (VG[cl] == G[cl])
