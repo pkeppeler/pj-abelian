@@ -182,7 +182,8 @@ Smaller items: conventions, likely misprints and degenerate cases.
   refereed.
 - **Lemma 9.6** (tiling at Ford and diamond circles): the proof uses the generic picture, and corner contacts
   at Ford tiles need separate treatment (smallest case C0 = (4, 1+4i)). The form our proof uses is proved for
-  every circle, given cited Lemma 7.3 and a lemma (9.7) not yet refereed; refereed modulo those.
+  every circle, given Lemma 7.3 (re-proved here, modulo the Ford/Diamond base) and a lemma (9.7) not yet
+  refereed; refereed modulo those.
 - **Def. 9.3, unit-circle base value**: printed as Im(z)/2; the lattice gives Im(z).
 - **Sec. 5, base a-vectors**: two printed values do not satisfy Lemma 5.1(d); the values it forces are
   consistent.
