@@ -44,3 +44,4 @@
   [9/16,5/8]: no single valid fan centre on the cell; splitting
   [9/16,19/32]: no single valid fan centre on the cell; splitting
   ok   [9/16,37/64]: Y octagon of [-1,0] is a valid fan from B on the whole cell
+  ok   [9/16,37/64] (D') piece ('B', 'Sb', 'Ap') separated from the wall container by line ('Sa', 'Z')

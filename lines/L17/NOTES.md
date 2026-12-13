@@ -61,6 +61,11 @@ the rho = 3/2 theorem: **proved with no new input** (Lean `sum_formula` + PROOF.
 rho = rho*: the band proof's own ingredients (sec. 5.2, written). rho < 1: transpose, u_rho(xi, eta) =
 rho^2 u_{1/rho}(eta/rho, xi/rho) [proved, exact symmetry of the identity].
 
+**7. rho = 1 first (sec. 9).** At rho = 1, Y0 = 0 and u*_1 is symmetric under xi <-> eta: the entire Y side is the
+mirror of the P side, so none of the hard Y-side certificates is needed. u_1 = u*_1 then needs only a written Lemma G
+variant on top of PROOF.md's trust base. Turning that into Kaiser's discrete L_m/2m -> 1 - 1/tau = 0.4168436 needs a
+further, genuinely new step (cell-level rigidity of the Hessian-I patch, sec. 9.3).
+
 **6. Status of the square regime.** u*_rho is constructed and all its local identities are proved. **u = u*_rho for
 1 <= rho < rho* is NOT a theorem.** Of PROOF.md's ledger, the Lean/written rows that are amplitude-generic transfer;
 what is missing (sec. 7): (a) the strict Y-side certificates (S1-S4 and strict fans) over the continuous (s, Q) square
@@ -381,13 +386,68 @@ engine (`lines/L11/certify.py`: exact reduction mod the cubic, 1D Bernstein, arb
   fan centre is valid on a cell containing 1/tau. This is the same situation L11 met on the band's real curves
   j = -3, -2, -1 and solved with heptagon pieces; in the pillar regime it happens at a continuum of nodes (every node
   whose (s, Q) crosses a band boundary), which is why item 4 of sec. 7 is the largest.
-Not attempted here: crosscontacts (FII-X) at m = -1, and everything 2D (sec. 7 items 3-6).
+* `certs/crosscontacts_P_pillar.py` (FII-X, P half: left wall vs seam-P) on e in [0, 1]: **all certified**.
+Not attempted here: the Y half of crosscontacts at m = -1, and everything 2D (sec. 7 items 3-6).
 
-## 8. Files
+## 9. rho = 1 (square boards) as the first theorem; Kaiser's question
+
+### 9.1 What is different at rho = 1  [proved: exact symmetry of the construction]
+
+Y0 = 0, so Y(c) = 0 at every Farey point (the mediant rule is linear and homogeneous in Y), I_Y = I_Y2 = 0,
+S_xi = S_eta = X/2, I_xi = I_eta. From the piece formulas (l10core / l17core), Y_c(xi, eta) = P_c(eta, xi) for every c,
+and the top-wall family is the transpose of the left-wall family (seeds Y_n = P_n transposed). The seam is the diagonal
+segment from (0, 0) to S(0) = (1/(2tau), 1/(2tau)). So **u*_1 is symmetric under xi <-> eta, and the whole Y side is the
+mirror image of the P side.** Consequences:
+* Q = 0 at every node: Lam_Y = Lam_P > 0, no special ratio, no S3 corner, no Pi-Y problem (Pi-Y is the mirror of the
+  P-side strip bound xi < S_xi(0), L10 B2).
+* Every Y-side certificate (FI-Y strict fans, FII-Y S1-S4, FII-S3, FII-U, Y half of FII-X, alpha_Y, S-Y, beta3 top,
+  gamma_Y) is replaced by its P-side or left-wall counterpart.
+
+### 9.2 Ledger at rho = 1
+
+| input | status at rho = 1 |
+|---|---|
+| construction, centre, contacts, walls, axes (D0, P2a, P2x) | proved (secs. 1-2; sympy) |
+| P1c, P1w, P2g, P2s, P2w, P3, P4, P5, N0 | written, generic (band text applies; seam is a 1-Lipschitz graph, here a segment) |
+| Q0 = I on dGamma_3 | C1(a), as the band Hessian diag(2, 0) |
+| FI-W walls | Lean (amplitude-free) |
+| FI-P, S-P | cert (Minkowski containers, any dX, dY >= 0; dY = 0 included) |
+| FII-PW (II') | written, generic |
+| FII-X, P half | cert: L11 case 2 covers e = 0, and `certs/crosscontacts_P_pillar.py` covers e in [0, 1] |
+| alpha_P | cert: L11 case 2 at e = 0; `certs/alphaP_pillar.py` on [0, 1] |
+| beta3 left | cert (affine in eps on [0, 1]) |
+| B2' (P material in eta < rho/2 = 1/2) | exact: eta(z^P_{-1,0}) = 0.380 at rho = 1 (two-mode form, Y = 0), < 1/2 |
+| Lam_Y != 0, all Y-side rows | not needed (transpose of the P side) |
+| Lemma T, F, R | written, generic (P side only) |
+| Lemma G | **to write**: Q = [0,1/2]^2 is cut by the diagonal seam into two mirror halves; in the lower half the cross-cuts are those of the band proof's P side, with P_0 bounded by the pillar edge xi = xiL and the axis eta = 1/2 instead of eta = h |
+| Steps A-B | Step B (convergence) holds for every rho; Step A not needed |
+
+So the continuum statement at rho = 1, **u_1 = u*_1 (hence: the limit Hessian is I exactly on the central square of
+side 1 - 1/tau and on no larger set)**, needs only the written Lemma G variant above on top of PROOF.md's trust base.
+No new certificate. This is the cheapest theorem in the pillar regime by far.
+
+### 9.3 From the continuum to the discrete central square (Kaiser's L_m)  [open; the real remaining step]
+
+Kaiser (arXiv 2612.11003, via docs/library/SWEEP.md) proves a lower bound on the central square of 2s of even squares
+and asks for lim L_m/2m. Our value is **1 - 1/tau = 0.4168436** (side in units of W + 1 = 2m + 1, so the same limit per
+2m). Data (L5, verified squares): side W1 - 2 XL = 2002 cells at W = 4800 (0.41708 W); 43 squares W >= 1000 agree with
+1 - 1/tau after a constant -0.3 (even) / -1.0 (odd) cell offset in XL (sec. 4.2). His exact definition of L_m and his
+constant have been requested (orchestrator relay); the comparison with his lower bound will be added.
+Caveat: u_1 = u*_1 does NOT by itself give L_m/2m -> 1 - 1/tau. Uniform convergence of W^-2 U to u says nothing
+cell by cell, and a region whose limit Hessian is I could in principle carry a pattern of 1s and 3s with mean 2. One
+needs the analogue of Step C for the pillar: (a) a lower bound: e = 2 on every cell at distance >= o(W) inside
+W * Pi (an interior regularity / "pattern rigidity" statement for the Hessian-I patch; the band case got this for free
+from Lean Step A's exact row structure, which has no square analogue); (b) an upper bound: some cell with e != 2 within
+o(W) of each pillar edge (from u != q_0 just outside Pi, by a barrier argument like Lemma 3.1 of L9). (b) looks routine;
+(a) is genuinely new and is where a rigorous answer to Kaiser's question would need work. Possible routes: the
+quadratic-growth rigidity of integer superharmonic patterns (Pegden-Smart style), or a direct comparison of U with
+the explicit integer pattern W1^2 q_0 + (x(x-1) + y(y-1))/2-type witness on the pillar with boundary control.
+
+## 10. Files
 
 * `l17core.py`: the construction with free amplitudes (float64).
 * `decouple_proof.py` / `.log`: sympy proofs of secs. 1.2, 2.1, 2.2, 4.1, and rho_0(rho).
 * `construct_check.py` / `.log`: numerical checks of secs. 2.4, 3.1, 3.3.
 * `compare_L5.py` / `.log`: the construction against L5's verified-identity data.
 * `fresh_check.py` / `.log`: pillar box on freshly generated identities (300 x 306 .. 2400 x 2448; files not committed).
-* `certs/`: pillar-range copies of four L11 certificates, with logs (sec. 7b).
+* `certs/`: pillar-range copies of five L11 certificates (top-wall beta3, alpha_P, alpha_Y, yside2 parts, crosscontacts P half), with logs (sec. 7b).
