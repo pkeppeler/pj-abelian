@@ -2947,6 +2947,37 @@ actual piece. At the c4 = 0 centre it is a level-3 piece of T0 itself.
 - L21's `f1_ef4` certifies the whole clause on actual pieces to 600 (JC 2.27). The proof needs (S-inst), which
   belongs with whoever owns the trace's slope bookkeeping (L21 JC / L27). It is not in L23's (R2) matcher.
 
+### 11.23 M61: (EF-4) lattice and slope clauses with Annals' figure slopes [cert to 1500] (`annals_ef4_slope2.py 1500`, log `annals_ef4_slope2_1500.log`; mutant `annals_ef4_slope2_mut_600.log`)
+**Slope assignment.** 11.22 showed G(q)'s pieces have no slopes from q's hierarchy. Annals assigns them figure slopes
+(annals_96sym's header; e.leftdecomp, Lemma 9.6), relative to h0:
+- T_i^±: Def. 9.3, ±(a_kj + i a_kj)/2;
+- R_i^t: the T piece's slope ± a_0k / a_0j, with a_0k = -i a_k0 (Lemma 5.1(c));
+- Q/S and the Def. 9.3 subtiles of members: Def. 9.3 inside the piece.
+
+**Checks at every terminal face (Ford/Diamond Q, Ford U with a same-sign split), all q <= 1500, both orientations,
+--unit:**
+- (S-inst) [cert]: the members' slope differences are Lemma 7.3's instance offsets under the TWIN rule (v -> a,
+  i^s -> (-i)^s, v_0i = i v_i0 -> a_0i = -i a_i0), with Q's real a-vectors. In T4: slope(Y) - slope(X) = (-i)^s a_i0
+  and slope(Z) - slope(X) = (-i)^s (a_i0 + a_0i)/2. In T5: the two parent offsets. Faces: Ford T4 8,176, Ford T5 536,
+  Diamond T4 200, Diamond T5 8; 0 failures.
+- LAT [cert]: C(P_i) = C(S_i) =: C and r_i e_i ∈ Λ_C. SLOPE [cert]: slope(P_i) - slope(S_i) = A_C(r_i e_i). Split
+  children: Ford T4 9,472, Ford T5 1,072, Diamond T4 256, Diamond T5 16; 0 failures.
+- Non-vacuity (mutant a_0k = +i a_k0, must fail): FAIL at 600 as expected. (S-inst) fails in 1,544 faces, and SLOPE
+  fails at all 448 T5 split children. The T4 SLOPE clause is insensitive to this mutant: its partners are the owning
+  parent tile or a piece of the other Q copy, and neither slope involves a_0k at the faces where they occur. So the
+  mutant gives teeth only for T5 and (S-inst).
+- Not covered here: the c4 = 0 centre's slopes. Those pieces are pieces of T0 itself, so they have real hierarchy
+  slopes; that is L21's (CEN) domain and f1_ef4 certifies it to 600.
+
+**Status of the (EF-4) slope and lattice clauses.**
+- [cert to 1500] with figure slopes, at Ford/Diamond terminal faces.
+- (S-trace), not checked here: the trace's actual members carry the figure slopes. For a T piece this is Def. 9.3. For
+  an R tile it is Lemma 9.6's first statement (R_s^t is subtile-lattice adjacent to h0; REPORT 9.3 [proved] for the 12
+  placements), applied through the trace. This is the trace bookkeeping of 11.22 and stays with L21/L27.
+- (S-id), the proof of LAT/SLOPE for all q given (S-inst): not done. Plan: per 11.21 (a) combination, an identity in
+  Q's (v, a) and the parents' A_C, using a_i0 = A_C v_i0 (Lemma 5.2) and UPRIME's (E') for pair vectors. A_C is not
+  i-equivariant (A(iv) ≠ -i A v when tr A = 1/c ≠ 0), so the cancellation must go through the curvatures.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -3014,6 +3045,7 @@ actual piece. At the c4 = 0 centre it is a level-3 piece of T0 itself.
 | `annals_ef4_c4z.py K`, `annals_ef4_c4z_600.log` | M58: (EF-4) at the c4 = 0 centre: w' derived (sympy, 12 cases), ratio cells (21), one partner per split; VAL 108 real centres | 600: 3 min |
 | `annals_ef4_scope.py K`, `annals_ef4_scope_600.log` | M58: scope record: the M54-form partner identity fails at 528/840 generic-centre splits (not terminal; recorded negative); 0 failures at terminal faces | 600: 10 min |
 | `annals_ef4_slope.py K`, `annals_ef4_slope_600.log` | M59: recorded fact: all 10,080 R tiles of G(q) at 600 are L = iΛ translates of T pieces, none a Λ translate; G(q) cannot supply slopes | 600: 2 min |
+| `annals_ef4_slope2.py K [--mut]`, `annals_ef4_slope2_1500.log`, `annals_ef4_slope2_mut_600.log` | M61: (EF-4) (S-inst), LAT, SLOPE at terminal faces with Annals' figure slopes, 0 failures to 1500; mutant (a_0k = +i a_k0) fails as expected | 1500: 30 s |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
 | `annals_r2_sym.py`, `annals_r2_sym.log` | M48: (R2) input (a): every T4/T5 parent-tile placement = Def. 7.1 piece + integer L-combination (24 exact identities) | seconds |
