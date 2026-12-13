@@ -1,0 +1,60 @@
+== mutant H0
+# FAIL Diamond x>1 (C* = D_k), period +0 values/values 10
+# FAIL Diamond x>1 (C* = D_k), period +1 values/values 10
+# FAIL Diamond x>1 (C* = D_k), period -1 values/values 10
+# FAIL Ford right (C* = rho C), period +0 values/values 95
+# FAIL Ford right (C* = rho C), period +1 values/values 95
+# FAIL Ford right (C* = rho C), period -1 values/values 95
+# RESULT FAIL
+== mutant Htr
+# FAIL Diamond x>1 (C* = D_k), period +0 values/values 10
+# FAIL Diamond x>1 (C* = D_k), period +1 values/values 10
+# FAIL Diamond x>1 (C* = D_k), period -1 values/values 10
+# FAIL Ford right (C* = rho C), period +0 values/values 95
+# FAIL Ford right (C* = rho C), period +1 values/values 95
+# FAIL Ford right (C* = rho C), period -1 values/values 95
+# RESULT FAIL
+== mutant refl
+# FAIL Diamond x>1 (C* = D_k), period +0 values 10
+# FAIL Diamond x>1 (C* = D_k), period +1 values 10
+# FAIL Diamond x>1 (C* = D_k), period -1 values 10
+# FAIL Ford right (C* = rho C), period +0 values 95
+# FAIL Ford right (C* = rho C), period +1 values 95
+# FAIL Ford right (C* = rho C), period -1 values 95
+# RESULT FAIL
+== mutant wrongp
+# FAIL Ford left (C* = C), period +0 values/values 95
+# FAIL Ford left (C* = C), period +1 values/values 95
+# FAIL Ford left (C* = C), period -1 values/values 95
+# RESULT FAIL
+== mutant noJ
+# FAIL Diamond x<1 (C* = D_k), period +1 values/values 10
+# FAIL Diamond x<1 (C* = D_k), period -1 values/values 10
+# FAIL Ford left, J alt. (C* = period-0 copy), period +1 values/values 95
+# FAIL Ford left, J alt. (C* = period-0 copy), period -1 values/values 95
+# RESULT FAIL
+== mutant wrongsign
+# FAIL Diamond x<1 (C* = D_k), period +0 [labels: 0 rotations] 10
+# FAIL Diamond x<1 (C* = D_k), period +1 [labels: 0 rotations] 10
+# FAIL Diamond x<1 (C* = D_k), period -1 [labels: 0 rotations] 10
+# FAIL Diamond x>1 (C* = D_k), period +0 [labels: 0 rotations] 10
+# FAIL Diamond x>1 (C* = D_k), period +1 [labels: 0 rotations] 10
+# FAIL Diamond x>1 (C* = D_k), period -1 [labels: 0 rotations] 10
+# FAIL Ford left (C* = C), period +0 [labels: 0 rotations] 95
+# FAIL Ford left (C* = C), period +1 [labels: 0 rotations] 95
+# FAIL Ford left (C* = C), period -1 [labels: 0 rotations] 95
+# FAIL Ford left, J alt. (C* = period-0 copy), period +0 [labels: 0 rotations] 95
+# FAIL Ford left, J alt. (C* = period-0 copy), period +1 [labels: 0 rotations] 95
+# FAIL Ford left, J alt. (C* = period-0 copy), period -1 [labels: 0 rotations] 95
+# FAIL Ford right (C* = rho C), period +0 [labels: 0 rotations] 95
+# FAIL Ford right (C* = rho C), period +1 [labels: 0 rotations] 95
+# FAIL Ford right (C* = rho C), period -1 [labels: 0 rotations] 95
+# RESULT FAIL
+== mutant unit_half
+# BUILD FAILURES: {'slope shift not integral': 14}
+# RESULT FAIL
+== mutant paperbase
+# ABORT (('5.1(d) 2va', (0, (-1, 0)), (1, (1, 6)), (0, 1), (4, -1)),)
+# RESULT FAIL
+== mutant swaplab
+# RESULT PASS

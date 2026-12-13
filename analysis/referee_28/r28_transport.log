@@ -1,0 +1,14 @@
+E1 centroid offsets transport exactly (4 rotations x 2 signs): PASS
+E2 slope residual = -s tr(H)/2 * i R v (so exact iff tr H = 0): PASS
+E3 square-slope of Q_H = H*centre + diag(H)/2: PASS
+E4 Q_H = m11 x1(x1+1)/2 + m12 x1x2 + m22 x2(x2+1)/2 (integer-valued): PASS
+E5 H(iw) = -iH(w) for all w <=> h22 = -h11: PASS
+E6 flipped pair vectors transport by the same rule iff tr H = 0: PASS
+A1 rho: A' - R A R^T = [[1,1],[1,-1]] for R = +-90: PASS
+A1 z -> -z: A' = R A R^T (H = 0): PASS
+A1 period w -> w + 2ci: A' - A = J: PASS
+A1 H_rho, J traceless integer: PASS
+A2 a = A v  =>  a' = A' v' = R a + H R v: PASS
+A3 mutants (reflection; w -> c(2+2i)+w) give a (c,w)-dependent difference: PASS
+U1 unit base: transported mixed difference = A'_12 (rho both signs, period): PASS
+RESULT PASS

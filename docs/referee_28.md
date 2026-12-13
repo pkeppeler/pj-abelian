@@ -8,7 +8,20 @@ numbered within sections). Lemma 4.1 = `l.fordodo`, 4.5 = `l.diamondodo`, 5.1 = 
 Prop. 5.4 = `p.fordlattice`, 5.5 = `p.diamondlattice`, 7.1 = `d.T0`, 9.2 = `l.gluing`, 9.3 = `d.O0`, 9.5 = `l.osym`,
 10.1 = `l.periodic`. All of 11.26's citations point at the right objects.
 
-Status of this file: secs. 1-2 written first (items 1-2 of the brief). Secs. 3-6 follow.
+Secs. 1-2 (items 1-2) were pushed first, at 51c973e. Secs. 3-6 complete the report.
+
+## 0. Bottom line
+
+| Claim | Verdict |
+|---|---|
+| Item 1: the statement is enough for every consumer | **PASS WITH FIX** (FIX 1-3). One requirement is unstated: (R, H) is common to a circle and its whole hierarchy. |
+| Item 2: base frames, the Annals citations | **PASS WITH FIX** (FIX 4-5, NIT 1-3). Every citation says what is used, given the two known base errata, which must be listed as inputs. |
+| Item 3: transport lemma E, A-transport | **PASS.** Re-derived independently, plus the residual's exact form and the pair-vector (flip) case. |
+| Item 4: induction and coverage | **PASS WITH FIX** (FIX 6). It covers every Ford and Diamond circle in every period. The J part is **proved**, not only symbolic: steps 3-5 are uniform in (R, H), and 10.15(1) proves the J data transport. 11.26's "covered symbolically only" undersells it. |
+| Item 5: scripts | **PASS WITH FIX** (FIX 7). Clean rerun IDENTICAL (both logs). Independent check PASS: 4,191 circle-instances, periods −1, 0, +1, to c = 1500. But L23's gate cannot see the sign of R, does not check the subodometer clause, and its mutant is weak. A base-frame 180° mutant **passes** it. |
+
+**Overall: FD-ID [proved], PASS WITH FIX.** No mathematical error. The fixes are: the unstated uniformity of H,
+inputs and errata to list, one citation error, consumer wording, and gate coverage (sign of R, pieces, labels).
 
 ## 1. Consumers (item 1)
 
@@ -145,3 +158,207 @@ Neither is an issue at Ford / Diamond circles, where the pieces are explicit: th
   **R18, docs/referee_19.md sec. 6** (`analysis/referee_19/r19_rho_step.py`). referee_20 sec. 6 is about T6 at Ford.
   R18's transport is proved by induction on the forest from the two c = 4 roots, which were checked on real data, an
   exact finite base.
+
+## 3. Transport lemma E and A-transport (item 3)
+
+Own code: `analysis/referee_28/r28_transport.py` (sympy; log `r28_transport.log`, all PASS). I used my own
+conventions throughout: R is multiplication by u ∈ {1, i, −1, −i}, and A_C = I/(2c) + ½M(w/c) with
+M(x + iy) = [[x, y], [y, −x]]. I derived that form of A_C from Annals (e.ai0vi0), a_i0 = v/(2c) + (z0/2) conj v. I did
+not take it from `annals_odo.AC`.
+
+| Check | Result |
+|---|---|
+| E1: centroid offsets ±(v − iv)/2 go to R c exactly, any H | PASS (4 rotations × 2 signs) |
+| E2: slope residual (R s + H R c) − (offset from v' = Rv, a' = Ra + HRv) | equals **−s·(tr H/2)·i R v** exactly. So it vanishes iff tr H = 0 (v ≠ 0). This sharpens 11.26's "proportional to tr H". |
+| E3: the Annals square-slope of Q_H over a square with centre m is H m + diag(H)/2 | PASS. So slope differences of Q_H are H·(centroid differences), the step 5 claim. This needs "slope over the tile's squares" (NIT 3). |
+| E4: Q_H = H11 x1(x1+1)/2 + H12 x1x2 + H22 x2(x2+1)/2 | PASS. Integer-valued for integer H, as step 5 says. |
+| E5: H(iw) = −i H(w) for all w ⟺ tr H = 0 | PASS |
+| E6: pair vectors via the flip (Lemma 5.1(c): v_kj = i v_jk, a_kj = −i a_jk). From a = A v on the child pair and A' = R A Rᵀ + H, the flipped pair transports by the same rule **iff tr H = 0** | PASS. This is the "pair vectors" bullet of step 3, done directly rather than through SINST Lemma T. |
+| A1: ρ (w ↦ c(2+2i) − w), R = ±90: A' − R A Rᵀ = [[1, 1], [1, −1]], both signs; z ↦ −z: H = 0; period w ↦ w + 2ci: H = J | PASS, symbolic in (c, w), c ≠ 0 |
+| A2: a = A v ⇒ a' = A' v' = R a + H R v | PASS for (±90, H_ρ) and (id, J) |
+| A3: mutants (a reflection instead of R; w ↦ c(2+2i) + w) | the difference depends on (c, w), so no constant H. Gate live. |
+| U1: unit base. A rotated unit odometer has mixed difference −m; Q_H adds H12; the result equals (R A Rᵀ + H)_12 | PASS, for ρ both signs and for J. With the printed m = Im(z)/2 it fails (`r28_paper_checks.py` P5). |
+
+**What A-transport does not cover.**
+- Step 4's derivation of a' = R a + H R v needs **both** inputs below for every pair vector that Def. 9.3 uses at an
+  FD circle or at a circle in its hierarchy (c = 4 roots included):
+  - v' = R v, which is R18 for ρ and the identity for J;
+  - a = A v, which is Lemma 5.2's proof for c > 1 and 10.15(1) / UPRIME for unit children.
+- Those are cited. I re-checked them numerically only: `r28_fdid_indep.py` asserts Lemma 5.1(d) (v² and 2va) on
+  every generated pair and a_i0 = A_C v_i0 on every quadruple, in 5 periods to c = 1500.
+
+**Verdict, item 3: PASS.**
+
+## 4. Induction and coverage (item 4)
+
+**Coverage.** These cases are geometrically exhaustive, and I checked them on the build.
+
+| Circles | Representation | Status |
+|---|---|---|
+| Ford circles tangent to Re z = 0 | C_pq for **every** reduced p/q (Annals sec. 4.1, classical). C* = C, H = 0, in every period. | 9.6 covers all p directly. |
+| Ford circles tangent to Re z = 2 | ρ is a bijection between the two lines' Ford circles, so these are exactly the ρC_pq. C* = ρC, H = H_ρ. | Step 5 with R18's data transport. |
+| Diamond circles, i.e. circles with two unit parents (non-Ford) | In the gap between units 1 + 2ni and 1 + 2(n+1)i they form two Pappus chains: x < 1 (T_n D_k) and x > 1 (T_n ρ D_k, since ρ swaps the two units and maps x to 2 − x). C* = D_k, H = nJ or H_ρ + nJ. | Step 5 with 10.15(1) for J. |
+| Units | They are Ford with q = 1, on **both** lines. Every (R, H) of A-transport works. | Base of the induction. |
+
+`r28_fdid_indep.py` checks, on the build to c = 1500 in periods −1, 0, +1:
+- the parent-based classification (a line parent means Ford; two unit parents means Diamond) equals the geometric one
+  (w1 ∈ {1, 2c−1}; Im of the centre odd);
+- every Diamond circle is exactly T_n D_k or T_n ρ D_k for one k;
+- the FD hierarchy is closed under parents (Ford parents are Ford, unit or line; Diamond parents are Diamond or unit).
+
+Per period: Ford left 449, Ford right 449, Diamond x < 1: 25, Diamond x > 1: 25. That is **948**, which matches L23 and R12.
+
+**The induction.**
+- The induction on curvature runs over the hierarchy of the circle. That hierarchy is closed and bottoms out at
+  units, where U1 applies, and lines, where the footprint transports by E1.
+- The data at every quadruple of the image hierarchy are the transported data.
+  - For ρ: R18 (referee_19 sec. 6), by induction on the forest from the two c = 4 roots, which are checked exactly.
+    One correction to R18's wording: "the forest maps to itself slot for slot" is false at the right-line c = 4
+    roots. There, my build finds the slot index rotated by a parent rotation: (4, 7+4i) and its translates; circle
+    and sign match. It is harmless. Def. 9.3 and the pair vectors are invariant under parent rotation: the T_i^±
+    sign is attached to the pair (j, k), not to the slot number. Descendants inherit one fixed rotation. This is
+    exactly REPORT 10.4's "not written" item. The c = 4 base is exact, so it is now discharged.
+  - For J: REPORT 10.15(1), "All translates" (base a-data change by Jv, J intertwines the successor rule).
+- Step 5's "uniqueness and gluing give the global statement" is fine. The transported global function satisfies the
+  quasi-periodicity with v'_i0 = R v_i0 and a'_i0 = R a_i0 + H R v_i0, because Q_H(x + w) − Q_H(x) = (H w)·x +
+  const. So it is compatible with the image circle's Lemma 10.1 family.
+
+**Is the period-J part proved, or only symbolic?** Proved.
+- Steps 3-5 are written for a general traceless H (11.26 says "resp. of the translate").
+- The J data transport is 10.15(1) [proved; refereed R17].
+- The unit base holds for J (U1).
+
+What is missing is only (i) the words "with (R, H) = (id, J) and data transport 10.15(1)" in step 5, and (ii) any
+numeric coverage of other periods. My independent check supplies (ii): Diamond x < 1 in periods ±1 with H = ±J
+(25 + 25), Diamond x > 1 with H_ρ ± J, and left-line Ford read as period translates of period-0 circles with
+H = nJ (449 + 449). All PASS. Mutant noJ (H = 0 at n ≠ 0) fails on all of them.
+
+**The sign of R.**
+- On values and pieces, R and −R **both** work. Lemma 9.5's central symmetry (h(−x) is a translation of h) makes the
+  180° flip invisible, and the 180° rotation maps E1 ↔ E2 and E3 ↔ E4 (same circles).
+- Only the sec. 9 **labels** (T^+ vs T^−) fix the sign. With labels, ε is −1 throughout (R = multiplication by −i,
+  sec. 4 frame to sec. 9 frame), which matches R18's e = −i. In the base frames R = id, and 180° is excluded.
+- LAP 8.5 step 3 uses the labels ("same-sign seam ends"), so consumers need the labelled R.
+- 11.26 states "tile vectors times εi" and leaves ε free. That is correct as a statement, and the sign is fixed by
+  the data transport.
+
+**FIX 6 (11.26 step 5 / step 6).**
+- Say explicitly that the J case is step 5 with (id, J) and 10.15(1). Replace "The period shift J is covered
+  symbolically only" with "proved (steps 3-5 with H = J, data transport 10.15(1)); numeric gate: one period in
+  `annals_fdid.py`, three periods in R27's `r28_fdid_indep.py`".
+- Add a sentence that ε (the sign of R) is fixed by the ± labels: ε = −1, as in R18. It is not visible in values.
+
+**Verdict, item 4: PASS WITH FIX (FIX 6).**
+
+## 5. Scripts (item 5)
+
+**Clean rerun.**
+- `git archive HEAD | tar -x` into a scratch dir.
+- `annals_fdid.py 1500`: **IDENTICAL** to `annals_fdid_1500.log` (14 s, exit 0).
+- `annals_fdid.py 300 --mutant`: **IDENTICAL** to `annals_fdid_mut_300.log` (RESULT FAIL, exit 1).
+
+**What L23's gate does and does not test.** I read the script line by line and mutated it in the scratch copy
+(`r28_l23gate_mutants_300.log`).
+- It is prescriptive in C* and H. Wrong-H mutants FAIL: H = 0 for ρ, H with trace 2, and R = 180° for ρ.
+- **The sign of R is invisible to it.** Forcing R = 180° in the base frames gives **RESULT PASS**. Its printed
+  "S = rotation +90" for ρ is just the first candidate tried. The label-correct one is −90 (sec. 4 above).
+- **It does not check the subodometer clause** (the second bullet of FD-ID's statement, which C2-C5 use), nor the
+  ± labels.
+- Its own mutant (one value + 1) is weak. It catches only a corrupted g*, never a wrong prediction.
+- The "integer gradient" check applies only in base frames. In ρ frames it relies on the A_C tie. That is fine,
+  because Q_H is integer-valued (E4) and the gradient there is a free affine term.
+- It covers one period.
+
+**Independent check** (`r28_fdid_indep.py`). My own code, importing nothing from the project.
+- Forest:
+  - base quadruples for each period;
+  - base a-data **derived** from Lemma 5.1(d), not copied;
+  - successor rule from the paper;
+  - Lemma 5.1(d) and a_i0 = A v_i0 asserted on every pair.
+- Def. 9.3 builder:
+  - corrected unit value;
+  - pieces placed by centroid and slope offsets;
+  - gluing constants checked on every shared vertex;
+  - slope(h0) recomputed;
+  - area and line footprints checked.
+- Sec. 4 functions: Lemma 4.1 by its own recursion, with every prescription required consistent; Lemma 4.5's closed
+  form; the pieces E_i, D_lo/D_hi and the four units, with the union lemma asserted.
+- The test is prescriptive: (C*, R, H) is predicted from C's position. It requires all of:
+  - h_C(R x + t) − g*(x) − Q_H(R x + t) affine with **integer** gradient on every vertex of T_C;
+  - the **pieces** (circle, squares; line footprints) equal the images of the sec. 4 pieces;
+  - the **sec. 9 labels** (circle, sign) of h_C's pieces equal the transported labels of C*'s own build (ρ and J
+    cases).
+
+`r28_fdid_indep_1500.log` (1 min 52 s): **RESULT PASS**, 4,191 circle-instances.
+- Periods −1, 0, +1: Ford left 449 each; Ford left read as J-translates, 449 each; Ford right 449 each;
+  Diamond x < 1 25 each; Diamond x > 1 25 each.
+- R fixed by labels: id in the base and J frames, −90 in the ρ frames, in every instance.
+- In each frame both ±R pass on values and pieces, as predicted. This is recorded, not hidden.
+
+**Mutants** (`r28_fdid_mutants_300.log`, K = 300). Each must give RESULT FAIL, and does.
+
+| Mutant | What it breaks | Caught by |
+|---|---|---|
+| H0 | ρ frames with H = 0 (an "affine-only" FD-ID) | values: all 315 ρ-class circles |
+| Htr | H_ρ + I (trace 2) | values: all 315 |
+| refl | a reflection in place of the rotation | values: all 315 |
+| wrongp | left Ford with g*_{−p,q} in place of g*_{p,q} | values: all 285 |
+| noJ | H = 0 in periods ±1 | values: all 210 (20 Diamond x < 1, 190 J-read Ford) |
+| wrongsign | R forced to the other sign | values pass, **labels** fail: all 915 instances |
+| unit_half | the printed unit value Im(z)/2 | builder: slope shift not integral (14 circles) |
+| paperbase | the printed base a-data | forest: Lemma 5.1(d) fails at the first c = 4 pair |
+| swaplab | swap every ± in the label clause | **PASS: vacuous by construction.** Swapping every sign is the same as choosing −R, which the search then picks. Kept in the log as a recorded non-mutant. `wrongsign` is the meaningful version. |
+
+**Non-vacuity.**
+- All four classes are present in all three periods, and every class count is positive.
+- Every real mutant fails on every circle of the class it targets.
+- The label clause has teeth (wrongsign).
+- The base-frame label clause compares C with itself (C* = C). There it is vacuous. Base-frame labels are 9.6/9.7's
+  content (E_1 = T_1^± etc.), refereed by R18. I did not re-check them.
+
+**FIX 7 (annals_fdid.py).**
+- (a) Add the subodometer clause and the label clause, as in `r28_fdid_indep.py`, or cite it.
+- (b) Print the label-fixed R, not the first passing one.
+- (c) Add prediction mutants (H0, refl, wrongsign).
+- (d) Optionally add periods ±1.
+- Until (a) is done, the gate certifies only the first bullet of FD-ID's statement.
+
+**Verdict, item 5: PASS WITH FIX (FIX 7).**
+
+## 6. Fixes, collected; what I could not check
+
+| # | Where | Fix |
+|---|---|---|
+| FIX 1 | 11.26 statement | (R, H) is common to C and to every circle of its Def. 9.3 hierarchy (units included). Note that the representation is not unique, so one representation must be used per hierarchy. |
+| FIX 2 | LAP 13, l. 1393 and l. 1491 | "integer affine / integer linear part" becomes "harmonic integer quadratic (0 for left-line Ford) plus integer affine". The periodic part transports up to a constant. |
+| FIX 3 | LAP 2 l. 103-108; LAP 8.5 step 2; REPAIR_SUMMARY; COMPARE l. 671, 750; CH.md l. 232, 270 | Status [proved, 11.26, refereed R27], and wording "grid rotation plus harmonic quadratic". |
+| FIX 4 | 11.26 inputs | List the corrected unit base value (Im z, not Im(z)/2) and the corrected base a-data (Lemma 5.1(d)). Step 5's unit case and Lemma 5.2's identity depend on them. |
+| FIX 5 | 11.26 step 4 and inputs | "R19 referee_20 sec. 6" becomes "R18 referee_19 sec. 6 (`r19_rho_step.py`)". The data transport holds up to a parent rotation at the right-line c = 4 roots (sec. 4). |
+| FIX 6 | 11.26 steps 5-6, gate paragraph | The J part is proved (steps 3-5 with (id, J), 10.15(1)). ε is fixed by the labels (ε = −1). |
+| FIX 7 | `annals_fdid.py` | Pieces and labels clause, label-fixed R, prediction mutants. |
+| NIT 1 | 11.26 step 2 | Cite Lemma 10.1's **proof** (family h(k, l)). |
+| NIT 2 | 11.26 step 4 | a = A v is display (e.ai0vi0) in Lemma 5.2's proof, for c0 > 1. Unit children come from 10.15(1) / UPRIME. Prop. 5.4's a30 is misprinted (−p i for −p); already recorded. |
+| NIT 3 | Def. 9.3 "slope" | Must average over the tile's squares (not every square with 4 vertices in T). Immaterial at FD tiles. |
+
+**Not checked.**
+- REPORT 9.6 / 9.7 themselves (R18's PASS WITH FIX, fixes applied in M50). I used them as inputs, and my
+  independent check re-derives their conclusions numerically to c = 1500 only.
+- R18's ρ data transport and 10.15(1)'s J transport, as proofs. I read them and used them, and my build asserts
+  their consequences numerically (5 periods built, 3 evaluated, to c = 1500).
+- Annals Lemma 7.3 (T3) / Thm 7.4 (the tiling and touching structure behind Lemma 9.2's hypothesis and the
+  connectivity in 2.3). [cited]
+- Annals Lemma 4.1 / 4.5 as proofs. My code runs Lemma 4.1's recursion and requires every prescription to agree for
+  q ≤ 38. That is consistency, not a proof.
+- Base-frame sec. 9 labels (vacuous in my check; R18's content).
+- The L29 record conventions behind LAP 13 (FIX 2 is about the sentence, not about L29's records).
+
+## 7. Files (`analysis/referee_28/`)
+
+| File | What |
+|---|---|
+| `r28_paper_checks.py`, `.log` | sec. 2: Lemma 4.1/4.5 rules a = A v; Prop. 5.4 a30; no grid symmetry gives H = 0 at right-line Ford; unit base value |
+| `r28_transport.py`, `.log` | sec. 3: E1-E6, A1-A3, U1 (sympy) |
+| `r28_fdid_indep.py`, `r28_fdid_indep_1500.log` | sec. 5: independent forest + Def. 9.3 + sec. 4, prescriptive FD-ID with pieces and labels, periods −1..1 |
+| `r28_fdid_mutants_300.log` | 9 mutants (8 fail, swaplab recorded vacuous) |
+| `r28_l23gate_mutants_300.log` | prediction mutants of L23's gate (base-frame 180° passes it) |
+| `r28_reruns.sh` | how each log was produced |
