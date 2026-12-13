@@ -1,0 +1,25 @@
+('ALL children of the roots (c0 = 9)', 'eps', -1) 2
+('ALL children of the roots (c0 = 9)', 'eps', 1) 2
+('ALL quadruples', 'SLOT + VEC ok') 1226
+('ALL root c0 = 4 (self-conjugate), slot map', (4, (1, 4)), '[[2], [1], [0]]') 1
+('ALL root c0 = 4 (self-conjugate), slot map', (4, (7, 4)), '[[1], [0], [2]]') 1
+('annals', 'KIND ok') 210
+('annals', 'LABEL 1-1 on all 26 labelled tiles') 34
+('annals', 'LABEL 1-1 on all 30 labelled tiles') 176
+('annals', 'TILE ok') 210
+('annals', 'VEC ok, eps', -1) 105
+('annals', 'VEC ok, eps', 1) 105
+('mirror', 'KIND ok') 210
+('mirror', 'LABEL 1-1 on all 26 labelled tiles') 34
+('mirror', 'LABEL 1-1 on all 30 labelled tiles') 176
+('mirror', 'Q4/S4 map', "[('Q4+', 'Q4+'), ('S4-', 'S4-')]", 'eps', 1) 88
+('mirror', 'Q4/S4 map', "[('Q4+', 'S4-'), ('S4-', 'Q4+')]", 'eps', -1) 88
+('mirror', 'Q4/S4 map', '[]', 'eps', -1) 17
+('mirror', 'Q4/S4 map', '[]', 'eps', 1) 17
+('mirror', 'TILE ok') 210
+('mirror', 'VEC ok, eps', -1) 105
+('mirror', 'VEC ok, eps', 1) 105
+('mirror', 'label map vs L23 mren', '= mren^-1', 'eps', 1) 105
+('mirror', 'label map vs L23 mren', '= sigma o mren^-1', 'eps', -1) 105
+failures: 0 []
+# RESULT PASS

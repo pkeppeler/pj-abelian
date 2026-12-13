@@ -1,0 +1,12 @@
+('annals', 'literal', 'T6a', 'holds') 176
+('annals', 'literal', 'T6b', 'holds') 176
+('annals', 'literal', 'T6c', 'holds') 176
+('annals', 'own labels: T1+ meets T2+', True, 'T1+ meets T3+', False) 176
+('mirror', 'literal', 'T6a', 'FAILS') 176
+('mirror', 'literal', 'T6b', 'holds') 176
+('mirror', 'literal', 'T6c', 'holds') 176
+('mirror', 'own labels: T1+ meets T2+', False, 'T1+ meets T3+', True) 176
+('mirror', 'relabelled', 'T6a', 'holds') 176
+('mirror', 'relabelled', 'T6b', 'holds') 176
+('mirror', 'relabelled', 'T6c', 'holds') 176
+first failure ('mirror', 'literal', 'T6a') (81, (17, 102))
