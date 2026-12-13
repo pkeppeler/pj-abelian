@@ -433,3 +433,159 @@ annals_odo at K = 400 (0.032%). Missing or overstated:
 4. gen_catalog.py: add the periodicity check (data lattice vs generated lattice in the found orientation) and a
    mutant self-test; state the affine argument for the identity orientation.
 5. PREREG: have the orchestrator confirm the 22:52 message time in its log.
+
+## 12. L29 identity-free W = 600 run (f877e36, relabelled 8b188ac, e1099cd; merged 4ab060c): PIECES 3f, idfree.py, PREREG_idfree.md
+
+Claim: pre-registered; with no identity data consumed at solve time, the PRE-PEEL least solution equals the verified
+identity's U* on all 135,000 quarter cells (0 peel rounds). Hessians from the continuum map (48 pieces >= 200 cells,
+48/48 patterns generated: 39 annals circles, 9 integer quadratics); start floor(u_R) - 1; K = 3, delta = 3,
+block = 32, minpiece = 200.
+
+Verdict: **PASS WITH FIX** on the computation (leakage-free, bound proved, comparison independently certified,
+reproduced). **NOT VERIFIED** on the pre-registration timing (12.1). The result is in-sample in its tuning (12.2 end).
+
+### 12.1 Pre-registration timing: not verifiable from git, and internally inconsistent
+* `PREREG_idfree.md`, `idfree.py` and `results/idfree_runs.jsonl` were added in ONE commit, f877e36 (23:07:51 UTC).
+  Git cannot show the pre-registration preceded the run.
+* The file says the text was sent to the orchestrator "at ~23:08 UTC, before idfree.py was written or run". That is
+  after the commit that contains the result. Either "~23:08" is loose (the message would have to be earlier than
+  23:07:51 minus the run time: about 2.5 min with a warm continuum cache, 9 min cold), or the order is not as stated.
+* "First and only run" cannot be checked from the repository (the results file is append-only but was created in the
+  same commit).
+* I could not find the message in the orchestrator's recent transcript. FIX: the orchestrator should state the queue
+  times of L29's pre-registration message and of its first result message; if the pre-registration is not before the
+  run, relabel 3f as [cert, not pre-registered].
+
+### 12.2 Leakage
+Static read of idfree.py and every module it loads (cont29, ueval, fill, l10core, leftwall, wallexact, wallfamily,
+pieces, seam, seam_solver, gencat, segment (exact_data only), inspect_patches (lps_lattice_hnf only), exp_cont (build
+only), catalog, psys, common29, qpipe, sandpile.core):
+* The continuum chain (L14 ueval and L6/ustar modules) reads no data files; its only file I/O is its own pickle
+  cache. The JSON files in lines/L6/ustar are written only by those modules' `__main__` blocks.
+* gencat imports prep.segmentation but `generate` never calls it; exp_cont.build receives a zero array for U (shape
+  only); Canon reads the generated (A, beta, gamma, p, lattice).
+* load_identity is called only after the solve and the peel.
+Dynamic audit (`analysis/referee_24/idfree_audit.py`: sys.addaudithook on every open and subprocess, wrappers on
+load_identity, brute_full, prep.segmentation), twice:
+* warm continuum cache (`idfree_audit_600.log`): before load_identity, the only non-library opens are the continuum
+  pickle and the solver/peel temp files; subprocesses gcc, lsys3, peel. No identity-like path, no brute_full, no
+  segmentation call.
+* cold continuum cache (`idfree_audit_600_cold.log`, continuum rebuilt): same, no identity-like path. (The fill step
+  runs in a 4-process pool whose children are not audited; fill.py has no file I/O.)
+* Clean rerun from an empty scratch (12.5): the brute-force identity did not exist until after the solve; the log
+  shows it being built after the continuum map and the solve.
+So no identity or identity-derived DATA reaches the solve. Identity-informed CHOICES that reach it:
+1. L14's BASE/fill constants (disclosed);
+2. K = 3, delta = 3, block = 32, minpiece = W/3 (disclosed as informed by earlier scans);
+3. **annals K = 400** in `gencat.init(annals, 400)`: chosen in the catalogue round to cover the data's curvatures
+   (sec. 11.4 item 3). Harmless here (all 48 Hessians generated, curvatures far below 400), but not on the disclosed
+   list. FIX: add it.
+4. limit_denominator(1000) and the 1e-9 exactness tolerance: knobs, not binding (48/48 exact).
+5. The code itself (version enumeration, erosion, blocks, the min-of-versions system) was developed at W = 600 with
+   the identity in view.
+**In-sample caveat.** W = 600 is the width at which every one of these choices was made (sec. 3 scans, RERUN.md).
+The run shows that the fixed rule reproduces the identity with nothing read from it; it does not show that the rule
+generalises. FIX: state this in 3f, and pre-register the same frozen rule at an unseen width (for example W = 601,
+900 or 1200) before running it.
+
+### 12.3 The bound
+floor(u_R) - 1 with u_R the real solution of Lap u = 3, u = 0 on the sink (`real_lower_bound`, quarter DST solve):
+* Proved: U* - u_R has Lap <= 0 and is 0 on the sink, so U* >= u_R (minimum principle; sec. 2.1). floor(u_R) - 1 is
+  then <= U* provided the float error of u_R is below 1.
+* The float error is not bounded by a proof in the code, but: max |Lap u_R - 3| = 5.2e-10 on the quarter, the
+  minimum distance of u_R to an integer is 4.3e-8, and directly max(floor(u_R) - 1 - U*) = -4 (`certify_ustar_600.log`).
+  Independently, burncheck (Lemma 8, sec. 13) certifies floor(u_R) - 1 recurrent at 600 x 900, hence <= U*, without
+  U*. So the bound is proved up to float error and certified by recurrence. PASS.
+* Used as: theta0 = (kmax(lb), lb), so k0 <= c (theta_env) and g0 <= U*: theta0 <= theta* (sec. 4). Correct.
+
+### 12.4 The comparison
+* load_identity(600, 900) takes the brute-force identity (`solver/brute`: idempotence and burning test) and U by
+  quarter Poisson plus rounding, asserting Lap U = e.
+* Independent certificate (`certify_ustar.py`, own code, full grid): U = rint(Poisson(e)) has Lap U = e exactly,
+  Lap U <= 3, and every cell burns in my own Dhar pass on Lap U. By Lemma 7 (sec. 3) that is U = U*. Its quarter equals
+  load_identity's U. So "equals U* on every cell" is against a target certified twice by independent code. PASS.
+
+### 12.5 Rerun
+Clean copy (`git archive` of the merged branch at b56a39e, which contains 4ab060c), EMPTY scratch, 4 GB limit:
+`python3 idfree.py 600 ../L23/annals_odo.py`, 9 min 14 s in total (continuum 71 s, brute force after the solve).
+Output identical to the committed row except timings: 48 pieces, 48/48 generated (39 + 9), 49,826 versions,
+6,269,130 pairs, 61,508 domain cells, free 0.5444, 192,081,414 pops, pre-peel wrong 0, excess 0/0, peel 0 rounds,
+post-peel wrong 0. PASS.
+
+## 13. L29 Lemma 8, recurrence by burning, the repair, burncheck.c (0ee132b, merged eef2fda): PIECES 3g
+
+Verdict: **Lemma 8 PASS. "One burning pass decides recurrence" PASS. Repair PASS WITH FIX (termination was asserted,
+not proved; proof below). burncheck.c PASS** (independent implementation agrees; four code mutants all caught; it
+never reads U*).
+
+### 13.1 Lemma 8 and its proof
+Statement: o integer on the grid (sink = 0, the same convention as U*), recurrent := every nonempty A ⊆ grid contains
+p with Lap o(p) >= deg_A(p) (deg_A = number of neighbours in A, with multiplicity on the quarter). Then o <= U*.
+* Conventions match: U* is the least integer U, 0 on the sink, Lap U <= 3, Lap = sum of 4 neighbours - 4 x centre.
+  The proof uses only Lap U* <= 3 and o - U* = 0 on the sink. "o <= 0 on the sink" in the orchestrator's summary is
+  automatic: o is defined on grid cells and the sink enters as 0.
+* Proof: D = o - U*, M = max D >= 1 (integers), A = argmax D. For p in A, neighbours in A carry M, others
+  (including sink) <= M - 1, so Lap D(p) <= deg_A M + (4 - deg_A)(M - 1) - 4M = deg_A - 4, and
+  Lap o(p) <= 3 + deg_A - 4 = deg_A - 1 < deg_A on all of A: A violates recurrence. Correct and complete.
+  (It is the same computation as my sec. 3.2 (a).)
+* Tested: exhaustive over o in U* + {-2..2}^n on 1x2, 2x2, 1x4, 2x3 grids (16,900 functions): 259 recurrent by the
+  subset definition, every one <= U*. 240 random larger cases: 27 recurrent, all <= U*. (`lemma8_tests_s3.log`.)
+
+### 13.2 One Dhar pass decides recurrence
+Burning (p burns when Lap o(p) >= its number of unburnt neighbours, sink burnt) leaves the largest set A with
+Lap o(p) < deg_A(p) on A (sec. 3.1: a set with that property never burns; the survivors have it). So all burn iff no
+nonempty A violates, which is exactly the recurrence definition above. Correct. Tested: the 16,900 exhaustive
+functions, Dhar verdict vs brute force over all subsets: 0 disagreements.
+On the quarter, burncheck.c uses the multiplicity-correct decrement of the fixed peel.c (sec. 3.3, 10).
+
+### 13.3 The repair terminates, and its end point is recurrent
+3g says "repeat until every cell burns" and that lowering "never invalidates the certificate test, because the test is
+rerun at the end". The end point is recurrent by the stopping rule, hence <= U* by Lemma 8: correct. But termination
+is not argued, and burncheck.c has no round cap. Proof (new):
+* r := U* - N with N >= max(U* - o) is recurrent and r <= o. (U* is recurrent: Lemma 7 with G = U*. Lowering by a
+  constant raises Lap on boundary cells and leaves it elsewhere, and burning is monotone in e.)
+* Claim: if r <= o and r is recurrent, the unburnt set A of o lies in {o > r}. Let B = A ∩ {o = r}. For p in B:
+  deg_A(p) >= Lap o(p) + 1 = Lap r(p) + 1 + sum_{q~p} (o - r)(q) >= Lap r(p) + 1 + #{q ~ p in A \ B}, so
+  deg_B(p) >= Lap r(p) + 1 on B: B violates recurrence of r unless empty.
+* So o - 1_A >= r after every round; the sum of o drops by |A| >= 1 per round and is bounded below: the repair stops,
+  after at most sum(o - r) rounds.
+Tested: 240 random full-grid repairs, every unburnt set inside {o > r}, all terminate (max 6 rounds there), all end
+recurrent and <= U*. FIX: add this argument to 3g.
+
+### 13.4 burncheck.c
+* Reads only meta.txt, nb.i32, G.i64 (and writes burn.txt, G.out.i64). It never reads U*. In certlb.py and
+  test_burncheck.py, U* is loaded only to build test candidates or to report the gap after the certificate.
+* Independent implementation (`lemma8_tests.py` part 3): my own full-grid Dhar on the symmetric extension, vs
+  burncheck.c on the quarter, 9 shapes with all four parity combinations, 144 candidates (U*, U* + noise, sparse +1,
+  floor(u_R) - 1 + c), checking the verdict, the exact unburnt count, and the repaired function cell by cell:
+  0 disagreements.
+* Mutants of burncheck.c, each caught:
+  | mutant | verdict wrong | repair wrong |
+  |---|---|---|
+  | M1 decrement once (the old peel.c bug) | 84/144 | 100/144 |
+  | M2 strict burn (e > un) | 137/144 | 142/144 |
+  | M3 sink counted as unburnt | 94/144 | 107/144 |
+  | M4 Laplacian sign flipped | 144/144 (repair never terminates; 5 s timeout) | |
+* L29's gates (`test_burncheck.py`) rerun from a clean copy (a408398): ALL GATES PASS (U* and floor(u_R) - 1
+  recurrent at 9x13, 10x14, 31x45, 600x900; 160/160 bump mutants rejected). Note that its mutants are all
+  "U* + bump" functions, which Lemma 8 rejects for any correct checker; implementation mutants like M1-M4 above are
+  the stronger gate and could be added.
+* certlb.py 600 0 rerun from the clean copy: floor(V) not recurrent, 904 unburnt, repair 147 rounds, 421,163 lowered,
+  0.5 s, gap max 294, mean 69.0, 0 cells above U*. Identical to 3g. (`l29_burncheck_rerun.log`.)
+* Remark: floor(V) is <= U* everywhere at 600 (sec. 5.2) but not recurrent; recurrence is sufficient, not necessary.
+  The repair costs 421,163 cell-units to turn the true-but-unprovable bound into a certified one.
+
+### 13.5 What this changes for the 4800 run
+The start for 4800 can now be a PROVED lower bound with no identity: the repaired floor(V) is recurrent, hence
+<= U* (Lemma 8), so Theorem 4's end point is theta* without the vcheck of sec. 5.2. Two caveats:
+* the repair at 4800 costs O(rounds x cells) with an unknown round count (147 at 600); bounded by the 13.3 argument
+  but not predicted;
+* the solver's correctness (sec. 4.3, code review plus tests) remains the only non-proved link to "pre-peel = theta*".
+
+### 13.6 Fixes requested (secs. 12-13)
+1. Orchestrator: the queue times of L29's idfree pre-registration and first result messages (12.1); relabel 3f if the
+   pre-registration was not first.
+2. 3f: add annals K = 400 to the identity-informed list; state the in-sample caveat; pre-register the frozen rule at an
+   unseen width.
+3. 3g: add the termination argument of 13.3.
+4. test_burncheck.py: add implementation mutants (M1-M4).

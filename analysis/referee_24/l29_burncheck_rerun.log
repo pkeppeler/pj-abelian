@@ -1,0 +1,6 @@
+{"W": 9, "H": 13, "Ustar_recurrent": true, "uR_recurrent": true, "mutants": 40, "mutants_rejected": 40}
+{"W": 10, "H": 14, "Ustar_recurrent": true, "uR_recurrent": true, "mutants": 40, "mutants_rejected": 40}
+{"W": 31, "H": 45, "Ustar_recurrent": true, "uR_recurrent": true, "mutants": 40, "mutants_rejected": 40}
+{"W": 600, "H": 900, "Ustar_recurrent": true, "uR_recurrent": true, "mutants": 40, "mutants_rejected": 40}
+ALL GATES PASS
+{"W": 600, "candidate": "floor(V) - 0", "recurrent": false, "unburnt": 904, "lap_min": -196, "lap_max": 787, "repair_rounds": 147, "repair_lowered": 421163, "seconds": 0.5, "gap_max": 294, "gap_mean": 69.0, "o_above_Ustar_cells": 0}
