@@ -1,0 +1,20 @@
+chains: {1: (2, 26, 25), -1: (2, 26, 25)}
+  chain +1: v, a affine in k, invariant under the forest step [proved]
+   chain +1: NOREL, unit-unit, constant data: contact edge, compatible, same for every k 4
+   chain +1: REL at every k (=> identically) 28
+   chain +1: REL tag sets [('L', 'L*')] 4
+   chain +1: REL tag sets [('L*',)] 4
+   chain +1: REL tag sets [('S',)] 20
+   chain +1: never meets in range 76
+   chain +1: SEP: 76 never-meeting patterns separated for every k > 26 (margin affine non-decreasing > 4, or borderline 4 with an axis-aligned offset: 12; or separated projections: 4)
+   chain +1: SHAPE: T(D_k) = odd-L1 ball of radius k about its doubled centroid, k <= 26
+  chain -1: v, a affine in k, invariant under the forest step [proved]
+   chain -1: NOREL, unit-unit, constant data: contact edge, compatible, same for every k 4
+   chain -1: REL at every k (=> identically) 28
+   chain -1: REL tag sets [('L', 'L*')] 4
+   chain -1: REL tag sets [('L*',)] 4
+   chain -1: REL tag sets [('S',)] 20
+   chain -1: never meets in range 76
+   chain -1: SEP: 76 never-meeting patterns separated for every k > 26 (margin affine non-decreasing > 4, or borderline 4 with an axis-aligned offset: 12; or separated projections: 4)
+   chain -1: SHAPE: T(D_k) = odd-L1 ball of radius k about its doubled centroid, k <= 26
+RESULT PASS
