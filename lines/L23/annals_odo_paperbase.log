@@ -1,0 +1,10 @@
+FAIL ('L101 a_i0 != A_C v_i0', (4, (1, 4)), (2, -1), (1, 2))
+FAIL ('L101 a_i0 != A_C v_i0', (4, (7, 4)), (-1, 2), (1, -1))
+FAIL ('E96 incompatible subodometers', (9, (17, 12)), (2, '+'), (2, 1))
+K = 100 circles checked: 0 of 124  time 0.0s
+k-histogram of interior points: {}
+circles with T_1^+ / T_1^- overlap: 0
+same-sign different-index intersecting pairs (i<j): {}
+degenerate footprint points interior to T0 (k>=2, k<=1): 0 0
+DEG alternative convention (count degenerate subtiles) mismatches: 0
+RESULT FAIL (3)

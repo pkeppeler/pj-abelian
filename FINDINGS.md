@@ -4,6 +4,125 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:17Z (L21 03c3436, merged): single tiles done, G1-G5 for every single-tile cluster (unrefereed)
+
+L21's milestone 1 (`lines/L21/P1_single_tiles.md`).
+- **The theorem.** For every single tile whose twin subtiles overlap, X = W ∩ foot(Q) is contained in {x, ρx} with
+  x ≠ ρx, so |X| <= 2. With referee 8 sec. 6, this completes G5, and so G1-G5, for every single-tile cluster.
+- **General circles [proved]** by an abstract lemma. A winding argument makes one label class an arc of ∂Q; then the
+  absence of pinch points puts X at the two label changes. Cited inputs from the proof of Annals Lemma 7.3:
+  c.doubledecomp, c.applytop, T1, and the edge part of c.isolatetwin.
+- **Ford and diamond circles [proved]** directly from explicit shape lemmas, which L21 proves from Def. 7.1 and the
+  sec. 5 lattice propositions.
+- **[cert]** for all 4024 circles with c <= 1500, by two implementations (gtiles and ref8_tiles): |X| = 2 in all 3752
+  overlap cases.
+- **Side finding for L23.** The full vertex form of c.isolatetwin is false for every overlapping Ford tile. L21 reads
+  the Annals as claiming it only in the general case. L23 will check the text.
+
+Orchestrator rerun from a clean archive: `p1_check.py 600` PASS (13 s) and `p1_check_ref8.py 600` PASS (6 s). The full
+c <= 1500 reruns are running.
+
+Referee 9 launched to audit P1 (proof, cited inputs, case split, certificates, mutation test, own script). L21 has
+moved on to P2, the Step B classification.
+
+## 2026-12-13 16:15Z (referee 8b, d4db37c, merged): Lemma BR' refereed; Annals Lemma 4.4 leaves the trust base
+
+Referee 8b (`docs/referee_8b.md`):
+- **Lemma BR': PASS WITH FIX.** The proof is correct. The fix: state it one-sidedly (g <= q_A + o, competitor
+  f >= q_{A+dI} - o), because PROOF.md's (a2) is "m(C) not in int Gamma_3" with one-sided witnesses, and
+  C1a_hessians only shows Gamma_3 contains Gamma_Annals + I. The same proof covers it verbatim. Applied in
+  `analysis/recurrence/LEMMA_BR.md`, with a corollary in PROOF.md's form via the shift e(x).
+- **Finite web reduction: PASS.** (W2), web connectivity, holds via Thm 7.4. (W3) follows from the definitions.
+  Covering must be listed; it is now.
+- **Ford and diamond: PASS.** Both repairs prove (R_T) for arbitrary subsets of the tile interior, so they plug in
+  directly. Annals Lemma 4.4, the Prop. 4.3 reductions and Lap g <= 1 (Lemma B, D-F3) drop out of (a2). Lap g <= 1
+  stays an (a1) input.
+- **Annals arXiv v1 Prop. 2.3 (Ford): fails, but not on the q = 3 set.** That set has tile-boundary points, so it is
+  outside v1's case. v1's "otherwise some point lies on >= 2 E-boundaries" is false from q = 4. At p/q = 1/4,
+  X = {(2,1),(2,2),(3,2)} straddles int E_1 and int E_2 with every point on at most one boundary; I checked this by
+  hand. This happens in 450 of the 488 Ford tiles with q <= 40. It is the same E_1/E_2 coupling gap as v4's Claim.
+  So no published version proves Ford maximality; the chain induction is needed.
+- **Annals arXiv v1 Lemma 8.5 (general): false as stated.** Periodic co-infinite stable sets
+  X = Z^2 - (h + Lambda) exist for 492 of 498 circles with c <= 300 (smallest: diamond c = 12). This is also why
+  Lemma BR' must quantify over finite sets. Its cycle idea is credited in `lines/L20/general_repair.md` sec. 7 as a
+  partial prior appearance.
+
+Orchestrator rerun of `v1_checks.py 40 600 300` from a clean archive: identical up to one blank line, 7 s.
+
+**Net effect.**
+- The (a2) trust base for Ford and diamond circles is now: our own proofs, plus Annals Lemmas 4.1/4.2 (Ford) or the
+  explicit closed form (diamond).
+- For general circles: (R_T) via L20 (open in general, certified to c <= 1500), plus the cited Annals tile facts that
+  L23 is line-checking.
+- Not verified by anyone: Bou-Rabee's paper itself. We use only the argument, which is written out and refereed here.
+
+## 2026-12-13 16:08Z (librarian 9d58663; orchestrator c386828): no other maximality proof; Lemma 4.4 may drop out
+
+Librarian (`docs/library/MAXIMALITY.md`):
+- **No independent published proof** of maximality for general circles. GAFA (1208.4839) and Pegden-Smart (1708.09432)
+  cite the Annals paper for it.
+- **No erratum** for Prop. 4.3 or Lemma 10.5. The only acknowledged correction is the cutoff typo (2 -> 0) in v4.
+- **arXiv v1 (Sept 2013) of the Annals paper has a different argument.** v1 Prop. 2.3 handles Ford circles with a
+  2/3/4-boundary case split. v1 Lemma 8.5 handles general circles with a forest/cycle sketch, close to L20's Lemma A.
+  v2-v4 replaced both with the Claim-based induction that fails at q = 3. Whether v1's step survives the q = 3
+  counterexample is untested. v1 Lemma 8.5 is a prior appearance of Lemma A's idea and should be credited.
+- **Bou-Rabee (Adv. Math. 2024, 2110.07556) gets "on the boundary of Gamma" from recurrence alone,** on the F-lattice.
+
+Orchestrator (`analysis/recurrence/LEMMA_BR.md`, unrefereed): Bou-Rabee's argument written out on Z^2 in Annals
+conventions.
+- **Lemma BR.** If g = (1/2)x^t A x + o(|x|^2) is integer valued and no nonempty finite set is stable for Delta g,
+  then A is not in int Gamma.
+- **Proof.** If A + delta I were in Gamma with witness f, then the top level set of g - f would be a finite stable set.
+- **Finite-set version of Theorem R step 2.** A finite stable set cannot touch the web: there Lap = 1 forces all
+  four neighbours into the set, and the web is connected and infinite. So the set splits into stable pieces inside
+  tile interiors, and (R_T) empties each.
+
+**Consequence, if refereed:**
+- (a2) follows from (R_T) plus the web facts.
+- Annals Lemma 4.4 and the infinite-X step leave the trust base.
+- The open gap ((R_T) for every circle, via G0-G5) is unchanged.
+
+Sent to referee 8 (R8b), together with testing v1 Prop. 2.3 at q = 3.
+
+## 2026-12-13 16:04Z (R8 af66543, L20 b3972fc, merged): R8's c <= 1500 run; L20 fixes applied
+
+- Referee 8's own implementation (no project imports) matched L20's stepA.log exactly to c <= 1500: 678,144 clusters
+  and 1,765,000 deficit-1 points. Its single-tile anatomy: in all 249,068 single tiles without overlap, the only
+  deficit-1 point is the centre; in all 129,912 with overlap, |X| = 2 and X is one orbit of the 180-degree rotation.
+  So the one open single-tile statement holds for every circle to c <= 1500 [cert, two-implementation agreement on
+  the counts]. Run time 7 m 47 s; I have not rerun the 1500 job (I reran its 300 and 600 runs, identical).
+- L20 applied fixes 1-9 (G0 added; web connectivity from Thm 7.4; k <= 1 rule from sec. 9; Lemma 7.3 proof cited;
+  "nonempty F_G"; Step B classification listed as open; chain.py vs Theorem R cluster counts; stepA labels; dead code).
+  Orchestrator rerun of `stepA.py 300` from clean archives at e9561f1 and at the fix: byte-identical, PASS.
+- Process slip: L20 pulled before my push of the R8 merge, so it wrote its sec. 5 note from my message, not the
+  report. The report is on the remote now; L20 is asked to check the wording.
+
+## 2026-12-13 16:02Z (referee 8, 8edcb93, merged): L20's reduction holds; the gap is now precise
+
+Referee 8 audited L20's general-circle repair (`docs/referee_8.md`).
+- **No fatal error.** Lemma A: PASS (it needs one unstated hypothesis, G0: sub-pieces are edge-connected, which holds
+  for Annals tiles). Theorem R and the Annals inputs: PASS WITH FIXES (citations: web connectivity comes from Thm 7.4,
+  the k <= 1 Laplacian rule from the sec. 9 subodometers, and the Lemma 7.3 proof must be listed). Certificates: PASS.
+- **Stress test.** 30,000 synthetic clusters with an adversarial Laplacian: the lemma holds whenever G1-G5 hold, and
+  dropping any single one of G2-G5 produces failures. So each hypothesis is needed.
+- **Second implementation.** The referee wrote its own tiles, pattern, integer odometer, burning and G1-G5 from the
+  Annals text, sharing no code with L20. It matched L20 exactly at c <= 300 and matched the odometer for all 1,228
+  circles with c <= 600. So (a2) for c <= 600 now rests on two independent certificates.
+- **New proofs.** For single tiles: G2, G3 and G4 are proved, and so is G5 when the twin subtiles do not overlap. With
+  overlap, G5 reduces (by a 180-degree symmetry argument) to one statement: the set X of deficit-1 points has
+  exactly 2 elements.
+- **Gap statement corrected.** Besides G2/G3/G5 for chains, the fact that the recursion produces only chains (L20's
+  Step B classification) is itself only certified, so it is part of the gap.
+
+Orchestrator reruns (clean archive, `python3 -I`): `lemmaA_synthetic.py 30000 8`, `ref8_tiles.py 300 300` and
+`ref8_tiles.py 600 600` (1 m 48 s) all PASS with logs identical to the committed ones.
+
+Next: fixes 1-9 sent to L20. Three new lines on what is left:
+- L21, the topological route: |X| = 2, then the classification, then the chain layout lemma;
+- L22, a finite-type computer-assisted route, with a kill criterion;
+- L23, a line-check of the cited Annals inputs (Lemma 7.3, Thm 7.4, secs. 8-9, Lemmas 10.1-10.3), since the paper
+  already had one false claim.
+
 ## 2026-12-13 15:56Z (L20 final e9561f1, merged): (a2) certified for every circle with c <= 600
 
 - **The integer-odometer cross-check to c <= 600 passes** (`lines/L20/crosscheck.log`, 4a6fe8b).

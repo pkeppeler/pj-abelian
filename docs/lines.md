@@ -34,13 +34,14 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | DONE (ae5725f merged): Claim false as printed (v2-v4; no erratum), gap genuine; chain-induction repair for all Ford circles (q<=64 real, m<=40 synthetic); tile-free cert sound |
 | L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | DONE (05afd19, a5eb9fb, 18353ad merged; refereed by R6, findings closed): K1 proved mod C2 (no LPS); K2 = 1-1/tau conditional on (a2) |
-| L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | DONE pending R8 (e9561f1 merged): Lemma A + Thm R proved; (a2) cert c<=600 (crosscheck PASS 1228 circles); G1-G5 cert c<=1500; G2,G3,G5 open in general |
+| L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | DONE, refereed by R8 (no fatal error; R8 fixes applied in b3972fc, merged) (e9561f1 merged): Lemma A + Thm R proved; (a2) cert c<=600 (crosscheck PASS 1228 circles); G1-G5 cert c<=1500; G2,G3,G5 open in general |
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
-| R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93 merged): no fatal error; Lemma A PASS, Thm R and inputs PASS WITH FIXES; single-tile G2-G4 proved, G5 reduced to abs(X)=2; c<=1500 log pending |
-| L21 | (launching) | claude/line-L21-chains | topological route: single-tile abs(X)=2, Step B classification, chain layout |
-| L22 | (launching) | claude/line-L22-finitetype | finite-type route for chain layouts (kill criterion: type count grows) |
-| L23 | (launching) | claude/line-L23-annals | line-check of Annals Lemma 7.3, Thm 7.4, secs. 8-9, Lemma 10.1-10.3 |
+| R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1 DONE (03c3436 merged): abs(X)<=2 for single tiles proved (general via Annals Lemma 7.3 proof claims; Ford/diamond via shape lemmas), cert c<=1500 two implementations; under audit by R9. Now on P2 |
+| L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | finite-type route for chain layouts (kill criterion: type count grows) |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | line-check of Annals Lemma 7.3, Thm 7.4, secs. 8-9, Lemma 10.1-10.3 |
+| R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | auditing L21 P1 (abs(X)<=2, single-tile G5) |
 
 ---
 

@@ -19,7 +19,12 @@ low-moderate (part rests on a long published proof not checked here) / moderate 
 | **C3** Federer 2.10.25 | a.e. line meets N' n K countably | 4.1 step 1 | textbook (side hypothesis: Y boundedly compact or sigma-finite; both hold) | **pinned**, hypotheses checked (k = 0, m = 1, Y = R); **elementary replacement**: Banach indicatrix theorem for each rectifiable curve | **very low** |
 
 **Largest remaining risk:** C1(a)(a2), maximality of the Annals odometers, for the infinitely many non-Ford,
-non-diamond circles not certified (Annals Lemma 10.5; line L20). Its published proof has a genuine gap
+non-diamond circles not certified (Annals Lemma 10.5). L20's replacement (Lemma A, Theorem R) was refereed by
+referee 8 with no fatal error (`docs/referee_8.md`); it reduces (a2) to layout properties G1-G5 of chains of tiles, open
+in general (lines L21, L22) and certified to c <= 1500, with (a2) itself certified to c <= 600 by two independent
+odometer checks. The Annals inputs it still cites (Lemma 7.3, Thm 7.4, secs. 8-9, Lemmas 10.1-10.3) are being
+line-checked (L23). Annals Lemma 4.4 is no longer used for (a2): Lemma BR' (`analysis/recurrence/LEMMA_BR.md`,
+after Bou-Rabee 2024; refereed by referee 8b) needs only finite stable sets. The published proof has a genuine gap
 (`lines/L13/C1a_followup.md`). For Ford circles the gap is closed for all q (`lines/L13/C1a_ford_repair.md`, chain
 induction of referee 5; refereed by referee 7, ac3e9ee). Diamond circles: direct proof in `analysis/diamond_orch/DIAMOND.md`
 (orchestrator, 5b4cb5b; refereed by referee 7 part D, 29b20dd, which also proves its Lemma 4.5/4.6 inputs for all k). The lower bound of the Main Theorem

@@ -17,15 +17,27 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
   published proof of (a2) (LPS Annals Prop. 4.3 Claim, Lemma 10.5) has a gap: L13 `C1a_followup.md` (ad774f6),
   confirmed by referees 4 and 5. Status of the repair (orchestrator update, 2026-12-13):
   * **Ford circles, all q: proved.** Referee 5's chain induction, written out in `lines/L13/C1a_ford_repair.md`, and
-    audited PASS by referee 7 (`docs/referee_7.md`, ac3e9ee). Inputs: Annals Lemma 4.1, the boundary clause of
-    Lemma 4.2, Lemma 4.4 and the two fixed reductions.
+    audited PASS by referee 7 (`docs/referee_7.md`, ac3e9ee). Inputs: Annals Lemma 4.1 (growth), the boundary
+    clause of Lemma 4.2, and elementary covering and web connectivity. Annals Lemma 4.4 and the two Prop. 4.3
+    reductions are no longer needed, by Lemma BR' (below).
   * **Diamond circles, all k: proved and refereed** (`analysis/diamond_orch/DIAMOND.md`; referee 7 part D, 29b20dd).
     A direct extremal argument on the explicit interior Laplacian, as Annals Prop. 4.7 indicates; referee 7 proved
-    the Lemma 4.5/4.6 inputs for all k, so only Annals Lemma 4.4 and the two fixed reductions are used.
-  * **All other circles: open.** L20 (`lines/L20/general_repair.md`) proves a general Step A (Lemma A) and reduces
-    (a2) to three layout properties of chains of Annals tiles (G2, G3, G5). These are certified for every circle with
-    c <= 1500 (given the Lemma 10.3 pattern, which is cross-checked against an integer odometer for c <= 600) and
-    unproved in general. Merged (e9561f1); under audit by referee 8.
+    the Lemma 4.5/4.6 inputs for all k. With Lemma BR' (below) nothing else from the Annals is used for (a2).
+  * **All other circles: open, reduced and refereed.** L20 (`lines/L20/general_repair.md`) proves a general Step A
+    (Lemma A) and Theorem R: (a2) follows from layout properties G1-G5 of the clusters of Annals tiles that the
+    recursion produces. Referee 8 (`docs/referee_8.md`, 8edcb93) found no fatal error (Lemma A PASS; Theorem R and the
+    Annals inputs PASS WITH FIXES). It proved G2-G4 for single tiles and reduced their G5 to one counting statement
+    (|X| = 2), which its independent code certifies for all 129,912 overlapping single-tile clusters with c <= 1500
+    (`analysis/referee_8/ref8_tiles_1500.log`, af66543). Still open in general: |X| = 2; the classification of clusters as chains; G2, G3, G5 and the overlap half
+    of G4 for chains; and a line-check of the cited Annals inputs (Lemma 7.3, Thm 7.4, secs. 8-9, Lemmas 10.1-10.3).
+    Lines L21 (topological route), L22 (finite-type route) and L23 (Annals line-check) work on these. (a2) itself is
+    certified for every circle with c <= 600 by two independent integer-odometer checks (L20 crosscheck, referee 8),
+    and G1-G5 for c <= 1500 given the Lemma 10.3 pattern.
+  * **Lemma BR' (2026-12-13, refereed by referee 8b, `docs/referee_8b.md`).** `analysis/recurrence/LEMMA_BR.md`, after
+    Bou-Rabee (Adv. Math. 2024, sec. 1.2): if g_C <= q_{A_C} + o(|x|^2) and no nonempty FINITE set is stable for
+    Lap g_C, then m(C) is not in int Gamma_3. A finite stable set cannot touch the web (Lap = 1 there, web connected and
+    infinite), so it reduces to (R_T) in tile interiors. Annals Lemma 4.4, the infinite-X reductions and Lap g_C <= 1
+    leave the trust base of (a2) for every circle. The open part, (R_T) for general circles, is unchanged.
   See sec. 0 and sec. 6, C1(a).
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -99,7 +111,7 @@ Algebra (h = closed form, 2h in (1.3627941, 1.3627942)): [Lean] L8 `Algebra.lean
   * (a2) is **not** in the trust base for general circles. Its published proof has a gap (L13 ad774f6; referees 4
     and 5). Repaired: Ford circles, all q (L13 `C1a_ford_repair.md`, refereed by R7); diamond circles, all k
     (`analysis/diamond_orch/DIAMOND.md`, refereed by R7 part D). Certified for every circle with c <= 600, and for c <= 1500 given the Annals Lemma 10.3 pattern
-    (L20, e9561f1, merged; under audit by referee 8; earlier L13 certificate: c <= 150). The **lower
+    (L20, e9561f1; refereed by R8, 8edcb93, no fatal error, two independent odometer checks to c <= 600; earlier L13 certificate: c <= 150). The **lower
     half** is stated conditionally on (a2) for every circle (sec. 0).
 * (b) **Exact-arithmetic Python certificates**: every cert row of the ledger except FI-W, which is now Lean (its Python
   certificate is kept as a cross-check). These are rationals, Q(tau) exact, arb intervals and Bernstein, audited by
