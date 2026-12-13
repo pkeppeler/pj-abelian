@@ -1,0 +1,1 @@
+{"W": 7801, "hessians_with_several_patches": 180, "nonunique": 0}
