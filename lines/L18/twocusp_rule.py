@@ -11,7 +11,7 @@ Pinned = exactly one admissible candidate (then it is the true one or the rule i
 the truth among them; contradicted = the truth is not admissible.
 Gap-law values g* are taken from OTHER widths only (out of sample): for each Hessian pair, the set of gaps seen at the
 other widths; if that set has more than one value the cusp is reported as 'gap law broken'.
-Usage: python3 twocusp_rule.py   (reads tc2_*.json in L18_WORK; writes data/twocusp_summary.json)"""
+Usage: python3 twocusp_rule.py   (reads tc2_*.json in L18_WORK, else data/tc2_records.json.xz; writes L18_WORK/twocusp_summary_full.json and the compact data/twocusp_summary.json)"""
 import os, sys, json, glob
 from fractions import Fraction as Fr
 from collections import defaultdict
@@ -41,10 +41,29 @@ def half_int(z): return all((2 * x).denominator == 1 for x in z)
 def F(v): return Fr(v)
 
 
-def main():
+def load_tc2():
+    """tc2 records: from L18_WORK/tc2_*.json if present (fresh twocusp.py runs), else the committed data/tc2_records.json.xz."""
     recs = []
     for f in sorted(glob.glob(os.path.join(work, "tc2_*.json"))):
         recs += json.load(open(f))
+    if not recs:
+        import lzma
+        with lzma.open(os.path.join(HERE, "data", "tc2_records.json.xz"), "rt") as f: recs = json.load(f)
+    return recs
+
+
+def compact(out):
+    c = json.loads(json.dumps(out))
+    for k, v in c["results"].items():
+        if k in ("R2_R8", "R2_R32"):
+            v["detail"] = [[d["W"], d["gap"][0], d["gap"][1], d["side"], d["gen"], d["bend"], d["kind"], d["n_adm"]] for d in v["detail"]]
+            v["detail_fields"] = ["W", "a", "b", "side", "gen", "bend", "kind", "n_adm"]
+        else: v.pop("detail")
+    return c
+
+
+def main():
+    recs = load_tc2()
     # gap-law table: per Hessian pair and width, a Counter of gaps over all parent candidates
     from collections import Counter
     table = defaultdict(lambda: defaultdict(Counter))
@@ -117,7 +136,8 @@ def main():
                                    n_adm=len(adm), adm=[[a[0][0], a[0][1]] for a in adm[:16]]))
             out["results"][f"{rule}_R{R}"] = dict(stats=dict(stats), detail=detail)
             print(rule, "R =", R, dict(stats), flush=True)
-    json.dump(out, open(os.path.join(HERE, "data", "twocusp_summary.json"), "w"), indent=0)
+    json.dump(out, open(os.path.join(work, "twocusp_summary_full.json"), "w"))          # full, read by twocusp_step.py
+    json.dump(compact(out), open(os.path.join(HERE, "data", "twocusp_summary.json"), "w"), separators=(",", ":"))
 
 
 if __name__ == "__main__":
