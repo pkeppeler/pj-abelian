@@ -88,6 +88,8 @@ def main():
                         kinds_ = tuple(sorted(set(kind(pi) for pi in Ps)))
                         st[(tag, "kinds", kinds_, "split partner circle unit", all(W[pi]["C"][0] == 1 for ri, pi in sp_pairs),
                             "owns-both partners unit", tuple(sorted(set(W[pi]["C"][0] == 1 for pi in Ps if kind(pi).startswith("owns")))))] += 1
+                        adj = [s_ for s_ in (sa1, sa2) if abs(s_[0] - s0[0]) + abs(s_[1] - s0[1]) == 1]
+                        st[(tag, "split partner owns the square edge-adjacent to s0", all(any(a_ in W[pi]["sq"] for a_ in adj) for ri, pi in sp_pairs), len(adj))] += 1
                         st[(tag, "both split children are partners", len(set(pi for ri, pi in sp_pairs)) == 2)] += 1
                         # minimal-depth R, as in CC
                         dmin = min(W[ri]["depth"] for ri, pi in pairs)

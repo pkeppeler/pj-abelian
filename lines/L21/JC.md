@@ -238,7 +238,7 @@ Script `cc_split.py` (log `cc_split_300.log`, PASS). It uses L27's builders read
 | exit y1, 1152 configurations | count |
 |---|---|
 | some split child of N_a is a chain partner | **1152 / 1152** |
-| exactly one split child is a partner (the one edge-adjacent to s0's side) | 1152 |
+| exactly one split child is a partner, and it owns the square edge-adjacent to s0 | 1152 |
 | R for that pair lies strictly below S: depth 1..8 below S (1: 160, 2: 288, 3: 296, 4: 200, 5: 112, 6: 64, 7: 24, 8: 8) | 1152 |
 | the split partner is a unit piece | 1152 |
 | other partners also exist, owning both sa1, sa2 (c > 1: CH's (END) cross pair {U, V}) | 792 |

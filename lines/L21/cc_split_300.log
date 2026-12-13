@@ -10,6 +10,7 @@ cc_split.py: K = 300, generic circles, CC triple-point corners
   ("y1 (JC-type, between N_a's two squares)", 'kinds', ('split child',), 'split partner circle unit', True, 'owns-both partners unit', ()) 360
   ("y1 (JC-type, between N_a's two squares)", 'some P is a split child of N_a', True, "every P on N_a's side is a split child", False) 792
   ("y1 (JC-type, between N_a's two squares)", 'some P is a split child of N_a', True, "every P on N_a's side is a split child", True) 360
+  ("y1 (JC-type, between N_a's two squares)", 'split partner owns the square edge-adjacent to s0', True, 1) 1152
   ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (1,)) 160
   ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (2,)) 288
   ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (3,)) 296
