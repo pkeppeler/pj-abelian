@@ -22,6 +22,8 @@ Labels: **[proved]**, **[cert]** (script, range, log), **[cited]**, **[open]**.
 | (CC') ⟹ (DF) | static form implies the dynamic one | **[proved]** from R0 |
 | (CJ) | every actual Ford corner configuration sits at an interior junction or centre of some piece | [cert] c <= 150 (300 running); [open] |
 | (CJ) ⟹ (CC') | | [proved] from L-loc |
+| **CJ-Lap** | at every corner configuration Lap g_{C0}(x) = 0 | **[proved]** from FD-SG, Lemma 0 and (LE) [cert] (sec. 5) |
+| **DF-N** | (CC') ⟺ (N1): N_{A→P} = 1 at every junction and the c4 = 0 centre (L24's count is exact) | **[proved]** by counting (sec. 5); (N1) [cert] (L24 8.7, c <= 300) |
 | Route (i) as stated | "the S-partner in a corner configuration is never a piece at that position" | **FALSE** (sec. 3) |
 | Route (ii) | "{P, adjacent sub-block} + one piece outside closes the chain" | **fails**: P is always L* to the adjacent sub-block, but no third member exists (sec. 3) |
 | corner ⟹ same sign | at every actual corner configuration, F's two sub-blocks at x have the same sign | [cert] c <= 150 |
@@ -34,6 +36,9 @@ Labels: **[proved]**, **[cert]** (script, range, log), **[cited]**, **[open]**.
   junction or centre of some piece, and none is at a web point or a K2 point, the only points where DIAG runs.
 - So the robust form of (DF) is (CJ). It is [cert] and open. Route (i) as literally stated is false, and route (ii)
   does not close.
+- **Sec. 5:** at every corner configuration Lap g = 0 (proved from FD-SG, Lemma 0 and one [cert] L*-relation).
+  Counting over a period then shows (CC') ⟺ (N1), i.e. L24's junction count N_{A→P} = 1 is exact. So (DF) is the
+  same fact as the exactness of the junction count.
 
 ## 1. The static reduction
 
@@ -105,9 +110,11 @@ c <= 300: `cmp_cc_300.log`, run in progress; added when it finishes.
     [cert].
   - Its second half fails: no actual piece of P's L*-class owns the fourth square or F's square opposite P's
     (0 / 58,464). So {P, sub-block} never closes into a chain covering N̄(x).
-  - At 30,632 of the configurations no covering chain of actual pieces exists at x at all.
-  - So route (ii) cannot make (DF) unnecessary. It could only replace DIAG at points that are, by (CJ), junctions,
-    where K2/(M) never need a chain.
+  - In fact no covering chain exists at any corner configuration: Lap g(x) = 0 there (sec. 5), and a chain would
+    force Lap g(x) = 1 (LAP Lemma 2). An earlier version of this file reported "no chain at 30,632, some chain at
+    27,832". That count was a script error: the piece Q_4^- = S_4^+ is listed once under each of T_1^±, and the test
+    paired it with itself. Corrected in `cmp_cc.py`.
+  - So route (ii) cannot make (DF) unnecessary.
 
 ## 4. Relation to L27's (N0)
 
@@ -124,7 +131,64 @@ c <= 300: `cmp_cc_300.log`, run in progress; added when it finishes.
 - The shared ingredient is the orientation of the S-partner (or of the chain arriving from the parents) relative to
   the same-sign sides of F. L27's seam-side orientation analysis is the right place for that.
 
-## 5. Status and what a proof of (CJ) needs
+## 5. The corner configurations carry Lap g = 0; (CC') is equivalent to an exact junction count
+
+**Proposition CJ-Lap [proved, given FD-SG (L24 LAP 8.5, proved), LAP Lemma 0, and (LE) below].** At every corner
+configuration (F, P, x), Lap g(x) = 0, for g = g_{C0}.
+
+**(LE) [cert c <= 150: 58,464 / 58,464 (`cmp_cc.py`, `cmp_cj.py`); open].** P is L*-related to E', the sub-block of F
+owning the square at x next to P's square. This is L23's relation table (REPORT 10.14) read against the ADJACENT
+inside square rather than the opposite one. A symbolic proof is of the same kind as the 8 pairs L23 offered.
+
+*Proof.*
+1. F owns two adjacent squares at x, all on one side of x. So exactly one neighbour y of x is not in T(F): the one
+   between P's square and the fourth square. y is a vertex of P's square, so y ∈ T(P) and g(y) = G_P(y).
+2. x ∈ ∂F. LAP Lemma 1 with W(C_F) gives Lap g(x) = 1 + (g - G_F)(y) = 1 - (G_F - G_P)(y).
+3. Split (G_F - G_P)(y) = (G_F - G_E')(y) + (G_E' - G_P)(y).
+   - E' and P are L* (LE) and share the vertex x, so G_E' = G_P by Lemma 0. The second term is 0.
+   - E' is a subtile of F owning one of F's two squares at the same-sign seam end x, and y ∈ N(x) \ T(F). FD-SG
+     (same-sign Ford seam end) gives G_E'(y) - G_F(y) = -1, so the first term is 1.
+4. So Lap g(x) = 1 - 1 = 0. ∎
+
+[cert] `cmp_cj.py 150` (log `cmp_cj_150.log`): at all 58,464 configurations, delta = (G_F - G_P)(y) = 1 and
+Lap g(x) = 0. The split is (1 by FD-SG) + (0 by Lemma 0), and LAP Lemma 1's identity holds.
+
+**Theorem DF-N [proved].** Given the inputs of K2 and (M) other than (DF), JC (for LAP 8.8), and CJ-Lap: (CC') holds ⟺ the
+junction count is exact,
+
+    (N1) N_{A→P}(x, y) = 1 at every junction and at the c4 = 0 centre,
+
+with A, y and JC's piece P as in LAP 8.8. By LAP 8.7, N <= 1, so (N1) is N >= 1.
+
+*Proof.* Count over one period of Λ_{C0}. Call a K2 point or web point **bad** if some actual corner configuration
+sits at it, and **good** otherwise.
+1. **Good points: Lap g = 1 = P.** By R0, DIAG at a good point meets no corner configuration. Its Ford S-steps then
+   succeed (L25: 9.6D fails only at corner configurations), so K2's and (M)'s proofs produce a chain.
+2. **Bad points: Lap g = 0 = P - 1**, by CJ-Lap.
+3. **Points interior to a subtile:** Lap g = P (restriction + IH).
+4. **Junctions and the c4 = 0 centre:** Lap g(x) = 1 - dev(A) = 1 - N_{A→P} and P(x) = 0 (LAP 8.8 telescoping:
+   dev(A) = N_{A→P}). So Lap g - P = 1 - N ∈ {0, 1}.
+5. **There are no other points** (NK4).
+6. Σ_period Lap g = 1 (Lemma 10.1, (1.3)) and Σ_period P = 1 (Mass Lemma), so
+   0 = Σ_U (1 - N) - #bad (per period).
+   Both terms are >= 0. So #bad = 0 ⟺ N = 1 at every point of U. And #bad = 0 is (CC') (mod Λ). ∎
+
+**Consequences.**
+- **(DF) ⟸ (CC') ⟺ (N1).** The positional statement about Ford corner configurations at web/K2 points is equivalent
+  to the exactness of L24's junction count: every junction's A-tower passes exactly one same-sign Ford split.
+- (N1) is [cert]: L24 8.7, N = 1 at all 4,608 junction and 208 centre cases to c = 300.
+- So (DF) and L24's "N = 1" data are one fact seen from two sides. A proof of either gives the other, given
+  CJ-Lap ((LE) + FD-SG).
+- This is the "one lemma" asked for in the (N0) cross-link, but for (N1) rather than (N0). (N0) says no same-sign
+  split on CH's towers. (N1) says exactly one on JC's towers at junctions. Both are the seam-side orientation
+  question for Ford pieces.
+
+**Non-circularity.**
+- CJ-Lap uses Lap only through LAP Lemma 1 at x with W(C_F) (C_F < c0), plus FD-SG and Lemma 0.
+- The counting uses the period sum, the Mass Lemma, IH, NK4 and LAP 8.8's telescoping (SG at circles < c0, FD-SG).
+- None of them uses K2(C0), W(C0) or (DF).
+
+## 6. Status and what a proof of (CJ) needs
 
 - **(DF) is reduced to (CC') [proved].** (CC') is the static statement that at K2 and web points of T0 no actual Ford
   piece has an actual S-adjacent partner in a corner placement. [cert c <= 150]
