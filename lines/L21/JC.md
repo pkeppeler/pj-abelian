@@ -635,3 +635,35 @@ data are consistent with one lemma, by induction on depth:
 
 [cert (⇐): T0 to c = 300, and depths <= 2 to c = 150. (⇒) is L26's (CJ), cert to 150. The "generic X" refinement of
 (CJ) is untested here: L26's statement says "some piece".]
+
+### 2.18 L27's recursive corner-tower rule on the JC witnesses [cert c <= 300, circle sequence only]
+
+Script `jc_cornerrec.py` (log `jc_cornerrec_300.log`). Starting at Y = B (the level-1 subtile owning s_i + e):
+1. Classify x in Y's **own** tiling. The lattice translates of Y owning the other squares at x decide two-tile vs
+   triple.
+2. Take the direction circle(s) C_i of those translates with c_i > 1 (else any).
+3. Step to the first actual piece of circle C_i on B's tower owning s_i + e.
+4. Repeat until Q_i is reached.
+
+| case | steps (classification at each level) | reaches Q_i |
+|---|---|---|
+| junction, Q_i = B (no step) | - | 504 |
+| junction | two-tile | 744 |
+| junction | triple | 472 |
+| junction | two-tile / two-tile | 200 |
+| junction | two-tile / triple | 184 |
+| junction | triple / triple | 184 |
+| junction | two-tile ×3 | 16 |
+| **total junction** | | **2304 / 2304** |
+| centre | two-tile, then stuck | **0 / 104** |
+
+**Junctions.**
+- L27's rule, with the direction chosen in each piece's own frame, reproduces B's corner tower down to the JC
+  partner Q_i at every witness. That takes at most 3 levels.
+- Only the circle sequence is tested here. That each step lands on the right square (L27's P_k / arc-end formula) is
+  implied by the actual piece owning s_i + e, but the closed-form positions were not compared.
+
+**Centre.** After one step the tower piece Y is a Ford tile (e.g. c = 9) owning **two** squares at x, and its only
+neighbour direction at x is the **line**, which has no tiles. So x is not a convex corner of Y, and the rule has
+nothing to step to. The centre needs the Ford layout (L23 10.14 / CH.md 7.2 Fact 1) at that step instead of the
+string rule.
