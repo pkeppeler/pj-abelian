@@ -45,6 +45,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1 (1336bde); 3ae1984: W at seam ends given (M) with hypothesis; Lemma 10.3 [proved] from pair lemma F + combinatorial certs + Mass Lemma. d9dfc1b: seam-end lemma SE [cert 300] gives K3 and the stalled half of F; W/K2 needs SE + F for all touching pairs. NOW: joint hypothesis H(c) and its induction step |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | STARTED: chain existence, K2 and (M) in chain form ((S2)); combinatorial half of the 10.3 repair |
+| L26 | (starting) | claude/line-L26-comparison | NEW: comparison / potential-theory route to the core of H(c) (SE-i, SE-ii, SG, MT0) |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED (310b925): no FAIL; chain W + K2 + (LB) + Mass Lemma => Lap g_C = P_C proved; open inputs exactly K2, (LB), (M) chain form; fixes F1-F12 sent |
 
@@ -436,3 +437,17 @@ Targets, for every generic circle C0 (c0 > 1, not Ford/Diamond):
 Inputs: LAP.md secs. 1-2 and the "which chains occur" data under K2; thick.py / thickweb.py; L23 REPORT 3.3,
 annals_moreover.py; L21 P1-P3 and K1; Annals secs. 7-9 (double decomposition, Lemmas 9.6-9.8, boundary strings).
 Out of scope: H(c), SE, F (L24 and L21).
+
+## L26: comparison route to the core of H(c)  (branch `claude/line-L26-comparison`, full-network environment)
+
+Why: after referee 12 and L24's 2d5d0ba/d0c165d, the analytic half of the Lemma 10.3 repair is one joint induction
+hypothesis H(c) (LAP.md sec. 8.2). Its open core is SE-i, SE-ii and SG for the new circle, and |D| <= 1 at uncovered
+edges. L24 attacks it through the tile decomposition / boundary strings; L21 by descent, on the K3 piece only.
+L26 is a third, methodologically different attack: maximum principle, comparison and discrete potential theory.
+- In the induction on c, every smaller circle C' already satisfies Lap G' = P_{C'} on all of Z^2 (referee 12, F10).
+- At a seam end, D = G_A - G_B vanishes on T(A) ∩ T(B), since both equal g there. It is integer-valued, has known
+  Laplacian P_A - P_B, and is quasi-periodic (Lemma 10.1).
+- SE-i/SE-ii ask for its value one step off that zero set; SG and F ask similar one-step questions.
+- MT0 (g <= G_S on T0, [cert] 1500) is a comparison statement of the same kind.
+Target: a proof of any one of SE-i, SE-ii, SG or MT0 for the new circle from the induction hypothesis. Failing that,
+a precise reason why comparison arguments cannot see these values.
