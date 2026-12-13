@@ -287,6 +287,13 @@ an interior vertex of the concatenation. ∎
 
 My proof of (S81c) does not use ADJ.
 
+**Scope (R14-1, referee 14).** The transfer from G to an Annals tiling needs c > 1. For c > 1 the touching graph
+of the tiling is G (Thm 7.4). For c = 1 the touching graph is the square grid, not G. Strings in an Annals tiling are
+therefore to be read with **lattice adjacency**: neighbours differ by ±v(P, C) for the parents P of C. For c > 1 this
+is literally Annals' touching. For c = 1 it adds the diagonal ±(1 + i), and then the lattice-adjacency graph is G
+again, after the same normalisation. Under this reading every statement of this file applies to every tiling,
+c = 1 included.
+
 **Check of L23's reduction.** REPORT sec. 9.8 and 10.3, and the docstrings of `s81_check.py` and
 `annals_s81_inst.py`, state that after an orientation-preserving linear map the touching graph is G.
 - This is correct, conditional on Thm 7.4 giving neighbour vectors ±w1, ±w2, ±(w1 + w2) with Lambda = Z w1 + Z w2.
