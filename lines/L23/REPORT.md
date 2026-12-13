@@ -2227,11 +2227,34 @@ lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 match
 **Status.**
 - T1-T5 and Thm 7.4 at Ford quadruples are [proved] given LAYOUT + LATTICE and the v_i0 identification. Those three
   are [cited: sec. 4, L27 Fact 2] and [cert to 1500] (VAL here and in annals_fordseam).
+- **T6 at Ford (M41, q2 >= 2, the same script and log).**
+  - Double decomposition, fitted from the real tiles. One formula covers both cases 2q2 > q1 and 2q2 < q1:
+    - Q2+ = [q1,q) x [q1-q2,q1), Q2- = [q2,2q2) x [0,q2);
+    - Q4+ = [2q2,q) x [0,q1-q2), Q4- = S4+ = [q2,q1)²;
+    - S2+ = [q1-q2,q1) x [q1,q), S2- = [0,q2) x [q2,2q2);
+    - S4- = [0,q1-q2) x [2q2,q);
+    - line points Q3+ = (q2,q2), Q3- = (q,q1-q2), S3+ = (0,2q2), S3- = (q1,q1).
+  - Q4± overlap exactly when q1 > 2q2 (C4 youngest), as in 5.2. VAL [cert to 1500]: 9,024/9,024 double-decomposition
+    pieces match the real tiles, and the forms stay homogeneous.
+  - Checked in every cell, in canonical labels AND σ-labels (the ε = +1 class):
+    - first clause in the EDGE/square sense (a piece T_i^± shares an edge or a square only with figure-adjacent tiles):
+      PASS;
+    - (b) foot(T1+) ∩ foot(T2+) ⊆ foot(Q2+) ∩ foot(T2+): PASS;
+    - (c) foot(T1+) ∩ foot(T1-) ⊆ (Q2+ ∩ S3-) ∪ Q4- ∪ (Q3+ ∩ S2-): PASS.
+  - **Negative, a checked fact:** T6's first clause in the VERTEX (footprint) sense is **FALSE at every Ford circle**.
+    - The non-adjacent vertex contacts are exactly 4 single-vertex corners: T1+/R22, T1-/R20, T2+/R13, T2-/R11. That
+      is 1 common vertex, no common edge and no common square, in all 11 cells and both labellings.
+    - Four Ford pieces meet at a lattice vertex, which cannot happen in a generic tilde tiling (R16's "no vertex in 4
+      tiles").
+    - This matches the earlier Ford corner contacts (11.4, NOREL; USES row 15 "corner contacts irrelevant").
+    - Consumers of T6 at Ford/Ford-adjacent quadruples must use the EDGE sense. The generic 6.1-EDGE argument is not
+      affected: it applies 6.1 only at generic C0. At Ford Q1/Q2 the induction hypothesis uses T1-T5 (P1/P2, 11.12),
+      not T6's vertex clause.
+- **Status after M41.** At Ford quadruples, T1-T5, Thm 7.4 and T6 (EDGE sense; (b), (c)) are [proved] given LAYOUT +
+  LATTICE + the v_i0 and double-decomposition identifications. All of those are [cited] and [cert to 1500] by VAL.
 - **Not yet done:**
-  - T6 at Ford (needs the double decomposition: T1± as a q1-Ford tile with parents q2 and q1 - q2, again homogeneous,
-    so the same method applies);
   - the Diamond base (AFF harness);
-  - LAYOUT itself.
+  - LAYOUT itself (and the double-decomposition identification, which is LAYOUT one level down).
 
 ## 8. Impact on the project
 
@@ -2294,7 +2317,7 @@ lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 match
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
-| `annals_fordbase.py K`, `annals_fordbase_1500.log` | M40: Ford base T1-T5, Thm 7.4 by ratio cells (11 cells, exact breakpoints) + VAL vs real Ford tiles | 1500: 5 min |
+| `annals_fordbase.py K`, `annals_fordbase_1500.log` | M40-M41: Ford base T1-T6, Thm 7.4 by ratio cells (11 cells, exact breakpoints) + VAL vs real Ford tiles (pieces, v, double decomposition); T6 vertex sense fails by 4 corners (recorded) | 1500: 5 min |
 | `annals_79.py K`, `annals_79_600.log` | M35-M37: Claim 7.9 repair: SYM (both triples exact T5 in all six tangency orders), touching + (R) cert | 600: 1 min |
 | `annals_succ.py K [--unit]`, `annals_succ_600.log`, `annals_succ_unit_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
