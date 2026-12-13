@@ -46,7 +46,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (R1-base) is sharp: x one step from a joint in 94% (26538fd); face route withdrawn; now: tabulate the adjacent joint as an X-level vertex per label triple |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (f4addba): R15 fixes applied; open inputs (DF-b), L23 10.15 |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | DDU proved, DFU exhaustive; DUg [cert 600], local split-tip picture n-stable 72/80 (829086f); now: depth-2 DUg encoding, base n=2,3 + induction |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | (T7-D) DDU, DFU proved; DUg proved given (W) witnesses [cited, cert 384/384] + AFF (bd03326); now: tie (W) to the 7.3 re-proof, DDg parametrisation, Dgg depth-3 witnesses |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
@@ -59,7 +59,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | all-W no-go for local laws [proved, sympy] (ba6b7b1); scaling [cert] not exact; selectfill 95/95; now: W=2008 thin strip, band-height test (O(W) rule?), piece count via L29 |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | all-W local-law no-go [proved]; certshape 7 widths (38c1642); now: piece count via L29 segmentation, W=2008 strip, band-height test |
 
 ---
 
