@@ -19,4 +19,5 @@
 # U is a Q copy (not Ford: outside (EF-4)) 24
 # cert: Diamond Q with a Ford parent has c = 12 and parents (1, 1, 4) 2
 # skip: not a single common vertex (0) 24
+# slope given (S-inst): LAT PASS, SLOPE PASS 24
 # RESULT PASS

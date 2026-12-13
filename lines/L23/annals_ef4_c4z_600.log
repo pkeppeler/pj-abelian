@@ -37,5 +37,6 @@
 # class (-1,0) mirror placement (3, 2, 1): w' = (-1 q1 + -1 q2, -1 q1 + 1 q2)
      ['copy+: same-sign split, partners found 1: [\'T1+->none modelled\', "T2+->other copy\'s level-3 S2-"]', 'copy-: same-sign split, partners found 1: [\'T1-->none modelled\', "T2-->other copy\'s level-3 Q2+"]']
     cells agree: True
+# VAL real c4 = 0 centre partner: LAT PASS, SLOPE PASS 216
 # VAL real c4 = 0 centre: ["same-sign split, partners found in the other copy's hierarchy: 1", "same-sign split, partners found in the other copy's hierarchy: 1"] 108
 # RESULT PASS

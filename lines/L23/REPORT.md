@@ -2978,6 +2978,46 @@ actual piece. At the c4 = 0 centre it is a level-3 piece of T0 itself.
   Q's (v, a) and the parents' A_C, using a_i0 = A_C v_i0 (Lemma 5.2) and UPRIME's (E') for pair vectors. A_C is not
   i-equivariant (A(iv) ≠ -i A v when tr A = 1/c ≠ 0), so the cancellation must go through the curvatures.
 
+### 11.24 M62: (S-id), the (EF-4) lattice and slope clauses from the tile tables (`annals_ef4_sid.py 1500`, log `annals_ef4_sid_1500.log`; with `annals_ef4_sym.log`, `annals_ef4_c4z_600.log`, `annals_ef4_diam_1500.log`)
+**Observation [cert, 11.23 data].** Every terminal partner relation with a non-unit circle C is an L-step with
+P = the line: (Δcent, Δslope) = ±(v_{L0}(C), a_{L0}(C)). (At 600: 1,824 Ford T4 + 352 Ford T5 split children; the
+rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is proved.
+
+**The argument.**
+- TWIN [Annals' definitions; read in annals_odo]. Every slope offset used is the coefficient conjugate of the
+  matching centroid offset, written as a Z[i]-combination of the quadruple's pair vectors. This holds for Lemma 5.1
+  (b) (v10 = v13 - i v21, a10 = a13 + i a21) and (c) (v_0i = i v_i0, a_0i = -i a_i0); for the successor rule (nv with
+  -i, na with +i); for Def. 9.3 (±(v - iv)/2, ±(a + ia)/2); and for (S-inst)'s instance offsets (11.23).
+- LINE [proved for c > 4, sympy on FE's four classes: v30 = g_C(-q i) = q u_L, u_L = 1 or i by the line; c <= 4:
+  exact check on the base circles; [cert] 896 + 2 Ford circles to 1500]. A Ford circle's line vector is q_C u_L.
+- PAIR [Annals' definition v_i0 = v(C_i, C_0), oriented by Lemma 5.1(c); [cert] 1,648 (C, Q) pairs to 1500, v and
+  a]. v_{L0}(C) is the pair vector v(L, C) of any quadruple having L and C as parents: it is stored as v_LC if (L, C)
+  is cyclic-consecutive, else -i v_CL. Its twin a(L, C) is a_LC or +i a_CL.
+- EDIR [the tables, M62]. In 11.21 (a)'s table and the c4 = 0 table, every partner direction e is parallel to the
+  canonical line axis (v30 = (q, 0); for c4 = 0, C1's). Also r = q_C. 0 exceptions. The frame map sends the canonical
+  line axis to u_L (LINE for Q, resp. C1). So Δcent = ±q_C u_L = ±v_{L0}(C).
+- INDEP [proved, sympy, 12 (class, placement) cases]. The stored pair vectors (v21, v32) of Q, and of X at the c4 = 0
+  centre, are C-linearly independent as functions of (q1, q2): the coefficient determinant is ±i. So an equality of
+  two fixed Z[i]-combinations of them on the cone q1 > q2 > 0 holds coefficientwise. Δcent and ±v(L, C) are such
+  combinations: fixed per combination by 11.21's cell independence, and v(L, C) via PAIR and, at c4 = 0, the
+  invertible successor rule.
+- **Conclusion.** Δcent and ±v(L, C) are the same formal combination, so by TWIN, Δslope = ±a(L, C) = ±a_{L0}(C) =
+  A_C(±v_{L0}(C)) = A_C Δcent (Lemma 5.2 [cited]; [cert] L101 to 1500). LAT: Δcent = ±v_{L0}(C) ∈ Λ_C. For a unit C
+  (q2 = 1, Diamond), use a(P, C) = A_C v(P, C) for P in {lines, U}, REPORT 10.15(1) after R18-1, instead of Lemma 5.2.
+
+**Status of (EF-4) after M62.**
+
+| terminal kind | tile part | LAT | SLOPE |
+|---|---|---|---|
+| Ford Q (11.21 (a)) | [proved] | [proved] (EDIR + LINE + PAIR) | **[proved given (S-inst)]**; [cert to 1500] with figure slopes (11.23) |
+| Diamond Q (11.21 (b)) | [proved] | [proved] (finite; unit C, Λ = Z²) | **[proved given (S-inst)]**: finite exact check in Q's a-vectors, 24/24 (`annals_ef4_diam.py`); other translates by J-invariance (10.15(1)) |
+| c4 = 0 centre (11.21 (c)) | [proved] | [proved] | **[proved]**: all pieces are T0's own Def. 9.3 pieces (twin by construction), no (S-inst) needed. VAL 216/216 to 600 with hierarchy slopes |
+
+- (S-inst) is [cert to 1500] for figure slopes (11.23). It holds for actual trace members by (S-trace), the trace's
+  slope bookkeeping (11.22), which stays with L21/L27.
+- Status tags: PAIR is Annals' definition plus Lemma 5.1(c), [cert]-corroborated. Lemma 5.2 is [cited] (Annals),
+  [cert] L101.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -3046,6 +3086,7 @@ actual piece. At the c4 = 0 centre it is a level-3 piece of T0 itself.
 | `annals_ef4_scope.py K`, `annals_ef4_scope_600.log` | M58: scope record: the M54-form partner identity fails at 528/840 generic-centre splits (not terminal; recorded negative); 0 failures at terminal faces | 600: 10 min |
 | `annals_ef4_slope.py K`, `annals_ef4_slope_600.log` | M59: recorded fact: all 10,080 R tiles of G(q) at 600 are L = iΛ translates of T pieces, none a Λ translate; G(q) cannot supply slopes | 600: 2 min |
 | `annals_ef4_slope2.py K [--mut]`, `annals_ef4_slope2_1500.log`, `annals_ef4_slope2_mut_600.log` | M61: (EF-4) (S-inst), LAT, SLOPE at terminal faces with Annals' figure slopes, 0 failures to 1500; mutant (a_0k = +i a_k0) fails as expected | 1500: 30 s |
+| `annals_ef4_sid.py K`, `annals_ef4_sid_1500.log` | M62: (S-id) inputs: LINE (sympy, 4 classes; cert 898 Ford), INDEP (sympy, 12 cases, Q and c4 = 0 X bases), PAIR (cert 1,648, v and a) | 1500: 1 min |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
 | `annals_r2_sym.py`, `annals_r2_sym.log` | M48: (R2) input (a): every T4/T5 parent-tile placement = Def. 7.1 piece + integer L-combination (24 exact identities) | seconds |

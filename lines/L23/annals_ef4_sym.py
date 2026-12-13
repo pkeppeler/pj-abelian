@@ -18,6 +18,7 @@ Every coordinate is a homogeneous linear form in (q1, q2). For each combination 
   (3) requires the pattern 2+1+1 (recorded otherwise) and finds U, the two-square member;
   (4) records whether U is a Q copy or a parent tile (CLAIM P: never a parent tile, so no parent's own Farey
       parameters enter);
+  (6) [M62, for 11.24] every partner direction e_i is parallel to the line axis, i.e. to v30 = (q, 0) (else FAILS);
   (5) if U is a Q copy whose two squares at x lie in two different PIECES of the same sign (a same-sign split), then
       for each such piece S_i with side r_i, the outside square s_i' edge-adjacent to s_i, e_i = s_i' - s_i: checks
       that the partner S_i + r_i e_i equals the member owning s_i' (if it is a parent tile), or one of its PIECES (if
@@ -125,6 +126,7 @@ def check(q1, q2, st, detail):
             sp = sp[0]; e = (sp[0] - s[0], sp[1] - s[1]); r = o[1] - o[0]
             part = (o[0] + r * e[0], o[1] + r * e[0], o[2] + r * e[1], o[3] + r * e[1])
             own = [m for m in M if owns(m[1], sp)][0]
+            if e[1] != 0: res.append("%s: e NOT parallel to the line axis (!) FAILS" % n)   # M62: e || v30 = (q, 0)
             if own[0] != "Q" and own[1] == part: res.append("%s: partner = owner %s itself" % (n, own[0]))
             elif own[0] == "Q" and any(o2 == part for _, o2 in own[2]):
                 res.append("%s: partner = Q-copy piece %s" % (n, [n2 for n2, o2 in own[2] if o2 == part][0]))
