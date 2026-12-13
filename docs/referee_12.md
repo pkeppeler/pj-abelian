@@ -1,0 +1,345 @@
+# Referee 12: audit of the Lemma 10.3 repairs (L24 `LAP.md`, L21 `R2_upper.md`)
+
+Objects: `lines/L24/LAP.md` secs. 1-6 and `lines/L21/R2_upper.md` secs. 2 and 4, at commit a580779.
+Source: Levine-Pegden-Smart, arXiv 1309.3267v4 ("Annals"), `gamma.tex`, fetched into a scratch directory outside the
+repo. Only labels and short phrases are quoted here.
+
+Labels: **[proved]** = every step checked by hand here; **[cert]** = machine, with script and log; **[cited]** =
+Annals statement, checked against the LaTeX.
+
+Scripts (`analysis/referee_12/`) import only `analysis/referee_8/ref8_tiles.py`, and from it only `build` (tiles and
+subtile shifts). The pattern recursion, the odometer, the alignment and every check are new code.
+- `ref12_check.py`: own torus-toppling odometer and every bookkeeping check below. Log `ref12_check_1500.log`.
+- `ref12_edges.py`: the edge fact E (sec. 1.4). Log `ref12_edges_1500.log`.
+- `rerun_*.log`: L21's and L24's own scripts, rerun from a fresh clone.
+
+## Verdicts
+
+| Item | Verdict |
+|---|---|
+| L24 sec. 1: Lemmas 0, 1, 2 | **PASS WITH FIXES** (F1: Lemma 0 for unit circles) |
+| L24 sec. 2: Theorem W, given (M) and the FD base | **PASS WITH FIXES** (F2-F4: the c_i = 1 citation, the intersection hypothesis, the FD identification) |
+| L24 sec. 2: Lemma 10.2-GA [cert] and its consequence 10.2* | **PASS**. The certificate reproduces exactly; the deduction is correct |
+| L24 sec. 2: K2 deduction (chain ⇒ Lap = 1) | **PASS** (chain existence not audited, out of scope) |
+| L24 sec. 3: MT0 ⇒ R2 | **PASS** |
+| L24 sec. 4: ghost-rule "equivalence" | **PASS WITH FIXES** (F5: it is one implication, not an equivalence; F6: an unstated edge fact, [cert] here) |
+| L24 sec. 5: Lemma CNT and the period-sum corollary | **PASS WITH FIXES** (F7: CNT is proved only given the count (\*), which is [cert]; L21's Mass Lemma replaces it) |
+| L24 sec. 6: reduction theorem | **PASS WITH FIXES** (F8-F11: missing hypotheses, (\*) used, the induction statement, the symmetry remark) |
+| L21 sec. 2: Theorem R2-red | **PASS** |
+| L21 sec. 4.2: Mass Lemma | **PASS** (by hand, every step; F12 is wording only) |
+| L21 sec. 4.3: Route B (Theorem R2-B) | **PASS** |
+| Combined chain (sec. 2 below) | **PASS**: airtight with the fixed hypotheses. Open and cited inputs are listed in sec. 2.4 |
+| Annals citations (sec. 3 below) | All numbers and labels correct. One misattribution (F2) |
+| Machine (sec. 4 below) | All checks **PASS** for all 4024 circles with c <= 1500. L21's and L24's scripts reproduce |
+
+No FAIL. None of the fixes changes a conclusion. Two of them (F8, F9) change what the sec. 6 theorem must assume.
+
+## 1. Item-by-item audit
+
+### 1.1 L24 sec. 1: setup
+
+- **Lemma 0 [proved, with F1].**
+  - The proof is correct for c' > 1. In detail:
+    - h_{P'}(x) = h_P(x - v) + a·x + β, with v the centroid difference and a the slope difference (uniqueness
+      sentence after Lemma 9.5; slopes are additive under translation).
+    - So G_{P'}(x) = g'(x - v - t) + (α + a)·x + const.
+    - Lemma 10.1 with a_{j0} = A_{C'} v_{j0} (eq. `e.ai0vi0`, inside the proof of Lemma 5.2) gives
+      g'(y - v) = g'(y) - a·y + const.
+    - Hence G_{P'} - G_P is constant, and it vanishes on T(P) ∩ T(P').
+  - **F1.** For c' = 1, left-lattice adjacency is undefined (Def. 9.3 treats unit circles as base cases, and
+    adjacency needs a proper quadruple). Restate the hypothesis for unit circles as "slope difference =
+    A_{C'}·(centroid difference)". The same computation then works, since A_{C'} is integral and g' is q_{A'} plus an
+    affine function. This is the form the four-unit-tile case of (M) needs.
+- **Lemma 1 [proved].** It is the identity Lap g(x) = Σ_y (G_P(y) + δ_P(y)) - 4 G_P(x), with δ_P = 0 on T(P).
+- **Lemma 2 [proved].** All members of a chain share G', so g = G' on N̄(x). And x ∈ ∂T(P) gives
+  x - t ∈ ∂T_{C'}.
+
+### 1.2 L24 sec. 2: Theorem W
+
+- **Induction.** It is well founded: W(C0) uses W(C') only for chain circles C' that are proper ancestors, so
+  c' < c0.
+- **Generic step.** The step "a member containing x lies in T0 or T0', and x ∈ ∂T0 ∩ ∂T0', so x is on its
+  boundary" is correct. If x were interior to the member, all four squares would lie in T0 and x would be interior
+  to T0.
+- **F2 (citation).** The Moreover clause of Lemma 9.8 (`l.otile`) is stated only for c_i > 1. The c_i = 1 case
+  ("four tile odometers for C_i = (1, 1+2z) ... cyclically left-lattice adjacent") is a sentence in the **proof of
+  Lemma 10.2** (`l.web`), attributed there to the proof of 9.8. (M) as written in LAP.md merges the two. Cite both,
+  and note that "cyclically left-lattice adjacent" for unit tiles needs the F1 reading.
+- **F3 (hypothesis).** As quoted, (M) says only that N̄(x) lies in the union of the pair. Lemma 0 needs
+  T(P) ∩ T(P') ≠ ∅.
+  - In the Annals' proof the pair are touching string tiles, so the intersection is a path with at least 2 vertices,
+    but the Moreover clause does not say so.
+  - Fix: state (M) in the chain form ("a chain of one circle C', c' < c0, covers N̄(x)"). That is what
+    `thickweb.py` certifies, and it is all the proof of W uses.
+- **F4 (FD base).**
+  - Lemmas 4.2 and 4.6 concern the sec. 4 functions g_pq and g_k. W and the sec. 6 reduction need them for the
+    sec. 9-10 odometer g_C.
+  - Props. 5.4 and 5.5 (`p.fordlattice`, `p.diamondlattice`) say the lattice and slope vectors are "exactly the
+    vectors appearing in" Lemmas 4.1 and 4.5. With uniqueness of tile odometers (sentence after 9.5) and of gluing
+    (Lemma 9.2), this identifies g_C with g_pq (resp. g_k) up to translation and affine terms. But it also needs
+    "g_pq restricted to [0,q]^2 is a Def. 9.3 tile odometer with E_i as subodometers", which the Annals assert (sec. 7
+    remark after Def. 7.1; proofs of 9.8 and 10.3) and never prove.
+  - Status: [cited, implicit] + [cert]. L23 checks it to c <= 1500, and my W check (sec. 4) covers all 948 FD
+    circles with c <= 1500.
+  - List it as an explicit input.
+- **Minor.** c = 1 is simpler as in L21: one vertex class and period sum c·tr A_C = 1. This removes the reference to
+  L23's BASE check.
+- **Status of W.** [proved] given (M) in chain form and F4.
+  - (M)'s published justification is the one sentence LAP.md itself flags ("c_i > 1 implies no vertex lies in 4
+    tiles"). That sentence does not show the neighbours of x lie in the string tiles. I agree with L24's caveat.
+  - So (M) is effectively [cited, proof insufficient] + [cert] (chain form c <= 400; the statement W itself
+    c <= 1500 below).
+
+**10.2-GA / 10.2\*.**
+- The deduction is correct: with all four squares covered, every edge xy is covered, so G_{p1} = G_{p2} on N(x) and
+  g = G_{p1} on N̄(x). With x ∈ ∂T(p1), Lemma 2 applies.
+- Note that S-pairs are counted in both orders in `pairs.py`: 155,456 = 2 × 77,728 ordered pairs.
+
+**K2.** The deduction is Lemma 2. PASS.
+
+### 1.3 L24 sec. 3: MT0 ⇒ R2 [proved]
+
+- x ∈ int T0 has N(x) ⊂ T0, and some subtile S has x ∈ T(S).
+- MT0 gives δ_S <= 0 on N(x). So Lemma 1 gives Lap g(x) <= Lap g_{C_S}(x - t) <= 1, by induction on all of Z^2.
+- The web needs W (or just its upper half). This is stated.
+
+### 1.4 L24 sec. 4: ghost rule
+
+- **F5.** GR ⇒ Lemma 10.3 at k >= 2 non-overlap points is correct. The converse is not: Lemma 10.3 fixes only
+  Σ_y δ_S(y), not the individual values (LAP.md's own last clause says as much). Replace "equivalence" with
+  "GR implies Lemma 10.3 at k >= 2 points without overlap squares".
+- **F6.** The count "the separating edges not at S's arc number k - 2" needs the following.
+
+  **(E)** If x, y ∈ T(S) are adjacent, some square of S contains the edge xy.
+
+  - Without (E), a y ∈ T(S) reached only through far squares would drop out of Lemma 1's sum while GR counts its edge.
+  - (E) does not follow from I(S) being a disc: a U-shaped disc can have both ends of a non-carried edge on its
+    boundary.
+  - [cert] for every tile T_C with c <= 1500 (`ref12_edges.py`: 7,129,592 foot edges, 0 uncarried) and for every
+    placed subtile (`ref12_check.py`, 8,813,808 edges, 0).
+  - (E) is not used anywhere in the main chain. Only the GR equivalence uses it.
+
+### 1.5 L24 sec. 5: CNT
+
+- **(a) Pick equivalence [proved].** It needs exactly six triple points on ∂T0 and no vertex in four tiles
+  (Thm 7.4 + the Moreover clause of Lemma 6.1 `l.topological` [cited]).
+  - L21's equivalence is simpler and needs neither: interior vertices are pairwise inequivalent, every other class
+    meets ∂T, and the index is c.
+- **(b) Induction [proved given (\*)].**
+  - Points with k <= 1 are interior to a subtile; points interior to a subtile have k <= 1; two subtile interiors
+    meet only in int Q. I checked all three by hand, from the non-overlap of subtiles other than T_1^± (`c.applytop`)
+    and Q = Q_4^- = S_4^+ (`c.doubledecomp` + T6).
+  - The inclusion-exclusion step is correct: Σ_S c_S = c0 + c4 (Descartes), n = 6, and the overlap term is
+    -(c4 - 1)[c4 >= 1], which is 0 for c4 = 1.
+- **F7.** (\*) (Σ_{k>=2}(k - 2) = 4; "cent is a k >= 2 point iff c4 = 0") is only [cert] in LAP.md. Both are
+  **proved** in L21's Mass Lemma: (J') gives Σ_W(k - 2) = n - 2, and the centre argument gives cent ∈ W iff no
+  overlap. Cite L21. CNT is then [proved] for every C.
+  - The finer claim "exactly four k = 3 points, no k = 4" remains [cert]. With F9 it is no longer needed.
+- **Period-sum corollary [proved].** g - q_A - b·x is Λ-periodic (Lemma 10.1). Lap q_A = tr A_C = r = 1/c, from
+  (1.3) and `l.closure` item "Δu ≡ trace A". The Laplacian of a periodic function sums to 0 over a period.
+
+### 1.6 L24 sec. 6: reduction
+
+The arithmetic is correct. Σ_period(Lap g - P) = 0, and Lap g = P at every point except the unknowns, so the unknown
+values sum to Σ_U P. For generic C this is 0. Fixes:
+
+- **F8.** The hypotheses list only K2 and (K3±). The proof also uses W (so (M)), the FD base (Lemmas 4.1/4.2,
+  4.5/4.6, plus the F4 identification), and the sec. 9 restriction. List them.
+- **F9.** The proof uses (\*) [cert] in two ways: "no other k >= 2 points" and, implicitly, "no k = 4 points".
+  - (K3+) as stated is "Lap >= 0 at k = 3 points". A generic k = 4 point (P = -1) would be both unconstrained and
+    of nonzero P, and the argument would break.
+  - Fix: use L21's Mass Lemma for Σ_period P = 1, and state the one-sided input as **(LB) Lap g(x) >= 3 - k(x) -
+    1[x = cent] at every x ∈ W with k >= 3, and at cent when cent ∈ W** (or uniformly <=). Then no count of k = 3
+    points is needed, and the theorem is [proved].
+- **F10.** The induction must carry the full statement "Lap g_C = P_C on Z^2". Lemma 10.3 alone does not give the
+  values interior to subtiles of C_S at deeper levels. The proof uses the full statement, but the theorem and the
+  induction hypothesis say "Lemma 10.3".
+- **F11.** In the symmetry remark, "L_a + L_b = 0" holds only when c4 >= 1. When c4 = 0 the centre is also unknown:
+  2(L_a + L_b) + L_cent = 0.
+
+### 1.7 L21 sec. 2: Theorem R2-red [proved]
+
+- Base cases: c = 1 (one class) and c = 4 (all c = 4 circles are Ford q = 2; `l.fordodo`, `l.fordlap`).
+- Interior-to-piece points by restriction and induction on Z^2.
+- Other points by (D): g_C(x) = g~_S(x), g_C <= g~_S on N(x), so Lap g_C(x) <= Lap g_P(x - t) <= 1.
+- Correct as stated. (D) itself is out of scope.
+
+### 1.8 L21 sec. 4.2: Mass Lemma [proved]
+
+I checked every step by hand.
+- **Equivalence with the period sum.** Correct.
+- **Interior-to-subtile sum.** Σ(c_S - 1) - [Q](c4 - 1) = c - n + [Q], using |T0| = Σ|S| - [Q]c4 (K1) and T1.
+- **Centre.**
+  - Without overlap: ρ maps T_i^+ to T_i^-, so a square at c0, or c0 interior to a subtile, would force an overlap.
+  - With overlap: Q is 90°-symmetric about c0, so c0 is not in W.
+- **Euler on H.**
+  - Faces: each region boundary ⊂ H, and every non-H vertex of int T0 is interior to a region, so the faces are the
+    r region interiors plus the outer face.
+  - Connectivity: each region ≠ Q meets ∂T0 at a vertex, which then lies on that region's boundary cycle, and
+    ∂Q ∩ ∂A ≠ ∅.
+  - So Σ(deg - 2) = 2r - 2.
+- **Degrees.** Regions are discs, hence pinch-free, so a W point off foot(Q) has degree k. The two change vertices
+  have degree k + 1 (from P1, refereed by referee 9). Other ∂Q vertices have degree 2, and there are no further
+  H-vertices.
+- **Boundary.**
+  - The crosscut argument is correct: T0 \ R is a tile, hence edge-connected, and a second run would cut it.
+  - So D = number of runs = n.
+- **Result.** Σ_W(k - 2) = 2(n + [Q]) - 2 - 2[Q] - n = n - 2.
+- **F12 (wording).** "c_0 ∈ int Q" should read "c_0 ∈ int I(Q)". When c4 = 1, Q is one square and c_0 is its centre,
+  not a vertex. The conclusion c_0 ∉ W is unaffected.
+- **Cited inputs:** T1 (with the overlap version T0 \ (T_1^+ \ Q_4^-) from referee 9), T2, Thm 7.4, `c.isolatetwin`
+  (vertex form), `c.doubledecomp`, T6; project inputs K1, G3, and P1's change-vertex structure.
+
+### 1.9 L21 sec. 4.3: Route B [proved]
+
+- Lap g >= P pointwise:
+  - on the web by LB2;
+  - at k >= 2 points by LB1;
+  - at interior-to-subtile points exactly, by restriction and induction.
+- Σ_period Lap g = 1 (quasi-periodicity and tr A = 1/c). Σ_period P = 1 (Mass Lemma).
+- A nonnegative periodic function with zero period sum vanishes.
+
+## 2. The combined chain
+
+### 2.1 Statement checked
+
+For every C ∈ B, Lap g_C = P_C on Z^2 (hence Lemma 10.3 and Lap g_C <= 1). This follows from:
+- **W**, which needs (M) in chain form and the FD base;
+- **K2**;
+- **(LB)** or its uniform reverse;
+- the **Mass Lemma**;
+- the sec. 9 restriction;
+- the FD base cases.
+
+### 2.2 Proof, as I would write it [proved]
+
+Induction on c. Units: one class, Lap ≡ 1. FD circles: sec. 4 (Lemmas 4.1, 4.2, 4.5, 4.6) with F4.
+
+For generic C0 (well founded: every circle used below is strictly smaller):
+1. **W(C0)** from (M) and W of chain circles, which are proper ancestors.
+2. **Partition of int T0** [proved, sec. 1.5]. int T0 is the disjoint union of:
+   - points interior to a subtile (k <= 1);
+   - W = {k >= 2}.
+3. **Interior-to-subtile points.** Lap g = Lap g_{C_S}(x - t) = P. On int Q both subtiles give P_{C4}, consistently.
+4. **k = 2, x ≠ cent.** Lap = 1 = P, by K2 + Lemma 2 + W(C').
+5. **The unknowns.** The remaining points are exactly U = {x ∈ W : k >= 3} ∪ ({cent} ∩ W).
+   - cent ∈ W iff c4 = 0 [proved, L21]. With overlap, c0 ∈ int I(Q); for c4 = 1 it is not a vertex at all.
+   - So **"the unknowns are exactly the k >= 3 points and the centre" follows**, with the centre included iff
+     c4 = 0.
+6. **Sum.** Σ_U Lap g = Σ_period Lap g - Σ_known P = 1 - (1 - Σ_U P) = Σ_U P, using the Mass Lemma. The argument
+   does not need Σ_U P = 0 (that would require there to be no k = 4 point, which is only [cert]).
+7. **Conclusion.** Under (LB), Lap - P >= 0 on U with zero sum, so Lap = P on U.
+
+### 2.3 Specific points asked about
+
+- **Well-foundedness.** Yes. Every generic step uses only parents, C4, and chain circles that are proper ancestors.
+  FD and unit circles are base cases at every level, not only at the bottom.
+- **FD base.** It is used for W(C') of FD chain circles and for Lap = P on FD subtiles. Lemmas 4.2/4.6 give the web
+  and junction values; Lemma 4.1/4.5 give the interior-to-E_i values. The g_C ≡ g_pq/g_k identification (F4) is the
+  only implicit step.
+- **The overlap Q.** It is handled correctly in both lines: int T_1^+ ∩ int T_1^- = int Q as vertex sets, and both
+  restrictions give the C4 pattern. For c4 = 1, int Q = ∅ and the term is 0.
+- **The centre.** It must be in U when c4 = 0. When c4 >= 1 it is either interior to Q (covered by induction) or
+  not a vertex.
+
+### 2.4 Inputs, final list
+
+**Open (not proved for all c):**
+1. **K2**: a covering chain with x on a member's boundary, at every k = 2, x ≠ cent point of every generic circle.
+   [cert] c <= 600 (L24). The statement Lap = 1 there is [cert] c <= 1500 (mine).
+2. **(LB)**: Lap g >= 3 - k - 1[cent] at every k >= 3 point and at cent when cent ∈ W, for every generic circle (or
+   the uniform reverse inequality). [cert] c <= 1500 as equality (mine).
+3. **(M) in chain form**: cited, but its published justification is insufficient (L24's caveat, L23 reviewing).
+   [cert] c <= 400 in chain form (L24 `thickweb.py`); its consequence W is [cert] c <= 1500 (mine, all circles
+   including FD).
+
+**Cited (Annals, checked against the LaTeX):**
+- Def. 7.1 `d.T0`; Lemma 7.2 `l.prototile`.
+- Lemma 7.3 `l.tiling` T1 (including T0 \ T_i^± a tile, and the overlap version), T2, T3, T6.
+- Thm 7.4 `t.Lambdatiling`, with Lemma 6.1 `l.topological`.
+- Claims 7.6 `c.doubledecomp`, 7.7 `c.applytop`, 7.9 `c.isolatetwin`.
+- Def. 9.3 `d.O0`, with the uniqueness sentence after Lemma 9.5; Lemmas 9.4 `l.Oancestor`, 9.5 `l.osym`.
+- Lemma 10.1 `l.periodic`, with (1.5) `e.periodic` and `e.ai0vi0` (proof of Lemma 5.2 `l.lattice1`); (1.3) (A_C,
+  trace 1/c).
+- Lemmas 4.1 `l.fordodo`, 4.2 `l.fordlap`, 4.5 `l.diamondodo`, 4.6 `l.diamondlap`; Props. 5.4 `p.fordlattice`,
+  5.5 `p.diamondlattice`.
+- Implicit: the FD identification (F4), [cert].
+
+**Project inputs (refereed elsewhere):** K1 (L21 P2), G3 (referee 8), P1's change-vertex structure (referee 9), the
+overlap version of T1 (referee 9 sec. 2).
+
+**Not needed** once F7/F9 are applied: L24's (\*) count, GR, MT0, 10.2-GA, (D).
+
+## 3. Citations against the LaTeX
+
+- I recounted the numbering from `gamma.tex` (theorem counter shared by all environments, reset per section).
+- Every number and label in LAP.md's header, LAP.md's body and R2_upper.md matches:
+  - Def. 9.1 `d.comp` … Lemma 9.10 `l.hasodom`;
+  - 10.1 `l.periodic`, 10.2 `l.web`, 10.3 `l.interior`, Remark 10.4, 10.5 `l.maximal`;
+  - 4.1 `l.fordodo`, 4.2 `l.fordlap`, 4.6 `l.diamondlap`;
+  - 7.3 `l.tiling` (T1-T6), 7.4 `t.Lambdatiling`, 7.9 `c.isolatetwin`;
+  - (1.5) = `e.periodic`.
+- Hypotheses:
+  - Lemma 9.8's Moreover clause needs c_i > 1, hence F2.
+  - T6 needs c_1 >= c_2 > 1, which holds for generic circles (at most one unit parent).
+  - Lemma 10.3's k counts boundaries of subtiles, where ∂ of a tile is the sec. 6 vertex boundary (points lying also
+    in a square outside the tile). This is not the sec. 4 "distance < 2" boundary.
+  - The two notions agree on the rectangles E_i and on [0,q]^2, which is all sec. 4 uses. They could differ on a
+    tile with a one-square notch. Every project script uses the sec. 6 notion, as the Annals intend for secs. 7-10.
+- The "no pinch" tile property cited in LAP.md sec. 4 is in the proof of Lemma 10.2, as stated.
+
+## 4. Machine checks
+
+### 4.1 Independent (`ref12_check.py 1500`, 312 s, PASS, 0 failures; all 4024 circles, 3076 generic, 948 FD)
+
+**Odometer.**
+- g = ceil(q_A + b·x) + ψ, with ψ the toppling odometer on Z^2/Λ, Λ = Z v10 + Z v20.
+- Asserted along the way: |det Λ| = c, tr A = 1/c, A v_i0 integral.
+- Aligned to T_C using **only** W and the restriction values, not the Lemma 10.3 formula. The alignment was unique
+  for all 4024 circles.
+
+| check | count |
+|---|---|
+| S1 Σ_period Lap g = 1 (holds by construction; toppling conserves the sum) | 4024 |
+| R: every non-degenerate subtile restriction is the parent's own aligned odometer plus an integer affine function (units: g_U with twist Im z) | 22,348 subtiles |
+| W: Lap = 1 on ∂T_C | 4024 |
+| I: Lap at interior-to-subtile points = parent value, both owners on int Q | 4024 circles, 0 failures |
+| K2: Lap = 1 at every k = 2, x ≠ cent point | 0 failures |
+| U bookkeeping: 1 - #∂-classes - #K2 - Σ_I Lap (computed from the other points only) = Σ_U Lap = Σ_U P | 4024 |
+| U generic: Σ_U Lap = 0 | 3076 |
+| U values = 3 - k - 1[cent] | 4024 |
+| M: own pattern P sums to 1 over a period; P = Lap g on foot(T_C) | 4024 |
+| M: junction count Σ_W(k - 2) = n - 2 | 4024 (n = 6: 3126; n = 4: 898) |
+| M: generic, cent ∈ W iff c4 = 0 | 3076 |
+| E: uncarried foot edges of placed subtiles | 0 of 8,813,808 |
+
+Shape of U:
+- Generic circles: four k = 3 points (2808 circles), plus the centre with k = 2 when c4 = 0 (268 circles). No
+  generic k = 4 point.
+- FD circles: two k = 3 points (896); two k = 4 points (48 diamonds); the k = 4 centre (2, c = 4); the k = 2 centre
+  plus two k = 4 points (2).
+
+`ref12_edges.py 1500`: (E) holds on all 4024 canonical tiles (7,129,592 foot edges).
+
+### 4.2 Reruns from a clean clone of a580779
+
+| script | result |
+|---|---|
+| L21 `mass_check.py 1500 ref8` | identical to the committed log; PASS, 4024 circles |
+| L21 `mass_check.py 1500 gtiles` | identical; PASS |
+| L24 `counts.py 1500` | identical except timing; 3076 generic, n3 = 4, n4 = 0, Σ(k - 2) = 4, identity failures [] |
+| L24 `pairs.py 300` | identical except timing; GA L 22,352 / R 19,680 / S 2 × 77,728, D01 312,128, 0 failures |
+
+Logs: `analysis/referee_12/rerun_*.log`.
+
+## 5. Summary for the orchestrator
+
+- No FAIL. The reduction W + K2 + (LB) + Mass Lemma ⇒ exact Lemma 10.3 for every circle is correct and well founded,
+  given the hypothesis list in sec. 2.4.
+- The repairs needed are of statement, not substance:
+  - Cite the c_i = 1 case of (M) to the proof of 10.2, and state (M) in chain form (F2, F3).
+  - Make the FD identification an explicit input (F4).
+  - In LAP.md sec. 6, replace (\*) by L21's Mass Lemma and (K3±) by (LB) at every k >= 3 point and at the centre
+    (F8, F9).
+  - Carry "Lap = P on Z^2" as the induction statement (F10).
+- Open: K2 chain existence, (LB), and (M) (under L23's review). Everything else in the chain is [proved] or [cited].

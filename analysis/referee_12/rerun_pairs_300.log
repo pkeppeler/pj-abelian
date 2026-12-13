@@ -1,0 +1,6 @@
+   D01_ok 312128
+   GA_L_ok 22352
+   GA_R_ok 19680
+   GA_S(p1<p2)_ok 77728
+   GA_S(p1>p2)_ok 77728
+K = 300 time 97.1s
