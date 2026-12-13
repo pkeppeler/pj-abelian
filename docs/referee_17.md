@@ -383,3 +383,82 @@ L23 struck its l.1592 reading through and wrote "the paper's normalisation does 
   statements (T6, Fig. f.righttile) are read in transported labels; independently, σ is proved directly (L23 11.11,
   L21 2.38)".
 - The orchestrator's draft wording "no reflection maps the decompositions" is factually false and should not go in.
+
+## 8. (R) in all six tangency orders, per the orchestrator's brief (L23 M37: 5806e40, 1c1e5b8, 2dbf840); and b261450
+
+Scripts:
+- `r17_R_sym.py` (log `r17_R_sym.log`): L23's symbolic (R) step re-implemented **with** the T5 rotation-pair
+  constraint, and four mutants per order. It uses L23's linear-form engine and P2's offsets `pc`.
+- `r17_R_t5.py 600` (sec. 7): the same on real data.
+- `annals_79.py 600`: rerun IDENTICAL (sec. 7).
+
+### 8.1 (a) Exhaustive, and hypotheses only IH + Q4S4 + Def. 7.1 offsets: **PASS**
+
+- **Exhaustive.** C2, C3, C4 are mutually tangent, so curvatures can tie only between two circles that are not
+  child/parent (proper = strict, l.840). With c2 >= 4 and c4 > 0 that leaves only c3 = c4 = 1 (or c2 = c4 = 1 in the
+  mirror orientation).
+  - Annals orientation (C3 a parent of C2, so c2 > c3): c4 lies above c2, between c2 and c3, or below c3. That gives
+    three orders, plus the tie, which is in the last order.
+  - Mirror: the same with 2 and 3 swapped.
+  - Six orders in all, which matches Annals' Fig. f.sixdecompositions. The real data put every one of the 732
+    circles in one of them (sec. 7).
+- **Hypotheses.** Each order's proof uses:
+  - the piece offsets of Q2±, Q3±, S2±, S3±, S4+ relative to each other (Def. 7.1 offsets for C1's decomposition
+    and the inverse forest step; S4+ = Q4- is Q4S4);
+  - the three known pair vectors v(C2,C4) = v21 + i v32 and v(C4,C3) = v13 - i v32 (the inverse step of the
+    successor rule: I re-derived both from `enumerate_quads` by hand), and v(C3,C2) = v32;
+  - Lemma 5.1(c) for the reverse vectors;
+  - **T5 and T2 for the quadruple of the youngest circle Y ∈ {C2, C3, C4}** (IH, or the Ford/Diamond base).
+
+  No tiling, no 6.1, and no T1-T6 at C0.
+
+### 8.2 (b) Each symbolic step, with mutants per order: **PASS** (the earlier FIX stands)
+
+- Each order gives exact T5 instances for both triples, at s = 1 and s = 3, **with the rotation pair imposed**:
+  - Y = C4: (C2, C3);
+  - Y = C2: (C3, C4);
+  - Y = C3: (C4, C2).
+
+  This derivation is in sec. 7.2, from the successor rule.
+- Mutants, per order, all as expected:
+  - **MC**, the centre's genealogy with one parent flipped (so 5.1(c) is applied the wrong way round): caught in
+    6/6 orders.
+  - **MV**, the sign of the inverse-step term flipped in a known vector that the centre's T5 uses (v(C4,C3), or
+    v(C2,C4) at a C2 centre): caught in 6/6. (Perturbing v(C4,C3) at a C2 centre changes nothing, and correctly so:
+    that T5 uses only C2's relations.)
+  - **MR**, rotation pair reversed: caught in 6/6.
+  - **MG** (control), genealogy of the pair *not* containing the centre flipped: unchanged in 6/6. This is what makes
+    the tie c3 = c4 = 1 safe. There the C3-C4 pair is not child/parent, and the instance (centre C2) never uses it.
+- The FIX from sec. 7.2 stands: `annals_79.sym` should impose the rotation pair, as `r17_R_sym.py` does.
+
+### 8.3 (c) "(R) at every level" as an induction: **PASS, not circular**
+
+- Strong induction on the curvature c0 of the child. At level c0 the proof of Claim 7.9, via (R), uses Lemma 7.3 for:
+  - C1 (T1, T2);
+  - C4 (T1, T2);
+  - Q1 = (C1; ...) (T1);
+  - the youngest Y ∈ {C2, C3, C4} (T5, T2) and its two named parents (T2).
+- All of these have child curvature < c0 (c4, c2, c3 < c1 < c0). Each of those statements was proved at its own
+  level by the same scheme: (R) and 7.9 there, then 6.1, then T1-T6.
+- The base is Lemma 7.3 at Ford/Diamond quadruples, plus unit and degenerate tiles. It is sec. 4 [cited + cert to
+  1500], and its proof does not use (R).
+- So the dependency graph is well-founded. It is circular only if some input sat at level >= c0, and none does.
+- "T1 for Q1 inductively" is exactly this: Q1's child is C1, at a lower level.
+
+**Status: Claim 7.9 [proved] from the IH. T6, T1 and T2 [proved] modulo the Ford/Diamond base** (sec. 4, used both
+as the induction's base and directly in 196/732 (R) instances per orientation), once the listed FIXes are written.
+Still open from my FIXes (L23 has not applied them yet; the orchestrator is forwarding):
+- Q4S4 as a step-1 input;
+- "modulo (R) at every level", now moot because (R) is proved; replace it by the induction statement above;
+- the 6.1-EDGE (2) single-vertex patch;
+- the rotation-pair constraint in `annals_79.sym`.
+
+### 8.4 b261450 (L23 M38): referee_17 fixes applied: **PASS**
+
+| Item | Status |
+|---|---|
+| Retraction of "54/54 no reflection" and of "conjugation not valid" in 11.7 and 11.11(a) | Applied. The final position is "Annals' normalisation valid", with G1-G3 and the l.1520/l.1418 cite. "Unique up to σ" is written. |
+| T1 F1/F2 (5.3) | Applied. C5 cited, the no-4-tiles proof, the disc and touching steps. The step-1 cite is now 6.1-EDGE (1). |
+| T2 RING scope wording | Applied (φ an isomorphism G_m → G, not an automorphism). |
+| G3 and downstream flags | Applied. 9.6, 9.10, 10.3 and L21's (T7) are flagged, and the unaudited `annals_96*.py` are named honestly. |
+| 11.13 (Ford/Diamond base as a symbolic table) | An assessment, not a proof; nothing to referee. The plan (Presburger cells in (q1, q2); AFF in k for Diamonds) is reasonable. |
