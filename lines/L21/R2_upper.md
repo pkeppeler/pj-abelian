@@ -16,7 +16,7 @@ pattern ⟹ R2; the Mass Lemma is proved here.
 - **Reduction (Theorem R2-red) [proved, given cited sec. 9/10 inputs]:** Lap g_C <= 1 on all of Z^2, for every
   C ∈ B, follows from the *domination property* (D) for every circle with c > 4, plus the base cases c = 1 and
   c = 4. This handles interior points and the web together, and it settles k <= 1 outright.
-- **(D) is [cert] to c <= 300 (all 498 circles, 36,820 non-trivial points). The c <= 1500 run is in progress.**
+- **(D) is [cert] to c <= 1500 (all 4024 circles, 726,748 non-trivial points; `r2_dom_1500.log`).**
   Interior points satisfy the strongest form: every piece through x dominates. That also holds at the tile level:
   each subtile's extension is >= g_C on the whole footprint of T_C ([cert] c <= 200, all 1512 subtiles).
 - **(D) is not proved.** The plan for it is in sec. 3.
@@ -84,7 +84,13 @@ So R2, and with it (a1) at every point (web included), reduces to (D). Annals Le
 | interior, not in any piece interior (k >= 2) | 7,812 | every piece through x dominates ("D-all") at all 7,812 |
 | web | 29,008 | D-all at 28,252, D-some at 752 more, fails at 4 (all c = 4, base case) |
 
-Lap g_C <= 1 at every point checked. The `r2_dom.py 1500` run is in progress; its log will be committed.
+Lap g_C <= 1 at every point checked.
+
+`r2_dom.py 1500` (`r2_dom_1500.log`, 17 min): PASS, all 4024 circles.
+- interior points that are not interior to a piece: 169,084, with D-all at every one;
+- web points: 557,664, with D-all at 554,076 and D-some at the other 3,584. The only failures are the 4 base-case
+  points at c = 4;
+- points interior to a piece (trivial): 2,981,488.
 
 Tile-level form [cert c <= 200, scratch test, to be committed as a script]: for every subtile S of T_C,
 g~_S >= g_C on all of foot(T_C). That is, on foot(T_C), g_C = min over the six subtiles S of g~_S. It fails
