@@ -1,0 +1,13 @@
+k2_descent.py: K = 300, depth <= 1, generic circles only
+  L-pair reached after 1 steps: 700
+  L-pair reached after 2 steps: 240
+  L-pair reached after 3 steps: 332
+  L-pair reached after 4 steps: 56
+  L-pair reached after 5 steps: 24
+  stop: rel=-, sides split into 2, split into 2 | diagonals: -,- | L among adjacent: 0: 554
+  stop: rel=-, sides split into 2, split into 2 | diagonals: -,L1 | L among adjacent: 0: 102
+  stop: rel=R, sides split into 2, split into 2 | diagonals: -,L1 | L among adjacent: 0: 24
+  stop: rel=S, sides split into 2, split into 2 | diagonals: -,- | L among adjacent: 0: 192
+  stop: rel=S, sides split into 2, split into 2 | diagonals: -,L1 | L among adjacent: 0: 192
+  trivial (one subtile owns >= 3 squares): 2184
+RESULT: PASS
