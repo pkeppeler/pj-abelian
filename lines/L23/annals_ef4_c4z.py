@@ -207,8 +207,8 @@ def main():
     X, Y = allforms()
     bps, reps = cells(X, Y)
     print("# breakpoints r = q1/q2:", sorted(bps), "; cells:", len(reps))
-    gb = cells_gate(bps, reps)
-    print("# GATE (cells non-empty with integer witnesses, covering r in (1, oo) without gaps):", "PASS" if not gb else "FAIL %s" % gb)
+    gb = cells_gate(bps, reps, X, Y)
+    print("# GATE (cells non-empty with integer witnesses, covering r in (1, oo) without gaps; every pairwise root a breakpoint):", "PASS" if not gb else "FAIL %s" % gb)
     print("# witnesses (evaluated at 2x for integral x):", [(n, a, b) for n, r, a, b in reps])
     tot = Counter(); percase = {}
     for nm, wp in cases:

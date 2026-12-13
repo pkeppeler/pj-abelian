@@ -1,5 +1,5 @@
 # breakpoints r = q1/q2: [Fraction(5, 4), Fraction(4, 3), Fraction(3, 2), Fraction(5, 3), Fraction(2, 1), Fraction(5, 2), Fraction(3, 1), Fraction(4, 1), Fraction(5, 1), Fraction(6, 1)] ; cells: 21
-# GATE (cells non-empty with integer witnesses, covering r in (1, oo) without gaps): PASS
+# GATE (cells non-empty with integer witnesses, covering r in (1, oo) without gaps; every pairwise root a breakpoint): PASS
 # witnesses (evaluated at 2x for integral x): [('r = 5/4', 5, 4), ('1 < r < 5/4', 9, 8), ('r = 4/3', 4, 3), ('5/4 < r < 4/3', 31, 24), ('r = 3/2', 3, 2), ('4/3 < r < 3/2', 17, 12), ('r = 5/3', 5, 3), ('3/2 < r < 5/3', 19, 12), ('r = 2', 4, 2), ('5/3 < r < 2', 11, 6), ('r = 5/2', 5, 2), ('2 < r < 5/2', 9, 4), ('r = 3', 6, 2), ('5/2 < r < 3', 11, 4), ('r = 4', 8, 2), ('3 < r < 4', 7, 2), ('r = 5', 10, 2), ('4 < r < 5', 9, 2), ('r = 6', 12, 2), ('5 < r < 6', 11, 2), ('r > 6', 14, 2)]
 # class (1,0) cw placement (1, 2, 3): w' = (-1 q1 + -1 q2, -1 q1 + 1 q2)
      ['copy+: same-sign split, partners found 1: [\'T1+->none modelled\', "T2+->other copy\'s level-3 S2-"]', 'copy-: same-sign split, partners found 1: [\'T1-->none modelled\', "T2-->other copy\'s level-3 Q2+"]']
