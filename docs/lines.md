@@ -43,7 +43,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M60 (01db4ef): R17 fixes, T6 Ford EDGE proved, 11.21 gated. Next: R20 11.20 fixes, (S-inst) statement, (v,a) class law, (S-id), lattice |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 14.5 AFF proved (325b63f, reruns IDENTICAL). Next: (EXCL), then (S') in z3 with non-vacuity gates |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | AFF fixed (9984105). Route (a) blocked at (EXCL): needs a metric octagon shape lemma (18454f5). Now: route (b) for all 808 junctions; then 1-2h shape-lemma probe |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | gates, fixes, 10.13, 10.17 mirror check (6bd7dc6, 4015a40). Next: (S-inst) for (EF-4) slopes, side: N3 |
@@ -57,7 +57,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | referee_22: L27 W2 10.16 DT2(b) (unanchored, no lines/L32), then L23 11.21 (EF-4) tile part |
-| R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: L23 11.20 PASS WITH FIX (8b053d1: ROOT4 gap closed, (phi,M) correction). Now L27 W2 10.11-10.15 |
+| R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: 11.20 PASS WITH FIX (ROOT4); 10.11 PASS, 10.12/10.13 PASS WITH FIX, 10.14 PASS (1c95ae3). Next: 10.15 + 10.17 |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | DT2(b) proof, VAL, 36/36 agreement with L27 (b5e6a6f). Even-s T4 feasibility NEGATIVE (needs 11.18 nesting lemma). Now: time-boxed depth-2 attack on the nesting lemma, then conditional table |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K7-3b' FAIL (b35691e); K7-4 pre-registered (099f44a): is the defect phase a function of the 2-torus point; data 3501..3800 running |
