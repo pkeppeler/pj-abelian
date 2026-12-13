@@ -443,6 +443,21 @@ piece).
     holds automatically at row b + 1/2. So the rung adds no information beyond the pattern and L16's identity; all the
     pinning here comes from the Y0-Y1 chain (s0 and the yd candidates). L30 finds the same residual ambiguity with s0
     only: c unique at 600 and 3001, {681, 682} at 1000. It finds (b, c, pd) unique when the true yd is added.
+  - Missing-datum search, scored over the table (`top_step.py`, `top_rules.py`):
+    - Candidate (i), the below-cell's contact with P0's defect cell, is the rung condition itself. Per L30 it is
+      automatic, so it adds nothing.
+    - L16's slope identity b + c - [yd > 0] - [pd > 0] = -1 - s0 is also automatic: the survivors are identical.
+    - Preference rules among survivors (prefer yd > 0; then the largest Y1 contact area; or the largest b) raise c
+      unique-and-correct only from 569 to 599-603 of 890.
+    - The residual cases (e.g. (187, 0), (188, 0), (189, 145) at 1000) satisfy every axis identity. The missing datum
+      is off-axis. Candidate (ii), a Y0 side-cell contact, is not yet tested.
+  - Extraction-free coverage: Y0's top cell from the Y0-Y1 chain instead of the extraction (default mode now;
+    a0 in {-xc, -xc+1}, b0 = b1 + (a0 + a1 + 1)/2):
+    - the true s0 is among 1-2 chain candidates in 1273/1414 widths (W >= 60);
+    - over 1298 widths (W >= 60 with a tangent Y1 cell), the true (b, yd) survives in 903 (70%) and c is unique and
+      correct in 522 (40%);
+    - W = 3001 picks up a spurious (562, 0, 2046) from the second top-cell candidate.
+    So the blind version is weaker than the extracted-cell version (861/890 and 569/890).
   - Verdict: Y1 data plus the S(0) rung nearly closes the top step but not always. A residual binary-ish choice (defect
     present or not) remains, and it needs one more datum, e.g. a contact of the below-cell with P0's defect line or a
     side-cell contact.
