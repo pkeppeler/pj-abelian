@@ -448,7 +448,7 @@ Paper row numbers refer to the status table in sec. 2.4 at commit 3f2e077.
    it covers) is "awaiting referee" (open question 4; scope edge N21 <- DT2(b) at mirror Q). Paper: row 30 says the
    face-transition table "has two independently written proofs that agree case by case (L27, L32)" right after
    "refereed (R15, R20, R21)", which reads as if both proofs were refereed.
-6. **T6 edge-sense lift at Ford awaits a one-line confirmation.** Map N34: "EDGE: P (lifted per orchestrator M60, R19
+6. **[RESOLVED: `docs/referee_20.md` sec. 6 (e12f16a): "yes, in the EDGE sense, for Ford circles with q2 >= 2 (T6's scope), no clause rests on [cert]", rerun IDENTICAL; remaining cited inputs are the adjacency set E of Fig. f.righttile, Def. 7.1 / Lemma 5.1 and the successor rule. The map's open question 10 is stale. Paper rows 25, 32 are correct as written.] T6 edge-sense lift at Ford awaits a one-line confirmation.** Map N34: "EDGE: P (lifted per orchestrator M60, R19
    to confirm)"; open question 10. Paper: rows 25 and 32 state it as proved without the pending confirmation.
 7. **SG's one-owner clause at Diamond corners [N17] is unreconciled.** Map: R13 sec. 9.6 lists it as ⚠CERT k <= 150,
    LAP 8.5 / REPAIR_SUMMARY claim it proved (z3 key-list completeness); open question 9 (L24). Paper: row 26 says "no
