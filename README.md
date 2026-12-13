@@ -198,7 +198,13 @@ Smaller items: conventions, likely misprints and degenerate cases.
   consistent.
 - **Lemma 7.3 at Ford and diamond circles**: the proof says these cases were addressed earlier, but sec. 4 proves
   the odometer statements there, not the tile statements 7.3 needs (tiling, touching pieces, decomposition). They
-  are elementary; we certify them to curvature 1500 and are proving them as finite tables.
+  are elementary; we certify them to curvature 1500 and have written them as finite tables, which a referee has
+  passed with write-up fixes.
+- **Lemma 7.3, clause T6 at Ford circles**: read with "intersects" meaning sharing a point, as the paper's
+  definitions give, the first clause does not hold at Ford circles with q2 ≥ 2, which its hypothesis covers. It
+  fails at exactly four single corner points, in all 752 such circles to curvature 1500. Read as sharing an edge,
+  it holds there. A line-by-line audit of every use, in the paper's proofs and in ours, found none that needs the
+  point reading at these circles.
 
 The upper half of the result, ratio ≤ 1.3627941, needs one direction of the Laplacian rule; the lower half
 needs maximality and the other direction. Le Borgne and Rossin's bound, ratio ≤ √2, is machine-checked.
