@@ -1540,3 +1540,53 @@ Lemma 7.3 induction. Item 6 (L+/overlap faces and Claim 7.9 in σ labels) stays 
   and at most one unit parent, c <= 600: my `up_succ.py` choice (Annals order vs σ-relabelling) against L23's
   `annals_succ.py --unit`. It **agrees on 840/840** (no unit: 210 Annals + 210 mirror; unit parent: 210 + 210), with 0
   disagreements.
+
+### 2.40 Item 4: the (B) base clauses for Ford A and for the c4 = 0 centre (reduction, partial proof, pattern table)
+
+Script `ford_base.py` (log `ford_base_600.log`; L27/L24 builders read-only).
+
+**Reduction of the Ford clause [proved].** A Ford tile is a q × q block of squares (CH.md 7.2 Fact 1). So a boundary
+vertex where A owns exactly two squares is never a corner of A, and "x is a non-corner vertex of a line-facing side"
+is equivalent to:
+
+> **(B-F)** the world direction at x (the unique translate A + u owning the other two squares) is the line direction,
+> u = ±v(L, C_A).
+
+[cert c <= 600] (B-F) holds at every Ford-A junction (1,240; no exception). The unique-direction part, (W2) at
+level 0, holds there too.
+
+**Lemma (slot-1 Ford A forces c4 = 0) [proved].** Suppose A = T1± is Ford (C1 has a line parent L). C1's parents are
+{C2, C3, C4}, and C2, C3 are parents of the generic X, so they are not lines. Hence L = C4 and c4(X) = 0. Data
+(c <= 600): slot-1 Ford A occurs 216 times, all with c4 = 0 (X's parents FFF 136, FFU 80). Slot 2/3 Ford A occurs both
+with c4 = 0 (216) and with c4 > 0 (808; X's parents FFg, FUg, Fgg, DFg, DFU).
+
+**Where x sits on A** (A's block corner = 0, side q; A's Farey parents q1 > q2):
+
+| case | split at A? | x - corner(A) |
+|---|---|---|
+| centre (c4 = 0), 216 | split, same-sign, at A | (0 or q, q1 or q2) or (q1 or q2, 0 or q): a side point at offset q1 or q2, i.e. the E2/E4 positions of L23 10.14, 27 per position |
+| slot 2/3 Ford A, c4 = 0 (216) and c4 > 0 (808) | split, same-sign, at A | the same eight seam-end positions only |
+| slot 1 Ford A (c4 = 0 only), 216 | one-owner at A (word FF); split one level down (L24 10.5) | a line-facing side point at another offset (208), or at q1/q2 (8) |
+
+So the centre clause and the slot 2/3 Ford clause say: **x is a same-sign seam end of A**, at one of the eight
+explicit positions. The slot-1 clause is the weaker "line-facing side point" of L24's corrected (B), with L24 Lemma
+10.5 [proved] doing the rest.
+
+**Proof route [open], and the finite-pattern question.**
+- **c4 = 0 family** (the centre, the slot-1 case, and part of slots 2/3): X's three parents are Ford circles of one
+  line, or two Ford circles plus a unit. They are a Farey triple. Every level-1 subtile of X is then an **explicit
+  square** (Ford q × q blocks and unit squares), placed by Def. 7.1 offsets that are explicit in (q1, q2) and the
+  Farey numerators. The junction/centre positions and the claims above become statements about an explicit
+  configuration of squares in two parameters. That is the same kind of statement as L24's fcz3 (z3, all q1, q2). So
+  for c4 = 0 the clauses reduce to a **finite symbolic pattern table**, the one above, provable by the fcz3 route.
+  Not yet done.
+- **c4 > 0 Ford A (slots 2/3, 808 cases)**: B or C is generic (X's parents FFg, FUg, Fgg, DFg, DFU), so the
+  configuration is not explicit. I see no AFF/unipotence family here: X ranges over a multi-parameter set. This part
+  stays [cert to 600] and would need the vertex-level 7.3 induction, like (R1-base).
+
+**Status of item 4 (Ford and centre).**
+- Reduction to (B-F) [proved].
+- Slot-1 ⟹ c4 = 0 [proved].
+- Pattern table [cert to 600].
+- c4 = 0 family: reducible to an fcz3-style z3 proof over (q1, q2) [open, recommended next].
+- c4 > 0 slots 2/3: [cert only].
