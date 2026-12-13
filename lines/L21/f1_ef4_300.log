@@ -1,0 +1,23 @@
+f1_ef4.py: K = 300
+  ('base states', (('junction', 1152), ('centre', 104))) 1
+  ('centre', 'EF-4 partners actual and Lemma-0 related', (False, True)) 52
+  ('centre', 'EF-4 partners actual and Lemma-0 related', (True, False)) 52
+  ('centre', 'outcome', 'Ford split, same-sign labels') 104
+  ('centre', 'word', 'F') 104
+  ('closure: intermediate state in Omega(C)', True, 'type', 'D') 208
+  ('closure: intermediate state in Omega(C)', True, 'type', 'F') 736
+  ('closure: intermediate state in Omega(C)', True, 'type', 'g') 32
+  ('junction', 'EF-4 partners actual and Lemma-0 related', True) 1152
+  ('junction', 'outcome', 'Ford split, same-sign labels') 1152
+  ('junction', 'word', 'DDDDDF') 8
+  ('junction', 'word', 'DDDDF') 16
+  ('junction', 'word', 'DDDF') 16
+  ('junction', 'word', 'DDF') 32
+  ('junction', 'word', 'DF') 64
+  ('junction', 'word', 'F') 416
+  ('junction', 'word', 'FF') 104
+  ('junction', 'word', 'gDDF') 8
+  ('junction', 'word', 'gDF') 48
+  ('junction', 'word', 'gF') 408
+  ('junction', 'word', 'ggF') 32
+RESULT: PASS

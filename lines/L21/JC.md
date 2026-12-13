@@ -1011,3 +1011,78 @@ centre". It is a separate base case, but a trivial word.
 Hence (FS) and (N1), by L24's (N1) ⟺ (FS). The two-tile property (W2) appears only inside (G), as the hypothesis
 that the world direction k is unique at a generic level, where ct_predict needs it. It is no longer needed at
 Diamond or Ford levels.
+
+### 2.27 (EF-4): the partner clause, stated for certification [cert c <= 300; 600 below]
+
+(P) locates the split. JC also needs the partners, because LAP 8.8 and DF-N use dev(P) = 0, which comes only from
+an actual partner Q with y ∈ T(Q). So JC ⟸ (P) + (B) + **(EF-4)** + Lemma 0 + the L identities of sec. 2.16.
+
+> **(EF-4)** At the terminal state of every (P) trace, U is a Ford piece and x a same-sign seam end, with split
+> children S_1, S_2 owning s_1, s_2. Let s_i' be the outside square at x edge-adjacent to s_i, e_i = s_i' - s_i, and
+> r_i the side of S_i (√c for a Ford circle, 1 for a unit). Then the piece of circle C(S_i) at translation
+> t_abs(S_i) + r_i e_i is an **actual** piece of C0's hierarchy (T0 and its six neighbours, down to units), it owns
+> s_i', and it is lattice-related to S_i (translation in Λ, slope difference A v). This holds for both i at a junction
+> and for at least one i at the c4 = 0 centre.
+
+Engine `f1_ef4.py K --log`. It is `f1_omega2.py` plus absolute placement tracking (log `f1_ef4_300.log`).
+[cert c <= 300]:
+- junctions 1152/1152, both partners;
+- centres 104/104, exactly one partner, split 52/52 between the two children.
+
+In L23's 10.14 frame these partners are the S-partner subtiles T1+/T2+ (E2) or T2-/T1- (E4) of sec. 2.14, and the L
+step is the figure identity of sec. 2.16.
+
+### 2.28 (T7): the clause inside Lemma 7.3's induction (draft, with what is proved)
+
+**Objects.**
+- A **2-1-1 triple** is a pairwise touching triple τ = (U, V, W) of placed tiles: no common square, and each pair's
+  boundaries meet in a path of >= 2 vertices. Its unique common boundary vertex is v, U owns two of the four squares
+  at v, and V and W own one each.
+- **Types** (Lemma 7.3): T4 = (T0, T0 + v_i0, T_i); T5 = (T0, T_i, T_j); T3 = three tiles of one circle.
+
+**Base (B)** [L23 P1/P2: X's subtile triples are exact T4/T5 instances; L24/R13 (O3): every junction is 2-1-1].
+- At every k = 3 junction x of a generic X, the subtile triple (A, B, C) is a 2-1-1 T4/T5 triple with v = x and
+  two-square member A [cert 496/496 generic-A base cases by type, sec. 2.25].
+- At the c4 = 0 centre, the two-square subtile A is Ford and x is its same-sign seam end [cert 104/104 at 300,
+  216/216 at 600]. This is a separate base case, word F.
+
+**(T7)** For every 2-1-1 triple τ = (U, V, W) at v arising from (B) by the steps below:
+- **(T7-g)** U generic. Then:
+  - v is a two-tile point of U's world, in a direction with c_i > 1;
+  - both of U's squares at v lie in one tile U' of U's C_i boundary string (L27's closed form; the one-piece lemma
+    of sec. 2.22 then gives no split);
+  - and there are pieces V' on V's corner tower and W' on W's corner tower at v such that τ' = (U', V', W') is again
+    a 2-1-1 triple of T4/T5 type at v.
+- **(T7-D)** U Diamond. One subtile U' of U owns both squares (v is a pole, not a tip). The continuation is L24 Lemma
+  10.4 [proved]: a pole descends to a same-sign c = 4 Ford split. L27 owns the generic → Diamond entry (W2_D).
+- **(T7-F)** U Ford. v is a same-sign seam end (E2/E4) of U, the split. Only at the base (U = A) may a Ford U be
+  one-owner, and then its owning subtile is Ford with v a same-sign seam end. With L24's fordiface, same-sign ⟺ line
+  neighbour.
+
+**What is certified** (`jc_t7.py 300`, log `jc_t7_300.log`, and secs. 2.22-2.26):
+- (T7-g)'s first two parts hold at all 1120 generic levels (sec. 2.22, F1).
+- The triple step τ → τ' **exists at every generic level**: U' of type g 128, D 128, F 864. That is, a pairwise
+  touching (U', V', W') with V', W' on B's and C's corner towers and T4/T5-type circle relations (same circle or
+  parent).
+- So A's string descent (this line) and B's and C's corner recursions (L27's CT) move **together** as one touching
+  triple, level by level. The closure Ω(C_i) of sec. 2.24 is this statement read in U''s frame.
+- (T7-F): 1152/1152 at 300, 3360/3360 at 600, via (P).
+
+**What is proved.**
+1. One-piece ⇒ no split (sec. 2.22). So the split clause of (T7-g) follows from its string clause.
+2. (T7-D) continuation, by L24 Lemma 10.4.
+3. The L steps at the end, by the sec. 2.16 identities. The JC partners are then (EF-4).
+
+**What is open, and where it must come from.**
+- (T7-g)'s string clause and triple step are vertex-level. They need the common vertex of a T4/T5 triple to avoid the
+  joints of the two-square member's string, and the next-level triple to be T4/T5 again.
+- In Annals both facts live in the Lemma 7.3 / Thm 7.4 induction. The touching triples of the next level are
+  produced by Claims 7.5-7.7 from the parent triples, which is exactly L23's P1/P2 reduction.
+- So the natural proof of (T7-g) is:
+
+> **Proposed lemma (T7-g via P1/P2).** If τ = (U, V, W) is a 2-1-1 T4/T5 triple at v, then the triple of their
+> pieces at v at the parent level (U's C_i string tile, V's and W's corner-tower pieces) is one of the T4/T5 triples
+> that P1/P2 produce for the smaller quadruple, and its two-square member is U's string tile.
+
+- If L23's P1/P2 tables list, for each figure triple, the sub-triple at the common vertex, then (T7-g) becomes a
+  finite check against those tables. That is the compatibility question for L23.
