@@ -23,3 +23,38 @@ subs(j)|), hence the same deficit d. So Sigma restricted to an arc is all-or-not
 as one unit. (G2 needs more care, see below.)
 
 `ntypes.py K` counts types over all clusters of all circles 1 < c <= K.
+
+### N1 results (whole-cluster contracted maps)
+
+- ntypes.py 600: single tiles 14 types, all with top circle c <= 100. Chains: types keep appearing for every k >= 3
+  in every band (k=3: 23, 20, 8, 8, 6, 2 new per band of 100).
+- Cause, found by measuring two cluster parameters:
+  - reach r = max j with foot(T^0) cap foot(T^j) nonempty;
+  - m = max number of sub-pieces containing one square (the alphabet of any normalisation that keeps labels).
+  Both grow linearly in the length of a parabolic run (circles tangent to a fixed tangent pair): Ford staircases
+  (the Ford tile of c = q^2 is a q x q square, chains have unit diagonal step) and the non-Ford analogue (copied
+  circle with parents (P1, 1, 1)). xcheck_ref8.py 1500 (independent tiles): r = 7, 11, 13, 15, 17, 19 and
+  m = 8, 11, 14, 16, 18, 19 per band of 250. kr.py 600: for k >= 3 every reach 1..k-1 occurs, and r >= 2 is the
+  majority (k = 3: 5742 of 6458).
+- Arc contraction cannot remove this: m is a property of single squares.
+
+### Side question: no admissible grouping avoids long chains [proved + cert]
+
+Step B needs separated groups, so every admissible grouping coarsens the finest one ("interiors overlap or are
+4-adjacent"). The finest grouping already makes 3-chains: smallest case C = (25, (1,10)) (Ford, 5x5), cluster =
+2-chain of 4x4 squares at doubled offsets +-(1,1); its sub-pieces include three 3x3 squares at unit diagonal steps,
+consecutive ones with overlapping interiors (a 3x3 square has 2x2 interior vertices; a unit diagonal shift keeps one
+in common). So they must share a group. Groups grow to 22 at c <= 750 (grouping.py 600, log grouping_600.log). The
+finest-grouping recursion is itself admissible: G1-G5 PASS on all 116,972 of its clusters to c = 600.
+
+### N2: Sigma-component types (contract degree-2, d = 0 vertices) [cert]
+
+sigma_types.py 1500: 9 types, all present by c <= 250, none new to 1500; contracted size <= 11 while raw size grows
+(31 -> 83). xcheck_sigma_ref8.py: same 9 types with identical counts (c <= 400). Every Sigma-component has exactly
+one d = 1 point and lies in the interior of a single copy; all 9 types first occur in single-tile clusters.
+
+### Reduction of chains to single tiles (G4, G5)
+
+reduce_single.py: in every cluster with k >= 2, every Sigma-component is a whole component of Sigma_j for the
+single-copy cluster {T^j}, with the same d; no single-copy component is lost. ni.py: two pairwise conditions NI,
+NI2 that imply this (proof in WRITEUP.md sec. 3).
