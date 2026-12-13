@@ -1412,3 +1412,52 @@ Together with my existence data (secs. 2.28-2.34), (R2) is [cert to 600] canonic
 So the unit-parent rows are a **fifth open item**: "(R2) canonical successor at unit-parent quadruples: extend P4,
 or certify the successor directly". It is not [proved] or [cert-canonical] anywhere I know of. My loose existence
 certificate (928/928 at 300) is the only data, and it is weaker.
+
+### 2.37 Fifth open item: the canonical successor at unit-parent quadruples [cert]
+
+Scripts:
+- `up_rho.py` (logs `up_rho_300.log`, `up_rho_600.log`), importing L23's annals_rho / annals_succ read-only;
+- `up_succ.py` (logs `up_succ_300.log`, `up_succ_600.log`), a **copy** of L23's annals_succ.py with the changes marked
+  "L21". L23's file is untouched.
+
+**(a) P4 at unit-parent quadruples: ρ's stay unique.** Consider every circle q with exactly one unit parent (and no
+line). The unit, being the smallest parent, always sits in Annals' slot 3 once the order is normalised:
+- if c(P0) > c(P1) > c(P2), the unit is slot 2 in 0-based storage, and the Annals face order gives **12/12** faces
+  with a unique common vertex; the mirror order gives only 6;
+- if c(P0) > c(P2) > c(P1), the unit is slot 1, and L23's mirror relabelling (slots 2 ↔ 3, R index (1,0,3,2)) gives
+  **12/12**; the Annals order gives 6.
+
+[cert] c <= 300: 90 + 90 circles, and c <= 600: 210 + 210 circles, every one 12/12 in its matching order. So P4 does
+**not** fail at unit-parent Q. The only reason L23's matcher skipped them is that its order tests `generic()` /
+`mirror()` reject any unit parent.
+
+**(b) The matcher on the unit-parent rows.** `up_succ.py` lets Q have one unit parent, using the order from (a), and
+leaves the source circles exactly as in L23's run. c <= 300, 1296 (circle, face) rows:
+
+| outcome | count |
+|---|---|
+| matched, Q without a unit parent (Annals 144, mirror 144) | 288 |
+| terminal (Ford/Diamond Q), as in L23 | 264 |
+| **unit-parent Q, matched uniquely** (Annals order 204, mirror 204) | **408** |
+| unit-parent Q, terminal (the Diamond Q with two unit parents) | 336 |
+| ambiguous / unmatched / not one-to-one / out of scope | **0** |
+
+L23's self-test (junction faces → P2 triples) passes on all 216 rows.
+
+c <= 600, 5040 rows:
+- matched without a unit parent, 1728 (864 + 864);
+- **unit-parent matched, 1536 (768 + 768)**;
+- terminal, 1032 + 744 (Diamond Q) = 1776, identical to L23's 1776;
+- 0 ambiguous, 0 unmatched, 0 out of scope.
+
+The self-test passes 840/840.
+
+**Reconciliation with L23's 768.** 1728 + 1536 = 3264 = L23's 2496 matched + 768 unit-parent rows.
+- L23's run had already matched the unit-parent Q with the unit in slot 2 (Annals order, 768 rows), counting them as
+  "matched (mirror Q)" because its `generic(Q)` is false there.
+- The 768 rows it put out of scope are exactly the Q with the unit in slot 1. Those need the mirror relabelling,
+  which its `mirror()` refused for unit parents. They now match uniquely.
+
+So the fifth item is closed **at the [cert] level**: the canonical successor exists, is unique and is one-to-one at
+every unit-parent quadruple, by the same P4 tables with the unit in slot 3. The order choice per circle is the same
+kind of [cert] relabelling as L23's mirror case.
