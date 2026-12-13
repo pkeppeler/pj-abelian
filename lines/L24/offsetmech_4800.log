@@ -1,0 +1,25 @@
+  counterexample ['1', '50/49', '-1/7'] shift 17/8 touch [(Fraction(113, 392), Fraction(90, 49), (Fraction(-2, 1), Fraction(13, 2))), (Fraction(113, 392), Fraction(90, 49), (Fraction(2, 1), Fraction(-13, 2))), (Fraction(233, 392), Fraction(75, 49), (Fraction(-1, 1), Fraction(11, 2))), (Fraction(233, 392), Fraction(75, 49), (Fraction(1, 1), Fraction(-11, 2))), (Fraction(281, 392), Fraction(69, 49), (Fraction(-2, 1), Fraction(15, 2)))]
+  counterexample ['19/11', '3/11', '-28/11'] shift 13/11 touch [(Fraction(3, 11), Fraction(10, 11), (Fraction(-8, 1), Fraction(-11, 2))), (Fraction(3, 11), Fraction(10, 11), (Fraction(-8, 1), Fraction(-9, 2))), (Fraction(3, 11), Fraction(10, 11), (Fraction(-7, 1), Fraction(-9, 2))), (Fraction(3, 11), Fraction(10, 11), (Fraction(7, 1), Fraction(9, 2))), (Fraction(3, 11), Fraction(10, 11), (Fraction(8, 1), Fraction(9, 2)))]
+  counterexample ['19/11', '3/11', '-27/11'] shift 13/11 touch [(Fraction(3, 11), Fraction(10, 11), (Fraction(-8, 1), Fraction(9, 2))), (Fraction(3, 11), Fraction(10, 11), (Fraction(-8, 1), Fraction(11, 2))), (Fraction(3, 11), Fraction(10, 11), (Fraction(-7, 1), Fraction(9, 2))), (Fraction(3, 11), Fraction(10, 11), (Fraction(7, 1), Fraction(-9, 2))), (Fraction(3, 11), Fraction(10, 11), (Fraction(8, 1), Fraction(-11, 2)))]
+  counterexample ['1', '1', '-1/8'] shift 1 touch [(Fraction(0, 1), Fraction(1, 1), (Fraction(-2, 1), Fraction(8, 1))), (Fraction(0, 1), Fraction(1, 1), (Fraction(2, 1), Fraction(-8, 1))), (Fraction(1, 8), Fraction(7, 8), (Fraction(-1, 1), Fraction(5, 1))), (Fraction(1, 8), Fraction(7, 8), (Fraction(1, 1), Fraction(-5, 1))), (Fraction(-1, 4), Fraction(5, 4), (Fraction(-2, 1), Fraction(7, 1)))]
+contacts: a touching lattice point is a p-minimiser with D(x*) - s = shift: False 5
+contacts: a touching lattice point is a p-minimiser with D(x*) - s = shift: True 294
+printed 4
+ trace 1/4 {'ok': 57, 'nmin=2': 57}
+ trace 1/9 {'ok': 33, 'nmin=3': 33}
+ trace 1/12 {'ok': 39, 'nmin=2': 39}
+ trace 1/16 {'ok': 32, 'nmin=4': 32}
+ trace 1/24 {'ok': 24, 'nmin=2': 24}
+ trace 1/25 {'ok': 12, 'nmin=5': 12}
+ trace 1/28 {'ok': 22, 'nmin=2': 22}
+ trace 1/33 {'ok': 17, 'nmin=2': 17}
+ trace 1/36 {'ok': 1, 'nmin=6': 1}
+ trace 1/40 {'ok': 11, 'nmin=2': 11}
+ trace 1/49 {'no': 1, 'nmin=7': 1}
+ trace 1/52 {'ok': 9, 'nmin=2': 9}
+ trace 1/57 {'ok': 7, 'nmin=2': 7}
+ trace 1/64 {'ok': 13, 'nmin=2': 13}
+ trace 1/72 {'ok': 11, 'nmin=4': 11}
+ trace 1/73 {'ok': 3, 'nmin=2': 3}
+ trace 1/88 {'ok': 3, 'nmin=2': 3}
+ trace 0 {'no': 4, 'nmin=2': 2, 'nmin=15': 2}
