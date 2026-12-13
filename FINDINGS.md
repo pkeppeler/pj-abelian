@@ -20,7 +20,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   L25 proves it through the boundary strings: Lemma 9.7 (now proved), Lemma 9.8, and S81. L21 attacks it by descent
   and topology. Open question: why the depth needed grows (6 at c = 268).
 - So the combinatorial half of the repair (K2 + (M)) now reduces to DL, and the analytic half to SE inside H(c).
-- **Rerun from a clean copy:** k2_chains 300 6, k2_descent 300: running.
+- **Rerun from a clean copy:** k2_chains 300 6, k2_descent 300: identical (k2_descent differs only in the header line, because the rerun passed depth 6 where the log used 1; the script uses depth only for its piece cache).
 
 ## 2026-12-13 17:39Z (L23 28b46e0, 3f30683, 7291040): diamond base proved; Lemma 8.1 needs a missing hypothesis
 
