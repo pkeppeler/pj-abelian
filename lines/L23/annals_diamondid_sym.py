@@ -25,18 +25,22 @@ for i, (V, A) in {1: (sv[v32], sa[a32]), 2: (sv[v13], sa[a13]), 3: (sv[v21], sa[
         req[(i, sg)] = (sp.expand(sg * (V - I * V) / 2), sp.expand(sg * (A + I * A) / 2))
 cent0 = k * I; sig0 = (k / 2) * (1 - I)
 def unit(a, b):
-    t = a - b; fp = a if a.subs(k, 10) >= 0 else a + 1
+    t = a - b; fp = a if a.subs(k, 10) >= 0 else a + 1   # branch f'(a) = a or a+1 chosen at k = 10: valid for every k >= 1, since the arguments are k-1 >= 0 or -k < 0 (R18 NIT)
     return ((a + sp.Rational(1, 2)) + (b + sp.Rational(1, 2)) * I, (fp - t / 2) + (t / 2) * I)
 pieces = {"C_{k-1} on T_{k-1}": ((k - 1) * I, ((k - 1) / 2) * (1 - I), 3),
           "C_{k-1} on T_{k-1}+(0,2)": ((k + 1) * I, ((k + 1) / 2) * (1 - I), 3),
           "unit (k-1,k)": unit(k - 1, k) + (1,), "unit (-k,k-1)": unit(-k, k - 1) + (1,),
           "unit (k-1,k-1)": unit(k - 1, k - 1) + (2,), "unit (-k,k)": unit(-k, k) + (2,)}
-ok = True
+ok = True; labels = []   # M50 (R18 referee_19 sec. 3.3, D7): the piece -> label map must be a bijection
 for nm, (ce, sl, i) in pieces.items():
     d = (sp.expand(ce - cent0), sp.expand(sl - sig0))
     hit = [sg for sg in (1, -1) if sp.expand(d[0] - req[(i, sg)][0]) == 0 and sp.expand(d[1] - req[(i, sg)][1]) == 0]
     print(nm, "-> T_%d^%s" % (i, "+" if hit and hit[0] > 0 else "-") if hit else "NO MATCH (C_%d)" % i, d)
     ok &= bool(hit)
+    if hit: labels.append((i, hit[0]))
+bij = sorted(labels) == [(1, -1), (1, 1), (2, -1), (2, 1), (3, -1), (3, 1)]
+ok &= bij
+print("bijection of the six pieces onto {T_1^+-, T_2^+-, T_3^+-}:", bij)
 # numeric check of the slope formula
 def g(x): return abs(x[0]) * (abs(x[0]) - 1) // 2 - ((x[0] - x[1]) ** 2) // 4
 from fractions import Fraction as Fr

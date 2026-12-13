@@ -35,12 +35,15 @@ E = {"E1": (q1 / 2 * (1 + I), p1 / 2 * (1 + I), 1),
      "E2": (q2 * (1 + I) + q1 / 2 * (1 + I), p1 / 2 * (1 + I) + p2 * (1 + I), 1),
      "E3": (q1 + q2 / 2 + q2 / 2 * I, p2 / 2 * (1 + I) + p1 * I, 2),
      "E4": (q2 / 2 + (q1 + q2 / 2) * I, p2 / 2 * (1 + I) + p1, 2)}
-ok = True
+ok = True; labels = []   # M50 (R18 referee_19 sec. 2.3, F7/F8): the E -> label map must be a bijection
 for nm, (ce, sl, i) in E.items():
     d = (c(ce - cent0), c(sl - sig0))
     hit = [sg for sg in (1, -1) if sp.simplify(d[0] - need[(i, sg)][0]) == 0 and sp.simplify(d[1] - need[(i, sg)][1]) == 0]
     print(nm, "= T_%d^%s" % (i, {1: "+", -1: "-"}[hit[0]]) if hit else "NO MATCH", " offset", d)
     ok &= bool(hit)
+    if hit: labels.append((i, hit[0]))
+ok &= sorted(labels) == [(1, -1), (1, 1), (2, -1), (2, 1)]
+print("bijection E_1..E_4 -> {T_1^+-, T_2^+-}:", sorted(labels) == [(1, -1), (1, 1), (2, -1), (2, 1)])
 # numeric check of the slope formula slope(g_pq) = (p/2)(1+i) on real Lemma 4.1 squares
 import annals_fd as FD
 from fractions import Fraction as Fr
