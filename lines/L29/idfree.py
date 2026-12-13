@@ -43,7 +43,9 @@ dummy = np.zeros((Hq, Wq), np.int8)
 import os as _os
 from common29 import SCR as _SCR
 Sy, dom, st = build(W, dummy, H, cont, cat, DELTA, K, MINPIECE, 10 ** 10, BLOCK, disk=_os.path.join(_SCR, f"F_idfree_{W}.i32") if DISK else None)
-print(json.dumps(dict(stage="built", versions=int(Sy.nv), pairs=Sy.npairs, pieces=st["pieces_matched"], seconds=round(time.time() - t0, 1))), flush=True)
+print(json.dumps(dict(stage="built", versions=int(Sy.nv), pairs=Sy.npairs, pieces=st["pieces_matched"],
+                      max_piece_pairs=st["max_piece_pairs"], pieces_over_1e9_pairs=st["pieces_over_1e9_pairs"],
+                      pieces_too_many_pairs=st["pieces_too_many_pairs"], seconds=round(time.time() - t0, 1))), flush=True)
 lb = real_lower_bound(W, H, Hq, Wq)
 cert_info = None
 if START == "cert":
@@ -76,7 +78,8 @@ from collections import Counter
 res = dict(W=W, H=H, kernel=KERNEL, wall_seconds=round(time.time() - t0, 1), rule=dict(K=K, delta=DELTA, block=BLOCK, minpiece=MINPIECE), start=("floor(u_R)-1" if START == "uR" else "floor(V) repaired to recurrence (Lemma C)"), cert=cert_info,
            continuum_pieces_ge_minpiece=int((cnt >= MINPIECE).sum()), hessians=len(hess),
            hessian_status=Counter(str(v).split(":")[0] for v in hess.values()),
-           pieces_with_domain=st["pieces_matched"], versions=int(Sy.nv), pairs=Sy.npairs, dom_cells=int(dom.sum()),
+           pieces_with_domain=st["pieces_matched"], max_piece_pairs=st["max_piece_pairs"],
+           pieces_over_1e9_pairs=st["pieces_over_1e9_pairs"], maxpairs_cap=10 ** 10, versions=int(Sy.nv), pairs=Sy.npairs, dom_cells=int(dom.sum()),
            free_frac=round(float(Sy.R.mean()), 4), pops=int(it), solve_seconds=round(t_solve, 1), catalogue_seconds=round(t_cat, 1),
            identity_source=src,
            preppeel_wrong_cells=int((G != Uf).sum()), prepeel_max_excess=int((G - Uf).max()), prepeel_min_excess=int((G - Uf).min()),
