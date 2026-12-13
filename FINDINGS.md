@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:08Z (orchestrator): README hero policy; 28800 render staged; one rerun lost to OOM
+
+- **User rule:** whenever a larger identity grid is verified, the README hero image becomes that grid. The orchestrator applies it once the grid is independently reproduced.
+- **28800 x 43200:** the hero and a corner comparison are rendered from lines/L14/data/w28800_h43200.q.2bit.xz with analysis/figures/ (bb15f3b). They are not yet in the README: they wait on the orchestrator's independent seed.py 28800 rerun (queued, detached), together with bumping "verified up to 24000 x 36000".
+- **Palette:** recovered by least squares from the current hero against the 4800 identity (rms 9/255), so the new image matches the old style.
+- **Observation:** at hero size (900 px) the 28800 image is nearly indistinguishable from the 4800 one, as expected from convergence to the scaling limit. The corner comparison (the same top-left W/8 region of both grids at 600 px) shows what the size adds: more nested levels resolved.
+- **OOM:** the orchestrator's r15_unitU 1500 rerun (about 6 GB) was killed when the render ran alongside it. It will be rerun after the 28800 rerun. No committed result is affected.
+
 ## 2026-12-13 22:04Z (R19 e12f16a, L25 513200b, L8 f6ebae8 green; merged 01a913a; README 2c40e74)
 
 - **R19 confirms the T6 flag lift.** T6 at Ford circles (q2 >= 2), edge sense, is proved for all q, and no clause rests on [cert].
