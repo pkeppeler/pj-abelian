@@ -9,7 +9,32 @@ function with Lap U <= 3 ("admissible"), and e = Lap U* is the identity.
 
 ## SUMMARY (milestone 1)
 
-SUMMARY_PLACEHOLDER
+Status after referee_24 (R23):
+* **Proved (sec. 1):**
+  - The piece-level system (versions = quadratic + LPS pattern with free integer constant on a domain, plus free
+    cells) has a unique least admissible solution theta*. Hypotheses: domains nonempty, A nonempty.
+  - The Kleene iteration from any lower bound reaches theta*, with Jacobi or asynchronous safe updates.
+  - theta* is the identity iff a checkable criterion holds (Theorem 3).
+  - Every component of {F_v < U*} reaches the sink (Lemma 6).
+  - The Dhar peel takes any admissible grid to U* (Lemma 7). Consequence: integer data are outputs of least action,
+    not inputs.
+* **[cert] W = 600:** domains from the continuum, K = 2, delta = 3. The least solution, from the proved bound u_R, is
+  the identity on every cell, and all 29 sub-patches come out with exact (beta, gamma). Reproduced from a clean copy.
+  K and delta were chosen with U* in view.
+* **[cert] W = 4800:** blocks of 32, K = 2.5, delta = 3, start V (checked below U* cellwise).
+  - The pre-peel least solution is wrong on 51127 cells (0.59%), by at most +10.
+  - 471/563 sub-patches (97.7% of sub-patch cells) come out exactly.
+  - Inputs tuned on identity data: K, delta, block, the continuum parameters, and the pattern catalogue (taken from
+    another width's identity works equally well).
+  - The exact final grid after the peel is not evidence about the pieces (sec. 1b).
+* **[measured]:** the slope offsets beta - L grad q have a W-stable bulk (99% <= 2.3) and a growing maximum (sec. 3).
+  About 35% of cells at 4800 stay cell-level: residue 21%, small pieces 10%, bands 4%.
+* **Failures [cert]:**
+  - min-of-pieces needs cell-precise domains (dilation certificate);
+  - envelope hooks cannot decide c (sec. 3b);
+  - L31's generated versions miss split sub-patches and one top-wall family (sec. 3d).
+* **Downward locality [cert]:** a ladder level whose P_k, Y_k touch at the rung determines everything below it by one
+  local fill (600: k = 0, 1; 3001: k = 0, 1, 3). The rung gap otherwise scales with the level (sec. 3b).
 
 ## 1. The system and what is proved about it
 
@@ -28,8 +53,11 @@ and the min of two admissible functions is admissible (at p, if f attains the mi
 <= those of f, so Lap min(f, h)(p) <= Lap f(p)). So the admissible set A is closed under ^.
 
 **Lemma 2 [proved].** theta in A implies G_theta >= U* (least action), hence k_v >= c_v := max_{D_v} (U* - F_v) and
-g_p >= U*(p). So A is bounded below; if A is nonempty it has a least element theta* (take, for each of the finitely
-many coordinates, an element of A attaining the coordinate's minimum, and their ^).
+g_p >= U*(p). So A is bounded below. Hypotheses for the least element: (i) every domain D_v is nonempty (otherwise c_v
+= -inf and k_v is unbounded below); (ii) A is nonempty. Then A has a least element theta* (take, for each of the
+finitely many coordinates, an element of A attaining the coordinate's minimum, and their ^). The code satisfies (i):
+`exp_cont.build` skips empty eroded domains, and block groups are nonempty by construction. (ii) is not automatic; in a
+run it is witnessed a posteriori by termination (referee_24 sec. 2.1).
 
 **Theorem 3 (exactness criterion) [proved].** Put theta_env = (c, U*|R). Then
 
@@ -51,8 +79,17 @@ coordinate by >= 1, all are bounded by theta*), and stop exactly at theta*.
 term of the min defining G*(p) is >= G*(p). (b): need(p) <= G(p) <=> Lap G(p) <= 3.
 A valid start: U* >= u_R, Lap u_R = 3 (reals), u_R = 0 on the sink (U* - u_R is superharmonic and vanishes on the sink),
 and theta0 = (max_{D_v} (floor(u_R) - 1 - F_v), floor(u_R) - 1) <= theta_env <= theta*. The continuum V of L14 is also
-below U* at every width tested [measured, L14]; starting from it is allowed because the end result is checked anyway.
-Implementation: `psys.System.solve` (numpy) and `lsys.c` (same Jacobi iteration in C; identical iterates).
+below U* cellwise at W = 600 and 4800 [cert, referee_24 `vcheck.py`: floor V <= U* on every cell, max(V - U*) = 0, i.e.
+tight]. Every `--start V` run now logs `start_max_lb_minus_Ustar`; a positive value would void the claim that the
+pre-peel output is theta*.
+Asynchronous schedules (lsys2, lsys3, lsys4) [proved]:
+* Any update theta <- theta v N' with N' <= N(theta) coordinatewise keeps theta <= theta*, by (a).
+* Each such update is monotone and integer, so a run stops.
+* It stops only when no cell violates, i.e. Phi(theta) = theta, i.e. theta in A, hence theta = theta*.
+* Every kernel update is of this form: need is computed from the current G, which each kernel keeps equal to G_theta.
+  This was checked in referee_24 sec. 4.3.
+Implementation: `psys.System.solve` (numpy), `lsys.c` (the same Jacobi iteration in C, identical iterates), and
+`lsys2.c`, `lsys3.c`, `lsys4.c` (asynchronous, same end point).
 
 **Corollary 5 (no hidden global mode) [proved].** The least solution of the system is unique, and when the
 criterion holds it IS the identity. So "the system does not determine the data" cannot occur: two different
@@ -81,15 +118,19 @@ exact. Implementation: `peel.c`.
 Setting throughout:
 * Finite grid, sink outside, Lap = sum of the 4 neighbours - 4 x centre (sink = 0).
 * "Admissible" means integer-valued with Lap <= 3 on every grid cell.
-* U* is the least admissible function. It exists and is admissible: the admissible set is nonempty (the function 0
-  has Lap 0) and closed under min.
+* U* is the least admissible function. It exists:
+  - the admissible set is nonempty (the function 0 has Lap 0) and closed under min;
+  - it is bounded below by u_R: for G admissible, Lap(G - u_R) <= 0 and G - u_R = 0 on the sink, so G >= u_R by the
+    minimum principle;
+  - so each coordinate's infimum is an attained integer, and the min of the finitely many attaining functions is the
+    least element.
 
 | statement | hypotheses | conclusion | used where |
 |---|---|---|---|
-| Lemma 2 | G admissible (any G, any origin) | G >= U* | every run |
+| Lemma 2 | G admissible (any G, any origin); for theta*: every D_v nonempty, A nonempty | G >= U*; theta* exists | every run |
 | Theorem 4 (a), (b) | the system (versions with domains, free cells, every cell covered); theta <= theta* for (a) | (a) Phi(theta) <= theta*; (b) Phi(theta) = theta iff G_theta admissible | the solvers' stopping rule |
-| Theorem 4 (end point) | start theta0 <= theta*; A nonempty | iteration stops, exactly at theta* | identifying the output as THE least solution |
-| Lemma 7 | G admissible (G >= U* then follows from Lemma 2) | repeated peeling (Dhar burning on Lap G) ends at U*; each step stays admissible | the final grid |
+| Theorem 4 (end point) | start theta0 <= theta*; every D_v nonempty; A nonempty; synchronous or asynchronous safe updates | iteration stops, exactly at theta* | identifying the output as THE least solution |
+| Lemma 7 | G admissible (G >= U* then follows from Lemma 2); referee_24 sec. 3.2 proves it under G >= U* alone | repeated peeling (Dhar burning on Lap G) ends at U*; each step stays admissible | the final grid |
 | Theorem 3 | U* known (diagnostic only) | G(theta*) = U* iff the criterion holds | predicting where a run will be exact |
 
 The chain for "the final grid is U*":
@@ -106,9 +147,17 @@ The chain for "the final grid is U*":
      burning test.
    - This comparison is the certificate. The chain above explains why it had to succeed.
 
-So exactness of the final grid needs only termination. The lower-bound start (u_R proved, V measured) is needed only
-for the stronger claim that the pre-peel output IS theta* (Theorem 4's end point). That is what "97.7% of sub-patch
-cells from the piece system" refers to.
+So exactness of the final grid needs only termination. That makes it NO evidence about the piece system: Lemma 7 takes
+ANY admissible G to U*, even G = 0 (in about max|U*| rounds). The evidence about the pieces is in the pre-peel numbers:
+* `solved_wrong_cells`, `solved_max_excess`;
+* the peel cost (`peel_rounds`, `peel_cells_lowered`);
+* the sub-patches reproduced by versions.
+At 4800 these are:
+* 51127 wrong cells, at most +10;
+* 10 rounds and 122566 cell-units of peel, against roughly max|U*| ~ 1e7 rounds from a trivial start;
+* 471/563 sub-patches.
+These numbers are statements about theta* only if the start is below theta*. That holds for u_R [proved], and for V at
+600 and 4800 [cert, cellwise check above].
 
 Script and log per [cert]:
 
@@ -361,9 +410,12 @@ the P_k / Y_k formulas on its outer layer, starting from the proved lower bound.
   Starting from above is the job of the peel (Lemma 7).
 * Two starts are used:
   - u_R: the real solution of Lap u = 3, which is a proved lower bound, contains no identity data and no continuum.
-  - V: L14's continuum potential, computed from the continuum alone. That it lies below U* is [measured] at every W
-    tested, not proved. If it ever overshot, the end point could differ from theta*; the final comparison or a burning
-    test would detect that.
+  - V: L14's continuum potential, computed from the continuum alone. It lies below U* cellwise at 600 and 4800 [cert,
+    referee_24 vcheck: max(floor V - U*) = 0, tight].
+  - If V overshot, the run would end at some admissible theta above theta*. The peel and the final comparison would
+    still report an exact grid, so NEITHER would detect it.
+  - The only check is the start itself, lb <= U* cellwise, which needs U*. It is now logged in every run as
+    `start_max_lb_minus_Ustar`.
 * Demonstration [cert], W = 600, same system:
 
   | start | worklist pops | result |
@@ -396,20 +448,36 @@ the P_k / Y_k formulas on its outer layer, starting from the proved lower bound.
 3. **delta = 3, block = 32, minpiece = 500: chosen after criterion scans that evaluate U*.**
    - delta = 3 was also the 600 choice; at 4800 the scan was delta in {0, 3, 6} x block in {0, 16, 32}.
    - These are tuning parameters picked with the identity in view.
-   - Exactness of the final grid does not depend on them, because the peel finishes the job. The 97.7% figure does.
-4. **Not identity-derived:**
-   - the continuum piece map (domains, Hessians, slopes), from L14's evaluator, which is closed forms and LPS fills;
+   - Exactness of the final grid does not depend on them, but that says nothing about the pieces (sec. 1b). The 97.7%
+     figure and the 51127 pre-peel wrong cells do depend on them.
+   - At W = 600 too, K = 2 and delta = 3 were chosen after criterion scans that read U* (sec. 3 tables).
+     Sec. 4's "inputs that suffice at 600" is true of the inputs, but they were selected with U* in view.
+4. **Other knobs:**
+   - the continuum parameters `cont29.BASE = (d=6, D=4, WD=4, NL=12, wall_min=1e-3)` and the fill size max(4, W/1200).
+     These were taken over unchanged from L14's `seed.py`. L14 chose them while building its evaluator, partly by
+     comparing V with identities (its NOTES sec. 1, "defects found while building": seam depth, adaptive wall depth).
+     So they are identity-informed;
+   - the Hessian match tolerance 1e-7 (`exp_cont.match`);
+   - maxpairs (3e7 by default, 1e9 at 4800). Neither of the last two was binding (`pieces_too_many_pairs: 0`).
+5. **Not identity-derived as data flow:**
+   - the continuum piece map (domains, Hessians, slopes), from L14's evaluator, which is closed forms and LPS fills,
+     with the parameters above;
    - the start V;
    - W.
-5. **Scoring only:** the segmentation of U* (sub-patch counts) and U* itself, for the comparison.
+6. **Scoring only:** the segmentation of U* (sub-patch counts) and U* itself, for the comparison.
 
 So the honest statement for 4800 is this. The least solution of a system built from the continuum, plus a pattern
-catalogue and three bounds (K, delta, block) that were tuned on identity data, gives 97.7% of sub-patch cells exactly,
-and the grid after the peel is exact. The catalogue dependence is removed by taking it from a larger width (7801 row). K, delta and block are the
+catalogue and three bounds (K, delta, block) that were tuned on identity data, gives 97.7% of sub-patch cells exactly.
+Before the peel it is wrong on 0.59% of cells, by at most +10. (The grid after the peel is exact, but that is not
+evidence about the pieces.) The catalogue dependence is removed by taking it from a larger width (7801 row). K, delta and block are the
 remaining tuned inputs; L31's generator (rgen) is the planned replacement for K.
 
 **The peel [proved].** It reads only the current function G and runs Dhar's burning test on Lap G, which is a local
 rule. It uses no U* and no identity data. Lemma 7 proves it stops exactly at U*.
+Code fix (referee_24 sec. 3.3): on quarters with odd W or odd H, `peel.c` decremented a mirror cell's unburnt count
+once instead of twice. It always aborted there and never returned a wrong grid; no committed run was affected (all
+even). It is fixed now (decrement by multiplicity), and `test_peel.py` checks 8 shapes, odd and even, from 9 x 13 to
+40 x 61: the peel ends at U*. `psys.peel` now rebuilds the binary when peel.c changes.
 
 ## 3d. R-generated versions in place of the K window (`rgen_mode.py`, `results/rgen_mode_600.jsonl`) [cert, W = 600]
 
