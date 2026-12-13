@@ -26,21 +26,22 @@ lemma (Annals 10.3) that are certified by computer but not yet proved:
   triangulation. This is now proved to follow from its first-level case, which is certified (1832/1832 base
   states to curvature 600);
 - (R2), that each three-tile junction has a successor of the same shape one level down, including its Ford-tile
-  end case (EF-4): certified by an exact piece-by-piece matcher at 2496/2496 cases to curvature 600, with the
-  Ford and Diamond end cases (1776) recorded;
-- the same successor step when one parent circle is a unit circle (768 cases at curvature 600), which no
-  certificate covers yet;
+  end case (EF-4): certified by an exact piece-by-piece matcher in every case to curvature 600 (3264 matched,
+  1776 Ford and Diamond end cases), using for about half the circles a relabelling of the tile decomposition
+  that is itself only certified (see below);
 - the entry step at Diamond tiles, certified 288/288 to curvature 600;
 - the base cases at Ford tiles, Diamond tiles and the centre, certified (the Ford case to curvature 600).
 
 The items listed here earlier ((N1), the generic half of (EF), (W2), (PA_1)) are now proved or follow from these
-five. The re-proof of the published tiling lemma it uses (Annals 7.3, with Lemma 6.1) is written: Lemma 6.1 in
+four. The re-proof of the published tiling lemma it uses (Annals 7.3, with Lemma 6.1) is written: Lemma 6.1 in
 the edge form the argument needs, and clause T6 inside the joint induction, modulo the paper's own base cases at Ford
 and Diamond tiles (certified to curvature 1500). A referee session found a circular step in it: our proof of the
 paper's Claim 7.9 uses clause T1 at the same level, which only comes out of Lemma 6.1, whose hypotheses use
 Claim 7.9. Until that is fixed, T6 counts as proved modulo this step. The write-up gaps in clauses T1 and T2 are
-now closed. Circles whose parents come in the other curvature order are covered by the paper's own symmetry
-reduction; our relabelling of the tile decomposition checks that step to curvature 600. These, and
+now closed. About half the circles have their parents in the other curvature order. For those, the argument uses a
+relabelling of the tile decomposition that is certified to curvature 600 but not yet proved. Our sessions
+disagree on whether the paper's symmetry reduction already gives it (the referee says no, because the
+reflection reverses orientation); a second referee is checking, and a proof is being written. These, and
 several statements proved this week ((SS), (LE), (DS), (DF-a), (M), (W2), the unit-circle step), are still
 being refereed. "Refereed" in this repository means checked by separate Claude sessions acting as referees; no
 human expert has reviewed any of it yet. The large-grid predictions test "closed form plus an empirical
@@ -113,9 +114,9 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | Line | Question | Status |
 |---|---|---|
 | L28 | Which formula classes can give c(W)? Each class (Beatty, residue-class Beatty, polynomials, periodic corrections, linear recurrences, 2-automatic, cut-and-project, local recursions) gets either a fit or a certified exclusion | Certified exclusions on W ≤ 2963: no linear recurrence of order < 1481, no 2-automatic form with < 166 states, two-torus cut-and-project needs ≥ 28 pieces, ladder data not residue-class Beatty. All rerun clean. Running |
-| L29 | Exact grid from piece-level equations: integer data per piece as a monotone system on O(#pieces) unknowns, then U = min over pieces | Exact at W = 300 and 600 (equals the brute-force identity); minimality provably fixes the per-level free integer; W = 4800 not exact yet (683 cells), and the slope window grows with W. A least-action fill below one level of ladder pieces, with boundary values from their formulas only, is exact at the top two levels and leaks below; a blind test built from piece formulas alone passes every candidate c. Running |
+| L29 | Exact grid from piece-level equations: integer data per piece as a monotone system on O(#pieces) unknowns, then U = min over pieces | Exact at W = 300 and 600 (equals the brute-force identity); minimality provably fixes the per-level free integer; W = 4800 not exact yet (683 cells), and the slope window grows with W. A least-action fill below one level of ladder pieces, with boundary values from their formulas only, is exact at the top two levels and leaks below; a blind test built from piece formulas alone passes every candidate c. At W = 3001 the downward fill closes at levels 0, 1 and 3 and leaks at 2 and 4, through cells owned by no piece; the upward fill is exact but covers 72% of the board, so it is no shortcut. Running |
 | L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | One-point readout proved; an O(L)-accurate barrier at one axis point would give an O(1) window; the corner renormalisation is exact only on an O(1) core. Running |
-| L31 | Exact c(W) in polylog(W) from the self-similar corner: a recursion for the defect-line crossings that fix c(W) | c = 2W + 2a1 + b1 proved from two local rules; one free integer per ladder level. Proved: no test of piece formulas plus Lap ≤ 3 on a contact set can pick c (the min of admissible pieces is admissible). Measured at W = 600 and 1000 among full-width strips: the smallest region found whose least-action fill fixes c is the whole top piece below the seam point, about 0.49 W² cells (an upper bound on how non-local c is, not a lower bound). Now: pinning that piece by its two contacts instead. Running |
+| L31 | Exact c(W) in polylog(W) from the self-similar corner: a recursion for the defect-line crossings that fix c(W) | c = 2W + 2a1 + b1 proved from two local rules; one free integer per ladder level. Proved: no test of piece formulas plus Lap ≤ 3 on a contact set can pick c (the min of admissible pieces is admissible). Measured at W = 600 and 1000 among full-width strips: the smallest region found whose least-action fill fixes c is the whole top piece below the seam point, about 0.49 W² cells (an upper bound on how non-local c is, not a lower bound). Pinning that piece by its two contacts selects c correctly at W = 600 and 1000, and at 3001 once one more identity is used; this reduces the top step of the recursion to fixing two integers of the next piece (Y0's block end and defect row) from its own contacts. Now: that step, with L30. Running |
 | L18 | Does each sub-patch's integer data follow from the two cusps it touches? No: exactly one free integer per sub-patch is left (the candidates lie on a line); kink geometry is fixed by the sub-patch formulas | closed |
 | L14 | Seeded solver at larger sizes; 28800 × 43200 running (predicted cap 19625) | running |
 | L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
@@ -159,7 +160,7 @@ examples, with standalone scripts, are in [`docs/annals_minimal_checks.md`](docs
 | Annals statement | What we could not follow | Our replacement proof |
 |---|---|---|
 | Prop. 4.3 Claim (and Lemma 10.5, which uses the same scheme) | the Claim as written fails for a 4-cell set at q = 3; the proposition itself holds in every case tested | proved for Ford circles and diamond circles; for all other circles proved given cited lemmas that include the lower half of Lemma 10.3, which is itself being re-proved (next row), so the lower bound shares the open statements; certified to curvature 600 by two independent programs; refereed |
-| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and have not been independently rechecked | induction over circles plus chain statements; audited twice, no analytic step open; **five combinatorial statements open** ((R1) at the first level, (R2) with its Ford end case (EF-4), the successor step at unit-circle parents, the Diamond entry step, the base cases), all but the unit-parent step certified to curvature 600; (N1), (W2), (PA_1) and (DF-a) now proved or reduced to these |
+| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and have not been independently rechecked | induction over circles plus chain statements; audited twice, no analytic step open; **four combinatorial statements open** ((R1) at the first level, (R2) with its Ford end case (EF-4), the Diamond entry step, the base cases), certified to curvature 600, plus a certified-only relabelling for circles with the other parent order; (N1), (W2), (PA_1) and (DF-a) now proved or reduced to these |
 
 Smaller items: conventions, likely misprints and degenerate cases.
 - **Lemma 6.1** (criterion for a tiling, used in 7.3): needs paths along square edges instead of the induced
@@ -391,10 +392,10 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 ## What is still open
 
-* **Five statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level, (R2) with its Ford
-  end case, the successor step at unit-circle parents, the Diamond entry step, the base cases. All but the
-  unit-parent step are certified. Also the circular step at Claim 7.9 in the re-proof of Annals Lemma 7.3, and
-  refereeing of the rest of that re-proof.
+* **Four certified statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level, (R2) with
+  its Ford end case, the Diamond entry step, the base cases. In the re-proof of Annals Lemma 7.3: the circular
+  step at Claim 7.9, and a proof of the relabelling used for circles with the other parent order (it is also
+  used by (R2)). Refereeing of the rest.
 * **Moving the rest into Lean.** The seam-side certificates need a verified polynomial checker inside Lean
   (line L8). The topological assembly needs a Jordan curve theorem.
 * **Exact finite-size structure** (lines L28-L31, L14, L16, L18): c(W) for every W, a window theorem, the exact
