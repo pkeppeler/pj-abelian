@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | M4 done: 3,513 ystrict instances as Lean theorems, CI green (eb6bda3). In progress: relation-level S1-S4 + two-triangle lemma (f20c5e2, CI running); then winding-lemma note |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | M4 merged (9a83d85, CI green). f20c5e2 (97/108 relation-pieces, CI running); then winding-lemma note for the other 11 |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | PROOF.md two halves applied (cd9d18a merged): upper complete on trust base (a1 only); lower conditional on (a2) all circles |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
@@ -28,7 +28,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | Ford repair final (27c739b, merged): R7 fixes F1-F5 applied; PASS q<=64 |
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | 19200 and 24000 verified (orchestrator rerun PASS), caps as predicted. 28800 running (pred. 19625). Next: two-sided correction loop (2 h box), generator guarantees section |
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | CLOSED (0ebddd1, tree imported): patches 76-78% exact, patterns = LPS, integer-data laws, defect lines exact; contact points (about 2 integers per patch) not predictable from the continuum; 22-23% of cells undescribed |
-| L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | Restarted 18:45Z: does Pegden-Smart Thm 22 (rate, Def. 21 eps-approx.) apply to our limit? If so, sublinear window for c(W) via reduction lemma 4.2. 2 h box |
+| L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | Pegden-Smart route: DEAD END for c(W) (50d3096, NOTES 4.5): eps-approximation fails via one-pattern route (residue exponent < 1), window vacuous at all computable sizes. Finishing scan 1257..3000 + milestone 3, then close |
 | L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | DONE (42a7603 merged): Kaiser L_m measured = (2m+1)(1-1/tau) +-1.2; rho=1 needs only a Lemma G variant + cell-level rigidity (9.3a); general rho not a theorem |
 | L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | REOPENED 18:55Z: two-cusp determination test (do two cusps pin sub-patch integer data?), kink endpoints, coupling radius; verdict on zero-free-integer hierarchy and on the centre-column defect lines behind c(W). 3 h box |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |

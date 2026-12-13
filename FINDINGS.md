@@ -4,6 +4,33 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:49Z (L16 50d3096; L8 9a83d85): Pegden-Smart rate route is a dead end for the switch row; L8 M4 status
+
+**L16 NOTES 4.5: does Pegden-Smart Thm 22 give a window for c(W)? No, not with any existing input.** Recorded as a
+failed line.
+- Setting [proved]. U* is exactly PS problem (1) with 3 in place of 2 and zero exterior data, per L8's Lean
+  Admissible. The orchestrator's reading was right, and the librarian's boundary-data caveat does not arise.
+  Γ_3 = Γ_2 + diag(1, 0) [proved].
+- Missing hypothesis: u* must be eps-approximated (Def. 21). Route A, one LPS pattern per ball, fails for every
+  eps > 0 [proved given gamma < 1]:
+  - Def. 21 ties the ball radius n^{1-eps} to the exceptional fraction K n^-eps.
+  - The area left uncovered by pieces of relative size >= r decays like r^gamma with gamma < 1: measured 0.28 and
+    0.155 (L18); the Apollonian heuristic gives 0.69.
+  - PS's own square has the same obstruction (gamma about 0.107). So their unwritten "Thm 15 implies
+    alpha-approximated" needs approximants built inside the residue, which is the generator programme.
+- Route B (Hessian continuity across small pieces) is not dead, but needs three unproved inputs: the full piece
+  decomposition, a size-vs-Hessian-radius law, and a perimeter bound.
+- Even if proved, the window would be vacuous at every computable size. eps < 1/2 caps the exponent at 15/16 (with
+  (N2)). Even with L = 1, n^(15/16) is 12,778 at n = 24,001, against c = 16,354; at n = 10^6 it is still 421,697.
+- Conclusion: this route cannot give an exact or useful switch-row statement. The O(1) window stays open, and it is
+  the same problem as the discrete generator. The decisive test is now L18's two-cusp determination.
+- L16 also confirms L14's giant caps: c = 13083 (W = 19200) and 16354 (W = 24000). Both satisfy the pre-registered
+  P1/P2. The 4800 window is complete: P1 51/52, P2-P4 hold, P5 44/52.
+
+**L8 9a83d85 merged on green CI** (run 49145273795, all 4 jobs green): STATUS.md M4 section. f20c5e2 adds
+relation-level statements for 97 of the 108 relation-pieces (63 separating line, 18 one fan triangle, 16 two adjacent
+triangles via strictIn_of_two). Its CI is still running. The other 11 pieces need the winding lemma.
+
 ## 2026-12-13 18:48Z (R13 47bb51e final; L21 2fd0188 + 528b39f): the (LB) step is (E) alone; (UA) may absorb part of (U')
 
 **R13 second pass, final (docs/referee_13.md sec. 9).** No FAIL.
