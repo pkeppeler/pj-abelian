@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:24Z (R25 fad36a2, L23 30046e6, L26 d5c5d20, L27 715aab6, L24 977954a merged at a747c7d)
+
+- **Post-Diamond (EF-4) tile part: PASS (R25 referee_26 sec. 10).**
+  - Status: proved for all k >= 2, given SHAPE, AFF, 11.22, DT1/DT2(b) and the F4(ii)/FD-ID inputs of Lemma 10.4. Certified on all 1,760 chain cases.
+  - Checks: reruns are byte-identical, R25's 5 mutants are killed, and fixes A1-A3, E2-E4 and T1-T3 are closed.
+  - Small fixes still open: a stale ef4chain log, scale-aware reporting for the T5 gate, and exit codes. R25 is retired.
+- **Where the Annals 10.3 re-proof now stands.** Every input on the path has a proof. What is still open is refereeing:
+  - FD-ID: R27, first half PASS WITH FIX, with the fixes applied;
+  - post-Diamond SLOPE: R28;
+  - consolidated (JC) and Theorem 10.1 step 1: R26, first half PASS WITH FIX;
+  - second SLOPE proof, 11.27: R27, after FD-ID.
+- **FD-ID errata made explicit (L23 30046e6).** Two Annals base errata are now listed as inputs: the unit value is Im z, not Im(z)/2, and the a-base is the corrected one.
+
 ## 2026-12-13 23:22Z (L23 41c8b2e, L24 f87d46b merged at 03ec227)
 
 - **Second SLOPE proof, coverage gate (L23 11.27).** The 1,760 chain terminals (944 Q copy, 816 big parent) fall into 600 distinct cases. A new gate fails the run if any terminal of L23's own 12,304 chains has no enumerated case; at 1500 it passes.
