@@ -412,6 +412,36 @@ piece).
   - But this uses MY = T(b) - yd, which by L16's rule determines c on its own (T(c) < g - MY <= T(c+1)). So the upward
     pin reduces to pinning Y0's data (block end b and Y-defect yd) by Y0's contacts: the Y0-Y1 chain and the Y0-P0 rung
     at S(0). That is the same seam point L30 isolates.
+* **Y0's Y-defect row from the Y0-Y1 chain alone** [cert on the table 3..1479] (`ydpin.py`).
+  - The below-defect cell of Y0 has slopes (a0, b0 - 1). A zero saddle with a Y1 cell q fixes its constant, which gives
+    yd_cand(q) = e_B - T(-a0-1).
+  - Widths where Y0's centre-symmetric tangent cell (a0 = -xc) is in the extraction (291 widths with yd > 0):
+    - the true yd is a candidate in 262 (90%);
+    - the candidate set has 1, 2, 3, 4 elements in 146, 101, 32, 3 widths;
+    - it is exactly {yd} in 130 (45%).
+  - The other 386 widths fail only because the centre cells are missing from the extraction (a crease, dxx v = -2,
+    fails the 3x3-uniform criterion).
+  - Verdict: the chain pins yd up to a finite choice, namely which Y1 cell the below-cell touches (extra candidates
+    lie within a few rows). Choosing it needs a second contact. The natural one is the Y0-P0 rung at S(0), which also
+    sets the block end b. That is the shared target with L30.
+* **Top step: (b, yd) from Y1 plus the S(0) rung** [cert on the table and at 3001] (`top_step.py`).
+  - yd candidates: 0 and the chain values (ydpin.py). b candidates: round(beta L) +- 8.
+  - For each (b, yd), L16's identities give MY, R, c', pd'.
+  - Keep (b, yd) iff P0's rung cell (tangent if pd' = 0, else the upper cell (-(W+1), -c', T(c'+1) - pd')) and Y0's
+    centre cell (the below-cell if yd > 0, else the top cell) have a zero saddle at row b +- 1.
+  - Results:
+    - W = 600: unique survivor (112, 0), c = 409, correct.
+    - W = 1000: survivors (187, 0), (188, 0), (189, 145), giving c in {682, 681, 681}; the true one is (189, 145).
+    - W = 3001: survivors (565, 0) and (566, 559), both with c = 2045, correct.
+  - Table, 890 widths with Y0's centre cell extracted:
+    - the true (b, yd) survives in 861 (97%);
+    - it is the unique survivor in 346;
+    - c is unique and correct in 569 (64%).
+  - The extra survivors are mostly "no Y defect, b - 1" alternatives. These are near-degenerate: T(b) - yd and
+    T(b-1) differ by b - yd, a few rows when yd is close to b.
+  - Verdict: Y1 data plus the S(0) rung nearly closes the top step but not always. A residual binary-ish choice (defect
+    present or not) remains, and it needs one more datum, e.g. a contact of the below-cell with P0's defect line or a
+    side-cell contact.
 * Remaining candidates for the missing equation per level:
   - integrality of the generated Farey pieces (rational solutions with denominators q^2 must be compatible with the
     periodic part's residues);
