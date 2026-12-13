@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:12Z (L8 eb6bda3 merged; CI run 49141239047 green on d818347): seam-side test instances are in Lean
+
+- Every test instance that the seam-side certificate script ystrict_proof.py uses is now a Lean theorem: 3,513 of them,
+  400 strict and 3,113 non-negative, recorded by rerunning the current script over 1,399 certificate records.
+  - Each theorem says sg · cross(b - a, d - c) > 0 (or >= 0) for the actual geometric objects on the stated sub-box of
+    the piece. It is proved by a generic soundness lemma plus one `decide +kernel` Bernstein check.
+  - The 26 named points (34 roles) are tied to their Lean definitions.
+  - CI: four jobs, all green (build 16 min; three instance shards 27-36 min). 4,330 distinct axiom entries, all
+    reporting only the three standard axioms. The shared axiom-check script ran on every job.
+- **Not yet in Lean:**
+  - the relation-level assembly into the strict-containment theorem. Separating-line and one-triangle lemmas exist for
+    81 of 108 relation-pieces, and the two-triangle case (16) is formalisable;
+  - the winding lemma ("a valid fan has winding number 1"), which the remaining 11 + 798 relations rest on. It is
+    still a paper lemma;
+  - the covering lemma (L10 Thm 4 plus the band order).
+  So the seam-side strict-containment theorem is still a Lean statement, not a Lean theorem.
+- Cost: kernel integer arithmetic is the floor, about 2.5 CPU-hours for 3,513 instances. The hexagon side (M5, 11,591
+  polynomials) would be about 8 CPU-hours. Deferred.
+
 ## 2026-12-13 18:10Z (L23 1815255, M11): another Annals error, at unit circles; fixed by a triangular graph
 
 - **Lemma 8.1 is used at unit circles, and there it is false as stated** (L23 REPORT 10.8).
