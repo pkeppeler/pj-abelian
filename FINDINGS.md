@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:10Z (orchestrator): user uploads checked against the librarian's WALLS digests
+
+* The user uploaded 1109.2908, 1310.1359, 1607.01525, 1711.02089 (kept outside the repo). Spot-read against
+  docs/library/WALLS.md: the digests are accurate. Sadhu-Dhar sec. IV: piecewise-LINEAR toppling function
+  (alpha = 1 growth), gradients K_P = n1 g1 + n2 g2 with g the reciprocal basis, "exactly linear inside a patch
+  even for any finite N, except for an additional periodic term", argued from two observed, "not rigorously
+  established" features; constants from a discrete Laplace equation on the hexagonal patch-adjacency graph (19).
+  Our pieces are quadratic, so only the quantised-gradient idea transfers (already known from LPS tiles).
+* New use found: Aleksanyan-Shahgholian Thms 4.5/4.6 (directional monotonicity of odometers by moving planes
+  across lattice-preserving lines). Relayed to L30 as a route to monotonicity of v_inf in y and in |x - xc|,
+  and to constraints on defect-line crossings (N2). No error bounds in that paper (confirmed).
+
 ## 2026-12-13 19:09Z (R14 e35bd52, L21 ddeb5fe, L24 a228b86+9bdc8bf, L23 37bd869+e5375eb, L16 515e163, librarian 8ac2944): row 15 refereed; JC = Ford statement; c(W) table
 
 * R14 sec. 10 (docs/referee_14.md): ROW 15 PASS. Tile-odometer existence is proved for every circle given cited
