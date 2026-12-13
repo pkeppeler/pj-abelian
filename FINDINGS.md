@@ -4,6 +4,50 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:51Z (L24 15a8769 + ad0c5c0, R12 040df37 + d845ff5, L23 f5e8b65, L25 M1; new line L27): seam-end lemma folded into SG; (*) refereed; existence split into three lemmas
+
+- **The seam-end lemma SE is no longer a separate input** (lines/L24/LAP.md sec. 8.4).
+  - SE-inh [proved]: SE-inh is SG's one-owner clause, transported affinely to the circle of A.
+  - SE-cross at generic tiles [proved, same transport]: it is SG's split clause. ε = 0 at every generic cross
+    [cert: 616 to c = 150, 2,440 to c = 300].
+  - Nonzero ε occurs only at Ford/Diamond tiles, exactly where SG's split clause fails. There ε is a function of
+    local data [cert: 0 conflicts, 7,936 crosses / 160 keys to c = 150; 30,752 / 192 keys to c = 300]. The key count
+    still grows, so the table is not yet shown closed. The T_1^± overlap entries that broke the automaton never
+    occur at crosses.
+  - **Analytic core now:** SG on generic tiles (both clauses), the FD cross table (explicit Ford/Diamond odometers;
+    L24 to prove it symbolically for all q, k with L23's arrangement method), and |D| <= 1 at uncovered edges.
+  - Tower depth at a vertex grows with c (max 8 to 19 across bands of 250 up to 1500). That is the unbounded quantity
+    the SG reduction sidesteps.
+- **R12 addenda.**
+  - Revised Theorem W: PASS. Sec. 6.2 reduction: PASS. ref12_seam 1500: PASS (no vertex in 4 tiles; N̄(x) inside
+    the chosen pair at all 581,808 cases).
+  - K3.md sec. 1.1: Lemma 4T PASS, Corollary 2 PASS, Corollary 1 FIX. The foot(Q) case needs a short argument,
+    which R12 supplied: at a change vertex Q has 1 or 2 squares, so at most one square is outside T_1^±.
+  - With the fix written in, "no k >= 4" and k(cent) = 2 are proved, so (*) is proved, given the cited Lemma 6.1 and
+    c.applytop. L21 has been asked to write the fix into K3.md.
+  - L24 applied R12's other fixes (ad0c5c0): (J) now includes x ∈ T(p1) ∩ T(p2), and the theorem's input list is
+    explicit.
+- **Existence (row 15) split into three lemmas** (L23 REPORT sec. 10.5). USES.md now marks rows 12, 13 and 15
+  BLOCKING. The pieces:
+  - (F), a left-fringe characterisation of strings in the triangular lattice [cert, 834 directions];
+  - (S81c) [cert];
+  - (CROSS): an edge from T_i^- to a strictly-right neighbour crosses the open segment R_i^- R_i^+ [cert, all
+    9,742 instances to 1500]. [proved] for i = 1 (a rhombus). For i = 2, 3 there are four patterns and no uniform
+    invariant (a clean negative). The route is curvature inequalities over the six tangency orders.
+  - Assigned: L23 does (CROSS) for i = 2, 3. **New line L27** (session_01Vp5YgUCvCFWExGuaCu14j2) proves (U)
+    (uniqueness of simple strings), (F) and (S81c) from scratch.
+- **L25 milestone 1 (plan, nothing committed).**
+  - (0) Single-piece principle: kills the 3-1 configurations.
+  - DIAG: a pair owning diagonally opposite squares that is L*, R or S related reduces, by Annals Lemma 9.6's
+    trichotomy, to an L* pair, i.e. a chain.
+  - K2 then reduces to 2-2 splits on S-seams (DIAG), P-seams (T6) and the O-seam T_1^+ | T_1^- (one residual
+    claim, [cert]).
+  - (M): via Lemma 8.2's face structure, with residual unit-parent 2-2 points.
+  - L25 has been told to check its dependence on Lemma 8.1 and to agree one DL statement with L21. L21 is testing
+    whether DIAG applies at its double junctions.
+- **Reruns from a clean copy:** sestep 150 --extra and sestep 300 --extra identical. sestep 150 has identical counts,
+  but its committed log predates two extra key fields; L24 will regenerate it. ref12_seam 1500 identical.
+
 ## 2026-12-13 17:48Z (L23 712e861, L21 cf299d4): diamond base fully proved; Annals' proof of Lemma 8.1 is wrong; existence now blocking
 
 - **Diamond base [proved for all k]** (lines/L23/REPORT.md secs. 10.1-10.2). This closes the last uncertified part of

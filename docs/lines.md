@@ -40,14 +40,15 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
 | L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1-P3 DONE (R9, R11). Mass Lemma [proved, R12]. (*) [proved] (Lemma 4T). SE routes stalled. K2 M1 (db46a02): K2 reduced by proved steps to DG at double junctions; cf299d4: d_C <= d_J + 1 at all 1,064 double junctions (c <= 300). NOW: common diagonal lemma DL with L25 (descent/topology route) |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M1-M6 merged; M7 (712e861): diamond base [proved all k]; Annals' Lemma 8.1 proof INVALID (Pick step false, counterexample), S81c cert, 8.1 instances cert 1500; existence (row 15) now BLOCKING. NOW: S81 / 'T_i^- on the string' for general c (main), simple-string uniqueness, base-forest correspondence |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M1-M7 merged; M8 (f5e8b65): row 15 BLOCKING, S81 split into (F) + (S81c) + (CROSS); (CROSS) i=1 [proved], all instances [cert 1500]. NOW: (CROSS) i=2,3 via curvature inequalities; base-forest correspondence (low) |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1; 3ae1984; d9dfc1b (SE); 2d5d0ba (F false for cousins, H(c)); e19bc04 (R12 fixes); d0c165d (SG separate). Both proof routes on SE stalled. 22f76d8: finite-automaton route KILLED (97 conflicting keys at overlap entries); exact one-level inheritance found (dev changes only at crosses). NOW: H(c) certificates to 1500 |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1; 3ae1984; d9dfc1b (SE); 2d5d0ba (F false for cousins, H(c)); e19bc04 (R12 fixes); d0c165d (SG separate); 22f76d8 (automaton route KILLED, exact inheritance); 15a8769 (SE-inh and generic SE-cross are SG [proved]; FD cross table [cert 300]); ad0c5c0 (R12 addendum fixes). NOW: FD cross table symbolic for all q, k; |D| <= 1 vs SG; H(c) certificates to 1500 |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | STARTED: (M) chain form / (S2) on the web; with L21, one common diagonal lemma DL (web + interior), boundary-string route |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | STARTED: comparison / potential-theory route to the core of H(c) (SE-i, SE-ii, SG, MT0) |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | NEW: planar string lemmas for Annals Lemma 8.1 repair: (U) uniqueness, (F) left fringe, (S81c) concatenation, written proofs + independent check |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
-| R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | 310b925: no FAIL; chain W + K2 + (LB) + Mass Lemma => Lap g_C = P_C proved. Addendum 040df37: revised Theorem W PASS, sec. 6.2 PASS as a reduction, ref12_seam 1500 PASS; open: (M) [needs S2], K2, (J) on U, 'no k >= 4' (proved by L21 Lemma 4T, not yet refereed). NOW: refereeing K3.md sec. 1.1 (Lemma 4T, Cor. 1-2) |
+| R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 
 ---
 
@@ -451,3 +452,15 @@ L26 is a third, methodologically different attack: maximum principle, comparison
 - MT0 (g <= G_S on T0, [cert] 1500) is a comparison statement of the same kind.
 Target: a proof of any one of SE-i, SE-ii, SG or MT0 for the new circle from the induction hypothesis. Failing that,
 a precise reason why comparison arguments cannot see these values.
+
+
+## L27: planar string lemmas (Annals Lemma 8.1 repair)  (branch `claude/line-L27-strings`)
+
+Why: Annals' proof of Lemma 8.1 uses a false Pick step (L23 REPORT sec. 10.3; counterexample A = (0,0), B = (-1,1),
+M = (0,-1)). Existence of the tile odometers for general c (USES.md row 15) needs (F) + (S81c) + (CROSS). L23 does
+(CROSS) for i = 2, 3. L27 proves the purely planar parts on the triangular lattice G (edges ±(1,0), ±(0,1), ±(1,1)):
+- (U): a unique simple string between non-adjacent points;
+- (F): the interior string points are the left vertices of the faces met by the open segment AB;
+- (S81c): concatenation at M, given that M is on the string and the triangle is unimodular.
+Deliverables: lines/L27/STRINGS.md (written proofs), strings_check.py (independent, to size 20), and a Lean
+feasibility note. Milestones: plan; (U)+(F) proved; (S81c) proved plus check.
