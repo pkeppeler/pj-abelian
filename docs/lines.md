@@ -557,3 +557,22 @@ recursion (also with lambda^-1 and the Ford/Farey ladders); if found, prove it, 
 pre-registered unseen W (including 28800, which L14 is computing). If no recursion of a given form exists, certify that
 (collision certificates as in L28).
 Deliverables: lines/L31/RECURSION.md, code, pre-registration file, scored predictions.
+
+## P1: paper draft  (branch `claude/line-P1-paper`)
+
+Why: outside feedback, which I agree with, says the work needs a short paper that states exactly what is proved, on what,
+and how strong the evidence is. README and FINDINGS are not that: one is a public summary, the other a 5000-line log.
+
+Task: draft a 15-20 page paper in `docs/paper/` (Markdown first, then LaTeX if a toolchain is available).
+- Main theorem stated precisely, with every hypothesis named. Separate: [proved here], [proved here, given cited X],
+  [computer-certified: script, range], [open], [cited].
+- The derivation (seam laws, Farey system, corner ratio, centre closure, the cubic), the scaling-limit links 3-5, and
+  the switch-height theorem (Lean).
+- Evidence section with honest resolution: what the large-grid predictions can and cannot distinguish (they pin h only
+  to about 4e-5); the beta and tau fits; the exclusion of the alternative beta.
+- Appendix on the cited Annals proofs: neutral wording ("as far as we can tell", "not yet confirmed by the authors"),
+  minimal counterexamples, and the repairs with their status.
+- A short statement of how the work was produced: Claude sessions, AI referee sessions, exact-arithmetic certificates,
+  no human review yet.
+Rules: write only in docs/paper/. Never claim more than the status labels in FINDINGS and the line notes support;
+when they disagree, use the weaker one and list the conflict in docs/paper/ISSUES.md. No submission anywhere.
