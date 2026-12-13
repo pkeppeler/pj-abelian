@@ -58,7 +58,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | two-sided intersection: c exact in 90%/85% (c32e76b); s0 recursion over a_k [proved on tangent chains]; now: check Y_c = a_k (L24 13.9) exactly, then (M_k) self-pin bottom-up, then what forces (M_k) |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | full table 3..2964 contiguous (f682d5d); top step decided only by minimality at W=1000 (refutation diameter >= ~W/7); exact Theta(W^2) selection rule [proved]; now: piece-level completion + removable set; Y_c = a_k check; logs |
 
 ---
 
