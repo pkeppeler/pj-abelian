@@ -1671,6 +1671,57 @@ checked against). All 12 face orbits have a source:
   In this application that is the same kind of non-intersection statement T6 asserts. Lemma 6.1* would therefore be
   **circular here**; see the plan revision in the M25 message.
 
+### 11.8 M27 (P5, option (a)): Lemma 6.1-EDGE, Annals' homotopy proof written out under EDGE (`lemma61_cutvertex.py 7`, log `lemma61_cutvertex_7.log`)
+**Statement (6.1-EDGE).** Lemma 6.1 with footprints read as the graphs of square edges (sec. 6), so that every path
+in P.threes runs along common square edges. Hypotheses P.graph, P.periodic, P.ints, P.threes for Claim 7.7 are P3/P4
+(11.7). Conclusion as in Annals.
+
+**Proof, step by step (Annals l.1109ff, reorganised), with status.**
+- **(1) Tiling.**
+  - By P.periodic the average multiplicity is 1, so it suffices that every square s is covered.
+  - Fix an L-periodic drawing of G. Take a simple cycle C of the dual G* whose walk l(C) has winding 1 about s
+    (exists by periodicity and bounded tile size), and with the number |K| of enclosed G-vertices minimal.
+  - (1a) Contraction step: if |K| >= 2, some T ∈ K has dual cell meeting C in ONE contiguous arc, and C' (C pulled
+    across T) is a simple cycle bounding K \ {T}. **[proved]**, as follows.
+    - The cells of K form a closed disk D (a planar regular cell decomposition).
+    - H = cells meeting ∂D is connected: cells that are consecutive along ∂D share a G-edge.
+    - A cell meeting ∂D in k >= 2 arcs splits D into k components. Cells of H in different components share no G-edge
+      (a shared edge would connect the components), so such a cell is a cut vertex of G[H].
+    - A finite connected graph with >= 2 vertices has a non-cut vertex (a leaf block of the block-cut tree), which
+      meets ∂D in exactly one arc.
+    - A disk minus a cell attached along a single boundary arc is a disk.
+    - This is Annals' cut-vertex argument with the two missing facts (H connected, the arc count) supplied.
+    - [cert, exhaustive on Claim 7.7's actual G, the same for every generic circle (P3)]: all 93,601 disk sets of <= 7
+      tiles around a seed. Every discontiguous boundary cell is a cut vertex of G[H]; every disk set with |K| >= 2 has
+      a contiguous cell whose removal leaves a disk set. Mutant: the annulus formed by a full vertex link is rejected
+      as a disk set.
+  - (1b) Winding. wind(l(C')) = wind(l(C)) - wind(l(C'')) about s, where l(C'') is T's dual-cell walk.
+    - **Under EDGE**, l(C'') runs along edges of T's squares, so it lies in I(T), a closed disk. Its winding about s is
+      therefore 0 unless s ∈ T.
+    - By minimality l(C') does not enclose s, so wind(l(C'')) = wind(l(C)) = 1, hence s ∈ T. **[proved]**
+    - (Annals' last sentence "contradicting the minimality" is a slip: the conclusion is "s is covered by T". Under
+      the IND convention, l(C'') may leave I(T) through a phantom square. That is exactly the U-pentomino
+      counterexample of 11.6.)
+- **(2) E-pair intersections are paths.** Annals' maximal-|S*| argument with 3-connectivity (P.graph, 11.7) uses only
+  the tiling of (1) and the bounded tile size. **[read; holds under EDGE verbatim]**
+- **(3) The rho's are the endpoints.** The diagonal-pinch argument: a tile cannot own exactly two opposite squares at a
+  vertex (I(T) is a disk). **[proved]** (cf. 10.9 step 4).
+- **(4) Non-adjacent tiles do not meet.** Annals' drawing argument uses "adjacent tiles share an edge", which is (2)
+  plus P.ints under EDGE. **[read; holds]**
+- Real-data check of the conclusions: [cert] `annals_tiles73.py` C77 to 1500 (tiling, intersections = E-pairs, each a
+  simple path, no vertex in 4 tiles).
+
+**The degree identity (correct, recorded for later use).**
+- For an L-equivariant map built from the dual cells: Σ_{T ∋ s} w_T(s) = 1 for every square s.
+- Together with the area count: Σ_T Σ_{s ∈ T} (1 - w_T(s)) = 0 per period.
+- It gives the tiling as soon as w_T <= 1. In Claim 7.7 that bound is not available a priori, hence (a) instead of (b).
+
+**Status.**
+- (1) is [proved] (with the cut-vertex step proved and checked exhaustively on G); (3) is [proved].
+- (2) and (4) are Annals' arguments, read and correct under EDGE.
+- Lemma 6.1-EDGE is thus proved modulo a careful write-up of (2) and (4), which do not involve the risk step. Next:
+  P6 (T6 from 6.1-EDGE plus the P4 rho table).
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1730,6 +1781,7 @@ checked against). All 12 face orbits have a source:
 | `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
 | `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus; P4: rho source for every face orbit (machine-readable) | seconds |
 | `annals_rho.py K`, `annals_rho_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
+| `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
