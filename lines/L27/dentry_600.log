@@ -1,0 +1,12 @@
+   ('C0 pole', True, 'C1 facing centre', False, 'C2 pole axis closer to radial', False) 144
+   ('C0 pole', True, 'C1 facing centre', True, 'C2 pole axis closer to radial', True) 144
+   ('by C0 having a unit parent', False, 'C1', True, 'C2', True) 40
+   ('by C0 having a unit parent', True, 'C1', False, 'C2', False) 144
+   ('by C0 having a unit parent', True, 'C1', True, 'C2', True) 104
+FAIL ((33, (49, 36)), (2, 0), (1, '-'), (4, 0), (-1, 3), [(4, 0), (-4, 0)], [(0, 4), (0, -4)])
+FAIL ((33, (49, 36)), (-1, -3), (1, '+'), (-4, 0), (1, -3), [(4, 0), (-4, 0)], [(0, 4), (0, -4)])
+FAIL ((33, (49, 30)), (2, 0), (1, '-'), (4, 0), (-1, -3), [(4, 0), (-4, 0)], [(0, 4), (0, -4)])
+FAIL ((33, (49, 30)), (-1, 3), (1, '+'), (-4, 0), (1, 3), [(4, 0), (-4, 0)], [(0, 4), (0, -4)])
+FAIL ((33, (17, 30)), (0, 2), (1, '-'), (0, 4), (-3, -1), [(0, 4), (0, -4)], [(4, 0), (-4, 0)])
+FAIL ((33, (17, 30)), (3, -1), (1, '+'), (0, -4), (3, 1), [(0, 4), (0, -4)], [(4, 0), (-4, 0)])
+RESULT FAIL
