@@ -458,3 +458,82 @@ Lap g(x) = Lap G_{p1}(x) + Σ_{y ∉ T(p1)} (g - G_{p1})(y), and:
   - k = 2 points: 20,896 have bound 1; 776 have bound 0 (these need K2's chains).
   - So the c <= 600 claim for (J) reproduces.
 - `ref12_seam.py 1500` (A.1): PASS.
+
+## Addendum 2: L21 `K3.md` sec. 1.1 (Lemma 4T, Corollaries 1 and 2)
+
+Read against the cited statements as L23 records them: USES.md row 4 (c.applytop), REPORT sec. 5 (Lemma 7.3 /
+Thm 7.4) and sec. 6 (Lemma 6.1, edge-graph footprints). I also re-read the Annals text of Lemma 6.1 (`l.topological`)
+and the (P.ints) paragraph of the proof of Lemma 7.3.
+
+| item | verdict |
+|---|---|
+| (1) Lemma 4T: "the intersection is a path" plus (P.ints), in the edge-graph reading | **PASS** |
+| (2) Corollary 1, the foot(Q) case: k <= 3 at the change vertices | **FIX**. P1 Step 3 does not state it. The missing argument is short and given below, so the claim holds |
+| (3) Corollary 2: parity of k(cent) when c_4 = 0 | **PASS** (one wording fix) |
+
+### (1) Lemma 4T [proved, given cited Lemma 6.1 (L23's fix) and c.applytop]
+
+- **The two readings agree on vertex sets.** (P.ints) counts vertices of foot(T) ∩ foot(T'). The induced footprint
+  and the edge-graph footprint have the same vertex set (the corners of T's squares). So (P.ints), as verified in
+  the Annals for every pair of Ẽ, holds in the edge-graph reading.
+- **Lemma 6.1's conclusion in the edge-graph reading:**
+  - two intersecting tiles form a pair in Ẽ;
+  - their footprint intersection (common vertices and common edges) is a path.
+- **The step.** If foot(X_1) ∩ foot(X_3) has two or more vertices, the path is connected and contains x, so some
+  edge at x lies in both edge graphs. An edge at x is a side of exactly the two squares at x on either side of it. It
+  is in X_1's edge graph iff one of those squares is in X_1, i.e. iff it borders NE (X_1's only square at x). The
+  same holds for X_3 and SW. No edge at x borders both. So the intersection is {x}, contradicting (P.ints).
+- **Conclusion.** Lemma 4T is correct. It is also exactly where the induced reading would fail: an induced footprint
+  could contain a chord at x. L23 certifies that no chords occur (L61 = 0), so nothing changes in practice.
+- **Dependency to record.** (P.ints) for Ẽ is verified in the Annals through Claims 7.5 and 7.6's touching pairs. L23
+  (USES item 1) notes that this uses c.doubledecomp's triple part, which is ill-posed in 816 cases, and records
+  c.applytop as OK with [cert] 1500. Lemma 4T therefore inherits c.applytop's status ("cited, with the fixes L23
+  lists, [cert]"), not more.
+
+### (2) Corollary 1, case x ∈ W ∩ foot(Q)
+
+- **What P1 proves, and what it does not.**
+  - Step 3 shows X = W ∩ foot(Q) ⊂ {x_0, ρx_0}, the two change vertices of J = ∂Q.
+  - Steps 1-2 show that at a change vertex the two J-edges carry labels + and -: across one, the outside square is
+    in A; across the other, in B.
+  - Neither step mentions k or the number of subtiles at x. So "k <= 3 by P1 Step 3" is asserted, not proved.
+- **Missing argument [proved].** Let y ∈ X, so y is a change vertex.
+  - Q has 1, 2 or 3 squares at y, forming one arc (Fact 2).
+  - It cannot have 3: the two J-edges at y would then both border the single non-Q square, and that square's label
+    would be the same on both, so y would not be a change vertex.
+  - So the squares at y are: one or two squares of Q, the square o_e ∈ A, the square o_{e'} ∈ B, and (if Q has only
+    one square) one more square m.
+  - Every subtile whose footprint contains y owns a square at y. The squares of Q, A and B all belong to T_1^+ ∪ T_1^-.
+  - So at most one square at y, namely m, lies in a subtile other than T_1^±. Hence k(y) <= 3.
+  - The argument uses (E) (P1 input (d)) through the labels.
+- **Fix.** Replace "(P1, Lemma P1-core Step 3 and the change-vertex structure), so k <= 3" with this argument, or
+  with a pointer to it.
+- **The other case** (x ∉ foot(Q)) is correct. A square at x lies in two subtiles only if it is a square of Q, which
+  would put x in foot(Q). Squares of T_1^+ outside Q lie in T_1^+ \ Q_4^-.
+- **Wording.** When c_4 = 0, Q_4^- is degenerate and its footprint is a single point, which can be the centre. The
+  dichotomy should be "some square at x lies in Q" versus "none does" (with Q = ∅ when c_4 = 0), not "x ∈ foot(Q)".
+  For c_4 = 0 the first case applies at every x, and T̃ is the subtile tiling itself.
+
+### (3) Corollary 2 [proved]
+
+- With c_4 = 0 there is no overlap, and cent ∈ W (L21 Mass Lemma, "the centre", audited above).
+- ρ (rotation by 180° about cent) fixes cent and maps T_i^± to T_i^∓, so it permutes the subtiles through cent with
+  no fixed point (T_i^+ ≠ T_i^- as square sets, since they do not overlap and both are non-empty). The orbits have
+  size 2, so k(cent) is even.
+- k(cent) >= 2 because cent ∈ W, and k(cent) <= 3 by Corollary 1 (first case, with the wording fix above). So
+  k(cent) = 2.
+- Sound.
+
+### Consequence for the open list
+
+- With fix (2) written in, "no generic k >= 4 point" and "k(cent) = 2 when c_4 = 0" are [proved].
+  - They rest on cited Lemma 6.1 (with L23's edge-graph fix), c.applytop (status as L23 records it: proof with
+    listed fixes, [cert] 1500), P1 (refereed by referee 9) and the Mass Lemma.
+  - With the junction count (J'), this gives (\*): exactly four k = 3 points.
+- Consistent with my machine data (`ref12_check_1500.log`): every one of the 3076 generic tiles has U = four k = 3
+  points, plus the k = 2 centre iff c_4 = 0 (268 of them).
+- **The final open list loses item 4 ("no k >= 4").** It becomes:
+  1. (M) with the hypothesis (needs (S2));
+  2. K2 chain existence;
+  3. the junction bound: (LB) at the four junctions and the c_4 = 0 centre, or F + (J) there.
+- (J) at k = 3 only is now enough, because U has no other points.
