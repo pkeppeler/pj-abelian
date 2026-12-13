@@ -107,3 +107,11 @@ exactly when A is a subtile of P, or A and P share squares, or x is the centre o
 rule (1 iff A is a sibling of B and C) fails only at overlaps and piece centres. SE gives K3 and F's stalled half
 (except at piece centres). It gives W and K2 only together with F for all touching pairs. LAP.md layout: the old
 sec. 7 ("What fails") is now sec. 9; there is no sec. 7. Secs. 2-6 are unchanged since 3ae1984.
+
+### Referee 12 fixes (docs/referee_12.md sec. 1), applied in one commit
+F1 Lemma 0 for unit circles (slope difference = A·centroid difference). F2 (M)'s c_i = 1 case cited from the proof of
+Lemma 10.2. F3 (M) stated in chain form. F4 FD identification listed as input FD-ID. F5/F6 the ghost rule is one
+implication; edge fact (E) [cert, R12]. F7 CNT cites L21's Mass Lemma. F8-F10 the sec. 6.1 theorem lists W/(M), the FD
+base and the restriction, uses (LB) at every k >= 3 point and the centre, and its induction statement is
+"Lap g_C = P_C on Z^2". F11 symmetry remark for c4 = 0. Sec. 8.2: (LB) at k >= 4 is outside H(c); vacuous given
+"no generic k >= 4 point" [cert].
