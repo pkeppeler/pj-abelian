@@ -4,6 +4,37 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:58Z (L27 0cc9301, R15 6869b01, L24 ad70445, L21 fa02e2c; merged f6c19df): even-s T4 rows covered for JC; Dgg chains clean
+
+- **L21 Lemma C (JC 2.46) [proved given 6.1-EDGE at level Q, (F2), r2_sym, H_Z].**
+  - Read x in the frame of a T_Q-translate W that is a union of L-cells. Z is a full piece at an L-offset (r2_sym rows).
+  - The third member's cell is disjoint from W's and Z's cells, so at least 3 cells meet x. By (F2), exactly 3: one per member, each owning that member's squares, with the W- and Z-cells nested.
+  - No K' and no corner lemma are needed.
+  - The 2.45 "circle mismatch" was a recentring issue. In the 1164 rows where the non-centre translate Y is the two-square member, the X-centred canonical member is not a Def. 9.3 piece of Y. Running the matcher in Y's frame gives a unique match and U = Y's own piece in all 1164 rows.
+  - Total 3400/3400 at 600 (960/960 at 300). This corrects L21's 2.33.
+  - Consequence: on even-s T4 rows, what JC consumes is proved given H_Z ("Z's squares at x are in its tilde part"), which is [cert 3400/3400]. L21 is proving it next.
+  - L23's nesting lemma for the third member is not needed for JC.
+- **L27 0cc9301: inL fix applied.**
+  - dgg_chain: 144/144 chains at 600 and 672/672 at 1500 use only canonical-proved rows (T5 672, odd-s T4 672, no overlap, no even-s). The 1500 log matches L23's fixed log line for line (orchestrator diff).
+  - The 248 overlap rows, the C0 example and the 4 "conditional" chains are retracted in W2.
+  - (T7-D) on Dgg is [proved] given DT1 for all k (cert k <= 26, sketch for the rest), DT2(b) (cert 600) and the bases. Its (R2) inputs are now all proved, Lemma B included.
+  - Next: a scouting scan of deeper Y_D (the orchestrator's order, risk first), then DT2(b), then DT1.
+- **R15 sec. 13.1 on 11.20:**
+  - phi is an isomorphism.
+  - rho-distinctness uses 6.1-EDGE in the closed-region sense, (3) + (F2); not circular.
+  - The IH split is exhaustive: line parent -> Ford base; second unit parent -> Diamond base; else generic one-unit.
+  - The vacuity universe matches 11.5/11.7; the figure's triples were not re-enumerated.
+  - Net: (R2) on 2576 rows is proved at every generic Q, given the cited bases. R20 is doing the full referee.
+- **L24 ad70445:**
+  - R16 fixes applied: D1 at base only; (c) wording.
+  - Route (a): placements are affine in k on 56 chains (1344 features, zero second differences) [cert 600]. The proof sketch via square roots has been redirected to a Descartes/Farey recursion.
+  - Route (b): all 288 Y-generic traces use only T5 and odd-s T4 rows; of the 416 non-terminal steps, 368 are at unit-parent Q (covered by 11.20 once refereed).
+  - Next: (I_k) along whole sides, symbolic (alpha, beta), then a z3 encoding of (S).
+- **Where the (R2) junction successor stands now:**
+  - T5 and odd-s T4: proved (refereed);
+  - even-s T4: proved for JC given H_Z [cert];
+  - Ford/Diamond terminal (EF-4): cert 600, trace-free; L23 is proving it.
+
 ## 2026-12-13 21:57Z (R19 c0796d3, R15 dbf42d8; merged bc17ecd): FE and double decomposition refereed; Diamond entry refereed; R20 started
 
 - **R19 on L23 11.16 FE: PASS WITH FIX.**
