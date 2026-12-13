@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:51Z (L13 route A c9503e0, merged): repair of Annals interior rigidity not closed
+
+- [proved, all q]
+  - P1: interior rigidity IR_q holds iff g on the tile interior is the least integer solution of Lap h <= 1 with h = g off the interior. This gives a comparison principle for subtiles.
+  - P2: when q1 > q2, the Lap = 1 arms and the junctions are excluded from any valid Y. So IR_q reduces to the coupled region int E_1 u int E_2.
+- [verified, not proved]
+  - g_pq = the min of the four translated parent pieces (269 tiles, q < 30).
+  - Ford staircases S(Q,d,n) burn from their boundary (513 cases, plus 417 chains with n <= 4).
+  - With the singles held, the rest burns.
+- **Where the natural induction breaks.**
+  - Lemma I (interfaces burn while singles and the overlapping family are held) fails for e < d with n >= 2. Smallest case: S(5,3,2) for 2/5.
+  - The recursion makes n grow, so the case is unavoidable.
+- Other failed candidates, with smallest counterexamples:
+  - network-first: 4/7, n = 2;
+  - local Lap = 3 - k rule: 1/3, n = 2;
+  - corner-L hold and stage-A: q = 2.
+- **Orchestrator:** repair_checks.py reran from a clean archive, log identical (65 s).
+- (a2) status unchanged: certified for Ford q <= 64 and gasket bend <= 150, unproved beyond. L13 continues for one more time-box:
+  - a copy-by-copy burning order;
+  - an induction ordered along the web lines;
+  - a finite-interface-type computer-assisted induction.
+
 ## 2026-12-13 14:48Z (librarian 59e117e, merged): kink-line directions in the literature
 
 - **Lattice rule** (Caracciolo-Paoletti-Sportiello, EPL 2010, arXiv 1002.3974, p. 3; Paoletti's thesis, sec. 5.4): in a recurrent background with translation lattice V, a string of momentum k exists, and is unique, iff k is a primitive vector of V.
