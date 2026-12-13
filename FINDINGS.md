@@ -4,6 +4,60 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:25Z (merges 0a85027..800d886): (W2_g) proved; (EF-4) is part of (T7); (T7-g) = (R1)+(R2); 6.1 cut-vertex step proved; (P) to 1500; R15 items 1-4; c(W) per-level pins at 3 widths
+
+**Lemma 10.3 re-proof**
+- **(W2) at generic levels: PROVED** (L27 a749e2b, JOINTS.md; ledger 670977c/f400eca), given L25 Lemma S (proved mod cited 8.1/8.2/9.7/9.8/Thm 7.4), C2, UPRIME (G), PA and PA_1 (proved under δ).
+  - (a) Joint set: rho(F) = cent(P_k) + kappa_{C_i}(face type). J_u = owner-change vertices of π plus its two ends.
+  - (b) x on ∂T is a triple point iff it is an arc end (12 explicit points per tile).
+  - [cert 600]: J1 59,744/59,744; J2 5,040/5,040; B1 79,072 boundary vertices.
+- **(EF-4) partners**: PASS to 600 (L21: junctions 3360/3360 both partners, centres 216/216 exactly one).
+  - L21 f5d8a86: (EF-4) is NOT a placement consequence. The right-lattice translate is actual in only 736/2304.
+  - It is the Ford-terminal case of (T7)'s triple step: the successor face at the split is a Claim 7.5 triangle with R tiles. **Open list now: "(T7), including its Ford-terminal case (EF-4)" as one item.**
+  - L26 is running (EF-4) to 1500.
+- **(T7-g) restated** (L21 2f86195, JC.md 2.31): v_U is not in the arc-end set A(C) and not in J_u(C). Given L27 (a)/(b), this gives a unique direction, one string tile owning both squares, no split, and next state R^l [proved]. What remains is two items:
+  - (R1) avoidance: a parent-level rho at a two-square vertex never coincides with a rho of the member's string triangulation. This is a finite kappa-table comparison; L21 is certifying it and L26 will build an independent check.
+  - (R2) successor: the next triple is again 2-1-1 T4/T5.
+- **L23 position tables vs L21**: junction positions match L23's RHO lines 216/216 (f5d8a86).
+  - L23 --down (319e998): descending ONE Def. 9.3 level, "one sub-piece owns both squares" fails at 956/2520 (x on the member's own seam). So L21's U is a string tile at its own depth, not a one-level subtile. This is not a counterexample to (T7); the definition of U's depth is requested from L21.
+  - L23 M29 (e5ae208) [cert 210 circles to 600]: the canonical overlap successor is P2's (Q2+,S3-,T2+)/(Q3+,S2-,T2-), T4 for Q2 at 210/210. L21's first-found mixed triples are 0/210.
+  - A = T2 faces recurse with Q2 as the new q, so there is no new case.
+  - The face-by-face successor matcher is being fixed (rotation i^{-(s+1)}, matching modulo L_Q, terminality by circle type).
+- **Lemma 6.1-EDGE** (L23 7b438d1, REPORT 11.8), Plan A: Annals' homotopy proof written out.
+  - (1a) The cut-vertex / contiguous-cell step (the risk item) is PROVED, supplying two facts Annals omits: H is connected, and a k-arc cell is a cut vertex; a leaf block gives a removable one-arc cell. Exhaustive check on Claim 7.7's G: 93,601 disk sets of <= 7 tiles. Mutant: an annulus is rejected.
+  - (1b) The winding step needs EDGE (that is where IND breaks). Annals' "contradicting minimality" is a slip; the conclusion should be "s is covered by T".
+  - (3) proved. (2)/(4) read as correct under EDGE; a careful write-up is still owed.
+- **(P) to c = 1500: PASS** (L26 2a17cb2). 7912 base cases, 4272 Omega points, 0 failures, empty margin bands; the new Ford (B) clause holds at 3640/3640; Diamond continuations run 0-11 steps. L26 20b1cf8 applies R15 SS-1 to DF; cmp_cc counts only 9.6D-failure configurations.
+- **L27 (P)-D-entry**: P4 skips unit-parent and non-strict circles (58 of 68 Diamond-parent C0 <= 300). L27 will use its own builders. Its candidate invariant: x is on the T0-centre side of A (136/136).
+
+**Referee R15** (55f92ee, docs/referee_15.md secs. 1-4):
+- (SS) PASS WITH FIXES. SS-1 is real: without "x is a 9.6D-failure vertex" in the definition of a corner configuration, the claim is false (25,760 occupied plain placements to c = 150).
+- (LE) PASS WITH FIXES. The chain (SS) => (LE) => CJ-Lap is closed. lesym should be the proof of record, not R14 (B).
+- (DS) PASS; R15 proved the no-pinch-point fact.
+- Fact 1' PASS.
+- Fixes routed to L24 (pending) and L26 (done). Annals excerpts forwarded for the label checks.
+
+**c(W) / exact grid**
+- **L31** (d877692, 93eb18f) [cert at W = 600, 1000, 3001]:
+  - Wrong P1 members bind only at P1's own contacts: P0 cusp, Y1 rung, wall touch. The P1-P2 cusp never binds; L29's "0.3 L far end" is the Y1 rung.
+  - Semi-blind triangle domain (cusp-rung-wall, shrunk by 3) with an area-touch rule: 100% precision at all three widths, including jitter, and it selects the c-cell, e.g. 2*3001 + 2(-1493) - 971 = 2045 = c.
+  - Level recursion proposed [conjecture]. Its one nonlocal ingredient is U* on the triangle.
+  - Test assigned to L29: run it fully blind, with the envelope of generated pieces in place of U*.
+- **L24 c5fd2b3** (LAP 12), per-family shifts:
+  - The families are LPS circles and p is the LPS periodic part [cert].
+  - Contact mechanism: shift = ½(x* - x_c)^T H_D (x* - x_c) at a p-minimiser x* [cert 294/294 at 4800].
+  - Diamond shift = (k-1)/(8(k+1)) [conjecture, 3 rows].
+  - No formula exists in parent curvatures alone [cert, negative]. A proof needs (R2'), which is unproved.
+- **L28** (5475811, 1b67278): table to W = 3002 on L28's own hs.c chain (matches L16 on 2800..2963); run_all.sh ALL CERTIFICATES VERIFIED on 1..3002; K4 P = 988 closed (7 periods remain).
+  - K7-3 near-return test: INCONCLUSIVE as pre-registered (the design was flawed; one rotation orbit).
+  - Note: the pre-registration was committed 39 s before the result.
+  - Post hoc [measured]: a disagreement intercept of 0.0425 ± 0.0125 at zero shift points against a finite-boundary 2-torus window.
+  - K7-3b is a genuine forward test on 3003..3500, which has not been computed yet.
+
+**Lean (L8)**: 33033f0 (L28Certs) green (run 49154468413), merged at 673cd10. 325eb4e: covering lemma fan_cover (W2 covering half, no angles) and subset_InU_of_certs. Counts: 837 default + 3780 shard theorems. CI pending for 459bf23 and 325eb4e.
+
+**Orchestrator reruns (identical)**: L27 joints 300; L21 jc_t7map 300.
+
 ## 2026-12-13 20:19Z (merges dfe0b56..4142166): 1-i step proved twice; (P) complete to 600; P3/P4; (EF-4); Plan B circular; c(W) pin two-sided; L8 yStrictTheorem green
 
 **Lemma 10.3 re-proof**
