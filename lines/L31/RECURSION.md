@@ -342,6 +342,25 @@ piece).
     admissible constant, measured against U* restricted to that triangle.
   - The U* values needed are exactly those on the triangle. This is the step that is not yet local: it needs U* there.
   - Interval form: as shown above, the lower ends are cut by the cusp and the upper ends by the rung and the wall.
+* **recursion.py** (W as the only input; the solution enters only through `ustar_hook`, hs.c's v_inf for now).
+  - Joint level-0/1 step:
+    - P0 = tangent (-(W+1), b0), with b0 within 3 of the continuum value;
+    - P1 from the P0-P1 zero-saddle chain, with b1 in a window;
+    - rung point r from the nearest-saddle Y1 tangent cell in a window;
+    - triangle area-touch test for P1, and a strip test for P0.
+  - Results: a unique survivor with the correct c and the correct c-cell at every width tried.
+    - W = 600: c = 409, P1 (-298, -195);
+    - W = 1000: c = 681, P1 (-497, -325);
+    - W = 3001: c = 2045, P1 (-1493, -971).
+    - Each run takes 1-11 s given v_inf. Level 0 -> c-cell is one level.
+  - HONEST READING: with the true U* in the hook, the P0 test alone already pins c, since it reads U* down to row c.
+    The P1 triangle test alone leaves two c values (409/410, 681/683, 2045/2046). It does select the right P1 member
+    among the 5-6 pairs that pass the P0 test.
+  - So this run validates the per-level selection rule, not an independent computation of c. The c-determining
+    content only appears in L29's blind mode, where the hook is replaced by the envelope minimum of the generated
+    pieces.
+  - The Y1 cell used for the rung is only approximate (the nearest-saddle tangent cell, e.g. (-175, -282) vs the true
+    (-176, -284) at 600). The true rung joins non-tangent cells.
 * Remaining candidates for the missing equation per level:
   - integrality of the generated Farey pieces (rational solutions with denominators q^2 must be compatible with the
     periodic part's residues);
