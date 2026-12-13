@@ -53,7 +53,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11 + c417fe8): 7.9 circularity; sigma needs proof (sec. 9 items 1-6) |
 | R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | DONE (dbf42d8): round 2 incl. L27 W2 sec. 10 (DDU PASS WITH FIX, DFU PASS, DUg PASS given (W) cert) and 11.20 first read. Retired (context full) |
 | R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | L24 LAP 14.3 refereed (88ec96e): reduction PASS WITH FIX ((B-F) <=> (S')), side table PASS independent, c4line PASS. Next: L21 JC 2.46 (Lemma C) |
-| R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
+| R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | DONE (c3268fb): 10.15 (1) PASS WITH FIX R18-1 (reduction sentence false, result holds; R16 sec. 8 missed it), (3)/(4) PASS, delta PASS |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3): FE 11.16 PASS WITH FIX (signed SEQ and RT proved for all q), double decomposition 11.14 PASS WITH FIX (DD proved for all q); 6 fixes to L23 |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: L23 REPORT 11.20 (P4 mirror and unit-parent Q, incl. R16 kappa), then L27 W2 10.12 |

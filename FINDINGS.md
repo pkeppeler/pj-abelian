@@ -4,6 +4,35 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:01Z (R17 c3268fb on L23 10.15; L23 ef0bcec M57; merged 2c451fa)
+
+- **R17 on L23 REPORT 10.15 (the unit-circle step, c_i = 1).**
+  - 10.15(1), the slopes, including the 1-i step: PASS WITH FIX R18-1.
+    - The J-equivariance and the exact base are right.
+    - The written REDUCTION sentence is FALSE: "every consecutive pair lies in a base 3-tile string of a c0 = 4 quadruple" misses DEC's middle-slot 2-tile halves at Ford quadruples. Witness: C0 = (28, 49+20i), C_i = (1,1), pair created at Ford (9, 17+6i). At <= 600, 2652 of 6676 pairs are created at c0 > 4.
+    - The RESULT still holds: L* holds on every pair in classes -1, 0, 1, 2.
+    - Correct route: via O81, every pair is a 2-tile half of a proper Q in the descent, so L* becomes a pair property covered by the 8 base pairs and J-invariant. Or cite L27 UPRIME sec. 5, whose algebra R17 checked.
+    - **R16 sec. 8 had accepted the false sentence; its PASS reads as PASS WITH FIX.** Another instance of correlated referee blind spots, caught here by a different referee rebuilding the strings independently.
+  - 10.15(3), Lemma 8.1 at c_i = 1: PASS (one nit).
+  - 10.15(4), (PA_1): PASS (nits, including that the T0'-side string S is unstated).
+  - (2) invariant delta and (5) under delta: PASS.
+  - Users (UPRIME, Lemma U, JOINTS) need nothing stronger.
+  - Evidence:
+    - r18_dec.py rebuilds unit strings by the 9.7 induction and compares them with the DFS strings in classes -1..2. Everything passes; the wrong diagonal is never the string.
+    - The invariant delta holds 840/840 in classes -1 and 2.
+    - Mutants: 4/4 killed.
+    - Clean reruns: 6 logs IDENTICAL.
+  - Stale status lines: L27 UPRIME secs. 0 and 2; L25 CHAINS "delta-step [cert]"; R15's L25-3/4/6. Routed to L27 and L25.
+- **L23 M57 applies R19's fixes 1-6 and R15's nits.**
+  - 11.14, 11.16 and 11.17 are [proved] for all q (CL, SEQ, RT, DD), and refereed.
+  - T6 (b) and (c) are proved by hand.
+  - annals_fordbase fixed: eta +-1 448/448, DD 9024 (= R19).
+- **Orchestrator decision:** lift row 15's "T6 stays [cert] until tables complete" flag. T6 at Ford in the EDGE sense becomes [proved]; the vertex-sense failure at 4 corners stays a caveat. R19 is asked to confirm before it is final.
+- **Orchestrator reruns:**
+  - L27 ydeep 600/1500: IDENTICAL.
+  - R16 r17_c4sides 600: IDENTICAL apart from the header.
+  - The R17 decomposition checks, mutants and annals_fordbase 1500 are running.
+
 ## 2026-12-13 22:00Z (R16 88ec96e, L27 1f61d13; merged 269a473; L32 started)
 
 - **R16 on L24 LAP 14.3.**
