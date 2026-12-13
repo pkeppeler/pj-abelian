@@ -4,6 +4,41 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:36Z (L21 900a854 + 20767ce; reassignment): JC is CC seen from B; candidate common statement (UA); (DF) to L26
+
+**L21, JC.md sec. 2.5 [cert c <= 300].** At a junction, B owns one square at x, so x is a convex corner of B, with
+exits into A (2 squares) and C (1 square). This is L27's triple-point corner with T := B, and with T0's actual
+hierarchy in place of B's world.
+- Roles: JC's Q is CC's R, and JC's P is CC's P. Both are one left-lattice step apart.
+- 1032 of 1152 junction pairs have a CC-shape witness. The other 120 need Q = B/C itself (R = T), which CC excludes.
+- The centre: 104/104.
+- The descent stops at the split level: the first piece owning only one of A's two squares. Circle conditions are
+  automatic relative to A', and false relative to A.
+
+**Warning, recorded so no one states it.** "A boundary piece and the piece across are left-lattice adjacent" is FALSE:
+- at arbitrary boundary seam ends it fails at 15,568 of 25,664 points;
+- at triple points at the split piece's own level it still fails at 4,816 of 7,520.
+
+JC and CC hold only because they are anchored at a triple point of the TOP tile and descend along one side.
+
+**Candidate common statement (UA) [open].**
+- Setting: x is a triple point of the top-level tiling; U owns one square s0 at x; V owns the two squares on the exit
+  side.
+- Claim: V's tower at x reaches, at its split level, a piece left-lattice adjacent to a piece of U's tower owning s0.
+
+JC is (UA) with U = B/C and V = A. CC at triple-point corners is (UA) with U = T. CC at arc corners is a separate
+configuration. L21 is checking:
+- whether CC's across-piece is always the split child;
+- whether (UA) covers the 120 R = T cases;
+- then the slope half at the split, first trying to reduce it to L27's endpoint identity.
+
+**Reruns from a clean copy:** IDENTICAL for jc_ccshape 300 (PASS) and jc_bse_tri 150 (negative by design, exit 1).
+
+**Reassignment.** K2's residual (DF), "DIAG never reaches a Ford corner configuration", moves from L25 to L26 (was
+idle). L25 concentrates on (U'), the open input of both (M) and CH. L26 is told to prefer a local fallback that makes
+(DF) unnecessary, and to look for a common Ford-seam lemma with L27's (N0), since both exclude a Ford piece split at x
+by its own seam.
+
 ## 2026-12-13 18:33Z (R14 e8748dc final; L27 6e4dcbc; L21 a50791c): row 15 refereed down to one family; slope half of CH proved; JC reduced to (E)
 
 **R14 final follow-up (docs/referee_14.md sec. 9).**
