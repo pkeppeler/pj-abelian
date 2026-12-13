@@ -1590,3 +1590,80 @@ explicit positions. The slot-1 clause is the weaker "line-facing side point" of 
 - Pattern table [cert to 600].
 - c4 = 0 family: reducible to an fcz3-style z3 proof over (q1, q2) [open, recommended next].
 - c4 > 0 slots 2/3: [cert only].
+
+### 2.41 Item 4, c4 = 0 family by z3 [proved, given a cert layout]; the c4 > 0 part and the AFF question
+
+**Inputs [cert to 600, `c4z_layout.py 600`, log `c4z_layout_600.log`, RESULT PASS].**
+- (L1) Canonical layout: for every generic X with c4(X) = 0 (108 at 600) the six level-1 blocks are, after one D4 map
+  of the tile, the boxes T1+ = [-n,0)×[-a,n-a), T1- = [0,n)×[-b,n-b), T2+ = [0,a)×[-n,a-n), T2- = [-a,0)×[b,n),
+  T3+ = [0,b)×[a,n), T3- = [-b,0)×[-n,b-n), with n = a + b. 108/108.
+- (L2) Own-slot orientation rule: in that frame every Ford block's level-2 subtiles, with their signs, are fcz3's
+  layout (q1 = max, q2 = min of its nonzero parents) mapped about the block centre by the transpose if the block's
+  line parent is in its own slot 2, and by the quarter turn (x, y) -> (-y, x) if it is in slot 3. 216 T1 + 352 T2/T3
+  blocks, 0 violations. (My earlier "coset A = identity" for T1 was wrong; the identity matches the unlabelled
+  squares but not the signs. Fixed.)
+- (L3) Which slot: T1±: slot 3 iff a > b (216/216). T2/T3 of denominator m, partner o (o = b for T2, a for T3), m > o:
+  slot 3 iff o < m - o (T2) or o > m - o (T3) (208/208). For m = 2 and o = 1 the layout is D4-symmetric, so this
+  doesn't matter. For m < o the slot really is free in the data (both values occur), and the proof quantifies it.
+- [proved] For m > o, A's parents are {o, m - o}: o is a Farey neighbour of m with a smaller denominator, so it is a
+  Farey parent of m. For m < o they are free: c + d = m.
+- [proved] All line axes are horizontal in the frame (sec. 2.40, Lemma 5.1), so the line-facing sides are left/right.
+
+**Theorem (item 4 on c4 = 0) [proved by z3 for all a, b >= 1 with a ≠ b, given L1-L3].** `c4z3.py`, log `c4z3.log`,
+RESULT PASS. L24's fcz3 layout is copied, not imported.
+- **BF**: at every k = 3 junction of X's level-1 web, the two-square block's squares are vertically stacked. So x is
+  on a line-facing side and is not a corner. 240 cases, all UNSAT. This gives (B-F) on c4 = 0.
+- **JUN**: at those junctions with A Ford:
+  - A = T1± gives one-owner (word FF);
+  - A = T2±/T3± gives a same-sign split ({E1,E3} or {E4,E2}).
+
+  240 cases, all UNSAT, with A's parents and slot quantified where free.
+- **CEN**: at the centre, T1+ and T1- each own a vertical pair, and each pair is a same-sign split. 4 checks UNSAT.
+
+**Non-vacuity, all as expected.**
+- (i) The BF hypothesis is SAT.
+- (ii) Dropping the 3-owner hypothesis gives a horizontal pair (SAT).
+- (iii) The negated CEN clause (an opposite-sign pair) is SAT at the nearby non-junction seam ends on T1±'s
+  horizontal sides. This is the control the orchestrator asked for.
+- (iv) CEN with the other orientation is violated (SAT).
+- (v) The JUN hypothesis is SAT.
+- (vi) JUN with L3 flipped fails in 4 cases. So L3 is really used.
+
+Together with sec. 2.40 this closes item 4 for c4 = 0: the centre, slot 1, and slots 2/3 with c4 = 0. That holds
+modulo L1-L3, which are [cert], not proved. Proving them would mean deriving Def. 7.1 offsets and the level-2 labels
+symbolically for a Farey triple; that looks routine but is not done.
+
+**c4 > 0 (slots 2/3, 808 junctions at 600): the AFF route.** Data from `c4p_series.py`, logs
+`c4p_series_300.log` and `c4p_series_600.log` [cert].
+- **Series.** X has parents {A, Y, pred}, where Y is the older of the two non-A parents. The one-parameter series with
+  A fixed is the Apollonian chain on {A, Y}. Walk back X <- pred while pred's parents contain A and Y; the walk
+  length is the index k.
+- **Positions are constant along each series.** The x-position in A's frame (one of the eight seam ends) is the same
+  at every k: 376/376 (series, A label) at 600, 168/168 at 300. So along a fixed series the claim at A is literally
+  the same statement, and AFF in k is not even needed for it. What AFF would be needed for is to show the junction
+  stays at that position for all k.
+- **Not finitely many series.**
+
+  | K | series (A, Y, base) | distinct A | distinct (A, Y) |
+  |---|---|---|---|
+  | 300 | 84 | 22 | 50 |
+  | 600 | 188 | 42 | 118 |
+
+  Chains are short (k <= 8), and 100 of the 188 series at 600 are singletons. A is any Ford circle of any
+  denominator (2..8 at 600), and Y is F/U/D/g. So per-series AFF + z3 (L27 10.2 style) cannot close c4 > 0: it would
+  give infinitely many families.
+- **Finite owner pattern** (what a proof could use instead). The other two owners at x are always one of:
+  - (Y-block, pred's T1 block): the triple point of X's three parent blocks, 424;
+  - (pred T1+, pred T1-): the seam of X's newest parent hitting A's line-facing side, 384.
+
+  In both, x is the point where blocks of X's own parents meet A's line-facing side. So the needed lemma is a
+  compatibility statement: such a meeting point on a Ford block's line-facing side lies at offset q1 or q2 of A.
+  That is the c4 = 0 picture (offset b at T2+, sec. above) generalised to a generic Y. It would follow from
+  Def. 7.1 offsets for the triple (A, Y, pred) with A Ford, with A's two parameters plus Y's v-vector. I have not
+  found a finite reduction of Y. This part stays [cert to 600].
+
+**Status of item 4.**
+- (B-F) reduction [proved].
+- Slot 1 ⟹ c4 = 0 [proved].
+- c4 = 0 [proved by z3, given L1-L3 (cert)].
+- c4 > 0 [cert only]; AFF per series does not close it (unbounded series count); the open lemma is stated above.
