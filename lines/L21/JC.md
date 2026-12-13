@@ -1966,7 +1966,12 @@ with H_Z dropped.
   Q's cells. The two-square member's cell is still a Def. 9.3 piece of W or Z, or a tilde subset of one. So U, the
   hierarchy piece owning both squares, is unaffected.
 
-**Consequence.** On even-s T4 rows, 2.31's (R1) premise and 2.35's base position are proved. 2.34's (R2) successor
+**Consequence (corrected after R20, referee_21 sec. 14: caveat PASS WITH FIX).** On K_σ rows (Z a full T1+ placement
+with offset in L_Q and Q4^- present: 308 rows at 600, R20's count with the L_Q test, now also r2_bridge's), only
+**(U, x_U, the squares at x)** is passed on: U is the hierarchy piece owning both squares, and its position. "x is a
+face vertex of G(Q)" on those rows still needs H_Z ([cert]: 308/308 at 600). So 2.34's (R2), the annals_succ match
+and any Ω-closure via face labels stay [cert] there. On all other even-s rows (K-rows) Lemma C' gives the G(Q)-face
+directly. Earlier wording, superseded: 2.31's (R1) premise and 2.35's base position are proved; 2.34's (R2) successor
 triple is not; it stays [cert], see the scope note in 2.46:
 - U is the hierarchy piece of the two-square member, with x a vertex of a face of Q's triangulation (or of its
   σ-image) in U's frame.
@@ -2051,7 +2056,11 @@ covers the four squares: 10,080/10,080 at 600 and 36,912/36,912 at 1500.
   squares" statement, which is not proved here.
 - Those faces do not occur as even-s successors, so this does not affect the result.
 
-**Status of 2.34 on even-s T4 rows: [proved]**, given:
+**K_σ rows (after R20).** On the 308 K_σ rows at 600 the face f in the step above is a face of σ(G(Q)), and
+S(f) + λ, P1/P2 and the (P4+) argument are stated for G(Q)'s faces. So on those rows this section relies on H_Z
+(x is a G(Q)-face vertex), which is [cert] 308/308. The [proved] status below is for the K-rows only.
+
+**Status of 2.34 on even-s T4 rows: [proved] on K-rows, [cert] (H_Z) on the 308 K_σ rows**, given:
 - Lemma C' (6.1-EDGE at level Q, (F2), annals_r2_sym, Lemma 9.5, and H4 = the current state is 2-1-1, inherited along
   the trace);
 - P1/P2;
@@ -2123,3 +2132,35 @@ So the reachable set is these 6 faces, in both orientations. The 6 even-s T4 fac
   so. I have not checked L32's text. Until then: [cert to 1500], with a finite-graph certificate.
 - The c4 = 0 centre is not a face (T1+ and T1- own two squares each). Its trace is (B)-centre (proved, 2.41/2.42)
   followed by (T7-F) directly, so no (R2) step is involved there.
+
+### 2.51 L27's (P-chain) (PCHAIN.md, 4026dd4): what (P) uses from (T7-g), and what consumes even-s 2.34
+
+**(a) Does (P) use anything from (T7-g) beyond "no split at a generic level; next state = the piece holding both
+squares"? No, at junction base states.**
+- LAP 10.3 (l.1232ff) uses (P)(i) only as "no level from Y down to U splits, and U holds both squares". This is
+  through the one-piece lemma (JC 2.22).
+- It uses (P)(ii) generic, "(x_U, k_U) ∈ Ω(C_i)", only to iterate (P)(i) at the next generic level. If the chain
+  gives (G') at every generic tower level directly, (ii)-generic is unnecessary.
+- (P)(ii)'s Ford and Diamond clauses are what (F') and (D') supply.
+- JC (2.2/2.27: JC ⟸ (P) + (B) + (EF-4) + Lemma 0 + L steps) reads the tower only through:
+  - its first split being a same-sign Ford seam end;
+  - the (EF-4) partners there;
+  - the Lemma 0 steps on the actual tower pieces at x.
+
+  None of these uses string-ness of the holding piece (the "C_i string tile", ct_predict's closed form), (W2_g), or
+  the Ω-closure.
+- I agree with PCHAIN sec. 0's audit for junctions. The c4 = 0 centre is separate: it is not a chain. Its base (CEN,
+  c4z3 / c4z_derive, 2.41-2.42) and its terminal (L23 11.21 (c)) are unchanged.
+- One caution for R24, outside JC proper. 2.32's statistic "U at depth 2 below Y in 48/528" means the string tile can
+  skip a level. (G') replaces this with a one-level-per-strict-step tower walk. That is consistent: the one-piece
+  lemma covers skipped levels in both readings.
+
+**(b) Which steps of the 10.3 re-proof still consume 2.34 on even-s T4 rows, once (P-chain) holds? None.**
+- Every chain step is a T4 row with odd s or a T5 row with even s, by PCHAIN step 2 (DT2(b), proved).
+- This agrees with my independent reachability certificate (2.50, `trace_rows.py`): 0 even-s T4 steps on 12,304
+  junction chains to 1500. The face graph closes on the 4 junction faces and the 2 T5 faces.
+- DT2(b) is the proof of that face-graph closure, so 2.50's "[cert]" becomes [proved via DT2(b)].
+- Hence 2.46-2.49 (Lemma C', Y-centring, (P4+), and the even-s 2.34) are **off the critical path**. They stand as a
+  self-contained result about even-s rows.
+- The [cert] input of 2.49 (the successor face is a Claim-7.5 face) concerns even-s rows only, so it is not needed
+  for JC either.
