@@ -7,9 +7,9 @@
 
 On a W × H grid with a sink around its edge, the identity element of the abelian sandpile group has a solid
 block of 2s at its centre. Stretch the grid and the block turns into a thin vertical pillar, pinches off, and
-comes back as a band across the full width. The project's starting brief credited Marguin (1997) and Le Borgne
-and Rossin (2002) with seeing this threshold near 1.36 to 1.37 without an explanation; we have not been able to
-read either text in the version cited, so that attribution is second-hand (see [prior work](#what-was-already-known)).
+comes back as a band across the full width. Le Borgne and Rossin (Discrete Math. 2002) described this flip and
+wrote that "there is no known explanation of this threshold"; they cite Marguin's 1997 thesis for a band at
+p/q ≥ 1.369 (see [prior work](#what-was-already-known)).
 
 This repository derives it. The switch ratio is
 
@@ -338,15 +338,15 @@ of the same circle to the other.
 
 ## What was already known
 
-* **Le Borgne and Rossin (2002).** The project brief says they proved the cap, band, cap structure for
-  p ≥ √2·q with caps between q/2 and q/√2, estimated the caps at about 0.68q, described the flip without an
-  explanation, and cited Marguin's 1997 thesis for a band at p/q > 1.369. **We have not verified this.** The
-  only text we have read is their HAL preprint (hal-00016377), which proves the three-part structure only for
-  much longer rectangles (ratio about 3.12, conditional on a stated conjecture) and does not discuss a flip, a
-  sharp threshold or a constant near 0.68; a search snippet of the Discrete Math. abstract says p > 2q.
-  Neither the journal version nor Marguin's thesis has been obtained (links in
-  `docs/library/LINKS_USER.md`). The preprint conjectures that the borders of the pseudo-triangles are
-  parabolas; they are de Rham curves instead.
+* **Le Borgne and Rossin, Discrete Math. 256 (2002).** Their Theorem 7 proves the cap, band, cap structure for
+  p ≥ √2·q, with caps between q/2 and q/√2. Their experiments put the caps "near 0.68q". They describe the flip
+  (the central square thins to a line, vanishes, and the strip appears) and write that "there is no known
+  explanation of this threshold". They conjecture that the borders of the pseudo-triangles are parabolas; they
+  are de Rham curves instead. Notes with short quotes: `docs/library/LBR_DM2002.md`. Their HAL preprint
+  (hal-00016377) is a different, weaker text.
+* **Marguin (PhD thesis, Lyon 1, 1997)**, as cited by Le Borgne and Rossin (p. 776): conjectured a central band of
+  2s for p/q ≥ 1.369, and a central square of 2s of linear size on square grids. We have not read the thesis.
+  1.369 matches finite-size data near width 400, where the switch ratio is about 1.3628 + 2.5/W.
 * **Dartois and Magnien (2003)** and **Caracciolo, Paoletti and Sportiello (2008)** describe the central square
   on square grids. Paoletti's thesis gives an exact recursive formula only for a directed variant.
 * **Levine, Pegden and Smart** (Annals 2017; GAFA 2016) proved the Apollonian structure of integer
@@ -383,9 +383,9 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 * From widths up to 600 I first suggested 41/30, then (1 + √3)/2. Larger widths ruled out both. I also called
   41/60 at small widths a plateau; it is the ordinary O(1) offset at multiples of 60.
 * A loose matching tolerance first credited 413 circles; the strict count is 21.
-* I first suggested the flip might be new, then wrote that Le Borgne and Rossin had described it. The second
-  claim came from the brief, not from a text we read; who first saw the flip is unsettled until the journal
-  version and Marguin's thesis are read.
+* I first suggested the flip might be new; Le Borgne and Rossin (2002) describe it. For a while I also marked
+  that attribution as unverified, because the only text we had was their preprint, which does not mention the
+  flip. The journal version confirms it.
 * I wrote that every committed prediction came out right. The 13200 prediction was off by one row, three
   others were committed after their runs started, and I overstated how sharply they pin h.
 * I wrote that a closed form looked unlikely. The seam system solves exactly.
