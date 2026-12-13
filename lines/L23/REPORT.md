@@ -3059,7 +3059,8 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
 
 **The argument.**
 - TWIN [Annals' definitions; read in annals_odo]. Every slope offset used is the coefficient conjugate of the
-  matching centroid offset, written as a Z[i]-combination of the quadruple's pair vectors. This holds for Lemma 5.1
+  matching centroid offset, written as a Q(i)-combination of the quadruple's pair vectors (Q(i), not Z[i]: Def. 9.3
+  has halves; M66, R20 NIT). This holds for Lemma 5.1
   (b) (v10 = v13 - i v21, a10 = a13 + i a21) and (c) (v_0i = i v_i0, a_0i = -i a_i0); for the successor rule (nv with
   -i, na with +i); for Def. 9.3 (±(v - iv)/2, ±(a + ia)/2); and for (S-inst)'s instance offsets (11.23).
 - LINE [proved for c > 4, sympy on FE's four classes: v30 = g_C(-q i) = q u_L, u_L = 1 or i by the line; c <= 4:
@@ -3072,9 +3073,17 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
   line axis to u_L (LINE for Q, resp. C1). So Δcent = ±q_C u_L = ±v_{L0}(C).
 - INDEP [proved, sympy, 12 (class, placement) cases]. The stored pair vectors (v21, v32) of Q, and of X at the c4 = 0
   centre, are C-linearly independent as functions of (q1, q2): the coefficient determinant is ±i. So an equality of
-  two fixed Z[i]-combinations of them on the cone q1 > q2 > 0 holds coefficientwise. Δcent and ±v(L, C) are such
-  combinations: fixed per combination by 11.21's cell independence, and v(L, C) via PAIR and, at c4 = 0, the
-  invertible successor rule.
+  two fixed Q(i)-combinations of them that holds on an OPEN 2-dimensional subset of the cone q1 > q2 > 0 holds
+  coefficientwise. Δcent and ±v(L, C) are such combinations (v(L, C) via PAIR and, at c4 = 0, the invertible
+  successor rule).
+  - **Cell step (M66, R20 referee_21 sec. 15, FIX 1).** On a ray r = q1/q2 = const the numeric equality alone does
+    not determine the combination: there v21 = -(ir + 1) v32, and the formal combinations differ (R20
+    `r21_indep_ray.py`, rays r = 3/2, 2, 3, 4, 5, and 10 at c4 = 0). What is used: in each table, every
+    combination's outcome (which pieces are S_i, the owner and the partner) is the same on ALL cells, the rays
+    included (`annals_ef4_sym.log`: the per-combination union over the 11 cells is a single outcome;
+    `annals_ef4_c4z_600.log`: "cells agree: True" over the 21 cells). So the formal combination E for Δcent is one
+    and the same on every cell. On an open cell (2-dimensional) the numeric identity E = ±v(L, C) holds on an open
+    set, so INDEP makes it formal. Being formal, it then holds on the rays as well.
 - **Conclusion.** Δcent and ±v(L, C) are the same formal combination, so by TWIN, Δslope = ±a(L, C) = ±a_{L0}(C) =
   A_C(±v_{L0}(C)) = A_C Δcent (Lemma 5.2 [cited]; [cert] L101 to 1500). LAT: Δcent = ±v_{L0}(C) ∈ Λ_C. For a unit C
   (q2 = 1, Diamond), use a(P, C) = A_C v(P, C) for P in {lines, U}, REPORT 10.15(1) after R18-1, instead of Lemma 5.2.
@@ -3097,6 +3106,43 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
   applying τ, which is what INDEP + TWIN do; no separate a-vector class law is needed.
 - Status tags: PAIR is Annals' definition plus Lemma 5.1(c), [cert]-corroborated. Lemma 5.2 is [cited] (Annals),
   [cert] L101.
+
+### 11.25 M66: (EF-4) clause 1 (U Ford, x a same-sign seam end at terminal states): census and own traces (`annals_ef4_trace.py 1500`, log `annals_ef4_trace_1500.log`)
+Independent cross-check of L27 PCHAIN's (F'), written without reading `pchain_check.py`.
+
+**Census (trace-free) [cert to 1500].** Clause 1 is NOT a property of all faces. At faces of G(q) with a non-generic
+centre, the combinations that EXIST include:
+- Ford, even-s T4, U the centre copy: one-owner (3,200 faces);
+- ROOT4, even-s T4: opposite-sign (240);
+- Diamond, even-s T4: opposite-sign (568 + 176 + 72);
+- Diamond, odd-s T4 or T5: one-owner Diamond U (944 + 176 + 88).
+So clause 1 is a statement about which faces the traces reach.
+
+**Traces [cert to 1500].**
+- Base states: every face of G(C0), C0 generic <= 1500, both orientations, --unit, whose ρ has its four squares in T0
+  owned by three distinct level-1 pieces. That gives 12,304 base states (1,152 at 300, matching JC's junction count).
+- Steps: annals_succ's canonical successor, unique at every step (0 errors), until the first non-generic centre.
+  Trace lengths 0-6 generic steps.
+- Terminal combinations reached, aggregated over face orbits:
+
+| centre | kind, s | U | split | count |
+|---|---|---|---|---|
+| Ford | T4, s odd | centre copy (Ford) | same-sign | 4,256 |
+| Ford | T5, s even | centre copy (Ford) | same-sign | 4,096 |
+| ROOT4 | T4, s odd | centre copy (c = 4) | same-sign | 480 |
+| Diamond | T4, s odd | centre copy (Diamond) | one-owner | 944 |
+| Diamond | T4, s odd | parent (Diamond) | one-owner | 176 |
+| Diamond | T5, s even | parent (Diamond) | one-owner | 640 |
+| Diamond | T4, s odd | parent (c = 4 Ford) | same-sign | 128 |
+| Diamond | T5, s even | parent (c = 4 Ford) | same-sign | 1,584 |
+
+- Only odd-s T4 and even-s T5 are reached; no even-s T4 face is ever a terminal. So no one-owner Ford terminal and no
+  ROOT4 opposite-sign terminal is reached. That is PCHAIN's mechanism.
+- Ford + ROOT4 terminals: 8,352 + 480 = **8,832**, all same-sign, equal to pchain_check's 8,832.
+- Diamond-centred terminals: 3,472. That is 1,712 with U the c = 4 Ford parent (same-sign, clause 1 holds there
+  directly) and 1,760 with a one-owner Diamond U, which continue by L24 10.4. pchain_check reports Diamond exits E1 96
+  / E2 1,672 (1,768). The bases match, so this is a difference in what is counted, not reconciled here.
+- The c4 = 0 centre is not a face; clause 1 there is 11.21 (c) ([proved]; L21 c4z3 CEN).
 
 ## 8. Impact on the project
 
@@ -3169,6 +3215,7 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
 | `annals_ef4_sid.py K`, `annals_ef4_sid_1500.log` | M62: (S-id) inputs: LINE (sympy, 4 classes; cert 898 Ford), INDEP (sympy, 12 cases, Q and c4 = 0 X bases), PAIR (cert 1,648, v and a) | 1500: 1 min |
 | `annals_ef4_root4.py K`, `annals_ef4_root4_300.log` | M63: (EF-4) at the two c0 = 4 ROOT centres (finite, real tiles): partners, LAT/SLOPE given (S-inst) | 300: 5 s |
 | `annals_ef4_gate_mut.sh`, `annals_ef4_gate_mut.log` | M65: cell-gate non-vacuity: dropping all breakpoints makes `annals_ef4_sym.py` FAIL | 5 s |
+| `annals_ef4_trace.py K`, `annals_ef4_trace_1500.log` | M66: (EF-4) clause 1: trace-free census of non-generic-centre faces; own traces from 12,304 junction bases to 1500; 8,832 Ford/ROOT4 terminals, all same-sign | 1500: 1 min |
 | `annals_ef4_slope2_mutA_600.log` | M63: second mutant of `annals_ef4_slope2.py` (--mutA, A_C perturbed): fails in T4 and T5 | 600: 10 s |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
