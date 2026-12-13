@@ -261,6 +261,14 @@ squares along the edge xy lie in T(p1) ∪ T(p2).
 xy has a square outside T(p1) ∪ T(p2). `k3pair.py 600 k2 3` (log `k3pair_600.log`). To c = 600: all 3,360 junctions and
 all 108 centres (c = 150: 352 and 24); depth 2 suffices at the junctions, the centres need depth 3.
 
+**Warning: this route is circular at U [L26 F0; checked here].** Lemma 1 for p1 at x is L26's flux identity F0:
+Σ_{y ∈ N(x) \ T(p1)} u_{p1}(y) = 1 - Lap g(x), with u_{p1} = G_{p1} - g = -D. Every F instance this corollary uses
+sits at the junction point x itself, so x ∈ U. At each junction and centre (c <= 300: 1,152 junctions, 52 centres,
+`k3pair_circ.py 300 k3 3`, log `k3pair_circ_300.log`) it uses exactly one uncovered-edge bound D01 at the single
+uncovered exit y*. In 740 of the junctions it also uses one covered-edge equality GA. Given GA, D01 at y* says
+u_{p1}(y*) <= 1, i.e. Lap g(x) >= 0: it IS (LB) at x. So F at U is not a weaker input; this corollary only
+restates (LB). The same holds for SE-i at the junction (L26). The open input is (LB) at U itself.
+
 **Corollary ((LB) at junctions and centres) [proved from F and (J)].** At such x, Lemma 1 for p1 gives Lap g(x) = 1 + Σ_{y ∈ N(x) \ T(p1)} D(y)
 (the y lie in T(p2), so g(y) = G_{p2}(y)), with Lap G_{p1}(x) = 1 by W (x ∈ ∂T(p1)). By F the covered-edge terms
 vanish and the one remaining term is >= -1. So Lap g(x) >= 0 = P(x). ∎
