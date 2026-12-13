@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:32Z (orchestrator): README open list updated to L21's (T7) consolidation (b101b54, JC.md 2.34)
+
+- The README's "How solid this is", proof-status table row, research-line rows (L21/L24-L27, L23, R14) and "What is still open" now list the four certified-but-unproved statements from JC.md 2.34: (R1) [cert 2288/2288 to 600], (R2) incl. (EF-4) [cert 1120/1120 generic to 300; 3360/3360 Ford to 600], (T7-D) entry [cert 200/200], (B) base clauses [cert].
+- Removed from the open list as proved or reduced: (N1) (from (P)+(B), L24 Thm 10.3), generic (EF) (subsumed: JC from (P)+(B)+(EF-4)+Lemma 0+L steps), (W2_g) (L27 a749e2b), (PA_1) under delta and the 1-i step (L23 82c66b7, L27 c7562d4).
+- Annals 7.3: 6.1-EDGE and T6 written (L23 7b438d1, b88b08f, bd4d750), modulo the sec. 4 Ford/Diamond base [cert to 1500] and the REPORT 5.3 T1/T2 write-up gaps; referee R14 (referee_16) pending. The README says "being refereed", not "proved".
+- Caveat kept explicit: (P) itself is certified (to 1500), not proved; it follows from (B)+(T7), whose open parts are exactly the four items.
+
 ## 2026-12-13 20:29Z (merges 62ca582..75f7799): 6.1-EDGE and T6 proved (pending referee); (R1) cert to 600; canonical successor; blind-ready c(W) recursion; shift law; reruns
 
 **Lemma 10.3 re-proof**

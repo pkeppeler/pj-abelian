@@ -20,15 +20,21 @@ agree with it. Of six cap predictions, five were exact and one (W = 13200) was o
 were committed only after their runs had started (details [below](#verified-widths-put-the-switch-at-136279)).
 
 **How solid this is.** The proof is not complete. It is conditional on an explicit trust base. Beyond the
-range checked by computer, both the upper and the lower bound rest on statements in our re-proof of a cited lemma
-(Annals 10.3) that are certified by computer but not yet proved:
-- (N1), a junction count, certified to curvature 1500;
-- the generic direction of (EF), reduced to a base case certified at all 496 instances to curvature 300;
-- (W2), a two-tile property of tower pieces;
-- (PA_1), certified 360/360, unless a second proof of the unit-circle step that avoids it passes refereeing.
+range checked by computer, both the upper and the lower bound rest on four statements in our re-proof of a cited
+lemma (Annals 10.3) that are certified by computer but not yet proved:
+- (R1), that a junction point of the parent level never reappears as a junction point inside a child tile's own
+  triangulation, certified 2288/2288 to curvature 600;
+- (R2), that each three-tile junction has a successor of the same shape one level down, including its Ford-tile
+  end case (EF-4), certified at 1120/1120 generic levels to curvature 300 and 3360/3360 Ford cases to 600;
+- the entry step at Diamond tiles, certified 200/200;
+- the base cases at Ford tiles, Diamond tiles and the centre, certified (the Ford case to curvature 600).
 
-The proof also rests on a published tiling lemma (Annals 7.3, which uses Lemma 6.1) whose proof is being
-re-proved. Several statements proved this week ((SS), (LE), (DS), (DF-a), (M)) are still being refereed. "Refereed" in this repository means checked by separate Claude sessions acting as referees; no
+The items listed here earlier ((N1), the generic half of (EF), (W2), (PA_1)) are now proved or follow from these
+four. The re-proof of the published tiling lemma it uses (Annals 7.3, with Lemma 6.1) is written: Lemma 6.1 in
+the edge form the argument needs, and clause T6 inside the joint induction, both modulo the paper's own base cases
+at Ford and Diamond tiles (certified to curvature 1500) and two write-up gaps in clauses T1 and T2. Those, and
+several statements proved this week ((SS), (LE), (DS), (DF-a), (M), (W2), the unit-circle step), are still
+being refereed. "Refereed" in this repository means checked by separate Claude sessions acting as referees; no
 human expert has reviewed any of it yet. The large-grid predictions test "closed form plus an empirical
 offset band", and pin h only to an interval of total width about 4·10⁻⁵, [0.681391, 0.681429] (the earlier
 fitted value 0.681425 predicts the same caps at 19200 and 24000); the pending W = 28800 run does separate
@@ -105,11 +111,11 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L18 | Does each sub-patch's integer data follow from the two cusps it touches? No: exactly one free integer per sub-patch is left (the candidates lie on a line); kink geometry is fixed by the sub-patch formulas | closed |
 | L14 | Seeded solver at larger sizes; 28800 × 43200 running (predicted cap 19625) | running |
 | L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
-| L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (SS), (LE), (DS) (L24, sympy + z3), (U') given one certified induction (PA_1) (L27), CJ-Lap from these. Left: the generic-exclusion half of (EF), reduced to a base case (F1-base) certified 496/496; (N1), the junction count equivalent to (DF), certified to curvature 1500; (PA_1), certified 360/360, to be re-read | running |
+| L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (W2) at generic levels (L27), (PA_1) and the unit-circle step (two independent proofs, L23 and L27), the Ford continuation (L24 Lemma 10.5), and (N1) from the induction (P). The open part is one clause (T7) of the induction, consolidated by L21 into four certified statements: (R1), (R2) with its Ford end case (EF-4), the Diamond entry step, and the base cases. (P) certified to curvature 1500 | running |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what; its issues log drove the corrections on this page | running |
-| L23 | Line-by-line check of the Annals paper; now re-proving its tiling lemma 7.3 (T6), the last cited input of the odometer existence proof | running |
+| L23 | Line-by-line check of the Annals paper. Re-proof of its tiling lemma 7.3 written: Lemma 6.1 in edge form and clause T6, inside the joint induction, modulo the Ford/Diamond base cases (certified to 1500); being refereed. Now: an exact successor matcher for (R2), then the T1/T2 write-up gaps | running |
 | L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated | running |
-| R14 | Referee: passed our re-proofs of lemmas 8.1 and 9.6 (tile odometers exist for every circle, given cited inputs) and the diamond-corner clause of the 10.3 re-proof; now refereeing the (DF) and (EF) reductions | running |
+| R14 | Referee: passed our re-proofs of lemmas 8.1 and 9.6 (tile odometers exist for every circle, given cited inputs) and the diamond-corner clause of the 10.3 re-proof; now refereeing L23's 7.3 package (Lemma 6.1 in edge form, T6) | running |
 | Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
 
 ---
@@ -145,7 +151,7 @@ examples, with standalone scripts, are in [`docs/annals_minimal_checks.md`](docs
 | Annals statement | What we could not follow | Our replacement proof |
 |---|---|---|
 | Prop. 4.3 Claim (and Lemma 10.5, which uses the same scheme) | the Claim as written fails for a 4-cell set at q = 3; the proposition itself holds in every case tested | proved for Ford circles and diamond circles; for all other circles proved given cited lemmas that include the lower half of Lemma 10.3, which is itself being re-proved (next row), so the lower bound shares the open statements; certified to curvature 600 by two independent programs; refereed |
-| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and have not been independently rechecked | induction over circles plus chain statements; audited twice, no analytic step open; **a few combinatorial statements open** ((N1), (EF) via (F1-base), (W2), and (PA_1) unless a second proof of (U') passes refereeing), certified to curvature 150 to 1500 depending on the statement; (DF-a) proved this week (no content beyond curvature 4) |
+| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and have not been independently rechecked | induction over circles plus chain statements; audited twice, no analytic step open; **four combinatorial statements open** ((R1), (R2) with its Ford end case (EF-4), the Diamond entry step, the base cases), certified to curvature 300 to 600 depending on the statement; (N1), (W2), (PA_1) and (DF-a) now proved or reduced to these |
 
 Smaller items: conventions, likely misprints and degenerate cases.
 - **Lemma 6.1** (criterion for a tiling, used in 7.3): needs paths along square edges instead of the induced
@@ -377,8 +383,8 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 ## What is still open
 
-* **The three combinatorial statements** in our re-proof of the Annals Laplacian lemma (one of them now reduced
-  to an explicit statement about Ford tiles), and the re-proof of Annals Lemma 7.3.
+* **Four certified statements** in our re-proof of the Annals Laplacian lemma ((R1), (R2) with its Ford end
+  case, the Diamond entry step, the base cases), and the refereeing of the re-proof of Annals Lemma 7.3.
 * **Moving the rest into Lean.** The seam-side certificates need a verified polynomial checker inside Lean
   (line L8). The topological assembly needs a Jordan curve theorem.
 * **Exact finite-size structure** (lines L28-L31, L14, L16, L18): c(W) for every W, a window theorem, the exact
