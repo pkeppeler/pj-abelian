@@ -2467,6 +2467,69 @@ This list decides what still needs a referee before "proved" can go in the READM
 **Still needing a referee before README "proved":** 9.6, 9.7, 11.16 (FE, CL), the double-decomposition step, and
 11.14/11.15, which are in R16's queue.
 
+### 11.18 M46: (R2), successor existence. Structure, a partial proof, and the open family (`annals_r2.py 600`, log `annals_r2_600.log`)
+**(R2), as L21 JC.md 2.33 reads it with L23's canonical successor.**
+- Let F be a face of G(q), and x = ρ(F) its triple point.
+- The source triple (X, Y, Z) is an exact T4/T5 instance for the quadruple Q of its centre circle (P1/P2, proved;
+  X = a translate of T_Q).
+- If Q is generic, then x, read in Q's frame (translation by -t_X; 11.7 M32), is ρ(f) + λ for a face f of G(Q) with
+  λ ∈ L_Q. The three members of f + λ nest one to one in X, Y, Z ("=" or Def. 9.3 "sub").
+- If Q is Ford/Diamond, the step is terminal (EF-4).
+- [cert to 600], `annals_succ.py`: 2,496 rows without unit parents (5,976 with --unit) match uniquely, 0 ambiguous.
+
+**Junction families.** Each family is non-vacuous and the list is exhaustive: every row has a T4 or T5 instance
+(P1/P2). Counts are for generic Q at c <= 600, both orientations, at most one unit parent.
+
+| family | rows | Y | Z |
+|---|---|---|---|
+| T5 (s = 0, 2) | 1,408 | a parent tile, exactly an L_Q-cell | a parent tile, exactly an L_Q-cell |
+| T4, s odd | 1,168 | T_Q + w with w ∈ L_Q: a union of L-cells | a parent tile, exactly an L-cell |
+| T4, s even | 3,400 | T_Q + w with w ∈ Λ_Q \ L_Q: **not** a union of L-cells | a parent tile, exactly an L-cell |
+
+**Proposition A [proved, given the induction hypothesis at level Q].** Suppose X, Y, Z are each unions of cells of
+Q's L-cell complex (the tilde tiling of Claim 7.7 at Q), and touch pairwise with the unique common vertex x. Then
+x = ρ(f) + λ for exactly one face f, and its three cells lie one each in X, Y, Z.
+
+*Proof.*
+- By 6.1-EDGE at level Q (induction hypothesis) the complex is a tiling dual to G(Q). No lattice vertex lies in 4
+  cells (R16, referee_17 sec. 1.1 (F2)).
+- X, Y, Z have disjoint interiors and each owns a square at x. So x meets at least 3 cells, one inside each of X, Y
+  and Z; by (F2) it meets exactly 3. Three cells at a vertex form a face of the dual triangulation.
+- Uniqueness: x determines the face, since the ρ's are distinct (P4). ∎
+
+**Coverage.**
+- Proposition A covers the T5 family and the odd-s T4 family: 2,576 of 6,560 rows at c <= 600.
+- One input there is [cert] only, and is next to be made symbolic: "a parent tile at i^s (v_i0 ± v_0i)/2 is exactly
+  an L-cell". This is Annals' "T_i = R_i^1" identity from T4's proof, l.1594, with the rotation i^s. It is a
+  linear-form identity in Q's (v21, v32) for each (i, s, sign), checkable with the P1 engine.
+
+**Open: the even-s T4 family (3,400 rows).**
+- Here Y = T_Q + w with w ∈ Λ \ L. The data show that Y is not a union of L-cells.
+- Yet at x, the L-cell c holding Y's squares is always inside Y (0 exceptions). It comes in three patterns, which the
+  central symmetry swaps between s = 0 and s = 2:
+  - c is the C1-cell T1- (resp. T~1+), inside Y but not inside any single piece of Y: 644 + 644;
+  - c is the C2-cell T2- (resp. T2+), inside Y's T1- (resp. T1+) piece: 644 + 644;
+  - c is the C3-cell T3- (resp. T3+), inside Y's T1+ (resp. T1-) piece: 412 + 412.
+- What is needed is a nesting lemma: c ⊆ Y. Route:
+  - in the C2/C3 patterns, identify c with a piece of Y's double decomposition (the Q/S pieces of Y's T1±), a
+    linear identity as in P2;
+  - in the C1 pattern, show c ⊆ Y from the overlap structure T1+ ∩ T1- = Q4^- at level Q.
+- Not done.
+
+**Ford/Diamond terminal (EF-4)** is not started here. Per the brief, the Diamond entry is L27's and (R1-base) is L24's.
+
+**Inputs and referee status (11.17 style).**
+- P1/P2 (11.5): R14 PASS (referee_16).
+- P3/P4 (11.7): R14 PASS with FIX (referee_16), FIX applied in M35.
+- 6.1-EDGE (11.8-11.9): R14 PASS / R16 FIX applied.
+- (F2) "no vertex in 4 tiles": R16's own proof (referee_17 sec. 1.1).
+- The matcher (11.7 M29-M32): [cert], not refereed as such.
+- σ / mirror (11.11): R16.
+
+**Status of (R2):** [cert to 600]. Proved for the T5 and odd-s T4 families, given the parent-tile = L-cell identity
+([cert], symbolic check next). Open for the even-s T4 family (a nesting lemma) and for the Ford/Diamond terminal
+case.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -2528,6 +2591,7 @@ This list decides what still needs a referee before "proved" can go in the READM
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
+| `annals_r2.py K`, `annals_r2_600.log` | M46: (R2) source-triple structure in Q's L-cell complex: families, parent tile = L-cell, even-s T4 nesting patterns | 600: 10 min |
 | `annals_fordframe.py K`, `annals_fordframe_1500.log` | M44: Ford frame equivariance (FE): class law CL by successor rule (24 cases, sympy), EQ (12 cases), VAL 896 circles in 4 classes | 1500: 1 min |
 | `annals_diamondbase.py K`, `annals_diamondbase_1500.log` | M43: Diamond base T1-T5, Thm 7.4 for all k (discrete rectangles in rotated coords, affine bounds, K0 = 7, stretching-lemma check 0 diffs) + VAL both chains | 1500: 3 min |
 | `annals_fordbase.py K`, `annals_fordbase_1500.log` | M40-M41: Ford base T1-T6, Thm 7.4 by ratio cells (11 cells, exact breakpoints) + VAL vs real Ford tiles (pieces, v, double decomposition); T6 vertex sense fails by 4 corners (recorded) | 1500: 5 min |
