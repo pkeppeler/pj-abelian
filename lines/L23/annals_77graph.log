@@ -1,0 +1,17 @@
+P3: V = 6 tile orbits, E = 18 edge orbits, F = 12 face orbits, V - E + F = 0
+    vertex degrees: {'T1+': 8, 'T1-': 8, 'T2+': 6, 'T2-': 6, 'T3+': 4, 'T3-': 4}
+P4 rho table (face orbit | source):
+  FACE T1+@(0, 0) T1-@(0, 0) T2+@(0, 0) | SOURCE T-only face ('T1+', 'T1-', 'T2+') -> (Q2+, S3-, T2+) T4 for Q2 [P2] + L+ argument
+  FACE T1+@(0, 0) T1-@(0, 0) T2-@(0, 0) | SOURCE T-only face ('T1+', 'T1-', 'T2-') -> (Q3+, S2-, T2-) T4 for Q2 [P2, reflection] + L+ argument
+  FACE T1+@(0, 0) T1-@(0, 1) T3+@(0, 1) | SOURCE Claim 7.5 triangle ('R11', 'T1-', 'T3+') -> [('T4', 'Q1', 'T1-', 'R11', 'T3+', 2, 3)]
+  FACE T1+@(0, 0) T1-@(0, 1) T3-@(0, 0) | SOURCE Claim 7.5 triangle ('R11', 'R32', 'T1-') -> [('T4', 'Q1', 'R11', 'T1-', 'R32', 0, 3)]
+  FACE T1+@(0, 0) T1-@(1, 1) T2+@(1, 1) | SOURCE Claim 7.5 triangle ('R10', 'T1-', 'T2+') -> [('T4', 'Q1', 'R10', 'T1-', 'T2+', 0, 2)]
+  FACE T1+@(0, 0) T1-@(1, 1) T2-@(0, 0) | SOURCE Claim 7.5 triangle ('R10', 'R23', 'T1-') -> [('T4', 'Q1', 'T1-', 'R10', 'R23', 2, 2)]
+  FACE T1+@(0, 0) T2+@(0, 0) T3-@(0, 0) | SOURCE T-only face ('T1+', 'T2+', 'T3-') -> (Q2+, T2+, T3-) T4 for Q2 [P2]
+  FACE T1+@(0, 0) T2+@(1, 1) T3+@(0, 1) | SOURCE Claim 7.5 triangle ('R10', 'R31', 'T2+') -> [('T5', 'Q1', 'R10', 'T2+', 'R31', 0, 2, 3)]
+  FACE T1-@(0, 0) T2-@(-1, -1) T3-@(0, -1) | SOURCE Claim 7.5 triangle ('R12', 'R33', 'T2-') -> [('T5', 'Q1', 'R12', 'T2-', 'R33', 2, 2, 3)]
+  FACE T1-@(0, 0) T2-@(0, 0) T3+@(0, 0) | SOURCE T-only face ('T1-', 'T2-', 'T3+') -> (S2-, T2-, T3+) T4 for Q2 [P2, reflection]
+  FACE T2+@(0, 0) T2-@(-1, 0) T3+@(-1, 0) | SOURCE Claim 7.5 triangle ('R20', 'T2-', 'T3+') -> [('T4', 'Q2', 'R20', 'T2-', 'T3+', 0, 3)]
+  FACE T2+@(0, 0) T2-@(-1, 0) T3-@(0, 0) | SOURCE Claim 7.5 triangle ('R20', 'R33', 'T2-') -> [('T4', 'Q2', 'T2-', 'R20', 'R33', 2, 3)]
+failures: 0 []
+RESULT PASS
