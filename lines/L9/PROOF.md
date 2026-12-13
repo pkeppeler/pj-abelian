@@ -24,7 +24,8 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
     is certified for k <= 200.
   * **All other circles: open.** L20 (`lines/L20/general_repair.md`) proves a general Step A (Lemma A) and reduces
     (a2) to three layout properties of chains of Annals tiles (G2, G3, G5). These are certified for every circle with
-    c <= 1500 and unproved in general.
+    c <= 1500 (given the Lemma 10.3 pattern, which is cross-checked against an integer odometer for c <= 600) and
+    unproved in general. Not yet merged or refereed.
   See sec. 0 and sec. 6, C1(a).
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -97,7 +98,8 @@ Algebra (h = closed form, 2h in (1.3627941, 1.3627942)): [Lean] L8 `Algebra.lean
     **upper half** contains (a1) only.
   * (a2) is **not** in the trust base for general circles. Its published proof has a gap (L13 ad774f6; referees 4
     and 5). Repaired: Ford circles, all q (L13 `C1a_ford_repair.md`, refereed by R7); diamond circles, all k
-    (`analysis/diamond_orch/DIAMOND.md`, unrefereed). Certified for every circle with c <= 1500 (L20). The **lower
+    (`analysis/diamond_orch/DIAMOND.md`, unrefereed). Certified for every circle with c <= 600, and for c <= 1500 given the Annals Lemma 10.3 pattern
+    (L20, 631d5f1, not yet merged or refereed; earlier L13 certificate: c <= 150). The **lower
     half** is stated conditionally on (a2) for every circle (sec. 0).
 * (b) **Exact-arithmetic Python certificates**: every cert row of the ledger except FI-W, which is now Lean (its Python
   certificate is kept as a cross-check). These are rationals, Q(tau) exact, arb intervals and Bernstein, audited by
