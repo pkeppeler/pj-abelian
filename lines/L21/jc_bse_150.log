@@ -1,0 +1,23 @@
+jc_check.py: K = 150, generic circles
+  BSE: boundary seam end, parent T0: L/chain partner False: 176
+  BSE: boundary seam end, parent T0: L/chain partner True: 176
+  BSE: boundary seam end, parent c>1-kids: L/chain partner False: 2712
+  BSE: boundary seam end, parent c>1-kids: L/chain partner True: 984
+  BSE: boundary seam end, parent unit-kids: L/chain partner False: 12680
+  BSE: boundary seam end, parent unit-kids: L/chain partner True: 8936
+  centre (x, y): JC holds: 48
+  centre: min depth of P below A = 1: 48
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 16
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 32
+  centre: witness Q: Q under B or C (the subtiles owning the other squares): 48
+  junction (x, y): JC holds: 352
+  junction: min depth of P below A = 1: 144
+  junction: min depth of P below A = 2: 168
+  junction: min depth of P below A = 3: 32
+  junction: min depth of P below A = 4: 8
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 32
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 320
+  junction: witness Q: Q under B or C (the subtiles owning the other squares): 352
+  FAIL BSE fail: 6
+    first: ('BSE fail', (28, (7, 20)), (28, (7, 20)), (0, 0), (4, (1, 4)), (2, 0), (1, 0))
+RESULT: FAIL
