@@ -333,7 +333,17 @@ the P_k / Y_k formulas on its outer layer, starting from the proved lower bound.
    - Patterns are W-independent [L15, certified], and in principle computable from LPS's construction. But this run
      read them from the target identity, so the set of Hessians used is identity-informed.
    - Replacement test, criterion with the catalogue taken from OTHER widths' identities: W = 600 with the 3001
-     catalogue gives 48 pieces matched (vs 17), criterion 0, 29/29 sub-patches. The W = 4800 rows are below.
+     catalogue gives 48 pieces matched (vs 17), criterion 0, 29/29 sub-patches.
+   W = 4800, criterion with K = 2.5, delta = 3, block = 32 (`results/crit_stream_catW.jsonl`):
+
+   | catalogue from | pieces | criterion fails | sub-patches determined | sub-patch cells |
+   |---|---|---|---|---|
+   | 4800 itself | 284 | 1167 | 477 | 97.9% |
+   | 7801 | 367 | 1228 | 476 | 97.8% |
+   | 3001 | 175 | 865 | 346 | 92.0% |
+
+   With the 7801 catalogue the result is unchanged, so the target identity's own patterns are not needed.
+   The 3001 catalogue lacks Hessians that only appear at larger W, so fewer pieces get domains.
 2. **K = 2.5: chosen from offsets measured on the 4800 identity** (max 2.48). Fitted, not derived. The four-width table
    (sec. 3) says K = 2.5 covers 99% at every width; full coverage needs the maximum, which is identity-dependent.
 3. **delta = 3, block = 32, minpiece = 500: chosen after criterion scans that evaluate U*.**
@@ -348,7 +358,7 @@ the P_k / Y_k formulas on its outer layer, starting from the proved lower bound.
 
 So the honest statement for 4800 is this. The least solution of a system built from the continuum, plus a pattern
 catalogue and three bounds (K, delta, block) that were tuned on identity data, gives 97.7% of sub-patch cells exactly,
-and the grid after the peel is exact. The catalogue dependence can be removed (rows below). K, delta and block are the
+and the grid after the peel is exact. The catalogue dependence is removed by taking it from a larger width (7801 row). K, delta and block are the
 remaining tuned inputs; L31's generator (rgen) is the planned replacement for K.
 
 **The peel [proved].** It reads only the current function G and runs Dhar's burning test on Lap G, which is a local
