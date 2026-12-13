@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:39Z (L23 28b46e0, 3f30683, 7291040): diamond base proved; Lemma 8.1 needs a missing hypothesis
+
+- **Diamond base [proved symbolically, up to one stability fact]:**
+  - Lemma 4.6's boundary clause (Lap = 1 on T_k \ T_k'): every boundary vertex gets a signature, and on each
+    signature Lap - 1 is a polynomial in the parameters. All 64 signatures give 0 identically. Mutation test:
+    changing one generator constant by 1 makes 18 fail.
+  - Lemma 4.5 consistency: same method, on 26 overlap signatures.
+  - Gap [cert only]: no new signatures appear for larger k. They stabilise at k = 5 and are checked to k = 60.
+- **Diamond sec. 4 odometer = Def. 9.3 tile odometer [proved symbolically in k]**, using Prop. 5.5's vectors.
+  Together with the Ford proof this closes referee 12's F4 (FD identification), up to the signature-stability fact.
+- **Lemma 8.1's concatenation step, stated precisely as S81. NEW FINDING: Annals omits a necessary hypothesis.**
+  If the endpoints A, B are adjacent in the touching graph, concatenation fails.
+  - Our uses satisfy non-adjacency (R_i^+ - R_i^- = v_0i is never a C_i neighbour vector): [cert] for 9,742
+    (circle, parent) pairs to 1500.
+  - S81 itself is not proved. Suggested route: the left-fringe face sequence plus Pick.
+- **Ford FD base vs LAP sec. 6: no gap.** L13's Lemmas W and L give Lap = 1 on the arms, 0 at the corners and -2 at
+  the q = 2 centre, for all q. L23 checked the k counts (arms 2, corners 3, q = 2 centre 4), so L13's values equal
+  3 - k - 1[cent] at every Ford point with k >= 2.
+- **Diamond k-rule** (Lemma 4.6's formula = 3 - k - 1[cent]): nobody had written this equality. [cert] k <= 100; only
+  k = 2 and k = 4 points occur.
+- **Residue, all with L23 now, none blocking:** signature stability; diamond k-rule symbolic; a proof of S81;
+  equivariance of Def. 9.3 under the sec. 5 rotation.
+- **Rerun from a clean copy:** diamondid, diamond_sym 60, krule 100, s81 1500: running.
+
 ## 2026-12-13 17:35Z (L21 3e3b75d, e2d6f66; L23 c454c80; L24 status): Ford base proved; SE has two certificates and no proof
 
 - **L23 M6b: Ford identification [proved symbolically]** (`annals_fordid_sym.py`, rerun identical). g_pq on [0,q]^2 is
