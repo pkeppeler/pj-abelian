@@ -1,0 +1,17 @@
+== M1 ownership bit flipped: ['RESULT FAIL'] | unknown: False
+      ('pattern', 'Q copy', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', True, "C3 partner object owns s_i' for all k >= 3", True) 12
+      ('pattern', 'big Diamond parent D_{k-1}', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', True, "C3 partner object owns s_i' for all k >= 3", True) 12
+== M2 radius + 1: ['RESULT FAIL'] | unknown: False
+      ('pattern', 'Q copy', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', False, "C3 partner object owns s_i' for all k >= 3", False) 12
+      ('pattern', 'big Diamond parent D_{k-1}', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', False, "C3 partner object owns s_i' for all k >= 3", False) 12
+== M3 L-infinity ball: ['RESULT FAIL'] | unknown: False
+      ('pattern', 'Q copy', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', True, "C3 partner object owns s_i' for all k >= 3", True) 8
+      ('pattern', 'Q copy', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', True, "C3 partner object owns s_i' for all k >= 3", True) 4
+      ('pattern', 'big Diamond parent D_{k-1}', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', False, "C3 partner object owns s_i' for all k >= 3", True) 4
+      ('pattern', 'big Diamond parent D_{k-1}', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', True, "C3 partner object owns s_i' for all k >= 3", True) 8
+== M4 C2 without p != x: ['RESULT FAIL'] | unknown: False
+      ('pattern', 'Q copy', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', False, "C3 partner object owns s_i' for all k >= 3", True) 12
+      ('pattern', 'big Diamond parent D_{k-1}', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', False, "C3 partner object owns s_i' for all k >= 3", True) 12
+== M5 C3 partner square claimed one step further along e (s_i' + (s_i' - s_i)): ['RESULT FAIL'] | unknown: False
+      ('pattern', 'Q copy', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', True, "C3 partner object owns s_i' for all k >= 3", False) 12
+      ('pattern', 'big Diamond parent D_{k-1}', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', True, "C3 partner object owns s_i' for all k >= 3", False) 12
