@@ -53,6 +53,10 @@ k(V) = least k >= 0 with T(k) >= V.
   O(log L). Neither is proved.
 * **Rung at S(0) [proved + cert, sec. 8]:** the Y0-P0 zero saddle is automatic given the centre-column pattern, so it
   pins nothing. Y0's top slope s0 (the Y0-Y1 chain) pins (b, c, pd) uniquely at 600/1000/3001 once yd is known.
+* **Certified wall (sec. 10):** no min of globally defined quadratic + bounded-periodic pieces (Lap <= 3, >= 0 on the
+  sink) is within O(L) of U* at the axis. The error is >= 0.0086 L^2 (Y0 point) and >= 0.0048 L^2 (P0 point) at
+  W = 600, 3001, 4800, each by an exact LP dual certificate. So domains, and gluing, are unavoidable. L29's u_R is
+  0.017-0.045 L^2 below U* [measured].
 * **Not done:** no explicit barrier with confined errors; no proof of (N1) or (N2'). No O(1) or O(log L) theorem yet.
 
 ## 1. Proved lemmas
@@ -436,6 +440,61 @@ uniformly in W? Together with L16's identity, that would give the O(1) window.
   A bound on s0 needs the same missing object as sec. 6: an explicit residue filler that glues. Restricting to the Y
   side does not avoid the residue.
 
+## 10. Upper barriers without domains: a certified Theta(L^2) wall; the lower bound u_R
+
+The orchestrator's split. (1) How far is L29's proved lower bound u_R below U*? (2) Is min over whole records
+(no domains, each shifted to be >= 0 on the sink) an O(L) upper barrier? (3) If not, give the smallest obstruction.
+
+**(2) Whole records [proved validity; cert per W] (`global_records.py`).**
+* Every record F_i is integer quadratic + LPS periodic part, defined on all of Z^2. Lap F_i <= 3 everywhere (checked
+  on a full period block for every record).
+* With s_i = max(0, -min_sink F_i), w = min_i (F_i + s_i) has Lap <= 3 on the grid and w >= 0 on the sink, so w >= U*.
+  No gluing is needed. The four mirror images of every record are included.
+
+| W | records | error at (xc, b/2) in Y0 | error at (xc, 0.45L) in P0 | smallest shift (P0 type) | shift quartiles / L^2 |
+|---|---|---|---|---|---|
+| 600 | 45 | 4676 = 0.0129 L^2 | 6058 = 0.0168 L^2 | 6045 = 0.0167 L^2 | 0.017 / 0.24 / 0.32 / 0.40 / 2.6 |
+| 3001 | 315 | 119709 = 0.0133 L^2 | 158920 = 0.0176 L^2 | 158920 = 0.0176 L^2 | 0.018 / 0.32 / 0.43 / 1.36 / 4.8 |
+| 4800 | 563 | 307134 = 0.0133 L^2 | 407914 = 0.0177 L^2 | 407772 = 0.0177 L^2 | 0.018 / 0.32 / 0.56 / 1.43 / 5.6 |
+
+* The best record at both points is P0 (U Hessian (2, 1, 0)). Its shift is forced on the top sink row:
+  min_X [X(X - L) + T(c+1)] = T(c+1) - g(xc) <= 0. So **s_P0 = g(xc) - T(c+1) = MY - pd**, the Y0 moment minus the P-defect
+  row [proved; 6045 = 90300 - 84255 at W = 600]. That is beta^2 L^2/2 to leading order (0.0178 L^2).
+* So a min of whole records is off by Theta(L^2) at both axis points. The ratio is constant in W, so this is a
+  structural loss, not a lattice effect.
+
+**(3) Certified obstruction for the whole class [cert per W] (`single_piece_lp.py`).**
+* Class K_glob: every f = q + p on Z^2 with q a real quadratic, p periodic with |p| <= 2, Lap f <= 3 everywhere and
+  f >= 0 on the sink. It contains every record, every shift, and much more: any Hessian, any rational data.
+* A min of members has, at a point p0, the value of a single member there. So the best min-barrier equals the best member.
+* Necessary conditions: a + b <= 3 (mean Laplacian) and q >= -2 on the sink. The LP "minimise q(p0)" has an exact
+  rational dual certificate on 5-6 active constraints, checked in Fractions (G^T lambda = objective exactly, lambda >= 0).
+  The record files have max |p| = 0.56, 1.18, 1.34, so Kp = 2 covers them.
+* Certified lower bounds on f(p0) - U*(p0) for every f in K_glob and every min of members:
+
+| W | at (xc, b/2), Y0 | at (xc, 0.45L), P0 |
+|---|---|---|
+| 600 | 3092 = 0.0086 L^2 | 1746 = 0.0048 L^2 |
+| 3001 | 78887 = 0.0088 L^2 | 45879 = 0.0051 L^2 |
+| 4800 | 202490 = 0.0088 L^2 | 117737 = 0.0051 L^2 |
+
+  **This is a machine-checked wall [cert at each W shown; the constant is stable, and an all-W version would follow
+  from the same LP in continuum units, not done]:** no upper barrier built as a minimum of globally defined
+  quadratic-plus-bounded-periodic pieces can be within O(L) of U* at the axis. Domains, and therefore gluing, are
+  unavoidable. With domains, the gluing fails on the residue rim (sec. 6, ~L^1.71 cells). The open object is
+  therefore exactly: **domains plus a filler on an L^1.7-cell rim that glues.**
+* Why the wall exists: each member must cover the whole sink alone. On the top row the data are -g(X) (U convention).
+  A piece with the cap's curvature near the axis (P0) cannot follow g's curvature there, and a piece that follows g
+  (Y0) cannot stay >= 0 down the side walls. Only the min over local pieces with domains reconciles them.
+
+**(1) Lower side: u_R (L29's proved lower bound, Poisson with Lap = 3 and zero sink; mode series in floats, so
+[measured]).**
+* U* - u_R at (xc, b/2): 6232, 156042, 398791 = 0.0173 L^2 at all three widths.
+* U* - u_R at (xc, 0.45 L): 16185, 401753, 1026929 = 0.0446 L^2.
+* So u_R is Theta(L^2) below U*: the lower side is open too, not O(L). As in sec. 1.4, the trivial
+  (Lap >= 1 in v terms) subsolutions lose a constant fraction of L^2. Lower barriers need recurrent patterns with
+  s < 3, i.e. the generalised Lemma C with LPS pieces and their own gluing (max-of-pieces).
+
 ## 7. Next steps
 1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
    fixed affine/defect correction that can be added exactly.
@@ -452,4 +511,5 @@ uniformly in W? Together with L16's identity, that would give the O(1) window.
 * `corner_check.py`: sec. 4.1 (default W = 100, 150, 200, about 1 min).
 * `piece_barrier.py`: sec. 6 (needs L29's piece json + owner npz and v<W>.bin from hs.c).
 * `rung_check.py`: sec. 8 (needs lines/L16/cW.tsv; optional --dump W:v.bin for widths outside the table).
+* `global_records.py`: sec. 10 (2) and (1); `single_piece_lp.py W H y0 U*(p0) Kp`: sec. 10 (3), exact LP dual.
 * `fold_check.py`: sec. 5 (no args: W = 3..149 by itself).
