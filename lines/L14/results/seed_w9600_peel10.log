@@ -1,0 +1,46 @@
+=== seed.py W=9600 margin=0 corr=/tmp/claude-0/s/550345135559/scratchpad/env_loo9600.npy:1.0 fill=None tag=_peel10 2026-12-13 18:26:34Z
+fills: 8223 trees, 368010 gaps (116s); fill failures 0
+polys rasterised 3s
+fills rasterised 183s
+uncovered cells set to the band bound: 3
+seed ready 301s
+9600x14400 (quarter 4800x7200): start had 93237 negative cells; 6043861201 topplings; 354 peel passes; odometer min -354 mean 17.6 max 1092104; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 239.7s wall 242s
+peel 1: 28898870 cells
+peel 11: 21606255 cells
+peel 21: 19532291 cells
+peel 31: 19625966 cells
+peel 41: 19892195 cells
+peel 51: 19512659 cells
+peel 61: 18793060 cells
+peel 71: 20124209 cells
+peel 81: 17623564 cells
+peel 91: 17705903 cells
+peel 101: 18259589 cells
+peel 111: 17842291 cells
+peel 121: 18290876 cells
+peel 131: 18839791 cells
+peel 141: 19243356 cells
+peel 151: 19480658 cells
+peel 161: 20651356 cells
+peel 171: 19171021 cells
+peel 181: 19978578 cells
+peel 191: 20169246 cells
+peel 201: 20010714 cells
+peel 211: 20060294 cells
+peel 221: 19257636 cells
+peel 231: 8979367 cells
+peel 241: 7282036 cells
+peel 251: 6976725 cells
+peel 261: 7841860 cells
+peel 271: 7898740 cells
+peel 281: 8466705 cells
+peel 291: 9015072 cells
+peel 301: 8218326 cells
+peel 311: 8098622 cells
+peel 321: 8868579 cells
+peel 331: 9295725 cells
+peel 341: 9210218 cells
+peel 351: 11535544 cells
+peeling: 354 passes, 5434656377 cell-untopplings
+cell-for-cell vs ../L1/data/w9600_h14400.q.2bit.xz: True
+{"W": 9600, "H": 14400, "margin": 0.0, "corr": "/tmp/claude-0/s/550345135559/scratchpad/env_loo9600.npy:1.0", "tag": "_peel10", "verified": true, "seed_seconds": 300.7071177959442, "qidc_wall": 242.1131911277771, "topplings": 6043861201, "odo_mean": 17.6, "odo_max": 1092104, "odo_min": -354, "peels": 354, "cpu": 239.7, "seed_minus_U": {"max": 354, "mean": -17.62745439814815, "min": -1092104}, "matches_reference": true, "measure": {"W": 9600, "H": 14400, "cap": 6543, "crease_first_P0_row": 1813, "crease_last_Y0_row": 1811, "beta_crease": 0.18878241849807312, "S(0)": [0.5000000000000011, 0.18878241849807442], "gap_lattice(0)": -1.0489795812529401e-07, "S_lattice(0)": [4799.500000000011, 1811.5000000000125], "S(-1)": [0.20680137485677602, 0.1517029476096059], "gap_lattice(-1)": -7.24371570590826e-08, "S_lattice(-1)": [1984.4999999999065, 1455.4999999998263], "S(-2)": [0.09795854598477052, 0.08827205499423851], "gap_lattice(-2)": -6.353242376167054e-08, "S_lattice(-2)": [939.4999999997818, 846.499999999684], "beta_fit": 0.18878241849807442, "y0_fit": 0.6814394333923545, "y0^2+beta^2": 0.4999985029160752, "ratio_cap": 1.363125}, "maxrss_self_MB": 2184.921875, "maxrss_children_MB": 1676.703125}

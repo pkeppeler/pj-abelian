@@ -1,0 +1,21 @@
+=== seed.py W=9600 margin=0 corr=/tmp/claude-0/s/550345135559/scratchpad/env_loo9600.npy:0.8 fill=None tag=_peel08 2026-12-13 18:19:44Z
+fills: 8223 trees, 368010 gaps (92s); fill failures 0
+polys rasterised 3s
+fills rasterised 178s
+uncovered cells set to the band bound: 3
+seed ready 272s
+9600x14400 (quarter 4800x7200): start had 94740 negative cells; 7816081732 topplings; 122 peel passes; odometer min -122 mean 170.3 max 1092134; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 136.1s wall 137s
+peel 1: 28838291 cells
+peel 11: 17200462 cells
+peel 21: 18346477 cells
+peel 31: 18406670 cells
+peel 41: 18658027 cells
+peel 51: 18878010 cells
+peel 61: 18724957 cells
+peel 71: 18368360 cells
+peel 81: 18167236 cells
+peel 91: 8970634 cells
+peel 101: 9528203 cells
+peel 111: 9446517 cells
+peel 121: 10132344 cells
+peeling: 122 passes, 1930917751 cell-untopplings

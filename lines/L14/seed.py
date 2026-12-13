@@ -65,7 +65,7 @@ def parse(line):
     import re
     g = lambda pat: re.search(pat, line)
     return dict(topplings=int(g(r"(\d+) topplings").group(1)), odo_mean=float(g(r"mean ([\d.]+)").group(1)),
-                odo_max=int(g(r"max (\d+);").group(1)), odo_min=int(g(r"odometer min (\d+)").group(1)),
+                odo_max=int(g(r"max (\d+);").group(1)), odo_min=int(g(r"odometer min (-?\d+)").group(1)), peels=int(g(r"(\d+) peel passes").group(1)) if "peel passes" in line else 0,
                 cpu=float(g(r"cpu ([\d.]+)s").group(1)))
 
 def main():
