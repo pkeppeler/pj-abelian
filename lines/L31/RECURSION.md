@@ -256,6 +256,16 @@ piece).
   - Only 2 of these families have a record that disagrees, by exactly 1.
   - 335 pairs have 0 < |saddle| < 1; these are presumably non-touching neighbours.
   - At W = 600: 58 zero-saddle pairs with per-family offsets; one family with a record off by 1 or 7/8.
+* **Offset table for hand-over** (`shift_table.py`, full table in `shift_table.md`). shift = o - min p, by trace of
+  the v-Hessian; the shift is the same for every family with that trace at W = 4800:
+
+  | trace | 1/q^2 (q = 2, 3, 4, 5) | 1/12 | 1/24 | 1/28 | 1/33 | 1/40 | 1/52 | 1/57 | 1/64 | 1/72 | 1/73 | 1/88 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | shift | 0 | 1/24 | 1/16 | 1/28 | 2/33 | 3/40 | 1/26 | 1/19 | 9/128 | 7/144 | 6/73 | 7/88 |
+
+  - Odd ones, one family each at W = 4800: trace 1/36 -> 7/8, trace 1/49 -> 17/8, two trace-0 families -> 1 and 13/11.
+  - Disagreeing records: none at W = 4800 with the contact window (-3/2, 1/2). At W = 600, family (5/4, 1, -1/2)
+    (shift 0, 6 records) has #29 at 1 and #33 at 7/8.
 * Generator for L29 (`rgen.py`): generate_versions(child_A, parents, child_o, walls) returns all rational
   (beta, gamma) from three conditions, and branch_rule() applies the geometric + integrality rule. The self-test
   reproduces L29's record #11 at W = 600 as the unique kept branch.
