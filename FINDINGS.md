@@ -4,6 +4,38 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:41Z (referee 7 ac3e9ee, merged): the Ford repair is correct; (a2) holds for all Ford circles
+
+Referee 7 audited `lines/L13/C1a_ford_repair.md` (dfe04e8) line by line against the Annals LaTeX source (`docs/referee_7.md`).
+- **Verdict:** the repair is correct, with no fatal error and no gap.
+  - Secs. 0-3 and 6: PASS.
+  - Secs. 4-5: PASS WITH FIXES, for one bookkeeping item.
+  - **Given Annals Lemma 4.1, the boundary clause of Lemma 4.2, Lemma 4.4 and the two fixed reductions of Prop. 4.3, (a2) is proved for all Ford circles, all q.**
+- **By hand:**
+  - every ceil/floor identity of Lemma L, in both layouts, including a=1, m=3 and m=2;
+  - Lemma 4.1 against the LaTeX (matches, including the affine terms and the parent conventions);
+  - Lemmas W, E (all 8 rows), N and P;
+  - the Step B table and the parent steps;
+  - that the induction hypothesis applies exactly (the final unburnt set restricted to Z_G is a valid set for chain G).
+- **Fix F1 (bookkeeping):** "nothing else from the Annals is used" is not true.
+  - The reductions and Lemma 4.4 also need Lap g <= 1 everywhere and Lap g = 1 on the tile boundary.
+  - The first follows in one line from Lemmas L and W by induction. The second is Annals Lemma 4.2's boundary clause, which has a complete published proof.
+  - Both go into the inputs table. No change to the mathematics.
+- **F2-F6 (cosmetic):**
+  - The script's mutation control cannot fail to fire, because a frozen corner has 2 frozen neighbours. It is weak, not wrong. Referee 7's stronger control (unfrozen chains of length 3) fires 1252/1252.
+  - The m=1 base-case wording.
+  - A docstring section number.
+  - A consistency failure for 41 <= q <= 64 would surface as an exception, not a FAIL line (exit status still nonzero).
+- **Machine:**
+  - reran ford_repair_check at Q=30 and Q=64, and reconcile_stepA: identical.
+  - An independent script built from the Annals source, with no project imports, passes:
+    - Lemma 4.1 consistency and the web Laplacians for m <= 100, with Lap <= 1 everywhere;
+    - (IR_m) for m <= 60;
+    - (S) on 8,320 explicitly glued ambient chains (m <= 45, k <= 6, both orientations).
+- **Not verified by referee 7:** the hand derivation in sec. 0 (rerun only), and C1a_hessians sec. 2 beyond the statement.
+- **Effect on the Main Theorem:** the lower half now needs (a2) only for circles that are neither Ford nor diamond. Ford is proved and refereed. Diamond is proved by the orchestrator, with the referee pending. L20 is working on the rest.
+- L13 has been asked to apply F1-F5.
+
 ## 2026-12-13 15:40Z (orchestrator): the uploaded papers are checked against our citations; (a2) is proved for all diamond circles
 
 The user uploaded the full texts of 1309.3267 (Annals), 1105.0111, 0809.3416, 1006.1003, 2007.05792, 1611.00411,
