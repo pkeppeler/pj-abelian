@@ -20,15 +20,15 @@ LaTeX. "Generic" = neither Ford (a parent is a line) nor Diamond (two unit paren
 | K2 | k = 2, x != cent: Lap g = 1, via a covering chain | chain existence [cert] c <= 600; the deduction [proved] |
 | J | at each junction (k = 3) and each c4 = 0 centre, some L/R/S pair of pieces bounds Lap g >= 0 through F | pair existence [cert] c <= 600; the deduction [proved] |
 | CNT | period sum of the predicted pattern = 1 | [proved]: L21's Mass Lemma (refereed by R12); the original sec. 5 argument via the count (*) is kept as a cross-check |
-| **10.3** | Lap g_C = P_C on Z^2 for every circle (gives R2, R3, R4) | **[proved] from W ((M) in chain form, FD-ID), K2-existence and (LB)** (sec. 6.1, R12 sec. 2). (LB) at junctions and centres follows from F + (J); at k >= 4 points it needs "no generic k >= 4 point" [cert] |
+| **10.3** | Lap g_C = P_C on Z^2 for every circle (gives R2, R3, R4) | **[proved] from W ((M) in chain form, FD-ID), K2-existence and (LB)** (sec. 6.1, R12 sec. 2). (LB) at junctions and centres follows from F + (J); there are no generic k >= 4 points (L21 Lemma 4T) |
 | GR | ghost rule (sec. 4), equivalent to Lemma 10.3 at k >= 2 | equivalence [proved]; rule [cert] c <= 1500 |
 | MT0 | g_C <= G_S on all of T_C, for each of the six subtiles S; gives R2 directly | [cert] c <= 1500 (22,348 subtiles); false one level deeper and just outside T_C |
 
 **What is proved and what is not.** Lemma 10.3, and with it R2 (Lap <= 1, what (a1) needs) and R3 (the lower bound
 Lemma A uses), is reduced to:
 - one analytic statement, F, the corrected form of Lemma 10.2, [cert] only;
-- four existence statements about tiles and adjacency types that involve no odometer values: (M) at web points, chains
-  at k = 2 points, pairs at junctions, and "no generic k >= 4 point". All four are [cert]. (The count (*) is no longer
+- three existence statements about tiles and adjacency types that involve no odometer values: (M) at web points, chains
+  at k = 2 points, pairs at junctions, all three [cert] ("no generic k >= 4 point" is now proved, L21 Lemma 4T). (The count (*) is no longer
   needed: L21's Mass Lemma proves CNT.)
 The reduction is [proved]. A proof of F by the Annals induction (Lemma 9.6) stalls at one configuration: a seam of
 the decomposition of one tile ending on the boundary where the other tile sits (sec. 8). MT0 gives R2 independently,
@@ -91,7 +91,7 @@ C_i = (1, 1+2z) ... cyclically left-lattice adjacent"), attributed there to the 
   inside T0 ∪ T0' (L23 REPORT.md sec. 3.3, d79637d: 12,504 points to c = 1500; smallest the Diamond circle c = 12,
   w = 17+12i, u = v_10, x = (2,-1)).
 - With the added hypothesis it holds at all seam points to c = 1500 (L23 `annals_moreover.py`) [cert], and in chain
-  form at every web point of every generic circle (`thickweb.py`; logs `thickweb_400.log`, `thickweb_1500.log`).
+  form at every web point of every generic circle (`thickweb.py`; logs `thickweb_400.log`; `thickweb_1500.log`: run in progress).
 - The published one-sentence justification does not prove it. The missing step is L23's diagonal lemma (S2): at
   each seam point with N̄(x) ⊆ T0 ∪ T0', some touching pair of string tiles (one per side) has squares on a common
   diagonal at x. (S2) is open (sec. 8). Lemma 9.7's i = 2 case and "interior string tiles are proper ancestors" are
@@ -257,7 +257,7 @@ squares along the edge xy lie in T(p1) ∪ T(p2).
 `pairs_d3_200.log`: 240,528 covered edges, 460,672 neighbours): no failure. For left-lattice pairs F is [proved] (D ≡ 0, Lemma 0).
 
 **(J) [cert].** For every generic C0, every junction x (k = 3) and, if c4 = 0, the centre: there is an L/R/S pair
-(p1, p2) of pieces of depth <= 3 with x ∈ ∂T(p1), N̄(x) ⊂ T(p1) ∪ T(p2), and at most one y ∈ N(x) \ T(p1) whose edge
+(p1, p2) of pieces of depth <= 3 with x ∈ T(p1) ∩ T(p2), x ∈ ∂T(p1), N̄(x) ⊂ T(p1) ∪ T(p2), and at most one y ∈ N(x) \ T(p1) whose edge
 xy has a square outside T(p1) ∪ T(p2). `k3pair.py 600 k2 3` (log `k3pair_600.log`). To c = 600: all 3,360 junctions and
 all 108 centres (c = 150: 352 and 24); depth 2 suffices at the junctions, the centres need depth 3.
 
@@ -265,10 +265,11 @@ all 108 centres (c = 150: 352 and 24); depth 2 suffices at the junctions, the ce
 (the y lie in T(p2), so g(y) = G_{p2}(y)), with Lap G_{p1}(x) = 1 by W (x ∈ ∂T(p1)). By F the covered-edge terms
 vanish and the one remaining term is >= -1. So Lap g(x) >= 0 = P(x). ∎
 
-**Theorem (Lap g_C = P_C for every circle) [proved, from F, (M), FD-ID, K2-existence, (J), and "no generic
-k >= 4 point"].** W holds by sec. 2, K2 by Lemma 2, (LB) at k = 3 points and centres by the corollary, and sec. 6.1
-gives the result. (LB) at k >= 4 points is not covered by (J): generic circles have no k >= 4 point, but that is
-[cert] only (R12, c <= 1500), so it is an extra input here. Consequently Lap g_C <= 1 everywhere (R2) and
+**Theorem (Lap g_C = P_C for every circle) [proved, from: F; W, i.e. (M) in chain form; the FD base (Lemmas 4.1,
+4.2, 4.5, 4.6) with FD-ID (R12 F4); K2-existence; (J) at the k = 3 points and the c4 = 0 centre; "no generic k >= 4
+point", proved by L21 Lemma 4T (lines/L21/K3.md sec. 1.1); and L21's Mass Lemma].** We use the form "(J) at k = 3 +
+no k >= 4" (R12's addendum also allows (J) on all of U). W holds by sec. 2, K2 by Lemma 2, (LB) at k = 3 points and
+centres by the corollary, (LB) at k >= 4 points vacuously by Lemma 4T, and sec. 6.1 gives the result. Consequently Lap g_C <= 1 everywhere (R2) and
 Lap g_C >= 3 - k - 1[cent] at k >= 2 (R3). ∎
 
 The same pairs also give an upper bound Lap g(x) <= 1 + (number of uncovered-edge terms), which is not sharp enough
@@ -389,8 +390,7 @@ Steps of H(c) → H(c'), c' the next curvature, and their status:
   at about half of the SG configurations neither S's own chain nor any L/R/S pair (S, B') across a covered edge reaches
   the outside neighbour (`sgchain.py 150`, log `sgchain_150.log`).
 Uses: H(all c) gives (LB) at junctions and at c4 = 0 centres (SE-i, case (a)/(c)), hence L21's K3 face. (LB) at
-k >= 4 points is not in H(c): it is vacuous if generic circles have no k >= 4 point, which is [cert] only (R12, c <= 1500)
-and would follow from a proof that Σ_W(k - 2) = 4 is attained only by four k = 3 points. Together
+k >= 4 points is vacuous: generic circles have no k >= 4 point (L21 Lemma 4T, K3.md sec. 1.1, proved). Together
 with W (needs (M), i.e. (S2)) and K2 (chain existence), it gives R3 and, through sec. 6, Lemma 10.3. W and K2 are not
 consequences of H(c) as stated.
 
@@ -447,6 +447,64 @@ c = 150. So the finite-automaton route fails in this form. A state that records 
 T_1^± overlap might repair the conflicts, but that position is a distance, i.e. unbounded data. This looks like the
 same structural obstruction as L22: the depth and position data along parabolic runs are unbounded. I stopped here
 (time box).
+
+### 8.4 SE = SE-inh + SE-cross, and what is left
+
+Fix a seam end (P, B, C, x, y, A) and follow A's tower at x: A = A^0 ⊃ A^1 ⊃ ..., where A^{m+1} is a subtile of A^m
+owning at least one of A^m's squares at x. All the A^m contain x, and none contains y (y ∉ T(A)). Write
+dev(A^m) := G_{A^m}(y) - g(y).
+
+- **SE-inh.** If A' is a subtile of A owning ALL of A's squares at x, then dev(A) = dev(A').
+- **SE-cross.** If A's squares at x lie in two subtiles A1, A2 of A (a "cross": a seam of A's decomposition ends at x,
+  meeting the seam B | C), then dev(A) = dev(A_j) + ε for j = 1, 2, with ε ∈ {0, 1}, and ε is given by a table
+  (below).
+
+**SE-inh is a special case of SG [proved].** SG (sec. 8) is a statement about one tile T, a point x ∈ ∂T, y ∈ N(x)
+\ T, and a subtile S of T owning T's squares at x: G_S(y) = G_T(y). Take T = A and S = A'. Then x ∈ ∂T(A), because
+B's and C's squares at x are not in A, and y ∉ T(A). Both G_A and G_{A'} are images, under the same affine transport,
+of g_{C_A} and of the global extension of the corresponding subtile of the canonical tile T_{C_A}. So SG for the
+circle C_A at the transported (x, y) is literally G_{A'}(y) = G_A(y), i.e. dev(A') = dev(A). Hence SE-inh is not a
+separate input. Conversely, SE-inh is the one-owner clause of SG restricted to points with a seam end next door. ∎
+
+**SE-cross at generic A is also a special case of SG [proved, same transport].** SG's second clause (a seam of T's
+decomposition ends at x ∈ ∂T; each of the two subtiles has T's ghost outside) gives ε = 0. [cert] `sestep.py`:
+every cross with A generic has ε = 0 (c <= 150: 616; c <= 300: 2,440). SG's split clause fails at FD tiles
+(`sginherit_300.log`: deviation -1 for one subtile), and that is exactly where ε = 1 occurs.
+
+**So SE reduces to SG on generic tiles plus SE-cross at FD pieces.** Along A's tower, the deviation is carried
+unchanged through every generic piece (by SG), and changes only at crosses of Ford/Diamond pieces, whose odometers are
+explicit (Annals sec. 4, Lemmas 4.1/4.5, with FD-ID).
+
+**SE-cross at FD pieces is a function of local data [cert].** `sestep.py K 3 --extra` keys each FD cross by:
+- Ford or Diamond;
+- the label of A_j in A, the ownership pattern of the four squares (A_j, the other subtile of A, B, C), the edge
+  direction;
+- whether A_j overlaps its sibling at x (it never does);
+- dev(A_j);
+- whether A_j and the sibling are unit pieces, the centre flag;
+- the relation of A to P (subtile of P, or outside), whether A and P share a square, whether P is a unit.
+Results:
+
+| range | crosses | keys | keys with two values of ε |
+|---|---|---|---|
+| c <= 150 | 7,936 | 160 | 0 |
+| c <= 300 | 30,752 | 192 | 0 |
+
+Logs `sestep_150_extra.log`, `sestep_300_extra.log`. Without the A-P relation flags there are 4 conflicting keys
+(Ford, A_j's sibling a unit piece), so those flags are needed. The T_1^± overlap entries that broke `setrans` never
+occur at crosses (0 cases).
+
+**Status.** The analytic core shrinks to:
+- SG on generic tiles (both clauses);
+- the FD cross table (an explicit-formula statement: Ford and Diamond odometers);
+- the bound |D| <= 1 at uncovered edges for L/R/S pairs.
+Not proved: SG, and the closure of the FD cross table (the key count rose 160 → 192 from c = 150 to 300, so it is not
+yet shown stable).
+
+**Tower depth (`towerdepth.py 1500`, log `towerdepth_1500.log`).** The maximal depth of the piece tower at a vertex
+of a generic tile grows: 8, 11, 14, 16, 18, 19 in the bands of 250 to c = 1500 (mean 3.95 → 6.42). This is the
+unbounded quantity behind setrans's growing keys. The reduction above sidesteps it: SG carries the deviation through
+any number of generic levels, so only the FD crosses need a table.
 
 ## 9. What fails (smallest counterexamples)
 

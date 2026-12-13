@@ -1,0 +1,6 @@
+c in [1,250]: circles 224, max tower depth 8, mean of per-tile mean 3.95
+c in [251,500]: circles 400, max tower depth 11, mean of per-tile mean 5.02
+c in [501,750]: circles 512, max tower depth 14, mean of per-tile mean 5.59
+c in [751,1000]: circles 556, max tower depth 16, mean of per-tile mean 6.06
+c in [1001,1250]: circles 692, max tower depth 18, mean of per-tile mean 6.22
+c in [1251,1500]: circles 692, max tower depth 19, mean of per-tile mean 6.42
