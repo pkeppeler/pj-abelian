@@ -1,0 +1,15 @@
+   ('Dgg chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', False) 56
+   ('Dgg chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', True) 88
+   ('chain length', 2) 112
+   ('chain length', 3) 32
+   ('row type used', 'T4 odd s OVERLAP-ADJ') 40
+   ('row type used', 'T4 odd s') 104
+   ('row type used', 'T5 OVERLAP-ADJ') 16
+   ('row type used', 'T5') 144
+   ('terminal', 'TERMINAL Diamond') 144
+EX ((265, (385, 244)), 'T1+@0 T1-@0 T2+@0', ['T4 odd s OVERLAP-ADJ', 'T5', 'TERMINAL Diamond'])
+EX ((265, (385, 244)), 'T1-@0 T2-@0 T3+@0', ['T4 odd s OVERLAP-ADJ', 'T5', 'TERMINAL Diamond'])
+EX ((265, (385, 286)), 'T1+@0 T1-@0 T2+@0', ['T4 odd s OVERLAP-ADJ', 'T5', 'TERMINAL Diamond'])
+EX ((265, (385, 286)), 'T1-@0 T2-@0 T3+@0', ['T4 odd s OVERLAP-ADJ', 'T5', 'TERMINAL Diamond'])
+EX ((265, (145, 286)), 'T1+@0 T1-@0 T2+@0', ['T4 odd s OVERLAP-ADJ', 'T5', 'TERMINAL Diamond'])
+EX ((265, (145, 286)), 'T1-@0 T2-@0 T3+@0', ['T4 odd s OVERLAP-ADJ', 'T5', 'TERMINAL Diamond'])
