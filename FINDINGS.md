@@ -4,6 +4,35 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:55Z (L23 328c450, L27 M1): Lemma 8.1 repair, both halves close to done
+
+- **L27 milestone 1 (on paper, not yet committed):** (U), (F) and (S81c) have a short proof.
+  - Rotating by R = [[1,-1],[1,0]] (order 6, preserves E) gives d = B - A = (p, q) with p > q >= 0.
+  - The admissible set Ω = {D >= 0, some neighbour has D < 0} equals {0 <= D <= p - 1}. It has one point per
+    column, consecutive points are joined by (1,0) or (1,1) steps, and there are no other edges. So G[Ω] is a
+    bi-infinite path.
+  - (U) follows (a simple path in Z is monotone). (F) follows from the column picture. (S81c) follows by
+    coordinates in the unimodular basis (d, M).
+  - Orchestrator hand check of the key lemma: the cross values of E against d are -q, p, p - q, q, -p, q - p, so
+    "some neighbour has D < 0" means D < p.
+  - L27 also confirmed L23's reduction to the standard lattice (conditional on Thm 7.4's neighbour vectors) and
+    found a wording nit in REPORT sec. 9.8 (forwarded).
+- **L23 M9: (CROSS) for i = 2, 3, reduced and partly proved** (REPORT sec. 10.6).
+  - [proved] T_i^- is strictly left of R_i^- R_i^+, with cross product exactly c_i, so the triangle is
+    unimodular.
+  - [proved, via Pick] (CROSS) holds iff A - M and B - M do not lie in one closed sector between consecutive edge
+    directions.
+  - [sketch] Half-angle/sector lemma: v(X,C)^2 = c_C c_X (z_X - z_C), so the edge directions are images of the
+    parents' tangency points on C_i.
+  - [cert, all 9,742 instances] The pattern depends only on the curvature rank of C_i: rank 1 (4,022, both edges),
+    rank 2 (1,914 + 1,914, one non-edge), rank 3 (1,892, two non-edges).
+  - Rank 2 reduces to one tangency-order fact; rank 3 is analogous. Not written.
+  - **Clean negative:** curvature inequalities alone cannot decide the wedge conditions. They depend on the cyclic
+    order of tangency points on C_i (my earlier steer was wrong).
+  - Next: L23 writes the two ordering facts with exact sign bookkeeping. Then row 15 goes to a referee as one
+    package.
+- **Rerun from a clean copy:** annals_s81_inst 1500 (with WEDGE) identical.
+
 ## 2026-12-13 17:53Z (L21 f5babe1, 0506eed): (*) closed with R12's fix; DIAG closes L21's open item in data; roles reassigned
 
 - **(*) [proved, refereed]**, given the cited Annals Lemma 6.1 and c.applytop. K3.md Corollary 1 now has R12's
