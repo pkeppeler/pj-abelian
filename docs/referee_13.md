@@ -1,0 +1,349 @@
+# Referee 13: audit of the new reduction steps for SE/SG (LAP secs. 8.4-8.5, COMPARE secs. 3, 5, SG.md sec. 3)
+
+Objects, at f6314ab: `lines/L24/LAP.md` secs. 8.4-8.5, `lines/L26/COMPARE.md` secs. 3.1-3.3, 3.5, 5,
+`lines/L21/SG.md` secs. 3-4. Background read: `docs/referee_12.md`, FINDINGS.md, `lines/L23/REPORT.md` sec. 9 and
+`lines/L23/annals_fd.py` (the project's reading of Annals Lemmas 4.1 and 4.5; the paper source is not in the repo and
+I did not fetch it, so every statement about Lemma 4.1/4.5 below is "as the project reads it").
+
+Labels: **[proved]** = every step checked by hand here; **[cert]** = machine, script and log in
+`analysis/referee_13/`; **[cited]** = taken from Annals or from a refereed project result.
+
+Scripts (`analysis/referee_13/`, all exact integer arithmetic):
+- `r13_fdsg.py QMAX KMAX`: Theorem FD-SG and the one-owner clause at Ford/Diamond tiles, from the closed forms of
+  Lemmas 4.1/4.5 only. Written from scratch, imports nothing from the project. Log `r13_fdsg_300_150.log`.
+- `r13_ustruct.py K [DMAX]`: structure of U (ownership at junctions and centres) and existence of a one-exit seam end
+  at each point of U. Log `r13_ustruct_600.log`.
+- `r13_tower.py K`: every branch of the tower of the one-exit piece at every point of U, step by step. Log
+  `r13_tower_600.log`.
+- The last two import L24's `l24common.py` for the Annals construction (tiles, subtiles, odometers) only. Piece trees,
+  U, ownership, tuple search and tower walk are new code.
+- `rerun_fordse_300.log`, `rerun_fdtable_400.log`: L24's `fordse.py 300` and `fdtable.py 400`, rerun from a scratch
+  copy (`git archive HEAD lines analysis`). Both outputs are identical to the committed logs, timing lines aside.
+
+## Verdicts
+
+| Item | Verdict |
+|---|---|
+| 1. Theorem FD-SG (LAP 8.5), Ford and Diamond | **PASS WITH FIXES** (R13-1 to R13-4: transfer to rotated/shifted FD circles, k >= 2, "only seam ends" needs "with an exit", the unit-orientation input) |
+| 2. Transport: SE-inh = SG one-owner, generic SE-cross = SG split (LAP 8.4) | **PASS WITH FIXES** (R13-5: the reduction "SG on generic tiles + FD cross table" omits SG's one-owner clause at FD tiles. Proved here for Ford; Diamond corners [cert]) |
+| 3. Lemma F0, SE1, SG1, split-clause equivalence (COMPARE 3.1-3.3, 3.5) | **PASS WITH FIXES** (R13-6: SE1 off U + Λ is a proved reduction to [cert] values of P_{C0}, not [proved]) |
+| 4. Tower lemma and SG-unit (SG.md sec. 3) | **PASS** (tower lemma). The SG-unit reformulation is **PASS WITH FIXES** (R13-5 again: it also needs FD one-owner steps) |
+| 5. The chain for (LB) at U | **PASS: not circular.** But it is a chain of equivalences at U: the unit-level base at x is (LB) at x, restated (sec. 5) |
+| 6. SG-unit vs L24's base vs L26's signs | Not the same statement. SG-unit and L26's (a)/(b) at SG configurations are two normal forms of SG; L24's base is SE-i, and at U it is (LB) (sec. 6) |
+
+No FAIL. None of the fixes changes a conclusion. One finding goes beyond the brief: to c = 600, the towers at U use
+**no** open clause of SG (sec. 5.3). So the only open analytic input to (LB) at U, beyond the background inputs, is
+the unit-level base.
+
+## 1. Theorem FD-SG (LAP sec. 8.5)
+
+### 1.1 Ford: the four boundary formulas [proved]
+
+Reading of Lemma 4.1 (`annals_fd.py`, L23 REPORT sec. 9.1): g = ⌈p x1 x2 / q⌉ on [0,q]^2 \ [2,q-2]^2; rules
+g(x + v) = g(x) + a·x + b for (v, a, b) = ((0,-q), (-p,0), 0), ((q,q1), (p1,p), q1 p), ((-q,q2), (p2,-p), -q p2).
+I re-derived each formula from these, branch by branch:
+- B(t) = g(t,-1): rule (0,-q) at (t, q-1) gives g(t,q-1) - pt = pt - ⌊pt/q⌋ - pt. Valid for all 0 <= t <= q.
+- L(t) = g(-1,t):
+  - for t <= q2, the inverse of (q,q1) from (q-1, t+q1) gives p1 - ⌊(pt + p q1)/q⌋, and p q1 = p1 q - 1 turns it into
+    -⌊(pt-1)/q⌋;
+  - for t >= q2, rule (-q,q2) from (q-1, t-q2) gives the same expression after p q2 = p2 q + 1.
+- U(t) = g(t,q+1) = g(t,1) + pt = pt + ⌈pt/q⌉.
+- R(t) = g(q+1,t):
+  - for t >= q1, rule (q,q1) from (1, t-q1): ⌈(pt - p1 q + 1)/q⌉ + p1 + pt = pt + ⌈(pt+1)/q⌉;
+  - for t <= q1, the inverse of (-q,q2) from (1, t+q2) gives the same.
+- Every source point lies in the outer two layers (rows/columns 1 and q-1), where the ceiling formula applies.
+- For q = 1 (g = x1(x1-1)/2 + p x1 x2) the four formulas hold at t ∈ {0, 1}, which is all they are used for. Outside
+  [0,q], B and U are off by x1(x1-1)/2. Harmless, but "hold for q = 1" should say "for 0 <= t <= 1".
+
+### 1.2 Ford: the Bezout steps and the eight values [proved]
+- ⌊p1 - 1/q⌋ = ⌊p1 - 2/q⌋ = p1 - 1 and ⌈p2 + 1/q⌉ = ⌈p2 + 2/q⌉ = p2 + 1. Each needs only 0 < 2/q <= 1, i.e.
+  q >= 2. Hence q1, q2 >= 1, because q1 = 0 would force p1 q = 1.
+- Parent values: B_{p1q1}(q1) = -p1, L_{p1q1}(q1) = 1 - p1, B_{p2q2}(0) = 0, L_{p2q2}(0) = 1,
+  U_{p2q2}(q2) = p2 q2 + p2, U_{p1q1}(0) = 0, R_{p2q2}(q2) = p2 q2 + p2 + 1, R_{p1q1}(0) = 1. Each also holds when the
+  parent has q_i = 1.
+- With the placements E1 = [0,q1]^2 (g_{p1q1}), E2 = [q2,q]^2 (g_{p1q1}(x-(q2,q2)) + p2(x1+x2) - p2 q2 + 1),
+  E3 = [q1,q]x[0,q2] (g_{p2q2}(x-(q1,0)) + p1 x2) and E4 = [0,q2]x[q1,q] (g_{p2q2}(x-(0,q1)) + p1 x1), all eight
+  numbers in LAP's proof come out as printed. ε = 1 at E1|E3 and E4|E2; ε = 0 at E1|E4 and E3|E2.
+- Placements of the G_{E_i}. G_{E_i} is the parent's global odometer, moved by the Lemma 4.1 translation and affine
+  term. Its affine part is pinned by agreement with g on E_i ∩ (outer band), which contains three non-collinear points
+  for each i. `r13_fdsg.py` checks G_{E_i} = g on every vertex of E_i in the band. So the placements are forced by
+  the band formula, given that each E_i carries a parent odometer up to an affine term (Lemma 4.1 plus FD-ID for the
+  parent).
+
+### 1.3 Ford: completeness of the four seam ends [proved]
+- On the bottom side, E1 owns the squares with x1 ∈ [0, q1] and E3 those with x1 ∈ [q1, q]. The left side is E1, E4;
+  the top is E4, E2; the right is E3, E2. E2 and E4 do not reach the bottom (q2, q1 >= 1), and similarly on the other
+  sides.
+- The overlaps E1 ∩ E2 = [q2,q1]^2 (if q1 > q2) and E3 ∩ E4 = [q1,q2]^2 (if q2 > q1) lie in [1, q-1]^2, so every
+  boundary square has exactly one owner.
+- A side point has two squares; a corner has one square and cannot split.
+- So the two-subtile points of ∂T are exactly (q1,0), (0,q1), (q2,q), (q,q2), each with one exit.
+- [cert] `r13_fdsg.py`: "Ford split points" = 4 × (number of circles), and no boundary square has more than one owner.
+
+### 1.4 Diamond [proved, with R13-2 to R13-4]
+- **Piece list.** Squares of T_k (indexed by their outer corner (u, w) in a quadrant around (0, k)) satisfy
+  u, w >= 1 and u + w <= k + 1.
+  - The lower C_{k-1} piece (offset 0) contains exactly u + w <= k - 1 on the upper side.
+  - The upper piece (offset (0,2)) contains every upper-side square with u <= k - 1, including the row w = 1.
+  - So the only squares outside both diamonds are u = k, i.e. lower-left corners (k-1, k), (k-1, k-1), (-k, k),
+    (-k, k-1), as LAP states.
+  - [cert] the union of the six pieces is T_k and no unit lies in a diamond, all k <= 150.
+- **Seam ends.**
+  - The straight (two-square) boundary points of the staircase T_k are the four tip midpoints. All other boundary
+    points are outer corners (one square, two exits) or inner corners (three squares, no exit).
+  - The top and bottom tips are owned by one diamond each. The side tips (±k, k) are split between two units.
+  - The four inner corners (±(k-1), k ± 1) are split between a diamond and a unit but have no outside neighbour (R13-3).
+- **ε = 0.** I redid the computation:
+  - g(k,k) = k(k-1)/2 and g(k-1,k) = (k-1)(k-2)/2, so G_U(k+1,k) = k(k-1) - (k-1)(k-2)/2 + 1, while the rule
+    (k+1,k) from 0 gives g(k+1,k) = k(k+1)/2. Hence ε = 0.
+  - Left tip: g(-k,k) = -k(k+1)/2, g(-k+1,k) = (2 - k - k^2)/2, G_U(-k-1,k) = -k(k+1)/2 = g(-k-1,k). Hence ε = 0.
+- **The A_11 = 1 step is load-bearing.**
+  - The unit parents are (1,1) and (1,1+2i), with Hessians [[1,β],[β,0]]. This orientation comes from Lemma 4.5
+    and L23's identification (REPORT 9.6-9.7), not from the tile.
+  - A mutation of `r13_fdsg.py` that gives the units the Hessian [[0,β],[β,1]] instead yields dev = -1 at the tips
+    (ε = 1), and also breaks the corner values.
+  - So R13-4 lists this as an explicit input.
+
+### 1.5 Fixes for item 1
+- **R13-1 (transfer).**
+  - LAP proves FD-SG in the sec. 4 frame and says it is "transferred to g_C by FD-ID". But FD-ID as stated in LAP
+    sec. 2 ("up to translation and affine terms") covers only the sec. 4 orientation.
+  - Half of the FD circles in the tree are rotated, by L23's count: 448 of 898 Ford circles and 25 of 50 Diamond
+    circles in the period. For example, Diamond (12, 17+12i) has its tips at (0, ±2) with vertical exits, where the
+    relevant second difference is A_22 = 0, not A_11.
+  - The transfer needs the sec. 5 symmetry reduction: the 90° rotation [proved, L23 9.1], the shift rule
+    g_{C'} = g_C + h_w [proved, L23 9.1], and equivariance of the Def. 9.3 construction [cited, "obvious way"].
+  - It also needs the fact that ε is invariant under these. For the rotation this is immediate.
+  - For the shift, h_w has quadratic part A_{C'} - A_C, which is independent of c. So the parents shift by the same
+    h_w, every G_S shifts by h_w plus an affine term, and agreement on T(S) kills that affine term.
+  - [cert] `fdtable.py 400` runs on the sec. 9 construction, all orientations included: 254 Ford and 24 Diamond
+    circles, 40 keys, no conflict. The rerun is identical.
+- **R13-2.** The Diamond proof needs k >= 2: for k = 1 the "diamonds" are degenerate. T_1 is the Ford q = 2 tile, whose
+  top and bottom are splits with ε = 1 in the Diamond frame. It is covered by the Ford case.
+- **R13-3.** "The tips are the only two-subtile seam ends" should read "the only two-subtile points of ∂T_k with an
+  outside neighbour". The four inner corners are two-subtile points with no exit, vacuous for SG and SE (an SE tuple
+  needs y ∉ T(A)).
+- **R13-4.** List "the unit parents of T_k are (1,1), (1,1+2i) in the sec. 4 frame" as an input of the Diamond case
+  (Lemma 4.5 [cited]; L23 `annals_diamondid_sym.py` [proved]).
+- Wording: "dev changes only at Ford crosses of same-sign type, by +1" means going up the tower. Going down,
+  dev(A_j) = dev(A) - 1.
+
+### 1.6 Machine
+- `r13_fdsg.py 300 150` (log `r13_fdsg_300_150.log`) covers all 27,397 reduced p/q with 2 <= q <= 300 and the
+  Diamonds 2 <= k <= 150. It checks:
+  - rule consistency on the band, and a = A v on the generators;
+  - the closed forms B, L, U, R for every 0 <= t <= q;
+  - every placement;
+  - every boundary point, every owner, every exit.
+- Split values: as stated, for every circle.
+- One-owner values: dev = 0 at every side point and every corner (sec. 2.2).
+- Mutation tests (log `r13_fdsg_mutations.log`):
+  - drop the +1 in E2's placement: placement failures;
+  - change b on rule (q,q1): rule inconsistency;
+  - rotate the unit Hessian: tip values change.
+- Reruns: `fordse.py 300` (27,397 p/q, all eight values) and `fdtable.py 400` reproduce exactly.
+
+## 2. Transport arguments (LAP sec. 8.4)
+
+### 2.1 The transport is correct [proved]
+Let A be a piece of circle C_A, with G_A(x) = g_{C_A}(x - t) + α·x + b and T(A) = T_{C_A} + t. Put
+τF(x) := F(x - t) + α·x + b. Let S be a canonical subtile of T_{C_A}, G_S^can(z) = g_{C'}(z - t_S) + α_S·z + b_S, and
+A' the corresponding subtile of A.
+- τ(g_{C_A}) = G_A by definition.
+- τ(G_S^can) = g_{C'}(x - t - t_S) + affine is an odometer translation of g_{C'} by t + t_S. On T(A') = T(S) + t it
+  equals τ(g_{C_A}) = G_A = g.
+- G_{A'} = g_{C'}(x - t') + affine with T(A') = T_{C'} + t', so t' = t + t_S (a finite set has one translation
+  carrying it to a given translate).
+- Two odometer translations of g_{C'} with the same t differ by an affine function. This one vanishes on T(A'),
+  which contains the four corners of a square. So τ(G_S^can) = G_{A'}.
+- Hidden hypothesis, stated: the subtiles of a piece are the τ-images of the canonical subtiles of its circle (Def. 9.3
+  and Lemma 9.4 [cited]). That is how pieces are defined in LAP sec. 1 and built in `seamend.py`.
+- τ is a translation on vertex and square sets, so x ∈ ∂T(A) ⟺ x - t ∈ ∂T_{C_A}, y ∉ T(A) ⟺ y - t ∉ T_{C_A}, and the
+  ownership pattern at x is carried over.
+- dev(A) - dev(A') = G_A(y) - G_{A'}(y) = g_{C_A}(y - t) - G_S^can(y - t): the affine terms cancel. So SG for C_A at
+  (x - t, y - t, S) is literally dev(A') = dev(A).
+- SE-inh's hypotheses hold: x ∈ ∂T(A) because B's and C's squares at x are not A's, and y ∉ T(A) by definition of a
+  seam end.
+
+### 2.2 The gap (R13-5)
+- LAP 8.4 concludes "SE reduces to SG on generic tiles plus SE-cross at FD pieces". SE-inh at an FD piece A is SG's
+  one-owner clause for a Ford or Diamond tile. That is neither "SG on generic tiles" nor FD-SG, which is the split
+  clause only.
+- One exit (A owns two squares at x): L26's SG1 [proved] covers every tile, FD included (W for FD circles from Lemmas
+  4.2, 4.6 + FD-ID).
+- Corner (A owns one square, two exits):
+  - **Ford [proved here].** The corners are (0,0) ∈ E1, (q,0) ∈ E3, (0,q) ∈ E4, (q,q) ∈ E2. From sec. 1.1:
+    g(0,-1) = 0 = B_{p1q1}(0); g(-1,0) = 1 = L_{p1q1}(0); g(q,-1) = -p = B_{p2q2}(q2) - p1;
+    g(q+1,0) = 1 = R_{p2q2}(0); g(-1,q) = 1 - p = L_{p2q2}(q2) - p1; g(0,q+1) = 0 = U_{p2q2}(0);
+    g(q,q+1) = pq + p = U_{p1q1}(q1) + p2(2q+1) - p2 q2 + 1 (using pq = p q1 + p2 q + 1);
+    g(q+1,q) = pq + p + 1 = R_{p1q1}(q1) + p2(2q+1) - p2 q2 + 1.
+  - **Diamond [cert].** k <= 150 in the sec. 4 frame (`r13_fdsg.py`: every outer corner, both exits, dev = 0).
+    Sec. 9 frame, all orientations: L26 `cmp_sg_300.log`, 1,280 FD corner configurations, all (0, 0).
+  - These are closed-form statements and could be proved symbolically by L23's signature method. Not written.
+- The gap is live: in the towers at U, Ford corner one-owner steps occur 3,944 times to c = 600 (`r13_tower_600.log`).
+- **Fix:** the reduction should read "SE ⟸ SG on generic tiles (both clauses) + FD-SG (split) + SG's one-owner clause
+  at FD tiles (one exit: SG1; Ford corners: here; Diamond corners: [cert])".
+- SG's one-owner corner clause at generic tiles is open (L26 sec. 3.3). LAP 8.4 treats "SG on generic tiles" as one
+  input and does not separate it. It should, since only the split and corner clauses are open.
+
+Verdict: **PASS WITH FIXES.**
+
+## 3. Lemma F0 and corollaries (COMPARE secs. 3.1-3.3, 3.5)
+
+### 3.1 F0 step 2, by kind of piece [proved]
+- **Level-0 tiles T0 + λ** (the six neighbours included): G = g (Lemma 10.1), so u ≡ 0 and F0 reads Lap g(x) = 1 on
+  ∂(T0 + λ). That is W(C0), which rests on (M) [cert]. This case is not used at U: junction pieces are subtiles.
+- **Proper pieces, generic or FD**, c_P < c0: Lap G_P(x) = Lap g_{C_P}(x - t) = 1 by W(C_P). For FD circles, W comes
+  from Lemmas 4.2/4.6 + FD-ID (R12 F4); for generic ones, from the W induction, which uses no (LB).
+- **Unit pieces:** Lap of (1 + zr)(x1^2 - x1)/2 - zr(x2^2 - x2)/2 + zi x1 x2 is 1 everywhere.
+- Degenerate subtiles are not pieces.
+- Step 1 (a neighbour z ∉ T(P) forces a square at x outside P) puts x - t on ∂T_{C_P} in W's sense.
+- Steps 3-4 are an identity. F0 is correct.
+
+### 3.2 SE1 and SG1 [proved, with R13-6]
+- **SE1.** n_out = 1 gives dev = u_A(y) = 1 - Lap g(x). Correct.
+  - Off U + Λ, "SE-i ⟺ P_{C0}(x) ∈ {0,1}" and "SE-ii ⟺ P_{C0}(x) = 1" are [proved] equivalences. But
+    P_{C0}(x) ∈ {0, 1} at those points is a combinatorial fact that is only [cert] (c <= 300). P can be -2 (Ford
+    centres) and P is recursive, so this is not automatic.
+  - **R13-6:** relabel the summary row "SE-i, SE-ii at one-exit seam ends: [proved]" as "[proved] reduction to [cert]
+    values of P".
+- **SG1.** S owns both of T's squares at a straight boundary point, so N(x) \ T(S) = {y}, and u_S(y) = 1 - Lap g_T(x)
+  = 0 by W(C_T). Correct for every tile, FD included.
+- **Split equivalence.** At a split x ∈ ∂T with S owning one square, the exits are y and z_in, and z_in ∈ T(S'), so
+  g_T(z_in) = G_{S'}(z_in) and u_S(z_in) = G_S(z_in) - G_{S'}(z_in). F0 gives u_S(y) = -u_S(z_in). So SG-split for S
+  ⟺ G_S(z_in) = G_{S'}(z_in). Correct.
+  - Edge case: if z_in were also a vertex of S, through another square (S wrapping around a small S'), then
+    n_out = 1 and SG1 applies directly.
+  - The clause must be checked for both S and S', each with its own z_in.
+
+Verdict: **PASS WITH FIXES** (R13-6, a label only).
+
+## 4. Tower lemma and SG-unit (SG.md sec. 3)
+
+- **Tower lemma [proved].** It is the transport of sec. 2.1 applied to the tile S^m, a generic piece of curvature
+  < c, at (x, y): x ∈ ∂T(S^m) and y ∉ T(S^m) hold all the way down, since y ∉ T. Both clauses transport.
+- **Induction is well founded.** Every tower piece is a proper iterated subtile of T, so c_{S^m} <= c_S < c_T. The
+  induction is on curvature, a positive integer. The FD inputs are not inductive: they hold for all q and k.
+- **SG-unit.** dev(S) = dev(U) + Σ_steps (change). Generic steps have change 0 (tower lemma), FD split steps -ε (FD-SG),
+  FD one-owner steps 0. The last is **not** in L21's list of hypotheses ("given SG for smaller generic circles and
+  L24's FD cross table"). L21's own statistics show 23,680 + 2,288 FD single-owner steps, so they occur.
+  Fix: R13-5.
+- Sign conventions agree: L21's change "-1 at FD splits" is L24's ε = +1.
+- SG(T) ⟺ SG-unit at (x, y, S) holds for one, equivalently every, branch, given the hypotheses. Correct.
+
+Verdict: tower lemma **PASS**; reformulation **PASS WITH FIXES** (R13-5).
+
+## 5. The chain for (LB) at U
+
+### 5.1 What each step uses
+Chain: (LB) at x ⟸ dev(A) <= 1 at a one-exit piece A at x ⟸ [tower] dev(A) = dev(U_A) + N ⟸ SG(< c0), FD-SG,
+FD one-owner ⟸ ... and **base**: dev(U_A) + N <= 1.
+- (LB) ⟸ dev(A) <= 1: F0 for the piece A at x, Lap g(x) = 1 - u_A(y). Uses W(C_A) only (c_A < c0). It is an identity
+  and assumes nothing about Lap g(x).
+- **The seam-end framing is not needed for (LB).** Any piece A with x ∈ ∂T(A) and one exit y works; B and C play no
+  role. What is needed is existence of such an A:
+  - c4 = 0 junctions [proved]: four squares, three owners, each owning an arc (discs, no pinch), no fourth owner
+    (Lemma 4T). So the pattern is 2-1-1 with the two adjacent.
+  - c4 = 0 centre [proved]: k = 2 and the point reflection through x swaps T_i^+ and T_i^-. A 1 + 3 or diagonal 2 + 2
+    split would force a shared square, impossible for c4 = 0. So each half owns two adjacent squares.
+  - c4 >= 1 junctions: [cert] only. No junction carries an overlap square, and all are 2-1-1 (2,928 junctions,
+    c <= 600, `r13_ustruct_600.log`). An overlap square at a junction would not kill (LB); one would need another
+    one-exit piece.
+- Tower: SG and FD inputs for circles of curvature <= c_A < c0, and the transport. These compare G_{A^m}(y) with
+  G_{A^{m+1}}(y). No value or Laplacian of g_{C0} enters.
+- Base: dev(U_A) = G_{U_A}(y) - g(y), and g(y) = G_{U'}(y) for any unit piece U' of T0's hierarchy containing y.
+  So it is a comparison of two explicit integer quadratics at one point. It is syntactically free of Lap g.
+
+### 5.2 Is it circular? No, but it is an equivalence chain [proved]
+- No step computes or assumes Lap g_{C0} at a point of U + Λ. The only Laplacian at x is the one in F0, and that is
+  the conclusion.
+- But every proved step is an **equality**. Given them, base at x ⟺ dev(A) <= 1 ⟺ (LB) at x. With "∈ {0,1}"
+  throughout, base at x ⟺ Lap g(x) ∈ {0,1}. So at U the base **is** (LB), in other coordinates. This sharpens L26
+  sec. 5 ("at U + Λ, SE is (LB)"): the tower does not weaken the statement, it only moves it to the bottom.
+- **What the base's proof must avoid** at x ∈ U + Λ for the circle C0 being proved:
+  - (i) Lemma 1 / F0 at x for any piece containing x, at any level of the tower. For the bottom unit itself, Lemma 1
+    gives Σ_{y'}(g - G_{U_A})(y') = 1 - Lap g(x). L21's "W relation" trick (SG.md sec. 4) is exactly this, and at x
+    ∈ U it is circular.
+  - (ii) Lemma 10.3, (LB), R3 or the K3 face for C0.
+  - (iii) SE or SE-i at any seam end located at a point of U + Λ for C0. These are equivalent to (ii) there.
+  - (iv) The (J) corollary, unless F at those pairs is proved without Lap g(x). F's covered-edge clause is about values
+    and is fine in principle, but it is [cert] only.
+  - (v) SG(C0), if SG(C0) is to be proved after Lemma 10.3(C0). It is not needed: the tower uses SG only below C0.
+- **Allowed:**
+  - the Def. 9.3 placements (slopes, translations, glue constants);
+  - Lemma 10.1;
+  - Lap g off U + Λ (W, K2, restriction, IH);
+  - MT0 for C0 (it gives dev >= 0, the other direction);
+  - the Mass-Lemma sum Σ_U (Lap g - P) = 0, combined with independent information at the other points of U.
+- Order at each curvature: (LB)(C0), then Lemma 10.3(C0), then SG(C0) and SE(C0) for later steps. This is well
+  founded, because (LB)(C0) needs SG only for c < c0.
+
+### 5.3 New data: the towers at U use no open SG clause [cert]
+`r13_tower.py 600` follows every branch of the one-exit piece's tower at every point of U: 840 generic circles, 3,576
+tuples, 7,152 branches. Steps used:
+
+| step | count | status of the clause |
+|---|---|---|
+| generic, one-owner, 1 exit | 2,432 | [proved] SG1 |
+| Diamond, one-owner, 1 exit | 1,048 | [proved] SG1 |
+| Ford, one-owner, 1 exit | 216 | [proved] SG1 |
+| Ford, one-owner, 2 exits (corner) | 3,944 | [proved] sec. 2.2 |
+| Ford, split | 7,152 (change -1 every time, i.e. ε = 1: same-sign ends by FD-SG) | [proved] FD-SG |
+| generic split, generic corner, Diamond corner, Diamond split | **0** | (open / [cert]) |
+
+- Every branch has exactly **one** same-sign Ford cross, and dev(U_A) = 0 at its bottom unit.
+- F0 (dev(A) = 1 - Lap g(x)) holds at all tuples, and dev(A) = 1.
+- So, to c = 600, (LB) at U needs from SG only the clauses proved above. The open SG clauses (generic split, generic
+  corner) matter for SE elsewhere, not for (LB).
+- Whether U-towers avoid those clauses for every c is itself unproved. It is an alternative to proving SG.
+
+### 5.4 What remains open for (LB), as statements
+Background inputs, unchanged: W via (M) [cert; (S2) open], FD-ID and the sec. 5 symmetry transfer (R13-1), FD base,
+Lemma 4T, Mass Lemma. K2 is needed for the sec. 6.1 counting theorem, not for (LB).
+
+- **(O1) Unit-level base at U.** For every generic C0, every x ∈ U, the one-exit piece A at x with exit y, and one
+  branch A = A^0 ⊃ ... ⊃ U_A of A's tower at x with N same-sign Ford crosses:
+  G_{U_A}(y) - g_{C0}(y) <= 1 - N. Equivalently, with U' a unit piece of T0 containing x and y:
+  G_{U_A}(y) - G_{U'}(y) <= 1 - N.
+  - [cert] c <= 600: N = 1 and G_{U_A}(y) = g(y) on every branch.
+  - It must be proved under the restrictions of sec. 5.2.
+- **(O2) Tower clauses.** Either:
+  - (O2a) SG for generic circles c < c0, split clause (G_S(z_in) = G_{S'}(z_in)) and one-owner corner clause, plus
+    the Diamond one-owner corner clause; or
+  - (O2b) U-towers meet only one-exit one-owner steps, Ford corner steps and Ford split steps.
+  Both are [cert] (O2a: c <= 300, L26/L21; O2b: c <= 600, here).
+- **(O3) One-exit piece at c4 >= 1 junctions:** no overlap square at a junction (2-1-1). [cert] c <= 600.
+
+## 6. SG-unit vs L24's unit-level base vs L26's residual signs (optional item)
+
+They are not the same statement.
+- **L21's SG-unit(T, x, y, S)** lives at SG configurations: x ∈ ∂T of a generic tile, y outside T. It is an exact
+  value, G_U(y) - g_T(y) = -N. Given the tower hypotheses, it is equivalent to SG(T) at that configuration.
+- **L26's (a) corner sign** at SG corners is equivalent to SG's corner clause (F0 gives u(y1) + u(y2) = 0). **(b)**
+  G_S(z_in) <= G_{S'}(z_in) at split ends is equivalent to the split clause given MT0's half u_S(z_in) >= 0.
+  - So {(a) at SG corners, (b)} and SG-unit are two normal forms of the same content, SG(T) at two-exit points.
+  - L26's form is a sign at the top level (needs MT0 for (b)). L21's form is an exact value at the bottom (needs
+    SG(< c), FD-SG, FD one-owner).
+- L26's (a) at SE two-exit points is (LS), which belongs to SE, not SG.
+- **L24's unit-level base** lives at SE configurations (seam end of a piece P, A across it). It allows two values,
+  dev(U_A) + N ∈ {0, 1}, and is equivalent to SE-i given the tower.
+  - At one-exit points off U + Λ it is implied by the known values of P.
+  - At two-exit points it follows from (LS) plus those values.
+  - At U it is (LB) together with R2 (sec. 5.2).
+  - SG-unit does not imply it, nor conversely: different configurations, and an exact value vs a range.
+- **For (LB)**, only L24's base at the one-exit tuples of U is needed (O1), together with the tower clauses (O2). To
+  c = 600 the latter need none of the open SG content (sec. 5.3). So SG-unit and L26's signs are not on the critical
+  path for (LB); they are on the path for SE and F.
+
+## 7. Fix list
+
+| id | where | fix |
+|---|---|---|
+| R13-1 | LAP 8.5 | FD-SG's transfer to the tree needs the sec. 5 symmetry reduction (rotation, shift, equivariance [cited]) and ε's invariance, not FD-ID alone; [cert] fdtable 400 covers all orientations |
+| R13-2 | LAP 8.5 Diamond | require k >= 2 (k = 1 is Ford q = 2) |
+| R13-3 | LAP 8.5 Diamond | "only two-subtile seam ends **with an outside neighbour**"; four inner corners are exit-free splits |
+| R13-4 | LAP 8.5 Diamond | list the unit-parent orientation ((A_U)_11 = 1) as an input; it is load-bearing |
+| R13-5 | LAP 8.4, 8.5 "What is left"; SG.md sec. 3 | add SG's one-owner clause at FD tiles to the hypotheses: one exit [proved, SG1]; Ford corners [proved, sec. 2.2]; Diamond corners [cert] |
+| R13-6 | COMPARE sec. 0, 3.2 | SE1 off U + Λ: "[proved] reduction to [cert] values of P_{C0}", not "[proved]" |
+| nit | LAP 8.5 | "four formulas also hold for q = 1": for 0 <= t <= 1 |
+| nit | LAP 8.5 | direction of "+1" (up the tower) |
