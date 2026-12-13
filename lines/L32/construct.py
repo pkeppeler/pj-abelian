@@ -13,6 +13,7 @@ import numpy as np
 
 DATA = sys.argv[1]; WS = [int(w) for w in sys.argv[2:]]
 RHS_CAP = 3
+MAXW = [0]
 
 def lattice(A):
     a, b, c = A
@@ -72,8 +73,11 @@ def phases(A, T):
         seen |= orb; classes.append(bb)
     return classes
 
-def solve(A, T, beta, gamma, cap=10 ** 6):
+def solve(A, T, beta, gamma, cap=None):
+    # divergence cap 20*det + 100 (deviation from PREREG's 10^6, for speed; converged solutions report max w, which
+    # stays far below the cap -- logged as MAXW)
     a, b, c = A; tr = a + b; rhs = RHS_CAP - tr
+    if cap is None: cap = 20 * T.det + 100
     Q = [a * x * x / 2 + c * x * y + b * y * y / 2 + beta[0] * x + beta[1] * y + gamma for x, y in T.pts]
     for (x, y) in T.pts[:3]:
         for v in (T.v1, T.v2):
@@ -89,6 +93,7 @@ def solve(A, T, beta, gamma, cap=10 ** 6):
                 w[i] = f[i] + math.ceil(need - f[i]); changed = True
                 if w[i] > cap: return None
         if not changed: break
+    MAXW[0] = max(MAXW[0], max(w))
     E = np.zeros((T.sg, T.sg), dtype=np.int64); E[:] = -99
     for i, (x, y) in enumerate(T.pts):
         e = tr + sum(w[j] for j in T.nb[i]) - 4 * w[i]; assert e.denominator == 1
@@ -200,6 +205,7 @@ def main():
             if rs_k:
                 cells = sum(r["cells_owned"] for r in rs_k)
                 rep("W=%d %s: %d/%d constructed; cells %d/%d (%.3f%% of patch cells constructed)" % (W, kind, okn, len(rs_k), cells_ok, cells, 100 * cells_ok / tot[W]))
+    rep("max w over all converged solutions: %s (cap 20*det+100)" % MAXW[0])
     rep("# done")
 
 if __name__ == "__main__":
