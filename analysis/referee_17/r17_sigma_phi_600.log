@@ -1,0 +1,4 @@
+('T-sign swap only (mutant)', 'fails') 210
+('phi', '12 single-vertex faces') 210
+('sigma o phi', '12 single-vertex faces') 210
+# RESULT PASS

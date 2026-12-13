@@ -1,0 +1,11 @@
+C5 K = T1+ T1- T2+ T2- T3+                      connected True, complement connected True, left-out tile adjacent True  PASS
+C5 K = T1+ T1- T2+ T2- T3-                      connected True, complement connected True, left-out tile adjacent True  PASS
+C5 K = T1+ T1- T2+ T3+ T3-                      connected True, complement connected True, left-out tile adjacent True  PASS
+C5 K = T1+ T1- T2- T3+ T3-                      connected True, complement connected True, left-out tile adjacent True  PASS
+C5 K = T1+ T2+ T2- T3+ T3-                      connected True, complement connected True, left-out tile adjacent True  PASS
+C5 K = T1- T2+ T2- T3+ T3-                      connected True, complement connected True, left-out tile adjacent True  PASS
+C5 K = T1+ T1- T2+ T2- T3+ T3-                  connected True, complement connected True, left-out tile adjacent True  PASS
+MUT SYM (v_0j -> v_0k in R^1, R^3) accepted: False (expected False)
+MUT RING (spurious edge T1+ - T3-@(2,0) added) accepted: False (expected False)
+MUT RING (R10 placement shifted by v_01) accepted: False (expected False)
+# RESULT PASS
