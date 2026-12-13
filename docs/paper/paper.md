@@ -207,9 +207,9 @@ denominator 3). Our repairs prove:
   Lemma 4.2 of [LPS-Ann] [proved here, given cited X; refereed];
 - (A2) for every other circle, given cited [LPS-Ann] inputs that include the lower half of the Lemma 10.3 pattern
   [proved here, given cited X; refereed];
-- (A1) and the lower half of Lemma 10.3 for every circle, given (N1) and the finite check (DF-a) (together they give
+- (A1) and the lower half of Lemma 10.3 for every circle, given (N1) (which, with the recently proved (DF-a), gives
   the Ford gap (DF)), (EF) in its generic direction, (W2), the cited tiling lemma [LPS-Ann, Lemma 7.3], which is
-  being re-proved, and recent proofs of (U'), (SS), (LE) and (DS) that are still under referee audit; (PA_1) is
+  being re-proved, and recent proofs of (U'), (SS), (LE), (DS), (DF-a) and (M) that are still under referee audit; (PA_1) is
   needed only if the second proof of (U') fails audit (rows 27-31).
 
 Both (A1) and the needed half of Lemma 10.3 are computer-certified for every circle of curvature at most 1500 by
@@ -259,7 +259,7 @@ re-proving; **[open]**; **[measured]** numerical only. "Ref." names the Claude r
 | 26 | Lemma 10.3 pattern (both halves) for every circle: repair by induction over circles | [proved here, given rows 27-31 and cited Annals statements]; no analytic step open (R13); ref. R12, R13, R14 | `lines/L24/LAP.md`, `lines/L25/CHAINS.md`, `lines/L26/DF.md`, `lines/L21/JC.md`, `lines/L27/CH.md` |
 | 27 | (U') unit squares along a unit-parent seam form one chain | two proofs: L27 (b3b4bc8) [proved here, given (PA_1)], **R14: PASS WITH FIX** (the unit diagonal must be stated invariantly, $\delta=\pm v(U,C_i)$); (PA_1) [computer-certified: 360/360, $c\le300$]. L25 Lemma U [proved here, given cited Annals 9.7, 9.8], no (PA_1), needs 9.8's cross-pair argument at $c_i=1$ with the circle-correct diagonal edges; under referee audit. (PA_1) is needed only if Lemma U fails. (U') itself [computer-certified: `lines/L25/u_check.py`, $c\le1500$] | `lines/L27`, `lines/L25/CHAINS.md`, R14 sec. 14 |
 | 28 | (M) chain form at every web point; K2 (covering chains at $k=2$ points) | (M) [proved here, given cited Annals statements], no open input (L25); K2 [proved here, given cited Annals statements] except the SPLIT steps at Ford pieces, which are exactly (DF) (row 29); reruns: 459,792 web points and 135,032 K2 points to $c\le1500$ | `lines/L25/CHAINS.md` |
-| 29 | (DF) the Ford gap of DIAG | **[open]**. (DF) = (DF-a) + (DF-b). (DF-a): the Ford corner-only patterns DIAG uses satisfy their L/S identity, a finite symbolic check, in progress (L26). (DF-b): (CC') $\Leftrightarrow$ (N1), proved (DF-N) given its inputs; (N1) [open], [computer-certified: $c\le1500$], proof in progress (L24). (CJ), an alternative route to (CC'), is not load-bearing (L26 8112b35) | `lines/L25/CHAINS.md`, `lines/L26/DF.md` |
+| 29 | (DF) the Ford gap of DIAG | (DF) = (DF-a) + (DF-b). (DF-a) [proved here, given the cited completeness of the corner-pattern list (Ford case of T6 / L23 10.13)] (L26 ea84765/94f93e9, `lines/L26/DFA.md`): at $c>4$ every corner-only Ford S-pattern is one of 8 noREL patterns, which are exactly the (DF-b) configurations, so (DF-a) is vacuous there; $c=4$ is a finite exhaustive check; not yet refereed. (DF-b): (CC') $\Leftrightarrow$ (N1), proved (DF-N) given its inputs; **(N1) [open]**, [computer-certified: $c\le1500$], proof in progress (L24). (CJ), an alternative route to (CC'), is not load-bearing (L26 8112b35) | `lines/L25/CHAINS.md`, `lines/L26/DF.md`, `lines/L26/DFA.md` |
 | 30 | (SS) every Ford corner configuration is same-sign; (LE); (DS) Diamond seams meet the boundary only at triple points | [proved here] by L24 (symbolic, sympy + z3; $c=4$ by finite certificate; ef74c88, 784201a/48405db, 0a5086d); clean reruns identical; **under referee audit (R15)**; earlier [computer-certified: 58,464/58,464 (SS), 40/40 (DS)] | `lines/L24`, `lines/L26/DF.md` status block |
 | 31 | (EF) in the X-generic direction; (W2); Diamond DIAG steps; Lemma 6.1 (EDGE form) on real tiles; slope step of L23 10.11 | (EF) [open]: reduced to (F1-base) [computer-certified: 496/496], proof in progress (L21). (W2) (used for JC's Diamond exclusion) [open], [computer-certified: 2304/2304, 104/104, $c\le300$]; the natural induction is false, a route via arc ends is being tried (L27). Diamond DIAG steps [proved here] via L23 REPORT 10.12 (L25 eed45f9). Lemma 6.1 EDGE on real tiles [computer-certified: $c\le1500$]. The $1-i$ slope step in L23 10.11 [computer-certified] only (R14 sec. 14) | `lines/L21/JC.md`, `lines/L27`, ISSUES F6 |
 | 32 | LPS-Ann Lemma 7.3 (T6) | [cited]; proof checked line by line, correct with fixable gaps; scope misses Ford circles with a unit parent, now [proved here] for those; full re-proof [open, in progress] | `lines/L23/REPORT.md` 11 |
@@ -717,9 +717,9 @@ to $O(1)$-cell defects (line L6).
 
 ## 6. Open problems
 
-1. **Finish the repair of [LPS-Ann, Lemma 10.3].** Prove (N1) and carry out the finite check (DF-a)
-   (row 29), prove (EF) in its generic direction and (W2) (row 31), and finish the referee audits of the new proofs
-   of (U'), (SS), (LE) and (DS) (rows 27, 30); (PA_1) only if the second proof of (U') fails.
+1. **Finish the repair of [LPS-Ann, Lemma 10.3].** Prove (N1) (row 29), prove (EF) in its generic
+   direction and (W2) (row 31), and finish the referee audits of the new proofs of (U'), (SS), (LE), (DS), (DF-a)
+   and (M) (rows 27-30); (PA_1) only if the second proof of (U') fails.
 2. **Re-prove [LPS-Ann, Lemma 7.3]** without citing it, including a proof of the EDGE form of Lemma 6.1
    (Appendix A.7).
 3. **Derive the structural hypotheses.** The derivation in Section 3 rests on S1-S5. The proof avoids them by
@@ -792,9 +792,9 @@ $c=28$, $w=49+20i$, $x=(0,0)$; $c=52$, $w=97+28i$, $x=(0,4)$; $c=33$, $w=49+36i$
 
 *Repair.* An induction over circles with chain statements (`lines/L24/LAP.md`, `lines/L25/CHAINS.md`,
 `lines/L26/DF.md`, `lines/L21/JC.md`, `lines/L27/CH.md`). Referee 12: no FAIL; referee 13: PASS WITH FIXES and no
-analytic statement open; referee 14: several components PASS. **Open:** (N1), (DF-a), (EF) in its generic direction and (W2)
-(status table rows 29, 31); (M) is proved with no open input; the new proofs of (U'), (SS), (LE) and (DS) await referee
-audit. The statement of Lemma 10.3 itself is certified for every circle with
+analytic statement open; referee 14: several components PASS. **Open:** (N1), (EF) in its generic direction and (W2)
+(status table rows 29, 31); (M) is proved with no open input; the new proofs of (U'), (SS), (LE), (DS), (DF-a) and
+(M) await referee audit. The statement of Lemma 10.3 itself is certified for every circle with
 $c\le1500$ by three independent implementations.
 
 ### A.3 The clause "$\Delta=1$ on the web" (via the "Moreover" clause (M) of Lemma 9.8)
@@ -909,8 +909,8 @@ Sec. 2.2, $A^-$ should read $A-(\operatorname{tr}A-2)I$; the Ford formula in Sec
   a clean copy by the orchestrator with an identical log, and audited by referee 3b, who also checked that
   mutated (false) inequalities are rejected. The $c(W)$ table and the Annals checks are certificates of the same kind
   but not in Lean; their checks run inside the producing programs.
-- **Lean.** Lean 4 with Mathlib (pinned toolchain v4.21.0): about 810 theorems and lemmas in the default target (808
-  according to `lines/L8/STATUS.md`; the current axiom-check file lists 814) plus 3513 generated certificate
+- **Lean.** Lean 4 with Mathlib (pinned toolchain v4.21.0): over 800 theorems and lemmas in the default target (808
+  according to `lines/L8/STATUS.md`, which is being regenerated; the current axiom-check file lists 814) plus 3513 generated certificate
   instances, with only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), no `sorry`, no
   `native_decide`, checked by CI. Scope: the switch-height theorem and the identity characterisation (no
   hypotheses); the seam algebra (with the seam laws as hypotheses); the centre closure for the construction; the

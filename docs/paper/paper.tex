@@ -431,12 +431,13 @@ stated at denominator 3). Our repairs prove:
   include the lower half of the Lemma 10.3 pattern {[}proved here, given
   cited X; refereed{]};
 \item
-  (A1) and the lower half of Lemma 10.3 for every circle, given (N1) and
-  the finite check (DF-a) (together they give the Ford gap (DF)), (EF)
-  in its generic direction, (W2), the cited tiling lemma {[}LPS-Ann,
-  Lemma 7.3{]}, which is being re-proved, and recent proofs of (U'),
-  (SS), (LE) and (DS) that are still under referee audit; (PA\_1) is
-  needed only if the second proof of (U') fails audit (rows 27-31).
+  (A1) and the lower half of Lemma 10.3 for every circle, given (N1)
+  (which, with the recently proved (DF-a), gives the Ford gap (DF)),
+  (EF) in its generic direction, (W2), the cited tiling lemma
+  {[}LPS-Ann, Lemma 7.3{]}, which is being re-proved, and recent proofs
+  of (U'), (SS), (LE), (DS), (DF-a) and (M) that are still under referee
+  audit; (PA\_1) is needed only if the second proof of (U') fails audit
+  (rows 27-31).
 \end{itemize}
 
 Both (A1) and the needed half of Lemma 10.3 are computer-certified for
@@ -588,13 +589,17 @@ input (L25); K2 {[}proved here, given cited Annals statements{]} except
 the SPLIT steps at Ford pieces, which are exactly (DF) (row 29); reruns:
 459,792 web points and 135,032 K2 points to \(c\le1500\) &
 \texttt{lines/L25/CHAINS.md} \\
-29 & (DF) the Ford gap of DIAG & \textbf{{[}open{]}}. (DF) = (DF-a) +
-(DF-b). (DF-a): the Ford corner-only patterns DIAG uses satisfy their
-L/S identity, a finite symbolic check, in progress (L26). (DF-b): (CC')
-\(\Leftrightarrow\) (N1), proved (DF-N) given its inputs; (N1)
-{[}open{]}, {[}computer-certified: \(c\le1500\){]}, proof in progress
-(L24). (CJ), an alternative route to (CC'), is not load-bearing (L26
-8112b35) & \texttt{lines/L25/CHAINS.md}, \texttt{lines/L26/DF.md} \\
+29 & (DF) the Ford gap of DIAG & (DF) = (DF-a) + (DF-b). (DF-a)
+{[}proved here, given the cited completeness of the corner-pattern list
+(Ford case of T6 / L23 10.13){]} (L26 ea84765/94f93e9,
+\texttt{lines/L26/DFA.md}): at \(c>4\) every corner-only Ford S-pattern
+is one of 8 noREL patterns, which are exactly the (DF-b) configurations,
+so (DF-a) is vacuous there; \(c=4\) is a finite exhaustive check; not
+yet refereed. (DF-b): (CC') \(\Leftrightarrow\) (N1), proved (DF-N)
+given its inputs; \textbf{(N1) {[}open{]}}, {[}computer-certified:
+\(c\le1500\){]}, proof in progress (L24). (CJ), an alternative route to
+(CC'), is not load-bearing (L26 8112b35) & \texttt{lines/L25/CHAINS.md},
+\texttt{lines/L26/DF.md}, \texttt{lines/L26/DFA.md} \\
 30 & (SS) every Ford corner configuration is same-sign; (LE); (DS)
 Diamond seams meet the boundary only at triple points & {[}proved
 here{]} by L24 (symbolic, sympy + z3; \(c=4\) by finite certificate;
@@ -1438,10 +1443,10 @@ reconstruction from the model alone matches the verified identity at
 \tightlist
 \item
   \textbf{Finish the repair of {[}LPS-Ann, Lemma 10.3{]}.} Prove (N1)
-  and carry out the finite check (DF-a) (row 29), prove (EF) in its
-  generic direction and (W2) (row 31), and finish the referee audits of
-  the new proofs of (U'), (SS), (LE) and (DS) (rows 27, 30); (PA\_1)
-  only if the second proof of (U') fails.
+  (row 29), prove (EF) in its generic direction and (W2) (row 31), and
+  finish the referee audits of the new proofs of (U'), (SS), (LE), (DS),
+  (DF-a) and (M) (rows 27-30); (PA\_1) only if the second proof of (U')
+  fails.
 \item
   \textbf{Re-prove {[}LPS-Ann, Lemma 7.3{]}} without citing it,
   including a proof of the EDGE form of Lemma 6.1 (Appendix A.7).
@@ -1564,10 +1569,10 @@ interior. Proof of 10.3: \(c=28\), \(w=49+20i\), \(x=(0,0)\); \(c=52\),
 \texttt{lines/L26/DF.md}, \texttt{lines/L21/JC.md},
 \texttt{lines/L27/CH.md}). Referee 12: no FAIL; referee 13: PASS WITH
 FIXES and no analytic statement open; referee 14: several components
-PASS. \textbf{Open:} (N1), (DF-a), (EF) in its generic direction and
-(W2) (status table rows 29, 31); (M) is proved with no open input; the
-new proofs of (U'), (SS), (LE) and (DS) await referee audit. The
-statement of Lemma 10.3 itself is certified for every circle with
+PASS. \textbf{Open:} (N1), (EF) in its generic direction and (W2)
+(status table rows 29, 31); (M) is proved with no open input; the new
+proofs of (U'), (SS), (LE), (DS), (DF-a) and (M) await referee audit.
+The statement of Lemma 10.3 itself is certified for every circle with
 \(c\le1500\) by three independent implementations.
 
 \hypertarget{a.3-the-clause-delta1-on-the-web-via-the-moreover-clause-m-of-lemma-9.8}{%
@@ -1753,18 +1758,19 @@ produced}\label{appendix-b.-how-this-work-was-produced}}
   the same kind but not in Lean; their checks run inside the producing
   programs.
 \item
-  \textbf{Lean.} Lean 4 with Mathlib (pinned toolchain v4.21.0): about
-  810 theorems and lemmas in the default target (808 according to
-  \texttt{lines/L8/STATUS.md}; the current axiom-check file lists 814)
-  plus 3513 generated certificate instances, with only the standard
-  axioms (\texttt{propext}, \texttt{Classical.choice},
-  \texttt{Quot.sound}), no \texttt{sorry}, no \texttt{native\_decide},
-  checked by CI. Scope: the switch-height theorem and the identity
-  characterisation (no hypotheses); the seam algebra (with the seam laws
-  as hypotheses); the centre closure for the construction; the hexagon,
-  chord-rule and \(\Lambda_Y\) lemmas; one certificate (Lemma WZ) and
-  test instances of others. Not in Lean: the analytic core (Steps B-D),
-  the topology, most certificates, and the Annals repair.
+  \textbf{Lean.} Lean 4 with Mathlib (pinned toolchain v4.21.0): over
+  800 theorems and lemmas in the default target (808 according to
+  \texttt{lines/L8/STATUS.md}, which is being regenerated; the current
+  axiom-check file lists 814) plus 3513 generated certificate instances,
+  with only the standard axioms (\texttt{propext},
+  \texttt{Classical.choice}, \texttt{Quot.sound}), no \texttt{sorry}, no
+  \texttt{native\_decide}, checked by CI. Scope: the switch-height
+  theorem and the identity characterisation (no hypotheses); the seam
+  algebra (with the seam laws as hypotheses); the centre closure for the
+  construction; the hexagon, chord-rule and \(\Lambda_Y\) lemmas; one
+  certificate (Lemma WZ) and test instances of others. Not in Lean: the
+  analytic core (Steps B-D), the topology, most certificates, and the
+  Annals repair.
 \item
   \textbf{Numerics.} Identities are verified by a checker independent of
   how they were computed (Section 5.1). Fits are plain least squares;
