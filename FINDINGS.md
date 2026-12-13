@@ -4,6 +4,39 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:37Z (L13 5e86c5b + ad774f6, merged; referee 5 pending): Annals maximality proof has a gap (claimed); trust-base downgrade
+
+**What L13 claims** (lines/L13/C1a_followup.md):
+- **The Claim inside Annals Prop. 4.3 is false as stated.** That Claim is the induction in the Ford-circle maximality proof. Counterexample at p/q = 1/3:
+  - Y = {(2,2), (3,2), (3,3), (2,3)}.
+  - Lap g(2,2) = -2 and Lap 1_Y(2,2) = -2, so the difference is 0, not > 1.
+  - Case 4 of the proof applies the induction to Y n E_2, which breaks the Claim's own "meets at most one E_i" hypothesis.
+  - 859 such configurations exist for q < 22. The natural L-corner repair fails.
+- **Lemma 10.5 (all circles) uses the same induction**, with Ford/Diamond base cases. So the published proof of (a2) has a gap for every circle of the band packing. Here (a2) means m(C) is not in int Gamma, i.e. maximality.
+- **A new tile-free exact certificate**, using only Annals Lemma 4.4 (complete) and a short reduction lemma, certifies (a1) and (a2) for:
+  - all 1260 Ford circles with q <= 64;
+  - all 51 gasket circles of curvature <= 150, modulo symmetries (154 exist up to curvature 300).
+  - Finitely many circles do not suffice: D^2 u in dGamma is needed almost everywhere.
+
+**Checked by the orchestrator:**
+- The q = 3 arithmetic from g = ceil(x1 x2/3) (analysis/l13_orch/q3check.py): Lap g(2,2) = -2, Lap 1_Y(2,2) = -2, difference 0. Lap g on [0,3]^2 is in [-2, 1].
+- gasket_circles.py 300 rerun from a clean `git archive ad774f6`: log identical (154 circles, none tangent to a line).
+- odometer_cert_general.py 150 rerun from a clean archive: log identical, PASS 51/51, exit 0, 253 s.
+- **NOT checked:** the quote against the Annals text (arXiv is blocked in my environment). Referee 5 is auditing that, plus the reduction lemma and the certificate code.
+
+**Consequences, if confirmed:**
+- **Trust base downgraded.** Row C1(a)(a2) goes from "cited" to "published proof has a gap; certified for finitely many circles".
+- The **upper bound** h_inf <= h (switch ratio <= 2h) uses only existence (a1) and is unaffected. Annals secs. 5-9 and 10.1-10.4 are not touched by this flaw, though they have not been line-checked.
+- The **lower bound** h_inf >= h rests on (a2) for all circles. It is now conditional on a statement whose published proof has a gap. The statement is believed true and agrees with every certified case.
+- Unconditional fallback, already in PROOF.md sec. 5: the LPS-free bound liminf c(W)/W >= h_L, h_L ~ 0.6708 [num, not certified], modulo C2.
+
+**Actions:**
+- Referee 5 (session_01Vp5YgUd4WMmcHLC34sqRhM, full network): line-check against the paper, all versions and any errata; audit the reduction lemma and the code; attempt a repair, time-boxed.
+- L13, route A: a correct proof of interior finite rigidity (Ford circles first), with every candidate lemma tested exhaustively for q < 30 first.
+- L9, route B: make the lower bound depend on (a2) for finitely many circles only, via a limiting argument (w_K built from circles certified up to K, error -> 0).
+- Referee 4: scope unchanged; C1a_followup goes to referee 5.
+- Contacting Levine, Pegden and Smart is the user's decision. Not done.
+
 ## 2026-12-13 14:23Z (orchestrator): correction and Kaiser's definitions
 
 - **Correction.** 1 - 1/tau = 0.4168436, not 0.41686 as I wrote in the librarian-sweep entry and told the user, nor "0.4169". Fixed above. L17 caught it. Measured: 0.41708 at W = 4800.

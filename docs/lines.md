@@ -18,20 +18,21 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | M1 done (0a1553b merged, CI 49118048172): reflective checker core; M2 leaves ~0.5 s each (50x); M3 faithfulness in progress |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | DONE (b75f2bf merged): PROOF.md "complete; refereed (3a, 3b); all findings closed", trust base sec. 0.1 |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | reopened: route B, lower bound from finitely many certified circles (lower_bound_finitary.md) |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
 | R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0 + follow-up f20a996, merged): no class A; B1-B3, C1-C5 closed (L10 d2f1c69, L9 dc9eec2) |
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | DONE (e560ee2, 411fd6e; degenerate fans 0853b6f, merged): FI-Y B fixed by run (1210 rel.), FII-Y no issue |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | librarian, full network: SWEEP.md 8362265 merged; requests routed via orchestrator (its brief forbids direct contact; push only to its own branch) |
-| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | tasks 1-5 done (fd397f2, 4e8f328 merged; reruns identical); follow-up: C1(a) all Ford circles + gasket risk; referee 4 auditing |
+| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | C1(a) follow-up merged (ad774f6; reruns identical): claims Annals maximality proof has a gap (q=3 counterexample), tile-free certs Ford q<=64 + 51 gasket; now route A (repair interior rigidity) |
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | continuum-seeded exact generator (running) |
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | exact patch structure (patterns, integer data, defect lines) (running) |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d merged): c(W) certified to ~1460; exact rule c = f(axis Y0 moment) (orch-checked 141/141); predictions pre-registered (3762434); O(1) bound reduced to pointwise rate (N1) |
 | L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | M1+M2 done (53a5836 merged): construction, exact decoupling, rates derived; theorem needs certs (rho_m special ratios); continuing |
 | L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | M1 done (03244df merged): fill resolved to ~3 periods; residue ~17% median; 3-way kink sub-patches; parent integer data nearly determine fill; locality scan running |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | running: adversarial audit of L13 Theorem F (C^{1,1} fill; replaces C1(d),(e),(f)) |
+| R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | running: audit of L13 C1a_followup (counterexample vs Annals text, reduction lemma, certificate code, repair attempt) |
 
 ---
 
