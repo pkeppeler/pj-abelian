@@ -5,6 +5,8 @@
    ('A kind', 'g', 'Y_D depth below A', 3) 32
    ('A kind', 'g', 'Y_D depth below A', None) 6896
    ('A_j is a tower piece', True) 24816
+   ('DIAMOND-centred terminal, A_n = Ford c=4', 'T4', 's%2', 1, 'split', 'same-sign') 128
+   ('DIAMOND-centred terminal, A_n = Ford c=4', 'T5', 's%2', 0, 'split', 'same-sign') 1584
    ('FORD split signs same', True) 8832
    ('FORD terminal: A_n kind', 'F', 'A_n is base A', False, 'T4', 's%2', 1, 'A-squares in', 'two pieces (split)') 2368
    ('FORD terminal: A_n kind', 'F', 'A_n is base A', False, 'T5', 's%2', 0, 'A-squares in', 'two pieces (split)') 3664
@@ -157,4 +159,5 @@ GATE every E2 exit a pole True
 GATE Y_D always reached True
 GATE no even-s T4 / overlap-adjacent row (and rows witnessed) True
 GATE tower walk: A_j always a tower piece True
+GATE Diamond-centred terminals with A_n = c4 Ford: witnessed, all split same-sign (11.21(b)) True
 RESULT PASS

@@ -158,3 +158,46 @@ Caveats, so as not to overclaim:
   2.45.
 - L21, as owner of (T7-g) and JC, should confirm that (P) + (B) + (EF-4) + Lemma 0 + L steps is still the complete
   list for JC. R24 is checking the same.
+
+## 6. Addendum (after L23 REPORT 11.25 / M67 and R21's ruling on 2.49, referee_22 sec. 5)
+
+Sec. 1 is left as first written, so the diff is visible. Three corrections:
+
+**A1. Step 6 at the c = 4 root (ROOT4).**
+- Of the 8,832 Ford-centred terminals, 480 have Q = a c = 4 Ford block (L23's independent trace: 8,352 + 480).
+- 11.21 (a)'s ratio cells are c > 4 only. The c = 4 case is 11.21 (d), closed by `r22_ef4_c4ford.py`. There CLAIM P and
+  the dichotomy hold, but the *other* parity gives an **opposite-sign** split (12/12), not a one-owner.
+- So the Remark after the proof is wrong at c = 4. Corrected Remark:
+  - T4 with odd s or T5 with even s gives a pole at a Diamond and a same-sign split at a Ford (c > 4: 11.21 (a);
+    c = 4: 11.21 (d));
+  - the other parities give a split tip at a Diamond, and at a Ford a one-owner (c > 4) or an opposite-sign split
+    (c = 4).
+- The conclusion of (F') is unchanged: the chain reaches only the good parity, where both cases give a same-sign split
+  with both partners.
+
+**A2. Diamond-centred terminals whose two-square member is the c = 4 Ford parent.**
+- Step 5 assumed that at a Diamond-centred terminal A_n is a Diamond (at a pole). That is not the only case.
+  - In 1,712 of the 3,472 Diamond-centred terminals to 1500, A_n is the c = 4 Ford parent of the c = 12 Diamond Q.
+    Data: `pchain_check.py 1500`, "terminal: kind of A_n F, terminal Q Diamond" = 1,712, matching L23.
+  - In the other 1,760, A_n is a Diamond.
+- In the c = 4 case A_n splits itself, and the split is the first split.
+  - L23 11.21 (b) [proved; finite]: in the touching instances of the c = 12 Diamond Q with U = the c = 4 tile, the good
+    parity gives a same-sign split (12/12) and the other an opposite-sign split (12/12). Both partners are present.
+  - The chain's terminal is at the good parity (DT2), so this is a same-sign Ford split, i.e. (F'), reached through a
+    Diamond-centred terminal.
+- Corrected step 5/6 split of cases at the terminal Q_n:
+  - Q_n Ford, any c (A_n Ford): same-sign split (11.21 (a), (d));
+  - Q_n Diamond and A_n Diamond: pole (DT1), then L24 10.4 below;
+  - Q_n Diamond and A_n the c = 4 Ford parent: same-sign split (11.21 (b)).
+- New gate in `pchain_check.py`: Diamond-centred terminals with A_n = the c = 4 Ford are witnessed, and all split
+  same-sign. 1500: T4 odd s 128, T5 even s 1,584, all same-sign. RESULT PASS (log regenerated).
+
+**A3. The transfer lemma's input at each step (R21 on 2.49).**
+- W2 10.12's transfer lemma uses the nesting of all three members, including the two non-A members. That is canonical
+  (R2) on the step's row.
+- Along a chain this is not circular. The row of step j is fixed by the face label F_j, and DT2(b) (proved; sec. 1
+  step 2 coverage) fixes the labels inductively: junction face, then T5 faces.
+- So every step's row is T4 with odd s or T5 with even s. Canonical (R2) is proved on exactly those rows, by Prop. A +
+  input (a) + Lemma B + 6.1-EDGE (R15), and that is the instance of (R2) the transfer lemma consumes.
+- Step 1 should be read with this explicit: "the transfer at step j uses canonical (R2) on step j's row, which is
+  T4-odd or T5-even by DT2(b) applied to F_j".

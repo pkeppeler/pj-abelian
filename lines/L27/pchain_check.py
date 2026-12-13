@@ -115,6 +115,13 @@ def main():
                     st[("row types used (any even-s T4 / overlap?)", any("even" in r for r in rows), any("OVERLAP" in r for r in rows))] += 1
                     tk = kindc(META[n][0])
                     st[("terminal: kind of A_n", tk, "terminal Q", term)] += 1
+                    if term == "Diamond" and kindc(META[n][0]) == "F":
+                        # Diamond-centred terminal whose two-square member is the c = 4 Ford parent (L23 11.21(b))
+                        C_, P_, t_ = META[n]; pcs_ = pieces_of(C_, t_)
+                        hold = [i for i, (c, sq) in enumerate(pcs_) if sqA & sq]
+                        labs_ = [u["lab"] for u in quads[C_].subs if not u["deg"]]
+                        same = (labs_[hold[0]][1] == labs_[hold[1]][1]) if len(hold) == 2 else None
+                        st[("DIAMOND-centred terminal, A_n = Ford c=%d" % C_[0], kind, "s%2", s_ % 2, "split" if len(hold) == 2 else "one piece", "same-sign" if same else "opposite/none")] += 1
                     if term == "Ford":
                         C_, P_, t_ = META[n]; pcs_ = pieces_of(C_, t_)
                         hold = [i for i, (c, sq) in enumerate(pcs_) if sqA & sq]
@@ -177,6 +184,8 @@ def main():
     G["Y_D always reached"] = st["Y_D NOT REACHED by the chain"] == 0
     G["no even-s T4 / overlap-adjacent row (and rows witnessed)"] = st[("row types used (any even-s T4 / overlap?)", False, False)] > 0 and all(not (k[0] == "row types used (any even-s T4 / overlap?)" and (k[1] or k[2])) for k in st)
     G["tower walk: A_j always a tower piece"] = st[("A_j is a tower piece", True)] > 0 and st[("A_j is a tower piece", False)] == 0
+    dF = {k: v for k, v in st.items() if str(k[0]).startswith("DIAMOND-centred terminal, A_n = Ford")}
+    G["Diamond-centred terminals with A_n = c4 Ford: witnessed, all split same-sign (11.21(b))"] = len(dF) > 0 and all(k[4] == "split" and k[5] == "same-sign" for k in dF)
     for g, v in G.items(): print("GATE", g, v)
     print("RESULT", "PASS" if all(G.values()) else "FAIL")
 
