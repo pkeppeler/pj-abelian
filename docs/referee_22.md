@@ -353,3 +353,102 @@ Mutants C1 (sign of w'), C2 (level-3 pieces not searched) and C3 (Def. 7.1 sign)
   - The "matcher" citation (sec. 2.8) is still there.
 - Not in scope here: the LAT/SLOPE additions of M62 (the e parallel to the line axis gate, LAT/SLOPE counters). I
   reran them only as part of the scripts; they pass.
+
+## 5. L21 JC.md 2.49 (674ca66, merged a4545fa): 2.34's (R2) on even-s T4 rows
+
+I read JC 2.26, 2.33-2.35 and 2.46-2.49, R20's referee_21 sec. 14, and W2 10.12 (sec. 1 above). I did not reread
+LAP or the Ford base beyond what 11.21 already showed me.
+
+### 5.0 Verdicts
+
+| point | verdict |
+|---|---|
+| 1. Audit: third-member nesting is consumed by no JC step | **FAIL** as stated. It is consumed by (EF-4), through the step into the terminal, and the (T7-D) entry proof (W2 10.12) uses it as written (5.1) |
+| 2. The step: Lemma C' face, tau' = S(f) + lambda a T4/T5 instance at x | PASS WITH FIX (sigma transport on K_sigma rows) |
+| 3. (P4+) for the 8 Claim-7.5 faces | PASS WITH FIX (same fix). With it, 2.49 respects R20's caveat |
+| 4. The [cert] input | PASS WITH FIX: not stated exactly as used, and not gated where it is certified. Re-certified here, gated and nesting-free: 3,400/3,400 |
+
+**Net.** 2.34 in the narrow sense (tau' is a 2-1-1 T4/T5 triple with U or U's child as two-square member) is proved
+on even-s T4 rows given Lemma C', P1/P2, Lemma 7.3 T4/T5 at level Q, P4, and the [cert] face-class input. That needs
+the sigma transport written in (5.2).
+
+The audit's wider claim, "JC never needs the third member nested", does not hold:
+- (EF-4) needs the other members of the terminal triple to be actual pieces.
+- That terminal triple is the successor of an even-s step in 1,372 of 3,400 even-s rows at 600, and 516 more lead
+  into a Diamond terminal.
+
+So either nesting (or some other proof that tau''s non-U members are actual hierarchy pieces) is still needed on
+those steps, or L21 must show that no (P) trace takes an even-s step into a terminal.
+
+### 5.1 Point 1, the audit [FAIL]
+Checked against the uses in JC.md and the cited proofs, not against 2.49's summary.
+- **(T7-g), (R1), (R1-base): PASS.** 2.31/2.35 use U, x_U and the two squares only. (R1) at U and (R1-base) on
+  Omega(C) are statements in C's frame (2.35). The (Omega) closure is "the (R2)-type content" (2.35): it needs x_U to
+  be the common vertex of a Lemma 7.3 T4/T5 triple with the C-tile owning two squares (2.25's characterisation). A
+  figure-level instance tau' gives that, so its other members are used only as figure tiles. This agrees with R20's
+  caveat (a).
+- **(T7-D): PASS WITH FIX.** JC's (T7-D) entry is L27 W2_D, i.e. W2 10.12-10.14. The transfer lemma there, as
+  written, uses the nesting of the two non-A members ("neither square of sq_A lies in the other two old members.
+  Hence it lies in neither of the two new members nested in them"). On even-s rows this would have to be rerouted
+  through (P4+) ("the two-square member of tau' is U or U's child", which gives A_{j+1} ⊆ A_j directly), or rest on
+  L27 PCHAIN (even-s rows never occur in those chains; R24 is checking that). **FIX:** say which.
+- **(EF-4): FAIL of the stated exception.** 2.49 says (EF-4) "is not an even-s T4 step: terminal rows have Q Ford".
+  But JC 2.27's (EF-4) requires the partner to be an **actual** piece of C0's hierarchy. In 11.21 the partner is the
+  owner of s_i' itself, or a piece of that owner, and the owner is a non-U member of the terminal triple. The
+  terminal triple is tau' = S(f) + lambda of the step that entered it. Census
+  (`analysis/referee_22/r22_evens_face.py 600`): of the 3,400 even-s T4 rows with generic centre, the successor
+  triple has a **Ford** centre in 1,372, a Diamond centre in 516, and a generic one in 1,512. So on 1,372 rows
+  (EF-4)'s owners are exactly the third members of an even-s successor. Their being actual pieces is what canonical
+  nesting provides, and 2.49 drops it.
+- Caveat on the census: it counts faces, not (P) trace states. Whether a (P) trace ever takes such a step is not
+  checked here.
+- **FIX:** either
+  - prove that the non-U members of tau' are actual pieces on even-s steps into Ford terminals (nesting, or a direct
+    argument);
+  - or show that (P) traces never take an even-s step into a terminal, and record it as an input;
+  - or restate (EF-4)'s actuality requirement in a form that needs only U.
+
+### 5.2 Point 2, the step [PASS WITH FIX]
+- On K rows: Lemma C' gives x = rho(f) + lambda with three K-cells owning 2-1-1. P1/P2 make S(f) an exact T4/T5
+  instance at level Q, and Lemma 7.3 T4/T5 at Q (IH) makes it touching with unique common vertex rho(f) (P4). So
+  tau' = S(f) + lambda has common vertex x. PASS.
+- On K_sigma rows, f is a face of sigma(G(Q)), not of G(Q). Its "source" must be sigma(S(sigma^{-1} f)).
+  - sigma (Lemma 9.5, central reflection about cent T_Q) maps T_i^+- to T_i^-+ and R_i^t to R_i^{t+2}. So it
+    permutes the 18 figure tiles and maps T4/T5 instances to T4/T5 instances (s -> s + 2) and touching triples to
+    touching triples.
+  - The step then goes through, but 2.49 does not say so: it writes "a face f of the complex ... (K or K_sigma)" and
+    then uses G(Q)'s P1 table.
+  - **FIX:** add the sigma transport in one paragraph.
+
+### 5.3 Point 3, (P4+) for the 8 Claim-7.5 faces [PASS WITH FIX]
+- "No Claim-7.5 face has T1+ and T1- at the same offset": true by inspection of `annals_rho.FACES`. Only the two
+  overlap faces (T1+@0, T1-@0, T2+-) have both at one offset. Four Claim-7.5 faces have both, at offsets 0 and (0,1)
+  or (1,1).
+- The argument is sound in K. Q4^- + mu lies in the T1- + mu cell. That cell is not among the three cells at x (the
+  face's T1- cell has a different offset), so by (F2) it owns no square at x.
+- In K_sigma the roles swap. The exceptional members are the T1- placements (T1-, R12, R13), whose Q4^- part lies in
+  the full T1+ cell at the same offset, and the same argument works with sigma-labels. The offset property is
+  sigma-invariant (offsets negated, signs swapped).
+- **R20's caveat.** 2.49 respects it in substance, since it never needs a G(Q) label on a K_sigma row once the sigma
+  transport is written. As written, it applies G(Q)'s P1 table and the T1+ exception to "K or K_sigma" alike, which
+  is exactly what the caveat forbids. **FIX:** the sigma paragraph of 5.2, plus "on K_sigma rows the exceptional
+  member is a T1- placement".
+
+### 5.4 Point 4, scope and gating of the [cert] input [PASS WITH FIX]
+- **As used.** The face f that Lemma C' returns (in W's frame, in K or K_sigma) is in the Claim-7.5 class.
+- **As certified.**
+  - `r2_bridge.py` "SUCC FACE SOURCE" identifies the successor as the unique G(Q) face whose source members **nest**
+    in X, Y, Z (`S_ <= srcQ[n]`), in K labels only. That is the very nesting the audit says is not needed, and it is
+    a different selection rule on K_sigma rows.
+  - Not gated: no RESULT line tests the class. A P2 face would leave RESULT at PASS.
+- **`p4plus.py`.** It certifies (P4+) on all 12 faces of every circle (gated on 2-1-1 failures, but no count gate;
+  an empty run would PASS). It does not certify this input.
+- **Re-certified here** (`r22_evens_face.py 600`, log `r22_evens_face_600.log`, RESULT PASS).
+  - Same row selection; the face at x is found by the vertex criterion (x_W - rho(f) in L_Q; no nesting), in W's
+    frame, in the K reading and in the sigma reading (vertex D_Q - rho(f)).
+  - Gated: rows > 0; exactly one face in the K reading; any P2 face fails.
+  - Result: 3,400 rows (two-square member X 1,164, Y 1,164, Z 1,072). Exactly one K face per row and one sigma face
+    per row, and all of them are Claim-7.5 faces.
+- **FIX:** restate the input as "the face of x in the W-centred complex Lemma C' uses is a Claim-7.5 face" and cite
+  a gated, nesting-free certificate (this one or L21's equivalent). Add a count gate to `p4plus.py`.
+- **Rerun.** `p4plus.py 600` from a clean archive (no --log): exit 0, byte-identical to `p4plus_600.log`.
