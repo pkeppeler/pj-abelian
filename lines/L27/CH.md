@@ -205,7 +205,7 @@ Annals' 9.8 body, which L23 checked line by line. With (E) proved, I see no rema
 
 ## 7. (N0) proved
 
-**Theorem (N0) [proved, given (LS)/(END)/(U') as in sec. 0, FD-ID (L23 11.26, under R27) and Lemma 4.1 [cited], and L24's sec.-9 reading of
+**Theorem (N0) [proved, given (LS)/(END)/(U') as in sec. 0, FD-ID (L23 11.26; referee R27 in progress, items 1-2 PASS WITH FIX) and Lemma 4.1 [cited], and L24's sec.-9 reading of
 the FD-SG table].** In every case of sec. 2, N_{S→P1}(x, y) = 0.
 
 ### 7.1 Reduction to Ford tiles
@@ -229,7 +229,7 @@ the two subtiles owning Q's squares at x, owning that subtile's square at x, and
 Then R and R' are not L\*-related.
 
 ### 7.2 Proof of N0-Ford
-Work in the sec. 4 normalisation (FD-ID, L23 REPORT 11.26 [proved, under referee R27; items 1-2 PASS WITH FIX]). The
+Work in the sec. 4 normalisation (FD-ID, L23 REPORT 11.26 [proved; referee R27 in progress, items 1-2 PASS WITH FIX]). The
 sec. 9 placement differs from it, up to a grid rotation R, by a harmonic quadratic with Hessian H and affine terms.
 This is not a lattice symmetry, and not merely affine (corrected after R27, docs/referee_28.md sec. 1). The step
 "preserves L\* and maps the tile to [0, q]^2" needs (R, H) to be common to C and its whole Def. 9.3 hierarchy, units
@@ -351,4 +351,4 @@ So all of the load that (U') carries in CH is split-child pairs. This is the sam
 diagonal: 1 + i for (1, 1), 1 - i for (1, 1+2i). It rests on (PA_1) (interior string tiles are unit pieces of C_i;
 L23's induction, to be re-read with that diagonal; [cert] 360/360), 9.7's unit slopes (R14-5) and (E). So CH has no
 open input left except cited or certified ones: (PA), (PA_1), Lemma S, (END), 9.7, 9.8 (S3), Lemma 5.1, FD-ID (now
-L23 REPORT 11.26 [proved, under referee R27; PASS WITH FIX]), Lemma 4.1.
+L23 REPORT 11.26 [proved; referee R27 in progress, items 1-2 PASS WITH FIX]), Lemma 4.1.

@@ -6,6 +6,7 @@
    ('PD U role', 'parent D_{k-1}') 816
    ('PD partner unique', True) 3520
    ('PD split with two pieces', True) 1760
+   ('PD terminal with U = c4 Ford parent (A2)', True) 1712
    ('S-trace member types', ('Q', 'S', 'T'), True) 6152
    ('S-trace member types', ('Q', 'T'), True) 3076
    ('S-trace member types', ('R', 'T'), True) 12512
@@ -23,6 +24,7 @@
    ('nest sub: target is', 'a T_Q copy') 18832
    ('terminal', 'Diamond') 3472
    ('terminal', 'Ford') 8832
+   PD Diamond-centred terminals 3472
    chains started 12304
    chains terminal 12304
    nest = 18704
@@ -30,4 +32,5 @@ NEG control bites at odd s: True
 GATE every chain terminal: True 12304 / 12304
 GATE every sub nesting into a T_Q copy (and some occur): True 18832 other 0
 GATE post-Diamond splits: two pieces, unique partners, slope identity (witnessed): False
+GATE N5 Diamond-centred terminals = post-Diamond splits + c4-Ford-parent terminals: True 1760 + 1712 = 3472
 RESULT FAIL

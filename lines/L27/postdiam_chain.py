@@ -133,6 +133,10 @@ def main():
                     isdiaC = lambda C_: C_[0] > 1 and C_ in quads and sum(1 for p in quads[C_].P if p[0] == 1) >= 2 and all(p[0] > 0 for p in quads[C_].P)
                     Us = [n for n in src if isdiaC(act[n][0]) and sum(s2 in sqs(act[n]) for s2 in sq4) == 2]
                     if Us: st[("PD U role", "Q copy" if act[Us[0]][0] == D0 else "parent D_{k-1}")] += 1
+                    st["PD Diamond-centred terminals"] += 1
+                    if not Us:
+                        F4 = [n for n in src if act[n][0][0] == 4 and sum(s2 in sqs(act[n]) for s2 in sq4) == 2]
+                        st[("PD terminal with U = c4 Ford parent (A2)", len(F4) == 1)] += 1
                     if Us:
                         (nu,) = Us; cur = act[nu]; sqU = {s2 for s2 in sq4 if s2 in sqs(cur)}
                         while True:
@@ -201,6 +205,12 @@ def main():
     print("GATE every sub nesting into a T_Q copy (and some occur):", g_sub, n_sub_tq, "other", n_sub_other)
     g_pd = st[("PD split with two pieces", True)] > 0 and st[("PD split with two pieces", False)] == 0 and st[("PD partner unique", False)] == 0 and st[("PD SLOPE slope(P) - slope(S) = A_C(e)", True)] > 0 and st[("PD SLOPE slope(P) - slope(S) = A_C(e)", False)] == 0
     print("GATE post-Diamond splits: two pieces, unique partners, slope identity (witnessed):", g_pd)
+    # N5 (R28): every Diamond-centred terminal is either a post-Diamond split (Diamond U) or has U = the c = 4 Ford parent
+    n_pd = st[("PD split with two pieces", True)] + st[("PD split with two pieces", False)]
+    n_f4 = st[("PD terminal with U = c4 Ford parent (A2)", True)]
+    g_n5 = st["PD Diamond-centred terminals"] > 0 and n_pd + n_f4 == st["PD Diamond-centred terminals"] and st[("PD terminal with U = c4 Ford parent (A2)", False)] == 0
+    print("GATE N5 Diamond-centred terminals = post-Diamond splits + c4-Ford-parent terminals:", g_n5, n_pd, "+", n_f4, "=", st["PD Diamond-centred terminals"])
+    g_pd = g_pd and g_n5
     ok_all = not bad and "UNMATCHED" not in st and neg_bites and g_term and g_sub and g_pd
     print("RESULT", "PASS" if ok_all else "FAIL")
     if not ok_all: sys.exit(1)

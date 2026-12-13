@@ -61,13 +61,121 @@ tau(formal v) = numeric a on Diamond/c4 quads: True
    ('k', 8) 48
    ('k', 9) 48
    ('partner found (unique)', True) 1176
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 1), 0) 100
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 1012), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 1104), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 112), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 12), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 1200), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 1300), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 144), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 180), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 220), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 24), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 264), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 312), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 364), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 4), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 40), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 420), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 480), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 544), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 60), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 612), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 684), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 760), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 84), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 840), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1, 924), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1012, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1104, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (112, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (12, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1200, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (1300, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (144, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (180, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (220, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (24, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (264, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (312, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (364, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (4, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (40, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (420, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (480, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (544, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (60, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (612, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (684, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (760, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (84, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (840, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', False, 'pair', (924, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 1), 0) 100
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 1012), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 1104), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 112), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 12), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 1200), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 1300), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 144), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 180), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 220), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 24), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 264), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 312), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 364), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 4), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 40), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 420), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 480), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 544), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 60), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 612), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 684), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 760), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 84), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 840), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1, 924), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1012, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1104, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (112, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (12, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1200, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (1300, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (144, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (180, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (220, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (24, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (264, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (312, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (364, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (4, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (40, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (420, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (480, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (544, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (60, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (612, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (684, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (760, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (84, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (840, 1), 0) 4
+   ('skip: no unique common vertex', 'T5', True, 'pair', (924, 1), 0) 4
 FAILS []
 rotation used for D_k -> D_{k+1}, per chain: {(True, (0,)): 24, (False, (0,)): 24}
    ('pattern keys', 'descent label constant over Diamond levels', True, 'C, e constant', True, 'F quadratic in k', True, 'k values', True) 48
+N2 skipped (no common vertex) instances, good parity: 300
+N4 witness counts: chain triples for N^2: 46  good-parity bottom splits: 588
 GATE formal forest = annals_odo (numeric part) True
 GATE tau(formal v) = numeric a True
 GATE chain step is rotation 0 everywhere True
-GATE N^2 = 0: D_{k+1} - 2 D_k + D_{k-1} = 0 formally True
+GATE N^2 = 0: D_{k+1} - 2 D_k + D_{k-1} = 0 formally (witnessed) True
+GATE N1 every Def. 9.3 child: formal offset's numeric part = actual offset (witnessed) True
+GATE N2 no T4 instance skipped; skipped T5 instances never at a touching triple (witnessed count) True
+GATE N3 no good-parity descent ends without a two-piece split True
+GATE N4 good-parity bottom splits witnessed (count > 0) True
 GATE partners found, unique (witnessed) True
 GATE SLOPE tau(F) = A_C(e) exactly (witnessed) True
 GATE good-parity bottom splits are c = 4 same-sign True

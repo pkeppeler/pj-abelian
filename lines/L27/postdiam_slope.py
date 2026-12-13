@@ -2,7 +2,7 @@
 Part A (proof for 2 <= k <= K's Diamonds, exact): a FORMAL forest (every pair vector as a Q(i)-combination of the
 root symbols V21, V32, built by annals_odo's own successor rule, numeric part checked equal to annals_odo), so every
 Def. 9.3 offset and instance offset is a formal combination.  For every Diamond Q = D_k and every touching T4/T5
-instance of Q at the chain parities (T4 odd s, T5 even s) whose two-square member U is a Q copy: descend U's tower
+instance of Q at the chain parities (T4 odd s, T5 even s) whose two-square member U is a Diamond (a Q copy, or the parent D_{k-1} placement): descend U's tower
 (Def. 9.3 children holding both squares) to the split S_1, S_2; find each partner P_i (the piece of circle C(S_i)
 owning s_i', among the other members and their Def. 9.3 children; LAP 14.9's tile part); F = cent(P_i) - cent(S_i)
 as a formal combination.  Checks: F's numeric value is e_i, and the slope difference tau(F) (Lemma T; SINST) equals
@@ -77,10 +77,15 @@ def children(C, t, F):
     for u in q.subs:
         if u["deg"]: continue
         i_, sg = u["lab"]; w = slot[i_]; off = fsub(w, fi(w))
-        out.append((u["C"], (t[0] + u["t"][0], t[1] + u["t"][1]), fa(F, off) if sg == "+" else fsub(F, off), u["lab"]))
+        Fc = fa(F, off) if sg == "+" else fsub(F, off)
+        # N1 (R28): numeric part of the formal offset = actual doubled-centroid offset of this child
+        tc = (t[0] + u["t"][0], t[1] + u["t"][1]); gC = get(u["C"])
+        act = ((gC.D[0] + 2 * tc[0]) - (q.D[0] + 2 * t[0]), (gC.D[1] + 2 * tc[1]) - (q.D[1] + 2 * t[1]))
+        CHILD[act == fsub(Fc, F)[0]] += 1
+        out.append((u["C"], tc, Fc, u["lab"]))
     return out
 def sqs(C, t): return {(a + t[0], b + t[1]) for (a, b) in get(C).sq}
-st = Counter(); fails = []; REC = {}
+st = Counter(); fails = []; CHILD = Counter(); SKIPS = []; REC = {}
 for Q in sorted((quads[C] for C in quads if isdia(C)), key=lambda q: q.C[0]):
     k = [m for m in range(1, 400) if 2 * m * (m + 1) == Q.C[0]][0]
     vs = fvi0(Q.C)
@@ -98,7 +103,9 @@ for Q in sorted((quads[C] for C in quads if isdia(C)), key=lambda q: q.C[0]):
             g = get(C); Dt = ga(Q.D, Foff[0]); t = ((Dt[0] - g.D[0]) // 2, (Dt[1] - g.D[1]) // 2)
             mem.append((C, t, Foff))
         common = set.intersection(*[verts_of(sqs(C, t)) for (C, t, F) in mem])
-        if len(common) != 1: continue
+        if len(common) != 1:
+            st[("skip: no unique common vertex", kind, good, "pair", tuple(P_[0] for P_, _ in YZ) if kind == "T5" else None, len(common))] += 1
+            SKIPS.append((kind, good, s_, YZ)); continue
         (x,) = tuple(common)
         sq4 = [(x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1)]
         Us = [j for j, (C, t, F) in enumerate(mem) if isdia(C) and sum(s in sqs(C, t) for s in sq4) == 2]
@@ -186,9 +193,11 @@ for kk in sorted(okk, key=str): print("  ", kk, okk[kk])
 # M and N^2 = 0, exactly (on formal triples): M = step o rotation 0
 def apply_step(v): return step(v)
 N_ok = True
+N_count = 0
 for C, Pd in chains.items():
     if Pd is None: continue
     if chains.get(Pd) is None: continue
+    N_count += 1
     PPd = chains[Pd]
     # D_{k+1} - 2 D_k + D_{k-1} = 0 (formal), i.e. N^2 = 0 along the chain
     lhs = [fa(fsub(FV[C][1][j], fk(2, FV[Pd][1][j])), FV[PPd][1][j]) for j in range(3)]
@@ -197,7 +206,16 @@ G = {}
 G["formal forest = annals_odo (numeric part)"] = ok_forest
 G["tau(formal v) = numeric a"] = tw
 G["chain step is rotation 0 everywhere"] = set(k[1] for k in rot_used) == {(0,)}
-G["N^2 = 0: D_{k+1} - 2 D_k + D_{k-1} = 0 formally"] = N_ok
+G["N^2 = 0: D_{k+1} - 2 D_k + D_{k-1} = 0 formally (witnessed)"] = N_ok and N_count > 0
+# N1-N4 (R28 referee_29 sec. 5)
+G["N1 every Def. 9.3 child: formal offset's numeric part = actual offset (witnessed)"] = CHILD[True] > 0 and CHILD[False] == 0
+skT4 = [k for k in st if k[0] == "skip: no unique common vertex" and k[1] == "T4"]
+G["N2 no T4 instance skipped; skipped T5 instances never at a touching triple (witnessed count)"] = not skT4 and all(k[5] == 0 for k in st if k[0] == "skip: no unique common vertex")
+print("N2 skipped (no common vertex) instances, good parity:", sum(v for k, v in st.items() if k[0] == "skip: no unique common vertex" and k[2]))
+G["N3 no good-parity descent ends without a two-piece split"] = sum(v for k, v in st.items() if k[0] == "descent ends without a two-piece split" and k[2]) == 0
+nbs = sum(v for k, v in st.items() if k[0] == "bottom split" and k[1] is True)
+G["N4 good-parity bottom splits witnessed (count > 0)"] = nbs > 0
+print("N4 witness counts: chain triples for N^2:", N_count, " good-parity bottom splits:", nbs)
 G["partners found, unique (witnessed)"] = st[("partner found (unique)", True)] > 0 and st[("partner found (unique)", False)] == 0
 G["SLOPE tau(F) = A_C(e) exactly (witnessed)"] = st[("SLOPE: tau(F) = A_C(e) exactly", True)] > 0 and st[("SLOPE: tau(F) = A_C(e) exactly", False)] == 0
 G["good-parity bottom splits are c = 4 same-sign"] = all(k[2] == "circle c=4" and k[3] == "same-sign" for k in st if k[0] == "bottom split" and k[1] is True)
