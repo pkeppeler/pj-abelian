@@ -1,0 +1,21 @@
+built 1228 circles, 66s
+Omega built: 1832 base cases, 1080 points, 360 circles, 67s
+  (P) checked 50 / 360 circles, 67s
+  (P) checked 100 / 360 circles, 67s
+  (P) checked 150 / 360 circles, 67s
+  (P) checked 200 / 360 circles, 67s
+  (P) checked 250 / 360 circles, 67s
+  (P) checked 300 / 360 circles, 67s
+  (P) checked 350 / 360 circles, 67s
+   (P) Diamond: one-owner 152
+   (P) Ford: split, same-sign 736
+   (P) generic: in Omega(C_i) 192
+   Diamond continuation: Diamond V -> Diamond V -> Ford V: split, same-sign 24
+   Diamond continuation: Diamond V -> Ford V: split, same-sign 40
+   Diamond continuation: Ford V: split, same-sign 88
+   Omega circles 360
+   Omega points (distinct) 1080
+   base cases 1832
+   centre: A not generic (Ford) 216
+   centre: Ford A, split at x, same-sign 216
+RESULT (P) PASS | K = 600 | time 67s
