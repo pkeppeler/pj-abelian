@@ -10,24 +10,6 @@ open SandpileL8.Checker SandpileL8.YTest SandpileL8.YPoints
 -- elaboration keeps memory flat (measured: 13.6 GB vs 5.8 GB peak for 100 instances, same time).
 set_option Elab.async false
 
-theorem t2154 : TestN Qn29 Qd29 false false (1) (.P 4) (.P 5) (.P 4) (.L 6) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_L6 wok_P4 wok_P5 wok_P4 wok_L6
-
-theorem t2155 : TestN Qn29 Qd29 false false (-1) (.P 4) (.P 5) (.P 4) (.P 3) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_P3 wok_P4 wok_P5 wok_P4 wok_P3
-
-theorem t2156 : TestN Qn29 Qd29 false false (-1) (.P 4) (.P 5) (.P 4) (.L 3) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_L3 wok_P4 wok_P5 wok_P4 wok_L3
-
-theorem t2157 : TestN Qn29 Qd29 false false (-1) (.P 4) (.P 5) (.P 4) (.R 3) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_R3 wok_P4 wok_P5 wok_P4 wok_R3
-
-theorem t2158 : TestN Qn29 Qd29 false false (1) (.P 4) (.P 5) (.P 4) (.R 3) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_R3 wok_P4 wok_P5 wok_P4 wok_R3
-
-theorem t2159 : TestN Qn29 Qd29 false false (-1) (.P 4) (.P 5) (.P 4) (.P 2) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_P2 wok_P4 wok_P5 wok_P4 wok_P2
-
 theorem t2160 : TestN Qn29 Qd29 false false (1) (.P 4) (.P 5) (.P 4) (.R 4) 0 0 0 0 :=
   testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_R4 wok_P4 wok_P5 wok_P4 wok_R4
 

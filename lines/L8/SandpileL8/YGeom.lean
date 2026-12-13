@@ -76,4 +76,24 @@ theorem strictIn_of_two {v : Pt} {Vs : List Pt} {i : ℕ} (hi : i + 2 < Vs.lengt
       exact ⟨i + 1, hi, fanTri_of_orient g.le g4.le hc hD⟩
   exact interior_maximal hsub hO ⟨h1, h2, h3, h4⟩
 
+/-- **Half-plane avoidance**: a point strictly beyond one edge of a nonnegatively oriented triangle is not in it. -/
+theorem not_fanTri_of_edge {v a b x : Pt} (hD : 0 ≤ orient v a b)
+    (h : orient v a x < 0 ∨ orient a b x < 0 ∨ orient b v x < 0) : ¬ FanTri v a b x := by
+  rintro ⟨α, β, γ, hα, hβ, hγ, hs, rfl⟩
+  have e1 : orient a b v = orient v a b := by simp only [orient]; ring
+  have e2 : orient b v a = orient v a b := by simp only [orient]; ring
+  have hα' : α = 1 - β - γ := by linarith
+  subst hα'
+  rcases h with h | h | h <;> simp only [orient] at h hD e1 e2 <;> nlinarith [mul_nonneg hγ hD, mul_nonneg hβ hD,
+    mul_nonneg (by linarith : (0:ℝ) ≤ 1 - β - γ) hD]
+
+/-- **Outside by per-triangle avoidance** (no winding argument): every fan triangle is nonnegatively oriented and the
+point is strictly beyond one of its edges. -/
+theorem not_InU_of_avoid {v x : Pt} {Vs : List Pt}
+    (h : ∀ i (hi : i + 1 < Vs.length), 0 ≤ orient v (Vs[i]'(by omega)) (Vs[i + 1]'hi) ∧
+      (orient v (Vs[i]'(by omega)) x < 0 ∨ orient (Vs[i]'(by omega)) (Vs[i + 1]'hi) x < 0 ∨
+        orient (Vs[i + 1]'hi) v x < 0)) : ¬ InU v Vs x := by
+  rintro ⟨i, hi, hT⟩
+  exact not_fanTri_of_edge (h i hi).1 (h i hi).2 hT
+
 end SandpileL8.YSide
