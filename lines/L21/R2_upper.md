@@ -217,6 +217,8 @@ edges whose two squares lie in different regions, or one in T_0 and one outside.
 
 [cert] (`mass_check.py`, both backends, all circles with c <= 1500): the identity itself (M0), the junction count
 (M1), the degree facts (E1), foot(Q) ⊂ int T_0 (E2), D = n (E3), and the Euler count (E4).
+Logs `mass_check_gtiles_1500.log`, `mass_check_ref8_1500.log`: PASS for all 4024 circles in both backends
+(n = 4: 898 circles, n = 6: 3126; overlap in 3752).
 
 ### 4.3 Theorem R2-B
 
