@@ -1283,3 +1283,47 @@ over q, with no separate definition.
 The string tile `ct_predict` returns (sec. 2.32: depth 2 below Y in 48/528 cases, skipping one generic or Diamond
 level) is the member reached after one or two such recursion steps. It is the same object, reached by the string
 closed form instead of step by step.
+
+### 2.34 Coverage of the depth-2 cases, and (T7) consolidated (statuses for the open list)
+
+**Depth-2 string tiles** (`jc_t7all.py 300`, log `jc_t7all_300.log`). The 48 cases where `ct_predict`'s string tile
+lies two levels below Y skip one generic level (32) or one Diamond level (16). Both steps are checked level by level:
+- generic → anything: the triple step exists at every generic level, 1120/1120 (this includes the 32 skipped generic
+  levels and the generic → Diamond entries, U' type D: 128).
+- Diamond → next: a touching T4/T5-shaped next triple is found at only 432 of 720 Diamond levels. So the triple step
+  is **not** the mechanism at Diamond levels. There the continuation is L24 Lemma 10.4 (layout-based, proved), and
+  (T7-D) below does not use (R2).
+- Ford one-owner A (word FF) → Ford: triple step 208/208.
+
+---
+
+**(T7), consolidated.** Notation: a *2-1-1 triple* τ = (U, V, W) at v is pairwise touching, has unique common vertex
+v, U owns two of the four squares at v and V, W one each. "Successor" = L23's canonical P1/P2 successor (sec. 2.33).
+The Annals induction (Lemma 7.3 with T1-T6) supplies the triangulations, and (T7) is the extra clause carried along.
+
+| clause | statement | status |
+|---|---|---|
+| **(B) base, junctions** | At a k = 3 junction x of a generic X, (A, B, C) is a 2-1-1 triple of T4/T5 type, with A the two-square member | [cited] L23 P1/P2 (subtile triples are exact T4/T5 instances) + [proved] L24 (O3) 2-1-1; [cert] 496/496 typed (2.25) |
+| (B) by type of A | generic: (x, k) ∈ Ω(C_A). Diamond: x not a tip. Ford: x a non-corner vertex of a line-facing side (L24 28bcd18) | generic: definitional. Diamond: [cert] (L27 W2_D, 200/200). Ford: [cert to 600], then L24 10.5 |
+| **(B) base, centres** | At the c4 = 0 centre the two-square subtile A is Ford, and x is its same-sign seam end | [cert] 104/104 (300), 216/216 (600) |
+| **(T7-g)** U generic: (W2_g) + string clause | v_U ∉ 𝒜(C) and v_U ∉ J_u(C), so u is unique, one C_i string tile U' owns both squares, and there is no split | [proved] given L27 JOINTS (a), (b) (on L25 Lemma S / UPRIME / PA) and the one-piece lemma (2.22), **modulo (R1)** |
+| (R1) avoidance | a parent-level ρ at a member's two-square vertex is never a ρ of that member's string triangulation | **[cert to 600]** 2288/2288 (2.32); open as proof; general version false (2424 counterexamples without the parent-ρ hypothesis) |
+| (R2) successor | the successor of τ at v is again a 2-1-1 T4/T5 triple, with U's child (or string tile) as two-square member | **[cert to 300]** existence of a touching T4/T5-shaped successor at 1120/1120 generic levels; canonical overlap successor 512/512. **Pending L23's matcher** (exact P4 successor per face, self-tested on 208/208). Open as proof |
+| **(T7-D)** U Diamond | entry: v is a pole, not a tip; continuation: a pole descends to a same-sign c = 4 Ford split | entry: [cert] L27 W2_D (200/200), (P)-D 728 states to 600. Continuation: **[proved]** L24 Lemma 10.4 (z3) |
+| **(T7-F)** U Ford | v a non-corner vertex of a line-facing side ⟹ same-sign seam end (E2/E4) at U or one level down; same-sign ⟺ line neighbour | **[proved]** L24 Lemma 10.5 (fcz3) and fordiface (z3). [cert] reached from a generic step, U always splits at once (3360/3360 to 600) |
+| **(T7-F) terminal = (EF-4)** | at the split, the S-partner subtiles (R-tiles R11/R20 at E2, R13/R22 at E4) across A''s side are actual pieces, one Lemma 0 step from the split children (both at junctions, at least one at centres) | **[cert to 600]** 3360/3360 + 216/216 (2.27); L26 to 1500 running; pending L23's matcher (Ford-terminal successor). Open as proof (it is the Ford case of (R2)) |
+| L steps | (R11, T1-), (R20, T2-), (R13, T1+), (R22, T2+) are L via C3 | **[proved]** 2.16 (L23 engine; slot-3 via L23 10.13 / R14 sec. 10) |
+
+**Consequences.**
+- (P) [cert to 600; L26 running to 1500] ⟸ (B) + (T7-g) + (T7-D) + (T7-F).
+- (P) + (B) ⟹ (FS) ⟹ (N1) [proved, L24 Thm 10.3].
+- JC ⟸ (P) + (B) + (EF-4) + Lemma 0 + the L steps [proved, secs. 2.2 and 2.27].
+
+**Open items, for the README.**
+1. **(R1)**, a proof. Comparison of consecutive ρ systems. [cert to 600]
+2. **(R2)**, a proof, including its Ford-terminal case (EF-4). [cert to 300/600; awaiting L23's exact-successor matcher
+   for a canonical certificate]
+3. **(T7-D) entry**, a proof (L27, W2_D). [cert]
+4. **(B)** Ford and Diamond base clauses and the centre base, proofs from Def. 7.1 at the top level. [cert]
+
+Everything else in (T7) is proved, given the cited Annals inputs and L23/L24/L27's proved lemmas.
