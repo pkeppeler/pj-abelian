@@ -1,0 +1,4 @@
+p3_check.py: backend ref8, 4024 circles with 1 < c <= 1500
+  W points in chain clusters: 1095988
+  chain clusters (k >= 2): 50828
+RESULT: PASS
