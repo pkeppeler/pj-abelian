@@ -1,0 +1,19 @@
+   ("witness (depth, kind) for B', C'", ((2, 'D'), (3, 'U'))) 12
+   ("witness (depth, kind) for B', C'", ((2, 'D'), (None, 'g'))) 4
+   ("witness (depth, kind) for B', C'", ((2, 'U'), (3, 'D'))) 16
+   ("witness (depth, kind) for B', C'", ((2, 'U'), (None, 'g'))) 12
+   ("witness (depth, kind) for B', C'", ((3, 'D'), (2, 'U'))) 16
+   ("witness (depth, kind) for B', C'", ((3, 'D'), (3, 'U'))) 4
+   ("witness (depth, kind) for B', C'", ((3, 'U'), (2, 'D'))) 12
+   ("witness (depth, kind) for B', C'", ((3, 'U'), (3, 'D'))) 4
+   ("witness (depth, kind) for B', C'", ((None, 'g'), (2, 'D'))) 4
+   ("witness (depth, kind) for B', C'", ((None, 'g'), (2, 'U'))) 12
+   ('W at depth <= 3 with encodable footprint', False) 32
+   ('W at depth <= 3 with encodable footprint', True) 64
+FAIL ((817, (1105, 772)), (-2, -3), [(None, 'g', False), (2, 'U', True)])
+FAIL ((817, (1105, 772)), (19, 10), [(2, 'U', True), (None, 'g', False)])
+FAIL ((817, (1105, 862)), (-2, 3), [(2, 'U', True), (None, 'g', False)])
+FAIL ((817, (1105, 862)), (19, -10), [(None, 'g', False), (2, 'U', True)])
+FAIL ((817, (529, 862)), (3, -2), [(2, 'U', True), (None, 'g', False)])
+FAIL ((817, (529, 862)), (-10, 19), [(2, 'U', True), (None, 'g', False)])
+RESULT FAIL
