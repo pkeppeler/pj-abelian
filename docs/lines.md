@@ -61,13 +61,13 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27: L21 JC 2.52 consolidated (JC), plus Thm 10.1 step 1 and LAP 8.7 N <= 1 (added after R25 sec. 6) |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | 10.4 PASS WITH FIX (6290faa); Thm 10.3 + 14.9 (ee304ad): 10.3 route to (N1) is a type mismatch, superseded; 14.9 scope FAIL as written (big parent), fix found; next: 14.10 + big-parent extension |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 final (c58c37a): (P-chain) PASS given cited inputs. Retired |
-| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | catalogue PASS WITH FIX (39e7ae5), timing fix closed (8bd7abe); now: L29 identity-free 600 run |
+| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | now: L29 identity-free 600 run + Lemma 8 / burncheck (0ee132b) |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
-| L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | missing circles: 6, none a packing circle, each internally tangent in one (a62ef8f, prereg 6075d27 PASS); 50/50 multi-patch classes pattern-unique; now: build degenerate-circle, twin, internal-tangent odometers (prereg first) |
+| L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | missing circles PASS (a62ef8f); obstacle-form construction of patterns from A alone pre-registered (168e292), running on tangency and twin Hessians |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | identity-free 600 SUCCESS (e1099cd, under R23); 7801 non-circle dump (293c6a7); 4800 solve running; next: recurrence-certified lower bound via Lemma C (prereg first) |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | identity-free 600 SUCCESS (under R23); Lemma 8 recurrence-certified lower bound + burncheck (0ee132b, under R23); 4800 identity-free run pre-registered by message, to be committed before it runs after the current 4800 solve |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law holds on touching records (58ee3cd); H_thin pre-registered on B_h, W >= 1000 |
 

@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:17Z (L29 0ee132b, L32 168e292 merged at eef2fda)
+
+- **A provable, near-tight lower bound for the exact grid (L29 Lemma 8, PIECES 3g).**
+  - Statement: any integer o that is recurrent satisfies o <= U*. Recurrent means every nonempty set A has a cell with Lap o >= deg_A, where deg_A counts neighbours inside A.
+  - Proof sketch, checked by me: take B = argmax(o - U*) > 0. On B, Lap o <= Lap U* - (neighbours outside B) <= deg_B - 1, so B is a forbidden set.
+  - A single Dhar burning pass decides recurrence. The repair (lower o by 1 on the unburnt set and repeat) ends at a recurrent function, so the bound uses no identity data.
+  - W = 600: floor(V) is not recurrent (904 cells unburnt). After 147 repair rounds (0.6 s) its gap to U* is mean 69, max 294, against roughly 3.6e4 for u_R. Exploratory: with this start the 600 solve reaches U* in 20M pops instead of 192M.
+  - Gates: U* and floor(u_R) - 1 pass at four sizes; 160/160 mutants above U* are rejected.
+  - Under R23. The 4800 identity-free run is pre-registered with a two-part criterion, and L29 expects part (2), pre-peel = U*, to fail. It runs after the current 4800 solve.
+- **Patterns from the Hessian alone (L32 prereg 168e292).** LPS's obstacle form: the least integer u with Lap u <= 3 and u >= q_A + beta.x + gamma. It is tested first on tangency and twin Hessians, with a positive control on circle Hessians and a Lap <= 2 mutant.
+
 ## 2026-12-13 23:15Z (L24 0f950e6, R25 ee304ad merged at 28ba06a)
 
 - **Theorem 10.3 is a correct implication, but the main line cannot use it as cited (R25 referee_26 sec. 6).**
