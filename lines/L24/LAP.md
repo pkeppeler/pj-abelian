@@ -1570,15 +1570,20 @@ elementary parabola geometry.]
 - The zero-saddle graph on wall records has one component of 89 records plus 2 isolated ladder records. Every
   component contains a q = 1 record.
 
-**What this does and does not prove.**
-- (M_k) is NOT a consequence of (T_k) and (Z_k). Given (T_k) and (Z_k), it is equivalent to (T_{k+1}). So contacts
-  alone never imply wall touching. Each level carries exactly one extra condition, namely where the cross row
-  Y_c = -(β_x,i - β_x,j)/B lies.
-- Y_c is the X-slope (contact abscissa) difference of the two levels: exactly L31's free per-level contact datum a_k.
-  So **wall touching at level k+1 is the statement that pins L31's free abscissa at level k**, given the levels below.
-  This matches L31's bottom-up self-pin test: the two results compose, and both reduce to (M_k).
-- A proof of (M_k) is open. It is the same open content as "what fixes the free integer per ladder level"
-  (RECURSION.md 2.7).
+**What this does and does not prove (corrected after L31 34fc1b6, RECURSION 2.4b, `selfpin.py`).**
+- Lemma 13.5 and the implication stand (proved). L31 confirms the identification on 2647/2647 level pairs. With both
+  records touching, a chain zero saddle ⟺ b = b1 + (a + a1 + 1)/2 (Y side) and A = A1 + (B + B1 - 1)/2 (P side). Its
+  cross point is the midpoint of the two wall contacts, i.e. (M_k).
+- **(M_k) is automatic in the integer cell model** given (T_k), (T_{k+1}) and (Z_k). Lemma 13.5's converse direction
+  says exactly this, so (M_k) carries no extra information there.
+- **REFUTED (L31 selfpin): my earlier claim that "wall touching at level k+1 pins L31's free abscissa a_k".** At
+  W = 1000, k = 4, 489 integer level pairs satisfy every wall touch and every contact. The free datum per level is the
+  wall-contact abscissa itself (a for Y, B for P). For k >= 3 the rung degenerates on the mirror line B = a + 1.
+- So wall touching does not pin c. What pins c is global minimality (L31 axisfill; sec. 13.11's pinning closure
+  measures that object from the U* side).
+- Wall touching still has to be proved, for the (C) chain of the Laplacian re-proof: (T_k) for all k, with base
+  (T_0) = R1 (P_0's tangent cell) and the step (T_k) + (Z_k) + (M_k) ⟹ (T_{k+1}). Since (M_k) is not given
+  independently, the step needs (T_{k+1}) from another source. This is open.
 
 **13.10 Joint least action does not isolate the wall either [cert, `wallpin2.py`, log `wallpin2_4800.log`].** Lower
 U* by 1 on the union A of the owned cells of a set of wall records, and test admissibility as in 13.8, with and without
@@ -1604,6 +1609,37 @@ the side wall's contribution.
     corner. Its neighbours P_4 and P_6 near the corner are absent from the records: L29's segmentation keeps only
     seeds >= 40 cells and periods <= 12. So it is isolated by missing data, not by a different mechanism. It touches
     the wall (13.5's 91/91), as R1 predicts for a ladder piece.
+
+**13.11 The pinning closure: global, in cells and in pieces [cert, `pinclosure.py`, logs `pinclosure_3001.log`,
+`pinclosure_4800.log`].**
+- Definition: start from A0 = the owned cells of a ladder contact pair (P_k, P_{k+1}). Repeatedly add every outside
+  grid neighbour (free cells and other records alike) of every cell p ∈ A with e(p) + out_A(p) >= 4. Stop when the
+  only failures left are at sink cells.
+
+  This is the smallest set, grown outward from the pair, whose joint lowering is blocked only by the wall. It is the
+  global-minimality object, seen from U*'s side.
+- Results:
+
+| W | pair | abs. A0 | abs. A_final | of quarter | free cells absorbed | records touched / total | pieces (distinct Hessians) in data | final failures (top / side wall) |
+|---|---|---|---|---|---|---|---|---|
+| 3001 | P0-P1 | 665,958 | 2,364,942 | 70.0% | 578,108 | 251 / 315 | 219 | 495 / 309 |
+| 3001 | P3-P4 | 2,702 | 3,354,539 | 99.3% | 811,459 | 313 / 315 | 219 | 503 / 609 |
+| 4800 | P0-P1 | 1,413,195 | 7,793,666 | 90.2% | 1,834,127 | 561 / 563 | 370 | 781 / 948 |
+| 4800 | P1-P2 | 153,364 | 8,568,114 | 99.2% | 1,838,301 | 561 / 563 | 370 | 792 / 910 |
+
+  The remaining 4800 pairs were still running at commit time. W = 600 is not run: its records are system output, not
+  true patches.
+- **Diameter.** The closure spans the whole quarter (bbox = full quarter) at both widths. That is far above L31's
+  lower bound of about W/7 from the wrong-candidate side.
+- **Pieces.** The closure touches essentially every record: 99% at 4800 and 99.4% at 3001 for the deeper pair.
+  Records grow 315 → 563 (distinct Hessians 219 → 370) as W goes 3001 → 4800 (ratio 1.6). So at piece level the
+  closure is not O(log W). It is all pieces, and their number grows roughly linearly in W at these widths.
+- **Reading.** Within this definition (growth by failing cells), the least-action pin of a single ladder contact is
+  global in cells AND in pieces. This supports L31's picture that c-fixing is non-local.
+
+  Caveat: this closure is one particular saturation. A cleverer certificate, e.g. lowering by a non-constant amount
+  or using the contact laws to skip whole pieces, could be smaller. So "Θ(W^2) cells and Θ(#pieces)" is an upper
+  description of THIS certificate. It is not a lower bound on every certificate.
 
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
