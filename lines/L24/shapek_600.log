@@ -1,0 +1,10 @@
+generic circles: 840
+  100<c<=300     n= 236  kappa_req Linf max 0.702  L1 max 0.990 | true Linf r/sqrt c in [0.527, 0.676]  true L1 r/sqrt c in [0.765, 0.995] | one-level bound / sqrt c: Linf max 0.676 L1 max 0.995 (worst ratio to true Linf 1.000)
+  300<c<=600     n= 552  kappa_req Linf max 0.704  L1 max 0.996 | true Linf r/sqrt c in [0.520, 0.684]  true L1 r/sqrt c in [0.751, 0.997] | one-level bound / sqrt c: Linf max 0.684 L1 max 0.997 (worst ratio to true Linf 1.000)
+  c<=100         n=  52  kappa_req Linf max 0.689  L1 max 0.975 | true Linf r/sqrt c in [0.546, 0.644]  true L1 r/sqrt c in [0.819, 0.982] | one-level bound / sqrt c: Linf max 0.644 L1 max 0.982 (worst ratio to true Linf 1.000)
+  largest kappa_req (Linf): [((513, (449, 510)), 0.704), ((513, (449, 516)), 0.704), ((513, (577, 510)), 0.704), ((513, (577, 516)), 0.704), ((393, (337, 390)), 0.704), ((393, (337, 396)), 0.704), ((393, (449, 390)), 0.704), ((393, (449, 396)), 0.704)]
+  base ('D', 'max L1 r/sqrt c') 0.866
+  base ('D', 'max Linf r/sqrt c') 0.686
+  base ('F', 'max L1 r/sqrt c') 1.0
+  base ('F', 'max Linf r/sqrt c') 0.5
+  sup kappa_req(Linf) = 0.704 vs sup true Linf r/sqrt c = 0.684

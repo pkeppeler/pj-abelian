@@ -2185,14 +2185,59 @@ to 600]. L23 is used read-only at 8870f90.
   only proved at Ford Q and at D_2. A generic-Q version would need the T4/T5 triple point's side as a function of
   (kind, s), and that is where the 14.2 negatives say intrinsic data do not suffice.
 
+### 14.7a Case II, Y generic, closed given L27 PCHAIN's inputs (PCHAIN.md secs. 1–2, 4026dd4, read-only)
+**Claim.** (B-F, c4 > 0) holds in Case II with Y generic. With Cases I and II-D (14.7) this covers **all 808
+junctions, for all q**, given PCHAIN's cited inputs: the transfer lemma (W2 10.12, after R20); DT2(b) (10.16 + R21;
+L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is refereeing PCHAIN.
+
+**Proof.**
+1. *Tower walk (PCHAIN step 1).* Along x's successor chain, A_{j+1} = A_j or a Def. 9.3 piece of A_j holding both
+   squares. So the terminal's two-square member A_n is A or a piece of A's tower.
+2. *Rows (PCHAIN step 2, DT2(b)).* Every step is T4 with odd s or T5 with even s, so the terminal row is in that class.
+   **This replaces the 288/288 [cert] of the terminal parity class.**
+3. *Terminal (PAR) [proved, 14.7].* A_n is a Ford member of a T4-odd or T5-even instance at a Ford Q or at D_2. Hence
+   x is a non-corner point of a line-facing side of A_n.
+   - A_n is Ford: at a Ford terminal by PCHAIN step 6 (10.12 (E2)). At D_2 it is the c = 4 parent tile.
+4. *From A_n back to A.* If A_n = A we are done.
+   - Otherwise A_n is a Ford piece on A's tower, so A_n ⊆ A. The Def. 9.3 pieces of a Ford tile are tiles of its
+     parents, which are Ford circles tangent to the same line L (or units, which hold one square and cannot hold both).
+   - By Lemma 5.1, v(L, C)² = w_L c_C. So the line vectors v(L, A_n) and v(L, A) are parallel: the direction is fixed
+     by w_L. Line-facing sides of A_n and A are therefore parallel.
+   - A_n owns two squares at x and A owns exactly two (hypothesis), so they are the same two squares. They are
+     adjacent across a line-facing side of A_n, so x is a non-corner point of a side of the block A with the same
+     normal: a line-facing side of A. ∎
+- Data: A_n = A in all 1,616 traces (14.7). So step 4's second branch is never used to 600, but the argument covers it.
+
+**Labels after this.**
+- (B-F, c4 > 0) at all junctions: **[proved given PCHAIN's inputs]** (Case II-g), **[proved]** (Cases I, II-D).
+- (PAR) [proved].
+- The A-transfer along (R2) is PCHAIN step 1. The terminal parity is PCHAIN step 2 plus (PAR).
+- **Consistency with PCHAIN's claim** that (B-F) is no longer needed at junctions: PCHAIN's (F') gets the same-sign
+  split directly at A_n by L23 11.21(a). This section gets the line-facing position of x on A itself by (PAR). These
+  are two consequences of the same parity class, and either one feeds L24 Thm 10.3 / Lemma 10.5.
+- *Junction = ρ of a junction face.* This is L23 P4's ρ table: 11.7 M25 [proved, combinatorial] at Annals-orientation
+  Q; at mirror and one-unit-parent Q, 11.20 M56 [proved] (R20: PASS WITH FIX, as reported by the orchestrator).
+  Here it is [cert 1,616 = 2 × 808] as a check, not re-derived.
+
 ### 14.8 Open lemma: metric tile shape (from 14.6)
 - **(OCT, open).** T_C ⊆ the octagon about cent(T_C) with L∞ radius ≤ κ∞√c and L1 radius ≤ κ1√c.
 - Data: L∞ radius / √c ∈ [0.539, 0.651] over the generic W-copies of 14.6. The exact octagon hull proves (EXCL) in
   3,680/3,680 cases; a centroid box fails in 144.
 - The naive Def. 7.1 induction R(C) ≤ max_i (|offset_i| + R(P_i)) grows quadratically in k along a chain, against a
   true linear growth.
-- Planned measurement (≤ 2 h, after route (b)): is "radius ≤ κ√c" inductive under Def. 7.1 with exact offsets?
-  Answer yes, no or unclear, with data.
+- **Probe, partial (`shapek.py`, `shapek_600.log`); now ON HOLD by the orchestrator.** Route (b) replaces (EXCL), so
+  OCT is off the critical path. Results to 600 (840 generic circles):
+  - The κ needed to close "R∞ ≤ κ√c" under Def. 7.1 with exact offsets (max over pieces of |o_P|∞ / (√c − √c_P)) is
+    0.689 (c ≤ 100), 0.702 (≤ 300) and 0.704 (≤ 600), creeping up and below 1/√2 = 0.7071 so far.
+  - Bases: Ford 0.5, Diamond ≤ 0.686.
+  - So "R∞ ≤ √c/√2" is **plausibly inductive. Verdict: unclear**, since the supremum is not shown to stay ≤ 1/√2. The
+    run to 1,200 was stopped at the hold.
+  - In L1 the needed κ approaches 1 (Ford bases are exactly 1).
+  - True R∞/√c ∈ [0.520, 0.684].
+  - The one-level bound max_P (|o_P|∞ + R∞(P)) **equals** the true radius in 840/840 [cert]: the triangle inequality
+    loses nothing at one level.
+  - Even if proved, a κ = 1/√2 box is looser than the exact-radius box that already fails (EXCL) in 144 cases. So OCT
+    in this form would not have rescued route (a).
 
 ## 11. What fails (smallest counterexamples)
 
