@@ -1,7 +1,7 @@
 # Referee 8: L20, maximality for general circles (Lemma A, Theorem R, G1-G5)
 
 Object: `lines/L20/general_repair.md` and its scripts (`gtiles.py`, `stepA.py`, `chain.py`, `crosscheck.py`,
-`certodo.py`, `failed_candidates.py`), branch `claude/sleepy-newton-ik980m` at a41c510.
+`certodo.py`, `failed_candidates.py`), branch `claude/sleepy-newton-ik980m` at a41c510; re-audited at e9561f1 (crosscheck.log extended to c <= 600, general_repair.md updated accordingly; the diff only changes 300 to 600 and drops the "pending" caveat, which I checked against the new log: 1228 circles, 1228 "matches", 435 L13 gasket circles covered, RESULT PASS).
 Source: Annals = LPS, arXiv 1309.3267 v4, read from the arXiv LaTeX (`gamma.tex`). Not committed; short quotes only.
 My scripts and logs: `analysis/referee_8/`. They import nothing from the project.
 
@@ -12,7 +12,7 @@ My scripts and logs: `analysis/referee_8/`. They import nothing from the project
 | 1. Lemma A (sec. 2) | **PASS** (one cosmetic fix: state the hidden hypothesis G0) |
 | 2. Step B and Theorem R (sec. 2) | **PASS WITH FIXES** (citations for web connectivity and the k <= 1 Laplacian rule; nothing fatal) |
 | 3. Annals inputs (sec. 6.1) | **PASS WITH FIXES** (numbering correct; two inputs used but not in the table) |
-| 4. Certificates | **PASS** (reproduced at c <= 300 exactly, independently to c <= 1500; c <= 600 odometer cross-check now done independently) |
+| 4. Certificates | **PASS** (reproduced at c <= 300 exactly, independently to c <= 1500; c <= 600 odometer cross-check confirmed by a second implementation) |
 | 5. Independent checks | done: Lemma A stress test, independent tiles / pattern / odometer / G1-G5 |
 | 6. Open gap (sec. 5) | **PASS WITH FIXES** (gap statement incomplete: the Step B classification is also open). G2, G3, G4 and part of G5 for single tiles are proved below |
 
@@ -83,7 +83,7 @@ Cosmetic: Theorem R speaks of "groups whose circle has c > 1", which presupposes
   curve, and adjacent tiles' boundaries meet. Cite Thm 7.4 for it, say it is a one-line consequence, and say it is
   [cert] to c <= 1500 via the tiling check (not just c <= 300).
 - The point p ∈ Y on the web gets Lap(g + 1_X)(p) = 1 + n_X(p) >= 2. This uses Lap g = 1 on the web (the remark
-  after Lemma 10.2, not its statement; [cert] to c <= 300 by `crosscheck.py`, to c <= 600 by my odometer check).
+  after Lemma 10.2, not its statement; [cert] to c <= 600 by `crosscheck.py` and by my odometer check).
   It also uses Lap(g + 1_X) <= 1 at points of Y, i.e. globally, which is Lemma 4.4's hypothesis. Fine.
 - Stability of Y ∩ int T: n_Y(y) >= Lap(y) + 3 comes from Lap(g + 1_X)(y) = Lap(y) + 4 - n_Y(y) <= 1. Neighbours of
   y in Y are off the web, hence in int T. Correct. (R_T) for every tile of T_C + Λ follows by Λ-periodicity of Lap g
@@ -137,8 +137,8 @@ c <= 120 lines of the committed log.
 
 **Committed 1500 logs are internally consistent.** stepA: the six "B:" classes sum to 678,144 = clusters. chain: the
 size histogram sums to 941,828, plus the 4,024 top tiles = 945,852 = clusters; the multi-copy groups (122,864) equal
-the sum of the six "chain:" labels. The committed `crosscheck.log` is the c <= 300 run (498 circles, PASS); there is
-no c <= 600 log in the repo.
+the sum of the six "chain:" labels. At a41c510 the committed `crosscheck.log` was the c <= 300 run; at e9561f1 it is the
+c <= 600 run (1228 circles: 358 Ford, 870 non-Ford, all matched; PASS), consistent with my own run.
 
 **Code read.**
 - `stepA.py` tests G1-G5 exactly as written: Z, F, W, separating edges (the two squares along an edge are computed
@@ -177,8 +177,8 @@ size >= 3: 2,760, single clusters 6,254 without overlap and 3,066 with. 1,228 ci
 
 **Consequence.** The pattern equals Lap of an integer superharmonic representative for every circle with c <= 600,
 by a second implementation. Together with the tiling check, (R_T) by burning, web connectivity and Lemma 4.4, this
-gives (a2) for all c <= 600 without Lemma A and without citing Annals secs. 8-10. The "pending" caveat in sec. 0
-item 6 and sec. 6.2 can be discharged by citing this run (or by rerunning `crosscheck.py 600`).
+gives (a2) for all c <= 600 without Lemma A and without citing Annals secs. 8-10. At e9561f1 the project's own
+`crosscheck.py 600` log is committed and agrees; the two implementations share no code.
 
 ## 6. The open gap, and single tiles
 
@@ -248,7 +248,7 @@ layout needs an Annals-sec.-7-sized topological argument.
 | 7 | sec. 0 item 2, `chain.py` | chain.py's clusters use a different grouping than Theorem R; counts not comparable | cosmetic |
 | 8 | `stepA.py` | "direct burning control" checks Lemma A's conclusion, not (R_T); (R_T) is the "plain burning" line | cosmetic (wording) |
 | 9 | `stepA.py` | `is_pinchfree_disc` unused | cosmetic |
-| 10 | sec. 0 item 6, sec. 6.2 | c <= 600 left "pending"; discharged by my independent odometer run (sec. 5 above) | - |
+| 10 | sec. 0 item 6, sec. 6.2 | c <= 600 was "pending" at a41c510; fixed at e9561f1 and confirmed by my independent run | resolved |
 
 ## 8. Overall assessment
 
