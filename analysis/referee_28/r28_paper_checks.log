@@ -1,0 +1,7 @@
+P1 Lemma 4.1 rules: a = A_pq v for all three generators: True
+P2 Lemma 4.5 rules: a = A_k v for all three generators: True
+P3 Prop 5.4: A v30 = [-p, 0] (so a30 = -p, printed -p i); printed a-sum = [p, -p] : True
+P4 right-line Ford q>=2: no grid symmetry gives H = 0: True ; q = 1 (units): some does: True
+P5 unit base, printed Im(z)/2: transported mixed diff 1 - zi/2, required 1/2 - zi/2: False
+P5 unit base, corrected Im z: transported mixed diff 1 - zi, required 1 - zi: True
+RESULT PASS
