@@ -264,3 +264,39 @@ At c <= 300 my cluster count (16,746), deficit-1 count (44,446), size-2 groups (
 - The sec. 9 subodometer restriction and Lemma 10.3's lower bound (L23, L24, referee 10). My LAP check only shows the
   recursion is self-consistent.
 - Nothing beyond c = 1500 by machine.
+
+## Addendum: the orchestrator's follow-up questions
+
+**(a) What P2 and P3 use from Claim `c.applytop`.** Only its first sentence, "The tiles in T̃ form a tiling",
+restricted to one T_0: T_1^+ \ Q_4^-, T_1^-, T_2^±, T_3^± are pairwise disjoint as square sets. Together with
+`c.doubledecomp` (Q_4^- = S_4^+), that is all of (K1). P2 and P3 do not use "the only intersecting pairs are those in
+Ẽ", the path property of the intersections, or the "L^+ is a path" argument. P1 uses that argument (referee 9's
+object). The (K1) content is [cert] to c <= 1500 for every circle, including c = 8k^2 + 1 (33, 73, ..., 1153), by
+p2_check (both backends) and by my K2/K3 checks. L23's c = 8k^2 + 1 finding has since been withdrawn, so this is moot.
+
+**Does L21's Lemma L prove L22's NI and NI2?** No, and it does not need to. In L22's notation:
+- NI: no foreign sub-piece's footprint meets W_j.
+- NI2: no vertex of W_j is 4-adjacent to a vertex of W \ int V_j.
+
+Lemma L proves weaker statements, which are exactly what Lemma A' needs:
+- (ii)/(iii): a foreign sub-piece contributes no interior point inside int V_j that V_j's own sub-pieces miss. This
+  is (*): squares common to V_j and a foreign piece lie in a shared piece D ∈ Sub(V_j).
+- (iv): a foreign sub-piece never contains both squares along an edge at y ∈ W_j unless some sub-piece of V_j does.
+- (v): every edge between W_l and W_m (l ≠ m) is NON-SEPARATING. Its two squares lie in V_l ∩ V_m ⊂ D_l by (i).
+
+Neither NI nor NI2 follows from these.
+- NI fails to follow because a foreign piece may still touch W_j through a corner square inside D. For example, with
+  τ = 1, A = T_1^σ(V_{j+1}) shares squares with D_j = T_1^{-σ}(V_{j+1}).
+- NI2 fails to follow because (v) allows a non-separating edge between W_l and W_m. That edge is not in Σ, so it does
+  not matter.
+
+L22's reduction lemma uses NI and NI2 to reach the same conclusion: W = ⊔ W_j, d = d_j, and Σ = ⊔ Σ_j. Lemma L reaches
+it from (K2) + (IP) alone. So NI and NI2 are sufficient but stronger than needed. They are not consequences of P2.
+L22's caution 2 does not apply: Lemma L never derives separation from NI-type facts. It gets (v) directly from (i).
+
+**Caution 1 (many pairwise-touching copies, e.g. C = (1444, (1, 76))).** Lemma L (i) is proved for every pair l < m
+through (IP), not just for neighbours, so any number of pairwise-overlapping copies is covered. Copies that share
+vertices but no squares cannot carry an edge between W_l and W_m: the two squares along such an edge are squares at
+both ends, so they lie in both copies. By machine, `ref11_chains.py 1500` covers every circle with c <= 1500,
+C = (1444, (1, 76)) included. That run has 329,204 overlapping non-consecutive copy pairs, all satisfying (IP), and
+Lemma L (ii)-(v) holds on all 299,164 chain clusters.
