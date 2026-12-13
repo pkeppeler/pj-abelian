@@ -177,7 +177,7 @@ So SG reduces to one sign: u_S >= 0 at the exits outside T.
 ### 3.4 SG at generic and at Ford/Diamond tiles: where genericity enters
 
 `cmp_sg.py 300` (log `cmp_sg_300.log`) runs F0 on every SG configuration of every tile T_C with 1 < c <= 300,
-**FD tiles included**. W holds for FD circles (Lemmas 4.2, 4.6 + FD-ID), so F0 applies there too.
+**FD tiles included**. W holds for FD circles (Lemmas 4.2, 4.6 + FD-ID [proved: L23 REPORT 11.26, referee R27 items 1-2 PASS WITH FIX; exact form "up to a grid rotation, a harmonic quadratic and affine terms"]), so F0 applies there too.
 
 | tiles | clause | n_out | u_S at the exit inside T ; at the exit(s) outside T | count |
 |---|---|---|---|---|
@@ -352,7 +352,7 @@ two-exit point.**
 - Sec. 6 reduces LS (off FD split steps) to SG + MT0 on the ancestor chain.
 - The core is therefore SG on generic tiles plus MT0, with the FD steps handled by L24's explicit table.
 
-Inputs used above: W(C0) and W(C') (given (M), FD-ID); K2 (chain existence, L25); IH (R12 F10); Def. 9.3 restriction
+Inputs used above: W(C0) and W(C') (given (M); FD-ID [proved, L23 REPORT 11.26 / R27]); K2 (chain existence, L25); IH (R12 F10); Def. 9.3 restriction
 [cited, `d.O0`]; Lemma 10.1 [cited, `l.periodic`]; L21's Mass Lemma (H connected) [cited, refereed R12 sec. 1.8];
 Lemma C (L16) [proved there]; R(C) [cert] / [conjecture].
 
@@ -668,7 +668,7 @@ subtile of T or of one of its six neighbours T + v_{i0}, with global extension G
 **Base circles.**
 - Units: Lap ≡ 1 (period sum c·tr A = 1); SG is vacuous (no subtiles).
 - Ford/Diamond:
-  - (I1) from Annals Lemmas 4.1, 4.2, 4.5, 4.6 [cited] with FD-ID ([cited, implicit] + [cert]);
+  - (I1) from Annals Lemmas 4.1, 4.2, 4.5, 4.6 [cited] with FD-ID [proved: L23 REPORT 11.26, referee R27 items 1-2 PASS WITH FIX; exact form "up to a grid rotation, a harmonic quadratic and affine terms"];
   - (I2) = FD-SG [proved, L24 8.5, from the sec. 4 formulas].
 
 **Generic C, in this order:**
@@ -747,7 +747,9 @@ Claim 7.7 `c.applytop` with its verification of (P.ints)]. Earlier versions of t
 - **Lemma 1 for A at step 4** needs W(C_A) and that y is A's only exit at x. At a junction A owns two adjacent
   squares on the -e side, so y is the only exit. At the c4 = 0 centre the arcs are (2, 2), and the same holds.
 
-**Cited implicit:** FD-ID (sec. 4 odometers = sec. 9-10 odometers for FD circles) [cert to 1500].
+**FD-ID** (sec. 4 odometers = sec. 9-10 odometers for FD circles, up to a grid rotation, a harmonic quadratic and affine
+terms): **[proved]**, L23 REPORT 11.26, referee R27 items 1-2 PASS WITH FIX (2026-12-13). Previously [cited, implicit] +
+[cert to 1500]; the certificate stands as a cross-check.
 
 **Project results used [proved]:**
 - Lemmas 0, 1, 2 (LAP 1; R12 1.1);
@@ -760,5 +762,5 @@ Claim 7.7 `c.applytop` with its verification of (P.ints)]. Earlier versions of t
 **Not used anywhere in the scheme:** F, SE-i/ii, |D| <= 1, MT0, GR, (*), 10.2-GA, R(C), Prop. E, LS-red, UL2, the
 comparison/maximum-principle results of secs. 2-6. Those remain diagnostics and alternative routes.
 
-**Conclusion.** Given the four open combinatorial inputs (M), K2, JC, CH (NK4 is proved), and FD-ID, Lemma 10.3 holds for every
+**Conclusion.** Given the four open combinatorial inputs (M), K2, JC, CH (NK4 is proved; FD-ID is now proved, L23 REPORT 11.26), Lemma 10.3 holds for every
 circle, with every step [proved] or [cited]. **No analytic statement remains open in this scheme.**
