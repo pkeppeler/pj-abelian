@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:14Z (L23 841b470, cb08eb2): Diamond base table; the Ford/Diamond base is written
+
+- **L23 M43, Diamond base (REPORT 11.15, annals_diamondbase.py).** Scope T1-T5 and Thm 7.4; T6 is not claimed at Diamond (c2 = 1). In rotated coordinates (U,W) = (x+y+1, x−y), all 67 objects (T0, the 6 pieces, T0±v_i0, the T4/T5 placements, lattice translates in [-3,3]²) are discrete rectangles on the parity sublattice, with bounds affine in k [VAL to 1500, both chains, k = 2..26]. **Lemma S (stretching)**, stated and proved: inserting two columns into a gap ≥ 4 between consecutive critical values preserves disc, EDGE-touching, unique triple point, vertex-disjointness and edge-emptiness. Mechanical check: 53 stretched configurations per chain, 0 differences. K0 = 7 is derived by script from all same-axis affine differences, so k = 2..8 covers every k. Table: ALL PASS in both chains. By hand: |T0| = 2k(k+1), T2, the T74 tiling. Relies on 10.12 AFF/SHAPE and 9.7.
+- **Status:** with Ford (11.14), the Ford/Diamond base is written in full except LAYOUT (i), frame equivariance for the rotation and shift classes. Neither table is refereed yet; R16 has them queued (Diamond first, with Lemma S's threshold against the script's criterion). L23 is listing every relied-on statement with its referee status.
+- **Clean rerun:** annals_diamondbase 1500 IDENTICAL.
+- **L24** parked (T_k) in LAP 13.13 and started on (R1-base): a probe of whether each base state re-reads as a face of A's own figure, then symbolic identities via P4 ρ-uniqueness.
+- README: the base paragraph, the open list and the L23 row now say both tables are written and unrefereed, with one step (layout in rotated and shifted orientations) left.
+
 ## 2026-12-13 21:12Z (L24 cb31c22, b31f46d; L31 3c898ef; L8 325eb4e)
 
 - **L24 13.12: wall touching (T_k) not proved; parked with its sharpest form.** Route 1 (top wall plus mirror): Thm 13.1 holds on the top wall too, but the mirror only transfers touching, it does not create it. Route 2: U* is least, so raising never contradicts anything, and lowering is blocked away from the wall (13.8, 13.10). With the interior neighbours owned, F(0,Y) = Lap F(1,Y) − e(1,Y), so touching ⟺ some owned wall-adjacent cell has e = Lap F. The open input is where the identity's boundary value-3 cells fall relative to the Ford web. [cert]: W = 3001 side 41/41, top 24/24; W = 4800 side 91/91, top 39/39; ladder levels 0-5; 600/1000 via L31's R1 tables. (T_k) belongs to the c(W) theory, not the main proof. **L24 is reassigned to prove (R1-base)**, which is on the main proof's critical path and was unowned.
