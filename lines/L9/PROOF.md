@@ -8,7 +8,7 @@ named lines, listed for the referee in sec. 7); **cited** a published statement 
 mean "written, with every inequality, and refereed" (referee 1 on NOTES secs. 1-3, referee 2 on this file).
 
 **Status of the whole (revised 2026-12-13, after referee 11): both bounds are complete on the trust base, and every
-step we wrote is refereed (referee 11's minor fixes to P2/P3 pending). One cited input, Annals Lemma 10.3, has a published proof that L23 reports invalid (under
+step we wrote is refereed (referee 11's fixes applied in df9ffb3). One cited input, Annals Lemma 10.3, has a published proof that L23 reports invalid (under
 audit by referee 10; repair by L24). The lower bound uses only its lower half (Lap >= 3 - k - 1[cent]). The upper
 bound uses Lap <= 1. Both halves are [cert] to c <= 1500.** Written steps refereed by referee 3a
 (`docs/referee_3a.md`), certificates audited by referee 3b (`docs/referee_3b.md`); all their findings closed. This is
@@ -45,7 +45,7 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
       - Referee 9 passed P1 (`docs/referee_9.md`); its fixes are applied in 4c808f4.
       - Referee 11 passed P2 and P3 with fixes (`docs/referee_11.md`). It found no fatal error, and its independent
         recursion (`analysis/referee_11/ref11_chains.py`) checks every step to c <= 1500. Its fixes, mostly wording,
-        are with L21.
+        are applied (df9ffb3).
       - L22 proved the same localization conclusion by a different route, as a cross-check. Its two non-overlap
         conditions are certified to c <= 1500 but not proved for all c.
     - Cited Annals inputs (referee 11 sec. 3):

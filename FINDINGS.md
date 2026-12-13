@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:41Z (L21 df9ffb3 and referee 11 addendum 3566bc3, merged): R11's fixes applied; P1-P3 closed
+
+- **L21 applied all of referee 11's fixes** (`lines/L21/P2_stepB.md`, `P3_chains.md`; no script changed).
+  - P2: Step 1(d), the case of one piece in two copies, is added.
+  - P3's corollary now states what is proved: every cluster satisfies Lemma A's conclusion, and Theorem R's step 1
+    runs with Theorem P3 in place of Lemma A. G2/G3 for chains are explicitly not claimed.
+  - The step (R_T) => (a2) goes through Lemma BR' and its finite-web reduction. Annals Lemma 4.4 is no longer used.
+  - The cited-input list is referee 11's items 1-8, with Lemma 10.3 and the web remark used only for their lower
+    bounds.
+- **Referee 11 addendum** (`docs/referee_11.md`); verdicts unchanged.
+  - From c.applytop, P2/P3 use only that six specific tiles are pairwise disjoint. Together with c.doubledecomp, that
+    is all of (K1).
+  - They do not use "only the listed pairs intersect" or the path property. (K1) is cert to 1500, including the
+    c = 8k^2+1 family.
+  - Lemma L does NOT imply L22's conditions NI/NI2, and does not need them. It proves weaker statements that suffice
+    for Sigma to split into the single copies' graphs. So L22's caution about deriving NI2 from NI does not apply.
+  - Many pairwise-touching copies are covered, because Lemma L (i) is proved for every pair via IP. The 1500 run
+    includes C = (1444, (1,76)), where 20 copies touch pairwise, and passes.
+- **L21's line is complete.** P1 (refereed by R9) and P2/P3 (refereed by R11) are done, with all fixes in.
+- **What (a2) still needs, all cited:** the Annals inputs on R11's list. L23 is line-checking them. The one with a
+  reported broken proof is Lemma 10.3's lower bound, which L24 is repairing.
+- **L24 progress, from its session log; nothing pushed, unreviewed:** at k = 2 non-centre points, the lower bound
+  appears to follow from a "string thickening" argument via a smaller circle's web (tested to c <= 120). The k = 3 and
+  centre points are being analysed. Every generic tile to 300 has exactly 4 interior k = 3 points.
+
 ## 2026-12-13 16:39Z (L21 4c808f4, merged): referee 9's fixes to P1 applied
 
 - **F1/F2: the Ford shape lemma is now orientation-free.** It is proved from Def. 7.1 and Lemma 5.1 alone, with no
