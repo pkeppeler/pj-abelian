@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:04Z (merge 3e9d1d3: P1 f421d44, L32 5751bd9; README 88fadad)
+
+- **L29: solver on a fully generated catalogue at W = 600 [cert, reported, commit pending]:** all 17 Hessians from
+  the construction (9 circle Hessians from annals_odo odometers extended by the lattice cocycle; 8 integer Hessians
+  explicit), 0 from data. Every solver statistic identical to the data-catalogue run (pairs 1809706, versions 1601,
+  iterations 225527416, solved_wrong 0, sub-patches 29/29); the least solution equals U* cell for cell (brute-force
+  identity, idempotence and burning PASS). Next: 4800 criterion with the generated 7801 catalogue (2-3 min), the full
+  4800 solve (2.4 h, 10 GB, in L29's own environment), and a pre-registered identity-free run at 600 (provable lower
+  bound start, parameters fixed by a rule using no identity; identity used only to compare).
+- **P1 ISSUES I10:** the paper claims more than PROOFMAP in 10 places (FD-ID absent; LAP sec. 10, JC, CEN unrefereed;
+  L32's DT2(b) unrefereed; SG Diamond corner unreconciled; ROOT4 base closed and refereed by the same referee, R20)
+  and less in 5. Paper claims unchanged until the README update. ROOT4 base sent to R22 for an independent check.
+- **README correction (claim less):** FD-ID added as a fourth certified-only input (the cited paper asserts it without
+  a separate proof, per R12 F4; certified for all 948 Ford and Diamond circles to curvature 1500; L23 writing a proof).
+- L32 pre-registered the non-circle test (PREREG_noncircle.md, 5751bd9) before running: tangency points as rank-1
+  limits of packing circles, with gates G1-G3; "other" Hessians classified O1-O4.
+
 ## 2026-12-13 23:02Z (merge e9b0937: L24 2f56c83/9d11011/a9df478, L27 4329785, R24 000d92c)
 
 - **L24 LAP 14.9: (EF-4) at post-Diamond Ford splits [proved for all k >= 2, both Diamond chains]** given AFF (L23
