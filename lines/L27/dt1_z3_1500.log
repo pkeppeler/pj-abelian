@@ -56,6 +56,7 @@ KEY ('w>c', 'T5', 3, 'U2', 'D') k>=3 member 2 radius -1+1k tip axis y split axis
    ('Z2 tip identity, all k', 'T4', 's%2', 1, 'pole') 12
    ('Z2 tip identity, all k', 'T5', 's%2', 0, 'pole') 12
    ('Z2 tip identity, all k', 'T5', 's%2', 1, 'SPLIT TIP') 12
+   ('Z3 touching key: X, Y, Z own the four squares at p exactly once each, all k (UNSAT)', True) 48
    ('key with < 3 values of k (k=2 only: F parent)', ('F', 'U0')) 8
    ('key with < 3 values of k (k=2 only: F parent)', ('F', 'U2')) 8
    ('key with < 3 values of k (k=2 only: F parent)', ('Q', 'F')) 8
@@ -64,6 +65,7 @@ KEY ('w>c', 'T5', 3, 'U2', 'D') k>=3 member 2 radius -1+1k tip axis y split axis
    ('non-vacuity gate (SAT)', 'Z1a: p(k) common vertex, claim side', True) 48
    ('non-vacuity gate (SAT)', 'Z1b: some common vertex', True) 48
    ('non-vacuity gate (SAT)', 'Z2 non-tip: M owns a square at p', True) 48
+   ('non-vacuity gate (SAT)', 'Z3: cover at p(k), claim side', True) 48
    ('non-vacuity gate (SAT)', 'member has a vertex', True) 216
    ('types / split axes / #common / parity constant along key', True) 72
 FAILS []

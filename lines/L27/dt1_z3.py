@@ -12,6 +12,7 @@ Members are modelled as (shape, radius m, doubled centroid relative to cent(T_Q)
 z3 then proves, for ALL integers k >= k_min of the key:
   (Z1) the triple has exactly one common footprint vertex x (existence and uniqueness), or none at all (keys that are
        not touching at any k in range);
+  (Z3) on touching keys, X, Y, Z own the four squares at x exactly once each (the cover used for N3, W2.md 10.13);
   (Z2) for every two-square Diamond member M (radius m): x - cent(M) = +-(2m) e with e an axis unit vector (doubled
        coordinates), i.e. x is a tip of M; pole iff e is perpendicular to M's split axis.
 Non-vacuity gates (R15 FIX L27-W1): every UNSAT verdict has a SAT check of the same encoding with the claim removed;
@@ -146,6 +147,12 @@ def main():
             ok = r1 == z3.unsat and r2 == z3.unsat
             st[("Z1 touching key: p(k) is a common vertex and the only one, all k (UNSAT x2)", ok)] += 1; nZ1 += ok
             if not ok: fails.append(("Z1", key, r1, r2))
+            # Z3 (cover, for W2.md 10.13 N3): the three members own the four squares at p(k) exactly once each, all k
+            cover = z3.And([z3.PbEq([(sq_in(j, a, b), 1) for j in range(3)], 1) for (a, b) in sqc(px, py)])
+            gate("Z3: cover at p(k), claim side", base[:1] + [cover])
+            s4 = z3.Solver(); s4.add(base[:1] + [z3.Not(cover)]); r4 = s4.check()
+            st[("Z3 touching key: X, Y, Z own the four squares at p exactly once each, all k (UNSAT)", r4 == z3.unsat)] += 1
+            if r4 != z3.unsat: fails.append(("Z3", key, r4))
             # Z2: tip identity for two-square Diamond members (an identity of affine forms, checked symbolically)
             for j in range(3):
                 unit, af, ax, dia = model[j]
