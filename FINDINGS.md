@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:49Z (L31 9e8cdca + 56d5d79): top step not closed; every centre-column identity exhausted
+
+- Candidate (i) (below-cell contact with P0's defect cell) is the rung condition, automatic by L30. L16's slope identity b + c - [yd>0] - [pd>0] = -1 - s0 is also automatic (survivor sets identical with and without it). The W = 1000 survivors (187,0), (188,0), (189,145) satisfy every centre-column identity.
+- Preference rules (prefer yd > 0, then largest Y1 contact area or largest b) move c-unique-correct from 569 to 599-603 of 890. Post-hoc tie-breaks, not counted as progress.
+- Blind Y0 top cell from the Y0-Y1 chain (a0 in {-xc, -xc+1}, b0 = b1 + (a0 + a1 + 1)/2): true s0 among 1-2 candidates in 1273/1414 widths (W >= 60); over 1298 widths with a tangent Y1 cell, true (b, yd) survives 903 (70%), c unique and correct 522 (40%); W = 3001 gains a spurious (562, 0, 2046).
+- So the missing datum is off-axis (the Y defect's vertex / vertical-edge geometry, or a Y0 side-cell contact). Next: test those as hard constraints; else find the first cell where the candidate completions disagree.
+
 ## 2026-12-13 20:48Z (L21 e3cf9c3; L30 ec810dd): order choice agrees; s0 window and the residue filler
 
 **L21 (e3cf9c3, JC.md 2.39, order_cmp.py):** per-circle order choice (up_succ.py) vs L23's annals_succ.py --unit on every circle with no line and at most one unit parent, c <= 600: AGREE 840/840, 0 disagreements. L21 now on (B) Ford + centre base clauses.
