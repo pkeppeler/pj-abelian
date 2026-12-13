@@ -1,0 +1,2 @@
+# python3 lines/L31/selectfill.py 600  (even W in 60..600 with >= 2 top_step survivors, extracted Y0)
+{'widths': 95, 'survivors': 229, 'passing': 155, 'true survives': 88, 'least passing gives the true c': 95, 'least passing unique up to identical columns': 95, 'true survives and rule misses (would refute the proof)': 0, 'exactly one distinct passing column': 46}

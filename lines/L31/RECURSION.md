@@ -548,7 +548,16 @@ piece).
         to 1450/2125 (blind). The truth is the least column in only 919/1806 and 1006/1921, because the
         below-truth survivors are common. That is a preference rule and is not counted as progress; it is listed
         to show the direction of the errors.
-      - Table check of the exact rule: see `selectfill.py` (even W in 60..600 with >= 2 survivors).
+      - Table check of the exact rule [cert] (`selectfill.py 600`, logs/selectfill_600.log): 95 even widths in 60..600
+        with >= 2 survivors (229 survivors, 155 passing). The least passing column gives the true c in 95/95 and is
+        unique up to identical columns in 95/95; the truth survives in 88, and in 0 of those does the rule miss (no
+        counterexample to the proof). In the 7 widths where the truth did not survive, the least passing column still
+        has the true c.
+      - Piece count of the refutation, first proxy (logs/axisfill_1000_pieces.log): the LARGEST removable set (whole
+        domain) is 346532 cells for (187, 0) and 47560 for (188, 0). Constant-Hessian components on it: 172k and 31k,
+        almost all tiny (the Ford mosaics), 238 and 102 of area >= 8. This proxy does not count L29 pieces (a Ford
+        piece is a periodic mosaic, not one component) and is not evidence either way; a real piece count needs L29's
+        piece segmentation.
   - Extraction-free coverage: Y0's top cell from the Y0-Y1 chain instead of the extraction (default mode now;
     a0 in {-xc, -xc+1}, b0 = b1 + (a0 + a1 + 1)/2):
     - the true s0 is among 1-2 chain candidates in 1273/1414 widths (W >= 60);

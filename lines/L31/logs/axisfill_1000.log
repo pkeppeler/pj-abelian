@@ -1,0 +1,17 @@
+W=1000 candidate (b=189, yd=145, c'=681, pd'=213): axis rows with Lap > 1: 0 []; mirror breaks: 0 first []; cells differing from true v: 0; nearest to axis (x, y, distance): None
+   fill - true: min 0 max 0; supersolution violations 0, negatives 0; axis column differs from true at rows []..[] (0 rows), diff at row 1: 0
+   no removable set in windows up to half-size 256
+W=1000 candidate (b=188, yd=0, c'=681, pd'=169): axis rows with Lap > 1: 0 []; mirror breaks: 0 first []; cells differing from true v: 95094; nearest to axis (x, y, distance): (500, 146, 1)
+   fill - true: min 0 max 24; supersolution violations 0, negatives 0; axis column differs from true at rows [146]..[212] (67 rows), diff at row 1: 0
+   support of fill - true: rows 90..501, columns 100..500 (distance from axis up to 401)
+   top level set (= removable set, max excess 24): 1 components; smallest has 6611 cells, rows 163..316, columns 298..500
+   excess >= 1: 95094 cells, rows 90..501, columns 100..500
+   excess >= 2: 88946 cells, rows 99..495, columns 129..500
+   smallest scanned window holding a removable set: half-size 256 at axis row 1 (largest removable subset 23166 cells)
+W=1000 candidate (b=187, yd=0, c'=682, pd'=664): axis rows with Lap > 1: 0 []; mirror breaks: 0 first []; cells differing from true v: 249593; nearest to axis (x, y, distance): (500, 146, 1)
+   fill - true: min 0 max 43; supersolution violations 0, negatives 0; axis column differs from true at rows [146]..[682] (537 rows), diff at row 1: 0
+   support of fill - true: rows 90..682, columns 1..500 (distance from axis up to 500)
+   top level set (= removable set, max excess 43): 1 components; smallest has 3554 cells, rows 186..315, columns 358..500
+   excess >= 1: 249593 cells, rows 90..682, columns 1..500
+   excess >= 2: 243791 cells, rows 97..681, columns 3..500
+   smallest scanned window holding a removable set: half-size 192 at axis row 193 (largest removable subset 26560 cells)
