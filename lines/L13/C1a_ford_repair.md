@@ -364,8 +364,13 @@ checks:
   * Different groups are separated (no overlap, no 4-adjacency).
 * **Mutation control.** Lowering Lap by 1 at one corner of each tile (3 <= q <= 12) makes Step A fail in 44/44
   tiles.
-* Result: PASS (`repair/ford_repair_check.log`, about 4.5 min).
+* Result: PASS (`repair/ford_repair_check.log`, about 5.5 min).
 
-Referee 5's `ford_chain.py` reports 689,687 clusters for q <= 64. It counts differently: it includes m = 1 pieces and
-counts per (tile, cluster) over its own recursion. My count is the m >= 2 groups of the classified recursion. The two
-scripts are independent implementations of the same statement; neither imports the other.
+Referee 5's `ford_chain.py` reports 689,687 clusters for q <= 64. The difference from my 435,575 is only the grouping:
+* referee 5 groups sub-pieces by "interiors overlap or are 4-adjacent";
+* I group by the classification of sec. 3.2. A classified group need not be adjacency-connected. For example, the pair
+  E_3, E_4 with q_2 = q_1 + 1 has non-adjacent interiors, so it is one group for me and two clusters for referee 5.
+  Both groupings are valid inputs to (S).
+
+My script reimplements referee 5's grouping as a count-only recursion and gets **exactly 689,687**, which reconciles
+the two numbers. Neither script imports the other.
