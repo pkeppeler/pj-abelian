@@ -1818,8 +1818,11 @@ adjacent squares at x), and j is a convex corner of T (T owns 1 square at j).
     adjacent. And x, j stay adjacent.
 - (D2) *(O) reduces to G after one step.* In (O), S owns exactly 1 of A's squares at j [cert]. So G(T_S; x − t_S,
   j − t_S) holds [proved from the cert by the same argument].
-- **So the germ list is finite: one germ G, plus the one-step reduction (O) → G.** Along the (P) descent of x, G
-  persists until x's squares split, which is the (P) terminal step.
+- **So the germ list is finite: one germ G, plus the one-step reduction (O) → G.** (R16 FIX, referee_17 sec. 15.)
+  D1 applies only when the descent tile is a level-1 subtile owning j's square as well as x's squares. At base level
+  this is [cert] (step 3 data). Below base level, the (P) descent tile is ct_predict's C_i string tile. That it also
+  owns j's square is **not argued and not certified here**, so "G persists along the whole (P) descent" is withdrawn.
+  Only the base-level step is claimed.
 
 **The lemma the induction would need, stated before encoding.**
 - **Lemma (R1-G), proposed.** Let C be generic, (x, {s1, s2}) ∈ Ω(C), u the own direction at x, and j ∈ J_u(C)
@@ -1832,9 +1835,10 @@ adjacent squares at x), and j is a convex corner of T (T owns 1 square at j).
   - At 600, look at straight neighbours w of a convex-corner joint c ∈ J_{k(w)} with neither point a seam end and
     both in one subtile, the exact Ω-germ of (E)/(K).
   - w ∈ J_{k(w)} in **3,920 of 15,216** cases (1,056 of 4,152 at 300).
-  - So no statement in terms of T_C, its level-1 tiling and the germ can give (c). The extra input has to be X-level:
-    x is where X's neighbour along ∂A changes (B to C). That fact is invisible in A's own world, where both outside
-    squares at x belong to one neighbour k (W2).
+  - So (c) is **not decidable from level-1 intrinsic data** (T_C, its level-1 tiling, the germ). R16's level-2
+    refinement (referee_17 sec. 15) does not separate the cases either, so it is not decidable from level-2 intrinsic
+    data. X-level data (x is where X's neighbour along ∂A changes from B to C, invisible in A's own world because of
+    W2) is the **natural candidate**, not an established requirement. (Wording fixed per R16.)
 - **On forms for corner offsets.** The offset j − x is always the unit d (14.1), so it needs no forms. What needs
   forms is the position of x itself: the B|C junction on ∂A. That position is affine in the Def. 7.1 placements of
   B and C relative to A. L23's annals_r2_sym.py placements (read-only) would supply it.
@@ -1921,6 +1925,73 @@ X-piece) owning each outside square.
   Y's Farey/Diamond data, k.
 - First step: check that the Def. 7.1 placements of the pieces across A's sides are affine in k along the chain.
 - Y generic (144/808): **no finite-type statement by either route**. Stop there, as instructed.
+
+### 14.4 (B-F, c4 > 0) continued: affinity along {A, Y} chains, the (S) statement for z3, and the (R2) traces of the Y-generic junctions
+**(i) Affinity in k [cert to 600; `c4chain.py`, logs `c4chain_300.log`, `c4chain_600.log`].**
+- Chains on {A, Y} with ≥ 3 members: 24 at 300, 56 at 600 (Y types U, F, D; no Y-generic chain reaches 3 members by
+  600).
+- Along each chain, the following are **affine in k**, checked by second differences over every 3 consecutive members:
+  - the lattice vectors u (q.nb) of the A, Y and pred slots, both signs;
+  - every level-1 piece's doubled centroid offset 2t_P − D_X;
+  - every piece's offset t_P − t_A from both A pieces.
+
+  The count is 0 non-affine features out of 1,344 at 600 (each chain × 4 feature families × pieces).
+- All X_k frames agree with A's canonical frame up to translation (A's piece is the canonical A tile translated), so
+  the comparison is frame-consistent.
+- Why it should be true (sketch, not checked): along an Apollonian chain on two fixed circles the curvature satisfies
+  c_{k+1} − 2c_k + c_{k−1} = 2(c_A + c_Y), so it is quadratic in k. The Prop. 5.4 vectors are Lemma 5.1 square roots
+  of quadratic tangency data, which suggests they are affine in k. annals_r2_sym.py's placements are linear in the
+  Prop. 5.4 vectors, so all Def. 7.1 placements would be affine in k. Status: [cert]; the sketch needs the square
+  root to be exact (a perfect square in k), which I have not shown.
+
+**(ii) The fcz3-style statement of (S), for Y ∈ {U, F, D}. Stated, not yet encoded.**
+- *Parameters.*
+  - A: Ford, Farey parents q1 > q2 ≥ 1, q = q1 + q2. Canonical frame of L23 11.14: F = [0,q)², line translates
+    F ± (q, 0).
+  - Y: unit; or Ford (q_Y, with its Farey data); or Diamond (its k_Y).
+  - Chain index k ≥ 1.
+- *Placements.* Every piece P of X_k sits at t_P − t_A = α_P + k β_P, where α_P and β_P are integer linear forms in
+  (q1, q2, Y-data), read off from annals_r2_sym.py's Def. 7.1 identities and Prop. 5.4 along the chain. To be
+  derived symbolically; currently [cert] affine numerically.
+- *Shapes near A.* The A± and Y± pieces are explicit: blocks, a Lemma 4.5 Diamond, or units. The two pred pieces are
+  copies of T_{X_{k−1}}, which is NOT explicit. So the statement needs an invariant carried along the chain:
+  - **(I_k)** Every square of T_{X_k} \ A that is edge-adjacent to A is covered by an explicit depth-≤ d copy of A or
+    of Y (or of one of Y's parents), at a position α + kβ.
+  - c4line [cert] confirms (I_k) at the two squares across each junction x (A-copies shifted by e, Y-copies, Y's
+    parents). Along whole sides it is **untested**; that is the next check.
+- *Claim (S_k).* Let N = (0, q) and S = (0, −1) be the non-line outward directions. For each of A's two non-line
+  sides, the outside squares across it meet at most one level-1 piece of X_k.
+- *z3 form.* Given (I_k) with explicit (α, β) forms, (S_k) is a universally quantified statement over integers
+  (q1 > q2 ≥ 1, Y-data, k ≥ 1, side position 0 ≤ i < q): the two pieces covering consecutive side squares i, i + 1
+  are equal, or one of them is "out". This is linear integer arithmetic once the shapes are explicit, as in fcz3.
+- *Induction.* (I_{k−1}) together with the Def. 7.1 placement of pred inside X_k gives (I_k). The base is k = 1,
+  with X_0 explicit (base pred types U/F/D in c4p_series).
+- **Open inputs:** the symbolic (α, β) and (I_k) along whole sides. Both are finite-type checks.
+
+**(iii) (R2) traces behind the Y-generic junctions [cert to 600; `c4r2trace.py`, logs `c4r2trace_300.log`,
+`c4r2trace_600.log`].**
+- `c4r2trace.py` is a copy of L27 dgg_chain.py at 8870f90 with two changes:
+  - the inL condition on the overlap-adjacent T1+ match (L23 M51 fix);
+  - start faces = the junction faces of c4 > 0 circles whose two-square member is a Ford A in slot 2/3.
+
+  It uses L23's annals_succ/annals_odo at 8870f90, read-only.
+- L23's enumeration has both orientations (Annals and mirror). The counts are exactly twice the per-orientation ones:
+  - Y generic: 288 = 2 × 144;
+  - Y ∈ {U, F, D}: 1,328 = 2 × 664.
+- **Every one of the 288 Y-generic chains uses only canonical-proved rows (T5 and odd-s T4). None is overlap-adjacent
+  and none is even-s T4.** Chain lengths are 2 (176), 3 (96) and 4 (16). Terminals: Ford 160, Diamond 128.
+- The control (Y ∈ {U, F, D}): all 1,328 are one step, odd-s T4, ending at a Ford (1,264) or Diamond (64) terminal.
+- *Scope of the rows used.* 416 non-terminal steps over the 288 Y-generic chains:
+  - 24 at an Annals-orientation Q with no unit parent: [proved] scope at 8870f90;
+  - 24 at a mirror Q with no unit parent;
+  - 368 at a Q with a unit parent (184 Annals, 184 mirror).
+
+  Per the scope statement at 8870f90 (L23 M55), the last two groups are proved mod P4 (cert 600). L23 M56 (723ff41,
+  not in 8870f90) claims P1–P4 at mirror and one-unit-parent Q as proved; I have not checked that.
+- **So route (b) for the 144 Y-generic junctions is unblocked, conditional on P4 at mirror/unit-parent Q:** the (R2)
+  traces they need pass only through proved row families (T5, odd-s T4).
+  - What remains for (b) is to state the X-level datum carried along the trace and check that the (R2) step preserves
+    it. Not done.
 
 ## 11. What fails (smallest counterexamples)
 
