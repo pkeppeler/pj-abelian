@@ -1,0 +1,10 @@
+   6.1 (EDGE) hypotheses hold (k=1) 552
+   6.1 (EDGE) hypotheses hold (k=2) 1844
+   6.1* hypotheses hold (k=1) 552
+   6.1* hypotheses hold (k=2) 1844
+   P.graph holds (k=1) 3168
+   P.graph holds (k=2) 4455
+   conclusion holds (k=1) 552
+   conclusion holds (k=2) 1844
+counterexamples: 0
+RESULT NO COUNTEREXAMPLE
