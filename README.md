@@ -20,7 +20,7 @@ agree with it. Of six cap predictions, five were exact and one (W = 13200) was o
 were committed only after their runs had started (details [below](#verified-widths-put-the-switch-at-136279)).
 
 **How solid this is.** The proof is not complete. It is conditional on an explicit trust base. Beyond the
-range checked by computer, both the upper and the lower bound rest on three statements in our re-proof of a cited
+range checked by computer, both the upper and the lower bound rest on four statements in our re-proof of a cited
 lemma (Annals 10.3) that are certified by computer but not yet fully proved:
 - (R1), that a junction point of the parent level never reappears as a junction point inside a child tile's own
   triangulation. This is now proved to follow from its first-level case, which is certified (1832/1832 base
@@ -39,12 +39,15 @@ lemma (Annals 10.3) that are certified by computer but not yet fully proved:
   curvature 600). The centre case is proved. At Ford tiles, the case where the other circle tangent to the three
   parents is a line (c4 = 0) is proved; the case c4 > 0 is reduced, by a refereed argument, to a statement about
   the sides of a single tile, certified to curvature 600. These are separate from the base cases of the 7.3 tiling re-proof below.
+- an identification the cited paper uses without a separate proof, as far as our referee could find: that the
+  potential it builds for a Ford or Diamond circle in its sections 9-10 equals the explicit one of its section 4, up
+  to affine terms. Certified for all 948 Ford and Diamond circles to curvature 1500; a proof is being written.
 
-A fourth statement listed here until now, the entry step at Diamond tiles (certified 288/288 to curvature 600), is
+A further statement listed here until now, the entry step at Diamond tiles (certified 288/288 to curvature 600), is
 now proved for all five families and refereed, with the referees' fixes applied and the scripts rerun here. The
 table of face transitions it uses has two independently written proofs that agree case by case, and every solver
 step in it now carries a test that its encoding is not vacuous. The items listed here earlier ((N1), the generic
-half of (EF), (W2), (PA_1)) are now proved or follow from these three. The re-proof of the published tiling lemma it uses (Annals 7.3, with Lemma 6.1) is written: Lemma 6.1 in
+half of (EF), (W2), (PA_1)) are now proved or follow from these. The re-proof of the published tiling lemma it uses (Annals 7.3, with Lemma 6.1) is written: Lemma 6.1 in
 the edge form the argument needs, and clause T6 inside the joint induction, together with the base cases at Ford and
 Diamond tiles, which the paper does not prove (see below). A referee session found a circular step in it: our proof of the
 paper's Claim 7.9 used clause T1 at the same level, which only comes out of Lemma 6.1, whose hypotheses use
@@ -192,7 +195,7 @@ examples, with standalone scripts, are in [`docs/annals_minimal_checks.md`](docs
 | Annals statement | What we could not follow | Our replacement proof |
 |---|---|---|
 | Prop. 4.3 Claim (and Lemma 10.5, which uses the same scheme) | the Claim as written fails for a 4-cell set at q = 3; the proposition itself holds in every case tested | proved for Ford circles and diamond circles; for all other circles proved given cited lemmas that include the lower half of Lemma 10.3, which is itself being re-proved (next row), so the lower bound shares the open statements; certified to curvature 600 by two independent programs; refereed |
-| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and have not been independently rechecked | induction over circles plus chain statements; audited twice, no analytic step open; **three combinatorial statements open** ((R1) at the first level, (R2) at its third junction type and one clause of its Ford end case (EF-4), the Ford base case with c4 > 0), certified to curvature 600; the Diamond entry step, (N1), (W2), (PA_1) and (DF-a) now proved or reduced to these |
+| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and have not been independently rechecked | induction over circles plus chain statements; audited twice, no analytic step open; **three combinatorial statements open** ((R1) at the first level, (R2) at its third junction type and one clause of its Ford end case (EF-4), the Ford base case with c4 > 0), certified to curvature 600, plus the Ford and Diamond identification it uses, certified to curvature 1500; the Diamond entry step, (N1), (W2), (PA_1) and (DF-a) now proved or reduced to these |
 
 Smaller items: conventions, likely misprints and degenerate cases.
 - **Lemma 6.1** (criterion for a tiling, used in 7.3): needs paths along square edges instead of the induced
@@ -435,7 +438,8 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 ## What is still open
 
-* **Three certified statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level; (R2) at the
+* **Four certified statements** in our re-proof of the Annals Laplacian lemma: the Ford and Diamond identification
+  above (certified to curvature 1500, proof in progress); (R1) at the first level; (R2) at the
   successor statement of its third junction type (two routes under way: one reduces it exactly to a single
   containment statement, for which the depth of any fixed identity table would have to grow with the circle size in
   all data to curvature 600; the other, pending an audit of what the argument actually uses, to one property of the
