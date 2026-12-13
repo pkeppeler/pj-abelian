@@ -1,8 +1,9 @@
 """L23 M40: the Ford base of Lemma 7.3 (T1-T5, Thm 7.4) as a finite symbolic table over RATIO CELLS.
 
 Canonical Ford frame (annals_fordseam.py LAYOUT/LATTICE; Annals' labels 1 = the q1-circle, 2 = the q2-circle,
-3 = the line; q1 > q2 >= 1, q = q1 + q2; eps = -1 class, the other class is its image under the central symmetry
-sigma, see VAL):
+3 = the line; q1 > q2 >= 1, q = q1 + q2; this is the frame of a VAL map of sign eta = -1; a map of sign eta = +1 is its
+composition with the central symmetry sigma, see VAL. eta is a frame choice, not a class of circles: -1 is in D4, so
+every circle has an eta = -1 map. Code variable: eps):
   F = [0,q)^2;  T1+ = [q2,q) x [0,q1),  T1- = [0,q1) x [q2,q),  T2- = [0,q2)^2,  T2+ = [q1,q)^2;  T3+- = points (0,q2),
   (q,q1);  v10 = (-q1, q), v20 = (-q2, -q), v30 = (q, 0);  v0i = i v_i0;  parent tiles are q_i x q_i squares.
 All coordinates of all rectangles below are HOMOGENEOUS linear forms in (q1, q2) (no constants). Hence:
@@ -21,8 +22,8 @@ are recorded as a control), T74 (the 6 neighbours F + v touch F; all other latti
 coefficients in [-3,3]^2 are vertex-disjoint from F; tiling: |F| = det Lambda and F n (F + lam) = 0 for lam != 0,
 proved by hand in REPORT 11.14). Degenerate (line) pieces: a point touches a tile iff it is a boundary vertex.
 VAL [cert]: on every real Ford circle 4 < c <= K (both classes), the real F, labelled T-pieces and v_i0, mapped to
-the canonical frame, equal the symbolic ones (class eps = -1 directly; eps = +1 via sigma: v -> -v, T_i^+- -> T_i^-+).
-T6 (q2 >= 2), in canonical AND sigma labels (the eps = +1 class): double decomposition Q/S fitted from the real tiles
+the canonical frame, equal the symbolic ones (map sign eta = -1 directly; eta = +1 via sigma: v -> -v, T_i^+- -> T_i^-+).
+T6 (q2 >= 2), in canonical AND sigma labels (an extra reading; sigma is a symmetry of the model): double decomposition Q/S fitted from the real tiles
 (one formula for both cases 2q2 > q1, 2q2 < q1; VAL below); first clause in the EDGE/square sense; the VERTEX sense
 FAILS at Ford, by exactly 4 single-vertex corner contacts (T1+ R22, T1- R20, T2+ R13, T2- R11), recorded as a check;
 (b), (c) footprint (vertex-set) inclusions.
@@ -44,7 +45,7 @@ def vneg(u): return (fneg(u[0]), fneg(u[1]))
 def vsc(c, u): return (fsc(c, u[0]), fsc(c, u[1]))
 def vi(u): return (fneg(u[1]), u[0])     # multiply by i
 
-V0 = {1: vec(fneg(Q1), QQ), 2: vec(fneg(Q2), fneg(QQ)), 3: vec(QQ, ZERO)}      # v_i0, eps = -1
+V0 = {1: vec(fneg(Q1), QQ), 2: vec(fneg(Q2), fneg(QQ)), 3: vec(QQ, ZERO)}      # v_i0, map sign eta = -1
 V0i = {k: vi(v) for k, v in V0.items()}                                       # v_0i
 ROT = ((1, 2, 3), (2, 3, 1), (3, 1, 2))
 SIDE = {1: Q1, 2: Q2, 3: None}
@@ -249,7 +250,7 @@ def check_cell(q1, q2, O, ROT=ROT, transport=False):
             Ts0 = ("T1+", "T1-", "T2+", "T2-", "T3+", "T3-")
             lit_bad = [(x, y) for x in Ts0 for y in names if y != x and ((foot(C[x])[1] & foot(C[y])[1]) or (C[x][0] & C[y][0])) and frozenset((x, y)) not in Eset]
             res["(G3) T6 first clause read LITERALLY in mirror labels FAILS (EDGE sense)"] = bool(lit_bad)
-        def sig(n):   # central symmetry sigma on labels (the eps = +1 class)
+        def sig(n):   # central symmetry sigma on labels (extra reading)
             if n[0] == "T": return n[:2] + ("-" if n[2] == "+" else "+")
             if n[0] == "R": return n[:2] + str((int(n[2]) + 2) % 4)
             return {"Q": "S", "S": "Q"}[n[0]] + n[1] + ("-" if n[2] == "+" else "+")
@@ -321,6 +322,7 @@ def val(K):
                 if real != symS: ok = False; break
             realF = {g(a - ox, b - oy, Q) for (a, b) in q.sq}
             ok &= realF == concrete([F], q1, q2)[0]
+            ddgood = 0
             if ok and q2 >= 2:
                 # double decomposition: C1's own Def. 9.3 subtiles placed in T1+-, and the degenerate (line) points
                 gv = lambda x, y, g=g: g(x - ox, y - oy, Q + 1)
@@ -339,7 +341,7 @@ def val(K):
                         else:
                             real = {g(a + t1[sgT]["t"][0] - ox, b + t1[sgT]["t"][1] - oy, Q) for (a, b) in w["sq"]}
                             good = real == S_
-                        st["VAL double decomposition piece matched"] += good
+                        ddgood += good
                         if not good: ok = False
             if ok:
                 # M45 (R16 referee_17 sec. 10, FIX 1): the v_0i-derived objects (R tiles, T4/T5 placements) of the REAL
@@ -355,9 +357,11 @@ def val(K):
                     S_ = concrete(Osym[name], q1, q2)
                     return S_ if eps == -1 else sg_(S_)
                 def canpiece(m, sgn):
+                    # M57 (R19 referee_20 sec. 3.6, FIX 6): the real piece of stored sign sgn, in canonical coordinates.
+                    # For eta = +1 the label flip T+- -> T-+ IS the sigma image, so sigma is not applied again (the
+                    # pre-M57 code applied both, rejecting 448 valid eta = +1 maps; harmless, VAL is an existence check).
                     lab = "T%d%s" % (role[m], sgn if eps == -1 else ("-" if sgn == "+" else "+"))
-                    S_ = concrete(PIECES[lab], q1, q2)
-                    return S_ if eps == -1 else sg_(S_)
+                    return concrete(PIECES[lab], q1, q2)
                 v0r = {m: (-vs[m][1], vs[m][0]) for m in range(3)}           # real v_0m = i v_m0
                 def sh(S_, u): return ({(x + u[0], y + u[1]) for (x, y) in S_[0]}, {(x + u[0], y + u[1]) for (x, y) in S_[1]})
                 okR = True
@@ -366,7 +370,6 @@ def val(K):
                              2: sh(canpiece(m, "-"), lin((-v0r[o][0], -v0r[o][1]))), 3: sh(canpiece(m, "-"), lin(v0r[n_]))}
                     for t, X in reals.items():
                         Y = symc("R%d%d" % (role[m], t))
-                        if eps == 1: Y = symc("R%d%d" % (role[m], t))
                         okR &= (X == Y)
                 # T4 / T5 placements: parent tile of role r at cent + lin((v + v0)/2) and cent + lin((v - v0)/2)
                 for m in range(3):
@@ -385,8 +388,9 @@ def val(K):
                 st["VAL v_0i-derived objects (R tiles, T4/T5 placements), frame type (det %+d, %s)" % (detg, orient)] += okR
                 FRAMES.add((detg, orient))
                 if not okR: ok = False
-            if ok: done = eps; break
-        st["VAL Ford circle matched, eps = %s" % done] += 1
+            if ok:
+                done = eps; st["VAL double decomposition piece matched (accepted map only)"] += ddgood; break
+        st["VAL Ford circle matched, eta = %s (sign of the VAL map, not referee_17's VEC sign)" % done] += 1
         if done is None: bad.append(q.C)
         # parent tiles are q_k squares
         for p in q.P:
