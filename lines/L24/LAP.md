@@ -314,8 +314,9 @@ meets the boundary of an adjacent tile.
 Setting (generic C0; pieces = T0, its six left-lattice neighbours and their hierarchies, each with its global
 extension G; g = g_{C0}). A **seam end** is a tuple (P, B, C, x, y, A) where:
 - P is a piece and B ≠ C are non-degenerate subtiles of P;
-- x ∈ T(B) ∩ T(C), y ∈ N(x), and the edge xy has one square in B and the other in C (so xy is a seam of P's
-  decomposition, and y ∈ T(B) ∩ T(C));
+- x ∈ T(B) ∩ T(C), y ∈ N(x), and the edge xy has one square in B \ C and the other in C \ B (so xy is a seam of
+  P's decomposition, and y ∈ T(B) ∩ T(C)). (`seamend.py` always used this; when B, C are an overlapping T_1^± pair and
+  an edge square lies in both, SE-i still holds but the exact rule fails: L21's check);
 - A is a piece with x ∈ T(A) and y ∉ T(A), which owns every square at x that lies in neither B nor C (at least one),
   and owns none of the squares at x that lie in B or C.
 
@@ -323,7 +324,9 @@ extension G; g = g_{C0}). A **seam end** is a tuple (P, B, C, x, y, A) where:
 share a square (the overlapping pair T_1^± of some piece), or (c) x is the centre of a piece containing x in its
 interior. Otherwise it equals 0.
 
-[cert] `seamend.py 300 3` (pieces to depth 3, log `seamend_300.log`): 115,008 seam ends, every deviation in {0, 1};
+[cert, two independent implementations] L21 `lines/L21/se_check.py` (e2d6f66; no L23/L24 code; log
+`se_check_300_d3.log`): SE-i at every seam end, and SE-ii at all 102,272 seam ends where it applies, with c <= 300.
+`seamend.py 300 3` (pieces to depth 3, log `seamend_300.log`): 115,008 seam ends, every deviation in {0, 1};
 104,696 of them have A not strictly inside P, and the exact rule holds at all of these. The naive rule ("1 iff A is
 a subtile of P") fails only in cases (b) and (c): 7,112 + 2,232 overlaps, 632 + 144 centres.
 
