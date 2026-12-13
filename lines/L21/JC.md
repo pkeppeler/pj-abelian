@@ -1029,6 +1029,10 @@ Engine `f1_ef4.py K --log`. It is `f1_omega2.py` plus absolute placement trackin
 - junctions 1152/1152, both partners;
 - centres 104/104, exactly one partner, split 52/52 between the two children.
 
+[cert c <= 600] (`f1_ef4_600.log`):
+- junctions 3360/3360, both partners;
+- centres 216/216, exactly one partner, split 108/108.
+
 In L23's 10.14 frame these partners are the S-partner subtiles T1+/T2+ (E2) or T2-/T1- (E4) of sec. 2.14, and the L
 step is the figure identity of sec. 2.16.
 
@@ -1095,3 +1099,44 @@ step is the figure identity of sec. 2.16.
 
 - If L23's P1/P2 tables list, for each figure triple, the sub-triple at the common vertex, then (T7-g) becomes a
   finite check against those tables. That is the compatibility question for L23.
+
+### 2.29 (T7)'s recursion map against L23's figure tables [cert c <= 300]
+
+Script `jc_t7map.py` (log `jc_t7map_300.log`).
+- X's parent circles are renamed by role, in L23's normalisation: C1 = the parent whose own parents contain the other
+  two; C3 = the parent of both others.
+- A child piece is named by its circle's role, with C4 = a circle that is not a parent of X.
+- Signs are ref8 slot signs.
+
+**The junction triangles are exactly the figure's T-only triangles.** As sets, the junction triples (A, B, C) of all
+generic X <= 300 are {T1+, T1-, T2+}, {T1+, T1-, T2-}, {T1+, T2+, T3-}, {T1-, T2-, T3+}. These are precisely the 4
+T-only triangles of L23's Fig. f.righttile adjacency (of its 22 triangles; the other 18 contain an R tile). This
+also confirms that ref8's slot signs agree with the figure's labels once C2/C3 are put in role order.
+
+**Recursion map** (first next-level triple found; B, C = means the same piece):
+
+| junction triple, A first | count | next triple (U', B', C') | L23 |
+|---|---|---|---|
+| (T1+, T2+, T3-) | 208 | (T1+.C2+, T2+, T3-) | = (Q2+, T2+, T3-), a P2 triple (annals_76sym) |
+| (T1-, T2-, T3+) | 208 | (T1-.C2-, T2-, T3+) | = (S2-, T2-, T3+), a P2 triple |
+| (T1+, T1-, T2+) | 168 | (T1+.C2+, T1-, T2+) | overlap face. P2 lists (Q2+, S3-, T2+), with T1- refined to S3-. Check against P4 |
+| (T1-, T1+, T2-) | 168 | (T1-.C2-, T1+, T2-) | same, mirrored |
+| (T1+, T1-, T2-) | 56 | (T1+.C3+, T1-, T2-) | overlap face (C3 child). P4 |
+| (T1-, T1+, T2+) | 56 | (T1-.C3-, T1+, T2+) | same, mirrored |
+| (T2+, T1+, T3-) | 32 | (T2+.C4+, T1+, T3-) | A = T2: child of a non-X circle (a parent of C2: C3, C5 or C6). P4 |
+| (T2-, T1-, T3+) | 32 | (T2-.C4-, T1-, T3+) | same, mirrored |
+| (T2+, T1+, T1-) | 32 | (T2+.C4-, T1+.C2+, T1-.C3-) | all three refine |
+| (T2-, T1+, T1-) | 32 | (T2-.C4+, T1+.C3+, T1-.C2-) | all three refine |
+
+(Q_i^± and S_i^± are read as the C_i subtiles of T1+ and T1-, as in L23 REPORT 11.5.)
+
+**Reading.**
+- The two non-overlap junction faces step exactly into L23's P2 triples, which are the T4 instances for
+  Q2 = (C2; C3, C5, C6). That is (T7-g)'s triple step in the figure's own terms.
+- The overlap faces (T1+, T1-, T2±) go, per L23, through P2 plus the Q4/S4 faces and the L+ argument. My first-found
+  triple keeps T1∓ unrefined. Whether the canonical choice is the refined (Q2+, S3-, T2+) is a P4 question.
+- The A = T2 faces need C2's own subtiles (circles C3, C5, C6). They are outside the P1/P2 tables as I have them.
+
+**Next.** When L23's machine-readable P4 lands (face, rho triple, Q1/Q2, pattern, s, ordering), compare row by row:
+each junction face's rho = x, and its successor face should be the triple above. The first-found choice will be
+replaced by matching the P4 successor exactly.
