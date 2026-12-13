@@ -1,0 +1,24 @@
+   centre (x, y): SOME choice of U, V is a chain pair: False 24
+   centre (x, y): SOME choice of U, V is a chain pair: True 28
+   centre (x, y): a piece P on A's tower below A is chained with a piece containing x, y: True 52
+   centre: U and V in one chain (same unit circle, identical global extension): False 152
+   centre: U and V in one chain (same unit circle, identical global extension): True 56
+   centre: dev(U) = 0, N = 1, dev(A) = 1 208
+   centre: the counted Ford level: its two subtiles at x are unit pieces (False, False); Ford circle is the parent of U: False 96
+   centre: the counted Ford level: its two subtiles at x are unit pieces (False, True); Ford circle is the parent of U: False 56
+   centre: the counted Ford level: its two subtiles at x are unit pieces (False, True); Ford circle is the parent of U: True 56
+   junction (x, y): SOME choice of U, V is a chain pair: False 80
+   junction (x, y): SOME choice of U, V is a chain pair: True 1072
+   junction (x, y): a piece P on A's tower below A is chained with a piece containing x, y: True 1152
+   junction: U and V in one chain (same unit circle, identical global extension): False 3024
+   junction: U and V in one chain (same unit circle, identical global extension): True 1584
+   junction: dev(U) = 0, N = 1, dev(A) = 1 4608
+   junction: the counted Ford level: its two subtiles at x are unit pieces (False, False); Ford circle is the parent of U: False 320
+   junction: the counted Ford level: its two subtiles at x are unit pieces (False, True); Ford circle is the parent of U: False 1120
+   junction: the counted Ford level: its two subtiles at x are unit pieces (False, True); Ford circle is the parent of U: True 1120
+   junction: the counted Ford level: its two subtiles at x are unit pieces (True, True); Ford circle is the parent of U: True 2048
+   split identity holds: True 4816
+dev(U) a function of (z_U, z_V, c_U, c_V, e)? keys 40, ambiguous 0
+slope difference (alpha_U - alpha_V).e: min -2 max 1, distinct 4
+max branch depth below T0 (junction/centre):  {('centre', 2): 28, ('centre', 3): 104, ('centre', 4): 52, ('centre', 5): 12, ('centre', 6): 12, ('junction', 2): 416, ('junction', 3): 1992, ('junction', 4): 1496, ('junction', 5): 432, ('junction', 6): 144, ('junction', 7): 80, ('junction', 8): 32, ('junction', 9): 16}
+K = 300 time 23.2s
