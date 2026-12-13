@@ -1,0 +1,13 @@
+annals T-only+ ('Q2+', 'T2+', 'T3-') instance readings: [('T4', 'T2+', 3)] | reversed-pair T5 matches: [] | L32 (L): ('T4', 'T2+', 3) OK
+annals T-only- ('S2-', 'T2-', 'T3+') instance readings: [('T4', 'T2-', 1)] | reversed-pair T5 matches: [] | L32 (L): ('T4', 'T2-', 1) OK
+annals overlap(T2+) ('Q2+', 'S3-', 'T2+') instance readings: [('T4', 'Q2+', 1)] | reversed-pair T5 matches: [] | L32 (L): ('T4', 'Q2+', 1) OK
+annals overlap(T2-) ('Q3+', 'S2-', 'T2-') instance readings: [('T4', 'S2-', 3)] | reversed-pair T5 matches: [] | L32 (L): ('T4', 'S2-', 3) OK
+annals T5+ ('R10', 'R31', 'T2+') instance readings: [('T5', 'R10', 0, (2, 3))] | reversed-pair T5 matches: [] | L32 (L): ('T5', 'R10', 0) OK
+annals T5- ('R12', 'R33', 'T2-') instance readings: [('T5', 'R12', 2, (2, 3))] | reversed-pair T5 matches: [] | L32 (L): ('T5', 'R12', 2) OK
+mirror T-only+ ('Q3+', 'T3+', 'T2-') instance readings: [('T4', 'Q3+', 3)] | reversed-pair T5 matches: [] | L32 (L): ('T4', 'Q3+', 3) OK
+mirror T-only- ('S3-', 'T3-', 'T2+') instance readings: [('T4', 'S3-', 1)] | reversed-pair T5 matches: [] | L32 (L): ('T4', 'S3-', 1) OK
+mirror overlap(T2+) ('Q3+', 'S2-', 'T3+') instance readings: [('T4', 'T3+', 1)] | reversed-pair T5 matches: [] | L32 (L): ('T4', 'T3+', 1) OK
+mirror overlap(T2-) ('Q2+', 'S3-', 'T3-') instance readings: [('T4', 'T3-', 3)] | reversed-pair T5 matches: [] | L32 (L): ('T4', 'T3-', 3) OK
+mirror T5+ ('R11', 'R20', 'T3+') instance readings: [('T5', 'R11', 0, (2, 3))] | reversed-pair T5 matches: [] | L32 (L): ('T5', 'R11', 0) OK
+mirror T5- ('R13', 'R22', 'T3-') instance readings: [('T5', 'R13', 2, (2, 3))] | reversed-pair T5 matches: [] | L32 (L): ('T5', 'R13', 2) OK
+# RESULT PASS

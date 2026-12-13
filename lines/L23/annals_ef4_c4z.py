@@ -19,6 +19,7 @@ For each case, ratio cells over all forms (as 11.14) and, in each cell, for A = 
   (1) A owns exactly two squares at x, the other copy the other two;
   (2) A's two squares lie in two different PIECES of the same sign (same-sign split at x);
   (3) for each split child S_i (side r_i), with s_i' the outside square edge-adjacent to s_i and e_i = s_i' - s_i,
+      [M62] e_i must be parallel to C1's line axis (v30 = (n, 0) in 11.14's frame);
       the partner S_i + r_i e_i is looked up among the modelled pieces of the other copy: the copy itself, its
       PIECES, its Q/S pieces. Recorded per i; (EF-4) at the centre asks for AT LEAST ONE i per A.
 Squares and rectangle equalities are comparisons/equalities of forms, so the cell method applies (11.14 INV).
@@ -108,6 +109,7 @@ def check_case(wp, a, b):
             hit = ("the other copy itself" if part == B[0] else
                    next(("other copy's %s" % n2 for n2, R2 in B[1] if R2 == part), None) or
                    next(("other copy's level-3 %s" % n2 for n2, R2 in B[2] if R2 == part), None) or "none modelled")
+            if e[1] != 0: hit += " / e NOT parallel to the line axis (NOT)"   # M62: e || C1's v30 = (n, 0)
             parts.append("%s->%s" % (nm, hit))
         found = sum("none" not in p for p in parts)
         res.append("%s: same-sign split, partners found %d: %s" % (nmA, found, sorted(parts)))
@@ -125,14 +127,21 @@ def VAL(K, cases):
     for q in sorted(quads.values(), key=lambda q: q.C[0]): AO.build(q, get, Counter())
     def isford(C): return C in quads and any(p[0] == 0 for p in quads[C].P)
     st = Counter()
-    def hier(T, t, depth=0):
-        """all pieces (circle, square set) of tile T translated by t, T itself included, down to units"""
-        out = [(T.C, frozenset((x + t[0], y + t[1]) for (x, y) in T.sq))]
+    def hier(T, t, al=(0, 0)):
+        """all pieces (circle, square set, hierarchy slope) of tile T translated by t with accumulated Def. 9.3
+        linear term al (slope = T.S + al), T itself included, down to units"""
+        out = [(T.C, frozenset((x + t[0], y + t[1]) for (x, y) in T.sq), (T.S[0] + al[0], T.S[1] + al[1]))]
         if T.C[0] == 1 or not getattr(T, "subs", None): return out
         for u in T.subs:
             if u["deg"]: continue
-            out += hier(u["P"], (t[0] + u["t"][0], t[1] + u["t"][1]), depth + 1)
+            out += hier(u["P"], (t[0] + u["t"][0], t[1] + u["t"][1]), (al[0] + u["al"][0], al[1] + u["al"][1]))
         return out
+    def lat(C):
+        if C[0] == 1: return ((1, 0), (0, 1))
+        vs_, _ = AO.vi0(quads[C]); return (vs_[0], vs_[1])
+    def inL(C, v):
+        L = lat(C); det = L[0][0] * L[1][1] - L[0][1] * L[1][0]
+        return (v[0] * L[1][1] - v[1] * L[1][0]) % det == 0 and (L[0][0] * v[1] - L[0][1] * v[0]) % det == 0
     for X in quads.values():
         if any(p[0] == 0 for p in X.P) or sum(1 for p in X.P if p[0] == 1) >= 2: continue
         C1 = X.P[0]
@@ -149,20 +158,28 @@ def VAL(K, cases):
             ub = [u for u in cps if u is not ua][0]
             A = Tsets[ua["lab"]]; sA = [s for s in sqs if s in A]
             if len(sA) != 2: outc.append("NOT 2"); continue
-            kids = {}
+            kids = {}; kslope = {}
             for u in ua["P"].subs:
                 if u["deg"]: continue
                 kids[(u["lab"])] = {(a + u["t"][0] + ua["t"][0], b + u["t"][1] + ua["t"][1]) for (a, b) in u["P"].sq}
+                kslope[u["lab"]] = (u["C"], (u["P"].S[0] + u["al"][0] + ua["al"][0], u["P"].S[1] + u["al"][1] + ua["al"][1]))
             own = {s: [l for l, S in kids.items() if s in S][0] for s in sA}
             if own[sA[0]] == own[sA[1]] or own[sA[0]][1] != own[sA[1]][1]: outc.append("no same-sign split"); continue
-            Hb = set(hier(ua["P"], ub["t"]))
+            Hb = hier(ua["P"], ub["t"], ub["al"])
             f = 0
             for s in sA:
                 S = kids[own[s]]
                 sp_ = [t for t in sqs if t not in A and abs(t[0] - s[0]) + abs(t[1] - s[1]) == 1][0]
                 e = (sp_[0] - s[0], sp_[1] - s[1]); r = int(round(len(S) ** 0.5))
                 part = frozenset((a + r * e[0], b + r * e[1]) for (a, b) in S)
-                f += any(P_ == part for _, P_ in Hb)
+                hit = [h for h in Hb if h[1] == part]
+                f += bool(hit)
+                if hit:
+                    Cs, sS = kslope[own[s]]; Cp, _, sP = hit[0]; re_ = (r * e[0], r * e[1])
+                    A_ = AO.AC(Cs)
+                    st["real c4 = 0 centre partner: LAT %s, SLOPE %s" % (
+                        "PASS" if (Cp == Cs and inL(Cs, re_)) else "FAIL (!)",
+                        "PASS" if (sP[0] - sS[0], sP[1] - sS[1]) == AO.Av(A_, re_) else "FAIL (!)")] += 1
             outc.append("same-sign split, partners found in the other copy's hierarchy: %d" % f)
         st["real c4 = 0 centre: %s" % sorted(outc)] += 1
     return st

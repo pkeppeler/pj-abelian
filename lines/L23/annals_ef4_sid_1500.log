@@ -1,0 +1,22 @@
+LINE class ((1,0),cw): v30 = g(-q i) = q * 1: PASS
+LINE class ((-1,0),cw): v30 = g(-q i) = q * I: PASS
+LINE class ((1,0),mirror): v30 = g(-q i) = q * 1: PASS
+LINE class ((-1,0),mirror): v30 = g(-q i) = q * I: PASS
+INDEP class ((1,0),cw) placement (1, 2, 3): det(Q basis) = -I, det(X basis) = -I: PASS
+INDEP class ((1,0),cw) placement (2, 3, 1): det(Q basis) = -I, det(X basis) = -I: PASS
+INDEP class ((1,0),cw) placement (3, 1, 2): det(Q basis) = -I, det(X basis) = -I: PASS
+INDEP class ((-1,0),cw) placement (1, 2, 3): det(Q basis) = I, det(X basis) = I: PASS
+INDEP class ((-1,0),cw) placement (2, 3, 1): det(Q basis) = I, det(X basis) = I: PASS
+INDEP class ((-1,0),cw) placement (3, 1, 2): det(Q basis) = I, det(X basis) = I: PASS
+INDEP class ((1,0),mirror) placement (1, 3, 2): det(Q basis) = I, det(X basis) = I: PASS
+INDEP class ((1,0),mirror) placement (2, 1, 3): det(Q basis) = I, det(X basis) = I: PASS
+INDEP class ((1,0),mirror) placement (3, 2, 1): det(Q basis) = I, det(X basis) = I: PASS
+INDEP class ((-1,0),mirror) placement (1, 3, 2): det(Q basis) = -I, det(X basis) = -I: PASS
+INDEP class ((-1,0),mirror) placement (2, 1, 3): det(Q basis) = -I, det(X basis) = -I: PASS
+INDEP class ((-1,0),mirror) placement (3, 2, 1): det(Q basis) = -I, det(X basis) = -I: PASS
+INDEP: 12 cases
+# LINE cert: Ford C (c <= 4): v_L0 = q u_L True 2
+# LINE cert: Ford C (c > 4): v_L0 = q u_L True 896
+# PAIR cert (twin): a_L0(C) = a(L, C) read as a_LC or +i a_CL: True 1648
+# PAIR cert: v_L0(C) = v(L, C) read as v_LC or -i v_CL: True 1648
+# RESULT PASS

@@ -1,0 +1,23 @@
+   ('T-only', 'A=T1', 'A kind', 'D', 'source in A', 'sub', 'kind', 'D', 'N3 (holds both)', True) 88
+   ('T-only', 'A=T1', 'A kind', 'D', 'source in A', 'sub', 'kind', 'F', 'N3 (holds both)', True) 8
+   ('T-only', 'A=T1', 'A kind', 'g', 'source in A', 'sub', 'kind', 'D', 'N3 (holds both)', True) 176
+   ('T-only', 'A=T1', 'A kind', 'g', 'source in A', 'sub', 'kind', 'F', 'N3 (holds both)', True) 1056
+   ('T-only', 'A=T1', 'A kind', 'g', 'source in A', 'sub', 'kind', 'g', 'N3 (holds both)', True) 1112
+   ('T-only', 'A=T2', 'A kind', 'D', 'source in A', '=', 'kind', 'D', 'N3 (holds both)', True) 196
+   ('T-only', 'A=T2', 'A kind', 'F', 'source in A', '=', 'kind', 'F', 'N3 (holds both)', True) 1020
+   ('T-only', 'A=T2', 'A kind', 'g', 'source in A', '=', 'kind', 'g', 'N3 (holds both)', True) 640
+   ('T-only', 'A=T3', 'A kind', 'D', 'source in A', '=', 'kind', 'D', 'N3 (holds both)', True) 196
+   ('T-only', 'A=T3', 'A kind', 'F', 'source in A', '=', 'kind', 'F', 'N3 (holds both)', True) 1020
+   ('T-only', 'A=T3', 'A kind', 'g', 'source in A', '=', 'kind', 'g', 'N3 (holds both)', True) 640
+   ('overlap', 'A=T1', 'A kind', 'F', 'source in A', 'sub', 'kind', 'F', 'N3 (holds both)', True) 536
+   ('overlap', 'A=T1', 'A kind', 'g', 'source in A', 'sub', 'kind', 'D', 'N3 (holds both)', True) 392
+   ('overlap', 'A=T1', 'A kind', 'g', 'source in A', 'sub', 'kind', 'F', 'N3 (holds both)', True) 1504
+   ('overlap', 'A=T1', 'A kind', 'g', 'source in A', 'sub', 'kind', 'g', 'N3 (holds both)', True) 1280
+   ('overlap', 'A=T2', 'A kind', 'D', 'source in A', '=', 'kind', 'D', 'N3 (holds both)', True) 132
+   ('overlap', 'A=T2', 'A kind', 'F', 'source in A', '=', 'kind', 'F', 'N3 (holds both)', True) 532
+   ('overlap', 'A=T2', 'A kind', 'g', 'source in A', '=', 'kind', 'g', 'N3 (holds both)', True) 556
+   ('overlap', 'A=T3', 'A kind', 'D', 'source in A', '=', 'kind', 'D', 'N3 (holds both)', True) 132
+   ('overlap', 'A=T3', 'A kind', 'F', 'source in A', '=', 'kind', 'F', 'N3 (holds both)', True) 532
+   ('overlap', 'A=T3', 'A kind', 'g', 'source in A', '=', 'kind', 'g', 'N3 (holds both)', True) 556
+Diamond A with a unit source member: 0
+RESULT PASS

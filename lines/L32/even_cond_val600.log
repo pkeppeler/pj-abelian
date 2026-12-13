@@ -1,0 +1,33 @@
+   ("V1 Y's squares at x lie in c(i,s)", True) 3400
+   ('V2 c(i,s) inside Y (NL)', True) 3400
+   ('V3 conditional face = matched successor', True) 3400
+   ('successor', 'A', 'i=1', 's=0', 'T1+@0 T1-@(0,1) T3-@0') 206
+   ('successor', 'A', 'i=1', 's=2', 'T1+@0 T1-@(0,1) T3+@(0,1)') 206
+   ('successor', 'A', 'i=2', 's=0', 'T1+@0 T1-@(1,1) T2+@(1,1)') 310
+   ('successor', 'A', 'i=2', 's=2', 'T1+@0 T1-@(1,1) T2-@0') 310
+   ('successor', 'A', 'i=3', 's=0', 'T2+@0 T2-@(-1,0) T3+@(-1,0)') 334
+   ('successor', 'A', 'i=3', 's=2', 'T2+@0 T2-@(-1,0) T3-@0') 334
+   ('successor', 'M', 'i=1', 's=0', 'T1+@0 T1-@(1,1) T2-@0') 206
+   ('successor', 'M', 'i=1', 's=2', 'T1+@0 T1-@(1,1) T2+@(1,1)') 206
+   ('successor', 'M', 'i=2', 's=0', 'T1+@0 T1-@(0,1) T3+@(0,1)') 334
+   ('successor', 'M', 'i=2', 's=2', 'T1+@0 T1-@(0,1) T3-@0') 334
+   ('successor', 'M', 'i=3', 's=0', 'T2+@0 T2-@(-1,0) T3-@0') 310
+   ('successor', 'M', 'i=3', 's=2', 'T2+@0 T2-@(-1,0) T3+@(-1,0)') 310
+   ('type rows', 'A', 'i=1', 's=0') 206
+   ('type rows', 'A', 'i=1', 's=2') 206
+   ('type rows', 'A', 'i=2', 's=0') 310
+   ('type rows', 'A', 'i=2', 's=2') 310
+   ('type rows', 'A', 'i=3', 's=0') 334
+   ('type rows', 'A', 'i=3', 's=2') 334
+   ('type rows', 'M', 'i=1', 's=0') 206
+   ('type rows', 'M', 'i=1', 's=2') 206
+   ('type rows', 'M', 'i=2', 's=0') 334
+   ('type rows', 'M', 'i=2', 's=2') 334
+   ('type rows', 'M', 'i=3', 's=0') 310
+   ('type rows', 'M', 'i=3', 's=2') 310
+PASS  non-vacuity: all 12 (orientation, i, s) types occur  | 12 types
+PASS  V1 Y's squares at x lie in c(i,s): 3400 rows, 0 failures  | failures 0
+PASS  V2 c(i,s) inside Y (NL): 3400 rows, 0 failures  | failures 0
+PASS  V3 conditional face = matched successor: 3400 rows, 0 failures  | failures 0
+PASS  no anomalies
+# RESULT PASS
