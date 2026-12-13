@@ -146,6 +146,32 @@ Copy of lines/L1/qid.c (L1's file unchanged) with:
 * An attempted "local repair after overshoot" idea does not work [measured, 4800]: a 50 x 50 bump of +200 above U* raised
   U_f above U* on 2.7M cells (the whole cap), and left negative cells. Overshoots are not local; margins must be safe.
 
+### 3.1 Two-sided correction: peeling (after FL sec. 4 and L16's Lemma P; orchestrator's literature note)
+
+* **[proved]** After stabilisation, U = U0 + odometer is admissible (Lap U <= 3, 0 off the grid), hence U >= U*, because
+  U* is the least admissible function. Take A = the cells left unburnt by the burning test. The burning rule says p burns
+  iff #unburnt neighbours <= c(p), so every p in A has deg_A(p) >= c(p) + 1.
+  * Then U - 1_A is admissible (on A: c + 4 - deg_A <= 3; elsewhere c only drops), hence still >= U*.
+  * Iterating "untopple A, burn again" terminates with U = U*. Each pass lowers max(U - U*) by >= 1, because the set
+    {U - U* = max} is removable (Lemma P's (=>) argument), so the passes are <= max(U0 - U*)+.
+  * The final burning PASS is the certificate, exactly as before. The seed no longer has to be a lower bound.
+* `qidc.c` with `QID_PEEL=N` (max passes). Tests at 4800, all identical to L1's identity:
+  * uniform +50 overshoot: 0 topplings, 50 passes, 4 s;
+  * the local +200 bump that plain toppling could not repair: 200 passes, 55 s.
+* `QID_PEEL_K=k` (lower by k, then re-topple) is implemented but useless in practice: on the bump test it still took
+  200 passes. The re-toppling lifts A back up to U - 1_A.
+* Cost model [measured]: undershoot volume (topplings) + (max overshoot) x (one burning pass, about one toppling per cell).
+  The peel cost is set by the maximum overshoot, not its volume, so it behaves like a margin that adapts to the run.
+  9600 (leave-one-out envelope of the other 4 widths, margin 0):
+
+| correction | topplings | peel passes | solver time | vs plain V (2.70e10, 262 s) |
+|---|---|---|---|---|
+| 0.8 x env | 7.8e9 + 1.9e9 untopplings | 122 | 137 s | 1.9x faster |
+| 1.0 x env | 6.0e9 | 354 | 242 s | 1.1x |
+
+  So the best scale stays around 0.6-0.8. The gain of peeling is safety: an overshooting seed costs extra passes
+  instead of a lost run.
+
 ## 4. Timings (`results/seed_runs.jsonl`, logs in `results/seed_w*.log`)
 
 1 core per solver run. Evaluator = Python seed construction. L1 numbers from lines/L1/results/*.json.

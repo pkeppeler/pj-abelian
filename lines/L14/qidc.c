@@ -95,7 +95,9 @@ static long long stabilize(int32_t *h, int32_t *stack, int32_t *count, int ckpt)
     return t;
 }
 
-static int burning_test(const int32_t *h, int32_t *stack, const char *unburnt_path) {
+// Burning test. Returns the number of bad cells (0 = recurrent). If unb != NULL, unb[i] = 1 for cells that did not
+// topple (the largest set A with deg_A(p) >= c(p) + 1, the removable set of the peeling lemma), else 0.
+static long long burning(const int32_t *h, int32_t *stack, uint8_t *unb) {
     long long n = (long long)Wq * Hq;
     int32_t *b = malloc(sizeof(int32_t) * n), *cnt = calloc(n, sizeof(int32_t));
     if (!b || !cnt) { fprintf(stderr, "out of memory (burning test)\n"); exit(1); }
@@ -105,16 +107,33 @@ static int burning_test(const int32_t *h, int32_t *stack, const char *unburnt_pa
     }
     stabilize(b, stack, cnt, 0);
     long long bad = 0;
-    for (long long i = 0; i < n; i++) if (cnt[i] != 1 || b[i] != h[i]) bad++;
-    if (bad && unburnt_path) {   // cells that did not topple exactly once (diagnostic for repairs)
-        uint8_t *m = malloc(n);
-        for (long long i = 0; i < n; i++) m[i] = (uint8_t)(cnt[i] == 1 ? 0 : (cnt[i] == 0 ? 1 : 2));
-        FILE *f = fopen(unburnt_path, "wb"); fwrite(m, 1, n, f); fclose(f); free(m);
+    for (long long i = 0; i < n; i++) {
+        bad += (cnt[i] != 1 || b[i] != h[i]);
+        if (unb) unb[i] = (uint8_t)(cnt[i] == 0);
     }
-    if (bad) fprintf(stderr, "burning test: %lld bad cells\n", bad);
     free(b); free(cnt);
-    return bad == 0;
+    return bad;
 }
+
+// Untopple every cell of A (orbit representatives): U -= 1 on A. Config: +4 at p, -1 to each mapped neighbour
+// (same multiplicities as a toppling, opposite sign).
+static long long untopple(int32_t *h, int32_t *odo, const uint8_t *A, int32_t k) {
+    long long n = (long long)Wq * Hq, cnt = 0;
+    for (long long i = 0; i < n; i++) {
+        if (!A[i]) continue;
+        cnt++; odo[i] -= k; h[i] += 4 * k;
+        int x = i % Wq, y = i / Wq;
+        if (x > 0) h[i - 1] -= k;
+        if (x + 1 < Wq) h[i + 1] -= k;
+        if (exX[x] >= 0) h[i - x + exX[x]] -= k;
+        if (y > 0) h[i - Wq] -= k;
+        if (y + 1 < Hq) h[i + Wq] -= k;
+        if (exY[y] >= 0) h[(long long)exY[y] * Wq + x] -= k;
+    }
+    return cnt;
+}
+
+static const char *ub_path(const char *p) { static char b[4096]; snprintf(b, sizeof b, "%s.unburnt", p); return b; }
 
 int main(int argc, char **argv) {
     if (argc < 5) { fprintf(stderr, "usage: %s W H U0q.int64 out.raw [out.U]\n", argv[0]); return 1; }
@@ -147,6 +166,27 @@ int main(int argc, char **argv) {
     if (!h || !stack || !odo) { fprintf(stderr, "out of memory\n"); return 1; }
     read_ckpt(h, odo);
     long long t = t_done + stabilize(h, stack, odo, 1);
+    // Peeling (two-sided correction; cf. Friedrich-Levine sec. 4, L16 Lemma P). After stabilisation U = U0 + odo is
+    // admissible (Lap U <= 3), so U >= U* (U* is the least admissible function). If the burning test fails, its unburnt
+    // set A has deg_A(p) >= c(p) + 1 on A, so U - 1_A is admissible, hence still >= U*. Repeat until the test passes:
+    // each pass lowers max(U - U*) by >= 1, so passes <= max(U0 - U*)+. Correctness rests only on the final test.
+    long long peel_max = getenv("QID_PEEL") ? atoll(getenv("QID_PEEL")) : 0, peels = 0, peeled = 0;
+    uint8_t *A = malloc(n);
+    long long bad = burning(h, stack, A);
+    // QID_PEEL_K = k > 1: lower U by k on A (may undershoot U*), then re-stabilise by legal topplings: the result is the
+    // least admissible function >= U - k 1_A, which lies between U* and U - 1_A, so each pass still makes progress.
+    int32_t pk = getenv("QID_PEEL_K") ? atoi(getenv("QID_PEEL_K")) : 1;
+    while (bad && peels < peel_max) {
+        long long k = untopple(h, odo, A, pk);
+        if (k == 0) break;
+        if (pk > 1) t += stabilize(h, stack, odo, 0);
+        peels++; peeled += k;
+        if (peels % 10 == 1) { fprintf(stderr, "peel %lld: %lld cells\n", peels, k); fflush(stderr); }
+        bad = burning(h, stack, A);
+    }
+    if (peel_max > 0) fprintf(stderr, "peeling: %lld passes, %lld cell-untopplings\n", peels, peeled);
+    if (bad) { FILE *f = fopen(ub_path(argv[4]), "wb"); if (f) { fwrite(A, 1, n, f); fclose(f); } }
+    free(A);
     int32_t mn = h[0], mx = h[0];
     for (long long i = 0; i < n; i++) { if (h[i] < mn) mn = h[i]; if (h[i] > mx) mx = h[i]; }
     int32_t omin = odo[0], omax = odo[0]; double omean = 0;
@@ -165,17 +205,16 @@ int main(int argc, char **argv) {
     }
     free(odo);
     int ok_range = (mn >= 0 && mx <= 3);
-    char ub[4096]; snprintf(ub, sizeof ub, "%s.unburnt", argv[4]);
-    int burn_ok = ok_range ? burning_test(h, stack, ub) : 0;
+    int burn_ok = (bad == 0);
     int ok = ok_range && burn_ok;
     if (ok) {
         uint8_t *out = malloc(n);
         for (long long i = 0; i < n; i++) out[i] = (uint8_t)h[i];
         fp = fopen(argv[4], "wb"); fwrite(out, 1, n, fp); fclose(fp); free(out);
     }
-    printf("%dx%d (quarter %dx%d): start had %lld negative cells; %lld topplings; odometer min %d mean %.1f max %d; "
+    printf("%dx%d (quarter %dx%d): start had %lld negative cells; %lld topplings; %lld peel passes; odometer min %d mean %.1f max %d; "
            "final range [%d,%d]; burning test %s => %s; cpu %.1fs wall %.0fs\n",
-           W, H, Wq, Hq, neg0, t, omin, omean, omax, mn, mx, burn_ok ? "PASS" : "FAIL",
+           W, H, Wq, Hq, neg0, t, peels, omin, omean, omax, mn, mx, burn_ok ? "PASS" : "FAIL",
            ok ? "VERIFIED IDENTITY" : "NOT the identity (guess overshot)", (double)(clock() - c0) / CLOCKS_PER_SEC,
            difftime(time(NULL), w0));
     return ok ? 0 : 2;
