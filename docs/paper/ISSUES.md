@@ -1,0 +1,293 @@
+# Paper draft: issues log
+
+Line P1. Every place where the sources disagree, are stale, or where the paper had to choose the weaker claim.
+File references are to the repository at commit 0c8b416 (branch `claude/sleepy-newton-ik980m`), unless noted.
+Severity: **S** = substantive (affects what the paper may claim), **M** = moderate (numbers or scope differ),
+**C** = cosmetic or stale wording. Each entry says which version the paper uses.
+
+## A. Status of the main theorem
+
+**A1 (S). "Both bounds are complete on the trust base" vs "the proof is not complete".**
+- `lines/L9/PROOF.md:10-13` says, after referee 11: "both bounds are complete on the trust base ... Both halves are
+  [cert] to c <= 1500".
+- `README.md:16-21` says: "The proof is not complete. It is conditional on an explicit trust base, and for circles
+  beyond curvature 1500 both bounds still rest on three open combinatorial statements in our repair of a cited lemma
+  ... and on a published tiling lemma (Annals 7.3) whose proof is being re-proved."
+- These are compatible only if "trust base" includes the cited Annals Lemma 10.3, whose published proof the project
+  itself reports as invalid in three of four cases (`lines/L9/PROOF.md:16-19`). A cited result whose proof is believed
+  broken cannot sit in a trust base unqualified.
+- Paper uses: the README version. Both halves of the identification step are stated as conditional on hypotheses
+  (A1)/(A2) about the band packing, and the status of those hypotheses is given separately.
+
+**A2 (S). PROOF.md sec. 0 is stale against its own header.**
+- `lines/L9/PROOF.md:135-137`: "Repaired since: Ford circles all q and diamond circles all k (both refereed, R7); the
+  remaining circles are open (L20)."
+- `lines/L9/PROOF.md:39-52` (header, later): (a2) holds "for **every** circle of the band packing" via L21 P1-P3,
+  refereed by R9 and R11, given cited Annals inputs.
+- `lines/L9/PROOF.md:496` (sec. 6, C1(a)): "Referee 5 ...: **pending**", while the header (`:111-113`) and
+  FINDINGS (14:56Z entry, `FINDINGS.md:2489`) record referee 5 as done.
+- `lines/L9/PROOF.md` ledger row P3 (sec. 4.2) still says "certified for Ford q <= 64, gasket curvature <= 150 only".
+- Paper uses: the header's later status, but stated as "proved given cited Annals inputs", with the list of those
+  inputs, and with the note that one of them (the lower bound of Lemma 10.3) is itself under repair.
+- Suggested fix for the owner of PROOF.md: one status block, dated, replacing secs. 0 and 6 C1(a).
+
+**A3 (M). What "link 1 is Lean" means.**
+- `README.md:109`: link 1 "Local laws on the seam give the closed form ... **Lean**; the seam laws are hypotheses there".
+- `lines/L8/STATUS.md:123` (Phase C) confirms: seam laws are hypotheses.
+- `lines/L8/STATUS.md:315-323`: `switch_ratio_of_construction` has "no hypotheses", but takes the unit-interval moments
+  as the construction's definitions; "the Riemann-sum limit that identifies the closed-form moments with integrals of
+  the limit profile is not" in Lean (`lines/L8/STATUS.md:325-328`).
+- `lines/L9/PROOF.md:526`: the proof does "**Not need** the seam laws as hypotheses (u* is defined by the construction)".
+- These are consistent, but easy to misread: the Lean "link 1" proves the algebra of a derivation whose hypotheses
+  (S0-S5 of `lines/L7/derivation.md:41-46, 158-200`) are not proved, while the proof of the theorem goes through a
+  different route (construction + verification, Step D) in which the seam laws are properties of the construction.
+- Paper uses: sec. 3 is labelled as a derivation under hypotheses S0-S5; sec. 4 states that the proof does not use
+  them; the Lean label is attached only to the algebra.
+
+**A4 (M). The derivation's hypothesis S5 (branch selection) is [N] (numerical) in L7 and carries through to the
+construction.**
+- `lines/L7/derivation.md:196-200`: S5 selects "among solutions that are numerically identical"; status [N].
+- `lines/L10/NOTES.md:11-20`: the construction uses the separated branch (sX, sY) as a definition.
+- `lines/L8/STATUS.md:142`: `mu_of_cross` lists "separation (S5)" as a hypothesis.
+- For the proof this is harmless (the construction is a definition, and Step D verifies it), but it means the claim
+  "the seam system has a unique solution" is false without S5 (L3c: 145 of 8191 nodes have second roots).
+- Paper uses: says uniqueness holds on the separated branch; the theorem does not depend on it.
+
+## B. Definitions and conventions
+
+**B1 (C). Switch height: 2c + 2 or 2c + 3.**
+- `lines/L9/NOTES.md:12` (heading) "the switch height is exactly 2 c(W) + 2" and `:26` "H_switch(W) = 2c(W) + 2 (rows
+  with U = B) = 2 cap_rows(W) + 1 (rows of 2s)". The second equality is false as arithmetic, since cap_rows = c + 1
+  gives 2 cap_rows + 1 = 2c + 3.
+- `README.md:34` and `lines/L9/PROOF.md:200,226` and Lean `band_of_twos_iff` (`lines/L8/STATUS.md:102`): 2c + 3 for
+  the band of 2s; 2c + 2 is the first H with a row where U = B.
+- `FINDINGS.md:4106` heading also says "2c + 2 exactly".
+- Paper uses: two named thresholds, H = 2c + 2 (a row with U = B) and H = 2c + 3 (a row of 2s); the switch height is
+  the latter. The L9 NOTES sentence should be corrected to "... = 2 cap_rows(W) (rows with U = B); the band of 2s first
+  appears at 2c + 3 = 2 cap_rows + 1".
+
+## C. Numbers
+
+**C1 (M). Several generations of fitted values coexist.**
+- `lines/L7/derivation.md:294-295`: switch ratio 1.36285 ± 0.00011, β = 0.18903 ± 0.00026 (W >= 840, older data).
+- `README.md:173-176`: 1.362828 ± 0.000036 (linear) and 1.362785 ± 0.000052 (1/W correction), 24 widths 840-14400;
+  β = 0.188957 ± 0.000048 (`README.md:315`).
+- Not a contradiction (different data sets), but the paper must quote one set with its source.
+- Paper uses: the README set, with the data range; the L7 set is mentioned as an earlier fit.
+
+(Entries from the Annals, evidence and literature extraction are added below as they are checked.)
+
+## D. Literature and prior work
+
+**D1 (S). The prior-work claims about Marguin (1997) and Le Borgne-Rossin (2002) are not supported by anything the
+repository has read.**
+- `README.md:7-9` ("Marguin (1997) and Le Borgne and Rossin (2002) saw this threshold near 1.36 to 1.37 and said it had
+  no known explanation") and `README.md:325-328` (Le Borgne-Rossin "proved the cap, band, cap structure for
+  p >= sqrt2 q with caps between q/2 and q/sqrt2, estimated the caps at about 0.68q, described the flip ...
+  They cite Marguin's 1997 thesis (band for p/q > 1.369)").
+- Source of these sentences: the user's original brief, `docs/brief.md:114-115`, not a document the project read.
+- What was read: the HAL deposit hal-00016377 (2006, French, LaCIM-style text), `docs/library/WALLS.md:140-156`:
+  three parts only for q >= p(2 + 3 sqrt2)/2 (ratio about 3.12), resting on a stated conjecture R' >= R; "No
+  discussion of a square-to-band flip, of a sharp threshold, or of any constant near 0.68 / 1.36".
+- The Discrete Math. version was not obtained (`docs/library/WALLS.md:127`); a search snippet of its abstract says
+  "p > 2q" (`docs/literature.md:144-148`). Marguin's thesis was not obtained (`docs/library/WALLS.md:128`,
+  `docs/literature.md:158`). `FINDINGS.md:250-252` already flags this.
+- So the repository has three different thresholds attributed to Le Borgne-Rossin: 3.12 (HAL, read), 2 (DM snippet),
+  sqrt2 (brief/README, unsourced).
+- Paper uses: cites the HAL text for what it says; reports the brief's attributions to the DM version and to Marguin
+  explicitly as second-hand and unverified. The README sentence should be softened until the DM text is read.
+- Note: in the HAL text p and q are the short and long sides, the opposite of the brief's usage.
+
+**D2 (C). Publication years.** Pegden-Smart "Stability of patterns" is arXiv 2017, Ann. Henri Poincare 2020;
+Melchionna is arXiv 2020, DCDS 2022. README (`README.md:330-336`) uses the arXiv years. Paper gives both.
+
+**D3 (M). Published versus arXiv texts.** Every LPS citation was checked against arXiv versions (GAFA: 1208.4839v2;
+Annals: 1309.3267 v1-v4), not the journal texts (`lines/L9/PROOF.md:482-484`). Numbering may differ. Paper says so.
+
+**D4 (M). Federer 2.10.25 (C3) was not read**; only secondary sources (`lines/L13/C1bd_C2_C3.md:86-89`,
+`FINDINGS.md:2802`). Paper lists C3 as [cited, not checked against the source].
+
+**D5 (C). Dhar 1990 and Berend-Frougny are cited from memory.** Dhar is not needed (burning test is in Lean,
+`lines/L9/PROOF.md:212-213`). Berend-Frougny is used only by line L31 (`FINDINGS.md:39`). Paper does not cite
+Berend-Frougny, and cites Dhar only for the model's definition, marked as not checked.
+
+**A5 (C). LPS-free lower bound: "[open, not attempted]" vs "[proved, modulo CIL]".**
+- `lines/L9/NOTES.md:694-697`: making the K_L bound a limit statement "needs a T1-type convergence for the K_L class
+  ... [open, not attempted]".
+- `lines/L9/NOTES.md:784` (sec. 5.2, later): Theorem T1_L "[proved, modulo CIL as in 2.6]"; `lines/L9/PROOF.md` sec. 5
+  agrees.
+- `lines/L9/NOTES.md:893`: the certified value (~1.33) was STOPPED; h_L ~ 0.6708 is numerical only.
+- Paper uses: the inequality liminf c/W >= h_L is proved given CIL; the value of h_L is [measured].
+
+## E. Evidence and numbers (checked against L1, L2, L3c, L5, L14, L16)
+
+**E1 (S). The W = 13200 prediction was a miss by one row, not a hit.**
+- `README.md:176-178`: "Predictions committed before the runs finished: caps 7360 (W = 10800), 9813 (14400) and 8995
+  (13200) ... All came out exactly."
+- `lines/L1/NOTES.md:126-127`: L1's pre-registered value was **13200 -> 8996**. Measured cap: 8995
+  (`lines/L1/pulls.md:36`).
+- `FINDINGS.md:4557` (orchestrator, same time): "8995 would exclude the alternative; 8996 is neutral". That is a
+  conditional statement, not a prediction of 8995.
+- `FINDINGS.md:2975`: "The 16800 prediction (11448) was off by 1". But 16800 was predicted 11449 and hit
+  (`lines/L1/NOTES.md:128`, `FINDINGS.md:4032`); the width is swapped with 13200.
+- Paper uses: 13200 reported as off by one (within the lattice noise that L16 later measured), and the README claim
+  "every prediction committed before its run finished came out right" (`README.md:13-14`) is not repeated.
+
+**E2 (S). Not all large-grid predictions were clean pre-registrations.**
+- 14400: committed (15:36:49Z) while L1's run was already going (`FINDINGS.md:4184-4188`, README caveat).
+- 19200: committed at e924a7a 16:46:18Z; the solver had started 16:13:12Z (`FINDINGS.md:839-841`).
+- 24000: launched 13 s before the commit; result about 85 min later.
+- 28800 (predicted 19625): no result yet (`README.md:91`).
+- The L14 rule is "the only integer in h(W+1) + [-0.12, 0.93]", an empirical offset band from L1's 34 widths
+  (`FINDINGS.md:1530-1533`). L16 later measured c - h(W+1) in [-1.28, 0.09] on all W >= 200 (`lines/L16/NOTES.md:21`),
+  i.e. cap offsets in [-0.28, 1.09], wider than the band used. So the band rule can fail by one at some widths.
+- Paper uses: lists each prediction with its timing caveat; calls them tests of "closed form plus an empirical
+  offset", as FINDINGS does.
+
+**E3 (S). The "h pinned to about 4e-5" claim has no script; the interval is reproducible and has total width 3.8e-5.**
+- `README.md:21-23`, `FINDINGS.md:60`: the large-grid predictions "pin h only to about ±4·10⁻⁵ (the earlier fitted
+  value 0.681425 predicts the same caps at 19200 and 24000)". No script or log computes this.
+- Reproduced (P1 helper, and rechecked here): with the band rule [-0.12, 0.93], 19200 admits h in
+  [0.681374, 0.681429], 24000 admits [0.681391, 0.681435]; intersection [0.681391, 0.681429], total width 3.8e-5,
+  i.e. about ±1.9e-5 around its centre, not ±4e-5. 0.681425 is inside; the closed form 0.681397 is inside.
+- At 28800 the rule gives 19625 for the closed form and 19626 for 0.681425, so the pending run discriminates
+  (under the band rule).
+- Paper uses: "an interval of total width about 4e-5", with the computation in sec. 5.3, and flags it as a
+  P1 computation not in the repository's scripts. Suggest committing the computation (`analysis/`).
+
+**E4 (S). The excluded "alternative β" came from an input that was later withdrawn.**
+- Alternative: β = 0.188671 (h = 0.681472, ratio 1.362943), `lines/L1/pulls.py:2,7`.
+- Its origin: L2's plug-in of a measured τ_X = 1.722 (`lines/L2/NOTES.md:104-108`: "a plug-in of a measured
+  number, not a derivation"). L2 later withdrew τ_X = 1.722 as a pairing artefact (`lines/L2/NOTES.md:17`).
+- So the 3.4-6.8σ exclusion rules out a value that no current argument supports. It is still a useful check that the
+  data resolve β at the 3e-4 level, but it is not exclusion of a live competitor.
+- The range "3.4 to 6.8σ" is over L1's β fits (`lines/L1/NOTES.md:21-22`); `lines/L1/pulls.md:53,57,59` show three
+  further fits (with a c/L^2 term) at 3.3, 1.2 and 1.0σ.
+- Paper uses: the full range of pulls including those three, and states the withdrawn origin.
+
+**E5 (M). β "within 0.8σ" is one fit among several; L1's preferred fit differs.**
+- README 0.188957 ± 0.000048 (`README.md:319`) = 30-width-stage a + b/L, W >= 3000 (`FINDINGS.md:4256`).
+- L1 final preferred: 0.188932 ± 0.000038, W >= 2000, touch-only, n = 22, pull -0.2 (`lines/L1/NOTES.md:19`).
+- Across fits, model pulls range -1.8 to +1.5 (`lines/L1/pulls.md:44-47`, `lines/L1/NOTES.md:21`).
+- Errors are OLS standard errors from residual scatter; lattice quantisation is treated as noise.
+- Paper uses: L1's preferred value and the full pull range.
+
+**E6 (M). Fitted switch ratio: README values are from an earlier stage.**
+- README 1.362828 ± 0.000036 / 1.362785 ± 0.000052 (24 widths, 840-14400) = `lines/L1/NOTES.md:148-149`.
+- Current `lines/L1/fits.txt:3-4` (n = 30): 1.362823 ± 0.000035 and 1.362795 ± 0.000057.
+- L1 final preferred: 1.36280 ± 0.00006 (h = 0.681401 ± 0.000032), cap = hL + c + d/L, W >= 2000, n = 25
+  (`lines/L1/NOTES.md:17-18`).
+- README cap h 0.681394 ± 0.000023 (`README.md:320`) vs current 0.681399 ± 0.000019 (`lines/L1/pulls.md:69`).
+- Paper uses: the current fits.txt values and L1's preferred value.
+
+**E7 (M). README's c(W) examples are switch heights.**
+- `README.md:72`: "c(W) is computer-proved ... for example 26169 at W = 19200 and 32711 at W = 24000".
+- These are H_switch = 2c + 3; c = 13083 and 16354 (`lines/L16/NOTES.md:312`, `FINDINGS.md:419`).
+
+**E8 (M). λ width count.** `README.md:317` "(19 widths)"; the pooled λ fit uses 12 widths, W >= 600
+(`lines/L3c/NOTES.md:119-120`); 19 is the number of identities W = 150..7200. Paper: 12 widths.
+
+**E9 (M). τ from squares uses 43 of the 57 squares** (W >= 1000; `lines/L5/NOTES.md:12-13, 277-281`), and is
+τ = 1/(2 x0) through the derived relation x0 = 1/(2τ), conditional on the linear law (`lines/L5/NOTES.md:288`).
+So it is an independent measurement of τ only given the pillar-regime derivation. Paper says so.
+
+**E10 (C). The 41/60 "plateau".** `README.md:174, 356-357` call it a plateau and an open problem; `FINDINGS.md:2942`
+says it is the ordinary O(1) offset at multiples of 60, and W = 500 gives 0.684 (`lines/L1/table.md:6`).
+Paper follows FINDINGS.
+
+**E11 (C). Pinch at W = 4800.** `FINDINGS.md:4102` "band from 6546"; `lines/L5/NOTES.md:25-26` "only known to be
+>= 6546"; L16 certifies c = 3271, so H_switch = 6545 (`FINDINGS.md:2863`). Only even H were run at 4800. Paper
+uses 6545 (Lean theorem plus certified c).
+
+**E12 (M). Lean theorem count.** `README.md:36`, `lines/L8/STATUS.md:5`: 808. The current
+`lines/L8/AxiomCheck.lean` has 814 `#print axioms` lines (P1 helper count; STATUS predates the regeneration at
+f20c5e2). `lines/L8/STATUS.md:273` ("relation-level statements" not done) is stale against `README.md:95`.
+Not checked by running Lean here. Paper says "about 810 theorems (808 per STATUS.md)".
+
+**E13 (M). "No hypotheses" in the Lean switch theorem: the definition of "band row".**
+- `band_of_twos_iff` (`lines/L8/SandpileL8/Burning.lean:205-210`) characterises rows with U* = B **and** e = 2.
+  An all-2 row inside a cap can occur at tiny W (W = 2, 4; `lines/L9/NOTES.md:164-165`). That no such stray rows
+  occur at larger W is measured (W <= 60 exhaustively, 8 larger widths), not proved.
+- Lean formalises the identity via the burning test and FSC-freeness; the textbook equivalence with group
+  recurrence is not in Lean (`lines/L8/STATUS.md:120`).
+- Paper uses: states the theorem with the U* = B clause, and notes both points.
+
+**E14 (C). Stale statements in L9 NOTES.** `lines/L9/NOTES.md:28` says Lean takes U >= B as a hypothesis; it is now
+proved (`lines/L8/STATUS.md:57,60`).
+
+## F. The Annals repairs (checked against L13, L20-L27, referee reports)
+
+**F1 (S). Certified range of the open statements: "300 to 1500" overstates it; the floor is 150.**
+- `README.md:18-19` and `:131`: "three open combinatorial statements ... each checked by computer up to curvature
+  300 to 1500".
+- `lines/L26/DF.md:23`: (CJ) "[cert] c <= 150 (300 running); [open]"; only `lines/L26/cmp_cj_150.log` and
+  `cmp_cc_150.log` exist. (SS) and (LE) are also [cert] c <= 150 (`lines/L26/DF.md:29`, `:139`).
+- (U'): [cert] c <= 1500 (`lines/L25/CHAINS.md:22`). (EF): [cert c <= 300] at junctions, [cert c <= 150, depth <= 2]
+  for deeper pieces (`lines/L21/JC.md:402, 491-495, 604`).
+- Paper uses: "certified to curvature 150 to 1500, depending on the statement", with a per-statement table.
+
+**F2 (S). Maximality (A2) is not independent of the Lemma 10.3 repair.**
+- `README.md:130`: maximality "proved for Ford circles, diamond circles and all others (given cited lemmas)".
+- The cited lemmas for "all others" include the **lower bound of Lemma 10.3** (`lines/L9/PROOF.md:59`,
+  `docs/referee_11.md:147-163`), whose published proof is the one reported broken; `lines/L9/PROOF.md:94-95`:
+  "The weak point: the published proof of item 5 is reported invalid".
+- Paper uses: (A2) for general circles is [proved here, given cited X], where X includes the lower half of Lemma
+  10.3, which is itself [open beyond the certified range] pending the repair. So the lower bound for the switch ratio
+  rests on the same open statements as the upper bound.
+
+**F3 (S). "Each was confirmed by a separate AI referee session" (`README.md:123`) is not true of every entry.**
+- Confirmed by a referee: Prop. 4.3 Claim (R4, R5), Lemma 10.2 and the proof of 10.3 (R10 "CONFIRMED",
+  `docs/referee_10.md:24-29`), Lemma 8.1 at unit circles (R14, found independently, `docs/referee_14.md:36-46`),
+  Lemma 9.6 handling (R14 sec. 10).
+- Not referee-confirmed, as far as P1 found: the Lemma 6.1 counterexample (orchestrator rerun only, `FINDINGS.md:18`);
+  the T6 scope hole; the (M) "Moreover" clause of Lemma 9.8; the c_i = 1 sentence in 10.2's proof.
+- Paper uses: per-item confirmation status in Appendix A.
+
+**F4 (M). Lemma 9.6: README says "published proof covers general circles only"; the statement is false at Ford tiles.**
+- `README.md:133` vs `lines/L23/REPORT.md:1047-1051`, `lines/L25/CHAINS.md:111-117` (3,592 R and 3,800 S failures to
+  1500; counterexample C0 = (4, 1+4i)).
+- The repair proves 9.6 only "as otileR uses it" (`lines/L23/REPORT.md:1270`); R14's PASS is modulo two cited inputs,
+  one of them L23 9.7 "not refereed by me" (`docs/referee_14.md:379-389`).
+- `lines/L25/CHAINS.md:156` claims "no conflict with L23's '9.6 proved'" while `lines/L23/REPORT.md:1063` says it was
+  "overstated".
+- Paper uses: false as stated at Ford tiles; the form used is proved, given T6 pair-list completeness [cited, cert]
+  and L23 9.7 [proved, unrefereed].
+
+**F5 (M). Number of open statements differs across files.**
+- Three: (U'), (CJ), (EF) (`README.md:93`, `FINDINGS.md:205-208`).
+- Four, incl. (N0) (`FINDINGS.md:618, 651-661`); (N0) later proved (`lines/L27/CH.md:206-208`).
+- "Exactly three: K2, (LB), (M)" (R12, `lines/L9/PROOF.md:85`), an earlier decomposition.
+- `lines/L24/LAP.md:16-37` (summary at top) "one analytic statement, F ... [cert] only", against R13's later "no
+  analytic statement is open" (`docs/referee_13.md:486`), whose own lines 34-36 still mention an open unit-level base.
+- `lines/L24/REPAIR_SUMMARY.md:21, 70-73`: stale (SG-CH "not yet refereed", but R13 PASS WITH FIXES at
+  `docs/referee_13.md:370`).
+- Paper uses: the newest list (U'), (CJ), (EF), plus the cert-only hypotheses of F6.
+
+**F6 (S). Further load-bearing hypotheses are certificate-only and are not counted among "the three".**
+- (SS) every Ford corner configuration is same-sign: [cert 58,464/58,464], c <= 150; load-bearing for CJ-Lap and
+  DF-N; R14 asks for it to be stated or proved (`docs/referee_14.md:496`, `FINDINGS.md:69`).
+- (LE): `lines/L26/DF.md:139` "[cert c <= 150; open]"; `FINDINGS.md:70` "upgraded to [proved for c > 4]"; R14 makes
+  that conditional on the same-sign end (`docs/referee_14.md:497`).
+- (W2) [cert 2304/2304, 104/104], (DS) [cert 40/40] (`lines/L21/JC.md:740-746`).
+- (N1) <=> (CC') [cert c <= 300] (`lines/L26/DF.md:26,179`).
+- T6 pair-list completeness [cited; cert] (`lines/L23/REPORT.md:1268-1271`); Lemma 6.1 EDGE on real tiles [cert]
+  (`lines/L23/REPORT.md:427-431`); Diamond DIAG steps [cert per circle to 1500] (`lines/L25/CHAINS.md:149-150`),
+  possibly superseded by `lines/L23/REPORT.md` 10.12 (no file reconciles them).
+- Paper uses: lists all of these in the status table as [computer-certified] with range.
+
+**F7 (M). "(DF) is now equivalent to an exact junction count" (`README.md:93`).** `lines/L26/DF.md:177`: (DF) <= (CC')
+<=> (N1), an implication. Paper uses the implication.
+
+**F8 (C). Stale verdicts inside `lines/L23/REPORT.md`.** Row 7 (`:67`, `:417`, `:1359`) says Lemma 6.1 "correct with a
+fixable gap", against `:1472` "FALSE as literally stated"; row 13 (`:73`, `:439`) "no error found" for 8.1/9.6,
+against `:711-735, :926, :1035-1063`; row 3 / `:1529` on the web remark, against `:164`. `FINDINGS.md:1856` vs `:1565`
+likewise. Paper cites the later sections.
+
+**F9 (C). Count of Annals errors.** `README.md:374` "errors in three more of its proofs"; the table has five more rows
+(`README.md:131-135`) and `FINDINGS.md:936-942` lists six. (M) and Claim 7.6 (ill-posed triple part, 816 triples,
+smallest c = 96) are absent from the README table. Paper lists all, separating statement errors from proof gaps.
+
+**F10 (M). Maximality certification range.** `README.md:130` "certified to curvature 600 by two independent
+programs" (matches `lines/L9/PROOF.md:93-94`); `lines/L23/REPORT.md:1514-1518` claims c <= 1500, and
+`lines/L20/general_repair.md:362-363` says 1500 "given the Lemma 10.3 pattern". Paper: 600 unconditionally (two
+programs), 1500 given the 10.3 pattern.
