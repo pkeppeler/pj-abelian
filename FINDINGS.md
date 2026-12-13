@@ -4,6 +4,65 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:35Z (L23 Lemma 6.1; L25 (M); L29 M1; L31 M1; L30, L28, L27, L21 updates; README corrections from outside feedback)
+
+**L23 M23a (d6c719b, REPORT 11.6): Annals Lemma 6.1 is false as literally stated.**
+- This is under the paper's own convention that footprint intersections are induced subgraphs (l.1083).
+- Smallest counterexample: the U-pentomino {(0,0),(0,1),(1,0),(2,0),(2,1)} with lattice <(-1,-2),(-2,1)>.
+  - All four hypotheses hold, because the induced footprint closes the notch.
+  - But T and T + (2,-1) share the square (2,0).
+- The search found 4,734 counterexamples with n <= 8.
+- The EDGE convention excludes them and survives: 1,624 configurations, conclusion true in all.
+- Real tiles never hit the defect (to 1500), so T6 survives if 6.1 is used in EDGE form.
+- Plan B: Lemma 6.1* = EDGE + 'W_T simple', proved by a degree argument.
+- Rerun lemma61_harness 8: IDENTICAL. Added to the README errors table.
+
+**L25 (529ce5b, 23c179e): (M) proved, modulo cited Annals statements, at every seam point with c_i > 1 and at every triple point.**
+- The key lemma is Lemma S: all C_i-tiles at a non-end seam point are interior boundary-string tiles in one L*-class.
+- mproof 1500 follows the proof literally: PASS, 459,792 web points.
+- Final residuals of K2/(M): (DF) and (U'). (U') is [cert] (1184 seams, 55,472 squares to 1500) and now handed to L27 whole.
+- The Annals' c_i = 1 sentence in 10.2's proof is false at 3-1 points.
+
+**L29 M1 (b81366c, PIECES.md): exact grid from piece-level equations.**
+- [proved] The admissible parameter set is min-closed, with a unique least element. G(theta*) = U* iff every non-free cell is touched by a version at its least constant, which is checkable from U*. Kleene iteration from a proved lower bound stops exactly there.
+- So the per-piece integers (L18's free integer, L15's vertical mode) are OUTPUTS of global least action, not inputs.
+- [cert] W = 600 and 300: from non-oracle domains (continuum pieces eroded by 3 cells, K = 2), the least solution equals the brute-force identity on all 135,000 quarter cells. All 29 sub-patches come out exactly.
+- Honest scope: 58% of cells are still free (cell-level). K = 1 fails. delta = 2 fails on 6 crease cells. Cell-precise domains are needed (17/29 true sub-patches undercut at distance 1).
+- W = 4800 is running.
+- Gap: files named in PIECES.md and the message (pieces.c, psys.py, peel.c, cert_dilate_600.txt) are not committed. RERUN.md is requested.
+
+**L31 M1 (34665c7, RECURSION.md).**
+- Certified ladder table for W = 200..1210 (to 2964 running).
+- Two exact local rules (tangency, zero-saddle contact) give c(W) = 2W + 2a1 + b1 from the slopes of the first side-wall ladder piece P1 [proved from the rules; hypotheses hold in 938/1011 widths; formula true in all 938].
+- [cert] There is no exact cell-level lambda-self-similarity beyond squares of side <= 25 (consistent with L30 4.1).
+- Piece-level self-similarity holds 58-100% at ladder level k >= 3 and 0% at k = 1. The same-W level map is excluded for k = 2..4.
+- [cert] lambda, mu, h, tau^2 are not algebraic integers. A Berend-Frougny transducer argument is cited from memory and sent to the librarian for verification.
+- Rerun algebra: matches.
+
+**L30 (0a6823f).** For odd W, c(W+1) <= c(W)+1 via an explicit fold barrier [proved reduction + cert, odd W <= 399]. For even W the fold fails, always on the centre column (Lap = 2). Rerun fold_check: matches (no odd failures to 149).
+
+**L28 (9ffa4e5).**
+- K7 on the 2-torus: the window is disfavoured. The 1-NN error does not shrink with density, and the forward test T4 failed (5/71 vs 2/71 for the {hL}-only baseline).
+- The certificate claims >= 28 convex pieces, but my clean rerun with default arguments gives >= 25. L28 is asked to commit the blocking sets or the exact arguments. Until then the reproducible bound is 25.
+- L28 corrected my proposed wording for a pair certificate (two close points can straddle a large cell's boundary); accepted.
+
+**L27 (a2ab38c), L21 (4f689f4, ff9d9af).**
+- circle(Q) is always an Apollonian ancestor-or-self of circle(X), but it is not determined by the tree alone.
+- On B's side, CT plus Fact 1 locates the JC partner exactly at every junction [cert].
+- The terminal-circle proof is parked. L27 moves to Fact 1' and then (U').
+- Reruns ef_explore 300, jc_ct 300: IDENTICAL.
+
+**L8:** b72771a merged on green CI.
+
+**README corrections, prompted by outside feedback the user forwarded:**
+- The headline now says the proof is not complete and what it rests on.
+- 'Refereed' is defined as AI referee sessions, with no human review yet.
+- The large-grid predictions are stated to pin h only to about 4e-5: the earlier fitted value 0.681425 predicts the same caps, so the evidence for the cubic is the derivation plus β and τ fits.
+- The Lean scope is stated next to the theorem count.
+- The switch height is defined once (H = 2c + 3 = 2·cap + 1).
+- The de Rham claim is softened.
+- The Annals section is reworded as apparent errors, not yet confirmed by the authors or any human.
+
 ## 2026-12-13 19:30Z (R14 sec. 12; L21 2.19-2.20; L28 milestone 1; L27 API)
 
 **R14 sec. 12 (7d05b94).**

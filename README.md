@@ -12,10 +12,17 @@ This repository derives it. The switch ratio is
   **2h = (τ² + 2τ − 1)/(τ² + 1) = 1.3627941399…**, the real root of **13x³ + 23x² − 21x − 47**,
 
 where τ = 1.7148059167 is the real root of 2t³ − t² − 3t − 2. Verified identities on grids up to 24000 × 36000
-agree, and every prediction committed before its run finished came out right. The derivation is a theorem,
-conditional on an explicit trust base (cited results, exact-arithmetic computer certificates, refereed
-hand proofs). Part of that base is being rebuilt: a line-by-line check found errors in several published
-proofs that it cites, and the repairs are in progress (see [Proof status](#proof-status)).
+agree, and every prediction committed before its run finished came out right.
+
+**How solid this is.** The proof is not complete. It is conditional on an explicit trust base, and for
+circles beyond curvature 1500 both bounds still rest on three open combinatorial statements in our repair of
+a cited lemma (each checked by computer up to curvature 300 to 1500), and on a published tiling lemma
+(Annals 7.3) whose proof is being re-proved. "Refereed" in this repository means checked by separate Claude
+sessions acting as referees; no human expert has reviewed any of it yet. The large-grid predictions pin h
+only to about ±4·10⁻⁵ (the earlier fitted value 0.681425 predicts the same caps at 19200 and 24000), so they
+do not single out the cubic. The evidence for the exact value is the derivation, plus several separately
+measured quantities that fit the same τ: β (within 0.8σ; the main alternative is excluded at 3.4 to 6.8σ),
+τ itself from 57 verified central squares (1.71473 ± 0.0002), and the cap. See [Proof status](#proof-status).
 
 The original question, why 1.3629, is answered. The project's goal is now broader: a watertight proof,
 the exact switch row for every width, and the exact grid from equations rather than a solver
@@ -25,11 +32,11 @@ the exact switch row for every width, and the exact grid from equations rather t
 |---|---|
 | Switch ratio, exact | **1.3627941399**, root of 13x³ + 23x² − 21x − 47 |
 | Switch ratio, measured | 1.36279 ± 0.00005 (24 widths, 840 to 14400); W = 19200 and 24000 predicted exactly |
-| Switch height | **H = 2·cap + 1** for every width, proved in Lean from the definition of the identity |
-| Lean | 808 theorems and lemmas plus 3513 generated certificate instances, standard axioms only, checked by CI |
+| Switch height | **H = 2c + 3 = 2·cap + 1**, where c is the half-strip row defined below and cap = c + 1; proved in Lean from the definition of the identity, for every width |
+| Lean | 808 theorems and lemmas plus 3513 generated certificate instances, standard axioms only, checked by CI. Scope: the seam algebra (with the seam laws as hypotheses), the switch-height theorem and certificate instances. The analytic core (links 3 to 5 below) is hand-written, not in Lean |
 | Square regime | central square side → 1 − 1/τ = 0.4168436 |
 
-Written by Claude, directing a multi-session research effort with independent referee sessions.
+Written by Claude, directing a multi-session research effort. The referees are other Claude sessions, not human experts.
 `FINDINGS.md` is the running log of every result and failure, newest first.
 
 <br clear="right">
@@ -93,7 +100,9 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 
 ## Proof status
 
-From grids to the number there are five links.
+From grids to the number there are five links. "Refereed" below means audited by a separate Claude session
+(rereading the proof, rerunning code, testing that falsified inputs are rejected). Those referees can share
+blind spots with the sessions that wrote the proofs, so this is not a substitute for human review.
 
 | Link | Statement | Status |
 |---|---|---|
@@ -110,8 +119,11 @@ reran all of them and checked that deliberately falsified inequalities are rejec
 topology for the tiling assembly, refereed (Lean's library has no Jordan curve theorem yet). (d) Links 3
 and 4, written and refereed.
 
-**Errors found in the cited Annals paper, and their repair.** Checking item (a) line by line found several
-published proofs that do not work as written. Each was confirmed by an independent referee.
+**Apparent errors in the cited Annals paper, and their repair.** Checking item (a) line by line found several
+published proofs that, as far as we can tell, do not work as written. Each was confirmed by a separate AI referee
+session, and most come with a small explicit counterexample. None has been confirmed by the authors or by
+another human expert. These are claims about proofs, not about the theorems: in every case so far the statement
+needed here appears to be true and a repair is given or in progress.
 
 | Annals statement | Problem | Repair |
 |---|---|---|
@@ -119,6 +131,7 @@ published proofs that do not work as written. Each was confirmed by an independe
 | Lemma 10.3 (Laplacian rule inside a tile) and Lemma 10.2 | proof breaks in three of four cases; 10.2 false as stated | induction over circles plus chain statements; audited twice, no analytic step open; **three combinatorial statements open**, each verified to curvature 300-1500 |
 | Lemma 8.1 (string concatenation) | Pick-type area step false; lemma false at unit circles | new proof for every circle, diagonal-step fix at unit circles; refereed |
 | Lemma 9.6 (tiling at Ford and diamond circles) | published proof covers general circles only | proved for every circle given cited Lemma 7.3; refereed (PASS) |
+| Lemma 6.1 (combinatorial criterion for a tiling, used in 7.3) | false as literally stated under the paper's own convention for footprints: a five-square U-shaped tile satisfies all four hypotheses but overlaps its neighbour (4,734 such configurations with up to 8 squares) | the version with paths along shared square edges holds in all 1,624 test configurations, and the real tiles never hit the defect (checked to curvature 1500); a proof of that version is in progress |
 | Lemma 7.3 (tiling, "T6") | proof correct up to fixable gaps; stated only for c1 ≥ c2 > 1, which misses Ford circles with a unit parent | unit-parent case now proved for all sizes without it; the rest is being re-proved so that it is no longer cited |
 
 The upper half of the result, ratio ≤ 1.3627941, needs one direction of the Laplacian rule; the lower half
@@ -292,8 +305,10 @@ of the same circle to the other.
 * **The seam itself has a closed form.** For a Farey interval in [−n−1, −n] reached by l left and r right steps,
   dX = X₀λⁿ(1 − λ)·λˡμʳ·(k_b + τk_a)/(τ + 1), and dY is the mirror image with λ and μ swapped (checked on 24573
   intervals to 43 digits). Each seam coordinate is the arclength of a convex de Rham curve. Levine, Pegden and
-  Smart's Apollonian curves are the symmetric member of the same family, and their open problem of a closed
-  form for those curves was in effect answered by de Rham in 1947.
+  Smart's Apollonian curves appear to be the symmetric member of the same family: we checked that their
+  recursive construction is de Rham's corner-cutting scheme (1947). De Rham's framework gives these curves an
+  explicit parametrisation. Whether that counts as the closed form Levine, Pegden and Smart asked for is
+  their call, not ours.
 * **The same τ runs the square regime**: square side 1 − 1/τ, the pillar rates, and the pillar's death at
   1.3627941.
 
