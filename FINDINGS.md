@@ -4,6 +4,40 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:30Z (referee 9, 2b3e993, merged): L21's single-tile theorem P1 holds
+
+Referee 9 (`docs/referee_9.md`).
+- **Theorem P1 holds as stated, given the cited Annals inputs.** With referee 8 sec. 6, G0-G5 hold for every
+  single-tile cluster. No fatal error, and no error that changes a statement.
+- **Fact 1, Fact 2 and Lemma P1-core: PASS**, every line by hand, including the winding argument.
+- **General circles: PASS WITH FIXES.** The cited inputs match the LaTeX with the right hypotheses, and the case split
+  is exhaustive. Fixes: T1 for Ford, diamond or unit C_1/C_4 must come from L21's own shape lemmas, since Annals sec. 4
+  proves no tile statement; and the c.isolatetwin exception is vacuous in the general case.
+- **Shape lemmas: PASS WITH FIXES.**
+  - v_13 = +q_1, not -q_1. L21 had copied a sign typo from the Annals proof of p.fordlattice; the statement is
+    unaffected.
+  - WLOG q_1 >= q_2 must be stated.
+  - "Other orientations" now has an argument from Lemma 5.1 for Ford; diamond stays [cited] + [cert].
+- **Side remark resolved.** c.isolatetwin's vertex form is claimed only in the general case of Lemma 7.3's proof, so
+  there is no second Annals error there.
+- **Annals slips for L23 (fixable, no false claim):**
+  - c.applytop's "T_1^+ minus Q_4^- not simply connected" does not follow;
+  - the p.fordlattice sign typo;
+  - v_12 for v_21 after Def. 7.1;
+  - c.isolatetwin's own proof is thin. It is P1's only non-formal input, so L23 is told to prioritise it.
+- **Certificates.** Both reproduce. 11 mutants are caught; one is equivalent on the true data. One sub-check is
+  vacuous (cosmetic).
+- **Independent check.** `r9_xcheck.py` (ref8 tiles, no L21 imports) to c <= 1500: in all 3752 overlap cases
+  |X| = 2 and X = {x, ρx}.
+
+Orchestrator reruns from a clean archive: `r9_xcheck.py 600` PASS (6 s); `r9_mutation.py 300` identical up to one
+blank line (26 s).
+
+Fixes F1-F7 sent to L21. Status of the (a2) chain:
+- Theorem R and Lemma A (R8), Lemma BR' (R8b) and P1 (R9) are refereed.
+- P2 and P3 are with referee 11.
+- The cited Annals inputs are with L23. The Lemma 10.3 lower bound is with referee 10 and L24.
+
 ## 2026-12-13 16:28Z (L21 4e4325f, merged): chains localize; (a2) for every circle modulo cited inputs (unrefereed)
 
 L21 milestone 3 (`lines/L21/P3_chains.md`). The layout lemma turned out to be unnecessary.

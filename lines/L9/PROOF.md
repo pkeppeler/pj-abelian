@@ -37,7 +37,7 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
     band packing, given only cited Annals inputs: Def. 7.1, Lemma 7.2, Lemma 7.3 T1 and the proof claims
     c.doubledecomp, c.applytop, and the edge part of c.isolatetwin; Props. p.fordlattice, p.diamondlattice; Thm 7.4;
     Lemma 10.1; Lap = 1 on the web; the Lemma 10.3 pattern (lower-bound direction) with the sec. 9 restriction.
-    Referee 9 audits P1, referee 11 audits P2 and P3. L23 line-checks the cited inputs. The Lemma 10.3 pattern's
+    Referee 9 passed P1 (`docs/referee_9.md`, 2b3e993: holds as stated, minor fixes only); referee 11 audits P2 and P3. L23 line-checks the cited inputs. The Lemma 10.3 pattern's
     published proof is reported invalid (L23; referee 10 auditing; L24 repairing). All certificates reproduced by
     the orchestrator to c <= 1500.
   * **All other circles (before L21): open, reduced and refereed.** L20 (`lines/L20/general_repair.md`) proves a general Step A

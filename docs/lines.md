@@ -41,7 +41,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | DONE pending referees: P1 (03c3436; R9), P2 (eeabcc7) and P3 (4e4325f; localization, no layout lemma needed) merged; R11 audits P2+P3. Claims (a2) for every circle given cited Annals inputs |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | WRAPPING UP: superseded by L21 P3 (localization makes the layout lemma unnecessary); asked to record findings and stop |
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M1 (bf3f212 merged): Lemma 10.3 statement cert c<=1500 (literal secs. 9-10 construction); its published proof invalid in 3 of 4 cases; Lemma 10.2 R/S half false (c=12); errata in sec. 5, Def 9.2. Under audit by R10. Next: web remark, Lemma 10.1, Lemma 7.3 |
-| R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | auditing L21 P1 (abs(X)<=2, single-tile G5) |
+| R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | auditing L23 M1 (Lemma 10.2 false? Lemma 10.3 proof invalid?) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | repair of Annals Lemma 10.3: R1 corrected 10.2, R2 Lap<=1 (a1), R3 Lap>=rule (a2), R4 equality |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | auditing L21 P2 + P3 (chains, interval property, Lemma L, Lemma A') |
