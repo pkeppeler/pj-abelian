@@ -136,7 +136,7 @@ c <= 300: `cmp_cc_300.log`, run in progress; added when it finishes.
 **Proposition CJ-Lap [proved, given FD-SG (L24 LAP 8.5, proved), LAP Lemma 0, (LE) and (SS) below].** At every corner
 configuration (F, P, x), Lap g(x) = 0, for g = g_{C0}.
 
-**(SS) [cert c <= 300 (`cmp_cc.py`: all actual corner configurations); L24 assigned to prove it] (R14 sec. 12 FIX).**
+**(SS) [cert c <= 150 directly (`cmp_cc.py`: 58,464 / 58,464 same label sign); to c <= 300 indirectly (`cmp_cj.py`: the FD-SG term is 1 at all 1,275,456, which FD-SG gives only at same-sign ends); L24 assigned to prove it] (R14 sec. 12 FIX).**
 Every corner configuration is a SAME-sign seam end of F: F's two sub-blocks at x carry the same label sign. This is
 load-bearing. FD-SG's term is -1 only at same-sign ends. At an opposite-sign end ε = 0 and Lap g = 1. In L23's frame
 it says the corner configurations are at E2/E4, not E1/E3.
