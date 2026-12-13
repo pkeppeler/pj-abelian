@@ -165,7 +165,38 @@ catalogued pattern and cover 5.98M of the 8.64M quarter cells. Sub-patches: 563 
 * Sub-patches not determined: 86 of 563, 2.1% of sub-patch cells. These include sub-patches in pieces with no domain
   (below 500 cells or eroded away) as well as failing blocks.
 
-RESULTS_4800_PLACEHOLDER
+**Window K grows with W [measured].** The true sub-patch slopes sit at sup-norm distance up to 1.73 from the
+continuum slope L grad q at W = 600 (29 sub-patches) and up to 2.48 at W = 4800 (508 matched sub-patches). At 4800 the
+median is 0.82, the 90% quantile 1.69 and the 99% quantile 2.28. So K = 2 is enough at 600 and not at 4800, and K is
+not fixed in W on present data. Two points cannot tell K ~ log W from K ~ W^a. The cost matters: the number of
+versions per piece is about (2K+1)^2 x curvature, so the system stays O(#pieces) only if K = O(log W) or better.
+Continuum reading [conjecture]: U* = L^2 u + L phi_W + O(1) with phi_W smooth gives offsets O(sup |grad phi_W|) = O(1).
+The tails would then come from local O(1) noise near contacts, which would suggest bounded K. Not tested beyond two
+widths.
+
+**Free cells split [measured, `freesplit.py`].**
+
+| W | delta | free | in no patch (residue, creases, boundary layer) | in true patches: pieces without a domain | in true patches: erosion band |
+|---|---|---|---|---|---|
+| 600 | 3 | 57.9% | 42.2% | 6.5% | 9.2% |
+| 4800 | 0 | 30.8% | 20.7% | 10.0% | 0 |
+| 4800 | 3 | 35.2% | 21.0% | 10.0% | 4.1% |
+
+At 4800, 88% of the "pieces without a domain" cells sit in continuum pieces below the 500-cell threshold. These are in
+principle piece-level. The residue (about 21%, as in L15) is cell-level at this W.
+
+**Binding cells, i.e. what pins a ladder piece's integers [cert, `binding.py`, `results/binding_{300,600}.jsonl`].**
+Ladder Hessians in U* convention: P_k = (2, 1, -k), Y_k = (1, 2, -k).
+* For every window candidate at its least admissible constant, the cells where it touches U* lie inside the TRUE
+  sub-patches of the same ladder piece, or in no-patch cells (Y_2).
+* At its least constant a wrong candidate reproduces only 1-268 cells. The true sub-patches reproduce 287-17893.
+  The exception is a second true sub-patch: several members of the one-parameter family coexist as sub-patches.
+  * P_0 at 600: beta_y = -821/2 (17893 cells) and -819/2 (3521 cells).
+  * P_1 at 600: four sub-patches.
+  * Y_1 at 600: two sub-patches.
+* So minimality does not pick ONE member per ladder level. It keeps every member that touches U* somewhere, and the
+  kink lines between them are where they tie. The gap (Ford) pieces do not appear among the binding cells of the ladder
+  candidates inside the ladder piece's own domain.
 
 ## 4. Answer to the first question, and what extra information is needed
 
