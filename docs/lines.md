@@ -38,9 +38,9 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | 2.50 B PASS [proved] (R21); applying R21 fixes (row 7, row 10, trace_rows gate) and 2.49 sigma fixes |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | R21 fixes, 2.49 sigma fixes; then JC 2.52 consolidated (JC) statement; answer R22 on CEN |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | 11.25 independent (F) trace matches PCHAIN (8ef77c2); now: PROOFMAP.md of the 10.3 re-proof |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | PROOFMAP.md (2f79ec4); now: FD-ID [N8] for Ford q-family and Diamonds |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (B-F, c4 > 0) proved given PCHAIN (f96b446); now: (EF-4) at post-Diamond Ford splits (R21 row 10) |
@@ -56,15 +56,15 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | DONE (c3268fb): 10.15 (1) PASS WITH FIX R18-1 (reduction sentence false, result holds; R16 sec. 8 missed it), (3)/(4) PASS, delta PASS |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
-| R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | SINST fixes all CLOSED (af8e737); now: SINST sec. 4 (S-trace) |
-| R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | referee_26: L24 Lemma 10.4 (dcz3), then post-Diamond (EF-4) |
+| R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | SINST sec. 4 PASS WITH FIX (53b08aa); now: CEN at the c4 = 0 centre |
+| R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | referee_26: L24 Lemma 10.4 (dcz3) + LAP sec. 10 Thm 10.3, then post-Diamond (EF-4) |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 (e23be61): (P-chain) FAIL step 5 as written, PASS WITH FIX with F1-F4; none of 3 open statements consumed; closing check on addendum |
 | R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | now: L29 catalogue from construction (fd12bad) |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | now: 9 circle Hessians missing from annals_odo, then tangency points and other non-circle Hessians |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
-| L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K9 N = 222/218, K6 base 3, K4 all P <= 1000 but 982 (53d3707); now: CLASSES.md final record |
+| L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | catalogue from construction SUCCESS (fd12bad): 468/468, 98.90% of cells at 7801; next: solver on generated catalogue |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law holds on touching records (58ee3cd); H_thin pre-registered on B_h, W >= 1000 |

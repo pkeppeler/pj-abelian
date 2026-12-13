@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:01Z (merge fc3d413: L23 2f79ec4 PROOFMAP, R24 243829d, R22 53b08aa, L28 ba3b095/8e12bbb)
+
+- **L23 PROOFMAP.md:** a DAG of the 10.3 re-proof (30-odd nodes; status, referee, inputs per node), 10 scope flags,
+  14 open questions with owners. Main-line flags: FD-ID [N8] (sec. 9-10 odometer of a Ford/Diamond circle equals the
+  sec. 4 one up to affine terms; implicit in Annals, certified only, no owner); SG's one-owner clause at Diamond
+  corners (R13: cert k <= 150; LAP 8.5: proved; to reconcile); Lemma 10.5 for general circles (given 10.3's lower
+  half). Unrefereed: consolidated (JC) [N20], LAP sec. 10 (N1 via Thm 10.3), CEN at the c4 = 0 centre, L32 NOTES.
+  Owners assigned: FD-ID -> L23; LAP sec. 10 -> R25 (with Lemma 10.4); CEN -> R22 referees; consolidated JC -> L21
+  writes JC 2.52, then a fresh referee; SG Diamond corners and REPAIR_SUMMARY refresh -> L24; P1 lists paper vs
+  PROOFMAP discrepancies (ISSUES I10).
+- **R24 closing check (referee_25 sec. 6):** pchain_check gates now make all 4 mutants FAIL (item 4 PASS WITH FIX).
+  Still ungated: N1-N4, descent below a Diamond A_n, exit code 0 on FAIL, dt2b_coverage "no other class". The 6 face
+  names are PROVED by DT2(b) at every non-terminal Q on a chain; citation fix: R21 1.6's mirror search omits Q/S
+  faces, safe via P4 at mirror Q. R24 confirms R21's sec. 5 FAIL applies to L21's own (even-s) route, not PCHAIN's.
+- **R22: SINST sec. 4 (S-trace) PASS WITH FIX** (3-line corollary of H_j, P1/P2, Lemma F; gated; mutants ST1-ST3
+  fail). Nits: regenerate mutR logs; quote {R,T} levels (12,512 at 1500) as the substantive count.
+- **L28 done:** CLASSES.md final record. P = 982 not cheaply closable (needs ~1000 more contiguous widths); open.
+  Idle unless a defect-phase formula arrives.
+
 ## 2026-12-13 22:59Z (merge 1a2f614: R24 e23be61, L29 dfd66ce/fd12bad/a0d62d2, L27 40e0d2c/955bb34)
 
 - **R24 ruled on L27 PCHAIN (docs/referee_25.md):** (P-chain) as written FAIL in step 5 (1,712 of 3,472
