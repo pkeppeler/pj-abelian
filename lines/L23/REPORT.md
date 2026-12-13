@@ -899,6 +899,9 @@ and (a, b) = (alpha, -beta).
     actual forest path equals the instance's (a, b) (MOVEN).
   - Mutation test: flipping the sign in 2T_i^-, swapping the two move rules, or using beta instead of -beta each make
     the script FAIL. The last gives UNI = 0, which is (CROSS) itself.
+- **Cross-check with L27's exact criterion [cert]** (`annals_crit3.py 1500`, log `annals_crit3_1500.log`). L27 STRINGS.md
+  sec. 6, criterion 3, holds on all 9,742 instances: det(B - A, M - A) = 1, e* is unique, and
+  0 < cross(M - A, e*) < cross(B - A, e*). This independently confirms T_i^- on the string by L27's route.
 - **Answer to M9's question, revised.** The condition does not reduce to curvature inequalities, and it does not need
   to. It is a sign invariant of the Stern-Brocot descent around C_i. 10.6 steps 3-5 are superseded; step 4 (the
   half-angle lemma) is no longer used.
@@ -949,6 +952,7 @@ and (a, b) = (alpha, -beta).
 | `annals_diamond_stab.py K`, log | completeness of the diamond signatures (arrangement bound K* = 4) | seconds |
 | `annals_diamond_krule2.py`, log | diamond k-rule for all k (K* = 5) | seconds |
 | `annals_cross_sym.py K`, `annals_cross_sym_1500.log` | (CROSS) for all i: ALPHA, MOVE, BASE, CONE symbolic (sympy), UNI and MOVEN on all instances | 1500: 5 s |
+| `annals_crit3.py K`, `annals_crit3_1500.log` | L27's exact criterion 3 on all instances | 1500: 5 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
