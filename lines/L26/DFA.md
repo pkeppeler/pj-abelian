@@ -15,9 +15,9 @@ Labels: [proved], [cert] (script, range, log), [cited].
 |---|---|
 | Corner-contact S-patterns of Ford circles with c > 4 | exactly 4 per line slot (8 in all), each occurring at every Ford circle of its slot; [cert] c <= 600 (`dfa_check.py`) |
 | Their relation | **all 8 are noREL**, numerically at every circle, and **none is a symbolic identity** (R14's `sym_check`, generic quadruple data, both line slots) |
-| These 8 patterns | are L25's 4 Ford corner configurations per circle (2 per line slot class, times the transpose), i.e. (DF-b) |
+| These 8 patterns | 4 per line slot. At each Ford circle they are L25's 4 Ford corner configurations, i.e. (DF-b) |
 | REL corner-only patterns at c > 4 | **none**. So (DF-a) is vacuous at c > 4 |
-| c = 4 (two circles) | 8 REL and 8 noREL corner pairs, checked exhaustively; [cert = proof, finite] |
+| c = 4 (two circles) | 4 REL and 4 noREL corner pairs per circle, checked exhaustively; [cert = proof, finite] |
 | SPLIT steps that DIAG actually makes at Ford pieces | only at c = 4 (220 to c = 300, all admissible); none at c > 4; [cert] `cmp_split.py 300` |
 
 **Theorem (DF-a) [proved, modulo the completeness of the corner-pattern list for all c, which is the cited Ford case
@@ -56,7 +56,8 @@ Results to c <= 600:
 
 RESULT DF-a PASS: 8 patterns, 0 REL, 0 disagreements.
 
-At c = 4 there are 16 corner pairs per circle pattern list, 8 REL and 8 noREL. All 16 meet in exactly one vertex.
+At c = 4 there are 16 corner pairs over the two circles, 8 per circle: 4 REL and 4 noREL each. All 16 meet in
+exactly one vertex.
 They are listed individually in the logs.
 
 `cmp_split.py K` wraps L25's own DIAG and runs `k2proof.py` and `mproof.py` (log `cmp_split_300.log`):
