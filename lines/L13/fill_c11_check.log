@@ -1,0 +1,14 @@
+fill_c11_check.py, depth D = 6
+  P side (-1, -1/2, 0): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 2.618034 (bound 1 + rho/2 = 2.618034); max |DU(x)-DU(y)|/|x-y| = 2.579101 (random pairs), 2.618034 (277442 close pairs); sample pts 22431, unlocated (boundary-polygon slivers) 2
+  Y side (-1, -1/2, 0): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 2.618034 (bound 1 + rho/2 = 2.618034); max |DU(x)-DU(y)|/|x-y| = 2.441715 (random pairs), 2.618034 (279287 close pairs); sample pts 22495, unlocated (boundary-polygon slivers) 2
+  P side (-1, -2/3, -1/2): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 2.618034 (bound 1 + rho/2 = 2.618034); max |DU(x)-DU(y)|/|x-y| = 2.200567 (random pairs), 2.618032 (286154 close pairs); sample pts 23192, unlocated (boundary-polygon slivers) 3
+  Y side (-1, -2/3, -1/2): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 2.618034 (bound 1 + rho/2 = 2.618034); max |DU(x)-DU(y)|/|x-y| = 2.257795 (random pairs), 2.618030 (287483 close pairs); sample pts 23242, unlocated (boundary-polygon slivers) 3
+  P side (-1/2, -1/3, 0): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 2.000000 (bound 1 + rho/2 = 2.000000); max |DU(x)-DU(y)|/|x-y| = 1.852185 (random pairs), 1.999997 (288876 close pairs); sample pts 23289, unlocated (boundary-polygon slivers) 0
+  Y side (-1/2, -1/3, 0): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 2.000000 (bound 1 + rho/2 = 2.000000); max |DU(x)-DU(y)|/|x-y| = 1.997906 (random pairs), 2.000000 (290496 close pairs); sample pts 23390, unlocated (boundary-polygon slivers) 1
+  P side (-2/3, -3/5, -1/2): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 1.724533 (bound 1 + rho/2 = 1.724533); max |DU(x)-DU(y)|/|x-y| = 1.716003 (random pairs), 1.724533 (281880 close pairs); sample pts 22750, unlocated (boundary-polygon slivers) 3
+  Y side (-2/3, -3/5, -1/2): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 1.724533 (bound 1 + rho/2 = 1.724533); max |DU(x)-DU(y)|/|x-y| = 1.723895 (random pairs), 1.724533 (284873 close pairs); sample pts 22880, unlocated (boundary-polygon slivers) 1
+  top wall (-1, -1/2, 0): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 2.618034 (bound 1 + rho/2 = 2.618034); max |DU(x)-DU(y)|/|x-y| = 2.612230 (random pairs), 2.618034 (277442 close pairs); sample pts 22431, unlocated (boundary-polygon slivers) 2
+  top wall (-1, -2/3, -1/2): depth 6, gaps 1093, pieces 367; L = max Hessian norm = 2.618034 (bound 1 + rho/2 = 2.618034); max |DU(x)-DU(y)|/|x-y| = 2.600859 (random pairs), 2.618033 (286154 close pairs); sample pts 23192, unlocated (boundary-polygon slivers) 3
+max errors: normal form 2.58e-13, common Q 1.32e-15, touching=splitting 9.98e-11, C1 at new contacts 1.28e-15, right angles/tangent rule 2.99e-10, H3 violation 1.17e-16
+area(V_l)/area(R_l) over all 10930 gaps split: min 0.143392, max 0.156942
+RESULT: PASS
