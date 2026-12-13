@@ -202,6 +202,15 @@ piece).
   - k = 1: 10..45.
   So deep in the corner the mirror symmetry supplies the missing equation up to a finite digit. At the top it is
   broken by an amount proportional to the scale. Same picture as sec. 3.3b.
+* Why [proved for the boundary data; measured for the pieces]. In L29's coordinates U* = X(X - L) + v, both walls
+  carry zero data: U* = 0 on X = 0, and U* = X(X - L) + g = 0 on Y = 0. So near the corner the problem is X<->Y
+  symmetric; only the far boundary (centre line, band) breaks the symmetry.
+  - Under the swap, P_k = (2, 1, -k) and Y_k = (1, 2, -k) (U Hessians) map to each other.
+  - The W = 4800 families pair up: side-wall Farey (2, 1/q^2, -p/q) <-> Y-Ford (1/q^2, 2, -p/q);
+    P-Ford (1 + 1/q^2, 1, -p/q) <-> (1, 1 + 1/q^2, -p/q); and so on.
+  - Self-symmetric seam pieces occur, e.g. (1, 1, -1/8), (37/36, 1, -1/6) and (1, 50/49, -1/7).
+  - So delta_k measures the far-field asymmetry, which decays with depth. The seam closure (b) is the meeting of
+    the two mirror Farey trees on the diagonal.
 
 ### 2.5 The gap webs contain Ford-type LPS pieces at Farey fractions [measured] (`web_hessians.py`, about 3 min)
 * Sampling the textured regions at W = 1000 and 1100 (left half, rows < 0.45 W), exact averages over full period
@@ -247,6 +256,16 @@ piece).
   - Only 2 of these families have a record that disagrees, by exactly 1.
   - 335 pairs have 0 < |saddle| < 1; these are presumably non-touching neighbours.
   - At W = 600: 58 zero-saddle pairs with per-family offsets; one family with a record off by 1 or 7/8.
+* **Offset table for hand-over** (`shift_table.py`, full table in `shift_table.md`). shift = o - min p, by trace of
+  the v-Hessian; the shift is the same for every family with that trace at W = 4800:
+
+  | trace | 1/q^2 (q = 2, 3, 4, 5) | 1/12 | 1/24 | 1/28 | 1/33 | 1/40 | 1/52 | 1/57 | 1/64 | 1/72 | 1/73 | 1/88 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | shift | 0 | 1/24 | 1/16 | 1/28 | 2/33 | 3/40 | 1/26 | 1/19 | 9/128 | 7/144 | 6/73 | 7/88 |
+
+  - Odd ones, one family each at W = 4800: trace 1/36 -> 7/8, trace 1/49 -> 17/8, two trace-0 families -> 1 and 13/11.
+  - Disagreeing records: none at W = 4800 with the contact window (-3/2, 1/2). At W = 600, family (5/4, 1, -1/2)
+    (shift 0, 6 records) has #29 at 1 and #33 at 7/8.
 * Generator for L29 (`rgen.py`): generate_versions(child_A, parents, child_o, walls) returns all rational
   (beta, gamma) from three conditions, and branch_rule() applies the geometric + integrality rule. The self-test
   reproduces L29's record #11 at W = 600 as the unique kept branch.
