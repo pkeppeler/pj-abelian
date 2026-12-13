@@ -16,8 +16,8 @@ Status after referee_24 (R23):
   - The Kleene iteration from any lower bound reaches theta*, with Jacobi or asynchronous safe updates.
   - theta* is the identity iff a checkable criterion holds (Theorem 3).
   - Every component of {F_v < U*} reaches the sink (Lemma 6).
-  - The Dhar peel takes any admissible grid to U* (Lemma 7). Consequence: integer data are outputs of least action,
-    not inputs.
+  - The Dhar peel takes any admissible grid to U* (Lemma 7).
+  - The least solution is unique (Corollary 5), so integer data are outputs of least action, not inputs.
 * **[cert] W = 600:** domains from the continuum, K = 2, delta = 3. The least solution, from the proved bound u_R, is
   the identity on every cell, and all 29 sub-patches come out with exact (beta, gamma). Reproduced from a clean copy.
   K and delta were chosen with U* in view.
@@ -274,8 +274,9 @@ catalogued pattern and cover 5.98M of the 8.64M quarter cells. Sub-patches: 563 
   with their exact beta and gamma.
 * So at 4800 the piece system gives every piece integer it covers except about 2% of sub-patch cells. The cell-level
   remainder (free cells plus a local peel) gives the rest exactly.
-* Note: with `--skipcrit` the JSON field criterion_fail_cells is not computed (it prints 0). The criterion value 1167
-  is from `crit_stream.py`.
+* Note: with `--skipcrit` the criterion is not computed and the JSON field criterion_fail_cells is null. The W = 4800
+  row was run before that fix and printed a sentinel 0; it is now set to null with a note. The criterion value for this
+  system, 1167, is from `crit_stream.py`.
 
 **Window K grows with W [measured].** The true sub-patch slopes sit at sup-norm distance up to 1.73 from the
 continuum slope L grad q at W = 600 (29 sub-patches) and up to 2.48 at W = 4800 (508 matched sub-patches). At 4800 the
@@ -506,6 +507,43 @@ Reading:
   pieces, so the top-wall law (min_X E(X, 0) = -1/8) or the orientation convention needs checking there.
 * Next variant [planned]: generated slopes plus their M_A neighbours within one step, which should cover the splits
   at a small fraction of the window's cost.
+
+## 3e. Pattern catalogue from LPS's construction (`gen_catalog.py`, `PREREG_catalog.md`, `results/gen_catalog_*.txt`) [cert]
+
+* Generator: L23's annals_odo.py (Def. 9.3 odometers plus global_check), read-only, with its own checks passing.
+* Comparison: the sandpile Laplacian pattern on Z^2 / Lambda, generated vs the data catalogue's integer function,
+  up to a translation, in one common orientation.
+* Pre-registered success criterion: an exact match for every circle Hessian, in ONE orientation (`PREREG_catalog.md`).
+
+| catalogue | circle Hessians | matched | common orientation | circle cells | unit circles (integer Hessian) | band (2,0,0) | tangency points | other | circle not in enumeration |
+|---|---|---|---|---|---|---|---|---|---|
+| W = 600 | 9 | 9 | identity (or -identity) | 22.6% | 62.1% | 15.3% | 0 | 0 | 0 |
+| W = 7801 (used at 4800), K = 400 | 468 | 468 | identity (or -identity) | 43.23% | 43.97% | 11.70% | 0.956% | 0.110% | 0.032% |
+
+Percentages are shares of all patch cells (W = 7801: 17.78M).
+* **SUCCESS at both catalogues:** every circle Hessian matches exactly, in one common orientation.
+  - Mirror Hessians (b, a, c) are reached through the swap X <-> Y, because annals_odo enumerates one side.
+  - Integer-Hessian pieces (unit circles, band) are exact quadratics and trivially generated.
+* **Generated: 98.90% of patch cells at 7801 (100% at 600).**
+* **Still from data:**
+  - tangency-point Hessians (radius 0, e.g. (1, 1, -7/11), (0, 2, -7/12); 0.956%), whose patterns are not unique (L15);
+  - non-circle "other" Hessians (0.110%, e.g. (5/4, 143/192, -7/16));
+  - 9 circle Hessians absent from annals_odo's enumeration even at K = 400 (0.032%; curvatures 36-102, e.g.
+    (1, 49/48, -7/4), (1/51, 203/102, -22/51)). Their absence is unexplained; the c -> c + k reduction may not reach
+    them, or they may not belong to the band packing that annals_odo builds.
+* Not yet done: running the solver on the generated catalogue (the patterns coincide, so the version sets are the same
+  by the affine-difference argument, but this has not been run).
+
+**Top-wall generation failure explained (`topwall_split.py`, `results/topwall_split_600.txt`) [cert].**
+* L31's top-wall law holds: min_X E(X, 0) = -1/8 on records #17 and #20, and rgen implements it as a minimum over X
+  on Y = 0. So it is neither the law nor its transcription.
+* The cause is the split. No single version satisfies all three conditions rgen imposes:
+  - #17 touches the wall and Y1 #5 (zero saddle), but its saddle with Y0 #7 is 21;
+  - #20 touches the wall and Y0 #7, but its saddle with Y1 #5 is 21;
+  - #21 has zero saddles with both #5 and #7, but does not touch the wall (wall value 21).
+* So the three contacts of the Farey child are carried by different sub-patches, offset by an integer (21) in the
+  constant, and a generator that asks one version for all three conditions finds none.
+* This is the same phenomenon as the missing split versions on the side wall.
 
 ## 4. Answer to the first question, and what extra information is needed
 
