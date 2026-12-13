@@ -520,3 +520,53 @@ the outside squares are actual. Together they would be one "seam-side orientatio
 
 [cert directions: (CJ) ⇒ to c = 150 (L26); (EF) ⇐ at T0's own junctions and centre to c = 300 (here). The ⇐
 direction at junctions of deeper pieces is untested.]
+
+### 2.15 Frame check (orchestrator / L26): x is at E2/E4, not E1 [cert c <= 300]
+
+Script `jc_frame.py` (log `jc_frame_300.log`).
+
+**(1) Sign convention.** The "same sign" in secs. 2.12-2.14 is the subtile **slot** sign of the hierarchy builder
+(`kids()`: sign "+-"[j % 2] over the Def. 7.1 slot order of ref8's `subs`). It is not the FD-SG/ghost orientation.
+I did not separately certify that ref8's slot order matches L23's T_i^± labels. That is why (2) below uses a
+label-free test.
+
+**(2) Which end, label-free.** L23's 10.14 relation column distinguishes the ends without labels. Take the RIGHT-tiling
+(S-partner) owner of an outside square and the inside piece owning the diagonally **opposite** square:
+- E1: one pair is L and the other S;
+- E3: one pair is S and the other L;
+- E2/E4: **none** for both.
+
+In my witnesses Q_i is that S-partner owner (sec. 2.14), and its relation to the inside piece owning the opposite
+square is:
+
+| c(A') | witnesses | relation of Q_i to the opposite inside piece |
+|---|---|---|
+| > 4 (in L23's 10.14 range) | 1280 junction + 104 centre | **none**, all of them, so the E2/E4 pattern |
+| = 4 (q = 2, q1 = q2 = 1; outside 10.14's range c > 4, where E1..E4 degenerate) | 1024 junction | none |
+
+So x is a same-sign end, **E2 or E4**, by a test that does not use labels. JC does not sit at E1/E3.
+
+**Where "x = (q1, 0) on the bottom" came from.** That was CH.md 7.2's frame, which is NOT L23's frame with q1 and q2
+renamed:
+- in CH 7.2 the bottom-left block is the q1-square E1 = [0, q1]^2, and the bottom-right block is the q2-square
+  E3 = [q1, q] × [0, q2];
+- in L23 10.14 the bottom-left block is the q2-square T2-.
+
+The two frames differ by the rotation (a, b) -> (b, q - a) on vertices. It sends CH's (q1, 0) to (0, q2) = **E2**,
+CH's q1-block to T1-, and CH's q2-block to T2- (sec. 2.14). Reading CH's (q1, 0) in L23's frame with only q1 and q2
+swapped puts it at E1. That reading is wrong.
+
+**(3) Mirror squares at all levels or only the first** (orchestrator's tabulation). Let P_i's corner tower at x be
+P_i and its descendants owning s_i. These are anchored squares at the corner x (Fact 1 of CH.md 7.2). For each level
+D, I asked whether D + r(D) e (the mirror square, same circle, one Lemma 0 step) is an actual piece of the C0
+hierarchy:
+
+| tower levels | pattern (level 0 = P_i) | junction | centre |
+|---|---|---|---|
+| 1 | Y | 1584 | 56 |
+| 2 | Y . | 640 | 40 |
+| 3 | Y . . | 80 | 8 |
+
+**Only at the first level.** The mirror of P_i is actual, and the mirror of every deeper corner square is not. So
+B's corner tower is not a mirror image of A''s below the split. (EF) is a one-level statement about the split
+children only.
