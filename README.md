@@ -27,8 +27,7 @@ lemma (Annals 10.3) that are certified by computer but not yet proved:
   states to curvature 600);
 - (R2), that each three-tile junction has a successor of the same shape one level down, including its Ford-tile
   end case (EF-4): certified by an exact piece-by-piece matcher in every case to curvature 600 (3264 matched,
-  1776 Ford and Diamond end cases), using for about half the circles a relabelling of the tile decomposition
-  that is itself only certified (see below);
+  1776 Ford and Diamond end cases), using for about half the circles the relabelling described below;
 - the entry step at Diamond tiles, certified 288/288 to curvature 600;
 - the base cases at Ford tiles, Diamond tiles and the centre, certified (the Ford case to curvature 600).
 
@@ -38,10 +37,12 @@ the edge form the argument needs, and clause T6 inside the joint induction, modu
 and Diamond tiles (certified to curvature 1500). A referee session found a circular step in it: our proof of the
 paper's Claim 7.9 uses clause T1 at the same level, which only comes out of Lemma 6.1, whose hypotheses use
 Claim 7.9. Until that is fixed, T6 counts as proved modulo this step. The write-up gaps in clauses T1 and T2 are
-now closed. About half the circles have their parents in the other curvature order. For those, the argument uses a
-relabelling of the tile decomposition that is certified to curvature 600 but not yet proved. Our sessions
-disagree on whether the paper's symmetry reduction already gives it (the referee says no, because the
-reflection reverses orientation); a second referee is checking, and a proof is being written. These, and
+now closed. About half the circles have their parents in the other curvature order. The paper reduces these to the first
+order by a reflection, which we could not follow as written (the offsets in its tile construction are not
+symmetric under reflection). Instead, a relabelling of the tile decomposition is now proved to give the same
+identities for those circles, except that two of the paper's claims (7.9 and the overlap-path argument) still
+have to be re-read in the new labels. The same relabelling also covers circles with one unit-circle parent.
+These, and
 several statements proved this week ((SS), (LE), (DS), (DF-a), (M), (W2), the unit-circle step), are still
 being refereed. "Refereed" in this repository means checked by separate Claude sessions acting as referees; no
 human expert has reviewed any of it yet. The large-grid predictions test "closed form plus an empirical
@@ -160,7 +161,7 @@ examples, with standalone scripts, are in [`docs/annals_minimal_checks.md`](docs
 | Annals statement | What we could not follow | Our replacement proof |
 |---|---|---|
 | Prop. 4.3 Claim (and Lemma 10.5, which uses the same scheme) | the Claim as written fails for a 4-cell set at q = 3; the proposition itself holds in every case tested | proved for Ford circles and diamond circles; for all other circles proved given cited lemmas that include the lower half of Lemma 10.3, which is itself being re-proved (next row), so the lower bound shares the open statements; certified to curvature 600 by two independent programs; refereed |
-| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and have not been independently rechecked | induction over circles plus chain statements; audited twice, no analytic step open; **four combinatorial statements open** ((R1) at the first level, (R2) with its Ford end case (EF-4), the Diamond entry step, the base cases), certified to curvature 600, plus a certified-only relabelling for circles with the other parent order; (N1), (W2), (PA_1) and (DF-a) now proved or reduced to these |
+| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and have not been independently rechecked | induction over circles plus chain statements; audited twice, no analytic step open; **four combinatorial statements open** ((R1) at the first level, (R2) with its Ford end case (EF-4), the Diamond entry step, the base cases), certified to curvature 600; (N1), (W2), (PA_1) and (DF-a) now proved or reduced to these |
 
 Smaller items: conventions, likely misprints and degenerate cases.
 - **Lemma 6.1** (criterion for a tiling, used in 7.3): needs paths along square edges instead of the induced
@@ -394,8 +395,8 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 * **Four certified statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level, (R2) with
   its Ford end case, the Diamond entry step, the base cases. In the re-proof of Annals Lemma 7.3: the circular
-  step at Claim 7.9, and a proof of the relabelling used for circles with the other parent order (it is also
-  used by (R2)). Refereeing of the rest.
+  step at Claim 7.9, and re-reading Claim 7.9 and the overlap-path argument in the relabelled form used for
+  circles with the other parent order. Refereeing of the rest, including the relabelling proof.
 * **Moving the rest into Lean.** The seam-side certificates need a verified polynomial checker inside Lean
   (line L8). The topological assembly needs a Jordan curve theorem.
 * **Exact finite-size structure** (lines L28-L31, L14, L16, L18): c(W) for every W, a window theorem, the exact
