@@ -25,8 +25,9 @@ earlier hand-written times ran up to 34 min ahead of the commit).
     every use in Lemma 7.3. Open: whether our own proof (L21 P1-P3) uses the triple part.
   - Referee 9's three slips confirmed against the LaTeX; all typos with correct conclusions.
 - **Effect on the trust base:** of the eight cited inputs to (a2) (R11 sec. 3), items 1-3 and 7 now have true
-  statements (cert 1500) and proofs that are correct or repaired. Item 4 (the sec. 9 restriction) is certified only
-  (Lemma 9.6 adjacency, 1500). Items 5-6 are the Lemma 10.3 repair (L24/L21; F and (S2) open). Item 8 follows from
+  statements (cert 1500) and proofs that are correct or repaired. Item 4 (the sec. 9 restriction, the k <= 1 rule) is
+  correct [proved, L23 sec. 3.2]; it rests on Lemmas 8.1, 8.2, 9.6, 9.7, which L23 read without finding an error and
+  whose consequences are [cert] to 1500. Items 5-6 are the Lemma 10.3 repair (L24/L21; F and (S2) open). Item 8 follows from
   item 7.
 - **Rerun from a clean copy:** shard 2 of 4 at 1500: running; result to follow.
 
