@@ -1,0 +1,14 @@
+ra2_checks.py: Ford tiles q < 24 (staircases n = 2, 3); lookahead test q < 19, n = 5
+  (a) A1 copy 0 burns, later copies (exclusive parts) held [e<d]: 171 pass, 1 fail; smallest counterexample (1, 2, 3)
+  (a) A1 copy 0 burns, later copies (exclusive parts) held [e>d]: 21 pass, 149 fail; smallest counterexample (1, 3, 3)
+  (a) A2 copy-0 exclusive part burns, copies >= 1 held [e<d]: 2 pass, 170 fail; smallest counterexample (2, 3, 2)
+  (a) A2 copy-0 exclusive part burns, copies >= 1 held [e>d]: 42 pass, 128 fail; smallest counterexample (3, 5, 2)
+  (a) A3 last-copy exclusive part burns, earlier copies held [e<d]: 2 pass, 170 fail; smallest counterexample (2, 3, 2)
+  (a) A3 last-copy exclusive part burns, earlier copies held [e>d]: 42 pass, 128 fail; smallest counterexample (3, 5, 2)
+  (b) W1 full level-1 lines burn first [tile]: 43 pass, 128 fail; smallest counterexample (2, 5)
+  (c) lookahead m=1: copy 0 of S(Q,d,5) burns with copies > m held [e<d]: 51 pass, 0 fail
+  (c) lookahead m=1: copy 0 of S(Q,d,5) burns with copies > m held [e>d]: 16 pass, 34 fail; smallest counterexample (1, 3)
+  (c) lookahead m=2: copy 0 of S(Q,d,5) burns with copies > m held [e<d]: 51 pass, 0 fail
+  (c) lookahead m=2: copy 0 of S(Q,d,5) burns with copies > m held [e>d]: 25 pass, 25 fail; smallest counterexample (1, 4)
+  (c) lookahead m=3: copy 0 of S(Q,d,5) burns with copies > m held [e<d]: 51 pass, 0 fail
+  (c) lookahead m=3: copy 0 of S(Q,d,5) burns with copies > m held [e>d]: 44 pass, 6 fail; smallest counterexample (6, 11)

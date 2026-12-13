@@ -128,3 +128,45 @@ Not reached. Two remarks:
 
 Nothing here weakens the certificates: (IR_q) for q <= 64 and the gasket circles up to curvature 150 stand as exact
 computations.
+
+----------------------------------------------------------------------------------------------------------------------
+
+## 6. Round 2 (orchestrator, 2026-12-13): copy-by-copy orders, web lines, locality
+
+Script `repair/ra2_checks.py` (log `repair/ra2_checks.log`): exact, Ford tiles q < 24, staircases with n = 2, 3, and the
+lookahead test with q < 19, n = 5. `repair/ra2_lib.py` reuses `repair_checks.py`'s machinery.
+
+| candidate | result (smallest counterexample) |
+|---|---|
+| (a) A1: copy 0 of S(Q,d,n) burns with the later copies' exclusive parts held | e < d: 171/172 pass, fails at **1/2, n = 3**; e > d: fails in 149/170 cases, first at **1/3, n = 3** |
+| (a) A2: copy 0's exclusive part burns with all later copies held | fails almost always; first at **2/3, n = 2** (e < d) and **3/5, n = 2** (e > d) |
+| (a) A3: the same from the other end | same as A2 |
+| (b) W1: the four full level-1 lines x, y in {q1, q2} burn first (everything else held) | fails in 128/171 tiles; first at **2/5** |
+| (c) lookahead m: copy 0 of S(Q,d,5) burns with copies > m held | **e < d: PASS for m = 1, 2, 3 (51/51)**; e > d: fails for m = 1, 2, 3 (first 1/3, 1/4, 6/11), with fewer failures as m grows |
+
+**What this says.**
+* Pure copy-by-copy orders (a) and "web lines first" (b) are false. The waves seen in the burning-time tables cross
+  copies and pieces, and need help from both sides.
+* **Locality depends on the orientation.**
+  * For e < d, burning is local: copy 0 burns once its neighbour copy is present, whatever lies further along the chain.
+  * For e > d there is no fixed lookahead: information travels along the whole chain. But e > d is exactly the case
+    where Lemma I holds (sec. 3), so it does not need locality.
+* **The two observations combine into a reduction scheme** (by induction on Q, and on n within Q):
+  * n = 1 (the tile): arms and junctions (P2, proved for q1 > q2; the q1 < q2 analogue verified as Lemma I at n = 1),
+    then the overlapping 2-staircase of a smaller tile and the singles.
+  * n >= 2, e > d: Lemma I, then S(e, d, n + 1) (smaller tile size e) and the d-singles.
+  * n >= 2, e < d: lookahead-1 locality (call it L1) burns copy 0; what remains is S(Q, d, n - 1) with its whole boundary
+    burnt, so n drops by one.
+  * Every step is either proved (P1, P2, S0, comparison) or one of two verified lemmas: **Lemma I for e > d (all n)** and
+    **L1 for e < d (all n)**. This replaces the failed "Lemma I for all orientations" of round 1.
+* **The finite-state question.** Along the recursion, n grows only during runs of e > d steps (one per step), so it is
+  bounded by the Farey run lengths (continued-fraction partial quotients). It is reset to 2 by L1 in e < d steps.
+  However, the two remaining lemmas are still statements about arbitrary tile sizes Q. The objects at an interface are
+  whole tiles of unbounded size, not finitely many local patterns. I found no finite set of interface types: every
+  "partial boundary" condition on a single tile tested so far fails (F2, F3, A2), so the state a burning front carries
+  across an interface cannot be summarised by the burnt part of one piece's boundary.
+  **A finite-state, computer-assisted proof does not look available with these objects.**
+
+**Status after round 2:** not closed. The gap is now localised to two precisely stated burning lemmas. Both are
+exhaustively verified on the tested ranges (Lemma I, e > d: 513 cases with n <= 3, q < 24; L1, e < d: q < 19 with
+n = 5, and A1 holds at n = 2, 3 except the single case 1/2, n = 3, which has e < d and needs lookahead 1).
