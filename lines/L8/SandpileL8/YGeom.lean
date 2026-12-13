@@ -17,13 +17,12 @@ theorem orient_sum (v a b x : Pt) : orient v a b = orient v a x + orient a b x +
 
 theorem fanTri_of_orient {v a b x : Pt} (h1 : 0 ≤ orient v a x) (h2 : 0 ≤ orient a b x) (h3 : 0 ≤ orient b v x)
     (hD : 0 < orient v a b) : FanTri v a b x := by
-  set D := orient v a b
-  refine ⟨orient a b x / D, orient b v x / D, orient v a x / D, by positivity, by positivity, by positivity, ?_, ?_⟩
-  · rw [orient_sum v a b x] at hD ⊢
-    field_simp
-    ring
-  · have hD' : D ≠ 0 := hD.ne'
-    simp only [D, orient] at hD' ⊢
+  have hs := orient_sum v a b x
+  have hD' : orient v a b ≠ 0 := hD.ne'
+  refine ⟨orient a b x / orient v a b, orient b v x / orient v a b, orient v a x / orient v a b,
+    by positivity, by positivity, by positivity, ?_, ?_⟩
+  · rw [div_add_div_same, div_add_div_same, div_eq_one_iff_eq hD', hs]; ring
+  · simp only [orient] at hD' ⊢
     ext <;> field_simp <;> ring
 
 theorem strictIn_of_tri {v : Pt} {Vs : List Pt} {i : ℕ} (hi : i + 1 < Vs.length) {x : Pt}
@@ -36,7 +35,10 @@ theorem strictIn_of_tri {v : Pt} {Vs : List Pt} {i : ℕ} (hi : i + 1 < Vs.lengt
     have c1 : Continuous (fun y : Pt => orient v a y) := by unfold orient; fun_prop
     have c2 : Continuous (fun y : Pt => orient a b y) := by unfold orient; fun_prop
     have c3 : Continuous (fun y : Pt => orient b v y) := by unfold orient; fun_prop
-    exact ((isOpen_lt continuous_const c1).inter (isOpen_lt continuous_const c2)).inter (isOpen_lt continuous_const c3)
+    have k : Continuous (fun _ : Pt => (0 : ℝ)) := continuous_const
+    have := ((isOpen_lt k c1).inter (isOpen_lt k c2)).inter (isOpen_lt k c3)
+    convert this using 1
+    ext y; simp [O, and_assoc]
   have hsub : O ⊆ {y | InU v Vs y} := by
     intro y ⟨g1, g2, g3⟩
     have hD : 0 < orient v a b := by rw [orient_sum v a b y]; linarith
