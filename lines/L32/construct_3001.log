@@ -1,0 +1,44 @@
+W=3001 (C) positive control: 10/10 circle Hessians constructed (|P| per Hessian: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+W=3001 (M) mutant Lap <= 2: 0/5 constructed (must be 0)
+W=3001 tangency A=(19/11,3/11,-17/11) det=121 cells=2010 phases=11 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(17/18,19/18,-13/18) det=162 cells=1400 phases=14 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(2,0,-5/12) det=144 cells=1350 phases=12 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(2,0,-7/12) det=144 cells=1350 phases=12 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(35/18,1/18,-7/18) det=162 cells=1319 phases=14 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(35/18,1/18,-13/18) det=162 cells=1278 phases=14 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(1,1,-4/9) det=81 cells=1148 phases=9 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(1,1,-19/11) det=121 cells=1131 phases=11 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(10/9,8/9,-1/3) det=81 cells=1126 phases=9 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(1,1,-1/6) det=36 cells=1071 phases=6 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(33/37,41/37,-24/37) det=37 cells=891 phases=19 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(1,1,-3/7) det=49 cells=804 phases=7 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(26/15,4/15,-37/15) det=45 cells=760 phases=9 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(26/15,4/15,-22/15) det=45 cells=752 phases=9 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(7/4,1/4,-3/2) det=16 cells=725 phases=6 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(4/3,2/3,-3/2) det=36 cells=588 phases=6 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(1/3,5/3,-1/2) det=36 cells=568 phases=6 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(4/3,2/3,-5/2) det=36 cells=459 phases=6 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency A=(5/3,1/3,-5/2) det=36 cells=450 phases=6 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 tangency: 19/19 constructed; cells 19180/19180 (0.750% of patch cells constructed)
+W=3001 twin     A=(37/21,8/35,-4/7) det=105 cells=1177 phases=24 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 twin     A=(37/21,8/35,-3/7) det=105 cells=1177 phases=24 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 twin     A=(1/7,311/168,-9/14) det=168 cells=1056 phases=32 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(3/11,151/88,-28/11) det=88 cells=1055 phases=24 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(1,99/100,-7/10) det=100 cells=1024 phases=33 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(1/9,15/8,-5/3) det=72 cells=964 phases=16 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 twin     A=(0,287/144,-7/12) det=144 cells=921 phases=28 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(0,241/121,-7/11) det=121 cells=899 phases=56 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(0,241/121,-8/11) det=121 cells=848 phases=56 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(1/9,15/8,-8/3) det=72 cells=799 phases=16 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 twin     A=(1/9,15/8,-7/3) det=72 cells=799 phases=16 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 twin     A=(10/9,7/8,-5/3) det=72 cells=791 phases=16 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 twin     A=(10/9,7/8,-4/3) det=72 cells=707 phases=16 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 twin     A=(0,199/100,-3/10) det=100 cells=704 phases=33 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(0,199/100,-7/10) det=100 cells=682 phases=33 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(0,161/81,-4/9) det=81 cells=633 phases=31 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(0,161/81,-2/9) det=81 cells=493 phases=31 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(0,161/81,-7/9) det=81 cells=484 phases=31 diverge=0 |P|=2 -> CONSTRUCTED  V:-
+W=3001 twin     A=(10/9,7/8,-8/3) det=72 cells=457 phases=16 diverge=0 |P|=1 -> CONSTRUCTED  V:-
+W=3001 twin: 19/19 constructed; cells 15670/15670 (0.613% of patch cells constructed)
+max w over all converged solutions: 22/9 (cap 20*det+100)
+# done
