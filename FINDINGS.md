@@ -4,6 +4,40 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:10Z (L23 1815255, M11): another Annals error, at unit circles; fixed by a triangular graph
+
+- **Lemma 8.1 is used at unit circles, and there it is false as stated** (L23 REPORT 10.8).
+  - Lemmas 8.1 and 9.7 assume c_i > 0. So lines are excluded, but unit circles C_i = (1, 1) and (1, 1 + 2i) are in
+    scope.
+  - These instances are not finitely many: 1,432 up to c = 1500, with B - A unbounded.
+  - For c = 1 the tile is a single square, so "touching" tiles share an edge and the touching graph is the 4-grid. On
+    the 4-grid the boundary string from R_i^- to R_i^+ does not exist.
+  - Smallest case: C0 = (4, 1+4i), C_i = (1, 1), A = 0, M = (0, 1), B = (1, 2). The only admissible first step from A,
+    to (0, 1), is a dead end, and B is not adjacent to it.
+  - Exhaustively, no 4-grid string exists in any of the 1,432 instances. King moves give two strings, so they don't fix
+    it.
+  - Annals' remark that strings exist uniquely in any regular tiling is false for the square tiling.
+- **Fix [proved; cert in all 1,432 instances].** For c_i = 1, take strings in G1, the grid plus the diagonal ±(1 + i).
+  - Its edges are ±v(P, C) for the base quadruple's parent vectors (-1-i, 1, i). That is all that Lemma 9.8's slope
+    argument uses.
+  - G1 is the standard triangular normal form, so L27's lemmas and the Pick step apply verbatim.
+  - The mediant invariant has its base cases: (1, 1) is the centre of the base quadruple, and (1, 1+2i) is slot 0, with
+    consecutive (a, b) = (-1, i).
+  - [cert] G1 strings are unique, concatenation holds and UNI holds in all 1,432 instances. Orchestrator rerun of
+    annals_s81_c1.py 1500 is IDENTICAL.
+- **Still open:** Lemma 9.8 also uses the string-pair lemma (l.stringpair), whose c = 1 case Annals calls "easy to
+  verify directly". With G1 strings it has to be re-verified. Its conclusions (compatibility, E96, L101) are [cert] to
+  1500 by annals_odo. This goes to L23. R14 now has REPORT 10.8 in its package.
+- Annals errors found by the project so far:
+  - the Prop 4.3 Claim;
+  - Lemma 10.2 (false as stated);
+  - the proof of 10.3;
+  - (M) as stated;
+  - the proof of 8.1;
+  - the string-existence remark at c = 1 (new);
+  - plus smaller slips.
+  None changes a conclusion that we have checked numerically.
+
 ## 2026-12-13 18:07Z (L23 6f8d5f7 + 4624f4d + 6988f7a, L24 c157908..f791a15, L26 91c15e9..e4ae1b5, L27 41c9cd6; R14 launched): Lemma 8.1 repaired pending referee; the Lemma 10.3 core is the junction bound itself
 
 **Existence (USES row 15): the Lemma 8.1 concatenation is now proved, pending referee R14.**
