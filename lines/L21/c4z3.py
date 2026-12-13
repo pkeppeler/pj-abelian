@@ -182,3 +182,4 @@ ok = ok_save
 print("  %-96s %s" % ("non-vacuity (vi): with the T2/T3 orientation rule flipped, JUN fails in %d cases" % nf, "OK" if nf > 0 else "FAIL"))
 ok &= nf > 0
 print("RESULT", "PASS" if ok else "FAIL")
+import sys; sys.exit(0 if ok else 1)

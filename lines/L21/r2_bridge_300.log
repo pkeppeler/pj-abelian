@@ -1,0 +1,77 @@
+r2_bridge.py: K = 300 (even-s T4 rows, Q generic, <= 1 unit parent)
+  ("label map canonical -> K'", (('R10', 'T1-'), ('R23', 'T2-'), ('T1-', 'T3-'))) 182
+  ("label map canonical -> K'", (('R10', 'T3+'), ('T1-', 'T1+'), ('T2+', 'T2+'))) 182
+  ("label map canonical -> K'", (('R11', 'T1+'), ('R32', 'T3+'), ('T1-', 'T2+'))) 116
+  ("label map canonical -> K'", (('R11', 'T2-'), ('T1-', 'T1-'), ('T3+', 'T3-'))) 116
+  ("label map canonical -> K'", (('R20', 'T1+'), ('T2-', 'T2+'), ('T3+', 'T3+'))) 92
+  ("label map canonical -> K'", (('R20', 'T2-'), ('R33', 'T3-'), ('T2-', 'T1-'))) 92
+  ("label map canonical -> K'", (('R22', 'T2+'), ('R31', 'T3+'), ('T3-', 'T1+'))) 90
+  ("label map canonical -> K'", (('R31', 'T1-'), ('T2+', 'T2-'), ('T3-', 'T3-'))) 90
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R10 is an R-tile (translate of a T piece)') 138
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R11 is an R-tile (translate of a T piece)') 88
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R20 is an R-tile (translate of a T piece)') 44
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R31 is an R-tile (translate of a T piece)') 44
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical T1- is a T piece') 182
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical T2- is a T piece') 44
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical T3- is a T piece') 44
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical R10 is an R-tile (translate of a T piece)') 88
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical R20 is an R-tile (translate of a T piece)') 52
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical R22 is an R-tile (translate of a T piece)') 86
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical R23 is an R-tile (translate of a T piece)') 138
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical R31 is an R-tile (translate of a T piece)') 50
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical R32 is an R-tile (translate of a T piece)') 44
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical R33 is an R-tile (translate of a T piece)') 88
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical T1- is a T piece') 144
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical T2+ is a T piece') 224
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical T2- is a T piece') 52
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical T3+ is a T piece') 176
+  ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle equal', 'canonical T3- is a T piece') 50
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle DIFFERS', 'canonical R10 is an R-tile (translate of a T piece)') 44
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle DIFFERS', 'canonical R11 is an R-tile (translate of a T piece)') 28
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle DIFFERS', 'canonical R20 is an R-tile (translate of a T piece)') 48
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle DIFFERS', 'canonical R31 is an R-tile (translate of a T piece)') 46
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle DIFFERS', 'canonical T1- is a T piece') 44
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle DIFFERS', 'canonical T2- is a T piece') 48
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle DIFFERS', 'canonical T3- is a T piece') 46
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical R10 is an R-tile (translate of a T piece)') 94
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical R11 is an R-tile (translate of a T piece)') 44
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical R20 is an R-tile (translate of a T piece)') 40
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical R22 is an R-tile (translate of a T piece)') 4
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical R23 is an R-tile (translate of a T piece)') 44
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical R31 is an R-tile (translate of a T piece)') 40
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical R33 is an R-tile (translate of a T piece)') 4
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical T1- is a T piece') 154
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical T2+ is a T piece') 48
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical T2- is a T piece') 40
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical T3+ is a T piece') 32
+  ('per member', 'r2_rot OK (3 ', 'two-square member', 'circle equal', 'canonical T3- is a T piece') 40
+  ('per member', 'r2_rot: 3 cel', 'one-square member', 'circle DIFFERS', 'canonical T1- is a T piece') 44
+  ('per member', 'r2_rot: 3 cel', 'one-square member', 'circle equal', 'canonical R11 is an R-tile (translate of a T piece)') 56
+  ('per member', 'r2_rot: 3 cel', 'one-square member', 'circle equal', 'canonical R32 is an R-tile (translate of a T piece)') 44
+  ('per member', 'r2_rot: 3 cel', 'two-square member', 'circle DIFFERS', 'canonical T1- is a T piece') 28
+  ('per member', 'r2_rot: 3 cel', 'two-square member', 'circle equal', 'canonical R11 is an R-tile (translate of a T piece)') 16
+  ('per member', 'r2_rot: 3 cel', 'two-square member', 'circle equal', 'canonical R32 is an R-tile (translate of a T piece)') 28
+  ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=1') 468
+  ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=2') 260
+  ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=3') 116
+  ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=4') 32
+  ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=5') 12
+  ('r2_rot: 3 cells, some member NOT a union', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=1') 44
+  ('r2_rot: 3 cells, some member NOT a union', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=2') 20
+  ('r2_rot: 3 cells, some member NOT a union', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=3') 8
+  FIRST ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=2'): ((57, (97, 42)), 'T1+@0 T1-@(0,1) T3+@(0,1)', ('R10', 'T1-', 'T2+'), 0, (28, (49, 20)), {'T1-': 'T1+', 'T2+': 'T2+', 'R10': 'T3+'})
+  FIRST ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=1'): ((57, (97, 42)), 'T1+@0 T1-@(1,1) T2+@(1,1)', ('R11', 'T1-', 'T3+'), 2, (28, (49, 20)), {'T2+': 'T2-', 'T3-': 'T3-', 'R31': 'T1-'})
+  FIRST ('r2_rot: 3 cells, some member NOT a union', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=1'): ((88, (127, 80)), 'T1+@0 T1-@(1,1) T2-@0', ('R11', 'R32', 'T1-'), 0, (33, (49, 30)), {'T1-': 'T2+', 'R32': 'T3+', 'R11': 'T1+'})
+  FIRST ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=3'): ((108, (199, 60)), 'T1+@0 T1-@(0,1) T3+@(0,1)', ('R10', 'T1-', 'T2+'), 0, (52, (97, 28)), {'T1-': 'T1+', 'T2+': 'T2+', 'R10': 'T3+'})
+  FIRST ('r2_rot: 3 cells, some member NOT a union', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=2'): ((168, (287, 216)), 'T1+@0 T1-@(1,1) T2-@0', ('R11', 'R32', 'T1-'), 0, (57, (97, 72)), {'R11': 'T1+', 'T1-': 'T2+', 'R32': 'T3+'})
+  FIRST ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=4'): ((177, (337, 78)), 'T1+@0 T1-@(0,1) T3+@(0,1)', ('R10', 'T1-', 'T2+'), 0, (84, (161, 36)), {'T1-': 'T1+', 'T2+': 'T2+', 'R10': 'T3+'})
+  FIRST ('r2_rot: 3 cells, some member NOT a union', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=3'): ((232, (337, 256)), 'T1+@0 T1-@(1,1) T2-@0', ('R11', 'R32', 'T1-'), 0, (88, (127, 96)), {'R11': 'T1+', 'T1-': 'T2+', 'R32': 'T3+'})
+  FIRST ('r2_rot OK (3 cells, X,Y,Z unions)', 'same partition, DIFFERENT circles', 'labels differ', 'agree radius r=5'): ((264, (511, 96)), 'T1+@0 T1-@(0,1) T3+@(0,1)', ('R10', 'T1-', 'T2+'), 0, (124, (241, 44)), {'T1-': 'T1+', 'T2+': 'T2+', 'R10': 'T3+'})
+  SUMMARY rows 960; by r2_rot status: ['r2_rot OK (3 cells, X,Y,Z unions)', 'r2_rot: 3 cells, some member NOT a union']
+  SUMMARY r2_rot OK (3 cells, X,Y,Z unions): 888 rows
+  SUMMARY r2_rot: 3 cells, some member NOT a union: 72 rows
+  SUMMARY (S1) partition of the 4 squares at x, K'-cells vs canonical members: failures 0 / 960
+  SUMMARY (S2) circle of the TWO-SQUARE member equal: 628, differs: 332
+  SUMMARY (S2) circle of a one-square member equal: 1292, differs: 628
+  SUMMARY (N) agreement radius (all three pairs): [('agree radius r=1', 512), ('agree radius r=2', 280), ('agree radius r=3', 124), ('agree radius r=4', 32), ('agree radius r=5', 12)]
+RESULT (S1) partition: PASS; (S2) same circle: FAILS (see counts)

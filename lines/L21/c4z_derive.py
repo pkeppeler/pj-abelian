@@ -6,9 +6,10 @@ Setting. X generic with c4(X) = 0: X is the child of a Ford circle C (size n = q
 REPLACES C's LINE slot (enumerate_quads: child of rotation r has stored parents (C, A[1], A[2]) with A = rot r, and
 vectors nv = (b21 - i b32, b32, b13 + i b32); this is annals_odo's code, which L24/L27's build_all calls, so my
 "slots" are these stored slots by construction).
-STORED: a Ford circle's stored slot 1 holds its larger Ford parent (the circle whose quadruple it is a child of:
-FE's CL proof, REPORT 11.16, for q >= 4; q = 3 and the data: "P1 den = max" 568/568 in c4z_layout). So of the 6 role
-placements only the 2 with Annals label 1 in slot 1 occur (line in slot 2 or 3).
+STORED [proved by construction, every q >= 3]: enumerate_quads gives every child stored parents (C0, A[1], A[2]) with
+C0 the parent node's own circle, and a proper quadruple has c0 > its parents (Annals l.840), so stored slot 1 is the
+child's largest parent; for a Ford circle that is its larger Ford parent (R16, referee_17 sec. 14). So of the 6 role
+placements only the 2 with Annals label 1 in slot 1 occur (line in slot 2 or 3). Data corroboration: 568/568.
 For each L in {(1,0), (-1,0)} and each of those 2 placements of C's Annals roles in its stored slots (FE: C's stored
 vi0 = g_C(p54(q1, q2)) in those roles):
  (L1) X's six level-1 pieces at Def. 7.1 offsets s (v_kj - i v_kj)/2 (sizes n, and C's other two parents) equal, after
@@ -143,3 +144,4 @@ for o_big in (True, False):              # o > m - o  (o is B's label 1)   or   
         print("L3  T%d: B roles %s, %s: B line slot %d -> %s" % (bslot + 1, permB, "o > m-o" if o_big else "o < m-o", rb + 1, "PASS" if good else "FAIL"))
 print("L1 %d cases, L2 %d cases, L3 %d cases" % (nL1, nL2, nL3))
 print("RESULT", "PASS" if ok else "FAIL")
+import sys; sys.exit(0 if ok else 1)
