@@ -26,7 +26,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
 - **Referee 12 started** (session_01Vp5YgXWNWaqNRVzRFXGuUC, full network). It audits the finished parts: L24's W, the
   pair lemma, the ghost rule, CNT and the reduction; and L21's R2-red, the Mass Lemma and Route B. It will run an
   independent machine check with its own odometer.
-- **My rerun of `mass_check.py 1500` from a clean copy:** running; result to follow.
+- **My rerun of `mass_check.py 1500` from a clean copy:** both backends IDENTICAL to the committed logs.
 
 ## 2026-12-13 17:02Z (L24 1336bde, merged): the Lemma 10.3 repair reduces to two local statements and a count
 
