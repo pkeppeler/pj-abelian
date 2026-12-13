@@ -51,11 +51,12 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
 | R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11 + c417fe8): 7.9 circularity; sigma needs proof (sec. 9 items 1-6) |
-| R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | round 2 (0ae1d27): (F2) PASS (independent), Prop. A + input (a) PASS (FIX L23-A: local form), K' PASS, Lemma B PASS; scope: P4 at unit-parent/mirror Q [cert 600]. Now: item 3, L27 Diamond entry |
+| R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | DONE (dbf42d8): round 2 incl. L27 W2 sec. 10 (DDU PASS WITH FIX, DFU PASS, DUg PASS given (W) cert) and 11.20 first read. Retired (context full) |
 | R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | L24 (R1-base) steps 2-3 refereed (21c2ba6): step 2 PASS, step 3 PASS WITH FIX, (R1-G)(c) counterexamples real. Idle for next assignment |
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
-| R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | referee_20: L23 REPORT 11.16 (FE, incl. reflection classes, L21 c4z_derive use) and the double decomposition |
+| R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3): FE 11.16 PASS WITH FIX (signed SEQ and RT proved for all q), double decomposition 11.14 PASS WITH FIX (DD proved for all q); 6 fixes to L23 |
+| R20 | (starting) | claude/referee-20 | referee_21: L23 REPORT 11.20 (P4 mirror and unit-parent Q, incl. R16 kappa), then L27 W2 10.12 |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K7-3b' FAIL (b35691e); K7-4 pre-registered (099f44a): is the defect phase a function of the 2-torus point; data 3501..3800 running |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
@@ -593,6 +594,21 @@ script from a clean copy, mutates inputs, and states exactly what each proves fo
 and what is cited or certified only.
 
 Deliverable: docs/referee_19.md, and analysis/referee_19/ for scripts and logs.
+
+## R20: referee for P4 at mirror and one-unit-parent Q, then the Dgg transfer  (branch `claude/referee-20`)
+
+L23 REPORT 11.20 (M56, 723ff41/9899660) extends P1-P4 to mirror Q and to Q with one unit parent. That makes
+canonical (R2) on the 2576 T5 and odd-s T4 rows [proved] at every generic Q. R15 passed it on a first read only.
+11.20 rests on inputs no referee has checked as proof inputs:
+- R16's kappa (docs/referee_17.md sec. 2.1), a referee's own construction;
+- phi as an isomorphism G_m -> G (referee_17 sec. 1.2);
+- the routing of the IH through the Ford base (11.14/11.16, refereed by R19) and the Diamond base (11.15, refereed by
+  R16 PASS WITH FIX).
+R20 referees 11.20 in full (PASS / FIX / FAIL per claim). It reruns annals_unit_vac.py, checks that the vacuity
+universe is exactly what Claim 7.5 quantifies over, and checks kappa and phi as stated. Second item: L27 W2.md
+10.12 (Dgg invariant transfer and exit), once L27 has applied the inL(off) fix to dgg_chain.py and dgg_inv.py.
+
+Deliverable: docs/referee_21.md, and analysis/referee_21/ for scripts and logs.
 
 ## R19: referee for the Ford frame equivariance (FE) and the double decomposition  (branch `claude/referee-19`)
 
