@@ -1,0 +1,39 @@
+k2_chains.py: K = 300, depth <= 8, generic circles
+  2+2 points: a chain owns a diagonal pair of squares at x: True: 2416
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 2, circle of S: 1016
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 2, circle of a smaller circle: 48
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 3, circle of S: 264
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 3, circle of a smaller circle: 192
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 4, circle of S: 24
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 4, circle of a smaller circle: 40
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 5, circle of S: 8
+  S-adjacent T_i^s|T_j^-s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 768
+  S-adjacent T_i^s|T_j^-s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 2, circle of S: 232
+  S-adjacent T_i^s|T_j^-s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 2, circle of a smaller circle: 88
+  S-adjacent T_i^s|T_j^-s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 3, circle of S: 24
+  T1+|T1- [split 2+2]: chain found, min depth 3, circle of a smaller circle: 176
+  T1+|T1- [split 2+2]: chain found, min depth 4, circle of a smaller circle: 72
+  T1+|T1- [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 104
+  T1+|T1- [split 3+2: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 304
+  T1+|T1- [split 3+3: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 168
+  descent hit the depth cap (no conclusion): 8
+  descent: the two sides become one chain: 1352
+  double junction at depth 1: diagonal chain needs depth 2 (excess 1): 120
+  double junction at depth 2: diagonal chain needs depth 2 (excess 0): 168
+  double junction at depth 2: diagonal chain needs depth 3 (excess 1): 184
+  double junction at depth 3: diagonal chain needs depth 2 (excess -1): 120
+  double junction at depth 3: diagonal chain needs depth 3 (excess 0): 88
+  double junction at depth 3: diagonal chain needs depth 4 (excess 1): 24
+  double junction at depth 4: diagonal chain needs depth 2 (excess -2): 48
+  double junction at depth 4: diagonal chain needs depth 3 (excess -1): 140
+  double junction at depth 4: diagonal chain needs depth 5 (excess 1): 8
+  double junction at depth 5: diagonal chain needs depth 2 (excess -3): 8
+  double junction at depth 5: diagonal chain needs depth 3 (excess -2): 76
+  double junction at depth 6: diagonal chain needs depth 2 (excess -4): 8
+  double junction at depth 6: diagonal chain needs depth 3 (excess -3): 40
+  double junction at depth 7: diagonal chain needs depth 2 (excess -5): 8
+  double junction at depth 7: diagonal chain needs depth 3 (excess -4): 16
+  same sign T_i^s|T_j^s [split 2+2]: chain found, min depth 3, circle of a smaller circle: 536
+  same sign T_i^s|T_j^s [split 2+2]: chain found, min depth 4, circle of a smaller circle: 40
+  same sign T_i^s|T_j^s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 496
+RESULT: PASS
