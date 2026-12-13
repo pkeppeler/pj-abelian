@@ -19,16 +19,16 @@ structure QT where
 namespace QT
 
 def zero : QT := ⟨0, 0, 0⟩
-def add (x y : QT) : QT := ⟨x.a + y.a, x.b + y.b, x.c + y.c⟩
-def smul (k : Int) (x : QT) : QT := ⟨k * x.a, k * x.b, k * x.c⟩
+def add (x y : QT) : QT := ⟨Int.add x.a y.a, Int.add x.b y.b, Int.add x.c y.c⟩
+def smul (k : Int) (x : QT) : QT := ⟨Int.mul k x.a, Int.mul k x.b, Int.mul k x.c⟩
 
 noncomputable def val (x : QT) : ℝ := (x.a : ℝ) + x.b * tau + x.c * tau ^ 2
 
 @[simp] theorem val_zero : zero.val = 0 := by simp [val, zero]
 @[simp] theorem val_add (x y : QT) : (add x y).val = x.val + y.val := by
-  simp only [val, add, Int.cast_add]; ring
+  simp only [val, add, Int.add_def, Int.cast_add]; ring
 @[simp] theorem val_smul (k : Int) (x : QT) : (smul k x).val = k * x.val := by
-  simp only [val, smul, Int.cast_mul]; ring
+  simp only [val, smul, Int.mul_def, Int.cast_mul]; ring
 
 end QT
 

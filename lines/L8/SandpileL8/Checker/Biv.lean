@@ -23,7 +23,13 @@ def transposeN (m : Nat) : List (List QT) → List (List QT)
   | r :: rs => List.zipWith (· :: ·) r (transposeN m rs)
 
 def bern2 (ds dw : Nat) (P : List (List QT)) : List (List QT) :=
-  (transposeN (dw + 1) (P.map (bt dw))).map (bt ds)
+  (transposeN (dw + 1) (P.map (btF dw))).map (btF ds)
+
+theorem bern2_eq (ds dw : Nat) (P : List (List QT)) :
+    bern2 ds dw P = (transposeN (dw + 1) (P.map (bt dw))).map (bt ds) := by
+  have e1 : btF dw = bt dw := funext (btF_eq dw)
+  have e2 : btF ds = bt ds := funext (btF_eq ds)
+  rw [bern2, e1, e2]
 
 def shapeOK (ds dw : Nat) (P : List (List QT)) : Bool :=
   decide (P.length ≤ ds + 1) && P.all (fun r => decide (r.length ≤ dw + 1))
@@ -144,7 +150,7 @@ theorem bern2_correct (ds dw : ℕ) (P : List (List QT)) (hs : P.length ≤ ds +
     intro r hr
     obtain ⟨r0, h0, rfl⟩ := List.mem_map.1 hr
     exact bt_length dw r0 (hw r0 h0)
-  rw [eval2_evalR dw s w P hw, evalR_transpose dw s w _ hR, bern2, List.map_map]
+  rw [eval2_evalR dw s w P hw, evalR_transpose dw s w _ hR, bern2_eq, List.map_map]
   congr 1
   apply List.map_congr_left
   intro col hcol
