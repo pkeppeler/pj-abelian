@@ -38,7 +38,7 @@ k(V) = least k >= 0 with T(k) >= V.
   The cost is in the Laplacian deficit, not in the residue as such: by sec. 1.4 a min-of-pieces barrier pays nothing
   for its gaps, if it glues.
 * **Where the window lives [two-piece obstruction proved; localisation is an argument, not a theorem].** On the axis, Y0 and P0 meet tangentially
-  (Y0 - P0 = ((y-b)^2 - (x-xc)^2)/2 + O(1) near the junction), so neither min(Y0, P0) nor max(Y0, P0) is a valid
+  (Y0 - P0 = ((y-b)^2 - (x-xc)^2)/2 + O(1) near the junction), so neither min(Y0, P0) (upper) nor max(Y0, P0) (lower; tangency) is a valid
   barrier near the junction. The junction S(0) is the accumulation point of the seam pieces. A barrier with
   finitely many pieces at a fixed relative scale therefore cannot pass through it, and the window theorem localises to the
   discrete seam near (xc, beta L). This is the same integer L16 and L31 isolate (the crossing rows).
@@ -239,8 +239,10 @@ Reading:
 * On the axis, v = Y0 above b and P0 below, n jumps 2 -> 1, and the two pieces are tangent: on the axis
   Y0 - P0 = (y - b)^2/2 + O(y - b) >= -O(1). Off the axis Y0 - P0 = ((y-b)^2 - (x-xc)^2)/2 + linear, which is negative in
   the left and right wedges. That is where the seam pieces sit (L16 sec. 3, brief sec. 3.4).
-* min(Y0, P0) equals P0 on the axis above b, and P0 there is below v. max(Y0, P0) has a convex crease off-axis with
-  Lap > 1. So neither glues near (xc, b). Any upper barrier must contain seam pieces arbitrarily close to S(0) =
+* min(Y0, P0) equals P0 on the axis above b, and P0 there is below v. max(Y0, P0) fails as a lower barrier because of the
+  tangency: on the axis below b, v = P0 and Y0 - P0 = (y - b)^2/2 + O(y - b) > 0 once |y - b| exceeds an O(1) constant,
+  so max(Y0, P0) > v there. (Its convex crease with Lap > 1 is harmless for a lower barrier; fix from R14 sec. 13.)
+  So neither the min nor the max of the two pieces is a barrier near (xc, b). Any upper barrier must contain seam pieces arbitrarily close to S(0) =
   (xc, beta L), and those pieces accumulate there.
 * So a relative-scale cutoff (finitely many piece types, gaps of relative size < eps filled by min of parents) is
   plausible away from S(0) and the corners. Near S(0) the barrier must be resolved down to lattice scale. The window
@@ -301,7 +303,35 @@ it fails at every W tested, always and only on the centre column x = W/2 + 1, wi
 creates the centre crease of Y0. Neither (C) nor (R1) is proved for general W; the even step is open. This bounds
 increments only; it gives no window.
 
-## 6. Next steps
+## 6. Min-of-pieces barrier from L29's exact W = 600 pieces [cert at W = 600]
+
+`piece_barrier.py` (input: lines/L29/data/w600_pieces.json at 1b959e9, plus hs.c's v600.bin):
+* Barrier w_r = min(0, min_i F_i on D_i(r)). F_i is record i's exact formula (integer quadratic + periodic part, checked
+  to reproduce U* on every owned cell). D_i(r) is the owned set dilated by r. U = 0 (v = g) is the admissible fallback.
+* Exact test: every cell needs a designated minimiser whose 4 neighbours are in its domain and whose own Lap <= 3 (sec. 1.4).
+* Data facts:
+  - the 45 records own 56,866 of the 135,000 quarter cells (42%); the rest is residue and boundary bands;
+  - **the centre column is owned by no record** (domains are eroded by 3 cells), so the axis point (300, 270) is
+    covered only for r >= 3.
+
+| r | designated-minimiser failures | min(w - U*) | w - v at (xc, 0.45L) | readout bound on c (true 409) |
+|---|---|---|---|---|
+| 0 | 6321 | 0 | 80443 (fallback) | 694 |
+| 2 | 4427 | 0 | 80443 (fallback) | 694 |
+| 5 | 3922 | -3 | 0 | 409 |
+| 10 | 3881 | -28 | 0 | 409 |
+
+* Verdict [cert at W = 600]: **no r gives a valid barrier.**
+  - The failures are spread over the whole quarter: 269-566 per 50-row band, none closer than 40 cells to the axis point.
+  - All of them are piece-rim cells next to the residue; the fallback is never the failing minimiser.
+  - Dilating far enough to cover the gaps makes extended pieces dip below U* (600 cells at r = 5). So "min of
+    parents" over these gaps is not admissible at this size.
+* The axis value itself is exact once covered (w - v = 0 at r >= 5): the 0.45L point sits in exact piece data.
+  The whole obstruction is gluing to the residue, which is 58% of the quarter at W = 600.
+* So W = 600 is too small to test the relative-cutoff idea. That needs records at a width where the gaps are small
+  relative to their parents, together with a residue filler that is explicit and glues. The filler is the open part.
+
+## 7. Next steps
 1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
    fixed affine/defect correction that can be added exactly.
 2. Min-of-pieces upper barrier at a certified W with true piece data (L29's piece generator, or a half-strip
@@ -315,4 +345,5 @@ increments only; it gives no window.
 * `residue_cost.py`: sec. 3 table (default W = 200, 300, 400, l = 2, 4; reuses $L30_DUMPS).
 * `n2_check.py`: sec. 2 checks (no args: certified scan W = 3..300 by itself).
 * `corner_check.py`: sec. 4.1 (default W = 100, 150, 200, about 1 min).
+* `piece_barrier.py`: sec. 6 (needs L29's w600_pieces.json / w600_owner.npz and v600.bin from hs.c).
 * `fold_check.py`: sec. 5 (no args: W = 3..149 by itself).
