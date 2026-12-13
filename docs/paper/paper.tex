@@ -121,16 +121,15 @@ the two halves of Levine, Pegden and Smart's theorem that the maximal
 integer superharmonic Hessians are the circles of the Apollonian band
 packing. As far as we can tell, several of the published proofs behind
 that theorem do not work as written. We give small counterexamples and
-repairs; the repairs are complete except for two combinatorial
-statements, one certified statement on which a third now rests, and some
-certificate-only hypotheses, each checked by computer up to curvature
-150 to 1500, and a re-proof of a cited tiling lemma. The constant comes
-from a self-similar corner: a seam between two Ford families of
-Apollonian pieces obeys exact local laws on the Farey tree, one shape
-number survives as the fixed point of an explicit contraction, and a
-centre closure gives h. Verified identities up to 24000 x 36000 agree
-with the closed form, but we show that the large-grid data pin h only to
-an interval of width about 4 x 10\^{}-5.
+repairs; the repairs are complete except for a few combinatorial
+statements, each checked by computer up to curvature 150 to 1500, some
+recent proofs still under audit, and a re-proof of a cited tiling lemma.
+The constant comes from a self-similar corner: a seam between two Ford
+families of Apollonian pieces obeys exact local laws on the Farey tree,
+one shape number survives as the fixed point of an explicit contraction,
+and a centre closure gives h. Verified identities up to 24000 x 36000
+agree with the closed form, but we show that the large-grid data pin h
+only to an interval of width about 4 x 10\^{}-5.
 
 \textbf{Contents.} 1 Introduction. 2 Setting and main theorem (with
 status table). 3 Derivation of the closed form. 4 The proof: switch
@@ -236,12 +235,11 @@ with their status (Section 2 has the precise statements):
   every circle satisfies the maximality half (A2), it equals 2h. The
   status of (A1) and (A2) is the subject of Section 2.4 and Appendix A:
   both are published theorems, but as far as we can tell several of the
-  published proofs do not work as written, and our repairs leave two
-  combinatorial statements open, a third proved only given a further
-  certified statement (all computer-certified to curvature 150 to 1500,
-  depending on the statement), some certificate-only hypotheses, and a
-  re-proof of a cited tiling lemma. Several of the newest repair proofs
-  are not yet refereed.
+  published proofs do not work as written, and our repairs leave a few
+  combinatorial statements open (Section 2.4, rows 27-31; each
+  computer-certified to curvature 150 to 1500, depending on the
+  statement) and a re-proof of a cited tiling lemma. Several of the
+  newest repair proofs are not yet refereed.
 \item
   \textbf{The derivation} (Section 3). The constant comes from a
   self-similar corner. The seam between two Ford families of Apollonian
@@ -428,13 +426,13 @@ stated at denominator 3). Our repairs prove:
   include the lower half of the Lemma 10.3 pattern {[}proved here, given
   cited X; refereed{]};
 \item
-  (A1) and the lower half of Lemma 10.3 for every circle, given two open
-  combinatorial statements (CJ) and (EF), the statement (U') (now proved
-  given a further certified statement (PA\_1)), several certificate-only
-  hypotheses, and the cited tiling lemma {[}LPS-Ann, Lemma 7.3{]}, which
-  is being re-proved. Three hypotheses that were certificate-only, (SS),
-  (LE) and (DS), have just been proved symbolically; those proofs are
-  not yet refereed.
+  (A1) and the lower half of Lemma 10.3 for every circle, given the Ford
+  gap (DF) (a finite symbolic check plus the equivalence (CC')
+  \textless=\textgreater{} (N1), both in progress), possibly (EF), the
+  certificate-only statements (W2) and the Diamond DIAG steps, the cited
+  tiling lemma {[}LPS-Ann, Lemma 7.3{]}, which is being re-proved, and
+  recent proofs of (U'), (SS), (LE) and (DS) that are still under
+  referee audit (rows 27-31).
 \end{itemize}
 
 Both (A1) and the needed half of Lemma 10.3 are computer-certified for
@@ -565,40 +563,49 @@ independent code, c \textless= 600{]}; to c \textless= 1500 given the
 completeness and L23 9.7{]}; ref. R14 & \texttt{lines/L27/STRINGS.md},
 \texttt{lines/L23/REPORT.md} 10.6-10.13 \\
 26 & Lemma 10.3 pattern (both halves) for every circle: repair by
-induction over circles & {[}proved here, given 27-31 and cited Annals
-statements{]}; no analytic step open (R13); ref. R12, R13, R14 &
+induction over circles & {[}proved here, given rows 27-31 and cited
+Annals statements{]}; no analytic step open (R13); ref. R12, R13, R14 &
 \texttt{lines/L24/LAP.md}, \texttt{lines/L25/CHAINS.md},
 \texttt{lines/L26/DF.md}, \texttt{lines/L21/JC.md},
 \texttt{lines/L27/CH.md} \\
-27 & (U') unit squares along a unit-parent seam form one chain &
-{[}proved here, given (PA\_1){]} (L27 b3b4bc8, using the circle-correct
-unit diagonal at c\_i = 1; not yet refereed); (PA\_1)
-{[}computer-certified: 360/360, c \textless= 300{]}, being re-read by
-L23; (U') itself {[}computer-certified: \texttt{lines/L25/u\_check.py},
-c \textless= 1500{]} & \texttt{lines/L27},
+27 & (U') unit squares along a unit-parent seam form one chain & two
+proofs, both \textbf{under referee audit (R14)}: L27 (b3b4bc8) {[}proved
+here, given (PA\_1){]}, (PA\_1) {[}computer-certified: 360/360, c
+\textless= 300{]}; L25 Lemma U {[}proved here, given cited Annals 9.7,
+9.8{]}, no (PA\_1), but needs 9.8's cross-pair argument at c\_i = 1 with
+the circle-correct diagonal edges. (U') itself {[}computer-certified:
+\texttt{lines/L25/u\_check.py}, c \textless= 1500{]} &
+\texttt{lines/L27}, \texttt{lines/L25/CHAINS.md} \\
+28 & (M) chain form at every web point; K2 (covering chains at k = 2
+points) & (M) {[}proved here, given cited Annals statements{]}, no open
+input (L25); K2 {[}proved here, given cited Annals statements{]} except
+the SPLIT steps at Ford pieces, which are exactly (DF) (row 29); reruns:
+459,792 web points and 135,032 K2 points to c \textless= 1500 &
 \texttt{lines/L25/CHAINS.md} \\
-28 & (CJ) every Ford corner configuration is at an interior junction or
-centre & {[}open{]}; {[}computer-certified:
-\texttt{lines/L26/cmp\_cj.py}, c \textless= 150{]} &
-\texttt{lines/L26/DF.md} \\
-29 & (EF) the S-partner subtiles at a JC point are actual pieces (only
-the direction with X generic is needed: the proposed equivalence (SO) is
-false, L26) & {[}open{]}; generic-exclusion half reduced to (F1-base)
-{[}computer-certified: 496/496{]}; (EF) {[}computer-certified: c
-\textless= 300 at junctions, c \textless= 150 at depth \textless= 2{]} &
-\texttt{lines/L21/JC.md} \\
+29 & (DF) the Ford gap of DIAG & \textbf{{[}open{]}}. Per L25: (DF) =
+(DF-a) + (DF-b). (DF-a): the Ford corner-only patterns DIAG uses satisfy
+their L/S identity, a finite symbolic check, not yet done (L26). (DF-b):
+(CC') \textless=\textgreater{} (N1), being proved by L24; (N1)
+{[}computer-certified: c \textless= 1500{]}, (CC')
+{[}computer-certified: c \textless= 150{]}. (CJ), an alternative route
+to (CC'), is no longer load-bearing (L26 8112b35). See ISSUES H3 &
+\texttt{lines/L25/CHAINS.md}, \texttt{lines/L26/DF.md} \\
 30 & (SS) every Ford corner configuration is same-sign; (LE); (DS)
 Diamond seams meet the boundary only at triple points & {[}proved
-here{]} symbolically (sympy + z3; c = 4 by finite certificate), L24
-ef74c88, 784201a/48405db, 0a5086d; orchestrator's clean reruns
-identical; \textbf{referee audit (R14) in progress}. Earlier
-{[}computer-certified: 58,464/58,464 (SS), 40/40 (DS){]} &
-\texttt{lines/L24} \\
-31 & (W2), (N1), Diamond DIAG steps, Lemma 6.1 (EDGE form) on real tiles
-& {[}computer-certified{]} (W2) 2304/2304 and 104/104 to c \textless=
-300 (proof attempt by L27); (N1) to c \textless= 1500 (proof attempt by
-L24); DIAG and 6.1 to c \textless= 1500 (DIAG being reconciled with L23
-REPORT 10.12) & ISSUES F6 \\
+here{]} by L24 (symbolic, sympy + z3; c = 4 by finite certificate;
+ef74c88, 784201a/48405db, 0a5086d), \textbf{under referee audit (R14)};
+earlier {[}computer-certified: 58,464/58,464 (SS), 40/40 (DS){]} &
+\texttt{lines/L24}, \texttt{lines/L26/DF.md} status block \\
+31 & (EF) (at a JC point the S-partner subtiles are actual pieces,
+X-generic direction); (W2); Diamond DIAG steps; Lemma 6.1 (EDGE form) on
+real tiles & (EF) {[}open{]}, generic-exclusion half reduced to
+(F1-base) {[}computer-certified: 496/496{]}, (EF) {[}computer-certified:
+c \textless= 300 at junctions{]}; whether (EF) is still load-bearing on
+the DF-N route is not stated in the sources (ISSUES H3); (W2)
+{[}computer-certified: 2304/2304, 104/104, c \textless= 300{]}, proof
+attempt by L27; DIAG and 6.1 {[}computer-certified: c \textless= 1500{]}
+(DIAG being reconciled with L23 REPORT 10.12) &
+\texttt{lines/L21/JC.md}, ISSUES F6 \\
 32 & LPS-Ann Lemma 7.3 (T6) & {[}cited{]}; proof checked line by line,
 correct with fixable gaps; scope misses Ford circles with a unit parent,
 now {[}proved here{]} for those; full re-proof {[}open, in progress{]} &
@@ -1276,8 +1283,8 @@ for h in {[}0.681391, 0.681435{]}. Both together allow
 which contains the closed form h = 0.6813971 and also, for example, h =
 0.681425, the slope of a straight-line fit to the ten caps at W =
 840..7200 that was used before the closed form was known. (Computation:
-\texttt{docs/paper/h\_interval.py}, exact rationals; log
-\texttt{docs/paper/h\_interval.log}.) The pending 28800 run separates
+\texttt{analysis/h\_interval.py}, exact rationals; log
+\texttt{analysis/h\_interval.log}.) The pending 28800 run separates
 these two values under the same rule: 19625 for the closed form, 19626
 for 0.681425.
 
@@ -1394,13 +1401,11 @@ defects (line L6). ---
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Finish the repair of {[}LPS-Ann, Lemma 10.3{]}.} Prove (CJ)
-  and (EF) (Section 2.4, rows 28-29), (PA\_1) (row 27), and the
-  certificate-only hypotheses (W2), (N1) and the Diamond DIAG steps (row
-  31) for every circle; referee the new proofs of (U'), (SS), (LE) and
-  (DS). (CJ) and (EF) are the two directions of one statement about Ford
-  seam ends; if the equivalence holds level by level, one induction on
-  depth could close both.
+  \textbf{Finish the repair of {[}LPS-Ann, Lemma 10.3{]}.} Close (DF)
+  (row 29: the finite check (DF-a) and the equivalence (CC')
+  \textless=\textgreater{} (N1)), settle whether (EF) is still needed,
+  prove (W2) and the Diamond DIAG steps (row 31) for every circle, and
+  referee the new proofs of (U'), (SS), (LE) and (DS) (rows 27, 30).
 \item
   \textbf{Re-prove {[}LPS-Ann, Lemma 7.3{]}} without citing it,
   including a proof of the EDGE form of Lemma 6.1 (Appendix A.7).
@@ -1522,11 +1527,11 @@ failures up to curvature 1500, 46,688 of them interior. Proof of 10.3: c
 \texttt{lines/L26/DF.md}, \texttt{lines/L21/JC.md},
 \texttt{lines/L27/CH.md}). Referee 12: no FAIL; referee 13: PASS WITH
 FIXES and no analytic statement open; referee 14: several components
-PASS. \textbf{Open:} (CJ), (EF), (PA\_1) (on which the new proof of (U')
-rests), and the certificate-only hypotheses of row 31 of the status
-table; the new proofs of (U'), (SS), (LE) and (DS) await referee audit.
-The statement of Lemma 10.3 itself is certified for every circle with c
-\textless= 1500 by three independent implementations.
+PASS. \textbf{Open:} the Ford gap (DF) and the statements of row 31 of
+the status table; (M) is proved with no open input; the new proofs of
+(U'), (SS), (LE) and (DS) await referee audit. The statement of Lemma
+10.3 itself is certified for every circle with c \textless= 1500 by
+three independent implementations.
 
 \hypertarget{a.3-the-clause-lap-1-on-the-web-via-the-moreover-clause-m-of-lemma-9.8}{%
 \subsubsection{A.3 The clause ``Lap = 1 on the web'' (via the
@@ -1545,10 +1550,10 @@ sec.~3).
 \emph{Confirmed.} Not separately confirmed by a referee; referee 12
 treats (M) with the added hypothesis as a certified input.
 
-\emph{Repair.} (M) in chain form is {[}proved{]} at every seam point of
-a direction with c\_i \textgreater{} 1 and at every triple point, given
-cited statements (\texttt{lines/L25/CHAINS.md}); in the unit-parent
-direction it rests on (U') and on (DF).
+\emph{Repair.} (M) in chain form is {[}proved, given cited Annals
+statements{]} at every web point, with no open input
+(\texttt{lines/L25/CHAINS.md}, L25 ledger 6ecf45f). An earlier version
+rested on (U') and (DF) in the unit-parent direction.
 
 \hypertarget{a.4-a-sentence-in-the-proof-of-lemma-10.2-at-unit-parents}{%
 \subsubsection{A.4 A sentence in the proof of Lemma 10.2 at unit
@@ -1562,7 +1567,8 @@ configuration.
 
 \emph{Confirmed.} Not separately confirmed.
 
-\emph{Repair.} Replaced by (U') {[}open; certified to 1500{]}.
+\emph{Repair.} Replaced by (U'), which now has two proofs under referee
+audit (status table row 27); certified to curvature 1500.
 
 \hypertarget{a.5-lemma-8.1-string-concatenation}{%
 \subsubsection{A.5 Lemma 8.1 (string
