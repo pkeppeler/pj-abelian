@@ -2270,7 +2270,7 @@ L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is re
 **2. Result: (EF-4) tile part holds at every post-Diamond split.**
 - **[proved] for 2 ≤ k ≤ 26 (c ≤ 1,500), both chains, by exhaustive enumeration.** Each Diamond Q is one finite
   configuration, and every T4/T5 instance pattern at Q is checked.
-- **All k: the affine lift is [cert k ≤ 26].** See the answer to the orchestrator/R25 question below.
+- **All k ≥ 3: [proved] by z3 over k** (`ef4lift.py`, item 5 below). So **all k ≥ 2: [proved]**.
 - *Instances* (`ef4diam.py K`). Every T4/T5 pattern at Q (all slots, s = 0..3, members placed exactly at the
   instance offsets) whose two-square member is a Q copy is enumerated. U's tower is descended and the partners are
   searched in the other two members' hierarchies.
@@ -2307,8 +2307,7 @@ L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is re
       These are observed constant over k = 2..26 (3..26 for the c = 4-parent-free patterns). They are not derived. A
       proof would need fixed-sign margins for the triple-point and ownership inequalities, as in L23 10.12's SEP. Not
       done.
-    - So: **post-Diamond (EF-4) tile part [proved k ≤ 26; all k: cert, with the lift's affinity proved and its case
-      constancy certified to k = 26].**
+    - So, before item 5: post-Diamond (EF-4) tile part [proved k ≤ 26; all k: cert]. **Item 5 closes this.**
   - Side fact [cert to k = 11, c ≤ 300; `ucol.py` in scratch, not committed]: inside each D_k the bottom unit circle
     is (x + y) mod 2. It is consistent with the above and not used.
 - *Scope control.* The off-parity patterns (T4 even s, T5 odd s) never occur on chains (DT2(b)). There x is a tip,
@@ -2327,12 +2326,33 @@ L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is re
     even s: 640 at c > 12), all c = 4 same-sign, all with both partners. Every gate PASSES, pchain_check's own
     included. RESULT PASS.
 
-**4. Status.** (EF-4) tile part at post-Diamond Ford splits:
-- **[proved for 2 ≤ k ≤ 26]**, by exhaustive enumeration;
-- **[cert] for k > 26**: the lift's affinity is proved (AFF L23 10.12, Def. 7.1, SHAPE/SPLIT), and its per-pattern
-  case constancy is certified to k = 26.
+**4. Status.** (EF-4) tile part at post-Diamond Ford splits: **[proved for all k ≥ 2]**.
+- k = 2 by exhaustive enumeration; k ≥ 3 by item 5.
+- Inputs: AFF (L23 10.12), Def. 7.1/9.3 (linear placements), SHAPE (L23 9.7; also re-checked here for every Diamond
+  to 1,500), Lemma 10.4 (z3), L23 11.22 (members are actual pieces), DT2(b)/DT1 for the scope.
+- The lattice part is trivial (units). The slope part is open (11.22).
 
-Also used: Lemma 10.4 (z3), L23 11.22 (members are actual pieces), and DT2(b)/DT1 for the scope. With L23 11.21 (a), (b), (c), (d),
+**5. The case-constancy lift, proved (`ef4lift.py`, logs `ef4lift_300.log`, `ef4lift_1500.log`).**
+- *Shape.* In L23's frame every Diamond tile D_m is exactly the odd L1 ball of radius m about its centroid vertex
+  D/2: 52/52 Diamond and c = 4 tiles to 1,500 (gate). This is rotation-invariant, so no frame-orientation input
+  enters. Units are single squares.
+- *Affine data.* For each of the 12 patterns, fitted as a + bk from k = 3, 4 and verified at every k = 3..26: every
+  member's centre (doubled) and radius, the unit squares, x, U's two squares, and both partners' squares. A
+  verified fit is the true affine function, since AFF makes it affine and two points determine it.
+- *z3, for all integers k ≥ 3, per pattern:*
+  - (C1) at x(k), each member's ownership of each of the four squares equals the pattern's bits: U owns s_1, s_2 and
+    the others one each.
+  - (C2) x(k) is the unique common vertex of the three members: ∀ p ≠ x(k), p is not a vertex of all three.
+  - Both are LIA with absolute values: the L1-ball inequalities with affine centres, i.e. SEP's fixed-sign margins in
+    closed form. Unsat of their negations: 12/12 patterns.
+- *Partners.* Each partner square is an affine function verified equal to s_i' and edge-adjacent to s_i. The partner
+  object is constant per pattern: the same member (a unit), or the same labelled depth-1 Def. 9.3 unit piece of the
+  same member, placed affinely.
+  - C(S_i) is constant along the chain. Lemma 10.4 (DC2) descends pole to pole through the same-labelled D_{m−1}
+    piece to the same T_1 layout, and the chain's two unit circles are fixed.
+  - Recorded constant over k = 3..26 as a check (12/12).
+- *Gates:* shape 52/52; non-vacuity (each claim SAT under k ≥ 3); MUTANT (x shifted by one unit) makes (C1) fail in
+  every pattern. RESULT PASS at 300 and 1,500. With L23 11.21 (a), (b), (c), (d),
 this covers the (EF-4) tile part at every terminal kind on junction chains. The slope part is still open (11.22).
 
 ## 11. What fails (smallest counterexamples)
