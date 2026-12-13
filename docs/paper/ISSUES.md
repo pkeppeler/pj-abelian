@@ -379,7 +379,7 @@ counterexamples) is left unchanged pending the user's decision; only repair-stat
 sense (fails at four corner points at Ford circles with q2 >= 2) is deliberately left out pending the orchestrator's
 final audit.
 
-**I3 (C). Ford base case range.** README "What is still open" says the 7.3 base cases are "certified to curvature
+**[RESOLVED: README f050b24] I3 (C). Ford base case range.** README "What is still open" says the 7.3 base cases are "certified to curvature
 1500", while "How solid" says the 10.3 base cases are certified "the Ford case to curvature 600". These are different
 base cases (7.3 tile tables vs 10.3 induction base); the paper keeps them in separate rows (31, 32). Worth one
 clarifying phrase in the README.
