@@ -46,7 +46,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (B-F, c4 > 0) proved given PCHAIN (f96b446); now: (EF-4) at post-Diamond Ford splits (R21 row 10) |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | independent (R1) cert to 600 (bdb8548); (EF-4) 1500 running |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | PCHAIN (4026dd4): (P-chain) claims (R1-base) off the critical path, under R24; next: R22 SINST fixes, even-s question |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | PCHAIN addendum sec. 6 (40e0d2c, 955bb34); next: F3, F4, 2.2 note, gates vs R24 mutants (sec. 7) |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
@@ -57,15 +57,15 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | SINST fixes all CLOSED (af8e737); now: SINST sec. 4 (S-trace) |
-| R25 | (starting) | claude/referee-25 | referee_26: L24 Lemma 10.4 (dcz3), then post-Diamond (EF-4) |
-| R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25: L27 PCHAIN, audit and dependency check (started) |
-| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | L29 fixes CLOSED (ab2b112); held for catalogue-from-construction |
+| R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | referee_26: L24 Lemma 10.4 (dcz3), then post-Diamond (EF-4) |
+| R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 (e23be61): (P-chain) FAIL step 5 as written, PASS WITH FIX with F1-F4; none of 3 open statements consumed; closing check on addendum |
+| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | now: L29 catalogue from construction (fd12bad) |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
-| L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | 8-face input proved (e2e1a4d); DT2(b) extended gated (c1bea63); now: non-circle Hessians for the exact grid |
+| L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | now: 9 circle Hessians missing from annals_odo, then tangency points and other non-circle Hessians |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K9 N = 222/218, K6 base 3, K4 all P <= 1000 but 982 (53d3707); now: CLASSES.md final record |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | rgen (6155949); R23 fixes, then catalogue from annals_odo staged at 600 |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | catalogue from construction SUCCESS (fd12bad): 468/468, 98.90% of cells at 7801; next: solver on generated catalogue |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law holds on touching records (58ee3cd); H_thin pre-registered on B_h, W >= 1000 |
 

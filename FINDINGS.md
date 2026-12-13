@@ -4,6 +4,34 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:59Z (merge 1a2f614: R24 e23be61, L29 dfd66ce/fd12bad/a0d62d2, L27 40e0d2c/955bb34)
+
+- **R24 ruled on L27 PCHAIN (docs/referee_25.md):** (P-chain) as written FAIL in step 5 (1,712 of 3,472
+  Diamond-terminal chains at 1500 have A_n = the c = 4 Ford tile at a c = 12 Diamond Q, which splits there; no step
+  covered them); step 6 citation gaps (ROOT4 needs 11.21(d); s is frame-pulled s'); step 3 uncited. With F1-F4:
+  PASS WITH FIX. Audit PASS WITH FIX. **Item 3: none of (R1-base), even-s T4 (R2), (B-F, c4 > 0) is consumed on the
+  path to (FS)/(N1)/JC, given the fixes.** Still on the path: (EF-4) lattice and slope clauses, PCHAIN's fixes, and
+  L24 Lemma 10.4 (machine-proved by z3, never refereed). pchain_check at 4026dd4: FAIL as a gated certificate (four
+  mutants exit 0); independent check (r25_pchain_detail): tower bottom is a same-sign Ford split in 12,304/12,304
+  chains to 1500.
+- **L27 addendum PCHAIN sec. 6 (40e0d2c, 955bb34):** A1 ROOT4 via 11.21(d), Remark corrected (bad parity: one-owner
+  at c > 4, opposite-sign at c = 4); A2 Diamond-centred terminals with A_n = c = 4 Ford via 11.21(b), new gate (T4 odd
+  128 + T5 even 1,584, all same-sign); A3 transfer uses canonical (R2) on each step's row, fixed inductively by DT2(b);
+  A4 (EF-4) at post-Diamond splits OPEN as proof (cert via f1_ef4 to 600), owner L24. (F2) restored in input lists.
+  Pending: F3, F4, the 2.2 note, gating against R24's mutants (addendum sec. 7).
+- **New referee R25** (session_01Vp5YgWZmsEwXTRNEWGHARA) on L24 Lemma 10.4 (dcz3), then L24's post-Diamond (EF-4).
+- **L29 catalogue from construction [cert], pre-registered criterion: SUCCESS.** W = 600: 9/9 circle Hessians,
+  one common orientation, 100% of patch cells generated (circles, unit circles, band). 7801 catalogue (used at 4800),
+  K = 400: 468/468 circle Hessians, same orientation, 98.90% of patch cells. Still from data: tangency points 0.956%,
+  other non-circle 0.110%, 9 circle Hessians absent from annals_odo at K = 400 (0.032%, curvatures 36-102). Prereg
+  file committed after the run (message before; text unchanged; mirror-via-swap deviation recorded). Not yet run:
+  the solver on the generated catalogue (asked next). R23 referees it; L32 takes the 9 missing Hessians and tangency
+  points. Top-wall: neither law nor transcription; the child's three contacts are carried by three sub-patches
+  offset by the integer 21.
+- README unchanged until my reruns of the newly cited scripts finish (queued behind the 28800 rerun) and PCHAIN's
+  remaining fixes land.
+- Reruns queued: rr100 (gen_catalog 600, pchain_check 1500 at 40e0d2c with r25_gate).
+
 ## 2026-12-13 22:57Z (merge 18c11ca: R21 1058083, L32 c1bea63, L27 a41a6ca, R22 af8e737, R23 ab2b112, L28 625a52d/4652b05/53d3707, L31 d8441d0)
 
 - **R21 ruled L21 JC 2.50 (referee_22 sec. 6): B (no even-s T4 step on any junction trace) PASS as [proved]**, via
