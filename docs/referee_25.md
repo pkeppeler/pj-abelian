@@ -256,3 +256,19 @@ OPEN (11.22)" came from 11.21's status lines. That is an older status:
   - L24 Lemma 10.4 (now with R25);
   - SINST sec. 4 (not refereed).
 - My answer to item 3 (none of the three README statements is consumed) is unchanged.
+
+## 8. Final check at 4329785 (PCHAIN sec. 7)
+
+- **F3: CLOSED.** It states s' ≡ ±s mod 4 from g R g^{-1} = R^{±1}, and applies it to the 11.21(a), (b) and (d) tables.
+- **F4: CLOSED.** By P1/P2 the source instance is centred on a parent of the face's circle (C2 for junction faces, C1
+  for T5 faces), and curvatures are positive integers that strictly decrease.
+- **Step-4 sentence: CLOSED** (L23 11.15: D_k's pieces are D_{k-1}, the units, and the c = 4 tile at k = 2).
+- **Exit code: confirmed.** `r25_mutants.sh 600 4329785` (log `r25_mutants_600_4329785.log`): the clean baseline
+  exits 0, and M1-M5 each exit 1.
+- **Nit:** sec. 7 still calls the (EF-4) lattice clause "hand sketch, not claimed (11.21 Status)". L23 11.24 now
+  proves it (EDIR + LINE + PAIR; R20 PASS, referee_21 sec. 15). Cite 11.24.
+- Still open on the path, outside this note: (EF-4) at post-Diamond c = 4 splits (A4; L24 LAP 14.9, R25 refereeing),
+  L24 Lemma 10.4 (R25), and SINST sec. 4 (not refereed).
+
+Final verdict on (P-chain) at 4329785: **PASS**, given the cited inputs as listed in PCHAIN sec. 7. The bypass of
+(R1-base), the (Ω) closure, (W2_g), ct_predict, (B-F, c4 > 0) and even-s (R2) is real.
