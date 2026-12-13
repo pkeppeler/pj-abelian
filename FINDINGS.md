@@ -4,6 +4,49 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:25Z (R14 addendum 35db189; L27 de96692; L21 3c139ea; L26 eeaceef + aba8dbc; L24 64b0172): existence refereed with no mathematical step open; the chain statements share one adjacency fact
+
+**Existence (USES row 15): OK WITH FIXES for every circle** (R14 addendum, docs/referee_14.md secs. 6 and 8).
+- L23 10.8 (unit circles): PASS.
+  - The 4-grid touching graph at c = 1 is confirmed against the LaTeX: sec. 7, Thm 7.4's "except when C has radius 1",
+    l.1767, l.267.
+  - The hand counterexample is confirmed, and G1 is R14's own fix.
+  - G1 is forced, not just sufficient: 1 - i is not a parent vector.
+- L23 10.9 (string pair at c = 1): PASS WITH FIX.
+  - R14-7: step 5 needs the path to be induced. Thm 7.4 only gives "simple"; a one-line proof is supplied.
+  - With two substitutions it also covers c_i > 1. That repairs Annals' l.1999 sentence, which silently needs the
+    same steps.
+- Pending write-ups only, with no mathematical step open:
+  - R14-2/3/4 (in 10.7);
+  - R14-5 (left-lattice adjacency for unit odometers, definitional);
+  - R14-7;
+  - R14-8 (a wording fix).
+  L23 owns them.
+- So existence of the integer tile odometers for every circle is refereed. It rests on cited Thm 7.4, Lemma 5.1
+  and forest uniqueness, once the write-ups land.
+
+**The chain statements look like one fact.** Three lines found the same shape independently:
+- L27 CORNER.md (de96692): the corner clause of SG follows from the induction hypothesis plus (CC). (CC) is CH at
+  corners: a piece R in S's tower and a piece P across x that are left-lattice adjacent.
+  - [cert] corner_check 300: all 5,552 corners.
+  - The chain circle is always a parent C_i, with one left-lattice or unit step.
+  - L27: strings plus touching force the lattice half. The slope half is the content of Annals Lemma 9.6 for
+    boundary pairs, the paper's unwritten hand check.
+- L21 JC.md (3c139ea), an independent (JC) certificate: 104/104 centre and 1,152/1,152 junction pairs.
+  - The witness is always one Lemma 0 step, Q = P ± v_i, with chain length 2.
+  - P's depth below A is unbounded (1 to 6), so a proof needs a descent.
+- L26 cmp_ch2 (aba8dbc), an independent CH certificate built from pure L*-links, with no odometer values: all 15,072
+  configurations, 0 disagreements with cmp_sgm.
+- Working hypothesis: CH, JC and CC all follow from a descent plus one adjacency lemma ("the parent-circle boundary
+  tile on the tower and the tile across are LEFT-lattice adjacent").
+  - L23 is stating exactly what of 9.6 is proved (its USES says "symbolic"; L25 says false at Ford, [cert] at
+    generic).
+  - L27 attempts the symbolic offset computation.
+  - L21 builds the JC descent around it.
+- L24 REPAIR_SUMMARY.md (64b0172) now reads: Lemma 10.3 follows by induction from (M), K2, (JC), CH, all certified and
+  partly proved, with no analytic statement remaining, pending R13.
+- L26 (eeaceef): NK4 is cited as L21 Lemma 4T [proved, R12]. Lemma 9.6 enters only through K2's proof.
+
 ## 2026-12-13 18:24Z (R14 d7e5bd6 final; L26 9db5545 + f17d251 + 68d1c22; L24 d24e228 + 19797f8; L21 9d939f0): referee passes the Lemma 8.1 repair for c_i > 1; induction scheme written
 
 - **R14 (docs/referee_14.md).**
