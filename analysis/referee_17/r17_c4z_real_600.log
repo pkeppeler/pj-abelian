@@ -1,0 +1,11 @@
+# run against L23 at commit 812a91c (git archive); L21 claims of JC.md 2.41 at 9cb3df5
+("BF pair perpendicular to A's line axis", True) 432
+('CEN same-sign pair', True) 216
+('JUN T1: one owner', True) 216
+('JUN T2/T3: same-sign pair of different circles', True) 216
+('NV 2-owner vertex, pair parallel to line axis', False) 2720
+('NV 2-owner vertex, pair parallel to line axis', True) 3152
+NV centre is a vertex 108
+c4 = 0 generic X 108
+failures: 0 []
+# RESULT PASS
