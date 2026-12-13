@@ -487,7 +487,7 @@ replaced by the direct certificate of sec. 3, which does not use them.
 | `annals_96_1500.log` | log | |
 | `annals_tiles73.py K [--fig tile4.tikz] [--shard i n]` | Lemma 5.1, T1-T6, Claims 7.5-7.7, 7.9, L^+ path, Thm 7.4, Lemma 6.1 side conditions, figure signature | 1500: 4 shards x 11 min |
 | `annals_tiles73_1500.log` | log | |
-| `annals_t1x.py K`, `annals_t1x_1500.log` | T0 \\ (T_1^+- \\ Q) is a disc (overlapping-index T1, used by L21 R2_upper) | 1500: 1 min |
+| `annals_t1x.py K`, `annals_t1x_1500.log` | T0 \ (T_1^+- \ Q) is a disc (overlapping-index T1, used by L21 R2_upper) | 1500: 1 min |
 | `USES.md` | M5: every use of Annals secs. 5-10 in L20, L21, L24, with status | |
 | `annals_fig.py K tile4.tikz` | 18-tile layout vs Annals Fig. f.righttile | |
 | `annals_fig_1500.log` | log | |
