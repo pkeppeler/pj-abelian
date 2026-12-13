@@ -26,7 +26,7 @@ Scripts: `analysis/referee_10/`. They import nothing from `lines/L23`.
 | (B)(b) k = 3, no subtile-lattice-adjacent covering pair at 272 of 1152 points | **CONFIRMED** (c = 28, by hand; count by machine) |
 | (B)(c) k = 2 on ∂T_1^+ ∩ ∂T_1^-: covering pairs miss a square | **CONFIRMED** (c = 33, by hand from the owners table; 472 of 824 points by machine) |
 | (B) c_4 = 0 sub-case misattributed | **CONFIRMED**, and it is more than cosmetic: c = 28 is a non-Ford circle with c_4 = 0 |
-| (C) the statement of Lemma 10.3 holds for c <= 1500 | **CONFIRMED** independently for c <= 600 (all 1228 circles). c <= 1500: see the end of this file. I did not audit L23's `annals_odo.py`. |
+| (C) the statement of Lemma 10.3 holds for c <= 1500 | **CONFIRMED** independently for all 4024 circles with c <= 1500 (see the addendum). I did not audit L23's `annals_odo.py`. |
 | (D1) sec. 5.3 base a-vectors misprinted | **CONFIRMED**. The correct base is a(C3,C2) = -1, a(C2,C1) = 1+z+i, a(C1,C3) = -z-i |
 | (D2) Def. 9.3 unit odometer value should be Im(z), not Im(z)/2 | **CONFIRMED** |
 | (D3) v(C,C') defined only up to sign | **NOT REPRODUCED**: 0 conflicts under the paper's own relations. The sign conflicts appear only if the flip rule (5.1c) is also applied to parent pairs. Harmless either way |
@@ -295,5 +295,10 @@ Results:
 
 ## Addendum: c <= 1500 run
 
-`ref10_web.py 1500 -1` is still running at the time of this commit. Its log, `ref10_web_1500_stmt.log`, will be
-committed when it finishes. Until then, (C) is independently confirmed for c <= 600 only.
+`ref10_web.py 1500 -1` (`ref10_web_1500_stmt.log`, 11.5 min) passed, with 0 failures.
+- 4024 of 4024 circles: the toppled odometer matches the Lemma 10.3 pattern, and Lap g <= 1.
+- 19484 subodometers are translations of the parent's own odometer.
+- 22348 Def. 9.3 slope rules hold.
+- 2864 unit subodometers have twist Im(z).
+
+So (C) is **CONFIRMED independently for all c <= 1500**. This replaces the "c <= 600" caveats in secs. 4 and 6.
