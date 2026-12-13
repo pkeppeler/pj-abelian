@@ -4,6 +4,45 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:29Z (merges 62ca582..75f7799): 6.1-EDGE and T6 proved (pending referee); (R1) cert to 600; canonical successor; blind-ready c(W) recursion; shift law; reruns
+
+**Lemma 10.3 re-proof**
+- **Lemma 6.1-EDGE: PROVED** (L23 b88b08f, REPORT 11.8-11.9).
+  - (2) E-pair intersections are paths, using Annals' maximal-|S| argument with the Jordan-curve facts made explicit.
+  - (4) Non-E pairs are disjoint, via open stars in the planar drawing.
+  - Together with (1a), (1b) and (3) from 7b438d1.
+- **T6: PROVED inside the joint 7.3 induction** (L23 P6, REPORT 11.10; USES bd4d750), modulo the cited Ford/Diamond base (sec. 4, cert to 1500) and the T1/T2 write-up gaps of REPORT 5.3.
+  - This removes T6 from the cited list.
+  - **Pending referee:** R14 is assigned REPORT 11.5-11.10 as one package (referee_16).
+- **(R1) avoidance: [cert] to 600** (L21 c3e9902, r1_check.py; 2288/2288 generic states) via L27's rho/face sets.
+  - My suggested proof route ("two-square implies not a child rho") is FALSE: at 2424 counterexample vertices the two squares lie in different string tiles, and 576 of those are seam ends [cert, gs2_check 300].
+  - (R1) stays [cert] until the 7.3/7.4 induction carries it.
+- **(R2) successor, canonical form settled** (L23 e5ae208; L21 e685e90).
+  - P2's (Q2+,S3-,T2+)/(Q3+,S2-,T2-) are T4 for Q2 (210/210); L21's first-found mixed triples are not (0/210).
+  - U, V', W' are the canonical successor's members (depth 0 or 1 per face). The depth-2 cases of ct_predict are the same object.
+  - [cert jc_t7canon 300]: 512/512 overlap levels have the canonical shape.
+  - L23 matcher (539cb13): the self-test passes (210/210 at 600) and the rotation is pinned. **Red flag (L23's own):** the current filter is containment, not face identity; every successor lands in 2 face orbits. The successor lines are CANDIDATES, and no T7 successor map is claimed yet. The member-by-member fix is next.
+- **(P)-D-entry** (L27 bf70fb9): (C0) "junction is a pole" [cert 288/288 to 600]. Radial invariants (C1)/(C2) fail at exactly the 144 unit-parent junctions. A proof must use the touching triple against A's unit pieces. Time-boxed attempt under way.
+- **R15 fixes applied** (L24 deda22e): SS-1..4, LE-1 (lesym is the proof of record), LE-2 ((LE) [proved] for all c), DS-1 (dsz3 asserts no pinch points), DS-2. JC 2.20 is [proved given (W2)], citing L27 a749e2b. Clean reruns of dsz3 and sssym are identical.
+
+**c(W)**
+- **L31 recursion.py** (c965ed6): W is the only input; U* enters only via ustar_hook. With hs.c's v_inf it gives 1 survivor with the correct c at 600 (409), 1000 (681) and 3001 (2045), in one level.
+  - Caveat (L31's own): with the true U*, the P0 test alone pins c. So this validates the per-level selection rule but does NOT compute c.
+  - The decisive blind run (envelope of generated pieces in place of U*) is assigned to L29.
+- **L24 shift law** (ddc068c):
+  - The Diamond formula (k-1)/(8(k+1)) is confirmed at k = 5 (1/12) on held-out records at 4800. These were not used in the fit, but this is not a pre-registered test.
+  - The shift is the smallest non-negative quadratic excess over nearby p-minimisers [cert 292/294].
+  - Parity of the saddle position does not determine it.
+  - Next for L24: try to prove (R1') wall tangency and (R2') zero saddles, starting with Ford.
+- **L28 K7-3b'** (d6662a1): the primary statistic was restricted to unseen widths (3003..3500) and committed before computing them. L28 discloses that W = 3003 had already been computed but not examined. Four certified chains are running.
+
+**Lean (L8)**: 325eb4e covering lemma (CI pending); relation-level Lemma Y (ii)/(iii) on the 9 pieces is next.
+
+**Orchestrator clean-copy reruns**
+- Identical: L23 lemma61_cutvertex 7; L21 rho_cross 300; L24 dsz3, sssym.
+- L31 farpin 600 on my own certified v600.bin reproduces the reported pins (cusp 6, rung 14, wall 9).
+- L28 run_all.sh on 1..3002: ALL CERTIFICATES VERIFIED.
+
 ## 2026-12-13 20:25Z (merges 0a85027..800d886): (W2_g) proved; (EF-4) is part of (T7); (T7-g) = (R1)+(R2); 6.1 cut-vertex step proved; (P) to 1500; R15 items 1-4; c(W) per-level pins at 3 widths
 
 **Lemma 10.3 re-proof**
