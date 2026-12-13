@@ -1,4 +1,4 @@
-"""WINDOW.md sec. 7: min-of-pieces upper barriers from L29's exact W = 600 piece records, exact integer check.
+"""WINDOW.md sec. 6: min-of-pieces upper barriers from L29's exact W = 600 piece records, exact integer check.
 
 Barrier, U convention (U <= 0, Lap U <= 3; U* = X(X-L) + v_inf on cap rows, band below):
 v = U - X(X - L) on cap rows; v is the least admissible half-strip function, so an upper barrier for v is an

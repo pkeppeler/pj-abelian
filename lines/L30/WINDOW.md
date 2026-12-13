@@ -303,7 +303,7 @@ it fails at every W tested, always and only on the centre column x = W/2 + 1, wi
 creates the centre crease of Y0. Neither (C) nor (R1) is proved for general W; the even step is open. This bounds
 increments only; it gives no window.
 
-## 7. Min-of-pieces barrier from L29's exact W = 600 pieces [cert at W = 600]
+## 6. Min-of-pieces barrier from L29's exact W = 600 pieces [cert at W = 600]
 
 `piece_barrier.py` (input: lines/L29/data/w600_pieces.json at 1b959e9, plus hs.c's v600.bin):
 * Barrier w_r = min(0, min_i F_i on D_i(r)). F_i is record i's exact formula (integer quadratic + periodic part, checked
@@ -331,7 +331,7 @@ increments only; it gives no window.
 * So W = 600 is too small to test the relative-cutoff idea. That needs records at a width where the gaps are small
   relative to their parents, together with a residue filler that is explicit and glues. The filler is the open part.
 
-## 6. Next steps
+## 7. Next steps
 1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
    fixed affine/defect correction that can be added exactly.
 2. Min-of-pieces upper barrier at a certified W with true piece data (L29's piece generator, or a half-strip
@@ -345,5 +345,5 @@ increments only; it gives no window.
 * `residue_cost.py`: sec. 3 table (default W = 200, 300, 400, l = 2, 4; reuses $L30_DUMPS).
 * `n2_check.py`: sec. 2 checks (no args: certified scan W = 3..300 by itself).
 * `corner_check.py`: sec. 4.1 (default W = 100, 150, 200, about 1 min).
-* `piece_barrier.py`: sec. 7 (needs L29's w600_pieces.json / w600_owner.npz and v600.bin from hs.c).
+* `piece_barrier.py`: sec. 6 (needs L29's w600_pieces.json / w600_owner.npz and v600.bin from hs.c).
 * `fold_check.py`: sec. 5 (no args: W = 3..149 by itself).
