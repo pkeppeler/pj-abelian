@@ -1,0 +1,17 @@
+   R^- L* to the string on side 0 1184
+   R^- L* to the string on side 1 1184
+   adjacent pairs cross diagonal 30856
+   adjacent pairs cross edge 77720
+   adjacent pairs same-side diagonal 44496
+   adjacent pairs same-side edge 61712
+   delta = [(-1, -1), (1, 1)] for C_i = (1, (1, 0)) 592
+   delta = [(-1, 1), (1, -1)] for C_i = (1, (1, 2)) 592
+   endpoint identity (E) 1184
+   unit seams 1184
+K = 1500 failures 0 time 135.4s
+RESULT PASS
+
+real	2m15.889s
+user	2m14.232s
+sys	0m0.880s
+exit 0
