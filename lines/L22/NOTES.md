@@ -58,3 +58,13 @@ one d = 1 point and lies in the interior of a single copy; all 9 types first occ
 reduce_single.py: in every cluster with k >= 2, every Sigma-component is a whole component of Sigma_j for the
 single-copy cluster {T^j}, with the same d; no single-copy component is lost. ni.py: two pairwise conditions NI,
 NI2 that imply this (proof in WRITEUP.md sec. 3).
+
+### c <= 1500 runs (all PASS / as stated)
+
+- growth_1500.log: 1,853 N1 types; k=1 (14) and k=2 (56) stable by 500; k >= 3 grows in every band, with r <= 1
+  as well (32, 36, 30, 30, 22, 18) as with r >= 2 (220, 293, 276, 277, 317, 232). Kill criterion met for N1.
+- sigma_types_1500.log / xcheck_sigma_ref8_1500.log: 9 N2 types on both implementations; 1,765,000 components =
+  stepA's d=1 count, so one d=1 point per component.
+- reduce_single_1500.log: 299,164 chain clusters, 1,256,108 components, all whole single-copy components.
+- ni_1500.log / xcheck_ni_ref8_1500.log: NI 8,835,032 pairs, NI2 842,592 copies, identical on both.
+- Write-up: WRITEUP.md (reduction lemma proved in sec. 3).
