@@ -7,6 +7,7 @@ Sets measured: (i) T = top level set {u - v = max} (a removable set [proved]), i
 set R of u (pruning, see axisfill.py). For each: cells, bounding box, and the number of distinct patches of v_inf and of
 u meeting it, with the share of its cells in unsegmented (unowned) positions.
 needs scikit-image (imported by lines/L15/segment.py: pip install scikit-image).
+env PIECE_BAND=1 adds the band refutation set (bandtest.py) and the H_thin record; PIECE_NOR=1 skips R.
 usage: python3 lines/L31/piececount.py W [vW.bin] b yd c' [b yd c' ...]   (runs axisfill.py with AXISFILL_DUMP)"""
 import os, sys, subprocess, tempfile
 import numpy as np
@@ -100,12 +101,24 @@ if __name__=='__main__':
         if D.max()<=0 or D.min()<0: print('    not an above-truth candidate; skipped'); continue
         if segV is None or segV[2]!=V.shape:
             ow,n=segment(V); segV=(ow,n,V.shape)
-        owU,nU=segment(U)
-        owners={'v_inf':(segV[0],segV[1]),'candidate u':(owU,nU)}
+        owners={'v_inf':(segV[0],segV[1])}
+        if os.environ.get('PIECE_NOR')!='1': owU,nU=segment(U); owners['candidate u']=(owU,nU)
         top=(D==D.max()); lab,nl=ndimage.label(top)
         sz=np.bincount(lab.ravel()); sz[0]=0; T=lab==np.argmax(sz)
         Tr=prune(U,T)
         print(f'    top level set: {nl} component(s); largest component removable as a whole: {bool((Tr==T).all())}')
         describe('top level set component T',T,owners,W)
+        if os.environ.get('PIECE_BAND')=='1':
+            # band refutation B (bandtest.py): smallest h with a removable set in rows [b - h, b + h], b = candidate's b
+            sys.path.insert(0,here); import bandtest
+            r=bandtest.minh(U,cand[0],U.shape[0]); h=r[0]
+            A=np.zeros(U.shape,bool); A[max(1,cand[0]-h):cand[0]+h+1,:]=True; B=prune(U,A)
+            lab,nb=ndimage.label(B); sz=np.bincount(lab.ravel()); sz[0]=0; B1=lab==np.argmax(sz)
+            print(f'    band h = {h}; band removable set: {int(B.sum())} cells in {nb} components')
+            describe('largest component of the band removable set B',B1,{'v_inf':owners['v_inf']},W)
+            ids=segV[0][B1]; ok=ids[ids>=0]
+            one=(len(np.unique(ok))==1) and ((ids<0).mean()<0.1) if len(ok) else False
+            print(f'    H_thin record: h = {h}, thin = {h<=3}, one-patch = {bool(one)}')
+        if os.environ.get('PIECE_NOR')=='1': continue
         R=prune(U,U>=1)
         describe('largest removable set R',R,owners,W)
