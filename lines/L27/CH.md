@@ -157,3 +157,48 @@ unit-level differences. I have not proved it. [open; cert c <= 300]
 |---|---|
 | `ch_check.py` | certificate following secs. 1-3 |
 | `ch_check_300.log` | c <= 300: 20,624 (configuration, exit) pairs, 0 failures; N0 audit |
+
+## 6. The slope half: what the L\* relations rest on (orchestrator item 2)
+
+In every case of sec. 2 the chain members are C_i boundary-string tiles (C_i a parent of C0) of T and of the
+neighbour. They are related in two ways:
+- **(a) consecutive tiles of one string:** left-lattice adjacent by Lemma 9.7 (string offsets and slopes; L23 proved
+  the decomposition symbolically for i = 1, 2, 3, REPORT 9.4);
+- **(b) touching cross pairs (R^l, S^m)**, one tile in each string: left-lattice adjacent by the slope telescoping in
+  the body of Lemma 9.8. This is L23's (S3), "checked line by line, correct given Lemma 9.7" (REPORT 3.3).
+
+So the "slope half of 9.6 for boundary pairs" is (S3), not Lemma 9.6. Neither (a) nor (b) uses 9.6: they use 9.7, the
+concatenation of 8.1 (now proved), and Lemma 5.1. The Ford failure of 9.6 (L25, L23 10.10) does not enter.
+
+**The one identity (S3) needs [proved, from Lemma 5.1].** Telescope the slopes along each string from its end tile,
+using (a). Each step changes the slope by A_{C_i} times the step in centroid. Then for a cross pair:
+
+    slope(S^m) - slope(R^l) - A_{C_i}(cent S^m - cent R^l) = [slope(R^+) - slope(R^-)] - A_{C_i}(cent R^+ - cent R^-).
+
+So all cross pairs are L\* iff the two end tiles are. By Lemma 9.7, with L23's typo fix,
+cent(R^±) = cent(T0) + (v_i0 ± v_0i)/2 and slope(R^±) = slope(T0) + (a_i0 ± a_0i)/2. So the right side vanishes iff
+
+    (E)  a_0i = A_{C_i} v_0i,   with v_0i = i v_i0 and a_0i = -i a_i0.
+
+*Proof of (E).* Write A_C v = (v/c + (w/c) v̄)/2 in complex form. This is Annals' A_C: compare real and imaginary
+parts with the matrix ((1/c + x1)/2, x2/2; x2/2, (1/c - x1)/2), x = w/c. Since a_i0 = A_{C0} v_i0 (Lemma 10.1 /
+e.ai0vi0), write v = v_i0. Then (E) reads
+
+    i (v/c_i - (w_i/c_i) v̄)/2 = -i (v/c0 + (w0/c0) v̄)/2
+    ⟺ v (c0 + c_i) = v̄ (w_i c0 - w0 c_i)        (multiply by c0 c_i).
+
+Lemma 5.1 gives |v|^2 = c0 + c_i and v^2 = w_i c0 - w0 c_i. So v̄ (w_i c0 - w0 c_i) = v̄ v^2 = |v|^2 v = (c0 + c_i) v. ∎
+
+[cert] `endpoint_check.py 1500` (log `endpoint_check_1500.log`) checks all three identities on all 11,174
+(quadruple, circle parent) pairs to c = 1500. The sign convention a_0i = -i a_i0 is the one these data fix. It is
+consistent with Lemma 5.1(d) fixing (v, a) only up to a common sign.
+
+**What is left for a fully written (S3).** The telescoping argument above, written against the exact 9.7 offsets of
+both strings: ℛ in T0, and 𝒮 in T0' = T0 + v_i0, whose offsets come from T0's by Lemma 10.1. That is the content of
+Annals' 9.8 body, which L23 checked line by line. With (E) proved, I see no remaining gap in it.
+
+**Status update for sec. 0.**
+- The L\* relations CH uses rest on 9.7 [proved symbolically, L23], 8.1 [proved], Lemma 5.1 [cited, L23-checked] and
+  (E) [proved here], through the 9.8 telescoping [cited, L23 line-checked].
+- 9.6 is not used.
+- The open inputs of CH are still only (U') and (N0).
