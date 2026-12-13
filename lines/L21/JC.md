@@ -1,7 +1,7 @@
 # (JC) junction chain: L21 independent certificate and structure
 
 Statement (L24 LAP.md sec. 8.8). At a junction x (k = 3 point of W of T0), and at the centre when c4 = 0,
-let A be the level-1 subtile owning two squares at x (at the centre: each subtile through x), y a neighbour
+let A be the level-1 subtile owning two squares at x (at the centre: each of T1+ and T1-), y a neighbour
 of x outside T(A), e = y - x. Then some piece P strictly below A on A's tower at x, with x - e in T(P) and
 y not in T(P), lies in one chain with a piece Q containing x and y (identical global extensions).
 
@@ -1054,7 +1054,8 @@ step is the figure identity of sec. 2.16.
     earlier wording "x is a same-sign seam end of A" was false in the 216 Ford-Ford towers to c = 600 (word FF),
     where the split comes one level down. The continuation from such a vertex to the same-sign split is L24 Lemma
     10.5 (fcz3.py, z3, all q1, q2) [proved].
-- At the c4 = 0 centre, the two-square subtile A is Ford and x is its same-sign seam end. The split is at A itself:
+- At the c4 = 0 centre, each of T1+ and T1- is Ford, owns two squares, and has x as a same-sign seam end. [Proved: CEN,
+  2.41-2.42; R22.] The split is at T1± itself:
   104/104 at 300, 216/216 at 600, and L24 and L26 agree. This is a separate base case, word F.
 
 **(T7)** For every 2-1-1 triple τ = (U, V, W) at v arising from (B) by the steps below:
@@ -1305,7 +1306,7 @@ The Annals induction (Lemma 7.3 with T1-T6) supplies the triangulations, and (T7
 |---|---|---|
 | **(B) base, junctions** | At a k = 3 junction x of a generic X, (A, B, C) is a 2-1-1 triple of T4/T5 type, with A the two-square member | [cited] L23 P1/P2 (subtile triples are exact T4/T5 instances) + [proved] L24 (O3) 2-1-1; [cert] 496/496 typed (2.25) |
 | (B) by type of A | generic: (x, k) ∈ Ω(C_A). Diamond: x not a tip. Ford: x a non-corner vertex of a line-facing side (L24 28bcd18) | generic: definitional. Diamond: [cert] (L27 W2_D, 200/200). Ford: [cert to 600], then L24 10.5 |
-| **(B) base, centres** | At the c4 = 0 centre the two-square subtile A is Ford, and x is its same-sign seam end | [cert] 104/104 (300), 216/216 (600) |
+| **(B) base, centres** | At the c4 = 0 centre each of T1+ and T1- is Ford and owns two squares, and x is a same-sign seam end of each | **[proved]** given L23 11.16 FE: CEN, secs. 2.41-2.42 (c4z3, c4z_derive); R22 PASS WITH FIX (referee_23 sec. 10). Data: 104/104 (300), 216/216 (600) |
 | **(T7-g)** U generic: (W2_g) + string clause | v_U ∉ 𝒜(C) and v_U ∉ J_u(C), so u is unique, one C_i string tile U' owns both squares, and there is no split | [proved] given L27 JOINTS (a), (b) (on L25 Lemma S / UPRIME / PA) and the one-piece lemma (2.22), **modulo (R1)** |
 | (R1) avoidance | a parent-level ρ at a member's two-square vertex is never a ρ of that member's string triangulation | **[cert to 600]** 2288/2288 (2.32); open as proof; general version false (2424 counterexamples without the parent-ρ hypothesis) |
 | (R2) successor | the successor of τ at v is again a 2-1-1 T4/T5 triple, with U's child (or string tile) as two-square member | **[cert to 300]** existence of a touching T4/T5-shaped successor at 1120/1120 generic levels; canonical overlap successor 512/512. **Pending L23's matcher** (exact P4 successor per face, self-tested on 208/208). Open as proof |
@@ -2262,7 +2263,7 @@ This section stands alone (L23 PROOFMAP open question 5). Earlier sections are c
 | ├ Diamond pole descent | L24 Lemma 10.4 (dcz3, z3) | [proved, machine] | **R25 refereeing** |
 | ├ P1/P2/P4 at Annals, mirror and one-unit-parent Q | L23 11.5, 11.7, 11.11, 11.20 | [proved] | 11.20: R20 refereeing |
 | └ Lemma 7.3 T4/T5, 6.1-EDGE at level Q | Annals induction | induction hypothesis | — |
-| base (B), centre: CEN [N22] | JC 2.41-2.42 (c4z3, c4z_derive) | [proved given L23 11.16 FE and the size-2 base] | FE: R19 PASS WITH FIX; CEN: **R22 refereeing** |
+| base (B), centre: CEN [N22] | JC 2.41-2.42, 2.53 (c4z3, c4z_derive) | [proved given L23 11.16 FE and L27 CH Fact 1] (the size-2 base is not an input of CEN) | FE: R19 PASS WITH FIX; CEN: R22 PASS WITH FIX (referee_23 sec. 10), fixes applied (2.53) |
 | (EF-4) [N23]: tile part | L23 11.21 (a)-(d) | [proved] | R21 PASS WITH FIX (applied) |
 | (EF-4): lattice and slope | L23 11.24; slopes along the trace L27 SINST | LAT [proved]; SLOPE [proved] at the centre, [proved given SINST] at Ford, Diamond and ROOT4 terminals | R20 (referee_21 sec. 15); SINST: R22 PASS WITH FIX |
 | (EF-4) at post-Diamond c = 4 splits (below a Diamond pole, not a chain terminal) | PCHAIN 6 A4 | **OPEN** as proof (L24); [cert] to 600 via `f1_ef4.py` (DF words, both partners) | — |
@@ -2271,7 +2272,6 @@ This section stands alone (L23 PROOFMAP open question 5). Earlier sections are c
 **Status of (JC).** [proved] given the table, except for **one open input**: (EF-4) at post-Diamond c = 4 splits
 (L24). Unrefereed inputs:
 - L24 Lemma 10.4 (R25 refereeing);
-- CEN (R22 refereeing);
 - L23 11.20 (R20 refereeing);
 - (JC) as a whole: this section, for the fresh referee.
 
@@ -2288,3 +2288,24 @@ This section stands alone (L23 PROOFMAP open question 5). Earlier sections are c
 
 All of these stay true and [cert] or partially proved as recorded in their sections, but nothing above depends on
 them (PCHAIN sec. 2; R24 item 3).
+
+### 2.53 R22's ruling on CEN (referee_23 sec. 10: PASS WITH FIX), fixes applied
+
+- **Status.** CEN is [proved] for all q, given L23 11.16 FE and L27 CH.md Fact 1 (a Ford piece is a q × q square).
+  The 2.34 (T7) table row "(B) base, centres" now reads [proved], citing 2.41-2.42.
+- **Wording.** At the centre both T1+ and T1- own two squares (k(cent) = 2), and CEN proves the clause for each.
+  (EF-centre) needs only one of the two partners. "The two-square subtile A" is now "each of T1+ and T1-" (header
+  statement, 2.28, 2.34).
+- **Encoding gap closed in c4z3.** Ford blocks have the T1+/T1- overlap E1 ∩ E2 = [q2, q1)².
+  - CEN and JUN now require each square to lie in **exactly one** E-block before the same-sign (or one-owner) test.
+    This is R22's strengthened clause; compare its independent `analysis/referee_23/r23_cen_check.py`.
+  - New non-vacuity control (vii): E1 ∩ E2 is nonempty (SAT), so the uniqueness is a real condition.
+  - c4z3: RESULT PASS, exit 0, log regenerated.
+  - Mutants CM1 (coset swapped) and CM2 (T1- box shifted) still FAIL. CM3b, CM4 and CM5 act on c4z_derive, which is
+    unchanged. CM3 is an equivalent mutant (a global rotation absorbed by g_X).
+- **Inputs aligned.**
+  - The size-2 base is **not** an input of CEN. CEN uses only T1 (size n = q1 + q2 >= 3, c >= 9 > 4), which FE covers.
+    Size-2 Ford blocks enter only BF/JUN for T2/T3 blocks, where c4z3 quantifies their orientation.
+  - STORED is [proved by construction, every q >= 3] in all three places: c4z3 header, c4z_derive header, JC 2.42.
+    c4z3's old "stored-slot base q = 3 [cert]" is removed.
+  - For PROOFMAP N22, the centre should read: CEN [proved given FE (11.16) and CH Fact 1].

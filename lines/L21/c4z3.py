@@ -2,10 +2,12 @@ r"""L21 c4z3.py (JC.md sec. 2.41): item 4, the (B) base clauses for the c4 = 0 f
 a, b >= 1 (a != b), in the style of L24's fcz3.py (whose block layout is copied, not imported; copied from
 lines/L24/fcz3.py at L24 commit 28bcd18).
 INPUTS L1-L3 below: [proved] in c4z_derive.py (JC.md sec. 2.42) from L23's Ford frame equivariance (REPORT 11.16,
-proved there), for Ford blocks of size >= 3; size-2 Ford blocks (q1 = q2 = 1, D4-symmetric layout) and the stored-slot
-base q = 3 are finite [cert]. They were first certified on data (c4z_layout.py, kept as corroboration).
+proved there), for Ford blocks of size >= 3, with STORED [proved by construction, every q >= 3] (c4z_derive header;
+R16 referee_17 sec. 14). Size-2 Ford blocks (q1 = q2 = 1, D4-symmetric layout; outside FE) enter only BF/JUN for
+T2/T3 blocks, where their orientation is quantified; CEN uses only T1 (size n >= 3), so FE covers it (R22). L1-L3 were
+first certified on data (c4z_layout.py, kept as corroboration).
 
-INPUT LAYOUT (canonical frame; [cert] 108/108 c4 = 0 circles to 600, see sec. 2.41 and c4z_layout data): X generic with
+INPUT LAYOUT (canonical frame; [proved] as L1 in c4z_derive.py; data corroboration 108/108 to 600, c4z_layout): X generic with
 c4(X) = 0 has parents of denominators n = a + b (slot 1), a (slot 2), b (slot 3) (Farey triple, b or a may be 1 = unit).
 Up to a D4 map of the whole tile, with X's centroid at the origin and squares named by lower-left corner:
   T1+ = [-n,0) x [-a,n-a)   T1- = [0,n) x [-b,n-b)   T2+ = [0,a) x [-n,a-n)
@@ -28,8 +30,9 @@ CLAIMS (z3, all integers a, b >= 1, a != b):
      x is not a corner of A.
  JUN at the same junctions with A Ford: if A = T1+- (slot 1), A's two squares lie in ONE level-2 subtile of A
      (one-owner, word FF); if A = T2+-/T3+- (slots 2/3), they lie in two subtiles forming a same-sign pair.
- CEN at the centre (0,0): T1+ and T1- each own two squares; for each, the two squares lie in two DIFFERENT sub-blocks
-     of its fcz3 layout forming a SAME-SIGN pair ({E1,E3} or {E4,E2}): x is a same-sign seam end.
+ CEN at the centre (0,0): T1+ and T1- each own two squares; for each, each square lies in EXACTLY ONE sub-block of its
+     fcz3 layout (no E1 n E2 overlap ambiguity; R22 referee_23 10.1, cf. its r23_cen_check.py), and the two sub-blocks
+     form a SAME-SIGN pair ({E1,E3} or {E4,E2}): x is a same-sign seam end. JUN uses the same uniqueness.
 NON-VACUITY: (i) BF's hypothesis is satisfiable; (ii) without the 3-distinct-blocks hypothesis a horizontal pair occurs;
  (iii) the negated CEN clause (an OPPOSITE-sign pair) is SAT at nearby non-junction seam ends on T1+-'s horizontal sides;
  (iv) CEN with the other orientation is SAT-violated (the orientation rule is used); (v) JUN's hypothesis is
@@ -100,6 +103,9 @@ def sub_of(local_sq, q, coset_B):
     bl = fcz_blocks(q, q1, q2)
     return {k: inbox(v, s) for k, v in bl.items()}
 SAME = [("E1", "E3"), ("E4", "E2")]
+def uniq(m):
+    """the square lies in EXACTLY ONE E-block (excludes the T1+/T1- overlap E1 n E2 = [q2, q1)^2; R22 referee_23 10.1)"""
+    return z3.Sum([z3.If(m[e], 1, 0) for e in ("E1", "E2", "E3", "E4")]) == 1
 for T, corner in (("T1+", (-n, -a)), ("T1-", (0, -b))):
     own = [s for s in [(0, 0), (-1, 0), (-1, -1), (0, -1)]]
     mine = [s for s in own]
@@ -111,7 +117,7 @@ for T, corner in (("T1+", (-n, -a)), ("T1-", (0, -b))):
     loc = [(s[0] - corner[0], s[1] - corner[1]) for s in pair]
     for coset_B, cond in ((False, a < b), (True, a > b)):
         m0 = sub_of(loc[0], n, coset_B); m1 = sub_of(loc[1], n, coset_B)
-        same_sign = z3.Or(*[z3.Or(z3.And(m0[p], m1[r]), z3.And(m0[r], m1[p])) for p, r in SAME])
+        same_sign = z3.And(uniq(m0), uniq(m1), z3.Or(*[z3.Or(z3.And(m0[p], m1[r]), z3.And(m0[r], m1[p])) for p, r in SAME]))
         ok &= check(BASE + [cond, z3.Not(same_sign)], z3.unsat,
                     "CEN: %s at the centre, coset %s (%s): the two squares form a same-sign pair {E1,E3} or {E4,E2}" % (T, "B" if coset_B else "A", "a>b" if coset_B else "a<b"))
         # non-vacuity (iii): the negated clause is SAT at nearby non-junction seam ends of the same block. In fcz3's frame the
@@ -164,7 +170,7 @@ def run_jun():
             m0 = sub_gen(loc[0], q_, Q1, Q2, rot); m1 = sub_gen(loc[1], q_, Q1, Q2, rot)
             same = z3.Or(*[z3.Or(z3.And(m0[p], m1[r]), z3.And(m0[r], m1[p])) for p, r in SAME])
             one = z3.Or(*[z3.And(m0[e], m1[e]) for e in ("E1", "E2", "E3", "E4")])
-            want = one if A in ("T1+", "T1-") else same
+            want = z3.And(uniq(m0), uniq(m1), one if A in ("T1+", "T1-") else same)
             for Bn, Cn in itertools.permutations([m_ for m_ in names if m_ != A], 2):
                 hyp = [inb(A, sq[pair[0]]), inb(A, sq[pair[1]]), inb(Bn, sq[rest[0]]), inb(Cn, sq[rest[1]])]
                 S = z3.Solver(); S.add(*(BASE + extra + hyp + [z3.Not(want)])); r = S.check(); njun += 1
@@ -183,6 +189,9 @@ with contextlib.redirect_stdout(io.StringIO()): nf = run_jun()
 ok = ok_save
 print("  %-96s %s" % ("non-vacuity (vi): with the T2/T3 orientation rule flipped, JUN fails in %d cases" % nf, "OK" if nf > 0 else "FAIL"))
 ok &= nf > 0
+# non-vacuity (vii): the uniqueness condition is not vacuous: the T1+/T1- overlap E1 n E2 of a Ford block is nonempty
+uu, vv = z3.Ints("uu vv"); bl = fcz_blocks(n, q1, q2)
+ok &= check(BASE + [inbox(bl["E1"], (uu, vv)), inbox(bl["E2"], (uu, vv))], z3.sat, "non-vacuity (vii): E1 n E2 nonempty (uniqueness is a real condition)")
 # gate: the case enumerations ran in full (6 blocks x 2 pairs x 20 ordered (B, C) = 240 each)
 gate_counts = (nbf == 240)
 print("  GATE case counts: BF %d (want 240): %s" % (nbf, "PASS" if gate_counts else "FAIL"))
