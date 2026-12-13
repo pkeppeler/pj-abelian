@@ -558,8 +558,21 @@ list above. [cert] `fdtable.py 400`. ∎
 +1 (Theorem FD-SG plus SG on generic tiles). The A-P flags that `sestep --extra` needed were proxies for which
 seam end of A the point sits at, as the orchestrator suspected. The intrinsic key (seam-end type) has no
 conflicts and closes at c = 12.
-**The analytic core of SE is now SG on generic tiles alone** (both clauses), plus |D| <= 1 for the pair lemma.
+**What is left of SE (correction: SG alone is not enough).** Follow A's tower at x to its bottom, a unit piece U_A.
+By SG on generic tiles and FD-SG, dev(A) = dev(U_A) + (number of same-sign Ford crosses in the tower). But the bottom
+term is not 0: dev(U_A) ∈ {-1, 0, 1} (`seunit.py 150 3`, log `seunit_150.log`):
+- dev(A) = 0: dev(U_A) = 0 in 12,640 cases, and -1 in 4,120;
+- dev(A) = 1: dev(U_A) = 1 in 5,024 cases, and 0 in 2,408.
+So SE-i needs, besides SG, a **unit-level base statement**: dev(U_A) + #(same-sign Ford crosses) ∈ {0, 1}. Here
+dev(U_A) = G_{U_A}(y) - g(y) compares an explicit integer quadratic with g one step away. Descending B and C the same
+way turns g(y) into another unit quadratic, so this is a statement about pairs of unit pieces at x and their affine
+data. It is not proved; it is the next target.
 FD-SG is proved for all q and k, given FD-ID.
+
+**|D| <= 1 at uncovered edges is no longer needed.** Its only use was the corollary of (J) in sec. 6.2, which gives (LB)
+at junctions. SE-i gives (LB) there directly: at a k = 3 point, A = the two-square subtile and B, C the one-square
+subtiles, so Lap g(x) = 1 - dev(A) >= 0 by Lemma 1 and W. Whether |D| <= 1 itself reduces to SG was not tested
+further.
 
 ## 9. What fails (smallest counterexamples)
 
