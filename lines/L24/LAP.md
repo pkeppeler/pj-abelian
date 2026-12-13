@@ -866,8 +866,9 @@ identity holds in all 4,816 (x, y, U, V) cases.
   5: 432, 6: 144, 7: 80, 8: 32, 9: 16 (junction cases to c = 300). So the branch types do not form a finite set.
 - The counted Ford level is not at a fixed place in the tower. Sometimes it is U's parent, sometimes higher.
 
-**N_{A→U}(x, y) <= 1 at every seam end [proved, given FD-ID for the Ford tile layout].**
-- Ford circles have only Ford or line parents (Annals sec. 4), so every piece below a Ford piece is Ford or a unit.
+**N_{A→U}(x, y) <= 1 at every seam end [proved, given FD-ID for the Ford tile layout; R26 PASS, referee_27 F10].**
+- Ford circles have only Ford, unit or line parents (Annals sec. 4), so every piece below a Ford piece is Ford or a
+  unit (R26 F10 wording).
   A's tower therefore meets at most one maximal run of Ford pieces, and only Ford levels count.
 - Inside that run, take a Ford tile T^l = [0, q]^2 (in its own sec. 4 coordinates) with x ∈ ∂T^l. By Lemma 4.1's
   layout, T^l's squares at x lie in two subtiles only at the four seam ends (q1, 0), (0, q1), (q2, q), (q, q2).
@@ -1146,14 +1147,15 @@ lemma (NG).
 **Tower (definitions).** A = Y_0 ⊃ Y_1 ⊃ ..., where Y_{l+1} is the subtile of Y_l owning both of A's squares s1, s2
 at x. Units own one square, so there is a first level Y_m whose subtiles separate s1 and s2: the **split level**.
 
-**Theorem 10.1 [proved]. (N1) ⟺ (FS):** Y_m is a Ford piece F, and the outside squares at x lie in F + v(line, F)
+**Theorem 10.1 [proved; step 1: R26 PASS, referee_27 F10]. (N1) ⟺ (FS):** Y_m is a Ford piece F, and the outside squares at x lie in F + v(line, F)
 or F - v(line, F) (x is a two-tile point of F's world, along its line).
 
 *Proof.*
 1. *Only one split level.* N_{A→P} counts the tower levels at which F's squares at x lie in two subtiles of the
    same sign, F Ford (sec. 8.7; purely combinatorial). Above Y_m one subtile owns both of A's squares, so no level
-   there splits. Below Y_m each piece owns one square at x, so its squares at x cannot lie in two subtiles (an
-   overlap square lies in T_1^+ ∩ T_1^-, which is not a split). So Y_m is the only level that can count, and
+   there splits. Below Y_m each piece owns one square at x, so its squares at x cannot lie in two subtiles. (Overlap
+   squares do not interfere: by 8.7's interiority argument they lie in the interior [1, q−1]^2 of the Ford tile, so
+   none sits at x ∈ ∂T^l; R26 F10.) So Y_m is the only level that can count, and
    N_{A→P} = 1 iff Y_m is a Ford piece and x is a same-sign seam end of Y_m. This re-proves N <= 1.
 2. *Same-sign ⟺ line neighbour* [machine-proved, `fordiface.py`, log `fordiface.log`; z3, all q1, q2 >= 1]. At the
    four seam ends of F = [0,q]^2 (sec. 4 frame), the outside squares lie in exactly one world translate:
