@@ -8,16 +8,56 @@ at the triple point, which lies on dQ4^- (S4^+ = Q4^-).
 Checks [cert]: (TRI) both triples are touching triples (no common square, pairwise >= 2 common vertices, exactly one
 common vertex); (R) directly. Every circle with c4 > 0 in both orientations (mirror via annals_succ.mren), with at most
 one unit parent.
-(SYM) [proved, exact, POLY degree 1 in v21, v32]: both triples are T5 PATTERNS (offsets (1+i)/2 v and (1+i)/2 v') for
-the vectors v(C2,C4), v(C4,C3), v(C3,C2), but only with MIXED child/parent flips. So they are not yet tied to a T5
-statement of the induction hypothesis; that tie depends on the tangency order of C2, C3, C4 (Annals' Remark
-r.topologyvscases). Open.
+(SYM) [proved, exact, POLY degree 1 in v21, v32]: for each genealogy among C2, C3, C4 (child = larger curvature;
+three cases per orientation = Annals' six tangency orders), with reverse vectors from Lemma 5.1(c)
+v(child, parent) = i v(parent, child) and the known v(C2,C4) = v21 + i v32, v(C4,C3) = v13 - i v32 (inverse step,
+VAL), v(C3,C2) = v32, both triples are EXACT T5 instances (up to the rotation i^s, T2) for the quadruple whose child
+is the youngest of C2, C3, C4: C4 if c4 > c2, c3; else the younger of C2, C3. Ties (c3 = c4 = 1, Diamond Q1) use
+only the centre's relations and are covered. (An earlier M35 run negated the reverse vectors instead of applying
+5.1(c); its "mixed flips" were that artefact.)
 Usage: python3 annals_79.py K"""
 import sys
 K = int(sys.argv[1]); sys.argv = sys.argv[:1] + ['--unit']
 import annals_succ as S, annals_odo as AO
 from annals_odo import verts_of
 from collections import Counter
+
+import itertools
+import annals_96sym as S96, annals_76sym as P2
+
+def sym():
+    pc = P2.pc; I = S96.I; H = S96.HALF
+    sc = S96.vscale
+    def sub(a, b): return S96.vadd(a, S96.vneg(b))
+    def rot(s_, x):
+        for _ in range(s_): x = sc(I, x)
+        return x
+    V = S96.v
+    known = {(2, 4): S96.vadd(V[(2, 1)], sc(I, V[(3, 2)])), (4, 3): S96.vadd(V[(1, 3)], sc(S96.gq(0, -1), V[(3, 2)])), (3, 2): V[(3, 2)]}
+    cases = {"A c4>c2>c3": {(4, 2), (4, 3), (2, 3)}, "A c2>c4>c3": {(2, 4), (4, 3), (2, 3)}, "A c2>c3>c4": {(2, 4), (3, 4), (2, 3)},
+             "M c4>c3>c2": {(4, 2), (4, 3), (3, 2)}, "M c3>c4>c2": {(3, 4), (4, 2), (3, 2)}, "M c3>c2>c4": {(3, 4), (2, 4), (3, 2)}}
+    ok = True
+    for name, cp in cases.items():
+        v = {}
+        for (a, b), w in known.items():
+            v[(a, b)] = w
+            v[(b, a)] = sc(S96.gq(0, -1), w) if (a, b) in cp else sc(I, w)
+        for t in (("Q2+", "S3-", "S4+"), ("Q3+", "S2-", "S4+")):
+            hit = None
+            for (X, Y, Z) in itertools.permutations(t):
+                (cX, oX), (cY, oY), (cZ, oZ) = pc[X], pc[Y], pc[Z]; dY, dZ = sub(oY, oX), sub(oZ, oX); D0 = cX
+                pars = [P for P in (2, 3, 4) if (D0, P) in cp]
+                for s_ in range(4):
+                    for Di in pars:
+                        for Dj in pars:
+                            if Dj == Di or cY != Di or cZ != Dj: continue
+                            if dY == rot(s_, sc(H, S96.vadd(v[(Di, D0)], v[(D0, Di)]))) and dZ == rot(s_, sc(H, sub(v[(Dj, D0)], v[(D0, Dj)]))):
+                                hit = hit or ("T5 centre C%d, parents C%d, C%d, s=%d" % (D0, Di, Dj, s_))
+            print("SYM %-12s %s -> %s" % (name, t, hit or "NO INSTANCE"))
+            ok &= hit is not None
+    return ok
+
+symok = sym()
 quads=AO.enumerate_quads(K); units={}
 def get(C):
     if C[0]==0: return None
@@ -52,5 +92,5 @@ for q in quads.values():
                 if e&V4: ok=True
     st[("(R) holds", ok)]+=1
 for k,v in sorted(st.items(),key=str): print(v,k)
-bad = sum(v for k, v in st.items() if ("NOT" in str(k)) or k == ("(R) holds", False))
+bad = sum(v for k, v in st.items() if ("NOT" in str(k)) or k == ("(R) holds", False)) + (0 if symok else 1)
 print("# RESULT", "PASS" if not bad else "FAIL"); sys.exit(1 if bad else 0)
