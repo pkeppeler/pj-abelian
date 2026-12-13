@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:48Z (L23 49cbf39 = M53; L31 bd01305; merged ce6ab22)
+
+- **L23 Lemma B [proved, not refereed]: x is never on the Q4^- part of a T1+-placed Z.**
+  - Input (a) puts a T1+-placed Z at offset mu in {(0,-1), (-1,-1)}, i.e. R11/R10.
+  - A Z-square at x in Q4^- + mu would make the tilde cell T1^- + mu meet X at x.
+  - 6.1-EDGE (4) at level Q then forces an E-neighbour, but RING's T1^- neighbours are at (1,1) and (0,1). Contradiction.
+  - This removes the last [cert] hypothesis from Prop. A: canonical (R2) is claimed [proved] for all 2576 T5 and odd-s T4 rows, and, with L27's L_Q fix, for every Dgg chain.
+  - Sent to R15 with one pointed question: does 6.1-EDGE (4) hold in the vertex-meeting sense that the proof uses? T6 point sense fails at 4 corners at Ford q2 >= 2.
+- **Remaining canonical (R2) gaps:**
+  - the even-s T4 rows. The bridge failed; L21's corner lemma and L23's nesting lemma "c inside Y" (3 patterns: 644+644, 644+644, 412+412) may be one statement. L21 owns it;
+  - (EF-4), which L23 does next.
+- **L31 interim (bd01305): band locality of the wrong-completion refutation.**
+  - The minimal half-height h of a band holding a removable set: 22, 56/57, 48, 58, 2, 65, 36 at W = 606, 1000, 1500, 1994, 2008, 2502, 2950.
+  - h does not grow with W on 7 points, but its width is Theta(W).
+  - Thin strips (h <= 2) are not special to 2008: 9/74 in the 60..600 table, all of the "no Y defect" (b-1, 0)/(b-2, 0) alternative.
+  - Piece counts: 4-33 patches of v_inf meet the band, 4-15 of them substantial. These are lower bounds, since 25-50% of cells are unsegmented.
+  - Interim only; no rerun yet.
+
 ## 2026-12-13 21:47Z (L23 b2c13ab = M52; L21 82e33e3, 59d7eb7; P1 64489e8; merged 1f0339a)
 
 - **L23 M52, the Diamond-entry knock-on.**
