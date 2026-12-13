@@ -240,6 +240,14 @@ piece).
   - the closure where the P-side and Y-side Farey trees meet at the seam. This is the discrete analogue of L10's
     corner closure, the step that produces tau's cubic.
 
+* Counting heuristic for where the missing equation lives [conjecture]. Each piece version carries 3 unknowns
+  (beta, gamma); each contact or wall tangency gives 1 equation. If the full contact graph triangulates the region
+  (each gap a triangle once the Farey pieces are included), then E is about 3V - 6. The system is then globally
+  determined, like circle-packing rigidity (Koebe-Andreev-Thurston), even though every local 3-contact solve is
+  free. On this reading the free integer per ladder level is fixed by the rigidity of the whole gap filling with its
+  Farey combinatorics, i.e. by the seam closure (b). That is not a single local equation. A polylog algorithm then
+  needs the gap filling to be computable along O(log W) Stern-Brocot levels without visiting all its pieces. Open.
+
 ### 2.6 The Y defect on the centre column is a tropical edge [measured on W = 1000..1019]
 * Inside Y_0, v - Q is the minimum of a few integer affine functions. At W = 1000 its cells are:
   - (-501, -870, 125250) above row 145;
