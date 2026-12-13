@@ -152,9 +152,9 @@ Truncation, with orientation flags (conflicting keys / keys):
 | 5 | **0** / 44,896 | 0 | 19,840 / 268,696 | **0** / 282,960 |
 | 6 | 0 | 0 | **0** / 295,184 | 0 |
 
-Finding 2: **no bounded locality.** The bottom-d key (the d levels of both towers just above the unit pieces, plus
+Finding 2: **bounded locality not shown** (see the c <= 300 update below). The bottom-d key (the d levels of both towers just above the unit pieces, plus
 orientation) needs d = 3 at c <= 100 and d = 5 at c <= 200. The number of keys grows several-fold at each doubling of
-c. So the gap is not a function of bounded data near the units. The unbounded quantity is the tower depth above the
+c. So, on this data, bounded data near the units is not shown to suffice. The unbounded quantity is the tower depth above the
 units that still matters, which is the same quantity as L24's growing piece-tower depth (`towerdepth`), not a new
 one. Bottom truncation beats top truncation: the relevant information sits near the units, in a window that widens
 with c.
