@@ -1,0 +1,6 @@
+(a) explicit, a, b <= 40: 3120 (circle, T1+-) cases; failures 0; wrong-orientation control fails in 3120 (must be > 0)
+(b) T1+, a>b (quarter turn): strengthened CEN unsat; gate sat; wrong-orientation control sat -> OK
+(b) T1+, a<b (transpose): strengthened CEN unsat; gate sat; wrong-orientation control sat -> OK
+(b) T1-, a>b (quarter turn): strengthened CEN unsat; gate sat; wrong-orientation control sat -> OK
+(b) T1-, a<b (transpose): strengthened CEN unsat; gate sat; wrong-orientation control sat -> OK
+RESULT PASS

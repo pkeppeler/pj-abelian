@@ -299,3 +299,98 @@ Fixes (both nits):
    hierarchy slopes by the same Def. 9.3 shifts, so the {T,...} part there is a tautology (only the Q/S part has
    content: ST2 bites there). The substantive rows are the {R,T} levels: 1,696 at 600, 12,512 at 1500. SINST should
    quote those as the test count, next to 24,816.
+
+## 10. CEN: the base case at the c4 = 0 centre (L21 JC 2.40-2.42, `c4z3.py`, `c4z_derive.py`; L23 11.21(c)); checked at fc3d413
+
+PROOFMAP open question 7. R19 checked only L21's copies of FE. This section rules on CEN itself.
+
+### 10.0 Verdict
+
+| item | verdict |
+|---|---|
+| 1. Statement as JC consumes it | PASS WITH FIX (stale status row, singular wording, an encoding gap now closed) |
+| 2. Derivation and inputs | PASS |
+| 3. Certificate (z3 / sympy), mutants, non-vacuity | PASS |
+| 4. Scope (Annals and mirror q, one unit parent) | PASS |
+
+**Proved for all q** (c4(X) = 0, X generic, Annals or mirror order, at most one unit parent), given FE (L23 11.16) and
+Annals Lemma 4.1 via L27 CH Fact 1: at x = cent(T0), T1+ and T1- each own exactly a vertical pair of the four squares.
+For each of them, the two squares lie in two different level-2 sub-blocks, each square in exactly one, and these form a
+same-sign pair ({E1, E3} or {E2, E4}). So A = T1+- is Ford, x is a same-sign seam end of A, and the split is at A
+itself (word F).
+
+### 10.1 Statement [PASS WITH FIX]
+JC consumes CEN as "(B) base, centres: at the c4 = 0 centre the two-square subtile A is Ford, and x is its same-sign seam
+end" (JC 2.26 table, 2.27, EF in 2.13 "Then x is a same-sign seam end E2 or E4 of A'"), with the split at A itself.
+c4z3's CEN clause gives exactly that:
+- A = T1+- is Ford: c4 = 0 means C1's other parent C4 is a line.
+- x owns-two at T1+- and is not a corner (vertical pair).
+- The two squares are in two different same-sign sub-blocks, so x is the end of the seam between them on A's
+  boundary.
+
+Fixes:
+1. **Stale status.** The JC 2.26 (T7) table row "(B) base, centres" still reads "[cert] 104/104 (300), 216/216 (600)".
+   It is [proved given FE] by 2.41/2.42. Update the row.
+2. **Wording.** "The two-square subtile A" is singular, but at the centre both T1+ and T1- are two-square (N5:
+   k(cent) = 2), and CEN proves the clause for both. (EF-centre) then needs only one of the two partners. Say "each of
+   T1+-".
+3. **Encoding gap, now closed.** c4z3's CEN asks only that *some* same-sign reading exists ("m0[p] and m1[r]"). Ford
+   blocks have the T1+/T1- overlap E1 ∩ E2 = [q2, q1)^2, so a square in the overlap would admit both a same-sign and an
+   opposite-sign reading. At the centre this never happens. My strengthened check (each centre square in exactly one
+   E-block, then same-sign) is UNSAT-negated for all a != b (sec. 10.3). Add it to c4z3, or cite `r23_cen_check.py`.
+4. **Inputs listed for CEN.** PROOFMAP N22 lists "FE + size-2 base" for the centre. The size-2 base (c = 4 Ford blocks,
+   outside FE) is used only by BF/JUN for T2/T3 blocks. CEN uses T1 = C1 of size n = q1 + q2 >= 3 (c >= 9 > 4), so FE
+   covers it. Separately, c4z3's header calls "the stored-slot base q = 3" [cert], while c4z_derive and JC 2.42 call
+   STORED [proved by construction, every q >= 3]. Align the header.
+
+### 10.2 Derivation and inputs [PASS]
+| step | content | status |
+|---|---|---|
+| Setting | c4(X) = 0 iff X is the child of Ford C = C1 (size n = q1 + q2, q1 > q2 >= 1) replacing C's line slot | proved (enumerate_quads structure; R19 referee_20 sec. 2.2, cited by 11.21(c)) |
+| STORED | stored slot 1 = largest parent, so only line-in-slot-2 / slot-3 placements occur | proved by construction (R16, referee_17 sec. 14) |
+| FE | C's stored v_i0 = g_C(p54(q1, q2)), four classes | L23 11.16, proved; R19 PASS WITH FIX |
+| Def. 7.1 / Lemma 5.1 | X's vectors by the successor rule, pieces at s (v_kj - i v_kj)/2 | Annals as the repo reads it (annals_odo) |
+| Ford piece = q x q square | centres plus sizes determine boxes | L27 CH.md Fact 1 [proved from Annals Lemma 4.1]; units are 1 x 1 |
+| L1 | X's six pieces = c4z3's canonical boxes under one D4 map g_X; area 2(n^2 + a^2 + b^2) = c(X) | sympy identities, 4 cases, proved |
+| L2 (T1 block) | g_X(C's signed level-2 pieces) = fcz3's E-layout by transpose (line in slot 2) / quarter turn (slot 3), {E1, E3} one sign | sympy, proved (and for any Ford block with the same line, 12 cases) |
+| L3 (T1) | C's line in slot 3 iff a > b | proved (4 cases) |
+| CEN | the clause above, in the canonical frame | z3, all a, b >= 1, a != b; proved |
+
+fcz3's E-boxes are only names here. For T1, L2 derives the layout and signs from C's own Def. 7.1 pieces, so L24's
+fcz3 is not a logical input of CEN.
+
+**Independent corroboration.** L23 11.21(c) reaches the same split by a separate model: 11.14's canonical Ford frame,
+all 12 (FE class x placement) cases, ratio cells with a non-vacuity gate. It finds each copy owns two squares at x with
+a same-sign split (E4 of copy+, E2 of copy-). The E-labels differ from c4z3's by the frame; the sign partition
+agrees. VAL 216/216 at 600.
+
+### 10.3 Certificate [PASS]
+Clean archive of fc3d413, bytecode off, nice, 4 GB cap; z3 5.5.0 and sympy 1.14.0 installed for this. Neither script
+has a `--log` option; both ran plain.
+- `c4z3.py`: exit 0, 2 s, output byte-identical to `c4z3.log`.
+- `c4z_derive.py`: exit 0, 3 s, byte-identical to `c4z_derive.log`.
+- Non-vacuity in c4z3: (iii) opposite-sign ends exist on T1+-'s horizontal sides (SAT), and (iv) the wrong
+  orientation violates CEN (SAT). Both are folded into RESULT (`ok &=`).
+
+Mutants (`r23_cen_mutate.sh`, log `r23_cen_mutate.log`):
+
+| mutant | script | result |
+|---|---|---|
+| CM1 orientation coset swapped (a < b <-> a > b) | c4z3 | FAIL (all 4 CEN checks SAT) |
+| CM2 T1- box shifted one row | c4z3 | FAIL (T1- no longer owns a vertical pair) |
+| CM3 Def. 7.1 offset (v + i v)/2 at every level | c4z_derive | **PASS**: an equivalent mutant. It multiplies every offset by i, a global rotation that the free D4 map g_X absorbs; CEN is D4-invariant |
+| CM3b the same rotation on the level-2 pieces only | c4z_derive | FAIL |
+| CM4 successor rule un-conjugated | c4z_derive | FAIL |
+| CM5 slot-2 / slot-3 maps swapped | c4z_derive | FAIL |
+
+Independent check (`r23_cen_check.py`, log `r23_cen_check.log`; imports neither script):
+- (a) explicit enumeration a, b <= 40: 3,120 (circle, T1+-) cases, 0 failures; the wrong orientation fails in all 3,120.
+- (b) z3, all a != b: the strengthened clause (unique E-block per square, then same-sign) holds for T1+ and T1- in
+  both orientations. Gate: hypotheses SAT. Control: wrong orientation SAT.
+
+### 10.4 Scope [PASS]
+- Annals q corresponds to C's line in stored slot 3 (X's slots (n, q1, q2), a > b), mirror q to slot 2 (a < b). L1/L2
+  run both placements and both lines; CEN runs both cosets.
+- One unit parent: q2 = 1 makes b (or a) = 1, inside a, b >= 1; the unit block is 1 x 1.
+- a = b cannot occur (q1 > q2 strictly).
+- Data: 216/216 split states at 600 (JC 2.26; L23 VAL).

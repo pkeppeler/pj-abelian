@@ -1,0 +1,15 @@
+== baseline c4z3: exit 0 RESULT PASS
+   byte-identical to committed log
+== baseline c4z_derive: exit 0 RESULT PASS
+   byte-identical to committed log
+== CM1_coset_swapped (c4z3): exit 1 RESULT FAIL | failing lines: 9
+  CEN: T1+ at the centre, coset A (a<b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  sat FAIL
+  CEN: T1+ at the centre, coset B (a>b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  sat FAIL
+  CEN: T1- at the centre, coset A (a<b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  sat FAIL
+  CEN: T1- at the centre, coset B (a>b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  sat FAIL
+== CM2_T1minus_shift (c4z3): exit 1 RESULT FAIL | failing lines: 5
+  CEN: T1- owns exactly a vertical pair of the four centre squares                                 sat FAIL
+== CM3_d71_sign (c4z_derive): exit 0 RESULT PASS | failing lines: 0
+== CM3b_d71_level2_only (c4z_derive): exit 1 RESULT FAIL | failing lines: 13
+== CM4_child_rule (c4z_derive): exit 1 RESULT FAIL | failing lines: 5
+== CM5_H_swapped (c4z_derive): exit 1 RESULT FAIL | failing lines: 13
