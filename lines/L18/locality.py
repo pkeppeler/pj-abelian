@@ -132,7 +132,7 @@ def lsolve(V0, mask):
     return np.frombuffer(r.stdout, np.int64).reshape(H, W).copy(), r.stderr.decode().strip()
 
 
-def run(W, a, b, side, path, work, modes=("exact", "formula", "continuum", "contaffine")):
+def run(W, a, b, side, path, work, modes=("exact", "formula", "continuum", "contaffine"), cusp_idx=None, sib=None):
     D = Data(os.path.join(work, f"U{W}.npz")); L = D.L
     pcs, z, _ = build(Fr(a), Fr(b), side, min_size=max(40, 1) / L)
     tri = interstice(pcs, z, path)
@@ -166,6 +166,21 @@ def run(W, a, b, side, path, work, modes=("exact", "formula", "continuum", "cont
     Bform = None
     for mode in modes:
         B = Uex.copy()
+        if mode.startswith("fexact") or mode.startswith("fsib"):
+            # formula data, but layer cells within rc of corner cusp_idx from U* (fexact) or from a sibling solve (fsib)
+            rc = float(mode.split("_")[1]); B = Bform.copy()
+            dcu = np.sqrt(((lc - corners[cusp_idx]) ** 2).sum(1))
+            near = lc[dcu <= rc]
+            if mode.startswith("fexact"):
+                B[near[:, 0], near[:, 1]] = Uex[near[:, 0], near[:, 1]]
+            else:
+                Vs, sr0, sc0, cov = sib
+                gr, gc = near[:, 0] + r0 - sr0, near[:, 1] + c0 - sc0
+                inside = (gr >= 0) & (gr < Vs.shape[0]) & (gc >= 0) & (gc < Vs.shape[1])
+                inside[inside] &= cov[gr[inside], gc[inside]]
+                B[near[inside, 0], near[inside, 1]] = Vs[gr[inside], gc[inside]]
+                res[f"{mode}_cells_from_sibling"] = int(inside.sum()); res[f"{mode}_cells_near"] = int(len(near))
+            res[f"{mode}_layer_mismatch"] = int((B[layer] != Uex[layer]).sum())
         if mode.startswith("fcusp"):
             rc = float(mode[5:]); B = Bform.copy()
             near = lc[lcd <= rc]; B[near[:, 0], near[:, 1]] = Uex[near[:, 0], near[:, 1]]
@@ -223,6 +238,7 @@ def run(W, a, b, side, path, work, modes=("exact", "formula", "continuum", "cont
             res[f"{mode}_layer_maxdev"] = int(np.abs(B[layer] - Uex[layer]).max())
         V0 = lower_bound(mask, B)
         t = time.time(); V, log = lsolve(V0, mask)
+        maps[mode + "_V"] = V
         diff = (V != Uex) & mask
         res[f"{mode}_wrong"] = int(diff.sum()); res[f"{mode}_wrong_frac"] = float(diff.sum() / mask.sum())
         res[f"{mode}_maxdev"] = int(np.abs(V - Uex)[mask].max()); res[f"{mode}_time"] = time.time() - t
@@ -244,6 +260,8 @@ def run(W, a, b, side, path, work, modes=("exact", "formula", "continuum", "cont
         maps[mode] = diff; maps[mode + "_ewrong"] = ewrong
         maps[mode + "_dV"] = np.where(mask, V - Uex, 0).astype(np.int32)
     maps["mask"] = mask; maps["layer"] = layer
+    res["r0"], res["c0"] = int(r0), int(c0)
+    maps["corners"] = corners
     return res, maps
 
 
