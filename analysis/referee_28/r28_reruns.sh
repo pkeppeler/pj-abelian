@@ -23,3 +23,11 @@
 #   python3 annals_fdid.py 1500 ; 300 --mutant / --mutH0 / --mutrefl / --mutsign -> exits 0,1,1,1,1, all IDENTICAL
 #   sed "s/else (0,)); Hwant = (0, 0, 0)/else (2,)); Hwant = (0, 0, 0)/" annals_fdid.py > r28_base180.py
 #   python3 r28_base180.py 300 | grep -E "^# |RESULT" > r28_closing_base180_300.log   (RESULT FAIL, labels 105)
+# Sec. 11 (FIX 8), on a git-archive of the merged head 1eb96d1 (contains 0e837fd):
+#   python3 annals_ef4_pdslope.py 1500 (exit 0) and 600 --mutant (exit 1): IDENTICAL to logs
+#   mutants by exact string replacement in scratch copies (r28_fix8_{weak,frame,xshift,enumnoT}.py):
+#     weak    both keys back to (Q, kind, s, sorted member circles, U circle)  -> PASS (gate vacuous)
+#     frame   tX = META[src[(ix + 1) % 3]][2]                                  -> FAIL, 0/1760 covered
+#     xshift  chain-side rel(xx) + (1, 0)                                      -> FAIL, 0/1760
+#     enumnoT enumerated key without translations                             -> FAIL, 0/1760
+#   -> r28_fix8_mutants_1500.log
