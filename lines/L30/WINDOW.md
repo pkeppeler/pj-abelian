@@ -325,14 +325,26 @@ Method:
 | 3001 | | 2 | 51147 | 0.0151 | 17.0 | 50608 | 10360 | 0 | 2045 (2045) |
 | 3001 | | 5 | 50518 | 0.0150 | 16.8 | 44007 | 42292 | 0 | 2045 (2045) |
 | 3001 | | 10 | 48276 | 0.0143 | 16.1 | 34554 | 134082 | 0 | 2045 (2045) |
+| 4800 | 78.4% | 0 | 143770 | 0.0166 | 29.9 | all | 0 | 0 | 3271 (3271) |
+| 4800 | | 2 | 104354 | 0.0121 | 21.7 | 103246 | 18555 | 0 | 3271 (3271) |
+| 4800 | | 5 | 99768 | 0.0115 | 20.8 | 88163 | 74430 | 0 | 3271 (3271) |
 
 Findings:
 * **No valid barrier at either width** [cert]. At r = 0 every violation touches an unowned cell (residue, crease, or
   pieces the segmentation missed: seed < 40 cells or period > 12). Dilating does not help: extended pieces go below
   U* on growing sets (up to 134k cells at 3001, r = 10).
-* The violations shrink as a fraction of the quarter (3.0% -> 1.9% at r = 0), but in absolute count they grow like
-  L^1.72 (4054 -> 64299 for L = 601 -> 3002), far faster than O(L). So the rim between exact pieces and the residue is
-  not a confined (O(L)-cell) error set at these widths [measured, two widths only].
+* Scaling of the violation count N(r=0) [measured, three widths; W = 4800 from L29 de4b58b, v4800 by hs scale, certified]:
+  - local slopes 1.72 (600 -> 3001) and 1.71 (3001 -> 4800), so N ~ L^1.71 with spread 0.01;
+  - the 600 records are L29 system output, not segmentation, so the clean pair is 3001 -> 4800;
+  - fraction of the quarter 3.0%, 1.9%, 1.66%; per L: 6.7, 21.4, 29.9.
+  - The violations track the unowned set U-: |U-| = 78k, 823k, 1.86M (slope 1.74 for 3001 -> 4800). N/|U-| is 0.052,
+    0.078, 0.077, so it is stable at the two true-patch widths.
+  - So the rim scales with the residue area at a fixed absolute resolution (seed 40, period <= 12). That residue has an
+    apparent dimension of about 1.71-1.74, i.e. uncovered area ~ L^(2 - gamma) with gamma ~ 0.27. This matches L18's
+    gamma = 0.28, and it is consistent with a converged exponent, not a drifting one (two clean widths only).
+  - With dilation, the slopes are lower (r = 2: 1.52, r = 5: 1.45, 3001 -> 4800), but those barriers are invalid
+    anyway (w < U* on 18k-74k cells).
+  - Either way, the rim is not a confined O(L)-cell error set: N/L grows like L^0.7.
 * The axis readout is exact wherever the axis point is covered. At 3001 the point (1501, 1350) is owned by P0
   (record 0), and w gives c <= 2045 = true c. **The value at the axis is never the problem; gluing is.**
 * Consequence for the relative-cutoff idea: min of exact pieces plus extensions does not glue across the residue at

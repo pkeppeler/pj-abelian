@@ -4,6 +4,56 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:19Z (merges dfe0b56..4142166): 1-i step proved twice; (P) complete to 600; P3/P4; (EF-4); Plan B circular; c(W) pin two-sided; L8 yStrictTheorem green
+
+**Lemma 10.3 re-proof**
+- **1-i slope step: PROVED, by two independent routes.** This step was certified only, and both (U') proofs (L27 with (PA_1), L25 Lemma U) relied on it.
+  - L23 82c66b7, REPORT 10.15(1): concatenation creates no new consecutive pair (l.1972), so every step lies in a base 3-tile string at a c0 = 4 quadruple. The base is exact (8 pairs), and translation z -> z+i acts as A_C -> A_C + J, which intertwines the successor rules. Cert: 33,380 unit steps to 1500.
+  - L27 c7562d4, UPRIME sec. 5: by DEC, every step is (v_ji, a_ji). (E') a_ji = A_{C_i} v_ji follows from Lemma 5.1(a), (b), (d) for every tangent pair. A diagonal step needs c_j = 1. Cert: all parent pairs to 1500, including 52 unit-unit pairs.
+  - L27 cross-checked L23's J-intertwining argument and found it correct. Neither proof uses an input the other lacks, apart from the corrected base a-vectors (L27) versus J-equivariance (L23).
+  - L23 also corrected the 10.8 base case: (-1, i) is not consecutive, so M10 starts one level down. With the invariant diagonal δ = ±v(U, C_i), (PA_1) is proved under δ: cert 600 OK, while a single diagonal for both circles fails 286/286.
+- **(P) complete** (L21 6155777, JC.md 2.26, f1_omega2.py).
+  - Exact statement: generic levels (G), Diamond (D), Ford (F), closure under Omega.
+  - [cert 600]: 3360 junction + 216 centre base states, all ending in a same-sign Ford split, 0 failures. Words lie in g*D*F ∪ FF.
+  - (W2) survives only as "unique world direction at generic levels".
+  - Independently, L26 p_cert (b347b24/4894ac4): PASS to 600. The margin bands are empty (every closure step lands in C_i <= K/4). L24's new (B) Ford clause holds at 1240/1240 junctions, and the 216 one-level-down Ford splits match L24.
+  - L27 d934178: diamond_cont to 1500 PASS (50 Diamond tiles; poles pass to poles or to the c = 4 Ford seam end).
+- **(EF-4) partners are a separate input** (L21 fa92c66, JC.md 2.27, f1_ef4.py). JC <= (P) + (B) + (EF-4) + Lemma 0 + 2.16. At each terminal Ford split, the piece of C(S_i) at t_abs(S_i) + r_i e_i must be an actual piece owning s_i'. [cert 300]: junctions 1152/1152 with both partners; centres 104/104 with exactly one. The 600 run is going and has been added to L26's 1500 job. I asked L21 whether it follows from lattice placement.
+- **(T7) draft** (L21 2.28, jc_t7.py). The triple step τ -> τ' exists at every generic level [cert 300, 1120/1120]. Open: (T7-g)'s string clause and the triple step (vertex-level).
+- **L23 P3 and P4** (45ef9b7, 4985399).
+  - P3: Claim 7.7's quotient graph is a triangulated torus (V 6, E 18, F 12), and Σ = c0 by Descartes [proved, combinatorial].
+  - P4: rho table, all 12 face orbits sourced [proved]. Vertex positions on all 210 generic circles to 600 × 12 faces, each a unique common vertex.
+  - (T7) slots into the 7.3 induction without reordering.
+  - Next: annals_rho.py --down (the sub-triple one level down), which makes (T7-g) a finite check.
+- **6.1* Plan B is circular** (L23 M25): "W_T simple" needs the non-intersection that T6 asserts. Decision: Plan A, writing out Annals' homotopy proof of 6.1 under EDGE using P.ints/P.threes (now supplied by P3/P4), with each step machine-checked to c >= 600. The cut-vertex step is the risk.
+- **(CC') to 300** (L26 5cbd1a4): 1,275,456 Ford corner configurations, none at a web or K2 point. (CJ) and same sign hold at all of them.
+
+**Exact grid / c(W)**
+- **L31** (e53999e..3c52747): branch rule at W = 600 and 1000 [cert]. The local laws (R1', R2', branch rule, integrality) generate the Farey web but do NOT fix the ladder's free integer.
+  - At 600 the true c-cell generates a non-integral Q(1/2), and an extra sub-patch supplies an integral parent.
+  - R1'/R2' hold at 4800 with one offset per family (1139 zero-saddle pairs).
+  - Shift = o - min p depends only on the trace (shift_table.md). The derivation is assigned to L24.
+  - rgen.py generator handed to L29.
+- **L29 2b2bf92 (binddist): the free integer is pinned from both sides** [cert].
+  - Members below the true range bind at the P0-P1 cusp, 25.5 cells from the contact at 600 and 31.1 at 3001: O(1) cells.
+  - Members above bind at the far end of the P1 domain, ~0.3 L away.
+  - So it is local in the ladder index (one piece, two ends), not cusp-local. Asked L31 whether the far pin is the piece's next contact.
+- **L29 3d4da8b**: slope offsets K at 600/3001/4800/7801. The 90% quantile is stable at 1.6-1.7 and the 99% at 2.0-2.3; only the max grows (1.73 -> 3.07) [measured]. Bounded bulk K is a conjecture.
+- **L30 cb38794**: piece barrier at W = 4800 [cert]. Rim violations 143,770 at r = 0. Three-point slope N ~ L^1.71 (1.72, 1.71). N tracks the unowned area (N/|unowned| 0.078, 0.077 at the two true-patch widths; area slope 1.74), so the apparent dimension of the residue is ~1.71-1.74, matching L18's 0.28 [measured]. A gluing barrier needs a filler over an L^1.7 set.
+
+**Lean (L8)**: 7e06e6d, yStrictTheorem assembled, green (run 49154419843; axioms: the standard three); merged at 4142166. 0aa9f5a (L28Certs) green, merged at f607395. 33033f0 and 459bf23 are pending CI. Approved: Lemma Y(ii) via the covering half of W2 only (cyclic cross products, separating lines), with no W1 and no Real.Angle.
+
+**Referee R15**: needs Annals citations. arXiv is blocked in its container, and we do not put the tex on any branch. The librarian quoted the 8 items verbatim from gamma.tex and I forwarded them by message; nothing was committed.
+
+**Orchestrator clean-copy reruns (all identical to the committed logs):**
+- L27: slope_step_check 1500, diamond_cont 300.
+- L23: annals_unitstep 1500, annals_pa1_c1 600, annals_77graph.
+- L21: f1_omega2 300, f1_ef4 300, jc_t7 300.
+- L26: p_cert 300, both versions.
+- L31: rgen self-test, which keeps L29 #11.
+
+Note: my first f1_omega2 rerun was invalid, because `--log` rewrites the committed log in the scratch copy before the comparison. I redid it comparing stdout to the repo log. Earlier L21 reruns compared against the repo copy and are unaffected.
+
 ## 2026-12-13 20:12Z (L24 28bcd18, L26 27ab3d2/d38568e, L30 7c5d7e0; merged b334a81): (B) Ford clause corrected; (P) PASS to 600; rim failures ~L^1.72
 
 **L24: a correction.** The base clause of LAP Theorem 10.3 as first stated, "(B) A Ford => x is a same-sign seam end of A", is

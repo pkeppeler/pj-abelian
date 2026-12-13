@@ -1,0 +1,7 @@
+   ('Diamond tiles: number of tips', 4) 50
+   ('non-split tip -> Diamond child', 'x a tip of child', True, 'child split there', False) 96
+   ('non-split tip -> Ford child c=4', 'x a seam end of the child', True) 4
+   ('tip', 'horizontal', 'split', False) 50
+   ('tip', 'horizontal', 'split', True) 50
+   ('tip', 'vertical', 'split', False) 50
+   ('tip', 'vertical', 'split', True) 50

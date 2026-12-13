@@ -1,0 +1,17 @@
+{"W": 3001, "P0_main_beta": ["-3002", "-4093/2"], "P1_main_beta": ["-1494", "-1941/2"], "contact_XY": ["1076", "1508"], "P1_subpatches": [["-1496", "-1939/2"], ["-1493", "-1939/2"], ["-1493", "-1941/2"], ["-1493", "-1943/2"], ["-1494", "-1941/2"]], "domain_cells": 241535}
+{"beta": ["-1496", "-1943/2"], "true_subpatch": false, "touch": 1, "dist_min": 31.1, "dist_med": 31.1, "dist_max": 31.1, "dist_min_over_L": 0.0104}
+{"beta": ["-1496", "-1941/2"], "true_subpatch": false, "touch": 1, "dist_min": 31.1, "dist_med": 31.1, "dist_max": 31.1, "dist_min_over_L": 0.0104}
+{"beta": ["-1496", "-1939/2"], "true_subpatch": true, "touch": 1, "dist_min": 31.1, "dist_med": 31.1, "dist_max": 31.1, "dist_min_over_L": 0.0104}
+{"beta": ["-1496", "-1937/2"], "true_subpatch": false, "touch": 1, "dist_min": 1121.9, "dist_med": 1121.9, "dist_max": 1121.9, "dist_min_over_L": 0.3737}
+{"beta": ["-1495", "-1943/2"], "true_subpatch": false, "touch": 1, "dist_min": 31.1, "dist_med": 31.1, "dist_max": 31.1, "dist_min_over_L": 0.0104}
+{"beta": ["-1495", "-1941/2"], "true_subpatch": false, "touch": 1, "dist_min": 31.1, "dist_med": 31.1, "dist_max": 31.1, "dist_min_over_L": 0.0104}
+{"beta": ["-1495", "-1939/2"], "true_subpatch": false, "touch": 395, "dist_min": 934.7, "dist_med": 1022.3, "dist_max": 1115.1, "dist_min_over_L": 0.3113}
+{"beta": ["-1495", "-1937/2"], "true_subpatch": false, "touch": 2, "dist_min": 1121.9, "dist_med": 1123.0, "dist_max": 1124.1, "dist_min_over_L": 0.3737}
+{"beta": ["-1494", "-1943/2"], "true_subpatch": false, "touch": 1, "dist_min": 31.1, "dist_med": 31.1, "dist_max": 31.1, "dist_min_over_L": 0.0104}
+{"beta": ["-1494", "-1941/2"], "true_subpatch": true, "touch": 84528, "dist_min": 31.1, "dist_med": 668.7, "dist_max": 936.5, "dist_min_over_L": 0.0104}
+{"beta": ["-1494", "-1939/2"], "true_subpatch": false, "touch": 409, "dist_min": 936.0, "dist_med": 1026.4, "dist_max": 1121.9, "dist_min_over_L": 0.3118}
+{"beta": ["-1494", "-1937/2"], "true_subpatch": false, "touch": 1, "dist_min": 1124.1, "dist_med": 1124.1, "dist_max": 1124.1, "dist_min_over_L": 0.3744}
+{"beta": ["-1493", "-1943/2"], "true_subpatch": true, "touch": 79292, "dist_min": 33.2, "dist_med": 698.1, "dist_max": 1180.2, "dist_min_over_L": 0.0111}
+{"beta": ["-1493", "-1941/2"], "true_subpatch": true, "touch": 55154, "dist_min": 760.1, "dist_med": 931.4, "dist_max": 1186.0, "dist_min_over_L": 0.2532}
+{"beta": ["-1493", "-1939/2"], "true_subpatch": true, "touch": 17473, "dist_min": 911.7, "dist_med": 972.7, "dist_max": 1124.1, "dist_min_over_L": 0.3037}
+{"beta": ["-1493", "-1937/2"], "true_subpatch": false, "touch": 1, "dist_min": 1124.1, "dist_med": 1124.1, "dist_max": 1124.1, "dist_min_over_L": 0.3744}

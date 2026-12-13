@@ -1,4 +1,5 @@
 import SandpileL8.YCover
+import SandpileL8.YAssemble
 import SandpileL8.YT.TS0
 import SandpileL8.YT.TS21
 import SandpileL8.YT.TS23
@@ -17,11 +18,5 @@ import SandpileL8.YR.R29
 import SandpileL8.YR.R31
 import SandpileL8.YR.R33
 import SandpileL8.YR.R35
-import SandpileL8.YT.T29_2
-import SandpileL8.YT.T31_2
-import SandpileL8.YT.T33_1
-import SandpileL8.YT.T35_1
-import SandpileL8.YT.T23_2
-import SandpileL8.YT.T35_3
-import SandpileL8.YT.T33_3
-import SandpileL8.YT.T21_3
+import SandpileL8.YT.T27_2
+import SandpileL8.YT.T0_2
