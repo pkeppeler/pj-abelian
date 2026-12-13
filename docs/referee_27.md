@@ -19,9 +19,18 @@ this file).
 | 3. Input table: statements match sources; scope respected | **PASS WITH FIX** (F6: four stale or wrong status/referee labels; F5's N24 / Lemma 5.2 rows) |
 | 4. "One open input" | **PASS WITH FIX** (F7): it is the only unproved input, but its tile part is now claimed proved (L24 76452fd, unrefereed), so the open item is the post-Diamond **slope** clause; the unrefereed list is incomplete |
 | 5.1 Reruns from a clean archive | **PASS**: all 10 runs byte-identical, exit 0 |
+| 8.1 Does 2.52 lean on LAP Thm 10.3 or on (P)? | **No** (PASS); stale cross-references in 2.26 / 2.34 (F9) |
+| 8.2 LAP Thm 10.1 step 1 and the sec. 8.7 N <= 1 argument, as inputs | **PASS** (given Lemma 4.1 layout and FD-ID, cited); one wording fix (F10) |
+| 8.3 Post-Diamond scope (A_n = D_{k-1} class) | **PASS WITH FIX** (F7 revised) |
 | 5.2 Gating | **FAIL for `f1_ef4.py`, `jc_check.py`, `ef_sym.py` as gated certificates** (F8); PASS for `trace_rows.py`, `c4z3.py`, `c4z_derive.py`, `c4z_layout.py` |
 
-**Net status of (JC) at b56a39e.** [proved] given the table, except one unproved input: the (EF-4) slope clause at
+**Net status of (JC) after the merge of 551dc9c / aec8c67 (sec. 8 supersedes the b56a39e reading below where they
+differ).** [proved] given the table. Every input is now proved; the post-Diamond slope clause has two proofs (L27 PCHAIN
+sec. 9, under R28; L23 11.27, given FD-ID, no referee), and the post-Diamond tile part (both member classes) is R25
+PASS. Unrefereed on the path: the post-Diamond SLOPE proofs, FD-ID (R27), LAP Theorem 10.1 step 1 (refereed here, sec.
+8.2: PASS) and (JC) itself (this report). JC 2.52 takes the repaired route to (N1) (sec. 8.1).
+
+**Net status of (JC) at b56a39e (as first written).** [proved] given the table, except one unproved input: the (EF-4) slope clause at
 post-Diamond c = 4 splits. Unrefereed on the path: L24 LAP 14.9 (post-Diamond tile part), FD-ID (L23 11.26; it enters
 through Lemma 10.4), and (JC) itself before this report. Lemma 10.4 is refereed (PASS WITH FIX), but its fixes are not
 yet in LAP. None of my findings breaks a step; every fix is wording, a label, a citation or gating.
@@ -232,8 +241,8 @@ and dev(P) = 0 in LAP 8.8 fails. The L steps do not help (sec. 2.3).
 *Certificate for (SLOPE-PD) as it stands.* `f1_ef4.py` checks Lemma-0 relatedness with **hierarchy slopes**
 (`lattice_rel` on full_world's `al`) at every split it reaches. Its 600 log has 512 junction base states whose tower
 word contains D (post-Diamond splits), all PASS. L24's `ef4chain.py` (1,760 at 1500) checks the tile part only. So
-the post-Diamond slope clause is [cert to 600] (512 splits), no further. (A 1500 rerun of f1_ef4 is reported in sec.
-5 if it finished.)
+the post-Diamond slope clause is [cert to 600] (512 splits), no further. (I started an f1_ef4 run at 1500 and stopped it after the merge:
+L27 and L23 now certify this clause at 1500, sec. 8.4.)
 
 *Unrefereed inputs on the path, complete list.*
 - LAP 14.9 tile part (above);
@@ -335,3 +344,117 @@ at all 3,360 junctions and all 216 centre (A) cases, A owns an edge-adjacent pai
 - F7: split the post-Diamond row into tile / LAT / SLOPE; the open input is the slope clause; complete the
   unrefereed list.
 - F8: gate `f1_ef4.py` (exit code, non-vacuity, post-Diamond witnessed), `jc_check.py` (non-vacuity), `ef_sym.py`.
+
+## 8. Update after the orchestrator's two messages (merge of origin/claude/sleepy-newton-ik980m at aec8c67)
+
+Read at 583852f (my merge of aec8c67, which contains 551dc9c, 0f950e6, 5f646bf, 344b6c5). Changes since b56a39e that touch
+JC's inputs: L24 Lemma 10.4 fixes F1-F5 + G1 + Lemma 10.4a (0f950e6; R25 spot-check PASS, referee_26 sec. 9); LAP
+Theorem 10.3 marked superseded (5f646bf); post-Diamond tile part extended to the big-parent class (5f646bf; R25
+closing check PASS, referee_26 sec. 10); post-Diamond SLOPE proofs in L27 PCHAIN sec. 9 (344b6c5, R28 refereeing) and
+L23 REPORT 11.27 (M73/M75, given FD-ID). Per the orchestrator I cite the two SLOPE proofs with their status and did not
+read them in depth. JC.md itself changed only in 2.52's post-Diamond row (L21, before the merge).
+
+### 8.1 (a) Does JC 2.52 take the repaired route? Yes.
+
+- 2.52 step (2) uses PCHAIN (G') / (D') / (F') at junctions and CEN at the centre. It never cites L24 Theorem 10.3, L21's
+  Ω-form (P) (JC 2.24/2.26), the string-tile clause or the Ω-closure. Its "Not used" list excludes (R1), (Ω),
+  ct_predict, (W2_g) explicitly. So 2.52 is exactly R25's repaired route "(N1) = Thm 10.1 step 1 + PCHAIN + CEN" up to
+  the last step, and F1 (state (FS)/N = 1 as a corollary) is what makes that explicit.
+- **(B-F, c4 > 0) is off the path from JC's side: confirmed.** 2.52 never reads Theorem 10.3's base (B) junction
+  clauses. A junction A of any kind (generic, Ford, Diamond) enters PCHAIN at the face → source passage (W2 10.12 base,
+  A = T1±) and is handled by the same chain (PCHAIN sec. 2 table, row "(T7-F), (B-F, c4 > 0) for Ford A"; R24 item 3).
+  The centre is CEN, which needs no (B-F). Also R25's T2 / Lemma 10.4a ("one-owner ⇒ not a tip") is not consumed by
+  2.52: on the chain route the pole comes from DT1, not from a one-owner hypothesis.
+- **Stale text elsewhere in JC.md** that still routes through Theorem 10.3:
+  - 2.34 "Consequences" (l. 1320): "(P) + (B) ⟹ (FS) ⟹ (N1) [proved, L24 Thm 10.3]" and "JC ⟸ (P) + (B) + (EF-4) + ...";
+  - 2.26 base (B) "By type of A (L24 LAP Thm 10.3, base clause (B) ...)" (l. 1050);
+  - 2.50 A row 5 (l. 2101) lists Theorem 10.3 as an (R2) consumer; that row is an audit of (R2) reads and stays correct,
+    but should note "superseded (LAP 10.4 status note)".
+  None of these is read by 2.52. **F9:** add a one-line pointer at 2.34 "Consequences" and at 2.26 (B): "superseded for
+  the main line by 2.52 (PCHAIN + CEN + LAP Thm 10.1 step 1; LAP 10.4 status note)".
+
+### 8.2 (b) LAP Theorem 10.1 step 1 and the sec. 8.7 N <= 1 argument, refereed as inputs of JC
+
+What JC's consumers take from them.
+- *LAP 8.8 with JC's witness.* The telescope runs over A ⊃ ... ⊃ A' ⊃ P_i with P_i a split child. The levels counted
+  are A down to A'. Above A' each level has a child owning both squares (A' is the deepest such), so no level above A'
+  splits; at A' the split is a same-sign Ford seam end (step (2)). So N_{A→P_i} = 1 follows from 2.52 alone, using only
+  the **"above Y_m"** half of Theorem 10.1 step 1, which is immediate from the definition of Y_m.
+- *DF-N [N13] and (N1) [N14] with P = a unit U* (LAP 8.7's setting). Here the levels between the split and U count too,
+  so the **"below Y_m"** half is needed: no level below the split splits.
+
+Theorem 10.1 step 1, line by line (LAP l. 1152-1157).
+- "Above Y_m one subtile owns both of A's squares, so no level there splits." Correct by the definition of Y_m. If
+  both squares lie in an overlap of two subtiles, two subtiles own both; still not a split. PASS.
+- "Below Y_m each piece owns one square at x, so its squares at x cannot lie in two subtiles." Correct for "two of its
+  squares in two subtiles". The only way a one-square piece could look split is that one square lying in an overlap of
+  two of its subtiles. The parenthesis dismisses this by definition ("an overlap square ... is not a split"). The real
+  reason it cannot arise is sec. 8.7: below a Ford split every piece is Ford or a unit (Annals sec. 4: a Ford circle's
+  parents are Ford circles, units or the line); in a Ford tile T^l the overlap squares E1 ∩ E2, E3 ∩ E4 lie in
+  [1, q-1]^2, and x ∈ ∂T^l because y ∉ T^l, so no overlap square has x as a corner. Below a post-Diamond c = 4 split
+  the pieces are units, which have no subtiles. So the configuration does not occur, and the definitional escape is
+  not needed. PASS, with F10.
+- "So Y_m is the only level that can count, and N = 1 iff Y_m is Ford and x a same-sign seam end." PASS given the
+  counting definition (only same-sign Ford splits count; LAP 8.7/8.8 via FD-SG's ε).
+
+Sec. 8.7's N <= 1 argument (LAP 8.7, paragraph "N_{A→U}(x, y) <= 1 at every seam end").
+- (i) Ford circles have only Ford (incl. unit) or line parents, so A's tower meets at most one maximal Ford run.
+  [cited, Annals sec. 4] PASS. NIT: "Ford or line" should read "Ford, unit or line" (the c = 4 Ford circle has two
+  unit parents; units are Ford circles of the line, so this is wording).
+- (ii) In a Ford tile [0, q]^2, squares at x ∈ ∂T^l lie in two subtiles only at the four seam ends. Lemma 4.1 layout
+  [cited], and the identification of the Def. 9.3 hierarchy's Ford pieces with the sec. 4 layout (FD-ID, L23 11.26,
+  under R27, cited here). PASS given those.
+- (iii) Overlap squares interior: from Lemma 4.1's E-boxes, E1 ∩ E2 = [q2, q1)^2 and E3 ∩ E4 likewise, inside
+  [1, q-1]^2 when q2 >= 1. PASS. (c4z3 encodes the same boxes; R22 checked them.)
+- (iv) At a seam end x is a corner of both subtiles, so each deeper level owns one square at x and cannot split. PASS.
+- Conclusion N <= 1. PASS, given Lemma 4.1 and FD-ID (cited).
+
+**Verdict (b): PASS.** Theorem 10.1 step 1 and the 8.7 argument are sound, given Annals Lemma 4.1 [cited] and FD-ID
+[cited; R27]. **F10:** replace the parenthesis in Theorem 10.1 step 1 by a pointer to 8.7 (ii)-(iii): below the split
+every piece is Ford or a unit and no overlap square touches x ∈ ∂T^l; and fix 8.7 (i)'s "Ford or line" to "Ford, unit or
+line". For JC 2.52's own consumer (LAP 8.8 with P = P_i) only the "above" half is used, and that needs nothing.
+
+### 8.3 The post-Diamond (EF-4) row, revised (replaces F7)
+
+The orchestrator's point: 816 of the 1,760 post-Diamond terminals to 1500 have A_n = the big Diamond parent D_{k-1},
+not a Q copy. Checked against the sources:
+- LAP 14.9 / 14.10 at 5f646bf: two member classes, 24 patterns (12 per class), z3 over k >= 3, k = 2 enumeration; R25's
+  closing check (referee_26 sec. 10): **PASS, proved for all k >= 2** given SHAPE, AFF, L23 11.22, DT1 / DT2(b) and Lemma
+  10.4's frame input (LAP 8.5 G_{D_lo}, FD-ID); one clerical fix (stale `ef4chain_1500.log`).
+- 2.52 step (3) and the table cite the post-Diamond tile part without naming the class. Step (2)'s case list
+  ("Q_n Diamond and A_n Diamond: pole (DT1), then L24 10.4") does include A_n = D_{k-1}: that member is a Diamond at a
+  pole, and Lemma 10.4 applies to any Diamond piece owning both squares at a non-tip two-square vertex. So step (2) is
+  unaffected; only the (EF-4) row's scope wording must name both classes.
+- My sec. 4 statement of (SLOPE-PD) said "A_n a Diamond copy at a pole" and "Q_i ... a level-1 unit piece of the other Q
+  copy". For the big-parent class the partners come from L24's 24-pattern table instead; (SLOPE-PD) must quantify over
+  both classes. As the orchestrator says, L23 11.27 (M75) and PCHAIN sec. 9 now claim it for both (PCHAIN sec. 9:
+  "U is a Q copy in 944 ... and the parent D_{k-1} placement in 816").
+
+**F7 (revised).** Replace 2.52's post-Diamond row by:
+
+| input | where | status | referee |
+|---|---|---|---|
+| (EF-4) tile part at post-Diamond c = 4 splits, both member classes (A_n a Q copy: 944; A_n = D_{k-1}: 816 of 1,760 at 1500) | LAP 14.9-14.10 (5f646bf) | [proved, all k >= 2] given SHAPE, AFF, 11.22, DT1/DT2(b), Lemma 10.4 (FD-ID) | R25 PASS (referee_26 secs. 8, 10); C1 log fix |
+| LAT there | LAP 14.9 | [proved] (units, Λ = Z²) | — (trivial) |
+| SLOPE there, both classes | L27 PCHAIN sec. 9 (344b6c5); L23 REPORT 11.27 (M73, M75) | PCHAIN 9: [proved k <= 26; all k given L24's case constancy (ef4lift, R25 PASS)]; 11.27: [proved given FD-ID] | PCHAIN 9: R28 refereeing; 11.27: none |
+
+and "Status of (JC)": "[proved] given the table; unrefereed inputs: post-Diamond SLOPE (R28 for PCHAIN 9), FD-ID (R27),
+LAP Thm 10.1 step 1 (this report, sec. 8.2)". Remove "one open input". Remove 10.4 and 11.20 from the unrefereed list
+(both refereed; 10.4's fixes now applied, 0f950e6).
+
+**F4 (update).** Lemma 10.4's label: its fixes are applied (0f950e6) and R25's spot-check is PASS (referee_26 sec. 9):
+"[proved given the Diamond piece model and LAP 8.5's transfer (FD-ID)]; R25 PASS". DT1's "given SPLIT" stands.
+
+### 8.4 Certificates after the merge
+
+- My reruns (sec. 5.1) were at b56a39e. None of the L21 scripts cited by 2.52 changed in the merge (`git diff b56a39e
+  583852f -- lines/L21/*.py` is empty), so they stand.
+- `f1_ef4.py` is still the only certificate of the post-Diamond slope clause on hierarchy slopes from L21's side (512
+  splits at 600); L27's `postdiam_chain.py` (1500) and L23's `annals_ef4_pdslope.py` (1500) now certify it at 1500. I did
+  not rerun those (R28 / their referees). F8 (gate f1_ef4) still applies.
+
+### 8.5 Fixes added by this section
+
+- F9: pointers at JC 2.34 "Consequences" and 2.26 (B) to say Theorem 10.3 is superseded on the main line.
+- F10: LAP Theorem 10.1 step 1: cite 8.7 (ii)-(iii) instead of the definitional parenthesis; 8.7 (i) "Ford, unit or line".
+- F7 and F4 revised as above.
