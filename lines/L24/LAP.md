@@ -2358,40 +2358,64 @@ pchain_check. Everything below is the (EF-4) **tile part** (R25 E1); the slope p
 Inputs: AFF (L23 10.12), Def. 7.1/9.3, SHAPE (L23 9.7, re-checked), Lemma 10.4/10.4a, L23 11.22, DT2(b)/DT1 for the
 scope. The slope part is open (11.22).
 
-### 14.10 The all-k lift of post-Diamond (EF-4): case constancy by z3 over k
-Script `ef4lift.py`, logs `ef4lift_300.log`, `ef4lift_1500.log`. This closes the k > 26 gap of 14.9 item 2.
-- *Shape.* In L23's frame every Diamond tile D_m is exactly the odd L1 ball of radius m about its centroid vertex
-  D/2: 52/52 Diamond and c = 4 tiles to 1,500 (gate). This is rotation-invariant, so no frame-orientation input
-  enters. Units are single squares.
-- *Member classes (R25 E4).* Both classes are covered: U a Q copy, and U Q's big Diamond parent D_{k−1}. That gives
-  24 patterns.
-- *Affine data.* For each of the 24 patterns, fitted as a + bk from k = 3, 4 and verified at every k = 3..26: every
-  member's centre (doubled) and radius, the unit squares, x, U's two squares, and both partners' squares. A
-  verified fit is the true affine function, since AFF makes it affine and two points determine it.
-- *z3, for all integers k ≥ 3, per pattern:*
-  - (C1) at x(k), each member's ownership of each of the four squares equals the pattern's bits: U owns s_1, s_2 and
-    the others one each.
-  - (C2) x(k) is the unique common vertex of the three members: ∀ p ≠ x(k), p is not a vertex of all three.
-  - Both are LIA with absolute values: the L1-ball inequalities with affine centres, i.e. SEP's fixed-sign margins in
-    closed form. Unsat of their negations: 24/24 patterns (12 per class).
-- *Partners.* Each partner square is an affine function verified equal to s_i' and edge-adjacent to s_i. The partner
-  object is constant per pattern: the same member (a unit), or the same labelled depth-1 Def. 9.3 unit piece of the
-  same member, placed affinely.
-  - C(S_i) is constant along the chain. This answers R25's concern about rotated T^- pieces.
-    - In L23's model every Def. 9.3 piece is a TRANSLATE of its circle's canonical tile (annals_odo subs carry a
-      translation only).
-    - Lemma 10.4 (DC2) descends pole to pole, lo to lo and hi to hi, through D_{m−1} translates. So the T_1 reached is
-      a translate of the canonical c = 4 tile, with x at its same-named pole, and its unit circles there are fixed.
-    - The chain's two unit circles are fixed.
-  - Recorded constant over k = 3..26 as a check (24/24).
-- *Gates:* shape 52/52; non-vacuity (each claim SAT under k ≥ 3); MUTANT (x shifted by one unit) makes (C1) fail in
-  every pattern. RESULT PASS at 300 and 1,500 (24 patterns).
-- *ef4chain 1,500 status* (`ef4chain_1500.log`, `--expect 1760`): all 20 gates PASS, L27's included. 1,760 post-Diamond
-  terminals: 944 with A_n a Q copy, 816 with A_n the big Diamond parent. Every one is a c = 4 same-sign split with both
-  partners. RESULT PASS.
-- With L23 11.21 (a)–(d), this covers the (EF-4) tile part at every terminal kind on junction chains. The slope part is
-  still open (11.22).
+### 14.10 The all-k lift of post-Diamond (EF-4) tile part: case constancy by z3 over k
+Script `ef4lift.py`, logs `ef4lift_300.log`, `ef4lift_1500.log`. This closes the k > 26 gap of 14.9 item 2. Revised
+after R25 referee_26 sec. 8: big-parent class (c), A1, A2, A3.
 
+- *Shape.* Every Diamond tile D_m is the odd L1 ball of radius m about its centroid vertex D/2. This is **SHAPE
+  (L23 9.7 / 10.12, R14 PASS), cited for all m**. It is also gated here on the 52 Diamond and c = 4 tiles to 1,500. It
+  is rotation-invariant, so no frame orientation enters. Units are single squares.
+- *Member classes (R25 (c)).* Both are covered: U a Q copy, and U Q's big Diamond parent D_{k−1}. That gives 24
+  patterns, keyed by (chain, kind, slot roles, member class, U index, ownership bits).
+- **(A1) Relative frame.** AFF (L23 10.12) says Q's v and a are affine in k. Hence the member centres and depth-1
+  piece squares are affine in k **relative to Q's centroid** cQ = Q.D/2 (an integer point by the shape gate),
+  because the instance offsets and the Def. 7.1/9.3 placements are linear in (v, a). AFF says nothing about Q.D
+  itself.
+  - So every position is recorded relative to cQ: member centres, units, x, s_i, s_i' and the partner squares.
+  - C1–C3 are statements about the configuration up to translation (memberships, equalities and adjacencies of
+    squares), so they hold in the absolute frame iff they hold in the relative one.
+  - Radii are structural: k (Q copy) and k − 1 (big parent).
+- *Fits.* Each relative quantity is fitted as a + bk from k = 3, 4 and verified at every k = 3..26.
+  - For member and piece positions this is the true affine function (AFF; two points determine it).
+  - For x, s_i and s_i' the fits are candidates. C1 + C2 prove that the fitted x(k) is the unique common vertex with
+    the recorded ownership for every k ≥ 3, so s_i and s_i' are then the right squares.
+- *z3, for all integers k ≥ 3, per pattern* (LIA with absolute values; unsat of each negation):
+  - (C1) ownership bits at x(k), for every member and each of the four squares;
+  - (C2) x(k) is the unique common vertex of the three members (∀ p ≠ x(k));
+  - **(C3) (A2: now sent to z3).** The partner OBJECT, a fixed unit member or a fixed-label depth-1 unit piece of a
+    fixed member, is looked up by its label at every k and fitted independently of s_i'. The claim: its square
+    equals s_i'(k); s_i' is edge-adjacent to s_i; s_i ∈ U and s_i' ∉ U; and s_i' lies in the partner's member.
+  - Result: 24/24 patterns for C1, C2 and C3. The partner exists at every k, since every D_m has its four unit pieces
+    (Def. 9.3 / Lemma 4.5), and unit members exist by the instance.
+- **(A3) Constancy of C(S_i).**
+  - *Input:* F4(ii) of Lemma 10.4 (cited: LAP 8.5's G_{D_lo} = g_{k−1}, G_{D_hi} = g_{k−1}(· − (0, 2)) + affine,
+    and FD-ID). The owning piece at a pole of D_m is a TRANSLATE of the canonical D_{m−1} (as L23's model represents
+    every Def. 9.3 piece), with the pole carried to the same-named pole (DC2: lo to lo, hi to hi).
+  - *Period argument.* Let the state at level m be (pole type, the pole squares' positions relative to the piece's
+    centroid). The descent D_m → D_{m−1} applies one k-independent rule to this state: keep the pole type, and
+    translate by the fixed D_lo/D_hi offset. Iterating it k − 1 times from U ends at T_1 with the pole type it
+    started from. The rule acts on the pole type as the identity, and in the worst case (R25's caution) as an
+    involution on {lo, hi}. So the T_1 pole reached, and hence the unit circles of its two pole squares, are periodic
+    in k with period ≤ 2.
+  - The data show C(S_1), C(S_2) constant over k = 3..26, which covers both parities, in every pattern (24/24). A
+    period-≤ 2 function that is constant on both parities is constant. Hence **C(S_i) is constant for all k ≥ 3,
+    given F4(ii)**: the same footing as Lemma 10.4 itself.
+- *Completeness of the pattern list for all k ≥ 3* (R25 8.3). A pattern's key is a tuple of finite labels, and every
+  key is realised at k = 3, 4 (the fits use them). For each instance key (chain, kind, slots), C1/C2 fix the outcome
+  (x, the ownership bits, the member class of U) for every k ≥ 3. So no new pattern appears at larger k.
+- *Gates:* shape 52/52; non-vacuity (each claim SAT under k ≥ 3); mutants detected in every pattern: x shifted by one
+  unit (C1 fails), and the partner shifted by one unit (C3 fails). R25's four C1/C2 mutants (ownership bit, radius + 1,
+  L∞ ball, C2 without p ≠ x) also kill (referee_26 8.2). RESULT PASS at 300 and 1,500.
+- *Chain cross-check:* `ef4chain_1500.log` (`--expect 1760`): all 20 gates PASS, L27's included. 1,760 post-Diamond
+  terminals: 944 with A_n a Q copy, 816 with A_n the big Diamond parent. Every one is a c = 4 same-sign split with both
+  partners.
+
+**Status (per R25 sec. 8, after A1–A3 and the extension).** (EF-4) **tile part** at post-Diamond Ford splits:
+- **[proved for all k ≥ 2]**: k = 2 by enumeration (12 in-scope splits at c = 12, both U a Q copy; U = the c = 4 Ford
+  is 11.21(b)); k ≥ 3 by the above. Given SHAPE, AFF, L23 11.22, DT1/DT2(b), and Lemma 10.4's cited frame inputs
+  (F4(ii): LAP 8.5 G_{D_lo}, FD-ID).
+- With L23 11.21 (a)–(d), this covers the (EF-4) tile part at every terminal kind on junction chains. The slope part
+  is still open (11.22).
 
 ## 11. What fails (smallest counterexamples)
 
