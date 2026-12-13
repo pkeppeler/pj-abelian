@@ -10,14 +10,14 @@ finite certificate can rule out a formula that starts agreeing after the data en
 
 | class | rules out (certified) | does NOT rule out | certificate |
 |---|---|---|---|
-| K1 floor(aW + b) | every real a, b on [W0, 3002] for W0 <= 2943 (balanced-word violation) | a Beatty formula valid only beyond the data | check_k1k2k4k8.py, certs/k1k2k4k8.json |
-| K2 floor(a_r W + b_r), r = W mod m | every m <= 60, slopes may depend on r, on [W0, 3800], W0 <= 1948 | m > 60 | same |
+| K1 floor(aW + b) | every real a, b on [W0, 3800] for W0 <= 3794 (balanced-word violation) | a Beatty formula valid only beyond the data | check_k1k2k4k8.py, certs/k1k2k4k8.json |
+| K2 floor(a_r W + b_r), r = W mod m | every m <= 60, slopes may depend on r, on [W0, 3800] for every W0 <= 2814 | m > 60 | same |
 | K3 floor(polynomial deg <= 4), floor(aW + b + g/W) | all real coefficients, on all W and on each parity class (from W0 ~ 2600-2990) | degree >= 5; other algebraic families | check_k3.py, k3lib.py, certs/k3.json |
 | K4 c - floor(hW + b) P-periodic (h exact) | every P <= 1000 except P = 982, every real b (exact h enclosure) | P = 982 (no violating pair even with W = 4779..4830, 19200, 24000); P > 1000 | check_k1k2k4k8.py |
 | K5 linear recurrence, constant coefficients | order <= 1500 on [1, 3800] (Hankel nonsingular mod 2^31 - 1); every order [proved, given c/W -> h] | - (all orders out, conditional on c/W -> h) | check_k5.py |
 | K6 k-automatic / k-regular correction, k = 2, 3 | for every b: 2-kernel of c - floor(hW + b) >= 200, 3-kernel >= 113; c not 2-regular with rank < 63, not 3-regular with rank < 45 | larger automata; other bases | check_k6.py [W0] [base] |
-| K7, internal circle, frequency t = a h + b beta, abs(a) + abs(b) <= 3 | windows with < 47 arcs per class (every b, s, parity or not), [200, 3002] | more arcs; other t | check_k7_1d.py |
-| K7, internal 2-torus ({hL}, {beta L}, W mod 2) | partitions into < 28 convex pieces (exact Q(tau) orientations) | >= 28 pieces. **Disfavoured** [measured, pre-registered]: T4 FAIL, K7-3b' FAIL (near-return disagreement 0.0615 on unseen W) | check_k7_2d.py, certs/k7_2d_blocking.json, NOTES.md |
+| K7, internal circle, frequency t = a h + b beta, abs(a) + abs(b) <= 3 | windows with < 57 arcs per class (every b, s, parity or not), on [200, 3800] | more arcs; other t | check_k7_1d.py |
+| K7, internal 2-torus ({hL}, {beta L}, W mod 2) | partitions into < 28 convex pieces (exact Q(tau) orientations), on [200, 3800] | >= 28 pieces. **Disfavoured** [measured, pre-registered]: T4 FAIL, K7-3b' FAIL (near-return disagreement 0.0615 on unseen W) | check_k7_2d.py, certs/k7_2d_blocking.json, NOTES.md |
 | K7, substitutive / self-similar with inflation tau or 1/lambda | all [cited, WALLS F4: not algebraic integers; Meyer] | self-similarity under the unit eps = 470.9 of Q(tau) (untestable at W <= 3800) | check_field_pari.py |
 | K8 u(W) = c(W) - c(W-1) = F(u(W-1..W-r), W mod m) | memory r <= 142 (m = 1, 2), r <= 79 (all m <= 12); every r [proved, given c/W -> h] | - (all out, conditional) | check_k1k2k4k8.py |
 | K8 on absolute values F(c(W-1..W-r), W mod m) | r = 1 only | r >= 2: degenerate class (inputs never repeat, a lookup table fits); no content | - |
