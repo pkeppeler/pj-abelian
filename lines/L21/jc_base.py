@@ -45,6 +45,17 @@ def main():
             posn = "end tile (j = 1 or n-1)" if j in (1, n1 - 1) else ("middle" if 2 <= j <= n1 - 2 else "?")
             st[("Y = A: one string tile owns both squares", same, "c_i", ">1" if C1[0] > 1 else "1", "position", posn if same else "-")] += 1
             st[("string length n", n1, "j", j1 if same else (j1, j2))] += 1
+            # N = A + u: its squares s_B, s_C moved to the canonical frame (minus u), direction -u
+            u = qA.nb[k][0]
+            kb = [kk for kk in range(6) if qA.nb[kk][0] == gk(-1, u)]
+            if len(kb) == 1:
+                sN = [gs(s, u) for s in other]
+                pN = [ct_predict(quads, units, get, qA, kb[0], s_) for s_ in sN]
+                if all(pN):
+                    sameN = pN[0][1] == pN[1][1] and pN[0][3] == pN[1][3]
+                    st[("N's squares s_B, s_C in ONE string tile of N", sameN, "A's squares in one tile", same)] += 1
+                else:
+                    st[("N prediction None", tuple(p_ is None for p_ in pN))] += 1
             if not same and len(ex) < 6: ex.append((q.C, x, A["C"], preds))
     out = ["jc_base.py: K = %d, generic C0, T0 junctions, Y = A" % K] + ["  %s %s" % (k, v) for k, v in sorted(st.items(), key=str)]
     out += ["  note: %s" % (e,) for e in ex]

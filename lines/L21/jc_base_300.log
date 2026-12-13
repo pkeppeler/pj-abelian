@@ -1,4 +1,5 @@
 jc_base.py: K = 300, generic C0, T0 junctions, Y = A
+  ("N's squares s_B, s_C in ONE string tile of N", True, "A's squares in one tile", True) 496
   ('A not generic', 'FD') 656
   ('Y = A: one string tile owns both squares', True, 'c_i', '>1', 'position', 'end tile (j = 1 or n-1)') 472
   ('Y = A: one string tile owns both squares', True, 'c_i', '>1', 'position', 'middle') 24

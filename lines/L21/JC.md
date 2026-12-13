@@ -854,3 +854,24 @@ String lengths n run from 2 to 7.
 - The natural link: x is where the B|C seam of X meets ∂A. A joint of A's string at x would make x a seam end of A's
   own world at the same vertex. Whether the two seam systems (X's level-1 seams and A's string joints) can share a
   boundary vertex is the precise positional question.
+
+**Addendum (same script): the neighbour's side** [cert c <= 300]. In A's world let N = A + u be the tile owning B's and
+C's squares at x (W2). Using `ct_predict` in direction -u, N's two squares at x also lie in **one** string tile of N:
+496/496, at every base case where A's two squares lie in one tile of A.
+
+So at the base, the C_i-level tiling of A's world has exactly **two** tiles at x: U ⊂ A owning A's two squares, and
+V ⊂ N owning the other two. x lies in the relative interior of the edge U|V, not at a vertex of the C_i tiling.
+(F1) at the base is therefore equivalent to:
+
+> (F1-base) A k = 3 junction x of a generic X, with A generic, is not a vertex of the parent-level (C_i) tiling of
+> A's world. It is interior to an edge of that tiling.
+
+The descent then repeats inside U, whose own world is the C_i tiling, where x is again a two-tile point (U vs V).
+At every generic level the same "edge-interior, not vertex" property is what keeps the two squares together
+(sec. 2.22). At the Ford level the edge-interior point is a same-sign seam end E2/E4 of the Ford tile, and the split
+happens there.
+
+**Open.** Why a k = 3 junction of X (where the B|C seam meets ∂A) never lands on a vertex of A's world's C_i tiling.
+Note that x **is** a vertex of X's own level-1 tiling (three subtiles meet there). So the claim is that the B|C seam
+end does not continue into A's world as a C_i-tiling vertex. The B|C split is invisible in A's world, consistent with
+BOUNDARY.md sec. 3 (s_B and s_C belong to one neighbour tile N there).
