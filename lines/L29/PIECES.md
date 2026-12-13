@@ -76,6 +76,53 @@ the largest such set is nonempty; and G - 1_A >= U* because G - 1_A is admissibl
 piece solution reaches U* exactly, and its cost (rounds, cells lowered) measures how far the piece system is from
 exact. Implementation: `peel.c`.
 
+## 1b. The chain behind "the grid is exact", with hypotheses (for referees)
+
+Setting throughout:
+* Finite grid, sink outside, Lap = sum of the 4 neighbours - 4 x centre (sink = 0).
+* "Admissible" means integer-valued with Lap <= 3 on every grid cell.
+* U* is the least admissible function. It exists and is admissible: the admissible set is nonempty (the function 0
+  has Lap 0) and closed under min.
+
+| statement | hypotheses | conclusion | used where |
+|---|---|---|---|
+| Lemma 2 | G admissible (any G, any origin) | G >= U* | every run |
+| Theorem 4 (a), (b) | the system (versions with domains, free cells, every cell covered); theta <= theta* for (a) | (a) Phi(theta) <= theta*; (b) Phi(theta) = theta iff G_theta admissible | the solvers' stopping rule |
+| Theorem 4 (end point) | start theta0 <= theta*; A nonempty | iteration stops, exactly at theta* | identifying the output as THE least solution |
+| Lemma 7 | G admissible (G >= U* then follows from Lemma 2) | repeated peeling (Dhar burning on Lap G) ends at U*; each step stays admissible | the final grid |
+| Theorem 3 | U* known (diagnostic only) | G(theta*) = U* iff the criterion holds | predicting where a run will be exact |
+
+The chain for "the final grid is U*":
+1. The solver stops only when no cell violates Lap <= 3.
+   - This is the stopping test of lsys/lsys2/lsys3/lsys4, which is Theorem 4 (b).
+   - So the stopped G is admissible.
+   - This needs no hypothesis on the start: whatever the start, a run that stops has produced an admissible G.
+2. Lemma 2: G >= U*.
+3. Lemma 7: peeling G ends at U*.
+   - `peel.c` re-checks Lap G <= 3 before every round and aborts if it fails, so the hypothesis is checked by the
+     program, not assumed.
+4. Independently of the proofs, every [cert] run compares the final grid with a verified identity cell by cell.
+   - The identities come from brute force at W <= 600 and from L1's files at 3001 and 4800, which are verified by the
+     burning test.
+   - This comparison is the certificate. The chain above explains why it had to succeed.
+
+So exactness of the final grid needs only termination. The lower-bound start (u_R proved, V measured) is needed only
+for the stronger claim that the pre-peel output IS theta* (Theorem 4's end point). That is what "97.7% of sub-patch
+cells from the piece system" refers to.
+
+Script and log per [cert]:
+
+| claim | script | log |
+|---|---|---|
+| W = 600 exact least solution, 29/29 | `exp_cont.py 600 --K 2 --deltas 3 --solve 3 --kernel lsys3` | `results/cont_runs_new.jsonl`; clean-copy rerun in RERUN.md |
+| W = 600 start independence | same, `--start V` vs default | `results/cont_runs_new.jsonl` (last W = 600 rows) |
+| W = 600 / 300 delta and block tables | `exp_cont.py` (criterion mode) | PIECES.md sec. 3 tables (stdout; rerun per RERUN.md) |
+| W = 4800 least solution, 51127 cells over, peel exact, 471/563 | `exp_cont.py 4800 ... --kernel lsys4 --disk --skipcrit --start V` | `results/cont_runs_new.jsonl` (W = 4800 row) |
+| W = 4800 criterion tables | `crit_stream.py 4800 ...` | `results/crit_stream_4800.jsonl`, `results/crit_stream_catW.jsonl` |
+| dilation certificate | `cert_dilate.py 600` | `results/cert_dilate_600.txt` |
+| corner fills, upward fills | `corner_fill.py`, `corner_leak.py`, `up_fill.py` | `results/corner_up_3001.jsonl` (3001); W = 600 lines in PIECES.md sec. 3b |
+| binding cells | `binding.py`, `binddist.py` | `results/binding_*.jsonl`, `results/binddist_*.jsonl` |
+
 ## 2. Oracle geometry: domains from the true patches (`exp_oracle.py`, `cert_dilate.py`)
 
 Pieces = same-Hessian patches of the segmentation of U* grouped by proximity (`catalog.group_pieces`). Domain = union

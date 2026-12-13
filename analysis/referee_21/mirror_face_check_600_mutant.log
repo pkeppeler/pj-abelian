@@ -1,0 +1,7 @@
+   ('annals', 'every T0 junction is rho of exactly one filtered face', True) 420
+   ('annals', 'filtered face rho is a T0 junction', False) 3360
+   ('annals', 'filtered face rho is a T0 junction', True) 1680
+   ('mirror', 'every T0 junction is rho of exactly one filtered face', True) 420
+   ('mirror', 'filtered face rho is a T0 junction', False) 3360
+   ('mirror', 'filtered face rho is a T0 junction', True) 1680
+RESULT FAIL

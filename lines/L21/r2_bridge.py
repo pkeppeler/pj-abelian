@@ -212,7 +212,7 @@ for q in sorted(quads.values(), key=lambda q: q.C[0]):
                     hz = "H_Z fails: Z = T1+ placement, a square at x in its Q4- part" if any(z in q4 for z in zsq) else "H_Z holds (Z = T1+ placement, squares at x in the tilde part)"
                 else: hz = "H_Z holds (Z = %s placement)" % m
                 break
-        st[("H_Z", r2rot[:13], "frame %s" % ("Y" if tC != tX else "X"), hz[:8] if hz != "?" else "Z not a single piece placement")] += 1
+        st[("H_Z", r2rot[:13], "frame %s" % ("Y" if tC != tX else "X"), hz if hz != "?" else "Z not a single piece placement")] += 1
         st[("HIER successor", r2rot[:13], "two-square source %s" % (two_role[0] if two_role else "?"), hres)] += 1
         for m, c in pairs.items():
             nsq = sum(1 for s__ in atx if cown[s__] == m)
