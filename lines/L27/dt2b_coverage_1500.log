@@ -47,4 +47,7 @@
 NEG control bites at odd s: True
 GATE every chain terminal: True 12304 / 12304
 GATE every sub nesting into a T_Q copy (and some occur): True 18832 other 0
+INFO all 4 classes x 6 faces witnessed (holds at K = 1500, not at 600): True
+GATE no other class of non-terminal Q (only Annals/mirror, 0 or 1 unit parent): True
+GATE all 4 classes and all 6 faces witnessed: True
 RESULT PASS

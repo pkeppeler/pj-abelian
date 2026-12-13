@@ -5,6 +5,7 @@
    ('A kind', 'g', 'Y_D depth below A', 3) 32
    ('A kind', 'g', 'Y_D depth below A', None) 6896
    ('A_j is a tower piece', True) 24816
+   ('DESCENT below Diamond A_n: Diamonds then c=4 Ford, same-sign split', True) 1760
    ('DIAMOND-centred terminal, A_n = Ford c=4', 'T4', 's%2', 1, 'split', 'same-sign') 128
    ('DIAMOND-centred terminal, A_n = Ford c=4', 'T5', 's%2', 0, 'split', 'same-sign') 1584
    ('FORD split signs same', True) 8832
@@ -162,4 +163,9 @@ GATE Y_D always reached True
 GATE no even-s T4 / overlap-adjacent row (and rows witnessed) True
 GATE tower walk: A_j always a tower piece True
 GATE Diamond-centred terminals with A_n = c4 Ford: witnessed, all split same-sign (11.21(b)) True
+GATE N1 exactly one member holds both A-squares (all, witnessed) True
+GATE N2 A_j+1 inside A_j (all, witnessed) True
+GATE N3 members own the four squares at x once each (all, witnessed) True
+GATE N4 first strict step: A_j+1 is a Def 9.3 piece of A_j (all, witnessed) True
+GATE descent below every Diamond A_n: Diamonds then a same-sign c = 4 split (witnessed) True
 RESULT PASS

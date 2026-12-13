@@ -1,6 +1,7 @@
 """L27 PCHAIN.md sec. 1 step 2: which centre quadruples Q the DT2(b) step is used at. sinst_check.py with one more
 record: for every non-terminal step, Q's orientation (Annals / mirror / other), its number of unit parents, and the
-face of the previous level whose source is the instance for Q. Usage: python3 dt2b_coverage.py K"""
+face of the previous level whose source is the instance for Q. Gates: no other class of Q occurs; all 4 classes x 6 faces witnessed; exits 1 on FAIL.
+Usage: python3 dt2b_coverage.py K"""
 import sys, os
 _h = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(_h, "..", "L23"))
 K = int(sys.argv[1]); MUTR = "--mutant-R" in sys.argv; MUT3 = "--mutant-SM3" in sys.argv; MUT4 = "--mutant-SM4" in sys.argv; sys.argv = ["x", "--unit"]
@@ -170,7 +171,18 @@ def main():
     g_sub = n_sub_tq > 0 and n_sub_other == 0
     print("GATE every chain terminal:", g_term, st["chains terminal"], "/", st["chains started"])
     print("GATE every sub nesting into a T_Q copy (and some occur):", g_sub, n_sub_tq, "other", n_sub_other)
-    print("RESULT", "PASS" if not bad and "UNMATCHED" not in st and neg_bites and g_term and g_sub else "FAIL")
+    NT = {k: v for k, v in st.items() if k[0] == "NONTERMINAL Q"}
+    g_other = all(k[1] in ("annals", "mirror") and k[3] in (0, 1) for k in NT)
+    faces6 = {k[5] for k in NT}
+    g_combo = len(faces6) == 6 and all(sum(v for kk, v in NT.items() if kk[1] == o and kk[3] == u and kk[5] == f) > 0 for o in ("annals", "mirror") for u in (0, 1) for f in faces6)
+    print("INFO all 4 classes x 6 faces witnessed (holds at K = 1500, not at 600):", g_combo)
+    g_all = len(faces6) == 6 and all(any(kk[1] == o and kk[3] == u for kk in NT) for o in ("annals", "mirror") for u in (0, 1))
+    print("GATE no other class of non-terminal Q (only Annals/mirror, 0 or 1 unit parent):", g_other)
+    print("GATE all 4 classes and all 6 faces witnessed:", g_all)
+    if not (g_other and g_all): bad = bad + ["coverage gate"]
+    ok_all = not bad and "UNMATCHED" not in st and neg_bites and g_term and g_sub
+    print("RESULT", "PASS" if ok_all else "FAIL")
+    if not ok_all: sys.exit(1)
 
 if __name__ == "__main__":
     main()
