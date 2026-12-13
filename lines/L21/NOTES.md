@@ -64,3 +64,10 @@ outside the repo (not committed).
 - Route B: R3 (lower bound at k >= 2) + web lower bound + Mass Lemma ⟹ Lap g_C = P_C exactly ⟹ R2. Mass Lemma
   (sum over a period of the pattern = 1) proved via Euler's formula for the subtile decomposition (junction count
   Σ_W (k - 2) = n - 2), from cited Lemma 7.3 inputs and P1. [cert] mass_check.py to 1500 (running).
+
+### K3 (junction lower bound), see `K3.md`
+- (*) reduced to two cert sub-claims; k = 3 points located (internal triple points of the T̃ triangulation); the bound
+  reduced to a single ghost gap Δ = 1 - Lap.
+- Independent check of L24's F and (J) to c <= 600, depth 3: PASS, no disagreement; no k >= 4 point off the centre.
+- Task 2 (route avoiding L24's induction): k = 3 points are ordinary seam points of the two-square subtile's own
+  tiling; Δ is a transported second difference. Pushing further needs (S2)-type boundary-junction data: stopped.
