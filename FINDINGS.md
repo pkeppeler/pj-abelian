@@ -4,6 +4,60 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:22Z (L23 bf3f212, merged): Annals Lemma 10.2 reported false, Lemma 10.3's proof reported invalid
+
+L23's milestone 1 (`lines/L23/`), unrefereed.
+
+**Third implementation.** It runs the Annals secs. 9-10 construction literally: Def. 9.2 tile odometers glued from
+subodometers, then the Lemma 10.1 gluing.
+- The statement of Lemma 10.3 holds for all 4024 circles with c <= 1500.
+- So do the web remark (Lap = 1 on the tile boundary), Lap <= 1, period sum 1, a_i0 = A_C v_i0, Lemma 9.6
+  compatibility and Lemma 7.2 integrality.
+- It agrees with gtiles on every circle.
+- So the pattern is now matched by a construction from the paper's own definitions up to 1500, not only 600.
+
+**k <= 1 rule [proved]** from Def. 9.2. The degenerate-subtile convention is moot: degenerate footprints lie on dT_0.
+
+**Lemma 10.2 false as stated** (right/subtile-lattice half: "Lap h(x) = 0 if a square at x is uncovered").
+- 10,376 counterexamples to c <= 300, under both readings of "contained".
+- Smallest: the diamond c = 12, at a corner of dT_0. The lemma predicts 0, and Lap g = 1 there (L23 checked it by hand).
+- Interior example: c = 28.
+- What survives in every test: the left-lattice case (Lap = 1 on the web), and the "1" half (a pair covering all four
+  squares gives Lap = 1).
+
+**Published proof of Lemma 10.3 invalid in three of four cases.**
+- (a) k = 2 with two same-sign subtiles, which are not subtile-lattice adjacent (c = 52).
+- (b) k = 3, where 272 of 1152 points (c <= 300) have no subtile-lattice adjacent covering pair (c = 28).
+- (c) k = 2 on dT_1^+ ∩ dT_1^-, where the double-decomposition pair does not cover all four squares (c = 33).
+
+**Errata.**
+- The sec. 5 base a-vectors are misprinted (they violate Lemma 5.1(d) already at c = 4).
+- In Def. 9.2 the unit odometer value should be Im(z), not Im(z)/2.
+- v(C, C') is defined only up to sign.
+
+**Consequence, if confirmed.**
+- For general circles, the existence half of the Annals main theorem, Lap g_C <= 1 (our (a1), used by the UPPER
+  bound), rests on a broken proof.
+- So does the Laplacian pattern our (a2) proof uses (Lemma A needs Lap >= 3 - k - 1[cent]).
+- Both statements are [cert] for c <= 1500.
+
+Orchestrator reruns from a clean archive:
+- `annals_odo.py 600 --compare-gtiles`: identical, PASS.
+- `annals_web.py 300`: identical apart from timing, "LEMMA 10.2 AS STATED: FALSE, 10376 counterexamples".
+- I read Lemma 10.2's statement and the proof of Lemma 10.3 in the Annals text. The proof does apply the "0" half of
+  Lemma 10.2 in the k = 3 and k = 2 cases as L23 says. I have not checked the adjacency definitions myself; referee 10
+  will.
+
+Also merged-check: L21 P1 certificates rerun to c <= 1500 from a clean archive, both identical (`p1_check.py`,
+`p1_check_ref8.py`).
+
+Actions:
+- Referee 10 audits L23 (definitions, both readings, hand checks of the smallest examples, own implementation).
+- L24 repairs Lemma 10.3. Order: a corrected 10.2, then Lap <= 1 for (a1), then Lap >= the rule for (a2), then the
+  equality.
+- Librarian: is there any proof of existence independent of Annals secs. 9-10?
+- PROOF.md and citations_hardening carry the caveat.
+
 ## 2026-12-13 16:17Z (L21 03c3436, merged): single tiles done, G1-G5 for every single-tile cluster (unrefereed)
 
 L21's milestone 1 (`lines/L21/P1_single_tiles.md`).

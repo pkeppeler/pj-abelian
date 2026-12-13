@@ -40,8 +40,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
 | L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1 DONE (03c3436 merged): abs(X)<=2 for single tiles proved (general via Annals Lemma 7.3 proof claims; Ford/diamond via shape lemmas), cert c<=1500 two implementations; under audit by R9. Now on P2 |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | finite-type route for chain layouts (kill criterion: type count grows) |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | line-check of Annals Lemma 7.3, Thm 7.4, secs. 8-9, Lemma 10.1-10.3 |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M1 (bf3f212 merged): Lemma 10.3 statement cert c<=1500 (literal secs. 9-10 construction); its published proof invalid in 3 of 4 cases; Lemma 10.2 R/S half false (c=12); errata in sec. 5, Def 9.2. Under audit by R10. Next: web remark, Lemma 10.1, Lemma 7.3 |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | auditing L21 P1 (abs(X)<=2, single-tile G5) |
+| R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | auditing L23 M1 (Lemma 10.2 false? Lemma 10.3 proof invalid?) |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | repair of Annals Lemma 10.3: R1 corrected 10.2, R2 Lap<=1 (a1), R3 Lap>=rule (a2), R4 equality |
 
 ---
 
@@ -394,3 +396,12 @@ counterexample). Machine-check each claim on real tiles to c <= 1500 wherever it
 All three: test every candidate lemma on real tiles before proving it (lines/L20/gtiles.py and
 analysis/referee_8/ref8_tiles.py; the two implementations share no code). Mark each claim [proved], [cert] or
 [cited]. Report the smallest counterexample to anything that fails. Edit only lines/L2x/.
+
+## L24: repair of Annals Lemma 10.3  (branch `claude/line-L24-lap`, full network)
+
+Why: L23 (bf3f212) reports that Annals Lemma 10.2 is false as stated (R/S half; smallest counterexample the diamond
+c = 12) and that the published proof of Lemma 10.3 fails in three of its four cases, while the statement holds for
+c <= 1500. For general circles, (a1) (Lap g_C <= 1, upper bound) and the deficit bound of Lemma A (lower bound) rest on
+Lemma 10.3. Referee 10 audits L23 in parallel.
+Task, in order: (R1) a correct replacement for Lemma 10.2, starting from L23's "Lemma 10.2*"; (R2) Lap g_C <= 1 at
+every k >= 2 interior point, for every circle; (R3) Lap g_C >= 3 - k - 1[cent] there; (R4) the full equality.
