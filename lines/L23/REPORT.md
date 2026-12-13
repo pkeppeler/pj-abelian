@@ -1100,6 +1100,32 @@ of Def. 9.1):
 - **Status:** row 15 goes back from "PROVED pending R14" to BLOCKING, narrowly: Diamond unit-unit compatibility, plus
   the T6 layout for generic 9.6. Everything else in row 15 stands.
 
+**Note for the Lemma 10.3 chain statements (L27 CH/CC, L21 JC, L26 cmp_ch2) [added M16].**
+- Those statements need "the tower piece at x and the piece across are LEFT-lattice adjacent".
+- 9.6's S-part conclusion is weaker: a trichotomy (L, or S in either direction).
+- What is proved symbolically (sec. 9.3, generic circles, both the centroid and the slope half) is WHICH relation holds
+  for each of the 18 figure pairs:
+  - LEFT-lattice: (R_1^0, T_1^-), (R_1^1, T_1^-), (R_1^2, T_1^+), (R_1^3, T_1^+), (R_2^0, T_2^-), (R_2^2, T_2^+), with
+    P = C2, C3, C2, C3, C3, C3;
+  - S (one direction, stated per pair in the log): the other 12.
+- So L holds exactly for those six (tower subtile, boundary placement) pairs, and the chain statements can use L only
+  when their pair is one of them. For the other pairs only S is available.
+- At Diamond circles (sec. 10.12) the per-pattern relation is also determined: S for 20 patterns, L for 4, L* of one
+  unit circle for 4.
+- Reusable code: `annals_96sym.py`, which has the vector tables v[(i,j)], a[(i,j)] in the {v21, v32} basis and the
+  relation tests (L/R/S on centroid AND slope offsets), reads the figure from `fig_tile4_adjacency.txt`, and imports
+  `annals_tiles73.py` and `annals_odo.py`. Also `annals_strings_sym.py` (same style, 8.1/9.7 offsets), and for Diamonds
+  `annals_96diamond.py`.
+
+**Generic 9.6, precisely [M16].**
+- [proved]: the symbolic identities for the 12 placements R_s^t (S-adjacent to h0) and the 18 figure T-R pairs.
+- [cited, proof-read]: completeness of the pair list, which is Lemma 7.3's T6. Also [cert] by `annals_fig.py`: the
+  figure equals the real layout for every generic circle to 1500.
+- Corner-only contacts would not be covered by T6, but they are irrelevant for otileR (sec. 10.10) and do not occur at
+  generic circles to 1500.
+- So generic 9.6, as otileR uses it, is **proved given the cited T6**, the same footing as the other cited Annals
+  lemmas.
+
 ### 10.11 M14: R14's fixes written in (R14-5, R14-7, and 10.9 for c_i > 1); R14-2/3/4/8 are in 10.7-10.8
 - **R14-5: left-lattice adjacency for unit odometers [proved]** (`annals_unitL.py`, log `annals_unitL.log`).
   - Annals' definition (l.1855) needs a proper quadruple.
@@ -1178,6 +1204,22 @@ Steps:
   - 12 are borderline (margin 4) with an axis-aligned offset (|Δ| <= 1 on one axis, constant). Then the facing tips
     are 3 or more apart, so the pieces don't meet.
   - 4 have index projections separated by >= 2, the gap affine and non-decreasing.
+
+**Reachability (does otileR's induction use these pairs?) [argument].** Yes, at least for 2 of the 4 patterns per
+chain.
+- The NOREL patterns are the S-placements of the unit parent in slot P2 at s = 1, 3, and in slot P3 at s = 0, 2.
+- s = 0 is R_i^+ and s = 3 is R_i^-, since i^3 (v + iv)/2 = (v - iv)/2. So (P3, s = 0) and (P2, s = 3) are exactly the
+  pairs (h_{R_i^±}, h0) whose compatibility Lemma 9.8's proof takes from "inductive application of otileR to the
+  sublattice adjacency of h_{R^±} to h0", when C0 is a Diamond and C_i a unit parent.
+- 9.8 at a Diamond C0 is invoked whenever otileR's induction from a larger circle reaches an L-adjacent pair of Diamond
+  pieces (e.g. the L figure pairs with a Diamond T_1^±).
+- The s = 1, 2 placements arise in otileR's own S-part recursion. Not traced numerically.
+- So the gap was genuinely needed, and the computation below is not just a robustness check.
+
+**Label.** [proved] for all k. The argument is symbolic in k where it matters (AFF: affine formula plus step invariance,
+sympy). The finite checks at k = 2..26 lift to all k by affinity (an affine quantity equal at 2 values is constant;
+pigeonhole for REL) and by the affine separation margins (SEP). It is not merely [cert] in range. The SHAPE input (tiles
+are odd-L1 balls) uses the sec. 9.7 diamond identification for all k.
 
 **Consequence.** At every Diamond circle, every Lemma 9.6 pair either satisfies the conclusion (L, L* of one circle,
 or S), or is one of the 4 unit-unit edge pairs, which are compatible. The two c = 4 Ford circles are explicit finite
