@@ -46,6 +46,10 @@ proving them symbolically in k.
 
 **Reruns from a clean copy:** IDENTICAL for L27 endpoint_check 1500, L21 jc_struct 300, jc_gcoh 150, jc_bse 150 and
 jc_seam 200. The last three exit 1 by design: their FAIL is the finding.
+Long reruns, also from a clean copy, all IDENTICAL apart from timing lines:
+- L24 sginherit 1500 (675 s);
+- L25 lemma96 1500 (9 min): 9.6D generic + Diamond PASS, Ford FAIL, as L25 reported;
+- L25 k2proof 1500 (113 s): PASS.
 
 **Open list for Lemma 10.3:** (U') [L25], (N0) [L27], (DF) in K2 [L25; K2 uses 9.6, cert], (E_L21) for JC [L21]. R13
 is auditing the analytic half.
