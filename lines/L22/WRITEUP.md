@@ -226,7 +226,7 @@ parabolic runs.
 | fact | where | status |
 |---|---|---|
 | Def. 7.1 (T_0 = the union of the T_i^±, centroid offsets) | all tiles, sub-pieces, owners | [cited]; implemented independently twice |
-| Lemma 10.3 (Lap = 3 - k - 1[centre] for k >= 2) | the N1 normalisation lemma (d along an arc); d in N2 | [cited] (L23 is line-checking it); [cert] to c <= 600 against integer odometers (L20, referee 8) |
+| Lemma 10.3 (Lap = 3 - k - 1[centre] for k >= 2) | N1 normalisation lemma (uses the equality, both directions); G4 per N2 type (d <= 1 uses the Lap >= rule only); NOT used by the reduction lemma (sec. 3 only needs that both sides use the same ambient Lap) | [cited; statement cert c <= 1500; published proof under audit (L23, referee 10)] |
 | sec. 9 subodometer restriction (k <= 1 rule; ambient Lap = the copy's own pattern on int T^j) | d_j in the reduction lemma | [cited]; [cert] by stepA.py at every vertex to c <= 1500 |
 | Lemma 7.3 T1, T6 and its proof (via referee 8's single-tile G4, and G5 up to \|X\| = 2) | consequence of the reduction lemma | [cited] |
 
