@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:36Z (L21 f201bf4, R27 dced18a merged at 34b3589)
+
+- **Second post-Diamond SLOPE proof, L23 11.27, by the FD-ID route: PASS WITH FIX (R27 referee_28 sec. 8).** R27 did not read L27's proof.
+  - Lemma L1 checks out exactly, in R27's own code.
+  - The lift is sound and takes from case constancy exactly what the tile part proves.
+  - The noH mutant fails half of every row, so FD-ID's harmonic quadratic carries real weight.
+  - The coverage key was not injective by construction (FIX 8). With a geometric key, the 600 cases match the 600 geometries one to one at c <= 1500.
+  - So the post-Diamond SLOPE now has two independently refereed proofs, by different mechanisms (L27 tau + formal forest; L23 FD-ID closed form).
+- **JC fixes applied (L21 JC 2.54).**
+  - Corollary 2.54.1 gives (FS)/N = 1 at all JC points. PROOFMAP N14 cites it in place of Theorem 10.3.
+  - The gates on f1_ef4, jc_check and ef_sym now catch all of R26's mutants.
+  - Unambiguous ownership at junctions stays [cert], checked to 600 with R26's script. It is not proved, and L21 says so.
+
 ## 2026-12-13 23:35Z (R28 034a554 merged)
 
 - **Post-Diamond SLOPE: [proved for all k >= 2], with citation-level fixes (R28 addendum, referee_29 sec. 8).** R28 checked the current head against the primary sources (5f646bf, 9f4d1da, fad36a2, 7518eda, 93635a7) and confirmed that ef4lift covers both classes with 24 patterns. That reduces its F1 to a citation fix.
