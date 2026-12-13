@@ -18,7 +18,7 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
 | W | Lap g_C = 1 on the web | [proved] given (M) | LAP 2 |
 | K2 | Lap g_C = 1 at k = 2 points (not the centre) | [proved] given chain existence K2 | LAP 2 |
 | LB | Lap g_C >= 0 at the junctions (k = 3) and the c4 = 0 centre | [proved] given (JC), SG(C' < C), FD-SG | LAP 8.8 |
-| SG | SG(C) on generic tiles (I2), both clauses | [proved] given CH(C), SG(C' < C): L26 Prop. SG-CH | L26 COMPARE.md 9, 11 |
+| SG | SG(C) on generic tiles (I2), both clauses | [proved] given CH(C), SG(C' < C): L26 Prop. SG-CH (not yet refereed; R13) | L26 COMPARE.md 9, 11 |
 | no k >= 4 | generic tiles have no k >= 4 point | [proved] L21 Lemma 4T (refereed R12) | K3.md 1.1 |
 | CNT | Σ_period P_C = 1 | [proved] L21 Mass Lemma | R2_upper.md 4 |
 | sum | Σ_period Lap g_C = 1 | [proved] from Lemma 10.1 | LAP 5 |
