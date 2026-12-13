@@ -28,3 +28,13 @@ c4p_series.py: K = 600
   ('junction', 'A slot', 3, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'F') 20
   ('junction', 'A slot', 3, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'U') 32
   ('junction', 'A slot', 3, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'g') 8
+  ('other owners at x (role, label slot)', (('Y', 2), ('pred', 1)), 'Y type', 'D') 16
+  ('other owners at x (role, label slot)', (('Y', 2), ('pred', 1)), 'Y type', 'F') 44
+  ('other owners at x (role, label slot)', (('Y', 2), ('pred', 1)), 'Y type', 'U') 80
+  ('other owners at x (role, label slot)', (('Y', 2), ('pred', 1)), 'Y type', 'g') 72
+  ('other owners at x (role, label slot)', (('Y', 3), ('pred', 1)), 'Y type', 'D') 16
+  ('other owners at x (role, label slot)', (('Y', 3), ('pred', 1)), 'Y type', 'F') 44
+  ('other owners at x (role, label slot)', (('Y', 3), ('pred', 1)), 'Y type', 'U') 80
+  ('other owners at x (role, label slot)', (('Y', 3), ('pred', 1)), 'Y type', 'g') 72
+  ('other owners at x (role, label slot)', (('pred', 1), ('pred', 1)), 'Y type', 'F') 176
+  ('other owners at x (role, label slot)', (('pred', 1), ('pred', 1)), 'Y type', 'U') 208
