@@ -1,6 +1,6 @@
 """Residual freedom after rule R2: the admissible candidates of a sub-patch form an arithmetic progression n0 + t*s
 (t integer). For each ambiguous sub-patch (R = 32): the step s (in the M_A basis), the contact shifts dz_i, dz_j per step
-(cells), and dbeta per step. Writes data/twocusp_step.json (compacted afterwards to [W, gen, bend, step, shifts])."""
+(cells), and dbeta per step. Writes data/twocusp_step.json as [W, gen, bend, step, shifts] rows."""
 import os, sys, json, glob
 from fractions import Fraction as Fr
 from math import gcd
@@ -9,10 +9,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from twocusp import contact  # noqa
 from twocusp_rule import MA_basis  # noqa
 work = os.environ.get("L18_WORK", ".")
-summ = json.load(open(os.path.join(HERE, "data", "twocusp_summary.json")))
+summ = json.load(open(os.path.join(work, "twocusp_summary_full.json")))   # written by twocusp_rule.py
 det = {(d["W"], tuple(d["gap"]), d["side"], d["G"], tuple(d["beta"])): d for d in summ["results"]["R2_R32"]["detail"]}
-recs = []
-for f in glob.glob(os.path.join(work, "tc2_*.json")): recs += json.load(open(f))
+from twocusp_rule import load_tc2  # noqa
+recs = load_tc2()
 out = []
 for r in recs:
     key = (r["W"], tuple(r["gap"]), r["side"], r["G"], tuple(r["beta"]))
@@ -39,7 +39,8 @@ for r in recs:
         shifts.append([float(z1[0] - z0[0]), float(z1[1] - z0[1])])
     out.append(dict(W=r["W"], gap=r["gap"], side=r["side"], G=r["G"], gen=r["gen"], bend=r["bend"], step=[int(s[0]), int(s[1])],
                     dbeta=[str(db[0]), str(db[1])], contact_shift_per_step=shifts))
-json.dump(out, open(os.path.join(HERE, "data", "twocusp_step.json"), "w"), indent=0)
+json.dump([[o["W"], o["gen"], o["bend"], o["step"], o["contact_shift_per_step"]] for o in out],
+          open(os.path.join(HERE, "data", "twocusp_step.json"), "w"), separators=(",", ":"))
 L = [max(abs(x) for sh in o["contact_shift_per_step"] for x in sh) for o in out]
 print(len(out), "ambiguous sub-patches; max contact shift per step (cells): q10/q50/q90", np.quantile(L, [.1, .5, .9]).round(2).tolist())
 for o in out[:6]: print(o["gen"], o["bend"], "step", o["step"], "dbeta", o["dbeta"], "shifts", np.round(o["contact_shift_per_step"], 2).tolist())
