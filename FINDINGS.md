@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:03Z (L31 1d22d09, L8 88e60c0, L21, P1 e11537a): exact local laws for all pieces; JC load-bearing; covering lemma
+
+- **L31 (1d22d09): exact local laws for all pieces** [cert on L29's W = 600 records].
+  - Envelope E = quadratic + beta.(X,Y) + gamma + o, with one offset o per Hessian family: Ford o = min p
+    (-3/16 at q = 2, -8/27 at q = 3); trace-1/12 family -41/144; ladder 0.
+  - (R1') Every wall-touching side version has min_Y E(0,Y) = -1/8.
+  - (R2') Touching versions have an exactly zero saddle of E_i - E_j (44 pairs). Two versions are off by an integer.
+  - The side-wall Farey web is generated from the wall and two parents up to a finite branch choice: 4 rational
+    solutions, one of which is exactly record #11.
+  - Over-determination by the trace-1/12 piece is inconclusive; it needs the version combinatorics.
+  - Next: the P/Y Farey closure at the seam, the discrete analogue of the corner closure that gives tau's cubic.
+- **L21: JC is load-bearing.** It is used in LAP 8.8 ((LB) at junctions and centres) and in DF-N step 4.
+  - (EF), (F1-base) and (W2) are L21's proof route for JC.
+  - (EF)'s steps 1-3 also give (N1) when used for it.
+  - L21 sent the exact statement of (P) for L26 to certify to 1500. L21 is on the vertex-level description of Omega(C).
+- **L8: 88e60c0 green** (run 49152948617; the covering lemma RealParam => one of 9 pieces). Merged.
+  - 459bf23 (count 822, yStrictTheorem scope), 33033f0 (L28) and 7e06e6d (YStrictTheorem) are still pending.
+- **Reruns.** L24 fordiface and nfs 150 identical; L29 cert_dilate 600 identical. L29 exp_cont 600 and emit 600
+  are running.
+
 ## 2026-12-13 20:02Z (R14 5726d38/e1d18c4, L24 400437b, L29 169642b, P1 573b3bc): referee passes, (N1) reduction, proposed consolidation
 
 - **R14 secs. 15-16.** (SS) PASS, (LE) PASS, Fact 1' PASS, (DS) PASS with NIT (state that the diagonal/pinch case
