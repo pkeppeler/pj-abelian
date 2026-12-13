@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:45Z (L24 5e35b13+59f6f2a; L31 192927f+792ff31; R17 opened)
+
+**L24 LAP 13.6.**
+- (a) [proved] every record's U-Hessian = v-Hessian + diag(2,0), so F = X^2 + V with Lap F = 2 + Lap g_C <= 3: every version is admissible on Z^2.
+- (b) [proved] u_R is not needed: by L29 Lemma 2 every admissible function is >= U*.
+- Refined undercut lemma [proved, from L29 Lemma 6's proof]: if Lap F <= 3 on Z^2, every component of {F < U*} contains a cell adjacent to a sink cell s with F(s) < 0.
+- Thm 13.3 [proved]: if a wall record owns a cell and F(0,.) >= 1 on its whole wall column, the owned cells' component of {F - 1 < U*} must reach a sink cell with F <= 0 off that wall. So (R1') ⟸ no undercut channel {F < U* + 1} from the record to another sink side. Replaces the strip-lowering heuristic. Open: the channel condition. Next: certify it at 4800 (91 records), then separating curves via neighbour pieces (two-quadratic inequalities per family).
+- 59f6f2a: R15's two LAP nits fixed.
+
+**L31 top step.**
+- 192927f (ydpin.py) [cert, table 3..1479]: yd from the Y0-Y1 chain alone: the true yd is a candidate in 262/291 widths with yd > 0 and Y0's centre cell extracted; candidate sets of size 1/2/3/4 in 146/101/32/3; exactly {yd} in 130. The chain alone does not pin yd. 386 widths are lost to crease extraction (dxx v = -2 fails the 3x3 test).
+- 792ff31 (top_step.py) [cert]: (b, yd) from Y1 data + the S(0) rung zero saddle, with L16's identities: unique and correct at 600; at 1000 survivors (187,0), (188,0), (189,145) give c in {682, 681}; at 3001 two survivors, both c = 2045. Over 890 widths: true (b, yd) survives 861 (97%), unique 346, c unique and correct 569 (64%). Residual: near-binary "Y defect present" vs "no defect, b - 1" (T(b) - yd vs T(b-1) differ by b - yd). Next: the extra contact (below-cell vs P0 defect line, or a Y0 side cell); fix extraction.
+
+**R15** declined 10.15 for independence. **R17** opened (session_01Vp5YgVN1fsC6nj75RRLcrs, full-network env, branch claude/referee-17, report docs/referee_18.md): L23 REPORT 10.15 as used by UPRIME, Lemma U and JOINTS (W2).
+
+**Reruns (clean copy, IDENTICAL):** L23 annals_mirror_sym, annals_76sym 600 --mirror, --mirror --unit, annals_rho 600 --mirror --unit.
+
 ## 2026-12-13 20:44Z (L23 553cedb; R15 5591a39; L29 0c19216): sigma proved for P1-P4; R15 item 5 and Lemma U; leak scale
 
 **L23 M34 (REPORT 11.11, annals_mirror_sym.py).**
