@@ -54,7 +54,8 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | Lemma U two-class run to 1500 PASS (606bd12). Now: (F2), Proposition A (L23 11.18), then L27 DDU/DFU/DUg |
 | R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | sec. 12 (5441699): M45 PASS; logs pinned to L23 812a91c; T6 vertex-sense audit NONE. Now: L21 c4 (JC 2.41/2.42), then L24 LAP 14.1 |
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
-| R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | 9.6 PASS WITH FIX (reported, commit pending); then 9.7, 11.16 (FE), double decomposition |
+| R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
+| R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | referee_20: L23 REPORT 11.16 (FE, incl. reflection classes, L21 c4z_derive use) and the double decomposition |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K7-3b' pre-registered FAIL (b35691e): 2-torus window class disfavoured by two tests; certified exclusion still >= 28 convex pieces; c(W) table 1..3500 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |

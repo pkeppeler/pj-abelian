@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:37Z (R18 f1ce502; L21 da14cf4): 9.6 and 9.7 refereed, PASS WITH FIX; new referee R19
+
+- **R18 (docs/referee_19.md): 9.6 Ford identification PASS WITH FIX; 9.7 Diamond identification PASS WITH FIX.**
+  - 9.6: E1..E4 = T1+, T1-, T2+, T2- symbolic for all p and q >= 2. R18 independently confirms the Annals sec. 5 sign
+    slip (a30 = -p, not -p i). Fixes: a bijection assert (two mutants pass: E4 dropped, E4 = E1); the T3+- footprints,
+    which Annals never checks, are now proved by R18; scope wording (right-line Ford circles are rho-images, and their
+    odometer transport is the 10.4 sketch plus cert); a stale 9.2 row.
+  - 9.7: the six-piece identification is correct and symbolic in k. Fixes: "T_k = union of the six pieces" was never
+    stated (proved by R18 by hand; checked to k <= 150); a bijection assert (mutant D7 passes); Lemma 4.5's symbolic
+    part rested on affine families fitted from samples, now replaced by R18's all-k proof (seven sympy identities);
+    Lemma 4.6 signature completeness is [proved] only through 10.1. Another small Annals slip: l.780's range
+    j = 1..k-1 should be j = 1..k.
+  - SHAPE for the Diamond table: chain x is covered by 9.7 plus the union lemma; chain y needed a frame transport
+    nobody had stated, which R18 supplied (v' = e v, a' = e(a - (1+i) conj v), e = -i; commutes with the forest step;
+    26 chain-y and 449 right-line Ford circles). Still sketch plus cert only: the odometer-level transport for chain y
+    and right-line Ford circles. The Diamond table does not need it; LAP and Lemma 9.8 at those circles do.
+  - Fixes sent to L23. My reruns of R18's scripts and mutants are in progress.
+- **R18 declined to extend its brief by message**, so 11.16 (FE) and the double decomposition go to a new referee,
+  R19 (session_01Vp5YgYFqBDh8ZNFVS1KnhX, claude/referee-19, docs/referee_20.md). R18 notes that the reflection frame
+  classes are covered by nothing so far.
+- **L21 2.43 (assessment only).** L23's Ford tools do not reach the c4 > 0 lemma: they place a tile's own parents, not
+  where a generic sibling's corner falls on A's side. The data point to a world-compatibility lemma (the junction is a
+  seam end of A or of A's line-direction neighbour F + v30; B-F 1240/1240), which needs LAP 10.4-type odometer input.
+  L21 asked to state it precisely and check whether that input is already proved.
+
 ## 2026-12-13 21:36Z (L28 b35691e): pre-registered test K7-3b' FAILS for the 2-torus window class
 
 - **Data.** L28 computed c(W) for W = 3003..3500 with its own hs.c chains; data/c_W.tsv now covers 1..3500, and the
