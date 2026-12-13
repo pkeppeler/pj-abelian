@@ -383,3 +383,7 @@ final audit.
 1500", while "How solid" says the 10.3 base cases are certified "the Ford case to curvature 600". These are different
 base cases (7.3 tile tables vs 10.3 induction base); the paper keeps them in separate rows (31, 32). Worth one
 clarifying phrase in the README.
+
+**I4 (C). (R2) partial-proof count changed within minutes.** 2576 of 6560 (L23 REPORT 11.18, orchestrator 21:27Z) was
+superseded by 2228 of 6560 (L23 M48, 48080e5): 348 overlap rows are not covered by Proposition A. Paper uses 2228,
+"not yet refereed"; orchestrator's rerun of the logs is in progress.
