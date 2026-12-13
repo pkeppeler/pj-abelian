@@ -309,6 +309,39 @@ piece).
     in the ladder index.
   - Caveat: this domain (union of true sub-patches) already encodes the answer. The test shows where the wrong
     members fail, not that the domain can be built without knowing the answer.
+  - W = 3001 (hs.c scale run, not in the table): cusp 6, rung 12, wall 10; two kink-line ties on 236-237-cell
+    segments.
+* **Semi-blind domain test** [cert at W = 600, 1000, 3001] (`blinddomain.py`).
+  - P1's domain is rebuilt from three points only: cusp z, rung r and wall touch w. The domain is the triangle z-r-w,
+    shrunk by 3 cells.
+  - A candidate slope is selected if, at its least admissible constant, its touch set contains a full 3x3 block (an
+    area touch, not a tie along a kink line).
+  - Selected sets:
+    - W = 600: {(-299, -194), (-298, -195), (-298, -194), (-298, -193)};
+    - W = 1000: {(-499, -323), (-498, -323), (-497, -325), (-497, -323)};
+    - W = 3001: {(-1494, -970), (-1493, -971), (-1493, -970), (-1493, -969)}.
+  - No wrong member is ever selected: precision 100% at all three widths, and in 20 runs per width with each vertex
+    jittered by up to 5 cells.
+  - Recall: every selected member is true. The ones missed are small true sub-patches lying outside the triangle,
+    e.g. (-301, -193) with 310 points at 600, (-498, -324) with 149 points at 1000, and (-1496, -969) and
+    (-1492, -968) at 3001.
+  - The c-setting cell (tangent, touching P0) is selected in the unjittered run at every width:
+    (-298, -195), (-497, -325), (-1493, -971); at 3001, 2*3001 + 2(-1493) - 971 = 2045 = c.
+  - Under jitter: in 2 of the 20 runs at each width one true member drops out, and in one of those it is the c-cell.
+  - Still semi-blind: z, r, w come from the true pieces.
+* **Proposed level recursion** [conjecture; for L29's R-generated mode].
+  - State at level k: the cell sets of P_k and Y_k (integer quadratics, plus the Farey web generated between them by
+    rgen.py).
+  - Candidates for P_{k+1}: the slopes (a, b) within a window, each with constant e = T(-b) (tangency). Same for
+    Y_{k+1}, with e = T(-a-1).
+  - For each candidate pair (P_{k+1}, Y_{k+1}), compute exactly:
+    - z = cross point of P_k and P_{k+1} (zero saddle required);
+    - r = rung point of P_{k+1} and Y_{k+1} (zero saddle required);
+    - w = wall touch (-b + 1/2).
+  - Keep the pair iff, on the triangle z-r-w (shrunk by 3 cells), the candidate has an area touch at its least
+    admissible constant, measured against U* restricted to that triangle.
+  - The U* values needed are exactly those on the triangle. This is the step that is not yet local: it needs U* there.
+  - Interval form: as shown above, the lower ends are cut by the cusp and the upper ends by the rung and the wall.
 * Remaining candidates for the missing equation per level:
   - integrality of the generated Farey pieces (rational solutions with denominators q^2 must be compatible with the
     periodic part's residues);
