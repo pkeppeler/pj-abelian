@@ -338,6 +338,10 @@ generated proof). Every test is an existing kernel-checked instance (`YT/`). Gen
 
 ### Contact injectivity (II) and interior-disjoint fills, Y side, one unit interval (`YAffine.lean`, `YTree.lean`): proved
 
+**Scope in one line: `yUnit_II`, `yUnit_fills`, `yTree_II`, `yTree_fills` are about ONE unit interval's tree of
+these Lean objects. They do NOT include: (1) the fill reduction (fills meet ∂Z only at contacts), (2) different unit
+intervals / cross-interval pairs, (3) cross-family contacts (L11 sec. 4.5), (4) faithfulness of the objects to L10.**
+
 **Statements (machine-checked end to end, axioms `[propext, Classical.choice, Quot.sound]`):**
 * `yUnit_II n o : ∀ p p' : List Bool, p ≠ p' → zcY (unitRoot n o) p ≠ zcY (unitRoot n o) p'`: in the Y-side tree of
   the unit interval `[-n-1, -n]` (root `r = 1`, increments `X0 λ^n (1-λ)`, `(1-X0) μ^n (1-μ)` (L10), root origin `o`
