@@ -814,3 +814,48 @@ input (a), and may not need the L+ route at all. The even-s family needs the nes
   degrees, so nothing depends on it. Delete the remark.
 - What K' proves is the **weak** (R2) (nested pieces are rotated Q-pieces, not Def. 9.3 subtiles), as L23 says.
   `annals_r2_nest.log` records that the canonical nesting fails for these cells (6 FAILs), consistent with "weak".
+
+### 11.5 Lemma B (L23 M53, 49cbf39, at head ce6ab22): PASS, with a scope note
+
+**Statement.** x is never on the Q4^- part of a T1+-placed Z. More precisely: no square of Z at x lies in Q4^- + μ.
+
+**Proof, line by line.**
+- *μ ∈ {(0,-1), (-1,-1)}.* From `annals_r2_sym.log`, the T1+ placements have (A, B) = (0,-1) or (-1,-1) in
+  (v_01, v_02) coordinates. `annals_77graph.place` gives R10 = T1+ + v_03 = (-1,-1) (v_03 = -v_01 - v_02),
+  R11 = T1+ - v_02 = (0,-1), R12 = T1- - v_03 = (1,1) and R13 = T1- + v_02 = (0,1). So a T1+-placed Z *is* R10 or
+  R11, and the coordinates agree. Correct.
+- *If a square of Z at x lies in Q4^- + μ ⊆ T1^- + μ, the tilde cell T1^- + μ contains x.* T1^- is untrimmed in the
+  tilde convention, so T1^- + μ is a cell. x is a vertex of X = T_Q, the union of the cluster cells at offset 0, so
+  some cluster cell contains x. Correct.
+- *By 6.1-EDGE (4), T1^- + μ is an E-neighbour of that cluster cell.*
+  - **(a) The sense of "meet".** (4) as written (REPORT 11.9) concludes I(T) ∩ I(T') = ∅ for non-E pairs, "and they
+    share no vertex", so it is in the **vertex** sense, as Lemma B needs.
+  - Its proof uses only the tiling (1), (2), P.ints and the planar drawing; it does not use T6. The Ford failure of
+    T6 in the point sense (4 corners at Ford q2 >= 2) concerns T6 at Ford circles and does not enter. In these rows Q
+    is generic (`annals_r2.py` skips Ford/Diamond Q).
+  - **Scope note.** 6.1-EDGE at level Q needs P1-P4 for Q.
+    - For Q with no unit parent in Annals' orientation, P3/P4 are proved (11.7).
+    - For **one-unit-parent** Q and for **mirror** Q, P4's face table is [cert to 600] (11.11 (a), (b)). The rows in
+      `annals_r2.py` include one-unit-parent Q (it skips only Ford Q and Q with >= 2 unit parents).
+    - So Lemma B, and Proposition A itself, are [proved] at Annals-orientation, no-unit-parent Q. At one-unit-parent
+      and mirror Q they are [proved modulo P4, cert to 600].
+    - This is the existing 11.11 caveat, but 11.18's coverage line should name it.
+- *By RING, the nonzero-offset E-neighbours of the cluster are exactly the 12 R placements. The T1^- ones are R12 at
+  (1,1) and R13 at (0,1).*
+  - **(b) Same sense.** RING compares the cluster's neighbours in G, whose vertices are the tilde-tile orbits and
+    whose edges are E, with the R placements, by (label, offset). R16 passed it (referee_17 sec. 1.2).
+  - T1^- + μ is a tilde cell with label T1- and offset μ, so the comparison is like for like. (0,-1) and (-1,-1) are
+    not (1,1) or (0,1). Contradiction. Correct, and no genericity is needed: the offsets are integer vectors.
+- **(c) Mirror.** φ relabels slots 2 <-> 3 (which does not touch i = 1) and R index t -> (1,0,3,2) with signs kept
+  (REPORT 11.11 l. on φ, referee_17 sec. 2). So R10 <-> R11 and R12 <-> R13, and the two sets are preserved. Correct.
+
+**Consistency.**
+- My local test (11.3), run before M51, already found the local hypothesis true at every row.
+- The M51 log has 0 rows with x on the Q4^- part.
+
+**Verdict: PASS.** With Lemma B, the 348 T1+-placed rows inside the 2,576 no longer need a [cert] hypothesis.
+- FIX L23-A (11.4) becomes: state Proposition A in its local form. That is still needed, since a T1+-placed Z is
+  never globally a union of cells. Cite Lemma B for its local hypothesis at those rows.
+- Add the scope note above to the coverage line.
+- (R2) canonical for the 2,576 rows: [proved] at Annals-orientation, no-unit-parent Q; [proved modulo P4, cert to
+  600] at one-unit-parent and mirror Q.
