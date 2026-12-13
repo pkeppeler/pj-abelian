@@ -1,0 +1,38 @@
+# breakpoints (a): ['3/2', '2', '3', '4', '5']
+# breakpoints (c): ['5/4', '4/3', '3/2', '5/3', '2', '5/2', '3', '4', '5', '6']
+FORD(a) cell r = 3/2        witness (q1, q2) = (3, 2)   c = 25    real quadruples in this cell up to K: 4
+FORD(a) cell 1 < r < 3/2    witness (q1, q2) = (4, 3)   c = 49    real quadruples in this cell up to K: 172
+FORD(a) cell r = 2          witness (q1, q2) = (2, 1)   c = 9     real quadruples in this cell up to K: 4
+FORD(a) cell 3/2 < r < 2    witness (q1, q2) = (5, 3)   c = 64    real quadruples in this cell up to K: 120
+FORD(a) cell r = 3          witness (q1, q2) = (3, 1)   c = 16    real quadruples in this cell up to K: 4
+FORD(a) cell 2 < r < 3      witness (q1, q2) = (5, 2)   c = 49    real quadruples in this cell up to K: 144
+FORD(a) cell r = 4          witness (q1, q2) = (4, 1)   c = 25    real quadruples in this cell up to K: 4
+FORD(a) cell 3 < r < 4      witness (q1, q2) = (7, 2)   c = 81    real quadruples in this cell up to K: 88
+FORD(a) cell r = 5          witness (q1, q2) = (5, 1)   c = 36    real quadruples in this cell up to K: 4
+FORD(a) cell 4 < r < 5      witness (q1, q2) = (9, 2)   c = 121   real quadruples in this cell up to K: 56
+FORD(a) cell r > 5          witness (q1, q2) = (6, 1)   c = 49    real quadruples in this cell up to K: 296
+FORD(a): 11 cells, partition of r > 1: point cells at ['3/2', '2', '3', '4', '5'], 6 open intervals; all non-empty with witness: True
+C4Z(c) cell r = 5/4        witness (q1, q2) = (5, 4)   c = 244   real quadruples in this cell up to K: 4
+C4Z(c) cell 1 < r < 5/4    witness (q1, q2) = (6, 5)   c = 364   real quadruples in this cell up to K: 28
+C4Z(c) cell r = 4/3        witness (q1, q2) = (4, 3)   c = 148   real quadruples in this cell up to K: 4
+C4Z(c) cell 5/4 < r < 4/3  witness (q1, q2) = (9, 7)   c = 772   real quadruples in this cell up to K: 4
+C4Z(c) cell r = 3/2        witness (q1, q2) = (3, 2)   c = 76    real quadruples in this cell up to K: 4
+C4Z(c) cell 4/3 < r < 3/2  witness (q1, q2) = (7, 5)   c = 436   real quadruples in this cell up to K: 16
+C4Z(c) cell r = 5/3        witness (q1, q2) = (5, 3)   c = 196   real quadruples in this cell up to K: 4
+C4Z(c) cell 3/2 < r < 5/3  witness (q1, q2) = (8, 5)   c = 516   real quadruples in this cell up to K: 12
+C4Z(c) cell r = 2          witness (q1, q2) = (2, 1)   c = 28    real quadruples in this cell up to K: 4
+C4Z(c) cell 5/3 < r < 2    witness (q1, q2) = (7, 4)   c = 372   real quadruples in this cell up to K: 20
+C4Z(c) cell r = 5/2        witness (q1, q2) = (5, 2)   c = 156   real quadruples in this cell up to K: 4
+C4Z(c) cell 2 < r < 5/2    witness (q1, q2) = (7, 3)   c = 316   real quadruples in this cell up to K: 20
+C4Z(c) cell r = 3          witness (q1, q2) = (3, 1)   c = 52    real quadruples in this cell up to K: 4
+C4Z(c) cell 5/2 < r < 3    witness (q1, q2) = (8, 3)   c = 388   real quadruples in this cell up to K: 16
+C4Z(c) cell r = 4          witness (q1, q2) = (4, 1)   c = 84    real quadruples in this cell up to K: 4
+C4Z(c) cell 3 < r < 4      witness (q1, q2) = (7, 2)   c = 268   real quadruples in this cell up to K: 24
+C4Z(c) cell r = 5          witness (q1, q2) = (5, 1)   c = 124   real quadruples in this cell up to K: 4
+C4Z(c) cell 4 < r < 5      witness (q1, q2) = (9, 2)   c = 412   real quadruples in this cell up to K: 16
+C4Z(c) cell r = 6          witness (q1, q2) = (6, 1)   c = 172   real quadruples in this cell up to K: 4
+C4Z(c) cell 5 < r < 6      witness (q1, q2) = (11, 2)  c = 588   real quadruples in this cell up to K: 12
+C4Z(c) cell r > 6          witness (q1, q2) = (7, 1)   c = 228   real quadruples in this cell up to K: 60
+C4Z(c): 21 cells, partition of r > 1: point cells at ['5/4', '4/3', '3/2', '5/3', '2', '5/2', '3', '4', '5', '6'], 11 open intervals; all non-empty with witness: True
+# real Ford Q (c4 = 4 circle excluded) up to K: 896 ; real c4 = 0 X up to K: 268
+# RESULT PASS

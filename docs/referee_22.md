@@ -131,3 +131,192 @@ cache.)
 - The 10.16 status paragraph ("No [cert] input remains on my side") is right for DT2(b) once 1.4 is written in.
 - The chain argument still needs canonical (R2) at each non-terminal step and Lemma 7.3 at every smaller quadruple;
   those are cited, unchanged by this item.
+
+## 2. L23 REPORT 11.21 (M58, 37c7f3d): the (EF-4) tile part
+
+### 2.0 Verdict
+
+| claim | verdict |
+|---|---|
+| (a) Ford Q, for all q (`annals_ef4_sym.py`) | **PASS WITH FIX**: proved for every Ford Q with r = q1/q2 > 1. The c = 4 Ford centre (q1 = q2 = 1, r = 1) is a real terminal centre that no cell covers: 288 of the 1,912 Ford-centre same-sign faces at c <= 600. I close it with a finite exact check (2.4). |
+| (a) cells cover r > 1, each cell non-empty | PASS (2.2) |
+| (a) "outcome constant on every cell" | PASS: proved by the form argument, not sampled (2.3) |
+| (a) the 88 skips | PASS: non-touching triples, never a face source (2.5) |
+| (b) the two c = 12 Diamonds (`annals_ef4_diam.py 1500`) | PASS WITH FIX: the by-hand argument needs one more sentence (2.6) |
+| (b) the 24 + 24 skips | PASS (2.5) |
+| (c) the c4 = 0 centre (`annals_ef4_c4z.py 600`) | PASS (2.7) |
+| Inputs used only as stated | PASS WITH FIX (citation, 2.8) |
+| Scope record (`annals_ef4_scope.py 600`) | PASS, as a record |
+| Reruns from a clean copy | all four logs byte-identical |
+
+**What is then proved for all q (with the fixes).** The tile part of (EF-4) (the partner S_i + r_i e_i is an actual
+piece that owns s_i'):
+- at every Ford centre Q: both partners. That is r > 1 by 11.21 (a), and the c = 4 Ford circle by
+  `r22_ef4_c4ford.py` (finite, exact, real tiles);
+- at the two c = 12 Diamond centres: both partners (finite, exact);
+- at the c4 = 0 centre of every generic X: one partner per split child pair (the T2+- child), for all q1 > q2 >= 1.
+
+The proof rests on:
+- P1/P2, and P4's unique common vertex (face sources are touching T4/T5 instances);
+- 11.14's Ford model, with R19's SEQ, RT and DD (proved, referee_20) and 11.16 FE/CL (R19 PASS WITH FIX);
+- R19's referee_20 sec. 2.2 for how X is generated;
+- the scope definition "terminal = Ford/Diamond centre, plus the c4 = 0 centres" (L21 JC 2.27/2.37).
+
+Not proved, and not claimed by 11.21: the lattice part (r_i e_i in Lambda) and the slope part. Also not addressed by
+11.21: the first clause of (EF-4), "at a terminal state U is Ford and x a same-sign seam end". That is (P)'s output,
+and L21's. The census in 2.4 shows 1,136 Ford-centre terminal faces with U Ford and no split at x. (EF-4) as stated
+holds there only because those faces are not terminal states of (P) traces. L21 should confirm this.
+
+### 2.1 Reruns
+From `git archive HEAD | tar -x`, all with `nice`:
+- `annals_ef4_sym.py`, `annals_ef4_diam.py 1500`, `annals_ef4_c4z.py 600` and `annals_ef4_scope.py 600`: exit 0
+  each;
+- all four outputs byte-identical to the committed logs.
+
+### 2.2 Cells: coverage and non-emptiness [PASS]
+`analysis/referee_22/r22_ef4_cells.py 1500` (log `r22_ef4_cells_1500.log`) recomputes the breakpoints from each
+script's own form set.
+- (a): breakpoints 3/2, 2, 3, 4, 5. The 11 cells (5 points, 6 open intervals including r > 5) partition r > 1.
+- (c): breakpoints 5/4, 4/3, 3/2, 5/3, 2, 5/2, 3, 4, 5, 6. The 21 cells partition r > 1.
+- Every cell has an admissible witness (q1 > q2 >= 1 coprime) and a real quadruple in L23's enumeration up to 1500.
+  The point cells r = 2, 3, 4, 5 (and 6 in (c)) are realised only with q2 = 1, i.e. one unit parent, and those
+  circles exist: for example (2, 1) gives the Ford c = 9 and the c4 = 0 X with c = 28. Witness table in the log.
+- The domain r > 1 is right for (c): r = 1 means C1 is the c = 4 circle and X = the c = 12 Diamond, which is not
+  generic (L21 JC 2.41 also quantifies a != b). It is **not** right for (a): see 2.4.
+
+### 2.3 Constancy on cells is proved [PASS]
+For (a):
+- Every coordinate is a homogeneous linear form in (q1, q2), and all 56 forms have integer coefficients (checked).
+- Each test in `check` is then the sign of a difference of two forms. The "+1" in square ownership is harmless:
+  for integer-valued forms, x - r0 >= 1 iff x - r0 > 0. The tests are max/min of rectangle sides, ownership of the
+  four squares at x, rectangle equality of the partner with an owner or its piece, and the adjacency |dx| + |dy| = 1
+  (a constant).
+- Every pair of forms that is compared lies in the same axis set (xs or ys), and the partner rectangles are in
+  those sets (`all_forms` adds o + side·e for every piece o and all four e). `cells` takes every root r > 1 of
+  every pairwise difference as a breakpoint. So on each cell every test has a constant outcome, and one point per
+  cell decides it.
+
+For (c): the same structure, and its 56 forms also have integer coefficients. The x of (c) is (n, q1), integral for
+all q (w' = (-(q1 + q2), q2 - q1)), so doubling the representative is unnecessary but harmless.
+
+Caveat on the gates: the RESULT line of `annals_ef4_sym.py` does not certify the cell argument. Mutant S5 (no
+breakpoints, one cell) still prints PASS, because the outcomes happen to agree across cells. The argument rests on
+`all_forms` being complete, which I checked by reading the code (above), not on the gate.
+
+### 2.4 Gap in (a): the c = 4 Ford centre (r = 1) [FIX, closed here]
+11.14's Ford model, and so (a)'s cells, assume q1 > q2. The c = 4 circle (parents L, unit, unit) has q1 = q2 = 1:
+- it is classified Ford, since it has a line parent;
+- it is excluded from (b), whose filter needs a Ford parent;
+- it does occur as a terminal centre (`annals_succ_unit_600.log`: "TERMINAL (Q = (4, (7, 4)) is Ford)").
+
+Census `r22_ef4_terminal_census.py 600` (log `r22_ef4_terminal_census_600.log`), every Ford/Diamond-centre face to
+600:
+
+| centre | U Ford, same-sign split | opposite-sign split | no split |
+|---|---|---|---|
+| Ford, r > 1 | 1,624 | 0 | 1,136 |
+| **Ford, c = 4 (r = 1)** | **288** | 144 | 0 |
+| Diamond c = 12 | 72 | 40 | 0 |
+| other Diamond centres | 0 (U is never Ford) | | |
+
+1,624 + 288 = 1,912 is 11.19's Ford count, so 11.19's [cert] did include the c = 4 faces. 11.21 (a)'s "for all q"
+does not.
+
+**Closure** (`r22_ef4_c4ford.py 100`, log `r22_ef4_c4ford_100.log`).
+- Method: as `annals_ef4_diam.py`, on the real tiles of the two c = 4 Ford circles (all c = 4 circles are in range),
+  16 instance combinations each, 32 in all (s = 0..3, T4 per unit parent, T5 per ordered unit pair, line excluded).
+- 8 are not touching. U is always a Q copy.
+- 12 have an opposite-sign split, which is outside (EF-4).
+- 12 have a same-sign split, and in all 12 both partners exist: 8 are one Q-copy piece and one unit tile itself, 4
+  are two unit tiles themselves.
+- As a cross-check, (a)'s canonical model evaluated at (1, 1) gives the same outcome classes.
+
+**FIX:** add the c = 4 Ford centre to 11.21 (a) as a finite case (this script or an equivalent).
+
+### 2.5 The skips [PASS]
+- (a), 88 = 8 combinations x 11 cells. These are the non-rotation T5 pairs: (2, 1) in the vsign +1 frame, (1, 2) in
+  the vsign -1 frame. In every cell the closed-rectangle triple intersection is not a single point. Rectangles have
+  integer corners, so its lattice points are the common vertices, and the triple does not have exactly one. A face
+  source has exactly one (P4: it is a touching T4/T5 instance by the IH). So none of the 88 is a face source.
+- (b), 24 skips with no common vertex: same reason.
+- (b), 24 combinations with U a Q copy: U is a Diamond tile, not Ford, so outside (EF-4).
+- (b), 12 with an opposite-sign split, and (a), 132 with no split: outside (EF-4), which assumes a same-sign seam end.
+  Mutant D2 shows the restriction matters: at the c = 12 Diamonds the partner identity fails on opposite-sign
+  splits.
+- Scope script: the 528 / 840 failures are at generic-centre faces. These are not terminal by L21's definition
+  (JC 2.27/2.37), so (EF-4) does not claim them. This is a definition, cited, and it is what makes the generic
+  failures harmless.
+
+### 2.6 (b) "only the c = 12 Diamonds can carry a Ford U" [PASS WITH FIX]
+The argument as written:
+1. U is a member of a T4/T5 instance for Q, so it is a Q copy or a parent tile.
+2. Q is Diamond, not Ford, so U is a parent tile.
+3. It is C3, Ford, tangent to L and the two units.
+4. Descartes gives c3 = 4, and then Q = 12.
+
+Two steps are asserted, not argued:
+- U is not a unit tile. That is immediate: a unit tile is one square, and U owns two.
+- "the units are tangent to L too". Fill: c3 > 1 (C3's tile owns two squares). Every circle tangent to C3 is a
+  parent of C3 or was born later in a gap bounded by C3, and then has curvature > c3. The units have curvature 1, so
+  they are parents of C3. C3 is Ford, so its third parent is L. C3's parents are mutually tangent, so the units
+  touch L.
+
+With that, Descartes for (unit, unit, L) gives sqrt(c3) = 1 + 1, so c3 = 4. Q is the child of (unit, unit, C3) other
+than L, so c = 6 + 2·3 = 12. Each c = 4 Ford circle gives one such Q. The enumeration finds two c = 4 Ford circles and
+two c = 12 Diamond Q's with a Ford parent, consistent with the census (Diamond centres c = 24, 40, ..., 144 never
+have a Ford U).
+
+**FIX:** add the two sentences.
+
+### 2.7 (c) the c4 = 0 centre [PASS]
+- **w' derivation.** sympy identities in positive symbols over the 12 (FE class, placement) cases, with a built-in
+  assertion that h^{-1} maps C1's real v_i0 to 11.14's V0. All 12 give w' = (-(q1 + q2), q2 - q1). This uses CL and
+  R19 sec. 2.2 as stated.
+- **Model.** The two C1-pieces of X are translates of T_{C1}, so one pullback h serves both. SEQ gives their signed
+  PIECES, and DD gives the level-3 Q/S pieces of the larger parent (sizes q1 - q2 and q2, Farey).
+- **What is checked.** In all 21 cells and all 12 cases, each copy owns 2 squares at x with a same-sign split, and
+  the T2+- child's partner is a level-3 piece of the other copy. A found partner owns s_i' automatically: s_i lies on
+  S_i's side facing e_i, so s_i + e_i is in S_i + r_i e_i.
+- **Domain.** r > 1 covers every generic X with c4 = 0 (2.2).
+- **VAL.** 108/108 real centres to 600.
+
+Mutants C1 (sign of w'), C2 (level-3 pieces not searched) and C3 (Def. 7.1 sign) all FAIL, as they should.
+
+### 2.8 Inputs [PASS WITH FIX]
+- (a) says the source triple is a T4/T5 instance "by the matcher, 11.7/11.12; R16 PASS". The matcher is [cert] and
+  not refereed as such (11.18's own input list), and 11.12 is the Claim 7.9 ordering. What is used, and proved, is
+  P1/P2 (11.5; mirror and unit parent 11.20), with 11.12 for the overlap-face sources.
+  **FIX:** cite P1/P2 (+ 11.12 for overlap faces), not the matcher.
+- 11.14: the model F, PIECES, q_i-square parent tiles and the ratio-cell method are used as stated. The domain
+  q1 > q2 is used silently; that is the 2.4 gap.
+- 11.16 + R19 SEQ/RT: signed labels are stored-label signs in every class (SEQ), so "same-sign" is frame-invariant.
+  T4/T5 placements map to `objects(vsign = det lin, ...)` (RT), and (a) enumerates every s' and both T5 orders, a
+  superset. "WLOG eta = -1" is R19 referee_20 sec. 3.6 ("-1 is in D4, so every circle has an eta = -1 map").
+- R19's DD: used in (c) only, as stated.
+
+### 2.9 Mutations (`r22_ef4_mutate.sh`, log `r22_ef4_mutate.log`; clean archive, bytecode cache off)
+
+| mutation | result |
+|---|---|
+| S1 sym: T4 Z at (v_i0 - v_0i)/2 | PASS. Benign: it is T4 (s+2) relabelled; per-combination outcomes equal the baseline's with s -> s+2 (16/16 checked) |
+| S2 sym: partner at 2 r_i e_i | FAIL |
+| S3 sym: PIECES T2+ moved | crashes (PIECES no longer partition U) |
+| S4 sym: sign test removed | PASS. Benign: no opposite-sign split occurs at r > 1 |
+| S5 sym: no breakpoints | PASS. The gate does not certify the cell argument (2.3) |
+| C1 c4z: copy- at F + w' | FAIL |
+| C2 c4z: level-3 pieces not searched | FAIL |
+| C3 c4z: w = v32 + i v32 | FAIL |
+| D1 diam: partner at 2 r_i e_i | FAIL |
+| D2 diam: opposite-sign splits also checked | FAIL (the restriction matters) |
+| baselines before and after | PASS |
+
+## 3. Files (analysis/referee_22/)
+
+| file | what |
+|---|---|
+| `r22_dt2b_indep.py`, `.log` | item 1: independent DT2(b) identity search, Annals and mirror genealogy, sign table |
+| `r22_dt2b_mutate.sh`, `.log` | item 1 mutations |
+| `r22_ef4_terminal_census.py`, `_600.log` | item 2: terminal faces by centre kind, U, split type |
+| `r22_ef4_c4ford.py`, `_100.log` | item 2: (EF-4) tile part at the c = 4 Ford centre, finite exact |
+| `r22_ef4_cells.py`, `_1500.log` | item 2: cell partition and witnesses for (a) and (c) |
+| `r22_ef4_mutate.sh`, `.log` | item 2 mutations |

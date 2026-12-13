@@ -1,0 +1,28 @@
+== baselines
+  rc=0 # RESULT PASS 
+  rc=0 # RESULT PASS 
+  rc=0 # RESULT PASS 
+== S1 sym: T4 Z at (v_i0 - v_0i)/2
+  rc=0 # RESULT PASS 
+== S2 sym: partner at 2 r_i e_i
+  rc=1 # RESULT FAIL 
+== S3 sym: PIECES T2+ moved (annals_fordbase)
+  rc=1  AssertionError: PIECES do not partition U
+== S4 sym: also check opposite-sign splits (sign test removed)
+  rc=0 # RESULT PASS 
+== S5 sym: no breakpoints (one cell only)
+  rc=0 # RESULT PASS 
+== C1 c4z: copy- at F + w' (sign of w')
+  rc=1 # RESULT FAIL 
+== C2 c4z: level-3 Q/S pieces not searched
+  rc=1 # RESULT FAIL 
+== C3 c4z: Def 7.1 w = v32 + i v32
+  rc=1 # RESULT FAIL 
+== D1 diam: partner at 2 r_i e_i
+  rc=1 # RESULT FAIL 
+== D2 diam: also check opposite-sign splits
+  rc=1 # RESULT FAIL 
+== baselines again
+  rc=0 # RESULT PASS 
+  rc=0 # RESULT PASS 
+  rc=0 # RESULT PASS 

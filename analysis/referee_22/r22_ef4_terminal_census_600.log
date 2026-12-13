@@ -1,0 +1,23 @@
+# all terminal faces ('Diamond', 'other') 552
+# all terminal faces ('Diamond', 12) 360
+# all terminal faces ('Ford', 'other') 2760
+# all terminal faces ('Ford', 4) 432
+32 ('Diamond Q c=112 parents [1, 1, 84]', 'U not Ford (c=112), -')
+16 ('Diamond Q c=112 parents [1, 1, 84]', 'U not Ford (c=84), -')
+72 ('Diamond Q c=12 parents [1, 1, 4]', 'U Ford, SAME-SIGN split')
+40 ('Diamond Q c=12 parents [1, 1, 4]', 'U Ford, opposite-sign split')
+248 ('Diamond Q c=12 parents [1, 1, 4]', 'U not Ford (c=12), -')
+16 ('Diamond Q c=144 parents [1, 1, 112]', 'U not Ford (c=112), -')
+8 ('Diamond Q c=144 parents [1, 1, 112]', 'U not Ford (c=144), -')
+64 ('Diamond Q c=24 parents [1, 1, 12]', 'U not Ford (c=12), -')
+152 ('Diamond Q c=24 parents [1, 1, 12]', 'U not Ford (c=24), -')
+40 ('Diamond Q c=40 parents [1, 1, 24]', 'U not Ford (c=24), -')
+104 ('Diamond Q c=40 parents [1, 1, 24]', 'U not Ford (c=40), -')
+16 ('Diamond Q c=60 parents [1, 1, 40]', 'U not Ford (c=40), -')
+56 ('Diamond Q c=60 parents [1, 1, 40]', 'U not Ford (c=60), -')
+16 ('Diamond Q c=84 parents [1, 1, 60]', 'U not Ford (c=60), -')
+32 ('Diamond Q c=84 parents [1, 1, 60]', 'U not Ford (c=84), -')
+288 ('Ford Q', 'r=1', 'U Ford, SAME-SIGN split')
+144 ('Ford Q', 'r=1', 'U Ford, opposite-sign split')
+1624 ('Ford Q', 'r>1', 'U Ford, SAME-SIGN split')
+1136 ('Ford Q', 'r>1', 'U Ford, no split')
