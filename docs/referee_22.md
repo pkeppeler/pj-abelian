@@ -320,3 +320,36 @@ Mutants C1 (sign of w'), C2 (level-3 pieces not searched) and C3 (Def. 7.1 sign)
 | `r22_ef4_c4ford.py`, `_100.log` | item 2: (EF-4) tile part at the c = 4 Ford centre, finite exact |
 | `r22_ef4_cells.py`, `_1500.log` | item 2: cell partition and witnesses for (a) and (c) |
 | `r22_ef4_mutate.sh`, `.log` | item 2 mutations |
+
+## 4. Addendum (after the orchestrator's notes of 22:16 and 22:24)
+
+### 4.1 Item 1: mirror face offsets, and the shared inputs
+- **Offsets.** `dt2b_sym.py` and my `r22_dt2b_indep.py` use a face label only as a name. The offsets written in a
+  label ("@(1,1)") are never read. Matching is done on the face's source triple (names placed by `annals_96sym.pl`)
+  and a lambda found by the search. In the mirror run, sources are renamed by `mren` (phi on tile names), and the
+  label string is only an identifier for "the face whose source is mren(R10, R31, T2+)". So R20's finding (the
+  mirror transfer is (phi, M), and "G_m = phi(G) with offsets kept" is false for 8/12 faces) does not touch 10.16 or
+  sec. 1.6. Both need only two things: that the mren'd source triples are the face sources of G_m (P1m/P2m, 11.11,
+  11.20), and P4's distinctness of the rho's mod L at mirror Q (11.20). Neither reads face offsets.
+- **Shared inputs.** The C3 step (sec. 1.4) uses P4 (the face's rho is the unique common vertex of its source; the
+  rho's are distinct mod L_Q) and Lemma 7.3 T4/T5 at Q (IH). The search uses Lemma 5.1 via `annals_96sym` (mutant M7,
+  a flipped Lemma 5.1(b), is caught), P3's face list (12 = F, cross-checked against `annals_77graph.log`) and P1/P2
+  for which types are needed. I did not re-derive P1-P4 or Lemma 5.1. They are cited, exactly as for L32's proof, so a
+  false step there would hit both proofs. Prop. A's uniqueness is used only through P4's distinctness, which 11.20
+  derives from 6.1-EDGE and (F2).
+
+### 4.2 Item 2 against 11.21 as amended in M60
+- Reruns from a clean archive of `origin/claude/sleepy-newton-ik980m` (686ab45): `annals_ef4_sym.py`,
+  `annals_ef4_diam.py 1500` and `annals_ef4_c4z.py 600` all give exit 0 and byte-identical logs. The new cell
+  gates PASS.
+- The M60 gate's witnesses are "integer points with q1 > q2 >= 1". Several are not coprime ((4, 2), (6, 2), ...),
+  so they are not admissible Ford parameters. That is harmless for the logic (the forms are homogeneous), but it is
+  not a non-vacuity check in the admissible sense. `r22_ef4_cells_1500.log` gives coprime witnesses and real
+  quadruples for all 32 cells.
+- The findings of sec. 2 stand unchanged under M60:
+  - **The c = 4 Ford centre (r = 1) is still outside (a)'s cells.** The gate checks coverage of (1, oo), not of
+    r = 1. Closed by `r22_ef4_c4ford.py` (sec. 2.4); L23 should add it.
+  - The Diamond by-hand sentence (sec. 2.6) is still missing.
+  - The "matcher" citation (sec. 2.8) is still there.
+- Not in scope here: the LAT/SLOPE additions of M62 (the e parallel to the line axis gate, LAT/SLOPE counters). I
+  reran them only as part of the scripts; they pass.
