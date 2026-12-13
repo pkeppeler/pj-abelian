@@ -343,3 +343,118 @@ Logs: `analysis/referee_12/rerun_*.log`.
     (F8, F9).
   - Carry "Lap = P on Z^2" as the induction statement (F10).
 - Open: K2 chain existence, (LB), and (M) (under L23's review). Everything else in the chain is [proved] or [cited].
+
+## Addendum (after L23 d79637d and L24 3ae1984 / d9dfc1b, merged in 892287d)
+
+Scope: the revised LAP.md sec. 2 ((M) with the hypothesis N̄(x) ⊆ T0 ∪ T0', and the "diagonal pair" at seam ends),
+the new sec. 6.2 (pair lemma F, (J), corollary (K3+), Theorem 10.3), and the orchestrator's questions (a) and (b).
+Sec. 8 (where F's induction stalls, SE) was read for context only. L21's new material is outside scope ((D)/K3.md).
+
+### A.1 Theorem W, revised: PASS
+
+F2 and F3 are resolved by the restatement: (M) now carries the hypothesis and is labelled [cert], not cited.
+
+**The seam-end case [proved].**
+- Setup. Let x ∈ ∂T0 lie in three tiles. No vertex lies in four tiles, and each tile's squares at x form one arc. So
+  the cyclic owners are A, A, B, C, with C's square between B's and the second A square.
+- C's square has exactly two edges at x: one shared with B's square, one with an A square.
+- So all four edges at x belong to squares of A ∪ B, and N̄(x) ⊆ A ∪ B. The same holds dropping B instead of C.
+- A and B touch, so B = A ± v_{j0}, and the slopes of g|A, g|B differ by ±a_{j0} (Lemma 10.1). The pair is
+  left-lattice adjacent, and after a Λ-translation (with the roles swapped if the sign is minus) (M) applies with its
+  hypothesis satisfied.
+- x ∈ ∂A ∩ ∂B, so any chain member containing x has x on its boundary, and Lemma 2 + W(C') finish.
+- When x lies in two tiles, all four squares are in A ∪ B, and the same argument applies.
+
+**[cert] `ref12_seam.py 1500` (new, `ref12_seam_1500.log`), all 4024 tiles, PASS:**
+- 557,664 boundary vertices: 533,520 lie in 2 tiles, 24,144 lie in 3 (= 6 per tile), none in 4.
+- Every tile's squares at x form one arc, and every 3-tile split is 2,1,1.
+- For each of the 48,288 diagonal pairs (both choices of the dropped tile) and each 2-tile point, N̄(x) lies in the
+  union, and the two tiles differ by ±v_{j0}.
+
+This also certifies the six-triple-points count used in CNT (a).
+
+**Remaining fixes for W:**
+- F1 (the unit-circle form of Lemma 0, used by the c_i = 1 clause of (M)) and F4 (the FD identification) still
+  apply.
+- The c_i = 1 clause should still be attributed to the proof of Lemma 10.2 (F2, citation only).
+- **(M) moves to the open list**, per the orchestrator: true with the hypothesis, [cert] to c = 1500 (L23); its proof
+  needs L23's diagonal lemma (S2), now owned by L24. It is not a cited input.
+
+**Citation hygiene.** LAP.md cites `thickweb_1500.log`, which is not in the repo (only `thickweb_400.log`), and
+`k3pair_600.log`, which is listed in `lines/L24/.gitignore`. Commit both, or cite the committed ranges (c <= 400 for
+thickweb; c <= 150 for k3pair). See A.3 for my rerun of k3pair 600.
+
+### A.2 Question (b): the corollary in sec. 6.2 [proved]
+
+Claim: Lap g(x) = 1 + Σ_{y ∈ N(x) \ T(p1)} D(y). It is correct. Lemma 1 for p1 gives
+Lap g(x) = Lap G_{p1}(x) + Σ_{y ∉ T(p1)} (g - G_{p1})(y), and:
+- **W.** Lap G_{p1}(x) = Lap g_{C(p1)}(x - t) with x - t ∈ ∂T_{C(p1)} (x ∈ ∂T(p1) is part of (J)). So W(C(p1))
+  gives 1. C(p1) is smaller than c0: p1 ≠ T0 because x ∈ int T0, and no neighbour tile contains an interior point
+  of T0.
+- **Every such y lies in T(p2).** (J) has N̄(x) ⊆ T(p1) ∪ T(p2), and pieces carry the restriction of g, so
+  g(y) = G_{p2}(y) and (g - G_{p1})(y) = D(y).
+- **F's hypothesis x ∈ T(p1) ∩ T(p2).** The statement of (J) omits it, but `k3pair.py` draws both pieces from those
+  containing x (line 40). **Fix:** add "x ∈ T(p1) ∩ T(p2)" to (J).
+- **The bound.** F kills covered edges, (J) leaves at most one uncovered y, and |D| <= 1 makes that term >= -1. So
+  Lap g(x) >= 0.
+
+### A.3 Question (a): does sec. 6 still need a count?
+
+- **Proved, needs no count.** int T0 splits into points interior to subtiles and W = {k >= 2}, so the unknown set is
+  U = {x ∈ W : k >= 3} ∪ ({cent} ∩ W). The centre is in W iff c4 = 0 (L21). So "(by (\*) there are no others with
+  k >= 2)" is not needed for that part.
+- **What is still needed.** (J), and hence (K3+), is stated and checked only at k = 3 points (`k3pair.py` line 35
+  selects k == 3, plus the centre when k = 2).
+  - A generic k >= 4 point would be in U with no bound. And Σ_U Lap = Σ_U P would then be negative, so the
+    "each is 0" step fails.
+  - The Mass Lemma (Σ_W(k - 2) = 4) does not exclude k = 4 points: two k = 4 points also sum to 4.
+  - So sec. 6 needs exactly one of:
+    - (i) "generic tiles have no k >= 4 point" ([cert]: `counts.py 1500`, and my `ref12_check.py 1500`: 3076 of
+      3076 generic tiles have U = four k = 3 points, plus the centre iff c4 = 0); or
+    - (ii) (J) stated for **every** x ∈ U, any k (so including k >= 4 and the centre for any k).
+  - Neither is proved. Both are [cert] to c <= 1500: k = 4 points are absent, so (ii) holds vacuously there.
+- **Recommended form: (ii).** It is the honest statement of what the pair search must deliver, and it makes the count
+  a consequence. If Lap g >= 0 on all of U, then Σ_U Lap = Σ_U P <= 0 forces Lap = 0 and P = 0 on U. Hence no k = 4
+  point, and the centre has k = 2.
+- **Does (J) cover every k >= 3 point it needs?** Yes, under (i), as [cert] at c <= 150 (committed log, which I
+  reran identically from a clean clone) and at c <= 600 (see below). Under (ii), its scope must be widened in the
+  statement. In the computed range that changes nothing.
+- **"Exactly four junctions".** Neither the reduction nor (J) uses it. Only LAP.md's prose and the symmetry remark do.
+- **Sec. 6.1's hypotheses.** F8 (list W/(M), the FD base and the restriction) and F10 (induction on Lap = P over
+  Z^2) still apply. F11 (the symmetry remark when c4 = 0) also stands.
+
+### A.4 Theorem 10.3 (sec. 6.2): PASS as a reduction
+
+- The chain is: W (sec. 2, via (M)) + K2 (chains) + corollary (F, (J)) + sec. 6.1 counting (the Mass Lemma, plus (i)
+  or (ii) above) ⇒ Lap g_C = P_C for every C.
+- I checked it end to end. It is well founded:
+  - W(C0) uses smaller chain circles;
+  - K2 and the corollary use W of piece circles smaller than c0;
+  - the subtile values use induction.
+- The status label should read **[proved] from F, (M), K2-existence, (J) on all of U (or (J) + "no k >= 4"), the FD
+  base including F4, and the Mass Lemma**. Every input except the Mass Lemma, the cited Annals statements and the
+  FD lemmas is [cert] only.
+
+### A.5 Revised list of inputs (replaces sec. 2.4's "Open")
+
+**Open, [cert] only:**
+1. (M) with the hypothesis N̄(x) ⊆ T0 ∪ T0': [cert] c <= 1500 (L23); its proof needs (S2).
+2. K2 chain existence: [cert] c <= 600 (L24 `thick_600.log`).
+3. The junction bound. Either route closes it, and each is [cert] only:
+   - the one-sided bound (LB) at every x ∈ U; or
+   - F (pair lemma: [cert] depth <= 2 c <= 300, depth 3 c <= 200) + (J) on all of U ([cert] c <= 150 committed;
+     c <= 600 per my rerun below).
+4. If (J) is kept at k = 3 only: "no generic k >= 4 point" ([cert] c <= 1500).
+
+**Cited and project inputs:** as in sec. 2.4, minus (M), plus the FD identification (F4, [cert]).
+
+### A.6 Reruns for the addendum (from a clean clone of 892287d)
+
+- `k3pair.py 150 k2 3`: identical to the committed `k3pair_150.log` apart from timing. Log
+  `analysis/referee_12/rerun_k3pair_150.log`.
+- `k3pair.py 600 k2 3` (691 s; its own log is gitignored in lines/L24). Log
+  `analysis/referee_12/rerun_k3pair_600.log`.
+  - All 3360 junctions (k = 3) and all 108 c4 = 0 centres have best bound 0, i.e. (J) holds.
+  - k = 2 points: 20,896 have bound 1; 776 have bound 0 (these need K2's chains).
+  - So the c <= 600 claim for (J) reproduces.
+- `ref12_seam.py 1500` (A.1): PASS.
