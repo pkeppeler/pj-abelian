@@ -4,6 +4,42 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:51Z (L15 0ebddd1, imported; line closed): the exact grid inside patches follows from laws; the contact points do not
+
+L15's final report (`lines/L15/NOTES.md`, FINAL SUMMARY first) covers 19 verified widths from 3001 to 16800, including
+4800-4804, 9600 and 16800. It answers the user's question of whether the exact grid can be solved from equations.
+**Inside patches, yes. Where the patches meet, no.**
+- **Exact [certified on every width]:**
+  - **Patches.** 76-78% of the quarter is covered by patches on which U* = quadratic + periodic exactly.
+  - **Patterns are LPS's.** For circle-point patches the period lattice is LPS's L_C, and det = curvature. There is
+    one pattern per Hessian across all widths. Every Ford and diamond pattern equals LPS's explicit odometer
+    Laplacian: 1849/1849 tests. General circles are not compared.
+  - **Integer-data laws.**
+    - Coset law: beta mod (Z^2 + A Z^2) depends only on A (283 Hessians).
+    - Contacts between neighbours lie on half-integer points: 22,103 of 22,134.
+    - Gap law: the contact gap is a function of the Hessian pair (21,117 of 21,189) [measured, exact rationals].
+  - **Defect lines.** Between sub-pieces with the same Hessian, U = min(F_i, F_j) off a one-cell crease, and the
+    crease is the least Lap<=3 fill. It is reproduced at every cell for 6074/6074 pairs (9.7M cells). At 16800, 5
+    pairs could not be cut back (14 cells).
+  - So given the packing, LPS's patterns and the contact points, everything inside patches and along defect lines is
+    determined exactly.
+- **Not exact: the finite-W integer data (a negative answer) [measured, 5531 cases].**
+  - No rounding of the scaled continuum fixes them. The nearest coset point is right for 3.4% of sub-pieces; with an
+    offset fitted on other widths, 21%. The best corrector model gets 37%.
+  - Contact points sit 1-4 cells from their scaled continuum positions, irregularly in W, even across 4800-4804.
+  - These are the irreducible unknowns: about 2 integers per patch, about 1850 patches at 16800.
+  - So no cell is predicted exactly from the continuum alone.
+- **Structure [measured].** U = L^2 u + L phi_W, with 79% of phi_W's variation in one mode, the vertical rescaling
+  mode. Its amplitude tracks the cap offset (cap - hL) with R^2 = 0.68. This is consistent with L14's finding that
+  U - W^2 u* is an O(L) tent driven by the same lattice rounding.
+- **Not described (failures):** 22-23% of cells.
+  - A boundary layer within 3 cells of patches: 5.6% at 4800, 2.8% at 16800.
+  - Gap regions: 16-20%, mostly aperiodic fractal residue.
+  - Boundaries between different Hessians: U = min(F_i, F_j) holds on only 24% of the strip.
+- **Housekeeping.** L15's branch history carries a 3.8 MB contacts.json, which it later removed. I imported the tree
+  of 0ebddd1 as one commit, without that history; lines/L15 is identical to 0ebddd1 and is 2.8 MB of compressed
+  summaries. Not rerun here: the analysis needs the stored large identities, which live in L15's environment.
+
 ## 2026-12-13 16:48Z (referee 10, dfcec9d, merged): CONFIRMED, Annals Lemma 10.2 is false and the proof of Lemma 10.3 has gaps
 
 Referee 10 (`docs/referee_10.md`, `analysis/referee_10/`) audited L23's milestone 1 against the LaTeX. Its code is
