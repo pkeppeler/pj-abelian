@@ -5,11 +5,14 @@ Checks, for every Ford tile p/m with 2 <= m <= Q (0 <= p < m):
       neighbour values used in the hand computations (sec. 2 of the write-up) agree with Lemma 4.1;
   (W) the web (points of int T on >= 2 piece boundaries) is exactly arms u corners, and every other piece-boundary point
       of int T lies in the interior of another piece (both layouts);
-and, running the chain induction inside every tile p/q <= Q (clusters = the groups of sec. 4):
+and, running the chain induction inside every tile p/q <= Q (clusters = the groups of sec. 3.2):
   (A) Step A: with Z = union of copy interiors, outside burnt, all piece interiors frozen, the rest of Z burns; arm
       endpoints lie outside Z; arms and corners lie in no other copy's interior;
   (B) Step B: the next-level groups are exactly the classified chains/pairs/singles, of the right tile, step and
       orientation, and distinct groups are separated (no two interiors overlap or are 4-adjacent).
+  (C) Lemma 4.1 consistency asserted directly (all five prescriptions agree on [0,m]^2, m <= Q); Lap g <= 1 on [0,m]^2;
+  mutation controls: (i) corner Lap lowered by 1 with F frozen (weak: confirms the loop reads lap); (ii) referee 7's
+  stronger control: no freezing, chains of length >= 3 from the real recursion, Lap lowered by 1 at a corner of a middle copy.
 Usage: python3 ford_repair_check.py [Q=64]   Log: ford_repair_check.log   Exits nonzero on failure.
 """
 import os, sys, importlib.util, io, contextlib
@@ -66,6 +69,21 @@ for m in range(2, Q + 1):
         (p1, q1), (p2, q2) = parents(p, m)
         check(p1 * q2 - p2 * q1 == 1 and q1 + q2 == m, f'Farey relation {p}/{m}')
         L = lapT(p, m); t = T(p, m)
+        # (C) Lemma 4.1 consistency, asserted directly from the parents' tiles
+        def Tfull(r, n):
+            k_ = (r - r % n) // n; b_ = T(r, n)
+            return {x_: v_ + k_ * x_[0] * x_[1] for x_, v_ in b_.items()}
+        g1, g2 = Tfull(p1, q1), Tfull(p2, q2)
+        for x0 in range(m + 1):
+            for y0 in range(m + 1):
+                vs = []
+                if not (2 <= x0 <= m - 2 and 2 <= y0 <= m - 2): vs.append(cdiv(p * x0 * y0, m))
+                if x0 <= q1 and y0 <= q1: vs.append(g1[(x0, y0)])
+                if x0 >= q2 and y0 >= q2: vs.append(g1[(x0 - q2, y0 - q2)] + p2 * (x0 + y0) - p2 * q2 + 1)
+                if x0 >= q1 and y0 <= q2: vs.append(g2[(x0 - q1, y0)] + p1 * y0)
+                if x0 <= q2 and y0 >= q1: vs.append(g2[(x0, y0 - q1)] + p1 * x0)
+                check(len(vs) >= 1 and all(v == t[(x0, y0)] for v in vs), f'Lemma 4.1 consistency {p}/{m} {(x0, y0)}')
+        check(max(L.values()) <= 1, f'Lap <= 1 fails on int T {p}/{m}')
         arms, corners, web = web_formula(m, q1, q2)
         for x in arms: check(L[x] == 1, f'arm Lap {p}/{m} {x}')
         for x in corners: check(L[x] == (0 if m > 2 else -2), f'corner Lap {p}/{m} {x}')
@@ -131,7 +149,7 @@ def classify(chain):
         for j in range(k): groups.append({'ori': 'D', 'copies': [E[j][0], E[j][1]]})
         groups += [{'ori': 'D', 'copies': [E[j][2]]} for j in range(k)] + [{'ori': 'D', 'copies': [E[k - 1][3]]}]
     return [groups]
-nclus = 0
+nclus = 0; m2_total = m2_caught = 0
 for q in range(2, Q + 1):
     for p in range(q):
         if gcd(p, q) != 1: continue
@@ -179,6 +197,15 @@ for q in range(2, Q + 1):
                         kn = sum((x[0] + d[0], x[1] + d[1]) in unb for d in N4)
                         if kn <= lap[x] + 2: unb.discard(x); ch_ = True
                 check(unb == F, f'Step A {p}/{q} {ch["ori"]} m={m} k={len(cps)}')
+                # mutation control (ii), referee 7: no freezing, k >= 3, Lap - 1 at a corner of a middle copy
+                if len(cps) >= 3 and q <= 40:
+                    o = cps[len(cps) // 2][1]; c = min(web_formula(m, q1, q2)[1]); c = (c[0] + o[0], c[1] + o[1])
+                    lm = dict(lap); lm[c] -= 1; u2 = set(Z); ch2 = True
+                    while ch2:
+                        ch2 = False
+                        for x in list(u2):
+                            if sum((x[0] + d[0], x[1] + d[1]) in u2 for d in N4) <= lm[x] + 2: u2.discard(x); ch2 = True
+                    m2_total += 1; m2_caught += bool(u2)
                 # Step B classification and separation
                 for groups in classify([ch]):
                     allsubs = set(s for g_ in groups for s in g_['copies'])
@@ -206,9 +233,11 @@ for q in range(3, 13):
                 if x in F: continue
                 if sum((x[0] + d[0], x[1] + d[1]) in unb for d in N4) <= lap[x] + 2: unb.discard(x); ch_ = True
         mut_total += 1; mut_caught += (unb != F)
-log(f'mutation control (corner Lap lowered by 1, 3 <= q <= 12): Step A fails in {mut_caught}/{mut_total} tiles')
+log(f'mutation control (i) (corner Lap lowered by 1, 3 <= q <= 12): Step A fails in {mut_caught}/{mut_total} tiles')
 check(mut_caught == mut_total, 'mutation not detected')
 log(f'(A),(B): chain induction inside every Ford tile p/q, 2 <= q <= {Q}: {nclus} chains checked')
+log(f'mutation control (ii) (no freezing, chains k >= 3, q <= 40, corner of a middle copy Lap - 1): Z fails to burn in {m2_caught}/{m2_total} chains')
+check(m2_caught == m2_total, 'mutation (ii) not detected')
 # Count only, for comparison with referee 5's ford_chain.py, which groups the m >= 2 sub-pieces of a cluster by
 # "interiors overlap or are 4-adjacent" and recurses on those clusters (no classification). Independent reimplementation.
 nref = 0

@@ -4,6 +4,95 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:56Z (L20 final e9561f1, merged): (a2) certified for every circle with c <= 600
+
+- **The integer-odometer cross-check to c <= 600 passes** (`lines/L20/crosscheck.log`, 4a6fe8b).
+  - It covers 1228 circles: 358 Ford and 870 non-Ford, including all 435 of L13's gasket circles with c <= 600.
+  - For every one: the tile is a disc and tiles the plane, Λ_C = L_C, and the Lemma 10.3 pattern equals the Laplacian of an independently built integer odometer.
+- **(a2) is certified for every circle with c <= 600** (was 150). The chain: tile and pattern, then direct burning of int T_C, then Theorem R steps 2-3 and Annals Lemma 4.4.
+- **For c <= 1500,** G1-G5 hold and the tile interior burns, given the Lemma 10.3 pattern.
+- **General circles: not closed.** (a2) reduces to G2, G3 and G5 (and the overlap half of G4) for chains of Annals tiles.
+  - Next candidate: a chain layout lemma (L1)-(L3) from the double decomposition of Annals Lemma 7.3.
+  - Alternative: a finite-type computer-assisted proof. It is unverified whether the layout is finite-type.
+- L20 is done pending referee 8's audit.
+
+## 2026-12-13 15:49Z (L13 cdd4e73 + 27c739b, merged): referee 7's fixes are applied to the Ford repair
+
+- **F1:** `C1a_ford_repair.md` now lists its Annals inputs exactly: Lemma 4.1, the first clause of Lemma 4.2, Lemma 4.4, and the two fixed reductions of Prop. 4.3.
+  - The new Lemma B proves Lap g <= 1 on [0,m]^2 by induction, from the boundary clause, Lemma L and Lemma W, and extends it by periodicity.
+- **F3, F4:** done.
+- **F2:** referee 7's stronger mutation control is added (no freezing, chains k >= 3 from the real recursion with q <= 40, corner of a middle copy lowered by 1). It fires in 17,554/17,554 chains. The old control is kept and labelled weak.
+- **F5:** Lemma 4.1 consistency is now asserted directly on all five prescriptions at every point of [0,m]^2 for m <= 64, and Lap <= 1 on int T is checked.
+  - L13 reports that a first version of the assert failed because of a bug in the check itself (the parent's p was reduced mod q1, which drops the x1 x2 term). After the fix it passes, which shows the assert is live.
+- **Full rerun at q <= 64:** PASS with the same counts (1259 tiles, 435,575 chains, referee-5 count 689,687).
+- **`docs/citations_hardening.md`:** Ford (a2) is low risk (proved, refereed). The orchestrator updated diamond (a2) to low (refereed, R7 part D). The moderate-high risk is now only non-Ford, non-diamond circles (L20, referee 8).
+- Orchestrator rerun of the updated script (clean archive of 27c739b): exit 0, RESULT: PASS, 6m53s, log identical to the committed one.
+
+## 2026-12-13 15:48Z (referee 7 part D, 29b20dd, merged): (a2) for all diamond circles is proved and refereed, with no Annals citations left except Lemma 4.4
+
+- Referee 7 audited `analysis/diamond_orch/DIAMOND.md`. **Verdict: correct.**
+  - Lemmas D0 and D check by hand, including the extremal choice, the tie-break, the reflection symmetry and both cases.
+  - The setting matches Annals Lemmas 4.5 and 4.6.
+- **Upgrade:** the inputs the note had only certified for k <= 200 are now proved for all k.
+  - By hand (D3): T_k ∩ (T_k + w) is nonempty only for w in {0, ±u_i}; the overlap sizes are 3, 2k and 2k; a residue count gives the covering T_k + L_k = Z^2; the web network is connected.
+  - By machine (D4, `analysis/referee_7/diamond_allk.py`): exact polynomial identities per parity class, with signs and T_k membership proved on cones in (k, j), prove for all k:
+    - Lemma 4.5's consistency;
+    - the rule cocycle;
+    - the Lemma 4.6 web clause (Lap = 1 on all 16 web families).
+    Three mutations each make it fail.
+  - **So (a2) holds for every diamond circle given only Annals Lemma 4.4 (complete) and the two fixed reductions.**
+- Minor fixes D-F2 and D-F3 are applied in DIAMOND.md: the reduction uses covering, not disjointness.
+- Orchestrator rerun of `diamond_allk.py` from a clean archive: PASS, 0.08 s.
+- Not checked by referee 7: which circles of our band packing are diamond circles. This is not needed. (a2) is required for every circle, and the diamond family is one fully covered subfamily.
+- **(a2) status:**
+  - Ford, all q: proved and refereed.
+  - Diamond, all k: proved and refereed.
+  - All other circles: reduced to G2, G3 and G5 (L20); referee 8 is auditing.
+
+## 2026-12-13 15:46Z (orchestrator): digest of the remaining uploaded papers, relayed to L14, L15 and L16
+
+`docs/library/DIGEST_uploads_1213.md` covers Friedrich-Levine, Dhar-Sadhu-Chandra, Melchionna, Levine-Peres, Bou-Rabee and Kalinin-Shkolnikov. A reading agent wrote it; the orchestrator spot-checked the key quotes.
+- **No finite-size correction, rate or exact formula exists for any feature of the identity on rectangles or squares.** Levine-Peres (p.27) list the identity's scaling limit as open; Kalinin-Shkolnikov (p.3) likewise. So L16's pre-registered prediction method has no exact alternative to compare against.
+- **The only proved first-order pointwise bound** for an abelian identity is Melchionna Lemma 4.4 (peak ellipses, O(R) on an odometer of size R^2). It uses the comparison sup_E |o - v| <= sup_dE |o - v| for two recurrent functions.
+  - It might transfer to subregions of the rectangle. That is unverified; L16 is checking it as a route to its gap (N1).
+- **L14:** Friedrich-Levine correct the seed in both directions (fire hills, unfire holes), and "the correctness of the output does not" depend on the seed (p.10).
+  - With L16's hs.c peeling, this suggests seeding by rounding and peeling, instead of needing a margin proved safe.
+  - Seed construction (304 s) now dominates toppling (52 s) at W=4800.
+- **L15:**
+  - Dhar-Sadhu-Chandra's interface rule (rank-one jump across straight C^1 interfaces) and junction rule (no three-patch junctions).
+  - Kalinin-Shkolnikov's proof that (p,q)-strings exist, but only on the all-3 background.
+  - Bou-Rabee's "recurrent implies boundary of Gamma" argument, and his recurrent but non-maximal odometers, a precedent for patches that carry two patterns.
+  - Each is relayed as a cheap test.
+- All three lines received these notes as information, not as new tasks ahead of their current milestones.
+
+## 2026-12-13 15:43Z (L20 631d5f1 + 24b0a04, merged; referee 8 launched): general circles reduced to three layout properties of tile chains
+
+`lines/L20/general_repair.md` (labels: [proved], [cert], [cited]).
+- **Lemma A [proved]:** a general Step A.
+  - The deficit is d = 3 - s - Lap, where s is the number of separating edges.
+  - Under G1-G5, every stable set lies in the union F of sub-piece interiors.
+  - The proof: the separating-edge graph Σ is a forest (a cycle would enclose a sub-piece, whose Z^c vertex reaches infinity, by G2 and G3). A component of a stable set's trace in Σ has two leaves of deficit 1, which G5 forbids.
+- **Theorem R [proved]:** if G1-G5 hold for every cluster of the recursion, then (a2) holds for C.
+  - It uses the reduction to one tile (Annals Lemma 10.2, Lap = 1 on the web) and Annals Lemma 4.4.
+  - It does not use Lemma 10.5's Claim, and needs no Ford or diamond base cases: the induction ends at unit tiles.
+- **Hypotheses:**
+  - G1 [proved].
+  - G4: proved without overlaps, certified with overlaps.
+  - **G2, G3, G5 (topology of chains of Annals tiles): certified, not proved.** This is the remaining gap. The proposed route is a chain layout lemma from the double decomposition of Annals Lemma 7.3.
+- **Certificates:**
+  - `stepA.py 1500`: G1-G5, the Step B classification and direct burning all PASS on 4024 circles (898 Ford, 3126 non-Ford), 678,144 clusters.
+  - `chain.py 1500`: referee 5's chain induction run literally, PASS; 945,852 clusters, chains up to 36 copies.
+  - `crosscheck.py 300`: the Lemma 10.3 pattern equals Lap of an independent integer odometer for all 498 circles with c <= 300. The c <= 600 run is pending; until it lands, the integer-odometer cross-check covers c <= 300.
+- **Failed candidates** (`failed_candidates.py`):
+  - F1: the Ford-style one-round Step A fails at the c=12 diamond tile.
+  - F2/F3: the union-of-copies form fails at c=24, where a Soddy-twin child is enclosed.
+  - Both are mechanism failures, not counterexamples to (a2).
+- **Orchestrator rerun** (clean archive of 24b0a04):
+  - `chain.py 600`: PASS, 1228 circles, 116,972 clusters, chains up to 22 copies, matching the write-up's figures; 14 s.
+  - `stepA.py 300`: PASS, 498 circles, 16,746 clusters; 6 s.
+  - The c <= 1500 runs were not repeated.
+- **Referee 8** (session_01Vp5YgWQuKJCXgc1LtKZ2aY, branch claude/referee-8, full network) is auditing Lemma A, Theorem R, the Annals inputs and the certificates, with an independent check. It is also asked to try G2, G3 and G5 for single tiles from Annals Lemma 7.3.
+
 ## 2026-12-13 15:41Z (referee 7 ac3e9ee, merged): the Ford repair is correct; (a2) holds for all Ford circles
 
 Referee 7 audited `lines/L13/C1a_ford_repair.md` (dfe04e8) line by line against the Annals LaTeX source (`docs/referee_7.md`).

@@ -25,7 +25,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | DONE (e560ee2, 411fd6e; degenerate fans 0853b6f, merged): FI-Y B fixed by run (1210 rel.), FII-Y no issue |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | librarian, full network: SWEEP.md 8362265 merged; requests routed via orchestrator (its brief forbids direct contact; push only to its own branch) |
-| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | Ford repair refereed PASS by R7 (ac3e9ee); applying R7 fixes F1-F5 |
+| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | Ford repair final (27c739b, merged): R7 fixes F1-F5 applied; PASS q<=64 |
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | M1 merged (3b48853): full continuum evaluator incl. recursive LPS fills; V <= U on every cell at 9600/16800; seeded margin-0 run at 4800 PASS, 2x fewer topplings; timings next |
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | M2 merged (f4cbf7b): integer data fixed by half-integer contact points; no rounding rule; W-dependence ~ one rescaling mode tied to cap; large widths running |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d merged): c(W) certified to ~1460; exact rule c = f(axis Y0 moment) (orch-checked 141/141); predictions pre-registered (3762434); O(1) bound reduced to pointwise rate (N1) |
@@ -34,9 +34,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | DONE (ae5725f merged): Claim false as printed (v2-v4; no erratum), gap genuine; chain-induction repair for all Ford circles (q<=64 real, m<=40 synthetic); tile-free cert sound |
 | L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | DONE (05afd19, a5eb9fb, 18353ad merged; refereed by R6, findings closed): K1 proved mod C2 (no LPS); K2 = 1-1/tau conditional on (a2) |
-| L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | M2: Lemma A (forest argument) proved under G1-G5; G1-G5 cert on all clusters c<=600 (to 1500 running); proving G2,G3,G5 next |
+| L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | DONE pending R8 (e9561f1 merged): Lemma A + Thm R proved; (a2) cert c<=600 (crosscheck PASS 1228 circles); G1-G5 cert c<=1500; G2,G3,G5 open in general |
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
-| R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee merged): Ford repair correct, (a2) all Ford circles proved given Lemma 4.1, 4.2 boundary clause, 4.4, reductions; F1 bookkeeping, F2-F6 cosmetic; diamond note audit optional |
+| R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
+| R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | auditing L20 general_repair.md (Lemma A, Thm R, G1-G5 certificates) |
 
 ---
 

@@ -6,8 +6,14 @@ commit ae5725f on `claude/sleepy-newton-ik980m`). This file writes out every cas
 for all q, and plugs the result into the maximality argument.
 
 **Result.** (IR_q) holds for every Ford tile, all q. With Annals Lemma 4.4 and the fixed reductions of Prop. 4.3, every
-Ford odometer g_pq is maximal, so **(a2) holds for all Ford pieces (families 1-3, all q)**. Inputs: Annals Lemma 4.1
-(complete proof) and elementary ceil identities proved below. Nothing else from the Annals is used.
+Ford odometer g_pq is maximal, so **(a2) holds for all Ford pieces (families 1-3, all q)**. Inputs from the Annals:
+* Lemma 4.1 (complete proof);
+* the first clause of Lemma 4.2 (periodicity of Lap g, and Lap g = 1 on dT; complete, explicit published proof);
+* Lemma 4.4 (complete proof);
+* the two reductions of Prop. 4.3 as fixed in `C1a_hessians.md` sec. 3.
+Everything else (the "moreover" values of Lemma 4.2 that are used, Lap g <= 1, and interior rigidity) is proved here.
+Refereed by referee 7 (`docs/referee_7.md`, ac3e9ee): correct, no gap. Its bookkeeping and cosmetic fixes F1-F5 are
+applied.
 
 Script: `repair/ford_repair_check.py` (log `repair/ford_repair_check.log`). It checks every written case for q <= 64,
 exactly (sec. 6).
@@ -53,7 +59,8 @@ Lemma 4.1 (as used; `ford_odometer_cert.py` implements exactly these prescriptio
 * (E_3) g(x) = g_2(x - (q_1, 0)) + p_1 x_2 on E_3 = (q_1, 0) + [0, q_2]^2;
 * (E_4) g(x) = g_2(x - (0, q_1)) + p_1 x_1 on E_4 = (0, q_1) + [0, q_2]^2.
 
-Here g_i = g_{p_i q_i}, and for m = 1, g = p x_1 x_2 on [0, 1]^2 (so (B) holds there too). By induction g is symmetric
+Here g_i = g_{p_i q_i}. For m = 1, Annals' base case is g_{p,1}(x) = x_1(x_1 - 1)/2 + p x_1 x_2; on [0, 1]^2 it equals
+p x_1 x_2, and only [0, 1]^2 is used (so (B) holds there too). By induction g is symmetric
 under (x_1, x_2) -> (x_2, x_1) on T: the prescriptions swap E_3 and E_4 and fix E_1, E_2 and (B). Each piece is a
 placed copy of a parent tile: g restricted to E_i is the parent's g plus an affine function. So Lap g at a point of
 int E_i is the parent's Laplacian there.
@@ -313,6 +320,19 @@ Ford tile. []
 
 ## 4. How it plugs in
 
+**Lemma B (Lap g_pq <= 1 on Z^2).** By induction on m, Lap g <= 1 on [0, m]^2 (Lap at x in [0, m]^2 is computed from
+the ambient g_pm):
+* on dT = [0, m]^2 \ [1, m-1]^2: Lap g = 1 (Annals Lemma 4.2, first clause);
+* at web points: Lap g = 1, 0 or -2 (Lemma L);
+* every other point of int T lies in an open piece interior (Lemma W), where Lap g equals the parent's Lap at an
+  interior point of the parent tile, which is <= 1 by induction (for m = 1, int T is empty).
+Lap g is L_pq-periodic (Lemma 4.2, first clause), and the translates of [0, m]^2 by L_pq cover Z^2, so Lap g <= 1 on
+Z^2. []
+
+Lemma B and Lemma 4.2's boundary clause are what the reductions and Lemma 4.4 need besides (IR_q): reduction 1 uses
+Lap g <= 1 off K, reduction 2 uses Lap g = 1 on dT and its translates, and Lemma 4.4 needs g superharmonic in its sense
+(Lap g <= 1).
+
 * **Annals Prop. 4.3.** The two reductions as fixed in `C1a_hessians.md` sec. 3 are:
   * X and X^C connected (the printed inequality is false pointwise, but the reduction is correct);
   * X^C inside one tile interior (complete).
@@ -335,10 +355,12 @@ Ford tile. []
 | input | status |
 |---|---|
 | Annals Lemma 4.1 (recursive definition, closed form (B) on the outer two layers) | complete published proof; checked exactly for q <= 64 |
+| Annals Lemma 4.2, first clause (Lap periodic; Lap = 1 on dT) | complete, explicit published proof (floor/ceil identities); used for Lemma B and reduction 2 |
 | Lemma 4.2 values at arms, corners, m = 2 centre | **proved above, all q** (ceil identities + (*)) |
+| Lap g_pq <= 1 on Z^2 (Lemma B) | **proved above, all q** (induction; used by reduction 1 and Lemma 4.4) |
 | Lemmas W, E, N, P (geometry, intervals) | proved above |
 | Dhar burning: order independence, monotonicity under freezing | standard (greatest valid set; valid sets closed under union) |
-| Prop. 4.3 reductions; Lemma 4.4 | fixed / complete (`C1a_hessians.md` sec. 3; referee 4, referee 5) |
+| Prop. 4.3 reductions; Lemma 4.4 | fixed / complete (`C1a_hessians.md` sec. 3; referee 4, referee 5, referee 7) |
 
 ## 6. Machine check (`repair/ford_repair_check.py 64`)
 
@@ -362,8 +384,14 @@ checks:
 * **(B)**
   * The groups of sec. 3.2 cover all sub-pieces.
   * Different groups are separated (no overlap, no 4-adjacency).
-* **Mutation control.** Lowering Lap by 1 at one corner of each tile (3 <= q <= 12) makes Step A fail in 44/44
-  tiles.
+* **(C)** Lemma 4.1 consistency asserted directly from the parents' tiles (all five prescriptions, every point of
+  [0, m]^2, m <= 64), and Lap g <= 1 on int T (Lemma B).
+* **Mutation controls.**
+  * (i) Lowering Lap by 1 at one corner of each tile (3 <= q <= 12), with F frozen, makes Step A fail in 44/44 tiles.
+    This is weak (referee 7, F2): a frozen corner can never burn at Lap -1, so it only confirms that the loop reads
+    the Laplacian.
+  * (ii) Referee 7's stronger control: no freezing, every chain with k >= 3 met in the recursion for q <= 40, Lap
+    lowered by 1 at a corner of a middle copy. Z fails to burn in every such chain (count in the log).
 * Result: PASS (`repair/ford_repair_check.log`, about 5.5 min).
 
 Referee 5's `ford_chain.py` reports 689,687 clusters for q <= 64. The difference from my 435,575 is only the grouping:
