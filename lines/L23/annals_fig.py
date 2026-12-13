@@ -3,7 +3,7 @@ arXiv source; pass its path). Adjacency = footprints share >= 2 vertices ("drawn
 boundary). Reports circles whose layout differs from the figure (Weisfeiler-Lehman signature, vertex colour = T/R and
 curvature rank) and pairs that meet in exactly ONE vertex (corner contacts, absent from the figure).
 Scope: non-Ford, non-Diamond circles with two parents of curvature > 1 (the paper's c1 >= c2 > 1).
-Usage: python3 annals_fig.py K path/to/tile4.tikzLattice used: the R_i^t tiles are T_i^+- shifted by v_0i = i v_i0 (e.leftdecomp); nothing else is translated.
+Usage: python3 annals_fig.py K [path/to/tile4.tikz | fig_tile4_adjacency.txt]  (default: the committed derived file)Lattice used: the R_i^t tiles are T_i^+- shifted by v_0i = i v_i0 (e.leftdecomp); nothing else is translated.
 """
 import sys
 from collections import Counter
@@ -14,9 +14,15 @@ def sig(tiles, rank, thr):
     E = [(a, b) for i, a in enumerate(names) for b in names[i + 1:] if len(Vs[a] & Vs[b]) >= thr]
     one = [(a, b) for i, a in enumerate(names) for b in names[i + 1:] if len(Vs[a] & Vs[b]) == 1]
     return A7.wl(names, E, rank), len(E), one
-K = int(sys.argv[1]); ft = A7.fig_graph(sys.argv[2])
-sizes = sorted({len(s) for lab, s in ft.items() if lab[0] == "T"}, reverse=True)
-fsig = sig(ft, {lab: (lab[0], sizes.index(len(s))) for lab, s in ft.items()}, 2)
+K = int(sys.argv[1])
+_names, _E, _rank = A7.fig_from_txt(sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].endswith(".tikz") else A7.FIG_TXT) \
+    if not (len(sys.argv) > 2 and sys.argv[2].endswith(".tikz")) else (None, None, None)
+if _names is None:
+    ft = A7.fig_graph(sys.argv[2])
+    sizes = sorted({len(s) for lab, s in ft.items() if lab[0] == "T"}, reverse=True)
+    fsig = sig(ft, {lab: (lab[0], sizes.index(len(s))) for lab, s in ft.items()}, 2)
+else:
+    fsig = (A7.wl(_names, _E, _rank), len(_E), [])
 quads = AO.enumerate_quads(K); units = {}
 def get(C):
     if C[0] == 0: return None

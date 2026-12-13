@@ -34,7 +34,7 @@ Checks per circle C0, 1 < c0 <= K:
        PHANTOM squares (not in T, all four corners in foot(T)) for every tile and tilde tile.
   FIG  Weisfeiler-Lehman signature of the 18-tile intersection graph {T_i^+-, R_i^t} (vertex colour = T/R and the
        curvature rank of its circle) vs the graph of Annals Fig. f.righttile (tile4.tikz), if given with --fig.
-Usage: python3 annals_tiles73.py K [--fig path/to/tile4.tikz] [--shard i n]  (checks circles with index = i mod n)
+Usage: python3 annals_tiles73.py K [--fig [path/to/tile4.tikz]]  (default: the committed fig_tile4_adjacency.txt) [--shard i n]  (checks circles with index = i mod n)
 Lattices used: T3/T4/T74 use Lambda = span(v_i0); the R_i^t tiles use v_0i = i v_i0 (as e.leftdecomp); the tilde
 tiling C77 uses L = i Lambda = span(v_0i). Sanity: C77 asserts no two placed tilde tiles share a square and total area c0.
 """
@@ -186,6 +186,27 @@ def fig_graph(path):
         tiles[lab] = sq
     return tiles
 
+FIG_TXT = __file__.rsplit("/", 1)[0] + "/fig_tile4_adjacency.txt"
+
+def fig_from_txt(path=FIG_TXT):
+    """(names, edges, rank) from the committed derived-facts file (rank = (T/R, size rank))."""
+    names, edges, rank = [], [], {}
+    for ln in open(path):
+        if ln.startswith("TILE"):
+            _, lab, n, r = ln.split(); names.append(lab); rank[lab] = (lab[0], int(r))
+        elif ln.startswith("EDGE"):
+            _, a, b = ln.split(); edges.append((a, b))
+    return sorted(names), edges, rank
+
+def fig_signature(path):
+    """WL signature and edge count of the figure graph, from tile4.tikz (if path ends in .tikz) or the derived file."""
+    if path.endswith(".tikz"):
+        ft = fig_graph(path)
+        sizes = sorted({len(s) for lab, s in ft.items() if lab[0] == "T"}, reverse=True)
+        return graph_sig(ft, {lab: (lab[0], sizes.index(len(s))) for lab, s in ft.items()})
+    names, E, rank = fig_from_txt(path)
+    return wl(names, E, rank), len(E)
+
 def graph_sig(tiles, rank):
     """tiles: name -> square set; rank: name -> colour. Edge if footprints intersect."""
     names = sorted(tiles); Vs = {n: verts_of(tiles[n]) for n in names}
@@ -196,12 +217,9 @@ def main():
     K = int(sys.argv[1]); t0 = time.time()
     figsig = None
     if "--fig" in sys.argv:
-        ft = fig_graph(sys.argv[sys.argv.index("--fig") + 1])
-        sizes = {lab[1]: len(s) for lab, s in ft.items() if lab[0] == "T"}
-        order = sorted(set(sizes.values()), reverse=True)
-        rank = {lab: (lab[0], order.index(len(s))) for lab, s in ft.items()}
-        figsig = graph_sig(ft, rank)
-        print("FIG: parsed", len(ft), "tiles; sizes", sorted((k, len(v)) for k, v in ft.items()), "edges", figsig[1])
+        fpath = sys.argv[sys.argv.index("--fig") + 1] if len(sys.argv) > sys.argv.index("--fig") + 1 and not sys.argv[sys.argv.index("--fig") + 1].startswith("--") else FIG_TXT
+        figsig = fig_signature(fpath)
+        print("FIG: graph from", fpath.rsplit("/", 1)[-1], "edges", figsig[1])
     quads = AO.enumerate_quads(K)
     units = {}
     def get(C):
