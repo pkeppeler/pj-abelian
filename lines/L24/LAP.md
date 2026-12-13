@@ -314,8 +314,9 @@ meets the boundary of an adjacent tile.
 Setting (generic C0; pieces = T0, its six left-lattice neighbours and their hierarchies, each with its global
 extension G; g = g_{C0}). A **seam end** is a tuple (P, B, C, x, y, A) where:
 - P is a piece and B ≠ C are non-degenerate subtiles of P;
-- x ∈ T(B) ∩ T(C), y ∈ N(x), and the edge xy has one square in B and the other in C (so xy is a seam of P's
-  decomposition, and y ∈ T(B) ∩ T(C));
+- x ∈ T(B) ∩ T(C), y ∈ N(x), and the edge xy has one square in B \ C and the other in C \ B (so xy is a seam of
+  P's decomposition, and y ∈ T(B) ∩ T(C)). (`seamend.py` always used this; when B, C are an overlapping T_1^± pair and
+  an edge square lies in both, SE-i still holds but the exact rule fails: L21's check);
 - A is a piece with x ∈ T(A) and y ∉ T(A), which owns every square at x that lies in neither B nor C (at least one),
   and owns none of the squares at x that lie in B or C.
 
@@ -323,7 +324,9 @@ extension G; g = g_{C0}). A **seam end** is a tuple (P, B, C, x, y, A) where:
 share a square (the overlapping pair T_1^± of some piece), or (c) x is the centre of a piece containing x in its
 interior. Otherwise it equals 0.
 
-[cert] `seamend.py 300 3` (pieces to depth 3, log `seamend_300.log`): 115,008 seam ends, every deviation in {0, 1};
+[cert, two independent implementations] L21 `lines/L21/se_check.py` (e2d6f66; no L23/L24 code; log
+`se_check_300_d3.log`): SE-i at every seam end, and SE-ii at all 102,272 seam ends where it applies, with c <= 300.
+`seamend.py 300 3` (pieces to depth 3, log `seamend_300.log`): 115,008 seam ends, every deviation in {0, 1};
 104,696 of them have A not strictly inside P, and the exact rule holds at all of these. The naive rule ("1 iff A is
 a subtile of P") fails only in cases (b) and (c): 7,112 + 2,232 overlaps, 632 + 144 centres.
 
@@ -390,6 +393,60 @@ k >= 4 points is not in H(c): it is vacuous if generic circles have no k >= 4 po
 and would follow from a proof that Σ_W(k - 2) = 4 is attained only by four k = 3 points. Together
 with W (needs (M), i.e. (S2)) and K2 (chain existence), it gives R3 and, through sec. 6, Lemma 10.3. W and K2 are not
 consequences of H(c) as stated.
+
+### 8.3 Finite-type exploration for SE (time-boxed, orchestrator's request)
+
+**Why L22 failed, and whether SE escapes it.** L22's types were whole chain clusters. Their reach and square
+multiplicity grow linearly along parabolic runs (Ford staircases), so no normalisation keeping the labels is
+finite. A seam end is local: one point x, the pieces of one tile and its six neighbours through x. Single tiles were
+finite type in L22 (14 types). So SE avoids L22's multiplicity growth. It meets a different unbounded quantity, the
+tower of nested pieces through x, whose depth grows with c (`towerdepth.py`, below).
+
+**(a) Is dev a function of the type? Yes, trivially, at the coarse level.** For A not strictly inside P, the
+exact rule (sec. 8.1) says dev is determined by (relation class, overlap flag, centre flag): a finite type with 3
+bits. With fine types (label paths from lca(A, P) to A, P, B, C, Q's quadruple flags, and the square-ownership
+pattern at x two levels below Q, modulo the central symmetry), dev is again a function of the type: 0 conflicts in
+9,845 types to c = 150 (`setype.py 150 3 2`, log `setype_150.log`).
+**(b) Does the type count stabilise? Not for fine types**: 669, 5,672 and 3,504 new types in the bands of 50 to
+c = 150. That count measures the label paths, which are bounded only because the depth is truncated at 3, so it is
+not informative. The coarse 3-bit type is trivially finite, but it is not a recursion state.
+
+**(c) Does the recursion map types to types? Partly, and this is the useful finding.**
+- One-level descent (`sestep.py 150 3`, log `sestep_150.log`). Let A' be the subtile of A that owns all of A's
+  squares at x. Then dev(A) = dev(A') exactly: 10,984 times (0, 0) and 4,424 times (1, 1), never a change. This is
+  ghost inheritance at seam ends ([cert], c <= 150), the seam-end analogue of SG.
+- So the deviation is carried unchanged down A's tower until the first level where A's squares at x are split, i.e.
+  x lies on a seam of A's own decomposition. Call this a **cross**: a seam of A (A1 | A2) and the seam B | C of P
+  meet at x. At a cross, dev(A) = dev(A_j) + (0 or 1), with dev(A_j) ∈ {-1, 0}. Here A_j does not own all the
+  remaining squares, so it is not itself an SE configuration.
+- Descending all the way to unit squares does NOT work: dev ≠ dev(unit piece of A) at 3,400 of 11,912 seam ends
+  (`seunit.py 100 3`, log `seunit_100.log`). The +1 is created at a cross, not at the bottom.
+- Hence the natural recursion state is the cross: four pieces with one square each at x (A1, A2 on one side, B, C
+  on the other), with their relation labels and the ghost matrix M[p][y] = G_p(y) - g(y), p among them, y ∈ N(x).
+  If every entry of M is in {-1, 0, 1} (the pair-lemma bound F-01 says so for L/R/S pairs), the state space is
+  finite: at most 3^16 matrices times a finite label set.
+- **Not tested, and the decisive question:** whether M one level down (each piece replaced by its subtile at x) is
+  determined by M and the labels. If it is, SE is an automaton check. Two obstacles are already visible:
+  * the transition at a non-cross step is the exact inheritance above, [cert] only;
+  * the cross itself needs the ghosts of B, C at A's neighbours, which are cousin-pair quantities, where F fails
+    (sec. 8.1).
+
+**The table test, done (`setrans.py 150`, log `setrans_150.log`).** The state at level l is: for each square at x,
+the labels of its depth-l owners, which squares share an owner or a parent, and the ghost matrix M_l (each owner's
+G_p - g at the four neighbours). Transition key: (L_l, M_l, L_{l+1}) → M_{l+1}. Result to c = 150:
+- 6,423 keys, of which **97 have two different outcomes**;
+- the conflicts shown are all at the level where a square enters the T_1^± overlap of a subtile's decomposition:
+  the next ghosts (values 0, 1, 2) depend on where x sits along that overlap, which the local labels do not record;
+- matrix entries reach 2 (12,080 times), so the state is not confined to {-1, 0, 1};
+- new keys keep appearing: 3,014 in c <= 100 and 3,409 in 101-150.
+
+**Verdict.** SE avoids L22's failure mode (it is local, so square multiplicity does not grow), and one-level
+inheritance collapses the tower to its cross levels. But the natural finite state (local labels plus ghost matrix)
+does NOT determine the next level. There are conflicts at overlap entries, and the key count is still growing at
+c = 150. So the finite-automaton route fails in this form. A state that records the position of x along the
+T_1^± overlap might repair the conflicts, but that position is a distance, i.e. unbounded data. This looks like the
+same structural obstruction as L22: the depth and position data along parabolic runs are unbounded. I stopped here
+(time box).
 
 ## 9. What fails (smallest counterexamples)
 
