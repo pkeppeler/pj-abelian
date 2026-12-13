@@ -17,8 +17,13 @@ recs = json.load(open(os.path.join(DATA, "w%d_patches.json" % W)))["pieces"]
 first = {}
 for r in sorted(recs, key=lambda r: -r["cells_owned"]):
     first.setdefault(tuple(Fr(x) for x in r["A"]), r)
-def equiv(A, B):   # integer harmonic quadratic / c -> c+1 equivalence (same Laplacian patterns by construction)
-    return A[0] + A[1] == B[0] + B[1] and (A[0] - B[0]).denominator == 1 and (A[2] - B[2]).denominator == 1
+def equiv(A, B):
+    """Hessians whose Laplacian patterns agree by construction under the match used (translation + 8 symmetries):
+    integer harmonic quadratics (a, b) -> (a + k, b - k) and c -> c + 1; reflections c -> -c; transposition a <-> b."""
+    for (a, b) in ((B[0], B[1]), (B[1], B[0])):
+        for c in (B[2], -B[2]):
+            if A[0] + A[1] == a + b and (A[0] - a).denominator == 1 and (A[2] - c).denominator == 1: return True
+    return False
 st = Counter(); amb = []
 cache = {}
 def P(A):
