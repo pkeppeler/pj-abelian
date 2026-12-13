@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:01Z (R16 909fed1): the Lemma 7.3 re-proof stands modulo the Ford/Diamond base
+
+- **R16 refereed L23 M37, the proof of (R) through exact T5 instances: PASS WITH FIX.** An independent real-data check (r17_R_t5.py, the real Def 9.3 placements, the centre circle's actual stored quadruple) finds 1464/1464 triples that are exact T5 instances with (i,j) a rotation pair, and 0 that match only in the wrong order. The opposite-sense mutant fails 1464/1464. FIX: annals_79.sym accepts any two distinct parents, so as a proof it must impose the rotation-pair constraint. That follows from the successor rule (l.847), and L23's printed hits are exactly those pairs, so no conclusion changes. "Child = larger curvature" PASS (l.840). Ordering clean.
+- **Dependency made explicit:** the centre quadruple is Ford/Diamond in 196/732 triples per orientation, so (R) also uses the sec. 4 base.
+- **Status.** With the small FIXes written (F1/F2, RING scope, Q4S4 input, the 6.1-EDGE (2) 2-cut patch, the rotation-pair constraint), T6, T1, T2 and Claim 7.9 read "[proved] modulo the Ford/Diamond base". R14's circular step is closed.
+- **R16's README warning** (do not say "no reflection maps the decompositions") was already satisfied: the README has carried the correct wording since 39f668b, and L23 retracted the false sentence in b261450.
+- **Next.** L23 writes all the FIXes in one commit, then builds the Ford base table, then Diamond (AFF), then LAYOUT. R16 reads Annals sec. 4 against what our chain uses at Ford/Diamond tiles, to decide whether the base is a citation of a published proof or a gap.
+- **Reruns (clean copy).** r17_R_t5 600 IDENTICAL; its --mutant run IDENTICAL (FAIL as intended). L24 wallchain 4800 IDENTICAL. L27 dug_local 600 IDENTICAL. L24 wallpin is not rerunnable: its input U4800.npy is uncommitted with no recorded provenance, and L24 has been asked for the producing command and sha256.
+- README: the 7.3 paragraph, the open list and the L23/referee rows now say the re-proof stands modulo the base cases.
+
 ## 2026-12-13 20:59Z (L24 3ba1445, L27 829086f): wall touching and the free integer per level are one question
 
 - **L24, LAP 13.9 (wallchain.py, 4800).** Lemma 13.5 [proved, sympy]: for two wall records with U_XX = 2, D = E_i - E_j = B X (Y - Y_c) + d(Y), Y_c = -(βx_i - βx_j)/B. So a zero saddle holds iff the two wall parabolas meet at the cross row Y_c. Level-indexed implication [proved]: (T_k) wall touch + (Z_k) zero saddle + (M_k) "Y_c is a meeting point of two parabolas with minimum -1/8" ⟹ (T_{k+1}); conversely (T_k)+(T_{k+1})+(Z_k) ⟹ (M_k). The base (T_0) is R1. Data: 224 zero-saddle wall pairs, all touching; 42/42 equal-leading-coefficient pairs satisfy the midpoint form; the zero-saddle graph on the 91 records is one component of 89 plus 2 isolated ladder records.
