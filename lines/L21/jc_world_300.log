@@ -1,0 +1,46 @@
+jc_check.py: K = 300, generic circles
+  junction A-world [local: (A', parent Q) R/S]: Q = A-world piece exactly (set+ext) False; Q in one chain with an A-world piece owning s_i+e False; same set only False: 1376
+  centre (x, y): JC holds: 104
+  centre A-world [non-local]: Q = A-world piece exactly (set+ext) False; Q in one chain with an A-world piece owning s_i+e False; same set only False: 104
+  centre A-world pieces owning s_i+e: value at y minus G_Q(y) (= dev(A)): [1]: 104
+  centre dev(A) = G_A(y) - g(y) = 1; G_P(y) - g(y) = 0: 104
+  centre every witness P is a split child: False: 104
+  centre lowest related ancestors: up 1 on P side, up 2 on Q side, rel =: 104
+  centre split children 2 witnesses 1: 104
+  centre witness Q owns s_i + e: True: 104
+  centre: min depth of P below A = 1: 104
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 48
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 56
+  centre: witness Q: Q under B or C (the subtiles owning the other squares): 104
+  junction (x, y): JC holds: 1152
+  junction A-world [non-local]: Q = A-world piece exactly (set+ext) False; Q in one chain with an A-world piece owning s_i+e False; same set only False: 872
+  junction A-world [non-local]: Q = A-world piece exactly (set+ext) False; Q in one chain with an A-world piece owning s_i+e False; same set only True: 56
+  junction A-world pieces owning s_i+e: value at y minus G_Q(y) (= dev(A)): [1]: 2304
+  junction dev(A) = G_A(y) - g(y) = 1; G_P(y) - g(y) = 0: 2304
+  junction every witness P is a split child: True: 1152
+  junction lowest related ancestors: up 0 on P side, up 0 on Q side, rel R: 736
+  junction lowest related ancestors: up 0 on P side, up 0 on Q side, rel S: 640
+  junction lowest related ancestors: up 1 on P side, up 0 on Q side, rel =: 208
+  junction lowest related ancestors: up 1 on P side, up 0 on Q side, rel S: 136
+  junction lowest related ancestors: up 2 on P side, up 0 on Q side, rel =: 208
+  junction lowest related ancestors: up 2 on P side, up 0 on Q side, rel S: 32
+  junction lowest related ancestors: up 2 on P side, up 1 on Q side, rel =: 208
+  junction lowest related ancestors: up 3 on P side, up 0 on Q side, rel =: 56
+  junction lowest related ancestors: up 3 on P side, up 0 on Q side, rel S: 24
+  junction lowest related ancestors: up 3 on P side, up 1 on Q side, rel =: 16
+  junction lowest related ancestors: up 4 on P side, up 0 on Q side, rel =: 16
+  junction lowest related ancestors: up 4 on P side, up 0 on Q side, rel S: 8
+  junction lowest related ancestors: up 5 on P side, up 0 on Q side, rel =: 8
+  junction lowest related ancestors: up 6 on P side, up 0 on Q side, rel =: 8
+  junction split children 2 witnesses 2: 1152
+  junction witness Q owns s_i + e: True: 2304
+  junction: min depth of P below A = 1: 416
+  junction: min depth of P below A = 2: 536
+  junction: min depth of P below A = 3: 144
+  junction: min depth of P below A = 4: 32
+  junction: min depth of P below A = 5: 16
+  junction: min depth of P below A = 6: 8
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 248
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 904
+  junction: witness Q: Q under B or C (the subtiles owning the other squares): 1152
+RESULT: PASS
