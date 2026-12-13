@@ -1,0 +1,7 @@
+s=0 Y = T_Q + v30, cell T2- (C2): equals Y's double-decomposition piece []  FAIL
+s=0 Y = T_Q + v20, cell T1- (C1, straddling): its pieces -> Y's pieces [('C4+', []), ('C4-', []), ('C2+', ['T2+']), ('C2-', []), ('C3+', []), ('C3-', ['T3-'])]  FAIL
+s=0 Y = T_Q + v10, cell T3- (C3): equals Y's double-decomposition piece []  FAIL
+s=2 Y = T_Q - v30, cell T2+ (C2): equals Y's double-decomposition piece []  FAIL
+s=2 Y = T_Q - v20, cell T1+ (C1, straddling): its pieces -> Y's pieces [('C4+', []), ('C4-', []), ('C2+', []), ('C2-', ['T2-']), ('C3+', ['T3+']), ('C3-', [])]  FAIL
+s=2 Y = T_Q - v10, cell T3+ (C3): equals Y's double-decomposition piece []  FAIL
+# RESULT FAIL
