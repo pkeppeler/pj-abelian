@@ -1,3 +1,4 @@
+# run against L23 at commit 812a91c (lines/L23 of origin/claude/sleepy-newton-ik980m head 47b1882, git archive)
 ('REVERSING', 'line in slot 2', 'literal slot labels', 'FAIL') 376
 ('REVERSING', 'line in slot 2', 'phi-transported', 'PASS') 376
 ('REVERSING', 'literal slot labels', 'VERTEX-sense non-adjacent contacts', "[('R10', 'T3-'), ('R12', 'T3+'), ('R31', 'T1-'), ('R31', 'T3-'), ('R33', 'T1+'), ('R33', 'T3+'), ('T1+', 'T3+'), ('T1-', 'T3-')]", 'sizes', '[1, 10]') 28

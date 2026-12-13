@@ -1,6 +1,7 @@
+# run against L23 at commit 812a91c (lines/L23 of origin/claude/sleepy-newton-ik980m head 47b1882, git archive)
 SWEEP: 380 points (q <= 40); all checks True: True; checks non-constant on a cell: 0
-BP: global ['3/2', '2', '3', '4', '5']; from x-forms only ['3/2', '2', '3', '4', '5']; from y-forms only []
-MUT (control) T1+ grown by q2 in y                          failing checks over all cells: 0  NOT CAUGHT
-MUT v30 = (q2, 0) instead of (q, 0)                         failing checks over all cells: 43  caught
-MUT v01 = -i v10 (T4 tile 1 conjugated)                     failing checks over all cells: 22  caught
+BP: global ['3/2', '2', '3', '4', '5']; from x-forms only ['3/2', '2', '3', '4', '5']; from y-forms only ['2', '3']
+MUT T1+ grown by q2 in y (caught from M41 on via T6)        failing checks over all cells: 77  caught
+MUT v30 = (q2, 0) instead of (q, 0)                         failing checks over all cells: 71  caught
+MUT frame mismatch: v_0i = -i v_i0 with canonical rotations failing checks over all cells: 55  caught
 # RESULT PASS
