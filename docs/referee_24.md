@@ -292,3 +292,50 @@ quarters.
    Optionally upgrade Lemma 7 to 3.2.
 7. Log: null the 4800 row's `criterion_fail_cells`; add `start`, `minpiece`, `maxpairs`, `catW` keys.
 8. 3c list: add items 6.1-6.3.
+
+## 10. Follow-up: L29's fixes (14d7376, df8d363; merged at f7c553e on claude/sleepy-newton-ik980m)
+
+Checked from a clean copy (`git archive f7c553e`, empty `$L29_SCRATCH`, 4 GB limit).
+
+**Item 2, peel.c fix and tests: CLOSED.**
+* L29's `peel.c` is my patch (comment wording differs only).
+* `test_peel.py` from the clean copy: 8 shapes (9x13, 10x13, 9x14, 10x14, 11x17, 12x18, 31x45, 40x61; 6 with W or H
+  odd), from G = 0 and from min(0, U* + t) where admissible: all end at U*, exit 0.
+* Mutation: the same test with the pre-fix peel.c (a4545fa) fails (peel aborts with exit 2, CalledProcessError). So the
+  test discriminates. This also showed the new mtime rebuild in `psys.peel` works (the swapped source was recompiled).
+* My own quarter test (`small_tests.py` part 2c, run with L29's peel.c in the "fixed" slot,
+  `small_tests_l29peel.py`, seed 21): 84 symmetric admissible G on 9 shapes, all parities: L29's peel.c ends at U* in
+  84/84; the old one aborts on 55/55 odd cases.
+
+**Item 4, start check logged: CLOSED.**
+* `exp_cont.py` now writes `start_max_lb_minus_Ustar = max(lb - U*)` in every solve row, computed on the actual lb
+  (V or u_R) before the solve, plus `start`, `minpiece`, `maxpairs`, `catW`.
+* The new W = 300 row has the key (-4). The 600 and 4800 values in PIECES.md are cited from my `vcheck.py`, which is
+  correct (0 at both). Older rows lack the key; that is acceptable since the cert for them is vcheck.
+* The 3c sentence is replaced and now says the peel and the final comparison would NOT detect an overshoot. Correct.
+
+**Item 5, no "exact after the peel" claim as piece evidence: CLOSED, with two small wording residues.**
+* 1b now says exactness after the peel is no evidence about the pieces, and names the pre-peel numbers, the peel cost,
+  and the sub-patch count as the evidence, conditional on the start check. 3c and the summary say the same.
+* Residue (a), summary line 19: "The Dhar peel takes any admissible grid to U* (Lemma 7). Consequence: integer data are
+  outputs of least action, not inputs." The consequence does not follow from Lemma 7; it is Corollary 5 (uniqueness of
+  the least element). Reattach it to Corollary 5. Not a false claim about evidence, but a non sequitur.
+* Residue (b), sec. 3 near the 4800 run: "with `--skipcrit` the JSON field criterion_fail_cells is not computed (it
+  prints 0)". Stale: the row is now null and the current code prints null. Say "printed 0 in the code at 15c6372; the
+  row has been set to null".
+
+**Skim of the rest: CLOSED unless noted.**
+* U* existence via the u_R bound (1b preamble): correct.
+* Lemma 2 hypotheses (D_v nonempty, A nonempty, A witnessed by termination): correct; table updated.
+* Theorem 4 asynchronous argument: matches my 4.2; table row updated. Correct.
+* 4800 row `criterion_fail_cells`: set to null in the log. Correct (see residue (b) for the text).
+* 3c input list: K and delta at 600 declared as chosen with U* in view; BASE and fill size declared identity-informed
+  (from L14's seed.py, chosen partly against identities); match tolerance and maxpairs listed as non-binding knobs.
+  This answers sec. 6 in full. I did not audit L14's NOTES to confirm the provenance; it is L29's statement and is the
+  conservative reading.
+* The "max|U*| ~ 1e7 rounds from a trivial start" figure at 4800: order of magnitude consistent with my small grids
+  (rounds = max|U*| exactly, about 0.18 x W x H there, which gives about 6e6 at 4800 x 7200). Fine as "roughly".
+* New sec. 3d (rgen versions) is outside this brief; not refereed.
+
+Verdict on the fix round: all requested fixes CLOSED; two one-line wording residues (a), (b) in item 5's area,
+neither affecting a claim.
