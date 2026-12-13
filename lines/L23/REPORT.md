@@ -411,11 +411,23 @@ step (ii)). Ford/Diamond are excluded by the text, and there step (ii) fails.
   6.1-EDGE].** Proof:
   1. T_1^+ n T_1^- = Q_4^-.
      - ⊇: Q_4^- is a subtile of T_1^+, and Q_4^- = S_4^+ (sec. 5.2, proved) is a subtile of T_1^-.
-     - ⊆: the tilde tiles are pairwise disjoint (6.1-EDGE conclusion, sec. 11.9), so (T_1^+ \ Q_4^-) n T_1^- is
-       empty.
+     - ⊆: the tilde tiles are pairwise disjoint (6.1-EDGE step (1), the tiling, sec. 11.8), so
+       (T_1^+ \ Q_4^-) n T_1^- is empty.
   2. Likewise T_2^+-, T_3^+- are disjoint from T_1^-. So T0 \ T_1^- = (T_1^+ \ Q_4^-) u T_2^+- u T_3^+-, which IS a
-     union of 5 tilde tiles. Annals' argument (via the disc-set step of 11.8) applies verbatim: it is a disc
-     touching T_1^-. The same holds for i = 2, 3 with either sign.
+     union of 5 tilde tiles. It is a disc touching T_1^- (M38, closing referee_17's two FIXes):
+     - (F1) "Any 5 of the 6 cluster tiles induce a connected subgraph of G with no finite complementary component,
+       and the left-out tile is adjacent to them" is a finite check on G's lift. It is [cert] in R16's
+       `r17_t12.py` C5, for every generic circle, and for mirror circles through φ.
+     - (F2) From G to the tiles: 6.1-EDGE (1)-(4) make the tiling a cell complex dual to G, once no lattice vertex
+       lies in 4 tiles. Proof of that (R16):
+       - if x lies in 4 tiles A, B, C, D in cyclic order, then A and C meet at x;
+       - under EDGE no edge at x is in both footprints, so A ∩ C = {x} (a path, hence connected);
+       - but {A, C} ∈ E by (4), and P.ints needs >= 2 common vertices. Contradiction.
+     - Then a finite vertex set K with G[K] connected and no finite component of G - K is a closed disc. There are
+       no pinch points: only 3 cells meet at a point, and any two of them share an edge.
+     - "Touching": T0 = A ∪ B with closed discs A, B with disjoint interiors and T0 a disc. Then χ(A ∩ B) = 1, so
+       A ∩ B is one arc. It has >= 2 vertices by P.ints, and it is not all of ∂B.
+     The same holds for i = 2, 3 with either sign.
   3. Point symmetry. Let σ be the point reflection about cent(T0).
      - Each T_i^+- is a translate of T_{C_i}, which is 90-degree, hence 180-degree, symmetric (T2 for the parents,
        induction).
@@ -450,8 +462,10 @@ step (ii)). Ford/Diamond are excluded by the text, and there step (ii) fails.
        other diagonal pair, so all 4 squares at c* are outside S. But s and ρ(s) are edge-adjacent, so they lie in
        one component. Contradiction.
   - This uses only the parents' T2 and the tiling, not T0's T2, so it is not circular.
-  - Scope: generic circles in both orientations. SYM is a universal identity, and RING lives on G, which the
-    mirror relabelling of sec. 11.7 (M32) maps to itself.
+  - Scope: generic circles in both orientations. SYM is a universal identity, and label-intrinsic. RING is a check
+    on G. At a mirror circle, φ is an *isomorphism* from that circle's own graph G_m onto G, not an automorphism of
+    G: T2^± have link length 6 and T3^± have 4, and φ swaps them. φ permutes the 12 R labels among themselves, so
+    RING transfers (M38, per referee_17 sec. 1.2).
 - **Thm 7.4's proof** joins tiles that "differ by +-v_0i". Those are not even in T_C + Lambda in general, since
   i Lambda != Lambda: for the Ford circle q = 2, i(2+i) is not in Lambda. Read +-v_i0, matching T3.
 - **Claim 7.6:** see 5.2.
@@ -1765,16 +1779,26 @@ checked against). All 12 face orbits have a source:
     - Half the non-unit generic circles have parents in transposed curvature order: c(P0) > c(P2) > c(P1) in the
       code's slot order. That is 54/108 at c <= 300.
     - `generic()` excluded them, so the P3/P4 runs (annals_77graph, annals_rho) covered only the Annals-order half.
-    - ~~Annals itself handles them by normalisation (l.1592), so this is only a gap in machine coverage.~~
-      **RETRACTED (M36).** This M33 reading is superseded by M34 (11.11(a)) and agrees with R14 (referee_16 sec. 9).
-      Annals' WLOG at l.1592 swaps C2 and C3 by conjugation, and conjugation reverses the orientation. No
-      reflection maps the Def. 9.3 decompositions (54/54 negative), because Def. 7.1's (v - iv)/2 is chiral. So the
-      paper's normalisation does NOT give σ. σ needs its own proof: 11.11(a) for P1-P4, 11.12 item 6 for the rest.
-      I have no reason to defend the l.1592 reading. For R16: I concede it.
-    - Their tile is a reflection of an Annals-order tile, but the Def. 9.3 subtile decomposition is NOT the
-      reflection of any Annals-order decomposition. All 4 reflections were checked, 54/54 negative.
-    - An exhaustive search over 288 relabellings (σ on slots, ± swap, R-index permutation) finds exactly one that
-      gives all 12 single-vertex faces: slots 2<->3 and R index t -> (1,0,3,2), with no ± swap (`faces()`,
+    - **FINAL POSITION (M38, after R16's referee_17 sec. 2): Annals' normalisation is valid.** The WLOG is at
+      l.1520 (and l.1418), not l.1592 as cited earlier.
+      - Conjugation κ(z) = z̄ maps every mirror circle's tile *and* its Def. 9.3 decomposition, piece for piece, onto
+        the conjugate Annals-order circle's. R16 checks this at 210/210 on all 30 labelled tiles
+        (`r17_conj.py 600`).
+      - The vectors transform as v -> ε·i·conj(v), with indices reversed, not as v -> conj(v). The induced label
+        map is φ for ε = +1, and σ∘φ for ε = -1, where σ is T0's central symmetry.
+      - What Annals leaves unstated, all fixable and not false, now proved by R16:
+        - (G1) the v-law under conjugation;
+        - (G2) conjugation-equivariance of the Def. 7.1 prototiles;
+        - (G3) that T6 and Claim 7.7's G are *label* statements. T6 read literally in a mirror circle's own labels
+          fails (176/176, `r17_t6lit.py`); it holds in the transported labels.
+    - ~~M33: "Annals handles them by normalisation, so only a machine-coverage gap."~~ ~~M36: "conceded to R14:
+      the normalisation does not give the relabelling".~~ Both superseded by the final position above.
+    - ~~"The Def. 9.3 decomposition is NOT the reflection of any Annals-order decomposition (all 4 reflections,
+      54/54 negative)."~~ **RETRACTED (M38).** It is false per R16 (κ maps the decompositions piece for piece). The
+      check was an uncommitted inline script, so it cannot be audited, and I do not stand by it.
+    - An exhaustive search over 288 relabellings (permutations of slots, ± swap, R-index permutation) finds, within
+      that space, exactly one that gives all 12 single-vertex faces. Overall it is **unique up to σ**: σ∘φ also
+      works (R16, `r17_sigma_phi.py`), but lies outside the search space. The one found is slots 2<->3 and R index t -> (1,0,3,2), with no ± swap (`faces()`,
       `mren()` in annals_succ.py).
     - Under it, the self-test, overlap canonicity and the matcher all pass on mirror circles, as listed below.
     - P4 on mirror circles [cert to 600] (`annals_rho.py 600 --mirror`, log `annals_rho_mirror_600.log`):
@@ -1944,17 +1968,18 @@ T6 has two clauses. Let 6.1-EDGE be applied to the tilde tiling (Claim 7.7; hypo
 `annals_rho_mirror_unit_600.log`; `annals_succ.py 600 --unit`, log `annals_succ_unit_600.log`)
 
 The machine runs of 11.5-11.10 used only circles with no unit parent whose stored slots are in Annals' curvature
-order. Annals' scope (l.1592) also has (a) the transposed orientation, which Annals reaches by "possibly conjugating",
+order. Annals' scope (l.1520, l.1418) also has (a) the transposed orientation, which Annals reaches by "possibly conjugating",
 and (b) circles with exactly one unit parent (c_3 = 1, c_0 > 4). Each makes up half of the circles in scope at
 c <= 600 (210 + 210 + 210 + 210).
 
 **(a) Mirror orientation [proved for P1-P4, same footing as 11.10; 5.4/5.5 re-check open].**
-- *Why conjugation is not the right reduction.* No reflection maps the Def. 9.3 decomposition of a mirror circle
-  onto that of an Annals-order circle (all 4 reflections, 54/54 negative at c <= 300). Def. 7.1's offset
-  (v_kj - i v_kj)/2 is chiral, so conjugating the tuple produces a different decomposition (with +i).
-  - So Annals' "possibly conjugating" does not literally reduce Lemma 7.3 for mirror circles to normal form: T6's
-    figure labels would be wrong.
-  - It is a citation gap, not a false statement. The fix is below.
+- ~~*Why conjugation is not the right reduction* (54/54 negative; "Def. 7.1's offset is chiral, so conjugating
+  produces a different decomposition (with +i)").~~ **RETRACTED (M38)**, per referee_17 sec. 2.
+  - Conjugation does reduce Lemma 7.3 at mirror circles to normal form. The vectors transform as
+    v -> ε·i·conj(v) with indices reversed, and this absorbs the "+i".
+  - The induced label map is φ (ε = +1) or σ∘φ (ε = -1).
+  - First proof of the mirror case: R16's conjugation argument, (G1)-(G3) (see 11.7).
+  - The route below is an independent **second proof** of P1-P4 at mirror circles. R16 reran it IDENTICAL.
 - *What actually changes.* Work in stored slot labels (C1, C2, C3) = (P1, P2, P3), so Annals' (C1, C2, C3) =
   stored (1, 3, 2). The genealogy is: 2 and 3 are parents of 1, and 2 is a parent of 3. Lemma 5.1(c) then gives
   v12 = i v21 and v13 = i v31 as before, and **v23 = -i v32 (the only change)**. Q2 becomes (3; 2, ...).
@@ -1976,7 +2001,12 @@ c <= 600 (210 + 210 + 210 + 210).
   - 6.1-EDGE (11.8-11.9) is generic in G.
   - So 11.10 applies verbatim to G_m: **T6 holds at mirror circles, with the statement's labels relabelled by
     φ** (e.g. foot(T_1^+) n foot(T_3^+) ⊆ foot(Q_3^+) n foot(T_3^+)).
-- Uniqueness of φ among the 288 slot/sign/R-index relabellings is [cert] (12 single-vertex faces); it is not needed
+  - **(G3), M38.** This relabelling is *necessary*, not a convenience. Read literally in a mirror circle's own labels,
+    where the hypothesis c1 >= c2 > 1 holds, T6's first clause FAILS on 176/176 mirror circles (R16
+    `r17_t6lit.py 600`): T1^+ meets T3^+, which is not drawn adjacent. The second clause holds only vacuously.
+    Every downstream user of T6, G or ρ at a mirror circle must apply the φ-image (USES sec. 5).
+- Uniqueness of φ among the 288 slot/sign/R-index relabellings is [cert] (12 single-vertex faces). Overall it is
+  unique only up to σ (σ∘φ also works; R16). Uniqueness is not needed
   for the proof.
 
 **(b) One unit parent (c_3 = 1, c_0 > 4).**
@@ -2081,8 +2111,13 @@ base (sec. 4), pending R16's referee of 11.12.
   - they introduce **no new ordering hazard**: they are drawn after 6.1, and before 6.1 they use only the parents' T2
     and the Def. 7.1 offsets.
 
-**R14's item 6 (M36): the L+ / overlap faces, Claim 7.9 and 5.4/5.5, re-read in σ labels.**
-- σ = φ: slots 2<->3, R index t -> (1,0,3,2), signs kept. In stored labels the mirror genealogy changes only
+**R14's item 6 (M36): the L+ / overlap faces, Claim 7.9 and 5.4/5.5, re-read in φ labels.** ("σ labels" in M36 meant
+the relabelling φ. σ is reserved for T0's central symmetry.)
+- **First proof (R16, referee_17 sec. 2.4).** κ carries the whole labelled configuration (T, R, Q, S, with
+  Q4^- = S4^+) to the conjugate Annals-order circle, which has the same c0. So 7.9, L+, T1, T2 and T6 at a mirror
+  circle are the κ-images of the Annals-order statements.
+- The direct re-read below is a second proof.
+- φ: slots 2<->3, R index t -> (1,0,3,2), signs kept. In stored labels the mirror genealogy changes only
   v23 = -i v32 (11.11(a)).
 - **11.12's reduction (7.9 ⇐ IH + (R)) is label-free.** Each input is checked here:
   - T1/T2 for C1 and C4, and T1 for Q1 ("T_{C1} \ T_4^± is a tile"): these name C1 and C4 only, and φ fixes both
@@ -2115,6 +2150,28 @@ base (sec. 4), pending R16's referee of 11.12.
   earlier lines are unchanged.
 - 6.1-EDGE (2) (11.9): the opposite-cyclic-order fact is stated, and the maximum now ranges over all pairs with
   disconnected intersection, with the reason {T2, T3} qualifies.
+
+### 11.13 M38: can the Ford/Diamond base of T6 be a finite symbolic table? (assessment, no new proof)
+This is the last cited input of T6: Lemma 7.3 T1-T6 at Ford and Diamond quadruples (sec. 4), currently [cert to
+1500, `annals_tiles73.py`]. **Assessment: yes, provable, by methods already used here. Not done.**
+- **Ford (one parent a line, other parents q1 > q2 >= 1, q = q1 + q2).**
+  - LAYOUT (10.14) makes the tile the q x q square, with four axis-parallel blocks given by linear inequalities in
+    (q1, q2). LATTICE gives Λ = <(q,0), (q2,q)>.
+  - Every T1-T6 statement is a statement about intersections of translated rectangles: disjointness, shared
+    boundary paths, three-way corner points, footprint inclusions. Their corners are linear forms in (q1, q2).
+  - So each statement is decided by the sign pattern of finitely many linear forms. The parameter cone
+    q1 > q2 >= 2 splits into finitely many cells (polyhedral; Presburger arithmetic). A finite symbolic table per
+    cell proves it for all q, in the same style as P7 (11.4, the q2 = 1 Ford-unit chains, already [proved]) and
+    the Ford seam lemma (10.14).
+  - Estimated size: about 12 rectangles, all pairs and triples, and a handful of cells.
+- **Diamond (two unit parents; chain index k).** The tiles are affine in k. 10.12 already proves Lemma 9.6 at
+  Diamonds for all k by pigeonhole on T+1 values plus exact block separation. T1-T6 are the same kind of
+  statement (finite unions of affine blocks), so the same AFF argument applies.
+- **c0 = 4 and the roots:** finite, already [cert], and can be [proved] by enumeration.
+- **Residual cited input even after this:** LAYOUT itself, i.e. that sec. 4's Ford odometer tile with its Def. 9.3
+  subtiles IS this block layout. It is [cited, sec. 4] and [cert to 1500]. Proving it means re-deriving sec. 4's
+  explicit Ford odometer formula. That is a separate, larger item, and probably also affine in (q1, q2).
+- Recommendation: Ford table first (it also feeds 9.6/(DF)), then Diamond via 10.12's harness, then LAYOUT.
 
 ## 8. Impact on the project
 
