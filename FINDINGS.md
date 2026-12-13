@@ -81,7 +81,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   - Existence (row 15) is proved up to Lemma 8.1's concatenation step (a planar lemma about unimodular triangles)
     and the diamond base. Nothing blocking.
   - Reruns: annals_strings_sym identical. annals_96sym cannot be rerun outside L23 because it reads the paper's
-    figure file; L23 is asked to commit the extracted adjacency facts. annals_fd 38 26 1500: identical.
+    figure file; L23 is asked to commit the extracted adjacency facts. (Resolved in a29cca8: lines/L23/fig_tile4_adjacency.txt holds only the derived adjacency facts; annals_96sym.py now reruns from a clean copy with output identical to its log.) annals_fd 38 26 1500: identical.
 - **CI:** L8's generated ystrict instances (3513) left the default target for speed. The orchestrator added a sharded
   CI job (3 shards) so they stay independently checked. Both jobs now use a stricter axiom check: one report per
   listed theorem, and robust to Lean wrapping long reports.
