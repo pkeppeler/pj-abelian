@@ -1529,3 +1529,14 @@ parent:
 
 **Status.** σ is [proved] for mirror circles, both with and without a unit parent, as R14's items 1-5, given L23's
 Lemma 7.3 induction. Item 6 (L+/overlap faces and Claim 7.9 in σ labels) stays with L23.
+
+### 2.39 σ: agreement with L23's independent proof, and of the per-circle order choice
+
+- L23 did the same proof independently (553cedb, REPORT 11.11, `annals_mirror_sym.py`): the same single flip
+  v23 = -i v32, 18/18 relabelled P1 triangles, 6/6 P2 triples, 4/18 failing without the relabelling, and VAL
+  2384/2384. My sec. 2.38 (`mirror_sym.py`) is therefore a second, independent implementation of R14's items 1-5, and
+  it agrees. (My mutation control without σ also gives 14/18 matching, i.e. 4/18 failing.)
+- **Per-circle order choice** (`order_cmp.py 600`, log `order_cmp_600.log`). Compared on every circle with no line
+  and at most one unit parent, c <= 600: my `up_succ.py` choice (Annals order vs σ-relabelling) against L23's
+  `annals_succ.py --unit`. It **agrees on 840/840** (no unit: 210 Annals + 210 mirror; unit parent: 210 + 210), with 0
+  disagreements.
