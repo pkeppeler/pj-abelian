@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | f20c5e2 merged on green CI (49146149130): 97/108 relation pieces; 808 theorems + 3513 instances. Next: verified checker |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 459bf23 merged on green CI (49156878334); 325eb4e (Lemma Y, W2-cover) CI running |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | PROOF.md two halves applied (cd9d18a merged): upper complete on trust base (a1 only); lower conditional on (a2) all circles |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
@@ -38,9 +38,9 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (T7) consolidated (b101b54): open = (R1), (R2)+(EF-4), (T7-D) entry, (B) base; now: (R1) proof |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (R1) reduced to (R1-base) [cert 600] (84d87c0); (R2) recorded; now: unit-parent Q successor (fifth item) |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | matcher done (b81cf1a/2e7695e): 2496/2496 unique to 600; mirror-order circles need relabelling [cert]; now: P2 VAL mirror, prove relabelling, 768 unit-parent rows, then T1/T2 |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | T1/T2 closed (3f45146); mirror = Annals l.1592 normalisation, relabelling [cert]; now: Claim 7.9 circularity fix (R14), then R14 FIX items |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 13 (2c21cc7): Ford (R1') <=> wall touching [proved identity], (R2') zero saddle from line agreement [proved]; now: Diamond Cor. B, wall touching from minimality |
@@ -50,13 +50,14 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
-| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | now: referee_16 = L23 REPORT 11.5-11.10 package (P1/P2, 6.1 harness, P3/P4, 6.1-EDGE, P6 = T6) |
+| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11, referee_16): P1/P2/P4/6.1-EDGE PASS, P3 + 6.1(2) PASS WITH FIX; circularity at Claim 7.9 -> T6 modulo fix; out of context |
 | R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | items 1-4 (SS, LE, DS, Fact 1') PASS / PASS WITH FIXES (55f92ee); now item 5 (L25) |
+| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | referee_17: L23 7.9 fix (priority), M33 T1/T2, mirror normalisation, R14 FIX confirmations |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | blind envelope hook cannot select c (45/45 survive) [cert 600]; downward least-action corner fill exact at k=0,1, leaks at k>=2 (55ffdf7); now: k>=2 leak, upward strip |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | piece barrier 600/3001/4800 [cert]: rim ~L^1.71, tracks residue area (dim ~1.71-1.74); axis readout exact; cb38794 |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | recursion.py (c965ed6); blind envelope fails structurally (L29 55ffdf7); now: blind test = domain cuts + Lap<=3 on P1 contacts, else minimal selecting region vs W |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | no-go for contact-set Lap tests [proved]; c-fixing region = whole P0 below S(0), Theta(W^2) [cert 600/1000] (2ba5320); now: pin P0 by cusp + rung contacts |
 
 ---
 

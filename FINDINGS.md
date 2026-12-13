@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:40Z (R14 referee_16 12b8a11; L23 3f45146; L21 84d87c0; L31 2ba5320; L8 459bf23): 7.9 circularity; (R1) reduced; fifth open item; c needs Theta(W^2)
+
+**R14, referee_16** (L23 REPORT 11.5-11.10; merged 792594e).
+- MAIN FINDING, circularity: 6.1's hypotheses (P.ints, rho's/paths inside tilde footprints, Annals l.1666-1672) come from Claim 7.9; L23's 7.9 proof (REPORT 5.4, (iii)(b) fix) uses T1(C0), which comes out of 6.1 at the same level. So **T6 is [proved] modulo the 7.9 ordering FIX**, not [proved]. My earlier README line "T6 written ... being refereed" is corrected.
+- Not affected: overlap-face P.threes path and "L+ is a path" follow from the IH alone.
+- PASS: P1/P2 (mutants break 3/8/3 matches), P4, U-pentomino, 6.1-EDGE (1a), (1b), (3), (4). PASS WITH FIX: P3 (add lift connectivity, orientability, simpliciality; r16_p3.py, mutant rejected), 6.1-EDGE (2) (state opposite cyclic order; max over all intersecting pairs).
+- R14's reruns IDENTICAL: annals_75sym, 76sym 600, 77graph, rho 600, lemma61_cutvertex 7, lemma61_harness 8, lemma61k_harness 7 2. R14 is out of context; new referee R16 (session_01Vp5YgY6Y5cYjFNWsd48Fuz, full-network env, branch claude/referee-16, report docs/referee_17.md) takes the 7.9 fix, M33 and the mirror normalisation.
+
+**L23 M33** (3f45146): REPORT 5.3 T1/T2 gaps closed [proved given IH and 6.1-EDGE; pending R16]. T1: T1+ ∩ T1- = Q4^-, point reflection about cent(T0). T2: SYM (sympy), RING (finite check on G), component argument via Brouwer. **Correction to M32**: mirror-order circles are covered in Annals by the l.1592 normalisation ("rotating the parents and possibly conjugating"); the relabelling (2520/2520) is our [cert] of that step, not a gap in the paper. README updated. Next for L23: the 7.9 fix, then R14's two FIX items.
+
+**L21** (ba9e118, 5d02665, 84d87c0; JC.md 2.35-2.36).
+- (R1) ⟸ (R1-base) [proved reduction given the Omega closure]: (R1-base) is Omega(C) ∩ (A(C) ∪ J(C)) = ∅ at level-1 junctions only. [cert to 600: base 1832/1832, intermediate 456/456.] The parent-rho hypothesis enters exactly at the joints: Omega excludes all 4088 joints in the 600 test set (1080 in Omega \ J_u, 6192 in neither, 0 in Omega ∩ J_u). No symbolic shortcut found.
+- (R2) recorded with L23's matcher certificate: canonical [cert to 600] wherever Q has no unit parent.
+- **Fifth open item**: canonical successor for unit-parent Q (768 matcher rows at 600; 928/1120 of L21's generic levels at 300 have a unit-parent circle). Only a loose circle-relation test covers them. Assigned to L21 (extend P4 to unit-parent Q, then the matcher).
+
+**L31** (781b34b, 2ba5320).
+- [proved] No test of piece formulas + domain cuts + Lap <= 3 on P1's contact set can select c: the min of admissible pieces is admissible, and P0 = T(c'+1-y) is exact for every c'. Exclusion needs minimality or a global admissibility failure (same cause as L29's 45/45).
+- [cert, W = 600, 1000; ccut.py + cstrip.c] Least-action fill on full width x rows y_cut+1..c+6 with Dirichlet data = true v_inf + delta on row y_cut: c is invariant for all delta in {±1, ±2} when y_cut <= 0.22 L (600) / 0.19 L (1000), and moves when y_cut >= 0.21 L (1000). Side cuts inside P0 carry c directly. So the smallest c-fixing region found is the whole P0 below S(0), about 0.49 W^2 cells: Theta(W^2) non-locality for fill-based methods. Polylog c(W) needs P0 pinned by its contacts (cusp with P1, rung with Y0 at S(0)), as P1 is. Assigned: test exactly that, using L24 Thm 13.2 for the rung.
+
+**L8**: 459bf23 merged on green CI (run 49156878334). 325eb4e CI running.
+**Reruns (clean copy)**: L27 dentry 600 IDENTICAL.
+
 ## 2026-12-13 20:37Z (L24 2c21cc7, merged 24829fb): Ford shift laws reduced to wall touching and line agreement
 
 - **Lemma A (Ford dominance)** [proved; cert 490 Ford circles q <= 40]: g_pq(x) >= p x1 x2 / q on [0,q]^2, equality on x1 in {0,q}. Induction over Lemma 4.1's blocks, corner identities in sympy.
