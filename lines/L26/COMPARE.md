@@ -641,7 +641,7 @@ subtile of T or of one of its six neighbours T + v_{i0}, with global extension G
 | 2 | Lap g = P at points interior to a subtile | Def. 9.3 restriction [cited] | (I1) for the parents |
 | 3 | Lap g = 1 at k = 2, non-centre points | **K2(C)** [comb]; Lemma 2 | W(C') for the chain circle |
 | 4 | (LB) at the four junctions and the c4 = 0 centre | **JC(C)** [comb]; N <= 1 [proved, FD-ID layout]; L24's 8.8 theorem (telescoping + Lemma 1 for A) | (I2) for every tile on A's tower (all circles < c, FD-SG at Ford levels); W(C_A) for Lemma 1 |
-| 5 | (I1) for C | Mass Lemma [proved, L21; refereed R12]; period sum (Lemma 10.1, (1.3)); **no generic k >= 4 point (NK4)** [comb, cert]; R12 sec. 2.2 / LAP 6.1 counting | steps 1-4 |
+| 5 | (I1) for C | Mass Lemma [proved, L21; refereed R12]; period sum (Lemma 10.1, (1.3)); **no generic k >= 4 point (NK4)** [proved, L21 K3.md sec. 1.1: Lemma 4T + Cor. 1, given cited Lemma 6.1 (with L23's edge-graph fix) and Claim 7.7 `c.applytop`]; R12 sec. 2.2 / LAP 6.1 counting | steps 1-4 |
 | 6 | (I2) for C | **CH(C)** [comb]; Prop. SG-CH (sec. 9.2) | (I2) for every tile in S's hierarchy (circles < c; FD-SG at FD levels) |
 
 Step 6 does not use steps 1-5. It can run at any point of the stage.
@@ -674,7 +674,6 @@ Step 6 does not use steps 1-5. It can run at any point of the stage.
 | K2(C), k = 2 points | L25 | thick, c <= 600 |
 | JC(C), junctions and c4 = 0 centre | L27 / L21 | junit_tc, c <= 300 (600 in progress) |
 | CH(C), SG configurations, per exit | L27 | cmp_sgm, c <= 300 (15,072 / 15,072) |
-| NK4(C), no generic k >= 4 point in W | (open) | R12 to 1500; L21 to 600 |
 
 **Cited Annals statements (checked against the LaTeX by R12):**
 - Def. 9.3 `d.O0` (subodometers, restriction, placement);
@@ -687,6 +686,23 @@ Step 6 does not use steps 1-5. It can run at any point of the stage.
 - for the Mass Lemma and the partition of int T: Lemma 7.3 (T1, T2, T6), Thm. 7.4, Lemma 6.1 `l.topological`,
   Claims 7.6, 7.7, 7.9.
 - Lemma 9.6 is **not** used by the scheme. It may enter proofs of the combinatorial inputs.
+
+**Proved combinatorial input:** NK4 (no generic k >= 4 point in W; also k(cent) = 2 when c4 = 0). L21 K3.md
+sec. 1.1 (Lemma 4T, Cors. 1-2) [proved, given cited Lemma 6.1 `l.topological` with L23's edge-graph reading, and
+Claim 7.7 `c.applytop` with its verification of (P.ints)]. Earlier versions of this table listed it as open.
+
+**Exact hypotheses of the step-4 inputs (L24's wording, LAP 8.8):**
+- **JC(C).** Let x be a junction of T (k = 3, no overlap square at x), or cent T when c4 = 0. Let A be a subtile
+  owning two squares at x (at the centre, either one), y the neighbour across the seam between the other two, and
+  e = y - x. Then some piece P strictly below A on A's tower at x, with x, x - e ∈ T(P) and y ∉ T(P), satisfies
+  G_P = G_Q for a piece Q with x, y ∈ T(Q) (same circle, identical global extension). P and Q may come from T's
+  hierarchy or from the neighbours'.
+- **N <= 1.** For any chain of pieces T^0 ⊃ T^1 ⊃ ... through x (each a subtile of the previous) with y ∉ T(T^0),
+  at most one level is a Ford tile whose squares at x lie in two same-sign subtiles. It uses only FD-ID for the
+  Ford tile layout (Lemma 4.1: E_i squares; E1 ∩ E2 and E3 ∩ E4 inside [1, q-1]^2), and the fact that Ford pieces
+  have only Ford or unit subtiles.
+- **Lemma 1 for A at step 4** needs W(C_A) and that y is A's only exit at x. At a junction A owns two adjacent
+  squares on the -e side, so y is the only exit. At the c4 = 0 centre the arcs are (2, 2), and the same holds.
 
 **Cited implicit:** FD-ID (sec. 4 odometers = sec. 9-10 odometers for FD circles) [cert to 1500].
 
@@ -701,5 +717,5 @@ Step 6 does not use steps 1-5. It can run at any point of the stage.
 **Not used anywhere in the scheme:** F, SE-i/ii, |D| <= 1, MT0, GR, (*), 10.2-GA, R(C), Prop. E, LS-red, UL2, the
 comparison/maximum-principle results of secs. 2-6. Those remain diagnostics and alternative routes.
 
-**Conclusion.** Given the five combinatorial inputs (M), K2, JC, CH, NK4, and FD-ID, Lemma 10.3 holds for every
+**Conclusion.** Given the four open combinatorial inputs (M), K2, JC, CH (NK4 is proved), and FD-ID, Lemma 10.3 holds for every
 circle, with every step [proved] or [cited]. **No analytic statement remains open in this scheme.**
