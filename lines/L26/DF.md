@@ -20,6 +20,7 @@ Labels: **[proved]**, **[cert]** (script, range, log), **[cited]**, **[open]**.
 | (LE) P L* E' | [proved] c > 4 (L24 784201a / 48405db; R14 sec. 10); c = 4 finite cert; R14 refereeing |
 | **CJ-Lap**: Lap g_{C0} = 0 at every corner configuration | **[proved]** from FD-SG, Lemma 0, (SS), (LE); [cert] c <= 300 |
 | **DF-N**: (CC') ⟺ (N1) | **[proved given** CJ-Lap and the inputs of K2 / (M) other than (DF), and JC (for dev(A) = N_{A→P}, LAP 8.8)**]** |
+| what DF-N uses of JC (P1 ISSUES H3) | **only the statement of JC**, in LAP 8.8's telescoping dev(A) = N_{A→P} (P = JC's witness). N_{A→P} and (N1) are defined through JC's P. DF-N uses nothing from inside L21's proof attempts of JC. But JC is itself open ([cert] c <= 300), and L21's route to it runs through (SO)(⟸): (EF), generic exclusion via (F1) / (F1-base), and Diamond exclusion via (W2). So all of these are open inputs of this route through JC |
 | (CC') no corner configuration at web / K2 points | [cert] c <= 150 directly (c <= 300 run in progress); ⟺ (N1) by DF-N |
 | (N1) N_{A→P} = 1 at junctions and the c4 = 0 centre | [cert] c <= 300 (L24 8.7); **[open]**; L24 working on a symbolic proof |
 | (DF-a) corner-only Ford patterns used by SPLIT steps satisfy their identity (L25 ledger) | **[proved]**, modulo the cited completeness of the Ford corner-pattern list (as for R14's edge patterns): at c > 4 no REL corner-only pattern exists (all 8 are noREL = (DF-b)); c = 4 finite. See `DFA.md` |
@@ -28,8 +29,10 @@ Labels: **[proved]**, **[cert]** (script, range, log), **[cited]**, **[open]**.
 
 **Load-bearing for Lemma 10.3.**
 - (DF) is needed: K2 and (M) run DIAG through Ford pieces (R13-7).
-- (DF) ⟸ (CC') ⟺ (N1) (DF-N), with (DF-a) closed (DFA.md: vacuous at c > 4, finite at c = 4). So the one open input
-  on this route is **(N1)**, with CJ-Lap proved.
+- (DF) ⟸ (CC') ⟺ (N1) (DF-N), with (DF-a) closed (DFA.md: vacuous at c > 4, finite at c = 4). So the open inputs on
+  this route are **(N1), and JC** (through LAP 8.8; DF-N needs dev(A) = N_{A→P}). JC's own proof, on L21's route,
+  needs (EF), (F1) / (F1-base) and (W2). CJ-Lap is proved. JC is an input of Lemma 10.3 anyway (scheme step 4), so
+  DF-N adds no new input, but it is not "(N1) only".
 - L25's remark that DF-N does not cover (DF-a) is right about scope. But (DF-a) has no content at c > 4: every Ford
   corner-only S-pattern there is noREL, i.e. a (DF-b) configuration.
 - **(CJ) is NOT needed.** (CJ) ⟹ (CC') is an alternative route to the same (CC'). Once (N1) is proved, (CJ) is a side
