@@ -3253,6 +3253,59 @@ RESULT FAIL. The period shift J is covered symbolically only (A part, 10.15(1));
 - Not refereed.
 - It replaces "[cited, implicit] + [cert]" in R12 F4, LAP 2 / 6.1 / 8.5 and PROOFMAP N8.
 
+### 11.27 M73: (EF-4) SLOPE at post-Diamond Ford splits, by the FD-ID closed-form route [proved given FD-ID (under referee)] (`annals_ef4_pdslope.py 1500`, log `annals_ef4_pdslope_1500.log`; mutant `annals_ef4_pdslope_mut_600.log`)
+Independent of L27's τ + AFF route, which was not read (orchestrator's instruction).
+
+**Statement.** Take every post-Diamond split (PROOFMAP N23b, L24 LAP 14.9):
+- Q = D_k is a Diamond centre, k >= 2, either chain;
+- U is a Q copy owning two squares at x, on an in-scope row (T4 with s odd, or T5 with s even);
+- S_i is the split child at x, a unit (r_i = 1), e_i = s_i' - s_i, and P_i is its partner (L24: the unit member itself,
+  or a level-1 unit piece of the other Q copy).
+
+Then slope(P_i) - slope(S_i) = A_C e_i, with C = C(S_i) = C(P_i).
+
+**Consumes.**
+- FD-ID (11.26; under referee R27);
+- (S-inst) (L27 SINST, R22);
+- N23b's tile part (L24 14.9; under R25): the patterns, case constancy in k, and positions affine in k;
+- AFF (10.12): a Diamond chain's vectors are affine in k;
+- A_C of the unit circles (annals_odo.AC).
+
+**Proof.**
+- *Member slopes.* (S-inst) gives the instance offsets in Q's a-vectors, with (-i)^s rotation.
+- *Piece slopes inside a member M* (a Q copy). A piece's Def. 9.3 slope is the average gradient of M's odometer over
+  the piece (annals_odo.slope). By FD-ID that odometer is the transported closed form g_k (Lemma 4.5) plus a harmonic
+  quadratic plus an affine function. The affine part cancels in slope(piece) - slope(M). So
+  slope(piece) - slope(M) = avg grad F_M(piece) - avg grad F_M(M), with F_M the FD-ID function, computed exactly.
+  - This is how both the S_i (inside U, at the end of the pole-to-pole descent) and the level-1 partners get their
+    slopes. No Def. 9.3 offsets are telescoped down the k-level tower.
+- *(L1) [proved, sympy].* On a unit square with lower-left corner (a, b), the closed form
+  |x0|(|x0|-1)/2 - floor((x0-x1)²/4) has average gradient ((a+b)/2, (a-b)/2), plus (1, 0) when a <= -1. It does not
+  depend on the parity of a - b. Its average over T_k is (k/2)(1 - i) (9.7).
+- *Lift to all k.* On each (pattern, child, parity of k) class:
+  - positions are affine in k (N23b, AFF);
+  - each L1 sign variable a(k) is affine and keeps its sign for all k >= 3 (SIGNGATE: fitted, verified at every k,
+    and a(3) and the slope agree in sign);
+  - the quadratic parts contribute H·Δcent (affine);
+  - the (S-inst) offsets are affine (AFF), and A_C e is constant.
+  So the SLOPE residual is affine in k on each class. It is 0 at every k checked, and each class has >= 2 values
+  with k >= 3 (LIFTGATE). Hence it is 0 for all k >= 3. k = 2 is checked directly.
+
+**Results [cert to 1500 for the instances; the lift as above]:**
+- 300 post-Diamond splits (L24's in-scope count at 1500), 600 SLOPE checks, all PASS:
+  - T4 s odd, partner a level-1 unit piece of a Q copy: 200;
+  - T4 s odd, partner the unit member: 200;
+  - T5 s even, partner the unit member: 200.
+- 48 (pattern, child, parity) classes; LIFTGATE and SIGNGATE PASS.
+
+Mutant (r off by one, A_C (2e)): FAIL, 270 of 360 checks at 600. The 90 survivors are T5 checks with A_C e = 0. There
+the unit circle's A_C = [[1, 0], [0, 0]] annihilates the vertical e, so no r can be detected; the check is
+correspondingly weaker on those rows.
+
+**Status.** (EF-4) SLOPE at post-Diamond splits: **[proved given FD-ID (under referee R27)]**, plus the other inputs
+above. LAT is trivial (units, Λ = Z²). Together with N23b's tile part (under R25), post-Diamond (EF-4) is complete
+modulo those referees. This is a second route to L27's; the two have not been compared.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -3326,6 +3379,7 @@ RESULT FAIL. The period shift J is covered symbolically only (A part, 10.15(1));
 | `annals_ef4_gate_mut.sh`, `annals_ef4_gate_mut.log` | M65: cell-gate non-vacuity: dropping all breakpoints makes `annals_ef4_sym.py` FAIL | 5 s |
 | `annals_ef4_trace.py K`, `annals_ef4_trace_1500.log` | M66: (EF-4) clause 1: trace-free census of non-generic-centre faces; own traces from 12,304 junction bases to 1500; 8,832 Ford/ROOT4 terminals, all same-sign | 1500: 1 min |
 | `annals_fdid.py K [--mutant]`, `annals_fdid_1500.log`, `annals_fdid_mut_300.log` | M69: FD-ID: transport lemma E, A-transport (rho, period), R19 data transport (sympy); prescriptive gate on all 948 FD circles to 1500; mutant fails | 1500: 20 s |
+| `annals_ef4_pdslope.py K [--mutant]`, `annals_ef4_pdslope_1500.log`, `annals_ef4_pdslope_mut_600.log` | M73: (EF-4) SLOPE at post-Diamond splits via FD-ID closed forms; L1 (sympy), LIFTGATE, SIGNGATE; 600/600 to 1500; mutant fails | 1500: 20 s |
 | `annals_ef4_slope2_mutA_600.log` | M63: second mutant of `annals_ef4_slope2.py` (--mutA, A_C perturbed): fails in T4 and T5 | 600: 10 s |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |

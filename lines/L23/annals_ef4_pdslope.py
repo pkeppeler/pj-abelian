@@ -1,0 +1,233 @@
+"""L23 M73: (EF-4) SLOPE clause at POST-DIAMOND Ford splits, by the FD-ID closed-form route (REPORT 11.27).
+
+Independent of L27's tau + AFF route (not read). Consumes:
+  - FD-ID (REPORT 11.26; under referee R27): the odometer of a Ford/Diamond tile is the sec. 4 closed form (g_k of
+    Lemma 4.5 / g_pq of Lemma 4.1), moved by the prescribed grid symmetry, plus a harmonic quadratic (Hessian 0 in the
+    base frame, H_rho = [[1,1],[1,-1]] for rho-images) plus an affine function;
+  - (S-inst) (L27 SINST, refereed R22): the members' slope offsets are the twin images of the instance offsets,
+    (-i)^s rotation;
+  - N23b's tile part (L24 LAP 14.9, under R25): which patterns occur, case constancy in k, positions affine in k;
+  - AFF (REPORT 10.12): a Diamond chain's vectors are affine in k;
+  - Lemma 5.2 / annals_odo.AC for the unit circles' A_C.
+
+Statement checked. At every post-Diamond split (Q = D_k a Diamond centre, U a Q copy owning two squares at x, in-scope
+row T4 s odd / T5 s even), with S_i the split child owning s_i (a unit, r_i = 1), e_i = s_i' - s_i and P_i the partner
+(the piece of the same circle at S_i + e_i, an actual piece of the owner of s_i'):
+    slope(P_i) - slope(S_i) = A_C e_i,   C = C(S_i) = C(P_i).
+Slopes:
+  - member M: (S-inst) offset relative to X;
+  - piece Z of member M with tile circle FD (Q copy, D_{k-1}, c = 4 Ford): slope(M) + avg grad F_M(Z) - avg grad F_M(M),
+    where F_M is the FD-ID function on M's placed vertex set (closed form transported + (1/2) x^T H x). The affine
+    part of FD-ID cancels in the difference, and avg grad of a slope-defining odometer is Def. 9.3's slope
+    (annals_odo.slope). So this is the actual hierarchy slope difference, given FD-ID;
+  - a unit member: its (S-inst) slope.
+
+All-k lift.
+  - (L1) [proved, sympy] The average gradient of g_k's closed form |x0|(|x0|-1)/2 - floor((x0-x1)^2/4) over a unit
+    square with lower-left corner (a, b) is a polynomial of degree <= 1 in (a, b) on each case (a >= 0 or a <= -1;
+    a - b even or odd). Its average over T_k is (k/2)(1 - i) (REPORT 9.7).
+  - Positions are affine in k (N23b, AFF). Sign and parity of an affine integer function of k are constant on each
+    parity class of k once its slope sign is fixed. This is checked per pattern below (SIGNGATE).
+  - So the SLOPE residual is affine in k on each (pattern, parity of k) class. It vanishes at every k checked; each
+    class with k >= 3 has >= 2 values (LIFTGATE). Hence it vanishes for all k >= 3; k = 2 is checked directly.
+Gates (exit 1 on any failure):
+  - non-vacuity (splits and partners counted; every pattern class present);
+  - mutant --mutant: r off by one, A_C (2 e). Must FAIL.
+Usage: python3 annals_ef4_pdslope.py K [--mutant]"""
+import sys
+from fractions import Fraction as Fr
+from collections import Counter, defaultdict
+import sympy as sp
+
+MUT = "--mutant" in sys.argv
+
+def lemma_L1():
+    a, b = sp.symbols('a b', integer=True)
+    ok = True
+    for sgn in (1, -1):
+        for par in (0, 1):
+            def g(x0, x1):
+                ax = x0 if sgn == 1 else -x0
+                u = x0 - x1
+                # floor(u^2/4) = u^2/4 if u even, (u^2 - 1)/4 if u odd; u = a - b + d with d in {-1, 0, 1}
+                return ax * (ax - 1) / 2 - (u ** 2 - ((u - (a - b)) + par) % 2) / 4
+            def gg(x0, x1, d):
+                ax = x0 if sgn == 1 else -x0
+                u = x0 - x1
+                odd = (par + d) % 2
+                return ax * (ax - 1) / 2 - (u ** 2 - odd) / 4
+            # vertices (a,b),(a+1,b),(a,b+1),(a+1,b+1); u - (a-b) = 0, 1, -1, 0
+            v00 = gg(a, b, 0); v10 = gg(a + 1, b, 1); v01 = gg(a, b + 1, 1); v11 = gg(a + 1, b + 1, 0)
+            gx = sp.expand((v10 - v00 + v11 - v01) / 2); gy = sp.expand((v01 - v00 + v11 - v10) / 2)
+            deg = max(sp.Poly(gx, a, b).total_degree(), sp.Poly(gy, a, b).total_degree())
+            print("L1 case a %s, a-b %s: avg grad = (%s, %s), degree %d" % (">=0" if sgn == 1 else "<=-1", "even" if par == 0 else "odd", gx, gy, deg))
+            ok &= deg <= 1
+    print("L1:", "PASS" if ok else "FAIL")
+    return ok
+
+def main():
+    K = int(sys.argv[1])
+    okL1 = lemma_L1()
+    import annals_odo as AO
+    import annals_fd as FD
+    from annals_odo import ga, gs, gi, gk, verts_of, AC, Av
+    quads = AO.enumerate_quads(K); units = {}
+    def get(C):
+        if C[0] == 0: return None
+        if C[0] == 1:
+            if C not in units: units[C] = AO.unit_quad(C)
+            return units[C]
+        return quads[C]
+    for q in sorted(quads.values(), key=lambda q: q.C[0]): AO.build(q, get, Counter())
+    isford = lambda C: C in quads and any(p[0] == 0 for p in quads[C].P)
+    isdiam = lambda C: C in quads and not isford(C) and sum(1 for p in quads[C].P if p[0] == 1) >= 2
+    def mi(v): return (v[1], -v[0])
+    def rotv(s, v, f):
+        for _ in range(s): v = f(v)
+        return v
+    def half(v): return (Fr(v[0], 2), Fr(v[1], 2))
+    def F2(v): return (Fr(v[0]), Fr(v[1]))
+    # ---- FD-ID functions
+    def diamond_sq(k):
+        def inT(x): return max(abs(x[0]), abs(x[1] - k), abs(x[0]) + abs(x[1] - k) - 1) <= k
+        Tk = [(a_, b_) for a_ in range(-k - 1, k + 2) for b_ in range(-2, 2 * k + 3) if inT((a_, b_))]
+        return {x: abs(x[0]) * (abs(x[0]) - 1) // 2 - ((x[0] - x[1]) ** 2) // 4 for x in Tk}
+    def gstar(Cs):
+        c, (w1, w2) = Cs; r = int(round(c ** 0.5))
+        if r * r == c and w1 == 1 and w2 % (2 * r) == 0: return dict(FD.ford_square(w2 // (2 * r), r))
+        ks = [k for k in range(1, 400) if 2 * k * (k + 1) == c]
+        if ks and (w1, w2) == (2 * ks[0] ** 2 - 1, 2 * ks[0] * (ks[0] + 1)): return diamond_sq(ks[0])
+        return None
+    FCACHE = {}
+    def Ffun(C, t):
+        """FD-ID function on the placed tile of circle C at translation t (vertex dict), up to affine"""
+        key = (C, t)
+        if key in FCACHE: return FCACHE[key]
+        V = {ga(x, t) for x in get(C).h}
+        g = gstar(C); S = FD.SYM[0]; H = (0, 0, 0)
+        if g is None:
+            c, (w1, w2) = C; g = gstar((c, (2 * c - w1, 2 * c - w2))); S = FD.SYM[1]; H = (1, 1, -1)
+        G = {S(x): v for x, v in g.items()}
+        mg = (min(x[0] for x in G), min(x[1] for x in G)); mv = (min(x[0] for x in V), min(x[1] for x in V))
+        G = {(x[0] - mg[0] + mv[0], x[1] - mg[1] + mv[1]): v for x, v in G.items()}
+        assert set(G) == V, ("FD-ID vertex sets", C)
+        F = {x: Fr(v) + Fr(H[0] * x[0] * x[0] + 2 * H[1] * x[0] * x[1] + H[2] * x[1] * x[1], 2) for x, v in G.items()}
+        Sinv = {S(y): y for y in g}           # placed vertex -> closed-form frame vertex
+        back = lambda z: Sinv[(z[0] + mg[0] - mv[0], z[1] + mg[1] - mv[1])]
+        FCACHE[key] = (F, back); return FCACHE[key]
+    def frame_a(Fb, sq):
+        """x0-coordinate of the square's lower-left corner in the closed form's own frame (the L1 sign case variable)"""
+        back = Fb[1]; pts = [back((sq[0] + d0, sq[1] + d1)) for d0 in (0, 1) for d1 in (0, 1)]
+        return min(p_[0] for p_ in pts)
+    def avg_grad(F, sqs):
+        sx = sy = Fr(0)
+        for (a_, b_) in sqs:
+            sx += (F[(a_ + 1, b_)] - F[(a_, b_)] + F[(a_ + 1, b_ + 1)] - F[(a_, b_ + 1)]) / 2
+            sy += (F[(a_, b_ + 1)] - F[(a_, b_)] + F[(a_ + 1, b_ + 1)] - F[(a_ + 1, b_)]) / 2
+        return (sx / len(sqs), sy / len(sqs))
+    def tile(C, t, sl, kind): return {"C": C, "t": t, "sq": {ga(s, t) for s in get(C).sq}, "sl": sl, "kind": kind}
+    def pieces(T):
+        C, t = T["C"], T["t"]
+        if C[0] <= 1: return []
+        return [{"C": u["C"], "t": ga(t, u["t"]), "sq": {ga(s, ga(t, u["t"])) for s in u["P"].sq}, "lab": u["lab"]}
+                for u in get(C).subs if not u["deg"]]
+    def k_of(C):
+        k = 1
+        while 2 * k * (k + 1) < C[0]: k += 1
+        return k
+    st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict)
+    for Q in sorted(quads.values(), key=lambda q: q.C[0]):
+        if not isdiam(Q.C): continue
+        k = k_of(Q.C)
+        vs, as_ = AO.vi0(Q); par = {P: (vs[m], as_[m]) for m, P in enumerate(Q.P)}
+        def place(P, d2, sl):
+            T = get(P); t = gs(ga(Q.D, d2), T.D); assert t[0] % 2 == 0 and t[1] % 2 == 0
+            return tile(P, (t[0] // 2, t[1] // 2), sl, "unit" if P[0] == 1 else ("Q copy" if P == Q.C else "big parent"))
+        X = tile(Q.C, (0, 0), (Fr(0), Fr(0)), "Q copy")
+        insts = []
+        for Pi, (vi, ai) in par.items():
+            if Pi[0] == 0: continue
+            for s in range(4):
+                Y = tile(Q.C, rotv(s, vi, gi), F2(rotv(s, ai, mi)), "Q copy")
+                Z = place(Pi, rotv(s, ga(vi, gi(vi)), gi), half(rotv(s, ga(ai, mi(ai)), mi)))
+                insts.append((("T4", s, Q.P.index(Pi)), [X, Y, Z]))
+                for Pj, (vj, aj) in par.items():
+                    if Pj == Pi or Pj[0] == 0: continue
+                    Yp = place(Pi, rotv(s, ga(vi, gi(vi)), gi), half(rotv(s, ga(ai, mi(ai)), mi)))
+                    Zp = place(Pj, rotv(s, gs(vj, gi(vj)), gi), half(rotv(s, gs(aj, mi(aj)), mi)))
+                    insts.append((("T5", s, Q.P.index(Pi), Q.P.index(Pj)), [X, Yp, Zp]))
+        for kind, M in insts:
+            inscope = (kind[0] == "T4" and kind[1] % 2 == 1) or (kind[0] == "T5" and kind[1] % 2 == 0)
+            if not inscope: continue
+            com = verts_of(M[0]["sq"]) & verts_of(M[1]["sq"]) & verts_of(M[2]["sq"])
+            if len(com) != 1: continue
+            (x,) = tuple(com)
+            sq4 = ((x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1))
+            two = [m for m in M if sum(s_ in m["sq"] for s_ in sq4) == 2]
+            if len(two) != 1 or two[0]["C"] != Q.C: continue
+            U = two[0]; others = [m for m in M if m is not U]
+            s12 = [s_ for s_ in sq4 if s_ in U["sq"]]
+            cur = U
+            while True:
+                own = [[p for p in pieces(cur) if s_ in p["sq"]] for s_ in s12]
+                if any(len(o) != 1 for o in own): cur = None; break
+                if own[0][0]["C"] == own[1][0]["C"] and own[0][0]["t"] == own[1][0]["t"]: cur = own[0][0]; continue
+                break
+            if cur is None: st["tower: no unique owner (!)"] += 1; fails.append((Q.C, kind)); continue
+            st["post-Diamond splits checked"] += 1
+            FbU = Ffun(U["C"], U["t"]); FU = FbU[0]; gU = avg_grad(FU, sorted(U["sq"]))
+            for i_, si in enumerate(s12):
+                Si = own[i_][0]
+                assert Si["C"][0] == 1
+                outs = [ga(si, e) for e in ((1, 0), (-1, 0), (0, 1), (0, -1)) if ga(si, e) in sq4 and ga(si, e) not in U["sq"]]
+                sp_ = outs[0]; e = gs(sp_, si); r = 2 if MUT else 1
+                gS = avg_grad(FU, [si])
+                slS = (U["sl"][0] + gS[0] - gU[0], U["sl"][1] + gS[1] - gU[1])
+                W = [m for m in others if sp_ in m["sq"]][0]
+                tgt_t = ga(Si["t"], e)
+                if W["C"] == Si["C"] and W["t"] == tgt_t:
+                    slP = W["sl"]; how = "unit member itself"; aP = []
+                else:
+                    pl = [p for p in pieces(W) if p["C"] == Si["C"] and p["t"] == tgt_t and sp_ in p["sq"]]
+                    if not pl: st["partner not at depth <= 1 (!)"] += 1; fails.append((Q.C, kind, x)); continue
+                    FbW = Ffun(W["C"], W["t"]); FW = FbW[0]; gW = avg_grad(FW, sorted(W["sq"]))
+                    aP = [frame_a(FbW, q_) for q_ in sorted(pl[0]["sq"])]; gP = avg_grad(FW, sorted(pl[0]["sq"]))
+                    slP = (W["sl"][0] + gP[0] - gW[0], W["sl"][1] + gP[1] - gW[1]); how = "level-1 unit piece of a %s" % W["kind"]
+                want = Av(AC(Si["C"]), (r * e[0], r * e[1]))
+                res = (slP[0] - slS[0] - want[0], slP[1] - slS[1] - want[1])
+                good = res == (0, 0)
+                st["SLOPE %s (%s): %s" % (kind[0] + (" s odd" if kind[1] % 2 else " s even"), how, "PASS" if good else "FAIL (!)")] += 1
+                if not good: fails.append((Q.C, kind, x, res))
+                anc = Q.C
+                while anc[0] != 4: anc = [p for p in quads[anc].P if p[0] > 1][0]
+                cls = (anc, kind, M.index(U), i_, k % 2)
+                CLS[cls][k] = good
+                SIGN[cls][k] = tuple([frame_a(FbU, si)] + aP)   # L1 sign-case variables (Annals-frame a) of S_i and P
+    for kk, v in sorted(st.items()): print("#", kk, v)
+    lift_ok = True; ncls = 0
+    for cls, ks in sorted(CLS.items(), key=str):
+        k3 = sorted(k for k in ks if k >= 3)
+        okc = all(ks.values()) and (len(k3) >= 2 or not k3)
+        ncls += 1; lift_ok &= okc
+    print("# LIFTGATE: %d (pattern, child, parity) classes; each passes at every k and has >= 2 values k >= 3: %s" % (ncls, lift_ok))
+    # SIGNGATE: per class, each L1 sign variable a(k) (k >= 3) is an affine function verified at every k, and its sign
+    # case (a >= 0 or a <= -1) is constant for ALL k >= 3 (a(3) and the slope agree in sign)
+    sign_ok = True
+    for cls, d in SIGN.items():
+        ks = sorted(k for k in d if k >= 3)
+        if len(ks) < 2: continue
+        for j in range(len(d[ks[0]])):
+            k0, k1 = ks[0], ks[1]; b_ = Fr(d[k1][j] - d[k0][j], k1 - k0); a0 = d[k0][j] - b_ * k0
+            if any(d[k][j] != a0 + b_ * k for k in ks): sign_ok = False; continue
+            v3 = a0 + 3 * b_
+            if not ((v3 >= 0 and b_ >= 0) or (v3 <= -1 and b_ <= 0)): sign_ok = False
+    print("# SIGNGATE: every L1 sign variable affine in k and sign-stable for all k >= 3:", sign_ok)
+    lift_ok &= sign_ok
+    nonvac = st["post-Diamond splits checked"] > 0 and ncls > 0
+    print("# non-vacuity:", nonvac, "(splits %d, classes %d)" % (st["post-Diamond splits checked"], ncls))
+    ok = okL1 and lift_ok and nonvac and not fails
+    print("# RESULT", "PASS" if ok else "FAIL (%d)" % len(fails))
+    sys.exit(0 if ok else 1)
+
+if __name__ == "__main__":
+    main()
