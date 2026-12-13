@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:12Z (R22 517d62b, L32 122b465, L21 cf97623 + b0a6aa9, L29 f877e36 + e1099cd, L24 76452fd, L23 66ad5e4 + e2b7122 merged at 4ab060c)
+
+- **FD-ID claimed proved (L23 REPORT 11.26).** The statement: the Annals sec. 9-10 odometer of every Ford or Diamond circle equals the explicit sec. 4 one, up to a quadratic with traceless Hessian plus an affine term. Until now it was certified only, on 948 circles to curvature 1500.
+  - It corrects R12 F4: "up to affine" is exact only in the base frame. Consumers use only Lap and eps/dev, so the harmonic quadratic does no harm, if that holds up.
+  - Proof: base frames via 9.6/9.7 and cited Annals statements; a transport lemma (Def. 9.3 is preserved iff tr H = 0); induction on curvature.
+  - Script: annals_fdid.py 1500 is prescriptive, 948/948. The mutant fails 948/948.
+  - Not refereed. New referee R27, in the full-network environment, checks the Annals citations against the arXiv source.
+- **Post-Diamond (EF-4) tile part claimed proved for all k >= 2 (L24 76452fd).** k = 2 by enumeration; k >= 3 by z3 over integer k, on 12 patterns. The per-pattern data are fitted as affine in k from k = 3, 4 and justified by AFF.
+  - Gates: shape 52/52, non-vacuity, and an x-shift mutant.
+  - Not refereed; R25 has it. The slope part stays open (L27).
+- **Consolidated (JC), JC 2.52 (L21 cf97623).** [proved] given its input table, with one open input: post-Diamond (EF-4). The CEN fixes from R22 are applied (b0a6aa9). New fresh referee R26 reads (JC) as a whole.
+- **ROOT4 base: independent PASS (R22 517d62b).** Re-derived from the definitions before reading L23's script. T3, T4 and T5 hold 24/24; both controls fail. Limitation: the roots cannot catch a sign slip in Z (harmless here). Input: annals_odo's c = 4 tiles. R22 is retired.
+- **Exact grid, identity-free W = 600 run (L29): SUCCESS as pre-registered.** The pre-peel least solution equals U* on all 135,000 cells, with 0 peel rounds. It was the first and only run under that prereg.
+  - Hessians come from the continuum map, and patterns from the construction (48/48). The start is the proved bound floor(u_R) - 1.
+  - Identity-informed inputs remain, as disclosed: L14 BASE/fill constants, and K/delta/block/minpiece chosen after earlier scans. Label: "no identity data consumed at solve time; settings tuned on earlier identities". R23 is refereeing it.
+  - At 4800 the same standard is blocked: from u_R the gap is about 0.1 L^2 per cell. The missing piece is a provable near-tight lower bound, now L29's next wall.
+- **Non-circle Hessians (L32 122b465).**
+  - Pre-registered: the rank-1-limit hypothesis FAILS, 38/38 at 4800 and 19/19 at 3001. The gates are clean and the positive control passes.
+  - Exploratory and exact, not yet a construction:
+    - a tangency point behaves as a degenerate circle: det Lambda = c1 + c2, and (c1 + c2) t is integral;
+    - 33/34 "other" Hessians are negative-radius twins A_C - r_C I of packing circles;
+    - one Hessian, (1/19, 113/57, -24/19), is unexplained.
+  - Next: build odometers for both, with pre-registration.
+
 ## 2026-12-13 23:09Z (L27 b48e089, R22 91fd9f5, L29 529a417, R23 8bd7abe, R25 6290faa merged at ca854e1)
 
 - **(EF-4) status (L27 PCHAIN sec. 8).** Tile part: proved everywhere. Lattice clause: L23 11.24, proved and refereed (R20), and it is exactly what JC 2.27 consumes. Slope: proved given (S-inst) at all chain terminals and the centre. One open cell: post-Diamond SLOPE. L27 is taking the tau + AFF route.
