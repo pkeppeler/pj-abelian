@@ -224,6 +224,33 @@ piece).
   - So delta_k measures the far-field asymmetry, which decays with depth. The seam closure (b) is the meeting of
     the two mirror Farey trees on the diagonal.
 
+### 2.4b Bottom-up self-pin test: wall touch + chains + rung do NOT pin a level [proved mechanism; cert on table] (`selfpin.py`, 2 s)
+* Setting (orchestrator, after L24 LAP 13.9). Given level k+1 exactly (tangent cells (a1, b1) of Y_{k+1},
+  (A1, B1) of P_{k+1}), solve for level k's tangent cells (a, b), (A, B) under every local law: wall touch of all four
+  records (tangency fixes each constant), the two chain zero saddles, and the P_k-Y_k rung zero saddle.
+* Identification with L24 13.9 [proved; checked]. With both records touching, a chain zero saddle is equivalent to
+  b = b1 + (a + a1 + 1)/2 (Y) and A = A1 + (B + B1 - 1)/2 (P), and its cross point is the midpoint of the two wall
+  contacts. That is L24's (M_k), exactly, in 2647/2647 level pairs on the table. So in the integer cell model, (M_k) is
+  automatic from (T_k) + (T_{k+1}) + (Z_k), and L24's Y_c is fixed by the two wall contacts. The free datum per family
+  is the wall-contact abscissa itself (a for Y, B for P).
+* After the chain substitutions the rung is 7a^2 - 7B^2 + p a + q B + r = 0 [proved, sympy], i.e.
+  (14a + p)^2 - (14B - q)^2 = N. Two unknowns, one equation: not overdetermined.
+* [proved] If level k+1 is an exact mirror pair (A1 = b1, B1 = a1 + 1), then N = 0 and the rung vanishes identically
+  on the mirror line B = a + 1 (which forces A = b). So the rung is vacuous on the mirror family and a is free.
+* Table (all widths and levels where the true level-k cells satisfy all the laws with level k+1):
+  - k >= 3: N = 0 in every tested pair (142, 1188, 920, 342 for k = 3..6); the truth lies on the mirror line in all of
+    them. Survivors in -W <= a < a1: mean 356-1245, max 1474; in the scale window a/a1, B/B1 in [1.1, 2.5]:
+    mean 11-33. Never unique. Example W = 1000, k = 4: 489 survivors, 16 in the window, truth (-44, -67, -67, -43).
+  - k = 0..2: N != 0, so the survivors are finitely many factorisations of N. Mean 4.3-4.7, max 9, truth always
+    among them, never unique. Only 6, 23, 26 widths tested at these levels (the top levels mostly involve defect
+    cells, so the plain tangent hypotheses fail).
+  - The counts do not shrink with k; at depth they grow like W (one free integer per level).
+* Verdict [cert]: the self-pin is not overdetermined. Wall touching (taken as a law, L24's [cert 91/91]) plus all
+  zero-saddle contacts leaves exactly the one free integer per level of sec. 2.4. In particular, the claim that wall
+  touching at level k+1 pins a_k given the levels below is false in the integer model: at W = 1000, k = 4, 489
+  integer level-k pairs satisfy every wall touch and every contact. Whatever pins a_k is not a wall-touch or contact
+  law; on the W = 1000 top-step evidence (sec. 2.7, axisfill) it is global minimality.
+
 ### 2.5 The gap webs contain Ford-type LPS pieces at Farey fractions [measured] (`web_hessians.py`, about 3 min)
 * Sampling the textured regions at W = 1000 and 1100 (left half, rows < 0.45 W), exact averages over full period
   cells give the following frequent periodic pieces.
