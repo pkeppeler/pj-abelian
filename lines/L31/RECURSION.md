@@ -458,6 +458,21 @@ piece).
       correct in 522 (40%);
     - W = 3001 picks up a spurious (562, 0, 2046) from the second top-cell candidate.
     So the blind version is weaker than the extracted-cell version (861/890 and 569/890).
+  - L30 (second message) [proved there]:
+    - The Y defect is a tie between two cells of the same piece, so it has no saddle and is not a contact. No second
+      axis contact exists.
+    - (b, yd = b) and (b - 1, no defect) are the same centre-column sequence. Only distinct MY values matter.
+  - **Both sides combined** [cert on the table] (`combine.py`). Intersect the P-side cusp candidates (c' whose tangent
+    P0(c') has a zero saddle with a stored P1 cell) with the Y-side top-step candidates:
+
+    | Y0 top cell from | widths | Y side alone | P side alone | intersection = {c} | intersection empty |
+    |---|---|---|---|---|---|
+    | extraction | 890 | 569 | 318 | 800 (90%) | 65 |
+    | Y0-Y1 chain (blind) | 983 | 522 | 346 | 834 (85%) | 73 |
+
+    - The empty intersections are P-side misses: the c-cell of P1 is thin and not extracted (classify_failures.py).
+    - So only about 25 widths stay genuinely ambiguous: two c values on both sides, e.g. W = 109 with {74, 75}.
+    - W = 1000: Y side {681, 682}, P side {681, 683}; intersection {681}.
   - Verdict: Y1 data plus the S(0) rung nearly closes the top step but not always. A residual binary-ish choice (defect
     present or not) remains, and it needs one more datum, e.g. a contact of the below-cell with P0's defect line or a
     side-cell contact.
