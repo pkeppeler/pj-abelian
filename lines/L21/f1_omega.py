@@ -39,6 +39,21 @@ def main():
             ks = world_dir(qA, xA, sqA)
             if len(ks) != 1: continue
             base.append((A["C"], xA, ks[0], tuple(sorted(sqA))))
+            u = qA.nb[ks[0]][0]
+            other = [gs(s, A["t"]) for s in sq4 if owners[s][0] != Ai]
+            sN = [gs(s, u) for s in other]
+            WC = full_world(qA, (0, 0), (0, 0), 0)
+            k1 = [i for i, p in enumerate(WC) if p["pid"] == 0]
+            ownN = [set(i for i in k1 if s in WC[i]["sq"]) for s in sN]
+            st[("N = A + u: B's and C's squares lie in ONE level-1 subtile of N (x is not a seam end of N)", bool(ownN[0] & ownN[1]))] += 1
+            BC = [W[i] for i in set(ids) if i != Ai]
+            cs = [A["C"], BC[0]["C"], BC[1]["C"]]
+            def par(c1, c2): return c1 in quads[c2].P if c2 in quads else False
+            rel = []
+            for (n1, c1), (n2, c2) in [(("A", cs[0]), ("B", cs[1])), (("A", cs[0]), ("C", cs[2])), (("B", cs[1]), ("C", cs[2]))]:
+                rel.append(n1 + n2 + (":same" if c1 == c2 else (":%s parent of %s" % (n1, n2) if par(c1, c2) else (":%s parent of %s" % (n2, n1) if par(c2, c1) else ":-"))))
+            typ = "two of one circle + a parent circle (T4 type)" if any(r.endswith("same") for r in rel) else "three distinct, mutually parent-related (T5 type)"
+            st[("junction triple (A, B, C)", typ)] += 1
     Omega = defaultdict(set)
     for (C, xA, k, sqA) in base: Omega[C].add((xA, k))
     st[("base cases", len(base))] += 1
