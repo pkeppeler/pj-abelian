@@ -13,6 +13,8 @@ Claims checked:
   (CT3) arc-end rule: if x is a triple point of C's tiling, R is the second or second-to-last tile of its string;
   (CT4) recursion: in R's own world (x - t_R), x is again a convex corner of R's canonical tile.
 The recursion then restarts at R's circle while it is generic (stops at units and Ford/Diamond circles).
+Library use (read-only): sys.path.insert(0, "lines/L27"); from corner_tower import ct_predict, ct_string, ct_tile_at
+(after l24common.build_all(K) -> quads, units, globs, laps, fd, get). See ct_predict's docstring.
 Usage: python3 corner_tower.py K"""
 import sys, os
 _h = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _h); sys.path.insert(0, os.path.join(_h, "..", "L24"))
@@ -20,45 +22,69 @@ from boundary_check import *
 
 UNIT_E = [(1, 0), (0, 1), (1, 1)]
 
+def _cr(u, v): return u[0] * v[1] - u[1] * v[0]
+
+def ct_edges(quads, C):
+    """lattice-adjacency edge vectors of Lambda_C (undoubled): +-vi0(C); units: +-1, +-i, +-(1+i) (R14-1)."""
+    base = UNIT_E if C[0] == 1 else list(AO.vi0(quads[C])[0])
+    return base + [gk(-1, e) for e in base]
+
+def ct_string(quads, C, Dm, Dp):
+    """the unique simple string from doubled centroid Dm to Dp in the lattice-adjacency graph of Lambda_C
+    (STRINGS.md (U)/Corollary): list of doubled centroids, Dm first, Dp last. Asserts it is a lattice path."""
+    d = gs(Dp, Dm)
+    E2 = [gk(2, e) for e in ct_edges(quads, C)]
+    m = max(_cr(d, e) for e in E2)
+    es = [e for e in E2 if _cr(d, e) == m][0]
+    D = lambda P: _cr(d, gs(P, Dm))
+    adm = lambda P: D(P) >= 0 and any(D(ga(P, e)) < 0 for e in E2)
+    w = lambda P: _cr(gs(P, Dm), es)
+    hi = w(Dp)
+    seen = {Dm}; stack = [Dm]
+    while stack:
+        P = stack.pop()
+        for e in E2:
+            Q_ = ga(P, e)
+            if Q_ in seen or not adm(Q_) or not (0 <= w(Q_) <= hi): continue
+            seen.add(Q_); stack.append(Q_)
+    path = sorted(seen, key=w)
+    assert path[0] == Dm and path[-1] == Dp, ("string ends", C)
+    for a, b in zip(path, path[1:]): assert gs(b, a) in E2, ("string not a path", C)
+    return path
+
+def ct_canon(get, units, C):
+    return get(C) if C[0] > 1 else (units.get(C) or AO.unit_quad(C))
+
+def ct_tile_at(get, units, C, Dc):
+    """canonical tile of circle C placed at doubled centroid Dc: (translation t, set of squares), or (None, None)."""
+    qc = ct_canon(get, units, C)
+    dd = gs(Dc, qc.D)
+    if dd[0] % 2 or dd[1] % 2: return None, None
+    t = (dd[0] // 2, dd[1] // 2)
+    return t, {ga(s, t) for s in qc.sq}
+
+def ct_predict(quads, units, get, q, k, s0):
+    """Lemma CT (CORNER.md sec. 6), level step. q: canonical generic quadruple (built, with q.nb), in its own
+    frame; k: neighbour index 0..5 (q.nb[k] = (u, slope, const), u = +-v_i0, i = k // 2); s0: T's square at the
+    convex corner. Returns (C_i, j, n, t): the circle, the index j of the string tile containing s0 among
+    P_0..P_n, and its translation t (piece = canonical C_i tile + t). None if C_i is a line or no tile contains s0."""
+    Ci = q.P[k // 2]
+    if Ci[0] == 0: return None
+    u = q.nb[k][0]
+    Dm = ga(q.D, gs(u, gi(u))); Dp = ga(q.D, ga(u, gi(u)))
+    path = ct_string(quads, Ci, Dm, Dp)
+    hit = []
+    for j, Dc in enumerate(path[1:-1], 1):
+        t, sqs = ct_tile_at(get, units, Ci, Dc)
+        if sqs and s0 in sqs: hit.append((j, t))
+    if len(hit) != 1: return None
+    return (Ci, hit[0][0], len(path) - 1, hit[0][1])
+
+
 def main():
     K = int(sys.argv[1])
     quads, units, globs, laps, fd, get = build_all(K)
     st = Counter(); fails = []
-    def canon(C):
-        return get(C) if C[0] > 1 else (units.get(C) or AO.unit_quad(C))
-    def edges(C):
-        if C[0] == 1: base = UNIT_E
-        else: base = list(AO.vi0(quads[C])[0])
-        return base + [gk(-1, e) for e in base]
-    def string(C, Am, Ap):
-        """doubled centroids Am -> Ap; returns the list of doubled centroids of the unique simple string."""
-        d = gs(Ap, Am)
-        E2 = [gk(2, e) for e in edges(C)]
-        m = max(cr(d, e) for e in E2)
-        es = [e for e in E2 if cr(d, e) == m][0]
-        # admissible lattice points between: enumerate by BFS from Am over the admissible set
-        def D(P): return cr(d, gs(P, Am))
-        def adm(P): return D(P) >= 0 and any(D(ga(P, e)) < 0 for e in E2)
-        w = lambda P: cr(gs(P, Am), es)
-        lo, hi = 0, w(Ap)
-        seen = {Am}; stack = [Am]
-        while stack:
-            P = stack.pop()
-            for e in E2:
-                Q_ = ga(P, e)
-                if Q_ in seen or not adm(Q_) or not (lo <= w(Q_) <= hi): continue
-                seen.add(Q_); stack.append(Q_)
-        path = sorted(seen, key=w)
-        assert path[0] == Am and path[-1] == Ap, ("string ends", C)
-        for a, b in zip(path, path[1:]): assert gs(b, a) in E2, ("string not a path", C)
-        return path
-    def cr(u, v): return u[0] * v[1] - u[1] * v[0]
-    def tile_at(C, Dc):
-        qc = canon(C)
-        dd = gs(Dc, qc.D)
-        if dd[0] % 2 or dd[1] % 2: return None, None
-        t = (dd[0] // 2, dd[1] // 2)
-        return t, {ga(s, t) for s in qc.sq}
     depth_hist = Counter()
     def level(q, x, s0, lvl, root_key):
         """q canonical generic, x convex corner with square s0. returns next (q', x', s0') or None."""
@@ -74,20 +100,13 @@ def main():
         dirs = sorted({roots.index(own[s]) - 1 for s in adjsq})
         preds = []
         for k in dirs:
-            i = k // 2; Ci = q.P[i]
-            if Ci[0] == 0: continue
-            u = q.nb[k][0]
-            Am = ga(q.D, gs(u, gi(u))); Ap = ga(q.D, ga(u, gi(u)))
             try:
-                path = string(Ci, Am, Ap)
+                r = ct_predict(quads, units, get, q, k, s0)
             except AssertionError as e:
                 st[("string error", str(e.args[0][0]))] += 1; continue
-            hit = []
-            for j, Dc in enumerate(path[1:-1], 1):
-                t, sqs = tile_at(Ci, Dc)
-                if sqs and s0 in sqs: hit.append((j, t))
-            if len(hit) == 1:
-                preds.append((k, Ci, hit[0][0], len(path) - 1, hit[0][1]))
+            if r is not None:
+                Ci, j, n, t = r
+                preds.append((k, Ci, j, n, t))
         st[(lvl, "CT1 prediction exists", bool(preds))] += 1
         if not preds:
             if len(fails) < 8: fails.append(("CT1", root_key, lvl, q.C, x)); 
