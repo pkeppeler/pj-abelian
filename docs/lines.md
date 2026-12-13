@@ -38,24 +38,24 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | 67c1dd4: (SO)(<=) reduced to steps 2-4 [cert]; Diamond exclusion given (W2)+(DS). Now: step 2 generic exclusion (where x sits in generic tower pieces) |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (F1)/(F1-base) reductions merged (e15a1cd); (EF) restated as the ⟸ direction (X generic); now: symbolic proof of (F1-base) |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | T6 self-proof: P1 (Claim 7.5) and P2 (7.6 restricted) proved given IH (1e54d57). Next: P5 harness, Lemma 6.1, P3/P4/P6 |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | 6.1 k<=2 harness merged (e53f501); now: re-read (PA_1) under the circle-correct unit diagonal, then the 6.1* degree argument |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 8.5 PASS. Now: (LE) assembly (R14 sec. 10 + L23 10.13 + c=4 cert), then prove (SS) same-sign corner configurations, then (DS) Diamond seam ends at triple points |
-| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | (U') owner; status and a hand-off piece for L27 requested 13 Dec |
-| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | b748164: CJ-Lap [proved given (LE)], DF-N: (DF) <=> (N1) exact junction count. Now: (N1)/(CJ) proof; test 'generic X' refinement for (SO); regenerate cmp_df_200 log |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | b4e870b API; next: Fact 1' (side points, centre case), then terminal-circle tabulation vs A's tower |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (LE), (SS), (DS) proved symbolically (784201a, ef74c88, 0a5086d), reruns identical; now: symbolic proof of (N1) |
+| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | (U') superseded by L27; now: reconcile DIAG with L23 REPORT 10.12 |
+| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (SO) iff fails for generic X (eed3c0e); now: dated status block in DF.md, (CJ) only if still load-bearing |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | Fact 1' and (U') given (PA_1) proved (badb16d, b3b4bc8), reruns identical; now: prove (W2) |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
-| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | sec. 12 (7d05b94): L26 DF.md 5 PASS WITH FIX (SS hypothesis), (LE) proved c>4; L21 2.16 PASS. Next: sec. 13 referee L30's [proved] claims |
-| P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | started: 15-20 page paper draft with exact status of every ingredient, ISSUES.md of label conflicts |
+| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | sec. 13 (L30) PASS with one fix (2c41bd9); now refereeing (SS), (LE), (U'), Fact 1', (DS) |
+| P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | milestone (a) (8a1221a); README corrected from its ISSUES.md; now: status table update, h-interval script |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | 9a5732f milestone 1: K1-K8 certified exclusions on W<=2963; K5/K8 proved given c/W->h; Q(tau) data certified; K7 2-torus open (near-return consistency test next); L28Certs.lean routed to L8 |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | started 19:00Z: exact grid from piece-level equations |
-| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | 604fd1e: one-point readout c+1 = min m(y) [proved]; upper side needs no (N2); (N2') weakening; barrier calculus; deficit fillers cost L^0.28; window localised to seam at S(0); discrete corner renormalisation at lambda [measured] |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | started 19:00Z: exact c(W) from the corner recursion |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | W=600 piece data (1b959e9); now: RERUN.md, and whether minimality fixes L31's free integer per ladder level |
+| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | corner core O(1), Lemma 1b (9ac1bb9); R14 sec. 13 PASS with one fix; now: barrier test on L29's W=600 piece data |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | milestone 2 (11fdba4): c = 2W + 2a1 + b1 given R1/R2, ladder contact graph, one free integer per level; now: gap webs |
 
 ---
 
