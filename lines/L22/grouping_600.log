@@ -1,0 +1,10 @@
+grouping.py K=600: 1228 circles
+  clusters: 116972
+  group size 1: 101026
+  group size 2: 8284
+  group size 3+: 6434
+  c in 1..250: largest group 13 at (C, circle, parent cluster size) = ((225, (1, 30)), (9, (1, 6)), 12)
+  c in 251..500: largest group 20 at (C, circle, parent cluster size) = ((484, (1, 44)), (9, (1, 6)), 19)
+  c in 501..750: largest group 22 at (C, circle, parent cluster size) = ((576, (1, 48)), (9, (1, 6)), 21)
+  first cluster forcing a group of >= 3 sub-pieces: ((25, (1, 10)), [((16, (1, 8)), (-1, -1)), ((16, (1, 8)), (1, 1))], [((9, (1, 6)), (-2, -2)), ((9, (1, 6)), (0, 0)), ((9, (1, 6)), (2, 2))])
+RESULT: PASS (G1-G5 on every cluster of the finest-grouping recursion)

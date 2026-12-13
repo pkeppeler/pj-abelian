@@ -1,0 +1,4 @@
+xcheck_ni_ref8.py K=1500: 4024 circles, 181s
+  NI ok: 8835032
+  NI2 ok: 842592
+RESULT: PASS

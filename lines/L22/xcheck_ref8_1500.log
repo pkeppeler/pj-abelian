@@ -1,0 +1,7 @@
+xcheck_ref8.py K=1500: 4024 circles, 678144 clusters, by k: k=1 378980, k=2 196488, k>=3 102676
+  1-250: clusters 10752, max r 7, max m 8
+  251-500: clusters 42478, max r 11, max m 11
+  501-750: clusters 83162, max r 13, max m 14
+  751-1000: clusters 123662, max r 15, max m 16
+  1001-1250: clusters 190938, max r 17, max m 18
+  1251-1500: clusters 227152, max r 19, max m 19

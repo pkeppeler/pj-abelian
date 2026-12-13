@@ -1,0 +1,7 @@
+sigma_types.py K=1500: 4024 circles, 9 N2 types, G5 violations 0, 257s
+      1-250   max contracted size   11 (at ((76, (7, 60)), (76, (7, 60)), 1)), max raw size    31, new N2 types 9
+    251-500   max contracted size   11 (at ((256, (31, 200)), (76, (7, 60)), 3)), max raw size    43, new N2 types 0
+    501-750   max contracted size   11 (at ((508, (7, 156)), (508, (7, 156)), 1)), max raw size    55, new N2 types 0
+    751-1000  max contracted size   11 (at ((753, (17, 414)), (372, (7, 204)), 2)), max raw size    67, new N2 types 0
+   1001-1250  max contracted size   11 (at ((1017, (17, 312)), (508, (7, 156)), 2)), max raw size    75, new N2 types 0
+   1251-1500  max contracted size   11 (at ((1252, (7, 788)), (1252, (7, 788)), 1)), max raw size    83, new N2 types 0
