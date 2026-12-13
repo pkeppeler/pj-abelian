@@ -3163,6 +3163,96 @@ So clause 1 is a statement about which faces the traces reach.
 - Left open for clause 1: nothing beyond PCHAIN's own cited inputs (DT2(b), DT1, canonical (R2), P1/P2/P4, L24 10.4)
   and the two citation fixes above (ROOT4 -> 11.21 (d); Ford-U Diamond terminals -> 11.21 (b)).
 
+### 11.26 M69: FD-ID, the sec. 9-10 odometer of a Ford/Diamond circle is the sec. 4 one [proved] (`annals_fdid.py 1500`, log `annals_fdid_1500.log`; mutant `annals_fdid_mut_300.log`)
+**Statement, as N0 / N17 of PROOFMAP consume it** (LAP 2 proof of W, LAP 6.1 FD base, LAP 8.5 FD-SG; R12 F4).
+Let C be a Ford or Diamond circle of B, h_C its sec. 9-10 canonical tile odometer (Lemma 9.10, `annals_odo.build`)
+and g_C its Lemma 10.1 extension. Define the base circle C*:
+- C* = C if C is a left-line Ford circle (q², 1 + 2pq i) or on the Annals Diamond chain (2k(k+1), (2k²-1) + 2k(k+1) i);
+- C* = ρC otherwise in the period, with ρ: z -> 2 + 2i - z, i.e. w -> c(2 + 2i) - w;
+- in other periods, compose with the vertical period w -> w + 2ci.
+
+Then there are:
+- a rotation R of Z² (the identity for C* = C; the 90-degree rotation, i.e. tile vectors times εi, for ρ);
+- t ∈ Z²;
+- an integer-valued polynomial Q of degree <= 2 with **traceless** Hessian H: H = 0 in the base frame, H_ρ =
+  [[1, 1], [1, -1]] for ρ, plus k·J for k vertical periods, J = [[0, 1], [1, 0]];
+
+such that
+- g_C(R x + t) = g*(x) + Q(R x + t) on Z², where g* = g_pq (Lemma 4.1) or g_k (Lemma 4.5) of C*;
+- the Def. 9.3 subodometers of h_C are the images of the sec. 4 pieces (E_i; the two C_{k-1} copies and the unit
+  squares) under x -> R x + t.
+
+In the base frame, Q is integer affine. In general Q is a harmonic quadratic plus an affine function. That is all the
+consumers use:
+- Lap Q = tr H = 0, so Lap g_C = Lap g* transported (W, the FD base of LAP 6.1);
+- ε and dev are differences G_S - g, in which Q cancels (LAP 8.5 step 3, [proved]).
+
+R12's "up to affine terms" is exact only in the base frames. In the other frames the correct form is "up to a harmonic
+quadratic plus affine".
+
+**Proof.**
+1. *Base frames, tile level.* g*|tile is a Def. 9.3 tile odometer of C* with the forest's data, in C*'s own
+   coordinates: REPORT 9.6 (Ford, all p, q; Prop. 5.4 = minus the forest data, a30 erratum) and 9.7 (Diamond, all k)
+   [proved; R18 referee_19 PASS WITH FIX, applied M50]. Tile odometers of one circle are unique up to odometer
+   translation (Annals, sentence after Lemma 9.5 [cited]). So h_{C*}(x) = g*(x - t) + α·x + β with α ∈ Z², β ∈ Z.
+2. *Base frames, global.* g_{C*} is the Lemma 9.2 gluing of the family {h(k, l)} of Lemma 10.1 (translates by
+   Λ = span v_i0 with slopes a_i0) [cited]. g* obeys the same translation rules: Lemma 4.1 / 4.5's rules [cited], with
+   Prop. 5.4 / 5.5's vectors, which are the forest's by step 1. So g*(· - t) + α·x + β is compatible with every member
+   of the family, and Lemma 9.2's uniqueness up to an additive constant gives g_{C*} = g*(· - t) + α·x + β'.
+3. *Transport lemma E* [proved, sympy, part E]. Let R be a 90-degree rotation and H symmetric. Transport a
+   quadruple's data by v' = R v, a' = R a + H R v. Then Def. 9.3's centroid offsets ±(v - iv)/2 and slope offsets
+   ±(a + ia)/2 transport exactly (centroid R c, slope R s + H R c) **iff tr H = 0**: the residual is proportional to
+   tr H.
+   - Pair vectors: H traceless means H(iw) = -i H(w), so H is conjugate-linear. The pair vectors are the twin
+     (conjugate-coefficient) combinations of the v_i0, a_i0 (L27 SINST Lemma T). So the transport rule for the v_i0,
+     a_i0 implies it for every pair vector.
+4. *A-transport* [proved, sympy, part A]:
+   - A_{ρC} - R A_C Rᵀ = H_ρ = [[1, 1], [1, -1]], for every (c, w);
+   - the vertical period gives A' - A = J;
+   - both H are constant, integer and traceless.
+   With v' = R v (R19 referee_20 sec. 6 for ρ; REPORT 11.16 FE) and Lemma 5.2 (a_i0 = A v_i0 [cited]), this gives
+   a' = R a + H R v. That is R19's formula a' = εi(a - (1 + i) conj v) (part D: H_ρ(w) = (1 + i) conj w). For the
+   period it is REPORT 10.15(1).
+5. *Transported tile odometers, by induction on curvature.* x -> h_C(R^{-1}(x - s)) + Q_H(x) is a Def. 9.3 tile
+   odometer of ρC (resp. of the translate). Here Q_H(x) = (xᵀ H x + diag(H)·x)/2 is integer-valued.
+   - Units: on one square the only invariant is the mixed difference. The transported one is (R A Rᵀ)_12 + H_12 =
+     A'_12, by 4.
+   - Step: by the induction hypothesis the transported subodometers are tile odometers of the transported parents.
+     Their offsets are Def. 9.3's for the transported data, by 3 + 4. Q_H(x) - Q_H(x - t) is affine with integer
+     gradient H t (+ diagonal terms), so the odometer-translation form is kept.
+   - Then uniqueness (as in 1) and gluing (as in 2) give the global statement with Q = Q_H + affine.
+6. Every Ford / Diamond circle of B is reached:
+   - left-line Ford circles are in the base frame directly (9.6 covers every p coprime to q);
+   - right-line Ford circles are ρ-images;
+   - the Diamond circles of the period are the D_k chain and its ρ-image (both chains between the two unit circles);
+   - other periods by J.
+   ∎
+
+**Gate [cert to 1500].** `annals_fdid.py` prescribes C*, R and H, and does not search for them. For every Ford and
+Diamond circle with c <= 1500 (948 circles, R12's count):
+- h_C - g* ∘ S^-1 must be EXACTLY a polynomial of degree <= 2 with Hessian H on the tile's vertices;
+- in the base frame its gradient must be an integer;
+- H must equal A_C - S A* Sᵀ, which ties the numbers to part A.
+
+Results, all PASS:
+- Ford base 449: identity, H = 0;
+- Ford ρ 449: +90 rotation, H_ρ;
+- Diamond base 25: identity, H = 0;
+- Diamond ρ 25: +90 rotation, H_ρ.
+
+All four classes are present (non-vacuity gate). Mutant `--mutant` (one value of every g* shifted by 1): all 948 fail,
+RESULT FAIL. The period shift J is covered symbolically only (A part, 10.15(1)); the enumeration covers one period.
+
+**Inputs and status.**
+- FD-ID is **[proved]** for every Ford and Diamond circle, given:
+  - REPORT 9.6 / 9.7 (R18);
+  - the cited Annals statements: Lemma 9.2, the uniqueness sentence after Lemma 9.5, Lemma 10.1, the translation rules
+    of Lemmas 4.1 / 4.5, Lemma 5.2;
+  - R19's v-transport for ρ (11.16 FE);
+  - 10.15(1) for the period.
+- Not refereed.
+- It replaces "[cited, implicit] + [cert]" in R12 F4, LAP 2 / 6.1 / 8.5 and PROOFMAP N8.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -3235,6 +3325,7 @@ So clause 1 is a statement about which faces the traces reach.
 | `annals_ef4_root4.py K`, `annals_ef4_root4_300.log` | M63: (EF-4) at the two c0 = 4 ROOT centres (finite, real tiles): partners, LAT/SLOPE given (S-inst) | 300: 5 s |
 | `annals_ef4_gate_mut.sh`, `annals_ef4_gate_mut.log` | M65: cell-gate non-vacuity: dropping all breakpoints makes `annals_ef4_sym.py` FAIL | 5 s |
 | `annals_ef4_trace.py K`, `annals_ef4_trace_1500.log` | M66: (EF-4) clause 1: trace-free census of non-generic-centre faces; own traces from 12,304 junction bases to 1500; 8,832 Ford/ROOT4 terminals, all same-sign | 1500: 1 min |
+| `annals_fdid.py K [--mutant]`, `annals_fdid_1500.log`, `annals_fdid_mut_300.log` | M69: FD-ID: transport lemma E, A-transport (rho, period), R19 data transport (sympy); prescriptive gate on all 948 FD circles to 1500; mutant fails | 1500: 20 s |
 | `annals_ef4_slope2_mutA_600.log` | M63: second mutant of `annals_ef4_slope2.py` (--mutA, A_C perturbed): fails in T4 and T5 | 600: 10 s |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |

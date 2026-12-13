@@ -1,0 +1,14 @@
+E  transport lemma (8 cases R, sign): centroid exact; slope exact iff tr H = 0 (residual nonzero for tr H = 1): PASS
+A  rho: A' - R A R^T = [[1, 1], [1, -1]] PASS
+A  period 2i: A' - A = [[0, 1], [1, 0]] PASS
+A  mutant w' = c(2+2i) + w: difference depends on w: yes (mutant caught)
+D  R19 rho data transport (eps = +1) = (R = eps i, H_rho): PASS
+D  R19 rho data transport (eps = -1) = (R = eps i, H_rho): PASS
+D  H_rho(w) = (1+i) conj w is the matrix [[1,1],[1,-1]]: PASS
+# Diamond, base frame (C* = C): h_C = g*(Diamond) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 25
+# Diamond, rho image (C* = rho C): h_C = g*(Diamond) o S^-1 + quadratic (1, 1, -1) + affine, S = rotation +90 25
+# Ford, base frame (C* = C): h_C = g*(Ford) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 449
+# Ford, rho image (C* = rho C): h_C = g*(Ford) o S^-1 + quadratic (1, 1, -1) + affine, S = rotation +90 449
+# non-vacuity: circles per class: {'Ford, base frame (C* = C)': 449, 'Ford, rho image (C* = rho C)': 449, 'Diamond, rho image (C* = rho C)': 25, 'Diamond, base frame (C* = C)': 25}
+# all four classes present: True
+# RESULT PASS
