@@ -216,6 +216,7 @@ def run(W, a, b, side, path, work, modes=("exact", "formula", "continuum", "cont
             if mode == "continuum":
                 c0f = np.median(Uex[layer] - B[layer]); B[layer] += int(np.round(c0f)); res["continuum_c0"] = float(c0f)
             res[f"{mode}_layer_mismatch"] = int((B[layer] != Uex[layer]).sum())
+            maps[mode + "_layer_bad"] = layer & (B != Uex)
             mm = B[lc[:, 0], lc[:, 1]] != Uex[lc[:, 0], lc[:, 1]]
             res[f"{mode}_layer_mismatch_corner_dist_q50_max"] = [float(np.median(lcd[mm])), float(lcd[mm].max())] if mm.any() else None
             if mode == "formula": Bform = B.copy()
