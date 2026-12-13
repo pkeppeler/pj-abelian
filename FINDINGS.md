@@ -27,7 +27,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
     far. The construction agrees with them to 1500.
 - **Our citation slips:** R2_upper sec. 1 cites (M) for the sec. 9 restriction, which is Def. 9.3 and doesn't use
   (M) (sent to L21). L20 sec. 6.1 is outdated; the orchestrator added a superseded note.
-- **Rerun from a clean copy:** `annals_t1x.py 1500`: running; result to follow.
+- **Rerun from a clean copy:** `annals_t1x.py 1500`: identical to the committed log (33 s).
 
 ## 2026-12-13 17:19Z (L21 2777641 + orchestrator synthesis): the whole remaining gap is one seam-end comparison
 
