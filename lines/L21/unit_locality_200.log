@@ -1,0 +1,34 @@
+unit_locality.py: K = 200, generic circles, 985792 (U, V, x, y) records
+  D values: {0: 426688, 2: 134800, 1: 400176, -1: 24128}
+  by same root tile: {(True, 0): 364640, (False, 0): 62048, (True, 2): 134800, (True, 1): 392432, (False, 1): 7744, (False, -1): 15488, (True, -1): 8640}
+  key = (same tile, top-1 labels of both towers below lca, local pattern): 672 keys, 536 conflicting
+  key = (same tile, top-2 labels of both towers below lca, local pattern): 8384 keys, 3352 conflicting
+  key = (same tile, top-3 labels of both towers below lca, local pattern): 43172 keys, 8284 conflicting
+  key = (same tile, top-4 labels of both towers below lca, local pattern): 106060 keys, 9692 conflicting
+  key = (same tile, top-6 labels of both towers below lca, local pattern): 188128 keys, 3560 conflicting
+  key = (same tile, top-8 labels of both towers below lca, local pattern): 189840 keys, 3480 conflicting
+  key = (same tile, bottom-1 labels of both towers below lca, local pattern): 916 keys, 572 conflicting
+  key = (same tile, bottom-2 labels of both towers below lca, local pattern): 15364 keys, 2392 conflicting
+  key = (same tile, bottom-3 labels of both towers below lca, local pattern): 68188 keys, 5152 conflicting
+  key = (same tile, bottom-4 labels of both towers below lca, local pattern): 137088 keys, 8264 conflicting
+  key = (same tile, bottom-6 labels of both towers below lca, local pattern): 189200 keys, 3480 conflicting
+  key = (same tile, bottom-8 labels of both towers below lca, local pattern): 189840 keys, 3480 conflicting
+  key = (same tile, top+types-1 labels of both towers below lca, local pattern): 8152 keys, 3824 conflicting
+  key = (same tile, top+types-2 labels of both towers below lca, local pattern): 41276 keys, 9876 conflicting
+  key = (same tile, top+types-3 labels of both towers below lca, local pattern): 104292 keys, 12356 conflicting
+  key = (same tile, top+types-4 labels of both towers below lca, local pattern): 168940 keys, 14460 conflicting
+  key = (same tile, top+types-6 labels of both towers below lca, local pattern): 277528 keys, 3944 conflicting
+  key = (same tile, top+types-8 labels of both towers below lca, local pattern): 277688 keys, 3912 conflicting
+  key = (same tile, bottom+types-1 labels of both towers below lca, local pattern): 916 keys, 572 conflicting
+  key = (same tile, bottom+types-2 labels of both towers below lca, local pattern): 20100 keys, 2176 conflicting
+  key = (same tile, bottom+types-3 labels of both towers below lca, local pattern): 90172 keys, 3684 conflicting
+  key = (same tile, bottom+types-4 labels of both towers below lca, local pattern): 189352 keys, 6108 conflicting
+  key = (same tile, bottom+types-6 labels of both towers below lca, local pattern): 277048 keys, 3912 conflicting
+  key = (same tile, bottom+types-8 labels of both towers below lca, local pattern): 277688 keys, 3912 conflicting
+  key = (same tile, full circles-0 labels of both towers below lca, local pattern): 309680 keys, 0 conflicting
+  twin record: same tile False, lca depth 0, U path ('+v10', (1, '+'), (3, '-')), V path ('T0', (1, '-'), (1, '+'), (2, '+')), local ((-1, 0), ('U', 'V', '.', '.')), D = -1
+  twin record: same tile False, lca depth 0, U path ('+v10', (1, '+'), (3, '-')), V path ('T0', (1, '-'), (1, '+'), (1, '+')), local ((-1, 0), ('U', '.', 'V', '.')), D = -1
+  twin record: same tile True, lca depth 2, U path ((3, '-'),), V path ((1, '-'), (1, '-')), local ((0, -1), ('U', '.', '.', 'V')), D = 1
+  twin record: same tile False, lca depth 0, U path ('+v10', (1, '+'), (3, '-')), V path ('T0', (1, '-'), (1, '+'), (1, '+')), local ((0, -1), ('U', '.', 'V', '.')), D = 1
+  twin record: same tile False, lca depth 0, U path ('+v10', (1, '+'), (1, '-'), (1, '-')), V path ('T0', (1, '-'), (1, '+'), (2, '+')), local ((-1, 0), ('.', 'V', '.', 'U')), D = -1
+  twin record: same tile False, lca depth 0, U path ('+v10', (1, '+'), (1, '-'), (1, '-')), V path ('T0', (1, '-'), (1, '+'), (1, '+')), local ((-1, 0), ('.', '.', 'V', 'U')), D = -1

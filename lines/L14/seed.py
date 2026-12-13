@@ -47,7 +47,7 @@ def make_seed(W, H, margin, corr=None, fill_cells=None, log=print):
     Vb = V[band].copy()
     if corr is not None:
         V += corr_field(corr, W, H)
-    U0 = np.floor(V) - margin
+    U0 = np.floor(V, out=V); U0 -= margin
     U0[band] = Vb                     # band: V = x(x - L) exactly, a proved lower bound (U* >= band), no margin
     U0 = U0.astype(np.int64)
     log("seed ready %.0fs" % (time.time() - t0))
@@ -94,10 +94,13 @@ def main():
     if ok:
         from sandpile.core import save_2bit_xz
         eq = np.fromfile(prefix + ".raw", np.uint8).reshape(Hq, Wq)
-        Uq = np.fromfile(prefix + ".U.int64", np.int64).reshape(Hq, Wq)
-        U0 = np.fromfile(U0f, np.int64).reshape(Hq, Wq)
-        err = U0 - Uq          # seed error relative to the exact potential (<= 0 is required)
-        rec.update(seed_minus_U=dict(max=int(err.max()), mean=float(err.mean()), min=int(err.min())))
+        Uq = np.memmap(prefix + ".U.int64", np.int64, mode="r", shape=(Hq, Wq))
+        U0 = np.memmap(U0f, np.int64, mode="r", shape=(Hq, Wq))
+        mx, mn, sm = -np.inf, np.inf, 0.0
+        for r0 in range(0, Hq, 1024):   # seed error relative to the exact potential (<= 0 is required), in row blocks
+            err = U0[r0:r0 + 1024] - Uq[r0:r0 + 1024]
+            mx, mn, sm = max(mx, int(err.max())), min(mn, int(err.min())), sm + float(err.sum())
+        rec.update(seed_minus_U=dict(max=mx, mean=sm / (Hq * Wq), min=mn))
         del U0, err
         if a.compare:
             from sandpile.core import load
