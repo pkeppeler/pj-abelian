@@ -1,0 +1,34 @@
+MJ1 jc_check.py 300: exit 1, RESULT: FAIL, 17 s  [JC with P required to contain y (wrong side)]
+    FAIL JC: no chain: 1256
+    GATE non-vacuity: junction pairs checked 0, centre pairs checked 0: FAIL
+MJ2 jc_check.py 300: exit 1, RESULT: FAIL, 17 s  ['same chain' tested against a wrong global extension]
+    FAIL JC: no chain: 1204
+    GATE non-vacuity: junction pairs checked 0, centre pairs checked 52: FAIL
+MJ3 jc_check.py 300: exit 1, RESULT: FAIL, 16 s  [vacuity: no junction is checked]
+    GATE non-vacuity: junction pairs checked 0, centre pairs checked 0: FAIL
+ME1 f1_ef4.py 300: exit 1, RESULT: FAIL, 25 s  [(EF-4) partner placed across the wrong side (S_i - r e)]
+    GATE junction states with both partners > 0 (0 / 0 / 0): FAIL
+    GATE centre states with exactly one partner > 0 (0 / 0 / 0): FAIL
+    GATE post-Diamond splits witnessed (> 0) (0 / 0 / 0): FAIL
+ME2 f1_ef4.py 300: exit 1, RESULT: FAIL, 25 s  [(EF-4) slope clause with the wrong sign (slope difference -A v)]
+    GATE junction states with both partners > 0 (0 / 14 / 0): FAIL
+    GATE post-Diamond splits witnessed (> 0) (0 / 14 / 0): FAIL
+ME3 f1_ef4.py 300: exit 1, RESULT: FAIL, 25 s  [(EF-4) partner at S_i + e (unit step) instead of S_i + r e]
+ME4 f1_ef4.py 300: exit 1, RESULT: FAIL, 18 s  [vacuity: no base state is checked]
+    GATE junction states with both partners > 0 (0 / 0 / 0): FAIL
+    GATE centre states with exactly one partner > 0 (0 / 0 / 0): FAIL
+    GATE post-Diamond splits witnessed (> 0) (0 / 0 / 0): FAIL
+MT1 trace_rows.py 600: exit 1, RESULT FAIL, 8 s  [row parity flipped (chains would use even-s T4 rows)]
+    GATE no even-s T4 step (1168): FAIL
+    GATE no reachable even-s face (8): FAIL
+MC1 c4z3.py : exit 1, RESULT FAIL, 2 s  [CEN with the opposite-sign pairs called same-sign]
+    CEN: T1+ at the centre, coset A (a<b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  sat FAIL
+    CEN: T1+ at the centre, coset B (a>b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  sat FAIL
+    CEN: T1- at the centre, coset A (a<b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  sat FAIL
+MD1 c4z_derive.py : exit 1, RESULT FAIL, 2 s  [L3 flipped: C's line in slot 2 iff a > b]
+    L3  T1: C line slot 3, a > b: True -> FAIL
+    L3  T1: C line slot 2, a > b: False -> FAIL
+    L3  T1: C line slot 3, a > b: True -> FAIL
+ML1 c4z_layout.py 300: exit 1, RESULT FAIL, 15 s  [L3 T1 rule flipped on data]
+    GATE every rule witnessed (non-vacuous): FAIL
+MS1 ef_sym.py : exit 1, RESULT FAIL, 0 s  [engine queried on the wrong pair (no verdict exists to trip)]
