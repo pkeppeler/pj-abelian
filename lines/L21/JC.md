@@ -922,3 +922,41 @@ tabulated; Diamond continuation not traced further here.]
   placements of the k = 3 points of C's children's level-1 webs, i.e. a fixed finite set of vertices of T_C
   determined by Def. 7.1 at C's child slots. Writing it down needs Def. 7.1 at vertex level, not just centroids. That
   is where the symbolic engines (centroid/slope level) stop.
+
+### 2.25 Option (b), the vertex-level description of Ω(C): where it stands
+
+Same script, `f1_omega.py` (log `f1_omega_300.log`, rerun with the two tests below).
+
+**1. No local marker of x in A's own world** [cert, 496/496]. Let N = A + u be A's world neighbour at x. B's and C's
+squares at x lie in **one** level-1 subtile of N, so x is not a seam end of N. Combined with sec. 2.23, at x the
+world of A shows two tiles at every level considered, with no seam ending there. So Ω(C) has no description purely in
+terms of T_C's own tiling (seam ends, string joints, centroid midpoints all fail). It is characterized through X.
+
+**2. What x is in X: the common vertex of a Lemma 7.3 touching triple** [cert, 496/496]. (A, B, C) is a triple of
+pairwise touching subtiles of X, and x is their unique common boundary vertex. By circle relations:
+- 256: two members share a circle and the third is a parent circle (T4 type: (T0, T0 + v, T_i));
+- 240: three distinct, mutually parent-related circles (T5 type: (T0, T_i, T_j)).
+
+This matches L23 REPORT 11.5 (P1/P2): every triple of X's subtiles is an exact T4/T5 instance for a smaller quadruple.
+So:
+
+> Ω(C) = { common vertex of a T4/T5 touching triple of Lemma 7.3 in which the C-tile owns two squares at that
+> vertex }, read in T_C's frame.
+
+**3. Consequence for a proof of (P).**
+- Lemma 7.3 asserts that the common vertex of a touching triple exists and is unique. It does **not** give its
+  position in closed form: positions are vertex-level, and Annals obtains them only through Lemma 6.1 and the
+  induction of Thm 7.4. The centroid/slope engines (96sym, strings) cannot express them.
+- The closure of sec. 2.24 then says: the C_i string tile U of the two-square member owns both squares, and in U's
+  frame x is again such a common vertex (32/32 generic; Ford: the split, 408/408; Diamond: one-owner, 56/56).
+
+So (P) is naturally an **extra clause of Lemma 7.3's own induction**:
+
+> (T7, proposed) At the common vertex x of a T4/T5 touching triple, the member owning two squares at x has both
+> inside a single parent-string tile U. In U's frame, x is again the common vertex of a touching triple (or, if U is
+> Ford, a same-sign seam end; if Diamond, a one-owner point).
+
+A per-circle proof of (P) would be carried by the same induction (Lemma 6.1 with edge-graph footprints, Claims 7.5-7.7)
+that L23 is setting up for T6 (REPORT sec. 11, M20-M23). I do not see a route that avoids it. **Status: (b) reduced to
+(T7) inside the Lemma 7.3 induction [open]; data support (T7) at all 496 base cases and the 32 generic descent steps to
+c = 300.**
