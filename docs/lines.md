@@ -38,26 +38,26 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (R1) reduced to (R1-base) [cert 600] (84d87c0); (R2) recorded; now: unit-parent Q successor (fifth item) |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | sigma duplicate cancelled; now: cross-check order choice vs L23 relabelling, then (B) Ford + centre base proofs |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | T1/T2 closed (3f45146); mirror = Annals l.1592 normalisation, relabelling [cert]; now: Claim 7.9 circularity fix (R14), then R14 FIX items |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | sigma proved for P1-P4 + --unit matcher (553cedb, REPORT 11.11); now: Claim 7.9 fix + 5.4/5.5 under flipped genealogy |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 13 (2c21cc7): Ford (R1') <=> wall touching [proved identity], (R2') zero saddle from line agreement [proved]; now: Diamond Cor. B, wall touching from minimality |
-| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | ledger (6ecf45f): (M) proved mod cited, K2 proved except (DF); Lemma U = second (U') proof without (PA_1); now: DIAG vs L23 10.12 |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 13.4-13.5 (ec7f00e): Diamond Cor. B z3-proved; Diamond walls vacuous (Pell); Ford wall touching local identity, minimality step heuristic; now: Lap translation + whole-tile region |
+| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | R15 verdicts (5591a39): fixes L25-1..7 requested; then close |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | (T7-D) parked with precise statement, cert 288/288 to 600 by family (422e91b); now: (T7-D) entry proof by family route (affine rho + pigeonhole) |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
-| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11, referee_16): P1/P2/P4/6.1-EDGE PASS, P3 + 6.1(2) PASS WITH FIX; circularity at Claim 7.9 -> T6 modulo fix; out of context |
-| R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | items 1-4 (SS, LE, DS, Fact 1') PASS / PASS WITH FIXES (55f92ee); now item 5 (L25) |
-| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | referee_17: L23 7.9 fix (priority), M33 T1/T2, mirror normalisation, R14 FIX confirmations |
+| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11 + c417fe8): 7.9 circularity; sigma needs proof (sec. 9 items 1-6) |
+| R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | items 1-5 done (55f92ee, 5591a39); offered: referee_18 = L23 REPORT 10.15 |
+| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | referee_17: L23 7.9 fix (priority), M33 T1/T2, REPORT 11.11 sigma proof |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | blind envelope hook cannot select c (45/45 survive) [cert 600]; downward least-action corner fill exact at k=0,1, leaks at k>=2 (55ffdf7); now: k>=2 leak, upward strip |
-| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | piece barrier 600/3001/4800 [cert]: rim ~L^1.71, tracks residue area (dim ~1.71-1.74); axis readout exact; cb38794 |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | no-go for contact-set Lap tests [proved]; c-fixing region = whole P0 below S(0), Theta(W^2) [cert 600/1000] (2ba5320); now: pin P0 by cusp + rung contacts |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
+| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | now: Y0-P0 rung at S(0) -> (b, yd), with L31; check L29 leak cells vs residue rim |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | upward pin (45a9a98): top step = Y0's (b, yd) from contacts; now: that, with L30 |
 
 ---
 

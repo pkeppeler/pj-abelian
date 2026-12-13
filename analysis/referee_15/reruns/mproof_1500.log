@@ -1,0 +1,16 @@
+   2-2 seam point, bordering squares one chain, ci=1 30856
+   2-2 seam point, bordering squares one chain, ci>1 203696
+   2-2: ALL four C_i-tiles string pieces, ci=1 30856
+   2-2: ALL four C_i-tiles string pieces, ci>1 203696
+   3-1 seam point, bordering squares one chain, ci=1 44496
+   3-1 seam point, bordering squares one chain, ci>1 162288
+   3-1: ALL four C_i-tiles string pieces, ci>1 162288
+   W211 END 18456
+   circles 3076
+   web points 459792
+K = 1500 time 706.6s
+RESULT PASS
+
+real	11m47.102s
+user	11m44.814s
+sys	0m0.758s

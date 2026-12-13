@@ -1,0 +1,39 @@
+   9.6D R-step configs_diamond 5800
+   9.6D R-step configs_ford 180952
+   9.6D R-step configs_gen 700496
+   9.6D S-step configs_diamond 5800
+   9.6D S-step configs_ford 177360
+   9.6D S-step configs_gen 700496
+   R-part pairs_fd 11376
+   R-part pairs_gen 36912
+   S-part L*_fd 5792
+   S-part L*_gen 18456
+   S-part NONE_fd 3800
+   S-part S_fd 3984
+   S-part S_gen 36912
+   S-part pairs_fd 13576
+   S-part pairs_gen 55368
+   circles_fd 948
+   circles_gen 3076
+FAIL 9.6D ('S-step', 'ford', (4, (1, 4)), ((1, (1, 0)), (0, (-1, 0)), (1, (1, 2))), 0, 1, (0, 2))
+FAIL 9.6D ('S-step', 'ford', (4, (1, 4)), ((1, (1, 0)), (0, (-1, 0)), (1, (1, 2))), 0, 3, (0, 0))
+FAIL 9.6D ('S-step', 'ford', (4, (1, 4)), ((1, (1, 0)), (0, (-1, 0)), (1, (1, 2))), 2, 0, (0, 0))
+FAIL 9.6D ('S-step', 'ford', (4, (1, 4)), ((1, (1, 0)), (0, (-1, 0)), (1, (1, 2))), 2, 2, (0, 2))
+FAIL 9.6D ('S-step', 'ford', (4, (7, 4)), ((1, (1, 0)), (1, (1, 2)), (0, (1, 0))), 0, 0, (0, 0))
+FAIL 9.6D ('S-step', 'ford', (4, (7, 4)), ((1, (1, 0)), (1, (1, 2)), (0, (1, 0))), 0, 2, (2, 0))
+FAIL 9.6D ('S-step', 'ford', (4, (7, 4)), ((1, (1, 0)), (1, (1, 2)), (0, (1, 0))), 1, 1, (2, 0))
+FAIL 9.6D ('S-step', 'ford', (4, (7, 4)), ((1, (1, 0)), (1, (1, 2)), (0, (1, 0))), 1, 3, (0, 0))
+FAIL 9.6D ('S-step', 'ford', (9, (17, 12)), ((4, (7, 4)), (1, (1, 2)), (0, (1, 0))), 0, 0, (0, -1))
+FAIL 9.6D ('S-step', 'ford', (9, (17, 12)), ((4, (7, 4)), (1, (1, 2)), (0, (1, 0))), 0, 2, (3, 0))
+FAIL 9.6D ('S-step', 'ford', (9, (17, 12)), ((4, (7, 4)), (1, (1, 2)), (0, (1, 0))), 1, 1, (3, 0))
+FAIL 9.6D ('S-step', 'ford', (9, (17, 12)), ((4, (7, 4)), (1, (1, 2)), (0, (1, 0))), 1, 3, (0, -1))
+9.6D failures by step and kind: {('S-step', 'ford'): 3592}
+9.6 full trichotomy failures: {('R', 'fd'): 3592, ('S', 'fd'): 3800}
+K = 1500 9.6 generic failures 0 9.6D failures 3592 time 499.6s
+RESULT 9.6 generic PASS
+RESULT 9.6D generic + Diamond PASS
+RESULT 9.6D Ford FAIL (S-step corner configurations; see CHAINS.md sec. 2.3)
+
+real	8m20.040s
+user	8m18.134s
+sys	0m0.759s

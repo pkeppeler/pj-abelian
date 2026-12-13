@@ -1,5 +1,6 @@
 #!/bin/bash
-# Referee 15: mutation tests on the lines' own scripts. Usage: bash r15_mutants.sh <clean git-archive tree> <scratch dir>
+# Referee 15: mutation tests on the lines' own scripts.
+# Usage: bash r15_mutants.sh <clean git-archive tree of 84ea6db> <scratch dir> [<git-archive tree of 44db0ce>]
 # Each mutant is a one-line sed edit of a copy; the sed is checked to have applied.
 set -u
 C=$1; M=$2; rm -rf $M; mkdir -p $M
@@ -40,3 +41,22 @@ run "fact1_check M1: split must NOT be a corner of the children" L27 fact1_check
   's/            good = corner_of(W\[a\]\["sq"\], x) and corner_of(W\[b\]\["sq"\], x)/            good = not corner_of(W[a]["sq"], x) and corner_of(W[b]["sq"], x)/' 'RESULT|FAIL' 60
 run "fact1_check M2: side point must stay a corner (inverted)" L27 fact1_check.py \
   's/                good = not corner_of(W\[a\]\["sq"\], x)$/                good = corner_of(W[a]["sq"], x)/' 'RESULT|FAIL' 60
+# ---- item 5: L25
+run2() {  # name, dir, edited file, sed-expr, script to run, grep-pattern, [args...]
+  local nm=$1 d=$2 f=$3 ex=$4 sc=$5 pat=$6; shift 6
+  cp $M/lines/$d/$f $M/lines/$d/_orig_$f
+  sed -i "$ex" $M/lines/$d/$f
+  if cmp -s $M/lines/$d/$f $M/lines/$d/_orig_$f; then echo "== $nm: SED DID NOT APPLY"; else
+    echo "== $nm"; (cd $M/lines/$d && timeout 1800 python3 $sc "$@" 2>&1 | grep -E "$pat" | head -6); fi
+  mv $M/lines/$d/_orig_$f $M/lines/$d/$f
+}
+run2 "mproof M1: L* slope test perturbed by +1 for unit circles only (K = 200)" L25 l25common.py \
+  's/        return (p2\[2\]\[0\] - p1\[2\]\[0\], p2\[2\]\[1\] - p1\[2\]\[1\]) == (Fr(Al\[0\]), Fr(Al\[1\]))/        return (p2[2][0] - p1[2][0], p2[2][1] - p1[2][1]) == (Fr(Al[0]) + (1 if p1[0][0] == 1 else 0), Fr(Al[1]))/' mproof.py 'RESULT|Error|FAIL' 200
+run2 "k2proof M1: S-seam pairs required to be R-related instead of S (K = 150)" L25 k2proof.py \
+  's/                    assert "S" in W.rel(A, B), "A96"/                    assert "R" in W.rel(A, B), "A96"/' k2proof.py 'RESULT|Error|FAIL' 150
+# unit_cross.py lives only on claude/line-L25-chains 44db0ce; pass that tree as the third argument
+if [ $# -ge 3 ]; then
+  cp $3/lines/L25/unit_cross.py $M/lines/L25/
+  run2 "unit_cross M1 (44db0ce): U taken on the wrong side of C_i (K = 300)" L25 unit_cross.py \
+    's/            sgn = 1 if z0i > 0 else -1/            sgn = -1 if z0i > 0 else 1/' unit_cross.py 'RESULT|FAIL' 300
+fi

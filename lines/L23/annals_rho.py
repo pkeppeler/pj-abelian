@@ -106,7 +106,9 @@ def main():
     global QUADS; QUADS = quads
     st = Counter(); bad = []
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
-        if any(p[0] <= 1 for p in q.P): continue
+        rr = [p[0] for p in q.P]
+        if 0 in rr or rr.count(1) > ("--unit" in sys.argv) or (rr.count(1) == 1 and rr[0] <= 4): continue
+        isu = rr.count(1) == 1
         ism = q.P[0][0] > q.P[2][0] > q.P[1][0]
         if not (q.P[0][0] > q.P[1][0] > q.P[2][0]) and not (MIRROR and ism): continue
         vs, _ = AO.vi0(q); v0 = {m + 1: gi(vs[m]) for m in range(3)}
@@ -143,7 +145,7 @@ def main():
                     print("DOWN %d %s | %s | %s | %s" % (q.C[0], q.C[1], face, " ".join(src), line))
                     for t_ in tags: st[t_] += 1
                     pass
-            if MIRROR: st[("mirror" if ism else "Annals order", "unique" if ok else "NOT unique")] += 1
+            if MIRROR: st[("mirror" if ism else "Annals order", "one unit parent" if isu else "no unit parent", "unique" if ok else "NOT unique")] += 1
             st["unique common vertex" if ok else "NOT unique (%d)" % len(common)] += 1
             if not ok: bad.append((q.C, face, len(common)))
     for k in sorted(st, key=str): print("#", k, st[k])

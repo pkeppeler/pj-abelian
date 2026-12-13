@@ -1,0 +1,3 @@
+== dfa_check M1 (head fa774a2): every corner pair forced REL ('or True'), K = 150
+patterns: 8  (REL 8, noREL 0); disagreements / mixed: 8
+RESULT DF-a FAIL

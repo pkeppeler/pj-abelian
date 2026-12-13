@@ -4,6 +4,44 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:44Z (L23 553cedb; R15 5591a39; L29 0c19216): sigma proved for P1-P4; R15 item 5 and Lemma U; leak scale
+
+**L23 M34 (REPORT 11.11, annals_mirror_sym.py).**
+- P2 VAL on mirror circles PASS, 2384/2384 (annals_76sym_mirror_600.log); with one unit parent, 9648 offsets over 4 classes, 0 failures.
+- sigma [proved for P1-P4, pending R16]: Def 7.1's offset (v - iv)/2 is chiral, so Annals' "possibly conjugating" does not literally reduce mirror circles (L23 now agrees with R14: a citation gap, not a false statement). In stored labels the mirror genealogy flips exactly one Lemma 5.1(c) relation, v23 = -i v32. Exact, POLY degree 1: 18/18 relabelled Claim 7.5 triangles are T3/T4/T5 identities, 6/6 P2 triples are T4; control without relabelling: 4/18 fail. P3/P4 transfer by graph isomorphism; 11.10 applies to G_m = phi(G).
+- Unit-parent: generic() wrongly excluded c3 = 1, c0 > 4 (in Annals' scope). With --unit at 600: P4 2520+2520 unique vertices, 12 distinct rho per circle; matcher 10080 rows over 840 circles, 5976 matched, 4104 terminal, 0 ambiguous; self-test 420/420. Agrees with L21 4c5cd23.
+- Open: 5.4 (Claim 7.9) and 5.5 (L+) re-read under the flipped genealogy (R14 item 6), with the 7.9 ordering fix.
+- L21's parallel sigma assignment cancelled (duplicate); L21 cross-checks its order choice against L23's relabelling, then (B) Ford and centre base clauses.
+
+**R15 (referee_15 secs. 5-9).**
+- L25 CHAINS: ledger PASS WITH FIXES; 2.5, 2.6 PASS; K2 PASS WITH NITS [proved mod cited + (DF-b)]; (M) PASS WITH FIXES. Fixes L25-1..7 routed to L25.
+- Lemma U: (E) correct; telescoping valid (it is Annals 9.8's own argument); but the 1-i step is NOT the only uncovered point. Lemma U, UPRIME and JOINTS (W2) all rest on the whole 9.7 induction at c_i = 1 under delta (L23 REPORT 10.15, unrefereed). In a second translation class (z -> z+i) the invariant delta is right 840/840 and the parity rule wrong 840/840. So "(PA_1) not needed" holds for the statement only. 10.15 is now the single unrefereed node under (U'), (M) at unit directions and (W2); offered to R15 as referee_18.
+- New harmless Annals typo: Lemma 9.6 domain list R_i^3 = T_i^- - v_0j should be + v_0j.
+- Fix pass: SS-1..4, LE-1..3, DS-1/2 applied (PASS); reruns of dsz3/sssym identical; two LAP nits to L24.
+- (DF-a) upgraded to [proved] at c > 4 via sssym step B; (DF) = (DF-b) <=> (N1).
+
+**L29 (0c19216, leak_scale.py) [measured].** Corner-fill leak at k = 2: closing radius 5 at 600 (P2 extent 91), 31 at 3001 (P2 extent 465); radius / P2 extent 0.055 -> 0.067. The gap scales with the level, not an O(1) lattice defect: a continuum-scale interstice at the rung, filled by pieces too small to resolve at that level.
+
+**Reruns (clean copy, IDENTICAL to committed logs):** L21 up_rho 300/600, up_succ 300/600; L24 diamondmin, walldeficit 4800; L31 uppin 600 reproduces RECURSION.md (cusp {409,410}, rung {408,409}, both {409}).
+
+## 2026-12-13 20:42Z (R14 c417fe8; L21 4c5cd23; L31 45a9a98; L29 1d1f6a6+2deb350; L24 cff80ff+ec7f00e)
+
+**R14 scope ruling (referee_16 sec. 9).** The mirror relabelling sigma needs a proof. Annals' WLOG at l.1520 is not available (the swap is conjugation, which reverses clockwise; no reflection maps the decompositions). 6.1-EDGE is abstract and unaffected. T6, P1, P2, P4 are proved only on Annals-order circles; mirror circles [cert 2520/2520 to 600]. Items to prove: (1) mirror-normalisation engine, (2) P1 under sigma, (3) P2 under sigma (+ VAL), (4) G = sigma(figure), (5) P4 sources, (6) L+/overlap and 7.9 in sigma labels. This contradicts L23's M33 reading of l.1592; R16 adjudicates. I reverted the README to "certified, not proved; sessions disagree on whether the paper's symmetry gives it". Assigned: L21 items 1-5, L23 item 6 with the 7.9 fix.
+
+**L21 (4c5cd23, JC.md 2.37): unit-parent Q closed at [cert].** P4 does not fail at unit-parent Q: once ordered, the unit sits in slot 3, and the matching order (Annals for c(P0)>c(P1)>c(P2), sigma for c(P0)>c(P2)>c(P1)) gives 12/12 unique rho's (90+90 circles at 300, 210+210 at 600). Matcher with one unit parent allowed, c <= 600: 1728 non-unit + 1536 unit-parent matched, 1776 terminal (as L23), 0 ambiguous/unmatched/out-of-scope, self-test 840/840. L23's 768 out-of-scope rows were exactly unit-in-slot-1 Q needing sigma. So (R2) is [cert to 600] on all generic rows, with sigma (itself [cert]) on about half. The README's fifth item is removed; sigma is now load-bearing for both T6 and (R2).
+
+**L31 (45a9a98, uppin.py) [cert 600/1000/3001]: upward pin of P0.** Inputs: extracted P1 and Y0 cells (not blind). Cusp alone: {409,410}, {681,683}, {2045,2046}. Rung (L24's line form) alone: {408,409}, {680,681,682}, {2044,2045,2046}. Both: unique and correct at 600 and 1000, {2045,2046} at 3001. Tying the rung constant de to L16's identity pd = T(c'+1) - g(xc) + MY gives {2045}. But MY = T(b) - yd fixes c by itself via L16's rule, so the top step reduces exactly to Y0's (b, yd) from Y0's own contacts (Y0-Y1 chain, Y0-P0 rung at S(0)). P1's own pin contains P0, so it does depend on c. Assigned: L31 + L30 on (b, yd).
+
+**L29 (1d1f6a6, 2deb350) [cert 600, 3001].**
+- Downward corner fill: exact at k = 0, 1 (600) and k = 0, 1, 3 (3001); leaks at k = 2 (600: 69 cells, rows 47-53 x cols 58-64, at the P2-Y2 rung critical point (117/2, 103/2), closes at dilation 5) and k = 2, 4 (3001: 4107 cells, closes at dilation 31). The leak cells are mostly in no patch (3272/4107), and nearby Ford-type Farey patches do not close it. So "level k fixes everything below" holds only at levels whose P_k, Y_k touch at the rung.
+- Upward fill from level-1 formulas only: exact, c recovered (409; 2045), but the region is 71.9% (600) / 72.2% (3001) of the quarter: correct, no reduction.
+- 4800 full solve: pass 1100, 67k violating cells, falling.
+
+**L24 (cff80ff, ec7f00e): LAP 13.4-13.5.**
+- Diamond Cor. B [machine-proved, diamondmin.py]: psi = g_k - Q_k + x2/2, l = (0, -1/2); z3 proves min psi = -k/(4(k+1)) for all k >= 2, minimisers (±1,0), (±1,2k), (±k,k), two classes, nmin = 2.
+- Diamond (R1') is vacuous in the data: a side-wall record needs 2k(k+1) square (Pell: k = 1, then 8), and none lies near a wall at 4800.
+- Global step for Ford wall touching: local identity [proved] F(0,Y) = Lap F(1,Y) - Lap U*(1,Y); [cert, walldeficit.py] all 91 wall records owning column-1 cells have F(0,Y) in {0,1} and attain 0. Minimality argument obstructed by the Ford web crossing strips: HEURISTIC, open.
+
 ## 2026-12-13 20:40Z (R14 referee_16 12b8a11; L23 3f45146; L21 84d87c0; L31 2ba5320; L8 459bf23): 7.9 circularity; (R1) reduced; fifth open item; c needs Theta(W^2)
 
 **R14, referee_16** (L23 REPORT 11.5-11.10; merged 792594e).

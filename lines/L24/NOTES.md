@@ -194,3 +194,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
 - LAP 12 update: Diamond shift confirmed out of sample at k = 5 (shiftoos.py); excess law 292/294 (shiftlaw.py); L31 window (-3/2,1/2) cut the k = 5 contacts (s = 389/720).
 - LAP 13: Ford dominance Lemma A (induction, sympy corners), Corollary B (minimisers x1 in qZ), Thm 13.1 R1' <=> wall touching (identity 1/8), Thm 13.2 line agreement => zero saddle; fordwall.py, fordline.py.
 - LAP 13.4 Diamond minimisers (diamondmin.py z3), 13.5 global step: local deficit identity, data F(0,Y) in {0,1} attains 0, minimality obstruction (web cells), open.
+- LAP 13.6: Lap F = 2 + Lap g_C <= 3 (translation); u_R irrelevant (Lemma 2); refined Lemma 6; Thm 13.3 wall touching <= no undercut channel to another sink side.
