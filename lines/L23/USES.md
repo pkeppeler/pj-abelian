@@ -167,6 +167,19 @@ not listed is proved here or by L27.
 **Refereeing status (R14 sec. 10).** Row 15 PASS. R14 cites, without refereeing, the Diamond SHAPE / sec. 4 = Def. 9.3
 identification (REPORT 9.7, [proved] symbolic in k). **REPORT 9.7 has not been independently refereed.**
 
+**Mirror-circle labels (M38, referee_17 sec. 2.3).** T6, Fig. f.righttile and Claim 7.7's G are *label* statements.
+At a mirror circle (c(P1) > c(P3) > c(P2) in clockwise slot order) they hold only in the φ-transported labels:
+slots 2<->3, R index (1,0,3,2), or σ∘φ. T6's first clause read literally fails there (176/176). Downstream consumers
+that must transport labels at mirror circles:
+- Lemma 9.6 pair-list completeness (REPORT 9.3/10.10);
+- Lemma 9.10;
+- Lemma 10.3;
+- L21's (T7) successor recursion.
+Already transporting: `annals_succ.faces`, `annals_rho.py --mirror`, `annals_76sym.py --mirror`,
+`annals_mirror_sym.py`. Not audited: the 9.6 scripts (`annals_96*.py`), which use their own figure pair lists. They
+were certified on all circles to 1500 against real tiles, so their *conclusions* hold. But any text citing "T6's
+figure pairs" at a mirror circle means the φ-image.
+
 **Scope point (closed in M21).** T6 is stated under c_1 >= c_2 > 1, so it does not cover Ford circles whose second parent
 is a unit. For those, Lemma 9.6 as otileR uses it is now **[proved] for all q without T6** (REPORT 11.4,
 `annals_96fordunit.py`: affine chains plus an exact block-separation criterion).
