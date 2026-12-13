@@ -73,7 +73,8 @@ piece).
   - P1 in the table is the largest tangent cell. For (C), use the tangent cell that touches P0 (contact_rules.py
     does this).
 * Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `classify_failures.py` (3 min), `web_hessians.py` (3 min),
-  `w600_contacts.py` and `w600_overdet.py` (read L29's lines/L29/data/w600_pieces.json; 5 min).
+  `w600_contacts.py` and `w600_overdet.py` (read L29's lines/L29/data/w600_pieces.json; 5 min), `q2_extract.py`,
+  `big_check.py` (W = 4800, 15 min).
 * Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`, `units.py` (needs `pip install cypari2`).
 * Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
   (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
@@ -231,6 +232,22 @@ piece).
   piece gives 4 rational solutions. One is exactly L29's record #11, (-827/2, -76, 92415/8). So the side-wall
   Farey pieces are generated from their two parents and the wall, up to a finite branch choice. This is an
   Apollonian/Descartes-type recursion down the Stern-Brocot tree.
+* Branch rule, tested at two widths [cert] (`q2_extract.py`; the W = 1000 piece extracted from hs.c's v_inf).
+  - Among the 4 rational solutions, the realised one is the unique solution whose wall contact lies strictly between
+    the two parents' wall contacts, whose two parent contacts have x > 0, and whose beta has denominators <= 2
+    (x) and <= 4 (y).
+  - W = 600 (L29 #11): (-827/2, -76, 92415/8).
+  - W = 1000: (-1379/2, -126, g = 254015/8), generated from (wall, P0 tangent, P1 tangent (-497, -325)).
+* Integrality does NOT pin the free ladder integer [cert, two widths].
+  - Let the tangent P1 cell run over its family B1 (A1 from the P0-P1 zero saddle) and generate Q(1/2) with the
+    branch rule. beta_x has denominator 6, 1, 6, 3, 2, 3, 6, 1, 6 as B1 steps by 2, a period of 6 in B1.
+  - W = 1000: admissible denominators occur for B1 in {-331, -325, -319}. The true B1 = -325 is one of them.
+  - W = 600: the true c-cell (B1 = -195) generates a NON-integral Q(1/2), beta_x = -1241/3. The realised Q(1/2) (#11)
+    is the child of a different P1 sub-patch, #6 = (-298, -194), which does not touch P0's tangent cell.
+  - So when the residue of B1 is "wrong", an extra P1 sub-patch (a defect line) appears and supplies an integral
+    parent. The web adapts through sub-patch multiplicity instead of constraining B1.
+  - This matches L29 (Theorem 3, binding cells): the free integer is fixed by global minimality (an inequality
+    system), not by a local equation.
 * Does a 4-contact gap piece over-determine the ladder? Example: the trace-1/12 piece T touching P0, P1, Q(1/2) and
   Q(1/3). Inconclusive (see w600_overdet.py): branch ambiguity, and T touches a different Q(1/2) version than the one
   generated from (wall, P0, P1). Deciding it needs the version/defect combinatorics, which L29's system has.
