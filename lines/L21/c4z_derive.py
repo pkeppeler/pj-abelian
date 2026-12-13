@@ -143,5 +143,8 @@ for o_big in (True, False):              # o > m - o  (o is B's label 1)   or   
         nL3 += 1; ok &= good
         print("L3  T%d: B roles %s, %s: B line slot %d -> %s" % (bslot + 1, permB, "o > m-o" if o_big else "o < m-o", rb + 1, "PASS" if good else "FAIL"))
 print("L1 %d cases, L2 %d cases, L3 %d cases" % (nL1, nL2, nL3))
+gate = (nL1, nL2, nL3) == (4, 12, 8)
+print("GATE case counts (L1, L2, L3) = (%d, %d, %d), want (4, 12, 8): %s" % (nL1, nL2, nL3, "PASS" if gate else "FAIL"))
+ok &= gate
 print("RESULT", "PASS" if ok else "FAIL")
 import sys; sys.exit(0 if ok else 1)

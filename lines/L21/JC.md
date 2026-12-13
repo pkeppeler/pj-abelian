@@ -2205,3 +2205,86 @@ squares"? No, at junction base states.**
   self-contained result about even-s rows.
 - The [cert] input of 2.49 (the successor face is a Claim-7.5 face) concerns even-s rows only, so it is not needed
   for JC either.
+
+### 2.52 (JC) [N20], consolidated: statement, proof, inputs with status and referee
+
+This section stands alone (L23 PROOFMAP open question 5). Earlier sections are cited only for details.
+
+**Statement (JC)** (L24 LAP.md 8.8).
+- *Setting.* C0 is a generic circle: all three parents have nonzero curvature, and at most one is a unit. Both
+  stored orders are included. T0 is its tile.
+- *Points.* A **junction** is a vertex x of T0 whose four squares lie in T0 and are owned by three distinct level-1
+  subtiles. Equivalently, x = ρ of one of the four junction faces of G(C0) (P4). The **centre** is cent T0 when
+  c4(C0) = 0.
+- *Data.*
+  - A is the level-1 subtile owning two squares at x. At the centre, A is each of T1± in turn.
+  - y is a lattice neighbour of x with y ∉ T(A), and e = y - x.
+- *Claim.* Some piece P strictly below A on A's tower at x, with x - e ∈ T(P) and y ∉ T(P), lies in one chain with a
+  piece Q containing x and y, i.e. they have identical global extensions.
+
+**Proof.**
+1. **Reduction to (E)** (sec. 2.2, [proved given Lemma 0]).
+   - Let A' be the deepest piece on A's tower at x owning both of A's squares s_1, s_2, and let P_1, P_2 be its
+     children through x.
+   - (E): the Lemma 0 translate Q_i of P_i that owns s_i + e is an actual piece.
+   - Given (E): Q_i and P_i have one global extension (Lemma 0). x and y are corners of s_i + e, so they lie in
+     T(Q_i). x - e is a corner of s_i ∈ T(P_i). y ∉ T(P_i) ⊆ T(A). So P = P_i and Q = Q_i witness (JC).
+   - At a junction this holds for both i, at the centre for one i.
+2. **The split A' is a same-sign Ford seam end.**
+   - *Junctions: L27 PCHAIN Theorem (P-chain)*, sec. 1 as corrected in sec. 6 (A1-A4) and sec. 7 (F3, F4). Follow
+     the canonical successor chain from x's junction face:
+     - (G'): no generic piece on A's tower splits;
+     - (D'): a Diamond piece is entered at a pole and descends to a same-sign c = 4 Ford split (L24 Lemma 10.4);
+     - (F'): at a Ford-centred terminal (any c), and at a Diamond-centred terminal whose two-square member is the
+       c = 4 Ford parent, A_n splits same-sign at x.
+
+     Every chain step is a T4 row with odd s or a T5 row with even s (DT2(b); also JC 2.50 B). This is where the
+     chain's canonical (R2) is proved.
+   - *Centre: base (B), CEN* (secs. 2.41-2.42). A = T1± is Ford, and both T1± split same-sign at x at A itself.
+3. **(E) from (EF-4) and the L steps** (secs. 2.16, 2.27).
+   - At the split, the S-partner of each split child S_i (one at the centre) is an actual piece owning s_i'. It is
+     lattice-related to S_i, with translation in Λ and slope difference A_C v. That is (EF-4).
+   - The four L steps (R11, T1-), (R20, T2-), (R13, T1+), (R22, T2+) are left-lattice via the line parent (2.16).
+   - Together these make the partner exactly the Lemma 0 translate of S_i owning s_i + e. That is (E). ∎
+
+**Inputs, status and referee** (L23 PROOFMAP node ids).
+
+| input | where | status | referee |
+|---|---|---|---|
+| Lemma 0 [N25] | LAP 1 | [proved], given Lemma 10.1 and 9.5 uniqueness [cited] | R12 PASS WITH FIXES |
+| (P) at junctions [N21] | L27 PCHAIN 1, 6, 7 | [proved given the inputs below] | R24 PASS WITH FIX (fixes applied, sec. 7) |
+| ├ canonical (R2) on T5 / odd-s T4 rows | L23 11.18, M51-M56 (Prop. A + input (a) + Lemma B + 6.1-EDGE + (F2)) | [proved] | R15 PASS; (F2): R16, not independently checked |
+| ├ DT2(b), the label automaton (junction face to T5, T5 to T5) | L27 W2 10.16 | [proved] at every generic Q, Annals or mirror order, at most one unit parent | R21 (referee_22 sec. 1) |
+| ├ no even-s T4 step on any junction chain | JC 2.50 B; PCHAIN step 2 | [proved] (DT2(b) + P1/P2) | R21 (referee_22 sec. 6) |
+| ├ transfer lemma | L27 W2 10.12 | [proved given canonical (R2) on the step's row] | R20 PASS WITH FIX |
+| ├ DT1 (pole at a good-parity Diamond terminal) | L27 W2 10.15 | [proved] | R20 PASS |
+| ├ CLAIM P and the parity dichotomy at Ford Q | L23 11.21 (a) (c > 4), (d) (c = 4), (b) (c = 12 Diamond Q) | [proved] | R21 PASS WITH FIX (applied) |
+| ├ Diamond pole descent | L24 Lemma 10.4 (dcz3, z3) | [proved, machine] | **R25 refereeing** |
+| ├ P1/P2/P4 at Annals, mirror and one-unit-parent Q | L23 11.5, 11.7, 11.11, 11.20 | [proved] | 11.20: R20 refereeing |
+| └ Lemma 7.3 T4/T5, 6.1-EDGE at level Q | Annals induction | induction hypothesis | — |
+| base (B), centre: CEN [N22] | JC 2.41-2.42 (c4z3, c4z_derive) | [proved given L23 11.16 FE and the size-2 base] | FE: R19 PASS WITH FIX; CEN: **R22 refereeing** |
+| (EF-4) [N23]: tile part | L23 11.21 (a)-(d) | [proved] | R21 PASS WITH FIX (applied) |
+| (EF-4): lattice and slope | L23 11.24; slopes along the trace L27 SINST | LAT [proved]; SLOPE [proved] at the centre, [proved given SINST] at Ford, Diamond and ROOT4 terminals | R20 (referee_21 sec. 15); SINST: R22 PASS WITH FIX |
+| (EF-4) at post-Diamond c = 4 splits (below a Diamond pole, not a chain terminal) | PCHAIN 6 A4 | **OPEN** as proof (L24); [cert] to 600 via `f1_ef4.py` (DF words, both partners) | — |
+| L steps [N24] | JC 2.16 (L23 annals_96sym engine) | [proved] generic; at Ford A' given L23 9.6 | 9.6: R18 PASS WITH FIX |
+
+**Status of (JC).** [proved] given the table, except for **one open input**: (EF-4) at post-Diamond c = 4 splits
+(L24). Unrefereed inputs:
+- L24 Lemma 10.4 (R25 refereeing);
+- CEN (R22 refereeing);
+- L23 11.20 (R20 refereeing);
+- (JC) as a whole: this section, for the fresh referee.
+
+**Data.**
+- `jc_check.py` 300: 1152/1152 junction pairs, 104/104 centre pairs.
+- `f1_ef4.py`: 3360/3360 + 216/216 at 600, and 1152/1152 + 104/104 at 300.
+- `trace_rows.py`: 12,304 junction chains to 1500, gated PASS.
+- L27 `pchain_check.py` 1500: gated PASS.
+
+**Not used (off the critical path).**
+- (R1), (R1-base), the (Ω) closure, (W2_g), ct_predict;
+- (B-F, c4 > 0) (2.44);
+- even-s T4 (R2) (2.46-2.49).
+
+All of these stay true and [cert] or partially proved as recorded in their sections, but nothing above depends on
+them (PCHAIN sec. 2; R24 item 3).

@@ -124,6 +124,12 @@ for q in sorted(quads.values(), key=lambda q: q.C[0]):
         if lab[0] == 1: st2[("T1 rule", lab, "coset", coset, "a<b" if a < b else "a>b")] += 1
 for k, v in sorted(st2.items(), key=str): OUT.append("  %s %s" % (k, v))
 for k, v in sorted(RULE.items(), key=str): OUT.append("RULE %s %s" % (k, v))
-OUT.append("RESULT " + ("PASS" if not any(k[-1] == "VIOLATION" for k in RULE) else "FAIL"))
+NEED = ["L1 canonical layout", "L2 own-slot rule, T1", "L2 own-slot rule, T2/T3", "L3 T1 line-slot rule: line in slot 3 iff a > b",
+        "L3 T2/T3 line-slot rule (m > o, o != m - o)"]
+gate_nonvac = all(RULE[(r, "ok")] > 0 for r in NEED)            # every rule witnessed
+OUT.append("GATE every rule witnessed (non-vacuous): %s" % ("PASS" if gate_nonvac else "FAIL"))
+OK = gate_nonvac and not any(k[-1] == "VIOLATION" for k in RULE)
+OUT.append("RESULT " + ("PASS" if OK else "FAIL"))
 print("\n".join(OUT))
 if "--log" in sys.argv: open(os.path.join(_h, "c4z_layout_%d.log" % K), "w").write("\n".join(OUT) + "\n")
+sys.exit(0 if OK else 1)

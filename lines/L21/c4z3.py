@@ -171,6 +171,8 @@ def run_jun():
                 if r != z3.unsat: nfail += 1; ok = False; print("  JUN FAIL", A, pair, Bn, Cn, r, S.model() if r == z3.sat else "")
                 hyp_any.append(z3.And(*(extra + hyp)))
     print("  JUN: %d cases (A Ford, vertical pair at a 3-block vertex): T1+- one-owner, T2+-/T3+- same-sign split; %d fail" % (njun, nfail))
+    if not FLIP:
+        print("  GATE case counts: JUN %d (want 240): %s" % (njun, "PASS" if njun == 240 else "FAIL")); ok &= (njun == 240)
     ok &= check(BASE + [z3.Or(*hyp_any)], z3.sat, "non-vacuity (v): JUN's hypothesis is satisfiable")
     return nfail
 FLIP = False
@@ -181,5 +183,9 @@ with contextlib.redirect_stdout(io.StringIO()): nf = run_jun()
 ok = ok_save
 print("  %-96s %s" % ("non-vacuity (vi): with the T2/T3 orientation rule flipped, JUN fails in %d cases" % nf, "OK" if nf > 0 else "FAIL"))
 ok &= nf > 0
+# gate: the case enumerations ran in full (6 blocks x 2 pairs x 20 ordered (B, C) = 240 each)
+gate_counts = (nbf == 240)
+print("  GATE case counts: BF %d (want 240): %s" % (nbf, "PASS" if gate_counts else "FAIL"))
+ok &= gate_counts
 print("RESULT", "PASS" if ok else "FAIL")
 import sys; sys.exit(0 if ok else 1)
