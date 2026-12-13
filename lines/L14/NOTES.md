@@ -237,6 +237,9 @@ W x H sandpile group whenever the run ends with "VERIFIED IDENTITY", for ANY int
   and no run is ever lost to an overshoot.
 * Cost bound: topplings <= sum(U* - U0)+ (the undershoot), plus at most max(U0 - U*)+ peel passes of about one toppling
   per cell each.
+* 33600, first try: the seed builder was OOM-killed (about 14 GB) while rasterising the big polygon pieces, whose
+  bbox-sized float64 temporaries span most of the quarter. Those polygons are now rasterised in 512-row strips
+  (`ueval.rasterize`; V and K bit-identical to the old code at 4800). Seed-builder peak at 33600: 7.5 GB.
 * Memory is the limit on board size: about 21 B per quarter cell, plus the Python seed builder (about 10 B/cell).
   15 GB allows about 33600 x 50400. L1's measure.py needs about 14 GB at 28800 and was OOM-killed there;
   `measure_lean.py` needs 10.7 GB.

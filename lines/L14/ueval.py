@@ -237,6 +237,7 @@ def piece_vals(ps, j0, i0, shape, L_):
     v = np.min([L.ev(p, XI, ETA) for p in ps], axis=0)
     return v * (L_ * L_)
 
+STRIP = 512
 KINDS = ["none", "band", "fordP", "fordY", "intP", "intY", "seamgap", "wall", "wallgap", "fillP", "fillY", "wallfill"]
 
 def rasterize(dom, W, H, log=print):
@@ -253,7 +254,9 @@ def rasterize(dom, W, H, log=print):
         if r is None: continue
         j0, i0, m = r
         if not m.any(): continue
-        put(j0, i0, m, piece_vals(ps, j0, i0, m.shape, L_), kind)
+        for s0 in range(0, m.shape[0], STRIP):   # row strips: same values, bounded temporaries (big pieces span the quarter)
+            ms = m[s0:s0 + STRIP]
+            if ms.any(): put(j0 + s0, i0, ms, piece_vals(ps, j0 + s0, i0, ms.shape, L_), kind)
     log("polys rasterised %.0fs" % (time.time() - t0))
     for nm, kind, tree in dom.gaps:
         r = poly_mask(tree[0].Z, L_, Wq, Hq)
