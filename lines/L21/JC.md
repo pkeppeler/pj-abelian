@@ -1248,8 +1248,8 @@ c <= 100).
   - depth 1 (a Def. 9.3 subtile of Y): 480;
   - depth 2: 48, with the skipped level Diamond (16) or generic (32).
 
-  This is (PA): string tiles are proper ancestors at variable depth. The skipped generic level is not itself a JC
-  level: it owns both squares, and its own string step lands on the same U.
+  This is (PA): string tiles are proper ancestors at variable depth. (Whether the skipped level's own string step
+  would land on the same U is not checked.)
 - The sample rows give Y, x in T_Y's frame, the two squares, k, U's circle, j/n, t, depth and label path Y.(slot)...
   (labels = L24/L27 `lab`, (index, sign)).
 
