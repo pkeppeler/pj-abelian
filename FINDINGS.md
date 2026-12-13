@@ -26,11 +26,14 @@ earlier hand-written times ran up to 34 min ahead of the commit).
 - **Version drift explained.** R16's r17_fordbase_checks_40.log did not reproduce against current L23. Rerun against
   L23 at 01dc02d (the code R16 refereed): IDENTICAL (165 s). So the logs are right for the version they checked;
   L23 changed annals_fordbase.py afterwards (M41, M45). R16 asked to regenerate both logs against current L23 and
-  record the L23 commit in each. Mirror log rerun at 01dc02d running.
+  record the L23 commit in each. r17_fordbase_mirror_1500 against 01dc02d: IDENTICAL (22 s). Both drifted logs are
+  therefore explained by the L23 version alone.
 - **Sent:** L23 the write-up fixes (Lemma S argument, |F| by hand, T6 erratum recorded, Diamond "[proved] given
   9.7"); R16 the M45 confirmation, log regeneration, and the remaining audit.
 - **Reruns:** L31 lawfamily_proof and scaling_test IDENTICAL again; selectfill 600 summary matches (95/95, 0 misses);
-  r17_ford_t6_real 1500 and r17_diamond_stretch_mut running.
+  r17_ford_t6_real 1500 IDENTICAL (49 s, against L23 at HEAD); r17_diamond_stretch_mut reproduces R16's numbers
+  (one-column stretch 28 differences; gap >= 3, gap >= 2 at the boundary and shifted insertion all 0). Minor: the
+  mutants' STRETCH line still prints "every gap >= 4", a label inherited from the unmutated script.
 
 ## 2026-12-13 21:21Z (L23 6b79ac7, 812a91c; reruns; ownership of the four certified statements)
 
