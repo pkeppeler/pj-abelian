@@ -1,0 +1,27 @@
+   ('A-children at x', ('D',)) 168
+   ('A-children at x', ('F',)) 120
+   ('family', 'DDU', 'A', (1, '+'), 'B,C kinds', 'DU', 'x split tip of A', False) 24
+   ('family', 'DDU', 'A', (1, '-'), 'B,C kinds', 'DU', 'x split tip of A', False) 24
+   ('family', 'DDU', 'A', (2, '+'), 'B,C kinds', 'DD', 'x split tip of A', False) 12
+   ('family', 'DDU', 'A', (2, '-'), 'B,C kinds', 'DD', 'x split tip of A', False) 12
+   ('family', 'DDU', 'A', (3, '+'), 'B,C kinds', 'DD', 'x split tip of A', False) 12
+   ('family', 'DDU', 'A', (3, '-'), 'B,C kinds', 'DD', 'x split tip of A', False) 12
+   ('family', 'DDg', 'A', (2, '+'), 'B,C kinds', 'Dg', 'x split tip of A', False) 6
+   ('family', 'DDg', 'A', (2, '-'), 'B,C kinds', 'Dg', 'x split tip of A', False) 6
+   ('family', 'DDg', 'A', (3, '+'), 'B,C kinds', 'Dg', 'x split tip of A', False) 6
+   ('family', 'DDg', 'A', (3, '-'), 'B,C kinds', 'Dg', 'x split tip of A', False) 6
+   ('family', 'DFU', 'A', (1, '+'), 'B,C kinds', 'FU', 'x split tip of A', False) 4
+   ('family', 'DFU', 'A', (1, '-'), 'B,C kinds', 'FU', 'x split tip of A', False) 4
+   ('family', 'DUg', 'A', (2, '+'), 'B,C kinds', 'Ug', 'x split tip of A', False) 22
+   ('family', 'DUg', 'A', (2, '+'), 'B,C kinds', 'gg', 'x split tip of A', False) 14
+   ('family', 'DUg', 'A', (2, '-'), 'B,C kinds', 'Ug', 'x split tip of A', False) 22
+   ('family', 'DUg', 'A', (2, '-'), 'B,C kinds', 'gg', 'x split tip of A', False) 14
+   ('family', 'DUg', 'A', (3, '+'), 'B,C kinds', 'Ug', 'x split tip of A', False) 22
+   ('family', 'DUg', 'A', (3, '+'), 'B,C kinds', 'gg', 'x split tip of A', False) 14
+   ('family', 'DUg', 'A', (3, '-'), 'B,C kinds', 'Ug', 'x split tip of A', False) 22
+   ('family', 'DUg', 'A', (3, '-'), 'B,C kinds', 'gg', 'x split tip of A', False) 14
+   ('family', 'Dgg', 'A', (2, '+'), 'B,C kinds', 'gg', 'x split tip of A', False) 4
+   ('family', 'Dgg', 'A', (2, '-'), 'B,C kinds', 'gg', 'x split tip of A', False) 4
+   ('family', 'Dgg', 'A', (3, '+'), 'B,C kinds', 'gg', 'x split tip of A', False) 4
+   ('family', 'Dgg', 'A', (3, '-'), 'B,C kinds', 'gg', 'x split tip of A', False) 4
+   ('x split tip of A', False) 288
