@@ -5,12 +5,14 @@
 # For every in-scope pattern (T4 odd s / T5 even s, U a Q copy; key as in ef4diam.py) seen at k = 3..kmax:
 #   1. fit every member's centre (doubled) / unit square, x, U's two squares, and both partners' squares as affine
 #      functions of k from k = 3, 4 and VERIFY the fit at every k in range (else FAIL);
+#   (A1) all positions are taken RELATIVE TO Q's centroid (AFF's statement); C1-C3 are translation-invariant.
 #   2. z3, for all integers k >= 3:
 #      (C1) ownership at x(k): for each of the 4 squares at x(k) and each member, membership equals the pattern's
 #           recorded bit (U owns s_1, s_2; the others one each);
 #      (C2) uniqueness: no vertex p != x(k) is a vertex of all three members;
-#      (C3) each partner square equals s_i'(k) and lies in its owner (unit member: identity; depth-1 unit piece of the
-#           other Q copy: affine identity verified at >= 2 k, hence identical);
+#      (C3) [A2: sent to z3] the partner OBJECT (a fixed unit member, or a fixed-label depth-1 unit piece of a fixed
+#           member, looked up by label at every k and fitted independently of s_i') has square = s_i'(k); s_i' is
+#           edge-adjacent to s_i; s_i in U, s_i' not in U; s_i' in the partner's member. Mutant: partner shifted -> sat;
 #   3. gates: non-vacuity (each encoding without the negated claim is SAT at some k >= 3); MUTANT: x shifted by one unit
 #      -> (C1) must become SAT (fail) for every pattern. RESULT FAIL unless every check passes.
 # Circle labels: S_i's circles come from Lemma 10.4's pole-to-pole descent (fixed T_1 layout, constant along the
@@ -112,7 +114,18 @@ def main():
                     if found: break
                 parts.append((si, sp, found))
             key = (chain, kind, mclass, ui, bits)
-            REC[key][k] = dict(members=[desc(m) for m in M], x=x, s12=s12, parts=parts,
+            # A1 (R25 referee_26 8.1): record every position RELATIVE TO Q's centroid cQ = Q.D/2 (even, shape gate); AFF gives
+            # exactly these relative positions as affine in k, and C1/C2/C3 are translation-invariant.
+            cQ = (Q.D[0] // 2, Q.D[1] // 2)
+            rel = lambda p: (p[0] - cQ[0], p[1] - cQ[1])
+            def rdesc(T):
+                d_ = desc(T)
+                return ("U", rel(d_[1])) if d_[0] == "U" else ("D", d_[1], (d_[2][0] - Q.D[0], d_[2][1] - Q.D[1]))
+            # A2: each member's depth-1 UNIT pieces, keyed by (circle, label), positions relative to cQ: the partner object is
+            # looked up by its label at every k, independently of s_i'
+            upcs = [{(p[0], p[3]): rel(next(iter(p[2]))) for p in pieces(m) if p[0][0] == 1} for m in M]
+            REC[key][k] = dict(members=[rdesc(m) for m in M], x=rel(x), s12=[rel(q) for q in s12],
+                               parts=[(rel(a_), rel(b_), f_) for (a_, b_, f_) in parts], upcs=upcs,
                                labels=(S1[0], S2[0], S1[3], S2[3]))
     # ---- lift ----
     kv = z3.Int("k")
@@ -123,7 +136,7 @@ def main():
         b //= (k1 - k0); a = vals[k0] - b * k0
         return (a, b) if all(vals[k] == a + b * k for k in ks) else None
     def A(ab): return ab[0] + ab[1] * kv
-    allok = True; mut_all = True; nonvac_all = True; npat = 0
+    allok = True; mut_all = True; nonvac_all = True; npat = 0; mut3_all = True
     for key, byk in sorted(REC.items(), key=str):
         ks = sorted(byk)
         if len(ks) < 3: st[("pattern with < 3 values of k >= 3 (cannot fit and verify)",)] += 1; allok = False; continue
@@ -166,15 +179,40 @@ def main():
         px, py = z3.Ints("px py")
         isv = lambda j: z3.Or([inmem(j, s[0], s[1]) for s in sq4((px, py))])
         C2 = z3.Not(z3.And(z3.Or(px != X[0], py != X[1]), isv(0), isv(1), isv(2)))
-        # C3: partner squares are s_i' and edge-adjacent to s_i, both affine identities (fits verified); s_i in U
-        C3 = z3.And([z3.And(A(fits[("sp%d" % i, 0)]) - A(fits[("s%d" % i, 0)]) + A(fits[("sp%d" % i, 1)]) - A(fits[("s%d" % i, 1)]) != 0) for i in (0, 1)])
+        # C3 (A2, sent to z3): for i = 1, 2 the PARTNER OBJECT's square P_i(k) (the fixed member unit, or the fixed-label
+        # depth-1 unit piece of the fixed member, looked up by label at every k and fitted independently) equals s_i'(k),
+        # s_i' is edge-adjacent to s_i, s_i is in U and s_i' is not, and s_i' lies in the partner's member.
+        C3l = []; Pf = {}
+        for i in (0, 1):
+            f_ = r0["parts"][i][2]
+            if f_ is None: okfit = False; break
+            if f_[0] == "member":
+                Pf[i] = (A(fits[("m%d" % f_[1], 0)]), A(fits[("m%d" % f_[1], 1)]))
+            else:
+                lab_ = (f_[2], f_[3])
+                if not all(lab_ in byk[k]["upcs"][f_[1]] for k in ks): okfit = False; break
+                for c in (0, 1):
+                    ab = aff({k: byk[k]["upcs"][f_[1]][lab_][c] for k in ks})
+                    if ab is None: okfit = False; break
+                    fits[("P%d" % i, c)] = ab
+                Pf[i] = (A(fits[("P%d" % i, 0)]), A(fits[("P%d" % i, 1)]))
+            sp_ = (A(fits[("sp%d" % i, 0)]), A(fits[("sp%d" % i, 1)])); si_ = (A(fits[("s%d" % i, 0)]), A(fits[("s%d" % i, 1)]))
+            dx_, dy_ = sp_[0] - si_[0], sp_[1] - si_[1]
+            C3l.append(z3.And(Pf[i][0] == sp_[0], Pf[i][1] == sp_[1],
+                              z3.If(dx_ >= 0, dx_, -dx_) + z3.If(dy_ >= 0, dy_, -dy_) == 1,
+                              inmem(key[3], si_[0], si_[1]), z3.Not(inmem(key[3], sp_[0], sp_[1])), inmem(f_[1], sp_[0], sp_[1])))
+        if not okfit or len(C3l) != 2: st[("C3 partner fit failed",)] += 1; allok = False; continue
+        C3 = z3.And(C3l)
         res = []
-        for nm, cl in (("C1", C1), ("C2", C2)):
+        for nm, cl in (("C1", C1), ("C2", C2), ("C3", C3)):
             sv = z3.Solver(); sv.add(kv >= 3); sv.add(z3.Not(cl))
             r_ = sv.check(); res.append(r_ == z3.unsat)
             sv2 = z3.Solver(); sv2.add(kv >= 3); sv2.add(cl); nonvac = sv2.check() == z3.sat; nonvac_all &= nonvac
         # C2 is universally quantified over (px, py): unsat of (k >= 3, not C2) proves it for all p and k
-        st[("pattern", key[2], "C1 ownership at x(k) for all k >= 3", res[0], "C2 x(k) unique common vertex for all k >= 3", res[1])] += 1
+        st[("pattern", key[2], "C1 ownership at x(k) for all k >= 3", res[0], "C2 x(k) unique common vertex for all k >= 3", res[1], "C3 partner object owns s_i' for all k >= 3", res[2])] += 1
+        # MUTANT for C3: partner object shifted by (1, 0) -> must be sat
+        C3m = z3.And([z3.And(Pf[i][0] + 1 == A(fits[("sp%d" % i, 0)]), Pf[i][1] == A(fits[("sp%d" % i, 1)])) for i in (0, 1)])
+        sv = z3.Solver(); sv.add(kv >= 3); sv.add(z3.Not(C3m)); mut3_all &= sv.check() == z3.sat
         allok &= all(res)
         # MUTANT: x shifted by (1, 0): C1 must fail (sat)
         Xm = (X[0] + 1, X[1])
@@ -183,7 +221,7 @@ def main():
         mut_all &= mut
     for k_, v_ in sorted(st.items(), key=str): print(" ", k_, v_)
     shape_ok = all(k_[1] for k_ in st if k_[0].startswith("shape gate"))
-    print("  GATES: patterns %d; shape %s; non-vacuity %s; mutant (x shifted) detected in every pattern %s" % (npat, shape_ok, nonvac_all, mut_all))
-    print("RESULT", "PASS" if allok and npat > 0 and shape_ok and nonvac_all and mut_all else "FAIL")
+    print("  GATES: patterns %d; shape %s; non-vacuity %s; mutant (x shifted) detected in every pattern %s; C3 mutant (partner shifted) detected in every pattern %s" % (npat, shape_ok, nonvac_all, mut_all, mut3_all))
+    print("RESULT", "PASS" if allok and npat > 0 and shape_ok and nonvac_all and mut_all and mut3_all else "FAIL")
 
 main()
