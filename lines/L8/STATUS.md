@@ -11,6 +11,9 @@ https://github.com/pkeppeler/pj-abelian/actions/runs/49001691537 (commit 2d64445
 Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
 statement carries an explicit hypothesis that is not proved here.
 
+**L28 certificates** (`SandpileL8/L28Certs.lean`, default target): source `lines/L28/lean/L28Certs.lean` at commit
+1b67278 (data to W = 3002), compiled unchanged; details and checks in `L28CERTS.md`.
+
 Local setup note: the GitHub API is gated in this session, so elan cannot resolve toolchains itself. The
 Lean v4.21.0 release tarball was downloaded directly and linked with `elan toolchain link`. CI uses plain elan.
 
@@ -334,6 +337,12 @@ generated proof). Every test is an existing kernel-checked instance (`YT/`). Gen
 `tools/checker/m5_ly_emit.py` (`YL/L*.lean`, `ly*_ii_*`, `ly*_iii_*`) and `m5_ly_assemble.py` (`YLAssemble.lean`).
 
 ### Note: the winding lemma (superseded: only the covering half is needed, proved without angles in `YWedge.lean`)
+
+**W1 (winding number exactly 1, i.e. the sectors have disjoint interiors) is NOT formalised and is not needed for
+Lemma Y (ii)/(iii)**: containment uses only the covering half (`fan_cover`), disjointness only separating lines. The
+nondegeneracy of each piece `τ` is an explicit hypothesis of `sepCert_of` (`0 < orient p q r` for a vertex triple of
+`τ`), discharged per piece and per parameter point by strict kernel tests (child fan triangles: the fan-validity
+instances; `Z`: `YT/TZ*.lean`). The text below is the original analysis, kept for the record.
 
 **Statement needed.** For a fan `(v; V_0, ..., V_m)` with every `orient(v, V_i, V_(i+1)) > 0`, `orient(v, V_m, V_0) > 0`
 and the three-arc test: (W1) the closed sectors `C_i = {x : orient(v, V_i, x) ≥ 0, orient(v, V_(i+1), x) ≤ 0}` and the
