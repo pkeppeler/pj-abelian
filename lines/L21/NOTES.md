@@ -49,3 +49,11 @@ outside the repo (not committed).
   inference in c.applytop is a fixable slip. F7: one-line justifications added.
 - F5: dropped the vacuous "centre in int Q" test; both certificates now assert ρT_1^+ = T_1^- directly. Rerun to
   1500: counts unchanged (see logs).
+
+### Referee 11 (audit of P2, P3, docs/referee_11.md): P2 PASS with fixes, P3 PASS; fixes applied
+- 1.1: P2 Step 1(d) added (a piece that is a sub-piece of two copies). 1.2-1.4: wording.
+- 3.1: P3 corollary now says Lemma A's conclusion holds for every cluster and Theorem R's step 1 runs with it; G1-G5
+  for chains are not claimed. 3.2: (R_T) ⟹ (a2) via Lemma BR' + finite-web reduction (analysis/recurrence/LEMMA_BR.md),
+  not Annals Lemma 4.4; "(a2)", not "g_C maximal"; cited-input list = referee 11 sec. 3 items 1-8 (adds growth of g_C;
+  Lemma 10.3 and the web remark only through lower bounds). 3.3: corollary rests on P1 as refereed (R9).
+- No script changed; nothing rerun.

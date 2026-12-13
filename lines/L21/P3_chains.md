@@ -12,9 +12,15 @@ Labels: [proved], [cert], [cited] as in `P1_single_tiles.md`.
 R's recursion (k >= 2; by P2 it satisfies (K2) and (IP)). Then every stable Y ⊂ Z lies in F. That is, the conclusion
 of Lemma A holds for every cluster of the recursion.
 
-**Corollary (the gap of L20 sec. 5 is closed, modulo cited Annals inputs).** Theorem R's hypotheses are met for every
-C ∈ B with c > 1, so (R_T) holds for T_C, g_C is maximal, and (a2) holds, for every circle of the band packing.
-The cited inputs are listed in sec. 4. Nothing in this chain depends on [cert] alone.
+**Corollary (the gap of L20 sec. 5 is closed, modulo cited Annals inputs).** For every C ∈ B with c > 1, every
+cluster of Theorem R's recursion satisfies Lemma A's conclusion (Theorem P3 for chains; Lemma A' for single tiles).
+Theorem R's proof uses Lemma A only through that conclusion (its step 1: "Lemma A gives Y ⊂ F"). So step 1 runs with
+Theorem P3 in place of Lemma A, and (R_T) holds for T_C. (Theorem R's stated hypotheses, G1-G5 for every cluster, are
+NOT shown: G2 and G3 for chains are not proved; see below.) With Lemma BR' and its finite-web reduction
+(`analysis/recurrence/LEMMA_BR.md`, refereed by referee 8b) in place of Annals Lemma 4.4, (R_T) gives (a2):
+m(C) ∉ int Γ_3, for every circle of the band packing. Annals-style maximality of g_C is not claimed.
+The cited inputs are listed in sec. 4. Nothing in this chain depends on [cert] alone, counting P1 as proved: P1 has
+been refereed (referee 9, PASS with fixes F1-F7, applied in 4c808f4), and the corollary rests on P1 as refereed.
 
 What is *not* proved: G2 and G3 for chain clusters as L20 states them (Z^c of the whole chain has no finite
 component; every sub-piece reaches Z^c), and L20's (L1)-(L3). They are [cert] to c <= 1500 (L20 `stepA.py`,
@@ -97,21 +103,37 @@ referee 8 `ref8_tiles.py 1500`.
 ## 4. The full chain of the argument for (a2), and what it cites
 
 For C ∈ B with c > 1:
-1. Theorem R (L20 sec. 2; referee 8 PASS) reduces (a2) to: every stable Y in every cluster lies in F (Lemma A's
-   conclusion), for every cluster of the recursion. [proved]
-2. Every cluster is a chain with K2, K3, IP (P2), from (K1). [proved given (K1)]
-3. Single-tile clusters: G1 (L20), G2, G3, G4 (referee 8 sec. 6), G5 (P1 + referee 8 sec. 6). [proved given cited]
-4. Chain clusters: Lemma L + Lemma A' (this note). [proved given 2, 3]
+1. Theorem R's step 1 (L20 sec. 2; referee 8 PASS), run with Lemma A's conclusion as the input (not G1-G5): if every
+   cluster of the recursion satisfies "every stable Y ⊂ Z lies in F", then (R_T) holds for T_C. [proved]
+2. Every cluster is a chain with K2, K3, IP (P2), from (K1). [proved given (K1); referee 11 PASS with fixes]
+3. Single-tile clusters: G1 (L20), G2, G3, G4 (referee 8 sec. 6), G5 (P1 + referee 8 sec. 6), hence Lemma A'.
+   [proved given cited; P1 refereed by referee 9]
+4. Chain clusters: Lemma L + Lemma A' (this note). [proved given 2, 3; referee 11 PASS]
+5. (R_T) ⟹ (a2): Lemma BR' plus its finite-web reduction (`analysis/recurrence/LEMMA_BR.md`; referee 8b). This
+   replaces Annals Lemma 4.4 and L20's infinite-X reduction, and needs no upper bound on Lap g_C. [proved given cited]
 
-Annals inputs cited (to be line-checked by L23; none is used beyond its statement here):
-- Def. 7.1, Lemma 7.2 (tiles exist); Lemma 7.3 T1 (tiles are discs; T_0 \ T_i^± is a tile), for all circles;
-- proof of Lemma 7.3: Claim `c.doubledecomp` (Q_4^- = S_4^+), Claim `c.applytop` (T_1^+ \ Q_4^-, T_1^-, T_2^±, T_3^±
-  form a tiling), Claim `c.isolatetwin` (edge part only), for general circles;
-- Props. `p.fordlattice`, `p.diamondlattice` and the sec. 5 symmetry reduction, for the Ford and diamond shape
-  lemmas;
-- Thm 7.4 (T_C + Λ_C a tiling; web connectivity), Lemma 10.1, the remark after Lemma 10.2 (Lap = 1 on the web; L23 reports Lemma 10.2 false as stated, see lines/L23),
-  Lemma 10.3 [cited; statement cert c <= 1500; published proof under audit, see lines/L23 and L24] (only its lower bound is used, see below) and the sec. 9 subodometer restriction, Lemma 4.4 (rigidity implies maximality): as in
-  L20 / referee 8.
+Cited inputs (referee 11 sec. 3, items 1-8; to be line-checked by L23/L24; none is used beyond its statement here):
+1. Def. 7.1, Lemma 7.2 (prototiles), Lemma 7.3 T1: tiles are discs and T_0 \ T_i^± is a tile (G0; referee 8's
+   single-tile G2, G3).
+2. Proof of Lemma 7.3: Claims `c.doubledecomp` (Q_4^- = S_4^+) and `c.applytop` (the tiling T̃), giving (K1) for
+   general circles; Claim `c.isolatetwin` (edge part only), as used by P1. Lemma 5.1 (Ford shape lemma, all
+   orientations), Prop. `p.diamondlattice` and the sec. 5 symmetry reduction (diamond shape lemma in other
+   orientations), as used by P1 and P2.
+3. Thm 7.4 (T_C + Λ_C is a tiling by discs): web connectivity (W2) and covering (Cov).
+4. The sec. 9 subodometer restriction (Def. `d.O0`): Lap g_C at interior points of an iterated subtile equals that
+   subtile's own odometer Laplacian.
+5. Lemma 10.3 [cited; statement cert c <= 1500; published proof under audit, see lines/L23 and L24], **lower bound
+   only**: Lap g_P(x) >= 3 - k(x) - 1[x = cent T_P] at every x ∈ int T_P with k(x) >= 2, for every circle P (L24's
+   (R3)). See the section below.
+6. The remark after Lemma 10.2, **lower bound only**: Lap g_C >= 1 on the web (W1). (L23 reports Lemma 10.2 false as
+   stated; only this lower bound on the web is used, by the reduction in step 5.)
+7. Lemma 10.1 (Λ-periodicity of Lap g_C): (R_T) for T_C gives it for every tile of T_C + Λ.
+8. Existence of an integer g_C with the pattern and growth g_C <= q_{A_C} + o(|x|^2) (Annals Thm 1.2 / (1.5),
+   secs. 8-10): the hypothesis of Lemma BR'. The growth bound follows from Lemma 10.1, which L23 has line-checked as
+   correct.
+
+Not needed for (a2): Annals Lemma 4.4, the infinite-X reduction of Theorem R step 2, Lemma 10.5's Claim, Lap g_C <= 1
+(that remains an (a1) input), and the upper bound / equality case of Lemma 10.3.
 
 Everything above is also [cert] to c <= 1500 (and the Lap pattern against an integer odometer to c <= 600).
 
@@ -129,4 +151,4 @@ LOWER bound Lap >= 3 - k - 1[cent] at points of W (k >= 2) is needed, applied to
 Also needed: on int V of every copy V in the recursion, the ambient Lap g_C is the copy's own pattern (the sec. 9
 subodometer restriction, i.e. the k <= 1 rule), so that the lower bound for V's subtile decomposition applies at
 W-points of V. Neither the upper bound nor the exact value of Lemma 10.3 is used, and Lemma 10.2's statement is not
-used; the web value Lap = 1 enters only Theorem R step 2 (L20), unchanged by this line.
+used; on the web only Lap >= 1 enters, through the reduction of Lemma BR' (sec. 4, step 5).

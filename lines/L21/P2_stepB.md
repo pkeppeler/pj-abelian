@@ -25,7 +25,7 @@ Claims `c.doubledecomp`, `c.applytop`) and [proved] for Ford and diamond circles
 `P1_single_tiles.md` sec. 3.2-3.3. Everything is [cert] to c <= 1500 with both tile implementations
 (`p2_check.py`, sec. 4).
 
-(K1) holds iff c_4 > 0 and c_1 > 1 for the "T_1^± overlap" condition: [cited] (Q = Q_4^- is C_4's tile, empty iff C_4
+T_1^± overlap iff c_4 > 0 and c_1 > 1: [cited] (Q = Q_4^- is C_4's tile, empty iff C_4
 is a line; T_1^± are single squares at distinct positions if c_1 = 1) and [cert] (`p1_check.py`, H1).
 
 ## 1. Definitions
@@ -71,12 +71,22 @@ Induction along the recursion. The top cluster {T_C} is a chain with k = 1. Let 
 
 **Step 1 (which sub-pieces share squares).** Let S ≠ S' be sub-pieces sharing a square.
 - (a) Same copy U_m: by (K1), {S, S'} = {T_1^+(U_m), T_1^-(U_m)}.
-- (b) S of U_m only, S' of U_{m'} only, m < m': S ∩ S' ⊂ U_m ∩ U_{m'} ⊂ U_m ∩ U_{m+1} = D_m (IP if m' > m + 1, then
+- (b) No copy has both S and S' as sub-pieces; S of U_m, S' of U_{m'}, m < m': S ∩ S' ⊂ U_m ∩ U_{m'} ⊂ U_m ∩ U_{m+1} = D_m (IP if m' > m + 1, then
   K2). So S meets D_m, a sub-piece of U_m: S = D_m, or {S, D_m} = T_1^±(U_m) by (K1). Likewise S' = D_{m'-1} or
   {S', D_{m'-1}} = T_1^±(U_{m'}).
 - (c) In (b) with m' >= m + 2: also S ∩ S' ⊂ U_{m+1} ∩ U_{m+2} = D_{m+1} (IP twice, K2), so D_m ∩ D_{m+1} ≠ ∅.
   Both are sub-pieces of U_{m+1}, and distinct (D_m = T_τ^{-σ}(U_{m+1}), D_{m+1} = T_τ^σ(U_{m+1})). By (K1),
   τ = 1 and T_1^± of U_{m+1} overlap.
+
+- (d) One piece in two copies. Let a piece S be a sub-piece of U_m and of U_{m'}, m < m'. Then S ⊂ U_m ∩ U_{m'} ⊂
+  D_m (as in (b)). If S ≠ D_m, the two distinct sub-pieces S, D_m of U_m overlap, so {S, D_m} = T_1^±(U_m) by (K1).
+  Likewise S = D_{m'-1} or {S, D_{m'-1}} = T_1^±(U_{m'}).
+  - τ ∈ {2, 3}: D_m and D_{m'-1} are not T_1 pieces, so S = D_m = D_{m'-1}. The D_j sit at distinct positions
+    (D_j = D_0 + jw, w ≠ 0, by (K3)), so m' = m + 1. Hence a piece shared by two copies is a shared piece D_m, and in
+    particular a T_1 pair of one copy never shares a piece with the T_1 pair of another: the k pairs below are
+    k distinct groups of 2 distinct pieces.
+  - τ = 1: S is a T_1 piece of both copies; this is consistent with Step 2, where the T_1 pieces of all copies are
+    listed as V_0, ..., V_k, which are at distinct positions (V_l = V_0 + lw) and so are k + 1 distinct pieces.
 
 **Step 2 (the groups).** "Big" means: T_1^± of P overlap (then they overlap in every copy).
 - k = 1: only (a); one group {T_1^+, T_1^-} if big.
@@ -104,8 +114,8 @@ Induction along the recursion. The top cluster {T_C} is a chain with k = 1. Let 
 
 Remarks.
 - Non-consecutive copies do overlap (Ford staircases; L20 sec. 3.3). (IP) is the statement that controls them:
-  such overlaps lie in every intermediate copy. [cert]: 1960 non-consecutive overlapping copy pairs to c <= 200,
-  see the logs for c <= 1500, all satisfying IP.
+  such overlaps lie in every intermediate copy. [cert]: 210,668 non-consecutive overlapping copy pairs
+  to c <= 1500 (`p2_check_*_1500.log`), all satisfying IP.
 - The proof never uses the sizes of the circles beyond (K1), so it covers all six tangency orders of Annals Fig.
   `f.sixdecompositions` at once.
 - "Groups whose circle has c > 1" in Theorem R (referee 8 cosmetic item 5) is now justified: every group is one
