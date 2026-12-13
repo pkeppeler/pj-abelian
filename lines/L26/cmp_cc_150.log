@@ -1,4 +1,6 @@
      (CJ) x is an interior junction (k >= 3) or the centre (k >= 2) of some piece: True 58464
+     (SO) generic X: x is a junction/centre of a GENERIC piece X whose two-square subtile's tower splits at F: False 22848
+     (SO) generic X: x is a junction/centre of a GENERIC piece X whose two-square subtile's tower splits at F: True 35616
      F's two subtiles at x: same sign 58464
      corner configuration at a point of type: interior to a level-1 subtile (k <= 1) 53200
      corner configuration at a point of type: junction or centre of a level-0 tile 5264
@@ -55,4 +57,4 @@ occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 0, 2, (1, (1, 0
 occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 1, 1, (1, (1, 2)), (0, 2))
 occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-4, 2), 0, 2, (1, (1, 0)), (-1, 1))
 occupied corner placement ((28, (49, 20)), (9, (17, 6)), (3, 1), 2, 0, (1, (1, 0)), (0, 1))
-K = 150 time 63.6s
+K = 150 time 106.3s

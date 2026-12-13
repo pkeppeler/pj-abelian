@@ -133,10 +133,17 @@ c <= 300: `cmp_cc_300.log`, run in progress; added when it finishes.
 
 ## 5. The corner configurations carry Lap g = 0; (CC') is equivalent to an exact junction count
 
-**Proposition CJ-Lap [proved, given FD-SG (L24 LAP 8.5, proved), LAP Lemma 0, and (LE) below].** At every corner
+**Proposition CJ-Lap [proved, given FD-SG (L24 LAP 8.5, proved), LAP Lemma 0, (LE) and (SS) below].** At every corner
 configuration (F, P, x), Lap g(x) = 0, for g = g_{C0}.
 
-**(LE) [cert c <= 150: 58,464 / 58,464 (`cmp_cc.py`, `cmp_cj.py`); open].** P is L*-related to E', the sub-block of F
+**(SS) [cert c <= 150 directly (`cmp_cc.py`: 58,464 / 58,464 same label sign); to c <= 300 indirectly (`cmp_cj.py`: the FD-SG term is 1 at all 1,275,456, which FD-SG gives only at same-sign ends); L24 assigned to prove it] (R14 sec. 12 FIX).**
+Every corner configuration is a SAME-sign seam end of F: F's two sub-blocks at x carry the same label sign. This is
+load-bearing. FD-SG's term is -1 only at same-sign ends. At an opposite-sign end ε = 0 and Lap g = 1. In L23's frame
+it says the corner configurations are at E2/E4, not E1/E3.
+
+**(LE) [proved for c > 4: (P, E') is an edge-contact 9.6 pair; R14 sec. 10 sympy identities, L via the line
+(`r14_ef.py` (A)); assembly in LAP sec. 9 (L24). c = 4 is a finite cert. Also cert c <= 300: 1,275,456 / 1,275,456
+(`cmp_cj.py`)].** P is L*-related to E', the sub-block of F
 owning the square at x next to P's square. This is L23's relation table (REPORT 10.14) read against the ADJACENT
 inside square rather than the opposite one. A symbolic proof is of the same kind as the 8 pairs L23 offered.
 
@@ -146,14 +153,16 @@ inside square rather than the opposite one. A symbolic proof is of the same kind
 2. x ∈ ∂F. LAP Lemma 1 with W(C_F) gives Lap g(x) = 1 + (g - G_F)(y) = 1 - (G_F - G_P)(y).
 3. Split (G_F - G_P)(y) = (G_F - G_E')(y) + (G_E' - G_P)(y).
    - E' and P are L* (LE) and share the vertex x, so G_E' = G_P by Lemma 0. The second term is 0.
-   - E' is a subtile of F owning one of F's two squares at the same-sign seam end x, and y ∈ N(x) \ T(F). FD-SG
+   - E' is a subtile of F owning one of F's two squares at the seam end x, which is same-sign by (SS), and
+     y ∈ N(x) \ T(F). FD-SG
      (same-sign Ford seam end) gives G_E'(y) - G_F(y) = -1, so the first term is 1.
 4. So Lap g(x) = 1 - 1 = 0. ∎
 
-[cert] `cmp_cj.py 150` (log `cmp_cj_150.log`): at all 58,464 configurations, delta = (G_F - G_P)(y) = 1 and
+[cert] `cmp_cj.py 150` and `cmp_cj.py 300` (logs `cmp_cj_150.log`, `cmp_cj_300.log`): at all 58,464 (c <= 150) and all
+1,275,456 (c <= 300) configurations, delta = (G_F - G_P)(y) = 1 and
 Lap g(x) = 0. The split is (1 by FD-SG) + (0 by Lemma 0), and LAP Lemma 1's identity holds.
 
-**Theorem DF-N [proved].** Given the inputs of K2 and (M) other than (DF), JC (for LAP 8.8), and CJ-Lap: (CC') holds ⟺ the
+**Theorem DF-N [proved].** Given the inputs of K2 and (M) other than (DF), JC (for LAP 8.8), CJ-Lap and (SS): (CC') holds ⟺ the
 junction count is exact,
 
     (N1) N_{A→P}(x, y) = 1 at every junction and at the c4 = 0 centre,
@@ -163,7 +172,8 @@ with A, y and JC's piece P as in LAP 8.8. By LAP 8.7, N <= 1, so (N1) is N >= 1.
 *Proof.* Count over one period of Λ_{C0}. Call a K2 point or web point **bad** if some actual corner configuration
 sits at it, and **good** otherwise.
 1. **Good points: Lap g = 1 = P.** By R0, DIAG at a good point meets no corner configuration. Its Ford S-steps then
-   succeed (L25: 9.6D fails only at corner configurations), so K2's and (M)'s proofs produce a chain.
+   succeed. L25 CHAINS.md sec. 2.3 / `lemma96.py`, "RESULT 9.6D Ford": the 9.6D S-step fails only at the 4 Ford
+   corner configurations per Ford circle. So K2's and (M)'s proofs produce a chain.
 2. **Bad points: Lap g = 0 = P - 1**, by CJ-Lap.
 3. **Points interior to a subtile:** Lap g = P (restriction + IH).
 4. **Junctions and the c4 = 0 centre:** Lap g(x) = 1 - dev(A) = 1 - N_{A→P} and P(x) = 0 (LAP 8.8 telescoping:
@@ -186,7 +196,24 @@ sits at it, and **good** otherwise.
 **Non-circularity.**
 - CJ-Lap uses Lap only through LAP Lemma 1 at x with W(C_F) (C_F < c0), plus FD-SG and Lemma 0.
 - The counting uses the period sum, the Mass Lemma, IH, NK4 and LAP 8.8's telescoping (SG at circles < c0, FD-SG).
-- None of them uses K2(C0), W(C0) or (DF).
+- None of them uses K2(C0), W(C0) or (DF) as a statement.
+- NIT (R14): step 1 runs K2's and (M)'s PROOFS at C0, pointwise at the good points. So "never uses K2(C0)" holds for
+  their conclusions only. The proofs are run, the conclusions are not assumed.
+
+### 5.1 L21's (SO) refinement: tested
+
+L21 proposes (SO): at a same-sign Ford seam end x of an actual Ford piece F, the outside squares are owned by actual
+S-partner subtiles of F ⟺ x is a junction or centre of some **generic** piece X whose two-square subtile's tower
+splits at F. (EF) is ⟸, and (CJ) would be ⟹.
+
+[cert] `cmp_cc.py 150`, (SO) line. The "generic X" form of (CJ) **fails** at 22,848 of the 58,464 configurations.
+- At every failure, x is a k = 3 junction of a **Ford** piece X, and F lies on the tower of X's subtile owning
+  exactly F's two squares at x.
+- Allowing X generic **or Ford** covers all 58,464 (35,616 generic + 22,848 Ford).
+- So (CJ)'s direction needs Ford X, while L21 finds (EF)'s direction fails at FD X. The iff (SO) does not hold as
+  stated.
+- The common statement would be: ⟹ with X generic or Ford (cert); ⟸ with X generic only (L21).
+- Diamond X never occurs in (CJ)'s direction.
 
 ## 6. Status and what a proof of (CJ) needs
 
