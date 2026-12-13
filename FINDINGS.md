@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:37Z (L24 2c21cc7, merged 24829fb): Ford shift laws reduced to wall touching and line agreement
+
+- **Lemma A (Ford dominance)** [proved; cert 490 Ford circles q <= 40]: g_pq(x) >= p x1 x2 / q on [0,q]^2, equality on x1 in {0,q}. Induction over Lemma 4.1's blocks, corner identities in sympy.
+- **Corollary B** [proved]: periodic part psi = [g - p x1 x2/q] + x1(q - x1)/(2q^2), with l = (-1/(2q), 0) forced; min attained exactly on x1 in qZ, so minimisers on wall-parallel lines are q apart (explains nmin = q).
+- **Thm 13.1** [proved; cert 90 records x 7 beta shifts]: for every Ford or ladder side-wall record, min_Z F(0,.) - min_R E(0,.) = 1/8 for every beta_Y. So (R1') <=> the piece touches the zero wall.
+- **Thm 13.2** [proved; cert all 142 Ford-ladder zero-saddle contacts at 4800, q = 2..7]: if a Ford record and a ladder record agree along a full p-minimiser lattice line, the envelope saddle is exactly 0.
+- Not proved: that U*'s pieces do touch the wall and meet the ladder along such lines (global statements about the least solution); Ford-Ford contacts; non-Ford families.
+- Next (L24): Diamond analogue of Cor. B via Lemma 4.5; try to derive wall touching from minimality (lower by 1 on a region bounded by minimiser lines).
+- Reruns (clean copy): L24 fordwall 40, fordline 4800 IDENTICAL. L21 r1_check 600 IDENTICAL (with jc_t7canon, jc_t7all, r1_check 300, ustring_depth 300 earlier). L23 annals_succ 600, annals_rho 600 --mirror IDENTICAL.
+
 ## 2026-12-13 20:35Z (L23 b81cf1a + 2e7695e, merged a7f2d16): (R2) successor matcher done; mirror-order scope gap in 7.3
 
 - **Matcher** [cert to 600]: frame map = translation by -t_X (no rotation); rho uniqueness per face fixes face and lattice shift; members checked piece by piece, one-to-one. 5040 rows: 2496 matched uniquely (0 ambiguous / no-match / non-bijective), 1776 Ford/Diamond terminal (R-partners recorded), 768 with a unit-parent Q (outside P4's scope). Self-test 210/210 per face, both orientations. Member depth 0 or 1 per step (T5 refines X; T4 refines X and its same-circle neighbour), matching L21 2.33. This is the canonical (R2) certificate at 600 except the 768 unit-parent rows.
