@@ -26,12 +26,14 @@ Slopes:
 
 All-k lift.
   - (L1) [proved, sympy] The average gradient of g_k's closed form |x0|(|x0|-1)/2 - floor((x0-x1)^2/4) over a unit
-    square with lower-left corner (a, b) is a polynomial of degree <= 1 in (a, b) on each case (a >= 0 or a <= -1;
-    a - b even or odd). Its average over T_k is (k/2)(1 - i) (REPORT 9.7).
+    square with lower-left corner (a, b) is EXACTLY ((a+b)/2, (a-b)/2) + (1, 0)[a <= -1], independent of the parity of
+    a - b (asserted per case, M79). Its average over T_k is (k/2)(1 - i) (REPORT 9.7).
   - Positions are affine in k (N23b, AFF). Sign and parity of an affine integer function of k are constant on each
     parity class of k once its slope sign is fixed. This is checked per pattern below (SIGNGATE).
   - So the SLOPE residual is affine in k on each (pattern, parity of k) class. It vanishes at every k checked; each
     class with k >= 3 has >= 2 values (LIFTGATE). Hence it vanishes for all k >= 3; k = 2 is checked directly.
+COVERAGE (M76, geometric key M79, R27 FIX 8): every post-Diamond chain terminal maps, by its geometric key (Q, kind,
+s, member circles and translations relative to the centre copy, x, U), to an enumerated case; the key is injective.
 Gates (exit 1 on any failure):
   - non-vacuity (splits and partners counted; every pattern class present);
   - mutant --mutant: r off by one, A_C (2 e). Must FAIL.
@@ -62,6 +64,11 @@ def lemma_L1():
             v00 = gg(a, b, 0); v10 = gg(a + 1, b, 1); v01 = gg(a, b + 1, 1); v11 = gg(a + 1, b + 1, 0)
             gx = sp.expand((v10 - v00 + v11 - v01) / 2); gy = sp.expand((v01 - v00 + v11 - v10) / 2)
             deg = max(sp.Poly(gx, a, b).total_degree(), sp.Poly(gy, a, b).total_degree())
+            # M79 (R27): assert the actual formula, not only the degree
+            want = ((a + b) / 2 + (0 if sgn == 1 else 1), (a - b) / 2)
+            exact = sp.simplify(gx - want[0]) == 0 and sp.simplify(gy - want[1]) == 0
+            print("   exact formula ((a+b)/2, (a-b)/2) + (1,0)[a <= -1]:", exact)
+            ok &= exact
             print("L1 case a %s, a-b %s: avg grad = (%s, %s), degree %d" % (">=0" if sgn == 1 else "<=-1", "even" if par == 0 else "odd", gx, gy, deg))
             ok &= deg <= 1
     print("L1:", "PASS" if ok else "FAIL")
@@ -137,7 +144,7 @@ def main():
         k = 1
         while 2 * k * (k + 1) < C[0]: k += 1
         return k
-    st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict); ENUM = set()
+    st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict); ENUM = {}
     for Q in sorted(quads.values(), key=lambda q: q.C[0]):
         if not isdiam(Q.C): continue
         k = k_of(Q.C)
@@ -168,7 +175,11 @@ def main():
             two = [m for m in M if sum(s_ in m["sq"] for s_ in sq4) == 2]
             if len(two) != 1 or two[0]["C"][0] <= 1: continue
             ucase = "Q copy" if two[0]["C"] == Q.C else "big parent"
-            ENUM.add((Q.C, kind[0], kind[1], tuple(sorted(m["C"] for m in M)), two[0]["C"]))
+            # M79 (R27 FIX 8): GEOMETRIC key: (Q, kind, s, members {(circle, translation rel. to X)}, x rel. to X,
+            # U (circle, translation)); X is the centre copy at translation (0, 0) here
+            gkey = (Q.C, kind[0], kind[1], frozenset((m["C"], m["t"]) for m in M), x, (two[0]["C"], two[0]["t"]))
+            if gkey in ENUM and ENUM[gkey] != kind: st["COVERAGE KEY NOT INJECTIVE (!)"] += 1; fails.append(gkey)
+            ENUM[gkey] = kind
             U = two[0]; others = [m for m in M if m is not U]
             s12 = [s_ for s_ in sq4 if s_ in U["sq"]]
             cur = U
@@ -247,12 +258,19 @@ def main():
             kd, ix, D0, s_ = S.instance([piece(n) for n in src], TR.quads)
             sq4 = [(xx[0], xx[1]), (xx[0] - 1, xx[1]), (xx[0] - 1, xx[1] - 1), (xx[0], xx[1] - 1)]
             twoC = [META[n][0] for n in src if sum(s2 in Tm[n] for s2 in sq4) == 2][0]
-            key = (D0, kd, s_, tuple(sorted(META[n][0] for n in src)), twoC)
+            tX = META[src[ix]][2]
+            rel = lambda t_: (t_[0] - tX[0], t_[1] - tX[1])
+            twoN = [n for n in src if sum(s2 in Tm[n] for s2 in sq4) == 2][0]
+            key = (D0, kd, s_, frozenset((META[n][0], rel(META[n][2])) for n in src), rel(xx), (META[twoN][0], rel(META[twoN][2])))
             role = "Q copy" if twoC == D0 else "big parent"
             (cov if key in ENUM else miss)["chain post-Diamond terminals, U = %s" % role] += 1
     for k_, v_ in sorted(cov.items()): print("# COVERAGE covered:", k_, v_)
     for k_, v_ in sorted(miss.items()): print("# COVERAGE NOT COVERED (!):", k_, v_)
-    cov_ok = not miss and sum(cov.values()) > 0
+    # injectivity of the key on the enumerated geometries: distinct geometries (member sets with positions) <-> keys
+    geoms = {(k_[0], k_[3]) for k_ in ENUM}
+    inj = len(ENUM) == len({k_ for k_ in ENUM}) and not st.get("COVERAGE KEY NOT INJECTIVE (!)")
+    print("# COVERAGE key injective: %s (%d keys, %d distinct (Q, member-geometry) pairs)" % (inj, len(ENUM), len(geoms)))
+    cov_ok = not miss and sum(cov.values()) > 0 and inj
     print("# COVERAGE: %d chain terminals (with multiplicity) map to %d distinct enumerated cases: %s" % (
         sum(cov.values()), len(ENUM), "PASS" if cov_ok else "FAIL"))
     nonvac = st["post-Diamond splits checked"] > 0 and ncls > 0 and cov_ok

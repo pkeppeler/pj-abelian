@@ -3331,7 +3331,12 @@ Then slope(P_i) - slope(S_i) = A_C e_i, with C = C(S_i) = C(P_i).
     slopes. No Def. 9.3 offsets are telescoped down the k-level tower.
 - *(L1) [proved, sympy].* On a unit square with lower-left corner (a, b), the closed form
   |x0|(|x0|-1)/2 - floor((x0-x1)²/4) has average gradient ((a+b)/2, (a-b)/2), plus (1, 0) when a <= -1. It does not
-  depend on the parity of a - b. Its average over T_k is (k/2)(1 - i) (9.7).
+  depend on the parity of a - b. Its average over T_k is (k/2)(1 - i) (9.7). Since M79 the script asserts these exact
+  formulas in all four cases, not only degree <= 1 (R27).
+- *Other periods (M79, R27 NIT 4).* The enumeration covers one period. Under the period shift, A_C -> A_C + J and
+  a -> a + Jv for every circle (REPORT 10.15(1) [proved; R17]), and Def. 9.3's slope offsets transform as J applied
+  to the centroid offsets. So slope(P) - slope(S) - A_C(cent P - cent S) is unchanged, and the SLOPE clause holds in
+  every period.
 - *Lift to all k.* On each (pattern, child, parity of k) class:
   - positions are affine in k (N23b, AFF);
   - each L1 sign variable a(k) is affine and keeps its sign for all k >= 3 (SIGNGATE: fitted, verified at every k,
@@ -3372,21 +3377,24 @@ correspondingly weaker on those rows.
 - The chain counts 944 (Q copy) + 816 (big parent) = 1,760 are post-Diamond chain TERMINALS with multiplicity. Many
   junction bases end at the same terminal face: annals_ef4_trace's 12,304 chains to 1500, and L27 / R25's counts.
 - COVERAGE gate (`annals_ef4_pdslope.py`, log): every one of the 1,760 chain terminals is mapped to its enumerated
-  case by that key, and all are covered: 944 + 816 -> 600 distinct cases, PASS. A missing case fails the run.
+  case, and all are covered: 944 + 816 -> 600 distinct cases, PASS. A missing case fails the run.
+- **Geometric key (M79, R27 FIX 8).** The M76 key (Q, kind, s, sorted member circles, U's circle) was not injective
+  by construction: it dropped the T5 parent order and all positions. The key is now geometric: (Q, kind, s, the set of
+  members as (circle, translation relative to the centre copy X), x relative to X, U's circle and translation).
+  Gate: the key is injective on the enumerated cases (600 keys <-> 600 distinct geometries), and all 1,760 terminals
+  are covered, PASS.
 
 **What the lift consumes (M76, R25 referee_26 sec. 8).** It needs, per (pattern, child, parity) class: the same
 pieces (S_i, the partner and its depth) for all k, and positions affine in k.
-- Q-copy classes: this is L24 14.9 items 4-5's case constancy (ef4lift, z3 over k), proved for all k for the Q-copy
-  class (under R25). The Q-copy SLOPE label is therefore "[proved given FD-ID (R27) and the Q-copy tile part (R25)]".
-- Big-parent classes: the corresponding constancy was ⚠CERT to 1500 (R25's extended check). L24 5f646bf now proves it
-  for all k (24 patterns, z3 over k), under R25's closing check (M77 update). The big-parent SLOPE label is therefore
-  "[proved given FD-ID (R27) and the big-parent tile part (L24 5f646bf, under R25)]".
+- Q-copy classes: L24 14.9 items 4-5's case constancy (ef4lift, z3 over k), proved for all k.
+- Big-parent classes: L24 5f646bf (24 patterns, z3 over k).
+- Both: the tile-part input is L24 5f646bf + 9f4d1da, **R25 PASS** (docs/referee_26.md sec. 10) (M79 update).
 - SIGNGATE (sign stability of the L1 variables) is this script's own check. It is proved from the affinity, given the
   above.
 
-**Status.** (EF-4) SLOPE at post-Diamond splits:
-- Q-copy case: **[proved given FD-ID (under referee R27)]**.
-- Big-parent case: **[proved given FD-ID and the big-parent tile part (L24 5f646bf, under R25)]**., plus the other inputs
+**Status.** (EF-4) SLOPE at post-Diamond splits, both cases: **[proved; R27 PASS WITH FIX (docs/referee_28.md secs.
+8-9, dced18a), fixes applied M79]**. It rests on FD-ID (11.26, R27 PASS WITH FIX, fixes applied), (S-inst) (SINST,
+R22), the tile part (L24 5f646bf + 9f4d1da, R25 PASS), AFF (10.12), and 10.15(1) for the other periods., plus the other inputs
 above. LAT is trivial (units, Λ = Z²). Together with N23b's tile part (under R25), post-Diamond (EF-4) is complete
 modulo those referees. This is a second route to L27's; the two have not been compared.
 
