@@ -1,0 +1,4 @@
+U: 624 directions, unique simple string in all: True
+S81: 2534 non-adjacent unimodular instances; Annals' form fails in 2172 (smallest (1, (-1, 1), (0, -1))); corrected form (M on the string) holds in all 362; ADJ: 42 adjacent instances
+failures: 0 []
+RESULT PASS

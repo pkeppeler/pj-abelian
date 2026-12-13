@@ -1,0 +1,4 @@
+forms: 132  K* (largest k of an arrangement vertex over the 8 runs): 4
+KSIG = 60 >= K* + 4 = 8: True
+signature sets at k and k - 4 agree for 9 <= k <= 17: True
+RESULT PASS: the signature lists of annals_diamond_sym.py 60 are complete for all k

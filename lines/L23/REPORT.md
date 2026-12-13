@@ -675,6 +675,82 @@ statement about one lattice, independent of the circles.
     the signature list is [cert] to k = 60), and the interior formula (DIAMOND.md);
   - [cert]: the diamond k-rule equality, to k = 100.
 
+## 10. M7: closing the residue (signature stability, diamond k-rule, S81, equivariance)
+
+### 10.1 Diamond signature stability [proved] (`annals_diamond_stab.py 60`, log `annals_diamond_stab.log`)
+- A boundary or overlap signature is determined by:
+  - the parities of (x1, k);
+  - the sign vector of a finite list F of 132 affine forms in (x1, x2, k). These are membership in T_k and T_k' for
+    x, for each neighbour x + d, and for each n - v and x + v (v one of the six generators/inverses, affine in k),
+    and the signs of the first coordinates.
+- The generator choice is a function of the membership bits, since candidates are tried in a fixed order.
+- On each of the 8 boundary runs (x1 = sx j, x2 - k = sy(k + s - j)) and the 4 axis points, every form is affine in
+  (j, k). All lines are a j + b k + c = 0 with integer coefficients and |a| <= 2.
+- K* = the largest k at a vertex of these arrangements (pairwise intersections, axis roots) = **4**.
+- For k > K* the slice order is fixed, so the set of (sign vector, parities) at level k depends only on k mod 4.
+- Every signature therefore occurs at some k <= K* + 4 = 8. The enumeration in `annals_diamond_sym.py` runs to
+  k = 60, so its list is complete.
+- With the per-signature identities (sec. 9.7), **Lemma 4.6's boundary clause and Lemma 4.5 hold for every k**.
+- Periodicity re-checked numerically for 9 <= k <= 17.
+- Note on Lemma 4.5's overlap families: there x1 is affine in k, fitted from samples. By the same arrangement
+  argument the family is one line for k > K*, so two samples beyond K* determine it and the rest confirm it.
+
+### 10.2 Diamond k-rule for all k [proved] (`annals_diamond_krule2.py`, log `annals_diamond_krule2.log`)
+- Both sides depend only on the combo:
+  - the set of the six piece boundaries containing x;
+  - [x1 = 0];
+  - [x = (0,k)];
+  - the parity of x1 + x2.
+- The combo is decided by 38 affine forms in (x1, x2, k) and parities.
+- The critical k (triple intersections of the planes {f = 0}, coincidences of parallel lines) are all <= K* = 5.
+- So every combo occurs by k = K* + 8 = 13. Exactly four combos occur (k = 2 and k = 4 points, and the centre at
+  k = 2), and on each the formula equals 3 - k - 1[cent].
+
+### 10.3 S81: Annals' argument is wrong as stated; corrected form [cert], instances [cert] (`s81_check.py`, `annals_s81_inst.py`)
+**Annals' Pick argument is invalid.** Lemma 8.1's proof says the concatenation "fails only if the triangle
+cent(T_i^-), cent(R_i^-), cent(R_i^+) contains another tile centre", and Pick rules that out. That is false in
+general.
+- Counterexample, in the standard triangular lattice (edges +-(1,0), +-(0,1), +-(1,1), the normal form of every
+  touching graph under an orientation-preserving linear map): A = (0,0), B = (-1,1), M = (0,-1).
+  - A and B are not adjacent; M is strictly left; the triangle AMB has area det/2.
+  - string(A,B) = (A, (-1,0), B), while the concatenation is (A, (0,-1), (-1,-1), (-1,0), B).
+- `s81_check.py 12 3`: 2,172 of 2,534 non-adjacent unimodular instances fail the triangle-only form.
+
+**Corrected S81 (S81c).** If A and B are not adjacent, M is strictly left of AB, the triangle AMB has area det/2,
+**and M lies on string(A,B)**, then string(A,B) = string(A,M) + string(M,B).
+- [cert]: all 362 instances with B - A <= 12, plus uniqueness of simple strings for all 624 directions. Strings
+  must be taken simple: Annals' "unique" can only mean that.
+- Not proved in general. I found no short argument; the face-sequence description of Lemma 8.2's proof is the route.
+
+**What Lemma 8.1 needs: the instances [cert].** For every circle C0 with c0 <= 1500 and every parent C_i with c_i > 1
+(9,742 instances), in the coordinates of the C_i tiling:
+- T_i^- lies on the string from R_i^- to R_i^+;
+- that string is the concatenation of R_i^- -> T_i^- and T_i^- -> R_i^+.
+
+Strings have length up to 22. So Lemma 8.1's conclusion holds in every instance to 1500, but the published proof
+does not show it, and a general proof needs "T_i^- lies on the string" from the geometry of the Def. 7.1 offsets.
+Status: **[cert] only; a genuine gap in Annals' proof of Lemma 8.1** (not just a missing hypothesis), so S81
+remains open for general c.
+
+### 10.4 Equivariance of Def. 9.3 under the sec. 5 rotation (FD orientations): sketch [proved], plus [cert]
+- rho: (c, z) -> (c, -z) preserves tangency and clockwise order, so proper quadruples map to proper quadruples.
+- Lemma 5.1(d) gives v' = +-i v and a' = +-i a, with the same sign for v and a.
+- The successor rules and Lemma 5.1(b) are C-linear in v and in a separately. So the image quadruple's data are
+  (eps i v, eps i a) throughout, with one sign eps per tree, which is harmless.
+- Def. 7.1/9.3 offsets +-(v - i v)/2 and +-(a + i a)/2 then scale by eps i. So T_{rho C} = i T_C (rotation by 90
+  degrees), and h_{rho C} = h_C o R^{-1} with R the rotation, whose slope rotates by i.
+- Unit base: (1, 1 + 2z) -> (1, 1 + 2z') with z' = -1 - z, and Im z' = -Im z, which is the mixed difference of the
+  rotated unit odometer. Lines go to lines.
+- rho maps B_0 to B_{-1}; the shift (c,z) -> (c, z + 2c) maps back and adds the harmonic h_w (sec. 5, checked).
+- **Not written:** that the forest of B_{-1} is the image of B_0's with the same base data up to sign. The base
+  quadruple maps to a parent rotation of a semi-proper quadruple, and Annals' base data are themselves misprinted
+  (sec. 2).
+- The orientation-reversing symmetry (c, z) -> (c, conj z) does not preserve "clockwise". Annals uses it only to
+  normalise labels.
+- [cert]: every Ford/diamond circle of B_0 to c = 1500 has the pattern of a sec. 4 odometer up to the identity or a
+  90-degree rotation (`annals_fd.py`, SYM).
+
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -714,6 +790,10 @@ statement about one lattice, independent of the circles.
 | `annals_diamondid_sym.py`, log | diamond sec. 4 = Def. 9.3, symbolic | seconds |
 | `annals_diamond_krule.py K`, `annals_diamond_krule_100.log` | diamond: Lemma 4.6 formula = Lemma 10.3 k-rule | 100: seconds |
 | `annals_s81.py K`, `annals_s81_1500.log` | S81's hypothesis: string endpoints never adjacent | 1500: 10 s |
+| `annals_diamond_stab.py K`, log | completeness of the diamond signatures (arrangement bound K* = 4) | seconds |
+| `annals_diamond_krule2.py`, log | diamond k-rule for all k (K* = 5) | seconds |
+| `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
+| `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `annals_96sym.py tile4.tikz`, `annals_96sym.log` | Lemma 9.6's hand check, symbolic (all c) | seconds |
 | `annals_strings_sym.py`, `annals_strings_sym.log` | Lemma 8.1 offsets (sign typo), Lemma 9.7 decomposition for i = 1, 2, 3, symbolic | seconds |
 | `annals_t1x.py K`, `annals_t1x_1500.log` | T0 \ (T_1^+- \ Q) is a disc (overlapping-index T1, used by L21 R2_upper) | 1500: 1 min |
