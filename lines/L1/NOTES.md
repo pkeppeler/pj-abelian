@@ -5,7 +5,7 @@
 **Verified identities** (quarter burning test on Lap(integer U0); solver validated cell for cell vs fastid/brute
 on 12 sizes of every parity combination and vs the stored 2400x3600, 4800x7200): H = round(1.5 W) at
 W = 3001, 3600, 4201, 4800, 4801, 4802, 4803, 4804, 5000, 5401, 6000, 6601, 7801, 8400, 9001, 9600, 10800,
-12000, 13200, 14400, 16800 (19200 running), plus 4800 x {6528, 6536, 6540} (pinch). With the stored ones:
+12000, 13200, 14400, 16800 (19200 NOT obtained, see below), plus 4800 x {6528, 6536, 6540} (pinch). With the stored ones:
 34 widths 300..16800 at H/W = 1.5. Quarter identities in data/ (all < 1 MB), measurements in results/,
 table.md / pulls.md / fits.txt.
 
@@ -26,6 +26,13 @@ error = OLS se from residual scatter, "spread" = over minimum width 840/2000/300
   [-0.12, +0.93] for the model at all 34 widths; for the alternative it drifts to -0.9 / -1.1 at 14400 / 13200.
 * **Verdict: the measurements support the constant-tau baseline (ratio 1.362794, beta 0.188939) and exclude
   the L2 tau_X alternative and the brief's 1.36294. Measured ratio 1.36280 +- 0.00006.**
+
+**W = 19200: not obtained.** Seeded from 14400. The first try at margin 6900 (0.36 W) overshot the burning test
+after 3.2 h CPU (8.5e11 topplings, odometer mean 6158, max 16102). The automatic retry at margin 9660 ran about
+4.5 h, then the container restarted and the process was lost (qid has no checkpointing). The run fits in memory:
+2.7 GB qid + 0.6 GB python. A restart needs roughly 5-6 h uninterrupted; use margin >= 9660 directly.
+The model-vs-alternative test (13084 vs 13085) is therefore still open at 19200. The verdict above rests on
+3000..16800.
 
 **Caveats.**
 * beta and the cap are quantised: every exact P0/Y0 contact sits at half-integer lattice coordinates, and
@@ -162,3 +169,11 @@ domain on Lap(integer U0) (see qid.c), which by symmetry is the full burning tes
   the floor window [1.3627976, 1.3628655] is withdrawn as a bound.
 * beta at fixed W (4800..4804): offsets vs the model (cells) 0.60, 1.79, 0.98, 1.16, 0.35; 4804 has no
   exact contact (min gap 40 lattice). Lattice scatter of beta*L at fixed W: ~0.5 cells rms, range 1.4.
+
+## 9. W = 19200 attempt (failed, not a result)
+
+* `run.py 19200 28800 data/w14400_h21600.q.2bit.xz 14400 21600 --margin 6900 --save`: 19200x28800 (quarter 9600x14400).
+  21.5M negative start cells, 851208081375 topplings, odometer mean 6157.5, max 16102, cpu 11478 s; burning test FAIL (overshoot).
+* The auto-retry at margin 9660 started 19:39 UTC. The container restarted before 00:11 UTC and the run was lost. No identity
+  was saved, and no cap or beta is measured.
+* Margin needed at 16800 (from 14400) was within 0.30 W; at 19200 (ratio 1.33 step from 14400) 0.36 W was not enough.
