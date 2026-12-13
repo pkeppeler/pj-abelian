@@ -1,0 +1,6 @@
+18 component of {F < U*+1} through the record reaches sink sides ['left X=0', 'right', 'bottom']; off-wall sink cell with F <= 0: True
+50 component of {F < U*+1} through the record reaches sink sides ['left X=0', 'right', 'top Y=0', 'bottom']; off-wall sink cell with F <= 0: True
+1 component of {F < U*+1} through the record reaches sink sides ['left X=0', 'right']; off-wall sink cell with F <= 0: True
+16 component of {F < U*+1} through the record reaches sink sides ['left X=0', 'top Y=0']; off-wall sink cell with F <= 0: True
+6 component of {F < U*+1} through the record reaches sink sides ['left X=0']; off-wall sink cell with F <= 0: False
+examples: [(0, ['2', '1', '0']), (1, ['2', '0', '0']), (4, ['2', '1/4', '-1/2'])]

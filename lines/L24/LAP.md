@@ -1505,6 +1505,30 @@ integer function with Lap U <= 3.
   region choice and no web analysis.
 - **Item 2 (deficit at the wall) and Ford-Ford contacts:** not done in this pass.
 
+**13.7 The channel condition is FALSE as stated [cert, `wallchannel.py`, log `wallchannel_4800.log`].**
+- Method: full 7200 × 4800 grid at W = 4800, with U* from L1's verified identity (L29 `common29.load_identity`, exact).
+  For each of the 91 wall records I took the component of {F < U* + 1} through the record's owned cells.
+- 85 of 91 components reach another side of the sink at a sink cell with F <= 0:
+  - right and bottom sides: 18;
+  - all four sides: 50;
+  - right side only: 1;
+  - top side: 16.
+
+  Examples: record 0, A = (2, 1, 0), a ladder piece; record 4, A = (2, 1/4, -1/2), Ford q = 2.
+- In only 6 records does the component stay at the record's own wall. For those, Theorem 13.3 proves wall touching at
+  this width.
+- Reason: F is a global quadratic, and away from its domain it falls below U* + 1 on large connected regions. So
+  {F < U* + 1} is not local, and Theorem 13.3's reduction is too weak as a global statement.
+- **What would be needed.** A domain-restricted version: lower only inside a set B containing the record, with
+  F - 1 >= U* on B's boundary off the wall. The minimal such B is exactly the component above, so for 85/91 records
+  no B works with F alone.
+
+  A proof must use several pieces at once (lower the record and adjust its neighbours), or the domain structure of
+  L29's system. In L29, k_v = max over D_v of (U* - F_v) makes F_v touch U* inside its domain. That is a different
+  touching from touching the sink.
+- Status: (R1') ⟺ wall touching (Thm 13.1, proved). Wall touching: [cert] (13.5, 91/91). A proof is open, and the
+  single-function minimality route is refuted by the data above.
+
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
   line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are
