@@ -27,23 +27,30 @@ lemma (Annals 10.3) that are certified by computer but not yet proved:
   states to curvature 600);
 - (R2), that each three-tile junction has a successor of the same shape one level down, including its Ford-tile
   end case (EF-4): certified by an exact piece-by-piece matcher in every case to curvature 600 (3264 matched,
-  1776 Ford and Diamond end cases), using for about half the circles the relabelling described below;
-- the entry step at Diamond tiles, certified 288/288 to curvature 600 and now proved for three of its five
-  families (one of them using a certified table of witnesses);
+  1776 Ford and Diamond end cases), using for about half the circles the relabelling described below. It is now
+  proved, and refereed, for two of the three junction types (2576 of 6560 cases to curvature 600). For the third
+  type (3400 cases) it is proved given one statement certified on all of them, not yet refereed. The Ford and
+  Diamond end case is certified (1984 cases to curvature 600) and is being proved;
+- the entry step at Diamond tiles, certified 288/288 to curvature 600 and now written as a proof for all five
+  families. Three are refereed (one uses a certified table of witnesses). The other two, including a chain
+  argument that reaches every depth, await a referee and use one certified table of face transitions that is
+  being proved;
 - the base cases of this 10.3 induction, at Ford tiles, Diamond tiles and the centre, certified (the Ford case to
-  curvature 600). These are separate from the base cases of the 7.3 tiling re-proof below.
+  curvature 600). The centre case is proved. At Ford tiles, the case where the other circle tangent to the three
+  parents is a line (c4 = 0) is proved; the case c4 > 0 is reduced, by a refereed argument, to a statement about
+  the sides of a single tile, certified to curvature 600. These are separate from the base cases of the 7.3 tiling re-proof below.
 
 The items listed here earlier ((N1), the generic half of (EF), (W2), (PA_1)) are now proved or follow from these
 four. The re-proof of the published tiling lemma it uses (Annals 7.3, with Lemma 6.1) is written: Lemma 6.1 in
-the edge form the argument needs, and clause T6 inside the joint induction, modulo the base cases at Ford and Diamond tiles
-(certified to curvature 1500; see below: the paper does not prove them). A referee session found a circular step in it: our proof of the
+the edge form the argument needs, and clause T6 inside the joint induction, together with the base cases at Ford and
+Diamond tiles, which the paper does not prove (see below). A referee session found a circular step in it: our proof of the
 paper's Claim 7.9 used clause T1 at the same level, which only comes out of Lemma 6.1, whose hypotheses use
 Claim 7.9. The fix proves 7.9 from the induction hypothesis alone, through one local statement about two tiles
 sharing an edge next to a third. That statement is now proved symbolically in all six orders in which the parent
 circles can touch (and certified on all 732 relevant circles to curvature 600). A referee has passed both the reduction of
 7.9 to that statement, finding no new circular step, and the statement's proof, with small write-up fixes that change
 no conclusion. So the re-proof of Lemma 7.3 now stands modulo the base cases at Ford and Diamond tiles, which the
-local statement also uses. A referee read the paper's sec. 4 against what the proof needs there: it proves the
+local statement also uses; those base cases are now proved too (below). A referee read the paper's sec. 4 against what the proof needs there: it proves the
 odometer statements at these circles but none of the tile statements (tiling, touching pieces, the decomposition
 clauses) that the proof of 7.3 says were already addressed. These are elementary but have to be proved. We are
 proving them as finite symbolic tables: at Ford tiles over exact ranges of the parent ratio, the clauses T1 to T6 and
@@ -52,9 +59,11 @@ not claimed, T1 to T5 and the tiling for every size, by a stretching lemma that 
 are written, and a referee has passed both with write-up fixes. At Diamond tiles the stretching lemma is true but
 its written argument had a wrong step; the referee supplied a correct one, which needs exactly the gap the lemma
 assumes. At Ford tiles the checks must also cover mirror-image frames; our latest version runs them, and the referee
-has confirmed that this is enough. The Diamond table uses the paper's Lemma 9.7, which we cite and which is now with a
-referee. The last step, that the tile layout is the same in the rotated and shifted orientations, is written as a
-symbolic check over four frame classes and is also with a referee.
+has confirmed that this is enough. The Diamond table uses the paper's Lemma 9.7; a referee has passed our proof of
+it, with write-up fixes, now applied. The last step, that the tile layout is the same in the rotated and shifted
+orientations, is proved for every Ford circle as symbolic identities over four frame classes. A second referee
+proved the signed form of these identities, which the first version could not distinguish from a sign swap, and
+the fixes are applied. With that, the Ford table is proved for all sizes, not only certified to curvature 1500.
 At Ford tiles clause T6 holds in the edge sense the proof uses; four pieces do meet at single corner points there. The write-up gaps in clauses T1 and T2 are
 now closed. About half the circles have their parents in the other curvature order. The paper reduces these to the first
 order by a reflection. A referee session has shown that this works: the reflection carries each tile's whole
@@ -140,9 +149,9 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L18 | Does each sub-patch's integer data follow from the two cusps it touches? No: exactly one free integer per sub-patch is left (the candidates lie on a line); kink geometry is fixed by the sub-patch formulas | closed |
 | L14 | Seeded solver at larger sizes; 28800 × 43200 running (predicted cap 19625) | running |
 | L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
-| L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (W2) at generic levels (L27), (PA_1) and the unit-circle step (two independent proofs, L23 and L27), the Ford continuation (L24 Lemma 10.5), and (N1) from the induction (P). The open part is one clause (T7) of the induction, consolidated by L21 into four certified statements: (R1), (R2) with its Ford end case (EF-4), the Diamond entry step (three of five families proved: DDU, DFU, and DUg given a certified witness table), and the base cases. Owners: (R1) L24, (R2) L23, Diamond entry L27, base cases L21. (P) certified to curvature 1500 | running |
+| L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (W2) at generic levels (L27), (PA_1) and the unit-circle step (two independent proofs, L23 and L27), the Ford continuation (L24 Lemma 10.5), and (N1) from the induction (P). The open part is one clause (T7) of the induction, consolidated by L21 into four certified statements: (R1), (R2) with its Ford end case (EF-4), the Diamond entry step (all five families written; DDU, DFU and DUg refereed, DUg given a certified witness table; DDg and Dgg await a referee, Dgg given one certified transition table), and the base cases. Owners: (R1) L24, (R2) L23, Diamond entry L27, base cases L21. (P) certified to curvature 1500 | running |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what; its issues log drove the corrections on this page | running |
-| L23 | Line-by-line check of the Annals paper. Re-proof of its tiling lemma 7.3 written (Lemma 6.1 in edge form, T1/T2 gaps closed, T6), modulo the Ford/Diamond base cases, which the paper does not prove (certified to 1500; Ford T1 to T6 and Diamond T1 to T5, with the tilings, written as finite tables and refereed: pass with write-up fixes). Exact successor matcher for (R2) done (2496/2496 to 600). The circular step at Claim 7.9 found by the referee is fixed: 7.9 now follows from the induction hypothesis through one local statement, proved in all six tangency orders; reduction and proof both refereed (small write-up fixes pending). The layout in rotated and shifted orientations is written (with a referee). Now: (R2) for all circles | running |
+| L23 | Line-by-line check of the Annals paper. Re-proof of its tiling lemma 7.3 written (Lemma 6.1 in edge form, T1/T2 gaps closed, T6), with the Ford/Diamond base cases, which the paper does not prove (Ford T1 to T6 and Diamond T1 to T5, with the tilings, proved for all sizes and refereed: pass with write-up fixes). Exact successor matcher for (R2) done (2496/2496 to 600). The circular step at Claim 7.9 found by the referee is fixed: 7.9 now follows from the induction hypothesis through one local statement, proved in all six tangency orders; reduction and proof both refereed (small write-up fixes pending). The layout in rotated and shifted orientations is proved for all Ford circles (refereed). (R2) proved for two of three junction types (refereed); a retracted classifier bug is logged. Now: the Ford/Diamond end case (EF-4) | running |
 | L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated | running |
 | R14, R16, R17 | Referees. R14 passed our re-proofs of lemmas 8.1 and 9.6, the diamond-corner clause of the 10.3 re-proof, and most of the 7.3 package, finding one circular step at Claim 7.9. R16 passed the T1/T2 closures with small fixes, showed the paper's reflection argument for the other parent order is valid, and passed the 7.9 fix (the reduction and the local statement's proof). It found that the paper's sec. 4 does not prove the tile statements used at Ford and Diamond tiles, and now referees our Ford table. R17 referees L23's unit-circle induction (REPORT 10.15) | running |
 | Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
@@ -202,8 +211,9 @@ Smaller items: conventions, likely misprints and degenerate cases.
   passed with write-up fixes.
 - **Lemma 7.3, clause T6 at Ford circles**: read with "intersects" meaning sharing a point, as the paper's
   definitions give, the first clause does not hold at Ford circles with q2 ≥ 2, which its hypothesis covers. It
-  fails at exactly four single corner points, in all 752 such circles to curvature 1500. Read as sharing an edge,
-  it holds there. A line-by-line audit of every use, in the paper's proofs and in ours, found none that needs the
+  fails at exactly four single corner points: in all 752 such circles to curvature 1500, and, by a referee's
+  argument (the failure does not change within the exact parameter cells), at every such circle. Read as sharing
+  an edge, it holds there, for every size. A line-by-line audit of every use, in the paper's proofs and in ours, found none that needs the
   point reading at these circles.
 
 The upper half of the result, ratio ≤ 1.3627941, needs one direction of the Laplacian rule; the lower half
@@ -422,12 +432,12 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 ## What is still open
 
-* **Four certified statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level, (R2) with
-  its Ford end case, the Diamond entry step (three of five families proved), the base cases of that induction (the
-  Ford case reduced to one direction statement). In the re-proof of Annals Lemma 7.3: the base cases at Ford and Diamond tiles, which the
-  paper does not prove (certified to curvature 1500; both tables refereed, passing with write-up fixes; still with a
-  referee: the paper's Lemma 9.7, which the Diamond table cites, and the layout in rotated and shifted orientations),
-  plus small write-up fixes.
+* **Four certified statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level; (R2), now
+  open only at its Ford and Diamond end case, plus one certified statement for the third junction type; the Diamond
+  entry step (written for all five families, two awaiting a referee, one certified transition table); the base case
+  at Ford tiles with c4 > 0 (reduced to a statement about one tile's sides). The re-proof of
+  Annals Lemma 7.3, including its Ford and Diamond base cases, is written and refereed; small write-up fixes are
+  being applied.
 * **Moving the rest into Lean.** The seam-side certificates need a verified polynomial checker inside Lean
   (line L8). The topological assembly needs a Jordan curve theorem.
 * **Exact finite-size structure** (lines L28-L31, L14, L16, L18): c(W) for every W, a window theorem, the exact
