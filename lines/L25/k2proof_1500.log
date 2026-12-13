@@ -1,0 +1,23 @@
+   K2 points 135032
+   O S diff-circle 8312
+   O T6-pair available 8312
+   O4 pieces at x = 2 8312
+   ONE 59464
+   P 19856
+   S 47400
+   circles 3076
+   DIAG R-step decomposes diamond 152
+   DIAG R-step decomposes ford 7240
+   DIAG R-step decomposes gen 12464
+   DIAG S-step decomposes diamond (owns 2, partner 1) 1054
+   DIAG S-step decomposes ford (owns 2, partner 1) 8420
+   DIAG S-step decomposes ford (owns 2, partner 2) 47712
+   DIAG S-step decomposes gen (owns 2, partner 1) 2738
+   DIAG S-step decomposes gen (owns 2, partner 2) 67904
+K = 1500 time 83.3s
+RESULT PASS
+
+real	1m23.749s
+user	1m22.558s
+sys	0m0.703s
+exit 0
