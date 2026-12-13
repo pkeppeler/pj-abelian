@@ -21,7 +21,7 @@ Secs. 1-2 (items 1-2) were pushed first, at 51c973e. Secs. 3-6 complete the repo
 | Item 5: scripts | **PASS WITH FIX** (FIX 7). Clean rerun IDENTICAL (both logs). Independent check PASS: 4,191 circle-instances, periods −1, 0, +1, to c = 1500. But L23's gate cannot see the sign of R, does not check the subodometer clause, and its mutant is weak. A base-frame 180° mutant **passes** it. |
 | 11.27 (EF-4) SLOPE, post-Diamond (sec. 8) | **PASS WITH FIX** (FIX 8, NIT 4). L1 verified independently. The lift is sound given the tile part's case constancy (under R25). The coverage key is not injective by construction, but it is at c ≤ 1500 (checked with a geometric key). |
 
-Sec. 9 checks L23's application of FIX 1-5 (30046e6): all applied, with one residual heading (LAP l. 604).
+Sec. 9 checks L23's application of FIX 1-5 (30046e6), and sec. 10 checks FIX 6-7 (93635a7). All are applied. Residues: the LAP l. 604 heading, and NIT 5 (gate keying). **Closing: FD-ID [proved], R27 PASS, fixes applied.**
 
 **Overall: FD-ID [proved], PASS WITH FIX.** No mathematical error. The fixes are: the unstated uniformity of H,
 inputs and errata to list, one citation error, consumer wording, and gate coverage (sign of R, pieces, labels).
@@ -505,3 +505,50 @@ offsets), so that injectivity holds by construction.
 | `r28_pd_L1.py`, `.log` | Lemma L1, independent (exact enumeration) |
 | `r28_pd_keytest.diff` | patch to a scratch copy of `annals_ef4_pdslope.py`: geometric coverage key (result quoted in 8.3) |
 | `r28_pd_mutants_600.log` | noH, sq, nogU mutants of the SLOPE check |
+
+## 10. Closing check on FIX 1-7 (L23 93635a7, merged; checked at 3bee2af)
+
+**FIX 6 (REPORT 11.26).**
+- The J part is now stated as step 5 with (R, H) = (id, J) and 10.15(1), "**proved**, not only symbolic", with the
+  numeric coverage attributed correctly (one period in the gate, three in `r28_fdid_indep.py`).
+- The sign of R is explained: Lemma 9.5's central symmetry; labels fix ε = −1, R = −90 for ρ, id in the base frames;
+  consumers need the labelled R.
+
+All as asked. **Resolved.**
+
+**FIX 7 (`annals_fdid.py`).**
+- I read the new code.
+- The clauses:
+  - (V) values, as before;
+  - (P) subodometer clause: C's pieces (size, squares) against the images of the sec. 4 pieces, with Diamond's
+    union lemma asserted;
+  - (L) label clause: (circle, sign, squares) against C*'s own build transported, circles mapped by ρ; the slot
+    index is not compared, which is right (sec. 4: parent rotation at the c = 4 roots).
+- R is printed as the label-fixed one, and "exactly one rotation passes" is enforced.
+- The mutants are the ones I asked for: H0, refl, sign.
+- Clean rerun of the merged head (`git archive`):
+  - `annals_fdid.py 1500`: exit 0, IDENTICAL to its log;
+  - `--mutant`, `--mutH0`, `--mutrefl`, `--mutsign` at 300: each exit 1, each IDENTICAL to its committed log.
+
+**My base-frame 180° mutant against the new gate** (`r28_closing_base180_300.log`, one sed line: base `allowed = (2,)`):
+- **RESULT FAIL.**
+- All 105 base circles are rejected **by the labels alone** ("candidate R = rotation 180 rejected by: labels 105").
+- In the ρ frames +90 is rejected by labels alone (105) and −90 passes.
+
+This is the catch the pre-M78 gate missed. **Resolved.**
+
+**NIT 5 (new, minor).**
+- (P) keys pieces by size, not by circle, so in the base frame it cannot tell the two Diamond unit circles (1, 1) and
+  (1, 1+2i) apart.
+- (L) is a self-comparison there, so it cannot either.
+- Which unit circle owns which unit square of T_k is therefore not gate-checked in base frames. It is 9.7 / R18's
+  mixed-difference argument, and `r28_fdid_indep.py` checks it (pieces compared with circles; PASS to 1500, periods −1..1).
+- Keying (P) by circle would close it. No consequence.
+
+**FIX 1-5:** applied (sec. 9). The one residue remains:
+- LAP l. 604's step heading still reads "FD-ID [cited, implicit; cert]".
+- The body below it is updated. This is L24's file.
+
+**Closing verdict on FD-ID (L23 REPORT 11.26): [proved]. R27 PASS; all fixes FIX 1-7 applied.**
+- Residues: the LAP l. 604 heading (L24 wording) and NIT 5 (gate keying).
+- Neither affects the proof.
