@@ -26,7 +26,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   k = 2 and k = 4 points occur.
 - **Residue, all with L23 now, none blocking:** signature stability; diamond k-rule symbolic; a proof of S81;
   equivariance of Def. 9.3 under the sec. 5 rotation.
-- **Rerun from a clean copy:** diamondid, diamond_sym 60, krule 100, s81 1500: running.
+- **Rerun from a clean copy:** diamondid, diamond_sym 60, krule 100, s81 1500: all four identical.
 
 ## 2026-12-13 17:35Z (L21 3e3b75d, e2d6f66; L23 c454c80; L24 status): Ford base proved; SE has two certificates and no proof
 
