@@ -4,6 +4,128 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:21Z (L26 e62817b + 0a97b75, L24 805e715, L25 13db1b7, L27 99a6e88 + 6585e3f, L14 through 59aaea9; R14 interim): the Lemma 10.3 repair has no analytic statement left; two giant identities verified
+
+**The Laplacian rule (Lemma 10.3) now reduces to induction plus chain combinatorics.**
+- (A2) ⟸ (A1) + FD-SG + N <= 1 + (JC) [proved, L24 LAP.md 8.8].
+  - (JC): at each junction, some piece P below A on A's tower at x is chained (G_P = G_Q) with a piece Q containing the
+    exit y. [cert] junit_tc.py 300: all 1,152 junctions and 52 centres. Orchestrator rerun IDENTICAL.
+  - Proof: dev(P) = 0, since y ∈ T(Q). Telescoping SG/FD-SG from A to P gives dev(A) = N <= 1, and F0 at one exit
+    gives Lap g(x) = 1 - dev(A) >= 0.
+  - My earlier suggestion was a depth-1 shortcut: G_{P*}(y) - G_{Q*}(y) = N for the lca's children. At a junction
+    P* = A, so it reads dev(A) = N, which is the conclusion. L24 caught this. It was circular, and it is not used.
+- (A1) ⟸ SG at strictly smaller circles + (CH) [proved, L26 COMPARE.md sec. 9, Prop. SG-CH].
+  - (CH): a chain with a member P1 in S's tower at x and a member containing y, with no same-sign Ford split in
+    between.
+  - Proof: telescope u_S(y) = G_S(y) - G_{P1}(y) along S's tower. Each term is an SG configuration of a smaller
+    tile, hence 0 by induction. No Lap g, F, SE, MT0 or W is used. Orchestrator read of the proof: correct.
+  - [cert] cmp_sgm.py 300: CH at all 15,072 SG configurations.
+    - One chain covers x and all exits at 14,712.
+    - At the other 360, triple-point corners, each exit has its own chain.
+    - All 35,576 level terms are 0.
+  - Control: at Ford/Diamond tiles CH fails exactly where FD-SG gives -1. So the route breaks only where it must.
+- **So the structure is now:**
+  - a joint induction over circles;
+  - combinatorial chain statements: CH (L27), JC (L21), K2 (L25, residual DF), (M) (L25, residual U');
+  - W, the Mass Lemma, FD-SG and N <= 1, all proved;
+  - cited Annals statements (Def. 9.3, Lemma 0, Lemma 9.6 at generic tiles, ...).
+  - There is no remaining analytic statement.
+  - Caveat: the twin obstruction showed the information is global. It now lives in the chain statements, which
+    are combinatorial but not obviously easy.
+- L26 is writing the induction scheme (COMPARE sec. 10), and L24 a one-page summary. R13 now audits the whole
+  analytic half, including Prop. SG-CH and well-foundedness.
+
+**K2 proved, modulo cited Annals statements plus one residual** (L25 CHAINS.md, 13db1b7).
+- (C1): a proper piece owning 3 squares is itself a chain. Otherwise there is a 2-2 split, handled by seam type:
+  - S-seams by diagonal descent (DIAG, via Lemma 9.6);
+  - P-seams by T6;
+  - O-seams by Claim 7.6 and the proof of 7.7.
+- The non-admissible same-circle meetings occur only at the c4 = 0 centre, where K2 excludes x.
+- [cert] k2proof.py 1500 follows the proof literally: PASS on 3,076 generic circles and 135,032 k = 2 points.
+- Residual (DF): S-steps at Ford pieces fail at exactly 4 corner configurations per Ford circle (3,592 to 1500).
+  DIAG never reaches them.
+- **Annals Lemma 9.6 is FALSE for Ford tiles.** Smallest: C = (4, 1+4i), where a unit subtile of the R-neighbour
+  meets T at one corner only. Its trichotomy also fails for Diamonds. At generic tiles it is certified per circle to
+  1500. This conflicts with L23's USES row 15 ("9.6 symbolic"). L23 and L25 are reconciling it.
+- (M) is proved for every direction with c_i > 1 and at all triple points (Lemma S). Unit-parent directions rest on
+  (U'), which is in progress.
+
+**L27, two clean negatives** (BOUNDARY.md).
+- The string closed form gives tile positions on a boundary arc, not odometer values. The values recurse through the
+  whole descent.
+- A unit quadratic is exact across an edge in only 12,488 of 46,912 cases. G_U(y) = g(y) is special to junctions.
+- A string-of-A chain across the seam end exists in only 84 of 352 junction sides.
+- So the string mechanism doesn't explain (A2). This is moot now. L27 moves to CH.
+- New fact, (A2') [identity proved]: in A's own tiling a junction is an ordinary arc point between A's tile and
+  exactly one neighbour tile, never a corner.
+
+**R14 interim.**
+- Every invocation of Lemma 8.1 is listed (gamma.tex l.1746, 1748, 1947, 1972; indirectly 9.8-9.10). Sec. 10 doesn't
+  use strings.
+- STRINGS.md PASSES line by line. One scope FIX: L27's lemmas transfer to an Annals tiling only when its touching graph
+  is triangular.
+- R14 independently rediscovered the unit-circle failure (no 4-grid string in any of the 1,432 cases). Its proposed
+  fix is the same as L23's (adjacency via ±v(P, C)), and its own check passes under it. It also found that these cases
+  occur inside general circles: 904 touching pairs along a curvature-1 parent to c = 600.
+
+**Giant identities verified by the orchestrator** (L14).
+- From the committed files, using exact U by quarter Poisson + rint (Lap U == e checked exactly), then L1's unmodified
+  qid:
+  - 19,200 x 28,800: burning test PASS, cap 13,084;
+  - 24,000 x 36,000: burning test PASS, cap 16,355.
+- Both equal the predictions in lines/L14/PREDICTIONS.md (e924a7a, 16:46:18Z). Caveat: the 19200 solver was already
+  running when they were committed, so 24,000 (and 28,800, still running, predicted 19,625) are the clean
+  pre-registrations.
+- Model cap offsets: cap - h(W+1) = +0.50 and +0.79, inside L1's band [-0.12, 0.93].
+- "W² u* <= U_exact" is [measured] at six widths, for L14's finite-depth evaluator only. It is not a claim about u*.
+
+Reruns from a clean copy, IDENTICAL: junit_tc 300, boundary_check 300, chain_check 150, unitnb_check 150,
+cmp_sgm 150 --fd. Still running: cmp_sgm 300, lemma96 1500, k2proof 1500.
+
+## 2026-12-13 18:16Z (L23 f5153f8 M12, L24 085b388, L21 834a03a + 9858861 + 2b312de): existence proved pending referee; (A2) is an exact identity; orientation matters
+
+**Existence (USES row 15): proved for every circle, pending R14.**
+- L23 M12 (REPORT 10.9) [proved]: the string-pair step of Lemma 9.8, T_0 ∩ T_0^i = int R ∩ int S, for unit circles
+  with G1 strings. The argument:
+  - the point reflection swapping R^± maps R to S, by uniqueness;
+  - Lemma 9.7's induction gives int R ∩ int S inside the 4-path P = foot(T0) ∩ foot(T0^i);
+  - a face walk along the primitive direction v_0i covers it;
+  - the walk's ends are P's endpoints, by a local disk argument.
+- [cert] annals_stringpair_c1.py 1500 on real Def. 9.3 tiles, in all 1,432 unit-circle instances: uniqueness, the
+  inclusion, the intersection, the endpoints and 48,668 G1 adjacencies. Orchestrator rerun IDENTICAL.
+- L23's side note for R14: Annals' "so T_0 ∩ T_0^i equals the intersection" silently needs the same endpoint argument
+  for c_i > 1 too.
+- Row 15 now reads: PROVED for general c, pending R14. Combined with the earlier entries, existence of the integer
+  tile odometers rests on L27's string lemmas and L23's REPORT 10.6-10.9, all to be refereed together.
+
+**(A2) is an exact identity, and the unbounded part is located** (L24 LAP.md sec. 8.7).
+- [proved] Explicit form: dev(U) = h(z_U, c_U, e) - h(z_V, c_V, e) + (α_U - α_V)·e, with every term a label-path sum
+  of Def. 9.3 offsets. This is piece data only. The identity is checked in all 4,816 cases.
+- [proved] N_{A→U} <= 1 at every seam end, given FD-ID. Below a Ford piece everything is Ford or unit, and a corner
+  never splits again. So (A2) ⟺ dev(U) <= 0 at the junctions and the c4 = 0 centre.
+- [cert] junit.py 300: dev(U) = 0 EXACTLY and N = 1 at all 4,608 junction cases and 208 centres. dev(U) is a function
+  of (z_U, z_V, c_U, c_V, e): 40 keys, no conflict. Orchestrator rerun IDENTICAL.
+- Negative: branch depth below the lca is unbounded (max 2 to 9 to c = 300), so the branch types are not finite.
+  U and V are not always on one chain: 80 of 1,152 junction (x, y) pairs and 24 of 52 centres have no chain pair.
+- **Orchestrator's proposed reduction, sent to L24 to check.**
+  - On V's side nothing telescopes.
+  - On U's side, UL1 (= (A1)) moves G_U(y) up to P*, the top ancestor without y.
+  - So dev(U) = G_{P*}(y) - G_{Q*}(y) - N_{P*→U}, where P* and Q* are the lca's children on the two branches.
+  - If this is valid, (A2) given (A1) is a bounded-depth comparison of two top-level pieces, possibly L26's split
+    equality (b) shifted by one step.
+  - Risks: whether UL1's hypotheses (x ∈ ∂T, y ∉ T) hold along the whole chain, and the overlap and no-chain cases.
+
+**Orientation is essential** (L21 SG.md sec. 7).
+- D = G_U(y) - g(y) at unit pieces is NOT determined by the combinatorial towers, including labels, order types,
+  c4 = 0 flags and even curvatures. There are 3,912 conflicting keys at c <= 200. Smallest: (28, 7+20i) against its
+  mirror (28, 49+36i), with D = +1 vs -1.
+- Adding each circle's orientation class (w1 > c, w2 > c) along both towers removes all conflicts.
+- The bottom window needs depth 3, 5, 5 at c <= 100, 200, 300. Key counts are still growing, so whether a finite
+  table exists is open. L21 runs c <= 600 with saturation statistics.
+- L21 retracted one claim: the "same root tile" bit does NOT separate L26's twin. The full orientation key does,
+  through the FD split step in U's tower.
+- Orchestrator rerun of unit_locality.py 200: IDENTICAL.
+
 ## 2026-12-13 18:12Z (L8 eb6bda3 merged; CI run 49141239047 green on d818347): seam-side test instances are in Lean
 
 - Every test instance that the seam-side certificate script ystrict_proof.py uses is now a Lean theorem: 3,513 of them,

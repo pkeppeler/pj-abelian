@@ -1,0 +1,58 @@
+     identity u_S(y) = sum of level terms: True 2572
+     level term: tile FD , one-owner at x, value 0 5596
+     level term: tile FD , split at x, value 0 1136
+     per-exit fallback: telescoped value 0, u_S(y) = 0 200
+     u_S(y) = 0 2572
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 0, chain covers all of Nbar(x): True 4
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 1, chain covers all of Nbar(x): False 40
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 1, chain covers all of Nbar(x): True 4
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 10, chain covers all of Nbar(x): False 8
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 10, chain covers all of Nbar(x): True 8
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 2, chain covers all of Nbar(x): False 96
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 2, chain covers all of Nbar(x): True 164
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 3, chain covers all of Nbar(x): False 168
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 3, chain covers all of Nbar(x): True 180
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 4, chain covers all of Nbar(x): False 120
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 4, chain covers all of Nbar(x): True 124
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 5, chain covers all of Nbar(x): False 32
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 5, chain covers all of Nbar(x): True 68
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 6, chain covers all of Nbar(x): False 8
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 6, chain covers all of Nbar(x): True 44
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 7, chain covers all of Nbar(x): False 8
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 7, chain covers all of Nbar(x): True 32
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 8, chain covers all of Nbar(x): False 8
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 8, chain covers all of Nbar(x): True 24
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 9, chain covers all of Nbar(x): False 8
+   one-owner, 1 exit(s) off T(S): chain found, P1 depth below S = 9, chain covers all of Nbar(x): True 16
+   one-owner, 1 exit(s) off T(S): no covering chain with a member in S's hierarchy at x | x in 2 level-0 tiles, T0 owns 2 square(s) 1136
+   one-owner, 1 exit(s) off T(S): per-exit fallback: exits reached (False,) 1136
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 0, chain covers all of Nbar(x): True 152
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 1, chain covers all of Nbar(x): True 112
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 2, chain covers all of Nbar(x): True 80
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 3, chain covers all of Nbar(x): True 56
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 4, chain covers all of Nbar(x): True 32
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 5, chain covers all of Nbar(x): True 24
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 6, chain covers all of Nbar(x): True 16
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 7, chain covers all of Nbar(x): True 8
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 8, chain covers all of Nbar(x): True 8
+   one-owner, 2 exit(s) off T(S): chain found, P1 depth below S = 9, chain covers all of Nbar(x): True 8
+   one-owner, 2 exit(s) off T(S): no covering chain with a member in S's hierarchy at x | x in 3 level-0 tiles, T0 owns 1 square(s) 144
+   one-owner, 2 exit(s) off T(S): per-exit fallback: exits reached (False, True) 44
+   one-owner, 2 exit(s) off T(S): per-exit fallback: exits reached (True, False) 44
+   one-owner, 2 exit(s) off T(S): per-exit fallback: exits reached (True, True) 56
+   split, 2 exit(s) off T(S): chain found, P1 depth below S = 0, chain covers all of Nbar(x): False 64
+   split, 2 exit(s) off T(S): chain found, P1 depth below S = 0, chain covers all of Nbar(x): True 80
+   split, 2 exit(s) off T(S): chain found, P1 depth below S = 1, chain covers all of Nbar(x): False 64
+   split, 2 exit(s) off T(S): chain found, P1 depth below S = 1, chain covers all of Nbar(x): True 80
+   split, 2 exit(s) off T(S): chain found, P1 depth below S = 2, chain covers all of Nbar(x): False 80
+   split, 2 exit(s) off T(S): chain found, P1 depth below S = 3, chain covers all of Nbar(x): False 32
+   split, 2 exit(s) off T(S): chain found, P1 depth below S = 4, chain covers all of Nbar(x): False 8
+   split, 2 exit(s) off T(S): chain found, P1 depth below S = 5, chain covers all of Nbar(x): False 8
+   split, 2 exit(s) off T(S): no covering chain with a member in S's hierarchy at x | x in 2 level-0 tiles, T0 owns 2 square(s) 360
+   split, 2 exit(s) off T(S): per-exit fallback: exits reached (False,) 360
+no chain ((4, (1, 4)), (1, 2), (1, (1, 2)), 'one-owner, 2 exit(s) off T(S)')
+no chain ((4, (1, 4)), (0, 0), (1, (1, 0)), 'split, 2 exit(s) off T(S)')
+no chain ((4, (1, 4)), (0, 0), (1, (1, 2)), 'split, 2 exit(s) off T(S)')
+no chain ((4, (1, 4)), (-1, 0), (1, (1, 2)), 'one-owner, 2 exit(s) off T(S)')
+no chain ((4, (1, 4)), (0, 2), (1, (1, 0)), 'split, 2 exit(s) off T(S)')
+K = 150 time 34.9s

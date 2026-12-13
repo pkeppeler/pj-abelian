@@ -4,3 +4,9 @@ polys rasterised 13s
 fills rasterised 233s
 uncovered cells set to the band bound: 9
 seed ready 377s
+19200x28800 (quarter 9600x14400): start had 346000 negative cells; 311035692803 topplings; odometer min 0 mean 2250.0 max 4335237; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 5322.9s wall 5357s
+checkpoint: 73378353676 topplings
+checkpoint: 135140746658 topplings
+checkpoint: 203008069947 topplings
+checkpoint: 277911098676 topplings
+{"W": 19200, "H": 28800, "margin": 0.0, "corr": null, "tag": "_m0", "verified": true, "seed_seconds": 376.551673412323, "qidc_wall": 5357.417060375214, "topplings": 311035692803, "odo_mean": 2250.0, "odo_max": 4335237, "odo_min": 0, "cpu": 5322.9, "seed_minus_U": {"max": 0, "mean": -2249.968842614294, "min": -4335237}, "measure": {"W": 19200, "H": 28800, "cap": 13084, "crease_first_P0_row": 8221, "crease_last_Y0_row": 3625, "beta_crease": 0.18887037133482631, "S(0)": [0.49999999999999856, 0.18887037133482687], "gap_lattice(0)": 2.7117135277532345e-07, "S_lattice(0)": [9599.499999999973, 3625.500000000011], "S(-1)": [0.2066298630279667, 0.15152856622051514], "gap_lattice(-1)": -5.692040187972591e-08, "S_lattice(-1)": [3966.4999999999886, 2908.500000000111], "S(-2)": [0.09798968803706559, 0.08825061194728476], "gap_lattice(-2)": 2.5957941699925567e-07, "S_lattice(-2)": [1880.4999999996965, 1693.4999999998147], "beta_fit": 0.18887037133482687, "y0_fit": 0.6813968022498829, "y0^2+beta^2": 0.49997361928452133, "ratio_cap": 1.3629166666666668}, "maxrss_self_MB": 7108.37890625, "maxrss_children_MB": 5239.234375}
