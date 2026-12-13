@@ -1,0 +1,11 @@
+# L23 M52: output of a scratch copy of L27's lines/L27/dgg_chain.py (5e7f71c) with ONE change: the overlap-adjacent
+# test additionally requires the T1+ offset to lie in L_Q (inL), as in L23 annals_r2.py after the M51 fix.
+# The copy is not committed; the diff is the inL condition on the 'T1+ + mu' match. Run: python3 dgg_chain_fixed.py 1500
+   ('Dgg chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', True) 672
+   ('chain length', 2) 352
+   ('chain length', 3) 240
+   ('chain length', 4) 64
+   ('chain length', 5) 16
+   ('row type used', 'T4 odd s') 672
+   ('row type used', 'T5') 672
+   ('terminal', 'TERMINAL Diamond') 672
