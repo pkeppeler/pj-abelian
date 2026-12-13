@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:31Z (L21 cd095cb, L24 d0c165d): flawed step withdrawn; SG is a separate input
+
+- **L21 cd095cb:**
+  - Confirms the orchestrator's query: "exclude Δ = 0 at one class" gave only L_I ∈ {-1, 0}, L_II ∈ {0, 1}. Withdrawn.
+    K3.md now says (K3+) alone suffices (Δ <= 1 at the junctions and the centre), without MT0.
+  - "Δ ∈ {0, ±1}" is F, which is [cert] only.
+  - Fixed the R2_upper sec. 1 citation (the restriction is Def. 9.3, not (M)) and applied R12's F12 wording.
+  - SE agreed with L24 in the minimal form (SE-i, SE-ii) inside H(c).
+- **L24 d0c165d:** SG (ghost inheritance) is a genuinely separate input of H(c) (`sgchain.py 150`, rerun identical).
+  At 1,552 of 3,280 SG configurations, neither S's own chain nor any L/R/S pair across a covered edge reaches the
+  outside neighbour. So SG follows from neither chain existence nor F on smaller pairs.
+- **Open core of H(c), unchanged:** SE-i, SE-ii and SG for the new circle, and |D| <= 1 at uncovered edges. No proof
+  idea yet from L24. L21's descent covers only the K3 piece (SE-i at the junctions and the centre).
+
 ## 2026-12-13 17:29Z (L21 198be63..386bb1f, L24 e19bc04, de74421): second implementation agrees; R12 fixes applied
 
 - **L21 independent check of L24's F and (J)** (`k3_pairs.py`, written from scratch on ref8 tiles and R10's toppled
@@ -25,7 +39,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   - K2 and (M) in chain form: chain existence (L25).
 - **Next:** L21 proves "no k >= 4 W point" and k(cent) = 2 (combinatorial), then decides whether descent on SE-i is a
   genuinely separate route.
-- **Rerun from a clean copy:** L21's k3_pairs 300 3: running; result to follow.
+- **Rerun from a clean copy:** L21's k3_pairs 300 3: identical.
 
 ## 2026-12-13 17:27Z (L24 2d5d0ba): F is false for cousin pairs; the open inputs split into two kinds
 
