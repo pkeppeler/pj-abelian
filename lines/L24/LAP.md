@@ -1429,6 +1429,40 @@ nondegenerate. Then the saddle value of E_r - E_j is 0.
 (q = 2..7) has such a line through a touching point. The agreement was checked at 13 consecutive points, in a D-null
 direction with p ≡ min p along it.
 
+**13.4 Diamond analogue of Corollary B [machine-proved, `diamondmin.py`, log `diamondmin.log`].**
+- ψ = g_k - Q_k - l·x with l = (0, -1/2). This is L_k-periodic identically in (x, k), checked in sympy against all
+  three Lemma 4.5 rules.
+- min ψ = -k/(4(k+1)), attained in T_k exactly at (±1, 0), (±1, 2k) and (±k, k). z3 proves both the bound and the
+  equality set, for all k >= 2, in four sign/parity cases; equality is realised in each case.
+- Modulo L_k these are two classes, [(1, 0)] and [(-1, 0)], so nmin = 2.
+- Diamond (R1'): **vacuous in the data.** No Diamond record lies within 30 cells of either wall at W = 4800.
+  - Side-wall records need v_XX = 0, i.e. a rational null direction of A_C. For A_k this means 2k(k+1) is a square,
+    a Pell equation whose solutions are k = 1 (the Ford c = 4) and then k = 8 (c = 144).
+  - So a Diamond wall piece, if one exists, is c = 144 or larger. Its 1/8-constant is not determined here.
+
+**13.5 The global step for (R1'): where it stands.**
+- *Local identity [proved, elementary].* Suppose U* = F at a wall-adjacent cell (1, Y) and its three non-wall
+  neighbours. Since U*(0, Y) = 0,
+
+      F(0, Y) = Lap F(1, Y) - Lap U*(1, Y).
+
+  So "F touches the wall" ⟺ at some owned wall-adjacent cell, Lap U* equals the pattern Laplacian of F there: no
+  boundary deficit.
+- *Data [cert, `walldeficit.py`, log `walldeficit_4800.log`].* All 91 side-wall records owning column-1 cells have
+  F(0, Y) ∈ {0, 1} on those rows, and all of them attain 0. So the deficit is 0 or 1, and 0 occurs.
+- *Minimality argument (asked).* Suppose F(0, Y) >= 1 on every owned wall-adjacent row of a record. Lowering U* by
+  1 on a region R raises Lap by the number of R's outside neighbours at R's inner boundary cells, and lowers it
+  outside. At the wall-adjacent cells the deficit F(0, Y) >= 1 gives exactly one unit of slack. So the natural R is
+  the record's owned strip between two consecutive minimiser rows of the wall column (q apart, Corollary B).
+- *The obstruction.* Along R's other three sides, Lap U* = 3 must have slack too. On a Ford piece, Lap = 3 holds on
+  the web (Lemma 4.2: the tile boundaries), which crosses any strip of width q. So lowering R by 1 makes Lap = 4 at
+  the web cells on R's interior boundary.
+
+  The argument therefore needs R to follow the web of the Ford pattern: R = a union of whole period tiles adjacent to
+  the wall. Then the inner-boundary cells are interior tile cells, where Lap F ∈ {0, 1, 2} (Lemma 4.2), and lowering
+  is admissible there. Whether such an R stays >= L29's proved lower bound u_R is not decided here. That is the open
+  step.
+
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
   line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are
