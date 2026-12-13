@@ -32,7 +32,7 @@ implementations that share no code.
 
 Without overlap, referee 8 already proves G5 (the only possible d = 1 point is c_0).
 
-So, for single tiles, G1-G5 rest only on the cited Annals inputs below (and, for G4, Lemma 10.3 as in referee 8).
+So, for single tiles, G1-G5 rest only on the cited Annals inputs below (and, for G4/G5, the lower bound of Lemma 10.3 [cited; statement cert c <= 1500; published proof under audit, see lines/L23 and L24]; see the section on the Laplacian at the end).
 
 ## 1. Conventions and two elementary facts
 
@@ -220,3 +220,19 @@ Both points are in int D_k and, lying on ∂T_1^+, ∂T_1^- and ∂Q only, in no
   Props. `p.fordlattice`, `p.diamondlattice`, sec. 5 symmetry reduction). L23 does that. If `c.isolatetwin` failed,
   only (E) is needed from it, and (E) is [cert] to c <= 1500.
 - It is about single-tile clusters only. Chains (k >= 2 copies) are P2/P3.
+
+## Which part of the Laplacian pattern is used (added after L23's report on Annals Lemmas 10.2-10.3)
+
+Annals Lemma 10.3 is [cited; statement cert c <= 1500; published proof under audit, see lines/L23 and L24]. P1, P2 and Lemma L (P3) do not use the Laplacian at all: they are statements about
+tiles, overlaps, W, separating edges and Σ. Lemma L (iv) compares d in the chain with d in the single copy; both
+use the same ambient Lap g_C, so no property of Lap is used there.
+
+The Laplacian enters only through G4 and G5 for single tiles (referee 8 sec. 6, used here as input). There only the
+LOWER bound Lap >= 3 - k - 1[cent] at points of W (k >= 2) is needed, applied to each copy with the ambient Lap:
+- G4: d = 3 - s - Lap <= k - s + 1[cent] <= 1 by referee 8's count of s.
+- G5: if Lap is larger than the formula, d only decreases, so the d = 1 set shrinks to a subset of the set
+  referee 8 computes with equality (X, or the centre). P1's "at most one per component" therefore still holds.
+Also needed: on int V of every copy V in the recursion, the ambient Lap g_C is the copy's own pattern (the sec. 9
+subodometer restriction, i.e. the k <= 1 rule), so that the lower bound for V's subtile decomposition applies at
+W-points of V. Neither the upper bound nor the exact value of Lemma 10.3 is used, and Lemma 10.2's statement is not
+used; the web value Lap = 1 enters only Theorem R step 2 (L20), unchanged by this line.

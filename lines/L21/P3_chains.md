@@ -80,7 +80,7 @@ Remarks.
   corner, seam tip) are the single-tile kinds; the corner kind is the Ford case of P1 (sec. 3.2 there), where the
   diagonal square at a point of X lies in T_2^±.
 - The ambient Lap on int V_l equals the copy's own Lemma 10.3 pattern: the same input every single-tile cluster
-  of the recursion already needs (Annals sec. 9 subodometer restriction and Lemma 10.3 [cited]; asserted by
+  of the recursion already needs (Annals sec. 9 subodometer restriction [cited] and Lemma 10.3 [cited; statement cert c <= 1500; published proof under audit, see lines/L23 and L24]; asserted by
   `stepA.py` on every cluster to c <= 1500 [cert]).
 
 ## 3. Certificates
@@ -109,8 +109,24 @@ Annals inputs cited (to be line-checked by L23; none is used beyond its statemen
   form a tiling), Claim `c.isolatetwin` (edge part only), for general circles;
 - Props. `p.fordlattice`, `p.diamondlattice` and the sec. 5 symmetry reduction, for the Ford and diamond shape
   lemmas;
-- Thm 7.4 (T_C + Λ_C a tiling; web connectivity), Lemma 10.1, the remark after Lemma 10.2 (Lap = 1 on the web),
-  Lemma 10.3 and the sec. 9 subodometer restriction (the Lap pattern), Lemma 4.4 (rigidity implies maximality): as in
+- Thm 7.4 (T_C + Λ_C a tiling; web connectivity), Lemma 10.1, the remark after Lemma 10.2 (Lap = 1 on the web; L23 reports Lemma 10.2 false as stated, see lines/L23),
+  Lemma 10.3 [cited; statement cert c <= 1500; published proof under audit, see lines/L23 and L24] (only its lower bound is used, see below) and the sec. 9 subodometer restriction, Lemma 4.4 (rigidity implies maximality): as in
   L20 / referee 8.
 
 Everything above is also [cert] to c <= 1500 (and the Lap pattern against an integer odometer to c <= 600).
+
+## Which part of the Laplacian pattern is used (added after L23's report on Annals Lemmas 10.2-10.3)
+
+Annals Lemma 10.3 is [cited; statement cert c <= 1500; published proof under audit, see lines/L23 and L24]. P1, P2 and Lemma L (P3) do not use the Laplacian at all: they are statements about
+tiles, overlaps, W, separating edges and Σ. Lemma L (iv) compares d in the chain with d in the single copy; both
+use the same ambient Lap g_C, so no property of Lap is used there.
+
+The Laplacian enters only through G4 and G5 for single tiles (referee 8 sec. 6, used here as input). There only the
+LOWER bound Lap >= 3 - k - 1[cent] at points of W (k >= 2) is needed, applied to each copy with the ambient Lap:
+- G4: d = 3 - s - Lap <= k - s + 1[cent] <= 1 by referee 8's count of s.
+- G5: if Lap is larger than the formula, d only decreases, so the d = 1 set shrinks to a subset of the set
+  referee 8 computes with equality (X, or the centre). P1's "at most one per component" therefore still holds.
+Also needed: on int V of every copy V in the recursion, the ambient Lap g_C is the copy's own pattern (the sec. 9
+subodometer restriction, i.e. the k <= 1 rule), so that the lower bound for V's subtile decomposition applies at
+W-points of V. Neither the upper bound nor the exact value of Lemma 10.3 is used, and Lemma 10.2's statement is not
+used; the web value Lap = 1 enters only Theorem R step 2 (L20), unchanged by this line.
