@@ -15,26 +15,16 @@ from common29 import load_identity
 from prep import segmentation
 from catalog import Canon
 from psys import real_lower_bound
-import os, subprocess, tempfile, shutil
-from common29 import SCR
-
-
-def least_fill_c(G, M):
-    here = os.path.dirname(os.path.abspath(__file__)); exe = os.path.join(SCR, "fill")
-    if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(os.path.join(here, "fill.c")):
-        subprocess.run(["gcc", "-O3", "-march=native", "-o", exe, os.path.join(here, "fill.c")], check=True)
-    d = tempfile.mkdtemp(dir=SCR)
-    open(os.path.join(d, "meta.txt"), "w").write("%d %d\n" % G.shape)
-    G.astype(np.int64).tofile(os.path.join(d, "G.i64")); M.astype(np.uint8).tofile(os.path.join(d, "M.u8"))
-    subprocess.run([exe, d], check=True)
-    out = np.fromfile(os.path.join(d, "G.out.i64"), np.int64).reshape(G.shape)
-    it = int(open(os.path.join(d, "it.txt")).read()); shutil.rmtree(d)
-    return out, it
+from fillc import least_fill_c
 
 W = int(sys.argv[1]); kmax = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 eq, U, H, src = load_identity(W); Hq, Wq = U.shape
 sg = segmentation(W); pats = sg["pats"]; own = sg["owner"][:Hq, :Wq]
 lb = real_lower_bound(W, H, Hq, Wq).reshape(Hq, Wq)
+import os as _os
+if _os.environ.get("L29_START") == "V":   # continuum V: below U* at every width tested [measured, L14]; result is compared anyway
+    from cont29 import continuum as _cont
+    _V = _cont(W, H)["V"]; lb = np.where(np.isfinite(_V), np.floor(np.nan_to_num(_V, nan=0, posinf=0, neginf=0)), lb).astype(np.int64)
 for k in range(kmax + 1):
     t0 = time.time()
     fam = [P for P in pats if tuple(P.A) in ((Fr(2), Fr(1), Fr(-k)), (Fr(1), Fr(2), Fr(-k)))]

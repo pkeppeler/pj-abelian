@@ -251,7 +251,31 @@ the P_k / Y_k formulas on its outer layer, starting from the proved lower bound.
 * For k >= 2 the segmented P_k / Y_k do not close off the corner (too small or missing), so the region leaks.
 * By the locality lemma (L18 item 6) exactness is guaranteed once the barrier closes, so the test's content is that
   P_k and Y_k do close it [cert].
-* Reading: everything below a ladder level is determined by that level's two formulas and their patch geometry, by a
+* W = 3001 (`results/corner_up_3001.jsonl`, start V):
+
+  | k | barrier closes? | corner region | fill |
+  |---|---|---|---|
+  | 0 | yes | 2.39M cells | exact, 310 deeper sub-patches |
+  | 1 | yes | 576k cells | exact, 122 sub-patches |
+  | 2 | no | | |
+  | 3 | yes | 41k cells | exact, 12 sub-patches |
+  | 4 | no | | |
+
+* Where the barrier leaks (`corner_leak.py`):
+  - k = 2, W = 600: the hole is exactly the P2-Y2 rung contact zone. It has 69 cells around the critical point
+    (117/2, 103/2), closes at radius 5, and none of its cells is in any patch. U* = min(F_P2, F_Y2) on only 9 of the 69
+    cells and is below it on 42.
+  - k = 2, W = 3001: the gap has 4107 cells and closes at radius 31. Ford-type Farey pieces sit next to it (for
+    example (10/9, 7/8, -8/3) and (5/4, 1, -5/2)), but 3272 gap cells are in no patch, and adding the nearby patches
+    does not close it.
+  - So a level determines everything below it exactly when its P_k and Y_k patches touch at the rung. That happens at
+    some levels and not at others (at 3001: yes for k = 0, 1, 3, no for k = 2, 4). The deepest closing level still
+    determines the whole corner below it.
+* Upward (`up_fill.py`): fill everything above level 1, with the level-1 formulas as the only boundary data.
+  - The fill is exact, and it recovers c = 409 (W = 600) and c = 2045 (W = 3001).
+  - The region is 71.9% (600) and 72.2% (3001) of the quarter, i.e. Theta(W^2).
+  - Upward least action is correct but is not a reduction.
+* Reading: everything below a closing ladder level is determined by that level's formulas and patch geometry, by a
   local least-action fill whose area shrinks geometrically with k. This runs DOWNWARD only. It does not produce c,
   because the level-0 formula P0 = T(c + 1 - y) already contains c.
 
