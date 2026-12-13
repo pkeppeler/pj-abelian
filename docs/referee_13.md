@@ -506,3 +506,126 @@ With the scheme of LAP 8.8 / COMPARE 11, **no analytic statement is open**: (A1)
 | R13-5 | LAP 8.8 (telescoping); COMPARE 9.2 step 5 and 11.1 (I2) | FD one-owner clause is an input (one exit: SG1; Ford corners: sec. 2.2; Diamond corners: [cert]); FD-SG covers only splits |
 | R13-7 | COMPARE 11.4 | 9.6 enters through K2/(M) also at Ford pieces, via L25's conjecture (DF) |
 | R13-8 | COMPARE 9.2 step 5 | overlap remark false in the mixed case; replace by "does not occur at x ∈ ∂Q_l with an exit [cert c <= 300]; SG's 'owns >= 1 square' form covers generic levels; impossible at FD levels" |
+
+## 9. Second pass: the JC route (LAP 8.8, L21 JC.md secs. 1-2.6, COMPARE 9-11, L27 CH.md), at 7fbd3c7
+
+Pulled `claude/sleepy-newton-ik980m` up to 7fbd3c7, which includes 8e9ced6. Secs. 8.4-8.8 above already cover LAP
+8.8, SG-CH and the scheme at c47452d. This pass adds JC.md, CH.md secs. 6-7 ((N0) proved), and a telescope that stops
+at the split child.
+
+New check: `r13_split.py 600` (log `r13_split_600.log`). It is `r13_tower.py` stopped at the first child that owns
+only part of its parent's squares at x, i.e. at JC.md's split child P_i.
+
+### 9.1 Verdicts
+
+| Question | Verdict |
+|---|---|
+| (a) JC route supplies (O1) within the sec. 5.2 restrictions? Is G_{Q_i}(y) = g(y) legitimate? | **Yes / PASS.** It is a value identity (Def. 9.3 restriction, Lemma 9.4 [cited]). G_{P_i} = G_{Q_i} is Lemma 0 (Lemma 10.1 for c_{P_i} < c0). No Laplacian of g_{C0} is used |
+| (b) SG clauses in the A → P_i telescope; well founded? | **PASS.** One-owner one-exit steps (SG1 [proved], W of circles < c) and exactly one split step at A'. To c = 600, A' is always a same-sign Ford split (FD-SG [proved]). No corner clause, no generic split. Well founded |
+| (c) Is (O3) an input of JC's k = 3 configuration? | **Yes.** JC's statement presupposes A owning two adjacent squares and B, C one each, with no overlap square at x. Proved for c4 = 0; [cert] c <= 600 for c4 >= 1 |
+| (d) Anything circular in IND(C)? | **No.** Checked against the sec. 5.2 checklist below. Fixes R13-5, R13-7 (sec. 8) and R13-9 (centre form of (E)) |
+| L27 CH.md sec. 7, (N0) proved | **PASS** (read line by line; uses R13-4's unit orientation, as L27 notes) |
+
+### 9.2 (a) The base without Lap g
+- **dev(P_i) = 0.**
+  - Q_i is an iterated subtile of T0 (or of a neighbour). By Def. 9.3 and Lemma 9.4 [cited], g restricted to T(Q_i)
+    is Q_i's tile odometer, and G_{Q_i} is its extension. So G_{Q_i} = g on T(Q_i) ∋ y, a statement about values.
+  - G_{P_i} = G_{Q_i} is Lemma 0 [proved, R12 F1]. P_i and Q_i are L*-related pieces of one circle c' < c0, and their
+    footprints meet at x (x is a corner of s_i and of s_i + e). Lemma 0 uses Lemma 10.1 and the uniqueness sentence
+    for c', and fixes the constant by agreement at x.
+  - Neither step mentions Lap g_{C0}.
+- **The base satisfies the sec. 5.2 restrictions.**
+  - (i) Lemma 1 at x is used once, at the end, to turn dev(A) into Lap g(x). That is the conclusion, not an input.
+    The base dev(P_i) = 0 is proved without Lemma 1 at any level.
+  - (ii)-(v): no Lemma 10.3, (LB), SE, F, |D| <= 1, J or SG(C0) is used.
+  - This is exactly what the unit-level base of sec. 5 lacked. There the bottom value had to be argued at x. Here it
+    is imported from a chain partner across the seam, whose value at y is g(y) by restriction.
+- **JC's content is combinatorial.** (E) asks that the Lemma 0 translate of P_i (placement t + λ, slope α + A_{C'}λ)
+  is the hierarchy piece owning s_i + e. Placements and slopes are Def. 9.3 / Lemma 5.1 data. Glue constants are not
+  needed, because Lemma 0 pins the constant at x. JC.md's certificate compares extension values, which is a check,
+  not part of the statement. [cert] c <= 300 (JC.md sec. 1 and `junit_tc.py 300`, rerun identical).
+- **R13-9.**
+  - At the centre (c4 = 0) only one of the two split children is a witness (JC.md 2.1: 104/104), and some witnesses
+    sit one level deeper. So the reduction "JC ⟸ (E)" of sec. 2.2, written for junctions, needs a centre form: "for
+    some i".
+  - (LB) needs only one witness, so this is a wording fix to (E), not a gap in the route.
+
+### 9.3 (b) The A → P_i telescope [proved structure; cert data]
+- Above the split, every level owns both of A's squares s_1, s_2 at x. These squares are adjacent, with common edge
+  [x - e, x]. So x is a straight boundary point of the level, with the single exit y.
+- Hence every step above the split is SG's **one-owner, one-exit** clause: SG1 [proved] at every tile, FD included,
+  from W of the step's circle (< c0).
+- **The split step at A'.**
+  - A' is the deepest piece owning both squares, so no child owns both. The two children own one square each, with
+    no overlap ambiguity.
+  - If A' is generic, the split clause of SG(C_{A'}) applies, with c_{A'} < c0, from (I2) by induction.
+  - If A' is Ford or Diamond, FD-SG applies [proved].
+- So dev(A) = dev(P_i) + ε(A') = ε(A') ∈ {0, 1}. N <= 1 is automatic: there is exactly one split step.
+- **No corner clause and no Diamond corner is used.** Corner (two-exit) steps occur only below the split. R13-5's
+  Diamond-corner item is not an input of (LB) on this route. It remains an input of (I2) through SG-CH (sec. 9.5).
+- [cert] `r13_split.py 600`: 3,576 tuples and 7,152 split-child branches. Steps used:
+  - 2,432 generic, 1,048 Diamond and 216 Ford one-owner one-exit steps;
+  - 7,152 split steps, **all at Ford A' with same sign** (ε = 1);
+  - dev(P_i) = 0 on every branch.
+
+  So, to c = 600, (LB) at U needs from (I2) nothing beyond SG1 and FD-SG, both proved. The generic split clause would
+  be needed only if some A' were generic.
+- A consistency remark, not used in the proof: given Lemma 10.3 (Lap g = 0 at junctions), dev(A) = 1, so A' is
+  forced to be a same-sign Ford split. The data agree.
+- **Well founded.** Every circle on the telescope is c_l <= c_A < c0. SG1 needs W(c_l), FD-SG is non-inductive, and
+  the generic split clause, if needed, is (I2)(c_{A'}) with c_{A'} < c0.
+
+### 9.4 (c) (O3) and JC's configuration
+- JC (LAP 8.8; COMPARE 11.4) is stated for "x a junction (k = 3, no overlap square at x)", with A owning two squares,
+  B and C one each.
+- If a c4 >= 1 junction carried an overlap square, JC as stated would not speak about it, and (LB) there would have
+  no route. So the 2-1-1 no-overlap pattern is a hypothesis of the (LB) step. It is not part of JC's truth, but it is
+  an input of the scheme.
+- For c4 = 0 it is proved (sec. 5.1: discs, NK4). For the centre it is proved (point reflection).
+- For c4 >= 1 junctions it is [cert] c <= 600, 2,928 junctions (`r13_ustruct_600.log`). Assigning it to L24 is
+  right.
+- The adjacency of A's two squares follows from the disc property (no pinch) [cited]. y is then A's only exit, as
+  Lemma 1 needs.
+
+### 9.5 (d) IND(C) against the sec. 5.2 checklist
+| step at stage C | inputs | Lap g_C at U + Λ? | SG(C) or Lemma 10.3(C)? |
+|---|---|---|---|
+| W(C) | (M)(C), Lemma 2, W(c' < c) | no | no |
+| k = 2 values | K2(C), Lemma 2, W(c' < c) | no | no |
+| interior-of-subtile values | Def. 9.3 restriction, (I1)(parents) | no | no |
+| (LB) at U | (O3), JC/(E), Lemma 0, telescope (SG1, FD-SG, generic split (I2)(c' < c)), Lemma 1 for A with W(C_A) | only as the conclusion | no |
+| (I1)(C) | Mass Lemma, NK4, period sum, counting | sums Lap over U, after (LB) | no |
+| (I2)(C) | CH(C), Prop. SG-CH: telescope through S's tower, (I2)(c' < c) incl. FD one-owner (R13-5) | no | no (COMPARE 10: Lemma 10.3(C) does not even help) |
+
+- CH (L27): (LS), (END), (PA) [cited Annals 8.1, 8.2, 9.7, 9.8, Thm 7.4]; (U') [open]; (N0) [proved, sec. 7].
+  - None involves g_{C0}.
+  - (N0)'s proof uses the explicit sec. 4 Ford odometer (rows of g_Q) and the unit Hessian H_11 = 1 (R13-4), for Ford
+    tiles of smaller circles.
+  - It uses no Lemma 9.6. CH.md sec. 6 gets the L* relations from 9.7 + (S3) + the identity a_0i = A_{C_i} v_0i,
+    which I checked: v̄ v^2 = |v|^2 v with Lemma 5.1's |v|^2 = c0 + c_i and v^2 = w_i c0 - w0 c_i.
+- **(N0) proof, line by line [PASS].**
+  - Fact 1 (corner towers are squares anchored at the corner; E3 is anchored at (b, 0), E1 at (0, 0)): correct.
+  - Fact 2: (b, 0) ∈ ⟨(0, b), (b, b1)⟩ forces b | b1, impossible for 1 <= b1 <= b - 1. Correct.
+  - Fact 3: the rows x2 = 0 and x2 = q are affine. Correct.
+  - r >= 2: the centroid shift (r, 0) ∉ Λ. Correct.
+  - r = 1: the second difference of G' along the bottom row is H_11 = 1, while g_Q's is 0. Correct, with H_11 = 1 the
+    R13-4 input.
+  - The reduction 7.1 (T owns two squares; triple point impossible; unique nested chain through S, Q, E') is correct.
+    It uses "overlaps are interior", which is (H) from the refereed Mass Lemma.
+- **Nothing circular.** The only place Lap g_C at U enters is the final line of the (LB) step (Lemma 1 for A), as
+  the conclusion, and then the counting in (I1), after (LB).
+
+### 9.6 Open statements, as of 7fbd3c7 (replaces sec. 8.8)
+1. **(E)** (L21 JC.md 2.2), at junctions; at the centre in the form "for some i" (R13-9). Combinatorial. [cert]
+   c <= 300.
+2. **(O3)** no overlap square at c4 >= 1 junctions. Combinatorial. [cert] c <= 600 (assigned to L24).
+3. **(U')** (L25's unit staircase), the only open input of CH. [cert] c <= 1500.
+4. **K2 and (M)** in chain form, via L25's DIAG, modulo **(DF)** at Ford pieces (R13-7).
+5. **SG's one-owner clause at Diamond corners** (R13-5), needed by (I2) through SG-CH at Diamond levels, not by (LB).
+   [cert] k <= 150 / c <= 300. Ford corners are proved (sec. 2.2).
+6. **FD-ID** with the sec. 5 symmetry transfer (R13-1), and the unit-orientation input (R13-4), which is used by both
+   FD-SG and (N0).
+7. Cited Annals statements (COMPARE 11.4; CH.md sec. 0 list).
+
+No analytic statement is open. (O1) of sec. 5.4 is discharged by JC + Lemma 0. (O2) is discharged: the A → P_i
+telescope uses SG1 and FD-SG, plus at most the generic split clause at circles < c, which (I2) carries.
