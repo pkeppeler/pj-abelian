@@ -1562,6 +1562,49 @@ the harness to k > 1 tiles per period is the next step.
   - The extra hypothesis is checkable and provable; Annals' Lemma 6.1 as stated is false.
   - The harness will be extended to k tiles per period and to Lemma 6.1*: hypotheses + "W_T simple" ⇒ conclusion.
 
+### 10.15 M24: (PA_1) for c_i = 1 needs each unit circle's OWN diagonal; corrections to 10.8, 10.9, 10.11 [proved; cert] (`annals_pa1_c1.py`, `annals_s81_c1.py`, `annals_stringpair_c1.py`)
+**The finding (from L27, UPRIME.md sec. 2; confirmed here).**
+- (PA_1), "interior string tiles are proper ancestors" (sec. 9.4), says every interior tile of the C_i boundary
+  string of T0 is a unit piece of C_i in T0's decomposition hierarchy. For c_i = 1 it holds only if the string graph
+  of each unit circle uses that circle's own diagonal:
+  - unit_diag(1, 1) = 1 + i;
+  - unit_diag(1, 1+2i) = 1 - i (generally, 1 + i or 1 - i as Im z is even or odd).
+- [cert, `annals_pa1_c1.py`, every c_i = 1 instance] With G1 = ±(1+i) for both circles (my 10.8), (PA_1) FAILS for
+  C_i = (1,1+2i) in every instance. The smallest is C0 = (4, 1+4i): interior tile (-1,1) is not a piece of (1,1+2i).
+  With G1' = ±(1-i), it fails for C_i = (1,1). With unit_diag it holds in all instances.
+
+**Why (the induction re-read).** The (PA_1) induction (sec. 9.4: DEC plus Lemma 8.1's concatenation, bottoming out at
+the i = 1 three-tile string (R^-, T_1^-, R^+)) is unchanged. Its steps are ±v(C_j, C_i), the vectors of C_i's own
+(semi-proper) parents. For C_i = (1,1+2i) the vector toward (1,1) is ±(1-i), by the half-angle rule: the tangency
+point lies below. So the base string is a string only in the graph with diagonal 1-i.
+- My 10.8 remark "1 - i is not a parent vector of a unit circle" is **wrong** for (1,1+2i), and so is R14-8's "G1 is
+  forced" read for both circles.
+- Correct statement: **each unit circle C uses G1(C) = grid + ±unit_diag(C)**, forced by the same reason R14 gave
+  (string steps must be ±v(C, P), P a parent of C).
+
+**Lemma 8.1 at c_i = 1 under unit_diag [proved].**
+- C_i = (1,1): unchanged, BASE at the base quadruple with e = vi0(base) = (-1-i, 1, i).
+- C_i = (1,1+2i): this circle is slot P1 of the base quadruple, whose own (a,b) = (-1, i) is NOT in a common sector of
+  G1(1,1+2i). But the base quadruple is not an instance (its centre has c = 1).
+- Every instance descends from one of the base's two children that keep (1,1+2i). By MOVE these have
+  (a,b) = (-1+i, i) and (-1, -1+i), and each pair is consecutive in G1(1,1+2i) (cyclic order 1, i, -1+i, -1, -i, 1-i).
+- So UNI holds from there on (MOVE preserves it), and (CROSS) and the concatenation follow as in 10.7.
+- [cert, `annals_s81_c1.py` rerun with unit_diag, 1,432 instances]: unique strings, concatenation and UNI(unit_diag)
+  all hold. (G1 and G1' alone also pass the concatenation cert, but only unit_diag gives (PA_1).)
+
+**10.9 (stringpair step) under unit_diag.**
+- The face types of G1(1,1+2i) are the reflections of G1's. Their three squares share exactly one vertex, so rho is
+  defined and the proof is unchanged.
+- Rerun of `annals_stringpair_c1.py` with unit_diag: see its log.
+
+**10.11 / R14-5 (unit left-lattice adjacency).**
+- The definition uses each circle's own semi-proper vectors: (1,1) gives ±(-1-i, 1, i); (1,1+2i) gives ±(1, i, 1-i).
+- Compatibility is unaffected. Corner contacts (both diagonals) are trivial, and edge contacts are unchanged. More
+  generally, L*-related unit odometers are restrictions of one quadratic Q (10.12), hence compatible for any λ.
+
+**Consequence.** (PA_1) is [proved] for c_i = 1 under unit_diag. The induction goes through with the per-circle graph,
+and nothing else in the 8.1 package changes.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1617,6 +1660,7 @@ the harness to k > 1 tiles per period is the next step.
 | `annals_76sym.py K [fig]`, `annals_76sym_600.log`, `fig_tile5_adjacency.txt` | P2: Claim 7.6 restricted: VAL of Q/S offsets vs real placements; C2/C3 triples = T4 instances for Q2 | 600: 30 s |
 | `lemma61_harness.py NMAX`, `lemma61_harness_8.log` | P5 harness: Lemma 6.1 on all one-tile periodic configurations n <= 8, IND vs EDGE footprint conventions; certificate of falsity under IND | 8: 26 s |
 | `lemma61k_harness.py NMAX K` (env CONV=EDGE/IND), `lemma61k_harness_7.log`, `lemma61k_harness_IND_6.log` | P5 harness with k <= 2 tiles per period, geometric E, combinatorial P.graph; 6.1-EDGE and 6.1* | 7: ~10 min |
+| `annals_pa1_c1.py K`, `annals_pa1_c1_1500.log` | (PA_1) at c_i = 1: interior string tiles are unit pieces of C_i, for G1 / G1' / per circle | 1500: slow |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
