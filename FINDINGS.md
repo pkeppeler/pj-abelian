@@ -4,6 +4,33 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:06Z (merge 58d4333: L24 8cc3161/1b0eedf, R23 39e7ae5, R24 c58c37a, L27 842cc26, P1 6333493, L21 91aed7f)
+
+- **R24 final (referee_25 sec. 8): (P-chain) PASS given the cited inputs.** F1-F4 and the step-4 sentence CLOSED;
+  exit codes confirmed (baseline 0, M1-M5 exit 1). Nit: cite L23 11.24 for the (EF-4) lattice clause. R24 retired.
+- **L27 (842cc26):** all three of pchain_check, sinst_check, dt2b_coverage exit 1 on any failed gate; N1-N3
+  24,816/24,816 and N4 8,544/8,544 gated (N4 not used as an input); descent below a Diamond A_n gated on data
+  (1,760/1,760; checks 10.4's conclusion, not a proof); dt2b_coverage gated; P4 at mirror Q cited next to R21 1.6;
+  SINST {R,T} test count quoted (12,512 at 1500); mutR logs regenerated (RESULT FAIL, exit 1).
+- **L24:** SG Diamond-corner one-owner clause [proved for all k >= 2 given FD-ID], refereed after R13 by R14
+  (referee_14 secs. 11-11b, final PASS); REPAIR_SUMMARY refreshed against PROOFMAP. Post-Diamond (EF-4) relabelled:
+  positions affine in k [proved]; the per-pattern case choice is constant on k = 2..26 but not derived, so the tile
+  part is [proved 2 <= k <= 26] (each Diamond Q is finite) and [cert] for k > 26. L24 now proves case constancy by
+  fixed-sign margins.
+- **R23 on the catalogue (referee_24 sec. 11): PASS WITH FIX.** Clean rerun identical; +-1 odometer mutants rejected.
+  Overstatements: the Hessian LIST still comes from data (patterns, not catalogue, from construction); the 100% /
+  98.90% shares include unit circles and band never compared; compared share is 22.6% (600) / 43.2% (7801); c0 = 4
+  patterns match by construction (about 26% of circle cell weight at 7801), so real evidence covers about 74%. Prereg
+  timing confirmed by the orchestrator from the message log (22:52:09Z before 22:56:14Z). Fixes sent to L29; the
+  identity-free run must also generate the Hessian list.
+- **L21 (91aed7f):** R21 and R20 fixes applied; 2.49 dependency stated; 2.50 B [proved, refereed R21]; gap check:
+  every consumed (R2) step lies on the 6 faces; DT2(b) scope answered independently (all 6 transitions at generic,
+  mirror, one-unit-parent Q); trace_rows gated (12,304 = 4 x 3,076 at 1500, PASS). r2_bridge 1500 14,200/14,200 with
+  the mu-in-L classifier (1,368 genuine K_sigma rows at 1500, H_Z on all).
+- **P1:** T6 settled (R19 referee_20 sec. 6); PROOFMAP Q10 stale.
+- Rerun queues consolidated into rr102 at 58d4333 (current versions of every newly cited script), behind the 28800
+  rerun and rr98.
+
 ## 2026-12-13 23:04Z (merge 3e9d1d3: P1 f421d44, L32 5751bd9; README 88fadad)
 
 - **L29: solver on a fully generated catalogue at W = 600 [cert, reported, commit pending]:** all 17 Hessians from
