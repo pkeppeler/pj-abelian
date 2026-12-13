@@ -92,10 +92,16 @@ for q in quads.values():
                     for m,U in TQ.items():
                         if m!="T1+": continue
                         off=(min(Sq)[0]-min(U)[0], min(Sq)[1]-min(U)[1])
-                        if {(a+off[0],b+off[1]) for (a,b) in U}==Sq:
+                        if {(a+off[0],b+off[1]) for (a,b) in U}==Sq and inL(off):   # M51 fix: the placement must be an L-translate of T1+
                             q4={(a+off[0],b+off[1]) for (a,b) in TQ["Q4-"]}
                             xq=(x[0]-tX[0],x[1]-tX[1])
-                            lab+=" [T1+-placed C1 tile; x on its Q4^- part: %s]"%(xq in AO.verts_of(q4))
+                            onq4 = xq in AO.verts_of(q4)
+                            # the TILDE cell owning Z's squares at x: T~1+ + mu (inside Z: Prop. A applies) or T1- + mu (not)
+                            atx=[(xq[0],xq[1]),(xq[0]-1,xq[1]),(xq[0]-1,xq[1]-1),(xq[0],xq[1]-1)]
+                            zsq=[s__ for s__ in atx if s__ in Sq]
+                            inq4=[s__ in q4 for s__ in zsq]
+                            cellZ = "T1- + mu (NOT inside Z)" if any(inq4) else "T~1+ + mu (inside Z)"
+                            lab+=" [T1+-placed C1 tile; x on its Q4^- part: %s; tilde cell of Z's squares at x: %s]"%(onq4, cellZ)
                 res.append(lab)
         st[(kind,"s=%d"%s_,tuple(sorted(res)))]+=1
 for k,v in sorted(st.items(),key=str): print(v,k)
