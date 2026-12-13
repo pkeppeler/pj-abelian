@@ -2521,11 +2521,25 @@ x = ρ(f) + λ for exactly one face f, and its three cells lie one each in X, Y,
   and Z; by (F2) it meets exactly 3. Three cells at a vertex form a face of the dual triangulation.
 - Uniqueness: x determines the face, since the ρ's are distinct (P4). ∎
 
-**Coverage.**
-- Proposition A covers the T5 family and the odd-s T4 family: 2,576 of 6,560 rows at c <= 600.
-- One input there is [cert] only, and is next to be made symbolic: "a parent tile at i^s (v_i0 ± v_0i)/2 is exactly
-  an L-cell". This is Annals' "T_i = R_i^1" identity from T4's proof, l.1594, with the rotation i^s. It is a
-  linear-form identity in Q's (v21, v32) for each (i, s, sign), checkable with the P1 engine.
+**Input (a) [proved, M48] (`annals_r2_sym.py`, log `annals_r2_sym.log`).** Every parent-tile placement used by a
+T4/T5 instance, at centroid offset i^s (v_i0 ± v_0i)/2 for s = 0..3 and i = 1, 2, 3 (24 cases), equals a Def. 7.1
+piece position ±w_i plus A v_01 + B v_02 with constant integers A, B. This is an exact linear identity in generic
+(v21, v32), POLY degree 1; Annals' "T_i = R_i^1" (l.1594) with the rotation i^s. So every parent tile is a full
+piece T_i^σ translated by an L_Q vector.
+
+**The tilde subtlety (M48).**
+- If the placement is the FULL T1+ (i = 1, σ = +), the tile is T~1+ + μ together with Q4^- + μ. The latter lies in
+  the T1^- + μ cell, so the tile is not a union of tilde cells there.
+- Proposition A applies verbatim unless x lies on that Q4^- part. `annals_r2.py` records this: at c <= 600, x is on
+  the Q4^- part in 348 rows (80 T4 with s = 1, and 268 T5 with s = 2). These are the overlap faces at level Q. They
+  need the L+/overlap-face argument (R14's 7.9-free L+ path, referee_16; 11.12), not Proposition A.
+
+**Coverage (M48).**
+- Proposition A, with input (a) proved, covers T5 and odd-s T4 minus the overlap-adjacent rows: 2,228 of 6,560 rows
+  at c <= 600.
+- Open:
+  - the 348 overlap-adjacent rows (L+ argument at level Q);
+  - the 3,400 even-s T4 rows (the nesting lemma below).
 
 **Open: the even-s T4 family (3,400 rows).**
 - Here Y = T_Q + w with w ∈ Λ \ L. The data show that Y is not a union of L-cells.
@@ -2550,9 +2564,12 @@ x = ρ(f) + λ for exactly one face f, and its three cells lie one each in X, Y,
 - The matcher (11.7 M29-M32): [cert], not refereed as such.
 - σ / mirror (11.11): R16.
 
-**Status of (R2):** [cert to 600]. Proved for the T5 and odd-s T4 families, given the parent-tile = L-cell identity
-([cert], symbolic check next). Open for the even-s T4 family (a nesting lemma) and for the Ford/Diamond terminal
-case.
+**Status of (R2) (M48):** [cert to 600].
+- [Proved] for the T5 and odd-s T4 families away from the overlap: Proposition A + input (a), 2,228/6,560 rows.
+- Open:
+  - the overlap-adjacent rows (348; L+ at level Q);
+  - the even-s T4 family (3,400; nesting lemma);
+  - the Ford/Diamond terminal case.
 
 ## 8. Impact on the project
 
@@ -2615,6 +2632,7 @@ case.
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
+| `annals_r2_sym.py`, `annals_r2_sym.log` | M48: (R2) input (a): every T4/T5 parent-tile placement = Def. 7.1 piece + integer L-combination (24 exact identities) | seconds |
 | `annals_r2.py K`, `annals_r2_600.log` | M46: (R2) source-triple structure in Q's L-cell complex: families, parent tile = L-cell, even-s T4 nesting patterns | 600: 10 min |
 | `annals_fordframe.py K`, `annals_fordframe_1500.log` | M44: Ford frame equivariance (FE): class law CL by successor rule (24 cases, sympy), EQ (12 cases), VAL 896 circles in 4 classes | 1500: 1 min |
 | `annals_diamondbase.py K`, `annals_diamondbase_1500.log` | M43: Diamond base T1-T5, Thm 7.4 for all k (discrete rectangles in rotated coords, affine bounds, K0 = 7, stretching-lemma check 0 diffs) + VAL both chains | 1500: 3 min |

@@ -86,7 +86,17 @@ for q in quads.values():
                     if m[0]!="T" or MQ[m][0]!=C_: continue
                     off=(min(Sq)[0]-min(U)[0], min(Sq)[1]-min(U)[1])
                     if {(a+off[0],b+off[1]) for (a,b) in U}==Sq and inL(off): hit=True
-                res.append("parent tile = L-cell" if hit else "parent tile NOT an L-cell")
+                lab="parent tile = L-cell" if hit else "parent tile NOT an L-cell"
+                # tilde subtlety: a T1+-placed C1 tile contains Q4^- + mu, which belongs to the T1^- + mu cell
+                if hit and "Q4-" in TQ and C_==Q.P[0]:
+                    for m,U in TQ.items():
+                        if m!="T1+": continue
+                        off=(min(Sq)[0]-min(U)[0], min(Sq)[1]-min(U)[1])
+                        if {(a+off[0],b+off[1]) for (a,b) in U}==Sq:
+                            q4={(a+off[0],b+off[1]) for (a,b) in TQ["Q4-"]}
+                            xq=(x[0]-tX[0],x[1]-tX[1])
+                            lab+=" [T1+-placed C1 tile; x on its Q4^- part: %s]"%(xq in AO.verts_of(q4))
+                res.append(lab)
         st[(kind,"s=%d"%s_,tuple(sorted(res)))]+=1
 for k,v in sorted(st.items(),key=str): print(v,k)
 bad=sum(v for k,v in st.items() if "NOT an L-cell" in str(k) or "NOT inside" in str(k) or "no cell" in str(k))
