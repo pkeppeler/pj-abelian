@@ -1,0 +1,89 @@
+trace_rows.py: K = 1500
+   ('A type D', 'chain length', 1) 1120
+   ('A type D', 'chain length', 2) 112
+   ('A type D', 'chain length', 3) 64
+   ('A type D', 'chain length', 4) 16
+   ('A type D', 'chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', True) 1312
+   ('A type D', 'non-terminal step Q scope', 'Annals-orientation', 'no unit parent') 8
+   ('A type D', 'non-terminal step Q scope', 'Annals-orientation', 'unit parent') 136
+   ('A type D', 'non-terminal step Q scope', 'mirror', 'no unit parent') 8
+   ('A type D', 'non-terminal step Q scope', 'mirror', 'unit parent') 136
+   ('A type D', 'row type used', 'T4 odd s') 1312
+   ('A type D', 'row type used', 'T5') 192
+   ('A type D', 'steps by row type', 'T4 odd s') 192
+   ('A type D', 'steps by row type', 'T5') 96
+   ('A type D', 'terminal', 'TERMINAL Diamond') 1312
+   ('A type F', 'chain length', 1) 4864
+   ('A type F', 'chain length', 2) 624
+   ('A type F', 'chain length', 3) 384
+   ('A type F', 'chain length', 4) 240
+   ('A type F', 'chain length', 5) 64
+   ('A type F', 'chain length', 6) 16
+   ('A type F', 'chain length', 7) 16
+   ('A type F', 'chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', True) 6208
+   ('A type F', 'non-terminal step Q scope', 'Annals-orientation', 'no unit parent') 320
+   ('A type F', 'non-terminal step Q scope', 'Annals-orientation', 'unit parent') 952
+   ('A type F', 'non-terminal step Q scope', 'mirror', 'no unit parent') 320
+   ('A type F', 'non-terminal step Q scope', 'mirror', 'unit parent') 952
+   ('A type F', 'row type used', 'T4 odd s') 6208
+   ('A type F', 'row type used', 'T5') 1344
+   ('A type F', 'steps by row type', 'T4 odd s') 1344
+   ('A type F', 'steps by row type', 'T5') 1200
+   ('A type F', 'terminal', 'TERMINAL Diamond') 608
+   ('A type F', 'terminal', 'TERMINAL Ford') 5600
+   ('A type g', 'chain length', 2) 1712
+   ('A type g', 'chain length', 3) 1728
+   ('A type g', 'chain length', 4) 1008
+   ('A type g', 'chain length', 5) 240
+   ('A type g', 'chain length', 6) 48
+   ('A type g', 'chain length', 7) 48
+   ('A type g', 'chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', True) 4784
+   ('A type g', 'non-terminal step Q scope', 'Annals-orientation', 'no unit parent') 744
+   ('A type g', 'non-terminal step Q scope', 'Annals-orientation', 'unit parent') 4096
+   ('A type g', 'non-terminal step Q scope', 'mirror', 'no unit parent') 744
+   ('A type g', 'non-terminal step Q scope', 'mirror', 'unit parent') 4096
+   ('A type g', 'row type used', 'T4 odd s') 4784
+   ('A type g', 'row type used', 'T5') 4784
+   ('A type g', 'steps by row type', 'T4 odd s') 4784
+   ('A type g', 'steps by row type', 'T5') 4896
+   ('A type g', 'terminal', 'TERMINAL Diamond') 1552
+   ('A type g', 'terminal', 'TERMINAL Ford') 3232
+   ('start junction faces', 'A type', 'D') 1312
+   ('start junction faces', 'A type', 'F') 6208
+   ('start junction faces', 'A type', 'g') 4784
+   ('orientation', 'generic', 'D') 656
+   ('orientation', 'generic', 'F') 3104
+   ('orientation', 'generic', 'g') 2392
+   ('orientation', 'mirror', 'D') 656
+   ('orientation', 'mirror', 'F') 3104
+   ('orientation', 'mirror', 'g') 2392
+   distinct (circle, x) start points, A type D 1312
+   distinct (circle, x) start points, A type F 6208
+   distinct (circle, x) start points, A type g 4784
+FACEGRAPH type-by-name functional: True
+FACEGRAPH annals T1+@0 T1-@(0,1) T3+@(0,1) type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3-@0', 'mirror'), ('T1+@0 T1-@(1,1) T2-@0', 'annals'), ('T2+@0 T2-@(-1,0) T3-@0', 'annals')] not reachable
+FACEGRAPH mirror T1+@0 T1-@(0,1) T3+@(0,1) type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3+@(0,1)', 'mirror'), ('T2+@0 T2-@(-1,0) T3+@(-1,0)', 'annals'), ('T2+@0 T2-@(-1,0) T3-@0', 'mirror')] not reachable
+FACEGRAPH annals T1+@0 T1-@(0,1) T3-@0 type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3+@(0,1)', 'mirror'), ('T1+@0 T1-@(1,1) T2+@(1,1)', 'annals'), ('T2+@0 T2-@(-1,0) T3+@(-1,0)', 'annals')] not reachable
+FACEGRAPH mirror T1+@0 T1-@(0,1) T3-@0 type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3-@0', 'mirror'), ('T2+@0 T2-@(-1,0) T3+@(-1,0)', 'mirror'), ('T2+@0 T2-@(-1,0) T3-@0', 'annals')] not reachable
+FACEGRAPH annals T1+@0 T1-@(1,1) T2+@(1,1) type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3-@0', 'annals'), ('T1+@0 T1-@(1,1) T2+@(1,1)', 'annals'), ('T1+@0 T1-@(1,1) T2-@0', 'mirror')] not reachable
+FACEGRAPH mirror T1+@0 T1-@(1,1) T2+@(1,1) type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3+@(0,1)', 'annals'), ('T1+@0 T1-@(1,1) T2+@(1,1)', 'mirror'), ('T2+@0 T2-@(-1,0) T3+@(-1,0)', 'mirror')] not reachable
+FACEGRAPH annals T1+@0 T1-@(1,1) T2-@0 type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3+@(0,1)', 'annals'), ('T1+@0 T1-@(1,1) T2+@(1,1)', 'mirror'), ('T1+@0 T1-@(1,1) T2-@0', 'annals')] not reachable
+FACEGRAPH mirror T1+@0 T1-@(1,1) T2-@0 type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3-@0', 'annals'), ('T1+@0 T1-@(1,1) T2-@0', 'mirror'), ('T2+@0 T2-@(-1,0) T3-@0', 'mirror')] not reachable
+FACEGRAPH annals T1+@0 T1-@0 T2+@0 type ['T4 odd s'] -> succ [('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'annals'), ('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH mirror T1+@0 T1-@0 T2+@0 type ['T4 odd s'] -> succ [('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'annals'), ('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH annals T1+@0 T1-@0 T2-@0 type ['T4 odd s'] -> succ [('T1+@0 T2+@(1,1) T3+@(0,1)', 'annals'), ('T1+@0 T2+@(1,1) T3+@(0,1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH mirror T1+@0 T1-@0 T2-@0 type ['T4 odd s'] -> succ [('T1+@0 T2+@(1,1) T3+@(0,1)', 'annals'), ('T1+@0 T2+@(1,1) T3+@(0,1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH annals T1+@0 T2+@(1,1) T3+@(0,1) type ['T5'] -> succ [('T1+@0 T2+@(1,1) T3+@(0,1)', 'annals'), ('T1+@0 T2+@(1,1) T3+@(0,1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH mirror T1+@0 T2+@(1,1) T3+@(0,1) type ['T5'] -> succ [('T1+@0 T2+@(1,1) T3+@(0,1)', 'annals'), ('T1+@0 T2+@(1,1) T3+@(0,1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH annals T1+@0 T2+@0 T3-@0 type ['T4 odd s'] -> succ [('T1+@0 T2+@(1,1) T3+@(0,1)', 'annals'), ('T1+@0 T2+@(1,1) T3+@(0,1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH mirror T1+@0 T2+@0 T3-@0 type ['T4 odd s'] -> succ [('T1+@0 T2+@(1,1) T3+@(0,1)', 'annals'), ('T1+@0 T2+@(1,1) T3+@(0,1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH annals T1-@0 T2-@(-1,-1) T3-@(0,-1) type ['T5'] -> succ [('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'annals'), ('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH mirror T1-@0 T2-@(-1,-1) T3-@(0,-1) type ['T5'] -> succ [('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'annals'), ('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH annals T1-@0 T2-@0 T3+@0 type ['T4 odd s'] -> succ [('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'annals'), ('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH mirror T1-@0 T2-@0 T3+@0 type ['T4 odd s'] -> succ [('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'annals'), ('T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'mirror')] REACHABLE from junction faces
+FACEGRAPH annals T2+@0 T2-@(-1,0) T3+@(-1,0) type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3+@(0,1)', 'mirror'), ('T1+@0 T1-@(0,1) T3-@0', 'annals'), ('T1+@0 T1-@(1,1) T2+@(1,1)', 'annals'), ('T1+@0 T1-@(1,1) T2-@0', 'mirror'), ('T2+@0 T2-@(-1,0) T3+@(-1,0)', 'annals'), ('T2+@0 T2-@(-1,0) T3-@0', 'mirror')] not reachable
+FACEGRAPH mirror T2+@0 T2-@(-1,0) T3+@(-1,0) type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3+@(0,1)', 'annals'), ('T1+@0 T1-@(0,1) T3-@0', 'mirror'), ('T1+@0 T1-@(1,1) T2+@(1,1)', 'mirror'), ('T1+@0 T1-@(1,1) T2-@0', 'annals'), ('T2+@0 T2-@(-1,0) T3+@(-1,0)', 'mirror'), ('T2+@0 T2-@(-1,0) T3-@0', 'annals')] not reachable
+FACEGRAPH annals T2+@0 T2-@(-1,0) T3-@0 type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3+@(0,1)', 'annals'), ('T1+@0 T1-@(0,1) T3-@0', 'mirror'), ('T1+@0 T1-@(1,1) T2+@(1,1)', 'mirror'), ('T1+@0 T1-@(1,1) T2-@0', 'annals'), ('T2+@0 T2-@(-1,0) T3+@(-1,0)', 'mirror'), ('T2+@0 T2-@(-1,0) T3-@0', 'annals')] not reachable
+FACEGRAPH mirror T2+@0 T2-@(-1,0) T3-@0 type ['T4 even s'] -> succ [('T1+@0 T1-@(0,1) T3+@(0,1)', 'mirror'), ('T1+@0 T1-@(0,1) T3-@0', 'annals'), ('T1+@0 T1-@(1,1) T2+@(1,1)', 'annals'), ('T1+@0 T1-@(1,1) T2-@0', 'mirror'), ('T2+@0 T2-@(-1,0) T3+@(-1,0)', 'annals'), ('T2+@0 T2-@(-1,0) T3-@0', 'mirror')] not reachable
+FACEGRAPH reachable even-s T4 faces: 0
+EVEN-S T4 STEPS ON JUNCTION CHAINS: 0
