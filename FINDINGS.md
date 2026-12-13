@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:15Z (L24 0f950e6, R25 ee304ad merged at 28ba06a)
+
+- **Theorem 10.3 is a correct implication, but the main line cannot use it as cited (R25 referee_26 sec. 6).**
+  - The implication (P) + (B) => (FS) passes with fixes T1/T2.
+  - PROOFMAP N14 cited "(N1) via Theorem 10.3 with (P) from PCHAIN". PCHAIN does not prove L21's (P): it has no string-tile clause and no Omega-closure. So that route never discharged its hypothesis. This is a citation error in our own proof tree, caught by a referee.
+  - The repaired route is shorter: (N1) = Theorem 10.1 step 1 + PCHAIN (G')/(D')/(F') at junctions + CEN at the centre. Theorem 10.3 is marked superseded.
+  - Theorem 10.1 itself has no referee report. R25 read step 1 and found it sound. R26 now covers step 1 and the 8.7 N <= 1 argument.
+- **Post-Diamond (EF-4) tile part: scope gap found (R25 sec. 7.4).**
+  - In ef4chain 1500, 816 of the 1,760 post-Diamond terminals have A_n = the big Diamond parent D_{k-1}, not a Q copy. All 640 T5 cases are among them.
+  - L24's ef4diam skipped these cases. Its "proved k <= 26" covered 944/1760, and 14.10's z3-over-k proof covers the Q-copy case only.
+  - R25 extended the check to the big parent: +288 splits and +12 patterns, all PASS at 1500. With that extension, the label "certified for all, proved k <= 26 for the Q-copy case" is accurate. L24 is extending the proof.
+  - Also from R25: case constancy is not implied by affinity plus finitely many k, because the case predicates are LIA membership tests, not affine equalities. 14.10's symbolic-k z3 encoding is the right tool; R25 referees it next. ef4chain is an ungated old copy of pchain_check that exits 0 on FAIL, and L24 is fixing it.
+- **Lemma 10.4 fixes applied (L24 0f950e6).** New Lemma 10.4a (one-owner => not a tip). The real in-frame nesting replaces the tautological query. L_1 is computed, not hard-coded. A DC1 gate is added. R25's mutants: M1-M7 killed, M8 survives as expected.
+
 ## 2026-12-13 23:14Z (R22 c677f92, L32 a62ef8f, L21 fb134d7, L29 293c6a7, L23 b66dce2 merged at 8bd8335)
 
 - **ROOT4: both parts independently re-derived (R22).** The base T3-T5 (517d62b) and 11.21(d) (c677f92) pass with R22's own code, which it wrote before reading L23's. All 24 partners exist. The mutant with a wrong c = 4 orientation fails (16 of 24 partners missing). The slope part was not re-derived.
