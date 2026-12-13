@@ -1,0 +1,8 @@
+k3_pairs.py: K = 600, depth <= 2, generic circles only
+  F tested (pair, x, y): 1230080
+  J centre: no pair: 108
+  J k=3: pair found, max depth 1, S: 1912
+  J k=3: pair found, max depth 2, R: 1448
+  FAIL J no pair: 108
+    first: ('J no pair', (28, (7, 20)), (0, 0), 'centre')
+RESULT: FAIL
