@@ -1,0 +1,3 @@
+# R tile is a Lambda_q-translate of a same-circle T piece: False 10080
+# R tile is an L = i Lambda_q translate of a same-circle T piece: True 10080
+# RESULT PASS (recorded fact)
