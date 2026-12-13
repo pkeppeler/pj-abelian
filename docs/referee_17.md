@@ -913,3 +913,79 @@ PASS).
   - STORED at q = 3, which is now [proved] as above.
 - **Status: c4 = 0 (item 4) is [proved] given L23 11.16 FE** (under R18's referee) and the trivial size-2 base. This
   supersedes sec. 13.2's "L1 not derived". Once 11.16 passes, c4 = 0 is proved outright.
+
+## 15. L24 (R1-base) steps 2-3 (LAP 14.1-14.2, corrected commit 5283a39)
+
+Reruns: `r1probe.py` and `jcorner.py` at 300 and 600, with `L21_DIR` set to a read-only `git archive` of `lines/`
+at ae0587d. (It must be the whole `lines/` tree: r1probe loads `../L27` relative to `L21_DIR`, so an L21-only copy
+fails to import.) All four logs are IDENTICAL: `r1step2_300/600.log`, `jcorner_300/600.log` (3 min and 2 min at 600).
+
+Own scripts:
+- `r17_r1step2.py`, logs `r17_r1step2_300.log` and `r17_r1step2_600.log`;
+- `r17_germ.py`, log `r17_germ_300.log`.
+
+The joint sets J_k(C) come from L21's construction (L27 builders; the loop is copied verbatim from jcorner). Everything
+else is mine:
+- the base-state enumeration (k = 3 junctions of X's level-1 tiling, and the c4 = 0 centre);
+- the own direction k (the unique world neighbour T_A + v_k holding both other squares at x);
+- the two ∂T_A-neighbours of x;
+- the X-level owner pattern at j with overlaps kept (a square may lie in both T1+ and T1-);
+- the T_C membership, seam ends, and level-1/level-2 subtile ownership in the germ recount.
+
+### 15.1 Step 2, three X-level types: **PASS on base states** (independent), [cert, cited] on string-step states
+
+- My classifier at 600 finds 1,832 generic base states, equal to L24's base ENTRY count. Their distance-1
+  own-direction joints are:
+  - **(E) 736, (K) 1,168, (O) 336**, with **0 of any other type**;
+  - at 300: 296 / 280 / 128.
+- L24's base TRIPLE counts at 600 sum to exactly the same: E 736, K 1,168, O 336. L24's stated totals (E 1,168,
+  K 1,288) include the 456 generic-step (C_i string tiling) states, which add E 432 and K 120 and no (O).
+- So the corrected classifier is right, as far as an independent footprint-with-overlaps classification of the base
+  states can tell.
+  - (O) is exactly: only A and N = 1±, 1∓ at j, 2 of the 4 squares in both, A owning 3 (reflex).
+  - (E) and (K) are convex corners of T_A.
+- Context, not a claim: the non-joint ∂T_A-neighbours of x are straight points of T_A (1,304), or (K)-shaped (120).
+- **Not independently checked:** the 456 string-step states (lvl 1-3). Their tiles are L27's `ct_tile_at` footprints;
+  I only reran L24's numbers for them. FIX (wording): LAP 14.1 could say that the type list for string-step states
+  is [cert] on 456 states with no (O).
+
+### 15.2 Step 3: **PASS WITH FIX**
+
+- **(D1) [proved]: correct.** T_S ⊂ T, so S owns at most T's single square at j. S owns both of x's T-squares. The
+  edge x-j keeps a T_S square on one side and a non-T square on the other.
+- **(D2): correct given its certificate** ("S owns exactly one of A's squares at j", 336/336; rerun IDENTICAL).
+- **"Germ list finite: G plus (O) → G": PASS as a type statement.**
+- **FIX: "along the (P) descent of x, G persists until x's squares split" is not yet justified beyond the base
+  level.** D1 needs the descent tile to be a level-1 subtile of T_C that owns j's square as well as x's two squares.
+  The step-3 certificate shows this at base level only. The (P) generic step goes to the C_i string tile
+  `ct_predict` returns, and no argument identifies it as a level-1 subtile containing j's square. Either add that
+  argument (e.g. via 9.7's "interior string tiles lie in T_0" plus the step-3 ownership at every level), or downgrade
+  the sentence to [cert] at the levels checked.
+
+### 15.3 (R1-G)(c) does not follow from the germ: **PASS (the counterexamples are real)**; the diagnosis is plausible but unproved
+
+- **Counterexamples recomputed with my own code** at 300: germ instances 4,152, of which w ∈ J_{k(w)} in **1,056**,
+  exactly L24's numbers. That is my own k(w), seam-end test, same-subtile test and convex/straight tests, with J
+  cited. At 600, `jcorner.py`'s rerun is IDENTICAL (3,920 of 15,216); I did not recount 600 with my code.
+- **So (c) is not a consequence of T_C plus its level-1 tiling plus the germ.** That claim is right.
+- **"The missing input is X-level": plausible, not established.** The data refute an intrinsic *level-1* germ, but a
+  finer intrinsic invariant (deeper levels of T_C's own tiling) is not excluded by them.
+  - My test (`r17_germ.py`) refines the germ with level-2 ownership: w and c seam ends at level 2, and "one level-2
+    subtile". **It does not separate either:** in each level-2 signature both outcomes occur (signature (no, no, yes):
+    560 with w ∈ J vs 2,448 not; signature (yes, no, no): 496 vs 648).
+  - So level 1 and level 2 are both insufficient. That is consistent with L24's diagnosis, but it is still not a
+    proof that no intrinsic statement can work.
+  - FIX (wording): LAP 14.2 should say "the extra input is not available at germ level 1 (cert), nor with level-2
+    ownership (R16 cert); X-level information is the natural candidate". It should not say "has to be X-level".
+- **The ratio-cell assessment** (L23 11.14's method needs J_u(C) at vertex level for generic C, a recursive object):
+  agreed. This is the same obstruction as the germ data.
+
+### 15.4 Verdicts
+
+| Claim | Verdict |
+|---|---|
+| Step 2: exactly three X-level types (E), (K), (O), with corrected counts | **PASS** (base: independent and exact; string-step: [cert], rerun only) |
+| Step 3: D1 [proved], D2 [proved from cert], finite germ list | **PASS WITH FIX** (persistence along the descent beyond base level is not justified) |
+| (R1-G)(a), (b) [cert] | **PASS** (reruns IDENTICAL) |
+| (R1-G)(c) not implied by the germ; 3,920/15,216 | **PASS** (counterexamples real; recount at 300 exact) |
+| "The missing input is X-level" | **PASS WITH FIX (wording)**: level 1 and 2 are refuted as sufficient; X-level is not proven necessary |
