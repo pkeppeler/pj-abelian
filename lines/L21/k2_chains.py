@@ -30,7 +30,7 @@ def main(K, DEPTH):
         if cs[0] == 0 or cs[1] == 1: continue
         g = G[C]
         pieces = []
-        def rec(P, sh, depth, top):
+        def rec(P, sh, depth, top, parent=None):
             for i, (Q, sh2, pt) in enumerate(tiles[P].subs):
                 if sh2 is None: continue
                 t = ga(sh, sh2); S = frozenset(R8.shift(get(Q).S, t)); V = frozenset(R8.foot(S))
@@ -49,9 +49,11 @@ def main(K, DEPTH):
                     tm = (a_ - (a_.numerator // a_.denominator), b_ - (b_.numerator // b_.denominator))
                 ext = lambda z, gp=gp, t=t, d0=d[y0], exx=exx, eyy=eyy, y0=y0: gp(gs(z, t)) + d0 + exx * (z[0] - y0[0]) + eyy * (z[1] - y0[1])
                 key = (Q, tm, tuple(ext(p) for p in ((0, 0), (1, 0), (0, 1))))
-                pieces.append(dict(P=Q, t=t, S=S, V=V, inner=frozenset(R8.inner(S)), depth=depth, top=lab, key=key))
-                if depth < DEPTH and Q[0] > 1: rec(Q, t, depth + 1, lab)
-        rec(C, (0, 0), 1, None)
+                me = dict(P=Q, t=t, S=S, V=V, inner=frozenset(R8.inner(S)), depth=depth, top=lab, key=key, kids=[])
+                pieces.append(me)
+                if parent is not None: parent["kids"].append(me)
+                if depth < DEPTH and Q[0] > 1: rec(Q, t, depth + 1, lab, me)
+        rec(C, (0, 0), 1, None, None)
         lvl1 = [p for p in pieces if p["depth"] == 1]
         fI = R8.inner(T.S)
         W = [x for x in fI if not any(x in p["inner"] for p in lvl1)]
@@ -85,6 +87,34 @@ def main(K, DEPTH):
                 cand = (dep, len(used), rel, circ[0])
                 if best is None or cand < best: best = cand
             if "2+2" in stype:
+                # descent with chain keys (same key = same global extension)
+                A_, B_ = subs_x
+                def own_(p): return [q for q in sqx if q in p["S"]]
+                while True:
+                    if A_["key"] == B_["key"]: jd = None; break
+                    mv = False
+                    for side in (0, 1):
+                        Y = (A_, B_)[side]; oy = own_(Y)
+                        ch = [z for z in Y["kids"] if any(q in z["S"] for q in oy)]
+                        if len(ch) == 1:
+                            if side == 0: A_ = ch[0]
+                            else: B_ = ch[0]
+                            mv = True; break
+                    if not mv:
+                        capped = any(Y["P"][0] > 1 and not Y["kids"] for Y in (A_, B_))
+                        jd = "cap" if capped else max(A_["depth"], B_["depth"]); break
+                if jd == "cap": st["descent hit the depth cap (no conclusion)"] += 1
+                elif jd is None: st["descent: the two sides become one chain"] += 1
+                if jd is not None and jd != "cap":
+                    # minimal depth of a chain owning a diagonal pair: max depth of the two owning members
+                    bestd = None
+                    for key, mem in chains.items():
+                        for (q1, q2) in ((sqx[0], sqx[2]), (sqx[1], sqx[3])):
+                            m1 = [m["depth"] for m in mem if q1 in m["S"]]; m2 = [m["depth"] for m in mem if q2 in m["S"]]
+                            if m1 and m2:
+                                dd = max(min(m1), min(m2))
+                                if bestd is None or dd < bestd: bestd = dd
+                    st[f"double junction at depth {jd}: diagonal chain needs depth {bestd} (excess {None if bestd is None else bestd - jd})"] += 1
                 dg = False
                 for key, mem in chains.items():
                     ow = [any(q in m["S"] for m in mem) for q in sqx]
