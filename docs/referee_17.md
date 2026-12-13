@@ -776,3 +776,140 @@ Read line by line where T6 / "intersect" / corner contacts occur:
 
 So no consumer uses T6's first clause in the footprint sense at a Ford circle with q2 >= 2. L23's claim holds. The
 only footprint-sense uses at Ford are clauses (b) and (c), which are true there.
+
+## 13. L21 base cases, item 4 (JC.md sec. 2.41, 9cb3df5)
+
+Reruns (clean archive of `claude/sleepy-newton-ik980m` at 47b1882; no `--log`):
+- `c4z3.py`: IDENTICAL to `c4z3.log` (z3 installed in the scratch env; 2.5 s).
+- `c4z_layout.py 600`: IDENTICAL.
+- `c4p_series.py 300` and `600`: every committed line reproduces. The current script prints **10 more lines**, the
+  "other owners at x" rows, which the committed logs lack. Those rows are exactly what JC's "finite owner pattern"
+  counts rest on, and they check out at 600: 424 (Y, pred) = 2 x (16+44+80+72), and 384 (pred, pred) = 176+208.
+  **FIX (L21):** regenerate both c4p logs.
+
+Independent check: `r17_c4z_real.py 600`, log `r17_c4z_real_600.log`. It uses L23's builder (`annals_odo`), not L21's
+L27/L24 builders or the L1-L3 encoding, and tests the theorem's *conclusions* on the real tiles of all 108 c4 = 0
+generic X to 600:
+- **BF:** at every 3-owner vertex, the two-square block's pair is perpendicular to that block's line axis
+  (v(L, C_A)): 432/432.
+- **JUN:** T1±: one level-2 owner, 216/216. T2±/T3±: a same-sign pair of two different circles, 216/216.
+- **CEN:** a same-sign pair, 216/216.
+- **Non-vacuity:** at 2-owner vertices, pairs parallel to the line axis occur (3,152). 0 failures.
+
+### 13.1 c4 = 0: the z3 theorem given L1-L3: **PASS**
+
+- **Encoding.**
+  - The six boxes in `c4z3.py` are exactly `c4z_layout.canon`, and L1 is checked there by square-set equality under a
+    D4 map g: 108/108.
+  - The sub-block test inverts the block map correctly: the transpose for h5; (x,y) -> (y, q-1-x) inverts h1.
+  - The same-sign partition {E1,E3}, {E4,E2} matches L23 9.6's E1 = T1^+, E2 = T1^-, E3 = T2^+, E4 = T2^-.
+  - BF quantifies over all ordered (B, C) and both horizontal pairs. JUN quantifies A's parents and its line slot
+    where they are free (m < o).
+- **The six non-vacuity controls** do what they say. (vi) in particular shows that L3 is used: 4 JUN cases fail with
+  the rule flipped.
+- **L1-L3 are exactly what the z3 proof assumes, with one implicit assumption.** z3 encodes only one map per class (h5,
+  or h1). The certificate accepts a block when its layout matches with the sign partition under both maps of a
+  σ-related pair ({5,7} or {1,3}), and the claims are σ-invariant:
+  - σ about the block centre exchanges E1 ↔ E2 and E3 ↔ E4, so it preserves the partition into {E1,E3}, {E4,E2};
+  - a one-owner pair stays one-owner.
+  So this is sound. JC should say it in one line.
+- **The real-data check above confirms the conclusions independently** (BF, JUN, CEN, 0 failures).
+
+### 13.2 Do L2 and L3 follow from the frame class law, so that c4 = 0 is proved outright? **Partly: L2 and L3 yes, L1 no.**
+
+- **L2 (own-slot orientation) follows** from:
+  - (i) the frame class law. A Ford tile with its line in its own slot 2 is orientation-reversing relative to the
+    canonical Ford frame; slot 3 is orientation-preserving. This is REPORT 11.16 FE, under R18's referee, and my
+    `r17_ford_t6_real`: line slot 2 ⟺ REVERSING, slot 3 ⟺ preserving, 376/376 each. fcz3's frame (sec. 4's,
+    E1 = [0,q1)², line axis vertical, v(L,C) = -qi) differs from L23's canonical Ford frame by a rotation, so the det
+    classes agree.
+  - (ii) X's own frame map g is a rotation. `c4z_layout_600.log`: g ∈ {h0, h3}, 54 + 54. So a block's class in X's
+    frame equals its absolute class. This is part of L1 [cert].
+  - (iii) The line axis is horizontal in X's frame (the "horizontal [cert]" of the c4z3 header). Within a det class,
+    the two maps sending sec. 4's vertical line axis to horizontal are {h5, h7} (det -1) or {h1, h3} (det +1). Each
+    pair is σ-related, and the claims are σ-invariant.
+
+  So L2 ⟸ 11.16 + L1 (g a rotation, line axis horizontal) + σ-invariance.
+- **L3 (which slot) follows from the successor rule (l.847)** plus the stored convention "slot 1 = the largest
+  parent". It is a statement about cyclic order only.
+  - **T1** (C1, denominator n = a + b, parents C2, C3, L): X's quadruple is the successor of C1's. So C1's parents
+    are in X's cyclic order with L in C1's slot: (L, C2, C3). Starting at the larger of C2, C3:
+    - a > b gives (C2, C3, L), the line in slot 3;
+    - b > a gives (C3, L, C2), the line in slot 2.
+
+    This is exactly L3 for T1.
+  - **T2, m = a > o = b:** C2 is the youngest of (L, C2, C3), so C1's quadruple is C2's successor. C2's parents in
+    cyclic order are (L, D, C3), with D of denominator a - b. Starting at the larger:
+    - a - b > b gives (D, C3, L), slot 3;
+    - b > a - b gives (C3, L, D), slot 2.
+
+    So the line is in slot 3 iff o < m - o. This is L3.
+  - **T3, m = b > o = a:** C3's parents are (L, C2, D). Starting at the larger:
+    - a > b - a gives (C2, D, L), slot 3;
+    - otherwise (D, L, C2), slot 2.
+
+    So the line is in slot 3 iff o > m - o. This is L3.
+  - Both T2 and T3 match the cert's 208/208.
+- **L1 (the canonical level-1 layout, and that g is a rotation) does not follow.** It needs the Def. 7.1 offsets of
+  a c4 = 0 X with three Ford parents of one line, symbolically in (a, b). That is the routine-looking computation JC
+  names, not done. It would be the same kind of check as L23 11.14's VAL / 9.6.
+- **So c4 = 0 is [proved given L1 (cert to 600) and 11.16]**, not outright.
+  - The L3 derivation above should be added to JC 2.41, replacing "[cert]".
+  - L2 should be cited as 11.16 + L1 (ii)/(iii) + σ-invariance.
+  - Proving L1 symbolically would close c4 = 0.
+
+### 13.3 c4 > 0: **PASS (the status [cert only] is correct)**, with two wording FIXes
+
+- **"Positions constant per series": true but mostly vacuous.** At 600, 100 of the 188 series are singletons
+  (`series by number of X circles`). So the 376/376 is non-trivial only on the 88 multi-circle series (176 (series,
+  label) pairs). FIX: report that.
+- **"Series unbounded":** the data show growth (84 → 188 series; distinct A 22 → 42; max k grows with K). That is
+  evidence, not proof.
+  - A proof sketch: every Ford circle A (q >= 2) is the slot-2/3 parent of some generic c4 > 0 X. One example is a
+    child of (A, Y, pred) with a non-line Y, which exists for every A. Each such A gives its own series.
+  - So no finite family of per-series AFF statements covers all A. The conclusion stands. FIX: replace "Not finitely
+    many series" with that one-line argument, or label it [cert: growth].
+- **The reduction to "a compatibility lemma for Def. 7.1 offsets"** is stated as an open lemma, correctly. The owner
+  data (now reproduced: 424 + 384 at 600) support the dichotomy (Y-block with pred's T1) / (pred T1+ with pred T1-). It
+  is not refereeable as a proof yet.
+
+### 13.4 Item 2 (L24 (R1-base) step 2): not started
+
+## 14. L21 JC.md 2.42 (f5d2954): L1-L3 derived from FE (`c4z_derive.py`): **PASS WITH FIX**
+
+Rerun (clean archive of the branch at 8007422+): `c4z_derive.py` IDENTICAL to `c4z_derive.log` (4 + 12 + 8 cases,
+PASS).
+
+- **Copied helpers faithful to 93a6d88: yes.** `p54`, `CLASSES`, `ROTS`, `eq`, `stored_from_vi0` and `class_of`
+  are textually identical to `lines/L23/annals_fordframe.py` at 93a6d88 (diffed by eye, line for line).
+- **Slots.** L24's `build_all` (`l24common.py:77`) calls `annals_odo.enumerate_quads`, so L21's "stored slots" are
+  those slots, as claimed. c4z_derive's `child()` is that code's successor rule, verbatim.
+- **STORED vs. FE's CL premise: consistent, and in fact [proved] by construction for every q >= 3, with no base
+  needed.**
+  - CL derives each Ford child's roles as `croles = {0: 1, kept: 2, other: 3}`: stored slot 1 = Annals label 1 = the
+    old child = the larger Ford parent. That is STORED.
+  - More simply, `enumerate_quads` gives every child stored parents (C0, A[1], A[2]), where C0 is the parent node's
+    child. A proper quadruple has c0 > the other parents (l.840), so C0 is the child's largest parent. So stored
+    slot 1 is always the largest parent, for every node below the base.
+  - For a Ford circle with q = 3 that is the c = 4 circle (q = 2), its larger Ford parent. So the "q = 3 base
+    [cert]" of STORED can be replaced by this one-line argument.
+  - The 568/568 data are corroboration.
+- **Mutants** (on a copy; all caught by FAIL lines):
+  - H swapped (transpose <-> quarter turn): 13 FAILs;
+  - the L3 T1 condition flipped: 5;
+  - the class law without the conjugation for the mirror class: 3;
+  - STORED dropped (all 6 placements of C): the script crashes (KeyError).
+
+  **FIX:** `c4z_derive.py` and `c4z3.py` print "RESULT FAIL" but always exit 0. Add `sys.exit(0 if ok else 1)`, so
+  that a failing run is visible to harnesses.
+- **The derivation matches my sec. 13.2.** L1's g_X ∈ {z, -iz} are exactly the data's D4 classes 0 and 3, both
+  rotations. L2 is the class law composed with g_X. L3 reproduces the successor-rule argument I gave (T1, and T2/T3
+  with m > o).
+  - Coverage is complete: L1 for both lines and both C placements; L2 for C and for any Ford block B with the same
+    line and either placement, own sizes r1 > r2 symbolic; L3 for both placements of B and both orders of o, m - o.
+- **Remaining finite bases:**
+  - size-2 Ford blocks (c = 4: four unit squares, D4-symmetric, so z3 leaves the orientation free there and
+    quantifies it);
+  - STORED at q = 3, which is now [proved] as above.
+- **Status: c4 = 0 (item 4) is [proved] given L23 11.16 FE** (under R18's referee) and the trivial size-2 base. This
+  supersedes sec. 13.2's "L1 not derived". Once 11.16 passes, c4 = 0 is proved outright.
