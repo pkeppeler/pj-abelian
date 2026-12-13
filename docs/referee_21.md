@@ -195,6 +195,16 @@ one-unit circles: every face as in FACES (Annals) or its (φ, M)-image (mirror),
   C2, C3, C4, which is the c0 = 4 root when c2 = 4 is youngest. Its "Ford/Diamond base" should also name ROOT4.
 - **FIX text for 11.20:** add "(iv) Q2 the c0 = 4 root (c2 = 4): T1-T5 by direct check at the two root quadruples
   (`annals_tiles73.py`, c = 4; R21 `r21_root4.py`)", and drop the "C5/C6 a line" reading of Ford for c2 = 4.
+- **Addendum (after the orchestrator forwarded R15's referee_15 sec. 13.1(b)).** R15 calls the split exhaustive
+  because "a line among [the parents] gives a Ford circle (the Ford base 11.14/11.16, including ... c = 4)". At head
+  56f8f37 the Ford base does not include c = 4:
+  - 11.14 states q1 > q2 >= 1, so q = 2 (q1 = q2 = 1) is excluded;
+  - VAL runs on 4 < c only, and `annals_fordbase.py` skips `q.C[0] <= 4` (l.290);
+  - 11.16 FE is stated for 4 < c;
+  - L23 itself lists "c0 = 4 and the roots" as a separate finite base (REPORT l.2241, l.2504 at 56f8f37).
+
+  R15's sec. 1.3 c = 4 exhaustion concerns 9.1's (SS), not Lemma 7.3 T1-T5. So the FIX above stands. It is a
+  citation gap, and `r21_root4.py` closes it.
 
 ## 3. P4: distinctness, and circularity with P.threes
 
@@ -292,3 +302,120 @@ one-unit circles: every face as in FACES (Annals) or its (φ, M)-image (mirror),
    - `annals_75sym.match`: restrict T5 to rotation pairs;
    - "the only unit tiles are the C3 pieces" holds among the 18 only;
    - "v23 is the only change" is invisible to P1m (sec. 1.1).
+
+---
+
+# Item 2: L27 W2.md 10.11-10.15 (scope extended by the orchestrator; DT2(b) treated as a cited input)
+
+Read at `claude/sleepy-newton-ik980m` head 56f8f37, which contains the inL(off) fix (0cc9301 via f6c19df), 1f61d13
+(10.13, 10.14) and e4eae06 (10.15). Clean copy: `git archive 56f8f37`. L27's scripts add `../L23` to sys.path
+themselves, so they run directly under `python3 -I`. **10.15 is pending**: the orchestrator will send the hash of
+the version with non-vacuity gates in `dt1_z3.py`.
+
+## 8. Reruns (item 2)
+
+All IDENTICAL to the committed logs at 56f8f37:
+- `dgg_chain.py 600`, `dgg_chain.py 1500`;
+- `dgg_inv.py 1500`, `dgg_inv.py 1500 --all`;
+- `diamond_term.py 1500`;
+- `ydeep.py 600`, `ydeep.py 1500`.
+
+`dgg_chain_1500.log` is IDENTICAL to L23's `annals_r2_dggchain_fixed_1500.log` once L23's 3-line provenance header
+is removed. Logs are in the scratch dir; the committed ones are the reference.
+
+## 9. 10.11 (Dgg chains, row types): **PASS**
+
+- The fix. The overlap-adjacent test now requires the T1+ offset `off` to be in L_Q (`_inLo`), as in L23's
+  `annals_r2.py` after M51. The same test is in `dgg_inv.py` (l.91-94) and `ydeep.py` (l.105-108).
+- **Mutant** (only `and _inLo` dropped, `dgg_chain_1500_mut_noinL.log`): 248 overlap-adjacent rows come back,
+  128 T5 + 120 odd-s T4, including the retracted example C0 = (265, 385+244i). That is exactly the retracted first
+  version. So the L_Q condition is the whole difference, and the corrected count (0 overlap-adjacent, 0 even-s,
+  672/672 on T5 / odd-s T4 rows, all Diamond terminals) is what the fixed test reports.
+- Note on my item-1 finding (sec. 1.3). The scripts pick the four junction faces as the face strings with every
+  member "@0". M fixes (0, 0), so this selection is also right at mirror circles, even though the mirror face
+  strings are labels, not offsets.
+- Status: [cert to 1500] as labelled.
+
+## 10. 10.12 (invariant, transfer, exit, DT1/DT2 inputs): **PASS WITH FIX**
+
+**Transfer lemma: PASS WITH FIX (justification of N3).**
+- The proof says the new members "are cells of Q_j's L-cell complex at x", and uses (F2) to get "one owner per
+  square". The new members are F_{j+1}'s *source* triple, e.g. Q2+ ⊆ T1+, not cells. The step is still true, for
+  this reason: canonical (R2) makes them a touching triple (P1/P2 + IH at Q_j's smaller quadruples) with x as its
+  unique common vertex.
+  - Each touching pair's common path contains x, so it has an edge at x. That edge separates a square of one member
+    from a square of the other.
+  - Three members, four squares around x, every pair separated by an edge at x: this forces all four squares to be
+    owned, one member owning two adjacent squares and the others one each.
+  - That is N3. The rest of the proof (sq_A avoids the other two old members, hence the two new members nested in
+    them) is right.
+- Replace "cells ... (F2)" by this touching-triple argument. (F2) is not needed here.
+
+**Base (I_0) and the scope of A: FIX (scope).**
+- 10.12 defines A as *the level-1 subtile owning two squares at x*. The scripts pick A among the Diamond *T-members of
+  the source triple*. These differ.
+- My census, `r21_junction_A.py 1500` (independent; real tiles; all generic C0 with a Diamond parent; all four
+  junction faces), finds **752** junctions with a Diamond two-square A, not 656. The extra 96 (DDU 88, DFU 8) have
+  **A = T1±**: C1 is the Diamond D_k in DDU/DFU, and T1± is never a member of a junction source (Q/S pieces are).
+- So "A_0 = A, A is a member of F_0's source triple" is false for them. They are a strict step at level 0. In 96/96,
+  one source member holds both A-squares, and it is a Def. 9.3 piece of A (Q2+/Q3+ for T1+, S-pieces for T1-). So (E1)
+  holds and x is not a split tip (10.1).
+- In general this is the transfer argument applied to the face -> source passage: source members nest in the face's
+  T-pieces. 10.14 step 1 says exactly this, and `ydeep.py` counts these rows ("Y_D = A: E1 96"). Mathematically,
+  nothing is missing.
+- But 10.12's "(E1) never occurs (0/656 rows, all families)" is an artefact of the selection. Fix: state 10.12 for
+  A ∈ {T2±, T3±} (or take A_0 = the source member holding sq_A), and point to 10.14 for A = T1±.
+
+**Exit (E1)/(E2): PASS.**
+- (E2) "the terminal is Diamond, not Ford".
+  - Members of a Q-instance are T_Q and placements of Q's parents.
+  - A circle tangent to a line has that line as a parent, because lines are roots. So a Ford Q's parents other than
+    the line are tangent to it, and so is Q.
+  - D_m (m >= 2) has parents D_{m-1}, U, U', so it is tangent to no line.
+  - The c = 4 root (units and a line) cannot be the terminal either, since D_m (m >= 2) is none of its members.
+- In (E2), A_n owns exactly two squares at x, by the two-owner pattern above, which is DT1's hypothesis.
+
+**DT1 and DT2 as used.**
+- DT1 is in sec. 12 (pending).
+- DT2(a): the junction sources are T4 with odd s. This follows from P2/P2m (rerun IDENTICAL, sec. 1.1).
+- DT2(b) is cited, per the brief (10.16 / L32).
+
+**Theorem (T7-D via chains): PASS** given (i) canonical (R2) on T5 / odd-s T4 rows (cited; my item 1 makes it
+[proved] at every generic Q once the c0 = 4 case is named), (ii) DT1, (iii) DT2(b).
+- Wording FIX: the "(F2) [proved by R16, not independently checked]" line is stale. referee_15 sec. 10 is the
+  independent check.
+
+## 11. 10.13 (second proof on DDU, DUg, DDg via DT1 + DT2(a)): **PASS WITH FIX (scope)**
+
+- The claim "Q_0 is a Diamond" has a short proof for all q, which 10.13 leaves unwritten.
+  - The four junction sources are P2 triples. Each is a T4 instance for Q2 = the quadruple of the Annals-role C2
+    (stored slot 3 at mirror circles, P2m). So Q_0 = Q2.
+  - In DDU, DUg and DDg, C2 is the Diamond.
+    - DDU: (C1, C2, C3) = (D_k, D_{k-1}, U).
+    - DUg and DDg: a Diamond cannot be C1. C1's parents C2, C3 would lie in {D_{k-1}, U, U'}, contradicting a
+      generic parent. So C1 = g and C2 = D.
+  - Hence Q_0 is a Diamond and the first instance is terminal.
+- **FIX 1.** "In DDU and DDg, C3 is Diamond as well" is wrong for DDU: there C3 = U and C1 = D_k.
+- **FIX 2 (scope).** "A is a member of it" holds only for A ∈ {T2±, T3±}. In DDU, A = T1± occurs in 88 rows
+  (sec. 10). It is not a member, so the second proof does not cover it. Those rows are covered by 10.14 (level-0
+  E1) and by 10.2's z3 proof, which ranges over every Diamond subtile, T1± included. With A = T2±/T3± the
+  conclusion (T4, s odd, so DT1 gives a pole) is right.
+
+## 12. 10.14 (Y_D at every depth): **PASS**, given the cited inputs
+
+Step by step:
+- 1 (the chain walks down the tower): transfer lemma, with the N3 justification of sec. 10. The face -> source
+  passage is a step of the same kind.
+- 2 (above Y_D the tower is generic).
+  - A Ford tile's Def. 9.3 pieces are the tiles of its parents: a line point, and circles tangent to that line,
+    which are Ford, unit or the c = 4 block.
+  - By induction, no Diamond lies below a Ford piece. The c = 4 block's pieces are units.
+  - Pieces above Y_D are not Diamond (by the choice of Y_D), not Ford (else nothing Diamond below), and not unit
+    (they own two squares). So they are generic.
+- 3 (no terminal while A_j is generic): members of Ford/Diamond/root instances are never generic. Termination: c
+  strictly decreases along the chain.
+- 4 (exit at Y_D): as (E1)/(E2) in sec. 10.
+- 5 (terminal parity): DT2(b) extended, cited (10.16; L32 is proving it).
+- Data: rerun IDENTICAL. It agrees with my census: "Y_D = A" 752 = my 752, and "E1 96" = my 96 T1± rows.
+
+**Sec. 12a. 10.15: pending the gated hash.**
