@@ -10,6 +10,9 @@ lemmas for the outer regions `E` and the wedge `W`, distinctness of line points 
 fan-level assembly lemmas `child_subset`, `piece_subset`, `fans_disjoint`, `piece_fan_disjoint`.
 -/
 
+/-- Dyadic box bounds from a case split on `s`, `w` (used by the generated relation proofs). -/
+macro "bx" : tactic => `(tactic| first | (norm_num <;> linarith) | linarith)
+
 namespace SandpileL8.YSide
 
 open SandpileL8.CertPilot (orient)

@@ -17,9 +17,6 @@ open SandpileL8.CertPilot (orient)
 
 set_option maxHeartbeats 4000000
 
-/-- Dyadic box bounds from the case split. -/
-macro "bx" : tactic => `(tactic| first | (norm_num <;> linarith) | linarith)
-
 theorem ly29_ii_L : ∀ s w : ℝ, 0 < s → s < 1 → 0 ≤ w → w ≤ 1 → (false = true → w ≠ 0) → (false = true → w ≠ 1) →
     ∀ y, InU (pt29 (.L 5) s w) [(pt29 (.L 6) s w), (pt29 (.L 7) s w), (pt29 (.P 0) s w), (pt29 (.L 1) s w), (pt29 (.L 2) s w), (pt29 (.L 3) s w), (pt29 (.L 4) s w)] y → InU (pt29 (.P 4) s w) [(pt29 (.P 5) s w), (pt29 (.P 6) s w), (pt29 (.P 7) s w), (pt29 (.P 0) s w), (pt29 (.P 1) s w), (pt29 (.P 2) s w), (pt29 (.P 3) s w)] y := by
   intro s w hs0 hs1 hw0 hw1 f0 f1

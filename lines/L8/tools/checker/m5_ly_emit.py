@@ -265,9 +265,6 @@ open SandpileL8.CertPilot (orient)
 
 set_option maxHeartbeats 4000000
 
-/-- Dyadic box bounds from the case split. -/
-macro "bx" : tactic => `(tactic| first | (norm_num <;> linarith) | linarith)
-
 ''' + "\n\n".join(ths) + "\n\nend SandpileL8.YT\n")
 
 for k in sorted(FANS):
