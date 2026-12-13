@@ -2516,7 +2516,9 @@ x = ρ(f) + λ for exactly one face f, and its three cells lie one each in X, Y,
 
 *Proof.*
 - By 6.1-EDGE at level Q (induction hypothesis) the complex is a tiling dual to G(Q). No lattice vertex lies in 4
-  cells (R16, referee_17 sec. 1.1 (F2)).
+  cells: (F2), proved in docs/referee_17.md sec. 1.1 (first version, commit 7084017; also cited in REPORT 5.3, M38).
+  **Status of (F2): [proved by referee R16, not independently checked].** R16 both proved it and refereed its use, so
+  this is not an independent check until another session reads it.
 - X, Y, Z have disjoint interiors and each owns a square at x. So x meets at least 3 cells, one inside each of X, Y
   and Z; by (F2) it meets exactly 3. Three cells at a vertex form a face of the dual triangulation.
 - Uniqueness: x determines the face, since the ρ's are distinct (P4). ∎
@@ -2560,7 +2562,7 @@ piece T_i^σ translated by an L_Q vector.
 - P1/P2 (11.5): R14 PASS (referee_16).
 - P3/P4 (11.7): R14 PASS with FIX (referee_16), FIX applied in M35.
 - 6.1-EDGE (11.8-11.9): R14 PASS / R16 FIX applied.
-- (F2) "no vertex in 4 tiles": R16's own proof (referee_17 sec. 1.1).
+- (F2) "no vertex in 4 tiles": [proved by referee R16, not independently checked] (referee_17 sec. 1.1, 7084017).
 - The matcher (11.7 M29-M32): [cert], not refereed as such.
 - σ / mirror (11.11): R16.
 
