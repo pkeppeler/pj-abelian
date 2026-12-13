@@ -116,6 +116,7 @@ def main():
     ap.add_argument("--solve", type=int, default=None)
     ap.add_argument("--maxpairs", type=int, default=3 * 10 ** 7)
     ap.add_argument("--kernel", default="lsys")
+    ap.add_argument("--gencat", default=None, help="pickle from gencat.py: catalogue from LPS's construction")
     ap.add_argument("--disk", action="store_true", help="stream version values to a scratch file (large W)")
     ap.add_argument("--skipcrit", action="store_true")
     ap.add_argument("--block", type=int, default=0, help="split each domain into block x block squares, own constants")
@@ -127,6 +128,16 @@ def main():
     sg = segmentation(o.W)
     pats = sg["pats"]
     cat = catalogue(segmentation(o.catW)["pats"] if o.catW else pats)
+    gen_used = None
+    if o.gencat:   # catalogue generated from LPS's construction (gencat.py); data entries only where not generated
+        import pickle
+        gen = pickle.load(open(o.gencat, "rb"))
+        data_cat = cat
+        from types import SimpleNamespace
+        cat = {tuple(float(x) for x in A): SimpleNamespace(**P) for A, P in gen.items()}
+        gen_used = dict(generated=len(cat), from_data=0)
+        for k_, P in data_cat.items():
+            if k_ not in cat: cat[k_] = P; gen_used["from_data"] += 1
     cont = continuum(o.W, H)
     for delta in [int(x) for x in o.deltas.split(",")]:
         t0 = time.time()
@@ -136,7 +147,7 @@ def main():
                             disk=os.path.join(SCR, f"F_{o.W}.i32") if o.disk else None)
         c, E = criterion(Sy, U) if not o.skipcrit else (None, None)
         res = dict(W=o.W, K=o.K, delta=delta, block=o.block, start=o.start, minpiece=o.minpiece, maxpairs=o.maxpairs,
-                   catW=o.catW, kernel=o.kernel, pairs=Sy.npairs, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
+                   catW=o.catW, gencat=gen_used, kernel=o.kernel, pairs=Sy.npairs, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
                    free_frac=round(float(Sy.R.mean()), 4), criterion_fail_cells=(int((E > 0).sum()) if E is not None else None), **st)
         if o.solve is not None and o.solve == delta:
             if o.start == "V":

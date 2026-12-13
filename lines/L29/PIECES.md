@@ -531,8 +531,27 @@ Percentages are shares of all patch cells (W = 7801: 17.78M).
   - 9 circle Hessians absent from annals_odo's enumeration even at K = 400 (0.032%; curvatures 36-102, e.g.
     (1, 49/48, -7/4), (1/51, 203/102, -22/51)). Their absence is unexplained; the c -> c + k reduction may not reach
     them, or they may not belong to the band packing that annals_odo builds.
-* Not yet done: running the solver on the generated catalogue (the patterns coincide, so the version sets are the same
-  by the affine-difference argument, but this has not been run).
+* **Solver runs on the generated catalogue** (`gencat.py` -> pickle, `exp_cont.py --gencat`, `crit_stream.py --gencat`)
+  [cert]. The integer function of each Hessian is built from the construction:
+  - circle Hessians: annals_odo's odometer, extended by the lattice cocycle;
+  - integer Hessians: a X(X-1)/2 + b Y(Y-1)/2 + c XY;
+  - (A, beta, gamma, p) are read off with L15's exact_data, and each generated A equals the target exactly.
+  - W = 600: all 17 Hessians generated, 0 from data (`results/gencat_run_600.json`). Every solver statistic is
+    identical to the data-catalogue run (pairs, versions, 225527416 pops, 0 wrong cells, 29/29). The least solution
+    equals the burning-test-verified identity cell for cell.
+  - W = 4800 with the generated 7801 catalogue, criterion run (`results/crit_stream_gencat_4800.jsonl`):
+    - catalogue: 483 of 603 Hessians generated, 120 from data;
+    - result identical to the 7801 data catalogue: 1228 failing cells, 476 sub-patches, 6778647 sub-patch cells;
+    - the full solve (about 2.4 h) was not rerun.
+  - From data at 7801 (`results/gencat_7801.txt`):
+    - 96 tangency-point Hessians (radius 0);
+    - 18 non-circle "other" Hessians (radius < 0, e.g. (0, 161/81, -25/9));
+    - 6 circles not in annals' enumeration at K = 400.
+    Cell shares are as in the table (0.956%, 0.110%, 0.032%); the small Hessian-count differences from gen_catalog
+    come from classifying radius < 0 as "other".
+  - Pattern uniqueness at 7801 (`pattern_unique.py`, `results/pattern_unique_7801.txt`): all 180 Hessians with
+    several patches have the SAME pattern up to translation. L15's "non-unique at tangency points" came from other
+    widths and is not reproduced here.
 
 **Top-wall generation failure explained (`topwall_split.py`, `results/topwall_split_600.txt`) [cert].**
 * L31's top-wall law holds: min_X E(X, 0) = -1/8 on records #17 and #20, and rgen implements it as a minimum over X

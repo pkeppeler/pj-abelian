@@ -44,3 +44,4 @@ largest, patch whose formula holds there.
 - Owner map: -1 where no patch formula holds (residue, creases, small or long-period pieces).
 - W = 3001 (L1 identity, H = 4502): 315 records, 2555884 of 3378751 quarter cells owned, c_last_nonband_row_Y = 2045.
 - W = 4800 (L1 identity, H = 7200): 563 records, 6776582 of 8640000 quarter cells owned, c_last_nonband_row_Y = 3271.
+- W = 7801 (L1 identity, H = 11702): 939 records, 17778402 of 22824751 quarter cells owned, c_last_nonband_row_Y = 5316. This is the patch set behind the 7801 catalogue (gen_catalog, gencat).
