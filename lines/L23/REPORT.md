@@ -1629,6 +1629,41 @@ the harness to k > 1 tiles per period is the next step.
 **Consequence.** The 1-i step is [proved] by (1). So L25's Lemma U route to (U') no longer has a certified-only step
 there, and L27's (PA_1) route is also [proved] under δ.
 
+### 11.7 M25: P3 (P.graph, P.periodic) and P4 (rho table) [proved, combinatorial] (`annals_77graph.py`, log `annals_77graph.log`)
+**P3: P.graph.**
+- G is Claim 7.7's graph: vertices are the 6 tilde-tile orbits mod L = span(v_0i), edges are the figure's adjacency or
+  overlap pairs, with offsets from e.leftdecomp. It is a triangulated torus:
+  - V = 6, E = 18, F = 12, so V - E + F = 0;
+  - every vertex link is a single cycle, of length 8, 8, 6, 6, 4, 4 for T1±, T2±, T3±;
+  - every edge lies in exactly 2 triangles.
+- Its L-periodic lift is a planar triangulation, and it is 3-connected because every link is a chordless cycle of
+  length >= 4.
+- This is purely combinatorial: the offsets are integer combinations of v_01, v_02 (v_03 = -v_01 - v_02, since
+  Σ v_i0 = (1-i)(v21 + v32 + v13) = 0). So it holds for every generic circle at once, given that G is DEFINED from the
+  figure (Annals l.1567).
+
+**P3: P.periodic.**
+- |T̃1^+| = |T1^+| - |Q4^-| = c1 - c4 (T1 inductive, Q4^- ⊆ T1^+). So Σ|T̃| = 2c1 + 2c2 + 2c3 - c4 = c0 by Descartes
+  (c0 + c4 = 2(c1 + c2 + c3)).
+- |det L| = |det iΛ| = |det Λ| = c0 (Lemma 5.1, e.lattice.determinant).
+
+**P4: the rho table** (machine-readable lines "FACE ... | SOURCE ..." in the log; this is what L21's (T7) should be
+checked against). All 12 face orbits have a source:
+- 8 faces: a Claim 7.5 triangle, with its exact T4/T5 instance for Q1 or Q2 (P1). rho(F) is that touching triple's
+  common vertex.
+- 2 T-only faces, (T1+, T2+, T3-) and (T1-, T2-, T3+): the P2 triples (Q2+, T2+, T3-) and its central reflection
+  (S2-, T2-, T3+).
+- 2 overlap faces, (T1+, T1-, T2±): the P2 triples (Q2+, S3-, T2+) and (Q3+, S2-, T2-), with the L+ argument for the
+  path between them (Annals l.1675ff; edges EDGE-native, 11.6).
+
+**Open: P.threes paths and "W_T simple".**
+- P.threes needs, for each edge orbit, a touching pair of pieces whose common path contains both adjacent rho's.
+  That holds edge by edge from P1/P2 (the rho's are common vertices of touching triples containing the pair) and the
+  L+ argument.
+- But Lemma 6.1*'s extra hypothesis "W_T simple" requires that NON-consecutive boundary paths of a tile do not meet.
+  In this application that is the same kind of non-intersection statement T6 asserts. Lemma 6.1* would therefore be
+  **circular here**; see the plan revision in the M25 message.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1686,6 +1721,7 @@ there, and L27's (PA_1) route is also [proved] under δ.
 | `lemma61k_harness.py NMAX K` (env CONV=EDGE/IND), `lemma61k_harness_7.log`, `lemma61k_harness_IND_6.log` | P5 harness with k <= 2 tiles per period, geometric E, combinatorial P.graph; 6.1-EDGE and 6.1* | 7: ~10 min |
 | `annals_pa1_c1.py K`, `annals_pa1_c1_600.log` | (PA_1) at c_i = 1: interior string tiles are unit pieces of C_i, for G1 / G1' / per circle | 1500: slow |
 | `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
+| `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus; P4: rho source for every face orbit (machine-readable) | seconds |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
