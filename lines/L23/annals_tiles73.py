@@ -34,7 +34,7 @@ Checks per circle C0, 1 < c0 <= K:
        PHANTOM squares (not in T, all four corners in foot(T)) for every tile and tilde tile.
   FIG  Weisfeiler-Lehman signature of the 18-tile intersection graph {T_i^+-, R_i^t} (vertex colour = T/R and the
        curvature rank of its circle) vs the graph of Annals Fig. f.righttile (tile4.tikz), if given with --fig.
-Usage: python3 annals_tiles73.py K [--fig path/to/tile4.tikz]
+Usage: python3 annals_tiles73.py K [--fig path/to/tile4.tikz] [--shard i n]  (checks circles with index = i mod n)
 """
 import sys, time
 from collections import Counter
@@ -209,9 +209,12 @@ def main():
             return units[C]
         return quads[C]
     st = Counter(); fails = []; sigs = Counter()
-    for q in sorted(quads.values(), key=lambda q: q.C[0]):
+    shard, nshard = (int(sys.argv[sys.argv.index("--shard") + 1]), int(sys.argv[sys.argv.index("--shard") + 2])) \
+        if "--shard" in sys.argv else (0, 1)
+    for qi, q in enumerate(sorted(quads.values(), key=lambda q: (q.C[0], q.C[1]))):
         try:
             AO.build(q, get, Counter())
+            if qi % nshard != shard: continue
             c0 = q.C[0]
             P1, P2, P3 = q.P; v21, v32, v13 = q.v; a21, a32, a13 = q.a
             vs, as_ = AO.vi0(q)

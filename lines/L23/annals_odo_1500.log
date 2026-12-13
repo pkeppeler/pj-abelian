@@ -1,4 +1,4 @@
-K = 1500 circles checked: 4024 of 4024  time 97.2s
+K = 1500 circles checked: 4024 of 4024  time 78.2s
 k-histogram of interior points: {'k0': 2798640, 'k1': 182848, 'k2': 154886, 'k3': 14096, 'k4': 102}
 circles with T_1^+ / T_1^- overlap: 3752
 same-sign different-index intersecting pairs (i<j): {(False, ((1, 3),), None): 73, (False, ((1, 2),), None): 73, (False, ((1, 2), (1, 3)), (1, 1)): 50, (True, ((1, 2),), None): 1914, (True, ((1, 3),), None): 1914}
@@ -7,6 +7,6 @@ DEG alternative convention (count degenerate subtiles) mismatches: 0
 gtiles comparison (tile up to translation + interior pattern): mismatches = 0
 RESULT PASS
 
-real	2m0.650s
-user	1m57.807s
-sys	0m2.106s
+real	1m41.347s
+user	1m39.305s
+sys	0m1.608s
