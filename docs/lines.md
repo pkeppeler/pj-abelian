@@ -52,7 +52,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
 | R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11 + c417fe8): 7.9 circularity; sigma needs proof (sec. 9 items 1-6) |
 | R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | DONE (55f92ee, 5591a39); declined 10.15 for independence; pending: c<=1500 r15_unitU log |
-| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | sec. 10 (73ba6df): M39 PASS; M40 Ford table PASS WITH FIX (VAL misses conjugate frames); LAYOUT for Ford [proved] via 9.6 + induction + equivariance; now: confirm 91046ce, referee 11.15 Diamond, then M41 |
+| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | sec. 11 (c0156a2): 91046ce PASS; Diamond 11.15 PASS WITH FIX (Lemma S wording; given 9.7); Ford T6 PASS WITH FIX (reversing frames; M45 may cover); T6 vertex-sense erratum confirmed. Now: confirm M45, regenerate fordbase logs vs current L23, audit L25 CHAINS/(DF) and 9.10/10.3 texts |
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | referee_19: L23 REPORT 9.6, 9.7, then 11.16 (FE) and the double-decomposition step |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |

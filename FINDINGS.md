@@ -4,6 +4,34 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:23Z (R16 c0156a2, merged at 6a1a1c2): referee of the 7.3 base tables, sec. 11
+
+- **FIX set 91046ce + de32297: PASS.** annals_79 rerun by R16 IDENTICAL to the rotation-constrained log.
+- **Diamond table (L23 REPORT 11.15): PASS WITH FIX.** Lemma S (stretching) is true, but its written (c)/(d) step is
+  wrong: "a common vertex inside the slab lies in a U-invariant common set" fails at column c'-1, where objects starting
+  at c' add footprint vertices. R16 gives a correct local-isomorphism argument that needs exactly gap >= 4 (old columns
+  c+1..c+3 have product square patterns; inserted columns copy c+1, c+2, where no isolated common vertex can lie).
+  The mechanical STRETCH check cannot confirm the threshold: R16's mutants show 28 differences for a one-column
+  stretch but none at gap >= 3. So the proof, not the check, carries it. 9.7 (Diamond FD-ID) was only cited, never
+  refereed: the table is "[proved] given 9.7". 9.7 is with R18.
+- **Ford T6 (M41): PASS WITH FIX.** On the real tiles to 1500 (r17_ford_t6_real), the 376 orientation-preserving
+  Ford circles (q2 >= 2) have the line in slot 3 and the 376 reversing ones in slot 2. The T6 edge clause holds
+  literally in the first class and in phi-transported labels in the second, 376/376 each. R16 asked for checks in
+  reversing frames; L23's M45 (6b79ac7/812a91c) already runs both frame types with phi-transported T6, and R16 was
+  written before seeing it. I've asked R16 to confirm.
+- **T6 erratum confirmed on real data.** In the vertex (footprint) sense, Annals 7.3's T6 fails at Ford circles with
+  q2 >= 2 (inside its hypothesis c1 >= c2 > 1) at exactly four corners, T1+/R22, T1-/R20, T2+/R13, T2-/R11, each a
+  single vertex, 376/376 per class. The edge sense holds, and R16's consumer audit (USES, L23 REPORT, L21 JC, L24)
+  finds no vertex-sense use. Not yet audited line by line: L25 CHAINS/(DF) and the 9.10/10.3 texts; R16 asked to do it.
+- **Version drift explained.** R16's r17_fordbase_checks_40.log did not reproduce against current L23. Rerun against
+  L23 at 01dc02d (the code R16 refereed): IDENTICAL (165 s). So the logs are right for the version they checked;
+  L23 changed annals_fordbase.py afterwards (M41, M45). R16 asked to regenerate both logs against current L23 and
+  record the L23 commit in each. Mirror log rerun at 01dc02d running.
+- **Sent:** L23 the write-up fixes (Lemma S argument, |F| by hand, T6 erratum recorded, Diamond "[proved] given
+  9.7"); R16 the M45 confirmation, log regeneration, and the remaining audit.
+- **Reruns:** L31 lawfamily_proof and scaling_test IDENTICAL again; selectfill 600 summary matches (95/95, 0 misses);
+  r17_ford_t6_real 1500 and r17_diamond_stretch_mut running.
+
 ## 2026-12-13 21:21Z (L23 6b79ac7, 812a91c; reruns; ownership of the four certified statements)
 
 - **L23 M45: R16's Ford-table FIXes applied.** The frame-type gap was wider than flagged: in orientation-reversing frames all v_0i-derived objects move to conjugate positions, including the R tiles the T6 check uses. Two frame types occur, 448 circles each. VAL now checks the real R tiles and T4/T5 placements against the symbolic objects of their type (0 failures). The table runs in both types, all 11 cells: ALL PASS. Reversed-type T5 pairs are (1,3),(3,2),(2,1), matching R16. |F| = q², T2 and line-slot T1 are stated as by hand or trivial; the false sympy claim is removed; LAYOUT for Ford = 9.6 + induction + FE. 812a91c links the frame types to 11.16's classes: rotations are det +1, reflections det −1. With R16 for confirmation.
