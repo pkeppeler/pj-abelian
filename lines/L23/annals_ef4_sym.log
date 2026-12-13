@@ -1,0 +1,56 @@
+# breakpoints r = q1/q2: [Fraction(3, 2), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1), Fraction(5, 1)]
+# x-forms 28, y-forms 28, cells 11
+# cell r = 3/2 (q1, q2) = (3, 2): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell 1 < r < 3/2 (q1, q2) = (5, 4): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell r = 2 (q1, q2) = (4, 2): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell 3/2 < r < 2 (q1, q2) = (7, 4): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell r = 3 (q1, q2) = (6, 2): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell 2 < r < 3 (q1, q2) = (5, 2): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell r = 4 (q1, q2) = (8, 2): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell 3 < r < 4 (q1, q2) = (7, 2): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell r = 5 (q1, q2) = (10, 2): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell 4 < r < 5 (q1, q2) = (9, 2): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# cell r > 5 (q1, q2) = (12, 2): {'CLAIM P: two-square member U is a Q copy': 24, 'no split (one piece owns both squares)': 12, 'same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-': 2, 'same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+': 2, 'same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself': 2, 'skip: closed triple intersection is not a single point': 8}
+# per combination, union over cells:
+  vsign +1 s 0 T4 i=1: ['no split']
+  vsign +1 s 0 T4 i=2: ['no split']
+  vsign +1 s 0 T5 i=1 j=2: ['same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself']
+  vsign +1 s 0 T5 i=2 j=1: ['not a point']
+  vsign +1 s 1 T4 i=1: ['same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-']
+  vsign +1 s 1 T4 i=2: ['same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself']
+  vsign +1 s 1 T5 i=1 j=2: ['no split']
+  vsign +1 s 1 T5 i=2 j=1: ['not a point']
+  vsign +1 s 2 T4 i=1: ['no split']
+  vsign +1 s 2 T4 i=2: ['no split']
+  vsign +1 s 2 T5 i=1 j=2: ['same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself']
+  vsign +1 s 2 T5 i=2 j=1: ['not a point']
+  vsign +1 s 3 T4 i=1: ['same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+']
+  vsign +1 s 3 T4 i=2: ['same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself']
+  vsign +1 s 3 T5 i=1 j=2: ['no split']
+  vsign +1 s 3 T5 i=2 j=1: ['not a point']
+  vsign -1 s 0 T4 i=1: ['no split']
+  vsign -1 s 0 T4 i=2: ['no split']
+  vsign -1 s 0 T5 i=1 j=2: ['not a point']
+  vsign -1 s 0 T5 i=2 j=1: ['same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself']
+  vsign -1 s 1 T4 i=1: ['same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+']
+  vsign -1 s 1 T4 i=2: ['same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself']
+  vsign -1 s 1 T5 i=1 j=2: ['not a point']
+  vsign -1 s 1 T5 i=2 j=1: ['no split']
+  vsign -1 s 2 T4 i=1: ['no split']
+  vsign -1 s 2 T4 i=2: ['no split']
+  vsign -1 s 2 T5 i=1 j=2: ['not a point']
+  vsign -1 s 2 T5 i=2 j=1: ['same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself']
+  vsign -1 s 3 T4 i=1: ['same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2-']
+  vsign -1 s 3 T4 i=2: ['same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself']
+  vsign -1 s 3 T5 i=1 j=2: ['not a point']
+  vsign -1 s 3 T5 i=2 j=1: ['no split']
+# TOTAL CLAIM P: two-square member U is a Q copy 264
+# TOTAL no split (one piece owns both squares) 132
+# TOTAL same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself 22
+# TOTAL same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2- 22
+# TOTAL same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself 22
+# TOTAL same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself 22
+# TOTAL same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+ 22
+# TOTAL same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself 22
+# TOTAL skip: closed triple intersection is not a single point 88
+# RESULT PASS

@@ -2797,7 +2797,7 @@ Results: 1,984 faces, 0 failures.
 
 This is stronger than (EF-4), which needs it only at terminal states of (P) traces, so it covers every trace.
 
-**Proof route (in progress).**
+**Proof route (M54; superseded by 11.21, M58: the tile part is proved for all q without the corner-block lemma).**
 - In Q's Ford frame (11.14/11.16) the source triple (F, Y, Z) is a T4/T5 instance. The placements of Y and Z are
   input (a)'s identities with the Ford vectors of 11.16's class law. The triple point x and the split are rectangle
   statements in (q1, q2), so the 11.14 ratio-cell method applies.
@@ -2823,6 +2823,80 @@ This is stronger than (EF-4), which needs it only at terminal states of (P) trac
   single vertex. Any later step that invokes T6 or 6.1-EDGE at a Ford level must use the EDGE sense (11.14 erratum).
   Lemma B's use of 6.1-EDGE (4) is at a GENERIC Q, where non-E pairs share no vertex, i.e. the vertex sense, which
   holds at generic levels (11.9).
+
+### 11.21 M58: (EF-4) tile part [proved for all q] at every terminal kind; slopes open (`annals_ef4_sym.py`, `annals_ef4_diam.py 1500`, `annals_ef4_c4z.py 600`, `annals_ef4_scope.py 600`)
+**What changed since 11.19.** The obstacle in 11.19 (the owner's refinement depends on C2's own Farey parents) does
+not occur. A role diagnostic on the 1,912 Ford-Q faces at 600 showed U is always a copy of Q's own tile, and every
+partner is either a parent tile itself or a PIECE of the other Q copy. The symbolic table below proves this for all q,
+so the corner-block lemma is not needed for the Ford-Q faces. At the c4 = 0 centre one level-3 piece is needed; it is
+a piece of the LARGER parent, given by R19's DD, so again no new parameter.
+
+**Scope: which faces (EF-4) needs.** Terminal states of (P) traces are the faces whose centre quadruple Q is Ford or
+Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centres (JC 2.27, base word F).
+- Recorded negative [cert, `annals_ef4_scope.py 600`]: at GENERIC-centre faces the M54-form identity (partner = the
+  owner or the owner's Def. 9.3 subtile) fails at 528 of 840 same-sign Ford splits. Those faces are not terminal (the
+  trace continues by (R2)), so (EF-4) does not claim them. The same run re-confirms 0 failures at the 1,984 terminal
+  faces.
+
+**(a) Ford Q [proved for all q; `annals_ef4_sym.py`, log `annals_ef4_sym.log`].**
+- Inputs: the face's source triple is a T4/T5 instance with centre Q (the matcher, 11.7/11.12; R16 PASS); at Ford Q
+  the real tiles are a D4 image of 11.14's model with signed labels (R19 SEQ) and R/T4/T5 placements (R19 RT); parent
+  tiles are q_i-squares (11.14). WLOG map sign eta = -1 (sigma is in D4). The instance rotation i^s pulls back to a
+  rotation, so all s' in 0..3 are enumerated, in both frame types.
+- Table: 2 frame types x 4 rotations x (T4 i = 1, 2; T5 (1,2), (2,1)) = 32 combinations, in all 11 ratio cells of
+  11.14 (28 x-forms, 28 y-forms including every partner rectangle; breakpoints {3/2, 2, 3, 4, 5}). Each combination's
+  outcome is the same in every cell. The line is excluded as a member (a point).
+  - 8 combinations are not touching triples (the non-rotation T5 pairs; 11.14's control).
+  - CLAIM P: in all 24 others the two-square member U is a Q copy, never a parent tile. So no parent's own Farey
+    parameters enter.
+  - 12 have no split at x; 12 have a same-sign split (at E2 or E4 of U). In all 12 BOTH partners exist: each is the
+    owning parent tile itself (P1 or P2) or a PIECE of the other Q copy (T1-/T1+/T2-/T2+). 6 patterns, 22 cell-checks each.
+- Sense of "meet": the triple point x is the closed-rectangle triple intersection (a single point); everything else is
+  square ownership and equality of square sets. No footprint/"intersects" sense of T6 is used, so the 11.14 vertex-sense
+  erratum (4-cell corners at E2/E4) does not interfere.
+
+**(b) Diamond Q [proved; finite; `annals_ef4_diam.py 1500`, log `annals_ef4_diam_1500.log`].**
+- By hand: a Diamond Q (two unit parents) is not Ford, so U must be Q's third parent C3, and it must be Ford. C3, the
+  units and L are mutually tangent, so sqrt(c3) = 1 + 1, c3 = 4, and Q = the other child of (1, 1, 4): c = 12. Two
+  such Q (one per c = 4 circle); [cert] the script finds exactly these two up to 1500.
+- The configuration around Q depends on Q only. All instance combinations are enumerated from the real tiles (s in
+  0..3, T4 and T5, line excluded): 12 have U = the c = 4 tile with a same-sign split, and in all 12 the partners exist
+  (both are pieces of the other Q copy: 4; one Q-copy piece and one unit tile itself: 8). The 24 combinations with U a
+  Q copy are not Ford and are outside (EF-4).
+- Sense of "meet": x is the unique common vertex of the three tiles (vertex sets); the rest is square-level.
+
+**(c) The c4 = 0 centre [proved for all q; `annals_ef4_c4z.py 600`, log `annals_ef4_c4z_600.log`].**
+- X is the child of C1's quadruple replacing the line (C1 Ford of size n = q1 + q2; X's other parents are C1's Ford or
+  unit parents). X is generated from C1's quadruple by the argument of R19 referee_20 sec. 2.2.
+- sympy, all 12 (FE class of C1, stored placement) cases: X's vectors by the successor rule; w = v32_X - i v32_X (Def.
+  7.1: X's two C1-pieces at +-w/2 about X's centre x); pulled back to 11.14's canonical frame of C1 (checked: the pullback
+  of C1's v_i0 is V0, eta = -1). **In all 12 cases w' = (-(q1 + q2), q2 - q1).** This is L21's L1 offset (n, a - b),
+  now derived (L21 JC 2.41 L1).
+- Model: copy+ = F with PIECES and the Q/S level-3 pieces of its T1± (R19 DD); copy- = F - w'; x = (n/2, n/2) - w'/2.
+  Ratio cells (10 breakpoints, 21 cells); every case and cell gives the same outcome:
+  - each copy owns two squares at x, with a same-sign split T1±/T2± at x (E4 of copy+, E2 of copy-);
+  - the T2± child's partner is a level-3 piece of the other copy (S2- for copy+, Q2+ for copy-): **one partner per
+    split, as (EF-4) asks at the centre** ("at least one i");
+  - the T1± child's partner is none of the modelled pieces. VAL shows it is no piece of the other copy at any depth.
+- VAL [cert to 600]: 108 real c4 = 0 centres. Each of the 216 split states has exactly one partner in the other copy's
+  full hierarchy, matching L21's 216/216 "exactly one partner". (Partners in this model: the other copy's hierarchy.
+  A partner elsewhere in C0's hierarchy is not looked for; not needed for "at least one".)
+
+**Status of (EF-4).**
+- Tile part (the partner is an actual piece owning s_i', translation S_i + r_i e_i): **[proved for all q]** at every
+  terminal kind. Ford Q and Diamond Q: both partners. c4 = 0 centre: one partner per split. It rests on (R2)'s
+  instance identification (11.12, R16), 11.14/11.16 with R19's SEQ/RT/DD, and Def. 7.1/Lemma 5.1 [cited].
+- Lattice part, translation r_i e_i in Λ_{C(S_i)}: at Ford/Diamond Q and at the c4 = 0 centre, e_i is parallel to Q's
+  (resp. C1's) line axis (E2/E4 are on the line-facing sides; L21 JC 2.41: all line axes are horizontal in the
+  frame). C(S_i) is a Ford circle on the same line or a unit, and r_i (line direction) = its v_30 up to sign (FE:
+  v_30 = g_C(-q i)), so r_i e_i ∈ Λ. **Not claimed yet:** this is a hand sketch with no committed check (rule:
+  every statement needs a script and log). It will be machine-checked together with the slope part.
+- **Slope part (slope difference A_C(r_i e_i)): OPEN.** It needs the a-vectors in every FE class, i.e. an a-vector
+  analogue of 11.16's class law (9.6 proves Ford slopes only in sec. 4's frame, with Prop. 5.4's a-vectors). Plan:
+  extend CL to (v, a) pairs (the successor rule acts on a by the same formula), then the slope clause at (a)-(c)
+  is an affine identity in (p1, q1, p2, q2) per case, as in 9.6. L21's f1_ef4 certifies the whole clause to 600.
+- **Hand-off:** the Diamond-to-Ford passage of the trace (g* D* F words) is L27's (W2.md 10.11, `dgg_chain`); not
+  duplicated.
 
 ## 8. Impact on the project
 
@@ -2886,6 +2960,10 @@ This is stronger than (EF-4), which needs it only at terminal states of (P) trac
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
 | `annals_ef4.py K`, `annals_ef4_600.log` | M54: (EF-4) trace-free tile part at every same-sign Ford split face (1,984 at 600, 0 failures) | 600: 10 min |
+| `annals_ef4_sym.py`, `annals_ef4_sym.log` | M58: (EF-4) tile part at Ford Q for all q: 32 instance combinations x 11 ratio cells; CLAIM P (U is a Q copy); both partners | 1 s |
+| `annals_ef4_diam.py K`, `annals_ef4_diam_1500.log` | M58: (EF-4) tile part at the two c = 12 Diamond Q (finite; all instance combinations from the real tiles) | 1500: 1 min |
+| `annals_ef4_c4z.py K`, `annals_ef4_c4z_600.log` | M58: (EF-4) at the c4 = 0 centre: w' derived (sympy, 12 cases), ratio cells (21), one partner per split; VAL 108 real centres | 600: 3 min |
+| `annals_ef4_scope.py K`, `annals_ef4_scope_600.log` | M58: scope record: the M54-form partner identity fails at 528/840 generic-centre splits (not terminal; recorded negative); 0 failures at terminal faces | 600: 10 min |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
 | `annals_r2_sym.py`, `annals_r2_sym.log` | M48: (R2) input (a): every T4/T5 parent-tile placement = Def. 7.1 piece + integer L-combination (24 exact identities) | seconds |
