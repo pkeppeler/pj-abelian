@@ -159,9 +159,18 @@ units that still matters, which is the same quantity as L24's growing piece-towe
 one. Bottom truncation beats top truncation: the relevant information sits near the units, in a window that widens
 with c.
 
-Finding 3: **L26's twin is separated.** Its gap (C_0 = (28, 49+20i), x = (3, 0); depth-2 unit piece, exit values
-(-1, +1)) has same-root-tile = True and lca at depth 2. The SG corners have same-root-tile = False (U and V in
-different tiles of the C_0-tiling). The first key bit already separates them.
+Finding 3 (corrected after L26's message of 18:00): **L26's twin is separated by the tower, not by the first bit.**
+- The twin (C_0 = (28, 49+20i), x = (3, 0)) lies on ∂T_0. Both T_0 squares at x lie in the Ford subtile (9, 17+6i),
+  which splits them: a C = 4 piece owns one, and the unit piece owns the other.
+- In my records, the outside exit (4, 0) has V in the neighbour tile T_0 + v_10 (same-root-tile = False, like the SG
+  corners) and D = -1. The inside exit (3, 1) has D = +1.
+- So the first key bit does NOT separate it from the SG corners (D = 0). The tower data does: U's tower passes
+  through an FD split step (the Ford piece (9, 17+6i) splitting T_0's squares at x). That is exactly the tower
+  lemma's "FD split, 0 → -1" (sec. 3), as L26 also found: its sign u >= 0 holds whenever the ancestor chain has no FD
+  split step (119,168 of 119,168 to c <= 300).
+- The complete orientation key has no conflicts, so it does separate the twin.
+- An earlier version of this paragraph claimed the same-root-tile bit separates it. That was wrong: I had read off a
+  different record at the same x.
 
 Consequence for UL: a proof cannot be a finite table over bounded local data. It must handle towers of arbitrary
 depth, e.g. by L24's telescoping of affine data from lca(U, V), which is a sum over the whole tower. The orientation
