@@ -17,12 +17,13 @@ Object: `lines/L29/PIECES.md` sec. 1b at 1f1518f (secs. 1 and 3c for context), w
 | 3c "if V overshot, the final comparison or a burning test would detect that" | false | | | FAIL (5.2); replaced by a direct check, run at 600 and 4800 |
 | `results/cont_runs_new.jsonl` W = 4800 row, `criterion_fail_cells: 0` | false as data | | sentinel artifact of the code at 15c6372 | FAIL (5.3): must be annotated |
 | 3c list of identity-derived inputs | incomplete | | | PASS WITH FIX (6) |
-| W = 600 start-independence demo, clean copy | reproduced | | | see 7 |
+| W = 600 start-independence demo, clean copy | reproduced exactly (pops, wrong cells, sub-patches); extended to criterion-failing delta = 0, 1 | | | PASS (7) |
 
 What is **proved** (by an argument I checked): Lemma 1, Lemma 2 (with 2.1), Theorem 3, Theorem 4 (with 4.2), Lemma 7
 (also in the stronger form 3.2), Lemma 6 (read in passing, correct). What is **certified** (exact computation compared
 with a verified identity): the W = 600 runs (reproduced here from a clean copy), the W = 4800 run (log only, not
-rerun, per the brief), and the hypothesis "start V is a lower bound" at 600 and 4800 (computed here, 5.2).
+rerun, per the brief), and the hypothesis "start V is a lower bound" at 600 and 4800 (computed here, 5.2:
+floor V <= U* on every cell at both).
 What is only **code-reviewed and tested**: that lsys2/lsys3/lsys4 implement Theorem 4's updates (4.3).
 
 ## 1. Setting
@@ -171,7 +172,13 @@ wrong cells. Where the criterion fails (4800: 1167 cells), theta* != theta_env a
 lb <= U* cellwise gives k0 = kmax(lb) <= c = theta_env part and g0 <= U*, hence theta0 <= theta*. That check needs U*,
 which every [cert] run has. I ran it (`vcheck.py`, lb built exactly as `exp_cont.py --start V`):
 
-VCHECK_TABLE
+| W | identity | cells | V non-finite (u_R used) | cells with lb > U* | max(lb - U*) | max(V - U*) | log |
+|---|---|---|---|---|---|---|---|
+| 600 | brute (idempotent, burning PASS) | 135000 | 4 | 0 | 0 | 0.0 | `vcheck_600.log` |
+| 4800 | L1 `w4800_h7200.q.2bit.xz` | 8640000 | 3 | 0 | 0 | 0.0 | `vcheck_4800.log` (5.5 min) |
+
+The start V lies below U* on every cell at both widths, so theta0 <= theta* holds. It is tight: max(V - U*) = 0.0,
+so V touches U* somewhere. A future width could overshoot by rounding, which is a further reason to log this per run.
 
 So the 4800 statement "the pre-peel output is theta*" is [proved, given kernel correctness] with its start hypothesis
 now [cert], not [measured]. FIX: replace the sentence, and log max(lb - U*) in every `--start V` row.
@@ -212,7 +219,32 @@ Verdict: PASS WITH FIX.
 
 `git archive HEAD | tar -x` into a scratch dir, empty `$L29_SCRATCH`, `ulimit -v 4 GB`, nice.
 
-RERUN_TABLE
+Brute-force identity: `600x900 brute: idempotent PASS, burning PASS`. Continuum map: 4449 pieces (RERUN.md: 4449).
+Rows in `analysis/referee_24/rerun600_rows.jsonl`. Common keys equal RERUN.md: pairs 1809706, versions 1601,
+dom_cells 56866, free_frac 0.5788, criterion_fail_cells 0, pieces 48 / 17.
+
+| start | kernel | iterations / pops | solved_wrong | after_peel_wrong | sub-patches | committed log |
+|---|---|---|---|---|---|---|
+| u_R | lsys3 | 225,527,416 | 0 | 0 | 29/29, 78449 cells | row 7: 225,527,416, identical |
+| V | lsys3 | 18,924,750 | 0 | 0 | 29/29, 78449 cells | row 12: 18,924,750, identical |
+| u_R | lsys (Jacobi) | 10686 | 0 | 0 | 29/29 | RERUN.md: 10686, identical |
+
+Reproduced exactly. Caveat on what this demonstrates: at 600 the criterion holds (0 fails), so theta* = theta_env is
+known from U* and both runs are certified to end at it by comparison. The demo tests the kernels, not Theorem 4: the
+theorem's content (the end point does not depend on the start) is only visible where the criterion fails, as at
+4800, and there only V was run. So I ran the informative version: W = 600, K = 2, delta = 0 and 1 (criterion fails on 1233 and 119 cells),
+lsys3, both starts (`startdep600_rows.jsonl`):
+
+| delta | start | pops | solved_wrong | max excess | peel rounds | peel cells | after peel | sub-patches |
+|---|---|---|---|---|---|---|---|---|
+| 0 | u_R | 114,089,900 | 7961 | +8 | 8 | 15722 | 0 | 27/29 |
+| 0 | V | 16,957,693 | 7961 | +8 | 8 | 15722 | 0 | 27/29 |
+| 1 | u_R | 159,745,924 | 6108 | +5 | 5 | 11645 | 0 | 27/29 |
+| 1 | V | 17,972,107 | 6108 | +5 | 5 | 11645 | 0 | 27/29 |
+
+Where theta* != theta_env, the two starts give identical pre-peel statistics (wrong cells, excess, peel cost), and
+these match the committed rows 2 and 3 (7961, 6108). Only summaries are logged, not the grids, so this is equality of
+the reported statistics, not a cell-by-cell grid comparison; with 5.2 (V <= U*) the theorem says the grids are equal.
 
 ## 8. Own small-grid tests
 
