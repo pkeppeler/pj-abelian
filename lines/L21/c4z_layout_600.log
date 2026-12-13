@@ -126,4 +126,5 @@ RULE ('L2 own-slot rule, T1', 'ok') 216
 RULE ('L2 own-slot rule, T2/T3', 'ok') 352
 RULE ('L3 T1 line-slot rule: line in slot 3 iff a > b', 'ok') 216
 RULE ('L3 T2/T3 line-slot rule (m > o, o != m - o)', 'ok') 208
+GATE every rule witnessed (non-vacuous): PASS
 RESULT PASS

@@ -31,6 +31,9 @@
   non-vacuity (iii): T1- coset B: an opposite-sign seam end exists on a horizontal side            sat OK
   non-vacuity (iv): T1- coset B with the wrong orientation fails                                   sat OK
   JUN: 240 cases (A Ford, vertical pair at a 3-block vertex): T1+- one-owner, T2+-/T3+- same-sign split; 0 fail
+  GATE case counts: JUN 240 (want 240): PASS
   non-vacuity (v): JUN's hypothesis is satisfiable                                                 sat OK
   non-vacuity (vi): with the T2/T3 orientation rule flipped, JUN fails in 4 cases                  OK
+  non-vacuity (vii): E1 n E2 nonempty (uniqueness is a real condition)                             sat OK
+  GATE case counts: BF 240 (want 240): PASS
 RESULT PASS
