@@ -75,7 +75,10 @@ construction.**
 - Not a contradiction (different data sets), but the paper must quote one set with its source.
 - Paper uses: the README set, with the data range; the L7 set is mentioned as an earlier fit.
 
-(Entries from the Annals, evidence and literature extraction are added below as they are checked.)
+**Re-diff of README at f8f613d (README commit 0ff29fa) against this list.** Fixed in README: D1, E1-E10, F1-F4, F7,
+F9, H2 (each marked below). Not README items or still open: A1-A5 (line notes), B1 (L9 NOTES), C1, D2-D5, E11
+(FINDINGS/L5), E12 (README still says 808; current axiom-check file has 814), E13, E14, F5, F6, F8, F10, G1 (left
+as is on purpose, see G1), G2, H1, H3, H4.
 
 ## D. Literature and prior work
 
@@ -275,7 +278,7 @@ proved (`lines/L8/STATUS.md:57,60`).
   possibly superseded by `lines/L23/REPORT.md` 10.12 (no file reconciles them).
 - Paper uses: lists all of these in the status table as [computer-certified] with range.
 
-**F7 (M). "(DF) is now equivalent to an exact junction count" (`README.md:93`).** `lines/L26/DF.md:177`: (DF) <= (CC')
+**[fixed in README, checked at f8f613d] F7 (M). "(DF) is now equivalent to an exact junction count" (`README.md:93`).** `lines/L26/DF.md:177`: (DF) <= (CC')
 <=> (N1), an implication. Paper uses the implication.
 
 **F8 (C). Stale verdicts inside `lines/L23/REPORT.md`.** Row 7 (`:67`, `:417`, `:1359`) says Lemma 6.1 "correct with a
@@ -313,5 +316,22 @@ X generic. FINDINGS 19:51Z also says "Clean-copy reruns of the new proof scripts
 reruns" claim and that line may refer to different scripts. P1 did not read the new L24/L27 proofs.
 - Paper uses: [proved here], marked "not yet refereed", and keeps the earlier certificate ranges alongside.
 
-**H2 (C). README count of open statements.** After H1 the README's "three open combinatorial statements" should become
+**[fixed in README, checked at f8f613d: now 'a few combinatorial statements'] H2 (C). README count of open statements.** After H1 the README's "three open combinatorial statements" should become
 two open ((CJ), (EF)) plus (U') given (PA_1). Check on the next README pass.
+
+**H3 (S). What (DF) needs: L25 and L26 disagree.**
+- `lines/L26/DF.md:15-34` (status block, 8112b35): "(DF) [proved given (CC')] (R0); hence [proved given (N1)]" and
+  "the one open input on this route is **(N1)**".
+- L25 ledger (6ecf45f), as summarised in `FINDINGS.md` 19:54Z: "(DF) = (DF-a) + (DF-b)"; (DF-a), the Ford
+  corner-only patterns DIAG uses satisfy their L/S identity, is "a finite sympy check, **not done yet**. DF-N does
+  not cover it."
+- The orchestrator's message (19:55Z) follows L25: (DF-a) is being done by L26.
+- Also: DF-N is "[proved given CJ-Lap and the inputs of K2 / (M) other than (DF), and JC (for dev(A) = N_{A->P},
+  LAP 8.8)]" (`lines/L26/DF.md`, DF-N row). So JC is an input of DF-N; whether (EF), which belongs to the JC
+  analysis (`lines/L21/JC.md`), is still load-bearing on this route is not stated anywhere P1 found.
+- Paper uses: (DF) open, needing both (DF-a) and (DF-b) (the weaker reading); (EF) listed as "possibly needed".
+
+**H4 (M). README's list of open statements is shorter than the status table's.** `README.md:143` lists "(EF) via
+(F1-base), (N1), (PA_1)". It omits (DF-a) (H3), (W2) and the Diamond DIAG steps (certificate-only, F6), and the
+referee audits pending on (U'), (SS), (LE), (DS). And with L25's Lemma U, (PA_1) may stop being load-bearing (if R14
+passes Lemma U). Paper: status table rows 27-31.
