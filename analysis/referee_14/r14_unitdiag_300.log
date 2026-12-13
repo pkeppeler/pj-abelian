@@ -1,0 +1,14 @@
+  ('(1,1)', '1+i', 'UNI (M10 sector invariant)') 180
+  ('(1,1)', '1+i', 'concat') 180
+  ('(1,1)', '1+i', 'interior tiles all unit pieces of C_i') 180
+  ('(1,1)', '1-i', 'UNI (M10 sector invariant)') 180
+  ('(1,1)', '1-i', 'concat') 180
+  ('(1,1)', '1-i', 'some interior tile NOT a C_i piece') 180
+  ('(1,1)', 'rule +-v(U,C_i) picks', '1+i') 180
+  ('(1,1+2i)', '1+i', 'UNI (M10 sector invariant)') 180
+  ('(1,1+2i)', '1+i', 'concat') 180
+  ('(1,1+2i)', '1+i', 'some interior tile NOT a C_i piece') 180
+  ('(1,1+2i)', '1-i', 'UNI (M10 sector invariant)') 180
+  ('(1,1+2i)', '1-i', 'concat') 180
+  ('(1,1+2i)', '1-i', 'interior tiles all unit pieces of C_i') 180
+  ('(1,1+2i)', 'rule +-v(U,C_i) picks', '1-i') 180

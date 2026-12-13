@@ -545,3 +545,77 @@ reported.
 **Verdict:** all [proved] claims of L30 WINDOW.md pass, except one misattributed reason in (v), which is a FIX with
 the conclusion unchanged. The window theorem itself (O(1) or O(log L)) is not claimed and is not proved: the
 document says so, and (N1) and (N2') remain [measured] / open.
+
+## 14. Unit-circle diagonal, and L27 (U') (UPRIME.md, b3b4bc8; at 0ff29fa)
+
+This section corrects my own R14-1 (sec. 4) and bears on L23 REPORT 10.8 and 10.11.
+
+**Own check** `analysis/referee_14/r14_unitdiag.py K` (log `r14_unitdiag_300.log`), nothing from `lines/`. For every
+generic C0 <= 300 with a unit parent C_i, both directions (360 instances, = L27's count), and both diagonals δ = 1±i,
+it computes:
+- the string R^- → R^+ in Z² with edges ±1, ±i, ±δ (brute DFS);
+- whether every interior tile is an actual **unit piece of C_i** in T0's Def. 9.3 hierarchy (recursive subtiles down
+  to unit squares);
+- 8.1's concatenation;
+- M10's sector invariant UNI.
+
+| C_i | δ | interior tiles all unit pieces of C_i | concatenation | UNI |
+|---|---|---|---|---|
+| (1,1) | 1+i | **180/180** | 180/180 | 180/180 |
+| (1,1) | 1-i | 0/180 | 180/180 | 180/180 |
+| (1,1+2i) | 1+i | 0/180 | 180/180 | 180/180 |
+| (1,1+2i) | 1-i | **180/180** | 180/180 | 180/180 |
+
+**Finding 1: L27's correction is right, and my R14-1 was incomplete [cert, conceded].**
+- R14-1 prescribed edges ±v(P, C_i) for the parents P of C_i's semi-proper quadruple. That is ±(1+i) for *every*
+  unit circle, i.e. L23's G1.
+- Concatenation (8.1) holds with either diagonal. But Lemma 9.7 needs more: "h0 respects the string", i.e. the string
+  tiles are actual C_i pieces whose restrictions are C_i tile odometers. That **fails for the upper unit circle** with
+  1+i, in all its instances.
+- My sec. 4 / 8 certificates ("interior squares lie in T0", S1) did not see this: those squares are in T0, but they
+  are pieces of the *other* unit circle.
+
+**Finding 2: L27's rule is stated non-invariantly. FIX.**
+- `corner_tower.unit_diag` keys the diagonal on the parity of Im z: (1,1) → 1+i, (1,1+2i) → 1-i, (1,1+4i) → 1+i, ....
+- The vertical shift z ↦ z + i (centre + 2i) is an exact symmetry of B and of the whole Def. 7.1/9.3 construction. It
+  maps the gap above (1,1) onto the gap above (1,1+2i). In that second gap (1,1+2i) plays the *lower* role, so it
+  needs 1+i, while the parity rule gives 1-i. The same holds for its upper neighbour.
+- The rule is correct only in the z = 0 translation class, which is the only class every project script enumerates.
+- **Translation-invariant form:** δ = ±v(U, C_i), where U is the other unit circle bounding C0's gap (the other big
+  circle tangent to C_i among C0's ancestors).
+  - For the lower circle, U is its semi-proper parent: v((1,1+2i), (1,1)) = v10(base) = -1-i, giving ±(1+i).
+  - For the upper circle, U is its child below: v((1,1), (1,1+2i)) = i·(-1-i) = 1-i, giving ±(1-i).
+  - [cert] This rule picks the correct diagonal in 360/360 instances.
+- So the right R14-1 is: lattice adjacency by ±v(P, C_i) over the three circles tangent to C_i that bound C0's region
+  (the two lines and U). That set is not C_i's semi-proper parent set when C_i is the upper circle.
+
+**Finding 3: consequences for L23 10.8 / M10 at the upper circle.**
+- With δ = 1-i, 10.8's base case "(1,1+2i), slot 0 of the base quadruple: (a, b) = (-1, i), consecutive" is **false**.
+  In the 1-i hexagon (1, i, -1+i, -1, -i, 1-i), the vectors i and -1 are separated by -1+i.
+- The base quadruple is not an instance, and its two C_i-keeping children are consecutive pairs:
+  - (a+b, b) = (-1+i, i);
+  - (a, a+b) = (-1, -1+i).
+  So the invariant starts one level down and MOVE/CONE go through unchanged. [cert] UNI 180/180 with 1-i.
+- FIX for L23 10.8: replace the slot-0 base case by the two level-1 children for the upper circle.
+- Similarly, L23 10.11's R14-5 unit L-adjacency lists e ∈ ±{-1-i, 1, i}. The upper circle's 1-i step needs the L*
+  form (slope A_{C_i}λ for λ = ±(1-i)). This is a corner contact, so compatibility is trivial, and L* is what 9.8's
+  telescoping uses. But "consecutive actual unit string tiles are L* with λ = ±(1-i)" is [cert] (UPRIME 360/360), not
+  derived from R14-5's base data. It should be derived (Def. 9.3 data of the child pair (1,1) ⊂ (1,1+2i)) or cited
+  as [cert].
+
+**(U') given (PA_1): PASS WITH FIX.**
+- (G) is correct: for δ = 1+i, the squares s, s+1, s+1+i share s+(1,1), and the reflection handles 1-i.
+- The walk-along-π-edges argument is the same as L23 10.11's R14-7 replacement, which I passed. Its endpoint step
+  cites L25 C2.
+- The L* closure is correct: L* is an equivalence (translations add, slope linear in λ).
+- FIXes:
+  - the invariant statement of the diagonal (Finding 2);
+  - the consecutive-tile slope relation for the 1-i step, which is [cert], not R14-5 (Finding 3).
+- **(PA_1) itself** must be re-read by L23 with the role-correct diagonal, as L27 flags.
+
+**"Nothing else uses the old single diagonal":**
+- My own R14-1 / sec. 4 / sec. 8 statements used it. Their concatenation, UNI, interiors-in-T0 and S1 certificates
+  are true for both diagonals and stand. The statement of R14-1 is corrected here.
+- L23 10.8 (G1 "forced"), 10.9's G1 face walk (fine for either δ by (G)), 10.11's R14-5 list, and M10's c_i = 1 base
+  case need the update above.
+- I have not grepped the L24/L25/L26 scripts for hard-coded (1,1) diagonals. That is worth a pass.
