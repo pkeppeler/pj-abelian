@@ -465,3 +465,111 @@ All scripts import L24's `l24common.py` (and `seamend.py` for the piece trees), 
 - UL2' (L24) expresses dev through a directional second difference Δ_ee g(x) whose three values come from explicit
   unit quadratics, not from Lap g at U. It is the non-circular replacement for that half. The comparison route does
   not supply it.
+
+## 9. (A1): SG at generic tiles from a chain statement plus SG for smaller circles
+
+**Assignment (orchestrator, after e4ae1b5).** Prove SG at generic tiles, i.e. (a) + (b), from piece data, without
+Lap g at U + Λ, F, SE or |D| <= 1.
+
+**Result.** No symbolic formula. Instead, an exact reduction of SG for the new circle to:
+- a purely combinatorial chain statement (CH), of the same kind as (M) and K2 (L25's domain);
+- SG for strictly smaller circles (the induction), including L24's FD-SG at Ford/Diamond levels.
+
+CH holds at all 15,072 SG configurations to c = 300. The reduction fails, as it must, at Ford/Diamond tiles. The
+overlap levels need no separate convention.
+
+**Inputs used in this section (and nothing else):**
+- the definition of pieces and global extensions: Def. 9.3 [cited, `d.O0`], affine placement; G_P = g on T(P);
+- SG at strictly smaller circles: the one-owner clause at every tile, the split clause at generic tiles, and FD-SG
+  (L24 LAP.md sec. 8.5) at Ford/Diamond tiles;
+- CH below [cert].
+
+Nothing about Lap g, no F, no SE, no |D| <= 1, no MT0.
+
+### 9.1 The chain statement
+
+**CH(T, x, S, y).** T is a level-0 tile (T0 or a neighbour), x ∈ ∂T, S is a subtile of T owning at least one of T's
+squares at x, and y ∈ N(x) \ T(T). Then there is a **chain** (pieces of T0 and its six neighbours, of one circle,
+all with the same global extension G') such that:
+- some member P1 lies in S's hierarchy (S itself allowed) and has x ∈ T(P1);
+- some member P2 has y ∈ T(P2);
+- N_{S→P1}(x, y) = 0: no level between S and P1 is a Ford tile whose squares at x lie in two same-sign subtiles
+  (L24's count, LAP.md sec. 8.6).
+
+CH involves no odometer values. It is a statement about the tiles, their hierarchies and the left-lattice relations
+that make pieces share a global extension (Lemma 0).
+
+### 9.2 Reduction
+
+**Proposition SG-CH [proved].** Assume SG for all tiles of circles c < c0 (generic: both clauses; FD: FD-SG values).
+Then CH(T, x, S, y) implies G_S(y) = g(y).
+
+*Proof.*
+1. g(y) = G_{P2}(y) = G'(y) = G_{P1}(y), since y ∈ T(P2) and all members share G'. So
+   u_S(y) = G_S(y) - G_{P1}(y).
+2. Let S = Q_0 ⊃ Q_1 ⊃ ... ⊃ Q_m = P1 be the path in S's hierarchy. Then
+   u_S(y) = Σ_{l<m} (G_{Q_l} - G_{Q_{l+1}})(y).
+3. Each term is an SG configuration of the smaller tile Q_l:
+   - y ∉ T(Q_l), because y ∉ T(T) ⊇ T(Q_l);
+   - x ∈ T(P1) ⊆ T(Q_{l+1}) ⊆ T(Q_l), and x has the neighbour y outside, so x ∈ ∂T(Q_l);
+   - Q_{l+1} is a subtile of Q_l owning at least one of Q_l's squares at x (a square of P1 at x).
+4. Q_l's placed hierarchy is the affine image of the canonical tile of its circle. The image adds the same affine
+   function to G_{Q_l} and G_{Q_{l+1}}, so the term equals the canonical SG quantity.
+5. Value of each term, with c(Q_l) < c0 (induction):
+   - if Q_{l+1} owns all of Q_l's squares at x: 0 by the one-owner clause. This holds at FD tiles too (FD-SG), and
+     it holds when a square at x lies in both T_1^± of Q_l, since then each of them owns all the squares and the
+     clause applies to whichever is on the path;
+   - otherwise Q_l's squares at x lie in two subtiles: 0 by the split clause if Q_l is generic, or by FD-SG unless
+     Q_l is a same-sign Ford seam end, which N_{S→P1} = 0 excludes.
+6. So u_S(y) = 0. ∎
+
+The corner clause (a) needs only CH at one of its two exits: F0 (sum over the two exits = 0, sec. 3.3) gives the
+other. That route uses W for the circles involved, so it is kept separate. The certificate below finds CH at both
+exits individually anyway.
+
+### 9.3 Certificates
+
+`cmp_sgm.py 300` (log `cmp_sgm_300.log`): all 15,072 SG configurations of generic C0 <= 300.
+
+| configuration | count | CH via one chain covering x and all exits | CH per exit |
+|---|---|---|---|
+| one-owner, 1 exit | 8,368 | 8,368 | - |
+| one-owner, corner (2 exits) | 5,552 | 5,192 | the other 360: both exits, separately |
+| split (b) | 1,152 | 1,152 | - |
+
+- The 360 corners without a common chain are all triple points of the C0-tiling where T owns one square. These are
+  the points where (M) uses the diagonal pair and drops T's one-square tile, so no (M)-chain contains a piece of T.
+  Each exit is still reached by its own chain.
+- Every level term is 0 (19,904 exit evaluations, 35,576 level terms; FD levels 18,104 of them, split levels
+  3,896). So N_{S→P1} = 0 at every path found.
+- The identity u_S(y) = Σ level terms is checked at every evaluation.
+- Chains are found with P1 up to 4 levels below S. L24's sgchain (S itself in the chain) reaches only 1,728 of
+  3,280. Telescoping through S's tower is what closes the gap.
+
+**Control at Ford/Diamond tiles** (`cmp_sgm.py 150 --fd`, log `cmp_sgm_fd_150.log`).
+- CH fails at 1,640 FD configurations: 1,136 straight one-exit, 144 corners, 360 splits. These include every
+  configuration where FD-SG gives -1.
+- Wherever CH holds at an FD tile, the route gives u_S(y) = 0, which is the true value (2,572 evaluations).
+- So the route never yields a wrong value. It breaks exactly where it must. The FD web needs Annals Lemmas 4.2 / 4.6
+  instead of (M), and the same is true here.
+
+### 9.4 What this does and does not settle
+
+- **(A1) is reduced to CH + induction.**
+  - SG at generic tiles has no analytic content beyond SG at smaller circles and FD-SG.
+  - The remaining input CH is combinatorial: chain existence at web points, in the per-exit form with a member in
+    the subtile's tower. It is the same kind of statement as (M) in chain form and K2, which L25 owns.
+  - It needs exactly the two features found earlier: the tile is generic (CH fails at FD), and the neighbour across
+    the web is a different tile (the chain uses Lemma 10.1's quasi-periodicity through left-lattice adjacency).
+- **Not done.** A proof of CH. And no symbolic formula for G_S - G_S' at z_in, which the orchestrator suggested.
+  The chain route makes that formula unnecessary if CH is proved, since it gives the value 0 directly.
+- **Circularity.** None. SG-CH uses SG only at strictly smaller circles, and CH has no odometer content. W, K2, MT0,
+  Lap g at U, F, SE, |D| <= 1: none is used.
+- **Relation to (M).** CH is weaker than (M) in chain form in one way and different in another.
+  - Weaker: CH needs the chain to cover only x and the exit, not all of N̄(x).
+  - Different: CH needs a member in S's tower at x. (M) only covers vertices, so its members need not own T's square
+    at x.
+  - Data to c = 300: of the 14,712 configurations reached by one chain covering x and all exits, that chain also
+    covers all of N̄(x) in 12,928 and does not in 1,784.
+  - The 360 triple-point corners need the per-exit form.
+  - So CH is a separate combinatorial ask for L25, close to but not implied by (M) as certified.
