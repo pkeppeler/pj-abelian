@@ -144,7 +144,7 @@ not listed is proved here or by L27.
    - **T2** e.t90: 90-degree symmetry, used for sigma(T0) = T0^i (10.9);
    - **T3** e.ttile (l.1469): the touching triple T0, T0 + v_i0, T0 - v_j0, and "no vertex in 4 tiles" for c > 1;
    - **T4** e.ttouch1 (l.1472) and **T5** e.ttouch2 (l.1475): R^± touch T0 and T0^i (10.9 step 4, 10.10);
-   - **T6** e.tgooddecomp (l.1478): the pair-list completeness behind Lemma 9.6, generic circles.
+   - **T6** e.tgooddecomp (l.1478): the pair-list completeness behind Lemma 9.6, generic circles. **M30: now [proved] inside the joint T1-T6 induction (REPORT 11.5-11.10: Claims 7.5/7.6 symbolic, Lemma 6.1-EDGE proved (literal 6.1 is FALSE, 11.6), P3/P4/P6)**, modulo the Ford/Diamond base (sec. 4) and the T1/T2 proof gaps of REPORT 5.3 (fixable, [cert]).
    - All [cert] `annals_tiles73.py 1500`. Proof correct with fixable gaps (REPORT sec. 5).
 4. **Thm 7.4 / t.Lambdatiling** (l.1489): the tiling T_C + Lambda_C, 6 neighbours, touching = simple induced path
    (l.1083 convention).
