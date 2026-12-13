@@ -31,4 +31,5 @@ import SandpileL8.YGeom
 import SandpileL8.YWedge
 import SandpileL8.YLemmaY
 import SandpileL8.YLBridge
+import SandpileL8.YAffine
 import SandpileL8.L28Certs
