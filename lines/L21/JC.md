@@ -749,3 +749,33 @@ Diamond piece on A's tower can split at x.
 **Generic exclusion stays open.** Generic tiles do have seam ends at two-tile points (576, sec. 2.19), so (W2) does
 not exclude a generic split. Why the generic pieces on A's tower (the g's above) never have their seam end at x is the
 remaining positional question of step 2.
+
+### 2.21 L27's Lemma CT, position by position, at the JC partners [cert c <= 300]
+
+Script `jc_ct.py` (log `jc_ct_300.log`). It runs entirely in L27's framework: `boundary_check.py` builders, read-only.
+The `string()` / `tile_at()` / level step of `lines/L27/corner_tower.py` are nested in its `main()`, so I copied them
+verbatim, with the one change that the level step returns its predicted (circle, translation). At each T0 junction
+and each of B, C (square s0):
+- P = A's split child at the square edge-adjacent to s0;
+- Q = the piece of B's hierarchy owning s0 that is lattice-related to P (the JC partner);
+- the CT chain of B = the level step iterated from B's canonical frame, with translations accumulated, until a unit
+  or Ford/Diamond circle.
+
+| case | count | result |
+|---|---|---|
+| Q = B (no step) | 504 | - |
+| B is Ford (576) or Diamond (232): CT does not apply | 808 | Q is a square anchored at x (CH 7.2 Fact 1 shape), 808/808 |
+| B generic: every CT-predicted piece is an actual piece of B owning s0 (CT2) | 992 | **992/992** |
+| of these, Q **is** the CT chain's terminal piece (chain length 1: 520; length 2: 48) | 568 | positions match exactly |
+| of these, the chain ends at a unit/FD piece and Q lies below it, anchored at x (CT4 + Fact 1) | 424 | 424/424 |
+
+So on B's side, L27's closed form plus Fact 1 locates the JC partner exactly at every junction:
+- Q is either the terminal piece of the CT string recursion, or an anchored corner square below its Ford/Diamond
+  terminal.
+- Whenever Q is on the CT chain at all, it is the terminal piece.
+
+**Division of labour (orchestrator).** L27 takes B's side (the terminal circle). I take A's side (the descent to the
+same-sign Ford split). (EF) is then the statement that the two meet:
+- the circle of Q, namely the CT terminal or an anchored square below it, equals the circle of A''s split child
+  (one of the two Farey parents of A''s Ford circle);
+- Q sits at the mirror square.
