@@ -46,7 +46,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | no open items; Thm 10.1 step 1 + 8.7 marked R26 PASS (e18d305); standing by |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | FD-ID citations (d5c5d20); (EF-4) 1500 cert running as corroboration only |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | CH.md FD-ID citations (715aab6); standing by for R28 |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | post-Diamond SLOPE: R28 PASS for k <= 26 both roles (c40b90b); now: F1-F5 (cite 14.10 both roles, R25 PASS), N1-N6 gates, CH.md wording |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
@@ -57,7 +57,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
-| R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | referee_29: L27 PCHAIN sec. 9, post-Diamond SLOPE; started |
+| R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | referee_29 (c40b90b): part A PASS; k <= 26 [proved] both roles; own tau-free check to 3280; F1 resolved by L24 14.10 extension (addendum asked) |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | FD-ID final (7518eda): [proved], PASS WITH FIX, no math error; own check 4,191 instances; now: L23 11.27, then closing check |
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27 complete (d4504db): (JC) PASS WITH FIX throughout; Thm 10.1 step 1 + 8.7 PASS; F8 gating FAILs in 3 L21 scripts; next: closing check |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | DONE: Lemma 10.4 PASS; Thm 10.3 superseded; post-Diamond tile part PASS for all k >= 2 (fad36a2). Retired |

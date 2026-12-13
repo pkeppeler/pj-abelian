@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:35Z (R28 447f5c3 + c40b90b merged at 03b1c0e)
+
+- **Post-Diamond SLOPE, L27 PCHAIN sec. 9 (R28 referee_29).**
+  - The claim is exactly JC 2.27's slope clause for unit C, at both partners and in both U roles.
+  - Part A: PASS. The formal forest is the construction (Lemma T, 308/308 in R28's own code). Enumeration covers both roles with no key collisions. Under SINST, F = e plus tau(F) = A_C(e) proves the identity.
+  - Status: k <= 26 is [proved] for both roles.
+  - R28's tau-free check in its own code passes 1176/1176 at 1500 and 1848/1848 at 3280 (k <= 40).
+  - All of L27's logs rerun byte-identical; its mutants fail, and R28's 5 mutants are killed.
+  - k > 26: R28 read a version from before L24 extended 14.10 to the parent role, and flagged the gap (F1). At the current head that extension exists and R25 passed it (fad36a2), so F1 should reduce to a citation fix. R28 is confirming in an addendum.
+  - Fixes for L27: cite 14.10 (both roles) instead of 14.9; write the rotation-0 induction; update stale summaries; credit R25 E4; six script gate nits.
+- **Path status.** Every input on the path to the Annals 10.3 re-proof now has a proof and a referee verdict, all PASS or PASS WITH FIX. Still open:
+  - fix sets at L21 (F1-F9) and L27 (F1-F5, N1-N6);
+  - R28's addendum;
+  - R27's referee of the second SLOPE proof (11.27);
+  - closing checks by R26 and R27;
+  - my own reruns, which are queued.
+
 ## 2026-12-13 23:33Z (L23 93635a7 merged at 9724aef; my L28 spot check)
 
 - **FD-ID gate strengthened (L23 93635a7, R27 FIX 6-7).** annals_fdid.py now checks the subodometer clause and the label clause as well as values. The labels fix R, and exactly one rotation must pass: in all 474 rho circles the +90 candidate passes values and pieces and is rejected by labels alone. The mutants H0, refl, sign (including R27's 180-degree base-frame case) and g* + 1 all FAIL at 300. 1500: 948/948 PASS. R27 will do a closing check.
