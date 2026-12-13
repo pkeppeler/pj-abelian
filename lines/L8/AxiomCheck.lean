@@ -517,6 +517,7 @@ import SandpileL8
 #print axioms SandpileL8.YSide.orient_sum
 #print axioms SandpileL8.YSide.fanTri_of_orient
 #print axioms SandpileL8.YSide.strictIn_of_tri
+#print axioms SandpileL8.YSide.strictIn_of_two
 #print axioms SandpileL8.YLeaves.tlo
 #print axioms SandpileL8.YLeaves.thi
 #print axioms SandpileL8.YLeaves.t2lo
@@ -686,6 +687,11 @@ import SandpileL8
 #print axioms SandpileL8.YTest.piece_facts
 #print axioms SandpileL8.YTest.testP_of
 #print axioms SandpileL8.YTest.testN_of
+#print axioms SandpileL8.YTest.TestP.at
+#print axioms SandpileL8.YTest.TestN.at
+#print axioms SandpileL8.YTest.out_line
+#print axioms SandpileL8.YTest.cross4_self_left
+#print axioms SandpileL8.YTest.cross4_self_right
 #print axioms SandpileL8.Checker.bv_nonneg
 #print axioms SandpileL8.Checker.bv_pos
 #print axioms SandpileL8.Checker.bv_zero_left
