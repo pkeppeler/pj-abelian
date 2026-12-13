@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 531 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 622 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/` and `SandpileL8/Checker/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -181,8 +181,11 @@ children `contL`, `contR`, `hexL`, `hexR` (CW mediant rule `sX`, `sY`); grandchi
 `gRmb`; `bandQ` (band reparametrisation); `RealParam` (`Q = ρ0 tau^(2j)`, L10 Thm 4); `FanTri` (closed triangle as a
 convex hull, so degenerate fans are not the whole plane), `InU`, `fanOf`; **`ValidFan3`** (referee 3b's three-arc fan
 test, `analysis/referee3b/arc_fan_test.py`, replaces the old pair test); `StrictIn`; **`YStrict`** (S1-S4 plus fan validity
-for chosen centres); **`YStrictTheorem`** (stated, NOT proved: for every real parameter `(r, q)` some fan centres
-satisfy `YStrict`).
+for chosen fans); **`YStrictTheorem`** (stated, NOT proved: for every real parameter `(r, q)` some fan choices
+satisfy `YStrict`). **Updated to L11 NOTES 3.7/3.8 (251745f) and `docs/referee_3b_degenerate.md`:** `ValidFan3` now
+requires every fan-triangle orientation and the exterior-wedge orientation STRICTLY `> 0` plus the three-arc test;
+fans are over vertex lists (`polyOf` drops one coincident vertex, so the heptagons on `j = -3, -2, -1` are covered),
+and a fan choice is `FanSpec` = (dropped vertex, centre). `FanTri` stays the convex hull.
 
 | theorem | content |
 |---|---|
@@ -201,6 +204,27 @@ star polygon" (paper). `YStrictTheorem` stays a statement.
 Cost (local, 4 cores, 15 GB): 19 sign leaves ≈ 8.7 min CPU (3.5 min wall), i.e. ≈ 25 s CPU per 2-D `Q(tau)` leaf of
 Bernstein degree (12-24, 2); the one faithfulness chain ≈ 3 min CPU and 8.6 GB peak RSS (kernel type checking 45 s,
 `ring` 15 s, linting 16 s). Without the early reduction mod the cubic it was 4 min and 11 GB.
+
+## Reflective checker (`SandpileL8/Checker/`): M1, core proved
+
+A verified certificate checker that runs by kernel reduction (`decide +kernel` on `Int`/`Nat` data; GMP-backed `Nat`
+arithmetic in the kernel; no `native_decide`, no new axioms). Soundness is proved once; each certificate is then a
+`Bool` computation.
+
+| file | content |
+|---|---|
+| `QT.lean` | `QT` = `a + b tau + c tau^2` (integers); enclosure `Ln/Dn < tau < Un/Dn` of width `10^-40` (`tau_lo`, `tau_hi`, from the sign of the cubic); `QT.pos_sound`, `QT.ok_sound` (sign decided from an integer lower bound) |
+| `Bern.lean` | `bt n c`: integer transform from monomial to Bernstein-type coefficients (`Σ q_k s^k (1-s)^(n-k)`, no binomials); **`bt_correct`**; `bv_pos`, `bv_nonneg`, partition of unity |
+| `Biv.lean` | bivariate `Σ_i s^i Σ_j P_ij w^j`; **`bern2_correct`** (tensor transform); **`checkPos_sound`**: L11 `Cert2.positive` criterion on a cell (all `>= 0` with exact zeros, one `> 0`, positive edge row and corner on every REQUIRED edge) gives `P > 0` off the non-required edges; `checkNN_sound` (`Cert2.nonneg`) |
+| `Box.lean` | dyadic cells `[a/2^k,(a+1)/2^k] × [b/2^l,(b+1)/2^l]` by an integer Taylor shift (`cellPoly_correct`); certificate trees of `s`/`w` bisections; an edge is required unless it lies on a global open edge; **`checkBox_sound`**, `checkBoxNN_sound` |
+| `Ring.lean` | `QS` = `a + bσ + cσ^2`, `σ = 2 tau` (an algebraic integer, `σ^3 = σ^2 + 6σ + 8`): exact reduction mod the cubic in integers (`val_mul`); dense bivariate polynomials `P2` over `Z[σ]` with `add`, `neg`, `mul`, `pow`; **`ev` is a ring homomorphism** (`ev_add`, `ev_mul`, ...); `isZeroP_sound`; `eval2_toQT` (bridge to the Bernstein checker) |
+| `Reify.lean` | `RE`: syntax of rational expressions in `s`, `w`, `tau`, integers; `RE.norm` = (numerator, denominator) in `Z[σ][s,w]`; **`norm_sound`**: if every divisor numerator (`RE.divs`) is nonzero, `eval = N/D`; `P2.ne_zero_of_check` (a divisor of certified constant sign is nonzero) |
+| `Examples.lean` | kernel-run sanity tests: a box needing one bisection, a `Z[tau]` sign, a polynomial identity through `RE.norm` |
+
+Design note: polynomials are dense in the two variables `(s, w)` that every Y-side test reduces to (tau is a
+coefficient), rather than sparse multivariate; this keeps the kernel arithmetic simple and covers all of ystrict.
+First measurement: the largest band-0 leaf (Bernstein degree (24, 2)) checks in about 1 s of kernel time, against 35 s
+with `ring`-based certificates.
 
 ## Phase C, the construction's corner integrals (`SandpileL8/Construction.lean`): proved; answers referee_2 issue 6
 

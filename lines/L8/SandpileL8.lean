@@ -20,3 +20,5 @@ import SandpileL8.CertPilot
 import SandpileL8.YSide
 import SandpileL8.YLeaves
 import SandpileL8.YFaith
+import SandpileL8.Checker
+import SandpileL8.Checker.Examples

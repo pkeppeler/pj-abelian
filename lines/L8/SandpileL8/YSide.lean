@@ -21,10 +21,11 @@ definitions.
   `z_ab` (`hexY_child_contacts`, from `contact_triangle_Y_tau`). Child endpoints match (`child_endpoints`).
 * `bandQ`: L11's band reparametrisation `q = g_k(s) + w (g_{k+1}(s) - g_k(s))` with `r = s/(1-s)`.
 * Real parameter set: `RealParam r q :⇔ ∃ j : ℤ, Qf tau r (q/(1-q)) = ρ0 · tau^(2j)` (L10 Thm 4).
-* Fans: `FanTri`, `InU` (the union of the fan triangles from centre `v`), and **`ValidFan3`**: referee 3b's three-arc
-  fan test (`analysis/referee3b/arc_fan_test.py`). The 6 fan angles are nonnegative, the exterior wedge is convex, and
-  for some split `1 ≤ a < b ≤ 5` each of the three arcs `[0,a], [a,b], [b,6]` of consecutive fan angles spans at most
-  180°. The geometric consequence (a simple star polygon) is a paper lemma, not proved here.
+* Fans: `FanTri` (convex hull), `InU` (the union of the fan triangles from centre `v` over a vertex list), `polyOf`
+  (octagon, or heptagon with one coincident vertex dropped), `fanOf`, and **`ValidFan3`** (L11 NOTES 3.7 final
+  definition): every fan-triangle orientation and the exterior-wedge orientation STRICTLY positive, plus referee 3b's
+  three-arc test (`analysis/referee3b/arc_fan_test.py`). The geometric consequence (a simple star polygon) is a paper
+  lemma, not proved here.
 * **S1-S4** (`YStrict`): as in `ystrict_proof.py`, with "strictly outside" = `¬ InU` (`InU` is closed) and
   "strictly inside" = in the interior of `InU`.
 -/
@@ -156,35 +157,49 @@ def FanTri (v a b x : Pt) : Prop :=
   ∃ α β γ : ℝ, 0 ≤ α ∧ 0 ≤ β ∧ 0 ≤ γ ∧ α + β + γ = 1 ∧
     x = (α * v.1 + β * a.1 + γ * b.1, α * v.2 + β * a.2 + γ * b.2)
 
-/-- The container `U` as the union of the fan triangles from centre `v` over the outer vertices `V 0 .. V 6`. -/
-def InU (v : Pt) (V : Fin 7 → Pt) (x : Pt) : Prop := ∃ i : Fin 6, FanTri v (V i.castSucc) (V i.succ) x
+/-- The container `U` as the union of the fan triangles `(v, V_i, V_(i+1))` over the outer vertex list `Vs`. -/
+def InU (v : Pt) (Vs : List Pt) (x : Pt) : Prop :=
+  ∃ i : ℕ, ∃ h : i + 1 < Vs.length, FanTri v (Vs[i]'(by omega)) (Vs[i + 1]'h) x
 
-/-- Fan of the octagon `C` from vertex `k`: centre `C k`, outer vertices `C (k+1), ..., C (k+7)`. -/
-def fanOf (C : Fin 8 → Pt) (k : Fin 8) : Pt × (Fin 7 → Pt) :=
-  (C k, fun i => C (k + ⟨i.1 + 1, by omega⟩))
+/-- The vertex list of a container: the octagon, or the heptagon obtained by dropping vertex `d` where two vertices
+coincide (on the curves `j = -3, -2, -1`: `B_R = S(b)`, `B = S(b)`, `B_L = S(m)`). -/
+def polyOf (C : Fin 8 → Pt) : Option ℕ → List Pt
+  | none => List.ofFn C
+  | some d => (List.ofFn C).eraseIdx d
 
-/-- **Referee 3b's three-arc fan test.** -/
-def ValidFan3 (v : Pt) (V : Fin 7 → Pt) : Prop :=
-  (∀ i : Fin 6, 0 ≤ orient v (V i.castSucc) (V i.succ)) ∧ 0 ≤ orient v (V 6) (V 0) ∧
-  ∃ a b : ℕ, 1 ≤ a ∧ a < b ∧ b ≤ 5 ∧
-    ∀ p q : ℕ, (p, q) ∈ [(0, a), (a, b), (b, 6)] →
-      ∀ j : ℕ, p + 2 ≤ j → j ≤ q → (hp : p < 7) → (hj : j < 7) → 0 ≤ orient v (V ⟨p, hp⟩) (V ⟨j, hj⟩)
+/-- Fan of the polygon `Cs` from vertex `k`: centre `Cs[k]`, outer vertices the others in cyclic order after `k`. -/
+def fanOf (Cs : List Pt) (k : ℕ) : Pt × List Pt :=
+  (Cs.getD k (0, 0), ((Cs.rotate (k + 1)).dropLast))
+
+/-- **Valid fan** (L11 NOTES 3.7, final definition after referee 3b's degenerate-fan audit): every fan-triangle
+orientation and the exterior-wedge orientation are STRICTLY positive, and referee 3b's three-arc test holds: for some
+split `1 ≤ a < b < m` of the `m` fan angles, each arc `[0,a], [a,b], [b,m]` spans at most 180°
+(`orient(v, V_p, V_j) ≥ 0` for `p + 2 ≤ j ≤ q` in the arc `[p, q]`). -/
+def ValidFan3 (v : Pt) (Vs : List Pt) : Prop :=
+  (∀ i (h : i + 1 < Vs.length), 0 < orient v (Vs[i]'(by omega)) (Vs[i + 1]'h)) ∧
+  0 < orient v (Vs.getLastD (0, 0)) (Vs.headD (0, 0)) ∧
+  ∃ a b : ℕ, 1 ≤ a ∧ a < b ∧ b + 1 < Vs.length ∧
+    ∀ p q : ℕ, (p, q) ∈ [(0, a), (a, b), (b, Vs.length - 1)] →
+      ∀ j : ℕ, p + 2 ≤ j → j ≤ q → 0 ≤ orient v (Vs.getD p (0, 0)) (Vs.getD j (0, 0))
 
 /-- Strictly inside `U`: in the topological interior of `InU`. -/
-def StrictIn (v : Pt) (V : Fin 7 → Pt) (x : Pt) : Prop := x ∈ interior {y | InU v V y}
+def StrictIn (v : Pt) (Vs : List Pt) (x : Pt) : Prop := x ∈ interior {y | InU v Vs y}
 
-/-- **S1-S4** of `ystrict_proof.py` for the node `(t, r, q)` with fan centres `kP`, `kL`, `kR`:
-(validity) the three fans pass the three-arc test;
+/-- A fan choice for one container: the dropped vertex (if the container is a heptagon there) and the centre. -/
+abbrev FanSpec := Option ℕ × ℕ
+
+/-- **S1-S4** of `ystrict_proof.py` for the node `(t, r, q)` with fan choices `fP`, `fL`, `fR`:
+(validity) the three fans are valid (`ValidFan3`, strict);
 S1: `z_ab` is outside `U_L` and `U_R`; S2: `z_am` is outside `U_R` and `z_mb` is outside `U_L`;
 S3: the four grandchild contacts are strictly inside `U_P`; S4: `gLam`, `gLmb` are outside `U_R`, and
 `gRam`, `gRmb` are outside `U_L`. -/
-def YStrict (t r q : ℝ) (kP kL kR : Fin 8) : Prop :=
+def YStrict (t r q : ℝ) (fP fL fR : FanSpec) : Prop :=
   let o : Pt := (0, 0)
   let dX := 1 - q
   let dY := q
-  let P := fanOf (contY t r dX dY o) kP
-  let L := fanOf (contL t r dX dY o) kL
-  let R := fanOf (contR t r dX dY o) kR
+  let P := fanOf (polyOf (contY t r dX dY o) fP.1) fP.2
+  let L := fanOf (polyOf (contL t r dX dY o) fL.1) fL.2
+  let R := fanOf (polyOf (contR t r dX dY o) fR.1) fR.2
   ValidFan3 P.1 P.2 ∧ ValidFan3 L.1 L.2 ∧ ValidFan3 R.1 R.2 ∧
   ¬ InU L.1 L.2 (hexY t r dX dY o 0) ∧ ¬ InU R.1 R.2 (hexY t r dX dY o 0) ∧
   ¬ InU R.1 R.2 (hexY t r dX dY o 2) ∧ ¬ InU L.1 L.2 (hexY t r dX dY o 4) ∧
@@ -194,21 +209,22 @@ def YStrict (t r q : ℝ) (kP kL kR : Fin 8) : Prop :=
   ¬ InU L.1 L.2 (gRam t r dX dY o) ∧ ¬ InU L.1 L.2 (gRmb t r dX dY o)
 
 /-- The target statement (L11 `ystrict_proof.py`, Part 3), **stated, not proved here**: on the real parameter set,
-for every `r > 0` and `q ∈ (0, 1)`, there are fan centres for which S1-S4 hold. -/
+for every `r > 0` and `q ∈ (0, 1)`, there are fan choices for which S1-S4 hold. -/
 def YStrictTheorem : Prop :=
-  ∀ r q : ℝ, 0 < r → 0 < q → q < 1 → RealParam r q → ∃ kP kL kR, YStrict tau r q kP kL kR
+  ∀ r q : ℝ, 0 < r → 0 < q → q < 1 → RealParam r q → ∃ fP fL fR, YStrict tau r q fP fL fR
 
 /-- Sufficient condition used by every "outside" certificate: a line through `a, b` with `x` strictly on one side
 and all of `U`'s vertices on the other closed side puts `x` outside `U`. -/
-theorem not_InU_of_line {v : Pt} {V : Fin 7 → Pt} {x a b : Pt} (hx : 0 < orient a b x)
-    (hv : orient a b v ≤ 0) (hV : ∀ i, orient a b (V i) ≤ 0) : ¬ InU v V x := by
-  rintro ⟨i, α, β, γ, hα, hβ, hγ, hs, rfl⟩
-  have hA := hV i.castSucc
-  have hB := hV i.succ
+theorem not_InU_of_line {v : Pt} {Vs : List Pt} {x a b : Pt} (hx : 0 < orient a b x)
+    (hv : orient a b v ≤ 0) (hV : ∀ y ∈ Vs, orient a b y ≤ 0) : ¬ InU v Vs x := by
+  rintro ⟨i, hi, α, β, γ, hα, hβ, hγ, hs, rfl⟩
+  have hA := hV _ (List.getElem_mem (by omega : i < Vs.length))
+  have hB := hV _ (List.getElem_mem hi)
+  set A := Vs[i]'(by omega)
+  set B := Vs[i + 1]'hi
   -- `orient a b` is affine, and the weights sum to 1
-  have key : orient a b (α * v.1 + β * (V i.castSucc).1 + γ * (V i.succ).1,
-      α * v.2 + β * (V i.castSucc).2 + γ * (V i.succ).2)
-      = α * orient a b v + β * orient a b (V i.castSucc) + γ * orient a b (V i.succ) := by
+  have key : orient a b (α * v.1 + β * A.1 + γ * B.1, α * v.2 + β * A.2 + γ * B.2)
+      = α * orient a b v + β * orient a b A + γ * orient a b B := by
     have hα' : α = 1 - β - γ := by linarith
     subst hα'
     simp only [orient]; ring
