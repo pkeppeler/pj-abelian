@@ -1570,15 +1570,20 @@ elementary parabola geometry.]
 - The zero-saddle graph on wall records has one component of 89 records plus 2 isolated ladder records. Every
   component contains a q = 1 record.
 
-**What this does and does not prove.**
-- (M_k) is NOT a consequence of (T_k) and (Z_k). Given (T_k) and (Z_k), it is equivalent to (T_{k+1}). So contacts
-  alone never imply wall touching. Each level carries exactly one extra condition, namely where the cross row
-  Y_c = -(β_x,i - β_x,j)/B lies.
-- Y_c is the X-slope (contact abscissa) difference of the two levels: exactly L31's free per-level contact datum a_k.
-  So **wall touching at level k+1 is the statement that pins L31's free abscissa at level k**, given the levels below.
-  This matches L31's bottom-up self-pin test: the two results compose, and both reduce to (M_k).
-- A proof of (M_k) is open. It is the same open content as "what fixes the free integer per ladder level"
-  (RECURSION.md 2.7).
+**What this does and does not prove (corrected after L31 34fc1b6, RECURSION 2.4b, `selfpin.py`).**
+- Lemma 13.5 and the implication stand (proved). L31 confirms the identification on 2647/2647 level pairs. With both
+  records touching, a chain zero saddle ⟺ b = b1 + (a + a1 + 1)/2 (Y side) and A = A1 + (B + B1 - 1)/2 (P side). Its
+  cross point is the midpoint of the two wall contacts, i.e. (M_k).
+- **(M_k) is automatic in the integer cell model** given (T_k), (T_{k+1}) and (Z_k). Lemma 13.5's converse direction
+  says exactly this, so (M_k) carries no extra information there.
+- **REFUTED (L31 selfpin): my earlier claim that "wall touching at level k+1 pins L31's free abscissa a_k".** At
+  W = 1000, k = 4, 489 integer level pairs satisfy every wall touch and every contact. The free datum per level is the
+  wall-contact abscissa itself (a for Y, B for P). For k >= 3 the rung degenerates on the mirror line B = a + 1.
+- So wall touching does not pin c. What pins c is global minimality (L31 axisfill; sec. 13.11's pinning closure
+  measures that object from the U* side).
+- Wall touching still has to be proved, for the (C) chain of the Laplacian re-proof: (T_k) for all k, with base
+  (T_0) = R1 (P_0's tangent cell) and the step (T_k) + (Z_k) + (M_k) ⟹ (T_{k+1}). Since (M_k) is not given
+  independently, the step needs (T_{k+1}) from another source. This is open.
 
 **13.10 Joint least action does not isolate the wall either [cert, `wallpin2.py`, log `wallpin2_4800.log`].** Lower
 U* by 1 on the union A of the owned cells of a set of wall records, and test admissibility as in 13.8, with and without
