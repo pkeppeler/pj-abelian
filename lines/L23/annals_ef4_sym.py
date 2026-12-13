@@ -72,11 +72,22 @@ def all_forms():
                     add(shift(o, (fsc(e[0], side), fsc(e[1], side))))
     return xs, ys
 
-def cells_gate(bps, reps):
+def cells_gate(bps, reps, xs=None, ys=None):
     """non-vacuity gate (orchestrator, M58 review): the cells are non-empty (each has an integer witness point
     (q1, q2), q1 > q2 >= 1, with q1/q2 in the cell) and cover r = q1/q2 in (1, oo) with no gap: (1, b1), b1, (b1, b2),
     ..., bk, (bk, oo) in this order. Returns a list of problems (empty = pass)."""
     bad = []; bps = sorted(bps); pts = [Fr(1)] + list(bps)
+    # M65 (R21 referee_22 sec. 2.3, FIX): breakpoint completeness, recomputed independently of cells(): every root
+    # r > 1 of a pairwise difference of two forms of one axis must be a breakpoint (else a cell could hide a change
+    # of order type and the one-point-per-cell evaluation would not certify constancy).
+    if xs is not None:
+        for S_ in (xs, ys):
+            S_ = sorted(set(S_))
+            for i_ in range(len(S_)):
+                for j_ in range(i_ + 1, len(S_)):
+                    d0 = S_[i_][0] - S_[j_][0]; d1 = S_[i_][1] - S_[j_][1]
+                    if d0 != 0 and -d1 / d0 > 1 and -d1 / d0 not in bps:
+                        bad.append("breakpoint %s missing" % (-d1 / d0)); break
     exp = []
     for k, b in enumerate(bps): exp += [("pt", b), ("iv", pts[k], b)]
     exp.append(("iv", pts[-1], None))
@@ -139,8 +150,8 @@ def main():
     bps, reps = cells(xs, ys)
     print("# breakpoints r = q1/q2:", sorted(bps))
     print("# x-forms %d, y-forms %d, cells %d" % (len(xs), len(ys), len(reps)))
-    gb = cells_gate(bps, reps)
-    print("# GATE (cells non-empty with integer witnesses, covering r in (1, oo) without gaps):", "PASS" if not gb else "FAIL %s" % gb)
+    gb = cells_gate(bps, reps, xs, ys)
+    print("# GATE (cells non-empty with integer witnesses, covering r in (1, oo) without gaps; every pairwise root a breakpoint):", "PASS" if not gb else "FAIL %s" % gb)
     print("# witnesses:", [(n, a, b) for n, r, a, b in reps])
     tot = Counter(); bycell = {}
     for name, r, q1, q2 in reps:

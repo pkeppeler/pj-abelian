@@ -1,0 +1,3 @@
+1
+# GATE (cells non-empty with integer witnesses, covering r in (1, oo) without gaps; every pairwise root a breakpoint): FAIL ['breakpoint 2 missing', 'breakpoint
+# RESULT FAIL

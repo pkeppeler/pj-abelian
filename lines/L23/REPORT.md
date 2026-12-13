@@ -2886,8 +2886,9 @@ Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centr
   trace continues by (R2)), so (EF-4) does not claim them. The same run re-confirms 0 failures at the 1,984 terminal
   faces.
 
-**(a) Ford Q [proved for all q; `annals_ef4_sym.py`, log `annals_ef4_sym.log`].**
-- Inputs: the face's source triple is a T4/T5 instance with centre Q (the matcher, 11.7/11.12; R16 PASS); at Ford Q
+**(a) Ford Q with c > 4 [proved for all q1 > q2 >= 1, i.e. r = q1/q2 > 1; the c = 4 Ford centre (r = 1) is (d) below; `annals_ef4_sym.py`, log `annals_ef4_sym.log`].**
+- Inputs: the face's source triple is a T4/T5 instance with centre Q by P1/P2 (11.5; mirror and one unit parent:
+  11.20), with 11.12 for the overlap-face sources (M65, R21 referee_22 sec. 2.8: not "the matcher", which is [cert]); at Ford Q
   the real tiles are a D4 image of 11.14's model with signed labels (R19 SEQ) and R/T4/T5 placements (R19 RT); parent
   tiles are q_i-squares (11.14). WLOG map sign eta = -1 (sigma is in D4). The instance rotation i^s pulls back to a
   rotation, so all s' in 0..3 are enumerated, in both frame types.
@@ -2908,8 +2909,11 @@ Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centr
   erratum (4-cell corners at E2/E4) does not interfere.
 
 **(b) Diamond Q [proved; finite; `annals_ef4_diam.py 1500`, log `annals_ef4_diam_1500.log`].**
-- By hand: a Diamond Q (two unit parents) is not Ford, so U must be Q's third parent C3, and it must be Ford. C3, the
-  units and L are mutually tangent, so sqrt(c3) = 1 + 1, c3 = 4, and Q = the other child of (1, 1, 4): c = 12. Two
+- By hand: a Diamond Q (two unit parents) is not Ford, so U must be Q's third parent C3 (U owns two squares, so it is
+  not a unit tile), and C3 must be Ford. The units touch L (M65, R21 referee_22 sec. 2.6): c3 > 1, and every circle
+  tangent to C3 is a parent of C3 or was born later in a gap bounded by C3, with curvature > c3; the units have
+  curvature 1, so they are parents of C3; C3 is Ford, so its third parent is L; C3's parents are mutually tangent.
+  So C3, the units and L are mutually tangent, sqrt(c3) = 1 + 1, c3 = 4, and Q = the other child of (1, 1, 4): c = 12. Two
   such Q (one per c = 4 circle); [cert] the script finds exactly these two up to 1500.
 - The configuration around Q depends on Q only. All instance combinations are enumerated from the real tiles (s in
   0..3, T4 and T5, line excluded): 24 combinations have no common vertex (not touching triples; out of scope for the
@@ -2949,6 +2953,12 @@ Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centr
   `annals_succ.config`), so M (11.11(a)) is not needed anywhere here.
 
 **Status of (EF-4).**
+- Scope of "for all q" (M65): Ford Q with c > 4 by (a); the c = 4 Ford centre (ROOT4) by (d), with R21's
+  `analysis/referee_22/r22_ef4_c4ford.py` as a second, independent check (288 of the 1,912 Ford-centre same-sign
+  faces at 600 have c = 4); Diamond Q by (b); the c4 = 0 centre by (c).
+- Cell gate (M65, R21 referee_22 sec. 2.3 FIX): the gate now also recomputes every pairwise root r > 1 of each axis's
+  forms, independently of `cells()`, and fails if one is not a breakpoint. Mutant S5 (all breakpoints dropped) now
+  FAILS (`annals_ef4_gate_mut.sh`, log `annals_ef4_gate_mut.log`); before M65 it printed PASS.
 - Tile part (the partner is an actual piece owning s_i', translation S_i + r_i e_i): **[proved for all q]** at every
   terminal kind (Ford Q c > 4, Diamond Q, ROOT4, c4 = 0 centre). Ford Q and Diamond Q: both partners. c4 = 0 centre: one partner per split. It rests on (R2)'s
   instance identification (11.12, R16), 11.14/11.16 with R19's SEQ/RT/DD, and Def. 7.1/Lemma 5.1 [cited].
@@ -3158,6 +3168,7 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
 | `annals_ef4_slope2.py K [--mut]`, `annals_ef4_slope2_1500.log`, `annals_ef4_slope2_mut_600.log` | M61: (EF-4) (S-inst), LAT, SLOPE at terminal faces with Annals' figure slopes, 0 failures to 1500; mutant (a_0k = +i a_k0) fails as expected | 1500: 30 s |
 | `annals_ef4_sid.py K`, `annals_ef4_sid_1500.log` | M62: (S-id) inputs: LINE (sympy, 4 classes; cert 898 Ford), INDEP (sympy, 12 cases, Q and c4 = 0 X bases), PAIR (cert 1,648, v and a) | 1500: 1 min |
 | `annals_ef4_root4.py K`, `annals_ef4_root4_300.log` | M63: (EF-4) at the two c0 = 4 ROOT centres (finite, real tiles): partners, LAT/SLOPE given (S-inst) | 300: 5 s |
+| `annals_ef4_gate_mut.sh`, `annals_ef4_gate_mut.log` | M65: cell-gate non-vacuity: dropping all breakpoints makes `annals_ef4_sym.py` FAIL | 5 s |
 | `annals_ef4_slope2_mutA_600.log` | M63: second mutant of `annals_ef4_slope2.py` (--mutA, A_C perturbed): fails in T4 and T5 | 600: 10 s |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
