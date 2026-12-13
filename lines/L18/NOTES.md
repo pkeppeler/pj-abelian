@@ -259,3 +259,172 @@ Reading.
 * `data/*.json` all tables quoted here (small); `fig/patchmap_P-1_0_W4800.png` owner map with predicted outlines.
 * Reproduce: `gcc -O2 -o lsolve lsolve.c`; `export L18_WORK=<scratch> L18_LSOLVE=<path>/lsolve`; `python3 getU.py W $L18_WORK`;
   then `python3 detect.py W a b side`, `python3 locality.py W a b side path` (L18_ERODE=-4 for the offset-4 layer).
+
+## 6. Reopened: two-cusp determination, kink endpoints, coupling radius (orchestrator request, 2026-12-13 evening)
+
+Data: the 8 stored widths 3600..16800, the 6 acute gaps, gasket pieces of generations 1-4 with rho >= 3.
+Everything is computed on exact U*; the integer data (beta, gamma) are exact rationals in L15's convention:
+U* = x^T A x/2 + beta.x + gamma + p, with p Lam_A-periodic of mean 0 and x = global 1-based (X, Y).
+
+### 6.0 Summary
+
+* **Two cusps do not pin a sub-patch's integer data [measured, out of sample].** Fixing the Hessian, the coset
+  (L15 coset law), the exact data of both parent sub-patches at its two cusps, the gap law and a continuum window
+  leaves **exactly one free integer per sub-patch**:
+  * the admissible candidates lie on a line, an arithmetic progression (789/792 collinear);
+  * their number grows linearly with the window (x2.0 when the window doubles);
+  * each step moves both contact points by 8-24 cells (median 15).
+  With window +-32 cells the truth is admissible in 904/906 cases but pinned in only 38. With +-8 cells 368 are
+  pinned, 233 ambiguous (2-4 candidates) and 305 contradicted (the true contact lies more than 8 cells from L x the
+  continuum contact).
+* **Kink endpoints [measured]: 97.4% of 2395 kinks** (1177 pieces) run cusp -> junction, cusp -> cusp,
+  junction -> junction or end at a child contact; 2.6% end elsewhere on the patch boundary. Since F_a - F_b is
+  affine, a kink is the line F_a = F_b, and a junction is the common point of three such lines. **So kink geometry
+  is finite data per piece, fixed by the sub-patch formulas** [proved given L15 law 4 + this measurement].
+* **Coupling through a shared cusp [measured, 13 runs].** Only 4-8 boundary cells near a cusp lie in the sibling
+  interstice. Using the sibling's solve there instead of exact data:
+  * changes nothing in 7/13 runs;
+  * changes 14-81 e-cells within 6-18 cells of the cusp in 2/13 runs;
+  * launches a region-crossing kink in 4/13 runs (1148-5780 e-cells, reaching 108-466 cells).
+  The radius is bimodal: about the window size, or the whole region.
+* **Verdict.** The hierarchy does **not** close top-down with zero free integers. Per resolved sub-patch there remains
+  **one free integer** (a discrete position along a line, in steps of about 15 cells). On top of that come the
+  sub-patch count and split, which kinks exist, and the 69% of sub-patches that touch fewer than two proper cusps
+  (no two-cusp constraint at all). The free integers sit at the cusps: they are the half-integer contact points, one
+  degree of freedom per sub-patch after the gap law.
+* **Centre column (L16 MY) [measured].** The defect lines crossing the axis are straight lattice lines inside the
+  Ford pieces P0 / Y0: horizontal (dbeta = (0, 1)) or slope -1 (dbeta = (1, 1)). They run 50-6240 cells from the axis
+  and in 9 of 10 cases end inside P0 / Y0: past the traced end, 73-100% of cells still carry the P0 / Y0 Hessian. The
+  exception is W = 9600, where the line runs to xi = 0.035, the end of P0 near the left wall. The ends are 260-6300
+  cells from every seam point S(c) and every Ford-Ford contact (Farey depth <= 6). **They are not gasket-fill kinks
+  and do not start at cusps the two-cusp rule controls.** They belong to the Ford-level sub-piece structure (L15/L16
+  lane). I could not tie their endpoints to any continuum feature [open].
+
+### 6.1 Two-cusp rule R2 (task 1)
+
+`twocusp.py` collects every sub-patch S (exact-formula component >= 50 cells on its piece's predicted patch) of every
+resolved gasket piece, its exact (beta, gamma), and for each of its piece's three cusps it touches (distance <= 3 + pmax)
+up to four parent formulas from the parent sub-patches nearest to the cusp. Totals:
+* 2938 sub-patches, 5331 sub-patch/cusp pairs;
+* every contact point is in (1/2 Z)^2 [cert, 5331/5331];
+* gap law: the gap is a function of the Hessian pair for gen 1 (98.7% of cusps), gen 2 (87%), and less for gens 3-4
+  (63%, 36%) with the nearest parent formula. Allowing the 4 nearest parent sub-patches, 2325 cusps have a "proper"
+  contact (gap equal to the modal gap of that Hessian pair on the OTHER widths).
+
+Rule R2 (stated before scoring; `twocusp_rule.py`). Candidates beta' = beta + n1 b1 + n2 b2 over the basis of
+M_A = Z^2 + A Z^2 (the coset law, so lattice translates of the pattern are included). Gamma' is set by the gap law at
+cusp i. Admissible iff:
+* both contact points are half-integer;
+* both lie within R cells (sup norm) of L x the continuum cusp;
+* the gap law at cusp j gives the same gamma'.
+Nothing is fitted on the scored width: the gap values come from the other widths, the window from the continuum.
+
+| rule | window R | pinned | ambiguous | contradicted | (sub-patches with < 2 proper cusps) |
+|---|---|---|---|---|---|
+| R2 | 8 | 368 | 233 | 305 | 2032 |
+| R2 | 16 | 162 | 688 | 56 | 2032 |
+| R2 | 32 | 38 | 866 | 2 | 2032 |
+| R2 without the gap law | 8 / 16 / 32 | 50 / 0 / 0 | 551 / 850 / 904 | 305 / 56 / 2 | 2032 |
+
+* Admissible counts at R = 32: median 4, q90 8, max 22. 789/792 sets with >= 3 members are collinear, and
+  n_adm(R = 32)/n_adm(R = 16) = 2.0 (median). So the residual is a 1-parameter family: **one free integer**.
+* `twocusp_step.py`: the step along the family shifts both contacts by 8-24 cells (q10-q90, median 15), so a
+  continuum window of a few cells would pin it. But the true contacts sit up to 35 cells from L x the continuum
+  contact (q90 13; L15 saw 1-10), so the continuum cannot choose the member.
+* By generation at R = 8, pinned / ambiguous / contradicted:
+  * gen 1: 9 / 82 / 0;
+  * gen 2: 85 / 102 / 49;
+  * gen 3: 210 / 41 / 144;
+  * gen 4: 64 / 8 / 112.
+* The gap law does the real work: without it, no sub-patch is pinned at R >= 16.
+
+### 6.2 Kink endpoints (task 2; `kinks.py`, `kinksummary.py`, data/kinks_summary.json)
+
+Kinks are dashed at the period scale: cells on the line F_a = F_b where both formulas hold, with the L15 crease
+cells in between. Pieces of S_a & S_b are bridged by pmax/2 and kept if longer than 2 pmax; ends are the farthest pair.
+Classes:
+* cusp: <= 3 + 1.5 pmax from a parent contact;
+* junction: <= 2 + pmax from another kink of the piece;
+* childcusp: near a contact with a child;
+* boundary: otherwise.
+Over 1177 pieces (n_sub histogram 0:55, 1:378, 2:137, 3:403, 4:109, 5+:95):
+
+| end pair | count |
+|---|---|
+| cusp + junction | 1509 |
+| junction + junction | 324 |
+| cusp + cusp | 271 |
+| childcusp + junction | 137 |
+| childcusp + cusp | 71 |
+| childcusp + childcusp | 21 |
+| boundary + (anything) | 62 |
+
+Gen 1: 135/135 kinks end at cusps/junctions; gen 2: 341/347. The tolerances are generous for gen-4 pieces (pmax ~ 20 cells
+against sizes 60-150), so the gen-4 numbers are weaker evidence.
+
+### 6.3 Coupling radius (task 3; `coupling.py`, logs/coupling.log)
+
+Interstices I = parent path + "0" and J = parent path + "2" share the cusp z_Gi. J is solved with the bounding pieces'
+formulas. I is then solved with formula data plus, within rc of the shared cusp, either U* (fexact) or J's solution
+(fsib); the two are compared.
+
+| region (parent) | W | rc | e-wrong formula / fexact / fsib | cells from J | fsib vs fexact: e-cells, reach (cells from cusp) |
+|---|---|---|---|---|---|
+| P(-1,0) root | 4800 | 12 | 2574 / 2574 / 1792 | 5 of 19 | 2899, up to 415 |
+| P(-1,0) 1 | 4800 | 12 | 2819 / 2819 / 2819 | 5 of 21 | 0 |
+| P(-1,0) 2 | 4800 | 12 | 0 / 0 / 0 | 7 of 24 | 0 |
+| P(-1,0) 0 | 9600 | 16 | 6825 / 6841 / 6822 | 6 of 29 | 30, up to 15 |
+| P(-1,0) 1 | 9600 | 16 | 2862 / 2921 / 2862 | 5 of 29 | 81, up to 18 |
+| P(-1,0) 2 | 9600 | 16 | 5764 / 38 / 5764 | 7 of 32 | 5780, up to 466 |
+| P(-1,0) 00 | 16800 | 20 | 2544 / 2544 / 2544 | 7 of 40 | 0 |
+| P(-1,0) 01 | 16800 | 20 | 3 / 3 / 3 | 8 of 36 | 0 |
+| P(-1,-1/2) root | 9600 | 16 | 7739 / 7739 / 7739 | 5 of 29 | 0 |
+| P(-1/2,0) root | 4800 | 12 | 2202 / 2962 / 2202 | 5 of 18 | 1148, up to 108 |
+| P(-2,-1) root | 4800 | 12 | 1299 / 1305 / 1299 | 4 of 20 | 24, up to 9 |
+| Y(-1,-1/2) root | 4800 | 12 | 95 / 81 / 95 | 4 of 21 | 14, up to 13 |
+| Y(-1,-1/2) root | 9600 | 16 | 0 / 0 / 2616 | 5 of 29 | 2616, up to 262 |
+
+The cusp neighbourhood is mostly not shared: 10-33 of the 18-40 layer cells within rc of the cusp lie in the bounding
+pieces' cusp tips, not in J. Supplying exact data there (fexact) removes the formula-mode errors in 1 run
+(P(-1,0) 2 at 9600: 5764 -> 38). In the others the errors come from elsewhere on the boundary.
+
+### 6.4 Centre column (task 4 last item; `centre.py`, `centre_end.py`, data/centre_defects.json)
+
+| W | b (Y block end) | Y defect row (eta) | P defect row (eta) | line direction (dbeta) | length (cells) | end (xi, eta) | nearest seam/Ford contact |
+|---|---|---|---|---|---|---|---|
+| 3600 | 678 | - | 1344 (0.374) | (0, 1) | 49 | (0.487, 0.374) | 498 cells |
+| 4800 | 905 | 796 (0.166) | 2301 (0.479) | Y (0,1), P (0,1) | 298 / 573 | (0.438, 0.166) / (0.381, 0.480) | 260 / 1073 |
+| 6000 | 1132 | - | 1415 (0.236) | not resolved (formulas sampled +-3 rows coincide) | - | - | - |
+| 7801 | 1471 | - | 4229 (0.542) | (0, 1) | 1422 | (0.318, 0.542) | 1789 |
+| 9600 | 1811 | - | 6473 (0.674) | (0, 1) | 4469 | (0.035, 0.674) | 4469 |
+| 12000 | 2265 | - | 6441 (0.537) | (0, 1) | 2119 | (0.324, 0.537) | 2739 |
+| 14400 | 2719 | 879 (0.061) | 4870 (0.338) | (1, 1) both | 382 / 1191 | (0.474, 0.088) / (0.417, 0.421) | 1494 / 2367 |
+| 16800 | 3172 | 1837 (0.109) | 10837 (0.645) | (0, 1) both | 86 / 6240 | (0.495, 0.109) / (0.129, 0.645) | 1339 / 6269 |
+
+The tracer follows F_a = F_b while U* = min(F_a, F_b) within one row of the line, and stops after 3 failing columns.
+Past 9 of the 10 ends the cells keep the defect piece's Hessian (73-100%), so those lines end (or turn, or meet other
+lines) inside P0 / Y0, not at a piece boundary or cusp. At W = 9600 (0%) the line runs to the end of P0 near the left
+wall (xi = 0.035), far from any gasket cusp.
+* [measured] The free integer MY of L16 is set by Ford-level defect lines.
+* [open] Their endpoints, possibly junctions with further P0/Y0 defect lines, are not explained here.
+
+### 6.5 Status labels
+
+* [cert]: half-integer contacts (5331/5331); the exact (beta, gamma) extraction (rational, integer arithmetic).
+* [measured]:
+  * the gap law (98.7% gen 1 -> 36% gen 4 with the nearest parent formula);
+  * all R2 counts, collinearity and step sizes;
+  * kink-endpoint classes;
+  * coupling runs;
+  * centre-column lines.
+* [proved]: kinks are the lines F_a = F_b (given L15 law 4: same Hessian and pattern, so F_a - F_b is affine) and
+  three kinks meet at the common zero of three affine functions. So given the sub-patch formulas, kink geometry
+  needs no further data.
+* [open]:
+  * a rule for the one residual integer per sub-patch;
+  * the 69% of sub-patches with < 2 proper cusps;
+  * the origin of the P0/Y0 defect lines that set MY.
+
+Reproduce: `python3 twocusp.py W a b side 4` for all widths/gaps, then `twocusp_rule.py` (writes the full summary,
+compacted in the commit), `twocusp_step.py`; `kinks.py W a b side 4` + `kinksummary.py`; `coupling.py W a b side
+parentpath rc`; `centre.py W ...` then `centre_end.py`. Logs in `logs/`.
