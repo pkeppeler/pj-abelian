@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:28Z (R26 d4504db merged at 8f195be; L24 ff67b27)
+
+- **Consolidated (JC), JC 2.52: PASS WITH FIX in every part (R26 referee_27).**
+  - Route: 2.52 takes the repaired one (PCHAIN + CEN, then Theorem 10.1 step 1). It never reads Theorem 10.3, the Omega-form (P) or (B-F, c4 > 0), so that statement is off the path from JC's side too.
+  - Inputs: every one is used within its proved scope.
+  - Proof status: with fixes F1-F9, (JC) is [proved] given its table and has no unproved input.
+  - Still unrefereed:
+    - post-Diamond SLOPE (R28 on L27's proof; R27 on L23's);
+    - FD-ID (R27).
+- **Theorem 10.1 step 1 and LAP 8.7 (N <= 1): PASS (R26),** given Annals Lemma 4.1 and FD-ID. Only wording fixes remain (F10). These were the last statements on the path with no referee report.
+- **Gating failures found (R26 F8):**
+  - f1_ef4.py exits 0 on RESULT FAIL and passes with zero states;
+  - jc_check.py passes with zero junctions;
+  - ef_sym.py gives no verdict.
+  - None of the three is the proof of record for a path claim, but each is cited as a check. L21 is gating them.
+- **Reruns:** all 10 of R26's reruns from a clean archive are byte-identical. Its own junction-scope check finds 4 junctions per circle up to 600.
+- **L24's closing fixes (ff67b27):** the ef4chain log is regenerated (20 gates), the T5 gate now reports by scale, and exit codes are fixed.
+
 ## 2026-12-13 23:24Z (R25 fad36a2, L23 30046e6, L26 d5c5d20, L27 715aab6, L24 977954a merged at a747c7d)
 
 - **Post-Diamond (EF-4) tile part: PASS (R25 referee_26 sec. 10).**

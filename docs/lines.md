@@ -38,12 +38,12 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | JC 2.52 consolidated (cf97623) and CEN fixes (b0a6aa9) done; under fresh referee R26; standing by |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | JC 2.52 R26 PASS WITH FIX (d4504db); now: F1-F9 incl. gating f1_ef4/jc_check/ef_sym (JC 2.54) |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | FD-ID R27 items 1-2 fixes applied (30046e6); 11.27 under R27 after FD-ID |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | post-Diamond (EF-4) tile part [proved all k >= 2; R25 PASS]; closing fixes done (ff67b27); no open items on the path; standing by |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | tile part R25 PASS; Thm 10.1 step 1 + 8.7 R26 PASS; now: F10 wording; then stand by |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | FD-ID citations (d5c5d20); (EF-4) 1500 cert running as corroboration only |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | CH.md FD-ID citations (715aab6); standing by for R28 |
@@ -59,7 +59,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
 | R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | referee_29: L27 PCHAIN sec. 9, post-Diamond SLOPE; started |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | referee_28 secs. 1-2 (51c973e): consumers PASS WITH FIX, base frames vs arXiv source PASS WITH FIX; now: transport, induction, scripts; then 11.27 |
-| R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27 secs. 1-2 (2c06ce3): statement and steps 1-3 PASS WITH FIX (F1: (FS) via PCHAIN + CEN, not Thm 10.3; F2: cite P4 for junctions); next: input table, scripts |
+| R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27 complete (d4504db): (JC) PASS WITH FIX throughout; Thm 10.1 step 1 + 8.7 PASS; F8 gating FAILs in 3 L21 scripts; next: closing check |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | DONE: Lemma 10.4 PASS; Thm 10.3 superseded; post-Diamond tile part PASS for all k >= 2 (fad36a2). Retired |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 final (c58c37a): (P-chain) PASS given cited inputs. Retired |
 | R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | now: L29 identity-free 600 run + Lemma 8 / burncheck (0ee132b) |
