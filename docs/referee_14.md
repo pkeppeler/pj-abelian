@@ -340,3 +340,50 @@ interiors.
 **Row 15, one line:** Lemma 8.1 and Lemma 9.8's string steps are now PROVED for every c_i >= 1, with all R14 fixes
 written and checked. Row 15 stays BLOCKING only on L23 10.10's 208 Diamond/Ford unit-unit edge pairs ([cert] 1500;
 symbolic proof in progress at L23), with Lemma 7.3 T6 as a cited input.
+
+## 10. Lemma 9.6 at every circle: L23 REPORT 9.3, 10.10, 10.12, 10.13 (at daa76fa)
+
+**Reruns.** From a scratch copy of `lines/L23/*.py` (plus `fig_tile4_adjacency.txt`): `annals_96sym.py`,
+`annals_96fd.py 1500`, `annals_96diamond.py 1500` and `annals_96ford.py 1500` are all **IDENTICAL** to the committed
+logs, and all report PASS. `annals_96ford.py` reads `annals_96sym.log` as input; I fed it my own rerun of that log.
+
+**Independent check.** `analysis/referee_14/r14_96.py K`, log `r14_96_1500.log` (about 1 min). It imports nothing
+from `lines/`.
+- Tiles and contacts come from my own Def. 7.1 tiles.
+- The v-data come from my own enumeration. The a-data are new code, from the corrected base (1+i, -1, -i), which I
+  re-derived from e.lattice.matrix (asserted in the script).
+- A_C is solved from Lemma 5.2 and checked on the third vector.
+- Every 9.6 pair is classified:
+  - R-part: the subodometers of the 6 right-lattice neighbours meeting T0;
+  - S-part: the subodometers of h0 meeting one of the 12 S-placements;
+  - each pair as REL/noREL × edge/corner.
+- Compatibility of every failing unit-unit pair is computed from the explicit unit odometers (base value Im z, slope).
+- Also checked: sign consistency of (v, a) across quadruples, AFF numerically, and every Ford edge-pair pattern as a
+  sympy identity (below).
+
+| Item | Verdict | Notes |
+|---|---|---|
+| **9.3** `annals_96sym.py` identities | **PASS** | Logic read: basis {v21, v32} and {a21, a32}, flips v(child, parent) = i v(parent, child) under C3 ∈ par(C2), C2 ∈ par(C1), v(4,1) = -(v21 + v31), and the e.leftdecomp placements. One identity checked by hand: cent R_1^0 = (v32 - i v32)/2 + v_03 = (1+i)v32/2 + v13 = i^3 (v10 + v01)/2, so s = 3 as the log says. The script has its own mutation test. Independently, all 92,280 generic pairs to 1500 satisfy the conclusion in my numeric classification. The identity v(4,1) = -(v21 + v31) needs C1's own quadruple to carry the same signs as q. That holds by construction: q is the successor of (C1; C4, C2, C3), and the successor formulas equal C1's v20 and v30 up to the flip. [cert] here: "same" in all 11,972 comparisons to 1500 (sign table in the log). |
+| **10.10** classification of 9.6 pairs | **PASS (exact)** | My classifier reproduces every number. Total 117,232. Generic: R 36,912 and S 55,368, all REL. Ford corner noREL: R 3,592 and S 3,592 (including c = 4: 8 + 8). Ford c = 4 edge noREL: 8. Diamond edge noREL: 200 (4 per circle × 50). All edge failures are unit-unit pairs of the two different unit circles, and all are compatible by my explicit unit-odometer computation. Corner failures meet in exactly one vertex. Remark: L23's "L*" (any λ ∈ Λ, slope Aλ) is strictly weaker than Annals' L. It is needed beyond strict L only for 104 unit same-circle **corner** pairs along ±(1-i) (100 Diamond, 4 at c = 4). Every edge-contact REL pair satisfies Annals' own L or S. |
+| **10.12** AFF | **PASS** | The induction is valid. Data(2) = formula(2), and step(formula(k)) = formula(k+1) symbolically. The chain step is always "replace P1 = D_{k-1}" with (P2, P3) = the two units fixed, which is structural (the successor puts C0 in slot 1). [cert] here: second differences of (v, a) vanish along both chains, k = 2..26. |
+| 10.12 PAT | **PASS** | Relative data are linear in (v, a), and cent(T0) and the slope cancel. The 108 candidate label pairs per chain (36 R + 72 S) are enumerated without any meeting condition, so the list is k-independent and complete by construction. No T6 is needed. |
+| 10.12 REL pigeonhole | **PASS, with a NIT** | The targets are ±v(P,C) with matching a (≤ 6) and the 4 S-rotations in the one admissible direction. That is at most 16 targets, each affine in k, because the parent vectors of D_k and D_{k-1} are affine by AFF. With 25 > 16 values, some target matches twice, so the affine difference vanishes. The unit L* targets (slope = A_C λ with A_C constant and λ affine) are affine equations, which hold identically from 2 values. NIT: the docstring's "(>= 2T + 1 values)" is wrong: 2T + 1 = 33 > 25. The correct (and coded) bound is T + 1. |
+| 10.12 NOREL | **PASS** | 4 patterns per chain, unit-unit with constant offset and slope difference. Contact type and compatibility depend only on that relative data, so one computation covers all k. [cert] independently on all 200. |
+| 10.12 SEP + SHAPE | **PASS, with a NIT** | Meeting needs two squares at L∞ ≤ 1 (doubled L1 ≤ 4), which gives the necessary condition \|Δ\|_1 ≤ 2(m1 + m2) + 4. The affine margin with stable coordinate signs beyond k = 26 is correctly tested. The 12 borderline cases (margin ≡ 4, axis offset u ≤ 1 constant) are a configuration of two facing L1-ball tips, whose local shape is k-independent, so "no meeting in range" persists. The 4 PROJ cases are all Diamond-Diamond (R-part, radii k-1 and k) with an index gap ≡ 2, which I recomputed. NIT: the PROJ branch for a unit partner places the partner at 1 but the piece at Δ instead of 1 + Δ. It is never used, but it is wrong if reached. SHAPE: sec. 4's T_k (`gamma.tex` l.771) is the odd-L1 ball, and the identification Def. 9.3 = sec. 4 is L23 9.7 [proved, symbolic in k]. I have not refereed 9.7 itself; cited. |
+| 10.12/M16 reachability | **PASS** | i^3 (v + iv)/2 = (v - iv)/2, so (P2, s=3) is R_i^- and (P3, s=0) is R_i^+. 9.8's "inductive application of otileR to the sublattice adjacency of h_{R±} to h0" (l.2001) is exactly the S-part of 9.6 at those placements, when C0 is a Diamond and C_i a unit. Remark (optional route): at Ford/Diamond C0, 9.8 also follows directly from sec. 4. h0 and h0' are both restrictions of the periodic global g_C (g(x + v_i0) = g(x) + a_i0·x + const), hence compatible. This uses the sec. 4 = Def. 9.3 identification. |
+| **10.13** 4 layout signatures | **PASS** | Line in slot 2 or 3, second parent Ford or unit. My data agree: at every Ford circle with 4 < c ≤ 1500 the edge-pair pattern set is the same 18 per line slot (8 R + 10 S), each present at all 448 circles of that slot. |
+| 10.13 reduction to 96sym | **PASS** | With the line in slot 3: C1 youngest, C2 ∈ par(C1) (Farey parent), C3 = line ∈ par(C2). Lemma 5.1(a)-(c) hold with a line, since they are definitional (Annals: "the inductive construction gives (a)-(c) immediately"). The sign consistency needed for v(4,1) holds by construction (see the 9.3 row). |
+| 10.13 slot-2 mirror | **PASS WITH FIX (upgrade available)** | L23's mirror is verified numerically pair by pair on 448 circles. The all-c justification ("sec. 5 conjugation") is heuristic: conjugation reverses "clockwise", so the image quadruple is not proper. **This step is not needed.** I checked every Ford edge-pair pattern of **both** slots as a sympy identity in its *own* parent normalisation. For slot 2 that is L ∈ par(C1), L ∈ par(C3), C3 ∈ par(C1), with flips accordingly and v(4,1) = -(v(L,1) + v(3,1)). All **36/36** patterns (18 per slot) are identities. Mutation: flipping the subodometer sign or shifting its slot makes 0/36 identities. Suggested fix: replace the mirror argument in 10.13 by this direct check, or add a 96sym variant for the slot-2 normalisation. |
+| 10.13 COMP (= T6 for Ford) | **PASS as cited** | It is [cert] to 1500 in `annals_96ford.py`. My classifier finds the same uniform pair list at every Ford circle (all candidates enumerated geometrically). For all c it rests on Lemma 7.3 T6's Ford case (sec. 4 tiles), cited like generic T6. |
+
+**Verdict on Lemma 9.6 as otileR uses it:** **PASS for every circle**, modulo two cited inputs:
+1. the T6 pair-list completeness for generic and Ford circles (Lemma 7.3, proof-read + [cert] 1500);
+2. the Diamond SHAPE / sec. 4 = Def. 9.3 identification (L23 9.7, [proved], not refereed by me).
+
+Everything else is proved: the generic and Ford identities (96sym, plus my two-normalisation sympy check), the
+Diamond family for all k (AFF/PAT/REL/NOREL/SEP), the c = 4 cases (finite), and the corner harmlessness (10.10).
+
+**Row 15, one line:** **OK.** Existence of the integer tile odometers (8.1, 9.6-9.10) is proved for every circle.
+It rests on cited inputs only: Lemma 7.3 (T6 layout incl. Ford) / Thm 7.4 / Lemma 6.1, Lemma 5.1, forest structure,
+and the L23 9.7 diamond identification. It is [cert] to 1500 throughout, and no open mathematical step remains.
+Pending is the editorial fix to 10.13 (cite the direct slot-2 symbolic check), plus the NITs above.
