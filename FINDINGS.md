@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:09Z (L13 fd397f2 + 4e8f328, merged): all cited inputs hardened; largest remaining risk is C1(a) for gasket circles
+
+docs/citations_hardening.md lists, per item, the statement used, the published proof, the hardening, and the residual risk:
+- **C1(e)** LPS Thm 7.2, C^{1,1}: a real gap in LPS (the claim is true). New complete proof, Theorem F. Risk LOW, pending referee 4.
+- **C1(d)** Thm 7.1, the hexagon and tiling: the topology is asserted in LPS, and its selection step uses the unproved Prop. 4.4. New proof (standard configurations plus an exact anchor). Risk LOW.
+- **C1(f)** full measure: LPS's constants rest on unproved Prop. 4.4 / Obs. 6.4-6.5, and Obs. 6.4 is misapplied. New exact identities give kappa = 4k_0/(3(7k_0 + 3 sum k)) > 2/15, which is 8/51 at our roots. Risk LOW.
+- **C1(a)**, Hessians on dGamma:
+  - The normalisation is pinned: Gamma_3 = Gamma_Annals + I.
+  - All our outer pieces are Ford circles. An exact certificate covers all 490 Ford circles with q <= 40.
+  - Annals defects found: a false pointwise inequality in Prop. 4.3's reduction (fixed), and a presentation gap in the Claim's Cases 2-3 (not fixed in general).
+  - Gasket circles rest on Annals Thm 1.2 (about 40 pp.).
+  - Risk LOW-MODERATE. **This is now the largest remaining citation risk.**
+- **C1(b)** arcs: these are de Rham curves (L12); LPS Thm 5.3/5.5 are no longer used. Risk LOW.
+- **C2** CIL: pinned and hypotheses checked; the semijet-equivalence input is removed. Risk VERY LOW.
+- **C3** Federer 2.10.25: pinned; an elementary replacement is the Banach indicatrix. Federer's own text was not accessed. Risk VERY LOW.
+- **Mathlib:** Theorem F is formalisable in a few months if the topology is done by convex geometry. Viscosity theory (C2) is the dominant cost.
+- **Addendum 4e8f328.** Whitney-Glaeser extension theorems cannot replace Theorem F's hard step: the cross-piece bound over infinitely many pieces, which the fillers provide. PROOF 4.4/4.6 also need D^2 u = m(C) a.e., first-order matching on the arcs, and equality on the pieces, none of which a bare extension gives.
+- **Orchestrator rerun:** ford_odometer_cert.py 40 from a clean archive exits 0 in 187 s, with the log identical. Task 1 scripts were rerun earlier and are identical.
+- **Next.** L13 follow-up: close C1(a) for all Ford circles (q > 40) in general, and reduce the gasket-circle risk. Referee 4's scope now includes C1f_full_measure.md and C1a_hessians.md.
+- **Separately:** the orchestrator's own v_inf gives c(W) = 41, 82, 204, 245, 286, 341, 409, 491 at W = 60, 120, 300, 360, 420, 500, 600, 720. All match L16's table.
+
 ## 2026-12-13 14:05Z (L16 3762434 + 442d38d, merged): c(W) reduces to one axis moment; predictions pre-registered; no O(1) proof yet
 
 - **Data [certified].** c(W) for every W = 1..~1460, each with a peeling certificate and 0 failures. Increments are always 0 or 1. The run continues to 3000, plus a window 4779..4830.
