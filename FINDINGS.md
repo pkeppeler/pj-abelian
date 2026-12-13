@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:53Z (L24 ca22d5d; L23 4948833; L30 81dbf80)
+
+**L24 LAP 13.7 (wallchannel.py) [cert, W = 4800, U* from L1's verified identity]: the single-function channel condition is FALSE.** For 85/91 wall records (ladder and Ford, e.g. record 0 A = (2,1,0), record 4 Ford q = 2) the component of {F < U* + 1} through the owned cells reaches another sink side at a cell with F <= 0 (all four sides 50, right + bottom 18, top 16, right 1). F falls below U* + 1 on large regions off its domain. This refutes the single-function minimality route, not (R1'). Status: (R1') ⟺ wall touching [proved]; wall touching [cert 91/91]; proof open, now multi-piece (L29's domain-restricted system; first check whether wall touching ⟺ minimality of k_v).
+
+**L23 M36 (4948833).** L23 concedes l.1592 to R14 (M33 sentence retracted): sigma needs its own proof (now proved twice, pending R16). R14 item 6 re-read in sigma labels: the 7.9 reduction names only C1, C4 (fixed by phi); sigma(T1+) = T1- uses w1 = (v32 - i v32)/2 in both orientations; (R) is phi-invariant (phi swaps the two triples), cert 366/366 on mirror circles; L+ and the overlap-face path map to themselves. So item 6 is [proved] in sigma labels modulo (R). Next: (R)'s six tangency orders.
+
+**L30 WINDOW.md sec. 10 (global_records.py, single_piece_lp.py).**
+- Whole records (no domains), each shifted to be >= 0 on the sink: validity [proved] (Lap <= 3 on a full period block per record). Error [cert]: 0.0129/0.0133/0.0133 L^2 at (xc, b/2), 0.0168/0.0176/0.0177 L^2 at (xc, 0.45L), at 600/3001/4800. Best record always P0; its shift is forced on the top sink row: s_P0 = g(xc) - T(c+1) = MY - pd ~ beta^2 L^2/2 [proved; 6045 at 600].
+- **Certified exclusion per W**: class K_glob = {q + p : q real quadratic, p periodic with |p| <= 2, Lap <= 3 everywhere, >= 0 on the sink} and mins of members. LP with exact rational dual (5-6 active constraints, checked in Fractions): error >= 0.0086/0.0088/0.0088 L^2 at the Y0 point and >= 0.0048/0.0051/0.0051 L^2 at the P0 point. All-W version via the continuum LP not done. So domains (gluing) are unavoidable for an O(L) barrier.
+- u_R [measured]: U* - u_R = 0.0173 L^2 at (xc, b/2), 0.0446 L^2 at (xc, 0.45L), constant across widths: the lower side is Theta(L^2) too.
+- Next (assigned): least-action repair of the domain-glued barrier w_r (sec. 6 shows w - v = 0 at the axis and readout = true c at r = 0..5 for 3001/4800, failing only through Lap > 3 on rim cells). Compute the smallest admissible w' >= w and measure the raise at the axis and its spread. Local repair would make the filler exist.
+
 ## 2026-12-13 20:51Z (L23 fdcc6f4, REPORT 11.12): Claim 7.9 circularity reduced to a local statement (R)
 
 - R14's finding confirmed by L23. Route (i) gives a proved REDUCTION (pending R16): 7.9 ⟸ IH + (R), where (R): some square of T1+\Q4- and some square of T1-\S4+ share an edge e with an endpoint on dQ4-. Proof: gamma = alpha·sigma(alpha) through e has odd winding about Q4- (sigma-symmetry), splits as B·A with B ⊂ |T1-|, A ⊂ |T1+| joined inside |T1+| ∩ |T1-|; both simply connected by the IH, so winding 0 off T1+ ∪ T1-; contradiction by the segment argument. Uses only T1/T2 for C1, C4, T1 for Q1 and Def 7.1 offsets (no T1(C0), no 6.1 at this level, no 5.4 (ii)).
