@@ -1,0 +1,30 @@
+c4p_series.py: K = 600
+  junctions 808, series (A, Y, base) 188, distinct A 42, distinct (A, Y) 118
+  series by number of distinct chain indices k present: [(1, 100), (2, 44), (3, 12), (4, 12), (5, 8), (6, 4), (8, 4), (9, 4)]
+  series by max k: [(1, 100), (2, 44), (3, 12), (4, 12), (5, 8), (6, 4), (8, 8)]
+  (series, A label) whose set of x-positions in A's frame is the same at every k: 376 / 376
+  junctions per (X, A label): [(1, 808)]
+  x-positions (A frame): [(('0', 'q1'), 130), (('0', 'q2'), 72), (('q', 'q1'), 130), (('q', 'q2'), 72), (('q1', '0'), 130), (('q1', 'q'), 130), (('q2', '0'), 72), (('q2', 'q'), 72)]
+  series by number of X circles: [(1, 100), (2, 44), (3, 12), (4, 12), (5, 8), (6, 4), (8, 4), (9, 4)]
+  junctions by k: [(0, 8), (1, 376), (2, 176), (3, 88), (4, 64), (5, 40), (6, 24), (7, 16), (8, 16)]
+  A denominators: [(2, 36), (3, 36), (4, 24), (5, 36), (6, 12), (7, 32), (8, 12)]
+  ('junction', 'A slot', 2, 'Y type', 'D', 'pred type', 'g', 'base pred type', 'U') 16
+  ('junction', 'A slot', 2, 'Y type', 'F', 'pred type', 'g', 'base pred type', 'F') 84
+  ('junction', 'A slot', 2, 'Y type', 'F', 'pred type', 'g', 'base pred type', 'U') 48
+  ('junction', 'A slot', 2, 'Y type', 'U', 'pred type', 'D', 'base pred type', 'D') 4
+  ('junction', 'A slot', 2, 'Y type', 'U', 'pred type', 'g', 'base pred type', 'D') 32
+  ('junction', 'A slot', 2, 'Y type', 'U', 'pred type', 'g', 'base pred type', 'F') 148
+  ('junction', 'A slot', 2, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'D') 12
+  ('junction', 'A slot', 2, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'F') 20
+  ('junction', 'A slot', 2, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'U') 32
+  ('junction', 'A slot', 2, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'g') 8
+  ('junction', 'A slot', 3, 'Y type', 'D', 'pred type', 'g', 'base pred type', 'U') 16
+  ('junction', 'A slot', 3, 'Y type', 'F', 'pred type', 'g', 'base pred type', 'F') 84
+  ('junction', 'A slot', 3, 'Y type', 'F', 'pred type', 'g', 'base pred type', 'U') 48
+  ('junction', 'A slot', 3, 'Y type', 'U', 'pred type', 'D', 'base pred type', 'D') 4
+  ('junction', 'A slot', 3, 'Y type', 'U', 'pred type', 'g', 'base pred type', 'D') 32
+  ('junction', 'A slot', 3, 'Y type', 'U', 'pred type', 'g', 'base pred type', 'F') 148
+  ('junction', 'A slot', 3, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'D') 12
+  ('junction', 'A slot', 3, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'F') 20
+  ('junction', 'A slot', 3, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'U') 32
+  ('junction', 'A slot', 3, 'Y type', 'g', 'pred type', 'g', 'base pred type', 'g') 8

@@ -1,0 +1,36 @@
+  layout: T1+ and T1- disjoint                                                                     unsat OK
+  layout: T1+ and T2+ disjoint                                                                     unsat OK
+  layout: T1+ and T2- disjoint                                                                     unsat OK
+  layout: T1+ and T3+ disjoint                                                                     unsat OK
+  layout: T1+ and T3- disjoint                                                                     unsat OK
+  layout: T1- and T2+ disjoint                                                                     unsat OK
+  layout: T1- and T2- disjoint                                                                     unsat OK
+  layout: T1- and T3+ disjoint                                                                     unsat OK
+  layout: T1- and T3- disjoint                                                                     unsat OK
+  layout: T2+ and T2- disjoint                                                                     unsat OK
+  layout: T2+ and T3+ disjoint                                                                     unsat OK
+  layout: T2+ and T3- disjoint                                                                     unsat OK
+  layout: T2- and T3+ disjoint                                                                     unsat OK
+  layout: T2- and T3- disjoint                                                                     unsat OK
+  layout: T3+ and T3- disjoint                                                                     unsat OK
+  BF: 240 cases (two-square block A with a HORIZONTAL pair at a 3-block vertex) all unsat -> A's pair is vertical
+  non-vacuity (i): a 3-block vertex with a vertical two-square block exists                        sat OK
+  non-vacuity (ii): 2-block vertices with a horizontal pair exist (hypothesis needed)              sat OK
+  CEN: T1+ owns exactly a vertical pair of the four centre squares                                 unsat OK
+  CEN: T1+ at the centre, coset A (a<b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  unsat OK
+  non-vacuity (iii): T1+ coset A: an opposite-sign seam end exists on a horizontal side            sat OK
+  non-vacuity (iv): T1+ coset A with the wrong orientation fails                                   sat OK
+  CEN: T1+ at the centre, coset B (a>b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  unsat OK
+  non-vacuity (iii): T1+ coset B: an opposite-sign seam end exists on a horizontal side            sat OK
+  non-vacuity (iv): T1+ coset B with the wrong orientation fails                                   sat OK
+  CEN: T1- owns exactly a vertical pair of the four centre squares                                 unsat OK
+  CEN: T1- at the centre, coset A (a<b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  unsat OK
+  non-vacuity (iii): T1- coset A: an opposite-sign seam end exists on a horizontal side            sat OK
+  non-vacuity (iv): T1- coset A with the wrong orientation fails                                   sat OK
+  CEN: T1- at the centre, coset B (a>b): the two squares form a same-sign pair {E1,E3} or {E4,E2}  unsat OK
+  non-vacuity (iii): T1- coset B: an opposite-sign seam end exists on a horizontal side            sat OK
+  non-vacuity (iv): T1- coset B with the wrong orientation fails                                   sat OK
+  JUN: 240 cases (A Ford, vertical pair at a 3-block vertex): T1+- one-owner, T2+-/T3+- same-sign split; 0 fail
+  non-vacuity (v): JUN's hypothesis is satisfiable                                                 sat OK
+  non-vacuity (vi): with the T2/T3 orientation rule flipped, JUN fails in 4 cases                  OK
+RESULT PASS
