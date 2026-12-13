@@ -182,6 +182,11 @@ def main(K, DEPTH):
     shown = set()
     for f in fails:
         if f[0] not in shown: shown.add(f[0]); out.append(f"    first: {f}")
+    njun = sum(v for k_, v in st.items() if k_.startswith("junction (x, y): JC holds"))
+    ncen = sum(v for k_, v in st.items() if k_.startswith("centre (x, y): JC holds"))
+    nonvac = njun > 0 and ncen > 0
+    out.append(f"GATE non-vacuity: junction pairs checked {njun}, centre pairs checked {ncen}: " + ("PASS" if nonvac else "FAIL"))
+    if not nonvac: fails.append(("VACUOUS",))
     out.append("RESULT: " + ("PASS" if not fails else "FAIL"))
     print("\n".join(out))
     if "--log" in sys.argv: open(os.path.join(HERE, f"jc_check_{K}.log"), "w").write("\n".join(out) + "\n")

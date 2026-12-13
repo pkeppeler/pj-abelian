@@ -1047,6 +1047,8 @@ step is the figure identity of sec. 2.16.
 **Base (B)** [L23 P1/P2: X's subtile triples are exact T4/T5 instances; L24/R13 (O3): every junction is 2-1-1].
 - At every k = 3 junction x of a generic X, the subtile triple (A, B, C) is a 2-1-1 T4/T5 triple with v = x and
   two-square member A [cert 496/496 generic-A base cases by type, sec. 2.25].
+- *Superseded for the main line by 2.52/2.54 (PCHAIN + CEN + LAP Thm 10.1 step 1; LAP 10.4 status note): LAP Theorem
+  10.3 and its base clause (B) below are no longer on JC's path (R25 referee_26 sec. 6; R26 referee_27 F9).*
 - By type of A (L24 LAP Thm 10.3, base clause (B) as corrected in 28bcd18):
   - A generic: (x, k) ∈ Ω(C_A), with k the unique world direction;
   - A Diamond: x is not a tip;
@@ -1315,7 +1317,8 @@ The Annals induction (Lemma 7.3 with T1-T6) supplies the triangulations, and (T7
 | **(T7-F) terminal = (EF-4)** | at the split, the S-partner subtiles (R-tiles R11/R20 at E2, R13/R22 at E4) across A''s side are actual pieces, one Lemma 0 step from the split children (both at junctions, at least one at centres) | **[cert to 600]** 3360/3360 + 216/216 (2.27); L26 to 1500 running; pending L23's matcher (Ford-terminal successor). Open as proof (it is the Ford case of (R2)) |
 | L steps | (R11, T1-), (R20, T2-), (R13, T1+), (R22, T2+) are L via C3 | **[proved]** 2.16 (L23 engine; slot-3 via L23 10.13 / R14 sec. 10) |
 
-**Consequences.**
+**Consequences.** *Superseded for the main line by 2.52/2.54: (FS) and N = 1 at every JC point are Corollary 2.54.1
+(PCHAIN + CEN + LAP Thm 10.1 step 1), not LAP Theorem 10.3 (R25 referee_26 sec. 6; R26 referee_27 F9).*
 - (P) [cert to 600; L26 running to 1500] ⟸ (B) + (T7-g) + (T7-D) + (T7-F).
 - (P) + (B) ⟹ (FS) ⟹ (N1) [proved, L24 Thm 10.3].
 - JC ⟸ (P) + (B) + (EF-4) + Lemma 0 + the L steps [proved, secs. 2.2 and 2.27].
@@ -2098,7 +2101,7 @@ This is for R21. Line references are to `claude/sleepy-newton-ik980m` (JC.md: th
 | 2 | (T7) consolidated, the (R2) row | JC.md 2.34, l.1311 | as 1 | no |
 | 3 | (R1) ⟸ (R1-base) + (Ω)-closure | JC.md 2.35, l.1331-1350 (closure, l.1346) | the intermediate state (C_U, x_U, squares) is a base position | no: U's position only |
 | 4 | Definition of U, V', W' | JC.md 2.33, l.1276 | V', W' refined "exactly when the canonical successor refines them" | defines them as figure tiles; consumed only by 1-3, 7, 8 |
-| 5 | LAP Theorem 10.3, (P) ⟹ (N1) | L24 LAP.md 10.4, l.1191-1250 (theorem at l.1232) | (P) and (B) only, along A's tower | no: it reads A's tower, not (R2) members |
+| 5 | LAP Theorem 10.3, (P) ⟹ (N1) (superseded on the main line: LAP 10.4 status note; Corollary 2.54.1) | L24 LAP.md 10.4, l.1191-1250 (theorem at l.1232) | (P) and (B) only, along A's tower | no: it reads A's tower, not (R2) members |
 | 6 | (B-F, c4 > 0) route (b), the (R2) traces | L24 LAP.md 14.4, l.1921-1925 and (iii) l.1976-2000 | successor faces from the Y-generic Ford-A junctions | open route, not a proof; its chains use only T5 and odd-s T4 (its own data) |
 | 7 | Dgg chains: transfer lemma | L27 W2.md 10.11 (l.472) and 10.12 (l.504, lemma at l.516) | canonical (R2) at each step: A_{j+1} = A_j or a Def. 9.3 piece of A_j | **yes, all three members** (R21 FIX): it places sq_A by excluding it from the members nested in the two other old members, so it needs one-to-one nesting of all three; harmless on T5 / odd-s rows (l.497) |
 | 8 | (EF-4) tile part (owners: L23 11.21/11.22 and L27) | L23 REPORT 11.21, l.2875ff (status at ~l.2953) | (R2)'s instance identification: each member is "=" or "sub" of a source member | **yes**: partners must be actual pieces at the terminal |
@@ -2209,6 +2212,9 @@ squares"? No, at junction base states.**
 
 ### 2.52 (JC) [N20], consolidated: statement, proof, inputs with status and referee
 
+*R26 (referee_27) refereed this section: every part PASS WITH FIX. The fixes are in 2.54, which supersedes this
+section's step (1), step (3), input table and status where they differ.*
+
 This section stands alone (L23 PROOFMAP open question 5). Earlier sections are cited only for details.
 
 **Statement (JC)** (L24 LAP.md 8.8).
@@ -2309,3 +2315,113 @@ them (PCHAIN sec. 2; R24 item 3).
   - STORED is [proved by construction, every q >= 3] in all three places: c4z3 header, c4z_derive header, JC 2.42.
     c4z3's old "stored-slot base q = 3 [cert]" is removed.
   - For PROOFMAP N22, the centre should read: CEN [proved given FE (11.16) and CH Fact 1].
+
+### 2.54 (JC) after R26 (referee_27, all parts PASS WITH FIX): fixes F1-F9 applied
+
+This section supersedes 2.52 where they differ. Together with 2.52's statement and step (2), it is the current
+consolidated (JC).
+
+**Statement additions (F2).**
+- *Junctions.* "x is a junction" (a vertex of T0 whose four squares lie in T0, owned by three distinct level-1 subtiles,
+  i.e. LAP's k = 3 point) is equivalent to "x = ρ of one of the four junction faces of G(C0)". By P2 (L23 11.7, 11.20)
+  the junction faces' source triples are the level-1 subtile triples. By P4 each ρ is their unique common vertex,
+  and the four ρ's are distinct.
+- *Ownership.* Ownership there is unambiguous: no square at a junction lies in an overlap of two level-1 subtiles.
+  This is [cert]: R26's `r27_junction_scope.py` finds exactly 4 junctions per circle, none ambiguous, equal to LAP's
+  k = 3 points, with all four (order, unit-parent) classes witnessed. The ρ side is P2/P4 as above. A proof of the
+  ownership clause would come from P4's touching source triples, but I do not claim one here.
+- *y and e.* A owns two edge-adjacent squares at x, so the three neighbours of x other than y are corners of A's
+  squares. Hence y is unique, and both squares have x - e as a corner.
+
+**Step (1), reworded (F3).**
+- Let A' be the deepest piece in the nested chain at x owning both of A's squares s_1, s_2. A' is Ford, by step (2).
+  Each s_i lies in exactly one child of A', and P_1 ≠ P_2:
+  - at a junction, x ∈ ∂A' (y ∉ T(A) ⊇ T(A')), and a Ford tile's overlap squares E1 ∩ E2, E3 ∩ E4 lie in
+    [1, q-1]² (LAP 8.7), so no overlap square has x as a corner;
+  - at the centre this is CEN's uniqueness clause (2.53).
+- *The Lemma 0 translate of P_i* is the piece of circle C(P_i) whose centroid and slope differ from P_i's by
+  ±(v_{L0}(C), a_{L0}(C)), same sign, if c > 1, or by (v, A_C v) for a unit C. Step (3) supplies this piece, and that
+  it is actual.
+- P = P_i is **below A in the nested chain at x**. It is a child of A' and owns only s_i, so it is not on A's tower in
+  LAP 10's sense, which is pieces owning both squares. LAP 8.8's telescope needs only the nested chain
+  A ⊃ ... ⊃ A' ⊃ P_i.
+
+**Corollary 2.54.1 ((FS) and N = 1 at every JC point; F1).** At every junction, and at the c4 = 0 centre for each of
+T1+ and T1-:
+- the deepest piece A' on A's tower owning both of A's squares is Ford, and x is a same-sign seam end of A';
+- hence N_{A→P} = 1 for P a split child (LAP Thm 10.1 step 1, its "above Y_m" half, which is immediate from A''s
+  definition);
+- for P a unit below the split, N = 1 too, by the "below Y_m" half: LAP 8.7 (ii)-(iii), with no overlap square at
+  x ∈ ∂T^l (R26 sec. 8.2, F10 on LAP's side).
+
+*Proof.* Step (2) of 2.52: PCHAIN (G'), (D'), (F') at junctions, with PCHAIN secs. 6-7, and CEN at the centre. ∎
+
+PROOFMAP N14 can cite this corollary in place of LAP Theorem 10.3. Theorem 10.3's base (B) junction clauses, including
+(B-F, c4 > 0), then drop out of the tree.
+
+**Step (3), rewritten (F5).** At the split A' with children S_i = P_i:
+- the (EF-4) **tile part** gives an actual piece Q_i of circle C(S_i) owning s_i' = s_i + e, at centroid
+  S_i + r_i e (s_i's other edge-neighbour at x is A's other square, so e_i = e);
+- **LAT** gives r_i e ∈ Λ_C: it is ±v_{L0}(C) for Ford C, and any integer vector for a unit C;
+- **SLOPE** gives slope difference ±a_{L0}(C) = A_C r_i e, same sign. For non-unit C this uses Lemma 5.2 [cited;
+  cert L101];
+- x ∈ T(S_i) ∩ T(Q_i).
+
+These are exactly Lemma 0's hypotheses (c > 1: left-lattice adjacency via the line slot; c = 1: R12's unit clause).
+So G_{S_i} = G_{Q_i}, which is (E). ∎
+
+*Remark (not an input).* The partner is L23's figure piece R_i^t, an L step via the line: (R11, T1-), (R20, T2-),
+(R13, T1+), (R22, T2+) (JC 2.16, `ef_sym.py`, now gated). These identities are corroboration. They carry no
+hierarchy slope (L23 11.22), so they neither replace SLOPE nor are needed given it.
+
+**Input table (replaces 2.52's).**
+
+| input | where | status | referee |
+|---|---|---|---|
+| Lemma 0 [N25] | LAP 1 | [proved], given Lemma 10.1 and 9.5 uniqueness [cited] | R12 PASS WITH FIXES |
+| (P) at junctions [N21] | L27 PCHAIN 1, 6, 7 | [proved given the inputs below] | R24 final PASS (referee_25 sec. 8) |
+| ├ canonical (R2) on T5 / odd-s T4 rows | L23 11.18, M51-M56 (Prop. A + input (a) + Lemma B + 6.1-EDGE + (F2)) | [proved] | R15 PASS; (F2): R15 sec. 10 PASS |
+| ├ DT2(b) | L27 W2 10.16 | [proved] at every generic Q, Annals or mirror, at most one unit parent | R21 (referee_22 sec. 1) PASS WITH FIX, applied |
+| ├ no even-s T4 step on any junction chain | JC 2.50 B; PCHAIN step 2 | [proved] (DT2(b) + P1/P2) | R21 (referee_22 sec. 6) |
+| ├ transfer lemma | L27 W2 10.12 | [proved given canonical (R2) on the step's row] | R20 PASS WITH FIX |
+| ├ DT1 | L27 W2 10.15 | [proved for k >= 3 given AFF (L23 10.12), SHAPE (9.7), SPLIT (L24 10.4)] | R20 PASS (referee_21 sec. 12a) |
+| ├ CLAIM P / parity | L23 11.21 (a) (c > 4), (d) (c = 4), (b) (c = 12 Diamond Q) | [proved] | R21 PASS WITH FIX (applied) |
+| ├ Diamond pole descent | L24 Lemma 10.4 (dcz3) | [proved given Annals 4.5/4.6, LAP 8.5's transfer and FD-ID (L23 11.26)] | R25 PASS WITH FIX (referee_26), fixes applied (0f950e6), spot-check PASS (sec. 9) |
+| ├ P1/P2/P4 at Annals, mirror, one-unit-parent Q | L23 11.5, 11.7, 11.11, 11.20 | [proved] | 11.20: R20 PASS WITH FIX (referee_21), applied M63 |
+| └ Lemma 7.3 T4/T5, 6.1-EDGE at level Q | N30 (Thm 7.4 joint induction on c0) | [proved given N31-N33] | as in PROOFMAP N30 |
+| base (B), centre: CEN [N22] | JC 2.41-2.42, 2.53 (c4z3, c4z_derive) | [proved given L23 11.16 FE and L27 CH Fact 1] | R22 PASS WITH FIX (referee_23 sec. 10), applied (2.53) |
+| (EF-4) tile part [N23] | L23 11.21 (a)-(d) | [proved] | R21 PASS WITH FIX (applied) |
+| (EF-4) LAT, SLOPE | L23 11.24 (with Lemma 5.2 [cited]); slopes along the trace: L27 SINST | LAT [proved]; SLOPE [proved] at the centre, [proved given SINST] at Ford, Diamond and ROOT4 terminals | R20 (referee_21 sec. 15) PASS with FIX 1, applied; SINST: R22 PASS WITH FIX, closed |
+| (EF-4) tile part at post-Diamond c = 4 splits, both member classes (A_n a Q copy: 944; A_n = D_{k-1}: 816; of 1,760 at 1500) | LAP 14.9-14.10 (5f646bf) | [proved, all k >= 2] given SHAPE, AFF, 11.22, DT1/DT2(b), Lemma 10.4 (FD-ID) | R25 PASS (referee_26 secs. 8, 10); C1 log fix |
+| LAT there | LAP 14.9 | [proved] (units, Λ = Z²) | trivial |
+| SLOPE there, both classes | L27 PCHAIN sec. 9 (344b6c5); L23 REPORT 11.27 (M73, M75) | PCHAIN 9: [proved k <= 26; all k given L24's case constancy (ef4lift, R25 PASS)]; 11.27: [proved given FD-ID] | PCHAIN 9: R28 refereeing; 11.27: none yet |
+| Lemma 5.2 (input of SLOPE, non-unit C) | Annals | [cited] | cert L101 |
+
+(L steps [N24] are moved to the remark above. They are not an input.)
+
+**Status of (JC).** [proved] given the table, with **no unproved input**. Unrefereed inputs:
+- post-Diamond SLOPE (PCHAIN sec. 9: R28 refereeing; L23 11.27: none yet);
+- FD-ID (L23 11.26, N8: R27 refereeing), used by Lemma 10.4's nesting step and by 11.27;
+- LAP Thm 10.1 step 1's "below Y_m" half, refereed by R26 (referee_27 sec. 8.2: PASS, with F10 on LAP's side).
+
+(JC) as a whole has now been refereed by R26 (referee_27).
+
+**Certificates and gates (F8).** All logs were regenerated by stdout redirect, not --log.
+- `jc_check.py 300`: new gate, non-vacuity (junction pairs 1152 > 0 and centre pairs 104 > 0). RESULT PASS, exit 0.
+- `f1_ef4.py 300` / `600`: now returns exit 1 on RESULT FAIL. New gates:
+  - junction states with both partners > 0;
+  - centre states with exactly one partner > 0;
+  - post-Diamond splits witnessed (tower word contains D) > 0. There are 192 such splits at 300 and 512 at 600, all
+    PASS. At 600: 3360 junction states, 216 centre states, RESULT PASS, exit 0.
+- `ef_sym.py`: now has a verdict. The four (EF) pairs must be L via C3, (R10, T1-) and (R12, T1+) L via C2, and all
+  other same-circle pairs must have no relation, with a gate that all 6 LEFT pairs were checked. RESULT PASS, exit 0.
+- R26's mutants (`analysis/referee_27/r27_mutants.py`), run on a copy of this tree: all exit 1 with RESULT FAIL.
+  - MJ1, MJ2, MJ3 (vacuity) on jc_check 300;
+  - ME1, ME2, ME3, ME4 (vacuity) on f1_ef4 300;
+  - MS1 on ef_sym;
+  - MC1 on c4z3, MD1 on c4z_derive.
+- Caveat (R26): `f1_ef4.py` runs on the old Ω/ct_predict engine. It certifies the partners against the real C0
+  hierarchy, but it is not a check of PCHAIN's route. `pchain_check.py` and L24's `ef4chain.py` are.
+
+**F9.** Pointers added in 2.26 (B), at 2.34 "Consequences" and at 2.50 A row 5: LAP Theorem 10.3 is superseded on
+the main line by Corollary 2.54.1.

@@ -133,6 +133,7 @@ def main():
                 ok = bool(Pabs) and bool(Qabs) and lattice_rel(Qabs[0], Pabs[0])
                 hits.append(ok)
             st[(kind, "EF-4 partners actual and Lemma-0 related", tuple(hits) if kind == "centre" else all(hits))] += 1
+            if kind == "junction" and "D" in word: st[("post-Diamond split (tower word contains D)", "partners PASS", all(hits))] += 1
             if kind == "junction" and not all(hits) and len(fails) < 8: fails.append(("EF-4", C0, xa, hits))
             if kind == "centre" and not any(hits) and len(fails) < 8: fails.append(("EF-4 centre", C0, xa, hits))
             break
@@ -141,9 +142,17 @@ def main():
         if outcome.startswith("FAIL") and len(fails) < 8: fails.append((kind, base and C, x, sq2, word, outcome))
     out = ["f1_ef4.py: K = %d" % K] + ["  %s %s" % (k, v) for k, v in sorted(st.items(), key=str)]
     out += ["  fail: %s" % (f,) for f in fails]
+    nj = st[("junction", "EF-4 partners actual and Lemma-0 related", True)]
+    nc = sum(v for k, v in st.items() if k[0] == "centre" and k[1] == "EF-4 partners actual and Lemma-0 related" and sum(k[2]) == 1)
+    npd = st[("post-Diamond split (tower word contains D)", "partners PASS", True)]
+    gates = [("junction states with both partners > 0", nj > 0), ("centre states with exactly one partner > 0", nc > 0),
+             ("post-Diamond splits witnessed (> 0)", npd > 0)]
+    for g, okg in gates: out.append("GATE %s (%d / %d / %d): %s" % (g, nj, nc, npd, "PASS" if okg else "FAIL"))
+    if not all(okg for g, okg in gates): fails.append(("GATE",))
     out.append("RESULT: " + ("PASS" if not fails else "FAIL"))
     print("\n".join(out))
     if "--log" in sys.argv: open(os.path.join(_h, "f1_ef4_%d.log" % K), "w").write("\n".join(out) + "\n")
+    return 1 if fails else 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
