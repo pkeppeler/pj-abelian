@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:13Z (referee 6 fe7d132, merged): L19's Kaiser theorem refereed, no class A
+
+**Verdict:** no A, two minor B, C1-C8.
+- **K1 is correct modulo C2.** The referee checked it against Kaiser's TeX source: D1-D7, Cor. 3.6, Prop. 4.3, Lemma 5.2, Prop. 5.3 and the sec. 6 proof, with hypotheses, index ranges and coordinates.
+  - The liminf/limsup arguments are sound.
+  - The unique-continuation upper bound is correct: only open squares with s > sigma are involved.
+  - The weak-Laplacian step is exact summation by parts.
+- **K2 is correct given R1.** The exact margins are confirmed.
+- **R1's new steps are sound:**
+  - Lemma G1 Step 0 and the start cut;
+  - the homothety transfer, verified concretely for alpha_P at m = -1 (degree-1 sign tests, scripts rerun identical);
+  - Theorem I1;
+  - the a5eb9fb shift lemma, Gamma_3 + diag(1,-1) = Gamma_3.
+- **B1:** T1 is stated for Ustar, but it is applied to Kaiser's u_m; Ustar = u_m is never proved. The referee gives a 5-line proof.
+- **B2:** sigma > 0 also needs -2 <= Delta H <= 1 in D', the second half of Kaiser's Prop. 5.1. The source of liminf r_m/m > 0 is misattributed. Both were sent to L19.
+- **Numerics:** an independent C generator (exact U, stability, Lap U = e, burning) matches r_m and L_m at all 85 common sizes, with 0 Kaiser failures.
+  - L = 2r - 2 for every 2m >= 8.
+  - New sizes 400, 500, 700 and 800 are all within 1.2 cells of (2m+1) kappa.
+  - On R1's P_0 rectangle e is identically 3 up to 2m = 600; at 700 and 800 there is a single line defect of 2s, consistent with Delta = 3.
+- **Status:** K1, the existence of lim L_m/2m = sigma, is proved modulo C2 and refereed, with no LPS input. K2, sigma = 1 - 1/tau, is refereed and conditional on R1, i.e. on C1(a)(a2) for every circle.
+
 ## 2026-12-13 15:00Z (L19 final 05afd19, merged; referee 6 launched): Kaiser's question as a two-layer theorem
 
 Setting: Q_m = {-m..m-1}^2 with wired boundary; L_m is the side of the largest concentric all-2 square, r_m is Kaiser's axis/diagonal index.
