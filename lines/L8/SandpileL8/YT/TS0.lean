@@ -187,4 +187,10 @@ theorem t344 : TestN Qn0 Qd0 true true (-1) (.L 4) (.HL 2) (.L 4) (.R 2) 0 0 0 0
 theorem t345 : TestN Qn0 Qd0 true true (-1) (.L 4) (.HL 2) (.L 4) (.R 4) 0 0 0 0 :=
   testN_of .leaf piece0_ok (by decide +kernel) ok_L4 ok_HL2 ok_L4 ok_R4 wok_L4 wok_HL2 wok_L4 wok_R4
 
+theorem t3513 : TestP Qn0 Qd0 true true (1) (.P 6) (.P 4) (.P 6) (.HR 4) 0 0 0 0 :=
+  testP_of .leaf piece0_ok (by decide +kernel) ok_P6 ok_P4 ok_P6 ok_HR4 wok_P6 wok_P4 wok_P6 wok_HR4
+
+theorem t3514 : TestP Qn0 Qd0 true true (1) (.P 5) (.P 6) (.P 5) (.HR 4) 0 0 0 0 :=
+  testP_of .leaf piece0_ok (by decide +kernel) ok_P5 ok_P6 ok_P5 ok_HR4 wok_P5 wok_P6 wok_P5 wok_HR4
+
 end SandpileL8.YT

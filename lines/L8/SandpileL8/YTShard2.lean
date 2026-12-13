@@ -4,10 +4,10 @@ import SandpileL8.YT.T23_0
 import SandpileL8.YT.T25_0
 import SandpileL8.YT.T27_0
 import SandpileL8.YT.T27_2
-import SandpileL8.YT.T29_2
-import SandpileL8.YT.T31_2
-import SandpileL8.YT.T33_1
-import SandpileL8.YT.T35_1
-import SandpileL8.YT.T23_2
+import SandpileL8.YT.T29_1
+import SandpileL8.YT.T31_1
+import SandpileL8.YT.T33_0
+import SandpileL8.YT.T35_0
+import SandpileL8.YT.T0_2
 import SandpileL8.YT.T25_2
 import SandpileL8.YT.T27_3

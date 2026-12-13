@@ -27,6 +27,9 @@ Sidx = set()
 for r in Srel:
     for t in r["strict"]: Sidx.add(idx[inst_key(r["k"], t, r["box"], "P")])
     for t in r["nonneg"]: Sidx.add(idx[inst_key(r["k"], t, r["box"], "N")])
+EX = pickle.load(open("extra.pkl", "rb"))
+for ex in EX: Sidx.update(ex["idx"])
+EXREL = {ex["rel"] for ex in EX}
 def thm(i, o):
     pc = pieces[o["k"]]; k = o["k"]
     r = [f"(.{x})" for x in o["roles"]]
@@ -118,6 +121,41 @@ for r in Srel:
         stats["two"] += 1
     else:
         stats["skipped"] += 1; continue
+    rels_by_piece.setdefault(k, []).append("\n".join(lines))
+for ex in EX:
+    k = ex["k"]; lab, pnt, cont = ex["rel"][1:]; v, Vs = ex["v"], ex["Vs"]
+    Ti = lambda j: f"t{ex['idx'][j]}"
+    args = "hs0 hs1 hw0 hw1 f0 f1"
+    lst = "[" + ", ".join(P(k, x) for x in Vs) + "]"
+    head = (f"theorem rel{k}_{lab}_{pnt}_{cont} : ∀ s w : ℝ, 0 < s → s < 1 → 0 ≤ w → w ≤ 1 → "
+            f"({b(pieces[k]['ow0'])} = true → w ≠ 0) → ({b(pieces[k]['ow1'])} = true → w ≠ 1) →\n    ")
+    if ex["kind"] == "avoid":
+        n = len(ex["tris"])
+        lines = [head + f"¬ InU {P(k, v)} {lst} {P(k, pnt)} := by",
+                 "  intro s w hs0 hs1 hw0 hw1 f0 f1",
+                 "  apply not_InU_of_avoid",
+                 "  intro i hi",
+                 f"  have hi' : i < {len(Vs) - 1} := by simp at hi; omega",
+                 "  interval_cases i"]
+        for j, (jj, e, t, Dt) in enumerate(ex["tris"]):
+            orr = ["Or.inl", "Or.inr (Or.inl", "Or.inr (Or.inr"][e]
+            close = ["", ")", ")"][e]
+            lines.append(f"  · have hD := {Ti(n + j)}.at {args}")
+            lines.append(f"    have hE := {Ti(j)}.at {args}")
+            lines.append(f"    simp only [pt{k}, orient_eq_cross4] at hD hE ⊢")
+            lines.append(f"    simp only [List.getElem_cons_zero, List.getElem_cons_succ]")
+            lines.append(f"    exact ⟨by push_cast at hD; linarith, {orr} (by push_cast at hE; linarith){close}⟩")
+        stats["avoid"] = stats.get("avoid", 0) + 1
+    else:
+        i = Vs.index(ex["strict"][0][2])
+        lines = [head + f"StrictIn {P(k, v)} {lst} {P(k, pnt)} := by",
+                 "  intro s w hs0 hs1 hw0 hw1 f0 f1",
+                 f"  have h1 := {Ti(0)}.at {args}",
+                 f"  have h2 := {Ti(1)}.at {args}",
+                 f"  have h3 := {Ti(2)}.at {args}",
+                 f"  exact strictIn_of_tri (i := {i}) (by simp) (by simpa [pt{k}, orient_eq_cross4] using h1)\n"
+                 f"    (by simpa [pt{k}, orient_eq_cross4] using h2) (by simpa [pt{k}, orient_eq_cross4] using h3)"]
+        stats["tri"] += 1
     rels_by_piece.setdefault(k, []).append("\n".join(lines))
 for k, ths in rels_by_piece.items():
     open(L8 + f"SandpileL8/YR/R{k}.lean", "w").write(f'''import SandpileL8.YT.TS{k}

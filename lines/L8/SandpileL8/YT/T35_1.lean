@@ -301,13 +301,13 @@ theorem t3358 : TestN Qn35 Qd35 false false (-1) (.L 6) (.R 1) (.L 6) (.L 2) 0 0
 theorem t3359 : TestN Qn35 Qd35 false false (1) (.L 6) (.R 1) (.L 6) (.R 2) 0 0 0 0 :=
   testN_of .leaf piece35_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_R2 wok_L6 wok_R1 wok_L6 wok_R2
 
-theorem t3360 : TestP Qn35 Qd35 false false (1) (.L 6) (.R 1) (.L 6) (.R 2) 0 0 0 0 :=
-  testP_of .leaf piece35_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_R2 wok_L6 wok_R1 wok_L6 wok_R2
-
 theorem t3361 : TestN Qn35 Qd35 false false (-1) (.L 6) (.R 1) (.L 6) (.L 4) 0 0 0 0 :=
   testN_of .leaf piece35_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_L4 wok_L6 wok_R1 wok_L6 wok_L4
 
 theorem t3362 : TestN Qn35 Qd35 false false (1) (.L 6) (.R 1) (.L 6) (.R 4) 0 0 0 0 :=
   testN_of .leaf piece35_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_R4 wok_L6 wok_R1 wok_L6 wok_R4
+
+theorem t3365 : TestN Qn35 Qd35 false false (1) (.L 6) (.L 7) (.L 6) (.L 1) 0 0 0 0 :=
+  testN_of .leaf piece35_ok (by decide +kernel) ok_L6 ok_L7 ok_L6 ok_L1 wok_L6 wok_L7 wok_L6 wok_L1
 
 end SandpileL8.YT

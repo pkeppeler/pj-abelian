@@ -123,4 +123,118 @@ theorem rel27_S4_gRmb_L : ∀ s w : ℝ, 0 < s → s < 1 → 0 ≤ w → w ≤ 1
   · exact t1580.at hs0 hs1 hw0 hw1 f0 f1
   · exact t1582.at hs0 hs1 hw0 hw1 f0 f1
 
+theorem rel27_S1_Z_R : ∀ s w : ℝ, 0 < s → s < 1 → 0 ≤ w → w ≤ 1 → (false = true → w ≠ 0) → (false = true → w ≠ 1) →
+    ¬ InU (pt27 (.R 4) s w) [(pt27 (.R 5) s w), (pt27 (.P 6) s w), (pt27 (.R 7) s w), (pt27 (.L 6) s w), (pt27 (.R 1) s w), (pt27 (.R 2) s w), (pt27 (.R 3) s w)] (pt27 (.P 3) s w) := by
+  intro s w hs0 hs1 hw0 hw1 f0 f1
+  apply not_InU_of_avoid
+  intro i hi
+  have hi' : i < 6 := by simp at hi; omega
+  interval_cases i
+  · have hD := t1744.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3517.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inl (by push_cast at hE; linarith)⟩
+  · have hD := t1750.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3518.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inl (by push_cast at hE; linarith)⟩
+  · have hD := t1738.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3519.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inl (by push_cast at hE; linarith)⟩
+  · have hD := t1758.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3520.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inr (Or.inr (by push_cast at hE; linarith))⟩
+  · have hD := t1733.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3521.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inr (Or.inl (by push_cast at hE; linarith))⟩
+  · have hD := t1771.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t1702.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inr (Or.inl (by push_cast at hE; linarith))⟩
+
+theorem rel27_S2_ZL_R : ∀ s w : ℝ, 0 < s → s < 1 → 0 ≤ w → w ≤ 1 → (false = true → w ≠ 0) → (false = true → w ≠ 1) →
+    ¬ InU (pt27 (.R 4) s w) [(pt27 (.R 5) s w), (pt27 (.P 6) s w), (pt27 (.R 7) s w), (pt27 (.L 6) s w), (pt27 (.R 1) s w), (pt27 (.R 2) s w), (pt27 (.R 3) s w)] (pt27 (.L 3) s w) := by
+  intro s w hs0 hs1 hw0 hw1 f0 f1
+  apply not_InU_of_avoid
+  intro i hi
+  have hi' : i < 6 := by simp at hi; omega
+  interval_cases i
+  · have hD := t1744.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3522.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inl (by push_cast at hE; linarith)⟩
+  · have hD := t1750.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3523.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inl (by push_cast at hE; linarith)⟩
+  · have hD := t1738.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3524.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inr (Or.inr (by push_cast at hE; linarith))⟩
+  · have hD := t1758.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3525.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inr (Or.inl (by push_cast at hE; linarith))⟩
+  · have hD := t1733.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t1473.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inr (Or.inl (by push_cast at hE; linarith))⟩
+  · have hD := t1771.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t1769.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inl (by push_cast at hE; linarith)⟩
+
+theorem rel27_S4_gLam_R : ∀ s w : ℝ, 0 < s → s < 1 → 0 ≤ w → w ≤ 1 → (false = true → w ≠ 0) → (false = true → w ≠ 1) →
+    ¬ InU (pt27 (.R 4) s w) [(pt27 (.R 5) s w), (pt27 (.P 6) s w), (pt27 (.R 7) s w), (pt27 (.L 6) s w), (pt27 (.R 1) s w), (pt27 (.R 2) s w), (pt27 (.R 3) s w)] (pt27 (.HL 2) s w) := by
+  intro s w hs0 hs1 hw0 hw1 f0 f1
+  apply not_InU_of_avoid
+  intro i hi
+  have hi' : i < 6 := by simp at hi; omega
+  interval_cases i
+  · have hD := t1744.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3526.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inl (by push_cast at hE; linarith)⟩
+  · have hD := t1750.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3527.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inl (by push_cast at hE; linarith)⟩
+  · have hD := t1738.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3528.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inr (Or.inr (by push_cast at hE; linarith))⟩
+  · have hD := t1758.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t3529.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inr (Or.inl (by push_cast at hE; linarith))⟩
+  · have hD := t1733.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t1477.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inr (Or.inl (by push_cast at hE; linarith))⟩
+  · have hD := t1771.at hs0 hs1 hw0 hw1 f0 f1
+    have hE := t1774.at hs0 hs1 hw0 hw1 f0 f1
+    simp only [pt27, orient_eq_cross4] at hD hE ⊢
+    simp only [List.getElem_cons_zero, List.getElem_cons_succ]
+    exact ⟨by push_cast at hD; linarith, Or.inl (by push_cast at hE; linarith)⟩
+
 end SandpileL8.YT

@@ -10,24 +10,6 @@ open SandpileL8.Checker SandpileL8.YTest SandpileL8.YPoints
 -- elaboration keeps memory flat (measured: 13.6 GB vs 5.8 GB peak for 100 instances, same time).
 set_option Elab.async false
 
-theorem t2022 : TestN Qn29 Qd29 false false (1) (.P 6) (.P 7) (.P 6) (.P 4) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P6 ok_P7 ok_P6 ok_P4 wok_P6 wok_P7 wok_P6 wok_P4
-
-theorem t2023 : TestN Qn29 Qd29 false false (1) (.P 6) (.P 7) (.P 6) (.L 4) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P6 ok_P7 ok_P6 ok_L4 wok_P6 wok_P7 wok_P6 wok_L4
-
-theorem t2024 : TestN Qn29 Qd29 false false (1) (.P 6) (.P 7) (.P 6) (.R 4) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P6 ok_P7 ok_P6 ok_R4 wok_P6 wok_P7 wok_P6 wok_R4
-
-theorem t2025 : TestN Qn29 Qd29 false false (1) (.P 6) (.P 7) (.P 6) (.H 3) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_P6 ok_P7 ok_P6 ok_H3 wok_P6 wok_P7 wok_P6 wok_H3
-
-theorem t2028 : TestN Qn29 Qd29 false false (1) (.L 6) (.R 1) (.L 6) (.R 7) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_R7 wok_L6 wok_R1 wok_L6 wok_R7
-
-theorem t2029 : TestN Qn29 Qd29 false false (-1) (.L 6) (.R 1) (.L 6) (.P 3) 0 0 0 0 :=
-  testN_of .leaf piece29_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_P3 wok_L6 wok_R1 wok_L6 wok_P3
-
 theorem t2030 : TestN Qn29 Qd29 false false (-1) (.L 6) (.R 1) (.L 6) (.L 3) 0 0 0 0 :=
   testN_of .leaf piece29_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_L3 wok_L6 wok_R1 wok_L6 wok_L3
 
@@ -309,5 +291,23 @@ theorem t2152 : TestN Qn29 Qd29 false false (1) (.P 4) (.P 5) (.P 4) (.P 6) 0 0 
 
 theorem t2153 : TestP Qn29 Qd29 false false (1) (.P 4) (.P 5) (.P 4) (.P 6) 0 0 0 0 :=
   testP_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_P6 wok_P4 wok_P5 wok_P4 wok_P6
+
+theorem t2154 : TestN Qn29 Qd29 false false (1) (.P 4) (.P 5) (.P 4) (.L 6) 0 0 0 0 :=
+  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_L6 wok_P4 wok_P5 wok_P4 wok_L6
+
+theorem t2155 : TestN Qn29 Qd29 false false (-1) (.P 4) (.P 5) (.P 4) (.P 3) 0 0 0 0 :=
+  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_P3 wok_P4 wok_P5 wok_P4 wok_P3
+
+theorem t2156 : TestN Qn29 Qd29 false false (-1) (.P 4) (.P 5) (.P 4) (.L 3) 0 0 0 0 :=
+  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_L3 wok_P4 wok_P5 wok_P4 wok_L3
+
+theorem t2157 : TestN Qn29 Qd29 false false (-1) (.P 4) (.P 5) (.P 4) (.R 3) 0 0 0 0 :=
+  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_R3 wok_P4 wok_P5 wok_P4 wok_R3
+
+theorem t2158 : TestN Qn29 Qd29 false false (1) (.P 4) (.P 5) (.P 4) (.R 3) 0 0 0 0 :=
+  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_R3 wok_P4 wok_P5 wok_P4 wok_R3
+
+theorem t2159 : TestN Qn29 Qd29 false false (-1) (.P 4) (.P 5) (.P 4) (.P 2) 0 0 0 0 :=
+  testN_of .leaf piece29_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_P2 wok_P4 wok_P5 wok_P4 wok_P2
 
 end SandpileL8.YT

@@ -518,6 +518,8 @@ import SandpileL8
 #print axioms SandpileL8.YSide.fanTri_of_orient
 #print axioms SandpileL8.YSide.strictIn_of_tri
 #print axioms SandpileL8.YSide.strictIn_of_two
+#print axioms SandpileL8.YSide.not_fanTri_of_edge
+#print axioms SandpileL8.YSide.not_InU_of_avoid
 #print axioms SandpileL8.YLeaves.tlo
 #print axioms SandpileL8.YLeaves.thi
 #print axioms SandpileL8.YLeaves.t2lo
