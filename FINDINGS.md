@@ -4,6 +4,52 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:33Z (R14 e8748dc final; L27 6e4dcbc; L21 a50791c): row 15 refereed down to one family; slope half of CH proved; JC reduced to (E)
+
+**R14 final follow-up (docs/referee_14.md sec. 9).**
+- PASS: R14-2, 3, 4, 5, 8, the 10.9 extension to c_i > 1, and the 10.10 argument that corner-only 9.6 failures are
+  harmless.
+- R14-7: the referee's own one-line proof FAILS, conceded. L23's counterexample is correct. L23's replacement, which
+  walks only along seam edges, PASSES.
+- The 208 unit-unit edge pairs: PASS as the ONLY real gap. Cross-check: 50 Diamonds = R14's 100 c_i = 1 Diamond slots.
+- Lemma 7.3 T6 (pair-list completeness) is a cited input (USES rows 1/10), not a new gap.
+- One nit remains: CONE's worked line uses the old labelling.
+
+Verdict: row 15 is PROVED for 8.1 and 9.8's string steps for every c_i >= 1. It is BLOCKING only on the 208
+Diamond/Ford unit-unit edge pairs, which are [cert] to 1500. L23 is first tracing whether otileR ever uses them, then
+proving them symbolically in k.
+
+**L27 CH.md sec. 6: the slope half of CH [proved].**
+- The L* relations CH uses come from 9.7 (consecutive string tiles) and the 9.8 telescoping (touching cross pairs).
+  Lemma 9.6 is not among them.
+- Telescoping reduces all cross pairs to one endpoint identity: (E_L27) a_0i = A_{C_i} v_0i.
+- Proof: in complex form A_C v = (v/c + (w/c) v-bar)/2, (E_L27) is equivalent to v(c0 + c_i) = v-bar(w_i c0 - w0 c_i),
+  which is v-bar v^2 = |v|^2 v by Lemma 5.1. Hand-checked by the orchestrator. endpoint_check 1500: 11,174/11,174.
+- CH's open inputs are exactly (U') and (N0).
+
+**L21 JC.md sec. 2: JC at junctions reduced to one existence statement.**
+- The witness is pinned down [cert 300]: the two children P1, P2 of the deepest piece A' on A's tower at x that still
+  owns both of A's squares. The partner Q_i owns the reflected square s_i + e and is one Lemma 0 step from P_i
+  (2304/2304).
+- [proved, given Lemma 0] JC at junctions follows from (E_L21): the Lemma 0 translate of P_i owning s_i + e is a piece
+  of the hierarchy. (E_L21) is [cert] to 300 and open.
+- [cert, negative] The general versions of (E_L21) are false:
+  - "same circle + touching gives one chain" fails 33,184 of 53,152 times;
+  - "a chain pair across every level-1 seam edge" fails on 1,800 of 8,192 edges;
+  - "a split-child L step at every boundary seam end" fails 15,568 of 25,664 times, and 176 of 352 times even at T0's
+    seam ends.
+
+  So a proof must use the k = 3 junction configuration.
+- Descent shape: 60% of witnesses descend through R/S adjacency to the split; the rest relate only higher up.
+- Next for L21: test whether Q_i is the C0-world image of a member of the A's-world Lemma S chain. A's world sees the
+  junction as a two-tile point (BOUNDARY.md sec. 3). If so, (E_L21) reduces to Lemma S plus a world comparison.
+
+**Reruns from a clean copy:** IDENTICAL for L27 endpoint_check 1500, L21 jc_struct 300, jc_gcoh 150, jc_bse 150 and
+jc_seam 200. The last three exit 1 by design: their FAIL is the finding.
+
+**Open list for Lemma 10.3:** (U') [L25], (N0) [L27], (DF) in K2 [L25; K2 uses 9.6, cert], (E_L21) for JC [L21]. R13
+is auditing the analytic half.
+
 ## 2026-12-13 18:31Z (L23 48a3b4b + 3cd6d48 M14; L27 d01f348 + f4e43a9; L24 69082e5): R14 fixes written; CH proved modulo two statements
 
 **Lemma 8.1 package (row 15), L23 M14 (REPORT 10.11).** All of R14's requested fixes are now written:
