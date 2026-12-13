@@ -1052,3 +1052,86 @@ The examples printed (e.g. c = 33, an A-copy at |e| = 1 = q/2 next to a Y = U un
 
 Route (a), for Y ∈ {U, F, D} via z3 over (q1, q2, Y data, k), needs "placements affine in k along the chain" first,
 as L24 says. That is the right first check. The Y-generic 144 are correctly left open.
+
+## 17. L21 JC.md 2.46 (fa02e2c): Lemma C, the Y-centred successor, H_Z
+
+Reruns (clean archive; no `--log`): `r2_bridge.py 300` and `600` IDENTICAL.
+
+Own check: `r17_lemmaC.py`, logs `r17_lemmaC_300.log` and `r17_lemmaC_600.log`.
+- Rows: every even-s T4 source triple of `annals_succ.faces`, using L23's enumeration (cited) as r2_bridge does.
+- Own code:
+  - identification of X, Y = X + i^s v_i0, and Z = X + i^s (v_i0 + v_0i)/2 from Q's own v_i0;
+  - the two-square member;
+  - W's frame;
+  - W's L-complex (Q's six cells with T1+ minus Q4^-, translated by t_W + L, L = span(v01, v02), with an exact
+    lattice-membership test);
+  - the cell owning each square at x;
+  - the face match against `rho_table`.
+
+  For mirror Q the face template is φ-transported: names with slots 2 <-> 3, and offsets (a, b) -> (b - a, b),
+  because Annals v_0k = -(stored v_0φ(k)), which is what φ's R-index map (1,0,3,2) encodes.
+- At 600: **3,400 rows (X 1,164, Y 1,164, Z 1,072; 1,640 more rows have a Ford/Diamond Q, outside scope), and all
+  five checks hold in every row.** At 300: 960 rows (332/332/296), 0 failures. These are L21's counts.
+  - C1: exactly 3 cells at x.
+  - C2: the cell partition equals the member partition.
+  - C3: W's cell is one of W's own six (λ = 0), so U = W's Def. 9.3 piece.
+  - C4: H_Z.
+  - C5: x - t_W = ρ_Q(f) + λ for a unique face f, whose three members (+ one common lattice vector) are exactly the
+    three cells.
+
+### 17.1 (1) Lemma C as a proof: **PASS WITH FIX**
+
+- **Step 2 (Z is a full piece + L).** `annals_r2_sym.py` gives, for every i, both signs and every s = 0..3, an exact
+  identity offset = ±w_i + A v01 + B v02 with A, B integers (log printed: 24/24). Two cases are needed:
+  - from X: i^s (v_i0 + v_0i)/2;
+  - from Y: Z - Y = i^s (v_0i - v_i0)/2 = i^{s+2} (v_i0 - v_0i)/2. I checked the algebra.
+
+  Both are rows of the table, for s = 0 and 2 (hence s + 2 = 2 and 0). PASS.
+- **Step 3 ("the third member's cell is disjoint"): justified, as distinctness.** The members of the touching triple
+  share no square. The third member's square s at x is not in W. W is a union of cells, and cells are disjoint
+  (tiling), so s's cell is not a W-cell. s is not in Z, and Z's cell at x lies inside Z, so s's cell is not that cell
+  either. The proof needs only "distinct cell", which is what it shows. The wording "meets neither W's interior nor
+  Z's interior" is stronger than proved and not needed. In particular, for Z = T1+ + μ, the cell (T1- + μ') covering
+  Q4^- + μ does meet Z.
+- **Which (F2) and 6.1-EDGE.**
+  - (F2) is used in the square-owner sense: no lattice vertex has its 4 squares in 4 distinct tiles. That is my
+    sec. 1.1 (F2) argument from 6.1-EDGE's conclusions (2)-(4) + P.ints at level Q, and the IH supplies it.
+  - 6.1-EDGE at level Q is used only for "the tilde cells + L tile the plane" (conclusion (1)).
+
+  Both are in the joint induction. PASS.
+- **FIX 1 (frames).** In Y's frame the complex is Y + (tilde cells + L), the translate by w ∉ L. That is a different
+  complex from X's. The proof is consistent inside each frame, but "the L-complex" in the statement must read "the
+  L-complex centred on W".
+- **FIX 2 (hypothesis).** The consequence "the cell partition equals the member partition" (and hence (S1)) needs all
+  four squares at x to lie in X ∪ Y ∪ Z, i.e. a two-square member exists. That does not follow from the touching
+  triple alone (a fourth tile could own a square at x). It is true on every row (the data; C2), but it should be a
+  stated hypothesis of Lemma C, or derived.
+- **Face step ("three cells at a vertex form a face"): PASS.** By the cell-complex structure of sec. 1.1 (F2), the
+  points lying in 3 cells are exactly the ρ(F). C5 confirms it on all rows.
+
+### 17.2 (2) The circle mismatch is recentring: **PASS** (own matcher)
+
+On the 1,164 Y-two-square rows at 600:
+- in Y's frame, Y's cell at x is one of Y's own Def. 9.3 pieces (λ = 0), and it owns both of Y's squares;
+- x - t_Y is the vertex of a unique face of G(Q), and that face's members are the three cells.
+
+That is the Y-centred match, unique, found by my code (not annals_succ's matcher). X- and Z-rows behave as L21
+says: U = X's piece, or U = Z. Total 3,400/3,400.
+
+### 17.3 (3) H_Z: **[cert] confirmed (C4, 3,400/3,400)**. It is still to be proved, as L21 says.
+
+### 17.4 What the consumers (JC 2.31, 2.34, 2.35) take, and whether (1) + (2) supply it
+
+- **Supplied:**
+  - U = the two-square member's hierarchy piece (C3; 2.33's definition, after the recentring correction);
+  - x a ρ of Q's triangulation with U as its two-square cell (C5). This is the premise of 2.31's (R1) ("v is itself a
+    ρ of the X-level triangulation") and the base position that 2.35's Ω closure uses.
+- **Not supplied by Lemma C:** (R2) in the form 2.34 uses ("the successor of τ at v is again a 2-1-1 T4/T5 triple
+  with U's child as two-square member").
+  - Lemma C gives the face f + λ.
+  - That its P1/P2 source triple is a T4/T5 instance follows from P1/P2 (proved).
+  - That this source triple's two-square member is U, or U's child, is annals_succ's matcher [cert], not Lemma C.
+  - L21's status line should keep that piece as [cert] (it is the existing (R2) cert), not fold it into "proved by
+    Lemma C".
+- **FIX 3 (wording):** for Z-two-square rows, "x is a face vertex in U's own frame" should read "in the frame of W = X,
+  whose complex has U = Z as a cell". It is not the frame of Z's own circle, whose triangulation is one level down.

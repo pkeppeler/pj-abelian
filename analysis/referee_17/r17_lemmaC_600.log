@@ -1,0 +1,8 @@
+# run against L23 (annals_succ/odo/rho) in the git archive of origin/claude/sleepy-newton-ik980m at the L21 fa02e2c merge; claims of L21 JC.md 2.46
+('two-square member', 'X', 'C1..C5', (True, True, True, True, True)) 1164
+('two-square member', 'Y', 'C1..C5', (True, True, True, True, True)) 1164
+('two-square member', 'Z', 'C1..C5', (True, True, True, True, True)) 1072
+even-s T4 rows 5040
+row: Q Ford/Diamond (no G(Q)) 1640
+failures: 0 []
+# RESULT PASS
