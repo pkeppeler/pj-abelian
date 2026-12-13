@@ -282,3 +282,38 @@ configuration.
    - If a single statement must also serve SG, it needs "R strictly below the top piece" for CC, and must
      allow R = U for JC. So it needs a top-tile clause, R = U allowed, which carries content only in the
      C0-subtile setting.
+
+### 2.9 Slope half of the local R step vs (E_L27) [cert c <= 300]
+
+Scripts `eid_check.py` (log `eid_check_300.log`) and `jc_slope.py` (log `jc_slope_300.log`).
+
+**Setting.** Take the 736 local R cases of sec. 2.7: the parents (A', Q') are R-adjacent pieces of circle C'.
+Write the parents' step as (e v_0k(C'), e a_0k(C')). The children (P_i, Q_i) are C_j pieces one L step
+apart. Child L-adjacency needs Δslope = A_{C_j} Δcent. Split the defect into:
+- D1 = e (a_0k(C') - A_{C_j} v_0k(C')), the parent term;
+- D2 = (slot slope offset difference) - A_{C_j} (slot centroid offset difference), the Def. 7.1 slot term of
+  (T_j^s, T_j^-s).
+
+| statement | count |
+|---|---|
+| a_0k(C) = A_{C_j} v_0k(C) over all tile circles C <= 300 and index pairs: holds iff k = j | 1304/1304 (k = j), 0/2608 (k ≠ j) |
+| local R cases with k = j | 0 / 736 |
+| D1 = 0 | 0 / 736 |
+| D2 = 0 | 0 / 736 |
+| D1 + D2 = 0 (child L step) | 736 / 736 |
+| slot offset difference is ±v_m0 or ±v_0m of C' | 0 / 736 |
+
+**Reading.**
+- The R direction of the parents is never the slot index of the children (k ≠ j always).
+- So the parent term is not killed by (E_L27), which is the k = j identity. It is cancelled by the Def. 7.1
+  slot offsets.
+- In the basis (v_j0, v_0j) of C', the slot offset difference has rational coefficients depending on the
+  quadruple (e.g. (∓3/5, ∓1/5), (∓5/13, ∓1/13), ...). It is not a single lattice vector.
+
+**Needed identity (R→L slope) [open].** It is a relative of (E_L27):
+
+    e (a_0k(C') - A_{C_j} v_0k(C')) + [σ(T_j^-s) - σ(T_j^s)] - A_{C_j} [o(T_j^-s) - o(T_j^s)] = 0,
+
+where o and σ are the centroid and slope offsets of the Def. 7.1 slots of C''s canonical tile. Proving it needs
+the slot offsets in symbolic form (L23's `annals_strings_sym.py` setting), then a Lemma 5.1 computation like the
+proof of (E_L27). It does not reduce to (E_L27) alone.
