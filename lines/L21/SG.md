@@ -97,3 +97,16 @@ What may still be useful:
 | file | what |
 |---|---|
 | `sg_check.py 300 1` → `sg_check_300.log` | SG certificate; case I/II split and the cross-web relations; tower statistics |
+
+## 6. Cross-check with L26 (message 17:56; lines/L26/COMPARE.md secs. 3.1-4.2, 933677f)
+
+L26 independently states the same W relation as sec. 4 above, as a flux identity: at x ∈ ∂T, the sum over the exits z
+of G_S(z) - g(z) is 1 - Lap g(x) = 0. So SG with one owner and one exit is immediate at every tile (this is the
+"T has 2 squares at x, S owns both" case). L26 locates genericity in the split clause only. There SG is equivalent to
+G_S(z_in) = G_{S'}(z_in) at the first ∂T vertex past the seam end, which is +1 inside / -1 outside at FD tiles.
+
+This matches sec. 3: in the tower, dev changes only at FD split steps. Both routes leave the same residual:
+- the generic split clause, i.e. an internal seam-end comparison of two sibling pieces at ∂T;
+- the one-square "corner" case, which L26 shows cannot be decided from the local data of the tile alone.
+
+I have no further decomposition-based handle on it (sec. 4).
