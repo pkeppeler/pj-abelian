@@ -1663,6 +1663,22 @@ checked against). All 12 face orbits have a source:
   cent T0).
 - Consumers: L21's (T7) and L27's Diamond-entry case.
 
+**P4 one level down (M28, for L21's (T7-g))** (`annals_rho.py 600 --down`, log `annals_rho_down_600.log`).
+- At each rho = x, the source-triple member owning 2 of the 4 squares at x is decomposed ONE level (its Def. 9.3
+  subtiles). Reported per (circle, face): the sub-piece owning each of its two squares, and two readings of the
+  sub-triple:
+  - (ii-a): the sub-piece plus the other two members;
+  - (ii-b): every member replaced by its sub-piece at x.
+- Totals to 600 (2,520 lines):
+  - (i) "one sub-piece owns both squares" holds in 1,564 and FAILS in 956;
+  - when (i) holds, (ii-a) is a T4/T5 instance in 296 cases and (ii-b) in 144.
+- The failures of (i) are concentrated on the faces whose two-square member is split by its own seam at x: the
+  T-only/overlap faces (144/210 split each) and (T1+, T2+, T3+)/(T1-, T2-, T3-) (122/210).
+- Reading: at the literal one-level reading, neither (i) nor (ii) holds in general. L21's "parent-string tile U" must
+  therefore be a C_i boundary-string tile at its own depth, not a one-level Def. 9.3 subtile. The definition needs
+  fixing with L21 before (T7-g) can be a finite check. The tool reports the owners at any level and can be extended
+  to descend to the string tile once U is pinned down.
+
 **Open: P.threes paths and "W_T simple".**
 - P.threes needs, for each edge orbit, a touching pair of pieces whose common path contains both adjacent rho's.
   That holds edge by edge from P1/P2 (the rho's are common vertices of touching triples containing the pair) and the
@@ -1780,7 +1796,7 @@ in P.threes runs along common square edges. Hypotheses P.graph, P.periodic, P.in
 | `annals_pa1_c1.py K`, `annals_pa1_c1_600.log` | (PA_1) at c_i = 1: interior string tiles are unit pieces of C_i, for G1 / G1' / per circle | 1500: slow |
 | `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
 | `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus; P4: rho source for every face orbit (machine-readable) | seconds |
-| `annals_rho.py K`, `annals_rho_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
+| `annals_rho.py K [--down]`, `annals_rho_600.log`, `annals_rho_down_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
