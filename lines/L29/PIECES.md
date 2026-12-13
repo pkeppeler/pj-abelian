@@ -507,6 +507,43 @@ Reading:
 * Next variant [planned]: generated slopes plus their M_A neighbours within one step, which should cover the splits
   at a small fraction of the window's cost.
 
+## 3e. Pattern catalogue from LPS's construction (`gen_catalog.py`, `PREREG_catalog.md`, `results/gen_catalog_*.txt`) [cert]
+
+* Generator: L23's annals_odo.py (Def. 9.3 odometers plus global_check), read-only, with its own checks passing.
+* Comparison: the sandpile Laplacian pattern on Z^2 / Lambda, generated vs the data catalogue's integer function,
+  up to a translation, in one common orientation.
+* Pre-registered success criterion: an exact match for every circle Hessian, in ONE orientation (`PREREG_catalog.md`).
+
+| catalogue | circle Hessians | matched | common orientation | circle cells | unit circles (integer Hessian) | band (2,0,0) | tangency points | other | circle not in enumeration |
+|---|---|---|---|---|---|---|---|---|---|
+| W = 600 | 9 | 9 | identity (or -identity) | 22.6% | 62.1% | 15.3% | 0 | 0 | 0 |
+| W = 7801 (used at 4800), K = 400 | 468 | 468 | identity (or -identity) | 43.23% | 43.97% | 11.70% | 0.956% | 0.110% | 0.032% |
+
+Percentages are shares of all patch cells (W = 7801: 17.78M).
+* **SUCCESS at both catalogues:** every circle Hessian matches exactly, in one common orientation.
+  - Mirror Hessians (b, a, c) are reached through the swap X <-> Y, because annals_odo enumerates one side.
+  - Integer-Hessian pieces (unit circles, band) are exact quadratics and trivially generated.
+* **Generated: 98.90% of patch cells at 7801 (100% at 600).**
+* **Still from data:**
+  - tangency-point Hessians (radius 0, e.g. (1, 1, -7/11), (0, 2, -7/12); 0.956%), whose patterns are not unique (L15);
+  - non-circle "other" Hessians (0.110%, e.g. (5/4, 143/192, -7/16));
+  - 9 circle Hessians absent from annals_odo's enumeration even at K = 400 (0.032%; curvatures 36-102, e.g.
+    (1, 49/48, -7/4), (1/51, 203/102, -22/51)). Their absence is unexplained; the c -> c + k reduction may not reach
+    them, or they may not belong to the band packing that annals_odo builds.
+* Not yet done: running the solver on the generated catalogue (the patterns coincide, so the version sets are the same
+  by the affine-difference argument, but this has not been run).
+
+**Top-wall generation failure explained (`topwall_split.py`, `results/topwall_split_600.txt`) [cert].**
+* L31's top-wall law holds: min_X E(X, 0) = -1/8 on records #17 and #20, and rgen implements it as a minimum over X
+  on Y = 0. So it is neither the law nor its transcription.
+* The cause is the split. No single version satisfies all three conditions rgen imposes:
+  - #17 touches the wall and Y1 #5 (zero saddle), but its saddle with Y0 #7 is 21;
+  - #20 touches the wall and Y0 #7, but its saddle with Y1 #5 is 21;
+  - #21 has zero saddles with both #5 and #7, but does not touch the wall (wall value 21).
+* So the three contacts of the Farey child are carried by different sub-patches, offset by an integer (21) in the
+  constant, and a generator that asks one version for all three conditions finds none.
+* This is the same phenomenon as the missing split versions on the side wall.
+
 ## 4. Answer to the first question, and what extra information is needed
 
 * **Is the minimal solution of the piece system the identity?** Yes exactly when Theorem 3's criterion holds; then the
