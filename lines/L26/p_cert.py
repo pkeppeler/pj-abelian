@@ -88,6 +88,15 @@ def main():
                 if CA[0] <= 1: st["(B) A unit (impossible: a unit owns one square)"] += 1; continue
                 subsA = level1(CA)
                 own = [{i for i, sb in enumerate(subsA) if s in sb[0]} for s in sA]
+                # L24 28bcd18 (B) clause, Ford and Diamond A: x_A is a two-tile point of A's world along v(line, A)
+                # (Ford: the line parent's direction), and not a corner of A
+                ksA = world_dir(CA, gs(x, A[3]))
+                PA = quads[CA].P
+                along = len(ksA) == 1 and PA[ksA[0] // 2][0] == 0
+                corner = sum(1 for s in sqs_at(gs(x, A[3])) if s in quads[CA].sq) == 1
+                st["(B') A %s: two-tile point along v(line, A): %s, corner of A: %s" % (
+                    "Ford" if isford(CA) else "Diamond", along, corner)] += 1
+                if isford(CA) and (not along or corner): fails.append(("B'", q.C, x, CA, ksA))
                 if isford(CA):
                     if own[0] & own[1]:
                         st["(B) A Ford: one-owner at x (not split; the tower continues)"] += 1

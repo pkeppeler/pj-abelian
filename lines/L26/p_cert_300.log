@@ -2,6 +2,8 @@ built 498 circles, 12s
 Omega built: 496 base cases, 336 points, 116 circles, 12s
   (P) checked 50 / 116 circles, 12s
   (P) checked 100 / 116 circles, 12s
+   (B') A Diamond: two-tile point along v(line, A): False, corner of A: False 136
+   (B') A Ford: two-tile point along v(line, A): True, corner of A: False 520
    (B) A Diamond: one-owner (pole, not a tip) 136
    (B) A Ford: one-owner at x (not split; the tower continues) 104
    (B) A Ford: split at x, same-sign 416
