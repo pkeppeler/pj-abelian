@@ -25,6 +25,12 @@ Extras requested:
   * c4 = 0 centre towers: for every generic C0 with c4 = 0, the centre x has k = 2. With A either of the two subtiles
     owning two squares, the same data (x_A, k), and whether (x_A, k) is in Omega(C_A), are tested along with (P)'s
     step.
+Additions (orchestrator, after L24's LAP 10.4, 4e06acc):
+  * (B) base at every T0 junction, every kind of A: generic -> unique k (so (x, k) in Omega(C_A)); Ford -> x is a
+    same-sign seam end of A; Diamond -> x is a pole (one-owner), not a tip;
+  * the closure (ii) for generic C_i is reported in bands c_i <= K/4, K/2, 3K/4, K. "NOT in Omega" is a FAILURE only for
+    c_i <= K/2. Above that it is reported as out of Omega-range, since Omega(C_i) is then built from few C0;
+  * centres: A's kind breakdown.
 Usage: python3 p_cert.py K     (needs lines/L21, lines/L24, lines/L27 next to lines/L26)
 """
 import sys, os, time
@@ -59,7 +65,7 @@ def main():
     isgen = lambda C: C[0] > 1 and not fd.get(C, False)
     isford = lambda C: C[0] > 1 and fd.get(C, False) and any(p[0] == 0 for p in quads[C].P)
     # ---- Omega ----
-    base = []; centres = []
+    base = []; centres = []; fordone = []
     for n_, q in enumerate(sorted(quads.values(), key=lambda q: q.C[0])):
         if fd[q.C]: continue
         subs = level1(q.C)
@@ -77,11 +83,31 @@ def main():
                     centres.append((q.C, x, subs[Ai], [s for s in sq4 if owners[s][0] == Ai]))
             if nid != 3: continue
             Ai = [i for i in set(ids) if ids.count(i) == 2][0]; A = subs[Ai]
-            if not isgen(A[2]): continue
+            if not isgen(A[2]):
+                CA = A[2]; sA = [gs(s, A[3]) for s in sq4 if owners[s][0] == Ai]
+                if CA[0] <= 1: st["(B) A unit (impossible: a unit owns one square)"] += 1; continue
+                subsA = level1(CA)
+                own = [{i for i, sb in enumerate(subsA) if s in sb[0]} for s in sA]
+                if isford(CA):
+                    if own[0] & own[1]:
+                        st["(B) A Ford: one-owner at x (not split; the tower continues)"] += 1
+                        fordone.append((CA, sA, subsA[list(own[0] & own[1])[0]]))
+                    else:
+                        sg = {subsA[list(own[0])[0]][1][1], subsA[list(own[1])[0]][1][1]}
+                        ok = len(sg) == 1
+                        st["(B) A Ford: split at x, %s-sign%s" % ("same" if ok else "opposite", "" if ok else " (FAIL)")] += 1
+                        if not ok: fails.append(("B", q.C, x, CA, "opposite"))
+                else:
+                    ok = bool(own[0] & own[1])
+                    st["(B) A Diamond: %s" % ("one-owner (pole, not a tip)" if ok else "split (a tip: FAIL)")] += 1
+                    if ok: fordone.append((CA, sA, subsA[list(own[0] & own[1])[0]]))
+                    if not ok: fails.append(("B", q.C, x, CA, "tip"))
+                continue
             xA = gs(x, A[3])
             ks = world_dir(A[2], xA)
             if len(ks) != 1:
-                st["(W2) FAILURE: k not unique"] += 1; fails.append(("W2", q.C, x, A[2], ks)); continue
+                st["(B) A generic: k NOT unique ((W2) FAIL)"] += 1; fails.append(("W2", q.C, x, A[2], ks)); continue
+            st["(B) A generic: k unique, (x_A, k) in Omega(C_A) by definition"] += 1
             base.append((A[2], xA, ks[0], tuple(sorted(gs(s, A[3]) for s in sq4 if owners[s][0] == Ai))))
     Omega = defaultdict(set)
     for (C, xA, k, sqA) in base: Omega[C].add((xA, k, sqA))
@@ -105,8 +131,13 @@ def main():
             two = all(s in qU.sq for s in sU) and sum(1 for s in sqs_at(xU) if s in qU.sq) == 2
             ks = world_dir(Ci, xU)
             if not two or len(ks) != 1: return "generic: NOT a two-square two-tile point (FAIL)", None
-            if Ci not in Ok: return "generic: out of Omega-range", None
-            return ("generic: in Omega(C_i)" if (xU, ks[0]) in Ok[Ci] else "generic: NOT in Omega(C_i) (FAIL)"), None
+            frac = Ci[0] / K
+            band = "c_i <= K/4" if frac <= 0.25 else ("c_i <= K/2" if frac <= 0.5 else ("c_i <= 3K/4" if frac <= 0.75 else "c_i <= K"))
+            if Ci not in Ok or (xU, ks[0]) not in Ok[Ci]:
+                # not in Omega(C_i): a failure only well inside the range (c_i <= K/2); otherwise out of Omega-range
+                if frac <= 0.5: return "generic: NOT in Omega(C_i), %s (FAIL)" % band, None
+                return "generic: not in Omega(C_i), %s (out of Omega-range)" % band, None
+            return "generic: in Omega(C_i), %s" % band, None
         subs = level1(Ci)
         own = [{i for i, sb in enumerate(subs) if s in sb[0]} for s in sU]
         if isford(Ci):
@@ -140,6 +171,11 @@ def main():
         if not com: return "Diamond V: split"
         return "Diamond V -> " + diamond_continue(CV, xV, sV, subs[list(com)[0]], depth + 1)
 
+    for (CA, sA, V) in fordone:
+        # x_A is recovered from the squares: the common corner of the two squares
+        xA = sorted(set(verts_of(set(sA[:1]))) & set(verts_of(set(sA[1:]))))
+        xA = [v for v in xA if all(v in verts_of({s}) for s in sA)][0]
+        st["(B) %s one-owner continuation: " % ("Ford" if isford(CA) else "Diamond") + diamond_continue(CA, xA, sA, V)] += 1
     done = 0
     for C in sorted(Omega, key=lambda C: C[0]):
         for (x, k, sqA) in sorted(Omega[C]):
@@ -153,6 +189,7 @@ def main():
     # ---- centres ----
     for (C0, x, A, sqs) in centres:
         CA = A[2]
+        st["centre: A kind = %s" % ("generic" if isgen(CA) else ("Ford" if isford(CA) else ("unit" if CA[0] <= 1 else "Diamond")))] += 1
         if not isgen(CA):
             kind_ = "Ford" if isford(CA) else "Diamond/unit"
             st["centre: A not generic (%s)" % kind_] += 1
