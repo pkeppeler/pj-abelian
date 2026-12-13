@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:47Z (L23 b2c13ab = M52; L21 82e33e3, 59d7eb7; P1 64489e8; merged 1f0339a)
+
+- **L23 M52, the Diamond-entry knock-on.**
+  - L27's dgg_chain "overlap-adjacent" flag reimplements the retracted M48 test, which lacks the offset-in-L_Q condition.
+  - Against the corrected annals_r2 flag, 348 of 4584 faces at c <= 600 disagree, all with L27 = True.
+  - Adding the L_Q condition to a scratch copy (output committed as annals_r2_dggchain_fixed_1500.log): all 672 Dgg chains to 1500 use only canonical-proved rows (T5 and odd-s T4), with none overlap-adjacent.
+  - So Dgg is reducible to Prop. A + input (a) plus the one [cert] hypothesis "x not on Q4^- of a T1+-placed Z". L27 is applying the fix and writing the transfer.
+- **L21 R16 fixes (82e33e3).**
+  - c4z3 and c4z_derive exit 1 on FAIL.
+  - JC 2.42 gains a note.
+  - STORED is [proved] for every q >= 3.
+  - The c4 > 0 "not finitely many" step is now [proved].
+  - Status: c4 = 0 is [proved given 11.16 FE (R19) + size-2 base].
+- **L21 weak-(R2) bridge cert (59d7eb7, JC 2.45): FAILS as proposed.**
+  - The (S1) square partition agrees 3400/3400.
+  - The circle labels differ by a fixed 8-table, one per face family and s in {0, 2}; for the two-square member they differ in 1164/3400 rows, 1062 of the 3092 K'-OK.
+  - Agreement is local only: the largest agreeing box has r <= 7.
+  - The weak form therefore does not give JC the circle C_U it needs.
+  - Proposed repair: a local corner lemma, that the 2x2 ownership pattern at rho_f depends only on face type. L21 owns it and is first checking whether L23's P4 already covers it.
+- **P1 64489e8.** Row 29 now follows M51, marked as not yet refereed. ISSUES I6 flags row 29 as volatile.
+- **Orchestrator reruns.**
+  - Earlier batch: ddg_z3/dgg_w3 and the L24 runs are still going.
+  - This batch: annals_r2_l27agree 600, r2_bridge 300/600, c4z3 and c4z_derive are running from a clean copy.
+
 ## 2026-12-13 21:45Z (L23 2361ec0 = M51, merged 9771edd): RETRACTION of the 348 "overlap-adjacent" (R2) rows
 
 - L23 retracts the 348 "overlap-adjacent" rows reported in M48. They came from a classifier bug: the T1+-placement test did not require the offset (mu - w) to lie in L_Q. This is not a mathematical finding.
