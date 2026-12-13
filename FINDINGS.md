@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:47Z (L8 efcb133, CI 49122033668 green; L9 cd9d18a; both merged)
+
+**PROOF.md now states the main theorem in two halves** (L9 cd9d18a):
+- **Upper half, complete on the trust base:** h_inf <= h, so limsup H_switch/W <= 2h. From C1(a) it uses only (a1), existence.
+- **Lower half, conditional:** if (a2) holds for every circle of the band packing, then h_inf >= h, and H_switch/W -> 2h.
+  - The gap is named, with its sources: L13 ad774f6, and referee 4 293d115/9ef9116.
+  - The certified range is stated: Ford q <= 64; gasket curvature <= 150.
+  - Monotone-limit form: (a2) along any exhausting family suffices.
+  - Fallback: h_L ~ 0.6708; the inequality is rigorous, the value numerical.
+- (a2) is removed from the trust base in sec. 0.1. Sec. 6 now lists an open input. Referee 5 is marked pending throughout.
+
+**Orchestrator rerun:** referee 4's independent Ford reimplementation (annals_ford_check.py 40) from a clean archive: exit 0 in 25 s. Output matches the committed log, including the mechanical check of all five Claim hypotheses for the q = 3 set.
+
+**L8 M2 + M3 (verified checker in use).**
+- M2: the 19 band-0 Y-side strict leaves, each proved by one `decide +kernel` plus `checkBox_sound`. Kernel time is 0.21-0.85 s per leaf, against about 25 s of CPU per leaf with `ring`.
+- M3: one Y-side test proved end to end through the checker, `gLmb0_geom`: orient(S(b), S(a), gLmb) > 0 on band 0.
+  - It chains three pieces: reified mirrors with eval lemmas, point lemmas tying the Lean objects to ystrict_proof.py's homogeneous forms, and a normalised polynomial identity.
+  - Cost: 20 s per file, versus about 3 min with `ring`.
+- Independent CI is green and the axiom check is unchanged.
+
 ## 2026-12-13 14:45Z (R4 addendum 293d115 + 9ef9116, L18 final 4cf8ea6 + eca7420, L9 route B ea932f9; all merged)
 
 **The Annals gap is independently confirmed.**
