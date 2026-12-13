@@ -1,10 +1,11 @@
----
-title: "The sandpile identity on a rectangle switches from a pillar to a band at aspect ratio 1.3627941399..."
-status: "DRAFT (line P1). Not submitted, not posted, not reviewed by any human. See Appendix B."
-date: 2026-12-13
----
 
 # The sandpile identity on a rectangle switches from a pillar to a band at aspect ratio 1.3627941399...
+
+> **Disclaimer.** Hobby project by a non-mathematician. Nearly all the work, including every 'referee' check, was done by Claude (AI) sessions. Nothing here has been reviewed by a human expert.
+
+*Notation: displayed formulas are LaTeX; inline formulas are in ASCII (tau, beta, lambda, mu for the Greek
+letters, Lap for the discrete Laplacian, <= for less or equal, int for an integral). Converting the inline formulas is
+a pending editorial task.*
 
 *Draft. Written by a Claude session from the repository's notes. Every status label below is taken from the
 repository's line notes and referee reports; where those disagree, the weaker claim is used and the conflict is
@@ -16,7 +17,7 @@ On a W x H rectangle of Z^2 with a sink around its boundary, the identity elemen
 block of 2s at its centre. As the rectangle is made taller, the block narrows into a vertical pillar, vanishes, and
 reappears as a full-width band. We give a closed form for the aspect ratio at which the band first appears:
 
-    2h = (tau^2 + 2 tau - 1)/(tau^2 + 1) = 1.3627941399...,
+$$2h=\frac{\tau^2+2\tau-1}{\tau^2+1}=1.3627941399\ldots,$$
 
 the real root of 13x^3 + 23x^2 - 21x - 47, where tau = 1.7148059167... is the real root of 2t^3 - t^2 - 3t - 2.
 We prove in Lean, with no hypotheses, that for every width the band first appears at height exactly 2c(W) + 3, where
@@ -74,13 +75,14 @@ first appears.
 - Melchionna [Mel22] treated the identity on ellipses in the same framework.
 
 A search of the 54 arXiv papers citing [LPS-Ann] found no statement of the switch ratio, its cubic, or the cap
-constant.
+constant. Since [Mar97] and [LBR02] were not available to us, the claim is only that we did not find it in what we
+read.
 
 ### 1.3 Results
 
 Let tau = 1.7148059167... be the real root of 2t^3 - t^2 - 3t - 2, and
 
-    h = (tau^2 + 2 tau - 1)/(2(1 + tau^2)) = 0.6813970699...,    2h = 1.3627941399...,
+$$h=\frac{\tau^2+2\tau-1}{2(1+\tau^2)}=0.6813970699\ldots,\qquad 2h=1.3627941399\ldots,$$
 
 so 2h is the real root of 13x^3 + 23x^2 - 21x - 47. Our results, with their status (Section 2 has the precise
 statements):
@@ -131,7 +133,7 @@ cited proofs that do not seem to work as written; Appendix B describes how the w
 Let G = {1, ..., W} x {1, ..., H}. For f : Z^2 -> Z write Lap f(p) = sum over the four neighbours q of p of
 (f(q) - f(p)). Let
 
-    U* = the least integer function with U* = 0 off G and Lap U* <= 3 on G.
+$$U^*=\text{the least integer function with } U^*=0 \text{ off } G \text{ and } \Delta U^*\le 3 \text{ on } G.$$
 
 It exists because the admissible set is nonempty (the zero function), bounded below, and closed under pointwise
 minimum. Then e = Lap U* restricted to G is the identity of the sandpile group of G (Theorem 4.1 below; Lean
@@ -141,7 +143,7 @@ and bottom rows.
 **The half-strip problem.** Let v_inf be the least integer function v >= 0 on {1, ..., W} x {1, 2, ...} with
 Lap v <= 1 there, with v(x, 0) = x(W + 1 - x) on row 0 and v = 0 on the columns x = 0 and x = W + 1. Let
 
-    c(W) = the index of the last nonzero row of v_inf.
+$$c(W)=\text{the index of the last nonzero row of } v_\infty.$$
 
 (Lean `capC`, `vinf`, `HalfAdm` in `lines/L8/SandpileL8/Switch.lean`.) The caps of the identity have c(W) + 1 rows
 once the band exists (Theorem 4.1).
@@ -169,8 +171,7 @@ Together, (A1) and (A2) are the two halves of [LPS-Ann, Thm 1.2] (stated as Thm 
 
 Let tau = 1.7148059167... be the real root of 2t^3 - t^2 - 3t - 2 and
 
-    beta = (1 + 2 tau - tau^2)/(2(1 + tau^2)) = 0.1889392312...,
-    h    = (tau^2 + 2 tau - 1)/(2(1 + tau^2)) = 0.6813970699....
+$$\beta=\frac{1+2\tau-\tau^2}{2(1+\tau^2)}=0.1889392312\ldots,\qquad h=\frac{\tau^2+2\tau-1}{2(1+\tau^2)}=0.6813970699\ldots$$
 
 Then h^2 + beta^2 = 1/2, and 2h = 1.3627941399... is the real root of 13x^3 + 23x^2 - 21x - 47 (Lean `ratio_cubic`,
 `h_sq_add_beta_sq`).
@@ -193,7 +194,7 @@ topological assembly of Section 4.4 (Lemma G). Then:
 1. (A1) implies h_inf <= h, that is, lim H_switch(W)/W <= 2h.
 2. (A1) and (A2) together imply h_inf = h, that is,
 
-        lim_{W -> inf} H_switch(W)/W = 2h = 1.3627941399...,      lim c(W)/W = h.
+$$\lim_{W\to\infty}\frac{H_{\rm switch}(W)}{W}=2h=1.3627941399\ldots,\qquad \lim_{W\to\infty}\frac{c(W)}{W}=h.$$
 
 Theorem 3.2 is the statement that the switch happens at the closed form. Everything that is not unconditional in it is
 named: the trust base (cited results, certificates, topology) and the hypotheses (A1), (A2).
@@ -270,4 +271,690 @@ re-proving; **[open]**; **[measured]** numerical only. "Ref." names the Claude r
 What would make Theorem 3.2 unconditional, given the trust base: proofs of rows 27-31 for all curvatures, the re-proof
 of rows 32-33, and then (A1), (A2) follow from rows 21-26.
 
-SECTIONS_PLACEHOLDER
+---
+
+## 3. Derivation of the closed form
+
+This section explains where the number comes from. It is a derivation under explicit structural hypotheses, which
+are suggested by the data and are **not proved**. The proof in Section 4 does not use them: it defines a candidate
+potential by the closed form and verifies directly that it is the scaling limit. We keep the derivation because it is
+how the constant was found, and because every algebraic step of it is machine-checked.
+
+Throughout, L = W + 1, coordinates are xi = x/L from the left wall and eta = y/L down from the top wall, and u is the
+scaling limit of U*/L^2 (Section 4.2). We work in the top-left quadrant of the upper cap. A *piece* is a quadratic
+(1/2) z.A z + g.z + r on an open patch; its Hessian triple is (a, b, c) = (u_xixi, u_etaeta, u_xieta). We write
+H(c) = [[1, c], [c, 1]] and J = [[0, 1], [1, 0]].
+
+### 3.1 The potential and its patches
+
+On the finite grid, U* is piecewise "quadratic" in the sense that on large regions its second differences are
+constant or periodic. Two patches with the same sand can have different potentials: the central square and the pillar
+are (1, 1, 0), the band is (2, 0, 0), where U* = B(x) = x(x - W - 1) exactly. The 3-regions carry (2, 1, n),
+(1, 2, n) for integers n, and many more. [measured]
+
+### 3.2 Apollonian patches
+
+Map (a, b, c) to the circle with centre (a - b, 2c) and radius a + b - 2. The theorem of Levine, Pegden and Smart
+[LPS-GAFA, Thm 1.2; proved in LPS-Ann] states that the maximal integer-superharmonic Hessians are exactly the circles
+of the Apollonian band packing between the lines x = -2 and x = 2, so that the closure of the set Gamma of admissible
+Hessians is the union of the downward cones below those circles. (Its two halves are (A1) and (A2) of Section 2.2;
+Appendix A discusses their proofs.) In the identity, the patches land on circles of this packing: on the
+4800 x 7200 identity, 79.0% of cells in flat patches land exactly on a packing circle, and another 20.5% are off by
+one seam crossing the averaging window [measured]. The regions of 2s are radius-zero circles, points where a unit
+circle meets a wall of the packing: the pillar is (0, 0), the band is (2, 0). At the switch, the centre's crease jumps
+from one tangency point of the unit circle at (1, 0) to the other.
+
+The relevant pieces near the top-left corner are two Ford families. For a rational c = p/k <= 0,
+
+$$D^2P_c=H(c)+\frac{e_1e_1^{T}}{k^2},\qquad D^2Y_c=H(c)+\frac{e_2e_2^{T}}{k^2},$$
+
+the Ford circles tangent to the line x = 0 at (0, 2c) from the right and from the left. For k = 1 these are the unit
+pieces P_n = (2, 1, n) along the side wall and Y_n = (1, 2, n) along the top wall. The lines x = 0, x = 2 and x = -2
+of the packing correspond to the seam, the left wall and the top wall.
+
+**Lemma 3.1 (no oblique creases) [proved given the scaling limit and LPS; `lines/L7/derivation.md` Lemma 1].**
+If u = min(Q1, Q2) near a point with distinct gradients, the crease direction is a coordinate direction and both pieces
+have a = 2 (crease along e1) or b = 2 (along e2). Convex creases and cone points do not occur. Hence Ford pieces with
+k >= 2 meet in a C^1 way, and contact implies agreement to first order (Lemma 2 there).
+
+### 3.3 Hypotheses of the derivation
+
+`lines/L7/derivation.md` secs. 2-3 isolates five statements. We list them with their status.
+
+- **S0 (scaling limit).** U*/L^2 converges uniformly to the viscosity solution of D^2 u in dGamma, u = 0 on the
+  boundary. Now **proved** (Section 4.2), modulo CIL.
+- **S1 (pieces).** For every rational c <= 0 there are open patches with u = P_c and u = Y_c. [measured: exact on all
+  fitted cells for unit pieces, 19 widths; Ford pieces fitted to q = 12 at W = 7200]
+- **S2 (contact graph = tangency graph).** Patches meet exactly when their circles are tangent: P_c with Y_c; P_a with
+  P_b and Y_a with Y_b for Farey neighbours; P_n with the left wall and Y_n with the top wall. [measured; not proved.
+  The nearest theorem is LPS's Corollary 1.4 in the interior of an acute triangle; here one side is degenerate.]
+- **S3 (seam regularity and localisation).** [measured; 8 thin Farey intervals at W = 7200 are off, believed fit noise]
+- **S4 (centre).** The c = 0 pieces form one symmetric patch each. [measured to 1e-10]
+- **S5 (branch selection).** Each Farey interval satisfies the X law and the mirrored Y law separately. [numerical:
+  without it the coupled system has second roots at 145 of 8191 nodes, which move lambda by 4.7e-9]
+
+### 3.4 The seam and the Ford formula
+
+Define the seam S(c) as the critical point of P_c - Y_c.
+
+**Lemma 3.2 [proved given S2(a); `lines/L7/derivation.md` Lemma 3].** P_c and Y_c agree to first order somewhere iff
+there is a quadratic q_c with Hessian H(c) such that
+
+$$P_c=q_c+\frac{(\xi-S_\xi(c))^2}{2k^2},\qquad Y_c=q_c+\frac{(\eta-S_\eta(c))^2}{2k^2}.$$
+
+So every Ford piece is determined by the seam point S(c) and one quadratic q_c touching u to first order at S(c).
+
+### 3.5 Farey laws and the envelope
+
+Write q_c = (1/2) z.H(c).z + w(c).z + rho(c). For Farey neighbours a < b with denominators k_a, k_b put
+D = b - a = 1/(k_a k_b), m = J(w_a - w_b)/D and C = (rho_b - rho_a)/D - m_xi m_eta.
+
+**Lemma 3.3 (Farey law) [proved given S2(b); Lean `farey_gap`].** The first-order gap between P_a and P_b vanishes iff
+
+$$k_b^2\,(m_\xi-S_\xi(a))^2-k_a^2\,(m_\xi-S_\xi(b))^2=2k_ak_b\,C,$$
+
+and likewise in eta for Y_a, Y_b. (An earlier hand version had the opposite overall sign; it was found by the Lean
+formalisation and is immaterial, since only gap = 0 is used.)
+
+**Lemma 3.4 (envelope) [derived given S2, S3].** Under localisation, the additive quantities D m and
+D(m_xi m_eta + C) become Riemann sums, and in the limit
+
+$$w(c)=-J\int_{-\infty}^{c}S,\qquad \rho(c)=\int_{-\infty}^{c}S_\xi\,S_\eta,$$
+
+that is, d grad u(S) = H(c) dS along the seam. Only int S and int S_xi S_eta enter.
+
+**Lemma 3.5 (wall law) [derived given S2(c)].** P_n reaches the left wall with u = 0 and C^1 contact iff
+
+$$\int_{-\infty}^{n}S_\xi S_\eta=\tfrac12\Big(\Big(\int_{-\infty}^{n}S_\xi\Big)^2-S_\xi(n)^2\Big),$$
+
+and the same with eta for Y_n and the top wall. At c = 0, P_0 = xi(xi - 1) + (1/2)(eta - h)^2 with h = int S_xi(0),
+so h is the cap height, and the wall law at 0 reads h^2 + beta^2 = 1/2 with beta = S_eta(0).
+
+**Lemma 3.6 (centre) [derived given S4].** Mirror symmetry of P_0 and Y_0 gives S_xi(0) = 1/2 and int S_eta(0) = 1/2.
+
+### 3.6 The modes separate, and one number survives
+
+Rotate: X = S_xi + S_eta, Y = S_xi - S_eta. The two per-coordinate Farey laws are equivalent to a cross law
+k_b^2 dX_a dY_a = k_a^2 dX_b dY_b and a sum law (`lines/L7/derivation.md` Lemma 9). Under S5 each mode obeys its own
+law. On a Farey interval with r = k_b/k_a, the X profile is fixed by one shape number t >= 1 (the ratio of the mean of
+X to its endpoint increment, normalised); the normalised family is theta_X = t/(t + r),
+v_X = r(t^2 - 1)/(2(t + r)^2).
+
+**Proposition 3.7 (node map) [proved given the laws; Lean `node_equation`, `tree_unique`; contraction constant
+0.1998 in `lines/L3c/prove_unique.py`, 3/8 per variable in Lean].** If both children of a Farey interval carry shapes
+t_L, t_R and the parent law holds, then the parent's shape is
+
+$$t=F(t_L,t_R),\qquad F(a,b)=\frac{5ab+2a+2b+2}{2ab+2a+2b+1},$$
+
+independent of r. F is a contraction on [1, inf)^2, so every infinite Farey tree has the same constant shape, the
+fixed point of F(t, t) = t:
+
+$$2\tau^3-\tau^2-3\tau-2=0,\qquad \tau=1.714805916733986\ldots$$
+
+With constant tau, mediant additivity fixes the split ratio
+sigma_X(r) = tau^2 (r + tau + 1)/((r + tau)(tau^2 + tau + 1)), and the second-moment residual is proportional to
+2 tau^3 - tau^2 - 3 tau - 2 for every r, so it vanishes exactly.
+
+### 3.7 The corner ratio
+
+**Proposition 3.8 [proved given the laws; Lean `wall_recursion`, `wall_unique`, `levels_eq_lam`].** Subtracting
+consecutive wall laws gives the level recursion ell_{n-1} = psi(ell_n) with
+
+$$\psi(l)=\frac{3\tau+2}{7\tau+3-(2\tau-1)\,l},$$
+
+a Mobius contraction of [0, 1]. Its fixed point is
+
+$$\lambda=\frac{\tau^2}{\tau^2+\tau+1}=0.5199592250\ldots,\quad\text{the real root of } 7l^3-10l^2+11l-4,$$
+
+so X(c - 1) = lambda X(c) at every level, and int X = tau X at every integer. The cross wall law then gives
+tau int Y = Y, so the antisymmetric mode decays by mu = 1/(tau^2 + tau + 1) = 0.1768232388 per level (under S5;
+Lean `mu_of_cross`). The corner is self-similar: u -> lambda^{-2} u(lambda z) - xi eta maps corner solutions to corner
+solutions.
+
+### 3.8 Centre closure and the cubic
+
+**Theorem 3.9 (centre closure) [Lean `centre_closure`, `switch_ratio_of_walls`, `switch_ratio_of_seam`].**
+The centre conditions S_xi(0) = 1/2 and int S_eta(0) = 1/2, together with int X = tau X(0) and tau int Y = Y(0), give
+X(0) + Y(0) = 1 and (tau X(0) - Y(0)/tau)/2 = 1/2, hence
+
+$$\beta=\frac{1+2\tau-\tau^2}{2(1+\tau^2)}=0.1889392312\ldots\ \ (\text{root of } 104x^3+60x^2+22x-7),\qquad h=\frac{\tau^2+2\tau-1}{2(1+\tau^2)}=0.6813970699\ldots,$$
+
+h^2 + beta^2 = 1/2 identically in tau, and 2h = 1.3627941399 is the real root of 13x^3 + 23x^2 - 21x - 47.
+X(0) = (tau + 1)/(tau^2 + 1).
+
+### 3.9 The seam in closed form
+
+On a Farey interval inside [-n-1, -n] reached from the unit interval by l left and r right Stern-Brocot steps,
+
+$$dX=X(0)\,\lambda^n(1-\lambda)\,\lambda^{l}\mu^{r}\,\frac{k_b+\tau k_a}{\tau+1},$$
+
+and dY is the mirror image with lambda and mu exchanged [checked on 24,573 intervals to 43 digits]. Each coordinate
+of the seam is the arclength of a convex de Rham curve (line L12, `FINDINGS.md` 2026-12-12 21:46Z). LPS's Apollonian curves appear to be the symmetric
+member of the same family: we checked that their recursive construction is de Rham's trisection (corner-cutting)
+scheme [deR47], which comes with an explicit parametrisation through Stern's sequence and Minkowski's question-mark
+function. If so, the explicit description that [LPS-GAFA] asked for is essentially in [deR47], and the contribution
+here is only the identification; whether it counts as the closed form they asked for is for them to judge. The
+regularity facts we use about such curves (for instance curvature zero almost everywhere) are de Rham's [deR59].
+
+### 3.10 The square regime
+
+The same tau governs the square and pillar regime (`lines/L7/derivation.md` sec. 7; derived, not a theorem). If the
+pillar is the piece (1, 1, 0) with neighbours pinned at the wall midpoints, the same seam family with the centre
+condition replaced by fixed integrals gives, for aspect ratio rho <= 2h:
+
+- central square side (rho = 1): (1 - 1/tau) W = 0.4168436 W;
+- pillar width slope -(1 + tau^2)/(2 tau) = -1.1489811, height slope 1 + (tau^2 - 1)/(2 tau) = +1.5658248;
+- the pillar dies at rho = (tau^2 + 2 tau - 1)/(tau^2 + 1) = 2h, for every tau, because
+  2(1 + tau^2)^2 = (1 + 2 tau - tau^2)^2 + (tau^2 + 2 tau - 1)^2.
+
+So the pillar dies exactly where the band is born, and the transition is continuous in the continuum.
+---
+
+## 4. From grids to the number: the proof
+
+The proof has four steps (A-D). Step A is exact and discrete; Steps B and C pass to the limit; Step D identifies the
+limit. Section 3's hypotheses S1-S5 are not used: the candidate potential u* is *defined* from the closed form, and
+Step D checks directly that it solves the limit problem.
+
+### 4.1 Step A: the switch height is 2c(W) + 3 [Lean]
+
+**Theorem 4.1 [Lean: `band_of_twos_iff`, `switch_iff`, `sum_formula`, `band_row_iff`, `e_values`, `cap_lt_sqrt2`,
+files `Switch.lean`, `Burning.lean`, `Identity.lean` in `lines/L8/SandpileL8/`].** For all W, H >= 1:
+
+1. some row has U* = B iff H >= 2c(W) + 2;
+2. if H >= 2c(W) + 2 then U*(x, y) = B(x) + v_inf(x, y) + v_inf(x, H + 1 - y), so the rows with U* = B are exactly
+   c + 1, ..., H - c and the caps do not depend on H;
+3. in that case e = 2 on rows c + 2, ..., H - c - 1, while row c + 1 has e = 2 + v_inf(x, c) in {2, 3}, with at least
+   one 3;
+4. a row y with U*(., y) = B and e(., y) = 2 exists iff H >= 2c(W) + 3;
+5. c(W) < (W + 1)/sqrt 2 + 1.
+
+The Lean development also proves that e = Lap U* is the identity (`sandpile_identity`: stable, equivalent to 0,
+passes Dhar's burning test, and is the unique such configuration of the form Lap V), the burning-test
+characterisation from least action (`least_action`, `burns_iff_odometer_one`), and Le Borgne and Rossin's bound
+U* >= B (`Ustar_ge_B`). There are no hypotheses. The hand proof is in `lines/L9/NOTES.md` sec. 1.
+
+The key fact behind (2) is an exact decoupling: once a row of U* equals B, the two caps are independent half-strip
+problems. Item (3) says that at H = 2c + 2 the middle rows equal B but still contain a 3, which is why the band of 2s
+needs one more row.
+
+**Corollary 4.2.** H_switch(W) = 2c(W) + 3 for every W, the band appears monotonically in H, and the switch ratio
+equals 2 lim c(W)/W whenever that limit exists.
+
+Two remarks on scope. The theorem characterises rows that equal the band potential and consist of 2s; at tiny
+widths (W = 2, 4) an all-2 row can also occur inside a cap, which is why the band is defined through U* = B. That no
+such stray rows occur at larger W is checked (all W <= 60 and eight larger widths), not proved. And the Lean notion of
+recurrence is Dhar's burning test; its equivalence with Markov-chain recurrence is textbook but not formalised.
+
+So the switch, a property of a two-parameter family of grids, is read off from one number per width. This is what
+makes exact large-W data possible (Section 5).
+
+### 4.2 Step B: convergence [proved here, given CIL; refereed twice]
+
+Let Omega = (0, 1) x (0, rho), n = W + 1, and u_n(z) = n^{-2} U*(round(n z)). Let Gamma_3 be the set of symmetric
+matrices A for which some integer function w on Z^2 has Lap w <= 3 and w >= x.Ax/2 - o(|x|^2).
+
+**Theorem 4.3 (T1; `lines/L9/NOTES.md` 2.1-2.6).** u_n converges uniformly on the closure of Omega to the unique
+viscosity solution u of D^2 u in dGamma_3 in Omega, u = 0 on dOmega.
+
+The proof uses half-relaxed limits. The supersolution property of the lower limit uses a compactness-through-
+integrality lemma (local integer witnesses on growing balls give a global witness). The subsolution property of the
+upper limit uses the competitor min(U, witness + rounded slope), where the slope mismatch costs O(n) against an
+O(n^2) gain. Comparison is by a strict-supersolution perturbation and doubling of variables, citing CIL Lemma 3.1 and
+Theorem 3.2 [cited]. Status: written, refereed by a referee session and by referee 2; the orchestrator read it line
+by line.
+
+We note that Pegden and Smart [PS13] prove convergence for the related problem with cutoff 2 and zero data; the
+identity has cutoff 3 and needs its own argument, which is Theorem 4.3.
+
+### 4.3 Step C: cap convergence [proved here, given Step B]
+
+**Theorem 4.4 (T3; `lines/L9/NOTES.md` 3.0-3.2).** With rho = 3/2, c(W)/W -> h_inf := sup{eta : vbar(., eta) is not
+identically 0}, where vbar = u - xi(xi - 1) on the half strip. Combined with Corollary 4.2, H_switch(W)/W -> 2 h_inf.
+
+The limsup half uses a barrier lemma: if max_x v_inf(x, y_0) <= k(k + 1)/2 then v_inf vanishes on rows y_0 + k and
+below. This is sharp to one row at W = 50..600 [measured].
+
+Steps B and C say the switch ratio exists. They do not say what it is.
+
+### 4.4 Step D: identification
+
+**The candidate.** L10 (`lines/L10/NOTES.md` secs. 1-3, 6) defines u* on the quadrant [0, 1/2] x [0, 3/4] from the
+closed form: the seam S(c) is defined by the mediant rule with constant tau and the split ratios sX, sY of
+Section 3.6, seeded at the integers by X(-n) = X(0) lambda^n, Y(-n) = Y(0) mu^n; the Ford families P_c, Y_c are
+defined from S by the formulas of Lemma 3.2 and the envelope; the wall families are explicit and linear
+(`lines/L10/NOTES.md` Thm 3); the acute gaps between Farey triples are filled by LPS's construction; and P_0, Y_0 and
+the band complete the picture. By construction the cap height of u* is the closed form h (Lean:
+`switch_ratio_of_construction`, `IX0_eq`, `IY0_eq`; the unit-interval moments are taken as the construction's
+definitions, see ISSUES A3).
+
+**Seam regularity [proved here; `lines/L10/NOTES.md` Thm 1].** For the constructed seam, X and Y extend from Farey
+points to continuous strictly increasing functions, Holder with exponent at least 0.20, and the seam is the graph
+eta = f(xi) of a strictly 1-Lipschitz function on [0, 1/2] with f(0) = 0, f(1/2) = beta. The constant 1 is sharp.
+
+**Theorem 4.5 (identification criterion, Theorem I; `lines/L9/PROOF.md` sec. 4.1) [proved, modulo C1-C3].** Suppose
+u*, reflected to the rectangle, has a decomposition into disjoint open pieces D_j on which it is quadratic, plus a
+null set N', with:
+
+- P1: continuity on the closed rectangle, with value 0 on the boundary;
+- P2: u* in C^1 of the open quadrant, with d_xi u* = 0 on xi = 1/2;
+- P3: every Hessian on dGamma_3 (or D_j is an LPS-filled gap region);
+- P4: Hessians bounded on compact subsets;
+- P5: N' meets each compact set inside countably many rectifiable curves;
+- P6: u* = b on h <= eta <= 3/4 and u* > b at points arbitrarily close to eta = h from above.
+
+Then u* = u, hence h_inf = h.
+
+The chain is: P5 and Eilenberg's inequality [C3] give that almost every line meets N' countably often; with P2 and P4
+this makes Du* locally Lipschitz (Lemma R); reflections keep C^{1,1} (Lemma S); with P3, u* is C^{1,1} with Hessian in
+dGamma_3 almost everywhere, hence a viscosity solution (Theorem V, using LPS Prop. 2.8 [C1(c)] or a direct proof via
+Jensen's lemma); uniqueness is Step B.
+
+**Verification of P1-P6.** `lines/L9/PROOF.md` sec. 4.2 is a ledger of about 40 rows. In summary:
+
+| Ingredient | Status |
+|---|---|
+| Centre closure D0: h of the construction is the closed form | [Lean] |
+| C^1 at every Farey contact and wall contact (gap = 0) | [proved here] (exact algebra) |
+| Acute Farey contact triangles: universal shape, angles 53-67 degrees | [proved here] (`lines/L10/NOTES.md` Thm 2, 3) |
+| Lambda_Y != 0 (an exact invariant of the Farey tree) | [Lean] (`Lambda.lean`) |
+| Explicit hexagons H(r), right angles, apexes; LPS chord rule for every Farey triangle | [Lean] (`Hexagon.lean`, `Hexagon2.lean`) |
+| Matching LPS's gap fill to our outer pieces | [proved here, given cited C1(d),(e)] (`lines/L9/PROOF.md` 4.4) |
+| C^{1,1} of each gap fill | [cited] LPS-GAFA Thm 7.2, whose proof there is one sentence |
+| Fill has full measure | [cited] LPS-GAFA sec. 7.2 |
+| Disjointness of wall, seam-P and seam-Y hexagons, contact injectivity (rows FI-*, FII-*, S-*, G-a*, G-b3*, G-gY) | [computer-certified] exact rationals, Q(tau), interval and Bernstein bounds; scripts in `lines/L11/`, `lines/L10/`; all depths via tree self-similarity; one row (FI-W) also [Lean] |
+| Lemma G (global tiling of the quadrant by gaps, patches, P0, Y0, band and corner), Lemma T, fill reduction F | [proved here] hand-written topology, refereed (R3a); not formalisable without a Jordan curve theorem |
+| Corners: Du* bounded, u* -> 0 | [proved here] (Hessian growth C(1 + ln 1/r), integrated along rays) |
+| P3 for packing circles: Hessian in cl Gamma | (A1) below |
+| P3 for packing circles: Hessian not in int Gamma | (A2) below |
+
+**Which half uses what.** The inequality u <= u* needs only that u* is a supersolution, i.e. Hessians in cl Gamma,
+which for the packing pieces is (A1). The inequality u >= u* needs the subsolution property, i.e. Hessians not in
+int Gamma, which for every non-integer Ford, wall-Ford and gasket piece is (A2). So (A1) alone gives h_inf <= h, and
+(A1) + (A2) give h_inf = h.
+
+A monotone-limit form helps with (A2) [proved given LPS geometry; `lines/L9/lower_bound_finitary.md` sec. 2]: if
+(A2) holds on each set of an increasing family of circle sets exhausting the band packing, then h_inf >= h. No
+finite certified set suffices (sec. 3 there).
+
+### 4.5 Unconditional bounds along the way
+
+- limsup c(W)/W <= 1/sqrt 2 [Lean, `cap_lt_sqrt2`]. This is the Le Borgne-Rossin-type bound, switch ratio <= sqrt 2.
+- The limit h_inf exists [proved, given CIL].
+- liminf c(W)/W >= h_L, where h_L is the cap of an integrality relaxation K_L that uses no LPS input
+  [proved, given CIL; `lines/L9/NOTES.md` sec. 5]. Numerically h_L is about 0.6708 (switch ratio >= about 1.342); this
+  value is [measured], not certified.
+- Corollary U: any finite min-type supersolution with the right boundary behaviour and band from height h' gives
+  h_inf <= h' [proved, given CIL].
+---
+
+## 5. Evidence
+
+The theorem is conditional, so the numerical evidence matters. This section says what was measured, how, and what the
+measurements can and cannot distinguish. Fit errors below are ordinary least-squares standard errors from residual
+scatter, with lattice quantisation treated as noise; they are not rigorous bounds.
+
+### 5.1 Exact identities and exact c(W)
+
+**Verified identities.** An identity is accepted only if it is stable and nonnegative, passes Dhar's burning test,
+and is Lap of an integer function vanishing on the sink. Each equivalence class of the sandpile group has exactly one
+recurrent configuration, so a configuration passing these checks is the identity, however it was produced. This lets
+a fast heuristic solver be used safely: it starts from an integer guess U_0 <= U* built from a smoothed, rescaled
+solution at half the width, and topples legally. By least action no cell topples more than U* - U_0 times, so the
+process ends exactly at e; an overshooting guess is caught by the burning test (it rejected six during this work).
+Identities have been verified this way on grids up to 24000 x 36000. Brute force at 4800 x 7200 would take an
+estimated 17 days; the seeded solver takes 10 minutes.
+
+**Exact c(W).** By Theorem 1 the switch at width W is determined by c(W), which is a half-strip problem with no H in
+it. Line L16 computes c(W) with a solver that certifies its own output: v is least iff every cell burns under Dhar's
+test with the zero set pre-burnt (Lemma P), the box result extends to the half-strip if its last row is zero
+(Lemma T), and a monotone seed gives c nondecreasing (Lemma M) (`lines/L16/NOTES.md` secs. 2-3). The resulting table
+`lines/L16/cW.tsv` covers W = 1..3000 and 4779..4830 [computer-certified: `lines/L16/hs.c`, with the certificate
+check inside the solver, not in Lean]. It agrees cell for cell with an independent computation of v_inf for
+W <= 120, with the caps of 36 verified full identities, and with an independent rerun of 2078 widths by line L28.
+
+For example c(4800) = 3271, so H_switch(4800) = 6545; c(19200) = 13083 and c(24000) = 16354 (from verified full
+identities via Theorem 1).
+
+### 5.2 The measured switch ratio
+
+Since c(W) + 1 is the cap, one tall run per width measures the switch. Fitting cap = h L + const on the widths
+W >= 840 gives (30 widths from 840 to 16800, `lines/L1/fits.txt`)
+
+$$2h_{\rm fit}=1.362823\pm0.000035\ \text{(straight line)},\qquad 1.362795\pm0.000057\ \text{(with a } 1/W \text{ term)},$$
+
+against the closed form 1.3627941. Line L1's preferred fit (cap = hL + c + d/L, W >= 2000, 25 widths) gives
+1.36280 +- 0.00006. The residual c(W) - h(W + 1) stays in [-1.28, 0.09] for every certified W >= 200 and has no visible
+trend, but its distribution is not a simple rounding: widths 4800 to 4804 have caps 3272, 3273, 3273, 3274, 3274,
+spanning 1.04 cells of offset. At W = 300, 360, 420, 600 and 720 the cap is exactly 41/60 of W; this is the same O(1)
+offset at multiples of 60, not a separate regime (W = 500 does not follow it).
+
+### 5.3 Predictions, and how much they resolve
+
+The following caps were written down before the result was known. "Clean" means the commit preceded the start of the
+run.
+
+| W | predicted cap | observed | timing |
+|---|---|---|---|
+| 7801, 8400, 9001, 12000 | 5317, 5725, 6134, 8178 | all exact | before runs finished |
+| 10800 | 7360 | 7360 | clean |
+| 13200 | 8996 (L1's registered value) | **8995** (off by one) | before run finished |
+| 14400 | 9813 | 9813 | committed while the run was already going |
+| 16800 | 11449 | 11449 | before run finished |
+| 19200 | 13084 | 13084 | committed 33 minutes after the solver started |
+| 24000 | 16355 | 16355 | committed 13 s after the run was launched; result 85 minutes later |
+| 28800 | 19625 | pending | |
+
+The large-width predictions (L14) use the rule "the unique integer in h(W + 1) + [-0.12, 0.93]", where the band is
+the empirical cap offset range over L1's 34 widths. They therefore test the closed form plus an empirical O(1) offset,
+not a proved bound. L16's certified table later showed offsets as low as -0.28, so the band rule can fail by one.
+
+**Resolution.** The same rule applied to other values of h gives the same predictions over a whole interval. The cap
+13084 at W = 19200 is predicted for h in [0.681374, 0.681429], and 16355 at W = 24000 for h in [0.681391, 0.681435].
+Both together allow
+
+$$h\in[0.681391,\ 0.681429],\qquad\text{total width } 3.8\times10^{-5},$$
+
+which contains the closed form h = 0.6813971 and also, for example, h = 0.681425, the slope of a straight-line fit to
+the ten caps at W = 840..7200 that was used before the closed form was known. (This computation is ours, in P1; the
+repository states the conclusion but has no script for it, ISSUES E3.) The pending 28800 run separates these two
+values under the same rule: 19625 for the closed form, 19626 for 0.681425.
+
+So the large-grid caps confirm h to about 6 significant digits. They do not single out the cubic among nearby
+algebraic numbers. The evidence specific to the closed form is the derivation itself, and the separately measured
+quantities in Section 5.4, which test other consequences of the same tau.
+
+### 5.4 Other measured constants
+
+All are fitted on exact Ford pieces of verified identities (pieces are exactly quadratic plus a periodic function,
+with fit residual about 1e-8), and extrapolated in 1/L.
+
+| Quantity | Closed form | Measured | Data | Source |
+|---|---|---|---|---|
+| beta = S_eta(0) | 0.1889392 | 0.188932 +- 0.000038 (pull -0.2) | W >= 2000, 22 widths, exact contacts only | `lines/L1/NOTES.md`, `pulls.py` |
+| corner ratio lambda | 0.5199592 | 0.519987 +- 0.00014 | 12 widths, W >= 600 | `lines/L3c/NOTES.md` |
+| mode ratio mu/lambda | 0.3400714 | 0.3411 +- 0.0021 | same | same |
+| tau from square grids, as 1/(2 x0) | 1.7148059 | 1.71473 +- 0.0002 (x0 = 0.291591 +- 0.000031) | 43 squares, W = 1000..8000 | `lines/L5/NOTES.md` |
+| pillar width slope | -1.1489811 | -1.150, -1.149 | W = 600, 1200 | `lines/L7/derivation.md` sec. 8 |
+| pillar height slope | +1.5658248 | +1.570, +1.566 | same | same |
+
+Caveats:
+
+- The beta pull depends on the fit. Across the 16 fits in `lines/L1/pulls.md` (minimum-width cut, all contacts or
+  touch-only, with or without a c/L^2 term) the model's pull ranges from -1.8 to +1.5 sigma. The README value
+  0.188957 +- 0.000048 (pull +0.4 to +0.8) is one of these.
+- The measurement of tau from squares goes through the derived relation x0 = 1/(2 tau) for the square's corner
+  (Section 3.10), so it tests tau only together with that derivation. Statistical errors only; a drift below 0.3 cell
+  is not excluded.
+- A seam point must come from a pair of sub-pieces that touch exactly; with several candidate pairs 1-5 cells apart,
+  the resolution is about 1e-4 to 7e-4 for small denominators at W = 7200. An earlier beta plateau at 0.18864 was an
+  artefact of pairing the wrong sub-pieces and was withdrawn.
+
+**The excluded alternative.** Before the closed form was derived, a second candidate was in play: beta = 0.188671,
+h = 0.681472, ratio 1.362943. Across L1's beta fits without a c/L^2 term, that value is excluded at 3.4 to 6.8 sigma;
+the three fits with a c/L^2 term give 3.3, 1.2 and 1.0 sigma. A fit-free check points the same way: the beta offset
+(beta_model - beta)(W + 1) stays in [-0.3, 1.8] cells from W = 500 to 16800 with no growth, while against the
+alternative it grows roughly in proportion to W (to -3.6 cells at 16800). Two caveats matter. First, the alternative
+was obtained by plugging a measured shape number tau_X = 1.722 into the moment equations, and that measurement was
+later withdrawn as a sub-piece pairing artefact; so the exclusion shows that the data resolve beta at the 3 x 10^-4
+level, not that a live competitor was ruled out. Second, at W = 13200 the alternative predicted a cap one row higher
+than the closed form, and the observed 8995 agrees with the closed form there; but L1's own registered prediction for
+that width was 8996, the value it marked as neutral.
+
+### 5.5 Structure at the cell level
+
+The continuum derivation describes the data down to the lattice scale in several exact ways [measured]: the four
+pillar neighbours are pinned at the wall midpoints to 1.4e-10 cells; the unit pieces P_n, Y_n are exact on every
+fitted cell at all 19 widths; Ford pieces fitted to denominator 12 at W = 7200 have Farey contact gaps with median
+6e-8 for neighbours and 2.3e-4 for non-neighbours; the 18 Farey contacts and 6 wall touches hold to 7e-5 with the
+measured seam. The model seam matches the measured seam points in [-2, 0] with rms 6.2e-4 at W = 7200 and 1.02e-3 at
+W = 4800. A full-quadrant reconstruction from the model alone matches the verified identity at W = 4800 and 7200 up
+to O(1)-cell defects (line L6).
+---
+
+## 6. Open problems
+
+1. **Finish the repair of [LPS-Ann, Lemma 10.3].** Prove (U'), (CJ) and (EF) (Section 2.4, rows 27-29) and the
+   certificate-only hypotheses (SS), (W2), (DS), (N1) and the Diamond DIAG steps (rows 30-31) for every circle.
+   (CJ) and (EF) are the two directions of one statement about Ford seam ends; if the equivalence holds level by
+   level, one induction on depth could close both.
+2. **Re-prove [LPS-Ann, Lemma 7.3]** without citing it, including a proof of the EDGE form of Lemma 6.1
+   (Appendix A.7).
+3. **Derive the structural hypotheses.** The derivation in Section 3 rests on S1-S5. The proof avoids them by
+   construction, but a direct proof that the tangency graph of the packing is the contact graph of the patches
+   (S2) would explain why the construction is the right one. The needed statement is an extension of
+   [LPS-GAFA, Cor. 1.4] to curvilinear triangles with one side on a line of the packing.
+4. **Formalisation.** Moving the seam-side certificates into Lean needs a verified polynomial checker (in progress);
+   the topological assembly needs a Jordan curve theorem in Mathlib; the analytic core (Steps B-D) is not formalised.
+5. **The exact switch row for every width.** c(W) is certified for each computed width only. Is there a formula, or
+   an algorithm polylogarithmic in W? Is |c(W) - h(W + 1)| bounded? The data say c(W) - h(W + 1) is in [-1.28, 0.09]
+   for every certified W >= 200. The only quantitative rate in the literature we know of, [PS20, Thm 22], does not
+   apply: its approximation hypothesis fails here, and its window would be of order n^{15/16}, most of the cap at
+   the widths computed. Simple formula classes (Beatty sequences, low-degree polynomials, linear recurrences of
+   bounded order and others) have been excluded by certificate on W <= 2963; this is work in progress elsewhere in the
+   project and not part of this paper's claims.
+6. **The square regime as a theorem.** The pillar-regime constants (Section 3.10) are derived from measured structure.
+   A proof would give the limit of the central square, open in [Kai26].
+7. **De Rham.** Whether de Rham's 1957 paper on two-map curves already contains the seam's curve family; we have not
+   been able to read it.
+
+---
+
+## Appendix A. Cited proofs that do not seem to work as written
+
+The proof of Theorem 3 cites [LPS-Ann]. Line-by-line checks of the parts we use found the problems below. We state
+them as carefully as we can. As far as we can tell the published proofs do not work as written at these points; we
+may be wrong, and **none of these findings has been confirmed by the authors or by any other human expert**. In every
+case the statement we need appears to be true, and a repair is given or in progress. These are claims about proofs,
+not about the truth of the main theorems of [LPS-Ann].
+
+Numbering follows arXiv 1309.3267v4; the published numbering may differ. "Confirmed" means a separate Claude referee
+session re-derived the counterexample, usually with independent code.
+
+### A.1 Prop. 4.3, Claim (and the base case of Lemma 10.5): maximality
+
+*What the proof does.* The Claim is the induction step in the maximality proof for Ford circles. Its Case 4 applies
+the induction hypothesis to Y intersect E_2 without checking that the hypotheses hold there. Lemma 10.5, which proves
+maximality for general circles, uses the Ford and diamond Claims as its base case and recurses into T_1^+ and T_1^- in the same
+way.
+
+*Counterexample.* p/q = 1/3, g(x) = ceil(x_1 x_2 / 3), Y = {(2,2), (3,2), (3,3), (2,3)}. At (2,2),
+Lap g = -2 and Lap 1_Y = -2, so the difference is 0 and not > 1 as the Claim requires. There are 859 such
+configurations with q < 22 (`lines/L13/C1a_followup.md`).
+
+*Confirmed.* Referee 4 (rederived mechanically with hypotheses, `docs/referee_4.md`); referee 5 ("a genuine
+counterexample"; no erratum in arXiv v1-v4, `docs/referee_5.md`). Referee 8b found that arXiv v1 Prop. 2.3 also fails,
+at p/q = 1/4 with X = {(2,1), (2,2), (3,2)}.
+
+*Repair.* Ford circles, all q: a chain induction (referee 5's idea, written out in `lines/L13/C1a_ford_repair.md`)
+[proved, given Annals Lemma 4.1 and the boundary clause of 4.2; PASS by referee 7]. Diamond circles, all k: a direct
+extremal argument [proved; PASS by referee 7 part D]. Other circles: Lemma A and Theorem R (`lines/L20`) plus the
+chain lemmas P1-P3 (`lines/L21`) [proved given cited Annals inputs, including the lower half of Lemma 10.3; referees
+8, 9, 11, PASS or PASS WITH FIXES]. A finite-set reduction after Bou-Rabee (Lemma BR') removes Annals Lemma 4.4 from
+the argument [referee 8b, PASS WITH FIX]. Certified for every circle with c <= 600 by two independent programs.
+
+### A.2 Lemma 10.2 (false as stated) and the proof of Lemma 10.3 (Laplacian rule inside a tile)
+
+*What fails.* Lemma 10.2 says Lap h(x) = 0 when a square at x is uncovered; the induction step claims a certain
+condition is "unchanged". The proof of Lemma 10.3 fails in three of its four cases: at k = 3 there is no
+subtile-lattice-adjacent covering pair; at same-sign k = 2 the pair is called adjacent "by Def. 9.3 and T6", which is
+not so; at k = 2 on the common boundary of T_1^+ and T_1^- the covering pair misses a square.
+
+*Counterexamples.* Lemma 10.2: the diamond circle c = 12, w = 17 + 12i, at x = (-1, -1) with the pair
+h^1 = T_1^+ (a 2 x 2 block), h^2 = T_3^- = {(-1, -2)}: the lemma predicts 0, the true value is 1; an interior example
+is c = 28, w = 49 + 20i, x = (1, 2); 127,440 failures up to curvature 1500, 46,688 of them interior. Proof of 10.3:
+c = 28, w = 49 + 20i, x = (0, 0); c = 52, w = 97 + 28i, x = (0, 4); c = 33, w = 49 + 36i, x = (0, -2)
+(`lines/L23/REPORT.md` secs. 3-4).
+
+*Confirmed.* Referee 10: all items CONFIRMED (`docs/referee_10.md`).
+
+*Repair.* An induction over circles with chain statements (`lines/L24/LAP.md`, `lines/L25/CHAINS.md`,
+`lines/L26/DF.md`, `lines/L21/JC.md`, `lines/L27/CH.md`). Referee 12: no FAIL; referee 13: PASS WITH FIXES and no
+analytic statement open; referee 14: several components PASS. **Open:** (U'), (CJ), (EF), and the certificate-only
+hypotheses of rows 30-31 of the status table. The statement of Lemma 10.3 itself is certified for every circle with
+c <= 1500 by three independent implementations.
+
+### A.3 The clause "Lap = 1 on the web" (via the "Moreover" clause (M) of Lemma 9.8)
+
+*What fails.* The one-sentence justification ("c_i > 1 implies no vertex lies in four tiles") does not prove (M), and
+(M) as stated is false at seam ends.
+
+*Counterexamples.* (M) false: diamond c = 12, w = 17 + 12i, x = (2, -1) (12,504 such points to curvature 1500).
+Justification insufficient: c = 28, w = 49 + 20i, x = (-1, -2) (`lines/L23/REPORT.md` sec. 3).
+
+*Confirmed.* Not separately confirmed by a referee; referee 12 treats (M) with the added hypothesis as a certified
+input.
+
+*Repair.* (M) in chain form is [proved] at every seam point of a direction with c_i > 1 and at every triple point,
+given cited statements (`lines/L25/CHAINS.md`); in the unit-parent direction it rests on (U') and on (DF).
+
+### A.4 A sentence in the proof of Lemma 10.2 at unit parents
+
+*What fails.* The sentence saying that x and its neighbours lie in four cyclically left-lattice-adjacent unit
+odometers fails at 3-1 points with c_i = 1: 4,904 cases up to curvature 600 (`lines/L25/CHAINS.md`). The repository
+gives no single minimal configuration.
+
+*Confirmed.* Not separately confirmed.
+
+*Repair.* Replaced by (U') [open; certified to 1500].
+
+### A.5 Lemma 8.1 (string concatenation)
+
+*What fails.* The Pick-type area step ("fails only if the triangle contains another centre") is false. At unit
+circles (c_i = 1) the touching graph is the square grid and no string exists, so the lemma is false there. A
+non-adjacency hypothesis is missing.
+
+*Counterexamples.* Pick step: A = (0, 0), B = (-1, 1), M = (0, -1) (2,172 of 2,534 instances fail). Unit circles:
+C_0 = (4, 1 + 4i), C_i = (1, 1), A = 0, M = (0, 1), B = (1, 2) (1,432 instances to curvature 1500)
+(`lines/L23/REPORT.md` 10.6-10.7).
+
+*Confirmed.* Referee 14 found the unit-circle case independently; the smallest case reached from a general circle is
+at C_i = (28, 7 + 36i).
+
+*Repair.* New proof for c_i > 1 and a diagonal-step fix at unit circles (`lines/L27/STRINGS.md`) [proved; PASS by
+referee 14, after one replaced step].
+
+### A.6 Lemma 9.6 (adjacency in the induction)
+
+*What fails.* The statement has no exclusion of Ford and diamond circles, but the proof uses the generic structure of
+Lemma 7.3, and the statement is false at Ford tiles.
+
+*Counterexample.* C_0 = (4, 1 + 4i), T_0 = [-1, 1] x [0, 2]: the unit subodometer (1, -) of the right neighbour meets
+T_0 at the single vertex (1, 2) and matches none of the allowed rotations. Up to curvature 1500 there are 3,592 and
+3,800 failures of the two forms (`lines/L23/REPORT.md` 10.8, `lines/L25/CHAINS.md`).
+
+*Confirmed.* Referee 14 sec. 10 passes the repair; the counterexample is consistent with its checks.
+
+*Repair.* Lemma 9.6 in the form the existence proof uses: proved at diamond circles, at Ford circles with c > 4 given
+the T6 pair-list completeness [cited; certified], and at Ford circles with a unit parent without T6 [proved; PASS by
+referee 14, modulo the cited completeness and L23's Lemma 9.7, which that referee did not check].
+
+### A.7 Lemma 6.1 (combinatorial criterion for a tiling, used in Lemma 7.3)
+
+*What fails.* Under the paper's own convention that footprint intersections are induced subgraphs, a phantom square
+inside a notch satisfies the hypotheses.
+
+*Counterexample.* The U-pentomino T = {(0,0), (0,1), (1,0), (2,0), (2,1)} with lattice generated by (-1, -2) and
+(-2, 1): all four hypotheses hold, because the induced footprint closes the notch, but T and T + (2, -1) share the
+square (2, 0). An exhaustive search finds 4,734 such configurations with at most 8 squares (`lines/L23/REPORT.md`
+11.6, `lemma61_harness`).
+
+*Confirmed.* Not by a referee; the search was rerun from a clean copy with identical output.
+
+*Repair.* The version with paths along shared square edges (EDGE) holds in all 1,624 test configurations, and the
+real tiles of the packing never meet the defect (certified to curvature 1500). A proof of an EDGE form with an added
+simplicity hypothesis is sketched, not written [open].
+
+### A.8 Lemma 7.3 (the tiling lemma, "T6") and Claim 7.6
+
+*What fails.* T6 is stated only for c_1 >= c_2 > 1, which misses Ford circles with a unit parent (144 of them up to
+curvature 1500). Claim 7.6 (double decomposition) is ill-posed in its triple part when C_4 is the youngest parent of
+C_1 (816 triples, smallest curvature 96); it holds for triples with no overlapping pair, which covers every use in the
+proof of Lemma 7.3. Otherwise the proof is correct with fixable gaps (`lines/L23/REPORT.md` secs. 5, 11).
+
+*Confirmed.* The scope point is not separately confirmed; referee 14 passes T6 "as cited".
+
+*Repair.* The unit-parent Ford case of Lemma 9.6 is proved without T6. A self-contained re-proof of Lemma 7.3 is in
+progress: Claim 7.5 is proved given the induction hypothesis, Claim 7.6 in the restricted form used; the remaining
+steps are planned [open].
+
+### A.9 Minor misprints
+
+Base a-vectors (correct values a_32 = -1, a_21 = 1 + z + i, a_13 = -z - i); the base value in Def. 9.3 should be
+Im(z), not Im(z)/2 (both confirmed by referee 10). In [LPS-GAFA]: printed constants of Lemma 7.4 are inconsistent; in
+Sec. 2.2, A^- should read A - (tr A - 2) I; the Ford formula in Sec. 4 is rotated. None of these affects our use.
+
+---
+
+## Appendix B. How this work was produced
+
+- **Authors.** The research was done by Claude (Anthropic's language model) in many separate sessions, coordinated by
+  one orchestrating session, at the request of one human user who set the question and forwarded outside feedback.
+  Each research line (L1-L31) was a separate session working on its own git branch, with a written brief
+  (`docs/lines.md`). This paper was drafted by another session (line P1) from the repository's notes.
+- **Referees.** "Referee" means a separate Claude session given the files and the primary sources, and asked to find
+  errors: to reread proofs, rerun code, and check that deliberately falsified inputs are rejected. Fourteen such
+  reports are in `docs/referee_*.md`. Referees can share blind spots with the sessions whose work they check, and
+  sometimes did miss things later found by others (for example, the referee who checked the LPS citations did not
+  line-check the Annals maximality proof, and its gap was found later by another line). They are not a substitute for human review.
+- **No human review.** No human expert has checked any proof, certificate or counterexample in this paper.
+- **Certificates.** Every computer certificate uses exact arithmetic: rationals, exact arithmetic in Q(tau), interval
+  arithmetic with verified signs, and Bernstein-basis positivity. Each certificate in the Step D ledger was rerun from
+  a clean copy by the orchestrator with an identical log, and audited by referee 3b, who also checked that
+  mutated (false) inequalities are rejected. The c(W) table and the Annals checks are certificates of the same kind
+  but not in Lean; their checks run inside the producing programs.
+- **Lean.** Lean 4 with Mathlib (pinned toolchain v4.21.0): about 810 theorems and lemmas in the default target (808
+  according to `lines/L8/STATUS.md`; the current axiom-check file lists 814) plus 3513 generated certificate
+  instances, with only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), no `sorry`, no
+  `native_decide`, checked by CI. Scope: the switch-height theorem and the identity characterisation (no
+  hypotheses); the seam algebra (with the seam laws as hypotheses); the centre closure for the construction; the
+  hexagon, chord-rule and Lambda_Y lemmas; one certificate (Lemma WZ) and test instances of others. Not in Lean: the
+  analytic core (Steps B-D), the topology, most certificates, and the Annals repair.
+- **Numerics.** Identities are verified by a checker independent of how they were computed (Section 5.1). Fits are
+  plain least squares; pre-registration timings are in Section 5.3.
+- **Mistakes on record.** The repository's log (`FINDINGS.md`) keeps every withdrawn claim, including two wrong
+  early guesses for the ratio (41/30 and (1 + sqrt 3)/2), a measurement artefact in beta, a credited LPS statement that
+  LPS do not make (fills lie in hexagons, not contact triangles), and an overstatement of how few inputs remained
+  open.
+
+---
+
+## References
+
+Only works whose text the project read (in full or the relevant sections) are cited as sources of statements.
+Second-hand attributions are marked.
+
+- [CIL92] M. G. Crandall, H. Ishii, P.-L. Lions, User's guide to viscosity solutions of second order partial
+  differential equations, Bull. Amer. Math. Soc. 27 (1992) 1-67. arXiv:math/9207212. (Read: Lemma 3.1, Thm 3.2,
+  Lemma A.3.)
+- [CPS08] S. Caracciolo, G. Paoletti, A. Sportiello, Explicit characterization of the identity configuration in an
+  Abelian sandpile model, J. Phys. A 41 (2008) 495003. arXiv:0809.3416.
+- [deR47] G. de Rham, Un peu de mathématiques à propos d'une courbe plane, Elem. Math. 2 (1947) 73-76, 89-97.
+- [deR59] G. de Rham, Sur les courbes limites de polygones obtenus par trisection, Enseign. Math. (2) 5 (1959) 29-43.
+- [DM03] A. Dartois, C. Magnien, Results and conjectures on the sandpile identity on a lattice, Discrete Math. Theor.
+  Comput. Sci. Proc. AB (2003) 89-102.
+- [Dhar] D. Dhar, Self-organized critical state of sandpile automaton models, Phys. Rev. Lett. 64 (1990). (Cited for
+  the definition of the model only; not read, and not needed: the burning-test characterisation is proved in Lean.)
+- [Fed69] H. Federer, Geometric Measure Theory, Springer, 1969, 2.10.25. (Not read; used through secondary sources.)
+- [Kai26] R. Kaiser, On the central square of constant height of the identity sandpile in square boxes with wired
+  boundary conditions, arXiv:2612.11003 (2026). Preprint.
+- [LBR-HAL] Y. Le Borgne, D. Rossin, Identité du groupe du tas de sable sur des grilles rectangulaires, HAL
+  hal-00016377, version 1 (2006). (Read in full.)
+- [LBR02] Y. Le Borgne, D. Rossin, On the identity of the sandpile group, Discrete Math. 256 (2002) 775-790. (Not read;
+  statements attributed to it in Section 1.2 are second-hand.)
+- [LPS-Ann] L. Levine, W. Pegden, C. K. Smart, The Apollonian structure of integer superharmonic matrices, Ann. of
+  Math. 186 (2017). arXiv:1309.3267 (v1-v4 read).
+- [LPS-GAFA] L. Levine, W. Pegden, C. K. Smart, Apollonian structure in the Abelian sandpile, Geom. Funct. Anal. 26
+  (2016) 306-336. arXiv:1208.4839 (v2 read).
+- [Mar97] O. Marguin, PhD thesis, Lyon, 1997. (Not obtained; attribution second-hand.)
+- [Mel22] A. Melchionna, The sandpile identity element on an ellipse, Discrete Contin. Dyn. Syst. 42 (2022)
+  3709-3732. arXiv:2007.05792.
+- [Pao12] G. Paoletti, Deterministic Abelian Sandpile Models and Patterns, PhD thesis, Univ. Pisa, 2012 (Springer
+  Theses, 2014).
+- [PS13] W. Pegden, C. K. Smart, Convergence of the Abelian sandpile, Duke Math. J. 162 (2013) 627-642.
+  arXiv:1105.0111.
+- [PS20] W. Pegden, C. K. Smart, Stability of patterns in the Abelian sandpile, Ann. Henri Poincaré 21 (2020).
+  arXiv:1708.09432.
+- [BR24] A. Bou-Rabee, Integer superharmonic matrices on the F-lattice, Adv. Math. 436 (2024). arXiv:2110.07556. (Sections 1-2 read; source of the finite-set reduction
+  idea behind Lemma BR'.)
+
