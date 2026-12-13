@@ -1327,3 +1327,88 @@ The Annals induction (Lemma 7.3 with T1-T6) supplies the triangulations, and (T7
 4. **(B)** Ford and Diamond base clauses and the centre base, proofs from Def. 7.1 at the top level. [cert]
 
 Everything else in (T7) is proved, given the cited Annals inputs and L23/L24/L27's proved lemmas.
+
+### 2.35 (R1): reduction to its base case, and where the parent-ρ hypothesis enters
+
+Script `r1_base.py` (logs `r1_base_300.log`, `r1_base_600.log`).
+
+**Reduction [proved, given the (Ω) closure].** 𝒜(C) and J_u(C) depend only on the circle C and the position in T_C's
+canonical frame (L27 JOINTS: closed-form strings plus per-type κ). The (Ω) closure (secs. 2.24, 2.26) says every
+intermediate generic state (C_i, x_U, {s1', s2'}) of a (P) trace is a **base** position: (x_U, squares) ∈ Ω(C_i),
+i.e. the position of a k = 3 junction of some other generic X' with two-square subtile of circle C_i. Hence:
+
+> (R1) at every level ⟸ **(R1-base)** + (Ω)-closure, where
+> **(R1-base)**: for every generic C and every (x, {s1, s2}) ∈ Ω(C), x ∉ 𝒜(C) ∪ J_u(C) (u the world direction at x).
+> Equivalently, Ω(C) ∩ (𝒜(C) ∪ J(C)) = ∅.
+
+*Proof.* Apply (R1-base) to the configuration X' that realises the intermediate position. []
+
+(The closure is the (R2)-type content, [cert to 600]. So (R1) proper reduces to a statement about **level-1 junctions
+only**: Def. 7.1 placement of three subtiles of a generic X, against the string geometry of the two-square subtile's
+own circle.)
+
+**Certificates.**
+
+| c <= | base states with x ∉ 𝒜 ∪ J_u | intermediate (via closure) |
+|---|---|---|
+| 300 | 496/496 | 32/32 |
+| 600 | 1832/1832 | 456/456 |
+
+**Where the hypothesis enters, on the test set.** The test set is every boundary vertex x of every generic T_C, for C
+in Ω's range (116 circles to 300), where T_C owns exactly two squares and x is a two-tile point. These are the
+candidates.
+
+| | in J_u (general-version counterexample) | not in J_u |
+|---|---|---|
+| in Ω(C) (a JC position) | **0** | 336 |
+| not in Ω(C) | 920 | 1120 |
+
+At c <= 600 (Ω built from all generic C0 <= 600): in Ω and in J_u, **0**; in Ω and not in J_u, 1080; not in Ω and in
+J_u, 4088; not in Ω and not in J_u, 6192.
+
+So the step of a proof that uses the parent-ρ hypothesis is exactly **"x ∈ Ω(C)"**: every one of the 920 counterexamples
+in range fails it. (The 2424 of sec. 2.22 are over all generic tiles to 300 in ref8's frame; restricted to Ω's 116
+circles there are 920.) Ω picks 336 of the 1456 non-joint candidates, and none of the 920 joints. So (R1-base) is a
+genuine positional statement about where level-1 junctions sit on a subtile's boundary. It is not implied by
+two-squareness and two-tileness.
+
+**What a proof of (R1-base) needs [open].**
+- A description of Ω(C), the positions of X's level-1 junctions in the two-square subtile's frame, that can be
+  compared with J(C).
+- Ω(C) has 2 or 4 points per circle in centrally symmetric pairs (2.24), all at the common vertex of a T4/T5 instance
+  for Q1/Q2 (2.25, L23 P1/P2). But the instance's roles do not match A's own world: in the T4/T5 instance A often
+  plays "T0" while its partner of the same circle is a Def. 7.1 sibling (e.g. T1±), not A's lattice translate. So A's
+  arc ends and joints are not the instance's distinguished points, and no symbolic shortcut is visible.
+- I see no route other than L23's vertex-level induction. I recommend (R1-base) be carried with (R2) as one
+  [cert] item for L23's 7.3/7.4 track, with this reduction recorded.
+
+### 2.36 (R2): L23's canonical successor certificate, and the unit-parent rows
+
+**(R2) [cert to 600, canonical, except unit-parent Q]**, from L23 `annals_succ.py` (b81cf1a + 2e7695e, log
+`annals_succ_600.log`, REPORT 11.7, "Matcher, third pass").
+- Frame map: translation by -t_X, no rotation. ρ uniqueness per face (P4) fixes the face and the lattice shift.
+- Members are matched one-to-one, each "=" or a Def. 9.3 "sub".
+- K = 600, 5040 rows:
+  - 2496 matched uniquely: 0 ambiguous, 0 without a match, 0 not one-to-one;
+  - 1776 Ford/Diamond terminal, with the R-partners recorded (the (EF-4) case);
+  - 768 with a unit-parent Q, outside P4's scope.
+- The member pattern is as in sec. 2.33: a T5 step refines the centre member only, and a T4 step refines it and its
+  same-circle neighbour. So the depth per step is 0 or 1.
+- Half the generic circles are in mirror order and use L23's relabelling (slots 2 ↔ 3, R index (1,0,3,2)). That
+  relabelling is [cert].
+
+Together with my existence data (secs. 2.28-2.34), (R2) is [cert to 600] canonically wherever Q has no unit parent.
+
+**The 768 unit-parent rows: not covered canonically by anything in my (T7) table.**
+- In my JC towers, 928 of the 1120 generic levels (c <= 300) have a circle with a unit parent (`jc_t7all.py 300`,
+  log updated).
+- At all 928 a pairwise touching successor with T4/T5-shaped circle relations exists. But that is my **loose** test
+  (circle relations only), which sec. 2.33 showed is too weak to identify the canonical successor at overlap faces.
+- The (T7-g) **string clause** does hold there: `ct_predict` and L27's J/𝒜 treat unit-parent circles (L27 via
+  UPRIME), and (R1) is certified at those levels too.
+- What is missing for unit-parent Q is the **canonical** successor: P4 does not tabulate quadruples with a unit
+  parent.
+
+So the unit-parent rows are a **fifth open item**: "(R2) canonical successor at unit-parent quadruples: extend P4,
+or certify the successor directly". It is not [proved] or [cert-canonical] anywhere I know of. My loose existence
+certificate (928/928 at 300) is the only data, and it is weaker.

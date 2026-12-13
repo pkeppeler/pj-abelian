@@ -1,0 +1,25 @@
+r1_base.py: K = 300
+  ('R1: generic state', 'base', 'x in arc ends', False, 'x in J_u (own direction)', False) 496
+  ('R1: generic state', 'intermediate', 'x in arc ends', False, 'x in J_u (own direction)', False) 32
+  ('TESTSET two-square two-tile boundary vertex', 'in J_u (general-version counterexample)', 'in Omega(C)', False) 920
+  ('TESTSET two-square two-tile boundary vertex', 'not in J_u', 'in Omega(C)', False) 1120
+  ('TESTSET two-square two-tile boundary vertex', 'not in J_u', 'in Omega(C)', True) 336
+  ('base states', (('junction', 1152), ('centre', 104))) 1
+  ('centre', 'outcome', 'Ford split, same-sign labels') 104
+  ('centre', 'word', 'F') 104
+  ('closure: intermediate state in Omega(C)', True, 'type', 'D') 208
+  ('closure: intermediate state in Omega(C)', True, 'type', 'F') 736
+  ('closure: intermediate state in Omega(C)', True, 'type', 'g') 32
+  ('junction', 'outcome', 'Ford split, same-sign labels') 1152
+  ('junction', 'word', 'DDDDDF') 8
+  ('junction', 'word', 'DDDDF') 16
+  ('junction', 'word', 'DDDF') 16
+  ('junction', 'word', 'DDF') 32
+  ('junction', 'word', 'DF') 64
+  ('junction', 'word', 'F') 416
+  ('junction', 'word', 'FF') 104
+  ('junction', 'word', 'gDDF') 8
+  ('junction', 'word', 'gDF') 48
+  ('junction', 'word', 'gF') 408
+  ('junction', 'word', 'ggF') 32
+RESULT: PASS

@@ -189,6 +189,8 @@ jc_check.py: K = 300, generic circles
   FORDSTEP centre: child c is a square True; Q - P translation parallel to e and pointing out True; length = sqrt(c_child) True: 104
   FORDSTEP junction: child c is a square True; Q - P translation parallel to e and pointing out True; length = sqrt(c_child) True: 2304
   R-step: k==j False; D1=a_par-A_Cj t_par zero False; D2 zero False; D1+D2 zero True; doff = not a +-v_k0/v_0k of parent: 736
+  T7STEP-UNITPARENT: generic Y has a unit parent False; touching T4/T5-shaped successor exists True: 192
+  T7STEP-UNITPARENT: generic Y has a unit parent True; touching T4/T5-shaped successor exists True: 928
   centre (x, y): JC holds: 104
   centre every witness P is a split child: False: 104
   centre lowest related ancestors: up 1 on P side, up 2 on Q side, rel =: 104

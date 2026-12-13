@@ -313,6 +313,8 @@ def main(K, DEPTH):
                                         b_, c_, rels = found3[0]
                                         labA = labof(tops[0], A); labB = labof(tops[0], BCs[0]); labC = labof(tops[0], BCs[1])
                                         st[f"T7MAP: junction triple (A,B,C) = (T{labA}, T{labB}, T{labC}) -> next (A.{path(A, Up)}, B.{path(BCs[0], b_)}, C.{path(BCs[1], c_)}); circle rel {rels}"] += 1
+                                    unitpar = any(Q_[0] == 1 for Q_ in tiles[Y["P"]].quad[1:4])
+                                    st[f"T7STEP-UNITPARENT: generic Y has a unit parent {unitpar}; touching T4/T5-shaped successor exists {bool(found3)}"] += 1
                                     st[f"T7STEP: next-level triple (U', B', C') touching, T4/T5-type circles exists: {bool(found3)}; U' type {ct2(Up['P'])}"] += 1
                                 st[f"F1 {kind_x}: generic Y above split: c_i {'1' if Ci[0]==1 else '>1'}; one C_i piece owns both {ci_both}; #C_i pieces touching {min(ci_any,3)}; C_i piece on A's tower below Y {onTower}"]+=1
                             st[f"FIRSTFD {kind_x}: tower A..A' types {''.join(ct2(Y['P']) for Y in segA)}; first FD is A' {firstFD is Ap0}; world tiles at x for first FD {wtype(firstFD) if firstFD else None}; for each generic Y above: {sorted(set(wtype(Y) for Y in segA if ct2(Y['P'])=='g'))}"]+=1
