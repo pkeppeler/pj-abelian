@@ -1268,6 +1268,61 @@ circles. So the 208 edge failures of sec. 10.10 are all covered, for every k.
 - **Not done (requested for L26/L27):** a standalone lemma describing where a Ford block's decomposition seam meets
   ∂F. The COMP data above (which subtiles of F touch which neighbour placements) is the raw input. Flagged as next.
 
+### 10.14 M18: Ford seam lemma, vertex level (for (DF), L25 CHAINS.md 2.3) [proved from LAYOUT + LATTICE; all of it cert] (`annals_fordseam.py 1500`, log `annals_fordseam_1500.log`)
+**Canonical frame.**
+- C0 is a Ford circle with Farey parents of sizes q1 > q2, q1 + q2 = q (q2 = 1 when the second parent is a unit).
+- Line (1,0), line in slot 3. This is Annals' normalisation: C1 = the q1-circle, C2 = the q2-circle, C3 = the line.
+- F = [0,q)^2, as local squares named by their lower-left corner. Corners at a vertex are NE/NW/SW/SE.
+- The other classes are images under a symmetry of the square: the other line transposes the frame, and line in slot
+  2 mirrors it. Exactly 4 classes occur, 224 circles each to 1500.
+
+**LAYOUT** (sec. 4 Ford tile with its Def. 9.3 subtiles; REPORT 9.6). The owner of local square (a,b):
+| block | condition |
+|---|---|
+| T2- (q2-block) | a < q2 and b < q2 |
+| T1+ (q1-block) | a >= q2 and b < q1 |
+| T1- (q1-block) | a < q1 and b >= q2 |
+| T2+ (q2-block) | a >= q1 and b >= q1 |
+
+T1+ and T1- overlap on [q2,q1)^2.
+
+**LATTICE.** Lambda = <(q,0), (q2,q)> (L27 CH.md sec. 7 Fact 2 in this frame). The right-lattice tiling uses
+iLambda = <(0,q), (-q,q2)>.
+
+**Lemma (Ford seam) [proved from LAYOUT + LATTICE, elementary].** F's decomposition seam meets ∂F in exactly 4
+vertices. At each, F owns exactly 2 squares, from two different blocks:
+| end | inside (F) | outside, LEFT tiling F + Lambda | outside, RIGHT tiling F + iLambda (S-partners of F) |
+|---|---|---|---|
+| E1 x = (q2,0) | NE T1+, NW T2- | SW, SE in F - (q2,q), local (2q2-1,q-1), (2q2,q-1): SW = T1- if 2q2-1 < q1 else T2+; SE = T1- if 2q2 < q1 else T2+ | SW, SE in F - (0,q), local (q2-1,q-1), (q2,q-1): both T1- |
+| E2 x = (0,q2) | NE T1-, SE T2- | NW, SW in F - (q,0), local (q-1,q2), (q-1,q2-1): both T1+ | NW in F + (-q,q2), local (q-1,0): T1+; SW in F + (-q,q2-q), local (q-1,q-1): T2+ |
+| E3 x = (q1,q) | SW T1-, SE T2+ | NW, NE in F + (q2,q), local (q1-q2-1,0), (q1-q2,0): NW = T2- if q1-q2-1 < q2 else T1+; NE = T2- if q1-q2 < q2 else T1+ | NW, NE in F + (0,q), local (q1-1,0), (q1,0): both T1+ |
+| E4 x = (q,q1) | NW T2+, SW T1+ | NE, SE in F + (q,0), local (0,q1), (0,q1-1): both T1- | NE in F + (q,q1), local (0,0): T2-; SE in F + (q,-q2), local (0,q-1): T1- |
+
+Proof: each named square, moved by the stated lattice vector, lands in [0,q)^2, and LAYOUT gives its owner. The ends
+are where LAYOUT's owner changes along ∂F, and the 4 corners of F are single-block. No other vertex of ∂F has inside
+squares from two blocks: along each side the owner changes exactly once.
+
+**Relations at the seam ends** (annals_web L/R/S, plus L* and the unit L of R14-5; identical in all 896 circles, for
+q2 = 1 and q2 > 1, and for 2q2 < q1 and 2q2 >= q1). For the RIGHT-tiling (S-partner) owner of each outside square:
+- **to F:** always S. They are S-partners.
+- **to the inside piece owning the OPPOSITE square:**
+  - E1: SE (T1- vs T2-) S; SW (T1- vs T1+) L.
+  - E3: NW (T1+ vs T2+) S; NE (T1+ vs T1-) L.
+  - **E2: NW (T1+ vs T2-) none; SW (T2+ vs T1-) none.**
+  - **E4: NE (T2- vs T1+) none; SE (T1- vs T2+) none.**
+- So exactly 4 (outside square, opposite inside square) pairs per Ford circle have NO admissible relation, at the two
+  seam ends E2 and E4. These are L25's "Ford corner configurations" (4 per Ford circle, CHAINS.md 2.3), now located
+  and described.
+- For the LEFT-tiling owners, the relation to F is none (they are pieces of left neighbours), and to the opposite
+  piece it is mostly none, with L at E1 SE and E3 NW when 2q2 >= q1.
+
+**Status.**
+- The lemma is [proved] from LAYOUT + LATTICE.
+- LAYOUT and LATTICE are [proved/cited]: the sec. 4 Ford identification and L27 Fact 2.
+- The whole table, including the relations, is [cert] on all 896 Ford circles 4 < c <= 1500.
+- The relation column is [cert] only. A proof would be the 96sym-style identities for these specific pairs. They are
+  not among the 18 figure pairs.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1317,6 +1372,7 @@ circles. So the 208 edge failures of sec. 10.10 are all covered, for every k.
 | `annals_unitL.py`, `annals_unitL.log` | R14-5: unit-odometer left-lattice adjacency, BASEA, compatibility (sympy) | seconds |
 | `annals_96diamond.py K`, `annals_96diamond_1500.log` | Lemma 9.6 at Diamond circles for all k: AFF (sympy), PAT, REL, NOREL, SEP, SHAPE | 1500: 16 s |
 | `annals_96ford.py K`, `annals_96ford_1500.log` | Lemma 9.6 at Ford c > 4: edge pairs mapped to the 96sym identities (RMAP, SMAP), layout = figure minus line pairs (COMP) | 1500: 24 s |
+| `annals_fordseam.py K`, `annals_fordseam_1500.log` | Ford seam lemma: LAYOUT, LATTICE, seam ends, LEFT and RIGHT outside owners, relations (for (DF)) | 1500: 50 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
