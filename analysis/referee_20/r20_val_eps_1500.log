@@ -1,0 +1,9 @@
+# r20_val_eps.py on a clean archive of d61c7b2
+K = 1500: Ford circles with q2 >= 2 reaching the DD stage: 752
+counter 'double decomposition piece matched' = 13536; DD piece mismatches under any g: 0
+pieces matched under the FINAL (accepted) map: 9024 = 752 circles x 12
+  pieces matched, map accepted, eps = -1: 9024
+  pieces matched, map rejected later by the R/T4/T5 check, eps = +1: 4512
+maps that passed F, labelled T pieces, v_i0 and DD but failed R/T4/T5: 448, all eps = +1: True
+circles finally matched with eps = -1: 896, eps = +1: 0, unmatched: 0
+with canpiece's sigma removed: eps = -1: 448, eps = +1: 448, unmatched: 0; DD counter 9024 (= 12 x 752); R/T4/T5 rejections 0

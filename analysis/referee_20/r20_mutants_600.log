@@ -1,0 +1,50 @@
+# r20_mutants.py on a clean archive of d61c7b2, VAL K = 600
+# R19 mutants; clean repo at /tmp/claude-0/s/377435821017/scratchpad/clean ; VAL to K = 600
+
+## annals_fordframe.py
+none (control)                                          CONTROL PASS {'CL': True, 'EQ': True, 'VAL': True}
+successor sign: nv21 = b21 + i b32                      CAUGHT   {'CL': False, 'EQ': True, 'VAL': True}
+swap the two reflection-class maps                      CAUGHT   {'CL': False, 'EQ': True, 'VAL': True}
+reflection class (1,0) mirror: -i conj -> +i conj       CAUGHT   {'CL': False, 'EQ': True, 'VAL': True}
+rotation class (-1,0) cw: -z -> z                       CAUGHT   {'CL': False, 'EQ': True, 'VAL': True}
+class_of inverted (cw <-> mirror)                       CAUGHT   {'CL': False, 'EQ': False, 'VAL': False}
+child roles: kept circle and line swapped               CAUGHT   {'CL': False, 'EQ': True, 'VAL': True}
+child sizes (q1', q2') = (q_kept, q)                    CAUGHT   {'CL': False, 'EQ': True, 'VAL': True}
+p54: v30 = +q i                                         CAUGHT   ('raised', 'AssertionError: ')
+EQ: Def. 7.1 offset (v + i v)/2                         CAUGHT   {'CL': True, 'EQ': False, 'VAL': True}
+EQ: swap T^+ and T^- of every piece (sign labels)       MISSED   {'CL': True, 'EQ': True, 'VAL': True}
+EQ: Def. 7.1 slot map rotated (slot 0 -> v13)           CAUGHT   {'CL': True, 'EQ': False, 'VAL': True}
+EQ: E3 size q1 instead of q2                            CAUGHT   {'CL': True, 'EQ': False, 'VAL': True}
+VAL: reflection laws swapped                            CAUGHT   {'CL': True, 'EQ': True, 'VAL': False}
+
+## annals_fordbase.py
+none (control)                                          CONTROL PASS {'cells: failing checks': '0/627 (T6: 0)', 'VAL circles failing': 0, 'VAL DD pieces matched': 4824}
+drop Q4- (empty)                                        CAUGHT   {'cells: failing checks': '22/627 (T6: 22)', 'VAL circles failing': 268, 'VAL DD pieces matched': 5896}
+Q4- := Q4+ (S4+ = Q4- broken)                           CAUGHT   {'cells: failing checks': '22/627 (T6: 22)', 'VAL circles failing': 268, 'VAL DD pieces matched': 5896}
+swap Q2+ and Q2- (sign)                                 CAUGHT   {'cells: failing checks': '22/627 (T6: 22)', 'VAL circles failing': 268, 'VAL DD pieces matched': 5360}
+swap Q2+ and S2+ (T1+ / T1- slot)                       CAUGHT   {'cells: failing checks': '22/627 (T6: 22)', 'VAL circles failing': 268, 'VAL DD pieces matched': 5360}
+swap Q3+ and S3- (line points)                          CAUGHT   {'cells: failing checks': '0/627 (T6: 0)', 'VAL circles failing': 268, 'VAL DD pieces matched': 5360}
+Q3+ moved to (q2, 0)                                    CAUGHT   {'cells: failing checks': '0/627 (T6: 0)', 'VAL circles failing': 268, 'VAL DD pieces matched': 5896}
+swap Q4+ and S4- (unused by T6)                         CAUGHT   {'cells: failing checks': '0/627 (T6: 0)', 'VAL circles failing': 268, 'VAL DD pieces matched': 5360}
+Q4+ breakpoint form 2q2 -> q1 (x0)                      CAUGHT   {'cells: failing checks': '0/627 (T6: 0)', 'VAL circles failing': 268, 'VAL DD pieces matched': 5896}
+VAL: C4 / kept-circle names swapped                     CAUGHT   {'cells: failing checks': '0/627 (T6: 0)', 'VAL circles failing': 268, 'VAL DD pieces matched': 2144}
+T6 transport off (PHI_R identity)                       CAUGHT   {'cells: failing checks': '44/627 (T6: 44)', 'VAL circles failing': 0, 'VAL DD pieces matched': 4824}
+T6 (c): Q4- replaced by Q4+ in the RHS                  CAUGHT   {'cells: failing checks': '44/627 (T6: 44)', 'VAL circles failing': 0, 'VAL DD pieces matched': 4824}
+
+## L21 c4z_derive.py
+none (control)                                          CONTROL PASS {'ok': True}
+copied CLASSES: reflection maps swapped                 CAUGHT   {'ok': False}
+copied class_of inverted                                CAUGHT   {'ok': False}
+child(): successor sign                                 CAUGHT   {'ok': False}
+STORED premise dropped for C (all 6 placements)         CAUGHT   ('raised', 'KeyError: 0')
+
+## r20_fe_signed.py (R19's own SEQ / RT / DD)
+none (control)       RESULT PASS ; failing groups: [] ; expected PASS
+succsign             RESULT FAIL (mutant succsign) ; failing groups: ['DD'] ; expected: SEQ/RT pass (no successor step), DD fails
+swapmirror           RESULT FAIL (mutant swapmirror) ; failing groups: ['DD'] ; expected: SEQ/RT pass (frame-relative), DD's CL' fails
+mirrorrot            RESULT FAIL (mutant mirrorrot) ; failing groups: ['DD', 'RT', 'SEQ'] ; expected FAIL
+cwrefl               RESULT FAIL (mutant cwrefl) ; failing groups: ['DD', 'RT', 'SEQ'] ; expected FAIL
+def71sign            RESULT FAIL (mutant def71sign) ; failing groups: ['DD', 'RT', 'SEQ'] ; expected FAIL
+swaplabels           RESULT FAIL (mutant swaplabels) ; failing groups: ['SEQ'] ; expected FAIL
+swap42               RESULT FAIL (mutant swap42) ; failing groups: ['DD'] ; expected FAIL
+dropQ4m              RESULT FAIL (mutant dropQ4m) ; failing groups: ['DD'] ; expected FAIL
