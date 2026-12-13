@@ -1510,8 +1510,10 @@ parent:
   2-3 every σ-image of an Annals face is an exact T3/T4/T5 instance for Q1 or Q2', hence (Lemma 7.3 for those
   quadruples, by induction) a touching triple of the mirror circle's tiles, with a unique common vertex. So σ(G)
   ⊆ G(mirror) as a set of faces.
-- σ(G) is already a triangulated torus with F = 12 (P3 via the graph isomorphism), so G(mirror) has no further
-  faces: G(mirror) = σ(G).
+- σ(G) is a triangulated torus (P3, via the graph isomorphism), so with E = σ(E) Lemma 6.1-EDGE's hypotheses hold
+  on the mirror circle: P.graph and P.periodic by the isomorphism, P.ints and P.threes by the touching instances
+  above. Lemma 6.1-EDGE is orientation-free (R14 ruling). Its conclusion, "every intersecting pair is in E", then
+  gives completeness: G(mirror) = σ(G).
 - P4's source triples are the σ-images of the Annals sources, and ρ = their unique common vertex (touching triple).
   This gives L23's 2520/2520 [cert] its proof.
 
