@@ -1,0 +1,44 @@
+diff --git a/lines/L29/idfree.py b/lines/L29/idfree.py
+index 00b7a37..613a056 100644
+--- a/lines/L29/idfree.py
++++ b/lines/L29/idfree.py
+@@ -16,6 +16,8 @@ from psys import real_lower_bound
+ 
+ W = int(sys.argv[1]); H = 3 * W // 2; annals = sys.argv[2]
+ START = sys.argv[3] if len(sys.argv) > 3 else "uR"   # "uR" (proved) or "cert" (V repaired to recurrence: proved by Lemma C)
++KERNEL = sys.argv[4] if len(sys.argv) > 4 else "lsys3"
++DISK = W >= 2000   # stream version values to scratch (memory); does not change the system
+ K, DELTA, BLOCK, MINPIECE = 3.0, 3, 32, W // 3
+ t0 = time.time()
+ Wq, Hq = qdims(W, H)
+@@ -38,7 +40,10 @@ for pid in np.nonzero(cnt >= MINPIECE)[0]:
+     if P is not None: cat[tuple(float(x) for x in A)] = P
+ t_cat = time.time() - t0
+ dummy = np.zeros((Hq, Wq), np.int8)
+-Sy, dom, st = build(W, dummy, H, cont, cat, DELTA, K, MINPIECE, 10 ** 9, BLOCK)
++import os as _os
++from common29 import SCR as _SCR
++Sy, dom, st = build(W, dummy, H, cont, cat, DELTA, K, MINPIECE, 10 ** 10, BLOCK, disk=_os.path.join(_SCR, f"F_idfree_{W}.i32") if DISK else None)
++print(json.dumps(dict(stage="built", versions=int(Sy.nv), pairs=Sy.npairs, pieces=st["pieces_matched"], seconds=round(time.time() - t0, 1))), flush=True)
+ lb = real_lower_bound(W, H, Hq, Wq)
+ cert_info = None
+ if START == "cert":
+@@ -58,7 +63,8 @@ if START == "cert":
+     lb = o
+     cert_info = dict(repair_rounds=rounds, repair_lowered=lowered, initially_unburnt=un0, cert_seconds=round(time.time() - tc, 1))
+ t1 = time.time()
+-k, g, it = Sy.solve_c(Sy.kmax(lb), lb, kernel="lsys3")
++print(json.dumps(dict(stage="start ready", cert=cert_info, seconds=round(time.time() - t0, 1))), flush=True)
++k, g, it = Sy.solve_c(Sy.kmax(lb), lb, kernel=KERNEL)
+ G = Sy.G(k, g)
+ t_solve = time.time() - t1
+ G2, prounds, plowered = Sy.peel(G)
+@@ -67,7 +73,7 @@ from common29 import load_identity
+ eq, U, H_, src = load_identity(W, H)
+ Uf = U.ravel()
+ from collections import Counter
+-res = dict(W=W, H=H, rule=dict(K=K, delta=DELTA, block=BLOCK, minpiece=MINPIECE), start=("floor(u_R)-1" if START == "uR" else "floor(V) repaired to recurrence (Lemma C)"), cert=cert_info,
++res = dict(W=W, H=H, kernel=KERNEL, wall_seconds=round(time.time() - t0, 1), rule=dict(K=K, delta=DELTA, block=BLOCK, minpiece=MINPIECE), start=("floor(u_R)-1" if START == "uR" else "floor(V) repaired to recurrence (Lemma C)"), cert=cert_info,
+            continuum_pieces_ge_minpiece=int((cnt >= MINPIECE).sum()), hessians=len(hess),
+            hessian_status=Counter(str(v).split(":")[0] for v in hess.values()),
+            pieces_with_domain=st["pieces_matched"], versions=int(Sy.nv), pairs=Sy.npairs, dom_cells=int(dom.sum()),
