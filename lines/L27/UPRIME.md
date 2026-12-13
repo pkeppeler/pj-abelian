@@ -84,3 +84,13 @@ no other centroid because the end tiles' offset v_0i is part of a lattice basis 
 ## 3. Consequence for CH
 CH.md sec. 2.2 and 2.3 use (U') only for squares bordering π. With this file, (U') rests on (PA_1) with the corrected
 diagonal plus cited Annals/L23 inputs. **CH has no open input beyond those cited ones.**
+
+## 4. Second proof (L25)
+L25's CHAINS.md sec. 4, Lemma U (commit 6ecf45f), proves (U') differently. It uses 9.8's cross-pair body and 9.7
+telescoping instead of (PA_1), assuming 9.8's cross-pair argument holds at c_i = 1 with the circle-correct diagonal
+edges of sec. 0 here. If that argument holds, (PA_1) is no longer load-bearing for (U'). The two proofs share the
+diagonal correction, the 9.7 telescoping and (E). They differ in how the π-bordering squares are shown to be pieces:
+- here by (PA_1) plus the face walk;
+- in L25 by the cross-pair structure.
+
+R14 referees both.
