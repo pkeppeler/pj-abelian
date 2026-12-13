@@ -277,8 +277,8 @@ adding the chain's translates.
 | sec. 5, Lemma 5.1 (lattice rules), Lemma 5.2 (Λ ⊂ L) | vectors, centroids | short. (a)-(c) and (e) are written out; (d) is "analogous computations" for i = 2, 3 | [cert] c <= 1500 (Λ ⊂ L, det = c) |
 | Def. 7.1, Lemma 7.2 (prototiles) | tiles | complete for existence | [cert] c <= 1500 |
 | Lemma 7.3, Thm 7.4 (tiles are 90°-symmetric discs, tiling, touching structure) | the tiling in Thm R; G2/G3 for single tiles; any general proof of (L1)-(L3) | long; rests on Lemma 6.1 (homotopy argument) and figure-based claims. **Not line-checked** [cited] | [cert] c <= 1500 (disc, area, symmetry, tiling) |
-| secs. 8-9, Lemma 10.1 (boundary strings, tile odometers, gluing, global odometer) | existence of an integer g_C with the pattern | long. **Not line-checked** [cited] | [cert] c <= 300 (pattern = Lap of an integer odometer) |
-| Lemma 10.2 (Lap = 1 on the web), 10.3 (interior Lap) | Lap values in Lemma A and Thm R | induction via the adjacency lemmas of sec. 9. 10.3's centre case uses the Ford formula. **Not line-checked** [cited] | [cert] c <= 300 |
+| secs. 8-9, Lemma 10.1 (boundary strings, tile odometers, gluing, global odometer) | existence of an integer g_C with the pattern | long. **Not line-checked** [cited] | [cert] c <= 600 (pattern = Lap of an integer odometer) |
+| Lemma 10.2 (Lap = 1 on the web), 10.3 (interior Lap) | Lap values in Lemma A and Thm R | induction via the adjacency lemmas of sec. 9. 10.3's centre case uses the Ford formula. **Not line-checked** [cited] | [cert] c <= 600 |
 | Lemma 10.5 (maximality) | **not used**: its Claim is replaced by Thm R; its first reduction is reproved in Thm R step 2 | the Claim's induction is broken (referee 5 A2) | - |
 | Lemma 4.4 (rigidity implies maximality) | Thm R step 3 | complete (referee 5 sec. 4.1) | - |
 
