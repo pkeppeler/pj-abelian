@@ -33,6 +33,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | M2 merged (c471e66): exact boundary -> exact interior (proved); bounding-piece integer formulas miss only cusp/kink cells; running |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c merged): Theorem F no A, B1 (corner pi/2 vs 3pi/2, fix given), C1-C7; sent to L13 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | running: audit of L13 C1a_followup (counterexample vs Annals text, reduction lemma, certificate code, repair attempt) |
+| L19 | (launching) | claude/line-L19-kaiser | Kaiser lim L_m/2m: rho=1 Lemma G variant + cell-level rigidity via Kaiser secs. 3-6 |
 
 ---
 
@@ -325,3 +326,15 @@ Each line targets concrete, testable rules, validated cell by cell against verif
 * **L18, fractal regions at finite W** (`claude/line-L18-fractal`): find down to what piece size finite boards follow
   the Apollonian fill. Characterise the residue: area vs W, structure, and locality (whether a local least-action
   solve inside small gap regions reproduces the exact cells). Decide whether a piece-by-piece exact generator is plausible.
+
+## L19: Kaiser's open question, rigorously  (branch `claude/line-L19-kaiser`, full network)
+
+Why: Kaiser (arXiv 2612.11003, sec. 7) asks for lim L_m/(2m), where L_m is the side of the largest concentric all-2
+square of the identity on Q_m = {-m..m-1}^2. L17 measured L_m = (2m+1)(1 - 1/tau) to within 1.2 cells at 2m = 300..2400,
+and showed the rho = 1 continuum solution u_1 = u*_1 needs no new certificate, only a written variant of Lemma G. What is
+missing is cell-level rigidity: uniform convergence does not control every cell (L17 NOTES 9.3).
+
+Tasks: (1) the rho = 1 Lemma G variant, written; (2) read Kaiser secs. 3-6 (the axis/diagonal characterisation of the
+central constant region, and quadratic growth beyond it from burning) and decide whether they combine with the continuum
+limit to give lim L_m/(2m) = 1 - 1/tau, both directions; (3) write the theorem with explicit dependencies (including
+C1(a), now under review), or report precisely what fails.
