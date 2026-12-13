@@ -1,0 +1,14 @@
+Y0 top cell from extraction {'n': 890, 'Y side unique & correct': 569, 'P side unique & correct': 318, 'intersection = {c}': 800, 'intersection empty': 65}
+   fail: W 62 c 42 Y-side [42] P-side []
+   fail: W 70 c 48 Y-side [47, 48] P-side []
+   fail: W 72 c 49 Y-side [49] P-side []
+   fail: W 78 c 53 Y-side [53] P-side []
+   fail: W 86 c 59 Y-side [58, 59] P-side []
+   fail: W 92 c 63 Y-side [62, 63] P-side []
+Y0 top cell from Y0-Y1 chain (blind) {'n': 983, 'Y side unique & correct': 522, 'P side unique & correct': 346, 'intersection = {c}': 834, 'intersection empty': 73}
+   fail: W 60 c 41 Y-side [41] P-side []
+   fail: W 62 c 42 Y-side [42] P-side []
+   fail: W 70 c 48 Y-side [47, 48] P-side []
+   fail: W 72 c 49 Y-side [49] P-side []
+   fail: W 92 c 63 Y-side [62, 63] P-side []
+   fail: W 109 c 74 Y-side [74, 75] P-side [74, 75]

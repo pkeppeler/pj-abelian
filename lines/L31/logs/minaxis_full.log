@@ -1,0 +1,14 @@
+Y0 from extraction {'n': 1851, 'all survivors consistent at row 0': 1851, 'true survives': 1806, 'true is pointwise <= every other survivor': 919, 'pointwise min exists': 1851, 'c unique & correct (least-column rule)': 1245, 'c unique & correct (no rule)': 1160}
+   miss: W 67 true (c,b,yd) (46, 11, 0) survivors [(11, 0, 46), (12, 0, 45)]
+   miss: W 70 true (c,b,yd) (48, 12, 0) survivors [(12, 0, 48), (13, 0, 47)]
+   miss: W 83 true (c,b,yd) (57, 14, 0) survivors [(14, 0, 57), (15, 0, 56)]
+   miss: W 86 true (c,b,yd) (59, 15, 0) survivors [(15, 0, 59), (16, 0, 58)]
+   miss: W 92 true (c,b,yd) (63, 16, 0) survivors [(16, 0, 63), (17, 0, 62)]
+   miss: W 99 true (c,b,yd) (68, 17, 0) survivors [(17, 0, 68), (18, 0, 67)]
+Y0 from Y0-Y1 chain (blind) {'n': 2125, 'all survivors consistent at row 0': 2125, 'true survives': 1921, 'pointwise min exists': 2125, 'c unique & correct (least-column rule)': 1450, 'c unique & correct (no rule)': 1098, 'true is pointwise <= every other survivor': 1006}
+   miss: W 70 true (c,b,yd) (48, 12, 0) survivors [(12, 0, 48), (13, 0, 47)]
+   miss: W 83 true (c,b,yd) (57, 14, 0) survivors [(14, 0, 57), (15, 0, 56)]
+   miss: W 92 true (c,b,yd) (63, 16, 0) survivors [(16, 0, 63), (17, 0, 62)]
+   miss: W 105 true (c,b,yd) (72, 18, 0) survivors [(18, 0, 72), (19, 0, 71)]
+   miss: W 110 true (c,b,yd) (75, 20, 0) survivors [(20, 0, 75), (21, 0, 74)]
+   miss: W 120 true (c,b,yd) (82, 22, 0) survivors [(22, 0, 82), (23, 0, 81)]

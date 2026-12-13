@@ -1,0 +1,2 @@
+extracted {'n': 890, 'edge rule correct (edge <=> yd>0)': 297, 'c unique & correct (with rule)': 247, 'c unique & correct (without)': 569, 'true survives rule': 269}
+blind chain {'n': 983, 'edge rule correct (edge <=> yd>0)': 410, 'c unique & correct (with rule)': 298, 'c unique & correct (without)': 522, 'true survives rule': 331}
