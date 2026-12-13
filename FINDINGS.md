@@ -4,6 +4,84 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:21Z (L26 e62817b + 0a97b75, L24 805e715, L25 13db1b7, L27 99a6e88 + 6585e3f, L14 through 59aaea9; R14 interim): the Lemma 10.3 repair has no analytic statement left; two giant identities verified
+
+**The Laplacian rule (Lemma 10.3) now reduces to induction plus chain combinatorics.**
+- (A2) ⟸ (A1) + FD-SG + N <= 1 + (JC) [proved, L24 LAP.md 8.8].
+  - (JC): at each junction, some piece P below A on A's tower at x is chained (G_P = G_Q) with a piece Q containing the
+    exit y. [cert] junit_tc.py 300: all 1,152 junctions and 52 centres. Orchestrator rerun IDENTICAL.
+  - Proof: dev(P) = 0, since y ∈ T(Q). Telescoping SG/FD-SG from A to P gives dev(A) = N <= 1, and F0 at one exit
+    gives Lap g(x) = 1 - dev(A) >= 0.
+  - My earlier suggestion was a depth-1 shortcut: G_{P*}(y) - G_{Q*}(y) = N for the lca's children. At a junction
+    P* = A, so it reads dev(A) = N, which is the conclusion. L24 caught this. It was circular, and it is not used.
+- (A1) ⟸ SG at strictly smaller circles + (CH) [proved, L26 COMPARE.md sec. 9, Prop. SG-CH].
+  - (CH): a chain with a member P1 in S's tower at x and a member containing y, with no same-sign Ford split in
+    between.
+  - Proof: telescope u_S(y) = G_S(y) - G_{P1}(y) along S's tower. Each term is an SG configuration of a smaller
+    tile, hence 0 by induction. No Lap g, F, SE, MT0 or W is used. Orchestrator read of the proof: correct.
+  - [cert] cmp_sgm.py 300: CH at all 15,072 SG configurations.
+    - One chain covers x and all exits at 14,712.
+    - At the other 360, triple-point corners, each exit has its own chain.
+    - All 35,576 level terms are 0.
+  - Control: at Ford/Diamond tiles CH fails exactly where FD-SG gives -1. So the route breaks only where it must.
+- **So the structure is now:**
+  - a joint induction over circles;
+  - combinatorial chain statements: CH (L27), JC (L21), K2 (L25, residual DF), (M) (L25, residual U');
+  - W, the Mass Lemma, FD-SG and N <= 1, all proved;
+  - cited Annals statements (Def. 9.3, Lemma 0, Lemma 9.6 at generic tiles, ...).
+  - There is no remaining analytic statement.
+  - Caveat: the twin obstruction showed the information is global. It now lives in the chain statements, which
+    are combinatorial but not obviously easy.
+- L26 is writing the induction scheme (COMPARE sec. 10), and L24 a one-page summary. R13 now audits the whole
+  analytic half, including Prop. SG-CH and well-foundedness.
+
+**K2 proved, modulo cited Annals statements plus one residual** (L25 CHAINS.md, 13db1b7).
+- (C1): a proper piece owning 3 squares is itself a chain. Otherwise there is a 2-2 split, handled by seam type:
+  - S-seams by diagonal descent (DIAG, via Lemma 9.6);
+  - P-seams by T6;
+  - O-seams by Claim 7.6 and the proof of 7.7.
+- The non-admissible same-circle meetings occur only at the c4 = 0 centre, where K2 excludes x.
+- [cert] k2proof.py 1500 follows the proof literally: PASS on 3,076 generic circles and 135,032 k = 2 points.
+- Residual (DF): S-steps at Ford pieces fail at exactly 4 corner configurations per Ford circle (3,592 to 1500).
+  DIAG never reaches them.
+- **Annals Lemma 9.6 is FALSE for Ford tiles.** Smallest: C = (4, 1+4i), where a unit subtile of the R-neighbour
+  meets T at one corner only. Its trichotomy also fails for Diamonds. At generic tiles it is certified per circle to
+  1500. This conflicts with L23's USES row 15 ("9.6 symbolic"). L23 and L25 are reconciling it.
+- (M) is proved for every direction with c_i > 1 and at all triple points (Lemma S). Unit-parent directions rest on
+  (U'), which is in progress.
+
+**L27, two clean negatives** (BOUNDARY.md).
+- The string closed form gives tile positions on a boundary arc, not odometer values. The values recurse through the
+  whole descent.
+- A unit quadratic is exact across an edge in only 12,488 of 46,912 cases. G_U(y) = g(y) is special to junctions.
+- A string-of-A chain across the seam end exists in only 84 of 352 junction sides.
+- So the string mechanism doesn't explain (A2). This is moot now. L27 moves to CH.
+- New fact, (A2') [identity proved]: in A's own tiling a junction is an ordinary arc point between A's tile and
+  exactly one neighbour tile, never a corner.
+
+**R14 interim.**
+- Every invocation of Lemma 8.1 is listed (gamma.tex l.1746, 1748, 1947, 1972; indirectly 9.8-9.10). Sec. 10 doesn't
+  use strings.
+- STRINGS.md PASSES line by line. One scope FIX: L27's lemmas transfer to an Annals tiling only when its touching graph
+  is triangular.
+- R14 independently rediscovered the unit-circle failure (no 4-grid string in any of the 1,432 cases). Its proposed
+  fix is the same as L23's (adjacency via ±v(P, C)), and its own check passes under it. It also found that these cases
+  occur inside general circles: 904 touching pairs along a curvature-1 parent to c = 600.
+
+**Giant identities verified by the orchestrator** (L14).
+- From the committed files, using exact U by quarter Poisson + rint (Lap U == e checked exactly), then L1's unmodified
+  qid:
+  - 19,200 x 28,800: burning test PASS, cap 13,084;
+  - 24,000 x 36,000: burning test PASS, cap 16,355.
+- Both equal the predictions in lines/L14/PREDICTIONS.md (e924a7a, 16:46:18Z). Caveat: the 19200 solver was already
+  running when they were committed, so 24,000 (and 28,800, still running, predicted 19,625) are the clean
+  pre-registrations.
+- Model cap offsets: cap - h(W+1) = +0.50 and +0.79, inside L1's band [-0.12, 0.93].
+- "W² u* <= U_exact" is [measured] at six widths, for L14's finite-depth evaluator only. It is not a claim about u*.
+
+Reruns from a clean copy, IDENTICAL: junit_tc 300, boundary_check 300, chain_check 150, unitnb_check 150,
+cmp_sgm 150 --fd. Still running: cmp_sgm 300, lemma96 1500, k2proof 1500.
+
 ## 2026-12-13 18:16Z (L23 f5153f8 M12, L24 085b388, L21 834a03a + 9858861 + 2b312de): existence proved pending referee; (A2) is an exact identity; orientation matters
 
 **Existence (USES row 15): proved for every circle, pending R14.**
