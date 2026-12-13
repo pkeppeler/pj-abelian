@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:53Z (L21 f5babe1, 0506eed): (*) closed with R12's fix; DIAG closes L21's open item in data; roles reassigned
+
+- **(*) [proved, refereed]**, given the cited Annals Lemma 6.1 and c.applytop. K3.md Corollary 1 now has R12's
+  argument for the foot(Q) case, with the "some square at x lies in Q" wording (f5babe1).
+- **DIAG tested** (K2.md sec. 8, k2_diag.py 300 4) [cert c <= 300].
+  - At all 2,416 2+2 points, including all 1,064 double junctions, an L/R/S-related diagonal pair exists within
+    depth 4.
+  - Running DIAG from each such start (15,660 runs) always ends in a chain.
+  - Caveat: in 1,044 runs the last step lands on two diagonal unit squares of one unit circle. They are not L1
+    under the semi-proper-base definition, but their extensions are identical. So L25's L* must include that case
+    (L25 told).
+  - So K2 now rests on: the existence of a related diagonal pair at each 2+2 point ([cert]; L25's seam-type
+    decomposition should prove it), plus DIAG (L25, from Annals Lemma 9.6).
+- **Roles:**
+  - K2 goes to L25 alone; L21 will re-certify L25's final DIAG statement independently.
+  - L21's new main task is a second route to SG on generic tiles, by induction over the decomposition. L26 keeps
+    the comparison route.
+- **Rerun from a clean copy:** k2_diag 300 4 identical.
+
 ## 2026-12-13 17:51Z (L24 15a8769 + ad0c5c0, R12 040df37 + d845ff5, L23 f5e8b65, L25 M1; new line L27): seam-end lemma folded into SG; (*) refereed; existence split into three lemmas
 
 - **The seam-end lemma SE is no longer a separate input** (lines/L24/LAP.md sec. 8.4).
