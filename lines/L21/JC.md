@@ -1172,3 +1172,43 @@ two-square member is what L23's `annals_rho.py --down` will tabulate.
   sourced in P4 (e.g. ('R11', 'T1-', 'T3+'), ('R20', 'T2-', 'T3+')).
 - So (EF-4) should come out of the same (T7) step plus P4. It is not separate content. The data are [cert] (3360/3360
   junctions, 216/216 centres with one partner, to 600).
+
+### 2.31 (T7-g) restated with L27's sets (JOINTS.md, a749e2b), and what remains vertex-level
+
+**L27's objects** (generic T = T_C, neighbour direction u with parent C_i, π_u = T ∩ (T + u)):
+- the **arc-end set** 𝒜(C) = {ρ(F^0_u), ρ(F^last_u) : the six directions u}, twelve points in closed form,
+  cent(R^-) + κ(e3, e1) and cent(P_{p-1}) + κ(e1, -e2);
+- the **joint set** J_u(C) = {ρ(F) : F a face crossed by (D_-, D_+)} = {cent(P_k) + κ_{C_i}(step_k, across_k)} ∪ (its
+  half-turn image).
+
+L27 proves, given L25 Lemma S / UPRIME (G) / (PA):
+- (a) J_u = the owner-change vertices of π_u (on either side) plus π_u's two endpoints;
+- (b) x ∈ ∂T is a triple point of T's world ⟺ x ∈ 𝒜(C).
+
+**(T7-g), string clause, restated.** Let τ be a 2-1-1 T4/T5 triple at v with generic two-square member U of circle C,
+and v_U = v read in T_C's frame. Then:
+
+> **(T7-g-str)** v_U ∉ 𝒜(C), and v_U ∉ J_u(C) for the (then unique) direction u at v_U.
+
+**Consequences [proved, given L27 (a), (b) and the one-piece lemma of sec. 2.22].**
+- v_U ∉ 𝒜(C) ⟹ v_U is a two-tile point (W2_g), so u is unique and ct_predict applies.
+- v_U ∉ J_u ⟹ v_U is interior to a stretch R^l ∩ S^m of π_u with fixed owners on both sides, so one string tile R^l
+  owns both of U's squares, and S^m owns both of the neighbour's (sec. 2.23's edge-interior form). Then no split at
+  U, and the next state is R^l.
+
+The data are [cert]: the 1120 generic levels of the JC towers and the 456 generic intermediate states of (P) to 600.
+By (a)/(b) these are exactly the cases v_U ∉ 𝒜 ∪ J_u.
+
+**What remains vertex-level.**
+- **(R1) Avoidance.** v is itself a ρ, namely the common vertex of a face of the **X-level** triangulation: L23's
+  P4 / RHO, ρ_X(face) = cent + κ_X(face type), with κ not a linear form. 𝒜(C) and J_u(C) are ρ's of the
+  **C_i-level** triangulation of U's world, cent(P_k) + κ_{C_i}(·). (T7-g-str) says that a ρ of the parent-level
+  triangulation, at a two-square vertex of a member's boundary, never coincides with a ρ of that member's
+  string-level triangulation. Both sides are explicit tables per circle (L23's RHO; L27's κ), so this is a
+  comparison of two κ systems. It is finite per circle, but there is no symbolic form, because κ is not linear.
+- **(R2) Successor triple.** The next state R^l, with the corresponding pieces of V and W at v, is again a 2-1-1 T4/T5
+  triple. That is P4's successor face, which L23's `annals_rho.py --down` will tabulate.
+
+So after L27's sets, (T7-g) is (R1) + (R2). Both are statements about ρ's of two consecutive levels of Claim 7.7's
+triangulations: (R1) the two ρ systems are disjoint at two-square vertices; (R2) consecutive faces nest. A proof would
+come from the Lemma 7.3 / Thm 7.4 induction that produces both triangulations (L23's 6.1*/T6 track).
