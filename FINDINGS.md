@@ -51,6 +51,9 @@ earlier hand-written times ran up to 34 min ahead of the commit).
 - L21: f1_omega2 300, f1_ef4 300, jc_t7 300.
 - L26: p_cert 300, both versions.
 - L31: rgen self-test, which keeps L29 #11.
+- L23: annals_rho 600.
+- L29: binddist 600 (stdout jsonl identical to results/binddist_600.jsonl; brute identity from my own verified cache).
+- L31: shift_table, identical apart from the 2-line markdown header.
 
 Note: my first f1_omega2 rerun was invalid, because `--log` rewrites the committed log in the scratch copy before the comparison. I redid it comparing stdout to the repo log. Earlier L21 reruns compared against the repo copy and are unaffected.
 
