@@ -35,16 +35,42 @@ def config(q, quads):
             META[nm] = (u["C"], u["P"], ga(t1["t"], u["t"]))
     return T, META
 
+MIRROR_SLOT = {1: 1, 2: 3, 3: 2}; MIRROR_T = (1, 0, 3, 2)
+def mren(n):
+    k, i, rest = n[0], int(n[1]), n[2:]
+    return k + str(MIRROR_SLOT[i]) + (rest if k in "TQS" else str(MIRROR_T[int(rest)]))
+
+def mirror(q): return (not any(p[0] <= 1 for p in q.P)) and q.P[0][0] > q.P[2][0] > q.P[1][0]
+
+def faces(q):
+    """Claim 7.7 face orbits with source triples. Annals slot order: annals_rho.FACES (P4). Transposed order
+    (c(P0) > c(P2) > c(P1)): the same table under the unique relabelling slots 2<->3, R index t -> (1,0,3,2)
+    (found by exhaustive search over 288 relabellings; the only one giving 12 single-vertex faces) [cert per circle]."""
+    if mirror(q): return [(f, tuple(mren(n) for n in src)) for f, src in R.FACES]
+    return list(R.FACES)
+
 def generic(q): return not any(p[0] <= 1 for p in q.P) and q.P[0][0] > q.P[1][0] > q.P[2][0]
 
 def rho_table(q, quads, cache={}):
     if q.C in cache: return cache[q.C]
     T, META = config(q, quads); out = {}
-    for face, src in R.FACES:
+    for face, src in faces(q):
         common = set.intersection(*[verts_of(T[n]) for n in src])
         if len(common) == 1:
             (r,) = tuple(common); out[face] = (2 * r[0] - q.D[0], 2 * r[1] - q.D[1])
     cache[q.C] = out; return out
+
+def norm_sq(S):
+    mx = min(x for x, y in S); my = min(y for x, y in S); return frozenset((x - mx, y - my) for x, y in S)
+
+def faces_of(Q, quads, cache={}):
+    """[(face name, rho vertex in Q's frame, {member: squares in Q's frame}, tag)] for G(Q)."""
+    if Q.C in cache: return cache[Q.C]
+    TQ, _ = config(Q, quads); fm = dict(faces(Q)); res = []
+    for f, off in rho_table(Q, quads).items():
+        res.append((f, ((off[0] + Q.D[0]) // 2, (off[1] + Q.D[1]) // 2), {m: TQ[m] for m in fm[f]}, " [mirror]" if mirror(Q) else ""))
+    if len(res) != 12: res = None
+    cache[Q.C] = res; return res
 
 def instance(pcs, quads):
     """like annals_rho.tri_pattern but returns (kind, index of centre X in pcs, centre circle, s)"""
@@ -75,10 +101,10 @@ def main():
     for q in sorted(quads.values(), key=lambda q: q.C[0]): AO.build(q, get, Counter())
     st = Counter()
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
-        if not generic(q): continue
+        if not (generic(q) or mirror(q)): continue
         T, META = config(q, quads)
         def piece(n): C, P, t = META[n]; return (C, (P.D[0] + 2 * t[0], P.D[1] + 2 * t[1]))
-        for face, src in R.FACES:
+        for face, src in faces(q):
             common = set.intersection(*[verts_of(T[n]) for n in src]); (x,) = tuple(common)
             sqs = [(x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1)]
             two = [n for n in src if sum(s_ in T[n] for s_ in sqs) == 2]
@@ -88,63 +114,58 @@ def main():
             fd = any(p[0] == 0 for p in Q.P) or sum(1 for p in Q.P if p[0] == 1) >= 2
             if fd:
                 succ = "TERMINAL (Q = %s is %s); R-tile partners: %s" % (D0, "Ford" if any(p[0] == 0 for p in Q.P) else "Diamond", [n for n in src if n.startswith("R")])
-            elif not generic(Q):
-                succ = "Q NOT IN ANNALS SLOT ORDER (mirror/unit case, not handled)"
             else:
                 tab = rho_table(Q, quads)
+                st[("Q slot order", "Annals order" if generic(Q) else "other order", "rho table faces", len(tab))] += 1
                 vq, _ = AO.vi0(Q); L1, L2 = gi(vq[0]), gi(vq[1])          # L_Q = span(v_0i), undoubled
                 det = L1[0] * L2[1] - L1[1] * L2[0]
                 def inL(w):    # w doubled; is w/2 in L_Q (w even, coordinates integral)?
                     if w[0] % 2 or w[1] % 2: return False
                     u = (w[0] // 2, w[1] // 2)
                     return (u[0] * L2[1] - u[1] * L2[0]) % det == 0 and (L1[0] * u[1] - L1[1] * u[0]) % det == 0
-                d = gs(gk(2, x), Xc)
-                TQ, MQ = config(Q, quads)
-                srcmap = dict(R.FACES)
-                sqs_x = [(x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1)]
-                Xname = src[ix]
-                gown = {}
-                for sq_ in sqs_x:
-                    o = [n for n in src if sq_ in T[n]]
-                    gown[sq_] = "X" if Xname in o else ("other" if o else "none")
+                # Tiles are translates: X = T_Q + t_X in q's frame, so q-frame -> Q-frame is the translation -t_X (no rotation).
+                tX = META[src[ix]][2]
+                xq = (x[0] - tX[0], x[1] - tX[1])
+                srcQ = {n: {(a_ - tX[0], b_ - tX[1]) for (a_, b_) in T[n]} for n in src}
+                assert srcQ[src[ix]] == Q.sq, "X != T_Q"
+                FQ = faces_of(Q, quads)
+                if FQ is None:
+                    succ = ("UNIT-PARENT Q %s (outside P4's scope; orchestrator item 3)" % (D0,) if any(p[0] == 1 for p in Q.P)
+                            else "NO FACE TABLE FOR Q (relabelled table does not give 12 faces)")
+                    FQ = []
                 good = []
-                for r_ in range(4):
-                    y = d
-                    for _ in range(r_): y = gi(y)
-                    for f, off in tab.items():
-                        w = gs(y, off)
-                        if not inL(w): continue
-                        lam2 = w            # doubled lattice shift
-                        ok = True
-                        for sq_ in sqs_x:
-                            c = (2 * sq_[0] + 1 - Xc[0], 2 * sq_[1] + 1 - Xc[1])
-                            for _ in range(r_): c = gi(c)
-                            c = (c[0] + Q.D[0] - lam2[0], c[1] + Q.D[1] - lam2[1])
-                            if c[0] % 2 == 0 or c[1] % 2 == 0: ok = False; break
-                            sqQ = ((c[0] - 1) // 2, (c[1] - 1) // 2)
-                            o = [n for n in srcmap[f] if sqQ in TQ[n]]
-                            inside = any(n[0] in "TQS" for n in o); outside = any(n[0] == "R" for n in o)
-                            if gown[sq_] == "X" and not inside: ok = False; break
-                            if gown[sq_] == "other" and not outside and not (o and not inside): ok = False; break
-                        if ok: good.append(((r_ - s_) % 4, f))
-                rel_r = {}
-                for k_, f in good: rel_r.setdefault(k_, []).append(f)
-                succ = ("successor face %s (rotation r-s=%d)" % (good[0][1], good[0][0]) if len(set(good)) == 1 else
-                        ("AMBIGUOUS %s" % sorted(set(good)) if good else "NO MATCH"))
-                for k_, m in rel_r.items(): st[("rotation r-s", k_)] += 1
-            st[(face, kind, "terminal" if "TERMINAL" in succ else ("matched" if succ.startswith("successor") else ("ambiguous" if succ.startswith("AMB") else ("mirror" if "NOT IN" in succ else "unmatched"))))] += 1
+                for f, rf, mem, how in FQ:
+                    lam = (xq[0] - rf[0], xq[1] - rf[1])
+                    if not inL((2 * lam[0], 2 * lam[1])): continue
+                    corr = {}; ok = True
+                    for m, Sm in mem.items():
+                        S_ = {(a_ + lam[0], b_ + lam[1]) for (a_, b_) in Sm}
+                        hit = [n for n in src if S_ <= srcQ[n]]
+                        if len(hit) != 1: ok = False; break
+                        corr[m] = (hit[0], "=" if S_ == srcQ[hit[0]] else "sub")
+                    if ok: good.append((f + ("" if len({v[0] for v in corr.values()}) == 3 else " [NOT ONE-TO-ONE]") + how, corr))
+                if len(good) == 1 and "NOT" not in good[0][0]:
+                    f, corr = good[0]
+                    succ = "successor face %s via %s" % (f, " ".join("%s->%s%s" % (m, corr[m][0], corr[m][1]) for m in sorted(corr)))
+                    st[("member correspondence", face, f, " ".join(sorted("%s%s" % (corr[m][0][:1] + ("X" if corr[m][0] == src[ix] else ""), corr[m][1]) for m in corr)))] += 1
+                elif FQ:
+                    succ = ("AMBIGUOUS %s" % [g[0] for g in good]) if good else "NO MATCH (no G(Q) face at x' with members inside the source members)"
+            st[(face, kind, "terminal" if "TERMINAL" in succ else "unit-parent Q (P4 scope)" if "UNIT-PARENT" in succ else (("matched" if generic(Q) else "matched (mirror Q)") if succ.startswith("successor") else ("ambiguous" if succ.startswith("AMB") else "unmatched")))] += 1
             if succ.startswith("successor"): st[("successor map", face, succ)] += 1
             JX = {"T1+@0 T2+@0 T3-@0": ["Q2+", "T2+", "T3-"], "T1-@0 T2-@0 T3+@0": ["S2-", "T2-", "T3+"]}
             if face in JX:
-                st[("SELFTEST junction face -> P2 triple", face, "PASS" if sorted(src) == sorted(JX[face]) else "FAIL")] += 1
+                exp = [mren(n) for n in JX[face]] if mirror(q) else JX[face]
+                st[("SELFTEST junction face -> P2 triple", face, "mirror q" if mirror(q) else "Annals q", "PASS" if sorted(src) == sorted(exp) else "FAIL")] += 1
             print("SUCC %d %s | %s | %s | %s centre %s s=%d | %s | two-square member %s" % (q.C[0], q.C[1], face, " ".join(src), kind, src[ix], s_, succ, two))
     # canonicity of the overlap-face successor
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
-        if not generic(q): continue
+        if not (generic(q) or mirror(q)): continue
         T, META = config(q, quads)
         def piece(n): C, P, t = META[n]; return (C, (P.D[0] + 2 * t[0], P.D[1] + 2 * t[1]))
         for cand in (("Q2+", "S3-", "T2+"), ("Q2+", "T1-", "T2+"), ("Q3+", "S2-", "T2-"), ("S2-", "T1+", "T2-")):
-            st[("overlap candidate", cand, "T4/T5 instance" if instance([piece(n) for n in cand], quads) else "NOT an instance")] += 1
+            if mirror(q): cand_q = tuple(mren(n) for n in cand)
+            else: cand_q = cand
+            st[("overlap candidate", cand, "mirror q" if mirror(q) else "Annals q", "T4/T5 instance" if instance([piece(n) for n in cand_q], quads) else "NOT an instance")] += 1
     for k in sorted(st, key=str): print("#", k, st[k])
 
 if __name__ == "__main__":
