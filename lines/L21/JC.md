@@ -1733,3 +1733,55 @@ fcz3 provenance: L24 28bcd18.
   world neighbour. Seen from A, both are among the eight positions.
 - **What proving it needs.** It needs X's odometer near x to agree with A's world odometer. That is LAP 10.4-type
   input (L24), not a new symbolic engine. I have not proved it. c4 > 0 stays [cert to 600].
+
+### 2.44 The c4 > 0 lemma, stated precisely: only (B-F) is needed, and it is the Ford instance of (R1-base) [open]
+
+**What is needed [proved, from L24 LAP.md 10.3/10.5, read-only].** LAP's Theorem 10.3 consumes, for a Ford A, only
+(B) clause 2: x is a non-corner vertex of a line-facing side of A. Lemma 10.5 (fcz3, proved) then produces the
+same-sign Ford split, at A or further down. So the "x is a seam end of A" form (sec. 2.40, 2.43) is stronger than
+what the program uses. Sec. 2.40's reduction says the same: (B) at Ford A ⟸ (B-F). For c4 = 0, (B-F) is BF of
+c4z3.py, now [proved] (sec. 2.42). For c4 > 0, (B-F) is what remains.
+
+**Lemma (B-F, c4 > 0) [open; cert 808/808 to 600, sec. 2.40].**
+- *Hypotheses.* X is generic with c4(X) > 0. x is a vertex of T_X whose four squares lie in T_X and are owned by
+  three distinct level-1 pieces of X. A is the piece owning two of them, and A is Ford (then A is in slot 2 or 3,
+  sec. 2.40).
+- *Conclusion.* x lies on a line-facing side of A, i.e. the two outside squares lie across a side whose outward
+  normal is ±v(L, A).
+- *Equivalent world form.* In L23 11.14's frame for A, F = [0,q)², with
+  - the line neighbours F ± v30 = F ± (q, 0) on the left and right;
+  - F + v10 = F + (-q1, q) and F - v20 = F + (q2, q) above;
+  - F - v10 and F + v20 below.
+
+  A's only two-square boundary vertices that are not two-tile points of A's world are its world triple points
+  (q2, q) on the top side and (q1, 0) on the bottom side. Non-corner two-square vertices on the top/bottom sides
+  other than these are excluded too, since they would have both outside squares in one non-line neighbour, contrary
+  to (B-F). So (B-F) says: **x is not on A's top or bottom side**. In particular X's level-1 junction positions avoid
+  A's world triple points, which are ρ's of A's world triangulation, the common vertices of (F, F + v10, F - v20)
+  and of its central image.
+- *So this is (R1-base) for Ford C.* (R1-base) (sec. 2.35) says that for generic C, Ω(C) avoids 𝒜(C) ∪ J(C), the
+  ρ's of C's string/world triangulation. (B-F, c4 > 0) is the same statement with C Ford: Ω_Ford(C) avoids C's world
+  triple points on its non-line-facing sides. The two sides of it are:
+  - the X-level ρ: a level-1 junction placed by Def. 7.1 offsets of X's generic quadruple;
+  - the C-level ρ: explicit in (q1, q2) by 11.14 and FE.
+
+**Is the needed input proved anywhere? No.**
+- LAP 10.4 (Diamond continuation, dcz3) and 10.5 (Ford continuation, fcz3) are statements about A's own tile and
+  world. They take (B) as input and do not produce it.
+- referee_19 sec. 6 proves the ρ data transport v' = e v, a' = e(a - (1+i) conj v), and the tile layout, for
+  right-line Ford circles. That transports A's own frame between line classes; FE (L23 11.16) already gives A's frame
+  in every class. Neither places X's other level-1 pieces relative to A.
+- What is missing is the X-side placement: where X's Y- and pred-pieces meet A's boundary, for generic Y. It is
+  exactly the missing ingredient of (R1-base): a Def. 7.1-level junction of a generic quadruple compared with the
+  member's own triangulation. Here the member's triangulation is explicit (Ford), so it is the easiest instance of
+  (R1-base).
+- **Proposed owner: L24, as the Ford case of (R1-base),** with the same method, whatever it is for generic C. The
+  generic κ-comparison is replaced by the explicit Ford world from 11.14/FE. If (R1-base)'s proof goes through
+  L23's vertex-level 7.3 induction, the Ford base of that induction (L23 11.14) is where this case lives.
+
+**Heuristic, for whoever takes it (not checked).** Lemma 5.1 gives v(L, A)² = w_L c_A. The tile directions are
+"square roots" of packing directions, so A's line-facing normal corresponds to the tangency direction toward L, and
+the top/bottom normals to the far side of A (between its two Ford parents). The c4 > 0 circles X with A as slot-2/3
+parent sit in the gaps of A adjacent to L, between L and a Ford parent. The far gap is where the c4 = 0 circle and
+its descendants live; at c4 = 0, BF holds anyway by c4z3. A proof might bound the argument of cent(T_Y) - cent(T_A)
+from Def. 7.1 by the gap's angular range. I have not tested this.
