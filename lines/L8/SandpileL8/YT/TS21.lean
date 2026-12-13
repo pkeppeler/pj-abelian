@@ -109,8 +109,62 @@ theorem t451 : TestP Qn21 Qd21 false true (-1) (.L 5) (.R 2) (.L 5) (.HL 4) 0 0 
 theorem t458 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 1) (.P 0) (.P 3) 0 0 0 0 :=
   testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P1 ok_P0 ok_P3 wok_P0 wok_P1 wok_P0 wok_P3
 
+theorem t461 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 1) (.P 0) (.P 2) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P1 ok_P0 ok_P2 wok_P0 wok_P1 wok_P0 wok_P2
+
+theorem t462 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 1) (.P 0) (.P 2) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P1 ok_P0 ok_P2 wok_P0 wok_P1 wok_P0 wok_P2
+
+theorem t464 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 1) (.P 0) (.P 4) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P1 ok_P0 ok_P4 wok_P0 wok_P1 wok_P0 wok_P4
+
 theorem t468 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 1) (.P 0) (.HL 2) 0 0 0 0 :=
   testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P1 ok_P0 ok_HL2 wok_P0 wok_P1 wok_P0 wok_HL2
+
+theorem t469 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 1) (.P 0) (.L 5) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L1 ok_P0 ok_L5 wok_P0 wok_L1 wok_P0 wok_L5
+
+theorem t470 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 1) (.P 0) (.L 3) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L1 ok_P0 ok_L3 wok_P0 wok_L1 wok_P0 wok_L3
+
+theorem t471 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 1) (.P 0) (.L 2) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L1 ok_P0 ok_L2 wok_P0 wok_L1 wok_P0 wok_L2
+
+theorem t472 : TestP Qn21 Qd21 false true (1) (.P 0) (.L 1) (.P 0) (.L 2) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L1 ok_P0 ok_L2 wok_P0 wok_L1 wok_P0 wok_L2
+
+theorem t473 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 1) (.P 0) (.L 4) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L1 ok_P0 ok_L4 wok_P0 wok_L1 wok_P0 wok_L4
+
+theorem t474 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 7) (.P 0) (.P 1) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P7 ok_P0 ok_P1 wok_P0 wok_P7 wok_P0 wok_P1
+
+theorem t475 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 7) (.P 0) (.P 1) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P7 ok_P0 ok_P1 wok_P0 wok_P7 wok_P0 wok_P1
+
+theorem t476 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 7) (.P 0) (.L 1) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L7 ok_P0 ok_L1 wok_P0 wok_L7 wok_P0 wok_L1
+
+theorem t477 : TestP Qn21 Qd21 false true (1) (.P 0) (.L 7) (.P 0) (.L 1) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L7 ok_P0 ok_L1 wok_P0 wok_L7 wok_P0 wok_L1
+
+theorem t480 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 5) (.P 0) (.P 6) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P5 ok_P0 ok_P6 wok_P0 wok_P5 wok_P0 wok_P6
+
+theorem t481 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 5) (.P 0) (.P 6) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P5 ok_P0 ok_P6 wok_P0 wok_P5 wok_P0 wok_P6
+
+theorem t491 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 5) (.P 0) (.L 6) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L5 ok_P0 ok_L6 wok_P0 wok_L5 wok_P0 wok_L6
+
+theorem t492 : TestP Qn21 Qd21 false true (1) (.P 0) (.L 5) (.P 0) (.L 6) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L5 ok_P0 ok_L6 wok_P0 wok_L5 wok_P0 wok_L6
+
+theorem t494 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 6) (.P 0) (.P 7) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P6 ok_P0 ok_P7 wok_P0 wok_P6 wok_P0 wok_P7
+
+theorem t495 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 6) (.P 0) (.P 7) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P6 ok_P0 ok_P7 wok_P0 wok_P6 wok_P0 wok_P7
 
 theorem t500 : TestP Qn21 Qd21 false true (-1) (.P 0) (.P 6) (.P 0) (.HL 4) 0 0 0 0 :=
   testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P6 ok_P0 ok_HL4 wok_P0 wok_P6 wok_P0 wok_HL4
@@ -118,8 +172,44 @@ theorem t500 : TestP Qn21 Qd21 false true (-1) (.P 0) (.P 6) (.P 0) (.HL 4) 0 0 
 theorem t501 : TestP Qn21 Qd21 false true (-1) (.P 0) (.P 6) (.P 0) (.HR 2) 0 0 0 0 :=
   testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P6 ok_P0 ok_HR2 wok_P0 wok_P6 wok_P0 wok_HR2
 
+theorem t503 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 6) (.P 0) (.L 7) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L6 ok_P0 ok_L7 wok_P0 wok_L6 wok_P0 wok_L7
+
+theorem t504 : TestP Qn21 Qd21 false true (1) (.P 0) (.L 6) (.P 0) (.L 7) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L6 ok_P0 ok_L7 wok_P0 wok_L6 wok_P0 wok_L7
+
+theorem t516 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 3) (.P 0) (.P 4) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P3 ok_P0 ok_P4 wok_P0 wok_P3 wok_P0 wok_P4
+
+theorem t517 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 3) (.P 0) (.P 4) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P3 ok_P0 ok_P4 wok_P0 wok_P3 wok_P0 wok_P4
+
 theorem t518 : TestP Qn21 Qd21 false true (-1) (.P 0) (.P 3) (.P 0) (.HL 2) 0 0 0 0 :=
   testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P3 ok_P0 ok_HL2 wok_P0 wok_P3 wok_P0 wok_HL2
+
+theorem t519 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 3) (.P 0) (.L 4) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L3 ok_P0 ok_L4 wok_P0 wok_L3 wok_P0 wok_L4
+
+theorem t520 : TestP Qn21 Qd21 false true (1) (.P 0) (.L 3) (.P 0) (.L 4) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L3 ok_P0 ok_L4 wok_P0 wok_L3 wok_P0 wok_L4
+
+theorem t527 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 2) (.P 0) (.P 3) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P2 ok_P0 ok_P3 wok_P0 wok_P2 wok_P0 wok_P3
+
+theorem t528 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 2) (.P 0) (.P 3) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P2 ok_P0 ok_P3 wok_P0 wok_P2 wok_P0 wok_P3
+
+theorem t533 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 2) (.P 0) (.L 3) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L2 ok_P0 ok_L3 wok_P0 wok_L2 wok_P0 wok_L3
+
+theorem t534 : TestP Qn21 Qd21 false true (1) (.P 0) (.L 2) (.P 0) (.L 3) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L2 ok_P0 ok_L3 wok_P0 wok_L2 wok_P0 wok_L3
+
+theorem t537 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 4) (.P 0) (.P 5) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P4 ok_P0 ok_P5 wok_P0 wok_P4 wok_P0 wok_P5
+
+theorem t538 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 4) (.P 0) (.P 5) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P4 ok_P0 ok_P5 wok_P0 wok_P4 wok_P0 wok_P5
 
 theorem t540 : TestN Qn21 Qd21 false true (1) (.P 0) (.P 4) (.P 0) (.P 6) 0 0 0 0 :=
   testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P4 ok_P0 ok_P6 wok_P0 wok_P4 wok_P0 wok_P6
@@ -132,6 +222,12 @@ theorem t546 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 4) (.P 0) (.HR 2) 0 0 0
 
 theorem t547 : TestP Qn21 Qd21 false true (1) (.P 0) (.P 4) (.P 0) (.HR 4) 0 0 0 0 :=
   testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_P4 ok_P0 ok_HR4 wok_P0 wok_P4 wok_P0 wok_HR4
+
+theorem t548 : TestN Qn21 Qd21 false true (1) (.P 0) (.L 4) (.P 0) (.L 5) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L4 ok_P0 ok_L5 wok_P0 wok_L4 wok_P0 wok_L5
+
+theorem t549 : TestP Qn21 Qd21 false true (1) (.P 0) (.L 4) (.P 0) (.L 5) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_P0 ok_L4 ok_P0 ok_L5 wok_P0 wok_L4 wok_P0 wok_L5
 
 theorem t564 : TestN Qn21 Qd21 false true (-1) (.P 6) (.H 3) (.P 6) (.L 1) 0 0 0 0 :=
   testN_of .leaf piece21_ok (by decide +kernel) ok_P6 ok_H3 ok_P6 ok_L1 wok_P6 wok_H3 wok_P6 wok_L1
@@ -162,6 +258,57 @@ theorem t572 : TestN Qn21 Qd21 false true (-1) (.P 6) (.H 3) (.P 6) (.L 2) 0 0 0
 
 theorem t573 : TestN Qn21 Qd21 false true (-1) (.P 6) (.H 3) (.P 6) (.L 4) 0 0 0 0 :=
   testN_of .leaf piece21_ok (by decide +kernel) ok_P6 ok_H3 ok_P6 ok_L4 wok_P6 wok_H3 wok_P6 wok_L4
+
+theorem t576 : TestN Qn21 Qd21 false true (1) (.L 6) (.R 1) (.L 6) (.R 5) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_R5 wok_L6 wok_R1 wok_L6 wok_R5
+
+theorem t579 : TestN Qn21 Qd21 false true (1) (.L 6) (.R 1) (.L 6) (.R 3) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_R3 wok_L6 wok_R1 wok_L6 wok_R3
+
+theorem t581 : TestN Qn21 Qd21 false true (1) (.L 6) (.R 1) (.L 6) (.R 2) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_R2 wok_L6 wok_R1 wok_L6 wok_R2
+
+theorem t582 : TestP Qn21 Qd21 false true (1) (.L 6) (.R 1) (.L 6) (.R 2) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_R2 wok_L6 wok_R1 wok_L6 wok_R2
+
+theorem t584 : TestN Qn21 Qd21 false true (1) (.L 6) (.R 1) (.L 6) (.R 4) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R1 ok_L6 ok_R4 wok_L6 wok_R1 wok_L6 wok_R4
+
+theorem t588 : TestN Qn21 Qd21 false true (1) (.L 6) (.R 7) (.L 6) (.R 1) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R7 ok_L6 ok_R1 wok_L6 wok_R7 wok_L6 wok_R1
+
+theorem t589 : TestP Qn21 Qd21 false true (1) (.L 6) (.R 7) (.L 6) (.R 1) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R7 ok_L6 ok_R1 wok_L6 wok_R7 wok_L6 wok_R1
+
+theorem t591 : TestN Qn21 Qd21 false true (1) (.L 6) (.R 5) (.L 6) (.P 6) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R5 ok_L6 ok_P6 wok_L6 wok_R5 wok_L6 wok_P6
+
+theorem t592 : TestP Qn21 Qd21 false true (1) (.L 6) (.R 5) (.L 6) (.P 6) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R5 ok_L6 ok_P6 wok_L6 wok_R5 wok_L6 wok_P6
+
+theorem t595 : TestN Qn21 Qd21 false true (1) (.L 6) (.P 6) (.L 6) (.R 7) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_P6 ok_L6 ok_R7 wok_L6 wok_P6 wok_L6 wok_R7
+
+theorem t596 : TestP Qn21 Qd21 false true (1) (.L 6) (.P 6) (.L 6) (.R 7) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_P6 ok_L6 ok_R7 wok_L6 wok_P6 wok_L6 wok_R7
+
+theorem t604 : TestN Qn21 Qd21 false true (1) (.L 6) (.R 3) (.L 6) (.R 4) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R3 ok_L6 ok_R4 wok_L6 wok_R3 wok_L6 wok_R4
+
+theorem t605 : TestP Qn21 Qd21 false true (1) (.L 6) (.R 3) (.L 6) (.R 4) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R3 ok_L6 ok_R4 wok_L6 wok_R3 wok_L6 wok_R4
+
+theorem t611 : TestN Qn21 Qd21 false true (1) (.L 6) (.R 2) (.L 6) (.R 3) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R2 ok_L6 ok_R3 wok_L6 wok_R2 wok_L6 wok_R3
+
+theorem t612 : TestP Qn21 Qd21 false true (1) (.L 6) (.R 2) (.L 6) (.R 3) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R2 ok_L6 ok_R3 wok_L6 wok_R2 wok_L6 wok_R3
+
+theorem t618 : TestN Qn21 Qd21 false true (1) (.L 6) (.R 4) (.L 6) (.R 5) 0 0 0 0 :=
+  testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R4 ok_L6 ok_R5 wok_L6 wok_R4 wok_L6 wok_R5
+
+theorem t619 : TestP Qn21 Qd21 false true (1) (.L 6) (.R 4) (.L 6) (.R 5) 0 0 0 0 :=
+  testP_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_R4 ok_L6 ok_R5 wok_L6 wok_R4 wok_L6 wok_R5
 
 theorem t624 : TestN Qn21 Qd21 false true (-1) (.L 6) (.H 3) (.L 6) (.L 1) 0 0 0 0 :=
   testN_of .leaf piece21_ok (by decide +kernel) ok_L6 ok_H3 ok_L6 ok_L1 wok_L6 wok_H3 wok_L6 wok_L1

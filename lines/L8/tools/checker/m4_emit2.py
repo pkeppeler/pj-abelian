@@ -24,6 +24,10 @@ def inst_key(k, tst, box, kind):
     return (k, names, sg, (ka, kk, kb, kl), kind)
 Srel = [r for r in REC if r["rel"][1] in ("S1", "S2", "S3", "S4")]
 Sidx = set()
+for r in REC:
+    if r["rel"][1] in ("fan3", "fanstrict"):
+        for t in r["strict"]: Sidx.add(idx[inst_key(r["k"], t, r["box"], "P")])
+        for t in r["nonneg"]: Sidx.add(idx[inst_key(r["k"], t, r["box"], "N")])
 for r in Srel:
     for t in r["strict"]: Sidx.add(idx[inst_key(r["k"], t, r["box"], "P")])
     for t in r["nonneg"]: Sidx.add(idx[inst_key(r["k"], t, r["box"], "N")])
@@ -175,7 +179,7 @@ noncomputable def pt{k} (ρ : PR) (s w : ℝ) : Pt := ptObj ρ s (P2.ev Qn{k} s 
 # shards: shard 0 gets TS + R files; distribute T chunks greedily
 NS = 3
 load = [sum(1 for i in Sidx), 0, 0]
-assign = [["YCover"] + [f"YT.TS{k}" for k in sorted(by_piece) if any(i in Sidx for i, _ in by_piece[k])] + [f"YR.R{k}" for k in sorted(rels_by_piece)], [], []]
+assign = [["YCover", "YAssemble"] + [f"YT.TS{k}" for k in sorted(by_piece) if any(i in Sidx for i, _ in by_piece[k])] + [f"YR.R{k}" for k in sorted(rels_by_piece)], [], []]
 for nm, n in sorted(chunks, key=lambda x: -x[1]):
     j = min(range(NS), key=lambda j: load[j]); assign[j].append("YT." + nm); load[j] += n
 for j in range(NS):
