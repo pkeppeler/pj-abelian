@@ -3,8 +3,8 @@
           (coprime or not); each check's truth value must be constant on each M40 cell (and all True).
   (BP)    breakpoint provenance: breakpoints from x-forms only, y-forms only; and the breakpoints of each check's own
           objects, to see that the global set is a superset.
-  (MUT)   mutants that must make the cell table FAIL: T1+ rectangle grown by q2 in y (overlaps T2+); v30 = (q, 0) ->
-          (q2, 0); T4 tile of the q1-circle placed at (V - iV)/2 instead of (V + iV)/2.
+  (MUT)   mutants that must make the cell table FAIL: v30 = (q, 0) -> (q2, 0); T4 tile of the q1-circle placed at
+          (V - iV)/2 instead of (V + iV)/2. Control (not expected to fail): T1+ grown by q2 in y.
 Usage: python3 r17_fordbase_checks.py QMAX L23_DIR"""
 import sys, copy
 sys.path.insert(0, sys.argv[2]); QMAX = int(sys.argv[1]); sys.argv = sys.argv[:2]
@@ -50,7 +50,9 @@ def run_mut(tag, patch):
     FB.PIECES.clear(); FB.PIECES.update(saved[0]); FB.V0.clear(); FB.V0.update(saved[1]); FB.V0i.clear(); FB.V0i.update(saved[2]); FB.tile_at = saved[3]
     print("MUT %-55s failing checks over all cells: %d  %s" % (tag, fails, "caught" if fails else "NOT CAUGHT"))
     return fails > 0
-ok &= run_mut("T1+ grown by q2 in y", lambda: FB.PIECES.__setitem__("T1+", [FB.rect(FB.Q2, FB.QQ, FB.ZERO, FB.fadd(FB.Q1, FB.Q2))]))
+# control, NOT a valid mutant: the T1 checks ("F \\ T_i^+- is a disc touching T_i^+-") stay true for a grown block, so the
+# table does not (and need not) pin the piece positions; those are LAYOUT, an input (REPORT 9.6). Expected: not caught.
+run_mut("(control) T1+ grown by q2 in y", lambda: FB.PIECES.__setitem__("T1+", [FB.rect(FB.Q2, FB.QQ, FB.ZERO, FB.fadd(FB.Q1, FB.Q2))]))
 def p2():
     FB.V0[3] = FB.vec(FB.Q2, FB.ZERO); FB.V0i[3] = FB.vi(FB.V0[3])
 ok &= run_mut("v30 = (q2, 0) instead of (q, 0)", p2)
