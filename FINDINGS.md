@@ -4,6 +4,38 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:45Z (L23 b956d41 M17; L24 82cf972 + ccae428; librarian 230a1a4): 9.6 proved at Ford c > 4 given T6; (O3) proved; Pegden-Smart Thm 22 details
+
+**L23 REPORT 10.13 (M17).** Lemma 9.6 at Ford circles c > 4 is proved given cited T6.
+- All 896 Ford circles c > 4 up to 1500 have exactly 4 layout signatures: the line in slot 3 or 2, and the second
+  parent Ford or unit.
+- With the line in slot 3, every edge pair is one of the pairs annals_96sym already proves: the R-part, plus the 10
+  figure T-R pairs that avoid the line. The identities need only Lemma 5.1(a)-(c), which holds with a line. A unit C2
+  uses R14-5's unit L.
+- Slot 2 is the mirror case, checked on all 448 such circles.
+- Completeness of the pair list is Lemma 7.3 T6 for Ford circles [cited, cert].
+
+**Row 15 is now proved for general c, given cited Annals lemmas (T6 above all).** The 8.1 package is refereed (R14).
+The 9.6 parts (M13, M15, M17) have now gone to R14. annals_96ford 1500 reran IDENTICAL.
+
+**L24.**
+- R13-1..5 and the nits applied in LAP 8.4-8.5.
+- (O3) [proved] in LAP 8.9: every junction is 2-1-1. Inputs: the cited vertex form of Claim 7.9 c.isolatetwin, the
+  same input the refereed Mass Lemma step 4(i) uses, and L21 P1 Step 3 (refereed R9).
+  - A junction carrying an overlap square is a change vertex of ∂Q.
+  - There all four squares lie in T_1^±, so k = 2, a contradiction.
+- o3check 1500: 12,304 junctions, all 2-1-1. Reran IDENTICAL.
+
+**Librarian, for L16** (docs/library/PS_THM22.md): Pegden-Smart Thm 22 gives sup |u_n - n^2 u-bar| <= L n^{2-eps/8}
+whenever u-bar is eps-approximated (Def. 21).
+- Setting: bounded convex domains with sink (Dirichlet zero) data, so a rectangle qualifies.
+- The only eps-approximation claimed in the paper is for the square, cutoff 2, and it is asserted without a written
+  argument.
+- eps enters only through the exceptional fraction K n^-eps and the local radius n^{1-eps}.
+- Orchestrator reading, to be verified by L16: our U* is PS problem (1) with constant 3 in place of 2 and zero data, so
+  the librarian's "nonzero boundary data" caveat is likely moot; the Hessian set shifts by diag(1, 0).
+- L16 is checking whether our limit is eps-approximated, via Apollonian piece counts plus LPS patterns.
+
 ## 2026-12-13 18:43Z (L27 08023cf + e19603b; L21 461fb47 + 452ed1b; R13 030953a + 42ad6d8): (N0) proved; R13: no analytic statement open in the scheme
 
 **(N0) [proved], L27 CH.md sec. 7.** A Ford level split at x forces T to own 2 squares there.
