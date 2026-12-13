@@ -1,0 +1,12 @@
+ref12_seam.py K = 1500: 4024 tiles
+  T3 Nbar in union (m=2): 533520
+  T3 Nbar in union (m=3): 48288
+  T4 pair differs by +-v_j0: 581808
+  tiles at x = 2: 533520
+  tiles at x = 3: 24144
+failures: 0 []
+RESULT: PASS
+
+real	3m25.413s
+user	3m23.964s
+sys	0m0.826s

@@ -1,0 +1,13 @@
+first k = 2 point where pairs give only Lap >= 0: (33, (49, 36)) (0, -2)
+   achieved by ('R', 2, 1) 264
+   achieved by ('S', 1, 1) 576
+   achieved by ('S', 1, 2) 64
+   achieved by ('S', 1, 3) 76
+   achieved by ('S', 2, 2) 192
+   achieved by ('S', 3, 1) 20
+   first k2 without pair equality 1
+   k2 best bound 0 88
+   k2 best bound 1 728
+   k2c best bound 0 24
+   k3 best bound 0 352
+K = 150 time 16.1s
