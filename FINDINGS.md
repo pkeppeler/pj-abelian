@@ -4,6 +4,29 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:29Z (L21 198be63..386bb1f, L24 e19bc04, de74421): second implementation agrees; R12 fixes applied
+
+- **L21 independent check of L24's F and (J)** (`k3_pairs.py`, written from scratch on ref8 tiles and R10's toppled
+  odometer, with its own L/R/S adjacency), c <= 600, depth 3:
+  - F holds at all 2,780,096 (pair, x, y) tests.
+  - (J): a suitable pair exists at all 3360 k = 3 points and at all 108 c4 = 0 centres. The centres need depth 3.
+  - The identity Lap g(x) = 1 + Σ D is used correctly, signs included.
+  - No W point with k >= 4 other than the centre exists.
+  - So two codes that share nothing agree on every input to the (LB) step to 600. L24's k3pair 600 log (de74421)
+    matches: (J) at all 3360 junctions and 108 centres.
+- **L21 transport route: STOPPED (negative result).**
+  - In the two-square subtile's own tiling, the junction is an ordinary seam point, so Δ becomes a second difference
+    of g across a virtual neighbour V. [proved, given a cert fact]
+  - But g - G_S on foot(V) is a staircase with values 0/-1, and -2 at 136 of 608 junctions with c <= 200.
+  - So the route needs boundary data of the same seam-end kind, and gives no proof.
+- **L24 e19bc04:** referee 12's fixes F1-F11 applied to LAP.md. R12's three open inputs now map to:
+  - (LB) at k = 3 points and the centre: covered by H(c), via SE-i;
+  - "no generic k >= 4 point": a separate combinatorial input, [cert] 1500 by R12, also [cert] 600 by L21;
+  - K2 and (M) in chain form: chain existence (L25).
+- **Next:** L21 proves "no k >= 4 W point" and k(cent) = 2 (combinatorial), then decides whether descent on SE-i is a
+  genuinely separate route.
+- **Rerun from a clean copy:** L21's k3_pairs 300 3: running; result to follow.
+
 ## 2026-12-13 17:27Z (L24 2d5d0ba): F is false for cousin pairs; the open inputs split into two kinds
 
 - **Correction (L24):** the pair lemma F's covered-edge agreement is FALSE for general touching pieces.
