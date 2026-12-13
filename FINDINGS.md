@@ -4,6 +4,63 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:43Z (L27 08023cf + e19603b; L21 461fb47 + 452ed1b; R13 030953a + 42ad6d8): (N0) proved; R13: no analytic statement open in the scheme
+
+**(N0) [proved], L27 CH.md sec. 7.** A Ford level split at x forces T to own 2 squares there.
+- Triple points are excluded by (END).
+- At 2-2 points, (N0) reduces to Lemma N0-Ford: across a same-sign Ford seam end there is no L* pair.
+- Proof of N0-Ford:
+  - Ford corner towers are squares anchored at the corner, so the pair is a pure shift (r, 0).
+  - For r >= 2: Λ_{a/b} = <(0, b), (b, b1)> excludes (r, 0).
+  - For r = 1: the unit Hessian entry H_11 = 1 contradicts the affine bottom row of g_Q, which is 0 there.
+  - At opposite-sign ends the shift is (0, r) ∈ Λ and H_22 = 0, so L* pairs exist there (504/508 to 400).
+  - Hand-checked by the orchestrator. The r = 1 step uses the unit orientation (A_U)_11 = 1, which R13 also flags as
+    load-bearing (R13-4).
+- Evidence: n0_ford 400 (508 same-sign ends, 0 L* pairs) reran IDENTICAL from a clean copy. ch_check 600 gives 84,112
+  pairs, 0 failures, N = 0 throughout.
+- **CH now rests only on (U').**
+
+**L21.**
+- Bridge test, negative [cert 300, forced]: Q_i is never an A-world piece. Every A-world piece through y has G = g + 1,
+  because dev(A) = 1. So (E_L21) does not follow from Lemma S in A's world. jc_world 300 reran IDENTICAL.
+- Descent [cert 300], local 60% of junction witnesses:
+  - R-adjacent parents (736) give children in the same Def. 7.1 slot j with opposite sign.
+  - S-adjacent parents (640) give opposite sign, mostly different j.
+  - Candidate (R→L) [open]: R-adjacent X, Y of C' give X.T_j^s and Y.T_j^-s left-lattice adjacent. This is a finite
+    symbolic identity. L21 is proving it by reusing L23's annals_96sym tables and L27's (E_L27). L23 M16 cautions
+    that 9.6's S-part gives LEFT for only 6 of 18 figure pairs.
+
+**Referee R13.** First pass (030953a) on LAP 8.4-8.5, COMPARE 3/5 and SG.md 3; second pass (42ad6d8) on the current
+route (LAP 8.8, JC, COMPARE 9-11). No FAIL in either.
+- Verdicts:
+  - FD-SG: PASS WITH FIXES.
+  - Transport: PASS WITH FIXES.
+  - F0/SE1/SG1: PASS WITH FIXES.
+  - Tower lemma: PASS.
+  - N <= 1: PASS, by hand.
+  - SG-CH: PASS WITH FIXES.
+  - 8.8: PASS WITH FIXES, non-circular. dev(P) = 0 comes from JC, every SG instance used is below c0, and F0 for A
+    uses only W(C_A).
+  - IND(C): well founded. W, (M), K2, Mass, NK4, JC and CH need neither SG(C) nor 10.3(C).
+- First-pass finding (sec. 5): on the old route (towers to unit level at U), the base IS (LB) restated. This confirms
+  why the project moved to the JC route.
+- Fixes, assigned:
+  - R13-1..5 to L24 (FD-SG transfer via sec. 5 symmetries, k >= 2, "with an exit", the unit orientation input,
+    the one-owner clause at FD levels);
+  - R13-6, R13-7, R13-8 to L26. R13-7: K2 and (M) depend on (DF) through DIAG at Ford pieces, not only on 9.6 at
+    generic tiles. R13-8: the overlap remark in SG-CH is wrong in the mixed case; the step is still covered;
+  - the R13-5 part of SG.md to L21.
+- R13's bottom line, verbatim in substance: **no analytic statement is open in the 8.8 / COMPARE 11 scheme.**
+- Open statements, all combinatorial or cited:
+  1. CH, now only (U') [L25, with L27];
+  2. JC, now only (E_L21) [L21]; (O3) "no overlap square at a junction" for c4 >= 1 [L24; cert 600];
+  3. K2 and (M) via (DF) [L26] and (U');
+  4. SG's one-owner clause at Diamond corners [L24; cert; Ford corners proved];
+  5. FD-ID including the sec. 5 symmetry transfer [L24];
+  6. the cited Annals statements (row 15 now rests only on 9.6 at Ford c > 4 [L23; cert 1500] plus T6 [cited]).
+- Reruns from a clean copy: r13_tower 600 and r13_ustruct 600 IDENTICAL apart from timing lines. r13_fdsg 300 150
+  and r13_overlap 300 are still running.
+
 ## 2026-12-13 18:38Z (L23 5497095, M15): Lemma 9.6 proved at every Diamond circle; row 15 now rests on Ford c > 4 and T6
 
 **L23 REPORT 10.12 [proved].** Lemma 9.6 is proved at every Diamond circle D_k (two chains, c = 2k(k+1)), for all k.
