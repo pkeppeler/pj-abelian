@@ -960,3 +960,54 @@ A per-circle proof of (P) would be carried by the same induction (Lemma 6.1 with
 that L23 is setting up for T6 (REPORT sec. 11, M20-M23). I do not see a route that avoids it. **Status: (b) reduced to
 (T7) inside the Lemma 7.3 induction [open]; data support (T7) at all 496 base cases and the 32 generic descent steps to
 c = 300.**
+
+### 2.26 (P), complete: Diamond continuation, Ford at the base, centres [cert c <= 300; 600 below]
+
+Script `f1_omega2.py` (log `f1_omega2_300.log`; `f1_omega2_600.log`). This is the engine for L26's c = 1500 run. It
+uses L27's builders and `ct_predict` read-only.
+
+**Base states.** Take every generic C0 <= K, and every k = 3 junction of T0 and the c4 = 0 centre (x = D/2 when
+integral). A ranges over the level-1 subtiles owning **exactly two** of the four squares at x. A base state is
+(C_A, x, {s1, s2}) in T_{C_A}'s canonical frame. Ω(C) = the set of base positions with C_A = C, for all circle
+types.
+
+**(P) [cert c <= 300: 1152 junction + 104 centre base states, 0 failures].** From every base state, the descent
+(each step to the next piece owning both squares) satisfies:
+- **(G) generic level C:** x is a two-tile point of T_C's world (unique direction k). Both squares lie in the same
+  C_i string tile U = ct_predict(q_C, k, ·), with c_i > 1. Next state = U.
+- **(D) Diamond level:** one level-1 subtile owns both squares (one-owner). Next state = that subtile. Diamond never
+  splits.
+- **(F) Ford level:** the two squares lie in two level-1 subtiles with the **same sign label**, a same-sign seam end
+  and the terminal split. **Exception, base level only:** a Ford A may be one-owner, and the next level is then a
+  Ford split. A Ford one-owner step below the base level never occurs.
+- **(Ω) closure:** every intermediate state whose circle occurs in Ω is in Ω. Checked: D 208, F 736, g 32, all
+  in Ω. At c <= 300 no intermediate circle falls outside Ω's range.
+- No unit level is ever reached.
+
+**Words** (piece types along the descent, from A to the split):
+
+| base | words (count) |
+|---|---|
+| junction (1152) | F 416, gF 408, FF 104, DF 64, gDF 48, DDF 32, ggF 32, DDDF 16, DDDDF 16, DDDDDF 8, gDDF 8 |
+| centre (104) | F 104 (A is Ford and splits at once) |
+
+**c <= 600** (`f1_omega2_600.log`): 3360 junction + 216 centre base states, all ending in a same-sign Ford
+split. Closure holds at all intermediate states (D 728, F 2336, g 456, all in Ω). Words: F 1024, gF 1256, ggF 280,
+FF 216, gDF 136, DF 120, DDF 64, gggF 56, gDDF 48, DDDF 40, DDDDF 24, gDDDF 24, DDDDDF 16, DDDDDDF 16, ggDF 16,
+ggggF 16, DDDDDDDF 8. Centres: F 216, matching L24's 216 centre towers to 600. No failures.
+
+So the words lie in **g* D* F ∪ FF** (first F = A). There are no transitions D → g, F → g or F → D, and only the
+base Ford can be one-owner.
+
+**Centres** are part of the base: A at the c4 = 0 centre is always a Ford tile and x is its same-sign seam end. The
+centre's base case is therefore "Def. 7.1 at a c4 = 0 tile puts a Ford subtile with a same-sign seam end at the
+centre". It is a separate base case, but a trivial word.
+
+**What (P) gives (cf. L24 LAP sec. 10).**
+- (NG-a): no generic level splits, by (G).
+- (NG-b): the first split is a same-sign Ford seam end. L24's fordiface.py identifies this with "along the line".
+- No Diamond split, by (D), **without (W2)**.
+
+Hence (FS) and (N1), by L24's (N1) ⟺ (FS). The two-tile property (W2) appears only inside (G), as the hypothesis
+that the world direction k is unique at a generic level, where ct_predict needs it. It is no longer needed at
+Diamond or Ford levels.
