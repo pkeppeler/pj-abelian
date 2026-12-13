@@ -51,6 +51,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
 | R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | sec. 13 (L30) PASS with one fix (2c41bd9); now refereeing (SS), (LE), (U'), Fact 1', (DS) |
+| R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | fresh referee: (SS), (LE), (DS), Fact 1', L25 ledger incl. Lemma U |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | 9a5732f milestone 1: K1-K8 certified exclusions on W<=2963; K5/K8 proved given c/W->h; Q(tau) data certified; K7 2-torus open (near-return consistency test next); L28Certs.lean routed to L8 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | W=600 piece data (1b959e9); now: RERUN.md, and whether minimality fixes L31's free integer per ladder level |
