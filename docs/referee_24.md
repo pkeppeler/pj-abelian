@@ -599,3 +599,41 @@ cannot exclude that the run had started; the two clocks may also differ. Ruling:
 With the in-sample caveat (12.2), the 600 run is a reproducibility demonstration, not a blind test; the orchestrator
 is having 3f relabelled accordingly. The blind test is the 4800 pre-registration (bb9fa1f, 23:16, before its run),
 not refereed here.
+
+## 14. Last check: L29 4afb0a7 (relabel, termination proof) and ae14dd5 (idfree.py after the 4800 pre-registration)
+
+### 14.1 4afb0a7: CLOSED
+* annals K = 400 is listed among the identity-informed settings, with its history (raised from 200 after seeing the
+  7801 catalogue). CLOSED.
+* In-sample caveat stated: the 600 run "shows reproducibility, not a blind test"; the blind test is
+  PREREG_idfree4800.md (bb9fa1f). CLOSED.
+* Timing: "consistent with the record but not provable from it", with the times (message 23:06:16Z, commit 23:07:51,
+  result message 23:08:01Z). Matches 12.6. CLOSED.
+* L29's termination proof for the repair (3g). Checked line by line:
+  - r recurrent with r <= o_0 exists: U* - N (U* recurrent by Lemma 7; subtracting N raises Lap only next to the sink,
+    and burning is monotone in Lap). Correct.
+  - With D = o_t - r >= 0 and B = A_t ∩ {D = 0}: for p in B, Lap o_t(p) = Lap r(p) + sum_{q~p} D(q) (the centre term
+    vanishes since D(p) = 0; sink neighbours carry D = 0) >= Lap r(p) + deg_{A_t \ B}(p). Survival gives
+    Lap o_t(p) < deg_{A_t}(p) = deg_B(p) + deg_{A_t \ B}(p). Hence Lap r(p) < deg_B(p) on B: B is forbidden for r,
+    so empty. Correct.
+  - So A_t ⊆ {D >= 1}, r <= o_{t+1}, sum(o) drops by |A_t| >= 1 per round, at most sum(o_0 - r) rounds. Correct.
+  - Quarter: deg with mirror multiplicity, as in burncheck.c. Correct.
+  It is the same argument as 13.3, written independently. CLOSED.
+
+### 14.2 ae14dd5: idfree.py changed after the 4800 pre-registration
+Diff bb9fa1f -> 4afb0a7 of `lines/L29/idfree.py` (`analysis/referee_24/idfree_diff_bb9fa1f_4afb0a7.patch`); no other
+file the run executes changed in that range (exp_cont, psys, gencat, cont29, catalog, lsys*.c, peel.c, burncheck.c,
+certlb.py, L23 annals_odo, L14, L6, L15, L1, sandpile, solver: no diff).
+| change | affects the output? |
+|---|---|
+| kernel argument (default lsys3) | No: every kernel ends at theta* from a start <= theta* (sec. 4). It is in fact NEEDED to match the prereg: bb9fa1f's idfree.py hard-coded lsys3 while PREREG_idfree4800 says lsys4. The run must be invoked with `cert lsys4`. |
+| disk mode for W >= 2000 (version values streamed to scratch) | No: same values, int32 storage. Only risk: `add_group` asserts int32 under disk mode, so an out-of-range group would abort the run, not change it. |
+| stage logging, wall_seconds | No. |
+| **maxpairs 10^9 -> 10^10** (argument to build) | **Possibly.** build skips a continuum piece (it becomes free cells) when versions x cells > maxpairs. Raising the cap can only ADD domains, which changes the system and hence theta*. The prereg does not mention maxpairs; the old value 10^9 was the effective rule at bb9fa1f. The change is inert iff no piece has between 10^9 and 10^10 pairs. At 4800 with K = 2.5 the whole system had 1.10e9 pairs with 0 pieces skipped; with K = 3 the total is estimated at ~1.5e9, so a single piece above 10^9 is unlikely but not excluded. |
+| rule K, delta, block, minpiece; start (`cert` path, Lemma 8 repair); success test (pre-peel equality after load_identity) | Unchanged. |
+
+Ruling: rule, inputs, start and success test are unchanged. One parameter that can change the system, maxpairs, was
+raised after the pre-registration. FIX before the 4800 result is labelled as matching its prereg: report the largest
+per-piece pair count (versions x cells) of the run, or `pieces_too_many_pairs` under the old cap 10^9. If it is
+<= 10^9 the change was inert and the run matches its prereg; if not, label the run as deviating (one piece gained a
+domain) and say which. Also log `kernel` (now logged) and `start` = cert in the result row.
