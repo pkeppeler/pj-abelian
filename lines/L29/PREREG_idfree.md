@@ -1,7 +1,12 @@
 # Pre-registration: run with no identity data consumed at solve time, W = 600 (settings tuned on earlier identities)
 
-Sent to the orchestrator by message at 2026-12-13 ~23:08 UTC, before `idfree.py` was written or run. The substance
-is copied here.
+Sent to the orchestrator by message, queued 2026-12-13 23:06:16Z, 95 s before the result commit (f877e36, 23:07:51;
+the solve took about 35 s). The order is consistent with the record but not provable from it, because this file,
+idfree.py and the result are in one commit. The substance is copied here.
+
+Identity-informed settings (added after referee_24 sec. 12): the rule values below, L14's BASE/fill constants, and
+the annals enumeration bound K = 400. Every setting was tuned at or with knowledge of W = 600, so the 600 run is a
+reproducibility check, not a blind test. The frozen-rule test is PREREG_idfree4800.md.
 
 Inputs:
 * W, H = 900.

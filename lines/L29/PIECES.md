@@ -584,7 +584,19 @@ What goes in:
 * Patterns and integer functions: from LPS's construction (gencat: annals_odo for circles, integer quadratics).
 * Bounds by a rule fixed beforehand: K = 3, delta = 3, block = 32.
 * Start: the proved lower bound floor(u_R) - 1.
-* The one identity-informed input left is L14's continuum BASE/fill constants (see PREREG_idfree.md).
+* Identity-informed settings:
+  - L14's continuum BASE/fill constants (see PREREG_idfree.md);
+  - the rule values K = 3, delta = 3, block = 32, minpiece = 200;
+  - the annals enumeration bound K = 400. It was raised from 200 after seeing which circle Hessians the 7801
+    catalogue needs, and is harmless at 600.
+* In-sample caveat:
+  - Every setting was tuned at or with knowledge of W = 600, so this run shows reproducibility, not a blind test.
+  - The frozen-rule out-of-sample test is PREREG_idfree4800.md (bb9fa1f, committed before that run).
+* Pre-registration timing:
+  - The pre-registration message was sent 95 s before the result commit (message 23:06:16Z, commit f877e36 at
+    23:07:51, result message 23:08:01Z, solve about 35 s).
+  - The order is consistent with the record but not provable from it: PREREG_idfree.md, idfree.py and the result are
+    in one commit.
 
 Result:
 * All 48 continuum Hessians were generated (39 circles, 9 integer quadratics), so 48 pieces have domains.
@@ -626,9 +638,19 @@ Cost at 4800 with the proved start:
   - The repair step and the burning decision procedure are new here.
 * Recurrence is decided exactly by one Dhar burning pass: burn p when Lap o(p) >= its number of unburnt neighbours.
   o is recurrent iff every cell burns. Mirror multiplicities on the quarter are handled as in the fixed peel.c.
-* Repair: if A is the unburnt set, o - 1_A is again a candidate. Lowering never invalidates the certificate test,
-  because the test is rerun at the end. Repeat until every cell burns. The end point is recurrent, hence a PROVED lower
-  bound, and no identity is used anywhere.
+* Repair: if A is the unburnt set, replace o by o - 1_A and repeat until every cell burns. The end point is recurrent,
+  hence a PROVED lower bound, and no identity is used anywhere.
+* **Termination of the repair [proved; R23 gives an independent proof in referee_24 sec. 13.3].**
+  - Let r be any recurrent function with r <= o_0. For example r = U* - N with N large: U* is recurrent, and
+    subtracting N only raises Lap at cells next to the sink, which makes burning easier.
+  - Claim: if r <= o_t then the unburnt set A_t lies in {o_t - r >= 1}, so r <= o_{t+1}.
+  - Proof: put D = o_t - r >= 0 and B = A_t ∩ {D = 0}.
+    - For p in B: Lap o_t(p) = Lap r(p) + sum_{q~p} D(q) >= Lap r(p) + deg_{A_t \ B}(p), since D >= 1 on A_t \ B.
+    - Survival gives Lap o_t(p) < deg_{A_t}(p). Hence Lap r(p) < deg_B(p) on B.
+    - So B is forbidden for r, and B is empty because r is recurrent.
+  - Each round therefore lowers sum(o) by |A_t| >= 1 while staying above sum(r). So the repair stops after at most
+    sum(o_0 - r) rounds.
+  - On the quarter, mirror multiplicities enter deg exactly as in the burning code.
 
 Gates (`test_burncheck.py`) [cert]:
 * The check reads only the candidate and the neighbour table, never U*. U* is used only to build test candidates.
