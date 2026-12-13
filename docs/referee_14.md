@@ -619,3 +619,35 @@ it computes:
 - L23 10.8 (G1 "forced"), 10.9's G1 face walk (fine for either δ by (G)), 10.11's R14-5 list, and M10's c_i = 1 base
   case need the update above.
 - I have not grepped the L24/L25/L26 scripts for hard-coded (1,1) diagonals. That is worth a pass.
+
+## 15. L24 (SS) and (LE) (LAP sec. 9 and 9.1; ef74c88, 784201a, 48405db; at 0ff29fa)
+
+**Reruns** from a clean `git archive` of `lines/L23-L26`:
+- `sssym.py`: IDENTICAL (704 z3 queries, 0 counterexamples; non-vacuity 8 and 20/20);
+- `sscheck.py 1500 <lines>`: IDENTICAL;
+- `lesym.py`: IDENTICAL, built-in mutants fail as expected;
+- `lecheck.py 150 <lines>`: IDENTICAL apart from timing.
+
+### 15.1 (SS): every Ford corner configuration is at a same-sign seam end
+
+| Item | Verdict | Notes |
+|---|---|---|
+| Step A tables (sympy) | **PASS, independently confirmed** | The two 10-entry tables of related (placement, block) pairs agree entry by entry with my sec. 10 Ford edge-pair patterns. That data is geometric (my own Def. 7.1 tiles) with my own symbolic engine. q1 > q2 is my line-slot-3 set. q1 < q2 is my line-slot-2 set after the clockwise relabelling (my C3, C1) → (L24's C1, C2), e.g. my (S, C1 s=0, T1-) = L24's (H20, T2-) "L(other)". |
+| Step B (z3, positions) | **PASS** | Correct encoding: non-corner side vertices (1 <= t <= q - 1, exactly two F squares), diagonal pairs (0,2) and (1,3) of the square list, block and placement membership linear in (q1, q2). It requires *every* owner of s_a to be related, which is stronger than 9.6D's "some owner" and so sufficient. **My mutations:** a wrong slope sign in L(line) → 16 counterexamples; a flipped S slope rotation → 8; H10 moved onto H12's position → 4; H11 shifted one row → 1. Two geometric mutations still pass: H10 shifted away from F by 1 or by q2 columns. That is consistent, not a defect: moving a placement off ∂F only removes contacts. Step B certifies "no unrelated contact"; it does not (and need not) pin placement positions, which come exactly from Prop. 5.4 data. |
+| Ends = FD-SG's ε = 1 ends | **PASS** | (q1, 0) [E1\|E3] and (q2, q) [E4\|E2] are exactly LAP 8.5's same-sign ends. |
+| From the intrinsic statement to actual corner configurations | **PASS** | `cmp_cc` builds corner configurations only at placements' 9.6D-failure vertices, with P occupying h. |
+| c = 4 | PASS as [cert, finite] | `sscheck`: 8 failures, all same-sign; opposite-sign ends 8, all L*. |
+| Cited inputs | — | Prop. 5.4 with the a30 erratum, L23 9.6 blocks (FD-ID), and the transfer by ρ and shifts (sec. 11b). |
+
+**(SS): PASS.** My sec. 12 FIX (the hidden same-sign input to CJ-Lap and DF-N) is resolved.
+
+### 15.2 (LE)
+
+| Item | Verdict | Notes |
+|---|---|---|
+| Assembly, c > 4 (my secs. 10/12 + L23 10.13 + label check) | **PASS** | As I stated it in sec. 12, now with (SS) supplying the same-sign end. Unit Ford parents (q_i = 1) enter only through the line step ±i, never a unit diagonal, so sec. 14's diagonal issue does not touch (LE). |
+| `lesym.py` (independent, all q incl. c = 4) | **PASS** | dD = ±i q_i = ±v(line, C_i). dS = ±p2 resp. ±(p2 q1 + 1)/q2 = ±p1 (by p1 q2 - p2 q1 = 1), i.e. A_{C_i} dD. Only the flips between C0 and its Ford parents are used, so no line flip. Mutants (opposite pairing, printed a30, wrong flip) all fail. |
+| c = 4 | PASS ([cert, finite] + `lesym` symbolic) | `lecheck`: all 58,464 configurations are one line step. |
+
+**(LE): PASS** (c > 4 proved; c = 4 proved by `lesym` and certified by `lecheck`). CJ-Lap is now proved given FD-SG,
+Lemma 0, (LE) and (SS), modulo the cited Annals/FD-ID inputs.
