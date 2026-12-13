@@ -4,6 +4,55 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:23Z (R14 LAP 8.5 PASS; L26 CJ-Lap + DF-N; L23 P1+P2; L16 and L18 closed; L28 interim)
+
+**R14 sec. 11 final (0cf541c, 6d47d00): LAP 8.5 PASS.** The Diamond-corner key completeness in z3 is refereed.
+- Encoding faithful to diamondsg.
+- Key sets match R14's own enumeration (0 missing, 0 extra).
+- P1-P7 plus k = 2 suffice.
+- Degree is actually <= 2 (the stated <= 3 is harmless).
+- The unit-parent lemma passes.
+- Both symmetry transfers use rho and shifts only.
+- One NIT: for vertical exits the rule index depends on the order (z3 sat), so it is not canonical; sound because diamondz3 uses diamondsg's order. L24 will add a sentence.
+- Rerun r14_z3probe: IDENTICAL.
+
+**L26 (b748164, DF.md sec. 5): (DF) reduced to an exact count.**
+- CJ-Lap [proved given FD-SG, Lemma 0 and (LE)]: Lap g_{C0}(x) = 0 at every Ford corner configuration. F has one exit y in T(P), and (G_F - G_P)(y) = 1 + 0, by FD-SG at the same-sign end plus Lemma 0 via (LE).
+- DF-N [proved by a period sum, given K2's other inputs, (M) and JC]: (CC') <=> (N1), i.e. L24's junction count N_{A->P} = 1 is exact. It does not use K2(C0), W(C0) or (DF).
+- (LE) [cert 58,464/58,464] is the remaining input. It appears to be exactly L21's JC.md 2.16 engine identities (partner vs edge-adjacent inside piece, L via C3). L24 is assigned to confirm the match and to prove the engine rules with a line in slot 3 (Ford A').
+- L26 also corrected a script bug: its earlier '27,832 covering chains' were a double-listed subtile.
+- Rerun cmp_cj 150: same 58,464 PASS.
+
+**L21 (68b1cd9, JC.md 2.15).** A label-free end test from L23's relation column puts every JC split at E2/E4 [cert 1280 + 104 with c(A') > 4]. (EF) is a one-level statement: B's tower does not mirror A's below the split.
+On L21's branch, not merged yet:
+- 2.16: the four Lemma 0 steps are engine identities;
+- 2.17 [cert c <= 150, depth <= 2]: (EF) is level-independent at GENERIC pieces and fails at Ford/Diamond pieces, as SG does.
+L21 proposes the single lemma (SO): 'at a same-sign Ford seam end of an actual Ford piece F, actual S-partner subtiles own the outside squares iff x is a junction or centre of some generic piece whose two-square subtile's tower splits at F'. (CJ) and (EF) would be its two directions. L26 is testing the 'generic' refinement of (CJ). Rerun jc_frame 300: IDENTICAL.
+
+**L23 M22 (1e54d57, REPORT 11.5): T6 self-proof, P1 + P2.**
+- Claim 7.5 [proved given the induction hypothesis]: all 18 figure triangles with an R tile are exact T4/T5 instances.
+- Claim 7.6 restricted: the 6 pairwise-adjacent C2/C3 triples are exact T4 instances. VAL: symbolic offsets equal the Def. 9.3 placements for all 2,384 pieces to 600.
+- Every offset is degree 1 in (v21, v32).
+- The 4 triples with a C4 piece, where 7.6 is ill-posed, are not used.
+- Reruns annals_75sym, annals_76sym 600: IDENTICAL.
+
+**L16 closed (6a66404).**
+- cW.tsv now covers W = 1..3000 contiguous plus 4779..4830: 3052 certified rows. My independent check: the exact T-rule holds 3052/3052, increments are in {0,1}, and cap = c+1 at every identity width.
+- Pre-registration v1, scored on 1453 new widths, ALL predictions inside their pre-registered ranges:
+  - P1 (parity floor rule) is exact on 95.2%; every miss is off by 1.
+  - P2-P4 hold on every width.
+  - P5 is 84.1%.
+- Open: the O(1) window, which is equivalent to an O(L) pointwise bound at one axis point. The measured residual/L is in [0.043, 0.288].
+
+**L18 closed (3a0ca3f).** It committed the 2938 sub-patch records (395 kB xz) and RERUN.md. Rerun twocusp_rule from committed data in an empty work dir: data/twocusp_summary.json byte-IDENTICAL (22 s). Section B steps still need the identity crops (up to 376 MB) and were not rerun.
+
+**L28 interim (4317cc7).**
+- Contiguous certified c(W) to 1364 (scan to 3000 running).
+- beta = (1+16tau-8tau^2)/26 confirmed independently (rerun check_beta_field: VERIFIED).
+- Exclusions on W <= 1101/1364 [exact checkers]: K1, K2 (m <= 12), K4 (P <= 200), K8 (memory <= 70-86), K3 (deg <= 4 and aW+b+g/W), K5 (no linear recurrence of order <= 450), K6 (2-kernel >= 70), and K7 with a 1-D internal circle (>= 18 arcs per class).
+- [measured] After removing a function of ({hL}, W mod 2), the residual periodogram peaks at a h + b beta + e/2 mod 1, e.g. 2h+beta+1/2 to 3e-6. L28 is asked to pre-register the 2-torus cut-and-project class c = floor(hL) + F({hL},{beta L}, W mod 2). It is the first formula class that the data point toward rather than away from.
+- The grid-side local-rule exclusion is float-continuum only: [measured], not a certificate, until it is made exact.
+
 ## 2026-12-13 19:21Z (L18 c4f5623 final; L21 e343895; L24 06bda08 + c68f66e; L27 corner-tower rule)
 
 **L18, final verdict on the exact-grid hierarchy (NOTES 6, merged c4f5623).** Negative, but it pins down exactly what is left.
