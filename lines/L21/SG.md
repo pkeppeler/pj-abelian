@@ -110,3 +110,70 @@ This matches sec. 3: in the tower, dev changes only at FD split steps. Both rout
 - the one-square "corner" case, which L26 shows cannot be decided from the local data of the tile alone.
 
 I have no further decomposition-based handle on it (sec. 4).
+
+## 7. Locality test for the unit-level gap (orchestrator task after milestone 1) [cert]
+
+Object: unit pieces U, V containing a vertex x (from T_0, its six neighbours and their full hierarchies down to unit
+pieces), an exit y of U (neighbour of x outside foot(U)), and V owning a square of the edge xy. The gap is
+D = G_U(y) - G_V(y) = G_U(y) - g(y). This is the quantity of SG-unit, of L24's unit-level base for SE, and of L26's
+residual signs, i.e. of the Unit Lemma (UL) L24 is writing. `unit_locality.py` (ref8 tiles, referee 10 odometer, own
+hierarchy). Generic circles, every vertex of foot(T_0). 111,904 records to c <= 100 and 985,792 to c <= 200. D ranges
+over {-1, 0, 1, 2}.
+
+Question: is D a function of bounded data, namely the label paths of the two towers below lca(U, V), truncated at
+depth d, plus the local square pattern at x?
+
+Keys tried, and how many keys conflict (two values of D):
+
+| key (always with: same root tile?, local pattern at x) | c <= 100 | c <= 200 |
+|---|---|---|
+| tower labels (i, ±) only, complete paths | 660 of 37,700 conflict | 3,480 of 189,840 |
+| labels + per-level order type of (c_1, c_2, c_3), c_4 = 0 flag, FD/unit kind; complete paths | 636 of 43,164 | 3,912 of 277,688 |
+| the above + unit circles z_U, z_V | - | 3,488 |
+| labels + exact curvatures along both paths (no positions) | - | 4,216 |
+| labels + types + **orientation flags** (w_1 > c, w_2 > c for each circle on both paths); complete paths | 0 of 44,896 | **0 of 295,184** |
+| exact circles along both paths | 0 | 0 |
+
+Finding 1: **orientation is the missing ingredient.** The combinatorial type of the towers (labels, order types,
+curvatures) does not determine D. The smallest conflict is C_0 = (28, 7+20i) against its mirror image
+(28, 49+36i) at mirrored points, D = +1 against -1. With each circle's orientation class (on which side of the band
+its centre lies, in both coordinates), complete towers determine D. The sign of D is orientation-dependent, which is
+consistent with D being a difference of two explicit unit quadratics whose twist and frame depend on the circles'
+positions in the band.
+
+Truncation, with orientation flags (conflicting keys / keys):
+
+| d | top-d, c <= 100 | bottom-d, c <= 100 | top-d, c <= 200 | bottom-d, c <= 200 |
+|---|---|---|---|---|
+| 1 | 2,792 / 11,280 | 344 / 1,716 | 6,344 / 19,344 | 424 / 1,740 |
+| 2 | 2,584 / 27,320 | 88 / 14,784 | 10,392 / 68,872 | 232 / 27,120 |
+| 3 | 1,728 / 39,000 | **0** / 32,832 | 12,696 / 134,744 | 72 / 102,184 |
+| 4 | 896 / 43,712 | 0 / 43,648 | 20,864 / 199,552 | 32 / 204,976 |
+| 5 | **0** / 44,896 | 0 | 19,840 / 268,696 | **0** / 282,960 |
+| 6 | 0 | 0 | **0** / 295,184 | 0 |
+
+Finding 2: **bounded locality not shown** (see the c <= 300 update below). The bottom-d key (the d levels of both towers just above the unit pieces, plus
+orientation) needs d = 3 at c <= 100 and d = 5 at c <= 200. The number of keys grows several-fold at each doubling of
+c. So, on this data, bounded data near the units is not shown to suffice. The unbounded quantity is the tower depth above the
+units that still matters, which is the same quantity as L24's growing piece-tower depth (`towerdepth`), not a new
+one. Bottom truncation beats top truncation: the relevant information sits near the units, in a window that widens
+with c.
+
+Finding 3: **L26's twin is separated.** Its gap (C_0 = (28, 49+20i), x = (3, 0); depth-2 unit piece, exit values
+(-1, +1)) has same-root-tile = True and lca at depth 2. The SG corners have same-root-tile = False (U and V in
+different tiles of the C_0-tiling). The first key bit already separates them.
+
+Consequence for UL: a proof cannot be a finite table over bounded local data. It must handle towers of arbitrary
+depth, e.g. by L24's telescoping of affine data from lca(U, V), which is a sum over the whole tower. The orientation
+flags must enter explicitly, presumably through the twist Im z of each unit circle and the sec. 5 symmetry frame.
+
+c <= 300 (`unit_locality_orient_300.log`):
+- bottom-d with orientation: 216 conflicting keys of 170,128 at d = 3, 88 of 445,464 at d = 4, and 0 from d = 5
+  (908,032 keys);
+- top-d needs d = 8.
+
+So the bottom depth needed is 3, 5, 5 at c <= 100, 200, 300. It grew once and then held between 200 and 300. That is
+too few points to call it bounded, and the key count keeps growing about twofold (bottom-5: 282,960 → 908,032). The
+honest reading is "not shown to stabilise". If the d = 5 window held for all c, the remaining infinity would be the
+number of orientation-decorated label words of length 5, which is finite. Then a finite table would exist in
+principle. That is the one hopeful sign, and it is worth one more data point (c <= 600) before anyone builds on it.
