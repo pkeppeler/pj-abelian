@@ -8,20 +8,22 @@ named lines, listed for the referee in sec. 7); **cited** a published statement 
 mean "written, with every inequality, and refereed" (referee 1 on NOTES secs. 1-3, referee 2 on this file).
 
 **Status of the whole (revised 2026-12-13, after referee 11): both bounds are complete on the trust base, and every
-step we wrote is refereed (referee 11's fixes applied in df9ffb3). One cited input, Annals Lemma 10.3, has a published proof that L23 reports invalid (under
-audit by referee 10; repair by L24). The lower bound uses only its lower half (Lap >= 3 - k - 1[cent]). The upper
+step we wrote is refereed (referee 11's fixes applied in df9ffb3). One cited input, Annals Lemma 10.3, has a published proof that is invalid in three of its
+four cases (L23, confirmed by referee 10; repair by L24). The lower bound uses only its lower half (Lap >= 3 - k - 1[cent]). The upper
 bound uses Lap <= 1. Both halves are [cert] to c <= 1500.** Written steps refereed by referee 3a
 (`docs/referee_3a.md`), certificates audited by referee 3b (`docs/referee_3b.md`); all their findings closed. This is
 conditional on the trust base of sec. 0.1, not "proved" unconditionally.
 * Upper bound h_inf <= h (switch ratio <= 2h): every input is Lean, cert, written or cited. It uses C1(a) only through
   (a1).
-  **Caveat (2026-12-13, under audit):** L23 reports that the published proof of Annals Lemma 10.3 (the interior
-  Laplacian rule) is invalid in three of four cases and that Lemma 10.2 is false as stated (`lines/L23/`, bf3f212).
-  For general circles, (a1)'s "Lap g_C <= 1" rests on Lemma 10.3. The statement of Lemma 10.3, and so (a1), is
-  [cert] for every circle with c <= 1500 by three implementations (L20 gtiles plus the c <= 600 odometer, referee 8,
-  L23's literal secs. 9-10 construction). Referee 10 is auditing the report, and L24 is working on a repair. Until
-  both report, the upper bound is complete on the trust base, but the trust base's (a1) has a published proof that
-  may be broken for general circles.
+  **Caveat (2026-12-13, confirmed by referee 10, `docs/referee_10.md`):** Annals Lemma 10.2 is false as stated, and
+  the published proof of Lemma 10.3 (the interior Laplacian rule) fails at k = 3, at same-sign k = 2, and at k = 2 on
+  the boundary of T_1^±.
+  - For general circles, (a1)'s "Lap g_C <= 1" has no valid published proof: the paper's only route is Lemma 10.3.
+  - The statement of Lemma 10.3, and so (a1), is [cert] for every circle with c <= 1500, by three independent
+    implementations: L20 gtiles with the c <= 600 odometer, referee 8/10's torus toppling, and L23's literal secs. 9-10
+    construction.
+  - L24 is repairing it: R2 for (a1) and R3 for (a2).
+  - Until then, the upper bound is complete except for (a1) at c > 1500.
 * Lower bound h_inf >= h: additionally needs C1(a)(a2) (maximality) for **every** circle of the band packing. The
   published proof of (a2) (LPS Annals Prop. 4.3 Claim, Lemma 10.5) has a gap: L13 `C1a_followup.md` (ad774f6),
   confirmed by referees 4 and 5. Status of the repair (orchestrator update, 2026-12-13):

@@ -4,6 +4,47 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:48Z (referee 10, dfcec9d, merged): CONFIRMED, Annals Lemma 10.2 is false and the proof of Lemma 10.3 has gaps
+
+Referee 10 (`docs/referee_10.md`, `analysis/referee_10/`) audited L23's milestone 1 against the LaTeX. Its code is
+independent: tiles from ref8_tiles, g from its own torus toppling, nothing imported from L23.
+- **(A) Lemma 10.2, R/S half: false.**
+  - By hand, on the paper's own diamond (12, 7+12i), at x = (1,1): the pair (T_3^-, T_2^+) is S-adjacent with s = 2,
+    so the lemma predicts 0. But Lap g(1,1) = 1.
+  - I rechecked the arithmetic from the closed form g = |x_1|(|x_1|-1)/2 - floor((x_1-x_2)^2/4): the neighbours give
+    1 + 0 + 0 + 0 - 0 = 1.
+  - The lemma also contradicts itself there: its own L clause, via the pair (T_0, T_0 + lambda), predicts 1 at the
+    same point.
+  - Interior example, also by hand: c = 28, w = 7+20i.
+  - Machine counts equal L23's exactly: 10,376 of 29,440 S-tests fail at c <= 300. The L half (54,000 tests) and the
+    R clause (2,888) have 0 failures.
+  - The proof's error: the induction claims the s_y condition is "unchanged", but the inductive step can land in the
+    L clause.
+- **(B) The proof of Lemma 10.3 fails in three cases: k = 3, same-sign k = 2, and k = 2 on the boundary of T_1^+-.**
+  All three of L23's examples are confirmed:
+  - (a) c = 52, by a norm test by hand;
+  - (b) c = 28, 272 of 1,152 points with k = 3;
+  - (c) c = 33.
+  - The paper's "c_4 = 0" attribution is wrong, not just cosmetic: c = 28 is a general circle with c_4 = 0.
+- **(C) The statement of Lemma 10.3 holds for all 4,024 circles with c <= 1500**, independently. The toppled g
+  matches the pattern, has Lap <= 1, and has the Def. 9.3 structure.
+- **(D) Errata.** The base a-vectors are misprinted; the correct ones are a32 = -1, a21 = 1+z+i, a13 = -z-i. Def. 9.3
+  should read Im(z), not Im(z)/2. L23's "v only defined up to sign" was not reproduced, and it is immaterial.
+- **What survives** (0 failures, proofs not audited): the L half of 10.2, the R clause, and a corrected "Lemma 10.2*":
+  an L/R/S pair covering N(x) and all four squares at x gives Lap = 1. 10.2* is unproved.
+- **Consequence for the main theorem.**
+  - **Upper half (a1).** Lap g_C <= 1 for general circles is true to c = 1500 by three independent implementations,
+    but has no valid published proof. The paper's only route for interior points is the broken proof of 10.3. Sec.
+    4 covers only Ford and diamond, and the appendix is computation to c <= 100.
+  - **Lower half (a2).** It needs only the lower bound of 10.3 (referee 11). Its published proof is broken in the
+    same three cases.
+  - **So both halves now rest on L24's repair** (R3 for the lower half, R2 for the upper) for circles beyond
+    curvature 1500. Below 1500 both are certified.
+  - The librarian found no proof of existence that avoids Annals secs. 9-10 (`docs/library/EXISTENCE.md`).
+- **My reruns from a clean copy:** ref10_examples and ref10_errata 300 IDENTICAL; ref10_web 300 identical apart from one blank line from `time`; ref10_web 600 (statement mode): see next entry if it differs.
+- **This is the second error found in Levine-Pegden-Smart (Annals 2017).** The first was the Prop. 4.3 Claim
+  induction. Whether to contact the authors is the user's decision; nothing has been sent.
+
 ## 2026-12-13 16:41Z (L21 df9ffb3 and referee 11 addendum 3566bc3, merged): R11's fixes applied; P1-P3 closed
 
 - **L21 applied all of referee 11's fixes** (`lines/L21/P2_stepB.md`, `P3_chains.md`; no script changed).

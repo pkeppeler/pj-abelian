@@ -18,10 +18,10 @@ low-moderate (part rests on a long published proof not checked here) / moderate 
 | **C2** CIL 1992 | Lemma 3.1 (penalisation), Thm 3.2 (theorem of sums, X <= Y), [Lemma A.3] | Step B (L9 NOTES 2.6), Thm V | textbook | **pinned** (Bull. AMS 27 (1992) 1-67, arXiv math/9207212; statements checked against the source); hypotheses verified for our comparison; the "semijet = test-function equivalence" input is **removed** (3-line argument with quadratic test functions suffices) | **very low** |
 | **C3** Federer 2.10.25 | a.e. line meets N' n K countably | 4.1 step 1 | textbook (side hypothesis: Y boundedly compact or sigma-finite; both hold) | **pinned**, hypotheses checked (k = 0, m = 1, Y = R); **elementary replacement**: Banach indicatrix theorem for each rectifiable curve | **very low** |
 
-**New risk (2026-12-13, under audit by referee 10):** L23 reports that Annals Lemma 10.2 is false as stated and that
-the proof of Lemma 10.3 is invalid in three of four cases (`lines/L23/`). The statement of Lemma 10.3 holds for
-c <= 1500 (three implementations). If confirmed, both (a1) (Lap g_C <= 1) and the Laplacian pattern used for (a2)
-rest on a broken proof for general circles; repair line L24. Referee 11 (`docs/referee_11.md` sec. 3) shows that
+**Confirmed risk (2026-12-13, referee 10, `docs/referee_10.md`):** Annals Lemma 10.2 is false as stated, and the
+proof of Lemma 10.3 is invalid in three of four cases (L23, `lines/L23/`; confirmed by hand and by independent code). The statement of Lemma 10.3 holds for
+c <= 1500 (three implementations). So both (a1) (Lap g_C <= 1) and the Laplacian pattern used for (a2) rest on a
+broken proof for general circles with c > 1500; repair line L24. Referee 11 (`docs/referee_11.md` sec. 3) shows that
 (a2) uses only the LOWER bound Lap >= 3 - k - 1[cent] (L24's R3) and Lap >= 1 on the web; Lap <= 1 matters only
 for (a1).
 
