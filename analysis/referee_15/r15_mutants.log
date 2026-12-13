@@ -1,0 +1,62 @@
+== sssym M1: printed a30 = -p i (expected: no effect, a30 is never read by sssym)
+step B: 704 z3 queries (unrelated (H, T) pairs at non-end boundary vertices), counterexamples: 0
+non-vacuity: table entries whose deletion breaks step B: 20 of 20
+RESULT PASS
+== sssym M2: placements rotated the wrong way, i^s -> (-i)^s
+step B: 864 z3 queries (unrelated (H, T) pairs at non-end boundary vertices), counterexamples: 20
+non-vacuity: table entries whose deletion breaks step B: 10 of 10
+RESULT FAIL
+== sssym M3: exclude the OPPOSITE-sign ends instead of the same-sign ones
+step B: 704 z3 queries (unrelated (H, T) pairs at non-end boundary vertices), counterexamples: 8
+non-vacuity: table entries whose deletion breaks step B: 20 of 20
+RESULT FAIL
+== sssym M4: line relation slope sign flipped
+step B: 832 z3 queries (unrelated (H, T) pairs at non-end boundary vertices), counterexamples: 16
+non-vacuity: table entries whose deletion breaks step B: 12 of 12
+RESULT FAIL
+== sssym M5: a10 = p1 - p i
+step B: 832 z3 queries (unrelated (H, T) pairs at non-end boundary vertices), counterexamples: 16
+non-vacuity: table entries whose deletion breaks step B: 12 of 12
+RESULT FAIL
+== lesym M1: v10 = q - q1 i
+ S3 (R13, T1+): one line step L* False   [dD = q1*(2 - I), dS = (p2*q1 + 1)/q2]
+ S3 (R22, T2+): one line step L* False   [dD = -2*q1 + I*q2, dS = p2]
+ S3 (R20, T2-): one line step L* False   [dD = 2*q1 - I*q2, dS = -p2]
+ S3 (R11, T1-): one line step L* False   [dD = q1*(-2 + I), dS = (-p2*q1 - 1)/q2]
+RESULT FAIL
+== lesym M2: line step tested as +-q_i (real) instead of +-q_i i
+ S3 (R13, T1+): one line step L* False   [dD = I*q1, dS = (p2*q1 + 1)/q2]
+ S3 (R22, T2+): one line step L* False   [dD = I*q2, dS = p2]
+ S3 (R20, T2-): one line step L* False   [dD = -I*q2, dS = -p2]
+ S3 (R11, T1-): one line step L* False   [dD = -I*q1, dS = (-p2*q1 - 1)/q2]
+RESULT FAIL
+== lesym M3: A_C off-diagonal sign flipped in one entry
+ S3 (R13, T1+): one line step L* False   [dD = I*q1, dS = (p2*q1 + 1)/q2]
+ S3 (R22, T2+): one line step L* False   [dD = I*q2, dS = p2]
+ S3 (R20, T2-): one line step L* False   [dD = -I*q2, dS = -p2]
+ S3 (R11, T1-): one line step L* False   [dD = -I*q1, dS = (-p2*q1 - 1)/q2]
+RESULT FAIL
+== dsz3 M1: lattice neighbour (k+1, k) -> (k+2, k+1) (one of six)
+D1/D2/D3 all unsat: False
+RESULT FAIL
+== dsz3 M2: split hypothesis negated (one common owner required)
+D1/D2/D3 all unsat: False
+RESULT FAIL
+== fact1_check M1: split must NOT be a corner of the children
+FAIL ('a', (4, (1, 4)), (0, 0))
+FAIL ('a', (4, (1, 4)), (-1, 1))
+FAIL ('a', (4, (1, 4)), (1, 1))
+FAIL ('a', (4, (1, 4)), (0, 2))
+FAIL ('a', (4, (7, 4)), (0, 0))
+RESULT FAIL
+== fact1_check M2: side point must stay a corner (inverted)
+FAIL ('a', (9, (17, 12)), (2, -2))
+FAIL ('a', (9, (17, 12)), (3, -1))
+FAIL ('a', (9, (17, 12)), (0, 0))
+FAIL ('a', (9, (17, 12)), (1, 1))
+FAIL ('a', (9, (17, 6)), (0, 0))
+RESULT FAIL
+
+real	0m26.870s
+user	0m26.260s
+sys	0m0.432s

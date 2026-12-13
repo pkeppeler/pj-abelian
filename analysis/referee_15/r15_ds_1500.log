@@ -1,0 +1,17 @@
+Z  D1/D2 counterexamples (expected none): []
+Z  two diagonal squares only (pinch point), for some k >= 2: [unsat, unsat] (expected unsat, unsat)
+    ('orientation 01 realisable', unsat)
+    ('orientation 12 realisable', sat)
+    ('orientation 23 realisable', unsat)
+    ('orientation 30 realisable', sat)
+Z  m1 without the no-common-owner hypothesis: sat cases 2 (expected > 0)
+Z  m2 lattice vector (k+2, k+1) instead of (k+1, k): sat cases 2 (expected > 0)
+Z  pieces cover T_k: counterexample unsat; pieces inside T_k: counterexample unsat
+Z  m3 unit (k-1, k) moved to (k, k): cover fails: sat (expected sat)
+V  centre form = vertex form, area 2k(k+1), k = 1..39: True
+V  ('model matches engine (tile, pieces, lattice)', True) 50
+RESULT PASS
+
+real	0m42.382s
+user	0m42.004s
+sys	0m0.276s
