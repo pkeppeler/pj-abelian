@@ -1,0 +1,17 @@
+f1_omega.py: K = 300
+  ('Omega point: |2x - D| coords in (v10, v20) small?', True) 336
+  ('U generic: x_U two-square boundary vertex of T_U', True, "two-tile in U's world", True, '(C_i, x_U, k) in Omega(C_i)', True) 32
+  ('U is FD', 'Diamond', 'x_U is a seam end of U (squares in different subtiles)', False) 56
+  ('U is FD', 'Ford', 'x_U is a seam end of U (squares in different subtiles)', True) 408
+  ('base cases', 496) 1
+  ('distinct (circle, position, k) in Omega', 336, 'circles', 116) 1
+  ('points per circle', 2) 64
+  ('points per circle', 4) 52
+  ('u in (v10,v20)', (Fraction(-1, 1), Fraction(-1, 1))) 70
+  ('u in (v10,v20)', (Fraction(-1, 1), Fraction(0, 1))) 28
+  ('u in (v10,v20)', (Fraction(0, 1), Fraction(-1, 1))) 70
+  ('u in (v10,v20)', (Fraction(0, 1), Fraction(1, 1))) 70
+  ('u in (v10,v20)', (Fraction(1, 1), Fraction(0, 1))) 28
+  ('u in (v10,v20)', (Fraction(1, 1), Fraction(1, 1))) 70
+  ('x is exactly the midpoint of cent A and cent N', False) 312
+  ('x is exactly the midpoint of cent A and cent N', True) 24
