@@ -33,3 +33,9 @@ outside the repo (not committed).
   no Σ-edge joins copies. So Σ is a forest and G4, G5 hold for chains; Lemma A' (Σ forest in place of G2, G3) gives
   Lemma A's conclusion. G2/G3 for chains and L20's (L1)-(L3) are not proved and not needed.
 - [cert] `p3_check.py 1500 gtiles|ref8`: PASS, 50,828 chain clusters, 1,095,988 W points, both backends agree.
+
+### After L23's report on Annals 10.2/10.3
+- Lemma 10.3 now cited as "[cited; statement cert c <= 1500; published proof under audit, see lines/L23 and L24]".
+- Checked what L21 uses: P1, P2, Lemma L use no Laplacian property. Single-tile G4/G5 (referee 8 + P1) need only
+  the lower bound Lap >= 3 - k - 1[cent] at W points, plus the sec. 9 restriction (ambient Lap = copy pattern).
+  Neither the upper bound nor exact value is used. Sections added to P1 and P3 write-ups.
