@@ -1,0 +1,86 @@
+# L27: (U'), the unit-direction staircase (handed over by L25)
+
+**(U') (L25 CHAINS.md 4.3).** Let C0 be generic with a unit parent C_i, T0' = T0 + u (u = ±v_i0), and π = T0 ∩ T0'
+the seam path. Then every unit square having a side on π is a unit piece of C_i (of T0 or T0'), and these squares are
+pairwise L\*.
+
+L\* for units: same unit circle, translation λ ∈ Z^2 \ {0}, slope difference A_{C_i} λ. Diagonal pairs are included.
+
+Labels: [proved], [cited], [cert]. Script: `uprime_check.py K` (log `uprime_check_300.log`), reusing
+`corner_tower.py`'s string code.
+
+## 0. Result
+
+**A correction first [cert].** For c_i = 1 the lattice-adjacency graph of R14-1 must use the unit circle's own
+diagonal:
+- for C_i = (1, 1): edges ±1, ±i, ±(1 + i);
+- for C_i = (1, 1 + 2i): edges ±1, ±i, ±(1 - i).
+
+With one diagonal for both circles, as in L23 10.8's G1, the string from R^- to R^+ contains tiles that are NOT unit
+pieces of C_i in exactly half of the cases:
+- 72 of 144 (direction, circle) instances to c = 150 fail;
+- all of them are C_i = (1, 1+2i) with the diagonal 1 + i, or (1, 1) with 1 - i.
+
+L23 10.8 reports that 8.1's concatenation passes with either diagonal. That is consistent with this: concatenation
+does not see whether string tiles are actual pieces, while (PA) and (U') do. The rule is now in
+`corner_tower.unit_diag`, and corner_tower 300 is unchanged by it.
+
+**Theorem (U') [proved, given the cited inputs below].** With the circle-correct diagonal, every unit square with a
+side on π is an interior tile of the string ℛ (R^- → R^+, T0 side) or 𝒮 (R^+ → R^-, T0' side). All interior tiles of
+ℛ and 𝒮 are unit pieces of C_i, pairwise L\*.
+
+Inputs:
+- (PA_1) interior string tiles are pieces (unit pieces of C_i of T0, resp. T0'). This is L23's "proper ancestors"
+  induction, needed here with the circle-correct diagonal. [cert 360/360 here]
+- (G) the face structure of Lemma 8.2's proof for the unit triangulation of this diagonal: consecutive crossed faces
+  share an edge, and each face's three squares have a common vertex ρ(F). [proved below]
+- (π) π is a simple path whose endpoints are the common vertices of the touching triples (R^∓, T0, T0') (Annals
+  sec. 7, T4 [cited]; L25 Lemma S's proof).
+- 9.7 for consecutive string tiles, and (E) (CH.md sec. 6, which covers unit parents) for the end tiles.
+
+**[cert]** `uprime_check.py 300`: all 360 (generic C0 <= 300, unit parent, direction ±) instances.
+- The interior ℛ tiles are EXACTLY the T0-side squares bordering π, and likewise for 𝒮 on the T0' side.
+- All are unit pieces of C_i (PA_1).
+- All are L\* to one of them.
+- SP: T0 ∩ T0' = int ℛ ∩ int 𝒮 as vertex sets.
+
+## 1. Proof
+
+**(G) [proved].** Fix the diagonal δ ∈ {1 + i, 1 - i}. The graph Z^2 with edges ±1, ±i, ±δ is a triangulation of the
+plane by triangles {s, s + a, s + a + b}, with a, b ∈ {1, i} and a + b = δ, or the reflected ones. In each triangle
+the three unit squares have one common vertex: for δ = 1 + i, the squares s, s + 1, s + 1 + i share the vertex
+s + (1, 1). For δ = 1 - i, use the reflection (x, y) → (x, -y), which maps that triangulation to this one. So
+ρ(F) is well defined. The rest of Lemma 8.2's face sequence (STRINGS.md (F), crossed faces, consecutive faces sharing
+an edge) is lattice-normal-form content, valid for any triangular lattice graph. The segment L = [D_-, D_+] contains
+no other centroid because the end tiles' offset v_0i is part of a lattice basis (Lemma 8.1 [cited]).
+
+**Every π-edge is a common side of a crossed pair [proved from (G), (PA_1), (π)].**
+- Let F^0, …, F^k be the faces crossed by L, and {R^l, S^m} the crossed edges between consecutive faces, with
+  R^l ∈ ℛ interior and S^m ∈ 𝒮 interior (left and right fringe, STRINGS.md (F)).
+- For each crossed edge, R^l ∩ S^m is either a common side (edge ±1, ±i), whose two endpoints are ρ(F^j) and
+  ρ(F^{j+1}), or a single common vertex (edge ±δ), where ρ(F^j) = ρ(F^{j+1}).
+- So the walk ω that steps through these sides goes from ρ(F^0) to ρ(F^k), and every step is a side separating
+  R^l ⊆ T0 from S^m ⊆ T0' (PA_1), i.e. an edge of π.
+- ρ(F^0) is a vertex of R^-, which owns no square of T0 ∪ T0'. So by L25's Lemma C2, ρ(F^0) is not interior to π.
+  It is an endpoint of π, and likewise ρ(F^k).
+- A walk inside a simple path that joins its two endpoints traverses every edge. So every π-edge is R^l ∩ S^m for
+  some crossed pair, and the two squares bordering it are R^l and S^m. ∎
+
+**(U') follows.**
+- A unit square with a side on π borders some π-edge, so it is an interior tile of ℛ (if in T0) or 𝒮 (if in T0').
+  By (PA_1) it is a unit piece of C_i.
+- L\*: consecutive tiles of each string are L\* (9.7, with the Lemma 10.1 slope). Telescoping makes every ℛ tile L\*
+  to R^- and every 𝒮 tile L\* to R^+. R^- and R^+ are L\* by (E) (CH.md sec. 6).
+- L\* is an equivalence relation: translations add, and the slope condition is linear in λ. So all of them form one
+  class. ∎
+
+## 2. What is still cited or certified
+- **(PA_1) with the circle-correct diagonal.** L23's proof of "string tiles are proper ancestors" is by induction
+  through DEC and Lemma 8.1's concatenation. For c_i = 1, L23 10.8 used one diagonal for both unit circles. The
+  induction should be re-read with unit_diag(C_i). That is L23's domain, and I flag it. [cert 360/360 to c = 300]
+- **9.7's slope relation for consecutive unit string tiles** uses the R14-5 base data (L23 10.11) [cited].
+- Everything else is proved here or in STRINGS.md / CH.md.
+
+## 3. Consequence for CH
+CH.md sec. 2.2 and 2.3 use (U') only for squares bordering π. With this file, (U') rests on (PA_1) with the corrected
+diagonal plus cited Annals/L23 inputs. **CH has no open input beyond those cited ones.**

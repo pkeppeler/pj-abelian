@@ -1,0 +1,10 @@
+   ('(a) Ford tile boundary', 'corner -> anchored child', True) 13616
+   ('(a) Ford tile boundary', 'side point -> one child, side point again', True) 27648
+   ('(a) Ford tile boundary', 'side point -> split, x a corner of both children', True) 8312
+   ('(a) vertices', True) 9072
+   ('(b) centre', 'corner -> anchored child', True) 464
+   ('(b) centre', 'side point -> split, x a corner of both children', True) 208
+   ('(b) first Ford piece owns', 2, 'squares at the centre') 208
+   ('(b) towers verified', True) 208
+   (b) c4 = 0 centres 52
+RESULT PASS
