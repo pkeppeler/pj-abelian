@@ -7,6 +7,48 @@ r2_bridge.py: K = 600 (even-s T4 rows, Q generic, <= 1 unit parent)
   ("label map canonical -> K'", (('R20', 'T2-'), ('R33', 'T3-'), ('T2-', 'T1-'))) 334
   ("label map canonical -> K'", (('R22', 'T2+'), ('R31', 'T3+'), ('T3-', 'T1+'))) 310
   ("label map canonical -> K'", (('R31', 'T1-'), ('T2+', 'T2-'), ('T3-', 'T3-'))) 310
+  ('HIER successor', 'r2_rot OK (3 ', 'two-square source X', 'hierarchy triple is NOT a T4/T5 instance') 1062
+  ('HIER successor', 'r2_rot OK (3 ', 'two-square source Y', 'hierarchy triple is NOT a T4/T5 instance') 1062
+  ('HIER successor', 'r2_rot OK (3 ', 'two-square source Z', 'hierarchy triple is NOT a T4/T5 instance') 632
+  ('HIER successor', 'r2_rot OK (3 ', 'two-square source Z', 'two-square member splits at x (seam end): terminal for this step') 336
+  ('HIER successor', 'r2_rot: 3 cel', 'two-square source X', 'hierarchy triple is NOT a T4/T5 instance') 102
+  ('HIER successor', 'r2_rot: 3 cel', 'two-square source Y', 'hierarchy triple is NOT a T4/T5 instance') 102
+  ('HIER successor', 'r2_rot: 3 cel', 'two-square source Z', 'hierarchy triple is NOT a T4/T5 instance') 104
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z hold') 2030
+  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z hold') 1062
+  ('H_Z', 'r2_rot: 3 cel', 'frame X', 'H_Z hold') 206
+  ('H_Z', 'r2_rot: 3 cel', 'frame Y', 'H_Z hold') 102
+  ('JC SUCCESSOR', 'two-square source X', 'X-centred (canonical): U = its two-square member, the source or a Def. 9.3 piece of it') 1164
+  ('JC SUCCESSOR', 'two-square source Y', 'Y-centred: unique; U = its Y-member, a Def. 9.3 piece of Y, owns both squares: True') 1164
+  ('JC SUCCESSOR', 'two-square source Z', 'X-centred (canonical): U = its two-square member, the source or a Def. 9.3 piece of it') 1072
+  ('NEST', 'r2_rot OK (3 ', 'source role X', 'one-square', 'member = source or a Def. 9.3 subtile of it') 2030
+  ('NEST', 'r2_rot OK (3 ', 'source role X', 'two-square', 'member = source or a Def. 9.3 subtile of it') 1062
+  ('NEST', 'r2_rot OK (3 ', 'source role Y', 'one-square', 'NOT inside any single subtile') 664
+  ('NEST', 'r2_rot OK (3 ', 'source role Y', 'one-square', 'inside one subtile (deeper)') 1366
+  ('NEST', 'r2_rot OK (3 ', 'source role Y', 'two-square', 'NOT inside any single subtile') 624
+  ('NEST', 'r2_rot OK (3 ', 'source role Y', 'two-square', 'inside one subtile (deeper)') 438
+  ('NEST', 'r2_rot OK (3 ', 'source role Z', 'one-square', 'member = source or a Def. 9.3 subtile of it') 2124
+  ('NEST', 'r2_rot OK (3 ', 'source role Z', 'two-square', 'member = source or a Def. 9.3 subtile of it') 968
+  ('NEST', 'r2_rot: 3 cel', 'source role X', 'one-square', 'member = source or a Def. 9.3 subtile of it') 206
+  ('NEST', 'r2_rot: 3 cel', 'source role X', 'two-square', 'member = source or a Def. 9.3 subtile of it') 102
+  ('NEST', 'r2_rot: 3 cel', 'source role Y', 'one-square', 'inside one subtile (deeper)') 206
+  ('NEST', 'r2_rot: 3 cel', 'source role Y', 'two-square', 'inside one subtile (deeper)') 102
+  ('NEST', 'r2_rot: 3 cel', 'source role Z', 'one-square', 'member = source or a Def. 9.3 subtile of it') 204
+  ('NEST', 'r2_rot: 3 cel', 'source role Z', 'two-square', 'member = source or a Def. 9.3 subtile of it') 104
+  ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role X', "one Def. 9.3 subtile of the source owns both squares: circle = canonical's, and it IS the canonical member") 1062
+  ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role Y', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 1062
+  ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role Z', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 632
+  ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role Z', "the source's own Def. 9.3 subtiles SPLIT the two squares (x is a seam end of the source)") 336
+  ('TOWER at x', 'r2_rot: 3 cel', 'two-square source role X', "one Def. 9.3 subtile of the source owns both squares: circle = canonical's, and it IS the canonical member") 102
+  ('TOWER at x', 'r2_rot: 3 cel', 'two-square source role Y', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 102
+  ('TOWER at x', 'r2_rot: 3 cel', 'two-square source role Z', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 104
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member R11 is Y or a Def. 9.3 subtile of Y') 168
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member R20 is Y or a Def. 9.3 subtile of Y') 150
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member R31 is Y or a Def. 9.3 subtile of Y') 162
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member T1- is Y or a Def. 9.3 subtile of Y') 270
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member T2- is Y or a Def. 9.3 subtile of Y') 150
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member T3- is Y or a Def. 9.3 subtile of Y') 162
+  ('Y-CENTRED', 'r2_rot: 3 cel', 'unique Y-centred successor; its Y-member R10 is Y or a Def. 9.3 subtile of Y') 102
   ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R10 is an R-tile (translate of a T piece)') 476
   ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R11 is an R-tile (translate of a T piece)') 310
   ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R20 is an R-tile (translate of a T piece)') 172
@@ -81,3 +123,4 @@ r2_bridge.py: K = 600 (even-s T4 rows, Q generic, <= 1 unit parent)
   SUMMARY (S2) circle of a one-square member equal: 4564, differs: 2236
   SUMMARY (N) agreement radius (all three pairs): [('agree radius r=1', 1400), ('agree radius r=2', 876), ('agree radius r=3', 564), ('agree radius r=4', 408), ('agree radius r=5', 108), ('agree radius r=6', 28), ('agree radius r=7', 16)]
 RESULT (S1) partition: PASS; (S2) same circle: FAILS (see counts)
+RESULT JC successor (X-centred if the two-square member is X or Z, Y-centred if Y): 3400 rows, failures 0: PASS

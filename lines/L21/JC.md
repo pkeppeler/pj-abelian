@@ -1838,3 +1838,84 @@ of the same circle and label" is false.
     face type. It is not a statement about global tile shapes. Whether L23's P4 already proves the pattern
     per face type, I have not checked.
 - **Status.** (R2) canonical stays [cert to 600]. The weak-to-canonical bridge needs that local corner lemma.
+
+### 2.46 Even-s T4 rows: no corner lemma needed. An (F2) count proves (S1), and the JC successor is centred on the two-square T_Q-translate
+
+**P4 does not contain the 2 × 2 pattern.** L23 REPORT 11.7 / M26 and `annals_rho.py` give, per face, the source triple
+(proved) and the unique common vertex ρ_f ([cert to 600]). They say nothing about who owns which square at ρ_f, and
+nothing about the K'-figure. I did not prove the corner lemma of sec. 2.45, because a simpler argument makes it
+unnecessary.
+
+**Setting.** An even-s T4 row has source (X, Y, Z) for the quadruple Q:
+- X = T_Q, the centre;
+- Y = T_Q + w with w = i^s v_i0 ∈ Λ \ L;
+- Z = the parent tile at i^s (v_i0 + v_0i)/2.
+
+The L-complex is Q's tilde tiling translated by L = L_Q (Claim 7.7). Its inputs:
+- it is a tiling by 6.1-EDGE at level Q (induction hypothesis);
+- (F2): no lattice vertex lies in 4 cells (R16, referee_17 sec. 1.1; REPORT 11.18 marks it as not independently
+  checked).
+
+**Lemma C [proved, given 6.1-EDGE at level Q, (F2), L23's input (a) = annals_r2_sym, and H_Z].** Let W ∈ {X, Y} and
+read everything in W's frame (translation by -t_W, so W = T_Q). Assume H_Z: Z's squares at x lie in Z's tilde part.
+Then:
+- exactly three cells of the L-complex meet x;
+- one of them owns W's squares at x, one owns Z's, and one owns the third member's;
+- the W-cell and the Z-cell lie inside W and Z.
+
+*Proof.*
+1. W = T_Q is the union of its six tilde cells, so it is a union of L-cells.
+2. In either frame, Z's offset from W is i^s (v_i0 + v_0i)/2 (from X), or i^{s+2} (v_i0 - v_0i)/2 (from Y, since
+   Z - Y = i^s (v_0i - v_i0)). Both are rows of annals_r2_sym (all s, both signs, proved). So Z = T_j^σ + μ with
+   μ ∈ L, a full piece. By H_Z its squares at x lie in the tilde cell T~_j^σ + μ ⊆ Z.
+3. A cell owning a square of the third member at x meets neither W's interior nor Z's interior. W is a union of
+   cells, and Z's cell at x is a cell inside Z. So that cell is distinct from W's and Z's cells at x.
+4. Hence at least 3 distinct cells meet x: one for W, one for Z, at least one for the third member. By (F2) at most
+   3 do. So there are exactly 3, one per member, and each owns all of that member's squares at x. ∎
+
+*Consequences.*
+- **(S1) is proved**, with the L-complex in place of K'. The partition of the 4 squares at x by cells equals the
+  partition by X, Y, Z. Three cells at a vertex form a face of the dual triangulation, so x = ρ_Q(f) + λ for one
+  face f and λ ∈ L (ρ's distinct, P4).
+- If W is the two-square member, its cell U is a Def. 9.3 piece of W, or T~1+ ⊆ T1+. The hierarchy piece owning both
+  squares is then U, or T1+ ⊇ U. If Z is the two-square member, U = Z (depth 0).
+- **What Lemma C does not give:** that the third member's cell (the member that is not a union of cells in that
+  frame) lies inside it. That is L23's nesting lemma (11.18), and JC does not need it for U.
+
+**The JC successor [cert to 600 (1500 pending), `r2_bridge.py`].** Centre on the two-square T_Q-translate.
+- W = X when the two-square member is X or Z. This is annals_succ's canonical successor, unchanged.
+- W = Y when it is Y. This is the **Y-centred successor**: annals_succ's matcher run in Y's frame, where Y's pieces
+  are exactly Q's pieces.
+
+| rows at 600 | 3,400 (3,092 r2_rot-OK + 308) |
+|---|---|
+| two-square member X | 1,164: canonical; U is X's Def. 9.3 piece |
+| two-square member Y | 1,164: Y-centred match unique; U is Y's Def. 9.3 piece and owns both squares |
+| two-square member Z | 1,072: canonical; U = Z |
+| H_Z | 3,400/3,400 |
+| failures | 0 |
+
+At 300: 960 rows, 0 failures.
+
+**This explains sec. 2.45's mismatch.** The two-square member's K'-circle differs from the canonical member's in
+exactly 1,164 rows, exactly the Y-two-square rows. In those rows the X-centred canonical member inside Y is an L-cell
+that is not in Y's hierarchy: it is never a Def. 9.3 piece of Y, and in some rows not inside any single piece. It is
+also not U. Data: the Y-member is "inside one subtile (deeper)" or "NOT inside any single subtile" in every Y row.
+
+**Correction to sec. 2.33.** "U = the two-square member's Def. 9.3 subtile at x", read against annals_succ's
+X-centred canonical successor, is false on the even-s T4 rows whose two-square member is Y (1,164 at 600). The fix is
+the Y-centred reading above. Secs. 2.36-2.37 certified annals_succ's match, which is "nested", not "is U". The match
+is right; the identification with U holds only after this recentring.
+
+**Status for JC's consumers** (secs. 2.31/2.34 recursion, 2.35 closure; see sec. 2.45).
+- On even-s T4 rows, what the next step uses is proved by Lemma C, given (F2), 6.1-EDGE at level Q, annals_r2_sym
+  and H_Z:
+  - U is the hierarchy piece of the two-square member;
+  - x = ρ_Q(f) + λ is a face vertex of Q's triangulation in U's own frame, with U as its two-square cell.
+- H_Z is [cert] (3,400/3,400). The full-T1+ placement with x on Q4^- never occurs on these rows.
+- The nesting of the third member, and L23's weak/rotated route, are not needed for this.
+- Still open:
+  - H_Z as a proof;
+  - the other (R2) families (T5, odd-s T4, overlap-adjacent): Proposition A covers them modulo the 348 overlap rows,
+    which are L23's;
+  - (EF-4).
