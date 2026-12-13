@@ -1,0 +1,6 @@
+diamond tiles k = 1..120: Lap formula and full burning checked; mutation (one centre-column 0 -> -2, k = 2..39) leaves an unburnt set in 38/38 tiles
+RESULT: PASS
+
+real	1m21.243s
+user	1m20.694s
+sys	0m0.068s

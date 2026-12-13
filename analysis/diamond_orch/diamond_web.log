@@ -1,0 +1,6 @@
+diamond k = 1..200: tiling, consistent extension, Lap = 1 on the web, web connected and touching its 6 translates
+RESULT: PASS
+
+real	0m15.013s
+user	0m14.822s
+sys	0m0.115s

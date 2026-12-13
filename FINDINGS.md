@@ -4,6 +4,72 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:40Z (orchestrator): the uploaded papers are checked against our citations; (a2) is proved for all diamond circles
+
+The user uploaded the full texts of 1309.3267 (Annals), 1105.0111, 0809.3416, 1006.1003, 2007.05792, 1611.00411,
+0808.1732, 2110.07556 and 1502.06284. They are read locally and not committed; this entry has short quotes only.
+
+- **Annals (1309.3267v4), checked by the orchestrator directly from the text:**
+  - Lemma 4.1's five prescriptions match L13's transcription in `C1a_ford_repair.md` term by term: E_1..E_4, the affine terms, the outer-two-layer closed form, and p_1 q - p q_1 = 1.
+  - The printed Prop. 4.3 Claim fails on our q=3 example Y = {(2,2),(3,2),(3,3),(2,3)} for 1/3. Y meets only E_2 outside [1,2]^2, and the Claim's inequality fails at the only interior point (difference 0, not > 1).
+  - Case 4 then applies "the induction hypothesis to Y ∩ E_2" without checking the hypotheses. In E_2's own tile, Y meets E_2, E_3 and E_4 outside the interior. This is the gap, read off the source.
+  - Lemma 10.5 (general circles) has the same structure. Its Case 1 base cases cite Props. 4.3 and 4.7, and Case 4 recurses into T_1^± without checking the hypotheses. L20's reading of secs. 7-10 is consistent with the text.
+- **Pegden-Smart, "Convergence of the Abelian sandpile" (1105.0111): not load-bearing.**
+  - Its theorems are for the single source n·δ_0 on Z^d (Thm 1.1, Thm 4.2). Bounded domains and the identity are not covered.
+  - Our convergence step is L9's own Theorem T1 (half-relaxed limits plus comparison, modulo C2 = CIL), which does not cite it. `docs/literature.md` already says this.
+- **Caracciolo-Paoletti-Sportiello (0809.3416):**
+  - Exact, telescopic (ratio 1/3) identity structure is proved only for the directed pseudo-Manhattan lattice.
+  - For the undirected BTW rectangle (our case) they say the exact configuration "seems to be unpredictable", with defect lines of width order 1, and that the filling-number parabola "is not exact, but only a good fitting formula".
+  - This is consistent with L15 (no rounding rule) and L16 (erratic offsets). No exact finite-size result exists there to import.
+- **New result: (a2) for every diamond circle, all k** (`analysis/diamond_orch/DIAMOND.md`).
+  - Annals Prop. 4.7 says the diamond case avoids the recursion because Lap g_k is explicit on the interior, but it does not write the argument out.
+  - Lemma D [proved] is a 10-line extremal argument. Take y ∈ Y maximising x_2 + |x_1| and, among those, |x_1|. The checkerboard Laplacian (-1)^(x_1+x_2) - [x_1 = 0] then forces a contradiction at y or at its down neighbour.
+  - With the two fixed reductions of Prop. 4.3 and Annals Lemma 4.4, this gives (a2) for all diamond circles. It does not use the broken induction.
+  - Inputs: Annals Lemma 4.5 and the web clause of Lemma 4.6 (Lap = 1 on T_k minus T_k^0). The web clause is certified for k <= 200, not hand-proved.
+  - Checks:
+    - `diamond_ir.py 120`: burning plus a test of the proof's extremal step; mutation control 38/38; PASS, 81 s.
+    - `diamond_web.py 200`: tiling, consistent extension, web Laplacian, web connectivity; PASS, 15 s.
+  - Not yet refereed.
+- **Status of (a2):**
+  - Ford circles, all q: L13's write-up, under audit by referee 7.
+  - Diamond circles, all k: proved above, pending a referee.
+  - All other circles: L20's reduction to G2, G3 and G5, certified to c = 1500.
+- A digest of the remaining papers for L14, L15 and L16 is in progress.
+
+## 2026-12-13 15:23Z (L13 768dae7 + 23cec9f, merged): the Ford repair is written out as a full lemma; referee 7 launched
+
+- **`lines/L13/C1a_ford_repair.md`** writes referee 5's chain induction out as a lemma, with every case. The idea is credited to referee 5.
+  - **Lemma L:** the Annals Lemma 4.2 values the proof uses (arms Lap 1, corners Lap 0, m=2 centre Lap -2) are proved for all q, in both layouts. They are explicit ceil/floor identities from Lemma 4.1's piece formulas, p_1 q_2 - p_2 q_1 = 1, and "rh/n is at distance >= 1/n from Z". The Annals prints one case and says "similarly".
+  - **Lemmas W, E, N (geometry of the web and the chain):**
+    - the web is listed explicitly;
+    - arm endpoints lie in no other copy's interior;
+    - web points lie in no other copy's interior.
+  - **Step A** burns arms from their endpoints, then corners, then m=2 centres. All four (orientation, layout) cases are covered.
+  - **Step B:**
+    - a classification table for the four cases;
+    - the parent-step identities q2(C1)=q2 and q1(C2)=q1;
+    - Lemma P (pieces in different groups have disjoint open interiors) and separation.
+    - The groups are smaller chains, so the induction on m closes.
+  - **Plug-in:** (S) with k=1 is (IR_q). The fixed Prop. 4.3 reductions, Annals Lemma 4.4 and C1a_hessians sec. 2 then give **(a2) for all Ford circles, all q** [proved, pending referee 7].
+- **Reconciliation:** L13's earlier "Lemma I fails at S(5,3,2)" was an artifact and is **withdrawn**.
+  - Round 1 burned the interior of the *union* of the copies. The correct region is the union of the copies' *interiors*.
+  - The difference is copy-boundary crossing points, which are parent-level junctions burnt earlier.
+  - On the correct region, all 684 staircases pass (`repair/reconcile_stepA.py`).
+- **Machine check** (`repair/ford_repair_check.py 64`): PASS.
+  - It checks 1259 tiles, plus the literal induction in every tile with q <= 64 (435,575 chains).
+  - Mutation control: 44/44 detected.
+  - A count-only reimplementation of referee 5's grouping reproduces its 689,687 clusters.
+  - Orchestrator rerun in a clean copy (archive of 768dae7; the script is unchanged in 23cec9f): exit 0, RESULT: PASS, 6m03s, log identical to the committed one.
+- **The "859" figure is now reproducible** (`repair/claim_search_859.py`): 859 sets satisfying the hypotheses of the false Annals Claim, for 3 <= q < 22.
+- `docs/citations_hardening.md`:
+  - Ford (a2) is now low risk, pending the audit.
+  - The residual moderate-high risk is now only non-Ford circles (Annals Lemma 10.5). L20 is working on those.
+- **Referee 7** (session_01Vp5YgY2ahkzTn1zu2bFG6e, branch claude/referee-7, full network) is auditing C1a_ford_repair.md line by line against the Annals LaTeX, with its own independent check.
+- **L20 interim** (631d5f1, not merged; the logs are still running):
+  - Lemma A is a general Step A, proved under hypotheses G1-G5.
+  - Theorem R reduces (a2) for every circle to G1-G5 for every cluster.
+  - G1 is proved. G2, G3, G5 are certified to c=1500 and are the remaining gap: a topological statement about chains of Annals tiles.
+
 ## 2026-12-13 15:20Z (L14 milestone 1 3b48853, merged): the continuum potential is a near-exact lower bound for the exact grid
 
 Not rerun by the orchestrator: it needs exact U at 4800-16800.
