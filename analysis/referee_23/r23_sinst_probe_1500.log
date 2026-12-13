@@ -1,0 +1,45 @@
+   ('NEG control (un-conjugated i^s) holds', 's%2', 0, True) 12512
+   ('NEG control (un-conjugated i^s) holds', 's%2', 1, False) 12304
+   ('PROBE Q_{j+1} == C1(Q_j)', True) 12512
+   ('PROBE chain end', 'terminal') 12304
+   ('PROBE chain started', 'T1+@0 T1-@0 T2+@0') 3076
+   ('PROBE chain started', 'T1+@0 T1-@0 T2-@0') 3076
+   ('PROBE chain started', 'T1+@0 T2+@0 T3-@0') 3076
+   ('PROBE chain started', 'T1-@0 T2-@0 T3+@0') 3076
+   ('PROBE face skipped (not all @0)', 'T1+@0 T1-@(0,1) T3+@(0,1)') 3076
+   ('PROBE face skipped (not all @0)', 'T1+@0 T1-@(0,1) T3-@0') 3076
+   ('PROBE face skipped (not all @0)', 'T1+@0 T1-@(1,1) T2+@(1,1)') 3076
+   ('PROBE face skipped (not all @0)', 'T1+@0 T1-@(1,1) T2-@0') 3076
+   ('PROBE face skipped (not all @0)', 'T1+@0 T2+@(1,1) T3+@(0,1)') 3076
+   ('PROBE face skipped (not all @0)', 'T1-@0 T2-@(-1,-1) T3-@(0,-1)') 3076
+   ('PROBE face skipped (not all @0)', 'T2+@0 T2-@(-1,0) T3+@(-1,0)') 3076
+   ('PROBE face skipped (not all @0)', 'T2+@0 T2-@(-1,0) T3-@0') 3076
+   ('PROBE level', 0, 'T4', 's=1') 6152
+   ('PROBE level', 0, 'T4', 's=3') 6152
+   ('PROBE level', 1, 'T5', 's=0') 3160
+   ('PROBE level', 1, 'T5', 's=2') 3160
+   ('PROBE level', 2, 'T5', 's=0') 1936
+   ('PROBE level', 2, 'T5', 's=2') 1936
+   ('PROBE level', 3, 'T5', 's=0') 848
+   ('PROBE level', 3, 'T5', 's=2') 848
+   ('PROBE level', 4, 'T5', 's=0') 216
+   ('PROBE level', 4, 'T5', 's=2') 216
+   ('PROBE level', 5, 'T5', 's=0') 64
+   ('PROBE level', 5, 'T5', 's=2') 64
+   ('PROBE level', 6, 'T5', 's=0') 32
+   ('PROBE level', 6, 'T5', 's=2') 32
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'FD/other', True) 5984
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'annalsQ', True) 3160
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'mirrorQ', True) 3160
+   ('SI slope offsets = twin offsets', 'T5', 's%2', 0, 'FD/other', True) 6320
+   ('SI slope offsets = twin offsets', 'T5', 's%2', 0, 'annalsQ', True) 3096
+   ('SI slope offsets = twin offsets', 'T5', 's%2', 0, 'mirrorQ', True) 3096
+   ('actual member = configuration member (squares)', True) 24816
+   ('instance Y/Z identified', True) 24816
+   ('nest sub: actual Def. 9.3 child found', True) 18832
+   ('nest sub: target is', 'a T_Q copy') 18832
+   ('terminal', 'Diamond') 3472
+   ('terminal', 'Ford') 8832
+   nest = 18704
+NEG control bites at odd s: True
+RESULT PASS
