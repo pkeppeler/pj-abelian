@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 622 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/` and `SandpileL8/Checker/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 716 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/` and `SandpileL8/Checker/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -220,6 +220,30 @@ arithmetic in the kernel; no `native_decide`, no new axioms). Soundness is prove
 | `Ring.lean` | `QS` = `a + bσ + cσ^2`, `σ = 2 tau` (an algebraic integer, `σ^3 = σ^2 + 6σ + 8`): exact reduction mod the cubic in integers (`val_mul`); dense bivariate polynomials `P2` over `Z[σ]` with `add`, `neg`, `mul`, `pow`; **`ev` is a ring homomorphism** (`ev_add`, `ev_mul`, ...); `isZeroP_sound`; `eval2_toQT` (bridge to the Bernstein checker) |
 | `Reify.lean` | `RE`: syntax of rational expressions in `s`, `w`, `tau`, integers; `RE.norm` = (numerator, denominator) in `Z[σ][s,w]`; **`norm_sound`**: if every divisor numerator (`RE.divs`) is nonzero, `eval = N/D`; `P2.ne_zero_of_check` (a divisor of certified constant sign is nonzero) |
 | `Examples.lean` | kernel-run sanity tests: a box needing one bisection, a `Z[tau]` sign, a polynomial identity through `RE.norm` |
+| `RENotation.lean` | `+ - * / ^`, numerals on `RE` with `eval` simp lemmas (mirrors can be written with the definitions' text) |
+| `Glue.lean` | `step_sound` / `stepOK_sound` (an expression equals a claimed fraction: identity, divisors and denominator certified of constant sign); `subst2` (substitute `w := Qn/Qd`, `ev_subst2`); `posBox`, `posOpen`, `sgnOpen`, `samesign`; `crossP` (the script's `crossdiff`); `band_cross_pos`; `band_pos` |
+
+### M2: the 19 band-0 leaves with the checker (`YLeavesK.lean`): proved
+
+Same polynomials as `YLeaves.lean`, as integer data; each is one `decide +kernel` (`k0_*_check`) plus `checkBox_sound`.
+Kernel time per leaf 0.21-0.85 s (mean 0.49 s); whole file 17.5 s wall on one thread including about 3 s of imports;
+peak RSS 5.9 GB against a 5.1 GB import baseline. The `ring`-based `YLeaves.lean`: about 25 s CPU per leaf.
+
+### M3: faithfulness through the checker (`YReify.lean`, `YFaithK.lean`): one test proved end to end
+
+* `YReify.lean`: reified mirrors (`zYR`, `scYR`, `hexYR`, `contYR`, `SmR`, `contLR`, `contRR`, `hexLR`, `hexRR`,
+  `orientR`) with the same text as the definitions; `evalP_*` lemmas: the mirror evaluates to the Lean object.
+  `orient_frac`: the orientation of three points `(X/W, Y/W)` is `crossP / (W_a^2 W_b W_x)`.
+* `YFaithK.lean`: point lemmas `pt_Sa`, `pt_Sb`, `pt_gLmb` (the actual objects at `r = s/(1-s)`, `dX = 1-q`, `dY = q`
+  equal `ystrict_proof.py`'s homogeneous forms `(X/W, Y/W)`, checked by `stepOK` against the mirrors, with fraction
+  arguments for the child); **`gLmb0_geom`**: `orient(S(b), S(a), gLmb) > 0` on band 0 (`0 < s < 1`, `0 < w ≤ 1`,
+  `q = qb0 s w`), via `1 · Qd^2 (-crossP)(s, q) = 8 · L` (`t_id`, a normalised polynomial identity in the checker), the
+  leaf `L > 0` (`t_leaf`) and `-W_b W_x > 0` (`t_w`).
+* Cost (kernel, one thread): shared point lemmas `S(b)` 0.8 s, `gLmb` 9.2 s; per test: identity 1.75 s, leaf sign
+  0.27 s, rest < 0.2 s. File 20 s wall including imports; peak RSS 6.55 GB (1.4 GB over the import baseline). The
+  `ring`-based chain (`YFaith.lean`): about 3 min and about 3.5 GB over the baseline.
+* `qb0` is the band parametrisation as polynomials (`Qn/Qd = w g1(s)`, the same curve as `YFaith.lean`'s `w * g1 s`).
+
 
 Design note: polynomials are dense in the two variables `(s, w)` that every Y-side test reduces to (tau is a
 coefficient), rather than sparse multivariate; this keeps the kernel arithmetic simple and covers all of ystrict.
