@@ -47,7 +47,10 @@ Where the proof breaks: Case 1 does not apply ((3,.) is on the boundary of E_2);
 the boundary of E_1 only); Case 4 applies "the induction hypothesis to Y n E_2". In E_2's coordinates this is a 2x2 block
 in the q = 2 tile, whose boundary part meets E_2, E_3, E_4 of that tile. That violates the "at most one E_i" hypothesis,
 so the induction hypothesis does not apply. The hypothesis is not inherited by subtiles. An exhaustive search
-(burning with an L-shaped corner part of the boundary held unburnt) finds 859 such configurations for q < 22.
+(burning with an L-shaped corner part of the boundary held unburnt) finds 859 such configurations for q < 22
+(`repair/claim_search_859.py`, log `repair/claim_search_859.log`; one count per (tile, corner length m, leftover
+component), and the 859 sets are pairwise distinct as (tile, set) pairs; committed after referee 5 could not reproduce
+the number).
 
 What the main argument needs is only the case Y in the interior [1,q-1]^2 (no boundary points), applied to the
 complement of X. That statement is true for q <= 64 (sec. 3), but the published induction does not prove it.
@@ -142,6 +145,10 @@ curvatures begin 12, 24, 28, 28, 33, 33, 40, 52, ...; each comes from exactly on
   * asking the authors (Levine, Pegden, Smart) whether a corrected proof exists.
 
 ## 6. Status and residual risk (replaces the C1(a) row of `docs/citations_hardening.md`)
+
+**Update (later the same day):** Ford circles are now done for all q. `C1a_ford_repair.md` proves (IR_q) for every Ford
+tile, by referee 5's chain induction. So the row "(a2) remaining Ford and gasket circles" below now applies only to the
+gasket (non-Ford) circles.
 
 | part of C1(a) | used for | status | risk |
 |---|---|---|---|

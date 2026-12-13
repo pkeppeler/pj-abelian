@@ -1,0 +1,8 @@
+Claim counterexample? p/q 1 3 m 1 |Z| 4 |B| 3 hitsE 1
+Claim counterexample? p/q 1 4 m 1 |Z| 9 |B| 5 hitsE 1
+Claim counterexample? p/q 1 4 m 2 |Z| 4 |B| 3 hitsE 1
+Claim counterexample? p/q 1 5 m 1 |Z| 16 |B| 7 hitsE 1
+Claim counterexample? p/q 1 5 m 2 |Z| 9 |B| 5 hitsE 1
+total (tile, m, component) counts, 3 <= q < 22: 859
+distinct (tile, component) pairs: 859
+smallest q: 3
