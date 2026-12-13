@@ -4,6 +4,33 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:01Z (L17 53a5836, merged): square/pillar regime constructed; exact decoupling; rates derived (not yet a theorem)
+
+- **Construction.** u*_rho for 1 <= rho <= rho* is L10's construction with seam amplitudes X0 = (rho+1)/(2 tau) and Y0 = tau(rho-1)/2. These are forced by the centre conditions I_xi(0) = rho/2 and I_eta(0) = 1/2. The centre pieces are:
+  - the pillar = q_0 (Hessian I) on [xiL, 1/2] x [etaT, rho/2];
+  - P_0 = q_0 + (xi - xiL)^2/2;
+  - Y_0 = q_0 + (eta - etaT)^2/2.
+  All of L5's measured centre facts are identities of this construction.
+- **Decoupling of the two corner modes is exact** [proved algebra, sympy]. The cross term vanishes by k_b^2 thX thY = k_a^2 (1 - thX)(1 - thY). A mutation produces a cross term, so the check is not vacuous. So L5's kappa = 0, and the corner constant is the same tau.
+- **Derived** [proved given the construction]:
+  - width rate (1 + tau^2)/(2 tau) and height rate 1 + (tau^2 - 1)/(2 tau);
+  - side 1 - 1/tau at rho = 1;
+  - x0 = 1/(2 tau) for all rho;
+  - death exactly at rho*, with the amplitudes equal to the band's identically, so the pillar top at death = beta and death = birth (the pinch).
+- **Data, no fit.** 95 verified pillar corners lie within 1.62 cells. 43 squares with W >= 1000 give x0 - 1/(2 tau) = +1.3e-5 +- 3.1e-5. Two L5 outliers were failed centre fits; one was regenerated and agrees.
+- **New structure.** rho_0(rho) = tau^3 (rho - 1)/(rho + 1). At rho_m = (tau^m + 1)/(tau^m - 1), m >= 4:
+  - odd m gives Lam_Y = 0 at infinitely many nodes;
+  - even m makes the S3 corner real.
+  Neither happens for rho >= rho*. These special ratios will need care in any certificate.
+- **Other regimes.** rho > rho* follows from existing results; rho < 1 follows by transpose.
+- **Status: NOT yet a theorem for 1 <= rho < rho*.** It still needs:
+  - strict Y-side certificates on the continuous (s, Q) square, with special handling at rho_m;
+  - the unit-interval certificates extended to all eps in [0, 1];
+  - a new Pi-Y containment certificate;
+  - Lemma G steps rewritten for the pillar.
+  This bears on Kaiser's open question: the side 1 - 1/tau at rho = 1 is derived but not yet proved.
+- **Orchestrator rerun from a clean archive:** all three scripts exit 0. construct_check and compare_L5 logs are identical. The committed decouple_proof.log is stale: the rerun prints 39 more lines, all True, with no False. decouple_proof.py has no nonzero exit on failure. Both are minor and reported to L17.
+
 ## 2026-12-13 14:00Z (L16 5699c16, merged): exact switch rows for all verified widths; certified half-strip solver
 
 - **Convention fixed.** L1's "cap" = cap_rows = c(W) + 1, with c = Lean capC.

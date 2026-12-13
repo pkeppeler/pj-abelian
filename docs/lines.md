@@ -29,7 +29,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | continuum-seeded exact generator (running) |
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | exact patch structure (patterns, integer data, defect lines) (running) |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M1 done (5699c16 merged): exact switch rows for 36 verified widths; certified half-strip solver hs.c; scans to 3000 running |
-| L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | square and pillar regime from first principles (running) |
+| L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | M1+M2 done (53a5836 merged): construction, exact decoupling, rates derived; theorem needs certs (rho_m special ratios); continuing |
 | L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | fractal regions at finite W, residue locality (running) |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | running: adversarial audit of L13 Theorem F (C^{1,1} fill; replaces C1(d),(e),(f)) |
 
