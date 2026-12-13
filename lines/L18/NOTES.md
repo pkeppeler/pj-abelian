@@ -199,6 +199,11 @@ floor(Poisson with Lap = 3) - 1, which converges to the least solution). Driver 
 
 * 60538 pieces. Unfilled fraction after removing pieces of size >= s: 0.84 (s = 0.063 L), 0.51 (0.01), 0.38 (0.004),
   0.26 (0.001). Slope of log(unfilled) vs log s = 0.28, of log N vs log s = -1.78 on [1e-3, 1e-2] L.
+* Curvature counting on our packing (measured, librarian's request via the orchestrator): circles of the P(-1,0) gap
+  fill with bend <= T: 280 (T = 1e3), 10613 (1.6e4), 392111 (2.5e5), 5869140 (2e6). The log-log fit on 1e4..2e6
+  gives exponent 1.30564, which matches the Apollonian constant 1.30568 (Kontorovich-Oh/McMullen). The gap fill is
+  a curvilinear triangle of a bounded gasket, so the strip-packing caveat does not arise inside one gap. The
+  resolved count does not follow this exponent (it follows rho, sec. 1 item 3).
 * Size vs bend: wide scatter, log-log slope -0.34; pmax/sqrt(bend) in [1.00, 1.10] (reduced lattice basis).
 * Resolution by rho >= 3 is decided generation by generation, since rho is nearly constant within a generation. At
   W = 3600-7801 gens 1-4 are resolvable (40 pieces, unfilled 0.51); at 9600-16800 gens 1-5 (121 pieces, 0.43);
