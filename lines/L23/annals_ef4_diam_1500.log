@@ -1,0 +1,22 @@
+# Diamond centres with a Ford parent, c <= 1500: [(12, (7, 12)), (12, (17, 12))]
+  Q (12, (7, 12)) s 0 T5 (4, (1, 4)) (1, (1, 2)): x = (-2, 1), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (12, (7, 12)) s 0 T5 (1, (1, 0)) (4, (1, 4)): x = (2, 1), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (12, (7, 12)) s 1 T4 (4, (1, 4)): x = (-2, -1), ['partner = a piece of the owner (Q copy)', 'partner = a piece of the owner (Q copy)']
+  Q (12, (7, 12)) s 2 T5 (4, (1, 4)) (1, (1, 2)): x = (2, -1), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (12, (7, 12)) s 2 T5 (1, (1, 0)) (4, (1, 4)): x = (-2, -1), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (12, (7, 12)) s 3 T4 (4, (1, 4)): x = (2, 1), ['partner = a piece of the owner (Q copy)', 'partner = a piece of the owner (Q copy)']
+  Q (12, (17, 12)) s 0 T5 (4, (7, 4)) (1, (1, 0)): x = (1, 2), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (12, (17, 12)) s 0 T5 (1, (1, 2)) (4, (7, 4)): x = (1, -2), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (12, (17, 12)) s 1 T4 (4, (7, 4)): x = (-1, 2), ['partner = a piece of the owner (Q copy)', 'partner = a piece of the owner (Q copy)']
+  Q (12, (17, 12)) s 2 T5 (4, (7, 4)) (1, (1, 0)): x = (-1, -2), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (12, (17, 12)) s 2 T5 (1, (1, 2)) (4, (7, 4)): x = (-1, 2), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (12, (17, 12)) s 3 T4 (4, (7, 4)): x = (1, -2), ['partner = a piece of the owner (Q copy)', 'partner = a piece of the owner (Q copy)']
+# Q (12, (17, 12)), U Ford same-sign split: ['partner = a piece of the owner (Q copy)', 'partner = a piece of the owner (Q copy)'] 2
+# Q (12, (17, 12)), U Ford same-sign split: ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 4
+# Q (12, (7, 12)), U Ford same-sign split: ['partner = a piece of the owner (Q copy)', 'partner = a piece of the owner (Q copy)'] 2
+# Q (12, (7, 12)), U Ford same-sign split: ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 4
+# U Ford, opposite-sign split 12
+# U is a Q copy (not Ford: outside (EF-4)) 24
+# cert: Diamond Q with a Ford parent has c = 12 and parents (1, 1, 4) 2
+# skip: not a single common vertex (0) 24
+# RESULT PASS

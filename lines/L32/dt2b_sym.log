@@ -1,0 +1,86 @@
+PASS  phi on L-coordinates agrees with mren on all 18 figure placements (T and R tiles)
+PASS  G and G_m each have 12 distinct face orbits
+PASS  phi fixes the face T5+
+PASS  phi fixes the face T5-
+
+(S) level-Q lemma: successor face of each instance type, in Q's stored labels
+PASS  [Annals Q (G)] T4 i=1 s=1 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T2-@(0, 0) T3-@(1, 0) T1-@(1, 1)
+PASS  [Annals Q (G)] T4 i=2 s=1 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T3-@(0, 0) T1-@(0, 1) T2-@(-1, 0)
+PASS  [Annals Q (G)] T4 i=3 s=1 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T1-@(0, 0) T2-@(-1, -1) T3-@(0, -1)
+PASS  [Annals Q (G)] T4 i=1 s=3 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T2+@(0, 0) T3+@(-1, 0) T1+@(-1, -1)
+PASS  [Annals Q (G)] T4 i=2 s=3 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T3+@(0, 0) T1+@(0, -1) T2+@(1, 0)
+PASS  [Annals Q (G)] T4 i=3 s=3 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T1+@(0, 0) T2+@(1, 1) T3+@(0, 1)
+PASS  [Annals Q (G)] T5 i=1 j=2 s=0 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T3+@(0, 0) T1+@(0, -1) T2+@(1, 0)
+PASS  [Annals Q (G)] T5 i=2 j=3 s=0 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T1+@(0, 0) T2+@(1, 1) T3+@(0, 1)
+PASS  [Annals Q (G)] T5 i=3 j=1 s=0 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T2+@(0, 0) T3+@(-1, 0) T1+@(-1, -1)
+PASS  [Annals Q (G)] T5 i=1 j=2 s=2 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T3-@(0, 0) T1-@(0, 1) T2-@(-1, 0)
+PASS  [Annals Q (G)] T5 i=2 j=3 s=2 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T1-@(0, 0) T2-@(-1, -1) T3-@(0, -1)
+PASS  [Annals Q (G)] T5 i=3 j=1 s=2 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T2-@(0, 0) T3-@(1, 0) T1-@(1, 1)
+      [Annals Q (G)] T5 on reversed pairs (i, i-1), s even: faces found [] (expected none)
+PASS  [mirror Q (G_m = phi(G))] T4 i=1 s=1 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T2-@(0, 0) T3-@(1, 0) T1-@(1, 1)
+PASS  [mirror Q (G_m = phi(G))] T4 i=2 s=1 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T3-@(0, 0) T1-@(0, 1) T2-@(-1, 0)
+PASS  [mirror Q (G_m = phi(G))] T4 i=3 s=1 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T1-@(0, 0) T2-@(-1, -1) T3-@(0, -1)
+PASS  [mirror Q (G_m = phi(G))] T4 i=1 s=3 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T2+@(0, 0) T3+@(-1, 0) T1+@(-1, -1)
+PASS  [mirror Q (G_m = phi(G))] T4 i=2 s=3 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T3+@(0, 0) T1+@(0, -1) T2+@(1, 0)
+PASS  [mirror Q (G_m = phi(G))] T4 i=3 s=3 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T1+@(0, 0) T2+@(1, 1) T3+@(0, 1)
+PASS  [mirror Q (G_m = phi(G))] T5 i=1 j=2 s=0 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T3+@(0, 0) T1+@(0, -1) T2+@(1, 0)
+PASS  [mirror Q (G_m = phi(G))] T5 i=2 j=3 s=0 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T1+@(0, 0) T2+@(1, 1) T3+@(0, 1)
+PASS  [mirror Q (G_m = phi(G))] T5 i=3 j=1 s=0 -> exactly one face  | T1+@0 T2+@(1,1) T3+@(0,1)  cells T2+@(0, 0) T3+@(-1, 0) T1+@(-1, -1)
+PASS  [mirror Q (G_m = phi(G))] T5 i=1 j=2 s=2 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T3-@(0, 0) T1-@(0, 1) T2-@(-1, 0)
+PASS  [mirror Q (G_m = phi(G))] T5 i=2 j=3 s=2 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T1-@(0, 0) T2-@(-1, -1) T3-@(0, -1)
+PASS  [mirror Q (G_m = phi(G))] T5 i=3 j=1 s=2 -> exactly one face  | T1-@0 T2-@(-1,-1) T3-@(0,-1)  cells T2-@(0, 0) T3-@(1, 0) T1-@(1, 1)
+      [mirror Q (G_m = phi(G))] T5 on reversed pairs (i, i-1), s even: faces found [] (expected none)
+PASS  [Annals Q (G)] T4 s=3 -> T5+, independent of the slot  | got ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  [Annals Q (G)] T5 s=0 -> T5+, independent of the slot  | got ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  [Annals Q (G)] T4 s=1 -> T5-, independent of the slot  | got ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  [Annals Q (G)] T5 s=2 -> T5-, independent of the slot  | got ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  [mirror Q (G_m = phi(G))] T4 s=3 -> T5+, independent of the slot  | got ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  [mirror Q (G_m = phi(G))] T5 s=0 -> T5+, independent of the slot  | got ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  [mirror Q (G_m = phi(G))] T4 s=1 -> T5-, independent of the slot  | got ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  [mirror Q (G_m = phi(G))] T5 s=2 -> T5-, independent of the slot  | got ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  source triples agree with annals_rho.FACES
+
+(L) source instances (Annals q: P1/P2)
+PASS  (L) [Annals q] T-only+       source Q2+ T2+ T3- is a T4/T5 instance with a unique (kind, s)  | readings [('T4', 'T2+', 3, None, 's=3')]
+PASS  (L) [Annals q] T-only-       source S2- T2- T3+ is a T4/T5 instance with a unique (kind, s)  | readings [('T4', 'T2-', 3, None, 's=1')]
+PASS  (L) [Annals q] overlap(T2+)  source Q2+ S3- T2+ is a T4/T5 instance with a unique (kind, s)  | readings [('T4', 'Q2+', 3, None, 's=1')]
+PASS  (L) [Annals q] overlap(T2-)  source Q3+ S2- T2- is a T4/T5 instance with a unique (kind, s)  | readings [('T4', 'S2-', 3, None, 's=3')]
+PASS  (L) [Annals q] T5+           source R10 R31 T2+ is a T4/T5 instance with a unique (kind, s)  | readings [('T5', 'R10', 2, 3, 's=0')]; parent pair consecutive in Q1's stored clockwise order (4, 2, 3): True
+PASS  (L) [Annals q] T5-           source R12 R33 T2- is a T4/T5 instance with a unique (kind, s)  | readings [('T5', 'R12', 2, 3, 's=2')]; parent pair consecutive in Q1's stored clockwise order (4, 2, 3): True
+
+(L) source instances (mirror q: P1m/P2m, mirror genealogy)
+PASS  (L) [mirror q] T-only+       source Q3+ T3+ T2- is a T4/T5 instance with a unique (kind, s)  | readings [('T4', 'Q3+', 2, None, 's=3')]
+PASS  (L) [mirror q] T-only-       source S3- T3- T2+ is a T4/T5 instance with a unique (kind, s)  | readings [('T4', 'S3-', 2, None, 's=1')]
+PASS  (L) [mirror q] overlap(T2+)  source Q3+ S2- T3+ is a T4/T5 instance with a unique (kind, s)  | readings [('T4', 'T3+', 2, None, 's=1')]
+PASS  (L) [mirror q] overlap(T2-)  source Q2+ S3- T3- is a T4/T5 instance with a unique (kind, s)  | readings [('T4', 'T3-', 2, None, 's=3')]
+PASS  (L) [mirror q] T5+           source R11 R20 T3+ is a T4/T5 instance with a unique (kind, s)  | readings [('T5', 'R11', 2, 3, 's=0')]; parent pair consecutive in Q1's stored clockwise order (4, 2, 3): True
+PASS  (L) [mirror q] T5-           source R13 R22 T3- is a T4/T5 instance with a unique (kind, s)  | readings [('T5', 'R13', 2, 3, 's=2')]; parent pair consecutive in Q1's stored clockwise order (4, 2, 3): True
+
+(C) composition: face of q -> (kind, s) -> successor face of G(Q)
+PASS  (C) [Annals q, Annals Q (G)] T-only+       ('T4', 3) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [Annals q, Annals Q (G)] T-only-       ('T4', 1) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [Annals q, Annals Q (G)] overlap(T2+)  ('T4', 1) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [Annals q, Annals Q (G)] overlap(T2-)  ('T4', 3) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [Annals q, Annals Q (G)] T5+           ('T5', 0) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [Annals q, Annals Q (G)] T5-           ('T5', 2) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [Annals q, mirror Q (G_m = phi(G))] T-only+       ('T4', 3) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [Annals q, mirror Q (G_m = phi(G))] T-only-       ('T4', 1) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [Annals q, mirror Q (G_m = phi(G))] overlap(T2+)  ('T4', 1) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [Annals q, mirror Q (G_m = phi(G))] overlap(T2-)  ('T4', 3) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [Annals q, mirror Q (G_m = phi(G))] T5+           ('T5', 0) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [Annals q, mirror Q (G_m = phi(G))] T5-           ('T5', 2) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [mirror q, Annals Q (G)] T-only+       ('T4', 3) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [mirror q, Annals Q (G)] T-only-       ('T4', 1) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [mirror q, Annals Q (G)] overlap(T2+)  ('T4', 1) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [mirror q, Annals Q (G)] overlap(T2-)  ('T4', 3) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [mirror q, Annals Q (G)] T5+           ('T5', 0) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [mirror q, Annals Q (G)] T5-           ('T5', 2) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [mirror q, mirror Q (G_m = phi(G))] T-only+       ('T4', 3) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [mirror q, mirror Q (G_m = phi(G))] T-only-       ('T4', 1) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [mirror q, mirror Q (G_m = phi(G))] overlap(T2+)  ('T4', 1) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+PASS  (C) [mirror q, mirror Q (G_m = phi(G))] overlap(T2-)  ('T4', 3) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [mirror q, mirror Q (G_m = phi(G))] T5+           ('T5', 0) -> T5+  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+PASS  (C) [mirror q, mirror Q (G_m = phi(G))] T5-           ('T5', 2) -> T5-  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+
+# 73 checks, 0 FAIL
+# RESULT PASS

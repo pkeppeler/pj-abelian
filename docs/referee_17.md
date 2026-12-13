@@ -1135,3 +1135,47 @@ says: U = X's piece, or U = Z. Total 3,400/3,400.
     Lemma C".
 - **FIX 3 (wording):** for Z-two-square rows, "x is a face vertex in U's own frame" should read "in the frame of W = X,
   whose complex has U = Z as a cell". It is not the frame of Z's own circle, whose triangulation is one level down.
+
+## 18. L24 LAP 14.5 (9e55339/325b63f): "AFF for {A, Y} chains [proved]"
+
+Rerun: `c4aff.py 600` with `L23_DIR` at 8870f90: IDENTICAL.
+
+Own check: `r17_chain.py 600`, log `r17_chain_600.log`.
+- It is my own chain walk on L23's `annals_odo`: Y is the older of X's two non-A parents, and the walk goes back
+  through pred while pred's parents contain A and Y; X_0 is the chain start.
+- For each step X_{j-1} -> X_j it records two things:
+  - whether X_j.P[0] = X_{j-1};
+  - whether v(X_j) is the *identity-rotation* child of v(X_{j-1}), i.e. (v21 - i v32, v32, v13 + i v32).
+
+| step | X_j.P[0] = X_{j-1} | identity rotation | count (600) |
+|---|---|---|---|
+| X_0 -> X_1 | False | False | 156 |
+| X_0 -> X_1 | True | False | 164 |
+| X_1 -> X_2 | True | **False** | **156** |
+| X_1 -> X_2 | True | True | 116 |
+| X_j -> X_{j+1}, j >= 2 | True | True | 236 |
+
+### Verdict: **FAIL as stated ("for k >= 1 the rotation is the identity"); PASS WITH FIX ("for k >= 2")**
+
+- The step X_k -> X_{k+1} is the identity rotation iff X_{k+1} replaces X_k.P[0], i.e. iff X_{k-1} = X_k.P[0], i.e.
+  iff X_{k-1} is X_k's youngest parent. enumerate_quads makes the youngest parent the node's child, so the youngest
+  parent is slot 1.
+  - For k - 1 >= 1, X_{k-1} is itself a child of A and Y, so it is younger than both. Hence the identity rotation
+    holds for every k >= 2 [proved; 236/236].
+  - For k = 1 it holds only if the chain start X_0 is younger than A and Y. In 156 of the 272 step-2 cases at 600,
+    X_1.P[0] ∈ {A, Y}. There the step X_1 -> X_2 uses a non-identity rotation, so the formula
+    v21(k) = v21(1) - (k-1) i v32 fails at k = 2.
+- L24's own control does not see this: c4aff checks the identity step only on the 352 rows "past the chain start"
+  (= 116 + 236). It skips exactly the failing ones.
+- **FIX:** state AFF for k >= 2 with base X_2 (v32 is then X_2's rotated value). Or say: "for k >= 1 when X_0 is
+  younger than A and Y; otherwise from k = 2". The z3 statement in (S) then needs k = 1 as a separate finite case in
+  those chains. Nothing else changes, since affinity from k = 2 is proved by the same argument.
+- **"Def. 7.1 placements linear in v_i0": PASS.** cent(T_i^±) - cent(T0) = ±(v_kj - i v_kj)/2, vi0 is linear in v
+  (Lemma 5.1(b)), and annals_r2_sym's identities are linear. So placements are affine in k wherever v is.
+- **"Every piece placement is affine in k": PASS (with the k >= 2 fix).** Note: this is placements only. The pieces'
+  shapes change with k (the X_{k-1}-pieces grow); 14.5's (EXCL) is the right place for that.
+
+### (b) L27 W2.md 10.16 (DT2(b)): not refereed here
+
+My context is long after secs. 1-18. I recommend a fresh referee for (b), so that the symbolic face search gets an
+unanchored read. I have not read lines/L32.

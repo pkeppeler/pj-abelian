@@ -1,0 +1,18 @@
+unmutated: exit 0, # RESULT PASS
+S_parent_shift   CAUGHT    24 failing checks  ((S) input (a): the T5 Z placement shifted by v01 (one placement perturbed))
+    first: FAIL  [Annals Q (G)] T5 i=1 j=2 s=0 -> exactly one face  | []
+S_T4_sign        CAUGHT    32 failing checks  ((S) T4: Y placed at -i^s v_i0 instead of +i^s v_i0 (one sign))
+    first: FAIL  [Annals Q (G)] T4 i=1 s=1 -> exactly one face  | []
+S_T5_sign        CAUGHT    24 failing checks  ((S) T5: Z at i^s (v_j0 + v_0j)/2 instead of (v_j0 - v_0j)/2 (one sign))
+    first: FAIL  [Annals Q (G)] T5 i=1 j=2 s=0 -> exactly one face  | []
+S_w_sign         CAUGHT    12 failing checks  ((S) Def. 7.1: piece offset of T2^sigma negated (sigma swapped for slot 2))
+    first: FAIL  [Annals Q (G)] T4 i=2 s=1 -> exactly one face  | []
+L_Q2plus_shift   CAUGHT     9 failing checks  ((L) P2: placement of Q2+ shifted by v21 (one placement perturbed))
+    first: FAIL  (L) [Annals q] T-only+       source Q2+ T2+ T3- is a T4/T5 instance with a unique (kind, s)  | readings []
+L_S2minus_sign   CAUGHT     9 failing checks  ((L) P2: S2- placed with the sign of S2+ (one sign))
+    first: FAIL  (L) [Annals q] T-only-       source S2- T2- T3+ is a T4/T5 instance with a unique (kind, s)  | readings []
+L_R31_shift      CAUGHT     3 failing checks  ((L) P1: placement of R31 shifted by v32)
+    first: FAIL  (L) [Annals q] T5+           source R10 R31 T2+ is a T4/T5 instance with a unique (kind, s)  | readings []
+C_claim_sign     CAUGHT     8 failing checks  ((C) claimed table: overlap -> T5 of the SAME sign (the claim itself mutated))
+    first: FAIL  (C) [Annals q, Annals Q (G)] overlap(T2+)  ('T4', 1) -> T5+  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+# RESULT PASS
