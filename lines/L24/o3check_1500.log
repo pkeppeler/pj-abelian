@@ -1,0 +1,9 @@
+   O3b diagonal square in T_1^+ u T_1^-: True 3544
+   change vertex: Q-squares at x = 1, k = 2 3544
+   change vertex: Q-squares at x = 2, k = 2 2072
+   generic circles 3076
+   junction pattern (1, 1, 2) 12304
+   junctions 12304
+   no overlap 268
+   with overlap 2808
+RESULT PASS  K = 1500 time 25.3s

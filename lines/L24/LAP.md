@@ -770,6 +770,38 @@ Proved at stage C:
    Lemma 10.3(C) ⇐ [SG(C' < C), (M), K2, (JC), Mass, W(C)];  SG(C) ⇐ [Lemma 10.3(C), (a)(C), (b)(C)].
    It is well founded: stage C uses SG only below C.
 
+### 8.9 (O3): every junction of a generic tile is a 2-1-1 split
+
+**Statement (O3).** For generic C, no junction (k = 3 point of int T_C) has a square lying in two subtiles, i.e. in
+Q = T_1^+ ∩ T_1^-. Hence the squares at a junction lie in three subtiles with multiplicities 2, 1, 1. That gives the
+one-exit subtile A of sec. 8.8 and JC's k = 3 configuration.
+
+**Proof [proved, given the cited vertex form of Annals Claim 7.9 c.isolatetwin and L21's refereed P1].**
+- c4 = 0: there is no overlap (Q = ∅), so there is nothing to prove.
+- c4 >= 1. A junction x with a square of Q at x lies in W ∩ foot(Q), so x is a vertex of J = ∂Q. Points of int Q are
+  interior to T_1^+ and T_1^-, and no other subtile overlaps Q, so k = 0 there.
+- By L21's Lemma P1-core, Step 3 (refereed by referee 9; also used in the refereed Mass Lemma), a vertex of J whose two
+  J-edges carry the same label is interior to T_1^+ or T_1^-, so not in W. So x is one of the two change vertices,
+  where one J-edge e is a +-edge and the other e' a −-edge.
+- The squares of Q at x form an arc, and the rest form the complementary arc from o_e ∈ A to o_{e'} ∈ B (property (E)).
+  - Q cannot own 3 squares at x: the single remaining square would be o_e = o_{e'} ∈ A ∩ B = ∅.
+  - If Q owns 2 squares, the other two are o_e, o_{e'} ∈ A ∪ B.
+  - If Q owns exactly one square q, the complementary arc is o_e, m, o_{e'} with m diagonal to q. m shares the vertex
+    x with q, so by the vertex form of Claim 7.9 (c.isolatetwin: a square outside T_1^+ ∪ T_1^- meets no vertex of
+    foot(Q); its exception |T_3^-| = |T_2^+| = 1 is vacuous for generic circles, referee 9 F4) [cited], m ∈ T_1^+ ∪ T_1^-.
+  - In every case all four squares at x lie in T_1^+ ∪ T_1^-, so the only subtile boundaries through x are ∂T_1^±:
+    k(x) = 2, not 3. Contradiction.
+- So no junction carries a square of Q. Each junction's four squares are then singly owned by three pinch-free
+  subtiles, each owning one arc, so the multiplicities are 2, 1, 1. ∎
+
+The cited input is the same one the refereed Mass Lemma's step 4(i) uses for foot(Q) ⊂ int T_0, so this adds no
+new citation.
+
+**[cert]** `o3check.py 1500` (log `o3check_1500.log`), all 3,076 generic circles with c <= 1500 (2,808 with overlap):
+- O3: 0 junctions with an overlap square; all 12,304 junctions have pattern (2, 1, 1);
+- every change vertex has k = 2: 3,544 with one Q-square, 2,072 with two;
+- O3b: at all 3,544 one-square change vertices, the diagonal square lies in T_1^+ ∪ T_1^-;
+- O3c: the vertex-form isolated twin holds globally, 0 failures.
 
 ## 9. What fails (smallest counterexamples)
 
