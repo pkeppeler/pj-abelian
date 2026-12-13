@@ -794,6 +794,71 @@ Annals' own argument for Lemma 8.1 is invalid (sec. 10.3).
 **Base-forest correspondence for the rotation (task 4):** not started.
 
 
+### 10.6 M9: (CROSS) for i = 2, 3: reduction and partial proof
+Notation: A = R_i^-, M = T_i^-, B = R_i^+, all in the C_i tiling, whose touching graph is the triangular lattice on
+Lambda_{C_i}. The edge vectors are +-v(P, C_i) for the three parents P of C_i.
+
+**Step 1 (M is strictly left) [proved, all i].**
+- cr(B - A, M - A) = cr(v_0i, v_ji) = -Re(conj(v_i0) v_ji). Lemma 5.1(b) gives v_i0 = v_ik - i v_ji, and
+  i conj(v_ji) v_ji is imaginary, so this equals -Re(conj(v_ik) v_ji).
+- The rotation of Lemma 5.1(e) gives Re(conj(v_ik) v_ji) = -c_i.
+- So cr = c_i > 0. Also det(A - M, B - M) = det(Lambda_{C_i}), i.e. the triangle AMB is unimodular.
+
+**Step 2 (reduction of (CROSS) to a wedge condition) [proved].**
+- By Pick, the unimodular triangle AMB has no lattice point other than its vertices, including on its sides.
+- Hence an edge MN whose direction lies strictly inside the angle AMB leaves the triangle through the open side AB.
+  So N is strictly right of AB and MN crosses the open segment AB.
+- Conversely, if no edge direction is strictly inside the angle, then every edge MN avoids the open triangle, and no
+  edge from M crosses AB.
+- So (CROSS) holds iff A - M and B - M do NOT lie in a common closed sector cone(e, e') of two consecutive edge
+  directions.
+
+**Step 3 (the pattern) [cert, all 9,742 instances to 1500; `annals_s81_inst.py`, WEDGE].** In normal form, the
+pattern depends only on the curvature rank of C_i among C0's parents:
+| rank of C_i | A - M, B - M | edge directions strictly inside the angle AMB |
+|---|---|---|
+| 1 (youngest; i = 1) | both edges (v(C_j,C_i), v(C_k,C_i), both parents of C_i) | 1 |
+| 2 (middle) | one edge (to the oldest parent), one non-edge | 2 |
+| 3 (oldest) | two non-edges | 3 |
+
+In particular every instance has |det| = 1 in normal form, and the angle is never inside a closed sector.
+
+**Step 4 (half-angle and sector lemmas) [proved, sketch].**
+- Lemma 5.1(d) gives v(X,C)^2 = c_C c_X (z_X - z_C). So arg v(X,C) = (1/2) arg(z_X - z_C) mod pi: the direction of
+  v(X,C) is half the angle of X's tangency point on C.
+- The three parents' tangency points cut C into three arcs. Under the half-angle map the six edge directions
+  +-v(P,C) are the images of the three parents, and the six sectors are the images of the three arcs, each taken
+  twice (antipodally).
+- A circle X tangent to C that is not a parent of C touches C inside one arc. So +-v(X,C) lies strictly inside the
+  corresponding pair of opposite sectors.
+- Proof: the tangency point lies strictly between two parents' points, and arg is monotone along the arc.
+
+**Step 5 (rank 2, reduced to one orientation fact).** Take C_i = C2 (paper normalisation), with oldest parent C3 and
+the other parents of C2 being C5, C6.
+- One of A - M, B - M is +-e, e = v(C3,C2), an edge. The other, x, is +-v(C1,C2), and det(e, x) = +-1 because C1
+  and C3 are tangent.
+- In normal form e = (1,0) and x = (m, 1). Then m = 0 would make x an edge, impossible since C1 is not a parent of C2.
+- The angle AMB contains an edge direction iff x lies in the sector adjacent to -e, i.e. m <= -1.
+- Equivalently, det(f, x) > 0 for the parent vector f = +-v(C5 or C6, C2) with det(e, f) = 1.
+- By step 4 this is an ordering of tangency points on C2: C1's tangency point lies on the arc of C2 between C3's
+  point and the point of C2's other parent on the same side as C0.
+- That is plausible from the picture (C1 sits in the curvilinear triangle C2, C3, C4 next to C0). The sign bookkeeping
+  (the +- of the half-angle map against the signs fixed by Lemma 5.1(c), (e)) is not written. Status [cert].
+
+**Rank 3 (C_i = C3): not reduced.** Both A - M and B - M are non-edges (v(C1,C3), v(C2,C3) up to sign). (CROSS) needs
+their half-angle images to straddle a parent direction of C3, an ordering of the tangency points of C1, C2 and C3's
+parents on C3. Same method as rank 2. Not written; [cert].
+
+**Answer to "does every sign condition reduce to curvatures?":** No.
+- The conditions in step 1 (left side, unimodularity) reduce to curvatures exactly.
+- The wedge conditions for ranks 2 and 3 involve the vectors of C_i's own parents (C5, C6 for rank 2). Their cross
+  products with v(C1,C_i) are not determined by the curvature order alone.
+- They are determined by the cyclic order of tangency points on C_i (step 4), a statement about the Apollonian
+  configuration. A proof by curvature inequalities alone is not available.
+- The route that works is step 4 plus a short ordering argument about where C1 and C2 touch C_i relative to C_i's
+  parents.
+
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
