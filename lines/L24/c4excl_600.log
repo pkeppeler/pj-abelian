@@ -1,0 +1,57 @@
+  ('D', "octagon hull of W disjoint from A's open 1-neighbourhood", True) 128
+  ('D', 'W-copy type', 'U', 'L-inf gap to A (squares)', '>=6') 8
+  ('D', 'W-copy type', 'U', 'L-inf gap to A (squares)', 4) 16
+  ('D', 'W-copy type', 'U', 'L-inf gap to A (squares)', 5) 8
+  ('D', 'W-copy type', 'g', 'L-inf gap to A (squares)', '>=6') 24
+  ('D', 'W-copy type', 'g', 'L-inf gap to A (squares)', 3) 48
+  ('D', 'W-copy type', 'g', 'L-inf gap to A (squares)', 4) 24
+  ('D', 'box margin >= 1', True) 128
+  ('F', "octagon hull of W disjoint from A's open 1-neighbourhood", True) 2112
+  ('F', 'W-copy type', 'F', 'L-inf gap to A (squares)', '>=6') 528
+  ('F', 'W-copy type', 'F', 'L-inf gap to A (squares)', 3) 88
+  ('F', 'W-copy type', 'F', 'L-inf gap to A (squares)', 4) 168
+  ('F', 'W-copy type', 'F', 'L-inf gap to A (squares)', 5) 112
+  ('F', 'W-copy type', 'U', 'L-inf gap to A (squares)', '>=6') 184
+  ('F', 'W-copy type', 'U', 'L-inf gap to A (squares)', 3) 32
+  ('F', 'W-copy type', 'U', 'L-inf gap to A (squares)', 4) 56
+  ('F', 'W-copy type', 'U', 'L-inf gap to A (squares)', 5) 48
+  ('F', 'W-copy type', 'g', 'L-inf gap to A (squares)', '>=6') 128
+  ('F', 'W-copy type', 'g', 'L-inf gap to A (squares)', 3) 264
+  ('F', 'W-copy type', 'g', 'L-inf gap to A (squares)', 4) 336
+  ('F', 'W-copy type', 'g', 'L-inf gap to A (squares)', 5) 168
+  ('F', 'box margin >= 1', True) 2112
+  ('U', "octagon hull of W disjoint from A's open 1-neighbourhood", True) 1440
+  ('U', 'W-copy type', 'D', 'L-inf gap to A (squares)', 2) 24
+  ('U', 'W-copy type', 'D', 'L-inf gap to A (squares)', 3) 8
+  ('U', 'W-copy type', 'F', 'L-inf gap to A (squares)', '>=6') 112
+  ('U', 'W-copy type', 'F', 'L-inf gap to A (squares)', 2) 192
+  ('U', 'W-copy type', 'F', 'L-inf gap to A (squares)', 3) 16
+  ('U', 'W-copy type', 'F', 'L-inf gap to A (squares)', 4) 32
+  ('U', 'W-copy type', 'F', 'L-inf gap to A (squares)', 5) 32
+  ('U', 'W-copy type', 'g', 'L-inf gap to A (squares)', '>=6') 40
+  ('U', 'W-copy type', 'g', 'L-inf gap to A (squares)', 2) 568
+  ('U', 'W-copy type', 'g', 'L-inf gap to A (squares)', 3) 240
+  ('U', 'W-copy type', 'g', 'L-inf gap to A (squares)', 4) 112
+  ('U', 'W-copy type', 'g', 'L-inf gap to A (squares)', 5) 64
+  ('U', 'box margin >= 1', False) 144
+  ('U', 'box margin >= 1', True) 1296
+  ('U', 'box-margin failure: W type', 'g', 'margin', '-1', 'c_W', 220) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '-1', 'c_W', 280) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '-1', 'c_W', 324) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 105) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 136) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 145) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 156) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 184) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 204) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 217) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 273) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 288) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 33) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 352) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 369) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 57) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 64) 8
+  ('U', 'box-margin failure: W type', 'g', 'margin', '0', 'c_W', 96) 8
+  ('U', 'pred explicit (chain start)') 8
+  L-inf radius / sqrt(c_W) for generic W: min 0.539 max 0.651 (n=2016)
