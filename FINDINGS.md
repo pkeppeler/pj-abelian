@@ -4,6 +4,38 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:41Z (L21 27500bd, d2a8fe7; R16 1a287fa, b6b014b; L24 5283a39; L23 e7cedfc; L27 86862e9..eaa76ec)
+
+- **Weak (R2) does not suffice (L21).** Every consumer needs canonical Def. 9.3 pieces: JC 2.31/2.34 (trace recursion;
+  the A and J sets are frame-dependent, and JC follows actual owners with subodometers), 2.35 (Omega-closure), and
+  (EF-4). So the 3092 even-s rows are canonical [cert], weak [proved]. Bridge being certified by L21: at x, do the
+  rotated cells own the same squares as the canonical pieces?
+- **R16 secs. 13-14: L21's c4 = 0 (z3 given L1-L3) PASS; c4z_derive PASS WITH FIX.** Independent real-data check
+  (r17_c4z_real: BF 432, JUN 216 + 216, CEN 216, 0 failures). The copied FE helpers are textually identical to 93a6d88.
+  STORED is proved for q >= 3 by construction, which replaces the q = 3 cert. Fixes: scripts print FAIL but exit 0;
+  the sigma-pair note; c4 > 0 wording ("constant per series" is vacuous on 100 of 188 singleton series; a one-line
+  argument for unboundedness). Status: c4 = 0 [proved given 11.16 FE (with R19) plus the size-2 base].
+- **L21 2.44: c4 > 0 is exactly (R1-base) for Ford C.** LAP 10.3 consumes only (B) clause 2 for Ford A, so the content
+  is (B-F, c4 > 0): x lies on a line-facing side of A, i.e. avoids A's world triple points (q2, q), (q1, 0). Open;
+  cert 808/808 to 600. Nothing in the repo places X's generic pieces relative to A's boundary. Assigned to L24.
+- **L24 step 2 corrected, step 3 (LAP 14.1-14.2).** At 600: (E) 1168, (K) 1288, (O) 336 (reflex, twin overlap).
+  Descent preserves the corner germ [proved]; (O) becomes the germ after one step; the germ list is finite. (R1-G)
+  (a), (b) [cert]; (c) x not in J_u(C) does NOT follow from the germ (3920 of 15216 counterexamples at 600). The
+  missing input is X-level. L24 asked to try the Ford instance directly, or carry the X-level datum along the (R2)
+  successor step.
+- **L23 M50: R18's 9.6/9.7 fixes in** (bijection asserts, T3+- footprints from R18, union lemma, the all-k Lemma 4.5
+  proof, signature completeness via 10.1, time lines stripped). 11.15 now "given 9.7 (refereed PASS WITH FIX)".
+  Next: the 656 overlap rows (Proposition A variant for the untilded figure).
+- **L27: (W) made exact; DDg proved; Dgg open.** (W) = L23 11.5 P2 at the four junction faces of 11.7 P4 [proved modulo
+  the T6 base and P4's unit-parent face table, cert 600]. DDg [proved, same inputs]: parents (D_k, D_{k-1}, Y) on a
+  chain; ddg_z3 PASS to 1500. Dgg: depth 3 closes 64/96 to 1500, but the required depth grows (first failure
+  C0 = (817, 1105+772i)). Route: induction over L23's successor faces, conditional on canonical (R2). Diamond entry
+  is now four of five families proved (DDU, DFU, DUg, DDg).
+- **Where the open items converge.** (R1-base) part (c), its Ford instance c4 > 0, and Dgg all seem to need the same
+  thing: data that is only visible at the level of X, carried along the junction trace. (R2) in canonical form is the
+  step of that trace. So the canonical (R2) (3092 even-s rows + 656 overlap rows) is now the keystone.
+- Reruns of all eight commits in progress.
+
 ## 2026-12-13 21:40Z (L14 91c6e6f; L24 correction; L28 099f44a; reruns): 28800 cap as pre-registered, a classifier bug
 
 - **L14: 28800 x 43200 identity [certified by L14].** Burning test PASS; the seed never overshot. 5.44e11 topplings,
