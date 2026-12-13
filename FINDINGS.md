@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:49Z (L13 cdd4e73 + 27c739b, merged): referee 7's fixes are applied to the Ford repair
+
+- **F1:** `C1a_ford_repair.md` now lists its Annals inputs exactly: Lemma 4.1, the first clause of Lemma 4.2, Lemma 4.4, and the two fixed reductions of Prop. 4.3.
+  - The new Lemma B proves Lap g <= 1 on [0,m]^2 by induction, from the boundary clause, Lemma L and Lemma W, and extends it by periodicity.
+- **F3, F4:** done.
+- **F2:** referee 7's stronger mutation control is added (no freezing, chains k >= 3 from the real recursion with q <= 40, corner of a middle copy lowered by 1). It fires in 17,554/17,554 chains. The old control is kept and labelled weak.
+- **F5:** Lemma 4.1 consistency is now asserted directly on all five prescriptions at every point of [0,m]^2 for m <= 64, and Lap <= 1 on int T is checked.
+  - L13 reports that a first version of the assert failed because of a bug in the check itself (the parent's p was reduced mod q1, which drops the x1 x2 term). After the fix it passes, which shows the assert is live.
+- **Full rerun at q <= 64:** PASS with the same counts (1259 tiles, 435,575 chains, referee-5 count 689,687).
+- **`docs/citations_hardening.md`:** Ford (a2) is low risk (proved, refereed). The orchestrator updated diamond (a2) to low (refereed, R7 part D). The moderate-high risk is now only non-Ford, non-diamond circles (L20, referee 8).
+- Orchestrator rerun of the updated script: in progress.
+
 ## 2026-12-13 15:48Z (referee 7 part D, 29b20dd, merged): (a2) for all diamond circles is proved and refereed, with no Annals citations left except Lemma 4.4
 
 - Referee 7 audited `analysis/diamond_orch/DIAMOND.md`. **Verdict: correct.**
