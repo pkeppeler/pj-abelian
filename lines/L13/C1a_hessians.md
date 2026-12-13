@@ -31,7 +31,9 @@ Math. 186 (2017), 1-67; arXiv 1309.3267 (numbering below from the arXiv source; 
 **Normalisation to Gamma_3** (checked here): in GAFA's parametrisation A_C = M(x_1, x_2, r), so
 m(C) = M(x_1, x_2, r + 2) = A_C + I (M(0, 0, 2) = I). The integer function e(x) = x_1(x_1 - 1)/2 + x_2(x_2 - 1)/2 has
 Lap e = 2 and Hessian I. So g -> g + e maps Annals representatives of A_C (Lap <= 1) to Gamma_3 witnesses of m(C)
-(Lap <= 3) and back: **Gamma_3 = Gamma_Annals + I**, with the *same* circle C (no translation of the packing). This agrees
+(Lap <= 3): **Gamma_3 contains Gamma_Annals + I**, with the *same* circle C (no translation of the packing). (The reverse
+map turns a one-sided Gamma_3 witness into a one-sided Annals-type witness only, so we claim just the inclusion, which
+together with the one-sided maximality argument below is all that is used.) This agrees
 with L9 NOTES 4.11's independent consistency checks (unit circles at trace 3; integer matrices; diag(2, 0) at a
 tangency point) and with L9 2.1 (G3) (Gamma_3 = Gamma_PS + diag(1, 0); the difference diag(1, -1) is the Hessian of the
 integer harmonic function x_1(x_1 - 1)/2 - x_2(x_2 - 1)/2, i.e. the translation of B by (2, 0)).
@@ -65,7 +67,7 @@ witness by the integer harmonic function x_1 x_2.
   * Reduction to X and X^C connected: the printed justification ("Lap 1_{X~} <= Lap 1_X") is false pointwise (at points
     of X next to a removed component of X^C the left side is larger). The reduction is nevertheless correct: with K one
     component of X^C, Lap(g - 1_K) = Lap(g - 1_{X^C}) on K (no other component is adjacent to K) and
-    Lap(g - 1_K) <= Lap g <= 1 off K. **Misstatement, claim true, fixed.**
+    Lap(g - 1_K) <= Lap g <= 1 off K. **Misstatement, claim true, fixed** (referee 4 confirms with an explicit point).
   * Reduction to X^C inside one tile interior: correct (the union of tile boundaries is connected, carries Lap g = 1, so
     a point of X^C on it adjacent to X violates the inequality; if X^C contained the whole network, the connected
     infinite X would lie in one finite tile interior).
