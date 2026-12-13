@@ -57,6 +57,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | SINST fixes all CLOSED (af8e737); now: SINST sec. 4 (S-trace) |
+| R25 | (starting) | claude/referee-25 | referee_26: L24 Lemma 10.4 (dcz3), then post-Diamond (EF-4) |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25: L27 PCHAIN, audit and dependency check (started) |
 | R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | L29 fixes CLOSED (ab2b112); held for catalogue-from-construction |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
@@ -625,6 +626,20 @@ of linear forms are used, and the citations (dt2b_sym, refereed by R21; L32 for 
 mirror proof). Rerun sinst_check from a clean copy; mutate.
 
 Deliverable: docs/referee_23.md, and analysis/referee_23/.
+
+## R25: referee for L24 Lemma 10.4 (Diamond continuation), then (EF-4) at post-Diamond Ford splits  (branch `claude/referee-25`)
+
+R24 (referee_25 sec. 1, step 5) found that L24 LAP Lemma 10.4 (Diamond continuation: a pole descends pole to pole to
+the c = 4 tile, whose poles are its same-sign seam ends; machine-proved by z3 in dcz3.py, all k >= 2) is on the
+critical path of the Annals 10.3 re-proof through PCHAIN (D') and LAP Theorem 10.3, and that no referee report
+names it. R25 referees:
+1. Lemma 10.4: statement, the sec. 4 frame, the reduction to the z3 query (every hypothesis encoded, nothing
+   assumed that the lemma must prove), the "all k >= 2" induction or uniformity argument, and the fordiface step;
+2. dcz3.py as a certificate: rerun from a clean copy, mutants that must make z3 return a counterexample, a
+   non-vacuity gate (the hypotheses are satisfiable), and the scope (which Diamonds, Annals and mirror q);
+3. later, when L24 lands it: the proof of (EF-4) at post-Diamond Ford splits (R21 referee_22 sec. 6, row 10).
+
+Deliverable: docs/referee_26.md, and analysis/referee_26/.
 
 ## R24: referee for L27 PCHAIN, (P) at junctions via the successor chain  (branch `claude/referee-24`)
 
