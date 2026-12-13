@@ -12,6 +12,8 @@
 //    s(p) + 3 - kappa(p) >= #unburnt nbrs. Survivors are removable (v -= 1_A keeps admissibility); repeat.
 //  * box -> strip: row D identically 0 and delta = 0 on rows >= D - 1 (checked) => zero extension is the strip optimum.
 //
+// Env HSK_OBSTACLE=1: obstacle mode. Returns the least admissible v >= guess (legal topplings from the guess, least
+// action principle); no descents, and the burning test is skipped (the result need not be the global least).
 // usage: hsk W guess.bin mask.bin D out_prefix
 //   guess.bin: int32 rows 1..cg (cg x W), any v0 >= 0 (rows beyond cg = 0).
 //   mask.bin : int8  rows 1..cm (cm x W), delta in {-1,0,1} (rows beyond cm = 0).
@@ -114,7 +116,8 @@ int main(int argc, char **argv) {
         alloc_all();
         build_s();
         topp = topple(); desc = 0; desc_cells = 0;
-        for (;;) {
+        int nodesc = getenv("HSK_OBSTACLE") != NULL;   // obstacle mode: least admissible v >= guess = topplings only
+        for (; !nodesc;) {
             long surv = burn();
             if (!surv) break;
             desc++; desc_cells += surv;
@@ -134,7 +137,7 @@ int main(int argc, char **argv) {
     build_s();
     long long n = (long long)W * D; int ok = 1;
     for (long long i = 0; i < n; i++) if (v[i] < 0 || s[i] > kap(i)) ok = 0;
-    if (burn() != 0) ok = 0;
+    if (!getenv("HSK_OBSTACLE") && burn() != 0) ok = 0;
     int c = 0;
     for (int y = D; y >= 1 && !c; y--) for (int x = 0; x < W; x++) if (v[(long)(y - 1) * W + x]) { c = y; break; }
     int xc = W / 2 + 1, L = W + 1, ys = (int)(0.45 * L);

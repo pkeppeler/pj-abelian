@@ -4,8 +4,8 @@ Input: the quarter barrier w_r saved by piece_barrier.py (U convention, U* <= w 
 Two obstacles, both in v = U - X(X - L) on the half-strip (mirror the quarter to full width; rows 1..Hq):
   (A) phi = w_r - band on every cell (residue cells carry the fallback U = 0, i.e. v = g(X));
   (B) phi = w_r - band on cells owned by a record, 0 on unowned cells (residue unconstrained).
-w' = least admissible v >= phi = legal topplings from phi (least action; hsk.c with zero mask, certified by its
-burning test). Since U* is the least admissible function, w' >= v_inf in both cases. In case (B), phi <= v_inf (the
+w' = least admissible v >= phi = legal topplings from phi (least action principle; hsk.c in HSK_OBSTACLE mode,
+admissibility checked). Since U* is the least admissible function, w' >= v_inf in both cases. In case (B), phi <= v_inf (the
 records are exact on their owned cells), so w' = v_inf exactly [proved].
 Reports the raise w' - phi and the error w' - v_inf at the axis points (xc, b/2) and (xc, 0.45L), the support of
 the raise, and the readout bound on c.
@@ -38,7 +38,7 @@ for case in ('A', 'B'):
     g0 = os.path.join(tmp, 'phi.bin'); phi[:rows].astype(np.int32).tofile(g0)
     m0 = os.path.join(tmp, 'mask0.bin'); np.zeros((rows, W), np.int8).tofile(m0)
     out = os.path.join(tmp, 'rep')
-    r = subprocess.run([hsk, str(W), g0, m0, str(rows + 8), out], capture_output=True, text=True)
+    r = subprocess.run([hsk, str(W), g0, m0, str(rows + 8), out], capture_output=True, text=True, env=dict(os.environ, HSK_OBSTACLE='1'))
     kv = dict(t.split('=') for t in r.stdout.split())
     a2 = np.fromfile(out + '.bin', dtype=np.int32); c2 = int(kv['c']); wp = np.zeros((max(c2, Hq), W), np.int64)
     wp[:c2] = a2.reshape(c2, W)
