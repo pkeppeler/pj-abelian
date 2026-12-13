@@ -387,3 +387,9 @@ clarifying phrase in the README.
 **I4 (C). (R2) partial-proof count changed within minutes.** 2576 of 6560 (L23 REPORT 11.18, orchestrator 21:27Z) was
 superseded by 2228 of 6560 (L23 M48, 48080e5): 348 overlap rows are not covered by Proposition A. Paper uses 2228,
 "not yet refereed"; orchestrator's rerun of the logs is in progress.
+
+**I5 (C). T6 and mirror frames (orchestrator 21:32Z).** Mirror-image Ford frames: refereed PASS (referee 17 sec. 12,
+5441699; L23 M45). T6: R16's audit found no use of the point (vertex) reading at Ford circles with q2 >= 2; in the edge
+sense T6 is proved within the Ford base table. Paper: row 25 and row 32 updated. Appendix A.6's repair line still says
+"the T6 pair-list completeness [cited; certified]"; left unchanged because Appendix A's wording on T6 waits on the
+user's decision. Update it together with that decision.
