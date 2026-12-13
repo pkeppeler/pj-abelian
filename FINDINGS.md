@@ -4,6 +4,41 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:57Z (R19 c0796d3, R15 dbf42d8; merged bc17ecd): FE and double decomposition refereed; Diamond entry refereed; R20 started
+
+- **R19 on L23 11.16 FE: PASS WITH FIX.**
+  - CL is proved for all q; R19 re-derived it independently (24/24).
+  - New, proved by R19 for all q, where L23 had [cert 1500]:
+    - signed SEQ (12 cases, all four classes, reflection classes included);
+    - RT (the R tiles and T4/T5 placements equal fordbase's objects).
+  - FIX 1: CL's premise (the larger parent is in slot 1) was only asserted. R19 proves it (sec. 2.2).
+  - FIX 2: unsigned EQ cannot see T+ vs T-; a swap mutant passes it. Signed SEQ closes this.
+- **R19 on 11.14, the double decomposition: PASS WITH FIX.**
+  - DD (the Q/S formula with labels, 24 cases, both q1 > 2q2 and q1 < 2q2) is proved for all q.
+  - The overlap claim holds by hand.
+  - FIX 3: upgrade the status lines.
+  - FIX 4: stale y-form count.
+  - FIX 5: INV does not cover T6 (b), (c), which are vertex inclusions. Both hold by hand.
+  - FIX 6: VAL double-flip in the eps = +1 branch; no circle has eps = +1 (896/896). Harmless.
+  - L21's c4z_derive copies are AST-identical (one docstring nit).
+- **R19 mutants:**
+  - fordframe: 12 of 13 caught. The miss is the T+/T- swap, i.e. FIX 2.
+  - fordbase: 11/11.
+  - c4z_derive: 4/4.
+- **R15 round 2 complete, on L27 W2 sec. 10, with all reruns IDENTICAL:**
+  - DDU: PASS WITH FIX. FIX L27-W1: no non-vacuity gate in ddu_z3/dug_z3 (a radius mutant still prints PASS); the committed logs show non-vacuity holds.
+  - DFU: PASS.
+  - DUg: PASS as [proved given (W) cert, AFF, SHAPE, SPLIT]. (W) must be labelled [cert].
+- **R15 addendum:** M55 fixes confirmed, 2 nits. 11.20: PASS on a first read, with caveats (it inherits R16's kappa and 11.15/11.16).
+- **R15 retired** (context full).
+- **R20 started** (session_01Vp5YgXEL6vD3wfkLHTm7Lw, docs/referee_21.md):
+  - first, the full 11.20, including kappa and phi as proof inputs;
+  - then L27 W2 10.12 after the inL fix.
+- **Orchestrator reruns:**
+  - L27 diamond_term 1500 and dgg_inv --all 1500: IDENTICAL.
+  - dgg_inv 1500: the committed log lacks one printed line (family Dgg 96); L27 is to regenerate it.
+  - R19 and R15 scripts and mutants are running.
+
 ## 2026-12-13 21:55Z (L27 b64b2f8, merged c7fad60): Dgg invariant transfer and Diamond terminal (W2 10.12)
 
 - **Invariant (I_j): sq_A ⊆ A_j ⊆ A.**
