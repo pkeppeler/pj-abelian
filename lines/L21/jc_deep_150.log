@@ -1,0 +1,37 @@
+jc_deep.py: K = 150, generic circles, junctions of pieces X down to depth 2 below T0
+  [T0, X generic] centre: split piece A' Ford; same-sign True; split children that are witnesses 1/2; every witness a split child False: 48
+  [T0, X generic] junction: split piece A' Ford; same-sign True; split children that are witnesses 2/2; every witness a split child True: 352
+  [depth 1, X Ford] junction: split piece A' Ford; same-sign True; split children that are witnesses 1/2; every witness a split child False: 112
+  [depth 1, X Ford] junction: split piece A' Ford; same-sign True; split children that are witnesses 1/2; every witness a split child True: 128
+  [depth 1, X Ford] junction: split piece A' Ford; same-sign True; split children that are witnesses 2/2; every witness a split child True: 32
+  [depth 1, X generic] centre: split piece A' Ford; same-sign True; split children that are witnesses 1/2; every witness a split child False: 64
+  [depth 1, X generic] centre: split piece A' Ford; same-sign True; split children that are witnesses 2/4; every witness a split child False: 16
+  [depth 1, X generic] junction: split piece A' Ford; same-sign True; split children that are witnesses 2/2; every witness a split child True: 328
+  [depth 1, X generic] junction: split piece A' Ford; same-sign True; split children that are witnesses 4/4; every witness a split child True: 88
+  [depth 2, X Ford] junction: split piece A' Ford; same-sign True; split children that are witnesses 1/2; every witness a split child False: 128
+  [depth 2, X Ford] junction: split piece A' Ford; same-sign True; split children that are witnesses 1/2; every witness a split child True: 288
+  [depth 2, X Ford] junction: split piece A' Ford; same-sign True; split children that are witnesses 2/4; every witness a split child False: 64
+  [depth 2, X Ford] junction: split piece A' Ford; same-sign True; split children that are witnesses 2/4; every witness a split child True: 96
+  [depth 2, X generic] centre: split piece A' Ford; same-sign True; split children that are witnesses 1/2; every witness a split child False: 24
+  [depth 2, X generic] centre: split piece A' Ford; same-sign True; split children that are witnesses 2/4; every witness a split child False: 16
+  [depth 2, X generic] centre: split piece A' Ford; same-sign True; split children that are witnesses 3/6; every witness a split child False: 24
+  [depth 2, X generic] junction: split piece A' Ford; same-sign True; split children that are witnesses 2/2; every witness a split child True: 96
+  [depth 2, X generic] junction: split piece A' Ford; same-sign True; split children that are witnesses 4/4; every witness a split child True: 64
+  [depth 2, X generic] junction: split piece A' Ford; same-sign True; split children that are witnesses 6/6; every witness a split child True: 96
+  [T0, X generic] centre: JC holds: 48
+  [T0, X generic] junction: JC holds: 352
+  [depth 1, X Diamond] centre: NO chain: 80
+  [depth 1, X Diamond] k>3 point: 128
+  [depth 1, X Ford] centre: NO chain: 640
+  [depth 1, X Ford] junction: JC holds: 272
+  [depth 1, X Ford] junction: NO chain: 272
+  [depth 1, X generic] centre: JC holds: 80
+  [depth 1, X generic] junction: JC holds: 416
+  [depth 2, X Diamond] centre: NO chain: 192
+  [depth 2, X Diamond] k>3 point: 256
+  [depth 2, X Ford] centre: NO chain: 2944
+  [depth 2, X Ford] junction: JC holds: 576
+  [depth 2, X Ford] junction: NO chain: 576
+  [depth 2, X generic] centre: JC holds: 64
+  [depth 2, X generic] junction: JC holds: 256
+RESULT: PASS

@@ -496,8 +496,8 @@ E4 is the mirror case: Q = T2+ of F + (q, q1), and Q' = T1+ + (q1, 0) = T1- of F
 
 Each such partner is one Lemma 0 step from the inside piece owning the **edge-adjacent** square: NW–NE is
 T1+ vs T1- and SW–SE is T2+ vs T2- at E2. This is the "adjacent" pair, not L23's "opposite" pair, which has no
-relation. [cert 2304/2304; a 96sym-style identity for these two pairs would make it [proved]. They are not among the
-18 figure pairs.]
+relation. [cert 2304/2304. Correction, see sec. 2.16: these pairs ARE among L23's figure pairs. They are four of the six LEFT
+pairs, and the L step is an identity in L23's engine.]
 
 [cert, `jc_spartner.py 300`]:
 - Q_i is S-related to A' in 2304/2304 junction and 104/104 centre witnesses.
@@ -570,3 +570,100 @@ hierarchy:
 **Only at the first level.** The mirror of P_i is actual, and the mirror of every deeper corner square is not. So
 B's corner tower is not a mirror image of A''s below the split. (EF) is a one-level statement about the split
 children only.
+
+### 2.16 The two Lemma 0 steps of (EF) are L23 figure identities [proved in L23's engine; Ford instance: see caveat]
+
+Script `ef_sym.py` (log `ef_sym.log`). It imports `lines/L23/annals_96sym.py` read-only and evaluates
+`relations(R_i^t, T_i^±)` for all same-circle pairs.
+
+At E2 the partners are T1+ and T2+ of right-lattice translates of F. In L23's notation (e.leftdecomp) these are the
+R_i^t. The step Q_i - P_i runs along e, by the child's own size, which is the line-parent direction (sec. 2.12), so the
+L step must be via the line parent C3. The engine gives:
+
+| end | pair (partner, inside piece) | engine relation |
+|---|---|---|
+| E2, NW-NE | (R11 = T1+ - v_02, T1-) | **L (P = C3)** |
+| E2, SW-SE | (R20 = T2+ + v_01, T2-) | **L (P = C3)** |
+| E4, NE-NW | (R22 = T2- - v_01, T2+) | **L (P = C3)** |
+| E4, SE-SW | (R13 = T1- + v_02, T1+) | **L (P = C3)** |
+
+The other L pairs of the same subtiles go via C2: (R10, T1-) and (R12, T1+). All other (R_i^t, T_i^±) pairs have no
+relation. These six are exactly L23's list of LEFT figure pairs (REPORT 10.10).
+
+**Status.**
+- The four (EF) steps are identities in L23's engine, i.e. consequences of Lemma 5.1 (a)-(c) and the Def. 7.1 /
+  e.leftdecomp placements, for a proper quadruple in L23's normalisation (C3 a parent of C2, C2 a parent of C1).
+- For the Ford A' of JC, C3 is the line (10.14: "line in slot 3, Annals' normalisation C1 = q1-circle, C2 = q2-circle").
+- **Caveat.** I have not checked myself that the engine's Lemma 5.1 rules and placements hold verbatim with a line
+  in slot 3. L23 REPORT 9.6 identifies the Ford tile with its Def. 9.3 subtiles symbolically, and that is the citation
+  this needs.
+- So: [proved] for generic quadruples; at Ford A', [proved given L23 9.6's identification] and [cert 2304/2304].
+- The matching of each JC partner to the specific R_i^t is by the step direction (along e = the line direction) and
+  the C3 relation. It is not a separate per-witness label check.
+
+### 2.17 (EF) at junctions of deeper pieces [cert c <= 150, depth <= 2]
+
+Script `jc_deep.py` (log `jc_deep_150.log`). Every piece X of T0's hierarchy down to depth 2 is treated as a top tile.
+Its own junctions (k >= 3 points of its subtile web) and its centre (when c4(X) = 0) are taken in the C0 world:
+partners are searched among all actual pieces of C0's hierarchy.
+
+| X | junctions | centres |
+|---|---|---|
+| generic, depth 0 (T0) | JC 352/352. Split piece Ford, same-sign; every split child a witness and every witness a split child | JC 48/48; Ford same-sign split; 1 of 2 split children a witness |
+| generic, depth 1 | JC 416/416. Same split structure (2/2 or 4/4 split children are witnesses, all witnesses split children) | JC 80/80; same as T0 |
+| generic, depth 2 | JC 256/256. Same | JC 64/64; same |
+| Ford, depth 1 / 2 | JC 272/544 and 576/1152; split piece Ford same-sign wherever a split exists, but only some splits have partners | **0/640, 0/2944** |
+| Diamond, depth 1 / 2 | (k > 3 points: 128, 256) | **0/80, 0/192** |
+
+(Counts like 4/4 and 6/6 occur where several branches of A's tower each split. They are summed over branches.)
+
+**Reading.**
+- At every generic piece, at every depth tested, the junction and centre picture is identical to T0's.
+- The descent along the two-square subtile's tower ends at a same-sign Ford seam end.
+- The split children are the witnesses, and their S-partner subtiles across the side are actual pieces of the C0
+  hierarchy.
+- So (EF) is **level-independent for generic X**, which supports one induction on depth.
+- At Ford and Diamond X it fails, exactly as SG fails at FD tiles (sginherit). The generic hypothesis is used at the
+  top piece only.
+
+**Combined with L26's (CJ)** (actual S-partner at E2/E4 ⇒ x is an interior junction or centre of some piece): the
+data are consistent with one lemma, by induction on depth:
+
+> (SO) At a same-sign Ford seam end x (E2/E4) of an actual Ford piece F, the outside squares are owned by actual
+> S-partner subtiles of F **iff** x is a junction or centre of some **generic** piece X whose two-square subtile's
+> tower splits at F.
+
+[cert (⇐): T0 to c = 300, and depths <= 2 to c = 150. (⇒) is L26's (CJ), cert to 150. The "generic X" refinement of
+(CJ) is untested here: L26's statement says "some piece".]
+
+### 2.18 L27's recursive corner-tower rule on the JC witnesses [cert c <= 300, circle sequence only]
+
+Script `jc_cornerrec.py` (log `jc_cornerrec_300.log`). Starting at Y = B (the level-1 subtile owning s_i + e):
+1. Classify x in Y's **own** tiling. The lattice translates of Y owning the other squares at x decide two-tile vs
+   triple.
+2. Take the direction circle(s) C_i of those translates with c_i > 1 (else any).
+3. Step to the first actual piece of circle C_i on B's tower owning s_i + e.
+4. Repeat until Q_i is reached.
+
+| case | steps (classification at each level) | reaches Q_i |
+|---|---|---|
+| junction, Q_i = B (no step) | - | 504 |
+| junction | two-tile | 744 |
+| junction | triple | 472 |
+| junction | two-tile / two-tile | 200 |
+| junction | two-tile / triple | 184 |
+| junction | triple / triple | 184 |
+| junction | two-tile ×3 | 16 |
+| **total junction** | | **2304 / 2304** |
+| centre | two-tile, then stuck | **0 / 104** |
+
+**Junctions.**
+- L27's rule, with the direction chosen in each piece's own frame, reproduces B's corner tower down to the JC
+  partner Q_i at every witness. That takes at most 3 levels.
+- Only the circle sequence is tested here. That each step lands on the right square (L27's P_k / arc-end formula) is
+  implied by the actual piece owning s_i + e, but the closed-form positions were not compared.
+
+**Centre.** After one step the tower piece Y is a Ford tile (e.g. c = 9) owning **two** squares at x, and its only
+neighbour direction at x is the **line**, which has no tiles. So x is not a convex corner of Y, and the rule has
+nothing to step to. The centre needs the Ford layout (L23 10.14 / CH.md 7.2 Fact 1) at that step instead of the
+string rule.
