@@ -2665,7 +2665,7 @@ upgrade them.
 
 | rows | status |
 |---|---|
-| 2,576 (all T5 and odd-s T4) | **canonical (R2) [proved]** at no-unit-parent, Annals-orientation Q (Proposition A (local form) + input (a) + Lemma B; R15 PASS, referee_15 secs. 10-11.5); **[proved mod P4, P4 cert 600]** at one-unit-parent or mirror Q, where P4's face table is [cert] only (11.11) |
+| 2,576 (all T5 and odd-s T4) | **canonical (R2) [proved] at every generic Q** (Proposition A (local form) + input (a) + Lemma B, R15 PASS, referee_15 secs. 10-11.5; P1-P4 at mirror and one-unit-parent Q per 11.20, M56) |
 | 3,400 (even-s T4) | canonical [cert]; weak [proved] for 3,092 (K'), which is not sufficient (L21) |
 | Ford/Diamond terminal (EF-4) | open |
 
@@ -2684,6 +2684,45 @@ Previous status line, superseded:
   - the overlap-adjacent rows (348; L+ at level Q);
   - the even-s T4 family (3,400; nesting lemma);
   - the Ford/Diamond terminal case.
+
+### 11.20 M56: P1-P4 at mirror and at one-unit-parent Q [proved]; the (R2) scope upgrade
+This turns 11.18's "[proved mod P4]" for the 2,576 canonical (R2) rows into [proved] at every generic Q, i.e. both
+orientations and at most one unit parent.
+
+**Mirror Q** (stored clockwise labels in transposed curvature order).
+- P1, P2: [proved], exact. They hold under the mirror genealogy by P1m (18/18) and P2m (6/6) (11.11(a),
+  `annals_mirror_sym.py`). Independently, R16's conjugation κ maps every mirror circle's labelled configuration
+  piece for piece onto its conjugate Annals-order circle's (referee_17 sec. 2.1, proved symbolically plus a finite
+  base).
+- P3: G_m = φ(G), and φ is a graph isomorphism G_m -> G (referee_17 sec. 1.2), so the torus-triangulation checks
+  and the lift checks transfer.
+- P4: each face's ρ is the unique common vertex of its source triple. That triple is a T4/T5 instance (P1m/P2m), so
+  T4/T5 of the induction hypothesis makes it a touching triple with exactly one common vertex. So P4 holds as
+  proved. The ρ's are pairwise distinct because they are distinct triple points of a dual cell complex: 6.1-EDGE at
+  level Q, as in the Annals-order case.
+- The L+/overlap faces and Claim 7.9 in φ labels: 11.12 "R14's item 6" (M36), and κ.
+- The data ([cert to 600], 2,520/2,520, 11.11) are now corroboration only.
+
+**One unit parent** (normalised c3 = 1, c1 > c2 >= 4, c0 > 4; 11.11(b)).
+- P1, P2: the Claim 7.5/7.6 instance identities are linear forms in (v21, v32). They do not involve curvatures, so
+  they hold verbatim with C3 a unit circle (T3±, R3t unit squares).
+- **Claim 7.5's exception** ("not all three tiles unit squares") is vacuous.
+  - The only unit tiles are the C3 pieces (T3±, R3t), since c1, c2 >= 4.
+  - No face of G and no Claim 7.5 triangle has all three members of circle 3 (checked by inspection of the finite
+    table: `annals_rho.FACES` and the 18 P1 triangles, 0 such).
+- P3: G is defined from the figure, independently of curvatures; the same graph and the same checks.
+- **The induction hypothesis** is used for the smaller quadruples Q1 = (C1; C4, C2, C3) and Q2 = (C2; C3, C5, C6).
+  With C3 a unit, these have a unit parent. Each is either:
+  - generic with one unit parent (covered by this same induction, lower c0);
+  - Diamond (two unit parents): the Diamond base, tabled in 11.15 [proved, given 9.7 (R18 PASS WITH FIX)];
+  - or Ford (if C4 or C5/C6 is a line): the Ford base, tabled in 11.14/11.16.
+  T6 is not needed at the Diamond base: its hypothesis c2 > 1 fails there, and P1/P2 use only T1-T5.
+- P4: as for mirror Q. The touching triple from T4/T5 (IH) has a unique common vertex.
+- The data (2,520/2,520 to 600, 11.11(b)) are corroboration.
+
+**Consequence.** Canonical (R2) for the 2,576 rows (all T5 and odd-s T4) is [proved] at every generic Q. Inputs:
+Proposition A (local form), input (a), Lemma B, P1-P4 as above, 6.1-EDGE and (F2). R15 PASS on the (R2) chain
+(referee_15 secs. 10-11.5); this paragraph is to be checked with M55.
 
 ### 11.19 M54: (EF-4), the Ford-terminal partner clause. Trace-free tile part [cert]; proof route (`annals_ef4.py 600`, log `annals_ef4_600.log`)
 **Statement (L21 JC 2.27).** At the terminal state of every (P) trace, U is a Ford piece and x is a same-sign seam end,
