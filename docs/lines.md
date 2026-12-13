@@ -45,7 +45,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1 (1336bde); 3ae1984: W at seam ends given (M) with hypothesis; Lemma 10.3 [proved] from pair lemma F + combinatorial certs + Mass Lemma. d9dfc1b: seam-end lemma SE [cert 300] gives K3 and the stalled half of F; W/K2 needs SE + F for all touching pairs. NOW: joint hypothesis H(c) and its induction step |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
-| R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | auditing the finished parts of the Lemma 10.3 repair: L24 LAP.md secs. 1-6 (W given (M), 10.2-GA, ghost rule, CNT, reduction) and L21 R2_upper.md secs. 2, 4 (R2-red, Mass Lemma, Route B); independent check to 600+ |
+| R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED (310b925): no FAIL; chain W + K2 + (LB) + Mass Lemma => Lap g_C = P_C proved; open inputs exactly K2, (LB), (M) chain form; fixes F1-F12 sent |
 
 ---
 

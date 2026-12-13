@@ -81,6 +81,9 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
         both being repaired by L24/L21: the lower bound of Lemma 10.3 (row 12) and the web value via (M), whose proof
         needs (S2) (row 13). Existence of g_C (row 15) is [cert] 1500 with fixable proof gaps (low-moderate risk). Sec. 4
         (Lemmas 4.1, 4.2, 4.6) was outside L23's scope (row 16).
+    - **Referee 12 (310b925):** the repair chain W + K2 + (LB) + Mass Lemma => Lap g_C = P_C on Z^2 is correct and
+      well founded (no FAIL, statement fixes F1-F12). The open inputs are exactly three, all [cert]: K2 chain
+      existence, (LB) at k >= 3 points, and (M) in chain form. They are faces of one seam-end lemma (L24 SE, LAP 8.1).
     - **The weak point:** the published proof of item 5 is reported invalid (L23; referee 10 auditing). L24 is
       repairing exactly that bound (its R3). Its statement is certified to c <= 1500.
     - All certificates were reproduced by the orchestrator to c <= 1500.

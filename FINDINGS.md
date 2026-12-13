@@ -4,6 +4,37 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:26Z (R12 310b925): the Lemma 10.3 repair chain is refereed, no FAIL
+
+- **Scope:** L24 LAP.md secs. 1-6 and L21 R2_upper.md secs. 2, 4 (docs/referee_12.md).
+- **Verdicts:**
+  - Lemma 0, Theorem W, ghost rule, CNT and the sec. 6 reduction: PASS WITH FIXES.
+  - 10.2-GA / 10.2*, the K2 deduction, MT0 => R2, Theorem R2-red, the Mass Lemma (every step by hand) and Route B:
+    PASS.
+- **Combined chain [proved]:** W + K2 + (LB) + Mass Lemma + sec. 9 restriction + FD base => Lap g_C = P_C on Z^2 for
+  every circle, hence the exact Lemma 10.3 and Lap g_C <= 1. Well founded; the overlap and the centre are handled.
+  Here (LB) is Lap >= 3 - k - 1[cent] at every k >= 3 point, and at the centre when it is in W.
+- **Open inputs, exactly three:**
+  - K2 chain existence [cert 600];
+  - (LB) [cert 1500 as equality];
+  - (M) in chain form [cert 400 in chain form; its consequence W cert 1500].
+  These are the three faces of the seam-end obstacle, so the joint hypothesis H(c) should cover exactly them.
+- **Fixes F1-F12 (statement, not substance), sent to L24 and L21:**
+  - F1: Lemma 0 for unit circles.
+  - F2: the c_i = 1 case of (M) is in the proof of 10.2, not 9.8's Moreover.
+  - F3: (M) in chain form.
+  - F4: the FD identification, sec. 4 g_pq / g_k = sec. 9-10 g_C. Asserted in the Annals, never proved; [cert].
+    Sent to L23.
+  - F7, F9: Mass Lemma for (*), (LB) for (K3±).
+  - F10: induction statement Lap = P on Z^2.
+  - F11: symmetry remark wrong when c4 = 0.
+- **Independent machine check (R12's own torus-toppling odometer; ref8 tiles only), all 4024 circles to 1500,
+  PASS:** period sum 1; junction count n - 2; the unknown values equal P; W, K2 and 22,348 subtile restrictions.
+  No generic k = 4 point exists [cert].
+- Citations all check against the LaTeX v4; the only misattribution is F2.
+- R12's clean-clone reruns of mass_check, counts and pairs are identical.
+- **Orchestrator rerun:** ref12_check 600 and ref12_edges 1500 running; result to follow.
+
 ## 2026-12-13 17:24Z (L24 d9dfc1b): the seam-end lemma (SE) stated; it settles two of the three faces
 
 - **SE (LAP.md sec. 8.1).** A seam end is (P, B, C, x, y, A): xy is a seam of P's decomposition between subtiles B
