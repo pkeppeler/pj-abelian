@@ -321,3 +321,22 @@ interiors.
 - R14-1 is adopted by L23 as G1 strings.
 - Still pending as write-ups: R14-2, R14-3, R14-4 (10.7), R14-5 (unit-odometer left-lattice adjacency), R14-7
   (induced seam) and R14-8 (wording).
+
+## 9. Final follow-up: L23 REPORT 10.7-10.11 as written (M13, M14), at c804a41
+
+| Item | Verdict | Notes |
+|---|---|---|
+| R14-2 (10.7, sign) | PASS | Matches my intent: cross(B-A, M-A) = det(e_1, e_2)(Q_i) > 0 by e.lattice.determinant, and = 1 for the semi-proper Q_i. The text now says 10.7 recovers only \|det\| without Lemma 5.1. |
+| R14-3 (10.7, the chain to 8.1) | PASS | The four steps (CROSS) → M strictly left → (F) → (S81c) with cross = 1 are as intended. |
+| R14-4 (10.7, non-adjacency) | PASS | [proved], the ADJ mechanism. |
+| R14-8 (10.8, wording) | PASS | The l.web citation is corrected, the semi-proper forest wording fixed, and "G1 is forced" stated. One NIT remains from sec. 2: CONE's worked line still uses cone(e_k, -e_{k+1}), not BASE's cone(-e_{k+1}, e_{k+2}). Harmless. |
+| R14-5 (10.11, unit-odometer left-lattice adjacency) | PASS | Definition: e in ±{-1-i, 1, i}, slope offset A_C e. `annals_unitL.py` rerun here: IDENTICAL to `annals_unitL.log`, PASS. Hand check for e = 1: on the shared edge {t+1, t+1+i}, h' - h equals (A e)·(t+1) and (A e)·(t+1+i) - y. These agree iff (A_C)_12 = Im w / 2 = y, which holds. It uses the corrected base value Im z, not Annals' printed Im(z)/2 (USES row 4/11). e = 1+i is a corner, so it is trivial. |
+| R14-7 (10.11): my one-line inducedness proof | **FAIL, conceded** | L23's counterexample is correct. A width-1 column of T0 is wrapped on three sides by a U-shaped T0^i. Both are disks with disjoint interiors, and the seam is simple. The grid edge (0,0)-(1,0) is a chord, and the square it encloses with the seam arc, s_(0,0), lies in T0, not in "neither tile". My claim was false. |
+| R14-7 replacement (walk only on seam edges) | PASS | Every face-walk step runs along foot(U) ∩ foot(U') with U in T0 and U' in T0^i. For c_i = 1 that is one edge (or no step, for a diagonal pair). For c_i > 1 it is the touching path ∂U ∩ ∂U'. Each such edge has a U-square on one side and a U'-square on the other, since non-overlapping tiles can't both own the same side. So it separates a T0 square from a T0^i square and is an edge of the seam path. A walk along the edges of a simple path between its endpoints covers it, so no inducedness is needed. Step 4's "P-edges" are the same separating edges, so the endpoint argument is consistent. Side remark, checked at l.1083: Annals does define footprint intersections as induced subgraphs, so Thm 7.4 gives inducedness by convention as well. |
+| 10.9 extended to c_i > 1 (10.11) | PASS | These are exactly my two substitutions (sec. 8.2). My S1 cert covers it (9,742/9,742). |
+| 10.10: corner-only 9.6 failures are harmless for otileR | PASS | Checked. P = T(h) ∩ T(h0) is a simple path with >= 2 vertices, so every vertex lies on a P-edge. The square on h's side of that edge lies in a subodometer, and that subodometer has edge contact containing the edge. Subodometers are restrictions of h, so two edge-contact ones covering consecutive P-edges agree with h at the shared vertex, and their offset constants agree. The constant is therefore global on P. A corner-only subodometer meets P in one already-covered vertex, and Def. 9.1 is vacuous on a point. Proviso: "the partners touch" at FD circles uses sec. 4's tiles together with T3/T4; L23 cites this and I did not re-check it. |
+| 10.10: the 208 unit-unit edge pairs are the only remaining gap | PASS, with one qualification | These are the only pairs where 9.6's conclusion fails with edge contact, so they are the only ones the induction can't reach. Cross-check: my c_i = 1 [DIAM] count, 100 slots, is 50 diamonds × 2 unit parents, matching L23's 50 Diamonds. The qualification: 10.10 also lists completeness of the 9.6 pair list (Lemma 7.3 T6) for generic circles. That is a cited input of the same standing as the rest of Lemma 7.3 (USES rows 1/10: proof-read, [cert] 1500), not a new gap. It should be listed as cited, not as open. |
+
+**Row 15, one line:** Lemma 8.1 and Lemma 9.8's string steps are now PROVED for every c_i >= 1, with all R14 fixes
+written and checked. Row 15 stays BLOCKING only on L23 10.10's 208 Diamond/Ford unit-unit edge pairs ([cert] 1500;
+symbolic proof in progress at L23), with Lemma 7.3 T6 as a cited input.
