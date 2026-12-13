@@ -50,8 +50,18 @@ limit exists (Kaiser has liminf > 0 only) and reduces it exactly to one continuu
 
 So **K1 does not depend on C1 (LPS) at all**, and K2 inherits exactly R1's trust base. If C1(a)(a2) were to fail,
 K1 would still hold and only the value of sigma would be open. One part of R1 is now LPS-free: "I is on dGamma_3" (the
-pillar Hessian) follows from Kaiser's Theorem 1.1 plus T1 (`rho1_continuum.md` 4.3). The Ford pieces still need C1(a).
+pillar Hessian), by the integral shift A -> A + diag(1, -1) (w0 = (x(x-1) - y(y-1))/2, Lap w0 = 0), which maps I to the band
+Hessian diag(2, 0), on dGamma_3 by L9 4.5 row 1a (`rho1_continuum.md` 4.3). The Ford pieces still need C1(a).
 
+**Unconditional corollary.** K1 itself is the unconditional part (modulo C2): the limits exist, coincide, are
+positive, and equal sigma, whatever u_1 is. Nothing further about the value of sigma follows without R1.
+
+**Does u_1 <= u*_1 (needs only (a1)) give a one-sided bound on lim r_m/m? No.** Precisely: the lower bound
+sigma >= kappa is equivalent to H(t, 0) <= 0 for t < kappa, i.e. 4(u_1(zeta_t) - u_1(c)) <= t^2/2 with c the centre
+and zeta_t the axis point. u_1 <= u*_1 bounds the first term by u*_1(zeta_t) = u*_1(c) + t^2/8, so it gives sigma >= kappa
+**if in addition u_1(c) >= u*_1(c)**, a lower bound at the single point c, which needs a subsolution (the (a2) side). The
+upper bound sigma <= kappa needs Delta u_1 != 2 next to the pillar; u_1 <= u*_1 is consistent with u_1 being a Hessian-I
+quadratic on a larger square (it only requires that quadratic to lie below u*_1, which P_0 >= q_0 allows), so no bound.
 Why neither direction can drop the identification. Lower bound: one needs H(t, 0) = 0 for t < kappa (sec. 3), a
 comparison of u_1 at two points (the centre and an axis point); a one-sided bound u_1 <= u*_1 (which needs only (a1))
 controls neither difference. Upper bound: one needs Delta u_1 != 2 next to the pillar, which is a statement about u_1
@@ -116,7 +126,7 @@ i >= r, Lemma 4.2 at every i >= r, Prop. 4.3 at every j >= r). **0 failures.**
 
 ### 2.2 An observation [num, not proved]
 
-**L_m = 2 r_m - 2 exactly for every 2m >= 8 tested** (82 of 82; exceptions 2m = 2 (L = 2, r = 1) and 2m = 6 (L = 4,
+**L_m = 2 r_m - 2 exactly for every 2m >= 8 tested** (82 of 82: every even 2m in 8..160 and 2m = 200, 240, 280, 300, 600, 1200, 2400, 4800; exceptions 2m = 2 (L = 2, r = 1) and 2m = 6 (L = 4,
 r = 2)). So Kaiser's lower bound L_m >= 2r_m - 2 (D6) appears to be sharp: e is never 2 on all of Q_{r_m}. Not needed.
 
 ### 2.3 Kaiser's continuum part (used only for sigma > 0 in K1)

@@ -223,20 +223,28 @@ h and is not needed here. []
 | P2w walls | written (hexagon version) | L10 3.2, 8 |
 | P2 centre | C^1 across xi = xiL (P_0 \| q_0) and eta = xiL (Y_0 \| q_0): rank-one differences vanishing on the edge [proved, L17 1.2]. At S(0): the P_0, Y_0, q_0 gradients agree at S(0), and the seam-gap pieces accumulating at S(0) have gradients converging to Du*(S(0)) by P2s (the oscillation over [a, 0] is O(X(0) - X(a)) -> 0) | L17 1.2, L10 2.4 |
 | P2-axis' | pieces whose closure meets xi = 1/2 inside Omega: Y_0 and q_0, both symmetric about xi = 1/2 (no cross term, gx = -a/2); meets eta = 1/2: P_0 and q_0, symmetric about eta = 1/2 [proved, L17 1.2]. Top-wall material meets xi = 1/2 only at (1/2, 0) on dOmega (B1': top-wall xi in (w_c, w_c') with w_c' <= 1/2) | L17 1.2, L9 4.13 |
-| P3 Hessians | Ford and wall pieces: packing-circle centres, C1(a). Fills: C1(e) / Theorem F. Pillar: I. I in cl Gamma_3 by the witness x(x-1)/2 + y(y-1)/2 (Lap = 2); I not in int Gamma_3 by C1(a): z = 0 is the tangency point of the c = 0 circles, m(0) = 0 (L17 1.2). See 4.3 for an LPS-free proof of this one item. | PROOF.md P3, C1(a) |
+| P3 Hessians | Ford and wall pieces: packing-circle centres, C1(a). Fills: C1(e) / Theorem F. Pillar: I. I in cl Gamma_3 by the witness x(x-1)/2 + y(y-1)/2 (Lap = 2); I not in int Gamma_3: LPS-free by the shift lemma of 4.3 (I + diag(1,-1) = diag(2,0), L9 4.5 row 1a); also by C1(a) (z = 0 tangency point, m(0) = 0). | PROOF.md P3, C1(a) |
 | P4 Hessian bounds | written: entries <= \|c\| + 3, q_0 has I; compacts meet levels >= -N_K by Lemma G1 Step 3 | L10 4.2 item 4 |
 | P5 residual | seam (a segment), Apollonian arcs (C1(b) / de Rham), walls, the pillar edges (two segments) | L10 1.2, 6.4 |
 | N0 | written + C1(f) / Theorem F | L10 2.4, 3.2, 8 |
 
-### 4.3 Side result: I is on dGamma_3 without LPS  [written, modulo C2 and Kaiser's discrete lemmas, checked in THEOREM.md]
+### 4.3 Side result: I is on dGamma_3 without LPS  [proved, elementary; orchestrator's suggestion, checked here]
 
-Kaiser's Theorem 1.1 (arXiv 2612.11003; its proof uses only the burning criterion, integrality, symmetry and the
-elementary continuum Prop. 5.3; read line by line in THEOREM.md sec. 2) gives c > 0 with h_m constant on Q_{r_m},
-r_m >= cm for m >= m_0. Rescaled (THEOREM.md sec. 3), this says that the T1 limit u_1 is a quadratic with Hessian
-exactly I on the open square |xi - 1/2|, |eta - 1/2| < c/2 around the centre. u_1 is a viscosity subsolution (T1), and at an interior point of that
-square the smooth function phi = u_1 touches u_1 from above, so I = D^2 phi(x0) is not in int Gamma_3. With the
-witness above, **I is on dGamma_3, independently of C1(a)**. This is the analogue of L9 4.5 (1a) (diag(2, 0) on
-dGamma_3 via Step A + T1). It removes C1(a) from the pillar row of P3 only; the Ford pieces still need it.
+**Shift lemma.** Let w0(x, y) = (x(x-1) - y(y-1))/2. It is integer-valued and Lap w0 = 1 - 1 = 0. If w witnesses A
+(w integer, Lap w <= 3, w >= x.Ax/2 - o(|x|^2), the convention of L9 NOTES 2.0/4.11), then w + w0 witnesses
+A + diag(1, -1): Lap(w + w0) = Lap w <= 3, and w0 = x.diag(1,-1)x/2 - (x - y)/2, whose linear part is o(|x|^2). The
+same with -w0. So **A in Gamma_3 iff A + diag(1, -1) in Gamma_3**: Gamma_3 is invariant under this translation,
+hence so are its closure and interior. (In LPS's exact convention, w >= q_A, the linear term is absorbed as in
+L9 NOTES 4.11 (a); closures and interiors agree.)
+**Consequence.** I + diag(1, -1) = diag(2, 0). diag(2, 0) is not in int Gamma_3 by L9 NOTES 4.5 row 1a (LPS-free: by
+Step A (Lean) + T1 the true band limit equals b on an open strip, and a subsolution touched from above by b). So
+**I is not in int Gamma_3**, and with the witness x(x-1)/2 + y(y-1)/2 (Lap = 2), **I is on dGamma_3, modulo C2
+only.** In LPS coordinates this is the translation z -> z + (2, 0) taking the tangency point 0 of the c = 0 circles to
+the tangency point (2, 0) of the band Hessian.
+Alternative route (also LPS-free, needs Kaiser): Kaiser's Theorem 1.1 makes u_1 a quadratic with Hessian exactly I on
+an open centred square (THEOREM.md sec. 3), and u_1 is a viscosity subsolution, so I is not in int Gamma_3.
+Either way this removes C1(a) from the pillar row of P3 only; the Ford pieces, wall pieces and fills still need C1(a)
+in full, so R1 as a whole still depends on (a2).
 
 ---------------------------------------------------------------------------------------------------------------------
 
