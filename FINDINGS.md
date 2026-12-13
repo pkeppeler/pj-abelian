@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:17Z (L24 15719bc, L23 792d244+a3bc7d8, R14 24b8a41, L21 51ef78e): two range checks become proofs
+
+* L24 15719bc: Diamond-corner key completeness MACHINE-PROVED with k symbolic. diamondz3.py encodes diamondsg's
+  key in z3 linear integer arithmetic; 292 "counterexample exists" obligations, all unsat: P1 exact cover and
+  overlaps, P2/P2' single-rule evaluation, P3 one owner, P4 every key for every k >= 2 is in the 280-list, P5 early
+  keys absent for k >= 8, P6 affine x1 on 1-D keys, P7 unit-square second differences. Non-vacuity
+  (diamondz3_mut.py): every non-early key realised at some k >= 41, every early key at some k <= 7, a wrong beta
+  refuted. Correction found: dev has degree <= 3 (not 2) on unit-owned keys; those keys now use >= 4 values of k.
+  Unit-parent lemma (R13-4) proved once in LAP 8.5. Reruns diamondz3 40, diamondz3_mut 40: IDENTICAL.
+  R14 is refereeing the z3 encoding's faithfulness (the main risk).
+* R14 sec. 11 (24b8a41) on the earlier LAP 8.5: (a) PASS WITH FIX (the polynomial-dev argument must include the
+  owner's fitted affine part); (b) transfer steps 1-2 PASS WITH FIX (Diamonds need only rho and shifts, not
+  conj); step 3 PASS. Independent r14_diamondsg to k = 160 (103,032 checks, own code, multi-step reduction
+  tested rather than assumed) and a POLY test on all 280 keys. Rerun r14_diamondsg 160: IDENTICAL.
+* L23 a3bc7d8 (REPORT 11.4): Lemma 9.6 at Ford circles with a unit parent PROVED for all q (4 affine successor
+  chains; per chain 20 REL by pigeonhole, 8 harmless corner-only, 28 never meet). The T6 scope hole (144
+  circles to 1500 with [cert] only) is closed: unit-parent Ford no longer needs T6. 792d244: R14 sec. 10 fixes
+  applied. Rerun annals_96fordunit 1500: IDENTICAL.
+* L21 51ef78e (JC.md 2.13): (EF) in normal form says B's and C's corner towers at x contain the mirrors of A's
+  split children across A's side; [cert] these towers are of mixed type. L23's Ford-seam owner table describes
+  the inside of F only, so it locates x but cannot supply the partners. Corner-tower question relayed to L27.
+  Frame conflict flagged by L26: in L23's frame L21's x may be the opposite-sign end E1, while (CJ) lives at the
+  same-sign ends E2/E4; L21 asked to resolve. Rerun jc_across 300: IDENTICAL.
+
 ## 2026-12-13 19:13Z (L26 1d1dfa1+5f7f21b, librarian 703db3f): (DF) reduced to a static positional statement
 
 * L26 (DF.md): (DF) is not a property of DIAG's dynamics. R0 [proved]: DIAG at x only handles actual pieces at a

@@ -457,3 +457,66 @@ in direction e, so the left mirror lies in B and the right one in C.
 
 A note on a discarded test: tangency of circles via |c2 w1 - c1 w2| = c1 + c2 is vacuous when one circle is a line
 (c = 0 gives c1^2 = c1^2). So no line-tangency claims are made here.
+
+### 2.14 (EF) in L23's REPORT 10.14 frame, and its relation to L26's (CJ)
+
+**Frame (L23 10.14).** The Ford circle of the split piece A' has Farey parents of sizes q1 > q2, q = q1 + q2. The
+line is in slot 3, and F = A' = [0, q)^2 in local squares (named by lower-left corner). The owners are:
+- T2- if a, b < q2;
+- T1+ if a >= q2 and b < q1;
+- T1- if a < q1 and b >= q2;
+- T2+ if a, b >= q1.
+
+The seam ends are E1 = (q2, 0), E2 = (0, q2), E3 = (q1, q), E4 = (q, q1).
+
+**Which ends.** The JC split children have the same sign (sec. 2.12), so x is **E2** (inside NE T1-, SE T2-) or
+**E4** (inside NW T2+, SW T1+). E1 and E3 have mixed signs (T1+/T2-, T1-/T2+) and never occur. [cert 2304/2304,
+104/104]
+
+**Map from my earlier normal form.** In sec. 2.12/2.13 I used the CH.md 7.2 frame, with the same-sign end on the
+bottom side at (q1, 0) and exit e = (0, -1). The vertex map (a, b) -> (b, q - a) sends it to L23's E2 = (0, q2), the
+q1-block to T1-, the q2-block to T2-, and e to (-1, 0). E4 is the image of E2 under the frame's half-turn.
+
+**(EF) restated.** At E2 = (0, q2), the exit is to the left. The split children are P = T1- = [0, q1) × [q2, q)
+(owning NE = (0, q2)) and P' = T2- = [0, q2)^2 (owning SE = (0, q2 - 1)). The partners are:
+- Q = T1- - (q1, 0) = [-q1, 0) × [q2, q), owning NW = (-1, q2);
+- Q' = T2- - (q2, 0) = [-q2, 0) × [0, q2), owning SW = (-1, q2 - 1).
+
+In L23's RIGHT-tiling column these are exactly the S-partner subtiles:
+- Q = T1+ of F + (-q, q2) (local [q2, q) × [0, q1) moves to [-q1, 0) × [q2, q));
+- Q' = T2+ of F + (-q, q2 - q) (local [q1, q)^2 moves to [-q2, 0) × [0, q2)).
+
+E4 is the mirror case: Q = T2+ of F + (q, q1), and Q' = T1+ + (q1, 0) = T1- of F + (q, -q2).
+
+> **(EF), L23 frame.** Let A' be the Ford piece at which A's tower at a JC point x (a k = 3 junction of T0, or the
+> c4 = 0 centre) first separates A's two squares. Then x is a same-sign seam end E2 or E4 of A'. The S-partner
+> subtiles of A' owning the two outside squares (E2: NW = T1+ of F + (-q, q2), SW = T2+ of F + (-q, q2 - q); E4:
+> NE = T2- of F + (q, q1), SE = T1- of F + (q, -q2)) are **actual** pieces of the C0 hierarchy (under B and C). At the
+> centre this holds for at least one of the two.
+
+Each such partner is one Lemma 0 step from the inside piece owning the **edge-adjacent** square: NW–NE is
+T1+ vs T1- and SW–SE is T2+ vs T2- at E2. This is the "adjacent" pair, not L23's "opposite" pair, which has no
+relation. [cert 2304/2304; a 96sym-style identity for these two pairs would make it [proved]. They are not among the
+18 figure pairs.]
+
+[cert, `jc_spartner.py 300`]:
+- Q_i is S-related to A' in 2304/2304 junction and 104/104 centre witnesses.
+- Q_i's actual parent is:
+  - the right-lattice translate F + iλ itself (same circle as A', R-adjacent) in 736 junction witnesses (the local
+    R class of sec. 2.4);
+  - a different-circle S-partner of A' in 640 (the local S class);
+  - unrelated to A' in the rest.
+
+  So the translate F + iλ need not be an actual piece, but its subtile Q_i always is.
+
+**Relation to L26's (CJ)** (DF.md). (CJ) says: an actual Ford corner configuration (a same-sign end E2/E4 whose
+outside square is owned by an actual S-partner) sits at an interior junction or centre of some piece. (EF) is the
+converse at the JC points: at a junction or centre where A's tower splits at a Ford piece, the S-partners owning
+the outside squares are actual. Together they would be one "seam-side orientation" lemma:
+
+> At a same-sign Ford seam end x (E2/E4) of an actual Ford piece F, the outside squares are owned by actual
+> S-partner subtiles of F (the T1+/T2+ at E2, the T2-/T1- at E4) **iff** x is an interior junction or centre of
+> some piece.
+
+[cert directions: (CJ) ⇒ to c = 150 (L26); (EF) ⇐ at T0's own junctions and centre to c = 300 (here). The ⇐
+direction at junctions of deeper pieces is untested.]
