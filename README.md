@@ -35,8 +35,9 @@ lemma (Annals 10.3) that are certified by computer but not yet proved:
   curvature 600) and is being proved;
 - the entry step at Diamond tiles, certified 288/288 to curvature 600 and now written as a proof for all five
   families. Three are refereed (one uses a certified table of witnesses). The other two, including a chain
-  argument that reaches every depth, await a referee and use one certified table of face transitions that is
-  being proved;
+  argument that reaches every depth, await a referee. The table of face transitions they use now has a symbolic
+  proof (rerun here, awaiting a referee; a second, independent proof is being written), and the solver checks in
+  these steps still owe a test that their encodings are not vacuous;
 - the base cases of this 10.3 induction, at Ford tiles, Diamond tiles and the centre, certified (the Ford case to
   curvature 600). The centre case is proved. At Ford tiles, the case where the other circle tangent to the three
   parents is a line (c4 = 0) is proved; the case c4 > 0 is reduced, by a refereed argument, to a statement about
@@ -436,7 +437,7 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 * **Four certified statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level; (R2), now
   open at its Ford and Diamond end case and, for the third junction type, at the successor statement itself; the Diamond
-  entry step (written for all five families, two awaiting a referee, one certified transition table); the base case
+  entry step (written for all five families, two awaiting a referee, as does the symbolic proof of the transition table they use); the base case
   at Ford tiles with c4 > 0 (reduced to a statement about one tile's sides). The re-proof of
   Annals Lemma 7.3, including its Ford and Diamond base cases, is written and refereed; small write-up fixes are
   being applied.

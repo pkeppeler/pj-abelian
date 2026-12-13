@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:11Z (L27 1f4e50b, R16 ca98c77, L21 8dd6c8c, L24 325b63f, L8 f6ebae8; reruns)
+
+- L27 W2 10.16: DT2(b), the Diamond face-transition table, proved symbolically (dt2b_sym.py). Rerun IDENTICAL. It crossed with my message assigning DT2(b) to L32; L32 continues as an independent second proof (intrinsic (S) plus source instances (L), mirror Q directly via phi on L-coordinates) and will compare tables only after committing its own. Still owed by L27: non-vacuity gates (SAT with the claim removed) in dt1_z3, ddu_z3, dug_z3, plus R15's small fixes.
+- R16 sec. 17 on L21 JC 2.46 (Lemma C + Y-centred matcher): PASS WITH FIX (3 fixes). Scope: it supplies 2.31's (R1) premise and the 2.35 base position given H_Z [cert 3400/3400 at 600; 14,200/14,200 at 1500]. It does NOT supply 2.34's (R2) successor on even-s T4 rows; that stays matcher [cert]. README had overstated this; corrected in 318dea4. r17_lemmaC 300/600 rerun: content identical (header line only).
+- L21 r2_bridge at 1500 (8dd6c8c): pass; rerun pending.
+- L24 LAP 14.5: AFF for {A,Y} chains proved from the recursion. c4aff 600, c4ik 300 rerun IDENTICAL. Plan: (EXCL), then (S') in z3 with non-vacuity gates.
+- L8 f6ebae8 on green CI: lemmaYTheorem, standard axioms only. Next: S1-S4 + Lemma Y to (II) and fill-level disjointness.
+- Reruns, all content-identical (diffs only headers or timing): c4p_series 300/600, annals_fordid_sym, annals_diamondid_sym, ddg_z3 600/1500, annals_fd 1500, r17_c4z_real 600, r20_fe_signed, r20_val_eps 1500, r18_dec 400 m=-1.
+- README: Diamond-entry bullet now says the transition table has a symbolic proof awaiting a referee, and that the z3 steps still owe non-vacuity tests.
+
 ## 2026-12-13 22:08Z (orchestrator): README hero policy; 28800 render staged; one rerun lost to OOM
 
 - **User rule:** whenever a larger identity grid is verified, the README hero image becomes that grid. The orchestrator applies it once the grid is independently reproduced.
