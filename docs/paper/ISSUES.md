@@ -202,7 +202,7 @@ Paper follows FINDINGS.
 >= 6546"; L16 certifies c = 3271, so H_switch = 6545 (`FINDINGS.md:2863`). Only even H were run at 4800. Paper
 uses 6545 (Lean theorem plus certified c).
 
-**E12 (M). Lean theorem count.** `README.md:36`, `lines/L8/STATUS.md:5`: 808. The current
+**[README now says 'over 800'; L8 regenerating STATUS.md] E12 (M). Lean theorem count.** `README.md:36`, `lines/L8/STATUS.md:5`: 808. The current
 `lines/L8/AxiomCheck.lean` has 814 `#print axioms` lines (P1 helper count; STATUS predates the regeneration at
 f20c5e2). `lines/L8/STATUS.md:273` ("relation-level statements" not done) is stale against `README.md:95`.
 Not checked by running Lean here. Paper says "about 810 theorems (808 per STATUS.md)".
@@ -319,7 +319,7 @@ reruns" claim and that line may refer to different scripts. P1 did not read the 
 **[fixed in README, checked at f8f613d: now 'a few combinatorial statements'] H2 (C). README count of open statements.** After H1 the README's "three open combinatorial statements" should become
 two open ((CJ), (EF)) plus (U') given (PA_1). Check on the next README pass.
 
-**[PARTLY RESOLVED: orchestrator 19:58Z lists (EF) generic direction as open on the 10.3 path, so it is load-bearing; (DF) needs both (DF-a) and (N1)] H3 (S). What (DF) needs: L25 and L26 disagree.**
+**[RESOLVED by L21 via orchestrator 20:03Z, see H8; earlier note: PARTLY RESOLVED: orchestrator 19:58Z lists (EF) generic direction as open on the 10.3 path, so it is load-bearing; (DF) needs both (DF-a) and (N1)] H3 (S). What (DF) needs: L25 and L26 disagree.**
 - `lines/L26/DF.md:15-34` (status block, 8112b35): "(DF) [proved given (CC')] (R0); hence [proved given (N1)]" and
   "the one open input on this route is **(N1)**".
 - L25 ledger (6ecf45f), as summarised in `FINDINGS.md` 19:54Z: "(DF) = (DF-a) + (DF-b)"; (DF-a), the Ford
@@ -331,7 +331,7 @@ two open ((CJ), (EF)) plus (U') given (PA_1). Check on the next README pass.
   analysis (`lines/L21/JC.md`), is still load-bearing on this route is not stated anywhere P1 found.
 - Paper uses: (DF) open, needing both (DF-a) and (DF-b) (the weaker reading); (EF) listed as "possibly needed".
 
-**H4 (M). README's list of open statements is shorter than the status table's.** `README.md:143` lists "(EF) via
+**[fixed in README, orchestrator 20:01Z] H4 (M). README's list of open statements is shorter than the status table's.** `README.md:143` lists "(EF) via
 (F1-base), (N1), (PA_1)". It omits (DF-a) (H3), (W2) and the Diamond DIAG steps (certificate-only, F6), and the
 referee audits pending on (U'), (SS), (LE), (DS). And with L25's Lemma U, (PA_1) may stop being load-bearing (if R14
 passes Lemma U). Paper: status table rows 27-31.
@@ -346,3 +346,19 @@ p/q >= sqrt2 (`docs/library/LBR_DM2002.md`). Paper states Theorem 7 as proved an
 delta = +-v(U, C_i)); L23 10.8's base case false as stated, M10 starts one level down; the 1 - i slope step in L23
 10.11 is [cert] only; Diamond DIAG steps proved via L23 10.12 (L25 eed45f9); R15 refereeing (SS), (LE), (DS),
 Fact 1' and L25's ledger. P1 did not read R14 sec. 14 itself; taken from the orchestrator's message.
+
+**H7 (M). (DF-a) proved; H3 reading kept.** L26 `lines/L26/DFA.md` (ea84765/94f93e9): (DF-a) [proved, modulo the
+cited completeness of the corner-pattern list (Ford case of T6 / L23 10.13 COMP)]; vacuous at c > 4, finite at c = 4.
+So (DF) reduces to (DF-b) <=> (N1) plus a finite check. Not yet refereed. Whether (EF) and (W2) are load-bearing for
+DF-N through JC is still asked of L21/L26; until answered the paper keeps (N1), (EF), (W2) as open inputs (weaker
+reading).
+
+**H8 (S). JC is the load-bearing statement; (EF) and (W2) are a route to it (L21, via orchestrator 20:03Z).**
+- JC is load-bearing for Lemma 10.3 directly (LAP 8.8, (LB) at junctions and centres) and for (DF) through DF-N
+  step 4. (EF), (F1-base) and (W2) are L21's proof route for JC and inputs nowhere else.
+- Honest open list: JC (on L21's route: (EF) including its step-4 partners, plus (W2)); (N1); (PA_1) only if Lemma U
+  fails; cited T6.
+- Pending, not in the paper: whether L21's induction (P) gives both (N1) (via L24's (NG)) and the Diamond exclusion
+  without (W2). If confirmed, the open content becomes (P) plus the partner step.
+- Note for the README: earlier summaries listed JC's route items as if they were independent open statements; the
+  paper now names JC itself. P1 has not read L21's message directly.

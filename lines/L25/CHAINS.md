@@ -332,11 +332,14 @@ two squares along an edge of π at x.
 
 Cited inputs (all refereed in R14):
 - (T) Thm 7.4 / T3 for C_i: for c_i > 1, 𝒯 is a tiling by discs whose touching graph G is the triangular lattice drawn
-  affinely by centroids, with no vertex in four tiles. For c_i = 1, **R14-1**: in the string definition "touch" means
-  lattice adjacency, i.e. the edges ±v(P, C_i) over the parents P. That is ±1, ±i and ONE diagonal, which depends on
-  the unit circle: ±(1+i) for (1, 1), ±(1-i) for (1, 1+2i) (L27 UPRIME.md, b3b4bc8). So G is again a triangular
-  lattice. The proof below uses only "G is a triangulation whose edges join lattice-adjacent tiles", so it holds with
-  either diagonal.
+  affinely by centroids, with no vertex in four tiles. For c_i = 1, **R14-1 as corrected in R14 sec. 14**: in the string
+  definition "touch" means lattice adjacency by the steps ±1, ±i (the two lines bounding C0's region) and
+  **±δ, δ = v(U, C_i), where U is the other unit circle bounding C0's gap** (the other big circle tangent to C_i among
+  C0's ancestors). This is translation-invariant; no parity rule on Im z is used anywhere in this file or its scripts.
+  In the z = 0 class it gives ±(1+i) for (1, 1) and ±(1-i) for (1, 1+2i) (R14 sec. 14 [cert 360/360]; L27 UPRIME.md).
+  `unit_cross.py` reads δ from the lattice-vector table as v(U, C_i), with U located by the sign of Im(z0 - z_i), and
+  confirms these values at every unit seam. G is again a triangular lattice. The proof below uses only "G is a
+  triangulation whose edges join lattice-adjacent tiles".
 - (L8.1) R^+ - R^- = v_ki - v_ji with (-v_ji, v_ki) a basis of Lambda_{C_i} (Lemma 8.1's offsets; L23 10.6-10.7,
   R14 sec. 0): the segment L = [cent R^-, cent R^+] contains no other centroid. (Only the offsets, not 8.1's
   concatenation, are used here.)
@@ -359,12 +362,27 @@ endpoints of e are in foot(U) ∩ foot(U'). For c_i = 1, foot(U) ∩ foot(U') of
 common edge, so the two squares along e are U and U'. For c_i > 1, e ⊂ ∂U ∩ ∂U' (a touching path), so e has a U-square
 on one side and a U'-square on the other (U, U' do not overlap). ∎
 
-**Lemma S/U [proved mod (T), (L8.1), (L8.2), (L9.7), (L9.8), (W)].** At a seam point x (all four squares at x in
+**Lemma S/U [proved mod (T), (L8.1), (L8.2), (L9.7), Lemma 9.5, (W), and from (L9.8) only "π = int ℛ ∩ int 𝒮" and
+the touching triples; at c_i = 1 the δ-step case of (L9.7) is [cert] (R14 sec. 14)].** At a seam point x (all four squares at x in
 T0 ∪ T0'), the squares bordering π at x lie in interior string tiles, all in one L\*-class, and they include two
 opposite squares. So these tiles form a chain covering Nbar(x), with x on a member's boundary, of circle c_i < c0.
 *Proof.* By Lemma W0 each bordering square lies in an interior string tile. All interior string tiles are in one
-L\*-class: consecutive tiles of each string are L-adjacent (L9.7), and the two strings are linked by a touching cross
-pair (L9.8). L implies L\*, and Lemma C0 applies at x. Opposite squares: at a 2-2 point the two π-edges at x are
+L\*-class:
+- consecutive tiles of each string, endpoints included, are L\* with λ = the step (L9.7: "h0 ∪ h_{R^+} ∪ h_{R^-}
+  respects the string");
+- **both strings contain R^- with the same placement (endpoint identity (E)) [proved]:** from T0, R^- is the
+  S-placement of rotation s = 3: centroid offset i^3 (v + iv)/2 = (v - iv)/2, slope offset (-i)^3 (a + a')/2 with
+  a' = a_0i = -i a_i0, i.e. (a + ia)/2 (v = v_i0, a = a_i0). From T0' = T0 + v (slope + a) it is the S-placement of
+  rotation s = 2: centroid v + i^2 (v + iv)/2 = (v - iv)/2, slope a + (-i)^2 (a - ia)/2 = (a + ia)/2. These are equal.
+  T0''s string toward T0 is the one of direction -v_i0, obtained by Lemma 9.5 (central symmetry) [cited];
+- L\* is an equivalence relation on placements of one circle (centroid differences add in Lambda_{C_i}, slope
+  differences add, and A_{C_i} is linear).
+So ℛ ∪ 𝒮 is one L\*-class, telescoping through R^-. Lemma 9.8's cross-pair step (touching cross pairs are
+L-adjacent) is NOT needed: it is a consequence. Lemma C0 applies at x.
+At c_i = 1 the "consecutive tiles are L\*" input is, for δ-steps of the upper unit circle, only [cert] (R14 sec. 14
+Finding 3: R14-5's unit L lists ±{-1-i, 1, i}, so the 1-i step is not derived from base data). [cert]
+`unit_cross.py 1500`: every graph-adjacent pair of bordering squares (same side or across π, edge or δ steps) is L\*
+with λ = the step, R^- equals both placements and is L\* to both strings. Opposite squares: at a 2-2 point the two π-edges at x are
 opposite edges (they separate T0's two adjacent squares from T0''s), so all four squares border π. At a 3-1 point,
 with T0' owning one square s, the π-edges at x are the two sides of s at x, so s and both its neighbours border π, and
 the two neighbours are opposite. Finally x lies on the boundary of each member,
@@ -387,7 +405,7 @@ of π, i.e. x = ρ(F^0) (or ρ(F^k)) with F^0 = (R^-, U, V), and U, V the interi
 Since c_i > 1, exactly R^-, U, V own squares at x (T). R^- owns only squares outside T0 ∪ T0' (touching triple, T4),
 i.e. C's single square. So U owns exactly T0's squares at x and V exactly T0''s. One of them owns two adjacent squares,
 the other one square adjacent to C's square, hence opposite a square of the first. (U, V) is a touching cross pair,
-left-lattice adjacent (L9.8): a chain covering Nbar(x). ∎
+in the single L\*-class of ℛ ∪ 𝒮 (proof of Lemma S/U; c_i > 1, so no δ-step input): a chain covering Nbar(x). ∎
 
 **Theorem (M) [proved mod cited].** For every generic C0 and every x on the web, a chain of one circle c' < c0, made of
 proper pieces of tiles of T0 + Lambda containing x, covers Nbar(x), with x on a member's boundary.
@@ -451,6 +469,7 @@ Open: **(DF)** only (K2 only). (M) has no open input.
 | `lemma96.py` | Lemma 9.6 per circle (generic: full; all circles: DIAG form; Ford corner failures) | c <= 1500 | `lemma96_1500.log` |
 | `strings.py` | string geometry at seam points (ALL / DIAG / NONE, by c_i) | c <= 600 | `strings_600.log` |
 | `u_check.py` | (U') on unit-parent seams, and (U) | c <= 1500 | `u_check_1500.log` |
+| `unit_cross.py` | invariant unit diagonal δ = v(U, C_i); string adjacency, endpoint identity (E), telescoping through R^- | c <= 1500 | `unit_cross_1500.log` |
 | `dfprobe.py`, `fordprobe.py` | Ford steps met by DIAG (sec. 2.3) | c <= 300-400 | (numbers quoted in 2.3) |
 | `chain.py`, `k2diag.py`, `webdiag.py` | exploratory searches (branch statistics) | | |
 
