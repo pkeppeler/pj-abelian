@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:46Z (orchestrator): digest of the remaining uploaded papers, relayed to L14, L15 and L16
+
+`docs/library/DIGEST_uploads_1213.md` covers Friedrich-Levine, Dhar-Sadhu-Chandra, Melchionna, Levine-Peres, Bou-Rabee and Kalinin-Shkolnikov. A reading agent wrote it; the orchestrator spot-checked the key quotes.
+- **No finite-size correction, rate or exact formula exists for any feature of the identity on rectangles or squares.** Levine-Peres (p.27) list the identity's scaling limit as open; Kalinin-Shkolnikov (p.3) likewise. So L16's pre-registered prediction method has no exact alternative to compare against.
+- **The only proved first-order pointwise bound** for an abelian identity is Melchionna Lemma 4.4 (peak ellipses, O(R) on an odometer of size R^2). It uses the comparison sup_E |o - v| <= sup_dE |o - v| for two recurrent functions.
+  - It might transfer to subregions of the rectangle. That is unverified; L16 is checking it as a route to its gap (N1).
+- **L14:** Friedrich-Levine correct the seed in both directions (fire hills, unfire holes), and "the correctness of the output does not" depend on the seed (p.10).
+  - With L16's hs.c peeling, this suggests seeding by rounding and peeling, instead of needing a margin proved safe.
+  - Seed construction (304 s) now dominates toppling (52 s) at W=4800.
+- **L15:**
+  - Dhar-Sadhu-Chandra's interface rule (rank-one jump across straight C^1 interfaces) and junction rule (no three-patch junctions).
+  - Kalinin-Shkolnikov's proof that (p,q)-strings exist, but only on the all-3 background.
+  - Bou-Rabee's "recurrent implies boundary of Gamma" argument, and his recurrent but non-maximal odometers, a precedent for patches that carry two patterns.
+  - Each is relayed as a cheap test.
+- All three lines received these notes as information, not as new tasks ahead of their current milestones.
+
 ## 2026-12-13 15:43Z (L20 631d5f1 + 24b0a04, merged; referee 8 launched): general circles reduced to three layout properties of tile chains
 
 `lines/L20/general_repair.md` (labels: [proved], [cert], [cited]).
