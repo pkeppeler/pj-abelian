@@ -33,7 +33,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | M2 merged (c471e66): exact boundary -> exact interior (proved); bounding-piece integer formulas miss only cusp/kink cells; running |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c merged): Theorem F no A, B1 (corner pi/2 vs 3pi/2, fix given), C1-C7; sent to L13 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | running: audit of L13 C1a_followup (counterexample vs Annals text, reduction lemma, certificate code, repair attempt) |
-| L19 | (launching) | claude/line-L19-kaiser | Kaiser lim L_m/2m: rho=1 Lemma G variant + cell-level rigidity via Kaiser secs. 3-6 |
+| L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | Kaiser lim L_m/2m: rho=1 Lemma G variant + cell-level rigidity via Kaiser secs. 3-6 |
 
 ---
 
