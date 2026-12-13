@@ -4,6 +4,38 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:48Z (L23 712e861, L21 cf299d4): diamond base fully proved; Annals' proof of Lemma 8.1 is wrong; existence now blocking
+
+- **Diamond base [proved for all k]** (lines/L23/REPORT.md secs. 10.1-10.2). This closes the last uncertified part of
+  the diamond base.
+  - Signature stability: a signature is decided by parities plus the signs of 132 integer affine forms in
+    (x1, x2, k). On every boundary run each form is affine in (j, k), and the largest k at an arrangement vertex is
+    K* = 4. So the signature set depends only on k mod 4 beyond K*, every signature occurs by k = 8, and the
+    enumeration to k = 60 is complete (annals_diamond_stab.py 60).
+  - The diamond k-rule holds for all k: 38 forms, critical k <= 5, every combo occurs by k = 13, only 4 combos
+    occur, and the formula equals 3 - k - 1[cent] on each (annals_diamond_krule2.py).
+- **New Annals error: the proof of Lemma 8.1 is invalid** (REPORT sec. 10.3).
+  - Its Pick step says the string concatenation fails only if the triangle contains another tile centre. That is
+    false. Smallest counterexample in the standard triangular lattice: A = (0,0), B = (-1,1), M = (0,-1).
+    2,172 of 2,534 non-adjacent unimodular instances fail (s81_check.py 12 3). Orchestrator hand check: M is
+    strictly left, the triangle is unimodular, and the concatenation is longer than string(A,B).
+  - Corrected form S81c adds "M lies on string(A,B)" [cert |B - A| <= 12; not proved].
+  - What Lemma 8.1 needs (T_i^- lies on the string from R_i^- to R_i^+, plus the concatenation) holds in all
+    9,742 instances to c <= 1500 [cert, annals_s81_inst.py], with strings up to length 22.
+  - **Consequence:** USES.md row 15 (existence of the integer tile odometers and their gluing) goes from "not
+    blocking" to BLOCKING for general c, until "T_i^- on the string" is proved. Lemma 8.1's conclusion is
+    certified, but the published argument does not prove it. L23 now owns the general proof as its main task.
+    L25's DL route through the boundary strings must use S81c (it has been told).
+- **Equivariance under the sec. 5 rotation:** sketch proved plus [cert] SYM to 1500. Not written: the base-forest
+  correspondence, and Annals' base data are misprinted anyway. Low priority.
+- **L21 (cf299d4):** with the descent cap raised to 11, all 1,064 double junctions conclude. The 8 previously capped
+  points are depth-8 junctions on the four c = 292 circles, covered by depth-3 chains. So d_C <= d_J + 1 holds at
+  all of them [cert c <= 300].
+- **Updated blocking list for general c:** USES.md rows 12 (Lemma 10.3 lower bound: SE / SG / |D| <= 1 plus DL),
+  13 (web value via (M), which needs DL) and 15 (existence, which needs S81 for Lemma 8.1).
+- **Reruns from a clean copy:** annals_diamond_stab 60, annals_diamond_krule2, s81_check 12 3,
+  annals_s81_inst 1500, k2_chains 300 11: all identical.
+
 ## 2026-12-13 17:44Z (L21 3a208d7): depth needed for the diagonal chain tracks junction depth
 
 - **Measured [cert c <= 300]** (lines/L21/K2.md sec. 7, k2_chains.py 300 8): at each double junction, compare the
