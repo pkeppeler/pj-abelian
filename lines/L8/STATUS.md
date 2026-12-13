@@ -275,6 +275,42 @@ certificates need one more lemma; 11 S1-S4 certificates of type `W` / `E_i` / ne
 containment rest on "valid fan ⇒ winding 1", a paper lemma); the covering `RealParam ⇒` one of the 9 pieces.
 `YStrictTheorem` stays a statement.
 
+### Note: the winding lemma (requested by the orchestrator; NOT formalised)
+
+**Statement needed.** For a fan `(v; V_0, ..., V_m)` with every `orient(v, V_i, V_(i+1)) > 0`, `orient(v, V_m, V_0) > 0`
+and the three-arc test: (W1) the closed sectors `C_i = {x : orient(v, V_i, x) ≥ 0, orient(v, V_(i+1), x) ≤ 0}` and the
+closed exterior wedge `W̄` cover the plane and have pairwise disjoint interiors (winding number 1). Consequences used by
+the script: (W2) `U = ∪ T_i` has complement `int W ∪ ⋃ E_i` up to boundary, where `E_i = C_i` beyond the outer edge;
+hence "x strictly in open `E_i` or open `W`" gives `x ∉ U` (the `out:W`, `out:E_i` certificates), and "x strictly
+inside every outer edge and not in closed `W`" gives `x ∈ int U` (`in:near-centre`); (W3) the region-type containment
+certificates of Lemma Y (ii) (`cands_region`, `cands_region_lines`: a piece avoids every open complement region `E_i`,
+`W`, described by vertices plus recession directions), which need (W2) plus "every sector angle < 180°".
+
+**Which results depend on it.** In S1-S4 only 11 of 108 relation-pieces (6 `out:W`, 3 `out:E_i`, 2 `in:near-centre`),
+and **none need it after re-certification**: re-running the script's own engine (`tools/checker/m4_alt` experiment)
+certifies all 11 without winding: the 2 near-centre ones by the one-/two-triangle candidates on the whole box (the
+script had merely ranked near-centre first), and the 9 outside ones by **per-triangle avoidance**: for every fan triangle
+`T_j`, `x` is strictly beyond one of its three edges (`orient(e_0, e_1, x) < 0`), and `T_j` lies on the closed inner side
+of that edge (strict fan validity). This is a purely half-plane argument (`x ∉ ⋃ T_j` iff `x ∉ T_j` for all `j`), decidable
+from cross products we already compute. So S1-S4 can be completed with no winding lemma (cost: about 9 × 7 extra test
+instances plus a 20-line Lean lemma; half a day). The winding lemma is then needed only for **Lemma Y (ii) region-type
+containment (798 relations)**, i.e. interior-disjointness FI-Y, which is outside the `YStrict` statement.
+
+**Mathlib.** No winding numbers and no argument principle for polygons (no hit for "winding" in Mathlib v4.21.0). It has
+oriented angles: `Complex.arg`, `Real.Angle` (angles mod 2π), `Orientation.oangle` with `oangle_add`
+(`∡ x y + ∡ y z = ∡ x z`), and the sign of `oangle` equals the sign of the area form (our cross product). A proof of (W1):
+`θ_i = ∡ d_i d_(i+1) ∈ (0, π)` (positive cross product), `Σ θ_i + θ_ext ≡ 0 (mod 2π)` by `oangle_add`; lift to reals
+(each `θ ∈ (0, π)`, so the real sum is `2πk`); the three-arc test bounds each arc sum by `π` (partial sums inside an arc
+stay in `[0, π]`), hence total `< 4π`, so `k = 1`; then each direction lies in exactly one sector (partial sums are a
+strictly increasing parametrisation of `[0, 2π)`). (W2) follows by convexity of each `T_i` within its sector.
+
+**Combinatorial alternative for Lemma Y (ii).** Replace region-type containment by "each child fan triangle lies in the
+union of one or two adjacent fan triangles of `U_P`" (vertex tests only, plus `strictIn_of_two`-style lemma in closed
+form). Unknown success rate; needs a new certificate search.
+
+**Estimate.** (W1)+(W2) via Mathlib oriented angles: 2-3 days, mainly the real-lift of the angle sum and the sector
+uniqueness. The combinatorial alternative for Lemma Y (ii): about 1 day of search + 1 day of Lean, if certificates exist.
+
 ## Phase C, the construction's corner integrals (`SandpileL8/Construction.lean`): proved; answers referee_2 issue 6
 
 | theorem | content |
