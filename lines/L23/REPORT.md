@@ -1765,9 +1765,12 @@ checked against). All 12 face orbits have a source:
     - Half the non-unit generic circles have parents in transposed curvature order: c(P0) > c(P2) > c(P1) in the
       code's slot order. That is 54/108 at c <= 300.
     - `generic()` excluded them, so the P3/P4 runs (annals_77graph, annals_rho) covered only the Annals-order half.
-    - Annals itself handles them by normalisation: "rotating the parents and possibly conjugating the original tuple
-      using the symmetries in sec. lattice-sym" (l.1592). So this is a gap in the machine coverage here, not in
-      Annals. The relabelling below is a [cert] check of that cited conjugation step.
+    - ~~Annals itself handles them by normalisation (l.1592), so this is only a gap in machine coverage.~~
+      **RETRACTED (M36).** This M33 reading is superseded by M34 (11.11(a)) and agrees with R14 (referee_16 sec. 9).
+      Annals' WLOG at l.1592 swaps C2 and C3 by conjugation, and conjugation reverses the orientation. No
+      reflection maps the Def. 9.3 decompositions (54/54 negative), because Def. 7.1's (v - iv)/2 is chiral. So the
+      paper's normalisation does NOT give σ. σ needs its own proof: 11.11(a) for P1-P4, 11.12 item 6 for the rest.
+      I have no reason to defend the l.1592 reading. For R16: I concede it.
     - Their tile is a reflection of an Annals-order tile, but the Def. 9.3 subtile decomposition is NOT the
       reflection of any Annals-order decomposition. All 4 reflections were checked, 54/54 negative.
     - An exhaustive search over 288 relabellings (σ on slots, ± swap, R-index permutation) finds exactly one that
@@ -2065,6 +2068,33 @@ about p = cent(T4).
     "modulo (R)";
   - they introduce **no new ordering hazard**: they are drawn after 6.1, and before 6.1 they use only the parents' T2
     and the Def. 7.1 offsets.
+
+**R14's item 6 (M36): the L+ / overlap faces, Claim 7.9 and 5.4/5.5, re-read in σ labels.**
+- σ = φ: slots 2<->3, R index t -> (1,0,3,2), signs kept. In stored labels the mirror genealogy changes only
+  v23 = -i v32 (11.11(a)).
+- **11.12's reduction (7.9 ⇐ IH + (R)) is label-free.** Each input is checked here:
+  - T1/T2 for C1 and C4, and T1 for Q1 ("T_{C1} \ T_4^± is a tile"): these name C1 and C4 only, and φ fixes both
+    (C1 is stored slot 1, the largest parent in both orientations; "4" is the parent of C1 outside q's parents).
+  - σ(T1^+) = T1^-: uses cent(T1^±) = cent(T0) ± w_1 with w_1 = (v32 - i v32)/2. This is a Def. 7.1 form, the same
+    in both orientations (VAL --mirror).
+  - Q4^- = S4^+: the Q4S4 identity uses the inverse-step vectors u21, u32, u13, never v23, and VAL --mirror confirms
+    the placements.
+  - The winding argument itself is pure topology.
+- **(R) in σ labels.** φ maps the two triples onto each other: (Q2+, S3-, S4+) <-> (Q3+, S2-, S4+). So "(R) follows
+  from either triple" is φ-invariant.
+  - [cert] `annals_79.py` applies mren on mirror circles: 366/366 there, both triples touching, (R) holds.
+  - The symbolic T5-pattern test uses v(C2,C4), v(C4,C3) and v(C3,C2), and leaves the child/parent flips free. So
+    it does not see v23, and the mixed-flip finding is the same in both orientations.
+- **5.5 / L+ (R14's version, independent of 7.9).** It uses only T1 for Q1 (T~1^+ is a disc) and the two triple
+  points (Q2+, S3-, S4+), (Q3+, S2-, S4+), which φ swaps. The overlap-face path
+  (S3- ∩ Q2+) ∪ V(L+) ∪ (Q3+ ∩ S2-) maps to itself under φ, with its two end pieces exchanged. So it is label-free
+  up to φ.
+- **5.4 (the T1(C0)-based proof).** It is still valid *after* 6.1, for T6's own use (R14: that use is fine), and is
+  label-free: T0, T1^±, T_j^± for j = 2, 3, in which φ just permutes j.
+- **Conclusion.** No step of 7.9 / (R) / L+ / the overlap faces depends on the orientation, except through φ's
+  renaming. In σ labels, item 6 is [proved] to the same extent as in Annals labels: modulo (R), which is [cert] in
+  both orientations.
+- Still open in both orientations: (R)'s six-tangency-order tie.
 
 **R14's PASS-WITH-FIX items, done.**
 - P3 (11.7): `annals_77graph.py` now checks the lift. (S) simplicial: no loops, 18 distinct edge orbits. (C)
