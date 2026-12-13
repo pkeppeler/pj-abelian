@@ -4,6 +4,45 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:08Z (L24 4e06acc, L21 dff634d, L27 48cb3d4, L26 a160cf9, L31 a9711d7, L29 de4b58b, P1 aa15614): (N1) reduced to (P) + base; (P) reduced to (T7) inside Lemma 7.3's induction
+
+- **L24 (4e06acc), LAP 10.4, Theorem 10.3: (P) + base (B) => (FS) => (N1).** (W2) is used only at level 0.
+  - New: Lemma 10.4, Diamond continuation [z3, all k, dcz3.py; clean rerun identical].
+    - The two-square boundary vertices of T_k are its tips and its poles.
+    - At a pole a single diamond owns both squares, and the pole descends to a same-sign c = 4 Ford split.
+  - Checks:
+    - (P)(i) gives (NG-a) via L21's one-piece lemma.
+    - String steps are exactly the "entered" interface transitions.
+    - Centres are not in Omega's base. Every centre A is Ford and splits same-sign (to 300; 216/216 at 600).
+  - Base (B):
+    - A generic: k is unique;
+    - A Ford: x is a same-sign seam end;
+    - A Diamond: x is not a tip.
+- **L21 (dff634d), JC.md 2.25.** Omega(C) is not intrinsic to T_C's own tiling. Characterisation [cert 496/496]:
+  x is the common vertex of a Lemma 7.3 T4/T5 touching triple (256 T4, 240 T5), matching L23 REPORT 11.5.
+  - So (P) is an extra clause of Lemma 7.3's own induction:
+    - (T7): at a touching-triple vertex, the member owning two squares has both inside one parent-string tile U;
+    - in U's frame, x is again a triple vertex, or a same-sign Ford end, or a Diamond one-owner point.
+  - [cert: 496 base, 32 generic, 408 Ford, 56 Diamond steps to 300.]
+  - L21 owns (T7), and L23 is asked whether it slots into its T6 induction.
+- **L27 (48cb3d4).** (W2_D): x is a non-split tip (pole) of the first Diamond piece, 200/200 [cert 300; clean
+  rerun identical]. This is not forced by two-tileness; it is the Diamond case of (T7). L27 stops this work and
+  takes the 1-i slope step, the common point of both (U') proofs.
+- **L26 (a160cf9).** The DF.md status block now names the open inputs as (N1) and JC. (P) certificate prep:
+  f1_omega to 600 gives 1832 base cases, closure 368/368 generic, 1256/1256 Ford, 208 Diamond; the 1500 run is
+  going. Base (B) and centres are added to the certificate.
+- **L31 (81b23f7, a9711d7).** c is set canonically by the tangent P1 sub-patch that has a zero saddle with P0's
+  tangent cell, in all 1298 widths. Sub-patch multiplicity does not matter for c. Exact conversion to L29's
+  convention given.
+- **L29 (de4b58b).** W = 4800 true-patch records (563 patches, 78.4% of quarter cells owned, each checked
+  exactly). Plan: an "R-generated versions" mode, using L31's (R1')/(R2') as a candidate generator with minimality
+  choosing the branch. This could remove the K-growth problem.
+- **Net open content on the 10.3 path:**
+  - (T7) inside the Lemma 7.3 induction, with its base, including centres;
+  - (EF) step 4 (partners), pending L21's answer;
+  - the 1-i slope step;
+  - cited T6, being re-proved by L23 with 6.1*.
+
 ## 2026-12-13 20:05Z (orchestrator rerun; L25 44db0ce, L27 8b389dd, L29 4d3d645): L29 W = 600 reproduced; (U') converges on one step; (P) split
 
 - **L29 exact W = 600 reproduced by the orchestrator** from a clean `git archive`.
