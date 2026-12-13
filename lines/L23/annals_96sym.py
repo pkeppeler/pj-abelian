@@ -18,7 +18,7 @@ The pairs: every pair (T_i^+-, R_s^t) drawn adjacent in Annals Fig. f.righttile 
 adjacency = >= 2 shared vertices; the layout equals the real one for every in-scope circle to c <= 1500,
 annals_fig.py). Also reported: the T-T pairs (Lemma 9.10's list).
 A pair is "proved" if one relation holds as an identity in the basis (i.e. for all values of v21, v32, a21, a32).
-Usage: python3 annals_96sym.py path/to/tile4.tikz
+Usage: python3 annals_96sym.py [path/to/tile4.tikz | fig_tile4_adjacency.txt]   (default: the committed derived file)
 """
 import sys
 from fractions import Fraction as Fr
@@ -90,9 +90,12 @@ def relations(x, y):
     return out
 
 def main():
-    ft = A7.fig_graph(sys.argv[1])
-    names = sorted(ft); Vs = {n: verts_of(ft[n]) for n in names}
-    E = [(x, y) for i_, x in enumerate(names) for y in names[i_ + 1:] if len(Vs[x] & Vs[y]) >= 2]
+    if len(sys.argv) > 1 and sys.argv[1].endswith(".tikz"):
+        ft = A7.fig_graph(sys.argv[1])
+        names = sorted(ft); Vs = {n: verts_of(ft[n]) for n in names}
+        E = [(x, y) for i_, x in enumerate(names) for y in names[i_ + 1:] if len(Vs[x] & Vs[y]) >= 2]
+    else:
+        names, E, _ = A7.fig_from_txt(sys.argv[1] if len(sys.argv) > 1 else A7.FIG_TXT)
     tr = [(x, y) for (x, y) in E if {x[0], y[0]} == {"T", "R"}]
     tt = [(x, y) for (x, y) in E if x[0] == y[0] == "T"]
     bad = 0
