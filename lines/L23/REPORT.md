@@ -1148,6 +1148,51 @@ of Def. 9.1):
   - Row 15 as a whole still depends on Lemma 9.6 (sec. 10.10): the 208 unit-unit edge pairs at circles with two unit
     parents. R14's review predates that finding.
 
+### 10.12 M15: Lemma 9.6 at Diamond circles, for all k [proved] (`annals_96diamond.py 1500`, log `annals_96diamond_1500.log`)
+This closes the Diamond part of the gap in sec. 10.10.
+
+Setting: the Diamond circles are two chains D_k^{+-}, c = 2k(k+1), k >= 2, each D_{k+1} the child of D_k's quadruple
+that keeps both unit parents.
+
+Steps:
+- **AFF [proved].** q.v and q.a are affine in k. The affine formula is invariant under the forest step (v21 -> v21 - i v32,
+  v13 -> v13 + i v32, and the same for a), symbolically in k. With the k = 2 data this holds for every k by
+  induction.
+- **PAT [by construction, checked].** Every 9.6 pair at D_k has a k-independent label pattern, and its relative data
+  X(k) = (2 Δcent, Δslope) is affine in k: Def. 9.3's placements are linear in v, a, and cent(T0) and sigma cancel.
+- **REL [proved].** 28 patterns per chain satisfy 9.6's conclusion at every k = 2..26.
+  - The conclusion is an equality of X(k) with one of <= 16 affine targets. 25 > 16, so some target matches at >= 2
+    values of k, hence identically.
+  - Relations used: S (20 patterns), L (4, Diamond-Diamond), and L* (4, unit-unit of the SAME unit circle).
+  - Same-circle unit L* pairs are compatible: the unit odometer is the restriction of Q(x) = x·A x/2 - (A_11 x_1 +
+    A_22 x_2)/2 (it takes the values 0, 0, 0, A_12 = Im z on s_0, the BASE identity). Then
+    h(x - lam) + (A lam).x = Q(x) + const.
+- **NOREL [proved].** Exactly 4 patterns per chain fail 9.6's conclusion. All are unit-unit pairs of the two DIFFERENT
+  unit circles, with constant offset and constant slope difference in k (edge contact). So their compatibility is
+  one finite computation, the same for every k, and it holds.
+- **SEP [proved, given SHAPE].** 76 patterns per chain never meet in range, and they never meet for any k > 26.
+  - SHAPE: the pieces are odd-L1 balls (units: radius 0; D_m: radius m about a vertex). This is checked to k = 26 and
+    holds for all k by the diamond identification of sec. 9.7.
+  - Meeting needs doubled-centre L1 distance <= 2(m1 + m2) + 4.
+  - Most patterns have an affine margin that is non-decreasing and > 4 beyond the range.
+  - 12 are borderline (margin 4) with an axis-aligned offset (|Δ| <= 1 on one axis, constant). Then the facing tips
+    are 3 or more apart, so the pieces don't meet.
+  - 4 have index projections separated by >= 2, the gap affine and non-decreasing.
+
+**Consequence.** At every Diamond circle, every Lemma 9.6 pair either satisfies the conclusion (L, L* of one circle,
+or S), or is one of the 4 unit-unit edge pairs, which are compatible. The two c = 4 Ford circles are explicit finite
+cases: their 8 edge pairs are compatible by the exact check in `annals_96fd.py`, which is a proof for those two
+circles. So the 208 edge failures of sec. 10.10 are all covered, for every k.
+
+**What remains of Lemma 9.6 for otileR (honest scope).**
+- Generic circles: the conclusion holds [cert to 1500]. The identities for the figure's pairs are proved (sec. 9.3);
+  completeness of the pair list rests on the T6 layout (Lemma 7.3, [cert] + proof-read).
+- Ford circles with c > 4: edge-contact pairs satisfy the conclusion [cert to 1500: 0 edge failures among 896 Ford
+  circles], and corner failures are harmless [proved, 10.10]. The Ford circles are a two-parameter family (Farey
+  data), not one affine chain, so the argument above does not apply directly. A proof would use the explicit Ford
+  tiles and odometers of sec. 4 (identified with Def. 9.3 symbolically, sec. 9.6).
+- Diamonds and c = 4: [proved] (this section).
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1195,6 +1240,7 @@ of Def. 9.1):
 | `annals_stringpair_c1.py K`, `annals_stringpair_c1_1500.log` | l.stringpair step of 9.8 for c_i = 1 with G1 strings: RS, IN, SP, ENDP, SUB, NB | 1500: 20 s |
 | `annals_96fd.py K`, `annals_96fd_1500.log` | Lemma 9.6 pairs by kind, conclusion, contact type, compatibility (L25's counterexample, independent code) | 1500: 1 min |
 | `annals_unitL.py`, `annals_unitL.log` | R14-5: unit-odometer left-lattice adjacency, BASEA, compatibility (sympy) | seconds |
+| `annals_96diamond.py K`, `annals_96diamond_1500.log` | Lemma 9.6 at Diamond circles for all k: AFF (sympy), PAT, REL, NOREL, SEP, SHAPE | 1500: 16 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
