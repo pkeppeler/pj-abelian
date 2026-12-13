@@ -1,0 +1,20 @@
+{"W": 600, "K": 200, "catalogue_hessians": 17, "patch_cells": 76406, "circle_hessians": 9, "circle_matched": 9, "common_orientations": [[[1, 0], [0, 1]], [[-1, 0], [0, -1]]], "cells_by_kind": {"band (2,0,0)": 11701, "circle": 17264, "unit circle (integer Hessian)": 47441}, "seconds": 0.0}
+circle rows: [{"A": ["2", "1/4", "-1/2"], "c0": 4, "transpose": false, "orient": [0, 1, 2, 3, 4, 5, 6, 7]}, {"A": ["7/4", "1/3", "-1/2"], "c0": 12, "transpose": false, "orient": [0, 1, 2, 3]}, {"A": ["1/4", "2", "-1/2"], "c0": 4, "transpose": true, "orient": [4, 5, 6, 7]}, {"A": ["5/4", "1", "-1/2"], "c0": 4, "transpose": false, "orient": [0, 1, 2, 3]}, {"A": ["4/3", "3/4", "-1/2"], "c0": 12, "transpose": false, "orient": [0, 1, 2, 3]}, {"A": ["2", "1/9", "-1/3"], "c0": 9, "transpose": false, "orient": [0, 3]}, {"A": ["1/4", "2", "-3/2"], "c0": 4, "transpose": true, "orient": [4, 5, 6, 7]}, {"A": ["10/9", "1", "-1/3"], "c0": 9, "transpose": false, "orient": [0, 1, 2, 3]}, {"A": ["14/11", "25/33", "-5/11"], "c0": 33, "transpose": false, "orient": [0, 3]}]
+{"A": ["2", "1", "0"], "cells": 25230, "curvature": 1, "kind": "unit circle (integer Hessian)"}
+{"A": ["2", "0", "0"], "cells": 11701, "kind": "band (2,0,0)"}
+{"A": ["2", "1", "-1"], "cells": 11012, "curvature": 1, "kind": "unit circle (integer Hessian)"}
+{"A": ["1", "2", "-1"], "cells": 4465, "curvature": 1, "kind": "unit circle (integer Hessian)"}
+{"A": ["1", "2", "0"], "cells": 2960, "curvature": 1, "kind": "unit circle (integer Hessian)"}
+{"A": ["2", "1", "-2"], "cells": 2444, "curvature": 1, "kind": "unit circle (integer Hessian)"}
+{"A": ["2", "1", "-3"], "cells": 667, "curvature": 1, "kind": "unit circle (integer Hessian)"}
+{"A": ["1", "2", "-2"], "cells": 663, "curvature": 1, "kind": "unit circle (integer Hessian)"}
+REFEREE:
+{"A": ["2", "1/4", "-1/2"], "c0": 4, "transpose": false, "residues_gen": 4, "fd_size": 4, "multiset": {"0": 1, "3": 3}, "forced_by_lattice": true, "window_3periods_ok": true, "mutants_rejected": "8/8", "null_shuffle_match_rate": 1.0}
+{"A": ["7/4", "1/3", "-1/2"], "c0": 12, "transpose": false, "residues_gen": 12, "fd_size": 12, "multiset": {"0": 2, "1": 2, "2": 1, "3": 7}, "forced_by_lattice": false, "window_3periods_ok": true, "mutants_rejected": "12/12", "null_shuffle_match_rate": 0.005}
+{"A": ["1/4", "2", "-1/2"], "c0": 4, "transpose": true, "residues_gen": 4, "fd_size": 4, "multiset": {"0": 1, "3": 3}, "forced_by_lattice": true, "window_3periods_ok": true, "mutants_rejected": "8/8", "null_shuffle_match_rate": 1.0}
+{"A": ["5/4", "1", "-1/2"], "c0": 4, "transpose": false, "residues_gen": 4, "fd_size": 4, "multiset": {"0": 1, "3": 3}, "forced_by_lattice": true, "window_3periods_ok": true, "mutants_rejected": "8/8", "null_shuffle_match_rate": 1.0}
+{"A": ["4/3", "3/4", "-1/2"], "c0": 12, "transpose": false, "residues_gen": 12, "fd_size": 12, "multiset": {"0": 2, "1": 2, "2": 1, "3": 7}, "forced_by_lattice": false, "window_3periods_ok": true, "mutants_rejected": "12/12", "null_shuffle_match_rate": 0.0}
+{"A": ["2", "1/9", "-1/3"], "c0": 9, "transpose": false, "residues_gen": 9, "fd_size": 9, "multiset": {"0": 2, "2": 2, "3": 5}, "forced_by_lattice": false, "window_3periods_ok": true, "mutants_rejected": "12/12", "null_shuffle_match_rate": 0.06}
+{"A": ["1/4", "2", "-3/2"], "c0": 4, "transpose": true, "residues_gen": 4, "fd_size": 4, "multiset": {"0": 1, "3": 3}, "forced_by_lattice": true, "window_3periods_ok": true, "mutants_rejected": "8/8", "null_shuffle_match_rate": 1.0}
+{"A": ["10/9", "1", "-1/3"], "c0": 9, "transpose": false, "residues_gen": 9, "fd_size": 9, "multiset": {"0": 2, "2": 2, "3": 5}, "forced_by_lattice": false, "window_3periods_ok": true, "mutants_rejected": "12/12", "null_shuffle_match_rate": 0.005}
+{"A": ["14/11", "25/33", "-5/11"], "c0": 33, "transpose": false, "residues_gen": 33, "fd_size": 33, "multiset": {"0": 6, "1": 4, "2": 6, "3": 17}, "forced_by_lattice": false, "window_3periods_ok": true, "mutants_rejected": "12/12", "null_shuffle_match_rate": 0.0}
