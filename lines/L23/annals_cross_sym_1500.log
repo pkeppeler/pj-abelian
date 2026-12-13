@@ -1,0 +1,8 @@
+symbolic:
+  ALPHA: (alpha, beta) per slot as stated  [proved]
+  MOVE: the two C_i-keeping children act by (alpha-beta, beta) and (alpha, beta-alpha)  [proved]
+  BASE: child of Q_i replacing P_k has (a, b) = (-e_{k+1}, e_{k+2}), consecutive edge directions  [proved]
+  CONE: t(p-r) = t(m1+m2)/D * a + t(l1+l2)/D * (-b); with t = sign D both coefficients > 0  [proved]
+numeric (c <= 1500):
+  numeric: {'instances': 9742, 'UNI': 9742, 'MOVEN': 9742}
+RESULT PASS
