@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:54Z (L23 9899660 = M56, merged 73f945d): P4 at mirror and one-unit-parent Q
+
+- REPORT 11.20 gives P4 at mirror Q and at one-unit-parent Q.
+- **Mirror Q:**
+  - P1 and P2 come by P1m/P2m and by R16's kappa.
+  - P3 comes via phi as a graph isomorphism.
+  - P4 rests on unique triple points (IH) and the distinctness of the rho's (6.1-EDGE).
+- **One unit parent (c3 = 1, c1 > c2 >= 4):**
+  - P1 and P2 are curvature-free.
+  - Claim 7.5's all-unit exception is vacuous: 0/12 face orbits and 0/18 triangles have all three members in circle 3 (annals_unit_vac.py; orchestrator rerun IDENTICAL).
+  - The IH for Q1/Q2 is generic one-unit, the Diamond base (11.15) or the Ford base (11.14/11.16).
+- **Claimed consequence:** canonical (R2) on the 2576 T5 and odd-s T4 rows is [proved] at every generic Q. Not yet refereed; R15 checks it with M55.
+- **Open (R2) items now:**
+  - the 3400 even-s T4 rows (L21 corner lemma);
+  - (EF-4), with a trace-free cert in place (L23 corner-block lemma).
+
 ## 2026-12-13 21:52Z (L23 196bb5e M54, 43b755d M55; L14 b2307e1; P1 b0964be; merged e3355c7)
 
 - **L14 33600x(3/2) PRE-REGISTRATION, logged before the run ends** (run started 21:50:40Z, ETA about 02:30Z; PREDICTIONS.md at b2307e1):
