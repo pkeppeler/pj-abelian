@@ -2171,6 +2171,16 @@ to 600]. L23 is used read-only at 8870f90.
 - "Every trace from a c4 > 0 Ford junction is a one-step odd-s T4 to a terminal" is **false as stated**. It holds for
   Y ∈ {U, F, D} (proved by P2 + Case I/II-D). For Y generic, traces have 2 to 4 steps and end in T5 with even s.
 
+**What may transfer to generic (R1-base) (for L27).**
+- (i) *Mechanism.* At a junction, the source triple is a T4/T5 instance (L23 P2 for the junction faces, with s odd).
+  The two-square member's side is decided by the instance's kind and rotation parity alone, as in (PAR): T4 with odd s,
+  or T5 with even s, puts x on the side facing the Q-direction that the rotation turns toward.
+- (ii) *Transfer.* Along (R2) the two-square member stays the same tile up to translation [cert 1,616], so x's
+  position relative to it is a trace invariant.
+- (iii) For generic C the analogue of "line-facing" would be "facing the direction of the joint set J_u". (PAR) is
+  only proved at Ford Q and at D_2. A generic-Q version would need the T4/T5 triple point's side as a function of
+  (kind, s), and that is where the 14.2 negatives say intrinsic data do not suffice.
+
 ### 14.8 Open lemma: metric tile shape (from 14.6)
 - **(OCT, open).** T_C ⊆ the octagon about cent(T_C) with L∞ radius ≤ κ∞√c and L1 radius ≤ κ1√c.
 - Data: L∞ radius / √c ∈ [0.539, 0.651] over the generic W-copies of 14.6. The exact octagon hull proves (EXCL) in
