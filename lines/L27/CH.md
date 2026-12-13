@@ -254,7 +254,8 @@ with 1 <= b1 <= b - 1 when b >= 2. The rules (0, ±b), (b, b1), (-b, b2) give it
 Both are affine in x1, so their second difference in x1 is 0.
 
 **Fact 4 (unit pieces of Ford tiles) [proved from sec. 4].** The unit (q = 1) odometer is
-g_{p,1} = x1(x1 - 1)/2 + p x1 x2, so every unit piece of a Ford tile has Hessian [[1, p'], [p', 0]], with H_11 = 1.
+g_{p,1} = x1(x1 - 1)/2 + p x1 x2, so every unit piece of a Ford tile has Hessian [[1, p'], [p', 0]], with H_11 = 1. This unit orientation, (A_U)_11 = 1 in the sec. 4 frame, is load-bearing here. Referee R13 flags it independently as
+R13-4. The r = 1 step below uses it and nothing else about units.
 
 *Proof of the lemma at (q1, 0)* (the top end (q2, q) is the same, with rows x2 = q, q - 1).
 - Let R ⊆ E1 own [q1 - 1, q1] × [0, 1], and R' ⊆ E3 own [q1, q1 + 1] × [0, 1], both of one circle C' with
@@ -274,6 +275,7 @@ opposite-sign ends to c = 150).
   two-subtile seam end. Results:
   - c <= 150: same-sign ends 180, no L\* pair at any of them.
   - c <= 400 (log `n0_ford_400.log`): 508 same-sign ends, no L* pair; 508 opposite-sign ends, an L* pair at 504.
+- `ch_check.py 600` (log `ch_check_600.log`): all 84,112 (configuration, exit) pairs to c = 600 PASS, N = 0 throughout.
 - `ch_check.py`: N = 0 at all 20,624 (configuration, exit) pairs to c = 300, of which 1,184 have a split Ford level
   above P1, always opposite-sign.
 
