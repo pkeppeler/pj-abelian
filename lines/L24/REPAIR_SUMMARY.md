@@ -32,7 +32,8 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
   q and k, from Lemmas 4.1/4.5 [LAP 8.5]. Transferred to the sec. 9-10 construction by orbit + equivariance + FD-ID
   [cited; cert] and the invariance of ε, dev under those maps [proved] (R13-1, LAP 8.5).
 - SG's one-owner clause at FD tiles: one exit (L26 SG1), Ford corners (R13 sec. 2.2), Diamond corners for all k >= 2
-  (polynomial identity per key, LAP 8.5; completeness of the key list [cert], stable from k = 11 to 300; diamondsg_300.log).
+  (polynomial identity per key, LAP 8.5; completeness of the key list machine-proved with z3 for all k, diamondz3.py;
+  unit-parent assignment proved once, LAP 8.5, used also by FD-SG's tips).
 - N <= 1 (at most one same-sign Ford split on a tower at x) [LAP 8.7].
 - The (LB) deduction from (JC) [LAP 8.8]. The counting closure [LAP 6.1; refereed R12].
 

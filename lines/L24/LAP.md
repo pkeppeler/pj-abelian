@@ -485,7 +485,7 @@ every cross with A generic has ε = 0 (c <= 150: 616; c <= 300: 2,440). SG's spl
 
 **So SE reduces to SG on generic tiles plus SE-cross at FD pieces** (and SG's one-owner clause at FD tiles; R13-5:
 one exit [proved, SG1], Ford corners [proved, R13 sec. 2.2], Diamond corners [proved given FD-ID; key-list
-completeness cert], sec. 8.5). Along A's tower, the deviation is carried
+completeness machine-proved], sec. 8.5). Along A's tower, the deviation is carried
 unchanged through every generic piece (by SG), and changes only at crosses of Ford/Diamond pieces, whose odometers are
 explicit (Annals sec. 4, Lemmas 4.1/4.5, with FD-ID).
 
@@ -566,7 +566,7 @@ squares with lower-left corners (k-1, k), (k-1, k-1), (-k, k), (-k, k-1) (as in 
 two-subtile seam ends on ∂T_k are the tips x = (k, k) and (-k, k), each between two unit pieces. Take x = (k, k),
 y = (k+1, k). The unit pieces' global extensions are integer quadratics with Hessian A_U, where A_U = [[1, b], [b, 0]]
 for both unit parents (1, 1, 0) and (1, 1, 2), so (A_U)_11 = 1. **This orientation of the unit parents is a
-load-bearing input** (R13-4): with (A_U)_11 ≠ 1 the computation gives ε = 1 - (A_U)_11 ≠ 0. Both pieces contain (k-1, k) and (k, k). So for each,
+load-bearing input** (R13-4; now proved, see the unit-parent lemma below): with (A_U)_11 ≠ 1 the computation gives ε = 1 - (A_U)_11 ≠ 0. Both pieces contain (k-1, k) and (k, k). So for each,
 G_U(y) = 2 g(k, k) - g(k-1, k) + 1 = k(k-1) - (k-1)(k-2)/2 + 1, using g = |x1|(|x1|-1)/2 - ⌊(x1 - x2)^2/4⌋ on T_k.
 And g(y) = g(0) + k(k+1)/2 = k(k+1)/2 (rule (k+1, k) from 0 ∈ T_k). So ε = k(k+1)/2 - (k-1)(k+2)/2 - 1 = 0. The tip
 (-k, k) is the same computation with the rule (-k-1, k): g(-k-1, k) = -k(k+1)/2 and G_U(y) = 2g(-k, k) - g(-k+1, k) + 1
@@ -622,7 +622,22 @@ global extensions G_S). The transfer has three steps.
 Therefore every ε and dev value computed in the sec. 4 normalisation holds at the corresponding point of every circle
 in the orbit. FD-SG and the Diamond-corner statement are [proved] given steps 1-2 ([cited] + [cert]).
 
-**SG's one-owner clause at Diamond corners [proved for all k >= 2, given steps 1-2; key-list completeness [cert]].**
+**Unit-parent lemma (used by FD-SG at the tips, R13-4, and by the corners below) [proved].**
+In the sec. 4 normalisation the four unit pieces of T_k are the squares with lower-left corners (k-1, k), (k-1, k-1),
+(-k, k) and (-k, k-1).
+- The mixed second difference of g_k on these squares is 1, 0, 0, 1, for every k >= 2. On each square the four
+  vertices have fixed signs of x1 and fixed values of x1 - x2, so the closed form is a polynomial in k there.
+  [machine-proved: `diamondz3.py`, P7, z3 over the integers, all k >= 2].
+- A unit piece's global extension is a transport of its parent's odometer: (1 + zr)(x1^2 - x1)/2 - zr(x2^2 - x2)/2
+  + zi x1 x2, with z = 0 for (1, 1) and z = i for (1, 1 + 2i). Its mixed second difference is β = zi, and it agrees
+  with g_k on the square.
+- So the parent is forced: (1, 1 + 2i) (β = 1) owns (k-1, k) and (-k, k-1), and (1, 1) (β = 0) owns the other two.
+- Both parents have (A_U)_11 = 1 + zr = 1. This is the input FD-SG's tip computation uses, so it is no longer a
+  separate assumption, given the orientation of the parent pair (1, 1), (1, 1 + 2i) in Lemma 4.5 (the sec. 4
+  definition of the Diamond family).
+
+**SG's one-owner clause at Diamond corners [proved for all k >= 2, given steps 1-2; machine-checked, no range
+check].**
 Setting:
 - C_k is a Diamond circle, k >= 2, with tile T_k.
 - x is a corner of T_k: exactly one square of T_k at x, so two exits.
@@ -630,16 +645,19 @@ Setting:
 
 Claim: G_S(y) = g_k(y) at both exits y.
 
-Proof. Work in the sec. 4 normalisation (`diamondsg.py`).
-- *Pieces.* The pieces of T_k are D_lo = T_{k-1}, D_hi = T_{k-1} + (0, 2) and four unit squares.
-  - G_S = f_S(· - t_S) + affine, where f_S is g_{k-1} for the diamonds and x1(x1-1)/2 + β x1 x2 for the units.
-  - For the units, β is 1 at (k-1, k) and (-k, k-1) and 0 at the other two. This is the mixed second difference of
-    g_k on the square, which fixes which unit parent sits where.
-  - The affine part is fitted on three points and checked on every point of S.
-  - The pieces cover T_k, and the only overlap is D_lo ∩ D_hi = T_{k-2} + (0, 2), the twin tile (T_1^+ ∩ T_1^-).
-    That overlap is interior, so every corner has exactly one owner.
-- *Evaluating g off the tile.* At points outside T_k (resp. T_{k-1} + t_S), g_k (resp. f_S) is evaluated by ONE
-  Lemma 4.5 translation rule from a point z of the tile.
+Proof. Work in the sec. 4 normalisation. The computations are in `diamondsg.py` (values) and `diamondz3.py`
+(z3 proofs in linear integer arithmetic, for all k).
+- *Pieces.* The pieces of T_k are D_lo = T_{k-1}, D_hi = T_{k-1} + (0, 2) and the four unit squares.
+  - The pieces cover T_k exactly. D_lo ∩ D_hi = T_{k-2} + (0, 2), the twin tile (T_1^+ ∩ T_1^-), and there are no
+    other overlaps [machine-proved for k >= 3: P1a-c].
+  - Every corner square has exactly one owner [machine-proved for k >= 3: P3].
+  - k = 2 is one finite computation, done exactly by `diamondsg.py`.
+- *Global extensions.*
+  - G_{D_lo} = g_{k-1}, because the closed form of Lemma 4.5 does not depend on k.
+  - G_{D_hi}(x) = g_{k-1}(x - (0, 2)) + x1 - x2 + 1, because ⌊(d + 2)^2/4⌋ = ⌊d^2/4⌋ + d + 1 for d = x1 - x2.
+  - The units are as in the unit-parent lemma, with affine part fitted on the square.
+- *Evaluating g off the tile.* At points outside T_k, g_k is evaluated by ONE Lemma 4.5 translation rule from a point
+  z of the tile, and likewise f_S off T_{k-1} + t_S [machine-proved: P2, P2'].
 - *Keys.* Each check gets a key:
   - the owner;
   - the signs of x1 and x2 - k, and r = |x1| + |x2 - k| - k;
@@ -647,20 +665,33 @@ Proof. Work in the sec. 4 normalisation (`diamondsg.py`).
   - the exit direction;
   - x1 mod 2 and k mod 2;
   - for both evaluations: the rule index, the sign of z1, and the parity of z1 - z2.
-- *Each key is a polynomial identity.* Within a key, x, y and every evaluation point z are affine in (x1, k). The
-  closed form |z1|(|z1|-1)/2 - ⌊(z1 - z2)^2/4⌋ has a fixed sign and parity, so it is a polynomial. The rule terms
-  a(k)·z + b(k) have degree <= 2. So dev = G_S(y) - g_k(y) is a polynomial of total degree <= 2 in (x1, k). On the
-  parity sublattice x1 = 2m + e1, k = 2n + e2 it is a degree <= 2 polynomial in (m, n).
-  - 2-D keys: dev vanishes on a 3x3 grid of (m, n), so it vanishes identically.
-  - 1-D keys (x1 affine in k, checked): dev vanishes at 3 values of n, so it vanishes identically.
-- *Result* (`diamondsg.py 80`, log `diamondsg_80.log`):
-  - 25,912 checks, dev = 0 in every one;
-  - 280 keys: 32 two-dimensional and 248 one-dimensional;
-  - 120 of the keys occur only at k <= 7 (small-k special positions, each checked directly);
-  - every other key has its interpolation grid.
-- *What is not proved.* That no new key appears for k > KMAX. The last new key appears at k = 11, and none appear
-  through k = 300 (`diamondsg_300.log`: 361,192 checks, all dev 0, the same 280 keys). This is the only [cert]
-  step.
+- *Each key is a polynomial identity.*
+  - Within a key, x2 = k ± (r + k - |x1|) with the signs fixed, so x, y and every evaluation point z are affine in
+    (x1, k).
+  - The closed form |z1|(|z1|-1)/2 - ⌊(z1 - z2)^2/4⌋ then has a fixed sign and parity, so it is a polynomial.
+  - The rule terms a(k)·z + b(k) have degree <= 2.
+  - For a diamond owner the affine terms are the constants above, so dev = G_S(y) - g_k(y) has total degree <= 2 in
+    (x1, k).
+  - For a unit owner, the fitted slope is a difference of g_k values (degree <= 2 in k), multiplied by y, so dev has
+    degree <= 3.
+  - On the parity sublattice x1 = 2m + e1, k = 2n + e2, a polynomial of degree d in (x1, k) is a polynomial of
+    degree d in (m, n).
+- *Vanishing.*
+  - 2-D keys: all 32 are diamond-owned, and dev = 0 on a 3x3 grid of (m, n) (`diamondsg.py`, exact). So dev ≡ 0.
+  - 1-D keys: x1 = αk + β at every occurrence, for all k [machine-proved: P6], and dev = 0 at >= 4 values of n. So
+    dev ≡ 0.
+  - Early keys (120, seen only at k <= 7): they occur at no k >= 8 [machine-proved: P5], and every occurrence was
+    computed exactly.
+- *Completeness of the key list [machine-proved: P4].* For every k >= 2, every (corner, exit) pair, and every owner,
+  the key is one of the 280 keys found in the data to k = 40. z3 returns unsat for "some corner of some T_k has a key
+  outside the list", 24 owner/exit queries (`diamondz3.py 40`, log `diamondz3_40.log`: 292 obligations, all unsat).
+- *Non-vacuity* (`diamondz3_mut.py 40`, log `diamondz3_mut_40.log`):
+  - z3 realises every non-early key at some k >= 41, beyond the data, so the encoding reproduces `diamondsg.py`'s
+    keys;
+  - it realises every early key at some k <= 7;
+  - a wrong β (0 at (k-1, k)) is refuted.
+- *Data* (`diamondsg.py 80` and `300`): 25,912 and 361,192 checks, all dev = 0. These are corroboration, not part of
+  the proof.
 ∎
 
 The Diamond unit corners (±k, k ± 1) are among these checks: they are 1-D keys owned by a unit piece.
@@ -684,8 +715,8 @@ data. It is not proved; it is the next target.
 FD-SG is proved for all q and k, given FD-ID and the sec. 5 symmetry reduction (R13-1).
 **Hypotheses also needed (R13-5): SG's one-owner clause at FD tiles.** Its one-exit case is [proved] (L26 SG1, from
 W); Ford corners (two exits) are [proved] (R13 sec. 2.2); Diamond corners are [proved] for all k >= 2 given FD-ID
-and the transfer above, with completeness of the key list [cert] (`diamondsg.py`, this section; also `sginherit.py`,
-FD one-owner rows, deviation 0).
+and the transfer above, key-list completeness machine-proved (`diamondsg.py`, `diamondz3.py`, this section; also
+`sginherit.py`, FD one-owner rows, deviation 0).
 
 **|D| <= 1 at uncovered edges is no longer needed.** Its only use was the corollary of (J) in sec. 6.2, which gives (LB)
 at junctions. SE-i gives (LB) there directly: at a k = 3 point, A = the two-square subtile and B, C the one-square

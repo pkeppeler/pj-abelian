@@ -157,3 +157,9 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
 - junit_tc_600.log committed: (JC) at all 3,360 junction and 108 centre (x, y).
 - thickweb_1500 and thick_1500 were OOM-killed again; both queued to rerun alone (runall4.sh, runall5.sh).
 - diamondsg_300.log: 361,192 checks, dev 0, same 280 keys, last new key k = 11.
+- Completeness made [machine-proved] (orchestrator: no range check alone): diamondz3.py encodes diamondsg's key in z3 LIA
+  for symbolic k and proves P1 (pieces/twin overlap, k >= 3), P2/P2' (single-rule evaluation), P3 (one owner), P4 (every
+  key in the 280-key list, all k >= 2), P5 (early keys absent for k >= 8), P6 (1-D keys: x1 affine in k), P7 (unit
+  mixed differences = beta; the unit-parent lemma, also discharging R13-4). Degree correction: unit-owned keys have dev
+  of degree <= 3 (fitted slope depends on k), so 1-D keys use >= 4 values; 2-D keys are all diamond-owned (degree 2).
+  Non-vacuity: diamondz3_mut.py (every key realised by the encoding, beyond the data for non-early keys).
