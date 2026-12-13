@@ -1,0 +1,8 @@
+chain.py: 1228 circles with 1 < c <= 600; clusters 116972; sizes {1: 101026, 2: 8284, 3: 2978, 4: 1332, 5: 722, 6: 408, 7: 250, 8: 184, 9: 134, 10: 84, 11: 58, 12: 52, 13: 46, 14: 40, 15: 34, 16: 28, 17: 24, 18: 20, 19: 16, 20: 12, 21: 8, 22: 4}
+  chain:+v13:overlap: 302
+  chain:+v21:overlap: 371
+  chain:+v32:overlap: 8634
+  chain:-v13:overlap: 236
+  chain:-v21:overlap: 167
+  chain:-v32:overlap: 5008
+RESULT: PASS
