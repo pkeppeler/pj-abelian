@@ -69,7 +69,7 @@ The Jacobi kernel (`--kernel lsys` or no flag) gives the same cell values in 106
 
 | key | value |
 |---|---|
-| iterations | 225527416 |
+| iterations | 10686 (emit uses the Jacobi kernel) |
 | solved_wrong_cells | 0 |
 | c_last_nonband_row_Y | 409 |
 | versions_in_system | 1601 |
@@ -78,4 +78,5 @@ The Jacobi kernel (`--kernel lsys` or no flag) gives the same cell values in 106
 | cells_free_only | 78134 |
 | spot_checked_cells | 56866 |
 
-It rewrites data/w600_pieces.json with content identical to the committed file.
+It rewrites data/w600_pieces.json, which should match the committed file; diff it to check. emit.py was not part of
+the clean-copy run.
