@@ -13,9 +13,11 @@ At every terminal face (Ford or Diamond centre Q, U Ford with a same-sign split;
   LAT      C(P_i) = C(S_i) =: C and r_i e_i in Lambda_C (span of C's v_i0; Z^2 for a unit);
   SLOPE    slope(P_i) - slope(S_i) = A_C (r_i e_i).
 --mut: non-vacuity mutant, a_0k = +i a_k0 for the R tiles; must FAIL (log annals_ef4_slope2_mut_600.log).
-Usage: python3 annals_ef4_slope2.py K [--mut]"""
+--mutA: non-vacuity mutant, A_C perturbed in SLOPE; must FAIL in T4 and T5 (log annals_ef4_slope2_mutA_600.log).
+Usage: python3 annals_ef4_slope2.py K [--mut | --mutA]"""
 import sys, itertools
 MUT = '--mut' in sys.argv     # non-vacuity: wrong twin rule a_0k = +i a_k0 (expected FAIL)
+MUTA = '--mutA' in sys.argv   # non-vacuity: perturbed A_C (off-diagonal + 1) in SLOPE (expected FAIL, T4 included)
 K = int(sys.argv[1]); sys.argv = ['x', '--unit']
 from fractions import Fraction as Fr
 from collections import Counter
@@ -122,7 +124,8 @@ for q in quads.values():
             hit = [c for c in [(META[owner][0], T[owner], slope[owner])] + kids(owner) if c[1] == target]
             if not hit: st["partner MISSING (!)"] += 1; bad.append((q.C, face)); continue
             Cp, _, sP = hit[0]; re_ = (r * e[0], r * e[1])
-            lat = Cp == C and inL(C, re_); slo = sub(sP, sS) == Av(AC(C), re_)
+            AA = AC(C); AA = (AA[0], AA[1] + 1, AA[2]) if MUTA else AA
+            lat = Cp == C and inL(C, re_); slo = sub(sP, sS) == Av(AA, re_)
             st["%s %s: LAT %s, SLOPE %s" % (cls, kind, "PASS" if lat else "FAIL (!)", "PASS" if slo else "FAIL (!)")] += 1
 for k, v in sorted(st.items()): print("#", k, v)
 fails = sum(v for k, v in st.items() if "(!)" in k)

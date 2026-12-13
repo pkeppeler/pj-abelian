@@ -1,0 +1,9 @@
+# Diamond Q T4: (S-inst) twin-rule member slopes PASS 104
+# Diamond Q T4: LAT PASS, SLOPE FAIL (!) 128
+# Diamond Q T5: (S-inst) twin-rule member slopes PASS 8
+# Diamond Q T5: LAT PASS, SLOPE FAIL (!) 16
+# Ford Q T4: (S-inst) twin-rule member slopes PASS 2976
+# Ford Q T4: LAT PASS, SLOPE FAIL (!) 3392
+# Ford Q T5: (S-inst) twin-rule member slopes PASS 216
+# Ford Q T5: LAT PASS, SLOPE FAIL (!) 432
+# RESULT FAIL (3968)

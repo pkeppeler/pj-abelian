@@ -1,0 +1,23 @@
+# ROOT4 centres: [(4, (1, 4)), (4, (7, 4))]
+  Q (4, (1, 4)) s 0 T5 (1, (1, 2)) (1, (1, 0)): x = (0, 0), ['partner = owner (unit) itself', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 1 T4 (1, (1, 0)): x = (0, 2), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 1 T4 (1, (1, 2)): x = (1, 0), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 2 T5 (1, (1, 2)) (1, (1, 0)): x = (0, 2), ['partner = owner (unit) itself', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 3 T4 (1, (1, 0)): x = (0, 0), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 3 T4 (1, (1, 2)): x = (-1, 2), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 0 T5 (1, (1, 0)) (1, (1, 2)): x = (0, 0), ['partner = owner (unit) itself', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 1 T4 (1, (1, 0)): x = (0, -1), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 1 T4 (1, (1, 2)): x = (2, 0), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 2 T5 (1, (1, 0)) (1, (1, 2)): x = (2, 0), ['partner = owner (unit) itself', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 3 T4 (1, (1, 0)): x = (2, 1), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 3 T4 (1, (1, 2)): x = (0, 0), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+# Q (4, (1, 4)), U Ford same-sign split: ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 4
+# Q (4, (1, 4)), U Ford same-sign split: ['partner = owner (unit) itself', 'partner = owner (unit) itself'] 2
+# Q (4, (7, 4)), U Ford same-sign split: ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 4
+# Q (4, (7, 4)), U Ford same-sign split: ['partner = owner (unit) itself', 'partner = owner (unit) itself'] 2
+# U Ford, opposite-sign split 12
+# U is a Q copy 24
+# root quadruple (two units and a line) 2
+# skip: not a single common vertex (0) 8
+# slope given (S-inst): LAT PASS, SLOPE PASS 24
+# RESULT PASS
