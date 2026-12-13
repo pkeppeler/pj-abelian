@@ -25,7 +25,7 @@ Hessian. Required: a match for every circle (non-vacuity: counts per class print
 Hessian 0 and integer gradient for the base frames (left-line Ford, the Annals Diamond chain D_k); and the Hessian
 must equal A_C - S A* S^T (A* of the sec. 4 circle), which is the A-transport of part A made numeric.
 M78 (R27 referee_28 FIX 7): each candidate frame must also pass
-  (P) the subodometer clause: C's Def. 9.3 pieces (circle size, squares) = the images of the sec. 4 pieces of C*
+  (P) the subodometer clause: C's Def. 9.3 pieces (CIRCLE, squares; M80, R27 NIT 5) = the images of the sec. 4 pieces of C*
       (Ford: the blocks E1..E4 of Lemma 4.1; Diamond: the two T_{k-1} copies and the four unit squares of Lemma 4.5,
       with the union lemma asserted);
   (L) the label clause: C's labelled pieces (circle, sign +-, squares; the stored slot index is not compared) = the transported labelled pieces of C*'s own
@@ -36,9 +36,10 @@ Mutants (each must give RESULT FAIL):
   --mutant   one value of every g* + 1;
   --mutH0    rho frames with H = 0 (an affine-only FD-ID);
   --mutrefl  a reflection in place of the rotation;
+  --mutunits swap the two unit circles in the sec. 4 piece list (M80, R27 NIT 5; fails on clause P);
   --mutsign  R forced to the other sign (base frame: 180 degrees; rho: +90, the rotation the labels reject); values
              and pieces still pass, so the failure is the label clause's.
-Usage: python3 annals_fdid.py K [--mutant | --mutH0 | --mutrefl | --mutsign]"""
+Usage: python3 annals_fdid.py K [--mutant | --mutH0 | --mutrefl | --mutunits | --mutsign]"""
 import sys
 from fractions import Fraction as Fr
 from collections import Counter
@@ -150,18 +151,27 @@ def numeric(K):
     def rho_circ(Cc):
         c_, (u1, u2) = Cc
         return (c_, (2 * c_ - u1, 2 * c_ - u2))
+    MUT_UNITS = "--mutunits" in sys.argv
+    def ucirc(Cc):
+        """--mutunits: swap the two unit circles in the sec. 4 piece list (must FAIL on clause P)"""
+        if MUT_UNITS and Cc[0] == 1: return (1, (1, 2)) if Cc == (1, (1, 0)) else (1, (1, 0)) if Cc == (1, (1, 2)) else Cc
+        return Cc
     def sec4_pieces(Cs, g):
         """the sec. 4 pieces of a base circle, as (size, frozenset of squares) in g's coordinates (FIX 7 (a))"""
         c_, (u1, u2) = Cs; r_ = int(round(c_ ** 0.5))
         if r_ * r_ == c_ and u1 == 1:
             (p1, q1), (p2, q2) = FD.ford_parents(u2 // (2 * r_), r_)
             blk = lambda x0, y0, n: frozenset((x0 + i, y0 + j) for i in range(n) for j in range(n))
-            return [(q1 * q1, blk(0, 0, q1)), (q1 * q1, blk(q2, q2, q1)), (q2 * q2, blk(q1, 0, q2)), (q2 * q2, blk(0, q1, q2))]
+            # M80 (R27 NIT 5): pieces keyed by CIRCLE: the Farey parents (q_i^2, 1 + 2 p_i q_i i)
+            C1 = ucirc((q1 * q1, (1, 2 * p1 * q1))); C2 = ucirc((q2 * q2, (1, 2 * p2 * q2)))
+            return [(C1, blk(0, 0, q1)), (C1, blk(q2, q2, q1)), (C2, blk(q1, 0, q2)), (C2, blk(0, q1, q2))]
         k = [k for k in range(1, 400) if 2 * k * (k + 1) == c_][0]
         ball = lambda m, cy: frozenset((x0, y0) for x0 in range(-m - 1, m + 1) for y0 in range(cy - m - 1, cy + m + 1)
                                        if abs(2 * x0 + 1) + abs(2 * y0 + 1 - 2 * cy) <= 2 * m)
-        cm = 2 * (k - 1) * k
-        pcs = [(cm, ball(k - 1, k - 1)), (cm, ball(k - 1, k + 1))] + [(1, frozenset([u])) for u in ((k - 1, k), (-k, k - 1), (k - 1, k - 1), (-k, k))]
+        Dm = (2 * (k - 1) * k, (2 * (k - 1) ** 2 - 1, 2 * (k - 1) * k))          # D_{k-1} (the c = 4 Ford circle at k = 2)
+        U12, U10 = ucirc((1, (1, 2))), ucirc((1, (1, 0)))                      # Lemma 4.5 / REPORT 9.6: a - b odd -> (1, 1+2i)
+        pcs = [(Dm, ball(k - 1, k - 1)), (Dm, ball(k - 1, k + 1)), (U12, frozenset([(k - 1, k)])), (U12, frozenset([(-k, k - 1)])),
+               (U10, frozenset([(k - 1, k - 1)])), (U10, frozenset([(-k, k)]))]
         allsq = set().union(*[p_[1] for p_ in pcs])
         assert allsq == set(ball(k, k)) and sum(len(p_[1]) for p_ in pcs) == len(ball(k, k)) + len(pcs[0][1] & pcs[1][1]), ("Diamond union lemma", k)
         return pcs
@@ -207,8 +217,9 @@ def numeric(K):
             integ = (gx.denominator == 1 and gy.denominator == 1) if Hwant == (0, 0, 0) else True
             okV = (Hxx, Hxy, Hyy) == Hwant and tie and integ
             # (P) subodometer clause: C's pieces (size, squares) = images of the sec. 4 pieces of C*
-            mine = Counter((pc[0][0], pc[2]) for pc in c_pieces(q))          # multisets (no str-sorting of sets)
-            img = Counter((sz, frozenset(mapsq(t_) for t_ in sq_)) for sz, sq_ in sec4_pieces(Cs, base_g))
+            mine = Counter((pc[0], pc[2]) for pc in c_pieces(q))              # multisets, keyed by CIRCLE (M80)
+            cmap = (lambda cc: cc) if Cs == C else rho_circ
+            img = Counter((cmap(cc), frozenset(mapsq(t_) for t_ in sq_)) for cc, sq_ in sec4_pieces(Cs, base_g))
             okP = mine == img
             # (L) label clause: C's labelled pieces = transported labelled pieces of C*'s own build
             #     (base frame: C* = C, a self-comparison: vacuous at R = id, live against a wrong R)
