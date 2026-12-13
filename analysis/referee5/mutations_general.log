@@ -1,0 +1,38 @@
+controls (true peaks): expect PASS
+  [ok ] peak (12, Fraction(7, 12), Fraction(1, 1)): PASS -- peak: |L| = 12, topplings 3, Lap in [-2, 1], web cells 325 (max size 5): (a1) and (a2) certified
+  [ok ] peak (28, Fraction(1, 4), Fraction(5, 7)): PASS -- peak: |L| = 28, topplings 9, Lap in [-2, 1], web cells 3511 (max size 15): (a1) and (a2) certified
+  [ok ] peak (33, Fraction(17, 33), Fraction(10, 11)): PASS -- peak: |L| = 33, topplings 31, Lap in [-2, 1], web cells 1834 (max size 18): (a1) and (a2) certified
+  [ok ] peak (52, Fraction(7, 52), Fraction(7, 13)): PASS -- peak: |L| = 52, topplings 21, Lap in [-2, 1], web cells 3973 (max size 33): (a1) and (a2) certified
+  [ok ] peak (9, Fraction(1, 9), Fraction(2, 3)): PASS -- peak: |L| = 9, topplings 0, Lap in [-2, 1], web cells 387 (max size 4): (a1) and (a2) certified
+  [ok ] peak (25, Fraction(1, 25), Fraction(4, 5)): PASS -- peak: |L| = 25, topplings 0, Lap in [-2, 1], web cells 820 (max size 10): (a1) and (a2) certified
+M1: same centre, radius halved (A < A_C, not maximal): expect FAIL
+  [ok ] half (12, Fraction(7, 12), Fraction(1, 1)): FAIL -- half: periodic web not connected in the window
+  [ok ] half (28, Fraction(1, 4), Fraction(5, 7)): FAIL -- half: periodic web not connected in the window
+  [ok ] half (33, Fraction(17, 33), Fraction(10, 11)): FAIL -- half: periodic web not connected in the window
+  [ok ] half (52, Fraction(7, 52), Fraction(7, 13)): FAIL -- half: periodic web not connected in the window
+  [ok ] half (9, Fraction(1, 9), Fraction(2, 3)): FAIL -- half: periodic web not connected in the window
+  [ok ] half (25, Fraction(1, 25), Fraction(4, 5)): FAIL -- half: periodic web not connected in the window
+M2: Laplacian check disabled is NOT a mutation we test: a matrix above a peak (radius x 3/2) makes the
+    least-action search run until its iteration budget, so a FAIL there would be a budget artefact. Instead:
+M2': same centre, radius x 3/4 (A < A_C strictly): expect FAIL
+  [ok ] x0.75 (12, Fraction(7, 12), Fraction(1, 1)): FAIL -- x0.75: periodic web not connected in the window
+  [ok ] x0.75 (28, Fraction(1, 4), Fraction(5, 7)): FAIL -- x0.75: periodic web not connected in the window
+  [ok ] x0.75 (33, Fraction(17, 33), Fraction(10, 11)): FAIL -- x0.75: periodic web not connected in the window
+  [ok ] x0.75 (52, Fraction(7, 52), Fraction(7, 13)): FAIL -- x0.75: periodic web not connected in the window
+  [ok ] x0.75 (9, Fraction(1, 9), Fraction(2, 3)): FAIL -- x0.75: periodic web not connected in the window
+  [ok ] x0.75 (25, Fraction(1, 25), Fraction(4, 5)): FAIL -- x0.75: periodic web not connected in the window
+M3: burning test with Lap lowered by 1 at every cell point with Lap = 0: expect FAIL
+  [ok ] m3 (12, Fraction(7, 12), Fraction(1, 1)): FAIL -- m3: rigidity fails in a cell of size 5
+  [ok ] m3 (28, Fraction(1, 4), Fraction(5, 7)): FAIL -- m3: rigidity fails in a cell of size 15
+  [ok ] m3 (33, Fraction(17, 33), Fraction(10, 11)): FAIL -- m3: rigidity fails in a cell of size 18
+  [ok ] m3 (52, Fraction(7, 52), Fraction(7, 13)): FAIL -- m3: rigidity fails in a cell of size 33
+  [ok ] m3 (9, Fraction(1, 9), Fraction(2, 3)): FAIL -- m3: rigidity fails in a cell of size 4
+  [ok ] m3 (25, Fraction(1, 25), Fraction(4, 5)): FAIL -- m3: rigidity fails in a cell of size 10
+M4: web = all of {Lap = 1} classes removed except those of one point (W too small): expect FAIL
+  [ok ] m4 (12, Fraction(7, 12), Fraction(1, 1)): FAIL -- m4: periodic web not connected in the window
+  [ok ] m4 (28, Fraction(1, 4), Fraction(5, 7)): FAIL -- m4: periodic web not connected in the window
+  [ok ] m4 (33, Fraction(17, 33), Fraction(10, 11)): FAIL -- m4: periodic web not connected in the window
+  [ok ] m4 (52, Fraction(7, 52), Fraction(7, 13)): FAIL -- m4: periodic web not connected in the window
+  [ok ] m4 (9, Fraction(1, 9), Fraction(2, 3)): FAIL -- m4: periodic web not connected in the window
+  [ok ] m4 (25, Fraction(1, 25), Fraction(4, 5)): FAIL -- m4: periodic web not connected in the window
+RESULT: PASS
