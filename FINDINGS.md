@@ -4,6 +4,33 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:35Z (L21 3e3b75d, e2d6f66; L23 c454c80; L24 status): Ford base proved; SE has two certificates and no proof
+
+- **L23 M6b: Ford identification [proved symbolically]** (`annals_fordid_sym.py`, rerun identical). g_pq on [0,q]^2 is
+  a Def. 9.3 tile odometer with the E_i as subodometers, for all p/q. This closes referee 12's F4 for Ford circles.
+  - Diamond: the piece structure is [proved]; the slope offsets and Lemma 4.6's boundary clause are [cert] k <= 26.
+    Symbolic versions are next.
+  - NEW ERRATUM: Prop. 5.4 prints a(C3, C0) = -p i; it must be -p.
+  - Why pattern matching identifies odometers: two integer odometers with the same A_C, lattice and Laplacian
+    differ by a periodic harmonic function plus an affine term, hence by an affine term (Liouville).
+  - The c_i = 1 base case of (M) (R12 F2) is not covered by annals_moreover (4,660 points skipped); only the WEB
+    certificate covers it.
+- **L21 e2d6f66: independent SE-i/SE-ii check** (`se_check.py 300 3`, no L24 code): PASS. A second implementation
+  now agrees with L24's seamend. Refinement: the exact rule also needs a flag for whether B and C overlap at x
+  (an edge square in both). With that flag, dev is not determined by cases (a)/(b), since 0 and 1 both occur.
+  SE-i (dev ∈ {0, 1}) and SE-ii (dev = 0 for A outside P) hold everywhere.
+- **L21 3e3b75d:** Lemma 4T rests on L23's edge-graph footprint fix of Lemma 6.1, as noted. L21 recommends closing
+  its SE work; it is reassigned to K2 chain existence.
+- **L24 status:**
+  - Both routes on SE (tile decomposition, descent) stall at the same configuration: a seam end where A is a cousin
+    of B and C and no chain passes through x.
+  - H(c) proved parts: F for L pairs; F's covered-edge sides for R/S pairs given SG + SE-ii (except at centres).
+  - H(c) certified only: SE-i, SE-ii, SG, and F at uncovered edges.
+  - Next: certificates to 1500, and a time-boxed finite-type exploration. Is dev a function of a bounded-depth local
+    type, do the types stop growing, and does the recursion act on them as a finite automaton? If so, SE would be a
+    finite check.
+- **Rerun:** L21 se_check 300 3: running.
+
 ## 2026-12-13 17:34Z (L21 bdbf8af..5773810, L23 1101fa0..05a6de8, CI 61bfd00): (*) proved; descent stalls; existence nearly proved
 
 - **L21, count (*) [proved, given cited Lemma 6.1 and c.applytop incl. its P.ints verification].**
@@ -30,7 +57,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   - Existence (row 15) is proved up to Lemma 8.1's concatenation step (a planar lemma about unimodular triangles)
     and the diamond base. Nothing blocking.
   - Reruns: annals_strings_sym identical. annals_96sym cannot be rerun outside L23 because it reads the paper's
-    figure file; L23 is asked to commit the extracted adjacency facts. annals_fd 1500: running.
+    figure file; L23 is asked to commit the extracted adjacency facts. annals_fd 38 26 1500: identical.
 - **CI:** L8's generated ystrict instances (3513) left the default target for speed. The orchestrator added a sharded
   CI job (3 shards) so they stay independently checked. Both jobs now use a stricter axiom check: one report per
   listed theorem, and robust to Lean wrapping long reports.
