@@ -101,11 +101,12 @@ C_i = (1, 1+2z) ... cyclically left-lattice adjacent"), attributed there to the 
 - c = 1: one vertex class per period, and Σ_period Lap g_C = c·tr A_C = 1, so Lap g_C ≡ 1.
 - FD circles: Lemma 4.2 (Ford: Lap = 1 on ∂[0,q]^2, the tile boundary) and Lemma 4.6 (Diamond: Lap = 1 on
   T_k \ T_k') [cited], applied to g_C through the **FD identification (input FD-ID)**: the sec. 9-10 odometer g_C of
-  a Ford/Diamond circle equals the sec. 4 function g_pq / g_k up to translation and affine terms. Annals implies this
+  a Ford/Diamond circle equals the sec. 4 function g_pq / g_k up to a grid rotation, a harmonic quadratic and affine
+  terms (R27 FIX 3). Annals implies this
   (Props. 5.4/5.5 [p.fordlattice, p.diamondlattice], the uniqueness sentence after Lemma 9.5, Lemma 9.2) but needs
   "g_pq on [0,q]^2 is a Def. 9.3 tile odometer with the E_i as subodometers", which it asserts and never proves
-  [R12 F4]. Status: [cited, implicit] + [cert] (L23 annals_odo WEB, c <= 1500; R12 W check, all 948 FD circles to
-  1500).
+  [R12 F4]. Status: **[proved, L23 11.26; referee R27 (referee_28), PASS WITH FIX]**. Earlier: [cited, implicit] +
+  [cert] (L23 annals_odo WEB, c <= 1500; R12 W check, all 948 FD circles to 1500).
 - Generic C0, x ∈ ∂T0. T0 + Λ is a tiling by discs in which each tile meets exactly the six tiles T0 ± v_{i0}, and
   for c0 > 1 no vertex lies in four tiles (Thm 7.4 and (T3) of Lemma 7.3 [cited]). So x lies in two or three tiles,
   and each tile's squares at x form one arc (tiles are discs).
@@ -612,8 +613,10 @@ global extensions G_S). The transfer has three steps.
      - g_{σC}(R_σ x + s) = g_C(x) + h_σ(R_σ x + s) + (affine).
 
    FD-ID is the case σ = id: the sec. 9-10 tile odometer of a base circle, with its Def. 9.3 subtiles, is the sec. 4
-   function on [0,q]^2 or T_k with the pieces E_i or D_lo, D_hi, U, up to translation and affine terms.
-   - Status: [cited, implicit] (Props. 5.4/5.5, Lemma 9.2, the uniqueness sentence after Lemma 9.5).
+   function on [0,q]^2 or T_k with the pieces E_i or D_lo, D_hi, U, up to a grid rotation, a harmonic quadratic and
+   affine terms (R27 FIX 3).
+   - Status: **[proved, L23 11.26; referee R27, PASS WITH FIX]**. Previously [cited, implicit] (Props. 5.4/5.5, Lemma
+     9.2, the uniqueness sentence after Lemma 9.5).
    - [cert] L23 annals_odo WEB to c <= 1500, and `fdtable.py 400` run on the sec. 9-10 construction itself, all
      orientations.
 3. *ε and dev are invariant [proved].* Let Φ be one of the maps in step 2, with grid symmetry R, quadratic h and
@@ -663,10 +666,9 @@ check].**
   - sec. 11 (24b8a41): PASS WITH FIXES;
   - sec. 11a (4d9d973): PASS, with R14's own z3 probes and an exact key-set match at k = 41..160;
   - sec. 11b (6d47d00): **final verdict PASS**, all fixes resolved.
-- **Status: [proved for all k >= 2], conditional on the cited transfer.** That is FD-ID for the base circles (PROOFMAP
-  N8: cited, implicit in Annals, and ⚠CERT only) plus equivariance under ρ and the shifts (L23 10.4 sketch; shifts
-  proved in sec. 5.3). So N17's Diamond-corner entry is P given N8, not ⚠CERT. Its only certified-only dependency is
-  FD-ID, which it shares with FD-SG and the whole FD base.
+- **Status: [proved for all k >= 2], conditional on the transfer.** That is FD-ID for the base circles (PROOFMAP N8;
+  now [proved], L23 11.26, R27 PASS WITH FIX) plus equivariance under ρ and the shifts (L23 10.4 sketch; shifts
+  proved in sec. 5.3). So N17's Diamond-corner entry is P given N8 and the equivariance.
 Setting:
 - C_k is a Diamond circle, k >= 2, with tile T_k.
 - x is a corner of T_k: exactly one square of T_k at x, so two exits.
@@ -1428,8 +1430,9 @@ At a contact with saddle point x_c and difference Hessian H_D:
 ## 13. The local laws (R1'), (R2') for Ford pieces: what is proved
 
 Setting: L29's record conventions (LAP 12). A Ford family is one with v-trace 1/q^2. Its periodic part is the LPS
-Ford periodic part (12.1), and by FD-ID the record is g_pq transported by a grid symmetry plus an integer affine
-function. The side-wall records all have U_XX = 2 (v_XX = 0) and U_YY = 1/q^2. The wall column X = 0 corresponds to a
+Ford periodic part (12.1), and by FD-ID the record is g_pq transported by a grid symmetry plus a harmonic integer
+quadratic (zero for left-line Ford circles) plus an integer affine function (R27 referee_28 FIX 2; L23 11.26). The
+periodic part transports up to a constant, so Cor. B and Thm 13.1 are unaffected. The side-wall records all have U_XX = 2 (v_XX = 0) and U_YY = 1/q^2. The wall column X = 0 corresponds to a
 line parallel to the x1-axis of Annals' sec. 4 frame.
 
 **Lemma A (Ford dominance) [proved].** g_pq(x) >= p x1 x2 / q on [0,q]^2, with equality on x1 ∈ {0, q}.
@@ -1526,7 +1529,8 @@ integer function with Lap U <= 3.
 
 - **(a) Translation [proved, given the record structure].** Every record's U-Hessian equals its v-Hessian plus
   diag(2, 0) (L31's vH = (a - 2, b, c)). So F = X^2 + V, where V is the LPS odometer g_C transported by a grid
-  symmetry plus an integer linear part (FD-ID/12.1). Lap X^2 = 2, and the Laplacian commutes with grid symmetries and
+  symmetry plus a harmonic integer quadratic (zero for left-line Ford circles) plus an integer linear part
+  (FD-ID/12.1; R27 FIX 2). The harmonic quadratic has Lap = 0. Lap X^2 = 2, and the Laplacian commutes with grid symmetries and
   kills linear parts. So
 
       Lap F = 2 + Lap g_C <= 3,
