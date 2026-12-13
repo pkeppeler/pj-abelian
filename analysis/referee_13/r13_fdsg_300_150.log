@@ -1,0 +1,26 @@
+   Dia split points with an exit 298
+   Dia two-subtile points with no exit (inner corners) 596
+   Dia unit beta=0 298
+   Dia unit beta=1 298
+   Diamond circles 149
+   Ford circles 27397
+   Ford split points 109588
+dev = G_S(y) - g(y)   (LAP's eps = -dev):
+   ('Diamond', 'one-owner', 'corner', '') {0: 90592}
+   ('Diamond', 'one-owner', 'side', '') {0: 298}
+   ('Diamond', 'split', 'side', '') {0: 596}
+   ('Ford', 'one-owner', 'corner', '') {0: 219176}
+   ('Ford', 'one-owner', 'side', '') {0: 21714896}
+   ('Ford', 'split E1|E3', 'side', 'E1') {-1: 27397}
+   ('Ford', 'split E1|E3', 'side', 'E3') {-1: 27397}
+   ('Ford', 'split E1|E4', 'side', 'E1') {0: 27397}
+   ('Ford', 'split E1|E4', 'side', 'E4') {0: 27397}
+   ('Ford', 'split E2|E3', 'side', 'E2') {0: 27397}
+   ('Ford', 'split E2|E3', 'side', 'E3') {0: 27397}
+   ('Ford', 'split E2|E4', 'side', 'E2') {-1: 27397}
+   ('Ford', 'split E2|E4', 'side', 'E4') {-1: 27397}
+QMAX = 300 KMAX = 150 RESULT PASS
+
+real	12m19.179s
+user	12m12.045s
+sys	0m4.410s
