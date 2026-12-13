@@ -102,14 +102,9 @@ G = {f: parse(f) for f, _ in R.FACES}
 SL = {1: 1, 2: 3, 3: 2}
 def Mphi(o): return (o[1] - o[0], o[1])
 def phiv(n): return n[0] + str(SL[int(n[1])]) + n[2:]
-okphi = all(G7.place[mren(n)] == (phiv(v_), Mphi(o)) for n, (v_, o) in G7.place.items())
-check("phi on L-coordinates agrees with mren on all %d figure placements (T and R tiles)" % len(G7.place), okphi)
 TABLES = {"Annals Q (G)": {norm(c): f for f, c in G.items()},
           "mirror Q (G_m = phi(G))": {norm([(phiv(n), Mphi(o)) for n, o in c]): f for f, c in G.items()}}
-check("G and G_m each have 12 distinct face orbits", all(len(t) == 12 for t in TABLES.values()))
 T5P, T5M = "T1+@0 T2+@(1,1) T3+@(0,1)", "T1-@0 T2-@(-1,-1) T3-@(0,-1)"
-for nm, f in (("T5+", T5P), ("T5-", T5M)):
-    check("phi fixes the face %s" % nm, norm([(phiv(n), Mphi(o)) for n, o in G[f]]) == norm(G[f]))
 PIECES = ["T%d%s" % (k, s) for k in (1, 2, 3) for s in "+-"]
 
 def level_q(kind, i, s, j, table):
@@ -138,6 +133,12 @@ def level_q(kind, i, s, j, table):
         if k in table: hits.append((table[k], (cx, cy, cz)))
     return hits
 
+# ---- END OF TABLE DEFINITIONS (dt2b_val.py execs the file up to here) ----
+okphi = all(G7.place[mren(n)] == (phiv(v_), Mphi(o)) for n, (v_, o) in G7.place.items())
+check("phi on L-coordinates agrees with mren on all %d figure placements (T and R tiles)" % len(G7.place), okphi)
+check("G and G_m each have 12 distinct face orbits", all(len(t) == 12 for t in TABLES.values()))
+for nm, f in (("T5+", T5P), ("T5-", T5M)):
+    check("phi fixes the face %s" % nm, norm([(phiv(n), Mphi(o)) for n, o in G[f]]) == norm(G[f]))
 print("\n(S) level-Q lemma: successor face of each instance type, in Q's stored labels")
 LEVELQ = {}   # (orientation, kind, s) -> face, if independent of the slot(s)
 for tname, table in TABLES.items():

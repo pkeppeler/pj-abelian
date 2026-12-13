@@ -1,0 +1,65 @@
+   ('(S) predicts the successor', 'T4', 's=1', 'Q A', True) 1580
+   ('(S) predicts the successor', 'T4', 's=1', 'Q M', True) 1580
+   ('(S) predicts the successor', 'T4', 's=3', 'Q A', True) 1580
+   ('(S) predicts the successor', 'T4', 's=3', 'Q M', True) 1580
+   ('(S) predicts the successor', 'T5', 's=0', 'Q A', True) 1548
+   ('(S) predicts the successor', 'T5', 's=0', 'Q M', True) 1548
+   ('(S) predicts the successor', 'T5', 's=2', 'Q A', True) 1548
+   ('(S) predicts the successor', 'T5', 's=2', 'Q M', True) 1548
+   ('T5 readings on rotation pairs j = i+1 (Q stored labels)', True) 12512
+   ('chain end', 'terminal') 12304
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'T-only+', 'r=0', True) 1496
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'T-only+', 'r=1', True) 612
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'T-only+', 'r=2', True) 544
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'T-only+', 'r=3', True) 316
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'T-only+', 'r=4', True) 76
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'T-only+', 'r=5', True) 16
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'T-only+', 'r=6', True) 16
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'overlap(T2-)', 'r=0', True) 1496
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'overlap(T2-)', 'r=1', True) 612
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'overlap(T2-)', 'r=2', True) 544
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'overlap(T2-)', 'r=3', True) 316
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'overlap(T2-)', 'r=4', True) 76
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'overlap(T2-)', 'r=5', True) 16
+   ('chain shape: junction -> (T5 +)^r -> terminal', 'overlap(T2-)', 'r=6', True) 16
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'T-only-', 'r=0', True) 1496
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'T-only-', 'r=1', True) 612
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'T-only-', 'r=2', True) 544
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'T-only-', 'r=3', True) 316
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'T-only-', 'r=4', True) 76
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'T-only-', 'r=5', True) 16
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'T-only-', 'r=6', True) 16
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'overlap(T2+)', 'r=0', True) 1496
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'overlap(T2+)', 'r=1', True) 612
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'overlap(T2+)', 'r=2', True) 544
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'overlap(T2+)', 'r=3', True) 316
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'overlap(T2+)', 'r=4', True) 76
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'overlap(T2+)', 'r=5', True) 16
+   ('chain shape: junction -> (T5 -)^r -> terminal', 'overlap(T2+)', 'r=6', True) 16
+   ('six faces', 'T-only+', 'matched') 1580
+   ('six faces', 'T-only+', 'terminal') 1496
+   ('six faces', 'T-only-', 'matched') 1580
+   ('six faces', 'T-only-', 'terminal') 1496
+   ('six faces', 'T5+', 'matched') 3096
+   ('six faces', 'T5+', 'terminal') 3160
+   ('six faces', 'T5-', 'matched') 3096
+   ('six faces', 'T5-', 'terminal') 3160
+   ('six faces', 'overlap(T2+)', 'matched') 1580
+   ('six faces', 'overlap(T2+)', 'terminal') 1496
+   ('six faces', 'overlap(T2-)', 'matched') 1580
+   ('six faces', 'overlap(T2-)', 'terminal') 1496
+   ('six faces, matched', 'T-only+', 'Q A', 'successor = claim') 790
+   ('six faces, matched', 'T-only+', 'Q M', 'successor = claim') 790
+   ('six faces, matched', 'T-only-', 'Q A', 'successor = claim') 790
+   ('six faces, matched', 'T-only-', 'Q M', 'successor = claim') 790
+   ('six faces, matched', 'T5+', 'Q A', 'successor = claim') 1548
+   ('six faces, matched', 'T5+', 'Q M', 'successor = claim') 1548
+   ('six faces, matched', 'T5-', 'Q A', 'successor = claim') 1548
+   ('six faces, matched', 'T5-', 'Q M', 'successor = claim') 1548
+   ('six faces, matched', 'overlap(T2+)', 'Q A', 'successor = claim') 790
+   ('six faces, matched', 'overlap(T2+)', 'Q M', 'successor = claim') 790
+   ('six faces, matched', 'overlap(T2-)', 'Q A', 'successor = claim') 790
+   ('six faces, matched', 'overlap(T2-)', 'Q M', 'successor = claim') 790
+   chains 12304
+   steps 24816
+# RESULT PASS

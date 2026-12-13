@@ -1,0 +1,15 @@
+(I) figure: 18 tiles, 39 edges, 22 triangles, 18 with an R tile
+   unit circles {1}: Claim 7.5 triangles with all members unit: 0 []
+   unit circles {2}: Claim 7.5 triangles with all members unit: 0 []
+   unit circles {3}: Claim 7.5 triangles with all members unit: 0 []
+   unit circles {1, 2}: Claim 7.5 triangles with all members unit: 4 [('R10', 'R23', 'T1-'), ('R10', 'T1-', 'T2+'), ('R12', 'R21', 'T1+'), ('R12', 'T1+', 'T2-')]
+   unit circles {1, 3}: Claim 7.5 triangles with all members unit: 4 [('R11', 'R32', 'T1-'), ('R11', 'T1-', 'T3+'), ('R13', 'R30', 'T1+'), ('R13', 'T1+', 'T3-')]
+   unit circles {2, 3}: Claim 7.5 triangles with all members unit: 4 [('R20', 'R33', 'T2-'), ('R20', 'T2-', 'T3+'), ('R22', 'R31', 'T2+'), ('R22', 'T2+', 'T3-')]
+   unit circles {1, 2, 3}: Claim 7.5 triangles with all members unit: 18 [('R10', 'R23', 'T1-'), ('R10', 'R31', 'T2+'), ('R10', 'T1-', 'T2+'), ('R11', 'R20', 'T3+'), ('R11', 'R32', 'T1-'), ('R11', 'T1-', 'T3+'), ('R12', 'R21', 'T1+'), ('R12', 'R33', 'T2-'), ('R12', 'T1+', 'T2-'), ('R13', 'R22', 'T3-'), ('R13', 'R30', 'T1+'), ('R13', 'T1+', 'T3-'), ('R20', 'R33', 'T2-'), ('R20', 'T2-', 'T3+'), ('R21', 'R30', 'T1+'), ('R22', 'R31', 'T2+'), ('R22', 'T2+', 'T3-'), ('R23', 'R32', 'T1-')]
+   unit circles {3}: face source triples with all members unit: 0 []
+   unit circles {3, 4}: face source triples with all members unit: 0 []
+(II) unmutated: exit (0, '# RESULT PASS')
+   mutant M1: exit 1, # RESULT FAIL
+   mutant M2: exit 1, # RESULT FAIL
+   mutant M3: exit 1, # RESULT FAIL
+# RESULT PASS

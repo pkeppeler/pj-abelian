@@ -1,0 +1,18 @@
+('annals', 'no unit parent', '12 distinct rho', True) 210
+('annals', 'no unit parent', 'cells at rho', 3) 2520
+('annals', 'no unit parent', 'face = FACES string', True) 2520
+('annals', 'one unit parent', '12 distinct rho', True) 210
+('annals', 'one unit parent', 'cells at rho', 3) 2520
+('annals', 'one unit parent', 'face = FACES string', True) 2520
+('mirror', 'no unit parent', '12 distinct rho', True) 210
+('mirror', 'no unit parent', 'cells at rho', 3) 2520
+('mirror', 'no unit parent', 'face = (A) offsets kept', False) 1680
+('mirror', 'no unit parent', 'face = (A) offsets kept', True) 840
+('mirror', 'no unit parent', 'face = (B) offsets mapped by M', True) 2520
+('mirror', 'one unit parent', '12 distinct rho', True) 210
+('mirror', 'one unit parent', 'cells at rho', 3) 2520
+('mirror', 'one unit parent', 'face = (A) offsets kept', False) 1680
+('mirror', 'one unit parent', 'face = (A) offsets kept', True) 840
+('mirror', 'one unit parent', 'face = (B) offsets mapped by M', True) 2520
+failures: 0 []
+# RESULT PASS

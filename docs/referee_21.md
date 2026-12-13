@@ -1,0 +1,294 @@
+# Referee 21 (written by R20): L23 REPORT 11.20 (P1-P4 at mirror and one-unit-parent Q)
+
+Objects:
+- `lines/L23/REPORT.md` 11.20 (M56, 723ff41 / 9899660), read at 343c5c4, with 11.11, 11.18 (Proposition A, Lemma B),
+  11.5, 11.7-11.10, 11.12 for context.
+- R16's constructions used by 11.20 as proof inputs: κ (docs/referee_17.md sec. 2.1) and φ as an isomorphism G_m -> G
+  (referee_17 sec. 1.2).
+- `lines/L23/annals_unit_vac.py` and its log.
+- Item 2 of the brief (L27 W2.md 10.12) is **not started**: it waits for L27's inL(off) fix and the orchestrator's hash.
+
+Source caveat: arXiv is not reachable from this container (proxy 403), so I did not re-read Annals. Claim 7.5's
+wording is taken from L23's paraphrase (REPORT 5.2: "every triple of the 18 tiles {T_i^±, R_i^t} that pairwise share a
+portion of boundary, not all T's and not all unit squares, is a touching triple"). Lemma 6.1's hypotheses are taken
+from REPORT 11.6 (M23b).
+
+Scripts and logs: `analysis/referee_21/`. Everything was run from a clean copy (`git archive 343c5c4 | tar -x` into a
+scratch dir) under `python3 -I`; L23's scripts through `run_iso.py`, which only puts the script's own directory on
+sys.path. No L21 script was run.
+
+| script | log | what |
+|---|---|---|
+| `rerun_identical.txt` | | sha256 of 11 fresh reruns vs the committed logs |
+| `r21_unit_vac.py` | `r21_unit_vac.log` | vacuity, recomputed from the figure file without L23 code; 3 mutants of the committed script |
+| `r21_p1sym.py` | `r21_p1sym.log` | P1 in both orientations, my own sympy matcher, T5 only on rotation pairs; 5 mutants |
+| `r21_kappa_t45.py` | `r21_kappa_t45.log` | κ maps T3/T4/T5 instances to T3/T4/T5 instances (how, exactly); mutant |
+| `r21_conj_unit.py` | `r21_conj_unit_600.log`, `..._mutant.log` | R16's `r17_conj.py` with one change: one-unit-parent circles admitted |
+| `r21_faces.py 600` | `r21_faces_600.log`, `r21_faces_300_mutM.log` | the 12 faces read off the real tilde tiling at all 840 generic circles; the lattice map M |
+| `r21_split.py 600` | `r21_split_600.log` | what Q1, Q2 are at one-unit-parent Q (exhaustiveness of the IH split) |
+| `r21_root4.py` | `r21_root4.log` | T3-T5 at the two c0 = 4 roots, every rotation, EDGE sense, my own touching test |
+
+## 0. Bottom line
+
+**11.20: PASS WITH FIX.** The mathematics holds. One case of the induction split is missing (sec. 2.4) and is now
+closed by a finite check. One statement about φ is false at the level of lattice offsets and needs its lattice
+component (sec. 1.3). The rest are wording fixes.
+
+| claim | verdict |
+|---|---|
+| Mirror P1/P2 via P1m/P2m | **PASS** (NIT: T5 pair order, sec. 1.1) |
+| Mirror P1/P2 via κ | **PASS** |
+| κ as stated (referee_17 sec. 2.1) | **PASS** (NIT: the T4 centre swap is unstated, sec. 1.2) |
+| P3 via φ, "G_m = φ(G)", "φ an isomorphism G_m -> G" | **PASS WITH FIX**: the isomorphism must carry the lattice map M(a, b) = (b - a, b); with offsets kept, 8 of 12 faces are wrong (sec. 1.3) |
+| P4: unique common vertex by IH | **PASS** |
+| P4: ρ's distinct, from 6.1-EDGE | **PASS WITH FIX (wording)**: it is a conclusion of 6.1-EDGE + (F2) at Q, not a hypothesis; not circular (sec. 3) |
+| P4: P.ints / P.threes paths at mirror and unit Q | **PASS WITH FIX (completeness)**: 11.20 discusses only ρ; the path hypotheses need a citation (sec. 3) |
+| Unit Q: P1/P2 curvature-free | **PASS** |
+| Unit Q: Claim 7.5's all-unit exception vacuous | **PASS**; script universe checked (sec. 2.2) |
+| Unit Q: P3 | **PASS** |
+| Unit Q: IH split (generic one-unit / Diamond 11.15 / Ford 11.14+11.16) exhaustive? | **FIX (gap, now closed)**: **no**. Q2 can be the c0 = 4 root (two units and a line), in 72 of 420 circles at c <= 600. Neither 11.14 (4 < c) nor 11.15 (k >= 2) covers it. T3-T5 there are a finite check on two quadruples, done here (sec. 2.4) |
+| Dependence on T6 in the vertex sense at Ford q2 >= 2 | **none** (sec. 4) |
+| Consequence: canonical (R2) on the 2,576 rows at every generic Q | **PASS** once the c0 = 4 case is named and cited; inputs listed in sec. 6 |
+
+## 1. Mirror Q
+
+### 1.1 P1/P2 via P1m/P2m: **PASS**
+
+- Reruns IDENTICAL: `annals_mirror_sym.py` (P1m 18/18, P1x control 4/18 fail, P2m 6/6), `annals_75sym.py`,
+  `annals_76sym.py 600 --mirror --unit` (VAL 9,648 placements, including 2,440 + 2,440 one-unit).
+- Independent check, `r21_p1sym.py`. I wrote the 18 placements, the Q1/Q2 vectors and the T4/T5 patterns from the
+  formulas only (referee_17 sec. 1.2, REPORT 11.5/11.11), in sympy, without L23's matcher. ANNALS 18/18 and MIRROR
+  18/18 (12 T4 + 6 T5). Mutants: no φ relabelling, 14/18; T5 on reversed pairs, 12/18 in both orientations; Q2's
+  vector replaced by v21, 14/18.
+- **NIT (T5 pair order).** Annals' T5 holds only for (i, j) a rotation pair of the centre quadruple's clockwise
+  order. R16 made this FIX for (R) (referee_17 sec. 7.2), and at the c0 = 4 roots the reversed-pair T5 fails 24/24
+  (`r21_root4.py`). `annals_75sym.match` accepts any ordered pair Dj != Di. No result changes: all 12 T5 hits (6 per
+  orientation) use (Di, Dj) = (C2, C3) of Q1. Q1's stored order is (C4, C2, C3) in both orientations, because the
+  successor rule builds q from Q1 as (C1, A1, A2) with A0 = C4. So (C2, C3) is a rotation pair. My matcher enforces
+  this and still gets 18/18. Suggest tightening `match` as was done in `annals_79.py`.
+- **NIT (what the mirror genealogy changes).** 11.11 says v23 = -i v32 is "the only change". True, but P1m does not
+  see it: T4 at all rotations i^s is invariant under v -> i^m v, so Q2's vector is only fixed up to a unit. Mutant
+  MUT-v23 (the Annals sign) also gives 18/18. P1m depends on the orientation through Q2's centre (stored slot 3) and
+  T5's pair order, not through the sign of v23.
+
+### 1.2 κ (referee_17 sec. 2.1) as a proof input: **PASS**
+
+Checked as stated:
+- (S1) VEC inheritance. Rerun IDENTICAL. I checked by hand that the script's child rule
+  (b21 - i b32, b32, b13 + i b32) and rotation order are those of `annals_odo.enumerate_quads`. The slot
+  correspondence (child of q at slot s <-> child of r at slot SW[s+1]-1) gives the child's stored labels with slots
+  2 <-> 3, so VEC is checked in the right labelling.
+- Base: VEC on the first generation, a finite set, [cert] in `r17_conj.py` (ALL 1,226/1,226). The c0 = 4 roots are
+  self-conjugate with transposition (1 3); the induction starts at their children (c0 = 9 and 12), which ALL covers.
+- (S2) Def. 7.1 offsets and (G2) "T_C̄ = κ(T_C) + τ piece for piece". The induction is sound: pieces are placed by
+  centroid, κ maps centroids to centroids and unit squares to unit squares, so the per-circle τ's do not matter.
+- (S3), (S4): rerun IDENTICAL; the identity R-index mutant is rejected.
+- **NIT.** "So T3-T5's neighbour sets map onto each other: the statements are κ-invariant" is true but not immediate.
+  κ sends (v_i0 + v_0i)/2 to ε(v'_i'0 - v'_0i')/2. So the κ-image of a T4 instance is a T4 instance only after moving
+  the centre to the other T0-translate. A T5 instance (i, j) maps to (j', i'), again a rotation pair of r's order.
+  `r21_kappa_t45.py` checks all 24 T3, 12 T4 and 12 T5 instances per ε, exactly. Mutant (no centre swap): 12/12 T4
+  images fail. Worth one line in referee_17.
+- Cert scope: `r17_conj.py`'s LABEL check excludes unit-parent circles. `r21_conj_unit.py` (R16's script, one line
+  changed) admits them: 420 + 420 circles, all 30 (26) labelled tiles map, and the label map is mren^-1 (ε = +1) or
+  σ∘mren^-1 (ε = -1) on 210 + 210. Mutant: 420/420 NEITHER.
+- Cited, not re-proved: the conjugation symmetry of the packing (Annals sec. lattice-sym), and Def. 7.1 as the
+  definition T0 = ∪ T_i^±.
+
+### 1.3 P3 via φ: **PASS WITH FIX**
+
+- 11.11 and 11.20 say "G_m = φ(G)", with φ relabelling slots 2 <-> 3 and the R index t -> (1,0,3,2), signs kept.
+  referee_17 sec. 1.2 says "φ maps a mirror circle's own graph G_m onto G".
+- **What is true.** On the 18 labelled figure tiles, φ is right: an R name carries its offset through its placement
+  formula. On the quotient graph with offsets in the stored basis (v01, v02), the induced map is (φ on orbits,
+  M on offsets) with **M(a, b) = (b - a, b)**. That is the map κ induces on L: κ(v_0i) = -ε v'_0i' plus slots 2 <-> 3
+  give a v01 + b v02 -> -ε((a - b) v'01 - b v'02), and for ε = -1 the extra σ negates. det M = -1, so (φ, M) is an
+  isomorphism of periodic graphs and P.graph (V - E + F = 0, links, the lift's planarity and 3-connectivity) and
+  P.periodic transfer. So P3 at mirror Q holds.
+- **What is false.** Read with offsets kept (relabel the names in `annals_rho.FACES`' face strings, keep "@(a,b)"),
+  8 of the 12 faces are not faces of the mirror tiling. Example: "T1+@0 T1-@(0,1) T3+@(0,1)" becomes
+  {T1+@0, T1-@(1,1), T2+@(1,1)}, not {T1+@0, T1-@(0,1), T2+@(0,1)}.
+- **Check, `r21_faces.py 600`** (real tilde tiling, T~1+ = T1+ minus Q4^-; all 840 generic circles: 210 per
+  orientation x {no unit, one unit}). At the source triple's common vertex I list *all* tilde cells with a square there:
+  - always exactly 3 cells (10,080/10,080, so no 4-cell point; (F2) corroborated);
+  - the 12 ρ's are distinct on 840/840 circles;
+  - the 3 cells are FACES' face (Annals order, 5,040/5,040), and the (φ, M)-image (mirror, 5,040/5,040);
+  - "offsets kept" is right on only 1,680 of the 5,040 mirror rows (the 4 faces that M fixes).
+  - Mutant: M(a, b) = (a, b - a) gives 1,152 failures at c <= 300.
+- Consumers. `annals_rho.py` and `annals_succ.py` use the mirror face strings only as labels: positions come from the
+  relabelled source triple. So no committed result is affected. **FIX:** 11.11(a) and 11.20 should define
+  G_m = (φ, M)(G), or say that φ acts on the figure's labelled tiles and the offsets follow from the R placements. Any
+  consumer that reads "@(a,b)" in a mirror row as an offset (L21's (T7), L27) must apply M. Same FIX for referee_17
+  sec. 1.2's sentence.
+
+### 1.4 P4 at mirror Q: **PASS** (unique vertex); distinctness, sec. 3
+
+- The 12 face source triples are φ-images of the Annals ones. 8 are among the 18 P1m triangles and 4 among the 6 P2m
+  triples, all T4/T5 instances (log: no T3 hits, so "T4/T5" in 11.20 is accurate). IH T4/T5 at Q1, Q2 gives a touching
+  triple with exactly one common vertex. Touching includes that clause (REPORT 5.1), and the Ford table checks
+  "unique triple point" (11.14).
+- Rerun `annals_rho.py 600 --mirror --unit` IDENTICAL: 10,080/10,080 unique.
+
+## 2. One unit parent
+
+### 2.1 P1/P2 curvature-free: **PASS**
+
+- The identities are linear forms in (v21, v32). In `r21_p1sym.py` no curvature appears anywhere, so the same 18/18 is
+  the unit case. The Def. 7.1 placement formula is uniform in Annals (a unit tile is placed by its square's centre).
+  VAL `--unit` (2,440 + 2,440) is corroboration.
+- Genealogy that 11.20 assumes (C3 a parent of C1 and of C2, C2 a parent of C1): 420/420 at c <= 600
+  (`r21_split.py`). In general it is Annals' normalisation (l.1520), which only needs c1 > c2 > c3.
+
+### 2.2 Claim 7.5's exception: **PASS**
+
+- Rerun `annals_unit_vac.py` IDENTICAL. Recomputed from `fig_tile4_adjacency.txt` with no L23 code: 18 tiles,
+  39 edges, 22 triangles, 18 with an R tile, 0 all-circle-3.
+- **Stronger fact.** No Claim 7.5 triangle lies in a single circle (0 for each of {1}, {2}, {3}). So the exception
+  is vacuous whenever at most one of C1, C2, C3 is a unit, whichever it is. With two unit circles it would bite:
+  4 triangles each for {1,2}, {1,3} and {2,3}. That is the Diamond case, outside 11.20.
+- **Universe.** The 18 "figure triangles containing an R tile" are exactly Claim 7.5's scope: "not all T's" removes
+  the 4 T-only triangles. That holds under the figure reading of "drawn adjacently" (G is defined from the figure),
+  and per L23's paraphrase. The 12 face orbits are *not* part of Claim 7.5's universe. They are P4's sources: 8 Claim
+  7.5 triangles plus 4 Claim 7.6 (P2) triples. Checking them is extra and harmless.
+- NIT. "The only unit tiles are the C3 pieces (T3±, R3t)" is true among the 18. In the P2 / FACES universe, Q3± and
+  S3± are also unit, and so are Q4/S4 when c4 = 1 (Q1 Diamond, 28/420). With unit set {3, 4} no face source is all
+  unit. All 6 P2 triples contain a C2 piece.
+- Independent of the table: three unit squares cannot pairwise share an edge (the square-adjacency graph of Z² is
+  bipartite). So under any reading of "share a portion of boundary", no all-unit triple is in scope.
+- Mutants of the committed script, run unchanged under monkeypatching, all print FAIL / exit 1:
+  - M1: circle of R10, R23, T1- set to 3;
+  - M2: an extra all-circle-3 triangle T3+, R30, R31 in the figure;
+  - M3: a face source replaced by (Q3+, S3-, T3+).
+
+### 2.3 P3 at unit Q: **PASS**
+
+G is defined from the figure, with the same labels. `r21_faces.py` corroborates on the real tiling at the 420
+one-unit circles: every face as in FACES (Annals) or its (φ, M)-image (mirror), 3 cells at each ρ, 12 distinct ρ.
+
+### 2.4 The IH split: **not exhaustive as written. FIX (closed here by a finite check)**
+
+`r21_split.py 600`, all 420 one-unit-parent generic Q (both orientations):
+
+| | GEN1 (one unit, no line) | DIAM (two units, k >= 2) | FORD (line, c > 4) | ROOT4 (c = 4: units, units, line) |
+|---|---|---|---|---|
+| Q1 | 352 | 28 | 40 | 0 |
+| Q2 | 100 | 96 | 152 | **72** |
+
+- ROOT4 occurs exactly when c2 = 4, e.g. Q = (28; 9, 4, 1). Then Q2 is the c0 = 4 root (C2; U, U', L).
+- 11.20 files this under "Ford (if C4 or C5/C6 is a line)", but 11.14/11.16 are stated for 4 < c = q² (q1 > q2).
+  11.15 is stated for k >= 2. So neither base covers it.
+- Status in the repo: REPORT 11.17 does not list the roots as a base. referee_17 sec. 9.4 recommends "the c0 = 4
+  roots by enumeration". `annals_tiles73.py` checks every c > 1, so c = 4 is [cert] there.
+- **Closed here.** `r21_root4.py` checks T3, T4 and T5 at both c0 = 4 quadruples of the period. It checks every
+  parent or rotation pair and every rotation s = 0..3 directly (not via T2), in the EDGE sense, with its own
+  touching test: 24 + 24 + 24 PASS. Mutant: T5 on reversed pairs fails 24/24. Two explicit quadruples mod
+  translation, so this is a proof, not only a cert.
+- **Exhaustive for all q** (not only to 600), given c1 > c2 >= 4 and c3 = 1:
+  - Q1's parents are C2 (c >= 4), C3 (unit) and C4 (line, unit or c >= 4). So Q1 is FORD (c1 > 4), DIAM (c4 = 1;
+    c1 = 2k(k+1) > 4, so k >= 2) or GEN1.
+  - Q2's parents are C3 (unit), C5 and C6. With a line, Q2 is ROOT4 (c2 = 4) or FORD (c2 > 4); two lines would force
+    c2 = 1. With two units and no line, Q2 is DIAM with k >= 2. Otherwise it is GEN1.
+  - In GEN1 the two non-unit parents have different curvatures: parents (x, x, 1) would need x² + 2x to be a perfect
+    square (Descartes), which fails for x >= 1.
+  - So with ROOT4 added the split is exhaustive. Each GEN1 case has a smaller c0 (c1, c2 < c0), in either
+    orientation.
+- Same gap elsewhere (not 11.20's text, but its P.threes input): 11.12's (R) needs T5 at the youngest Y of
+  C2, C3, C4, which is the c0 = 4 root when c2 = 4 is youngest. Its "Ford/Diamond base" should also name ROOT4.
+- **FIX text for 11.20:** add "(iv) Q2 the c0 = 4 root (c2 = 4): T1-T5 by direct check at the two root quadruples
+  (`annals_tiles73.py`, c = 4; R21 `r21_root4.py`)", and drop the "C5/C6 a line" reading of Ford for c2 = 4.
+
+## 3. P4: distinctness, and circularity with P.threes
+
+- **Not circular: PASS.** Lemma 6.1's P.threes (REPORT 11.6) asks only for *some* ρ(F) in the triple footprint
+  intersection, with EDGE paths between ρ(F) and ρ(F') inside foot(T1) ∩ foot(T2). It does not ask for distinct
+  ρ's. R15 said the same (referee_15 sec. 13); I confirm it from the statement.
+- **Where distinctness comes from.** ρ(F) = ρ(F') with F != F' (on the lift) would put a vertex in the cells of
+  F ∪ F'. Two distinct faces of a simplicial triangulation share at most 2 vertices, so that is >= 4 cells.
+  This contradicts (F2), which comes from 6.1-EDGE (2), (4) and P.ints at Q. So the order at level Q is:
+  P1-P4 hypotheses, then Claim 7.7, then 6.1-EDGE, then (F2), then distinct ρ's. Only Proposition A at the *parent*
+  level uses distinctness.
+  - **FIX (wording):** 11.20 lists distinctness under "P4" as if it were a hypothesis. It should say "conclusion
+    of 6.1-EDGE + (F2) at Q".
+- **Completeness FIX.** 11.20's P4 bullets cover only ρ. P4 as planned (11.3) also contains P.ints and P.threes:
+  - For T-faces: the two faces at an edge use the same touching pair, or its P2 sub-pieces (R14, referee_16). This is
+    a label-level fact, so it holds verbatim at unit Q and via φ / κ at mirror Q.
+  - For the overlap faces: the L+ path needs Claim 7.9 at Q. That is 11.12's (R), proved in all six tangency orders,
+    both orientations, at most one unit parent, including the c3 = c4 = 1 tie.
+  - Cite these in 11.20 (with the ROOT4 note of sec. 2.4).
+
+## 4. Senses of "meet", and the Ford vertex-sense T6 failure
+
+| step | sense |
+|---|---|
+| P1/P2 "touching triple" (IH T4/T5) | EDGE: common square edges form a path with >= 2 vertices; plus exactly one common **vertex** |
+| P3, G's edges | figure adjacency (shared edge, EDGE reading) |
+| P4 ρ(F) | a common **vertex** of the three footprints; P.ints (>= 2 common vertices) and P.threes paths in the EDGE reading |
+| distinct ρ / (F2) "no vertex in 4 cells" | **vertex** sense, at generic Q, from 6.1-EDGE (2) (EDGE) and (4) (non-E pairs share no **vertex**) |
+| Prop. A, Lemma B (11.18) | **vertex** sense, via 6.1-EDGE (4) and (F2), at generic Q only |
+
+- T6's first clause in the vertex sense fails at Ford circles with q2 >= 2 (4 corner points; referee_17 sec. 12.3).
+  **No step of 11.20 uses it.**
+  - At Ford Q1/Q2, 11.20 uses only T2, T4, T5 (and through 11.12, T1, T2, T5). The Ford table proves these with the
+    unique triple point.
+  - (F2), 6.1-EDGE (4), Proposition A and Lemma B are only applied at generic Q. A Ford Q is terminal (EF-4), and the
+    Ford tiling's 4-cell corners are never fed into a vertex-sense step.
+  - T6 itself is not used at any IH quadruple.
+
+## 5. Reruns and mutants
+
+- Reruns from a clean copy, all **IDENTICAL** to the committed logs (`rerun_identical.txt`): `annals_unit_vac`,
+  `annals_mirror_sym`, `annals_75sym`, `annals_77graph`, `annals_t12`, `annals_r2_sym`,
+  `annals_76sym 600 --mirror --unit`, `annals_rho 600 --mirror --unit`, `r17_conj_sym`, `r17_conj 600`,
+  `r17_conj 600 --mutant`.
+- Note: `annals_unit_vac.py` fails under a bare `python3 -I` (ModuleNotFoundError), because -I drops the script's
+  directory from sys.path. That is not a defect; `run_iso.py` restores just that directory.
+- Mutants, all rejected:
+
+| mutant | result |
+|---|---|
+| unit_vac M1, M2, M3 | exit 1 |
+| p1sym: no φ | 14/18 |
+| p1sym: reversed T5 pairs (Annals, mirror) | 12/18, 12/18 |
+| p1sym: Q2 vector v21 | 14/18 |
+| p1sym: v23 sign | 18/18. Recorded as **not** a valid mutant: T4 is rotation-invariant (sec. 1.1) |
+| kappa_t45: no centre swap | 12/12 T4 fail |
+| conj_unit: identity R map | 420/420 NEITHER |
+| faces: wrong M | 1,152 fail |
+| root4: reversed T5 | 24/24 fail |
+
+## 6. What is proved for all q, what is cited, what is certified
+
+- **Proved for all q (checked here):**
+  - P1m/P2m and the unit P1/P2 (exact linear identities; T5 on rotation pairs by the successor rule);
+  - κ: VEC inheritance (S1), equivariance (S2)-(S4) and T3-T5 invariance, given the finite base;
+  - P3 transfer via (φ, M);
+  - P4's unique vertex from the IH, and distinctness as a post-6.1 conclusion (not circular);
+  - vacuity of Claim 7.5's exception;
+  - exhaustiveness of the split with ROOT4 added.
+- **Proved by finite computation:**
+  - T3-T5 at the two c0 = 4 roots (`r21_root4.py`; also `annals_tiles73.py`);
+  - κ's base (VEC on the first generation; `r17_conj.py` ALL).
+- **Cited (refereed elsewhere, not re-checked here):**
+  - Ford base 11.14 (R16 PASS WITH FIX) and 11.16 (R19 PASS WITH FIX);
+  - Diamond base 11.15 (R16 PASS WITH FIX), given 9.7 (R18 PASS WITH FIX);
+  - 6.1-EDGE (R14 / R16); (F2) (R16; independent check referee_15 sec. 10);
+  - Proposition A, Lemma B and input (a) (R15; `annals_r2_sym` rerun IDENTICAL);
+  - Claim 7.9 / (R) (11.12, R16);
+  - Annals sec. lattice-sym (the packing is conjugation-symmetric).
+- **Certified only (c <= 600), corroboration:**
+  - the real mirror and unit layouts (`r21_faces`: 10,080 faces, exactly 3 cells per ρ, 12 distinct ρ on 840 circles);
+  - `annals_rho --mirror --unit` (10,080 unique);
+  - VAL `--unit` and `--mirror`;
+  - κ's LABEL map on 840 circles including one-unit.
+
+## 7. FIX list for L23
+
+1. 11.20 unit paragraph, IH split: add the c0 = 4 root case (c2 = 4), with its finite check (sec. 2.4). Make the same
+   note in 11.12's base list for (R).
+2. 11.11(a) / 11.20 P3: G_m = (φ, M)(G), M(a, b) = (b - a, b) on (v01, v02). Warn that mirror rows' face strings are
+   labels, not offsets (sec. 1.3). Same sentence in referee_17 sec. 1.2 (R16's text; I do not edit it).
+3. 11.20 P4: distinctness is a conclusion of 6.1-EDGE + (F2) at Q. Cite P.ints / P.threes (R14's label argument,
+   11.12 for the overlap faces) for mirror and unit Q (sec. 3).
+4. NITs:
+   - `annals_75sym.match`: restrict T5 to rotation pairs;
+   - "the only unit tiles are the C3 pieces" holds among the 18 only;
+   - "v23 is the only change" is invisible to P1m (sec. 1.1).

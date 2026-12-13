@@ -1,0 +1,7 @@
+roots: [((4, (1, 4)), [1, 0, 1]), ((4, (7, 4)), [1, 1, 0])]
+('MUT reversed-pair T5 holds', False) 24
+('T3', True) 24
+('T4', True) 24
+('T5', True) 24
+failures: []
+# RESULT PASS
