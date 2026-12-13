@@ -141,3 +141,7 @@ L26 proves from W alone: at x ∈ ∂T, the sum over exits of G_S - g is 0. So S
 proved whenever x has exactly one outside neighbour. The split clause is equivalent to G_S(z_in) = G_S'(z_in), with
 z_in the first ∂T vertex past the seam end. Consistent with FD-SG (LAP 8.5): at same-sign Ford ends both subtiles have
 G_S(y) - g(y) = -1 outside.
+
+### 1500 runs
+seamend 1500 done (log committed). thick 1500 was killed (memory, running alongside others); to be rerun alone.
+thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.

@@ -335,6 +335,8 @@ interior. Otherwise it equals 0.
 
 [cert, two independent implementations] L21 `lines/L21/se_check.py` (e2d6f66; no L23/L24 code; log
 `se_check_300_d3.log`): SE-i at every seam end, and SE-ii at all 102,272 seam ends where it applies, with c <= 300.
+`seamend.py 1500 3` (log `seamend_1500.log`): SE-i at all 2,087,064 seam ends, and the exact rule at all
+1,931,552 where A is not strictly inside P. No failure.
 `seamend.py 300 3` (pieces to depth 3, log `seamend_300.log`): 115,008 seam ends, every deviation in {0, 1};
 104,696 of them have A not strictly inside P, and the exact rule holds at all of these. The naive rule ("1 iff A is
 a subtile of P") fails only in cases (b) and (c): 7,112 + 2,232 overlaps, 632 + 144 centres.
@@ -636,7 +638,8 @@ statement equivalent to (LB) there (sec. 6.2 warning). In particular it may not 
 - UL2 is new: it is the unit-level comparison that SE needs beyond SG, i.e. the base term of sec. 8.5's correction.
 
 **[cert]** `ulcheck.py 120 2`: UL1 in 36,752 cases (N = 0: 27,552; N = 1: 9,200), UL2 in 47,856 cases (value = dev(A)
-every time). No failure. `ulcheck.py 300 2`: log `ulcheck_300.log` (run in progress).
+every time). No failure. `ulcheck.py 300 2` (log `ulcheck_300.log`): UL1 in 297,584 cases (N = 0: 214,784; N = 1: 82,800), UL2 in 379,000
+cases (value = dev(A) every time). No failure.
 
 **Route to a proof.** Write each unit piece's quadratic through its label path: G_U(z) = q_{A_U}(z - t_U) + α_U·z + b_U,
 where t_U, α_U and b_U are sums along the path of the Def. 9.3 offsets (± (v_kj - i v_kj)/2, ± (a_kj + i a_kj)/2 and the
