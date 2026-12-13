@@ -339,3 +339,95 @@ Checked from a clean copy (`git archive f7c553e`, empty `$L29_SCRATCH`, 4 GB lim
 
 Verdict on the fix round: all requested fixes CLOSED; two one-line wording residues (a), (b) in item 5's area,
 neither affecting a claim.
+
+## 11. L29 "catalogue from construction" (dfd66ce, fd12bad; merged at 1a2f614): PIECES.md 3e, gen_catalog.py, PREREG_catalog.md
+
+Claim [cert]: every circle Hessian of the W = 600 catalogue (9/9) and of the 7801 catalogue (468/468, K = 400) has its
+sandpile pattern reproduced exactly by LPS's odometer (L23 `annals_odo.py`), in one common orientation; 100% of patch
+cells generated at 600, 98.90% at 7801.
+
+Verdict: **PASS WITH FIX.** The comparison is correct, discriminating for most circle Hessians, and not satisfiable by
+construction in general. Two framing points must change: about a quarter of the circle weight is matched by
+construction (11.2), and "generated" for the integer-Hessian pieces and for the Hessian list is overstated (11.4).
+
+Scripts: `analysis/referee_24/gen_catalog_r24.py` (gen_catalog.py unchanged plus referee tests, log
+`gen_catalog_r24_600.log`), `gen_null_7801.py` (log `gen_null_7801.log`).
+
+### 11.0 Rerun
+`gen_catalog.py 600 ../L23/annals_odo.py` from a clean copy of 1a2f614 (empty scratch apart from the cached brute
+identity): output identical to `results/gen_catalog_600.txt` (summary line and circle rows, apart from timing).
+annals_odo's own checks (Def. 9.3 build, global_check) pass for every circle used. The 7801 run was not repeated (its
+segmentation at 7801 is large); 11.2 uses its committed circle list.
+
+### 11.1 The map and the affine-difference argument
+* Hessian -> circle: c0 = 1/(a + b - 2), c0 x centre = c0 (a - b, 2c). I did not rederive LPS's convention, but a wrong
+  map would not survive the discriminating rows of 11.2 (shuffle null 0 for 424 of 468), so it is validated
+  empirically where it matters.
+* c -> c - k: adding k XY (k integer) leaves the function integer-valued, the Laplacian unchanged (Lap XY = 0) and the
+  lattice {v : A v in Z^2} unchanged. Pattern-preserving. Correct.
+* g -> U = g + (X(X-1) + Y(Y-1))/2 adds 2 to the Laplacian, matching "Lap g + 2". Correct.
+* Lattice consistency: the search compares only one fundamental domain of the DATA lattice. That suffices only if the
+  generated pattern, pulled back by the found (S, t), is periodic under the data lattice. Not checked by the script.
+  Checked here: in the found orientation, all 9 W = 600 rows agree on a block of 3 periods x 3 periods. With one
+  minority cell per period (11.2) a lattice mismatch would show inside one fundamental domain anyway.
+* Affine difference [proved, in the identity orientation]: equal Laplacian patterns and equal Hessians give a
+  difference D = (integer affine) + (periodic) with Lap D = 0; a periodic discrete-harmonic function is constant
+  (maximum principle on the torus), so D is affine; integer values at 0, e1, e2 make it integer affine. Translations by
+  lattice vectors change F only by integer affine functions (A Lambda in Z^2), so translations reduce mod Lambda and
+  the version sets {F(X - t) + m X} coincide, including after the K window, which acts on the same linear parts.
+  This needs S = identity (or a symmetry of the pattern). Identity is in every row's match set, so it holds. A
+  reflection S with S^T A S != A would NOT give equal version sets; the argument must name the identity orientation,
+  not "a common orientation".
+
+### 11.2 Could it pass vacuously or by construction? Partly yes.
+The pattern's mean is a + b = 2 + 1/c0 and the lattice is a function of A (L15 `lps_lattice_hnf`). If the pattern
+has two value levels with a single minority cell per period, then given its value multiset it is fixed by the lattice
+up to translation, and any arrangement matches.
+* W = 600 (all 9 rows, data patterns): the four c0 = 4 rows have multiset {0: 1, 3: 3}: forced; a random shuffle
+  of the data values matches in 100% of trials (they also match in all 8, or all 4, orientations). The other five
+  (c0 = 9, 12, 12, 9, 33) are discriminating: shuffle match rates 0.06, 0.005, 0, 0.005, 0 (200 shuffles each).
+  For c0 = 4 the only information left is the multiset (3 multisets of 4 values in 0..3 have sum 9).
+* W = 7801 (468 rows, generated patterns, equal to the data by the match): 22 forced, all c0 = 4, carrying 26.1% of
+  the circle-Hessian cell weight (weights: L15 patterns.json cells, summed over its widths; approximate). Of the 446
+  others, 424 have shuffle match rate 0 (40 shuffles), 8 below 0.05, 14 in [0.05, 0.25), none above.
+* Orientation criterion: weak by itself. Forced rows match every orientation; most others match all four diagonal sign
+  flips. The common orientation is decided by the rows that match only {I, -I}. Not vacuous, but "one common
+  orientation" is less evidence than it sounds.
+* Mutants (W = 600): changing one generated residue value by +1 or -1 (6 residues x 2 signs per row, or all
+  residues for c0 = 4) makes the search fail in every case: 8/8 for each c0 = 4 row, 12/12 for the others. The test
+  is not satisfiable by construction once a value is wrong.
+So: real evidence for about 74% of the circle weight; for the c0 = 4 Hessians (26%) the match only confirms the
+multiset. PIECES 3e should say this.
+
+### 11.3 The pre-registration
+* Timing: `gen_catalog.py` with the W = 600 result was committed at 22:55:12, `PREREG_catalog.md` at 22:55:45. The
+  file says the text was sent to the orchestrator about 22:52, before the run. I could not confirm that from the
+  orchestrator transcript (the last 100 events do not reach back that far). Status: plausible, not independently
+  verified; the orchestrator can confirm from its own log.
+* The mirror deviation is not a change of criterion. annals_odo enumerates one side (c0 x1 > 0); a mirror Hessian
+  (b, a, c) is looked up as its mirror circle, and the search still runs over all 8 signed permutations. The
+  normalisation SW (S -> S . swap) only relabels the found orientation; it adds no freedom. I checked SW against S8's
+  ordering: diagonal (sx, sy) . swap = antidiagonal with the same (sx, sy), index + 4, and back. Correct.
+  It does rest on the reflection symmetry of the LPS construction, which is standard but should be cited.
+
+### 11.4 What still comes from data
+Correctly listed in 3e: tangency-point Hessians (0.956%), "other" (0.110%), the 9 circle Hessians absent from
+annals_odo at K = 400 (0.032%). Missing or overstated:
+1. **Which Hessians are in the catalogue.** gen_catalog takes the Hessian list from the data segmentation and only
+   checks each one's pattern. A catalogue from construction would enumerate circles up to K and let the continuum
+   select them; that has not been done. The claim is "patterns from construction", not "catalogue from construction".
+2. **"Generated: 100% at 600, 98.90% at 7801" counts unit circles and the band (77.4% of cells at 600, 55.7% at
+   7801) as "trivially generated".** gen_catalog never compares them. They are integer-Hessian quadratics with trivial
+   lattice and constant Laplacian (a + b), so the claim is true, but it has no LPS content and was not checked. Report
+   the compared share separately: 22.6% at 600, 43.2% at 7801.
+3. K = 400 was chosen to cover the data's curvatures.
+4. Not done (stated in 3e): building the generated catalogue and running exp_cont / crit_stream on it. Until then the
+   downstream equality is [proved by 11.1] only for the identity orientation, which holds.
+
+### 11.5 Fixes requested
+1. 3e: report the forced share (c0 = 4: 26% of circle weight at 7801, 4 of 9 rows at 600) as matched by construction.
+2. 3e: report the compared share separately from the trivially generated integer-Hessian share.
+3. 3e: rename to "patterns from construction"; the Hessian list is from data.
+4. gen_catalog.py: add the periodicity check (data lattice vs generated lattice in the found orientation) and a
+   mutant self-test; state the affine argument for the identity orientation.
+5. PREREG: have the orchestrator confirm the 22:52 message time in its log.
