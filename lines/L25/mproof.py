@@ -25,11 +25,15 @@ import annals_odo as AO
 def own(P, x): return [i for i, s in enumerate(sqs_at(x)) if s in P[3]]
 
 def all_pieces(p):
-    out = []; st = [p]
+    """all iterated subtiles of p, each placement once (the overlapping twins T_1^+- share the subtree of Q, so a
+    tree walk would repeat it at every level)."""
+    out = []; st = [p]; seen = set()
     while st:
         y = st.pop()
         for (k, lab) in subs_of(y):
-            out.append(k); st.append(k)
+            key = (k[0], k[5], k[6])
+            if key in seen: continue
+            seen.add(key); out.append(k); st.append(k)
     return out
 
 def covers(Ap, Bp, x):

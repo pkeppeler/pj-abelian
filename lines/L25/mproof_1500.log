@@ -1,0 +1,19 @@
+   W211 END 18456
+   W22 ALL ci=1 30856
+   W22 ALL ci>1 203696
+   W31 BS2 24608
+   W31 ONE 182176
+   circles 3076
+   web points 459792
+   DIAG S-step decomposes diamond (owns 1, partner 2) 1472
+   DIAG S-step decomposes diamond (owns 2, partner 1) 1712
+   DIAG S-step decomposes ford (owns 2, partner 1) 17792
+   DIAG S-step decomposes gen (owns 1, partner 2) 12080
+   DIAG S-step decomposes gen (owns 2, partner 1) 14144
+K = 1500 time 938.2s
+RESULT PASS
+
+real	15m38.708s
+user	15m33.746s
+sys	0m0.627s
+exit 0
