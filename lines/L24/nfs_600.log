@@ -1,0 +1,18 @@
+   TR child circle != P: P kept: True 392
+   TR child circle = P (entered): new P is a parent of P not among C_prev's parents: True 3304
+   TR entering a Ford piece: new P is the line: True 2120
+   centre SP: split at Ford, interface parent line, same-sign True 216
+   centre TT: x is a two-tile point of every tower level's world: True 216
+   junction SP: split at Ford, interface parent line, same-sign True 3360
+   junction TT: x is a two-tile point of every tower level's world: True 3360
+tower kind sequences (A down to the split level): 18 distinct; longest 8
+     1240 ('Ford',)
+     1128 ('generic', 'Ford')
+     384 ('generic', 'generic', 'Ford')
+     216 ('Ford', 'Ford')
+     128 ('generic', 'Diamond', 'Ford')
+     120 ('Diamond', 'Ford')
+     72 ('generic', 'generic', 'generic', 'Ford')
+     64 ('Diamond', 'Diamond', 'Ford')
+POS: min distance from x to an interface end, by kind: {('Diamond', 1): 1048, ('Ford', 1): 2992, ('Ford', 2): 464, ('Ford', 3): 208, ('Ford', 4): 72, ('Ford', 5): 40, ('Ford', 6): 16, ('generic', 1): 1560, ('generic', 2): 360, ('generic', 3): 144, ('generic', 4): 192, ('generic', 5): 48, ('generic', 6): 80, ('generic', 7): 40, ('generic', 8): 8}
+K = 600 time 183.6s
