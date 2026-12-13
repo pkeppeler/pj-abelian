@@ -156,3 +156,47 @@ two routes are different objects at the same x, and "even-s T4 is off the path" 
 - In sec. 2, mark the (EF-4) lattice and slope clauses as still open.
 - Mark L24 Lemma 10.4 as not yet refereed.
 - Gate pchain_check.
+
+## 6. Addendum: PCHAIN changes up to 18c11ca (87185d1 gates and sec. 5; a41a6ca step-2 coverage), and JC 2.50/2.51
+
+Sec. 1-5 above referee 4026dd4. The terminal-step citation fixes L27 announced are not in 18c11ca. **F1, F2 and F3 are
+still open.** 18c11ca's PCHAIN still says "At a Diamond terminal, A_n is a Diamond at a pole".
+
+**6.1 Gates (87185d1): item 4 now PASS WITH FIX.**
+- Rerun from `git archive 18c11ca lines` at 1500 is byte-identical to the committed log, RESULT PASS
+  (`pchain_rerun_1500_18c11ca.log`). So is `dt2b_coverage.py 1500`.
+- My four mutants against 18c11ca (`r25_mutants_600_18c11ca.log`) all print RESULT FAIL now: M1 sign relabel, M2
+  parity flip, M3 annals_succ s + 1, M4 matcher without the lattice test (UNMATCHED trips "every chain terminal").
+- Still ungated:
+  - the 1,712 Diamond-terminal chains with a Ford A_n (F1): their split and signs are not checked;
+  - N1-N4 are printed, not gated;
+  - the descent below a Diamond A_n is not checked;
+  - the process exits 0 on FAIL, so only the RESULT line signals a failure.
+- `dt2b_coverage.py`: "Other class never occurs" is read off the log. No gate asserts it.
+
+**6.2 Step-2 coverage (a41a6ca), the orchestrator's open question: PASS.** The successor-face names on the 6 faces
+(4 junction faces to the 2 T5 faces, T5 to T5) are proved by DT2(b) at every **non-terminal** Q on a chain:
+- such Q are generic, in Annals or mirror order, with 0 or 1 unit parent (dt2b_coverage 1500: all 4 classes, all 6
+  faces witnessed, nothing else);
+- Annals order: `dt2b_sym.py` plus R21 1.4;
+- mirror order: R21 1.6;
+- one unit parent: the same curvature-free identities, plus 11.20 (R21 C7 FIX applied);
+- R21 1.6's mirror search left out the faces with Q/S members. That is harmless only via P4 (distinct ρ mod L_Q, so a
+  match names the successor). Cite P4 at mirror Q (11.11/11.20) there.
+
+At terminal Q, DT2(b) is not needed: the terminal instance's kind and parity are fixed by P1/P2 one level up. Agreed.
+So JC 2.50's "[cert to 1500]" face-graph closure is [proved via DT2(b)], given P1/P2/P4 at these Q and the IH.
+
+**6.3 PCHAIN sec. 5 and JC 2.50/2.51 against my item 3 (written first, 4487c6d): agree.**
+- All three conclude that no even-s T4 row is consumed on the junction route, and that the c4 = 0 centre has no (R2)
+  step.
+- 2.50's consumer table adds rows 7-9: the transfer lemma, the (EF-4) tile part, and (S-inst). These need the
+  **non-U members as actual pieces**. On the chain route they are only ever produced by T5 and odd-s T4 steps, which
+  L23 proves with full identification.
+- R21's ruling on 2.49 (referee_22 sec. 5.1) counts even-s faces that step into Ford terminals: 1,372 at 600. It does
+  not say whether a (P) trace takes such a step. DT2(b) answers that: no junction chain does. So R21's FAIL bites
+  L21's own 2.34 route, not the PCHAIN route. No disagreement.
+- Still on the path, as in sec. 3: the (EF-4) lattice and slope clauses ((S-inst), 11.22), F1-F3, and the unrefereed
+  L24 Lemma 10.4.
+- PCHAIN sec. 5's caveat says it did not audit JC after 2.45. I did (2.46-2.49 consumers, sec. 2): nothing further
+  consumes (R1)-type or even-s inputs.
