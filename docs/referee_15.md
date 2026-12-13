@@ -953,3 +953,24 @@ fitted and verified. The argument is correct given bilinearity.
   - 11.20 inherits R16's κ (mirror) and L23 11.15/11.16, which I have not refereed.
   - The canonical (R2) claim for the 2,576 rows is therefore "[proved at every generic Q, given 11.20's cited bases]".
 - I did not rerun `annals_unit_vac.py` or the mirror scripts in this round. A full referee of 11.20 should do both.
+
+**13.1 The orchestrator's three questions on 11.20** (at 73f945d; `annals_unit_vac.py` rerun by the orchestrator,
+IDENTICAL; not rerun by me).
+- (a) *Mirror P3 and P4.*
+  - φ: G_m -> G is an isomorphism: it is a relabelling that preserves the figure's adjacency (referee_17 sec. 2,
+    proved; sec. 1.2 for the FIX that it is not an automorphism of G). So P3's torus and lift checks transfer.
+  - ρ-distinctness uses 6.1-EDGE in the **EDGE / closed-region sense**: conclusion (3) (the 3-cell points are the
+    endpoints of E-pair arcs) plus (F2). A vertex lies in exactly 3 cells, and those 3 cells determine the face, so two
+    faces cannot share a ρ. This does not use P.threes beyond its existence clause, so it is not circular (sec. 13).
+- (b) *IH case split at one unit parent: exhaustive.* Q1 = (C1; C4, C2, C3) and Q2 = (C2; C3, C5, C6) both contain
+  the unit C3. A quadruple's kind is fixed by its parents:
+  - a line among them gives a Ford circle (the Ford base 11.14/11.16, including Ford with a unit parent, 11.4 P7, and
+    c = 4);
+  - a second unit parent gives a Diamond (11.15);
+  - otherwise it is generic with exactly one unit parent (lower c0, same induction).
+  There is no fourth kind. The only residual inputs are the bases themselves (not refereed by me) and 9.7 for the
+  Diamond base (R18 PASS WITH FIX).
+- (c) *Vacuity universe.* Claim 7.5 quantifies over the touching triples of the figure. L23 11.5 (P1) identifies
+  these with the 18 symbolic triangles, and the faces of G are the 12 orbits of 11.7 (P3/P4). The vacuity check
+  covers both lists. I accept this as consistent with 11.5/11.7, but I did not re-enumerate the figure's triples
+  myself.
