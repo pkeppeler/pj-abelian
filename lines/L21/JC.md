@@ -1644,10 +1644,13 @@ symbolically for a Farey triple; that looks routine but is not done.
   A fixed is the Apollonian chain on {A, Y}. Walk back X <- pred while pred's parents contain A and Y; the walk
   length is the index k.
 - **Positions are constant along each series.** The x-position in A's frame (one of the eight seam ends) is the same
-  at every k: 376/376 (series, A label) at 600, 168/168 at 300. So along a fixed series the claim at A is literally
-  the same statement, and AFF in k is not even needed for it. What AFF would be needed for is to show the junction
+  at every k: 376/376 (series, A label) at 600, 168/168 at 300. This is vacuous on the 100 singleton series; it is a
+  real check only on the 88 multi-circle series (176 (series, label) pairs) at 600 (R16). So along a fixed series
+  the claim at A is literally the same statement, and AFF in k is not even needed for it. What AFF would be needed for is to show the junction
   stays at that position for all k.
-- **Not finitely many series.**
+- **Not finitely many series [proved].** Every Ford circle A with q >= 2 is the slot-2/3 parent of some generic X
+  with c4 > 0, for example a child of (A, Y, pred) with Y not the line. Each such A gives its own series, so no
+  finite family of per-series statements covers all A. The data show the growth:
 
   | K | series (A, Y, base) | distinct A | distinct (A, Y) |
   |---|---|---|---|
@@ -1670,7 +1673,7 @@ symbolically for a Farey triple; that looks routine but is not done.
 **Status of item 4.**
 - (B-F) reduction [proved].
 - Slot 1 ⟹ c4 = 0 [proved].
-- c4 = 0 [proved by z3, given L1-L3 (cert)].
+- c4 = 0 [proved by z3, given L1-L3; L1-L3 derived in sec. 2.42, so proved given L23 11.16 FE plus the size-2 base].
 - c4 > 0 [cert only]; AFF per series does not close it (unbounded series count); the open lemma is stated above.
 
 ### 2.42 L1-L3 derived from L23's Ford frame equivariance: c4 = 0 proved outright (orchestrator suggestion 1)
@@ -1684,10 +1687,11 @@ symbolically for a Farey triple; that looks routine but is not done.
 - My stored slots are annals_odo's `enumerate_quads` slots, because L24's build_all calls it. A child of rotation r
   has parents (C, A[1], A[2]) and vectors (b21 - i b32, b32, b13 + i b32).
 
-**STORED.** A Ford circle's stored slot 1 holds its larger Ford parent.
-- For q >= 4 this is FE's CL premise, L23 11.16 [cited, proved there].
-- For q = 3 it is the finite base [cert]. Data: "P1 den = max" holds for 568/568 blocks.
-- So only two role placements occur: line in slot 2 (FE class "mirror") or line in slot 3 ("cw").
+**STORED [proved by construction, every q >= 3].** A Ford circle's stored slot 1 holds its larger Ford parent.
+`enumerate_quads` gives every child stored parents (C0, A[1], A[2]), where C0 is the parent node's circle, and a
+proper quadruple has c0 greater than its parents (Annals l.840). So stored slot 1 is the child's largest parent
+(R16, referee_17 sec. 14). Data: "P1 den = max" holds for 568/568 blocks, as corroboration. So only two role
+placements occur: line in slot 2 (FE class "mirror") or line in slot 3 ("cw").
 
 **Checks.** Each one runs for L = (±1, 0) and both placements. C's vectors come from FE: g_C(p54(q1, q2)).
 - **(L1) [proved, 4 cases].** X's six Def. 7.1 pieces are placed at s (v_kj - i v_kj)/2. Under one D4 map g_X they
@@ -1703,14 +1707,15 @@ symbolically for a Farey triple; that looks routine but is not done.
   - T2/T3 with m > o: B is the parent of C's quadruple, and C replaced B's (m - o)-parent. B's line is in slot 3 iff
     o < m - o (B in X's slot 2), or iff o > m - o (B in slot 3). Checked for both placements of B and both orders of
     o and m - o.
-- **Not covered by FE.** These remain [cert, finite]:
-  - Ford blocks of size 2, which have c = 4 (FE needs c > 4). Their layout is four unit squares, D4-symmetric
-    (c4z_layout: all four D4 matches).
-  - The q = 3 base of STORED.
+- **Not covered by FE.** Ford blocks of size 2, which have c = 4 (FE needs c > 4), remain a trivial base: their
+  layout is four unit squares, D4-symmetric, so c4z3 quantifies their orientation (c4z_layout: all four D4 matches).
+- **One map per σ-pair (R16, referee_17 sec. 13.1).** z3 encodes one map per orientation class, h5 or h1. The
+  layouts match under both members of a σ-related pair ({h5, h7} or {h1, h3}), and every claim is σ-invariant: σ
+  about the block centre swaps E1 ↔ E2 and E3 ↔ E4, which preserves the same-sign partition, and a one-owner pair
+  stays one-owner. So encoding one map per pair is sound.
 
-**Consequence.** Item 4 on c4 = 0 (sec. 2.41: BF, JUN, CEN) is [proved], given:
-- L23 11.16 FE (proved there), and through it Def. 7.1 / Lemma 5.1;
-- two finite base checks (size-2 blocks, and q = 3 for STORED).
+**Status: item 4 on c4 = 0 (sec. 2.41: BF, JUN, CEN) is [proved given L23 11.16 FE (under referee R19) plus the
+trivial size-2 base].** Through FE it also rests on Def. 7.1 / Lemma 5.1. The scripts now exit with status 1 on FAIL.
 
 c4z_layout.py stays as corroboration, and its rules agree with the derivation. The c4z3.py header now records the
 fcz3 provenance: L24 28bcd18.
