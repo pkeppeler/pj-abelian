@@ -11,17 +11,22 @@ Exactness: a point is x = (hL - fh, beta L - fb) with integers fh = floor(hL), f
 enclosures). Orientation signs det(b - a, c - a) are elements a0 + a1 h + a2 beta + a3 h^2 + a4 h beta + a5 beta^2
 with integer a_i, evaluated with rational enclosures of h, beta (2^-120); sign undecided -> triangle treated as
 unblocked (never happens here). Search uses floats; every triangle used is re-verified exactly.
-usage: python3 check_k7_2d.py [W0=200] [seed=0] [tries=20]
+usage: python3 check_k7_2d.py                      verify certs/k7_2d_blocking.json deterministically (default)
+       python3 check_k7_2d.py search W0 seed tries  randomised search, writes certs/k7_2d_blocking.json
+                                                    (the committed file: search 200 0 300)
 """
-import sys, math, itertools, random
+import sys, math, itertools, random, json, os
 from fractions import Fraction as Fr
 import numpy as np
-from common import load_c, H_ENC, BETA_ENC
+from common import load_c, H_ENC, BETA_ENC, HERE
 
 c = load_c(); Wmax = max(c)
-W0 = int(sys.argv[1]) if len(sys.argv) > 1 else 200
-seed = int(sys.argv[2]) if len(sys.argv) > 2 else 0
-tries = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+SEARCH = len(sys.argv) > 1 and sys.argv[1] == 'search'
+CERT = os.path.join(HERE, 'certs', 'k7_2d_blocking.json')
+if SEARCH:
+    W0, seed, tries = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+else:
+    saved = json.load(open(CERT)); W0 = saved['W0']
 hl, hh = H_ENC; bl, bh = BETA_ENC
 hf, bf = float(hl), float(bl)
 pts = {}
@@ -84,9 +89,13 @@ for par in (0, 1):
             m = ((d1 > 1e-12) & (d2 > 1e-12) & (d3 > 1e-12)) | ((d1 < -1e-12) & (d2 < -1e-12) & (d3 < -1e-12))
             idx = np.nonzero(m)[0]
             return [oW[i] for i in idx[:3]]
-        best = []
-        rnd = random.Random(seed * 1000 + par * 10 + v + 5)
-        for t in range(tries):
+        if not SEARCH:
+            best = saved['sets']['%d,%d' % (par, v)]
+            assert all(W in pts and W % 2 == par and pts[W][3] == v for W in best)
+        else:
+          best = []
+          rnd = random.Random(seed * 1000 + par * 10 + v + 5)
+          for t in range(tries):
             order = S_pool[:]; rnd.shuffle(order)
             S = []
             for p in order:
@@ -99,11 +108,17 @@ for par in (0, 1):
         S = best; ok_all = True
         for a, b, d in itertools.combinations(S, 3):
             wit = blocked_f(xy[a], xy[b], xy[d])
+            if not wit:   # deterministic fallback: scan every other-valued point exactly
+                wit = oW
             if not any(inside(z, a, b, d) and pts[z][3] != v for z in wit):
                 ok_all = False; break
         lb = (len(S) + 1) // 2 if ok_all else 0
         total += lb
-        report.append((par, v, len(S_pool), len(S), ok_all, lb))
+        report.append((par, v, len(S_pool), len(S), ok_all, lb, S))
         print('parity %d value %+d: %4d points; blocked set |S| = %d, exact check %s -> >= %d convex pieces of this value'
               % (par, v, len(S_pool), len(S), 'OK' if ok_all else 'FAILED', lb), flush=True)
+if SEARCH:
+    json.dump({'W0': W0, 'data': 'data/c_W.tsv', 'search': [seed, tries],
+               'sets': {'%d,%d' % (r[0], r[1]): r[6] for r in report}}, open(CERT, 'w'), indent=0)
+    print('wrote', CERT)
 print('RESULT: on W = %d..%d, K7_2 needs >= %d convex pieces in total (both parities); fewer is excluded' % (W0, Wmax, total))
