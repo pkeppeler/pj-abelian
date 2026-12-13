@@ -1580,6 +1580,31 @@ elementary parabola geometry.]
 - A proof of (M_k) is open. It is the same open content as "what fixes the free integer per ladder level"
   (RECURSION.md 2.7).
 
+**13.10 Joint least action does not isolate the wall either [cert, `wallpin2.py`, log `wallpin2_4800.log`].** Lower
+U* by 1 on the union A of the owned cells of a set of wall records, and test admissibility as in 13.8, with and without
+the side wall's contribution.
+- (a) Every one of the 224 zero-saddle pairs (k, k+1): inadmissible even with the side wall discounted, 224/224.
+- (b) The whole 89-record contact component: still inadmissible with both the side and top walls discounted
+  (9,323 failing cells).
+- (c) All 91 wall records: the same (9,349 cells).
+- (d) All 563 records' owned cells: the same (39,182 cells). The failures sit where A borders unowned cells: the
+  residue bands, creases and small pieces that L29's segmentation leaves to free cells.
+- Conclusion: no union of record domains is pinned by the wall alone. The joint least-action route to (M_k) fails as
+  posed. Lowering is always blocked first at the boundary with the free (residue/crease) cells between pieces.
+
+  A least-action proof of (M_k) would therefore have to lower the free cells along with the records, i.e. work with
+  L29's full system (versions plus free cells). The wall is then the only remaining sink contact, but the free cells
+  carry no formula, so the argument is no longer about the contact laws.
+- **The 2 isolated wall records.**
+  - #1: A = (2, 0, 0), β = (-4801, 0), 784,801 cells, rows 3272-3599. This is the band piece U* = X(X - L) of the
+    half-strip, v = 0, and it is not a ladder level. It touches the wall identically: F(0, Y) = 0 for all Y. In the data it
+    has no zero envelope saddle with any wall record. I did not analyse why: its transition to P_0 is the band
+    boundary row c, not a saddle contact. So it is a separate base case.
+  - #470: A = (2, 1, -5), the ladder level P_5. It is small (608 cells, rows 80-106, X <= 51), near the top-left
+    corner. Its neighbours P_4 and P_6 near the corner are absent from the records: L29's segmentation keeps only
+    seeds >= 40 cells and periods <= 12. So it is isolated by missing data, not by a different mechanism. It touches
+    the wall (13.5's 91/91), as R1 predicts for a ladder piece.
+
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
   line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are
