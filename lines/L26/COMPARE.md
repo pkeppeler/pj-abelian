@@ -430,6 +430,8 @@ Then u_P(z) >= 0.
 | `cmp_flux.py K [DMAX]` | Lemma F0 at every seam end of L24's `seamend.py` enumeration and every SG configuration of `sginherit.py`; tables of sec. 3.2-3.3 | `cmp_flux_300.log` |
 | `cmp_sg.py K` | F0 at every SG configuration, generic and FD tiles (sec. 3.4) | `cmp_sg_300.log` |
 | `cmp_ls.py K [DMAX]` | LS at every two-exit configuration; the predicate φ (FD split step on the ancestor chain); sec. 6 | `cmp_ls_300.log` |
+| `cmp_ch2.py K [--fd]` | independent CH certificate via L25's L*-chains (sec. 9.5); needs lines/L25 | `cmp_ch2_300.log`, `cmp_ch2_fd_150.log` |
+| `cmp_sgm.py K [--fd]` | SG-CH: CH by global-extension values, telescoped level terms (sec. 9.3) | `cmp_sgm_300.log`, `cmp_sgm_fd_150.log` |
 | `cmp_recur.py K` | the naive "isolated defects" criterion for R(C) (fails: P = -2 occurs, adjacent P <= 0 points everywhere) | `cmp_recur_300.log` |
 | `cmp_cousin.py K [DMAX]` | GHOST: u_P at the two exits of one-square corners (the sec. 4.2 configuration); pair table for cousins | `cmp_cousin_150.log` |
 
@@ -553,6 +555,35 @@ exits individually anyway.
 - So the route never yields a wrong value. It breaks exactly where it must. The FD web needs Annals Lemmas 4.2 / 4.6
   instead of (M), and the same is true here.
 
+### 9.5 Independent certificate of CH (`cmp_ch2.py`)
+
+Chains come from L25's combinatorial machinery (`lines/L25/l25common.py`, on the merged branch):
+- pieces are L25's placed records;
+- two pieces are linked iff they are L*-related (same circle, centroid difference in Λ_C \ {0}, slope difference
+  A_C λ: LAP Lemma 0) and their footprints meet;
+- chains are the connected components of that graph.
+No odometer values are used. cmp_sgm instead groups by global-extension values. The neighbour placements are
+±(v_i0, a_i0) from `annals_odo.vi0`. The N = 0 count is computed from labels: Ford levels whose squares at x lie in
+two subtiles of the same sign.
+
+| run | configuration (per exit) | CH found, N = 0 | CH not found |
+|---|---|---|---|
+| generic, c <= 300 (`cmp_ch2_300.log`) | one-owner, 1 exit | 8,368 | 0 |
+| | corner, per exit | 11,104 (= 5,552 × 2) | 0 |
+| | split | 1,152 | 0 |
+| FD control, c <= 150 (`cmp_ch2_fd_150.log`) | one-owner, 1 exit | 1,164 | 1,136 |
+| | corner, per exit | 1,192 | 88 |
+| | split | 416 | 360 |
+
+**Agreement with cmp_sgm (sec. 9.3).**
+- Generic: both find CH at all 15,072 configurations (20,624 exit evaluations), so 0 disagreements.
+- FD control: the failure counts coincide category by category: 1,136 one-exit; 88 corner exits (cmp_sgm's 44 + 44
+  single-exit misses among its 144 corners); 360 splits.
+- Wherever CH holds, N = 0 in both.
+
+Where the two searches differ: cmp_ch2 uses only L*-links between pieces whose footprints meet, so its chains are
+the ones Lemma 0 produces. That is the form a proof of CH (L27) has to produce.
+
 ### 9.4 What this does and does not settle
 
 - **(A1) is reduced to CH + induction.**
@@ -641,7 +672,7 @@ subtile of T or of one of its six neighbours T + v_{i0}, with global extension G
 | 2 | Lap g = P at points interior to a subtile | Def. 9.3 restriction [cited] | (I1) for the parents |
 | 3 | Lap g = 1 at k = 2, non-centre points | **K2(C)** [comb]; Lemma 2 | W(C') for the chain circle |
 | 4 | (LB) at the four junctions and the c4 = 0 centre | **JC(C)** [comb]; N <= 1 [proved, FD-ID layout]; L24's 8.8 theorem (telescoping + Lemma 1 for A) | (I2) for every tile on A's tower (all circles < c, FD-SG at Ford levels); W(C_A) for Lemma 1 |
-| 5 | (I1) for C | Mass Lemma [proved, L21; refereed R12]; period sum (Lemma 10.1, (1.3)); **no generic k >= 4 point (NK4)** [proved, L21 K3.md sec. 1.1: Lemma 4T + Cor. 1, given cited Lemma 6.1 (with L23's edge-graph fix) and Claim 7.7 `c.applytop`]; R12 sec. 2.2 / LAP 6.1 counting | steps 1-4 |
+| 5 | (I1) for C | Mass Lemma [proved, L21; refereed R12]; period sum (Lemma 10.1, (1.3)); **no generic k >= 4 point (NK4)** [proved, L21 K3.md sec. 1.1: Lemma 4T + Cor. 1; PASS, R12 addendum 2; given cited Lemma 6.1 (with L23's edge-graph fix) and Claim 7.7 `c.applytop`]; R12 sec. 2.2 / LAP 6.1 counting | steps 1-4 |
 | 6 | (I2) for C | **CH(C)** [comb]; Prop. SG-CH (sec. 9.2) | (I2) for every tile in S's hierarchy (circles < c; FD-SG at FD levels) |
 
 Step 6 does not use steps 1-5. It can run at any point of the stage.
@@ -685,10 +716,13 @@ Step 6 does not use steps 1-5. It can run at any point of the stage.
 - Lemmas 4.1, 4.2, 4.5, 4.6 and Props. 5.4, 5.5 (FD base; FD-SG);
 - for the Mass Lemma and the partition of int T: Lemma 7.3 (T1, T2, T6), Thm. 7.4, Lemma 6.1 `l.topological`,
   Claims 7.6, 7.7, 7.9.
-- Lemma 9.6 is **not** used by the scheme. It may enter proofs of the combinatorial inputs.
+- Lemma 9.6 `l.induct-adjacency` is not used at the top level of the scheme. It **does enter through K2's proof**:
+  L25's CHAINS.md (13db1b7) proves K2 via DIAG, which uses Lemma 9.6.
+  - L25 found 9.6 false for Ford tiles. It is only certified per circle at generic tiles.
+  - So the scheme's dependence on 9.6 is exactly at generic tiles, inside K2.
 
 **Proved combinatorial input:** NK4 (no generic k >= 4 point in W; also k(cent) = 2 when c4 = 0). L21 K3.md
-sec. 1.1 (Lemma 4T, Cors. 1-2) [proved, given cited Lemma 6.1 `l.topological` with L23's edge-graph reading, and
+sec. 1.1 (Lemma 4T, Cors. 1-2) [proved; PASS, R12 addendum 2; given cited Lemma 6.1 `l.topological` with L23's edge-graph reading, and
 Claim 7.7 `c.applytop` with its verification of (P.ints)]. Earlier versions of this table listed it as open.
 
 **Exact hypotheses of the step-4 inputs (L24's wording, LAP 8.8):**
