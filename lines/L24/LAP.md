@@ -1005,6 +1005,61 @@ share x).
 **Consequence.** CJ-Lap (L26 DF.md sec. 5) holds given FD-SG, Lemma 0, (LE), and (SS) below. (SS) is needed because at
 an opposite-sign end ε = 0 and Lap g = 1.
 
+### 9.1 (SS): every Ford corner configuration is at a same-sign seam end [proved for c > 4; c = 4 finite cert]
+
+**Why it is needed.** R14's FIX. CJ-Lap uses FD-SG's same-sign value (ε = 1) at x. At an opposite-sign end ε = 0 and
+Lap g = 1, so CJ-Lap and DF-N both need (SS). L21's (SO) step 3 ("E2/E4 rather than E1/E3") is the same fact.
+
+**Statement (intrinsic, stronger).** Let F be a Ford tile and h one of the eight S-adjacent placements of F's Ford
+parents (L25 lemma96 / L26 `cmp_df.placements`). Let x be a vertex where F owns exactly two squares. Suppose x is a
+9.6D-failure vertex of h: for some diagonal pair (F-square s_a, h-square s_b) at x, no subtile of F owning s_a has an
+L*, R or S relation to h. Then x is a same-sign seam end of F: (q1, 0) or (q2, q) in Annals' sec. 4 frame (E2/E4
+in L23 10.14's frame). Every actual corner configuration (F, P, x) is such an x, with P occupying h. So it sits at a
+same-sign end.
+
+*Proof, c > 4* (`sssym.py`, log `sssym.log`). Frame and inputs as in sec. 9's `lesym.py`: Prop. 5.4 with the erratum,
+Lemma 5.1 (a), (b), and Def. 9.3 blocks via L23 9.6. c > 4 means q1 ≠ q2.
+- *Placements.* The eight placements are built exactly as L26 builds them, from v_i0 and a_i0 alone, with no flip
+  rule:
+  - circle C_i;
+  - centroid cent0 + i^s (v_i0 + i v_i0)/2;
+  - slope sig0 + (-i)^s (a_i0 - i a_i0)/2;
+  - squares: C_i's Ford tile [0, q_i)^2 translated to that centroid. The offsets come out integral and linear in
+    q1, q2.
+- *Step A (sympy, identities in (p1, q1, p2, q2) mod p1 q2 - p2 q1 = 1).* This is the table of (placement, block)
+  pairs with a positive relation. Three kinds are tested:
+  - L along the line: offset ±(0, q_i), slope ±(p_i, 0). This is L* for a unit circle.
+  - L along the other Ford parent when it is a parent: v(C2, C1) = v21. The ± absorbs Lemma 5.1(d)'s sign.
+  - S: i^s v(P, C)(1 + i)/2 and (-i)^s a(P, C)(1 - i)/2, as in annals_web.relation.
+
+  The table depends on which Ford parent is the parent of the other, so it is computed for q1 > q2 and for
+  q1 < q2. Each order has 10 related pairs.
+- *Step B (z3, linear integer arithmetic, all q1, q2 >= 1 in each order).* There is no:
+  - side of [0, q]^2;
+  - non-corner boundary vertex x other than (q1, 0) and (q2, q);
+  - diagonal pair (s_a inside F in block T, s_b outside F in placement H);
+  - with (H, T) outside the step-A table.
+
+  That is 704 queries, all unsat. So at every other boundary vertex, every diagonal pair has a relation, and x is
+  not a failure vertex. ∎
+- *Non-vacuity.*
+  - With the two same-sign ends allowed, 8 unrelated configurations are realised. These are the real failures.
+  - Deleting any one of the 20 table entries makes step B satisfiable, so every entry is used.
+
+*c = 4 (q1 = q2 = 1) [cert, finite].* The statement is intrinsic to F, and there are finitely many c = 4 Ford
+orientations. `sscheck.py 1500` (log `sscheck_1500.log`) gives, for c = 4: failures 8, all at same-sign ends; at the
+opposite-sign ends 8, all related (L*).
+
+*Census, all orientations of the sec. 9-10 construction* (`sscheck.py 1500`). For c > 4:
+- plain side: 129,408 pairs related by L, and 40,768 by S;
+- opposite-sign ends: 1,792 L and 1,792 S;
+- failures: 3,584, all at same-sign ends.
+
+L26's count of actual corner configurations (58,464 to c = 150, all same-sign) is consistent with this.
+
+**Consequence.** CJ-Lap is proved, given FD-SG, Lemma 0, (LE) and (SS). These are all proved, except the cited Annals
+inputs and the c = 4 finite certificates.
+
 ## 10. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
