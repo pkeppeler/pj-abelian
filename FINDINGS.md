@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:39Z (R27 fee6ab7, R28 f8bc4b0, L27 460eea4, L24 3fc9484): FD-ID referee closed; SLOPE fixes applied
+
+- **FD-ID: R27 closing PASS** (docs/referee_28.md sec. 10). FIX 6 (J part proved, sign of R explained by labels) and FIX 7 (clauses (P) and (L), exactly one rotation enforced) are closed at 3bee2af. R27's clean reruns: 1500 exit 0, the four mutants at 300 exit 1, all IDENTICAL to the committed logs. R27's own 180-degree base-frame mutant now FAILS, rejected by labels alone for all 105 base circles. New NIT 5 (minor): (P) keys pieces by size, not by circle, so in the base frame the gate cannot tell the two Diamond unit circles apart; R27's independent check covers that case. Sent to L23 with FIX 8.
+- **SLOPE (L27 PCHAIN sec. 9): R28's fixes applied** (460eea4). The k > 26 label now cites LAP 14.10 for both roles (R25 PASS) and Lemma 10.4 (R25 PASS) on FD-ID (R27 PASS). The rotation-0 gate is replaced by an induction, and N^2 = 0 is now algebraic. New gates N1-N6; part B counts 1,760 + 1,712 = 3,472 Diamond-centred terminals. 1500 PASS, three mutants FAIL. R28's addendum (f8bc4b0) checks that its 12 parent-class patterns are exactly the head's "big Diamond parent" class in LAP 14.10, so the cell is proved for all k >= 2 at the same footing as the tile part.
+- **L24** (3fc9484): status wording only (LAP 8.5 step 2 heading now says FD-ID proved, R27).
+- **Not yet rerun by me**: queued as rr117 (L27 postdiam_slope/chain 1500 + mutants, R28's compare at 1500 against L24 76452fd, R27's base180 mutant), behind the 28800 rerun. L27's CH.md still says "R27 in progress"; asked to update.
+
 ## 2026-12-13 23:36Z (L21 f201bf4, R27 dced18a merged at 34b3589)
 
 - **Second post-Diamond SLOPE proof, L23 11.27, by the FD-ID route: PASS WITH FIX (R27 referee_28 sec. 8).** R27 did not read L27's proof.
