@@ -57,6 +57,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | referee_23: L27 SINST (S-inst) + Lemma T |
+| R24 | (starting) | claude/referee-24 | referee_25: L27 PCHAIN (P-chain), audit and dependency check |
 | R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | referee_24: L29 PIECES 1b (Lemma 2, Lemma 7, Theorem 4, Theorem 3) |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | referee_22: L27 10.16 DT2(b) PASS WITH FIX (1faebea; sign table ungated). Now: L23 11.21 tile part |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: 11.20, 10.11-10.17, L32 corollary PASS (0e9d6fc). Next: L21 2.47, then L23 11.22-11.24 |
@@ -624,6 +625,22 @@ of linear forms are used, and the citations (dt2b_sym, refereed by R21; L32 for 
 mirror proof). Rerun sinst_check from a clean copy; mutate.
 
 Deliverable: docs/referee_23.md, and analysis/referee_23/.
+
+## R24: referee for L27 PCHAIN, (P) at junctions via the successor chain  (branch `claude/referee-24`)
+
+L27 PCHAIN.md (4026dd4) claims Theorem (P-chain) [proved given cited inputs]: at every level-1 junction of a generic
+X, A's tower has (G') no generic split, (D') first Diamond at a pole then a same-sign c = 4 split, (F') first split a
+same-sign Ford seam end. With its audit, this would take (R1-base), the (Omega) closure, (W2_g), ct_predict and
+(B-F, c4 > 0) for a Ford A at the base off the critical path of the Annals 10.3 re-proof. R24 referees:
+1. the proof of (P-chain), step by step, with every cited input checked against its source and status;
+2. the audit: that (R1), (R1-base), (W2_g) and ct_predict enter only through L21's (T7-g), and that (P-chain) gives
+   everything (T7-g) supplies to (P) (JC 2.26) and on to (FS), (N1) and JC;
+3. the dependency question: after (P-chain), which of the three open statements in the README ((R1-base); canonical
+   (R2) on even-s T4 rows, JC 2.34; the Ford base c4 > 0) is still consumed on the path to Lemma 10.3, and by what;
+4. pchain_check.py: rerun from a clean copy, mutate inputs, and check that its verdicts are gated (non-vacuous).
+R24 does not read L21's 2.49 audit until its own answer to item 3 is written, so that the read stays unanchored.
+
+Deliverable: docs/referee_25.md, and analysis/referee_25/.
 
 ## R23: referee for the piece-system theorems behind "the grid is exact"  (branch `claude/referee-23`)
 
