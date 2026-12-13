@@ -78,3 +78,29 @@ Per Hessian:
 - the gate results.
 
 Every deviation from this text during the run is reported as a deviation, not silently absorbed.
+
+---
+
+# Addendum A (pre-registered before running; 2026-12-13 ~23:10 UTC): circle Hessians missing from annals_odo
+
+**Data.** L29's list `lines/L29/results/gencat_7801.txt` (529a417): every line with status "circle not in annals
+enumeration (K = 400)". L29 lists 6; the orchestrator said 9. The 6 are tested, and any others L29 names later are
+tested the same way. Patterns come from `w7801_patches.json` (529a417).
+
+**For each missing circle M** (exact: curvature c = 1/r, centre (a − b, 2c), w = c·centre):
+
+- **(M1) Membership, decided exactly.**
+  - (a) Is M a packing circle? Test annals_odo's enumeration at K = 2000, both sides, all vertical images
+    (period 2 in centre-y).
+  - (b) Proof of absence: a packing circle C (curvature <= 400, or a unit circle, or a band line) whose OPEN disk
+    contains M, or which crosses M. Packing circles have disjoint interiors, so either fact proves M is not in the
+    packing.
+  - Expected (hypothesis H_M): M lies inside a packing disk C, internally tangent:
+    |centre_M − centre_C| = r_C − r_M.
+- **(M2) Relation to C under H_M.** A_C − A_M is rank-1 PSD. Run the T2 identity test of PREREG sec. T: is
+  F_M = F_C∘τ − φ(v·x) + affine? It is gated exactly as there: G1, G2, and a VOID result if every τ passes.
+
+**Success.** M1 decides membership for all 6 missing circles. Each is either a packing circle beyond the reduction or
+K, with its quadruple given, or not in the packing, with the containing or crossing circle given.
+
+M2 is reported per circle. It has no pass/fail threshold, since it is a hypothesis test.
