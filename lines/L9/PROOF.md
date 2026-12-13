@@ -7,9 +7,16 @@ independently by the orchestrator with an identical log (not Lean); **written** 
 named lines, listed for the referee in sec. 7); **cited** a published statement (C1-C3). Older tags [proved] in secs. 1-3
 mean "written, with every inequality, and refereed" (referee 1 on NOTES secs. 1-3, referee 2 on this file).
 
-**Status of the whole: complete; written steps refereed by referee 3a (`docs/referee_3a.md`), certificates audited by
-referee 3b (`docs/referee_3b.md`); all findings closed.** This is conditional on the trust base of sec. 0.1, not
-"proved" unconditionally. Every input of every step is Lean, cert, written or cited; nothing is open.
+**Status of the whole (revised 2026-12-13): the upper bound is complete on the trust base; the lower bound is
+conditional on one cited input whose published proof has a gap.** Written steps refereed by referee 3a
+(`docs/referee_3a.md`), certificates audited by referee 3b (`docs/referee_3b.md`); all their findings closed. This is
+conditional on the trust base of sec. 0.1, not "proved" unconditionally.
+* Upper bound h_inf <= h (switch ratio <= 2h): every input is Lean, cert, written or cited. It uses C1(a) only through
+  (a1).
+* Lower bound h_inf >= h: additionally needs C1(a)(a2) (maximality) for **every** circle of the band packing. The
+  published proof of (a2) (LPS Annals Prop. 4.3 Claim, Lemma 10.5) has a gap: L13 `C1a_followup.md` (ad774f6),
+  confirmed by referee 4 (`docs/referee_4.md` addendum, 293d115 / 9ef9116). (a2) is certified only for finitely many
+  circles. Referee 5's check (versions, errata, possible repair) is **pending**. See sec. 0 and sec. 6, C1(a).
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -20,18 +27,44 @@ tau = the real root of 2t^3 - t^2 - 3t - 2 (tau = 1.7148059167...), and
 
     h := (tau^2 + 2 tau - 1) / (2 (1 + tau^2)) = 0.6813970699...,      2h = 1.3627941...
 
-**Main Theorem (complete; written steps refereed by referee 3a, certificates audited by referee 3b; all findings
-closed. Conditional on the trust base of sec. 0.1: C1-C3, the certificates and the written arguments of the ledger in
-sec. 4.2. No open input.)** Let
-H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). Then
+Let H_switch(W) := min{H : e on the W x H grid has a full row of 2s lying in the band} (definition in sec. 1). By
+Steps A-C (sec. 5), the limits
 
-    H_switch(W) / W  ->  2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      cap_rows(W) / W -> h      (W -> inf).
+    H_switch(W) / W  ->  2 h_inf      and      cap_rows(W) / W -> h_inf      (W -> inf)
+
+exist, with h_inf := top of supp(u - b) [proved modulo C2]. The Main Theorem is stated in two halves.
+
+**Main Theorem, upper half (complete on the trust base of sec. 0.1; written steps refereed by referee 3a, certificates
+audited by referee 3b, all findings closed).** h_inf <= h, i.e.
+
+    limsup H_switch(W) / W <= 2h = (tau^2 + 2tau - 1)/(tau^2 + 1)      and      limsup cap_rows(W) / W <= h.
+
+Inputs: C1-C3, the certificates and the written arguments of the ledger in sec. 4.2. From C1(a) only (a1): every
+packing-circle Hessian m(C) lies in Gamma (Annals Thm 1.2, existence part). It does not use (a2).
+
+**Main Theorem, lower half (conditional).** If C1(a)(a2) holds for every circle C of the band packing, i.e. m(C) is not
+in int Gamma, then h_inf >= h. Hence H_switch(W)/W -> 2h and cap_rows(W)/W -> h.
+* Status of (a2). The published proof (LPS Annals Prop. 4.3 Claim, used as the base case of Lemma 10.5) has a gap. The
+  Claim is false as stated at q = 3: L13 `lines/L13/C1a_followup.md` (ad774f6), re-verified mechanically, hypotheses
+  included, by referee 4 (`docs/referee_4.md` addendum, 293d115 / 9ef9116; class A against cited input C1(a)(a2)).
+  Referee 5's check of versions, errata and a possible repair is **pending**.
+* What is certified. L13's exact certificates (ad774f6) cover (a2) for Ford circles with q <= 64 (1260 circles) and
+  gasket circles of curvature <= 150 (51 up to symmetry). Referee 5 audits these scripts; referee 4 did not. By
+  lower_bound_finitary.md sec. 3, no finite certified set gives h_inf >= h.
+* Monotone-limit form [proved, given LPS geometry; lower_bound_finitary.md sec. 2]. Suppose C_1 ⊂ C_2 ⊂ ... are sets of
+  circles exhausting the band packing, and (a2) holds on each C_K. Then h_inf >= h. Proof sketch: (a2) on C gives
+  Gamma ⊂ Gamma^C, so u >= u^C (the Gamma^C-solution). Gamma^{C_K} decreases to Gamma_LPS = {t <= 2 + m(z)}, whose
+  solution is u* without (a2). So u^{C_K} increases to u* uniformly, and top(u^{C_K}) -> h by P6. Any certificate of
+  (a2) that is uniform along an exhausting family (e.g. inductive over the Descartes / Farey tree) closes the lower
+  half; nothing else in this file changes.
+* LPS-free fallback [unconditional modulo C2]: h_inf >= h_L ~ 0.6708, i.e. liminf H_switch(W)/W >= 2 h_L ~ 1.342
+  (K_L relaxation, sec. 5). The inequality is rigorous; the value of h_L is numerical.
 
 The chain is:
 * A (discrete, exact, Lean): H_switch(W) = 2c(W) + 3, where c(W) is the cap of a half-strip problem.
 * B (T1): rescaled potentials converge to the viscosity solution u.
 * C (T3): c(W)/W -> h_inf := top of supp(u - b).
-* D (identification): u = u* (L10's construction), and top of supp(u* - b) = h.
+* D (identification): u = u* (L10's construction), and top of supp(u* - b) = h. u <= u* needs (a1) only (upper half); u >= u* needs (a2) for all circles (lower half, conditional).
 
 Algebra (h = closed form, 2h in (1.3627941, 1.3627942)): [Lean] L8 `Algebra.lean`: `tau_existsUnique`, `ratio_cubic`
 (root of 13x^3 + 23x^2 - 21x - 47), `ratio_mem`, `ratio_eq_two_h`, `h_sq_add_beta_sq`.
@@ -50,6 +83,11 @@ Algebra (h = closed form, 2h in (1.3627941, 1.3627942)): [Lean] L8 `Algebra.lean
 **Beyond Lean, the result rests on:**
 * (a) **Cited results C1-C3** (sec. 6): LPS (GAFA arXiv v2 and Annals), Crandall-Ishii-Lions, Federer. Flag: the C^{1,1}
   extension in LPS Thm 7.2 has a one-sentence proof in LPS (sec. 4.6).
+  * C1(a) splits into (a1) m(C) in Gamma (existence) and (a2) m(C) not in int Gamma (maximality). The trust base of the
+    **upper half** contains (a1) only.
+  * (a2) is **not** in the trust base. Its published proof has a gap (L13 ad774f6; referee 4, `docs/referee_4.md`
+    addendum 293d115 / 9ef9116; referee 5 pending). It is certified for Ford q <= 64 and gasket curvature <= 150 only.
+    The **lower half** is stated conditionally on (a2) for every circle (sec. 0).
 * (b) **Exact-arithmetic Python certificates**: every cert row of the ledger except FI-W, which is now Lean (its Python
   certificate is kept as a cross-check). These are rationals, Q(tau) exact, arb intervals and Bernstein, audited by
   referee 3b (`docs/referee_3b.md`, with follow-up at 411fd6e) including mutation tests. The orchestrator has rerun all
@@ -161,6 +199,12 @@ decomposition Q cap Omega = (union of disjoint open D_j) union N', u* = F_j on D
 
 Then u* = u (Step B's limit), hence h_inf = h, and the Main Theorem follows.
 
+**Which half uses what.** u <= u* needs only that u* is a supersolution (Hessians in cl Gamma): (a1) for packing
+circles, elementary for band and integer pieces. u >= u* needs the subsolution half (Hessians not in int Gamma), and
+for every non-integer Ford, wall-Ford and gasket piece that is (a2). So "u = u*" and the lower half are conditional on
+(a2) for all circles (sec. 0). Without (a2), u* is still the solution of the Gamma_LPS problem
+(lower_bound_finitary.md sec. 2).
+
 Proof chain (L9 NOTES 4.0):
 1. P5 + Eilenberg's inequality (Federer 2.10.25) [cited, standard]: a.e. line meets N' cap K countably.
 2. Lemma R (L9 NOTES 4.3) [proved]: with P2, P4 this gives Du* locally Lipschitz.
@@ -205,7 +249,7 @@ Paths: "L10" = `lines/L10/NOTES.md`, "L11" = `lines/L11/NOTES.md`, on branch cla
 | P2s | Du* continuous across the seam (oscillation O(dX + dY) over a seam gap) | written, using the hexagon diameter bound (G3) with constant 6.51 (Thm 5, 8.2; referee 2 noted the old 2.17) and Lemma G | L10 2.4, 8.2 | `hexagon_area.py` | 1892e5f |
 | P2w | C^1 up to the walls | written (hexagon version) | L10 3.2, 8 | - | 1892e5f |
 | P2x | d_xi u* = 0 on xi = 1/2; P0 - b = (eta - h)^2/2 on eta = h | written (exact) | L10 4.2 item 2e, 11.1 (E2); L9 NOTES 4.13 | `lemmaG_checks.py` | 473ece6 |
-| P3 | every Hessian on dGamma_3: Ford/wall pieces are packing-circle centres; integer pieces; band; gaskets | written + cited C1(a), C1(e) | L9 NOTES 4.5 (1a), 4.6, 4.9, 4.11; referee `docs/referee_C1.md` | - | - |
+| P3 | every Hessian on dGamma_3: Ford/wall pieces are packing-circle centres; integer pieces; band; gaskets | written + cited C1(a)(a1), C1(e); **(a2) conditional** | L9 NOTES 4.5 (1a), 4.6, 4.9, 4.11; referee `docs/referee_C1.md`. In cl Gamma: (a1). Not in int Gamma: (a2), needed for every non-integer Ford, wall and gasket piece; published proof has a gap (L13 ad774f6, referee 4 addendum 293d115 / 9ef9116; referee 5 pending); certified for Ford q <= 64, gasket curvature <= 150 only. Lower half only (sec. 0) | - | - |
 | P4 | Hessian entries <= \|c\| + 3; compacts meet only levels >= -N_K | written; outer localisation from Lemma G (the two-sided version is unproved and unused; referee 3a C2) | L10 4.2 item 4, 11.3 (corner) | - | 04dd5f8 |
 | P5 | N' in countably many rectifiable curves: seam (1-Lipschitz graph), Apollonian arcs, walls, eta = h | written (seam: L10 Thm 1); arcs cited C1(b); decomposition from Lemma G | L10 1.2, 6.4 | `seam_curve.py` | - |
 | N0 | \|N'\| = 0 (unfilled area -> 0) | written + cited C1(f) | L10 2.4, 3.2, 8 | `hexagon_area.py` | 1892e5f |
@@ -323,7 +367,7 @@ sentence. We do not re-prove it, and it is a citation-level input in the same se
 ## 5. What is proved unconditionally along the way
 
 * H_switch(W) = 2c(W) + 3 exactly, and cap_rows = c + 1 [Lean].
-* LPS-free lower bound: **liminf c(W)/W >= h_L**, the K_L relaxation's continuum cap
+* LPS-free lower bound (the fallback for the lower half while (a2) is open): **liminf c(W)/W >= h_L**, the K_L relaxation's continuum cap
   (L9 NOTES 5.1-5.3) [proved modulo C2]. h_L ~ 0.6708 [num]. A certified subsolution would make it a number
   (switch >= ~1.33); not done, method sketched (NOTES 5.4).
 * limsup c(W)/W <= 1/sqrt2 [Lean, `cap_lt_sqrt2`].
@@ -335,7 +379,8 @@ sentence. We do not re-prove it, and it is a citation-level input in the same se
 
 ## 6. Citations, and how the open-input list was closed
 
-No input is open. Each former open input and where it was closed (details in the ledger, sec. 4.2):
+**Open input: C1(a)(a2) for all circles of the band packing (lower half only; see sec. 0 and C1(a) below).** Every
+other former open input was closed as follows (details in the ledger, sec. 4.2):
 * (G2c-side) per family: walls FI-W; P side FI-P; Y side FI-Y + FII-Y + FII-U + S-Y (with "valid fan" as in sec. 0.1 (b):
   three-arc test plus strictly positive orientations on the real pieces; fan triangles read as convex hulls). The hexagon-level (1a)/(1b) route of the
   earlier sec. 6.1 is superseded for the Y side by L10 11.5: interiors (I) + contact injectivity (II') + (a) give the
@@ -346,12 +391,26 @@ No input is open. Each former open input and where it was closed (details in the
   206e5e5); convexity of R (written, L10 10.2).
 
 **Cited (published).** C1 has been **independently refereed** against the arXiv v2 text (fresh agent, `docs/referee_C1.md`,
-scripts `analysis/referee/`). We use arXiv 1208.4839v2, not the published GAFA version; numbering may differ.
+scripts `analysis/referee/`). That referee did not line-check the Annals maximality proof; referee 4 later found its gap
+(C1(a) below). We use arXiv 1208.4839v2, not the published GAFA version; numbering may differ.
 * **C1 Levine-Pegden-Smart, GAFA 2017 (arXiv 1208.4839v2), plus LPS Annals 2017 (arXiv 1309.3267) for (a):**
   * (a) cl Gamma = cl(P-down), i.e. cl Gamma = {t <= 2 + m(z)} with m(z) = sup over circles C of B of
-    (r_C - |z - centre_C|). Stated as Thm 1.2 in GAFA and **proved in LPS Annals** (1309.3267). Hence the Hessian at the
-    centre of a packing circle is on dGamma. Referee: OK. Normalisation is checked in L9 NOTES 4.11; the referee
-    confirms M(a,b,c) and the Ford/wall circles in B.
+    (r_C - |z - centre_C|). Stated as Thm 1.2 in GAFA; its proof is in LPS Annals (1309.3267). Normalisation is checked
+    in L9 NOTES 4.11; the C1 referee confirms M(a,b,c) and the Ford/wall circles in B. It has two halves, used
+    differently:
+    * (a1) m(C) in Gamma for every circle (odometer existence, Annals secs. 5-9, 10.1-10.4; not line-checked, but no
+      defect found; L13 certifies it exactly for Ford q <= 64 and gasket curvature <= 150). Used by the **upper half**.
+    * (a2) m(C) not in int Gamma for every circle (maximality). Used only by the **lower half**. **The published proof
+      has a gap:** the Prop. 4.3 Claim is false as stated (q = 3 counterexample, L13 `C1a_followup.md`, ad774f6), and
+      Lemma 10.5 uses the Ford/Diamond Claims as its base case. Referee 4 re-verified the counterexample mechanically,
+      hypotheses included, and classifies it as A against this cited input (`docs/referee_4.md` addendum, 293d115 /
+      9ef9116). Referee 5 (versions, errata, possible repair; audit of L13's certificate scripts): **pending**.
+      Certified (L13 ad774f6, exact, tile-based and tile-free): Ford q <= 64 (1260 circles), gasket curvature <= 150
+      (51 up to symmetry). The statement is believed true and agrees with every certified case, but it is not proved
+      for the remaining circles. A finite certified set does not give h (lower_bound_finitary.md sec. 3). An
+      exhausting family does (monotone-limit form, sec. 0).
+    * Without (a2): Gamma_LPS := {t <= 2 + m(z)} is contained in cl Gamma by (a1), and u* is the Gamma_LPS-solution
+      (lower_bound_finitary.md sec. 2).
   * (b) Thm 5.5: Apollonian curves have strictly monotone tangent angle (strictly convex). Lemma 6.1 is the
     medians/centroid statement; the splitting-point rule is the unnumbered paragraph after it. Referee: OK.
   * (c) Prop. 2.8 (U open, u in C^{1,1}(U), D^2 u in dGamma a.e. => viscosity sense). LPS write out only the
@@ -420,4 +479,5 @@ referee 3a. All findings are closed. The list stays as the reading order for any
    Referee 2 raised no open item in A-C.
 
 Cited, and to be accepted or checked against the sources: C1 LPS (refereed once, `docs/referee_C1.md`; in particular the
-C^{1,1} extension in Thm 7.2, whose proof in LPS is one sentence, sec. 4.6), C2 CIL, C3 Federer.
+C^{1,1} extension in Thm 7.2, whose proof in LPS is one sentence, sec. 4.6), C2 CIL, C3 Federer. C1(a)(a2) is not
+accepted: its published proof has a gap (referee 4), and the lower half is conditional on it (referee 5 pending).
