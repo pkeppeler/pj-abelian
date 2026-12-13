@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:57Z (L21 632cdc2, L23 M18 1ba52f1; reruns): set check, (UA) consolidation, Ford-seam lemma
+
+* L21 632cdc2 (merged 03ad6aa). Set check: every (U') use in CH up to 300 is a split-child pair, of two kinds.
+  (UA) at triple points: 360/360 match CH's "(T, N_a) c = 1" exits, 0 off-diagonal. (UA2) at two-tile points:
+  1-3 configurations 2912/2912; 2-2 configurations 2344/2344, where only the unit split child occurs.
+  Caveat, recorded in JC.md 2.10/2.11: at those points (UA) is EQUIVALENT to (U'), so this is one uniform target,
+  not a weaker statement. Also: R13-9 centre form of (E_L21) ("for some i") added; R13-5 applied in SG.md.
+  "A boundary piece and the piece across are left-adjacent" is FALSE without the triple-point anchor (warning kept).
+  Reruns from a clean copy: cc_split 300 and ua_twotile 300 IDENTICAL (28 s each).
+* L23 M18 1ba52f1 (REPORT 10.14, merged 85ee53c): vertex-level Ford-seam lemma. Frame: line in slot 3, q1 > q2.
+  Owners: T2- if a, b < q2; T1+ if a >= q2, b < q1; T1- if a < q1, b >= q2; T2+ if a, b >= q1. The seam meets the
+  boundary of F exactly at E1 = (q2, 0), E2 = (0, q2), E3 = (q1, q), E4 = (q, q1). L25's four Ford corner
+  configurations sit exactly at E2 and E4, where no admissible relation exists [cert]. Relayed to L26 for (DF).
+  Rerun annals_fordseam 1500 from a clean copy: IDENTICAL (49 s).
+* Other reruns closed out: R13 r13_fdsg 300 150 (843 s), r13_tower 600, r13_ustruct 600 identical apart from
+  timing lines; L27 n0_ford 400 and L21 jc_world 300 IDENTICAL.
+* T6 (Annals Lemma 7.3 T6) is the one cited input left under row 15. Self-proof assigned to L23 (next entry).
+
 ## 2026-12-13 18:49Z (L16 50d3096; L8 9a83d85): Pegden-Smart rate route is a dead end for the switch row; L8 M4 status
 
 **L16 NOTES 4.5: does Pegden-Smart Thm 22 give a window for c(W)? No, not with any existing input.** Recorded as a
