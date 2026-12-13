@@ -53,7 +53,7 @@ Labels:
    - **G2, G3, G5 are not proved in general.** They are statements about the layout of chains of tiles. They are the
      remaining gap, and sec. 5 gives the next candidate.
 6. **Consequence now:** (a2) holds for every circle of B with c <= 600 by a tile-based certificate (sec. 6.2)
-   [cert, conditional on the c <= 600 cross-check finishing as PASS; see the log]. Previously this was c <= 150.
+   [cert] (`crosscheck.py 600`: PASS, 1228 circles). Previously this was c <= 150.
    For general c, (a2) still rests on the Annals proof, which has the gap.
 
 **Verdict.** The chain induction is the right scheme for general circles: it passes every test. Its Step A has a
