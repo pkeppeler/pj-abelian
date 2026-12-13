@@ -1,0 +1,16 @@
+   opposite-sign Ford seam end on dF | x: K2 point (k = 2, not the centre) | (CJ) interior junction/centre of a piece: False 800
+   opposite-sign Ford seam end on dF | x: interior to a level-1 subtile (k <= 1) | (CJ) interior junction/centre of a piece: False 1664
+   opposite-sign Ford seam end on dF | x: interior to a level-1 subtile (k <= 1) | (CJ) interior junction/centre of a piece: True 2080
+   opposite-sign Ford seam end on dF | x: web point (on dT of a level-0 tile) | (CJ) interior junction/centre of a piece: False 2704
+   same-sign Ford seam end on dF | x: K2 point (k = 2, not the centre) | (CJ) interior junction/centre of a piece: False 320
+   same-sign Ford seam end on dF | x: interior to a level-1 subtile (k <= 1) | (CJ) interior junction/centre of a piece: False 216
+   same-sign Ford seam end on dF | x: interior to a level-1 subtile (k <= 1) | (CJ) interior junction/centre of a piece: True 4000
+   same-sign Ford seam end on dF | x: junction or centre of a level-0 tile | (CJ) interior junction/centre of a piece: True 400
+   same-sign Ford seam end on dF | x: web point (on dT of a level-0 tile) | (CJ) interior junction/centre of a piece: False 1808
+same-sign seam end NOT at a junction: ((28, (49, 20)), (9, (17, 6)), (-3, 3), (-3, 2), 'web point (on dT of a level-0 tile)')
+same-sign seam end NOT at a junction: ((28, (49, 20)), (4, (7, 4)), (-4, 2), (-3, 1), 'web point (on dT of a level-0 tile)')
+same-sign seam end NOT at a junction: ((28, (49, 20)), (9, (17, 6)), (3, 1), (3, 0), 'web point (on dT of a level-0 tile)')
+same-sign seam end NOT at a junction: ((28, (49, 20)), (4, (7, 4)), (4, 2), (3, 1), 'web point (on dT of a level-0 tile)')
+same-sign seam end NOT at a junction: ((28, (49, 20)), (4, (7, 4)), (2, 6), (2, 3), 'web point (on dT of a level-0 tile)')
+same-sign seam end NOT at a junction: ((28, (49, 20)), (4, (7, 4)), (-2, -2), (-2, -1), 'web point (on dT of a level-0 tile)')
+K = 150 time 11.6s

@@ -13,7 +13,7 @@ label (or a refereed project result); **[conjecture]** = not proved.
 |---|---|---|
 | Simplest comparison: is u_S = G_S - g superharmonic on int T0 \ T(S)? | **No.** Lap u_S > 0 at 42% of those points, < 0 at 19% (c <= 600) | [cert] `cmp_test.py`, c <= 600 |
 | Lemma F0 (flux identity): Σ_{z ∈ N(x) \ T(P)} u_P(z) = 1 - Lap g(x) for every piece P and x ∈ T(P) | exact, at all 115,008 seam ends and 15,072 SG configurations | **[proved]** (from W); [cert] check `cmp_flux.py 300 3` |
-| SE-i, SE-ii at seam ends with one exit (N(x) \ T(A) = {y}) | dev = 1 - Lap g(x). So SE there is a statement about Lap g(x) only | **[proved]**: 51,880 of the 115,008 seam ends to c = 300 (x off U + Λ; all 42,736 single-exit SE-ii instances among them) |
+| SE-i, SE-ii at seam ends with one exit (N(x) \ T(A) = {y}) | dev = 1 - Lap g(x). So SE there is a statement about Lap g(x) only | **[proved] reduction to [cert] values of P_{C0}** (R13-6): 51,880 of the 115,008 seam ends to c = 300 (x off U + Λ; all 42,736 single-exit SE-ii instances among them) |
 | SE at x ∈ U + Λ (a junction or the centre of a tile) | SE ⟺ Lap g(x) ∈ {0, 1}, i.e. SE there **is** (LB) | **[proved]** equivalence; no independent content |
 | SE at seam ends with two exits | dev + u_A(z) = 1 - Lap g(x); SE follows from the local sign u_A(z) >= 0 | [proved] reduction; sign open |
 | SG with one exit (8,368 of 15,072 configurations to c = 300) | G_S(y) = g(y) | **[proved]** (from W) |
@@ -122,14 +122,14 @@ subtiles at junctions.
 
 Write n_out = |N(x) \ T(A)| at a seam end (P, B, C, x, y, A).
 
-**Corollary SE1 (one exit) [proved].** If n_out = 1, then dev = G_A(y) - g(y) = 1 - Lap g(x).
+**Corollary SE1 (one exit) [proved identity; the SE conclusions off U + Λ are a [proved] reduction to [cert] values of P_{C0}, R13-6].** If n_out = 1, then dev = G_A(y) - g(y) = 1 - Lap g(x).
 - **x ∉ U + Λ.** Lap g(x) = P_{C0}(x) is known (sec. 1), so SE-i there ⟺ P_{C0}(x) ∈ {0, 1}, and SE-ii there ⟺
   P_{C0}(x) = 1. Both are statements about the explicit pattern at the point x. They are [cert] to c = 300:
   - every one-exit seam end off U + Λ has Lap g(x) ∈ {0, 1};
   - every one-exit SE-ii instance (A outside P, no common square, x not a piece centre) has Lap g(x) = 1
     (42,736 instances).
-  So **SE-i and SE-ii are [proved] at these seam ends** from W, K2, the restriction and IH. The only extra input is
-  the combinatorial value of P there.
+  So at these seam ends SE-i and SE-ii are a **[proved] reduction, from W, K2, the restriction and IH, to the [cert]
+  values of P_{C0} there** (R13-6: the values P_{C0}(x) ∈ {0, 1}, and = 1 at the SE-ii instances, are not proved).
 - **x ∈ U + Λ.** SE at this seam end says exactly Lap g(x) ∈ {0, 1}. That is (LB) at x together with R2 at x.
   - At the four junctions (A = the two-square subtile, the K3 face) it is L21's K3-red.
   - The 2,192 one-exit seam ends at U + Λ to c = 300 are: A a subtile of P (1152, the K3 face), A deeper in P (936),
@@ -518,9 +518,14 @@ Then CH(T, x, S, y) implies G_S(y) = g(y).
 4. Q_l's placed hierarchy is the affine image of the canonical tile of its circle. The image adds the same affine
    function to G_{Q_l} and G_{Q_{l+1}}, so the term equals the canonical SG quantity.
 5. Value of each term, with c(Q_l) < c0 (induction):
-   - if Q_{l+1} owns all of Q_l's squares at x: 0 by the one-owner clause. This holds at FD tiles too (FD-SG), and
-     it holds when a square at x lies in both T_1^± of Q_l, since then each of them owns all the squares and the
-     clause applies to whichever is on the path;
+   - if Q_{l+1} owns all of Q_l's squares at x: 0 by the one-owner clause. At FD tiles this is NOT covered by FD-SG,
+     which is about the split clause (R13-5). The one-owner clause at FD levels has status: one exit [proved, SG1];
+     Ford corners [proved, R13 sec. 2.2]; Diamond corners [cert]. (I2) must carry it (sec. 11.1);
+   - overlap (corrected, R13-8). If both of Q_l's squares at x lie in T_1^+ ∩ T_1^-, each of T_1^± owns all of
+     them, and the one-owner clause applies to whichever is on the path. In the **mixed** case (one square in
+     T_1^+ ∩ T_1^-, the other in T_1^- only), T_1^+ owns only part. That step is covered at generic levels by SG in
+     its "owns >= 1 square" form, which (I2) carries and CH quantifies over. At FD levels it cannot occur, by the
+     Ford/Diamond layout;
    - otherwise Q_l's squares at x lie in two subtiles: 0 by the split clause if Q_l is generic, or by FD-SG unless
      Q_l is a same-sign Ford seam end, which N_{S→P1} = 0 excludes.
 6. So u_S(y) = 0. ∎
@@ -653,7 +658,9 @@ subtile of T or of one of its six neighbours T + v_{i0}, with global extension G
   ∂T + Λ.
 - **(I2) SG(C):**
   - C generic: for x ∈ ∂T, y ∈ N(x) \ T(T), and S a subtile owning some of T's squares at x, G_S(y) = G_T(y).
-  - C Ford/Diamond: the values of FD-SG (LAP 8.5).
+  - C Ford/Diamond: the values of FD-SG (LAP 8.5) for the split clause, AND the one-owner clause (value 0)
+    (R13-5). The one-owner clause at FD tiles has status: one exit [proved, SG1 = F0 + W]; Ford corners [proved,
+    R13 sec. 2.2]; Diamond corners [cert, `cmp_sg.py`: all FD one-owner corners give (0, 0)].
   - Every placed piece of circle C inherits (I2) by affine transport (sec. 9.2, step 4).
 
 ### 11.2 Stage C, assuming IND(C') for all c' < c
@@ -719,7 +726,9 @@ Step 6 does not use steps 1-5. It can run at any point of the stage.
 - Lemma 9.6 `l.induct-adjacency` is not used at the top level of the scheme. It **does enter through K2's proof**:
   L25's CHAINS.md (13db1b7) proves K2 via DIAG, which uses Lemma 9.6.
   - L25 found 9.6 false for Ford tiles. It is only certified per circle at generic tiles.
-  - So the scheme's dependence on 9.6 is exactly at generic tiles, inside K2.
+  - Correction (R13-7): DIAG also decomposes Ford pieces, and there it rests on (DF) instead of 9.6. So K2 and (M)
+    depend on (DF) as well as on 9.6 at generic tiles. No conclusion changes. (DF) is reduced in `DF.md` to the
+    static statement (CC') / (CJ) [cert].
 
 **Proved combinatorial input:** NK4 (no generic k >= 4 point in W; also k(cent) = 2 when c4 = 0). L21 K3.md
 sec. 1.1 (Lemma 4T, Cors. 1-2) [proved; PASS, R12 addendum 2; given cited Lemma 6.1 `l.topological` with L23's edge-graph reading, and
