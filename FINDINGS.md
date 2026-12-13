@@ -4,6 +4,46 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:44Z (L21 3a208d7): depth needed for the diagonal chain tracks junction depth
+
+- **Measured [cert c <= 300]** (lines/L21/K2.md sec. 7, k2_chains.py 300 8): at each double junction, compare the
+  junction depth d_J with the least depth d_C of a chain owning a diagonal pair of squares at x.
+  - d_C <= d_J + 1 at every double junction where the descent concludes.
+  - Deep junctions (d_J = 5 to 7) are covered by shallow chains (depth 2 to 3).
+  - The 8 points needing depth 5 (C0 = (268, 7+236i)) are junctions at depth 4. So the growth seen earlier is
+    explained by junction depth, not by something new.
+- **Caveat:** 8 of the 1,064 double junctions hit the descent's depth cap of 8, so their d_J is not measured.
+  "At every double junction" in K2.md holds for the other 1,056. DG itself still holds at all 2,416 2+2 points
+  (the chain finder is separate from the descent).
+- **New conjecture, DG-int depth form** [cert c <= 300]: a chain of depth <= d_J + 1 owns a diagonal pair. This
+  gives a bounded search for a proof by descent.
+- **Rerun from a clean copy:** k2_chains 300 8: identical.
+
+## 2026-12-13 17:44Z (L24 22f76d8, 2863535): finite-automaton route for SE killed; exact inheritance found
+
+- **Killed: SE as a finite automaton** (lines/L24/LAP.md sec. 8.3, time box used).
+  - The natural recursion state is local labels plus the ghost matrix at x's four neighbours. That state does not
+    determine the next level: 97 of 6,423 transition keys have two outcomes (setrans.py 150).
+  - Every conflict sits where a square enters a T_1^± overlap. There the next ghosts depend on where x lies along
+    the overlap, which is positional and unbounded data.
+  - Matrix entries reach 2, so the state is not confined to {-1, 0, 1}. New keys keep appearing (3,014 to c = 100,
+    then 3,409 in 101-150).
+  - This is L22's obstruction (unbounded position along parabolic runs) in another guise.
+- **Kept: one-level inheritance is exact** [cert c <= 150, sestep.py 150]. If the subtile A' of A owns all of A's
+  squares at x, then dev(A) = dev(A') in 15,408 of 15,408 cases.
+  - So the deviation can change only at a "cross": a level where x also lies on a seam of A's own decomposition.
+  - At a cross, dev(A) = dev(A_j) + (0 or 1), with dev(A_j) in {-1, 0}.
+  - Descending all the way to unit pieces loses the +1 (3,400 of 11,912 seam ends differ, seunit.py 100). The +1 is
+    created at a cross, not at the bottom.
+- **Uninformative:** fine types (label paths plus ownership, 2 levels) determine dev with 0 conflicts in 9,845 types
+  to c = 150. But the count does not stabilise, and it is bounded only by the depth-3 truncation.
+- **Consequence for the plan:** SE splits into (i) inheritance at non-cross levels, the seam-end analogue of SG, and
+  (ii) a statement at crosses only. Both are still open. Inheritance is a natural target for L26's comparison
+  route.
+- **Rerun from a clean copy:** sestep 150, setrans 150, seunit 100, setype 150: all identical apart from timing.
+  (Cosmetic: sestep's log lists the same dev value twice at crosses, as int and as Fraction.)
+- Still running on L24: H(c) certificates to 1500, thick/thickweb 1500, tower depth.
+
 ## 2026-12-13 17:41Z (L21 db46a02): K2 reduced to one diagonal lemma
 
 - **K2 (interior chain existence), reduced but not proved** (lines/L21/K2.md):
