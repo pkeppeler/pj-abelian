@@ -570,6 +570,27 @@ piece).
         unique up to identical columns in 95/95; the truth survives in 88, and in 0 of those does the rule miss (no
         counterexample to the proof). In the 7 widths where the truth did not survive, the least passing column still
         has the true c.
+      - **Shape of the refutation across W** [cert per width] (`certshape.py`, logs/certshape.log). Wrong survivors
+        whose axis column lies above the truth; T = top level set of u - v (removable, one component each), full strip:
+
+        | W | truth (b, yd) | wrong | max excess | T cells | rows x cols | scaled rows | scaled cols | area/W^2 |
+        |---|---|---|---|---|---|---|---|---|
+        | 606 | (114, 92) | (113, 0) | 22 | 6506 | 123 x 176 | 0.185-0.386 | 0.356-0.645 | 0.0177 |
+        | 1000 | (189, 145) | (188, 0) | 24 | 13222 | 154 x 406 | 0.163-0.316 | 0.298-0.703 | 0.0132 |
+        | 1000 | (189, 145) | (187, 0) | 43 | 7108 | 130 x 286 | 0.186-0.315 | 0.358-0.643 | 0.0071 |
+        | 1500 | (283, 282) | (282, 0) | 1 | 43816 | 208 x 416 | 0.171-0.309 | 0.362-0.639 | 0.0195 |
+        | 1994 | (376, 344) | (375, 0) | 32 | 211038 | 601 x 562 | 0.188-0.488 | 0.360-0.641 | 0.0531 |
+        | 2008 | (379, 250) | (378, 0) | 126 | 580 | 4 x 148 | 0.187-0.189 | 0.464-0.537 | 0.0001 |
+        | 2008 | (379, 250) | (377, 0) | 128 | 294 | 2 x 148 | 0.188-0.189 | 0.464-0.537 | 0.0001 |
+        | 2502 | (472, 341) | (471, 0) | 131 | 73390 | 504 x 550 | 0.189-0.390 | 0.390-0.610 | 0.0117 |
+        | 2950 | (557, 394) | (556, 0) | 163 | 30940 | 292 x 488 | 0.189-0.287 | 0.418-0.583 | 0.0036 |
+
+        - Width Theta(W) in every case (0.07-0.41 W); height from 2 rows (2008) to 0.3 W; area not uniformly Theta(W^2).
+        - Position fixed in scaled coordinates: T starts at row ~ b (0.163-0.189 W, the end of Y0's block on the axis)
+          and is centred on the axis.
+        - Max excess = b - yd of the truth in 6 of 9 (22, 1, 32, 131, 163 exactly; 126 and 128 vs 129; 24 and 43 vs 44
+          at 1000).
+        - T is only the top level set; smaller removable sets may exist (a removable subset of T need not be all of T).
       - Piece count of the refutation, first proxy (logs/axisfill_1000_pieces.log): the LARGEST removable set (whole
         domain) is 346532 cells for (187, 0) and 47560 for (188, 0). Constant-Hessian components on it: 172k and 31k,
         almost all tiny (the Ford mosaics), 238 and 102 of area >= 8. This proxy does not count L29 pieces (a Ford
