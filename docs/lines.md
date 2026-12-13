@@ -54,6 +54,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | DONE (55f92ee, 5591a39); declined 10.15 for independence; pending: c<=1500 r15_unitU log |
 | R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | now: confirm FIX set 91046ce; referee 11.15 Diamond table (Lemma S); referee 11.14 Ford tables |
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
+| R18 | (starting) | claude/referee-18 | referee_19: L23 REPORT 9.6 and 9.7 (Ford/Diamond tile identifications) |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
@@ -580,3 +581,14 @@ Task: draft a 15-20 page paper in `docs/paper/` (Markdown first, then LaTeX if a
   no human review yet.
 Rules: write only in docs/paper/. Never claim more than the status labels in FINDINGS and the line notes support;
 when they disagree, use the weaker one and list the conflict in docs/paper/ISSUES.md. No submission anywhere.
+
+## R18: referee for the Ford/Diamond tile identifications  (branch `claude/referee-18`, full network)
+
+The Ford/Diamond base tables (L23 REPORT 11.14, 11.15) and LAYOUT rest on L23 REPORT 9.6 (sec. 4 Ford odometers are
+Def. 9.3 tile odometers; E_i = T_i±; `annals_fordid_sym`) and 9.7 (the Diamond counterpart: Lemma 4.5, 4.6's boundary
+clause, sec. 4 Diamond = Def. 9.3; `diamondid_sym`). R16 (referee_17 sec. 10) found no referee pass on either;
+referee_13 used them as inputs. R18 referees 9.6 and 9.7 in full (PASS / FIX / FAIL per item), reruns every cited
+script from a clean copy, mutates inputs, and states exactly what each proves for all q (Ford) and all k (Diamond),
+and what is cited or certified only.
+
+Deliverable: docs/referee_19.md, and analysis/referee_19/ for scripts and logs.
