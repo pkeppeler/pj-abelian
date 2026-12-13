@@ -1,0 +1,23 @@
+   DELTA_k2_(0, 0, 0, 0) 52352
+   DELTA_k2c_(-1, 0, 0, 0) 220
+   DELTA_k3_(-1, 0, 0, 0) 11200
+   DELTA_k3_(Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) 1016
+   DELTA_k4_(-1, -1, 0, 0) 120
+   DELTA_k4_(Fraction(-1, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1)) 120
+   DELTA_k4c_(Fraction(-2, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1)) 8
+   MLOC_ok_k2 52352
+   MLOC_ok_k2c 220
+   MLOC_ok_k3 12216
+   MLOC_ok_k4 240
+   MLOC_ok_k4c 8
+   MT0_ok 6652
+   pts_k2 26176
+   pts_k2c 110
+   pts_k3 4072
+   pts_k4 60
+   pts_k4c 2
+K = 600 time 116.2s
+
+real	1m57.437s
+user	1m56.635s
+sys	0m0.295s

@@ -1,0 +1,220 @@
+# L24: the Laplacian of the Annals odometer at subtile junctions (repair of Annals Lemmas 10.2-10.3)
+
+Source: Levine-Pegden-Smart, arXiv 1309.3267 v4 ("Annals"), read from the arXiv LaTeX (not committed). Numbering is
+counted from the source (theorem counters shared within a section, definitions included); the LaTeX label is given
+too. Sec. 9: Def. 9.1 [d.comp], Lemma 9.2 [l.gluing], Def. 9.3 [d.O0] (tile odometer, subodometers), Lemma 9.4
+[l.Oancestor], 9.5 [l.osym], 9.6 [l.induct-adjacency], 9.7 [l.odomboundarystring], 9.8 [l.otile], 9.9 [l.otileR],
+9.10 [l.hasodom]. Sec. 10: Lemma 10.1 [l.periodic], 10.2 [l.web], 10.3 [l.interior], Remark 10.4, Lemma 10.5
+[l.maximal]. Sec. 4: Lemma 4.2 [l.fordlap], Lemma 4.6 [l.diamondlap]. (L23's scripts number sec. 9 differently; the
+labels are unambiguous.)
+
+Labels: [proved] = proof written here; [cert] = script, range, log; [cited] = Annals statement, checked against the
+LaTeX. "Generic" = neither Ford (a parent is a line) nor Diamond (two unit parents); "FD" = Ford or Diamond.
+
+## 0. Summary
+
+| item | statement | status |
+|---|---|---|
+| W | Lap g_C = 1 on the web (the true half of Lemma 10.2) | [proved] given the Moreover clause of Lemma 9.8 [cited] and FD base cases [cited]; the Moreover clause, in the form used, is [cert] for generic c <= 400 |
+| 10.2-GA | pair form: L/R/S-adjacent pieces have equal global extensions across every covered edge; implies L23's Lemma 10.2* | [cert] c <= 300 |
+| K2 | k = 2, x != cent: Lap g = 1, via a covering chain | chain existence [cert] c <= 600; the deduction [proved] |
+| GR | ghost rule (sec. 4), equivalent to Lemma 10.3 at k >= 2 | equivalence [proved]; rule [cert] c <= 1500 (corner convention for overlap points, FD only) |
+| MT0 | g_C <= G_S on all of T_C, for each of the six subtiles S | [cert] c <= 1500 (22,348 subtiles, no failure); false one level deeper and just outside T_C |
+| R2 | Lap g_C <= 1 at every interior point | [proved] from MT0; so [cert] c <= 1500, not proved in general |
+| CNT | period sum of the predicted pattern = 1 | [proved] given the topological count (4 junction points per generic tile) [cert] c <= 1500 |
+| R3 => R4 | the lower bound at the 4 k = 3 points of each tile, with W, K2 and CNT, gives all of Lemma 10.3 | [proved] |
+
+**Not proved, and what blocks it.** Two local statements remain: (i) the existence of a covering chain at every k = 2
+point (the interior analogue of the Moreover clause of Lemma 9.8), and (ii) a one-sided bound Lap g >= 0 (or <= 0) at
+the four k = 3 points of a generic tile. Given (i) and (ii), Lemma 10.3 follows for every circle by sec. 6. MT0 alone
+gives R2, i.e. what (a1) needs; it is certified, not proved. Every statement above holds in every case computed.
+
+## 1. Setup
+
+Fix C0 with proper quadruple (C0; C1, C2, C3), tile T0 = T_{C0}, global odometer g = g_{C0} (Lemma 10.1). Its
+restriction to each subtile S = T_i^± is the subodometer h_S (Def. 9.3), an odometer translation of the canonical
+tile odometer h_{C_i} of C_i: h_S(x) = h_{C_i}(x - t) + α·x + b. Define the **global extension**
+
+    G_S(x) := g_{C_i}(x - t) + α·x + b      (x ∈ Z^2),
+
+with g_{C_i} normalised to agree with h_{C_i} on T_{C_i}. So G_S = g on T(S) (vertex footprint). Lap G_S(x) =
+Lap g_{C_i}(x - t), since affine terms are harmonic.
+
+A **piece** is an iterated subtile of a tile of T0 + Λ_{C0}, carrying the restriction of g (a tile odometer by Lemma
+9.4 [cited]); G_P is defined the same way. A **chain** is a set of pieces of one circle C' whose global extensions
+are the same function G'. The **ghost deviation** of S at y is δ_S(y) := g(y) - G_S(y). k(x) is the number of
+non-degenerate subtiles whose boundary contains x (L20/L23 convention).
+
+**Lemma 0 (left-lattice adjacent pieces form a chain) [proved].** Let P, P' be pieces of circle C', left-lattice
+adjacent (centroids differ by v = ±v_{j0}(C'), slopes by a = ±a_{j0}(C'), same sign), with T(P) ∩ T(P') ≠ ∅. Then
+G_P = G_{P'}.
+
+*Proof.* Tile odometers of one circle are unique up to odometer translation (Annals, sentence after Lemma 9.5
+[cited]), so h_{P'}(x) = h_P(x - v) + a·x + β, and by definition G_{P'}(x) = G_P(x - v) + a·x + β. Lemma 10.1 for C'
+gives g'(y + v) = g'(y) + a·y + g'(v) (g' = g_{C'}, with a = a_{j0} = A_{C'} v_{j0}, Lemma 5.2), hence
+g'(y - v) = g'(y) - a·y + const, and G_P(x - v) + a·x = G_P(x) + const. So G_{P'} - G_P is constant; it vanishes on
+T(P) ∩ T(P'), where both equal g. ∎
+
+**Lemma 1 (identity) [proved].** For x ∈ T(P): Lap g(x) = Lap G_P(x) + Σ_{y ∈ N(x) \ T(P)} δ_P(y).
+*Proof.* g = G_P at x and at the neighbours in T(P). ∎
+
+**Lemma 2 (chain lemma) [proved].** Suppose a chain of circle C' covers N̄(x) = {x} ∪ N(x) and x ∈ ∂T(P) for one of
+its members P. If Lap g_{C'} = 1 on ∂T_{C'} (statement W for C'), then Lap g(x) = 1.
+*Proof.* g = G' on N̄(x), so Lap g(x) = Lap G'(x) = Lap g_{C'}(x - t) with x - t ∈ ∂T_{C'}. ∎
+
+## 2. R1: the replacement for Lemma 10.2
+
+Lemma 10.2 as printed has two halves. The right/subtile-lattice half ("Lap = 0 if a square at x is uncovered") is
+false (L23; smallest counterexample the Diamond circle c = 12). Downstream (lines/L9 PROOF.md, L20 Theorem R) uses
+only: (i) Lap g_C = 1 on the web, and (ii) the k = 2 values inside Lemma 10.3. The replacement:
+
+**Theorem W (web) [proved, given (M) below and the FD base cases].** For every C ∈ B, Lap g_C = 1 on ∂T_C, hence on
+the web ∂T_C + Λ_C (Lap g_C is Λ_C-periodic by Lemma 10.1).
+
+(M) [cited: Lemma 9.8, "Moreover" clause; checked in chain form by machine]. For generic C0 and x ∈ T0 ∩ T0', with
+T0' = T0 + v_{i0} a neighbour in the tiling: N̄(x) lies in the union of a pair of proper ancestor odometers of
+h0, h0' which are left-lattice adjacent (c_i > 1), or of four cyclically left-lattice adjacent unit tiles (c_i = 1).
+
+*Proof of W.* Induction on c.
+- c = 1: C = (1, 1+2z), A_C is integral, g_C is the integer quadratic form of A_C plus an affine function (L23's BASE
+  check), so Lap g_C = tr A_C = 1/c = 1 everywhere.
+- FD circles: Lemma 4.2 (Ford: Lap = 1 on ∂[0,q]^2, the tile boundary) and Lemma 4.6 (Diamond: Lap = 1 on
+  T_k \ T_k') [cited]. (These are the sec. 4 formulas; the sec. 9-10 construction for FD circles agrees with them in
+  every case computed: L23 annals_odo WEB check, c <= 1500.)
+- Generic C0, x ∈ ∂T0: since T0 + Λ is a tiling and its neighbours are T0 ± v_{i0} (Thm 7.4 and (T3) of Lemma 7.3
+  [cited]), x ∈ T0 ∩ T0' for a neighbour T0'. By (M) and Lemma 0, a chain of a circle C' with c' < c0 covers N̄(x).
+  Every member containing x lies in T0 or in T0', and x ∈ ∂T0 ∩ ∂T0', so x is on the boundary of that member.
+  Lemma 2 and W(C') give Lap g(x) = 1. ∎
+
+*Caveat on (M).* Annals justifies (M) in one sentence ("c_i > 1 implies no vertex lies in 4 tiles of a T_i +
+Λ_{C_i} tiling"). That sentence does not show that the neighbours of x lie in string tiles. The machine check
+`thickweb.py` searches all pieces of T0 and of its six neighbours for a chain covering N̄(x) with x on a member's
+boundary: found at **every web point of every generic circle with c <= 400** (log `thickweb_py_400.log`); at FD
+circles it fails at some points (1412 of 3552 to c = 150), which the FD base case covers. L23 is line-checking sec. 9;
+this is the point to look at.
+
+**Lemma 10.2-GA (pair form, corrected) [cert].** Let p1, p2 be pieces (levels 0-2 around T0, as in L23's
+annals_web.py) related by L, R or S adjacency, x ∈ T(p1) ∩ T(p2) interior to T0, y ∈ N(x). If both squares along the
+edge xy lie in T(p1) ∪ T(p2), then G_{p1}(y) = G_{p2}(y). At every neighbour, |G_{p1} - G_{p2}| <= 1.
+`pairs.py 300` (log `pairs_300.log`): 197,488 covered edges (L 22,352; R 19,680; S 155,456), no failure; |D| <= 1
+at all 312,128 neighbours.
+
+*Consequence (L23's Lemma 10.2*) [proved from 10.2-GA].* If all four squares at x lie in T(p1) ∪ T(p2) and x ∈ ∂T(p1),
+then h = G_{p1} on N̄(x) and Lap(h1 ∪ h2)(x) = Lap G_{p1}(x) = 1 by W.
+
+What replaces the false "0" half: when a square at x is uncovered, G_{p1} - G_{p2} is 0 or a ±1 dipole on the two
+neighbours bounding the uncovered square, and which one occurs is not determined by the pair (it depends on what
+covers the missing square). That is why no pair-level rule gives Lemma 10.3 at k = 3.
+
+**K2 (the k = 2 case of Lemma 10.3) [cert; deduction proved].** For generic C0 and x ∈ int T0 with k(x) = 2,
+x ≠ cent(T0): a chain of the hierarchy of T0 (pieces of one smaller circle with one global extension) covers N̄(x), with
+x on the boundary of a member. Hence Lap g(x) = 1 by Lemma 2 and W. `thick.py 600` (log `thick_py_600.log`). The same
+search finds **no** covering chain at any k = 3, k = 4 or centre point (where Lap < 1), as it must.
+
+Which chains occur (`thick.py 150 compose`): at an S-adjacent seam T_i^±|T_j^∓, the parent-circle subtile together with
+C_j-pieces of the other subtile at depth 2-3 (the boundary strings of Lemma 9.7); at the seams T_1^±|T_m^± and
+T_1^+|T_1^-, chains of a smaller circle drawn from both sides at depth 2-4. So K2 is the interior analogue of (M);
+a proof would follow the boundary-string argument of Lemmas 9.7-9.8 through the double decomposition. Not written.
+
+## 3. R2: Lap g <= 1 (what (a1) needs)
+
+**MT0 [cert].** For each C0 with 1 < c0 <= 1500 and each of its six non-degenerate subtiles S: g <= G_S on every
+vertex of T0. `minform.py 1500` (log `minform_1500.log`): 22,348 subtiles, no failure.
+
+**Corollary (R2) [proved from MT0].** If MT0 holds for C0 and Lap g_{C_i} <= 1 for its parents, then Lap g_{C0} <= 1 on
+int T0; with W, everywhere.
+*Proof.* x ∈ int T0 lies in some T(S); N(x) ⊂ T0, so δ_S <= 0 on N(x) and Lemma 1 gives Lap g(x) <= Lap G_S(x) <= 1. ∎
+
+So g_{C0} restricted to T0 is the pointwise minimum of the six G_S. Limits of this form [cert counterexamples]:
+- It is false one level deeper: g <= G_P on T0 fails for pieces P at depth 2. Smallest: C0 = (25, 49+20i) (FD) and,
+  generic, C0 = (28, 49+20i) with P a unit piece inside T_3^+ (`mt0deep.py 100`, log `mt0deep_100.log`).
+- It is false just outside T0 (G_S - g = -1 one step outside T0 already for c0 = 33; `viewD` in NOTES.md).
+So MT0 is a statement about a circle and its parents on one tile, not a global min formula. No proof found.
+
+At k >= 2 points the deviations are rigid (`minform.py 1500`): δ_S = 0 on N(x) at every k = 2 point; exactly one
+neighbour with δ_S = -1 at k = 3; two at k = 4; plus one extra -1 at the centre.
+
+## 4. The ghost rule (equivalent form of Lemma 10.3 at k >= 2)
+
+**Ghost rule GR.** Let x ∈ int T0 with k(x) >= 2, S a subtile with x ∈ T(S), y ∈ N(x) \ T(S). Then δ_S(y) = -1 if
+the edge xy is separating (no subtile owns both squares along it), and 0 otherwise; at x = cent(T0) there is one
+further -1.
+
+**Equivalence [proved].** If no square at x lies in two subtiles, the subtiles at x occupy k cyclic arcs (tiles are
+discs, no pinch at a vertex: the tile property quoted in the proof of Lemma 10.2 [cited]); S's arc covers its edges
+including its two boundary edges, so the separating edges not at S's arc number k - 2. Lemma 1 and W(C_S) (x ∈ ∂T(S))
+give Lap g(x) = 1 + Σ δ_S = 1 - (k - 2) - 1[cent] = 3 - k - 1[cent] under GR; conversely Lemma 10.3 fixes Σ δ_S. ∎
+
+**[cert]** `ghostrule.py 1500` (log `ghostrule_1500.log`; the corner convention is checked there as "ov conv"). GR holds at every k = 2, 3, 4 point, except at "corner"
+points where a square at x lies in T_1^+ ∩ T_1^- and a third subtile T_m^± is present. There the rule holds after
+assigning the overlap square to T_1^∓ (the subtile S-adjacent to T_m^±). To c = 300 corner points occur only at FD
+circles.
+
+At k = 3 points (`k3chains`, NOTES.md): every chain covering x and three of its neighbours, with x on a member's
+boundary, has δ = -1 at the fourth neighbour. So Lap g(x) = 0 there (Lemma 1), and the k = 3 value is the statement
+"the chain's ghost exceeds g by exactly 1 one step across the opposite seam".
+
+## 5. Counting: the predicted pattern sums to 1
+
+Let P = P_{C0} be the predicted pattern: 1 on ∂T0; 3 - k - 1[cent] at k >= 2; P_{C_S}(x - t) at points interior to
+a subtile S (well defined on int T_1^+ ∩ int T_1^- by induction, since both equal Lap g there once Lemma 10.3 holds
+for C1).
+
+**Lemma CNT [proved, given the count (*)].** For every C, Σ_{x ∈ Z^2/Λ_C} P(x) = 1. Equivalently
+Σ_{x ∈ int T_C} (1 - P(x)) = c - 1.
+
+(*) For generic C0: T_1^+ ∩ T_1^- consists of exactly c4 squares (c4 = 2(c1+c2+c3) - c0, the Soddy precursor's
+curvature); there are exactly four k = 3 points and no k = 4 point, so Σ_{k(x) >= 2}(k(x) - 2) = 4; and x = cent(T0)
+is a k >= 2 point (then k = 2) iff c4 = 0. [cert] `counts.py 1500` (log `counts_1500.log`; to c = 200: 152 generic
+circles, 36 of them with c4 = 0, all as stated). The FD circles have other counts (n3 = 2, or k = 4 points) and are
+covered by sec. 4 of Annals.
+
+*Proof.* (a) Equivalence. T0 + Λ is a tiling by discs, each meeting exactly six neighbours along simple paths, with
+exactly two Λ-classes of triple points and no vertex in four tiles (Thm 7.4, (T3), c > 1 [cited]). Let b = |∂T0|.
+Boundary vertices other than the 6 triple points lie in exactly two tiles, so ∂T0 contributes (b - 6)/2 + 6/3 =
+b/2 - 1 classes. T0 is a simple lattice polygon of area c, so Pick's theorem gives c = I + b/2 - 1 with I = |int T0|.
+Hence Σ_{period} P = Σ_{int T0} P + b/2 - 1 = Σ_{int T0} P + c - I, which is 1 iff Σ_{int T0}(1 - P) = c - 1.
+(b) Induction, generic C0. Every x ∈ int T0 with k(x) <= 1 is interior to some subtile: the squares at x lie in
+subtiles, and a subtile containing x whose boundary misses x contains all four squares. Two subtile interiors meet
+only in int Q, Q = T_1^+ ∩ T_1^- the C4-tile (Lemma 7.3 (T6) and Q_4^- = S_4^+ [cited]), on which both sub-patterns
+equal P_Q. A point interior to a subtile has k <= 1. So, by inclusion-exclusion and the induction hypothesis,
+
+    Σ_{int T0}(1 - P) = Σ_{six S}(c_S - 1) - (c4 - 1)·1[c4 >= 1] + Σ_{k >= 2}(k - 2 + 1[cent])
+                      = (c0 + c4 - 6) - (c4 - 1) + 4 = c0 - 1          (c4 >= 1; the centre is not k >= 2),
+                      = (c0 - 6) + 4 + 1 = c0 - 1                      (c4 = 0; no overlap, the centre is k = 2),
+
+using 2(c1 + c2 + c3) = c0 + c4 (Descartes) and (*). (For c4 = 1, int Q is empty and the overlap term is 0.) FD circles: P is Lap of the explicit sec. 4 odometers
+(Lemmas 4.2, 4.6 [cited]), and Σ_{period} Lap g = c·tr A_C = 1. ∎
+
+**Corollary (period sum of g) [proved].** Σ_{period} Lap g_C = 1: by Lemma 10.1, g - x^T A x / 2 - b·x is
+Λ-periodic, so the average of Lap g over a period is tr A_C = 1/c and a period has c points.
+
+## 6. Reduction: a one-sided bound at k = 3 gives all of Lemma 10.3
+
+**Theorem [proved].** Assume, for every generic C in B: K2 (covering chains at k = 2 points other than the centre),
+and (K3+) Lap g_C(x) >= 0 at each k = 3 point of int T_C and, when c4 = 0, at x = cent(T_C). Then Lemma 10.3 holds for
+every C in B. The same holds with (K3-) (the bounds <= 0) in place of (K3+).
+
+*Proof.* Induction on c; FD circles are Lemmas 4.2 and 4.6 [cited]. Generic C0: Lap g = 1 = P on ∂T0 (W); = 1 = P
+at k = 2 points (K2, Lemma 2, W); at points interior to a subtile S, Lap g(x) = Lap G_S(x) = P_{C_S}(x - t) by the
+induction hypothesis (applied to C_S, whose web values are also 1 = P). The only remaining points of a period are
+the four k = 3 points and, when c4 = 0, the centre (by (*) there are no others with k >= 2), where P = 0.
+Σ_{period}(Lap g - P) = 1 - 1 = 0 by the two sums above, so these four or five values of Lap g sum to 0. Under (K3+)
+each is >= 0, hence each is 0. ∎
+
+Under central symmetry (Lemma 9.5 [cited]: x ↦ h(2cent - x) is an odometer translation of h, and it maps
+T_i^+ to T_i^-), the four k = 3 points form two symmetric pairs with equal Laplacian, so CNT alone gives
+L_a + L_b = 0 for the two classes. One more relation is needed; (K3±) is the simplest.
+
+## 7. What fails (smallest counterexamples)
+
+- Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
+- "The 0/1 value at an uncovered square is a function of the pair": false. In `pairs.py` the same relation type and
+  local square configuration occurs with Lap = 0 and Lap = 1 (e.g. S-pairs, configuration with one square uncovered:
+  D = 0 with Lap 1, D = ±1 dipole with Lap 0).
+- Min form one level deeper (g <= G_P on T0 for depth-2 pieces): false; smallest C0 = (25, 49+20i) (FD), generic
+  (28, 49+20i).
+- Min form outside T0: false, one step outside T0 at c = 33.
+- Chain covering at web points of FD circles: fails at some points (handled by Lemmas 4.2, 4.6).
+- Ghost rule at corner points (overlap square + third subtile) without the orientation convention: fails (FD only to
+  c = 300).
