@@ -1,0 +1,9 @@
+jc_ct.py: K = 300, generic C0, T0 junctions
+  Q = B (no CT step needed) 504
+  ('B not generic: CT n/a', 'FD', 'Q anchored at x (Fact 1 shape)', True) 232
+  ('B not generic: CT n/a', 'Ford', 'Q anchored at x (Fact 1 shape)', True) 576
+  ('CT2: every predicted piece is an actual piece of B owning s0', True) 992
+  ('Q below the CT terminal piece', True, 'terminal is unit/FD', True, 'Q anchored at x (Fact 1 shape)', True) 424
+  ('Q on CT-predicted chain of B', 'at CT level', 1, 'chain length', 1) 520
+  ('Q on CT-predicted chain of B', 'at CT level', 2, 'chain length', 2) 48
+RESULT: PASS
