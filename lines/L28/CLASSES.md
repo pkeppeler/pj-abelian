@@ -26,7 +26,7 @@ Labels: [proved] argument given here; [cert] exact-arithmetic certificate with a
 | K5, all orders | **excluded** [proved, conditional on c(W)/W -> h] | below | |
 | K6 2-automatic / 2-regular correction | **no lsd-first DFAO with < 166 states, for every b** [cert]; c not 2-regular with kernel rank < 63 [cert] | check_k6.py | e takes <= 3 values, so no msd-first DFAO with < 5 states |
 | K7, internal space a circle | **excluded below 47 arcs per class** [cert] | check_k7_1d.py | every t = a h + b beta, |a|+|b| <= 3, m in {1, 2}, every b, s, on [200, 2963] |
-| K7, internal 2-torus ({hL}, {beta L}) x Z/2 | **open** | PREREG_K7.md, score_prereg_k7.py | spectrum evidence below; no window fitted, no exclusion |
+| K7, internal 2-torus ({hL}, {beta L}) x Z/2, convex/polygon pieces | **>= 28 convex pieces needed** [cert]; few-polygon window **disfavoured** [measured]; forward test T4 **FAILED** | check_k7_2d.py, PREREG_K7_2.md, PREREG_K7_2_score.txt | exact triangle-blocking bound (Q(tau) orientation signs by enclosure); 1-NN error does not shrink with density (exponent ~ -0.1, polygon predicts -0.5); far widths 3001..24000: 2-D 5-NN 5/71 errors vs phi-only 2/71 |
 | K7 self-similar / substitutive with inflation tau or 1/lambda | **excluded** [cited] | docs/library/WALLS.md F4 | tau and lambda are not algebraic integers; Meyer's theorem needs Pisot/Salem |
 | K8 increments u(W) = F(u(W-1..W-r), W mod m) | **excluded for every r <= 142 (m = 1, 2), r <= 79 for all m <= 12** [cert] | k1k2k4k8.json | collision pairs |
 | K8, increments, all r | **excluded** [proved, conditional on c(W)/W -> h] | below | |
@@ -79,7 +79,7 @@ root test on 13x^3 + 23x^2 - 21x - 47].
   spread over (0, 1). So the internal coordinate that decides c is the moment-weighted end of the Y0 block, which
   depends on sub-piece integer data (defect-line crossings). A K7 window, if any, would encode those.
 
-## Grid side (radius certificates) [measured]
+## Grid side (radius certificates) [measured indication, NOT a certificate]
 `grid_collisions.py`: for L15's exact contact points z (19 verified widths, 3001..16800), offsets z - L z_cont with
 z_cont from L10's closed-form continuum pieces (P/Y families; floats, so only collisions with offsets differing by
 >= 1 cell are counted). In the continuum the Hessian pair fixes the contact and its whole neighbourhood **at every
@@ -94,7 +94,7 @@ W = 8400 vs 16800, offsets (-0.45, -0.44) vs (0.56, -0.68)).
 * To upgrade to [cert]: exact continuum contact points (algebraic, in Q(tau)?) instead of L10 floats.
 
 ## Open / next
-1. K7 on the 2-torus (window consistency, generator behind 0.14777 and 0.026).
+1. K7: the 2-torus model fails its forward test; next is to find the extra generator (0.14777, 0.026) or the hidden variable (ydef/defect-line phase), then retest. The polygon lower bound (28) is weak; an LP cover bound would be stronger.
 2. K4 for P in {734, ..., 988}: needs W beyond 2963 (the E chain is extending past 3000).
 3. Grid side with phase inputs; exact z_cont.
 4. Lean compile of lean/L28Certs.lean (L8).
