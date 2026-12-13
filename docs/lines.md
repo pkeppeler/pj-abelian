@@ -26,6 +26,11 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | DONE (9e58055 merged): main result not found in print; Apollonian curve facts known (de Rham 1947/1959, Baake-Coons, Protasov); seam family a+b+sqrt(ab)=1 not found |
 | L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | running: citation hardening C1-C3 (brief below) |
+| L14 | (starting) | claude/line-L14-generator | continuum-seeded exact generator |
+| L15 | (starting) | claude/line-L15-patches | exact patch structure (patterns, integer data, defect lines) |
+| L16 | (starting) | claude/line-L16-switchrow | exact switch row / cap sequence c(W) |
+| L17 | (starting) | claude/line-L17-square | square and pillar regime from first principles |
+| L18 | (starting) | claude/line-L18-fractal | fractal regions at finite W, residue locality |
 
 ---
 
@@ -292,3 +297,29 @@ it would take months or more. Instead, harden each cited input in order of risk:
 5. C2, C3 (textbook): pin exact statements and hypotheses, and say what Mathlib has.
 Deliverable: docs/citations_hardening.md (per item: statement used, where, status of the published proof, our hardening,
 residual risk), with proofs and scripts in lines/L13/. A fresh referee checks item 1 afterwards.
+
+## L14-L18: toward the exact finite grid  (user request, 2026-12-13)
+
+The user asked why the exact grid cannot be solved from equations, and asked for the parts to be pursued in parallel.
+This is open research: no exact description of a sandpile identity on a rectangle is known. Footholds:
+* LPS Annals gives exact periodic integer patterns for every Apollonian Hessian.
+* L1 sees structured one-row defect lines.
+* P0/Y0 contacts sit exactly at half-integer lattice points.
+
+Each line targets concrete, testable rules, validated cell by cell against verified identities.
+
+* **L14, continuum-seeded exact generator** (`claude/line-L14-generator`): build an evaluator for W^2 u*(x/W), seed
+  L1's least-action solver with it, and measure the margin and speedup at 4800, 9600 and 16800. Go beyond 16800 if it pays.
+* **L15, exact patch structure** (`claude/line-L15-patches`, full network): segment verified identities into patches.
+  For each: the Hessian, the exact periodic pattern (LPS Annals), and the integer linear part, constant and phase. Find
+  the rounding rule for that integer data. Find the defect lines between patches. Target: every cell of every patch
+  above size s predicted exactly.
+* **L16, exact switch row** (`claude/line-L16-switchrow`): make the switch row for each verified W computer-proved
+  (cap extraction vs the Lean definition of c(W)). Collect consecutive-W data for c(W) and find the structure of
+  c(W) - h(W+1). Target: an exact rule, or a proved bound |c(W) - h(W+1)| <= C.
+* **L17, square and pillar regime from first principles** (`claude/line-L17-square`): construct u* for 1 <= rho < rho*,
+  starting from L5's two-mode corner. Derive the pillar rates, the side 1 - 1/tau and the pinch, and state what is
+  proved, certified or measured.
+* **L18, fractal regions at finite W** (`claude/line-L18-fractal`): find down to what piece size finite boards follow
+  the Apollonian fill. Characterise the residue: area vs W, structure, and locality (whether a local least-action
+  solve inside small gap regions reproduces the exact cells). Decide whether a piece-by-piece exact generator is plausible.
