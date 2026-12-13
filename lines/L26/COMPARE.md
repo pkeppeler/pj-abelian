@@ -607,3 +607,99 @@ Z^2. Question: which clauses of SG(C) become easier?
    - LS-red (sec. 6) uses SG(T0) and MT0(C0) at its top step. It is needed only for SE, and SE is no longer an input
      of the chain once L24's M2 proves (A2) from (A1) directly. If it is ever used, it must come after SG(C0) and
      MT0(C0).
+
+## 11. The consolidated induction scheme (orchestrator request; to match L24 LAP.md sec. 8.8)
+
+(Requested as "sec. 10". Sec. 10 already holds the Lemma 10.3(C)-inside-SG(C) analysis, so the scheme is here.)
+
+Notation: B is the set of circles. Stage C handles one circle, and every circle used at stage C has strictly smaller
+curvature, so the induction on c is well founded. The canonical tile is T = T_C, g = g_C. A **piece** is an iterated
+subtile of T or of one of its six neighbours T + v_{i0}, with global extension G_P (LAP sec. 1).
+
+### 11.1 The statement carried, IND(C)
+
+- **(I1) Lemma 10.3(C), full form:** Lap g_C = P_C on all of Z^2 (R12 F10). It contains W(C): Lap g_C = 1 on
+  ∂T + Λ.
+- **(I2) SG(C):**
+  - C generic: for x ∈ ∂T, y ∈ N(x) \ T(T), and S a subtile owning some of T's squares at x, G_S(y) = G_T(y).
+  - C Ford/Diamond: the values of FD-SG (LAP 8.5).
+  - Every placed piece of circle C inherits (I2) by affine transport (sec. 9.2, step 4).
+
+### 11.2 Stage C, assuming IND(C') for all c' < c
+
+**Base circles.**
+- Units: Lap ≡ 1 (period sum c·tr A = 1); SG is vacuous (no subtiles).
+- Ford/Diamond:
+  - (I1) from Annals Lemmas 4.1, 4.2, 4.5, 4.6 [cited] with FD-ID ([cited, implicit] + [cert]);
+  - (I2) = FD-SG [proved, L24 8.5, from the sec. 4 formulas].
+
+**Generic C, in this order:**
+
+| step | proves | uses at stage C (beyond IND(C'), c' < c) | inputs from IND(C') |
+|---|---|---|---|
+| 1 | W(C) | **(M)(C)** in chain form [comb]; Lemma 2 [proved] | W(C') for the chain circle |
+| 2 | Lap g = P at points interior to a subtile | Def. 9.3 restriction [cited] | (I1) for the parents |
+| 3 | Lap g = 1 at k = 2, non-centre points | **K2(C)** [comb]; Lemma 2 | W(C') for the chain circle |
+| 4 | (LB) at the four junctions and the c4 = 0 centre | **JC(C)** [comb]; N <= 1 [proved, FD-ID layout]; L24's 8.8 theorem (telescoping + Lemma 1 for A) | (I2) for every tile on A's tower (all circles < c, FD-SG at Ford levels); W(C_A) for Lemma 1 |
+| 5 | (I1) for C | Mass Lemma [proved, L21; refereed R12]; period sum (Lemma 10.1, (1.3)); **no generic k >= 4 point (NK4)** [comb, cert]; R12 sec. 2.2 / LAP 6.1 counting | steps 1-4 |
+| 6 | (I2) for C | **CH(C)** [comb]; Prop. SG-CH (sec. 9.2) | (I2) for every tile in S's hierarchy (circles < c; FD-SG at FD levels) |
+
+Step 6 does not use steps 1-5. It can run at any point of the stage.
+
+### 11.3 No statement at stage C is used before it is proved
+
+- **SG(C)** (step 6) is used nowhere at stage C.
+  - Step 4 telescopes along A's tower. A is a subtile of T (c_A < c), so every tile there has circle < c.
+  - Step 6 telescopes along S's tower, which also has circles < c.
+  - SG(C) is first used at later stages, for pieces of circle C inside larger tiles.
+- **Lemma 10.3(C)** (step 5) is used nowhere at stage C.
+  - Steps 1-4 compute Lap g_C at given points from W and Lap of smaller circles' extensions (Lemma 1, Lemma 2). They
+    never take Lap g_C at U as an input.
+  - Step 6 does not involve Lap g_C at all (sec. 10).
+- **W(C)** (step 1) needs only (M)(C) and W of smaller chain circles. It is used at stage C only in step 5, where ∂T
+  supplies the period's web values. Lemma 1 / Lemma 2 at steps 3-4 use W of the piece's circle (< c), not W(C).
+- **F0** (sec. 3.1) is not used in the main line.
+  - It is Lemma 1 rewritten for a piece P, and needs W(C_P) only.
+  - In step 4 its one-exit case is exactly L24's "Lemma 1 for A", with W(C_A) from IND(C').
+  - F0 for a level-0 tile would need W(C) (step 1). Nothing in steps 1-6 uses that.
+  - Its other uses (SG1, the corner shortcut, SE1, LS-red) are alternatives, not needed once CH and JC are inputs.
+
+### 11.4 Inputs, classified
+
+**Combinatorial (no odometer values; certified, open in general):**
+
+| input | owner | cert |
+|---|---|---|
+| (M)(C) in chain form, web points | L25 | thickweb, c <= 400; W itself to 1500 (R12) |
+| K2(C), k = 2 points | L25 | thick, c <= 600 |
+| JC(C), junctions and c4 = 0 centre | L27 / L21 | junit_tc, c <= 300 (600 in progress) |
+| CH(C), SG configurations, per exit | L27 | cmp_sgm, c <= 300 (15,072 / 15,072) |
+| NK4(C), no generic k >= 4 point in W | (open) | R12 to 1500; L21 to 600 |
+
+**Cited Annals statements (checked against the LaTeX by R12):**
+- Def. 9.3 `d.O0` (subodometers, restriction, placement);
+- Lemma 9.2 `l.gluing`;
+- Lemma 9.4 `l.Oancestor` (iterated subtiles are tile odometers, so pieces are well defined);
+- the uniqueness sentence after Lemma 9.5 (for Lemma 0);
+- Lemma 10.1 `l.periodic` with `e.ai0vi0` (Lemma 0; level-0 tiles have G = g; period sum);
+- (1.3) (tr A_C = 1/c);
+- Lemmas 4.1, 4.2, 4.5, 4.6 and Props. 5.4, 5.5 (FD base; FD-SG);
+- for the Mass Lemma and the partition of int T: Lemma 7.3 (T1, T2, T6), Thm. 7.4, Lemma 6.1 `l.topological`,
+  Claims 7.6, 7.7, 7.9.
+- Lemma 9.6 is **not** used by the scheme. It may enter proofs of the combinatorial inputs.
+
+**Cited implicit:** FD-ID (sec. 4 odometers = sec. 9-10 odometers for FD circles) [cert to 1500].
+
+**Project results used [proved]:**
+- Lemmas 0, 1, 2 (LAP 1; R12 1.1);
+- the Mass Lemma (L21; R12 1.8);
+- the counting reduction (LAP 6.1; R12 2.2);
+- FD-SG (LAP 8.5);
+- N <= 1 and the (A2) theorem (LAP 8.7-8.8);
+- Prop. SG-CH (sec. 9.2).
+
+**Not used anywhere in the scheme:** F, SE-i/ii, |D| <= 1, MT0, GR, (*), 10.2-GA, R(C), Prop. E, LS-red, UL2, the
+comparison/maximum-principle results of secs. 2-6. Those remain diagnostics and alternative routes.
+
+**Conclusion.** Given the five combinatorial inputs (M), K2, JC, CH, NK4, and FD-ID, Lemma 10.3 holds for every
+circle, with every step [proved] or [cited]. **No analytic statement remains open in this scheme.**
