@@ -3,7 +3,33 @@
 Labels: **[Lean]** machine-proved; **[proved]** short hand proof given here; **[certified]** exact integer computation with a
 checked certificate; **[measured]** numerical observation; **[conjecture]**.
 
-## 0. Summary (milestone 1; later sections are being filled in)
+## Status (line closed)
+
+**Proved:**
+* [Lean] the switch height is H_switch = 2c(W) + 3 and c < (W+1)/sqrt2 + 1.
+* [proved] c(W) is nondecreasing (Lemma M).
+* [proved] peeling lemma P, i.e. v_inf is recurrent on {v >= 1}.
+* [proved] comparison lemma C (sec. 4.4).
+* [proved] the centre-column moment identities that reduce c to one integer MY. Given the measured centre-column pattern,
+  c is exactly the n with T(n) < g(xc) - MY <= T(n+1).
+* [proved] the reduction lemma 4.2: an O(L) pointwise error at one axis point plus O(1) axis defects give an O(1) window.
+
+**Certified exact switch rows:**
+* every W = 1..3000 and W = 4779..4830 (`cW.tsv`, with the centre-column seam data);
+* the 36 stored verified widths 300..16800 (`switch_rows_verified.md`), plus L14's 19200 and 24000.
+
+**Measured:** delta = c - h(W+1) lies in [-1.28, 0.09] on every computed W >= 200. The pre-registered rule P1
+(c = floor(h(W+1) - 0.20) for even W, floor(h(W+1) - 0.01) for odd W) was right on 95.2% of 1453 new widths.
+
+**Open:** the O(1) window |c - h(W+1)| <= C. By sec. 4.2-4.5 it needs a pointwise O(L) error bound for v_inf at one
+axis point. That bound amounts to a discrete generator, i.e. explicit barriers, down to the fractal residue, which is
+the generator problem of L14/L18.
+* The Pegden-Smart rate is a dead end: its hypothesis is a weak form of that problem, and even its best case,
+  O(L^(15/16)), is vacuous at every computable size.
+* No exact closed formula for c(W) was found. The residual is carried by the crossing rows of two defect lines on the
+  centre column, and no shortcut for them is known.
+
+## 0. Summary of task 1 (milestone 1)
 
 * **Task 1 done.** L1's `cap` is exactly `cap_rows = c(W) + 1` of the Lean development, so the switch height is
   **H_switch(W) = 2c(W) + 3 = 2 cap + 1** and the first band row is c + 2. Re-extracted from every stored verified
@@ -257,4 +283,47 @@ Statements [cited, PS 2020, arXiv 1708.09432v2]:
    the generator problem in 4.3. Proving it would give a sublinear but vacuous-at-scale rate, O(n^(15/16)) at best.
    It does not touch the O(1) window that the data show.
 
-<!-- data sections appended below -->
+## 5. Data (certified c(W); pre-registered predictions scored)
+
+Files:
+* `cW.tsv`: W, c, MY, b, ydef, pdef, s0 for W = 1..3000 (contiguous) and 4779..4830. Built by `build_table.py` from hs.c
+  scans, using git blob 4d8b637 of `hs.c` built with gcc -O3 -march=native; a rebuild is byte-identical to the binary
+  that ran.
+* Every row is certified (least admissible by the peeling test, row D = 0). Rows for the same W from different runs
+  agree. Increments are 0 or 1 everywhere.
+* The 4779..4830 window was seeded by a scaled solve at W = 4779 (1975 s, 261 descents), then a monotone scan.
+
+**Pre-registration v1** (`prereg_v1.tsv`, committed in 3762434 before any of these W were computed; scored by
+`score_prereg.py`, P4/P5 by `seam_check.py`):
+
+| prediction | W 1600..3000 (1401 W) | W 4779..4830 (52 W) | expected | outcome |
+|---|---|---|---|---|
+| P1 exact c by the parity floor rule | 1332 (95.1%) | 51 (98.1%) | 90-96% | hit |
+| P2 delta in [-1.35, 0.15] | all; range [-1.258, 0.085] | all; [-1.122, 0.020] | all | hit |
+| P3 increments in {0, 1} | all | all | all | hit |
+| P4 centre-column pattern and exact T-rule | all | all | all | hit |
+| P5 contiguous (v0, s0) model exact | 1222/1453 (84.1%), both windows | | 80-90% | hit |
+
+* Every P1 miss sits just outside the rule's window, never far off. The rule allows delta in (-1.20, -0.20] for even W
+  and (-1.01, -0.01] for odd W. The misses have delta in [-0.198, -0.094] (even) or [-0.009, 0.085] (odd), just
+  above the window, or in [-1.258, -1.026], just below it.
+* delta reached 0.085, above the in-sample maximum of 0.068 but inside the P2 band.
+* All 70 misses are off by exactly 1: 57 have c = pred + 1 and 13 have c = pred - 1.
+* L14's certified caps at W = 19200 and 24000 (c = 13083, 16354; delta = -0.505, -0.211) also satisfy P1 and P2.
+
+**Whole data set** (`seam_check.py` on 3050 records, W >= 3):
+* the moment identity, the pattern, the exact T-rule and the closed formula hold on 3050/3050;
+* defect classes: (Ydef, Pdef) = (0,1) 1283, (1,1) 1749, (0,0) 7, (1,0) 11;
+* for W >= 200: rho in [-1.501, -0.500]; X in [-0.464, 0.072] for even W and [-0.653, -0.091] for odd W.
+
+**Measured inputs to lemma 4.2:**
+* (N2) holds with K <= 1 on every W >= 200.
+* (N1) residual: (v(xc, 0.45L) - Q)/L lies in [0.043, 0.288]. That is O(1)·L, the size that would give the O(1)
+  window. It is measured, not proved.
+
+**Parity split vs centring** (orchestrator's question after Friedrich-Levine):
+* c(W) is defined without any axis: it is the last nonzero row of v_inf. So the even/odd offset in delta
+  (mean -0.70 for even W, -0.50 for odd W) cannot be an artifact of how the centre column is chosen.
+* It does track the axis geometry. For odd W the centre column is a crease of Y0 (dxx U = 0); for even W it is not
+  (dxx U = 1). That changes MY at the O(1) level (X ranges above).
+* Measured, not explained further.
