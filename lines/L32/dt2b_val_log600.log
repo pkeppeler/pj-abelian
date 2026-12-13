@@ -1,0 +1,13 @@
+   ('six faces, matched rows', 'T-only+', 'successor = claim') 292
+   ('six faces, matched rows', 'T-only-', 'successor = claim') 292
+   ('six faces, matched rows', 'T5+', 'successor = claim') 704
+   ('six faces, matched rows', 'T5-', 'successor = claim') 704
+   ('six faces, matched rows', 'overlap(T2+)', 'successor = claim') 292
+   ('six faces, matched rows', 'overlap(T2-)', 'successor = claim') 292
+   ('six faces, other rows', 'T-only+', 'TERMINAL') 548
+   ('six faces, other rows', 'T-only-', 'TERMINAL') 548
+   ('six faces, other rows', 'T5+', 'TERMINAL') 136
+   ('six faces, other rows', 'T5-', 'TERMINAL') 136
+   ('six faces, other rows', 'overlap(T2+)', 'TERMINAL') 548
+   ('six faces, other rows', 'overlap(T2-)', 'TERMINAL') 548
+# RESULT PASS

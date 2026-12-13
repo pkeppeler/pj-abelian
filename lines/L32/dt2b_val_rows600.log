@@ -1,0 +1,37 @@
+   ('(S) not applicable: T4 even s', 'rows') 3400
+   ('(S) predicts the successor', 'T4', 's=1', 'Q A', True) 292
+   ('(S) predicts the successor', 'T4', 's=1', 'Q M', True) 292
+   ('(S) predicts the successor', 'T4', 's=3', 'Q A', True) 292
+   ('(S) predicts the successor', 'T4', 's=3', 'Q M', True) 292
+   ('(S) predicts the successor', 'T5', 's=0', 'Q A', True) 352
+   ('(S) predicts the successor', 'T5', 's=0', 'Q M', True) 352
+   ('(S) predicts the successor', 'T5', 's=2', 'Q A', True) 352
+   ('(S) predicts the successor', 'T5', 's=2', 'Q M', True) 352
+   ('T5 readings on rotation pairs j = i+1 (Q stored labels)', True) 1680
+   ('rows', 'matched') 5976
+   ('rows', 'terminal') 4104
+   ('six faces', 'T-only+', 'matched') 292
+   ('six faces', 'T-only+', 'terminal') 548
+   ('six faces', 'T-only-', 'matched') 292
+   ('six faces', 'T-only-', 'terminal') 548
+   ('six faces', 'T5+', 'matched') 704
+   ('six faces', 'T5+', 'terminal') 136
+   ('six faces', 'T5-', 'matched') 704
+   ('six faces', 'T5-', 'terminal') 136
+   ('six faces', 'overlap(T2+)', 'matched') 292
+   ('six faces', 'overlap(T2+)', 'terminal') 548
+   ('six faces', 'overlap(T2-)', 'matched') 292
+   ('six faces', 'overlap(T2-)', 'terminal') 548
+   ('six faces, matched', 'T-only+', 'Q A', 'successor = claim') 146
+   ('six faces, matched', 'T-only+', 'Q M', 'successor = claim') 146
+   ('six faces, matched', 'T-only-', 'Q A', 'successor = claim') 146
+   ('six faces, matched', 'T-only-', 'Q M', 'successor = claim') 146
+   ('six faces, matched', 'T5+', 'Q A', 'successor = claim') 352
+   ('six faces, matched', 'T5+', 'Q M', 'successor = claim') 352
+   ('six faces, matched', 'T5-', 'Q A', 'successor = claim') 352
+   ('six faces, matched', 'T5-', 'Q M', 'successor = claim') 352
+   ('six faces, matched', 'overlap(T2+)', 'Q A', 'successor = claim') 146
+   ('six faces, matched', 'overlap(T2+)', 'Q M', 'successor = claim') 146
+   ('six faces, matched', 'overlap(T2-)', 'Q A', 'successor = claim') 146
+   ('six faces, matched', 'overlap(T2-)', 'Q M', 'successor = claim') 146
+# RESULT PASS

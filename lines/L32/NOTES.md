@@ -1,0 +1,236 @@
+# L32: DT2(b), the label automaton of the (R2) successor
+
+Brief: docs/lines.md sec. "L32". Consumer: L27 W2.md 10.12 (DT2) and 10.14 step 5.
+Branch `claude/line-L32-dt2b`.
+
+**Status.** DT2(b) extended is **[proved] for every generic circle**, given the cited inputs in sec. 4. Before this
+line it was [cert to 600].
+- The proof is two finite tables of exact identities. `dt2b_sym.py` checks them: `# RESULT PASS`, 73/73.
+- The mutation test catches 8/8 mutants (`dt2b_mut.py`).
+- VAL holds on every row to 600, on all 12,304 L27 chains to 1500, and on L23's log (sec. 5).
+
+## 1. The claim, exactly
+
+**Scope.**
+- q is a generic circle: two parents > 1 or exactly one unit parent (c0 > 4); no line parent.
+- q's stored slots are in Annals order (c(P1) > c(P2) > c(P3)) or in mirror order (c(P1) > c(P3) > c(P2)).
+- At a mirror circle every label is the φ-transported one (L23 11.11, referee_17 (G3)). These are the labels in
+  which `annals_succ.faces` and the logs name the faces.
+
+**The six faces of G(q).**
+
+| name | face | source triple (P4, `annals_rho.FACES`) |
+|---|---|---|
+| T-only+ | (T1+, T2+, T3-) | (Q2+, T2+, T3-) |
+| T-only- | (T1-, T2-, T3+) | (S2-, T2-, T3+) |
+| overlap(T2+) | (T1+, T1-, T2+) | (Q2+, S3-, T2+) |
+| overlap(T2-) | (T1+, T1-, T2-) | (Q3+, S2-, T2-) |
+| T5+ | (T1+@0, T2+@(1,1), T3+@(0,1)) | (R10, R31, T2+) |
+| T5- | (T1-@0, T2-@(-1,-1), T3-@(0,-1)) | (R12, R33, T2-) |
+
+At a mirror q the source triples are the `mren` images.
+
+**DT2(b) extended.** Let F be one of the six faces. Let Q be the centre quadruple of F's source instance, and suppose
+Q is generic (a non-terminal step). Then the canonical successor face f of G(Q) is as follows, in Q's transported
+labels:
+- T-only± -> T5±;
+- overlap(T2±) -> T5∓;
+- T5± -> T5±.
+
+**Corollary: chain shape, all generic circles.** The six faces are closed under succession. So the chain from any of
+the four level-1 junction faces is
+
+    junction face -> (T5 face)^r -> terminal,
+
+with r >= 0. The T5 face has the sign of the junction face for a T-only face and the opposite sign for an overlap
+face. As a consequence:
+- every non-terminal step of such a chain is a T5 or an odd-s T4 row;
+- even-s T4 rows never occur. W2 10.11/10.14 had this as [cert].
+
+By sec. 2 (L), a T5± face's source instance has s = 0 resp. 2. So the terminal instance is either:
+- the junction face's own T4 instance, with s odd (r = 0; DT2(a)); or
+- a T5 instance with s even (r >= 1).
+
+This is the input that W2 10.12 (DT2) "Consequence" feeds into DT1.
+
+## 2. Proof
+
+The proof is in three parts:
+- (S) is a lemma about one level Q, in Q's own stored labels;
+- (L) reads off each source triple's instance type at q;
+- (C) composes them.
+
+There is one deviation from the route suggested in the brief, "ρ(f) ≡ x - t_X mod L_Q with ρ as a linear form".
+The proof never uses a vertex position. It uses only which Q-cells lie inside which member, and the face is identified
+through Proposition A. Every quantity used is a Def. 7.1 / input-(a) placement or an L_Q-offset. These are exact
+linear forms in (v21, v32), and they become integers in the basis (v01, v02).
+
+### (S) Level-Q lemma
+
+**Setting.** Q is generic, in Annals or mirror order, with at most one unit parent. Its labels are stored (clockwise
+from the largest parent). (X, Y, Z) is a T4/T5 instance at Q, read in Q's frame. That frame is the translation by
+-t_X, with no rotation (L23 11.7 M32), so X = T_Q.
+
+**Lemma (S).**
+- (i) Suppose the instance is T4 with s odd (Y = X + i^s v_i0, Z = parent P_i at i^s (v_i0 + v_0i)/2), or T5 on a
+  rotation pair (i, i+1) of the stored slots (Y = P_i at i^s (v_i0 + v_0i)/2, Z = P_{i+1} at
+  i^s (v_{i+1,0} - v_{0,i+1})/2). Then its successor face f is determined by (kind, s) alone:
+
+| instance | successor face f |
+|---|---|
+| T4, s = 3 | T5+ |
+| T5, s = 0 | T5+ |
+| T4, s = 1 | T5- |
+| T5, s = 2 | T5- |
+
+  This holds for every slot i and for both orientations of Q. The two T5 faces are fixed by φ, so the label is the
+  same in G and in G_m.
+- (ii) T5 with s odd, on a rotation pair, gives faces that do depend on i. This is not needed here, since no chain in
+  scope meets such a row (sec. 5), and it is recorded only.
+- (iii) T5 on a reversed pair (i, i-1) admits no face. This is consistent with Lemma 7.3 T5 being stated only for
+  rotation pairs (referee_17 sec. 7.2).
+
+*Proof.*
+1. **Proposition A (local form) applies.** This is L23 11.18 M55, with its hypothesis supplied by input (a) and
+   Lemma B. Both are proved for every T5 and odd-s T4 row (11.18 "Coverage"). So the three Q-cells at the common
+   vertex x lie one in each of X, Y, Z, and they form f + λ for a face f of G(Q) (G_m = φ(G) for mirror Q) and some
+   λ ∈ L_Q. Uniqueness of f comes from P4: the ρ are distinct (11.7; mirror and unit-parent Q in 11.20).
+2. **The cells inside each member, exactly.** The Q-cells (tilde tiles) tile the plane: 6.1-EDGE at level Q, plus
+   (F2).
+   - X = T_Q is the union of its six Def. 7.1 pieces at L-offset 0, using Q4^- ⊆ T1^-. Here T1+ denotes the tilde
+     cell T1+ \ Q4^-.
+   - T4, s odd: i^s v_i0 = ±v_0i. As an identity this has L-coordinates (A, B) with integer constants, so it lies in
+     L_Q. Then Y = X + (A, B) is the union of the six pieces at (A, B).
+     - For s even the identity has no solution. Y is then not an L-translate, and the row lies outside (S): this is
+       11.18's even-s family.
+   - A parent placement at i^s (v_i0 ± v_0i)/2 is exactly one cell T_i^σ + A v01 + B v02. This is input (a), with σ
+     and (A, B) unique; the identities are re-derived in the script.
+     - If that cell is T1+, the part of the placement that is not in the cell is Q4^- + μ, inside the cell T1^- + μ.
+       Lemma B says x is not on it, so the cell at x is T~1+ + μ.
+3. **So the three cells at x are one entry from each list:** 6 x 6 x 1 candidates for T4, 6 x 1 x 1 for T5.
+   - Normalise each candidate triple modulo L_Q and compare it with the 12 faces of G, resp. of G_m.
+   - φ acts on L-coordinates by (a, b) -> (b - a, b), and on slots by 2 <-> 3. This is checked against `mren` on all
+     18 figure placements.
+   - The script finds exactly one face for each type in (i), and it is the face in the table. ∎
+
+### (L) Source instances
+
+For each of the six faces and both orientations of q, `dt2b_sym.py` enumerates EVERY reading of the source triple as a
+T4/T5 instance:
+- all orderings;
+- every centre circle whose parent vectors are known in q's basis: Q1 = (C1; C2, C3, C4), and Q2 = (C2; C3), resp.
+  (stored 3; stored 2) at mirror q;
+- every parent and every s.
+
+Each reading is checked as an exact identity of linear forms in q's (v21, v32). The placements are L23's:
+- `annals_96sym.pl` for T and R;
+- `annals_76sym.pc` for the Q/S pieces (P2);
+- the mirror genealogy installed by importing `annals_mirror_sym`, exactly as L23's P1m/P2m run.
+
+Each triple has a UNIQUE reading:
+
+| face | Annals q | mirror q |
+|---|---|---|
+| T-only+ | T4 for Q2, X = T2+, s = 3 | T4, X = Q3+, s = 3 |
+| T-only- | T4 for Q2, X = T2-, s = 1 | T4, X = S3-, s = 1 |
+| overlap(T2+) | T4 for Q2, X = Q2+, s = 1 | T4, X = T3+, s = 1 |
+| overlap(T2-) | T4 for Q2, X = S2-, s = 3 | T4, X = T3-, s = 3 |
+| T5+ | T5 for Q1, X = R10, parents (stored 2, stored 3), s = 0 | same slots, X = R11, s = 0 |
+| T5- | T5 for Q1, X = R12, parents (2, 3), s = 2 | X = R13, s = 2 |
+
+The T5 readings are on the pair (stored 2, stored 3). This pair is consecutive in Q1's stored clockwise order
+(C4, stored 2, stored 3), in both orientations:
+- P2's inverse forest step (u21 = v(2,4), u32 = v(3,2), u13 = v(4,3)) is written in stored labels;
+- it is VAL'd against the real Def. 9.3 placements in both orientations (11.5 P2, 11.11(a), 2,384/2,384 each);
+- referee_17 sec. 7.2 derives the order from the successor rule (Annals l.847).
+
+At a mirror q this pair is Annals (C3, C2). That is still a clockwise rotation pair, which is what Lemma 7.3 T5 needs.
+P1's own appeal to the IH T5 needs the same fact, so it is not a new hypothesis.
+
+### (C) Composition
+
+**s is label-free.**
+- s is defined by Y - X = i^s v(P, Q), etc., where v(P, Q) is Lemma 5.1's vector of the ordered pair of circles.
+- The change of frame from q to Q is a pure translation (11.7 M32).
+- So the s of (L), computed in q's basis, is the s of the instance in Q's own stored labels.
+- VAL: L23's log computes s in Q's labels (`annals_succ.instance`), and it equals (L)'s s on all 2,576 matched rows of
+  the six faces at c <= 600.
+
+Then (L) followed by (S) gives the claim:
+- T-only±: s = 3 / 1, so T5±;
+- overlap(T2±): s = 1 / 3, so T5∓;
+- T5±: T5 with s = 0 / 2, so T5±.
+
+These are checked in `dt2b_sym.py` for all 6 faces x {Annals, mirror} q x {Annals, mirror} Q = 24 cases.
+
+**Q's labelling.** Q's slot order is the one non-linear datum: which parent of Q has the largest curvature, and whether
+Q is in mirror order. It drops out entirely:
+- (S) does not depend on the slot i;
+- the two Q orientations give the same face.
+
+So no case split on curvatures is needed.
+
+## 3. Mutation test (`dt2b_mut.py`, log `dt2b_mut.log`): 8/8 caught
+
+| mutant | what changes | failing checks |
+|---|---|---|
+| S_parent_shift | input (a): T5 Z placement + v01 | 24 |
+| S_T4_sign | T4: Y at -i^s v_i0 | 32 |
+| S_T5_sign | T5: Z at (v_j0 + v_0j)/2 | 24 |
+| S_w_sign | Def. 7.1: w_2 negated | 12 |
+| L_Q2plus_shift | P2: Q2+ + v21 | 9 |
+| L_S2minus_sign | P2: S2- placed at S2+ | 9 |
+| L_R31_shift | P1: R31 + v32 | 3 |
+| C_claim_sign | the claim itself: overlap -> same sign | 8 |
+
+## 4. Inputs and their status
+
+| input | where | status |
+|---|---|---|
+| Proposition A, local form | L23 REPORT 11.18 (M55) | proved; R15 PASS (referee_15 secs. 10-11.5) |
+| Lemma B (x not on Q4^- of a T1+-placed member) | 11.18 (M53) | proved; R15 PASS |
+| input (a) (parent placement = one L-cell) | 11.18 (M48), `annals_r2_sym.py` | proved (identity); re-derived in `dt2b_sym.py` |
+| P1 / P2 (source triples are exact T4/T5 instances) | 11.5 | proved; R14 PASS (referee_16) |
+| P1m / P2m, φ, G_m = φ(G) | 11.11(a), 11.20; referee_17 secs. 1.2, 2.1 | proved; 11.20 under referee R20 (in progress) |
+| P3/P4 (G, the 12 faces, distinct ρ) | 11.7 (R14 PASS WITH FIX, FIX applied); 11.20 for mirror / unit-parent Q | proved; 11.20 under R20 |
+| 6.1-EDGE at level Q | 11.8-11.9 | proved; R14 PASS / R16 FIX applied |
+| (F2) "no vertex in 4 cells" | referee_17 sec. 1.1 | **[proved by referee R16, not independently checked]** |
+| Q1's clockwise order (C4, 2, 3), stored labels | 11.5 P2 (derivation + VAL), referee_17 7.2 (proof from l.847) | proved (R16); also needed by P1 itself |
+| Lemma 5.1(b)/(c) forms of v_i0, v_0i in stored labels, both orientations | 11.11(a) (only v23 changes; unused) | proved; VAL 2,384/2,384 |
+| frame change q -> Q is a translation | 11.7 M32 | asserted on every row by `annals_succ` (X = T_Q); this is how the successor is defined |
+
+The induction hypothesis (Lemma 7.3 T2/T4/T5 at the smaller quadruples) enters only through these inputs, as in
+11.18/11.20.
+
+**What stays [cert] or open.**
+- Nothing in DT2(b) itself. The script is a complete check of finitely many identities, and the proof above covers
+  every generic circle.
+- (F2) has one prover and no independent check. This status is inherited from 11.18 and applies to all of
+  canonical (R2).
+- 11.20 (mirror / unit-parent P4) is under referee R20. If R20 FIXes it, the mirror and unit-parent half of (S)
+  inherits the fix.
+- DT2(b) says nothing about the terminal step. Termination, and Ford vs Diamond, are W2 10.12. DT1 is L27's.
+- Lemma (S)(ii) (T5 with s odd) is recorded, not used.
+
+## 5. VAL (`dt2b_val.py`)
+
+| run | log | result |
+|---|---|---|
+| `log` against L23 `annals_succ_unit_600.log` | `dt2b_val_log600.log` | 292 / 292 per T-only and overlap face and 704 / 704 per T5 face: successor = claim, logged (kind, s) = (L) on every row (the remaining rows are terminal: 548 per junction face, 136 per T5 face) |
+| `rows 600`: direct recompute, all 12 faces, 840 circles | `dt2b_val_rows600.log` | 10,080 rows = 5,976 matched + 4,104 terminal (identical to L23). All 2,576 T5 / odd-s T4 matched rows are predicted by (S) from the actual (Q orientation, kind, slot i, s); 3,400 even-s T4 rows are outside (S); every T5 reading, terminal rows included, is on a rotation pair j = i + 1 (1,680) |
+| `chains 1500`: L27 ydeep's universe | `dt2b_val_chains1500.log` | 12,304 chains, 24,816 steps (identical to `ydeep_1500.log`); every chain is junction -> (T5 of the predicted sign)^r -> terminal, r = 0..6 (1,496 / 612 / 544 / 316 / 76 / 16 / 16 per junction face); every non-terminal step predicted by (S); 12,512 T5 readings, all on rotation pairs |
+
+A data remark at c <= 600: the 2,576 rows covered by (S) are exactly the rows of the six faces (4 x 292 + 2 x 704).
+The other six faces all have even-s T4 sources.
+
+## 6. Files
+
+- `dt2b_sym.py`, `dt2b_sym.log`: the identity tables (S), (L), (C). `# RESULT PASS`, 73 checks. It runs in about 1.5 s
+  and needs sympy.
+- `dt2b_mut.py`, `dt2b_mut.log`: the mutation test, 8/8.
+- `dt2b_val.py`: the VAL, modes `log`, `rows K`, `chains K`. Logs `dt2b_val_log600.log`, `dt2b_val_rows600.log`,
+  `dt2b_val_chains1500.log`. It reads L23 `annals_succ` / `annals_odo` read-only, and its matcher is copied from L27
+  `ydeep.py`.
+- A bug fixed during the VAL: `annals_succ` reads `--unit` at import, and dt2b_sym imports it first, so the flag is
+  now set explicitly. Without this, one-unit-parent Q were wrongly reported as out of scope. The logs are from the
+  fixed version.
