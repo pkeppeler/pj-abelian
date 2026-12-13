@@ -552,3 +552,64 @@ This is the catch the pre-M78 gate missed. **Resolved.**
 **Closing verdict on FD-ID (L23 REPORT 11.26): [proved]. R27 PASS; all fixes FIX 1-7 applied.**
 - Residues: the LAP l. 604 heading (L24 wording) and NIT 5 (gate keying).
 - Neither affects the proof.
+
+## 11. FIX 8 (L23 M79, 0e837fd; checked at merged head 1eb96d1): does the geometric coverage key close (c)?
+
+**Rerun.**
+- Clean `git archive` of the merged head.
+- `annals_ef4_pdslope.py 1500`: exit 0, IDENTICAL to its log.
+- `--mutant 600`: exit 1, IDENTICAL.
+- L1 now asserts the exact formula in all four cases (True ×4). NIT 4 (J-invariance) is in the text.
+
+**New key.**
+- Enumerated side: (Q, kind, s, {(member circle, translation)}, x, (U circle, U translation)), with X, the centre
+  copy, at translation 0.
+- Chain side: the same, with every translation and x taken relative to the centre piece's translation tX
+  (`instance()`'s X).
+
+**(2) Same frame?** Yes.
+- On both sides a "translation" is the shift of the circle's canonical `annals_odo` tile. The enumerated side uses
+  get(C).sq + t; the chain side uses META's (C, P, t), with piece centroid P.D + 2t.
+- On both sides it is taken relative to the centre Q copy.
+- So equal keys mean equal member sets with equal relative positions, equal x and equal U: the same configuration up
+  to translation.
+- Mutants confirm that the frames really are compared (`r28_fix8_mutants_1500.log`):
+
+| Mutant | Change | Result |
+|---|---|---|
+| frame | chain side measures from a different member | **FAIL**: 0 of 1,760 covered |
+| xshift | chain-side x shifted by (1, 0) | **FAIL**: 0 of 1,760 covered |
+| enumnoT | enumerated side drops translations (and U's) | **FAIL**: 0 of 1,760 covered (the orchestrator's mutant) |
+
+A frame or choice-of-X mismatch therefore shows up loudly as "not covered", never silently as a false match. If the
+chain side ever picked the other Q copy of a T4 as X, the terminal would fail to match; it would not match the wrong
+case.
+
+**(1) Is the injectivity gate non-vacuous?** No.
+- The "key seen twice with a different instance label" test can only fire if two enumerated instances share a key.
+- With the new key, the key **is** the geometry, so a collision would mean one configuration enumerated under two
+  labels. That is harmless, and it is not the failure that mattered.
+- `inj` also tests len(ENUM) == len(set(ENUM)), which is always true for dict keys.
+- The printed "distinct (Q, member-geometry) pairs" is derived from the key itself and is not enforced.
+- Decisive test, mutant `weak`: put the **old** non-injective key back on both sides. The run gives **RESULT PASS**,
+  "key injective: True" with "600 keys, 300 distinct pairs". The gate cannot tell the old key from the new one at
+  this data, because (sec. 8.3) the old key happens to be injective at c ≤ 1500.
+
+**What actually closes (c) is the construction of the key, not the gate.**
+- The new key contains the full relative geometry, so injectivity holds by construction, for all c.
+- Frame consistency is real (point (2) and its mutants).
+
+To make the gate meaningful, **NIT 6**:
+- replace `inj` by `len(ENUM) == st["post-Diamond splits checked"]`, so no two enumerated splits share a key whatever
+  their labels (it holds: 600 = 600);
+- or drop the "injective" line and state that injectivity is by construction.
+
+**(3) NIT 5** (gate (P) keyed by size, not circle, in `annals_fdid.py`): not in M79, as the orchestrator says. It
+stays open and is minor.
+
+**Verdict on FIX 8: (c) is CLOSED.**
+- The coverage key is geometric, so injective by construction.
+- The enumerated and chain sides use the same frame (mutants: any frame or x shift loses all 1,760).
+- All 1,760 terminals (944 + 816) are covered at c ≤ 1500.
+- The injectivity gate itself is vacuous (NIT 6; the `weak` mutant passes it). This does not affect the conclusion.
+- Beyond 1500, coverage rests on the tile part's case constancy (sec. 8.2, under R25), as before.

@@ -1,0 +1,24 @@
+== weak
+  # COVERAGE covered: chain post-Diamond terminals, U = Q copy 944
+  # COVERAGE covered: chain post-Diamond terminals, U = big parent 816
+  # COVERAGE key injective: True (600 keys, 300 distinct (Q, member-geometry) pairs)
+  # COVERAGE: 1760 chain terminals (with multiplicity) map to 600 distinct enumerated cases: PASS
+  # RESULT PASS
+== frame
+  # COVERAGE NOT COVERED (!): chain post-Diamond terminals, U = Q copy 944
+  # COVERAGE NOT COVERED (!): chain post-Diamond terminals, U = big parent 816
+  # COVERAGE key injective: True (600 keys, 600 distinct (Q, member-geometry) pairs)
+  # COVERAGE: 0 chain terminals (with multiplicity) map to 600 distinct enumerated cases: FAIL
+  # RESULT FAIL (0)
+== xshift
+  # COVERAGE NOT COVERED (!): chain post-Diamond terminals, U = Q copy 944
+  # COVERAGE NOT COVERED (!): chain post-Diamond terminals, U = big parent 816
+  # COVERAGE key injective: True (600 keys, 600 distinct (Q, member-geometry) pairs)
+  # COVERAGE: 0 chain terminals (with multiplicity) map to 600 distinct enumerated cases: FAIL
+  # RESULT FAIL (0)
+== enumnoT
+  # COVERAGE NOT COVERED (!): chain post-Diamond terminals, U = Q copy 944
+  # COVERAGE NOT COVERED (!): chain post-Diamond terminals, U = big parent 816
+  # COVERAGE key injective: True (600 keys, 300 distinct (Q, member-geometry) pairs)
+  # COVERAGE: 0 chain terminals (with multiplicity) map to 600 distinct enumerated cases: FAIL
+  # RESULT FAIL (0)
