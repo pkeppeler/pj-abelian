@@ -103,3 +103,53 @@ exactly where Annals Lemma 9.6 would enter. It is not used here, and must not be
 
 **Status.** (JC) at junctions is reduced to (E) [proved]. (E) is certified to c <= 300 and open.
 The general analogues of (E) are false, so a proof must be junction-specific.
+
+### 2.5 Relation to L27's (CC) and to the proposed stopping rule [cert]
+
+Scripts: `jc_ccshape.py` (log `jc_ccshape_300.log`, PASS) and `jc_bse_tri.py` (log `jc_bse_tri_150.log`,
+negative).
+
+**JC is CC seen from B, one level down.** At a junction, B (and likewise C) owns exactly one square at x, namely
+s_i + e. So x is a convex corner of B. The outside squares lie in A (two of them) and C (one). This is the
+triple-point corner of L27's CORNER.md, with B in the role of T and T0's actual hierarchy (A's pieces) in the
+role of B's world of Lemma 10.1 neighbour tiles. The roles match:
+- JC's Q corresponds to CC's R: it owns the corner square, and x and y lie in T(Q).
+- JC's P corresponds to CC's P: it lies across the corner and contains the exit x - e.
+
+In both, the chain is one left-lattice step.
+
+| check (c <= 300) | count |
+|---|---|
+| junction pairs with a witness of CC shape (Q strictly below B/C; circle a parent of B/C's circle, or a unit) | 1032 / 1152 |
+| junction pairs whose only witnesses have Q = B or C itself (R = T, which CC's statement excludes) | 120 / 1152 |
+| centre pairs with a CC-shape witness | 104 / 104 |
+
+Two differences from CC:
+- CC's depth is on the R side (under S). JC's depth is on the across side (P under A, down to 6 levels).
+- The 120 cases need R = T.
+
+**Stopping rule.** The descent along A's tower stops at the first piece that owns only one of A's two squares
+at x (sec. 2.1). Reading the orchestrator's "boundary-string tile of a parent circle facing B or C" with
+"parent" taken relative to A' (the split piece), it is exactly this rule. Every child's circle is a parent of
+its parent's circle, so the circle condition holds automatically. Reading "parent" relative to A's own circle
+does not work:
+- P's circle is a parent of A's circle in only 1800 of 2304 witnesses;
+- tower pieces above the split are often parent circles of A too.
+
+So the operative condition is the square split, not the circle.
+
+**A single adjacency lemma needs an anchor.** "A boundary piece and the piece across are left-lattice adjacent"
+is false as a statement about arbitrary boundary points (sec. 2.3). It stays false at triple points of A''s own
+level: the split child has no chain partner at 4,816 of 7,520 such points (c <= 150). Both JC and CC hold at
+triple points of the **top** tile: T0's k = 3 point for JC, and the corner of T against its world for CC. Each
+descends along one side only.
+
+Candidate unified statement (UA) [open, cert only via JC and CC data]:
+- Setting: let x be a triple point of the top-level tiling (T0's level-1 subtiles, or T and its neighbour
+  tiles). Let U be the piece owning one square s0 at x, and V the piece owning the two squares on the side of
+  the exit.
+- Claim: the tower of V at x reaches, at its split level, a piece that is left-lattice adjacent to a piece of
+  U's tower owning s0.
+
+JC is (UA) with U = B or C and V = A. CC at triple-point corners is (UA) with U = T and V a neighbour tile. CC
+at arc corners (all three outside squares in one neighbour tile) is a different configuration.

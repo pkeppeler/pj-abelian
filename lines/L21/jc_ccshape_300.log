@@ -1,0 +1,58 @@
+jc_check.py: K = 300, generic circles
+  centre P circle in quad(parent A'): True; P circle in quad(Q parent): True: 104
+  junction P circle in quad(parent A'): True; P circle in quad(Q parent): True: 2304
+  centre (x, y): JC holds: 104
+  centre CC-shape witness (Q strictly below B/C, parent circle of B/C or unit): True: 104
+  centre P circle in quad(A circle): True; in quad(own B/C circle): True; = own B/C circle: False: 104
+  centre above-split tower pieces with circle in quad(A): []: 104
+  centre every witness P is a split child: False: 104
+  centre lowest related ancestors: up 1 on P side, up 2 on Q side, rel =: 104
+  centre split children 2 witnesses 1: 104
+  centre witness Q owns s_i + e: True: 104
+  centre: min depth of P below A = 1: 104
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 48
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 56
+  centre: witness Q: Q under B or C (the subtiles owning the other squares): 104
+  junction (x, y): JC holds: 1152
+  junction CC-shape witness (Q strictly below B/C, parent circle of B/C or unit): False: 120
+  junction CC-shape witness (Q strictly below B/C, parent circle of B/C or unit): True: 1032
+  junction P circle in quad(A circle): False; in quad(own B/C circle): False; = own B/C circle: False: 72
+  junction P circle in quad(A circle): False; in quad(own B/C circle): True; = own B/C circle: False: 432
+  junction P circle in quad(A circle): True; in quad(own B/C circle): False; = own B/C circle: False: 432
+  junction P circle in quad(A circle): True; in quad(own B/C circle): False; = own B/C circle: True: 504
+  junction P circle in quad(A circle): True; in quad(own B/C circle): True; = own B/C circle: False: 864
+  junction above-split tower pieces with circle in quad(A): [True, False, False, False, False]: 16
+  junction above-split tower pieces with circle in quad(A): [True, False, False, False]: 32
+  junction above-split tower pieces with circle in quad(A): [True, False, False]: 48
+  junction above-split tower pieces with circle in quad(A): [True, False]: 208
+  junction above-split tower pieces with circle in quad(A): [True, True, False]: 16
+  junction above-split tower pieces with circle in quad(A): [True, True]: 80
+  junction above-split tower pieces with circle in quad(A): [True]: 1072
+  junction above-split tower pieces with circle in quad(A): []: 832
+  junction every witness P is a split child: True: 1152
+  junction lowest related ancestors: up 0 on P side, up 0 on Q side, rel R: 736
+  junction lowest related ancestors: up 0 on P side, up 0 on Q side, rel S: 640
+  junction lowest related ancestors: up 1 on P side, up 0 on Q side, rel =: 208
+  junction lowest related ancestors: up 1 on P side, up 0 on Q side, rel S: 136
+  junction lowest related ancestors: up 2 on P side, up 0 on Q side, rel =: 208
+  junction lowest related ancestors: up 2 on P side, up 0 on Q side, rel S: 32
+  junction lowest related ancestors: up 2 on P side, up 1 on Q side, rel =: 208
+  junction lowest related ancestors: up 3 on P side, up 0 on Q side, rel =: 56
+  junction lowest related ancestors: up 3 on P side, up 0 on Q side, rel S: 24
+  junction lowest related ancestors: up 3 on P side, up 1 on Q side, rel =: 16
+  junction lowest related ancestors: up 4 on P side, up 0 on Q side, rel =: 16
+  junction lowest related ancestors: up 4 on P side, up 0 on Q side, rel S: 8
+  junction lowest related ancestors: up 5 on P side, up 0 on Q side, rel =: 8
+  junction lowest related ancestors: up 6 on P side, up 0 on Q side, rel =: 8
+  junction split children 2 witnesses 2: 1152
+  junction witness Q owns s_i + e: True: 2304
+  junction: min depth of P below A = 1: 416
+  junction: min depth of P below A = 2: 536
+  junction: min depth of P below A = 3: 144
+  junction: min depth of P below A = 4: 32
+  junction: min depth of P below A = 5: 16
+  junction: min depth of P below A = 6: 8
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 248
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 904
+  junction: witness Q: Q under B or C (the subtiles owning the other squares): 1152
+RESULT: PASS
