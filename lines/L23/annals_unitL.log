@@ -1,0 +1,8 @@
+  COMP e = (1, 0): 2 common vertices, h' - h on them: ['t1*x + t1 + t2*y + x + 1'] -> compatible
+  COMP e = (0, 1): 2 common vertices, h' - h on them: ['t1*y - t2*x - x'] -> compatible
+  COMP e = (1, 1): 1 common vertices, h' - h on them: ['t1*x + t1*y + t1 - t2*x + t2*y + y + 1'] -> compatible
+  BASEA v_i0 = (-1, -1): a_i0 = (-1, 0), A_C v_i0 = (Fraction(-1, 1), Fraction(0, 1)) ok
+  BASEA v_i0 = (1, 0): a_i0 = (1, 0), A_C v_i0 = (Fraction(1, 1), Fraction(0, 1)) ok
+  BASEA v_i0 = (0, 1): a_i0 = (0, 0), A_C v_i0 = (Fraction(0, 1), Fraction(0, 1)) ok
+  TELE: A_C is linear, so sum_m A_C e_m = A_C sum_m e_m  [trivial]
+RESULT PASS

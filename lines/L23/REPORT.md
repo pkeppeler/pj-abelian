@@ -869,7 +869,7 @@ A = R_i^-, B = R_i^+, M = T_i^- (Def. 7.1 offsets, as in `annals_s81_inst.py`). 
 and (a, b) = (alpha, -beta).
 
 - **ALPHA [proved, symbolic].** (alpha, beta) = (-v21, i v13), (-v32, i v21), (-v13, i v32) for i = 0, 1, 2. These are
-  the vectors of q's other two parents in the C_i lattice, with definite signs.
+  lattice vectors of Lambda_{C_i} (not necessarily parent vectors of C_i), with definite signs. [Wording per R14 nit.]
 - **MOVE [proved, symbolic].** Every quadruple with C_i as a parent is reached from C_i's own quadruple Q_i by a forest
   path whose steps all keep C_i (forest uniqueness). The two C_i-keeping children of q act by
   (alpha, beta) -> (alpha - beta, beta) and (alpha, beta - alpha). In (a, b) these are the mediant moves
@@ -881,7 +881,11 @@ and (a, b) = (alpha, -beta).
   - Hence -e_{k+1} and e_{k+2} are consecutive, and (a, b) spans one closed sector S.
 - **Invariant.** A closed convex cone is closed under +. By BASE and MOVE, a and -beta = b lie in one closed sector S
   of consecutive edge directions for every instance (UNI). Also det(a, b) is preserved by the moves, so it equals
-  det(e_{k+2}, e_k) != 0: the triangle AMB is unimodular, which recovers step 1 without Lemma 5.1(e).
+  det(e_{k+2}, e_k) != 0: the triangle AMB is unimodular. This recovers |det| in step 1 without Lemma 5.1(e).
+  **Sign (R14-2).** cross(B - A, M - A) = -det(a, b) = det(e_{k+2}, e_k) = det(e_1, e_2)(Q_i), since the three
+  cyclic determinants of e1 + e2 + e3 = 0 are equal. It is positive by e.lattice.determinant for Q_i, and = 1 for the
+  semi-proper base Q_i (e = (-1-i, 1, i)). So "M strictly left of AB" does use Lemma 5.1's determinant sign. [cert by
+  R14: cross = c_i on all 11,174 instances.]
 - **CONE [proved, symbolic].**
   - Setup: S = cone(p, r) with p, r consecutive, a = l1 p + l2 r and b = m1 p + m2 r (all coefficients >= 0),
     D = l1 m2 - l2 m1 != 0, t = sign D.
@@ -905,16 +909,28 @@ and (a, b) = (alpha, -beta).
 - **Answer to M9's question, revised.** The condition does not reduce to curvature inequalities, and it does not need
   to. It is a sign invariant of the Stern-Brocot descent around C_i. 10.6 steps 3-5 are superseded; step 4 (the
   half-angle lemma) is no longer used.
-- **Scope.** C_i with c_i > 1. The c_i = 1 case is sec. 10.8: the statement is false as literally defined, and fixed
-  with G1 strings. c_i = 0 is excluded by Lemma 8.1's hypothesis.
+- **Scope.** c_i >= 1: for c_i = 1, Q_i is the semi-proper base quadruple (BASE is generic). The c_i = 1 case also
+  needs G1 strings, because the statement is false as literally defined (sec. 10.8). c_i = 0 is excluded by Lemma
+  8.1's hypothesis.
+- **From (CROSS) to Lemma 8.1 (R14-3).**
+  1. (CROSS) gives an edge from M strictly inside the angle AMB. Its far end is strictly right of AB, and M is
+     strictly left: cross > 0, by R14-2.
+  2. So M is in L27's left fringe, and by (F) M is an interior point of string(A, B).
+  3. In normal form the triangle has cross = det Lambda = 1, so L27's (S81c) applies.
+  4. Hence string(A, B) = string(A, M) + string(M, B), which is Lemma 8.1's concatenation.
+- **Non-adjacency of A, B (R14-4) [proved].** (S81c) needs A, B non-adjacent.
+  - Suppose B - A were an edge. In normal form A = 0 and B = e1, and M is at height 1 (unimodular, left).
+  - Every edge from M ends at height >= 0, so none crosses the open segment AB. That contradicts (CROSS).
+  - This is ADJ's mechanism. It upgrades `annals_s81.py`'s [cert] to [proved].
 
 ### 10.8 M11: Lemma 8.1 for parents of curvature 1: false as stated, fixed [proved + cert] (`annals_s81_c1.py 1500`, log `annals_s81_c1_1500.log`)
 **Scope.**
 - Lemma 8.1 (l.boundarystring) and Lemma 9.7 assume only c_i > 0, so unit circles (c_i = 1) are included. Lines
   (c_i = 0) are excluded.
 - Lemma 9.8's proof uses 9.7 for every c_i > 0. It excludes only c_i = 0 (Ford).
-- Lemma 9.10's base case for left-lattice adjacency is exactly c_i = 1. It cites "the proof of Lemma 9.8" plus a
-  hand check of four unit-circle tiles.
+- The base case c_i = 1 of left-lattice adjacency, which cites "the proof of Lemma 9.8" plus a hand check of four
+  unit-circle tiles, sits in the proof of Lemma 10.2 (l.web, l.2135). [Citation corrected per R14-8; earlier text
+  said 9.10.]
 - These are invocations of Lemma 8.1 with c_i = 1, and they form an INFINITE family, not finitely many
   configurations: 1,432 instances to c = 1500, with B - A unbounded. The only C_i that occur are (1, 1) and
   (1, 1+2i).
@@ -943,12 +959,15 @@ and (a, b) = (alpha, -beta).
   verbatim.
 - The mediant invariant of 10.7 has the base cases it needs:
   - C_i = (1, 1) is the centre of the base quadruple, so BASE (symbolic, generic) applies with e = vi0(base). The
-    child replacing (1, 1+2i) has curvature 1 and is not in the forest, which only removes cases.
+    child replacing (1, 1+2i) has curvature 1. It belongs to the semi-proper forest but is not a proper instance, and
+    its descendants are covered by the second base case, by translation. [Wording per R14-8.]
   - C_i = (1, 1+2i) is slot 0 of the base quadruple, where (a, b) = (alpha, -beta) = (-1, i), consecutive in G1.
   - MOVE then applies unchanged.
 - Hence (CROSS) and the concatenation hold in G1 for every c_i = 1 instance.
-- Cert to 1500: G1 strings are unique, the concatenation holds, and UNI(G1) holds in all 1,432 instances. The other
-  diagonal G1' = grid + +-(1, -1) also passes, for comparison.
+- Cert to 1500: G1 strings are unique, the concatenation holds, and UNI(G1) holds in all 1,432 instances.
+- **G1 is forced, not a choice (R14-8).** Lemma 9.8's slope argument needs every string step to be +-v(C_i, C_i^n),
+  and 1 - i is not a parent vector of a unit circle. The planar diagonal G1' = grid + +-(1, -1) also passes the
+  string cert, but that is irrelevant: G1' strings are not admissible.
 
 **Lemma 9.8's l.stringpair step for c_i = 1:** done in sec. 10.9 [proved; cert].
 
@@ -1081,6 +1100,54 @@ of Def. 9.1):
 - **Status:** row 15 goes back from "PROVED pending R14" to BLOCKING, narrowly: Diamond unit-unit compatibility, plus
   the T6 layout for generic 9.6. Everything else in row 15 stands.
 
+### 10.11 M14: R14's fixes written in (R14-5, R14-7, and 10.9 for c_i > 1); R14-2/3/4/8 are in 10.7-10.8
+- **R14-5: left-lattice adjacency for unit odometers [proved]** (`annals_unitL.py`, log `annals_unitL.log`).
+  - Annals' definition (l.1855) needs a proper quadruple.
+  - Definition for c = 1: unit tile odometers h, h' of one unit circle C are left-lattice adjacent if
+    h'(x) = h(x - e) + (A_C e).x + const, with e = +-v_i0 for the semi-proper (translated base) data
+    v = (-1-i, 1, i).
+  - This agrees with Annals' form, since a_i0 = A_C v_i0 holds at the base (BASEA, exact).
+  - Under this definition, L-adjacent unit odometers are compatible (COMP, symbolic in z and the translation):
+    - e = 1, i (edge contact): h' - h is constant on the shared edge. The difference of the two edge values reduces to
+      (A_C)_12 - Im z = 0, which is the BASE identity (sec. 3).
+    - e = 1 + i: one common vertex, so compatibility is trivial.
+  - Slopes telescope along a G1 string by linearity of A_C. That is exactly what Lemma 9.8's slope sum uses at
+    c_i = 1.
+- **R14-7: 10.9 step 5 without assuming P induced [proved]; R14's one-line proof is wrong.**
+  - Step 5 as written needs every grid walk inside V(P) between P's endpoints to cover V(P), i.e. P induced.
+  - R14's proposed proof ("a chord plus the P-arc encloses squares belonging to neither disk") fails. Take T0 with a
+    width-1 column of squares (0,0), (0,-1), ..., and let T0^i wrap the column's tip on three sides with the squares
+    (-1,1), (0,1), (1,1), (-1,0), (1,0), (-1,-1), (1,-1), .... Both are disks with disjoint interiors.
+  - The seam ... (0,-1), (0,0), (0,1), (1,1), (1,0), (1,-1) ... is a simple path. But the grid edge (0,0)-(1,0)
+    joins two non-consecutive seam vertices, and the enclosed square (0,0) lies in T0, not in neither tile.
+  - Annals' convention (l.1083) takes footprint intersections as INDUCED subgraphs. Under that reading "touch"
+    requires the induced seam to be a simple path, so this configuration is not a touching pair, and Thm 7.4 gives
+    "induced" by definition. The convention is easy to miss, so the step is better made independent of it.
+  - **Fix (convention-free).** Each step of the face walk joins rho(F^j) and rho(F^{j+1}) along foot(U) ∩ foot(U')
+    for a crossed pair U ∈ int(R) ⊆ T0, U' ∈ int(S) ⊆ T0^i.
+    - c_i = 1, edge-sharing pair: one grid edge with U on one side and U' on the other.
+    - c_i = 1, diagonal pair: rho(F^j) = rho(F^{j+1}), no step.
+    - c_i > 1: the touching path ∂U ∩ ∂U', each of whose edges has a U-square on one side and a U'-square on the
+      other.
+  - So every edge the walk uses separates a T0 square from a T0^i square, i.e. it is an edge of the seam P. A walk along
+    the edges of the simple path P from one endpoint to the other traverses all of P. No chord is ever used, so
+    inducedness is not needed.
+  - [cert anyway: P is induced in all 1,432 c_i = 1 instances (SP) and in R14's 9,742 c_i > 1 seams.]
+- **10.9 for c_i > 1 (repairs Annals l.1999 for every c_i).** Two substitutions, as R14 proposed:
+  - Step 3: rho(F^j) and rho(F^{j+1}) both lie on foot(U) ∩ foot(U'), the touching path of the crossed pair. This is
+    a simple path inside W (Thm 7.4), so consecutive rho's are joined inside W. This is Annals' l.stringpair argument.
+  - Step 4, a != b: if a = b, then R^-, R^+, U and U' would be four distinct C_i tiles at one vertex. That is excluded
+    for c_i > 1 ("no vertex in 4 tiles", l.1999 / T3).
+  - The pinch argument is unchanged: R^- touches T0 and T0^i (T4 / l.1999).
+  - Steps 1, 2 and 5 are unchanged. [cert: R14 S1, seam = meet of the interiors, 9,742/9,742.]
+- **R14-6** (Lemma 8.2 at c_0 = 1) is closed by 10.9, per R14 sec. 8.2.
+- **Lemma 8.1 package status:**
+  - Proved for every c_i >= 1: c_i > 1 by 10.7 + L27; c_i = 1 by 10.8 with G1 strings.
+  - The l.stringpair step of 9.8 is proved for every c_i (10.9 + this section).
+  - R14: PASS with fixes, all now written.
+  - Row 15 as a whole still depends on Lemma 9.6 (sec. 10.10): the 208 unit-unit edge pairs at circles with two unit
+    parents. R14's review predates that finding.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1127,6 +1194,7 @@ of Def. 9.1):
 | `annals_s81_c1.py K`, `annals_s81_c1_1500.log` | Lemma 8.1 for c_i = 1: no 4-grid string (literal statement false); G1 fix: uniqueness, concatenation, UNI | 1500: 5 s |
 | `annals_stringpair_c1.py K`, `annals_stringpair_c1_1500.log` | l.stringpair step of 9.8 for c_i = 1 with G1 strings: RS, IN, SP, ENDP, SUB, NB | 1500: 20 s |
 | `annals_96fd.py K`, `annals_96fd_1500.log` | Lemma 9.6 pairs by kind, conclusion, contact type, compatibility (L25's counterexample, independent code) | 1500: 1 min |
+| `annals_unitL.py`, `annals_unitL.log` | R14-5: unit-odometer left-lattice adjacency, BASEA, compatibility (sympy) | seconds |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
