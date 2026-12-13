@@ -566,3 +566,53 @@ instance of one of the six faces, so it is T4 odd (r = 0) or T5 even (r >= 1). C
 
 **Status.** The corollary is [proved for every generic circle] given DT2(b) (R21) and the cited (R2) inputs. W2
 10.11/10.14's "[cert] no even-s T4 rows" is thereby upgraded. No FIX.
+
+---
+
+# Item 4: L21 JC.md 2.47, Lemma C' (σ-tilde complex; a133e63, read at ea8669b)
+
+## 14. Verdict: **PASS**, the caveat **PASS WITH FIX (scope)**, one NIT on `r2_bridge.py`
+
+**The construction K_σ = σ(K): PASS.**
+- Lemma 9.5 (cited) gives σ(T_Q) = T_Q and σ(T_i^+) = T_i^-. So σ maps Q4^- = T1+ ∩ T1- to itself, and σ(c + λ) =
+  σ(c) - λ with -L = L. K_σ has cells T1+, T1- \ Q4^-, T2±, T3±, translated by L.
+- A simpler way to see it: **K_σ is K with each Q4^- + λ moved from the cell T1^- + λ to the cell T1^+ + λ.** It is
+  a partition at once. (F2), disc cells and the 6.1-EDGE conclusions (with dual graph σ(G(Q))) transfer through the
+  isometry σ: cent T_Q ∈ ½Z², so σ preserves the grid. T_Q is a union of K_σ-cells at λ = 0.
+
+**Lemma C' proof: PASS.**
+- Input (a) makes Z = T_j^σ' + μ a full piece with μ ∈ L. In the (1, +) case it is a K_σ-cell; otherwise a K-cell.
+- The count argument of Lemma C then runs verbatim in the chosen complex: >= 3 distinct cells at x, (F2), and H4
+  (still needed, as stated).
+- H_Z is no longer used.
+
+**The caveat (checked hardest).**
+- (a) **What is complex-independent.** The two-square member's cell at x in K or K_σ owns exactly that member's
+  squares at x and lies in one full Def. 9.3 piece of W, or is Z itself. So U (the hierarchy piece owning both
+  squares), x read in U's frame, and the two squares are the same objects whichever complex is used.
+  - 2.35's base position and (R1-base) are statements about these alone: Ω(C), 𝒜(C), J(C) in C's frame.
+  - **So the σ-reading suffices for them: PASS.**
+- (b) **What is not.** "x is a face vertex of G(Q)" is not proved on K_σ rows without H_Z.
+  - By K's own (F2), Z's squares at x cannot be split between Q4^- + μ and the tilde part. Nor can W's. That would
+    put 4 K-cells at x; note μ ≠ 0, since Z is not inside W.
+  - So if H_Z fails, *all* of Z's squares at x lie in Q4^- + μ, whose K-cell T1^- + μ is not inside Z. Then either
+    x is a K-face vertex whose Z-side cell is not nested in Z, or T1^- + μ also owns the third member's square and x
+    is not a K triple point at all.
+  - Hence anything that needs x = ρ_Q(f) + λ for a face f of **G(Q)**, or annals_succ's K-labelled match, still
+    needs H_Z or another argument. In JC that is 2.34's (R2) successor, which 2.46/2.47 already keep at [cert].
+  - Also, σ-faces carry σ-labels (T_i^± <-> T_i^∓, offsets negated), so G(Q)'s face table does not apply to them
+    directly. This is the same kind of point as (φ, M) for mirror circles.
+- **FIX (scope):** 2.47's Consequence bullet "x a vertex of a face of Q's triangulation (or of its σ-image)" should
+  say that only (U, x_U, squares) is passed on. No proof of the (Ω) closure or of (R2) may use G(Q)'s face labels on
+  K_σ rows unless H_Z is supplied. With that, L21's belief ("the σ-reading suffices") is right for (R1)/(R1-base).
+
+**Data.**
+- `r2_bridge.py 600` (no --log), clean archive ea8669b: IDENTICAL; H_Z holds on every row.
+- **NIT:** its H_Z classifier matches Z to a piece by *shape* only, with no μ ∈ L_Q test, which is L23's M51
+  pitfall: T_i^+ and T_i^- have the same shape, so it always reports "+". With the L_Q test added
+  (`r21_r2_bridge_inL.py`, one change, log `r21_r2_bridge_inL_600.log`):
+  - the genuine full-T1+ (K_σ-case) placements are **308** rows at 600, not 616;
+  - the T2/T3 placements split evenly between ±;
+  - H_Z still holds on all 308.
+
+  So the corroboration stands, but the per-label counts in the log are inflated. Add the test.
