@@ -18,7 +18,8 @@ Labels:
 
 "Certified to c = N" is never read as "proved".
 
-My scripts and logs are in `analysis/referee_15/`. None of them imports anything from `lines/`.
+My scripts and logs are in `analysis/referee_15/`. None of my checking scripts imports anything from `lines/`
+(`r15_mutants.sh` runs the lines' own scripts, edited by one `sed` line each).
 - The census scripts run on R14's from-LaTeX engine `analysis/referee_14/r14_96.py`: Def. 7.1 tiles,
   e.lattice.induct data, Def. 9.3 subtiles. It is referee code, independent of every line's builders.
 - The symbolic scripts are self-contained.
@@ -437,7 +438,26 @@ and [cert] to 300.
   directions, I tested which diagonal makes every interior string tile an actual unit piece of C_i, and Lemma U's
   conclusions under the invariant δ.
 
-RESULTS_UNITU
+Results at c <= 600 (log `r15_unitU_600.log`; 840 instances per class: generic C0, unit parent, both directions):
+
+| | class 0 (z = 0) | class 1 (shifted by i) |
+|---|---|---|
+| exactly one diagonal makes all string tiles unit pieces of C_i | 840/840: 1+i if C_i is below C0, 1-i if above | 840/840: same |
+| invariant rule δ = v(U, C_i) picks it | **840/840** | **840/840** |
+| old parity rule picks it | 840/840 | **0/840** |
+| (W0) bordering squares are interior string tiles | 840/840 | 840/840 |
+| (PA1) interior tiles are unit pieces of C_i | 840/840 | 840/840 |
+| (L*) consecutive tiles, endpoints included, with λ = the step | 840/840 | 840/840 |
+| (E) endpoint identity | 840/840 | 840/840 |
+| all bordering pieces in one L*-class | 840/840 | 840/840 |
+
+So R14's Finding 2 is confirmed outside the z = 0 class. The parity rule is wrong in every class-1 instance, and the
+invariant rule is right in both classes. Lemma U's conclusions hold with the invariant δ. This is [cert] backing for
+the translation step of L23 10.15(1) (its J-equivariance argument), which I did not referee.
+
+Mutants: the old parity rule (the class-1 rows above); and `unit_cross.py` with U taken on the wrong side of C_i,
+which FAILs (`r15_mutants.log`). In that mutant the z = 0 lattice-vector table has no entry v(U, C_i) for the
+cross-gap pair, so the mutant dies at the lookup rather than at a geometric test.
 
 **Ledger, sec. 0: PASS WITH FIXES.**
 - **L25-6 (overstatement).** 0.1 says "(U') ... open inputs: none (was open)" and "(M) ... no open input". At
@@ -505,8 +525,7 @@ Reruns from a clean `git archive HEAD` tree; every log is **IDENTICAL** to the c
 - L27: `fact1_check.py 300`;
 - L25: `bs_check.py 1500`, `k2proof.py 1500`, `u_check.py 1500`.
 
-`mproof.py 1500` and `lemma96.py 1500` are reported in sec. 5. Copies of the item 1-2 rerun logs are in
-`analysis/referee_15/reruns/`.
+Also IDENTICAL: `mproof.py 1500` and `lemma96.py 1500` (84ea6db); `unit_cross.py 1500` (44db0ce); and at fa774a2, `dfa_check.py 600`, `cmp_split.py 300`, `dsz3.py` and `sssym.py`. Copies of the rerun logs are in `analysis/referee_15/reruns/`.
 
 Mutation runs: `analysis/referee_15/r15_mutants.sh` with log `r15_mutants.log`, plus the in-script mutants of
 `r15_sssym.py`, `r15_le.py` and `r15_ds.py`.
