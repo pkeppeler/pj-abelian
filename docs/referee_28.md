@@ -613,3 +613,48 @@ stays open and is minor.
 - All 1,760 terminals (944 + 816) are covered at c ≤ 1500.
 - The injectivity gate itself is vacuous (NIT 6; the `weak` mutant passes it). This does not affect the conclusion.
 - Beyond 1500, coverage rests on the tile part's case constancy (sec. 8.2, under R25), as before.
+
+### 11.1 NIT 5 (L23 M80, 079ec82; checked at merged head 43f6098)
+
+**Change.** Clause (P) of `annals_fdid.py` is now keyed by circle:
+- Ford blocks carry their Farey parents (q_i², 1 + 2p_i q_i i);
+- Diamond copies carry D_{k−1};
+- units (k−1, k), (−k, k−1) carry (1, 1+2i); units (k−1, k−1), (−k, k) carry (1, 1);
+- in ρ frames C*'s circles are mapped by ρ.
+
+**Unit labels against the sources.**
+- Annals Lemma 4.5 gives only the closed form and the rules. It names no pieces.
+- The piece-to-circle assignment is REPORT 9.7 / 9.6's mixed-difference argument: a − b odd gives mixed difference 1,
+  hence (1, 1+2i); a − b even gives 0, hence (1, 1).
+- (k−1, k) and (−k, k−1) have a − b odd. (k−1, k−1) and (−k, k) have a − b even.
+- So the labels match:
+  - 9.7;
+  - LAP's unit-parent lemma ("(1, 1+2i) owns (k−1, k) and (−k, k−1)");
+  - my own `r28_fdid_indep.py`, which compares pieces by circle against the actual Def. 9.3 build and passes to 1500.
+
+**Correct.**
+
+**Reruns** (clean `git archive` of 43f6098).
+
+| Run | Exit | Compared with its committed log |
+|---|---|---|
+| `annals_fdid.py 1500` | 0 | IDENTICAL |
+| `--mutant` (300) | 1 | IDENTICAL |
+| `--mutH0` (300) | 1 | IDENTICAL |
+| `--mutrefl` (300) | 1 | IDENTICAL |
+| `--mutsign` (300) | 1 | IDENTICAL |
+| `--mutunits` (300) | 1 | IDENTICAL |
+
+`--mutunits` fails on (P) in both frames:
+- 10 + 10 Diamond circles;
+- 31 + 31 Ford circles with a unit parent. 31 is exactly the count of p/q with q ≤ 17 and p ∈ {1, q−1}: 1 + 2·15.
+
+That matches L23's "20 Diamond and 62 Ford".
+
+**base180.** My sed line still applies (the pattern occurs once) and still gives RESULT FAIL
+(`r28_closing_base180_300_m80.log`):
+- base circles are rejected by labels alone (105);
+- ρ frames pass at −90 only.
+
+**NIT 5: CLOSED.** All of FIX 1-8 and NIT 5 are now applied. NIT 6 (vacuous injectivity line in
+`annals_ef4_pdslope.py`) is the only open item, and it is cosmetic.
