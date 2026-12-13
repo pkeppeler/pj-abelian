@@ -4,6 +4,34 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:21Z (L18 c4f5623 final; L21 e343895; L24 06bda08 + c68f66e; L27 corner-tower rule)
+
+**L18, final verdict on the exact-grid hierarchy (NOTES 6, merged c4f5623).** Negative, but it pins down exactly what is left.
+- Contacts are half-integer [cert 5331/5331].
+- Two cusps plus the gap law plus the coset law leave EXACTLY ONE free integer per resolved sub-patch. The admissible set is a line (789/792 collinear); each step moves both contacts 8-24 cells (median 15). True contacts sit up to 35 cells from the continuum prediction, so the continuum cannot pick the integer.
+- Kink lines are the sets F_a = F_b, and junctions are common zeros of three such lines. So kink geometry is fixed by the sub-patch formulas [proved given L15 law 4]; 97.4% of kinks end at cusps, contacts or junctions.
+- The coupling radius is bimodal: about rc (local) or the whole region (4/13 runs, when a region-crossing kink appears).
+- The centre-column defect lines that set MY are straight lattice lines inside P0/Y0, horizontal or slope -1, 49-6240 cells long. 9 of 10 end inside P0/Y0, 260-6300 cells from every seam point and Ford contact. Their endpoints are open.
+- Consequence: the top-down hierarchy does not close with zero free integers. The remaining unknowns are one integer per sub-patch (a position on a known line), the split count per piece, and the 69% of sub-patches with fewer than 2 proper cusps. This is the input L29 (global piece-level system) has to fix. It also gives L28 a natural local-rule exclusion test, and gives L30/L31 the structure of (N2).
+- Not rerun: the scoring scripts read uncommitted intermediate files (tc2_*.json). L18 is asked to commit them plus a RERUN.md before closing.
+
+**L21 (EF) placed (e343895, JC.md 2.14).** JC split ends are always the same-sign Ford seam ends E2/E4 [cert 2304/2304, centre 104/104]; L21's frame maps to L23's 10.14 frame by (a,b) -> (b, q-a). The partners are exactly L26's right-tiling S-partner subtiles. So (EF) and L26's (CJ) are converses: 'at a same-sign Ford seam end, the outside squares are owned by actual S-partner subtiles iff x is an interior junction or centre'. Each S-partner is one Lemma 0 step from the inside piece owning the EDGE-ADJACENT square (T1+ vs T1-, T2+ vs T2-) [cert]. L21 is now making those two steps symbolic, which would make the L step [proved]. Rerun jc_spartner 300: IDENTICAL.
+
+**L24 (06bda08, c68f66e).** R14 sec. 11 fixes are in: one block of degree bookkeeping (<= 2 on diamond-owned keys, <= 3 on unit-owned, owner affine part included). Both the Diamond and the Ford symmetry transfers use only rho and shifts, so conjugation is not used anywhere. Sent to R14 for its addendum.
+
+**L27 recursive corner-tower rule (message).** For a convex corner x of tile B in circle C:
+1. classify x in C's tiling;
+2. the owning C_i piece is a boundary-string tile, given by an explicit P_k formula [proved, BOUNDARY.md 1];
+3. the path from B is given by DEC (L23 9.4);
+4. recurse.
+Relayed to L21 to test level 1 on its 2304 witnesses. L27 is asked to write it as a labelled lemma with a per-level checker.
+
+**Status of the Lemma 10.3 repair.** Three open statements, each with one owner:
+- (U') (L25; status requested, L27 offered to help);
+- (CJ) (L26);
+- its converse (EF) (L21).
+If the iff holds level by level, one induction on depth could close both (CJ) and (EF).
+
 ## 2026-12-13 19:17Z (L24 15719bc, L23 792d244+a3bc7d8, R14 24b8a41, L21 51ef78e): two range checks become proofs
 
 * L24 15719bc: Diamond-corner key completeness MACHINE-PROVED with k symbolic. diamondz3.py encodes diamondsg's
