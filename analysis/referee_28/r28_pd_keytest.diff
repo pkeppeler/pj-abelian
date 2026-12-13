@@ -1,0 +1,21 @@
+140c140
+<     st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict); ENUM = set()
+---
+>     st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict); ENUM = set(); ENUM3 = set(); KEYMAP = defaultdict(set); ENUMALL3 = set()
+171a172,174
+>             Ds = [(m["C"], ga(get(m["C"]).D, gk(2, m["t"]))) for m in M]
+>             mn = min(d for _, d in Ds); GEO = frozenset((c_, gs(d, mn)) for c_, d in Ds)
+>             ENUM3.add((Q.C, GEO)); KEYMAP[(Q.C, kind[0], kind[1], tuple(sorted(m["C"] for m in M)), two[0]["C"])].add(GEO)
+234c237
+<     cov = Counter(); miss = Counter()
+---
+>     cov = Counter(); miss = Counter(); cov3 = Counter(); miss3 = Counter(); amb = Counter()
+251a255,257
+>             Ds = [piece(n) for n in src]; mn = min(d for _, d in Ds); GEO = frozenset((c_, gs(d, mn)) for c_, d in Ds)
+>             (cov3 if (D0, GEO) in ENUM3 else miss3)[role] += 1
+>             if key in ENUM and len(KEYMAP[key]) > 1: amb[role] += 1
+255a262,265
+>     print("# R27 KEYTEST: enumerated L23 keys:", len(ENUM), "; distinct geometric cases:", len(ENUM3),
+>           "; L23 keys covering >1 geometry:", sum(1 for k_ in KEYMAP.values() if len(k_) > 1))
+>     print("# R27 KEYTEST: terminals whose GEOMETRIC key is enumerated:", dict(cov3), "; not enumerated:", dict(miss3),
+>           "; terminals hitting an ambiguous L23 key:", dict(amb))

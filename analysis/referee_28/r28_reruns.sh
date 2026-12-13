@@ -12,3 +12,10 @@
 #   for m in H0 Htr refl wrongp noJ wrongsign unit_half paperbase swaplab; do
 #     python3 -I r28_fdid_indep.py 300 --mutant $m | grep -E "# FAIL|ABORT|BUILD|RESULT"; done > r28_fdid_mutants_300.log
 # sympy 1.14.0 (pip-installed in this container).
+# Sec. 8 (11.27), on a git-archive of the merged head be0cc22 (contains 03ec227, 30046e6):
+#   python3 annals_ef4_pdslope.py 1500 / 600 --mutant  -> IDENTICAL to the committed logs
+#   cp annals_ef4_pdslope.py r28_pd_keytest.py; patch with r28_pd_keytest.diff; python3 r28_pd_keytest.py 1500
+#     -> "600 keys, 600 geometries, 0 ambiguous; terminals geometric-enumerated: Q copy 944, big parent 816"
+#   mutants (one sed line each): noH  S = FD.SYM[1]; H = (0, 0, 0);  sq  gS on the neighbouring square;
+#     nogU  slS without "- gU"  -> r28_pd_mutants_600.log
+#   python3 -I r28_pd_L1.py 60 > r28_pd_L1.log

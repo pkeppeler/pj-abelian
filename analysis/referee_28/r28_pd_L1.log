@@ -1,0 +1,4 @@
+L1a: 14641 squares, |a|,|b| <= 60, mismatches: 0 PASS
+L1b: polynomial identity per case (3x3 grid per case, a-b parity fixed): PASS
+L1c: avg over T_k = (k/2)(1 - i) for k <= 60: PASS
+RESULT PASS
