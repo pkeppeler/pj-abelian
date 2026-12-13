@@ -297,3 +297,89 @@ All read on `claude/sleepy-newton-ik980m` at da6cf29.
 - The only other change is which middle quadruple is the IH one (Q2' = (C3; C2, ...)). Both repairs have it.
 - Independent confirmation: sec. 2.1's conjugation check uses the *real* forest vectors (VEC on 1,226 quadruples) and
   real tiles (all 30 labels, 210/210). That would expose any further hidden difference, and there is none.
+
+## 7. Task 3, second round: (R) proved symbolically (L23 M37: 5806e40, 1c1e5b8, 2dbf840)
+
+Reruns (clean `git archive` of `claude/sleepy-newton-ik980m` at L23's M37 state): `annals_79.py 600` IDENTICAL,
+including the 12 SYM lines.
+
+Independent check: `r17_R_t5.py 600`, log `r17_R_t5_600.log`; mutant log `r17_R_t5_600_mutant.log`.
+- It runs on the *real* Def. 9.3 placements, not L23's symbolic engine.
+- For every circle with c4 > 0 in both orientations, at most one unit parent, and for both triples (1,464 triples),
+  it takes D0 to be the triple's circle of largest curvature and uses D0's *actual stored quadruple*: its slots and
+  v_i0.
+- It then requires T5 with (i, j) a **rotation pair**, as Lemma 7.3 states T5 for "(i,j,k) any rotation of (1,2,3)",
+  up to i^s.
+
+### 7.1 (a) The winding reduction: **PASS**
+
+Unchanged since fdcc6f4; sec. 3.1 applies. Small FIX still open: list Q4^- = S4^+ (5.2) among step 1's inputs. It
+gives p = cent(T4) = cent(T0), hence σ(T1^+) = T1^-.
+
+### 7.2 (b) T5 with i^s is exactly the IH statement for these triples: **PASS WITH FIX**
+
+- On the real data, all 1,464 triples are exact T5 instances of D0's own quadruple with (i, j) in rotation order.
+  No triple matches *only* in the wrong cyclic order, and none matches in both orders.
+- Mutant: demanding the opposite cyclic sense fails 1,464/1,464.
+- The centre is C4 in 360 triples per orientation (= 2 × 180, the c4 > c2, c3 circles), and C2 or C3 in the rest.
+  This matches L23's per-order counts.
+- **The gap in L23's symbolic check.** `annals_79.sym` accepts any two distinct parents (Di, Dj) of the centre. It
+  does not impose that (Di, Dj) is a rotation pair of the centre quadruple's clockwise order. The hits it prints are
+  in the right order, but the check as written would also accept wrong-order matches, which are not T5 statements.
+- **Proof of the order (for the write-up).** The successor rule (l.847) puts the old child in the replaced parent's
+  slot. Q1 = (C1; C4, C2, C3) is the successor of the quadruple of Y, the youngest of C4, C2, C3. So Y's quadruple
+  is Q1's cyclic order with X (its third parent) in Y's slot:
+  - Y = C4: (X, C2, C3), so (C2, C3) is a rotation pair;
+  - Y = C2: (C4, X, C3), so (C3, C4) is;
+  - Y = C3 (mirror): (C4, C2, X), so (C4, C2) is.
+
+  These are exactly the printed hits ("centre C4, parents C2, C3"; "centre C2, parents C3, C4"; "centre C3,
+  parents C4, C2").
+- **FIX:** add the rotation-pair constraint to `annals_79.sym` (and this paragraph to 11.12).
+- **T2 / i^s:** this is legitimate. Rotating a touching triple by 90° about cent(T0) maps each tile to a translate of
+  itself: T2 for D0 and for the two parent circles, all IH. Touching is invariant under rotation.
+- **The Ford/Diamond base enters here.** The centre quadruple is Ford or Diamond in 196 of the 732 triples per
+  orientation (132 with centre C2/C3, 64 with centre C4). There, T5 is sec. 4's [cited + cert]. So "(R) [proved]"
+  means "proved from the IH, *including the Ford/Diamond base*". That agrees with the stated scope "modulo the
+  Ford/Diamond base", but 11.12 should say that the base is used here too.
+
+### 7.3 (c) "Child = larger curvature": **PASS**
+
+- Annals l.840 defines a proper quadruple by c0 > max{c1, c2, c3} (plus clockwise tangency). So every parent has
+  strictly smaller curvature than its child, and Lemma 5.1(c), v_01 = i v_10, is a child/parent statement.
+- Among the mutually tangent C2, C3, C4, the youngest has the other two among its three parents. They are tangent to
+  it and have smaller curvature, and a circle of B has exactly three tangent circles of smaller curvature: its
+  parents.
+- Equal curvatures can therefore occur only between two circles that are not child/parent in a proper quadruple. In
+  scope (c2 >= 4) that means c3 = c4 = 1.
+- There the centre is C2 (unique maximum in every one of the 1,464 real triples), and only C2's relations to C3 and C4
+  are used.
+- `annals_79.sym`'s sign rule v(b, a) = -i v(a, b) when (a, b) is (child, parent), else +i, is exactly 5.1(c) read
+  both ways.
+
+### 7.4 Ordering after M37: **clean, modulo the Ford/Diamond base**
+
+- 6.1's hypotheses at C0 now rest on: P1-P4, Claim 7.9 ⇐ (IH: T1/T2 for C1, C4; T1 for Q1) + Q4S4 + (R), and
+  (R) ⇐ T5 of the youngest circle's quadruple (IH, or sec. 4).
+- None of these is a conclusion at C0. T1(C0), T2(C0) and T6(C0) then follow after 6.1.
+- So **T6, T1 and T2 read "[proved] modulo the Ford/Diamond base"**, once the open small FIXes are written:
+  - sec. 1.1 F1/F2: the 5-set disc step;
+  - sec. 1.2: the RING scope sentence;
+  - sec. 3.1: list Q4S4;
+  - sec. 4: the 6.1-EDGE (2) single-vertex patch;
+  - sec. 7.2: the rotation-pair constraint in `annals_79.sym`.
+
+  None of these changes a conclusion.
+
+### 7.5 L23's concession on the normalisation (REPORT 11.7, 4948833)
+
+L23 struck its l.1592 reading through and wrote "the paper's normalisation does NOT give σ … I concede it".
+- That retracts the wrong thing. sec. 2 shows the normalisation *does* give σ (as φ or σ∘φ), on real data and
+  symbolically.
+- What should be retracted is the "no reflection maps the decompositions (54/54)" sentence, still present in 11.7
+  and 11.11.
+- Recommended README wording: "the paper's 'possibly conjugating' is a step we could not follow as written; it is
+  correct once the conjugation law for the vectors v (v' = ε i v̄, indices reversed) is supplied, and the labelled
+  statements (T6, Fig. f.righttile) are read in transported labels; independently, σ is proved directly (L23 11.11,
+  L21 2.38)".
+- The orchestrator's draft wording "no reflection maps the decompositions" is factually false and should not go in.
