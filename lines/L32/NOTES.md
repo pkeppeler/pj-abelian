@@ -279,19 +279,92 @@ these would hit both. Everything else is independent:
 - the use of input (a) and Lemma B versus Q/S pieces;
 - the exclusion argument for reversed pairs.
 
-## 7. Even-s T4 rows: feasibility only (for L21 JC 2.34)
+## 7. Even-s T4 rows (L23 11.18's open family; L21 JC 2.34): the nesting lemma, and a conditional table
 
-This section is not proved here. A scratch run gives the following.
-- With only X's and Z's cells pinned (both are identities), the even-s types still have 2 or 3 candidate faces.
-- The data at c <= 600 (3,400 rows) shows the real successor is a function of (Q orientation, i, s), a 12-entry
-  table, and always one of those candidates. For Annals Q:
-  - i = 1: s = 0 -> (T1+, T1-@(0,1), T3-@0); s = 2 -> (T1+, T1-@(0,1), T3+@(0,1));
-  - i = 2: s = 0 -> (T1+, T1-@(1,1), T2+@(1,1)); s = 2 -> (T1+, T1-@(1,1), T2-@0);
-  - i = 3: s = 0 -> (T2+, T2-@(-1,0), T3+@(-1,0)); s = 2 -> (T2+, T2-@(-1,0), T3-@0).
+### 7.1 Statement of what remains
 
-  Mirror Q gives the φ-images.
-- Choosing among the candidates needs Y's cell at x. That is exactly 11.18's open nesting lemma (c ⊆ Y, with
-  Y = T_Q ± v_i0 not an L-translate), whose one-level identities fail (M49).
+**NL(i, s).** Take a T4 instance at a generic Q (either orientation, stored labels) with s even. Then
+Y = T_Q + i^s v_i0 = T_Q ± v_i0, which is not an L-translate. Write m = i - 1 and k = i + 1 (cyclic). Then the Q-cell
+at x holding Y's squares is the figure tile
+
+    c(i, 0) = R_m^2 = T_m^- - v_0k,      c(i, 2) = R_m^0 = T_m^+ + v_0k,
+
+and it lies inside Y.
+- This is the same cell for every circle and for BOTH orientations, in stored labels.
+- It agrees with L23 M49's table: T3∓ ∓ v02, T1∓ ± (v01 + v02), T2∓ ∓ v01 for i = 1, 2, 3.
+
+### 7.2 Conditional successor table [proved given NL] (`even_cond.py`)
+
+**Given NL(i, s), the successor face is the unique face with:**
+- a cell of X (its six pieces at 0);
+- the cell c(i, s);
+- Z's cell, which is exactly one cell by input (a), for every s.
+
+This is an identity computation, in the same style as (S). Proposition A applies: its local hypothesis at Y is NL, at X
+it is Def. 7.1, and at Z it is input (a) with Lemma B. X and Z alone leave 2 or 3 candidate faces; NL selects one.
+
+`even_cond.py sym` (log `even_cond_sym.log`): PASS, exactly one face per type.
+
+| Q | i | s = 0 | s = 2 |
+|---|---|---|---|
+| Annals | 1 | (T1+, T1-@(0,1), T3-@0) | (T1+, T1-@(0,1), T3+@(0,1)) |
+| Annals | 2 | (T1+, T1-@(1,1), T2+@(1,1)) | (T1+, T1-@(1,1), T2-@0) |
+| Annals | 3 | (T2+, T2-@(-1,0), T3+@(-1,0)) | (T2+, T2-@(-1,0), T3-@0) |
+| mirror | 1 | (T1+, T1-@(1,1), T2-@0) | (T1+, T1-@(1,1), T2+@(1,1)) |
+| mirror | 2 | (T1+, T1-@(0,1), T3+@(0,1)) | (T1+, T1-@(0,1), T3-@0) |
+| mirror | 3 | (T2+, T2-@(-1,0), T3-@0) | (T2+, T2-@(-1,0), T3+@(-1,0)) |
+
+Mirror faces are named as in `annals_succ.faces`: the Annals name of the φ-image.
+
+**VAL, `even_cond.py val 600` (log `even_cond_val600.log`): PASS, all 3,400 even-s rows.** The checks are gated for
+non-vacuity: all 12 (orientation, i, s) types occur, with 206 to 334 rows each.
+- (V1) Y's squares at x lie in c(i, s): 3,400 / 3,400.
+- (V2) NL, c(i, s) ⊆ Y: 3,400 / 3,400.
+- (V3) The conditional face equals the matched canonical successor: 3,400 / 3,400.
+
+Mutant (`--mutate`, the NL cell using v_0(i+2)): V1, V2 and V3 each fail 960 / 960 at c <= 300
+(log `even_cond_mut300.log`).
+
+**What this pins down.**
+- For even-s rows, the face identity of the successor reduces EXACTLY to NL. Everything else is identities.
+- L21's JC 2.34 additionally needs CANONICAL nesting of f's source triple into Def. 9.3 pieces of Y. The face alone does
+  not give that.
+
+### 7.3 Time-boxed attack on NL by depth-2 identities: does NOT close (`nest_depth.py`, log `nest_depth_600.log`)
+
+**What would have counted as closing it.** A labelled matching, FIXED per type, that realises c(i, s) as a union of
+pieces of Y's Def. 9.3 tree. Each piece of c would have to equal a Y-piece at a fixed label path.
+- Equality of same-circle placements is the only containment that is a linear identity.
+- Containment of an L-cell in a non-L-translate is not a linear-identity question.
+- Depth 1 already fails (L23 M49, `annals_r2_nest.log`).
+
+**Finding (real tiles, c <= 600).**
+- **The C3 / C2 cells (i = 1 at Annals Q; i = 3 at mirror Q).** In most rows c EQUALS a single piece of Y's tree, but at
+  depth 3 to 10, along a path that varies with the circle:
+  - 60 distinct label paths for one Annals type, and 116 for one mirror type;
+  - the path always descends through rank-1 pieces (into the largest-curvature parent) T1±, with a circle-dependent
+    ± sequence, and ends at the P3 (resp. P2) tile.
+- **The depth grows with c0.**
+  - Y-depth max: 6 for c0 < 150, 8 for c0 < 300, 10 for c0 < 600.
+  - c-depth up to 6 for the C2 cell.
+  - For the straddling C1 cell (i = 2), the c-side depth runs from 2 to 9 and grows with c0 in the same way (scratch
+    run).
+- **Obstruction, precisely.** All rows of one type have the same linear data: every identity of (S)/(L) is the same.
+  Yet the piece-level realisation of c ⊆ Y differs between them, with depth unbounded in c0. Two examples from one type
+  (Annals, i = 1, s = 0): the label paths `T1+ T1- T1+` (depth 3) and `T1+ T1+ T1+ T1- T1+` (depth 5). Both are
+  rank-1 descents, and both end at the same cell.
+
+  So NO finite table of linear identities at any fixed depth proves NL. The orchestrator suggested looking for a pair
+  of parameter points with the same linear data but different containment. There is none here: containment holds in
+  every row (3,400 / 3,400), and only its realisation varies.
+
+**What a proof would need instead.** An induction along the rank-1 descent: the chain of largest-parent pieces, which
+is the run of ancestors tangent to P3. Its state would be the "relative offset type" of (current Y-piece, c). Each step
+would be a P2-type identity, via the inverse forest step in the current circle's own parameters.
+- That is a finite automaton only if the relative offset stays in a finite set of linear forms. I did not test this; it
+  needs a symbolic genealogy along the descent.
+- Estimate: 1 to 2 days to set up and test. The outcome is uncertain.
+- Even if it succeeds, it proves NL (the face), not canonical source nesting (JC 2.34).
 
 ## 8. Files
 
@@ -299,6 +372,7 @@ This section is not proved here. A scratch run gives the following.
   and needs sympy.
 - `dt2b_mut.py`, `dt2b_mut.log`: the mutation test, 8/8.
 - `dt2b_cmp.py`, `dt2b_cmp.log`: the comparison with `lines/L27/dt2b_sym.py`. It takes the file's path as an argument and defaults to `../L27/dt2b_sym.py`.
+- `even_cond.py` (logs `even_cond_sym.log`, `even_cond_val600.log`, `even_cond_mut300.log`): the conditional even-s table and its VAL. `nest_depth.py` (log `nest_depth_600.log`): the negative depth measurement for NL.
 - `dt2b_val.py`: the VAL, modes `log`, `rows K`, `chains K`. Logs `dt2b_val_log600.log`, `dt2b_val_rows600.log`,
   `dt2b_val_chains1500.log`. It reads L23 `annals_succ` / `annals_odo` read-only, and its matcher is copied from L27
   `ydeep.py`.
