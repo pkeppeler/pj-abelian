@@ -15,11 +15,12 @@ At every level the source triple (X centre, Y, Z) is a Lemma 7.3 instance for Q 
   (S-trace) (L23 11.23): at every level, slope(actual member) - figure slope(member) is the same constant for the
        three members, where figure slopes are Annals' (T: Def. 9.3; R_i^t: T piece +- a_0k / a_0j, a_0m = -i a_m0;
        Q/S: Def. 9.3 inside T1+-).
+--mutant-SM3 / --mutant-SM4: R22's mutants (no target classified as a T_Q copy; chains cut after level 0); both must FAIL.
 --mutant-R: R-tile figure slopes with a_0k = +i a_k0 (must make S-trace fail at R levels).
-Usage: python3 sinst_check.py K [--mutant-R]"""
+Usage: python3 sinst_check.py K [--mutant-R | --mutant-SM3 | --mutant-SM4]"""
 import sys, os
 _h = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(_h, "..", "L23"))
-K = int(sys.argv[1]); MUTR = "--mutant-R" in sys.argv; sys.argv = ["x", "--unit"]
+K = int(sys.argv[1]); MUTR = "--mutant-R" in sys.argv; MUT3 = "--mutant-SM3" in sys.argv; MUT4 = "--mutant-SM4" in sys.argv; sys.argv = ["x", "--unit"]
 import annals_succ as S, annals_odo as AO
 from annals_odo import ga, gs, gi, gk, verts_of
 from fractions import Fraction as Fr
@@ -90,8 +91,9 @@ def main():
         for face, src0 in S.faces(q):
             if not all("@0" in part for part in face.split()[0:3]): continue
             cur_q, cur_face, cum = q, face, (0, 0)
+            st["chains started"] += 1
             act = {n: actual0[n] for n in src0}
-            for lev in range(40):
+            for lev in range(1 if MUT4 else 40):
                 T, META = S.config(cur_q, quads); src = dict(S.faces(cur_q))[cur_face]
                 # consistency: actual pieces = the configuration's member squares (moved to T0's frame)
                 okid = all(frozenset((a + cum[0], b + cum[1]) for (a, b) in T[n]) == sqs(act[n]) for n in src)
@@ -135,7 +137,7 @@ def main():
                     if not ok and len(ex) < 6: ex.append((q.C, face, lev, kind, s_, dY_, pY, dZ_, pZ))
                     neg = dY_ == nY and dZ_ == nZ
                     st[("NEG control (un-conjugated i^s) holds", "s%2", s_ % 2, neg)] += 1
-                if isfd(D0): st[("terminal", "Ford" if any(p[0] == 0 for p in Q.P) else "Diamond")] += 1; break
+                if isfd(D0): st[("terminal", "Ford" if any(p[0] == 0 for p in Q.P) else "Diamond")] += 1; st["chains terminal"] += 1; break
                 # successor face (as in ydeep / dgg_inv)
                 tX = META[X][2]; x = tuple(set.intersection(*[verts_of(T[n]) for n in src]))[0]
                 xq = (x[0] - tX[0], x[1] - tX[1])
@@ -162,7 +164,7 @@ def main():
                         ch = [c for c in children(act[k]) if sqs(c) == sq0]
                         st[("nest sub: actual Def. 9.3 child found", len(ch) == 1)] += 1
                         tc = act[k][0]
-                        st[("nest sub: target is", "a T_Q copy" if tc == D0 else "Q's C1 tile (P[0])" if tc == Q.P[0] else "OTHER parent tile")] += 1
+                        st[("nest sub: target is", "a T_Q copy" if (tc == D0 and not MUT3) else "Q's C1 tile (P[0])" if tc == Q.P[0] else "OTHER parent tile")] += 1
                         if len(ch) != 1: nact = None; break
                         nact[m] = ch[0]
                 if nact is None: break
@@ -175,7 +177,15 @@ def main():
     print("NEG control bites at odd s:", neg_bites)
     if MUTR:
         print("MUTANT (R-tile figure slope with a_0k = +i a_k0): S-trace failures:", sum(v for k, v in st.items() if k[0] == "S-trace: actual - figure slope constant over the source triple" and k[1] is False))
-    print("RESULT", "PASS" if not bad and "UNMATCHED" not in st and neg_bites else "FAIL")
+    # gates (R22, referee_23 sec. 6.3): every chain reaches a terminal; every "sub" nesting targets a T_Q copy, and
+    # such nestings occur (non-vacuity)
+    g_term = st["chains started"] > 0 and st["chains terminal"] == st["chains started"]
+    n_sub_tq = st[("nest sub: target is", "a T_Q copy")]
+    n_sub_other = sum(v for k, v in st.items() if k[0] == "nest sub: target is" and k[1] != "a T_Q copy")
+    g_sub = n_sub_tq > 0 and n_sub_other == 0
+    print("GATE every chain terminal:", g_term, st["chains terminal"], "/", st["chains started"])
+    print("GATE every sub nesting into a T_Q copy (and some occur):", g_sub, n_sub_tq, "other", n_sub_other)
+    print("RESULT", "PASS" if not bad and "UNMATCHED" not in st and neg_bites and g_term and g_sub else "FAIL")
 
 if __name__ == "__main__":
     main()

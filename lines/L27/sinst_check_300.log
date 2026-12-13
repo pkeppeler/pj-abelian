@@ -15,6 +15,10 @@
    ('nest sub: target is', 'a T_Q copy') 384
    ('terminal', 'Diamond') 320
    ('terminal', 'Ford') 832
+   chains started 1152
+   chains terminal 1152
    nest = 192
 NEG control bites at odd s: True
+GATE every chain terminal: True 1152 / 1152
+GATE every sub nesting into a T_Q copy (and some occur): True 384 other 0
 RESULT PASS
