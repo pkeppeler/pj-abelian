@@ -495,7 +495,7 @@ replaced by the direct certificate of sec. 3, which does not use them.
 | Lemma 4.5 | one consistency case stated ("we then compute"), the others "similarly" | not covered | correct ([cert] k <= 26); proof is routine algebra, not written |
 | Lemma 4.6, third clause (interior formula) | "by inspection" | `DIAMOND.md` Lemma D0 [proved] | correct |
 | Lemma 4.6, first two clauses (periodic; Lap = 1 on T_k \ T_k') | "analogous computations", not written | not covered | correct ([cert] k <= 26); **proof missing**: this is the diamond base of LAP's Theorem W |
-| sec. 4 odometers are Def. 9.3 tile odometers | asserted in Lemma 9.10 ("in light of sec. 4") | - | Ford: Lemma 4.1's E-rules are a Def. 9.3 decomposition (T_3 degenerate), given p.fordlattice's vectors (sign slip in its proof; conclusion right). Diamond: not argued. [cert] both to 1500 |
+| sec. 4 odometers are Def. 9.3 tile odometers | asserted (Lemma 9.10, after Def. 7.1, proofs of 9.8 and 10.3), never proved | - | **Ford: [proved]** (sec. 9.6; Prop. 5.4 erratum a30 = -p). **Diamond:** piece structure [proved], slope offsets [cert] k <= 26; identification [cert] via Liouville (sec. 9.6) |
 | Props. 4.3, 4.7 (maximality) | 4.3's Claim false (L13); 4.7 sketch | replaced by Lemma BR' (R8b), L13, DIAMOND.md | not needed |
 
 ### 9.3 Lemma 9.6's "checked by hand" [proved, symbolic] (`annals_96sym.py`, log `annals_96sym.log`)
@@ -537,6 +537,53 @@ replaced by the direct certificate of sec. 3, which does not use them.
     the left fringe.
   - I have not written this. It is a planar statement about the triangular lattice, independent of the circles.
   - Status [cited, plausible]; its consequences are [cert] to 1500 (the (M) string check, 429,764 seam points).
+
+### 9.6 Sec. 4 odometers are Def. 9.3 tile odometers (referee 12 F4)
+LAP's Theorem W and its sec. 6 reduction apply Lemmas 4.2 and 4.6, which are about the sec. 4 functions g_pq and g_k,
+to the sec. 9-10 odometer g_C. That needs the identification "g_pq on [0,q]^2 (resp. g_k on T_k) is a Def. 9.3 tile
+odometer whose subodometers are the E_i (resp. the parent and unit pieces)". Annals asserts this and never proves it.
+
+**Ford: [proved]** (`annals_fordid_sym.py`, log `annals_fordid_sym.log`). Induction on q, base q = 1.
+- Base q = 1: g_{p,1} on [0,1]^2 is 0, 0, 0, p, the Def. 9.3 unit odometer of (1, 1 + 2pi), since Im z = p (with the
+  corrected base value, sec. 2).
+- Step: by Lemma 4.1, g on each E_i is a parent odometer translated plus an integer affine function, and the
+  E_i together with the outer-layer rule cover [0,q]^2 consistently.
+- It remains to check Def. 9.3's centroid and slope conditions. This is done symbolically in (p1, q1, p2, q2), with
+  p = p1 + p2, q = q1 + q2, from Prop. 5.4's vectors and Lemma 5.1 (a), (b):
+  - E_1 = T_1^+, E_2 = T_1^-, E_3 = T_2^+, E_4 = T_2^-, positions and slopes all identically;
+  - the reference slope is slope(g_pq) = (p/2)(1+i). [proved] by telescoping the outer-layer formula: g = 0 on the
+    two axes, g(q,y) = p y, g(x,q) = p x. Also asserted numerically for q < 30.
+- T_3^+- is degenerate (Def. 9.3 imposes nothing), and its footprint condition is Annals' note after Def. 7.1.
+- **New erratum (Prop. 5.4, p.fordlattice).** a(C3,C0) is printed as -p i; it is -p.
+  - With -p i, sum_i a_i0 = p - p i != 0, against Lemma 5.1.
+  - A_pq (0,-q) = (-p, 0).
+  - Lemma 4.1's own rule g(x + (0,-q)) = g(x) + (-p, 0).x uses -p.
+  - The script asserts that the printed value breaks the third Lemma 5.1(b) relation.
+- Other orientations of Ford circles: by the sec. 5 symmetries (90-degree rotation, shifts), sec. 9.1, [cert] to 1500;
+  equivariance of Def. 9.3 under the rotation is the paper's "obvious way".
+
+**Diamond: structure [proved], slope conditions [cert].**
+- Pieces of the parent C_{k-1}.
+  - On T_{k-1} (offset 0 in Annals' frame centred at (0,k)), g_k = g_{k-1} literally: the closed form does not
+    depend on k.
+  - On T_{k-1} + (0,2), g_k(x) - g_{k-1}(x - (0,2)) = floor((t+2)^2/4) - floor(t^2/4) = t + 1, with t = x1 - x2.
+    That is affine with integer gradient.
+- Unit pieces. The mixed difference of g_k on a square with lower-left corner (a, b) is [a - b odd] (DIAMOND.md D0's
+  computation). The four unit squares, (k-1, k), (-k, k-1) (a - b odd) and (k-1, k-1), (-k, k) (a - b even), so get
+  mixed difference 1, the unit odometer of (1, 1+2i), and 0, that of (1, 1). This matches P1 sec. 3.3's placement of
+  the unit subtiles.
+- The Def. 9.3 slope offsets for the diamond pieces (Prop. 5.5's a-vectors) are not checked symbolically. They are
+  [cert] for k <= 26.
+- Why that certificate is an identification and not just agreement of patterns: if g and g' are integer odometers for
+  the same A_C on the same lattice with Lap g = Lap g' (after a translation), then g - g' is harmonic and Lambda-
+  periodic up to an affine function, hence affine (Liouville). An integer-valued affine function has integer
+  coefficients, so g' is an odometer translation of g.
+- Applied to DCMP and FCMP in `annals_fd.py`: the sec. 4 odometers coincide with the sec. 9-10 ones up to odometer
+  translation for all Ford q <= 38 and diamond k <= 26, so their restrictions are Def. 9.3 tile odometers there.
+
+**(M) at c_i = 1 (referee 12 F2).** Noted: the c_i = 1 base case (four cyclically left-lattice adjacent unit tiles)
+is in the proof of Lemma 10.2, not in Lemma 9.8's Moreover clause, which assumes c_i > 1. My `annals_moreover.py` skips
+c_i <= 1 directions (4,660 to 1500, "skip_ci<=1"). The c_i = 1 situation is checked only through the WEB certificate.
 
 ### 9.5 Row 15 after M6
 Existence (Lemma 9.10 / 9.8 / 9.7 / 9.6 / 8.1) is now [proved] except:
@@ -582,6 +629,7 @@ to "proved up to (a)-(c)".
 | `annals_tiles73.py K [--fig tile4.tikz] [--shard i n]` | Lemma 5.1, T1-T6, Claims 7.5-7.7, 7.9, L^+ path, Thm 7.4, Lemma 6.1 side conditions, figure signature | 1500: 4 shards x 11 min |
 | `annals_tiles73_1500.log` | log | |
 | `annals_fd.py QMAX KMAX [K]`, `annals_fd_1500.log` | sec. 4 Ford/Diamond odometers run literally; vs sec. 9-10; symmetry reduction at pattern level | 38 26 1500: 1 min |
+| `annals_fordid_sym.py`, `annals_fordid_sym.log` | Ford sec. 4 odometer is a Def. 9.3 tile odometer: symbolic proof (needs sympy); Prop. 5.4 erratum | seconds |
 | `annals_96sym.py tile4.tikz`, `annals_96sym.log` | Lemma 9.6's hand check, symbolic (all c) | seconds |
 | `annals_strings_sym.py`, `annals_strings_sym.log` | Lemma 8.1 offsets (sign typo), Lemma 9.7 decomposition for i = 1, 2, 3, symbolic | seconds |
 | `annals_t1x.py K`, `annals_t1x_1500.log` | T0 \ (T_1^+- \ Q) is a disc (overlapping-index T1, used by L21 R2_upper) | 1500: 1 min |
