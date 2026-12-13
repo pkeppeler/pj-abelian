@@ -1,0 +1,11 @@
+   achieved by ('R', 2, 1) 348
+   achieved by ('S', 1, 1) 360
+   achieved by ('S', 1, 2) 120
+   achieved by ('S', 1, 3) 100
+   achieved by ('S', 2, 2) 276
+   k2c best bound 0 52
+   k2c: F instances used at x (all at x in U): covered-edge (GA) 0, uncovered (D01) 1 52
+   k3 best bound 0 1152
+   k3: F instances used at x (all at x in U): covered-edge (GA) 0, uncovered (D01) 1 412
+   k3: F instances used at x (all at x in U): covered-edge (GA) 1, uncovered (D01) 1 740
+K = 300 time 121.4s
