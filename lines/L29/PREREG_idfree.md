@@ -1,4 +1,4 @@
-# Pre-registration: identity-free run at W = 600
+# Pre-registration: run with no identity data consumed at solve time, W = 600 (settings tuned on earlier identities)
 
 Sent to the orchestrator by message at 2026-12-13 ~23:08 UTC, before `idfree.py` was written or run. The substance
 is copied here.

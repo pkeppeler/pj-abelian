@@ -18,7 +18,7 @@ Status after referee_24 (R23):
   - Every component of {F_v < U*} reaches the sink (Lemma 6).
   - The Dhar peel takes any admissible grid to U* (Lemma 7).
   - The least solution is unique (Corollary 5), so integer data are outputs of least action, not inputs.
-* **[cert] W = 600, identity-free (sec. 3f):** continuum map + patterns from LPS's construction + the proved start
+* **[cert] W = 600, no identity data consumed at solve time (settings tuned on earlier identities; sec. 3f):** continuum map + patterns from LPS's construction + the proved start
   u_R + a fixed rule (K = 3, delta = 3, block = 32). The pre-peel least solution is the identity on every cell. The only
   identity-informed input is L14's continuum constants.
 * **[cert] W = 600:** domains from the continuum, K = 2, delta = 3. The least solution, from the proved bound u_R, is
@@ -576,7 +576,7 @@ Percentages are shares of all patch cells (W = 7801: 17.78M).
   constant, and a generator that asks one version for all three conditions finds none.
 * This is the same phenomenon as the missing split versions on the side wall.
 
-## 3f. Identity-free run (`idfree.py`, `PREREG_idfree.md`, `results/idfree_runs.jsonl`) [cert, W = 600]
+## 3f. No identity data consumed at solve time; settings tuned on earlier identities (`idfree.py`, `PREREG_idfree.md`, `results/idfree_runs.jsonl`) [cert, W = 600]
 
 What goes in:
 * No identity, no segmentation and no V before the solve.
@@ -591,7 +591,10 @@ Result:
 * 49,826 versions, 6.27M version values; 54.4% free cells.
 * **The PRE-PEEL least solution equals U* (brute-force identity) on all 135,000 quarter cells.** The peel did nothing
   (0 rounds).
-* Pre-registered success: MET.
+* Pre-registered success (pre-peel least solution = U* on every cell): MET.
+* Label: no identity data is consumed at solve time. The settings were tuned on earlier identities: K, delta, block
+  and minpiece were informed by earlier scans that saw U*, and the BASE/fill constants are L14's and
+  identity-informed. So "identity-free" would overstate it.
 * Cost: 192,081,414 worklist pops and a 31.7 s solve, against 225,527,416 pops and about 11 s for the tuned run. The
   catalogue takes 3.5 s.
 
