@@ -2290,7 +2290,9 @@ chains. [proved, given AFF (L23 10.12), Lemma 10.4 and Def. 7.1; finite pattern 
   - c ≤ 300: 192 post-Diamond splits (96 at c = 12, 96 at c > 12), all T4 odd s, all c = 4 same-sign, all with both
     partners. All of pchain_check's own gates PASS.
   - Mutant `--mutant-ef4`: FAIL (192/192 "partner missing"), `ef4chain_mut_300.log`.
-  - The 1,500 run is in `ef4chain_1500.log` (see the status line below).
+  - c ≤ 1,500 (`ef4chain_1500.log`): **1,760 post-Diamond splits** (T4 odd s: 288 at c = 12, 832 at c > 12; T5
+    even s: 640 at c > 12), all c = 4 same-sign, all with both partners. Every gate PASSES, pchain_check's own
+    included. RESULT PASS.
 
 **4. Status.** (EF-4) tile part at post-Diamond Ford splits: **[proved for all k]**, given AFF (L23 10.12), Lemma 10.4
 (z3), Def. 7.1, L23 11.22 (members are actual pieces), and DT2(b)/DT1 for the scope. With L23 11.21 (a), (b), (c), (d),

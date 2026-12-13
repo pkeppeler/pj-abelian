@@ -1,0 +1,167 @@
+   ('A kind', 'D', 'Y_D depth below A', 0) 752
+   ('A kind', 'F', 'Y_D depth below A', None) 3640
+   ('A kind', 'g', 'Y_D depth below A', 1) 760
+   ('A kind', 'g', 'Y_D depth below A', 2) 224
+   ('A kind', 'g', 'Y_D depth below A', 3) 32
+   ('A kind', 'g', 'Y_D depth below A', None) 6896
+   ('A_j is a tower piece', True) 24816
+   ('DIAMOND-centred terminal, A_n = Ford c=4', 'T4', 's%2', 1, 'split', 'same-sign') 128
+   ('DIAMOND-centred terminal, A_n = Ford c=4', 'T5', 's%2', 0, 'split', 'same-sign') 1584
+   ('FORD split signs same', True) 8832
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', False, 'T4', 's%2', 1, 'A-squares in', 'two pieces (split)') 2368
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', False, 'T5', 's%2', 0, 'A-squares in', 'two pieces (split)') 3664
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', True, 'T4', 's%2', 1, 'A-squares in', 'two pieces (split)') 2368
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', True, 'T5', 's%2', 0, 'A-squares in', 'two pieces (split)') 432
+   ('N1 exactly one member holds both A-squares', True) 24816
+   ('N2 A_j+1 inside A_j', True) 24816
+   ('N3 members own the four squares at x once each', True) 24816
+   ('N4 first strict step: A_j+1 is a Def 9.3 piece of A_j', True) 8544
+   ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c=12', 'split tile c=4', 'same sign', 'both partners') 288
+   ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c>12', 'split tile c=4', 'same sign', 'both partners') 832
+   ('POST-DIAMOND split (EF-4)', 'T5', 's%2', 0, 'Q c>12', 'split tile c=4', 'same sign', 'both partners') 640
+   ('ROW PATH', ('T4 odd s [terminal]',)) 5984
+   ('ROW PATH', ('T4 odd s', 'T5 [terminal]')) 2448
+   ('ROW PATH', ('T4 odd s', 'T5', 'T5 [terminal]')) 2176
+   ('ROW PATH', ('T4 odd s', 'T5', 'T5', 'T5 [terminal]')) 1264
+   ('ROW PATH', ('T4 odd s', 'T5', 'T5', 'T5', 'T5 [terminal]')) 304
+   ('ROW PATH', ('T4 odd s', 'T5', 'T5', 'T5', 'T5', 'T5 [terminal]')) 64
+   ('ROW PATH', ('T4 odd s', 'T5', 'T5', 'T5', 'T5', 'T5', 'T5 [terminal]')) 64
+   ('Y_D exit', 'Y_D depth', 0, 'E1 (A_j a piece of Y_D, both squares in it)') 96
+   ('Y_D exit', 'Y_D depth', 0, 'E2: Y_D in terminal T4 s%2=1, pole') 560
+   ('Y_D exit', 'Y_D depth', 0, 'E2: Y_D in terminal T5 s%2=0, pole') 96
+   ('Y_D exit', 'Y_D depth', 1, 'E2: Y_D in terminal T4 s%2=1, pole') 472
+   ('Y_D exit', 'Y_D depth', 1, 'E2: Y_D in terminal T5 s%2=0, pole') 288
+   ('Y_D exit', 'Y_D depth', 2, 'E2: Y_D in terminal T5 s%2=0, pole') 224
+   ('Y_D exit', 'Y_D depth', 3, 'E2: Y_D in terminal T5 s%2=0, pole') 32
+   ('Y_D parent kind', 'T0 (generic)') 752
+   ('Y_D parent kind', 'g') 1016
+   ('first strict step at level', 0, 'A_j+1 kind', 'D') 656
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=100)') 80
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=121)') 192
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=144)') 56
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=16)') 304
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=169)') 136
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=196)') 24
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=225)') 24
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=25)') 400
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=256)') 24
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=289)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=324)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=36)') 136
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=4)') 544
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=49)') 336
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=64)') 144
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=81)') 168
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=9)') 496
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=105)') 40
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=108)') 56
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=124)') 40
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=129)') 72
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=136)') 40
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=145)') 40
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=148)') 64
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=153)') 64
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=156)') 48
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=160)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=168)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=169)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=172)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=177)') 64
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=184)') 64
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=192)') 24
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=193)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=196)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=201)') 48
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=204)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=216)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=217)') 40
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=220)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=228)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=232)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=240)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=244)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=249)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=256)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=264)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=265)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=268)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=273)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=276)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=28)') 224
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=280)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=288)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=33)') 184
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=52)') 112
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=57)') 112
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=64)') 88
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=72)') 72
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=73)') 80
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=76)') 80
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=81)') 64
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=84)') 64
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=88)') 64
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=96)') 80
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=97)') 48
+   ('first strict step at level', 1, 'A_j+1 kind', 'D') 184
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=16)') 176
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=25)') 176
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=36)') 40
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=4)') 360
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=49)') 96
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=64)') 48
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=81)') 16
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=9)') 400
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=108)') 32
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=124)') 16
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=145)') 16
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=153)') 16
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=169)') 16
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=184)') 16
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=204)') 16
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=28)') 160
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=33)') 72
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=52)') 56
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=57)') 64
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=64)') 24
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=72)') 24
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=73)') 32
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=76)') 32
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=81)') 16
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=84)') 32
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=88)') 32
+   ('first strict step at level', 1, 'A_j+1 kind', 'g(c=96)') 40
+   ('first strict step at level', 2, 'A_j+1 kind', 'D') 8
+   ('first strict step at level', 2, 'A_j+1 kind', 'F(c=16)') 16
+   ('first strict step at level', 2, 'A_j+1 kind', 'F(c=25)') 16
+   ('first strict step at level', 2, 'A_j+1 kind', 'F(c=4)') 40
+   ('first strict step at level', 2, 'A_j+1 kind', 'F(c=9)') 32
+   ('first strict step at level', 2, 'A_j+1 kind', 'g(c=28)') 16
+   ('first strict step at level', 2, 'A_j+1 kind', 'g(c=57)') 16
+   ('first strict step at level', 3, 'A_j+1 kind', 'F(c=4)') 8
+   ('first strict step at level', 3, 'A_j+1 kind', 'F(c=9)') 32
+   ('first strict step: A_j is A itself', False) 2176
+   ('first strict step: A_j is A itself', True) 6368
+   ('row types used (any even-s T4 / overlap?)', False, False) 12304
+   ('row', 'T4 odd s [terminal]') 5984
+   ('row', 'T4 odd s') 6320
+   ('row', 'T5 [terminal]') 6320
+   ('row', 'T5') 6192
+   ('terminal', 'Diamond') 3472
+   ('terminal', 'Ford') 8832
+   ('terminal: kind of A_n', 'D', 'terminal Q', 'Diamond') 1760
+   ('terminal: kind of A_n', 'F', 'terminal Q', 'Diamond') 1712
+   ('terminal: kind of A_n', 'F', 'terminal Q', 'Ford') 8832
+   chains started 12304
+   chains terminal 12304
+GATE every chain terminal True
+GATE Ford terminals witnessed (both T4 odd s and T5 even s) True
+GATE every Ford terminal splits True
+GATE every Ford split same-sign (and some witnessed) True
+GATE Y_D exits witnessed: E1 and E2 True
+GATE every E2 exit a pole True
+GATE Y_D always reached True
+GATE no even-s T4 / overlap-adjacent row (and rows witnessed) True
+GATE tower walk: A_j always a tower piece True
+GATE Diamond-centred terminals with A_n = c4 Ford: witnessed, all split same-sign (11.21(b)) True
+GATE L24: post-Diamond splits witnessed, all c=4 same-sign with both (EF-4) partners True
+RESULT PASS
