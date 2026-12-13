@@ -1,0 +1,4 @@
+== r15_ddu_m2
+   ('non-vacuity: junction at a pole of A satisfiable', False) 16
+   ('z3: junction at a split tip of Diamond subtile', 'impossible (UNSAT)') 16
+RESULT PASS

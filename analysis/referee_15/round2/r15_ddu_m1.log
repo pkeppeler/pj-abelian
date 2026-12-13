@@ -1,0 +1,4 @@
+== r15_ddu_m1
+   ('non-vacuity: junction at a pole of A satisfiable', True) 16
+   ('z3: junction at a split tip of Diamond subtile', 'sat') 16
+RESULT FAIL
