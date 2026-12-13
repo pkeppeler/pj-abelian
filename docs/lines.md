@@ -37,7 +37,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | DONE pending R8 (e9561f1 merged): Lemma A + Thm R proved; (a2) cert c<=600 (crosscheck PASS 1228 circles); G1-G5 cert c<=1500; G2,G3,G5 open in general |
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
-| R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | auditing L20 general_repair.md (Lemma A, Thm R, G1-G5 certificates) |
+| R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93 merged): no fatal error; Lemma A PASS, Thm R and inputs PASS WITH FIXES; single-tile G2-G4 proved, G5 reduced to abs(X)=2; c<=1500 log pending |
+| L21 | (launching) | claude/line-L21-chains | topological route: single-tile abs(X)=2, Step B classification, chain layout |
+| L22 | (launching) | claude/line-L22-finitetype | finite-type route for chain layouts (kill criterion: type count grows) |
+| L23 | (launching) | claude/line-L23-annals | line-check of Annals Lemma 7.3, Thm 7.4, secs. 8-9, Lemma 10.1-10.3 |
 
 ---
 
@@ -354,3 +357,39 @@ Task: extend the chain induction to the general tiles of Annals secs. 5-10 (Lemm
 the web burn from anchored endpoints, using Lemmas 10.2-10.3 and the general tile topology of Lemma 7.3) and Step B
 (leftover interiors split into chains of smaller tiles). Test every candidate lemma exhaustively on real tiles before
 proving it; report the smallest counterexample to anything that fails.
+
+## L21-L23: closing (a2) for every circle  (after referee 8, 2026-12-13)
+
+Why: the lower half of the main theorem needs (a2), maximality of the Annals odometer, for every circle of the band
+packing. After L20 (Lemma A, Theorem R) and referee 8 (docs/referee_8.md), (a2) follows from G1-G5 for every cluster
+that Theorem R's recursion produces, plus cited Annals inputs. It is certified for c <= 600 (odometer cross-check)
+and G1-G5 are certified for c <= 1500. What is still open in general:
+- single tiles: only |X| = 2 (referee 8 sec. 6; G2, G3, G4 and G5 without overlap are proved);
+- the Step B classification: every group the recursion produces is a chain (one circle, arithmetic offsets,
+  consecutive copies overlapping in exactly one shared sub-piece), [cert] only (L20 sec. 4);
+- G2, G3, G5 and the overlap half of G4 for chains (L20 sec. 5, chain layout lemma (L1)-(L3));
+- the cited Annals inputs for general c (Lemma 7.3 and its proof, Thm 7.4, secs. 8-9, Lemma 10.1, the web remark,
+  Lemma 10.3): cited, not line-checked. Annals Prop. 4.3's Claim was false, so these get line-checked too.
+
+### L21: topological route  (branch `claude/line-L21-chains`, full network)
+Prove, in this order: (P1) |X| = 2 for single tiles, from the double decomposition in the proof of Annals Lemma 7.3;
+(P2) the Step B classification; (P3) the chain layout lemma, giving G2-G5 for chains. Route: Annals' own topology
+(Lemma 6.1 and the proof of Lemma 7.3), applied to the tiling with the chain's translates added.
+
+### L22: finite-type route  (branch `claude/line-L22-finitetype`)
+Decide whether the layout of a chain near each seam tip, corner and junction depends only on finite combinatorial
+data (for example the order type of (c, c_1, ..., c_4) and its parents'), once arm lengths are normalised. If it
+does, state and prove the normalisation lemma, enumerate the types, and check G2-G5 for each, which gives a
+computer-assisted proof. Kill criterion: if the normalised type count still grows up to c = 1500, report that and
+stop. Also test whether some other grouping of sub-pieces avoids chains longer than 2.
+
+### L23: line-check of the Annals inputs  (branch `claude/line-L23-annals`, full network)
+Line-check, from the arXiv LaTeX of 1309.3267, each Annals statement that the general-circle proof uses: Lemma 7.3
+(T1-T6) and its proof (double decomposition, isolated twin), Thm 7.4, secs. 8-9 (odometer construction and
+subodometer restriction), Lemma 10.1, the remark after Lemma 10.2 (Lap = 1 on the web), and Lemma 10.3. For each,
+report one of: correct as written; correct with a fixable gap (give the fix); or false (give the smallest
+counterexample). Machine-check each claim on real tiles to c <= 1500 wherever it is checkable.
+
+All three: test every candidate lemma on real tiles before proving it (lines/L20/gtiles.py and
+analysis/referee_8/ref8_tiles.py; the two implementations share no code). Mark each claim [proved], [cert] or
+[cited]. Report the smallest counterexample to anything that fails. Edit only lines/L2x/.
