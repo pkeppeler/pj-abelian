@@ -1,4 +1,5 @@
 import SandpileL8.YPoints
+import SandpileL8.YGeom
 
 /-!
 # L8 M4: generic test lemma for `ystrict_proof.py`'s polynomial tests
@@ -158,5 +159,46 @@ theorem testN_of {Qn Qd A B D : P2} {ow0 ow1 : Bool} {sg : Int} {a b c d : PR} {
   have hP := checkTreeNN_sound _ _ _ hsh.1 hsh.2 t ka kk kb kl htr s w b1 b2 b3 b4
   rw [eval2_toQT] at hP
   exact div_nonneg hP hM.le
+
+end SandpileL8.YTest
+
+namespace SandpileL8.YTest
+
+open SandpileL8.Checker SandpileL8.YSide SandpileL8.YPoints P2
+
+/-- A test certified on the whole box, applied at a point of the piece. -/
+theorem TestP.at {Qn Qd : P2} {ow0 ow1 : Bool} {sg : Int} {a b c d : PR}
+    (h : TestP Qn Qd ow0 ow1 sg a b c d 0 0 0 0) {s w : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (hw0 : 0 ≤ w) (hw1 : w ≤ 1)
+    (f0 : ow0 = true → w ≠ 0) (f1 : ow1 = true → w ≠ 1) :
+    0 < (sg : ℝ) * cross4 (ptObj a s (ev Qn s w / ev Qd s w)) (ptObj b s (ev Qn s w / ev Qd s w))
+      (ptObj c s (ev Qn s w / ev Qd s w)) (ptObj d s (ev Qn s w / ev Qd s w)) :=
+  h s w hs0 hs1 hw0 hw1 f0 f1 (by simpa using hs0.le) (by simpa using hs1.le) (by simpa using hw0)
+    (by simpa using hw1)
+
+theorem TestN.at {Qn Qd : P2} {ow0 ow1 : Bool} {sg : Int} {a b c d : PR}
+    (h : TestN Qn Qd ow0 ow1 sg a b c d 0 0 0 0) {s w : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (hw0 : 0 ≤ w) (hw1 : w ≤ 1)
+    (f0 : ow0 = true → w ≠ 0) (f1 : ow1 = true → w ≠ 1) :
+    0 ≤ (sg : ℝ) * cross4 (ptObj a s (ev Qn s w / ev Qd s w)) (ptObj b s (ev Qn s w / ev Qd s w))
+      (ptObj c s (ev Qn s w / ev Qd s w)) (ptObj d s (ev Qn s w / ev Qd s w)) :=
+  h s w hs0 hs1 hw0 hw1 f0 f1 (by simpa using hs0.le) (by simpa using hs1.le) (by simpa using hw0)
+    (by simpa using hw1)
+
+/-- Outside by a separating line `(a, b)`, with the script's sign `sg = ±1`. -/
+theorem out_line {v p a b : Pt} {Vs : List Pt} {sg : Int} (hsg : sg = 1 ∨ sg = -1)
+    (hp : 0 < (sg : ℝ) * cross4 a b a p) (hV : ∀ y ∈ v :: Vs, 0 ≤ ((-sg : Int) : ℝ) * cross4 a b a y) :
+    ¬ InU v Vs p := by
+  have sw : ∀ y, SandpileL8.CertPilot.orient b a y = -SandpileL8.CertPilot.orient a b y := by
+    intro y; simp only [SandpileL8.CertPilot.orient]; ring
+  rcases hsg with rfl | rfl
+  · refine not_InU_of_line (a := a) (b := b) (by simpa [orient_eq_cross4] using hp) ?_ ?_
+    · have := hV v (List.mem_cons_self ..); simp [orient_eq_cross4] at this ⊢; linarith
+    · intro y hy; have := hV y (List.mem_cons_of_mem _ hy); simp [orient_eq_cross4] at this ⊢; linarith
+  · refine not_InU_of_line (a := b) (b := a) ?_ ?_ ?_
+    · rw [sw]; simp [orient_eq_cross4] at hp ⊢; linarith
+    · rw [sw]; have := hV v (List.mem_cons_self ..); simp [orient_eq_cross4] at this ⊢; linarith
+    · intro y hy; rw [sw]; have := hV y (List.mem_cons_of_mem _ hy); simp [orient_eq_cross4] at this ⊢; linarith
+
+theorem cross4_self_left (a b : Pt) : cross4 a b a a = 0 := by unfold cross4; ring
+theorem cross4_self_right (a b : Pt) : cross4 a b a b = 0 := by unfold cross4; ring
 
 end SandpileL8.YTest
