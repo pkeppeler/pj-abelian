@@ -1,0 +1,17 @@
+   ('NEG control (un-conjugated i^s) holds', 's%2', 0, True) 1696
+   ('NEG control (un-conjugated i^s) holds', 's%2', 1, False) 3360
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'FD/other', True) 2192
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'annalsQ', True) 584
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'mirrorQ', True) 584
+   ('SI slope offsets = twin offsets', 'T5', 's%2', 0, 'FD/other', True) 1168
+   ('SI slope offsets = twin offsets', 'T5', 's%2', 0, 'annalsQ', True) 264
+   ('SI slope offsets = twin offsets', 'T5', 's%2', 0, 'mirrorQ', True) 264
+   ('actual member = configuration member (squares)', True) 5056
+   ('instance Y/Z identified', True) 5056
+   ('nest sub: actual Def. 9.3 child found', True) 2864
+   ('nest sub: target is', 'a T_Q copy') 2864
+   ('terminal', 'Diamond') 960
+   ('terminal', 'Ford') 2400
+   nest = 2224
+NEG control bites at odd s: True
+RESULT PASS
