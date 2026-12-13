@@ -56,7 +56,24 @@ FAIL ('a', (9, (17, 12)), (0, 0))
 FAIL ('a', (9, (17, 12)), (1, 1))
 FAIL ('a', (9, (17, 6)), (0, 0))
 RESULT FAIL
-
-real	0m26.870s
-user	0m26.260s
-sys	0m0.432s
+== mproof M1: L* slope test perturbed by +1 for unit circles only (K = 200)
+   FAIL 2384
+FAIL ((28, (49, 20)), ((9, (17, 6)), (1, (1, 0)), (4, (7, 4))), (-1, 4), 'bordering string pieces not one class')
+FAIL ((28, (49, 20)), ((9, (17, 6)), (1, (1, 0)), (4, (7, 4))), (0, -2), 'bordering string pieces not one class')
+FAIL ((28, (49, 20)), ((9, (17, 6)), (1, (1, 0)), (4, (7, 4))), (2, -1), 'bordering string pieces not one class')
+FAIL ((28, (49, 20)), ((9, (17, 6)), (1, (1, 0)), (4, (7, 4))), (0, 4), 'bordering string pieces not one class')
+FAIL ((28, (49, 20)), ((9, (17, 6)), (1, (1, 0)), (4, (7, 4))), (-1, 3), 'bordering string pieces not one class')
+== k2proof M1: S-seam pairs required to be R-related instead of S (K = 150)
+   S FAIL 280
+FAIL ('S', (28, (49, 20)), ((9, (17, 6)), (1, (1, 0)), (4, (7, 4))), (1, 2), 'A96')
+FAIL ('S', (28, (49, 20)), ((9, (17, 6)), (1, (1, 0)), (4, (7, 4))), (-1, 0), 'A96')
+FAIL ('S', (28, (49, 36)), ((9, (17, 12)), (4, (7, 4)), (1, (1, 2))), (1, -2), 'A96')
+FAIL ('S', (28, (49, 36)), ((9, (17, 12)), (4, (7, 4)), (1, (1, 2))), (-1, 0), 'A96')
+FAIL ('S', (28, (7, 20)), ((9, (1, 6)), (4, (1, 4)), (1, (1, 0))), (2, 1), 'A96')
+== unit_cross M1 (44db0ce): U taken on the wrong side of C_i (K = 300)
+FAIL ('no v(U,C_i) in table', (28, (49, 20)), (1, (1, 0)), (1, (1, -2)))
+FAIL ('no v(U,C_i) in table', (28, (49, 36)), (1, (1, 2)), (1, (1, 4)))
+FAIL ('no v(U,C_i) in table', (28, (7, 20)), (1, (1, 0)), (1, (1, -2)))
+FAIL ('no v(U,C_i) in table', (28, (7, 36)), (1, (1, 2)), (1, (1, 4)))
+FAIL ('no v(U,C_i) in table', (33, (49, 36)), (1, (1, 2)), (1, (1, 4)))
+FAIL ('no v(U,C_i) in table', (33, (49, 30)), (1, (1, 0)), (1, (1, -2)))

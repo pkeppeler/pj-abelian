@@ -1,0 +1,2 @@
+81 F(0,Y) at owned wall-adjacent rows takes values ['0', '1']; attains 0: True
+10 F(0,Y) at owned wall-adjacent rows takes values ['0']; attains 0: True

@@ -1,0 +1,3 @@
+W = 3001 quarter (2251, 1501)
+pair P0 (#0) - P1 (#4): |A0| = 665958, |A_final| = 2364942 (70.0% of quarter); free cells absorbed 578108; other records touched 251 (ladder levels [0, 1, 2, 3, 4]); final failures by sink side {'sinkT': 495, 'sinkL': 309}; bbox rows 0-2250 cols 0-1500
+pair P3 (#219) - P4 (#138): |A0| = 2702, |A_final| = 3354539 (99.3% of quarter); free cells absorbed 811459; other records touched 313 (ladder levels [0, 1, 2, 3, 4]); final failures by sink side {'sinkT': 503, 'sinkL': 609}; bbox rows 0-2250 cols 0-1500

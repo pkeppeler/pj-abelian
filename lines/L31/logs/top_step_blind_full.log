@@ -1,0 +1,11 @@
+{'tested': 2751, 'true (b,yd) survives': 1921, 'unique survivor = true': 533, 'c unique & correct': 1098, 'skipped (no usable Y0/Y1 input)': 154}
+  W 60 true (c,b,yd) (41, 11, 9) survivors (b,yd,c): [(10, 0, 41)]
+  W 66 true (c,b,yd) (45, 12, 6) survivors (b,yd,c): []
+  W 69 true (c,b,yd) (47, 12, 6) survivors (b,yd,c): []
+  W 76 true (c,b,yd) (52, 14, 8) survivors (b,yd,c): []
+  W 77 true (c,b,yd) (53, 13, 3) survivors (b,yd,c): []
+  W 82 true (c,b,yd) (56, 14, 0) survivors (b,yd,c): []
+  W 88 true (c,b,yd) (60, 16, 9) survivors (b,yd,c): []
+  W 94 true (c,b,yd) (64, 17, 2) survivors (b,yd,c): []
+  W 96 true (c,b,yd) (65, 18, 6) survivors (b,yd,c): []
+  W 98 true (c,b,yd) (67, 18, 15) survivors (b,yd,c): [(17, 0, 67)]

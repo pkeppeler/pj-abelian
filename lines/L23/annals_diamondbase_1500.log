@@ -1,0 +1,48 @@
+== chain x: k = 2..26 (25 circles)
+VAL: 67 objects, each a discrete rectangle with affine bounds at all 25 k: PASS
+K0 = 7 (from |a k + b| >= 6 for every same-axis pair of the 62 U- and 56 W-critical forms; attained by ('U', (-8, -1), (-6, 6)))
+STRETCH check: 53 stretched configurations (k = 2..6, every U- and W-gap >= 4), predicate differences: 0
+# chain x ('T1 T0 \\ T1+ disc touching T1+', True) 7
+# chain x ('T1 T0 \\ T1- disc touching T1-', True) 7
+# chain x ('T1 T0 \\ T2+ disc touching T2+', True) 7
+# chain x ('T1 T0 \\ T2- disc touching T2-', True) 7
+# chain x ('T1 T0 \\ T3+ disc touching T3+', True) 7
+# chain x ('T1 T0 \\ T3- disc touching T3-', True) 7
+# chain x ('T1 T0 disc', True) 7
+# chain x ('T3 (T0, T0+v10, T0-v20)', True) 7
+# chain x ('T3 (T0, T0+v20, T0-v30)', True) 7
+# chain x ('T3 (T0, T0+v30, T0-v10)', True) 7
+# chain x ('T4 (T0, T0+v10, T1)', True) 7
+# chain x ('T4 (T0, T0+v20, T2)', True) 7
+# chain x ('T4 (T0, T0+v30, T3)', True) 7
+# chain x ('T5 (T0, T1, T2)', True) 7
+# chain x ('T5 (T0, T2, T3)', True) 7
+# chain x ('T5 (T0, T3, T1)', True) 7
+# chain x ('T74 6 neighbours touch T0', True) 7
+# chain x ('T74 other translates vertex-disjoint', True) 7
+TABLE k = 2..8: ALL PASS
+== chain y: k = 2..26 (25 circles)
+VAL: 67 objects, each a discrete rectangle with affine bounds at all 25 k: PASS
+K0 = 7 (from |a k + b| >= 6 for every same-axis pair of the 56 U- and 62 W-critical forms; attained by ('U', (-2, -1), (0, 6)))
+STRETCH check: 53 stretched configurations (k = 2..6, every U- and W-gap >= 4), predicate differences: 0
+# chain y ('T1 T0 \\ T1+ disc touching T1+', True) 7
+# chain y ('T1 T0 \\ T1- disc touching T1-', True) 7
+# chain y ('T1 T0 \\ T2+ disc touching T2+', True) 7
+# chain y ('T1 T0 \\ T2- disc touching T2-', True) 7
+# chain y ('T1 T0 \\ T3+ disc touching T3+', True) 7
+# chain y ('T1 T0 \\ T3- disc touching T3-', True) 7
+# chain y ('T1 T0 disc', True) 7
+# chain y ('T3 (T0, T0+v10, T0-v20)', True) 7
+# chain y ('T3 (T0, T0+v20, T0-v30)', True) 7
+# chain y ('T3 (T0, T0+v30, T0-v10)', True) 7
+# chain y ('T4 (T0, T0+v10, T1)', True) 7
+# chain y ('T4 (T0, T0+v20, T2)', True) 7
+# chain y ('T4 (T0, T0+v30, T3)', True) 7
+# chain y ('T5 (T0, T1, T2)', True) 7
+# chain y ('T5 (T0, T2, T3)', True) 7
+# chain y ('T5 (T0, T3, T1)', True) 7
+# chain y ('T74 6 neighbours touch T0', True) 7
+# chain y ('T74 other translates vertex-disjoint', True) 7
+TABLE k = 2..8: ALL PASS
+# VAL failures: []
+# RESULT PASS

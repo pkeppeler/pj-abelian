@@ -1,0 +1,14 @@
+('A', 'centre', 'C2/C3', 'Ford/Diamond centre quadruple (sec. 4 base)') 132
+('A', 'centre', 'C2/C3', 'generic centre quadruple (IH)') 240
+('A', 'centre', 'C4', 'Ford/Diamond centre quadruple (sec. 4 base)') 64
+('A', 'centre', 'C4', 'generic centre quadruple (IH)') 296
+('A', ('Q2+', 'S3-', 'S4+'), 'T5 rotation-order instance', '') 366
+('A', ('Q3+', 'S2-', 'S4+'), 'T5 rotation-order instance', '') 366
+('M', 'centre', 'C2/C3', 'Ford/Diamond centre quadruple (sec. 4 base)') 132
+('M', 'centre', 'C2/C3', 'generic centre quadruple (IH)') 240
+('M', 'centre', 'C4', 'Ford/Diamond centre quadruple (sec. 4 base)') 64
+('M', 'centre', 'C4', 'generic centre quadruple (IH)') 296
+('M', ('Q2+', 'S3-', 'S4+'), 'T5 rotation-order instance', '') 366
+('M', ('Q3+', 'S2-', 'S4+'), 'T5 rotation-order instance', '') 366
+failures: 0 []
+# RESULT PASS

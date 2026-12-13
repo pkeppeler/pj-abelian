@@ -5,7 +5,14 @@ CHAINS.md secs. 3-4, never reaches a **Ford corner configuration**:
 - a Ford piece F owns 2 squares at x, split between two of its corner sub-blocks (x is where F's own seam meets ∂F);
 - its S-adjacent partner P (a piece of a parent circle, placed in one of the four corner placements of F's circle,
   L25 `lemma96.py`) owns the third square;
-- the fourth square lies outside F ∪ P.
+- the fourth square lies outside F ∪ P;
+- **x is a 9.6D-failure vertex** of that placement (L25 `lemma96.py`: no subtile of F owning F's diagonal square at x
+  is admissible with P), i.e. x = E2 or E4 in L23's frame (R15 SS-1). Without this clause the definition also
+  catches plain placements, which are occupied too (25,760 to c = 150) but are harmless.
+
+Census scope: `cmp_cc.py` builds configurations only at the 9.6D-failure vertices of the corner placements (`fail`
+sets from `lemma96`'s logic). Plain placements enter only its occupancy count. So the 58,464 (c <= 150) and
+1,275,456 (c <= 300) figures count corner configurations in this sense, failure vertex included.
 
 There Lemma 9.6's S-step fails (L25: Lemma 9.6 is false for Ford tiles). Lemma 9.6 is not used at Ford pieces
 anywhere below.

@@ -1,0 +1,19 @@
+SYM A c4>c2>c3   ('Q2+', 'S3-', 'S4+') -> T5 centre C4, parents C2, C3, s=1
+SYM A c4>c2>c3   ('Q3+', 'S2-', 'S4+') -> T5 centre C4, parents C2, C3, s=3
+SYM A c2>c4>c3   ('Q2+', 'S3-', 'S4+') -> T5 centre C2, parents C3, C4, s=1
+SYM A c2>c4>c3   ('Q3+', 'S2-', 'S4+') -> T5 centre C2, parents C3, C4, s=3
+SYM A c2>c3>c4   ('Q2+', 'S3-', 'S4+') -> T5 centre C2, parents C3, C4, s=1
+SYM A c2>c3>c4   ('Q3+', 'S2-', 'S4+') -> T5 centre C2, parents C3, C4, s=3
+SYM M c4>c3>c2   ('Q2+', 'S3-', 'S4+') -> T5 centre C4, parents C2, C3, s=1
+SYM M c4>c3>c2   ('Q3+', 'S2-', 'S4+') -> T5 centre C4, parents C2, C3, s=3
+SYM M c3>c4>c2   ('Q2+', 'S3-', 'S4+') -> T5 centre C3, parents C4, C2, s=1
+SYM M c3>c4>c2   ('Q3+', 'S2-', 'S4+') -> T5 centre C3, parents C4, C2, s=3
+SYM M c3>c2>c4   ('Q2+', 'S3-', 'S4+') -> T5 centre C3, parents C4, C2, s=1
+SYM M c3>c2>c4   ('Q3+', 'S2-', 'S4+') -> T5 centre C3, parents C4, C2, s=3
+108 no Q4 (c4 = 0 or degenerate)
+732 ('(R) holds', True)
+366 (('Q2+', 'S3-', 'S4+'), 'orient A', 'touching')
+366 (('Q2+', 'S3-', 'S4+'), 'orient M', 'touching')
+366 (('Q3+', 'S2-', 'S4+'), 'orient A', 'touching')
+366 (('Q3+', 'S2-', 'S4+'), 'orient M', 'touching')
+# RESULT PASS

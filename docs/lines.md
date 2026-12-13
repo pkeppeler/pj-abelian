@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | f20c5e2 merged on green CI (49146149130): 97/108 relation pieces; 808 theorems + 3513 instances. Next: verified checker |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 459bf23 merged (green); 325eb4e CI running; 966fe85 WIP (lemmaYTheorem assembly); CI kept single heavy shard |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | PROOF.md two halves applied (cd9d18a merged): upper complete on trust base (a1 only); lower conditional on (a2) all circles |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
@@ -38,25 +38,28 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (P) complete, PASS to 600 (6155777); (EF-4) partners separate input [cert 300] (fa92c66); (T7) draft, triple step [cert 300]; open: (T7-g) string clause + triple step; waiting on L23 --down |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (B-F) reduction proved, slot-1 => c4=0 (ae0587d); JC 2.38 PASS (R16), one wording FIX; now: z3 for c4=0 family, AFF route for 808 |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | 1-i step PROVED (82c66b7); (PA_1) under delta; P3 torus + P4 rho table and vertex positions (45ef9b7, 4985399); Plan B circular -> Plan A (6.1 homotopy proof, machine-checked); next: annals_rho --down |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | Ford/Diamond base tables + FE/LAYOUT (i) (93a6d88); 11.17 referee-status table; now: 11.14 FIXes (conjugate-frame checks) |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (N1) <= (P)+(B) (Thm 10.3); Lemmas 10.4, 10.5 proved; (B) corrected 28bcd18; now: closed-form per-family shift (L31 shift_table) from LPS odometers |
-| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | ledger (6ecf45f): (M) proved mod cited, K2 proved except (DF); Lemma U = second (U') proof without (PA_1); now: DIAG vs L23 10.12 |
-| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P) certificate p_cert.py PASS to 600 (1080 Omega points, 0 failures; rerun identical); 1500 running; adding (B) |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | 1-i step derived independently (c7562d4); (P) Diamond continuation proved (c051479), 1500 PASS (d934178); cross-checked L23 10.15(1); now: closed-form string joint set + (W2) at generic levels |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (R1-base) is sharp: x one step from a joint in 94% (26538fd); face route withdrawn; now: tabulate the adjacent joint as an X-level vertex per label triple |
+| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (f4addba): R15 fixes applied; open inputs (DF-b), L23 10.15 |
+| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | DDU proved, DFU exhaustive; DUg [cert 600], local split-tip picture n-stable 72/80 (829086f); now: depth-2 DUg encoding, base n=2,3 + induction |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
-| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | sec. 13 (L30) PASS with one fix (2c41bd9); now refereeing (SS), (LE), (U'), Fact 1', (DS) |
-| R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | fresh referee: (SS), (LE), (DS), Fact 1', L25 ledger incl. Lemma U |
+| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11 + c417fe8): 7.9 circularity; sigma needs proof (sec. 9 items 1-6) |
+| R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | DONE (55f92ee, 5591a39); declined 10.15 for independence; pending: c<=1500 r15_unitU log |
+| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | sec. 10 (73ba6df): M39 PASS; M40 Ford table PASS WITH FIX (VAL misses conjugate frames); LAYOUT for Ford [proved] via 9.6 + induction + equivariance; now: confirm 91046ce, referee 11.15 Diamond, then M41 |
+| R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
+| R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | referee_19: L23 REPORT 9.6, 9.7, then 11.16 (FE) and the double-decomposition step |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
-| L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | 9a5732f milestone 1: K1-K8 certified exclusions on W<=2963; K5/K8 proved given c/W->h; Q(tau) data certified; K7 2-torus open (near-return consistency test next); L28Certs.lean routed to L8 |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | exact at 600 [cert, reproduced]; K offsets at 4 widths (3d4da8b); binddist (2b2bf92): free integer pinned at cusp (O(1)) and far end (~0.3 L); 4800 solve running; next: R-generated mode with rgen.py |
-| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | piece barrier 600/3001/4800 [cert]: rim ~L^1.71, tracks residue area (dim ~1.71-1.74); axis readout exact; cb38794 |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | local laws generate the web, not the free integer (e53999e); R1'/R2' at 4800 (1408d57); rgen.py; shift table (3c52747); testing whether the far pin is the next contact |
+| L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
+| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | all-W no-go for local laws [proved, sympy] (ba6b7b1); scaling [cert] not exact; selectfill 95/95; now: W=2008 thin strip, band-height test (O(W) rule?), piece count via L29 |
 
 ---
 
@@ -578,3 +581,14 @@ Task: draft a 15-20 page paper in `docs/paper/` (Markdown first, then LaTeX if a
   no human review yet.
 Rules: write only in docs/paper/. Never claim more than the status labels in FINDINGS and the line notes support;
 when they disagree, use the weaker one and list the conflict in docs/paper/ISSUES.md. No submission anywhere.
+
+## R18: referee for the Ford/Diamond tile identifications  (branch `claude/referee-18`, full network)
+
+The Ford/Diamond base tables (L23 REPORT 11.14, 11.15) and LAYOUT rest on L23 REPORT 9.6 (sec. 4 Ford odometers are
+Def. 9.3 tile odometers; E_i = T_i±; `annals_fordid_sym`) and 9.7 (the Diamond counterpart: Lemma 4.5, 4.6's boundary
+clause, sec. 4 Diamond = Def. 9.3; `diamondid_sym`). R16 (referee_17 sec. 10) found no referee pass on either;
+referee_13 used them as inputs. R18 referees 9.6 and 9.7 in full (PASS / FIX / FAIL per item), reruns every cited
+script from a clean copy, mutates inputs, and states exactly what each proves for all q (Ford) and all k (Diamond),
+and what is cited or certified only.
+
+Deliverable: docs/referee_19.md, and analysis/referee_19/ for scripts and logs.

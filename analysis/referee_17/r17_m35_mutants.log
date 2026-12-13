@@ -1,0 +1,5 @@
+M79a: rc=1, caught=True | 100 ('(R) holds', False) / # RESULT FAIL
+M79b: rc=1, caught=True | 152 ('(R) holds', False) / # RESULT FAIL
+M77c: rc=1, caught=True | P3 lift (C): copies of T1+ reached at offsets generating a sublattice of index 4 / RESULT FAIL
+M77o: rc=1, caught=True | P3: V = 6 tile orbits, E = 19 edge orbits, F = 12 face orbits, V - E + F = -1 / P3 lift (S): loops 0, edge orbits 19 / P3 lift (C): copies of T1+ reached at offsets generating a sublattice of index 1 / P3 lift (O): coherent orientation of the 12 face orbits: False / RESULT FAIL
+# RESULT PASS

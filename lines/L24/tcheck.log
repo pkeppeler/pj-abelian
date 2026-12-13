@@ -1,0 +1,4 @@
+W = 3001, side wall: {'touch (min = 0)': 41}; ladder levels present [0, 1, 3, 4]; misses []
+W = 3001, top wall: {'touch (min = 0)': 24}; ladder levels present [0, 1, 2, 3, 5]; misses []
+W = 4800, side wall: {'touch (min = 0)': 91}; ladder levels present [0, 1, 2, 3, 4, 5]; misses []
+W = 4800, top wall: {'touch (min = 0)': 39}; ladder levels present [0, 1, 2, 3, 4, 5]; misses []

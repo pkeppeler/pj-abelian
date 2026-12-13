@@ -213,6 +213,82 @@ Ladder Hessians in U* convention: P_k = (2, 1, -k), Y_k = (1, 2, -k).
   kink lines between them are where they tie. The gap (Ford) pieces do not appear among the binding cells of the ladder
   candidates inside the ladder piece's own domain.
 
+## 3b. L31's blind c(W) hook and the corner fill (W = 600) [cert]
+
+**Envelope hooks cannot decide c (`envelope_test.py`, `hook_envelope.py`, `results/hook_envelope_600.txt`).**
+L31's `recursion.py` was run with its solution hook replaced in four ways:
+
+| hook | survivors | c returned | P1 right? |
+|---|---|---|---|
+| U* (control) | 1 | 409 (true) | yes, (-298, -195) |
+| min of the TRUE level-0/1 formulas (P0, P1, Y0, Y1 sub-patches, Q(1/2)) | 1 | 409 | yes |
+| min of all 45 exact records of the least solution | 0 | none | - |
+| blind, per candidate: min of the candidate's own P0, P1, Y1 formulas | 45 / 45 | 407-413, the whole window | no selection |
+
+* The second row is not blind: the true P0 formula is T(c + 1 - y), so the hook contains c.
+* The blind version accepts every candidate. With the candidate's own pieces in the envelope, each test reduces to
+  "the candidate piece is the minimum on a 3x3 block". That holds for every candidate, so the test carries no
+  information.
+* Where the envelope differs from U*:
+  - Every one of the 45 exact formulas lies below U* somewhere on the half strip, on 63k-123k cells, by up to 146940
+    (P3) or 89779 (the band).
+  - The min of all 45 equals U* on NO cell of the half strip.
+  - The min of the level-0/1 formulas plus Q(1/2):
+    - on P1's triangle: exact on 1652 of 17062 cells, below U* on 14466;
+    - on P0's strip: exact on 6130 of 30090 cells, below U* on 17403;
+    - the main offender is the Y0 formula, which extends into P1's region.
+  So the first thing wrong is not a missing piece or a wrong branch. It is the missing domain cut: Lemma 6's undercut
+  channels.
+* What discriminates candidates is admissibility (Lap <= 3) plus minimality, i.e. a least-action solve. A blind c(W)
+  test must contain one.
+
+**Blind corner fill (`corner_fill.py`, `fill.c`).** Let C_k be the region cut off from the top-left corner by the
+level-k ladder pieces P_k, Y_k (all their sub-patches). Fill C_k by least action, with boundary values taken only from
+the P_k / Y_k formulas on its outer layer, starting from the proved lower bound. No U* is used inside C_k.
+* W = 600, k = 0: C_0 has 95109 cells and holds 25 deeper sub-patches (P1-P3, Y1-Y2 and the Farey webs). The fill
+  equals U* on every cell.
+* W = 600, k = 1: 22525 cells, exact.
+* For k >= 2 the segmented P_k / Y_k do not close off the corner (too small or missing), so the region leaks.
+* By the locality lemma (L18 item 6) exactness is guaranteed once the barrier closes, so the test's content is that
+  P_k and Y_k do close it [cert].
+* W = 3001 (`results/corner_up_3001.jsonl`, start V):
+
+  | k | barrier closes? | corner region | fill |
+  |---|---|---|---|
+  | 0 | yes | 2.39M cells | exact, 310 deeper sub-patches |
+  | 1 | yes | 576k cells | exact, 122 sub-patches |
+  | 2 | no | | |
+  | 3 | yes | 41k cells | exact, 12 sub-patches |
+  | 4 | no | | |
+
+* Where the barrier leaks (`corner_leak.py`):
+  - k = 2, W = 600: the hole is exactly the P2-Y2 rung contact zone. It has 69 cells around the critical point
+    (117/2, 103/2), closes at radius 5, and none of its cells is in any patch. U* = min(F_P2, F_Y2) on only 9 of the 69
+    cells and is below it on 42.
+  - k = 2, W = 3001: the gap has 4107 cells and closes at radius 31. Ford-type Farey pieces sit next to it (for
+    example (10/9, 7/8, -8/3) and (5/4, 1, -5/2)), but 3272 gap cells are in no patch, and adding the nearby patches
+    does not close it.
+  - So a level determines everything below it exactly when its P_k and Y_k patches touch at the rung. That happens at
+    some levels and not at others (at 3001: yes for k = 0, 1, 3, no for k = 2, 4). The deepest closing level still
+    determines the whole corner below it.
+* Leak size against the level's scale (`leak_scale.py`, `results/leak_scale.jsonl`, k = 2):
+
+  | W | closing radius | P2 extent | Y2 extent | radius / P2 extent |
+  |---|---|---|---|---|
+  | 600 | 5 | 91 | 49 | 0.055 |
+  | 3001 | 31 | 465 | 376 | 0.067 |
+
+  The radius grows by 6.2x against 5.0x in W and 5.1x in the P2 extent. So the gap scales with the level, i.e. it is
+  proportional to W at fixed k [measured, two widths]. It is a continuum-scale interstice at the rung, filled by pieces
+  too small to be resolved at that level, not an O(1) lattice defect.
+* Upward (`up_fill.py`): fill everything above level 1, with the level-1 formulas as the only boundary data.
+  - The fill is exact, and it recovers c = 409 (W = 600) and c = 2045 (W = 3001).
+  - The region is 71.9% (600) and 72.2% (3001) of the quarter, i.e. Theta(W^2).
+  - Upward least action is correct but is not a reduction.
+* Reading: everything below a closing ladder level is determined by that level's formulas and patch geometry, by a
+  local least-action fill whose area shrinks geometrically with k. This runs DOWNWARD only. It does not produce c,
+  because the level-0 formula P0 = T(c + 1 - y) already contains c.
+
 ## 4. Answer to the first question, and what extra information is needed
 
 * **Is the minimal solution of the piece system the identity?** Yes exactly when Theorem 3's criterion holds; then the

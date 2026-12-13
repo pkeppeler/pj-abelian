@@ -1,0 +1,2 @@
+{"W": 600, "close_radius": 5, "P2": {"subpatches": 1, "cells": 2444, "sqrt_cells": 49.4, "extent": 91}, "Y2": {"subpatches": 1, "cells": 663, "sqrt_cells": 25.7, "extent": 49}, "radius_over_sqrtP2": 0.101}
+{"W": 3001, "close_radius": 31, "P2": {"subpatches": 3, "cells": 53716, "sqrt_cells": 231.8, "extent": 465}, "Y2": {"subpatches": 3, "cells": 39246, "sqrt_cells": 198.1, "extent": 376}, "radius_over_sqrtP2": 0.134}

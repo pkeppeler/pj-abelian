@@ -1,0 +1,66 @@
+built 4024 circles, 496s
+Omega built: 7912 base cases, 4272 points, 1440 circles, 508s
+  (P) checked 50 / 1440 circles, 508s
+  (P) checked 100 / 1440 circles, 508s
+  (P) checked 150 / 1440 circles, 508s
+  (P) checked 200 / 1440 circles, 508s
+  (P) checked 250 / 1440 circles, 508s
+  (P) checked 300 / 1440 circles, 508s
+  (P) checked 350 / 1440 circles, 508s
+  (P) checked 400 / 1440 circles, 509s
+  (P) checked 450 / 1440 circles, 509s
+  (P) checked 500 / 1440 circles, 509s
+  (P) checked 550 / 1440 circles, 509s
+  (P) checked 600 / 1440 circles, 509s
+  (P) checked 650 / 1440 circles, 509s
+  (P) checked 700 / 1440 circles, 509s
+  (P) checked 750 / 1440 circles, 509s
+  (P) checked 800 / 1440 circles, 509s
+  (P) checked 850 / 1440 circles, 509s
+  (P) checked 900 / 1440 circles, 509s
+  (P) checked 950 / 1440 circles, 509s
+  (P) checked 1000 / 1440 circles, 509s
+  (P) checked 1050 / 1440 circles, 509s
+  (P) checked 1100 / 1440 circles, 509s
+  (P) checked 1150 / 1440 circles, 509s
+  (P) checked 1200 / 1440 circles, 509s
+  (P) checked 1250 / 1440 circles, 509s
+  (P) checked 1300 / 1440 circles, 509s
+  (P) checked 1350 / 1440 circles, 509s
+  (P) checked 1400 / 1440 circles, 509s
+   (B') A Diamond: two-tile point along v(line, A): False, corner of A: False 752
+   (B') A Ford: two-tile point along v(line, A): True, corner of A: False 3640
+   (B) A Diamond: one-owner (pole, not a tip) 752
+   (B) A Ford: one-owner at x (not split; the tower continues) 536
+   (B) A Ford: split at x, same-sign 3104
+   (B) A generic: k unique, (x_A, k) in Omega(C_A) by definition 7912
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 8
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 16
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 16
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 16
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 16
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 32
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 32
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 56
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 64
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Ford V: split, same-sign 96
+   (B) Diamond one-owner continuation: Diamond V -> Ford V: split, same-sign 152
+   (B) Diamond one-owner continuation: Ford V: split, same-sign 248
+   (B) Ford one-owner continuation: Ford V: split, same-sign 536
+   (P) Diamond: one-owner 520
+   (P) Ford: split, same-sign 2376
+   (P) generic: in Omega(C_i), c_i <= K/4 1376
+   Diamond continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 8
+   Diamond continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 16
+   Diamond continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 32
+   Diamond continuation: Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 40
+   Diamond continuation: Diamond V -> Diamond V -> Ford V: split, same-sign 72
+   Diamond continuation: Diamond V -> Ford V: split, same-sign 128
+   Diamond continuation: Ford V: split, same-sign 224
+   Omega circles 1440
+   Omega points (distinct) 4272
+   base cases 7912
+   centre: A kind = Ford 536
+   centre: A not generic (Ford) 536
+   centre: Ford A, split at x, same-sign 536
+RESULT (P) PASS | K = 1500 | time 509s

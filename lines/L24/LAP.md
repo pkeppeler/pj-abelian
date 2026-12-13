@@ -965,48 +965,47 @@ new citation.
 **Statement (L26 DF.md sec. 5, as used in Proposition CJ-Lap).** Let (F, P, x) be an actual Ford corner configuration
 (L26 DF.md sec. 2, `cmp_cc.py`):
 - F is an actual Ford piece;
-- P is the actual piece occupying one of the eight S-adjacent placements of F's parents next to F, disjoint from F;
-- x is a vertex where F owns two squares and P owns one more.
+- P is the actual piece occupying one of the eight S-adjacent placements h of F's parents next to F, disjoint from F;
+- x is a vertex where F owns two squares and P owns one more;
+- **x is a 9.6D-failure vertex of h**: for the diagonal pair (F-square, h-square) at x, no subtile of F owning the
+  F-square has an L*, R or S relation to h. This is `cmp_cc.py`'s clause, and DF-N step 1 needs it.
+
+  The clause is essential (R15 SS-1). Without it the claim is false: plain placements are occupied by actual pieces
+  too (25,760 to c = 150, `cmp_cc_150.log`). At their plain-side vertices F owns two squares and P one more.
 
 Let E' be the sub-block of F owning the square at x edge-adjacent to P's square. Then **P L* E'**: same circle,
 lam = (D(E') - D(P))/2 ∈ Λ_{C_{E'}}, and slope difference = A_{C_{E'}} lam. Hence G_{E'} = G_P by LAP Lemma 0 (they
 share x).
 
-**Proof (assembly).**
-1. *c(F) > 4: [proved, cited].*
-   - R14 sec. 12 (7d05b94): (P, E') is an edge-contact Lemma 9.6 pair at a Ford piece.
-   - All 36 Ford c > 4 patterns, for both line slots, are R14 sec. 10 sympy identities. The four at the same-sign
-     ends E2/E4 are L via the line (`analysis/referee_14/r14_ef.py`, part (A)). These are L21's pairs (JC.md 2.16):
-     (R11, T1-), (R20, T2-), (R22, T2+), (R13, T1+).
-   - With a line in slot 3, the engine is L23's M17 setting. It was validated pair by pair on all 448 slot-3 Ford
-     circles to c = 1500 (`annals_96ford.py` RMAP/SMAP, L23 REPORT 10.13). R14 confirmed it symbolically
-     (`r14_96.py`, 18/18); Lemma 5.1 (a)-(c) are definitional when one circle is a line.
-   - Labels are checked geometrically (R14): at all 94 Ford circles to c = 300 with the line in slot 3, the outside
-     squares at E2/E4 are owned by exactly R11, R20, R13, R22.
-2. *c(F) = 4: [cert, finite].*
-   - (LE) is a statement about F's own placements (E' a subtile of F, P an S-adjacent placement of F), so it does
-     not depend on C0.
-   - For c = 4 there are finitely many orientation classes. `lecheck.py 150` (log `lecheck_150.log`) checks every
-     c(F) = 4 configuration that occurs: 44,576, all one line step.
-3. Every orientation is reached by ρ and the shifts (LAP 8.5, transfer step 1). L* pairs map to L* pairs. ∎
+**Proof of record: `lesym.py`** (log `lesym.log`). It is symbolic in (p1, q1, p2, q2) with q_i >= 1, both orders of
+q1, q2, so c = 4 (q1 = q2 = 1) is included. By (SS) (sec. 9.1), x is a same-sign seam end, (q1, 0) or (q2, q), in
+Annals' sec. 4 / Prop. 5.4 frame.
+1. *Inputs [cited].* Prop. 5.4 with the a30 erratum; Lemma 5.1 (a), (b); the flips between C0 and its two Ford
+   parents; Def. 9.3 via L23 9.6. No line flip and no engine are used.
+2. *Owners (S2), symbolic for all q.* Each outside square at a same-sign end reduces mod iΛ into exactly one block of
+   one right-lattice translate. iΛ contains (q, 0) and (-q1, q), with determinant q^2, so the right translates tile
+   Z^2. Hence the owner is R13, R22, R20 or R11 (equal, centroid and slope, to the S-placements H12, H21, H10, H23).
+   R15 re-verified both facts in z3: the partners equal the S-placements, and the owners are unique (`r15_le.py`).
+3. *The step (S3).* cent(E') - cent(P) = ±q_i i = ±v(line, C_i), and
+   slope(E') - slope(P) = A_{C_i}(cent(E') - cent(P)) = ±p_i. This is one left-lattice step of C_i along the line.
+4. *Mutants.* The opposite-inside pairing fails 4/4; the printed a30 = -p i is inconsistent; the wrong flip fails 4/4.
+5. *Transfer.* Every orientation is reached by ρ and the shifts (LAP 8.5, transfer step 1), and L* pairs map to L*
+   pairs. ∎
 
-**Independent check (L24; not needed for the proof above).**
-- `lesym.py` (log `lesym.log`) proves the same four L steps symbolically in Annals' Prop. 5.4 frame, for all
-  (p1, q1, p2, q2) with q_i >= 1. This includes q = 2, i.e. c = 4.
-  - Inputs: Prop. 5.4 with the a30 erratum, Lemma 5.1 (a), (b), the flips between C0 and its Ford parents, and Def.
-    9.3 via L23 9.6. It uses no line flip and not the engine.
-  - Each outside square at the same-sign ends (q1, 0), (q2, q) reduces mod iΛ into one block, so its owner is
-    R13, R22, R20, R11.
-  - cent(E') - cent(P) = ±q_i i = ±v(line, C_i), and slope(E') - slope(P) = A_{C_i}(cent(E') - cent(P)) = ±p_i.
-  - Mutants: the opposite-inside pairing fails 4/4; the printed a30 = -p i is inconsistent; the wrong flip fails 4/4.
-- `lecheck.py 150` (log `lecheck_150.log`): all 58,464 configurations of L26's count. P and E' have the same circle,
-  and lam = ±v(line, C) with matching slope: ONE step along F's own line parent, never more. c <= 300
-  (`lecheck_300.log`): 1,275,456 configurations, all one line step (990,864 with c(F) = 4).
+So (LE) is [proved] for every Ford F, **c = 4 included** (R15 LE-2), given (SS) and the cited inputs.
+
+**Cross-checks (not part of the proof).**
+- R14 sec. 12 (7d05b94) and sec. 10: the same four pairs are sympy identities, and they are L via the line
+  (`r14_ef.py` (A)). R14's owner identification (B) is [cert], to c = 300 and line slot 3 only.
+- L23's engine with a line in slot 3: validated pair by pair on 448 circles (REPORT 10.13), and `r14_96.py` 18/18.
+- `lecheck.py`: 58,464 configurations to c = 150 and 1,275,456 to c = 300 (990,864 with c(F) = 4), all one line step.
+- R15's census on R14's engine: 3,592 failures to c = 1500, all one line step (3,296 strict L, 296 L* with a unit
+  C_i).
 
 **Consequence.** CJ-Lap (L26 DF.md sec. 5) holds given FD-SG, Lemma 0, (LE), and (SS) below. (SS) is needed because at
 an opposite-sign end ε = 0 and Lap g = 1.
 
-### 9.1 (SS): every Ford corner configuration is at a same-sign seam end [proved for c > 4; c = 4 finite cert]
+### 9.1 (SS): every Ford corner configuration is at a same-sign seam end [proved for c > 4; c = 4 by exhaustion]
 
 **Why it is needed.** R14's FIX. CJ-Lap uses FD-SG's same-sign value (ε = 1) at x. At an opposite-sign end ε = 0 and
 Lap g = 1, so CJ-Lap and DF-N both need (SS). L21's (SO) step 3 ("E2/E4 rather than E1/E3") is the same fact.
@@ -1047,9 +1046,24 @@ Lemma 5.1 (a), (b), and Def. 9.3 blocks via L23 9.6. c > 4 means q1 ≠ q2.
   - With the two same-sign ends allowed, 8 unrelated configurations are realised. These are the real failures.
   - Deleting any one of the 20 table entries makes step B satisfiable, so every entry is used.
 
-*c = 4 (q1 = q2 = 1) [cert, finite].* The statement is intrinsic to F, and there are finitely many c = 4 Ford
-orientations. `sscheck.py 1500` (log `sscheck_1500.log`) gives, for c = 4: failures 8, all at same-sign ends; at the
-opposite-sign ends 8, all related (L*).
+*c = 4 (q1 = q2 = 1) [proved by exhaustion] (R15 SS-3).*
+- Neither Ford parent is a parent of the other here, so the L(other) row is empty and c = 4 is a separate case.
+- Up to the vertical shift (centre ↦ centre + 2i; in curvature coordinates (c, w) ↦ (c, w + 2ci)) [cited: Annals sec. 5.3; LAP 8.5 step 1], the construction has exactly two
+  c = 4 Ford circles, (4, 7 + 4i) and (4, 1 + 4i), one per line slot.
+- The statement is intrinsic to F, so checking these two circles is exhaustive, not a sample.
+- `sscheck.py 1500` (log `sscheck_1500.log`) covers both: 8 failures, all at same-sign ends; 8 opposite-sign pairs,
+  all related (L*). R15's independent census on R14's engine gives the same counts.
+
+*Transfer to the sec. 9-10 orientations (R15 SS-2).* The proof is in the sec. 4 frame: Ford circles tangent to
+Re z = 0, Farey labelling. Every Ford circle of the construction is ρ and shifts applied to such a circle (LAP 8.5,
+transfer step 1). These maps carry each of the following to its counterpart:
+- the S-placements;
+- the Def. 9.3 blocks;
+- the ± labels (LAP 8.5 step 3);
+- 9.6D failures. L*, R and S are defined from (v, a) data, which transform covariantly. Under a shift, A_C changes by
+  a constant symmetric M and every slope by M·cent, so "dS = A λ" and the S slope offsets are preserved.
+
+[cert] backing: `sscheck.py 1500` and R15's census cover both lines and both slots.
 
 *Census, all orientations of the sec. 9-10 construction* (`sscheck.py 1500`). For c > 4:
 - plain side: 129,408 pairs related by L, and 40,768 by S;
@@ -1059,7 +1073,7 @@ opposite-sign ends 8, all related (L*).
 L26's count of actual corner configurations (58,464 to c = 150, all same-sign) is consistent with this.
 
 **Consequence.** CJ-Lap is proved, given FD-SG, Lemma 0, (LE) and (SS). These are all proved, except the cited Annals
-inputs and the c = 4 finite certificates.
+inputs; c = 4 is covered by exhaustion (9.1) and, for (LE), by lesym's symbolic proof.
 
 ### 9.2 (DS): a Diamond tile's seam meets its boundary only at triple points of its world [proved, all k >= 2]
 
@@ -1070,7 +1084,9 @@ T_k where:
   is excluded, as in L21's `gs_check.py`).
 
 Then x is a triple point of T_k's world T_k + L_k: the two outside squares lie in two different translates. With
-L21's (W2) [cert], this excludes Diamond splits on A's tower.
+L21's (W2), this excludes Diamond splits on A's tower (JC 2.20). R15: the exclusion as a whole is [proved given (W2)].
+(W2) at generic levels is now proved by L27 (a749e2b), given L25's Lemma S, UPRIME (G) and PA; it stays [cert]
+otherwise. LAP 10.4's route through (P) and Lemma 10.4 avoids (W2) below level 0.
 
 *Proof* (`dsz3.py`, log `dsz3.log`; z3, linear integer arithmetic, symbolic k).
 - *Setup.* Sec. 4 frame, with the pieces of LAP 8.5 / `diamondz3.py`: D_lo, D_hi and the four unit squares. They
@@ -1081,7 +1097,11 @@ L21's (W2) [cert], this excludes Diamond splits on A's tower.
   - D1: an outside square at such an x lies in none of the six neighbour translates;
   - D2: the two outside squares lie in a common neighbour translate;
   - D3: an outside square lies in two of the neighbour translates.
-- So exactly three world tiles meet at x. ∎
+- *Exhaustive case split (R15 DS-1).* T_k never owns exactly two DIAGONAL squares at a vertex (no pinch points):
+  z3 unsat for both diagonals, all k >= 2. This is now asserted in `dsz3.py` (D0), as R15 proved independently. So
+  the two inside squares are edge-adjacent, and the four orientations above are all the cases.
+- So exactly three world tiles meet at x. This uses D1, D2 and the tiling T_k + L_k (Lemma 4.5 [cited]), which rules
+  out non-neighbour translates. Given the tiling, D3 is redundant (R15 DS-2). ∎
 - *Where the seam ends are.* Only two orientations are realisable: the tips (±k, k), each between two unit pieces.
   This agrees with FD-SG's Diamond case (LAP 8.5).
 - *Non-vacuity.*
@@ -1127,7 +1147,8 @@ or F - v(line, F) (x is a two-tile point of F's world, along its line).
 
    Non-vacuity: the line translate never serves an opposite-sign end. ∎
 
-**Theorem 10.2 [proved, given (W2)]. Y_m is not a Diamond piece.**
+**Theorem 10.2 [proved, given (W2); (W2) at generic levels: L27 a749e2b, given L25 Lemma S / UPRIME (G) / PA]. Y_m is
+not a Diamond piece.**
 - (W2) [cert, L21 JC.md 2.20; `nfs.py` TT below]: x is a two-tile point of the world of every Y_l, l <= m.
 - A Diamond split at x would be a seam end on ∂Y_m, hence a triple point (DS, sec. 9.2): a contradiction.
 
@@ -1270,6 +1291,434 @@ Then (FS) holds, hence (N1) (Theorem 10.1). (W2) is not used below level 0.
 
 So, given (P) and (B), the open combinatorial content for (N1) is (P) itself plus the base (B). (B) is local to T0's
 junctions and centre.
+
+## 12. Envelope offsets on the exact grid (L31 shift table): the mechanism, and where a closed form stops
+
+**Task (orchestrator, from L31 `shift_table.md`, 3c52747).** Derive shift = o - min p, per patch family, from the
+LPS odometer of the corresponding circle. Here:
+- L29's records give U = quadratic + β·(X, Y) + γ + p, with p periodic and of mean 0;
+- E = U - p + o is the envelope;
+- o is chosen so that touching versions have exactly zero saddle of E_i - E_j (R2').
+
+**12.1 The families are LPS circles, and p is the LPS periodic part [cert].**
+- The trace of the v-Hessian is 1/c. The family's circle (c, z), with z = c·(a - b, 2U_XY), is a circle of the band
+  packing. I matched every tabulated family to a quadruple of L23's enumeration (`shiftcircles.py`, log `shiftcircles_4800.log`).
+- The Ford circles (c = q^2) have shift 0. Traces 1/12, 1/24, 1/40 are the Diamond circles k = 2, 3, 4.
+- `diamondp.py` (log `diamondp_4800.log`) computes the periodic part of Lemma 4.5's g_k directly and compares
+  multisets: all 29 (k = 2), 17 (k = 3) and 7 (k = 4) W = 4800 records with that curvature have exactly the LPS
+  multiset. min p = -47/144, -125/288 and -17/32 come out of the closed form.
+
+**12.2 The contact mechanism [cert, `offsetmech.py`, log `offsetmech_4800.log`].** Take a contact of a family record
+r with an exact quadratic record j, with saddle value s and saddle point x_c, where D = the difference of quadratic
+plus affine parts. Then some touching lattice point x* (U_r(x*) = U_j(x*)) is a **minimiser of p**, and
+
+    shift = D(x*) - s = ½ (x* - x_c)^T H_D (x* - x_c).
+
+- This holds at 294/294 contacts in all regular families (traces 1/q^2 and 1/12 ... 1/88).
+- The only misses are the 5 contacts of the odd families (trace 1/49, and the two trace-0 families). Their tabulated
+  "shifts" 17/8, 1, 13/11 are therefore probably not contacts at all: no touching point is a p-minimiser.
+- Number of p-minimisers per period (nmin):
+  - Ford q: nmin = q, i.e. the q minimisers lie on one lattice line;
+  - generic and Diamond families: nmin = 2 (4 for the c = 72 family).
+- Reading: for Ford, the saddle sits on the line of minimisers (δ = x* - x_c = 0), so shift = 0. For the other
+  families the saddle sits at a half-lattice point between two minimiser classes, and the shift is the quadratic
+  excess of D at the nearest minimiser.
+
+**12.3 Diamond closed form [conjecture; fits all 3 Diamond rows].**
+
+    shift(D_k) = (k - 1) / (8 (k + 1)) = c_{k-1} / (8 c_k),
+
+which gives 1/24, 1/16 and 3/40 for k = 2, 3, 4 (c = 12, 24, 40). Predictions: k = 5 (c = 60) 1/12, and k = 6
+(c = 84) 5/56.
+
+**Out-of-sample test (`shiftoos.py`, logs `shiftoos_4800_k5.log`, `shiftoos_4800_k6.log`).**
+- k = 5: **confirmed.** At W = 4800, the two records whose periodic part is exactly the LPS Diamond k = 5 part
+  (min p = -449/720) have contacts with exact (ladder) pieces, and the touching point is a p-minimiser.
+  -s - min p = 1/12 at every such contact (2 + 2).
+- Why they are missing from L31's table: s = 389/720 ≈ 0.54 lies just outside L31's window (-3/2, 1/2). Recommend
+  widening the window to (-3/2, 1).
+- k = 6: untested. No W = 4800 (or 3001) record has the Diamond k = 6 periodic part; the five c = 84 records are a
+  different circle. It needs a larger W, e.g. L29's 7801 patch data if the k = 6 family appears there.
+
+**12.4 What does NOT give a closed form [cert, negative].**
+- *Parent curvatures alone.* With (c1, c2, c3) the parents' curvatures, shift·c is: (1,1,d) → d/8, but (1,4,9) → 1,
+  (1,4,12) → 2, (1,4,28) → 3, (1,4,33) → 9/2, (1,9,16) → 2, (1,9,28) → 7/2, (1,12,24) → 6, (1,12,33) → 7. There is
+  no common formula.
+- *An intrinsic minimiser half-difference.* The smallest |½ δ^T H_v δ| over δ = (m2 - m1 + λ)/2 matches only 3 of 11
+  rows (c = 4, 12, 88).
+- The partner's Hessian H_j enters through H_D = H_r - H_j. The shift is nevertheless constant across partners, so
+  the missing law is **which half-lattice point the saddle occupies relative to the minimiser pair**, as a function
+  of the circle and its contact partners.
+
+**12.5 The shift law: smallest non-negative excess [cert, 292/294, `shiftlaw.py`, log `shiftlaw_4800.log`].**
+At a contact with saddle point x_c and difference Hessian H_D:
+
+    shift = min { ½ (m - x_c)^T H_D (m - x_c) >= 0 : m a minimiser of p near x_c }.
+
+- This holds at 292 of the 294 regular contacts at W = 4800. The two exceptions are one each at traces 1/12 and 1/16.
+- The rule uses only the saddle's position and the two Hessians, not s. So it predicts s, and hence γ:
+  s = -(min p + shift).
+- Reading: across the touching point the lattice difference U_r - U_j vanishes at the p-minimiser of least
+  non-negative excess. So at the p-minimisers where the quadratic part is non-negative, U_r - U_j is >= 0 with
+  equality there: one-sided touching on the positive cone of D.
+- Saddle points mod 1 (the orchestrator's parity candidate): (0,0) 71, (0,½) 101, (½,0) 122. Parity alone does not
+  fix the shift. The excess rule above makes it redundant.
+- Open: an intrinsic formula, from the circle alone, for which minimiser the excess picks. The Diamond formula 12.3
+  is the case where it can be read off.
+
+**Status.**
+- [cert]: the mechanism (12.2), the excess law (12.5), and the identification of p with LPS periodic parts (12.1).
+- [cert, out of sample]: the Diamond formula at k = 5.
+- [conjecture]: the Diamond formula (12.3).
+- Open: the general closed form.
+- Proving 12.2 requires the zero-saddle law (R2') itself, which L31 lists as unproved.
+
+## 13. The local laws (R1'), (R2') for Ford pieces: what is proved
+
+Setting: L29's record conventions (LAP 12). A Ford family is one with v-trace 1/q^2. Its periodic part is the LPS
+Ford periodic part (12.1), and by FD-ID the record is g_pq transported by a grid symmetry plus an integer affine
+function. The side-wall records all have U_XX = 2 (v_XX = 0) and U_YY = 1/q^2. The wall column X = 0 corresponds to a
+line parallel to the x1-axis of Annals' sec. 4 frame.
+
+**Lemma A (Ford dominance) [proved].** g_pq(x) >= p x1 x2 / q on [0,q]^2, with equality on x1 ∈ {0, q}.
+*Proof.* Induction on q over Lemma 4.1's layout.
+- Base q = 1: g = x1(x1-1)/2 + p x1 x2 on {0,1}^2.
+- Boundary layers: g = ⌈p x1 x2 / q⌉.
+- E1 = [0,q1]^2: g_{p1q1} >= p1 x1 x2 / q1 >= p x1 x2 / q, since p1/q1 > p/q (p1 q - p q1 = 1).
+- E3: g_{p2q2}(x - (q1,0)) + p1 x2 >= x2 [p2 (x1 - q1)/q2 + p1]. The bracket minus p x1/q is linear in x1, equal to
+  1/q at x1 = q1 and to 0 at x1 = q. E4 is symmetric.
+- E2: g_{p1q1}(x - (q2,q2)) + p2(x1 + x2) - p2 q2 + 1 - p x1 x2/q is >= a bilinear function. Its corner values on
+  [q2,q]^2 are q1/q, 0, 0, 0, so it is >= 0.
+
+The identities are checked in sympy (`fordwall.py` part 1). [cert] on Lemma 4.1's implementation for all 490 Ford
+circles with q <= 40 (part 2). ∎
+
+**Corollary B (Ford minimisers) [proved].**
+- The periodic part is ψ = g - Q - l·x with Q = x1^2/(2q^2) + p x1 x2/q and l = (-1/(2q), 0). l is forced by the
+  rules (0,-q) and (q,q1) of Lemma 4.1, using p1 q - p q1 = 1.
+- So ψ = [g - p x1 x2/q] + x1(q - x1)/(2q^2), which is >= 0, with equality exactly on x1 ∈ {0, q}.
+- Hence min p is attained exactly on the lines x1 ∈ qZ (mod Λ): nmin = q, and the minimisers on any line parallel to
+  the x1-axis are spaced exactly q apart. This explains LAP 12.2's nmin = q.
+
+**Theorem 13.1 ((R1') for Ford and ladder wall pieces = wall touching) [proved, given FD-ID and integrality of the
+formula].** For a Ford (or q = 1) side-wall record with wall-column function F(0, Y) (integer-valued) and envelope
+E(0, Y) = F(0, Y) - p(0, Y) + min p:
+
+    min over Z of F(0, ·)  -  min over R of E(0, ·)  =  1/8,   for every value of beta_Y.
+
+So (R1') ⟺ min_Z F(0, ·) = 0: the piece's formula touches the zero boundary on the wall column.
+*Proof.*
+- On the minimiser coset Y = t0 + q n (Corollary B), F = E with leading coefficient (1/(2q^2)) q^2 = 1/2. It is
+  integer-valued, so it has the form T(n + m) + k (the linear coefficient is ≡ 1/2 mod 1). Its integer minimum is k,
+  and its real minimum, which equals min_R E, is k - 1/8.
+- Off the coset, F > E >= k - 1/8, and F is an integer, so F >= k. ∎
+
+[cert] `fordwall.py` part 3: 90 side-wall records × 7 shifts of beta_Y, all exactly 1/8.
+
+**Theorem 13.2 ((R2') for Ford-ladder contacts, line form) [proved: line ⟹ zero saddle].** Let a Ford record r
+(o = min p) and an exact quadratic record j (p = 0) agree along a full lattice line ℓ, i.e. U_r = U_j on ℓ ∩ Z^2.
+Suppose ℓ is a minimiser line of p_r (Corollary B) and D = (quadratic+affine)_r - (quadratic+affine)_j is
+nondegenerate. Then the saddle value of E_r - E_j is 0.
+*Proof.*
+- On ℓ, D = -min p is constant. So ℓ's direction d is D-null, and ∇D(x0)·d = 0.
+- In 2D, the H_D-orthogonal complement of a null vector of an indefinite nondegenerate form is span(d). So ℓ passes
+  through the critical point x_c, and D(x_c) = -min p.
+- The saddle of E_r - E_j = D + min p is therefore 0. ∎
+
+[cert] `fordline.py` (log `fordline_4800.log`): every one of the 142 Ford-ladder zero-saddle contacts at W = 4800
+(q = 2..7) has such a line through a touching point. The agreement was checked at 13 consecutive points, in a D-null
+direction with p ≡ min p along it.
+
+**13.4 Diamond analogue of Corollary B [machine-proved, `diamondmin.py`, log `diamondmin.log`].**
+- ψ = g_k - Q_k - l·x with l = (0, -1/2). This is L_k-periodic identically in (x, k), checked in sympy against all
+  three Lemma 4.5 rules.
+- min ψ = -k/(4(k+1)), attained in T_k exactly at (±1, 0), (±1, 2k) and (±k, k). z3 proves both the bound and the
+  equality set, for all k >= 2, in four sign/parity cases; equality is realised in each case.
+- Modulo L_k these are two classes, [(1, 0)] and [(-1, 0)], so nmin = 2.
+- Diamond (R1'): **vacuous in the data.** No Diamond record lies within 30 cells of either wall at W = 4800.
+  - Side-wall records need v_XX = 0, i.e. a rational null direction of A_C. For A_k this means 2k(k+1) is a square,
+    a Pell equation whose solutions are k = 1 (the Ford c = 4) and then k = 8 (c = 144).
+  - So a Diamond wall piece, if one exists, is c = 144 or larger. Its 1/8-constant is not determined here.
+
+**13.5 The global step for (R1'): where it stands.**
+- *Local identity [proved, elementary].* Suppose U* = F at a wall-adjacent cell (1, Y) and its three non-wall
+  neighbours. Since U*(0, Y) = 0,
+
+      F(0, Y) = Lap F(1, Y) - Lap U*(1, Y).
+
+  So "F touches the wall" ⟺ at some owned wall-adjacent cell, Lap U* equals the pattern Laplacian of F there: no
+  boundary deficit.
+- *Data [cert, `walldeficit.py`, log `walldeficit_4800.log`].* All 91 side-wall records owning column-1 cells have
+  F(0, Y) ∈ {0, 1} on those rows, and all of them attain 0. So the deficit is 0 or 1, and 0 occurs.
+- *Minimality argument (asked).* Suppose F(0, Y) >= 1 on every owned wall-adjacent row of a record. Lowering U* by
+  1 on a region R raises Lap by the number of R's outside neighbours at R's inner boundary cells, and lowers it
+  outside. At the wall-adjacent cells the deficit F(0, Y) >= 1 gives exactly one unit of slack. So the natural R is
+  the record's owned strip between two consecutive minimiser rows of the wall column (q apart, Corollary B).
+- *The obstruction [heuristic; not checked].* Along R's other three sides, Lap U* would need slack too.
+  - On a Ford piece the maximal Laplacian value is attained on the web (LPS Lemma 4.2: Lap g = 1, the maximum, on
+    the tile boundaries).
+  - The web crosses any strip of width q, so lowering a strip pushes the web cells on R's inner boundary over the
+    bound.
+  - So R must follow the web: a union of whole period tiles adjacent to the wall.
+  - I have NOT checked the translation between the LPS convention (Lap g <= 1) and U*'s (L29: Lap <= 3), nor
+    whether such an R stays >= L29's lower bound u_R. That is the open step.
+
+  The argument therefore needs R to follow the web of the Ford pattern: R = a union of whole period tiles adjacent to
+  the wall. Then the inner-boundary cells are interior tile cells, where Lap F ∈ {0, 1, 2} (Lemma 4.2), and lowering
+  is admissible there. Whether such an R stays >= L29's proved lower bound u_R is not decided here. That is the open
+  step.
+
+**13.6 The two flagged points, settled, and the minimality argument in its correct form.**
+L29's conventions (PIECES.md sec. 1): Lap U(p) = (sum of the 4 neighbours) - 4U(p), with sink = 0. U* is the least
+integer function with Lap U <= 3.
+
+- **(a) Translation [proved, given the record structure].** Every record's U-Hessian equals its v-Hessian plus
+  diag(2, 0) (L31's vH = (a - 2, b, c)). So F = X^2 + V, where V is the LPS odometer g_C transported by a grid
+  symmetry plus an integer linear part (FD-ID/12.1). Lap X^2 = 2, and the Laplacian commutes with grid symmetries and
+  kills linear parts. So
+
+      Lap F = 2 + Lap g_C <= 3,
+
+  by Annals' Lap g_C <= 1. Every version is an admissible pattern on Z^2.
+- **(b) The lower bound u_R plays no role [proved].** L29 Lemma 2: every admissible function is >= U*. A lowered
+  function therefore never needs a separate check against u_R. If it is admissible, it contradicts minimality
+  outright.
+- **Refined undercut lemma [proved, same proof as L29 Lemma 6].** Let F be an integer function with Lap F <= 3 on Z^2.
+  Every 4-connected component C of {p in grid : F(p) < U*(p)} contains a cell adjacent to a sink cell s with
+  F(s) < 0.
+  *Proof.* Otherwise f = F on C, U* elsewhere, satisfies Lap f <= 3:
+  - on C, its neighbours outside C carry U* <= F, and the sink neighbours carry 0 <= F;
+  - off C, its neighbours in C carry F < U*.
+
+  Also f < U* on C, which contradicts minimality. ∎
+- **Theorem 13.3 (wall touching, reduced to a channel condition) [proved].** Let F be a side-wall record owning at
+  least one cell (U* = F there). Suppose min over the wall column of F(0, ·) >= 1. Apply the lemma to F - 1. The
+  component of {F - 1 < U*} containing the record's owned cells, where F - 1 = U* - 1, must reach a sink cell s with
+  F(s) <= 0, and s is not on the wall column X = 0.
+
+  So (R1') holds for that record unless an undercut channel {F < U* + 1} runs from the record to ANOTHER part of the
+  sink (the top wall Y = 0, or the far sides of the full grid) where F <= 0.
+- **Where this leaves (R1').** By Theorem 13.1, (R1') ⟺ wall touching. By Theorem 13.3, wall touching ⟸ "no undercut
+  channel from the record to another sink side". That is a connectivity statement about U* versus one explicit
+  function. It is not proved here. It would follow, for example, from F > U* + 1 on a curve separating the record
+  from the other sink sides. The strip-lowering heuristic of 13.5 is superseded: lowering by min(U*, F - 1) needs no
+  region choice and no web analysis.
+- **Item 2 (deficit at the wall) and Ford-Ford contacts:** not done in this pass.
+
+**13.7 The channel condition is FALSE as stated [cert, `wallchannel.py`, log `wallchannel_4800.log`].**
+- Method: full 7200 × 4800 grid at W = 4800, with U* from L1's verified identity (L29 `common29.load_identity`, exact).
+  For each of the 91 wall records I took the component of {F < U* + 1} through the record's owned cells.
+- 85 of 91 components reach another side of the sink at a sink cell with F <= 0:
+  - right and bottom sides: 18;
+  - all four sides: 50;
+  - right side only: 1;
+  - top side: 16.
+
+  Examples: record 0, A = (2, 1, 0), a ladder piece; record 4, A = (2, 1/4, -1/2), Ford q = 2.
+- In only 6 records does the component stay at the record's own wall. For those, Theorem 13.3 proves wall touching at
+  this width.
+- Reason: F is a global quadratic, and away from its domain it falls below U* + 1 on large connected regions. So
+  {F < U* + 1} is not local, and Theorem 13.3's reduction is too weak as a global statement.
+- **What would be needed.** A domain-restricted version: lower only inside a set B containing the record, with
+  F - 1 >= U* on B's boundary off the wall. The minimal such B is exactly the component above, so for 85/91 records
+  no B works with F alone.
+
+  A proof must use several pieces at once (lower the record and adjust its neighbours), or the domain structure of
+  L29's system. In L29, k_v = max over D_v of (U* - F_v) makes F_v touch U* inside its domain. That is a different
+  touching from touching the sink.
+- Status: (R1') ⟺ wall touching (Thm 13.1, proved). Wall touching: [cert] (13.5, 91/91). A proof is open, and the
+  single-function minimality route is refuted by the data above.
+
+**13.8 Is wall touching the minimality of k_v in L29's system? No [cert, `wallpin.py`, log `wallpin_4800.log`].**
+- In L29's system with D_v = the record's owned cells, k_v = max over D_v of (U* - F_v) holds automatically: records
+  are normalised so that F = U* on owned cells. So "k_v minimal" by itself carries no wall information.
+- The informative test: lower record v alone by 1 (G' = U* - 1 on A = D_v). Then Lap G'(p) = e(p) + out_A(p) on A,
+  where out_A counts neighbours outside A, the sink included. G' fails admissibility exactly where e + out_A >= 4.
+- At W = 4800, for all 91 wall records, G' is inadmissible **even if the wall's contribution is removed** (sink
+  neighbours counted as lowered): 91/91. In 90 of them there are failures off the wall column.
+- So each wall record's constant is pinned by its domain boundary (its contacts with neighbouring pieces), not by
+  the wall. Wall touching is an independent fact. It is not equivalent to per-piece constant minimality, and it does
+  not follow from minimality of that one constant.
+- Consequence for a proof: wall touching has to come from the joint structure. For example, the ladder chain's
+  zero-saddle contacts (R2') together with the position of the chain's end at the wall, i.e. contact laws plus wall
+  geometry, rather than from least action on one piece. Open.
+
+**13.9 Wall touching along the contact chain: the level-indexed implication (`wallchain.py`, log `wallchain_4800.log`).**
+
+**Lemma 13.5 (contact = wall intersection) [proved, sympy].** Let i, j be wall records (U_XX = 2 for both). Then
+D = E_i - E_j has no X^2 term, so D = B X (Y - Y_c) + d(Y), with B = (U_XY)_i - (U_XY)_j,
+Y_c = -(β_x,i - β_x,j)/B, and d(Y) = D(0, Y) = E_i(0, Y) - E_j(0, Y). The saddle value of D is d(Y_c). Hence:
+
+    zero saddle (R2') of i, j  ⟺  the wall parabolas E_i(0, ·) and E_j(0, ·) meet at the cross row Y = Y_c.
+
+**Implication (level-indexed, named hypotheses).** For consecutive wall records i = level k and j = level k+1 of a
+contact chain:
+- (T_k) i touches the wall: min E_i(0, ·) = -1/8 (⟺ min_Z F_i(0, ·) = 0, Thm 13.1);
+- (Z_k) i and j have a zero envelope saddle;
+- (M_k) the cross row Y_c is a meeting point of two parabolas with the two leading coefficients and BOTH minima
+  -1/8. For equal leading coefficients (ladder-ladder, or within a Ford family) this says Y_c is the midpoint of the
+  two wall vertices.
+
+Then (T_k) + (Z_k) + (M_k) ⟹ (T_{k+1}). Conversely, (T_k) + (T_{k+1}) + (Z_k) ⟹ (M_k). [proved: Lemma 13.5 plus
+elementary parabola geometry.]
+- The base is (T_0) for the bottom ladder piece P_0. Its tangent cell is (-(W+1), -(c+1), T(c+1)), so (T_0) is
+  L31's R1 identity at q = 1.
+
+**Data at W = 4800.**
+- 224 zero-saddle pairs among the 91 wall records. In every pair both records touch. All 42 equal-leading-coefficient
+  pairs satisfy the midpoint form of (M_k).
+- The zero-saddle graph on wall records has one component of 89 records plus 2 isolated ladder records. Every
+  component contains a q = 1 record.
+
+**What this does and does not prove (corrected after L31 34fc1b6, RECURSION 2.4b, `selfpin.py`).**
+- Lemma 13.5 and the implication stand (proved). L31 confirms the identification on 2647/2647 level pairs. With both
+  records touching, a chain zero saddle ⟺ b = b1 + (a + a1 + 1)/2 (Y side) and A = A1 + (B + B1 - 1)/2 (P side). Its
+  cross point is the midpoint of the two wall contacts, i.e. (M_k).
+- **(M_k) is automatic in the integer cell model** given (T_k), (T_{k+1}) and (Z_k). Lemma 13.5's converse direction
+  says exactly this, so (M_k) carries no extra information there.
+- **REFUTED (L31 selfpin): my earlier claim that "wall touching at level k+1 pins L31's free abscissa a_k".** At
+  W = 1000, k = 4, 489 integer level pairs satisfy every wall touch and every contact. The free datum per level is the
+  wall-contact abscissa itself (a for Y, B for P). For k >= 3 the rung degenerates on the mirror line B = a + 1.
+- So wall touching does not pin c. What pins c is global minimality (L31 axisfill; sec. 13.11's pinning closure
+  measures that object from the U* side).
+- Wall touching still has to be proved, for the (C) chain of the Laplacian re-proof: (T_k) for all k, with base
+  (T_0) = R1 (P_0's tangent cell) and the step (T_k) + (Z_k) + (M_k) ⟹ (T_{k+1}). Since (M_k) is not given
+  independently, the step needs (T_{k+1}) from another source. This is open.
+
+**13.10 Joint least action does not isolate the wall either [cert, `wallpin2.py`, log `wallpin2_4800.log`].** Lower
+U* by 1 on the union A of the owned cells of a set of wall records, and test admissibility as in 13.8, with and without
+the side wall's contribution.
+- (a) Every one of the 224 zero-saddle pairs (k, k+1): inadmissible even with the side wall discounted, 224/224.
+- (b) The whole 89-record contact component: still inadmissible with both the side and top walls discounted
+  (9,323 failing cells).
+- (c) All 91 wall records: the same (9,349 cells).
+- (d) All 563 records' owned cells: the same (39,182 cells). The failures sit where A borders unowned cells: the
+  residue bands, creases and small pieces that L29's segmentation leaves to free cells.
+- Conclusion: no union of record domains is pinned by the wall alone. The joint least-action route to (M_k) fails as
+  posed. Lowering is always blocked first at the boundary with the free (residue/crease) cells between pieces.
+
+  A least-action proof of (M_k) would therefore have to lower the free cells along with the records, i.e. work with
+  L29's full system (versions plus free cells). The wall is then the only remaining sink contact, but the free cells
+  carry no formula, so the argument is no longer about the contact laws.
+- **The 2 isolated wall records.**
+  - #1: A = (2, 0, 0), β = (-4801, 0), 784,801 cells, rows 3272-3599. This is the band piece U* = X(X - L) of the
+    half-strip, v = 0, and it is not a ladder level. It touches the wall identically: F(0, Y) = 0 for all Y. In the data it
+    has no zero envelope saddle with any wall record. I did not analyse why: its transition to P_0 is the band
+    boundary row c, not a saddle contact. So it is a separate base case.
+  - #470: A = (2, 1, -5), the ladder level P_5. It is small (608 cells, rows 80-106, X <= 51), near the top-left
+    corner. Its neighbours P_4 and P_6 near the corner are absent from the records: L29's segmentation keeps only
+    seeds >= 40 cells and periods <= 12. So it is isolated by missing data, not by a different mechanism. It touches
+    the wall (13.5's 91/91), as R1 predicts for a ladder piece.
+
+**13.11 The pinning closure: global, in cells and in pieces [cert, `pinclosure.py`, logs `pinclosure_3001.log`,
+`pinclosure_4800.log`].**
+- Definition: start from A0 = the owned cells of a ladder contact pair (P_k, P_{k+1}). Repeatedly add every outside
+  grid neighbour (free cells and other records alike) of every cell p ∈ A with e(p) + out_A(p) >= 4. Stop when the
+  only failures left are at sink cells.
+
+  This is the smallest set, grown outward from the pair, whose joint lowering is blocked only by the wall. It is the
+  global-minimality object, seen from U*'s side.
+- Results:
+
+| W | pair | abs. A0 | abs. A_final | of quarter | free cells absorbed | records touched / total | pieces (distinct Hessians) in data | final failures (top / side wall) |
+|---|---|---|---|---|---|---|---|---|
+| 3001 | P0-P1 | 665,958 | 2,364,942 | 70.0% | 578,108 | 251 / 315 | 219 | 495 / 309 |
+| 3001 | P3-P4 | 2,702 | 3,354,539 | 99.3% | 811,459 | 313 / 315 | 219 | 503 / 609 |
+| 4800 | P0-P1 | 1,413,195 | 7,793,666 | 90.2% | 1,834,127 | 561 / 563 | 370 | 781 / 948 |
+| 4800 | P1-P2 | 153,364 | 8,568,114 | 99.2% | 1,838,301 | 561 / 563 | 370 | 792 / 910 |
+
+  All 4800 ladder pairs, in `pinclosure_4800.log`: P0-P1 90.2%, P1-P2 99.2%, P2-P3 99.1%, P3-P4 99.3%, P4-P5 99.2% of the quarter.
+  Each touches 561/563 records. W = 600 is not run: its records are system output, not
+  true patches.
+- **Diameter.** The closure spans the whole quarter (bbox = full quarter) at both widths. That is far above L31's
+  lower bound of about W/7 from the wrong-candidate side.
+- **Pieces.** The closure touches essentially every record: 99% at 4800 and 99.4% at 3001 for the deeper pair.
+  Records grow 315 → 563 (distinct Hessians 219 → 370) as W goes 3001 → 4800 (ratio 1.6). So at piece level the
+  closure is not O(log W). It is all pieces, and their number grows roughly linearly in W at these widths.
+- **Reading.** Within this definition (growth by failing cells), the least-action pin of a single ladder contact is
+  global in cells AND in pieces. This supports L31's picture that c-fixing is non-local.
+
+  Caveat: this closure is one particular saturation. A cleverer certificate, e.g. lowering by a non-constant amount
+  or using the contact laws to skip whole pieces, could be smaller. So "Θ(W^2) cells and Θ(#pieces)" is an upper
+  description of THIS certificate. It is not a lower bound on every certificate.
+
+**13.12 Wall touching (T_k) for all levels: the two proof routes, and the certified statement.**
+- **Route (1), Y-side plus mirror.** The top-wall pieces Y_k satisfy the same tangency law, with U_XX = 1 and leading
+  coefficient 1/2 on the row Y = 0. Theorem 13.1's argument applies verbatim with the roles of X and Y exchanged, so
+  top-wall touching ⟺ min over X of F(X, 0) = 0.
+
+  But top-wall touching has exactly the same status as side-wall touching: equivalent to the envelope law, and [cert],
+  not proved. The mirror relation P_k ↔ Y_k (L31: A1 = b1, B1 = a1 + 1 on mirror levels) transfers touching from one
+  side to the other. It does not create touching. So route (1) moves the problem to the other wall without solving it.
+- **Route (2), "raise" versus "lower".** U* is the LEAST admissible function. Raising U* on a set never contradicts
+  minimality: a larger admissible function is allowed. So only "lower" can give a contradiction, and lowering a record
+  (13.8), a contact pair or chain (13.10), or the saturation closure (13.11) is always blocked first away from the
+  wall.
+
+  Data on the owned wall-adjacent cells (W = 4800): the triples (Lap F(1,Y), e(1,Y), F(0,Y)) take only the values
+  (0,0,0), (2,2,0), (3,3,0), (2,0,1), (3,0,1), (3,2,1). Every record contains a row with F(0, Y) = 0. In the
+  (3,3,0) rows, that is the deficit identity Lap F = e at a web cell (Lap g = 1).
+
+  So route (2) gives no contradiction. A proof would need to show that some owned wall-adjacent cell is a web cell of
+  the pattern with e = 3 there. That is a statement about where the identity's value-3 cells on the boundary column
+  fall relative to the Ford web. Open.
+- **Route (3), the certified statement [cert, `tcheck.py`, log `tcheck.log`].** On L29's true-patch records:
+
+| W | side wall: records owning column-1 cells, all touching | top wall: records owning row-1 cells, all touching | ladder levels present |
+|---|---|---|---|
+| 3001 | 41 / 41 | 24 / 24 | side 0, 1, 3, 4; top 0, 1, 2, 3, 5 |
+| 4800 | 91 / 91 | 39 / 39 | side 0-5; top 0-5 |
+
+  No miss at either width or on either wall. W = 600 and 1000 are covered on the ladder by L31's tables (R1:
+  1446/1477 widths for P0's tangent cell; the exceptions are where P0 carries the defect line, sec. 2.3 (C')).
+- **What remains, precisely.** (T_k) for all k and all W. Equivalently (Thm 13.1): each wall record's integer
+  wall-column minimum is 0. Equivalently (deficit identity): some owned wall-adjacent cell has Lap F = e there. The
+  base (T_0) is L31's R1 for P_0's tangent cell (an identity, given the tangent cell). The step is not implied by the
+  contact laws (13.9, corrected) and is not reachable by single-piece or joint lowering (13.8, 13.10).
+
+**13.13 (T_k) parked (orchestrator), in its sharpest form.**
+- If U* = F at a wall-adjacent cell (1, Y) and its three interior neighbours, then F(0, Y) = Lap F(1, Y) - e(1, Y).
+  So wall touching ⟺ some owned wall-adjacent cell has e(1, Y) = Lap F(1, Y).
+- The open input: where the identity's value-3 cells on the boundary column fall relative to the Ford web.
+- [cert] at 3001 and 4800, both walls (13.12); at 600 and 1000 via L31's R1 tables.
+- (T_k) belongs to the c(W) theory, not to the main proof of Lemma 10.3.
+
+**What is NOT proved.**
+- That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
+  line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are
+  now reduced to them, but not derived from them.
+- Ford-Ford contacts: Theorem 13.2's argument needs p_r - p_j constant on a common line. Two Ford pieces' minimiser
+  lines are parallel only if their line directions agree. Not done.
+- Non-Ford families: there the excess law (12.5) replaces the line. A proof would need the analogue of Corollary B,
+  i.e. the minimiser pair of p for Diamond and generic circles. For Diamonds this is computable from Lemma 4.5 (the
+  natural next step); for generic circles it needs the recursive odometer.
+
+## 14. (R1-base) (L21 JC.md 2.35): step 1, how tight it is
+
+**Statement (L21 JC.md 2.35).** For every generic C and every (x, {s1, s2}) ∈ Ω(C): x ∉ 𝒜(C) ∪ J_u(C). L21's
+r1_check shows the stronger x ∉ J_u'(C) for EVERY direction u'. That is (F1-base): x is interior to an edge U|V of the
+C_i-level tiling of A's world.
+
+**Probe [cert, `r1probe.py` (a copy of L21 r1_check.py at ae0587d with a marked PROBE block), log `r1probe_600.log`].**
+Boundary-path distance from x to the nearest two joints of its own direction. Counts by (d1, d2) over all c <= 600
+states (base, lvl 0, and intermediate):
+
+| (d1, d2) | (1,1) | (1,2) | (1,3) | (1,4) | (1,5) | (1,6) | (1,7) | (2,3) | (2,4) | (2,5) | (2,6) | (3,4) | (3,5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| count | 712 | 872 | 200 | 200 | 24 | 48 | 24 | 144 | 8 | 16 | 8 | 16 | 16 |
+
+- **(R1-base) has no slack.** In 2,152 of 2,288 states (94%), x is ONE boundary step from a joint of its own string.
+  In 712 states x is the midpoint of a U|V edge of length 2.
+- So any proof must be exact at vertex level. An estimate, or a centroid-level identity (the engines' level), cannot
+  give it: a single unit shift would put x on a joint.
+- **What this suggests for a proof.** Along ∂A, x is where A's X-level neighbour changes from B to C. The nearest
+  joint is the adjacent vertex on one side. A proof would identify that adjacent joint as an X-level vertex (for
+  example the end of the A|B or A|C contact) and show it is offset from x by exactly the unit step that the
+  Def. 7.1 placements force.
+
+  That needs vertex-level Def. 7.1 data, which L27's DDU has only along one-parameter chains. Not done.
+- **Status.** (R1-base) [cert to 600, L21], sharp (no slack). No proof yet. Step 2, identifying the adjacent joint as
+  a named X-level vertex, is the next concrete item.
 
 ## 11. What fails (smallest counterexamples)
 

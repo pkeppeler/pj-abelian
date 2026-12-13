@@ -1140,3 +1140,453 @@ also confirms that ref8's slot signs agree with the figure's labels once C2/C3 a
 **Next.** When L23's machine-readable P4 lands (face, rho triple, Q1/Q2, pattern, s, ordering), compare row by row:
 each junction face's rho = x, and its successor face should be the triple above. The first-found choice will be
 replaced by matching the P4 successor exactly.
+
+### 2.30 Cross-checks against L23's P4 (annals_77graph) and RHO (annals_rho_600) [cert]
+
+**Positions.** Script `rho_cross.py` (log `rho_cross_300.log`). It reads `lines/L23/annals_rho_600.log` as data. On
+every generic circle <= 300 present in L23's RHO log, every k = 3 junction x of T0 (my computation, L27/L24 builders,
+faces named by parent role) appears among L23's T-only RHO faces with the **same face label set and the same 2x - D0**:
+216/216, 0 mismatches. The other 234 generic circles <= 300 are not in the RHO log (L23's scope: 210 generic circles
+to 600), so they are not compared.
+
+**Successor faces.** L23's P4 sources for the four T-only faces (annals_77graph.log):
+
+| face | P4 successor | my first-found next triple (sec. 2.29) |
+|---|---|---|
+| (T1+, T2+, T3-) | (Q2+, T2+, T3-), T4 for Q2 | identical (A = T1+) |
+| (T1-, T2-, T3+) | (S2-, T2-, T3+), T4 for Q2 | identical (A = T1-) |
+| (T1+, T1-, T2+) | (Q2+, S3-, T2+) + L+ | A = T1+: (Q2+, T1-, T2+); A = T1-: (S3-, T1+, T2+). Each is P4's with one member unrefined |
+| (T1+, T1-, T2-) | (Q3+, S2-, T2-) + L+ | A = T1-: (S2-, T1+, T2-); A = T1+: (Q3+, T1-, T2-). Same |
+
+So where my step refines the two-square member, it agrees with P4's successor, which also refines the other T1 member.
+The A = T2 cases (A = T2± at faces (T1+, T2+, T3-) and (T1-, T2-, T3+), 32 each) refine T2 first in my step, while P4
+refines T1 to Q2+/S2- and keeps T2. Both are touching T4/T5 triples at the same x. The precise successor and its
+two-square member is what L23's `annals_rho.py --down` will tabulate.
+
+**Answer on (EF-4): vertex-level, not a lattice-placement consequence.**
+- The partner Q_i is a subtile of a right-lattice translate F + iλ of the Ford split piece (secs. 2.14, 2.16). But that
+  translate is itself an actual piece in only 736 of 2304 witnesses (sec. 2.14). Lemma 4.1/4.5 placement of U alone
+  therefore cannot produce Q_i. Its existence needs B's and C's actual towers.
+- In figure terms the partners are R_s^t tiles (R11/R20 at E2, R13/R22 at E4). So (EF-4) is the terminal (Ford) case
+  of (T7)'s triple step: the successor face at the split contains the R-tile partners. That is a Claim 7.5 triangle
+  sourced in P4 (e.g. ('R11', 'T1-', 'T3+'), ('R20', 'T2-', 'T3+')).
+- So (EF-4) should come out of the same (T7) step plus P4. It is not separate content. The data are [cert] (3360/3360
+  junctions, 216/216 centres with one partner, to 600).
+
+### 2.31 (T7-g) restated with L27's sets (JOINTS.md, a749e2b), and what remains vertex-level
+
+**L27's objects** (generic T = T_C, neighbour direction u with parent C_i, π_u = T ∩ (T + u)):
+- the **arc-end set** 𝒜(C) = {ρ(F^0_u), ρ(F^last_u) : the six directions u}, twelve points in closed form,
+  cent(R^-) + κ(e3, e1) and cent(P_{p-1}) + κ(e1, -e2);
+- the **joint set** J_u(C) = {ρ(F) : F a face crossed by (D_-, D_+)} = {cent(P_k) + κ_{C_i}(step_k, across_k)} ∪ (its
+  half-turn image).
+
+L27 proves, given L25 Lemma S / UPRIME (G) / (PA):
+- (a) J_u = the owner-change vertices of π_u (on either side) plus π_u's two endpoints;
+- (b) x ∈ ∂T is a triple point of T's world ⟺ x ∈ 𝒜(C).
+
+**(T7-g), string clause, restated.** Let τ be a 2-1-1 T4/T5 triple at v with generic two-square member U of circle C,
+and v_U = v read in T_C's frame. Then:
+
+> **(T7-g-str)** v_U ∉ 𝒜(C), and v_U ∉ J_u(C) for the (then unique) direction u at v_U.
+
+**Consequences [proved, given L27 (a), (b) and the one-piece lemma of sec. 2.22].**
+- v_U ∉ 𝒜(C) ⟹ v_U is a two-tile point (W2_g), so u is unique and ct_predict applies.
+- v_U ∉ J_u ⟹ v_U is interior to a stretch R^l ∩ S^m of π_u with fixed owners on both sides, so one string tile R^l
+  owns both of U's squares, and S^m owns both of the neighbour's (sec. 2.23's edge-interior form). Then no split at
+  U, and the next state is R^l.
+
+The data are [cert]: the 1120 generic levels of the JC towers and the 456 generic intermediate states of (P) to 600.
+By (a)/(b) these are exactly the cases v_U ∉ 𝒜 ∪ J_u.
+
+**What remains vertex-level.**
+- **(R1) Avoidance.** v is itself a ρ, namely the common vertex of a face of the **X-level** triangulation: L23's
+  P4 / RHO, ρ_X(face) = cent + κ_X(face type), with κ not a linear form. 𝒜(C) and J_u(C) are ρ's of the
+  **C_i-level** triangulation of U's world, cent(P_k) + κ_{C_i}(·). (T7-g-str) says that a ρ of the parent-level
+  triangulation, at a two-square vertex of a member's boundary, never coincides with a ρ of that member's
+  string-level triangulation. Both sides are explicit tables per circle (L23's RHO; L27's κ), so this is a
+  comparison of two κ systems. It is finite per circle, but there is no symbolic form, because κ is not linear.
+- **(R2) Successor triple.** The next state R^l, with the corresponding pieces of V and W at v, is again a 2-1-1 T4/T5
+  triple. That is P4's successor face, which L23's `annals_rho.py --down` will tabulate.
+
+So after L27's sets, (T7-g) is (R1) + (R2). Both are statements about ρ's of two consecutive levels of Claim 7.7's
+triangulations: (R1) the two ρ systems are disjoint at two-square vertices; (R2) consecutive faces nest. A proof would
+come from the Lemma 7.3 / Thm 7.4 induction that produces both triangulations (L23's 6.1*/T6 track).
+
+### 2.32 (R1) certified by L27's ρ construction; the proof idea tested; depth of U (for L23's --down)
+
+**(R1) [cert].** Script `r1_check.py` (logs `r1_check_300.log`, `r1_check_600.log`). For every generic state on a (P)
+trace, the base A and every intermediate generic level, the arc-end set 𝒜(C) and the joint sets J_u(C) are built from
+L27's string/face construction (`joints.py` logic, copied read-only: crossed faces of the C_i string along π_u, ρ =
+the common vertex of the three footprints). They are **not** built from the owners of the actual squares.
+
+| c <= | generic states | x ∈ 𝒜(C) | x ∈ J_u(C), own direction | x ∈ J_u'(C), any direction |
+|---|---|---|---|---|
+| 300 | 528 | 0 | 0 | 0 |
+| 600 | 2288 | 0 | 0 | 0 |
+
+So the JC point avoids every ρ of the member's six string triangulations, not only the one in its own direction.
+
+**The proof idea "two squares at the parent level ⟹ not a ρ at the child level" is false in general [cert].**
+`gs2_check.py 300` (sec. 2.22): at boundary vertices of generic tiles where the tile owns two squares and x is a
+two-tile point, **2424** have the two squares in two different C_i string tiles. By L27 (a) these are points of J_u,
+i.e. child-level ρ's, and 576 of them are actual seam ends. So two-squareness alone gives nothing. What the JC points
+have in addition is that v is itself a ρ of the **parent** triangulation (the common vertex of the X-level face
+(A, B, C)). (R1) is therefore genuinely the statement:
+
+> a parent-level ρ that is a two-square vertex of a member is not a ρ of that member's string triangulation,
+
+and it stays [cert] for L23's 7.3/7.4 induction.
+
+**Depth of U, for L23's --down** (script `ustring_depth.py`, log `ustring_depth_300.log`, with 10 sample rows at
+c <= 100).
+- (R1) and (F1) never assumed a one-level U. In (P), U is the string tile returned by `ct_predict(q_Y, k, s)`:
+  (C_i, j, n, t) = (circle, string index, string length, translation in T_Y's canonical frame).
+- U is located as the unique piece of T_Y's Def. 9.3 hierarchy with circle C_i and translation t. It owns both
+  squares.
+- Its depth below Y over the 528 generic states to c = 300:
+  - depth 1 (a Def. 9.3 subtile of Y): 480;
+  - depth 2: 48, with the skipped level Diamond (16) or generic (32).
+
+  This is (PA): string tiles are proper ancestors at variable depth. (Whether the skipped level's own string step
+  would land on the same U is not checked.)
+- The sample rows give Y, x in T_Y's frame, the two squares, k, U's circle, j/n, t, depth and label path Y.(slot)...
+  (labels = L24/L27 `lab`, (index, sign)).
+
+**V' and W'** (successor triple, `jc_t7.py`'s construction, which takes U as the next piece of A's tower, i.e. the
+Def. 9.3 child): V' is B itself (depth 0) in 1056 of 1120 generic levels and a depth-1 piece of B in 64; W'
+likewise. So in most cases the successor face keeps B and C and refines only the two-square member, matching L23's
+P4 successors for the two non-overlap faces (sec. 2.30). A version of jc_t7 with U = the ct string tile (depth 2 in
+48 cases) has not been run.
+
+### 2.33 (R2) aligned with L23 M29's canonical successors; definition of U, V', W'
+
+**Correction to sec. 2.29.** My "first-found" successors for the overlap faces, (Q2+, T1-, T2+) and (S2-, T1+, T2-),
+are **not** T4/T5 instances: L23 M29, `annals_succ.py`, 0/210, because they mix a C1 tile with C2 pieces. My test in
+`jc_t7.py` checked only circle relations (same circle or parent) and was too weak to detect that. The canonical
+successor (Annals l.1662, L23 P2, T4 for Q2, 210/210) refines **both** T1 members: (Q2+, S3-, T2+) and
+(Q3+, S2-, T2-).
+
+[cert, `jc_t7canon.py 300`, log `jc_t7canon_300.log`] At every overlap junction level (512), a pairwise touching
+successor triple exists with **no** C1-circle member: A refined to its child, and the other T1 member refined to its
+own child. That is the shape of the canonical successor. So (R2) is to be read with L23's canonical successor, and the
+data support it. The non-overlap faces were already canonical (sec. 2.30). The A = T2 faces are, per M29, T4 instances
+for Q2 with T2± as centre tile, handled by the same tables with Q2 as the new quadruple.
+
+**Definition of U, V', W' (for L23's --down).** At each step the successor triple (U, V', W') is the P1/P2 successor
+of the current face at x, read as tiles of the **active quadruple's figure**: U is the two-square member's Def. 9.3
+subtile at x, and V', W' are the other members, refined to their Def. 9.3 subtiles exactly when the canonical successor
+refines them (both T1 members at overlap faces; B and C unchanged at the two non-overlap faces). So every member is at
+depth 0 or 1 relative to the current face, and the depth relative to the original junction comes from the recursion
+over q, with no separate definition.
+
+The string tile `ct_predict` returns (sec. 2.32: depth 2 below Y in 48/528 cases, skipping one generic or Diamond
+level) is the member reached after one or two such recursion steps. It is the same object, reached by the string
+closed form instead of step by step.
+
+### 2.34 Coverage of the depth-2 cases, and (T7) consolidated (statuses for the open list)
+
+**Depth-2 string tiles** (`jc_t7all.py 300`, log `jc_t7all_300.log`). The 48 cases where `ct_predict`'s string tile
+lies two levels below Y skip one generic level (32) or one Diamond level (16). Both steps are checked level by level:
+- generic → anything: the triple step exists at every generic level, 1120/1120 (this includes the 32 skipped generic
+  levels and the generic → Diamond entries, U' type D: 128).
+- Diamond → next: a touching T4/T5-shaped next triple is found at only 432 of 720 Diamond levels. So the triple step
+  is **not** the mechanism at Diamond levels. There the continuation is L24 Lemma 10.4 (layout-based, proved), and
+  (T7-D) below does not use (R2).
+- Ford one-owner A (word FF) → Ford: triple step 208/208.
+
+---
+
+**(T7), consolidated.** Notation: a *2-1-1 triple* τ = (U, V, W) at v is pairwise touching, has unique common vertex
+v, U owns two of the four squares at v and V, W one each. "Successor" = L23's canonical P1/P2 successor (sec. 2.33).
+The Annals induction (Lemma 7.3 with T1-T6) supplies the triangulations, and (T7) is the extra clause carried along.
+
+| clause | statement | status |
+|---|---|---|
+| **(B) base, junctions** | At a k = 3 junction x of a generic X, (A, B, C) is a 2-1-1 triple of T4/T5 type, with A the two-square member | [cited] L23 P1/P2 (subtile triples are exact T4/T5 instances) + [proved] L24 (O3) 2-1-1; [cert] 496/496 typed (2.25) |
+| (B) by type of A | generic: (x, k) ∈ Ω(C_A). Diamond: x not a tip. Ford: x a non-corner vertex of a line-facing side (L24 28bcd18) | generic: definitional. Diamond: [cert] (L27 W2_D, 200/200). Ford: [cert to 600], then L24 10.5 |
+| **(B) base, centres** | At the c4 = 0 centre the two-square subtile A is Ford, and x is its same-sign seam end | [cert] 104/104 (300), 216/216 (600) |
+| **(T7-g)** U generic: (W2_g) + string clause | v_U ∉ 𝒜(C) and v_U ∉ J_u(C), so u is unique, one C_i string tile U' owns both squares, and there is no split | [proved] given L27 JOINTS (a), (b) (on L25 Lemma S / UPRIME / PA) and the one-piece lemma (2.22), **modulo (R1)** |
+| (R1) avoidance | a parent-level ρ at a member's two-square vertex is never a ρ of that member's string triangulation | **[cert to 600]** 2288/2288 (2.32); open as proof; general version false (2424 counterexamples without the parent-ρ hypothesis) |
+| (R2) successor | the successor of τ at v is again a 2-1-1 T4/T5 triple, with U's child (or string tile) as two-square member | **[cert to 300]** existence of a touching T4/T5-shaped successor at 1120/1120 generic levels; canonical overlap successor 512/512. **Pending L23's matcher** (exact P4 successor per face, self-tested on 208/208). Open as proof |
+| **(T7-D)** U Diamond | entry: v is a pole, not a tip; continuation: a pole descends to a same-sign c = 4 Ford split | entry: [cert] L27 W2_D (200/200), (P)-D 728 states to 600. Continuation: **[proved]** L24 Lemma 10.4 (z3) |
+| **(T7-F)** U Ford | v a non-corner vertex of a line-facing side ⟹ same-sign seam end (E2/E4) at U or one level down; same-sign ⟺ line neighbour | **[proved]** L24 Lemma 10.5 (fcz3) and fordiface (z3). [cert] reached from a generic step, U always splits at once (3360/3360 to 600) |
+| **(T7-F) terminal = (EF-4)** | at the split, the S-partner subtiles (R-tiles R11/R20 at E2, R13/R22 at E4) across A''s side are actual pieces, one Lemma 0 step from the split children (both at junctions, at least one at centres) | **[cert to 600]** 3360/3360 + 216/216 (2.27); L26 to 1500 running; pending L23's matcher (Ford-terminal successor). Open as proof (it is the Ford case of (R2)) |
+| L steps | (R11, T1-), (R20, T2-), (R13, T1+), (R22, T2+) are L via C3 | **[proved]** 2.16 (L23 engine; slot-3 via L23 10.13 / R14 sec. 10) |
+
+**Consequences.**
+- (P) [cert to 600; L26 running to 1500] ⟸ (B) + (T7-g) + (T7-D) + (T7-F).
+- (P) + (B) ⟹ (FS) ⟹ (N1) [proved, L24 Thm 10.3].
+- JC ⟸ (P) + (B) + (EF-4) + Lemma 0 + the L steps [proved, secs. 2.2 and 2.27].
+
+**Open items, for the README.**
+1. **(R1)**, a proof. Comparison of consecutive ρ systems. [cert to 600]
+2. **(R2)**, a proof, including its Ford-terminal case (EF-4). [cert to 300/600; awaiting L23's exact-successor matcher
+   for a canonical certificate]
+3. **(T7-D) entry**, a proof (L27, W2_D). [cert]
+4. **(B)** Ford and Diamond base clauses and the centre base, proofs from Def. 7.1 at the top level. [cert]
+
+Everything else in (T7) is proved, given the cited Annals inputs and L23/L24/L27's proved lemmas.
+
+### 2.35 (R1): reduction to its base case, and where the parent-ρ hypothesis enters
+
+Script `r1_base.py` (logs `r1_base_300.log`, `r1_base_600.log`).
+
+**Reduction [proved, given the (Ω) closure].** 𝒜(C) and J_u(C) depend only on the circle C and the position in T_C's
+canonical frame (L27 JOINTS: closed-form strings plus per-type κ). The (Ω) closure (secs. 2.24, 2.26) says every
+intermediate generic state (C_i, x_U, {s1', s2'}) of a (P) trace is a **base** position: (x_U, squares) ∈ Ω(C_i),
+i.e. the position of a k = 3 junction of some other generic X' with two-square subtile of circle C_i. Hence:
+
+> (R1) at every level ⟸ **(R1-base)** + (Ω)-closure, where
+> **(R1-base)**: for every generic C and every (x, {s1, s2}) ∈ Ω(C), x ∉ 𝒜(C) ∪ J_u(C) (u the world direction at x).
+> Equivalently, Ω(C) ∩ (𝒜(C) ∪ J(C)) = ∅.
+
+*Proof.* Apply (R1-base) to the configuration X' that realises the intermediate position. []
+
+(The closure is the (R2)-type content, [cert to 600]. So (R1) proper reduces to a statement about **level-1 junctions
+only**: Def. 7.1 placement of three subtiles of a generic X, against the string geometry of the two-square subtile's
+own circle.)
+
+**Certificates.**
+
+| c <= | base states with x ∉ 𝒜 ∪ J_u | intermediate (via closure) |
+|---|---|---|
+| 300 | 496/496 | 32/32 |
+| 600 | 1832/1832 | 456/456 |
+
+**Where the hypothesis enters, on the test set.** The test set is every boundary vertex x of every generic T_C, for C
+in Ω's range (116 circles to 300), where T_C owns exactly two squares and x is a two-tile point. These are the
+candidates.
+
+| | in J_u (general-version counterexample) | not in J_u |
+|---|---|---|
+| in Ω(C) (a JC position) | **0** | 336 |
+| not in Ω(C) | 920 | 1120 |
+
+At c <= 600 (Ω built from all generic C0 <= 600): in Ω and in J_u, **0**; in Ω and not in J_u, 1080; not in Ω and in
+J_u, 4088; not in Ω and not in J_u, 6192.
+
+So the step of a proof that uses the parent-ρ hypothesis is exactly **"x ∈ Ω(C)"**: every one of the 920 counterexamples
+in range fails it. (The 2424 of sec. 2.22 are over all generic tiles to 300 in ref8's frame; restricted to Ω's 116
+circles there are 920.) Ω picks 336 of the 1456 non-joint candidates, and none of the 920 joints. So (R1-base) is a
+genuine positional statement about where level-1 junctions sit on a subtile's boundary. It is not implied by
+two-squareness and two-tileness.
+
+**What a proof of (R1-base) needs [open].**
+- A description of Ω(C), the positions of X's level-1 junctions in the two-square subtile's frame, that can be
+  compared with J(C).
+- Ω(C) has 2 or 4 points per circle in centrally symmetric pairs (2.24), all at the common vertex of a T4/T5 instance
+  for Q1/Q2 (2.25, L23 P1/P2). But the instance's roles do not match A's own world: in the T4/T5 instance A often
+  plays "T0" while its partner of the same circle is a Def. 7.1 sibling (e.g. T1±), not A's lattice translate. So A's
+  arc ends and joints are not the instance's distinguished points, and no symbolic shortcut is visible.
+- I see no route other than L23's vertex-level induction. I recommend (R1-base) be carried with (R2) as one
+  [cert] item for L23's 7.3/7.4 track, with this reduction recorded.
+
+### 2.36 (R2): L23's canonical successor certificate, and the unit-parent rows
+
+**(R2) [cert to 600, canonical, except unit-parent Q]**, from L23 `annals_succ.py` (b81cf1a + 2e7695e, log
+`annals_succ_600.log`, REPORT 11.7, "Matcher, third pass").
+- Frame map: translation by -t_X, no rotation. ρ uniqueness per face (P4) fixes the face and the lattice shift.
+- Members are matched one-to-one, each "=" or a Def. 9.3 "sub".
+- K = 600, 5040 rows:
+  - 2496 matched uniquely: 0 ambiguous, 0 without a match, 0 not one-to-one;
+  - 1776 Ford/Diamond terminal, with the R-partners recorded (the (EF-4) case);
+  - 768 with a unit-parent Q, outside P4's scope.
+- The member pattern is as in sec. 2.33: a T5 step refines the centre member only, and a T4 step refines it and its
+  same-circle neighbour. So the depth per step is 0 or 1.
+- Half the generic circles are in mirror order and use L23's relabelling (slots 2 ↔ 3, R index (1,0,3,2)). That
+  relabelling is [cert].
+
+Together with my existence data (secs. 2.28-2.34), (R2) is [cert to 600] canonically wherever Q has no unit parent.
+
+**The 768 unit-parent rows: not covered canonically by anything in my (T7) table.**
+- In my JC towers, 928 of the 1120 generic levels (c <= 300) have a circle with a unit parent (`jc_t7all.py 300`,
+  log updated).
+- At all 928 a pairwise touching successor with T4/T5-shaped circle relations exists. But that is my **loose** test
+  (circle relations only), which sec. 2.33 showed is too weak to identify the canonical successor at overlap faces.
+- The (T7-g) **string clause** does hold there: `ct_predict` and L27's J/𝒜 treat unit-parent circles (L27 via
+  UPRIME), and (R1) is certified at those levels too.
+- What is missing for unit-parent Q is the **canonical** successor: P4 does not tabulate quadruples with a unit
+  parent.
+
+So the unit-parent rows are a **fifth open item**: "(R2) canonical successor at unit-parent quadruples: extend P4,
+or certify the successor directly". It is not [proved] or [cert-canonical] anywhere I know of. My loose existence
+certificate (928/928 at 300) is the only data, and it is weaker.
+
+### 2.37 Fifth open item: the canonical successor at unit-parent quadruples [cert]
+
+Scripts:
+- `up_rho.py` (logs `up_rho_300.log`, `up_rho_600.log`), importing L23's annals_rho / annals_succ read-only;
+- `up_succ.py` (logs `up_succ_300.log`, `up_succ_600.log`), a **copy** of L23's annals_succ.py with the changes marked
+  "L21". L23's file is untouched.
+
+**(a) P4 at unit-parent quadruples: ρ's stay unique.** Consider every circle q with exactly one unit parent (and no
+line). The unit, being the smallest parent, always sits in Annals' slot 3 once the order is normalised:
+- if c(P0) > c(P1) > c(P2), the unit is slot 2 in 0-based storage, and the Annals face order gives **12/12** faces
+  with a unique common vertex; the mirror order gives only 6;
+- if c(P0) > c(P2) > c(P1), the unit is slot 1, and L23's mirror relabelling (slots 2 ↔ 3, R index (1,0,3,2)) gives
+  **12/12**; the Annals order gives 6.
+
+[cert] c <= 300: 90 + 90 circles, and c <= 600: 210 + 210 circles, every one 12/12 in its matching order. So P4 does
+**not** fail at unit-parent Q. The only reason L23's matcher skipped them is that its order tests `generic()` /
+`mirror()` reject any unit parent.
+
+**(b) The matcher on the unit-parent rows.** `up_succ.py` lets Q have one unit parent, using the order from (a), and
+leaves the source circles exactly as in L23's run. c <= 300, 1296 (circle, face) rows:
+
+| outcome | count |
+|---|---|
+| matched, Q without a unit parent (Annals 144, mirror 144) | 288 |
+| terminal (Ford/Diamond Q), as in L23 | 264 |
+| **unit-parent Q, matched uniquely** (Annals order 204, mirror 204) | **408** |
+| unit-parent Q, terminal (the Diamond Q with two unit parents) | 336 |
+| ambiguous / unmatched / not one-to-one / out of scope | **0** |
+
+L23's self-test (junction faces → P2 triples) passes on all 216 rows.
+
+c <= 600, 5040 rows:
+- matched without a unit parent, 1728 (864 + 864);
+- **unit-parent matched, 1536 (768 + 768)**;
+- terminal, 1032 + 744 (Diamond Q) = 1776, identical to L23's 1776;
+- 0 ambiguous, 0 unmatched, 0 out of scope.
+
+The self-test passes 840/840.
+
+**Reconciliation with L23's 768.** 1728 + 1536 = 3264 = L23's 2496 matched + 768 unit-parent rows.
+- L23's run had already matched the unit-parent Q with the unit in slot 2 (Annals order, 768 rows), counting them as
+  "matched (mirror Q)" because its `generic(Q)` is false there.
+- The 768 rows it put out of scope are exactly the Q with the unit in slot 1. Those need the mirror relabelling,
+  which its `mirror()` refused for unit parents. They now match uniquely.
+
+So the fifth item is closed **at the [cert] level**: the canonical successor exists, is unique and is one-to-one at
+every unit-parent quadruple, by the same P4 tables with the unit in slot 3. The order choice per circle is the same
+kind of [cert] relabelling as L23's mirror case.
+
+### 2.38 The mirror relabelling σ, proved symbolically (R14 ruling, docs/referee_16.md sec. 9, items 1-5)
+
+Script `mirror_sym.py` (log `mirror_sym_600.log`). It is built on copies of L23's engines: it uses annals_96sym's
+Gaussian-linear-form helpers, the figure facts and annals_odo, read-only; nothing in lines/L23 is modified.
+
+**Item 1: the mirror engine [proved: construction].**
+- Data are stored-slot data of the annals_odo forest, q = (C0; C1, C2, C3), with basis v21 = v(C2,C1), v32 = v(C3,C2)
+  and v13 = -(v21 + v32) (Lemma 5.1(a)), the same for a.
+- Mirror normalisation (L23's transposed order c(P0) > c(P2) > c(P1)): C1 youngest, par(C1) = {C2, C3, C4}, and
+  **C2 ∈ par(C3)**.
+- Flips (Lemma 5.1(c)) are taken with this parenthood: v(1,2) = i v21 and v(3,1) = -i v13 (as in Annals), but
+  **v(2,3) = -i v32** (Annals: +i v32).
+- The children (Lemma 5.1(b)) and v(4,1) = -(v(2,1) + v(3,1)) are slot formulas, identical in both normalisations.
+- The placements T_i^±, R_i^t, and Q/S (via the inverse forest step u21 = v21 + i v32, u32 = v32, u13 = v13 - i v32)
+  are the stored-slot formulas of annals_odo / 96sym / 76sym. They do not depend on the normalisation.
+- The middle smaller quadruple is **Q2' = (C3; C2, C5, C6)** (Annals: Q2 = (C2; C3, C5, C6)). Q1 = (C1; C4, C2, C3)
+  is unchanged.
+
+**Item 2: P1 under σ [proved, as identities of linear forms in (v21, v32)].** Each σ-image of the 18 R-triangles of
+Fig. f.righttile is an exact T3/T4/T5 instance for Q1 or Q2': **18/18**. The full list is in the log. For example,
+σ(R10, R23, T1-) = (R11, R32, T1-) is T4 for Q1 at s = 0, and σ(R20, R33, T2-) = (R31, R22, T3-) is T4 for Q2' at
+s = 0.
+
+**Item 3: P2 under σ [proved, identities].**
+- S_4^+ = Q_4^- as an identity.
+- The σ-images of the 6 C2/C3 triples of annals_76sym are exact T4 instances for Q2': **6/6**. For example,
+  σ(Q2+, T2+, T3-) = (Q3+, T3+, T2-) is T4 for Q2' at s = 3.
+
+**Mutation tests.** With the Annals flip v(2,3) = +i v32 kept under σ, or with the mirror flips but no σ, P1 drops to
+14/18 and P2 to 0/6. The four Q2-type triangles and all P2 triples are exactly where the normalisation matters.
+
+**VAL (corroboration) [cert].** Every T, R, Q, S offset of the engine, evaluated at the circle's actual (v21, v32),
+equals the real Def. 9.3 placement. This covers all generic circles to 600, in both orders, with and without a unit
+parent:
+
+| circles | count |
+|---|---|
+| mirror order, no unit | 210 |
+| mirror order, unit parent (slot 1) | 210 |
+| Annals order, no unit | 210 |
+| Annals order, unit parent (slot 2) | 210 |
+| offsets compared | 24,768, 0 mismatches |
+
+**Items 4-5: G and P4's face sources [proved, given items 2-3 and Lemma 7.3 for the smaller quadruples].**
+- G's vertices are the labelled tiles, its edges the touching pairs, and its faces the touching triples. By items
+  2-3 every σ-image of an Annals face is an exact T3/T4/T5 instance for Q1 or Q2', hence (Lemma 7.3 for those
+  quadruples, by induction) a touching triple of the mirror circle's tiles, with a unique common vertex. So σ(G)
+  ⊆ G(mirror) as a set of faces.
+- σ(G) is a triangulated torus (P3, via the graph isomorphism), so with E = σ(E) Lemma 6.1-EDGE's hypotheses hold
+  on the mirror circle: P.graph and P.periodic by the isomorphism, P.ints and P.threes by the touching instances
+  above. Lemma 6.1-EDGE is orientation-free (R14 ruling). Its conclusion, "every intersecting pair is in E", then
+  gives completeness: G(mirror) = σ(G).
+- P4's source triples are the σ-images of the Annals sources, and ρ = their unique common vertex (touching triple).
+  This gives L23's 2520/2520 [cert] its proof.
+
+**Does the unit-in-slot-1 case need anything beyond 1-5? No.**
+- With one unit parent the unit is the oldest parent. It is C2 in mirror order (slot 1) or C3 in Annals order (slot
+  2), so its parenthood is exactly the normalisation's, and Lemma 5.1(a)-(c) hold with a unit (definitional, as R14
+  ruled for a line).
+- Items 2-3 are identities in (v21, v32), so they cover these circles verbatim.
+- VAL shows the Def. 9.3 data of unit-parent circles fit the same slot formulas (210 + 210 circles to 600, 0
+  mismatches). In particular, the unit's canonical one-square tile does not change any offset.
+- The only extra input is Lemma 7.3 (T4) for Q2' when Q2' has the unit as a parent. That is within Annals' 7.3
+  scope ("at most one unit parent", L23 REPORT 11.1), so it comes from the same induction.
+
+**Status.** σ is [proved] for mirror circles, both with and without a unit parent, as R14's items 1-5, given L23's
+Lemma 7.3 induction. Item 6 (L+/overlap faces and Claim 7.9 in σ labels) stays with L23.
+
+### 2.39 σ: agreement with L23's independent proof, and of the per-circle order choice
+
+- L23 did the same proof independently (553cedb, REPORT 11.11, `annals_mirror_sym.py`): the same single flip
+  v23 = -i v32, 18/18 relabelled P1 triangles, 6/6 P2 triples, 4/18 failing without the relabelling, and VAL
+  2384/2384. My sec. 2.38 (`mirror_sym.py`) is therefore a second, independent implementation of R14's items 1-5, and
+  it agrees. (My mutation control without σ also gives 14/18 matching, i.e. 4/18 failing.)
+- **Per-circle order choice** (`order_cmp.py 600`, log `order_cmp_600.log`). Compared on every circle with no line
+  and at most one unit parent, c <= 600: my `up_succ.py` choice (Annals order vs σ-relabelling) against L23's
+  `annals_succ.py --unit`. It **agrees on 840/840** (no unit: 210 Annals + 210 mirror; unit parent: 210 + 210), with 0
+  disagreements.
+
+### 2.40 Item 4: the (B) base clauses for Ford A and for the c4 = 0 centre (reduction, partial proof, pattern table)
+
+Script `ford_base.py` (log `ford_base_600.log`; L27/L24 builders read-only).
+
+**Reduction of the Ford clause [proved].** A Ford tile is a q × q block of squares (CH.md 7.2 Fact 1). So a boundary
+vertex where A owns exactly two squares is never a corner of A, and "x is a non-corner vertex of a line-facing side"
+is equivalent to:
+
+> **(B-F)** the world direction at x (the unique translate A + u owning the other two squares) is the line direction,
+> u = ±v(L, C_A).
+
+[cert c <= 600] (B-F) holds at every Ford-A junction (1,240; no exception). The unique-direction part, (W2) at
+level 0, holds there too.
+
+**Lemma (slot-1 Ford A forces c4 = 0) [proved].** Suppose A = T1± is Ford (C1 has a line parent L). C1's parents are
+{C2, C3, C4}, and C2, C3 are parents of the generic X, so they are not lines. Hence L = C4 and c4(X) = 0. Data
+(c <= 600): slot-1 Ford A occurs 216 times, all with c4 = 0 (X's parents FFF 136, FFU 80). Slot 2/3 Ford A occurs both
+with c4 = 0 (216) and with c4 > 0 (808; X's parents FFg, FUg, Fgg, DFg, DFU).
+
+**Where x sits on A** (A's block corner = 0, side q; A's Farey parents q1 > q2):
+
+| case | split at A? | x - corner(A) |
+|---|---|---|
+| centre (c4 = 0), 216 | split, same-sign, at A | (0 or q, q1 or q2) or (q1 or q2, 0 or q): a side point at offset q1 or q2, i.e. the E2/E4 positions of L23 10.14, 27 per position |
+| slot 2/3 Ford A, c4 = 0 (216) and c4 > 0 (808) | split, same-sign, at A | the same eight seam-end positions only |
+| slot 1 Ford A (c4 = 0 only), 216 | one-owner at A (word FF); split one level down (L24 10.5) | a line-facing side point at another offset (208), or at q1/q2 (8) |
+
+So the centre clause and the slot 2/3 Ford clause say: **x is a same-sign seam end of A**, at one of the eight
+explicit positions. The slot-1 clause is the weaker "line-facing side point" of L24's corrected (B), with L24 Lemma
+10.5 [proved] doing the rest.
+
+**Proof route [open], and the finite-pattern question.**
+- **c4 = 0 family** (the centre, the slot-1 case, and part of slots 2/3): X's three parents are Ford circles of one
+  line, or two Ford circles plus a unit. They are a Farey triple. Every level-1 subtile of X is then an **explicit
+  square** (Ford q × q blocks and unit squares), placed by Def. 7.1 offsets that are explicit in (q1, q2) and the
+  Farey numerators. The junction/centre positions and the claims above become statements about an explicit
+  configuration of squares in two parameters. That is the same kind of statement as L24's fcz3 (z3, all q1, q2). So
+  for c4 = 0 the clauses reduce to a **finite symbolic pattern table**, the one above, provable by the fcz3 route.
+  Not yet done.
+- **c4 > 0 Ford A (slots 2/3, 808 cases)**: B or C is generic (X's parents FFg, FUg, Fgg, DFg, DFU), so the
+  configuration is not explicit. I see no AFF/unipotence family here: X ranges over a multi-parameter set. This part
+  stays [cert to 600] and would need the vertex-level 7.3 induction, like (R1-base).
+
+**Status of item 4 (Ford and centre).**
+- Reduction to (B-F) [proved].
+- Slot-1 ⟹ c4 = 0 [proved].
+- Pattern table [cert to 600].
+- c4 = 0 family: reducible to an fcz3-style z3 proof over (q1, q2) [open, recommended next].
+- c4 > 0 slots 2/3: [cert only].

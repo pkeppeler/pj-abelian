@@ -4,6 +4,432 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:18Z (L31 249de96, ba6b7b1; L24 26538fd; L23 93a6d88)
+
+- **L31 all-W theorem [proved, sympy; lawfamily_proof.py].** Let level k+1 be a mirror pair. For every integer a with a + a1 odd, b = b1 + (a+a1+1)/2 gives a level-k mirror pair where all four records touch their walls, and every piece difference (W, k symbolic) is indefinite with critical value exactly 0. So the family propagates. Contacts inside the half strip and ordered leave about (W/2+1+a1)/2 values, i.e. Θ(W). **Rules out** any rule using wall touch + zero-saddle contacts + integrality/parity + ordering. **Does not rule out** global minimality, the full inequality system, Ford-web consistency, piece-level completions or scaling laws. This is the scoped, machine-proved wall for the local-law class. README L31 row updated.
+- **L31 cross-level scaling [cert; scaling_test.py].** λ = 0.51996. The residual a_k − a_{k+1}/λ spans 4-6 integers at depth (k ≥ 3) and Θ(W) at the top. Collision certificates: the true a_k is not a function of level-(k+1) tangent data at any level 0..6. So no exact scaling rule of this form exists.
+- **L31 selectfill 600 [cert]:** the exact completion rule gives the true c in 95/95 even widths in 60..600 with ≥ 2 survivors (truth survives in 88; in the other 7 the least passing column still has the true c). Rerun in progress.
+- **L31 certificate shape (certshape.py; log pending).** The top-level-set refutation is Θ(W) wide at every width so far, but its height varies: 0.007-0.053 W² at W = 606, 1000, 1500, 1994, 2502, and a 2-4 row strip at W = 2008. It always starts near row b (0.163-0.189 W), centred in columns. Not in the README until the log is committed and rerun. Next: explain W = 2008, and a band-height test for an O(W) decision rule.
+- **L31 logs/axisfill_1000.log is byte-identical** to my independent rerun.
+- **L24 (R1-base) step 1 (r1probe.py, 600): the statement is sharp.** In 2,152/2,288 states x is one boundary step from a joint of its own direction, and in 712 it is the midpoint of a length-2 U|V edge. So a proof must be exact at vertex level; centroid identities and the face ρ-uniqueness route cannot give it (withdrawn). Next: identify the adjacent joint as a named X-level vertex per label triple.
+- **L23 M44: LAYOUT (i), Ford frame equivariance (REPORT 11.16, annals_fordframe.py).** Each Ford circle (c > 4) is in exactly one of 4 classes, g_C ∈ {iz, −z, −i·conj z, conj z}. The class law is preserved by the successor rule (24 sympy cases; base: the 4 q = 3 circles). Def 7.1 offsets = g_C of 9.6's E-block centres (12 sympy cases). VAL 896 to 1500. So LATTICE and the v_i0 identification are proved, not cited. **11.17 lists the referee status of every base-table input:** 9.6, 9.7, 11.16 and the double-decomposition step are unrefereed (now with R18); 11.14/11.15 are with R16; 10.12 AFF, 11.11 and 11.12 are refereed.
+- **Clean reruns IDENTICAL:** annals_fordframe 1500, lawfamily_proof, scaling_test.
+
+## 2026-12-13 21:16Z (R16 73ba6df): Ford table PASS WITH FIX; LAYOUT for Ford proved; REPORT 9.6/9.7 unrefereed; R18 started
+
+- **R16, referee_17 sec. 10.** M39 PASS. **M40 (Ford base table): PASS WITH FIX.** Rerun IDENTICAL. INV PASS: the predicates are functions of the arrangement of closed integer rectangles; a sweep over all 380 points with q ≤ 40 is constant on every cell. Breakpoints complete (all 5 from the x-forms). q2 = 1 and r near 1 PASS. T2 and the T74 tiling PASS (meeting translates have |a|,|b| ≤ 1). **Coverage gap in VAL:** half the Ford circles match via an orientation-reversing D4 map, and for those the real T4/T5 are canonical statements at conjugate positions, which the table never checked. They are true (R16: conjugated T4 for i = 1,2,3; conjugated T5 exactly at role pairs (1,3),(2,1),(3,2); real-frame T4 1792/1792, T5 896/896), but the script must check them. Smaller fixes: the area half (|F| = q²) and T2 are by hand; 11.14's claimed sympy derivation of PIECES does not exist (cite 9.6). Mutants: a wrong v30 gives 43 fails; a conjugated T4 tile gives 22.
+- **LAYOUT for Ford is [proved], not cited:** REPORT 9.6 (annals_fordid_sym, rerun IDENTICAL) proves the E_i have the Def 7.1/9.3 centroids. With induction on q (the parents are q_i-squares and the union of the E_i is [0,q)²) and frame equivariance, LAYOUT follows.
+- **Unrefereed inputs found:** no referee pass exists on L23 REPORT 9.6 (Ford tile identification) or 9.7 (Diamond); referee_13 used them as inputs. **New referee R18** (session_01Vp5YgXmxsGMwVeFmDMUzqj, claude/referee-18, docs/referee_19.md) referees both in full.
+- L23 has the 11.14 FIXes. Reruns of R16's r17_fordbase_checks 40 and r17_fordbase_mirror 1500 are running.
+
+## 2026-12-13 21:14Z (L23 841b470, cb08eb2): Diamond base table; the Ford/Diamond base is written
+
+- **L23 M43, Diamond base (REPORT 11.15, annals_diamondbase.py).** Scope T1-T5 and Thm 7.4; T6 is not claimed at Diamond (c2 = 1). In rotated coordinates (U,W) = (x+y+1, x−y), all 67 objects (T0, the 6 pieces, T0±v_i0, the T4/T5 placements, lattice translates in [-3,3]²) are discrete rectangles on the parity sublattice, with bounds affine in k [VAL to 1500, both chains, k = 2..26]. **Lemma S (stretching)**, stated and proved: inserting two columns into a gap ≥ 4 between consecutive critical values preserves disc, EDGE-touching, unique triple point, vertex-disjointness and edge-emptiness. Mechanical check: 53 stretched configurations per chain, 0 differences. K0 = 7 is derived by script from all same-axis affine differences, so k = 2..8 covers every k. Table: ALL PASS in both chains. By hand: |T0| = 2k(k+1), T2, the T74 tiling. Relies on 10.12 AFF/SHAPE and 9.7.
+- **Status:** with Ford (11.14), the Ford/Diamond base is written in full except LAYOUT (i), frame equivariance for the rotation and shift classes. Neither table is refereed yet; R16 has them queued (Diamond first, with Lemma S's threshold against the script's criterion). L23 is listing every relied-on statement with its referee status.
+- **Clean rerun:** annals_diamondbase 1500 IDENTICAL.
+- **L24** parked (T_k) in LAP 13.13 and started on (R1-base): a probe of whether each base state re-reads as a face of A's own figure, then symbolic identities via P4 ρ-uniqueness.
+- README: the base paragraph, the open list and the L23 row now say both tables are written and unrefereed, with one step (layout in rotated and shifted orientations) left.
+
+## 2026-12-13 21:12Z (L24 cb31c22, b31f46d; L31 3c898ef; L8 325eb4e)
+
+- **L24 13.12: wall touching (T_k) not proved; parked with its sharpest form.** Route 1 (top wall plus mirror): Thm 13.1 holds on the top wall too, but the mirror only transfers touching, it does not create it. Route 2: U* is least, so raising never contradicts anything, and lowering is blocked away from the wall (13.8, 13.10). With the interior neighbours owned, F(0,Y) = Lap F(1,Y) − e(1,Y), so touching ⟺ some owned wall-adjacent cell has e = Lap F. The open input is where the identity's boundary value-3 cells fall relative to the Ford web. [cert]: W = 3001 side 41/41, top 24/24; W = 4800 side 91/91, top 39/39; ladder levels 0-5; 600/1000 via L31's R1 tables. (T_k) belongs to the c(W) theory, not the main proof. **L24 is reassigned to prove (R1-base)**, which is on the main proof's critical path and was unowned.
+- **L31 3c898ef: logs committed** for selfpin, combine, sidecell, minaxis and top_step (full table and 1479). The Y_c = a_{k+1} − a_k identification is exact at 600 and 1000 for all 15 chain saddles. Row 146 = yd + 1 is in Y0's block on the centre column, so the top step is the choice of Y0's cell structure. All three W = 1000 candidates satisfy T_0, T_1, the Y0-Y1 saddle (so M_0) and the Y0-P0 rung. **So the deciding minimality is a different statement from (M_0).**
+- **Clean reruns, all IDENTICAL:** L31 selfpin, combine_full, sidecell_full, minaxis_full, top_step blind and extracted (full table), combine_1479 and sidecell_1479. L24 tcheck 4800 matches the 4800 lines of tcheck.log.
+- **L8 325eb4e** (covering lemma W2-cover and the Lemma Y (ii) certificate semantics): CI green (run 49159160612), merged. Later commits (lemmaYTheorem, f6ebae8) are awaiting CI.
+
+## 2026-12-13 21:10Z (L23 91046ce; reruns)
+
+- **L23 M42: the referee_17 FIX set is complete** (with M39 de32297), and no conclusion changed. The sec. 8.3 induction statement now replaces "modulo (R) at every level": strong induction on c0, inputs C1, C4, Q1, Y and Y's parents, all with curvature < c0, and the base does not use (R). annals_79.sym accepts T5 only for the rotation pair given by the successor rule (l.847); the rerun has all 12 hits unchanged, logged as annals_79_rot_600.log beside the old log. The sec. 4 base dependency is counted by script (98 circles per orientation, 196/732). l.840 is cited. USES row 15 now reads "Ford/Diamond base: NOT in Annals; [cert to 1500]; tables in progress". Sent to R16 for confirmation.
+- **LAYOUT reduced (11.13, per R16 9.4).** For Ford, 9.6 already proves E_i = T_i± by induction on q, and the E_i are the LAYOUT blocks. What remains: (i) frame equivariance for the other orientations (rotation and shift; conjugation was done by R16), and (ii) the double decomposition, which is 9.6 at level q1. So LAYOUT reduces to (i).
+- **Diamond base, design (not yet built).** T1-T5 + Thm 7.4 only (T6 is not claimed at Diamond). Pieces are L1-balls; in rotated coordinates they are squares on the parity sublattice, affine in k. A "stretching lemma" says inserting two lattice lines in a gap between critical values preserves every checked predicate, so a script derives K0 and checks k = 2..K0+1. R16 is checking the stretching lemma before the build. L23 must state and prove it in REPORT, with a mechanical check.
+- **Clean reruns (IDENTICAL):** annals_79 600 with the rotation constraint; L27 ddu_z3 1500 (709 s; junction at a Diamond split tip UNSAT, non-vacuity SAT). Also earlier in this batch: r17_conj, r17_conj_sym, r17_t6lit, annals_79 (old), ford_base.
+- L8 has pushed three new commits (8dcf721, 9bdd314, f6ebae8); CI is in progress on each.
+
+## 2026-12-13 21:09Z (reruns: L31 axisfill 1000; L24 wall suite at 4800; L23 Ford T6)
+
+- **L31 axisfill W = 1000, clean rerun (v_inf recomputed from scratch with hs.c, 292 s): reproduces every number in L31's report.** That covers the differing cells (95,094 and 249,593), max excess (24 and 43), the first difference on the axis at row 146, the removable windows (256 and 192), and the truth with no removable set up to 256. No committed log exists yet to diff against; requested. My output is kept in the scratchpad.
+- **New from the same output:** the top level set of (fill − true) is itself a removable set, one component each: 6,611 cells (rows 163..316, cols 298..500) for (188,0,681), and 3,554 cells (rows 186..315, cols 358..500) for (187,0,682). So the smallest known refutations are about W/7 to W/5 across but only 0.004 to 0.007 W² in area. L31 is measuring how these scale with W, in cells and in L29 pieces, and whether their location is fixed in scaled coordinates. README L31 row updated: c is pinned by least-ness at W = 1000.
+- **L24 wall suite at 4800, from the provenance recipe:** U4800 regenerated with matching sha256; ucheck, wallpin (13.8), wallpin2 (13.10) and wallchannel (13.7) all IDENTICAL to their committed logs.
+- **L23 annals_fordbase 1500 (M41 version, with T6): IDENTICAL.** README updated: the Ford base, T1-T6 and the tiling, is done as finite tables, not yet refereed; T6 holds in the edge sense used, and four pieces meet at single corner points.
+
+## 2026-12-13 21:08Z (L23 7e1faab; L24 d784d76, b79718a)
+
+- **L23 M41: Ford T6 by ratio cells.** The double decomposition (T1+ as a q1-Ford tile with parents q2 and q1-q2) is one formula for both cases 2q2 ≷ q1. All forms are homogeneous; VAL 9024/9024 pieces match the real tiles to 1500. Q4± overlap exactly when q1 > 2q2, as in 5.2. Same 11 ratio cells. In canonical and σ labels, T6's first clause in the EDGE (square) sense and the (b)/(c) footprint inclusions PASS.
+- **Recorded negative:** T6's first clause in the VERTEX (footprint) sense is FALSE at every Ford circle. There are exactly 4 single-vertex corner contacts (T1+/R22, T1-/R20, T2+/R13, T2-/R11), where four Ford pieces meet at a vertex. L23's position: the generic induction is unaffected, because 6.1 is applied only at generic C0 and the IH at Ford Q1/Q2 uses T1-T5. R16 is checking every consumer of T6 at Ford tiles for EDGE-sense use only.
+- **Status:** at Ford quadruples, T1-T5, Thm 7.4 and T6 (EDGE sense) are [proved] given LAYOUT + LATTICE + the v_i0 and double-decomposition identifications. Those are cited and also [cert to 1500]. Not yet refereed. Next: Diamond, then LAYOUT.
+- **L24 13.9 corrected (d784d76)** after L31's selfpin: (M_k) is automatic in the integer model, and "pins a_k" is refuted. Wall touching (T_k) for all k is still open, as a target for the (C) chain.
+- **L24 13.11 pinning closure (pinclosure.py).** Grow a lowered set by the neighbours of its failing cells until only the sink fails. At 3001 the closure reaches 70-99% of the quarter; at 4800, 90-99%. It touches nearly every record (251-313/315 and 561/563), so it is global in cells and in pieces. Caveat: since U* is least, any constant lowering must cascade to the sink, so this is close to tautological. It is an upper description of one certificate, not a lower bound. The meaningful lower-bound object is L31's smallest removable set for a wrong candidate (none within W/7 at W = 1000).
+
+## 2026-12-13 21:07Z (L31 34fc1b6): CORRECTION, wall touching does not pin the free integer; local laws leave one free integer per level
+
+- **Correction to the entry "wall touching and the free integer per level are one question" (L24 13.9).** L31 checked the identification exactly. With both records touching, a chain zero saddle is equivalent to b = b1 + (a+a1+1)/2 (Y) and A = A1 + (B+B1-1)/2 (P), and its cross point is the midpoint of the two wall contacts, i.e. L24's (M_k) [proved; 2647/2647 level pairs]. But in the integer cell model (M_k) is automatic from (T_k)+(T_{k+1})+(Z_k). So **"wall touching at level k+1 pins a_k" is false**: at W = 1000, k = 4, 489 integer level pairs satisfy every wall touch and every contact. The free datum per level is the wall-contact abscissa itself. This claim never entered the README.
+- **Self-pin test (selfpin.py, full table 3..2964).** After the chain substitutions the rung is 7a² - 7B² + p a + q B + r = 0 [proved, sympy]. That is one equation in two unknowns. On an exact mirror level (A1 = b1, B1 = a1+1) N = 0 and the rung vanishes identically on B = a + 1 [proved]. For k ≥ 3, N = 0 in every tested pair (142/1188/920/342 at k = 3..6), with the truth on the mirror line; survivors average 356-1245 in the full range and 11-33 in a scale window, and the count is never unique. For k = 0..2, N ≠ 0 and the survivors are finitely many factorisations (mean about 4.5, max 9), again never unique. Counts grow like W with depth.
+- **Where this leaves c(W).** No rule built from wall touches, chain saddles, the rung and piece formulas determines c, on any width in the table. Together with axisfill (wrong completions are genuine supersolutions, refutable only by removable sets of diameter ≥ ~W/7), what pins c is global minimality. Still open, and not ruled out: a piece-level completion (Θ(W²) cells may be O(polylog) pieces) and cross-level scaling rules (the corner ratio λ = τ²/(τ²+τ+1)). Under the walls rule, L31 is now turning the negative into a machine-proved theorem for all W, scoped to the local-law class.
+- **Wall touching itself** is still needed for the (C) chain and still unproved; L24 continues on it.
+- **Clean rerun:** selfpin full table matches L31's numbers (no committed log yet; requested). U4800 regeneration and wallpin IDENTICAL (logged above); wallpin2, wallchannel and axisfill 1000 still running.
+
+## 2026-12-13 21:05Z (R16 d4f867c; L23 de32297, 01dc02d): the Ford/Diamond base is not in the paper; Ford table started
+
+- **R16, referee_17 sec. 9.** "Modulo the Ford/Diamond base" is NOT a citation of a published proof. Annals sec. 4 proves only odometer statements: existence and uniqueness, Laplacian, Δ ≤ 1, quasi-periodicity and maximality (Lemmas 4.1/4.2, Prop 4.3 for Ford; 4.5/4.6, Prop 4.7 for Diamond). Yet the proof of Lemma 7.3 opens with "we have already addressed the case of Ford circles and diamond circles". Sec. 4 states no tile lemma. The identification of the sec. 4 tile with the Def 7.1 prototile is one sentence for Ford and absent for Diamond. Statements our chain uses at F/D that sec. 4 does not prove: LAYOUT, T1 at F/D Q1, T2, T4/T5 (including (R) with an F/D centre, 196/732), T3/Thm 7.4 tiling, and T6 at Ford with q2 ≥ 2. They are elementary but must be proved. The README now says so, and lists it among the steps we could not follow as written.
+- **L23 M39 (de32297).** R16's 11.12 FIXes: Q4S4 as a step-1 input, the 6.1-EDGE (2) single-vertex 2-cut patch, and status wording. Still pending: the sec. 8.3 induction statement replacing "modulo (R) at every level", the rotation-pair constraint in annals_79.sym, the 196/732 base note, and the l.840 citation.
+- **L23 M40 (01dc02d): Ford base table (annals_fordbase.py).** Canonical frame F = [0,q)², with the LAYOUT blocks as pieces. Every coordinate is a homogeneous linear form in (q1,q2), so every order-type statement depends only on r = q1/q2. Breakpoints derived by script from all form pairs (56 x-forms, 12 y-forms): r ∈ {3/2, 2, 3, 4, 5}, giving 11 cells. All cells pass T1, T3, T4, T5 (the rotation pairs; the non-rotation control fails in every cell) and T74. T2 and the T74 tiling are by hand. VAL: all 896 real Ford circles to 1500 match the symbolic tile under a lattice-compatible D4 map (1648 parent tiles, 0 failures). Status: Ford T1-T5 and Thm 7.4 [proved] given LAYOUT + LATTICE + the v_i0 identification. Not yet refereed; R16 is checking, including whether |F| = q² (quadratic, not order-type) is handled correctly.
+- **Clean reruns:** annals_fordbase 1500 IDENTICAL. L24 U4800 regenerated from the provenance recipe with matching sha256 (1a76c37d...); ucheck IDENTICAL; wallpin IDENTICAL. So 13.8 is now independently reproduced. wallpin2, wallchannel and L31 axisfill are running.
+
+## 2026-12-13 21:04Z (L31 f682d5d; L24 3850dae): the last step of c(W) is decided by global minimality
+
+- **L31, full table.** Certified v_inf for every W from 3 to 2964, contiguous (2962 widths; data/table.tsv, feats.jsonl.gz). The canonical tangent-P1 rule c = 2W + 2a1 + b1 has its hypotheses in 2704/2962 widths and holds in all 2704. The other 258 are P-defect/extraction cases, not counterexamples. The P0 tangent cell is (-(W+1), -(c+1)) in 2930/2962. Ladder collision exclusions hold on the full table.
+- **Side-cell rule as a hard constraint FAILS (sidecell.py).** Unique-and-correct c drops from 569 to 247 (extracted, to 1479) and from 1160 to 578 of 1851 (full table). The rule matches the true [yd > 0] in only 637/1851. For reference, combine.py (P-cusp ∩ Y-top-step) gives c unique and correct in 1699/1851 extracted and 1833/2125 blind on the full table.
+- **Top step at W = 1000 (axisfill.py).** The truth (189,145,681) completes exactly to v_inf. Two wrong candidates, (188,0,681) and (187,0,682), complete to genuine integer supersolutions: Lap ≤ 1 everywhere including the axis, mirror exact, pointwise above v_inf by up to 24 and 43. The first disagreement is on the axis at row 146 = true yd + 1, and the regions of difference are huge (about 95k to 250k cells per half). No local datum separates them; only minimality does. The removable-set search finds no removable set within half-size 192 (or 128) windows, so the refutation has diameter ≥ ~W/7.
+- **[proved] Exact selection rule:** complete each surviving candidate, keep those that pass, take the pointwise-least axis column. It is exact whenever the truth survives, at Θ(W²) cost per candidate. Wrong candidates come in two kinds: above the truth (killed only by minimality) and below it (their fill fails Lap ≤ 1 on 41-63 axis rows; W = 70, 92, 120). selectfill (even W from 60 to 600) is running; the pilot to 300 gives 34/37, with the 3 misses explained as artifacts.
+- **Reading.** Together with L24 13.10 (joint lowering fails at free cells) and L31's earlier no-go for piece-formula plus contact-set tests, this is strong evidence that the information fixing c(W) is non-local at the cell level. It is not a proof that no polylog method exists. The open route is a piece-level completion: Θ(W²) cells may still be O(polylog W) pieces. L31 (wrong-candidate side) and L24 (pinning closure on the true U*) now measure the same object from both sides, in pieces as well as cells.
+- **L24 3850dae: provenance for the W = 4800 inputs.** U4800.npy is regenerated from L29 2b2bf92 + the verified identity file via ucheck.py, which certifies Lap U = e, e ≤ 3 and the Dhar burning test on all 8,640,000 quarter cells, so U = U*. My regeneration and reruns of wallpin/wallpin2/wallchannel are running, as is a rerun of axisfill 1000. L31 has been asked to commit logs for every number in RECURSION 2.7 (none were committed with f682d5d).
+
+## 2026-12-13 21:02Z (R16 e15d5cd; L24 8da184f, a5fd2f1)
+
+- **R16, referee_17 sec. 8: the six-order proof of (R) is PASS.** (a) The six orders are exhaustive: ties occur only at c3 = c4 = 1 (mirror c2 = c4 = 1), and with c2 > c3 there are 3 positions for c4, giving 3 + 3 orders. The inputs are only IH + Q4S4 + Def 7.1/inverse-step offsets, with nothing at level C0. (b) r17_R_sym.py re-implements the step with the rotation-pair constraint, all six orders, s = 1 and 3. Per-order mutants MC, MV and MR are caught 6/6; the MG control is unchanged 6/6, which is why the c3 = c4 = 1 tie is safe. (c) "(R) at every level" is a well-founded strong induction on c0: every input has curvature < c0, and the sec. 4 base does not use (R). b261450 confirmed PASS. **Claim 7.9 is [proved] from the IH; T6/T1/T2 are [proved] modulo the Ford/Diamond base.** Only write-up FIXes remain, now with L23.
+- **L24, LAP 13.10 (wallpin2.py, 4800): joint least action does not isolate the wall.** Lowering U* by 1 on the union of a zero-saddle pair's owned cells is inadmissible with the side wall discounted in 224/224 cases. The same holds for the 89-record component (both walls discounted), all 91 wall records, and all 563 records. Failures sit where the set borders unowned cells (residue bands, creases, small pieces). So a least-action proof of (M_k) would have to include L29's free cells. Isolated records: #1 is the band piece (2,0,0) with U* = X(X - L), which touches identically and is a separate base case; #470 is P_5, isolated only because P_4 and P_6 are missing from L29's segmentation. (M_k) stays open [cert].
+- **Next for L24: the pinning closure.** Grow the lowered set by its non-wall failures until all failures are wall-adjacent, and measure the closure's size and spread across 600/3001/4800. A bounded closure per level type would give (M_k) a finite certificate. A closure that grows with W would support L31's Θ(W²) picture.
+- **Clean rerun:** r17_R_sym IDENTICAL. wallpin2 needs U4800.npy, which is still pending provenance.
+
+## 2026-12-13 21:01Z (R16 909fed1): the Lemma 7.3 re-proof stands modulo the Ford/Diamond base
+
+- **R16 refereed L23 M37, the proof of (R) through exact T5 instances: PASS WITH FIX.** An independent real-data check (r17_R_t5.py, the real Def 9.3 placements, the centre circle's actual stored quadruple) finds 1464/1464 triples that are exact T5 instances with (i,j) a rotation pair, and 0 that match only in the wrong order. The opposite-sense mutant fails 1464/1464. FIX: annals_79.sym accepts any two distinct parents, so as a proof it must impose the rotation-pair constraint. That follows from the successor rule (l.847), and L23's printed hits are exactly those pairs, so no conclusion changes. "Child = larger curvature" PASS (l.840). Ordering clean.
+- **Dependency made explicit:** the centre quadruple is Ford/Diamond in 196/732 triples per orientation, so (R) also uses the sec. 4 base.
+- **Status.** With the small FIXes written (F1/F2, RING scope, Q4S4 input, the 6.1-EDGE (2) 2-cut patch, the rotation-pair constraint), T6, T1, T2 and Claim 7.9 read "[proved] modulo the Ford/Diamond base". R14's circular step is closed.
+- **R16's README warning** (do not say "no reflection maps the decompositions") was already satisfied: the README has carried the correct wording since 39f668b, and L23 retracted the false sentence in b261450.
+- **Next.** L23 writes all the FIXes in one commit, then builds the Ford base table, then Diamond (AFF), then LAYOUT. R16 reads Annals sec. 4 against what our chain uses at Ford/Diamond tiles, to decide whether the base is a citation of a published proof or a gap.
+- **Reruns (clean copy).** r17_R_t5 600 IDENTICAL; its --mutant run IDENTICAL (FAIL as intended). L24 wallchain 4800 IDENTICAL. L27 dug_local 600 IDENTICAL. L24 wallpin is not rerunnable: its input U4800.npy is uncommitted with no recorded provenance, and L24 has been asked for the producing command and sha256.
+- README: the 7.3 paragraph, the open list and the L23/referee rows now say the re-proof stands modulo the base cases.
+
+## 2026-12-13 20:59Z (L24 3ba1445, L27 829086f): wall touching and the free integer per level are one question
+
+- **L24, LAP 13.9 (wallchain.py, 4800).** Lemma 13.5 [proved, sympy]: for two wall records with U_XX = 2, D = E_i - E_j = B X (Y - Y_c) + d(Y), Y_c = -(βx_i - βx_j)/B. So a zero saddle holds iff the two wall parabolas meet at the cross row Y_c. Level-indexed implication [proved]: (T_k) wall touch + (Z_k) zero saddle + (M_k) "Y_c is a meeting point of two parabolas with minimum -1/8" ⟹ (T_{k+1}); conversely (T_k)+(T_{k+1})+(Z_k) ⟹ (M_k). The base (T_0) is R1. Data: 224 zero-saddle wall pairs, all touching; 42/42 equal-leading-coefficient pairs satisfy the midpoint form; the zero-saddle graph on the 91 records is one component of 89 plus 2 isolated ladder records.
+- **Consequence (L24's claim, relayed to L31 for an exact check).** (M_k) does not follow from contacts. Y_c is the contact-abscissa difference of consecutive levels, which L24 identifies with L31's free per-level integer a_k. If that identification holds, "wall touching" and "what fixes c(W) level by level" are the same open statement, (M_k). That is the sharpest form of the c(W) wall so far. Next for L24: joint least action on a pair or chain of levels. Next for L31: verify Y_c = a_k exactly at 600 and 1000, then test (M_k) as a bottom-up self-pin.
+- **L27, W2 10.5 (dug_local.py, 600).** The local 6×6 picture around DUg split tips is n-stable: 72/80 groups have one pattern for all n, and the other 8 (next to the c = 4 Ford block) differ only between n = 2 and n ≥ 3. That supports an induction with finite base. DUg stays [cert 600]; the depth-2 encoding is under way.
+- Clean reruns: L21 ford_base 600 IDENTICAL. L24 wallchain and wallpin, and L27 dug_local and dug_explore, are running.
+
+## 2026-12-13 20:58Z (R16 0d0f14b, 06ef162; L23 b261450)
+
+- **R16: the Claim 7.9 reduction (L23 REPORT 11.12) is a PASS, line by line, with no new circularity.** Inputs are IH (C1, C4, Q1), Q4- = S4+, the Def 7.1 offsets and the local statement (R). So R14's circular chain is broken, and M33 and T6 inherit "modulo (R)". Small FIXes: list Q4- = S4+ among step 1's inputs; status "modulo (R) at every level". (R) itself stays open from R16's side: cert 732/732, and L23's six-order proof is now with R16.
+- **R16: 6.1-EDGE (2) PASS WITH FIX.** When both consecutive components are single vertices, T2 ∩ T3 can be the whole other arc and be connected. Patch: {T1,T3} is then a 2-cut of G, contradicting 3-connectivity. P3 lift checks PASS (mutants caught).
+- **R16: L21 JC 2.38 items 1-5 PASS.** Only phi survives the R-index mutants. One wording FIX, so the first bullet does not read as circular. "Exactly one relation flips" is a complete account of the mirror case.
+- **L23 b261450:** retracts REPORT 11.7's "54/54, no reflection maps the decompositions" (an uncommitted inline script) and the "conjugation is not the right reduction" sentence. Final position: the Annals normalisation is valid, with (G1)-(G3) unstated in the paper. T1 F1/F2 and T2 wording fixes applied. USES.md flags downstream consumers that must transport labels at mirror circles. Assessment 11.13: the Ford and Diamond base cases are provable as finite symbolic tables; LAYOUT (sec. 4's Ford odometer tile is the block layout) remains as a cited + cert item.
+- **Reruns (clean copy, IDENTICAL):** r17_m35_mutants 300 (all mutants caught). The earlier batch (r17_conj, r17_conj_sym, r17_t6lit, annals_79) is also IDENTICAL.
+- README: the 7.9 paragraph now says the reduction is refereed and the proof of (R) is with the referee.
+
+## 2026-12-13 20:57Z (L24 e871a1e, L27 359b055; reruns)
+
+- **L24, LAP 13.8 (wallpin.py, 4800).** The question "is wall touching equivalent to k_v-minimality?" is empty: k_v = 0 holds automatically, because records are normalised to F = U* on owned cells. Informative replacement: lower one record by 1 on its own domain. Result: inadmissible for 91/91 wall records even after discounting the wall (90/91 fail off the wall column). So each wall record's constant is pinned by its contacts with neighbouring pieces, not by the wall. Wall touching is an independent fact [cert 91/91], with proof open. Next: a level-indexed implication from the ladder chain's zero-saddle contacts plus where the chain meets the wall, composable with L31's bottom-up self-pin test.
+- **L27, W2 10.4 (dug_explore.py, 600).** At split tips of Diamond subtiles in DUg circles, the two outside squares are: both outside T0 (88), in one generic subtile (88), or one outside plus one in another subtile (160). Never two different subtiles (0). So a split tip is never a junction [cert 600]. The obstacle to a z3 proof is that the DUg subtiles are generic tiles, not balls. Next: depth-2 encoding (X's own D_k- and U-pieces near the tip, affine in n), with a cell-for-cell footprint check committed before any z3 run.
+- **Clean reruns (IDENTICAL to committed logs):** R16 r17_conj 600, r17_conj_sym, r17_t6lit 600; L23 annals_79 600 (current version). Still running: L21 ford_base 600, L27 ddu_z3 1500.
+
+## 2026-12-13 20:55Z (R16 7084017; L23 5806e40/1c1e5b8/2dbf840; L27 a5fe54c; L21 1af369a/ae0587d)
+
+**R16, referee_17 (tasks 1-2).**
+- T1 (i = 1): PASS WITH FIX. (F1) "any 5 of the 6 tiles connected and co-connected" was unchecked; now [cert] by R16 (r17_t12 C5 on G's lift). (F2) "no lattice vertex in 4 tiles" needed for passing from G's dual cells to tiles; 2-line proof from P.ints supplied.
+- T2: PASS WITH FIX (SYM, RING reruns identical, mutants rejected; Brouwer/component step complete). Scope sentence wrong: phi is an isomorphism G_m -> G, not an automorphism.
+- Ordering: PASS; T1/T2 inherit only the 7.9 issue (now fixed, below).
+- **Mirror circles: Annals' normalisation DOES justify the relabelled decomposition** [proved symbolically + cert 210/210 on all 30 labelled tiles, r17_conj.py]. Conjugation kappa(z) = conj(z) maps each mirror circle's tile and Def. 9.3 decomposition piece for piece onto the conjugate Annals-order circle's; v transforms as v -> eps·i·conj(v) with indices reversed; induced label map phi (eps = +1) or sigma∘phi (eps = -1).
+- So L23's 11.7 claim ("not the reflection of any Annals-order decomposition, 4 reflections 54/54 negative") and 11.11(a) ("conjugation is not the right reduction") are FALSE; the 54/54 check is in no committed script. R14's sec. 9 ruling relied on that claim. **Correction to my README and FINDINGS entries since 20:41Z**: the "we could not follow the reflection step" wording is withdrawn; README now says the referee showed the step works and the earlier note rested on an uncommitted check.
+- What Annals leaves unstated (fixable, not false): (G1) the v-law under conjugation (l.1052-1063 says "in the obvious way"); (G2) conjugation-equivariance of Def. 7.1 prototiles; (G3) T6 and G are label statements: a mirror circle in its own clockwise labels satisfies T6's hypothesis but T6's first clause is false there (176/176); it holds in the transported labels, which Annals gets implicitly from c1 >= c2 >= c3 (l.1418, l.1520).
+- Lesson logged: a negative claim from an uncommitted check propagated through a referee ruling and the README within 20 minutes. Rule going forward: no README change on a claim whose check is not committed and rerun.
+
+**L23 M37: Claim 7.9 fix complete** (5806e40, wording 1c1e5b8, counts 2dbf840; REPORT 11.12). (R) [proved, exact, POLY degree 1] in all six tangency orders: with reverse vectors from Lemma 5.1(c), v(child, parent) = i v(parent, child), child = larger curvature, both (Q2+,S3-,S4+) and (Q3+,S2-,S4+) are exact T5 instances (rotation i^s) of the quadruple whose child is the youngest of C2, C3, C4 (curvature < c0, so in the IH or the Ford/Diamond base). Ties only at c3 = c4 = 1 (Diamond Q1), centred at C2. The M35 "mixed flips" were an artefact (reverse vectors built by negation). Orders among 732 circles: c2>c3>c4 78 (+14 ties), c2>c4>c3 94, c4>c2>c3 180 per orientation. So 7.9 ⟸ IH; T6 [proved] modulo the Ford/Diamond base, pending R16 (task 3).
+
+**L27 (a5fe54c, W2.md sec. 10): (T7-D) on DDU and DFU.**
+- Split-tip lemma [proved]: at each Diamond split tip the two unit pieces belong to different unit parents (Lemma 4.5, Def. 9.3, central symmetry Lemma 9.5).
+- AFF in k [cert 24/24 series to 1500]: subtile centroids and radii affine in k, kind and split axis constant; junction offsets affine on all 4 shape keys.
+- (T7-D) on DDU, all k >= 3 [proved given AFF (L23 10.12), Def 7.1, SHAPE, SPLIT axis]: z3 UNSAT for all 16 (key x Diamond subtile) cases for every integer k >= 3; pole version SAT in all 16 (non-vacuous). DFU (k = 2): 4 circles, exhaustive, all 8 junctions at poles.
+- Not covered: DUg (next), DDg/Dgg, deeper levels, (B) Diamond clause one level down.
+
+**L21 (1af369a, ae0587d; JC.md 2.40, ford_base.py).**
+- (B) Ford clause ⟺ (B-F): the world direction at x is the line direction, u = ±v(L, C_A) [proved reduction: a Ford tile is a q x q block, so a two-square boundary vertex is never a corner]; (B-F) [cert 1240/1240 to 600, direction unique].
+- Slot-1 Ford A forces c4(X) = 0 [proved].
+- Pattern table [cert 600]: centre and slots 2/3 split same-sign at one of eight seam-end positions (L23 10.14 E2/E4); slot 1 one-owner at a line-facing side point, split one level down (L24 10.5).
+- Next: z3 proof for the c4 = 0 family (explicit squares in (q1, q2)); check whether L27's affinity route covers the 808 c4 > 0 cases.
+
+## 2026-12-13 20:53Z (L24 ca22d5d; L23 4948833; L30 81dbf80)
+
+**L24 LAP 13.7 (wallchannel.py) [cert, W = 4800, U* from L1's verified identity]: the single-function channel condition is FALSE.** For 85/91 wall records (ladder and Ford, e.g. record 0 A = (2,1,0), record 4 Ford q = 2) the component of {F < U* + 1} through the owned cells reaches another sink side at a cell with F <= 0 (all four sides 50, right + bottom 18, top 16, right 1). F falls below U* + 1 on large regions off its domain. This refutes the single-function minimality route, not (R1'). Status: (R1') ⟺ wall touching [proved]; wall touching [cert 91/91]; proof open, now multi-piece (L29's domain-restricted system; first check whether wall touching ⟺ minimality of k_v).
+
+**L23 M36 (4948833).** L23 concedes l.1592 to R14 (M33 sentence retracted): sigma needs its own proof (now proved twice, pending R16). R14 item 6 re-read in sigma labels: the 7.9 reduction names only C1, C4 (fixed by phi); sigma(T1+) = T1- uses w1 = (v32 - i v32)/2 in both orientations; (R) is phi-invariant (phi swaps the two triples), cert 366/366 on mirror circles; L+ and the overlap-face path map to themselves. So item 6 is [proved] in sigma labels modulo (R). Next: (R)'s six tangency orders.
+
+**L30 WINDOW.md sec. 10 (global_records.py, single_piece_lp.py).**
+- Whole records (no domains), each shifted to be >= 0 on the sink: validity [proved] (Lap <= 3 on a full period block per record). Error [cert]: 0.0129/0.0133/0.0133 L^2 at (xc, b/2), 0.0168/0.0176/0.0177 L^2 at (xc, 0.45L), at 600/3001/4800. Best record always P0; its shift is forced on the top sink row: s_P0 = g(xc) - T(c+1) = MY - pd ~ beta^2 L^2/2 [proved; 6045 at 600].
+- **Certified exclusion per W**: class K_glob = {q + p : q real quadratic, p periodic with |p| <= 2, Lap <= 3 everywhere, >= 0 on the sink} and mins of members. LP with exact rational dual (5-6 active constraints, checked in Fractions): error >= 0.0086/0.0088/0.0088 L^2 at the Y0 point and >= 0.0048/0.0051/0.0051 L^2 at the P0 point. All-W version via the continuum LP not done. So domains (gluing) are unavoidable for an O(L) barrier.
+- u_R [measured]: U* - u_R = 0.0173 L^2 at (xc, b/2), 0.0446 L^2 at (xc, 0.45L), constant across widths: the lower side is Theta(L^2) too.
+- Orchestrator rerun (clean copy, my own certified v600.bin): global_records 600 reproduces 0.0129 / 0.0168 L^2 and the P0 shift 6045; single_piece_lp 600 900 56 -26096 2 and 600 900 270 -80443 2 reproduce the exact duals (>= 3092.7 and >= 1746.4). u_R gap at P0 at 600 is 16185 = 0.0448 L^2 (L30's text rounds to 0.0446).
+- Next (assigned): least-action repair of the domain-glued barrier w_r (sec. 6 shows w - v = 0 at the axis and readout = true c at r = 0..5 for 3001/4800, failing only through Lap > 3 on rim cells). Compute the smallest admissible w' >= w and measure the raise at the axis and its spread. Local repair would make the filler exist.
+
+## 2026-12-13 20:51Z (L23 fdcc6f4, REPORT 11.12): Claim 7.9 circularity reduced to a local statement (R)
+
+- R14's finding confirmed by L23. Route (i) gives a proved REDUCTION (pending R16): 7.9 ⟸ IH + (R), where (R): some square of T1+\Q4- and some square of T1-\S4+ share an edge e with an endpoint on dQ4-. Proof: gamma = alpha·sigma(alpha) through e has odd winding about Q4- (sigma-symmetry), splits as B·A with B ⊂ |T1-|, A ⊂ |T1+| joined inside |T1+| ∩ |T1-|; both simply connected by the IH, so winding 0 off T1+ ∪ T1-; contradiction by the segment argument. Uses only T1/T2 for C1, C4, T1 for Q1 and Def 7.1 offsets (no T1(C0), no 6.1 at this level, no 5.4 (ii)).
+- (R) ⟸ (Q2+,S3-,S4+) or (Q3+,S2-,S4+) touching [cert 732/732 circles with c4 > 0 to 600, 366 per orientation, at most one unit parent]. Symbolically both are T5 patterns only with mixed child/parent flips; tying them to an IH quadruple depends on the six tangency orders of C2, C3, C4 (Annals' remark on topology vs cases). OPEN; L23 doing the 6 x 2 case split.
+- Route (ii) fails as an identity check: G(Q1)-neighbours of Q4- overlap T1- in contacts of 2 to 16 vertices, growing, so no bounded pattern.
+- T6 is now [proved] modulo (R), not yet refereed; M33's T1 (i=1) and T2 use 6.1's conclusions at C0 and inherit "modulo (R)". USES row 15 keeps T6 at [cited + cert] until (R) is refereed.
+- R14 FIX items done: P3 lift checks (simplicial, 18 edge orbits; connected, index 1; orientable, 12 face orbits); 6.1-EDGE (2) restated.
+- Routed to R16 as priority. L8: CI stays a single heavy shard (about 95 min) for auditability.
+
+## 2026-12-13 20:50Z (L31 8435a50 + c32e76b): two-sided intersection gives c in 90%; Y-ladder recursion
+
+- [cert, combine.py, whole table] Intersect P-side cusp candidates with Y-side top-step candidates: exactly {true c} in 800/890 (extracted Y0 cell) and 834/983 (blind chain-derived Y0 cell). Most failures are empty intersections (65, 73) from thin unextracted P1 c-cells; about 25 widths are genuinely two-valued on both sides (e.g. W = 109, {74, 75}). W = 1000: {681, 682} ∩ {681, 683} = {681}.
+- [proved where contacts join tangent cells] s0 = b1(Y) + (a0 + a1(Y) + 1)/2 + 1, and recursively s0 = b_K + sum_{k<K} (a_k + a_{k+1} + 1)/2 + 1: the mirror of c = 2W + 2a1 + b1. Reproduces true s0 in 871/1298 widths (W >= 60) along the longest tangent chain (depth 1-6); failures go through defect cells.
+- L31's reading: each level adds a free contact abscissa a_k of size O(L), pinned by the cusp/rung/wall selection, which so far needs U* on a triangle or a least-action step. Same wall on both ladders.
+- Not accepted as a wall yet. Since wrong members bind only at the cusp above, the rung and the wall touch (never the cusp below), I asked L31 to test whether each level pins itself from local laws alone: P_k wall touch (L24 Thm 13.1), Y_k wall touch, P_k-Y_k rung zero saddle (L24 Thm 13.2 / L30), i.e. three conditions for two free integers, bottom-up from the corner. If unique, c(W) follows in polylog time and L24's wall-touching proof is the key lemma.
+
+## 2026-12-13 20:49Z (L31 9e8cdca + 56d5d79): top step not closed; every centre-column identity exhausted
+
+- Candidate (i) (below-cell contact with P0's defect cell) is the rung condition, automatic by L30. L16's slope identity b + c - [yd>0] - [pd>0] = -1 - s0 is also automatic (survivor sets identical with and without it). The W = 1000 survivors (187,0), (188,0), (189,145) satisfy every centre-column identity.
+- Preference rules (prefer yd > 0, then largest Y1 contact area or largest b) move c-unique-correct from 569 to 599-603 of 890. Post-hoc tie-breaks, not counted as progress.
+- Blind Y0 top cell from the Y0-Y1 chain (a0 in {-xc, -xc+1}, b0 = b1 + (a0 + a1 + 1)/2): true s0 among 1-2 candidates in 1273/1414 widths (W >= 60); over 1298 widths with a tangent Y1 cell, true (b, yd) survives 903 (70%), c unique and correct 522 (40%); W = 3001 gains a spurious (562, 0, 2046).
+- So the missing datum is off-axis (the Y defect's vertex / vertical-edge geometry, or a Y0 side-cell contact). Next: test those as hard constraints; else find the first cell where the candidate completions disagree.
+
+## 2026-12-13 20:48Z (L21 e3cf9c3; L30 ec810dd): order choice agrees; s0 window and the residue filler
+
+**L21 (e3cf9c3, JC.md 2.39, order_cmp.py):** per-circle order choice (up_succ.py) vs L23's annals_succ.py --unit on every circle with no line and at most one unit parent, c <= 600: AGREE 840/840, 0 disagreements. L21 now on (B) Ford + centre base clauses.
+
+**L30 (ec810dd, WINDOW.md sec. 9).**
+- [measured, cW.tsv, W >= 200] s0 + (h + beta)L lies in [1.50, 3.62], a 2.1-cell window with no drift over 200..2963 and 4779..4830.
+- [proved, given the centre-column pattern] for y <= b: v(xc, y) = g + s0 y + y(y-1) - (y - yd)^+, so an axis barrier with error E in the Y0 block gives |s0 - s0_cont| <= E/y + O(1). The s0 bound is exactly the one-point target at a Y0 row (y ~ beta L/2), needing O(L) accuracy; neither easier nor harder. Also s0 = -1 - b - c + [yd] + [pd].
+- [cert 3001/4800] r = 0 piece-barrier violations inside record boxes scale like the rim (Y0 6277 -> 14596, Y1 9575 -> 22581, P1 26414 -> 57115), density ~2.4% of box area, the same on the Y ladder as elsewhere.
+- L30's conclusion: the present barrier method cannot bound s0; the missing object is an explicit residue filler that glues. Under the walls rule this is not a wall yet. Assigned a concrete construction: (1) measure u_R's gap at the Y0 axis point; (2) upper barrier = min over continuum-built records, each shifted up by the least integer making it >= 0 on the sink (admissible since every record has Lap <= 3 on Z^2 and any admissible function is >= U*), measure its error vs W; (3) if it fails, certify the smallest obstruction.
+
+## 2026-12-13 20:47Z (L21 044219f+d3a6a57; L30 183acf9; L25 f4addba): second sigma proof; rung carries no information; L25 closed
+
+**L21 (JC.md 2.38, mirror_sym.py): independent symbolic proof of sigma (R14 items 1-5).** The redirect crossed the work, so sigma now has two proofs (L21 and L23 553cedb).
+- Mirror engine in stored slots: parenthood C2 ∈ par(C3), C3 ∈ par(C1); flips differ from Annals only in v(2,3) = -i v32; all placements (T, R, Q/S via the inverse step) are stored-slot formulas, identical in both normalisations; middle quadruple Q2' = (C3; C2, C5, C6).
+- P1: 18/18 sigma-images of the R-triangles are T3/T4/T5 identities in (v21, v32). P2: S4+ = Q4- identity; 6/6 C2/C3 triples T4. Mutations (Annals flip + sigma, or mirror flips without sigma): P1 14/18, P2 0/6 (agrees with L23's control 4/18 failing).
+- VAL [cert]: 840 circles to 600 (both orders, with and without a unit parent), 24,768 offsets, 0 mismatches.
+- Items 4-5 via 6.1-EDGE's orientation-free conclusion (flagged to R16 to check for circularity). Unit in slot 1 needs nothing beyond 1-5.
+- My clean rerun of mirror_sym 600: IDENTICAL.
+
+**L30 (183acf9, WINDOW.md sec. 8, rung_check.py).**
+- [proved] The Y0-P0 zero saddle is equivalent to Y0's lower cell and P0's upper cell agreeing on two consecutive axis rows (x-part of Y0 has continuous max 1/8; y-difference has leading coefficient 1/2, so zero saddle <=> integer roots m, m+1). Given the centre-column pattern this holds automatically at rows (b, b+1). So the rung carries no information beyond the pattern plus L16's identity.
+- [cert] Window b ± 12: rung + identity with s0 free leaves 2072 / 3455 / 10387 (b', yd') at 600 / 1000 / 3001; with true (s0, yd) the triple (b, c, pd) is unique at all three; with s0 only, c unique at 600 and 3001, {681, 682} at 1000. So Y0's data are pinned by its top slope s0, i.e. by the Y0-Y1 chain. L31's residual ambiguity was s0 ambiguity.
+- L29's leak cells are residue-rim cells (23/28/29 gap cells for k = 1/2/3 at 3001, 50-65% adjacent to r = 0 barrier violations), but only about 60 of the 64,299 violations; the rim is mostly general residue.
+- Split: L31 does s0 exactly from Y1 data and recurses down the Y ladder; L30 tries |s0 - s0_continuum| <= C uniformly in W (an O(1) window for c(W) with L16's identity).
+- My clean rerun of rung_check at 600 on my own v600.bin matches WINDOW.md (2072 / 1 / 114, c = {409}).
+
+**L25 (f4addba): R15's fixes L25-1..7 applied; line closed.** Final open inputs: (DF-b) for K2 (⟺ (N1), which follows from (P)+(B)); L23 REPORT 10.15 for (M) at unit directions (R17 refereeing).
+
+**Reruns:** L31 ydpin and top_step reproduce RECURSION.md counts exactly (677 tested / 262 / 130; 890 / 861 / 346 / 569). In several widths where the true (b, yd) is lost, the surviving "no defect, b - 1" still gives the correct c, since c depends only on MY = T(b) - yd.
+
+## 2026-12-13 20:45Z (L24 5e35b13+59f6f2a; L31 192927f+792ff31; R17 opened)
+
+**L24 LAP 13.6.**
+- (a) [proved] every record's U-Hessian = v-Hessian + diag(2,0), so F = X^2 + V with Lap F = 2 + Lap g_C <= 3: every version is admissible on Z^2.
+- (b) [proved] u_R is not needed: by L29 Lemma 2 every admissible function is >= U*.
+- Refined undercut lemma [proved, from L29 Lemma 6's proof]: if Lap F <= 3 on Z^2, every component of {F < U*} contains a cell adjacent to a sink cell s with F(s) < 0.
+- Thm 13.3 [proved]: if a wall record owns a cell and F(0,.) >= 1 on its whole wall column, the owned cells' component of {F - 1 < U*} must reach a sink cell with F <= 0 off that wall. So (R1') ⟸ no undercut channel {F < U* + 1} from the record to another sink side. Replaces the strip-lowering heuristic. Open: the channel condition. Next: certify it at 4800 (91 records), then separating curves via neighbour pieces (two-quadratic inequalities per family).
+- 59f6f2a: R15's two LAP nits fixed.
+
+**L31 top step.**
+- 192927f (ydpin.py) [cert, table 3..1479]: yd from the Y0-Y1 chain alone: the true yd is a candidate in 262/291 widths with yd > 0 and Y0's centre cell extracted; candidate sets of size 1/2/3/4 in 146/101/32/3; exactly {yd} in 130. The chain alone does not pin yd. 386 widths are lost to crease extraction (dxx v = -2 fails the 3x3 test).
+- 792ff31 (top_step.py) [cert]: (b, yd) from Y1 data + the S(0) rung zero saddle, with L16's identities: unique and correct at 600; at 1000 survivors (187,0), (188,0), (189,145) give c in {682, 681}; at 3001 two survivors, both c = 2045. Over 890 widths: true (b, yd) survives 861 (97%), unique 346, c unique and correct 569 (64%). Residual: near-binary "Y defect present" vs "no defect, b - 1" (T(b) - yd vs T(b-1) differ by b - yd). Next: the extra contact (below-cell vs P0 defect line, or a Y0 side cell); fix extraction.
+
+**R15** declined 10.15 for independence. **R17** opened (session_01Vp5YgVN1fsC6nj75RRLcrs, full-network env, branch claude/referee-17, report docs/referee_18.md): L23 REPORT 10.15 as used by UPRIME, Lemma U and JOINTS (W2).
+
+**Reruns (clean copy, IDENTICAL):** L23 annals_mirror_sym, annals_76sym 600 --mirror, --mirror --unit, annals_rho 600 --mirror --unit.
+
+## 2026-12-13 20:44Z (L23 553cedb; R15 5591a39; L29 0c19216): sigma proved for P1-P4; R15 item 5 and Lemma U; leak scale
+
+**L23 M34 (REPORT 11.11, annals_mirror_sym.py).**
+- P2 VAL on mirror circles PASS, 2384/2384 (annals_76sym_mirror_600.log); with one unit parent, 9648 offsets over 4 classes, 0 failures.
+- sigma [proved for P1-P4, pending R16]: Def 7.1's offset (v - iv)/2 is chiral, so Annals' "possibly conjugating" does not literally reduce mirror circles (L23 now agrees with R14: a citation gap, not a false statement). In stored labels the mirror genealogy flips exactly one Lemma 5.1(c) relation, v23 = -i v32. Exact, POLY degree 1: 18/18 relabelled Claim 7.5 triangles are T3/T4/T5 identities, 6/6 P2 triples are T4; control without relabelling: 4/18 fail. P3/P4 transfer by graph isomorphism; 11.10 applies to G_m = phi(G).
+- Unit-parent: generic() wrongly excluded c3 = 1, c0 > 4 (in Annals' scope). With --unit at 600: P4 2520+2520 unique vertices, 12 distinct rho per circle; matcher 10080 rows over 840 circles, 5976 matched, 4104 terminal, 0 ambiguous; self-test 420/420. Agrees with L21 4c5cd23.
+- Open: 5.4 (Claim 7.9) and 5.5 (L+) re-read under the flipped genealogy (R14 item 6), with the 7.9 ordering fix.
+- L21's parallel sigma assignment cancelled (duplicate); L21 cross-checks its order choice against L23's relabelling, then (B) Ford and centre base clauses.
+
+**R15 (referee_15 secs. 5-9).**
+- L25 CHAINS: ledger PASS WITH FIXES; 2.5, 2.6 PASS; K2 PASS WITH NITS [proved mod cited + (DF-b)]; (M) PASS WITH FIXES. Fixes L25-1..7 routed to L25.
+- Lemma U: (E) correct; telescoping valid (it is Annals 9.8's own argument); but the 1-i step is NOT the only uncovered point. Lemma U, UPRIME and JOINTS (W2) all rest on the whole 9.7 induction at c_i = 1 under delta (L23 REPORT 10.15, unrefereed). In a second translation class (z -> z+i) the invariant delta is right 840/840 and the parity rule wrong 840/840. So "(PA_1) not needed" holds for the statement only. 10.15 is now the single unrefereed node under (U'), (M) at unit directions and (W2); offered to R15 as referee_18.
+- New harmless Annals typo: Lemma 9.6 domain list R_i^3 = T_i^- - v_0j should be + v_0j.
+- Fix pass: SS-1..4, LE-1..3, DS-1/2 applied (PASS); reruns of dsz3/sssym identical; two LAP nits to L24.
+- (DF-a) upgraded to [proved] at c > 4 via sssym step B; (DF) = (DF-b) <=> (N1).
+
+**L29 (0c19216, leak_scale.py) [measured].** Corner-fill leak at k = 2: closing radius 5 at 600 (P2 extent 91), 31 at 3001 (P2 extent 465); radius / P2 extent 0.055 -> 0.067. The gap scales with the level, not an O(1) lattice defect: a continuum-scale interstice at the rung, filled by pieces too small to resolve at that level.
+
+**Reruns (clean copy, IDENTICAL to committed logs):** L21 up_rho 300/600, up_succ 300/600; L24 diamondmin, walldeficit 4800; L31 uppin 600 reproduces RECURSION.md (cusp {409,410}, rung {408,409}, both {409}).
+
+## 2026-12-13 20:42Z (R14 c417fe8; L21 4c5cd23; L31 45a9a98; L29 1d1f6a6+2deb350; L24 cff80ff+ec7f00e)
+
+**R14 scope ruling (referee_16 sec. 9).** The mirror relabelling sigma needs a proof. Annals' WLOG at l.1520 is not available (the swap is conjugation, which reverses clockwise; no reflection maps the decompositions). 6.1-EDGE is abstract and unaffected. T6, P1, P2, P4 are proved only on Annals-order circles; mirror circles [cert 2520/2520 to 600]. Items to prove: (1) mirror-normalisation engine, (2) P1 under sigma, (3) P2 under sigma (+ VAL), (4) G = sigma(figure), (5) P4 sources, (6) L+/overlap and 7.9 in sigma labels. This contradicts L23's M33 reading of l.1592; R16 adjudicates. I reverted the README to "certified, not proved; sessions disagree on whether the paper's symmetry gives it". Assigned: L21 items 1-5, L23 item 6 with the 7.9 fix.
+
+**L21 (4c5cd23, JC.md 2.37): unit-parent Q closed at [cert].** P4 does not fail at unit-parent Q: once ordered, the unit sits in slot 3, and the matching order (Annals for c(P0)>c(P1)>c(P2), sigma for c(P0)>c(P2)>c(P1)) gives 12/12 unique rho's (90+90 circles at 300, 210+210 at 600). Matcher with one unit parent allowed, c <= 600: 1728 non-unit + 1536 unit-parent matched, 1776 terminal (as L23), 0 ambiguous/unmatched/out-of-scope, self-test 840/840. L23's 768 out-of-scope rows were exactly unit-in-slot-1 Q needing sigma. So (R2) is [cert to 600] on all generic rows, with sigma (itself [cert]) on about half. The README's fifth item is removed; sigma is now load-bearing for both T6 and (R2).
+
+**L31 (45a9a98, uppin.py) [cert 600/1000/3001]: upward pin of P0.** Inputs: extracted P1 and Y0 cells (not blind). Cusp alone: {409,410}, {681,683}, {2045,2046}. Rung (L24's line form) alone: {408,409}, {680,681,682}, {2044,2045,2046}. Both: unique and correct at 600 and 1000, {2045,2046} at 3001. Tying the rung constant de to L16's identity pd = T(c'+1) - g(xc) + MY gives {2045}. But MY = T(b) - yd fixes c by itself via L16's rule, so the top step reduces exactly to Y0's (b, yd) from Y0's own contacts (Y0-Y1 chain, Y0-P0 rung at S(0)). P1's own pin contains P0, so it does depend on c. Assigned: L31 + L30 on (b, yd).
+
+**L29 (1d1f6a6, 2deb350) [cert 600, 3001].**
+- Downward corner fill: exact at k = 0, 1 (600) and k = 0, 1, 3 (3001); leaks at k = 2 (600: 69 cells, rows 47-53 x cols 58-64, at the P2-Y2 rung critical point (117/2, 103/2), closes at dilation 5) and k = 2, 4 (3001: 4107 cells, closes at dilation 31). The leak cells are mostly in no patch (3272/4107), and nearby Ford-type Farey patches do not close it. So "level k fixes everything below" holds only at levels whose P_k, Y_k touch at the rung.
+- Upward fill from level-1 formulas only: exact, c recovered (409; 2045), but the region is 71.9% (600) / 72.2% (3001) of the quarter: correct, no reduction.
+- 4800 full solve: pass 1100, 67k violating cells, falling.
+
+**L24 (cff80ff, ec7f00e): LAP 13.4-13.5.**
+- Diamond Cor. B [machine-proved, diamondmin.py]: psi = g_k - Q_k + x2/2, l = (0, -1/2); z3 proves min psi = -k/(4(k+1)) for all k >= 2, minimisers (±1,0), (±1,2k), (±k,k), two classes, nmin = 2.
+- Diamond (R1') is vacuous in the data: a side-wall record needs 2k(k+1) square (Pell: k = 1, then 8), and none lies near a wall at 4800.
+- Global step for Ford wall touching: local identity [proved] F(0,Y) = Lap F(1,Y) - Lap U*(1,Y); [cert, walldeficit.py] all 91 wall records owning column-1 cells have F(0,Y) in {0,1} and attain 0. Minimality argument obstructed by the Ford web crossing strips: HEURISTIC, open.
+
+## 2026-12-13 20:40Z (R14 referee_16 12b8a11; L23 3f45146; L21 84d87c0; L31 2ba5320; L8 459bf23): 7.9 circularity; (R1) reduced; fifth open item; c needs Theta(W^2)
+
+**R14, referee_16** (L23 REPORT 11.5-11.10; merged 792594e).
+- MAIN FINDING, circularity: 6.1's hypotheses (P.ints, rho's/paths inside tilde footprints, Annals l.1666-1672) come from Claim 7.9; L23's 7.9 proof (REPORT 5.4, (iii)(b) fix) uses T1(C0), which comes out of 6.1 at the same level. So **T6 is [proved] modulo the 7.9 ordering FIX**, not [proved]. My earlier README line "T6 written ... being refereed" is corrected.
+- Not affected: overlap-face P.threes path and "L+ is a path" follow from the IH alone.
+- PASS: P1/P2 (mutants break 3/8/3 matches), P4, U-pentomino, 6.1-EDGE (1a), (1b), (3), (4). PASS WITH FIX: P3 (add lift connectivity, orientability, simpliciality; r16_p3.py, mutant rejected), 6.1-EDGE (2) (state opposite cyclic order; max over all intersecting pairs).
+- R14's reruns IDENTICAL: annals_75sym, 76sym 600, 77graph, rho 600, lemma61_cutvertex 7, lemma61_harness 8, lemma61k_harness 7 2. R14 is out of context; new referee R16 (session_01Vp5YgY6Y5cYjFNWsd48Fuz, full-network env, branch claude/referee-16, report docs/referee_17.md) takes the 7.9 fix, M33 and the mirror normalisation.
+
+**L23 M33** (3f45146): REPORT 5.3 T1/T2 gaps closed [proved given IH and 6.1-EDGE; pending R16]. T1: T1+ ∩ T1- = Q4^-, point reflection about cent(T0). T2: SYM (sympy), RING (finite check on G), component argument via Brouwer. **Correction to M32**: mirror-order circles are covered in Annals by the l.1592 normalisation ("rotating the parents and possibly conjugating"); the relabelling (2520/2520) is our [cert] of that step, not a gap in the paper. README updated. Next for L23: the 7.9 fix, then R14's two FIX items.
+
+**L21** (ba9e118, 5d02665, 84d87c0; JC.md 2.35-2.36).
+- (R1) ⟸ (R1-base) [proved reduction given the Omega closure]: (R1-base) is Omega(C) ∩ (A(C) ∪ J(C)) = ∅ at level-1 junctions only. [cert to 600: base 1832/1832, intermediate 456/456.] The parent-rho hypothesis enters exactly at the joints: Omega excludes all 4088 joints in the 600 test set (1080 in Omega \ J_u, 6192 in neither, 0 in Omega ∩ J_u). No symbolic shortcut found.
+- (R2) recorded with L23's matcher certificate: canonical [cert to 600] wherever Q has no unit parent.
+- **Fifth open item**: canonical successor for unit-parent Q (768 matcher rows at 600; 928/1120 of L21's generic levels at 300 have a unit-parent circle). Only a loose circle-relation test covers them. Assigned to L21 (extend P4 to unit-parent Q, then the matcher).
+
+**L31** (781b34b, 2ba5320).
+- [proved] No test of piece formulas + domain cuts + Lap <= 3 on P1's contact set can select c: the min of admissible pieces is admissible, and P0 = T(c'+1-y) is exact for every c'. Exclusion needs minimality or a global admissibility failure (same cause as L29's 45/45).
+- [cert, W = 600, 1000; ccut.py + cstrip.c] Least-action fill on full width x rows y_cut+1..c+6 with Dirichlet data = true v_inf + delta on row y_cut: c is invariant for all delta in {±1, ±2} when y_cut <= 0.22 L (600) / 0.19 L (1000), and moves when y_cut >= 0.21 L (1000). Side cuts inside P0 carry c directly. So the smallest c-fixing region found is the whole P0 below S(0), about 0.49 W^2 cells: Theta(W^2) non-locality for fill-based methods. Polylog c(W) needs P0 pinned by its contacts (cusp with P1, rung with Y0 at S(0)), as P1 is. Assigned: test exactly that, using L24 Thm 13.2 for the rung.
+
+**L8**: 459bf23 merged on green CI (run 49156878334). 325eb4e CI running.
+**Reruns (clean copy)**: L27 dentry 600 IDENTICAL; L23 annals_t12 IDENTICAL; L31 ccut 600 on my own certified v600.bin reproduces the RECURSION.md rows (c = 409; fixed for all delta at y_cut <= 133, moves at 349 and 389). Note: the strip threshold at 600 is only bracketed (133..349), and Theta(W^2) is an upper bound among full-width strips, not a lower bound; README wording corrected to say so.
+
+## 2026-12-13 20:37Z (L24 2c21cc7, merged 24829fb): Ford shift laws reduced to wall touching and line agreement
+
+- **Lemma A (Ford dominance)** [proved; cert 490 Ford circles q <= 40]: g_pq(x) >= p x1 x2 / q on [0,q]^2, equality on x1 in {0,q}. Induction over Lemma 4.1's blocks, corner identities in sympy.
+- **Corollary B** [proved]: periodic part psi = [g - p x1 x2/q] + x1(q - x1)/(2q^2), with l = (-1/(2q), 0) forced; min attained exactly on x1 in qZ, so minimisers on wall-parallel lines are q apart (explains nmin = q).
+- **Thm 13.1** [proved; cert 90 records x 7 beta shifts]: for every Ford or ladder side-wall record, min_Z F(0,.) - min_R E(0,.) = 1/8 for every beta_Y. So (R1') <=> the piece touches the zero wall.
+- **Thm 13.2** [proved; cert all 142 Ford-ladder zero-saddle contacts at 4800, q = 2..7]: if a Ford record and a ladder record agree along a full p-minimiser lattice line, the envelope saddle is exactly 0.
+- Not proved: that U*'s pieces do touch the wall and meet the ladder along such lines (global statements about the least solution); Ford-Ford contacts; non-Ford families.
+- Next (L24): Diamond analogue of Cor. B via Lemma 4.5; try to derive wall touching from minimality (lower by 1 on a region bounded by minimiser lines).
+- Reruns (clean copy): L24 fordwall 40, fordline 4800 IDENTICAL. L21 r1_check 600 IDENTICAL (with jc_t7canon, jc_t7all, r1_check 300, ustring_depth 300 earlier). L23 annals_succ 600, annals_rho 600 --mirror IDENTICAL.
+
+## 2026-12-13 20:35Z (L23 b81cf1a + 2e7695e, merged a7f2d16): (R2) successor matcher done; mirror-order scope gap in 7.3
+
+- **Matcher** [cert to 600]: frame map = translation by -t_X (no rotation); rho uniqueness per face fixes face and lattice shift; members checked piece by piece, one-to-one. 5040 rows: 2496 matched uniquely (0 ambiguous / no-match / non-bijective), 1776 Ford/Diamond terminal (R-partners recorded), 768 with a unit-parent Q (outside P4's scope). Self-test 210/210 per face, both orientations. Member depth 0 or 1 per step (T5 refines X; T4 refines X and its same-circle neighbour), matching L21 2.33. This is the canonical (R2) certificate at 600 except the 768 unit-parent rows.
+- **Scope gap.** Half the non-unit generic circles (54/108 at c <= 300) have transposed parent order c(P0) > c(P2) > c(P1). generic() excluded them, so P3/P4/rho and REPORT 11.5-11.10 (6.1-EDGE, T6) as run covered only the Annals-order half.
+  - Their Def. 9.3 decomposition is not a reflection of an Annals-order one (4 reflections, 54/54 negative).
+  - Exactly one of 288 relabellings works (slots 2<->3, R index t -> (1,0,3,2), no ± swap); under it P4 holds, 2520/2520 unique common vertices and 12 distinct rho's on 420 circles; P3 transfers as a graph isomorphism. P2 VAL not yet run on mirror circles.
+  - Status: 7.3 re-proof [proved, given inputs] on Annals-order circles; mirror circles [cert to 600] via the relabelling. README updated.
+- **Open question raised:** are the 768 unit-parent rows covered by any (T7) clause? L23 put them under item 3 ((T7-D)), which is about Diamond two-square subtiles, so I asked L23 and L21 to check rather than assume. If not covered, it becomes a fifth open item.
+- Routed: scope note to R14 (judge T6 with split scope; does the relabelling need a proof?); L23 now: P2 VAL on mirror circles, prove the relabelling from Def. 9.3, the 768 rows, then T1/T2; L21 to record (R2) with this certificate.
+- Reruns (clean copy, stdout vs committed logs): L21 jc_t7canon 300, jc_t7all 300, r1_check 300 IDENTICAL; r1_check 600, ustring_depth 300, L27 dentry 600, L23 annals_succ 600 and annals_rho 600 --mirror running.
+
+## 2026-12-13 20:34Z (L27 422e91b, L29 55ffdf7): Diamond entry parked precisely; blind envelope cannot pick c
+
+**L27, (T7-D) entry** [cert 288/288 to c = 600, no proof] (W2.md sec. 9, dentry_triple.py).
+- Statement: at a junction x of a generic T0 whose two-square subtile A is a Diamond D_k, x is not a split tip of A.
+- By family of C0's parents: DDU 96, DFU 8, DUg 144, DDg 24, Dgg 16. A's two squares at x always lie in one child (D_{k-1} 168, c4 Ford 120).
+- Side fact [cert, 60/60 to 600]: at every Diamond split tip the two unit pieces belong to the two different unit circles (1,1) and (1,1+2i) (L23 10.12's NOREL pairs).
+- Radial geometry does not decide it, and JC or Lap at x would be circular.
+- Proposed route: PAT + affinity in the family parameter + pigeonhole, once rho is shown affine for a fixed face type. Assigned back to L27. L21 takes (R1).
+
+**L29, blind c(W) test via envelopes** [cert, W = 600].
+- The hook built from the min of each candidate's own P0, P1, Y1 formulas passes all 45 candidates (c = 407..413), because each test reduces to "the candidate piece is the min on a 3x3 block".
+- The min of all 45 exact records equals U* on no half-strip cell. The failure is the missing domain cuts (Lemma 6 channels), not a missing piece.
+- Consequence: any blind c(W) test must contain admissibility (Lap <= 3) plus minimality, i.e. a least-action step. This is a certified exclusion of one method class, not a wall for the problem.
+- Positive: a least-action fill below the level-k ladder pieces, from the proved lower bound with boundary values from P_k/Y_k formulas only, is exact at k = 0 (95,109 cells, 25 deeper sub-patches) and k = 1 (22,525 cells). It leaks at k >= 2. Each level fixes everything below it; c lives at level 0, so the open direction is upward.
+- Next: L31 tests domain cuts + Lap <= 3 on P1's contact set as a blind selector; L29 locates the k >= 2 leak and measures the upward strip.
+
+Reruns started (clean copy, stdout vs committed logs, no --log): L21 jc_t7canon 300, jc_t7all 300, r1_check 300/600, ustring_depth 300; L27 dentry 600.
+
+## 2026-12-13 20:32Z (orchestrator): README open list updated to L21's (T7) consolidation (b101b54, JC.md 2.34)
+
+- The README's "How solid this is", proof-status table row, research-line rows (L21/L24-L27, L23, R14) and "What is still open" now list the four certified-but-unproved statements from JC.md 2.34: (R1) [cert 2288/2288 to 600], (R2) incl. (EF-4) [cert 1120/1120 generic to 300; 3360/3360 Ford to 600], (T7-D) entry [cert 200/200], (B) base clauses [cert].
+- Removed from the open list as proved or reduced: (N1) (from (P)+(B), L24 Thm 10.3), generic (EF) (subsumed: JC from (P)+(B)+(EF-4)+Lemma 0+L steps), (W2_g) (L27 a749e2b), (PA_1) under delta and the 1-i step (L23 82c66b7, L27 c7562d4).
+- Annals 7.3: 6.1-EDGE and T6 written (L23 7b438d1, b88b08f, bd4d750), modulo the sec. 4 Ford/Diamond base [cert to 1500] and the REPORT 5.3 T1/T2 write-up gaps; referee R14 (referee_16) pending. The README says "being refereed", not "proved".
+- Caveat kept explicit: (P) itself is certified (to 1500), not proved; it follows from (B)+(T7), whose open parts are exactly the four items.
+
+## 2026-12-13 20:29Z (merges 62ca582..75f7799): 6.1-EDGE and T6 proved (pending referee); (R1) cert to 600; canonical successor; blind-ready c(W) recursion; shift law; reruns
+
+**Lemma 10.3 re-proof**
+- **Lemma 6.1-EDGE: PROVED** (L23 b88b08f, REPORT 11.8-11.9).
+  - (2) E-pair intersections are paths, using Annals' maximal-|S| argument with the Jordan-curve facts made explicit.
+  - (4) Non-E pairs are disjoint, via open stars in the planar drawing.
+  - Together with (1a), (1b) and (3) from 7b438d1.
+- **T6: PROVED inside the joint 7.3 induction** (L23 P6, REPORT 11.10; USES bd4d750), modulo the cited Ford/Diamond base (sec. 4, cert to 1500) and the T1/T2 write-up gaps of REPORT 5.3.
+  - This removes T6 from the cited list.
+  - **Pending referee:** R14 is assigned REPORT 11.5-11.10 as one package (referee_16).
+- **(R1) avoidance: [cert] to 600** (L21 c3e9902, r1_check.py; 2288/2288 generic states) via L27's rho/face sets.
+  - My suggested proof route ("two-square implies not a child rho") is FALSE: at 2424 counterexample vertices the two squares lie in different string tiles, and 576 of those are seam ends [cert, gs2_check 300].
+  - (R1) stays [cert] until the 7.3/7.4 induction carries it.
+- **(R2) successor, canonical form settled** (L23 e5ae208; L21 e685e90).
+  - P2's (Q2+,S3-,T2+)/(Q3+,S2-,T2-) are T4 for Q2 (210/210); L21's first-found mixed triples are not (0/210).
+  - U, V', W' are the canonical successor's members (depth 0 or 1 per face). The depth-2 cases of ct_predict are the same object.
+  - [cert jc_t7canon 300]: 512/512 overlap levels have the canonical shape.
+  - L23 matcher (539cb13): the self-test passes (210/210 at 600) and the rotation is pinned. **Red flag (L23's own):** the current filter is containment, not face identity; every successor lands in 2 face orbits. The successor lines are CANDIDATES, and no T7 successor map is claimed yet. The member-by-member fix is next.
+- **(P)-D-entry** (L27 bf70fb9): (C0) "junction is a pole" [cert 288/288 to 600]. Radial invariants (C1)/(C2) fail at exactly the 144 unit-parent junctions. A proof must use the touching triple against A's unit pieces. Time-boxed attempt under way.
+- **R15 fixes applied** (L24 deda22e): SS-1..4, LE-1 (lesym is the proof of record), LE-2 ((LE) [proved] for all c), DS-1 (dsz3 asserts no pinch points), DS-2. JC 2.20 is [proved given (W2)], citing L27 a749e2b. Clean reruns of dsz3 and sssym are identical.
+
+**c(W)**
+- **L31 recursion.py** (c965ed6): W is the only input; U* enters only via ustar_hook. With hs.c's v_inf it gives 1 survivor with the correct c at 600 (409), 1000 (681) and 3001 (2045), in one level.
+  - Caveat (L31's own): with the true U*, the P0 test alone pins c. So this validates the per-level selection rule but does NOT compute c.
+  - The decisive blind run (envelope of generated pieces in place of U*) is assigned to L29.
+- **L24 shift law** (ddc068c):
+  - The Diamond formula (k-1)/(8(k+1)) is confirmed at k = 5 (1/12) on held-out records at 4800. These were not used in the fit, but this is not a pre-registered test.
+  - The shift is the smallest non-negative quadratic excess over nearby p-minimisers [cert 292/294].
+  - Parity of the saddle position does not determine it.
+  - Next for L24: try to prove (R1') wall tangency and (R2') zero saddles, starting with Ford.
+- **L28 K7-3b'** (d6662a1): the primary statistic was restricted to unseen widths (3003..3500) and committed before computing them. L28 discloses that W = 3003 had already been computed but not examined. Four certified chains are running.
+
+**Lean (L8)**: 325eb4e covering lemma (CI pending); relation-level Lemma Y (ii)/(iii) on the 9 pieces is next.
+
+**Orchestrator clean-copy reruns**
+- Identical: L23 lemma61_cutvertex 7; L21 rho_cross 300; L24 dsz3, sssym.
+- L31 farpin 600 on my own certified v600.bin reproduces the reported pins (cusp 6, rung 14, wall 9).
+- L28 run_all.sh on 1..3002: ALL CERTIFICATES VERIFIED.
+
+## 2026-12-13 20:25Z (merges 0a85027..800d886): (W2_g) proved; (EF-4) is part of (T7); (T7-g) = (R1)+(R2); 6.1 cut-vertex step proved; (P) to 1500; R15 items 1-4; c(W) per-level pins at 3 widths
+
+**Lemma 10.3 re-proof**
+- **(W2) at generic levels: PROVED** (L27 a749e2b, JOINTS.md; ledger 670977c/f400eca), given L25 Lemma S (proved mod cited 8.1/8.2/9.7/9.8/Thm 7.4), C2, UPRIME (G), PA and PA_1 (proved under δ).
+  - (a) Joint set: rho(F) = cent(P_k) + kappa_{C_i}(face type). J_u = owner-change vertices of π plus its two ends.
+  - (b) x on ∂T is a triple point iff it is an arc end (12 explicit points per tile).
+  - [cert 600]: J1 59,744/59,744; J2 5,040/5,040; B1 79,072 boundary vertices.
+- **(EF-4) partners**: PASS to 600 (L21: junctions 3360/3360 both partners, centres 216/216 exactly one).
+  - L21 f5d8a86: (EF-4) is NOT a placement consequence. The right-lattice translate is actual in only 736/2304.
+  - It is the Ford-terminal case of (T7)'s triple step: the successor face at the split is a Claim 7.5 triangle with R tiles. **Open list now: "(T7), including its Ford-terminal case (EF-4)" as one item.**
+  - L26 is running (EF-4) to 1500.
+- **(T7-g) restated** (L21 2f86195, JC.md 2.31): v_U is not in the arc-end set A(C) and not in J_u(C). Given L27 (a)/(b), this gives a unique direction, one string tile owning both squares, no split, and next state R^l [proved]. What remains is two items:
+  - (R1) avoidance: a parent-level rho at a two-square vertex never coincides with a rho of the member's string triangulation. This is a finite kappa-table comparison; L21 is certifying it and L26 will build an independent check.
+  - (R2) successor: the next triple is again 2-1-1 T4/T5.
+- **L23 position tables vs L21**: junction positions match L23's RHO lines 216/216 (f5d8a86).
+  - L23 --down (319e998): descending ONE Def. 9.3 level, "one sub-piece owns both squares" fails at 956/2520 (x on the member's own seam). So L21's U is a string tile at its own depth, not a one-level subtile. This is not a counterexample to (T7); the definition of U's depth is requested from L21.
+  - L23 M29 (e5ae208) [cert 210 circles to 600]: the canonical overlap successor is P2's (Q2+,S3-,T2+)/(Q3+,S2-,T2-), T4 for Q2 at 210/210. L21's first-found mixed triples are 0/210.
+  - A = T2 faces recurse with Q2 as the new q, so there is no new case.
+  - The face-by-face successor matcher is being fixed (rotation i^{-(s+1)}, matching modulo L_Q, terminality by circle type).
+- **Lemma 6.1-EDGE** (L23 7b438d1, REPORT 11.8), Plan A: Annals' homotopy proof written out.
+  - (1a) The cut-vertex / contiguous-cell step (the risk item) is PROVED, supplying two facts Annals omits: H is connected, and a k-arc cell is a cut vertex; a leaf block gives a removable one-arc cell. Exhaustive check on Claim 7.7's G: 93,601 disk sets of <= 7 tiles. Mutant: an annulus is rejected.
+  - (1b) The winding step needs EDGE (that is where IND breaks). Annals' "contradicting minimality" is a slip; the conclusion should be "s is covered by T".
+  - (3) proved. (2)/(4) read as correct under EDGE; a careful write-up is still owed.
+- **(P) to c = 1500: PASS** (L26 2a17cb2). 7912 base cases, 4272 Omega points, 0 failures, empty margin bands; the new Ford (B) clause holds at 3640/3640; Diamond continuations run 0-11 steps. L26 20b1cf8 applies R15 SS-1 to DF; cmp_cc counts only 9.6D-failure configurations.
+- **L27 (P)-D-entry**: P4 skips unit-parent and non-strict circles (58 of 68 Diamond-parent C0 <= 300). L27 will use its own builders. Its candidate invariant: x is on the T0-centre side of A (136/136).
+
+**Referee R15** (55f92ee, docs/referee_15.md secs. 1-4):
+- (SS) PASS WITH FIXES. SS-1 is real: without "x is a 9.6D-failure vertex" in the definition of a corner configuration, the claim is false (25,760 occupied plain placements to c = 150).
+- (LE) PASS WITH FIXES. The chain (SS) => (LE) => CJ-Lap is closed. lesym should be the proof of record, not R14 (B).
+- (DS) PASS; R15 proved the no-pinch-point fact.
+- Fact 1' PASS.
+- Fixes routed to L24 (pending) and L26 (done). Annals excerpts forwarded for the label checks.
+
+**c(W) / exact grid**
+- **L31** (d877692, 93eb18f) [cert at W = 600, 1000, 3001]:
+  - Wrong P1 members bind only at P1's own contacts: P0 cusp, Y1 rung, wall touch. The P1-P2 cusp never binds; L29's "0.3 L far end" is the Y1 rung.
+  - Semi-blind triangle domain (cusp-rung-wall, shrunk by 3) with an area-touch rule: 100% precision at all three widths, including jitter, and it selects the c-cell, e.g. 2*3001 + 2(-1493) - 971 = 2045 = c.
+  - Level recursion proposed [conjecture]. Its one nonlocal ingredient is U* on the triangle.
+  - Test assigned to L29: run it fully blind, with the envelope of generated pieces in place of U*.
+- **L24 c5fd2b3** (LAP 12), per-family shifts:
+  - The families are LPS circles and p is the LPS periodic part [cert].
+  - Contact mechanism: shift = ½(x* - x_c)^T H_D (x* - x_c) at a p-minimiser x* [cert 294/294 at 4800].
+  - Diamond shift = (k-1)/(8(k+1)) [conjecture, 3 rows].
+  - No formula exists in parent curvatures alone [cert, negative]. A proof needs (R2'), which is unproved.
+- **L28** (5475811, 1b67278): table to W = 3002 on L28's own hs.c chain (matches L16 on 2800..2963); run_all.sh ALL CERTIFICATES VERIFIED on 1..3002; K4 P = 988 closed (7 periods remain).
+  - K7-3 near-return test: INCONCLUSIVE as pre-registered (the design was flawed; one rotation orbit).
+  - Note: the pre-registration was committed 39 s before the result.
+  - Post hoc [measured]: a disagreement intercept of 0.0425 ± 0.0125 at zero shift points against a finite-boundary 2-torus window.
+  - K7-3b is a genuine forward test on 3003..3500, which has not been computed yet.
+
+**Lean (L8)**: 33033f0 (L28Certs) green (run 49154468413), merged at 673cd10. 325eb4e: covering lemma fan_cover (W2 covering half, no angles) and subset_InU_of_certs. Counts: 837 default + 3780 shard theorems. CI pending for 459bf23 and 325eb4e.
+
+**Orchestrator reruns (identical)**: L27 joints 300; L21 jc_t7map 300.
+
 ## 2026-12-13 20:19Z (merges dfe0b56..4142166): 1-i step proved twice; (P) complete to 600; P3/P4; (EF-4); Plan B circular; c(W) pin two-sided; L8 yStrictTheorem green
 
 **Lemma 10.3 re-proof**

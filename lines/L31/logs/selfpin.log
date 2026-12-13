@@ -1,0 +1,30 @@
+[proved] rung after the chain substitutions: 7a^2 - 7B^2 + p a + q B + r, p = -8*A1 - 4*B1 - 2*a1 - 4*b1 + 8 , q = 4*A1 + 2*B1 + 4*a1 + 8*b1 + 8
+  W=1000 k=4: level k (-44, -67, -67, -43), level k+1 (-23, -34, -34, -22); P cross row A1-A = 33 = -(B+B1-1)/2 = 33.0; Y cross column b1-b = 33 = -(a+a1+1)/2 = 33.0
+identification (L24 13.9 midpoint form <-> chain law on tangent cells): {'P chain cross row = midpoint of wall rows': 2647, 'Y chain cross column = midpoint of wall columns': 2647, 'n': 2647}
+level k=0 (given k+1): {'hypotheses fail': 2956, 'tested': 6, 'true in full range': 6, 'unique in full range': 0, 'unique in scale window': 0, 'max survivors full': 7, 'mean survivors full': 4.33, 'mean survivors window': 3.67}
+level k=1 (given k+1): {'hypotheses fail': 2939, 'tested': 23, 'true in full range': 23, 'unique in full range': 0, 'unique in scale window': 0, 'max survivors full': 9, 'mean survivors full': 4.65, 'mean survivors window': 4.0}
+level k=2 (given k+1): {'hypotheses fail': 2936, 'tested': 26, 'true in full range': 26, 'unique in full range': 0, 'unique in scale window': 0, 'max survivors full': 7, 'mean survivors full': 4.46, 'mean survivors window': 3.77}
+level k=3 (given k+1): {'hypotheses fail': 2820, 'tested': 142, 'N = 0 (rung = two lines)': 142, 'true on line 14a+p = +(14B-q)': 142, 'true on line 14a+p = -(14B-q)': 0, 'true on mirror line B = a + 1': 142, 'true in full range': 142, 'unique in full range': 0, 'unique in scale window': 0, 'max survivors full': 792, 'mean survivors full': 356.2, 'mean survivors window': 25.2}
+level k=4 (given k+1): {'hypotheses fail': 1774, 'tested': 1188, 'N = 0 (rung = two lines)': 1188, 'true on line 14a+p = +(14B-q)': 1188, 'true on line 14a+p = -(14B-q)': 0, 'true on mirror line B = a + 1': 1188, 'true in full range': 1188, 'unique in full range': 0, 'unique in scale window': 0, 'max survivors full': 1474, 'mean survivors full': 928.16, 'mean survivors window': 33.14}
+level k=5 (given k+1): {'hypotheses fail': 2042, 'tested': 920, 'N = 0 (rung = two lines)': 920, 'true on line 14a+p = +(14B-q)': 920, 'true on line 14a+p = -(14B-q)': 0, 'true on mirror line B = a + 1': 920, 'true in full range': 920, 'unique in full range': 0, 'unique in scale window': 0, 'max survivors full': 1464, 'mean survivors full': 1082.38, 'mean survivors window': 19.98}
+level k=6 (given k+1): {'hypotheses fail': 2620, 'tested': 342, 'N = 0 (rung = two lines)': 342, 'true on line 14a+p = +(14B-q)': 342, 'true on line 14a+p = -(14B-q)': 0, 'true on mirror line B = a + 1': 342, 'true in full range': 342, 'unique in full range': 0, 'unique in scale window': 0, 'max survivors full': 1473, 'mean survivors full': 1245.27, 'mean survivors window': 11.46}
+level k=7 (given k+1): {'hypotheses fail': 2962, 'tested': 0}
+level k=8 (given k+1): {'hypotheses fail': 2962, 'tested': 0}
+  W=1000 k=4: N=0, survivors full 489, window 16, true (-44, -67, -67, -43), first survivors [(-1000, -545, -545, -999), (-998, -544, -544, -997), (-996, -543, -543, -995), (-994, -542, -542, -993), (-992, -541, -541, -991), (-990, -540, -540, -989), (-988, -539, -539, -987), (-986, -538, -538, -985), (-984, -537, -537, -983), (-982, -536, -536, -981), (-980, -535, -535, -979), (-978, -534, -534, -977)]
+[proved] N on a mirror level k+1: 0 ; rung on B = a + 1: 0
+per-family chain contacts at W = 600, 1000 (tangent cells, exact zero saddle e_k - e_{k+1} = da * db):
+  W=600 Y0-Y1: cells (-301, -522) (-176, -284); cross point (238, 125); wall contacts x = 301, 176; midpoint form X = -(a+a1+1)/2: True
+  W=600 Y1-Y2: cells (-176, -284) (-95, -149); cross point (135, 81); wall contacts x = 176, 95; midpoint form X = -(a+a1+1)/2: True
+  W=600 Y2-Y3: cells (-95, -149) (-50, -77); cross point (72, 45); wall contacts x = 95, 50; midpoint form X = -(a+a1+1)/2: True
+  W=600 Y2-Y3: cells (-94, -149) (-51, -77); cross point (72, 43); wall contacts x = 94, 51; midpoint form X = -(a+a1+1)/2: True
+  W=600 P0-P1: cells (-601, -410) (-298, -195); cross point (215, 303); wall contacts y = 410, 195; midpoint form Y = -(b+b1-1)/2: True
+  W=600 P1-P2: cells (-298, -194) (-152, -97); cross point (97, 146); wall contacts y = 194, 97; midpoint form Y = -(b+b1-1)/2: True
+  W=600 P2-P3: cells (-152, -97) (-78, -50); cross point (47, 74); wall contacts y = 97, 50; midpoint form Y = -(b+b1-1)/2: True
+  W=1000 Y0-Y1: cells (-501, -870) (-292, -474); cross point (396, 209); wall contacts x = 501, 292; midpoint form X = -(a+a1+1)/2: True
+  W=1000 Y1-Y2: cells (-292, -474) (-159, -249); cross point (225, 133); wall contacts x = 292, 159; midpoint form X = -(a+a1+1)/2: True
+  W=1000 Y2-Y3: cells (-156, -249) (-83, -130); cross point (119, 73); wall contacts x = 156, 83; midpoint form X = -(a+a1+1)/2: True
+  W=1000 Y3-Y4: cells (-83, -130) (-44, -67); cross point (63, 39); wall contacts x = 83, 44; midpoint form X = -(a+a1+1)/2: True
+  W=1000 Y4-Y5: cells (-44, -67) (-23, -34); cross point (33, 21); wall contacts x = 44, 23; midpoint form X = -(a+a1+1)/2: True
+  W=1000 P0-P1: cells (-1001, -682) (-497, -325); cross point (357, 504); wall contacts y = 682, 325; midpoint form Y = -(b+b1-1)/2: True
+  W=1000 P1-P2: cells (-497, -323) (-254, -162); cross point (161, 243); wall contacts y = 323, 162; midpoint form Y = -(b+b1-1)/2: True
+  W=1000 P4-P5: cells (-67, -43) (-34, -22); cross point (21, 33); wall contacts y = 43, 22; midpoint form Y = -(b+b1-1)/2: True

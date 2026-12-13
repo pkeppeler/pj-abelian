@@ -1,0 +1,4 @@
+source lines/L1/data/w4800_h7200.q.2bit.xz H 7200 shape (3600, 2400) int64 sha256 1a76c37db74d4493d0dda4abaf2b7e8ecaa2a06f117889bd8fe62bf2ce8bd9fc
+(1) Lap U = e: True  (2) e <= 3 and U <= 0: True
+(3) burning test: burnt 8640000 of 8640000 cells: True
+RESULT PASS

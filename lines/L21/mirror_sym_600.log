@@ -1,0 +1,31 @@
+== Item 1: mirror engine (C2 in par(C3), C3 in par(C1), par(C1) = {C2, C3, C4}) ==
+== Item 2: P1 under sigma: 18 R-triangles, 18 exact T3/T4/T5 instances for Q1 / Q2' (identities in v21, v32)
+    ('R10', 'R23', 'T1-') -> sigma ('R11', 'R32', 'T1-') -> ('T4', 'Q1', 'R11', 'T1-', 'R32', 0)
+    ('R10', 'R31', 'T2+') -> sigma ('R11', 'R20', 'T3+') -> ('T5', 'Q1', 'R11', 'R20', 'T3+', 0)
+    ('R10', 'T1-', 'T2+') -> sigma ('R11', 'T1-', 'T3+') -> ('T4', 'Q1', 'T1-', 'R11', 'T3+', 2)
+    ('R11', 'R20', 'T3+') -> sigma ('R10', 'R31', 'T2+') -> ('T5', 'Q1', 'R10', 'T2+', 'R31', 0)
+    ('R11', 'R32', 'T1-') -> sigma ('R10', 'R23', 'T1-') -> ('T4', 'Q1', 'T1-', 'R10', 'R23', 2)
+    ('R11', 'T1-', 'T3+') -> sigma ('R10', 'T1-', 'T2+') -> ('T4', 'Q1', 'R10', 'T1-', 'T2+', 0)
+    ('R12', 'R21', 'T1+') -> sigma ('R13', 'R30', 'T1+') -> ('T4', 'Q1', 'R13', 'T1+', 'R30', 2)
+    ('R12', 'R33', 'T2-') -> sigma ('R13', 'R22', 'T3-') -> ('T5', 'Q1', 'R13', 'R22', 'T3-', 2)
+    ('R12', 'T1+', 'T2-') -> sigma ('R13', 'T1+', 'T3-') -> ('T4', 'Q1', 'T1+', 'R13', 'T3-', 0)
+    ('R13', 'R22', 'T3-') -> sigma ('R12', 'R33', 'T2-') -> ('T5', 'Q1', 'R12', 'T2-', 'R33', 2)
+    ('R13', 'R30', 'T1+') -> sigma ('R12', 'R21', 'T1+') -> ('T4', 'Q1', 'T1+', 'R12', 'R21', 0)
+    ('R13', 'T1+', 'T3-') -> sigma ('R12', 'T1+', 'T2-') -> ('T4', 'Q1', 'R12', 'T1+', 'T2-', 2)
+    ('R20', 'R33', 'T2-') -> sigma ('R31', 'R22', 'T3-') -> ('T4', "Q2'", 'R31', 'T3-', 'R22', 0)
+    ('R20', 'T2-', 'T3+') -> sigma ('R31', 'T3-', 'T2+') -> ('T4', "Q2'", 'T3-', 'R31', 'T2+', 2)
+    ('R21', 'R30', 'T1+') -> sigma ('R30', 'R21', 'T1+') -> ('T5', 'Q1', 'T1+', 'R21', 'R30', 0)
+    ('R22', 'R31', 'T2+') -> sigma ('R33', 'R20', 'T3+') -> ('T4', "Q2'", 'R33', 'T3+', 'R20', 2)
+    ('R22', 'T2+', 'T3-') -> sigma ('R33', 'T3+', 'T2-') -> ('T4', "Q2'", 'T3+', 'R33', 'T2-', 0)
+    ('R23', 'R32', 'T1-') -> sigma ('R32', 'R23', 'T1-') -> ('T5', 'Q1', 'T1-', 'R23', 'R32', 2)
+== Item 3: P2 under sigma: S4+ = Q4- identity: True; C2/C3 triples as T4 for Q2': 6/6
+    ('Q2+', 'S3-', 'T2+') -> sigma ('Q3+', 'S2-', 'T3+') -> ('T4', "Q2'", 'T3+', 'Q3+', 'S2-', 1)
+    ('Q2+', 'T2+', 'T3-') -> sigma ('Q3+', 'T3+', 'T2-') -> ('T4', "Q2'", 'Q3+', 'T3+', 'T2-', 3)
+    ('Q2-', 'Q3+', 'T2-') -> sigma ('Q3-', 'Q2+', 'T3-') -> ('T4', "Q2'", 'Q3-', 'T3-', 'Q2+', 2)
+    ('Q3+', 'S2-', 'T2-') -> sigma ('Q2+', 'S3-', 'T3-') -> ('T4', "Q2'", 'T3-', 'S3-', 'Q2+', 3)
+    ('S2+', 'S3-', 'T2+') -> sigma ('S3+', 'S2-', 'T3+') -> ('T4', "Q2'", 'S3+', 'T3+', 'S2-', 0)
+    ('S2-', 'T2-', 'T3+') -> sigma ('S3-', 'T3-', 'T2+') -> ('T4', "Q2'", 'S3-', 'T3-', 'T2+', 1)
+== Mutations: Annals flip v(2,3) = +i v32 with sigma: P1 14/18, P2 0/6;  mirror flips without sigma: P1 14/18, P2 0/6
+== VAL: 840 circles (c <= 600) by order: {'mirror order, unit parent (slot 1)': 210, 'Annals order, unit parent (slot 2)': 210, 'Annals order, no unit': 210, 'mirror order, no unit': 210}; 24768 piece offsets (T, R, Q, S) compared with real Def. 9.3 placements: 0 mismatches []
+failures: 0 []
+RESULT PASS

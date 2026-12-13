@@ -18,7 +18,8 @@ Labels:
 
 "Certified to c = N" is never read as "proved".
 
-My scripts and logs are in `analysis/referee_15/`. None of them imports anything from `lines/`.
+My scripts and logs are in `analysis/referee_15/`. None of my checking scripts imports anything from `lines/`
+(`r15_mutants.sh` runs the lines' own scripts, edited by one `sed` line each).
 - The census scripts run on R14's from-LaTeX engine `analysis/referee_14/r14_96.py`: Def. 7.1 tiles,
   e.lattice.induct data, Def. 9.3 subtiles. It is referee code, independent of every line's builders.
 - The symbolic scripts are self-contained.
@@ -34,11 +35,15 @@ one after stripping timing lines.
 | 2 | (LE) | **PASS WITH FIXES** (LE-1 to LE-3) | [proved] for every Ford F, c = 4 included (lesym is symbolic in q_i >= 1), given (SS) and the same cited inputs. The conditional chain (SS) ⇒ (LE) ⇒ CJ-Lap is closed and not circular |
 | 3 | (DS) | **PASS** (two NITs) | [proved] for all k >= 2 in the sec. 4 frame, given the cited Diamond model (Lemma 4.5, L23 9.7) and the transfer. JC 2.20's Diamond exclusion still needs (W2), which is [cert] |
 | 4 | Fact 1' | **PASS** (two NITs) | [proved] from Lemma 4.1's layout (FD-ID, cited). The certificate reproduces exactly |
-| 5 | L25 ledger | see sec. 5 | |
+| 5 | L25 ledger | sec. 0 PASS WITH FIXES; 2.5 PASS; 2.6 PASS; 3 PASS WITH NITS; 4 PASS WITH FIXES; Lemma U PASS WITH FIXES (sec. 5.5) | K2 [proved mod cited + (DF-b)]; (M) [proved mod cited] for c_i > 1 directions and triple points, plus L23 10.15 (unrefereed) for c_i = 1 directions |
+| 6 | L26 DFA.md (added to the queue) | **PASS, with an upgrade** (sec. 9) | (DF-a) [proved] at c > 4 without the cited completeness of the pattern list, via sssym; c = 4 by exhaustion |
 
-Citation checks against the Annals LaTeX: arxiv.org is blocked from my container, and I have asked the orchestrator
-for the source. Until it arrives, the Annals inputs are checked only for internal consistency and against R14's
-from-LaTeX engine (sec. 1.4). Sec. 6 records what was checked against the LaTeX itself.
+Citation checks against the Annals LaTeX: done from verbatim gamma.tex excerpts (arXiv 1309.3267v4) that the
+orchestrator forwarded from the librarian; sec. 6 has the list with line numbers. arxiv.org is blocked here, and no
+text was committed. Secs. 7-9 were added after the first commit (55f92ee):
+- sec. 7: confirmation of the fixes as applied;
+- sec. 8: comparison with R14 secs. 15-16, read only after my item 1-4 verdicts were committed;
+- sec. 9: L26 DFA.md.
 
 ## 1. (SS): every Ford corner configuration is at a same-sign seam end
 
@@ -300,7 +305,218 @@ certificate (52 centres, 208 towers) reproduces.
 
 ## 5. L25 ledger, CHAINS.md
 
-*In progress.*
+Two versions are refereed:
+- the merged text at 84ea6db, which is what the orchestrator named;
+- the line's newer commit **44db0ce**. It rewrites Lemma U with the invariant diagonal, replaces 9.8's cross-pair
+  step by telescoping through R^-, and adds `unit_cross.py`. It was unmerged when I started, and is merged at head
+  fa774a2.
+
+Rerun from clean trees, both IDENTICAL to the committed logs:
+- 84ea6db: `k2proof.py 1500`, `mproof.py 1500`, `u_check.py 1500`, `bs_check.py 1500`, `lemma96.py 1500`;
+- 44db0ce: `unit_cross.py 1500`.
+
+### 5.1 Sec. 2.5, the DIAG' step lemma: PASS
+
+Read line by line.
+- **(T0).** S- and R-adjacent tiles touch (T3/T4 [cited]). x lies on the simple path ∂D ∩ ∂P, so the path has an
+  edge at x. That edge separates a D-square from a P-square, because the two tiles do not overlap. If D and P owned
+  only the opposite pair sA, sB, no edge at x would do that.
+  - In an R-step the decomposed member owns at most as many squares as P, and the two together own at least 3
+    squares. So P owns 2.
+  - Correct.
+- **E1.** t is adjacent to sB, hence to sA. The edge sA|t has both endpoints in T(k) ∩ T(P), and k and P do not
+  overlap, so this is an edge contact. P is exactly an R-neighbour or an S-placement of D (that is what "admissible,
+  not L*" means), so (k, P) is a Lemma 9.6 pair. The NOREL Diamond patterns are unit-unit, and P owns 2 squares, so
+  it is not a unit. Correct.
+- **E2.** D owns {sA, t}, so k ⊇ {sA, t} and the edge t|sB is an edge contact. Correct.
+- **SPLIT.**
+  - Generic: T6 + Claim 7.5 [cited]. None occur to 1500 (k2proof statistics).
+  - Diamond: L23 10.12's table has no meeting condition. Two unit tiles owning opposite squares at x share no edge,
+    so they are not NOREL. Correct.
+  - Ford: (DF).
+- **Termination.** c(A) + c(B) drops at each step. An admissible unit pair is L*. Correct.
+
+**Upgrade available for (DF-a) (sec. 0.3).**
+- A Ford SPLIT S-step has D owning exactly two squares at x, so x is a non-corner boundary vertex of D. P sits in one
+  of D's eight S-placements, and k owns sA, the square diagonal to P's square.
+- L24's `sssym.py` step B, which I refereed in sec. 1, shows that at every such vertex other than the two same-sign
+  ends, **every** (block owning sA, placement owning sB) pair is in its table of genuine L/S relations. Those
+  relations are sympy identities, re-derived independently in `r15_sssym.py`.
+- So (DF-a) is [proved] for c > 4 in the sec. 4 frame (with the transfer of SS-2), and by exhaustion at c = 4.
+- (DF) is then exactly (DF-b): DIAG never reaches a same-sign-end failure vertex, i.e. (CC') ⟺ (N1) by L26 DF-N.
+- Ledger 0.3 still says (DF-a) is "not done symbolically". FIX L25-5.
+
+### 5.2 Sec. 2.6, Diamond DIAG steps superseded by L23 10.12: PASS
+
+- Every DIAG pair at a Diamond meets at x, so it is REL or NOREL (SEP pairs never meet).
+- NOREL is edge-contact unit-unit, which is impossible for a diagonal pair at x.
+- So all three cases (E1, E2, SPLIT) are REL for all k >= 2, given L23 10.12. R14 sec. 10 passed 10.12. Its SHAPE
+  input, the L23 9.7 Diamond identification, is cited.
+- My item-3 validation V (the sec. 4 Diamond model matches the Def. 7.1/9.3 engine at all 50 Diamond circles to
+  1500) is additional [cert] support for that identification.
+
+### 5.3 Sec. 3, K2: PASS WITH NITS; status [proved mod cited + (DF-b)]
+
+- The four squares lie in A ∪ B, and (ONE) is Lemma C1. Correct.
+- 2-2 with no shared square. Correct.
+- **Case split by T6.** The proof lists S (T_i^s, T_j^-s), P (T_1^s, T_m^s) and O (T_1^+, T_1^-). The same-sign
+  pair (T_2^s, T_3^s) and the same-index pairs (T_2^+, T_2^-) and (T_3^+, T_3^-) are not mentioned. They are
+  excluded only by T6 [cited]. `k2proof.py` would not notice them, since its "P" branch accepts any same-sign pair
+  and its "O" branch any same-index pair.
+  - I instrumented a scratch copy (K = 600). The label pairs met are exactly (1±, 1∓) for O, (1s, 2s) and (1s, 3s)
+    for P, and the six S pairs. (T_2^s, T_3^s) and the same-index 2/3 pairs never occur.
+  - NIT L25-1: state the exclusion and its source (T6) explicitly.
+- **(O).** The other endpoint of τ in foot(Q) is "[cited, implicit]" from the proof of Claim 7.7. That is an
+  implicit Annals step, honestly labelled and [cert] by O4 (8,312/8,312 at 1500). It is the weakest cited link in
+  K2. NIT L25-2: list it in the ledger as [cited, implicit], not merely [cited]. Row K2-O already does this; sec. 5's
+  summary list does not.
+- DIAG at all three cases: sec. 5.1.
+
+Status: K2 is [proved mod cited inputs and (DF)]. With 5.1, (DF) reduces to (DF-b) ⟺ (N1) (L26 DF-N). That is open
+and [cert] to 300.
+
+### 5.4 Sec. 4, (M) and Lemma U
+
+**Lemma W0, Lemma S/U at c_i > 1, Lemma T: PASS (read line by line).**
+- W0: crossed edges avoid R^±, because L meets an edge incident to R^- only at cent(R^-), by (L8.1). The c_i = 1
+  footprint argument (an edge pair shares a side; a δ pair shares no side) is correct.
+- 2-2 and 3-1 opposite-square arguments: correct.
+- Lemma T picks the non-unit direction, which is possible because a generic C0 has at most one unit parent. It uses
+  only c_i > 1 inputs. Correct.
+
+**Lemma U (c_i = 1) in the invariant form δ = ±v(U, C_i).** Three findings.
+
+1. **The L*-closure is correct in the invariant form, and 44db0ce's telescoping is the right proof.**
+   - Endpoint identity (E), checked by hand:
+     - from T0, R^- is the S-placement s = 3: centroid (v - iv)/2, slope i(a - ia)/2 = (a + ia)/2;
+     - from T0' = T0 + v (slope + a), it is the S-placement s = 2: centroid v - (v + iv)/2 = (v - iv)/2, slope
+       a - (a - ia)/2 = (a + ia)/2.
+     - These are equal, so both strings start or end at the same placement.
+   - T0''s string toward T0 runs R^+ → R^- by Lemma 9.5's central symmetry. With L* an equivalence relation, ℛ ∪ 𝒮
+     is one class, and 9.8's cross-pair step is not needed.
+   - This holds with either reading of δ; δ enters only through the inputs below.
+2. **Lemma U avoids the *statement* (PA_1), but not its proof.** This refines UPRIME.md sec. 4 and the
+   orchestrator's "(PA_1) is not needed for (U')".
+   - Annals 9.7 (gamma.tex 1923-1973) says only that h0 ∪ h_{R^+} ∪ h_{R^-} *respects* the string: the restrictions
+     of h0 to consecutive tiles are C_i tile odometers that are consecutively left-lattice adjacent (proof, gamma.tex 1923-1973).
+     9.8 adds that the interiors lie in T0 and T0 + v_i0 (proof, gamma.tex 1985-2020).
+   - Nothing in 9.7/9.8 says "pieces of T0's hierarchy". Lemma U needs only "respects": C0 and LAP Lemmas 0/2 need
+     tile odometers, not hierarchy membership. So, read correctly, Lemma U does not cite (PA_1).
+   - **But CHAINS.md's own input (L9.7) is worded as (PA_1)**: "the interior tiles of ℛ (𝒮) are pieces of T0 (T0')".
+     This is still the case at head fa774a2. FIX L25-3: reword (L9.7) to Annals' "respects" plus "interiors in
+     T0 (T0')".
+   - At c_i = 1, "respects" is not weaker in practice. A unit tile odometer for C_i = (1, 1+2z) has mixed second
+     difference Im(z)/2 (Def. 9.3, gamma.tex 1814-1840), which differs between the two unit circles of a gap. 9.7's proof for
+     i = 2, 3 (gamma.tex 1923-1973) is the same DEC + 8.1-concatenation induction that L23 uses for (PA_1) (REPORT 9.4).
+   - **Witness** (`r15_unitU.py`, class 1). With the parity diagonal in the translated class, the string R^- → R^+
+     contains tiles that are unit pieces of the OTHER unit circle, in every instance (144/144 at c <= 150). The
+     restriction of h0 there is not a C_i tile odometer, so "respects" fails exactly where (PA_1) fails.
+   - So Lemma U and UPRIME share their load-bearing c_i = 1 input, the 9.7 induction at c_i = 1 under δ. It has
+     three parts:
+     - (a) the slope relation for every step, the 1-i step included;
+     - (b) 8.1's concatenation at c_i = 1 under δ, whose base case R14 sec. 14 found false for the upper circle;
+     - (c) the C_i-odometer (or piece) property of interior tiles.
+   - They differ only in how ℛ and 𝒮 are joined: (E) + telescoping, or 9.8 cross pairs, or the face walk (G).
+   - L23 REPORT 10.15 (82c66b7, merged in fa774a2) claims (a), (b) and (c) as [proved] under δ. **Nobody has refereed
+     it yet**, me included (outside this brief). Until then, (a)-(c) are [cert]: R14 360/360 to 300; L23 33,380 steps
+     to 1500; my two-class run below.
+3. **The 84ea6db text is not invariant, and its "holds with either diagonal" is wrong.**
+   - It keys δ on the circle's name: ±(1+i) for (1,1), ±(1-i) for (1,1+2i). It says the proof "holds with either
+     diagonal". As finding 2 shows, the input (L9.7) holds only with the correct δ.
+   - 44db0ce states δ = v(U, C_i) invariantly. It should also drop the remaining sentence "The proof below uses
+     only G is a triangulation ...", or say that δ matters through (L9.7)/(PA_1).
+   - At 84ea6db Lemma S/U also uses (L9.8)'s cross pairs at c_i = 1, whose δ-steps need the same [cert] slope step.
+     44db0ce removes that use.
+   - FIX L25-4: in 44db0ce (merged at fa774a2), also drop the sentence "The proof below uses only 'G is a
+     triangulation ...'", or say that δ matters through (L9.7).
+
+**My test in two translation classes** (`r15_unitU.py`, log `r15_unitU_1500.log`).
+- Every project script, R14's sec. 14 check and `unit_cross.py` enumerate only the z = 0 translation class. There
+  the parity rule and the invariant rule coincide, so none of them can see R14's Finding 2.
+- I ran R14's engine a second time, translated by z ↦ z + i (base data shifted by J v, as e.lattice.matrix
+  requires; the engine's own asserts pass). In each class, for every generic C0 <= 1500 with a unit parent and both
+  directions, I tested which diagonal makes every interior string tile an actual unit piece of C_i, and Lemma U's
+  conclusions under the invariant δ.
+
+Results at c <= 600 (log `r15_unitU_600.log`; 840 instances per class: generic C0, unit parent, both directions):
+
+| | class 0 (z = 0) | class 1 (shifted by i) |
+|---|---|---|
+| exactly one diagonal makes all string tiles unit pieces of C_i | 840/840: 1+i if C_i is below C0, 1-i if above | 840/840: same |
+| invariant rule δ = v(U, C_i) picks it | **840/840** | **840/840** |
+| old parity rule picks it | 840/840 | **0/840** |
+| (W0) bordering squares are interior string tiles | 840/840 | 840/840 |
+| (PA1) interior tiles are unit pieces of C_i | 840/840 | 840/840 |
+| (L*) consecutive tiles, endpoints included, with λ = the step | 840/840 | 840/840 |
+| (E) endpoint identity | 840/840 | 840/840 |
+| all bordering pieces in one L*-class | 840/840 | 840/840 |
+
+So R14's Finding 2 is confirmed outside the z = 0 class. The parity rule is wrong in every class-1 instance, and the
+invariant rule is right in both classes. Lemma U's conclusions hold with the invariant δ. This is [cert] backing for
+the translation step of L23 10.15(1) (its J-equivariance argument), which I did not referee.
+
+Mutants: the old parity rule (the class-1 rows above); and `unit_cross.py` with U taken on the wrong side of C_i,
+which FAILs (`r15_mutants.log`). In that mutant the z = 0 lattice-vector table has no entry v(U, C_i) for the
+cross-gap pair, so the mutant dies at the lookup rather than at a geometric test.
+
+**Ledger, sec. 0: PASS WITH FIXES.**
+- **L25-6 (overstatement).** 0.1 says "(U') ... open inputs: none (was open)" and "(M) ... no open input". At
+  84ea6db, (U') and hence (M) at unit-parent directions rest on (PA_1) under δ and the δ slope step:
+  - R14 sec. 14 left both as [cert] (360/360) and asked L23 to re-read (PA_1).
+  - L23's M24 (82c66b7, REPORT 10.15) claims proofs of both. It was unmerged at 84ea6db and is merged at fa774a2.
+    It is not refereed, and I did not referee it (outside this brief).
+  - The honest status of (M) is therefore [proved mod cited inputs and L23 10.15 (unrefereed), else cert to 1500].
+  - Row U's inputs also cite R14-1 in its uncorrected form. R14 sec. 14 supersedes it.
+- **L25-7 (stale lines).**
+  - Sec. 2.4's last bullet still says Lemma S inherits a [cert] dependency on S81c "T_i^- lies on the string". Row S
+    and R14 say the 8.1/9.7 string steps are proved for c_i > 1.
+  - 0.3 says "(SS) ... now L24's task" and "(LE) [proved] for c > 4; c = 4 finite". After secs. 1-2 here, (SS) is
+    proved (c = 4 by exhaustion) and (LE) is proved for all c.
+- **L25-5** (from 5.1): (DF-a) is proved by L24's sssym; only (DF-b) remains.
+- Rows A, C0, C1, C2, D, D-F, K2-S/P/O, S, T, M: inputs listed correctly. Row D's "Ford c = 4 finite [cert = proof,
+  2 circles]" is right: there are exactly two c = 4 Ford circles up to the vertical shift (sec. 1.3).
+
+### 5.5 Verdicts for item 5
+
+| part | verdict |
+|---|---|
+| sec. 0, ledger | PASS WITH FIXES (L25-5, L25-6, L25-7) |
+| sec. 2.5, DIAG' step lemma | PASS |
+| sec. 2.6, Diamond superseded by L23 10.12 | PASS |
+| sec. 3, K2 | PASS WITH NITS (L25-1, L25-2); proved mod cited + (DF); (DF) = (DF-b) after L25-5 |
+| sec. 4, (M) | PASS WITH FIXES: proved mod cited for c_i > 1 directions and triple points; at c_i = 1 directions it additionally needs (PA_1) under δ and the δ slope step (both [cert]; L23 10.15 claims proofs, unrefereed) |
+| Lemma U, invariant form (44db0ce = head) | **PASS WITH FIXES.** (E) is correct and the telescoping is valid (L* is an equivalence relation); this is Annals 9.8's own argument (gamma.tex 1985-2020, R^0 = S^t) with (E) made explicit. The claim "(PA_1) not needed" holds only for the *statement* of (PA_1): the c_i = 1 input is the 9.7 induction under δ (L23 10.15 (a)-(c), unrefereed), not just the 1-i slope step. FIX L25-3, L25-4 |
+
+### 5.6 The orchestrator's three questions on the revised Lemma U (44db0ce)
+
+1. **Is the endpoint identity (E) correct as written? Yes.**
+   - From T0, R^- is the S-placement s = 3: centroid i^3 (v + iv)/2 = (v - iv)/2, slope (-i)^3 (a - ia)/2 = (a + ia)/2.
+   - From T0' = T0 + v (slope + a), it is the S-placement s = 2: centroid v - (v + iv)/2 = (v - iv)/2, slope
+     a - (a - ia)/2 = (a + ia)/2.
+   - This agrees with 9.7's endpoint slope (a_i0 - a_0i)/2 once the printed v-for-a typo in 9.7's statement
+     (gamma.tex 1923-1973) is corrected.
+   - Checked numerically at every unit seam in both translation classes (sec. 5.4).
+2. **Is the telescoping valid? Yes.**
+   - L* (same circle, λ ∈ Λ_{C_i}, slope difference A λ) is reflexive, symmetric and transitive: λ's add, and A is
+     linear.
+   - ℛ's tiles, endpoints included, are consecutively L (9.7 for T0). 𝒮's tiles are consecutively L (9.7 for T0' in
+     direction -v_i0, via Lemma 9.5, l.osym). The two share the R^- placement by (E). So ℛ ∪ 𝒮 is one class.
+   - This is exactly Annals 9.8's own slope-sum argument through R_i^0 = S_i^t (gamma.tex 1985-2020). There it is used only
+     for c_i > 1 (the "Moreover" clause is stated for c_i > 1, gamma.tex 1985-2020), and the common h_{R_i^-} of f_0 and f_1 is
+     taken for granted. (E) proves it.
+3. **Is the 1-i step the only uncovered point? No.**
+   - The uncovered input is 9.7's "respects" at c_i = 1 under δ, which is the whole 9.7 induction at c_i = 1:
+     - (a) the slope relation for every step;
+     - (b) 8.1's concatenation at c_i = 1, whose base case R14 found false for the upper circle;
+     - (c) the C_i-tile-odometer property of each interior restriction.
+     All three fail with the wrong diagonal (sec. 5.4, finding 2).
+   - L23 10.15 claims all three, but is unrefereed. So "(PA_1) is not needed for (U')" is true of the statement
+     only. Lemma U and UPRIME rest on the same induction.
+   - The same node carries L27 JOINTS.md (a749e2b, the (W2) proof the orchestrator pointed to). Its input table
+     lists (PA_1) "[proved under δ; cert 600]" from L23 10.15(4), and the 1-i step from 10.15(1) and UPRIME sec. 5
+     (c7562d4). So refereeing L23 REPORT 10.15, which nobody has done, would unblock (U'), (M) at unit directions and
+     (W2) at the same time. I recommend it as the next referee item. I did not referee UPRIME sec. 5 or JOINTS.md
+     here.
 
 ## 6. Reruns, mutation runs, citation status
 
@@ -309,8 +525,7 @@ Reruns from a clean `git archive HEAD` tree; every log is **IDENTICAL** to the c
 - L27: `fact1_check.py 300`;
 - L25: `bs_check.py 1500`, `k2proof.py 1500`, `u_check.py 1500`.
 
-`mproof.py 1500` and `lemma96.py 1500` are reported in sec. 5. Copies of the item 1-2 rerun logs are in
-`analysis/referee_15/reruns/`.
+Also IDENTICAL: `mproof.py 1500` and `lemma96.py 1500` (84ea6db); `unit_cross.py 1500` (44db0ce); and at fa774a2, `dfa_check.py 600`, `cmp_split.py 300`, `dsz3.py` and `sssym.py`. Copies of the rerun logs are in `analysis/referee_15/reruns/`.
 
 Mutation runs: `analysis/referee_15/r15_mutants.sh` with log `r15_mutants.log`, plus the in-script mutants of
 `r15_sssym.py`, `r15_le.py` and `r15_ds.py`.
@@ -328,4 +543,101 @@ Citations, other lines (checked by file and section):
 
 All match the uses made of them.
 
-Annals citations: pending the LaTeX (sec. 0).
+Annals citations, checked against the verbatim gamma.tex v4 excerpts (line ranges are the gamma.tex ranges of the excerpts):
+
+| citation | lines | check |
+|---|---|---|
+| Prop. 5.4 [p.fordlattice] | 994-1019 | v_i0 = (q + q1 i, -q + q2 i, -q i) and a10, a20 as used. **Printed a30 = -p i**: the erratum is genuine. Lemma 4.1's own rule g(x + (0,-q)) = g(x) + (-p, 0)·x (gamma.tex 451-534) forces a30 = -p, and so does superbasis (Σ a = 0). The parent convention p1 q - q1 p = 1 equals LAP's p1 q2 - p2 q1 = 1 |
+| Lemma 5.1 [l.lattice] | 897-916 | superbasis, e.lattice.induct (v10 = v13 - i v21, a10 = a13 + i a21, l.904), flip (v01 = i v10, a01 = -i a10). Exactly what sssym, lesym and my r15_sssym use |
+| e.latticeinductdefin | 883-896 | matches R14's engine `children()` |
+| Def. 9.3 [d.O0] | 1814-1840 | subtile offsets ±(v_kj - i v_kj)/2 and ±(a_kj + i a_kj)/2 for rotations (i,j,k) of (1,2,3), i.e. kj = 32, 13, 21. The unit tile odometer has h(1+i) = Im(z)/2 (used in sec. 5.4) |
+| Lemma 4.1 [l.fordodo] | 451-534 | E1 = [0,q1]^2 and E2 = [q2,q]^2 from g_{p1 q1}; E3 = [q1,q]×[0,q2] and E4 = [0,q2]×[q1,q] from g_{p2 q2}. This is the layout of sssym, lesym and CH.md 7.2 |
+| Lemma 4.5 [l.diamondodo] | 721-785 | T_k = {max(|x1|, |x2-k|, |x1|+|x2-k|-1) <= k} and L_k = <(0,-2k), (k+1,k)>, exactly as in dsz3; c = 2k(k+1) |
+| Sec. 9.1 adjacency | 1787-1873 | left ±(v_i0, a_i0); right ±(v_0i, a_0i); subtile-lattice i^s (v_i0 + v_0i)/2 and (-i)^s (a_i0 + a_0i)/2. This is L25 lemma96's / L26's placement formula |
+| Lemma 9.6 [l.induct-adjacency] | 1889-1911 | statement as used by L25 2.5. **New (harmless) typo:** the domain list has R_i^3 = T_i^- - v_0j, while the odometer list has cent(h_i^3) = cent(h_i^-) + v_0j. Central symmetry (R_i^1 = T_i^+ - v_0j) gives R_i^3 = T_i^- + v_0j, so the domain line is the typo. lesym's R13 = T1- + v_02 follows the correct line, and my r15_le (d) confirms it equals the S-placement H12 |
+| Lemma 9.7 [l.odomboundarystring] | 1923-1973 | "respects" means consecutive left-lattice adjacency (proof, gamma.tex 1923-1973). The statement's endpoint slope is printed with v's (typo, L23 9.4). Proof for i = 2, 3 by induction plus 8.1's concatenation (gamma.tex 1923-1973) |
+| Lemma 9.8 [l.otile] | 1985-2020 | "Moreover" only for c_i > 1 (gamma.tex 1985-2020). Interiors of the strings lie in T0 and T0 + v (proof, gamma.tex 1985-2020). The slope sum telescopes through R_i^0 = S_i^t (gamma.tex 1985-2020) |
+| Lemma 9.5 [l.osym] | (sec. 9.1 block) | central symmetry, as 44db0ce uses it |
+
+Every Annals use in items 1-5 matches its source. The only new defect found is the R_i^3 domain-line sign typo.
+
+## 7. Fixes as applied (L24 deda22e, L26 20b1cf8; both in head fa774a2)
+
+Reruns at fa774a2: `dsz3.py` and `sssym.py` are IDENTICAL to their new logs. dsz3 now prints D0 unsat for both
+diagonals.
+
+| fix | applied | note |
+|---|---|---|
+| SS-1 | yes | LAP 9's statement carries the 9.6D-failure clause, cites 25,760; L26 DF sec. 5 likewise (20b1cf8) |
+| SS-2 | yes | 9.1 transfer paragraph (ρ, shifts; covariance of L*, R, S; the slope shift M·cent) |
+| SS-3 | yes, NIT | c = 4 "[proved by exhaustion]" of (4, 7+4i), (4, 1+4i). NIT: the shift is written "z ↦ z + 2ci". In centre coordinates it is z ↦ z + 2i, i.e. w ↦ w + 2ci (Annals sec. 4.1, C_{p+q,q} = C_pq + 2ci) |
+| SS-4 | yes | sssym docstring: a30 not read; overlap T2+ ∩ T2- on [q1,q2)^2 for q1 < q2 |
+| LE-1 | yes | lesym is the proof of record; R14 (B), the L23 engine and lecheck are cross-checks |
+| LE-2 | yes | "(LE) [proved] for every Ford F, c = 4 included" |
+| LE-3 | yes | the definition clause, via SS-1 |
+| DS-1 | yes | D0 asserted in dsz3 |
+| DS-2 | yes | Lemma 4.5 cited; D3 marked redundant |
+
+Leftover NIT: 9.1's closing "Consequence" still reads "except the cited Annals inputs and the c = 4 finite
+certificates". It should say "c = 4 by exhaustion".
+
+Items 1-4 are closed: (SS), (LE), (DS) and Fact 1' **PASS** as now written, with the NITs above.
+
+## 8. Comparison with R14 secs. 15-16 (read after my item 1-4 verdicts were committed in 55f92ee)
+
+**Verdicts agree on all four items:** (SS) PASS, (LE) PASS, Fact 1' PASS, (DS) PASS. Both reports found the same
+pinch-point gap in dsz3, independently.
+
+Differences:
+- **SS-1.** R14 sec. 15.1 passes "from the intrinsic statement to actual corner configurations" by reading
+  `cmp_cc.py`, which builds configurations only at 9.6D-failure vertices. That is right about the code. R14 did not
+  note that LAP 9's *text* omitted the clause, which makes the written statement false (SS-1). That was a defect in
+  the document, not in the mathematics.
+- **SS-2.** R14 passes the transfer as cited (sec. 11b). I asked for it to be written in 9.1 (now done). This is a
+  difference of standard, not of substance.
+- **c = 4.** R14 grades c = 4 [cert, finite]. I grade it proof by exhaustion, given the cited shift, because the two
+  circles are all of them. This is a terminology difference only.
+- **(LE).** R14 passes the assembly "as I stated it in sec. 12", and lesym separately. I noted (LE-1) that the
+  assembly's owner identification was [cert] to c = 300 / slot 3, so lesym is what proves it for all c. R14's table
+  itself records (B) as [cert], so we agree on the facts.
+- **Mutations.** R14 found that moving a placement *off* ∂F still passes step B, and judged this consistent. I agree:
+  step B only certifies the absence of unrelated contacts. My mutants are different ones (rotation, slope sign, a10,
+  opposite-end exclusion) and are all caught.
+
+There is no mathematical disagreement.
+
+## 9. L26 DFA.md, (DF-a) (ea84765, 94f93e9; added to the queue)
+
+**Claim.** The corner-only Ford S-patterns at c > 4 are exactly 8, 4 per line slot. All 8 are noREL, i.e. (DF-b)
+corner configurations. So (DF-a) is vacuous at c > 4, and c = 4 is a finite table. This is proved modulo the cited
+completeness of the corner-pattern list (T6 Ford case / L23 10.13 COMP).
+
+**Reruns** at fa774a2:
+- `dfa_check.py 600`: IDENTICAL. 8 patterns, REL 0, noREL 8, 4 per slot, 0 disagreements; at c = 4, 4 REL and
+  4 noREL per circle.
+- `cmp_split.py 300`: IDENTICAL. SPLIT steps occur only at Diamond pieces (74) and at c = 4 Ford pieces (220), all
+  admissible, and none at a Ford piece with c > 4.
+
+**Mutant** (`r15_dfa_mutant.log`): every corner pair forced REL gives 8 disagreements and FAIL.
+
+**Proof read.**
+- The three-way split for a SPLIT S-step (edge contact; corner-only at c = 4; corner-only at c > 4) is exhaustive.
+- The c > 4 corner-only case rests on the completeness of the pattern list. dfa_check enumerates the patterns only
+  for c <= 600. The completeness for all c is cited.
+- "None is a symbolic identity" does not by itself show noREL at every circle. But noREL is not what the theorem
+  needs: it needs that these are (DF-b) configurations, i.e. 9.6D failures. That follows once the pattern is known
+  to sit at a same-sign end.
+
+**Upgrade (removes the cited completeness).**
+- L24's `sssym.py` step B, refereed in sec. 1 and re-derived in `r15_sssym.py`, enumerates *every* (block,
+  placement) diagonal pair at *every* non-corner boundary vertex of a Ford tile where the tile owns two squares. It
+  is symbolic in q1, q2 for both orders, with no pattern list assumed.
+- Every such pair is in the table of genuine L/S relations, except the 4 per order at the same-sign ends (r15_sssym
+  M2 lists them: (H10, T2-), (H12, T2+), (H21, T1+), (H23, T1-)). These are DFA's 8 noREL patterns.
+- A SPLIT step has D owning exactly two squares at x, so x is such a vertex.
+- Hence at c > 4 every Ford SPLIT pair (k, P) is admissible or is a same-sign-end failure ((DF-b)). This holds for
+  all c, in the sec. 4 frame, with the SS-2 transfer.
+- So DFA's theorem holds **without** the completeness citation. This is my L25-5 observation (sec. 5.1).
+
+**Verdict: PASS.** Suggested text change: cite sssym step B in place of the T6/COMP completeness. Then (DF-a) is
+[proved] at c > 4 and by exhaustion at c = 4, and (DF) = (DF-b) ⟺ (N1).

@@ -1,0 +1,13 @@
+A c4>c2>c3  centre C4 pair (2, 3): ['s=1', 's=3']  PASS
+    MG (non-centre pair (2, 3) flipped) unchanged: True | MC ((4, 2) flipped) caught: True | MV (4, 3) caught: True | MR caught: True
+A c2>c4>c3  centre C2 pair (3, 4): ['s=1', 's=3']  PASS
+    MG (non-centre pair (4, 3) flipped) unchanged: True | MC ((2, 3) flipped) caught: True | MV (2, 4) caught: True | MR caught: True
+A c2>c3>c4  centre C2 pair (3, 4): ['s=1', 's=3']  PASS
+    MG (non-centre pair (3, 4) flipped) unchanged: True | MC ((2, 3) flipped) caught: True | MV (2, 4) caught: True | MR caught: True
+M c4>c3>c2  centre C4 pair (2, 3): ['s=1', 's=3']  PASS
+    MG (non-centre pair (3, 2) flipped) unchanged: True | MC ((4, 2) flipped) caught: True | MV (4, 3) caught: True | MR caught: True
+M c3>c4>c2  centre C3 pair (4, 2): ['s=1', 's=3']  PASS
+    MG (non-centre pair (4, 2) flipped) unchanged: True | MC ((3, 2) flipped) caught: True | MV (4, 3) caught: True | MR caught: True
+M c3>c2>c4  centre C3 pair (4, 2): ['s=1', 's=3']  PASS
+    MG (non-centre pair (2, 4) flipped) unchanged: True | MC ((3, 4) flipped) caught: True | MV (4, 3) caught: True | MR caught: True
+# RESULT PASS

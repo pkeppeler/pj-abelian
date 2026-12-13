@@ -9,8 +9,9 @@ in the twin tile); L_k = <(0,-2k), (k+1,k)> (Annals sec. 4, Lemma 4.5), with the
 Proved by z3 (linear integer arithmetic, all k >= 2):
  D1  every outside square at such an x lies in one of the six neighbour translates T_k + lam;
  D2  the two outside squares never lie in a common neighbour translate;
- D3  the seven tiles T_k, T_k + lam (six) do not overlap near x (no outside square in two of them), so the count is
-     exactly 3 world tiles (T_k and two distinct neighbours).
+ D3  no outside square lies in two neighbour translates (redundant given the tiling T_k + L_k, Lemma 4.5 [cited], which
+     with D1, D2 gives exactly 3 world tiles; kept as a check).
+ D0  no pinch points: T_k never owns exactly two diagonal squares at a vertex (makes the four orientations exhaustive).
 Non-vacuity: (a) such seam ends exist for every k >= 2 (z3 sat at symbolic k, plus an explicit witness check);
 (b) dropping the 'different pieces' hypothesis makes D2 satisfiable (one-owner two-square vertices are two-tile
 points); (c) shrinking the neighbour set to five vectors breaks D1.
@@ -30,6 +31,11 @@ def main():
     base = [k >= 2, nT == 2]
     # the two inside squares are a, b (indices); split = no common owner
     res = []
+    # D0 (R15 DS-1): no pinch points -- T_k never owns exactly two DIAGONAL squares at a vertex, so the two inside
+    # squares at a two-square vertex are edge-adjacent and the four orientations below are exhaustive
+    for (da, db) in ((0, 2), (1, 3)):
+        s0 = z3.Solver(); s0.add(k >= 2, nT == 2, inT[da], inT[db])
+        r0 = s0.check(); res.append(("D0 no pinch point (diagonal pair %d,%d)" % (da, db), r0)); ok &= r0 == z3.unsat
     for (ia, ib) in ((0, 1), (1, 2), (2, 3), (3, 0)):          # two T-squares at a boundary vertex are edge-adjacent
         others = [j for j in range(4) if j not in (ia, ib)]
         oa, ob = owners(sq[ia]), owners(sq[ib])

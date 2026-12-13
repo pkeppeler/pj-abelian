@@ -5,7 +5,7 @@ Labels: [proved] argument given here; [cert] exact-arithmetic certificate with a
 `bash verify_data.sh W1 W2`.
 
 ## Data (milestone 1)
-* `data/c_W.tsv`: c(W), MY, R = g(xc) - MY, ydef, pdef for **every W = 1..2963** (contiguous), plus
+* `data/c_W.tsv`: c(W), MY, R = g(xc) - MY, ydef, pdef for **every W = 1..3002** (contiguous; 2964..3002 from L28's own hs.c chain, which also matches L16 on 2800..2963, 164/164), plus
   `data/c_W_4779_4830.tsv`. Source: L16's table `lines/L16/cW.tsv` (L16 515e163, hs.c blob 4d8b637), every row
   self-certified by hs.c (peeling lemma + row-D-zero, L16 NOTES sec. 2).
 * Independent rerun by L28 (same hs.c, own chains, `L28_rerun` = 1): 2078 widths (1..1863 contiguous and pieces of
@@ -13,7 +13,7 @@ Labels: [proved] argument given here; [cert] exact-arithmetic certificate with a
 * **Data dependency of every [cert] below:** "if the c(W) in data/c_W.tsv are the values of capC W" (each row is
   certified by hs.c; Lean `capC` = c by L16 NOTES sec. 1).
 
-## Verdict table (data W = 1..2963)
+## Verdict table (run_all.sh rerun on W = 1..3002: ALL CERTIFICATES VERIFIED; numbers below hold on 1..3002, some quoted from the 1..2963 run where unchanged)
 
 | class | verdict | certificate / checker | statement |
 |---|---|---|---|
@@ -21,12 +21,12 @@ Labels: [proved] argument given here; [cert] exact-arithmetic certificate with a
 | K2 floor(aW + b_r), r = W mod m | **excluded for every m <= 60** [cert] | same | even with the slope depending on r; on [W0, 2963] for every W0 <= 1948 (W0 per m in the checker output; m <= 12: W0 >= 2814) |
 | K3 floor(poly deg <= 4) | **excluded** [cert] | certs/k3.json, check_k3.py, k3lib.py | deg 1..4 on all W and on each parity class; e.g. deg 4 from W0 = 2874 (5th difference = 16 >= 2^4) |
 | K3 floor(aW + b + g/W) | **excluded** [cert] | same | from W0 = 2940; also on the odd class from W0 = 2909 |
-| K4 c - floor(hW + b) P-periodic, h exact | **excluded for every P <= 733**, and 992 of the P <= 1000 [cert] | k1k2k4k8.json | residue class with spread of c - hW > 1 (exact, via a 2^-120 enclosure of h). **Not excluded** with this data: P in {734, 828, 850, 872, 894, 928, 982, 988} (each class has only ~4 members). The start W0(P) of the excluded range is small for some P (min 10); per-P values are in the json |
-| K5 linear recurrences | **excluded up to order 1481** on [1, 2963]; 1381 on [200, 2963]; 731 on [1500, 2963] [cert] | check_k5.py | nonsingular Hankel matrix mod p = 2^31 - 1; with a constant term (Hankel of the differences) the same orders minus one |
+| K4 c - floor(hW + b) P-periodic, h exact | **excluded for every P <= 733**, and 992 of the P <= 1000 [cert] | k1k2k4k8.json | residue class with spread of c - hW > 1 (exact, via a 2^-120 enclosure of h). **Not excluded** with this data (W <= 3002): P in {734, 828, 850, 872, 894, 928, 982} (988 closed by the extension to 3002) (each class has only ~4 members). The start W0(P) of the excluded range is small for some P (min 10); per-P values are in the json |
+| K5 linear recurrences | **excluded up to order 1500** on [1, 3002]; 1401 on [200, 3002] [cert] | check_k5.py | nonsingular Hankel matrix mod p = 2^31 - 1; with a constant term (Hankel of the differences) the same orders minus one |
 | K5, all orders | **excluded** [proved, conditional on c(W)/W -> h] | below | |
 | K6 2-automatic / 2-regular correction | **no lsd-first DFAO with < 166 states, for every b** [cert]; c not 2-regular with kernel rank < 63 [cert] | check_k6.py | e takes <= 3 values, so no msd-first DFAO with < 5 states |
 | K7, internal space a circle | **excluded below 47 arcs per class** [cert] | check_k7_1d.py | every t = a h + b beta, |a|+|b| <= 3, m in {1, 2}, every b, s, on [200, 2963] |
-| K7, internal 2-torus ({hL}, {beta L}) x Z/2, convex/polygon pieces | **>= 28 convex pieces needed** [cert]; few-polygon window **disfavoured** [measured]; forward test T4 **FAILED** | check_k7_2d.py (verifies certs/k7_2d_blocking.json deterministically; the sets came from `check_k7_2d.py search 200 0 300`), PREREG_K7_2.md, PREREG_K7_2_score.txt | exact triangle-blocking bound (Q(tau) orientation signs by enclosure); 1-NN error does not shrink with density (exponent ~ -0.1, polygon predicts -0.5); far widths 3001..24000: 2-D 5-NN 5/71 errors vs phi-only 2/71 |
+| K7, internal 2-torus ({hL}, {beta L}) x Z/2, convex/polygon pieces | **>= 28 convex pieces needed** [cert]; few-polygon window **disfavoured** [measured]; forward test T4 **FAILED** | check_k7_2d.py (verifies certs/k7_2d_blocking.json deterministically; the sets came from `check_k7_2d.py search 200 0 300`), PREREG_K7_2.md, PREREG_K7_2_score.txt | exact triangle-blocking bound (Q(tau) orientation signs by enclosure); 1-NN error does not shrink with density (exponent ~ -0.1, polygon predicts -0.5); far widths 3001..24000: 2-D 5-NN 5/71 errors vs phi-only 2/71. Near-return test PREREG_K7_3: INCONCLUSIVE as designed (one rotation orbit, few close returns); post hoc, disagreement vs shift has intercept 0.042 +- 0.0125 (finite boundary predicts 0); forward test K7-3b pre-registered |
 | K7 self-similar / substitutive with inflation tau or 1/lambda | **excluded** [cited] | docs/library/WALLS.md F4 | tau and lambda are not algebraic integers; Meyer's theorem needs Pisot/Salem |
 | K8 increments u(W) = F(u(W-1..W-r), W mod m) | **excluded for every r <= 142 (m = 1, 2), r <= 79 for all m <= 12** [cert] | k1k2k4k8.json | collision pairs |
 | K8, increments, all r | **excluded** [proved, conditional on c(W)/W -> h] | below | |

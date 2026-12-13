@@ -1,0 +1,44 @@
+CL class ((1,0),cw) roles (1, 2, 3) child replacing slot 0: child class ((1,0),cw): PASS
+CL class ((1,0),cw) roles (1, 2, 3) child replacing slot 1: child class ((1,0),mirror): PASS
+CL class ((1,0),cw) roles (2, 3, 1) child replacing slot 0: child class ((1,0),mirror): PASS
+CL class ((1,0),cw) roles (2, 3, 1) child replacing slot 2: child class ((1,0),cw): PASS
+CL class ((1,0),cw) roles (3, 1, 2) child replacing slot 1: child class ((1,0),cw): PASS
+CL class ((1,0),cw) roles (3, 1, 2) child replacing slot 2: child class ((1,0),mirror): PASS
+CL class ((-1,0),cw) roles (1, 2, 3) child replacing slot 0: child class ((-1,0),cw): PASS
+CL class ((-1,0),cw) roles (1, 2, 3) child replacing slot 1: child class ((-1,0),mirror): PASS
+CL class ((-1,0),cw) roles (2, 3, 1) child replacing slot 0: child class ((-1,0),mirror): PASS
+CL class ((-1,0),cw) roles (2, 3, 1) child replacing slot 2: child class ((-1,0),cw): PASS
+CL class ((-1,0),cw) roles (3, 1, 2) child replacing slot 1: child class ((-1,0),cw): PASS
+CL class ((-1,0),cw) roles (3, 1, 2) child replacing slot 2: child class ((-1,0),mirror): PASS
+CL class ((1,0),mirror) roles (1, 3, 2) child replacing slot 0: child class ((1,0),mirror): PASS
+CL class ((1,0),mirror) roles (1, 3, 2) child replacing slot 2: child class ((1,0),cw): PASS
+CL class ((1,0),mirror) roles (2, 1, 3) child replacing slot 0: child class ((1,0),cw): PASS
+CL class ((1,0),mirror) roles (2, 1, 3) child replacing slot 1: child class ((1,0),mirror): PASS
+CL class ((1,0),mirror) roles (3, 2, 1) child replacing slot 1: child class ((1,0),cw): PASS
+CL class ((1,0),mirror) roles (3, 2, 1) child replacing slot 2: child class ((1,0),mirror): PASS
+CL class ((-1,0),mirror) roles (1, 3, 2) child replacing slot 0: child class ((-1,0),mirror): PASS
+CL class ((-1,0),mirror) roles (1, 3, 2) child replacing slot 2: child class ((-1,0),cw): PASS
+CL class ((-1,0),mirror) roles (2, 1, 3) child replacing slot 0: child class ((-1,0),cw): PASS
+CL class ((-1,0),mirror) roles (2, 1, 3) child replacing slot 1: child class ((-1,0),mirror): PASS
+CL class ((-1,0),mirror) roles (3, 2, 1) child replacing slot 1: child class ((-1,0),cw): PASS
+CL class ((-1,0),mirror) roles (3, 2, 1) child replacing slot 2: child class ((-1,0),mirror): PASS
+CL: 24 (class, placement, child) cases: PASS
+EQ class ((1,0),cw) roles (1, 2, 3): PASS
+EQ class ((1,0),cw) roles (2, 3, 1): PASS
+EQ class ((1,0),cw) roles (3, 1, 2): PASS
+EQ class ((-1,0),cw) roles (1, 2, 3): PASS
+EQ class ((-1,0),cw) roles (2, 3, 1): PASS
+EQ class ((-1,0),cw) roles (3, 1, 2): PASS
+EQ class ((1,0),mirror) roles (1, 3, 2): PASS
+EQ class ((1,0),mirror) roles (2, 1, 3): PASS
+EQ class ((1,0),mirror) roles (3, 2, 1): PASS
+EQ class ((-1,0),mirror) roles (1, 3, 2): PASS
+EQ class ((-1,0),mirror) roles (2, 1, 3): PASS
+EQ class ((-1,0),mirror) roles (3, 2, 1): PASS
+EQ: 12 (class, placement) cases: PASS
+# ('VAL', ('(-1,0)', 'cw'), 'law holds') 224
+# ('VAL', ('(-1,0)', 'mirror'), 'law holds') 224
+# ('VAL', ('(1,0)', 'cw'), 'law holds') 224
+# ('VAL', ('(1,0)', 'mirror'), 'law holds') 224
+# base q = 3 circles satisfying the law, per class: {('(1,0)', 'cw'): 1, ('(1,0)', 'mirror'): 1, ('(-1,0)', 'mirror'): 1, ('(-1,0)', 'cw'): 1}
+# RESULT PASS

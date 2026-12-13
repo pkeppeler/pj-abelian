@@ -1,0 +1,2 @@
+1 ('failures on wall column: yes', 'failures off the wall column: no', 'still inadmissible without the wall: True')
+90 ('failures on wall column: yes', 'failures off the wall column: yes', 'still inadmissible without the wall: True')

@@ -1,0 +1,16 @@
+# AXISFILL_QUICK=1 AXISFILL_PIECES=1 python3 lines/L31/axisfill.py 1000 187 0 682 188 0 681
+W=1000 candidate (b=187, yd=0, c'=682, pd'=664): axis rows with Lap > 1: 0 []; mirror breaks: 0 first []; cells differing from true v: 249593; nearest to axis (x, y, distance): (500, 146, 1)
+   fill - true: min 0 max 43; supersolution violations 0, negatives 0; axis column differs from true at rows [146]..[682] (537 rows), diff at row 1: 0
+   support of fill - true: rows 90..682, columns 1..500 (distance from axis up to 500)
+   largest removable set: 346532 cells, rows 157..664, columns 37..964, components 1
+   constant-Hessian components of candidate on it: 172425 (area >= 8: 238, covering 148039 cells)
+   constant-Hessian components of v_inf on it: 172088 (area >= 8: 251, covering 148437 cells)
+   for scale, v_inf on its whole support: 350830 components (area >= 8: 653, covering 267891)
+W=1000 candidate (b=188, yd=0, c'=681, pd'=169): axis rows with Lap > 1: 0 []; mirror breaks: 0 first []; cells differing from true v: 95094; nearest to axis (x, y, distance): (500, 146, 1)
+   fill - true: min 0 max 24; supersolution violations 0, negatives 0; axis column differs from true at rows [146]..[212] (67 rows), diff at row 1: 0
+   support of fill - true: rows 90..501, columns 100..500 (distance from axis up to 401)
+   largest removable set: 47560 cells, rows 161..343, columns 218..783, components 1
+   constant-Hessian components of candidate on it: 31279 (area >= 8: 102, covering 8250 cells)
+   constant-Hessian components of v_inf on it: 30947 (area >= 8: 87, covering 8293 cells)
+   for scale, v_inf on its whole support: 350830 components (area >= 8: 653, covering 267891)
+

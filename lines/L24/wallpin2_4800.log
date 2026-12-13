@@ -1,0 +1,6 @@
+224 (a) pair: fails True; still fails without side wall True
+(b) big component (89 records): fails True; without side wall True; without side and top walls True; failing cells w/o side wall 9323
+(c) all wall records: fails True; without side wall True; without side and top walls True; failing cells w/o side wall 9349
+(d) all owned cells: fails True; without side wall True; without side and top walls True; failing cells w/o side wall 39182
+isolated: 1 ['2', '0', '0'] beta ['-4801', '0'] cells 784801 bbox [3272, 3599, 0, 2399] owns column 1: True
+isolated: 470 ['2', '1', '-5'] beta ['-169', '-215/2'] cells 608 bbox [80, 106, 0, 50] owns column 1: True

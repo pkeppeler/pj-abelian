@@ -189,3 +189,36 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
   thickweb 1500, pairs_d2 1500 are not feasible in this environment. Committed certs stay at thick 600, thickweb 400.
 - LAP 10.4 Theorem 10.3: (P) + base (B) => (N1), no (W2) below level 0; dcz3.py proves the Diamond continuation (two-square boundary vertices = tips + poles; poles descend to same-sign ends of the c = 4 tile).
 - fcz3.py: Ford continuation (line-facing sides keep both squares in one block until the same-sign seam end). Fixes LAP 10.4 base clause (B) for A Ford: 216 Ford-Ford towers to c = 600 split one level below A.
+- LAP 12: L31 shift table. offsetmech.py (mechanism 294/294), diamondp.py (p = LPS periodic part), shiftcircles.py; Diamond conjecture (k-1)/(8(k+1)); no curvature-only closed form.
+- R15 fixes applied: SS-1 (9.6D clause), SS-2 (transfer), SS-3 (c = 4 exhaustive), SS-4 (sssym docstring), LE-1 (lesym = proof of record), LE-2 (c = 4 proved), DS-1 (dsz3 D0 no pinch point), DS-2, (W2) citation L27 a749e2b.
+- LAP 12 update: Diamond shift confirmed out of sample at k = 5 (shiftoos.py); excess law 292/294 (shiftlaw.py); L31 window (-3/2,1/2) cut the k = 5 contacts (s = 389/720).
+- LAP 13: Ford dominance Lemma A (induction, sympy corners), Corollary B (minimisers x1 in qZ), Thm 13.1 R1' <=> wall touching (identity 1/8), Thm 13.2 line agreement => zero saddle; fordwall.py, fordline.py.
+- LAP 13.4 Diamond minimisers (diamondmin.py z3), 13.5 global step: local deficit identity, data F(0,Y) in {0,1} attains 0, minimality obstruction (web cells), open.
+- LAP 13.6: Lap F = 2 + Lap g_C <= 3 (translation); u_R irrelevant (Lemma 2); refined Lemma 6; Thm 13.3 wall touching <= no undercut channel to another sink side.
+- LAP 13.7: channel condition false at 85/91 wall records (W = 4800, full grid); single-function minimality route refuted.
+- LAP 13.8: wall touching is not k_v-minimality; lowering a wall record alone is inadmissible off the wall in 91/91 (wallpin.py).
+- LAP 13.9: Lemma 13.5 (zero saddle <=> wall parabolas meet at the cross row); (T_k)+(Z_k)+(M_k) => (T_{k+1}); M_k is L31's free per-level abscissa; data 224 pairs, one component of 89.
+- LAP 13.10: joint least action (pairs, component, all wall, all owned) blocked by free-cell boundaries, not the wall; isolated #1 = band X(X-L), #470 = P_5 with missing neighbours.
+
+## PROVENANCE of the W = 4800 inputs (wallchannel.py, wallpin.py, wallpin2.py, walldeficit.py, wallchain.py)
+- L29 branch commit used: 2b2bf92 (origin/claude/line-L29-pieces).
+- w4800_patches.json: `git show 2b2bf92:lines/L29/data/w4800_patches.json > w4800.json`
+  sha256 be9b4b369aa5297ff44ec320b9bd09210f23ab34f427792d59e7944a4a4eb8b9.
+- own4800.npz: `git show 2b2bf92:lines/L29/data/w4800_patch_owner.npz > own4800.npz`
+  sha256 cccfd038fdf6108d728ac11a2d232549256d0917f62eaa4c69b6ae1299538302.
+- U4800.npy (U* quarter, shape (3600, 2400), int64, min -5762400, max -12):
+  `git worktree add --detach L29WT 2b2bf92; pip install scipy; python3 ucheck.py L29WT U4800.npy`.
+  ucheck.py calls L29's common29.load_identity(4800): it reads lines/L1/data/w4800_h7200.q.2bit.xz (the verified
+  identity e, H = 7200), solves the quarter Poisson problem and rounds, then checks Lap U = e exactly.
+  sha256 1a76c37db74d4493d0dda4abaf2b7e8ecaa2a06f117889bd8fe62bf2ce8bd9fc.
+- Certificate (ucheck.py, log ucheck_4800.log), independent of the loader's own check:
+  - (1) Lap U = e;
+  - (2) e <= 3 and U <= 0;
+  - (3) L29 Lemma 7 / Dhar: all 8,640,000 quarter cells burn, so U is the LEAST admissible function, U = U*.
+  PASS.
+- Stale run entries removed from .gitignore: thick_1500 (tests THICK chains at k = 2 to c = 1500), thickweb_1500
+  (web chains, M in chain form, to 1500) and pairs_d2_1500 (pair lemma F at depth 2 to 1500) were killed by container
+  restarts (memory) and are not feasible here. Their empty/killed logs were deleted. The committed certificates stay at
+  thick 600, thickweb 400, pairs to 300 (pairs_300.log) and depth 3 to 200 (pairs_d3_200.log).
+- LAP 13.12: wall touching on both walls, cert 3001/4800 (tcheck.py); routes (1) Y-side mirror and (2) raise/lower
+  analysed, neither proves it.

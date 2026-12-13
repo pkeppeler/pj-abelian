@@ -5,10 +5,9 @@ the stated data; [conjecture]; [cited]. Data dependency: every [cert] on the tab
 (L16 NOTES sec. 2) and, where it says so, the completeness of extract.py's cell list (cells of area >= 8, at most 8 per
 piece).
 
-## 0. Status (milestone 3)
+## 0. Status (milestone 4)
 
-* Table: certified v_inf for every W in 3..1479, contiguous (data/feats.jsonl.gz, data/table.tsv). The run to 2964 is
-  still going. Each row holds the centre column data (c, MY, b, yd, pd, s0) and the integer cells of the side-wall and
+* Table: certified v_inf for every W in 3..2964, contiguous (data/feats.jsonl.gz, data/table.tsv; 2962 widths). Each row holds the centre column data (c, MY, b, yd, pd, s0) and the integer cells of the side-wall and
   top-wall ladder pieces P_k, Y_k.
 * **Positive structure (sec. 2).**
   - Every ladder piece is a tropical minimum of a few integer quadratics. Consecutive pieces differ by exactly -xy.
@@ -17,7 +16,8 @@ piece).
   - The contact graph is exactly a ladder: chain edges Y_k-Y_{k+1} and P_k-P_{k+1}, rungs P_k-Y_k. No other pair of
     pieces ever has such a contact [cert on the extracted cells, 3..1479].
   - Consequence [proved from the rules]: c(W) = 2W + 2 a1 + b1, with (a1, b1) the slopes of the first side-wall
-    ladder piece P1. The hypotheses hold in 1298/1477 widths and the formula holds in all 1298. Most of the other
+    ladder piece P1. The hypotheses hold in 2704/2962 widths (3..2964) and the formula holds in all 2704, no
+    exception [cert, given the table]. (On 3..1479: 1298/1477, all hold.) Most of the other
     widths are explained by the P defect line, which moves the contact to P0's upper cell (sec. 2.3).
 * **What the rules do not fix.** Per level, the contact equations leave a one-parameter family of integer
   solutions [cert: explicit enumeration]. So there is one free integer per level, plus the defect offsets between the
@@ -50,6 +50,15 @@ piece).
   - So a polylog recursion for c(W) needs global admissibility to be decidable along the chain P0 -> P1 -> ... with
     O(1) work per level. Open. The test is whether the cells that rule out the wrong family members lie within O(1) of
     the contact points (asked of L29).
+* **The top step at W = 1000, resolved as a mechanism** [cert at W = 1000; rule proved] (sec. 2.7, `axisfill.py`).
+  - The two wrong survivors (188, 0) and (187, 0) complete to genuine integer supersolutions above v_inf
+    (excess up to 24 and 43). So no local datum, on or off the axis, distinguishes them: every Lap <= 1 holds.
+  - They first differ from the truth on the axis itself, at row 146 = true yd + 1. The difference covers
+    ~10^5 cells, and the smallest removable set that refutes them does not fit in a 128 x 128 box.
+  - So the exclusion is global minimality. The exact rule (least passing column among the completed survivors) is
+    proved and costs Theta(W^2).
+  - Candidate (ii), the side-cell / vertical-edge datum, fails as a hard constraint (c unique and correct falls from
+    1160 to 578 of 1851).
 * **No predictions pre-registered**, including W = 28800: no candidate fits the table yet.
 
 ## 1. Pipeline (all under lines/L31/)
@@ -84,6 +93,10 @@ piece).
 * Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `classify_failures.py` (3 min), `web_hessians.py` (3 min),
   `w600_contacts.py` and `w600_overdet.py` (read L29's lines/L29/data/w600_pieces.json; 5 min), `q2_extract.py`,
   `big_check.py` (W = 4800, 15 min).
+* Top-step checks (sec. 2.7): `top_step.py` [--extracted], `top_rules.py`, `combine.py`, `sidecell.py`, `minaxis.py`
+  (each a few minutes on the full table); `axisfill.py` (W = 1000 survivors, 3 min); `selectfill.py [Wmax]`;
+  `selfpin.py` (2 s). Logs of each run are in `logs/` (`*_full.log` on 3..2964; `*_1479.log` with `L31_WMAX=1479`,
+  which restricts any of these scripts to the earlier table 3..1479).
 * Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`, `units.py` (needs `pip install cypari2`).
 * Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
   (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
@@ -110,7 +123,7 @@ piece).
 * Most ladder pieces have such a tangent cell, so their main integer data are just the slope pair (a, b).
 * Examples at W = 1000: Y1 (-292, -474), Y3 (-83, -130), Y4 (-44, -67), Y5 (-23, -34), P0 (-1001, -682),
   P1 (-497, -325), P2 (-254, -162), P4 (-67, -43), P5 (-34, -22).
-* P0's tangent cell is (-(W+1), -(c+1)) in 1446/1477 widths: P0 = T(c+1-y) touches the side wall at y = c + 1.
+* P0's tangent cell is (-(W+1), -(c+1)) in 2930/2962 widths (3..2964; 1446/1477 on 3..1479): P0 = T(c+1-y) touches the side wall at y = c + 1.
 * Deep pieces are nearly x<->y mirror images: Y_k(a, b) is close to P_k(b, a).
 
 ### 2.3 Zero-saddle contacts (R2) and the formula for c [proved identity; cert given the table] (`contact_rules.py`)
@@ -141,6 +154,7 @@ piece).
   **c = 2W + 2 a1 + b1**.
   - Check at W = 1000: P1 = (-497, -325) gives 2000 - 994 - 325 = 681.
   - Over 3..1479 the hypotheses hold in 1298 widths, and the formula holds in all 1298 [cert, given the table].
+    Over the full table 3..2964: 2704 widths, all hold, no failure (`contact_rules.py` (C)).
   - Larger widths:
     - 1700..2705, partial run: 358/358.
     - W = 4800 (outside the table; c = 3271 from hs.c's certified scale run, matching the verified identity): P1's
@@ -212,6 +226,54 @@ piece).
   - So delta_k measures the far-field asymmetry, which decays with depth. The seam closure (b) is the meeting of
     the two mirror Farey trees on the diagonal.
 
+### 2.4b Bottom-up self-pin test: wall touch + chains + rung do NOT pin a level [proved mechanism; cert on table] (`selfpin.py`, 2 s)
+* Setting (orchestrator, after L24 LAP 13.9). Given level k+1 exactly (tangent cells (a1, b1) of Y_{k+1},
+  (A1, B1) of P_{k+1}), solve for level k's tangent cells (a, b), (A, B) under every local law: wall touch of all four
+  records (tangency fixes each constant), the two chain zero saddles, and the P_k-Y_k rung zero saddle.
+* Identification with L24 13.9 [proved; checked]. With both records touching, a chain zero saddle is equivalent to
+  b = b1 + (a + a1 + 1)/2 (Y) and A = A1 + (B + B1 - 1)/2 (P), and its cross point is the midpoint of the two wall
+  contacts. That is L24's (M_k), exactly, in 2647/2647 level pairs on the table. So in the integer cell model, (M_k) is
+  automatic from (T_k) + (T_{k+1}) + (Z_k), and L24's Y_c is fixed by the two wall contacts. The free datum per family
+  is the wall-contact abscissa itself (a for Y, B for P).
+* After the chain substitutions the rung is 7a^2 - 7B^2 + p a + q B + r = 0 [proved, sympy], i.e.
+  (14a + p)^2 - (14B - q)^2 = N. Two unknowns, one equation: not overdetermined.
+* [proved] If level k+1 is an exact mirror pair (A1 = b1, B1 = a1 + 1), then N = 0 and the rung vanishes identically
+  on the mirror line B = a + 1 (which forces A = b). So the rung is vacuous on the mirror family and a is free.
+* Table (all widths and levels where the true level-k cells satisfy all the laws with level k+1):
+  - k >= 3: N = 0 in every tested pair (142, 1188, 920, 342 for k = 3..6); the truth lies on the mirror line in all of
+    them. Survivors in -W <= a < a1: mean 356-1245, max 1474; in the scale window a/a1, B/B1 in [1.1, 2.5]:
+    mean 11-33. Never unique. Example W = 1000, k = 4: 489 survivors, 16 in the window, truth (-44, -67, -67, -43).
+  - k = 0..2: N != 0, so the survivors are finitely many factorisations of N. Mean 4.3-4.7, max 9, truth always
+    among them, never unique. Only 6, 23, 26 widths tested at these levels (the top levels mostly involve defect
+    cells, so the plain tangent hypotheses fail).
+  - The counts do not shrink with k; at depth they grow like W (one free integer per level).
+* Per-family check at W = 600 and 1000 (chain contacts only, no rung; logs/selfpin.log): all 15 exact chain zero
+  saddles between tangent cells (Y0-Y1 .. Y4-Y5, P0-P1 .. P4-P5) have their cross point at the midpoint form. In L24's
+  terms Y_c = a_{k+1} - a_k (P cells' x-slopes) = -(b_k + b_{k+1} - 1)/2 (their wall rows). So Y_c ties a_k to the
+  wall rows; given level k+1, a_k and b_k carry the same single free integer.
+* Verdict [cert]: the self-pin is not overdetermined. Wall touching (taken as a law, L24's [cert 91/91]) plus all
+  zero-saddle contacts leaves exactly the one free integer per level of sec. 2.4. In particular, the claim that wall
+  touching at level k+1 pins a_k given the levels below is false in the integer model: at W = 1000, k = 4, 489
+  integer level-k pairs satisfy every wall touch and every contact. Whatever pins a_k is not a wall-touch or contact
+  law; on the W = 1000 top-step evidence (sec. 2.7, axisfill) it is global minimality.
+
+### 2.4c Theorem: the local laws leave a free integer at every mirror level, for all W and k [proved, sympy] (`lawfamily_proof.py`, logs/lawfamily_proof.log)
+* Statement. Let level k+1 be a mirror pair: Y_{k+1} = (a1, b1, T(-a1-1)), P_{k+1} = (b1, a1+1, T(-a1-1)). For every
+  integer a with a + a1 odd, put b = b1 + (a + a1 + 1)/2, Y_k = (a, b, T(-a-1)), P_k = (b, a+1, T(-a-1)). Then all
+  four records touch their walls, and the full piece differences (with Q_Y(k), Q_P(k), k and W symbolic) Y_k - Y_{k+1},
+  P_k - P_{k+1}, P_k - Y_k are indefinite quadratics (Hessian determinant -1) with critical value exactly 0. Level k is
+  again a mirror pair, so the family propagates to every shallower mirror level.
+* Range. The laws impose no bound on a. With the contact conditions we can justify (contacts inside the half strip and
+  ordered: 0 < -a1 < -a <= W/2 + 1, 0 < -(a1+1) < -(a+1)) about (W/2 + 1 + a1)/2 values remain: Theta(W).
+* Rules out: any rule that decides level k, or c through c = 2W + 2a1 + b1, from wall touch (T) and zero-saddle
+  contacts (Z) on the ladder pieces, integrality, parity and contact ordering. With the blind no-go (sec. 2.7: no
+  contact-set Lap test selects c) no rule built from these local laws determines c.
+* Does not rule out: global minimality (the completion test, which does decide, sec. 2.7); the inequality system
+  (pieces weakly above U*, L29 Thm 3); consistency of the Ford/Farey web generated from a candidate ladder;
+  piece-level completions; cross-level scaling laws (tested in sec. 3.6, negative on the table).
+* On the table the deep levels (k >= 3) are exact mirror pairs whenever the laws hold (sec. 2.4b), so the theorem
+  applies to them; the top levels (k <= 2) are not mirror pairs and have finitely many survivors (4-5 on average).
+
 ### 2.5 The gap webs contain Ford-type LPS pieces at Farey fractions [measured] (`web_hessians.py`, about 3 min)
 * Sampling the textured regions at W = 1000 and 1100 (left half, rows < 0.45 W), exact averages over full period
   cells give the following frequent periodic pieces.
@@ -256,16 +318,20 @@ piece).
   - Only 2 of these families have a record that disagrees, by exactly 1.
   - 335 pairs have 0 < |saddle| < 1; these are presumably non-touching neighbours.
   - At W = 600: 58 zero-saddle pairs with per-family offsets; one family with a record off by 1 or 7/8.
-* **Offset table for hand-over** (`shift_table.py`, full table in `shift_table.md`). shift = o - min p, by trace of
-  the v-Hessian; the shift is the same for every family with that trace at W = 4800:
+* **Offset table for hand-over** (`shift_table.py`, full table in `shift_table.md`; contact window (-3/2, 1), widened
+  after L24 pointed out that (-3/2, 1/2) misses Diamond k = 5, s = 389/720).
+  - shift = o - min p, by trace of the v-Hessian. At W = 4800 the shift is the same for every family with that trace:
 
-  | trace | 1/q^2 (q = 2, 3, 4, 5) | 1/12 | 1/24 | 1/28 | 1/33 | 1/40 | 1/52 | 1/57 | 1/64 | 1/72 | 1/73 | 1/88 |
-  |---|---|---|---|---|---|---|---|---|---|---|---|---|
-  | shift | 0 | 1/24 | 1/16 | 1/28 | 2/33 | 3/40 | 1/26 | 1/19 | 9/128 | 7/144 | 6/73 | 7/88 |
+    | trace | 1/q^2 (q = 2..7) | 1/12 | 1/24 | 1/28 | 1/33 | 1/40 | 1/52 | 1/57 | 1/60 (Diamond k = 5) | 1/64 | 1/72 | 1/73 | 1/84 | 1/88 |
+    |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+    | shift | 0 | 1/24 | 1/16 | 1/28 | 2/33 | 3/40 | 1/26 | 1/19 | 1/12 | 9/128 | 7/144 | 6/73 | 1/24 | 7/88 |
 
-  - Odd ones, one family each at W = 4800: trace 1/36 -> 7/8, trace 1/49 -> 17/8, two trace-0 families -> 1 and 13/11.
-  - Disagreeing records: none at W = 4800 with the contact window (-3/2, 1/2). At W = 600, family (5/4, 1, -1/2)
-    (shift 0, 6 records) has #29 at 1 and #33 at 7/8.
+  - The earlier odd values (7/8 at trace 1/36, 17/8 at trace 1/49) were window artifacts; both are 0 now.
+  - Remaining oddities: two trace-0 families (1 and 13/11), and one single-record row (10/9, 73/81, -44/27) at shift
+    -571/11745, probably a non-touching near pair.
+  - Disagreeing records:
+    - W = 4800: none;
+    - W = 600: family (5/4, 1, -1/2), shift 0 over 6 records, has #29 at 1 and #33 at 7/8.
 * Generator for L29 (`rgen.py`): generate_versions(child_A, parents, child_o, walls) returns all rational
   (beta, gamma) from three conditions, and branch_rule() applies the geometric + integrality rule. The self-test
   reproduces L29's record #11 at W = 600 as the unique kept branch.
@@ -292,6 +358,288 @@ piece).
 * Does a 4-contact gap piece over-determine the ladder? Example: the trace-1/12 piece T touching P0, P1, Q(1/2) and
   Q(1/3). Inconclusive (see w600_overdet.py): branch ambiguity, and T touches a different Q(1/2) version than the one
   generated from (wall, P0, P1). Deciding it needs the version/defect combinatorics, which L29's system has.
+* **Where the wrong P1 members are pinned** [cert at W = 600 and 1000] (`farpin.py`; answers L29/orchestrator).
+  - Domain: the lattice points owned by the true P1 sub-patches.
+  - Each candidate slope in a window (5 x 7 around the main sub-patch) is placed at its least admissible constant
+    e* = max_D(rho - a x - b y).
+  - Every wrong candidate binds within 3 cells of one of P1's OWN contacts: the P0-P1 cusp, the P1-Y1 rung, or the
+    wall touch.
+    - W = 600: cusp 6, rung 14, wall 9.
+    - W = 1000: cusp 10, rung 14, wall 5.
+  - Exceptions are candidates tying along a kink line between two true sub-patches:
+    - W = 600: two candidates touch a 44-cell segment X ~ 125, Y 92..136 that starts at the rung point;
+    - W = 1000: (-497, -324) touches the 301-cell kink line between (-497, -325) and (-497, -323).
+  - The P1-P2 cusp never binds.
+  - Reading: L29's "far end" pin is the rung contact with Y1 (or the wall touch), i.e. the piece's next contacts.
+    So each level's members are cut off by its own contacts: cusp with the shallower piece, rung, wall. That is local
+    in the ladder index.
+  - Caveat: this domain (union of true sub-patches) already encodes the answer. The test shows where the wrong
+    members fail, not that the domain can be built without knowing the answer.
+  - W = 3001 (hs.c scale run, not in the table): cusp 6, rung 12, wall 10; two kink-line ties on 236-237-cell
+    segments.
+* **Semi-blind domain test** [cert at W = 600, 1000, 3001] (`blinddomain.py`).
+  - P1's domain is rebuilt from three points only: cusp z, rung r and wall touch w. The domain is the triangle z-r-w,
+    shrunk by 3 cells.
+  - A candidate slope is selected if, at its least admissible constant, its touch set contains a full 3x3 block (an
+    area touch, not a tie along a kink line).
+  - Selected sets:
+    - W = 600: {(-299, -194), (-298, -195), (-298, -194), (-298, -193)};
+    - W = 1000: {(-499, -323), (-498, -323), (-497, -325), (-497, -323)};
+    - W = 3001: {(-1494, -970), (-1493, -971), (-1493, -970), (-1493, -969)}.
+  - No wrong member is ever selected: precision 100% at all three widths, and in 20 runs per width with each vertex
+    jittered by up to 5 cells.
+  - Recall: every selected member is true. The ones missed are small true sub-patches lying outside the triangle,
+    e.g. (-301, -193) with 310 points at 600, (-498, -324) with 149 points at 1000, and (-1496, -969) and
+    (-1492, -968) at 3001.
+  - The c-setting cell (tangent, touching P0) is selected in the unjittered run at every width:
+    (-298, -195), (-497, -325), (-1493, -971); at 3001, 2*3001 + 2(-1493) - 971 = 2045 = c.
+  - Under jitter: in 2 of the 20 runs at each width one true member drops out, and in one of those it is the c-cell.
+  - Still semi-blind: z, r, w come from the true pieces.
+* **Proposed level recursion** [conjecture; for L29's R-generated mode].
+  - State at level k: the cell sets of P_k and Y_k (integer quadratics, plus the Farey web generated between them by
+    rgen.py).
+  - Candidates for P_{k+1}: the slopes (a, b) within a window, each with constant e = T(-b) (tangency). Same for
+    Y_{k+1}, with e = T(-a-1).
+  - For each candidate pair (P_{k+1}, Y_{k+1}), compute exactly:
+    - z = cross point of P_k and P_{k+1} (zero saddle required);
+    - r = rung point of P_{k+1} and Y_{k+1} (zero saddle required);
+    - w = wall touch (-b + 1/2).
+  - Keep the pair iff, on the triangle z-r-w (shrunk by 3 cells), the candidate has an area touch at its least
+    admissible constant, measured against U* restricted to that triangle.
+  - The U* values needed are exactly those on the triangle. This is the step that is not yet local: it needs U* there.
+  - Interval form: as shown above, the lower ends are cut by the cusp and the upper ends by the rung and the wall.
+* **recursion.py** (W as the only input; the solution enters only through `ustar_hook`, hs.c's v_inf for now).
+  - Joint level-0/1 step:
+    - P0 = tangent (-(W+1), b0), with b0 within 3 of the continuum value;
+    - P1 from the P0-P1 zero-saddle chain, with b1 in a window;
+    - rung point r from the nearest-saddle Y1 tangent cell in a window;
+    - triangle area-touch test for P1, and a strip test for P0.
+  - Results: a unique survivor with the correct c and the correct c-cell at every width tried.
+    - W = 600: c = 409, P1 (-298, -195);
+    - W = 1000: c = 681, P1 (-497, -325);
+    - W = 3001: c = 2045, P1 (-1493, -971).
+    - Each run takes 1-11 s given v_inf. Level 0 -> c-cell is one level.
+  - HONEST READING: with the true U* in the hook, the P0 test alone already pins c, since it reads U* down to row c.
+    The P1 triangle test alone leaves two c values (409/410, 681/683, 2045/2046). It does select the right P1 member
+    among the 5-6 pairs that pass the P0 test.
+  - So this run validates the per-level selection rule, not an independent computation of c. The c-determining
+    content only appears in L29's blind mode, where the hook is replaced by the envelope minimum of the generated
+    pieces.
+  - The Y1 cell used for the rung is only approximate (the nearest-saddle tangent cell, e.g. (-175, -282) vs the true
+    (-176, -284) at 600). The true rung joins non-tangent cells.
+* **Blind contact-local test: cannot select c** [proved, short argument].
+  - The minimum of admissible pieces is admissible, so a check of Lap <= 1 along P1's contact set (cusp, rung, wall
+    touch) passes for every candidate assembled from exact pieces.
+  - P0 = T(c' + 1 - y) is an exact Lap = 1 piece for every c'.
+  - So excluding a wrong c' needs minimality (a removable set, Lemma P) or a global admissibility failure, not a local
+    admissibility check. This matches L29's blind-envelope result (45/45 survivors).
+* **How non-local c is: smallest robust fill region** [cert at W = 600, 1000] (`ccut.py`, `cstrip.c`).
+  - Side cuts are useless inside P0. P0 does not depend on x, so side Dirichlet data on P0's rows carries c directly
+    (`cstrip.py`: a +1 on such data moves c at every strip half-width r). Side data above P0 can be perturbed by +-2
+    at any r >= 8 without moving c, but that is circular.
+  - So the region's sides must be the walls. Region = full width x rows y_cut+1 .. c+6, data on row y_cut = true
+    v_inf + delta (delta = +-1, +-2):
+
+    | y_cut range | W = 600 | W = 1000 |
+    |---|---|---|
+    | c fixed for all delta | <= 133 (0.22 L) | <= 193 (0.19 L) |
+    | c moves for delta = +1, +2 | >= 349 (0.58 L) | >= 213 (0.21 L) |
+
+  - The switch is at the Y0/P0 junction on the centre column (block bottom b, about beta L): noise above it is
+    absorbed by the fill, noise inside P0 shifts c.
+  - So the smallest region found whose least-action fill fixes c robustly is the full width times rows from about
+    beta L down to c, about (h - beta) L x W = 0.49 W^2 cells.
+  - Upper bound on the non-locality: Theta(W^2) cells, the whole P0 piece below the seam point S(0) (consistent with
+    L30's localisation to S(0)).
+  - A polylog method has to replace this fill by the ladder recursion: P0 is pinned by its contacts (cusp with P1,
+    rung with Y0 at S(0)), as P1 is.
+* **Upward pin of P0 by its contacts** [cert at W = 600, 1000, 3001] (`uppin.py`; orchestrator request; the rung zero
+  saddle is used in L24's equivalent form, Thm 13.2).
+  - Inputs: the extracted P1 and Y0 cells. Candidates c' = c-6..c+6.
+  - Cusp condition: the tangent P0(c') has a zero saddle with some P1 cell. Survivors:
+    - W = 600: {409, 410};
+    - W = 1000: {681, 683};
+    - W = 3001: {2045, 2046}.
+    The extra values come from P1's second tangent sub-patch. So P1's own pin depends on c: the cusp chooses among
+    P1's tangent members only once c is known.
+  - Rung condition: some P0(c') defect variant (slope offset (0,1), constant offset de free in 0..c'+1) has a zero
+    saddle with some Y0 cell. Survivors:
+    - W = 600: {408, 409};
+    - W = 1000: {680, 681, 682};
+    - W = 3001: {2044, 2045, 2046}.
+    For the true c the rung uses P0's upper cell, with de equal to the P-defect row pd (283, 213, 982).
+  - Both together: {409} at 600 and {681} at 1000 (unique and correct), but {2045, 2046} at 3001.
+  - First extra datum that resolves it: tie the rung's defect constant to L16's centre-column identity
+    pd = T(c'+1) - g(xc) + MY, with 0 <= pd <= c'. That gives {2045} at 3001, and also at 600 and 1000.
+  - But this uses MY = T(b) - yd, which by L16's rule determines c on its own (T(c) < g - MY <= T(c+1)). So the upward
+    pin reduces to pinning Y0's data (block end b and Y-defect yd) by Y0's contacts: the Y0-Y1 chain and the Y0-P0 rung
+    at S(0). That is the same seam point L30 isolates.
+* **Y0's Y-defect row from the Y0-Y1 chain alone** [cert on the table 3..1479] (`ydpin.py`).
+  - The below-defect cell of Y0 has slopes (a0, b0 - 1). A zero saddle with a Y1 cell q fixes its constant, which gives
+    yd_cand(q) = e_B - T(-a0-1).
+  - Widths where Y0's centre-symmetric tangent cell (a0 = -xc) is in the extraction (291 widths with yd > 0):
+    - the true yd is a candidate in 262 (90%);
+    - the candidate set has 1, 2, 3, 4 elements in 146, 101, 32, 3 widths;
+    - it is exactly {yd} in 130 (45%).
+  - The other 386 widths fail only because the centre cells are missing from the extraction (a crease, dxx v = -2,
+    fails the 3x3-uniform criterion).
+  - Verdict: the chain pins yd up to a finite choice, namely which Y1 cell the below-cell touches (extra candidates
+    lie within a few rows). Choosing it needs a second contact. The natural one is the Y0-P0 rung at S(0), which also
+    sets the block end b. That is the shared target with L30.
+* **Top step: (b, yd) from Y1 plus the S(0) rung** [cert on the table and at 3001] (`top_step.py`).
+  - yd candidates: 0 and the chain values (ydpin.py). b candidates: round(beta L) +- 8.
+  - For each (b, yd), L16's identities give MY, R, c', pd'.
+  - Keep (b, yd) iff P0's rung cell (tangent if pd' = 0, else the upper cell (-(W+1), -c', T(c'+1) - pd')) and Y0's
+    centre cell (the below-cell if yd > 0, else the top cell) have a zero saddle at row b +- 1.
+  - Results:
+    - W = 600: unique survivor (112, 0), c = 409, correct.
+    - W = 1000: survivors (187, 0), (188, 0), (189, 145), giving c in {682, 681, 681}; the true one is (189, 145).
+    - W = 3001: survivors (565, 0) and (566, 559), both with c = 2045, correct.
+  - Table, 890 widths with Y0's centre cell extracted:
+    - the true (b, yd) survives in 861 (97%);
+    - it is the unique survivor in 346;
+    - c is unique and correct in 569 (64%).
+  - The extra survivors are mostly "no Y defect, b - 1" alternatives. These are near-degenerate: T(b) - yd and
+    T(b-1) differ by b - yd, a few rows when yd is close to b.
+  - L30's rung lemma (183acf9, WINDOW.md sec. 8) [proved there]: given the axis pattern, the Y0-P0 rung zero saddle
+    holds automatically at row b + 1/2. So the rung adds no information beyond the pattern and L16's identity; all the
+    pinning here comes from the Y0-Y1 chain (s0 and the yd candidates). L30 finds the same residual ambiguity with s0
+    only: c unique at 600 and 3001, {681, 682} at 1000. It finds (b, c, pd) unique when the true yd is added.
+  - Missing-datum search, scored over the table (`top_step.py`, `top_rules.py`):
+    - Candidate (i), the below-cell's contact with P0's defect cell, is the rung condition itself. Per L30 it is
+      automatic, so it adds nothing.
+    - L16's slope identity b + c - [yd > 0] - [pd > 0] = -1 - s0 is also automatic: the survivors are identical.
+    - Preference rules among survivors (prefer yd > 0; then the largest Y1 contact area; or the largest b) raise c
+      unique-and-correct only from 569 to 599-603 of 890.
+    - The residual cases (e.g. (187, 0), (188, 0), (189, 145) at 1000) satisfy every axis identity.
+    - Candidate (ii) as a HARD constraint fails [cert on the table] (`sidecell.py`). Rule: the vertical edge of the
+      Y defect (sec. 2.6) is present, i.e. some Y1 cell has a zero saddle with the side cell S = (a0 + 1, b0, e_S) at
+      x_V = eT - e_S in the window, iff yd > 0. Full table 3..2964:
+      - extracted: the rule matches the true [yd > 0] in only 637/1851; c unique and correct drops from 1160 to 578;
+        the true (b, yd) survives the rule in 593.
+      - blind: 941/2125 match; c unique and correct drops from 1098 to 685; true survives in 744.
+      - (3..1479: 297/890 match, 569 -> 247; blind 410/983, 522 -> 298.) Same with the window 0.0-0.2.
+      So the side cell's contact is not what decides the Y defect.
+    - **What distinguishes the W = 1000 residuals from the truth** [cert at W = 1000] (`axisfill.py`, about 3 min).
+      For each candidate (b, yd, c'), build its axis column from L16's pattern and fill the left half
+      (columns 1..W/2) by the exact least fill with that column as Dirichlet data (cstrip.c); mirror to the right.
+      - The true (189, 145, 681) reproduces v_inf exactly (0 cells differ).
+      - (188, 0, 681) and (187, 0, 682) give integer functions that are >= 0, have Lap <= 1 at EVERY cell
+        (axis included, mirror identity exact) and the right boundary data. So they are genuine supersolutions, and
+        lie pointwise above v_inf: fill - true is in [0, 24] and [0, 43].
+      - Their axis columns agree with the truth up to row 145 (= the true yd) and first differ at row 146, so the
+        first disagreeing cell is ON the axis at distance 0, right above the true Y defect. The difference is not
+        local: its support is rows 90..501 x columns 100..W-99 (95094 cells per half) for (188, 0), and rows
+        90..682 x all columns (249593 per half) for (187, 0).
+      - Hence no local datum (axis or off-axis) rules them out: every local Lap <= 1 constraint holds. They are
+        excluded only by MINIMALITY of v_inf. The refutation is a removable set A (u - 1_A still a supersolution;
+        A is removable iff every x in A has u >= 1 and 1 - Lap u(x) >= #neighbours of x outside A; such sets are
+        closed under union, so the largest one in a window is found by pruning). The fill is least given the axis, so
+        A must cross the mirror line. Square windows centred on it (half-sizes 2, 4, ..., 128, 192, 256, centres
+        every half-size along the axis): for (188, 0) none up to half-size 192 contains a removable set, 256 does
+        (23166 cells); for (187, 0) none up to 128, 192 does (26560 cells). The true v gives none up to 256
+        (control). Since the window centres step by the half-size, no removable set fits in a box of about
+        r x r crossing the mirror line, r = 192 resp. 128: the smallest refutation spans >= ~0.13-0.19 W in both
+        directions, i.e. Theta(W^2) cells at this width, matching the Theta(W^2) fill region of the blind no-go.
+      - Which level: on the centre column rows 1..b = 189 belong to Y0 (n_j = 2 block), rows b+1..c to P0. Row 146
+        = true yd + 1 lies in Y0's block, between its two cells (top cell and below-cell). So the top step is the
+        choice of Y0's cell structure, level 0 of the Y ladder. All three candidates satisfy T_0, T_1, the Y0-Y1
+        chain saddle (hence M_0, sec. 2.4b) and the Y0-P0 rung. So the minimality that decides them is NOT L24's
+        (M_0): (M_0) holds for all three.
+      - Consequence [cert at W = 1000]: the "missing datum" asked for is not a piece at a cell. It is the global
+        least-ness of the fill, and it is visible only through a removable set of diameter >= ~W/7.
+    - **Selection by completion: the least passing axis column** [proved; checked on the table] (`minaxis.py`,
+      `selectfill.py`).
+      - Rule: complete every survivor (axis column from the pattern + least fill of the half strip). It passes iff
+        Lap <= 1 on the axis and the mirror identity holds (the open half is fine by least-ness of the fill).
+        Choose the survivor whose axis column is pointwise least among those that pass.
+      - Proof: a passing completion is an integer supersolution with the right data, so it is >= v_inf; the true
+        survivor's completion is v_inf itself (cert: 0 cells differ). Hence, whenever the truth survives, it is the
+        pointwise-least passing column. Exact; cost Theta(W^2) per survivor, so this is a check, not a polylog step.
+      - The wrong survivors come in two kinds. ABOVE the truth (W = 1000's (188, 0), (187, 0)): they pass, and only
+        minimality excludes them. BELOW the truth (e.g. W = 70 (13, 0, 47), 92 (17, 0, 62), 120 (23, 0, 81)): their
+        fill fails on the axis (Lap > 1 on 41, 56, 63 axis rows, starting at row 8-20), so they are excluded by a
+        local test on the axis, but only after the Theta(W^2) fill.
+      - Without the fill (`minaxis.py`: just take the pointwise-least column; the survivors' columns turned out to be
+        totally ordered in every width): c unique and correct rises from 1160 to 1245/1851 (extracted) and from 1098
+        to 1450/2125 (blind). The truth is the least column in only 919/1806 and 1006/1921, because the
+        below-truth survivors are common. That is a preference rule and is not counted as progress; it is listed
+        to show the direction of the errors.
+      - Table check of the exact rule [cert] (`selectfill.py 600`, logs/selectfill_600.log): 95 even widths in 60..600
+        with >= 2 survivors (229 survivors, 155 passing). The least passing column gives the true c in 95/95 and is
+        unique up to identical columns in 95/95; the truth survives in 88, and in 0 of those does the rule miss (no
+        counterexample to the proof). In the 7 widths where the truth did not survive, the least passing column still
+        has the true c.
+      - **Shape of the refutation across W** [cert per width] (`certshape.py`, logs/certshape.log). Wrong survivors
+        whose axis column lies above the truth; T = top level set of u - v (removable, one component each), full strip:
+
+        | W | truth (b, yd) | wrong | max excess | T cells | rows x cols | scaled rows | scaled cols | area/W^2 |
+        |---|---|---|---|---|---|---|---|---|
+        | 606 | (114, 92) | (113, 0) | 22 | 6506 | 123 x 176 | 0.185-0.386 | 0.356-0.645 | 0.0177 |
+        | 1000 | (189, 145) | (188, 0) | 24 | 13222 | 154 x 406 | 0.163-0.316 | 0.298-0.703 | 0.0132 |
+        | 1000 | (189, 145) | (187, 0) | 43 | 7108 | 130 x 286 | 0.186-0.315 | 0.358-0.643 | 0.0071 |
+        | 1500 | (283, 282) | (282, 0) | 1 | 43816 | 208 x 416 | 0.171-0.309 | 0.362-0.639 | 0.0195 |
+        | 1994 | (376, 344) | (375, 0) | 32 | 211038 | 601 x 562 | 0.188-0.488 | 0.360-0.641 | 0.0531 |
+        | 2008 | (379, 250) | (378, 0) | 126 | 580 | 4 x 148 | 0.187-0.189 | 0.464-0.537 | 0.0001 |
+        | 2008 | (379, 250) | (377, 0) | 128 | 294 | 2 x 148 | 0.188-0.189 | 0.464-0.537 | 0.0001 |
+        | 2502 | (472, 341) | (471, 0) | 131 | 73390 | 504 x 550 | 0.189-0.390 | 0.390-0.610 | 0.0117 |
+        | 2950 | (557, 394) | (556, 0) | 163 | 30940 | 292 x 488 | 0.189-0.287 | 0.418-0.583 | 0.0036 |
+
+        - Width Theta(W) in every case (0.07-0.41 W); height from 2 rows (2008) to 0.3 W; area not uniformly Theta(W^2).
+        - Position fixed in scaled coordinates: T starts at row ~ b (0.163-0.189 W, the end of Y0's block on the axis)
+          and is centred on the axis.
+        - Max excess = b - yd of the truth in 6 of 9 (22, 1, 32, 131, 163 exactly; 126 and 128 vs 129; 24 and 43 vs 44
+          at 1000).
+        - T is only the top level set; smaller removable sets may exist (a removable subset of T need not be all of T).
+      - Piece count of the refutation, first proxy (logs/axisfill_1000_pieces.log): the LARGEST removable set (whole
+        domain) is 346532 cells for (187, 0) and 47560 for (188, 0). Constant-Hessian components on it: 172k and 31k,
+        almost all tiny (the Ford mosaics), 238 and 102 of area >= 8. This proxy does not count L29 pieces (a Ford
+        piece is a periodic mosaic, not one component) and is not evidence either way; a real piece count needs L29's
+        piece segmentation.
+  - Extraction-free coverage: Y0's top cell from the Y0-Y1 chain instead of the extraction (default mode now;
+    a0 in {-xc, -xc+1}, b0 = b1 + (a0 + a1 + 1)/2):
+    - the true s0 is among 1-2 chain candidates in 1273/1414 widths (W >= 60);
+    - over 1298 widths (W >= 60 with a tangent Y1 cell), the true (b, yd) survives in 903 (70%) and c is unique and
+      correct in 522 (40%);
+    - W = 3001 picks up a spurious (562, 0, 2046) from the second top-cell candidate.
+    So the blind version is weaker than the extracted-cell version (861/890 and 569/890).
+  - L30 (second message) [proved there]:
+    - The Y defect is a tie between two cells of the same piece, so it has no saddle and is not a contact. No second
+      axis contact exists.
+    - (b, yd = b) and (b - 1, no defect) are the same centre-column sequence. Only distinct MY values matter.
+  - **Both sides combined** [cert on the table] (`combine.py`). Intersect the P-side cusp candidates (c' whose tangent
+    P0(c') has a zero saddle with a stored P1 cell) with the Y-side top-step candidates:
+
+    | Y0 top cell from | widths | Y side alone | P side alone | intersection = {c} | intersection empty |
+    |---|---|---|---|---|---|
+    | extraction | 890 | 569 | 318 | 800 (90%) | 65 |
+    | Y0-Y1 chain (blind) | 983 | 522 | 346 | 834 (85%) | 73 |
+    | extraction, full table 3..2964 | 1851 | 1160 | 639 | 1699 (92%) | 82 |
+    | Y0-Y1 chain (blind), full table | 2125 | 1098 | 721 | 1833 (86%) | 103 |
+
+    The first two rows are on 3..1479. Full table, `top_step.py` alone: extracted mode, true (b, yd) survives in
+    1806/1851 and c is unique and correct in 1160; blind mode, 1921/2751 and 1098/2751 (154 widths skipped, no
+    usable Y0/Y1 input).
+
+    - The empty intersections are P-side misses: the c-cell of P1 is thin and not extracted (classify_failures.py).
+    - So only about 25 widths stay genuinely ambiguous: two c values on both sides, e.g. W = 109 with {74, 75}.
+    - W = 1000: Y side {681, 682}, P side {681, 683}; intersection {681}.
+  - **s0 down the Y ladder** [proved from R1 + R2 wherever the contacts join tangent cells; checked on the table].
+    - Y-chain formula: b_k - b_{k+1} = (a_k + a_{k+1} + 1)/2, with a_0 = -xc (or -xc + 1 at the odd-W crease) and
+      b_0 = s0 - 1.
+    - Hence s0 = b_K + sum_{k=0}^{K-1} (a_k + a_{k+1} + 1)/2 + 1.
+    - So s0 is a fixed function of the Y ladder's wall-contact abscissae a_1..a_K plus the deepest transverse slope b_K.
+      It is the mirror of the P-side formula for c (sec. 2.3).
+    - Table (W >= 60): the formula reproduces the true s0 in 871/1298 widths along the longest tangent zero-saddle
+      chain. That chain reaches depth K = 1..6 below Y0 (224, 469, 304, 207, 78, 16 widths). The failures are widths
+      where some contact runs through defect (non-tangent) cells.
+    - At what depth only corner data is needed: never, on this evidence. Each level contributes its own free
+      contact abscissa a_k, which is the per-level free integer of sec. 2.4. Corner data fixes only the deepest terms.
+      The a_k for small k (the top levels, where the integers are O(L)) carry the information. Their pin is the
+      cusp/rung/wall selection of sec. 2.7 (farpin, blinddomain), which needs U* on a triangle.
+  - Verdict: Y1 data plus the S(0) rung nearly closes the top step but not always. A residual binary-ish choice (defect
+    present or not) remains, and it needs one more datum, e.g. a contact of the below-cell with P0's defect line or a
+    side-cell contact.
 * Remaining candidates for the missing equation per level:
   - integrality of the generated Farey pieces (rational solutions with denominators q^2 must be compatible with the
     periodic part's residues);
@@ -444,7 +792,23 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
   - So an exact discrete lambda-renormalisation must carry rounding data: the denominators at q_7 and the 2-adic part.
     That matches what the ladder shows: one rounding digit per level (sec. 2.4).
 
+### 3.6 Cross-level scaling a_k ~ a_{k+1}/lambda + bounded correction [cert: collisions] (`scaling_test.py`, logs/scaling_test.log)
+* lambda = tau^2/(tau^2 + tau + 1) = 0.51996. Residual a_k - a_{k+1}/lambda on the tangent Y cells (5%..95%):
+  k = 0: 18..171 (median 97); k = 1: 4..31; k = 2: 0..7.6; k = 3: -1.7..3.9; k = 4: -2.0..3.0; k = 5: -1.8..1.9;
+  k = 6: -1.2..1.6. P side similar (k = 0 median -92). So the scaling is good to O(1) at depth and broken at the top
+  (residual Theta(W) at k = 0, as in sec. 3.3b).
+* A bounded correction does not give uniqueness even at depth: the residual spans about 4-6 integers at k = 3..5,
+  i.e. 2-3 survivors per level after the parity condition of sec. 2.4c.
+* Collision certificates: the true a_k is not a function of a_{k+1}, nor of (a_{k+1}, b_{k+1}), nor of
+  (a_{k+1}, W mod 2), at any level k = 0..6 in either family (e.g. Y, k = 3: 223 inputs (a, b)_{k+1} with 2-4
+  distinct true a_k). So no rule a_k = f(level k+1 tangent data), with any correction, is exact.
+* Not excluded: rules that also read deeper levels, W itself beyond its parity, or the non-tangent cells.
+
 ## 4. Next steps
+0. The top step is decided by minimality (sec. 2.7, axisfill). A polylog route must replace the Theta(W^2) completion
+   by a piece-level one: complete a candidate in the L29 piece model (O(polylog) pieces) and test passing and
+   minimality on pieces. The above-truth survivors need a removable set of diameter >= ~W/7, so a piece-level
+   removable-set certificate (a union of piece domains) is the natural object. Untested.
 1. With L29's binding cells (binding_600.jsonl): find which cells exclude the wrong members of the P1 family, and
    whether they lie within O(1) of the P0-P1 cross point. If they do, the free integer per level is decided by a local
    inequality test, and the ladder recursion (O(log W) levels, each with a Farey generation step of depth O(log W)) is

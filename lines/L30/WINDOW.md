@@ -51,6 +51,12 @@ k(V) = least k >= 0 with T(k) >= V.
 * **Lemma 1b [proved]:** v is nonincreasing in y (moving plane through rows, using v <= g(x)).
 * **Sharpest target (sec. 1.3):** O(1) window iff O(L)-accurate barriers at one axis point; O(L log L) accuracy gives
   O(log L). Neither is proved.
+* **Rung at S(0) [proved + cert, sec. 8]:** the Y0-P0 zero saddle is automatic given the centre-column pattern, so it
+  pins nothing. Y0's top slope s0 (the Y0-Y1 chain) pins (b, c, pd) uniquely at 600/1000/3001 once yd is known.
+* **Certified wall (sec. 10):** no min of globally defined quadratic + bounded-periodic pieces (Lap <= 3, >= 0 on the
+  sink) is within O(L) of U* at the axis. The error is >= 0.0086 L^2 (Y0 point) and >= 0.0048 L^2 (P0 point) at
+  W = 600, 3001, 4800, each by an exact LP dual certificate. So domains, and gluing, are unavoidable. L29's u_R is
+  0.017-0.045 L^2 below U* [measured].
 * **Not done:** no explicit barrier with confined errors; no proof of (N1) or (N2'). No O(1) or O(log L) theorem yet.
 
 ## 1. Proved lemmas
@@ -353,6 +359,142 @@ Findings:
   count becomes o(L^2) relative to a growing set of resolved pieces is open; a third width (L29 can emit 4800 or 7801)
   would give a slope.
 
+## 8. The Y0-P0 rung at S(0): what it forces on (b, yd)
+
+Task from the orchestrator (with L31 45a9a98): which constraints does the rung put on Y0's block end b and Y-defect
+row yd, using only the Y0/P0 formulas near S(0) and the zero-saddle criterion (L24 LAP Thm 13.2)?
+
+**Rung lemma [proved].** Near the axis, write the Y0 cell below the Y defect as Y(x, y) = q(x) + f(y) and the P0 cell
+above the P defect as P(y) (x-independent), where:
+* even W: q(x) = -(x - xc)(x - xc + 1)/2 (columns xc-1, xc equal);
+* odd W (centre crease): q(x) = -(x - xc)(x - xc - 1)/2 on the left (mirror on the right).
+* In both cases q is integer-valued with dxx q = -1, q(xc) = 0, and q's continuous maximum is 1/8.
+* f has dyy f = 2 and P has dyy P = 1, so h = f - P is integer-valued with leading coefficient 1/2:
+  h(y) = (y - y*)^2/2 + h0.
+* The saddle value of Y - P is 1/8 + h0. So **zero saddle <=> h0 = -1/8 <=> h vanishes at two consecutive integers m, m+1**
+  (its roots are y* +- 1/2). That is: the two cells agree on two consecutive axis rows.
+* Given the centre-column pattern (n = 2 on rows <= b, 1 below, single defects yd < b and pd > b+2), this holds
+  **automatically** at m = b:
+  - f(b+1) = 2v(b) - v(b-1) + 2 = v(b+1), because n_b = 2;
+  - P(b) = 2v(b+1) - v(b+2) + 1 = v(b), because n_{b+1} = 1.
+  So the rung point is at row b + 1/2, as in L31's (497.5, 189.5) at W = 1000, b = 189. (When yd or pd is adjacent to
+  the junction, the same argument applies with the neighbouring cell.)
+* **Consequence: the rung carries no information beyond the centre-column pattern.** The rung zero saddle,
+  L16's two identities (g(xc) = sum j n_j, s0 = -1 - sum n_j) and the pattern are one system.
+
+**What survives [cert, `rung_check.py`; table data from cW.tsv at 600 and 1000, hs.c dump at 3001].** Window b' = b +- 12.
+
+| W | true (b, yd, c, pd, s0) | S1: rung + g-identity, s0 free: survivors (b', yd') | S2: true (s0, yd) given: (b', c', pd') | S3: true s0, yd free: survivors / their c' |
+|---|---|---|---|---|
+| 600 | (112, 0, 409, 283, -521) | 2072 (c' in 405..412) | 1, the true one | 114 / {409} |
+| 1000 | (189, 145, 681, 213, -869) | 3455 (c' in 678..684) | 1, the true one | 189 / {681, 682} |
+| 3001 | (566, 559, 2045, 982, -2610) | 10387 (c' in 2041..2048) | 1, the true one | 567 / {2045} |
+
+Reading:
+* The rung, even with L16's identity, does not pin (b, yd): thousands of pairs survive, with c' spread over about 8
+  values.
+* What pins everything is **Y0's top slope s0**, i.e. Y0's own cell. With s0 and yd, (b, c, pd) is unique at all three
+  widths. With s0 alone, c is already unique at 600 and 3001, and two-valued at 1000. That is L16's 86% "contiguous
+  (v0, s0) model", now explained: the rung is automatic, and s0 does the work.
+* So the missing equation is on the **Y0-Y1 chain**, which fixes s0. L31's chain identity
+  s0 = b1(Y) + (a1(Y) - xc + 1)/2 + 1 does exactly that. Plus the defect row yd, which moves c at most by one (W = 1000).
+  The window question becomes: bound |s0 + (h + beta) L| by O(1), i.e. Y1's tangent slopes to O(1). That is the
+  same "one level below the top" pin as L31's P1 formula, on the Y side.
+
+**L29's corner-fill leak vs the residue rim [cert at W = 3001].**
+* Gap cells = unowned cells within 3 (6) cells of both a P_k record ((2, 1, -k) in U) and a Y_k record ((1, 2, -k)).
+* k = 1, 2, 3: 23, 28, 29 such cells (100, 153, 139 at radius 6). 50-65% of them are adjacent to a rim violation of the
+  r = 0 piece barrier (sec. 6), and 15-21 violations touch each gap.
+* k = 4: no unowned cell is within 6 of both P4 and Y4 at 3001.
+* So yes, **the leak cells are residue-rim cells**: the rung interstices are places where the barrier fails. But they
+  are a tiny part of the rim: about 60 of the 64,299 violations. The rim is dominated by the general residue.
+
+## 9. The Y-side target: |s0 - s0_cont| <= C
+
+The task (orchestrator, after L31's split): can the barrier method bound Y0's top slope s0 = v(xc, 1) - g(xc) to O(1)
+uniformly in W? Together with L16's identity, that would give the O(1) window.
+
+* [measured, cW.tsv, every certified W >= 200] s0 + (h + beta) L lies in [1.50, 3.62]:
+  [1.50, 3.38] for W = 200..1000, [1.51, 3.49] for 1000..2000, [1.63, 3.62] for 2000..2963, [1.59, 3.39] for 4779..4830.
+  The window is about 2.1 cells wide and shows no drift. (c - hL is in [-1.28, 0.13]; b - beta L in [-2.84, 0.25].)
+* **Equivalence [proved, given the centre-column pattern].** Summing by parts down from row 0 on the axis: for
+  y <= b, v(xc, y) = g(xc) + s0 y + y(y - 1) - (y - yd)^+. So a two-sided barrier with error E at one axis point
+  (xc, y), 1 <= y <= b, gives |s0 - s0_cont| <= E/y + O(1); conversely an O(1) bound on s0 gives the axis values in the
+  Y0 block to O(y). Also s0 = -1 - b - c + [yd > 0] + [pd > 0] (L16).
+  **So "s0 to O(1)" is exactly the sharpest target of sec. 1.3, placed at a Y0 row (y ~ beta L / 2) instead of a P0
+  row.** It is neither easier nor harder: it needs O(L) barrier accuracy at one interior axis point. Moving the
+  point to the boundary row (y = 1) would need O(1) accuracy, which is harder.
+* **Does the barrier leak at Y1's scale? [cert at W = 3001, 4800].** Take the r = 0 piece barrier of sec. 6 and count
+  its violations inside the bounding boxes of the Y0, Y1 and P1 records:
+
+| W | Y0 bbox: violations (/ area) | Y1 bbox | P1 bbox |
+|---|---|---|---|
+| 3001 | 6277 (0.026) | 9575 (0.025) | 26414 (0.023) |
+| 4800 | 14596 (0.024) | 22581 (0.024) | 57115 (0.020) |
+
+  Slopes 3001 -> 4800: 1.80 (Y0 box), 1.83 (Y1 box). The violation density inside Y1's box is a nearly constant 2.4%
+  of its area (which grows like L^2). So the leak is not confined away from the Y ladder. It has the same density
+  there as everywhere else.
+* **Answer: no, not with the present method.** The barrier is exact at the axis point (value w - v = 0 there), but
+  it is not admissible. Its failures fill a constant fraction (~2%) of every region at Y0/Y1 scale, growing like L^1.8.
+  A bound on s0 needs the same missing object as sec. 6: an explicit residue filler that glues. Restricting to the Y
+  side does not avoid the residue.
+
+## 10. Upper barriers without domains: a certified Theta(L^2) wall; the lower bound u_R
+
+The orchestrator's split. (1) How far is L29's proved lower bound u_R below U*? (2) Is min over whole records
+(no domains, each shifted to be >= 0 on the sink) an O(L) upper barrier? (3) If not, give the smallest obstruction.
+
+**(2) Whole records [proved validity; cert per W] (`global_records.py`).**
+* Every record F_i is integer quadratic + LPS periodic part, defined on all of Z^2. Lap F_i <= 3 everywhere (checked
+  on a full period block for every record).
+* With s_i = max(0, -min_sink F_i), w = min_i (F_i + s_i) has Lap <= 3 on the grid and w >= 0 on the sink, so w >= U*.
+  No gluing is needed. The four mirror images of every record are included.
+
+| W | records | error at (xc, b/2) in Y0 | error at (xc, 0.45L) in P0 | smallest shift (P0 type) | shift quartiles / L^2 |
+|---|---|---|---|---|---|
+| 600 | 45 | 4676 = 0.0129 L^2 | 6058 = 0.0168 L^2 | 6045 = 0.0167 L^2 | 0.017 / 0.24 / 0.32 / 0.40 / 2.6 |
+| 3001 | 315 | 119709 = 0.0133 L^2 | 158920 = 0.0176 L^2 | 158920 = 0.0176 L^2 | 0.018 / 0.32 / 0.43 / 1.36 / 4.8 |
+| 4800 | 563 | 307134 = 0.0133 L^2 | 407914 = 0.0177 L^2 | 407772 = 0.0177 L^2 | 0.018 / 0.32 / 0.56 / 1.43 / 5.6 |
+
+* The best record at both points is P0 (U Hessian (2, 1, 0)). Its shift is forced on the top sink row:
+  min_X [X(X - L) + T(c+1)] = T(c+1) - g(xc) <= 0. So **s_P0 = g(xc) - T(c+1) = MY - pd**, the Y0 moment minus the P-defect
+  row [proved; 6045 = 90300 - 84255 at W = 600]. That is beta^2 L^2/2 to leading order (0.0178 L^2).
+* So a min of whole records is off by Theta(L^2) at both axis points. The ratio is constant in W, so this is a
+  structural loss, not a lattice effect.
+
+**(3) Certified obstruction for the whole class [cert per W] (`single_piece_lp.py`).**
+* Class K_glob: every f = q + p on Z^2 with q a real quadratic, p periodic with |p| <= 2, Lap f <= 3 everywhere and
+  f >= 0 on the sink. It contains every record, every shift, and much more: any Hessian, any rational data.
+* A min of members has, at a point p0, the value of a single member there. So the best min-barrier equals the best member.
+* Necessary conditions: a + b <= 3 (mean Laplacian) and q >= -2 on the sink. The LP "minimise q(p0)" has an exact
+  rational dual certificate on 5-6 active constraints, checked in Fractions (G^T lambda = objective exactly, lambda >= 0).
+  The record files have max |p| = 0.56, 1.18, 1.34, so Kp = 2 covers them.
+* Certified lower bounds on f(p0) - U*(p0) for every f in K_glob and every min of members:
+
+| W | at (xc, b/2), Y0 | at (xc, 0.45L), P0 |
+|---|---|---|
+| 600 | 3092 = 0.0086 L^2 | 1746 = 0.0048 L^2 |
+| 3001 | 78887 = 0.0088 L^2 | 45879 = 0.0051 L^2 |
+| 4800 | 202490 = 0.0088 L^2 | 117737 = 0.0051 L^2 |
+
+  **This is a machine-checked wall [cert at each W shown; the constant is stable, and an all-W version would follow
+  from the same LP in continuum units, not done]:** no upper barrier built as a minimum of globally defined
+  quadratic-plus-bounded-periodic pieces can be within O(L) of U* at the axis. Domains, and therefore gluing, are
+  unavoidable. With domains, the gluing fails on the residue rim (sec. 6, ~L^1.71 cells). The open object is
+  therefore exactly: **domains plus a filler on an L^1.7-cell rim that glues.**
+* Why the wall exists: each member must cover the whole sink alone. On the top row the data are -g(X) (U convention).
+  A piece with the cap's curvature near the axis (P0) cannot follow g's curvature there, and a piece that follows g
+  (Y0) cannot stay >= 0 down the side walls. Only the min over local pieces with domains reconciles them.
+
+**(1) Lower side: u_R (L29's proved lower bound, Poisson with Lap = 3 and zero sink; mode series in floats, so
+[measured]).**
+* U* - u_R at (xc, b/2): 6232, 156042, 398791 = 0.0173 L^2 at all three widths.
+* U* - u_R at (xc, 0.45 L): 16185, 401753, 1026929 = 0.0446 L^2.
+* So u_R is Theta(L^2) below U*: the lower side is open too, not O(L). As in sec. 1.4, the trivial
+  (Lap >= 1 in v terms) subsolutions lose a constant fraction of L^2. Lower barriers need recurrent patterns with
+  s < 3, i.e. the generalised Lemma C with LPS pieces and their own gluing (max-of-pieces).
+
 ## 7. Next steps
 1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
    fixed affine/defect correction that can be added exactly.
@@ -368,4 +510,6 @@ Findings:
 * `n2_check.py`: sec. 2 checks (no args: certified scan W = 3..300 by itself).
 * `corner_check.py`: sec. 4.1 (default W = 100, 150, 200, about 1 min).
 * `piece_barrier.py`: sec. 6 (needs L29's piece json + owner npz and v<W>.bin from hs.c).
+* `rung_check.py`: sec. 8 (needs lines/L16/cW.tsv; optional --dump W:v.bin for widths outside the table).
+* `global_records.py`: sec. 10 (2) and (1); `single_piece_lp.py W H y0 U*(p0) Kp`: sec. 10 (3), exact LP dual.
 * `fold_check.py`: sec. 5 (no args: W = 3..149 by itself).

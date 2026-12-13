@@ -1,0 +1,6 @@
+   SPLIT at diamond D (c=4: False) | (k, P) contact: corner | admissible: True 74
+   SPLIT at ford D (c=4: True) | (k, P) contact: corner | admissible: True 220
+
+real	0m5.450s
+user	0m5.421s
+sys	0m0.004s

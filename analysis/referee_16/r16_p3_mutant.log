@@ -1,0 +1,6 @@
+face orbits: 12
+lift: edges in 2 faces, links cycles, no loops: [('edge not in 2 faces', frozenset({('T1-', (1, -2)), ('T3+', (1, -2))}), 1), ('edge not in 2 faces', frozenset({('T1-', (1, -1)), ('T3+', (1, -1))}), 1), ('edge not in 2 faces', frozenset({('T1+', (1, -1)), ('T1-', (1, 0))}), 1), ('edge not in 2 faces', frozenset({('T1-', (2, 0)), ('T1+', (2, -1))}), 1), ('edge not in 2 faces', frozenset({('T1-', (2, 2)), ('T1+', (2, 1))}), 1)]
+lift connected, T1+ offsets reach (1,0) and (0,1): True
+orientable (coherent orientation of the 12 face orbits exists): True
+RESULT FAIL
+distinct edge orbits in the lift: 20 (18 = no multi-edges among the 18 quotient edges)

@@ -1,0 +1,596 @@
+# Referee 17 (written by R16): L23's T1/T2 closures (3f45146), the mirror-orientation circles (REPORT 11.7 M32, 11.11 M34)
+
+Objects:
+- `lines/L23/REPORT.md` 5.3 (T1 for i = 1, T2), `annals_t12.py`, `annals_t12.log` (commit 3f45146);
+- REPORT 11.7 "Mirror circles" (3f45146) and 11.11(a) (553cedb, M34; read on `claude/sleepy-newton-ik980m`, not yet
+  forwarded to me), `annals_mirror_sym.py`, `annals_76sym.py --mirror`.
+- Not refereed here: 11.11(b) (one unit parent), the Claim 7.9 ordering fix (task 3: not yet sent), and R14's two
+  PASS WITH FIX items (task 4: not yet applied as of 553cedb; see sec. 4).
+
+Source: `gamma.tex` of arXiv 1309.3267v4, fetched into a scratch directory, never committed. Line numbers are of that
+file (they agree with referee_14/16: l.1089 Lemma 6.1, l.1478 T6, l.1652 Claim 7.9).
+
+Scripts (`analysis/referee_17/`). Each takes the path of a clean `git archive` copy of `lines/L23` and imports only
+L23's tile builder (`annals_odo`, `annals_succ.config`, the parsed figure). All run with `python3 -I`.
+
+| script | log | what |
+|---|---|---|
+| `r17_t12.py` | `r17_t12.log` | C5 (Annals' "any 5 of the 6 tiles" claim) on the lift of G; mutants of SYM and RING |
+| `r17_conj.py 600` | `r17_conj_600.log`, `r17_conj_600_mutant.log` | conjugation vs. L23's relabelling, all 30 labelled tiles, both orientations |
+| `r17_conj_sym.py` | `r17_conj_sym.log` | the same, symbolically (sympy, exact), and the induction step |
+| `r17_t6lit.py 600` | `r17_t6lit_600.log` | T6 read literally in a mirror circle's own labels |
+| `r17_sigma_phi.py 600` | `r17_sigma_phi_600.log` | φ is unique only up to T0's central symmetry |
+
+## 0. Bottom line
+
+1. **T1 (i = 1) closure: PASS WITH FIX.** Steps 1 and 3 are right. Step 2 ("Annals' argument applies verbatim") needs
+   two lines it does not have (sec. 1.1). The ordering is clean (sec. 1.4).
+2. **T2 closure: PASS WITH FIX.** SYM, RING and the Brouwer/component step are correct (reruns IDENTICAL, mutants
+   rejected). The scope sentence "RING lives on G, which the mirror relabelling maps to itself" is false as worded:
+   φ is not an automorphism of G (sec. 1.3).
+3. **Ordering: PASS.** Neither closure uses T1(C0), T2(C0) or a 6.1 conclusion before it is available. They inherit
+   R14's Claim 7.9 circularity through 6.1-EDGE and add none. So their status must read "[proved] modulo the 7.9
+   ordering FIX", like T6.
+4. **Mirror circles: Annals' normalisation DOES justify the relabelled decomposition.** The relabelling φ (slots
+   2<->3, R index t -> (1,0,3,2), signs kept) is exactly the label map induced by conjugation κ(z) = z̄. That is,
+   φ when ε = +1 and σ∘φ when ε = -1, where σ is T0's central symmetry and ε is the per-circle sign defined in
+   sec. 2. Proof: symbolic plus a finite base, and checked at 210/210 mirror circles at c <= 600, on all 30
+   labelled tiles. There is no gap between "conjugate" and "relabel": relabelling is what conjugating does to
+   labels.
+5. **L23's account of the mirror circles is wrong at one point: FAIL (wording), FIX = retract.** REPORT 11.7 says the
+   decomposition "is NOT the reflection of any Annals-order decomposition (all 4 reflections, 54/54 negative)".
+   11.11(a) adds "Why conjugation is not the right reduction … Def. 7.1's offset is chiral, so conjugating the tuple
+   produces a different decomposition (with +i)". Both are false. κ maps every mirror circle's tile *and* its Def. 9.3
+   decomposition piece for piece onto its conjugate circle's, which is in Annals order. The "+i" is absorbed because
+   the vectors transform as v ↦ ε·i·v̄ with indices reversed, not as v ↦ v̄. The "4 reflections" check is in no
+   committed script.
+6. **What Annals really leaves unstated (fixable, not false):**
+   - (G1) the transformation law of v under conjugation (sec. lattice-sym, l.1052-1063, says only "in the obvious
+     way");
+   - (G2) that Def. 7.1 prototiles are conjugation-equivariant;
+   - (G3) that T6 and Claim 7.7's figure-defined G are *label* statements. A mirror circle in its own clockwise labels
+     satisfies T6's hypothesis c1 >= c2 > 1, but T6's first clause is **false** there (176/176, sec. 2.3). T6 holds at
+     mirror circles only in the transported labels. Annals gets this implicitly from the convention c1 >= c2 >= c3
+     (l.1418, l.1520).
+7. **Positive consequence for L23's open item.** 11.11(a) leaves "5.4/5.5 not re-checked line by line under the
+   flipped genealogy". Conjugation closes it: κ carries the whole labelled configuration (T, R, Q, S, including
+   Q4^- = S4^+) to the conjugate Annals-order circle. So every labelled statement at a mirror circle (7.9, L+, T1,
+   T2, T6, the ρ table) is the κ-image of the Annals-order one. L23's direct route (P1m/P2m) is a valid second proof
+   (rerun IDENTICAL).
+
+## 1. Task 1: the T1/T2 closures (REPORT 5.3, 3f45146)
+
+Reruns (clean `git archive HEAD`): `annals_t12.py` IDENTICAL to `annals_t12.log`.
+
+### 1.1 T1 for i = 1
+
+| Step | Verdict | Notes |
+|---|---|---|
+| 1. T1^+ ∩ T1^- = Q4^- | **PASS** | ⊇ from Q4^- = S4^+ (proved, 5.2). ⊆ because the tilde tiles do not overlap. Cite 6.1-EDGE step **(1)** (11.8, tiling), not 11.9. |
+| 2. T0 \ T1^- = T̃1^+ ∪ T2^± ∪ T3^± is a disc touching T1^- | **PASS WITH FIX** | The set identity is right: T2^±, T3^± miss T1^- by the tiling. But "Annals' argument (via the disc-set step of 11.8) applies verbatim" skips two things. See (F1), (F2) below. |
+| 3. Point reflection σ | **PASS** | σ(T_i^+) = T_i^- needs only Def. 7.1's offsets ±w_i and the parents' 180° symmetry (IH). So σ(T0) = T0 and σ(T0 \ T1^-) = T0 \ T1^+. It does not use T2(C0). |
+
+**(F1) "5 tiles connected with connected complement" is not checked anywhere in L23. It is now [cert].**
+`r17_t12.py` C5, on the L-periodic lift of Claim 7.7's G (window radius 8):
+- all six 5-subsets of the cluster, and the full cluster, are connected;
+- each has no finite complementary component;
+- the left-out tile is G-adjacent to the five.
+
+This is combinatorial on G, so it holds for every generic circle, and for mirror circles through the isomorphism of
+sec. 2.
+
+**(F2) From G to the actual tiles.** 11.8's disc-set step is about dual cells of a drawing of G, not about the tiles.
+The transfer needs the tiling to be a cell complex dual to G. That follows from 6.1-EDGE (1)-(4) plus one fact the
+REPORT has only as [cert] (C77): **no lattice vertex lies in 4 tiles.** It has a two-line proof:
+- if x lies in 4 tiles A, B, C, D in cyclic order, then A and C meet at x;
+- under EDGE no edge at x lies in both A's and C's footprints, so A ∩ C = {x} (it is a path, hence connected);
+- but {A, C} ∈ E by (4), and P.ints requires >= 2 common vertices. Contradiction.
+
+So E-pair intersections are arcs with >= 2 vertices whose distinct endpoints ρ(F) ≠ ρ(F') are the 3-tile points.
+Then:
+- A finite vertex set K with G[K] connected and no finite component of G - K gives a closed disc. In the dual of a
+  triangulation no pinch point is possible: only 3 cells meet at a point, and any two of them share an edge.
+- "Touching": T0 = A ∪ B with A, B closed discs, T0 a disc and disjoint interiors. Then χ(A ∩ B) = 1, so A ∩ B is one
+  arc. It has >= 2 vertices by P.ints, and it is not all of ∂B.
+
+Suggested text: add these lines to 5.3 step 2, and cite `r17_t12.py` C5 (or move the check into `annals_t12.py`).
+
+### 1.2 T2
+
+| Step | Verdict | Notes |
+|---|---|---|
+| SYM (sympy identity) | **PASS** | Rerun IDENTICAL. I checked the inputs by hand against e.leftdecomp (l.1423-1442) and Lemma 5.1: v_i0 = (v13 - i v21, v21 - i v32, v32 - i v13), v_0i = i v_i0, w_i = (v_kj - i v_kj)/2 with (k,j) = (3,2), (1,3), (2,1). Mutant: R_i^1, R_i^3 built with v_0k instead of v_0j → rejected. The identity is linear in v21, v32 (exact POLY). Note: ρ(S) = S follows directly from SYM and the parents' 90° symmetry as real sets. The grid argument is then needed only to make ρ act on squares, and it is right: S is finite and has both horizontal and vertical boundary edges, so c* is not an edge midpoint. |
+| RING (finite check on G) | **PASS** | Rerun IDENTICAL. N is the set of quotient edges at nonzero offset, which is the set of cluster neighbours. Mutants: a spurious edge T1+ - T3-@(2,0) → rejected; R10 shifted by v_01 → rejected. Deleting figure edges is *not* a valid mutant: each quotient edge appears in the figure several times, through R-R translates (deleting both R20-T edges changes nothing). This is redundancy, not weakness. |
+| "Disjoint" and "closed off" | **PASS** | R_i^t ⊆ (tilde tile at nonzero offset) ∪ (Q4^- + offset ⊆ T1^- + offset), so S ∩ T0 = ∅. A square s ∉ T0 edge-adjacent to T0 lies in a tilde tile meeting a cluster tile, hence an E-neighbour at nonzero offset (6.1-EDGE), hence (RING) inside an R. |
+| Brouwer / component step | **PASS** | c* ∈ ½Z² (doubled centroid integral). Edge midpoint: excluded above. Square centre: that closed square contains c* ∈ I(T0) in its interior, so it is in T0 and ρ fixes it. Vertex: T0 ∋ s, σ(s); if ρ(T0) ≠ T0 then ρ(s) ∉ T0, but s and ρ(s) are edge-adjacent non-S squares, hence in one component. Contradiction. All four cases are covered. |
+| Scope sentence "RING lives on G, which the mirror relabelling of sec. 11.7 maps to itself" | **FIX** | φ is **not** an automorphism of G: T2^± have link length 6 and T3^± have 4 (`annals_77graph.log`), and φ swaps them. Correct statement: φ maps a mirror circle's own graph G_m onto G and permutes the 12 R labels among themselves. So RING (and C5, and SYM, which is label-intrinsic) transfer. The isomorphism itself is sec. 2 (proved), not only [cert]. |
+
+### 1.3 Ordering (the hazard R14 found)
+
+- T1(C0) uses 6.1-EDGE conclusions (1)-(4), Def. 7.1, Q4^- = S4^+ (5.2) and the parents' T2 (IH). These come after
+  Claim 7.7, as in Annals.
+- T2(C0) uses the above, T1(C0) (disc, 4-connected), SYM and RING.
+- Neither uses T2(C0), T3-T6(C0) or Claim 7.9, and neither feeds anything upstream of 6.1.
+- **PASS: no new circularity.** But "[proved, given the induction hypothesis and 6.1-EDGE]" currently means "modulo
+  R14's Claim 7.9 ordering FIX", since 6.1-EDGE's hypotheses go through 7.9. The 5.3 status lines (and USES) should
+  say so until task 3's fix is accepted.
+
+## 2. Task 2: mirror circles and Annals' normalisation
+
+Annals (l.1520, the opening of Lemma 7.3's proof; L23 cites "l.1592", which is T4's proof): "rotating the parents …
+and possibly conjugating the original tuple using the symmetries in sec. lattice-sym, we may assume C3 is a parent of
+C2 and C2 is a parent of C1". Also l.1418: "we assume c1 ≥ c2 ≥ c3, using the symmetries".
+
+### 2.1 What conjugation does (proved here)
+
+Let κ(z) = z̄. Conjugation maps B to itself (sec. lattice-sym). It reverses orientation, so the clockwise quadruple
+(C0; C1, C2, C3) goes to (C̄0; C̄1, C̄3, C̄2): **slots 2 <-> 3**. Write v' for the conjugate quadruple's vectors.
+
+- **(VEC)** v'21 = ε i conj(v13), v'32 = ε i conj(v32), v'13 = ε i conj(v21), with a sign ε = ±1 per lineage.
+  - `r17_conj_sym.py` (S1): VEC passes to all three children under Annals' successor rule (sec. 5.3, as built in
+    `enumerate_quads`), with the same ε.
+  - Base [cert, `r17_conj.py` ALL]: VEC and the (2 3) slot map hold for all 1,226 proper quadruples of the period at
+    c <= 600, including the c0 = 9 children of the two roots.
+  - The two c0 = 4 roots are self-conjugate with a unit parent in slot 0, so their transposition is (1 3). Recorded,
+    not needed.
+  - So VEC holds on the whole forest. It is **not** v ↦ v̄, which is presumably the "obvious way" L23 tried.
+- **(S2) Def. 7.1 offsets.**
+  - κ((v_kj - i v_kj)/2 at slot m) = ε (v'_k'j' - i v'_k'j')/2 at slot m' = (1, 3, 2)[m].
+  - So T_m^± ↦ T_m'^(±ε).
+  - By induction on the forest (unit squares and degenerate line tiles are κ-invariant up to translation),
+    **T_C̄ = κ(T_C) + τ, piece for piece**. This is (G2), proved without using Lemma 7.3.
+- **(S3)** κ(v_i0) = ε v'_i'0 and κ(v_0i) = -ε v'_0i'. So T3-T5's neighbour sets map onto each other: the statements
+  are κ-invariant.
+- **(S4) e.leftdecomp.** κ(R_i^t) = R_i'^t', with t' = (1,0,3,2)[t] for ε = +1 and (3,2,1,0)[t] for ε = -1.
+  - Mutant: the identity R-index map is rejected.
+- **[cert, `r17_conj.py 600`]** 210 mirror and 210 Annals-order circles. For each one:
+  - the conjugate circle exists in the period and has the other orientation;
+  - κ(T_q) is a translate of T_r;
+  - all 30 labelled tiles (T, R, Q, S; 26 where C4 is a line) map one to one onto labelled tiles;
+  - the label map equals **φ⁻¹ for ε = +1 (105 circles) and (σ∘φ)⁻¹ for ε = -1 (105)**, exactly;
+  - Q4^± and S4^± also map correctly (Q4+ ↦ Q4+ or S4-, and so on).
+  - Mutant: φ with R index map (0,1,2,3) → 210/210 "NEITHER".
+
+### 2.2 Verdict on "conjugate" vs "relabel"
+
+- They are the same thing. Conjugating the tuple moves the tile by a reflection, and the induced map on labels is φ
+  (or σ∘φ). L23's search found φ as "the unique relabelling (288 tried)". `r17_sigma_phi.py`: σ∘φ also gives 12
+  single-vertex faces (210/210), while a T-sign swap without Q <-> S fails. So "unique" should read "unique up to σ"
+  (σ∘φ is outside L23's search space).
+- So Annals' normalisation is **sound**, given (G1) VEC and (G2) equivariance, which Annals does not state and which
+  are now proved (sec. 2.1).
+- The only real content of "relabel" is (G3): Lemma 7.3's T6, Fig. f.righttile and Claim 7.7's G carry labels, and
+  the WLOG changes the labels.
+
+### 2.3 (G3): T6 read literally at a mirror circle is false
+
+`r17_t6lit.py 600`, on the 176 circles of each orientation with c4 > 0. In a mirror circle's own clockwise labels,
+c1 > c3 > c2 > 1, so T6's hypothesis "c1 ≥ c2 > 1" (l.1478) holds. Results:
+- **T6, first clause: FAILS on 176/176 mirror circles.** T1^+ meets T3^+ (not drawn adjacent in Fig. f.righttile).
+  Also R31 meets T3^-, and R33 meets T3^+ (probe at c <= 300, 54/54).
+- T6, second clause: holds, but only **vacuously** (T1^+ ∩ T2^+ = ∅ on 176/176).
+- Third clause: holds.
+- Relabelled by φ, all three clauses hold on 176/176. Annals-order circles hold literally, 176/176.
+
+So T6 as printed is a statement about normalised labels, and users at mirror circles must apply it transported.
+L23's 11.11(a) already says "Mirror circles use the relabelled statement (e.g. foot(T1^+) ∩ foot(T3^+) ⊆
+foot(Q3^+) ∩ foot(T3^+))". That is right, and this is the evidence that it is *necessary*, not a convenience.
+
+FIX for L23:
+- state T6 at mirror circles explicitly as the φ-image;
+- note that its literal reading fails there;
+- in USES, flag every downstream consumer of T6 / G / ρ at mirror circles (9.6 completeness, 9.10, 10.3, L21's (T7)).
+  `annals_succ.faces` and `annals_rho --mirror` already relabel. I have not audited other consumers.
+
+### 2.4 L23's text: items to fix
+
+| Location | Verdict | Fix |
+|---|---|---|
+| REPORT 11.7 (3f45146): "Their tile is a reflection of an Annals-order tile, but the Def. 9.3 subtile decomposition is NOT the reflection of any Annals-order decomposition. All 4 reflections were checked, 54/54 negative." | **FAIL** | Retract. It is the κ-reflection of the conjugate circle's decomposition, piece for piece (sec. 2.1). The check is not in any committed script, so it cannot be audited. It probably compared pieces under identical labels. |
+| REPORT 11.11(a) (553cedb): "Why conjugation is not the right reduction … Def. 7.1's offset is chiral, so conjugating the tuple produces a different decomposition (with +i) … does not literally reduce Lemma 7.3" | **FAIL** | Retract. Replace with sec. 2.1: conjugation does reduce it, with VEC and the label transport φ / σ∘φ. |
+| "l.1592" (11.7 and 11.11) | FIX | l.1520 (and l.1418). |
+| 11.7 / 11.11: "exactly one relabelling … φ" | FIX | "unique up to σ". |
+| 11.11(a): "5.4/5.5 not yet re-checked under the flipped genealogy" (open) | **closed by sec. 2.1** | κ maps the whole labelled configuration, Q4^- = S4^+ included, to the conjugate Annals-order circle. Claim 7.9, L+, T1, T2 and T6 at a mirror circle are the κ-images of those at its conjugate. The conjugate has the same c0, so the induction is unaffected. |
+| 11.11(a): direct route (v23 = -i v32, P1m 18/18, P2m 6/6, VAL --mirror 2,384) | **PASS** | Reruns IDENTICAL (`annals_mirror_sym.py`, `annals_76sym.py 600 --mirror`, clean archive of 553cedb). An independent second proof of P1-P2 at mirror circles. |
+| 5.3 scope sentence on RING | FIX | sec. 1.2. |
+
+## 3. Task 3: the Claim 7.9 ordering repair (L23 M35, fdcc6f4, REPORT 11.12)
+
+Reruns (clean `git archive` of `claude/sleepy-newton-ik980m` at da6cf29; L23's files are unchanged since fdcc6f4):
+- `annals_79.py 600`: IDENTICAL;
+- `annals_77graph.py`: IDENTICAL.
+
+Mutants: `r17_m35_mutants.py 300`, log `r17_m35_mutants.log`. All are caught:
+- (R) tested against Q4^- shifted by (3,0);
+- (R) tested against T̃1^- shifted by (5,0);
+- all quotient offsets doubled → lift index 4;
+- one edge offset perturbed → E = 19, χ = -1, not orientable.
+
+### 3.1 (a) The reduction "Claim 7.9 ⇐ IH + (R)", line by line: **PASS**
+
+| Step | Verdict | Notes |
+|---|---|---|
+| 1. IH inputs | **PASS** | All are exactly what the IH gives. (i) \|T1^±\| closed discs: T1 for C1. (ii) T̃1^± = T_{C1} \ (its C4-subtile) are tiles: T1 for Q1 = (C1; C4, C2, C3), slot 1. This is the i = 1 case of T1 *at Q1's level*, so the induction now carries "modulo (R)" at every level. That is fine, but the status line should say "(R) for all circles". (iii) \|T4\| a closed disc containing p: T1 for C4, plus Brouwer for the point reflection about cent(T4) (T2 for C4). If c4 = 0 the claim is empty, and c4 = 1 is a single square. (iv) σ(T1^+) = T1^-: this needs p = cent(T4) to be the midpoint of cent(T1^±), i.e. p = cent(T0). That follows from **Q4^- = S4^+ (5.2, proved from the Def. 7.1/Lemma 7.2 offsets)**, which step 1 uses but does not list. FIX: list it. |
+| 2. The curve γ = α·σ(α) | **PASS** | β exists by (ii). σ(α) ends at σ²(b+) = b+, so γ closes. γ meets only open S-squares, their centres, and relative interiors of S-S edges, so it misses \|T4\| and all lattice vertices. Odd winding: the argument change along α is π mod 2π (endpoints antipodal about p), and σ preserves it. \|T4\| is connected, contains p and misses γ. Note: T̃1^+ ∩ T̃1^- may be nonempty at this stage (the 6.1 tiling is not available). Nothing in the proof needs it to be empty. |
+| 3. γ = B·A, and the path C | **PASS** | B: m(e) → centre(b-) → β → centre(σb+) → m(σe), all in squares of T̃1^-, so B ⊂ \|T1^-\|. A = σ(B) ⊂ \|T1^+\|. C: e ⊂ \|b+\| ∩ \|b-\|, v ∈ \|T4\|, \|T4\| ⊂ \|T1^+\| ∩ \|T1^-\| (T4 is a subtile of both), and \|T4\| is path-connected. |
+| 4. Winding 0 off \|T1^+\| ∪ \|T1^-\| | **PASS** | "Simply connected by the IH" is exactly right: T1 for C1 makes I(T_{C1}) a closed topological disc, hence simply connected. Both homotopies stay inside the discs, so they avoid x. |
+| 5. Conclusion | **PASS** | The centre(t)–centre(s) segment avoids γ: int t (T4), int s (∉ U ⊇ S), a lattice vertex, or the relative interior of a T4|outside edge. centre(s) ∉ \|T1^+\| ∪ \|T1^-\|. This gives Annals' vertex form ("s_x ∩ foot(Q4^-) = ∅"), and the edge form and the l.1666ff uses follow. |
+| (R) ⇐ touching triple | **PASS** | Q2^+ and S3^- don't overlap S4^+ = T4, so they lie in T̃1^±. Their touching path contains the triple point x ∈ ∂T4 and has >= 2 vertices, so it has an edge at x. Each such edge has a Q2^+ square on one side and an S3^- square on the other (EDGE). The endpoint property is not even needed. |
+| (R) itself | **open, honestly labelled** | [cert] 732/732 (rerun IDENTICAL, mutants caught). The symbolic tie to an IH T5 instance needs the six-order case split. I agree that route (ii) (bounded pattern) is unavailable. |
+
+### 3.2 (b) No new circularity: **PASS**
+
+- The inputs are: T1/T2 for C1 and C4, T1 for Q1, Q4^- = S4^+ (symbolic, 5.2), the Def. 7.1 offsets, and (R).
+- None of them is T1-T6 for C0, a 6.1 conclusion at this level, Claim 7.6's step (ii) for C0, or 7.9 itself. (R) is
+  a statement about C1's and Q1's pieces, to be proved from IH T5 instances.
+- Hence 6.1's hypotheses at C0 (P.ints and the tilde paths) now depend only on the IH plus (R). The chain R14 found
+  (6.1 hyp ⇐ 7.9 ⇐ T1(C0) ⇐ 6.1) is broken.
+- The M33 closures (sec. 1) and T6 sit after 6.1 and inherit "modulo (R)". This agrees with L23's ordering note.
+- Orientation: the reduction names only C1, C4, Q1, T4 and σ, so it is label-free. sec. 2.1 (conjugation) covers
+  mirror circles in any case.
+
+**Residual FIXes (minor):**
+- (i) list Q4^- = S4^+ among step 1's inputs;
+- (ii) the status is "modulo (R) at every level of the induction", not just at C0;
+- (iii) USES l.144 "The T1/T2 gaps of REPORT 5.3 are closed (M33)" should add "modulo (R), with referee_17 FIXes F1/F2".
+
+## 4. Task 4: R14's two PASS WITH FIX items (applied in fdcc6f4)
+
+| Item | Verdict | Notes |
+|---|---|---|
+| P3 lift checks (`annals_77graph.py` `lift_checks`) | **PASS** | (S): no loops (a, a, 0), and 18 edge orbits = E from χ. Edges in the lift are determined by their endpoints, so this is simpliciality. (C): T1+ copies reachable within offset radius 6 generate Z² (determinant gcd 1). Since every link is one cycle, all orbits are connected to T1+. (O): a sign search over 2^11 finds an assignment using every oriented edge orbit exactly once. Together with χ = 0 this gives the plane as a Z²-cover of an orientable torus, so the lift is 3-connected (R14's argument). Mutants M77c and M77o are caught. |
+| 6.1-EDGE (2) restatement (11.9) | **PASS WITH FIX** | The opposite-cyclic-order sentence and "max over all pairs with disconnected intersection" are both in. The new justification that {T2, T3} qualifies has a hole. "The other arc carries the remaining T1-T2 contacts" holds only if one of the two consecutive components X_a, X_b has an edge, or X has a third component. If X_a = {x} and X_b = {y} are single vertices and there are no other contacts, the complementary arc P2' of ∂T2 may be bordered entirely by T3. Then T2 ∩ T3 = P2' is connected, and {T2, T3} does not qualify. **Patch:** in that case T2 meets only T_S tiles, T1 and T3, so {T1, T3} separates T_S ∪ {T2} from the (infinite) rest of G. G-edges imply intersection (P.ints), so this is a 2-cut, contradicting 3-connectivity (P.graph). Add that sentence. |
+
+## 5. Status after this round
+
+- T6, T1, T2 at C0: [proved] modulo (R) (at every level) and the Ford/Diamond base, plus the FIXes above.
+  - F1/F2 (sec. 1.1): the 5-set disc step.
+  - Q4S4 listed in 11.12 step 1.
+  - The 6.1-EDGE (2) single-vertex patch.
+  - The RING scope sentence.
+  - Retracting the two mirror statements (sec. 2.4).
+- Row 15 correctly keeps T6 at [cited + cert] until (R) is proved.
+
+## 6. Task 2 follow-up: R14's sec. 9 ruling, L21 JC.md 2.38, and "one relation flips"
+
+Sources: docs/referee_16.md sec. 9 (c417fe8); `lines/L21/JC.md` 2.38-2.39 and `mirror_sym.py` (044219f, d3a6a57).
+All read on `claude/sleepy-newton-ik980m` at da6cf29.
+
+**Which reading of Annals is right.**
+- L23's reading is right in substance: the l.1520 normalisation by conjugation covers the mirror circles. Sec. 2.1
+  proves it.
+- R14's ruling ("conjugation ... and L23 shows no reflection maps the decompositions, so the mirror half is [cert]
+  only") rests on L23's 54/54-negative reflection check. That check is wrong (sec. 2.4). κ maps every mirror circle's
+  decomposition onto its conjugate's, piece for piece.
+- So the paper's proof of 7.3 has no gap here in the argument. It has **a step we could not follow as written**: the
+  paper says the symmetries extend to the vectors "in the obvious way" (sec. lattice-sym). The needed law is
+  v' = ε·i·v̄ with indices reversed and the parent order transposed. With it, Def. 7.1 prototiles, the R tiles and
+  the double decomposition are conjugation-equivariant. The labelled T6 statement and Fig. f.righttile must then be
+  read in the transported labels (sec. 2.3).
+- Both repairs (L23 11.11, L21 2.38) are valid direct proofs that bypass this step. They are not needed to rescue
+  Annals.
+
+**L21 JC.md 2.38 (items 1-5): PASS.**
+- `mirror_sym.py 600` rerun from a clean archive: IDENTICAL. It is consistent with L23's `annals_mirror_sym.py`
+  (same flip, 18/18, 6/6, 4/18 control).
+- My mutants, monkey-patching L21's R-index map:
+  - identity → P1 0/18;
+  - (3,2,1,0) with signs kept → P1 0/18;
+  - (1,0,3,2) → 18/18.
+  So only φ passes, as sec. 2.1 predicts: σ∘φ also needs the sign swap and Q <-> S.
+- **Items 4-5 (G(mirror) = σ(G) via 6.1-EDGE): not circular, given one reading.** 6.1-EDGE is applied to the tilde
+  tiling of the mirror circle with **E := σ(E_fig)**, a combinatorially defined set (as Annals defines G from the
+  figure, l.1567). Its hypotheses are then checked for that E:
+  - P.graph, P.periodic: by the isomorphism and the area identity;
+  - P.ints, P.threes: from the items 2-3 touching instances via the IH, plus, at T̃1^±, Claim 7.9 / L+. These are now
+    IH + (R) (sec. 3), label-free.
+  - "G(mirror) = σ(G)", meaning the real intersection graph, is then 6.1's *conclusion*. It is not used before.
+- FIX (wording): L21's first bullet ("G's edges are the touching pairs ... so σ(G) ⊆ G(mirror) as a set of faces")
+  reads as if G were the real touching graph *before* 6.1. That would be circular. Drop the bullet, or reword it as
+  "σ(G)'s faces are touching triples (IH), which supplies P.ints/P.threes".
+- Items 4-5 are also modulo (R), through P.ints/P.threes at T̃1^±. L21 does not say so.
+
+**"Exactly one Lemma 5.1(c) relation flips": a complete account, PASS.**
+- Among the pairs used, {C1,C2}, {C1,C3}, {C1,C4}, {C2,C3}, only {C2,C3} reverses parenthood between the two
+  normalisations. The children (5.1(b)), the superbasis (5.1(a)), the Def. 7.1/leftdecomp/inverse-step placements
+  and v(4,1) are slot formulas.
+- The only other change is which middle quadruple is the IH one (Q2' = (C3; C2, ...)). Both repairs have it.
+- Independent confirmation: sec. 2.1's conjugation check uses the *real* forest vectors (VEC on 1,226 quadruples) and
+  real tiles (all 30 labels, 210/210). That would expose any further hidden difference, and there is none.
+
+## 7. Task 3, second round: (R) proved symbolically (L23 M37: 5806e40, 1c1e5b8, 2dbf840)
+
+Reruns (clean `git archive` of `claude/sleepy-newton-ik980m` at L23's M37 state): `annals_79.py 600` IDENTICAL,
+including the 12 SYM lines.
+
+Independent check: `r17_R_t5.py 600`, log `r17_R_t5_600.log`; mutant log `r17_R_t5_600_mutant.log`.
+- It runs on the *real* Def. 9.3 placements, not L23's symbolic engine.
+- For every circle with c4 > 0 in both orientations, at most one unit parent, and for both triples (1,464 triples),
+  it takes D0 to be the triple's circle of largest curvature and uses D0's *actual stored quadruple*: its slots and
+  v_i0.
+- It then requires T5 with (i, j) a **rotation pair**, as Lemma 7.3 states T5 for "(i,j,k) any rotation of (1,2,3)",
+  up to i^s.
+
+### 7.1 (a) The winding reduction: **PASS**
+
+Unchanged since fdcc6f4; sec. 3.1 applies. Small FIX still open: list Q4^- = S4^+ (5.2) among step 1's inputs. It
+gives p = cent(T4) = cent(T0), hence σ(T1^+) = T1^-.
+
+### 7.2 (b) T5 with i^s is exactly the IH statement for these triples: **PASS WITH FIX**
+
+- On the real data, all 1,464 triples are exact T5 instances of D0's own quadruple with (i, j) in rotation order.
+  No triple matches *only* in the wrong cyclic order, and none matches in both orders.
+- Mutant: demanding the opposite cyclic sense fails 1,464/1,464.
+- The centre is C4 in 360 triples per orientation (= 2 × 180, the c4 > c2, c3 circles), and C2 or C3 in the rest.
+  This matches L23's per-order counts.
+- **The gap in L23's symbolic check.** `annals_79.sym` accepts any two distinct parents (Di, Dj) of the centre. It
+  does not impose that (Di, Dj) is a rotation pair of the centre quadruple's clockwise order. The hits it prints are
+  in the right order, but the check as written would also accept wrong-order matches, which are not T5 statements.
+- **Proof of the order (for the write-up).** The successor rule (l.847) puts the old child in the replaced parent's
+  slot. Q1 = (C1; C4, C2, C3) is the successor of the quadruple of Y, the youngest of C4, C2, C3. So Y's quadruple
+  is Q1's cyclic order with X (its third parent) in Y's slot:
+  - Y = C4: (X, C2, C3), so (C2, C3) is a rotation pair;
+  - Y = C2: (C4, X, C3), so (C3, C4) is;
+  - Y = C3 (mirror): (C4, C2, X), so (C4, C2) is.
+
+  These are exactly the printed hits ("centre C4, parents C2, C3"; "centre C2, parents C3, C4"; "centre C3,
+  parents C4, C2").
+- **FIX:** add the rotation-pair constraint to `annals_79.sym` (and this paragraph to 11.12).
+- **T2 / i^s:** this is legitimate. Rotating a touching triple by 90° about cent(T0) maps each tile to a translate of
+  itself: T2 for D0 and for the two parent circles, all IH. Touching is invariant under rotation.
+- **The Ford/Diamond base enters here.** The centre quadruple is Ford or Diamond in 196 of the 732 triples per
+  orientation (132 with centre C2/C3, 64 with centre C4). There, T5 is sec. 4's [cited + cert]. So "(R) [proved]"
+  means "proved from the IH, *including the Ford/Diamond base*". That agrees with the stated scope "modulo the
+  Ford/Diamond base", but 11.12 should say that the base is used here too.
+
+### 7.3 (c) "Child = larger curvature": **PASS**
+
+- Annals l.840 defines a proper quadruple by c0 > max{c1, c2, c3} (plus clockwise tangency). So every parent has
+  strictly smaller curvature than its child, and Lemma 5.1(c), v_01 = i v_10, is a child/parent statement.
+- Among the mutually tangent C2, C3, C4, the youngest has the other two among its three parents. They are tangent to
+  it and have smaller curvature, and a circle of B has exactly three tangent circles of smaller curvature: its
+  parents.
+- Equal curvatures can therefore occur only between two circles that are not child/parent in a proper quadruple. In
+  scope (c2 >= 4) that means c3 = c4 = 1.
+- There the centre is C2 (unique maximum in every one of the 1,464 real triples), and only C2's relations to C3 and C4
+  are used.
+- `annals_79.sym`'s sign rule v(b, a) = -i v(a, b) when (a, b) is (child, parent), else +i, is exactly 5.1(c) read
+  both ways.
+
+### 7.4 Ordering after M37: **clean, modulo the Ford/Diamond base**
+
+- 6.1's hypotheses at C0 now rest on: P1-P4, Claim 7.9 ⇐ (IH: T1/T2 for C1, C4; T1 for Q1) + Q4S4 + (R), and
+  (R) ⇐ T5 of the youngest circle's quadruple (IH, or sec. 4).
+- None of these is a conclusion at C0. T1(C0), T2(C0) and T6(C0) then follow after 6.1.
+- So **T6, T1 and T2 read "[proved] modulo the Ford/Diamond base"**, once the open small FIXes are written:
+  - sec. 1.1 F1/F2: the 5-set disc step;
+  - sec. 1.2: the RING scope sentence;
+  - sec. 3.1: list Q4S4;
+  - sec. 4: the 6.1-EDGE (2) single-vertex patch;
+  - sec. 7.2: the rotation-pair constraint in `annals_79.sym`.
+
+  None of these changes a conclusion.
+
+### 7.5 L23's concession on the normalisation (REPORT 11.7, 4948833)
+
+L23 struck its l.1592 reading through and wrote "the paper's normalisation does NOT give σ … I concede it".
+- That retracts the wrong thing. sec. 2 shows the normalisation *does* give σ (as φ or σ∘φ), on real data and
+  symbolically.
+- What should be retracted is the "no reflection maps the decompositions (54/54)" sentence, still present in 11.7
+  and 11.11.
+- Recommended README wording: "the paper's 'possibly conjugating' is a step we could not follow as written; it is
+  correct once the conjugation law for the vectors v (v' = ε i v̄, indices reversed) is supplied, and the labelled
+  statements (T6, Fig. f.righttile) are read in transported labels; independently, σ is proved directly (L23 11.11,
+  L21 2.38)".
+- The orchestrator's draft wording "no reflection maps the decompositions" is factually false and should not go in.
+
+## 8. (R) in all six tangency orders, per the orchestrator's brief (L23 M37: 5806e40, 1c1e5b8, 2dbf840); and b261450
+
+Scripts:
+- `r17_R_sym.py` (log `r17_R_sym.log`): L23's symbolic (R) step re-implemented **with** the T5 rotation-pair
+  constraint, and four mutants per order. It uses L23's linear-form engine and P2's offsets `pc`.
+- `r17_R_t5.py 600` (sec. 7): the same on real data.
+- `annals_79.py 600`: rerun IDENTICAL (sec. 7).
+
+### 8.1 (a) Exhaustive, and hypotheses only IH + Q4S4 + Def. 7.1 offsets: **PASS**
+
+- **Exhaustive.** C2, C3, C4 are mutually tangent, so curvatures can tie only between two circles that are not
+  child/parent (proper = strict, l.840). With c2 >= 4 and c4 > 0 that leaves only c3 = c4 = 1 (or c2 = c4 = 1 in the
+  mirror orientation).
+  - Annals orientation (C3 a parent of C2, so c2 > c3): c4 lies above c2, between c2 and c3, or below c3. That gives
+    three orders, plus the tie, which is in the last order.
+  - Mirror: the same with 2 and 3 swapped.
+  - Six orders in all, which matches Annals' Fig. f.sixdecompositions. The real data put every one of the 732
+    circles in one of them (sec. 7).
+- **Hypotheses.** Each order's proof uses:
+  - the piece offsets of Q2±, Q3±, S2±, S3±, S4+ relative to each other (Def. 7.1 offsets for C1's decomposition
+    and the inverse forest step; S4+ = Q4- is Q4S4);
+  - the three known pair vectors v(C2,C4) = v21 + i v32 and v(C4,C3) = v13 - i v32 (the inverse step of the
+    successor rule: I re-derived both from `enumerate_quads` by hand), and v(C3,C2) = v32;
+  - Lemma 5.1(c) for the reverse vectors;
+  - **T5 and T2 for the quadruple of the youngest circle Y ∈ {C2, C3, C4}** (IH, or the Ford/Diamond base).
+
+  No tiling, no 6.1, and no T1-T6 at C0.
+
+### 8.2 (b) Each symbolic step, with mutants per order: **PASS** (the earlier FIX stands)
+
+- Each order gives exact T5 instances for both triples, at s = 1 and s = 3, **with the rotation pair imposed**:
+  - Y = C4: (C2, C3);
+  - Y = C2: (C3, C4);
+  - Y = C3: (C4, C2).
+
+  This derivation is in sec. 7.2, from the successor rule.
+- Mutants, per order, all as expected:
+  - **MC**, the centre's genealogy with one parent flipped (so 5.1(c) is applied the wrong way round): caught in
+    6/6 orders.
+  - **MV**, the sign of the inverse-step term flipped in a known vector that the centre's T5 uses (v(C4,C3), or
+    v(C2,C4) at a C2 centre): caught in 6/6. (Perturbing v(C4,C3) at a C2 centre changes nothing, and correctly so:
+    that T5 uses only C2's relations.)
+  - **MR**, rotation pair reversed: caught in 6/6.
+  - **MG** (control), genealogy of the pair *not* containing the centre flipped: unchanged in 6/6. This is what makes
+    the tie c3 = c4 = 1 safe. There the C3-C4 pair is not child/parent, and the instance (centre C2) never uses it.
+- The FIX from sec. 7.2 stands: `annals_79.sym` should impose the rotation pair, as `r17_R_sym.py` does.
+
+### 8.3 (c) "(R) at every level" as an induction: **PASS, not circular**
+
+- Strong induction on the curvature c0 of the child. At level c0 the proof of Claim 7.9, via (R), uses Lemma 7.3 for:
+  - C1 (T1, T2);
+  - C4 (T1, T2);
+  - Q1 = (C1; ...) (T1);
+  - the youngest Y ∈ {C2, C3, C4} (T5, T2) and its two named parents (T2).
+- All of these have child curvature < c0 (c4, c2, c3 < c1 < c0). Each of those statements was proved at its own
+  level by the same scheme: (R) and 7.9 there, then 6.1, then T1-T6.
+- The base is Lemma 7.3 at Ford/Diamond quadruples, plus unit and degenerate tiles. It is sec. 4 [cited + cert to
+  1500], and its proof does not use (R).
+- So the dependency graph is well-founded. It is circular only if some input sat at level >= c0, and none does.
+- "T1 for Q1 inductively" is exactly this: Q1's child is C1, at a lower level.
+
+**Status: Claim 7.9 [proved] from the IH. T6, T1 and T2 [proved] modulo the Ford/Diamond base** (sec. 4, used both
+as the induction's base and directly in 196/732 (R) instances per orientation), once the listed FIXes are written.
+Still open from my FIXes (L23 has not applied them yet; the orchestrator is forwarding):
+- Q4S4 as a step-1 input;
+- "modulo (R) at every level", now moot because (R) is proved; replace it by the induction statement above;
+- the 6.1-EDGE (2) single-vertex patch;
+- the rotation-pair constraint in `annals_79.sym`.
+
+### 8.4 b261450 (L23 M38): referee_17 fixes applied: **PASS**
+
+| Item | Status |
+|---|---|
+| Retraction of "54/54 no reflection" and of "conjugation not valid" in 11.7 and 11.11(a) | Applied. The final position is "Annals' normalisation valid", with G1-G3 and the l.1520/l.1418 cite. "Unique up to σ" is written. |
+| T1 F1/F2 (5.3) | Applied. C5 cited, the no-4-tiles proof, the disc and touching steps. The step-1 cite is now 6.1-EDGE (1). |
+| T2 RING scope wording | Applied (φ an isomorphism G_m → G, not an automorphism). |
+| G3 and downstream flags | Applied. 9.6, 9.10, 10.3 and L21's (T7) are flagged, and the unaudited `annals_96*.py` are named honestly. |
+| 11.13 (Ford/Diamond base as a symbolic table) | An assessment, not a proof; nothing to referee. The plan (Presburger cells in (q1, q2); AFF in k for Diamonds) is reasonable. |
+
+## 9. The Ford/Diamond base: citation or gap? (orchestrator item 2; L23 REPORT 11.13)
+
+Source: `gamma.tex` sec. 4 (l.444-821; sec. 4.1 Ford l.451ff, sec. 4.2 Diamond l.721ff), sec. 7 (l.1366-1371, l.1520).
+
+### 9.1 What Annals sec. 4 proves
+
+Only statements about **odometers**:
+- Ford: Lemma 4.1 (l.fordodo: existence and uniqueness of g_pq from the boundary formula, the three lattice
+  translation rules and the E_i recursion); Lemma 4.2 (l.fordlap: Δ-periodicity, Δ = 1 on ∂[0,q]², the
+  1/0/-2 values at E_i boundary crossings); Prop. 4.3 (p.ford: Δ <= 1, quasi-periodicity, maximality); Lemma 4.4
+  (l.suffmax).
+- Diamond: Lemma 4.5 (l.diamondodo), Lemma 4.6 (l.diamondlap), Prop. 4.7 (p.diamond); the same three kinds of
+  statement, with the closed formula on T_k.
+- Sec. 5.4 (Props. 5.4/5.5, l.995 and l.1022) identifies the lattice vectors with those in Lemmas 4.1/4.5.
+
+A grep of sec. 4 for tile/tiling/touch/disc finds only descriptive uses: "fundamental domain", "the subtiles E_i
+of a Ford tile [0,q]²" (a figure caption), "the fundamental tiles are square shaped". Sec. 4 **states no tile
+lemma**:
+- no tiling of Z² by T + Λ, and no 6 neighbours;
+- no touching pairs or triples;
+- no "T0 \ T_i^± is a tile touching T_i^±";
+- no T6-type footprint inclusions.
+
+### 9.2 What Annals claims sec. 4 covers
+
+- l.1520, opening Lemma 7.3's proof: "Since we have already addressed the case of Ford circles and diamond circles,
+  we may assume ...". So Lemma 7.3 (T1-T6) at Ford and Diamond quadruples is attributed to sec. 4.
+- l.1366-1371 asserts that sec. 4's construction "recursively assigns tiles to each Ford circle with decompositions
+  T0 = T1^± ∪ T2^±". For Def. 7.1 it says "it is only necessary to check, via p.fordlattice", the containment of the
+  degenerate line footprints. That identification is asserted with a one-line indication and no proof.
+- Diamond circles get no corresponding sentence at all.
+
+### 9.3 What our chain uses at Ford/Diamond tiles, against what sec. 4 proves
+
+| Statement used at a Ford/Diamond quadruple or circle | Where our chain uses it | In sec. 4? |
+|---|---|---|
+| Def. 7.1 prototile = sec. 4 tile with the E_i (Ford) / parent pieces (Diamond) as subtiles (LAYOUT) | everything below; the IH quadruples Q1, Q2 and the (R) centres | **No.** Asserted (l.1366-1371, Ford only). Proved by L23 REPORT 9.6 (Ford, symbolic in (p1,q1,p2,q2)) and 9.7 (Diamond, symbolic in k). Used as proved by referee_13; not re-refereed by me. |
+| T1: the tile is a disc of area c; T0 \ T_i^± is a tile touching T_i^± | Claim 7.9 reduction step 1 (T1 for Q1 when Q1 is F/D); P.periodic (\|T̃1^+\| = c1 - c4); L+ argument | **No** |
+| T2: 90° symmetry | σ in 7.9; the i^s rotations in P1, P2 and (R) | **No** (immediate for the square [0,q)² and for the L1-ball T_k, but not stated) |
+| T4, T5: touching triples | P1/P2 (Claim 7.5/7.6 instances with Q1 or Q2 F/D); (R) with an F/D centre (196/732 per orientation, sec. 7.2) | **No** |
+| T3 / Thm 7.4: T + Λ a tiling, 6 neighbours, touching = simple path | 9.6 completeness at F/D tiles; L23 10.13/10.14 (LATTICE) | **No.** Sec. 4 has the lattice (Lemmas 4.1/4.5 translation rules; Props. 5.4/5.5), but not the tiling. |
+| T6 at Ford circles with q2 >= 2 (T6's hypothesis c1 >= c2 > 1 holds there) | 9.6 pair-list completeness at Ford (L23 10.13) | **No.** Lemma 7.3's own proof also sets Ford aside (l.1520). L23 proves the 9.6 consequence directly from LAYOUT + LATTICE (10.13, 10.14). |
+
+### 9.4 Verdict
+
+- **"Modulo the Ford/Diamond base" is not a citation of a published proof.** The paper defers Lemma 7.3 at Ford and
+  Diamond quadruples to sec. 4, and sec. 4 proves only the odometer statements. The tile statements T1-T6 (and the
+  Λ-tiling) at Ford/Diamond circles are never stated or proved in Annals. Nor is the identification of sec. 4's
+  tiles with Def. 7.1 prototiles: one sentence for Ford, nothing for Diamond. In the agreed register: **a step we
+  could not follow as written**. The paper treats these cases as done, but the text it points to does not contain
+  them.
+- **Mathematically it is elementary, not doubtful.** Given LAYOUT and LATTICE, every statement is about finitely many
+  translated axis-parallel squares and rectangles (Ford) or L1-balls (Diamond), with corners affine in (q1, q2) or
+  in k. All are [cert] to 1500 (`annals_tiles73.py`).
+- **So L23's base tables (11.13) are a necessity for a complete proof, not a hardening.** Until they exist, T1-T6
+  (and with them Claim 7.9 and (R)) are [proved] modulo a base that is [cert to 1500] plus an elementary-but-unwritten
+  argument, not modulo a published lemma. USES row 15 and the README should say "Ford/Diamond base: not in Annals;
+  [cert to 1500]; symbolic tables planned (L23 11.13)", not "[cited]".
+- **On 11.13's "residual cited input LAYOUT".** For Ford this looks already discharged by REPORT 9.6. That section
+  proves E_1 = T_1^+, E_2 = T_1^-, E_3 = T_2^+, E_4 = T_2^- (positions and slopes) symbolically, and the E_i's squares
+  cover [0,q)² (a one-line check). By induction on q this gives Def. 7.1's prototile = [0,q)² with the LAYOUT blocks.
+  The Diamond piece structure is proved in 9.7. L23 should either cite 9.6/9.7 there or say what LAYOUT needs beyond
+  them, e.g. the sec. 9 frame or symmetry classes (10.14's four classes).
+- **Recommended order** (agreeing with 11.13):
+  1. Ford T1-T5 + T3/Thm 7.4 + T6 as a cell table in (q1, q2). This also covers the 196 F/D (R)-centres and the F/D
+     IH quadruples.
+  2. Diamond by the 10.12 AFF harness in k.
+  3. The c0 = 4 roots by enumeration.
+- **Not re-refereed here:** REPORT 9.6/9.7 themselves (Ford/Diamond identification). They should get a referee pass
+  if the base tables lean on them.
+
+## 10. L23 M39 (de32297) and M40 (01dc02d, the Ford base table, REPORT 11.14)
+
+### 10.1 M39: **PASS** (three items)
+
+- Q4^- = S4^+ is now a listed step-1 input of 11.12, with the midpoint argument.
+- The 6.1-EDGE (2) single-vertex 2-cut patch is in, verbatim in substance.
+- The status wording is interim ("modulo (R) at every level"). It is to be replaced by the sec. 8.3 induction
+  statement now that (R) is accepted (sec. 8); the orchestrator has forwarded this.
+
+### 10.2 M40: the Ford base, T1-T5 and Thm 7.4, over ratio cells: **PASS WITH FIX**
+
+Reruns (clean archive of 01dc02d): `annals_fordbase.py 1500` IDENTICAL (5 min).
+
+Scripts:
+- `r17_fordbase_checks.py 40` (log `r17_fordbase_checks_40.log`): empirical INV sweep, breakpoint provenance,
+  mutants;
+- `r17_fordbase_mirror.py 1500` (log `r17_fordbase_mirror_1500.log`): reflection-frame coverage.
+
+| Item | Verdict | Notes |
+|---|---|---|
+| (a) INV: the predicates depend only on r = q1/q2 | **PASS** | Disc, EDGE-touching, a unique triple point, vertex-disjointness, and "a point touches iff it is a boundary vertex" are all functions of the *real* arrangement of closed rectangles with integer corners. Distinct integer coordinates differ by >= 1, so the lattice data (common vertices and unit edges, path with >= 2 vertices, exactly one common vertex) are read off the real intersection sets (a positive-length arc, a single point, empty). Those are invariant under strictly increasing PL maps of each axis. **Empirical:** every check at all 380 points (q1 > q2, q <= 40, coprime or not) is True, and constant on every cell. **Not cell statements:** \|F\| = q² is quadratic, and T2 is a rotation. Both are by hand: F = [0,q)², so \|F\| = q² = det Λ and F is 90° symmetric. The script's combined check "F disc, \|F\| = q²" is then fine, but 11.14 should say that the area half is by hand. |
+| (b) the breakpoints {3/2, 2, 3, 4, 5} are complete | **PASS** | Exact rational enumeration of all pairs within each axis. All five come from the x-forms; the 12 y-forms give none (`r17_fordbase_checks` BP). Every predicate uses only objects in `objects()`; F \ T_i^± has corners among those of F and T. Adding my reflection-frame objects (below) adds no new forms and no new breakpoints. Dropping a form is not a meaningful mutant here: all checks are true at every sampled point, so a coarser cell set would still "pass". Completeness is a proof obligation, met by the exact enumeration and corroborated by the constancy sweep. |
+| (c) q2 = 1, and r near 1 | **PASS** | q2 = 1 gives r = q1 in {2, 3, 4, 5} or r > 5: cells with representatives. r close to 1: the cell 1 < r < 3/2 (rep (5,4)). r = 1 (q1 = q2 = 1, c = 4) is outside, with the roots. |
+| (d) hand steps | **PASS** | T2: F is a square. T74: F ∩ (F + a(q,0) + b(q2,q)) ≠ ∅ forces \|b\|q < q, so b = 0, then a = 0; and \|F\| = q² = det Λ, so this is a tiling. Vertex-meeting translates have \|a\|, \|b\| <= 1, so the [-3,3]² window suffices. The six neighbours in that basis are ±v30 = ±(1,0), ±v20 = ∓(0,1), ±v10 = ±(-1,1), matching `nbr`. T1 for the line slot (T3^± points on ∂F) is trivial; 11.14 should say so. |
+| (e) VAL and the D4 map | **PASS WITH FIX (coverage)** | Lattice-compatibility is right, and in fact implied: matching all three v_i0 under lin already maps Λ onto Λ. **But VAL matches half the Ford circles through an orientation-REVERSING square symmetry**: g1 (q-1-a, b) and g4 (b, a); 178 + 178 of 356 at c <= 600 (instrumented). For a reflection, lin(i v) = -i lin(v). So a real T4/T5 statement (tiles at (v ± i v)/2) becomes a canonical statement at the **conjugate** positions, which the table never checks. T1, T3, T74 and T2 involve no i and are covered. **The missing statements are true:** in all 11 cells, the conjugated T4 holds for i = 1, 2, 3, and the conjugated T5 holds exactly at the role pairs (1,3), (2,1), (3,2) and fails at the others. For the 448 orientation-reversing Ford circles (to 1500), the real slot-rotation pairs become exactly the role pairs (1,3), (2,1), (3,2); the 448 orientation-preserving ones give (1,2), (2,3), (3,1). Real-frame T4 1792/1792 and T5 896/896 (all non-line slots and pairs). **FIX:** add the conjugated objects and checks (T4m, T5m at the three reversed pairs) to `annals_fordbase.py`, and state in 11.14 which frame class uses which. This is the same chirality point as sec. 2 (conjugation, (G1)). |
+| Mutants | **PASS** | v30 = (q2,0): 43 failing checks; v01 = -i v10 (T4 tile conjugated): 22 failing. Control: T1+ grown by q2 in y is NOT caught, and correctly so. The T1 checks do not, and need not, pin the piece positions: those are LAYOUT, an input. |
+
+**Unstated input:** 11.14 says "the Def. 7.1 offsets put T_i^± exactly on the LAYOUT blocks (sympy, in the
+script's derivation)", but `annals_fordbase.py` contains no sympy and no such derivation. The PIECES are hard-coded,
+and VAL ties them to real data [cert]. The symbolic link is REPORT 9.6 (`annals_fordid_sym.py`). FIX: cite it there.
+
+### 10.3 LAYOUT: do REPORT 9.6/9.7 already give it? Have they been refereed?
+
+- **9.6 (Ford):** `annals_fordid_sym.py` rerun IDENTICAL. It checks, symbolically in (p1, q1, p2, q2), that
+  E_1, ..., E_4 have exactly the Def. 9.3 (hence Def. 7.1) centroids T_1^+, T_1^-, T_2^+, T_2^- relative to
+  cent([0,q]²) = (q/2)(1+i). The inputs are Prop. 5.4's v-vectors (a published proof; the slip noted in REPORT 5.5
+  does not affect the conclusion) and Lemma 5.1. The degenerate T_3^± need only the footprint condition.
+- **Induction on q:** the parents' prototiles are the q_i-squares (base q = 1: a unit square). Def. 7.1 places them
+  on the E_i, and the union of the E_i squares is [0,q)²; I checked this case by case. So **Def. 7.1's prototile of
+  a Ford circle is [0,q)² with the LAYOUT blocks: [proved] in Annals' frame.**
+- **Other frames:**
+  - rotations: Def. 7.1 is linear in v and commutes with multiplication by i;
+  - lattice shifts: they leave v unchanged;
+  - conjugation: sec. 2 (G1, G2), proved.
+- So LAYOUT is no longer a cited input for Ford, contrary to 11.13/11.14 ("[cited: sec. 4, L27 Fact 2]"). FIX:
+  replace that with "[proved]: REPORT 9.6 + induction on q + frame equivariance (referee_17 sec. 2)".
+- **9.7 (Diamond):** `annals_diamondid_sym.py` rerun IDENTICAL. It proves Def. 9.3's centroid and slope conditions
+  for the six diamond pieces identically in k. The piece structure is [proved]; slope offsets are symbolic here, and
+  the earlier "[cert] k <= 26" note is superseded.
+- **Referee status:** I find no referee pass on 9.6 or 9.7. referee_13 uses them as inputs ("Ford identification
+  [proved], L23 9.6") without refereeing them. My reruns are IDENTICAL, and the logic above is a partial read, not
+  a full referee. If the Diamond base table leans on 9.7, it should get a pass first.
+
+### 10.4 Status of the Ford/Diamond base after M40
+
+- **Ford:** T1-T5 and Thm 7.4 are [proved] once the conjugated-frame checks (10.2 (e)) are added, with LAYOUT
+  [proved] via 9.6.
+  - Still to do: T6 at Ford (the double decomposition, same method).
+- **Diamond:** still to do (AFF in k).
+- **c0 = 4 roots:** enumeration.

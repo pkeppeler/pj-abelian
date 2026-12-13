@@ -1,0 +1,4 @@
+Part 1: saddle value of D = D(0, Y_c) = d(Y_c), Y_c = -dX/B (sympy): True
+182 ('H1 zero saddle', 'H2 both touch: True', 'H3 midpoint (equal leading coeff): None')
+42 ('H1 zero saddle', 'H2 both touch: True', 'H3 midpoint (equal leading coeff): True')
+Part 3: wall records 91; zero-saddle components 3; sizes [1, 1, 89]; components containing a ladder (q = 1) record: 3; isolated records: 2
