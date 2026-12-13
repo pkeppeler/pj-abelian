@@ -1,0 +1,37 @@
+f1_ef4.py: K = 1000
+  ('base states', (('junction', 6768), ('centre', 368))) 1
+  ('centre', 'EF-4 partners actual and Lemma-0 related', (False, True)) 184
+  ('centre', 'EF-4 partners actual and Lemma-0 related', (True, False)) 184
+  ('centre', 'outcome', 'Ford split, same-sign labels') 368
+  ('centre', 'word', 'F') 368
+  ('closure: intermediate state in Omega(C)', True, 'type', 'D') 1928
+  ('closure: intermediate state in Omega(C)', True, 'type', 'F') 4880
+  ('closure: intermediate state in Omega(C)', True, 'type', 'g') 1608
+  ('junction', 'EF-4 partners actual and Lemma-0 related', True) 6768
+  ('junction', 'outcome', 'Ford split, same-sign labels') 6768
+  ('junction', 'word', 'DDDDDDDDDDF') 8
+  ('junction', 'word', 'DDDDDDDDDF') 16
+  ('junction', 'word', 'DDDDDDDDF') 16
+  ('junction', 'word', 'DDDDDDDF') 16
+  ('junction', 'word', 'DDDDDDF') 24
+  ('junction', 'word', 'DDDDDF') 32
+  ('junction', 'word', 'DDDDF') 48
+  ('junction', 'word', 'DDDF') 64
+  ('junction', 'word', 'DDF') 104
+  ('junction', 'word', 'DF') 176
+  ('junction', 'word', 'F') 1888
+  ('junction', 'word', 'FF') 368
+  ('junction', 'word', 'gDDDDDF') 16
+  ('junction', 'word', 'gDDDDF') 32
+  ('junction', 'word', 'gDDDF') 48
+  ('junction', 'word', 'gDDF') 120
+  ('junction', 'word', 'gDF') 240
+  ('junction', 'word', 'gF') 2440
+  ('junction', 'word', 'ggDDF') 16
+  ('junction', 'word', 'ggDF') 32
+  ('junction', 'word', 'ggF') 744
+  ('junction', 'word', 'gggF') 208
+  ('junction', 'word', 'ggggF') 64
+  ('junction', 'word', 'gggggF') 32
+  ('junction', 'word', 'ggggggF') 16
+RESULT: PASS
