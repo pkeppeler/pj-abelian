@@ -600,3 +600,38 @@ relation. These six are exactly L23's list of LEFT figure pairs (REPORT 10.10).
 - So: [proved] for generic quadruples; at Ford A', [proved given L23 9.6's identification] and [cert 2304/2304].
 - The matching of each JC partner to the specific R_i^t is by the step direction (along e = the line direction) and
   the C3 relation. It is not a separate per-witness label check.
+
+### 2.17 (EF) at junctions of deeper pieces [cert c <= 150, depth <= 2]
+
+Script `jc_deep.py` (log `jc_deep_150.log`). Every piece X of T0's hierarchy down to depth 2 is treated as a top tile.
+Its own junctions (k >= 3 points of its subtile web) and its centre (when c4(X) = 0) are taken in the C0 world:
+partners are searched among all actual pieces of C0's hierarchy.
+
+| X | junctions | centres |
+|---|---|---|
+| generic, depth 0 (T0) | JC 352/352. Split piece Ford, same-sign; every split child a witness and every witness a split child | JC 48/48; Ford same-sign split; 1 of 2 split children a witness |
+| generic, depth 1 | JC 416/416. Same split structure (2/2 or 4/4 split children are witnesses, all witnesses split children) | JC 80/80; same as T0 |
+| generic, depth 2 | JC 256/256. Same | JC 64/64; same |
+| Ford, depth 1 / 2 | JC 272/544 and 576/1152; split piece Ford same-sign wherever a split exists, but only some splits have partners | **0/640, 0/2944** |
+| Diamond, depth 1 / 2 | (k > 3 points: 128, 256) | **0/80, 0/192** |
+
+(Counts like 4/4 and 6/6 occur where several branches of A's tower each split. They are summed over branches.)
+
+**Reading.**
+- At every generic piece, at every depth tested, the junction and centre picture is identical to T0's.
+- The descent along the two-square subtile's tower ends at a same-sign Ford seam end.
+- The split children are the witnesses, and their S-partner subtiles across the side are actual pieces of the C0
+  hierarchy.
+- So (EF) is **level-independent for generic X**, which supports one induction on depth.
+- At Ford and Diamond X it fails, exactly as SG fails at FD tiles (sginherit). The generic hypothesis is used at the
+  top piece only.
+
+**Combined with L26's (CJ)** (actual S-partner at E2/E4 ⇒ x is an interior junction or centre of some piece): the
+data are consistent with one lemma, by induction on depth:
+
+> (SO) At a same-sign Ford seam end x (E2/E4) of an actual Ford piece F, the outside squares are owned by actual
+> S-partner subtiles of F **iff** x is a junction or centre of some **generic** piece X whose two-square subtile's
+> tower splits at F.
+
+[cert (⇐): T0 to c = 300, and depths <= 2 to c = 150. (⇒) is L26's (CJ), cert to 150. The "generic X" refinement of
+(CJ) is untested here: L26's statement says "some piece".]
