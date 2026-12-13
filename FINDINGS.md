@@ -41,7 +41,7 @@ independent: tiles from ref8_tiles, g from its own torus toppling, nothing impor
   - **So both halves now rest on L24's repair** (R3 for the lower half, R2 for the upper) for circles beyond
     curvature 1500. Below 1500 both are certified.
   - The librarian found no proof of existence that avoids Annals secs. 9-10 (`docs/library/EXISTENCE.md`).
-- **My reruns from a clean copy:** ref10_examples and ref10_errata 300 IDENTICAL; ref10_web 300 identical apart from one blank line from `time`; ref10_web 600 (statement mode): see next entry if it differs.
+- **My reruns from a clean copy:** ref10_examples and ref10_errata 300 IDENTICAL; ref10_web 300 identical apart from one blank line from `time`; ref10_web 600 (statement mode) identical apart from timing and a blank line (1,228 odometers match the 10.3 pattern).
 - **This is the second error found in Levine-Pegden-Smart (Annals 2017).** The first was the Prop. 4.3 Claim
   induction. Whether to contact the authors is the user's decision; nothing has been sent.
 
