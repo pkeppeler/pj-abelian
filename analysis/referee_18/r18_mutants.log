@@ -1,0 +1,20 @@
+== M1 annals_unitstep.py 300, diagonals swapped
+      CERT consecutive pairs ok (step axis) 1756
+   failures: 2464 [('CERT', (4, (1, 4)), (1, (1, 0)), 1, (0, 1)), ('CERT', (4, (1, 4)), (1, (1, 0)), 2, (1, 0)), ('CERT', (4, (1, 4)), (1, (1, 2)), 0, (1, 0)), ('CERT', (4, (1, 4)), (1, (1, 2)), 1, (0, -1)), ('CERT', (4, (7, 4)), (1, (1, 0)), 0, (0, -1))]
+   RESULT FAIL
+   exit 1
+== M2 r18_dec.py 150 1 without a -> a + Jv
+       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     File "r14_96_class1.py", line 183, in <module>
+   AssertionError: base a21
+   exit 1
+== M3 r18_dec.py 150 1 with a -> a - Jv
+       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     File "r14_96_class1.py", line 183, in <module>
+   AssertionError: base a21
+   exit 1
+== M4 r18_dec.py 150 0 with the R^- slope offset sign flipped
+       (0, 'DEC positions match, slopes do not', (9, (17, 12)), (1, (1, 2)))
+       (0, 'LSTAR', (9, (17, 12)), (1, (1, 2)))
+   RESULT FAIL
+   exit 1

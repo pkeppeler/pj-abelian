@@ -1,0 +1,21 @@
+K = 600 classes [1] (generic C0 only)
+   (1, 'generic', 'LSTAR consecutive pairs, endpoints included', True) 420
+   (1, 'generic', 'MUT wrong diagonal: rebuilt sequence is not its string (mutant killed)', True) 420
+   (1, 'generic', 'PIECE interior tiles are the unique unit pieces on their squares, circle C_i', True) 420
+   (1, 'generic', 'STEP every pair is +-(v,a)(P,C_i), P in {lines, U}', True) 420
+   (1, 'generic', 'STR rebuilt sequence = unique delta-graph string', True) 420
+   (1, 'generic', 'c0 > 4 pair equal to a c0 = 4 base pair of the hierarchy', False) 2652
+   (1, 'generic', 'delta = v(U,C_i)', 'C_i above C0', (1, -1)) 210
+   (1, 'generic', 'delta = v(U,C_i)', 'C_i below C0', (1, 1)) 210
+   (1, 'generic', 'pairs created at a quadruple with c0 = 4') 4024
+   (1, 'generic', 'pairs created at a quadruple with c0 > 4') 2652
+   (1, 'generic', 'strings with a pair created at c0 > 4', True) 420
+   (1, 'pairs total') 6676
+first uncovered example per class/kind (C0, C_i, pair index, origin circle):
+   (1, 'generic') ((28, (49, 76)), (1, (1, 2)), 'pair', 4, 'created at', (9, (17, 24)))
+violations: 0
+RESULT PASS
+
+real	0m16.121s
+user	0m15.997s
+sys	0m0.092s
