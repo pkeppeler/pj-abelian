@@ -4,6 +4,48 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:02Z (L24 1336bde, merged): the Lemma 10.3 repair reduces to two local statements and a count
+
+L24 milestone 1 (`lines/L24/LAP.md`); unrefereed.
+- **Theorem W: Lap g_C = 1 on the web, for every circle [proved, given one cited input].**
+  - The proof is by induction on c. Key step: left-lattice-adjacent compatible pieces have the same global extension
+    (Lemma 10.1 cocycle), so a covering chain gives Lap g(x) = Lap g_{C'}(x - t) = 1.
+  - Input (M) is the Moreover clause of Annals Lemma 9.8. The paper justifies it in one sentence that does not cover
+    the neighbours of x. In chain form it is [cert] at every web point of every generic circle with c <= 400.
+  - L23 has been asked to line-check (M) next.
+- **Lemma 10.2-GA, the corrected pair form [cert c <= 300]:** L/R/S-adjacent pieces agree at every neighbour across
+  an edge whose two squares they cover (197,488 edges, 0 failures). This implies R10's "Lemma 10.2*".
+  - Where a square is uncovered, the difference is 0 or a +-1 dipole, and the pair does not say which.
+  - So no pair-level rule can give the k = 3 value. That is the structural reason the published proof fails.
+- **K2: Lap = 1 at k = 2 non-centre points.**
+  - Covering-chain existence is [cert] to 600; the deduction from it is [proved].
+  - No chain exists at k = 3, k = 4 or centre points, as it must not.
+  - A general proof is open: it is the interior analogue of (M).
+- **MT0: g_C <= G_S on T_C, for each of the six subtiles [cert c <= 1500, 22,348 subtiles].** It implies R2 (Lap <= 1,
+  what (a1) needs). It has no proof, and it is false one level deeper (c = 28) and one step outside T_C.
+- **The reduction [proved], the main result.**
+  - Full Lemma 10.3 for every circle follows from: W; K2; a one-sided bound Lap >= 0 (or <= 0) at the four k = 3
+    points of each generic tile, and at the centre when c4 = 0; and a topological count (*).
+  - (*) says: T_1^+ n T_1^- has c4 squares, there are exactly four k = 3 points and no k = 4 point, and the centre has
+    k = 2 iff c4 = 0. It is [cert] for all 3076 generic circles to 1500.
+  - Proof idea: by Lemma 10.1 the Laplacian sums to 1 over a period. By Pick's theorem, the Descartes relation and
+    inclusion-exclusion, the predicted pattern also sums to 1. So the 4-5 unknown values sum to 0, and a one-sided
+    bound forces each to be 0.
+- **In parallel, L21 (d02dee8, `lines/L21/R2_upper.md`) reduced R2 to a domination property (D) [proved reduction].**
+  - (D): at each point not interior to a piece, some piece S through x has g_C <= its extension at x's four
+    neighbours. A min of functions with Lap <= 1 has Lap <= 1 where attained.
+  - Its value: it covers web points too, and it uses neither Lemma 10.2 nor 10.3.
+  - (D) is [cert] to 300 (36,820 points; it fails only at 4 web points of c = 4, the base case). Its tile-level form
+    is L24's MT0, found independently.
+  - Unproved, like MT0. Since (*) is needed for R3, and R3 is what (a2) needs, L21 is now moved to proving (*).
+- **What is left for Lemma 10.3, hence for both halves of the main theorem beyond c = 1500:**
+  - (i) K2 chain existence (L24);
+  - (ii) the one-sided k = 3 bound (L24);
+  - (iii) the count (*) (L21, re-scoped from R2 to this tile-topology task);
+  - (iv) input (M) (L23 line-check).
+  - Everything holds in every case computed.
+- **My reruns from a clean copy:** counts.py 1500, pairs.py 300 and minform.py 600 all IDENTICAL to the committed logs (timing stripped).
+
 ## 2026-12-13 16:51Z (L15 0ebddd1, imported; line closed): the exact grid inside patches follows from laws; the contact points do not
 
 L15's final report (`lines/L15/NOTES.md`, FINAL SUMMARY first) covers 19 verified widths from 3001 to 16800, including
