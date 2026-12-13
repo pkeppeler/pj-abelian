@@ -138,3 +138,38 @@ The new item (1), the slope relation along unit strings including the 1-i step, 
 I checked the J-intertwining J(v21 - i v32) = Jv21 + iJv32 by hand: J(iz) = i·conj(iz) = i·(-i)·conj(z) = conj(z),
 and iJz = i·i·conj(z) = -conj(z). So J(-iz) = -conj(z) = iJz. PASS. (I did not rerun `annals_unitstep.py`;
 L23 reports a [cert] of 33,380 steps to 1500.)
+
+## 9. Scope ruling: mirror-order circles (L23 M32, a7f2d16; REPORT 11.7 "Matcher, third pass")
+
+Finding (L23): 54/108 non-unit generic circles (c <= 300) have transposed parent order. No reflection maps their Def. 9.3
+decomposition to an Annals-order one. One relabelling σ works: slots 2 ↔ 3, R index t → (1,0,3,2), no ± swap. Under
+σ, P4 holds on all mirror circles [cert 2520/2520 to 600], and P3 transfers as a graph isomorphism.
+
+**Ruling.**
+- Lemma 6.1-EDGE is an abstract statement (no orientation, no labels). Its proof (11.8-11.9) is unaffected, and it
+  applies to mirror circles as soon as its hypotheses are established there.
+- T6 (11.10) and its inputs P1, P2, P4 (and the definition of G from the figure) are proved **only for Annals-order
+  circles**. Annals' "WLOG c1 >= c2 >= c3 by the symmetries" (l.1520) is not available: the symmetry that would swap
+  the orders is conjugation, which reverses "clockwise", and L23 shows no reflection maps the decompositions. So the
+  mirror half is **[cert] only** until the following is proved.
+- **What must be proved (finite, symbolic, the same kind as P1/P2):**
+  1. A symbolic engine in the **mirror normalisation**: C1 the youngest, with the other parenthood among C2, C3
+     reversed relative to Annals (C2 ∈ par(C3), C3 ∈ par(C1)), flips set accordingly, and v(C4, C1) = -(sum of C1's
+     other two parent vectors). This is exactly what I did for Ford's line-slot-2 case in referee_14 sec. 10, where
+     the 36/36 patterns were identities in their own normalisation.
+  2. **P1 under σ:** each σ-image of the 18 R-triangles is an exact T4/T5 instance for the mirror Q1, Q2, as an
+     identity in (v21, v32).
+  3. **P2 under σ:**
+     - the inverse-step offsets of the Q/S pieces in mirror order;
+     - S4^+ = Q4^- as an identity;
+     - the 6 C2/C3 triples as T4 instances.
+     VAL on mirror circles is not run yet and should be, as corroboration.
+  4. **G for mirror circles is σ(figure):** this follows from 2-3, since the edges and faces of G are exactly the
+     touching pairs and triples those identities produce. P3 is then the already-checked graph isomorphism.
+  5. **P4's face sources under σ** then follow from 2-3. Uniqueness of ρ is a consequence of touching triples.
+  6. **The L+ / overlap faces** and **Claim 7.9** (still subject to sec. 0's ordering FIX) re-read in mirror labels.
+     They are label-free arguments, so they need only the σ-relabelled piece names.
+- σ itself needs no separate proof as a "map"; items 2-5 *are* its proof. It is a combinatorial relabelling, verified
+  as identities, not a geometric symmetry.
+- **Status to record:** T6 [proved, given the inputs and the 7.9 FIX] on Annals-order circles; [cert] on mirror
+  circles (σ, 2520/2520 to 600), pending items 1-6.
