@@ -59,3 +59,34 @@ k = 3 points, so the sum gives L_a + L_b = 0 only.
   deduction]. The interior chain existence (K2) is not proved.
 - R2: [proved] from MT0; MT0 [cert] only.
 - R3/R4: reduced to a one-sided bound at four junction points per tile [proved reduction]; bound [cert] only.
+
+## 2026-12-13, session 1 (continued): reduction to one pair lemma
+
+### Idea 6: pairs bound the junctions
+`k3pair.py` [cert]: at every junction (k = 3) and every c4 = 0 centre there is an L/R/S pair (pieces of depth <= 3)
+covering N̄(x) with x on p1's boundary and at most one neighbour outside T(p1) across an uncovered edge. With the
+pair lemma F (GA + |D| <= 1) this gives Lap >= 0 there, which with the counting (sec. 6.1) gives Lemma 10.3. Depth 2
+suffices at junctions; the centres need depth 3. At k = 2 points pairs give equality at most but not all points (first
+miss C0 = (33, 49+36i)); chains cover all of them.
+=> Lemma 10.3 for every circle [proved] from: F (analytic, [cert]) + (M), K2-chains, (J), (*) (combinatorial, [cert]).
+
+### Idea 7: S-adjacent seams as single string chains — false
+`tsseam.py 200`: the boundary-string chain of the parent-circle subtile covers the whole S-adjacent seam in 288 of
+912 cases. Sub-seams of the larger subtile bring in chains of other circles.
+
+### Idea 8: R-pairs as staircases — false but bounded
+`rstair.py 500`: for right-lattice pairs D = -(w·x)/c + p with p Λ-periodic [proved: a_{0i} - A w = -w/c], but
+osc(p) is about 2.0-2.15 (c < 500), so D is not a staircase in w·x. Not a proof route.
+
+### Idea 9: S-adjacent tile inside A's own tiling — false
+`sadjpiece.py 150`: g - G_A = -1 at some vertices of T(R) for every adjacent subtile pair.
+
+### Idea 10: ghost inheritance SG — true, closes half of F's induction
+`sginherit.py 300` [cert]: at x ∈ ∂T, a subtile owning T's squares at x has the same ghost as T at the outside
+neighbours (generic tiles, 15,072 checks; also when a seam ends at x). Decomposing the far tile h0 and using SG
+proves F on one side. The other side (S-pair, seam of h0's decomposition ending at x ∈ ∂h0, y inside h0) is
+the remaining gap: Lemma 9.6 does not let us decompose h (the parent-circle tile).
+
+### Runs (generic circles; FD are Annals sec. 4)
+thick 600: all 21,672 k = 2 points have chains, no junction/centre does. thickweb 400: all 33,904 web points.
+pairs depth 3, c <= 200: no failure. Larger runs: runall.sh / runall2.sh (thick, thickweb to 1500; k3pair to 600).

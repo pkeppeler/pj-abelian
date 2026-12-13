@@ -219,7 +219,7 @@ L_a + L_b = 0 for the two classes. One more relation is needed; (K3±) is the si
 (Sec. 9 definitions), x ∈ T(p1) ∩ T(p2), y ∈ N(x), D = G_{p2} - G_{p1}. Then |D(y)| <= 1, and D(y) = 0 when both
 squares along the edge xy lie in T(p1) ∪ T(p2).
 [cert] `pairs.py 300` (pieces of depth <= 2 around T0; log `pairs_300.log`) and `pairs.py 200 3` (depth <= 3; log
-`pairs_d3_200.log`): no failure. For left-lattice pairs F is [proved] (D ≡ 0, Lemma 0).
+`pairs_d3_200.log`: 240,528 covered edges, 460,672 neighbours): no failure. For left-lattice pairs F is [proved] (D ≡ 0, Lemma 0).
 
 **(J) [cert].** For every generic C0, every junction x (k = 3) and, if c4 = 0, the centre: there is an L/R/S pair
 (p1, p2) of pieces of depth <= 3 with x ∈ ∂T(p1), N̄(x) ⊂ T(p1) ∪ T(p2), and at most one y ∈ N(x) \ T(p1) whose edge
@@ -252,6 +252,21 @@ and an edge xy whose two squares q1, q2 lie in T(h). We want G_{h0}(y) = g(y).
   decides the value. This "boundary junction" (a seam of one tile ending where an adjacent tile sits) is the only
   configuration where the induction stalls. Data: F holds there (pairs.py), so an extra statement about boundary
   junctions is needed, e.g. that h0's global extension agrees with a chain through h' or h'' near x.
+**A partial repair: ghost inheritance (SG) [cert].** For a generic tile T (canonical, global G_T = g_T), x ∈ ∂T,
+y ∈ N(x) \ T, and a subtile S of T containing x and owning at least one of T's squares at x: G_S(y) = G_T(y).
+`sginherit.py 300` (log `sginherit_300.log`): all 15,072 checks (one subtile owns T's squares at x: 13,920; a seam of
+T's decomposition ends at x: 1,152) give deviation 0. (At FD tiles the split case has deviation -1 for one of the
+two subtiles.) SG is a statement about ONE tile, not about pairs. It closes the induction for F on one side:
+- edge xy with both squares in T(h), y ∉ T(h0): decompose h0 instead of h. Let k0 be a subtile of h0 owning h0's
+  squares at x (one of them, if a seam of h0 ends at x). Then (h, k0) is again L- or S-adjacent (Lemma 9.6; for an
+  R-pair, R-adjacency is symmetric), the edge xy is covered by (h, k0), and induction gives G_{k0}(y) = g(y). SG
+  for the tile h0 gives G_{h0}(y) = G_{k0}(y). So G_{h0}(y) = g(y).
+- The other side stays open: an S-pair (h subtile-lattice adjacent to h0) with xy a seam of h0's decomposition ending
+  at x ∈ ∂T(h0), y ∈ T(h0) \ T(h). Lemma 9.6 lets us decompose only h0, so the sub-pairs (h, k0), (h, k0') leave xy
+  uncovered. SG for h would replace G_h by the ghost of a subtile k of h, but Lemma 9.6 says nothing about the pair
+  (k, k0).
+So a proof of F needs SG (a single-tile statement, [cert]) plus one more statement for this configuration.
+
 The same configuration blocks a proof of K2-existence by strings: along an S-adjacent seam S|S', the boundary-string
 chain of S' covers the whole seam in only 288 of 912 cases (`tsseam.py 200`); elsewhere chains of other circles take
 over at the sub-seams of S. So all the open inputs live at one kind of point: where the decomposition of one tile

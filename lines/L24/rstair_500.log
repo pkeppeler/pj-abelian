@@ -1,0 +1,14 @@
+   FD STAIR False 1956
+   compatible True 5700
+   gen STAIR False 3744
+   max osc, c in [0,100) 2.0246913580246915
+   max osc, c in [100,200) 2.094674556213018
+   max osc, c in [200,300) 2.131487889273356
+   max osc, c in [300,400) 2.14404432132964
+   max osc, c in [400,500) 2.1541950113378685
+not a staircase: ((4, (1, 4)), (1, 2), 1.25)
+not a staircase: ((4, (1, 4)), (-1, -2), 1.25)
+not a staircase: ((4, (1, 4)), (-2, 0), 1.0)
+not a staircase: ((4, (1, 4)), (2, 0), 1.0)
+not a staircase: ((4, (1, 4)), (1, -2), 1.25)
+K = 500 time 96.9s
