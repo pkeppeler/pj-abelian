@@ -448,6 +448,64 @@ T_1^± overlap might repair the conflicts, but that position is a distance, i.e.
 same structural obstruction as L22: the depth and position data along parabolic runs are unbounded. I stopped here
 (time box).
 
+### 8.4 SE = SE-inh + SE-cross, and what is left
+
+Fix a seam end (P, B, C, x, y, A) and follow A's tower at x: A = A^0 ⊃ A^1 ⊃ ..., where A^{m+1} is a subtile of A^m
+owning at least one of A^m's squares at x. All the A^m contain x, and none contains y (y ∉ T(A)). Write
+dev(A^m) := G_{A^m}(y) - g(y).
+
+- **SE-inh.** If A' is a subtile of A owning ALL of A's squares at x, then dev(A) = dev(A').
+- **SE-cross.** If A's squares at x lie in two subtiles A1, A2 of A (a "cross": a seam of A's decomposition ends at x,
+  meeting the seam B | C), then dev(A) = dev(A_j) + ε for j = 1, 2, with ε ∈ {0, 1}, and ε is given by a table
+  (below).
+
+**SE-inh is a special case of SG [proved].** SG (sec. 8) is a statement about one tile T, a point x ∈ ∂T, y ∈ N(x)
+\ T, and a subtile S of T owning T's squares at x: G_S(y) = G_T(y). Take T = A and S = A'. Then x ∈ ∂T(A), because
+B's and C's squares at x are not in A, and y ∉ T(A). Both G_A and G_{A'} are images, under the same affine transport,
+of g_{C_A} and of the global extension of the corresponding subtile of the canonical tile T_{C_A}. So SG for the
+circle C_A at the transported (x, y) is literally G_{A'}(y) = G_A(y), i.e. dev(A') = dev(A). Hence SE-inh is not a
+separate input. Conversely, SE-inh is the one-owner clause of SG restricted to points with a seam end next door. ∎
+
+**SE-cross at generic A is also a special case of SG [proved, same transport].** SG's second clause (a seam of T's
+decomposition ends at x ∈ ∂T; each of the two subtiles has T's ghost outside) gives ε = 0. [cert] `sestep.py`:
+every cross with A generic has ε = 0 (c <= 150: 616; c <= 300: 2,440). SG's split clause fails at FD tiles
+(`sginherit_300.log`: deviation -1 for one subtile), and that is exactly where ε = 1 occurs.
+
+**So SE reduces to SG on generic tiles plus SE-cross at FD pieces.** Along A's tower, the deviation is carried
+unchanged through every generic piece (by SG), and changes only at crosses of Ford/Diamond pieces, whose odometers are
+explicit (Annals sec. 4, Lemmas 4.1/4.5, with FD-ID).
+
+**SE-cross at FD pieces is a function of local data [cert].** `sestep.py K 3 --extra` keys each FD cross by:
+- Ford or Diamond;
+- the label of A_j in A, the ownership pattern of the four squares (A_j, the other subtile of A, B, C), the edge
+  direction;
+- whether A_j overlaps its sibling at x (it never does);
+- dev(A_j);
+- whether A_j and the sibling are unit pieces, the centre flag;
+- the relation of A to P (subtile of P, or outside), whether A and P share a square, whether P is a unit.
+Results:
+
+| range | crosses | keys | keys with two values of ε |
+|---|---|---|---|
+| c <= 150 | 7,936 | 160 | 0 |
+| c <= 300 | 30,752 | 192 | 0 |
+
+Logs `sestep_150_extra.log`, `sestep_300_extra.log`. Without the A-P relation flags there are 4 conflicting keys
+(Ford, A_j's sibling a unit piece), so those flags are needed. The T_1^± overlap entries that broke `setrans` never
+occur at crosses (0 cases).
+
+**Status.** The analytic core shrinks to:
+- SG on generic tiles (both clauses);
+- the FD cross table (an explicit-formula statement: Ford and Diamond odometers);
+- the bound |D| <= 1 at uncovered edges for L/R/S pairs.
+Not proved: SG, and the closure of the FD cross table (the key count rose 160 → 192 from c = 150 to 300, so it is not
+yet shown stable).
+
+**Tower depth (`towerdepth.py 1500`, log `towerdepth_1500.log`).** The maximal depth of the piece tower at a vertex
+of a generic tile grows: 8, 11, 14, 16, 18, 19 in the bands of 250 to c = 1500 (mean 3.95 → 6.42). This is the
+unbounded quantity behind setrans's growing keys. The reduction above sidesteps it: SG carries the deviation through
+any number of generic levels, so only the FD crosses need a table.
+
 ## 9. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
