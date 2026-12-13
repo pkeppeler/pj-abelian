@@ -1,0 +1,33 @@
+   ('Y generic', 'chain length', 2) 176
+   ('Y generic', 'chain length', 3) 96
+   ('Y generic', 'chain length', 4) 16
+   ('Y generic', 'chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', True) 288
+   ('Y generic', 'non-terminal step Q scope', 'Annals-orientation', 'no unit parent') 24
+   ('Y generic', 'non-terminal step Q scope', 'Annals-orientation', 'unit parent') 184
+   ('Y generic', 'non-terminal step Q scope', 'mirror', 'no unit parent') 24
+   ('Y generic', 'non-terminal step Q scope', 'mirror', 'unit parent') 184
+   ('Y generic', 'row type used', 'T4 odd s') 288
+   ('Y generic', 'row type used', 'T5') 288
+   ('Y generic', 'terminal', 'TERMINAL Diamond') 128
+   ('Y generic', 'terminal', 'TERMINAL Ford') 160
+   ('Y in {U,F,D} (control)', 'chain length', 1) 1328
+   ('Y in {U,F,D} (control)', 'chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', True) 1328
+   ('Y in {U,F,D} (control)', 'row type used', 'T4 odd s') 1328
+   ('Y in {U,F,D} (control)', 'terminal', 'TERMINAL Diamond') 64
+   ('Y in {U,F,D} (control)', 'terminal', 'TERMINAL Ford') 1264
+   ('start junctions (Ford slot-2/3 A, c4 > 0)', 'Y type', 'D') 64
+   ('start junctions (Ford slot-2/3 A, c4 > 0)', 'Y type', 'F') 528
+   ('start junctions (Ford slot-2/3 A, c4 > 0)', 'Y type', 'U') 736
+   ('start junctions (Ford slot-2/3 A, c4 > 0)', 'Y type', 'g') 288
+   ('orientation', 'generic', 'D') 32
+   ('orientation', 'generic', 'F') 264
+   ('orientation', 'generic', 'U') 368
+   ('orientation', 'generic', 'g') 144
+   ('orientation', 'mirror', 'D') 32
+   ('orientation', 'mirror', 'F') 264
+   ('orientation', 'mirror', 'U') 368
+   ('orientation', 'mirror', 'g') 144
+   distinct (circle, x) start points, Y type D 64
+   distinct (circle, x) start points, Y type F 528
+   distinct (circle, x) start points, Y type U 736
+   distinct (circle, x) start points, Y type g 288

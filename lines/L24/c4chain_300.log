@@ -1,0 +1,9 @@
+  ('Y type', 'F', 'feature', '2t-D', 'affine in k', True) 48
+  ('Y type', 'F', 'feature', 't - tA+', 'affine in k', True) 48
+  ('Y type', 'F', 'feature', 't - tA-', 'affine in k', True) 48
+  ('Y type', 'F', 'feature', 'u', 'affine in k', True) 48
+  ('Y type', 'U', 'feature', '2t-D', 'affine in k', True) 96
+  ('Y type', 'U', 'feature', 't - tA+', 'affine in k', True) 96
+  ('Y type', 'U', 'feature', 't - tA-', 'affine in k', True) 96
+  ('Y type', 'U', 'feature', 'u', 'affine in k', True) 96
+  ('chains with >= 3 members',) 24
