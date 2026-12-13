@@ -1920,3 +1920,51 @@ is right; the identification with U holds only after this recentring.
   - the other (R2) families (T5, odd-s T4, overlap-adjacent): Proposition A covers them modulo the 348 overlap rows,
     which are L23's;
   - (EF-4).
+
+### 2.47 H_Z is unnecessary: Lemma C with the σ-tilde complex [proved]
+
+The full-T1 placement was the only place Lemma C (sec. 2.46) needed H_Z. Choosing which of the two T1 pieces is
+tilded removes the hypothesis.
+
+**Two tilde complexes.**
+- K is Claim 7.7's complex: cells T~1+ = T1+ \ Q4^-, T1-, T2±, T3±, translated by L = L_Q.
+- K_σ = σ(K), where σ is the central symmetry about cent T_Q.
+  - By Lemma 9.5 [cited; used in L27 W2 10.1] σ maps T_Q to itself and T_i^+ to T_i^-.
+  - The overlap T1+ ∩ T1- = Q4^- (Def. 7.1's prescribed overlap; L23 11.7 P.periodic) is mapped to itself.
+  - So σ(T~1+) = T1- \ Q4^- = T~1-. With σ(c + λ) = σ(c) - λ and -L = L, K_σ has cells T1+, T~1-, T2±, T3±,
+    translated by L.
+  - σ is an isometry of the square grid, since T_Q is σ-invariant. So K_σ is again a tiling satisfying (F2), and
+    T_Q is a union of its cells at λ = 0.
+
+**Lemma C' [proved, given 6.1-EDGE at level Q, (F2), annals_r2_sym, and Lemma 9.5].** This is Lemma C (sec. 2.46),
+with H_Z dropped.
+- In W's frame, Z = T_j^σ' + μ is a full piece with μ ∈ L (annals_r2_sym, all s and both signs).
+- If (j, σ') ≠ (1, +), use K. Z is then a cell of K: T1- and T2±, T3± are never tilded in K.
+- If (j, σ') = (1, +), use K_σ. There T1+ is a full cell, so Z is a cell of K_σ.
+- In both cases, W = T_Q is a union of cells and Z is a single cell. The count argument of Lemma C then goes through
+  verbatim:
+  - exactly three cells meet x, one per member;
+  - x = ρ(f) + λ for a face f of the dual triangulation of that complex;
+  - the W-cell and the Z-cell are nested in W and Z. ∎
+- In the K_σ case the face is a face of σ(G(Q)). Its ρ is σ of a P4 vertex of Q, and its cells are σ-images of
+  Q's cells. The two-square member's cell is still a Def. 9.3 piece of W or Z, or a tilde subset of one. So U, the
+  hierarchy piece owning both squares, is unaffected.
+
+**Consequence.** Even-s T4 is closed for JC's consumers:
+- U is the hierarchy piece of the two-square member, with x a vertex of a face of Q's triangulation (or of its
+  σ-image) in U's frame.
+- The proof is Lemma C' with the Y-centred recentring (sec. 2.46), given 6.1-EDGE at level Q, (F2), annals_r2_sym and
+  Lemma 9.5.
+- The data corroborate it: `r2_bridge.py` JC successor, 3,400/3,400 at 600 and 14,200/14,200 at 1500. The former
+  H_Z rows (H_Z held on all of them) are now only corroboration.
+- **Caveat for the referee.** In the K_σ-case rows, Lemma C' places x at a face vertex of σ(G(Q)), not necessarily of
+  G(Q). JC's next step uses the face only through:
+  - U (frame data, unaffected);
+  - (R1) at U, whose base (R1-base) is stated on actual junction positions Ω (sec. 2.35), not on K's labels.
+
+  So I believe the σ-reading suffices. The referee should check this point. The data show x is also a K-face vertex
+  on every such row (H_Z held 3,400/3,400 and 14,200/14,200), so annals_succ's K-labelled match exists there too.
+
+**Remaining (R2) item for JC: (EF-4) only (L23).** Per the orchestrator:
+- the 348 overlap rows were a classifier bug (L23 M51);
+- T5 and odd-s T4 are proved (Prop. A local form + Lemma B, M53).

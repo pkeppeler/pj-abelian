@@ -14,10 +14,15 @@ r2_bridge.py: K = 600 (even-s T4 rows, Q generic, <= 1 unit parent)
   ('HIER successor', 'r2_rot: 3 cel', 'two-square source X', 'hierarchy triple is NOT a T4/T5 instance') 102
   ('HIER successor', 'r2_rot: 3 cel', 'two-square source Y', 'hierarchy triple is NOT a T4/T5 instance') 102
   ('HIER successor', 'r2_rot: 3 cel', 'two-square source Z', 'hierarchy triple is NOT a T4/T5 instance') 104
-  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z hold') 2030
-  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z hold') 1062
-  ('H_Z', 'r2_rot: 3 cel', 'frame X', 'H_Z hold') 206
-  ('H_Z', 'r2_rot: 3 cel', 'frame Y', 'H_Z hold') 102
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T1+ placement)') 208
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T1+ placement, squares at x in the tilde part)') 206
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T2+ placement)') 664
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T3+ placement)') 952
+  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T1+ placement, squares at x in the tilde part)') 102
+  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T2+ placement)') 624
+  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T3+ placement)') 336
+  ('H_Z', 'r2_rot: 3 cel', 'frame X', 'H_Z holds (Z = T1+ placement, squares at x in the tilde part)') 206
+  ('H_Z', 'r2_rot: 3 cel', 'frame Y', 'H_Z holds (Z = T1+ placement, squares at x in the tilde part)') 102
   ('JC SUCCESSOR', 'two-square source X', 'X-centred (canonical): U = its two-square member, the source or a Def. 9.3 piece of it') 1164
   ('JC SUCCESSOR', 'two-square source Y', 'Y-centred: unique; U = its Y-member, a Def. 9.3 piece of Y, owns both squares: True') 1164
   ('JC SUCCESSOR', 'two-square source Z', 'X-centred (canonical): U = its two-square member, the source or a Def. 9.3 piece of it') 1072
