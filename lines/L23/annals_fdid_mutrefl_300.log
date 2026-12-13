@@ -5,8 +5,8 @@ A  mutant w' = c(2+2i) + w: difference depends on w: yes (mutant caught)
 D  R18 rho data transport (eps = +1) = (R = eps i, H_rho): PASS
 D  R18 rho data transport (eps = -1) = (R = eps i, H_rho): PASS
 D  H_rho(w) = (1+i) conj w is the matrix [[1,1],[1,-1]]: PASS
-# (info) base frame, candidate R = reflection (-x,y) rejected by: values, labels 11
-# (info) rho image, candidate R = reflection (y,x) rejected by: values, labels 11
+# (info) base frame, candidate R = reflection (-x,y) rejected by: values, pieces, labels 11
+# (info) rho image, candidate R = reflection (y,x) rejected by: values, pieces, labels 11
 # Diamond, base frame (C* = C): PREDICTED TRANSPORT FAILS (!) 10
 # Diamond, rho image (C* = rho C): PREDICTED TRANSPORT FAILS (!) 10
 # Ford, base frame (C* = C): PREDICTED TRANSPORT FAILS (!) 95
