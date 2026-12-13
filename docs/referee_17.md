@@ -594,3 +594,124 @@ and VAL ties them to real data [cert]. The symbolic link is REPORT 9.6 (`annals_
   - Still to do: T6 at Ford (the double decomposition, same method).
 - **Diamond:** still to do (AFF in k).
 - **c0 = 4 roots:** enumeration.
+
+## 11. FIX set 91046ce; Diamond table (M43, 841b470/cb08eb2, REPORT 11.15); Ford T6 (M41, 7e1faab)
+
+### 11.1 FIX set 91046ce (with de32297): **PASS**
+
+- The rotation-pair constraint in `annals_79.sym` (`ROTPAIR`, only the ordered pair is accepted). Rerun from a clean
+  archive: IDENTICAL to `annals_79_rot_600.log`, 12 hits unchanged.
+- The sec. 8.3 induction statement is written. "Modulo (R)" is gone; the status is "modulo the Ford/Diamond base".
+- The 196/732 base dependency is counted by script (98 circles per orientation at c <= 600).
+- l.840 and l.847 are cited.
+- USES row 15: "Ford/Diamond base: NOT in Annals; [cert]; tables in progress". Right.
+- 11.13 reduces LAYOUT to 9.6/9.7 plus frame equivariance, as recommended in sec. 10.3.
+
+### 11.2 Diamond table (REPORT 11.15): **PASS WITH FIX (Lemma S's write-up)**
+
+Rerun: `annals_diamondbase.py 1500` IDENTICAL (18 s). Mutants: `r17_diamond_stretch_mut.py`.
+
+**Lemma S: the statement is true; the written proof of (c)/(d) has a wrong step.**
+- *Squares are fine.* In the slab Σ = {c+1, ..., c'-1}, every object's squares form a product: the U-interval times a
+  fixed W-set, with parity. Moreover, column c's squares belong exactly to the objects spanning Σ. (An object with
+  U1 = c would have U1 + 1 = c+1 ∈ Σ, which is excluded.)
+- *Footprints are not a product on all of Σ.* An object B with U0 = c' contributes footprint vertices in column c'-1
+  (from its squares in column c'). So the written claim "a common vertex inside Σ belongs to a U-invariant common
+  set" is false at column c'-1.
+- *A correct argument* (it needs exactly gap >= 4):
+  - The stretch keeps columns <= a = c+2, shifts columns > a by +2, and inserts two columns that copy the
+    square-pattern of columns a-1 and a.
+  - Old columns a-1, a, a+1 (= c+1 .. c+3 <= c'-1) all have product square patterns. So every vertex, edge and square
+    of the new configuration has a 3x3 neighbourhood with the same object memberships as some old one: the map is a
+    local isomorphism.
+  - The inserted vertex columns copy columns c+1 and c+2. An isolated common vertex cannot lie there:
+    - membership at column c+1 implies membership at column c+3;
+    - membership at column c+2 implies membership at column c (both translates' squares lie in the product region).
+  - So "exactly one common vertex" and "vertex-disjoint" are preserved. The pinned vertices at column c'-1 move by
+    translation with their neighbourhoods. Disc and touching-path are preserved by the PL homeomorphism, as written.
+- FIX: replace the "U-invariant common set" sentence by this local-isomorphism argument. Note that columns c'-1
+  (objects starting at c') and c (objects ending at c-1, whose vertices sit at c) are the non-product ones.
+- *The mechanical check has little power to confirm the threshold* (`r17_diamond_stretch_mut.py`):
+  - inserting ONE column (parity-breaking) gives 28 differences: caught;
+  - stretching at gaps >= 3, or >= 2 at the boundary, gives 0 differences on this data.
+
+  So the 53 configurations corroborate the lemma but cannot distinguish a valid threshold from an invalid one. The
+  proof has to carry it, and with the fix above it does.
+
+**Gap >= 4 vs. |ak + b| >= 6: consistent.**
+- For k >= K0, every same-axis difference has fixed sign and |·| >= 6. So every consecutive gap is either constant
+  (a = 0) or growing (a > 0) and >= 6 >= 4.
+- Going from k' to k = k' + 2 inserts 2a columns per growing gap, i.e. a stretches of 2, each at a gap >= 4.
+- The leftmost form shifts by a0 (k - k'), which is even, so the translation preserves parity. 6 is more than needed;
+  4 would do.
+
+**K0 = 7 is derived from ALL same-axis pairs.** `itertools.combinations(sorted(crit[ax]), 2)` over the 62 + 56 (chain
+x) and 56 + 62 (chain y) critical forms, U0 and U1+1 (W likewise). Pairs with a = 0 are constant gaps. The table runs
+k = 2..K0+1 = 8, covering both parities. Verified in the code.
+
+**Parity sublattice:**
+- (U, W) = (x+y+1, x-y) for square centres and (x+y, x-y) for vertices. Squares have U - W odd. Edge-neighbours
+  differ by (±1, ±1), and square vertices are the centre ± (1,0), ± (0,1). Checked.
+- Stretches by 2 and translations by (2,0) or (1,1) preserve U - W parity. An L1-ball of squares about a vertex is a
+  discrete rectangle. Checked.
+
+**Inputs and their referee status:**
+- 10.12 AFF/SHAPE: PASSed by R14 (referee_14 sec. 10; restated in referee_15 sec. 5.2).
+- 9.7 (diamond identification): **never refereed**. R14 cited it as the SHAPE input, and referee_15 and referee_13
+  use it as an input. My sec. 10.3 is a rerun plus a partial read, not a referee pass. The Diamond table is "[proved]
+  given 9.7", and 9.7 needs a pass.
+
+**By hand:**
+- \|T0\| = 2k(k+1);
+- T2 (the L1-ball about a vertex is 90° symmetric);
+- T74: \|T0\| = det Λ = 2k(k+1). Translates by a(0,2k) + b(k+1,k): \|b\| >= 2 gives an x-shift >= 2k+2 > 2k; \|b\| <= 1
+  and \|a\| >= 2 give a y-shift >= 3k > 2k. So only \|a\|, \|b\| <= 1 can meet T0, inside the [-3,3]² window.
+
+### 11.3 Ford T6 (M41) and the vertex-sense negative: **PASS WITH FIX (frame coverage)**
+
+`r17_ford_t6_real.py 1500`, log `r17_ford_t6_real_1500.log`. The real tiles, in the real frame, with R tiles built
+from the real v_0i = i v_i0 in slot labels, on every Ford circle with q2 >= 2 to 1500.
+
+- **The two frame classes are the two orientations.** The 376 orientation-preserving circles have the line in slot 3.
+  The 376 reversing circles have the line in slot 2 (the Ford analogue of the mirror class).
+  - T6's first clause (EDGE/square sense) holds literally in the preserving class, and only **φ-transported** in the
+    reversing class: 376/376 each.
+  - Each reading fails in the other class, as at generic mirror circles (G3).
+  - In the reversing class the literal T6 hypothesis does not even apply: slot 2 is the line, c2 = 0.
+- **Coverage gap in M41 (the same as sec. 10.2 (e)).** The cell check runs in canonical and σ labels. σ is
+  orientation-preserving, so both checked readings are preserving frames. The reversing half needs the φ-transported
+  check, with conjugated R positions (lin(i v) = -i lin(v)).
+  - It holds on all real data (above).
+  - FIX: add it to `annals_fordbase.py`, together with the T4/T5 conjugated checks of sec. 10.2 (e).
+- **The vertex-sense negative: CONFIRMED on real data.** In the correct labels, the non-adjacent vertex contacts are
+  exactly T1+/R22, T1-/R20, T2+/R13 and T2-/R11, each a single common vertex, 376/376 in each class.
+  - Annals' T6 (l.1478) uses "intersects" in the footprint sense (l.1083). Its hypothesis c1 >= c2 > 1 holds at Ford
+    circles with q2 >= 2 in the normalised labels. So **T6 as printed is false at every such Ford circle**. Annals'
+    proof avoids this only because it sets Ford aside (l.1520), and sec. 4 does not prove it.
+  - Record as an erratum to Lemma 7.3's statement: "T6, first clause, holds at Ford circles only in the EDGE sense".
+- **(a) Consumers of T6 at Ford tiles.** A grep of USES.md, L23 REPORT, L21 JC.md and L24 *.md for T6/e.tgooddecomp:
+  - USES row 8 and L24 LAP l.211 ("only overlap is T1+ ∩ T1-"): square sense.
+  - REPORT 10.13, 9.6 completeness at Ford: the *edge-contact* pair list equals the figure list minus line pairs.
+    Corner contacts are handled separately and are irrelevant for otileR [proved, 10.10]. So EDGE sense.
+  - REPORT 11.12 / P1 / P2 / (R): at Ford Q1/Q2 they use T1-T5, not T6.
+  - L21 JC.md (l.960, l.1214, l.1302): the generic triangulation/induction, where 6.1 is applied at generic C0 only.
+    The (R2) matcher marks Ford/Diamond successors as terminal and records R-partners, with no T6.
+
+  No use of the vertex sense at Ford found. L23's claim holds within this audit. Not audited line by line: L25's
+  CHAINS/(DF) documents and the 9.10/10.3 texts outside these files.
+- **(b) Double decomposition:**
+  - One formula for both cases. At r = 2, Q4+ = [2q2, q) x ... and Q4- = [q2, 2q2)² are adjacent and do not overlap.
+    For q1 > 2q2 they overlap in [2q2, q1) x [q2, q1-q2), which is nonempty, matching 5.2.
+  - The breakpoint 2 is *derived*: the x-forms 2q2 and q1 coincide at r = 2. The breakpoint set is unchanged at
+    {3/2, 2, 3, 4, 5} with the 16 y-forms.
+  - VAL 9,024/9,024. The pieces involve no i, so the reflection frames are covered by VAL's role-labelled matching.
+- **(c) |F| = q²:** by hand (F = [0,q)²), as in sec. 10.2. 11.14 still lists it inside a cell check. FIX the wording.
+
+### 11.4 Status
+
+- The Ford/Diamond base is **[proved]**, given LAYOUT (i), 9.7, and these FIXes:
+  - Ford: add the reflection-frame checks (T4m, T5m, T6 φ-transported). They hold on all 11 cells or on all real
+    data, so this is coverage, not truth.
+  - Diamond: rewrite Lemma S's (c)/(d) step as in 11.2.
+- **Open:** LAYOUT (i) (rotation/shift equivariance written out; conjugation is sec. 2), and a referee pass on 9.7.
+- Erratum to record: T6 (vertex sense) is false at Ford circles with q2 >= 2.
