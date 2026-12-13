@@ -483,7 +483,9 @@ decomposition ends at x ∈ ∂T; each of the two subtiles has T's ghost outside
 every cross with A generic has ε = 0 (c <= 150: 616; c <= 300: 2,440). SG's split clause fails at FD tiles
 (`sginherit_300.log`: deviation -1 for one subtile), and that is exactly where ε = 1 occurs.
 
-**So SE reduces to SG on generic tiles plus SE-cross at FD pieces.** Along A's tower, the deviation is carried
+**So SE reduces to SG on generic tiles plus SE-cross at FD pieces** (and SG's one-owner clause at FD tiles; R13-5:
+one exit [proved, SG1], Ford corners [proved, R13 sec. 2.2], Diamond corners [proved given FD-ID; key-list
+completeness machine-proved], sec. 8.5). Along A's tower, the deviation is carried
 unchanged through every generic piece (by SG), and changes only at crosses of Ford/Diamond pieces, whose odometers are
 explicit (Annals sec. 4, Lemmas 4.1/4.5, with FD-ID).
 
@@ -523,12 +525,16 @@ any number of generic levels, so only the FD crosses need a table.
 **Intrinsic form.** At a cross, ε = dev(A) - dev(A_j) = G_A(y) - G_{A_j}(y); the g terms cancel. So ε depends only on
 A's tile, its subtile A_j, x and y, and it is the split-clause quantity of SG for the tile of A:
 
-**Theorem FD-SG [proved, in the sec. 4 normalisation; transferred to g_C by FD-ID].** Let T be the tile of a Ford or
+**Theorem FD-SG [proved, in the sec. 4 normalisation; transferred to g_C by FD-ID plus the sec. 5 symmetry reduction
+(rotation, shift, equivariance [cited]) and the invariance of ε under those maps (R13-1); [cert] `fdtable.py 400` covers
+all orientations].** Let T be the tile of a Ford or
 Diamond circle, x ∈ ∂T a point where T's squares at x lie in exactly two subtiles S1, S2, and y the neighbour of x
 outside T. Then G_T(y) - G_{S1}(y) = G_T(y) - G_{S2}(y) = ε, with
 - Ford circle C_pq, T = [0,q]^2, subtiles E1..E4 of Lemma 4.1: the seam ends are (q1, 0) [E1|E3], (0, q1) [E1|E4],
   (q2, q) [E4|E2] and (q, q2) [E3|E2]; ε = 1 at E1|E3 and E4|E2, and ε = 0 at E1|E4 and E3|E2;
-- Diamond circle C_k, T = T_k: the seam ends are the tips (±k, k), each between the two unit pieces there; ε = 0.
+- Diamond circle C_k, k >= 2 (k = 1 is Ford q = 2; R13-2), T = T_k: the only two-subtile seam ends **with an outside
+  neighbour** are the tips (±k, k), each between the two unit pieces there; ε = 0. (The four inner corners where the
+  diamonds D_{k-1} meet the unit pieces are two-subtile splits with no exit; R13-3.)
 In the sec. 9 labels this reads: ε = 1 exactly at Ford seam ends between two subtiles of the same sign, and ε = 0 at
 opposite-sign Ford seam ends and at Diamond tips (`fdtable.py 400`, log `fdtable_400.log`, on the sec. 9-10
 construction: 40 keys, no conflict, every key present by c = 12).
@@ -540,7 +546,7 @@ Lemma 4.1 (outer layers g = ⌈p x1 x2 / q⌉ and the three translation rules), 
   t >= q2; both give the same expression after p q1 = p1 q - 1, p q2 = p2 q + 1);
 - U(t) := g(t, q+1) = pt + ⌈pt/q⌉;
 - R(t) := g(q+1, t) = pt + ⌈(pt + 1)/q⌉ (rule (q, q1) for t >= q1, rule (-q, q2) for t <= q1).
-The four formulas also hold for q = 1 (g_{p,1} = x1(x1-1)/2 + p x1 x2). The global extensions of the E_i are
+The four formulas also hold for q = 1 and 0 <= t <= 1 (g_{p,1} = x1(x1-1)/2 + p x1 x2). The global extensions of the E_i are
 the Lemma 4.1 placements of the parents' odometers. So:
 - (q1, 0), y = (q1, -1): g(y) = B(q1) = -⌊p1 - 1/q⌋ = 1 - p1. G_{E1}(y) = B_{p1q1}(q1) = -p1. G_{E3}(y) =
   B_{p2q2}(0) - p1 = -p1. So ε = 1 for both.
@@ -559,15 +565,164 @@ all 27,397 reduced p/q with 2 <= q <= 300, both subtiles at all four ends, exact
 squares with lower-left corners (k-1, k), (k-1, k-1), (-k, k), (-k, k-1) (as in L23's annals_diamond_krule2). The
 two-subtile seam ends on ∂T_k are the tips x = (k, k) and (-k, k), each between two unit pieces. Take x = (k, k),
 y = (k+1, k). The unit pieces' global extensions are integer quadratics with Hessian A_U, where A_U = [[1, b], [b, 0]]
-for both unit parents (1, 1, 0) and (1, 1, 2), so (A_U)_11 = 1. Both pieces contain (k-1, k) and (k, k). So for each,
+for both unit parents (1, 1, 0) and (1, 1, 2), so (A_U)_11 = 1. **This orientation of the unit parents is a
+load-bearing input** (R13-4; now proved, see the unit-parent lemma below): with (A_U)_11 ≠ 1 the computation gives ε = 1 - (A_U)_11 ≠ 0. Both pieces contain (k-1, k) and (k, k). So for each,
 G_U(y) = 2 g(k, k) - g(k-1, k) + 1 = k(k-1) - (k-1)(k-2)/2 + 1, using g = |x1|(|x1|-1)/2 - ⌊(x1 - x2)^2/4⌋ on T_k.
 And g(y) = g(0) + k(k+1)/2 = k(k+1)/2 (rule (k+1, k) from 0 ∈ T_k). So ε = k(k+1)/2 - (k-1)(k+2)/2 - 1 = 0. The tip
 (-k, k) is the same computation with the rule (-k-1, k): g(-k-1, k) = -k(k+1)/2 and G_U(y) = 2g(-k, k) - g(-k+1, k) + 1
 = -k(k+1)/2. So ε = 0. That the tips are the only two-subtile seam ends on ∂T_k for every k is read off the piece
 list above. [cert] `fdtable.py 400`. ∎
 
-**Consequence for SE.** Along A's tower at x, the deviation dev changes only at Ford crosses of same-sign type, by
-+1 (Theorem FD-SG plus SG on generic tiles). The A-P flags that `sestep --extra` needed were proxies for which
+**Transfer to the sec. 9-10 construction (R13-1).** Theorem FD-SG and the Diamond-corner statement below are computed
+in the sec. 4 normalisation. They are statements about the sec. 9-10 objects (g_C, T_0, the Def. 9.3 subtiles and their
+global extensions G_S). The transfer has three steps.
+
+1. *Orbit [cited].* Every Ford or Diamond circle C of the sec. 9-10 construction is σ(C°), where C° is a base
+   circle (the Ford circle C_pq of Lemma 4.1, or the Diamond circle C_k of Lemma 4.5) and σ is a word in sec. 5.3
+   symmetries. **Which symmetries are used (R14 sec. 11 (b)):**
+   - *Diamond: only ρ: z ↦ -z and the shifts z ↦ z + 2c, z ↦ z + 2ci.* Conjugation is not needed. The two Diamond
+     chains are related by ρ plus a shift. Example, c = 12: -(17 + 12i) + 24 + 24i = 7 + 12i, i.e. ρ then the shift
+     by 2c(1 + i). The equivariance of Def. 9.3 under ρ is L23 REPORT 10.4: T_{ρC} = i T_C, and h_{ρC} = h_C ∘ R^{-1}
+     with R the 90-degree rotation. Its sketch is [proved], with one item listed there as not written: the forest of
+     B_{-1} is the image of B_0's with the same base data up to sign. The shifts add the harmonic h_w.
+   - *Ford: also only ρ and the shifts.*
+     - Annals sec. 4.1 parametrises the Ford circles tangent to the line Re z = 0 as C_pq = (q^2, 1 + 2pqi) (curvature
+       coordinates (q^2, 1, 2pq)), for EVERY reduced fraction p/q.
+     - C_{p+q, q} = C_pq + 2c i (c = q^2), so the vertical shift reduces these to 0 <= p < q. That range is p = 0,
+       q = 1, or 0 < p < q with q >= 2, which is the range of FD-SG's Ford proof and `fordse.py`.
+     - Ford circles tangent to the other line Re z = 2 are ρ followed by the shift z ↦ z + 2c of a circle tangent to
+       Re z = 0. This is the point reflection about 1, which maps one line to the other.
+     - So conjugation is not used anywhere in the transfer; for Ford the vertical shift is the case Annals writes out
+       (sec. 5.3, h_w).
+     - The Ford shape lemma is in any case orientation-free (L21 P1, F1/F2).
+
+   Annals uses this reduction when it "extends the results of sec. 4 to the orbit" (sec. 5.3) and again when it
+   "rotates the parents and possibly conjugates" at the start of the sec. 9 induction. It is asserted there, not
+   proved. [cert] L23 (every Ford/Diamond patch matches Lemma 4.1/4.6 up to symmetry, 725/725) and L21 P1 (Diamond
+   circles in non-Annals orientations: [cited] + [cert] to 1500).
+2. *Equivariance [cited] and FD-ID [cited, implicit; cert].*
+   - Each generator σ comes with a symmetry R_σ of the square grid. R_σ is linear, maps Z^2 to Z^2 and unit squares
+     to unit squares.
+   - It also comes with one integer quadratic h_σ, the same for every circle:
+     - shifts: h_σ = h_w of sec. 5.3, since A_{σC} - A_C = [[a, b], [b, -a]] does not depend on c;
+     - ρ: h_σ = 0, with R_σ the 90-degree rotation (L23 10.4).
+   - With these, σ carries the construction of C onto that of σC:
+     - T(σC) = R_σ T(C) + s;
+     - the subtiles of σC are the images of the subtiles of C, with parents σ(C_i);
+     - g_{σC}(R_σ x + s) = g_C(x) + h_σ(R_σ x + s) + (affine).
+
+   FD-ID is the case σ = id: the sec. 9-10 tile odometer of a base circle, with its Def. 9.3 subtiles, is the sec. 4
+   function on [0,q]^2 or T_k with the pieces E_i or D_lo, D_hi, U, up to translation and affine terms.
+   - Status: [cited, implicit] (Props. 5.4/5.5, Lemma 9.2, the uniqueness sentence after Lemma 9.5).
+   - [cert] L23 annals_odo WEB to c <= 1500, and `fdtable.py 400` run on the sec. 9-10 construction itself, all
+     orientations.
+3. *ε and dev are invariant [proved].* Let Φ be one of the maps in step 2, with grid symmetry R, quadratic h and
+   affine terms. Take a piece S of the tile T, and write S' = R S + s for its image.
+   - G_S is a transport of g_{C_S} that agrees with g on S. Applying Φ, Φ(G_S) is a transport of g_{σC_S}: a
+     translate of a quadratic differs from it by an affine function, so h(· - t) - h = (affine).
+   - Φ(G_S) agrees with g_{σC} on S', up to the one affine function ℓ that Φ adds to g_C.
+   - The global extension G_{S'} is the unique transport of g_{σC_S} that agrees with g_{σC} on S'. Two transports
+     of the same function differ by an affine function. That function vanishes on S', which contains a unit square
+     (three non-collinear points), so it is 0. Hence G_{S'} = Φ(G_S) - ℓ, and in particular G_{T'} = Φ(G_T) - ℓ.
+   - So G_{S'}(R y + s) - g_{σC}(R y + s) = G_S(y) - g_C(y), and the same holds for G_{T'} - G_{S'}. The quadratic h and
+     the affine ℓ cancel in each difference.
+   - R maps squares to squares and preserves adjacency and incidence. So it maps boundary points to boundary points,
+     corners to corners, one-owner points to one-owner points, two-subtile seam ends to two-subtile seam ends, and
+     exits to exits.
+   - The sec. 9 labels transfer too. T_i^- is the 180-degree rotation of T_i^+ about the tile centre (Def. 9.3
+     places them at cent ± (v - iv)/2 with slopes σ ± (a + ia)/2). That rotation commutes with R up to the centre,
+     so "same-sign" and "opposite-sign" seam ends are preserved. A cyclic relabelling of the parents only renames
+     the E_i.
+
+Therefore every ε and dev value computed in the sec. 4 normalisation holds at the corresponding point of every circle
+in the orbit. FD-SG and the Diamond-corner statement are [proved] given steps 1-2 ([cited] + [cert]).
+
+**Unit-parent lemma (used by FD-SG at the tips, R13-4, and by the corners below) [proved].**
+In the sec. 4 normalisation the four unit pieces of T_k are the squares with lower-left corners (k-1, k), (k-1, k-1),
+(-k, k) and (-k, k-1).
+- The mixed second difference of g_k on these squares is 1, 0, 0, 1, for every k >= 2. On each square the four
+  vertices have fixed signs of x1 and fixed values of x1 - x2, so the closed form is a polynomial in k there.
+  [machine-proved: `diamondz3.py`, P7, z3 over the integers, all k >= 2].
+- A unit piece's global extension is a transport of its parent's odometer: (1 + zr)(x1^2 - x1)/2 - zr(x2^2 - x2)/2
+  + zi x1 x2, with z = 0 for (1, 1) and z = i for (1, 1 + 2i). Its mixed second difference is β = zi, and it agrees
+  with g_k on the square.
+- So the parent is forced: (1, 1 + 2i) (β = 1) owns (k-1, k) and (-k, k-1), and (1, 1) (β = 0) owns the other two.
+- Both parents have (A_U)_11 = 1 + zr = 1. This is the input FD-SG's tip computation uses, so it is no longer a
+  separate assumption, given the orientation of the parent pair (1, 1), (1, 1 + 2i) in Lemma 4.5 (the sec. 4
+  definition of the Diamond family).
+
+**SG's one-owner clause at Diamond corners [proved for all k >= 2, given steps 1-2; machine-checked, no range
+check].**
+Setting:
+- C_k is a Diamond circle, k >= 2, with tile T_k.
+- x is a corner of T_k: exactly one square of T_k at x, so two exits.
+- S is the piece owning that square.
+
+Claim: G_S(y) = g_k(y) at both exits y.
+
+Proof. Work in the sec. 4 normalisation. The computations are in `diamondsg.py` (values) and `diamondz3.py`
+(z3 proofs in linear integer arithmetic, for all k).
+- *Pieces.* The pieces of T_k are D_lo = T_{k-1}, D_hi = T_{k-1} + (0, 2) and the four unit squares.
+  - The pieces cover T_k exactly. D_lo ∩ D_hi = T_{k-2} + (0, 2), the twin tile (T_1^+ ∩ T_1^-), and there are no
+    other overlaps [machine-proved for k >= 3: P1a-c].
+  - Every corner square has exactly one owner [machine-proved for k >= 3: P3].
+  - k = 2 is one finite computation, done exactly by `diamondsg.py`.
+- *Global extensions.*
+  - G_{D_lo} = g_{k-1}, because the closed form of Lemma 4.5 does not depend on k.
+  - G_{D_hi}(x) = g_{k-1}(x - (0, 2)) + x1 - x2 + 1, because ⌊(d + 2)^2/4⌋ = ⌊d^2/4⌋ + d + 1 for d = x1 - x2.
+  - The units are as in the unit-parent lemma, with affine part fitted on the square.
+- *Evaluating g off the tile.* At points outside T_k, g_k is evaluated by ONE Lemma 4.5 translation rule from a point
+  z of the tile, and likewise f_S off T_{k-1} + t_S [machine-proved: P2, P2'].
+- *Keys.* Each check gets a key:
+  - the owner;
+  - the signs of x1 and x2 - k, and r = |x1| + |x2 - k| - k;
+  - end flags: |x1| - k and |x2 - k| - k, recorded only when within 3 of k;
+  - the exit direction;
+  - x1 mod 2 and k mod 2;
+  - for both evaluations: the rule index, the sign of z1, and the parity of z1 - z2.
+- *Each key is a polynomial identity: degree bookkeeping (R14 sec. 11 (a)).* Write dev = G_S(y) - g_k(y), where
+  G_S(y) = f_S(y - t_S) + al_S·y + b_S. Each term, as a function of (x1, k) on one key:
+  1. *Positions.* x2 = k ± (r + k - |x1|) with the signs fixed, so x, y and every evaluation point z are affine in
+     (x1, k): degree 1.
+  2. *Closed form.* At z, |z1|(|z1|-1)/2 - ⌊(z1 - z2)^2/4⌋ has a fixed sign of z1 and a fixed parity of z1 - z2. It
+     is therefore (|z1|^2 - |z1|)/2 - ((z1 - z2)^2 - par)/4: degree 2.
+  3. *Rule term.* g(z + v) = g(z) + a(k)·z + b(k), with a(k) of degree 1 and b(k) of degree 2, so a(k)·z + b(k) has
+     degree 2. This covers both g_k(y) and f_S(y - t_S) (rules of T_{k-1}).
+  4. *Owner's fitted affine part (al_S, b_S).*
+     - Diamond owners: al_S, b_S are the constants (0, 0, 0) for D_lo and (1, -1, 1) for D_hi (the identities
+       above), so al_S·y + b_S has degree 1.
+     - Unit owners: the fit points are the vertices of the unit square, affine in k (lower-left corners (k-1, k),
+       (k-1, k-1), (-k, k), (-k, k-1)), with fixed sign of x1 and fixed x1 - x2. So al_S = differences of
+       g_k - f_U at those points has degree 2 in k, and b_S = (value) - al_S·p0 has degree 3. Then al_S·y has degree 3.
+  5. Total: dev has degree <= 2 on diamond-owned keys and <= 3 on unit-owned keys. A polynomial of degree d in
+     (x1, k) is a polynomial of degree d in (m, n) on the parity sublattice x1 = 2m + e1, k = 2n + e2. On a 1-D key
+     (x1 = αk + β) it is a polynomial of degree <= d in n alone.
+  This bookkeeping is the one place the degree bounds are stated; the vanishing step uses exactly these.
+- *Vanishing.*
+  - 2-D keys: all 32 are diamond-owned, and dev = 0 on a 3x3 grid of (m, n) (`diamondsg.py`, exact). So dev ≡ 0.
+  - 1-D keys: x1 = αk + β at every occurrence, for all k [machine-proved: P6], and dev = 0 at >= 4 values of n
+    (degree <= 3 suffices for unit owners; diamond-owned 1-D keys need only 3). So dev ≡ 0.
+  - Early keys (120, seen only at k <= 7): they occur at no k >= 8 [machine-proved: P5], and every occurrence was
+    computed exactly.
+- *Completeness of the key list [machine-proved: P4].* For every k >= 2, every (corner, exit) pair, and every owner,
+  the key is one of the 280 keys found in the data to k = 40. z3 returns unsat for "some corner of some T_k has a key
+  outside the list", 24 owner/exit queries (`diamondz3.py 40`, log `diamondz3_40.log`: 292 obligations, all unsat).
+- *Non-vacuity* (`diamondz3_mut.py 40`, log `diamondz3_mut_40.log`):
+  - z3 realises every non-early key at some k >= 41, beyond the data, so the encoding reproduces `diamondsg.py`'s
+    keys;
+  - it realises every early key at some k <= 7;
+  - a wrong β (0 at (k-1, k)) is refuted.
+- *Data* (`diamondsg.py 80` and `300`): 25,912 and 361,192 checks, all dev = 0. These are corroboration, not part of
+  the proof.
+∎
+
+The Diamond unit corners (±k, k ± 1) are among these checks: they are 1-D keys owned by a unit piece.
+
+R13's independent check (analysis/referee_13/r13_fdsg.py, item (d)) tabulates the same one-owner corners from the
+same Lemma 4.5 inputs.
+
+**Consequence for SE.** Along A's tower at x, the deviation dev changes only at Ford crosses of same-sign type: going
+UP the tower (from A_j to A) it increases by 1 (Theorem FD-SG plus SG on generic tiles). The A-P flags that `sestep --extra` needed were proxies for which
 seam end of A the point sits at, as the orchestrator suspected. The intrinsic key (seam-end type) has no
 conflicts and closes at c = 12.
 **What is left of SE (correction: SG alone is not enough).** Follow A's tower at x to its bottom, a unit piece U_A.
@@ -579,7 +734,11 @@ So SE-i needs, besides SG, a **unit-level base statement**: dev(U_A) + #(same-si
 dev(U_A) = G_{U_A}(y) - g(y) compares an explicit integer quadratic with g one step away. Descending B and C the same
 way turns g(y) into another unit quadratic, so this is a statement about pairs of unit pieces at x and their affine
 data. It is not proved; it is the next target.
-FD-SG is proved for all q and k, given FD-ID.
+FD-SG is proved for all q and k, given FD-ID and the sec. 5 symmetry reduction (R13-1).
+**Hypotheses also needed (R13-5): SG's one-owner clause at FD tiles.** Its one-exit case is [proved] (L26 SG1, from
+W); Ford corners (two exits) are [proved] (R13 sec. 2.2); Diamond corners are [proved] for all k >= 2 given FD-ID
+and the transfer above, key-list completeness machine-proved (`diamondsg.py`, `diamondz3.py`, this section; also
+`sginherit.py`, FD one-owner rows, deviation 0).
 
 **|D| <= 1 at uncovered edges is no longer needed.** Its only use was the corollary of (J) in sec. 6.2, which gives (LB)
 at junctions. SE-i gives (LB) there directly: at a k = 3 point, A = the two-square subtile and B, C the one-square
@@ -715,7 +874,8 @@ Not proved.
 sec. 8.7: some piece P strictly below A on A's tower at x (x, x - e ∈ T(P), y ∉ T(P)) lies in one chain with a piece Q
 containing x and y, i.e. G_P = G_Q (same circle, identical global extension; e.g. via Lemma 0).
 `junit_tc.py 300` (log `junit_tc_300.log`): all 1,152 junction (x, y) and all 52 centre (x, y). c <= 600:
-`junit_tc_600.log` (run in progress). (JC) is purely about tiles and adjacency (no odometer values), like K2.
+`junit_tc_600.log`: all 3,360 junction (x, y) and all 108 centre (x, y), 0 failures (dev(U) = 0, N = 1, dev(A) = 1 at
+all 13,440 junction and 432 centre configurations; split identity at all 13,872). (JC) is purely about tiles and adjacency (no odometer values), like K2.
 
 **Theorem [proved, from (A1) = SG at generic tiles, FD-SG, (JC)].** At every junction and c4 = 0 centre,
 dev(A) ∈ {0, 1}; hence (LB) holds there.
@@ -761,6 +921,38 @@ Proved at stage C:
    Lemma 10.3(C) ⇐ [SG(C' < C), (M), K2, (JC), Mass, W(C)];  SG(C) ⇐ [Lemma 10.3(C), (a)(C), (b)(C)].
    It is well founded: stage C uses SG only below C.
 
+### 8.9 (O3): every junction of a generic tile is a 2-1-1 split
+
+**Statement (O3).** For generic C, no junction (k = 3 point of int T_C) has a square lying in two subtiles, i.e. in
+Q = T_1^+ ∩ T_1^-. Hence the squares at a junction lie in three subtiles with multiplicities 2, 1, 1. That gives the
+one-exit subtile A of sec. 8.8 and JC's k = 3 configuration.
+
+**Proof [proved, given the cited vertex form of Annals Claim 7.9 c.isolatetwin and L21's refereed P1].**
+- c4 = 0: there is no overlap (Q = ∅), so there is nothing to prove.
+- c4 >= 1. A junction x with a square of Q at x lies in W ∩ foot(Q), so x is a vertex of J = ∂Q. Points of int Q are
+  interior to T_1^+ and T_1^-, and no other subtile overlaps Q, so k = 0 there.
+- By L21's Lemma P1-core, Step 3 (refereed by referee 9; also used in the refereed Mass Lemma), a vertex of J whose two
+  J-edges carry the same label is interior to T_1^+ or T_1^-, so not in W. So x is one of the two change vertices,
+  where one J-edge e is a +-edge and the other e' a −-edge.
+- The squares of Q at x form an arc, and the rest form the complementary arc from o_e ∈ A to o_{e'} ∈ B (property (E)).
+  - Q cannot own 3 squares at x: the single remaining square would be o_e = o_{e'} ∈ A ∩ B = ∅.
+  - If Q owns 2 squares, the other two are o_e, o_{e'} ∈ A ∪ B.
+  - If Q owns exactly one square q, the complementary arc is o_e, m, o_{e'} with m diagonal to q. m shares the vertex
+    x with q, so by the vertex form of Claim 7.9 (c.isolatetwin: a square outside T_1^+ ∪ T_1^- meets no vertex of
+    foot(Q); its exception |T_3^-| = |T_2^+| = 1 is vacuous for generic circles, referee 9 F4) [cited], m ∈ T_1^+ ∪ T_1^-.
+  - In every case all four squares at x lie in T_1^+ ∪ T_1^-, so the only subtile boundaries through x are ∂T_1^±:
+    k(x) = 2, not 3. Contradiction.
+- So no junction carries a square of Q. Each junction's four squares are then singly owned by three pinch-free
+  subtiles, each owning one arc, so the multiplicities are 2, 1, 1. ∎
+
+The cited input is the same one the refereed Mass Lemma's step 4(i) uses for foot(Q) ⊂ int T_0, so this adds no
+new citation.
+
+**[cert]** `o3check.py 1500` (log `o3check_1500.log`), all 3,076 generic circles with c <= 1500 (2,808 with overlap):
+- O3: 0 junctions with an overlap square; all 12,304 junctions have pattern (2, 1, 1);
+- every change vertex has k = 2: 3,544 with one Q-square, 2,072 with two;
+- O3b: at all 3,544 one-square change vertices, the diagonal square lies in T_1^+ ∪ T_1^-;
+- O3c: the vertex-form isolated twin holds globally, 0 failures.
 
 ## 9. What fails (smallest counterexamples)
 

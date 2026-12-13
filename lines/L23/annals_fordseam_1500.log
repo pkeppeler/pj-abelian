@@ -1,0 +1,80 @@
+   LATTICE 896
+   LAYOUT and LATTICE matched (some symmetry) 896
+   LEFT owner checked 7168
+   RIGHT owner as predicted 7168
+   SEAM (4 ends, owners as predicted) 896
+   class q2=1 (unit) 144
+   class q2=>1 752
+   symmetry 0 flip False 224
+   symmetry 1 flip False 224
+   symmetry 4 flip False 224
+   symmetry 5 flip False 224
+REL table (case, end, corner, outside piece, opposite inside piece, relation to F, relation to opposite): count
+    ('LEFT tiling', 'q2=1, 2q2<q1', 'E1 (q2,0)', 'SE', 'T1-', 'opp T2-', 'to F: -', 'to opp: none') 140
+    ('LEFT tiling', 'q2=1, 2q2<q1', 'E1 (q2,0)', 'SW', 'T1-', 'opp T1+', 'to F: -', 'to opp: none') 140
+    ('LEFT tiling', 'q2=1, 2q2<q1', 'E2 (0,q2)', 'NW', 'T1+', 'opp T2-', 'to F: -', 'to opp: none') 140
+    ('LEFT tiling', 'q2=1, 2q2<q1', 'E2 (0,q2)', 'SW', 'T1+', 'opp T1-', 'to F: -', 'to opp: none') 140
+    ('LEFT tiling', 'q2=1, 2q2<q1', 'E3 (q1,q)', 'NE', 'T1+', 'opp T1-', 'to F: -', 'to opp: none') 140
+    ('LEFT tiling', 'q2=1, 2q2<q1', 'E3 (q1,q)', 'NW', 'T1+', 'opp T2+', 'to F: -', 'to opp: none') 140
+    ('LEFT tiling', 'q2=1, 2q2<q1', 'E4 (q,q1)', 'NE', 'T1-', 'opp T1+', 'to F: -', 'to opp: none') 140
+    ('LEFT tiling', 'q2=1, 2q2<q1', 'E4 (q,q1)', 'SE', 'T1-', 'opp T2+', 'to F: -', 'to opp: none') 140
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E1 (q2,0)', 'SE', 'T2+', 'opp T2-', 'to F: -', 'to opp: L*,L*^-1') 2
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E1 (q2,0)', 'SE', 'T2+', 'opp T2-', 'to F: -', 'to opp: L,L*,L*^-1,L^-1') 2
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E1 (q2,0)', 'SW', 'T1-', 'opp T1+', 'to F: -', 'to opp: none') 4
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E2 (0,q2)', 'NW', 'T1+', 'opp T2-', 'to F: -', 'to opp: none') 4
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E2 (0,q2)', 'SW', 'T1+', 'opp T1-', 'to F: -', 'to opp: none') 4
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E3 (q1,q)', 'NE', 'T1+', 'opp T1-', 'to F: -', 'to opp: none') 4
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E3 (q1,q)', 'NW', 'T2-', 'opp T2+', 'to F: -', 'to opp: L*,L*^-1') 2
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E3 (q1,q)', 'NW', 'T2-', 'opp T2+', 'to F: -', 'to opp: L,L*,L*^-1,L^-1') 2
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E4 (q,q1)', 'NE', 'T1-', 'opp T1+', 'to F: -', 'to opp: none') 4
+    ('LEFT tiling', 'q2=1, 2q2>=q1', 'E4 (q,q1)', 'SE', 'T1-', 'opp T2+', 'to F: -', 'to opp: none') 4
+    ('LEFT tiling', 'q2>1, 2q2<q1', 'E1 (q2,0)', 'SE', 'T1-', 'opp T2-', 'to F: -', 'to opp: none') 456
+    ('LEFT tiling', 'q2>1, 2q2<q1', 'E1 (q2,0)', 'SW', 'T1-', 'opp T1+', 'to F: -', 'to opp: none') 456
+    ('LEFT tiling', 'q2>1, 2q2<q1', 'E2 (0,q2)', 'NW', 'T1+', 'opp T2-', 'to F: -', 'to opp: none') 456
+    ('LEFT tiling', 'q2>1, 2q2<q1', 'E2 (0,q2)', 'SW', 'T1+', 'opp T1-', 'to F: -', 'to opp: none') 456
+    ('LEFT tiling', 'q2>1, 2q2<q1', 'E3 (q1,q)', 'NE', 'T1+', 'opp T1-', 'to F: -', 'to opp: none') 456
+    ('LEFT tiling', 'q2>1, 2q2<q1', 'E3 (q1,q)', 'NW', 'T1+', 'opp T2+', 'to F: -', 'to opp: none') 456
+    ('LEFT tiling', 'q2>1, 2q2<q1', 'E4 (q,q1)', 'NE', 'T1-', 'opp T1+', 'to F: -', 'to opp: none') 456
+    ('LEFT tiling', 'q2>1, 2q2<q1', 'E4 (q,q1)', 'SE', 'T1-', 'opp T2+', 'to F: -', 'to opp: none') 456
+    ('LEFT tiling', 'q2>1, 2q2>=q1', 'E1 (q2,0)', 'SE', 'T2+', 'opp T2-', 'to F: -', 'to opp: L,L*,L*^-1,L^-1') 296
+    ('LEFT tiling', 'q2>1, 2q2>=q1', 'E1 (q2,0)', 'SW', 'T2+', 'opp T1+', 'to F: -', 'to opp: none') 296
+    ('LEFT tiling', 'q2>1, 2q2>=q1', 'E2 (0,q2)', 'NW', 'T1+', 'opp T2-', 'to F: -', 'to opp: none') 296
+    ('LEFT tiling', 'q2>1, 2q2>=q1', 'E2 (0,q2)', 'SW', 'T1+', 'opp T1-', 'to F: -', 'to opp: none') 296
+    ('LEFT tiling', 'q2>1, 2q2>=q1', 'E3 (q1,q)', 'NE', 'T2-', 'opp T1-', 'to F: -', 'to opp: none') 296
+    ('LEFT tiling', 'q2>1, 2q2>=q1', 'E3 (q1,q)', 'NW', 'T2-', 'opp T2+', 'to F: -', 'to opp: L,L*,L*^-1,L^-1') 296
+    ('LEFT tiling', 'q2>1, 2q2>=q1', 'E4 (q,q1)', 'NE', 'T1-', 'opp T1+', 'to F: -', 'to opp: none') 296
+    ('LEFT tiling', 'q2>1, 2q2>=q1', 'E4 (q,q1)', 'SE', 'T1-', 'opp T2+', 'to F: -', 'to opp: none') 296
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2<q1', 'E1 (q2,0)', 'SE', 'T1-', 'opp T2-', 'to F: S,S^-1', 'to opp: S,S^-1') 140
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2<q1', 'E1 (q2,0)', 'SW', 'T1-', 'opp T1+', 'to F: S,S^-1', 'to opp: L,L*,L*^-1,L^-1') 140
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2<q1', 'E2 (0,q2)', 'NW', 'T1+', 'opp T2-', 'to F: S,S^-1', 'to opp: none') 140
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2<q1', 'E2 (0,q2)', 'SW', 'T2+', 'opp T1-', 'to F: S,S^-1', 'to opp: none') 140
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2<q1', 'E3 (q1,q)', 'NE', 'T1+', 'opp T1-', 'to F: S,S^-1', 'to opp: L,L*,L*^-1,L^-1') 140
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2<q1', 'E3 (q1,q)', 'NW', 'T1+', 'opp T2+', 'to F: S,S^-1', 'to opp: S,S^-1') 140
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2<q1', 'E4 (q,q1)', 'NE', 'T2-', 'opp T1+', 'to F: S,S^-1', 'to opp: none') 140
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2<q1', 'E4 (q,q1)', 'SE', 'T1-', 'opp T2+', 'to F: S,S^-1', 'to opp: none') 140
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2>=q1', 'E1 (q2,0)', 'SE', 'T1-', 'opp T2-', 'to F: S,S^-1', 'to opp: S,S^-1') 4
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2>=q1', 'E1 (q2,0)', 'SW', 'T1-', 'opp T1+', 'to F: S,S^-1', 'to opp: L,L*,L*^-1,L^-1') 4
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2>=q1', 'E2 (0,q2)', 'NW', 'T1+', 'opp T2-', 'to F: S,S^-1', 'to opp: none') 4
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2>=q1', 'E2 (0,q2)', 'SW', 'T2+', 'opp T1-', 'to F: S,S^-1', 'to opp: none') 4
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2>=q1', 'E3 (q1,q)', 'NE', 'T1+', 'opp T1-', 'to F: S,S^-1', 'to opp: L,L*,L*^-1,L^-1') 4
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2>=q1', 'E3 (q1,q)', 'NW', 'T1+', 'opp T2+', 'to F: S,S^-1', 'to opp: S,S^-1') 4
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2>=q1', 'E4 (q,q1)', 'NE', 'T2-', 'opp T1+', 'to F: S,S^-1', 'to opp: none') 4
+    ('RIGHT tiling (S-partners)', 'q2=1, 2q2>=q1', 'E4 (q,q1)', 'SE', 'T1-', 'opp T2+', 'to F: S,S^-1', 'to opp: none') 4
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2<q1', 'E1 (q2,0)', 'SE', 'T1-', 'opp T2-', 'to F: S,S^-1', 'to opp: S,S^-1') 456
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2<q1', 'E1 (q2,0)', 'SW', 'T1-', 'opp T1+', 'to F: S,S^-1', 'to opp: L,L*,L*^-1,L^-1') 456
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2<q1', 'E2 (0,q2)', 'NW', 'T1+', 'opp T2-', 'to F: S,S^-1', 'to opp: none') 456
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2<q1', 'E2 (0,q2)', 'SW', 'T2+', 'opp T1-', 'to F: S,S^-1', 'to opp: none') 456
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2<q1', 'E3 (q1,q)', 'NE', 'T1+', 'opp T1-', 'to F: S,S^-1', 'to opp: L,L*,L*^-1,L^-1') 456
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2<q1', 'E3 (q1,q)', 'NW', 'T1+', 'opp T2+', 'to F: S,S^-1', 'to opp: S,S^-1') 456
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2<q1', 'E4 (q,q1)', 'NE', 'T2-', 'opp T1+', 'to F: S,S^-1', 'to opp: none') 456
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2<q1', 'E4 (q,q1)', 'SE', 'T1-', 'opp T2+', 'to F: S,S^-1', 'to opp: none') 456
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2>=q1', 'E1 (q2,0)', 'SE', 'T1-', 'opp T2-', 'to F: S,S^-1', 'to opp: S,S^-1') 296
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2>=q1', 'E1 (q2,0)', 'SW', 'T1-', 'opp T1+', 'to F: S,S^-1', 'to opp: L,L*,L*^-1,L^-1') 296
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2>=q1', 'E2 (0,q2)', 'NW', 'T1+', 'opp T2-', 'to F: S,S^-1', 'to opp: none') 296
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2>=q1', 'E2 (0,q2)', 'SW', 'T2+', 'opp T1-', 'to F: S,S^-1', 'to opp: none') 296
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2>=q1', 'E3 (q1,q)', 'NE', 'T1+', 'opp T1-', 'to F: S,S^-1', 'to opp: L,L*,L*^-1,L^-1') 296
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2>=q1', 'E3 (q1,q)', 'NW', 'T1+', 'opp T2+', 'to F: S,S^-1', 'to opp: S,S^-1') 296
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2>=q1', 'E4 (q,q1)', 'NE', 'T2-', 'opp T1+', 'to F: S,S^-1', 'to opp: none') 296
+    ('RIGHT tiling (S-partners)', 'q2>1, 2q2>=q1', 'E4 (q,q1)', 'SE', 'T1-', 'opp T2+', 'to F: S,S^-1', 'to opp: none') 296
+failures: 0 []
+RESULT PASS

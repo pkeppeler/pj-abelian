@@ -36,4 +36,634 @@ Findings.
 Caveat: the relation column describes the shallowest witness only (ties broken by depth of Q).
 Non-generic circles (a zero or two unit quad curvatures) are not covered.
 
-## 2. Structural reason [open; in progress]
+## 2. Structural reason
+
+Scripts: `jc_struct.py` (log `jc_struct_300.log`, PASS), plus the negative tests `jc_gcoh.py`, `jc_seam.py`,
+`jc_bse.py` (logs `jc_gcoh_150.log`, `jc_seam_200.log`, `jc_bse_150.log`; their FAIL is the finding).
+
+### 2.1 The witness is the split child [cert c <= 300]
+
+At a junction x let s_1, s_2 be A's two squares at x (both have corner x - e, since y = x + e is outside T(A)).
+Let A' be the deepest piece on A's tower at x that still owns both, and P_1 (owning s_1) and P_2 (owning s_2)
+its children through x. Then, at all 1152 junction pairs (x, y) to c <= 300:
+- both split children are witnesses, and every witness P is one of them (so the witness depth is unique: the
+  split level; depths 1..6 in sec. 1 are just where A' sits);
+- the partner Q_i of P_i owns s_i + e, the reflection of s_i across A's boundary edge. It is one L step
+  (Lemma 0) from P_i. Since B and C each own one of the two squares on the y side, Q_1 and Q_2 sit one under
+  B and one under C (2304/2304).
+
+At the centre (c4 = 0) exactly one of the two split children is a witness (104/104), and witnesses also occur
+one level deeper. The partner again owns s_i + e.
+
+### 2.2 Reduction [proved, given Lemma 0 of P3_chains.md]
+
+(JC) at a junction follows from
+
+**(E)** the Lemma 0 translate of P_i that owns s_i + e is a piece of the hierarchy (on the tower of s_i + e).
+
+Proof. Write Q_i for that piece. Lemma 0 gives Q_i and P_i identical global extensions. x and y are corners of
+s_i + e, so x, y lie in T(Q_i). x - e is a corner of s_i, so it lies in T(P_i). T(P_i) is contained in T(A)
+(owned squares are nested), so y lies outside T(P_i). P_i is strictly below A. []
+
+So the whole content of (JC) at junctions is the existence statement (E). Data: (E) holds at every split
+child at every junction to c <= 300.
+
+### 2.3 (E) is local to junctions: the general versions fail [cert, negative]
+
+- **Coherence by circle** (`jc_gcoh.py`, c <= 150). Two pieces of one circle whose feet touch are often
+  not in one chain: 33,184 of 53,152 touching pairs. This includes 2,456 overlapping pairs with c > 1. Every
+  L-step pair is in one chain (17,024/17,024), as Lemma 0 says. So "same circle and adjacent" proves nothing.
+  (E) needs the translate to be an L step **and** to be a piece.
+- **Seam crossing** (`jc_seam.py`, c <= 200). Of the 8,192 edges between two level-1 subtiles of T0, 1,800
+  have no chain pair at all between the towers of their two squares.
+- **Boundary seam ends at any level** (`jc_bse.py`, c <= 150). Take any piece A', a seam end of its children
+  on the boundary of A', and the analogue of (E) there. It fails at 15,568 of 25,664 such points, including
+  176 of 352 at T0's own seam ends with its neighbour tiles.
+
+So (E) is true only because of what is special at a k = 3 junction: three level-1 subtiles meet, A owns two
+squares, and B and C own one each. Any proof has to use that configuration, not a general adjacency principle.
+
+### 2.4 Descent shape [cert c <= 300]
+
+Take the lowest pair (ancestor of P_i, ancestor of Q_i) that is related (L/R/S, or the same piece):
+
+| first related pair | junction witnesses |
+|---|---|
+| (A', parent Q_i) R-adjacent (same circle) | 736 |
+| (A', parent Q_i) S-adjacent | 640 |
+| (higher ancestor of A', parent Q_i) S-adjacent | 200 |
+| only the common ancestor (T0), e.g. Q_i = B or C | 728 |
+
+So a clean "facing pieces stay R/S-adjacent down to the split, then turn into an L pair" descent covers 60%
+of cases (1376/2304). The rest enter from higher up, with Q_i often a level-1 subtile itself.
+
+This is the mechanism of K2's DG/DIAG (facing pieces across a seam; adjacency descends; ends in a chain).
+Relation to K2: no code is reused, but the mechanism is shared. A descent through R/S adjacency at Ford pieces is
+exactly where Annals Lemma 9.6 would enter. It is not used here, and must not be used.
+
+**Status.** (JC) at junctions is reduced to (E) [proved]. (E) is certified to c <= 300 and open.
+The general analogues of (E) are false, so a proof must be junction-specific.
+
+### 2.5 Relation to L27's (CC) and to the proposed stopping rule [cert]
+
+Scripts: `jc_ccshape.py` (log `jc_ccshape_300.log`, PASS) and `jc_bse_tri.py` (log `jc_bse_tri_150.log`,
+negative).
+
+**JC is CC seen from B, one level down.** At a junction, B (and likewise C) owns exactly one square at x, namely
+s_i + e. So x is a convex corner of B. The outside squares lie in A (two of them) and C (one). This is the
+triple-point corner of L27's CORNER.md, with B in the role of T and T0's actual hierarchy (A's pieces) in the
+role of B's world of Lemma 10.1 neighbour tiles. The roles match:
+- JC's Q corresponds to CC's R: it owns the corner square, and x and y lie in T(Q).
+- JC's P corresponds to CC's P: it lies across the corner and contains the exit x - e.
+
+In both, the chain is one left-lattice step.
+
+| check (c <= 300) | count |
+|---|---|
+| junction pairs with a witness of CC shape (Q strictly below B/C; circle a parent of B/C's circle, or a unit) | 1032 / 1152 |
+| junction pairs whose only witnesses have Q = B or C itself (R = T, which CC's statement excludes) | 120 / 1152 |
+| centre pairs with a CC-shape witness | 104 / 104 |
+
+Two differences from CC:
+- CC's depth is on the R side (under S). JC's depth is on the across side (P under A, down to 6 levels).
+- The 120 cases need R = T.
+
+**Stopping rule.** The descent along A's tower stops at the first piece that owns only one of A's two squares
+at x (sec. 2.1). Reading the orchestrator's "boundary-string tile of a parent circle facing B or C" with
+"parent" taken relative to A' (the split piece), it is exactly this rule. Every child's circle is a parent of
+its parent's circle, so the circle condition holds automatically. Reading "parent" relative to A's own circle
+does not work:
+- P's circle is a parent of A's circle in only 1800 of 2304 witnesses;
+- tower pieces above the split are often parent circles of A too.
+
+So the operative condition is the square split, not the circle.
+
+**A single adjacency lemma needs an anchor.** "A boundary piece and the piece across are left-lattice adjacent"
+is false as a statement about arbitrary boundary points (sec. 2.3). It stays false at triple points at the level of A'
+level: the split child has no chain partner at 4,816 of 7,520 such points (c <= 150). Both JC and CC hold at
+triple points of the **top** tile: T0's k = 3 point for JC, and the corner of T against its world for CC. Each
+descends along one side only.
+
+Candidate unified statement (UA) [open, cert only via JC and CC data]:
+- Setting: let x be a triple point of the top-level tiling (T0's level-1 subtiles, or T and its neighbour
+  tiles). Let U be the piece owning one square s0 at x, and V the piece owning the two squares on the side of
+  the exit.
+- Claim: the tower of V at x reaches, at its split level, a piece that is left-lattice adjacent to a piece of
+  U's tower owning s0.
+
+JC is (UA) with U = B or C and V = A. CC at triple-point corners is (UA) with U = T and V a neighbour tile. CC
+at arc corners (all three outside squares in one neighbour tile) is a different configuration.
+
+### 2.6 Bridge test: is Q_i the image of an A-world piece? No, and it cannot be [proved given dev(A) = 1; cert]
+
+This is the orchestrator's test of L27 CH.md sec. 4. Script `jc_world.py` (log `jc_world_300.log`, PASS).
+
+**Construction.** A's world is built by transporting A by its own lattice. The ghost neighbour is
+N = A + λ (λ = ±v_j(C_A)) owning s_i + e, together with N's hierarchy. Every A-world piece carries the restriction
+of G_A (Def. 9.3 / Lemma 9.4 [cited]).
+
+**Sanity check.** The real split child P_i is reproduced exactly as an A-world piece (same set, same extension):
+752/752 at c <= 150. Every junction has exactly one ghost N owning s_i + e.
+
+| c <= 300, split-child witnesses | count |
+|---|---|
+| Q_i equals an A-world piece (set and extension) | 0 / 2408 |
+| Q_i is in one chain with an A-world piece owning s_i + e | 0 / 2408 |
+| Q_i equals an A-world piece as a set only | 56 / 2408 |
+| (A-world piece owning s_i + e)(y) - G_{Q_i}(y) | always exactly 1 |
+| dev(A) = G_A(y) - g(y) | 1, all 2408 (centre included) |
+| G_{P_i}(y) - g(y) | 0, all 2408 |
+
+The 2408 rows are the 2304 junction witnesses plus 104 centre witnesses. The failure is the same in the local
+(1376) and non-local (928 + 104) descent classes. The 40% split is irrelevant here.
+
+**Why it must fail [proved, given dev(A) = 1, which is cert: L27 boundary_check 300 and this log].**
+- Any A-world piece W containing y has G_W(y) = G_A(y) = g(y) + 1. This is L27's identity lemma, BOUNDARY.md sec. 4.
+- Any C0-world piece Q containing y has G_Q(y) = g(y).
+- So no A-world piece containing y has the global extension of Q_i. In particular, no member of the A-world
+  Lemma S chain that reaches y does.
+- JC's chain {P_i, Q_i} is a genuinely C0-world chain. Its value at y is g(y), whereas the A-world chain has
+  g(y) + 1 there. P_i is an A-world piece, but G_{P_i}(y) = g(y) = G_A(y) - 1, so P_i is **not** in the A-world
+  chain through y. The tower from A down to P_i is exactly
+  where the ghost value at y drops by one.
+
+**Consequence.** (E) does not reduce to "Lemma S in A's world plus an identification of worlds". The worlds differ
+at y by exactly dev(A) = 1 (L27's D = δ_y, or affine in the 28 + 28 same-unit-circle cases; here the 56 same-set
+cases). Any world comparison has to carry that correction. That is (A2'), whose open content is D(y) <= 1, i.e.
+the same gap. Following the orchestrator's fallback, the route for (E) is the R/S descent at the split, without
+Lemma 9.6.
+
+### 2.7 The local step of the descent: a slot rule [cert c <= 300]
+
+Script `jc_descent.py` (log `jc_descent_300.log`). Write A' = parent of P_i, Q' = parent of Q_i, and look at the
+1376 local junction witnesses, where (A', Q') is R- or S-adjacent (sec. 2.4). Let T_j^s denote the subtile slot
+(Def. 7.1 index j, sign s) holding P_i in A', and likewise for Q_i in Q'.
+
+| (A', Q') | slots of (P_i, Q_i) | count |
+|---|---|---|
+| R-adjacent (same circle) | same j, **opposite sign** (T_j^s, T_j^-s): j = 1: 432, j = 2: 152, j = 3: 152 | 736 |
+| S-adjacent | different j, opposite sign | 548 |
+| S-adjacent | same j (2 or 3), opposite sign | 92 |
+
+**Rule [cert].** In every local case the two children sit in slots of opposite sign. In the R case they sit in
+the same slot index j. The child offset is never the parent offset (0/1376), so this is not "the same child
+translated". The parents' R step (by ±i v_k(C')) turns into the children's L step in C_j's lattice, with a sign
+flip of the slot.
+
+Candidate lemma (R→L) [open]:
+- Hypothesis: X and Y = X + (right-lattice step of C') are R-adjacent pieces of circle C'.
+- Conclusion: for the appropriate j (fixed by the direction k), X.T_j^s and Y.T_j^-s are left-lattice adjacent
+  pieces of C_j.
+
+This is a finite symbolic identity in the Def. 7.1 offsets. Its slope half should be L27's endpoint identity
+(E_L27) a_0i(C) = A_{C_i} v_0i(C) (Lemma 5.1, CH.md sec. 6), which converts an R pair of C into an L-type pair of
+C_i. An analogous (S→L) table is needed for the S case.
+
+These two cover 60% of junction witnesses. The other 40% are non-local (sec. 2.4): they need either iterating the
+rule through R/S chains of ancestors, or the case Q_i = B or C.
+
+### 2.8 (UA) at L27's (CC) triple-point corners [cert c <= 300]
+
+Script `cc_split.py` (log `cc_split_300.log`, PASS). It uses L27's builders read-only (`lines/L27/boundary_check.py`:
+`full_world`, `Gp`, via L24's `l24common`) and re-implements the lattice test of `corner_check.py`.
+
+**Setting.**
+- T is the canonical tile of a generic C, and x a convex corner of T (T owns s0) that is a triple point: N_a owns
+  two outside squares sa1, sa2, and N_b owns one.
+- Exits: y1 lies between sa1 and sa2 (the JC-type exit) and y2 lies between N_a's and N_b's squares.
+- A split child of N_a is a piece of N_a's hierarchy that owns exactly one of sa1, sa2 while its parent owns both.
+- A chain pair is (R, P): R on S's tower owning s0, P in T's world with y ∈ T(P), the two footprints sharing a
+  vertex, P = R + v with v in the lattice and slope A v.
+
+| exit y1, 1152 configurations | count |
+|---|---|
+| some split child of N_a is a chain partner | **1152 / 1152** |
+| exactly one split child is a partner, and it owns the square edge-adjacent to s0 | 1152 |
+| R for that pair lies strictly below S: depth 1..8 below S (1: 160, 2: 288, 3: 296, 4: 200, 5: 112, 6: 64, 7: 24, 8: 8) | 1152 |
+| the split partner is a unit piece | 1152 |
+| other partners also exist, owning both sa1, sa2 (c > 1: CH's (END) cross pair {U, V}) | 792 |
+| the split child is the only partner | 360 |
+| the shallowest-R pair (CC's choice) uses the split child | 360 |
+| R = T works (T and N_a are Lemma 10.1 neighbours) | 1152 (trivial) |
+
+At y2 the partners lie in N_b (all 1152), and in 208 cases also in N_a, at depths 1..7. y2 is not a (UA)
+configuration.
+
+**Answers to the orchestrator.**
+1. *Is CC's across-piece always the split child?*
+   - Not CC's chosen one: that is the split child in only 360/1152.
+   - But a split-child partner always exists, with R strictly below S. So (UA) holds at every triple-point
+     y1 exit to c = 300.
+   - In 792 configurations CH's c > 1 cross pair {U, V} (V owning both of N_a's squares) is a second,
+     different chain.
+   - In JC such "owns both" partners never occur (every JC witness is a split child, sec. 2.1). That is
+     consistent with sec. 2.6: in C0's world a piece of A owning both of A's squares at x is not in the chain
+     through y.
+2. **(UA), common statement** [cert for JC to 300 and for CC triple-point y1 exits to 300; open as a theorem]:
+
+   > Let x be a triple point of a top-level configuration: U owns one square s0 at x, V owns two squares at x, and
+   > the third piece owns the fourth. Let z be the exit between V's two squares, and P the split child of V's
+   > tower at x owning the square edge-adjacent to s0. Then some piece R on U's tower owning s0 is left-lattice
+   > adjacent to P (one Lemma 0 step).
+
+   - JC: U = B (or C), V = A, top level = T0's level-1 subtiles.
+   - CC triple points: U = T, V = N_a, top level = T and its Lemma 10.1 neighbours.
+3. *CH coverage.* (UA) covers exactly CH.md 2.3's case "T owns 1 square s0, N_a owns 2, N_b owns 1", at exit y1:
+   - When (T, N_a) has c > 1, CH already has the (END) pair. (UA) gives a second, unit chain.
+   - In the 360 configurations where the split child is the only partner, (UA)'s pair is a unit pair. This is the
+     count of CH's "(T, N_a) with c = 1" exits, which CH covers by (U'), one of its two open inputs. I matched
+     counts, not the sets. If the sets agree, proving (UA) discharges (U') at that exit.
+   - (UA) says nothing about y2, the case "T owns 2", or two-tile points (CH 2.1, 2.2).
+4. *The 120 JC pairs whose only witness is Q = B/C.* (UA) as stated covers them, because U's tower includes U
+   itself.
+   - In CC the analogous clause R = T is trivial and useless for SG (T and N_a are world neighbours), and
+     (UA) holds there with R strictly below S anyway.
+   - In JC, R = U = B is not trivial: A and B are not world neighbours (sec. 2.6).
+   - If a single statement must also serve SG, it needs "R strictly below the top piece" for CC, and must
+     allow R = U for JC. So it needs a top-tile clause, R = U allowed, which carries content only in the
+     C0-subtile setting.
+
+### 2.9 Slope half of the local R step vs (E_L27) [cert c <= 300]
+
+Scripts `eid_check.py` (log `eid_check_300.log`) and `jc_slope.py` (log `jc_slope_300.log`).
+
+**Setting.** Take the 736 local R cases of sec. 2.7: the parents (A', Q') are R-adjacent pieces of circle C'.
+Write the parents' step as (e v_0k(C'), e a_0k(C')). The children (P_i, Q_i) are C_j pieces one L step
+apart. Child L-adjacency needs Δslope = A_{C_j} Δcent. Split the defect into:
+- D1 = e (a_0k(C') - A_{C_j} v_0k(C')), the parent term;
+- D2 = (slot slope offset difference) - A_{C_j} (slot centroid offset difference), the Def. 7.1 slot term of
+  (T_j^s, T_j^-s).
+
+| statement | count |
+|---|---|
+| a_0k(C) = A_{C_j} v_0k(C) over all tile circles C <= 300 and index pairs: holds iff k = j | 1304/1304 (k = j), 0/2608 (k ≠ j) |
+| local R cases with k = j | 0 / 736 |
+| D1 = 0 | 0 / 736 |
+| D2 = 0 | 0 / 736 |
+| D1 + D2 = 0 (child L step) | 736 / 736 |
+| slot offset difference is ±v_m0 or ±v_0m of C' | 0 / 736 |
+
+**Reading.**
+- The R direction of the parents is never the slot index of the children (k ≠ j always).
+- So the parent term is not killed by (E_L27), which is the k = j identity. It is cancelled by the Def. 7.1
+  slot offsets.
+- In the basis (v_j0, v_0j) of C', the slot offset difference has rational coefficients depending on the
+  quadruple (e.g. (∓3/5, ∓1/5), (∓5/13, ∓1/13), ...). It is not a single lattice vector.
+
+**Needed identity (R→L slope) [open].** It is a relative of (E_L27):
+
+    e (a_0k(C') - A_{C_j} v_0k(C')) + [σ(T_j^-s) - σ(T_j^s)] - A_{C_j} [o(T_j^-s) - o(T_j^s)] = 0,
+
+where o and σ are the centroid and slope offsets of the Def. 7.1 slots of C''s canonical tile. Proving it needs
+the slot offsets in symbolic form (L23's `annals_strings_sym.py` setting), then a Lemma 5.1 computation like the
+proof of (E_L27). It does not reduce to (E_L27) alone.
+
+### 2.10 SET CHECK: (UA) carries CH's (U') load [cert c <= 300]
+
+Scripts `cc_split.py` (log `cc_split_300.log`) and `ua_twotile.py` (log `ua_twotile_300.log`). Both use L27's
+builders read-only.
+
+**Triple points, exit y1** (CH.md 2.3, "T owns 1, N_a owns 2, N_b owns 1"). Set against set, configuration by
+configuration:
+
+| split child is the only partner | (T, N_a) has c = 1 | count |
+|---|---|---|
+| yes | yes | 360 |
+| no | no | 792 |
+| yes | no | 0 |
+| no | yes | 0 |
+
+So the 360 configurations are **exactly** CH's "(T, N_a) with c = 1" exits, the ones CH covers by (U'). There,
+(UA)'s pair is the unit split child of N_a owning the square edge-adjacent to s0, paired with a unit on S's tower.
+(UA) at these 360 is the (U') instance CH uses.
+
+**Two-tile unit-direction points** (CH.md 2.2). (UA) as stated needs a triple point, so these are not (UA)
+configurations. The split-child form still holds there:
+- **1-3** (T owns s0, T' three squares): for each square of T' edge-adjacent to s0, the split child of T''s tower
+  owning it is a unit and a chain partner of a piece of T's hierarchy owning s0 (on S's tower by (H)): 2912/2912.
+  That is CH's count of 1-3 (configuration, exit) pairs. Each exit y is a corner of that edge-adjacent square.
+- **2-2**: for every subtile S of T at x, some split child of T' is a chain partner of a piece on S's tower
+  owning a square at x: 2344/2344, CH's 2-2 count (1624 with S owning both of T's squares, 720 with S owning one).
+  Of T''s two split children, only the unit one works. The non-unit one has no partner (1984 vs 1984, each side).
+  So "every split child is a partner" is false at 2-2, and "some split child" is true.
+
+**Reading.**
+- At every configuration where CH uses (U') (to c = 300), the needed unit pair is a split-child pair: the first
+  piece of the across tile's tower at x owning a single one of its squares, which is already a unit, together
+  with a piece on S's tower.
+- So (U')'s load in CH moves onto one split-child statement. (UA) covers the triple-point case, and its
+  two-tile analogue (UA2), with "some split child" at 2-2, covers 2.2.
+- Caveat: at these points the split child is a unit, so (UA)/(UA2) there say the same as (U') at those pairs.
+  The gain is one uniform statement (descent to the split), not a weaker hypothesis. It helps only if (UA) gets a
+  proof that does not go through (U').
+
+### 2.11 Centre form of (E) (R13-9)
+
+At the c4 = 0 centre, only one of the two split children of A' is a witness (104/104, sec. 2.1). So the reduction
+of sec. 2.2 uses:
+
+**(E-centre)** for at least one i ∈ {1, 2}, the Lemma 0 translate of the split child P_i owning s_i + e is a piece of
+the hierarchy.
+
+JC at the centre needs only one witness per (x, y), so JC(centre) ⟸ (E-centre) by the proof of sec. 2.2, unchanged.
+[cert c <= 300: (E-centre) holds at all 104 centre pairs, with exactly one i working.] Which i works is not yet
+characterised [open].
+
+### 2.12 The split is always a same-sign Ford seam end; (E) becomes a Ford statement [cert c <= 300]; symbolic (R→L) [proved, generic]
+
+Scripts:
+- `jc_ford.py` (log `jc_ford_300.log`): type of A', seam-end sign, shape of the step;
+- `jc_rtype.py` (log `jc_rtype_300.log`): local R steps by quad type and parent roles;
+- `rl_sym.py` (log `rl_sym.log`): symbolic, importing L23's `annals_96sym.py` read-only.
+
+**1. The split piece is Ford, and x is a same-sign seam end** [cert]:
+
+| statement | junction witnesses | centre witnesses |
+|---|---|---|
+| A' (the piece where A's two squares at x split) is a **Ford** tile (a line among its parents) | 2304 / 2304 | 104 / 104 |
+| the two split children carry the **same** sign (a same-sign Ford seam end, in L24/L27's terms) | 2304 / 2304 | 104 / 104 |
+| A' = A itself | 832 | 104 |
+| child circle c = q^2 is a perfect square (a Ford circle p/q) | 2304 | 104 |
+| Q_i - P_i is parallel to e, points out of A, and has length q_i = sqrt(c(P_i)) | 2304 | 104 |
+
+So at every JC split:
+- x is a same-sign seam end of a Ford piece A' on ∂A. These are exactly L27's N0-Ford configurations (CH.md
+  7.2), where no L\* pair exists between the two halves of A'. It is also where the ghost value drops by one
+  (sec. 2.6; the FD split with ε = -1 of SG.md sec. 3).
+- The JC partner is the child square pushed straight across A''s side by its own side length.
+
+In the FD-ID normal form (L23 9.6, CH.md 7.2): A' = [0, q]^2 with x = (q1, 0), exit e = (0, -1), split children
+E1 = [0, q1]^2 (circle p1/q1) and E3 = [q1, q] × [0, q2] (circle p2/q2). Then
+- Q_1 = E1 - (0, q1);
+- Q_2 = E3 - (0, q2);
+
+each with the Ford lattice rule ((0, -q), (-p, 0), 0), which is a Lemma 0 step.
+
+**(E) restated (EF)** [cert c <= 300: 2304/2304, centre 104/104 for the working i]:
+
+> At a same-sign Ford seam end x ∈ ∂A of the split piece A', each split child, a Ford square E of side r, has its
+> translate E + r e (the square directly across A''s side, with the Ford rule's slope) as a piece of the C0
+> hierarchy, lying in B or C.
+
+At the centre this holds for exactly one of the two children (E-centre).
+
+**2. The local R steps are all at Ford parents** [cert]. All 736 local R cases of sec. 2.7 have a Ford parent
+circle C'. Total over local R, local S and non-local: 2304/2304 at Ford A'.
+
+**3. Symbolic (R→L) for generic C'** [proved, as identities in L23's {v21, v32} basis; `rl_sym.log`]. For a generic
+proper quadruple (C0; C1, C2, C3), with C3 a parent of C2 a parent of C1 (L23's normalisation):
+- T1^± of X and T1^∓ of X + (∓v_02, ∓a_02) are L-adjacent C1 pieces, by ±(v(C3,C1), a(C3,C1));
+- T1^± of X and T1^∓ of X + (±v_03, ±a_03) are L-adjacent, by ±(v(C2,C1), a(C2,C1));
+- T2^± of X and T2^∓ of X + (∓v_01, ∓a_01) are L-adjacent C2 pieces, by ±(v(C3,C2), a(C3,C2)).
+
+The rule: the R direction k ≠ j, and the child L step uses the third parent C_m. That agrees with the data's
+k ≠ j and with sec. 2.9's D1 + D2 = 0. Slot T3, and T2 with k = 3, would need parents of C3 (resp. C1 as a parent of
+C2), which are not in the configuration. No identity is claimed there.
+
+**Consequence.** The generic (R→L) identities are proved, but JC never uses them: A' is never generic. JC's
+descent ends at a same-sign Ford seam end every time. So the right target for (E) is the explicit Ford statement
+(EF), in FD-ID coordinates. Lemma 9.6 is not needed and must not be used there (it is false at Ford pieces). The
+remaining question is what the C0 hierarchy looks like just across A''s side at x, from B's and C's side.
+
+### 2.13 (EF) in normal form: what it asks of B's and C's corner towers [cert c <= 300; open]
+
+Script `jc_across.py` (log `jc_across_300.log`).
+
+**Normal form.** FD-ID frame of the split piece: A' = [0, q]^2 of the Ford circle p/q, x = (q1, 0) the same-sign
+seam end, e = (0, -1), split children E1 = [0, q1]^2 (p1/q1) and E3 = [q1, q] × [0, q2] (p2/q2), with q = q1 + q2.
+Then (EF) reads:
+- B's tower at x contains the square Q_1 = [0, q1] × [-q1, 0] as a piece of circle p1/q1, with the Ford-rule slope;
+- C's tower at x contains Q_2 = [q1, q] × [-q2, 0] as a piece of circle p2/q2, likewise.
+
+Equivalently, Q_1 and Q_2 are the mirror images of A''s two split children across A''s side. The B|C seam leaves x
+in direction e, so the left mirror lies in B and the right one in C.
+
+**What the data say about that side** [cert]:
+- At x, Q_i and every piece above it in B's (C's) tower own exactly one square: x is a convex corner of B (C) and
+  of every piece of its corner tower down to Q_i. That is 2304/2304, except where Q_i = B or C itself (360
+  witnesses with Q_i = B a unit, and 144 with Q_i = B a Ford tile, both directly under T0).
+- The tower from B down to Q_i is of mixed type. Writing U unit, F Ford, D Diamond, g generic, the paths from B to
+  Q_i include U, F, FU, FF, FFF, DU, DDU, gU, gF, gFU, gFF, gDU, ggU, ggF, ggDU.
+- So B's side is not uniformly Ford. (EF) is a statement about **B's corner tower at a convex corner**: its
+  corner pieces must include the Ford square of the Farey parent p1/q1 of A''s circle, at size q1.
+
+**Proposed route [open].**
+- L27's CORNER.md analyses exactly B's corner tower at a convex corner. There R is the C_i boundary-string tile
+  owning s0, at a string end (BOUNDARY.md sec. 1, arc ends).
+- (EF) would follow from: "at a junction corner x of B, B's corner tower passes through a piece of circle p1/q1
+  placed as the mirror of E1".
+- That needs the circle p1/q1 to be a string circle of B at that arc end. In 1296/2304 witnesses P_i's circle is
+  a parent of B's circle (sec. 2.5), and otherwise a deeper ancestor (string tiles as proper ancestors).
+
+A note on a discarded test: tangency of circles via |c2 w1 - c1 w2| = c1 + c2 is vacuous when one circle is a line
+(c = 0 gives c1^2 = c1^2). So no line-tangency claims are made here.
+
+### 2.14 (EF) in L23's REPORT 10.14 frame, and its relation to L26's (CJ)
+
+**Frame (L23 10.14).** The Ford circle of the split piece A' has Farey parents of sizes q1 > q2, q = q1 + q2. The
+line is in slot 3, and F = A' = [0, q)^2 in local squares (named by lower-left corner). The owners are:
+- T2- if a, b < q2;
+- T1+ if a >= q2 and b < q1;
+- T1- if a < q1 and b >= q2;
+- T2+ if a, b >= q1.
+
+The seam ends are E1 = (q2, 0), E2 = (0, q2), E3 = (q1, q), E4 = (q, q1).
+
+**Which ends.** The JC split children have the same sign (sec. 2.12), so x is **E2** (inside NE T1-, SE T2-) or
+**E4** (inside NW T2+, SW T1+). E1 and E3 have mixed signs (T1+/T2-, T1-/T2+) and never occur. [cert 2304/2304,
+104/104]
+
+**Map from my earlier normal form.** In sec. 2.12/2.13 I used the CH.md 7.2 frame, with the same-sign end on the
+bottom side at (q1, 0) and exit e = (0, -1). The vertex map (a, b) -> (b, q - a) sends it to L23's E2 = (0, q2), the
+q1-block to T1-, the q2-block to T2-, and e to (-1, 0). E4 is the image of E2 under the frame's half-turn.
+
+**(EF) restated.** At E2 = (0, q2), the exit is to the left. The split children are P = T1- = [0, q1) × [q2, q)
+(owning NE = (0, q2)) and P' = T2- = [0, q2)^2 (owning SE = (0, q2 - 1)). The partners are:
+- Q = T1- - (q1, 0) = [-q1, 0) × [q2, q), owning NW = (-1, q2);
+- Q' = T2- - (q2, 0) = [-q2, 0) × [0, q2), owning SW = (-1, q2 - 1).
+
+In L23's RIGHT-tiling column these are exactly the S-partner subtiles:
+- Q = T1+ of F + (-q, q2) (local [q2, q) × [0, q1) moves to [-q1, 0) × [q2, q));
+- Q' = T2+ of F + (-q, q2 - q) (local [q1, q)^2 moves to [-q2, 0) × [0, q2)).
+
+E4 is the mirror case: Q = T2+ of F + (q, q1), and Q' = T1+ + (q1, 0) = T1- of F + (q, -q2).
+
+> **(EF), L23 frame.** Let A' be the Ford piece at which A's tower at a JC point x (a k = 3 junction of T0, or the
+> c4 = 0 centre) first separates A's two squares. Then x is a same-sign seam end E2 or E4 of A'. The S-partner
+> subtiles of A' owning the two outside squares (E2: NW = T1+ of F + (-q, q2), SW = T2+ of F + (-q, q2 - q); E4:
+> NE = T2- of F + (q, q1), SE = T1- of F + (q, -q2)) are **actual** pieces of the C0 hierarchy (under B and C). At the
+> centre this holds for at least one of the two.
+
+Each such partner is one Lemma 0 step from the inside piece owning the **edge-adjacent** square: NW–NE is
+T1+ vs T1- and SW–SE is T2+ vs T2- at E2. This is the "adjacent" pair, not L23's "opposite" pair, which has no
+relation. [cert 2304/2304. Correction, see sec. 2.16: these pairs ARE among L23's figure pairs. They are four of the six LEFT
+pairs, and the L step is an identity in L23's engine.]
+
+[cert, `jc_spartner.py 300`]:
+- Q_i is S-related to A' in 2304/2304 junction and 104/104 centre witnesses.
+- Q_i's actual parent is:
+  - the right-lattice translate F + iλ itself (same circle as A', R-adjacent) in 736 junction witnesses (the local
+    R class of sec. 2.4);
+  - a different-circle S-partner of A' in 640 (the local S class);
+  - unrelated to A' in the rest.
+
+  So the translate F + iλ need not be an actual piece, but its subtile Q_i always is.
+
+**Relation to L26's (CJ)** (DF.md). (CJ) says: an actual Ford corner configuration (a same-sign end E2/E4 whose
+outside square is owned by an actual S-partner) sits at an interior junction or centre of some piece. (EF) is the
+converse at the JC points: at a junction or centre where A's tower splits at a Ford piece, the S-partners owning
+the outside squares are actual. Together they would be one "seam-side orientation" lemma:
+
+> At a same-sign Ford seam end x (E2/E4) of an actual Ford piece F, the outside squares are owned by actual
+> S-partner subtiles of F (the T1+/T2+ at E2, the T2-/T1- at E4) **iff** x is an interior junction or centre of
+> some piece.
+
+[cert directions: (CJ) ⇒ to c = 150 (L26); (EF) ⇐ at T0's own junctions and centre to c = 300 (here). The ⇐
+direction at junctions of deeper pieces is untested.]
+
+### 2.15 Frame check (orchestrator / L26): x is at E2/E4, not E1 [cert c <= 300]
+
+Script `jc_frame.py` (log `jc_frame_300.log`).
+
+**(1) Sign convention.** The "same sign" in secs. 2.12-2.14 is the subtile **slot** sign of the hierarchy builder
+(`kids()`: sign "+-"[j % 2] over the Def. 7.1 slot order of ref8's `subs`). It is not the FD-SG/ghost orientation.
+I did not separately certify that ref8's slot order matches L23's T_i^± labels. That is why (2) below uses a
+label-free test.
+
+**(2) Which end, label-free.** L23's 10.14 relation column distinguishes the ends without labels. Take the RIGHT-tiling
+(S-partner) owner of an outside square and the inside piece owning the diagonally **opposite** square:
+- E1: one pair is L and the other S;
+- E3: one pair is S and the other L;
+- E2/E4: **none** for both.
+
+In my witnesses Q_i is that S-partner owner (sec. 2.14), and its relation to the inside piece owning the opposite
+square is:
+
+| c(A') | witnesses | relation of Q_i to the opposite inside piece |
+|---|---|---|
+| > 4 (in L23's 10.14 range) | 1280 junction + 104 centre | **none**, all of them, so the E2/E4 pattern |
+| = 4 (q = 2, q1 = q2 = 1; outside 10.14's range c > 4, where E1..E4 degenerate) | 1024 junction | none |
+
+So x is a same-sign end, **E2 or E4**, by a test that does not use labels. JC does not sit at E1/E3.
+
+**Where "x = (q1, 0) on the bottom" came from.** That was CH.md 7.2's frame, which is NOT L23's frame with q1 and q2
+renamed:
+- in CH 7.2 the bottom-left block is the q1-square E1 = [0, q1]^2, and the bottom-right block is the q2-square
+  E3 = [q1, q] × [0, q2];
+- in L23 10.14 the bottom-left block is the q2-square T2-.
+
+The two frames differ by the rotation (a, b) -> (b, q - a) on vertices. It sends CH's (q1, 0) to (0, q2) = **E2**,
+CH's q1-block to T1-, and CH's q2-block to T2- (sec. 2.14). Reading CH's (q1, 0) in L23's frame with only q1 and q2
+swapped puts it at E1. That reading is wrong.
+
+**(3) Mirror squares at all levels or only the first** (orchestrator's tabulation). Let P_i's corner tower at x be
+P_i and its descendants owning s_i. These are anchored squares at the corner x (Fact 1 of CH.md 7.2). For each level
+D, I asked whether D + r(D) e (the mirror square, same circle, one Lemma 0 step) is an actual piece of the C0
+hierarchy:
+
+| tower levels | pattern (level 0 = P_i) | junction | centre |
+|---|---|---|---|
+| 1 | Y | 1584 | 56 |
+| 2 | Y . | 640 | 40 |
+| 3 | Y . . | 80 | 8 |
+
+**Only at the first level.** The mirror of P_i is actual, and the mirror of every deeper corner square is not. So
+B's corner tower is not a mirror image of A''s below the split. (EF) is a one-level statement about the split
+children only.
+
+### 2.16 The two Lemma 0 steps of (EF) are L23 figure identities [proved in L23's engine; Ford instance: see caveat]
+
+Script `ef_sym.py` (log `ef_sym.log`). It imports `lines/L23/annals_96sym.py` read-only and evaluates
+`relations(R_i^t, T_i^±)` for all same-circle pairs.
+
+At E2 the partners are T1+ and T2+ of right-lattice translates of F. In L23's notation (e.leftdecomp) these are the
+R_i^t. The step Q_i - P_i runs along e, by the child's own size, which is the line-parent direction (sec. 2.12), so the
+L step must be via the line parent C3. The engine gives:
+
+| end | pair (partner, inside piece) | engine relation |
+|---|---|---|
+| E2, NW-NE | (R11 = T1+ - v_02, T1-) | **L (P = C3)** |
+| E2, SW-SE | (R20 = T2+ + v_01, T2-) | **L (P = C3)** |
+| E4, NE-NW | (R22 = T2- - v_01, T2+) | **L (P = C3)** |
+| E4, SE-SW | (R13 = T1- + v_02, T1+) | **L (P = C3)** |
+
+The other L pairs of the same subtiles go via C2: (R10, T1-) and (R12, T1+). All other (R_i^t, T_i^±) pairs have no
+relation. These six are exactly L23's list of LEFT figure pairs (REPORT 10.10).
+
+**Status.**
+- The four (EF) steps are identities in L23's engine, i.e. consequences of Lemma 5.1 (a)-(c) and the Def. 7.1 /
+  e.leftdecomp placements, for a proper quadruple in L23's normalisation (C3 a parent of C2, C2 a parent of C1).
+- For the Ford A' of JC, C3 is the line (10.14: "line in slot 3, Annals' normalisation C1 = q1-circle, C2 = q2-circle").
+- **Caveat.** I have not checked myself that the engine's Lemma 5.1 rules and placements hold verbatim with a line
+  in slot 3. L23 REPORT 9.6 identifies the Ford tile with its Def. 9.3 subtiles symbolically, and that is the citation
+  this needs.
+- So: [proved] for generic quadruples; at Ford A', [proved given L23 9.6's identification] and [cert 2304/2304].
+- The matching of each JC partner to the specific R_i^t is by the step direction (along e = the line direction) and
+  the C3 relation. It is not a separate per-witness label check.
+
+### 2.17 (EF) at junctions of deeper pieces [cert c <= 150, depth <= 2]
+
+Script `jc_deep.py` (log `jc_deep_150.log`). Every piece X of T0's hierarchy down to depth 2 is treated as a top tile.
+Its own junctions (k >= 3 points of its subtile web) and its centre (when c4(X) = 0) are taken in the C0 world:
+partners are searched among all actual pieces of C0's hierarchy.
+
+| X | junctions | centres |
+|---|---|---|
+| generic, depth 0 (T0) | JC 352/352. Split piece Ford, same-sign; every split child a witness and every witness a split child | JC 48/48; Ford same-sign split; 1 of 2 split children a witness |
+| generic, depth 1 | JC 416/416. Same split structure (2/2 or 4/4 split children are witnesses, all witnesses split children) | JC 80/80; same as T0 |
+| generic, depth 2 | JC 256/256. Same | JC 64/64; same |
+| Ford, depth 1 / 2 | JC 272/544 and 576/1152; split piece Ford same-sign wherever a split exists, but only some splits have partners | **0/640, 0/2944** |
+| Diamond, depth 1 / 2 | (k > 3 points: 128, 256) | **0/80, 0/192** |
+
+(Counts like 4/4 and 6/6 occur where several branches of A's tower each split. They are summed over branches.)
+
+**Reading.**
+- At every generic piece, at every depth tested, the junction and centre picture is identical to T0's.
+- The descent along the two-square subtile's tower ends at a same-sign Ford seam end.
+- The split children are the witnesses, and their S-partner subtiles across the side are actual pieces of the C0
+  hierarchy.
+- So (EF) is **level-independent for generic X**, which supports one induction on depth.
+- At Ford and Diamond X it fails, exactly as SG fails at FD tiles (sginherit). The generic hypothesis is used at the
+  top piece only.
+
+**Combined with L26's (CJ)** (actual S-partner at E2/E4 ⇒ x is an interior junction or centre of some piece): the
+data are consistent with one lemma, by induction on depth:
+
+> (SO) At a same-sign Ford seam end x (E2/E4) of an actual Ford piece F, the outside squares are owned by actual
+> S-partner subtiles of F **iff** x is a junction or centre of some **generic** piece X whose two-square subtile's
+> tower splits at F.
+
+[cert (⇐): T0 to c = 300, and depths <= 2 to c = 150. (⇒) is L26's (CJ), cert to 150. The "generic X" refinement of
+(CJ) is untested here: L26's statement says "some piece".]
+
+### 2.18 L27's recursive corner-tower rule on the JC witnesses [cert c <= 300, circle sequence only]
+
+Script `jc_cornerrec.py` (log `jc_cornerrec_300.log`). Starting at Y = B (the level-1 subtile owning s_i + e):
+1. Classify x in Y's **own** tiling. The lattice translates of Y owning the other squares at x decide two-tile vs
+   triple.
+2. Take the direction circle(s) C_i of those translates with c_i > 1 (else any).
+3. Step to the first actual piece of circle C_i on B's tower owning s_i + e.
+4. Repeat until Q_i is reached.
+
+| case | steps (classification at each level) | reaches Q_i |
+|---|---|---|
+| junction, Q_i = B (no step) | - | 504 |
+| junction | two-tile | 744 |
+| junction | triple | 472 |
+| junction | two-tile / two-tile | 200 |
+| junction | two-tile / triple | 184 |
+| junction | triple / triple | 184 |
+| junction | two-tile ×3 | 16 |
+| **total junction** | | **2304 / 2304** |
+| centre | two-tile, then stuck | **0 / 104** |
+
+**Junctions.**
+- L27's rule, with the direction chosen in each piece's own frame, reproduces B's corner tower down to the JC
+  partner Q_i at every witness. That takes at most 3 levels.
+- Only the circle sequence is tested here. That each step lands on the right square (L27's P_k / arc-end formula) is
+  implied by the actual piece owning s_i + e, but the closed-form positions were not compared.
+
+**Centre.** After one step the tower piece Y is a Ford tile (e.g. c = 9) owning **two** squares at x, and its only
+neighbour direction at x is the **line**, which has no tiles. So x is not a convex corner of Y, and the rule has
+nothing to step to. The centre needs the Ford layout (L23 10.14 / CH.md 7.2 Fact 1) at that step instead of the
+string rule.

@@ -1,0 +1,11 @@
+   UL1 N = 0 27552
+   UL1 N = 1 9200
+   UL1 ok 36752
+   UL2 ok 47856
+   UL2 value 0 (dev A = 0) 32072
+   UL2 value 1 (dev A = 1) 15784
+K = 120 DT = 2 time 5.6s
+
+real	0m5.691s
+user	0m5.627s
+sys	0m0.024s

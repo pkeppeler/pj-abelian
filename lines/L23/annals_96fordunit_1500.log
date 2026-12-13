@@ -1,0 +1,17 @@
+  chain ('F', (1, (1, 2)), (0, (1, 0))): v, a affine in q, invariant under the forest step [proved]
+   chain ('F', (1, (1, 2)), (0, (1, 0))): NOREL, corner-only (both axis gaps = 1) at every q => harmless 8
+   chain ('F', (1, (1, 2)), (0, (1, 0))): REL at every q (=> identically, pigeonhole) 20
+   chain ('F', (1, (1, 2)), (0, (1, 0))): never meets: separated for every q (exact block criterion, affine gap non-decreasing) 28
+  chain ('F', (0, (1, 0)), (1, (1, 0))): v, a affine in q, invariant under the forest step [proved]
+   chain ('F', (0, (1, 0)), (1, (1, 0))): NOREL, corner-only (both axis gaps = 1) at every q => harmless 8
+   chain ('F', (0, (1, 0)), (1, (1, 0))): REL at every q (=> identically, pigeonhole) 20
+   chain ('F', (0, (1, 0)), (1, (1, 0))): never meets: separated for every q (exact block criterion, affine gap non-decreasing) 28
+  chain ('F', (0, (-1, 0)), (1, (1, 2))): v, a affine in q, invariant under the forest step [proved]
+   chain ('F', (0, (-1, 0)), (1, (1, 2))): NOREL, corner-only (both axis gaps = 1) at every q => harmless 8
+   chain ('F', (0, (-1, 0)), (1, (1, 2))): REL at every q (=> identically, pigeonhole) 20
+   chain ('F', (0, (-1, 0)), (1, (1, 2))): never meets: separated for every q (exact block criterion, affine gap non-decreasing) 28
+  chain ('F', (1, (1, 0)), (0, (-1, 0))): v, a affine in q, invariant under the forest step [proved]
+   chain ('F', (1, (1, 0)), (0, (-1, 0))): NOREL, corner-only (both axis gaps = 1) at every q => harmless 8
+   chain ('F', (1, (1, 0)), (0, (-1, 0))): REL at every q (=> identically, pigeonhole) 20
+   chain ('F', (1, (1, 0)), (0, (-1, 0))): never meets: separated for every q (exact block criterion, affine gap non-decreasing) 28
+RESULT PASS

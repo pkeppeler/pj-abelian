@@ -1,0 +1,58 @@
+     (CJ) x is an interior junction (k >= 3) or the centre (k >= 2) of some piece: True 58464
+     F's two subtiles at x: same sign 58464
+     corner configuration at a point of type: interior to a level-1 subtile (k <= 1) 53200
+     corner configuration at a point of type: junction or centre of a level-0 tile 5264
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q ford, F 3 and P 3 levels below Q 1680
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q ford, F 4 and P 4 levels below Q 1568
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 3 and P 3 levels below Q 1624
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 3 and P 4 levels below Q 168
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 3 and P 5 levels below Q 1008
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 4 and P 3 levels below Q 168
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 4 and P 4 levels below Q 4592
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 4 and P 6 levels below Q 2128
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 5 and P 5 levels below Q 3808
+     lca(F, P): x interior to Q, k_Q(x) = 0, x = cent Q, Q gen, F 3 and P 5 levels below Q 952
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 2 and P 2 levels below Q 2800
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 3 and P 3 levels below Q 560
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 4 and P 4 levels below Q 112
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 2 and P 2 levels below Q 280
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 2 and P 3 levels below Q 336
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 2 and P 4 levels below Q 2128
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 3 and P 2 levels below Q 336
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 3 and P 3 levels below Q 2688
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 3 and P 4 levels below Q 112
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 3 and P 5 levels below Q 672
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 4 and P 2 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 4 and P 3 levels below Q 112
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 4 and P 4 levels below Q 784
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 4 and P 6 levels below Q 168
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 5 and P 5 levels below Q 168
+     lca(F, P): x interior to Q, k_Q(x) = 2, x = cent Q, Q gen, F 1 and P 3 levels below Q 1792
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q ford, F 1 and P 1 levels below Q 11312
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q ford, F 1 and P 3 levels below Q 224
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 1 and P 1 levels below Q 2464
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 1 and P 2 levels below Q 1232
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 1 and P 3 levels below Q 3696
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 2 and P 1 levels below Q 1232
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 2 and P 2 levels below Q 6384
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 2 and P 3 levels below Q 336
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 3 and P 1 levels below Q 224
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 3 and P 2 levels below Q 392
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 3 and P 3 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 4 and P 1 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 4 and P 2 levels below Q 56
+     route (ii): P is L*-related to F's sub-block next to it: True 58464
+     route (ii): chain {P, sub-block} + a third L*-member closes N(x): False 58464
+   Ford pieces 20440
+   corner placement occupied by an actual piece 36736
+   corner placement occupied | partner disjoint from F: True | at the failing vertex F owns 2, partner owns 1 more | full corner configuration: True 58464
+   corner placements checked 81760
+   plain placement occupied by an actual piece 25760
+   plain placements checked 81760
+occupied corner placement ((28, (49, 20)), (9, (17, 6)), (-3, 3), 2, 2, (1, (1, 0)), (0, 1))
+occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 0, 0, (1, (1, 0)), (-2, 2))
+occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 0, 2, (1, (1, 0)), (0, 2))
+occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 1, 1, (1, (1, 2)), (0, 2))
+occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-4, 2), 0, 2, (1, (1, 0)), (-1, 1))
+occupied corner placement ((28, (49, 20)), (9, (17, 6)), (3, 1), 2, 0, (1, (1, 0)), (0, 1))
+K = 150 time 63.6s

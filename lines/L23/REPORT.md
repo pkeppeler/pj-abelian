@@ -869,7 +869,7 @@ A = R_i^-, B = R_i^+, M = T_i^- (Def. 7.1 offsets, as in `annals_s81_inst.py`). 
 and (a, b) = (alpha, -beta).
 
 - **ALPHA [proved, symbolic].** (alpha, beta) = (-v21, i v13), (-v32, i v21), (-v13, i v32) for i = 0, 1, 2. These are
-  the vectors of q's other two parents in the C_i lattice, with definite signs.
+  lattice vectors of Lambda_{C_i} (not necessarily parent vectors of C_i), with definite signs. [Wording per R14 nit.]
 - **MOVE [proved, symbolic].** Every quadruple with C_i as a parent is reached from C_i's own quadruple Q_i by a forest
   path whose steps all keep C_i (forest uniqueness). The two C_i-keeping children of q act by
   (alpha, beta) -> (alpha - beta, beta) and (alpha, beta - alpha). In (a, b) these are the mediant moves
@@ -881,7 +881,11 @@ and (a, b) = (alpha, -beta).
   - Hence -e_{k+1} and e_{k+2} are consecutive, and (a, b) spans one closed sector S.
 - **Invariant.** A closed convex cone is closed under +. By BASE and MOVE, a and -beta = b lie in one closed sector S
   of consecutive edge directions for every instance (UNI). Also det(a, b) is preserved by the moves, so it equals
-  det(e_{k+2}, e_k) != 0: the triangle AMB is unimodular, which recovers step 1 without Lemma 5.1(e).
+  det(e_{k+2}, e_k) != 0: the triangle AMB is unimodular. This recovers |det| in step 1 without Lemma 5.1(e).
+  **Sign (R14-2).** cross(B - A, M - A) = -det(a, b) = det(e_{k+2}, e_k) = det(e_1, e_2)(Q_i), since the three
+  cyclic determinants of e1 + e2 + e3 = 0 are equal. It is positive by e.lattice.determinant for Q_i, and = 1 for the
+  semi-proper base Q_i (e = (-1-i, 1, i)). So "M strictly left of AB" does use Lemma 5.1's determinant sign. [cert by
+  R14: cross = c_i on all 11,174 instances.]
 - **CONE [proved, symbolic].**
   - Setup: S = cone(p, r) with p, r consecutive, a = l1 p + l2 r and b = m1 p + m2 r (all coefficients >= 0),
     D = l1 m2 - l2 m1 != 0, t = sign D.
@@ -905,16 +909,28 @@ and (a, b) = (alpha, -beta).
 - **Answer to M9's question, revised.** The condition does not reduce to curvature inequalities, and it does not need
   to. It is a sign invariant of the Stern-Brocot descent around C_i. 10.6 steps 3-5 are superseded; step 4 (the
   half-angle lemma) is no longer used.
-- **Scope.** C_i with c_i > 1. The c_i = 1 case is sec. 10.8: the statement is false as literally defined, and fixed
-  with G1 strings. c_i = 0 is excluded by Lemma 8.1's hypothesis.
+- **Scope.** c_i >= 1: for c_i = 1, Q_i is the semi-proper base quadruple (BASE is generic). The c_i = 1 case also
+  needs G1 strings, because the statement is false as literally defined (sec. 10.8). c_i = 0 is excluded by Lemma
+  8.1's hypothesis.
+- **From (CROSS) to Lemma 8.1 (R14-3).**
+  1. (CROSS) gives an edge from M strictly inside the angle AMB. Its far end is strictly right of AB, and M is
+     strictly left: cross > 0, by R14-2.
+  2. So M is in L27's left fringe, and by (F) M is an interior point of string(A, B).
+  3. In normal form the triangle has cross = det Lambda = 1, so L27's (S81c) applies.
+  4. Hence string(A, B) = string(A, M) + string(M, B), which is Lemma 8.1's concatenation.
+- **Non-adjacency of A, B (R14-4) [proved].** (S81c) needs A, B non-adjacent.
+  - Suppose B - A were an edge. In normal form A = 0 and B = e1, and M is at height 1 (unimodular, left).
+  - Every edge from M ends at height >= 0, so none crosses the open segment AB. That contradicts (CROSS).
+  - This is ADJ's mechanism. It upgrades `annals_s81.py`'s [cert] to [proved].
 
 ### 10.8 M11: Lemma 8.1 for parents of curvature 1: false as stated, fixed [proved + cert] (`annals_s81_c1.py 1500`, log `annals_s81_c1_1500.log`)
 **Scope.**
 - Lemma 8.1 (l.boundarystring) and Lemma 9.7 assume only c_i > 0, so unit circles (c_i = 1) are included. Lines
   (c_i = 0) are excluded.
 - Lemma 9.8's proof uses 9.7 for every c_i > 0. It excludes only c_i = 0 (Ford).
-- Lemma 9.10's base case for left-lattice adjacency is exactly c_i = 1. It cites "the proof of Lemma 9.8" plus a
-  hand check of four unit-circle tiles.
+- The base case c_i = 1 of left-lattice adjacency, which cites "the proof of Lemma 9.8" plus a hand check of four
+  unit-circle tiles, sits in the proof of Lemma 10.2 (l.web, l.2135). [Citation corrected per R14-8; earlier text
+  said 9.10.]
 - These are invocations of Lemma 8.1 with c_i = 1, and they form an INFINITE family, not finitely many
   configurations: 1,432 instances to c = 1500, with B - A unbounded. The only C_i that occur are (1, 1) and
   (1, 1+2i).
@@ -943,12 +959,15 @@ and (a, b) = (alpha, -beta).
   verbatim.
 - The mediant invariant of 10.7 has the base cases it needs:
   - C_i = (1, 1) is the centre of the base quadruple, so BASE (symbolic, generic) applies with e = vi0(base). The
-    child replacing (1, 1+2i) has curvature 1 and is not in the forest, which only removes cases.
+    child replacing (1, 1+2i) has curvature 1. It belongs to the semi-proper forest but is not a proper instance, and
+    its descendants are covered by the second base case, by translation. [Wording per R14-8.]
   - C_i = (1, 1+2i) is slot 0 of the base quadruple, where (a, b) = (alpha, -beta) = (-1, i), consecutive in G1.
   - MOVE then applies unchanged.
 - Hence (CROSS) and the concatenation hold in G1 for every c_i = 1 instance.
-- Cert to 1500: G1 strings are unique, the concatenation holds, and UNI(G1) holds in all 1,432 instances. The other
-  diagonal G1' = grid + +-(1, -1) also passes, for comparison.
+- Cert to 1500: G1 strings are unique, the concatenation holds, and UNI(G1) holds in all 1,432 instances.
+- **G1 is forced, not a choice (R14-8).** Lemma 9.8's slope argument needs every string step to be +-v(C_i, C_i^n),
+  and 1 - i is not a parent vector of a unit circle. The planar diagonal G1' = grid + +-(1, -1) also passes the
+  string cert, but that is irrelevant: G1' strings are not admissible.
 
 **Lemma 9.8's l.stringpair step for c_i = 1:** done in sec. 10.9 [proved; cert].
 
@@ -1081,6 +1100,364 @@ of Def. 9.1):
 - **Status:** row 15 goes back from "PROVED pending R14" to BLOCKING, narrowly: Diamond unit-unit compatibility, plus
   the T6 layout for generic 9.6. Everything else in row 15 stands.
 
+**Note for the Lemma 10.3 chain statements (L27 CH/CC, L21 JC, L26 cmp_ch2) [added M16].**
+- Those statements need "the tower piece at x and the piece across are LEFT-lattice adjacent".
+- 9.6's S-part conclusion is weaker: a trichotomy (L, or S in either direction).
+- What is proved symbolically (sec. 9.3, generic circles, both the centroid and the slope half) is WHICH relation holds
+  for each of the 18 figure pairs:
+  - LEFT-lattice: (R_1^0, T_1^-), (R_1^1, T_1^-), (R_1^2, T_1^+), (R_1^3, T_1^+), (R_2^0, T_2^-), (R_2^2, T_2^+), with
+    P = C2, C3, C2, C3, C3, C3;
+  - S (one direction, stated per pair in the log): the other 12.
+- So L holds exactly for those six (tower subtile, boundary placement) pairs, and the chain statements can use L only
+  when their pair is one of them. For the other pairs only S is available.
+- At Diamond circles (sec. 10.12) the per-pattern relation is also determined: S for 20 patterns, L for 4, L* of one
+  unit circle for 4.
+- Reusable code: `annals_96sym.py`, which has the vector tables v[(i,j)], a[(i,j)] in the {v21, v32} basis and the
+  relation tests (L/R/S on centroid AND slope offsets), reads the figure from `fig_tile4_adjacency.txt`, and imports
+  `annals_tiles73.py` and `annals_odo.py`. Also `annals_strings_sym.py` (same style, 8.1/9.7 offsets), and for Diamonds
+  `annals_96diamond.py`.
+
+**Generic 9.6, precisely [M16].**
+- [proved]: the symbolic identities for the 12 placements R_s^t (S-adjacent to h0) and the 18 figure T-R pairs.
+- [cited, proof-read]: completeness of the pair list, which is Lemma 7.3's T6. Also [cert] by `annals_fig.py`: the
+  figure equals the real layout for every generic circle to 1500.
+- Corner-only contacts would not be covered by T6, but they are irrelevant for otileR (sec. 10.10) and do not occur at
+  generic circles to 1500.
+- So generic 9.6, as otileR uses it, is **proved given the cited T6**, the same footing as the other cited Annals
+  lemmas.
+
+### 10.11 M14: R14's fixes written in (R14-5, R14-7, and 10.9 for c_i > 1); R14-2/3/4/8 are in 10.7-10.8
+- **R14-5: left-lattice adjacency for unit odometers [proved]** (`annals_unitL.py`, log `annals_unitL.log`).
+  - Annals' definition (l.1855) needs a proper quadruple.
+  - Definition for c = 1: unit tile odometers h, h' of one unit circle C are left-lattice adjacent if
+    h'(x) = h(x - e) + (A_C e).x + const, with e = +-v_i0 for the semi-proper (translated base) data
+    v = (-1-i, 1, i).
+  - This agrees with Annals' form, since a_i0 = A_C v_i0 holds at the base (BASEA, exact).
+  - Under this definition, L-adjacent unit odometers are compatible (COMP, symbolic in z and the translation):
+    - e = 1, i (edge contact): h' - h is constant on the shared edge. The difference of the two edge values reduces to
+      (A_C)_12 - Im z = 0, which is the BASE identity (sec. 3).
+    - e = 1 + i: one common vertex, so compatibility is trivial.
+  - Slopes telescope along a G1 string by linearity of A_C. That is exactly what Lemma 9.8's slope sum uses at
+    c_i = 1.
+- **R14-7: 10.9 step 5 without assuming P induced [proved]; R14's one-line proof is wrong.**
+  - Step 5 as written needs every grid walk inside V(P) between P's endpoints to cover V(P), i.e. P induced.
+  - R14's proposed proof ("a chord plus the P-arc encloses squares belonging to neither disk") fails. Take T0 with a
+    width-1 column of squares (0,0), (0,-1), ..., and let T0^i wrap the column's tip on three sides with the squares
+    (-1,1), (0,1), (1,1), (-1,0), (1,0), (-1,-1), (1,-1), .... Both are disks with disjoint interiors.
+  - The seam ... (0,-1), (0,0), (0,1), (1,1), (1,0), (1,-1) ... is a simple path. But the grid edge (0,0)-(1,0)
+    joins two non-consecutive seam vertices, and the enclosed square (0,0) lies in T0, not in neither tile.
+  - Annals' convention (l.1083) takes footprint intersections as INDUCED subgraphs. Under that reading "touch"
+    requires the induced seam to be a simple path, so this configuration is not a touching pair, and Thm 7.4 gives
+    "induced" by definition. The convention is easy to miss, so the step is better made independent of it.
+  - **Fix (convention-free).** Each step of the face walk joins rho(F^j) and rho(F^{j+1}) along foot(U) ∩ foot(U')
+    for a crossed pair U ∈ int(R) ⊆ T0, U' ∈ int(S) ⊆ T0^i.
+    - c_i = 1, edge-sharing pair: one grid edge with U on one side and U' on the other.
+    - c_i = 1, diagonal pair: rho(F^j) = rho(F^{j+1}), no step.
+    - c_i > 1: the touching path ∂U ∩ ∂U', each of whose edges has a U-square on one side and a U'-square on the
+      other.
+  - So every edge the walk uses separates a T0 square from a T0^i square, i.e. it is an edge of the seam P. A walk along
+    the edges of the simple path P from one endpoint to the other traverses all of P. No chord is ever used, so
+    inducedness is not needed.
+  - [cert anyway: P is induced in all 1,432 c_i = 1 instances (SP) and in R14's 9,742 c_i > 1 seams.]
+- **10.9 for c_i > 1 (repairs Annals l.1999 for every c_i).** Two substitutions, as R14 proposed:
+  - Step 3: rho(F^j) and rho(F^{j+1}) both lie on foot(U) ∩ foot(U'), the touching path of the crossed pair. This is
+    a simple path inside W (Thm 7.4), so consecutive rho's are joined inside W. This is Annals' l.stringpair argument.
+  - Step 4, a != b: if a = b, then R^-, R^+, U and U' would be four distinct C_i tiles at one vertex. That is excluded
+    for c_i > 1 ("no vertex in 4 tiles", l.1999 / T3).
+  - The pinch argument is unchanged: R^- touches T0 and T0^i (T4 / l.1999).
+  - Steps 1, 2 and 5 are unchanged. [cert: R14 S1, seam = meet of the interiors, 9,742/9,742.]
+- **R14-6** (Lemma 8.2 at c_0 = 1) is closed by 10.9, per R14 sec. 8.2.
+- **Lemma 8.1 package status:**
+  - Proved for every c_i >= 1: c_i > 1 by 10.7 + L27; c_i = 1 by 10.8 with G1 strings.
+  - The l.stringpair step of 9.8 is proved for every c_i (10.9 + this section).
+  - R14: PASS with fixes, all now written.
+  - Row 15 as a whole still depends on Lemma 9.6 (sec. 10.10): the 208 unit-unit edge pairs at circles with two unit
+    parents. R14's review predates that finding.
+
+### 10.12 M15: Lemma 9.6 at Diamond circles, for all k [proved] (`annals_96diamond.py 1500`, log `annals_96diamond_1500.log`)
+This closes the Diamond part of the gap in sec. 10.10.
+
+Setting: the Diamond circles are two chains D_k^{+-}, c = 2k(k+1), k >= 2, each D_{k+1} the child of D_k's quadruple
+that keeps both unit parents.
+
+Steps:
+- **AFF [proved].** q.v and q.a are affine in k. The affine formula is invariant under the forest step (v21 -> v21 - i v32,
+  v13 -> v13 + i v32, and the same for a), symbolically in k. With the k = 2 data this holds for every k by
+  induction.
+- **PAT [by construction, checked].** Every 9.6 pair at D_k has a k-independent label pattern, and its relative data
+  X(k) = (2 Δcent, Δslope) is affine in k: Def. 9.3's placements are linear in v, a, and cent(T0) and sigma cancel.
+- **REL [proved].** 28 patterns per chain satisfy 9.6's conclusion at every k = 2..26.
+  - The conclusion is an equality of X(k) with one of <= 16 affine targets. 25 > 16, so some target matches at >= 2
+    values of k, hence identically.
+  - Relations used: S (20 patterns), L (4, Diamond-Diamond), and L* (4, unit-unit of the SAME unit circle).
+  - Same-circle unit L* pairs are compatible: the unit odometer is the restriction of Q(x) = x·A x/2 - (A_11 x_1 +
+    A_22 x_2)/2 (it takes the values 0, 0, 0, A_12 = Im z on s_0, the BASE identity). Then
+    h(x - lam) + (A lam).x = Q(x) + const.
+- **NOREL [proved].** Exactly 4 patterns per chain fail 9.6's conclusion. All are unit-unit pairs of the two DIFFERENT
+  unit circles, with constant offset and constant slope difference in k (edge contact). So their compatibility is
+  one finite computation, the same for every k, and it holds.
+- **SEP [proved, given SHAPE].** 76 patterns per chain never meet in range, and they never meet for any k > 26.
+  - SHAPE: the pieces are odd-L1 balls (units: radius 0; D_m: radius m about a vertex). This is checked to k = 26 and
+    holds for all k by the diamond identification of sec. 9.7.
+  - Meeting needs doubled-centre L1 distance <= 2(m1 + m2) + 4.
+  - Most patterns have an affine margin that is non-decreasing and > 4 beyond the range.
+  - 12 are borderline (margin 4) with an axis-aligned offset (|Δ| <= 1 on one axis, constant). Then the facing tips
+    are 3 or more apart, so the pieces don't meet.
+  - 4 have index projections separated by >= 2, the gap affine and non-decreasing. All 4 have a Diamond partner. The
+    unit-partner branch of PROJ had a parity slip (R14 NIT). It was never reached and is now removed; the log is
+    unchanged.
+  - REL's pigeonhole needs T + 1 values of k (T <= 16 targets; 25 are checked). The docstring's "2T + 1" was wrong
+    (R14 NIT) and is corrected.
+
+**Reachability (does otileR's induction use these pairs?) [argument].** Yes, at least for 2 of the 4 patterns per
+chain.
+- The NOREL patterns are the S-placements of the unit parent in slot P2 at s = 1, 3, and in slot P3 at s = 0, 2.
+- s = 0 is R_i^+ and s = 3 is R_i^-, since i^3 (v + iv)/2 = (v - iv)/2. So (P3, s = 0) and (P2, s = 3) are exactly the
+  pairs (h_{R_i^±}, h0) whose compatibility Lemma 9.8's proof takes from "inductive application of otileR to the
+  sublattice adjacency of h_{R^±} to h0", when C0 is a Diamond and C_i a unit parent.
+- 9.8 at a Diamond C0 is invoked whenever otileR's induction from a larger circle reaches an L-adjacent pair of Diamond
+  pieces (e.g. the L figure pairs with a Diamond T_1^±).
+- The s = 1, 2 placements arise in otileR's own S-part recursion. Not traced numerically.
+- So the gap was genuinely needed, and the computation below is not just a robustness check.
+
+**Label.** [proved] for all k. The argument is symbolic in k where it matters (AFF: affine formula plus step invariance,
+sympy). The finite checks at k = 2..26 lift to all k by affinity (an affine quantity equal at 2 values is constant;
+pigeonhole for REL) and by the affine separation margins (SEP). It is not merely [cert] in range. The SHAPE input (tiles
+are odd-L1 balls) uses the sec. 9.7 diamond identification for all k.
+
+**Consequence.** At every Diamond circle, every Lemma 9.6 pair either satisfies the conclusion (L, L* of one circle,
+or S), or is one of the 4 unit-unit edge pairs, which are compatible. The two c = 4 Ford circles are explicit finite
+cases: their 8 edge pairs are compatible by the exact check in `annals_96fd.py`, which is a proof for those two
+circles. So the 208 edge failures of sec. 10.10 are all covered, for every k.
+
+**What remains of Lemma 9.6 for otileR (honest scope).**
+- Generic circles: the conclusion holds [cert to 1500]. The identities for the figure's pairs are proved (sec. 9.3);
+  completeness of the pair list rests on the T6 layout (Lemma 7.3, [cert] + proof-read).
+- Ford circles with c > 4: edge-contact pairs satisfy the conclusion [cert to 1500: 0 edge failures among 896 Ford
+  circles], and corner failures are harmless [proved, 10.10]. The Ford circles are a two-parameter family (Farey
+  data), not one affine chain, so the argument above does not apply directly. A proof would use the explicit Ford
+  tiles and odometers of sec. 4 (identified with Def. 9.3 symbolically, sec. 9.6).
+- Diamonds and c = 4: [proved] (this section).
+
+### 10.13 M17: Lemma 9.6 at Ford circles c > 4 [proved given the cited layout; layout cert] (`annals_96ford.py 1500`, log `annals_96ford_1500.log`)
+- **Structure first.** The edge-contact 9.6 pairs at all 896 Ford circles with 4 < c <= 1500 fall into exactly 4 layout
+  signatures: line in slot 3 or slot 2 (mirror images), each with second parent Ford or unit. Within a signature, the
+  labelled pair list and the relation found are identical for every circle.
+- **Reduction to sec. 9.3 [proved].**
+  - With the line in slot 3, the quadruple is in Annals' normalisation: C1 = q.P[0] youngest, C2 a parent of C1,
+    C3 = the line a parent of C2 (checked).
+  - Under the labels of `annals_96sym.py` (S-placement (C_i, s) = R_i^{(s+1) mod 4}; subodometer (j, ±) = T_j^±; right-
+    neighbour subtiles = R_j^t by e.leftdecomp), every Ford edge pair is one of the pairs 96sym proves:
+    - R-part: the 8 placements R_1^t, R_2^t, each S-adjacent to h0. 96sym proves this for all 12.
+    - S-part: the 10 figure T-R pairs not involving the line (T_3, R_3^t). The relation on the real circle is
+      exactly 96sym's: L for (R10,T1-), (R11,T1-), (R12,T1+), (R13,T1+), (R20,T2-), (R22,T2+); S for the other 4.
+  - 96sym's identities use only Lemma 5.1(a)-(c) in the basis {v21, v32, a21, a32}. These hold for proper quadruples
+    with a line (sec. 5, corrected base; [cert] L72/L101). For a unit C2, the L relation is R14-5's unit
+    left-lattice adjacency (sec. 10.11).
+  - So for every Ford circle in this normalisation, 9.6's conclusion holds for these pairs as an identity.
+  - Line in slot 2 [proved; replaces an earlier heuristic]. The earlier "mirror by sec. 5 conjugation" argument was
+    heuristic: conjugation reverses clockwise, so the image quadruple is not proper (R14 sec. 10). It is replaced by
+    R14's direct check, `analysis/referee_14/r14_96.py`. Every one of the 36 Ford edge-pair patterns (18 per line
+    slot) is a sympy identity in its OWN parent normalisation. For slot 2 that is L ∈ par(C1), L ∈ par(C3),
+    C3 ∈ par(C1), with v(4,1) = -(v(L,1) + v(3,1)). Mutants hold in 0/36. Rerun here from a scratch copy:
+    "Ford patterns: 36, not identities: 0, RESULTFORD PASS". The mapping in `annals_96ford.py` stays as a numeric
+    cross-check.
+- **Completeness (COMP) [cert to 1500].** The Ford edge-pair list equals the figure list minus the line pairs, in all
+  896 circles. This is the Ford case of Lemma 7.3's T6. Lemma 7.3's statement covers Ford circles; its proof
+  delegates them to sec. 4 ("already addressed"). So it has the same footing as generic T6: [cited], plus [cert] here.
+  A self-contained proof would derive the layout from the explicit Ford blocks (sec. 4; L21 P1 sec. 3.2). Not written.
+- **Corner contacts** at Ford circles (the 7,184 9.6 failures of sec. 10.10) are irrelevant for otileR [proved,
+  10.10].
+- **Conclusion for Lemma 9.6 as otileR uses it.** Every circle is now [proved] given the cited T6 layout (generic and
+  Ford):
+  - generic: secs. 9.3, 10.10;
+  - Ford c > 4: this section;
+  - Diamond, all k, and Ford c = 4: sec. 10.12, which needs no layout citation (the SEP/SHAPE argument).
+- **Not done (requested for L26/L27):** a standalone lemma describing where a Ford block's decomposition seam meets
+  ∂F. The COMP data above (which subtiles of F touch which neighbour placements) is the raw input. Flagged as next.
+
+### 10.14 M18: Ford seam lemma, vertex level (for (DF), L25 CHAINS.md 2.3) [proved from LAYOUT + LATTICE; all of it cert] (`annals_fordseam.py 1500`, log `annals_fordseam_1500.log`)
+**Canonical frame.**
+- C0 is a Ford circle with Farey parents of sizes q1 > q2, q1 + q2 = q (q2 = 1 when the second parent is a unit).
+- Line (1,0), line in slot 3. This is Annals' normalisation: C1 = the q1-circle, C2 = the q2-circle, C3 = the line.
+- F = [0,q)^2, as local squares named by their lower-left corner. Corners at a vertex are NE/NW/SW/SE.
+- The other classes are images under a symmetry of the square: the other line transposes the frame, and line in slot
+  2 mirrors it. Exactly 4 classes occur, 224 circles each to 1500.
+
+**LAYOUT** (sec. 4 Ford tile with its Def. 9.3 subtiles; REPORT 9.6). The owner of local square (a,b):
+| block | condition |
+|---|---|
+| T2- (q2-block) | a < q2 and b < q2 |
+| T1+ (q1-block) | a >= q2 and b < q1 |
+| T1- (q1-block) | a < q1 and b >= q2 |
+| T2+ (q2-block) | a >= q1 and b >= q1 |
+
+T1+ and T1- overlap on [q2,q1)^2.
+
+**LATTICE.** Lambda = <(q,0), (q2,q)> (L27 CH.md sec. 7 Fact 2 in this frame). The right-lattice tiling uses
+iLambda = <(0,q), (-q,q2)>.
+
+**Lemma (Ford seam) [proved from LAYOUT + LATTICE, elementary].** F's decomposition seam meets ∂F in exactly 4
+vertices. At each, F owns exactly 2 squares, from two different blocks:
+| end | inside (F) | outside, LEFT tiling F + Lambda | outside, RIGHT tiling F + iLambda (S-partners of F) |
+|---|---|---|---|
+| E1 x = (q2,0) | NE T1+, NW T2- | SW, SE in F - (q2,q), local (2q2-1,q-1), (2q2,q-1): SW = T1- if 2q2-1 < q1 else T2+; SE = T1- if 2q2 < q1 else T2+ | SW, SE in F - (0,q), local (q2-1,q-1), (q2,q-1): both T1- |
+| E2 x = (0,q2) | NE T1-, SE T2- | NW, SW in F - (q,0), local (q-1,q2), (q-1,q2-1): both T1+ | NW in F + (-q,q2), local (q-1,0): T1+; SW in F + (-q,q2-q), local (q-1,q-1): T2+ |
+| E3 x = (q1,q) | SW T1-, SE T2+ | NW, NE in F + (q2,q), local (q1-q2-1,0), (q1-q2,0): NW = T2- if q1-q2-1 < q2 else T1+; NE = T2- if q1-q2 < q2 else T1+ | NW, NE in F + (0,q), local (q1-1,0), (q1,0): both T1+ |
+| E4 x = (q,q1) | NW T2+, SW T1+ | NE, SE in F + (q,0), local (0,q1), (0,q1-1): both T1- | NE in F + (q,q1), local (0,0): T2-; SE in F + (q,-q2), local (0,q-1): T1- |
+
+Proof: each named square, moved by the stated lattice vector, lands in [0,q)^2, and LAYOUT gives its owner. The ends
+are where LAYOUT's owner changes along ∂F, and the 4 corners of F are single-block. No other vertex of ∂F has inside
+squares from two blocks: along each side the owner changes exactly once.
+
+**Relations at the seam ends** (annals_web L/R/S, plus L* and the unit L of R14-5; identical in all 896 circles, for
+q2 = 1 and q2 > 1, and for 2q2 < q1 and 2q2 >= q1). For the RIGHT-tiling (S-partner) owner of each outside square:
+- **to F:** always S. They are S-partners.
+- **to the inside piece owning the OPPOSITE square:**
+  - E1: SE (T1- vs T2-) S; SW (T1- vs T1+) L.
+  - E3: NW (T1+ vs T2+) S; NE (T1+ vs T1-) L.
+  - **E2: NW (T1+ vs T2-) none; SW (T2+ vs T1-) none.**
+  - **E4: NE (T2- vs T1+) none; SE (T1- vs T2+) none.**
+- So exactly 4 (outside square, opposite inside square) pairs per Ford circle have NO admissible relation, at the two
+  seam ends E2 and E4. These are L25's "Ford corner configurations" (4 per Ford circle, CHAINS.md 2.3), now located
+  and described.
+- For the LEFT-tiling owners, the relation to F is none (they are pieces of left neighbours), and to the opposite
+  piece it is mostly none, with L at E1 SE and E3 NW when 2q2 >= q1.
+
+**Status.**
+- The lemma is [proved] from LAYOUT + LATTICE.
+- LAYOUT and LATTICE are [proved/cited]: the sec. 4 Ford identification and L27 Fact 2.
+- The whole table, including the relations, is [cert] on all 896 Ford circles 4 < c <= 1500.
+- The relation column is [cert] only. A proof would be the 96sym-style identities for these specific pairs. They are
+  not among the 18 figure pairs.
+
+## 11. Self-proving Lemma 7.3 T6 (M20: inventory and plan)
+
+### 11.1 T6 as stated (e.tgooddecomp, l.1478; proof l.1606-1614)
+- **Statement.** If c_1 >= c_2 > 1, then among the labelled tiles of Fig. f.righttile (l.1414), the subtile T_i^±
+  intersects only those drawn adjacent to it or with overlap. Moreover:
+  - foot(T_1^+) ∩ foot(T_2^+) ⊆ foot(Q_2^+) ∩ foot(T_2^+);
+  - foot(T_1^+) ∩ foot(T_1^-) ⊆ (foot(Q_2^+) ∩ foot(S_3^-)) ∪ foot(Q_4^-) ∪ (foot(Q_3^+) ∩ foot(S_2^-)).
+- **Annals' proof.** "Both are consequences of the application of Lemma 6.1": the conclusion of Lemma 6.1 for the
+  tilde tiling of Claim 7.7. The first part is "intersecting pairs are exactly the pairs in E". The inclusions follow
+  from "the intersection of an E-pair is a path between rho(F) and rho(F')", with the rho chosen in Claim 7.7's proof.
+- **Scope.** The proof of Lemma 7.3 (l.1520) sets Ford and Diamond circles aside and assumes no line and at most one
+  unit parent (c_0 > 4, c_1 > c_2 >= 4 after normalisation). T6 is used generically (9.6 completeness, 9.10, 10.3).
+
+### 11.2 Every Annals input T6 depends on, and its status here
+| input | where | status in this repo |
+|---|---|---|
+| Lemma 7.3 T1-T5 for the smaller quadruples (C_1,C_4,C_2,C_3), (C_2,C_3,C_5,C_6) | induction (l.1520) | proved jointly with T6 by the same induction; [cert] to 1500 (`annals_tiles73.py`) |
+| Lemma 5.1 lattice rules, e.lattice.determinant | l.898-907 | cited; symbolic engine `annals_96sym.py` uses only (a)-(c) |
+| Lemma 7.2 (subtile translation integrality) / Def. 7.1 offsets | l.1346-1349 (d.T0, e.tdecomp) | [proved] symbolic (secs. 9.3-9.4) |
+| e.leftdecomp, the R_i^t | l.1423 | [proved] symbolic (9.3) |
+| e.soddy (area identity 2c_1 + 2c_2 + 2c_3 - c_4 = c_0) | l.285 | algebraic identity (Descartes), to be checked symbolically |
+| Claim 7.5 c.outtouch | l.1524 | statement [cert]; reduction to T4/T5 instances "one can check": TO DO symbolically |
+| Claim 7.6 c.doubledecomp | l.1538 | **ill-posed** in one tangency order (sec. 5.2); fix = restrict to triples with no overlapping pair [cert]; Q_4^- = S_4^+ [proved]; reduction to T4/T5: TO DO symbolically |
+| Claim 7.9 c.isolatetwin | l.1652 | **[proved]** (sec. 5.4), given T1 and step (ii) (Claim 7.6) |
+| L^+ path argument | l.1675-1682 | proof read; last inference fixed (sec. 5.5); [cert] |
+| Claim 7.7 c.applytop (verification of P.graph, P.periodic, P.ints, P.threes) | l.1558, proof l.1645-1684 | [cert]; each hypothesis to be proved (plan below) |
+| Lemma 6.1 l.topological | l.1089, proof l.1109ff | statement [cert] in application; proof correct with a fixable gap (sec. 6: edge-graph footprints), rest **read in outline only** |
+| Fig. f.righttile / f.doubledecomp adjacency ("drawn adjacently") | tile4.tikz, l.1514 | figure parsed (`fig_tile4_adjacency.txt`); real layout = figure [cert] (`annals_fig.py`) |
+| Fig. f.sixdecompositions (tangency orders) | l.1639 | relevant to Claim 7.6's scope (sec. 5.2) |
+
+### 11.3 Plan (proof by induction on the forest, T1-T6 together, as Annals)
+- **P1. Claim 7.5, symbolic [planned].**
+  - Task: for each triple of mutually adjacent tiles of Fig. f.righttile not all in T_0, show that the offsets are
+    exactly those of a T4 or T5 instance for (C_1,C_4,C_2,C_3) or (C_2,C_3,C_5,C_6).
+  - Method: identities in the {v21, v32, a21, a32} basis, reusing the 96sym engine. All 18 tiles are covered.
+  - Base case: all three tiles unit squares, a finite check.
+  - Checker: symbolic, plus the existing cert to 1500.
+- **P2. Claim 7.6, restricted, symbolic [planned].**
+  - Task: the same reduction for Fig. f.doubledecomp, restricted to triples not inside one T_1^± and with no
+    overlapping pair.
+  - Parse f.doubledecomp's adjacency the way tile4 was parsed.
+  - Show the restriction keeps every triple that Claim 7.7's proof uses (the rho choices and P.ints pairs).
+- **P3. P.graph and P.periodic [planned, finite + symbolic].**
+  - P.graph: G is the L-periodic graph on the tilde tiles with the figure's adjacencies. It is a finite quotient
+    graph, and 3-connected planar triangulation is a finite check on the quotient plus its periodic embedding.
+  - P.periodic: the area identity, by symbolic Descartes plus c_4 = |Q_4|.
+- **P4. P.ints, P.threes [planned].**
+  - Both come from P1, P2, Claim 7.9 [proved] and the L^+ argument (fix of 5.5).
+  - Write out the rho assignment for every face of G, symbolically by label.
+  - Show consecutive rho's are joined inside one touching pair, by naming the pair per face pair: a finite table over
+    the quotient faces.
+- **P5. Lemma 6.1, full proof [risk item].** Write a complete proof under the edge-graph footprint convention (sec. 6).
+  - Plan A: Annals' homotopy argument, written out in full, including the cut-vertex step.
+  - Plan B, if A stalls: a degree/area argument. The tiles' disks, glued along the paths required by P.threes, form
+    a periodic cell complex whose quotient is a torus (Euler characteristic from the triangulation). The covering
+    map has degree 1 by P.periodic's area identity, hence is a homeomorphism.
+  - Either way, a checker on the real data to c >= 600: tiling, intersections = E pairs, each a path between the
+    rho's (already in `annals_tiles73.py` T74/C77; extended to the rho paths).
+  - If Lemma 6.1 as stated is false, give a counterexample with a certificate (as for 8.1).
+- **P6. T6 from Lemma 6.1 [planned, short].** The conclusion gives "intersecting ⇒ E-pair" (first part of T6). The
+  paths between the rho of P4 give the two inclusions, with the rho choices named in P4.
+- **P7. Ford circles with a unit parent (q2 = 1; outside T6's hypothesis c_2 > 1) [planned, elementary].**
+  - Ford tiles and Ford lattices are explicit: LAYOUT and LATTICE, sec. 10.14.
+  - So 9.6's pair-list completeness at Ford circles follows directly: neighbouring tiles are explicit blocks. This also
+    replaces "Ford layout cited" in sec. 10.13.
+- **Order and checkpoints.**
+  - M21: P1 + P2. M22: P3 + P4 + P6. M23: P5. P7 fits into M21 or M22.
+  - Each step gets a checker to c >= 600 (symbolic where possible), with any counterexample certified.
+- **Risk.**
+  - P5 is the topological core. Plan B avoids Annals' contraction argument but needs a careful cell-complex
+    construction.
+  - P2 needs the six tangency orders. The restriction (no overlapping pair) might not suffice in a tangency order not
+    yet examined. The cert to 1500 says it does in all occurring orders.
+
+### 11.4 M21 (P7): Lemma 9.6 at Ford circles with a unit parent, all q [proved] (`annals_96fordunit.py 1500`, log `annals_96fordunit_1500.log`)
+- **Scope.** These circles lie outside T6's hypothesis (c_2 > 1). There are 4 successor chains (two lines × two unit
+  circles), q = 3, 4, ..., with 144 circles to 1500. Until now their 9.6 pair-list completeness was [cert] only.
+- **Method** (as 10.12, with an exact separation criterion):
+  - AFF: (v, a) are affine in q and invariant under the forest step (sympy).
+  - PAT: all 56 candidate label pairs per chain are enumerated with no meeting condition, so the list is
+    q-independent. Their relative data AND block intervals are affine in q.
+  - SHAPE: every piece is an axis-parallel square block. For all q this follows from REPORT 10.14 LAYOUT (sec. 4 =
+    Def. 9.3, REPORT 9.6); it is checked in range.
+  - For blocks, "share a vertex" holds exactly when both axis gaps are <= 1, and "corner only" exactly when both
+    equal 1.
+- **Result, per chain:**
+  - 20 patterns satisfy 9.6's conclusion at all 36 values of q, hence identically (pigeonhole, T + 1 = 17 <= 36);
+  - 8 are corner-only for every q (both affine gaps equal 1 throughout, hence constant). These are harmless for
+    otileR (10.10). They are the Ford corner contacts.
+  - 28 never meet: an axis gap >= 2 that is affine and non-decreasing, so separated for every q.
+  - There are no edge-contact failures.
+- **Consequence.** Lemma 9.6, as otileR uses it, is [proved] at Ford circles with a unit parent for all q, with no
+  appeal to T6. This closes the scope hole of USES sec. 5.
+
+### 11.5 M22 (P1, P2): Claims 7.5 and 7.6, symbolic
+**P1, Claim 7.5 (c.outtouch) [proved, given the induction hypothesis]** (`annals_75sym.py`, log `annals_75sym.log`).
+- Fig. f.righttile has 22 triangles. The 18 that contain an R tile are Claim 7.5's scope.
+- Each of these 18 triples is an EXACT instance of T4 or T5, at some rotation s, for one of the two smaller
+  quadruples:
+  - Q1 = (C1; C4, C2, C3): 6 T4 and 6 T5 instances;
+  - Q2 = (C2; C3, C5, C6): 4 T4 and 2 T5 instances, using only v(C3,C2).
+- So by the induction hypothesis (Lemma 7.3 T4/T5 for Q1 and Q2, plus T2 for the rotation) each triple is a touching
+  triple.
+- No T3 instance and no C5/C6 vector is needed. The all-unit exception does not arise, since c1 > c2 >= 4.
+- Mutation: shifting R10 by v21 destroys all 3 of R10's matches.
+- POLY: every offset is linear (degree 1) in the two parameters v21, v32 ∈ Z[i], with Gaussian-rational
+  coefficients. Each match is an identity of linear forms, hence valid for every circle in scope.
+
+**P2, Claim 7.6 (c.doubledecomp) [proved in the restricted form the proof uses]** (`annals_76sym.py 600`, log
+`annals_76sym_600.log`; figure facts `fig_tile5_adjacency.txt`, derived only).
+- Q1's vectors in q's basis come from the inverse forest step: u21 = v(C2,C4) = v21 + i v32, u32 = v32,
+  u13 = v(C4,C3) = v13 - i v32. With these, the Def. 7.1 piece offsets Q_i^± and S_i^± are linear in (v21, v32).
+- VAL: these offsets equal the real Def. 9.3 placements for all 2,384 pieces of the generic circles to 600 (exact).
+  This validates the inverse-step derivation and the cyclic relabelling (C4, C2, C3).
+- S_4^+ = Q_4^- is an identity.
+- Every triple of pairwise adjacent figure tiles among the C2/C3 pieces {T2±, T3±, Q2±, Q3±, S2±, S3±} (not inside one
+  T1±, no overlapping pair) is an exact T4 instance for Q2 = (C2; C3, C5, C6), using only v(C3,C2). There are 6:
+  - (Q2+, T2+, T3-), (Q2+, S3-, T2+): the two rho triples of Claim 7.7;
+  - (Q2-, Q3+, T2-), (Q3+, S2-, T2-), (S2+, S3-, T2+), (S2-, T2-, T3+).
+- These do not involve C4, so they are independent of C4's tangency order (Fig. f.sixdecompositions). This is the
+  form Claim 7.7's proof uses. Triples containing a C4 piece (4 in the figure) are reported and not used; that is
+  where the ill-posedness of sec. 5.2 lives.
+- POLY: linear in (v21, v32), as in P1.
+
+**Induction hypothesis used.** Lemma 7.3 T2/T4/T5 for Q1 and Q2. When Q2 (or Q1) is a Ford or Diamond quadruple, this
+is sec. 4's explicit case: [cited], and [cert] in `annals_tiles73.py` (T4/T5 for all circles to 1500).
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1127,6 +1504,13 @@ of Def. 9.1):
 | `annals_s81_c1.py K`, `annals_s81_c1_1500.log` | Lemma 8.1 for c_i = 1: no 4-grid string (literal statement false); G1 fix: uniqueness, concatenation, UNI | 1500: 5 s |
 | `annals_stringpair_c1.py K`, `annals_stringpair_c1_1500.log` | l.stringpair step of 9.8 for c_i = 1 with G1 strings: RS, IN, SP, ENDP, SUB, NB | 1500: 20 s |
 | `annals_96fd.py K`, `annals_96fd_1500.log` | Lemma 9.6 pairs by kind, conclusion, contact type, compatibility (L25's counterexample, independent code) | 1500: 1 min |
+| `annals_unitL.py`, `annals_unitL.log` | R14-5: unit-odometer left-lattice adjacency, BASEA, compatibility (sympy) | seconds |
+| `annals_96diamond.py K`, `annals_96diamond_1500.log` | Lemma 9.6 at Diamond circles for all k: AFF (sympy), PAT, REL, NOREL, SEP, SHAPE | 1500: 16 s |
+| `annals_96ford.py K`, `annals_96ford_1500.log` | Lemma 9.6 at Ford c > 4: edge pairs mapped to the 96sym identities (RMAP, SMAP), layout = figure minus line pairs (COMP) | 1500: 24 s |
+| `annals_fordseam.py K`, `annals_fordseam_1500.log` | Ford seam lemma: LAYOUT, LATTICE, seam ends, LEFT and RIGHT outside owners, relations (for (DF)) | 1500: 50 s |
+| `annals_96fordunit.py K`, `annals_96fordunit_1500.log` | P7: Lemma 9.6 at Ford circles with a unit parent, all q (AFF, PAT, REL, corner-only, SEP; exact block criterion) | 1500: 19 s |
+| `annals_75sym.py`, `annals_75sym.log` | P1: Claim 7.5 triples = T4/T5 instances for Q1/Q2, symbolic, linear in (v21, v32) | seconds |
+| `annals_76sym.py K [fig]`, `annals_76sym_600.log`, `fig_tile5_adjacency.txt` | P2: Claim 7.6 restricted: VAL of Q/S offsets vs real placements; C2/C3 triples = T4 instances for Q2 | 600: 30 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |

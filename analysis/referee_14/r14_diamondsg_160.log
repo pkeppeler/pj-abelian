@@ -1,0 +1,11 @@
+KEYCMP keys realised at k >= 41: mine 160, L24 non-early list 160, equal: True; mine-ref 0, ref-mine 0
+KMAX = 160: checks 103032, dev values {'dev=0': 103032}
+keys: 280; last new key first appears at k = 11; keys first seen at k > 11: 0
+multi-step reductions needed (one rule not enough): 0
+POLY per key: {('ok', 'few k'): 120, ('ok', 'k-range>=3'): 160}
+failures: 0 []
+RESULT PASS
+
+real	1m19.639s
+user	1m18.941s
+sys	0m0.130s

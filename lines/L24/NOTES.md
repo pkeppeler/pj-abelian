@@ -145,3 +145,25 @@ G_S(y) - g(y) = -1 outside.
 ### 1500 runs
 seamend 1500 done (log committed). thick 1500 was killed (memory, running alongside others); to be rerun alone.
 thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
+
+## Diamond corners + R13-1 transfer (LAP 8.5)
+- diamondsg.py: SG one-owner clause at Diamond corners, sec. 4 normalisation, all k >= 2. dev = G_S(y) - g_k(y) is a
+  degree <= 2 polynomial in (x1, k) per key (owner, side, r, end flags, exit, parities, rule indices, signs); each key
+  vanishes on a 3x3 grid (2-D) or 3 values (1-D). k <= 80: 25,912 checks, 280 keys, all dev 0; last new key at k = 11.
+  First version mislabelled the left unit parents (beta swapped) and expected the pieces to be disjoint; both fixed
+  (D_lo ∩ D_hi = twin tile T_{k-2} + (0,2)).
+- LAP 8.5: written the transfer argument (orbit [cited], equivariance + FD-ID [cited; cert], invariance of eps/dev
+  [proved]). LAP secs 2-6 unchanged.
+- junit_tc_600.log committed: (JC) at all 3,360 junction and 108 centre (x, y).
+- thickweb_1500 and thick_1500 were OOM-killed again; both queued to rerun alone (runall4.sh, runall5.sh).
+- diamondsg_300.log: 361,192 checks, dev 0, same 280 keys, last new key k = 11.
+- Completeness made [machine-proved] (orchestrator: no range check alone): diamondz3.py encodes diamondsg's key in z3 LIA
+  for symbolic k and proves P1 (pieces/twin overlap, k >= 3), P2/P2' (single-rule evaluation), P3 (one owner), P4 (every
+  key in the 280-key list, all k >= 2), P5 (early keys absent for k >= 8), P6 (1-D keys: x1 affine in k), P7 (unit
+  mixed differences = beta; the unit-parent lemma, also discharging R13-4). Degree correction: unit-owned keys have dev
+  of degree <= 3 (fitted slope depends on k), so 1-D keys use >= 4 values; 2-D keys are all diamond-owned (degree 2).
+  Non-vacuity: diamondz3_mut.py (every key realised by the encoding, beyond the data for non-early keys).
+- R14 sec. 11 fixes to LAP 8.5: (a) explicit degree bookkeeping including the owner's fitted affine part (one block);
+  (b) Diamond transfer uses only rho (L23 10.4) + shifts (chains related by -(17+12i) + 24 + 24i = 7 + 12i); conj
+  dropped; Ford: whether rho + shifts suffice is flagged as unchecked (conj would inherit L23 10.4's gap).
+- Ford orbit: C_pq = (q^2, 1, 2pq) for all reduced p/q (Annals 4.1); vertical shift reduces to 0 <= p < q, rho + horizontal shift gives the line Re z = 2. So rho + shifts suffice for Ford too; conj unused.

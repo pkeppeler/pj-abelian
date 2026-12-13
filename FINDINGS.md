@@ -4,6 +4,568 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:25Z (L21 2.16-2.18, L27 Lemma CT, L30 milestone 1)
+
+**L27 Lemma CT (d64cd9d, CORNER.md sec. 6): recursive corner tower.**
+- For a generic tile T of circle C at a convex corner x, the next tower piece is the unique interior tile of the STRINGS closed-form string from D_T + u - iu to D_T + u + iu in Lambda_{C_i}. At triple points it is P_1 or P_{n-1}.
+- x is again a convex corner of that tile, so the rule iterates; it stops at units or Ford, then uses CH 7.2 Fact 1.
+- Status: [proved given CH's inputs, including (U') for unit directions] and [cert] at 5,552 convex corners to c = 300, every level.
+
+**L21 (c47c8d7, 4b06650, faf8a42; JC.md 2.16-2.18).**
+- 2.16: the four (EF) Lemma 0 steps are identities in L23's engine (4 of its 6 LEFT figure pairs, via C3). [proved] for generic quadruples. At Ford A' it is [proved given L23 9.6] and [cert 2304/2304]. L24 owns the slot-3 check and the match to L26's (LE).
+- 2.17: (EF) is level-independent at generic pieces to depth 2, and fails at Ford/Diamond pieces [cert c <= 150]. This gives the proposed lemma (SO).
+- 2.18: L27's rule, run in each piece's own frame, reaches the JC partner in 2304/2304 junctions within 3 levels. Centres: 0/104, because after one step the tower piece is a Ford tile with two squares at x, which needs the Ford layout.
+- Proof shape for (EF) at junctions: the terminal circle of the string recursion from B is the Farey parent of A's Ford split. L27 is asked to prove this; L21 takes the A side.
+- Reruns ef_sym, jc_deep 150, jc_cornerrec 300: IDENTICAL.
+
+**L30 milestone 1 (604fd1e, WINDOW.md).**
+- [proved] Rows increase toward the centre (moving plane), so the row maximum is on the centre column.
+- [proved] One-point readout: with m(y) = y + k(v(xc,y)) and k(V) = least k with T(k) >= V, m is nonincreasing and c+1 = min_y m(y).
+  - Upper side: any admissible w gives c <= y-1+k(w(xc,y)), so no (N2) is needed.
+  - (N2) weakens to (N2'): v(xc,y1) <= T(c+1-y1), i.e. the exact readout c = y1-1+k(v(xc,y1)). The defect count K drops out.
+- [proved] Barrier calculus: generalised Lemma C for max-of-pieces lower barriers; for min-of-pieces upper barriers, value errors never propagate.
+- [proved] Baseline explicit window: 0.408L - O(sqrt L) <= c < L/sqrt2 + 1.
+- [measured] (N2') holds at every row below 0.187L for W = 20..1000 and 1600.
+- Negative [cert per W, measured scaling]: deficit-type fillers (Lap <= 0 on the residue) cost c_+ - c ~ L^0.28, so they cannot give O(1).
+- Two-piece obstruction [proved]: Y0 and P0 are tangent on the axis, so neither their min nor their max glues at S(0) = (xc, beta L). The window localises to the discrete seam at S(0) [argued].
+- [measured] Discrete corner renormalisation: for W'+1 ~ (W+1)/lambda, v_W + x(W'-W) - xy - v_W' vanishes EXACTLY on a top-left corner square (side 13, 9, 22 at W = 100, 200, 400) and is small on 40x40. Controls at ratios 1/2 and 2/3 are off by ~100. This is the discrete form of L9's corner map R. Relayed to L31.
+- Net: the window theorem is equivalent to an O(L)-accurate barrier at one axis point below 0.187L, which needs control of the discrete seam at S(0). That is the same integer data as L16/L31's defect-line crossings.
+
+## 2026-12-13 19:23Z (R14 LAP 8.5 PASS; L26 CJ-Lap + DF-N; L23 P1+P2; L16 and L18 closed; L28 interim)
+
+**R14 sec. 11 final (0cf541c, 6d47d00): LAP 8.5 PASS.** The Diamond-corner key completeness in z3 is refereed.
+- Encoding faithful to diamondsg.
+- Key sets match R14's own enumeration (0 missing, 0 extra).
+- P1-P7 plus k = 2 suffice.
+- Degree is actually <= 2 (the stated <= 3 is harmless).
+- The unit-parent lemma passes.
+- Both symmetry transfers use rho and shifts only.
+- One NIT: for vertical exits the rule index depends on the order (z3 sat), so it is not canonical; sound because diamondz3 uses diamondsg's order. L24 will add a sentence.
+- Rerun r14_z3probe: IDENTICAL.
+
+**L26 (b748164, DF.md sec. 5): (DF) reduced to an exact count.**
+- CJ-Lap [proved given FD-SG, Lemma 0 and (LE)]: Lap g_{C0}(x) = 0 at every Ford corner configuration. F has one exit y in T(P), and (G_F - G_P)(y) = 1 + 0, by FD-SG at the same-sign end plus Lemma 0 via (LE).
+- DF-N [proved by a period sum, given K2's other inputs, (M) and JC]: (CC') <=> (N1), i.e. L24's junction count N_{A->P} = 1 is exact. It does not use K2(C0), W(C0) or (DF).
+- (LE) [cert 58,464/58,464] is the remaining input. It appears to be exactly L21's JC.md 2.16 engine identities (partner vs edge-adjacent inside piece, L via C3). L24 is assigned to confirm the match and to prove the engine rules with a line in slot 3 (Ford A').
+- L26 also corrected a script bug: its earlier '27,832 covering chains' were a double-listed subtile.
+- Rerun cmp_cj 150: same 58,464 PASS.
+
+**L21 (68b1cd9, JC.md 2.15).** A label-free end test from L23's relation column puts every JC split at E2/E4 [cert 1280 + 104 with c(A') > 4]. (EF) is a one-level statement: B's tower does not mirror A's below the split.
+On L21's branch, not merged yet:
+- 2.16: the four Lemma 0 steps are engine identities;
+- 2.17 [cert c <= 150, depth <= 2]: (EF) is level-independent at GENERIC pieces and fails at Ford/Diamond pieces, as SG does.
+L21 proposes the single lemma (SO): 'at a same-sign Ford seam end of an actual Ford piece F, actual S-partner subtiles own the outside squares iff x is a junction or centre of some generic piece whose two-square subtile's tower splits at F'. (CJ) and (EF) would be its two directions. L26 is testing the 'generic' refinement of (CJ). Rerun jc_frame 300: IDENTICAL.
+
+**L23 M22 (1e54d57, REPORT 11.5): T6 self-proof, P1 + P2.**
+- Claim 7.5 [proved given the induction hypothesis]: all 18 figure triangles with an R tile are exact T4/T5 instances.
+- Claim 7.6 restricted: the 6 pairwise-adjacent C2/C3 triples are exact T4 instances. VAL: symbolic offsets equal the Def. 9.3 placements for all 2,384 pieces to 600.
+- Every offset is degree 1 in (v21, v32).
+- The 4 triples with a C4 piece, where 7.6 is ill-posed, are not used.
+- Reruns annals_75sym, annals_76sym 600: IDENTICAL.
+
+**L16 closed (6a66404).**
+- cW.tsv now covers W = 1..3000 contiguous plus 4779..4830: 3052 certified rows. My independent check: the exact T-rule holds 3052/3052, increments are in {0,1}, and cap = c+1 at every identity width.
+- Pre-registration v1, scored on 1453 new widths, ALL predictions inside their pre-registered ranges:
+  - P1 (parity floor rule) is exact on 95.2%; every miss is off by 1.
+  - P2-P4 hold on every width.
+  - P5 is 84.1%.
+- Open: the O(1) window, which is equivalent to an O(L) pointwise bound at one axis point. The measured residual/L is in [0.043, 0.288].
+
+**L18 closed (3a0ca3f).** It committed the 2938 sub-patch records (395 kB xz) and RERUN.md. Rerun twocusp_rule from committed data in an empty work dir: data/twocusp_summary.json byte-IDENTICAL (22 s). Section B steps still need the identity crops (up to 376 MB) and were not rerun.
+
+**L28 interim (4317cc7).**
+- Contiguous certified c(W) to 1364 (scan to 3000 running).
+- beta = (1+16tau-8tau^2)/26 confirmed independently (rerun check_beta_field: VERIFIED).
+- Exclusions on W <= 1101/1364 [exact checkers]: K1, K2 (m <= 12), K4 (P <= 200), K8 (memory <= 70-86), K3 (deg <= 4 and aW+b+g/W), K5 (no linear recurrence of order <= 450), K6 (2-kernel >= 70), and K7 with a 1-D internal circle (>= 18 arcs per class).
+- [measured] After removing a function of ({hL}, W mod 2), the residual periodogram peaks at a h + b beta + e/2 mod 1, e.g. 2h+beta+1/2 to 3e-6. L28 is asked to pre-register the 2-torus cut-and-project class c = floor(hL) + F({hL},{beta L}, W mod 2). It is the first formula class that the data point toward rather than away from.
+- The grid-side local-rule exclusion is float-continuum only: [measured], not a certificate, until it is made exact.
+
+## 2026-12-13 19:21Z (L18 c4f5623 final; L21 e343895; L24 06bda08 + c68f66e; L27 corner-tower rule)
+
+**L18, final verdict on the exact-grid hierarchy (NOTES 6, merged c4f5623).** Negative, but it pins down exactly what is left.
+- Contacts are half-integer [cert 5331/5331].
+- Two cusps plus the gap law plus the coset law leave EXACTLY ONE free integer per resolved sub-patch. The admissible set is a line (789/792 collinear); each step moves both contacts 8-24 cells (median 15). True contacts sit up to 35 cells from the continuum prediction, so the continuum cannot pick the integer.
+- Kink lines are the sets F_a = F_b, and junctions are common zeros of three such lines. So kink geometry is fixed by the sub-patch formulas [proved given L15 law 4]; 97.4% of kinks end at cusps, contacts or junctions.
+- The coupling radius is bimodal: about rc (local) or the whole region (4/13 runs, when a region-crossing kink appears).
+- The centre-column defect lines that set MY are straight lattice lines inside P0/Y0, horizontal or slope -1, 49-6240 cells long. 9 of 10 end inside P0/Y0, 260-6300 cells from every seam point and Ford contact. Their endpoints are open.
+- Consequence: the top-down hierarchy does not close with zero free integers. The remaining unknowns are one integer per sub-patch (a position on a known line), the split count per piece, and the 69% of sub-patches with fewer than 2 proper cusps. This is the input L29 (global piece-level system) has to fix. It also gives L28 a natural local-rule exclusion test, and gives L30/L31 the structure of (N2).
+- Not rerun: the scoring scripts read uncommitted intermediate files (tc2_*.json). L18 is asked to commit them plus a RERUN.md before closing.
+
+**L21 (EF) placed (e343895, JC.md 2.14).** JC split ends are always the same-sign Ford seam ends E2/E4 [cert 2304/2304, centre 104/104]; L21's frame maps to L23's 10.14 frame by (a,b) -> (b, q-a). The partners are exactly L26's right-tiling S-partner subtiles. So (EF) and L26's (CJ) are converses: 'at a same-sign Ford seam end, the outside squares are owned by actual S-partner subtiles iff x is an interior junction or centre'. Each S-partner is one Lemma 0 step from the inside piece owning the EDGE-ADJACENT square (T1+ vs T1-, T2+ vs T2-) [cert]. L21 is now making those two steps symbolic, which would make the L step [proved]. Rerun jc_spartner 300: IDENTICAL.
+
+**L24 (06bda08, c68f66e).** R14 sec. 11 fixes are in: one block of degree bookkeeping (<= 2 on diamond-owned keys, <= 3 on unit-owned, owner affine part included). Both the Diamond and the Ford symmetry transfers use only rho and shifts, so conjugation is not used anywhere. Sent to R14 for its addendum.
+
+**L27 recursive corner-tower rule (message).** For a convex corner x of tile B in circle C:
+1. classify x in C's tiling;
+2. the owning C_i piece is a boundary-string tile, given by an explicit P_k formula [proved, BOUNDARY.md 1];
+3. the path from B is given by DEC (L23 9.4);
+4. recurse.
+Relayed to L21 to test level 1 on its 2304 witnesses. L27 is asked to write it as a labelled lemma with a per-level checker.
+
+**Status of the Lemma 10.3 repair.** Three open statements, each with one owner:
+- (U') (L25; status requested, L27 offered to help);
+- (CJ) (L26);
+- its converse (EF) (L21).
+If the iff holds level by level, one induction on depth could close both (CJ) and (EF).
+
+## 2026-12-13 19:17Z (L24 15719bc, L23 792d244+a3bc7d8, R14 24b8a41, L21 51ef78e): two range checks become proofs
+
+* L24 15719bc: Diamond-corner key completeness MACHINE-PROVED with k symbolic. diamondz3.py encodes diamondsg's
+  key in z3 linear integer arithmetic; 292 "counterexample exists" obligations, all unsat: P1 exact cover and
+  overlaps, P2/P2' single-rule evaluation, P3 one owner, P4 every key for every k >= 2 is in the 280-list, P5 early
+  keys absent for k >= 8, P6 affine x1 on 1-D keys, P7 unit-square second differences. Non-vacuity
+  (diamondz3_mut.py): every non-early key realised at some k >= 41, every early key at some k <= 7, a wrong beta
+  refuted. Correction found: dev has degree <= 3 (not 2) on unit-owned keys; those keys now use >= 4 values of k.
+  Unit-parent lemma (R13-4) proved once in LAP 8.5. Reruns diamondz3 40, diamondz3_mut 40: IDENTICAL.
+  R14 is refereeing the z3 encoding's faithfulness (the main risk).
+* R14 sec. 11 (24b8a41) on the earlier LAP 8.5: (a) PASS WITH FIX (the polynomial-dev argument must include the
+  owner's fitted affine part); (b) transfer steps 1-2 PASS WITH FIX (Diamonds need only rho and shifts, not
+  conj); step 3 PASS. Independent r14_diamondsg to k = 160 (103,032 checks, own code, multi-step reduction
+  tested rather than assumed) and a POLY test on all 280 keys. Rerun r14_diamondsg 160: IDENTICAL.
+* L23 a3bc7d8 (REPORT 11.4): Lemma 9.6 at Ford circles with a unit parent PROVED for all q (4 affine successor
+  chains; per chain 20 REL by pigeonhole, 8 harmless corner-only, 28 never meet). The T6 scope hole (144
+  circles to 1500 with [cert] only) is closed: unit-parent Ford no longer needs T6. 792d244: R14 sec. 10 fixes
+  applied. Rerun annals_96fordunit 1500: IDENTICAL.
+* L21 51ef78e (JC.md 2.13): (EF) in normal form says B's and C's corner towers at x contain the mirrors of A's
+  split children across A's side; [cert] these towers are of mixed type. L23's Ford-seam owner table describes
+  the inside of F only, so it locates x but cannot supply the partners. Corner-tower question relayed to L27.
+  Frame conflict flagged by L26: in L23's frame L21's x may be the opposite-sign end E1, while (CJ) lives at the
+  same-sign ends E2/E4; L21 asked to resolve. Rerun jc_across 300: IDENTICAL.
+
+## 2026-12-13 19:13Z (L26 1d1dfa1+5f7f21b, librarian 703db3f): (DF) reduced to a static positional statement
+
+* L26 (DF.md): (DF) is not a property of DIAG's dynamics. R0 [proved]: DIAG at x only handles actual pieces at a
+  fixed K2 or web point. L-loc [proved]: web and K2 points of T0 are never an interior junction or centre of a
+  piece. (CC') [cert c <= 150]: no actual Ford corner configuration sits at a web or K2 point, and
+  (CC') => (DF) [proved]. (CJ) [cert c <= 150, OPEN]: every actual corner configuration sits at an interior
+  junction or centre of some piece, and (CJ) => (CC') via L-loc. Data: 58,464 actual corner configurations up to
+  c = 150, all at junctions or centres, all same-sign Ford seam ends (they sit at E2/E4 of L23's 10.14 frame).
+  Killed: L25 route (i) ("the S-partner is never a piece there" is false); L25 route (ii)'s fallback (no third
+  L*-member, no covering chain at 30,632 configurations); the naive lemma "same-sign seam ends only at
+  junctions" (false at 1,808 web and 320 K2 points). R13-5/6/7/8 fixes applied (5f7f21b).
+  L26 now proves (CJ). L21's (EF) is about the same configurations, so both lines were asked to restate in L23's
+  10.14 convention so that one "seam-side orientation" lemma can serve both.
+  Reruns from a clean copy: cmp_cc 150 and cmp_ssj 150 IDENTICAL; cmp_df 200 identical except 35 extra leading
+  lines printed by the imported L25 modules (both RESULT PASS), which the committed log omits.
+* Librarian 703db3f (WALLS.md F1-F4): the open HAL version of Le Borgne-Rossin (2006 deposit) has nothing on the
+  flip, the threshold or 0.68; its 3-part result rests on a stated conjecture. The DM 2002 version is still
+  needed to check what the README attributes to it. CPS Thm 1 in exact form (baseline subtraction, decoupling
+  edges, 3 x 2 residue cases, verified on 12 consecutive sizes) relayed to L29/L31. tau is not an algebraic
+  integer and 1/lambda is not either (7l^3 - 10l^2 + 11l - 4 is not monic), so no substitution or self-similar
+  Meyer set has inflation tau or 1/lambda [cited: Perron-Frobenius, Meyer]. Q(tau) is a complex cubic field
+  (2tau: x^3 - x^2 - 6x - 8, disc -1724), so its fundamental unit is Pisot; I found no unit with coefficients
+  <= 12 in Z[2tau]. Relayed to L28/L31.
+
+## 2026-12-13 19:10Z (orchestrator): user uploads checked against the librarian's WALLS digests
+
+* The user uploaded 1109.2908, 1310.1359, 1607.01525, 1711.02089 (kept outside the repo). Spot-read against
+  docs/library/WALLS.md: the digests are accurate. Sadhu-Dhar sec. IV: piecewise-LINEAR toppling function
+  (alpha = 1 growth), gradients K_P = n1 g1 + n2 g2 with g the reciprocal basis, "exactly linear inside a patch
+  even for any finite N, except for an additional periodic term", argued from two observed, "not rigorously
+  established" features; constants from a discrete Laplace equation on the hexagonal patch-adjacency graph (19).
+  Our pieces are quadratic, so only the quantised-gradient idea transfers (already known from LPS tiles).
+* New use found: Aleksanyan-Shahgholian Thms 4.5/4.6 (directional monotonicity of odometers by moving planes
+  across lattice-preserving lines). Relayed to L30 as a route to monotonicity of v_inf in y and in |x - xc|,
+  and to constraints on defect-line crossings (N2). No error bounds in that paper (confirmed).
+
+## 2026-12-13 19:09Z (R14 e35bd52, L21 ddeb5fe, L24 a228b86+9bdc8bf, L23 37bd869+e5375eb, L16 515e163, librarian 8ac2944): row 15 refereed; JC = Ford statement; c(W) table
+
+* R14 sec. 10 (docs/referee_14.md): ROW 15 PASS. Tile-odometer existence is proved for every circle given cited
+  inputs only (Lemma 7.3 T6 layout incl. Ford, Thm 7.4 / Lemma 6.1, Lemma 5.1, the forest structure) plus L23 9.7's
+  diamond identification (not refereed by R14; flagged). Independent check r14_96 1500: 10.10 classification
+  exact match (117,232 pairs). Fixes: REL docstring bound (T+1, as coded), SEP parity slip in an unused branch,
+  slot-2 mirror argument replaced by 36 sympy identities in both slots (mutants 0/36). Relayed to L23.
+  Rerun r14_96 1500 from a clean copy: IDENTICAL (57 s).
+* L23 M19 (37bd869): USES sec. 5 "row 15 final" list with gamma.tex line numbers. Scope hole found: T6 is
+  stated for c1 >= c2 > 1, so Ford circles with a unit second parent (144 to 1500) are covered by [cert] only.
+  L23 M20 (e5375eb, REPORT sec. 11): T6 = Claim 7.7 + Lemma 6.1 + rho choices; plan P1-P7, with Lemma 6.1 as
+  the risk item. Told L23: unit-parent Ford case (P7) first, certificate harness for 6.1 before investing.
+* L21 ddeb5fe (JC.md 2.12) [cert c <= 300]: every JC split is a same-sign Ford seam end (2304/2304 junction,
+  104/104 centre witnesses), i.e. exactly L27's N0-Ford configurations; the partner is the child square
+  pushed across A's side by its own side length. So (E) is equivalent to an explicit Ford statement (EF).
+  Generic (R->L) holds symbolically for k != j via the third parent (rl_sym), but JC never uses it.
+  L21 now attacks (EF) with L23's Ford-seam owner table (REPORT 10.14) and L27's N0-Ford normal form.
+  Reruns jc_ford 300, jc_rtype 300, rl_sym: IDENTICAL.
+* L24 a228b86, 9bdc8bf (LAP 8.5): SG one-owner clause at Diamond corners [proved] for all k >= 2 given FD-ID and
+  the key list; key-list completeness [cert] (280 keys, none new after k = 11, checked to k = 300, 361,192
+  checks). R13-1 symmetry transfer written out. Under the new rule, completeness must become [proved] (explicit
+  k0 via affine layout); assigned. R14 will referee LAP 8.5. Rerun diamondsg 80: IDENTICAL.
+* L16 515e163: lines/L16/cW.tsv, certified c(W), MY, b, ydef, pdef, s0 for W = 1..2963 contiguous plus
+  4779..4830 (hs.c blob 4d8b637). Orchestrator check: the exact rule T(c) < g(xc) - MY <= T(c+1) = g(xc) - MY
+  + pdef holds on all 3015 rows; increments are 0 or 1; c agrees with the identity-derived c at all 19
+  overlapping widths. Relayed to L28, L30, L31.
+* Librarian 8ac2944 (docs/library/WALLS.md): the CPS identity paper is 0809.3416 (my id 0710.4473 was wrong).
+  CPS Thm 1 is an exact ternary recursion for the identity on F-lattice squares, the only exact identity
+  renormalisation known; none for Z^2. Sadhu-Dhar: gradients exactly quantised per patch, continuum constants
+  solve a Laplace equation on the patch graph, finite-N integers not determined. No finite-size rates beyond
+  Pegden-Smart Thm 22. tau is neither an algebraic integer nor Pisot (2tau: x^3 - x^2 - 6x - 8, conjugate
+  modulus 1.527), so unimodular Pisot model sets do not apply to L28's K7. Kalinin-Shkolnikov 1711.02089 Thm 2:
+  Farey/SL(2,Z) sums of support-function defects give area and lattice length exactly.
+* L28 started: scanning hs.c to W = 6000; first certificates K1/K2 (balanced words), K4, K8.
+* L8 b72771a (winding-lemma note): S1-S4 need no winding lemma (per-triangle half-plane certificates);
+  the winding lemma is needed only for Lemma Y (ii). Decision sent: S1-S4, then covering lemma, then W1 via
+  oriented angles. Merge on green CI.
+
+## 2026-12-13 19:04Z (orchestrator): new phase; L28-L31 launched; T6 to L23; README replaces the artifact
+
+* User's rule for this phase: break every wall; something counts as impossible only with a machine proof.
+  Consequence recorded in docs/lines.md: "no formula for c(W)" is not a theorem (c is computable), so any
+  impossibility claim must name a class of formulas or local rules and carry an exact-arithmetic exclusion
+  certificate, with its data dependency stated.
+* Launched (briefs in docs/lines.md under "L28-L31"):
+  L28 formula classes for c(W) (Beatty, residue-class Beatty, polynomials, periodic corrections, linear
+  recurrences, 2-automatic, cut-and-project, local recursions; plus local-rule radius certificates for the grid
+  data), each fitted or excluded; L29 exact grid from piece-level equations (monotone system on piece integers,
+  U = min over local pieces); L30 window theorem |c - hL| <= C or O(log L) via confined-error barriers and
+  L16's reduction lemma; L31 exact c(W) in polylog(W) via a recursion for the defect-line crossings.
+* L23 assigned the self-proof of Annals Lemma 7.3 T6. L16 asked to commit its contiguous c(W) table.
+  Librarian asked to verify and digest a batch of papers for the new lines (docs/library/WALLS.md).
+* L8 f20c5e2 merged on green CI run 49146149130 (97/108 relation pieces).
+* README.md rewritten as the canonical write-up (figures in docs/img/; cap chart regenerated with all 40
+  verified widths by analysis/readme_cap_chart.py, exact limit h instead of the old fit). The HTML artifact is
+  superseded.
+
+## 2026-12-13 18:57Z (L21 632cdc2, L23 M18 1ba52f1; reruns): set check, (UA) consolidation, Ford-seam lemma
+
+* L21 632cdc2 (merged 03ad6aa). Set check: every (U') use in CH up to 300 is a split-child pair, of two kinds.
+  (UA) at triple points: 360/360 match CH's "(T, N_a) c = 1" exits, 0 off-diagonal. (UA2) at two-tile points:
+  1-3 configurations 2912/2912; 2-2 configurations 2344/2344, where only the unit split child occurs.
+  Caveat, recorded in JC.md 2.10/2.11: at those points (UA) is EQUIVALENT to (U'), so this is one uniform target,
+  not a weaker statement. Also: R13-9 centre form of (E_L21) ("for some i") added; R13-5 applied in SG.md.
+  "A boundary piece and the piece across are left-adjacent" is FALSE without the triple-point anchor (warning kept).
+  Reruns from a clean copy: cc_split 300 and ua_twotile 300 IDENTICAL (28 s each).
+* L23 M18 1ba52f1 (REPORT 10.14, merged 85ee53c): vertex-level Ford-seam lemma. Frame: line in slot 3, q1 > q2.
+  Owners: T2- if a, b < q2; T1+ if a >= q2, b < q1; T1- if a < q1, b >= q2; T2+ if a, b >= q1. The seam meets the
+  boundary of F exactly at E1 = (q2, 0), E2 = (0, q2), E3 = (q1, q), E4 = (q, q1). L25's four Ford corner
+  configurations sit exactly at E2 and E4, where no admissible relation exists [cert]. Relayed to L26 for (DF).
+  Rerun annals_fordseam 1500 from a clean copy: IDENTICAL (49 s).
+* Other reruns closed out: R13 r13_fdsg 300 150 (843 s), r13_tower 600, r13_ustruct 600 identical apart from
+  timing lines; L27 n0_ford 400 and L21 jc_world 300 IDENTICAL.
+* T6 (Annals Lemma 7.3 T6) is the one cited input left under row 15. Self-proof assigned to L23 (next entry).
+
+## 2026-12-13 18:49Z (L16 50d3096; L8 9a83d85): Pegden-Smart rate route is a dead end for the switch row; L8 M4 status
+
+**L16 NOTES 4.5: does Pegden-Smart Thm 22 give a window for c(W)? No, not with any existing input.** Recorded as a
+failed line.
+- Setting [proved]. U* is exactly PS problem (1) with 3 in place of 2 and zero exterior data, per L8's Lean
+  Admissible. The orchestrator's reading was right, and the librarian's boundary-data caveat does not arise.
+  Γ_3 = Γ_2 + diag(1, 0) [proved].
+- Missing hypothesis: u* must be eps-approximated (Def. 21). Route A, one LPS pattern per ball, fails for every
+  eps > 0 [proved given gamma < 1]:
+  - Def. 21 ties the ball radius n^{1-eps} to the exceptional fraction K n^-eps.
+  - The area left uncovered by pieces of relative size >= r decays like r^gamma with gamma < 1: measured 0.28 and
+    0.155 (L18); the Apollonian heuristic gives 0.69.
+  - PS's own square has the same obstruction (gamma about 0.107). So their unwritten "Thm 15 implies
+    alpha-approximated" needs approximants built inside the residue, which is the generator programme.
+- Route B (Hessian continuity across small pieces) is not dead, but needs three unproved inputs: the full piece
+  decomposition, a size-vs-Hessian-radius law, and a perimeter bound.
+- Even if proved, the window would be vacuous at every computable size. eps < 1/2 caps the exponent at 15/16 (with
+  (N2)). Even with L = 1, n^(15/16) is 12,778 at n = 24,001, against c = 16,354; at n = 10^6 it is still 421,697.
+- Conclusion: this route cannot give an exact or useful switch-row statement. The O(1) window stays open, and it is
+  the same problem as the discrete generator. The decisive test is now L18's two-cusp determination.
+- L16 also confirms L14's giant caps: c = 13083 (W = 19200) and 16354 (W = 24000). Both satisfy the pre-registered
+  P1/P2. The 4800 window is complete: P1 51/52, P2-P4 hold, P5 44/52.
+
+**L8 9a83d85 merged on green CI** (run 49145273795, all 4 jobs green): STATUS.md M4 section. f20c5e2 adds
+relation-level statements for 97 of the 108 relation-pieces (63 separating line, 18 one fan triangle, 16 two adjacent
+triangles via strictIn_of_two). Its CI is still running. The other 11 pieces need the winding lemma.
+
+## 2026-12-13 18:48Z (R13 47bb51e final; L21 2fd0188 + 528b39f): the (LB) step is (E) alone; (UA) may absorb part of (U')
+
+**R13 second pass, final (docs/referee_13.md sec. 9).** No FAIL.
+- (a) PASS: the JC route discharges (O1) within the no-circularity restrictions.
+  - G_{Q_i}(y) = g(y) is a value identity (Def. 9.3 + Lemma 9.4).
+  - G_{P_i} = G_{Q_i} is Lemma 0 at a circle below c0.
+  - Lemma 1 at x enters only as the conclusion.
+- (b) PASS: telescoping only to the split child (r13_split.py 600). Above the split every step is one-owner with one
+  exit, which SG1 covers [proved; needs only W below c]. There is exactly one split step, always at a same-sign Ford A'
+  to 600, covered by FD-SG.
+- (c) (O3) is an input of the (LB) step; L24 has now proved it.
+- (d) IND(C) is not circular. The per-step table is in sec. 9.5.
+- (N0): PASS, read line by line.
+- New fix R13-9 (to L21): the centre needs a form of (E) with "for some i".
+- R13's open list:
+  1. (E) with its centre form;
+  2. (O3), since proved by L24;
+  3. (U');
+  4. K2 and (M) via (DF);
+  5. the Diamond corner one-owner clause (needed by (I2) through SG-CH, not by (LB));
+  6. FD-ID with R13-1/R13-4;
+  7. the cited Annals statements.
+- **No analytic statement is open.**
+- Rerun from a clean copy: r13_split 600 IDENTICAL.
+
+**L21.**
+- **CC triple-point corners [cert 300], with L27's builders read-only.** At exit y1, exactly one split child of N_a is
+  a chain partner (1152/1152): the one owning the square edge-adjacent to s0. It is always a unit piece, with R
+  strictly below S.
+- Common statement (UA), stated with a top clause (R = U allowed):
+  - Setting: x is a triple point of a top-level configuration; U owns one square s0; V owns two.
+  - Claim: the split child of V's tower at x owning the square edge-adjacent to s0 is one Lemma 0 step from some R on
+    U's tower owning s0.
+  - JC is the case U = B/C, V = A. CC is the case U = T, V = N_a.
+- In 360 configurations the split child is the only partner. That equals the count of CH's exits "(T, N_a) with
+  c = 1", which use (U'). If the sets agree, (UA) discharges (U') there. L21 is checking set equality first.
+- **Slope half at the split [cert 300].** It is NOT (E_L27) alone.
+  - (E_L27) is exactly the k = j case: 1304/1304 hold, and 0/2608 for k != j.
+  - In the 736 local R steps, the parent direction k is never the child slot j. The parent defect D1 and the Def. 7.1
+    slot term D2 are both nonzero, but D1 + D2 = 0 always.
+  - The needed identity [open] is e(a_0k - A_{C_j} v_0k)(C') + Δσ(T_j^∓) - A_{C_j} Δo(T_j^∓) = 0.
+  - L21 is proving it symbolically with L23's slot offsets, read-only.
+- Rerun from a clean copy: cc_split 300, jc_slope 300 and eid_check 300 IDENTICAL.
+
+**Write-up page updated** (version 1797187735-7d16):
+- R13's verdict, the remaining three open statements, and 9.6 proved for every circle given cited Lemma 7.3.
+- A new open-list paragraph on the exact switch row: computer-proved per width, e.g. H_switch = 2 cap + 1 = 26169 at
+  19200 and 32711 at 24000. It also says why there is no formula: c depends on one centre-column integer, fed by about
+  2 free integers per patch. L18 is now testing whether two cusps pin those integers.
+
+## 2026-12-13 18:45Z (L23 b956d41 M17; L24 82cf972 + ccae428; librarian 230a1a4): 9.6 proved at Ford c > 4 given T6; (O3) proved; Pegden-Smart Thm 22 details
+
+**L23 REPORT 10.13 (M17).** Lemma 9.6 at Ford circles c > 4 is proved given cited T6.
+- All 896 Ford circles c > 4 up to 1500 have exactly 4 layout signatures: the line in slot 3 or 2, and the second
+  parent Ford or unit.
+- With the line in slot 3, every edge pair is one of the pairs annals_96sym already proves: the R-part, plus the 10
+  figure T-R pairs that avoid the line. The identities need only Lemma 5.1(a)-(c), which holds with a line. A unit C2
+  uses R14-5's unit L.
+- Slot 2 is the mirror case, checked on all 448 such circles.
+- Completeness of the pair list is Lemma 7.3 T6 for Ford circles [cited, cert].
+
+**Row 15 is now proved for general c, given cited Annals lemmas (T6 above all).** The 8.1 package is refereed (R14).
+The 9.6 parts (M13, M15, M17) have now gone to R14. annals_96ford 1500 reran IDENTICAL.
+
+**L24.**
+- R13-1..5 and the nits applied in LAP 8.4-8.5.
+- (O3) [proved] in LAP 8.9: every junction is 2-1-1. Inputs: the cited vertex form of Claim 7.9 c.isolatetwin, the
+  same input the refereed Mass Lemma step 4(i) uses, and L21 P1 Step 3 (refereed R9).
+  - A junction carrying an overlap square is a change vertex of ∂Q.
+  - There all four squares lie in T_1^±, so k = 2, a contradiction.
+- o3check 1500: 12,304 junctions, all 2-1-1. Reran IDENTICAL.
+
+**Librarian, for L16** (docs/library/PS_THM22.md): Pegden-Smart Thm 22 gives sup |u_n - n^2 u-bar| <= L n^{2-eps/8}
+whenever u-bar is eps-approximated (Def. 21).
+- Setting: bounded convex domains with sink (Dirichlet zero) data, so a rectangle qualifies.
+- The only eps-approximation claimed in the paper is for the square, cutoff 2, and it is asserted without a written
+  argument.
+- eps enters only through the exceptional fraction K n^-eps and the local radius n^{1-eps}.
+- Orchestrator reading, to be verified by L16: our U* is PS problem (1) with constant 3 in place of 2 and zero data, so
+  the librarian's "nonzero boundary data" caveat is likely moot; the Hessian set shifts by diag(1, 0).
+- L16 is checking whether our limit is eps-approximated, via Apollonian piece counts plus LPS patterns.
+
+## 2026-12-13 18:43Z (L27 08023cf + e19603b; L21 461fb47 + 452ed1b; R13 030953a + 42ad6d8): (N0) proved; R13: no analytic statement open in the scheme
+
+**(N0) [proved], L27 CH.md sec. 7.** A Ford level split at x forces T to own 2 squares there.
+- Triple points are excluded by (END).
+- At 2-2 points, (N0) reduces to Lemma N0-Ford: across a same-sign Ford seam end there is no L* pair.
+- Proof of N0-Ford:
+  - Ford corner towers are squares anchored at the corner, so the pair is a pure shift (r, 0).
+  - For r >= 2: Λ_{a/b} = <(0, b), (b, b1)> excludes (r, 0).
+  - For r = 1: the unit Hessian entry H_11 = 1 contradicts the affine bottom row of g_Q, which is 0 there.
+  - At opposite-sign ends the shift is (0, r) ∈ Λ and H_22 = 0, so L* pairs exist there (504/508 to 400).
+  - Hand-checked by the orchestrator. The r = 1 step uses the unit orientation (A_U)_11 = 1, which R13 also flags as
+    load-bearing (R13-4).
+- Evidence: n0_ford 400 (508 same-sign ends, 0 L* pairs) reran IDENTICAL from a clean copy. ch_check 600 gives 84,112
+  pairs, 0 failures, N = 0 throughout.
+- **CH now rests only on (U').**
+
+**L21.**
+- Bridge test, negative [cert 300, forced]: Q_i is never an A-world piece. Every A-world piece through y has G = g + 1,
+  because dev(A) = 1. So (E_L21) does not follow from Lemma S in A's world. jc_world 300 reran IDENTICAL.
+- Descent [cert 300], local 60% of junction witnesses:
+  - R-adjacent parents (736) give children in the same Def. 7.1 slot j with opposite sign.
+  - S-adjacent parents (640) give opposite sign, mostly different j.
+  - Candidate (R→L) [open]: R-adjacent X, Y of C' give X.T_j^s and Y.T_j^-s left-lattice adjacent. This is a finite
+    symbolic identity. L21 is proving it by reusing L23's annals_96sym tables and L27's (E_L27). L23 M16 cautions
+    that 9.6's S-part gives LEFT for only 6 of 18 figure pairs.
+
+**Referee R13.** First pass (030953a) on LAP 8.4-8.5, COMPARE 3/5 and SG.md 3; second pass (42ad6d8) on the current
+route (LAP 8.8, JC, COMPARE 9-11). No FAIL in either.
+- Verdicts:
+  - FD-SG: PASS WITH FIXES.
+  - Transport: PASS WITH FIXES.
+  - F0/SE1/SG1: PASS WITH FIXES.
+  - Tower lemma: PASS.
+  - N <= 1: PASS, by hand.
+  - SG-CH: PASS WITH FIXES.
+  - 8.8: PASS WITH FIXES, non-circular. dev(P) = 0 comes from JC, every SG instance used is below c0, and F0 for A
+    uses only W(C_A).
+  - IND(C): well founded. W, (M), K2, Mass, NK4, JC and CH need neither SG(C) nor 10.3(C).
+- First-pass finding (sec. 5): on the old route (towers to unit level at U), the base IS (LB) restated. This confirms
+  why the project moved to the JC route.
+- Fixes, assigned:
+  - R13-1..5 to L24 (FD-SG transfer via sec. 5 symmetries, k >= 2, "with an exit", the unit orientation input,
+    the one-owner clause at FD levels);
+  - R13-6, R13-7, R13-8 to L26. R13-7: K2 and (M) depend on (DF) through DIAG at Ford pieces, not only on 9.6 at
+    generic tiles. R13-8: the overlap remark in SG-CH is wrong in the mixed case; the step is still covered;
+  - the R13-5 part of SG.md to L21.
+- R13's bottom line, verbatim in substance: **no analytic statement is open in the 8.8 / COMPARE 11 scheme.**
+- Open statements, all combinatorial or cited:
+  1. CH, now only (U') [L25, with L27];
+  2. JC, now only (E_L21) [L21]; (O3) "no overlap square at a junction" for c4 >= 1 [L24; cert 600];
+  3. K2 and (M) via (DF) [L26] and (U');
+  4. SG's one-owner clause at Diamond corners [L24; cert; Ford corners proved];
+  5. FD-ID including the sec. 5 symmetry transfer [L24];
+  6. the cited Annals statements (row 15 now rests only on 9.6 at Ford c > 4 [L23; cert 1500] plus T6 [cited]).
+- Reruns from a clean copy: r13_tower 600 and r13_ustruct 600 IDENTICAL apart from timing lines. r13_fdsg 300 150
+  and r13_overlap 300 are still running.
+
+## 2026-12-13 18:38Z (L23 5497095, M15): Lemma 9.6 proved at every Diamond circle; row 15 now rests on Ford c > 4 and T6
+
+**L23 REPORT 10.12 [proved].** Lemma 9.6 is proved at every Diamond circle D_k (two chains, c = 2k(k+1)), for all k.
+- AFF: the quadruple data v, a are affine in k, invariant under the forest step (symbolic).
+- PAT: every 9.6 pair has a k-independent label, and its relative data are affine in k.
+- REL, 28 patterns per chain: the conclusion is one of at most 16 affine equalities and holds at the 25 values
+  k = 2..26. So some equality holds at two k, hence identically. Relations used: S, L, and same-circle unit L*, which is
+  compatible because the unit odometer is the restriction of a quadratic form.
+- NOREL: exactly 4 patterns per chain, unit-unit of different unit circles. Their offsets are constant in k, so one
+  finite compatibility check covers every k.
+- SEP: 76 patterns never meet for k > 26, by odd-L1-ball shapes with affine margins.
+- The two c = 4 Ford circles are explicit finite cases (8 edge pairs, exact).
+
+This closes the 208 unit-unit edge failures of M13. Orchestrator rerun annals_96diamond 1500 from a clean copy:
+IDENTICAL (14 s). The pigeonhole step is valid: both sides are affine in k, so agreement at two k gives an identity.
+
+**Correction to the 18:40Z entry.** R14 called the 208 pairs "the only real gap", but that was about pairs where 9.6
+FAILS. 9.6's published proof is generic-only. So Ford circles with c > 4 are a gap of a second kind: 9.6 holds
+there at every edge pair to 1500 (0 failures among 896 Ford circles), with no proof. Row 15 now reads:
+- PROVED: Lemma 8.1 (all c_i >= 1), 9.8's string steps (all c_i), 9.6 at Diamonds and c = 4, corner failures harmless.
+- CITED: Lemma 7.3 T6, the completeness of the generic pair list. It is proof-read and [cert].
+- [cert] only: 9.6 at Ford circles c > 4, edge pairs. Ford data is a two-parameter Farey family, so the affine-chain
+  argument does not apply. The route is the explicit sec. 4 Ford tiles.
+
+## 2026-12-13 18:36Z (L21 900a854 + 20767ce; reassignment): JC is CC seen from B; candidate common statement (UA); (DF) to L26
+
+**L21, JC.md sec. 2.5 [cert c <= 300].** At a junction, B owns one square at x, so x is a convex corner of B, with
+exits into A (2 squares) and C (1 square). This is L27's triple-point corner with T := B, and with T0's actual
+hierarchy in place of B's world.
+- Roles: JC's Q is CC's R, and JC's P is CC's P. Both are one left-lattice step apart.
+- 1032 of 1152 junction pairs have a CC-shape witness. The other 120 need Q = B/C itself (R = T), which CC excludes.
+- The centre: 104/104.
+- The descent stops at the split level: the first piece owning only one of A's two squares. Circle conditions are
+  automatic relative to A', and false relative to A.
+
+**Warning, recorded so no one states it.** "A boundary piece and the piece across are left-lattice adjacent" is FALSE:
+- at arbitrary boundary seam ends it fails at 15,568 of 25,664 points;
+- at triple points at the split piece's own level it still fails at 4,816 of 7,520.
+
+JC and CC hold only because they are anchored at a triple point of the TOP tile and descend along one side.
+
+**Candidate common statement (UA) [open].**
+- Setting: x is a triple point of the top-level tiling; U owns one square s0 at x; V owns the two squares on the exit
+  side.
+- Claim: V's tower at x reaches, at its split level, a piece left-lattice adjacent to a piece of U's tower owning s0.
+
+JC is (UA) with U = B/C and V = A. CC at triple-point corners is (UA) with U = T. CC at arc corners is a separate
+configuration. L21 is checking:
+- whether CC's across-piece is always the split child;
+- whether (UA) covers the 120 R = T cases;
+- then the slope half at the split, first trying to reduce it to L27's endpoint identity.
+
+**Reruns from a clean copy:** IDENTICAL for jc_ccshape 300 (PASS) and jc_bse_tri 150 (negative by design, exit 1).
+
+**Reassignment.** K2's residual (DF), "DIAG never reaches a Ford corner configuration", moves from L25 to L26 (was
+idle). L25 concentrates on (U'), the open input of both (M) and CH. L26 is told to prefer a local fallback that makes
+(DF) unnecessary, and to look for a common Ford-seam lemma with L27's (N0), since both exclude a Ford piece split at x
+by its own seam.
+
+## 2026-12-13 18:33Z (R14 e8748dc final; L27 6e4dcbc; L21 a50791c): row 15 refereed down to one family; slope half of CH proved; JC reduced to (E)
+
+**R14 final follow-up (docs/referee_14.md sec. 9).**
+- PASS: R14-2, 3, 4, 5, 8, the 10.9 extension to c_i > 1, and the 10.10 argument that corner-only 9.6 failures are
+  harmless.
+- R14-7: the referee's own one-line proof FAILS, conceded. L23's counterexample is correct. L23's replacement, which
+  walks only along seam edges, PASSES.
+- The 208 unit-unit edge pairs: PASS as the ONLY real gap. Cross-check: 50 Diamonds = R14's 100 c_i = 1 Diamond slots.
+- Lemma 7.3 T6 (pair-list completeness) is a cited input (USES rows 1/10), not a new gap.
+- One nit remains: CONE's worked line uses the old labelling.
+
+Verdict: row 15 is PROVED for 8.1 and 9.8's string steps for every c_i >= 1. It is BLOCKING only on the 208
+Diamond/Ford unit-unit edge pairs, which are [cert] to 1500. L23 is first tracing whether otileR ever uses them, then
+proving them symbolically in k.
+
+**L27 CH.md sec. 6: the slope half of CH [proved].**
+- The L* relations CH uses come from 9.7 (consecutive string tiles) and the 9.8 telescoping (touching cross pairs).
+  Lemma 9.6 is not among them.
+- Telescoping reduces all cross pairs to one endpoint identity: (E_L27) a_0i = A_{C_i} v_0i.
+- Proof: in complex form A_C v = (v/c + (w/c) v-bar)/2, (E_L27) is equivalent to v(c0 + c_i) = v-bar(w_i c0 - w0 c_i),
+  which is v-bar v^2 = |v|^2 v by Lemma 5.1. Hand-checked by the orchestrator. endpoint_check 1500: 11,174/11,174.
+- CH's open inputs are exactly (U') and (N0).
+
+**L21 JC.md sec. 2: JC at junctions reduced to one existence statement.**
+- The witness is pinned down [cert 300]: the two children P1, P2 of the deepest piece A' on A's tower at x that still
+  owns both of A's squares. The partner Q_i owns the reflected square s_i + e and is one Lemma 0 step from P_i
+  (2304/2304).
+- [proved, given Lemma 0] JC at junctions follows from (E_L21): the Lemma 0 translate of P_i owning s_i + e is a piece
+  of the hierarchy. (E_L21) is [cert] to 300 and open.
+- [cert, negative] The general versions of (E_L21) are false:
+  - "same circle + touching gives one chain" fails 33,184 of 53,152 times;
+  - "a chain pair across every level-1 seam edge" fails on 1,800 of 8,192 edges;
+  - "a split-child L step at every boundary seam end" fails 15,568 of 25,664 times, and 176 of 352 times even at T0's
+    seam ends.
+
+  So a proof must use the k = 3 junction configuration.
+- Descent shape: 60% of witnesses descend through R/S adjacency to the split; the rest relate only higher up.
+- Next for L21: test whether Q_i is the C0-world image of a member of the A's-world Lemma S chain. A's world sees the
+  junction as a two-tile point (BOUNDARY.md sec. 3). If so, (E_L21) reduces to Lemma S plus a world comparison.
+
+**Reruns from a clean copy:** IDENTICAL for L27 endpoint_check 1500, L21 jc_struct 300, jc_gcoh 150, jc_bse 150 and
+jc_seam 200. The last three exit 1 by design: their FAIL is the finding.
+Long reruns, also from a clean copy, all IDENTICAL apart from timing lines:
+- L24 sginherit 1500 (675 s);
+- L25 lemma96 1500 (9 min): 9.6D generic + Diamond PASS, Ford FAIL, as L25 reported;
+- L25 k2proof 1500 (113 s): PASS.
+
+**Open list for Lemma 10.3:** (U') [L25], (N0) [L27], (DF) in K2 [L25; K2 uses 9.6, cert], (E_L21) for JC [L21]. R13
+is auditing the analytic half.
+
+## 2026-12-13 18:31Z (L23 48a3b4b + 3cd6d48 M14; L27 d01f348 + f4e43a9; L24 69082e5): R14 fixes written; CH proved modulo two statements
+
+**Lemma 8.1 package (row 15), L23 M14 (REPORT 10.11).** All of R14's requested fixes are now written:
+- R14-2: the sign of the triangle, via e.lattice.determinant.
+- R14-3: the closing chain from (CROSS) to 8.1.
+- R14-4: A, B non-adjacent [proved].
+- R14-5: left-lattice adjacency for unit odometers, defined and shown compatible (annals_unitL.py, sympy).
+- R14-7: inducedness of the seam.
+- R14-8: wording; G1 strings are forced, not a choice.
+- 10.9 extended to c_i > 1, repairing the Annals l.1999 step for every c_i.
+
+One correction to the referee: L23 M14b shows that R14's proposed one-line proof of R14-7 is wrong. A width-1 column of
+T0 wrapped on three sides by T0^i gives a simple seam with a chord. L23's fix uses only seam edges, so it needs no
+inducedness and no reliance on the Annals l.1083 induced-subgraph convention. R14 will be asked to check this.
+
+Row 15 status: Lemma 8.1 PROVED for every c_i >= 1. Row 15 is still narrowly BLOCKING, only through Lemma 9.6 at
+circles with two unit parents (the 208 unit-unit edge pairs, M13).
+
+**CH, L27 (CH.md).** CH is proved by a complete case analysis (two-tile c_i > 1, two-tile c_i = 1 in 2-2 and 1-3
+forms, triple points). The inputs are:
+- cited/proved: Lemma S, the triple-point endpoint, (PA);
+- open: (U'), L25's unit staircase, which is also the open input of (M);
+- open: (N0), the Ford count along S's tower down to the chain member is 0. It is not vacuous: a Ford level is
+  split at x in 1,184 of 20,624 (configuration, exit) pairs, and the split is always of opposite sign.
+
+L27's proposed route to (N0) is an orientation statement: a parent-string chain crosses a Ford piece's seam on its
+left and right sides, never on its top or bottom. This matches L21's finding that orientation decides unit-level
+differences. CH does not use Lemma 9.6, so the Ford failure of 9.6 does not touch it. L27 also notes that Lemma S
+does not give JC directly: JC needs C0's world, and Lemma S gives a chain in A's world.
+
+**Where Lemma 10.3 now stands.** It is reduced to induction plus:
+- (U'), needed by both (M) and CH;
+- (N0);
+- K2's residual (DF), with K2 using 9.6 [cert];
+- JC.
+
+All four are combinatorial statements, each certified to c = 300 or 1500.
+
+**Reruns from a clean copy:**
+- L27 ch_check 300: IDENTICAL (39 s), 20,624 pairs, 0 failures.
+- L23 annals_unitL: IDENTICAL.
+- L26 cmp_sgm 300 and cmp_sgm 150 --fd: IDENTICAL.
+- L27 chain_check 150 and unitnb_check 150: IDENTICAL.
+- L21 ul_check 120: PASS (no committed log at 120 to compare).
+- L24 sginherit 1500 and L25 lemma96 1500: still running.
+
+L24 69082e5 marks Prop SG-CH as not yet refereed. R13 is auditing it.
+
 ## 2026-12-13 18:28Z (L23 a8062d4, M13): Lemma 9.6 reconciled; existence back to BLOCKING, narrowly
 
 - **L25 was right, and L23's earlier "9.6 (symbolic)" overstated it** (REPORT 10.10).

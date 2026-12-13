@@ -1,0 +1,85 @@
+K = 1500: 4024 proper quadruples (circles) with c0 <= K, one translation class
+tiles built for 4026 circles (c <= 1500); Def 7.1 defects: 0
+geometric touching sets: 4025 circles; tiling/Thm 7.4 issues: 0
+  unit circle touching vectors (doubled): [(-2, 0), (0, -2), (0, 2), (2, 0)]; its +-2v(P,C): [(-2, -2), (-2, 0), (0, -2), (0, 2), (2, 0), (2, 2)]
+
+=== sign consistency of (v(P,C), a(P,C)) across quadruples ===
+   ('diamond', 'parent=unit', 'same') 100
+   ('ford', 'parent=circle', 'same') 752
+   ('ford', 'parent=line', 'same') 1648
+   ('ford', 'parent=unit', 'same') 144
+   ('generic', 'parent=circle', 'same') 6860
+   ('generic', 'parent=unit', 'same') 2368
+AFF chain from (12, (17, 12)): 25 diamonds (k = 2..26), second differences of (v, a) zero: True
+   slot curvatures along chain (first, last): [4, 1, 1] [1300, 1, 1]
+AFF chain from (12, (7, 12)): 25 diamonds (k = 2..26), second differences of (v, a) zero: True
+   slot curvatures along chain (first, last): [4, 1, 1] [1300, 1, 1]
+
+=== Lemma 9.6 classification (R14 independent), circles 1 < c <= 1500 ===
+  ('R', 'diamond', 'REL', 'edge', '-'): 600   e.g. ((12, (17, 12)), (1, (1, 0)), (12, (17, 12)))
+  ('R', 'ford', 'REL', 'edge', '-'): 7168   e.g. ((9, (17, 12)), (1, (1, 2)), (9, (17, 12)))
+  ('R', 'ford', 'noREL', 'corner', 'compat(1 vertex)'): 3584   e.g. ((9, (17, 12)), (4, (7, 4)), (9, (17, 12)))
+  ('R', 'ford(c=4)', 'REL', 'edge', '-'): 16   e.g. ((4, (1, 4)), (1, (1, 2)), (4, (1, 4)))
+  ('R', 'ford(c=4)', 'noREL', 'corner', 'compat(1 vertex)'): 8   e.g. ((4, (1, 4)), (1, (1, 0)), (4, (1, 4)))
+  ('R', 'generic', 'REL', 'edge', '-'): 36912   e.g. ((28, (49, 20)), (1, (1, 0)), (28, (49, 20)))
+  ('S', 'diamond', 'REL', 'corner', '-'): 200   e.g. ((12, (17, 12)), (1, (1, 0)), (1, (1, 0)))
+  ('S', 'diamond', 'REL', 'edge', '-'): 600   e.g. ((12, (17, 12)), (4, (7, 4)), (4, (7, 4)))
+  ('S', 'diamond', 'noREL', 'edge', 'compat'): 200   e.g. ((12, (17, 12)), (1, (1, 2)), (1, (1, 0)))
+  ('S', 'ford', 'REL', 'edge', '-'): 8960   e.g. ((9, (17, 12)), (4, (7, 4)), (4, (7, 4)))
+  ('S', 'ford', 'noREL', 'corner', 'compat(1 vertex)'): 3584   e.g. ((9, (17, 12)), (1, (1, 2)), (4, (7, 4)))
+  ('S', 'ford(c=4)', 'REL', 'corner', '-'): 8   e.g. ((4, (1, 4)), (1, (1, 0)), (1, (1, 0)))
+  ('S', 'ford(c=4)', 'REL', 'edge', '-'): 8   e.g. ((4, (1, 4)), (1, (1, 0)), (1, (1, 0)))
+  ('S', 'ford(c=4)', 'noREL', 'corner', 'compat'): 8   e.g. ((4, (1, 4)), (1, (1, 2)), (1, (1, 0)))
+  ('S', 'ford(c=4)', 'noREL', 'edge', 'compat'): 8   e.g. ((4, (1, 4)), (1, (1, 2)), (1, (1, 0)))
+  ('S', 'generic', 'REL', 'edge', '-'): 55368   e.g. ((28, (49, 20)), (9, (17, 6)), (9, (17, 6)))
+  ("note: L* only (not Annals' strict L)", 'diamond', True, 'corner', (-2, 2)): 50   e.g. 
+  ("note: L* only (not Annals' strict L)", 'diamond', True, 'corner', (2, -2)): 50   e.g. 
+  ("note: L* only (not Annals' strict L)", 'ford', True, 'corner', (-2, 2)): 2   e.g. 
+  ("note: L* only (not Annals' strict L)", 'ford', True, 'corner', (2, -2)): 2   e.g. 
+  total pairs: 117232
+problems: 0  []
+RESULT96 PASS
+
+=== Ford c > 4 edge-pair patterns: symbolic identities (both line slots) ===
+  line slot 2 ('R', 0, -1, 2, 1) x448: IDENTITY
+  line slot 2 ('R', 0, 1, 2, -1) x448: IDENTITY
+  line slot 2 ('R', 1, -1, 0, 1) x448: IDENTITY
+  line slot 2 ('R', 1, -1, 2, -1) x448: IDENTITY
+  line slot 2 ('R', 1, 1, 0, -1) x448: IDENTITY
+  line slot 2 ('R', 1, 1, 2, 1) x448: IDENTITY
+  line slot 2 ('R', 2, -1, 0, -1) x448: IDENTITY
+  line slot 2 ('R', 2, 1, 0, 1) x448: IDENTITY
+  line slot 2 ('S', 0, 0, 0, -1) x448: IDENTITY
+  line slot 2 ('S', 0, 0, 2, 1) x448: IDENTITY
+  line slot 2 ('S', 0, 1, 0, 1) x448: IDENTITY
+  line slot 2 ('S', 0, 2, 0, 1) x448: IDENTITY
+  line slot 2 ('S', 0, 2, 2, -1) x448: IDENTITY
+  line slot 2 ('S', 0, 3, 0, -1) x448: IDENTITY
+  line slot 2 ('S', 2, 0, 2, -1) x448: IDENTITY
+  line slot 2 ('S', 2, 1, 0, -1) x448: IDENTITY
+  line slot 2 ('S', 2, 2, 2, 1) x448: IDENTITY
+  line slot 2 ('S', 2, 3, 0, 1) x448: IDENTITY
+  line slot 3 ('R', 0, -1, 1, -1) x448: IDENTITY
+  line slot 3 ('R', 0, 1, 1, 1) x448: IDENTITY
+  line slot 3 ('R', 1, -1, 0, 1) x448: IDENTITY
+  line slot 3 ('R', 1, 1, 0, -1) x448: IDENTITY
+  line slot 3 ('R', 2, -1, 0, -1) x448: IDENTITY
+  line slot 3 ('R', 2, -1, 1, 1) x448: IDENTITY
+  line slot 3 ('R', 2, 1, 0, 1) x448: IDENTITY
+  line slot 3 ('R', 2, 1, 1, -1) x448: IDENTITY
+  line slot 3 ('S', 0, 0, 0, -1) x448: IDENTITY
+  line slot 3 ('S', 0, 1, 0, 1) x448: IDENTITY
+  line slot 3 ('S', 0, 1, 1, -1) x448: IDENTITY
+  line slot 3 ('S', 0, 2, 0, 1) x448: IDENTITY
+  line slot 3 ('S', 0, 3, 0, -1) x448: IDENTITY
+  line slot 3 ('S', 0, 3, 1, 1) x448: IDENTITY
+  line slot 3 ('S', 1, 0, 0, 1) x448: IDENTITY
+  line slot 3 ('S', 1, 1, 1, 1) x448: IDENTITY
+  line slot 3 ('S', 1, 2, 0, -1) x448: IDENTITY
+  line slot 3 ('S', 1, 3, 1, -1) x448: IDENTITY
+Ford patterns: 36, not identities: 0
+RESULTFORD PASS
+
+real	0m56.607s
+user	0m55.469s
+sys	0m0.583s

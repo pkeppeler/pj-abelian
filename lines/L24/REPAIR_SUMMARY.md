@@ -18,7 +18,7 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
 | W | Lap g_C = 1 on the web | [proved] given (M) | LAP 2 |
 | K2 | Lap g_C = 1 at k = 2 points (not the centre) | [proved] given chain existence K2 | LAP 2 |
 | LB | Lap g_C >= 0 at the junctions (k = 3) and the c4 = 0 centre | [proved] given (JC), SG(C' < C), FD-SG | LAP 8.8 |
-| SG | SG(C) on generic tiles (I2), both clauses | [proved] given CH(C), SG(C' < C): L26 Prop. SG-CH | L26 COMPARE.md 9, 11 |
+| SG | SG(C) on generic tiles (I2), both clauses | [proved] given CH(C), SG(C' < C): L26 Prop. SG-CH (not yet refereed; R13) | L26 COMPARE.md 9, 11 |
 | no k >= 4 | generic tiles have no k >= 4 point | [proved] L21 Lemma 4T (refereed R12) | K3.md 1.1 |
 | CNT | Σ_period P_C = 1 | [proved] L21 Mass Lemma | R2_upper.md 4 |
 | sum | Σ_period Lap g_C = 1 | [proved] from Lemma 10.1 | LAP 5 |
@@ -29,7 +29,11 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
 **Proved here or in refereed project lines:**
 - Lemmas 0-2 (left-lattice adjacent pieces share one global extension; the identity; the chain lemma) [LAP 1].
 - FD-SG: the split clause at Ford tiles (ε = 1 at same-sign seam ends, else 0) and Diamond tiles (ε = 0), for all
-  q and k, from Lemmas 4.1/4.5 [LAP 8.5].
+  q and k, from Lemmas 4.1/4.5 [LAP 8.5]. Transferred to the sec. 9-10 construction by orbit + equivariance + FD-ID
+  [cited; cert] and the invariance of ε, dev under those maps [proved] (R13-1, LAP 8.5).
+- SG's one-owner clause at FD tiles: one exit (L26 SG1), Ford corners (R13 sec. 2.2), Diamond corners for all k >= 2
+  (polynomial identity per key, LAP 8.5; completeness of the key list machine-proved with z3 for all k, diamondz3.py;
+  unit-parent assignment proved once, LAP 8.5, used also by FD-SG's tips).
 - N <= 1 (at most one same-sign Ford split on a tower at x) [LAP 8.7].
 - The (LB) deduction from (JC) [LAP 8.8]. The counting closure [LAP 6.1; refereed R12].
 
@@ -41,7 +45,7 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
   Ford corner configurations. [cert: k2proof 1500; thick c <= 600]. It uses Lemma 9.6 at generic tiles (DIAG),
   pending L23 (below). Owner: L25.
 - (JC), at the junctions and the c4 = 0 centre, a piece on A's tower is chained with a piece containing y. [cert:
-  junit_tc c <= 300; 600 run in progress]. Owner: L21.
+  junit_tc c <= 600, 3,360 junctions + 108 centres]. Owner: L21.
 - CH(C), the chain statement of L26's Prop. SG-CH. [cert: cmp_sgm 300, all 15,072 configurations]. Owner: L27.
 
 **No analytic input remains.** SG on generic tiles (formerly (A1)) is proved from CH and SG of smaller circles
@@ -50,7 +54,7 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
 **Cited (Annals, not re-proved here):** Def. 7.1, Lemma 7.3 (T1-T6), Thm 7.4, Claims 7.6/7.7/7.9; Def. 9.3 with
 the uniqueness sentence after Lemma 9.5; Lemmas 9.4, 9.5; Lemma 10.1; Lemmas 4.1, 4.2, 4.5, 4.6 with FD-ID (the
 sec. 9-10 odometer of a Ford/Diamond circle equals the sec. 4 one up to affine terms; implicit in Annals, [cert] L23,
-R12).
+R12); the sec. 5.3 orbit statement and the equivariance of the construction under those symmetries.
 
 ## What is false (do not use)
 - Annals Lemma 10.2's R/S half; the published proof of 10.3 at k = 3, at same-sign k = 2 and at k = 2 on ∂T_1^±

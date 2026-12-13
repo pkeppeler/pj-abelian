@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | M2+M3 merged (efcb133, CI green): 19 band-0 leaves via checker (~0.5 s each), one faithfulness chain end to end; next M4 all of ystrict |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | f20c5e2 merged on green CI (49146149130): 97/108 relation pieces; 808 theorems + 3513 instances. Next: verified checker |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | PROOF.md two halves applied (cd9d18a merged): upper complete on trust base (a1 only); lower conditional on (a2) all circles |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
@@ -28,9 +28,9 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | Ford repair final (27c739b, merged): R7 fixes F1-F5 applied; PASS q<=64 |
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | 19200 and 24000 verified (orchestrator rerun PASS), caps as predicted. 28800 running (pred. 19625). Next: two-sided correction loop (2 h box), generator guarantees section |
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | CLOSED (0ebddd1, tree imported): patches 76-78% exact, patterns = LPS, integer-data laws, defect lines exact; contact points (about 2 integers per patch) not predictable from the continuum; 22-23% of cells undescribed |
-| L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d), d807f37 merged: comparison Lemma C [proved, orch-checked]; (N1) reduced to two explicit integer barriers within O(L) at one axis point, not built. c(W) certified to ~1460. IDLE |
+| L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | CLOSED (6a66404): cW.tsv W=1..3000 + 4779..4830 certified (3052 rows); pre-registration v1 all inside predicted ranges; open: O(1) window = O(L) bound at one axis point |
 | L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | DONE (42a7603 merged): Kaiser L_m measured = (2m+1)(1-1/tau) +-1.2; rho=1 needs only a Lemma G variant + cell-level rigidity (9.3a); general rho not a theorem |
-| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | DONE (4cf8ea6, eca7420 merged): hierarchical per-interstice generation works; child integer data not fixed by parent at cusps (+-1-2); bend exponent 1.30564 |
+| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | CLOSED (3a0ca3f): one free integer per sub-patch; kink geometry fixed; MY defect lines = P0/Y0 lattice lines; records + RERUN.md committed, sec. A rerun byte-identical |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | DONE (ae5725f merged): Claim false as printed (v2-v4; no erratum), gap genuine; chain-induction repair for all Ford circles (q<=64 real, m<=40 synthetic); tile-free cert sound |
 | L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | DONE (05afd19, a5eb9fb, 18353ad merged; refereed by R6, findings closed): K1 proved mod C2 (no LPS); K2 = 1-1/tau conditional on (a2) |
@@ -38,19 +38,23 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (JC)(a) cert PASS (3c139ea): witness always one Lemma 0 step. Now (JC)(b) proof via descent + adjacency lemma |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | 68b1cd9: JC splits at E2/E4 (label-free). Branch: 2.16 Lemma 0 steps as engine identities (= L26's (LE)?), 2.17 (EF) level-independent at generic pieces; proposes (SO). Next: L27 level-1 test, (SO)(<=) sketch |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | Top priority: state exactly what of Lemma 9.6 is proved (vs L25 Ford counterexample); then write-ups R14-2..5, 7, 8 |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | T6 self-proof: P1 (Claim 7.5) and P2 (7.6 restricted) proved given IH (1e54d57). Next: P5 harness, Lemma 6.1, P3/P4/P6 |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M2 (805e715): (A2) <= (A1) + FD-SG + N<=1 + (JC). Next: induction paragraph in 8.8, 1500 runs, then the one-page summary of the Lemma 10.3 repair |
-| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | M2 (13db1b7): K2 proved modulo cited + (DF); Annals 9.6 false for Ford tiles; (M) proved for c_i > 1 + triple points, (U') open. Next: (M) M3, (DF), 9.6 reconciliation with L23 |
-| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | Prop SG-CH (e62817b, 0a97b75): (A1) <= SG(smaller) + CH; no analytic content left. Next: consolidated induction scheme (COMPARE sec. 10) |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | CORNER.md (de96692): corner clause from IH + (CC) [cert]. Now: full CH, then the left-lattice adjacency (9.6 slope half) offset computation |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 8.5 PASS (R14 sec. 11 final). Now: (LE) symbolic incl. the slot-3 (Ford A') check of L21's engine identities; rule-order sentence |
+| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | (U') owner; status and a hand-off piece for L27 requested 13 Dec |
+| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | b748164: CJ-Lap [proved given (LE)], DF-N: (DF) <=> (N1) exact junction count. Now: (N1)/(CJ) proof; test 'generic X' refinement for (SO); regenerate cmp_df_200 log |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | d64cd9d: Lemma CT (recursive corner tower) [proved given CH inputs], cert 5,552 corners to 300. Now: terminal circle of string recursion = Farey parent of A's Ford split (B side of (EF)) |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
-| R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | RUNNING: audit of FD-SG, transports (SE-inh/SE-cross = SG), F0 + corollaries, tower lemma, (LB)-at-U chain and circularity |
-| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | DONE (d7e5bd6 + addendum 35db189): row 15 OK WITH FIXES for every circle; no mathematical step open; write-ups R14-2..5, 7, 8 to L23 |
+| R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
+| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | LAP 8.5 PASS (0cf541c, 6d47d00). Now sec. 12: referee L26 DF.md 5 (CJ-Lap, DF-N) and L21 JC.md 2.16 |
+| L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | 4317cc7 interim: c(W) to 1364, K1-K8 exclusions on W<=1101/1364; periodogram points to 2-torus (hL, beta L) class, pre-registration asked; scan to 3000 running |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | started 19:00Z: exact grid from piece-level equations |
+| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | 604fd1e: one-point readout c+1 = min m(y) [proved]; upper side needs no (N2); (N2') weakening; barrier calculus; deficit fillers cost L^0.28; window localised to seam at S(0); discrete corner renormalisation at lambda [measured] |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | started 19:00Z: exact c(W) from the corner recursion |
 
 ---
 
@@ -479,3 +483,77 @@ R14 referees both halves (PASS / FIX / FAIL per item). It also:
 - checks concatenation at T_i^- independently from the definition (graph search) to c >= 600.
 
 Deliverable: docs/referee_14.md, and analysis/referee_14/ for scripts and logs.
+
+## L28-L31: the exact-grid and c(W) walls  (dispatched 2026-12-13, after the user's rule below)
+
+User's rule: break every wall. A wall counts only with a machine proof that the thing is impossible. Two consequences:
+- "There is no formula for c(W)" is not a theorem: c(W) is computable, so some formula always exists. An impossibility
+  claim must name a class of formulas (or of local rules) and come with a machine-checked exclusion certificate for
+  that class, on certified data. Every exclusion states its data dependency ("if the c(W) in table T are right").
+- Everything not excluded that way stays open and gets attacked.
+
+### L28: formula classes for c(W): fit or certified exclusion  (branch `claude/line-L28-classes`)
+For each class K below: either find f in K matching every certified c(W) (a breakthrough; then pre-register and test
+on new W), or produce an exclusion certificate checked in exact arithmetic (Python Fraction or integers, no floats)
+and, where small enough, in Lean (statement plus decide/norm_num proof; L8 owns the Lean CI, send via the orchestrator).
+- K1 Beatty/Sturmian: floor(aW + b), a, b real. Certificate: balanced-word violation in the increments, or an
+  LP-infeasibility (Farkas) certificate with rational multipliers.
+- K2 residue-class Beatty: floor(aW + b_r), r = W mod m, m <= 12 (L16's rule P1 is m = 2).
+- K3 floor of a polynomial of degree <= d in W (d <= 4), and floor(aW + b + g/W).
+- K4 c(W) - floor(hW + b) eventually periodic with period <= P (P <= 1000), h the proved constant.
+- K5 linear recurrences with constant coefficients, order <= k (Hankel rank certificate).
+- K6 2-regular and 2-automatic corrections with <= s states (kernel rank certificate).
+- K7 cut-and-project (model-set) sequences: c(W) = floor(hW + b) + chi_Omega(({t1 W}, ..., {tk W})), t_i in Q(tau)
+  or in the Z-module generated by the spectrum of delta(W) = c(W) - h(W+1). First compute the periodogram of delta on
+  the longest contiguous certified range: pure-point peaks in a finitely generated module make K7 plausible (then fit
+  Omega); a continuous component is evidence against, not proof.
+- K8 local recursions: c(W) = F(c(W-1), ..., c(W-r), W mod m). Certificate: two collisions of the input with
+  different outputs.
+Also the grid side: for the piece integer data (L15 contacts, L18 sub-patch linear parts), certify that no rule of
+radius r in the continuum data (plus W mod m) determines them, by exhibiting two inputs that agree within radius r
+and have different verified outputs. Report the smallest r not yet excluded.
+Data: certified c(W) for W = 200..1380 (L16; scan to 3000 in progress), the 36 widths of
+lines/L16/switch_rows_verified.md, W = 19200 and 24000 (lines/L14/data). lines/L16/hs.c computes c(W) exactly and
+self-certifies (L16 NOTES sec. 2), at about 0.68 W rows per width. Extend the contiguous range as far as useful.
+Deliverables: lines/L28/CLASSES.md (table: class, verdict, certificate file, data dependency), certificate files,
+checker script, rerun instructions.
+
+### L29: exact grid from piece-level equations  (branch `claude/line-L29-pieces`)
+Target, in tiers. Tier 1: compute every piece's integer data (affine part, constant, sub-patch splits, kink lines)
+from the continuum tree and W by a system on piece-level unknowns, with no cell-level relaxation, then write
+U = min over local pieces and check it against verified identities cell for cell. Tier 2: a renormalisation map from
+piece data at width W to piece data at width about lambda W. Tier 3: per-cell closed form.
+Tools: least action (U is the least admissible integer function); the minimum of admissible functions is admissible;
+local gluing (piece i on domain D_i; the minimum is admissible if whenever piece i attains it at p, every neighbour of
+p is in D_i); burning test plus Lemma C (L16 NOTES 4.4) for equality. These turn the integer unknowns into a monotone
+system (difference constraints between neighbouring pieces), solvable by a shortest-path-type fixed point on
+O(#pieces) unknowns. Find out whether the minimal solution of that system is the identity.
+Inputs: L18 NOTES sec. 4 (what is exact, what is not: sub-patch linear parts ambiguous by +-1-2 from one parent, kink
+lines nearly free, interstice interior determined by its boundary [proved]); L15 NOTES (contacts, 2 free integers
+per patch); L14 seeded solver and identities to 24000. L18 is running the two-cusp test (does each sub-patch's data
+follow from its two cusps?); do not duplicate it, the orchestrator relays its result.
+If the system does not determine the data, produce a certificate (two consistent solutions, only one of which is the
+identity) and identify the extra global information needed.
+Deliverables: lines/L29/PIECES.md, generator code, cell-for-cell comparison logs.
+
+### L30: an O(1) (or O(log W)) window for c(W), for all W  (branch `claude/line-L30-window`)
+L16 NOTES 4.2 reduces |c - hL| <= C to (N1), an O(L) pointwise error at ONE axis point (xc, 0.45 L), plus (N2),
+O(1) defect rows on the lower axis. NOTES 4.3: why barriers built by rounding the continuum fail (O(L^2) Lap mass), and
+that confining Lap errors to an O(L)-cell set would give O(L log L) at the axis, i.e. |c - hL| = O(log L).
+Tasks: (a) prove (N2); (b) build explicit upper and lower integer barriers with confined errors, using Lemma C
+(NOTES 4.4) and the exact constants (h, beta, lambda in Q(tau)); (c) prove the weaker O(log L) window if O(1) is out
+of reach. The Pegden-Smart Thm 22 route is dead (L16 NOTES 4.5); do not retry it.
+A negative result counts only with a machine-checked certificate (e.g. a certified W at which a proposed barrier
+fails).
+Deliverables: lines/L30/WINDOW.md with proofs labelled [proved] / [cert] / [conjecture], check scripts.
+
+### L31: exact c(W) in polylog(W) from the corner recursion  (branch `claude/line-L31-recursion`)
+c(W) is a monotone function of one integer MY, the Y0 moment on the centre column (L16 NOTES sec. 3), which is set by
+two defect-line crossing rows. The corner is self-similar: u -> lambda^-2 u(lambda x) - xi eta with lambda = tau^2/(tau^2+tau+1)
+exact (FINDINGS). Conjecture to test: the defect-line crossing rows at width W follow from those at width about
+lambda W plus finite data, i.e. a finite-state recursion of depth O(log W).
+Tasks: extract the crossing rows, MY and the corner piece data from hs.c runs on a contiguous W range; look for the
+recursion (also with lambda^-1 and the Ford/Farey ladders); if found, prove it, or at least predict c(W) for
+pre-registered unseen W (including 28800, which L14 is computing). If no recursion of a given form exists, certify that
+(collision certificates as in L28).
+Deliverables: lines/L31/RECURSION.md, code, pre-registration file, scored predictions.

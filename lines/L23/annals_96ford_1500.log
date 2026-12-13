@@ -1,0 +1,8 @@
+   COMP (pair list = figure minus line pairs) 896
+   Ford circles, line slot 2 448
+   Ford circles, line slot 3 448
+   RMAP ok 7168
+   SMAP ok 8960
+expected S-part pairs: [(('R10', 'T1-'), 'L'), (('R10', 'T2+'), 'S'), (('R11', 'T1-'), 'L'), (('R12', 'T1+'), 'L'), (('R12', 'T2-'), 'S'), (('R13', 'T1+'), 'L'), (('R20', 'T2-'), 'L'), (('R21', 'T1+'), 'S'), (('R22', 'T2+'), 'L'), (('R23', 'T1-'), 'S')]
+failures: 0 []
+RESULT PASS

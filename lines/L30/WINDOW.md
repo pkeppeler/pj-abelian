@@ -1,0 +1,243 @@
+# L30: a window theorem for c(W)
+
+Branch `claude/line-L30-window`. Labels: **[proved]** argument given here; **[Lean]**; **[cert]** exact integer
+computation with a checked certificate (burning test), for the W named; **[measured]**; **[conjecture]**.
+
+Notation as in L16 NOTES: v = v_inf(W) on S = {1..W} x {1,2,...}, Lap v <= 1, v(x,0) = g(x) = x(W+1-x), v = 0 on
+columns 0, W+1; L = W+1; c = last nonzero row; xc = floor(W/2) + 1; T(k) = k(k+1)/2;
+k(V) = least k >= 0 with T(k) >= V.
+
+## 0. Summary (milestone 1)
+
+* **Reduction sharpened [proved, sec. 1].** c + 1 = min over rows y of m(y), where m(y) = y + k(v(xc, y)); m is
+  nonincreasing in y. Consequences:
+  - Upper side: **any** admissible w (an upper barrier) gives c <= y - 1 + k(w(xc, y)) at every row y. So
+    w(xc, y1) <= Q(y1) + E gives **c <= hL + E/(hL - y1)** with no structural hypothesis. (N2) is not needed on this
+    side.
+  - Lower side: (N2) can be replaced by the weaker (N2'): v(xc, y1) <= T(c+1-y1). It allows any number of defect
+    rows (n = 0), so K drops out. Under (N2') the readout is exact: c = y1 - 1 + k(v(xc, y1)). A lower barrier with
+    v(xc, y1) >= Q(y1) - E then gives **c >= hL - 3/2 - 2E/(hL - y1)**. Together: |c - hL| <= 2 + 2E/(hL - y1),
+    versus L16's 2K + 9 C0 + 2.
+  - Half of (N2) is free: v(xc, y) >= T(c - y) + 1 on every row [proved].
+* **(N2') [measured, all W = 20..1000 contiguous, plus 1600]:** holds at every row y >= y_top with y_top <= 0.187 L,
+  i.e. from just below the Y0/P0 junction down. So at y* = 0.45 L the readout c = y* - 1 + k(v(xc, y*)) is exact
+  on every certified W checked. **(N2') itself is not proved.** It is equivalent to a lower bound on c
+  (sec. 2), so on the lower side the real input is a lower barrier, either at the axis point plus (N2'), or one
+  that reaches the bottom row directly.
+* **Barrier calculus [proved, sec. 1.4].** Upper barriers are minima of pieces with designated minimisers; their value
+  errors do not propagate, so overshoot in small gaps (min-of-parents fills) costs nothing at the axis. Lower barriers
+  are maxima of pieces, by a generalised Lemma C: the designated pieces' configuration must have no forbidden
+  subconfiguration.
+* **First barriers, tested exactly (sec. 3) [cert per W, measured scaling].** The optimal "crude residue" barriers
+  v_+ (Lap <= 0 on the residue R_l) and v_- (Lap <= 2 on R_l), where R_l = cells with no periodic window of radius l.
+  Every upper barrier whose Laplacian is <= 0 on R_l is >= v_+, so its support is >= c_+ (exact class certificate).
+  Measured cost law, stable over W = 200..800 and l = 2, 4, 8: **c_+ - c = 0.27-0.33 |R_l| / L**. |R_2| grows like L^1.33
+  here, so a filler that pays a unit deficit on R_2 gives an upper window growing like L^0.28 (17 -> 25 cells), not
+  O(1). The relaxed side is different: c - c_- stays at 5-9 cells for l = 2 (W = 200..800), i.e. v - v_- = O(L) at
+  the axis. Relaxing the constraint on the finest residue does not move c by more than O(1) here.
+  The cost is in the Laplacian deficit, not in the residue as such: by sec. 1.4 a min-of-pieces barrier pays nothing
+  for its gaps, if it glues.
+* **Where the window lives [two-piece obstruction proved; localisation is an argument, not a theorem].** On the axis, Y0 and P0 meet tangentially
+  (Y0 - P0 = ((y-b)^2 - (x-xc)^2)/2 + O(1) near the junction), so neither min(Y0, P0) nor max(Y0, P0) is a valid
+  barrier near the junction. The junction S(0) is the accumulation point of the seam pieces. A barrier with
+  finitely many pieces at a fixed relative scale therefore cannot pass through it, and the window theorem localises to the
+  discrete seam near (xc, beta L). This is the same integer L16 and L31 isolate (the crossing rows).
+* **Discrete corner renormalisation [measured, sec. 4.1].** At (W+1)/(W'+1) ~ lambda, v_W' = v_W + x(W'-W) - xy
+  exactly on a corner square (side 9-22 cells at W = 100..400) and within O(1)-O(10) on 40 x 40. Controls at ratios 1/2
+  and 2/3 are off by about 100. This gives corner barrier pieces by induction on W.
+* **Not done:** no explicit barrier with confined errors; no proof of (N1) or (N2'). No O(1) or O(log L) theorem yet.
+
+## 1. Proved lemmas
+
+### 1.1 Monotone structure
+**Lemma 1 (rows increase toward the centre) [proved].** For 1 <= x <= W/2 and every y >= 1: v(x, y) <= v(x+1, y).
+More generally v(x, y) <= v(2a+1-x, y) for x <= a, 2a + 1 <= L.
+* Fold: v~(x, y) = v(2a+1-x, y) for x <= a, v~ = v for x >= a+1. Put w = min(v, v~).
+* Row 0: v~(x, 0) = g(x') with x' = 2a+1-x, and g(x') - g(x) = (x'-x)(L - 2a - 1) >= 0, so w(x,0) = g(x). Column 0:
+  w = min(0, v(2a+1, y)) = 0. And w >= 0.
+* Lap w(p) <= Lap f(p) for f in {v, v~} attaining the min at p. If f = v: <= 1. If f = v~ at x < a: Lap v~(p) =
+  Lap v(x', y) <= 1. At x = a: Lap v~(a, y) = Lap v(a+1, y) + v(a+1, y) - v(a, y), which is < Lap v(a+1, y) <= 1
+  when v~ is the strict minimiser.
+* So w is admissible, v <= w, i.e. v <= v~. Take a = x.
+Hence the row maximum is on the centre column(s), and dxx v(xc, y) <= 0.
+
+**Lemma 2 (restriction) [proved].** For any finite Omega in S, v restricted to Omega is the least integer function on Omega
+with Lap <= 1 and v >= 0 there and boundary values v on the outer boundary. (If w is smaller somewhere, min(v, w extended by v)
+is admissible on S.)
+
+**Lemma 3 (monotone and non-expansive) [proved].** Consider the least integer v >= phi with Lap v <= kappa - 2 on a
+region, boundary values b. It is nondecreasing in (b, phi), nonincreasing in kappa, and v(b + d, phi + d) = v(b, phi) + d.
+So a sup-norm error d in boundary data or obstacle costs at most d. (Adding a constant keeps Lap.)
+
+### 1.2 Downward propagation and the one-point readout
+**Lemma 4 [proved].** Let F_m(y) = T(m - y) for y <= m and 0 for y >= m (Lap F_m <= 1 everywhere, F_m >= 0). If
+v(xc, y1) <= F_m(y1) for some y1 >= 1, then v(x, y) <= F_m(y) for all x and all y >= y1; in particular c <= m - 1.
+* By Lemma 1, v(., y1) <= v(xc, y1) <= F_m(y1) on the whole row.
+* w = min(v, F~), F~ = F_m on rows >= y1 and +infinity above. On row y1, v is the minimiser. Where F_m is the strict
+  minimiser (row >= y1 + 1), all neighbours lie in rows >= y1, so Lap w <= Lap F_m <= 1. Sides: min(0, F) = 0;
+  row 0 untouched. So w is admissible and v <= w.
+
+**Corollary 5 [proved].** Put m(y) = y + k(v(xc, y)) for 1 <= y <= c. Then:
+1. c <= m(y) - 1 for every y (Lemma 4 with m = m(y)).
+2. m is nonincreasing (Lemma 4 bounds v(xc, y') for y' > y), and m(c) = c + 1 (v(xc, c) = 1: row c is in {0,1}
+   because Lap v(x, c+1) = v(x, c) <= 1, and it is nonzero at the centre by Lemma 1). So **c + 1 = min_y m(y)**.
+3. Half of (N2) for free: k(v(xc, y)) >= c + 1 - y, i.e. **v(xc, y) >= T(c - y) + 1** for 1 <= y <= c.
+4. (N2') at y1, i.e. v(xc, y1) <= T(c + 1 - y1), is equivalent to m(y1) = c + 1, i.e. to the **exact readout
+   c = y1 - 1 + k(v(xc, y1))**. It then holds at every row below y1 (item 2). (N2) implies (N2'): if n_j <= 1 for
+   j > y1 then v(xc, y1) = sum_{j > y1} (j - y1) n_j <= T(c + 1 - y1). Zero rows (defects) are allowed in any number.
+
+### 1.3 Window from one axis point
+Let Q(y) = (hL - y)^2/2 and a = hL - y1 > 0 (e.g. y1 = floor(0.45 L), a ~ 0.23 L).
+
+**Theorem 6 [proved].**
+* (Upper) If w is admissible (Lap w <= 1 on S, w >= 0, w >= g on row 0, w >= 0 on the side columns) and
+  w(xc, y1) <= Q(y1) + E with 0 <= E, then c <= hL + E/a.
+  Proof: v <= w, so c <= y1 - 1 + k(Q + E). k(V) <= sqrt(2V) + 1 (T(k) >= k^2/2), and sqrt(a^2 + 2E) <= a + E/a.
+* (Lower) If v(xc, y1) >= Q(y1) - E with 0 <= E <= a^2/2, and (N2') holds at y1, then c >= hL - 3/2 - 2E/a.
+  Proof: T(c+1-y1) >= v(xc, y1) >= Q - E; T(k) <= (k + 1/2)^2/2, so c + 3/2 - y1 >= sqrt(a^2 - 2E) >= a - 2E/a.
+* So **(N1) at one point with E = C0 L plus (N2') gives |c - hL| <= 2 + 2 C0 L/a ~ 2 + 8.7 C0** (y1 = 0.45 L).
+  The upper half needs only an upper barrier.
+
+### 1.4 Barrier calculus
+**Upper barriers (min of pieces) [proved].** Let f_i be integer functions on domains D_i and w = min_i f_i. Suppose
+every p in S has a designated minimiser i(p) with all four neighbours of p in D_{i(p)} and Lap f_{i(p)}(p) <= 1, and
+w >= 0 on S, w >= g on row 0, w >= 0 on columns 0, W+1. Then w is admissible, so v <= w.
+* Values never propagate: w(xc, y1) is the value of the piece(s) there. Overshoot elsewhere (e.g. min of the three
+  parents in a small gap, which exceeds the continuum by about 0.09 d^2 on a d-cell gap, L14) costs nothing at the axis.
+  The only constraint is gluing: at the rim of D_i, f_i must not be the only minimiser.
+* An LPS odometer of a periodic stable pattern has Lap <= 1 on all of Z^2. So inside the region where such pieces
+  are used, admissibility is automatic and only rims, row 0, the walls and w >= 0 need checking.
+
+**Lower barriers (max of pieces; generalised Lemma C) [proved].** Let Y be finite, o = max_i o_i on Y and its outer
+boundary dY. Each p in Y has a designated maximiser i(p) whose neighbours q all satisfy o_{i(p)}(q) <= o(q). Put
+s^(p) = 2 + Lap o_{i(p)}(p). If s^ has no forbidden subconfiguration in Y (no nonempty A with s^(p) < deg_A(p) on A),
+s_v <= 3 on Y and o <= v on dY, then o <= v on Y.
+* Proof: as Lemma C (L16 4.4). A = argmax (o - v) = M > max_dY. For p in A, i = i(p): o_i(q) - v(q) <= o(q) - v(q)
+  <= M - [q not in A], so s^(p) <= s_v(p) - 4 + deg_A(p) <= deg_A(p) - 1. So A is forbidden for s^.
+* Lemma C is the one-piece case. Note: s^ <= s_o, so this asks more than recurrence of o itself.
+* Trivial pieces: anything with Lap >= 1 (s^ >= 3 has no forbidden subconfiguration). Integer pieces P0, Y0 have
+  s = 3. LPS patterns are the nontrivial recurrent pieces.
+
+**Baseline explicit barriers [proved].** With trivial pieces only, Theorem 6 gives a linear-loss window. Upper:
+F_m with T(m) >= g(xc) gives c < L/sqrt2 + 1 [Lean, cap_lt_sqrt2]. Lower: o = g(x) - s y + 3T(y), s the least integer
+with min_y o(xc, y) <= 0 (s = sqrt(6 g(xc)) + O(1) = sqrt(3/2) L + O(1)). Lap o = 1, so o is recurrent; o <= g on row 0,
+o <= 0 on the walls for y <= 2s/3 - 1, and o <= o(xc, .) <= 0 on the first row Y+1 where o(xc, .) <= 0. Lemma C on
+rows 1..Y gives v >= o there, so c >= Y = s/3 - O(sqrt L) = 0.408 L - O(sqrt L).
+The truth is 0.681 L. Closing the gap to O(1) needs the seam structure (sec. 4).
+
+## 2. (N2) and (N2'): status
+
+* [measured, `n2_check.py`] For every certified W = 20..1000 (contiguous scan, hs.c) and W = 800, 1600 (dumps):
+  - (N2') holds at y* = floor(0.45 L);
+  - m(y) is nonincreasing with minimum c + 1 (a consistency check of Cor. 5);
+  - the exact readout c = y* - 1 + k(v(xc, y*)) holds;
+  - y_top / L <= 0.187, where y_top is the highest row from which (N2') holds. This sits just below the Y0/P0 junction
+    (beta = 0.189), so (N2') holds on the whole P0 part of the axis.
+* [proved] (N2') at y1 is equivalent to c >= m(y1) - 1, a lower bound on c (Cor. 5.4). So (N2') cannot be proved
+  without some lower-barrier input. Possible routes:
+  (i) a lower barrier o with o(xc, c') >= 1, which gives c >= c' directly and makes (N2') unnecessary;
+  (ii) a lower barrier at y1 together with any O(L) bound on sum_{j > y1} (j - y1)(n_j - 1), which is what the lower half of
+       Theorem 6 uses (an O(L) slack D there costs D/a in c).
+* (N2) as stated by L16 (n_j in {0,1}, at most K zeros) is stronger than needed: zeros are harmless.
+* Measured fact behind (N2'), not proved: on the axis below the junction, dxx v(xc, y) = 0. Rows are flat at the centre
+  (then n_j = s - 2 <= 1).
+
+## 3. First barriers: the crude-residue optimum, tested exactly
+
+Setup (`scale_map.py`, `hsk.c`, `residue_cost.py`):
+* scale(p) = radius of the largest square window around p on which s = 2 + Lap v is periodic under two independent
+  primitive vectors with |t|_inf <= 12. R_l = {scale < l}: seams, defect-line neighbourhoods, the residue and patterns
+  with long periods.
+* v_+ = least v >= 0 with Lap v <= 1 - 1_{R_l}; v_- = least with Lap v <= 1 + 1_{R_l}. Both are computed exactly
+  and certified by the burning test with per-cell caps (peeling lemma with cap kappa = 3 + delta: removable iff
+  deg_A >= s + 4 - kappa). Lemma 3 gives v_- <= v <= v_+.
+* Exact class certificate: **every admissible w with Lap w <= 0 on R_l satisfies w >= v_+**, so its support has height
+  >= c_+. For the lower side, v_- is the least function when the constraint is relaxed on R_l. It bounds what a lower
+  barrier can achieve if it is allowed one unit of slack there.
+  (These sets are read off v itself, so they are diagnostics, not barriers usable in a proof.)
+
+Results [cert per row: c, c_+, c_- exact and burning-certified; ratios measured]:
+
+| W | c | l | \|R_l\| | \|R_l\|/L^2 | c_+ - c | c - c_- | v(xc,y*) | v_+ - v | v - v_- | (c_+-c)L/\|R\| | (c-c_-)L/\|R\| |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 200 | 136 | 2 | 11809 | 0.2923 | 17 | 7 | 1128 | 809 | 308 | 0.289 | 0.119 |
+| 200 | 136 | 4 | 22440 | 0.5554 | 33 | 18 | 1128 | 1756 | 719 | 0.296 | 0.161 |
+| 200 | 136 | 8 | 24824 | 0.6144 | 41 | 24 | 1128 | 2170 | 852 | 0.332 | 0.194 |
+| 300 | 204 | 2 | 19953 | 0.2202 | 18 | 5 | 2485 | 1243 | 396 | 0.272 | 0.075 |
+| 300 | 204 | 4 | 46217 | 0.5101 | 43 | 25 | 2485 | 3463 | 1450 | 0.280 | 0.163 |
+| 300 | 204 | 8 | 53524 | 0.5908 | 54 | 31 | 2485 | 4432 | 1715 | 0.304 | 0.174 |
+| 400 | 273 | 2 | 30193 | 0.1878 | 21 | 9 | 4395 | 1726 | 530 | 0.279 | 0.120 |
+| 400 | 273 | 4 | 76989 | 0.4788 | 55 | 28 | 4395 | 5587 | 2189 | 0.286 | 0.146 |
+| 400 | 273 | 8 | 94807 | 0.5896 | 75 | 39 | 4395 | 7737 | 2902 | 0.317 | 0.165 |
+| 600 | 409 | 2 | 50702 | 0.1404 | 24 | 8 | 9857 | 3185 | 1040 | 0.284 | 0.095 |
+| 600 | 409 | 4 | 155450 | 0.4304 | 68 | 42 | 9857 | 10887 | 4915 | 0.263 | 0.162 |
+| 600 | 409 | 8 | 197347 | 0.5464 | 91 | 64 | 9857 | 15119 | 6800 | 0.277 | 0.195 |
+| 800 | 545 | 2 | 74605 | 0.1163 | 25 | 6 | 17391 | 4208 | 1101 | 0.268 | 0.064 |
+
+(y* = floor(0.45 L). W = 800 at l = 4, 8 and W = 1600 were still running at this commit; v_- is computed by
+descents from v, which is slow for large R.)
+Power-law slopes over L = 201..801 at l = 2 [measured]: |R_2| ~ L^1.33, c_+ - c ~ L^0.28 (17 -> 25), c - c_- flat
+(7, 5, 9, 8, 6), v - v_- ~ L^0.94 (308 -> 1101).
+
+Reading:
+* The ratio (c_+ - c) L / |R| is 0.26-0.30 at every W and every l. It does not depend on which cells R contains,
+  only on how many. So a unit Laplacian deficit anywhere in the cap moves c by about 0.28/L. This is the Green's-function
+  heuristic of L16 4.3, now measured exactly.
+* |R_2| grows like L^1.33 over this range (the detector sees periods <= 12 only). Hence any barrier that pays an
+  O(1) Laplacian deficit on the fine residue costs Delta c ~ L^0.28. That beats Pegden-Smart's best possible 15/16
+  but is not O(1). For O(1), the deficit set must have O(L) cells: only creases and defect lines.
+* The relaxed side (Lap <= 2 on R_2) costs O(L) in value at the axis and O(1) in c over W = 200..800. The response
+  is asymmetric: removing Laplacian on R costs 0.28/L per cell, adding it costs far less once R is the fine residue
+  (0.064 at W = 800 and falling). For lower barriers this suggests the finest residue can be treated generously. Not
+  proved, and the range is short.
+* This kills "crude filler with a deficit" for the O(1) window. It does not kill crude fillers that are *above* v
+  without a deficit (min of parents, sec. 1.4). Those pay nothing at the axis if they glue.
+
+## 4. Where the window theorem lives
+
+* On the axis, v = Y0 above b and P0 below, n jumps 2 -> 1, and the two pieces are tangent: on the axis
+  Y0 - P0 = (y - b)^2/2 + O(y - b) >= -O(1). Off the axis Y0 - P0 = ((y-b)^2 - (x-xc)^2)/2 + linear, which is negative in
+  the left and right wedges. That is where the seam pieces sit (L16 sec. 3, brief sec. 3.4).
+* min(Y0, P0) equals P0 on the axis above b, and P0 there is below v. max(Y0, P0) has a convex crease off-axis with
+  Lap > 1. So neither glues near (xc, b). Any upper barrier must contain seam pieces arbitrarily close to S(0) =
+  (xc, beta L), and those pieces accumulate there.
+* So a relative-scale cutoff (finitely many piece types, gaps of relative size < eps filled by min of parents) is
+  plausible away from S(0) and the corners. Near S(0) the barrier must be resolved down to lattice scale. The window
+  theorem is equivalent to controlling the discrete seam in an O(1)-relative neighbourhood of S(0), down to O(1) cells.
+  This is L16's "two defect-line crossing rows" and L31's recursion target: a renormalisation of the seam at S(0)
+  would make the barrier finite-type at each scale, with O(1) loss per scale, hence O(log L) at worst.
+* Corners: see 4.1. The corner fractal is (asymptotically) self-similar. Discrete analogue of the renormalisation
+  (FINDINGS 17:51Z): f = v_W - xy + (W' - W) x has Lap f = Lap v_W, row-0 data exactly g_{W'}, and 0 on the left
+  wall. So it is an admissible piece for width W' > W near the left corner [proved]. It fails only on column W+1
+  (Lap f = v_W(W, y) there), so it needs a domain. In U = v - g terms the relation reads U_W' = U_W - xy, the sign
+  of L9's R f = lam^2 f(x/lam) - xi eta. The match is close only at ratio lambda (4.1).
+
+### 4.1 Discrete corner renormalisation [measured, `corner_check.py`]
+With f = v_W + x(W' - W) - xy (Lap f = Lap v_W on columns 1..W, row-0 data exactly g_W', 0 on the left wall
+[proved]) and D = f - v_W':
+* At (W+1)/(W'+1) close to lambda = 0.519959 (the exact corner ratio), D vanishes identically on a top-left corner square
+  of side s0 and is O(1)-O(10) on 40 x 40:
+  W = 100, W' = 194: s0 = 13, D in [-29, 31] on 40 x 40; W = 200, W' = 386: s0 = 9, D in [-7, 15];
+  W = 400, W' = 770: s0 = 22, D in [-2, 9] on 40 x 40 and [-69, 38] on 80 x 80.
+* Controls, same W: ratio 1/2 gives D in [0, 75..87] on 40 x 40, ratio 2/3 gives [-661..-618, 0]. So the agreement
+  is specific to lambda: **the corner of v_W' is the corner of v_W plus the Lap-0 integer function x(W'-W) - xy, up to a
+  small error, when W'+1 ~ (W+1)/lambda.** This is the discrete form of L9's R f = lam^2 f(x/lam) - xi eta.
+* Use for barriers: f + max(-D) is an upper-barrier piece near the corner of width W' built from width W (an induction on W).
+  Its rim must glue to the seam and wall pieces. D grows on larger squares (the Y-mode anisotropy, mu/lam = 0.34 per
+  level, L9), so the piece covers a corner neighbourhood, not a fixed fraction of the strip.
+* Relevant to L31 (a recursion W -> lambda W).
+
+## 5. Next steps
+1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
+   fixed affine/defect correction that can be added exactly.
+2. Min-of-pieces upper barrier at a certified W with true piece data (L29's piece generator, or a half-strip
+   segmentation): resolve pieces above a relative size, fill smaller gaps by min of parents, find where gluing fails.
+3. The seam at S(0): extract the discrete seam pieces near (xc, beta L) across W (with L31) and test whether a
+   finite-type local barrier exists at each scale.
+
+## Files
+* `hsk.c`: exact least function with per-cell constraint shift, certified (generalised peeling lemma).
+* `scale_map.py`: piece-scale map of v.
+* `residue_cost.py`: sec. 3 table (default W = 200, 300, 400, l = 2, 4; reuses $L30_DUMPS).
+* `n2_check.py`: sec. 2 checks (no args: certified scan W = 3..300 by itself).
+* `corner_check.py`: sec. 4.1 (default W = 100, 150, 200, about 1 min).

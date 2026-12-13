@@ -16,6 +16,29 @@ from detect import Data, seed_mask  # noqa
 from locality import Formula  # noqa
 
 
+def formulas_near(D, p, zc, rad, k=4):
+    """up to k exact formulas of piece p from its deep components nearest to the contact zc (nearest first)."""
+    Hs = p.circ.hess(); v1, v2, _ = period_lattice(*Hs)
+    r, c = map(int, np.round(D.to_cell(zc)))
+    r0, r1, c0, c1 = max(r - rad, 0), min(r + rad + 1, D.U.shape[0]), max(c - rad, 0), min(c + rad + 1, D.U.shape[1])
+    cand = seed_mask(D.U[r0:r1, c0:c1], Hs, v1, v2)
+    dist = distance_transform_cdt(cand, metric="chessboard")
+    comp, n = label(dist >= 2)
+    out = []
+    if n == 0: return out
+    pts = np.argwhere(comp > 0); d2 = ((pts - [r - r0, c - c0]) ** 2).sum(1)
+    order = []
+    for idx in np.argsort(d2):
+        cid = comp[tuple(pts[idx])]
+        if cid not in order: order.append(cid)
+        if len(order) >= k: break
+    for cid in order:
+        sel = np.argwhere((comp == cid) & (dist == dist[comp == cid].max()))[0]
+        F = Formula(D, Hs, v1, v2, sel[0] + r0, sel[1] + c0)
+        if F.complete: out.append(F)
+    return out
+
+
 def formula_near(D, p, zc, rad):
     Hs = p.circ.hess(); v1, v2, _ = period_lattice(*Hs)
     r, c = map(int, np.round(D.to_cell(zc)))

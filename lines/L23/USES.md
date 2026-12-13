@@ -66,7 +66,7 @@ shares one counter per section. In particular c.isolatetwin is Claim 7.9 and l.o
 | 12 | **P1 / P3 / R11 input 5 (G4, G5); R2_upper (LB1)** | **Lemma 10.3, lower bound only (R3)** | Lap g_P >= 3 - k - 1[cent] at k >= 2 points of int T_P, every P | **PROVED for general c, pending referee R14** (was BLOCKING). CERT 1500 (annals_odo L103, exact). Published proof invalid (REPORT 4.2). L24 reduces it to F, (M), K2, (J), (*), all CERT. Owned by L24. |
 | 13 | **P3 4 item 6; R11 input 6; L20 Thm R step 2; LAP W; R2_upper (LB2)** | **remark after Lemma 10.2 (web)**, lower bound | Lap g_C >= 1 (LAP: = 1) on the web | **BLOCKING for general c** (narrowly). CERT 1500 (annals_odo WEB). LAP's Theorem W is proved given (M) with the Nbar hypothesis, and (M) is CERT 1500. Its proof needs the diagonal lemma (S2), open, owned by L24 (REPORT 3.3). |
 | 14 | P3 4 item 7; R11 input 7; R2_upper 1; LAP 0, 5 | Lemma 10.1 | Lap g_C Lambda-periodic; g_C quasi-periodic with a_i0 = A_C v_i0; growth g <= q_A + o(\|x\|^2) | OK (REPORT 3.1; [cert] L101) |
-| 15 | P3 4 item 8; R11 input 8; R2_upper 1 | existence of the integer tile odometers and their gluing (Lemma 9.10, Lemma 9.8 main part, secs. 8-10) | an integer g_C with the tile structure exists | **BLOCKING for general c (narrow; M13).** CERT 1500 (annals_odo E96, L101; annals_96fd: every Lemma 9.6 pair compatible). Proved: 9.7 all i (symbolic), string tiles are proper ancestors, 9.10 gaps (REPORT 3.4), 8.1 offsets. **Lemma 8.1 concatenation: proved** (c_i > 1: (CROSS) REPORT 10.7 plus L27 (U), (F), (S81c), STRINGS.md secs. 5-6; c_i = 1: literally false, fixed with G1 strings, REPORT 10.8), pending referee R14. **9.8's l.stringpair step for c_i = 1: proved** (REPORT 10.9). **Lemma 9.6 (used by otileR, hence 9.8-9.10): see REPORT 10.10.** Generic circles: [cert] to 1500 (all intersecting pairs; all contacts are edge contacts). The figure-pair identities are proved symbolically (REPORT 9.3), but completeness of the pair list rests on the T6 layout of Lemma 7.3, which is [cert] and proof-read. Ford/Diamond circles: 9.6 is FALSE as stated (L25), and the recursion of otileR does reach these pieces. Corner-only failures are harmless for compatibility [proved, REPORT 10.10]. The remaining gap is the 208 edge-contact failures: exactly 4 per circle with two unit parents (50 Diamonds and the two c = 4 Ford circles to 1500), all pairs of unit tiles of the two different unit circles. All are compatible [cert to 1500]. A proof needs this compatibility for every Diamond k from the explicit sec. 4 odometers. |
+| 15 | P3 4 item 8; R11 input 8; R2_upper 1 | existence of the integer tile odometers and their gluing (Lemma 9.10, Lemma 9.8 main part, secs. 8-10) | an integer g_C with the tile structure exists | **PROVED for general c given cited Annals lemmas** (in particular Lemma 7.3's T6 layout, generic and Ford: [cited, proof-read; cert to 1500]); referee R14 PASS with fixes for the 8.1 package; 9.6 parts not yet refereed. CERT 1500 (annals_odo E96, L101; annals_96fd: every 9.6 pair compatible). **Lemma 8.1: PROVED for every c_i >= 1** (c_i > 1: REPORT 10.7 (CROSS) + L27 (U), (F), (S81c); c_i = 1: literally false, fixed with G1 strings, REPORT 10.8). Referee R14: PASS with fixes; fixes R14-2/3/4/5/7/8 are all written (REPORT 10.7, 10.8, 10.11). **9.8's l.stringpair step: PROVED for every c_i** (REPORT 10.9, 10.11). **Unit-odometer left-lattice adjacency (R14-5): defined and proved compatible** (REPORT 10.11). Proved earlier: 9.7 all i (symbolic), string tiles are proper ancestors, 9.10 gaps (REPORT 3.4), 8.1 offsets. **Lemma 9.6 (REPORT 10.10, 10.12, 10.13)**, as used by otileR's induction, is **proved given the cited T6 layout** of Lemma 7.3 for every circle: generic (symbolic identities, REPORT 9.3); Ford c > 4 (the edge pairs are exactly the non-line figure pairs, so the same identities apply; Ford layout [cited via 7.3/sec. 4, cert to 1500 on all 896]); Diamonds (all k) and c = 4 [proved outright, REPORT 10.12]; corner contacts irrelevant [proved]. |
 | 16 | LAP 2 (FD base of W), LAP 5, 6 (FD circles); R2_upper 2 (c = 4) | sec. 4: Lemmas 4.1, 4.2 (Ford odometer and Laplacian), 4.6 (Diamond) | Lap = 1 on the FD tile boundary; FD patterns | M6 (REPORT sec. 9): Ford W base (Lemma 4.2 first clause): OK (complete proof). Ford 10.3 base (moreover values): Annals proof partial, L13 proves the values it uses; [cert] q <= 38. Diamond W base (Lemma 4.6 boundary clause): **CERT only** (k <= 26; 'analogous computations' not written). Diamond interior: OK (DIAMOND.md D0). sec. 4 = sec. 9 patterns [cert] to 1500. |
 | 17 | P1 3.2, 3.3; P2; R11 input 2 | Lemma 5.1, p.fordlattice, p.diamondlattice, sec. 5 symmetry reduction | lattice rules; Ford/diamond vectors; tiles in other orientations | Lemma 5.1: OK with the corrected base a-vectors ([cert] L51, 1500; the a-vectors do not enter tiles). p.fordlattice: sign slip, conclusion right. p.diamondlattice: read, not separately certified (its vectors are re-derived in P1 3.3). Symmetry reduction: OUT, as P1 states. |
 | 18 | L20 Thm R step 3 | Lemma 4.4 | rigidity implies maximality | superseded by Lemma BR' (R11 fix 3.2); no longer an input |
@@ -123,8 +123,50 @@ None of these is a false statement. The thin steps are routine and do not affect
 proved from Def. 9.3 directly.
 
 ## 4. Bottom line
-- **BLOCKING for general c:** rows 12, 13 and (since M7) 15. Row 15 after M13 is narrowed to Lemma 9.6 at circles with two unit parents (REPORT 10.10), plus R14's review. Original reasons for rows 12, 13 and 15: the lower bound of Lemma 10.3 (R3), and the web value (via (M)'s
+- **BLOCKING for general c:** rows 12 and 13 (owned by L24). Row 15 is resolved after M17: proved given cited Annals lemmas (Lemma 7.3 T6, generic and Ford), with the 9.6 parts not yet refereed. Original reasons for rows 12, 13 and 15: the lower bound of Lemma 10.3 (R3), and the web value (via (M)'s
   diagonal lemma (S2)). Rows 12 and 13 are owned by L24; row 15 (Lemma 8.1 concatenation) by L23. All three are [cert] to 1500.
 - Every other cited input is OK, or superseded, or OUT (sec. 4, for which Ford (a2) has an independent proof).
 - None of the ill-posed or false Annals statements (c.doubledecomp's 816 triples, Lemma 10.2's R/S half, (M) without
   Nbar, Def. 9.3's printed base, the printed sec. 5 a-vectors) is used anywhere in our proof.
+
+## 5. Row 15 final: exactly what the existence proof cites from Annals (M19)
+Line numbers are in the arXiv LaTeX of 1309.3267v4 (gamma.tex). "Proved here" refers to REPORT sections. Everything
+not listed is proved here or by L27.
+
+**Cited (statement used, Annals' proof proof-read, [cert] to c = 1500):**
+1. **Lemma 5.1, the lattice rules** e.lattice (l.898-907), including **e.lattice.determinant** (l.907).
+   - Used for the sign in 10.7 (R14-2) and throughout the symbolic identities.
+   - Base data corrected (REPORT sec. 2 errata).
+   - [cert] L72, L101.
+2. **Lemma 6.1, topological** (l.1089). Used only inside Lemma 7.3. Proof correct with a fixable gap (REPORT sec. 6).
+3. **Lemma 7.3, tiling** (l.1458), the parts used:
+   - **T1** e.tarea (l.1462): tiles, area, T_0 \ T_i^± a tile;
+   - **T2** e.t90: 90-degree symmetry, used for sigma(T0) = T0^i (10.9);
+   - **T3** e.ttile (l.1469): the touching triple T0, T0 + v_i0, T0 - v_j0, and "no vertex in 4 tiles" for c > 1;
+   - **T4** e.ttouch1 (l.1472) and **T5** e.ttouch2 (l.1475): R^± touch T0 and T0^i (10.9 step 4, 10.10);
+   - **T6** e.tgooddecomp (l.1478): the pair-list completeness behind Lemma 9.6, generic circles.
+   - All [cert] `annals_tiles73.py 1500`. Proof correct with fixable gaps (REPORT sec. 5).
+4. **Thm 7.4 / t.Lambdatiling** (l.1489): the tiling T_C + Lambda_C, 6 neighbours, touching = simple induced path
+   (l.1083 convention).
+5. **Lemma 9.2, gluing** (l.1805), with Def. 9.1 d.comp (l.1800). Proof correct with typos fixed (REPORT sec. 7).
+6. **Sec. 4, Ford and Diamond tiles and odometers**: fordodo, fordlap, diamondodo, diamondlap (l.519, 590, 760, 788),
+   via s.degenerate (l.445).
+   - Identified with Def. 9.3 symbolically (REPORT 9.6-9.7).
+   - Used for the Ford LAYOUT (10.14) and the Diamond SHAPE (10.12).
+
+**Annals statements used only in corrected form (correction proved here):**
+- Def. 9.3 d.O0 (l.1815): base value Im z.
+- Lemma 8.1 l.boundarystring (l.1733): G1 strings for c_i = 1 (10.8), concatenation proof replaced (10.7 + L27).
+- Lemma 8.2 l.stringpair (l.1762): c = 1 case (10.9).
+- Lemma 9.6 l.induct-adjacency (l.1890): false at Ford/Diamond. Used in the corrected form of 10.10, 10.12, 10.13.
+- Lemma 9.7 l.odomboundarystring (l.1924) (9.4, 10.8).
+- Lemma 9.8 l.otile (l.1986): l.1999 sentence repaired (10.9, 10.11).
+- "Left-lattice adjacent" (l.1855): extended to unit odometers (R14-5).
+- l.otileR (l.2025) and l.hasodom (l.2032): as in Annals, given the above.
+
+**Refereeing status (R14 sec. 10).** Row 15 PASS. R14 cites, without refereeing, the Diamond SHAPE / sec. 4 = Def. 9.3
+identification (REPORT 9.7, [proved] symbolic in k). **REPORT 9.7 has not been independently refereed.**
+
+**Scope point (closed in M21).** T6 is stated under c_1 >= c_2 > 1, so it does not cover Ford circles whose second parent
+is a unit. For those, Lemma 9.6 as otileR uses it is now **[proved] for all q without T6** (REPORT 11.4,
+`annals_96fordunit.py`: affine chains plus an exact block-separation criterion).

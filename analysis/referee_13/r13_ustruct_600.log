@@ -1,0 +1,13 @@
+   centre c4=0 overlap=False squares-per-owner [2, 2] 108
+   centre: dev(A) 1, Lap g(x) 0, dev = 1 - Lap: True 108
+   centre: one-exit tuple, min depth of A 1 108
+   generic circles 840
+   k=3 c4=0 overlap=False squares-per-owner [2, 1, 1] 432
+   k=3 c4>0 overlap=False squares-per-owner [2, 1, 1] 2928
+   k=3: dev(A) 1, Lap g(x) 0, dev = 1 - Lap: True 3360
+   k=3: one-exit tuple, min depth of A 1 3360
+K = 600 DMAX = 2 time 75.4s
+
+real	1m16.998s
+user	1m16.430s
+sys	0m0.319s

@@ -1,0 +1,23 @@
+jc_check.py: K = 150, generic circles
+  G: same-circle touching pair, c>1, overlap False, L-step False: same chain False: 4296
+  G: same-circle touching pair, c>1, overlap False, L-step True: same chain True: 3600
+  G: same-circle touching pair, c>1, overlap True, L-step False: same chain False: 2456
+  G: same-circle touching pair, unit, overlap False, L-step False: same chain False: 26432
+  G: same-circle touching pair, unit, overlap False, L-step False: same chain True: 2944
+  G: same-circle touching pair, unit, overlap False, L-step True: same chain True: 13424
+  centre (x, y): JC holds: 48
+  centre: min depth of P below A = 1: 48
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 16
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 32
+  centre: witness Q: Q under B or C (the subtiles owning the other squares): 48
+  junction (x, y): JC holds: 352
+  junction: min depth of P below A = 1: 144
+  junction: min depth of P below A = 2: 168
+  junction: min depth of P below A = 3: 32
+  junction: min depth of P below A = 4: 8
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 32
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 320
+  junction: witness Q: Q under B or C (the subtiles owning the other squares): 352
+  FAIL G fail: 5
+    first: ('G fail', (28, (7, 20)), (4, (1, 4)), (-2, -1), (-4, 1))
+RESULT: FAIL

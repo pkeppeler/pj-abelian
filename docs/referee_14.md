@@ -321,3 +321,157 @@ interiors.
 - R14-1 is adopted by L23 as G1 strings.
 - Still pending as write-ups: R14-2, R14-3, R14-4 (10.7), R14-5 (unit-odometer left-lattice adjacency), R14-7
   (induced seam) and R14-8 (wording).
+
+## 9. Final follow-up: L23 REPORT 10.7-10.11 as written (M13, M14), at c804a41
+
+| Item | Verdict | Notes |
+|---|---|---|
+| R14-2 (10.7, sign) | PASS | Matches my intent: cross(B-A, M-A) = det(e_1, e_2)(Q_i) > 0 by e.lattice.determinant, and = 1 for the semi-proper Q_i. The text now says 10.7 recovers only \|det\| without Lemma 5.1. |
+| R14-3 (10.7, the chain to 8.1) | PASS | The four steps (CROSS) → M strictly left → (F) → (S81c) with cross = 1 are as intended. |
+| R14-4 (10.7, non-adjacency) | PASS | [proved], the ADJ mechanism. |
+| R14-8 (10.8, wording) | PASS | The l.web citation is corrected, the semi-proper forest wording fixed, and "G1 is forced" stated. One NIT remains from sec. 2: CONE's worked line still uses cone(e_k, -e_{k+1}), not BASE's cone(-e_{k+1}, e_{k+2}). Harmless. |
+| R14-5 (10.11, unit-odometer left-lattice adjacency) | PASS | Definition: e in ±{-1-i, 1, i}, slope offset A_C e. `annals_unitL.py` rerun here: IDENTICAL to `annals_unitL.log`, PASS. Hand check for e = 1: on the shared edge {t+1, t+1+i}, h' - h equals (A e)·(t+1) and (A e)·(t+1+i) - y. These agree iff (A_C)_12 = Im w / 2 = y, which holds. It uses the corrected base value Im z, not Annals' printed Im(z)/2 (USES row 4/11). e = 1+i is a corner, so it is trivial. |
+| R14-7 (10.11): my one-line inducedness proof | **FAIL, conceded** | L23's counterexample is correct. A width-1 column of T0 is wrapped on three sides by a U-shaped T0^i. Both are disks with disjoint interiors, and the seam is simple. The grid edge (0,0)-(1,0) is a chord, and the square it encloses with the seam arc, s_(0,0), lies in T0, not in "neither tile". My claim was false. |
+| R14-7 replacement (walk only on seam edges) | PASS | Every face-walk step runs along foot(U) ∩ foot(U') with U in T0 and U' in T0^i. For c_i = 1 that is one edge (or no step, for a diagonal pair). For c_i > 1 it is the touching path ∂U ∩ ∂U'. Each such edge has a U-square on one side and a U'-square on the other, since non-overlapping tiles can't both own the same side. So it separates a T0 square from a T0^i square and is an edge of the seam path. A walk along the edges of a simple path between its endpoints covers it, so no inducedness is needed. Step 4's "P-edges" are the same separating edges, so the endpoint argument is consistent. Side remark, checked at l.1083: Annals does define footprint intersections as induced subgraphs, so Thm 7.4 gives inducedness by convention as well. |
+| 10.9 extended to c_i > 1 (10.11) | PASS | These are exactly my two substitutions (sec. 8.2). My S1 cert covers it (9,742/9,742). |
+| 10.10: corner-only 9.6 failures are harmless for otileR | PASS | Checked. P = T(h) ∩ T(h0) is a simple path with >= 2 vertices, so every vertex lies on a P-edge. The square on h's side of that edge lies in a subodometer, and that subodometer has edge contact containing the edge. Subodometers are restrictions of h, so two edge-contact ones covering consecutive P-edges agree with h at the shared vertex, and their offset constants agree. The constant is therefore global on P. A corner-only subodometer meets P in one already-covered vertex, and Def. 9.1 is vacuous on a point. Proviso: "the partners touch" at FD circles uses sec. 4's tiles together with T3/T4; L23 cites this and I did not re-check it. |
+| 10.10: the 208 unit-unit edge pairs are the only remaining gap | PASS, with one qualification | These are the only pairs where 9.6's conclusion fails with edge contact, so they are the only ones the induction can't reach. Cross-check: my c_i = 1 [DIAM] count, 100 slots, is 50 diamonds × 2 unit parents, matching L23's 50 Diamonds. The qualification: 10.10 also lists completeness of the 9.6 pair list (Lemma 7.3 T6) for generic circles. That is a cited input of the same standing as the rest of Lemma 7.3 (USES rows 1/10: proof-read, [cert] 1500), not a new gap. It should be listed as cited, not as open. |
+
+**Row 15, one line:** Lemma 8.1 and Lemma 9.8's string steps are now PROVED for every c_i >= 1, with all R14 fixes
+written and checked. Row 15 stays BLOCKING only on L23 10.10's 208 Diamond/Ford unit-unit edge pairs ([cert] 1500;
+symbolic proof in progress at L23), with Lemma 7.3 T6 as a cited input.
+
+## 10. Lemma 9.6 at every circle: L23 REPORT 9.3, 10.10, 10.12, 10.13 (at daa76fa)
+
+**Reruns.** From a scratch copy of `lines/L23/*.py` (plus `fig_tile4_adjacency.txt`): `annals_96sym.py`,
+`annals_96fd.py 1500`, `annals_96diamond.py 1500` and `annals_96ford.py 1500` are all **IDENTICAL** to the committed
+logs, and all report PASS. `annals_96ford.py` reads `annals_96sym.log` as input; I fed it my own rerun of that log.
+
+**Independent check.** `analysis/referee_14/r14_96.py K`, log `r14_96_1500.log` (about 1 min). It imports nothing
+from `lines/`.
+- Tiles and contacts come from my own Def. 7.1 tiles.
+- The v-data come from my own enumeration. The a-data are new code, from the corrected base (1+i, -1, -i), which I
+  re-derived from e.lattice.matrix (asserted in the script).
+- A_C is solved from Lemma 5.2 and checked on the third vector.
+- Every 9.6 pair is classified:
+  - R-part: the subodometers of the 6 right-lattice neighbours meeting T0;
+  - S-part: the subodometers of h0 meeting one of the 12 S-placements;
+  - each pair as REL/noREL × edge/corner.
+- Compatibility of every failing unit-unit pair is computed from the explicit unit odometers (base value Im z, slope).
+- Also checked: sign consistency of (v, a) across quadruples, AFF numerically, and every Ford edge-pair pattern as a
+  sympy identity (below).
+
+| Item | Verdict | Notes |
+|---|---|---|
+| **9.3** `annals_96sym.py` identities | **PASS** | Logic read: basis {v21, v32} and {a21, a32}, flips v(child, parent) = i v(parent, child) under C3 ∈ par(C2), C2 ∈ par(C1), v(4,1) = -(v21 + v31), and the e.leftdecomp placements. One identity checked by hand: cent R_1^0 = (v32 - i v32)/2 + v_03 = (1+i)v32/2 + v13 = i^3 (v10 + v01)/2, so s = 3 as the log says. The script has its own mutation test. Independently, all 92,280 generic pairs to 1500 satisfy the conclusion in my numeric classification. The identity v(4,1) = -(v21 + v31) needs C1's own quadruple to carry the same signs as q. That holds by construction: q is the successor of (C1; C4, C2, C3), and the successor formulas equal C1's v20 and v30 up to the flip. [cert] here: "same" in all 11,972 comparisons to 1500 (sign table in the log). |
+| **10.10** classification of 9.6 pairs | **PASS (exact)** | My classifier reproduces every number. Total 117,232. Generic: R 36,912 and S 55,368, all REL. Ford corner noREL: R 3,592 and S 3,592 (including c = 4: 8 + 8). Ford c = 4 edge noREL: 8. Diamond edge noREL: 200 (4 per circle × 50). All edge failures are unit-unit pairs of the two different unit circles, and all are compatible by my explicit unit-odometer computation. Corner failures meet in exactly one vertex. Remark: L23's "L*" (any λ ∈ Λ, slope Aλ) is strictly weaker than Annals' L. It is needed beyond strict L only for 104 unit same-circle **corner** pairs along ±(1-i) (100 Diamond, 4 at c = 4). Every edge-contact REL pair satisfies Annals' own L or S. |
+| **10.12** AFF | **PASS** | The induction is valid. Data(2) = formula(2), and step(formula(k)) = formula(k+1) symbolically. The chain step is always "replace P1 = D_{k-1}" with (P2, P3) = the two units fixed, which is structural (the successor puts C0 in slot 1). [cert] here: second differences of (v, a) vanish along both chains, k = 2..26. |
+| 10.12 PAT | **PASS** | Relative data are linear in (v, a), and cent(T0) and the slope cancel. The 108 candidate label pairs per chain (36 R + 72 S) are enumerated without any meeting condition, so the list is k-independent and complete by construction. No T6 is needed. |
+| 10.12 REL pigeonhole | **PASS, with a NIT** | The targets are ±v(P,C) with matching a (≤ 6) and the 4 S-rotations in the one admissible direction. That is at most 16 targets, each affine in k, because the parent vectors of D_k and D_{k-1} are affine by AFF. With 25 > 16 values, some target matches twice, so the affine difference vanishes. The unit L* targets (slope = A_C λ with A_C constant and λ affine) are affine equations, which hold identically from 2 values. NIT: the docstring's "(>= 2T + 1 values)" is wrong: 2T + 1 = 33 > 25. The correct (and coded) bound is T + 1. |
+| 10.12 NOREL | **PASS** | 4 patterns per chain, unit-unit with constant offset and slope difference. Contact type and compatibility depend only on that relative data, so one computation covers all k. [cert] independently on all 200. |
+| 10.12 SEP + SHAPE | **PASS, with a NIT** | Meeting needs two squares at L∞ ≤ 1 (doubled L1 ≤ 4), which gives the necessary condition \|Δ\|_1 ≤ 2(m1 + m2) + 4. The affine margin with stable coordinate signs beyond k = 26 is correctly tested. The 12 borderline cases (margin ≡ 4, axis offset u ≤ 1 constant) are a configuration of two facing L1-ball tips, whose local shape is k-independent, so "no meeting in range" persists. The 4 PROJ cases are all Diamond-Diamond (R-part, radii k-1 and k) with an index gap ≡ 2, which I recomputed. NIT: the PROJ branch for a unit partner places the partner at 1 but the piece at Δ instead of 1 + Δ. It is never used, but it is wrong if reached. SHAPE: sec. 4's T_k (`gamma.tex` l.771) is the odd-L1 ball, and the identification Def. 9.3 = sec. 4 is L23 9.7 [proved, symbolic in k]. I have not refereed 9.7 itself; cited. |
+| 10.12/M16 reachability | **PASS** | i^3 (v + iv)/2 = (v - iv)/2, so (P2, s=3) is R_i^- and (P3, s=0) is R_i^+. 9.8's "inductive application of otileR to the sublattice adjacency of h_{R±} to h0" (l.2001) is exactly the S-part of 9.6 at those placements, when C0 is a Diamond and C_i a unit. Remark (optional route): at Ford/Diamond C0, 9.8 also follows directly from sec. 4. h0 and h0' are both restrictions of the periodic global g_C (g(x + v_i0) = g(x) + a_i0·x + const), hence compatible. This uses the sec. 4 = Def. 9.3 identification. |
+| **10.13** 4 layout signatures | **PASS** | Line in slot 2 or 3, second parent Ford or unit. My data agree: at every Ford circle with 4 < c ≤ 1500 the edge-pair pattern set is the same 18 per line slot (8 R + 10 S), each present at all 448 circles of that slot. |
+| 10.13 reduction to 96sym | **PASS** | With the line in slot 3: C1 youngest, C2 ∈ par(C1) (Farey parent), C3 = line ∈ par(C2). Lemma 5.1(a)-(c) hold with a line, since they are definitional (Annals: "the inductive construction gives (a)-(c) immediately"). The sign consistency needed for v(4,1) holds by construction (see the 9.3 row). |
+| 10.13 slot-2 mirror | **PASS WITH FIX (upgrade available)** | L23's mirror is verified numerically pair by pair on 448 circles. The all-c justification ("sec. 5 conjugation") is heuristic: conjugation reverses "clockwise", so the image quadruple is not proper. **This step is not needed.** I checked every Ford edge-pair pattern of **both** slots as a sympy identity in its *own* parent normalisation. For slot 2 that is L ∈ par(C1), L ∈ par(C3), C3 ∈ par(C1), with flips accordingly and v(4,1) = -(v(L,1) + v(3,1)). All **36/36** patterns (18 per slot) are identities. Mutation: flipping the subodometer sign or shifting its slot makes 0/36 identities. Suggested fix: replace the mirror argument in 10.13 by this direct check, or add a 96sym variant for the slot-2 normalisation. |
+| 10.13 COMP (= T6 for Ford) | **PASS as cited** | It is [cert] to 1500 in `annals_96ford.py`. My classifier finds the same uniform pair list at every Ford circle (all candidates enumerated geometrically). For all c it rests on Lemma 7.3 T6's Ford case (sec. 4 tiles), cited like generic T6. |
+
+**Verdict on Lemma 9.6 as otileR uses it:** **PASS for every circle**, modulo two cited inputs:
+1. the T6 pair-list completeness for generic and Ford circles (Lemma 7.3, proof-read + [cert] 1500);
+2. the Diamond SHAPE / sec. 4 = Def. 9.3 identification (L23 9.7, [proved], not refereed by me).
+
+Everything else is proved: the generic and Ford identities (96sym, plus my two-normalisation sympy check), the
+Diamond family for all k (AFF/PAT/REL/NOREL/SEP), the c = 4 cases (finite), and the corner harmlessness (10.10).
+
+**Row 15, one line:** **OK.** Existence of the integer tile odometers (8.1, 9.6-9.10) is proved for every circle.
+It rests on cited inputs only: Lemma 7.3 (T6 layout incl. Ford) / Thm 7.4 / Lemma 6.1, Lemma 5.1, forest structure,
+and the L23 9.7 diamond identification. It is [cert] to 1500 throughout, and no open mathematical step remains.
+Pending is the editorial fix to 10.13 (cite the direct slot-2 symbolic check), plus the NITs above.
+
+## 11. L24 LAP sec. 8.5: SG one-owner clause at Diamond corners, and the R13-1 transfer (at 6a6691f; L24 a228b86, 9bdc8bf)
+
+Checked against `gamma.tex`: Lemma 4.5 (l.diamondodo, l.760-771), i.e. the three translation rules, the closed form
+on T_k and T_k itself. `diamondsg.py`'s `rules(k)`, `gT` and `inT` match it exactly. Rerun of `diamondsg.py 80` from
+a scratch copy: IDENTICAL to `diamondsg_80.log`.
+
+**Independent scripts** (nothing imported from `lines/`):
+- `analysis/referee_14/r14_diamondsg.py KMAX`, log `r14_diamondsg_160.log`. It recomputes g_k off T_k by **greedy
+  multi-step reduction** in the Lemma 4.5 lattice, so L24's "one rule suffices" premise is tested rather than
+  assumed. It fits each piece's affine part on a different triple of points than L24, then checks it on the whole
+  piece. It recomputes corners, exits and dev, and re-implements L24's key. New in this check is the **POLY** test:
+  within each key and parity class, the *values* G_S(y), g_k(y) and the owner's affine data are each fitted by ONE
+  polynomial of total degree <= 2 in (x1, k) over all of the key's points. That is the structural premise behind
+  "dev is a polynomial on the key", tested on the values rather than on dev = 0.
+- `analysis/referee_14/r14_diamond_pieces.py K`: L24's sec. 4 piece list of T_k against my own Def. 7.1 subtiles
+  (`r14_96.py`), up to grid symmetry and translation.
+
+Results:
+- **k = 2..160:** 103,032 corner checks, dev = 0 in all. 280 keys; the last new key first appears at **k = 11**, and none
+  is new in 12..160. Multi-step reductions needed: **0**. POLY: **all 280 keys are one polynomial** (160 keys with
+  >= 3 values of k, and 120 early keys).
+- **Pieces:** all 50 Diamond circles to c = 1500 (k = 2..26, both chains). My Def. 7.1 subtiles equal L24's pieces:
+  - the chain through (12, 7+12i) under the identity / 180° rotation;
+  - the chain through (12, 17+12i) under the 90° rotations;
+  - in neither case under a reflection alone.
+
+| Item | Verdict | Notes |
+|---|---|---|
+| (a) Piece list and global extensions | **PASS** | Pieces D_lo = T_{k-1}, D_hi = T_{k-1} + (0,2), and four units. The overlap is exactly the twin T_{k-2} + (0,2), which is interior, so every corner has one owner. The unit Hessians [[1, β], [β, 0]] equal L23's A_C for (1,1) (β = 0) and (1,1+2i) (β = 1). [cert] by both scripts. The Def. 7.1 match is independent. |
+| (a) Single-rule evaluation off the tile | **PASS** | No exit point needs more than one rule step to 160 (greedy multi-step reduction finds none). Within a key the rule index is fixed, and membership of z in T_k is a conjunction of affine inequalities in (x1, k), so this persists wherever the key persists. |
+| (a) "dev is a polynomial of degree <= 2 on a key" | **PASS WITH FIX** | Correct for the g_k side: fixed signs and parities make the closed forms polynomial, and the rule terms have degree <= 2. **FIX:** the text omits that the owner's fitted affine part (al(k), b(k)) is polynomial in k on the key. It is: the fit points are fixed corners of the piece, affine in k, and their closed-form evaluations have fixed sign and parity per k-parity. [cert] POLY on all 280 keys. One sentence should be added; "G_S = g on S" for all k is the FD-ID / L23 9.7 identification. |
+| (a) Interpolation (3×3 grid for 2-D keys, 3 values of n for 1-D keys) | **PASS** | A degree-<= 2 polynomial vanishing on a 3×3 grid vanishes: row by row in m, then the coefficients in n. 1-D keys have x1 affine in k by the key's end flags. Early keys (last seen at k <= 7) are checked directly. |
+| (a) Key-list completeness (the only [cert] step) | **[cert]; cannot fail for structural reasons, proof pending at L24** | Every key component is the sign of an affine form in (j, k) along one of the boundary runs (position j), or a parity of j or k: sides, r, end flags within 3 of k, the exit, which rule's preimage lies in T_k (affine inequalities, tried in a fixed order), the sign of z1 and the parity of z1 - z2. So the set of keys at level k is determined by which cells of a finite line arrangement the slice k = const meets with given parities. It is constant (period 2) beyond the arrangement's largest critical k: the intersections of non-parallel lines, plus the bounded-width strips between parallel lines, whose integer content is periodic in k. The observed stabilisation at k = 11, unchanged through 300 (L24) and through 160 (here), is consistent with a critical k around 10. **So "no new key after 11" can only fail if that arrangement bound exceeds 300, which the bounded coefficients make implausible, but I have not computed it.** L24's explicit k0 will settle it, and I'll referee it when it lands. |
+| (b) R13-1 step 3 (ε and dev invariant under Φ) | **PASS** | Correct. Two transports of the same function differ by an affine function vanishing on a unit square, hence by 0. So G_{S'} = Φ(G_S) - ℓ, and h and ℓ cancel in G - g. Grid symmetries preserve corners, exits, one-owner points and seam ends. The ± labels are preserved because T_i^- is the 180° image of T_i^+ about the centre, which commutes with R. |
+| (b) Steps 1-2 (orbit, equivariance, FD-ID), cited | **PASS WITH FIX (scope)** | Correctly marked [cited] + [cert]. **FIX:** step 1 lists all four generators, including z ↦ z̄, whose equivariance is the one L23 10.4 says is *not* written: it reverses clockwise, so the image quadruple is not proper. **For Diamonds, conjugation is not needed.** The two chains are related by z ↦ -z followed by a shift: k = 2, -(17+12i) + 24 + 24i = 7 + 12i. My piece match uses rotations only, and L23's SYM cert ("identity or a 90° rotation", all FD circles to 1500) agrees. So the Diamond transfer needs only the rotation ρ (equivariance sketched [proved] in L23 10.4) and the shifts (h_w, [proved] from sec. 5.3). Step 1 should say so and drop conjugation from the load. For Ford circles, L23's SYM cert suggests the same, to 1500. |
+| (b) R13-4 orientation input ((A_U)_11 = 1 for both unit parents) | **PASS** | It holds in the sec. 4 normalisation. In the rotated chain the A_U rotate too, and that is absorbed by step 3's invariance (h_ρ = 0, R = 90° rotation). |
+
+**Verdict on 8.5 (Diamond corners):** **PASS WITH FIXES.** The one-owner clause at Diamond corners is proved for
+all k >= 2, given FD-ID/equivariance (cited) and key-list completeness ([cert]; structurally guaranteed once L24's
+explicit k0 lands). The fixes are a sentence on the polynomiality of the fitted affine part, and narrowing the cited
+orbit generators to {ρ, shifts} for Diamonds.
+
+### 11a. Addendum: L24's z3 proof of key completeness (`diamondz3.py`, `diamondz3_mut.py`; L24 15719bc, merged 9dc17a5)
+
+**Reruns** (scratch copy, z3 4.x installed): `diamondz3.py 40` and `diamondz3_mut.py 40` are IDENTICAL to the committed
+logs. 292 obligations, all unsat. Non-vacuity PASS.
+
+**Own probes** (`analysis/referee_14/r14_z3probe.py`, my own z3 encoding, nothing imported; log `r14_z3probe.log`), all
+k >= 2 symbolic:
+- **E1:** no exit y of a corner lies in T_k (unsat, all 4 directions). So `diamondsg`'s closed-form branch (rule index
+  -1) never applies to g_k(y), and z3's `ruleinfo`, which never yields -1, has the same semantics.
+- **E3':** for diamond owners, "y - t in T_{k-1} and also some rule lands" is unsat. So the -1 branch for f_S is
+  unambiguous.
+- **E2/E3: two different rules can both land (sat) for vertical exits.** Adjacent translates of T_k share boundary
+  points. So the rule index in the key is *order-dependent*, not canonical. This is harmless here: `diamondz3`'s
+  reversed If-chain picks the first true candidate in exactly `diamondsg`'s order (y - v_i, then y + v_i, for
+  i = 0, 1, 2), and every rule gives the same value of g_k. It does mean an independent re-implementation must use the
+  same order. My first-pass greedy key did not; I switched it.
+
+**Key-set cross-check.** `r14_diamondsg.py 160 41 <L24 list>` uses first-in-order rules. The keys realised by my own
+enumeration at k = 41..160 are **exactly** L24's 160 non-early keys (set equality, 0 missing, 0 extra). Still 280
+keys in all, last new at k = 11, dev = 0 in 103,032 checks, POLY one polynomial on all 280 keys.
+
+| Item | Verdict | Notes |
+|---|---|---|
+| (1) Encoding = `diamondsg` key semantics | **PASS** | Checked component by component: sign via `zsgn` = Python (x>0)-(x<0); parity via z3's Euclidean `%` (non-negative for modulus 2) = Python `%`; r = a1 + a2 - k; end flags If(a >= k-3, a - k, 99) with "gen" ↔ 99 (a - k >= -3 never equals 99); exit = not a vertex of a T_k square; corner = exactly one T_k square; owner via that square; rule order identical (above); the diamond-owner -1 branch identical; unit owners (0,0,0). The key is fine enough: owner, the signs of x1 and x2 - k, and r fix x2 affinely, and the rule index, sign and parity fix both closed-form evaluations, so one formula holds per key. That is the soundness direction. Not too fine to be useful: non-vacuity, plus my exact set match at k = 41..160. |
+| (2) P1-P7 + k = 2 suffice | **PASS** | The chain is: P4 (every corner/exit/owner key is in the list) → P5 (early keys only at k <= 7, all computed exactly) or non-early. Non-early keys are either 2-D (diamond-owned, dev of degree <= 2, 3×3 grid of zeros) or 1-D (P6: x1 affine in k; >= 4 zeros, degree <= 3). In both cases dev ≡ 0 on the key. P1/P3 give the one-owner setting for k >= 3, and the k = 2 computation covers k = 2. P2/P2' give the single-rule formulas. The global extensions G_{D_lo} = g_{k-1} and G_{D_hi} = g_{k-1}(x - (0,2)) + x1 - x2 + 1 I checked by hand: ⌊(d+2)^2/4⌋ = ⌊d^2/4⌋ + d + 1, and the closed form does not depend on k. This also closes my sec. 11 FIX for diamond owners: their affine terms are constants. It remains conditional on steps 1-2 of the transfer (cited; for Diamonds only ρ and the shifts, sec. 11 (b)). |
+| (3a) Degree <= 3 for unit owners | **PASS (conservative)** | The bound is valid and the >= 4 values are checked in the script. In fact dev has degree <= 2 there too: the fitted slope is a difference of g_k values at adjacent corners, which is linear in k, times y, which is affine, giving degree 2. That matches my POLY test, where every unit-owned key's values fit degree <= 2. Using 4 points is harmless. |
+| (3b) Unit-parent lemma (R13-4) | **PASS** | P7: mixed differences 1, 0, 0, 1 on the four unit squares for all k >= 2 (z3; fixed signs and parities make it a polynomial identity). The parent odometer (1+zr)(x1²-x1)/2 - zr(x2²-x2)/2 + zi x1 x2 has Hessian [[1+zr, zi], [zi, -zr]] = L23's A_C, and mixed difference zi. So the mixed difference forces zi = β per square. zr = 0 (hence (A_U)_11 = 1) comes from the parent pair being (1,1), (1,1+2i), which is Annals' p.diamondlattice (cited, l.1022). The lemma is a correct reduction of R13-4 to P7 + p.diamondlattice. |
+
+**Verdict on 8.5 after the addendum:** **PASS.** The Diamond-corner one-owner clause is proved for all k >= 2 with no
+range check left. It is conditional only on the cited transfer (FD-ID and equivariance, which for Diamonds need only
+ρ and the shifts). My sec. 11 FIX on the polynomiality of the fitted affine part is resolved: constants for diamond
+owners, linear-in-k slopes for unit owners (degree <= 2, with <= 3 used). The scope FIX on step 1 (drop conjugation
+for Diamonds) stands.
+
+### 11b. L24's fixes for sec. 11 (06bda08, c68f66e; merged on claude/sleepy-newton-ik980m)
+
+| Item | Verdict | Notes |
+|---|---|---|
+| Degree bookkeeping block (06bda08) | **PASS (NIT)** | Positions affine, closed form degree 2 at fixed sign and parity, rule terms degree 2. Diamond owners: affine constants (0,0,0) and (1,-1,1), so dev has degree <= 2; I checked D_hi by hand (sec. 11a). Unit owners: the bound "dev <= 3" is valid. NIT: the stated intermediate degrees are loose. al_S is a difference of g_k - f_U at adjacent vertices of the unit square, which is **linear** in k (the |x1| term gives k - 1, the floor term is constant at fixed x1 - x2, and β x1 x2 is linear). So b_S has degree <= 2 and al_S·y degree 2. My POLY test fits every unit-owned key at degree 2. As upper bounds the block is correct, and it uses >= 4 points where 3 would do. Harmless. |
+| Diamond transfer: ρ and shifts only (06bda08) | **PASS** | It matches my sec. 11 (b) finding (the two chains are related by ρ + shift by 2c(1+i); my piece match uses rotations only). The remaining cited item is L23 10.4's equivariance sketch under ρ, with its one unwritten point (forest of B_{-1} = image of B_0's). |
+| Ford transfer: ρ and shifts only (c68f66e) | **PASS** | Checked. In curvature coordinates C_pq = (q², 1 + 2pqi), and C_{p+q,q} has second coordinate 1 + 2pqi + 2q²i = (C_pq + 2ci)'s, so the vertical shift reduces p mod q, to 0 <= p < q (p = 0 for q = 1). w ↦ 2c - w (ρ then the shift +2c) is the point reflection z ↦ 2 - z, which swaps Re z = 0 and Re z = 2 and maps B to itself. The real shifts give the other bands. So conjugation is unused throughout. FD-ID for the base circles C_pq (identity orientation) stays cited, with L23's SYM cert ("identity or a 90° rotation") to 1500. |
+
+**Sec. 11 final verdict:** LAP 8.5 **PASS**. All my sec. 11 fixes are resolved. The Diamond-corner one-owner clause
+and FD-SG are proved for all q and k, conditional only on the cited transfer: FD-ID for the base circles, plus
+equivariance under ρ and the shifts (L23 10.4 sketch; shifts proved in sec. 5.3).

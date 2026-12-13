@@ -52,7 +52,8 @@ transport argument) gives G_{S^{m+1}}(y) = G_{S^m}(y). ∎
 - split steps at FD pieces keep dev at 4,816 and change it 0 → -1 at 8,944;
 - per branch: 17,744 never change, and 8,944 change exactly once, at an FD split, by -1.
 
-**Consequence (reformulation) [proved, given SG for smaller generic circles and L24's FD cross table].** SG for T at
+**Consequence (reformulation) [proved, given SG for smaller generic circles, L24's FD cross table, and SG's
+one-owner clause at FD tiles (R13-5)].** SG for T at
 (x, y, S) is equivalent to the unit-level statement
 
     (SG-unit)  G_U(y) - g_C(y) = -(number of FD-split steps with ε = -1 on the branch from S to U),
@@ -60,6 +61,15 @@ transport argument) gives G_{S^{m+1}}(y) = G_{S^m}(y). ∎
 for one (equivalently, every) branch ending at a unit piece U at x. Here G_U is the unit circle's integer quadratic
 plus the affine part fitted on U's four corners. With the FD cross table taken as given, SG(T) is a statement about
 g_C on the unit square U and one step outside T.
+
+**Hypotheses, completed per R13-5 (docs/referee_13.md sec. 2.2, fix list).** The single-owner steps of the tower at
+FD pieces (counted above: 23,680 at 0→0, 2,288 at -1→-1) use SG's one-owner clause for FD circles. This is not part
+of "SG for smaller generic circles + FD cross table" and must be listed separately:
+- one exit: [proved], SG1;
+- Ford corners (two exits): [proved], R13 sec. 2.2;
+- Diamond corners: [cert] only.
+
+So the reformulation is [proved] modulo the Diamond corner clause [cert].
 
 **Where genericity enters.** Exactly at the split steps of FD pieces in the tower. That is LAP's observation, seen from
 inside: the -1 is created at FD crosses, never at generic ones. For T itself FD, the very first step is such a split,
