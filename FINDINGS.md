@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:04Z (L21 d2d7b8c, merged): the Mass Lemma is proved; only two local bounds and (M) remain for Lemma 10.3
+
+- **Mass Lemma [proved, given cited Lemma 7.3 T1, c.isolatetwin, c.applytop and the refereed P1]**
+  (`lines/L21/R2_upper.md` sec. 4). The predicted Laplacian pattern sums to 1 over a period, for every circle.
+  - Induction reduces it to a junction count: Σ_{x in W}(k(x) - 2) = n - 2, with n the number of non-degenerate
+    subtiles (4 for generic circles).
+  - The count follows from Euler's formula on the plane graph of region boundaries inside T_0.
+  - It replaces L24's certified count (*) with a proof. I checked the Euler arithmetic in both cases (overlap: r =
+    n + 1; none: r = n).
+  - [cert] `mass_check.py 1500`, both tile backends.
+- **Route B [proved]: the lower bounds force the exact pattern.** Assume (LB1) Lap >= 3 - k - 1[cent] at every k >= 2
+  point and (LB2) Lap >= 1 on the web. Then Lap g_C = P_C everywhere, since both sum to 1 over a period and one
+  dominates the other. This gives the full Lemma 10.3, so R2 (a1) follows from the lower bounds.
+  - This is the same mechanism as L24's sec. 6 reduction, stated as lower bounds.
+- **What remains open for Lemma 10.3, hence for both halves beyond c = 1500:**
+  - (i) K2: Lap >= 1 at k = 2 non-centre points (L24, via covering chains, [cert] to 600);
+  - (ii) Lap >= 0 at k = 3 points, and >= 3 - k - 1[cent] at the centre and any k >= 4 point. L21 takes this,
+    pending L24's agreement;
+  - (iii) (M), the Moreover clause of Annals Lemma 9.8, which W uses (L23 line-checking).
+- **Referee 12 started** (session_01Vp5YgXWNWaqNRVzRFXGuUC, full network). It audits the finished parts: L24's W, the
+  pair lemma, the ghost rule, CNT and the reduction; and L21's R2-red, the Mass Lemma and Route B. It will run an
+  independent machine check with its own odometer.
+- **My rerun of `mass_check.py 1500` from a clean copy:** running; result to follow.
+
 ## 2026-12-13 17:02Z (L24 1336bde, merged): the Lemma 10.3 repair reduces to two local statements and a count
 
 L24 milestone 1 (`lines/L24/LAP.md`); unrefereed.

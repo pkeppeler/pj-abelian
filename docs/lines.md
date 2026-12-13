@@ -45,6 +45,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1 (1336bde): W proved given (M) = Lemma 9.8 Moreover; 10.2-GA pair form cert; reduction [proved]: W + K2 + one-sided bound at four k=3 points + count (*) => full Lemma 10.3. Now on K2 chain existence and the k=3 bound |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
+| R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | auditing the finished parts of the Lemma 10.3 repair: L24 LAP.md secs. 1-6 (W given (M), 10.2-GA, ghost rule, CNT, reduction) and L21 R2_upper.md secs. 2, 4 (R2-red, Mass Lemma, Route B); independent check to 600+ |
 
 ---
 
@@ -406,3 +407,14 @@ c <= 1500. For general circles, (a1) (Lap g_C <= 1, upper bound) and the deficit
 Lemma 10.3. Referee 10 audits L23 in parallel.
 Task, in order: (R1) a correct replacement for Lemma 10.2, starting from L23's "Lemma 10.2*"; (R2) Lap g_C <= 1 at
 every k >= 2 interior point, for every circle; (R3) Lap g_C >= 3 - k - 1[cent] there; (R4) the full equality.
+
+
+## R12: referee for the Lemma 10.3 repair  (branch `claude/referee-12`, full network)
+
+Audits the finished parts of the repair of Annals Lemma 10.3 (whose published proof referee 10 found broken):
+- L24's Theorem W (Lap = 1 on the web, given the Moreover clause (M) of Lemma 9.8), the corrected pair lemma
+  10.2-GA, the ghost-rule equivalence, Lemma CNT, and the reduction "W + K2 + one-sided junction bound => Lemma 10.3";
+- L21's domination reduction R2-red, the Mass Lemma (Euler's formula) and Route B.
+Out of scope: K2 chain existence and the junction bound (open), (D)/MT0 (certified only) and (M) (L23).
+Deliverable: docs/referee_12.md with per-item verdicts, the final list of open and cited inputs, citations checked
+against the LaTeX, and an independent machine check with its own odometer to c >= 600.
