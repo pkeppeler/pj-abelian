@@ -2587,9 +2587,18 @@ piece T_i^σ translated by an L_Q vector.
 
 **Coverage (M51).**
 - Proposition A, with input (a) proved, covers ALL T5 and odd-s T4 rows: 2,576 of 6,560 at c <= 600.
-- One hypothesis is part of the proof and is not just checked: x is not on the Q4^- part of a T1+-placed Z. On the
-  data this never happens, but the general argument is still owed. Precisely: if x were on that part, Z's squares at
-  x would lie in Q4^- + μ ⊆ T1^- + μ, a different copy's cell, while X and Y are disjoint from that copy.
+- **Lemma B (M53) [proved]: x is never on the Q4^- part of a T1+-placed Z.** Proposition A needs this.
+  - By input (a) (`annals_r2_sym.log`), a T1+-placed parent tile is Z = T1+ + μ with μ ∈ {(0,-1), (-1,-1)} in G's
+    lattice coordinates (v01, v02). These are exactly the placements of R11 and R10 (`annals_77graph.place`).
+  - Suppose some square of Z at x lies in Q4^- + μ ⊆ T1^- + μ. Then the tilde cell T1^- + μ contains x as a vertex.
+    x is also a vertex of X = T_Q, a union of cluster cells (offset 0).
+  - By 6.1-EDGE (4) at level Q (induction hypothesis: non-E pairs do not meet), T1^- + μ is then an E-neighbour of
+    the cluster.
+  - By RING (`annals_t12.py`), the cluster's neighbours at nonzero offset are exactly the 12 R placements. The T1^-
+    ones are R12 at (1,1) and R13 at (0,1). But μ ∈ {(0,-1), (-1,-1)} is neither. Contradiction. ∎
+  - The two offset sets are disjoint as integer vectors, so no genericity is needed. For mirror Q, φ's R-index map
+    (1,0,3,2) preserves the sets {R10, R11} and {R12, R13}, so the argument transfers.
+  - Consistent with the data: 0 rows at c <= 600 (M51 rerun, confirmed by the orchestrator's clean rerun).
 - Open: the 3,400 even-s T4 rows (canonical form; below).
 
 **Open: the even-s T4 family (3,400 rows).**
@@ -2649,7 +2658,7 @@ upgrade them.
 
 | rows | status |
 |---|---|
-| 2,576 (all T5 and odd-s T4) | **canonical (R2) [proved]** (Proposition A + input (a)); the "x not on Q4^- part" hypothesis is [cert], argument owed |
+| 2,576 (all T5 and odd-s T4) | **canonical (R2) [proved]** (Proposition A + input (a) + Lemma B) |
 | 3,400 (even-s T4) | canonical [cert]; weak [proved] for 3,092 (K'), which is not sufficient (L21) |
 | Ford/Diamond terminal (EF-4) | open |
 
