@@ -1203,7 +1203,11 @@ Steps:
   - Most patterns have an affine margin that is non-decreasing and > 4 beyond the range.
   - 12 are borderline (margin 4) with an axis-aligned offset (|Δ| <= 1 on one axis, constant). Then the facing tips
     are 3 or more apart, so the pieces don't meet.
-  - 4 have index projections separated by >= 2, the gap affine and non-decreasing.
+  - 4 have index projections separated by >= 2, the gap affine and non-decreasing. All 4 have a Diamond partner. The
+    unit-partner branch of PROJ had a parity slip (R14 NIT). It was never reached and is now removed; the log is
+    unchanged.
+  - REL's pigeonhole needs T + 1 values of k (T <= 16 targets; 25 are checked). The docstring's "2T + 1" was wrong
+    (R14 NIT) and is corrected.
 
 **Reachability (does otileR's induction use these pairs?) [argument].** Yes, at least for 2 of the 4 patterns per
 chain.
@@ -1251,9 +1255,13 @@ circles. So the 208 edge failures of sec. 10.10 are all covered, for every k.
     with a line (sec. 5, corrected base; [cert] L72/L101). For a unit C2, the L relation is R14-5's unit
     left-lattice adjacency (sec. 10.11).
   - So for every Ford circle in this normalisation, 9.6's conclusion holds for these pairs as an identity.
-  - Line in slot 2: the mirror (sec. 5 conjugation, as Annals uses it). Swapping slots 2 <-> 3, sending s -> 3 - s and
-    reversing the right-lattice orientation maps it onto the slot-3 case, verified pair by pair on all 448 such
-    circles.
+  - Line in slot 2 [proved; replaces an earlier heuristic]. The earlier "mirror by sec. 5 conjugation" argument was
+    heuristic: conjugation reverses clockwise, so the image quadruple is not proper (R14 sec. 10). It is replaced by
+    R14's direct check, `analysis/referee_14/r14_96.py`. Every one of the 36 Ford edge-pair patterns (18 per line
+    slot) is a sympy identity in its OWN parent normalisation. For slot 2 that is L ∈ par(C1), L ∈ par(C3),
+    C3 ∈ par(C1), with v(4,1) = -(v(L,1) + v(3,1)). Mutants hold in 0/36. Rerun here from a scratch copy:
+    "Ford patterns: 36, not identities: 0, RESULTFORD PASS". The mapping in `annals_96ford.py` stays as a numeric
+    cross-check.
 - **Completeness (COMP) [cert to 1500].** The Ford edge-pair list equals the figure list minus the line pairs, in all
   896 circles. This is the Ford case of Lemma 7.3's T6. Lemma 7.3's statement covers Ford circles; its proof
   delegates them to sec. 4 ("already addressed"). So it has the same footing as generic T6: [cited], plus [cert] here.
@@ -1397,6 +1405,26 @@ q2 = 1 and q2 > 1, and for 2q2 < q1 and 2q2 >= q1). For the RIGHT-tiling (S-part
   - P2 needs the six tangency orders. The restriction (no overlapping pair) might not suffice in a tangency order not
     yet examined. The cert to 1500 says it does in all occurring orders.
 
+### 11.4 M21 (P7): Lemma 9.6 at Ford circles with a unit parent, all q [proved] (`annals_96fordunit.py 1500`, log `annals_96fordunit_1500.log`)
+- **Scope.** These circles lie outside T6's hypothesis (c_2 > 1). There are 4 successor chains (two lines × two unit
+  circles), q = 3, 4, ..., with 144 circles to 1500. Until now their 9.6 pair-list completeness was [cert] only.
+- **Method** (as 10.12, with an exact separation criterion):
+  - AFF: (v, a) are affine in q and invariant under the forest step (sympy).
+  - PAT: all 56 candidate label pairs per chain are enumerated with no meeting condition, so the list is
+    q-independent. Their relative data AND block intervals are affine in q.
+  - SHAPE: every piece is an axis-parallel square block. For all q this follows from REPORT 10.14 LAYOUT (sec. 4 =
+    Def. 9.3, REPORT 9.6); it is checked in range.
+  - For blocks, "share a vertex" holds exactly when both axis gaps are <= 1, and "corner only" exactly when both
+    equal 1.
+- **Result, per chain:**
+  - 20 patterns satisfy 9.6's conclusion at all 36 values of q, hence identically (pigeonhole, T + 1 = 17 <= 36);
+  - 8 are corner-only for every q (both affine gaps equal 1 throughout, hence constant). These are harmless for
+    otileR (10.10). They are the Ford corner contacts.
+  - 28 never meet: an axis gap >= 2 that is affine and non-decreasing, so separated for every q.
+  - There are no edge-contact failures.
+- **Consequence.** Lemma 9.6, as otileR uses it, is [proved] at Ford circles with a unit parent for all q, with no
+  appeal to T6. This closes the scope hole of USES sec. 5.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1447,6 +1475,7 @@ q2 = 1 and q2 > 1, and for 2q2 < q1 and 2q2 >= q1). For the RIGHT-tiling (S-part
 | `annals_96diamond.py K`, `annals_96diamond_1500.log` | Lemma 9.6 at Diamond circles for all k: AFF (sympy), PAT, REL, NOREL, SEP, SHAPE | 1500: 16 s |
 | `annals_96ford.py K`, `annals_96ford_1500.log` | Lemma 9.6 at Ford c > 4: edge pairs mapped to the 96sym identities (RMAP, SMAP), layout = figure minus line pairs (COMP) | 1500: 24 s |
 | `annals_fordseam.py K`, `annals_fordseam_1500.log` | Ford seam lemma: LAYOUT, LATTICE, seam ends, LEFT and RIGHT outside owners, relations (for (DF)) | 1500: 50 s |
+| `annals_96fordunit.py K`, `annals_96fordunit_1500.log` | P7: Lemma 9.6 at Ford circles with a unit parent, all q (AFF, PAT, REL, corner-only, SEP; exact block criterion) | 1500: 19 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |

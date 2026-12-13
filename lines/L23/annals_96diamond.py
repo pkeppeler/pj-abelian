@@ -13,8 +13,8 @@ Steps (each checked here; exit 1 on failure):
         places subodometers at cent(T0) +- (v - i v)/2 with slope sigma +- (a + i a)/2, and h at cent(T0) + (offset
         linear in v) with slope sigma + (linear in a), so cent(T0) and sigma cancel. It is checked at every k.
   REL   9.6's conclusion for a pattern is "X(k) equals one of finitely many targets T(k)", each affine in k. If it holds
-        at every k in range (>= 2T + 1 values), some target matches at >= 2 values of k, hence identically: it holds
-        for every k.
+        at every k in range (>= T + 1 values), some target matches at >= 2 values of k (pigeonhole), hence
+        identically: it holds for every k.
   NOREL for each pattern where the conclusion fails at some k: both pieces are units (fixed unit circles), and either
         (i) the unit offset dt(k) is constant, and then dt, dal (slope difference) are constant, so contact type and
         compatibility are the same finite computation for every k (checked); or (ii) dt(k) is non-constant affine,
@@ -192,9 +192,11 @@ def main():
                 # (affine), separates them for every k > kmax.
                 def rng(Dc, m): return ((Dc - 1) // 2, (Dc - 1) // 2) if m == 0 else ((Dc - 2 * m) // 2, (Dc + 2 * m - 2) // 2)
                 def gap(k, c):
-                    A_ = rng(Dk(k)[c], r1(k)); B_ = rng(0, r2(k)) if r2(k) else rng(1, 0)   # partner centred at 0
+                    # PROJ only for a Diamond partner (doubled centroid even, placed at 0); unit partners are not handled
+                    # here (R14 NIT: the old unit-partner branch had a parity slip; it was never reached)
+                    A_ = rng(Dk(k)[c], r1(k)); B_ = rng(0, r2(k))
                     return max(B_[0] - A_[1], A_[0] - B_[1])
-                for c in (0, 1):
+                for c in ((0, 1) if r2(kmax) > 0 else ()):
                     if gap(kmax, c) >= 2 and gap(kmax + 1, c) >= gap(kmax, c) and gap(kmax + 2, c) - gap(kmax + 1, c) == gap(kmax + 1, c) - gap(kmax, c):
                         ok = True; st_b[1] += 1; break
             need(ok, "SEP", f, key, marg(kmax), marg(kmax + 1))
