@@ -463,3 +463,15 @@ range check left. It is conditional only on the cited transfer (FD-ID and equiva
 ρ and the shifts). My sec. 11 FIX on the polynomiality of the fitted affine part is resolved: constants for diamond
 owners, linear-in-k slopes for unit owners (degree <= 2, with <= 3 used). The scope FIX on step 1 (drop conjugation
 for Diamonds) stands.
+
+### 11b. L24's fixes for sec. 11 (06bda08, c68f66e; merged on claude/sleepy-newton-ik980m)
+
+| Item | Verdict | Notes |
+|---|---|---|
+| Degree bookkeeping block (06bda08) | **PASS (NIT)** | Positions affine, closed form degree 2 at fixed sign and parity, rule terms degree 2. Diamond owners: affine constants (0,0,0) and (1,-1,1), so dev has degree <= 2; I checked D_hi by hand (sec. 11a). Unit owners: the bound "dev <= 3" is valid. NIT: the stated intermediate degrees are loose. al_S is a difference of g_k - f_U at adjacent vertices of the unit square, which is **linear** in k (the |x1| term gives k - 1, the floor term is constant at fixed x1 - x2, and β x1 x2 is linear). So b_S has degree <= 2 and al_S·y degree 2. My POLY test fits every unit-owned key at degree 2. As upper bounds the block is correct, and it uses >= 4 points where 3 would do. Harmless. |
+| Diamond transfer: ρ and shifts only (06bda08) | **PASS** | It matches my sec. 11 (b) finding (the two chains are related by ρ + shift by 2c(1+i); my piece match uses rotations only). The remaining cited item is L23 10.4's equivariance sketch under ρ, with its one unwritten point (forest of B_{-1} = image of B_0's). |
+| Ford transfer: ρ and shifts only (c68f66e) | **PASS** | Checked. In curvature coordinates C_pq = (q², 1 + 2pqi), and C_{p+q,q} has second coordinate 1 + 2pqi + 2q²i = (C_pq + 2ci)'s, so the vertical shift reduces p mod q, to 0 <= p < q (p = 0 for q = 1). w ↦ 2c - w (ρ then the shift +2c) is the point reflection z ↦ 2 - z, which swaps Re z = 0 and Re z = 2 and maps B to itself. The real shifts give the other bands. So conjugation is unused throughout. FD-ID for the base circles C_pq (identity orientation) stays cited, with L23's SYM cert ("identity or a 90° rotation") to 1500. |
+
+**Sec. 11 final verdict:** LAP 8.5 **PASS**. All my sec. 11 fixes are resolved. The Diamond-corner one-owner clause
+and FD-SG are proved for all q and k, conditional only on the cited transfer: FD-ID for the base circles, plus
+equivariance under ρ and the shifts (L23 10.4 sketch; shifts proved in sec. 5.3).
