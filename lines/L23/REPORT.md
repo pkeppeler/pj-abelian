@@ -3390,8 +3390,21 @@ correspondingly weaker on those rows.
 - **Geometric key (M79, R27 FIX 8).** The M76 key (Q, kind, s, sorted member circles, U's circle) was not injective
   by construction: it dropped the T5 parent order and all positions. The key is now geometric: (Q, kind, s, the set of
   members as (circle, translation relative to the centre copy X), x relative to X, U's circle and translation).
-  Gate: the key is injective on the enumerated cases (600 keys <-> 600 distinct geometries), and all 1,760 terminals
-  are covered, PASS.
+  Injectivity holds **by construction**: the key carries the full relative geometry, so it is injective for all c,
+  not only at the data. All 1,760 terminals are covered, PASS.
+- **Injectivity gate (M81, R27 NIT 6).** The M79 gate was vacuous: it fired only when one key got two labels, its
+  len(ENUM) == len(set(ENUM)) test is always true for dict keys, and the pair count was printed, not enforced. R27's
+  `weak` mutant (old key on both sides) passed it. The gate now checks, and fails on:
+  - len(ENUM) == the number of splits checked (600 = 600), and any key seen twice, whatever its label;
+  - every chain terminal's geometry equals the geometry of the enumerated case its key matches;
+  - the construction itself: a fixed decoder reads (members with translations, x, U with translation) back off the
+    key, and decode(key(g)) = g must hold on all 600 enumerated splits and all 1,760 chain terminals. A left inverse
+    is what "injective by construction" means, checked case by case.
+  - The first two checks alone cannot catch the old key: it is injective on the data to c ≤ 1500 (R27 sec. 8.3), so
+    600 = 600 and no duplicate holds for it too. The decoder check is the one that separates the keys.
+  - Mutant `--mutweakkey` (old key on both sides, log `annals_ef4_pdslope_mutweakkey_1500.log`): exit 1, RESULT FAIL.
+    The decoder rejects all 600 enumerated keys and 132 distinct chain keys; the count and duplicate checks pass, as
+    expected.
 
 **What the lift consumes (M76, R25 referee_26 sec. 8).** It needs, per (pattern, child, parity) class: the same
 pieces (S_i, the partner and its depth) for all k, and positions affine in k.
@@ -3480,7 +3493,7 @@ modulo those referees. This is a second route to L27's; the two have not been co
 | `annals_ef4_gate_mut.sh`, `annals_ef4_gate_mut.log` | M65: cell-gate non-vacuity: dropping all breakpoints makes `annals_ef4_sym.py` FAIL | 5 s |
 | `annals_ef4_trace.py K`, `annals_ef4_trace_1500.log` | M66: (EF-4) clause 1: trace-free census of non-generic-centre faces; own traces from 12,304 junction bases to 1500; 8,832 Ford/ROOT4 terminals, all same-sign | 1500: 1 min |
 | `annals_fdid.py K [--mutant \| --mutH0 \| --mutrefl \| --mutsign \| --mutunits]`, `annals_fdid_1500.log`, `annals_fdid_{mut,mutH0,mutrefl,mutsign,mutunits}_300.log` | M69: FD-ID: transport lemma E, A-transport (rho, period), R19 data transport (sympy); prescriptive gate on all 948 FD circles to 1500; mutant fails | 1500: 20 s |
-| `annals_ef4_pdslope.py K [--mutant]`, `annals_ef4_pdslope_1500.log`, `annals_ef4_pdslope_mut_600.log` | M73: (EF-4) SLOPE at post-Diamond splits via FD-ID closed forms; L1 (sympy), LIFTGATE, SIGNGATE; 600/600 to 1500; mutant fails | 1500: 20 s |
+| `annals_ef4_pdslope.py K [--mutant \| --mutweakkey]`, `annals_ef4_pdslope_1500.log`, `annals_ef4_pdslope_mut_600.log`, `annals_ef4_pdslope_mutweakkey_1500.log` | M73: (EF-4) SLOPE at post-Diamond splits via FD-ID closed forms; L1 (sympy), LIFTGATE, SIGNGATE; 600/600 to 1500; mutant fails | 1500: 20 s |
 | `annals_ef4_slope2_mutA_600.log` | M63: second mutant of `annals_ef4_slope2.py` (--mutA, A_C perturbed): fails in T4 and T5 | 600: 10 s |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
