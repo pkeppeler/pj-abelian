@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:17Z (L21 03c3436, merged): single tiles done, G1-G5 for every single-tile cluster (unrefereed)
+
+L21's milestone 1 (`lines/L21/P1_single_tiles.md`).
+- **The theorem.** For every single tile whose twin subtiles overlap, X = W ∩ foot(Q) is contained in {x, ρx} with
+  x ≠ ρx, so |X| <= 2. With referee 8 sec. 6, this completes G5, and so G1-G5, for every single-tile cluster.
+- **General circles [proved]** by an abstract lemma. A winding argument makes one label class an arc of ∂Q; then the
+  absence of pinch points puts X at the two label changes. Cited inputs from the proof of Annals Lemma 7.3:
+  c.doubledecomp, c.applytop, T1, and the edge part of c.isolatetwin.
+- **Ford and diamond circles [proved]** directly from explicit shape lemmas, which L21 proves from Def. 7.1 and the
+  sec. 5 lattice propositions.
+- **[cert]** for all 4024 circles with c <= 1500, by two implementations (gtiles and ref8_tiles): |X| = 2 in all 3752
+  overlap cases.
+- **Side finding for L23.** The full vertex form of c.isolatetwin is false for every overlapping Ford tile. L21 reads
+  the Annals as claiming it only in the general case. L23 will check the text.
+
+Orchestrator rerun from a clean archive: `p1_check.py 600` PASS (13 s) and `p1_check_ref8.py 600` PASS (6 s). The full
+c <= 1500 reruns are running.
+
+Referee 9 launched to audit P1 (proof, cited inputs, case split, certificates, mutation test, own script). L21 has
+moved on to P2, the Step B classification.
+
 ## 2026-12-13 16:15Z (referee 8b, d4db37c, merged): Lemma BR' refereed; Annals Lemma 4.4 leaves the trust base
 
 Referee 8b (`docs/referee_8b.md`):

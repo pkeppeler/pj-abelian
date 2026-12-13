@@ -38,9 +38,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | topological route: single-tile abs(X)=2, Step B classification, chain layout |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1 DONE (03c3436 merged): abs(X)<=2 for single tiles proved (general via Annals Lemma 7.3 proof claims; Ford/diamond via shape lemmas), cert c<=1500 two implementations; under audit by R9. Now on P2 |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | finite-type route for chain layouts (kill criterion: type count grows) |
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | line-check of Annals Lemma 7.3, Thm 7.4, secs. 8-9, Lemma 10.1-10.3 |
+| R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | auditing L21 P1 (abs(X)<=2, single-tile G5) |
 
 ---
 
