@@ -3,10 +3,10 @@
 actual value. Generates Q(1/2) from wall tangency (-1/8) + zero saddles with P0 and P1, applies the geometric branch rule,
 and prints the selected (beta_x, beta_y, gamma + o) in L29 convention.
 usage: python3 lines/L31/integrality_family.py W B1_actual      (e.g. 1000 -325; 600 -195)"""
-import sympy as sp, json, gzip, sys
+import sympy as sp, json, gzip, sys, os
 x,y=sp.symbols('x y'); R=sp.Rational; b1,b2,g=sp.symbols('b1 b2 g')
 T=lambda n:n*(n+1)//2
-W=int(sys.argv[1]); d={json.loads(l)['W']:json.loads(l) for l in gzip.open('__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"data/feats.jsonl.gz")','rt')}[W]; c=d['c']
+W=int(sys.argv[1]); d={json.loads(l)['W']:json.loads(l) for l in gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data/feats.jsonl.gz'),'rt')}[W]; c=d['c']
 def Pcell(k,a,b,e): return x**2 + y**2/2 - k*x*y + a*x + (b-R(1,2))*y + e
 def saddle(E1,E2):
     D=sp.expand(E1-E2); s=sp.solve([sp.diff(D,x),sp.diff(D,y)],[x,y],dict=True)[0]; return sp.expand(D.subs(s)),(s[x],s[y])
