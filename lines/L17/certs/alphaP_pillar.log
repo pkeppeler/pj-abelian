@@ -1,0 +1,10 @@
+=== eps in [0, 1] (pillar, m = -1)
+  ok   (A) Dv_(m-1) <= S_xi(m)
+  ok   (A) Dv_(m-1) <= Dv_m (heights increase with n; by self-similarity also for all n <= m-1)
+  ok   (A) all left-wall vertices of [m-1, m] have xi <= S_xi(m)
+  ok   (A) all P-container vertex sums have xi >= S_xi(m)
+  ok   (B) all P-container vertex sums have eta <= v_(m+1)
+  ok   z_wall(m) = z^P(m) identically in eps
+  ok   (C) left-wall vertices: eta - xi >= const
+  ok   (C) P-container vertex sums: eta - xi <= const
+RESULT: ALL CHECKS PASSED

@@ -67,7 +67,7 @@ what is missing (sec. 7): (a) the strict Y-side certificates (S1-S4 and strict f
 instead of the band's discrete set, with separate arguments at Q = 1 (rho_m, m odd: S1 genuinely fails) and at the S3
 corners (rho_m, m even); (b) the unit-interval certificates over the full amplitude range eps in (tau^-2, 1);
 (c) a new centre certificate Pi-Y, including an r -> 0 asymptotic analysis at S(0); (d) Lemma G's Steps 0-1 rewritten
-for the pillar (written, short). Everything else is the band proof verbatim. Status of the rates: they are theorems
+for the pillar (written, short). Everything else is the band proof verbatim. Done here toward (b): the top-wall beta3 (with the pillar top as boundary), alpha_P and the Y-side unit parts (iv)/(iii) are certified on the full range eps in [0, 1]; alpha_Y on all of it except one cell around eps = 1/tau (rho = 1.196693), where a container vertex coincidence becomes real (sec. 7b). Status of the rates: they are theorems
 about u*_rho (proved), and statements about the sandpile limit only conditionally on (a)-(d) (measured: agree).
 
 ---
@@ -89,7 +89,7 @@ Y0/Y0_band. This is the precise content of L5's "two decoupled modes".
 Centre conditions. In the band regime they are S_xi(0) = 1/2 (seam ends on the axis) and I_eta(0) = 1/2. In the pillar
 regime: **I_xi(0) = rho/2 and I_eta(0) = 1/2**. Reason: P_0 = q_0 + (xi - S_xi(0))^2/2 has its minimum on the left wall at
 eta = I_xi(0) (L10 Thm 3 with k = 1) and its eta-gradient there is eta - I_xi(0); reflection invariance about eta = rho/2
-of the single P_0 patch (L7 Lemma 6) forces I_xi(0) = rho/2. Same for Y_0 and the axis xi = 1/2. With I_X(0) = tau X0
+of the single P_0 patch (the argument L7 uses for the band's centre conditions) forces I_xi(0) = rho/2. Same for Y_0 and the axis xi = 1/2. With I_X(0) = tau X0
 and I_Y(0) = Y0/tau (Part 2):
 
     tau X0 + Y0/tau = rho,   tau X0 - Y0/tau = 1   =>   X0 = (rho + 1)/(2 tau),  Y0 = tau (rho - 1)/2   (unique).
@@ -324,10 +324,11 @@ For each row of PROOF.md sec. 4.2: does it transfer? "generic" = the statement a
 | FII-X | **eps** | crosscontacts: eps in {1} U (0, tau^-2]; add (tau^-2, 1) |
 | S-W, G-B1 | generic | B1 is amplitude-free; touches v_0 = rho/2, w_0 = 1/2 |
 | S-P, G-B2 | **checked** [num], easy | eta(z^P_{-1,0}) linear in rho, 0.380..0.502 < rho/2; FI-P part generic |
-| S-Y | **eps + new** | yside2_parts eps range; plus Pi-Y near S(0) (sec. 3.3) |
+| S-Y | (iv), (iii) **cert** for the pillar (sec. 7b); **new** part open | the connectivity/component argument is generic; Pi-Y for seam-Y near S(0) open (sec. 3.3) |
 | G-E | E1 generic, E2/E3 new [num] | E3': seam in (0, xiL) x (0, rho/2): S_eta <= X0/2 = (rho+1)/(4 tau) < rho/2 |
 | G-B4 | generic | Lam_Y > 0 on unit intervals: Q = rho_0 tau^-2k < 1 since rho_0 <= 0.7742 |
-| G-aY, G-aP, G-b3T | **eps** | add eps in (tau^-2, 1); beta3 top with f extended by etaT gives the wall part of Pi-Y |
+| G-aP, G-b3T | **cert** for the pillar (sec. 7b) | eps in [0, 1]; beta3 top with f extended by etaT also gives the top-wall part of Pi-Y |
+| G-aY | **cert except one cell** (sec. 7b) | the cell around eps = 1/tau, where the root container's c_b = B (heptagon), is open |
 | G-b3L | generic (cert) | affine in eps on [0, 1] (L10 12.1) |
 | G-gY | generic (cert) | cone nesting on [0, q_0] |
 | G Lemma G | **rewrite Steps 0-1** | cross-cut = seam + pillar boundary instead of eta = h; uses Pi-Y |
@@ -356,6 +357,32 @@ Alternative to 4-6 for a weaker but cleaner statement: prove the identification 
 of the rho_m, then use monotonicity of Ustar in H (sec. 5.2) and continuity of the rates to fill in. This gives the
 rates for all rho but u = u*_rho only off the exceptional set.
 
+## 7b. Certificates extended to the pillar range (this line)  [cert; `certs/`]
+
+The band certificates of the unit interval [-1, 0] were run at eps = 1 only. Copies with the eps range changed to
+[0, 1] (the pillar's level k = 0; levels k >= 1 have eps <= tau^-2 and are covered by L11's runs as they stand). Same
+engine (`lines/L11/certify.py`: exact reduction mod the cubic, 1D Bernstein, arb), imported read-only.
+* `certs/topwall_beta3_eps.py` (G-b3T and the top-wall part of Pi-Y): every top-wall hexagon of [-1, 0] lies strictly
+  below the seam graph extended by f = etaT on [xiL, 1/2]. The band's single-cone test fails for e in [0, 1/2]
+  (9 of 16 roof pieces); with the flat cone of S(0) (eta < etaT and eta < etaT - (xiL - xi), a valid lower bound of
+  the extended f) and adaptive splitting of [0, 1]: **all 16 roof pieces certified** (`topwall_beta3_eps.log`).
+* `certs/alphaP_pillar.py` (G-aP; also the P-side half of Pi-P): (A), (B), (C) for m = -1 on all of e in [0, 1]:
+  **all certified** (`alphaP_pillar.log`). (B) says every P-container vertex has eta <= v_0 = rho/2.
+* `certs/yside2_pillar.py` (S-Y parts (iv), (iii)): Y container of [-1, 0] in eta > 0, xi > 0, xi < axis (S(0) on or
+  left of the axis); root contact z^Y_{-1,0} strictly below the extended seam graph (flat cone on [0, 1/2], seam-point
+  cones on [1/2, 1]): **all certified** (`yside2_pillar.log`).
+* `certs/alpha_pillar.py` (G-aY): (A1), (A2), (B) certified on [0, 1]; the separating line (C) through the shared
+  contact holds for e in [0, 9/16] and no line through z separates the vertex sets beyond e ~ 0.6 [num], so for
+  e in [9/16, 1] the band's fan-piece separation (D) is done per e-cell of width 1/16 (split once more where no fan
+  centre works on a whole cell). Result: see the log (summary in sec. 9).
+* Found on the way: at **e = 1/tau exactly** (exact identity mod the cubic; x = x*/tau, rho_0 = rho_0(band)/tau,
+  **rho = 1.196693**) the root Y container of [-1, 0] has c_b = B (c_b at height S_eta(b)): one of L11's 15 container
+  band boundaries becomes real. The octagon is a heptagon there and the reflex vertex moves from B to c_b; no single
+  fan centre is valid on a cell containing 1/tau. This is the same situation L11 met on the band's real curves
+  j = -3, -2, -1 and solved with heptagon pieces; in the pillar regime it happens at a continuum of nodes (every node
+  whose (s, Q) crosses a band boundary), which is why item 4 of sec. 7 is the largest.
+Not attempted here: crosscontacts (FII-X) at m = -1, and everything 2D (sec. 7 items 3-6).
+
 ## 8. Files
 
 * `l17core.py`: the construction with free amplitudes (float64).
@@ -363,3 +390,4 @@ rates for all rho but u = u*_rho only off the exceptional set.
 * `construct_check.py` / `.log`: numerical checks of secs. 2.4, 3.1, 3.3.
 * `compare_L5.py` / `.log`: the construction against L5's verified-identity data.
 * `fresh_check.py` / `.log`: pillar box on freshly generated identities (300 x 306 .. 2400 x 2448; files not committed).
+* `certs/`: pillar-range copies of four L11 certificates, with logs (sec. 7b).

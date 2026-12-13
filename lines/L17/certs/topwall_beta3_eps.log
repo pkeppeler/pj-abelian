@@ -1,0 +1,20 @@
+seam points: Farey points of a unit interval to depth 5, exact in Q(tau)
+  33 points
+case eps in [0, 1] (pillar level k = 0, unit interval [-1, 0]): 33 seam points, roof segments split into 4
+  ok   roof segment 0 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1]:cone
+  ok   roof segment 0 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1]:cone
+  ok   roof segment 0 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1]:cone
+  ok   roof segment 0 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1]:cone
+  ok   roof segment 1 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1]:cone
+  ok   roof segment 1 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1/2]:flat, [1/2,1]:cone
+  ok   roof segment 1 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1/2]:flat, [1/2,1]:cone
+  ok   roof segment 1 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1/2]:flat, [1/2,3/4]:cone, [3/4,1]:cone
+  ok   roof segment 2 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1/2]:flat, [1/2,3/4]:cone, [3/4,1]:cone
+  ok   roof segment 2 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1/2]:flat, [1/2,1]:cone
+  ok   roof segment 2 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1/2]:flat, [1/2,1]:cone
+  ok   roof segment 2 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1/2]:flat, [1/2,1]:cone
+  ok   roof segment 3 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1/2]:flat, [1/2,1]:cone
+  ok   roof segment 3 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1/2]:flat, [1/2,1]:cone
+  ok   roof segment 3 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1]:flat
+  ok   roof segment 3 piece: on every e-subinterval below one seam-point cone or the flat cone of S(0): [0,1]:flat
+RESULT: ALL CHECKS PASSED
