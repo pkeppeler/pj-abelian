@@ -4,6 +4,29 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:27Z (L24 2d5d0ba): F is false for cousin pairs; the open inputs split into two kinds
+
+- **Correction (L24):** the pair lemma F's covered-edge agreement is FALSE for general touching pieces.
+  - `pairsall.py 200 2` (rerun identical from a clean copy). Smallest failure: C0 = (28, 49+20i), x = (-3, 1) on the
+    web, y = (-2, 1), p1 = T1+, p2 a depth-2 piece of curvature 4 in a neighbouring tile, D = -1.
+  - It also fails inside one tile: 288 covered edges at plain points, plus more at centres, junctions and overlaps.
+  - F holds only for L/R/S pairs (0 failures to depth 3, c <= 200).
+  - L24's claim that W/K2 follow from "SE + F for all touching pairs" is withdrawn.
+- **The three open inputs (R12) now split by kind:**
+  - **(LB) at junctions and the c4 = 0 centre:** analytic. It follows from H(c) = F for L/R/S pairs + SE-i
+    (dev ∈ {0, 1}) + SE-ii (dev = 0 for A outside P, disjoint from it, x not a piece centre) + SG (ghost
+    inheritance), over all smaller circles (LAP 8.2).
+    - Proved steps: F for L pairs; F for R/S pairs on both covered-edge sides, from smaller F + SG + SE-ii, except
+      at piece centres.
+    - Open: |D| <= 1 at uncovered edges, and SE-i, SE-ii and SG for the new circle (the core).
+  - **K2 and (M) in chain form (with the diagonal lemma S2):** COMBINATORIAL. These are statements about the Annals
+    tiles only (a chain of tiles of one circle covers N̄(x) with x on a member's boundary). No odometer values are
+    involved.
+    - Certified: K2 to 600, (M) chain form to 400 (1500 runs in progress); their consequences W and K2 values are
+      certified to 1500 (R12).
+- **Orchestrator:** the combinatorial half is the same kind of problem as L21's P1-P3 (tile topology, refereed) and
+  is separable from H(c). It gets its own line (L25), so that L24 and L21 can concentrate on H(c).
+
 ## 2026-12-13 17:26Z (R12 310b925): the Lemma 10.3 repair chain is refereed, no FAIL
 
 - **Scope:** L24 LAP.md secs. 1-6 and L21 R2_upper.md secs. 2, 4 (docs/referee_12.md).
@@ -33,7 +56,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   No generic k = 4 point exists [cert].
 - Citations all check against the LaTeX v4; the only misattribution is F2.
 - R12's clean-clone reruns of mass_check, counts and pairs are identical.
-- **Orchestrator rerun:** ref12_check 600 and ref12_edges 1500 running; result to follow.
+- **Orchestrator rerun from a clean copy:** ref12_check 600 PASS (0 failures); ref12_edges 1500 identical.
 
 ## 2026-12-13 17:24Z (L24 d9dfc1b): the seam-end lemma (SE) stated; it settles two of the three faces
 
@@ -129,7 +152,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   correct [proved, L23 sec. 3.2]; it rests on Lemmas 8.1, 8.2, 9.6, 9.7, which L23 read without finding an error and
   whose consequences are [cert] to 1500. Items 5-6 are the Lemma 10.3 repair (L24/L21; F and (S2) open). Item 8 follows from
   item 7.
-- **Rerun from a clean copy:** shard 2 of 4 at 1500: running; result to follow.
+- **Rerun from a clean copy:** shard 2 of 4 at 1500 (without the figure check): identical.
 
 ## 2026-12-13 17:15Z (L15 1cb23e5, imported as files): literature follow-up tests on the exact patches
 
