@@ -1,0 +1,74 @@
+KEY ('w<c', 'T4', 0, 'Q', 'D') k>=3 member 2 radius -1+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T4', 0, 'Q', 'U0') k>=2 member 0 radius 0+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T4', 0, 'Q', 'U2') k>=2 member 1 radius 0+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T4', 1, 'Q', 'D') k>=3 member 2 radius -1+1k tip axis y split axis x pole
+KEY ('w<c', 'T4', 1, 'Q', 'U0') k>=2 member 0 radius 0+1k tip axis y split axis x pole
+KEY ('w<c', 'T4', 1, 'Q', 'U2') k>=2 member 1 radius 0+1k tip axis y split axis x pole
+KEY ('w<c', 'T4', 2, 'Q', 'D') k>=3 member 2 radius -1+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T4', 2, 'Q', 'U0') k>=2 member 0 radius 0+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T4', 2, 'Q', 'U2') k>=2 member 1 radius 0+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T4', 3, 'Q', 'D') k>=3 member 2 radius -1+1k tip axis y split axis x pole
+KEY ('w<c', 'T4', 3, 'Q', 'U0') k>=2 member 0 radius 0+1k tip axis y split axis x pole
+KEY ('w<c', 'T4', 3, 'Q', 'U2') k>=2 member 1 radius 0+1k tip axis y split axis x pole
+KEY ('w<c', 'T5', 0, 'D', 'U2') k>=3 member 1 radius -1+1k tip axis y split axis x pole
+KEY ('w<c', 'T5', 0, 'U0', 'D') k>=3 member 2 radius -1+1k tip axis y split axis x pole
+KEY ('w<c', 'T5', 0, 'U2', 'U0') k>=2 member 0 radius 0+1k tip axis y split axis x pole
+KEY ('w<c', 'T5', 1, 'D', 'U2') k>=3 member 1 radius -1+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T5', 1, 'U0', 'D') k>=3 member 2 radius -1+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T5', 1, 'U2', 'U0') k>=2 member 0 radius 0+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T5', 2, 'D', 'U2') k>=3 member 1 radius -1+1k tip axis y split axis x pole
+KEY ('w<c', 'T5', 2, 'U0', 'D') k>=3 member 2 radius -1+1k tip axis y split axis x pole
+KEY ('w<c', 'T5', 2, 'U2', 'U0') k>=2 member 0 radius 0+1k tip axis y split axis x pole
+KEY ('w<c', 'T5', 3, 'D', 'U2') k>=3 member 1 radius -1+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T5', 3, 'U0', 'D') k>=3 member 2 radius -1+1k tip axis x split axis x SPLIT TIP
+KEY ('w<c', 'T5', 3, 'U2', 'U0') k>=2 member 0 radius 0+1k tip axis x split axis x SPLIT TIP
+KEY ('w>c', 'T4', 0, 'Q', 'D') k>=3 member 2 radius -1+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T4', 0, 'Q', 'U0') k>=2 member 1 radius 0+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T4', 0, 'Q', 'U2') k>=2 member 0 radius 0+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T4', 1, 'Q', 'D') k>=3 member 2 radius -1+1k tip axis x split axis y pole
+KEY ('w>c', 'T4', 1, 'Q', 'U0') k>=2 member 1 radius 0+1k tip axis x split axis y pole
+KEY ('w>c', 'T4', 1, 'Q', 'U2') k>=2 member 0 radius 0+1k tip axis x split axis y pole
+KEY ('w>c', 'T4', 2, 'Q', 'D') k>=3 member 2 radius -1+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T4', 2, 'Q', 'U0') k>=2 member 1 radius 0+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T4', 2, 'Q', 'U2') k>=2 member 0 radius 0+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T4', 3, 'Q', 'D') k>=3 member 2 radius -1+1k tip axis x split axis y pole
+KEY ('w>c', 'T4', 3, 'Q', 'U0') k>=2 member 1 radius 0+1k tip axis x split axis y pole
+KEY ('w>c', 'T4', 3, 'Q', 'U2') k>=2 member 0 radius 0+1k tip axis x split axis y pole
+KEY ('w>c', 'T5', 0, 'D', 'U0') k>=3 member 1 radius -1+1k tip axis x split axis y pole
+KEY ('w>c', 'T5', 0, 'U0', 'U2') k>=2 member 0 radius 0+1k tip axis x split axis y pole
+KEY ('w>c', 'T5', 0, 'U2', 'D') k>=3 member 2 radius -1+1k tip axis x split axis y pole
+KEY ('w>c', 'T5', 1, 'D', 'U0') k>=3 member 1 radius -1+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T5', 1, 'U0', 'U2') k>=2 member 0 radius 0+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T5', 1, 'U2', 'D') k>=3 member 2 radius -1+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T5', 2, 'D', 'U0') k>=3 member 1 radius -1+1k tip axis x split axis y pole
+KEY ('w>c', 'T5', 2, 'U0', 'U2') k>=2 member 0 radius 0+1k tip axis x split axis y pole
+KEY ('w>c', 'T5', 2, 'U2', 'D') k>=3 member 2 radius -1+1k tip axis x split axis y pole
+KEY ('w>c', 'T5', 3, 'D', 'U0') k>=3 member 1 radius -1+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T5', 3, 'U0', 'U2') k>=2 member 0 radius 0+1k tip axis y split axis y SPLIT TIP
+KEY ('w>c', 'T5', 3, 'U2', 'D') k>=3 member 2 radius -1+1k tip axis y split axis y SPLIT TIP
+   ('AFF radii and centroids exactly affine in k', True) 72
+   ('DT1 rule (pole iff T4 odd / T5 even) matches', True) 48
+   ('R21 G1 non-touching key: pair (0,1) shares a vertex (SAT)', True) 24
+   ('R21 G1 non-touching key: pair (0,2) shares a vertex (SAT)', True) 24
+   ('R21 G1 non-touching key: pair (1,2) shares a vertex (SAT)', False) 24
+   ('R21 G2 non-tip member: owns exactly 2 squares at some vertex (SAT)', True) 48
+   ('SHAPE exact', True) 5400
+   ('Z1 non-touching key: no common vertex for all k (UNSAT)', True) 24
+   ('Z1 touching key: p(k) is a common vertex and the only one, all k (UNSAT x2)', False) 48
+   ('Z2 Diamond member, x not a tip: never two squares (UNSAT)', True) 48
+   ('Z2 tip identity, all k', 'T4', 's%2', 0, 'SPLIT TIP') 12
+   ('Z2 tip identity, all k', 'T4', 's%2', 1, 'pole') 12
+   ('Z2 tip identity, all k', 'T5', 's%2', 0, 'pole') 12
+   ('Z2 tip identity, all k', 'T5', 's%2', 1, 'SPLIT TIP') 12
+   ('key with < 3 values of k (k=2 only: F parent)', ('F', 'U0')) 8
+   ('key with < 3 values of k (k=2 only: F parent)', ('F', 'U2')) 8
+   ('key with < 3 values of k (k=2 only: F parent)', ('Q', 'F')) 8
+   ('key with < 3 values of k (k=2 only: F parent)', ('U0', 'F')) 8
+   ('key with < 3 values of k (k=2 only: F parent)', ('U2', 'F')) 8
+   ('non-vacuity gate (SAT)', 'Z1a: p(k) common vertex, claim side', True) 48
+   ('non-vacuity gate (SAT)', 'Z1b: some common vertex', True) 48
+   ('non-vacuity gate (SAT)', 'Z2 non-tip: M owns a square at p', True) 48
+   ('non-vacuity gate (SAT)', 'member has a vertex', True) 216
+   ('types / split axes / #common / parity constant along key', True) 72
+FAILS [('Z1', ('w<c', 'T4', 0, 'Q', 'D'), unsat, sat), ('Z1', ('w<c', 'T4', 0, 'Q', 'U0'), unsat, sat), ('Z1', ('w<c', 'T4', 0, 'Q', 'U2'), unsat, sat), ('Z1', ('w<c', 'T4', 1, 'Q', 'D'), unsat, sat), ('Z1', ('w<c', 'T4', 1, 'Q', 'U0'), unsat, sat), ('Z1', ('w<c', 'T4', 1, 'Q', 'U2'), unsat, sat), ('Z1', ('w<c', 'T4', 2, 'Q', 'D'), unsat, sat), ('Z1', ('w<c', 'T4', 2, 'Q', 'U0'), unsat, sat), ('Z1', ('w<c', 'T4', 2, 'Q', 'U2'), unsat, sat), ('Z1', ('w<c', 'T4', 3, 'Q', 'D'), unsat, sat)]
+RESULT FAIL

@@ -19,12 +19,12 @@ from catalog import Canon
 INF = np.int64(1) << 60
 
 
-def run(W, K, delta, block, minpiece, log=print):
+def run(W, K, delta, block, minpiece, catW=None, log=print):
     t0 = time.time()
     eq, U, H, src = load_identity(W)
     Hq, Wq = U.shape
     Uf = U.ravel()
-    sg = segmentation(W); pats = sg["pats"]; cat = catalogue(pats)
+    sg = segmentation(W); pats = sg["pats"]; cat = catalogue(segmentation(catW)["pats"] if catW else pats)
     cont = continuum(W, H); PID = cont["PID"]; plist = cont["plist"]
     L_ = W + 1
     # true sub-patches by (A, beta) -> quarter cells
@@ -86,7 +86,7 @@ def run(W, K, delta, block, minpiece, log=print):
     tot = sum(len(v) for v in truth.values())
     detc = sum(sum(len(c) for c in truth[k]) for k in det)
     allc = sum(sum(len(c) for c in v) for v in truth.values())
-    res = dict(W=W, K=K, delta=delta, block=block, minpiece=minpiece, pieces=npieces, versions=nver, pairs=npairs,
+    res = dict(W=W, catW=catW, K=K, delta=delta, block=block, minpiece=minpiece, pieces=npieces, versions=nver, pairs=npairs,
                dom_cells=int(dom.sum()), cells=Hq * Wq, criterion_fail_cells=int(fail.sum()),
                subpatches=tot, subpatch_keys=len(truth), subpatch_keys_determined=len(det),
                subpatch_cells=allc, subpatch_cells_determined=detc, seconds=round(time.time() - t0, 1))
@@ -98,5 +98,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("W", type=int); ap.add_argument("--K", type=float, default=2.5); ap.add_argument("--delta", type=int, default=0)
     ap.add_argument("--block", type=int, default=0); ap.add_argument("--minpiece", type=int, default=500)
+    ap.add_argument("--catW", type=int, default=None, help="take the pattern catalogue from this width's identity")
     o = ap.parse_args()
-    run(o.W, o.K, o.delta, o.block, o.minpiece)
+    run(o.W, o.K, o.delta, o.block, o.minpiece, o.catW)

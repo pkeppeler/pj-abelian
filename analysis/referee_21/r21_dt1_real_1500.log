@@ -1,0 +1,13 @@
+('(a)', 'T4', 'touching', True) 600
+('(a)', 'T5 reversed pair', 'touching', False) 600
+('(a)', 'T5 rotation pair', 'touching', True) 600
+('(b)', 'T4', 's%2', 0, 'k=2', 'SPLIT') 8
+('(b)', 'T4', 's%2', 0, 'k>=3', 'SPLIT') 288
+('(b)', 'T4', 's%2', 1, 'k=2', 'POLE') 8
+('(b)', 'T4', 's%2', 1, 'k>=3', 'POLE') 288
+('(b)', 'T5', 's%2', 0, 'k=2', 'POLE') 4
+('(b)', 'T5', 's%2', 0, 'k>=3', 'POLE') 288
+('(b)', 'T5', 's%2', 1, 'k=2', 'SPLIT') 4
+('(b)', 'T5', 's%2', 1, 'k>=3', 'SPLIT') 288
+failures: 0 []
+# RESULT PASS
