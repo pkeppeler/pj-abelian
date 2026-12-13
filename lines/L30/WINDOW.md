@@ -51,6 +51,8 @@ k(V) = least k >= 0 with T(k) >= V.
 * **Lemma 1b [proved]:** v is nonincreasing in y (moving plane through rows, using v <= g(x)).
 * **Sharpest target (sec. 1.3):** O(1) window iff O(L)-accurate barriers at one axis point; O(L log L) accuracy gives
   O(log L). Neither is proved.
+* **Rung at S(0) [proved + cert, sec. 8]:** the Y0-P0 zero saddle is automatic given the centre-column pattern, so it
+  pins nothing. Y0's top slope s0 (the Y0-Y1 chain) pins (b, c, pd) uniquely at 600/1000/3001 once yd is known.
 * **Not done:** no explicit barrier with confined errors; no proof of (N1) or (N2'). No O(1) or O(log L) theorem yet.
 
 ## 1. Proved lemmas
@@ -353,6 +355,56 @@ Findings:
   count becomes o(L^2) relative to a growing set of resolved pieces is open; a third width (L29 can emit 4800 or 7801)
   would give a slope.
 
+## 8. The Y0-P0 rung at S(0): what it forces on (b, yd)
+
+Task from the orchestrator (with L31 45a9a98): which constraints does the rung put on Y0's block end b and Y-defect
+row yd, using only the Y0/P0 formulas near S(0) and the zero-saddle criterion (L24 LAP Thm 13.2)?
+
+**Rung lemma [proved].** Near the axis, write the Y0 cell below the Y defect as Y(x, y) = q(x) + f(y) and the P0 cell
+above the P defect as P(y) (x-independent), where:
+* even W: q(x) = -(x - xc)(x - xc + 1)/2 (columns xc-1, xc equal);
+* odd W (centre crease): q(x) = -(x - xc)(x - xc - 1)/2 on the left (mirror on the right).
+* In both cases q is integer-valued with dxx q = -1, q(xc) = 0, and q's continuous maximum is 1/8.
+* f has dyy f = 2 and P has dyy P = 1, so h = f - P is integer-valued with leading coefficient 1/2:
+  h(y) = (y - y*)^2/2 + h0.
+* The saddle value of Y - P is 1/8 + h0. So **zero saddle <=> h0 = -1/8 <=> h vanishes at two consecutive integers m, m+1**
+  (its roots are y* +- 1/2). That is: the two cells agree on two consecutive axis rows.
+* Given the centre-column pattern (n = 2 on rows <= b, 1 below, single defects yd < b and pd > b+2), this holds
+  **automatically** at m = b:
+  - f(b+1) = 2v(b) - v(b-1) + 2 = v(b+1), because n_b = 2;
+  - P(b) = 2v(b+1) - v(b+2) + 1 = v(b), because n_{b+1} = 1.
+  So the rung point is at row b + 1/2, as in L31's (497.5, 189.5) at W = 1000, b = 189. (When yd or pd is adjacent to
+  the junction, the same argument applies with the neighbouring cell.)
+* **Consequence: the rung carries no information beyond the centre-column pattern.** The rung zero saddle,
+  L16's two identities (g(xc) = sum j n_j, s0 = -1 - sum n_j) and the pattern are one system.
+
+**What survives [cert, `rung_check.py`; table data from cW.tsv at 600 and 1000, hs.c dump at 3001].** Window b' = b +- 12.
+
+| W | true (b, yd, c, pd, s0) | S1: rung + g-identity, s0 free: survivors (b', yd') | S2: true (s0, yd) given: (b', c', pd') | S3: true s0, yd free: survivors / their c' |
+|---|---|---|---|---|
+| 600 | (112, 0, 409, 283, -521) | 2072 (c' in 405..412) | 1, the true one | 114 / {409} |
+| 1000 | (189, 145, 681, 213, -869) | 3455 (c' in 678..684) | 1, the true one | 189 / {681, 682} |
+| 3001 | (566, 559, 2045, 982, -2610) | 10387 (c' in 2041..2048) | 1, the true one | 567 / {2045} |
+
+Reading:
+* The rung, even with L16's identity, does not pin (b, yd): thousands of pairs survive, with c' spread over about 8
+  values.
+* What pins everything is **Y0's top slope s0**, i.e. Y0's own cell. With s0 and yd, (b, c, pd) is unique at all three
+  widths. With s0 alone, c is already unique at 600 and 3001, and two-valued at 1000. That is L16's 86% "contiguous
+  (v0, s0) model", now explained: the rung is automatic, and s0 does the work.
+* So the missing equation is on the **Y0-Y1 chain**, which fixes s0. L31's chain identity
+  s0 = b1(Y) + (a1(Y) - xc + 1)/2 + 1 does exactly that. Plus the defect row yd, which moves c at most by one (W = 1000).
+  The window question becomes: bound |s0 + (h + beta) L| by O(1), i.e. Y1's tangent slopes to O(1). That is the
+  same "one level below the top" pin as L31's P1 formula, on the Y side.
+
+**L29's corner-fill leak vs the residue rim [cert at W = 3001].**
+* Gap cells = unowned cells within 3 (6) cells of both a P_k record ((2, 1, -k) in U) and a Y_k record ((1, 2, -k)).
+* k = 1, 2, 3: 23, 28, 29 such cells (100, 153, 139 at radius 6). 50-65% of them are adjacent to a rim violation of the
+  r = 0 piece barrier (sec. 6), and 15-21 violations touch each gap.
+* k = 4: no unowned cell is within 6 of both P4 and Y4 at 3001.
+* So yes, **the leak cells are residue-rim cells**: the rung interstices are places where the barrier fails. But they
+  are a tiny part of the rim: about 60 of the 64,299 violations. The rim is dominated by the general residue.
+
 ## 7. Next steps
 1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
    fixed affine/defect correction that can be added exactly.
@@ -368,4 +420,5 @@ Findings:
 * `n2_check.py`: sec. 2 checks (no args: certified scan W = 3..300 by itself).
 * `corner_check.py`: sec. 4.1 (default W = 100, 150, 200, about 1 min).
 * `piece_barrier.py`: sec. 6 (needs L29's piece json + owner npz and v<W>.bin from hs.c).
+* `rung_check.py`: sec. 8 (needs lines/L16/cW.tsv; optional --dump W:v.bin for widths outside the table).
 * `fold_check.py`: sec. 5 (no args: W = 3..149 by itself).
