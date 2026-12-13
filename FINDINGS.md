@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:31Z (L21 9cb3df5, b33d2c1; L24 eeb18e6; R15 606bd12): base-case c4 = 0, (R1-base) step 2, Lemma U to 1500
+
+- **L21 base cases, item 4 (JC.md 2.41).** c4 = 0 is proved by z3 for all a, b >= 1 with a != b (c4z3.py: BF 240 cases
+  UNSAT, JUN 240 UNSAT, CEN UNSAT; non-vacuity controls SAT, and flipping L3 makes JUN fail 4 cases), given three
+  [cert] inputs (c4z_layout.py 600): L1 canonical level-1 layout 108/108, L2 own-slot orientation rule 568 blocks,
+  L3 which slot 208/208. c4 > 0 does NOT split into finitely many series: 84 series at 300, 188 at 600; distinct A 22
+  to 42. What is finite is the owner pattern at x (two types, 424 and 384), which reduces c4 > 0 to one compatibility
+  lemma on Def. 7.1 offsets for (A, Y, pred) with A Ford. Status: reduction proved; slot 1 implies c4 = 0 proved;
+  c4 = 0 proved given L1-L3; c4 > 0 [cert to 600]. I suggested deriving L2/L3 from L23's frame class law (11.16) and
+  R16's slot data, which would make c4 = 0 proved outright. JC 2.38 wording fix in (b33d2c1).
+- **L24 (R1-base) step 2 (LAP 14.1).** At every one of the 2,792 distance-1 joints across 2,288 generic states to 600,
+  tile A owns exactly 1 of the 4 squares at j: the joint is a convex corner of T_A and x is the boundary point one unit
+  before it. Two X-level types only: (E) end of the A|N contact (1,504) and (K) N wraps A's corner (1,288). Negative
+  [cert]: (R1-base) is not intrinsic to T_C (14,496 straight J_u points; the obvious local rules fail thousands of
+  times), so the X-level position of the junction is essential. Next (approved): step 3, locate j in A's own
+  level-1 tiling; if the type list is finite, write the inductive germ lemma; if not, say so and stop.
+- **R15: Lemma U two-class test to 1500 (606bd12).** 2,368 instances per class. The invariant is correct in both
+  classes; the parity rule holds 2368/2368 in class 0 and 0/2368 in the shifted class, as the report predicts;
+  (W0), (PA1), (L*), (E) all 2368/2368. PASS.
+- **Referee queue.** R15 (idle) now takes (F2), Proposition A (moved from R18), then L27's DDU/DFU/DUg proofs, which
+  no referee has read. R18 keeps 9.6, 9.7, 11.16, double decomposition.
+- Reruns in progress: L21 c4z3, c4z_layout 600, c4p_series 300/600; L24 r1probe and jcorner 300/600; R15 r15_unitU
+  600/1500.
+
 ## 2026-12-13 21:28Z (L23 48080e5 M48; P1 e546bd0, 8fd8c51): (R2) coverage corrected down to 2228/6560
 
 - **Parent tile = L-cell is proved** (annals_r2_sym.py): all 24 T4/T5 parent-tile placements (i = 1..3, s = 0..3, +-)
