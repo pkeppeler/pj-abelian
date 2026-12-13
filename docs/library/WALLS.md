@@ -131,3 +131,104 @@ Closest items:
 - P. Dumas, Lin. Alg. Appl. 438 (2013) 2107-2126 (not attempted; publisher).
 - Morse-Hedlund 1940; Allouche-Shallit TCS 1992/2003; the Lothaire chapter; Baake-Grimm (bibliographic data from memory, not fetched).
 - G. de Rham, Rend. Sem. Mat. Torino 16 (1957) (journal archive says "Soon available").
+
+---
+
+## Follow-ups (orchestrator round 2, 2026-12-13)
+
+### F1. Le Borgne-Rossin, HAL hal-00016377 [read in full; French]
+
+- **Version.** The title page says "Identité du groupe du Tas de Sable sur des grilles rectangulaires", "ccsd-00016377, version 1 - 2 Jan 2006". It cites "Discrete Mathematics, 2002, 256, 3, pp. 775-790", but the text is the French LaCIM-style version. The abstract is in English and French.
+- **Main claim (abstract):** "We prove that for q >= p(2 + 3 sqrt2)/2, this identity is made of 3 parts (x < p(2+3 sqrt2)/4, p(2+3 sqrt2)/4 < x < q - p(2+3 sqrt2)/4, x > q - p(2+3 sqrt2)/4). Extremal parts are symmetric whereas the central one has 2 grains of sand on every vertex."
+  - The thresholds are q/p >= 3.121 and cap length <= 1.561 p.
+- **Results in order:**
+  - Prop. 3: the toppling radius of a pile of n grains on the 0-uniform grid satisfies r_0 <= sqrt(n)/2. The proof shows the active set restricted to I_r is recurrent, so it has >= #internal edges grains: 4r(r-1) <= n.
+  - Thm 3: on 1- and 2-uniform grids, r_1 <= (3/4) sqrt n and r_2 <= (3/2) sqrt n, via the "rewriting rules" 41 -> 32, 42 -> 33, ...
+  - Remark 2 (experimental): "r_0 = 0.383 sqrt n, r_1 = 0.484 sqrt n, r_2 = 0.800 sqrt n".
+  - Thm 4: the identity equals the stabilisation of D = sum_{i=1}^{p/2} 2 D^(i). Here D^(i) has 1 grain on every vertex at distance i from the sink, and 2 on the corner diagonals (j, j), (n-j, j), (j, p-j), (n-j, p-j) for j <= i. Prop. 5: each D^(i) is equivalent to the identity, by induction, with D^(1) = beta.
+  - The 3-part statement: the unstable part of D near each short side is treated as a single pile of the same total mass on a 2-uniform grid.
+    - "En conjecturant que R' >= R, on peut utiliser les encadrements trouvés dans le théorème 3 pour majorer le rayon R. Cette conjecture est basé sur des intuitions provenant du phénomène physique modélisé. Nous avons une preuve plus complète et rigoureuse qu'il serait trop long d'exposer ici."
+    - With pile height p^2/2 this gives "Théorème 5" (the 3-part identity) and the constant (2+3 sqrt2)/4.
+- **On the "flip", the 0.68 constant and finite-size statements:**
+  - **No discussion of a square-to-band flip, of a sharp threshold, or of any constant near 0.68 / 1.36.**
+  - The only finite-size content is the sufficient condition q >= p(2+3 sqrt2)/2, stated for all p (no asymptotics).
+  - The "borders conjecture" is exactly R' >= R above, i.e. that the corner mass spreads no further than one pile on the 2-uniform grid.
+- **Difference from DM 2002 as cited:** the DM abstract is reported (snippet only, `literature.md` item 1) as "p > 2q", i.e. ratio 2, versus 3.12 here. I could not read the DM version, so I cannot say whether DM improved the bound or the snippet is misquoted. Upload the DM PDF to settle it.
+
+### F2. CPS arXiv:0809.3416, Theorem 1: exact form [read Secs. "Pseudo-Manhattan lattice" and "Proof of the theorem"]
+
+**Setting.**
+- The F-lattice ("pseudo-Manhattan"), heights in {0,1}, on the 2L x 2L square.
+- Id_r^(L) is the L x L top-right quadrant (index (1,1) at the lattice corner, (L,L) at the centre). Rotation symmetry gives the rest: (Id)_{i,j} = (Id)_{2L+1-j, i}.
+
+**Statement of Theorem 1.** Write L = 3l + s, s in {1, 2, 3}.
+- (i) Corner copy: Id^(L)_{ij} = Id^(l)_{ij} for i, j <= l (for s = 2, transposed).
+- (ii) Outside the corner, Id^(L)_{ij} = 0 iff one of these holds (otherwise 1):
+  - for i + j + s even:
+    - (11a) i < l and |L - l - j| - i > 0;
+    - (11b) j > l, i <= 2l and |2l + 1 - i| + j < 2l + s;
+    - (11c) j = L - l;
+  - for i + j + s odd:
+    - (11d) i > l and |L - l - i| - j > 0;
+    - (11e) i > l - 1 and |2l + s - j| + i < 2l.
+  - For s = 2, transpose Id^(L) and Id^(l), but not the inequalities.
+- So there are 3 residue classes s, times 2 parities of i + j, with 5 half-plane/strip inequalities. All are of the form |a - i| +- j <> b, i.e. 45-degree lines. This gives the chequerboard right triangles of Fig. 5.
+- Filling number: k_L = L(L+1)/2. That is how many copies of the frame identity Id_f relax to Id_r.
+- Theorem 2: side 2L+1 from side 2L, by inserting a middle row and column with alternating 0/1 by parity.
+
+**What is carried between scales.** Only the l x l corner Id^(l), embedded unchanged. Everything else is closed-form. The proof works with the toppling counts T^(L) (eq. (17): Id_r = k_L b - Delta T):
+- Define T-hat^(L)_ij := T^(L)_ij - k~(L) b^+_ij - floor((L-i+1)/2) - floor((L-j+1)/2), with k~(L) = floor((L-1)(L+2)/4).
+- Theorem 3: T-hat vanishes on the quadrant's inner edges (i = L or j = L) and for i + j > L + l, and T-hat <= 0.
+- Theorem 4: M^(L) := -(T-hat^(L)_{L-i,L-j} - T-hat^(l)_{L-i,L-j}) (with T-hat^(l) put in the l x l corner, zero elsewhere) is an explicit piecewise "quadratic + parity" function (eq. (21)).
+  - It uses theta(n) = 1_{n>0}, max(0, j - l - 1), and q(n) = 0 (n <= 0), (n+1)^2/4 (n odd), n(n+2)/4 (n even), on arguments +-i +- j - const.
+  - Key identity (22): the discrete second difference of q(+-i +- j - a) is 1/2 on one parity class and 0 otherwise. This produces the chequered regions.
+
+**Proof strategy.**
+- (a) Check that (17) holds for the difference "size L minus size l embedded". This reduces to the deterministic region i > l or j > l. All functions there depend on L only through L mod 2, 3 or 4, so "it suffices to check numerically the theorems for 12 consecutive sizes". They checked L <= 64.
+- (b) Recurrence of the candidate by the burning test, again split into the self-similar corner and the deterministic part. The inner borders burn by an explicit cascade.
+- The vanishing of T-hat on the corner copy's edges (19a) is what lets the four quadrants of T-hat^(l) be pasted without interaction ("crucial to the possibility of having the telescopic reconstruction procedure").
+
+**What L29/L31 could emulate on Z^2:**
+- Work with toppling counts.
+- Subtract an explicit "quadratic + floor" baseline (here k~ b^+ plus row/column floors).
+- Prove that the remainder vanishes on the boundary of a scaled corner copy (decoupling).
+- Express the rest as piecewise quadratic-plus-parity in a finite number of residue classes.
+- Verify by finitely many sizes plus a burning test.
+
+The F-lattice works because heights are in {0,1}, so all patches are 0/1 chequerboards with 45-degree boundaries, and the scale factor is exactly 3. On Z^2 the patches are LPS patterns with curved (Apollonian) boundaries, so the "finite number of residue classes" step is the likely obstacle.
+
+### F3. Kaiser, Sava-Huss, Überbacher, arXiv:2603.12006: the gasket second-order term [read Sec. 1 and the statement of Sec. 3]
+
+- **Thm 1.1:**
+  - (I1) (1/5^n) (g_n * id_n)(x) -> 4 int G(x,y) dmu(y);
+  - (I2) the second-order term is -(1/3) d(x), with d the shortest-path distance to the three corners;
+  - (I3) the same at post-critically finite points.
+- **Mechanism.** An exact identity on each approximation graph: "after convolving the sandpile identity with the stopped Green function on SG_n, we obtain g_n * id_n = (8/3) h_n - (1/3) d_n, where d_n denotes the distance to the closest corner, and h_n is the function with Laplacian equal to 1 at every non-corner vertex". Equivalently, id_n = (8/3) . 1 - (1/3) Delta d_n in the interior: "a decomposition of the sandpile identity into the sum of a constant function and the Laplacian of the graph distance" (Sec. 3).
+  - The limits then follow from analysis on fractals: Green function scaling (Lemma 2.1, (3/5)^n g_n = G on V_n), effective resistance, and harmonic extension.
+- **Transfer to planar O(1) / O(log) bounds: essentially none.**
+  - The method is an exact closed form for the identity (constant + Laplacian of an explicit integer function, the graph distance). It relies on the gasket's finite ramification and a 3-corner boundary.
+  - On a Z^2 rectangle no such closed form is known; it would be exactly an explicit integer odometer.
+  - The transferable idea is structural only: if one can write id = c + Delta(explicit integer function f) on the finite graph, then the odometer is explicit and the error is controlled by f directly.
+  - No inequality, comparison principle or rate in the paper is usable as an O(1)/O(log) bound for a planar obstacle problem.
+
+### F4. Non-unit cubic: practical recipe (Minervino-Thuswaldner arXiv:1402.2002; Minervino-Steiner arXiv:1310.1277) [read abstracts and Sec. 3 of 1402.2002]
+
+**What the papers do.** For a **non-unit Pisot** number alpha (an algebraic integer, Galois conjugates of modulus < 1, norm not +-1), and an irreducible substitution with that Pisot root:
+- **Representation space** (1402.2002 Sec. 3): K = Q(alpha), K_alpha = K_infinity x prod_{p | (alpha)} K_p. Then K_sigma = prod_{p in S_alpha \ {p_1}} K_p, where p_1 is the expanding real place, so the remaining archimedean places plus the p-adic completions at the primes dividing (alpha).
+  - Lemma 3.1: multiplication by alpha contracts uniformly, with mu(alpha M) = alpha^-1 mu(M).
+- **Rauzy fractals** are defined three equivalent ways: via numeration (Dumont-Thomas expansions), via Arnoux-Ito duals and stepped surfaces, and as duals of multi-component model sets in Sing's cut-and-project scheme.
+  - Tiling holds under (super/strong) coincidence or finiteness conditions. 1310.1277 does the same for beta-numeration and proves the equivalence of all tiling collections with the weak finiteness property (W).
+- **Recipe for a model-set description with a non-unit Pisot alpha:**
+  1. Find a substitution, or beta-numeration, with dominant eigenvalue alpha.
+  2. Build the internal space from the non-expanding archimedean places plus the p-adic places for each prime p | (alpha).
+  3. Window = Rauzy fractal, the closure of the projected prefix/numeration set.
+  4. Check strong coincidence and (W) for the tiling and pure point property.
+
+**Caveat for the project's tau (2t^3 - t^2 - 3t - 2; my computation):**
+- tau is **not an algebraic integer**, and 2 tau is an algebraic integer (root of x^3 - x^2 - 6x - 8) but **not Pisot** (conjugate modulus 1.527). So **neither tau nor 2 tau can be the Pisot inflation factor these papers need.**
+- More fundamentally, the inflation factor of any substitution (a Perron-Frobenius eigenvalue of an integer matrix) is an algebraic integer, so **tau cannot be a substitution inflation factor**.
+- By Meyer's theorem (Y. Meyer, *Algebraic Numbers and Harmonic Analysis*, 1972; also Lagarias, "Geometric models for quasicrystals I", 1999 [memory]), a self-similar Meyer set with factor lambda forces lambda to be Pisot or Salem. So 2 tau fails too.
+- **What remains possible:** a cut-and-project (model set) description with tau as an irrational **slope or frequency**, not an inflation factor.
+  - Examples: a Sturmian/mechanical word with slope a rational function of tau, or a 3D lattice Z^3 projected along (1, tau, tau^2) with a polygonal or interval window.
+  - Since Z + Z tau + Z tau^2 is a rank-3 Z-module, this is an ordinary Euclidean model set (internal space R^2). No p-adic factor is needed unless a self-similarity (multiplication by tau) is also required.
+- **Practical advice for L28's K7 class:** test whether the sequence is a mechanical word or a 1D model set with rank-3 module Z[1, tau, tau^2] (window = interval or polygon). Do not expect a substitution or self-replicating structure with factor tau. Self-similarity, if any, must come from a different (Pisot) multiplier, e.g. a unit in Q(tau)'s ring of integers. That needs checking for this field and is not done here.
