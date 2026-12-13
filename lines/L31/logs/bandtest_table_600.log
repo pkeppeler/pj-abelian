@@ -20,3 +20,210 @@ W=114 (21, 16, 78): truth; removable set anywhere: False
 W=114 (22, 16, 77): below the truth (fails on the axis); not a band case
 W=120 (22, 0, 82): truth; removable set anywhere: False
 W=120 (23, 0, 81): below the truth (fails on the axis); not a band case
+W=130 (23, 0, 89): truth; removable set anywhere: False
+W=130 (24, 0, 88): below the truth (fails on the axis); not a band case
+W=136 (24, 0, 93): truth; removable set anywhere: False
+W=136 (25, 0, 92): below the truth (fails on the axis); not a band case
+W=146 (26, 0, 100): above the truth, max excess 4; smallest band half-height h = 6 (removable set 304 cells, rows 21..32, columns 46..101; h/W 0.0411, h/log2 W 0.83)
+W=146 (27, 0, 99): above the truth, max excess 3; smallest band half-height h = 11 (removable set 544 cells, rows 16..38, columns 42..105; h/W 0.0753, h/log2 W 1.53)
+W=146 (28, 23, 99): truth; removable set anywhere: False
+W=148 (27, 0, 101): truth; removable set anywhere: False
+W=148 (28, 0, 100): below the truth (fails on the axis); not a band case
+W=150 (27, 0, 102): above the truth, max excess 6; smallest band half-height h = 2 (removable set 38 cells, rows 28..29, columns 66..85; h/W 0.0133, h/log2 W 0.28)
+W=150 (28, 22, 102): truth; removable set anywhere: False
+W=168 (30, 0, 115): truth; removable set anywhere: False
+W=168 (31, 0, 114): below the truth (fails on the axis); not a band case
+W=186 (34, 0, 127): truth; removable set anywhere: False
+W=186 (35, 0, 126): below the truth (fails on the axis); not a band case
+W=188 (34, 0, 128): above the truth, max excess 13; smallest band half-height h = 3 (removable set 78 cells, rows 35..37, columns 80..109; h/W 0.0160, h/log2 W 0.40)
+W=188 (35, 22, 128): truth; removable set anywhere: False
+W=204 (37, 0, 139): above the truth, max excess 12; smallest band half-height h = 2 (removable set 54 cells, rows 38..39, columns 89..116; h/W 0.0098, h/log2 W 0.26)
+W=204 (38, 26, 139): truth; removable set anywhere: False
+W=208 (38, 0, 142): truth; removable set anywhere: False
+W=208 (39, 0, 141): below the truth (fails on the axis); not a band case
+W=224 (41, 0, 153): truth; removable set anywhere: False
+W=224 (42, 0, 152): below the truth (fails on the axis); not a band case
+W=228 (41, 0, 156): above the truth, max excess 14; smallest band half-height h = 2 (removable set 38 cells, rows 42..43, columns 105..124; h/W 0.0088, h/log2 W 0.26)
+W=228 (42, 0, 155): above the truth, max excess 11; smallest band half-height h = 3 (removable set 110 cells, rows 39..43, columns 102..127; h/W 0.0132, h/log2 W 0.38)
+W=228 (43, 33, 155): above the truth, max excess 5; smallest band half-height h = 10 (removable set 614 cells, rows 33..53, columns 91..138; h/W 0.0439, h/log2 W 1.28)
+W=230 (42, 0, 157): truth; removable set anywhere: False
+W=230 (43, 0, 156): below the truth (fails on the axis); not a band case
+W=236 (43, 0, 161): above the truth, max excess 2; smallest band half-height h = 21 (removable set 1638 cells, rows 38..64, columns 57..180; h/W 0.0890, h/log2 W 2.66)
+W=236 (44, 42, 161): truth; removable set anywhere: False
+W=240 (44, 0, 163): truth; removable set anywhere: False
+W=240 (45, 0, 163): truth; removable set anywhere: False
+W=244 (45, 0, 166): above the truth, max excess 9; smallest band half-height h = 12 (removable set 570 cells, rows 42..57, columns 86..159; h/W 0.0492, h/log2 W 1.51)
+W=244 (46, 37, 166): truth; removable set anywhere: False
+W=246 (45, 0, 168): truth; removable set anywhere: False
+W=246 (46, 0, 167): below the truth (fails on the axis); not a band case
+W=252 (46, 0, 172): above the truth, max excess 6; smallest band half-height h = 11 (removable set 638 cells, rows 41..57, columns 88..165; h/W 0.0437, h/log2 W 1.38)
+W=252 (47, 0, 171): below the truth (fails on the axis); not a band case
+W=252 (47, 41, 172): truth; removable set anywhere: False
+W=252 (48, 41, 171): below the truth (fails on the axis); not a band case
+W=262 (48, 0, 179): truth; removable set anywhere: False
+W=262 (49, 0, 178): below the truth (fails on the axis); not a band case
+W=264 (49, 0, 180): truth; removable set anywhere: False
+W=264 (50, 0, 179): below the truth (fails on the axis); not a band case
+W=276 (51, 0, 188): above the truth, max excess 1; smallest band half-height h = 28 (removable set 5634 cells, rows 23..73, columns 31..246; h/W 0.1014, h/log2 W 3.45)
+W=276 (52, 51, 188): truth; removable set anywhere: False
+W=282 (52, 0, 192): above the truth, max excess 14; smallest band half-height h = 2 (removable set 74 cells, rows 53..54, columns 123..160; h/W 0.0071, h/log2 W 0.25)
+W=282 (53, 39, 192): truth; removable set anywhere: False
+W=284 (52, 0, 194): truth; removable set anywhere: False
+W=284 (53, 0, 193): below the truth (fails on the axis); not a band case
+W=286 (53, 0, 195): truth; removable set anywhere: False
+W=286 (54, 0, 194): below the truth (fails on the axis); not a band case
+W=290 (53, 0, 198): above the truth, max excess 10; smallest band half-height h = 12 (removable set 952 cells, rows 42..65, columns 101..190; h/W 0.0414, h/log2 W 1.47)
+W=290 (54, 0, 197): below the truth (fails on the axis); not a band case
+W=290 (54, 44, 198): truth; removable set anywhere: False
+W=290 (55, 44, 197): below the truth (fails on the axis); not a band case
+W=298 (55, 0, 203): above the truth, max excess 12; smallest band half-height h = 24 (removable set 1936 cells, rows 31..79, columns 98..201; h/W 0.0805, h/log2 W 2.92)
+W=298 (56, 43, 203): below the truth (fails on the axis); not a band case
+W=298 (56, 44, 203): truth; removable set anywhere: False
+W=300 (56, 0, 204): above the truth, max excess 3; smallest band half-height h = 32 (removable set 2366 cells, rows 48..88, columns 88..213; h/W 0.1067, h/log2 W 3.89)
+W=300 (57, 54, 204): truth; removable set anywhere: False
+W=302 (56, 0, 206): truth; removable set anywhere: False
+W=302 (57, 0, 205): below the truth (fails on the axis); not a band case
+W=314 (58, 0, 214): above the truth, max excess 9; smallest band half-height h = 11 (removable set 428 cells, rows 59..69, columns 120..195; h/W 0.0350, h/log2 W 1.33)
+W=314 (59, 51, 214): above the truth, max excess 1; smallest band half-height h = 10 (removable set 788 cells, rows 51..69, columns 120..195; h/W 0.0318, h/log2 W 1.21)
+W=320 (59, 0, 218): above the truth, max excess 19; smallest band half-height h = 2 (removable set 82 cells, rows 60..61, columns 140..181; h/W 0.0063, h/log2 W 0.24)
+W=320 (60, 41, 218): truth; removable set anywhere: False
+W=322 (59, 0, 220): truth; removable set anywhere: False
+W=322 (60, 0, 219): below the truth (fails on the axis); not a band case
+W=324 (60, 0, 221): truth; removable set anywhere: False
+W=324 (61, 0, 220): below the truth (fails on the axis); not a band case
+W=336 (62, 0, 229): above the truth, max excess 9; smallest band half-height h = 11 (removable set 476 cells, rows 63..73, columns 128..209; h/W 0.0327, h/log2 W 1.31)
+W=336 (63, 54, 229): truth; removable set anywhere: False
+W=338 (63, 0, 230): above the truth, max excess 4; smallest band half-height h = 22 (removable set 1916 cells, rows 55..85, columns 108..231; h/W 0.0651, h/log2 W 2.62)
+W=338 (64, 60, 230): truth; removable set anywhere: False
+W=340 (63, 0, 232): truth; removable set anywhere: False
+W=340 (64, 0, 231): below the truth (fails on the axis); not a band case
+W=346 (64, 0, 236): truth; removable set anywhere: False
+W=346 (65, 0, 235): below the truth (fails on the axis); not a band case
+W=352 (65, 0, 240): above the truth, max excess 7; smallest band half-height h = 10 (removable set 444 cells, rows 66..75, columns 139..214; h/W 0.0284, h/log2 W 1.18)
+W=352 (66, 61, 240): above the truth, max excess 2; smallest band half-height h = 10 (removable set 750 cells, rows 61..76, columns 137..216; h/W 0.0284, h/log2 W 1.18)
+W=362 (67, 0, 247): truth; removable set anywhere: False
+W=362 (68, 0, 246): below the truth (fails on the axis); not a band case
+W=368 (68, 0, 251): truth; removable set anywhere: False
+W=368 (69, 0, 250): below the truth (fails on the axis); not a band case
+W=378 (70, 0, 258): truth; removable set anywhere: False
+W=378 (71, 0, 257): below the truth (fails on the axis); not a band case
+W=384 (71, 0, 262): above the truth, max excess 7; smallest band half-height h = 35 (removable set 6076 cells, rows 36..105, columns 110..275; h/W 0.0911, h/log2 W 4.08)
+W=384 (72, 0, 261): below the truth (fails on the axis); not a band case
+W=384 (72, 63, 262): below the truth (fails on the axis); not a band case
+W=384 (72, 65, 262): truth; removable set anywhere: False
+W=384 (73, 63, 261): below the truth (fails on the axis); not a band case
+W=384 (73, 65, 261): below the truth (fails on the axis); not a band case
+W=390 (72, 0, 266): above the truth, max excess 15; smallest band half-height h = 2 (removable set 86 cells, rows 73..74, columns 174..217; h/W 0.0051, h/log2 W 0.23)
+W=390 (73, 63, 266): above the truth, max excess 5; smallest band half-height h = 10 (removable set 994 cells, rows 63..83, columns 156..235; h/W 0.0256, h/log2 W 1.16)
+W=390 (74, 63, 265): below the truth (fails on the axis); not a band case
+W=392 (73, 0, 267): above the truth, max excess 10; smallest band half-height h = 70 (removable set 12980 cells, rows 33..143, columns 86..307; h/W 0.1786, h/log2 W 8.13)
+W=392 (74, 64, 267): truth; removable set anywhere: False
+W=398 (74, 0, 271): above the truth, max excess 13; smallest band half-height h = 14 (removable set 1132 cells, rows 67..88, columns 144..255; h/W 0.0352, h/log2 W 1.62)
+W=398 (75, 60, 271): below the truth (fails on the axis); not a band case
+W=398 (75, 62, 271): truth; removable set anywhere: False
+W=400 (74, 0, 273): truth; removable set anywhere: False
+W=400 (75, 0, 272): below the truth (fails on the axis); not a band case
+W=406 (75, 0, 277): above the truth, max excess 4; smallest band half-height h = 144 (removable set 25924 cells, rows 65..219, columns 87..320; h/W 0.3547, h/log2 W 16.62)
+W=406 (76, 0, 276): below the truth (fails on the axis); not a band case
+W=406 (76, 72, 277): truth; removable set anywhere: False
+W=406 (77, 72, 276): below the truth (fails on the axis); not a band case
+W=414 (77, 0, 282): above the truth, max excess 15; smallest band half-height h = 11 (removable set 562 cells, rows 78..88, columns 163..252; h/W 0.0266, h/log2 W 1.27)
+W=414 (78, 63, 282): truth; removable set anywhere: False
+W=418 (78, 0, 285): truth; removable set anywhere: False
+W=418 (79, 0, 284): below the truth (fails on the axis); not a band case
+W=428 (79, 0, 292): above the truth, max excess 24; smallest band half-height h = 10 (removable set 538 cells, rows 80..89, columns 172..257; h/W 0.0234, h/log2 W 1.14)
+W=428 (80, 0, 291): below the truth (fails on the axis); not a band case
+W=428 (80, 56, 292): truth; removable set anywhere: False
+W=428 (81, 56, 291): below the truth (fails on the axis); not a band case
+W=430 (80, 0, 293): above the truth, max excess 4; smallest band half-height h = 44 (removable set 9258 cells, rows 36..120, columns 98..333; h/W 0.1023, h/log2 W 5.03)
+W=430 (81, 77, 293): truth; removable set anywhere: False
+W=436 (81, 0, 297): above the truth, max excess 13; smallest band half-height h = 4 (removable set 224 cells, rows 82..85, columns 187..250; h/W 0.0092, h/log2 W 0.46)
+W=436 (82, 69, 297): truth; removable set anywhere: False
+W=438 (81, 0, 299): above the truth, max excess 10; smallest band half-height h = 23 (removable set 4304 cells, rows 69..104, columns 101..338; h/W 0.0525, h/log2 W 2.62)
+W=438 (82, 0, 298): above the truth, max excess 1; smallest band half-height h = 22 (removable set 5336 cells, rows 68..104, columns 94..345; h/W 0.0502, h/log2 W 2.51)
+W=438 (83, 72, 298): truth; removable set anywhere: False
+W=440 (82, 0, 300): truth; removable set anywhere: False
+W=440 (83, 0, 299): below the truth (fails on the axis); not a band case
+W=444 (82, 0, 303): above the truth, max excess 34; smallest band half-height h = 15 (removable set 1700 cells, rows 71..97, columns 157..288; h/W 0.0338, h/log2 W 1.71)
+W=444 (83, 0, 302): below the truth (fails on the axis); not a band case
+W=444 (83, 49, 303): truth; removable set anywhere: False
+W=444 (83, 50, 303): above the truth, max excess 1; smallest band half-height h = 33 (removable set 2524 cells, rows 50..107, columns 169..276; h/W 0.0743, h/log2 W 3.75)
+W=444 (84, 49, 302): below the truth (fails on the axis); not a band case
+W=444 (84, 50, 302): below the truth (fails on the axis); not a band case
+W=452 (84, 0, 308): above the truth, max excess 19; smallest band half-height h = 8 (removable set 456 cells, rows 85..92, columns 187..266; h/W 0.0177, h/log2 W 0.91)
+W=452 (85, 66, 308): truth; removable set anywhere: False
+W=452 (85, 68, 308): above the truth, max excess 2; smallest band half-height h = 45 (removable set 5036 cells, rows 56..130, columns 153..300; h/W 0.0996, h/log2 W 5.10)
+W=456 (85, 0, 311): truth; removable set anywhere: False
+W=456 (86, 0, 310): below the truth (fails on the axis); not a band case
+W=460 (85, 0, 314): above the truth, max excess 35; smallest band half-height h = 5 (removable set 282 cells, rows 86..90, columns 197..264; h/W 0.0109, h/log2 W 0.57)
+W=460 (86, 0, 313): above the truth, max excess 15; smallest band half-height h = 20 (removable set 1116 cells, rows 66..93, columns 197..264; h/W 0.0435, h/log2 W 2.26)
+W=460 (87, 51, 313): truth; removable set anywhere: False
+W=462 (86, 0, 315): truth; removable set anywhere: False
+W=462 (87, 0, 314): below the truth (fails on the axis); not a band case
+W=474 (88, 0, 323): above the truth, max excess 25; smallest band half-height h = 5 (removable set 296 cells, rows 89..93, columns 202..273; h/W 0.0105, h/log2 W 0.56)
+W=474 (89, 64, 323): truth; removable set anywhere: False
+W=474 (89, 66, 323): above the truth, max excess 2; smallest band half-height h = 23 (removable set 3962 cells, rows 66..111, columns 133..342; h/W 0.0485, h/log2 W 2.59)
+W=476 (89, 0, 324): above the truth, max excess 22; smallest band half-height h = 8 (removable set 466 cells, rows 90..97, columns 196..281; h/W 0.0168, h/log2 W 0.90)
+W=476 (90, 68, 324): truth; removable set anywhere: False
+W=478 (89, 0, 326): truth; removable set anywhere: False
+W=478 (90, 0, 325): below the truth (fails on the axis); not a band case
+W=490 (91, 0, 334): above the truth, max excess 8; smallest band half-height h = 10 (removable set 596 cells, rows 92..101, columns 200..291; h/W 0.0204, h/log2 W 1.12)
+W=490 (92, 84, 334): truth; removable set anywhere: False
+W=490 (92, 86, 334): above the truth, max excess 2; smallest band half-height h = 15 (removable set 1374 cells, rows 86..107, columns 186..305; h/W 0.0306, h/log2 W 1.68)
+W=494 (92, 0, 337): truth; removable set anywhere: False
+W=494 (93, 0, 336): below the truth (fails on the axis); not a band case
+W=500 (93, 0, 341): truth; removable set anywhere: False
+W=500 (94, 0, 340): below the truth (fails on the axis); not a band case
+W=506 (94, 0, 345): above the truth, max excess 15; smallest band half-height h = 9 (removable set 564 cells, rows 95..103, columns 209..298; h/W 0.0178, h/log2 W 1.00)
+W=506 (95, 82, 345): above the truth, max excess 2; smallest band half-height h = 15 (removable set 1902 cells, rows 82..110, columns 193..314; h/W 0.0296, h/log2 W 1.67)
+W=512 (95, 0, 349): above the truth, max excess 18; smallest band half-height h = 13 (removable set 808 cells, rows 96..108, columns 203..310; h/W 0.0254, h/log2 W 1.44)
+W=512 (96, 78, 349): truth; removable set anywhere: False
+W=514 (96, 0, 350): above the truth, max excess 15; smallest band half-height h = 7 (removable set 450 cells, rows 97..103, columns 215..300; h/W 0.0136, h/log2 W 0.78)
+W=514 (97, 82, 350): truth; removable set anywhere: False
+W=516 (96, 0, 352): truth; removable set anywhere: False
+W=516 (97, 0, 351): below the truth (fails on the axis); not a band case
+W=522 (97, 0, 356): truth; removable set anywhere: False
+W=522 (98, 0, 355): below the truth (fails on the axis); not a band case
+W=522 (99, 98, 355): below the truth (fails on the axis); not a band case
+W=528 (98, 0, 360): above the truth, max excess 16; smallest band half-height h = 34 (removable set 4108 cells, rows 64..122, columns 175..354; h/W 0.0644, h/log2 W 3.76)
+W=528 (99, 80, 360): below the truth (fails on the axis); not a band case
+W=528 (99, 83, 360): truth; removable set anywhere: False
+W=532 (99, 0, 363): truth; removable set anywhere: False
+W=532 (100, 0, 362): below the truth (fails on the axis); not a band case
+W=536 (100, 0, 365): above the truth, max excess 33; smallest band half-height h = 8 (removable set 528 cells, rows 101..108, columns 223..314; h/W 0.0149, h/log2 W 0.88)
+W=536 (101, 68, 365): truth; removable set anywhere: False
+W=538 (100, 0, 367): truth; removable set anywhere: False
+W=538 (101, 0, 366): below the truth (fails on the axis); not a band case
+W=538 (101, 99, 367): below the truth (fails on the axis); not a band case
+W=538 (102, 99, 366): below the truth (fails on the axis); not a band case
+W=544 (101, 0, 371): above the truth, max excess 27; smallest band half-height h = 5 (removable set 332 cells, rows 102..106, columns 234..311; h/W 0.0092, h/log2 W 0.55)
+W=544 (102, 0, 370): below the truth (fails on the axis); not a band case
+W=544 (102, 78, 371): above the truth, max excess 3; smallest band half-height h = 24 (removable set 2834 cells, rows 78..120, columns 212..333; h/W 0.0441, h/log2 W 2.64)
+W=544 (103, 78, 370): below the truth (fails on the axis); not a band case
+W=546 (102, 0, 372): truth; removable set anywhere: False
+W=546 (103, 102, 372): below the truth (fails on the axis); not a band case
+W=550 (102, 0, 375): above the truth, max excess 15; smallest band half-height h = 13 (removable set 816 cells, rows 103..115, columns 220..331; h/W 0.0236, h/log2 W 1.43)
+W=550 (103, 88, 375): truth; removable set anywhere: False
+W=552 (103, 0, 376): above the truth, max excess 4; smallest band half-height h = 17 (removable set 1900 cells, rows 91..120, columns 206..347; h/W 0.0308, h/log2 W 1.87)
+W=552 (104, 100, 376): truth; removable set anywhere: False
+W=554 (103, 0, 378): truth; removable set anywhere: False
+W=554 (104, 0, 377): below the truth (fails on the axis); not a band case
+W=560 (104, 0, 382): above the truth, max excess 39; smallest band half-height h = 27 (removable set 3106 cells, rows 87..131, columns 191..370; h/W 0.0482, h/log2 W 2.96)
+W=560 (105, 0, 381): below the truth (fails on the axis); not a band case
+W=560 (105, 54, 382): below the truth (fails on the axis); not a band case
+W=560 (105, 66, 382): truth; removable set anywhere: False
+W=560 (106, 54, 381): below the truth (fails on the axis); not a band case
+W=560 (106, 66, 381): below the truth (fails on the axis); not a band case
+W=568 (106, 0, 387): above the truth, max excess 4; smallest band half-height h = 49 (removable set 6478 cells, rows 89..155, columns 152..417; h/W 0.0863, h/log2 W 5.36)
+W=568 (107, 103, 387): truth; removable set anywhere: False
+W=572 (107, 0, 390): truth; removable set anywhere: False
+W=572 (108, 0, 389): below the truth (fails on the axis); not a band case
+W=588 (110, 0, 401): truth; removable set anywhere: False
+W=588 (111, 0, 400): below the truth (fails on the axis); not a band case
+W=590 (110, 0, 402): above the truth, max excess 22; smallest band half-height h = 18 (removable set 3988 cells, rows 93..128, columns 145..446; h/W 0.0305, h/log2 W 1.96)
+W=590 (111, 89, 402): truth; removable set anywhere: False
+W=590 (111, 107, 402): above the truth, max excess 18; smallest band half-height h = 18 (removable set 1838 cells, rows 105..129, columns 217..374; h/W 0.0305, h/log2 W 1.96)
+W=592 (111, 0, 403): above the truth, max excess 13; smallest band half-height h = 7 (removable set 516 cells, rows 112..118, columns 249..344; h/W 0.0118, h/log2 W 0.76)
+W=592 (112, 106, 403): above the truth, max excess 7; smallest band half-height h = 12 (removable set 1436 cells, rows 106..124, columns 237..356; h/W 0.0203, h/log2 W 1.30)
+W=594 (111, 0, 405): truth; removable set anywhere: False
+W=594 (112, 0, 404): below the truth (fails on the axis); not a band case
