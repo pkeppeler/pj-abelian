@@ -222,6 +222,8 @@ def main():
     for k_, v_ in sorted(st.items(), key=str): print(" ", k_, v_)
     shape_ok = all(k_[1] for k_ in st if k_[0].startswith("shape gate"))
     print("  GATES: patterns %d; shape %s; non-vacuity %s; mutant (x shifted) detected in every pattern %s; C3 mutant (partner shifted) detected in every pattern %s" % (npat, shape_ok, nonvac_all, mut_all, mut3_all))
-    print("RESULT", "PASS" if allok and npat > 0 and shape_ok and nonvac_all and mut_all and mut3_all else "FAIL")
+    _ok = allok and npat > 0 and shape_ok and nonvac_all and mut_all and mut3_all
+    print("RESULT", "PASS" if _ok else "FAIL")
+    if not _ok: sys.exit(1)   # R25 NIT: exit 1 on FAIL
 
 main()

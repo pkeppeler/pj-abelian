@@ -2349,12 +2349,15 @@ pchain_check. Everything below is the (EF-4) **tile part** (R25 E1); the slope p
   - A_n class counted (Q copy / big Diamond parent, no OTHER);
   - `--expect N`, the total number of post-Diamond terminals (1,760 at 1,500, R25's count).
   - c ≤ 300 (`ef4chain_300.log`): 192 post-Diamond terminals (Q copy 176, big parent 16), all with both partners;
-    every L24 gate passes. RESULT FAIL, but only because L27's non-vacuity gate "non-terminal T5 rows witnessed" has
-    no T5 rows below c = 300. That is a range artefact of L27's gate; the decisive run is 1,500.
+    every L24 gate passes. **Smoke test only.** The T5-rows gate is now scale-aware (R25 sec. 10 (1)): below the
+    first non-terminal T5 row (it appears between c = 300 and 600; 528 T5 rows at 600) it prints "not exercised at
+    this K" and is left out of RESULT, so the 300 run reads RESULT PASS with that note. From K ≥ 600 the gate is
+    required. The decisive run is 1,500.
   - Mutant `--mutant-ef4` (300): the L24 gate fails (`ef4chain_mut_300.log`).
   - c ≤ 1,500 with `--expect 1760` (`ef4chain_1500.log`): see the status line in 14.10.
 
-**4. Status.** (EF-4) **tile part** at post-Diamond Ford splits:
+**4. Status.** (EF-4) **tile part** at post-Diamond Ford splits: **[proved all k ≥ 2; R25 PASS]** (referee_26 sec. 10,
+fad36a2).
 - [proved for 2 ≤ k ≤ 26] (both classes);
 - [proved for all k ≥ 2] given LAP 14.10;
 - [cert] on all 1,760 chain cases to 1,500.
@@ -2414,7 +2417,8 @@ after R25 referee_26 sec. 8: big-parent class (c), A1, A2, A3.
   terminals: 944 with A_n a Q copy, 816 with A_n the big Diamond parent. Every one is a c = 4 same-sign split with both
   partners.
 
-**Status (per R25 sec. 8, after A1–A3 and the extension).** (EF-4) **tile part** at post-Diamond Ford splits:
+**Status: [proved all k ≥ 2; R25 PASS]** (referee_26 sec. 10, fad36a2: closing check after A1–A3 and the
+extension). (EF-4) **tile part** at post-Diamond Ford splits:
 - **[proved for all k ≥ 2]**: k = 2 by enumeration (12 in-scope splits at c = 12, both U a Q copy; U = the c = 4 Ford
   is 11.21(b)); k ≥ 3 by the above. Given SHAPE, AFF, L23 11.22, DT1/DT2(b), and Lemma 10.4's cited frame inputs
   (F4(ii): LAP 8.5 G_{D_lo}, FD-ID).

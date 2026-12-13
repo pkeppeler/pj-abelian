@@ -57,7 +57,6 @@ GATE Ford terminals witnessed (both T4 odd s and T5 even s) True
 GATE every Ford terminal splits True
 GATE every Ford split same-sign (and some witnessed) True
 GATE same-sign count equals the Ford-terminal count True
-GATE non-terminal T5 rows witnessed (step 2 exercised) False
 GATE Y_D exits witnessed: E1 and E2 True
 GATE every E2 exit a pole True
 GATE Y_D always reached True
@@ -71,4 +70,5 @@ GATE N4 first strict step: A_j+1 is a Def 9.3 piece of A_j (all, witnessed) True
 GATE descent below every Diamond A_n: Diamonds then a same-sign c = 4 split (witnessed) True
 GATE L24: post-Diamond splits witnessed, all c=4 same-sign with both (EF-4) partners False
 GATE L24: A_n class is Q copy or big Diamond parent (no OTHER) True
-RESULT FAIL
+GATE non-terminal T5 rows witnessed (step 2 exercised): not exercised at this K (K = 300 < 600)
+RESULT FAIL (note: 1 gate(s) not exercised at this K)
