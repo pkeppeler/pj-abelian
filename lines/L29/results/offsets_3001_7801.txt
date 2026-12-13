@@ -1,0 +1,8 @@
+275 patches matched
+dx quantiles [-1.87 -0.18  0.44  1.52  2.39]
+dy quantiles [-1.57 -0.61  0.09  1.76  2.31]
+sup-norm quantiles [0.75 1.66 2.03 2.39]
+806 patches matched
+dx quantiles [-2.84 -0.19  0.36  1.53  2.35]
+dy quantiles [-3.07 -0.4   0.09  1.65  2.86]
+sup-norm quantiles [0.87 1.62 2.03 3.07]

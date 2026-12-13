@@ -1,0 +1,26 @@
+built 498 circles, 12s
+Omega built: 496 base cases, 336 points, 116 circles, 12s
+  (P) checked 50 / 116 circles, 12s
+  (P) checked 100 / 116 circles, 12s
+   (B) A Diamond: one-owner (pole, not a tip) 136
+   (B) A Ford: one-owner at x (not split; the tower continues) 104
+   (B) A Ford: split at x, same-sign 416
+   (B) A generic: k unique, (x_A, k) in Omega(C_A) by definition 496
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 8
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Diamond V -> Ford V: split, same-sign 16
+   (B) Diamond one-owner continuation: Diamond V -> Diamond V -> Ford V: split, same-sign 16
+   (B) Diamond one-owner continuation: Diamond V -> Ford V: split, same-sign 32
+   (B) Diamond one-owner continuation: Ford V: split, same-sign 64
+   (B) Ford one-owner continuation: Ford V: split, same-sign 104
+   (P) Diamond: one-owner 48
+   (P) Ford: split, same-sign 272
+   (P) generic: in Omega(C_i), c_i <= K/4 16
+   Diamond continuation: Diamond V -> Ford V: split, same-sign 8
+   Diamond continuation: Ford V: split, same-sign 40
+   Omega circles 116
+   Omega points (distinct) 336
+   base cases 496
+   centre: A kind = Ford 104
+   centre: A not generic (Ford) 104
+   centre: Ford A, split at x, same-sign 104
+RESULT (P) PASS | K = 300 | time 12s

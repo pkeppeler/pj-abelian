@@ -43,9 +43,9 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | 6.1 k<=2 harness merged (e53f501); now: re-read (PA_1) under the circle-correct unit diagonal, then the 6.1* degree argument |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (LE), (SS), (DS) proved symbolically (784201a, ef74c88, 0a5086d), reruns identical; now: symbolic proof of (N1) |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (N1) <= (P)+(B) proved (Thm 10.3); Diamond continuation (10.4) and Ford continuation (10.5, fcz3, z3) proved; (B) Ford clause corrected 28bcd18 (old clause false in 216 towers); merged b334a81 |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | ledger (6ecf45f): (M) proved mod cited, K2 proved except (DF); Lemma U = second (U') proof without (PA_1); now: DIAG vs L23 10.12 |
-| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (DF-a) vacuous at c > 4 (94f93e9), reruns identical; now: certify L21's (P) to c = 1500; answer H3 |
+| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P) certificate p_cert.py PASS to 600 (1080 Omega points, 0 failures; rerun identical); 1500 running; adding (B) |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | Fact 1' and (U') given (PA_1) proved (badb16d, b3b4bc8), reruns identical; now: prove (W2); side question on Ford odometer offsets for L31 |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
@@ -55,7 +55,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | 9a5732f milestone 1: K1-K8 certified exclusions on W<=2963; K5/K8 proved given c/W->h; Q(tau) data certified; K7 2-torus open (near-return consistency test next); L28Certs.lean routed to L8 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | binding cells (66e210a): several family members coexist as sub-patches; now: 4800 least solution, records at 2400/4800 for L30 |
-| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | barrier test on W=600 records (131e7bc): axis value exact, rim failures next to residue; now: Ford-gap filler test, wait for larger-W records |
+| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | piece barrier at 600 and 3001 [cert]: no valid barrier, rim violations ~L^1.72 (not O(L)); axis readout exact; 600 rerun identical; 7c5d7e0 |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | milestone 2 (11fdba4): c = 2W + 2a1 + b1 given R1/R2, ladder contact graph, one free integer per level; now: gap webs |
 
 ---

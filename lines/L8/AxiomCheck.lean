@@ -366,6 +366,12 @@ import SandpileL8
 #print axioms SandpileL8.Grid.Ustar_ge_B
 #print axioms SandpileL8.Grid.band_rows'
 #print axioms SandpileL8.Grid.integrality_lemma'
+#print axioms L28_K1_no_beatty
+#print axioms L28_K2_no_beatty_mod2
+#print axioms L28_K3_no_poly1
+#print axioms L28_K3_no_poly2
+#print axioms L28_K3_no_poly3
+#print axioms L28_K3_no_poly4
 #print axioms SandpileL8.Q_left
 #print axioms SandpileL8.Q_right
 #print axioms SandpileL8.Q_node

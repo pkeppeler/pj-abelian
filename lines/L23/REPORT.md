@@ -1562,6 +1562,73 @@ the harness to k > 1 tiles per period is the next step.
   - The extra hypothesis is checkable and provable; Annals' Lemma 6.1 as stated is false.
   - The harness will be extended to k tiles per period and to Lemma 6.1*: hypotheses + "W_T simple" ⇒ conclusion.
 
+### 10.15 M24: unit circles at c_i = 1: the 1-i slope step, the invariant diagonal, (PA_1), and corrections to 10.8/10.11 (`annals_unitstep.py`, `annals_pa1_c1.py`, `annals_s81_c1.py`, `annals_stringpair_c1.py`)
+
+**(1) The slope relation along unit strings, including the 1-i step [proved].**
+- Claim: if X, Y are consecutive tiles of a C_i boundary string with C_i a unit circle, their odometers (restrictions
+  of h0, or the R^± placements at the ends) satisfy slope(Y) - slope(X) = A_{C_i} (cent Y - cent X).
+  - This is L*: unit odometers related this way are restrictions of one quadratic Q, hence compatible (10.12).
+  - It is what 9.7 "respects", 9.8's slope sum, L27's (PA_1) route and L25's Lemma U need. It covers all steps,
+    including the diagonal ±(1-i) of the upper unit circle, which R14-5's base list (10.11) did not.
+- **Reduction.** In 9.7's induction (sec. 9.4: DEC plus 8.1's concatenation), the C_i string of T0 is the
+  concatenation of the C_i strings of subtiles. Concatenation creates no new consecutive pair (Annals' own remark at
+  l.1972). Every consecutive pair therefore lies in a base 3-tile string (R^-, T_i^-, R^+) of a quadruple whose
+  youngest parent is C_i. For a unit C_i the other two parents have c <= 1, so that quadruple is a c0 = 4 circle (two
+  units and a line).
+- **Base, exact.** At the two c0 = 4 circles of a period, both unit slots, both steps: 8 pairs. Here slope(R^±) =
+  slope(h0) + (a_i0 ∓ i a_i0)/2 and slope(T_i^-) is its Def. 9.3 slope. All 8 satisfy the relation exactly, including
+  the steps (1,-1) of C_i = (1,1+2i) (`annals_unitstep.py`, BASE).
+- **All translates.** The vertical translation z -> z + i of the packing changes, for every circle,
+  A_C -> A_C + J with J(x,y) = (y,x), i.e. J z = i·conj(z), since x2 -> x2 + 2 for all.
+  - The base a-data change by exactly Jv (a21 += i, a32 unchanged, a13 -= i).
+  - J intertwines the successor rules: J(v21 - i v32) = Jv21 + i Jv32. So a -> a + Jv for every quadruple, by
+    induction.
+  - Def. 9.3 slope offsets transform as J applied to centroid offsets: J((v - iv)/2) = (Jv + iJv)/2.
+  - Hence slope(Y) - slope(X) - A_C (cent Y - cent X) is translation-invariant, and the base check covers all c0 = 4
+    circles.
+- [cert] Along every actual unit string to c = 1500 (unit_diag graph, slopes as Def. 9.3 averages): 19,524 axis
+  steps and 13,856 diagonal steps, all exact.
+- Note: a unit piece's Def. 9.3 "slope" is the average gradient over its square, (bottom/left differences) + (m/2)(1,1)
+  with m = Im z. That is 1/2 off the edge differences for the upper circle; the computation must use the average.
+
+**(2) The diagonal is circle-dependent, in translation-invariant form.**
+- The string graph of a unit circle C_i is the grid plus ±δ, with δ = ±v(U, C_i), where U is the other unit circle
+  bounding C0's gap (R14 sec. 14; L27 fbdb4ee: δ^2 = w_U - w_i).
+  - For the lower circle of a pair this is 1 + i (from v(parent) = -1-i).
+  - For the upper circle it is i(-1-i) = 1 - i.
+- L27's first rule (parity of Im z) is not translation-invariant, since z -> z + i swaps the roles. The invariant form
+  above is the one to use; on the period used here they agree.
+- **Correction to 10.8.** "1 - i is not a parent vector of a unit circle", and R14-8's "G1 forced" read for both
+  circles, are wrong for the upper circle. The correct statement: each unit circle uses grid + ±δ(C_i), forced by the
+  same reason (string steps must be ±v(C_i, P)).
+
+**(3) Lemma 8.1 at c_i = 1 under δ: the corrected base case [proved].**
+- Lower circle: unchanged (BASE at the base quadruple, e = (-1-i, 1, i)).
+- Upper circle: my 10.8 base case "slot 0 of the base quadruple, (a,b) = (-1, i), consecutive" is FALSE in its own
+  hexagon (cyclic order 1, i, -1+i, -1, -i, 1-i). But the base quadruple is not an instance (its centre has c = 1).
+- Every instance descends from one of the base's two children that keep the upper circle. By MOVE these have
+  (a,b) = (-1+i, i) and (-1, -1+i), both consecutive, so M10 starts one level down. (R14 certifies UNI 180/180.)
+- [cert, `annals_s81_c1.py` rerun with δ, 1,432 instances to 1500]: unique strings, concatenation and UNI all hold.
+
+**(4) (PA_1) "interior string tiles are proper ancestors" [proved under δ; cert].**
+- The induction (DEC plus concatenation, base = the 3-tile strings of (1)) is unchanged once each unit circle uses its
+  own δ.
+- The diagonal enters only through the base strings, whose steps are ±v(C_j, C_i). These are edges only in the
+  δ-graph.
+- [cert, `annals_pa1_c1.py 600`]:
+  - with δ, every interior tile is a unit piece of C_i in all instances;
+  - with 1+i for both circles it fails for the upper circle in 286/286 (e.g. C0 = (4,1+4i), tile (-1,1));
+  - with 1-i for both it fails for the lower circle in 286/286.
+
+**(5) 10.9 and 10.11 under δ.**
+- 10.9 (stringpair): the face types of the 1-i graph are reflections of G1's. Each still has a unique common vertex
+  rho, so the proof is unchanged. [cert] Rerun with δ: RS, IN, SP, ENDP, SUB all 1,432/1,432 to 1500.
+- 10.11 / R14-5: "unit left-lattice adjacency" uses each circle's own vectors: lower ±(-1-i, 1, i), upper
+  ±(1, i, 1-i). The slope part for all of them is (1).
+
+**Consequence.** The 1-i step is [proved] by (1). So L25's Lemma U route to (U') no longer has a certified-only step
+there, and L27's (PA_1) route is also [proved] under δ.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1617,6 +1684,8 @@ the harness to k > 1 tiles per period is the next step.
 | `annals_76sym.py K [fig]`, `annals_76sym_600.log`, `fig_tile5_adjacency.txt` | P2: Claim 7.6 restricted: VAL of Q/S offsets vs real placements; C2/C3 triples = T4 instances for Q2 | 600: 30 s |
 | `lemma61_harness.py NMAX`, `lemma61_harness_8.log` | P5 harness: Lemma 6.1 on all one-tile periodic configurations n <= 8, IND vs EDGE footprint conventions; certificate of falsity under IND | 8: 26 s |
 | `lemma61k_harness.py NMAX K` (env CONV=EDGE/IND), `lemma61k_harness_7.log`, `lemma61k_harness_IND_6.log` | P5 harness with k <= 2 tiles per period, geometric E, combinatorial P.graph; 6.1-EDGE and 6.1* | 7: ~10 min |
+| `annals_pa1_c1.py K`, `annals_pa1_c1_600.log` | (PA_1) at c_i = 1: interior string tiles are unit pieces of C_i, for G1 / G1' / per circle | 1500: slow |
+| `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |

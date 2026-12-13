@@ -12,7 +12,7 @@ the concatenation holds, for
   G1      triangular graph: 4-grid plus diagonals +-(1,1) = +-v(P, C) for the base quadruple's parent vectors
           e = vi0(base) = (-1-i, 1, i) (the proposed fix),
   G1'     4-grid plus diagonals +-(1,-1) (comparison).
-UNI(G1): alpha = A - M and -beta = M - B lie in one closed sector of consecutive G1 directions (the mediant invariant of
+UNI(unit_diag): alpha = A - M and -beta = M - B lie in one closed sector of consecutive G1 directions (the mediant invariant of
 REPORT 10.7; its base cases for c_i = 1 are the base quadruple: C_i = (1,1) is the centre (BASE applies), and for
 C_i = (1,1+2i) (slot 0 of the base) (a, b) = (-1, i), consecutive in G1).
 Usage: python3 annals_s81_c1.py K"""
@@ -51,17 +51,18 @@ def main():
             B = gs(Rp2, Rm2); M = gs(Tm2, Rm2); B = (B[0] // 2, B[1] // 2); M = (M[0] // 2, M[1] // 2); A = (0, 0)
             rk = sorted([p[0] for p in q.P], reverse=True).index(1) + 1
             al = (A[0] - M[0], A[1] - M[1]); b = (M[0] - B[0], M[1] - B[1])
-            D6 = [(1, 0), (1, 1), (0, 1), (-1, 0), (-1, -1), (0, -1)]
+            dg = (1, 1) if (P[1][1] // 2) % 2 == 0 else (1, -1)     # unit_diag(C_i) (M24)
+            D6 = sorted([(1, 0), (0, 1), (-1, 0), (0, -1), dg, (-dg[0], -dg[1])], key=lambda e: __import__('math').atan2(e[1], e[0]))
             def insec(x, p, r): return cr(x, r) * cr(p, r) >= 0 and cr(p, x) * cr(p, r) >= 0
             uni = any(insec(al, D6[k], D6[(k + 1) % 6]) and insec(b, D6[k], D6[(k + 1) % 6]) for k in range(6))
-            st["UNI(G1) rank %d: %s" % (rk, uni)] += 1; ex.setdefault("UNI(G1) rank %d: %s" % (rk, uni), (q.C, P, M, B))
+            st["UNI(unit_diag) rank %d: %s" % (rk, uni)] += 1; ex.setdefault("UNI(unit_diag) rank %d: %s" % (rk, uni), (q.C, P, M, B))
             if not uni: bad.append((q.C, P))
-            for name, NB in (("4-grid", N4), ("king", N8), ("G1", N4 + [(1, 1), (-1, -1)]), ("G1'", N4 + [(1, -1), (-1, 1)])):
+            for name, NB in (("4-grid", N4), ("king", N8), ("G1", N4 + [(1, 1), (-1, -1)]), ("G1'", N4 + [(1, -1), (-1, 1)]), ("unit_diag", N4 + [dg, (-dg[0], -dg[1])])):
                 sab = strings(A, B, NB); sam = strings(A, M, NB); smb = strings(M, B, NB)
                 conc = len(sab) == 1 and len(sam) == 1 and len(smb) == 1 and sam[0] + smb[0][1:] == sab[0]
                 key = "%s rank %d: #str(A,B)=%d #str(A,M)=%d #str(M,B)=%d concat=%s" % (name, rk, min(len(sab), 2), min(len(sam), 2), min(len(smb), 2), conc)
                 st[key] += 1; ex.setdefault(key, (q.C, P, M, B))
-                if name == "G1" and not conc: bad.append((q.C, P, name))
+                if name == "unit_diag" and not conc: bad.append((q.C, P, name))
                 if name == "4-grid" and len(sab) > 0: bad.append((q.C, P, "4-grid string exists"))
     for k in sorted(st): print("  ", k, st[k], " e.g. C0, C_i, M, B =", ex[k])
     print("claims: (1) no 4-grid string A->B in any instance; (2) G1 concatenation and UNI(G1) in every instance")

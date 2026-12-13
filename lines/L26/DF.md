@@ -21,17 +21,17 @@ Labels: **[proved]**, **[cert]** (script, range, log), **[cited]**, **[open]**.
 | **CJ-Lap**: Lap g_{C0} = 0 at every corner configuration | **[proved]** from FD-SG, Lemma 0, (SS), (LE); [cert] c <= 300 |
 | **DF-N**: (CC') ⟺ (N1) | **[proved given** CJ-Lap and the inputs of K2 / (M) other than (DF), and JC (for dev(A) = N_{A→P}, LAP 8.8)**]** |
 | what DF-N uses of JC (P1 ISSUES H3) | **only the statement of JC**, in LAP 8.8's telescoping dev(A) = N_{A→P} (P = JC's witness). N_{A→P} and (N1) are defined through JC's P. DF-N uses nothing from inside L21's proof attempts of JC. But JC is itself open ([cert] c <= 300), and L21's route to it runs through (SO)(⟸): (EF), generic exclusion via (F1) / (F1-base), and Diamond exclusion via (W2). So all of these are open inputs of this route through JC |
-| (CC') no corner configuration at web / K2 points | [cert] c <= 150 directly (c <= 300 run in progress); ⟺ (N1) by DF-N |
+| (CC') no corner configuration at web / K2 points | [cert] c <= 300 directly (`cmp_cc_300.log`: 0 of 1,275,456); ⟺ (N1) by DF-N |
 | (N1) N_{A→P} = 1 at junctions and the c4 = 0 centre | [cert] c <= 300 (L24 8.7); **[open]**; L24 working on a symbolic proof |
 | (DF-a) corner-only Ford patterns used by SPLIT steps satisfy their identity (L25 ledger) | **[proved]**, modulo the cited completeness of the Ford corner-pattern list (as for R14's edge patterns): at c > 4 no REL corner-only pattern exists (all 8 are noREL = (DF-b)); c = 4 finite. See `DFA.md` |
 | (DF) = (DF-a) + (DF-b) | [proved given (CC')] (R0 + DFA.md); hence [proved given (N1)] |
-| (CJ) every corner configuration is at an interior junction / centre of some piece | [cert] c <= 150 (in the form "X generic or Ford" on all 58,464); [open] |
+| (CJ) every corner configuration is at an interior junction / centre of some piece | [cert] c <= 300 (1,275,456 / 1,275,456; the "X generic or Ford" form checked to c <= 150 on all 58,464); [open] |
 
 **Load-bearing for Lemma 10.3.**
 - (DF) is needed: K2 and (M) run DIAG through Ford pieces (R13-7).
 - (DF) ⟸ (CC') ⟺ (N1) (DF-N), with (DF-a) closed (DFA.md: vacuous at c > 4, finite at c = 4). So the open inputs on
-  this route are **(N1), and JC** (through LAP 8.8; DF-N needs dev(A) = N_{A→P}). JC's own proof, on L21's route,
-  needs (EF), (F1) / (F1-base) and (W2). CJ-Lap is proved. JC is an input of Lemma 10.3 anyway (scheme step 4), so
+  this route are **(N1), and JC** (L21's route to JC: (EF), including its step 4 partners, and (W2)). JC is
+  load-bearing: LAP 8.8 uses it for (LB) at the junctions and centres, and DF-N uses it in step 4. CJ-Lap is proved. JC is an input of Lemma 10.3 anyway (scheme step 4), so
   DF-N adds no new input, but it is not "(N1) only".
 - L25's remark that DF-N does not cover (DF-a) is right about scope. But (DF-a) has no content at c > 4: every Ford
   corner-only S-pattern there is noREL, i.e. a (DF-b) configuration.
@@ -119,7 +119,9 @@ chains of K2 and (M) live.
 | (CJ): x an interior junction or centre of some piece | **58,464 / 58,464** |
 | F's two sub-blocks at x of the same sign | 58,464 / 58,464 |
 
-c <= 300: `cmp_cc_300.log`, run in progress; added when it finishes.
+c <= 300 (`cmp_cc_300.log`, 54 min): 183,848 Ford pieces; 340,256 of 735,392 corner placements occupied;
+1,275,456 actual corner configurations, **none at a web or K2 point** (16,856 at junctions/centres of level-0 tiles,
+1,258,600 interior to a level-1 subtile); (CJ) and same label sign at all 1,275,456; route (ii)'s third member at none.
 
 `cmp_df.py K` wraps L25's own DIAG and runs L25's `k2proof.py` and `mproof.py` unchanged (log `cmp_df_200.log`):
 - every Ford S-step's partner matches one of the canonical placements;
@@ -164,7 +166,7 @@ c <= 300: `cmp_cc_300.log`, run in progress; added when it finishes.
 **Proposition CJ-Lap [proved, given FD-SG (L24 LAP 8.5, proved), LAP Lemma 0, (LE) and (SS) below].** At every corner
 configuration (F, P, x), Lap g(x) = 0, for g = g_{C0}.
 
-**(SS) [cert c <= 150 directly (`cmp_cc.py`: 58,464 / 58,464 same label sign); to c <= 300 indirectly (`cmp_cj.py`: the FD-SG term is 1 at all 1,275,456, which FD-SG gives only at same-sign ends); L24 assigned to prove it] (R14 sec. 12 FIX).**
+**(SS) [cert c <= 300 directly (`cmp_cc.py`: 1,275,456 / 1,275,456 same label sign); also indirectly (`cmp_cj.py`: the FD-SG term is 1 at all 1,275,456, which FD-SG gives only at same-sign ends); L24 assigned to prove it] (R14 sec. 12 FIX).**
 Every corner configuration is a SAME-sign seam end of F: F's two sub-blocks at x carry the same label sign. This is
 load-bearing. FD-SG's term is -1 only at same-sign ends. At an opposite-sign end ε = 0 and Lap g = 1. In L23's frame
 it says the corner configurations are at E2/E4, not E1/E3.
