@@ -459,7 +459,8 @@ dev(A^m) := G_{A^m}(y) - g(y).
   meeting the seam B | C), then dev(A) = dev(A_j) + ε for j = 1, 2, with ε ∈ {0, 1}, and ε is given by a table
   (below).
 
-**SE-inh is a special case of SG [proved].** SG (sec. 8) is a statement about one tile T, a point x ∈ ∂T, y ∈ N(x)
+**SE-inh is a special case of SG [proved].** (SG's one-owner clause itself is proved by L26 from W whenever x has a
+single outside neighbour: lines/L26/COMPARE.md sec. 3.5, 933677f.) SG (sec. 8) is a statement about one tile T, a point x ∈ ∂T, y ∈ N(x)
 \ T, and a subtile S of T owning T's squares at x: G_S(y) = G_T(y). Take T = A and S = A'. Then x ∈ ∂T(A), because
 B's and C's squares at x are not in A, and y ∉ T(A). Both G_A and G_{A'} are images, under the same affine transport,
 of g_{C_A} and of the global extension of the corresponding subtile of the canonical tile T_{C_A}. So SG for the
@@ -505,6 +506,74 @@ yet shown stable).
 of a generic tile grows: 8, 11, 14, 16, 18, 19 in the bands of 250 to c = 1500 (mean 3.95 → 6.42). This is the
 unbounded quantity behind setrans's growing keys. The reduction above sidesteps it: SG carries the deviation through
 any number of generic levels, so only the FD crosses need a table.
+
+### 8.5 SG's split clause at Ford/Diamond tiles: the FD cross table, proved for all q and k
+
+**Intrinsic form.** At a cross, ε = dev(A) - dev(A_j) = G_A(y) - G_{A_j}(y); the g terms cancel. So ε depends only on
+A's tile, its subtile A_j, x and y, and it is the split-clause quantity of SG for the tile of A:
+
+**Theorem FD-SG [proved, in the sec. 4 normalisation; transferred to g_C by FD-ID].** Let T be the tile of a Ford or
+Diamond circle, x ∈ ∂T a point where T's squares at x lie in exactly two subtiles S1, S2, and y the neighbour of x
+outside T. Then G_T(y) - G_{S1}(y) = G_T(y) - G_{S2}(y) = ε, with
+- Ford circle C_pq, T = [0,q]^2, subtiles E1..E4 of Lemma 4.1: the seam ends are (q1, 0) [E1|E3], (0, q1) [E1|E4],
+  (q2, q) [E4|E2] and (q, q2) [E3|E2]; ε = 1 at E1|E3 and E4|E2, and ε = 0 at E1|E4 and E3|E2;
+- Diamond circle C_k, T = T_k: the seam ends are the tips (±k, k), each between the two unit pieces there; ε = 0.
+In the sec. 9 labels this reads: ε = 1 exactly at Ford seam ends between two subtiles of the same sign, and ε = 0 at
+opposite-sign Ford seam ends and at Diamond tips (`fdtable.py 400`, log `fdtable_400.log`, on the sec. 9-10
+construction: 40 keys, no conflict, every key present by c = 12).
+
+*Proof, Ford.* Write p1 q - q1 p = 1, p2 q - q2 p = -1, q = q1 + q2, p = p1 + p2, q >= 2 (so q1, q2 >= 1). From
+Lemma 4.1 (outer layers g = ⌈p x1 x2 / q⌉ and the three translation rules), for 0 <= t <= q:
+- B(t) := g(t, -1) = -⌊pt/q⌋ (rule (0, -q) from (t, q-1));
+- L(t) := g(-1, t) = -⌊(pt - 1)/q⌋ (rule (q, q1) from (q-1, t+q1) for t <= q2, and rule (-q, q2) from (q-1, t-q2) for
+  t >= q2; both give the same expression after p q1 = p1 q - 1, p q2 = p2 q + 1);
+- U(t) := g(t, q+1) = pt + ⌈pt/q⌉;
+- R(t) := g(q+1, t) = pt + ⌈(pt + 1)/q⌉ (rule (q, q1) for t >= q1, rule (-q, q2) for t <= q1).
+The four formulas also hold for q = 1 (g_{p,1} = x1(x1-1)/2 + p x1 x2). The global extensions of the E_i are
+the Lemma 4.1 placements of the parents' odometers. So:
+- (q1, 0), y = (q1, -1): g(y) = B(q1) = -⌊p1 - 1/q⌋ = 1 - p1. G_{E1}(y) = B_{p1q1}(q1) = -p1. G_{E3}(y) =
+  B_{p2q2}(0) - p1 = -p1. So ε = 1 for both.
+- (0, q1), y = (-1, q1): g(y) = L(q1) = -⌊p1 - 2/q⌋ = 1 - p1. G_{E1}(y) = L_{p1q1}(q1) = 1 - p1. G_{E4}(y) =
+  L_{p2q2}(0) - p1 = 1 - p1. So ε = 0.
+- (q2, q), y = (q2, q+1): g(y) = U(q2) = p q2 + ⌈p2 + 1/q⌉ = p2 q + p2 + 2. G_{E4}(y) = U_{p2q2}(q2) + p1 q2 =
+  p q2 + p2 = p2 q + p2 + 1. G_{E2}(y) = U_{p1q1}(0) + p2(q + 1) + 1 = p2 q + p2 + 1. So ε = 1 for both.
+- (q, q2), y = (q+1, q2): g(y) = R(q2) = p q2 + ⌈p2 + 2/q⌉ = p2 q + p2 + 2. G_{E3}(y) = R_{p2q2}(q2) + p1 q2 =
+  p q2 + p2 + 1 = p2 q + p2 + 2. G_{E2}(y) = R_{p1q1}(0) + p2 q + p2 + 1 = p2 q + p2 + 2. So ε = 0.
+Here ⌊p1 - 2/q⌋ = p1 - 1 and ⌈p2 + 2/q⌉ = p2 + 1 use q >= 2. These are all the seam ends: on each side of [0,q]^2
+exactly two of the E_i own squares, meeting at one point, and E_i ∩ E_j has no squares except E1 ∩ E2 and E3 ∩ E4,
+which lie inside (Lemma 4.1's layout). [cert, independent of the algebra] `fordse.py 300` (log `fordse_300.log`):
+all 27,397 reduced p/q with 2 <= q <= 300, both subtiles at all four ends, exactly as stated. ∎
+
+*Proof, Diamond.* By Lemma 4.5, the six pieces of T_k are two diamonds D_{k-1} (centres (0, k ∓ 1)) and four unit
+squares with lower-left corners (k-1, k), (k-1, k-1), (-k, k), (-k, k-1) (as in L23's annals_diamond_krule2). The
+two-subtile seam ends on ∂T_k are the tips x = (k, k) and (-k, k), each between two unit pieces. Take x = (k, k),
+y = (k+1, k). The unit pieces' global extensions are integer quadratics with Hessian A_U, where A_U = [[1, b], [b, 0]]
+for both unit parents (1, 1, 0) and (1, 1, 2), so (A_U)_11 = 1. Both pieces contain (k-1, k) and (k, k). So for each,
+G_U(y) = 2 g(k, k) - g(k-1, k) + 1 = k(k-1) - (k-1)(k-2)/2 + 1, using g = |x1|(|x1|-1)/2 - ⌊(x1 - x2)^2/4⌋ on T_k.
+And g(y) = g(0) + k(k+1)/2 = k(k+1)/2 (rule (k+1, k) from 0 ∈ T_k). So ε = k(k+1)/2 - (k-1)(k+2)/2 - 1 = 0. The tip
+(-k, k) is the same computation with the rule (-k-1, k): g(-k-1, k) = -k(k+1)/2 and G_U(y) = 2g(-k, k) - g(-k+1, k) + 1
+= -k(k+1)/2. So ε = 0. That the tips are the only two-subtile seam ends on ∂T_k for every k is read off the piece
+list above. [cert] `fdtable.py 400`. ∎
+
+**Consequence for SE.** Along A's tower at x, the deviation dev changes only at Ford crosses of same-sign type, by
++1 (Theorem FD-SG plus SG on generic tiles). The A-P flags that `sestep --extra` needed were proxies for which
+seam end of A the point sits at, as the orchestrator suspected. The intrinsic key (seam-end type) has no
+conflicts and closes at c = 12.
+**What is left of SE (correction: SG alone is not enough).** Follow A's tower at x to its bottom, a unit piece U_A.
+By SG on generic tiles and FD-SG, dev(A) = dev(U_A) + (number of same-sign Ford crosses in the tower). But the bottom
+term is not 0: dev(U_A) ∈ {-1, 0, 1} (`seunit.py 150 3`, log `seunit_150.log`):
+- dev(A) = 0: dev(U_A) = 0 in 12,640 cases, and -1 in 4,120;
+- dev(A) = 1: dev(U_A) = 1 in 5,024 cases, and 0 in 2,408.
+So SE-i needs, besides SG, a **unit-level base statement**: dev(U_A) + #(same-sign Ford crosses) ∈ {0, 1}. Here
+dev(U_A) = G_{U_A}(y) - g(y) compares an explicit integer quadratic with g one step away. Descending B and C the same
+way turns g(y) into another unit quadratic, so this is a statement about pairs of unit pieces at x and their affine
+data. It is not proved; it is the next target.
+FD-SG is proved for all q and k, given FD-ID.
+
+**|D| <= 1 at uncovered edges is no longer needed.** Its only use was the corollary of (J) in sec. 6.2, which gives (LB)
+at junctions. SE-i gives (LB) there directly: at a k = 3 point, A = the two-square subtile and B, C the one-square
+subtiles, so Lap g(x) = 1 - dev(A) >= 0 by Lemma 1 and W. Whether |D| <= 1 itself reduces to SG was not tested
+further.
 
 ## 9. What fails (smallest counterexamples)
 

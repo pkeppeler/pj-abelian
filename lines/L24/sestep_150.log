@@ -14,9 +14,9 @@ differs: ((28, (49, 20)), (0, 2), (1, 2), (9, (17, 6)), 1, [Fraction(0, 1)])
 FD crosses: local keys (Ford/Diamond, label of A_j in A, square pattern, edge direction, A_j overlaps a sibling at x, dev A_j): 52  keys with two increments: 4
   increments seen: {1: 4656, 0: 3280}
   crosses where A_j overlaps a sibling: 0
-  conflict ('Ford', (1, '+'), ('B', 'C', 'A', 'A_j'), (0, 1), False, 0) {0: 124, 1: 55}
-  conflict ('Ford', (1, '-'), ('A', 'A_j', 'B', 'C'), (0, -1), False, 0) {0: 124, 1: 55}
-  conflict ('Ford', (1, '-'), ('A', 'B', 'C', 'A_j'), (-1, 0), False, 0) {1: 55, 0: 124}
-  conflict ('Ford', (1, '+'), ('B', 'A_j', 'A', 'C'), (1, 0), False, 0) {1: 55, 0: 124}
+  conflict ('Ford', (1, '+'), ('B', 'C', 'A', 'A_j'), (0, 1), False, 0, '', ()) {0: 124, 1: 55}
+  conflict ('Ford', (1, '-'), ('A', 'A_j', 'B', 'C'), (0, -1), False, 0, '', ()) {0: 124, 1: 55}
+  conflict ('Ford', (1, '-'), ('A', 'B', 'C', 'A_j'), (-1, 0), False, 0, '', ()) {1: 55, 0: 124}
+  conflict ('Ford', (1, '+'), ('B', 'A_j', 'A', 'C'), (1, 0), False, 0, '', ()) {1: 55, 0: 124}
 unit-data classes: 4  ambiguous (both dev values): 4
-K = 150 DMAX = 3 time 6.3s
+K = 150 DMAX = 3 time 7.5s

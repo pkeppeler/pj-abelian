@@ -135,3 +135,9 @@ k3pair 600 done: (J) holds at all 3,360 junctions and 108 centres (LAP 6.2 updat
 ### Referee 12 addendum (040df37) fixes
 (J) now states x ∈ T(p1) ∩ T(p2). The sec. 6.2 theorem lists its inputs and uses the form (J) at k = 3 + "no generic
 k >= 4" (L21 Lemma 4T, proved). thickweb_1500.log is marked as in progress.
+
+### L26 input (lines/L26/COMPARE.md sec. 3.5, 933677f)
+L26 proves from W alone: at x ∈ ∂T, the sum over exits of G_S - g is 0. So SG's one-owner clause (and SE-inh) is
+proved whenever x has exactly one outside neighbour. The split clause is equivalent to G_S(z_in) = G_S'(z_in), with
+z_in the first ∂T vertex past the seam end. Consistent with FD-SG (LAP 8.5): at same-sign Ford ends both subtiles have
+G_S(y) - g(y) = -1 outside.
