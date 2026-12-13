@@ -136,7 +136,7 @@ c <= 300: `cmp_cc_300.log`, run in progress; added when it finishes.
 **Proposition CJ-Lap [proved, given FD-SG (L24 LAP 8.5, proved), LAP Lemma 0, and (LE) below].** At every corner
 configuration (F, P, x), Lap g(x) = 0, for g = g_{C0}.
 
-**(LE) [cert c <= 150: 58,464 / 58,464 (`cmp_cc.py`, `cmp_cj.py`); open].** P is L*-related to E', the sub-block of F
+**(LE) [cert c <= 300: 1,275,456 / 1,275,456 (`cmp_cj.py`); open].** P is L*-related to E', the sub-block of F
 owning the square at x next to P's square. This is L23's relation table (REPORT 10.14) read against the ADJACENT
 inside square rather than the opposite one. A symbolic proof is of the same kind as the 8 pairs L23 offered.
 
@@ -150,7 +150,8 @@ inside square rather than the opposite one. A symbolic proof is of the same kind
      (same-sign Ford seam end) gives G_E'(y) - G_F(y) = -1, so the first term is 1.
 4. So Lap g(x) = 1 - 1 = 0. ∎
 
-[cert] `cmp_cj.py 150` (log `cmp_cj_150.log`): at all 58,464 configurations, delta = (G_F - G_P)(y) = 1 and
+[cert] `cmp_cj.py 150` and `cmp_cj.py 300` (logs `cmp_cj_150.log`, `cmp_cj_300.log`): at all 58,464 (c <= 150) and all
+1,275,456 (c <= 300) configurations, delta = (G_F - G_P)(y) = 1 and
 Lap g(x) = 0. The split is (1 by FD-SG) + (0 by Lemma 0), and LAP Lemma 1's identity holds.
 
 **Theorem DF-N [proved].** Given the inputs of K2 and (M) other than (DF), JC (for LAP 8.8), and CJ-Lap: (CC') holds ⟺ the
