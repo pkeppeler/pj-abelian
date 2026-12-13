@@ -86,4 +86,5 @@
 2m= 500 r= 106 L= 210 2r-2= 210 L=2r-2 r/m=0.4240 L/2m=0.4200 (2m+1)k=  208.84 L-(2m+1)k=+1.16 non2 on next ring=832 OK 
 2m= 600 r= 126 L= 250 2r-2= 250 L=2r-2 r/m=0.4200 L/2m=0.4167 (2m+1)k=  250.52 L-(2m+1)k=-0.52 non2 on next ring=1000 OK log=same
 2m= 700 r= 147 L= 292 2r-2= 292 L=2r-2 r/m=0.4200 L/2m=0.4171 (2m+1)k=  292.21 L-(2m+1)k=-0.21 non2 on next ring=1168 OK 
-88 identities; 0 with a failed Kaiser statement; L=2r-2 on 86; 0 disagreements with the L19 log (85 compared)
+2m= 800 r= 168 L= 334 2r-2= 334 L=2r-2 r/m=0.4200 L/2m=0.4175 (2m+1)k=  333.89 L-(2m+1)k=+0.11 non2 on next ring=1336 OK 
+89 identities; 0 with a failed Kaiser statement; L=2r-2 on 87; 0 disagreements with the L19 log (85 compared)

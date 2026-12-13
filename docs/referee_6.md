@@ -28,7 +28,7 @@ C1(a) in full):
 * **The numerics are confirmed by independent code** at every even 2m in 2..160 and 200, 240, 280, 300, 400, 500, 600,
   700, 800. r_m and L_m agree with `kaiser_check.log` wherever both exist, and L_m = 2r_m - 2 for every 2m >= 8. I found
   no failure of any Kaiser statement. One more check, not in L19: on R1's P_0 rectangle the identity is all 3s, apart from
-  one one-cell line defect (2m = 700). That fits Delta u_1 = 3 there.
+  a single one-cell column of 2s at 2m = 700 and at 2m = 800. That fits Delta u_1 = 3 there.
 
 Findings: no A; two minor B (B1, B2: missing short arguments, both closable in a few lines); C1-C8 presentation and
 bookkeeping.
@@ -175,7 +175,7 @@ computes r_m and L_m.
 Results (`analyse.log`, `ident.log`, `density.log`):
 * Every identity generated is stable and recurrent, with Lap U = e exactly. **0 failures of any Kaiser statement.**
 * **r_m and L_m agree with `kaiser_check.log` at all 85 common sizes** (2..160, 200, 240, 280, 300, 600).
-* **L_m = 2r_m - 2 at every 2m >= 8** (and 2m = 4). The exceptions are 2m = 2 (L = 2, r = 1) and 2m = 6 (L = 4, r = 2),
+* **L_m = 2r_m - 2 at every 2m >= 8** (and 2m = 4): 87 of the 89 sizes. The exceptions are 2m = 2 (L = 2, r = 1) and 2m = 6 (L = 4, r = 2),
   exactly as THEOREM.md 2.2 says (but see C1 for the count).
 * New sizes, not in the L19 log:
 
@@ -184,13 +184,13 @@ Results (`analyse.log`, `ident.log`, `density.log`):
 | 400 | 85 | 168 | 0.4200 | 167.15 | +0.85 |
 | 500 | 106 | 210 | 0.4200 | 208.84 | +1.16 |
 | 700 | 147 | 292 | 0.4171 | 292.21 | -0.21 |
-| 800 | (pending) | | | | |
+| 800 | 168 | 334 | 0.4175 | 333.89 | +0.11 |
 
 * K2 mechanism (`density.py`). Take the open rectangle (Dv + .01, xiL - .01) x (.39, .49) (units of n = 2m + 1, xi from
-  the wall). Mean e there is 3.0000 at 2m = 200..600; every cell is 3. At 2m = 700 it is 2.9545 because of **a single
-  column of 2s (one cell wide) crossing the rectangle at xi = 0.2611**. A line defect has density O(1/n), so it is
+  the wall). Mean e there is 3.0000 at 2m = 200..600; every cell is 3. At 2m = 700 it is 2.9545 and at 2m = 800 it is 2.9600. In each case the cause is **a single
+  column of 2s (one cell wide) crossing the rectangle**, at xi = 0.2611 and at xi = 0.2522 respectively. A line defect has density O(1/n), so it is
   consistent with Delta u_1 = 3 in D'. The thin strip just outside the pillar edge is all 3, and the pillar is all 2.
-  U/n^2 matches R1's closed form P_0 on the rectangle to <= 7e-4 at every size (2.9e-4 to 3.5e-4 for 2m >= 400). The
+  U/n^2 matches R1's closed form P_0 on the rectangle to <= 7e-4 at every size (2.9e-4 to 3.5e-4 for 2m = 400..800). The
   ratio to 1/n is not monotone, so this does not show a rate.
   Remark for L19: this defect shows why K2 cannot be sharpened to "e = 3 on the rectangle" at the discrete level
   without further work. It does not affect K1/K2, which are continuum statements.
