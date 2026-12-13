@@ -1,0 +1,23 @@
+K = 1500 Ford circles: {'c=4': 2, 'c>4': 896}
+   ('LE', 'c=4', 'line slot 2', 'L via', '*') 4
+   ('LE', 'c=4', 'line slot 3', 'L via', '*') 4
+   ('LE', 'c>4', 'line slot 2', 'L via', '*') 144
+   ('LE', 'c>4', 'line slot 2', 'L via', 'line') 1648
+   ('LE', 'c>4', 'line slot 3', 'L via', '*') 144
+   ('LE', 'c>4', 'line slot 3', 'L via', 'line') 1648
+   ('pair', 'opposite-sign', 'c=4', 'ok') 8
+   ('pair', 'opposite-sign', 'c>4', 'ok') 3584
+   ('pair', 'plain', 'c>4', 'ok') 170176
+   ('pair', 'same-sign', 'c=4', 'FAIL') 8
+   ('pair', 'same-sign', 'c>4', 'FAIL') 3584
+   ('vertex', 'opposite-sign', False) 1792
+   ('vertex', 'opposite-sign', True) 4
+   ('vertex', 'plain', False) 85088
+   ('vertex', 'same-sign', False) 1792
+   ('vertex', 'same-sign', True) 4
+violations: 0
+RESULT PASS
+
+real	0m49.607s
+user	0m48.973s
+sys	0m0.488s

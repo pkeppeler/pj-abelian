@@ -1,0 +1,25 @@
+Prop. 5.4 (corrected a30 = -p) consistent with Lemma 5.1(b): True
+ x = (q1, 0): outside square (q1 - 1, -1) - (-I*q1 - q2 - I*q2) = local (q1 + q2 - 1, q1 + q2 - 1)
+   in [0,q)^2 for all q1, q2 >= 1: True; block(s) for all q1, q2 >= 1: ['T1-'] (expected T1-)
+   inside edge-adjacent square (q1 - 1, 0): block(s) ['T1+']
+ x = (q1, 0): outside square (q1, -1) - (q1 - I*q1 - I*q2) = local (0, q1 + q2 - 1)
+   in [0,q)^2 for all q1, q2 >= 1: True; block(s) for all q1, q2 >= 1: ['T2-'] (expected T2-)
+   inside edge-adjacent square (q1, 0): block(s) ['T2+']
+ x = (q2, q1 + q2): outside square (q2 - 1, q1 + q2) - (-q1 + I*q1 + I*q2) = local (q1 + q2 - 1, 0)
+   in [0,q)^2 for all q1, q2 >= 1: True; block(s) for all q1, q2 >= 1: ['T2+'] (expected T2+)
+   inside edge-adjacent square (q2 - 1, q1 + q2 - 1): block(s) ['T2-']
+ x = (q2, q1 + q2): outside square (q2, q1 + q2) - (I*q1 + q2 + I*q2) = local (0, 0)
+   in [0,q)^2 for all q1, q2 >= 1: True; block(s) for all q1, q2 >= 1: ['T1+'] (expected T1+)
+   inside edge-adjacent square (q2, q1 + q2 - 1): block(s) ['T1-']
+ S3 (R13, T1+): one line step L* True   [dD = I*q1, dS = (p2*q1 + 1)/q2]
+ S3 (R22, T2+): one line step L* True   [dD = I*q2, dS = p2]
+ S3 (R20, T2-): one line step L* True   [dD = -I*q2, dS = -p2]
+ S3 (R11, T1-): one line step L* True   [dD = -I*q1, dS = (-p2*q1 - 1)/q2]
+ mutant: partner vs OPPOSITE inside piece (10.14 'none' pairs): 4 / 4 fail
+ mutant: printed a30 = -p i: Lemma 5.1(b) consistent? False
+ mutant: wrong flip v_0i = -i v_i0: 4 / 4 fail
+RESULT PASS
+
+real	0m0.672s
+user	0m0.641s
+sys	0m0.028s

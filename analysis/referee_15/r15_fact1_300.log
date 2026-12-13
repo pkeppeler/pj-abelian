@@ -1,0 +1,9 @@
+K = 300
+   ('boundary vertex with 1 squares', 'splits on its towers', 0) 760
+   ('boundary vertex with 2 squares', 'splits on its towers', 1) 8312
+   ('corner -> anchored', True) 13616
+   ('side -> side', True) 27648
+   ('side -> split', True) 8312
+   Ford tiles 190
+violations: 0
+RESULT PASS

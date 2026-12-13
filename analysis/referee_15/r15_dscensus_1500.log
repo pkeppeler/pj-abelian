@@ -1,0 +1,11 @@
+K = 1500
+   ('one owner', 'world tiles at x', 2) 100
+   ('split', 'world tiles at x', 3) 100
+   diamond circles 50
+   split vertices per Diamond circle: Counter({2: 50})
+violations: 0
+RESULT PASS
+
+real	0m42.227s
+user	0m41.725s
+sys	0m0.432s
