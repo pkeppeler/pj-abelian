@@ -56,7 +56,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | 9.6 PASS WITH FIX (reported, commit pending); then 9.7, 11.16 (FE), double decomposition |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
-| L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
+| L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K7-3b' pre-registered FAIL (b35691e): 2-torus window class disfavoured by two tests; certified exclusion still >= 28 convex pieces; c(W) table 1..3500 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | all-W local-law no-go [proved]; certshape 7 widths (38c1642); now: piece count via L29 segmentation, W=2008 strip, band-height test |

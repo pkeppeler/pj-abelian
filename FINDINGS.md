@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:36Z (L28 b35691e): pre-registered test K7-3b' FAILS for the 2-torus window class
+
+- **Data.** L28 computed c(W) for W = 3003..3500 with its own hs.c chains; data/c_W.tsv now covers 1..3500, and the
+  203-width overlap with existing rows (2800..3002) agrees. My spot check of W = 3496..3500 is running.
+- **Test.** K7-3b' was pre-registered in d6662a1 (20:24Z), before rows 3003..3500 were committed. It compares near-return
+  pairs (W, W+s) for shifts s with |shift| < 0.025 in the 2-torus ({hL}, {beta L}) plus parity, with W+s unseen.
+  1741 pairs, 107 disagree, rate 0.0615, above the FAIL threshold 0.03. As originally worded (including seen pairs):
+  3656 pairs, rate 0.0594, also FAIL. Scorer rerun from a clean copy: IDENTICAL.
+- **Reading.** A window on that torus with finite boundary length forces the near-return disagreement rate to 0 at
+  small shifts; on unseen data it stays near 6%. With the earlier T4 failure, that class is disfavoured by two
+  pre-registered tests. Disfavoured, not excluded: the only certified exclusion is still >= 28 convex pieces. c(W)
+  likely depends on something beyond ({hL}, {beta L}, W mod 2), e.g. the defect-line crossing phases behind ydef.
+  This fits L31's finding that c is set by where two defect lines cross the centre column.
+
 ## 2026-12-13 21:35Z (R16 5441699; L23 6a02799; L21 f5d2954): T6 audit clean, weak (R2) for even s, c4 = 0 proved
 
 - **R16 sec. 12: M45 PASS, logs re-pinned, T6 audit NONE.** L23's M45 meets the Ford frame-coverage fix
