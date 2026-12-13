@@ -190,3 +190,33 @@ B's own frame. Level 0 gives the parent-circle string tile of B owning B's squar
 translation from the closed form. Iterating gives the whole parent-circle skeleton of B's tower. CT is stated and
 certified for GENERIC tiles. When the iteration reaches a Ford tile, CH.md 7.2 Fact 1 takes over: the anchored
 corner squares [q1 - r, q1] × [0, r] are exactly L21's mirrored blocks.
+
+## 7. Toward the (EF) terminal-circle statement: first tabulation [cert; no proof yet]
+
+Question (orchestrator, for L21's (EF)): at a junction x of a generic T0, does the corner-tower recursion from B (and
+from C) reach the piece Q of circle p1/q1 (resp. p2/q2) that mirrors A's split child E across A's side, and can
+that be proved from STRINGS + DEC?
+
+Script `ef_explore.py K` (log `ef_explore_300.log`), all 1,152 top-level junctions of generic C0 <= 300, both sides
+X ∈ {B, C}. Each junction contributes one record per split child, so the E-circle counts below total 2,304.
+
+| finding | count |
+|---|---|
+| A's tower at x first splits at a Ford piece A' | 1,152 / 1,152 junctions; A' is 0-5 levels below A |
+| the mirror Q of the edge-adjacent split child E (same circle, reflected squares) is on X's tower | 1,152 / 1,152 per side |
+| Q = X itself | 252 per side |
+| circle(Q) a parent of circle(X) | 648 per side |
+| circle(Q) a deeper Apollonian ancestor of circle(X) | 252 per side |
+| depth of Q on X's tower | 0: 252, 1: 560, 2: 324, 3: 16 (per side) |
+| circle(E) is the youngest common ancestor-or-self of circle(A) and circle(X) | only 252 of 1,152 per side |
+| circle(E) is a parent of A's circle | 1,800 (of which 1,008 are also parents of C0); otherwise a deeper ancestor: 504 |
+
+Readings.
+- **Necessary condition, [cert] here.** circle(Q) = circle(E) is always an ancestor-or-self of circle(X). This is
+  necessary for the CT recursion (which only steps to parent circles) to reach Q. It holds in every case. Q sits at
+  most 3 levels down X's tower.
+- **A purely circle-level rule fails.** circle(E) is usually older than the youngest common ancestor of A's and X's
+  circles. So the terminal circle is not "the youngest common ancestor". Which ancestor it is depends on where x sits,
+  that is, on the strings' positions, not only on the Apollonian tree. A proof must combine CT's positions (string
+  index j, arc ends) with A's Ford layout at the split (CH 7.2 Fact 1, L23 10.14). I don't have that argument yet.
+  [open]
