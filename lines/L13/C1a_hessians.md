@@ -72,7 +72,7 @@ witness by the integer harmonic function x_1 x_2.
   * The remaining Claim (finite rigidity: no nonempty Y in the tile interior [1, q-1]^2 has Lap(g - 1_Y) <= 1 on Y) is
     proved by induction with a four-case analysis. Cases 2 and 3 use "x in dY" with dY defined through distance <= sqrt 2,
     and then need a 4-neighbour of x outside Y, which a point with only a diagonal neighbour outside Y does not have.
-    **Presentation gap in the induction; we did not repair it for general q.**
+    **Presentation gap in the induction; we did not repair it for general q.** (Superseded: the Claim is false as stated, see `C1a_followup.md` sec. 2.)
 * **Lemma 4.4** (`suffmax`): rigidity implies maximality. Proof: complete (truncation min(h, g + 1), compactness).
 
 **Certificate** (`ford_odometer_cert.py 40`, log `ford_odometer_cert.log`; exact integer arithmetic): for all 490 Ford

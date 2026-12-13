@@ -1,0 +1,5 @@
+gasket_circles.py: curvature <= 150; Farey triples of [-1, 0] (P side) with k_m^2 <= 150
+  distinct gasket circles modulo the vertical period 2: 51; tangent to a boundary line (Ford): 0
+  smallest curvatures (curvature: count): 12: 1, 24: 1, 28: 2, 33: 2, 40: 1, 52: 2, 57: 2, 60: 1, 64: 2, 72: 2, 73: 2, 76: 2, 81: 2, 84: 3, 88: 2, 96: 2, 97: 2, 105: 2, 108: 2, 112: 1, 124: 2, 129: 4, 136: 2, 144: 1, 145: 2
+  each circle occurs in how many root fills: {1: 51}
+  examples (curvature, centre x, centre y mod 2): [(12, Fraction(7, 12), Fraction(1, 1)), (24, Fraction(17, 24), Fraction(1, 1)), (28, Fraction(1, 4), Fraction(5, 7)), (28, Fraction(1, 4), Fraction(9, 7)), (33, Fraction(17, 33), Fraction(10, 11)), (33, Fraction(17, 33), Fraction(12, 11)), (40, Fraction(31, 40), Fraction(1, 1)), (52, Fraction(7, 52), Fraction(7, 13))]
