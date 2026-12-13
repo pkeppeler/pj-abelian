@@ -56,6 +56,8 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | DONE (c3268fb): 10.15 (1) PASS WITH FIX R18-1 (reduction sentence false, result holds; R16 sec. 8 missed it), (3)/(4) PASS, delta PASS |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
+| R22 | (starting) | claude/referee-22 | referee_23: L27 SINST (S-inst) + Lemma T |
+| R23 | (starting) | claude/referee-23 | referee_24: L29 PIECES 1b (Lemma 2, Lemma 7, Theorem 4, Theorem 3) |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | referee_22: L27 10.16 DT2(b) PASS WITH FIX (1faebea; sign table ungated). Now: L23 11.21 tile part |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: 11.20 PASS WITH FIX; 10.11, 10.14, 10.15 PASS; 10.12/10.13 PASS WITH FIX (7648515). Optional: L32 closure corollary |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | DT2(b) proof, VAL, 36/36 agreement with L27 (b5e6a6f). Even-s T4 feasibility NEGATIVE (needs 11.18 nesting lemma). Now: time-boxed depth-2 attack on the nesting lemma, then conditional table |
@@ -610,6 +612,29 @@ Proposed route (W2 10.12): Proposition A picks f by rho(f) ≡ x - t_X mod L_Q. 
 L23 annals_r2_sym.py / annals_75sym.py). Deliverable: lines/L32/ with the identity script and log, a VAL against
 annals_succ_unit_600.log and L27 ydeep data, and a write-up stating exactly what is proved, for all circles, and from
 which inputs.
+
+## R22: referee for (S-inst) along the trace (twin map)  (branch `claude/referee-22`)
+
+L27 SINST.md (a809d25) proves (S-inst), the slope-carrying (R2) along every junction trace, for all q: the twin map
+tau (v_xy -> a_xy, c -> conj(c)) respects Lemma 5.1, the forest step and Def. 9.3 (Lemma T), so any position
+difference that holds by identities of linear forms carries the slope difference tau(F). sinst_check.py certifies it
+on 24,816/24,816 levels to 1500 with a negative control. It corrects L23 11.22's i^s to (-i)^s. R22 referees SINST
+secs. 0-2 in full: Lemma T formula by formula, the induction (base, step, terminal), the claim that only identities
+of linear forms are used, and the citations (dt2b_sym, refereed by R21; L32 for mirror Q, unrefereed; R21's direct
+mirror proof). Rerun sinst_check from a clean copy; mutate.
+
+Deliverable: docs/referee_23.md, and analysis/referee_23/.
+
+## R23: referee for the piece-system theorems behind "the grid is exact"  (branch `claude/referee-23`)
+
+L29 PIECES.md sec. 1b (1f1518f) states the chain: every solver stops only at an admissible grid (Lap <= 3); Lemma 2
+(admissible => >= U*); Lemma 7 (the peel, Dhar burning on Lap G, ends at U* from any admissible G); Theorem 4
+(Kleene from any lower bound reaches the unique least solution theta*); Theorem 3. R23 referees each statement with
+its hypotheses, checks the proofs, checks that peel.c actually enforces the hypothesis it claims to check, and checks
+which inputs came from identity data (PIECES.md 3c). It reruns the W = 600 start-independence demo. It does not
+rerun the 4800 run (8649 s).
+
+Deliverable: docs/referee_24.md, and analysis/referee_24/.
 
 ## R21: referee for the Diamond transition table DT2(b) and the (EF-4) tile part  (branch `claude/referee-21`)
 
