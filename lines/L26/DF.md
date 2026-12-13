@@ -12,6 +12,27 @@ anywhere below.
 
 Labels: **[proved]**, **[cert]** (script, range, log), **[cited]**, **[open]**.
 
+## Status block (2026-12-13, after L24 ef74c88 / 784201a / 48405db; supersedes any status elsewhere in this file)
+
+| statement | status now |
+|---|---|
+| (SS) corner configurations are same-sign | [proved] c > 4 (L24 ef74c88); c = 4 finite cert; R14 refereeing |
+| (LE) P L* E' | [proved] c > 4 (L24 784201a / 48405db; R14 sec. 10); c = 4 finite cert; R14 refereeing |
+| **CJ-Lap**: Lap g_{C0} = 0 at every corner configuration | **[proved]** from FD-SG, Lemma 0, (SS), (LE); [cert] c <= 300 |
+| **DF-N**: (CC') ⟺ (N1) | **[proved given** CJ-Lap and the inputs of K2 / (M) other than (DF), and JC (for dev(A) = N_{A→P}, LAP 8.8)**]** |
+| (CC') no corner configuration at web / K2 points | [cert] c <= 150 directly (c <= 300 run in progress); ⟺ (N1) by DF-N |
+| (N1) N_{A→P} = 1 at junctions and the c4 = 0 centre | [cert] c <= 300 (L24 8.7); **[open]**; L24 working on a symbolic proof |
+| (DF) | [proved given (CC')] (R0); hence [proved given (N1)] |
+| (CJ) every corner configuration is at an interior junction / centre of some piece | [cert] c <= 150 (in the form "X generic or Ford" on all 58,464); [open] |
+
+**Load-bearing for Lemma 10.3.**
+- (DF) is needed: K2 and (M) run DIAG through Ford pieces (R13-7).
+- (DF) ⟸ (CC') ⟺ (N1) (DF-N). So the one open input on this route is **(N1)**, with CJ-Lap proved.
+- **(CJ) is NOT needed.** (CJ) ⟹ (CC') is an alternative route to the same (CC'). Once (N1) is proved, (CJ) is a side
+  statement. Equivalently, DF-N shows (CC') and (N1) are the same fact, so proving either closes (DF).
+- I therefore stop work on (CJ). If (N1) resists, (CJ) in its "X generic or Ford" form (sec. 5.1) is the fallback
+  route to (CC').
+
 ## 0. Summary
 
 | item | statement | status |
