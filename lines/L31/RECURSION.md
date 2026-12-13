@@ -391,6 +391,27 @@ piece).
     L30's localisation to S(0)).
   - A polylog method has to replace this fill by the ladder recursion: P0 is pinned by its contacts (cusp with P1,
     rung with Y0 at S(0)), as P1 is.
+* **Upward pin of P0 by its contacts** [cert at W = 600, 1000, 3001] (`uppin.py`; orchestrator request; the rung zero
+  saddle is used in L24's equivalent form, Thm 13.2).
+  - Inputs: the extracted P1 and Y0 cells. Candidates c' = c-6..c+6.
+  - Cusp condition: the tangent P0(c') has a zero saddle with some P1 cell. Survivors:
+    - W = 600: {409, 410};
+    - W = 1000: {681, 683};
+    - W = 3001: {2045, 2046}.
+    The extra values come from P1's second tangent sub-patch. So P1's own pin depends on c: the cusp chooses among
+    P1's tangent members only once c is known.
+  - Rung condition: some P0(c') defect variant (slope offset (0,1), constant offset de free in 0..c'+1) has a zero
+    saddle with some Y0 cell. Survivors:
+    - W = 600: {408, 409};
+    - W = 1000: {680, 681, 682};
+    - W = 3001: {2044, 2045, 2046}.
+    For the true c the rung uses P0's upper cell, with de equal to the P-defect row pd (283, 213, 982).
+  - Both together: {409} at 600 and {681} at 1000 (unique and correct), but {2045, 2046} at 3001.
+  - First extra datum that resolves it: tie the rung's defect constant to L16's centre-column identity
+    pd = T(c'+1) - g(xc) + MY, with 0 <= pd <= c'. That gives {2045} at 3001, and also at 600 and 1000.
+  - But this uses MY = T(b) - yd, which by L16's rule determines c on its own (T(c) < g - MY <= T(c+1)). So the upward
+    pin reduces to pinning Y0's data (block end b and Y-defect yd) by Y0's contacts: the Y0-Y1 chain and the Y0-P0 rung
+    at S(0). That is the same seam point L30 isolates.
 * Remaining candidates for the missing equation per level:
   - integrality of the generated Farey pieces (rational solutions with denominators q^2 must be compatible with the
     periodic part's residues);
