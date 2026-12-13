@@ -1,79 +1,102 @@
-  ("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", True) 300
-  ('OUT of scope (T4 even / T5 odd: never on a chain)', 'split tile c = 4 and same sign', False, '(EF-4) both partners exist', False) 300
+  ("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", True) 588
+  ('OUT of scope (T4 even / T5 odd: never on a chain)', 'split tile c = 4 and same sign', False, '(EF-4) both partners exist', False) 492
+  ('OUT of scope (T4 even / T5 odd: never on a chain)', 'split tile c = 4 and same sign', False, '(EF-4) both partners exist', True) 96
+  ('in-scope split by two-square member class', 'Q copy', 'T4') 200
+  ('in-scope split by two-square member class', 'Q copy', 'T5') 100
+  ('in-scope split by two-square member class', 'big Diamond parent D_{k-1}', 'T4') 96
+  ('in-scope split by two-square member class', 'big Diamond parent D_{k-1}', 'T5') 192
   ('post-Diamond split', 'Q c', '12', 'kind', 'T4', 's parity', 0, 'split tile c', 12, 'children same sign', False) 8
   ('post-Diamond split', 'Q c', '12', 'kind', 'T4', 's parity', 1, 'split tile c', 4, 'children same sign', True) 8
   ('post-Diamond split', 'Q c', '12', 'kind', 'T5', 's parity', 0, 'split tile c', 4, 'children same sign', True) 4
   ('post-Diamond split', 'Q c', '12', 'kind', 'T5', 's parity', 1, 'split tile c', 12, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 1012, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 1104, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 112, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 1200, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 1300, 'children same sign', False) 8
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 1012, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 1104, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 112, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 12, 'children same sign', False) 4
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 1200, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 1300, 'children same sign', False) 12
   ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 1404, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 144, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 180, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 220, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 24, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 264, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 312, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 364, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 40, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 420, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 480, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 544, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 60, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 612, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 684, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 760, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 84, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 840, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 924, 'children same sign', False) 8
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 1, 'split tile c', 4, 'children same sign', True) 192
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 0, 'split tile c', 4, 'children same sign', True) 96
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 1012, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 1104, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 112, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 1200, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 1300, 'children same sign', False) 4
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 144, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 180, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 220, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 24, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 264, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 312, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 364, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 40, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 420, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 480, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 544, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 60, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 612, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 684, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 760, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 84, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 840, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 0, 'split tile c', 924, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T4', 's parity', 1, 'split tile c', 4, 'children same sign', True) 288
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 0, 'split tile c', 4, 'children same sign', True) 288
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 1012, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 1104, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 112, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 12, 'children same sign', False) 8
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 1200, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 1300, 'children same sign', False) 12
   ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 1404, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 144, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 180, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 220, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 24, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 264, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 312, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 364, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 40, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 420, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 480, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 544, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 60, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 612, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 684, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 760, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 84, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 840, 'children same sign', False) 4
-  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 924, 'children same sign', False) 4
-  ('scope (T4 odd s / T5 even s: the rows chains use, DT2(b))', 'split tile c = 4 and same sign', True, '(EF-4) both partners exist', True) 300
-  PROBE ('T4', 0, "member owning s_i'", 'Q copy (D_k)', 'depth to partner', 'k') 200
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 144, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 180, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 220, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 24, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 264, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 312, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 364, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 40, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 420, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 480, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 544, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 60, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 612, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 684, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 760, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 84, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 840, 'children same sign', False) 12
+  ('post-Diamond split', 'Q c', '>12', 'kind', 'T5', 's parity', 1, 'split tile c', 924, 'children same sign', False) 12
+  ('scope (T4 odd s / T5 even s: the rows chains use, DT2(b))', 'split tile c = 4 and same sign', True, '(EF-4) both partners exist', True) 588
+  PROBE ('T4', 0, "member owning s_i'", 'Q copy (D_k)', 'depth to partner', 'k') 392
   PROBE ('T4', 0, "member owning s_i'", 'unit', 'depth to partner', -1) 200
   PROBE ('T4', 1, "member owning s_i'", 'Q copy (D_k)', 'depth to partner', 'k-1') 8
-  PROBE ('T4', 1, "member owning s_i'", 'Q copy (D_k)', 'depth to partner', 1) 192
+  PROBE ('T4', 1, "member owning s_i'", 'Q copy (D_k)', 'depth to partner', 1) 384
   PROBE ('T4', 1, "member owning s_i'", 'unit', 'depth to partner', 0) 200
-  PROBE ('T5', 0, "member owning s_i'", 'unit', 'depth to partner', 0) 200
-  PROBE ('T5', 1, "member owning s_i'", 'unit', 'depth to partner', -1) 200
-  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 1, 'unit slot 1'), (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 1, 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 3, 'unit slot 1'), (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 3, 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 0, 'unit slot 1', 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 2, 'unit slot 1', 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 1, 'unit slot 1'), (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 1, 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 3, 'unit slot 1'), (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 3, 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 0, 'unit slot 1', 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
-  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 2, 'unit slot 1', 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PROBE ('T5', 0, "member owning s_i'", 'Q copy (D_k)', 'depth to partner', 1) 192
+  PROBE ('T5', 0, "member owning s_i'", 'unit', 'depth to partner', 0) 392
+  PROBE ('T5', 1, "member owning s_i'", 'Q copy (D_k)', 'depth to partner', 'k') 192
+  PROBE ('T5', 1, "member owning s_i'", 'unit', 'depth to partner', -1) 392
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 1, 'big parent (slot 0)'), 'big Diamond parent D_{k-1}', (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 1, 'unit slot 1'), 'Q copy', (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 1, 'unit slot 2'), 'Q copy', (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 3, 'big parent (slot 0)'), 'big Diamond parent D_{k-1}', (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 3, 'unit slot 1'), 'Q copy', (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 3, 'unit slot 2'), 'Q copy', (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 0, 'big parent (slot 0)', 'unit slot 1'), 'big Diamond parent D_{k-1}', (1, 1, 2), 1) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 0, 'unit slot 1', 'unit slot 2'), 'Q copy', (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 0, 'unit slot 2', 'big parent (slot 0)'), 'big Diamond parent D_{k-1}', (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 2, 'big parent (slot 0)', 'unit slot 1'), 'big Diamond parent D_{k-1}', (1, 1, 2), 1) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 2, 'unit slot 1', 'unit slot 2'), 'Q copy', (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 2, 'unit slot 2', 'big parent (slot 0)'), 'big Diamond parent D_{k-1}', (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 1, 'big parent (slot 0)'), 'big Diamond parent D_{k-1}', (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 1, 'unit slot 1'), 'Q copy', (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 1, 'unit slot 2'), 'Q copy', (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 3, 'big parent (slot 0)'), 'big Diamond parent D_{k-1}', (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 3, 'unit slot 1'), 'Q copy', (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 3, 'unit slot 2'), 'Q copy', (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 0, 'big parent (slot 0)', 'unit slot 1'), 'big Diamond parent D_{k-1}', (1, 1, 2), 1) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 0, 'unit slot 1', 'unit slot 2'), 'Q copy', (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 0, 'unit slot 2', 'big parent (slot 0)'), 'big Diamond parent D_{k-1}', (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 2, 'big parent (slot 0)', 'unit slot 1'), 'big Diamond parent D_{k-1}', (1, 1, 2), 1) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 2, 'unit slot 1', 'unit slot 2'), 'Q copy', (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 2, 'unit slot 2', 'big parent (slot 0)'), 'big Diamond parent D_{k-1}', (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
   LIFT: every pattern passes at every k, and each k>=3 pattern has >= 2 k values: True
-  GATES: non-vacuous (300 splits), mutant detected (300): [True, True, True]
+  GATE tower descent unique at every in-scope and out-of-scope instance: True (0 failures)
+  GATE every in-scope split is a c = 4 same-sign split: True (0 failures)
+  GATES: non-vacuous (588 splits), mutant detected (588): [True, True, True, True, True]
 RESULT PASS

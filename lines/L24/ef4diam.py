@@ -10,10 +10,12 @@
 #      hierarchy of one of the other two members (any depth) and own s_i'.
 # Gates: non-vacuity (number of post-Diamond splits found > 0 and every split checked); mutant (partner circle replaced
 # by the OTHER unit circle / the other child's circle) must fail somewhere. RESULT FAIL unless all gates pass.
-# Usage: python3 ef4diam.py K   (L23_DIR = lines/L23 at 8870f90, read-only)
+# R25 fixes (referee_26 sec. 7.4): the two-square member may be a Q copy OR Q's big Diamond parent D_{k-1} (both
+# classes reported); gates on unique tower descent and on every in-scope split being c = 4 same-sign.
+# Usage: python3 ef4diam.py K [--mut-sign | --mut-rot | --mut-side]   (L23_DIR = lines/L23 at 8870f90, read-only)
 import sys, os
 sys.path.insert(0, os.environ["L23_DIR"])
-K = int(sys.argv[1]); sys.argv = [sys.argv[0], "--unit"]
+K = int(sys.argv[1]); MUTS = set(sys.argv[2:]); sys.argv = [sys.argv[0], "--unit"]
 import annals_odo as AO
 from annals_odo import ga, gs, gi, gk, verts_of
 from collections import Counter
@@ -48,7 +50,7 @@ def main():
             if X[0] == C and X[1] == t and s in X[2]: return True
             if s in X[2]: stack.extend(pieces(X))
         return False
-    st = Counter(); fails = []; mut_fail = 0; PROBE = Counter(); PAT = {}
+    st = Counter(); fails = []; mut_fail = 0; PROBE = Counter(); PAT = {}; TOWERFAIL = []; SPLITFAIL = []
     def role(Q, P):   # parent role in the Diamond quadruple: which unit (by slot index) or the Diamond/Ford parent
         return ("unit slot %d" % Q.P.index(P)) if P[0] == 1 else "big parent (slot %d)" % Q.P.index(P)
     def k_of(C):
@@ -73,7 +75,10 @@ def main():
             (x,) = tuple(com)
             sq4 = ((x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1))
             two = [m for m in M if sum(s in m[2] for s in sq4) == 2]
-            if len(two) != 1 or two[0][0] != Q.C: continue
+            # two-square member: a Q copy, or Q's big Diamond parent D_{k-1} (R25 referee_26 sec. 7.4: 816 of the 1,760
+            # chain cases at 1500 are of the second class, including every T5)
+            if len(two) != 1 or not (two[0][0] == Q.C or (two[0][0] in Q.P and isdiam(two[0][0]))): continue
+            mclass = "Q copy" if two[0][0] == Q.C else "big Diamond parent D_{k-1}"
             U = two[0]; others = [m for m in M if m is not U]
             s12 = [s for s in sq4 if s in U[2]]
             # descend the tower
@@ -85,7 +90,7 @@ def main():
                 if own[0][0] is own[1][0] or (own[0][0][0] == own[1][0][0] and own[0][0][1] == own[1][0][1]):
                     cur = own[0][0]; depth += 1; continue
                 break
-            if cur is None: continue
+            if cur is None: TOWERFAIL.append((Q.C, kind)); continue
             S1, S2 = own[0][0], own[1][0]
             k_split = cur[0][0]
             st[("post-Diamond split", "Q c", "12" if Q.C[0] == 12 else ">12", "kind", kind[0], "s parity", kind[1] % 2,
@@ -97,6 +102,10 @@ def main():
                 sp = outs[0]; e = gs(sp, si)
                 r = 1 if Si[0][0] == 1 else int(round(Si[0][0] ** 0.5))
                 tgt_t = ga(Si[1], gk(r, e))
+                # R25's partner-geometry mutants (must FAIL): --mut-sign (t - r e), --mut-rot (e rotated), --mut-side (2r)
+                if "--mut-sign" in MUTS: tgt_t = gs(Si[1], gk(r, e))
+                if "--mut-rot" in MUTS: tgt_t = ga(Si[1], gk(r, gi(e)))
+                if "--mut-side" in MUTS: tgt_t = ga(Si[1], gk(2 * r, e))
                 has = any(hierarchy_has(m, Si[0], tgt_t, sp) for m in others)
                 # structure probe: which member owns s_i', its circle kind, and the depth of the partner below it
                 Wl = [m for m in others if sp in m[2]]
@@ -114,13 +123,16 @@ def main():
                 if Sother[0] != Si[0]:
                     mut_ok &= any(hierarchy_has(m, Sother[0], tgt_t, sp) for m in others)
             inscope = (kind[0] == "T4" and kind[1] % 2 == 1) or (kind[0] == "T5" and kind[1] % 2 == 0)
+            if inscope:
+                st[("in-scope split by two-square member class", mclass, kind[0])] += 1
+                if not (k_split == 4 and S1[3][1] == S2[3][1]): SPLITFAIL.append((Q.C, kind))
             st[("scope (T4 odd s / T5 even s: the rows chains use, DT2(b))" if inscope else "OUT of scope (T4 even / T5 odd: never on a chain)",
                 "split tile c = 4 and same sign", k_split == 4 and S1[3][1] == S2[3][1], "(EF-4) both partners exist", ok_all)] += 1
             if not inscope: continue
             anc = Q.C                     # chain id: follow the big (non-unit) parent down to the c = 4 Ford root
             while anc[0] != 4: anc = [p for p in quads[anc].P if p[0] > 1][0]
             chain = (anc, tuple(p[0] > 1 for p in Q.P))
-            key = (chain, kind, tuple(sorted(sum(s in m[2] for s in sq4) for m in M)), M.index(U))
+            key = (chain, kind, mclass, tuple(sorted(sum(s in m[2] for s in sq4) for m in M)), M.index(U))
             PAT.setdefault(key, {})[k_of(Q.C)] = ok_all
             st[("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", ok_all)] += 1
             if not mut_ok: mut_fail += 1
@@ -137,7 +149,9 @@ def main():
         lift_ok &= okp
         print("  PATTERN", key, "k values", sorted(ks), "all pass", all(ks.values()), "k>=3 count", len(k3))
     print("  LIFT: every pattern passes at every k, and each k>=3 pattern has >= 2 k values:", lift_ok)
-    gates = [nsplit > 0, mut_fail > 0, lift_ok]
+    print("  GATE tower descent unique at every in-scope and out-of-scope instance: %s (%d failures)" % (not TOWERFAIL, len(TOWERFAIL)))
+    print("  GATE every in-scope split is a c = 4 same-sign split: %s (%d failures)" % (not SPLITFAIL, len(SPLITFAIL)))
+    gates = [nsplit > 0, mut_fail > 0, lift_ok, not TOWERFAIL, not SPLITFAIL]
     print("  GATES: non-vacuous (%d splits), mutant detected (%d): %s" % (nsplit, mut_fail, gates))
     print("RESULT", "PASS" if not fails and all(gates) and st[("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", True)] == nsplit else "FAIL")
 
