@@ -208,13 +208,13 @@ for q in sorted(quads.values(), key=lambda q: q.C[0]):
         hz = "?"
         for m in ("T1+", "T1-", "T2+", "T2-", "T3+", "T3-"):
             ref = min(TQ[m]); mn = min(Zc); mu = (mn[0] - ref[0], mn[1] - ref[1])
-            if {(a_ + mu[0], b_ + mu[1]) for (a_, b_) in TQ[m]} == Zc:
+            if {(a_ + mu[0], b_ + mu[1]) for (a_, b_) in TQ[m]} == Zc and inL(mu):   # R20 NIT: mu must lie in L_Q
                 if m == "T1+" and "Q4-" in TQ:
                     q4 = {(a_ + mu[0], b_ + mu[1]) for (a_, b_) in TQ["Q4-"]}
                     hz = "H_Z fails: Z = T1+ placement, a square at x in its Q4- part" if any(z in q4 for z in zsq) else "H_Z holds (Z = T1+ placement, squares at x in the tilde part)"
                 else: hz = "H_Z holds (Z = %s placement)" % m
                 break
-        st[("H_Z", r2rot[:13], "frame %s" % ("Y" if tC != tX else "X"), hz if hz != "?" else "Z not a single piece placement")] += 1
+        st[("H_Z", r2rot[:13], "frame %s" % ("Y" if tC != tX else "X"), hz if hz != "?" else "Z not a single piece placement with offset in L_Q")] += 1
         st[("HIER successor", r2rot[:13], "two-square source %s" % (two_role[0] if two_role else "?"), hres)] += 1
         for m, c in pairs.items():
             nsq = sum(1 for s__ in atx if cown[s__] == m)
