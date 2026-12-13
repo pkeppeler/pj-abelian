@@ -45,6 +45,8 @@ k(V) = least k >= 0 with T(k) >= V.
 * **Discrete corner renormalisation [measured, sec. 4.1].** At (W+1)/(W'+1) ~ lambda, v_W' = v_W + x(W'-W) - xy
   exactly on a corner square (side 9-22 cells at W = 100..400) and within O(1)-O(10) on 40 x 40. Controls at ratios 1/2
   and 2/3 are off by about 100. This gives corner barrier pieces by induction on W.
+* **Side result [proved reduction + cert]:** for odd W, c(W+1) <= c(W) + 1 follows from two local inequalities on v_W
+  via an explicit fold barrier; both hold for all odd W <= 399 (sec. 5).
 * **Not done:** no explicit barrier with confined errors; no proof of (N1) or (N2'). No O(1) or O(log L) theorem yet.
 
 ## 1. Proved lemmas
@@ -156,7 +158,8 @@ Setup (`scale_map.py`, `hsk.c`, `residue_cost.py`):
   barrier can achieve if it is allowed one unit of slack there.
   (These sets are read off v itself, so they are diagnostics, not barriers usable in a proof.)
 
-Results [cert per row: c, c_+, c_- exact and burning-certified; ratios measured]:
+Results [cert per row: c, c_+, c_- exact and burning-certified; ratios measured]. The W = 800, l = 4 row came in after
+the milestone-1 commit:
 
 | W | c | l | \|R_l\| | \|R_l\|/L^2 | c_+ - c | c - c_- | v(xc,y*) | v_+ - v | v - v_- | (c_+-c)L/\|R\| | (c-c_-)L/\|R\| |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -173,8 +176,9 @@ Results [cert per row: c, c_+, c_- exact and burning-certified; ratios measured]
 | 600 | 409 | 4 | 155450 | 0.4304 | 68 | 42 | 9857 | 10887 | 4915 | 0.263 | 0.162 |
 | 600 | 409 | 8 | 197347 | 0.5464 | 91 | 64 | 9857 | 15119 | 6800 | 0.277 | 0.195 |
 | 800 | 545 | 2 | 74605 | 0.1163 | 25 | 6 | 17391 | 4208 | 1101 | 0.268 | 0.064 |
+| 800 | 545 | 4 | 250649 | 0.3907 | 79 | 46 | 17391 | 16496 | 7547 | 0.252 | 0.147 |
 
-(y* = floor(0.45 L). W = 800 at l = 4, 8 and W = 1600 were still running at this commit; v_- is computed by
+(y* = floor(0.45 L). W = 800 at l = 8 and W = 1600 were still running; v_- is computed by
 descents from v, which is slow for large R.)
 Power-law slopes over L = 201..801 at l = 2 [measured]: |R_2| ~ L^1.33, c_+ - c ~ L^0.28 (17 -> 25), c - c_- flat
 (7, 5, 9, 8, 6), v - v_- ~ L^0.94 (308 -> 1101).
@@ -222,12 +226,38 @@ With f = v_W + x(W' - W) - xy (Lap f = Lap v_W on columns 1..W, row-0 data exact
 * Controls, same W: ratio 1/2 gives D in [0, 75..87] on 40 x 40, ratio 2/3 gives [-661..-618, 0]. So the agreement
   is specific to lambda: **the corner of v_W' is the corner of v_W plus the Lap-0 integer function x(W'-W) - xy, up to a
   small error, when W'+1 ~ (W+1)/lambda.** This is the discrete form of L9's R f = lam^2 f(x/lam) - xi eta.
+* Caveat on gluing [proved]: if an admissible w equals v on a region N, then at every rim cell p of N the outer
+  neighbours q satisfy sum_q (w - v)(q) <= 1 - Lap v(p) = 3 - s(p). So a piece that is exact on N can only be glued to
+  pieces that are within the local slack of v just outside N. Fillers must be extensions of the exact neighbouring
+  pieces (min of parents), not unrelated crude functions.
 * Use for barriers: f + max(-D) is an upper-barrier piece near the corner of width W' built from width W (an induction on W).
   Its rim must glue to the seam and wall pieces. D grows on larger squares (the Y-mode anisotropy, mu/lam = 0.34 per
   level, L9), so the piece covers a corner neighbourhood, not a fixed fraction of the strip.
 * Relevant to L31 (a recursion W -> lambda W).
 
-## 5. Next steps
+## 5. Side result: increments of c through the fold barrier
+
+[measured, L16 scan] c(W+1) - c(W) is in {0, 1} for every W = 3..1000.
+
+**Proposition 7 [proved].** Let W be odd, xc = (W+1)/2, delta(j) = v_W(xc, j) - v_W(xc-1, j) >= 0. Suppose
+* (C) Lap v_W(xc, j) + delta(j) <= 1 for all j >= 1 (the centre crease is no deeper than the slack there), and
+* (R1) v_W(x, 1) <= x(W - x) + 3 for 1 <= x <= xc - 1, and v_W(xc, 1) <= xc(xc - 1) + 2.
+Then w(x, y) = max(v_W(x, y-1), v_W(x-1, y-1)) (v_W moved down one row, centre column duplicated) is admissible for
+W + 1, so v_{W+1} <= w and **c(W+1) <= c(W) + 1**.
+
+Proof. By Lemma 1, w = v_W(x, y-1) for x <= xc and v_W(x-1, y-1) for x >= xc+1.
+* Away from the two middle columns and below row 1, Lap w is a Laplacian of v_W.
+* At x = xc (and xc+1 by symmetry), Lap w = Lap v_W(xc, y-1) + delta(y-1).
+* On row 1 (row 0 := g_{W+1}): Lap w(x, 1) = [g_{W+1} - g_W](x) + (v_W(x,1) - g_W(x)) - 2 = x + s0(x) - 2 for x < xc, and
+  xc + s0(xc) - 1 at xc.
+* Sides and the bottom are as for v_W.
+
+[cert] (C) and (R1) hold, i.e. the fold barrier is admissible, for every odd W in 3..399 (`fold_check.py`). For even W
+it fails at every W tested, always and only on the centre column x = W/2 + 1, with Lap = 2: going from even W to odd W+1
+creates the centre crease of Y0. Neither (C) nor (R1) is proved for general W; the even step is open. This bounds
+increments only; it gives no window.
+
+## 6. Next steps
 1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
    fixed affine/defect correction that can be added exactly.
 2. Min-of-pieces upper barrier at a certified W with true piece data (L29's piece generator, or a half-strip
@@ -241,3 +271,4 @@ With f = v_W + x(W' - W) - xy (Lap f = Lap v_W on columns 1..W, row-0 data exact
 * `residue_cost.py`: sec. 3 table (default W = 200, 300, 400, l = 2, 4; reuses $L30_DUMPS).
 * `n2_check.py`: sec. 2 checks (no args: certified scan W = 3..300 by itself).
 * `corner_check.py`: sec. 4.1 (default W = 100, 150, 200, about 1 min).
+* `fold_check.py`: sec. 5 (no args: W = 3..149 by itself).
