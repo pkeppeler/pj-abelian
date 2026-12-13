@@ -18,3 +18,12 @@ outside the repo (not committed).
   but it means the corner part of c.isolatetwin cannot be used uniformly. The proof avoids it (Step 3 uses
   pinch-freeness of A = T_1^+ \ Q instead), and needs only the edge form (E).
 - Certificates: `p1_check.py 1500` (gtiles) and `p1_check_ref8.py 1500` (referee-8 tiles), both PASS, 4024 circles.
+
+### P2 (Step B classification): proved, see `P2_stepB.md`
+- Every cluster of the recursion is a chain with (K2) consecutive overlap = one shared sub-piece, (K3) sign
+  alternation, and (IP) interval property U_a ∩ U_b ⊂ U_c for a < c < b. Induction from the single-tile fact (K1)
+  only. (IP) is what controls the non-consecutive overlaps (Ford staircases etc.), and it propagates to the child
+  (k+1)-chain in two lines.
+- (K1): [cited] c.doubledecomp + c.applytop for general circles; [proved] for Ford/diamond from the shape lemmas.
+- [cert] `p2_check.py 1500 gtiles|ref8`: PASS, 54,852 chain clusters, 210,668 non-consecutive overlapping copy
+  pairs (all satisfy IP), groups = prediction, K3 holds.

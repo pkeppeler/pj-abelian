@@ -1,0 +1,7 @@
+p2_check.py: backend ref8, 4024 circles with 1 < c <= 1500
+  child chains of length 2: 27548
+  child chains of length 3: 9330
+  child chains of length 4+: 13950
+  clusters: 54852
+  non-consecutive overlapping copy pairs: 210668
+RESULT: PASS
