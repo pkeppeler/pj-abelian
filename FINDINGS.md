@@ -4,6 +4,34 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:51Z (merge 74c4fe4: L21 2222feb, L24 62ab9a0 (b7361fc, 527ea57), L29 6155949, L31 bf963d8, L28 7eb51b8, P1 3f2e077)
+
+- **No even-s T4 rows on junction chains: three separately written codes agree.** L21 trace_rows.py (a copy of L24
+  c4r2trace with all junction faces of every generic or mirror circle as starts): 0 even-s steps on 1,152 / 3,360 /
+  12,304 chains at 300 / 600 / 1500. L27 pchain_check (12,304 chains at 1500). L24 c4r2b: 1,616/1,616 traces at 600
+  use only T5 and odd-s T4, terminals Ford Q = A (T4 odd s 1,264; T5 even s 160) or D_2 (64; 128). [cert]
+- **L21 JC 2.50 (2222feb):** consumer audit with line references. JC proper uses only U, U's position and "x is a
+  next-level face vertex"; three consumers need canonical identification of non-U members (W2 10.12 transfer lemma,
+  L23 11.21, L23 11.22). On junction traces every (R2) step is a canonical-proved row, so 2.46-2.49 (Lemma C', (P4+))
+  are off the critical path. Finite form: the successor graph closes on 6 faces (4 junction faces -> 2 T5 faces,
+  T5 -> T5). What makes it a proof is the successor-face name on those 6 faces; asked L32 whether its table proves
+  them. R21 re-aimed to rule on 2.50 A and B. Not refereed; README unchanged.
+- **L24 route (b) for all 808 junctions (LAP 14.7-14.8):** (PAR) terminal parity law [proved; fordt4s gated, 24/24
+  cells, control 0/1,440, parity-swap mutant detected; D_2 by exhaustive dterm]. (B-F) [proved] for Case I (A = C2
+  Ford, any Y, no c4 condition) and Case II Y = D. Case II Y generic (144): CONDITIONAL (A-transfer cert 288/288,
+  terminal parity class cert). OCT shape lemma recorded open and put on hold (route (b) replaces (EXCL)).
+- **L29 rgen (6155949) [cert, W = 600]:** R-generated versions reproduce the main version at the side children and all
+  of (1/4,2,-3/2), not the one-M_A-step split versions, and none of the 3 true slopes at (1/4,2,-1/2) top. Feasibility
+  note: the pattern catalogue for circle Hessians (~98% of patch cells) can be generated from LPS's odometer
+  (annals_odo); missing: coordinate map, c -> c+1 shift, K up to ~2000, check vs the 7801 catalogue. Go given, after
+  R23's fixes, staged at 600.
+- **L31 (bf963d8):** the W = 2008 thin-strip refutation lies inside ONE patch of v_inf (fat cases meet 4-33 patches);
+  thin <=> single-piece support is a conjecture to test on W = 84..390.
+- **L28 (7eb51b8):** K7 summary written. K9 (k-synchronized c, Myhill-Nerode lower bound, bases 2 and 3) approved
+  with pre-registration; K4 rerun on 1..3800.
+- **P1 (3f2e077):** paper status table follows the README (three certified statements).
+- Reruns queued: rr96 (trace_rows 300/600/1500, c4r2b 300/600, dterm 600, fordt4s).
+
 ## 2026-12-13 22:49Z (merge a4545fa: R21 ff8f8ef, R20 591e41a/247cdf8, L32 835e051, L27 4026dd4, L21 674ca66, L23 8482b62, L28 b037128, R22 7dd8539, R23 947fd38)
 
 - **L27 PCHAIN (4026dd4): claimed bypass of (R1-base).** Theorem (P-chain) [proved given cited inputs]: at every
