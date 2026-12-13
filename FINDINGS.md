@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:05Z (L16 3762434 + 442d38d, merged): c(W) reduces to one axis moment; predictions pre-registered; no O(1) proof yet
+
+- **Data [certified].** c(W) for every W = 1..~1460, each with a peeling certificate and 0 failures. Increments are always 0 or 1. The run continues to 3000, plus a window 4779..4830.
+- **Structure [measured, no exception].**
+  - Row c of v_inf is all 1s.
+  - On the centre column, n_j = dyy v lies in {0, 1, 2}: a block of 2s (Y0) with at most one defect row, then 1s (P0) with at most one zero row.
+- **Exact rule.** g(xc) = sum_j j n_j [proved, given row c = 1s]. With R = g(xc) - (sum of the rows where n = 2), c = ceil(sqrt(2R + 1/4) - 1/2) - 1.
+  - L16 checked it on 1408 widths.
+  - **Orchestrator check with its own v_inf code on W = 20..160 (141 widths): 141/141 match, and n_j is in {0, 1, 2} throughout** (analysis/l16_orch/rulecheck.py and .log).
+  - So c is a monotone function of ONE integer, the Y0 moment on the axis. But that moment depends on where two defect lines cross the axis, which is 2D seam data, and L16 found no cheap shortcut.
+- **Why no rounding model works.** delta = -X + rho, where rho in [-1.5, -0.5] is pure rounding and X (the moment excess) spreads about 0.5 at fixed parity.
+- **Pre-registered parity predictor** (3762434, committed before computing those widths): c = floor(hL - 0.20) for even W and floor(hL - 0.01) for odd W, for W 1600..3000 and 4779..4830.
+  - In-sample 95.9%; on L1's widths 34/36.
+  - The misses at 9600 and 16800 suggest a slow drift.
+- **Theory.** No proved O(1) bound. The reduction lemma [proved] shows |c - hL| <= 2K + 9 C0 + 2 follows from two inputs:
+  - (N1) first-order pointwise convergence at one axis point. No rate of any order is known; measured C0 is 0.04..0.28.
+  - (N2) at most K defect rows on the lower axis; measured K <= 1.
+  So a bound on the switch row reduces to a pointwise convergence rate, which is exactly L14/L15/L18's programme.
+
 ## 2026-12-13 14:01Z (L17 53a5836, merged): square/pillar regime constructed; exact decoupling; rates derived (not yet a theorem)
 
 - **Construction.** u*_rho for 1 <= rho <= rho* is L10's construction with seam amplitudes X0 = (rho+1)/(2 tau) and Y0 = tau(rho-1)/2. These are forced by the centre conditions I_xi(0) = rho/2 and I_eta(0) = 1/2. The centre pieces are:
