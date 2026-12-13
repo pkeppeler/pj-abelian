@@ -297,3 +297,33 @@ the τ check, so the τ check carries weight beyond the tile part.
 - **The L1-ball SHAPE for all m.** 14.10 gates it to 1,500 (52 / 52) and cites L23 9.7 / 10.12 for all m. Not
   re-derived.
 - **L23's independent route** to the same cell. Not read, by instruction.
+
+## 8. Addendum: after L24 5f646bf / 9f4d1da and R25 sec. 10 (checked on claude/sleepy-newton-ik980m at 03b1c0e)
+
+The orchestrator reported that the F1 gap had been closed upstream. I checked this against the primary sources:
+- 5f646bf, 9f4d1da, fad36a2, 7518eda and 93635a7 are all ancestors of the main branch head.
+- `ef4lift.py` there no longer has the Q-copy filter. Its committed `ef4lift_1500.log` shows 24 patterns, "Q copy" 12
+  and "big Diamond parent D_{k-1}" 12, with C1, C2 and C3 unsat-of-negation for all k >= 3, and both mutants
+  (x shift, partner shift) detected.
+- R25's docs/referee_26.md sec. 10 reruns it byte-identical and passes it. It closes E4, A2 (C3 is now a real clause)
+  and A3 (C(S_i) constant, given F4(ii) = LAP 8.5 G_{D_lo} + FD-ID).
+- FD-ID is R27 PASS WITH FIX (docs/referee_28.md).
+
+My `r29_ef4lift_parent.py` run (12 / 12 on the parent class, from L24's earlier code) agrees with L24's own extension.
+It stays here as a cross-check.
+
+**Restated verdicts.**
+- **3b becomes PASS WITH FIX, citation level.** Items (a), (c) and (d) of sec. 3.3 are now supplied for both classes
+  by LAP 14.10 (C1-C3) and R25's A3 ruling. Item (b), the Diamond-level label, is covered by DC2 + F4(ii) as R25
+  reads it. My v32-constancy remark (sec. 3.1) is an alternative, model-internal proof of the same point.
+- **F1 is now a citation fix.** Sec. 9 should cite LAP 14.10 (both classes, 24 patterns; R25 PASS, referee_26 sec. 10)
+  for case constancy, in place of "LAP 14.9's case constancy". The interim label in F1 is withdrawn.
+- **F2 is reduced.** Keep "cite 14.10 (C1)-(C3)" and "carry 10.4's footing (F4(ii), FD-ID) into the k > 26 label". The
+  label-identification sentence is optional, since R25 sec. 10 A3 covers it.
+- F3, F4, F5 and N1-N6 are unchanged. F4 should now also cite R25 sec. 10 and R27.
+
+**Net status of the cell, restated.**
+- 2 <= k <= 26, both classes: **[proved]**, as before.
+- k > 26, both classes: **[proved given LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS WITH FIX), with 10.4's F4(ii)
+  resting on LAP 8.5 G_{D_lo} + FD-ID (R27 PASS WITH FIX)]**, plus the shared inputs SHAPE, AFF, 11.22 and DT1/DT2(b).
+- With the citation fixes, sec. 9's claim **[proved for all k >= 2]** is justified, at the same footing as the tile part.
