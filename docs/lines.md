@@ -36,6 +36,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | DONE (05afd19, a5eb9fb, 18353ad merged; refereed by R6, findings closed): K1 proved mod C2 (no LPS); K2 = 1-1/tau conditional on (a2) |
 | L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | M2: Lemma A (forest argument) proved under G1-G5; G1-G5 cert on all clusters c<=600 (to 1500 running); proving G2,G3,G5 next |
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
+| R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | auditing L13 C1a_ford_repair.md (Ford (a2), all q) |
 
 ---
 
@@ -352,5 +353,3 @@ Task: extend the chain induction to the general tiles of Annals secs. 5-10 (Lemm
 the web burn from anchored endpoints, using Lemmas 10.2-10.3 and the general tile topology of Lemma 7.3) and Step B
 (leftover interiors split into chains of smaller tiles). Test every candidate lemma exhaustively on real tiles before
 proving it; report the smallest counterexample to anything that fails.
-
-| R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | auditing L13 C1a_ford_repair.md (Ford (a2), all q) |
