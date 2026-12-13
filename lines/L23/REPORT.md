@@ -2075,7 +2075,7 @@ about p = cent(T4).
 base (sec. 4), pending R16's referee of 11.12.
 - Ordering check of M33 (T1 for i = 1, and T2):
   - both use 6.1's conclusions at level C0 (tilde disjointness; meeting pairs = E-pairs for RING), so they inherit
-    "modulo (R)";
+    whatever 6.1 rests on (now: the Ford/Diamond base only);
   - they introduce **no new ordering hazard**: they are drawn after 6.1, and before 6.1 they use only the parents' T2
     and the Def. 7.1 offsets.
 
@@ -2102,8 +2102,8 @@ base (sec. 4), pending R16's referee of 11.12.
 - **5.4 (the T1(C0)-based proof).** It is still valid *after* 6.1, for T6's own use (R14: that use is fine), and is
   label-free: T0, T1^±, T_j^± for j = 2, 3, in which φ just permutes j.
 - **Conclusion.** No step of 7.9 / (R) / L+ / the overlap faces depends on the orientation, except through φ's
-  renaming. In σ labels, item 6 is [proved] to the same extent as in Annals labels: modulo (R), which is [cert] in
-  both orientations.
+  renaming. In σ labels, item 6 is [proved] to the same extent as in Annals labels ((R) proved for the mirror orders too,
+  M37).
 - (R)'s six-tangency-order tie is done in M37 (SYM; mirror orders included).
 
 **R14's PASS-WITH-FIX items, done.**
