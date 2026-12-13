@@ -589,3 +589,13 @@ The start for 4800 can now be a PROVED lower bound with no identity: the repaire
    unseen width.
 3. 3g: add the termination argument of 13.3.
 4. test_burncheck.py: add implementation mutants (M1-M4).
+
+### 12.6 Follow-up on 12.1 (pre-registration timing)
+The orchestrator reports server queue times: L29's pre-registration message ("PRE-REGISTRATION, identity-free run at
+W=600, sent before running") at 23:06:16Z; commit f877e36 at 23:07:51 (L29's clock); the result message at 23:08:01Z.
+The pre-registration precedes the result by 95 s, which is enough for the warm-cache run (about 35 s of catalogue
+plus solve, plus the cached continuum and the peel). Consistent with a pre-registration sent before the run, but it
+cannot exclude that the run had started; the two clocks may also differ. Ruling: timing CONSISTENT, NOT PROVABLE.
+With the in-sample caveat (12.2), the 600 run is a reproducibility demonstration, not a blind test; the orchestrator
+is having 3f relabelled accordingly. The blind test is the 4800 pre-registration (bb9fa1f, 23:16, before its run),
+not refereed here.
