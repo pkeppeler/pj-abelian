@@ -100,3 +100,10 @@ pairs depth 3, c <= 200: no failure. Larger runs: runall.sh / runall2.sh (thick,
   count (*) is no longer a separate input. With it, the sec. 6 reduction needs the one-sided bound at EVERY k >= 3
   point and at the centre when it is a k >= 2 point (L21's Route B). Secs. 3-6 are otherwise unchanged.
 - Split: L24 keeps K2 chain existence / (S2); L21 takes the junction lower bound.
+
+### Seam-end lemma (SE), agreed core with L21 (LAP.md sec. 8.1)
+`seamend.py 300 3` [cert]: at all 115,008 seam ends (pieces to depth 3) the ghost G_A(y) - g(y) is 0 or 1. It is 1
+exactly when A is a subtile of P, or A and P share squares, or x is the centre of a piece containing it. The naive
+rule (1 iff A is a sibling of B and C) fails only at overlaps and piece centres. SE gives K3 and F's stalled half
+(except at piece centres). It gives W and K2 only together with F for all touching pairs. LAP.md layout: the old
+sec. 7 ("What fails") is now sec. 9; there is no sec. 7. Secs. 2-6 are unchanged since 3ae1984.

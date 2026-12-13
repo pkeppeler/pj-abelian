@@ -4,6 +4,129 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:27Z (L24 2d5d0ba): F is false for cousin pairs; the open inputs split into two kinds
+
+- **Correction (L24):** the pair lemma F's covered-edge agreement is FALSE for general touching pieces.
+  - `pairsall.py 200 2` (rerun identical from a clean copy). Smallest failure: C0 = (28, 49+20i), x = (-3, 1) on the
+    web, y = (-2, 1), p1 = T1+, p2 a depth-2 piece of curvature 4 in a neighbouring tile, D = -1.
+  - It also fails inside one tile: 288 covered edges at plain points, plus more at centres, junctions and overlaps.
+  - F holds only for L/R/S pairs (0 failures to depth 3, c <= 200).
+  - L24's claim that W/K2 follow from "SE + F for all touching pairs" is withdrawn.
+- **The three open inputs (R12) now split by kind:**
+  - **(LB) at junctions and the c4 = 0 centre:** analytic. It follows from H(c) = F for L/R/S pairs + SE-i
+    (dev ∈ {0, 1}) + SE-ii (dev = 0 for A outside P, disjoint from it, x not a piece centre) + SG (ghost
+    inheritance), over all smaller circles (LAP 8.2).
+    - Proved steps: F for L pairs; F for R/S pairs on both covered-edge sides, from smaller F + SG + SE-ii, except
+      at piece centres.
+    - Open: |D| <= 1 at uncovered edges, and SE-i, SE-ii and SG for the new circle (the core).
+  - **K2 and (M) in chain form (with the diagonal lemma S2):** COMBINATORIAL. These are statements about the Annals
+    tiles only (a chain of tiles of one circle covers N̄(x) with x on a member's boundary). No odometer values are
+    involved.
+    - Certified: K2 to 600, (M) chain form to 400 (1500 runs in progress); their consequences W and K2 values are
+      certified to 1500 (R12).
+- **Orchestrator:** the combinatorial half is the same kind of problem as L21's P1-P3 (tile topology, refereed) and
+  is separable from H(c). It gets its own line (L25), so that L24 and L21 can concentrate on H(c).
+
+## 2026-12-13 17:26Z (R12 310b925): the Lemma 10.3 repair chain is refereed, no FAIL
+
+- **Scope:** L24 LAP.md secs. 1-6 and L21 R2_upper.md secs. 2, 4 (docs/referee_12.md).
+- **Verdicts:**
+  - Lemma 0, Theorem W, ghost rule, CNT and the sec. 6 reduction: PASS WITH FIXES.
+  - 10.2-GA / 10.2*, the K2 deduction, MT0 => R2, Theorem R2-red, the Mass Lemma (every step by hand) and Route B:
+    PASS.
+- **Combined chain [proved]:** W + K2 + (LB) + Mass Lemma + sec. 9 restriction + FD base => Lap g_C = P_C on Z^2 for
+  every circle, hence the exact Lemma 10.3 and Lap g_C <= 1. Well founded; the overlap and the centre are handled.
+  Here (LB) is Lap >= 3 - k - 1[cent] at every k >= 3 point, and at the centre when it is in W.
+- **Open inputs, exactly three:**
+  - K2 chain existence [cert 600];
+  - (LB) [cert 1500 as equality];
+  - (M) in chain form [cert 400 in chain form; its consequence W cert 1500].
+  These are the three faces of the seam-end obstacle, so the joint hypothesis H(c) should cover exactly them.
+- **Fixes F1-F12 (statement, not substance), sent to L24 and L21:**
+  - F1: Lemma 0 for unit circles.
+  - F2: the c_i = 1 case of (M) is in the proof of 10.2, not 9.8's Moreover.
+  - F3: (M) in chain form.
+  - F4: the FD identification, sec. 4 g_pq / g_k = sec. 9-10 g_C. Asserted in the Annals, never proved; [cert].
+    Sent to L23.
+  - F7, F9: Mass Lemma for (*), (LB) for (K3±).
+  - F10: induction statement Lap = P on Z^2.
+  - F11: symmetry remark wrong when c4 = 0.
+- **Independent machine check (R12's own torus-toppling odometer; ref8 tiles only), all 4024 circles to 1500,
+  PASS:** period sum 1; junction count n - 2; the unknown values equal P; W, K2 and 22,348 subtile restrictions.
+  No generic k = 4 point exists [cert].
+- Citations all check against the LaTeX v4; the only misattribution is F2.
+- R12's clean-clone reruns of mass_check, counts and pairs are identical.
+- **Orchestrator rerun from a clean copy:** ref12_check 600 PASS (0 failures); ref12_edges 1500 identical.
+
+## 2026-12-13 17:24Z (L24 d9dfc1b): the seam-end lemma (SE) stated; it settles two of the three faces
+
+- **SE (LAP.md sec. 8.1).** A seam end is (P, B, C, x, y, A): xy is a seam of P's decomposition between subtiles B
+  and C, and A owns the remaining squares at x. Then the ghost G_A(y) - g(y) is in {0, 1}. It is 1 exactly when A is
+  a subtile of P, or A and P overlap (the T1± pair), or x is a piece centre.
+- **Certified [cert] (seamend.py 300 3, rerun identical from a clean copy):**
+  - dev ∈ {0, 1} at all 115,008 seam ends;
+  - the exact rule at all 104,696 where A is not strictly inside P.
+  - For A deeper inside P only the {0, 1} bound is certified (896 zeros, 9,416 ones). The orchestrator has asked
+    for the statement to say so.
+- **What SE gives:**
+  - K3 (L21's face) follows; it needs only dev <= 1.
+  - F's stalled half follows, except at piece centres, where F never failed either.
+  - W/K2 (the (S2) face) does NOT follow from SE alone. It also needs F's covered-edge agreement for all touching
+    pairs, including cousins (subtiles of two neighbouring tiles), and that induction in turn needs SE.
+- **Target now (orchestrator):** one joint induction hypothesis H(c) = SE-i (dev ∈ {0, 1}) + SE-ii (dev = 0 when A
+  is outside P, disjoint from it, and x is not a piece centre) + F for all touching pairs. L24 writes H(c) and the
+  induction step; L21 attacks the same H(c) by descent.
+- The naive rule "1 iff A is a sibling of B and C" fails at overlaps (9,344 cases) and piece centres (776).
+
+## 2026-12-13 17:21Z (L23 0779aae, a64d531): use-by-use audit; only two cited inputs block general c
+
+- **lines/L23/USES.md:** a 20-row table of every Annals sec. 5-10 citation in L20, L21 P1-P3, R2_upper and LAP, with
+  the exact form used and its status.
+- **BLOCKING for general c (both [cert] to 1500, both under repair by L24/L21):**
+  - row 12: the lower bound of Lemma 10.3;
+  - row 13: the web value via (M), whose proof needs (S2).
+  These are the seam-end obstacle of the previous entry.
+- **Not used anywhere:** the ill-posed triple part of c.doubledecomp; Lemma 10.2's R/S half; (M) without the
+  N̄ hypothesis; Def. 9.3's printed base value; the printed sec. 5 a-vectors.
+- **c.isolatetwin vertex form [proved, sketch]:** used once (R2_upper 4.2 step 4(i)); L23 closes it by an
+  odd-winding dual-curve argument from T1 and step (ii). Step (ii) is what fails for Ford tiles, which explains
+  L21's Ford counterexample. This retracts L23's earlier "vertex form proof incomplete".
+- **Overlapping-index T1** (R2_upper 4.2 step 4(iii)): it is the published "five tilde tiles" argument; [cert] for
+  all 3752 overlapping circles to 1500 (`annals_t1x.py`).
+- **Not blocking, but not fully proved:**
+  - Existence of g_C (row 15): [cert] 1500. Lemma 9.10's gaps are fixed; 9.6's hand check and 9.7's i = 2 case
+    are not written out; 8.1's concatenation step is thin. Line-check of 8.1, 8.2, 9.6, 9.7: no false statements.
+    Low-moderate risk.
+  - Sec. 4 (Lemmas 4.1, 4.2, 4.6, the FD base cases) and the sec. 5 symmetry reduction: OUTSIDE L23's scope so
+    far. The construction agrees with them to 1500.
+- **Our citation slips:** R2_upper sec. 1 cites (M) for the sec. 9 restriction, which is Def. 9.3 and doesn't use
+  (M) (sent to L21). L20 sec. 6.1 is outdated; the orchestrator added a superseded note.
+- **Rerun from a clean copy:** `annals_t1x.py 1500`: identical to the committed log (33 s).
+
+## 2026-12-13 17:19Z (L21 2777641 + orchestrator synthesis): the whole remaining gap is one seam-end comparison
+
+- **L21 K3 milestone 1 (lines/L21/K3.md): K3 NOT proved.**
+- **Count (*):**
+  - |T1+ ∩ T1-| = c4 [proved].
+  - Σ_W (k - 2) = 4 [proved].
+  - At the centre: k <= 1 if c4 > 0, and k ∈ {2, 4} if c4 = 0 [proved].
+  - Still [cert] only: no W point with k >= 4, and k(cent) = 2.
+- **Locations [cert c <= 600, 840 circles x 4 points]:** the four k = 3 points are the triple points of the four
+  internal faces of the tilde triangulation, of two types (I: {T1+, T1-, Tj}; II: {T1^σ, T2^τ, T3^-τ}). At each one,
+  a subtile S owns two adjacent squares and S1, S2 own one each.
+- **Reduction [proved given W]:** Lap g(x) = 1 - Δ with Δ = G_S(y) - g(y) across the S1|S2 seam end. This is
+  L24's 6.2 identity (Δ = -D), so (K3+) needs only Δ <= 1. Δ = 1 at all 3360 points to c <= 600 [cert].
+- **Obstacle:** Δ compares two global extensions across a seam END, where the pair data does not decide the value.
+- **Synthesis (orchestrator):** (S2) on the web (L23/L24), the stalled half of the induction for F (LAP sec. 8)
+  and Δ <= 1 at internal triple points (L21) are three faces of one obstacle: a one-step comparison of global
+  extensions across a seam end.
+- **Plan:**
+  - L21 and L24 agree on one statement (SE) that implies all three, recorded identically in both files.
+  - L24 attacks (SE) via the diagonal lemma / boundary strings.
+  - L21 attacks it by descent, an induction on circles through the touching triple one level down.
+- **Query to L21:** K3.md says that with MT0 "it suffices to exclude Δ = 0 at one class". That step appears to also
+  need Δ <= 1. L21 is checking it.
+
 ## 2026-12-13 17:17Z (L23 f16e823): Annals Lemma 7.3 and Thm 7.4 line-checked to c <= 1500
 
 - **Statements [cert], all 4024 circles 1 < c <= 1500** (`annals_tiles73.py`, 4 shards of about 11 min each), all
@@ -25,10 +148,11 @@ earlier hand-written times ran up to 34 min ahead of the commit).
     every use in Lemma 7.3. Open: whether our own proof (L21 P1-P3) uses the triple part.
   - Referee 9's three slips confirmed against the LaTeX; all typos with correct conclusions.
 - **Effect on the trust base:** of the eight cited inputs to (a2) (R11 sec. 3), items 1-3 and 7 now have true
-  statements (cert 1500) and proofs that are correct or repaired. Item 4 (the sec. 9 restriction) is certified only
-  (Lemma 9.6 adjacency, 1500). Items 5-6 are the Lemma 10.3 repair (L24/L21; F and (S2) open). Item 8 follows from
+  statements (cert 1500) and proofs that are correct or repaired. Item 4 (the sec. 9 restriction, the k <= 1 rule) is
+  correct [proved, L23 sec. 3.2]; it rests on Lemmas 8.1, 8.2, 9.6, 9.7, which L23 read without finding an error and
+  whose consequences are [cert] to 1500. Items 5-6 are the Lemma 10.3 repair (L24/L21; F and (S2) open). Item 8 follows from
   item 7.
-- **Rerun from a clean copy:** shard 2 of 4 at 1500: running; result to follow.
+- **Rerun from a clean copy:** shard 2 of 4 at 1500 (without the figure check): identical.
 
 ## 2026-12-13 17:15Z (L15 1cb23e5, imported as files): literature follow-up tests on the exact patches
 
@@ -80,7 +204,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   [cert]; 1500 runs in progress.
 - **Negative (killed):** boundary-string chains alone cover only 288 of 912 S-adjacent seams; R-pair differences are
   not staircases (osc about 2.1); an S-adjacent tile is not a piece of the adjacent tile's own tiling.
-- **Rerun from a clean copy:** k3pair 150, sginherit 300, pairs depth 3 to 200, thick 600: running; result to follow.
+- **Rerun from a clean copy:** k3pair 150, sginherit 300, pairs depth 3 to 200, thick 600: all four identical to the committed logs.
 
 ## 2026-12-13 17:10Z (L23 d79637d, merged): the Annals clause behind "Lap = 1 on the web" is false as stated and unproved as amended
 

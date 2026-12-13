@@ -283,7 +283,85 @@ chain of S' covers the whole seam in only 288 of 912 cases (`tsseam.py 200`); el
 over at the sub-seams of S. So all the open inputs live at one kind of point: where the decomposition of one tile
 meets the boundary of an adjacent tile.
 
-## 7. What fails (smallest counterexamples)
+### 8.1 The seam-end lemma (SE): the common core
+
+Setting (generic C0; pieces = T0, its six left-lattice neighbours and their hierarchies, each with its global
+extension G; g = g_{C0}). A **seam end** is a tuple (P, B, C, x, y, A) where:
+- P is a piece and B ≠ C are non-degenerate subtiles of P;
+- x ∈ T(B) ∩ T(C), y ∈ N(x), and the edge xy has one square in B and the other in C (so xy is a seam of P's
+  decomposition, and y ∈ T(B) ∩ T(C));
+- A is a piece with x ∈ T(A) and y ∉ T(A), which owns every square at x that lies in neither B nor C (at least one),
+  and owns none of the squares at x that lie in B or C.
+
+**SE.** At every seam end, G_A(y) - g(y) ∈ {0, 1}. It equals 1 exactly when (a) A is a subtile of P, or (b) A and P
+share a square (the overlapping pair T_1^± of some piece), or (c) x is the centre of a piece containing x in its
+interior. Otherwise it equals 0.
+
+[cert] `seamend.py 300 3` (pieces to depth 3, log `seamend_300.log`): 115,008 seam ends, every deviation in {0, 1};
+104,696 of them have A not strictly inside P, and the exact rule holds at all of these. The naive rule ("1 iff A is
+a subtile of P") fails only in cases (b) and (c): 7,112 + 2,232 overlaps, 632 + 144 centres.
+
+What SE gives, and what it does not:
+- K3 (L21's face): A = the subtile owning two squares at a junction, B, C the two one-square subtiles, P = T0. SE (a)
+  gives G_A(y*) - g(y*) = 1, so Lap g(x) = 1 - 1 = 0 by Lemma 1. Only the upper bound "<= 1" is needed for (K3+).
+  The c4 = 0 centre is case (c). **Follows.**
+- F's stalled half (sec. 8, the S-pair (h, h0) with a seam of h0's decomposition ending at x ∈ ∂T(h0)): P = h0,
+  B, C = the two subtiles of h0, A = h. h is outside h0 and does not overlap it, so SE gives G_h(y) = g(y), as F
+  needs, unless x is a piece centre (case (c)). **Follows, except at piece centres**, where F was never observed to
+  fail either. With SG (the other half, [cert]) the induction for F closes.
+- W and K2 (the (S2) face): at x on ∂T0 or on an interior k = 2 seam, write Lap g(x) by Lemma 1 for a subtile S
+  owning squares at x. A neighbour y outside S is either at a seam end of a piece across the seam (then SE gives 0,
+  case "otherwise") or across a covered edge of a pair (S, B') that is in general not L/R/S. That case would need F
+  for all touching pairs, which is FALSE (below). **Does not follow from SE.** W and K2 rest on chain existence.
+So SE is the single seam-end input. Its exact form, with the three cases where the ghost exceeds g by one, is the
+statement to prove.
+
+**Scope of the exact rule (correction).** The exact characterisation (a)-(c) is certified only at seam ends where A
+is NOT strictly inside P (104,696 of 115,008). At the 10,312 with A strictly inside P (an iterated subtile of P
+that is not a subtile), only dev ∈ {0, 1} is certified (896 zeros, 9,416 ones), so (a) is read as "A is a
+(first-level) subtile of P". The minimal version used below is:
+- (SE-i) G_A(y) - g(y) ∈ {0, 1} at every seam end;
+- (SE-ii) G_A(y) - g(y) = 0 when A is not inside P, shares no square with P, and x is not the centre of a piece
+  containing x in its interior.
+K3 uses only the upper half of SE-i (dev <= 1). The value 1 is never needed.
+
+**F does NOT extend to all touching pairs [cert counterexample].** `pairsall.py 200 2` (log `pairsall_200.log`)
+tests F on every pair of touching pieces (depth <= 2, T0 and its neighbours, neither an ancestor of the other).
+Covered-edge agreement fails:
+- across the web, at points of no special type: smallest C0 = (28, 49+20i), x = (-3, 1) ∈ ∂T0, y = (-2, 1),
+  p1 = T_1^+ of T0, p2 = a depth-2 C=4 piece of a neighbouring tile, D = -1;
+- inside one tile: 288 covered edges at ordinary points (not centres, not junctions), and more at centres, junctions
+  and overlapping pairs.
+For L/R/S pairs F has no failure (`pairs.py`, depth 3, c <= 200). So F must stay restricted to L/R/S pairs, and the
+W/K2 argument sketched above through cousin pairs does not work. W and K2 rest on chain existence ((M) and K2 [cert])
+instead.
+
+### 8.2 The joint hypothesis H(c)
+
+For c >= 1, H(c) is the conjunction, over all pieces (hierarchies of any tile and its six neighbours) of circles with
+curvature < c, and over generic circles, of:
+- (F) the pair lemma for left-, right- and subtile-lattice adjacent pairs (|D| <= 1 at neighbours of a common vertex,
+  D = 0 across covered edges);
+- (SE-i), (SE-ii) at every seam end;
+- (SG) ghost inheritance (sec. 8): a subtile owning a tile's squares at a boundary point has the tile's ghost at the
+  outside neighbours.
+
+Steps of H(c) → H(c'), c' the next curvature, and their status:
+- F for L pairs: [proved] (Lemma 0, D ≡ 0).
+- F for R/S pairs, covered edge inside h (the side away from h0's decomposition): [proved] from F on the smaller
+  pair (h, k0) (Lemma 9.6) and SG for h0.
+- F for R/S pairs, covered edge on a seam of h0's decomposition ending at x: [proved] from SE-ii at that seam end
+  (h is outside h0, shares no square with it), except when x is a piece centre. That exception is open; no failure
+  is observed there.
+- F's bound |D| <= 1 at uncovered edges: open (no inductive argument yet; [cert]).
+- SE-i, SE-ii for circle c': OPEN. This is the core. Both routes attack it: L24 by boundary strings / the diagonal
+  lemma, L21 by descent.
+- SG for circle c': OPEN ([cert], c <= 300).
+Uses: H(all c) gives (K3+) at junctions and at c4 = 0 centres (SE-i, case (a)/(c)), hence L21's K3 face. Together
+with W (needs (M), i.e. (S2)) and K2 (chain existence), it gives R3 and, through sec. 6, Lemma 10.3. W and K2 are not
+consequences of H(c) as stated.
+
+## 9. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
 - "The 0/1 value at an uncovered square is a function of the pair": false. In `pairs.py` the same relation type and
