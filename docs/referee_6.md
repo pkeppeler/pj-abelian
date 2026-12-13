@@ -1,7 +1,7 @@
 # Referee 6: L19 (Kaiser's open question): THEOREM.md (K1, K2) and rho1_continuum.md (R1)
 
 Scope: `lines/L19/THEOREM.md`, `lines/L19/rho1_continuum.md`, `kaiser_check.py`, `rho1_checks.py`, `gen_ids.sh` and
-their logs, on branch `claude/line-L19-kaiser` at 05afd19. C1(a)(a2) (the LPS maximality gap) is treated as an explicit
+their logs, on branch `claude/line-L19-kaiser` at 05afd19, plus the follow-up a5eb9fb (sec. 6 below). C1(a)(a2) (the LPS maximality gap) is treated as an explicit
 hypothesis and is out of scope. Classes as in `docs/referee_3a.md`: A = invalidates a claim, B = gap that is fixable
 or needs work, C = presentation.
 
@@ -30,7 +30,7 @@ C1(a) in full):
   no failure of any Kaiser statement. One more check, not in L19: on R1's P_0 rectangle the identity is all 3s, apart from
   one one-cell line defect (2m = 700). That fits Delta u_1 = 3 there.
 
-Findings: no A; two minor B (B1, B2: missing short arguments, both closable in a few lines); C1-C7 presentation and
+Findings: no A; two minor B (B1, B2: missing short arguments, both closable in a few lines); C1-C8 presentation and
 bookkeeping.
 
 | # | class | where | one line |
@@ -44,6 +44,7 @@ bookkeeping.
 | C5 | C | rho1_continuum 4.3 | Same as B2's second half: "Kaiser's Theorem 1.1 gives ... r_m >= cm" is his proof (eq. (3.4)), not his theorem. |
 | C6 | C | THEOREM.md 4 | s_1 := sup{t in [0, 1) : H(t,0) = 0} and "{t : H(t,0) = 0} = [0, s_1]" fails literally if s_1 = 1 (it is [0, 1)). Irrelevant here, since s_1 = kappa < 1 under R1, and K1 alone does not exclude it but does not need the closed form. |
 | C7 | C | rho1_continuum 1.4, 5 | The homothety argument is stated generically ("checked per row"), but the ledger only records "contains eps = 0". For alpha_P I confirmed the mechanism in the script (sec. 3.2 below). Recording, per certificate, that its eps = 0 data are linear in X0 (Y terms vanish) and that every test is a sign of a degree-1 quantity would make the row auditable. |
+| C8 | C | a5eb9fb, rho1_continuum 4.3; THEOREM.md 0.1 | The shift lemma is correct (sec. 6). But "I is on dGamma_3, modulo C2 only" understates the inputs: row 1a also uses Step A (Lean) and the half-strip identification T4 (L9 NOTES 2.7, written). The new "82 of 82" text lists 77 + 8 = 85 sizes (C1 persists). |
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -209,3 +210,26 @@ r_m/m approaches kappa from above slowly, consistent with r_m = kappa m + O(1) (
 * **Not proved:** any rate (L_m = 2 kappa m + o(m) only; the O(1) behaviour is numerical); odd sides (different object:
   no corner centre, the L17 data show the centre cell is not 2); the observation L_m = 2r_m - 2 (numerical only, 2m >= 8);
   anything about r_m for finite m. K2's value is unavailable if C1(a)(a2) fails. K1 survives that.
+
+## 6. The follow-up a5eb9fb
+
+**Shift lemma (rho1_continuum 4.3).** The convention (L9 NOTES 2.0, PROOF.md 2) is: A is in Gamma_3 iff some integer w
+has Lap w <= 3 and w >= x.Ax/2 - o(\|x\|^2). Take w0 = (x(x-1) - y(y-1))/2. It is integer-valued, and
+Lap w0 = 1 - 1 = 0, since Lap of x(x-1)/2 is 1. Also w0 = x.Dx/2 - (x - y)/2 with D = diag(1, -1), and the linear term
+is o(\|x\|^2). So w + w0 witnesses A + D, and w - w0 witnesses A - D. Hence **Gamma_3 + D = Gamma_3 exactly**, and a
+translation preserves the closure and the interior. Under LPS's exact convention (w >= q_A, no o-term), the
+translation may fail for Gamma itself because of the linear term. Closures and interiors still agree with the o-version
+by L9 NOTES 4.11 (a), so the conclusion is about the same sets. **Correct.**
+
+Consequence: I + D = diag(2, 0), which is not in int Gamma_3 by L9 NOTES 4.5 row 1a. Row 1a uses Step A (Lean) + T4 +
+T1, and a subsolution touched from above by b; there is no LPS input. I is in cl Gamma_3 by the witness
+x(x-1)/2 + y(y-1)/2. So I is on dGamma_3 without C1. **Correct**, with the input list of C8. The LPS cross-check is
+consistent: z(I) = (0, 0), z(diag(2,0)) = (2, 0), both with t = 2 = 2 + m(z) (tangency points). This removes C1(a)
+from the pillar row of P3 only. R1 still needs (a2) for the Ford pieces, wall pieces and fills, as the text says.
+
+**THEOREM.md, one-sided bounds.** H(t, 0) >= 0 always (Lemma 3.2 (a)), so sigma >= kappa iff H(t, 0) <= 0 for t < kappa.
+With u_1 <= u*_1 and u*_1 = q_0 on the pillar, 4(u_1(zeta_t) - u_1(c)) <= t^2/2 + 4(u*_1(c) - u_1(c)), so one needs
+u_1(c) >= u*_1(c). Checked: q_0(zeta_t) - q_0(c) = t^2/8. That bound is the (a2)/subsolution side, as stated. The
+upper-bound paragraph is a correct explanation of why (a1) alone does not suffice, but it is not a proof of
+non-implication, and it does not claim to be one. **Fine.** The "Unconditional corollary" paragraph restates K1
+correctly (modulo C2, plus B1/B2).
