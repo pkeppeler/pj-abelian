@@ -368,3 +368,59 @@ the hierarchy.
 JC at the centre needs only one witness per (x, y), so JC(centre) ⟸ (E-centre) by the proof of sec. 2.2, unchanged.
 [cert c <= 300: (E-centre) holds at all 104 centre pairs, with exactly one i working.] Which i works is not yet
 characterised [open].
+
+### 2.12 The split is always a same-sign Ford seam end; (E) becomes a Ford statement [cert c <= 300]; symbolic (R→L) [proved, generic]
+
+Scripts:
+- `jc_ford.py` (log `jc_ford_300.log`): type of A', seam-end sign, shape of the step;
+- `jc_rtype.py` (log `jc_rtype_300.log`): local R steps by quad type and parent roles;
+- `rl_sym.py` (log `rl_sym.log`): symbolic, importing L23's `annals_96sym.py` read-only.
+
+**1. The split piece is Ford, and x is a same-sign seam end** [cert]:
+
+| statement | junction witnesses | centre witnesses |
+|---|---|---|
+| A' (the piece where A's two squares at x split) is a **Ford** tile (a line among its parents) | 2304 / 2304 | 104 / 104 |
+| the two split children carry the **same** sign (a same-sign Ford seam end, in L24/L27's terms) | 2304 / 2304 | 104 / 104 |
+| A' = A itself | 832 | 104 |
+| child circle c = q^2 is a perfect square (a Ford circle p/q) | 2304 | 104 |
+| Q_i - P_i is parallel to e, points out of A, and has length q_i = sqrt(c(P_i)) | 2304 | 104 |
+
+So at every JC split:
+- x is a same-sign seam end of a Ford piece A' on ∂A. These are exactly L27's N0-Ford configurations (CH.md
+  7.2), where no L\* pair exists between the two halves of A'. It is also where the ghost value drops by one
+  (sec. 2.6; the FD split with ε = -1 of SG.md sec. 3).
+- The JC partner is the child square pushed straight across A''s side by its own side length.
+
+In the FD-ID normal form (L23 9.6, CH.md 7.2): A' = [0, q]^2 with x = (q1, 0), exit e = (0, -1), split children
+E1 = [0, q1]^2 (circle p1/q1) and E3 = [q1, q] × [0, q2] (circle p2/q2). Then
+- Q_1 = E1 - (0, q1);
+- Q_2 = E3 - (0, q2);
+
+each with the Ford lattice rule ((0, -q), (-p, 0), 0), which is a Lemma 0 step.
+
+**(E) restated (EF)** [cert c <= 300: 2304/2304, centre 104/104 for the working i]:
+
+> At a same-sign Ford seam end x ∈ ∂A of the split piece A', each split child, a Ford square E of side r, has its
+> translate E + r e (the square directly across A''s side, with the Ford rule's slope) as a piece of the C0
+> hierarchy, lying in B or C.
+
+At the centre this holds for exactly one of the two children (E-centre).
+
+**2. The local R steps are all at Ford parents** [cert]. All 736 local R cases of sec. 2.7 have a Ford parent
+circle C'. Total over local R, local S and non-local: 2304/2304 at Ford A'.
+
+**3. Symbolic (R→L) for generic C'** [proved, as identities in L23's {v21, v32} basis; `rl_sym.log`]. For a generic
+proper quadruple (C0; C1, C2, C3), with C3 a parent of C2 a parent of C1 (L23's normalisation):
+- T1^± of X and T1^∓ of X + (∓v_02, ∓a_02) are L-adjacent C1 pieces, by ±(v(C3,C1), a(C3,C1));
+- T1^± of X and T1^∓ of X + (±v_03, ±a_03) are L-adjacent, by ±(v(C2,C1), a(C2,C1));
+- T2^± of X and T2^∓ of X + (∓v_01, ∓a_01) are L-adjacent C2 pieces, by ±(v(C3,C2), a(C3,C2)).
+
+The rule: the R direction k ≠ j, and the child L step uses the third parent C_m. That agrees with the data's
+k ≠ j and with sec. 2.9's D1 + D2 = 0. Slot T3, and T2 with k = 3, would need parents of C3 (resp. C1 as a parent of
+C2), which are not in the configuration. No identity is claimed there.
+
+**Consequence.** The generic (R→L) identities are proved, but JC never uses them: A' is never generic. JC's
+descent ends at a same-sign Ford seam end every time. So the right target for (E) is the explicit Ford statement
+(EF), in FD-ID coordinates. Lemma 9.6 is not needed and must not be used there (it is false at Ford pieces). The
+remaining question is what the C0 hierarchy looks like just across A''s side at x, from B's and C's side.

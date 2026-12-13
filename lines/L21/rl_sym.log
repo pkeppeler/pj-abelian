@@ -1,0 +1,7 @@
+T1+ -> T1-, parent R step e=+1 v_02: ['L(P=C3,+1)'] | centroid matches L vector: ['v(C3,C1)+1']
+T1+ -> T1-, parent R step e=-1 v_03: ['L(P=C2,+1)'] | centroid matches L vector: ['v(C2,C1)+1']
+T1- -> T1+, parent R step e=-1 v_02: ['L(P=C3,-1)'] | centroid matches L vector: ['v(C3,C1)-1']
+T1- -> T1+, parent R step e=+1 v_03: ['L(P=C2,-1)'] | centroid matches L vector: ['v(C2,C1)-1']
+T2+ -> T2-, parent R step e=-1 v_01: ['L(P=C3,+1)'] | centroid matches L vector: ['v(C3,C2)+1']
+T2- -> T2+, parent R step e=+1 v_01: ['L(P=C3,-1)'] | centroid matches L vector: ['v(C3,C2)-1']
+known parents in the configuration: {0: [1, 2, 3], 1: [2, 3, 4], 2: [3], 3: []}
