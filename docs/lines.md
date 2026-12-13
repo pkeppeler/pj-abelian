@@ -62,13 +62,13 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | DONE (ae43e57): JC 2.54 F1-F9 closed, Cor. 2.54.1 PASS, 10 reruns identical, all mutants FAIL. Retired |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | DONE: Lemma 10.4 PASS; Thm 10.3 superseded; post-Diamond tile part PASS for all k >= 2 (fad36a2). Retired |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 final (c58c37a): (P-chain) PASS given cited inputs. Retired |
-| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | identity-free 600 PASS WITH FIX, timing recorded as unverifiable (cb20452); Lemma 8 PASS, repair termination proved (13.3); now: check of L29 relabel |
+| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | sec. 14 (d0a39ff): L29 relabel CLOSED; ae14dd5 vs 4800 prereg: only maxpairs 1e9 -> 1e10 may matter (inert iff max per-piece pairs <= 1e9). Standing by |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | obstacle construction PASSES T and W at 3001/4800 (c6ec5bd); 57/2 Hessian built; 11 |P| = 2 phase ambiguities at 3001; now: cap deviation check, (V) gate, internal-tangent family, 7801 |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | R23 fixes applied (4afb0a71): 600 identity-free = reproducibility, timing unverifiable, repair termination [proved]; now: 4800 generated-catalogue solve, then 4800 identity-free run per prereg bb9fa1f |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | R23 fixes CLOSED (4afb0a7); now: 4800 generated-catalogue solve, then 4800 identity-free run per prereg bb9fa1f, reporting max per-piece pairs vs the 1e9 cap |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law holds on touching records (58ee3cd); H_thin pre-registered on B_h, W >= 1000 |
 
