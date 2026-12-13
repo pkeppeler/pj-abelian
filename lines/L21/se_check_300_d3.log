@@ -1,0 +1,14 @@
+se_check.py: K = 300, depth <= 3, generic circles only
+  seam ends: A outside P, x a piece centre: dev = 1: 1968
+  seam ends: A outside P: dev = 0: 102272
+  seam ends: A strictly inside P, B and C overlap at x (edge square in both): dev = 0: 176
+  seam ends: A strictly inside P, B and C overlap at x (edge square in both): dev = 1: 176
+  seam ends: A strictly inside P: dev = 0: 896
+  seam ends: A strictly inside P: dev = 1: 9416
+  seam ends: a: A subtile of P, B and C overlap at x (edge square in both): dev = 0: 3488
+  seam ends: a: A subtile of P, B and C overlap at x (edge square in both): dev = 1: 3488
+  seam ends: a: A subtile of P: dev = 1: 14976
+  seam ends: b: A shares a square with P, B and C overlap at x (edge square in both): dev = 0: 368
+  seam ends: b: A shares a square with P, B and C overlap at x (edge square in both): dev = 1: 368
+  seam ends: b: A shares a square with P: dev = 1: 3904
+RESULT: PASS
