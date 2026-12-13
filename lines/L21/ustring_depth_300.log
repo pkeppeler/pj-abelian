@@ -1,0 +1,34 @@
+ustring_depth.py: K = 300
+  ('R1: generic state', 'x in arc ends', False, 'x in J_u (own direction)', False, "x in some J_u'", False) 528
+  ('U = string tile: depth below Y', 1, 'types of skipped levels', '') 480
+  ('U = string tile: depth below Y', 2, 'types of skipped levels', 'D') 16
+  ('U = string tile: depth below Y', 2, 'types of skipped levels', 'g') 32
+  ('base states', (('junction', 1152), ('centre', 104))) 1
+  ('centre', 'outcome', 'Ford split, same-sign labels') 104
+  ('centre', 'word', 'F') 104
+  ('closure: intermediate state in Omega(C)', True, 'type', 'D') 208
+  ('closure: intermediate state in Omega(C)', True, 'type', 'F') 736
+  ('closure: intermediate state in Omega(C)', True, 'type', 'g') 32
+  ('junction', 'outcome', 'Ford split, same-sign labels') 1152
+  ('junction', 'word', 'DDDDDF') 8
+  ('junction', 'word', 'DDDDF') 16
+  ('junction', 'word', 'DDDF') 16
+  ('junction', 'word', 'DDF') 32
+  ('junction', 'word', 'DF') 64
+  ('junction', 'word', 'F') 416
+  ('junction', 'word', 'FF') 104
+  ('junction', 'word', 'gDDF') 8
+  ('junction', 'word', 'gDF') 48
+  ('junction', 'word', 'gF') 408
+  ('junction', 'word', 'ggF') 32
+RESULT: PASS
+SAMPLE junction Y=(28, (49, 20)) x_Y=(-2, -1) squares=((-2, -2), (-2, -1)) k=4 | U: circle (4, (7, 4)), string index j=2 of n=3, translation (-2, -1), depth 1 below Y, label path Y.3-
+SAMPLE junction Y=(28, (49, 20)) x_Y=(2, 3) squares=((1, 2), (1, 3)) k=5 | U: circle (4, (7, 4)), string index j=2 of n=3, translation (0, 3), depth 1 below Y, label path Y.3+
+SAMPLE junction Y=(28, (49, 36)) x_Y=(-2, 1) squares=((-2, 0), (-2, 1)) k=2 | U: circle (4, (7, 4)), string index j=1 of n=3, translation (-2, 1), depth 1 below Y, label path Y.2-
+SAMPLE junction Y=(28, (49, 36)) x_Y=(2, -3) squares=((1, -4), (1, -3)) k=3 | U: circle (4, (7, 4)), string index j=1 of n=3, translation (0, -3), depth 1 below Y, label path Y.2+
+SAMPLE junction Y=(28, (7, 20)) x_Y=(-1, -2) squares=((-2, -2), (-1, -2)) k=2 | U: circle (4, (1, 4)), string index j=1 of n=3, translation (-1, -2), depth 1 below Y, label path Y.2-
+SAMPLE junction Y=(28, (7, 20)) x_Y=(3, 2) squares=((2, 1), (3, 1)) k=3 | U: circle (4, (1, 4)), string index j=1 of n=3, translation (3, 0), depth 1 below Y, label path Y.2+
+SAMPLE junction Y=(28, (7, 36)) x_Y=(-3, 2) squares=((-4, 1), (-3, 1)) k=5 | U: circle (4, (1, 4)), string index j=2 of n=3, translation (-3, 0), depth 1 below Y, label path Y.3+
+SAMPLE junction Y=(28, (7, 36)) x_Y=(1, -2) squares=((0, -2), (1, -2)) k=4 | U: circle (4, (1, 4)), string index j=2 of n=3, translation (1, -2), depth 1 below Y, label path Y.3-
+SAMPLE junction Y=(33, (49, 30)) x_Y=(4, 1) squares=((3, 0), (3, 1)) k=2 | U: circle (4, (7, 4)), string index j=1 of n=3, translation (2, 1), depth 1 below Y, label path Y.2-
+SAMPLE junction Y=(33, (49, 30)) x_Y=(-3, 2) squares=((-3, 1), (-3, 2)) k=3 | U: circle (4, (7, 4)), string index j=1 of n=3, translation (-3, 2), depth 1 below Y, label path Y.2+
