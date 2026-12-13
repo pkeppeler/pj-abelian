@@ -48,6 +48,9 @@ k(V) = least k >= 0 with T(k) >= V.
   on a box of relative side rho. So it yields corner pieces with O(L) margin only on relative scale L^(-1/3).
 * **Side result [proved reduction + cert]:** for odd W, c(W+1) <= c(W) + 1 follows from two local inequalities on v_W
   via an explicit fold barrier; both hold for all odd W <= 399 (sec. 5).
+* **Lemma 1b [proved]:** v is nonincreasing in y (moving plane through rows, using v <= g(x)).
+* **Sharpest target (sec. 1.3):** O(1) window iff O(L)-accurate barriers at one axis point; O(L log L) accuracy gives
+  O(log L). Neither is proved.
 * **Not done:** no explicit barrier with confined errors; no proof of (N1) or (N2'). No O(1) or O(log L) theorem yet.
 
 ## 1. Proved lemmas
@@ -63,6 +66,20 @@ More generally v(x, y) <= v(2a+1-x, y) for x <= a, 2a + 1 <= L.
   when v~ is the strict minimiser.
 * So w is admissible, v <= w, i.e. v <= v~. Take a = x.
 Hence the row maximum is on the centre column(s), and dxx v(xc, y) <= 0.
+
+**Lemma 1b (v is nonincreasing in y) [proved; moving plane as in Aleksanyan-Shahgholian Thms 4.5/4.6, suggested by
+the orchestrator].** v(x, y+1) <= v(x, y) for all x and all y >= 0 (row 0 = g).
+* First, v <= G with G(x, y) = g(x): G is admissible (Lap G = -2, G >= 0, data equal), so v <= G. This gives the case y = 0.
+* For a >= 1, reflect rows a+1..2a onto a..1: v~(x, y) = v(x, 2a+1-y) for a+1 <= y <= 2a, and v~ = v elsewhere. Put
+  w = min(v, v~).
+  - Rows a+1 < y <= 2a: the strict minimiser v~ has Lap v~ = Lap v(mirror) <= 1. For y = 2a the mirror of row 2a+1 is
+    row 0, and v~ uses g there; g >= v(., 2a+1) because v <= G, so the actual neighbour value is not larger.
+  - Row a+1: Lap v~(x, a+1) = Lap v(x, a) + v(x, a) - v(x, a+1), which is < 1 when v~ is the strict minimiser.
+  - Sides: the mirror of 0 is 0. Rows <= a and >= 2a+1: w = v.
+* So w is admissible, v <= w, and at y = a+1: v(x, a+1) <= v(x, a).
+* [cert] Checked on 413 certified dumps (W = 3..400 and 600..3200): 0 violations.
+* Diagonal reflections (x +- y = const) do not preserve the data on row 0 or the side columns, so they do not apply
+  directly. Not pursued.
 
 **Lemma 2 (restriction) [proved].** For any finite Omega in S, v restricted to Omega is the least integer function on Omega
 with Lap <= 1 and v >= 0 there and boundary values v on the outer boundary. (If w is smaller somewhere, min(v, w extended by v)
@@ -100,6 +117,17 @@ Let Q(y) = (hL - y)^2/2 and a = hL - y1 > 0 (e.g. y1 = floor(0.45 L), a ~ 0.23 L
   Proof: T(c+1-y1) >= v(xc, y1) >= Q - E; T(k) <= (k + 1/2)^2/2, so c + 3/2 - y1 >= sqrt(a^2 - 2E) >= a - 2E/a.
 * So **(N1) at one point with E = C0 L plus (N2') gives |c - hL| <= 2 + 2 C0 L/a ~ 2 + 8.7 C0** (y1 = 0.45 L).
   The upper half needs only an upper barrier.
+
+**Sharpest target [proved reduction].** By Theorem 6, |c - hL| <= C follows from integer barriers w_- <= v <= w_+
+with |w_+/- (xc, y1) - Q(y1)| <= C' L at ONE axis point. Requirements:
+* w_+ admissible;
+* w_- a lower barrier in the sense of Lemma C / 1.4;
+* y1 in the region where (N2') holds (measured: y1 >= 0.187 L; y1 = 0.45 L is safe).
+That is relative accuracy O(1/L), the same as L16's (N1); the measured residual of v itself is in [0.043, 0.288] L.
+**Weaker accuracy still gives a theorem:** with E = C' L log L at one point, Theorem 6 gives
+|c - hL| <= 2 + 2 C' L log L / (hL - y1) = O(log L), for L large enough that E <= (hL - y1)^2/2. Generally an error E(L)
+at one point gives a window O(1 + E/L). So **O(log L) on c is equivalent to O(L log L) barrier accuracy at one axis
+point** (plus (N2') for the lower side). Nothing of the kind is proved yet.
 
 ### 1.4 Barrier calculus
 **Upper barriers (min of pieces) [proved].** Let f_i be integer functions on domains D_i and w = min_i f_i. Suppose
@@ -154,7 +182,15 @@ Setup (`scale_map.py`, `hsk.c`, `residue_cost.py`):
 * v_+ = least v >= 0 with Lap v <= 1 - 1_{R_l}; v_- = least with Lap v <= 1 + 1_{R_l}. Both are computed exactly
   and certified by the burning test with per-cell caps (peeling lemma with cap kappa = 3 + delta: removable iff
   deg_A >= s + 4 - kappa). Lemma 3 gives v_- <= v <= v_+.
-* Exact class certificate: **every admissible w with Lap w <= 0 on R_l satisfies w >= v_+**, so its support has height
+* **Exclusion certificate for deficit fillers [proved statement + exact computation per W].** Class K_def(W, l): all
+  admissible w (upper barriers) with Lap w <= 0 on R_l(W). Every w in K_def satisfies w >= v_+ (v_+ is the least
+  element of K_def), so the c-bound obtainable from any w in K_def is at least c_+(W, l). The c_+(W, l) in the table
+  are burning-certified.
+  - So no barrier in K_def(W, 2) proves c <= hL + 16 at W = 200..800; at W = 800 none proves anything below c(800) + 25 = 570.
+  - Data dependency: R_l is read off the certified v_inf(W), with scale_map.py's detector (periods <= 12).
+  - The growth law c_+ - c ~ L^0.28 is measured, not proved. So the exclusion of K_def for the O(1) target is certified
+    per W, and only conjectural as a statement for all W.
+* (Same statement, older wording) **every admissible w with Lap w <= 0 on R_l satisfies w >= v_+**, so its support has height
   >= c_+. For the lower side, v_- is the least function when the constraint is relaxed on R_l. It bounds what a lower
   barrier can achieve if it is allowed one unit of slack there.
   (These sets are read off v itself, so they are diagnostics, not barriers usable in a proof.)
@@ -222,8 +258,9 @@ With f = v_W + x(W' - W) - xy (Lap f = Lap v_W on columns 1..W, row-0 data exact
 [proved]) and D = f - v_W':
 * At (W+1)/(W'+1) close to lambda = 0.519959 (the exact corner ratio), D vanishes identically on a top-left corner square
   of side s0 and is O(1)-O(10) on 40 x 40:
-  W = 100, W' = 194: s0 = 13, D in [-29, 31] on 40 x 40; W = 200, W' = 386: s0 = 9, D in [-7, 15];
-  W = 400, W' = 770: s0 = 22, D in [-2, 9] on 40 x 40 and [-69, 38] on 80 x 80.
+  W = 100, W' = 194: s0 = 13, D in [-29, 31] on 40 x 40; W = 150, W' = 288..290: s0 = 3 at each, D in [-39, 11] to
+  [-24, 29]; W = 200, W' = 386: s0 = 9, D in [-7, 15]; W = 400, W' = 770: s0 = 22, D in [-2, 9] on 40 x 40 and
+  [-69, 38] on 80 x 80. **s0 is not monotone in W (13, 3, 9, 22)** and is sometimes tiny (3 at W = 150).
 * Controls, same W: ratio 1/2 gives D in [0, 75..87] on 40 x 40, ratio 2/3 gives [-661..-618, 0]. So the agreement
   is specific to lambda: **the corner of v_W' is the corner of v_W plus the Lap-0 integer function x(W'-W) - xy, up to a
   small error, when W'+1 ~ (W+1)/lambda.** This is the discrete form of L9's R f = lam^2 f(x/lam) - xi eta.
