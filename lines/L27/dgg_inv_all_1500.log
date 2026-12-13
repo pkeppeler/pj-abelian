@@ -1,0 +1,58 @@
+OVL-CHAIN (1300, (1735, 1276)) T1-@0 T2-@0 T3+@0 ['T4 odd s', 'T5 OVERLAP-ADJ', 'T5 [terminal]']
+OVL-CHAIN (1300, (1735, 1324)) T1-@0 T2-@0 T3+@0 ['T4 odd s', 'T5 OVERLAP-ADJ', 'T5 [terminal]']
+OVL-CHAIN (1300, (865, 1324)) T1-@0 T2-@0 T3+@0 ['T4 odd s', 'T5 OVERLAP-ADJ', 'T5 [terminal]']
+OVL-CHAIN (1300, (865, 1276)) T1-@0 T2-@0 T3+@0 ['T4 odd s', 'T5 OVERLAP-ADJ', 'T5 [terminal]']
+   ('A is the centre of the instance', False) 564
+   ('A is the centre of the instance', True) 236
+   ('FACE PATH', ('T1+@0 T1-@0 T2+@0',)) 132
+   ('FACE PATH', ('T1+@0 T1-@0 T2-@0',)) 132
+   ('FACE PATH', ('T1+@0 T2+@0 T3-@0', 'T1+@0 T2+@(1,1) T3+@(0,1)')) 28
+   ('FACE PATH', ('T1+@0 T2+@0 T3-@0', 'T1+@0 T2+@(1,1) T3+@(0,1)', 'T1+@0 T2+@(1,1) T3+@(0,1)')) 16
+   ('FACE PATH', ('T1+@0 T2+@0 T3-@0', 'T1+@0 T2+@(1,1) T3+@(0,1)', 'T1+@0 T2+@(1,1) T3+@(0,1)', 'T1+@0 T2+@(1,1) T3+@(0,1)')) 4
+   ('FACE PATH', ('T1+@0 T2+@0 T3-@0',)) 148
+   ('FACE PATH', ('T1-@0 T2-@0 T3+@0', 'T1-@0 T2-@(-1,-1) T3-@(0,-1)')) 28
+   ('FACE PATH', ('T1-@0 T2-@0 T3+@0', 'T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'T1-@0 T2-@(-1,-1) T3-@(0,-1)')) 16
+   ('FACE PATH', ('T1-@0 T2-@0 T3+@0', 'T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'T1-@0 T2-@(-1,-1) T3-@(0,-1)', 'T1-@0 T2-@(-1,-1) T3-@(0,-1)')) 4
+   ('FACE PATH', ('T1-@0 T2-@0 T3+@0',)) 148
+   ('N1 exactly one member holds both A-squares', True) 800
+   ('N2 A_j+1 inside A_j', True) 800
+   ('N3 members own the four squares at x once each', True) 800
+   ('ROW PATH', ('T4 odd s [terminal]',)) 560
+   ('ROW PATH', ('T4 odd s', 'T5 OVERLAP-ADJ', 'T5 [terminal]')) 4
+   ('ROW PATH', ('T4 odd s', 'T5 [terminal]')) 56
+   ('ROW PATH', ('T4 odd s', 'T5', 'T5 [terminal]')) 28
+   ('ROW PATH', ('T4 odd s', 'T5', 'T5', 'T5 [terminal]')) 8
+   ('family', 'DDU') 88
+   ('family', 'DDg') 88
+   ('family', 'DUg') 384
+   ('family', 'Dgg') 96
+   ('no strict step; terminal role of A', 'centre X', 'T4', 's%2', 1, 'A-squares in', 'one piece') 236
+   ('no strict step; terminal role of A', 'parent placement (D, c=112)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 12
+   ('no strict step; terminal role of A', 'parent placement (D, c=12)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 104
+   ('no strict step; terminal role of A', 'parent placement (D, c=12)', 'T5', 's%2', 0, 'A-squares in', 'one piece') 64
+   ('no strict step; terminal role of A', 'parent placement (D, c=144)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 12
+   ('no strict step; terminal role of A', 'parent placement (D, c=180)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 4
+   ('no strict step; terminal role of A', 'parent placement (D, c=220)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 4
+   ('no strict step; terminal role of A', 'parent placement (D, c=24)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 72
+   ('no strict step; terminal role of A', 'parent placement (D, c=24)', 'T5', 's%2', 0, 'A-squares in', 'one piece') 24
+   ('no strict step; terminal role of A', 'parent placement (D, c=264)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 4
+   ('no strict step; terminal role of A', 'parent placement (D, c=312)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 4
+   ('no strict step; terminal role of A', 'parent placement (D, c=40)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 48
+   ('no strict step; terminal role of A', 'parent placement (D, c=40)', 'T5', 's%2', 0, 'A-squares in', 'one piece') 8
+   ('no strict step; terminal role of A', 'parent placement (D, c=60)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 32
+   ('no strict step; terminal role of A', 'parent placement (D, c=84)', 'T4', 's%2', 1, 'A-squares in', 'one piece') 28
+   ('row', 'T4 odd s [terminal]') 560
+   ('row', 'T4 odd s') 96
+   ('row', 'T5 OVERLAP-ADJ') 4
+   ('row', 'T5 [terminal]') 96
+   ('row', 'T5') 44
+   ('terminal', 'Diamond') 656
+   two-square Diamond T-member rows 656
+EX ((73, (97, 76)), 'T1+@0 T1-@0 T2+@0', 0, 'centre X', 'T4', 1, 'one piece')
+EX ((73, (97, 76)), 'T1+@0 T1-@0 T2-@0', 0, 'centre X', 'T4', 3, 'one piece')
+EX ((73, (97, 70)), 'T1+@0 T1-@0 T2+@0', 0, 'parent placement (D, c=12)', 'T4', 1, 'one piece')
+EX ((73, (97, 70)), 'T1+@0 T1-@0 T2-@0', 0, 'parent placement (D, c=12)', 'T4', 3, 'one piece')
+EX ((73, (49, 70)), 'T1+@0 T1-@0 T2+@0', 0, 'centre X', 'T4', 1, 'one piece')
+EX ((73, (49, 70)), 'T1+@0 T1-@0 T2-@0', 0, 'centre X', 'T4', 3, 'one piece')
+EX ((73, (49, 76)), 'T1+@0 T1-@0 T2+@0', 0, 'parent placement (D, c=12)', 'T4', 1, 'one piece')
+EX ((73, (49, 76)), 'T1+@0 T1-@0 T2-@0', 0, 'parent placement (D, c=12)', 'T4', 3, 'one piece')
