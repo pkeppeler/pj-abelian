@@ -12,7 +12,7 @@ What is built, per circle C0 with 1 < c0 <= K in one vertical period of the band
       Lemma 5.1(d) forces a21 = 1+z+i, a13 = -z-i, hence a32 = -1 (sum 0); we use these (BASEA check below).
       successor: v(C2,C0) = v21 - i v32, v(C0,C3) = v13 + i v32, a(C2,C0) = a21 + i a32, a(C0,C3) = a13 - i a32;
       child: v10 = v13 - i v21, a10 = a13 + i a21 (and rotations)  (Lemma 5.1(b)).
-  * Def. 9.2 (tile odometers): the base odometer of a unit circle (1, 1+2z) on {0,1,i,1+i} with value m at 1+i;
+  * Def. 9.3 (tile odometers): the base odometer of a unit circle (1, 1+2z) on {0,1,i,1+i} with value m at 1+i;
     the paper prints m = Im(z)/2. We use m = Im(z) (see the check BASE below: Im(z)/2 is not an integer for the
     unit circle (1,1+2i), and the correct value is forced by A_C).
     For a proper quadruple, h0 = union of the six subodometers h_i^+-, each an odometer translation of the
@@ -25,9 +25,9 @@ Checks (each exits nonzero on failure):
   L72   every subtile translation is integral (Lemma 7.2), the odometer translation vector a is in Z[i].
   BASE  the unit-circle base value is forced: the mixed difference h(1+i)-h(1)-h(i)+h(0) of an odometer for
         A_C with L_C = Z^2 equals (A_C)_12 = Im z.
-  E96   (Lemma 9.6 conclusion) the six subodometers have a common extension (pairwise compatible with consistent
+  E96   (Lemma 9.10 conclusion) the six subodometers have a common extension (pairwise compatible with consistent
         constants); the set of intersecting subtile pairs is recorded.
-  SLOPE slope(h0) computed from h0 equals the reference sigma (Def. 9.2 requires this; the paper never checks it).
+  SLOPE slope(h0) computed from h0 equals the reference sigma (Def. 9.3 requires this; the paper never checks it).
   Q4S4  where T_1^+ and T_1^- overlap: the restrictions of h_1^+ and h_1^- to the overlap differ by a constant.
   L101  (Lemma 10.1 / 9.5) the six translates h0(x - u) + alpha.x for (u, alpha) = +-(v_i0, a_i0) are each
         compatible with h0, pairwise compatible with each other (cocycle), and a_i0 = A_C v_i0 (Lemma 5.2).
@@ -139,7 +139,7 @@ def need(cond, *msg):
     if not cond: raise Fail(msg)
 
 def build(q, get, stats):
-    """Def. 9.2 for quadruple q. get(C) -> canonical Q of circle C (None for lines)."""
+    """Def. 9.3 for quadruple q. get(C) -> canonical Q of circle C (None for lines)."""
     v21, v32, v13 = q.v; a21, a32, a13 = q.a
     P1 = get(q.P[0])
     D0 = ga(P1.D, gs(v32, gi(v32)))                     # doubled cent(T0)
@@ -325,13 +325,13 @@ def main():
             # Ford: tangent to a line, i.e. a parent is a line; Diamond: two unit parents
             fd = any(p[0] == 0 for p in q.P) or sum(1 for p in q.P if p[0] == 1) >= 2
             global_check(q, stats, fd)
-            # classify intersecting pairs relative to the Lemma 9.6 list
+            # classify intersecting pairs relative to the Lemma 9.10 list
             bad = []
             for (A_, B_) in pairs:
                 (i, s), (j, t) = A_, B_
                 ok = (i != j and s != t) or (i == j == 1) or (1 in (i, j) and s == t)
                 if not ok: bad.append((A_, B_))
-            two_big = sorted(p[0] for p in q.P)[1] > 1      # Lemma 9.6 / T6 hypothesis c1 >= c2 > 1
+            two_big = sorted(p[0] for p in q.P)[1] > 1      # Lemma 9.10 / T6 hypothesis c1 >= c2 > 1
             if two_big:
                 need(not bad, "L96 unexpected intersecting subtile pair", q.C, bad)
             same = tuple(sorted({(min(i, j), max(i, j)) for ((i, s), (j, t)) in pairs if i != j and s == t}))

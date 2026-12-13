@@ -1,5 +1,5 @@
 """L23: machine check of Annals sec. 5 (Lemma 5.1), sec. 6 (hypotheses/side conditions of Lemma 6.1 as applied),
-sec. 7 (Lemma 7.3 T1-T6, Claims 7.5-7.8 and the L^+ path claim, Thm 7.4) on real tiles.
+sec. 7 (Lemma 7.3 T1-T6, Claims 7.5-7.7, 7.9 and the L^+ path claim, Thm 7.4) on real tiles.
 Uses annals_odo.py for the tree, the a/v vectors and the Def. 7.1 tiles (the tiles agree with lines/L20/gtiles.py,
 checked by annals_odo.py --compare-gtiles).
 
@@ -24,17 +24,17 @@ Checks per circle C0, 1 < c0 <= K:
        not all T's, is a touching triple (unless all three are unit squares).
   C76  Q4 (piece of T1+) = S4 (piece of T1-) as square sets, Q4 = the T1+ n T1- overlap; generic triple check in the
        double decomposition {T2+-, T3+-, Q's, S's} (triples not inside one T1+-).
-  C78  Claim 7.8: no square outside T1+ u T1- has a vertex in foot(Q4), unless |T3-| = |T2+| = 1 (we record the
+  C78  Claim 7.9: no square outside T1+ u T1- has a vertex in foot(Q4), unless |T3-| = |T2+| = 1 (we record the
        unit exceptions).
   LP   L^+ (edges of dQ4 with both incident squares in T1+) is the edge set of a path; L^+ u L^- = all edges of dQ4.
-  C77  the tilde tiling (T1+ \\ Q4, T1-, T2+-, T3+- and Lambda-translates): squares distinct mod Lambda, total c0;
+  C77  the tilde tiling (T1+ \\ Q4, T1-, T2+-, T3+- and their translates by L = i Lambda = span(v_0i)): squares distinct mod Lambda, total c0;
        every intersecting pair meets in a simple path with >= 2 vertices; no vertex in 4 tiles; average degree 6.
   T74  Thm 7.4: T0 + Lambda is a tiling, T0 meets exactly 6 translates, each in a simple path with >= 2 vertices.
   L61  footprint side conditions of Lemma 6.1: CHORD edges (both ends in foot(T), neither incident square in T) and
        PHANTOM squares (not in T, all four corners in foot(T)) for every tile and tilde tile.
   FIG  Weisfeiler-Lehman signature of the 18-tile intersection graph {T_i^+-, R_i^t} (vertex colour = T/R and the
        curvature rank of its circle) vs the graph of Annals Fig. f.righttile (tile4.tikz), if given with --fig.
-Usage: python3 annals_tiles73.py K [--fig path/to/tile4.tikz]
+Usage: python3 annals_tiles73.py K [--fig path/to/tile4.tikz] [--shard i n]  (checks circles with index = i mod n)
 """
 import sys, time
 from collections import Counter
@@ -209,9 +209,12 @@ def main():
             return units[C]
         return quads[C]
     st = Counter(); fails = []; sigs = Counter()
-    for q in sorted(quads.values(), key=lambda q: q.C[0]):
+    shard, nshard = (int(sys.argv[sys.argv.index("--shard") + 1]), int(sys.argv[sys.argv.index("--shard") + 2])) \
+        if "--shard" in sys.argv else (0, 1)
+    for qi, q in enumerate(sorted(quads.values(), key=lambda q: (q.C[0], q.C[1]))):
         try:
             AO.build(q, get, Counter())
+            if qi % nshard != shard: continue
             c0 = q.C[0]
             P1, P2, P3 = q.P; v21, v32, v13 = q.v; a21, a32, a13 = q.a
             vs, as_ = AO.vi0(q)
@@ -436,10 +439,12 @@ def main():
                         need(is_disc(T.sq), "C77 tilde tile not a disc", q.C)
                         ch, ph = chords_phantoms(T.sq); st["L61_chords_tilde"] += ch; st["L61_phantoms_tilde"] += ph
                     need(sum(len(T.sq) for T in tl) == c0, "C77 area", q.C)
+                    # the tilde collection of Claim 7.7 lives on L = span(v_01, v_02, v_03) = i Lambda (right-lattice
+                    # translates, as in Fig. f.righttile); Lemma 7.3 then transfers to Lambda by 90-degree symmetry (T2)
                     placed = []
                     for m_ in range(-2, 3):
                         for n_ in range(-2, 3):
-                            u = ga(gk(m_, vs[0]), gk(n_, vs[1]))
+                            u = ga(gk(m_, v0[0]), gk(n_, v0[1]))
                             for ti, T in enumerate(tl): placed.append(((m_, n_), ti, shiftT(T, u, "")))
                     cover = Counter()
                     for (_, _, T) in placed:

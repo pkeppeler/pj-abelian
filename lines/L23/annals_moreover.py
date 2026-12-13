@@ -1,4 +1,4 @@
-"""L23: the "Moreover" clause of Annals Lemma 9.5 (l.otile), which is the whole proof of the left-lattice case of
+"""L23: the "Moreover" clause of Annals Lemma 9.8 (l.otile), which is the whole proof of the left-lattice case of
 Lemma 10.2 and hence of the remark "Lap g = 1 on the web".
 
 Claim (Annals): if h0' = h0(x - v_i0) + a_i0.x (+ const) is left-lattice adjacent to h0 along v_i0 with c_i > 1, then
@@ -86,6 +86,35 @@ def main():
                         if "L" not in AW.relation(rec(a), rec(b), quads, V): continue
                         if best is None or a[0].C[0] < best[0][0].C[0]: best = (a, b)
                 st["points"] += 1
+                # STRING: the published argument (one sentence) needs every square at x to lie in a C_i-tile that is
+                # a proper ancestor of T0 or of T0' (a string tile), and a diagonal cross pair to be left-lattice adjacent.
+                Ci = q.P[i]
+                sqx = ((x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1))   # NE, NW, SW, SE
+                def sq_in(pl, s_):
+                    P, t = pl[0], pl[1]
+                    return (s_[0] - t[0], s_[1] - t[1]) in P.sq
+                ownA = [[a for a in A_ if a[0].C == Ci and sq_in(a, s_)] for s_ in sqx]
+                ownB = [[b for b in B_ if b[0].C == Ci and sq_in(b, s_)] for s_ in sqx]
+                if all(ownA[j] or ownB[j] for j in range(4)):
+                    st["STRING: all four squares in C_i-ancestors"] += 1
+                    okp = False
+                    for (j1, j2) in ((0, 2), (1, 3), (2, 0), (3, 1)):
+                        for a in ownA[j1]:
+                            for b in ownB[j2]:
+                                if "L" in AW.relation(rec(a), rec(b), quads, V): okp = True
+                    st["STRING: and a cross diagonal pair is L-adjacent" if okp else "STRING: but no L-adjacent cross diagonal pair"] += 1
+                else:
+                    st["STRING_gap: some square at x in no C_i-ancestor of T0 or T0'"] += 1
+                    st["STRING_gap" + ("_FordDiamond" if fd else "_general")] += 1
+                    okd = any("L" in AW.relation(rec(a), rec(b), quads, V)
+                              for (j1, j2) in ((0, 2), (1, 3), (2, 0), (3, 1)) for a in ownA[j1] for b in ownB[j2])
+                    st["STRING_gap: yet a C_i cross diagonal pair (L) covers Nbar(x)" if okd else
+                       "STRING_gap: no C_i cross diagonal pair covers Nbar(x)"] += 1
+                    if not fd and st["STRING_gap_general"] <= 3:
+                        print("STRING gap example:", q.C, "C_i =", Ci, "u =", u, "x =", x,
+                              "squares covered (NE,NW,SW,SE):", [bool(ownA[j] or ownB[j]) for j in range(4)])
+                if best is not None:
+                    st["found pair circle = C_i" if best[0][0].C == Ci else "found pair circle != C_i"] += 1
                 if best is None:
                     st["MORE_fail"] += 1
                     if len(fails) < 5: fails.append((q.C, u, x))

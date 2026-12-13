@@ -1,0 +1,4 @@
+figure: edges 39 corner contacts []
+   circles 3076
+   layout = figure 3076
+differing circles (C, parent curvatures, #edges, corner contacts):

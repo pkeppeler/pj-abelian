@@ -1,4 +1,4 @@
-"""L23: the adjacency claims in the proof of Annals Lemma 9.6 (l.hasodom), on real tiles.
+"""L23: the adjacency claims in the proof of Annals Lemma 9.10 (l.hasodom), on real tiles.
 
 Claims (Annals, with c1 >= c2 > 1): (a) subodometers h_i^+-, h_j^-+ (i != j) are subtile-lattice adjacent;
 (b) compatibility of (T_1^s, T_2^s) and (T_1^+, T_1^-) reduces, via the double decomposition, to the pairs
