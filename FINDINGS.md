@@ -4,6 +4,61 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:00Z (L24 6635abc..8f0f73e, L26 af578a5 + 933677f, L21 6d3d412 + 253a11f, L27 dd04697; R13 launched): Ford/Diamond table proved; planar string lemmas proved; analytic core is one unit-level statement
+
+- **Theorem FD-SG [proved for all q and k, given FD-ID]** (LAP.md sec. 8.5). At a two-subtile seam end of a Ford or
+  Diamond tile, ε = G_T(y) - G_S(y) is the same for both subtiles. Ford: ε = 1 at the two same-sign seam ends, 0 at
+  the two opposite-sign ones. Diamond: ε = 0 at the tips.
+  - The Ford proof uses closed forms of g on the four lines just outside [0,q]^2 (from Lemma 4.1) and Bezout
+    algebra. Orchestrator check: the four boundary values match for all 1,085 Farey p/q with q < 60.
+  - Certificates: fordse.py 300 (27,397 fractions), fdtable.py 400 (40 keys, no conflict, all present by c = 12).
+  - So the A-P flags in the earlier key were proxies for the seam-end position.
+- **SE does not reduce to SG alone (L24's own correction).** Down A's tower, dev(A) = dev(U_A) + #(same-sign Ford
+  crosses), and dev(U_A) ∈ {-1, 0, 1}. So SE-i also needs a unit-level base statement. |D| <= 1 is no longer
+  needed: SE-i gives (LB) at the junctions directly (Lap g(x) = 1 - dev(A)).
+- **L26, comparison route** (COMPARE.md): no full proof, but an exact identity and a precise obstruction.
+  - **Lemma F0 [proved, given W]:** Σ_{z ∈ N(x) \ T(P)} u_P(z) = 1 - Lap g(x) for every piece P. [cert] at
+    115,008 seam ends and all SG configurations.
+  - One-exit consequences [proved]:
+    - SE-i and SE-ii at every one-exit seam end off U + Λ (51,880 to c = 300);
+    - SG one-owner clause at one exit, at generic AND FD tiles (8,368 + 7,592).
+  - SG's open core: (a) the corner sign, which holds at generic and FD tiles alike, so genericity is not needed;
+    (b) the split clause ⟺ G_S(z_in) = G_S'(z_in) at one point [proved equivalence]. That fails at FD exactly as
+    (+1, -1), so genericity enters only through (b).
+  - **Obstruction:** a twin configuration (C0 = (28, 49+20i), x = (3,0), a depth-2 unit piece) has identical local
+    data to an SG corner but exit values (-1, +1) instead of (0, 0). So the sign cannot follow from local data
+    (integrality, zero set, Laplacians, recurrence).
+  - **Circularity warning:** at one-exit seam ends with x ∈ U + Λ (2,192 to c = 300), SE is equivalent to (LB) at x.
+    So the unit-level statement must be proved from piece data alone (unit Hessians and the affine data of the
+    recursion), never from Lap g at U + Λ. R13 is checking this.
+  - Also: u_S is not superharmonic (it fails at 42% of points), but the integer maximum principle holds (the
+    patterns 2 + P_C are recurrent for all 1,228 circles to 600; no finite level-set components).
+- **L21, decomposition route to SG** (SG.md):
+  - Independent SG certificate to c <= 300: 18,896 configurations, all dev 0.
+  - Clean negative across the web: 12,440 of the configurations are cousin pairs, where F is false.
+  - Tower lemma [proved, given SG for smaller generic circles]: dev is unchanged at every generic step. So
+    SG ⟺ SG-unit (a unit-quadratic statement) + FD table.
+  - The decomposition route cannot prove SG-unit: W gives only one linear relation at the bottom.
+- **Convergence:** L24's unit base statement, L21's SG-unit and L26's (a)/(b) look like one statement. L24 now writes
+  a single **Unit Lemma (UL)**: two explicit unit quadratics G_U(y) - G_V(y) at one point, plus a crossing count,
+  provable only from piece data. Routes:
+  - L24: telescoping the affine data from lca(U, V);
+  - L21: independent certificate, plus a locality test (is UL a function of bounded data below the lca?);
+  - L26: the corner sign by comparison.
+- **L27 done: (U), (F), (S81c) [proved]** (lines/L27/STRINGS.md).
+  - After an order-6 rotation, the admissible set is {0 <= cross(d, P - A) <= p - 1}: one point per column, and G
+    restricted to it is a bi-infinite path. Simple strings are therefore unique, (F) follows from the column
+    picture, and (S81c) follows from integer inequalities in the basis (d, M). No Pick argument is needed.
+  - The orchestrator checked the S81c proof line by line.
+  - Exact criterion [proved]: with det = 1, concatenation ⟺ M on the string ⟺ 0 < cross(M - A, e*) <
+    cross(B - A, e*). Forwarded to L23 as a possibly shorter route to (CROSS).
+  - Lean estimate: about 300 lines for a normal-form core, 600-1000 in full.
+  - So row 15 (existence) now rests only on L23's (CROSS) for i = 2, 3.
+- **R13 launched** (session_01Vp5YgUXriqV342Le7UxbHS): audit of FD-SG, the transports, F0 and its corollaries, the
+  tower lemma, and the (LB)-at-U chain, including circularity.
+- **Reruns from a clean copy, all identical:** fordse 300, fdtable 400, sestep 150, seunit 150, cmp_flux 300,
+  cmp_cousin 150, cmp_recur 300, cmp_sg 300, sg_check 300, strings_check 20.
+
 ## 2026-12-13 17:55Z (L23 328c450, L27 M1): Lemma 8.1 repair, both halves close to done
 
 - **L27 milestone 1 (on paper, not yet committed):** (U), (F) and (S81c) have a short proof.
