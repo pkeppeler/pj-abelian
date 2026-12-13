@@ -1,0 +1,20 @@
+# R24's four mutants (docs/referee_25.md sec. 4; sed expressions of analysis/referee_25/r25_mutants.sh) on pchain_check.py at commit-to-be, K = 600
+== base
+RESULT PASS
+== M1
+GATE every Ford split same-sign (and some witnessed) False
+GATE same-sign count equals the Ford-terminal count False
+GATE Diamond-centred terminals with A_n = c4 Ford: witnessed, all split same-sign (11.21(b)) False
+RESULT FAIL
+== M2
+GATE no even-s T4 / overlap-adjacent row (and rows witnessed) False
+RESULT FAIL
+== M3
+GATE Ford terminals witnessed (both T4 odd s and T5 even s) False
+GATE no even-s T4 / overlap-adjacent row (and rows witnessed) False
+RESULT FAIL
+== M4
+GATE every chain terminal False
+GATE Ford terminals witnessed (both T4 odd s and T5 even s) False
+GATE non-terminal T5 rows witnessed (step 2 exercised) False
+RESULT FAIL
