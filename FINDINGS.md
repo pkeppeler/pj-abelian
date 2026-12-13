@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:47Z (L21 044219f+d3a6a57; L30 183acf9; L25 f4addba): second sigma proof; rung carries no information; L25 closed
+
+**L21 (JC.md 2.38, mirror_sym.py): independent symbolic proof of sigma (R14 items 1-5).** The redirect crossed the work, so sigma now has two proofs (L21 and L23 553cedb).
+- Mirror engine in stored slots: parenthood C2 ∈ par(C3), C3 ∈ par(C1); flips differ from Annals only in v(2,3) = -i v32; all placements (T, R, Q/S via the inverse step) are stored-slot formulas, identical in both normalisations; middle quadruple Q2' = (C3; C2, C5, C6).
+- P1: 18/18 sigma-images of the R-triangles are T3/T4/T5 identities in (v21, v32). P2: S4+ = Q4- identity; 6/6 C2/C3 triples T4. Mutations (Annals flip + sigma, or mirror flips without sigma): P1 14/18, P2 0/6 (agrees with L23's control 4/18 failing).
+- VAL [cert]: 840 circles to 600 (both orders, with and without a unit parent), 24,768 offsets, 0 mismatches.
+- Items 4-5 via 6.1-EDGE's orientation-free conclusion (flagged to R16 to check for circularity). Unit in slot 1 needs nothing beyond 1-5.
+- My clean rerun of mirror_sym 600: IDENTICAL.
+
+**L30 (183acf9, WINDOW.md sec. 8, rung_check.py).**
+- [proved] The Y0-P0 zero saddle is equivalent to Y0's lower cell and P0's upper cell agreeing on two consecutive axis rows (x-part of Y0 has continuous max 1/8; y-difference has leading coefficient 1/2, so zero saddle <=> integer roots m, m+1). Given the centre-column pattern this holds automatically at rows (b, b+1). So the rung carries no information beyond the pattern plus L16's identity.
+- [cert] Window b ± 12: rung + identity with s0 free leaves 2072 / 3455 / 10387 (b', yd') at 600 / 1000 / 3001; with true (s0, yd) the triple (b, c, pd) is unique at all three; with s0 only, c unique at 600 and 3001, {681, 682} at 1000. So Y0's data are pinned by its top slope s0, i.e. by the Y0-Y1 chain. L31's residual ambiguity was s0 ambiguity.
+- L29's leak cells are residue-rim cells (23/28/29 gap cells for k = 1/2/3 at 3001, 50-65% adjacent to r = 0 barrier violations), but only about 60 of the 64,299 violations; the rim is mostly general residue.
+- Split: L31 does s0 exactly from Y1 data and recurses down the Y ladder; L30 tries |s0 - s0_continuum| <= C uniformly in W (an O(1) window for c(W) with L16's identity).
+- My clean rerun of rung_check at 600 on my own v600.bin matches WINDOW.md (2072 / 1 / 114, c = {409}).
+
+**L25 (f4addba): R15's fixes L25-1..7 applied; line closed.** Final open inputs: (DF-b) for K2 (⟺ (N1), which follows from (P)+(B)); L23 REPORT 10.15 for (M) at unit directions (R17 refereeing).
+
+**Reruns:** L31 ydpin and top_step reproduce RECURSION.md counts exactly (677 tested / 262 / 130; 890 / 861 / 346 / 569). In several widths where the true (b, yd) is lost, the surviving "no defect, b - 1" still gives the correct c, since c depends only on MY = T(b) - yd.
+
 ## 2026-12-13 20:45Z (L24 5e35b13+59f6f2a; L31 192927f+792ff31; R17 opened)
 
 **L24 LAP 13.6.**
