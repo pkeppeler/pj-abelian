@@ -1864,17 +1864,27 @@ Setting: (1) is done (11.8), so T is a tiling by tiles with I(T) closed disks, p
 **(2) For an E-pair, foot(T1) ∩ foot(T2) is a path.**
 - ∂I(T1) and ∂I(T2) are simple closed lattice curves. Since the interiors are disjoint, I(T1) ∩ I(T2) =
   ∂I(T1) ∩ ∂I(T2) =: X.
-- If X had >= 2 components, take two consecutive ones. The arc P1 ⊆ ∂T1 and the arc P2 ⊆ ∂T2 between them (same
-  endpoints) form a simple closed curve C, whose interior S misses I(T1) ∪ I(T2).
+- If X had >= 2 components, take two consecutive ones. *Consecutive* is well defined on both boundaries: for two
+  closed disks with disjoint interiors, the components of ∂T1 ∩ ∂T2 occur in opposite cyclic orders on ∂T1 and ∂T2.
+  This is the non-crossing property of disjoint disks; R14's FIX (referee_16 sec. 4), added in M35. The arc
+  P1 ⊆ ∂T1 and the arc P2 ⊆ ∂T2 between them (same endpoints) form a simple closed curve C, whose interior S misses
+  I(T1) ∪ I(T2).
   - By the Jordan curve theorem for lattice curves, S is a nonempty union of open squares.
-  - Choose the E-pair and the components with |S| maximal. This is possible because tiles have bounded size by
-    P.periodic, so |S| is bounded.
+  - Choose, **among all pairs of tiles whose intersection is disconnected** (not only E-pairs; R14's FIX), the pair
+    and the components with |S| maximal. This is possible because tiles have bounded size by P.periodic, so |S| is
+    bounded.
 - Let T_S be the tiles covering S (tiling). A tile T ∉ T_S ∪ {T1, T2} meets a tile of T_S only at points of C not
   covered by T1 or T2, i.e. only at the two common endpoints of P1, P2. At each endpoint at most one square lies
   outside C, T1 and T2.
 - By P.ints, a G-neighbour of a T_S tile shares >= 2 vertices with it. So the only possible neighbours outside
   T_S ∪ {T1, T2} are tiles containing both endpoints, and there is at most one such tile T3.
 - So {T1, T2, T3} separates T_S from the rest. Since G is 3-connected, T3 exists, and T3 ∩ T2 ⊇ both endpoints.
+- The pair {T2, T3} qualifies, because T2 ∩ T3 is disconnected. It contains both endpoints, but neither arc of ∂T2
+  between them lies in ∂T3:
+  - P2 borders S, whose squares are in T_S, not T3;
+  - the other arc carries the remaining T1-T2 contacts.
+  T3 is only known to *meet* T2 here; that it is an E-pair is conclusion (4), so maximality must range over all such
+  pairs.
 - The curve formed by P2 and an arc of ∂T3 encloses S ∪ I(T1) minus their boundaries, which is strictly larger than
   S. This contradicts maximality for the pair {T2, T3}. (This is Annals' argument with the Jordan facts made explicit.)
 - Hence X is connected: a single arc of both boundary curves, which is a path along common square edges (each edge of
@@ -1917,11 +1927,13 @@ T6 has two clauses. Let 6.1-EDGE be applied to the tilde tiling (Claim 7.7; hypo
   - P.threes' chosen path between them is (S3- ∩ Q2+) ∪ V(L+) ∪ (Q3+ ∩ S2-), with V(L+) ⊆ foot(Q4^-).
   - So the intersection is contained in that union, and the Q4^- part of T1^+ adds only foot(Q4^-).
 - **Inputs.**
-  - Proved here: Claims 7.5 and 7.6-restricted (P1/P2), 7.9 (5.4), L+ (5.5), P3/P4, and 6.1-EDGE.
+  - Proved here: Claims 7.5 and 7.6-restricted (P1/P2), L+ (5.5; independent of 7.9 per R14), P3/P4, and 6.1-EDGE.
+  - **Claim 7.9 is needed BEFORE 6.1 (P.ints, tilde paths). Per R14 (referee_16), 5.4's proof is out of order.
+    11.12 re-proves it from the induction hypothesis plus (R), which is [cert to 600] and still open as a proof.**
   - The induction hypothesis: T1-T5 (EDGE sense) for Q1 and Q2. At Ford/Diamond Q this is sec. 4: [cited; cert
     `annals_tiles73.py` to 1500].
 - **So Lemma 7.3 T6 is [proved]**, inside the joint induction, for every generic circle, modulo that same
-  Ford/Diamond base.
+  Ford/Diamond base **and (R) of 11.12** (M35; it was "modulo Claim 7.9's ordering" per referee_16).
 
 ### 11.11 M34: scope of 11.5-11.10. Mirror orientation [proved] and one unit parent [cert to 600]
 (`annals_mirror_sym.py`, log `annals_mirror_sym.log`; `annals_76sym.py 600 --mirror [--unit]`, logs
@@ -1985,6 +1997,83 @@ c <= 600 (210 + 210 + 210 + 210).
 [proved] inside the joint induction, modulo the Ford/Diamond base and the open re-check of 5.4/5.5 under the
 mirror genealogy (cert meanwhile). Mirror circles use the relabelled statement.
 
+### 11.12 M35: Claim 7.9 ordering (R14 referee_16, main finding) and the PASS-WITH-FIX items
+**The finding is correct.**
+- 6.1's hypotheses for the tilde tiling come from Claim 7.9 (Annals l.1666-1672): P.ints, and keeping the rho's and
+  paths in the tilde footprints at T~1^±.
+- My proof of 7.9 (5.4, step (iii)(b)) used T1 for C0 ("γ ⊂ int I(T0)"), and T1(C0) is a conclusion of 6.1 at the
+  same level. So 11.10's "7.9 (5.4) proved" was out of order.
+
+**Repair, route (i): 7.9 from the induction hypothesis plus one local statement (R) [the reduction is proved].**
+Notation: U = T1^+ ∪ T1^-; T4 = Q4^- = S4^+; T~1^+ = T1^+ \ T4 and T~1^- = T1^- \ T4; σ is the point reflection
+about p = cent(T4).
+
+> (R) Some square b+ ∈ T~1^+ and some square b- ∈ T~1^- share an edge e that has an endpoint on ∂T4.
+
+*Claim 7.9 (vertex form, hence edge form) follows from the induction hypothesis and (R).* Proof:
+1. Induction-hypothesis inputs, all for smaller circles:
+   - |T1^±| are closed discs (T1 for C1);
+   - T~1^± are tiles, i.e. dual-connected (T1 for Q1: "T0 \ T_i^± is a tile");
+   - |T4| is a closed disc containing p (T1 and T2 for C4, with Brouwer as in M33);
+   - σ maps T1^+ to T1^- and fixes T4 (T2 for C1, plus the Def. 7.1 offsets).
+2. The curve γ. Take a dual path β in T~1^- from b- to σ(b+). Then
+   α = b+ →(across e)→ b- →β→ σ(b+), and γ = α·σ(α) is a closed curve.
+   - γ runs through interiors of S-squares and midpoints of S-S edges, where S = T~1^+ ∪ T~1^-. So γ misses |T4|
+     (an S-S edge midpoint lies in no closed T4 square) and misses p.
+   - γ is σ-invariant, so its winding about p is odd. |T4| is connected and contains p, so the winding is odd about
+     the centre of every square of T4.
+3. γ splits as γ = B·A.
+   - B ⊂ |T1^-| runs from m(e) to m(σe): across e, then along β, ending at σ(b+) ∈ T~1^-.
+   - A = σ(B) ⊂ |T1^+| runs from m(σe) back to m(e).
+   - m(e) and m(σe) are joined inside |T1^+| ∩ |T1^-| by a path C: along e to its endpoint v ∈ ∂T4, through |T4| to
+     σ(v), then along σe. Here e ⊂ |b+| ∩ |b-|, and |T4| lies in both discs.
+4. Let x be any point outside |T1^+| ∪ |T1^-|. Each disc is simply connected and avoids x, so B ≃ C rel endpoints
+   in |T1^-| and A ≃ C^-1 rel endpoints in |T1^+|. Hence γ ≃ C·C^-1 in R² \ {x}, and the winding about x is 0.
+5. Conclusion. Let s ∉ U share a vertex, or an edge, with a square t ∈ T4.
+   - The segment from centre(t) to centre(s) runs through int t, int s, and possibly their common vertex or edge.
+     None of these is on γ: the common edge is a T4-to-outside edge, not an S-S edge.
+   - So the winding about centre(s) equals the winding about centre(t), which is odd. Step 4 says it is 0.
+     Contradiction.
+   - No T1(C0), no 6.1 at this level, and no step (ii) of 5.4 is used.
+
+**(R): status.**
+- (R) follows from either triple (Q2^+, S3^-, S4^+) or (Q3^+, S2^-, S4^+) being a touching triple:
+  - Q2^+ ⊂ T~1^+ and S3^- ⊂ T~1^-, since in a touching triple there is no common square with S4^+ = T4;
+  - the path Q2^+ ∩ S3^- ends at the triple point, which lies on ∂S4^+;
+  - so its last edge is an edge e as in (R) (EDGE).
+- [cert to 600] `annals_79.py 600`, log `annals_79_600.log`: both triples are touching triples, and (R) holds on all
+  732 circles with c4 > 0. That is 366 per orientation, at most one unit parent. There are 0 failures. The 108 with
+  no Q4 (c4 = 0) have an empty Claim 7.9.
+- [proved, exact, POLY degree 1] Both triples are T5 *patterns* in v(C2,C4), v(C4,C3), v(C3,C2), with offsets
+  (1+i)v/2 and (1+i)v'/2.
+  - But they match only with **mixed child/parent flips**: the centre is the child of one partner and the parent of
+    the other.
+  - So they are not yet exact T5 instances of a quadruple covered by the induction hypothesis.
+  - Making that tie depends on the tangency order of C2, C3, C4: exactly the six orders of Annals' Remark
+    r.topologyvscases. **Open.**
+- Route (ii), the finite identity check R14 suggested, was tried and **fails as an identity check**.
+  - The G(Q1)-neighbours of Q4^- at nonzero offset are only partially inside T1^-, with contacts of 2 to 16
+    vertices at c <= 300 and growing.
+  - So there is no bounded pattern, and no finiteness argument of the AFF kind is available for that form.
+  - The (R) route above replaces it: (R) is a single local statement at one triple point.
+
+**Effect on T6.** T6 is [proved] modulo (R), in place of "modulo Claim 7.9".
+- (R) is [cert to 600] and is one local touching statement.
+- Its proof needs the six-order tie above.
+- Ordering check of M33 (T1 for i = 1, and T2):
+  - both use 6.1's conclusions at level C0 (tilde disjointness; meeting pairs = E-pairs for RING), so they inherit
+    "modulo (R)";
+  - they introduce **no new ordering hazard**: they are drawn after 6.1, and before 6.1 they use only the parents' T2
+    and the Def. 7.1 offsets.
+
+**R14's PASS-WITH-FIX items, done.**
+- P3 (11.7): `annals_77graph.py` now checks the lift. (S) simplicial: no loops, 18 distinct edge orbits. (C)
+  connected: the copies of T1+ reached generate Z² (index 1). (O) orientable: a coherent orientation of the 12 face
+  orbits exists. With χ = 0, the lift is a simplicial triangulation of the plane, hence 3-connected. Log rerun; the
+  earlier lines are unchanged.
+- 6.1-EDGE (2) (11.9): the opposite-cyclic-order fact is stated, and the maximum now ranges over all pairs with
+  disconnected intersection, with the reason {T2, T3} qualifies.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -2042,10 +2131,11 @@ mirror genealogy (cert meanwhile). Mirror circles use the relabelled statement.
 | `lemma61k_harness.py NMAX K` (env CONV=EDGE/IND), `lemma61k_harness_7.log`, `lemma61k_harness_IND_6.log` | P5 harness with k <= 2 tiles per period, geometric E, combinatorial P.graph; 6.1-EDGE and 6.1* | 7: ~10 min |
 | `annals_pa1_c1.py K`, `annals_pa1_c1_600.log` | (PA_1) at c_i = 1: interior string tiles are unit pieces of C_i, for G1 / G1' / per circle | 1500: slow |
 | `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
-| `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus; P4: rho source for every face orbit (machine-readable) | seconds |
+| `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus (M35: lift simplicial, connected, orientable); P4: rho source for every face orbit (machine-readable) | seconds |
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
+| `annals_79.py K`, `annals_79_600.log` | M35: Claim 7.9 repair inputs: (Q2+,S3-,S4+), (Q3+,S2-,S4+) touching; (R) | 600: 1 min |
 | `annals_succ.py K [--unit]`, `annals_succ_600.log`, `annals_succ_unit_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |

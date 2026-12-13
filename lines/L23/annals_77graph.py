@@ -29,6 +29,52 @@ for (i, j, k) in ROT:
     place["R%d0" % i] = ("T%d+" % i, v0(k)); place["R%d1" % i] = ("T%d+" % i, neg(v0(j)))
     place["R%d2" % i] = ("T%d-" % i, neg(v0(k))); place["R%d3" % i] = ("T%d-" % i, v0(j))
 
+def lift_checks(faces, edges):
+    """M35 (R14's P3 FIX): the quotient checks above do not by themselves make the L-periodic lift a planar
+    triangulation. Added: (S) simplicial: no loop edge (a, a, 0) and the 18 edge orbits are distinct, so no multi-edges;
+    (C) connected lift: from (T1+, 0), the reachable copies of T1+ have offsets generating Z^2;
+    (O) orientable: a coherent orientation of the 12 face orbits exists (each oriented edge used once).
+    chi = 0 plus (C), (O) and the Z^2 deck group: the lift is the universal cover of a torus, i.e. a triangulated
+    plane; with (S) it is simplicial, hence 3-connected."""
+    out = []
+    E_orb = {min(((a, (0, 0)), (b, d)), ((b, (0, 0)), (a, neg(d)))) for (a, b, d) in edges}
+    loops = [e for e in edges if e[0] == e[1] and e[2] == (0, 0)]
+    print("P3 lift (S): loops %d, edge orbits %d" % (len(loops), len(E_orb)))
+    if loops: out.append(("loop", loops[:2]))
+    # (C)
+    seen = {("T1+", (0, 0))}; st = [("T1+", (0, 0))]
+    while st:
+        a, la = st.pop()
+        for (x, b, d) in edges:
+            if x == a:
+                w = (b, add(la, d))
+                if w not in seen and max(abs(w[1][0]), abs(w[1][1])) <= 6: seen.add(w); st.append(w)
+    offs = [l for (a, l) in seen if a == "T1+"]
+    import math
+    g = 0
+    for (p, r) in offs:
+        for (p2, r2) in offs: g = math.gcd(g, p * r2 - r * p2)
+    print("P3 lift (C): copies of T1+ reached at offsets generating a sublattice of index %d" % g)
+    if g != 1: out.append(("lift not connected / index", g))
+    # (O): orient each face orbit; oriented edge (a -> b, offset) must appear at most once over all orbits
+    F = [list(f) for f in sorted(faces)]
+    def oedges(f, sgn):
+        f = f if sgn > 0 else f[::-1]
+        res = []
+        for k in range(3):
+            (a, la), (b, lb) = f[k], f[(k + 1) % 3]
+            res.append((a, b, add(lb, neg(la))))
+        return res
+    found = False
+    for signs in itertools.product((1, -1), repeat=len(F) - 1):
+        cnt = Counter()
+        for f, sg in zip(F, (1,) + signs):
+            for e in oedges(f, sg): cnt[e] += 1
+        if all(v == 1 for v in cnt.values()) and len(cnt) == 2 * len(E_orb): found = True; break
+    print("P3 lift (O): coherent orientation of the %d face orbits: %s" % (len(F), found))
+    if not found: out.append(("not orientable",))
+    return out
+
 def main():
     names, E, _ = A7.fig_from_txt(A7.FIG_TXT)
     edges = set()
@@ -68,6 +114,7 @@ def main():
     print("P3: V = %d tile orbits, E = %d edge orbits, F = %d face orbits, V - E + F = %d" % (len(V), len(E_orb), nF, euler))
     print("    vertex degrees:", {a: len(nbrs[a]) for a in V})
     if euler != 0: bad.append(("Euler", euler))
+    bad += lift_checks(faces, edges)
     # P4: rho sources
     # map figure triangles (P1 scope) to face orbits
     tris = [t for t in itertools.combinations(sorted(names), 3) if all(frozenset(p) in {frozenset(e) for e in E} for p in itertools.combinations(t, 2))]
