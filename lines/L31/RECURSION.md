@@ -473,6 +473,19 @@ piece).
     - The empty intersections are P-side misses: the c-cell of P1 is thin and not extracted (classify_failures.py).
     - So only about 25 widths stay genuinely ambiguous: two c values on both sides, e.g. W = 109 with {74, 75}.
     - W = 1000: Y side {681, 682}, P side {681, 683}; intersection {681}.
+  - **s0 down the Y ladder** [proved from R1 + R2 wherever the contacts join tangent cells; checked on the table].
+    - Y-chain formula: b_k - b_{k+1} = (a_k + a_{k+1} + 1)/2, with a_0 = -xc (or -xc + 1 at the odd-W crease) and
+      b_0 = s0 - 1.
+    - Hence s0 = b_K + sum_{k=0}^{K-1} (a_k + a_{k+1} + 1)/2 + 1.
+    - So s0 is a fixed function of the Y ladder's wall-contact abscissae a_1..a_K plus the deepest transverse slope b_K.
+      It is the mirror of the P-side formula for c (sec. 2.3).
+    - Table (W >= 60): the formula reproduces the true s0 in 871/1298 widths along the longest tangent zero-saddle
+      chain. That chain reaches depth K = 1..6 below Y0 (224, 469, 304, 207, 78, 16 widths). The failures are widths
+      where some contact runs through defect (non-tangent) cells.
+    - At what depth only corner data is needed: never, on this evidence. Each level contributes its own free
+      contact abscissa a_k, which is the per-level free integer of sec. 2.4. Corner data fixes only the deepest terms.
+      The a_k for small k (the top levels, where the integers are O(L)) carry the information. Their pin is the
+      cusp/rung/wall selection of sec. 2.7 (farpin, blinddomain), which needs U* on a triangle.
   - Verdict: Y1 data plus the S(0) rung nearly closes the top step but not always. A residual binary-ish choice (defect
     present or not) remains, and it needs one more datum, e.g. a contact of the below-cell with P0's defect line or a
     side-cell contact.
