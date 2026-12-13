@@ -79,10 +79,81 @@ zero extension is v_inf and c(W) = last nonzero row of v_D.
 orchestrator): all c equal, v equal cell for cell at W = 120. Against L1's verified identities at 300, 360, 420, 500, 600,
 720, 840, 1000, 1200, 2400 (the last from a scaled guess with 81-1358 descents, so the peeling path is exercised): all equal.
 
-## 3. Structure (in progress)
+## 3. Structure
 
-### 3.1 Shape of v_inf at the bottom of the cap [measured, all W <= 1256 so far]
-* Row c is identically 1 (all W >= 2), and row c - 1 is nonzero everywhere. So the support of v_inf is the full
-  rectangle {1..W} x {1..c}, and row c+1 of e is all 3s.
-* On the centre column, v(xc, c + 1 - k) = k(k+1)/2 for many rows: the bottom piece is v = T(c + 1 - y), i.e.
-  U = B + T(c+1-y) has Hessian (dxx, dyy) = (2, 1): it is P0. Its vertex sits at y = c + 3/2.
+### 3.1 Shape of v_inf at the bottom of the cap [measured: every certified W in 3..W_max, no exception]
+* Row c is identically 1 and row c - 1 is nonzero in every column. So supp v_inf is the full rectangle {1..W} x {1..c},
+  and row c+1 of e is all 3s (Lean `e_values` only says "in {2,3} with a 3").
+* On the centre column xc = floor(W/2) + 1, v(xc, c + 1 - k) = k(k+1)/2 = T(k) over long stretches: the bottom piece is
+  v = T(c + 1 - y), i.e. U = B + T(c+1-y) with (dxx, dyy) = (2, 1). This is P0, with its vertex at y = c + 3/2.
+
+### 3.2 Exact centre-column reduction [proved identity + measured pattern]
+Write n_j = dyy v(xc, j) (= dyy U, since B depends on x only). Since v(xc, c+1) = v(xc, c+2) = 0 and v(xc, c) = 1,
+summation by parts gives, **for every column x with v(x,c) = 1** (so every column, by 3.1):
+
+    g(x) = v(x, 0) = sum_{j=1}^{c+1} j * n_j(x),    n_{c+1} = 1,        and   sum_{j=1}^{c} n_j(x) = -1 - s0(x),
+
+with s0(x) = v(x,1) - g(x) the top slope. Pattern on the centre column [measured, all W]: n_j in {0, 1, 2}, with
+* a top block of 2s (Y0; dxx U = 1 for even W, 0 for odd W, where the centre column is a crease), rows 1..b, holding
+  at most one row with n = 1 ("Y defect");
+* then 1s (P0) down to row c, holding at most one row with n = 0 ("P defect": one-row defect line crossing the axis).
+Let R = g(xc) - MY with MY = sum of the rows j with n_j = 2. Then T(c+1) = R + d with d = the P-defect row
+(d = 0 if none), 0 <= d <= c. Hence the **exact rule** (given the pattern):
+
+    c = (least n with T(n) >= R) - 1,     i.e.   T(c) < R <= T(c+1),   c = ceil( sqrt(2R + 1/4) - 1/2 ) - 1.
+
+So c is a deterministic, monotone function of ONE integer, the Y0 moment MY on the centre column. Verified on all W
+(`seam_check.py`). Continuum: R ~ L^2/4 - (beta L)^2/2 gives c ~ L sqrt(1/2 - beta^2) = hL, L1's h_from_beta.
+
+**Decomposition of delta** [measured]: delta(W) = c - hL = -X(W) + rho(W), where X = (MY - beta^2 L^2/2)/(hL) is the
+Y0-moment excess in cap rows, and rho is the rounding of the rule above. rho lies in [-1.50, -0.50] for every W (width exactly
+1, as it must), and X has a spread of about 0.5 at fixed parity (even W: X in [-0.44, 0.07]; odd W: [-0.62, -0.12]).
+That is why the residual window of c is about 1.3 cells wide and no floor(hL + const) can fit.
+
+**What MY depends on.** The two centre-column equations fix (b, c) from (g(xc), s0) only when the Y block has no
+defect. A contiguous-block model (no Y defect, at most one P defect) predicts c from (v0, s0) exactly in 86% of W,
+and is off by +1 otherwise. With both defects present, the free information is the pair of rows where two defect lines
+cross the centre column (b - beta L itself ranges over about 2.3 rows). Those lines come from the 2D seam (sub-piece
+boundaries of Y0 and P0). I found no 1D or few-number shortcut for them; see sec. 4.
+
+## 4. Theory: what is proved, and what a bound |c - hL| <= C needs
+
+### 4.1 Proved
+* [Lean] H_switch = 2c + 3; c < (W+1)/sqrt2 + 1 (`cap_lt_sqrt2`), i.e. c - hL < 0.0258 L + 1. Only linear.
+* [proved, sec. 2] c is nondecreasing in W (Lemma M).
+* [proved] the centre-column moment identities of 3.2. Pure summation by parts, using only v(x,c+1) = v(x,c+2) = 0 and
+  v(x,c) = 1, so they hold on every column where row c is 1. That row c is all 1s is [measured], not proved.
+* [conditional, PROOF.md] c/W -> h. No rate.
+
+### 4.2 Reduction lemma for the fallback bound [proved]
+Let L = W+1, y* = floor(0.45 L), k = c + 1 - y*, Delta = hL - (c+1). On the axis the continuum odometer is
+Q(y) = (hL - y)^2/2 for beta L <= y <= hL (the continuum P0 piece). Assume
+* (N2) structure: on the centre column, rows y* .. c carry n_j in {0, 1} with at most K zeros (P0 with K defect rows);
+* (N1) rate: |v(xc, y*) - Q(y*)| <= E.
+(N2) gives v(xc, y*) = T(k) - D with 0 <= D <= K k. So k/2 - k Delta - Delta^2/2 - D lies in [-E, E], which gives
+
+    -(2K - 1) - 2E/k  <=  Delta  <=  1/2 + E/k        (using |Delta| <= k for the lower side).
+
+With k ~ (h - 0.45) L = 0.23 L and **E = C0 L**: |c - hL| <= 2K + 9 C0 + 2. **So an O(1) window for the switch row
+follows from first-order pointwise convergence at ONE axis point, plus O(1) defects on the lower axis.**
+Measured: K <= 1 for every W computed (sec. 3.2), and |v(xc,y*) - Q(y*)| / L is O(1) (see sec. 5).
+
+### 4.3 Why I could not prove (N1), and what would
+* (N1) is a rate O(1/L) in relative sup norm (v ~ L^2, error O(L)). For this problem (Apollonian/fractal limit) no
+  convergence rate of any order is known; PROOF.md has convergence only (C1, viscosity/Gamma). Known sandpile rate
+  results are for other settings and are polynomially weaker. A rate L^(-alpha) only gives |c - hL| = O(L^(1-alpha)) via
+  the lemma, or O(L^(1-alpha/2)) without (N2).
+* Barrier route (an explicit discrete super- and subsolution within O(L) of L^2 u*). Sampling L^2 u* and rounding gives
+  Lap errors of order 1 on a positive fraction of cells, because a piece's linear part is irrational in lattice units.
+  Fixing that mass with a superharmonic correction costs O(L^2), i.e. O(L) in c. The errors must be confined to an O(L)-cell
+  set (creases and defect lines) to cost only O(L log L) at the axis, giving |c - hL| = O(log L). That needs integer
+  "lattice pieces" whose linear parts are matched across seams by defect lines. That is exactly the discrete structure the
+  true solution has (one-row defect lines, sub-piece linear parts off by one unit), and it must be produced down to the
+  fractal residue. This is L14/L15/L18's programme (seeded solver, patch structure, piece-by-piece generator).
+  A proof of the window would be a by-product of such a generator, with an estimate of its residue.
+* (N2) looks more tractable: P0 is one large periodic piece, and the defect lines crossing the lower axis come from
+  its two contacts. But it is useless without (N1).
+* Conclusion: **no proved O(1) bound.** The best proved statements are c(W) nondecreasing, c < L/sqrt2 + 1, and c/W -> h
+  (conditional). The reduction lemma says exactly what is missing: an O(L) pointwise error at one axis point.
+
+<!-- data sections appended below -->
