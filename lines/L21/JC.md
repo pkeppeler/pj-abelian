@@ -667,3 +667,85 @@ Script `jc_cornerrec.py` (log `jc_cornerrec_300.log`). Starting at Y = B (the le
 neighbour direction at x is the **line**, which has no tiles. So x is not a convex corner of Y, and the rule has
 nothing to step to. The centre needs the Ford layout (L23 10.14 / CH.md 7.2 Fact 1) at that step instead of the
 string rule.
+
+### 2.19 Proof sketch of (SO)(⇐) for generic X, with status per step
+
+Setting: X a generic piece, x a junction of X (or its centre when c4(X) = 0), A the subtile of X owning two squares
+s1, s2 at x, y = x + e the exit. Claim (SO)(⇐): A's tower at x first separates s1, s2 at a same-sign Ford seam end
+(E2/E4) of a Ford piece A', and the S-partner subtiles of A' owning s1 + e and s2 + e are actual pieces.
+
+**Step 1 [proved; nesting of pieces + Def. 7.1].** Every piece Y on A's tower at x owns s1 or s2, contains x in its
+footprint, and does not contain y (y ∉ T(A)). As long as Y owns both, x is a boundary vertex of Y where Y owns
+exactly two squares. The first split happens at the first Y whose decomposition seam ends at x on ∂Y.
+
+**Step 2 [cert; open as a proof]. The first split is at an FD piece, never at a generic one.**
+- Data: 2304/2304 at T0's junctions (c <= 300), and all generic X to depth 2 (c <= 150, sec. 2.17).
+- **The obvious reason is false.** "Generic tiles split only at triple points of their world" fails:
+  `gs_check.py 300` (log `gs_check_300.log`) finds 576 seam ends of generic tiles at two-tile points.
+  - For comparison, Ford tiles split **only** at two-tile points (752: the four ends E1..E4, each with one outside
+    tile), and Diamond tiles only at triple points (40).
+  - So the type of x in Y's world does not separate generic from Ford splits. The reason must use where x sits
+    relative to A's position inside X.
+- **An explanation that is not admissible as a proof.** Write dev(Y) = G_Y(y) - g(y).
+  - The tower lemma (SG.md sec. 3) keeps dev constant at generic steps. That is [proved given SG for smaller
+    generic circles and the FD one-owner clause, R13-5].
+  - L24's FD cross table changes dev only at same-sign Ford splits, by -1 [cert / FD-SG].
+  - dev(A) = 1 [cert] and dev(P_i) = 0 [⟸ JC] would then force exactly one same-sign Ford split.
+  - But dev(A) = 1 at x is (LB)-type content for C0, on R13 sec. 5.2's forbidden list, and dev(P_i) = 0 is what JC
+    is used to prove. So this is circular. It explains the data and proves nothing.
+
+**Step 3 [cert; open]. The FD split is Ford and same-sign (E2/E4), never Diamond and never E1/E3.**
+- Data: 2304/2304 Ford; same-sign by slot labels and by L23's label-free relation test (sec. 2.15).
+- Diamond tiles split only at triple points of their world (above). If one could show that x is a two-tile point
+  in the world of the first FD piece on A's tower, Diamond would be excluded [open]. E1 vs E2 needs an orientation
+  argument [open].
+
+**Step 4 [open; this is (EF)].** The two S-partner subtiles across A''s side are actual pieces of the C0 hierarchy
+(under B and C). B's side of this is L27's string recursion (sec. 2.18, [cert] at all junctions).
+
+**Step 5 [proved, given L23 REPORT 9.6 for the line in slot 3; the slot-3 check is with L24].** Each S-partner
+subtile is one Lemma 0 step from the split child owning the edge-adjacent square. These are the figure identities
+(R11, T1-), (R20, T2-), (R13, T1+), (R22, T2+), sec. 2.16. Then JC follows by sec. 2.2.
+
+**Induction on depth?** Steps 1 and 5 are uniform in X. Steps 2-4 are where an induction would act. Since generic
+pieces on A's tower never split at x (step 2), the descent passes through generic Y with x a two-square boundary
+vertex of Y. There SG(Y) (a smaller generic circle, admissible) applies in its split-free one-owner form only. SG
+gives values at y; it does not give the location of the split or the existence of partners. So I see no way for SG
+alone to carry steps 2-4. They need a positional statement about where A's two-square vertex x sits in the Ford
+pieces of A's tower, of the same kind as L26's (CJ) and L27's string positions.
+**Status: (SO)(⇐) is reduced to steps 2-4, all [cert], none proved.**
+
+### 2.20 Step 3, Diamond exclusion: reduced to two [cert] facts
+
+Script `jc_firstfd.py` (log `jc_firstfd_300.log`).
+
+| tower from A down to the split piece A' (g generic, D Diamond, F Ford) | junction witnesses |
+|---|---|
+| F (A' = A) | 832 |
+| gF | 736 |
+| FF | 208 |
+| ggF | 128 |
+| DF | 128 |
+| gDF | 96 |
+| DDF | 64 |
+| gDDF, DDDF, DDDDF | 32 each |
+| DDDDDF | 16 |
+| centre: F | 104 |
+
+[cert] For **every** piece Y on the tower from A down to A', x is a **two-tile** point of Y's own world: exactly one
+lattice translate of Y owns the other squares at x (2304/2304 junction, 104/104 centre).
+
+- Diamond pieces do occur above the split (in 400 junction witnesses), always as one-owner steps, never splitting.
+- Ford pieces can too (FF: the first Ford piece does not split, the second does).
+
+**Diamond exclusion** [proved given the two cert facts]:
+- (W2) x is a two-tile point of the world of every tower piece above the split [cert, above];
+- (DS) a Diamond tile's decomposition seam meets its boundary only at triple points of its world [cert,
+  `gs_check.py 300`: 40/40 Diamond seam ends are triple points].
+
+(DS) should be provable from the explicit Diamond layout (FD-ID), like L23's Ford seam lemma [open]. Given both, no
+Diamond piece on A's tower can split at x.
+
+**Generic exclusion stays open.** Generic tiles do have seam ends at two-tile points (576, sec. 2.19), so (W2) does
+not exclude a generic split. Why the generic pieces on A's tower (the g's above) never have their seam end at x is the
+remaining positional question of step 2.
