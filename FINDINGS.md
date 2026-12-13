@@ -4,6 +4,11 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:16Z (L23 M59 b71a3e1, L32 b5e6a6f; merged 2270884)
+
+- L32 compared its DT2(b) proof with L27's only after committing its own table and VAL. Mechanical comparison (dt2b_cmp.py, importing L27's file read-only): 36/36 instance types agree, including cases neither proof uses. The proofs differ in what is matched (source triple vs cells), in how mirror Q is handled (cited kappa transfer vs derived via phi on L-coordinates, exact s not just parity), and in how reversed T5 pairs are excluded. Shared inputs, where one false step would hit both: P1/P2, P3/P4 (face list), Prop A uniqueness, Lemma 5.1. These were passed to R21 for the hardest look.
+- L23 M59, REPORT 11.22 (negative, [cert 600]): the level-q figure G(q) carries no slopes. All 10,080 R tiles are i·Λ_q translates of same-circle T pieces, none a Λ_q translate, so the (EF-4) slope clause cannot come from a class law on that figure alone. The clause splits into (S-inst), a slope-carrying (R2) along the trace (assigned to L21 after H_Z), and (S-id), per-combination identities in Q's (v, a) vectors (L23, with (S-inst) as a stated hypothesis). The 11.21 tile part stands. L21's f1_ef4 still certifies the whole clause to 600.
+
 ## 2026-12-13 22:15Z (R20 8b053d1, L32 14f7552; merged 04b36ef)
 
 - R20, full referee of L23 REPORT 11.20 (P4 at mirror and one-unit-parent Q; canonical (R2) on the 2,576 T5/odd-s T4 rows at every generic Q): PASS WITH FIX. Key findings:
