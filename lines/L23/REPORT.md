@@ -585,6 +585,34 @@ odometer whose subodometers are the E_i (resp. the parent and unit pieces)". Ann
 is in the proof of Lemma 10.2, not in Lemma 9.8's Moreover clause, which assumes c_i > 1. My `annals_moreover.py` skips
 c_i <= 1 directions (4,660 to 1500, "skip_ci<=1"). The c_i = 1 situation is checked only through the WEB certificate.
 
+### 9.7 Diamond base: Lemma 4.5, Lemma 4.6's boundary clause, and diamond sec. 4 = Def. 9.3 (M6c)
+- **Lemma 4.6 boundary clause (Lap g_k = 1 on T_k \ T_k').** `annals_diamond_sym.py 60`, log `annals_diamond_sym_60.log`.
+  - Each boundary vertex gets a signature: the boundary equation s, signs, parities of x1 and k, and for each
+    neighbour whether it is in T_k or which of the six generators/inverses brings it back, with that point's sign and
+    parity.
+  - On a signature, Lap - 1 is a polynomial in (u, w), x1 = 2u + e, k = 2w + f, once the zero-sign constraints are
+    imposed. All 64 signatures give the zero polynomial, so Lap = 1 at every point of every verified signature, for
+    every k.
+  - Mutation test: changing one generator constant by 1 makes 18 signatures fail.
+- **Lemma 4.5 consistency.** Numerically for k <= 60. Symbolically on the 26 overlap signatures (generator, signs,
+  parities); on families where x1 is an affine function of k, that function is fitted from the samples and imposed.
+- **Completeness of the signatures: [cert].** No new boundary signature appears after k = 5, and no new overlap
+  signature after k = 4, up to k = 60. A signature is decided by finitely many linear inequalities in (x1, x2, k), so
+  stabilisation is expected, but I have not proved it.
+- **Diamond sec. 4 = Def. 9.3 [proved]** (`annals_diamondid_sym.py`), symbolically in k from Prop. 5.5's vectors (its
+  a-vectors sum to 0 and equal A_k v, checked):
+  - the two C_{k-1} pieces are T_3^-+;
+  - the (1, 1+2i) unit squares are T_1^-+;
+  - the (1, 1) unit squares are T_2^+-;
+  - all centroid and slope conditions hold identically.
+
+  The slopes are [proved] in the docstring:
+  - slope(g_k on T_k) = (k/2)(1 - i), from the x1 -> -x1 symmetry and floor((t+1)^2/4) - floor((t-1)^2/4) = t;
+  - each unit square's gradient has a closed form.
+
+  Together with the piece structure of sec. 9.6 and the unit mixed differences, this makes g_k a Def. 9.3 tile
+  odometer. It is proved by induction on k, from the base c = 4, which is the Ford tile with q = 2.
+
 ### 9.5 Row 15 after M6
 Existence (Lemma 9.10 / 9.8 / 9.7 / 9.6 / 8.1) is now [proved] except:
 - (a) Lemma 8.1's concatenation step (sec. 9.4);
@@ -630,6 +658,8 @@ to "proved up to (a)-(c)".
 | `annals_tiles73_1500.log` | log | |
 | `annals_fd.py QMAX KMAX [K]`, `annals_fd_1500.log` | sec. 4 Ford/Diamond odometers run literally; vs sec. 9-10; symmetry reduction at pattern level | 38 26 1500: 1 min |
 | `annals_fordid_sym.py`, `annals_fordid_sym.log` | Ford sec. 4 odometer is a Def. 9.3 tile odometer: symbolic proof (needs sympy); Prop. 5.4 erratum | seconds |
+| `annals_diamond_sym.py K`, `annals_diamond_sym_60.log` | Lemma 4.5 consistency, Lemma 4.6 boundary clause per signature (sympy) | 60: seconds |
+| `annals_diamondid_sym.py`, log | diamond sec. 4 = Def. 9.3, symbolic | seconds |
 | `annals_96sym.py tile4.tikz`, `annals_96sym.log` | Lemma 9.6's hand check, symbolic (all c) | seconds |
 | `annals_strings_sym.py`, `annals_strings_sym.log` | Lemma 8.1 offsets (sign typo), Lemma 9.7 decomposition for i = 1, 2, 3, symbolic | seconds |
 | `annals_t1x.py K`, `annals_t1x_1500.log` | T0 \ (T_1^+- \ Q) is a disc (overlapping-index T1, used by L21 R2_upper) | 1500: 1 min |
