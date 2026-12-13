@@ -880,7 +880,8 @@ sec. 8.7: some piece P strictly below A on A's tower at x (x, x - e ∈ T(P), y 
 containing x and y, i.e. G_P = G_Q (same circle, identical global extension; e.g. via Lemma 0).
 `junit_tc.py 300` (log `junit_tc_300.log`): all 1,152 junction (x, y) and all 52 centre (x, y). c <= 600:
 `junit_tc_600.log`: all 3,360 junction (x, y) and all 108 centre (x, y), 0 failures (dev(U) = 0, N = 1, dev(A) = 1 at
-all 13,440 junction and 432 centre configurations; split identity at all 13,872). (JC) is purely about tiles and adjacency (no odometer values), like K2.
+all 13,440 junction and 432 centre configurations; split identity at all 13,872). `junit_1500.log` (dev(U) = 0, N = 1, dev(A) = 1): all 49,216 junction and 1,072 centre configurations to c = 1500,
+split identity at all 50,288. (JC) is purely about tiles and adjacency (no odometer values), like K2.
 
 **Theorem [proved, from (A1) = SG at generic tiles, FD-SG, (JC)].** At every junction and c4 = 0 centre,
 dev(A) ∈ {0, 1}; hence (LB) holds there.
@@ -999,8 +1000,8 @@ share x).
   - cent(E') - cent(P) = ±q_i i = ±v(line, C_i), and slope(E') - slope(P) = A_{C_i}(cent(E') - cent(P)) = ±p_i.
   - Mutants: the opposite-inside pairing fails 4/4; the printed a30 = -p i is inconsistent; the wrong flip fails 4/4.
 - `lecheck.py 150` (log `lecheck_150.log`): all 58,464 configurations of L26's count. P and E' have the same circle,
-  and lam = ±v(line, C) with matching slope: ONE step along F's own line parent, never more. c <= 300:
-  `lecheck_300.log`.
+  and lam = ±v(line, C) with matching slope: ONE step along F's own line parent, never more. c <= 300
+  (`lecheck_300.log`): 1,275,456 configurations, all one line step (990,864 with c(F) = 4).
 
 **Consequence.** CJ-Lap (L26 DF.md sec. 5) holds given FD-SG, Lemma 0, (LE), and (SS) below. (SS) is needed because at
 an opposite-sign end ε = 0 and Lap g = 1.
