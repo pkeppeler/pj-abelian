@@ -30,15 +30,15 @@ Labels:
    - Def. 7.1 (T_0 = the union of the six T_i^±);
    - the Lemma 10.3 recursion for Lap g_C on the tile interior.
 
-   For **all 498 circles of B with 1 < c <= 300 in one vertical period** (190 Ford, 308 non-Ford), all of the
-   following hold (`crosscheck.py 300`):
+   For **all 1228 circles of B with 1 < c <= 600 in one vertical period** (358 Ford, 870 non-Ford), all of the
+   following hold (`crosscheck.py 600`):
    - the tile is a 90°-symmetric disc of area c, and T_C + Λ_C is a tiling (`build_all`, all 4024 circles to
      c = 1500);
    - Λ_C = L_C;
    - the Laplacian pattern equals, up to translation, the Laplacian of the independent integer odometer of
      `lines/L13/odometer_cert_general.py`.
 
-   This covers all 154 L13 gasket circles with c <= 300.
+   This covers all 435 L13 gasket circles with c <= 600.
 2. **Referee 5's chain induction, run literally on general tiles, passes** [cert]: `chain.py 1500`, all 4024 circles
    with c <= 1500, 945,852 clusters, chains up to 36 copies.
 3. **The Ford proof of Step A does not transfer** [cert, counterexample]. Referee 5's argument (arms burn from anchored
@@ -84,7 +84,7 @@ about how copies of Annals tiles sit in a chain, the same kind of statement Anna
   - Some translate equals Lap of the stabilised odometer g (L13's least-action construction, copied in `certodo.py`):
     g = ⌈q_A + b·x⌉ + ψ with ψ periodic, Lap g <= 1 and the exact cocycle.
   - So for these circles the Lemma 10.3 pattern **is** the Laplacian of an integer superharmonic representative of
-    A_C [cert]. This independently confirms Annals secs. 7-10 (existence part) for c <= 300.
+    A_C [cert]. This independently confirms Annals secs. 7-10 (existence part) for c <= 600.
 
 ## 2. Lemma A and Theorem R (the general chain induction) [proved]
 
@@ -150,7 +150,7 @@ groups whose circle has c > 1. If G1-G5 hold for every cluster in this recursion
 2. **Reduction to one tile.** Let X be infinite and connected, X ≠ Z^2, with Lap(g + 1_X) <= 1, and Y = Z^2 \ X
    (L13's reduction lemma; C1a_hessians sec. 3).
    - The union of the boundaries of the tiling T_C + Λ is connected, and Lap g = 1 on it (Lemma 10.2; [cert]
-     for c <= 300).
+     for c <= 600).
    - X meets it: otherwise X would lie in one finite tile interior.
    - If Y met it too, two adjacent points of the web would lie in Y and X. The one in Y would have
      Lap(g + 1_X) >= 1 + 1.
@@ -305,7 +305,7 @@ adding the chain's translates.
 |---|---|---|
 | `gtiles.py` | Descartes forest, tiles, Lemma 10.3 pattern, structural checks | 1500: about 1 min |
 | `certodo.py` | the L13 least-action odometer (copied functions; importing the original truncates its log) | - |
-| `crosscheck.py K` → `crosscheck.log` | sec. 1 cross-check | 300: 81 s |
+| `crosscheck.py K` → `crosscheck.log` | sec. 1 cross-check | 300: 81 s; 600: about 1 h |
 | `chain.py K --log` → `chain.log` | referee 5's chain induction, literal | 1500: 1 min 51 s |
 | `stepA.py K --log` → `stepA.log` | G1-G5 for every cluster, Step B classification, direct burning control | 1500: 4 min 14 s |
 | `failed_candidates.py K` → `failed_candidates.log` | F1-F3 and their smallest counterexamples | 100: seconds |
