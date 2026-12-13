@@ -207,8 +207,8 @@ denominator 3). Our repairs prove:
   Lemma 4.2 of [LPS-Ann] [proved here, given cited X; refereed];
 - (A2) for every other circle, given cited [LPS-Ann] inputs that include the lower half of the Lemma 10.3 pattern
   [proved here, given cited X; refereed];
-- (A1) and the lower half of Lemma 10.3 for every circle, given (N1) (which, with the recently proved (DF-a), gives
-  the Ford gap (DF)), (EF) in its generic direction, (W2), the cited tiling lemma [LPS-Ann, Lemma 7.3], which is
+- (A1) and the lower half of Lemma 10.3 for every circle, given the junction statement JC (on the current route, via
+  (EF) in its generic direction and (W2)), (N1) (which, with the recently proved (DF-a), gives the Ford gap (DF)), the cited tiling lemma [LPS-Ann, Lemma 7.3], which is
   being re-proved, and recent proofs of (U'), (SS), (LE), (DS), (DF-a) and (M) that are still under referee audit; (PA_1) is
   needed only if the second proof of (U') fails audit (rows 27-31).
 
@@ -261,7 +261,7 @@ re-proving; **[open]**; **[measured]** numerical only. "Ref." names the Claude r
 | 28 | (M) chain form at every web point; K2 (covering chains at $k=2$ points) | (M) [proved here, given cited Annals statements], no open input (L25); K2 [proved here, given cited Annals statements] except the SPLIT steps at Ford pieces, which are exactly (DF) (row 29); reruns: 459,792 web points and 135,032 K2 points to $c\le1500$ | `lines/L25/CHAINS.md` |
 | 29 | (DF) the Ford gap of DIAG | (DF) = (DF-a) + (DF-b). (DF-a) [proved here, given the cited completeness of the corner-pattern list (Ford case of T6 / L23 10.13)] (L26 ea84765/94f93e9, `lines/L26/DFA.md`): at $c>4$ every corner-only Ford S-pattern is one of 8 noREL patterns, which are exactly the (DF-b) configurations, so (DF-a) is vacuous there; $c=4$ is a finite exhaustive check; not yet refereed. (DF-b): (CC') $\Leftrightarrow$ (N1), proved (DF-N) given its inputs; **(N1) [open]**, [computer-certified: $c\le1500$], proof in progress (L24). (CJ), an alternative route to (CC'), is not load-bearing (L26 8112b35) | `lines/L25/CHAINS.md`, `lines/L26/DF.md`, `lines/L26/DFA.md` |
 | 30 | (SS) every Ford corner configuration is same-sign; (LE); (DS) Diamond seams meet the boundary only at triple points | [proved here] by L24 (symbolic, sympy + z3; $c=4$ by finite certificate; ef74c88, 784201a/48405db, 0a5086d); clean reruns identical; **under referee audit (R15)**; earlier [computer-certified: 58,464/58,464 (SS), 40/40 (DS)] | `lines/L24`, `lines/L26/DF.md` status block |
-| 31 | (EF) in the X-generic direction; (W2); Diamond DIAG steps; Lemma 6.1 (EDGE form) on real tiles; slope step of L23 10.11 | (EF) [open]: reduced to (F1-base) [computer-certified: 496/496], proof in progress (L21). (W2) (used for JC's Diamond exclusion) [open], [computer-certified: 2304/2304, 104/104, $c\le300$]; the natural induction is false, a route via arc ends is being tried (L27). Diamond DIAG steps [proved here] via L23 REPORT 10.12 (L25 eed45f9). Lemma 6.1 EDGE on real tiles [computer-certified: $c\le1500$]. The $1-i$ slope step in L23 10.11 [computer-certified] only (R14 sec. 14) | `lines/L21/JC.md`, `lines/L27`, ISSUES F6 |
+| 31 | JC (the junction statement), with L21's route to it: (EF) in the X-generic direction including its step-4 partners, and (W2); Diamond DIAG steps; Lemma 6.1 (EDGE form) on real tiles; slope step of L23 10.11 | **JC [open]**: load-bearing for Lemma 10.3 directly ((LB) at junctions and centres, LAP 8.8) and for (DF) through DF-N step 4. On L21's route: (EF) [open], reduced to (F1-base) [computer-certified: 496/496]; (W2) [open], [computer-certified: 2304/2304, 104/104, $c\le300$], the natural induction is false, a route via arc ends is being tried (L27). (EF), (F1-base) and (W2) are inputs only to JC. Diamond DIAG steps [proved here] via L23 REPORT 10.12 (L25 eed45f9). Lemma 6.1 EDGE on real tiles [computer-certified: $c\le1500$]. The $1-i$ slope step in L23 10.11 [computer-certified] only (R14 sec. 14) | `lines/L21/JC.md`, `lines/L27`, ISSUES H8 |
 | 32 | LPS-Ann Lemma 7.3 (T6) | [cited]; proof checked line by line, correct with fixable gaps; scope misses Ford circles with a unit parent, now [proved here] for those; full re-proof [open, in progress] | `lines/L23/REPORT.md` 11 |
 | 33 | LPS-Ann Lemma 6.1 (used in 7.3) | false as literally stated (Appendix A.7); EDGE version [open, proof in progress] | `lines/L23/REPORT.md` 11.6 |
 | 34 | (A1) and the Lemma 10.3 statement for every circle of curvature $\le1500$ | [computer-certified: three implementations, L20 `gtiles.py`, referee 8/10 torus toppling, L23 literal construction] | `lines/L9/PROOF.md` header |
@@ -717,8 +717,8 @@ to $O(1)$-cell defects (line L6).
 
 ## 6. Open problems
 
-1. **Finish the repair of [LPS-Ann, Lemma 10.3].** Prove (N1) (row 29), prove (EF) in its generic
-   direction and (W2) (row 31), and finish the referee audits of the new proofs of (U'), (SS), (LE), (DS), (DF-a)
+1. **Finish the repair of [LPS-Ann, Lemma 10.3].** Prove JC (row 31; on the current route this means
+   (EF) in its generic direction with its step-4 partners, and (W2)) and (N1) (row 29), and finish the referee audits of the new proofs of (U'), (SS), (LE), (DS), (DF-a)
    and (M) (rows 27-30); (PA_1) only if the second proof of (U') fails.
 2. **Re-prove [LPS-Ann, Lemma 7.3]** without citing it, including a proof of the EDGE form of Lemma 6.1
    (Appendix A.7).
@@ -792,8 +792,8 @@ $c=28$, $w=49+20i$, $x=(0,0)$; $c=52$, $w=97+28i$, $x=(0,4)$; $c=33$, $w=49+36i$
 
 *Repair.* An induction over circles with chain statements (`lines/L24/LAP.md`, `lines/L25/CHAINS.md`,
 `lines/L26/DF.md`, `lines/L21/JC.md`, `lines/L27/CH.md`). Referee 12: no FAIL; referee 13: PASS WITH FIXES and no
-analytic statement open; referee 14: several components PASS. **Open:** (N1), (EF) in its generic direction and (W2)
-(status table rows 29, 31); (M) is proved with no open input; the new proofs of (U'), (SS), (LE), (DS), (DF-a) and
+analytic statement open; referee 14: several components PASS. **Open:** the junction statement JC (on the current route via (EF)
+and (W2)) and (N1) (status table rows 29, 31), besides the cited T6; (M) is proved with no open input; the new proofs of (U'), (SS), (LE), (DS), (DF-a) and
 (M) await referee audit. The statement of Lemma 10.3 itself is certified for every circle with
 $c\le1500$ by three independent implementations.
 
