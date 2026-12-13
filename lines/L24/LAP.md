@@ -1641,6 +1641,40 @@ the side wall's contribution.
   or using the contact laws to skip whole pieces, could be smaller. So "Θ(W^2) cells and Θ(#pieces)" is an upper
   description of THIS certificate. It is not a lower bound on every certificate.
 
+**13.12 Wall touching (T_k) for all levels: the two proof routes, and the certified statement.**
+- **Route (1), Y-side plus mirror.** The top-wall pieces Y_k satisfy the same tangency law, with U_XX = 1 and leading
+  coefficient 1/2 on the row Y = 0. Theorem 13.1's argument applies verbatim with the roles of X and Y exchanged, so
+  top-wall touching ⟺ min over X of F(X, 0) = 0.
+
+  But top-wall touching has exactly the same status as side-wall touching: equivalent to the envelope law, and [cert],
+  not proved. The mirror relation P_k ↔ Y_k (L31: A1 = b1, B1 = a1 + 1 on mirror levels) transfers touching from one
+  side to the other. It does not create touching. So route (1) moves the problem to the other wall without solving it.
+- **Route (2), "raise" versus "lower".** U* is the LEAST admissible function. Raising U* on a set never contradicts
+  minimality: a larger admissible function is allowed. So only "lower" can give a contradiction, and lowering a record
+  (13.8), a contact pair or chain (13.10), or the saturation closure (13.11) is always blocked first away from the
+  wall.
+
+  Data on the owned wall-adjacent cells (W = 4800): the triples (Lap F(1,Y), e(1,Y), F(0,Y)) take only the values
+  (0,0,0), (2,2,0), (3,3,0), (2,0,1), (3,0,1), (3,2,1). Every record contains a row with F(0, Y) = 0. In the
+  (3,3,0) rows, that is the deficit identity Lap F = e at a web cell (Lap g = 1).
+
+  So route (2) gives no contradiction. A proof would need to show that some owned wall-adjacent cell is a web cell of
+  the pattern with e = 3 there. That is a statement about where the identity's value-3 cells on the boundary column
+  fall relative to the Ford web. Open.
+- **Route (3), the certified statement [cert, `tcheck.py`, log `tcheck.log`].** On L29's true-patch records:
+
+| W | side wall: records owning column-1 cells, all touching | top wall: records owning row-1 cells, all touching | ladder levels present |
+|---|---|---|---|
+| 3001 | 41 / 41 | 24 / 24 | side 0, 1, 3, 4; top 0, 1, 2, 3, 5 |
+| 4800 | 91 / 91 | 39 / 39 | side 0-5; top 0-5 |
+
+  No miss at either width or on either wall. W = 600 and 1000 are covered on the ladder by L31's tables (R1:
+  1446/1477 widths for P0's tangent cell; the exceptions are where P0 carries the defect line, sec. 2.3 (C')).
+- **What remains, precisely.** (T_k) for all k and all W. Equivalently (Thm 13.1): each wall record's integer
+  wall-column minimum is 0. Equivalently (deficit identity): some owned wall-adjacent cell has Lap F = e there. The
+  base (T_0) is L31's R1 for P_0's tangent cell (an identity, given the tangent cell). The step is not implied by the
+  contact laws (13.9, corrected) and is not reachable by single-piece or joint lowering (13.8, 13.10).
+
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
   line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are

@@ -216,3 +216,9 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
   - (2) e <= 3 and U <= 0;
   - (3) L29 Lemma 7 / Dhar: all 8,640,000 quarter cells burn, so U is the LEAST admissible function, U = U*.
   PASS.
+- Stale run entries removed from .gitignore: thick_1500 (tests THICK chains at k = 2 to c = 1500), thickweb_1500
+  (web chains, M in chain form, to 1500) and pairs_d2_1500 (pair lemma F at depth 2 to 1500) were killed by container
+  restarts (memory) and are not feasible here. Their empty/killed logs were deleted. The committed certificates stay at
+  thick 600, thickweb 400, pairs depth 2 to 600.
+- LAP 13.12: wall touching on both walls, cert 3001/4800 (tcheck.py); routes (1) Y-side mirror and (2) raise/lower
+  analysed, neither proves it.
