@@ -2,10 +2,13 @@
 ydeep.py plus the Ford terminal record: for every junction face of every generic C0 (Annals and mirror order, at
 most one unit parent), follow the canonical chain tracking A's tower. At a Ford terminal, record whether A_n's two
 squares lie in two pieces (a split) and whether the two pieces' sign labels agree (same-sign seam end), by instance
-kind and parity of s.  Also the Y_D exits of ydeep.py.  Usage: python3 pchain_check.py K"""
+kind and parity of s.  Also the Y_D exits of ydeep.py.  Gates: every chain terminal; Ford terminals witnessed in both row kinds, all split, all same-sign; Y_D exits E1 and
+E2 witnessed, every E2 a pole, Y_D always reached; no even-s T4 / overlap-adjacent rows; A_j always a tower piece.
+Mutants (must FAIL): --mutant-cut (chains cut after level 0), --mutant-sign (sign test inverted).
+Usage: python3 pchain_check.py K [--mutant-cut | --mutant-sign]"""
 import sys, os
 _h = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(_h, "..", "L23"))
-K = int(sys.argv[1]); sys.argv = ["x", "--unit"]
+K = int(sys.argv[1]); MUTFLAGS = list(sys.argv); sys.argv = ["x", "--unit"]
 import annals_succ as S, annals_odo as AO
 from annals_odo import ga, gs, gi, gk, verts_of
 from collections import Counter
@@ -58,7 +61,8 @@ def main():
             cum = (0, 0); reached = None; exitinfo = None
             path = []; rows = []
             cur_q, cur_face = q, face; prevA = set(T0[nA]); prevmeta = META0[nA]; first = None; log = []
-            for lev in range(40):
+            st["chains started"] += 1
+            for lev in range(1 if "--mutant-cut" in MUTFLAGS else 40):
                 T, META = S.config(cur_q, quads); src = dict(S.faces(cur_q))[cur_face]
                 common = set.intersection(*[verts_of(T[n]) for n in src]); (x,) = tuple(common)
                 own = [n for n in src if sqA <= T[n]]
@@ -106,7 +110,7 @@ def main():
                 rows.append(typ); st[("row", typ)] += 1
                 if fd:
                     term = "Ford" if isford(D0) else "Diamond"
-                    st[("terminal", term)] += 1
+                    st[("terminal", term)] += 1; st["chains terminal"] += 1
                     st[("ROW PATH", tuple(rows))] += 1
                     st[("row types used (any even-s T4 / overlap?)", any("even" in r for r in rows), any("OVERLAP" in r for r in rows))] += 1
                     tk = kindc(META[n][0])
@@ -115,7 +119,9 @@ def main():
                         C_, P_, t_ = META[n]; pcs_ = pieces_of(C_, t_)
                         hold = [i for i, (c, sq) in enumerate(pcs_) if sqA & sq]
                         labs_ = [u["lab"] for u in quads[C_].subs if not u["deg"]]
-                        if len(hold) == 2: st[("FORD split signs same", labs_[hold[0]][1] == labs_[hold[1]][1])] += 1
+                        same = labs_[hold[0]][1] == labs_[hold[1]][1] if len(hold) == 2 else None
+                        if "--mutant-sign" in MUTFLAGS and same is not None: same = not same    # mutant: sign test inverted
+                        if len(hold) == 2: st[("FORD split signs same", same)] += 1
                         isA = frozenset((a + cum[0], b + cum[1]) for (a, b) in T[n]) == towersets[0]
                         st[("FORD terminal: A_n kind", kindc(META[n][0]), "A_n is base A", isA, kind, "s%2", s_ % 2, "A-squares in", "one piece" if len(hold) == 1 else "two pieces (split)")] += 1
                     if iD is not None:
@@ -158,6 +164,21 @@ def main():
                 cur_q, cur_face = Q, f
     for k in sorted(st, key=str): print("  ", k, st[k])
     for e in ex: print("EX", e)
+    # gates (R22 standard): every verdict needs a witness, and every chain must reach a terminal
+    G = {}
+    G["every chain terminal"] = st["chains started"] > 0 and st["chains terminal"] == st["chains started"] and "UNMATCHED" not in st
+    ford = {k: v for k, v in st.items() if k[0] == "FORD terminal: A_n kind"}
+    G["Ford terminals witnessed (both T4 odd s and T5 even s)"] = any(k[4] == "T4" and k[6] == 1 for k in ford) and any(k[4] == "T5" and k[6] == 0 for k in ford)
+    G["every Ford terminal splits"] = len(ford) > 0 and all(k[-1] == "two pieces (split)" for k in ford)
+    G["every Ford split same-sign (and some witnessed)"] = st[("FORD split signs same", True)] > 0 and st[("FORD split signs same", False)] == 0
+    yd = {k: v for k, v in st.items() if k[0] == "Y_D exit"}
+    G["Y_D exits witnessed: E1 and E2"] = any(str(k[3]).startswith("E1") for k in yd) and any(str(k[3]).startswith("E2") for k in yd)
+    G["every E2 exit a pole"] = all(not str(k[3]).startswith("E2") or str(k[3]).endswith("pole") for k in yd)
+    G["Y_D always reached"] = st["Y_D NOT REACHED by the chain"] == 0
+    G["no even-s T4 / overlap-adjacent row (and rows witnessed)"] = st[("row types used (any even-s T4 / overlap?)", False, False)] > 0 and all(not (k[0] == "row types used (any even-s T4 / overlap?)" and (k[1] or k[2])) for k in st)
+    G["tower walk: A_j always a tower piece"] = st[("A_j is a tower piece", True)] > 0 and st[("A_j is a tower piece", False)] == 0
+    for g, v in G.items(): print("GATE", g, v)
+    print("RESULT", "PASS" if all(G.values()) else "FAIL")
 
 if __name__ == "__main__":
     main()

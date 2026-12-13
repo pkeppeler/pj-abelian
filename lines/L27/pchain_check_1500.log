@@ -146,3 +146,15 @@
    ('terminal: kind of A_n', 'D', 'terminal Q', 'Diamond') 1760
    ('terminal: kind of A_n', 'F', 'terminal Q', 'Diamond') 1712
    ('terminal: kind of A_n', 'F', 'terminal Q', 'Ford') 8832
+   chains started 12304
+   chains terminal 12304
+GATE every chain terminal True
+GATE Ford terminals witnessed (both T4 odd s and T5 even s) True
+GATE every Ford terminal splits True
+GATE every Ford split same-sign (and some witnessed) True
+GATE Y_D exits witnessed: E1 and E2 True
+GATE every E2 exit a pole True
+GATE Y_D always reached True
+GATE no even-s T4 / overlap-adjacent row (and rows witnessed) True
+GATE tower walk: A_j always a tower piece True
+RESULT PASS

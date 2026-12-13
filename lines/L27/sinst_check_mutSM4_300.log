@@ -1,0 +1,21 @@
+   ('NEG control (un-conjugated i^s) holds', 's%2', 1, False) 1152
+   ('S-trace member types', ('Q', 'S', 'T'), True) 576
+   ('S-trace member types', ('Q', 'T'), True) 288
+   ('S-trace member types', ('S', 'T'), True) 288
+   ('S-trace: actual - figure slope constant over the source triple', True) 1152
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'FD/other', True) 960
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'annalsQ', True) 96
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'mirrorQ', True) 96
+   ('actual member = configuration member (squares)', True) 1152
+   ('instance Y/Z identified', True) 1152
+   ('nest sub: actual Def. 9.3 child found', True) 384
+   ('nest sub: target is', 'a T_Q copy') 384
+   ('terminal', 'Diamond') 224
+   ('terminal', 'Ford') 736
+   chains started 1152
+   chains terminal 960
+   nest = 192
+NEG control bites at odd s: True
+GATE every chain terminal: False 960 / 1152
+GATE every sub nesting into a T_Q copy (and some occur): True 384 other 0
+RESULT FAIL
