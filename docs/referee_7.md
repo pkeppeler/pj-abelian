@@ -248,3 +248,137 @@ Logs:
 | sec. 0 reconciliation | no | no | rerun identical |
 
 Downloaded source: kept in the scratchpad only. Nothing from it is committed beyond the short formula quotes above.
+
+---
+
+# Part D: audit of `analysis/diamond_orch/DIAMOND.md` (diamond circles), second item
+
+Audited at `5b4cb5b`, against the Annals source, sec. 4.3: Lemma 4.5 (`l.diamondodo`), Lemma 4.6 (`l.diamondlap`) and
+Prop. 4.7 (`p.diamond`). Own script: `analysis/referee_7/diamond_allk.py` (log `diamond_allk.log`).
+
+## D verdict
+
+**Correct.** Lemma D0 and Lemma D check by hand. The reduction is sound.
+
+Better: the inputs DIAMOND.md leaves at "certified k <= 200" can be proved for all k:
+* the web clause of Lemma 4.6;
+* the existence and consistency of g_k (Lemma 4.5, whose published proof is a sketch);
+* covering by T_k + L_k;
+* connectivity of the web network.
+
+The web clause and Lemma 4.5 consistency are proved for all k in `diamond_allk.py`, by exact polynomial identities per
+parity class (method below). Covering and connectivity have a short hand proof (D3).
+
+**So (a2) for every diamond circle, all k, is proved, given only Annals Lemma 4.4 and the two fixed reductions of
+Prop. 4.3. Lemma 4.5 and Lemma 4.6 are no longer citations.**
+
+| item | verdict |
+|---|---|
+| setting vs Annals text (T_k, T_k^0, closed form, rules, L_k) | PASS (matches) |
+| Lemma D0 | PASS (by hand) |
+| Lemma D | PASS (by hand) |
+| reduction to one tile interior | PASS WITH FIXES (D-F2: disjointness is not needed; covering is) |
+| status line ("web clause certified for k <= 200 only") | superseded: now proved for all k (D3, D4) |
+| scripts `diamond_ir.py`, `diamond_web.py` | PASS (rerun: k <= 120 and k <= 200) |
+
+## D1. Setting against the source
+
+All of these match Annals Lemma 4.5 and 4.6 exactly:
+* T_k = {max(|x_1|, |x_2 - k|, |x_1| + |x_2 - k| - 1) <= k};
+* the interior T_k^0 (Annals: T_k') = {|x_1| + |x_2 - k| <= k - 1};
+* g_k = |x_1|(|x_1| - 1)/2 - floor((x_1 - x_2)^2/4) on T_k;
+* the three rules, with constants -k(k-2), +k(k+1)/2 and -k(k+1)/2;
+* L_k = <(0,-2k), (k+1,k)>;
+* the interior Laplacian (-1)^(x_1+x_2) - 1_{0}(x_1).
+
+**Annals typo (harmless).** The proof of Lemma 4.5 lists the overlap T_k ∩ (T_k - u_2) as x = (-j, j), j = 1..k-1, and
+x = (-1-j, j), j = 0..k-1. The first family runs to j = k: x = (-k, k) has x + u_2 = (1, 2k) ∈ T_k. So the overlap has
+2k points, not 2k - 1. `diamond_allk.py` checks consistency including j = k.
+
+## D2. Lemmas D0 and D (by hand)
+
+* **D0.**
+  * Every point of T_k^0 has its four neighbours in T_k: they satisfy s <= k and max <= k.
+  * The second difference of |x_1|(|x_1|-1)/2 is 1 off x_1 = 0 and 0 at x_1 = 0. I checked x_1 = -1, 0, 1 explicitly.
+  * Both x_1 ± 1 and x_2 ± 1 move t = x_1 - x_2 by ±1, which gives the factor -2 on the bracket. The bracket is 0 for
+    t even and 1 for t odd.
+  * Parity of t = parity of x_1 + x_2. Correct.
+* **D.**
+  * Y is finite, so the extremal point exists.
+  * Case |y_1| >= 1: the right and up neighbours raise phi by 1. L = -1 forces both the left and the down neighbour into
+    Y. d has even parity and x_1 != 0, so L(d) = +1 and d needs all 4 neighbours. The neighbour (y_1+1, y_2-1) ties
+    phi and has larger |x_1|, a contradiction.
+  * The reflection x_1 -> -x_1 preserves T_k^0, L, phi and the tie-break, so "take y_1 >= 1" is legitimate.
+  * Case y_1 = 0: correct. Every maximiser has x_1 = 0. L(y) = -2 forces y_2 odd and d ∈ Y. L(d) = 0 needs 3
+    neighbours. (±1, y_2 - 1) would be maximisers with x_1 != 0, so they are not in Y.
+  * All Laplacian values used are at points of Y ⊂ T_k^0, where D0 applies.
+* **Strength.** The argument uses only the formula on Y. It is valid for any finite Y on which D0 holds.
+
+## D3. Covering and connectivity, all k (by hand)
+
+* **Overlaps.** Write x = (a, k+b). The lattice vectors w with T_k ∩ (T_k + w) nonempty are exactly 0, ±u_1, ±u_2,
+  ±u_3:
+  * w = m(k+1, k) + n(0, -2k) needs |w_1| <= 2k, so |m| <= 1, and |w_2| <= 2k, which then forces w into that list.
+* **Overlap sizes.**
+  * |T_k ∩ (T_k - u_1)| = 3: the points (0, 2k) and (±1, 2k).
+  * |T_k ∩ (T_k - u_2)| = 2k: the conditions reduce to a + b ∈ {-k, -k-1} with a ∈ [-k, -1], k points each.
+  * |T_k ∩ (T_k - u_3)| = 2k, by the mirror x_1 -> -x_1, which swaps u_2 and u_3.
+* **Covering T_k + L_k = Z^2.**
+  * |T_k| = (2k^2 + 2k + 1) + 4k = 2k^2 + 6k + 1, and det L_k = 2k(k+1).
+  * Let r_c be the number of points of T_k in residue class c. Then the number of classes met by T_k is
+    |T_k| - Σ(r_c - 1) = |T_k| - Σ C(r_c, 2) + Σ (r_c - 1)(r_c - 2)/2.
+  * Σ C(r_c, 2) = 3 + 2k + 2k = 4k + 3.
+  * There are two classes with r = 3: {(-1, 2k), (-1, 0), (k, k)} (steps u_1, then u_2) and its mirror
+    {(1, 2k), (1, 0), (-k, k)}.
+  * So the number of classes met is at least 2k^2 + 6k + 1 - (4k + 3) + 2 = det. Every class meets T_k.
+* **Reduction 2 without disjointness.**
+  * A neighbour of a point of T_k^0 + v lies in T_k + v. If it is not in T_k^0 + v, it is in R_k + v ⊂ N.
+  * So each component of Z^2 \ N lies in a single T_k^0 + v. By covering, every point off N is in some T_k^0 + v.
+  * Disjointness of the interiors is true (`diamond_web.py`, and it follows from the count above) but not needed.
+* **N connected.**
+  * The ring R_k = layers k and k+1 (without the 4 outer tips) is 4-connected. Consecutive layer-k points (j, k-j) and
+    (j+1, k-j-1) are joined through the layer-(k+1) point (j+1, k-j). At the 4 tips, layer k joins across quadrants,
+    e.g. (k, 0) to (k, ±1).
+  * R_k meets R_k + u for u = u_1, u_2, u_3: the overlap points above have s ∈ {k, k+1}, so they are web points.
+  * So the union over L_k is connected.
+
+## D4. Lemma 4.5 consistency and the web clause, all k (`diamond_allk.py`, exact)
+
+* **Method.**
+  * Every quantity is evaluated on families of points affine in (k, j).
+  * For each |x_1|, a weak sign is *proved* on the family's domain. The domain is a cone in (k, j), and the sign is
+    checked at the vertex and along the extreme rays.
+  * Membership in T_k (8 linear inequalities) is proved the same way.
+  * floor(t^2/4) = (t^2 - (t mod 2))/4, with t mod 2 fixed by (k mod 2, j mod 2).
+  * On each parity class, every claimed identity is then a polynomial in (K, J) of degree <= 2 in each variable, so a
+    3 x 3 grid check proves it for all k.
+* **Lemma 4.5 (i).**
+  * The rules close: R_{u1}(x) + R_{u2}(x+u_1) + R_{u3}(x+u_1+u_2) = 0, and the u_1 and u_2 rules commute (polynomial
+    identities).
+  * The closed form is consistent on all 7 overlap families, with all k and all j in range.
+  * With D3 (only 0, ±u_i give overlaps), this proves that g_k is well defined on Z^2. That is the existence half of
+    Annals Lemma 4.5, whose printed proof says "the first and third conditions follow similarly".
+* **Lemma 4.6 web clause (ii).**
+  * The 16 families of R_k: 4 quadrants × layers k and k+1, plus the 4 tips.
+  * Every neighbour value comes from the closed form or from one rule applied to a point proved to be in T_k.
+  * Where several representations exist, they agree (296 representations).
+  * Lap = 1 holds as a polynomial identity on every family and parity class.
+* **Non-vacuity.** Three mutations each make the script fail: a rule constant + 1, the Lap target 1 -> 0, and the u_1
+  constant k(k-2) -> k(k-1). The log records this.
+
+## D-F list
+
+| id | location | severity | issue |
+|---|---|---|---|
+| D-F1 | Status | fixable, now fixed by this audit | DIAMOND.md leaves the web clause, connectivity and tiling at "certified for k <= 200". D3 and D4 prove them for all k. Lemma 4.5 existence (a sketch in the Annals) is also proved. Suggest citing D3/D4 and dropping "certified only". |
+| D-F2 | reduction, 4th bullet | cosmetic | "Interiors pairwise disjoint" is listed as needed. What is needed is covering (D3). Disjointness is true but unused. |
+| D-F3 | "Lap g_k <= 1 everywhere (Lemma D0 plus the web clause)" | cosmetic | This also needs covering, to reach every point. Fine given D3. |
+
+## D overall
+
+* (a2) for every diamond circle C_k, all k >= 1, is proved, given Annals Lemma 4.4 and the two fixed Prop. 4.3
+  reductions. Lemma D0, D, D3 and D4 replace Lemmas 4.5 and 4.6.
+* Reruns: `diamond_ir.py 120` PASS and `diamond_web.py 200` PASS. Logs: `rerun_diamond_ir_120.log`,
+  `rerun_diamond_web_200.log`.
+* Not checked: whether the diamond circles as parametrised (C_k = (2k(k+1), 2k^2 - 1, 2k(k+1))) are exactly the circles
+  the band-packing argument needs, beyond the curvature list 4, 12, 24, ....
