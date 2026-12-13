@@ -332,3 +332,112 @@ L24's own mutant (the other child's circle) is weaker. Mine show the partner geo
 | 2 ≤ k ≤ 26, A_n = Q's big Diamond parent (T4 odd s, T5 even s) | **not covered by L24**; proved once ef4diam is extended (my EXT run passes) |
 | all k | **cert only**: affinity proved, case constancy certified to k = 26 |
 | slope part | open (as at all terminals) |
+
+## 8. Task 2 update: the all-k lift (`ef4lift.py`, LAP 14.9 items 4-5, 76452fd / merged 4ab060c)
+
+**Theorem 10.3 coverage (orchestrator's question).** Sec. 6 above, written before that question arrived (ee304ad),
+referees Theorem 10.3 **as a whole**: every step of the proof, (B), the conclusion (FS), and its role for N14. It
+does not cover only the Diamond clause. Verdict: the implication PASSES WITH FIX (T1, T2). As the cited route to
+(N1) it FAILS (T3): PCHAIN does not prove L21's (P). (N1) follows from PCHAIN + CEN + Theorem 10.1 step 1 directly.
+
+Files: `analysis/referee_26/r26_lift.py` (log `r26_lift_1500.log`).
+Reruns: `ef4lift.py` 300 and 1500 are byte-identical to their logs (L24 at 94ca643, L23 at 8870f90; 11 s at 1500).
+
+**Claim:** (EF-4) tile part at post-Diamond splits [proved for all k ≥ 2]: k = 2 by enumeration, k ≥ 3 by z3 on 12
+patterns.
+
+### 8.1 (a) "Fit from two k, then AFF makes it exact": PASS WITH FIX
+- *What AFF (L23 10.12) gives* (R14 PASS, referee_14 sec. 10): along a Diamond chain, Q's parent vectors v and
+  slopes a are affine in k. The proof is an induction: data(2) = formula(2), and the chain step maps formula(k) to
+  formula(k+1) symbolically.
+- *What follows:*
+  - Member centres relative to Q's centroid are affine in k, since the instance offsets are linear in v.
+  - Depth-1 Def. 9.3 piece positions are affine too, since placements are linear in (v, a).
+  - Radii are k (Q copy) and k − 1 (big parent): structural.
+- *What AFF does not give:* Q's own centroid Q.D (L23's canonical placement). The fitted absolute positions are
+  therefore "line through Q.D(3), Q.D(4)" + (true relative part). That is an integer translate of the true
+  configuration (Q.D is even: shape gate), and C1 / C2 are translation-invariant, so the conclusion is unaffected.
+  But the argument is not written: "AFF makes it affine" is stated for absolute positions, where it is not what AFF
+  says. **Fix A1:** state the lift relative to Q's centroid.
+- *x and s_i:* they need not be affine a priori. They are fitted candidates, and C1 + C2 prove that the fitted x(k) is
+  the unique common vertex with the stated ownership for every k ≥ 3. That is sound.
+- *Partners:* a depth-1 partner is a fixed labelled piece of a fixed member. It exists for every k (D_k always has
+  its four unit pieces), and its square is affine by AFF + Def. 9.3. s_i'(k) is affine because x(k) is proved. The
+  two agree at the 24 values k = 3..26, hence identically. This is a valid proof, but only in prose. **The script's
+  C3 clause is built and never sent to a solver** (dead code), and it is weaker than the claim anyway (it only
+  asserts s_i' ≠ s_i). **Fix A2:** remove C3 and write the argument, or encode the partner square as an affine
+  identity.
+
+### 8.2 (b) The z3 encoding of C1 / C2: PASS
+- C1: every member × square-at-x(k) membership equals the recorded bit. The Diamond members are odd L1 balls with
+  affine centre and radius, and the units are affine single squares. The negation is unsat for k ≥ 3.
+- C2: (px, py) are free z3 Ints. "p is a vertex of all three members and p ≠ x(k)" is unsat for k ≥ 3, which is a
+  genuine ∀p ∀k statement.
+- The only hidden assumption is the shape: "every Diamond tile is the odd L1 ball of radius m". It is gated 52/52 to
+  1500, and for all k it is SHAPE (L23 9.7 / 10.12, R14 PASS). Say "cited (SHAPE)", not "re-checked here", for k > 26.
+- **My mutants** (`r26_lift_1500.log`): all four make RESULT FAIL.
+
+  | mutant | C1 | C2 |
+  |---|---|---|
+  | M1: one ownership bit flipped | false 12/12 | true |
+  | M2: radius r → r + 1 | false 12/12 | false 12/12 |
+  | M3: L∞ ball instead of L1 | false 8/12 (the shape is load-bearing) | true |
+  | M4: C2 without "p ≠ x" | true | false 12/12 |
+
+- L24's own gates are real: non-vacuity (each claim SAT at some k ≥ 3), and x shifted by one makes C1 fail in every
+  pattern.
+
+### 8.3 (c) Are the 12 patterns all of them? FAIL as written (the same hole as E4)
+`ef4lift.py` keeps the filter `M[two[0]][0] != Q.C: continue`. It lifts only the Q-copy class. My probe (sec. 7.4)
+shows 816 of the 1,760 real post-Diamond splits to 1500 have A_n = Q's big Diamond parent D_{k−1}. That includes all
+640 T5 even-s cases. None of them is in the 12 patterns.
+
+**Fix, run here** (EXT in `r26_lift.py`, K = 1500): admit the big Diamond parent as the two-square member.
+- 24 patterns. All affine fits are verified, the discrete data are constant, and C1 and C2 are unsat-negated for all
+  k ≥ 3 in 24 / 24.
+- The shape, non-vacuity and mutant gates pass. RESULT PASS.
+
+So the method closes the gap with no new idea. L24 must adopt the extension and state 24 patterns (two member
+classes).
+
+Completeness of the pattern list beyond k = 26: a pattern is (chain, kind, slot roles, U index, ownership bits). All
+of these are finite labels, and every one is realised already at k = 3, 4 (each fit uses those). A new pattern could
+appear only if some bit vector changed at larger k. C1 rules that out for each existing pattern: the bits are fixed
+for all k. Every instance key (chain, kind, slots) is enumerated at every k, and C1/C2 then fix its outcome. So yes,
+given the extension, the list is complete for all k ≥ 3.
+
+### 8.4 (d) The k = 2 enumeration: PASS
+At k = 2 (Q = the two c = 12 Diamonds), the big parent is the c = 4 Ford tile. So a Diamond A_n is necessarily a Q
+copy, and A_n = c = 4 Ford is the separate case 11.21 (b). `ef4diam.py` enumerates every slot and s = 0..3. The data
+are complete relative to L23's instance model (P1 / P2): 12 in-scope splits at c = 12, all pass.
+
+### 8.5 (e) Inputs
+- SHAPE: R14 PASS. AFF: R14 PASS. L23 11.22: R20 / R21 PASS. DT2(b): R21. DT1: R20. All fine.
+- **Lemma 10.4 (PASS WITH FIX).** The lift uses it for C(S_i): "DC2 descends through the same-labelled D_{m−1} piece
+  to the same T_1 layout, so C(S_i) is constant along the chain".
+  - DC2 proves which piece (D_lo / D_hi) owns the pole, as a set. It does not prove the label or the internal
+    orientation of that piece. That is exactly Task 1's F4 (ii) (the sub-hierarchy frame: cited via LAP 8.5's
+    G_{D_lo} = g_{k−1} and FD-ID).
+  - With that input, the descent applies one k-independent rule per level. So the unit circle reached is periodic in
+    k with period at most 2, and the data show it constant on k = 3..26 (both parities). That closes it, **but the
+    period argument is not written, and the input is cited, not proved.**
+  - **Fix A3:** write the period argument and cite F4 (ii) explicitly. Until L24 applies 10.4's F1-F5, C(S_i)
+    constancy is "proved given the cited frame input", the same footing as Lemma 10.4 itself.
+
+### 8.6 Ruling
+| question | verdict |
+|---|---|
+| (a) fit + AFF | PASS WITH FIX (A1 relative frame; A2 C3 is dead code, partner step is prose-only) |
+| (b) C1 / C2 encoding | PASS (SHAPE cited for k > 26) |
+| (c) 12 patterns complete | **FAIL**: the big-parent class (816 / 1,760 chain cases, all T5) is missing. The extension run here passes with 24 patterns |
+| (d) k = 2 | PASS |
+| (e) inputs | PASS WITH FIX (A3: C(S_i) constancy rests on 10.4's F4 (ii) plus an unwritten period-2 argument) |
+
+**Net status of the post-Diamond (EF-4) tile part:**
+- as written: proved for the Q-copy class only (944 / 1,760 chain cases to 1500), for all k;
+- after L24 adopts the 24-pattern extension and A1-A3: **proved for all k ≥ 2, given SHAPE, AFF, 11.22, DT1 / DT2(b)
+  and Lemma 10.4's cited frame inputs (FD-ID)**;
+- [cert] to 1500 for all 1,760 chain cases meanwhile (ef4chain);
+- the slope part is open, as everywhere.
+
+Sec. 7.5's "all k: cert only" is superseded by this section.

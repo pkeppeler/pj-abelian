@@ -1,0 +1,12 @@
+== EXT (big Diamond parent admitted), K = 1500
+  ('affine fits verified at every k in range', True) 24
+  ('discrete data constant over k (circle labels of S_i, partner identity, member kinds)', True) 24
+  ('pattern', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', True) 24
+  ('shape gate: tile = odd L1 ball(k) about D/2', True) 52
+  GATES: patterns 24; shape True; non-vacuity True; mutant (x shifted) detected in every pattern True
+RESULT PASS
+== M1 ownership bit flipped: ['RESULT FAIL'] | ('pattern', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', True) 12
+== M2 radius + 1: ['RESULT FAIL'] | ('pattern', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', False) 12
+== M3 L-infinity ball: ['RESULT FAIL'] | ('pattern', 'C1 ownership at x(k) for all k >= 3', False, 'C2 x(k) unique common vertex for all k >= 3', True) 8 ; ('pattern', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', True) 4
+== M4 C2 without p != x: ['RESULT FAIL'] | ('pattern', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', False) 12
+== C3U: occurrences of the name C3 in ef4lift.py: 3 ; added to a solver: False
