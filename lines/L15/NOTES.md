@@ -5,12 +5,60 @@ computation on verified identities (no floating point in the decision); **[measu
 **[conjecture]**. "U" is the exact potential U* of a verified identity (Lap U = e, U = 0 off the grid), recovered from
 the stored quarter identity by an exact Poisson solve plus rounding and checked by `lap_quarter(U) == e` (`common.py`).
 
-## SUMMARY (milestone 1: segmentation and pattern identification; later milestones are appended below)
+## FINAL SUMMARY (milestone 3). Data: 18 verified widths, W = 3001..12000 (incl. 4800..4804) [+16800: see sec. 9]
+
+**What is exact (holds cell for cell on every stored width).**
+1. *Patches* [certified per patch]. 76-78% of the quarter is covered by patches. A patch is a maximal region on which
+   U* = Q + p exactly: Q a rational quadratic, p periodic. Each patch is described by its Hessian A (a point of
+   the band packing), LPS's periodic pattern for A, and its integer data (beta, gamma). Cells inside patches of >= s
+   quarter cells, as a fraction of the quarter: 0.76-0.78 (s = 100), 0.75-0.78 (1e3), 0.55-0.70 (1e4),
+   0.26-0.57 (1e5); table in sec. 7.
+2. *Patterns = LPS* [certified]. For circle-point Hessians, the period lattice is LPS's L_C = {v : A v in Z^2} and
+   det = curvature. There is one pattern per Hessian over all widths. For every Ford and diamond circle the pattern
+   equals LPS's odometer Laplacian (Lemmas 4.1, 4.6, implemented here): 1677/1677 tests over 18 widths. General
+   Apollonian circles are not compared, since LPS sec. 5 is not implemented.
+3. *Integer-data laws*:
+   - [certified] coset law: beta mod (Z^2 + A Z^2) depends only on A (212 Hessians x 16 widths);
+   - [certified] contacts between different-Hessian neighbours lie in (1/2 Z)^2: 19555/19583 (18 widths);
+   - [measured, exact rationals] gap law: the contact gap is a function of the Hessian pair, 18720/18787 contacts.
+   Hence all integer data follow from the band's exact data (beta = (-L, 0), gamma = 0) and the contact points.
+4. *Defect lines* [certified, 11 widths]. A defect line is a boundary between sub-pieces with the same Hessian.
+   - U = min(F_i, F_j) off a one-cell crease along F_i = F_j, perpendicular to beta_j - beta_i (which lies in M_A).
+   - The crease is the least Lap<=3 fill of min(F_i, F_j): every strip cell reproduced, 3559/3559 pairs,
+     4,690,244 strip cells.
+   - The jump beta_j - beta_i is a shortest vector of M_A in 27% of cases (1747/6514), and a short vector otherwise
+     (|.|^2 / min^2 = 4, 2, 5/4, ...).
+
+**What is NOT exact: the rule fixing the integer data at finite W.** No rounding of the scaled continuum works
+[measured, 4886 (W, sub-piece) cases, 18 widths]:
+* nearest coset point to L g: 3.5% of sub-pieces (18% of cells);
+* plus a per-piece offset fitted on the other widths: 21% (41% of cells);
+* contact points sit 1-4 cells (max about 10) from L x the continuum contacts, irregularly in W, including W = 4800..4804.
+The best model found (R3) takes the local O(1) corrector from neighbouring widths plus one global mode. It gets beta
+right for 39% of sub-pieces and 77% of their cells, but it does not predict gamma. So **0% of cells are predicted
+exactly from the continuum alone.**
+
+**Structure of the finite-W deviation** [measured]. U = L^2 u(x/L) + L phi_W(x/L) with phi_W = 0.02..0.3, so
+beta - L g = O(1). The W-to-W variation of phi_W is 81% one mode, the vertical rescaling mode psi = -eta u_eta
+(cosine 0.993 over 18 widths; it vanishes on the exact band). Its amplitude tracks the cap offset cap - hL with slope about 1 once a
+slow W-trend is allowed (R^2 = 0.68; cap alone R^2 = 0.34 over 16 widths, 0.80 over the first 12). So the finite-W
+integer data are roughly "continuum + W-independent O(1) corrector field + one global mode tied to the cap + O(1)
+lattice noise". The O(1) noise is what decides each contact point.
+
+**Bottom line for "exact grid from equations".**
+* Given the Hessians (packing), LPS patterns, and one half-integer contact point per contact, everything inside patches
+  and along defect lines is determined exactly (laws 1-4).
+* The contact points are the irreducible finite-W unknowns: about 2 integers per patch, about 1000 patches at W = 9600.
+  Nothing tested predicts them from the continuum.
+* The remaining 21-24% of cells (patch boundaries between different Hessians: 4-5%; gap regions: 16-19%, mostly
+  aperiodic fractal residue, L18's lane) are not described.
+
+## SUMMARY (milestone 1: segmentation and pattern identification)
 
 * **Segmentation** (`segment.py`) [certified per patch]. A patch is a maximal 4-connected region on which
   U = Q + p exactly, Q a quadratic with rational coefficients and p periodic. Cells are tested exactly (integer
-  arithmetic). At W = 4800: 564 patches, 78.4% of the quarter (80.2% counting the mirrored margin); all widths so far
-  give 75.7-78.3% coverage of the quarter (W = 3001..6000; the rest of the grid: patch boundaries, defect creases,
+  arithmetic). At W = 4800: 564 patches, 78.4% of the quarter (an earlier 80.2% summed cells per patch and double-counted shared
+  boundary lines); all widths so far give 75.7-78.4% coverage of the quarter (W = 3001..6000; the rest of the grid: patch boundaries, defect creases,
   small pieces below the seed size ~40 cells, and the fractal residue).
 * **Period lattice = LPS's L_C** [certified, all 5371 patches at 10 widths]: the period lattice found from the data
   equals {v in Z^2 : A v in Z^2} (LPS Thm 1.2, eq. 1.4) for every patch.
@@ -115,3 +163,148 @@ Limitations: periods with |v|_inf > 12 are missed (patches with curvature >~ 150
   M^T A_LPS M = A - I and all translations.
 * An earlier "torus maximality" test was dropped: LPS's maximality clause concerns infinite connected X, and a periodic
   X can be disconnected, so the torus test is not equivalent.
+
+## 4. Integer data: laws and rounding tests (`integer_data.py`, `contacts.py`, `walllaw.py`, `rule_r2.py`)
+
+* Coset law [certified]: beta mod M_A is the same for every patch with Hessian A (212 Hessians, 16 widths, 0
+  exceptions). M_A = Z^2 + A Z^2 has det 1/curvature. The phase of the LPS pattern is beta mod Z^2.
+* Contacts [certified per contact]: for adjacent patches with det(A_i - A_j) != 0, z = critical point of Q_i - Q_j.
+  In 19583 cases (18 widths) z lies within 3 cells of both patches. Of these, 19555 have z in (1/2 Z)^2: fractional
+  parts (1/2, 0) 7641, (0, 0) 6500, (0, 1/2) 5079, (1/2, 1/2) 335. The 28 exceptions have other fractional parts
+  (1/6, 4/5, 3/5, 3/4, ...) and were not investigated. A_i - A_j is indefinite in all but one case, as for tangent circles.
+* Gap law [measured; the values are exact rationals]: gap = (Q_i - Q_j)(z) with mean-zero p. 1865 ordered Hessian
+  pairs occur more than once; 1809 have a single gap value and 1860 a single value mod 1. 18720/18787 contacts take
+  the modal value of their pair. Common values: -3/16, -41/144, 0, -8/27, -47/432, -25/64. No closed form for the gap
+  in terms of the two LPS patterns has been derived yet; that would turn the law into a theorem.
+* Wall law [certified, W = 4800..4804]: wall-type patches that reach the boundary row/column have min F = 0 on the
+  sink line (529/529).
+* Rounding tests (sub-pieces >= 2000 quarter cells; scored on every sub-piece; leave-one-width-out wherever a fit is
+  used; 18 widths, 4886 sub-pieces):
+
+  | rule | beta exact (sub-pieces) | cell-weighted |
+  |---|---|---|
+  | R0: coset point nearest to L g | 3.5% | 18.4% |
+  | R1: nearest to L g + c_piece | 21.3% | 41.2% |
+  | R2: R1 with c_piece + eps_W grad psi (eps_W from the cap) | 19.8% | 23.5% |
+  | R3: nearest to L g + local dbeta of the nearest same-piece sub-piece at another width + eps_W grad psi | 39.4% | 77.3% |
+  | R3': R3 without the eps term | 35.4% | 77.9% |
+
+  None reaches 100%; gamma is not predicted by any of them. Contact points are 1-4 cells (median ~1.2, max ~10)
+  from L z_cont (`contact_cont.py`, W = 4800..4804).
+
+## 5. The first-order corrector (`corrector.py`)
+
+* phi_W(xi) = (U(x) - L^2 u(x/L))/L at 21-23 fixed continuum points inside large Ford/wall patches (the continuum piece
+  with the patch's Hessian, L10 closed forms). Values 0.02 (near the left wall) to 0.3 (P_{-1/2}, P_{-1/3}): the
+  discrete U* lies above L^2 u by up to 0.3 L.
+* SVD of the W-deviations (18 widths): first mode 80.6% of the variance. Its direction has cosine 0.993 with
+  psi = -eta u_eta, the first-order effect of a vertical rescaling of the continuum. The alternatives score lower:
+  -xi u_xi 0.84, the full scale mode 0.91, a vertical shift 0.78. psi vanishes on the band, consistent with the band
+  being exact at every W.
+* Amplitude: corr(eps_W, cap - hL) = 0.89 on the first 12 widths, 0.58 on 16 widths, 0.66 in the joint fit of
+  `rule_r2.py` (18 widths). With a linear W-trend, eps_W = 0.94 (cap - hL) - 1.38 W/10^4 + 0.40, R^2 = 0.68 (16
+  widths). Reading: about one unit of vertical-mode amplitude per cell of cap offset, plus a slow drift that the
+  "W-independent corrector" assumption does not capture. [measured; no derivation]
+
+## 6. Defect lines (`defects.py`, `defect_fill.py`, `localsolve.py`, `jumps.py`)
+
+* Locality principle [proved]. U* is the least integer function with Lap U <= 3 and U = 0 off the grid. For any finite
+  region R, take w the least such function on R with w = U* outside R. Then min(U*, w) is admissible (lowering values
+  only lowers the neighbours' Laplacians), so U*|R = w. `localsolve.least_fill` computes w = m - v, with v the largest
+  integer function vanishing off R and satisfying 4 v(x) <= sum v(y) + 3 - Lap m(x), by monotone iteration from above.
+* Defect-line law [certified]. For adjacent same-Hessian patches (sub-pieces) i, j: beta_j - beta_i lies in M_A in
+  every case. On the strip between them, U = min(F_i, F_j) except on crease cells along F_i = F_j, where U is lower
+  (by 1 on every other cell of the line in the cases inspected by eye; up to several units elsewhere). The least fill of min(F_i, F_j) reproduces the strip
+  exactly at 11 widths:
+
+  | W | pairs | strip cells | crease cells (U < min) |
+  |---|---|---|---|
+  | 3001 | 138 | 135,987 | 376 |
+  | 4800 | 248 | 285,287 | 1,320 |
+  | 4801 | 230 | 311,116 | 778 |
+  | 4802 | 226 | 264,671 | 1,278 |
+  | 4803 | 260 | 338,290 | 939 |
+  | 4804 | 214 | 244,036 | 1,028 |
+  | 6000 | 330 | 356,334 | 6,535 |
+  | 7801 | 347 | 465,363 | 11,735 |
+  | 8400 | 492 | 644,894 | 6,653 |
+  | 9001 | 461 | 717,708 | 8,129 |
+  | 9600 | 613 | 926,558 | 15,146 |
+
+  The strip is cut back near the ends of each line (where a third piece enters) until min(F_i, F_j) is exact on its
+  outer boundary; about 85% of the raw strip remains.
+* Geometry. The crease lies on {F_i = F_j} = {dbeta.x + dgamma + dp(x) = 0}, a lattice line perpendicular to dbeta,
+  one cell wide since |dp| is bounded. Its position is set by dgamma, which is part of the unpredicted integer data.
+  The jump dbeta is a shortest vector of M_A in 1747/6514 pairs (18 widths), otherwise |dbeta|^2/min^2 in
+  {4, 2, 5/4, 10/9, 13/9, 17/16, 25/16, 5, ...}.
+* Continuum reading [conjecture]. Sub-pieces exist because the ideal slope L g + grad phi(x) varies across a continuum
+  piece by more than one M_A step. Defect lines sit where its rounding to the coset changes. This is consistent with R3's
+  gain from local data, but it is not exact.
+* Boundaries between different Hessians: min(F_i, F_j) is the right boundary data on only 24% of the raw strip
+  (W = 4800). Where it is, the least fill is exact (964/964 pairs), but that is the easy part. No rule for these
+  boundaries yet.
+
+## 7. Task 4: cells described / predicted, as a function of W and s (`task4.py`, `failures.py`; `results/task4.csv`)
+
+E = fraction of the quarter in patches with >= s quarter cells (exact given each patch's integer data; includes the
+band). E+D adds the certified crease cells. R3 = cells of patches whose beta R3 predicts (band counted as predicted).
+Cells predicted exactly from the continuum alone: 0, since gamma is never predicted.
+
+| W | E (s=1e2) | E (1e3) | E (1e4) | E (1e5) | R3 beta-right (s=1e3) |
+|---|---|---|---|---|---|
+| 3001 | 0.757 | 0.749 | 0.548 | 0.263 | 0.475 |
+| 3600 | 0.763 | 0.759 | 0.563 | 0.301 | 0.493 |
+| 4201 | 0.762 | 0.759 | 0.586 | 0.335 | 0.491 |
+| 4800 | 0.784 | 0.782 | 0.626 | 0.427 | 0.505 |
+| 4801 | 0.779 | 0.777 | 0.631 | 0.357 | 0.406 |
+| 4802 | 0.778 | 0.774 | 0.640 | 0.422 | 0.522 |
+| 4803 | 0.783 | 0.779 | 0.644 | 0.378 | 0.511 |
+| 4804 | 0.783 | 0.779 | 0.641 | 0.419 | 0.492 |
+| 5000 | 0.776 | 0.772 | 0.611 | 0.422 | 0.553 |
+| 5401 | 0.775 | 0.772 | 0.610 | 0.440 | 0.510 |
+| 6000 | 0.776 | 0.774 | 0.630 | 0.455 | 0.530 |
+| 6601 | 0.778 | 0.776 | 0.674 | 0.440 | 0.467 |
+| 7801 | 0.779 | 0.778 | 0.661 | 0.488 | 0.499 |
+| 8400 | 0.777 | 0.776 | 0.680 | 0.496 | 0.494 |
+| 9001 | 0.775 | 0.774 | 0.698 | 0.493 | 0.523 |
+| 9600 | 0.773 | 0.772 | 0.692 | 0.528 | 0.281 |
+| 10800 | 0.772 | 0.771 | 0.698 | 0.555 | 0.524 |
+| 12000 | 0.772 | 0.771 | 0.705 | 0.565 | 0.523 |
+
+E is a union: cells on a line where two patch functions agree are counted once. The per-patch sums overcount
+by about 2% (e.g. 0.802 vs 0.784 at W = 4800).
+
+Failures (cells not in any patch with >= 1000 cells), W = 4800 / 7801, by Chebyshev distance to the nearest covered
+cell: d = 1: 2.3% / 2.0% (patch boundaries and creases); d = 2-3: 3.3% / 2.6%; d = 4-10: 8.0% / 6.5%;
+d > 10: 8.2% / 11.1%. The largest gap regions are 26k (W = 4800) to 80k (W = 7801) cells, e.g. at 4800
+eta 0.357-0.401, xi 0.361-0.405. A wider scan (periods up to 30, 21 x 21 windows) finds only 23% of such a region
+doubly periodic, so the gaps are mostly aperiodic fractal residue (L18), not patterns missed by the |v| <= 12 limit.
+The R3 failures can be listed per sub-piece with `task4.r3_hits`. 9600 is the worst width (R3 share 0.36); its
+misses include the large Wtop[-1/2], Wleft[-1/3] and Wleft[-2/3] sub-pieces (> 100k cells each).
+
+## 8. Scripts and result files
+
+* `common.py` (load quarter identity + exact U), `segment.py` (segmentation), `summarize.py` (results/patches.csv.gz:
+  every patch >= 1000 cells at every width, exact A, lattice, beta, gamma, bounding box), `inspect_patches.py`.
+* `packing.py` (exact band packing, Hessian classes), `patterns.py` (results/patterns.json: catalogue of canonical
+  patterns), `lps_match.py` (results/lps_match_W.json).
+* `continuum.py` (L10 closed-form pieces by Hessian), `integer_data.py` (results/integer_data.csv), `rule_r2.py`,
+  `corrector.py`, `contacts.py` (results/contacts.json), `walllaw.py`.
+* `localsolve.py`, `defects.py`, `defect_fill.py` (results/defect_fill_W*.json), `jumps.py`.
+* `task4.py` (results/task4.csv), `failures.py`.
+Runtime: segmentation 10 s (W = 4800, lattice scan cached) to about 13 min (W = 12000, including the 10-min lattice
+scan). The first W = 16800 attempt ran out of memory (15 GB box, run alongside others); dtypes were narrowed.
+
+## 9. W = 16800
+
+(pending: added when the run finishes)
+
+## 10. Open items
+
+* Derive the gap law from the two LPS patterns. Then the integer data are provably equivalent to the set of contact
+  points.
+* A rule for the contact points: they are the finite-W unknowns. The data say the rule is not a rounding of the scaled
+  continuum. It involves at least one global degree of freedom (the vertical mode, tied to the cap; L16) and an O(1)
+  local field.
+* Boundaries between different Hessians (4-5% of cells): characterise U there.
+* LPS sec. 5 (general Apollonian circles): implement and compare the remaining circle patterns.

@@ -60,15 +60,15 @@ def lattice_scan(code, R, w):
         ok = minimum_filter(m, w, mode="constant", cval=0).astype(bool)
         new1 = ok & ~has1
         b1[new1] = (dy, dx); has1 |= new1
-        cross = b1[..., 0].astype(np.int32) * dx - b1[..., 1].astype(np.int32) * dy
+        cross = b1[..., 0].astype(np.int16) * dx - b1[..., 1].astype(np.int16) * dy
         new2 = ok & has1 & ~has2 & (cross != 0)
         b2[new2] = (dy, dx); has2 |= new2
     return b1, b2, has2
 
 
 def hnf(b1, b2):
-    a = b1[..., 0].astype(np.int64); b = b1[..., 1].astype(np.int64)
-    c = b2[..., 0].astype(np.int64); d = b2[..., 1].astype(np.int64)
+    a = b1[..., 0].astype(np.int32); b = b1[..., 1].astype(np.int32)
+    c = b2[..., 0].astype(np.int32); d = b2[..., 1].astype(np.int32)
     while (c != 0).any():
         sw = c != 0
         q = np.where(sw, np.floor_divide(a, np.where(sw, c, 1)), 0)
@@ -210,9 +210,13 @@ def main():
     W = o.W; Wq, Hq = qdims(W, H)
     U = extended(Uq, W, H, o.M)
     Hn, Wn = U.shape
-    dxx, dyy, dxy = second_diffs(U)
+    P_ = np.pad(U, 1)
+    dxx = (P_[1:-1, 2:] - 2 * P_[1:-1, 1:-1] + P_[1:-1, :-2]).astype(np.int16)
+    dyy = (P_[2:, 1:-1] - 2 * P_[1:-1, 1:-1] + P_[:-2, 1:-1]).astype(np.int16)
+    dxy = (P_[2:, 2:] - P_[2:, 1:-1] - P_[1:-1, 2:] + P_[1:-1, 1:-1]).astype(np.int16)
+    del P_
     # the extended block's last row/col have a fake zero neighbour: mark invalid
-    code = (((dxx + 8) * 64 + (dyy + 8)) * 64 + (dxy + 32)).astype(np.int32)
+    code = ((dxx.astype(np.int32) + 8) * 64 + (dyy + 8)) * 64 + (dxy.astype(np.int32) + 32)
     code[-1, :] = -1 - np.arange(Wn); code[:, -1] = -10 ** 6 - np.arange(Hn)
     cache = os.path.join(SCR, f"lat_{W}_{o.R}_{o.w}_{o.M}.npz")
     if os.path.exists(cache):
@@ -223,23 +227,27 @@ def main():
     print(f"lattice scan {time.time() - t0:.0f}s, frac 2-periodic {has2.mean():.4f}", flush=True)
     a, b, d = hnf(b1, b2); del b1, b2
     a[~has2] = 0; b[~has2] = 0; d[~has2] = 0
-    key = (a * 1024 + b) * 1024 + d
+    key = (a.astype(np.int64) * 1024 + b) * 1024 + d
+    del a, b, d
     flat = np.flatnonzero(has2)
     kv = key.ravel()[flat]
     order = np.argsort(kv, kind="stable"); kv = kv[order]; flat = flat[order]
     starts = np.flatnonzero(np.r_[True, kv[1:] != kv[:-1]]); ends = np.r_[starts[1:], len(kv)]
     hsh = np.zeros((Hn, Wn), np.int64)
+    # one global integral image per second difference (zero-padded), box sums looked up per cell
+    SS = []
+    for x in (dxx, dyy, dxy):
+        S = np.zeros((Hn + 1, Wn + 1), np.int64); S[1:, 1:] = x.cumsum(0, dtype=np.int64).cumsum(1); SS.append(S)
     for s0, s1 in zip(starts, ends):
         if s1 - s0 < o.minseed: continue
         k = int(kv[s0])
         ka, kb, kd = int(k // 1048576), int((k // 1024) % 1024), int(k % 1024)
         idx = flat[s0:s1]; ry, rx = np.divmod(idx, Wn)
-        sl = (slice(int(ry.min()), min(Hn, int(ry.max()) + 1 + ka)), slice(int(rx.min()), min(Wn, int(rx.max()) + 1 + kd)))
-        mm = np.zeros((sl[0].stop - sl[0].start, sl[1].stop - sl[1].start), bool)
-        mm[ry - sl[0].start, rx - sl[1].start] = True
-        sums = [box_sum(x[sl], ka, kd) for x in (dxx, dyy, dxy)]
+        y1 = np.minimum(ry + ka, Hn); x1 = np.minimum(rx + kd, Wn)
+        sums = [S[y1, x1] - S[ry, x1] - S[y1, rx] + S[ry, rx] for S in SS]
         h = ((k * 1000003 + sums[0]) * 1000003 + sums[1]) * 1000003 + sums[2]
-        hsh[sl][mm] = h[mm] | 1          # nonzero
+        hsh.ravel()[idx] = h | 1
+    del SS
     lab = sk_label(hsh, background=0, connectivity=1)
     sizes = np.bincount(lab.ravel()); sizes[0] = 0
     big = np.nonzero(sizes >= o.minseed)[0]
