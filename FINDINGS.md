@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:52Z (merge f7c553e: L29 14d7376/df8d363, L21 35837b5, L27 553f8b0/87185d1/dcc5492)
+
+- **L29 applied R23's fixes:** Lemma 2 hypotheses (u_R lower bound; D_v, A nonempty); peel.c odd-quarter fix with
+  test_peel.py (8 shapes, odd and even, from G = 0 and from min(0, U*+t)); Theorem 4 safe-update argument; 3c's false
+  overshoot sentence replaced by V <= U* [cert] (logged per run as start_max_lb_minus_Ustar); Lemma 7 caveat (pre-peel
+  counts are the evidence: 51127 wrong cells, 10 peel rounds, 471/563 sub-patches); 4800 criterion_fail_cells -> null;
+  input list now says continuum BASE/fill were identity-informed (from L14 seed.py). Sent to R23 for a closing check.
+- **L21 JC 2.51:** (P) uses (T7-g) only as "no split down to the piece holding both squares; next state = that piece";
+  no step on the path consumes even-s T4 (DT2(b) plus the 0-even-s reachability cert). 2.49 is [proved] on K-rows,
+  [cert] (H_Z, 308/308) on K_sigma rows. r2_bridge H_Z classifier fixed (mu in L_Q); 300/600 logs regenerated.
+- **L27 (87185d1, dcc5492):** R22's SINST fixes applied (mirror base at C3; step via R21 1.4 with members defined by
+  the identity; citations; SM3/SM4 mutants now FAIL). pchain_check gated (every chain terminal; Ford terminals in both
+  row types, all same-sign 8,832; E1/E2 both witnessed; no even-s rows while rows are witnessed); --mutant-cut and
+  --mutant-sign FAIL at 600. PCHAIN sec. 5: no even-s T4 row on the path to (P), checked place by place; caveat: 2.45+
+  and other weak-(R2) uses not audited. Sent to R22 (SINST) and R24 (PCHAIN).
+- Open question put to L21, L27 and L32 separately: does DT2(b) as proved name the successor face on all 6 junction-
+  trace faces at every generic, mirror and one-unit-parent Q, or only at Diamond Q?
+- Reruns queued: rr97 (pchain_check 1500 and mutants, sinst_check 300/1500 and SM3/SM4, r2_bridge 300/600,
+  test_peel).
+
 ## 2026-12-13 22:51Z (merge 74c4fe4: L21 2222feb, L24 62ab9a0 (b7361fc, 527ea57), L29 6155949, L31 bf963d8, L28 7eb51b8, P1 3f2e077)
 
 - **No even-s T4 rows on junction chains: three separately written codes agree.** L21 trace_rows.py (a copy of L24
