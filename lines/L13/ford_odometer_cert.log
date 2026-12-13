@@ -1,0 +1,5 @@
+ford_odometer_cert.py: Q = 40; 490 Ford circles (0 <= p < q <= Q, gcd 1); max Laplacian 1
+  checked: Lemma 4.3 consistency, cocycle and translation rules, Lap g <= 1 everywhere and = 1 on tile boundaries,
+  rigidity (greatest valid interior Y empty), our witnesses (P_c = A + I, top wall = A + diag(0,2); Y_c and the left
+  wall are the coordinate swaps) with Lap <= 3
+RESULT: PASS
