@@ -11,7 +11,7 @@ Checks, exact in Fractions:
 usage: python3 lines/L31/w600_contacts.py [path]"""
 import json, sys, os
 from fractions import Fraction as F
-from collections import defaultdict
+from collections import defaultdict, Counter
 here=os.path.dirname(os.path.abspath(__file__))
 path=sys.argv[1] if len(sys.argv)>1 else os.path.join(here,'../L29/data/w600_pieces.json')
 d=json.load(open(path)); P=d['pieces']
@@ -54,3 +54,23 @@ for r in range(len(P)):
         s=saddle(r,j,0,0)
         if s and abs(s[0]+F(1,2))<1: eff[r].add(-s[0])
 for r in sorted(eff): print(f"   {name(r):28s} o_eff candidates {sorted(str(x) for x in eff[r])}   min p = {pmin[r]}")
+
+# (R2-fam) per-family offsets: shift(family) = o_eff - min p, the most common value over the family's records.
+#   Then count zero-saddle pairs with o = min p + shift(family), and list families whose records disagree.
+fam=lambda i: tuple(P[i]['A'])
+shifts=defaultdict(Counter)
+for r,S in eff.items():
+    for o in S: shifts[fam(r)][o-pmin[r]]+=1
+famshift={f:C.most_common(1)[0][0] for f,C in shifts.items()}
+disagree={f:dict(C) for f,C in shifts.items() if len(C)>1}
+off={i:pmin[i]+famshift.get(fam(i),F(0)) for i in range(len(P))}
+z=0; nz=0
+for i in range(len(P)):
+    for j in range(i+1,len(P)):
+        s=saddle(i,j,off[i],off[j])
+        if s is None: continue
+        if s[0]==0: z+=1
+        elif abs(s[0])<1: nz+=1
+print("(R2-fam) families with a nonzero shift o - min p:", {str(f):str(v) for f,v in famshift.items() if v!=0})
+print("         families whose records give different shifts:", len(disagree), [(str(f),{str(k):v for k,v in C.items()}) for f,C in list(disagree.items())[:6]])
+print(f"         zero-saddle pairs with per-family offsets: {z}; remaining pairs with 0 < |saddle| < 1: {nz}")

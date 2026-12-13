@@ -32,7 +32,7 @@ piece).
   - Collision certificates exclude every low-information class tried (sec. 3.2).
   - There is no Pisot base among the natural candidates (sec. 3.5). That excludes only finite-transducer normalisation
     of greedy beta-expansions, not the nested ladder recursion.
-* **Exact local laws for all pieces (sec. 2.7)** [cert on L29's exact W = 600 records; Farey generation also at W = 1000].
+* **Exact local laws for all pieces (sec. 2.7)** [cert on L29's exact records at W = 600 (45) and W = 4800 (563); Farey generation also at W = 1000].
   - Every piece version has an envelope E = quadratic + affine + o, with o a constant per Hessian family (min p for
     Ford-type pieces).
   - Touching versions have zero saddle of E_i - E_j (44 pairs at W = 600).
@@ -225,7 +225,7 @@ piece).
   piece and its two Farey parents (for q = 2, the ladder pieces themselves), applied down the Stern-Brocot tree. That
   is the Annals Lemma 9.6 / (UA) / (E) circle of statements that L21-L27 are proving. [conjecture]
 
-### 2.7 Exact local laws for ALL pieces, on L29's exact W = 600 records [cert on L29 1b959e9's data] (`w600_contacts.py`, `w600_overdet.py`)
+### 2.7 Exact local laws for ALL pieces, on L29's exact records at W = 600 and 4800 [cert on L29's data] (`w600_contacts.py`, `w600_overdet.py`)
 * Setting: L29's records give each piece version as U = quadratic + beta.(X,Y) + gamma + p, with p periodic, mean 0.
 * Envelope: E = quadratic + beta.(X,Y) + gamma + o, with one constant o per Hessian family:
   - o = min p for the Ford-type families: -3/16 for q = 2, -8/27 for q = 3;
@@ -237,6 +237,19 @@ piece).
   ladder-Farey, Farey-Farey (e.g. (0,1/4,-1/2)-(0,1/9,-1/3)), and P-Ford-ladder. For q = 1 it is R2.
   - Each non-ladder record has a single o_eff fitting all its contacts, except two versions (#29, #33) that are off by
     an integer.
+* **Second scale, W = 4800** [cert on L29 de4b58b's true-patch data lines/L29/data/w4800_patches.json: 563 records,
+  every owned cell checked against the verified identity]. `w600_contacts.py <path>` gives:
+  - (R1') all 90 side-wall records reaching X <= 30 have min_Y E(0, Y) = -1/8;
+  - (R2') with one offset per Hessian family, 1139 zero-saddle pairs.
+  - Offset per family: o = min p + shift(family). shift = 0 for the Ford-type families (trace 1/q^2). Otherwise
+    shift = 1/24 (trace 1/12), 1/16 (trace 1/24), 3/40 (trace 1/40), 9/128 (trace 1/64), 2/33, 1/19, 1/26, 1/28,
+    6/73, 7/88, 7/144, ...; a few families have an integer-sized shift.
+  - Only 2 of these families have a record that disagrees, by exactly 1.
+  - 335 pairs have 0 < |saddle| < 1; these are presumably non-touching neighbours.
+  - At W = 600: 58 zero-saddle pairs with per-family offsets; one family with a record off by 1 or 7/8.
+* Generator for L29 (`rgen.py`): generate_versions(child_A, parents, child_o, walls) returns all rational
+  (beta, gamma) from three conditions, and branch_rule() applies the geometric + integrality rule. The self-test
+  reproduces L29's record #11 at W = 600 as the unique kept branch.
 * Generation [cert]: solving (R1') plus zero saddles with P0 (record #0) and P1 (record #3 or #6) for the Q(1/2)
   piece gives 4 rational solutions. One is exactly L29's record #11, (-827/2, -76, 92415/8). So the side-wall
   Farey pieces are generated from their two parents and the wall, up to a finite branch choice. This is an
