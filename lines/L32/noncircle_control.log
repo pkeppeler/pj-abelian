@@ -1,0 +1,13 @@
+C=(1,10/9,-2/3) v=(3, -1): tau passing 1/9 incl. 0: True | mutant v->w passing 0 -> OK
+C=(1,10/9,-2/3) v=(1, 1): tau passing 1/9 incl. 0: True | mutant v->w passing 0 -> OK
+C=(1,10/9,-2/3) v=(0, 1): tau passing 1/9 incl. 0: True | mutant v->w passing 0 -> OK
+C=(1,10/9,-2/3) v=(2, 1): tau passing 1/9 incl. 0: True | mutant v->w passing 0 -> OK
+C=(1/4,2,-1/2) v=(3, -1): tau passing 1/4 incl. 0: True | mutant v->w passing 0 -> OK
+C=(1/4,2,-1/2) v=(1, 1): tau passing 1/4 incl. 0: True | mutant v->w passing 0 -> OK
+C=(1/4,2,-1/2) v=(0, 1): tau passing 1/4 incl. 0: True | mutant v->w passing 0 -> OK
+C=(1/4,2,-1/2) v=(2, 1): tau passing 1/4 incl. 0: True | mutant v->w passing 0 -> OK
+C=(14/11,25/33,-5/11) v=(3, -1): tau passing 1/33 incl. 0: True | mutant v->w passing 0 -> OK
+C=(14/11,25/33,-5/11) v=(1, 1): tau passing 1/33 incl. 0: True | mutant v->w passing 0 -> OK
+C=(14/11,25/33,-5/11) v=(0, 1): tau passing 1/33 incl. 0: True | mutant v->w passing 0 -> OK
+C=(14/11,25/33,-5/11) v=(2, 1): tau passing 1/33 incl. 0: True | mutant v->w passing 0 -> OK
+# RESULT PASS

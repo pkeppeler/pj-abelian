@@ -1,0 +1,95 @@
+# kind band      W=3001: 1 Hessians-with-records, 306205 cells (11.980% of patch cells)
+# kind circle    W=3001: 180 Hessians-with-records, 2214829 cells (86.656% of patch cells)
+# kind tangency  W=3001: 19 Hessians-with-records, 19180 cells (0.750% of patch cells)
+# kind other     W=3001: 19 Hessians-with-records, 15670 cells (0.613% of patch cells)
+
+## T: tangency points
+A=(19/11,3/11,-17/11) t=(16/11,-34/11) records=1 (W [3001]) distinct-pattern-records=1 cells=2010 | circles through t: 2 | tangent objects 2 curvatures ['33', '88'], det [121] = c1+c2 | G1 control ('c0=33 w=(-49,36) [transposed]', 0) | T FAIL
+  C c0=33 w=(49,30) r=1/33 A_C=(58/33,3/11,-17/11) v=(1, 0) | record 0: tau passing 0/33 (box (68, 25)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=88 w=(127,80) r=1/88 A_C=(19/11,25/88,-17/11) v=(0, 1) | record 0: tau passing 0/88 (box (25, 24)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(17/18,19/18,-13/18) t=(-1/9,-13/9) records=1 (W [3001]) distinct-pattern-records=1 cells=1400 | circles through t: 2 | tangent objects 2 curvatures ['9', '153'], det [162] = c1+c2 | G1 control ('c0=9 w=(17,12)', 0) | T FAIL
+  C c0=9 w=(-1,6) [transposed] r=1/9 A_C=(1,10/9,-2/3) v=(1, 1) | record 0: tau passing 0/9 (box (39, 21)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=153 w=(-17,84) [transposed] r=1/153: pattern unavailable (A_C=(145/153,18/17,-37/51))
+A=(2,0,-5/12) t=(2,-5/6) records=1 (W [3001]) distinct-pattern-records=1 cells=1350 | circles through t: 1 | tangent objects 2 curvatures ['144', '0'], det [144] = c1+c2 | G1 control ('c0=121 w=(-1,66) [transposed]', 0) | T FAIL
+  C c0=144 w=(287,168) r=1/144: pattern unavailable (A_C=(2,1/144,-5/12))
+A=(2,0,-7/12) t=(2,-7/6) records=1 (W [3001]) distinct-pattern-records=1 cells=1350 | circles through t: 1 | tangent objects 2 curvatures ['144', '0'], det [144] = c1+c2 | G1 control ('c0=121 w=(-1,66) [transposed]', 0) | T FAIL
+  C c0=144 w=(287,120) r=1/144: pattern unavailable (A_C=(2,1/144,-7/12))
+A=(35/18,1/18,-7/18) t=(17/9,-7/9) records=1 (W [3001]) distinct-pattern-records=1 cells=1319 | circles through t: 2 | tangent objects 2 curvatures ['9', '153'], det [162] = c1+c2 | G1 control ('c0=9 w=(-17,12) [transposed]', 0) | T FAIL
+  C c0=9 w=(17,12) r=1/9 A_C=(2,1/9,-1/3) v=(1, 1) | record 0: tau passing 0/9 (box (39, 21)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=153 w=(289,186) r=1/153: pattern unavailable (A_C=(298/153,1/17,-20/51))
+A=(35/18,1/18,-13/18) t=(17/9,-13/9) records=1 (W [3001]) distinct-pattern-records=1 cells=1278 | circles through t: 2 | tangent objects 2 curvatures ['9', '153'], det [162] = c1+c2 | G1 control ('c0=9 w=(-17,12) [transposed]', 0) | T FAIL
+  C c0=9 w=(17,6) r=1/9 A_C=(2,1/9,-2/3) v=(1, 1) | record 0: tau passing 0/9 (box (39, 21)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=153 w=(289,84) r=1/153: pattern unavailable (A_C=(298/153,1/17,-37/51))
+A=(1,1,-4/9) t=(0,-8/9) records=1 (W [3001]) distinct-pattern-records=1 cells=1148 | circles through t: 2 | tangent objects 2 curvatures ['81', '0'], det [81] = c1+c2 | G1 control ('c0=81 w=(-145,60) [transposed]', 0) | T FAIL
+  C c0=81 w=(1,90) r=1/81: pattern unavailable (A_C=(82/81,1,-4/9))
+  C c0=81 w=(-1,90) [transposed] r=1/81: pattern unavailable (A_C=(1,82/81,-4/9))
+A=(1,1,-19/11) t=(0,-38/11) records=1 (W [3001]) distinct-pattern-records=1 cells=1131 | circles through t: 2 | tangent objects 2 curvatures ['121', '0'], det [121] = c1+c2 | G1 control ('c0=88 w=(127,80)', 0) | T FAIL
+  C c0=121 w=(1,66) r=1/121: pattern unavailable (A_C=(122/121,1,-19/11))
+  C c0=121 w=(-1,66) [transposed] r=1/121 A_C=(1,122/121,-19/11) v=(0, 1) | record 0: tau passing 0/121 (box (25, 24)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(10/9,8/9,-1/3) t=(2/9,-2/3) records=1 (W [3001]) distinct-pattern-records=1 cells=1126 | circles through t: 2 | tangent objects 2 curvatures ['9', '72'], det [81] = c1+c2 | G1 control ('c0=9 w=(17,12)', 0) | T FAIL
+  C c0=9 w=(1,12) r=1/9 A_C=(10/9,1,-1/3) v=(0, 1) | record 0: tau passing 0/9 (box (21, 20)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=72 w=(17,96) r=1/72 A_C=(9/8,8/9,-1/3) v=(1, 0) | record 0: tau passing 0/72 (box (50, 21)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(1,1,-1/6) t=(0,-1/3) records=1 (W [3001]) distinct-pattern-records=1 cells=1071 | circles through t: 2 | tangent objects 2 curvatures ['36', '0'], det [36] = c1+c2 | G1 control ('c0=33 w=(49,36)', 0) | T FAIL
+  C c0=36 w=(1,60) r=1/36: pattern unavailable (A_C=(37/36,1,-1/6))
+  C c0=36 w=(-1,60) [transposed] r=1/36 A_C=(1,37/36,-1/6) v=(0, 1) | record 0: tau passing 0/36 (box (15, 14)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(33/37,41/37,-24/37) t=(-8/37,-48/37) records=1 (W [3001]) distinct-pattern-records=1 cells=891 | circles through t: 2 | tangent objects 2 curvatures ['9', '28'], det [37] = c1+c2 | G1 control ('c0=9 w=(17,12)', 0) | T FAIL
+  C c0=9 w=(-1,6) [transposed] r=1/9 A_C=(1,10/9,-2/3) v=(6, -1) | record 0: tau passing 9/9 (box (77, 14)), big-box 3/3, G2(v->w) passing 0, phi'' ['0', '-1', '2', '-1', '-1', '1'] -> VOID
+  C c0=28 w=(-7,20) [transposed] r=1/28 A_C=(25/28,8/7,-9/14) v=(1, 6) | record 0: tau passing 28/28 (box (82, 5)), big-box 3/3, G2(v->w) passing 0, phi'' ['0', '1', '-1', '1', '0', '0'] -> VOID
+A=(1,1,-3/7) t=(0,-6/7) records=1 (W [3001]) distinct-pattern-records=1 cells=804 | circles through t: 2 | tangent objects 2 curvatures ['49', '0'], det [49] = c1+c2 | G1 control ('c0=49 w=(97,42)', 0) | T FAIL
+  C c0=49 w=(1,56) r=1/49: pattern unavailable (A_C=(50/49,1,-3/7))
+  C c0=49 w=(-1,56) [transposed] r=1/49 A_C=(1,50/49,-3/7) v=(0, 1) | record 0: tau passing 0/49 (box (17, 16)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(26/15,4/15,-37/15) t=(22/15,-74/15) records=1 (W [3001]) distinct-pattern-records=1 cells=760 | circles through t: 2 | tangent objects 2 curvatures ['12', '33'], det [45] = c1+c2 | G1 control ('c0=12 w=(-17,12) [transposed]', 0) | T FAIL
+  C c0=12 w=(17,12) r=1/12 A_C=(7/4,1/3,-5/2) v=(1, -2) | record 0: tau passing 0/12 (box (34, 9)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=33 w=(49,36) r=1/33 A_C=(58/33,3/11,-27/11) v=(2, 1) | record 0: tau passing 0/33 (box (69, 10)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(26/15,4/15,-22/15) t=(22/15,-44/15) records=1 (W [3001]) distinct-pattern-records=1 cells=752 | circles through t: 2 | tangent objects 2 curvatures ['12', '33'], det [45] = c1+c2 | G1 control ('c0=12 w=(-17,12) [transposed]', 0) | T FAIL
+  C c0=12 w=(17,12) r=1/12 A_C=(7/4,1/3,-3/2) v=(1, -2) | record 0: tau passing 0/12 (box (34, 9)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=33 w=(49,36) r=1/33 A_C=(58/33,3/11,-16/11) v=(2, 1) | record 0: tau passing 0/33 (box (69, 10)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(7/4,1/4,-3/2) t=(3/2,-3) records=1 (W [3001]) distinct-pattern-records=1 cells=725 | circles through t: 2 | tangent objects 2 curvatures ['4', '12'], det [16] = c1+c2 | G1 control ('c0=4 w=(1,4)', 0) | T FAIL
+  C c0=4 w=(7,4) r=1/4 A_C=(2,1/4,-3/2) v=(1, 0) | record 0: tau passing 0/4 (box (10, 11)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=12 w=(17,12) r=1/12 A_C=(7/4,1/3,-3/2) v=(0, 1) | record 0: tau passing 0/12 (box (11, 10)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(4/3,2/3,-3/2) t=(2/3,-3) records=1 (W [3001]) distinct-pattern-records=1 cells=588 | circles through t: 2 | tangent objects 2 curvatures ['12', '24'], det [36] = c1+c2 | G1 control ('c0=12 w=(17,12)', 0) | T FAIL
+  C c0=12 w=(7,12) r=1/12 A_C=(4/3,3/4,-3/2) v=(0, 1) | record 0: tau passing 0/12 (box (15, 14)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=24 w=(17,24) r=1/24 A_C=(11/8,2/3,-3/2) v=(1, 0) | record 0: tau passing 0/24 (box (18, 15)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(1/3,5/3,-1/2) t=(-4/3,-1) records=1 (W [3001]) distinct-pattern-records=1 cells=568 | circles through t: 2 | tangent objects 2 curvatures ['12', '24'], det [36] = c1+c2 | G1 control ('c0=12 w=(17,12)', 0) | T FAIL
+  C c0=12 w=(-17,12) [transposed] r=1/12 A_C=(1/3,7/4,-1/2) v=(0, 1) | record 0: tau passing 0/12 (box (15, 14)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=24 w=(-31,24) [transposed] r=1/24 A_C=(3/8,5/3,-1/2) v=(1, 0) | record 0: tau passing 0/24 (box (18, 15)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(4/3,2/3,-5/2) t=(2/3,-5) records=1 (W [3001]) distinct-pattern-records=1 cells=459 | circles through t: 2 | tangent objects 2 curvatures ['12', '24'], det [36] = c1+c2 | G1 control ('c0=12 w=(17,12)', 0) | T FAIL
+  C c0=12 w=(7,12) r=1/12 A_C=(4/3,3/4,-5/2) v=(0, 1) | record 0: tau passing 0/12 (box (15, 14)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=24 w=(17,24) r=1/24 A_C=(11/8,2/3,-5/2) v=(1, 0) | record 0: tau passing 0/24 (box (18, 15)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+A=(5/3,1/3,-5/2) t=(4/3,-5) records=1 (W [3001]) distinct-pattern-records=1 cells=450 | circles through t: 2 | tangent objects 2 curvatures ['12', '24'], det [36] = c1+c2 | G1 control ('c0=12 w=(-17,12) [transposed]', 0) | T FAIL
+  C c0=12 w=(17,12) r=1/12 A_C=(7/4,1/3,-5/2) v=(1, 0) | record 0: tau passing 0/12 (box (14, 15)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+  C c0=24 w=(31,24) r=1/24 A_C=(5/3,3/8,-5/2) v=(0, 1) | record 0: tau passing 0/24 (box (15, 14)), big-box 0/0, G2(v->w) passing 0, phi'' [] -> FAIL
+
+## O: other Hessians
+A=(37/21,8/35,-4/7) centre=(23/15,-8/7) r=-1/105 records=1 (W [3001]) cells=1177 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=105, w=(161,-120)) in packing, det [105] = c0
+A=(37/21,8/35,-3/7) centre=(23/15,-6/7) r=-1/105 records=1 (W [3001]) cells=1177 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=105, w=(161,-90)) in packing, det [105] = c0
+A=(1/7,311/168,-9/14) centre=(-41/24,-9/7) r=-1/168 records=1 (W [3001]) cells=1056 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=168, w=(-287,-216)) in packing, det [168] = c0
+A=(3/11,151/88,-28/11) centre=(-127/88,-56/11) r=-1/88 records=1 (W [3001]) cells=1055 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=88, w=(-127,-448)) in packing, det [88] = c0
+A=(1,99/100,-7/10) centre=(1/100,-7/5) r=-1/100 records=1 (W [3001]) cells=1024 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=100, w=(1,-140)) in packing, det [100] = c0
+A=(1/9,15/8,-5/3) centre=(-127/72,-10/3) r=-1/72 records=1 (W [3001]) cells=964 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=72, w=(-127,-240)) in packing, det [72] = c0
+A=(0,287/144,-7/12) centre=(-287/144,-7/6) r=-1/144 records=1 (W [3001]) cells=921 -> O2 wall-touching | twin: A_C - r_C I, C = (c0=144, w=(-287,-168)) in packing, det [144] = c0
+A=(0,241/121,-7/11) centre=(-241/121,-14/11) r=-1/121 records=1 (W [3001]) cells=899 -> O2 wall-touching | twin: A_C - r_C I, C = (c0=121, w=(-241,-154)) in packing, det [121] = c0
+A=(0,241/121,-8/11) centre=(-241/121,-16/11) r=-1/121 records=1 (W [3001]) cells=848 -> O2 wall-touching | twin: A_C - r_C I, C = (c0=121, w=(-241,-176)) in packing, det [121] = c0
+A=(1/9,15/8,-8/3) centre=(-127/72,-16/3) r=-1/72 records=1 (W [3001]) cells=799 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=72, w=(-127,-384)) in packing, det [72] = c0
+A=(1/9,15/8,-7/3) centre=(-127/72,-14/3) r=-1/72 records=1 (W [3001]) cells=799 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=72, w=(-127,-336)) in packing, det [72] = c0
+A=(10/9,7/8,-5/3) centre=(17/72,-10/3) r=-1/72 records=1 (W [3001]) cells=791 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=72, w=(17,-240)) in packing, det [72] = c0
+A=(10/9,7/8,-4/3) centre=(17/72,-8/3) r=-1/72 records=1 (W [3001]) cells=707 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=72, w=(17,-192)) in packing, det [72] = c0
+A=(0,199/100,-3/10) centre=(-199/100,-3/5) r=-1/100 records=1 (W [3001]) cells=704 -> O2 wall-touching | twin: A_C - r_C I, C = (c0=100, w=(-199,-60)) in packing, det [100] = c0
+A=(0,199/100,-7/10) centre=(-199/100,-7/5) r=-1/100 records=1 (W [3001]) cells=682 -> O2 wall-touching | twin: A_C - r_C I, C = (c0=100, w=(-199,-140)) in packing, det [100] = c0
+A=(0,161/81,-4/9) centre=(-161/81,-8/9) r=-1/81 records=1 (W [3001]) cells=633 -> O2 wall-touching | twin: A_C - r_C I, C = (c0=81, w=(-161,-72)) in packing, det [81] = c0
+A=(0,161/81,-2/9) centre=(-161/81,-4/9) r=-1/81 records=1 (W [3001]) cells=493 -> O2 wall-touching | twin: A_C - r_C I, C = (c0=81, w=(-161,-36)) in packing, det [81] = c0
+A=(0,161/81,-7/9) centre=(-161/81,-14/9) r=-1/81 records=1 (W [3001]) cells=484 -> O2 wall-touching | twin: A_C - r_C I, C = (c0=81, w=(-161,-126)) in packing, det [81] = c0
+A=(10/9,7/8,-8/3) centre=(17/72,-16/3) r=-1/72 records=1 (W [3001]) cells=457 -> O4 genuinely new | twin: A_C - r_C I, C = (c0=72, w=(17,-384)) in packing, det [72] = c0
+
+## summary
+   ('EXPL det(Lambda_t) = c1 + c2, (c1+c2) t integral, exactly two tangent objects', True) 19
+   ('EXPL other = negative-radius twin of a packing circle, det = c0', True) 19
+   ('G1 control passes (must be 0)', False) 19
+   ('G2 mutant passes (must be 0)', False) 26
+   ('O cells', 'O2') 5664
+   ('O cells', 'O4') 10006
+   ('O class', 'O2') 8
+   ('O class', 'O4') 11
+   ('T verdict', 'FAIL') 19
+   ('T1 circles through t', 1) 2
+   ('T1 circles through t', 2) 17

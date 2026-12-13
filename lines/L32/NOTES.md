@@ -503,6 +503,91 @@ A's stored parameters.
 
 This rests on L21's audit that 2.34's consumers never read the third member as an actual piece.
 
+## 9. Non-circle Hessians of L29's catalogue: tangency points and "other" (pre-registered: `PREREG_noncircle.md`, 5751bd9)
+
+Script `noncircle.py` (logs `noncircle_4800.log`, `noncircle_3001.log`); controls `noncircle_control.py` (log
+`noncircle_control.log`). Data: L29's committed true-patch records w4800 / w3001 (exact integer functions; owner maps),
+read-only. Packing circles: annals_odo, K = 400, both sides, plus the unit circles. Everything exact.
+
+**Data scope.**
+- The 7801 catalogue is a summary only (`gen_catalog_7801.txt`), and re-segmenting 7801 here is too slow. I have asked
+  L29 for a dump; when it arrives the tests rerun unchanged.
+- The "non-unique patterns at 6 Hessians" do not occur in the w4800 / w3001 data: every tangency Hessian has exactly
+  one record. They are therefore not addressed yet; this also awaits L29's list.
+
+| W | tangency Hessians (cells, share of patch cells) | other Hessians (cells, share) |
+|---|---|---|
+| 4800 | 38 (57,734; 0.852%) | 15 (14,337; 0.212%) |
+| 3001 | 19 | 19 |
+
+### 9.1 Tangency points: the pre-registered rank-1-limit hypothesis is FALSE
+
+**T2 hypothesis:** F_t = F_C∘τ − φ(v·x) + affine, for a packing circle C through t, where A_C − A_t = κ v vᵀ.
+- **Result: FAIL on 38 / 38 (4800) and 19 / 19 (3001).** No (C, τ) passes, for any circle whose pattern is available.
+  - At 4800, 37 circle checks had no pattern available: curvature 49 to 153, not in that catalogue.
+  - Every tangency Hessian has at least one testable circle.
+- **Gates.**
+  - G1 (a circle NOT through t): 0 passes.
+  - G2 (v -> w mutant): 0 passes.
+  - Positive control: F' := F_C − ⌊(v·x)²/2⌋ is found at τ = 0 only, for 12 / 12 (circle, v) pairs, and its v -> w
+    mutant fails (`noncircle_control.py`). So the test is sound and not vacuous.
+- **Verdict.** A tangency pattern is NOT "a neighbour circle's pattern minus a one-dimensional function". The
+  pre-registered T criterion fails. The diagnostic min-form test was not run: with φ free it is not an exact identity
+  test without further input.
+
+**T1, with one deviation.** The circles through t number 2 in 32 cases and 1 in 6 cases (4800).
+- The 6 one-circle cases are tangency points with a band LINE (x = 0, ±2). Lines were not in the pre-registered
+  object list.
+- At t on x = 0, the "two" circles found are one circle and its mirror image across the line x = 0. The tangent
+  objects are that circle and the line.
+
+**Exploratory finding (not pre-registered): exact, 38 / 38 and 19 / 19.** The two tangent objects (circle or line) at t
+have curvatures c1, c2, with a line counting 0. In every case:
+- **det Λ_t = c1 + c2**;
+- (c1 + c2)·t is integral.
+
+So t behaves as a degenerate circle in LPS's own parametrisation: curvature c1 + c2, w = w1 + w2, radius 0. Examples:
+33 + 88 = 121; 9 + 153 = 162; 4 + 76 = 80; a circle of curvature 64 tangent to the line x = −2 gives 64.
+
+This points to the construction: build the odometer of the degenerate data (c1 + c2, w1 + w2) directly, e.g. as the
+limit of the chain of circles tangent to both C1 and C2, whose curvatures grow quadratically toward t. I did not do
+this. It is the natural next test.
+
+### 9.2 "Other" Hessians: classification as pre-registered, plus a structural identification
+
+**Pre-registered classes (first rule wins).**
+
+| class | 4800: Hessians (cells) | 3001: Hessians (cells) |
+|---|---|---|
+| O1 rank-1 relative of a packing circle | 0 (0) | 0 (0) |
+| O2 wall-touching | 8 (8,003) | 8 (5,664) |
+| O3 band-adjacent | 0 (0) | 0 (0) |
+| O4 genuinely new | 7 (6,334) | 11 (10,006) |
+
+**Exploratory, exact.** 33 of the 34 "other" Hessians (14 / 15 at 4800, 19 / 19 at 3001) are **negative-radius twins
+of packing circles**: A = A_C − r_C·I for a packing circle C. Equivalently, they have C's centre and radius −r_C.
+- Every such C is in annals_odo's enumeration.
+- det Λ = c0(C) in every case.
+- The O2 twins are twins of Ford-type circles touching the band lines: c0 = 81, 100, 121, 144.
+- The twin's pattern is NOT C's pattern under translation, the 8 square symmetries, or complement e -> 3 − e. Checked
+  where C's pattern is available. The lattices differ, with equal determinant.
+
+So, under the walls rule, the "genuinely new" O4 Hessians are one structured family: negative-radius twins of packing
+circles. Their patterns still come from data. A construction (an odometer for the twin data (c0, w, radius −1/c0)) is
+the open item.
+
+**The one unexplained Hessian:** (1/19, 113/57, −24/19) at 4800, with r = 2/57 and 709 cells. Its O1 test against the
+internally tangent circle c0 = 16 is VOID (all 16 τ pass), so it is classified O4. It is not a twin.
+
+### 9.3 Status
+
+- **Tangency points.** The pre-registered "rank-1 limit" hypothesis is refuted, gated and controlled. Exact structure:
+  degenerate circles (c1 + c2, w1 + w2). Their patterns are not yet constructed.
+- **Other.** 33 / 34 are identified as negative-radius twins of packing circles (exact data, det = c0). Their patterns
+  are not constructed. 1 is unexplained.
+- **Both remain walls** (data-sourced patterns) until an odometer construction for degenerate and twin data exists. The
+  structural identification says exactly WHAT has to be constructed.
+
 ## 8. Files
 
 - `dt2b_sym.py`, `dt2b_sym.log`: the identity tables (S), (L), (C). `# RESULT PASS`, 73 checks. It runs in about 1.5 s
@@ -512,6 +597,7 @@ This rests on L21's audit that 2.34's consumers never read the third member as a
 - `even_cond.py` (logs `even_cond_sym.log`, `even_cond_val600.log`, `even_cond_mut300.log`): the conditional even-s table and its VAL. `nest_depth.py` (log `nest_depth_600.log`): the negative depth measurement for NL.
 - `nl_descent.py` (logs `nl_descent_300.log`, `nl_descent_600.log`): the rank-1-descent probe (sec. 7.4).
 - `p4face.py` (logs `p4face_sym.log`, `p4face_mut.log`, `p4face_val600.log`, `p4face_val1500.log`): JC 2.49's input proved (sec. 7.5).
+- `PREREG_noncircle.md`, `noncircle.py`, `noncircle_control.py` (logs `noncircle_4800.log`, `noncircle_3001.log`, `noncircle_control.log`): non-circle Hessians (sec. 9).
 - `dt2b_val.py`: the VAL, modes `log`, `rows K`, `chains K`. Logs `dt2b_val_log600.log`, `dt2b_val_rows600.log`,
   `dt2b_val_chains1500.log`. It reads L23 `annals_succ` / `annals_odo` read-only, and its matcher is copied from L27
   `ydeep.py`.
