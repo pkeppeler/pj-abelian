@@ -29,7 +29,7 @@ col = [xc * (L - xc)] + [int(v[y - 1, xc - 1]) for y in range(1, c + 1)] + [0]
 n = {j: col[j - 1] + col[j + 1] - 2 * col[j] for j in range(1, c + 1)}; b = max(j for j in n if n[j] == 2)
 pts = {'Y0 b/2': max(1, b // 2), 'P0 0.45L': (45 * L) // 100}
 vt = np.zeros((Hq, W), dtype=np.int64); vt[:c] = v
-for case in ('A', 'B'):
+for case in os.environ.get('REPAIR_CASES', 'AB'):
     phi = wf - band
     if case == 'B': phi = np.where(of >= 0, phi, 0)
     phi = np.maximum(phi, 0)
