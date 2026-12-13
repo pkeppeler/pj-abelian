@@ -38,7 +38,7 @@ k(V) = least k >= 0 with T(k) >= V.
   The cost is in the Laplacian deficit, not in the residue as such: by sec. 1.4 a min-of-pieces barrier pays nothing
   for its gaps, if it glues.
 * **Where the window lives [two-piece obstruction proved; localisation is an argument, not a theorem].** On the axis, Y0 and P0 meet tangentially
-  (Y0 - P0 = ((y-b)^2 - (x-xc)^2)/2 + O(1) near the junction), so neither min(Y0, P0) nor max(Y0, P0) is a valid
+  (Y0 - P0 = ((y-b)^2 - (x-xc)^2)/2 + O(1) near the junction), so neither min(Y0, P0) (upper) nor max(Y0, P0) (lower; tangency) is a valid
   barrier near the junction. The junction S(0) is the accumulation point of the seam pieces. A barrier with
   finitely many pieces at a fixed relative scale therefore cannot pass through it, and the window theorem localises to the
   discrete seam near (xc, beta L). This is the same integer L16 and L31 isolate (the crossing rows).
@@ -239,8 +239,10 @@ Reading:
 * On the axis, v = Y0 above b and P0 below, n jumps 2 -> 1, and the two pieces are tangent: on the axis
   Y0 - P0 = (y - b)^2/2 + O(y - b) >= -O(1). Off the axis Y0 - P0 = ((y-b)^2 - (x-xc)^2)/2 + linear, which is negative in
   the left and right wedges. That is where the seam pieces sit (L16 sec. 3, brief sec. 3.4).
-* min(Y0, P0) equals P0 on the axis above b, and P0 there is below v. max(Y0, P0) has a convex crease off-axis with
-  Lap > 1. So neither glues near (xc, b). Any upper barrier must contain seam pieces arbitrarily close to S(0) =
+* min(Y0, P0) equals P0 on the axis above b, and P0 there is below v. max(Y0, P0) fails as a lower barrier because of the
+  tangency: on the axis below b, v = P0 and Y0 - P0 = (y - b)^2/2 + O(y - b) > 0 once |y - b| exceeds an O(1) constant,
+  so max(Y0, P0) > v there. (Its convex crease with Lap > 1 is harmless for a lower barrier; fix from R14 sec. 13.)
+  So neither the min nor the max of the two pieces is a barrier near (xc, b). Any upper barrier must contain seam pieces arbitrarily close to S(0) =
   (xc, beta L), and those pieces accumulate there.
 * So a relative-scale cutoff (finitely many piece types, gaps of relative size < eps filled by min of parents) is
   plausible away from S(0) and the corners. Near S(0) the barrier must be resolved down to lattice scale. The window
