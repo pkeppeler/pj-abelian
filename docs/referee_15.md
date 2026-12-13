@@ -300,7 +300,157 @@ certificate (52 centres, 208 towers) reproduces.
 
 ## 5. L25 ledger, CHAINS.md
 
-*In progress.*
+Two versions are refereed:
+- the merged text at 84ea6db, which is what the orchestrator named;
+- the line's newer commit **44db0ce** on `claude/line-L25-chains`. It is not merged. It rewrites Lemma U with the
+  invariant diagonal and replaces 9.8's cross-pair step by telescoping through R^-, and adds `unit_cross.py`.
+
+Rerun from clean trees, both IDENTICAL to the committed logs:
+- 84ea6db: `k2proof.py 1500`, `mproof.py 1500`, `u_check.py 1500`, `bs_check.py 1500`, `lemma96.py 1500`;
+- 44db0ce: `unit_cross.py 1500`.
+
+### 5.1 Sec. 2.5, the DIAG' step lemma: PASS
+
+Read line by line.
+- **(T0).** S- and R-adjacent tiles touch (T3/T4 [cited]). x lies on the simple path ∂D ∩ ∂P, so the path has an
+  edge at x. That edge separates a D-square from a P-square, because the two tiles do not overlap. If D and P owned
+  only the opposite pair sA, sB, no edge at x would do that.
+  - In an R-step the decomposed member owns at most as many squares as P, and the two together own at least 3
+    squares. So P owns 2.
+  - Correct.
+- **E1.** t is adjacent to sB, hence to sA. The edge sA|t has both endpoints in T(k) ∩ T(P), and k and P do not
+  overlap, so this is an edge contact. P is exactly an R-neighbour or an S-placement of D (that is what "admissible,
+  not L*" means), so (k, P) is a Lemma 9.6 pair. The NOREL Diamond patterns are unit-unit, and P owns 2 squares, so
+  it is not a unit. Correct.
+- **E2.** D owns {sA, t}, so k ⊇ {sA, t} and the edge t|sB is an edge contact. Correct.
+- **SPLIT.**
+  - Generic: T6 + Claim 7.5 [cited]. None occur to 1500 (k2proof statistics).
+  - Diamond: L23 10.12's table has no meeting condition. Two unit tiles owning opposite squares at x share no edge,
+    so they are not NOREL. Correct.
+  - Ford: (DF).
+- **Termination.** c(A) + c(B) drops at each step. An admissible unit pair is L*. Correct.
+
+**Upgrade available for (DF-a) (sec. 0.3).**
+- A Ford SPLIT S-step has D owning exactly two squares at x, so x is a non-corner boundary vertex of D. P sits in one
+  of D's eight S-placements, and k owns sA, the square diagonal to P's square.
+- L24's `sssym.py` step B, which I refereed in sec. 1, shows that at every such vertex other than the two same-sign
+  ends, **every** (block owning sA, placement owning sB) pair is in its table of genuine L/S relations. Those
+  relations are sympy identities, re-derived independently in `r15_sssym.py`.
+- So (DF-a) is [proved] for c > 4 in the sec. 4 frame (with the transfer of SS-2), and by exhaustion at c = 4.
+- (DF) is then exactly (DF-b): DIAG never reaches a same-sign-end failure vertex, i.e. (CC') ⟺ (N1) by L26 DF-N.
+- Ledger 0.3 still says (DF-a) is "not done symbolically". FIX L25-5.
+
+### 5.2 Sec. 2.6, Diamond DIAG steps superseded by L23 10.12: PASS
+
+- Every DIAG pair at a Diamond meets at x, so it is REL or NOREL (SEP pairs never meet).
+- NOREL is edge-contact unit-unit, which is impossible for a diagonal pair at x.
+- So all three cases (E1, E2, SPLIT) are REL for all k >= 2, given L23 10.12. R14 sec. 10 passed 10.12. Its SHAPE
+  input, the L23 9.7 Diamond identification, is cited.
+- My item-3 validation V (the sec. 4 Diamond model matches the Def. 7.1/9.3 engine at all 50 Diamond circles to
+  1500) is additional [cert] support for that identification.
+
+### 5.3 Sec. 3, K2: PASS WITH NITS; status [proved mod cited + (DF-b)]
+
+- The four squares lie in A ∪ B, and (ONE) is Lemma C1. Correct.
+- 2-2 with no shared square. Correct.
+- **Case split by T6.** The proof lists S (T_i^s, T_j^-s), P (T_1^s, T_m^s) and O (T_1^+, T_1^-). The same-sign
+  pair (T_2^s, T_3^s) and the same-index pairs (T_2^+, T_2^-) and (T_3^+, T_3^-) are not mentioned. They are
+  excluded only by T6 [cited]. `k2proof.py` would not notice them, since its "P" branch accepts any same-sign pair
+  and its "O" branch any same-index pair.
+  - I instrumented a scratch copy (K = 600). The label pairs met are exactly (1±, 1∓) for O, (1s, 2s) and (1s, 3s)
+    for P, and the six S pairs. (T_2^s, T_3^s) and the same-index 2/3 pairs never occur.
+  - NIT L25-1: state the exclusion and its source (T6) explicitly.
+- **(O).** The other endpoint of τ in foot(Q) is "[cited, implicit]" from the proof of Claim 7.7. That is an
+  implicit Annals step, honestly labelled and [cert] by O4 (8,312/8,312 at 1500). It is the weakest cited link in
+  K2. NIT L25-2: list it in the ledger as [cited, implicit], not merely [cited]. Row K2-O already does this; sec. 5's
+  summary list does not.
+- DIAG at all three cases: sec. 5.1.
+
+Status: K2 is [proved mod cited inputs and (DF)]. With 5.1, (DF) reduces to (DF-b) ⟺ (N1) (L26 DF-N). That is open
+and [cert] to 300.
+
+### 5.4 Sec. 4, (M) and Lemma U
+
+**Lemma W0, Lemma S/U at c_i > 1, Lemma T: PASS (read line by line).**
+- W0: crossed edges avoid R^±, because L meets an edge incident to R^- only at cent(R^-), by (L8.1). The c_i = 1
+  footprint argument (an edge pair shares a side; a δ pair shares no side) is correct.
+- 2-2 and 3-1 opposite-square arguments: correct.
+- Lemma T picks the non-unit direction, which is possible because a generic C0 has at most one unit parent. It uses
+  only c_i > 1 inputs. Correct.
+
+**Lemma U (c_i = 1) in the invariant form δ = ±v(U, C_i).** Three findings.
+
+1. **The L*-closure is correct in the invariant form, and 44db0ce's telescoping is the right proof.**
+   - Endpoint identity (E), checked by hand:
+     - from T0, R^- is the S-placement s = 3: centroid (v - iv)/2, slope i(a - ia)/2 = (a + ia)/2;
+     - from T0' = T0 + v (slope + a), it is the S-placement s = 2: centroid v - (v + iv)/2 = (v - iv)/2, slope
+       a - (a - ia)/2 = (a + ia)/2.
+     - These are equal, so both strings start or end at the same placement.
+   - T0''s string toward T0 runs R^+ → R^- by Lemma 9.5's central symmetry. With L* an equivalence relation, ℛ ∪ 𝒮
+     is one class, and 9.8's cross-pair step is not needed.
+   - This holds with either reading of δ; δ enters only through the inputs below.
+2. **Lemma U is NOT a proof of (U') that avoids (PA_1).** This contradicts UPRIME.md sec. 4 and the brief's
+   description.
+   - Lemma W0 and Lemma S/U take "the interior tiles of ℛ (𝒮) are pieces of T0 (T0')" from input (L9.7), word for
+     word. At c_i = 1 that is (PA_1).
+   - The δ-dependence of Lemma U sits entirely in that input. The geometric steps (W0, C2, the opposite-square
+     argument) are true for either diagonal. (L9.7) is not.
+   - **Witness** (`r15_unitU.py`, class 1 below): with the old parity rule in the translated class, the strings
+     R^- → R^+ contain tiles that are not unit pieces of C_i, in every instance (144/144 at c <= 150). (L9.7) fails
+     there while W0's geometry is unchanged.
+   - So L25's Lemma U and L27's UPRIME share both load-bearing c_i = 1 inputs:
+     - (PA_1) under δ;
+     - the δ slope step (consecutive unit string tiles are L* across a ±δ step).
+   - They differ only in how the two strings are joined: telescoping through R^- in 44db0ce, 9.8 cross pairs at
+     84ea6db, and the face walk (G) in UPRIME.
+   - FIX L25-3: drop "second proof without (PA_1)" (in UPRIME sec. 4) and list (PA_1) under δ as an input of
+     Lemma U.
+3. **The 84ea6db text is not invariant, and its "holds with either diagonal" is wrong.**
+   - It keys δ on the circle's name: ±(1+i) for (1,1), ±(1-i) for (1,1+2i). It says the proof "holds with either
+     diagonal". As finding 2 shows, the input (L9.7) holds only with the correct δ.
+   - 44db0ce states δ = v(U, C_i) invariantly. It should also drop the remaining sentence "The proof below uses
+     only G is a triangulation ...", or say that δ matters through (L9.7)/(PA_1).
+   - At 84ea6db Lemma S/U also uses (L9.8)'s cross pairs at c_i = 1, whose δ-steps need the same [cert] slope step.
+     44db0ce removes that use.
+   - FIX L25-4: merge 44db0ce with the two corrections of findings 2-3.
+
+**My test in two translation classes** (`r15_unitU.py`, log `r15_unitU_1500.log`).
+- Every project script, R14's sec. 14 check and `unit_cross.py` enumerate only the z = 0 translation class. There
+  the parity rule and the invariant rule coincide, so none of them can see R14's Finding 2.
+- I ran R14's engine a second time, translated by z ↦ z + i (base data shifted by J v, as e.lattice.matrix
+  requires; the engine's own asserts pass). In each class, for every generic C0 <= 1500 with a unit parent and both
+  directions, I tested which diagonal makes every interior string tile an actual unit piece of C_i, and Lemma U's
+  conclusions under the invariant δ.
+
+RESULTS_UNITU
+
+**Ledger, sec. 0: PASS WITH FIXES.**
+- **L25-6 (overstatement).** 0.1 says "(U') ... open inputs: none (was open)" and "(M) ... no open input". At
+  84ea6db, (U') and hence (M) at unit-parent directions rest on (PA_1) under δ and the δ slope step:
+  - R14 sec. 14 left both as [cert] (360/360) and asked L23 to re-read (PA_1).
+  - L23's unmerged M24 (82c66b7, REPORT 10.15) claims proofs of both. It is not refereed, and I did not referee it
+    (outside this brief).
+  - The honest status of (M) is therefore [proved mod cited inputs and L23 10.15 (unrefereed), else cert to 1500].
+  - Row U's inputs also cite R14-1 in its uncorrected form. R14 sec. 14 supersedes it.
+- **L25-7 (stale lines).**
+  - Sec. 2.4's last bullet still says Lemma S inherits a [cert] dependency on S81c "T_i^- lies on the string". Row S
+    and R14 say the 8.1/9.7 string steps are proved for c_i > 1.
+  - 0.3 says "(SS) ... now L24's task" and "(LE) [proved] for c > 4; c = 4 finite". After secs. 1-2 here, (SS) is
+    proved (c = 4 by exhaustion) and (LE) is proved for all c.
+- **L25-5** (from 5.1): (DF-a) is proved by L24's sssym; only (DF-b) remains.
+- Rows A, C0, C1, C2, D, D-F, K2-S/P/O, S, T, M: inputs listed correctly. Row D's "Ford c = 4 finite [cert = proof,
+  2 circles]" is right: there are exactly two c = 4 Ford circles up to the vertical shift (sec. 1.3).
+
+### 5.5 Verdicts for item 5
+
+| part | verdict |
+|---|---|
+| sec. 0, ledger | PASS WITH FIXES (L25-5, L25-6, L25-7) |
+| sec. 2.5, DIAG' step lemma | PASS |
+| sec. 2.6, Diamond superseded by L23 10.12 | PASS |
+| sec. 3, K2 | PASS WITH NITS (L25-1, L25-2); proved mod cited + (DF); (DF) = (DF-b) after L25-5 |
+| sec. 4, (M) | PASS WITH FIXES: proved mod cited for c_i > 1 directions and triple points; at c_i = 1 directions it additionally needs (PA_1) under δ and the δ slope step (both [cert]; L23 10.15 claims proofs, unrefereed) |
+| Lemma U, invariant form | **the L*-closure PASSES** (44db0ce: (E) + telescoping, verified by hand and in two translation classes). **The claim "second proof without (PA_1)" FAILS**: witness above, Lemma U consumes (PA_1) through (L9.7) (FIX L25-3, L25-4) |
 
 ## 6. Reruns, mutation runs, citation status
 
