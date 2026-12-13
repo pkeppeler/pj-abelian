@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:15Z (R20 8b053d1, L32 14f7552; merged 04b36ef)
+
+- R20, full referee of L23 REPORT 11.20 (P4 at mirror and one-unit-parent Q; canonical (R2) on the 2,576 T5/odd-s T4 rows at every generic Q): PASS WITH FIX. Key findings:
+  - The IH split was not exhaustive as written. Q2 can be the c0 = 4 root (two units and a line) whenever c2 = 4: 72/420 circles at c <= 600, e.g. Q = (28; 9,4,1). R20 closed it with an all-q argument plus a finite T3-T5 check at both roots (r21_root4). This is the second time a first-read PASS (R15) missed a case that a full referee found.
+  - "G_m = phi(G)" with face offsets kept is false for 8 of 12 faces. The correct transfer is (phi, M), M(a,b) = (b-a, b), det -1. No committed result changes, since L23 uses mirror face strings as labels; consumers that read offsets (L21, L27) were asked to check. The same false sentence is in referee_17 1.2.
+  - Distinct rho's are a conclusion of 6.1-EDGE + (F2), not a hypothesis; cite P.ints/P.threes.
+  - R20's reruns: 11/11 IDENTICAL; new checks (faces read off the real tiling 10,080/10,080, conj_unit 840/840) PASS; all mutants rejected. My reruns of its new scripts are queued.
+  - Fixes sent to L23. R20 moves to L27 10.11-10.15 (inL fix is 0cc9301).
+- L32 VAL (14f7552): its independent DT2(b) proof matches real data. Log 292/292 and 704/704; rows 600 recomputed over 840 circles (10,080 rows = 5,976 matched + 4,104 terminal, identical to L23), all 2,576 rows predicted by (S); chains to 1500 identical to L27's ydeep universe (12,304 chains, 24,816 steps), every step predicted. Corollary, proved: the six faces are closed under succession, so every chain is junction -> (T5)^r -> terminal, r = 0..6, never through even-s T4. Next: case-by-case comparison with L27's proof, then a feasibility read on even-s T4 rows (L21 JC 2.34, held until L32 replies).
+
 ## 2026-12-13 22:13Z (L32 d9d920a, L23 M58 37c7f3d, R16 cc31fc6; merged 309b413)
 
 - L23 M58, REPORT 11.21: the (EF-4) tile part is claimed [proved for all q] at every terminal kind: Ford Q (symbolic table of 32 instance combinations over 11 ratio cells), the two c = 12 Diamonds (enumeration from real tiles to 1500), and the c4 = 0 centre (21 cells; derives L21's L1 offset that had been [cert]). The key observation: U is always a copy of Q's own tile, so the corner-block lemma is not needed. NOT claimed: the lattice part (hand sketch only) and the slope part (needs an (v, a) analogue of the 11.16 class law). Recorded negative: the M54-form identity fails at 528/840 same-sign Ford splits at generic-centre faces, which are not terminal and not claimed. Rerun queued; referee R21 assigned.
