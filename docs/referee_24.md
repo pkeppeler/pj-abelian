@@ -402,8 +402,10 @@ multiset. PIECES 3e should say this.
 ### 11.3 The pre-registration
 * Timing: `gen_catalog.py` with the W = 600 result was committed at 22:55:12, `PREREG_catalog.md` at 22:55:45. The
   file says the text was sent to the orchestrator about 22:52, before the run. I could not confirm that from the
-  orchestrator transcript (the last 100 events do not reach back that far). Status: plausible, not independently
-  verified; the orchestrator can confirm from its own log.
+  orchestrator transcript (the last 100 events do not reach back that far). Follow-up: the orchestrator reports from
+  its own log that L29's message "Pre-registration for 'catalogue from construction', stage W=600, before running" was
+  queued at 22:52:09Z, the first results message at 22:56:14Z, and that PREREG_catalog.md matches the message text.
+  Status: confirmed by the orchestrator (not re-read by me). Fix 5 of 11.5 is closed.
 * The mirror deviation is not a change of criterion. annals_odo enumerates one side (c0 x1 > 0); a mirror Hessian
   (b, a, c) is looked up as its mirror circle, and the search still runs over all 8 signed permutations. The
   normalisation SW (S -> S . swap) only relabels the found orientation; it adds no freedom. I checked SW against S8's
