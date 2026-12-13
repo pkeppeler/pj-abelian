@@ -3302,7 +3302,9 @@ Mutant (r off by one, A_C (2e)): FAIL, 270 of 360 checks at 600. The 90 survivor
 the unit circle's A_C = [[1, 0], [0, 0]] annihilates the vertical e, so no r can be detected; the check is
 correspondingly weaker on those rows.
 
-**Status.** (EF-4) SLOPE at post-Diamond splits: **[proved given FD-ID (under referee R27)]**, plus the other inputs
+**Scope (M74, R25 referee_26).** This covers only the Q-copy case, U = A_n a Q copy, which is the case of L24 14.9 / ef4diam. In 816 of the 1,760 post-Diamond terminals at 1500 (all 640 T5 included), A_n is the big Diamond parent D_{k-1}. That case is not in the enumeration above.
+
+**Status.** (EF-4) SLOPE at post-Diamond splits, Q-copy case: **[proved given FD-ID (under referee R27)]**, plus the other inputs
 above. LAT is trivial (units, Λ = Z²). Together with N23b's tile part (under R25), post-Diamond (EF-4) is complete
 modulo those referees. This is a second route to L27's; the two have not been compared.
 
