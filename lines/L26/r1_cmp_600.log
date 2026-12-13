@@ -1,0 +1,27 @@
+built 1228 circles, 65s
+  traced 100 C0, 38 circles with sets, 65s
+  traced 200 C0, 72 circles with sets, 65s
+  traced 300 C0, 124 circles with sets, 65s
+  traced 400 C0, 176 circles with sets, 66s
+  traced 500 C0, 222 circles with sets, 66s
+  traced 600 C0, 269 circles with sets, 66s
+  traced 700 C0, 300 circles with sets, 67s
+  traced 800 C0, 348 circles with sets, 67s
+   (R1) generic states, distinct (C, x, u) 1080
+   (R1) state [base A] 1832
+   (R1) state [generic level] 456
+   SANITY: pi_u has 2 endpoints (triple points) 2160
+   SANITY: |A(C)| = 6 360
+   base: T0 junction, A generic 1832
+   base: T0 junction, A non-generic 1528
+   base: c4 = 0 centre, A non-generic 216
+   circles with owner-based sets 360
+   control: two-square two-tile vertex of dT in J_u (a joint) 4088
+   generic depth 0 1832
+   generic depth 1 368
+   generic depth 2 72
+   generic depth 3 16
+   owner (c_i = 1): unit piece present in the hierarchy chain 31936
+   trace end: Ford split 3576
+   xcheck: hierarchy C_i piece at x = ct_predict U 2288
+RESULT (R1) PASS | K = 600 | states 2288 (distinct 1080) | time 67s
