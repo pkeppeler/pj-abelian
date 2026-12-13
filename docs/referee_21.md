@@ -376,7 +376,7 @@ is removed. Logs are in the scratch dir; the committed ones are the reference.
 - In (E2), A_n owns exactly two squares at x, by the two-owner pattern above, which is DT1's hypothesis.
 
 **DT1 and DT2 as used.**
-- DT1 is in sec. 12 (pending).
+- DT1: sec. 12a (PASS).
 - DT2(a): the junction sources are T4 with odd s. This follows from P2/P2m (rerun IDENTICAL, sec. 1.1).
 - DT2(b) is cited, per the brief (10.16 / L32).
 
