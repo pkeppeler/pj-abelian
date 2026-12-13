@@ -592,3 +592,15 @@ script from a clean copy, mutates inputs, and states exactly what each proves fo
 and what is cited or certified only.
 
 Deliverable: docs/referee_19.md, and analysis/referee_19/ for scripts and logs.
+
+## R19: referee for the Ford frame equivariance (FE) and the double decomposition  (branch `claude/referee-19`)
+
+L23 REPORT 11.16 (FE: four frame classes g_C in {iz, -z, -i conj z, conj z}; class law CL by the successor rule;
+EQ; VAL) is LAYOUT (i) for the Ford base table, and L21's c4z_derive (JC.md 2.42) now uses it to prove c4 = 0.
+The double-decomposition step (REPORT 11.14, M41: Q4+-/Q4- pieces, breakpoint 2) is used by the Ford T6 checks.
+R16 proposed the FE route and R18 declined to extend its brief, so neither has refereed them. R18 notes that its
+r19_rho_step and r19_ford96 N5r cover the rho class (v' = -i v) only; the reflection classes (-i conj z, conj z)
+are covered by nothing. R19 referees both items in full (PASS / FIX / FAIL per item), reruns every cited script from
+a clean copy, mutates inputs, and states what is proved for all q and what is cited or certified only.
+
+Deliverable: docs/referee_20.md, and analysis/referee_20/ for scripts and logs.
