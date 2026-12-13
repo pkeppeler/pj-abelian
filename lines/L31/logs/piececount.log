@@ -47,3 +47,11 @@ W=2008 candidate (378, 0, 1368): max(u - v) = 126, min 0
       patches of v_inf meeting it: 3 (of 454 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 326 in 16 components (largest 69)
       patches of candidate u meeting it: 4 (of 433 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 1714 in 1 components (largest 1714)
 W=2008 candidate (377, 0, 1369): max(u - v) = 128, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 294 cells, rows 378..379, columns 931..1078 (scaled rows 0.188..0.189, columns 0.464..0.537)
+      patches of v_inf meeting it: 1 (of 454 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+      patches of candidate u meeting it: 3 (of 438 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 146 in 1 components (largest 146)
+    largest removable set R: 1826428 cells, rows 200..1368, columns 1..2008 (scaled rows 0.100..0.681, columns 0.000..1.000)
+      patches of v_inf meeting it: 263 (of 454 in the strip); patches with >= 1% of its cells: 7; unsegmented cells 431436 in 1016 components (largest 24054)
+      patches of candidate u meeting it: 263 (of 438 in the strip); patches with >= 1% of its cells: 7; unsegmented cells 436591 in 1105 components (largest 28195)
+W=2502 candidate (471, 0, 1705): max(u - v) = 131, min 0
