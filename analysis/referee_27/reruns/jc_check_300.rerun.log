@@ -1,0 +1,17 @@
+jc_check.py: K = 300, generic circles
+  centre (x, y): JC holds: 104
+  centre: min depth of P below A = 1: 104
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 48
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 56
+  centre: witness Q: Q under B or C (the subtiles owning the other squares): 104
+  junction (x, y): JC holds: 1152
+  junction: min depth of P below A = 1: 416
+  junction: min depth of P below A = 2: 536
+  junction: min depth of P below A = 3: 144
+  junction: min depth of P below A = 4: 32
+  junction: min depth of P below A = 5: 16
+  junction: min depth of P below A = 6: 8
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 248
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 904
+  junction: witness Q: Q under B or C (the subtiles owning the other squares): 1152
+RESULT: PASS

@@ -1,0 +1,130 @@
+c4z_layout.py: K = 600
+  ('c4=0 X', 'n = a + b', True, 'D4 classes matching canonical layout', (0,)) 54
+  ('c4=0 X', 'n = a + b', True, 'D4 classes matching canonical layout', (3,)) 54
+  ('T1 labelled orientation', (1, '+'), 'a<b', 'X class', 0, 'D4 h with fcz3 labels', (5, 7)) 27
+  ('T1 labelled orientation', (1, '+'), 'a<b', 'X class', 3, 'D4 h with fcz3 labels', (5, 7)) 27
+  ('T1 labelled orientation', (1, '+'), 'a>b', 'X class', 0, 'D4 h with fcz3 labels', (1, 3)) 27
+  ('T1 labelled orientation', (1, '+'), 'a>b', 'X class', 3, 'D4 h with fcz3 labels', (1, 3)) 27
+  ('T1 labelled orientation', (1, '-'), 'a<b', 'X class', 0, 'D4 h with fcz3 labels', (5, 7)) 27
+  ('T1 labelled orientation', (1, '-'), 'a<b', 'X class', 3, 'D4 h with fcz3 labels', (5, 7)) 27
+  ('T1 labelled orientation', (1, '-'), 'a>b', 'X class', 0, 'D4 h with fcz3 labels', (1, 3)) 27
+  ('T1 labelled orientation', (1, '-'), 'a>b', 'X class', 3, 'D4 h with fcz3 labels', (1, 3)) 27
+  ('T1 rule', (1, '+'), 'coset', 'A', 'a<b') 54
+  ('T1 rule', (1, '+'), 'coset', 'B', 'a>b') 54
+  ('T1 rule', (1, '-'), 'coset', 'A', 'a<b') 54
+  ('T1 rule', (1, '-'), 'coset', 'B', 'a>b') 54
+  ('T2+ a>b junction (0,-a) owners', 'o<m-o', 'line idx', (2,), (((2, '-'),), ((1, '-'),)), 'h', (1, 3)) 34
+  ('T2+ a>b junction (0,-a) owners', 'o>m-o', 'line idx', (1,), (((1, '-'),), ((3, '-'),)), 'h', (1, 3, 5, 7)) 1
+  ('T2+ a>b junction (0,-a) owners', 'o>m-o', 'line idx', (1,), (((1, '-'),), ((3, '-'),)), 'h', (5, 7)) 18
+  ('T2+ a>b junction (0,-a) owners', 'o>m-o', 'line idx', (2,), (((2, '-'),), ((1, '-'),)), 'h', (1, 3, 5, 7)) 1
+  ('T23 labelled orientation', (2, '+'), 'a<b', 'm < other', 'D4 h with fcz3 labels', (1, 3), 'm1==m2', False) 16
+  ('T23 labelled orientation', (2, '+'), 'a<b', 'm < other', 'D4 h with fcz3 labels', (1, 3, 5, 7), 'm1==m2', True) 10
+  ('T23 labelled orientation', (2, '+'), 'a<b', 'm < other', 'D4 h with fcz3 labels', (5, 7), 'm1==m2', False) 8
+  ('T23 labelled orientation', (2, '+'), 'a>b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (1, 3), 'm1==m2', False) 34
+  ('T23 labelled orientation', (2, '+'), 'a>b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (1, 3, 5, 7), 'm1==m2', True) 2
+  ('T23 labelled orientation', (2, '+'), 'a>b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (5, 7), 'm1==m2', False) 18
+  ('T23 labelled orientation', (2, '-'), 'a<b', 'm < other', 'D4 h with fcz3 labels', (1, 3), 'm1==m2', False) 16
+  ('T23 labelled orientation', (2, '-'), 'a<b', 'm < other', 'D4 h with fcz3 labels', (1, 3, 5, 7), 'm1==m2', True) 10
+  ('T23 labelled orientation', (2, '-'), 'a<b', 'm < other', 'D4 h with fcz3 labels', (5, 7), 'm1==m2', False) 8
+  ('T23 labelled orientation', (2, '-'), 'a>b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (1, 3), 'm1==m2', False) 34
+  ('T23 labelled orientation', (2, '-'), 'a>b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (1, 3, 5, 7), 'm1==m2', True) 2
+  ('T23 labelled orientation', (2, '-'), 'a>b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (5, 7), 'm1==m2', False) 18
+  ('T23 labelled orientation', (3, '+'), 'a<b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (1, 3), 'm1==m2', False) 18
+  ('T23 labelled orientation', (3, '+'), 'a<b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (1, 3, 5, 7), 'm1==m2', True) 2
+  ('T23 labelled orientation', (3, '+'), 'a<b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (5, 7), 'm1==m2', False) 34
+  ('T23 labelled orientation', (3, '+'), 'a>b', 'm < other', 'D4 h with fcz3 labels', (1, 3), 'm1==m2', False) 8
+  ('T23 labelled orientation', (3, '+'), 'a>b', 'm < other', 'D4 h with fcz3 labels', (1, 3, 5, 7), 'm1==m2', True) 10
+  ('T23 labelled orientation', (3, '+'), 'a>b', 'm < other', 'D4 h with fcz3 labels', (5, 7), 'm1==m2', False) 16
+  ('T23 labelled orientation', (3, '-'), 'a<b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (1, 3), 'm1==m2', False) 18
+  ('T23 labelled orientation', (3, '-'), 'a<b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (1, 3, 5, 7), 'm1==m2', True) 2
+  ('T23 labelled orientation', (3, '-'), 'a<b', 'parents {other, m-other}', 'D4 h with fcz3 labels', (5, 7), 'm1==m2', False) 34
+  ('T23 labelled orientation', (3, '-'), 'a>b', 'm < other', 'D4 h with fcz3 labels', (1, 3), 'm1==m2', False) 8
+  ('T23 labelled orientation', (3, '-'), 'a>b', 'm < other', 'D4 h with fcz3 labels', (1, 3, 5, 7), 'm1==m2', True) 10
+  ('T23 labelled orientation', (3, '-'), 'a>b', 'm < other', 'D4 h with fcz3 labels', (5, 7), 'm1==m2', False) 16
+  ('T23 line slot', (2, '+'), 'a<b', 'line slot', (1,), 'm vs other', 'm<other', 'P1 den = max?', True) 13
+  ('T23 line slot', (2, '+'), 'a<b', 'line slot', (2,), 'm vs other', 'm<other', 'P1 den = max?', True) 21
+  ('T23 line slot', (2, '+'), 'a>b', 'line slot', (1,), 'm vs other', 'm>other', 'P1 den = max?', True) 19
+  ('T23 line slot', (2, '+'), 'a>b', 'line slot', (2,), 'm vs other', 'm>other', 'P1 den = max?', True) 35
+  ('T23 line slot', (2, '-'), 'a<b', 'line slot', (1,), 'm vs other', 'm<other', 'P1 den = max?', True) 13
+  ('T23 line slot', (2, '-'), 'a<b', 'line slot', (2,), 'm vs other', 'm<other', 'P1 den = max?', True) 21
+  ('T23 line slot', (2, '-'), 'a>b', 'line slot', (1,), 'm vs other', 'm>other', 'P1 den = max?', True) 19
+  ('T23 line slot', (2, '-'), 'a>b', 'line slot', (2,), 'm vs other', 'm>other', 'P1 den = max?', True) 35
+  ('T23 line slot', (3, '+'), 'a<b', 'line slot', (1,), 'm vs other', 'm>other', 'P1 den = max?', True) 35
+  ('T23 line slot', (3, '+'), 'a<b', 'line slot', (2,), 'm vs other', 'm>other', 'P1 den = max?', True) 19
+  ('T23 line slot', (3, '+'), 'a>b', 'line slot', (1,), 'm vs other', 'm<other', 'P1 den = max?', True) 21
+  ('T23 line slot', (3, '+'), 'a>b', 'line slot', (2,), 'm vs other', 'm<other', 'P1 den = max?', True) 13
+  ('T23 line slot', (3, '-'), 'a<b', 'line slot', (1,), 'm vs other', 'm>other', 'P1 den = max?', True) 35
+  ('T23 line slot', (3, '-'), 'a<b', 'line slot', (2,), 'm vs other', 'm>other', 'P1 den = max?', True) 19
+  ('T23 line slot', (3, '-'), 'a>b', 'line slot', (1,), 'm vs other', 'm<other', 'P1 den = max?', True) 21
+  ('T23 line slot', (3, '-'), 'a>b', 'line slot', (2,), 'm vs other', 'm<other', 'P1 den = max?', True) 13
+  ('T23 m>o rule per label', (2, '+'), 'o < m-o', 'line slot idx', (2,)) 34
+  ('T23 m>o rule per label', (2, '+'), 'o = m-o', 'line slot idx', (1,)) 1
+  ('T23 m>o rule per label', (2, '+'), 'o = m-o', 'line slot idx', (2,)) 1
+  ('T23 m>o rule per label', (2, '+'), 'o > m-o', 'line slot idx', (1,)) 18
+  ('T23 m>o rule per label', (2, '-'), 'o < m-o', 'line slot idx', (2,)) 34
+  ('T23 m>o rule per label', (2, '-'), 'o = m-o', 'line slot idx', (1,)) 1
+  ('T23 m>o rule per label', (2, '-'), 'o = m-o', 'line slot idx', (2,)) 1
+  ('T23 m>o rule per label', (2, '-'), 'o > m-o', 'line slot idx', (1,)) 18
+  ('T23 m>o rule per label', (3, '+'), 'o < m-o', 'line slot idx', (1,)) 34
+  ('T23 m>o rule per label', (3, '+'), 'o = m-o', 'line slot idx', (1,)) 1
+  ('T23 m>o rule per label', (3, '+'), 'o = m-o', 'line slot idx', (2,)) 1
+  ('T23 m>o rule per label', (3, '+'), 'o > m-o', 'line slot idx', (2,)) 18
+  ('T23 m>o rule per label', (3, '-'), 'o < m-o', 'line slot idx', (1,)) 34
+  ('T23 m>o rule per label', (3, '-'), 'o = m-o', 'line slot idx', (1,)) 1
+  ('T23 m>o rule per label', (3, '-'), 'o = m-o', 'line slot idx', (2,)) 1
+  ('T23 m>o rule per label', (3, '-'), 'o > m-o', 'line slot idx', (2,)) 18
+  ('T23 m>o rule', 'o < m-o', 'line slot idx', (1,), 'slot of o', (2,)) 68
+  ('T23 m>o rule', 'o < m-o', 'line slot idx', (2,), 'slot of o', (1,)) 68
+  ('T23 m>o rule', 'o = m-o', 'line slot idx', (1,), 'slot of o', (0, 2)) 4
+  ('T23 m>o rule', 'o = m-o', 'line slot idx', (2,), 'slot of o', (0, 1)) 4
+  ('T23 m>o rule', 'o > m-o', 'line slot idx', (1,), 'slot of o', (0,)) 36
+  ('T23 m>o rule', 'o > m-o', 'line slot idx', (2,), 'slot of o', (0,)) 36
+  ('block', (1, '+'), 'X class', 0, 'coset', 'A', 'line axis', 'horizontal (x)') 27
+  ('block', (1, '+'), 'X class', 0, 'coset', 'B', 'line axis', 'horizontal (x)') 27
+  ('block', (1, '+'), 'X class', 3, 'coset', 'A', 'line axis', 'horizontal (x)') 27
+  ('block', (1, '+'), 'X class', 3, 'coset', 'B', 'line axis', 'horizontal (x)') 27
+  ('block', (1, '-'), 'X class', 0, 'coset', 'A', 'line axis', 'horizontal (x)') 27
+  ('block', (1, '-'), 'X class', 0, 'coset', 'B', 'line axis', 'horizontal (x)') 27
+  ('block', (1, '-'), 'X class', 3, 'coset', 'A', 'line axis', 'horizontal (x)') 27
+  ('block', (1, '-'), 'X class', 3, 'coset', 'B', 'line axis', 'horizontal (x)') 27
+  ('block', (2, '+'), 'X class', 0, 'coset', 'A', 'line axis', 'horizontal (x)') 13
+  ('block', (2, '+'), 'X class', 0, 'coset', 'B', 'line axis', 'horizontal (x)') 25
+  ('block', (2, '+'), 'X class', 0, 'coset', 'sym', 'line axis', 'horizontal (x)') 6
+  ('block', (2, '+'), 'X class', 3, 'coset', 'A', 'line axis', 'horizontal (x)') 13
+  ('block', (2, '+'), 'X class', 3, 'coset', 'B', 'line axis', 'horizontal (x)') 25
+  ('block', (2, '+'), 'X class', 3, 'coset', 'sym', 'line axis', 'horizontal (x)') 6
+  ('block', (2, '+'), 'unit') 20
+  ('block', (2, '-'), 'X class', 0, 'coset', 'A', 'line axis', 'horizontal (x)') 13
+  ('block', (2, '-'), 'X class', 0, 'coset', 'B', 'line axis', 'horizontal (x)') 25
+  ('block', (2, '-'), 'X class', 0, 'coset', 'sym', 'line axis', 'horizontal (x)') 6
+  ('block', (2, '-'), 'X class', 3, 'coset', 'A', 'line axis', 'horizontal (x)') 13
+  ('block', (2, '-'), 'X class', 3, 'coset', 'B', 'line axis', 'horizontal (x)') 25
+  ('block', (2, '-'), 'X class', 3, 'coset', 'sym', 'line axis', 'horizontal (x)') 6
+  ('block', (2, '-'), 'unit') 20
+  ('block', (3, '+'), 'X class', 0, 'coset', 'A', 'line axis', 'horizontal (x)') 25
+  ('block', (3, '+'), 'X class', 0, 'coset', 'B', 'line axis', 'horizontal (x)') 13
+  ('block', (3, '+'), 'X class', 0, 'coset', 'sym', 'line axis', 'horizontal (x)') 6
+  ('block', (3, '+'), 'X class', 3, 'coset', 'A', 'line axis', 'horizontal (x)') 25
+  ('block', (3, '+'), 'X class', 3, 'coset', 'B', 'line axis', 'horizontal (x)') 13
+  ('block', (3, '+'), 'X class', 3, 'coset', 'sym', 'line axis', 'horizontal (x)') 6
+  ('block', (3, '+'), 'unit') 20
+  ('block', (3, '-'), 'X class', 0, 'coset', 'A', 'line axis', 'horizontal (x)') 25
+  ('block', (3, '-'), 'X class', 0, 'coset', 'B', 'line axis', 'horizontal (x)') 13
+  ('block', (3, '-'), 'X class', 0, 'coset', 'sym', 'line axis', 'horizontal (x)') 6
+  ('block', (3, '-'), 'X class', 3, 'coset', 'A', 'line axis', 'horizontal (x)') 25
+  ('block', (3, '-'), 'X class', 3, 'coset', 'B', 'line axis', 'horizontal (x)') 13
+  ('block', (3, '-'), 'X class', 3, 'coset', 'sym', 'line axis', 'horizontal (x)') 6
+  ('block', (3, '-'), 'unit') 20
+  ('own-slot rule T1', 'P2<P3', 'zero slot', (1,), 'h', (5, 7)) 108
+  ('own-slot rule T1', 'P2>P3', 'zero slot', (2,), 'h', (1, 3)) 108
+  ('own-slot rule', 'P2<P3', 'zero slot', (1,), 'h', (1, 3, 5, 7)) 24
+  ('own-slot rule', 'P2<P3', 'zero slot', (1,), 'h', (5, 7)) 152
+  ('own-slot rule', 'P2>P3', 'zero slot', (2,), 'h', (1, 3)) 152
+  ('own-slot rule', 'P2>P3', 'zero slot', (2,), 'h', (1, 3, 5, 7)) 24
+RULE ('L1 canonical layout', 'ok') 108
+RULE ('L2 own-slot rule, T1', 'ok') 216
+RULE ('L2 own-slot rule, T2/T3', 'ok') 352
+RULE ('L3 T1 line-slot rule: line in slot 3 iff a > b', 'ok') 216
+RULE ('L3 T2/T3 line-slot rule (m > o, o != m - o)', 'ok') 208
+GATE every rule witnessed (non-vacuous): PASS
+RESULT PASS
