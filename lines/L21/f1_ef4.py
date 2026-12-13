@@ -86,7 +86,8 @@ def main():
     st[("base states", tuple(Counter(b[0] for b in base).most_common()))] += 1
     for kind, C, x, sq2, C0, tA in base:
         word = ""; state = (C, x, sq2); lvl = 0; outcome = None; tabs = tA
-        if C0 not in W0C: W0C[C0] = full_world(quads[C0], (0, 0), (0, 0), 0)
+        if C0 not in W0C:
+            W0C.clear(); W0C[C0] = full_world(quads[C0], (0, 0), (0, 0), 0)   # keep one C0 world (memory)
         W0 = W0C[C0]
         while True:
             C, x, sq2 = state; t_ = ctype(C); word += t_
