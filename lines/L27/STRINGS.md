@@ -84,7 +84,12 @@ exists iff D(P) - m < 0, iff D(P) <= m - 1 (integers). In normal form the height
 
 The maximum is p, because 0 <= q < p. ∎
 
-So Omega is the set of lattice points with 0 <= py - qx <= p - 1. A and B are in Omega (D = 0 <= p - 1).
+So Omega is the set of lattice points with 0 <= py - qx <= p - 1.
+
+A and B are in Omega themselves: D(A) = D(B) = 0, and A - e2, B - e2 are strictly right (D = -p). So the whole
+path, endpoints included, lies in G[Omega], not just its interior.
+
+The adjacent case is p = 1: Omega = {y = 0}, the line AB, and P_k = (k, 0).
 
 **Lemma C (columns).** For each k in Z, Omega ∩ {x = k} = {P_k}, where P_k = (k, ceil(qk/p)). Also P_0 = A and
 P_p = B.
@@ -183,9 +188,14 @@ string(A, B) = string(A, M) followed by string(M, B), with M counted once.
 - cross(d, M) = 1 gives gcd(p, q) = 1.
 - M is not A or B (D(M) = 1), so by (U), M = P_k for some 0 < k < p.
 
-*Coordinates.* Since cross(d, M) = 1, (d, M) is a lattice basis: every P equals alpha d + beta M with integers
+*Coordinates (where det = 1 is used).* Since cross(d, M) = 1, (d, M) is a lattice basis: every P equals alpha d + beta M with integers
 alpha = cross(P, M) and beta = cross(d, P) = D(P). Check: cross(alpha d + beta M, M) = alpha and
-cross(d, alpha d + beta M) = beta. Taking x-coordinates (x(d) = p, x(M) = k):
+cross(d, alpha d + beta M) = beta.
+
+For a general M with cross(d, M) = delta, the coefficients would be cross(P, M)/delta and cross(d, P)/delta, which
+are rational. Unimodularity makes alpha and beta integers. Integrality is what drives every step below: each
+contradiction is "an integer in an open interval of length <= 1 around an integer". The same coordinates also give
+D'(P) = -alpha and D''(P) = alpha + beta - 1 with no denominator. Taking x-coordinates (x(d) = p, x(M) = k):
 
     x(P) = alpha p + beta k.                                                     (*)
 
@@ -350,6 +360,23 @@ except a light treatment of open segments in (F), which can be phrased over ℚ.
 | (U), (F) | 150-250 | (F) needs the segment parametrisation over ℚ and the bound -1 < k < p+1 from t, s in (0, 1). |
 | (S81c), criterion, ADJ | 100-180 | Nonlinear integer inequalities (alpha p + beta k) need `nlinarith` with hints or manual `mul_le_mul` steps. |
 
-Total about 600-1,000 lines. Main risks are the WLOG transport and nonlinear arithmetic automation, not mathematical
+Total about 600-1,000 lines, in about 15 lemmas:
+- R permutes E;
+- det R = 1;
+- cone partition;
+- transport of admissibility, strings, crossings and cross;
+- Lemma O;
+- Lemma C;
+- Lemma P(1) and P(2);
+- Lemma Z;
+- (U) existence and uniqueness;
+- the closed form;
+- (F) in each direction;
+- the basis lemma for det 1;
+- S81c Step 1 and Step 2;
+- the criterion;
+- ADJ.
+
+Verdict: easy in content, moderate in boilerplate. Main risks are the WLOG transport and nonlinear arithmetic automation, not mathematical
 content. A suitable first target is (U) + (S81c) in normal form only (skipping transport), which isolates the real
 content in roughly 300 lines.
