@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--corr"); ap.add_argument("--fill", type=float); ap.add_argument("--save")
     ap.add_argument("--tag", default=""); ap.add_argument("--compare"); ap.add_argument("--resume", action="store_true")
     ap.add_argument("--keepU", action="store_true")
+    ap.add_argument("--lean", action="store_true", help="measure with measure_lean.py (needed at W >= 28800 on 15 GB)")
     a = ap.parse_args()
     W = a.W; H = 3 * W // 2; L_ = W + 1; Wq, Hq = (W + 1) // 2, (H + 1) // 2
     os.makedirs(SCR, exist_ok=True); os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
@@ -105,8 +106,10 @@ def main():
         if a.compare:
             from sandpile.core import load
             ref = load(a.compare, Wq, Hq); rec["matches_reference"] = bool(np.array_equal(ref, eq)); log("cell-for-cell vs %s: %s" % (a.compare, rec["matches_reference"]))
-        from measure import measure
+        if a.lean: from measure_lean import measure
+        else: from measure import measure
         m = measure(eq, Uq, W, H)
+        rec["measure_script"] = "measure_lean.py" if a.lean else "L1/measure.py"
         rec["measure"] = {k: v for k, v in m.items() if k not in ("pieces", "centre_profile")}
         if a.save:
             os.makedirs(a.save, exist_ok=True)
