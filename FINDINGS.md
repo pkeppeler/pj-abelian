@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:45Z (reproducibility checks; P1 paper line)
+
+- **L29 W = 600 does NOT rerun from a clean copy.** In a full `git archive HEAD` checkout with scikit-image installed, exp_cont.py 600 fails after 584 s: L29's pieces.py shadows L6/ustar's pieces module, and the leftwall import fails. It probably works in L29's container only through a cached continuum. Until L29 fixes it, the W = 600 exactness result is [cert, not reproduced by the orchestrator].
+- **L28 K7_2:** the clean rerun gives >= 25 convex pieces, not the reported 28 (see previous entry).
+- **L31 corner_cert:** rerun matches (max square side 25 at W' = 518, 519).
+- **L30 fold_check:** rerun matches.
+- **L23 lemma61_harness 8:** IDENTICAL.
+- **P1 paper line started** (session_01Vp5YgVm2GgyXycUJtPFQwq, brief in docs/lines.md). It will draft a 15-20 page paper stating exactly what is proved and on what, plus an ISSUES.md of status-label conflicts. This follows outside feedback that the project needs a paper and human review before anything else.
+- **A private draft note to Levine, Pegden and Smart** is in the orchestrator's scratchpad for the user to edit and decide on. It is not committed, and nothing has been sent.
+
 ## 2026-12-13 19:35Z (L23 Lemma 6.1; L25 (M); L29 M1; L31 M1; L30, L28, L27, L21 updates; README corrections from outside feedback)
 
 **L23 M23a (d6c719b, REPORT 11.6): Annals Lemma 6.1 is false as literally stated.**
