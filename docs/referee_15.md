@@ -643,3 +643,219 @@ completeness of the corner-pattern list (T6 Ford case / L23 10.13 COMP).
 
 **Verdict: PASS.** Suggested text change: cite sssym step B in place of the T6/COMP completeness. Then (DF-a) is
 [proved] at c > 4 and by exhaustion at c = 4, and (DF) = (DF-b) ⟺ (N1).
+
+# Round 2 (orchestrator's second assignment, at head 208f885)
+
+Independence: I wrote none of the three objects below. I had not read R16's (F2) or L23 11.18 before this round.
+My earlier report does cite L27's JOINTS/W2 chain (sec. 5.6), but only as a dependency; I had not read W2.md sec. 10.
+Scripts and logs for this round are in `analysis/referee_15/round2/`.
+
+## 10. R16's (F2): "no lattice vertex lies in 4 tiles" (docs/referee_17.md sec. 1.1; L23 REPORT 5.3 step 2)
+
+**The proof, line by line** (setting: the tilde tiling of Claim 7.7, with 6.1-EDGE (1)-(4) of REPORT 11.8-11.9).
+1. "If x lies in 4 tiles A, B, C, D in cyclic order, then A and C meet at x."
+   - Four distinct tiles at x own the four squares at x, one each. The opposite pair A, C contains x. Correct.
+2. "Under EDGE no edge at x is in both footprints, so A ∩ C = {x} (a path, hence connected)."
+   - The four lattice edges at x each border two consecutive squares: A|B, B|C, C|D, D|A. None borders both an
+     A-square and a C-square.
+   - So no edge at x lies in both EDGE footprints, nor in I(A) ∩ I(C). (An edge lies in a closed disc of squares
+     iff one of its two squares is in it, and A, C have disjoint interiors.)
+   - Step (2) of 6.1-EDGE (11.9) says I(A) ∩ I(C) is connected and is an arc along common square edges. That
+     intersection is a union of lattice vertices and edges containing x, with no edge at x. So it is {x}. Correct.
+   - Note: 11.9 proves (2) by maximality over **all** pairs with disconnected intersection, not only E-pairs, so (2)
+     applies to {A, C} even before (4) is used.
+3. "But {A, C} ∈ E by (4), and P.ints needs >= 2 common vertices. Contradiction."
+   - (4) is "non-E pairs do not meet", so meeting at x makes {A, C} an E-pair. P.ints (11.7, P3/P4) gives >= 2
+     common vertices. Correct.
+
+**Circularity.** Steps (1)-(4) of 6.1-EDGE as written in 11.8-11.9 never use "no vertex in 4 tiles":
+- (2) uses at most one square outside C, T1, T2 at each endpoint;
+- (4) uses the open-star argument;
+- (3) uses the pinch argument.
+So (F2) is downstream of (1)-(4), as R16 says. **Not circular.**
+
+**The consequences R16 draws** (dual cell complex; a G-connected set with no finite complementary component is a
+closed disc; "touching" by χ(A ∩ B) = 1) are standard once only three cells meet at any vertex and any two of them
+share an edge. The last point holds because, with 3 cells at x and 4 squares, one cell owns two adjacent squares and
+each pair is separated by an edge at x.
+
+**Verdict: PASS.**
+- NIT F2-1: cite 6.1-EDGE step (2) (11.9) explicitly for "A ∩ C is a path", and say that it is proved for all
+  meeting pairs.
+- NIT F2-2: say "EDGE footprint" or "I(A) ∩ I(C)", not "footprints", in step 2. Under Annals' literal IND footprints
+  the vertex sets could share a vertex adjacent to x (11.6's phantom-square issue).
+- The certificate C77 (`annals_tiles73.py`) remains the [cert] cross-check.
+
+## 11. L23 Proposition A and its inputs (REPORT 11.18; adef250, 48080e5)
+
+**Reruns** from a clean copy of 208f885: `annals_r2_sym.py` and `annals_r2.py 600` are both IDENTICAL to the
+committed logs (`round2/annals_r2_sym.log`, `round2/annals_r2_600.log`).
+
+### 11.1 Proposition A: PASS
+
+The proof, read line by line:
+- 6.1-EDGE at level Q gives a tiling dual to G(Q), and (F2) (sec. 10, PASS) gives at most 3 cells per vertex.
+- X, Y, Z own squares at x and have disjoint interiors. If each is a union of cells, the cell holding X's square at
+  x lies in X (likewise for Y and Z), so three distinct cells meet at x, and by (F2) exactly three.
+- Three cells at a vertex of the dual complex are a face, by 6.1-EDGE (3): the 3-tile points are the ρ's.
+- Uniqueness by P4: the ρ(f) + λ are distinct.
+
+All correct.
+
+**Observation (scope).**
+- The proof uses the "unions of cells" hypothesis only locally at x: each member's squares at x lie in cells
+  contained in that member.
+- Stated in that local form, Proposition A has the same proof and a wider reach. See 11.3.
+
+### 11.2 Input (a), `annals_r2_sym.py`: PASS
+
+- Each of the 24 placements i^s (v_i0 ± v_0i)/2 equals ±w_i + A v_01 + B v_02 with integer constants A, B, as an
+  exact identity of linear forms in generic (v21, v32) (v13 = -v21 - v32).
+- Same circle and same centroid means the same tile, so each parent tile is the piece T_i^σ translated by an
+  L_Q = span(v_01, v_02) vector.
+- The inputs match Lemma 5.1 (e.lattice.induct, flip; gamma.tex 897-916, line 904), Def. 9.3's w_i = (v_kj - i v_kj)/2
+  (gamma.tex 1814-1840), and Annals' subtile-lattice offset (sec. 9.1).
+
+**Mutants** (`round2/r2sym_mutants.log`):
+
+| mutant | result | comment |
+|---|---|---|
+| m1: flip v_0i = -i v_i0 | still PASS | equivalent mutant: it negates L_Q's generators (same lattice) and swaps the two offset families, both enumerated |
+| m2: sign of w_1 | FAIL, 8 cases | |
+| m3: one offset perturbed by v_10 ∉ L_Q | FAIL, 2 cases | |
+
+Changing i^s to (-i)^s alone is also equivalent: the same four rotations.
+
+### 11.3 The 348 overlap rows: correctly excluded, and conservatively
+
+- `annals_r2.py` flags a row when x ∈ verts(Q4^- + μ) for a T1+-placed C1 tile. That is a **vertex-level** test.
+- Proposition A fails only if a *square* of the tile at x lies in Q4^- + μ, i.e. in the T1^- + μ cell. Such a square
+  makes x a vertex of the Q4^- part, so every row where the hypothesis can fail is flagged.
+- The exclusion is therefore **sound**: it may over-exclude, but never under-excludes.
+- Counts: 80 (T4, s = 1) + 268 (T5, s = 2) = 348. Coverage (1,408 - 268) + (1,168 - 80) = 2,228 of 6,560. Confirmed.
+
+**My direct test** (`round2/r15_r2local.py`, a patched copy of `annals_r2.py`; log `round2/r15_r2local_600.log`).
+For every row and every member (X, Y, Z), each of its squares at x is located in a tilde L-cell (Q's pieces, T1+
+minus Q4^-, translated by L_Q), and I check that the cell lies inside the member:
+
+| family | rows | local hypothesis holds | cells at x |
+|---|---|---|---|
+| T5, unflagged | 1,140 | 1,140 | 3 |
+| T4 odd s, unflagged | 1,088 | 1,088 | 3 |
+| T5, overlap-flagged | 268 | **268** | 3 |
+| T4 odd s, overlap-flagged | 80 | **80** | 3 |
+| T4 even s | 3,400 | **3,400** | 3 |
+
+So:
+- the vertex-level flag over-excludes. At all 348 flagged rows the squares at x avoid the Q4^- part, and the local
+  form of Proposition A applies [cert];
+- the 3,400 even-s rows satisfy the same local hypothesis. This is L23's open "nesting lemma", seen through the same
+  test.
+
+**Suggestion (not a fix).** State Proposition A in the local form: "each member's squares at x lie in cells contained
+in it". Then the 348 rows need only a proof that their squares at x avoid Q4^- + μ, a local position statement like
+input (a), and may not need the L+ route at all. The even-s family needs the nesting lemma in the same local form.
+
+**Verdict, item 2: PASS.**
+- Proposition A is correct, input (a) is proved, and the 348-row exclusion is sound.
+- [proved] coverage: 2,228 rows at c <= 600 as claimed. More precisely, Proposition A + input (a) cover T5 and
+  odd-s T4 rows away from the flag, for all circles, not only to 600.
+- The 2,228 count is the c <= 600 census of those rows.
+
+### 11.4 Addendum: L23 M51 (2361ec0) and the K' complex (6a02799), at head 1f0339a
+
+**(a) The L_Q offset condition: matches the definition. PASS.**
+- The write-up defines a T1+-placed tile as the full piece T1+ translated by μ ∈ L_Q (input (a)).
+- `annals_r2.py` at 2361ec0 now requires `inL(off)` before treating a C1 tile as T1+-placed.
+- Without it, a tile equal to T1^- + λ (λ ∈ L) also matched T1+'s shape at a non-lattice offset, because T1± are
+  translates of one C1 tile, so the Q4^- part was computed in the wrong frame.
+- The classification is unambiguous. By input (a), each placement equals exactly one of T1+ + L or T1- + L, so
+  2 w_1 ∉ L: `annals_r2_sym.log` lists a single piece per case.
+- M51's retraction of the 348 rows agrees with my independent local test (11.3), which had found the local
+  hypothesis true at all 348.
+
+**(b) The 2,576 count: correct, but only with Proposition A in its LOCAL form. PASS WITH FIX.**
+- A T1+-placed Z = (T~1+ + μ) ∪ (Q4^- + μ) is **never** a union of tilde cells: Q4^- + μ belongs to the T1^- + μ cell.
+  So Proposition A *as stated* (X, Y, Z unions of cells) does not apply to any row whose Z is T1+-placed, whatever x
+  is.
+- The new log has 656 such rows: 268 (T5, s = 0), 80 (T4, s = 3) and 308 (T4, s = 0, even, not in the 2,576).
+- Inside the 2,576, the 348 rows (268 + 80) follow only from the **local** form: "each member's squares at x lie in
+  cells contained in that member". Its proof is the same.
+- The local hypothesis at those 348 rows is [cert]. `annals_r2.py` records "tilde cell of Z's squares at x: T~1+ + μ
+  (inside Z)" (the exact local condition) and "x not on the Q4^- part" (a stronger vertex-level condition).
+- So:
+  - 2,228 rows follow from Proposition A as stated plus input (a);
+  - 348 rows follow from the local form plus the [cert] hypothesis "Z's squares at x lie in T~1+ + μ".
+  - Total 2,576 = 1,408 + 1,168. The count is right.
+- **FIX L23-A:** restate Proposition A locally and attach the [cert] hypothesis to exactly those 348 rows (it is
+  currently phrased as "applies verbatim unless ...", i.e. a local use of a globally stated proposition).
+
+**K' (6a02799, `annals_r2_rot.py`): the four claims PASS; the 308-row exclusion is sound. One NIT.**
+- *X = T_Q is a union of K'-cells.* T_Q is 90-degree symmetric (T2) and is the union of the six tilde cells at λ = 0,
+  so ρ(T_Q) = T_Q is the union of their images. Correct.
+- *Even-s Y is a union of K'-cells.* ρ(cell + λ) = ρ(cell) + iλ and iL = i·iΛ = Λ, so K' is Λ-periodic. Y = T_Q + u
+  with u = ±v_i0 ∈ Λ is therefore a union of K'-cells. Correct.
+- *Z is a K'-cell.* Rotating the s-placement back gives the (s - 1)-placement, which is a piece T_i^σ + L-vector by
+  input (a). The parents' tiles are 90-degree symmetric (T2 at the parents), so ρ of that piece is the C_i tile at
+  Z's centroid. Correct, **except** when the (s - 1) piece is the full T1+: then Z = ρ(T~1+ + λ) ∪ ρ(Q4^- + λ) is not
+  a single K'-cell.
+- *(F2) in K'.* K' is a rotated copy of a dual complex. The rotation acts on squares (the T2 / Brouwer step of
+  referee_17 sec. 1.2), so (F2) transfers (sec. 10). Correct.
+- *The 308 excluded rows.* The script's test is exact and global: every square of each member is covered, and every
+  covering cell is ⊆ the member. A row is kept only if all three members pass. So the 3,092 kept rows (1,392 s = 0,
+  1,700 s = 2) satisfy Proposition A's hypotheses as stated, and the 308 "NOT a union" rows are those with a failing
+  member. **Sound** (possibly conservative, by the same local remark as in (b)). The count 3,092 + 308 = 3,400 is
+  right.
+  - The script does not label the failing member as "the rotated Q4^- part". The label is L23's reading, consistent
+    with the Z clause above, and not separately checked by the script.
+- **NIT L23-K1.** `annals_r2_rot.py`'s docstring says the construction is "the same for ±90 degrees, since the
+  L-complex is invariant under the central symmetry". That is false at the overlap. σ fixes Q4^- = T1+ ∩ T1-
+  (REPORT 5.3) but maps the tilde convention (T1+ trimmed, T1- full) to the opposite one. The script fixes +90
+  degrees, so nothing depends on it. Delete the remark.
+- What K' proves is the **weak** (R2) (nested pieces are rotated Q-pieces, not Def. 9.3 subtiles), as L23 says.
+  `annals_r2_nest.log` records that the canonical nesting fails for these cells (6 FAILs), consistent with "weak".
+
+### 11.5 Lemma B (L23 M53, 49cbf39, at head ce6ab22): PASS, with a scope note
+
+**Statement.** x is never on the Q4^- part of a T1+-placed Z. More precisely: no square of Z at x lies in Q4^- + μ.
+
+**Proof, line by line.**
+- *μ ∈ {(0,-1), (-1,-1)}.* From `annals_r2_sym.log`, the T1+ placements have (A, B) = (0,-1) or (-1,-1) in
+  (v_01, v_02) coordinates. `annals_77graph.place` gives R10 = T1+ + v_03 = (-1,-1) (v_03 = -v_01 - v_02),
+  R11 = T1+ - v_02 = (0,-1), R12 = T1- - v_03 = (1,1) and R13 = T1- + v_02 = (0,1). So a T1+-placed Z *is* R10 or
+  R11, and the coordinates agree. Correct.
+- *If a square of Z at x lies in Q4^- + μ ⊆ T1^- + μ, the tilde cell T1^- + μ contains x.* T1^- is untrimmed in the
+  tilde convention, so T1^- + μ is a cell. x is a vertex of X = T_Q, the union of the cluster cells at offset 0, so
+  some cluster cell contains x. Correct.
+- *By 6.1-EDGE (4), T1^- + μ is an E-neighbour of that cluster cell.*
+  - **(a) The sense of "meet".** (4) as written (REPORT 11.9) concludes I(T) ∩ I(T') = ∅ for non-E pairs, "and they
+    share no vertex", so it is in the **vertex** sense, as Lemma B needs.
+  - Its proof uses only the tiling (1), (2), P.ints and the planar drawing; it does not use T6. The Ford failure of
+    T6 in the point sense (4 corners at Ford q2 >= 2) concerns T6 at Ford circles and does not enter. In these rows Q
+    is generic (`annals_r2.py` skips Ford/Diamond Q).
+  - **Scope note.** 6.1-EDGE at level Q needs P1-P4 for Q.
+    - For Q with no unit parent in Annals' orientation, P3/P4 are proved (11.7).
+    - For **one-unit-parent** Q and for **mirror** Q, P4's face table is [cert to 600] (11.11 (a), (b)). The rows in
+      `annals_r2.py` include one-unit-parent Q (it skips only Ford Q and Q with >= 2 unit parents).
+    - So Lemma B, and Proposition A itself, are [proved] at Annals-orientation, no-unit-parent Q. At one-unit-parent
+      and mirror Q they are [proved modulo P4, cert to 600].
+    - This is the existing 11.11 caveat, but 11.18's coverage line should name it.
+- *By RING, the nonzero-offset E-neighbours of the cluster are exactly the 12 R placements. The T1^- ones are R12 at
+  (1,1) and R13 at (0,1).*
+  - **(b) Same sense.** RING compares the cluster's neighbours in G, whose vertices are the tilde-tile orbits and
+    whose edges are E, with the R placements, by (label, offset). R16 passed it (referee_17 sec. 1.2).
+  - T1^- + μ is a tilde cell with label T1- and offset μ, so the comparison is like for like. (0,-1) and (-1,-1) are
+    not (1,1) or (0,1). Contradiction. Correct, and no genericity is needed: the offsets are integer vectors.
+- **(c) Mirror.** φ relabels slots 2 <-> 3 (which does not touch i = 1) and R index t -> (1,0,3,2) with signs kept
+  (REPORT 11.11 l. on φ, referee_17 sec. 2). So R10 <-> R11 and R12 <-> R13, and the two sets are preserved. Correct.
+
+**Consistency.**
+- My local test (11.3), run before M51, already found the local hypothesis true at every row.
+- The M51 log has 0 rows with x on the Q4^- part.
+
+**Verdict: PASS.** With Lemma B, the 348 T1+-placed rows inside the 2,576 no longer need a [cert] hypothesis.
+- FIX L23-A (11.4) becomes: state Proposition A in its local form. That is still needed, since a T1+-placed Z is
+  never globally a union of cells. Cite Lemma B for its local hypothesis at those rows.
+- Add the scope note above to the coverage line.
+- (R2) canonical for the 2,576 rows: [proved] at Annals-orientation, no-unit-parent Q; [proved modulo P4, cert to
+  600] at one-unit-parent and mirror Q.

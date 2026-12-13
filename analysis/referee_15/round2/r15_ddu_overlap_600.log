@@ -1,0 +1,18 @@
+key (('D', 'D', 'U'), (1, (1, 0)), ((1, 0), (-1, 1), (-1, -1))) k range 3 .. 8 subtiles [(1, '+'), (1, '-'), (2, '+'), (2, '-'), (3, '+'), (3, '-')]
+key (('D', 'D', 'U'), (1, (1, 2)), ((0, 1), (-1, -1), (1, -1))) k range 3 .. 8 subtiles [(1, '+'), (1, '-'), (2, '+'), (2, '-'), (3, '+'), (3, '-')]
+key (('D', 'U', 'D'), (1, (1, 0)), ((1, -1), (1, 1), (-1, 0))) k range 3 .. 8 subtiles [(1, '+'), (1, '-'), (2, '+'), (2, '-'), (3, '+'), (3, '-')]
+key (('D', 'U', 'D'), (1, (1, 2)), ((-1, -1), (1, -1), (0, 1))) k range 3 .. 8 subtiles [(1, '+'), (1, '-'), (2, '+'), (2, '-'), (3, '+'), (3, '-')]
+   ('AFF centroid/radius affine in k, kind and split axis constant', True) 24
+   ('D0 parity constant along key', True) 4
+   ('DFU circles', (33, (17, 30))) 1
+   ('DFU circles', (33, (17, 36))) 1
+   ('DFU circles', (33, (49, 30))) 1
+   ('DFU circles', (33, (49, 36))) 1
+   ('SHAPE', True) 144
+   ('non-vacuity: junction at a pole of A satisfiable', True) 16
+   ('z3: junction at a split tip of Diamond subtile', 'impossible (UNSAT)') 16
+RESULT PASS
+
+real	0m52.551s
+user	0m52.332s
+sys	0m0.184s
