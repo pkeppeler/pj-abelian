@@ -2015,6 +2015,8 @@ the enumeration recursion, with no square roots.
 - All quantities live in the one global frame of the enumeration. That is why c4chain found every X_k frame equal to
   A's up to translation.
 - This replaces the square-root sketch of 14.4 (i). c4chain [cert] is consistent with it.
+- Control (`c4aff.py`, `c4aff_600.log`): at all 600 c4 > 0 circles with a chain pred, pred = X.P[0]. In the 352 where
+  pred is past the chain start, v(X) and a(X) equal the identity-rotation step of pred's data exactly.
 - *Symbolic (α, β).* With v(1) the X_1 data: α_P = (placement at k = 1) and β_P = (linear form in i·v32, i·a32 from
   Def. 7.1). Explicit per piece; they are not yet expressed in (q1, q2, Y-data). That last translation is the open
   part.
