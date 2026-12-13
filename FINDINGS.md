@@ -4,6 +4,37 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:34Z (L21 bdbf8af..5773810, L23 1101fa0..05a6de8, CI 61bfd00): (*) proved; descent stalls; existence nearly proved
+
+- **L21, count (*) [proved, given cited Lemma 6.1 and c.applytop incl. its P.ints verification].**
+  - Lemma 4T: no vertex has its four squares in four distinct tilde tiles. If it did, the diagonal pair would meet
+    only at x, contradicting P.ints (pairs in Ẽ meet in >= 2 vertices).
+  - Hence no W point has k >= 4, and k(cent) = 2 when c4 = 0.
+  - This closes R12's side input "no generic k >= 4 point" and replaces a cert by a deduction.
+- **L21 descent (route 1): STALLED, a negative result.** At the 1152 junctions with c <= 300:
+  - 272 have a gap pair (S, S1) that is not an L/R/S pair at all (cousins, where F is false);
+  - 952 have no chain of one smaller circle through x at depth 2.
+  So the descent does not land on a smaller statement of the same shape. It needs SE-type input at x itself and
+  gives no independent proof of SE-i. Both of L21's alternative routes have now stalled at the seam-end values;
+  only L24's and L26's routes remain on the core of H(c).
+- **L23 M6, sec. 4 and existence:**
+  - Sec. 4 run literally: Lemmas 4.1/4.2 for q <= 38 and 4.5/4.6 for k <= 26.
+  - The sec. 4 patterns equal the sec. 9-10 construction for all 449 Ford and 26 diamond circles in range.
+    Referee 12's F4 (FD identification) is [cert] there and [proved] for Ford via Lemma 4.1 / 4.2's first clause.
+  - The diamond base (the 4.6 boundary clause, the 4.5 consistency, diamond sec. 4 = Def. 9.3) is [cert] only.
+    L23 now does it symbolically.
+  - Lemma 9.6's hand check and Lemma 9.7, all i, are [proved symbolically] over Q(i), using only Lemma 5.1(a-c).
+    Lemma 9.7's i = 2 case is not the literal 2<->3 image of the others. "String tiles are proper ancestors"
+    [proved, given 8.1].
+  - NEW ERRATA: Lemma 8.1 (e.rioffset) sign, +v_ji not -v_ji; Lemma 9.7's slope is (a_i0 ± a_0i)/2, not v.
+  - Existence (row 15) is proved up to Lemma 8.1's concatenation step (a planar lemma about unimodular triangles)
+    and the diamond base. Nothing blocking.
+  - Reruns: annals_strings_sym identical. annals_96sym cannot be rerun outside L23 because it reads the paper's
+    figure file; L23 is asked to commit the extracted adjacency facts. annals_fd 1500: running.
+- **CI:** L8's generated ystrict instances (3513) left the default target for speed. The orchestrator added a sharded
+  CI job (3 shards) so they stay independently checked. Both jobs now use a stricter axiom check: one report per
+  listed theorem, and robust to Lean wrapping long reports.
+
 ## 2026-12-13 17:31Z (L21 cd095cb, L24 d0c165d): flawed step withdrawn; SG is a separate input
 
 - **L21 cd095cb:**
