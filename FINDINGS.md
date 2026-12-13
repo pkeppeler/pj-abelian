@@ -4,6 +4,35 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:37Z (L22 6aea76c, merged; line closed): finite type fails; an independent cross-check of Lemma L
+
+L22 asked whether the clusters of the Lemma 10.3 recursion come in finitely many types up to normalisation. If they
+did, G0-G5 could be checked once per type. Write-up: `lines/L22/WRITEUP.md`.
+- **Failed: finite type, for whole clusters (kill criterion met).**
+  - Normalisation N1 contracts every label-boundary arc to one edge.
+  - Single tiles: 14 types, all present by c = 100. 2-chains: 56 types, stable after c = 500.
+  - k >= 3: new types in every band of 250 up to 1500, 1,853 types in all.
+  - The cause is structural. Along parabolic runs (Ford staircases, and the analogue with parents (P,1,1)), the reach
+    r grows linearly, and so does the square multiplicity m (sub-pieces containing one square). Both implementations
+    agree on 678,144 clusters. m is a property of single squares, so no arc contraction bounds it.
+- **What did stabilise: Sigma-component types (N2), 9 types**, all present by c = 250 and stable to 1500 on both
+  tile implementations. Each has exactly one d = 1 point, so G4/G5 hold per type [cert]. Completeness beyond 1500 is
+  not proved.
+- **Reduction lemma [proved, sec. 3; I read the proof].**
+  - Hypotheses: (NI) no foreign sub-piece of the chain touches a copy's own W_j; (NI2) W_j has no neighbours in W
+    outside its copy.
+  - Conclusion: W is the union of the W_j, d = d_j, and every Sigma-component is a whole single-copy component. So
+    G4/G5 for chains follow from single tiles (P1).
+  - This is the same conclusion as L21's Lemma L (P3), reached by a different route and in code written
+    independently of L21's.
+  - [cert] to 1500 on both implementations: NI on 8,835,032 pairs, NI2 on 842,592 copies, and the conclusion
+    directly on 1,256,108 components in 299,164 chain clusters.
+  - NI/NI2 have no proof for all c, since the reach is unbounded. They are a fallback target if Lemma L's proof
+    fails review. Referee 11 has been asked whether L21's argument implies them.
+- **Side question: no grouping avoids long chains [proved].** Every admissible grouping coarsens the finest one, and
+  that already forces a 3-chain. Smallest case: c = 25, three 3x3 Ford squares at unit diagonal steps.
+- **Rerun from a clean copy at c <= 300:** ni.py and xcheck_ni_ref8.py both give 197,068 NI pairs and 21,276 NI2 copies, matching the write-up; reduce_single.py: 32,060 components in 7,426 chain clusters, all whole single-copy components.
+
 ## 2026-12-13 16:35Z (L23 f605a70, merged): Lemma 10.1 correct; "Lap = 1 on the web" holds with a fixable gap
 
 L23 milestone 2 (`lines/L23/`). This is a line-check of the Annals inputs behind (a1) and (a2). It is unrefereed.
