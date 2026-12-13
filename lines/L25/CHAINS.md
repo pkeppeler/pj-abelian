@@ -20,14 +20,14 @@ statements X; **[cited]** = Annals (number + label) or another line's refereed r
 
 | statement | status | open inputs |
 |---|---|---|
-| **(M) in chain form**, every web point of every generic circle | **[proved mod cited]** (sec. 4): Lemma S (c_i > 1), Lemma U (c_i = 1), triple-point lemma. No DIAG, no Lemma 9.6, no BS | **none** |
-| **K2**, every k = 2, x != cent point of every generic tile | **[proved mod cited]** (sec. 3), except the S-steps of DIAG at Ford pieces in a SPLIT configuration | **(DF)** only |
-| (U') | proved in L27 `UPRIME.md` (b3b4bc8, to R14); this file's Lemma U (sec. 4) is superseded by it | none (was open) |
-| (DF) | [open]; [cert] to 1500 (never fails); reduced by L26 (below) | itself |
+| **(M) in chain form**, every web point of every generic circle | **[proved mod cited]** (sec. 4) at all seam points of directions with c_i > 1 and at all triple points (Lemma S, Lemma T). At unit-parent directions (Lemma U): [proved mod cited **and L23 REPORT 10.15** (merged, NOT refereed; R15 takes it next)], otherwise [cert] to 1500. No DIAG, no Lemma 9.6, no BS | L23 10.15 (unit directions only) |
+| **K2**, every k = 2, x != cent point of every generic tile | **[proved mod cited]** (sec. 3; R15 sec. 5.3: PASS WITH NITS), except the S-steps of DIAG at Ford pieces in a SPLIT configuration | **(DF) = (DF-b)** only (sec. 0.3) |
+| (U') | L27 `UPRIME.md` (b3b4bc8) and this file's Lemma U (sec. 4, invariant δ; R15 sec. 5.4: PASS WITH FIXES). Both rest on the same input: Lemma 9.7's induction at c_i = 1 under δ ((a) slope relation for every step, (b) 8.1's concatenation at c_i = 1, (c) the C_i-odometer property of interior tiles), claimed [proved] in L23 REPORT 10.15, unrefereed | L23 10.15 |
+| (DF) | = (DF-a) [proved, L24 sssym; R15 secs. 5.1, 9] + (DF-b) [open; cert 1500]; (DF-b) ⟸ (CC') ⟺ (N1) (L26, R14 sec. 12, R15 secs. 1-2) | (DF-b) |
 
-So after this revision the only open input of K2 and (M) on paper is (DF). (U') is no longer open: it follows from
-the string machinery for c_i = 1 as repaired by referee 14 (R14-1, R14-5, R14-7), which L23 has written in and R14 has
-refereed PASS.
+So the open inputs on paper are: (DF-b) for K2 (sec. 0.3), and, for (M) at unit-parent directions only, L23 REPORT
+10.15 until it is refereed (R15 sec. 5.4, fix L25-6). Lemma U's telescoping avoids the STATEMENT (PA_1), but not its
+proof: the c_i = 1 input is the whole 9.7 induction under δ (R15 sec. 5.6, question 3).
 
 ### 0.2 Step-by-step ledger
 
@@ -38,12 +38,12 @@ refereed PASS.
 | C1 | single piece owning 3 squares at x is a covering chain | [proved] | none |
 | C2 | at an interior vertex of a touching path only the two tiles own squares | [proved] | Fact A |
 | D | DIAG' terminates, each step keeps the pair admissible, except SPLIT S-steps at Ford pieces | [proved mod] | sec. 2.5: Lemma 9.6 edge-contact form: generic L23 9.3 (symbolic) + Lemma 7.3 T6 and Claim 7.5 [cited]; Diamond L23 10.12 (all k, refereed R14 sec. 10; reconciliation sec. 2.6); Ford c > 4 L23 10.13 + R14 sec. 10 (both slots, sympy); Ford c = 4 finite [cert = proof, 2 circles]; partners touch: Lemma 7.3 T3/T4 and sec. 4 tiles [cited, L23 10.10 proviso] |
-| D-F | SPLIT S-steps at Ford pieces are admissible | **[open] = (DF)**; [cert] 1500 | see 0.3 |
+| D-F | SPLIT S-steps at Ford pieces are admissible | (DF-a) [proved] (L24 sssym, R15); **(DF-b) [open]**; [cert] 1500 | see 0.3 |
 | K2-S | S-seams | [proved mod] | proof of Lemma 9.10 (S-adjacency of (T_i^s, T_j^-s)) [cited; L23 9.3 symbolic, A96 cert]; D |
 | K2-P | P-seams | [proved mod] | Lemma 7.3 T6 [cited]; proof of 9.10 ((Q_2^+, T_2^+) right-lattice) [cited; L23 9.3]; D |
 | K2-O | O-seam | [proved mod] | T6; Claim 7.6 triple (Q_2^+, T_2^+, S_3^-) [cited, well-posed L23]; the endpoint of Q_2^+ ∩ S_3^- in foot(Q) as used in the proof of Claim 7.7 [cited, implicit; cert O4 1500]; proof of 9.10 ((Q_2^+, S_3^-) S) [cited; L23 9.3]; D |
-| S | Lemma S (c_i > 1) | [proved mod] | Thm 7.4 and T3 for C_i; T4 for C0; Lemma 8.1 offsets only (primitivity of R^+ - R^-); proof of Lemma 8.2 (crossed faces); Lemma 9.7 (L23 symbolic, all i; R14 sec. 0, 9: 8.1/9.7/9.8 string steps PROVED for every c_i >= 1); Lemma 9.8 body (cross pairs L; T0 ∩ T0' = int ℛ ∩ int 𝒮; R14-7 replacement for the walk) |
-| U | Lemma U (c_i = 1) = (U') | **superseded by L27 UPRIME.md (b3b4bc8)**; this file's version [proved mod] kept as history | the same, with R14-1 (strings at c_i = 1 use lattice adjacency, touching graph triangular), R14-5 (unit L), R14-7 replacement (walk steps along seam edges) |
+| S | Lemma S (c_i > 1) | [proved mod] | Thm 7.4 and T3 for C_i; T4 for C0; Lemma 8.1 offsets only (primitivity of R^+ - R^-); proof of Lemma 8.2 (crossed faces); Lemma 9.7 "respects" (L23 symbolic, all i; R14 sec. 0, 9: 8.1/9.7/9.8 string steps PROVED for every c_i > 1); Lemma 9.5; Lemma 9.8 body (T0 ∩ T0' = int ℛ ∩ int 𝒮, the touching triples; R14-7 replacement for the walk) |
+| U | Lemma U (c_i = 1) = (U') | [proved mod cited + L23 10.15 (unrefereed)]; [cert] 1500 (`u_check.py`, `unit_cross.py`; R15 two translation classes). L27 UPRIME.md is an independent proof on the same input | the same as S, with R14-1 **as corrected in R14 sec. 14** (invariant diagonal δ = v(U, C_i)), the 9.7 induction at c_i = 1 under δ (L23 10.15 (a)-(c)), the endpoint identity (E) [proved, sec. 4], R14-7 replacement |
 | T | triple points | [proved mod] | inputs of S; generic: at most one unit parent |
 | M | (M) | [proved mod] | S, U, T, C0, C1; no DIAG |
 
@@ -58,16 +58,19 @@ not chain existence; it is not used here (those pairs never own opposite squares
   generic T0 no actual Ford piece has an actual S-partner in a corner placement (static). (CJ) ⟹ (CC').
 - L26 DF.md sec. 5, Theorem DF-N [R14 sec. 12: PASS WITH FIX]: (CC') ⟺ (N1), L24's junction count N_{A→P} = 1 exact,
   given CJ-Lap. CJ-Lap needs (LE) and FD-SG (LAP 8.5, proved; R14 sec. 11) and, per R14's FIX, the hypothesis
-  **(SS)**: every corner configuration is same-sign (now L24's task). (LE) is [proved] for c > 4 by R14 sec. 12
-  (edge-contact Ford patterns, sec. 10 identities); c = 4 finite.
-- So, given (SS): **(DF) ⟸ (CC') ⟺ (N1)**.
+  **(SS)**: every corner configuration is same-sign. (SS) is now [proved] (R15 sec. 1: c > 4 in the sec. 4 frame,
+  c = 4 by exhaustion, transfer by ρ and shifts), and (LE) is [proved] for every Ford F, c = 4 included (R15 sec. 2).
+- So **(DF-b) ⟸ (CC') ⟺ (N1)**, with (N1) [cert] (L24 8.7, c <= 300).
 - Caveat from this ledger: (DF) as K2 uses it is slightly more than "no NOREL corner pair is reached". A SPLIT S-step
   at a Ford piece uses the relation of a corner-only pair (k, P), and L23 10.13 / R14 sec. 10 proved the Ford
   identities only for EDGE-contact patterns. So (DF) = (DF-a) + (DF-b):
-  - (DF-a): the corner-only Ford patterns that DIAG uses satisfy their L/S identity. This is a finite symbolic check
-    per line slot, the same kind as R14's 36 edge identities. [cert] per circle to 1500 (`lemma96.py`: all Ford
-    corner pairs other than the 4 failing ones per circle are admissible). Not done symbolically.
+  - (DF-a): the corner-only Ford patterns that DIAG uses satisfy their L/S identity. **[proved]** by L24's `sssym.py`
+    step B (R15 sec. 5.1 and sec. 9, with L26 DFA.md): at every non-corner boundary vertex of a Ford block other than
+    the two same-sign ends, every (block owning sA, placement owning sB) pair is in its table of sympy-proved L/S
+    relations; c > 4 in the sec. 4 frame with the transfer (SS-2), c = 4 by exhaustion. Also [cert] per circle to 1500
+    (`lemma96.py`).
   - (DF-b): DIAG never reaches one of the 4 NOREL corner configurations per Ford circle. This is what (CC') gives.
+    **(DF) = (DF-b) is the only open input of K2.**
 - Data (`k2proof.py 1500`, case statistics): SPLIT steps occur only at Ford and Diamond pieces, never at generic ones
   (as sec. 2.5 proves). Diamond SPLIT steps are covered by L23 10.12, whose pattern table includes corner pairs.
 
@@ -195,11 +198,11 @@ so the chain {P, adjacent sub-block} plus one piece outside F ∪ P would close 
   for every lam in Z^2, so equal slope-shifted placements have one global extension.
 - **Lemma 8.1 / S81.** Lemma S uses from Lemma 8.1 only the offsets e.rioffset and the determinant computation
   (R^+ - R^- = v_ki - v_ji with (-v_ji, v_ki) a basis of Lambda_{C_i}, so L contains no other centroid), not the
-  concatenation, whose published proof is invalid (L23 REPORT 10.3). Lemma 8.2's proof does not use 8.1. But input
-  (L9.7) ("interior string tiles are pieces of T0, consecutively left-lattice adjacent") is Lemma 9.7, whose i = 2, 3
-  cases use 8.1's concatenation; with L23's symbolic 9.7 the remaining dependency is S81c's hypothesis "T_i^- lies on
-  the string", [cert] in all 9,742 instances to 1500 (L23). So Lemma S, the triple-point argument and hence (M) at
-  c_i > 1 directions inherit that one [cert] dependency.
+  concatenation, whose published proof is invalid (L23 REPORT 10.3). Lemma 8.2's proof does not use 8.1. Input (L9.7) is
+  Lemma 9.7 ("h0 ∪ h_{R^+} ∪ h_{R^-} respects the string"), whose i = 2, 3 cases use 8.1's concatenation. For c_i > 1
+  this is [proved]: R14 sec. 0 item 1 and sec. 9 (row 15), after L23 10.6-10.7 and L27 STRINGS.md. (An earlier
+  version of this bullet said the S81c hypothesis was still only [cert]; that is out of date.) For c_i = 1 see
+  Lemma U: the input is L23 10.15, unrefereed.
 
 ### 2.5 The step lemma for DIAG' (supersedes 2.1-2.3 as the proof of D)
 
@@ -290,7 +293,12 @@ subtile owning a square would put x on its boundary; a subtile owning all four w
 only T_1^± overlap). Each of A, B owns at least one square and not all four.
 - (ONE) If A or B owns exactly 3 squares, Lemma C1.
 - Otherwise the split is 2-2 with no square in both (a shared square, necessarily in Q = T_1^+ ∩ T_1^-, would give one of
-  them >= 3). By T6 the pair is of one of three types:
+  them >= 3). By T6 [cited] the pair is of one of three types. T6's list of intersecting subtile pairs,
+  (T_i^±, T_j^∓) i != j, (T_1^±, T_2^±) and (T_1^+, T_1^-), EXCLUDES the same-sign pair (T_2^s, T_3^s) and the
+  same-index pairs (T_2^+, T_2^-), (T_3^+, T_3^-); this exclusion comes only from T6. `k2proof.py` does not test it (its
+  P branch accepts any same-sign pair, its O branch any same-index pair); R15 sec. 5.3 instrumented K <= 600 and found
+  only the listed pairs. (In the Annals' normalisation m = 2; the label-free scripts also see (T_1^s, T_3^s) under the
+  other ordering of the two smaller parents.)
   - (S) (T_i^s, T_j^-s), i != j: subtile-lattice adjacent (proof of Lemma 9.10 [cited]; A96 [cert] L23). Two
     adjacent squares in each member give an opposite pair. DIAG.
   - (P) (T_1^s, T_m^s), same sign: T6 [cited] gives T_1^s ∩ T_m^s ⊂ X ∩ T_m^s with X = Q_m^s the C_m-subtile of T_1^s, and
@@ -301,8 +309,11 @@ only T_1^± overlap). Each of A, B owns at least one square and not all four.
     first. Q_2^+ and S_3^- touch (Claim 7.6, touching triple (Q_2^+, T_2^+, S_3^-), well-posed by L23 USES item 1
     [cited]), so τ = Q_2^+ ∩ S_3^- is a simple path; one endpoint is the common vertex of that triple (Lemma C2), where
     T_2^+ owns a square (k = 3, not our x). The other endpoint lies in foot(S_3^-) ∩ foot(S_4^+) ∩ foot(Q_2^+) ⊂ foot(Q):
-    this is how the proof of Claim 7.7 (`c.applytop`, the paragraph on L^+) uses τ, as the piece of the path
-    (T_1^+ \ Q) ∩ T_1^- from the triple point with T_2^+ to ∂Q [cited, implicit there; not stated as a claim]. foot(Q) is
+    **implicit step of the proof of Claim 7.7 [cited, implicit].** That proof (`c.applytop`, paragraph on L^+) asserts
+    foot(S_3^-) ∩ foot(S_4^+) ∩ foot(Q_2^+) ⊂ V(L^+) ∩ V(L^-) and concludes that (S_3^- ∩ Q_2^+) ∪ V(L^+) ∪
+    (Q_3^+ ∩ S_2^-) contains a path joining the points assigned to the triples (T_1^+, T_1^-, T_2^±). Read as a
+    statement about τ, this says: τ runs from the triple point with T_2^+ to a point of foot(S_4^+) = foot(Q). The Annals
+    never state this as a claim; it is the weakest cited link of K2 (R15 sec. 5.3). [cert] O4 (8,312/8,312 to 1500). foot(Q) is
     {cent} when c4 = 0 (degenerate tile). So x is an interior vertex of τ, and by Lemma C2 only Q_2^+ and S_3^- own
     squares at x: they own all four, two each, hence an opposite pair. [cert] O4 below checks the conclusion directly. (Q_2^+, S_3^-) is subtile-lattice adjacent (proof of Lemma 9.10 [cited];
     C96 [cert] L23). DIAG.
@@ -338,15 +349,19 @@ Cited inputs (all refereed in R14):
   C0's ancestors). This is translation-invariant; no parity rule on Im z is used anywhere in this file or its scripts.
   In the z = 0 class it gives ±(1+i) for (1, 1) and ±(1-i) for (1, 1+2i) (R14 sec. 14 [cert 360/360]; L27 UPRIME.md).
   `unit_cross.py` reads δ from the lattice-vector table as v(U, C_i), with U located by the sign of Im(z0 - z_i), and
-  confirms these values at every unit seam. G is again a triangular lattice. The proof below uses only "G is a
-  triangulation whose edges join lattice-adjacent tiles".
+  confirms these values at every unit seam. G is again a triangular lattice. δ matters through (L9.7): with the
+  wrong diagonal the string tiles are not C_i tile odometers and "respects" fails (R14 sec. 14 Finding 1, R15 sec. 5.4
+  finding 2, witnessed in both translation classes).
 - (L8.1) R^+ - R^- = v_ki - v_ji with (-v_ji, v_ki) a basis of Lambda_{C_i} (Lemma 8.1's offsets; L23 10.6-10.7,
   R14 sec. 0): the segment L = [cent R^-, cent R^+] contains no other centroid. (Only the offsets, not 8.1's
   concatenation, are used here.)
 - (L8.2) The proof of Lemma 8.2: the consecutive faces F^0, ..., F^k of G crossed by L share edges {U, U'} with U ∈ ℛ,
   U' ∈ 𝒮 (by (L8.1), never only a vertex), and the vertices of crossed faces are string tiles.
-- (L9.7) Lemma 9.7 (L23 symbolic, all i; R14 row 15: the string steps are proved for every c_i >= 1): the interior tiles
-  of ℛ (𝒮) are pieces of T0 (T0'), and consecutive ones are left-lattice adjacent (unit L per R14-5 when c_i = 1).
+- (L9.7) Lemma 9.7, in the Annals' wording: h0 ∪ h_{R^+} ∪ h_{R^-} **respects** the string, i.e. the restrictions of
+  h0 to consecutive string tiles are C_i tile odometers, consecutively left-lattice adjacent; with Lemma 9.8's proof,
+  the interior tiles lie in T0 (resp. T0' for 𝒮). (Earlier versions said "are pieces of T0", which is (PA_1); fix
+  L25-3. Lemma C0 and LAP Lemmas 0/2 need only tile odometers.) For c_i > 1: L23 symbolic + R14 row 15. For c_i = 1:
+  the 9.7 induction under δ, i.e. L23 REPORT 10.15 (a)-(c), unrefereed.
 - (L9.8) The body of Lemma 9.8: touching cross pairs (U, U') of interior tiles are left-lattice adjacent;
   π = int ℛ ∩ int 𝒮; (R^±, T0, T0') are touching triples (T4).
 - (W) R14-7 replacement (R14 sec. 9): the Lemma 8.2 walk ω from ρ(F^0) to ρ(F^k) is a concatenation of steps along
@@ -379,8 +394,12 @@ L\*-class:
   differences add, and A_{C_i} is linear).
 So ℛ ∪ 𝒮 is one L\*-class, telescoping through R^-. Lemma 9.8's cross-pair step (touching cross pairs are
 L-adjacent) is NOT needed: it is a consequence. Lemma C0 applies at x.
-At c_i = 1 the "consecutive tiles are L\*" input is, for δ-steps of the upper unit circle, only [cert] (R14 sec. 14
-Finding 3: R14-5's unit L lists ±{-1-i, 1, i}, so the 1-i step is not derived from base data). [cert]
+At c_i = 1 the input "consecutive tiles, endpoints included, are L\*" is the whole Lemma 9.7 induction at c_i = 1
+under δ (R15 sec. 5.6 question 3): (a) the slope relation for every step, not only the upper circle's 1-i step;
+(b) 8.1's concatenation at c_i = 1 under δ (its base case is false for the upper circle in the old form, R14 sec. 14);
+(c) the C_i tile-odometer property of each interior restriction. L23 REPORT 10.15 claims (a)-(c) [proved];
+unrefereed. So "(PA_1) is not needed" holds for the statement (PA_1) only, not for its proof: Lemma U and L27 UPRIME
+rest on the same induction and differ only in how ℛ and 𝒮 are joined. [cert]
 `unit_cross.py 1500`: every graph-adjacent pair of bordering squares (same side or across π, edge or δ steps) is L\*
 with λ = the step, R^- equals both placements and is L\* to both strings. Opposite squares: at a 2-2 point the two π-edges at x are
 opposite edges (they separate T0's two adjacent squares from T0''s), so all four squares border π. At a 3-1 point,
@@ -430,7 +449,7 @@ occurs. BS fails for Ford and Diamond tiles.
 ## 5. Inputs (summary of the ledger)
 
 Cited Annals: sec. 6 (Fact A); Lemma 7.3 T1 (via the Mass Lemma), T3, T4, T6; Thm 7.4; Claims 7.5, 7.6 (triple
-(Q_2^+, T_2^+, S_3^-)), the proof of Claim 7.7 (the endpoint of Q_2^+ ∩ S_3^- in foot(Q)); Lemma 8.1 (offsets); the proof
+(Q_2^+, T_2^+, S_3^-)), the proof of Claim 7.7 (the endpoint of Q_2^+ ∩ S_3^- in foot(Q)) [cited, implicit; cert O4]; Lemma 8.1 (offsets); the proof
 of Lemma 8.2; Lemma 9.7; the body of Lemma 9.8; the adjacency types in the proof of Lemma 9.10; Lemma 10.1.
 
 Project results used: L23 REPORT 9.3 (generic 9.6 identities), 10.6-10.7 and 10.11 (Lemma 8.1 repaired; R14-1..R14-8
@@ -439,7 +458,8 @@ L21 Mass Lemma step 4 and P1 Facts 1-2; LAP Lemmas 0 and 2 with R12 F1.
 
 Not used: odometer values, H(c), SE, F, (LB), FD-SG (only through L26's reduction of (DF)).
 
-Open: **(DF)** only (K2 only). (M) has no open input.
+Open: **(DF-b)** for K2 ((DF-a) proved by L24 sssym, R15 sec. 5.1/9). For (M): no open input at c_i > 1 directions and
+triple points; at unit-parent directions L23 REPORT 10.15 (merged, unrefereed).
 
 ## 6. False statements found
 
