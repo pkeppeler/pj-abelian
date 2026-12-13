@@ -43,7 +43,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M39 FIXes (de32297); M40 Ford base T1-T5 + Thm 7.4 as 11 ratio cells, VAL 896 to 1500 (01dc02d); now: sec. 8.3 wording + rotation-pair + 196/732 note, then Ford T6, Diamond AFF, LAYOUT |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | 13.10 (8da184f, a5fd2f1): joint least action blocked at free cells, 224/224; isolated records = band base case + segmentation gap; now: pinning closure (smallest set failing only at the wall), scaling 600/3001/4800; U4800 provenance |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | 13.10 joint least action blocked at free cells; 13.9 "pins a_k" refuted by L31 selfpin; now: correct 13.9, pinning closure in pieces, prove (T_k) for all k |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (f4addba): R15 fixes applied; open inputs (DF-b), L23 10.15 |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | DDU proved, DFU exhaustive; DUg [cert 600], local split-tip picture n-stable 72/80 (829086f); now: depth-2 DUg encoding, base n=2,3 + induction |
@@ -58,7 +58,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | full table 3..2964 contiguous (f682d5d); top step decided only by minimality at W=1000 (refutation diameter >= ~W/7); exact Theta(W^2) selection rule [proved]; now: piece-level completion + removable set; Y_c = a_k check; logs |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | full table 3..2964 (f682d5d); self-pin does NOT close: one free integer per level, (M_k) automatic (34fc1b6); now: logs, all-W no-go theorem for local laws, piece-level removable set, cross-level scaling rule |
 
 ---
 
