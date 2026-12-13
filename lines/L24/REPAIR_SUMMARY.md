@@ -17,7 +17,7 @@ Induction on curvature. The scheme is LAP 8.8; it is well founded, since stage C
 | W | Lap g_C = 1 on the web | [proved] given (M) | LAP 2 |
 | K2 | Lap g_C = 1 at k = 2 points (not the centre) | [proved] given chain existence K2 | LAP 2 |
 | LB | Lap g_C >= 0 at the junctions (k = 3) and the c4 = 0 centre | [proved] given (JC), SG(C' < C), FD-SG | LAP 8.8 |
-| no k >= 4 | generic tiles have no k >= 4 point | [proved] L21 Lemma 4T | K3.md 1.1 |
+| no k >= 4 | generic tiles have no k >= 4 point | [proved] L21 Lemma 4T (L26 lists it as [cert]; to be reconciled) | K3.md 1.1 |
 | CNT | Σ_period P_C = 1 | [proved] L21 Mass Lemma | R2_upper.md 4 |
 | sum | Σ_period Lap g_C = 1 | [proved] from Lemma 10.1 | LAP 5 |
 | close | Lap g >= P on the unknowns and both sums = 1, so Lap g = P | [proved] | LAP 6.1 |
@@ -43,6 +43,8 @@ Induction on curvature. The scheme is LAP 8.8; it is well founded, since stage C
 - (A1) SG on generic tiles, both clauses (one-owner, split). [cert c <= 1500: 362,552 configurations]. Equivalent to
   UL1 (L26 telescoping) and to L26's (a) corner sign + (b) split equality. The one-exit one-owner case is proved by
   L26 from W. Owners: L26, L21.
+  L26 (COMPARE.md sec. 9.2, 11; f17d251) reduces SG(C) to a combinatorial input CH(C) via its Prop. SG-CH. If that is
+  confirmed, every open input is combinatorial.
 
 **Cited (Annals, not re-proved here):** Def. 7.1, Lemma 7.3 (T1-T6), Thm 7.4, Claims 7.6/7.7/7.9; Def. 9.3 with
 the uniqueness sentence after Lemma 9.5; Lemmas 9.4, 9.5; Lemma 10.1; Lemmas 4.1, 4.2, 4.5, 4.6 with FD-ID (the
