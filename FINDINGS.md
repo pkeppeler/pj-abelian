@@ -37,8 +37,8 @@ The groups are exactly L20's sec. 4 table.
   chain in two lines.
 - **[cert]** `p2_check.py 1500`, gtiles and ref8 backends: PASS, 54,852 chain clusters, 210,668 non-consecutive
   overlapping copy pairs.
-- **Orchestrator rerun.** At c <= 300 both backends PASS (5,320 non-consecutive pairs). The c <= 1500 reruns are
-  running.
+- **Orchestrator rerun.** At c <= 300 both backends PASS (5,320 non-consecutive pairs). At c <= 1500 both logs are
+  identical to the committed ones.
 
 L21 expects P3 (G0-G5 for chains) to follow almost directly. With (K2) and (IP), a chain's W should be the disjoint
 union of its copies' single-tile W's, with single-tile deficits and no Σ-edge between copies. So Σ is a disjoint union
