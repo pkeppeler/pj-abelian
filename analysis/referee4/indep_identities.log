@@ -1,0 +1,5 @@
+indep_identities: 60 triples (anchor + 6 extremes + random log-uniform radii 1e-6..1e6, random similarity/reflection of the circle plane), mp.dps = 50, mutation = None
+  kappa (formula, matched by de Rham polygons to 1e-7) in [0.133368, 0.158876]; 2/15 = 0.133333
+  min contact-triangle angle 45.0124 deg
+RESULT: PASS
+exit 0
