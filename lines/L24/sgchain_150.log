@@ -1,0 +1,4 @@
+     rest: every outside neighbour across a covered edge of an L/R/S pair (S, B'): False 1552
+   S's own chain covers the outside neighbours: False 1552
+   S's own chain covers the outside neighbours: True 1728
+K = 150 time 8.2s
