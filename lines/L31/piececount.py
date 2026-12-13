@@ -7,7 +7,7 @@ Sets measured: (i) T = top level set {u - v = max} (a removable set [proved]), i
 set R of u (pruning, see axisfill.py). For each: cells, bounding box, and the number of distinct patches of v_inf and of
 u meeting it, with the share of its cells in unsegmented (unowned) positions.
 needs scikit-image (imported by lines/L15/segment.py: pip install scikit-image).
-usage: python3 lines/L31/piececount.py W vW.bin b yd c' [b yd c' ...]   (runs axisfill.py with AXISFILL_DUMP)"""
+usage: python3 lines/L31/piececount.py W [vW.bin] b yd c' [b yd c' ...]   (runs axisfill.py with AXISFILL_DUMP)"""
 import os, sys, subprocess, tempfile
 import numpy as np
 from scipy import ndimage
@@ -88,10 +88,10 @@ def describe(name,A,owners,W):
     print(s)
 
 if __name__=='__main__':
-    W=int(sys.argv[1]); f=sys.argv[2]; rest=sys.argv[3:]
+    W=int(sys.argv[1]); f=sys.argv[2] if sys.argv[2].endswith('.bin') else None; rest=sys.argv[3:] if f else sys.argv[2:]
     cands=[tuple(map(int,rest[i:i+3])) for i in range(0,len(rest),3)]
     wd=tempfile.mkdtemp()
-    subprocess.run([sys.executable,os.path.join(here,'axisfill.py'),str(W),f]+rest,check=True,capture_output=True,
+    subprocess.run([sys.executable,os.path.join(here,'axisfill.py'),str(W)]+([f] if f else [])+rest,check=True,capture_output=True,
                    env=dict(os.environ,AXISFILL_QUICK='1',AXISFILL_DUMP=wd))
     segV=None
     for cand in cands:

@@ -1,0 +1,9 @@
+#17: A=(1/4,2,-1/2) beta=(-237/4,-382) gamma=112339/16 min p=-3/16; owned rows Y 13..56, X 208..239
+     top-wall form  min_X E(X,0) = -1/8  at X0 = 237   (= -1/8: law holds)
+     transposed     min_Y E(0,Y) = -29460  (side-wall form; meaningless for these records)
+#20: A=(1/4,2,-1/2) beta=(-239/4,-382) gamma=114243/16 min p=-3/16; owned rows Y 16..56, X 239..267
+     top-wall form  min_X E(X,0) = -1/8  at X0 = 239   (= -1/8: law holds)
+     transposed     min_Y E(0,Y) = -29341  (side-wall form; meaningless for these records)
+#21: A=(1/4,2,-1/2) beta=(-119/2,-765/2) gamma=113625/16 min p=-3/16; owned rows Y 43..56, X 213..265
+     top-wall form  min_X E(X,0) = 167/8  at X0 = 238   (= -1/8 + 21)
+     transposed     min_Y E(0,Y) = -471603/16  (side-wall form; meaningless for these records)
