@@ -1,0 +1,8 @@
+== M1 DC1: poles dropped from the allowed ends	   RESULT FAIL; unknown/timeout: False
+== M2 DC1: tip sign flipped (k,k) -> (k,-k)	   RESULT FAIL; unknown/timeout: False
+== M3 DC1: hypothesis nT == 2 replaced by nT == 3	   RESULT FAIL; unknown/timeout: False
+== M4 DC2: D_lo shifted by (1,0) in the piece model	   RESULT FAIL; unknown/timeout: False
+== M5 DC2: D_hi placed on top of D_lo (not +(0,2))	   RESULT FAIL; unknown/timeout: False
+== M6 DC3: c = 4 world lattice rotated 90 degrees	   RESULT FAIL; unknown/timeout: False
+== M7 tile shape: |x1|+|x2-k|-1 <= k tightened to |x1|+|x2-k| <= k	   RESULT FAIL; unknown/timeout: False
+== M8 DC1 range k >= 2 widened to k >= 1 (expected to SURVIVE: at k = 1 the side midpoints are the 'tips')	   RESULT PASS; unknown/timeout: False

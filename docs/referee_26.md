@@ -441,3 +441,30 @@ are complete relative to L23's instance model (P1 / P2): 12 in-scope splits at c
 - the slope part is open, as everywhere.
 
 Sec. 7.5's "all k: cert only" is superseded by this section.
+
+## 9. Spot-check of L24's Lemma 10.4 fixes (0f950e6, read at b038d35)
+
+- **F1** (status label): closed. The lemma now reads "proved given the cited Diamond piece model … and the LAP 8.5
+  FD-ID + ρ/shift transfer".
+- **F2** (one-owner ⇒ not a tip): closed. Lemma 10.4a is in dcz3 (z3, all k ≥ 2) and cited in Theorem 10.3's
+  Diamond clause and in (B).
+- **F3** (split only): closed. The scope sentence is present.
+- **F4** (nesting): closed. The tautological query is gone. The in-frame z3 statement (k ≥ 3) with its mutant, and
+  the explicit k = 2..60 descent, are in dcz3. The sub-hierarchy orientation is now cited explicitly (8.5
+  G_{D_lo} = g_{k−1} + FD-ID).
+- **F5** (DC3's lattice): closed. L_1 is computed from the Ford 1/2 lattice and compared with the one used. The frame
+  is pinned (g_1 = Ford 1/2 at +(1, 0) up to affine terms; the 90° rotation is not).
+- **G1 / G3 / exit status:** closed. The DC1 satisfiability gate is in; the tips and poles are two-square vertices; no
+  unit piece sits at a pole; the script exits 1 on failure.
+- **Rerun** of the new `dcz3.py` from a clean `git archive`: exit 0, byte-identical to the new `dcz3.log`.
+- **My mutant suite** rerun against it (`r26_mutants_0f950e6.log`): M1-M7 RESULT FAIL, M8 survives (equivalent), no
+  unknown or timeout. M6 is now caught twice: by DC3 and by the new "L1 computed = L1 used" gate.
+
+**Lemma 10.4: PASS** (fixes F1-F5, G1 applied). Status: proved given the cited Diamond model and the 8.5 transfer.
+
+Still open on L24's side (not 10.4):
+- 14.9 items 2 and 4 still say "[proved for all k ≥ 2]", and 14.9 sec. 1 still says "U = A_n is a Q copy". Both stay
+  wrong until the big-parent extension lands (E2, E4; sec. 8.3).
+- Sec. 8 above already referees `ef4lift.py` (now LAP 14.10), Q-copy case: (a) PASS WITH FIX (A1, A2), (b) PASS,
+  (c) FAIL (missing class), (d) PASS, (e) PASS WITH FIX (A3). The extension will be refereed as a new section (10)
+  when its hash arrives.
