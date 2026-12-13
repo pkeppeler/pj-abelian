@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:21Z (L23 0779aae, a64d531): use-by-use audit; only two cited inputs block general c
+
+- **lines/L23/USES.md:** a 20-row table of every Annals sec. 5-10 citation in L20, L21 P1-P3, R2_upper and LAP, with
+  the exact form used and its status.
+- **BLOCKING for general c (both [cert] to 1500, both under repair by L24/L21):**
+  - row 12: the lower bound of Lemma 10.3;
+  - row 13: the web value via (M), whose proof needs (S2).
+  These are the seam-end obstacle of the previous entry.
+- **Not used anywhere:** the ill-posed triple part of c.doubledecomp; Lemma 10.2's R/S half; (M) without the
+  N̄ hypothesis; Def. 9.3's printed base value; the printed sec. 5 a-vectors.
+- **c.isolatetwin vertex form [proved, sketch]:** used once (R2_upper 4.2 step 4(i)); L23 closes it by an
+  odd-winding dual-curve argument from T1 and step (ii). Step (ii) is what fails for Ford tiles, which explains
+  L21's Ford counterexample. This retracts L23's earlier "vertex form proof incomplete".
+- **Overlapping-index T1** (R2_upper 4.2 step 4(iii)): it is the published "five tilde tiles" argument; [cert] for
+  all 3752 overlapping circles to 1500 (`annals_t1x.py`).
+- **Not blocking, but not fully proved:**
+  - Existence of g_C (row 15): [cert] 1500. Lemma 9.10's gaps are fixed; 9.6's hand check and 9.7's i = 2 case
+    are not written out; 8.1's concatenation step is thin. Line-check of 8.1, 8.2, 9.6, 9.7: no false statements.
+    Low-moderate risk.
+  - Sec. 4 (Lemmas 4.1, 4.2, 4.6, the FD base cases) and the sec. 5 symmetry reduction: OUTSIDE L23's scope so
+    far. The construction agrees with them to 1500.
+- **Our citation slips:** R2_upper sec. 1 cites (M) for the sec. 9 restriction, which is Def. 9.3 and doesn't use
+  (M) (sent to L21). L20 sec. 6.1 is outdated; the orchestrator added a superseded note.
+- **Rerun from a clean copy:** `annals_t1x.py 1500`: running; result to follow.
+
 ## 2026-12-13 17:19Z (L21 2777641 + orchestrator synthesis): the whole remaining gap is one seam-end comparison
 
 - **L21 K3 milestone 1 (lines/L21/K3.md): K3 NOT proved.**

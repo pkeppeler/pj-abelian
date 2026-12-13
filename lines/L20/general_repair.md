@@ -331,6 +331,12 @@ adding the chain's translates.
 
 ### 6.1 Annals inputs
 
+> **Superseded (orchestrator note, 2026-12-13).** This table predates the line-check in `lines/L23/REPORT.md` and
+> the use-by-use audit in `lines/L23/USES.md`, which are current. In particular: Lemma 4.4 is no longer an input
+> (replaced by Lemma BR', referee 11 fix 3.2); only the LOWER bound of Lemma 10.3 is needed, not its exact value
+> (referee 11 sec. 3); "Lemma 10.2 (Lap = 1 on the web)" below means the remark after 10.2, not 10.2's statement,
+> whose R/S half is false (L23, confirmed by referee 10).
+
 | input | used for | published proof | here |
 |---|---|---|---|
 | sec. 5, Lemma 5.1 (lattice rules), Lemma 5.2 (Λ ⊂ L) | vectors, centroids | short. (a)-(c) and (e) are written out; (d) is "analogous computations" for i = 2, 3 | [cert] c <= 1500 (Λ ⊂ L, det = c) |
