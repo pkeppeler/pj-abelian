@@ -1271,6 +1271,61 @@ Then (FS) holds, hence (N1) (Theorem 10.1). (W2) is not used below level 0.
 So, given (P) and (B), the open combinatorial content for (N1) is (P) itself plus the base (B). (B) is local to T0's
 junctions and centre.
 
+## 12. Envelope offsets on the exact grid (L31 shift table): the mechanism, and where a closed form stops
+
+**Task (orchestrator, from L31 `shift_table.md`, 3c52747).** Derive shift = o - min p, per patch family, from the
+LPS odometer of the corresponding circle. Here:
+- L29's records give U = quadratic + β·(X, Y) + γ + p, with p periodic and of mean 0;
+- E = U - p + o is the envelope;
+- o is chosen so that touching versions have exactly zero saddle of E_i - E_j (R2').
+
+**12.1 The families are LPS circles, and p is the LPS periodic part [cert].**
+- The trace of the v-Hessian is 1/c. The family's circle (c, z), with z = c·(a - b, 2U_XY), is a circle of the band
+  packing. I matched every tabulated family to a quadruple of L23's enumeration (`shiftcircles.py`, log `shiftcircles_4800.log`).
+- The Ford circles (c = q^2) have shift 0. Traces 1/12, 1/24, 1/40 are the Diamond circles k = 2, 3, 4.
+- `diamondp.py` (log `diamondp_4800.log`) computes the periodic part of Lemma 4.5's g_k directly and compares
+  multisets: all 29 (k = 2), 17 (k = 3) and 7 (k = 4) W = 4800 records with that curvature have exactly the LPS
+  multiset. min p = -47/144, -125/288 and -17/32 come out of the closed form.
+
+**12.2 The contact mechanism [cert, `offsetmech.py`, log `offsetmech_4800.log`].** Take a contact of a family record
+r with an exact quadratic record j, with saddle value s and saddle point x_c, where D = the difference of quadratic
+plus affine parts. Then some touching lattice point x* (U_r(x*) = U_j(x*)) is a **minimiser of p**, and
+
+    shift = D(x*) - s = ½ (x* - x_c)^T H_D (x* - x_c).
+
+- This holds at 294/294 contacts in all regular families (traces 1/q^2 and 1/12 ... 1/88).
+- The only misses are the 5 contacts of the odd families (trace 1/49, and the two trace-0 families). Their tabulated
+  "shifts" 17/8, 1, 13/11 are therefore probably not contacts at all: no touching point is a p-minimiser.
+- Number of p-minimisers per period (nmin):
+  - Ford q: nmin = q, i.e. the q minimisers lie on one lattice line;
+  - generic and Diamond families: nmin = 2 (4 for the c = 72 family).
+- Reading: for Ford, the saddle sits on the line of minimisers (δ = x* - x_c = 0), so shift = 0. For the other
+  families the saddle sits at a half-lattice point between two minimiser classes, and the shift is the quadratic
+  excess of D at the nearest minimiser.
+
+**12.3 Diamond closed form [conjecture; fits all 3 Diamond rows].**
+
+    shift(D_k) = (k - 1) / (8 (k + 1)) = c_{k-1} / (8 c_k),
+
+which gives 1/24, 1/16 and 3/40 for k = 2, 3, 4 (c = 12, 24, 40). Predictions: k = 5 (c = 60) 1/12, and k = 6
+(c = 84) 5/56. At W = 4800 these two families have no contacts in L31's window, so the predictions are untested.
+
+**12.4 What does NOT give a closed form [cert, negative].**
+- *Parent curvatures alone.* With (c1, c2, c3) the parents' curvatures, shift·c is: (1,1,d) → d/8, but (1,4,9) → 1,
+  (1,4,12) → 2, (1,4,28) → 3, (1,4,33) → 9/2, (1,9,16) → 2, (1,9,28) → 7/2, (1,12,24) → 6, (1,12,33) → 7. There is
+  no common formula.
+- *An intrinsic minimiser half-difference.* The smallest |½ δ^T H_v δ| over δ = (m2 - m1 + λ)/2 matches only 3 of 11
+  rows (c = 4, 12, 88).
+- The partner's Hessian H_j enters through H_D = H_r - H_j. The shift is nevertheless constant across partners, so
+  the missing law is **which half-lattice point the saddle occupies relative to the minimiser pair**, as a function
+  of the circle and its contact partners.
+
+**Status.**
+- [cert]: the mechanism (12.2), and the identification of p with LPS periodic parts (12.1).
+- [conjecture]: the Diamond formula (12.3).
+- Open: the general closed form.
+- Proving 12.2 requires the zero-saddle law (R2') itself, which L31 lists as unproved.
+
 ## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.

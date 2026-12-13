@@ -189,3 +189,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
   thickweb 1500, pairs_d2 1500 are not feasible in this environment. Committed certs stay at thick 600, thickweb 400.
 - LAP 10.4 Theorem 10.3: (P) + base (B) => (N1), no (W2) below level 0; dcz3.py proves the Diamond continuation (two-square boundary vertices = tips + poles; poles descend to same-sign ends of the c = 4 tile).
 - fcz3.py: Ford continuation (line-facing sides keep both squares in one block until the same-sign seam end). Fixes LAP 10.4 base clause (B) for A Ford: 216 Ford-Ford towers to c = 600 split one level below A.
+- LAP 12: L31 shift table. offsetmech.py (mechanism 294/294), diamondp.py (p = LPS periodic part), shiftcircles.py; Diamond conjecture (k-1)/(8(k+1)); no curvature-only closed form.
