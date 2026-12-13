@@ -1910,6 +1910,11 @@ Setting: (1) is done (11.8), so T is a tiling by tiles with I(T) closed disks, p
   between them lies in ∂T3:
   - P2 borders S, whose squares are in T_S, not T3;
   - the other arc carries the remaining T1-T2 contacts.
+  **Single-vertex case (M39, R16's patch, referee_17 sec. 4).** The last bullet fails if both consecutive components
+  are single vertices, X_a = {x} and X_b = {y}, with no other T1-T2 contacts. Then the complementary arc P2' of ∂T2
+  may be bordered entirely by T3, and T2 ∩ T3 = P2' is connected, so {T2, T3} does not qualify. In that case T2
+  meets only T_S tiles, T1 and T3. So {T1, T3} separates T_S ∪ {T2} from the infinite rest of G (G-edges imply
+  intersection, P.ints). That is a 2-cut, contradicting 3-connectivity (P.graph).
   T3 is only known to *meet* T2 here; that it is an E-pair is conclusion (4), so maximality must range over all such
   pairs.
 - The curve formed by P2 and an arc of ∂T3 encloses S ∪ I(T1) minus their boundaries, which is strictly larger than
@@ -2048,7 +2053,9 @@ about p = cent(T4).
    - |T1^±| are closed discs (T1 for C1);
    - T~1^± are tiles, i.e. dual-connected (T1 for Q1: "T0 \ T_i^± is a tile");
    - |T4| is a closed disc containing p (T1 and T2 for C4, with Brouwer as in M33);
-   - σ maps T1^+ to T1^- and fixes T4 (T2 for C1, plus the Def. 7.1 offsets).
+   - σ maps T1^+ to T1^- and fixes T4 (T2 for C1, plus the Def. 7.1 offsets). This needs **Q4^- = S4^+ (5.2,
+     proved)**: cent(T4) = cent(T1^+) - w4 = cent(T1^-) + w4, so p = cent(T4) is the midpoint of cent(T1^±), i.e.
+     cent(T0). (Input listed per R16, referee_17 sec. 3.)
 2. The curve γ. Take a dual path β in T~1^- from b- to σ(b+). Then
    α = b+ →(across e)→ b- →β→ σ(b+), and γ = α·σ(α) is a closed curve.
    - γ runs through interiors of S-squares and midpoints of S-S edges, where S = T~1^+ ∪ T~1^-. So γ misses |T4|
@@ -2096,15 +2103,18 @@ about p = cent(T4).
   - Correction of M35: the "mixed child/parent flips" reported there were an artefact. That run built reverse
     vectors by negation instead of by 5.1(c).
 - **So Claim 7.9 is [proved] from the induction hypothesis alone** (11.12 reduction + (R)). This removes the
-  ordering problem in referee_16's main finding. Not yet refereed (R16).
+  ordering problem in referee_16's main finding.
+  - The reduction is refereed: PASS, no new circularity (R16, referee_17 sec. 3).
+  - The six-order proof of (R) is under R16's referee.
+  - Until that ruling, the status reads **"modulo (R) at every level"**, since T1 for Q1 is used inductively.
 - Route (ii), the finite identity check R14 suggested, was tried and **fails as an identity check**.
   - The G(Q1)-neighbours of Q4^- at nonzero offset are only partially inside T1^-, with contacts of 2 to 16
     vertices at c <= 300 and growing.
   - So there is no bounded pattern, and no finiteness argument of the AFF kind is available for that form.
   - The (R) route above replaces it: (R) is a single local statement at one triple point.
 
-**Effect on T6 (M37).** With (R) proved, T6 is [proved] inside the joint induction, modulo only the Ford/Diamond
-base (sec. 4), pending R16's referee of 11.12.
+**Effect on T6 (M37, wording M39).** T6 (and T1, T2 at C0) is [proved] inside the joint induction, modulo (R) at every
+level, and the Ford/Diamond base (sec. 4). "Modulo (R)" drops once R16 accepts the six-order proof (M37).
 - Ordering check of M33 (T1 for i = 1, and T2):
   - both use 6.1's conclusions at level C0 (tilde disjointness; meeting pairs = E-pairs for RING), so they inherit
     whatever 6.1 rests on (now: the Ford/Diamond base only);
@@ -2173,6 +2183,56 @@ This is the last cited input of T6: Lemma 7.3 T1-T6 at Ford and Diamond quadrupl
   explicit Ford odometer formula. That is a separate, larger item, and probably also affine in (q1, q2).
 - Recommendation: Ford table first (it also feeds 9.6/(DF)), then Diamond via 10.12's harness, then LAYOUT.
 
+### 11.14 M40: Ford base of Lemma 7.3, T1-T5 and Thm 7.4, as a finite table over ratio cells (`annals_fordbase.py 1500`, log `annals_fordbase_1500.log`)
+**Setting (canonical Ford frame).**
+- Annals' labels: 1 = the q1-circle, 2 = the q2-circle, 3 = the line; q1 > q2 >= 1, q = q1 + q2.
+- F = [0,q)²; T1+ = [q2,q) x [0,q1), T1- = [0,q1) x [q2,q), T2- = [0,q2)², T2+ = [q1,q)². T3± are the points (0,q2) and
+  (q,q1), which are the seam ends E2 and E4 of 10.14.
+- v10 = (-q1, q), v20 = (-q2, -q), v30 = (q, 0), and v_0i = i v_i0. Parent tiles are q_i x q_i squares.
+- Solving Lemma 5.1 gives v21 = -i q1 - q2, v32 = q2, v13 = i q1. The Def. 7.1 offsets then put T_i^± exactly on the
+  LAYOUT blocks (sympy, in the script's derivation).
+- This is the ε = -1 class. The other class (ε = +1) is its image under the central symmetry σ: v -> -v and
+  T_i^± -> T_i^∓.
+
+**VAL [cert to 1500].** Every real Ford circle with 4 < c <= 1500 maps, by a D4 frame map that also matches the
+lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 matching. That is 896 circles, 448 per
+ε-class, 0 failures. All 1,648 parent tiles are q_i-squares.
+
+**Method [proved, modulo the cell enumeration being exact, which it is: exact rational arithmetic].**
+- (INV) Every coordinate of every rectangle and point used is a *homogeneous* linear form in (q1, q2).
+  - The checked properties are: disc; EDGE-touching (the common footprint graph is a simple path with >= 2
+    vertices; a degenerate point touches iff it is a boundary vertex); unique triple point; vertex-disjointness.
+  - All of these are topological properties of finite unions of axis-parallel rectangles. They are preserved by a
+    strictly increasing PL map of each axis, so they depend only on the order type of the x-forms and the y-forms.
+  - That order type depends only on r = q1/q2.
+- (CELLS) Two forms of the same axis coincide only at finitely many ratios. The script computes them exactly from
+  all pairs (56 x-forms, 12 y-forms): r ∈ {3/2, 2, 3, 4, 5}.
+  - That gives 11 cells: 5 breakpoints, 5 open intervals, and r > 5. Each is evaluated at one integer point.
+  - Ford-unit circles (q2 = 1) are included, since their ratio r = q1 lies in some cell.
+- **Results: all 11 cells pass every claimed check:**
+  - T1: F is a disc with |F| = q², and F \ T_i^± is a disc EDGE-touching T_i^±, for i = 1, 2;
+  - T3: all 3 rotations;
+  - T4: i = 1, 2, 3, the line included as a point;
+  - T5: the 3 rotation pairs (i, j);
+  - T74: the 6 neighbours touch F, and all other translates with coefficients in [-3,3]² are vertex-disjoint.
+- **Control:** T5 at the 3 non-rotation pairs fails in every cell. Lemma 7.3 does not claim those, since (i,j,k) is
+  a rotation. This is recorded in the log.
+- **By hand, not by cells:**
+  - T2 (F is a square, so it is 90-degree symmetric; rotation is not order-type invariant, so the cell argument is
+    not used for it);
+  - Thm 7.4's tiling: F ∩ (F + a(q,0) + b(q2,q)) ≠ ∅ forces |bq| < q, so b = 0, then |aq| < q, so a = 0. And
+    |F| = det Λ.
+  - Translates with a coefficient outside [-3,3] are disjoint by the same gaps.
+
+**Status.**
+- T1-T5 and Thm 7.4 at Ford quadruples are [proved] given LAYOUT + LATTICE and the v_i0 identification. Those three
+  are [cited: sec. 4, L27 Fact 2] and [cert to 1500] (VAL here and in annals_fordseam).
+- **Not yet done:**
+  - T6 at Ford (needs the double decomposition: T1± as a q1-Ford tile with parents q2 and q1 - q2, again homogeneous,
+    so the same method applies);
+  - the Diamond base (AFF harness);
+  - LAYOUT itself.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -2234,6 +2294,7 @@ This is the last cited input of T6: Lemma 7.3 T1-T6 at Ford and Diamond quadrupl
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
+| `annals_fordbase.py K`, `annals_fordbase_1500.log` | M40: Ford base T1-T5, Thm 7.4 by ratio cells (11 cells, exact breakpoints) + VAL vs real Ford tiles | 1500: 5 min |
 | `annals_79.py K`, `annals_79_600.log` | M35-M37: Claim 7.9 repair: SYM (both triples exact T5 in all six tangency orders), touching + (R) cert | 600: 1 min |
 | `annals_succ.py K [--unit]`, `annals_succ_600.log`, `annals_succ_unit_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
