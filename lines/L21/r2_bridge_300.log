@@ -7,6 +7,48 @@ r2_bridge.py: K = 300 (even-s T4 rows, Q generic, <= 1 unit parent)
   ("label map canonical -> K'", (('R20', 'T2-'), ('R33', 'T3-'), ('T2-', 'T1-'))) 92
   ("label map canonical -> K'", (('R22', 'T2+'), ('R31', 'T3+'), ('T3-', 'T1+'))) 90
   ("label map canonical -> K'", (('R31', 'T1-'), ('T2+', 'T2-'), ('T3-', 'T3-'))) 90
+  ('HIER successor', 'r2_rot OK (3 ', 'two-square source X', 'hierarchy triple is NOT a T4/T5 instance') 304
+  ('HIER successor', 'r2_rot OK (3 ', 'two-square source Y', 'hierarchy triple is NOT a T4/T5 instance') 304
+  ('HIER successor', 'r2_rot OK (3 ', 'two-square source Z', 'hierarchy triple is NOT a T4/T5 instance') 160
+  ('HIER successor', 'r2_rot OK (3 ', 'two-square source Z', 'two-square member splits at x (seam end): terminal for this step') 120
+  ('HIER successor', 'r2_rot: 3 cel', 'two-square source X', 'hierarchy triple is NOT a T4/T5 instance') 28
+  ('HIER successor', 'r2_rot: 3 cel', 'two-square source Y', 'hierarchy triple is NOT a T4/T5 instance') 28
+  ('HIER successor', 'r2_rot: 3 cel', 'two-square source Z', 'hierarchy triple is NOT a T4/T5 instance') 16
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z hold') 584
+  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z hold') 304
+  ('H_Z', 'r2_rot: 3 cel', 'frame X', 'H_Z hold') 44
+  ('H_Z', 'r2_rot: 3 cel', 'frame Y', 'H_Z hold') 28
+  ('JC SUCCESSOR', 'two-square source X', 'X-centred (canonical): U = its two-square member, the source or a Def. 9.3 piece of it') 332
+  ('JC SUCCESSOR', 'two-square source Y', 'Y-centred: unique; U = its Y-member, a Def. 9.3 piece of Y, owns both squares: True') 332
+  ('JC SUCCESSOR', 'two-square source Z', 'X-centred (canonical): U = its two-square member, the source or a Def. 9.3 piece of it') 296
+  ('NEST', 'r2_rot OK (3 ', 'source role X', 'one-square', 'member = source or a Def. 9.3 subtile of it') 584
+  ('NEST', 'r2_rot OK (3 ', 'source role X', 'two-square', 'member = source or a Def. 9.3 subtile of it') 304
+  ('NEST', 'r2_rot OK (3 ', 'source role Y', 'one-square', 'NOT inside any single subtile') 176
+  ('NEST', 'r2_rot OK (3 ', 'source role Y', 'one-square', 'inside one subtile (deeper)') 408
+  ('NEST', 'r2_rot OK (3 ', 'source role Y', 'two-square', 'NOT inside any single subtile') 188
+  ('NEST', 'r2_rot OK (3 ', 'source role Y', 'two-square', 'inside one subtile (deeper)') 116
+  ('NEST', 'r2_rot OK (3 ', 'source role Z', 'one-square', 'member = source or a Def. 9.3 subtile of it') 608
+  ('NEST', 'r2_rot OK (3 ', 'source role Z', 'two-square', 'member = source or a Def. 9.3 subtile of it') 280
+  ('NEST', 'r2_rot: 3 cel', 'source role X', 'one-square', 'member = source or a Def. 9.3 subtile of it') 44
+  ('NEST', 'r2_rot: 3 cel', 'source role X', 'two-square', 'member = source or a Def. 9.3 subtile of it') 28
+  ('NEST', 'r2_rot: 3 cel', 'source role Y', 'one-square', 'inside one subtile (deeper)') 44
+  ('NEST', 'r2_rot: 3 cel', 'source role Y', 'two-square', 'inside one subtile (deeper)') 28
+  ('NEST', 'r2_rot: 3 cel', 'source role Z', 'one-square', 'member = source or a Def. 9.3 subtile of it') 56
+  ('NEST', 'r2_rot: 3 cel', 'source role Z', 'two-square', 'member = source or a Def. 9.3 subtile of it') 16
+  ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role X', "one Def. 9.3 subtile of the source owns both squares: circle = canonical's, and it IS the canonical member") 304
+  ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role Y', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 304
+  ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role Z', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 160
+  ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role Z', "the source's own Def. 9.3 subtiles SPLIT the two squares (x is a seam end of the source)") 120
+  ('TOWER at x', 'r2_rot: 3 cel', 'two-square source role X', "one Def. 9.3 subtile of the source owns both squares: circle = canonical's, and it IS the canonical member") 28
+  ('TOWER at x', 'r2_rot: 3 cel', 'two-square source role Y', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 28
+  ('TOWER at x', 'r2_rot: 3 cel', 'two-square source role Z', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 16
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member R11 is Y or a Def. 9.3 subtile of Y') 44
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member R20 is Y or a Def. 9.3 subtile of Y') 46
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member R31 is Y or a Def. 9.3 subtile of Y') 48
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member T1- is Y or a Def. 9.3 subtile of Y') 72
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member T2- is Y or a Def. 9.3 subtile of Y') 46
+  ('Y-CENTRED', 'r2_rot OK (3 ', 'unique Y-centred successor; its Y-member T3- is Y or a Def. 9.3 subtile of Y') 48
+  ('Y-CENTRED', 'r2_rot: 3 cel', 'unique Y-centred successor; its Y-member R10 is Y or a Def. 9.3 subtile of Y') 28
   ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R10 is an R-tile (translate of a T piece)') 138
   ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R11 is an R-tile (translate of a T piece)') 88
   ('per member', 'r2_rot OK (3 ', 'one-square member', 'circle DIFFERS', 'canonical R20 is an R-tile (translate of a T piece)') 44
@@ -75,3 +117,4 @@ r2_bridge.py: K = 300 (even-s T4 rows, Q generic, <= 1 unit parent)
   SUMMARY (S2) circle of a one-square member equal: 1292, differs: 628
   SUMMARY (N) agreement radius (all three pairs): [('agree radius r=1', 512), ('agree radius r=2', 280), ('agree radius r=3', 124), ('agree radius r=4', 32), ('agree radius r=5', 12)]
 RESULT (S1) partition: PASS; (S2) same circle: FAILS (see counts)
+RESULT JC successor (X-centred if the two-square member is X or Z, Y-centred if Y): 960 rows, failures 0: PASS

@@ -111,6 +111,109 @@ for q in sorted(quads.values(), key=lambda q: q.C[0]):
         st[key] += 1
         if (not samecirc) and key not in first:
             first[key] = (q.C, face, src, s_, D0, {m: (lab[c] if c else None) for m, c in pairs.items()})
+        # role of each canonical member's source (X = centre T_Q translate, Y = other T_Q translate, Z = parent tile),
+        # and whether the member is one of that source's own Def. 9.3 subtiles (or the source itself)
+        roleof = {}
+        for n in src:
+            Cn = META[n][0]
+            roleof[n] = "X" if n == src[ix] else ("Y" if Cn == D0 else "Z")
+        srcQ2 = {n: {(a_ - tX[0], b_ - tX[1]) for (a_, b_) in T[n]} for n in src}
+        for m in canon:
+            n = [n for n in src if canon[m] <= srcQ2[n]][0]
+            nsq = sum(1 for s__ in atx if cown[s__] == m)
+            Pn = META[n][1]; tn = META[n][2]
+            subs_n = [{(x_ + tn[0] + u["t"][0] - tX[0], y_ + tn[1] + u["t"][1] - tX[1]) for (x_, y_) in u["P"].sq}
+                      for u in getattr(Pn, "subs", []) if not u.get("deg")]
+            isdef = canon[m] == srcQ2[n] or any(canon[m] == U for U in subs_n)
+            insub = any(canon[m] <= U for U in subs_n)
+            if nsq == 2:
+                twosq = [s__ for s__ in atx if cown[s__] == m]
+                hold = [i_ for i_, U in enumerate(subs_n) if all(s__ in U for s__ in twosq)]
+                split = [i_ for i_, U in enumerate(subs_n) if any(s__ in U for s__ in twosq)]
+                cm = MQ[m][0]
+                hc = [u for u in getattr(Pn, "subs", []) if not u.get("deg")]
+                if len(hold) == 1:
+                    hu = hc[hold[0]]; same = (hu["C"] == cm)
+                    tower = "one Def. 9.3 subtile of the source owns both squares: circle %s canonical's" % ("=" if same else "!=")
+                    if canon[m] == subs_n[hold[0]]: tower += ", and it IS the canonical member"
+                elif len(hold) == 0 and len(split) >= 2: tower = "the source's own Def. 9.3 subtiles SPLIT the two squares (x is a seam end of the source)"
+                else: tower = "other (%d holders, %d meeting)" % (len(hold), len(split))
+                st[("TOWER at x", r2rot[:13], "two-square source role %s" % roleof[n], tower)] += 1
+            st[("NEST", r2rot[:13], "source role %s" % roleof[n], "two-square" if nsq == 2 else "one-square",
+                "member = source or a Def. 9.3 subtile of it" if isdef else ("inside one subtile (deeper)" if insub else "NOT inside any single subtile"))] += 1
+        # HIERARCHY successor: each source member replaced by its own Def. 9.3 piece at x when it owns 2 squares
+        # (the tower piece), else kept as the canonical member's hierarchy piece (source itself or its subtile)
+        hier = []
+        for n in src:
+            Pn = META[n][1]; tn = META[n][2]; Cn = META[n][0]
+            mine = [s__ for s__ in atx if (s__[0] + tX[0], s__[1] + tX[1]) in T[n]]
+            if len(mine) == 2:
+                us = [u for u in getattr(Pn, "subs", []) if not u.get("deg") and all(((s__[0] + tX[0] - tn[0] - u["t"][0]), (s__[1] + tX[1] - tn[1] - u["t"][1])) in u["P"].sq for s__ in mine)]
+                if len(us) != 1: hier = None; break
+                u = us[0]; hier.append((u["C"], (u["P"].D[0] + 2 * (tn[0] + u["t"][0]), u["P"].D[1] + 2 * (tn[1] + u["t"][1]))))
+            else:
+                hier.append((Cn, (Pn.D[0] + 2 * tn[0], Pn.D[1] + 2 * tn[1])))
+        two_role = [("X" if n == src[ix] else ("Y" if META[n][0] == D0 else "Z")) for n in src
+                    if sum(1 for s__ in atx if (s__[0] + tX[0], s__[1] + tX[1]) in T[n]) == 2]
+        if hier is None: hres = "two-square member splits at x (seam end): terminal for this step"
+        else:
+            ins = S.instance(hier, quads) if all(h[0] in quads for h in hier) else None
+            hres = ("hierarchy triple IS a %s instance (s=%d)" % (ins[0], ins[3])) if ins else "hierarchy triple is NOT a T4/T5 instance"
+        # Y-CENTRED successor: read x in the two-square T_Q-translate's own frame (Y's pieces = Q's pieces exactly)
+        if two_role and two_role[0] == "Y":
+            nY = [n for n in src if n != src[ix] and META[n][0] == D0][0]; tY = META[nY][2]
+            xY = (x[0] - tY[0], x[1] - tY[1]); srcY = {n: {(a_ - tY[0], b_ - tY[1]) for (a_, b_) in T[n]} for n in src}
+            assert srcY[nY] == Q.sq
+            goodY = []
+            for f, rf, mem, how in FQ:
+                lam = (xY[0] - rf[0], xY[1] - rf[1])
+                if not inL(lam): continue
+                ok_ = True; mm = {}
+                for m, Sm in mem.items():
+                    S_ = {(a_ + lam[0], b_ + lam[1]) for (a_, b_) in Sm}
+                    hit = [n for n in src if S_ <= srcY[n]]
+                    if len(hit) != 1: ok_ = False; break
+                    mm[m] = (hit[0], S_)
+                if ok_ and len({h[0] for h in mm.values()}) == 3: goodY.append((f, lam, mm))
+            if len(goodY) == 1:
+                f, lam, mm = goodY[0]
+                ym = [m for m, (h, S_) in mm.items() if h == nY][0]
+                isdefY = mm[ym][1] == srcY[nY] or any(mm[ym][1] == {(a_ + u["t"][0], b_ + u["t"][1]) for (a_, b_) in u["P"].sq} for u in Q.subs if not u.get("deg"))
+                yres = "unique Y-centred successor; its Y-member %s is %s" % (ym, "Y or a Def. 9.3 subtile of Y" if isdefY else "NOT a Def. 9.3 subtile of Y")
+            else:
+                yres = "Y-centred successor: %d matches" % len(goodY)
+            st[("Y-CENTRED", r2rot[:13], yres)] += 1
+            if len(goodY) == 1:
+                own2 = all(s__ in {(a_ + tY[0] - tX[0], b_ + tY[1] - tX[1]) for (a_, b_) in mm[ym][1]} for s__ in
+                           [s_ for s_ in atx if (s_[0] + tX[0], s_[1] + tX[1]) in T[nY]])
+                jc = "Y-centred: unique; U = its Y-member, %s, owns both squares: %s" % ("a Def. 9.3 piece of Y" if isdefY else "NOT a Def. 9.3 piece", own2)
+            else: jc = "Y-centred: NOT unique (%d)" % len(goodY)
+        else:
+            mu = [m for m in canon if sum(1 for s__ in atx if cown[s__] == m) == 2][0]
+            nU = [n for n in src if canon[mu] <= {(a_ - tX[0], b_ - tX[1]) for (a_, b_) in T[n]}][0]
+            PnU, tnU = META[nU][1], META[nU][2]
+            isU = canon[mu] == {(a_ - tX[0], b_ - tX[1]) for (a_, b_) in T[nU]} or any(
+                canon[mu] == {(x_ + tnU[0] + u["t"][0] - tX[0], y_ + tnU[1] + u["t"][1] - tX[1]) for (x_, y_) in u["P"].sq}
+                for u in getattr(PnU, "subs", []) if not u.get("deg"))
+            jc = "X-centred (canonical): U = its two-square member, %s" % ("the source or a Def. 9.3 piece of it" if isU else "NOT a hierarchy piece")
+        st[("JC SUCCESSOR", "two-square source %s" % (two_role[0] if two_role else "?"), jc)] += 1
+        # hypothesis H_Z of the (F2) count proof: Z's squares at x lie in Z's TILDE part (Z = T_i^sigma + mu is a full
+        # piece; only for T1+ does the tilde cell differ: T1+ minus Q4-), read in the frame of the chosen centre
+        nZ = [n for n in src if META[n][0] != D0][0]
+        tC = tX if not (two_role and two_role[0] == "Y") else META[[n for n in src if n != src[ix] and META[n][0] == D0][0]][2]
+        Zc = {(a_ - tC[0], b_ - tC[1]) for (a_, b_) in T[nZ]}
+        zsq = [(s_[0] + tX[0] - tC[0], s_[1] + tX[1] - tC[1]) for s_ in atx if (s_[0] + tX[0], s_[1] + tX[1]) in T[nZ]]
+        hz = "?"
+        for m in ("T1+", "T1-", "T2+", "T2-", "T3+", "T3-"):
+            ref = min(TQ[m]); mn = min(Zc); mu = (mn[0] - ref[0], mn[1] - ref[1])
+            if {(a_ + mu[0], b_ + mu[1]) for (a_, b_) in TQ[m]} == Zc:
+                if m == "T1+" and "Q4-" in TQ:
+                    q4 = {(a_ + mu[0], b_ + mu[1]) for (a_, b_) in TQ["Q4-"]}
+                    hz = "H_Z fails: Z = T1+ placement, a square at x in its Q4- part" if any(z in q4 for z in zsq) else "H_Z holds (Z = T1+ placement, squares at x in the tilde part)"
+                else: hz = "H_Z holds (Z = %s placement)" % m
+                break
+        st[("H_Z", r2rot[:13], "frame %s" % ("Y" if tC != tX else "X"), hz[:8] if hz != "?" else "Z not a single piece placement")] += 1
+        st[("HIER successor", r2rot[:13], "two-square source %s" % (two_role[0] if two_role else "?"), hres)] += 1
         for m, c in pairs.items():
             nsq = sum(1 for s__ in atx if cown[s__] == m)
             st[("per member", r2rot[:13], "two-square member" if nsq == 2 else "one-square member",
@@ -140,6 +243,9 @@ for k_, v in rows.items():
 out.append("  SUMMARY (N) agreement radius (all three pairs): %s" % sorted(rad.items()))
 bad = part_bad
 out.append("RESULT (S1) partition: " + ("PASS" if part_bad == 0 else "FAIL") + "; (S2) same circle: FAILS (see counts)")
+jcbad = sum(v for k_, v in st.items() if k_[0] == "JC SUCCESSOR" and ("NOT" in k_[2] or "False" in k_[2]))
+jcn = sum(v for k_, v in st.items() if k_[0] == "JC SUCCESSOR")
+out.append("RESULT JC successor (X-centred if the two-square member is X or Z, Y-centred if Y): %d rows, failures %d: %s" % (jcn, jcbad, "PASS" if jcbad == 0 else "FAIL"))
 print("\n".join(out))
 if LOG: open(os.path.join(_h, "r2_bridge_%d.log" % K), "w").write("\n".join(out) + "\n")
-sys.exit(0 if part_bad == 0 else 1)
+sys.exit(0 if part_bad == 0 and jcbad == 0 else 1)
