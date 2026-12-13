@@ -2051,7 +2051,9 @@ about p = cent(T4).
   SYM lines of the log).
   - Genealogy among C2, C3, C4: in a tangent pair, the child has the larger curvature. With c2 > c3 (Annals
     orientation) there are three cases, c4 > c2 > c3, c2 > c4 > c3 and c2 > c3 > c4, and three more in the mirror
-    orientation. These are Annals' six tangency orders. All occur (to 1500).
+    orientation. These are Annals' six tangency orders. All occur. Among the 732 circles with c4 > 0 at
+    c <= 600, per orientation: c2>c3>c4 78 (+14 ties c3 = c4 = 1), c2>c4>c3 94, c4>c2>c3 180 (mirror: the same
+    counts with 2 and 3 swapped). No order admits neither triple: SYM gives both triples in every order.
   - Reverse vectors come from Lemma 5.1(c), v(child, parent) = i v(parent, child). The known vectors are
     v(C2,C4) = v21 + i v32 and v(C4,C3) = v13 - i v32 (inverse step, VAL) and v(C3,C2) = v32.
   - In every case, both (Q2+, S3-, S4+) and (Q3+, S2-, S4+) are EXACT T5 instances, up to the rotation i^s from T2.
