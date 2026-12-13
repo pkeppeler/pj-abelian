@@ -1,0 +1,10 @@
+== --mutant M1
+SIGN MISMATCH ('T4', 3, 2) ['T1-@0 T2-@(-1,-1) T3-@(0,-1)'] expected T1+@0 T2+@(1,1) T3+@(0,1)
+SIGN MISMATCH ('T4', 3, 3) ['T1-@0 T2-@(-1,-1) T3-@(0,-1)'] expected T1+@0 T2+@(1,1) T3+@(0,1)
+sign table (same / opposite sign automaton): FAIL
+RESULT FAIL
+== --mutant M2
+SIGN MISMATCH ('T4', 3, 2) ['T1-@0 T2-@(-1,-1) T3-@(0,-1)'] expected T1+@0 T2+@(1,1) T3+@(0,1)
+SIGN MISMATCH ('T4', 3, 3) ['T1-@0 T2-@(-1,-1) T3-@(0,-1)'] expected T1+@0 T2+@(1,1) T3+@(0,1)
+sign table (same / opposite sign automaton): FAIL
+RESULT FAIL

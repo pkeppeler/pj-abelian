@@ -130,6 +130,12 @@ def main():
             # gates: the same encodings with the claim removed must be satisfiable (R15 FIX L27-W1)
             for j in range(3): gate("member has a vertex", base + [isvert(j, X, Y)])
             if ncom == 0:
+                # G1 (R20, referee_21 sec. 12a): the pairs (X, Y), (X, Z) do meet for some k (SAT), so the triple's
+                # emptiness has a concrete cause; and the pair (Y, Z) never meets (UNSAT, recorded).
+                gate("G1: pair (X, Y) shares a vertex", base + [isvert(0, X, Y), isvert(1, X, Y)])
+                gate("G1: pair (X, Z) shares a vertex", base + [isvert(0, X, Y), isvert(2, X, Y)])
+                sYZ = z3.Solver(); sYZ.add(base + [isvert(1, X, Y), isvert(2, X, Y)]); rYZ = sYZ.check()
+                st[("G1: pair (Y, Z) never shares a vertex (UNSAT, recorded)", rYZ == z3.unsat)] += 1
                 s1 = z3.Solver(); s1.add(base + [commonv(X, Y)])
                 r = s1.check(); ok = r == z3.unsat
                 st[("Z1 non-touching key: no common vertex for all k (UNSAT)", ok)] += 1; nZ1 += ok

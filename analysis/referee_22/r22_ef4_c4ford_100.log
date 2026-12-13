@@ -1,0 +1,33 @@
+# c = 4 Ford centres: [(4, (1, 4)), (4, (7, 4))], parents [[0, 1, 1], [0, 1, 1]]
+  Q (4, (1, 4)) s 0 T5 (1, (1, 2)) (1, (1, 0)): x = (0, 0), split (1, '-')/(3, '-'), ['partner = owner (unit) itself', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 1 T4 (1, (1, 0)): x = (0, 2), split (1, '+')/(3, '+'), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 1 T4 (1, (1, 2)): x = (1, 0), split (1, '+')/(3, '+'), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 2 T5 (1, (1, 2)) (1, (1, 0)): x = (0, 2), split (1, '+')/(3, '+'), ['partner = owner (unit) itself', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 3 T4 (1, (1, 0)): x = (0, 0), split (1, '-')/(3, '-'), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (1, 4)) s 3 T4 (1, (1, 2)): x = (-1, 2), split (1, '-')/(3, '-'), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 0 T5 (1, (1, 0)) (1, (1, 2)): x = (0, 0), split (1, '-')/(2, '-'), ['partner = owner (unit) itself', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 1 T4 (1, (1, 0)): x = (0, -1), split (2, '+')/(1, '+'), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 1 T4 (1, (1, 2)): x = (2, 0), split (2, '+')/(1, '+'), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 2 T5 (1, (1, 0)) (1, (1, 2)): x = (2, 0), split (2, '+')/(1, '+'), ['partner = owner (unit) itself', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 3 T4 (1, (1, 0)): x = (2, 1), split (1, '-')/(2, '-'), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+  Q (4, (7, 4)) s 3 T4 (1, (1, 2)): x = (0, 0), split (1, '-')/(2, '-'), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+# U Q copy same-sign split ((1, '+'), (3, '+')): ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 2
+# U Q copy same-sign split ((1, '+'), (3, '+')): ['partner = owner (unit) itself', 'partner = owner (unit) itself'] 1
+# U Q copy same-sign split ((1, '-'), (2, '-')): ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 2
+# U Q copy same-sign split ((1, '-'), (2, '-')): ['partner = owner (unit) itself', 'partner = owner (unit) itself'] 1
+# U Q copy same-sign split ((1, '-'), (3, '-')): ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 2
+# U Q copy same-sign split ((1, '-'), (3, '-')): ['partner = owner (unit) itself', 'partner = owner (unit) itself'] 1
+# U Q copy same-sign split ((2, '+'), (1, '+')): ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 2
+# U Q copy same-sign split ((2, '+'), (1, '+')): ['partner = owner (unit) itself', 'partner = owner (unit) itself'] 1
+# U Q copy, opposite-sign split 12
+# skip: not a single common vertex (0) 8
+# model at (1,1): CLAIM P: two-square member U is a Q copy 24
+# model at (1,1): opposite-sign split (not (EF-4)'s case) 12
+# model at (1,1): same-sign split: T1+: partner = Q-copy piece T1-; T2+: partner = owner P2 itself 2
+# model at (1,1): same-sign split: T1+: partner = owner P1 itself; T2+: partner = Q-copy piece T2- 2
+# model at (1,1): same-sign split: T1+: partner = owner P1 itself; T2+: partner = owner P2 itself 2
+# model at (1,1): same-sign split: T1-: partner = Q-copy piece T1+; T2-: partner = owner P2 itself 2
+# model at (1,1): same-sign split: T1-: partner = owner P1 itself; T2-: partner = Q-copy piece T2+ 2
+# model at (1,1): same-sign split: T1-: partner = owner P1 itself; T2-: partner = owner P2 itself 2
+# model at (1,1): skip: closed triple intersection is not a single point 8
+# RESULT PASS

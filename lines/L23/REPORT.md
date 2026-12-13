@@ -2052,8 +2052,16 @@ c <= 600 (210 + 210 + 210 + 210).
   v12 = i v21 and v13 = i v31 as before, and **v23 = -i v32 (the only change)**. Q2 becomes (3; 2, ...).
   - Def. 7.1 / e.leftdecomp placements and the double decomposition never use v23. So all 18 + 12 piece placements
     are the same linear forms in both orientations (VAL --mirror: 2,384/2,384 real placements, 0 failures).
-- *The graph.* Define G_m = φ(G), where φ relabels slots 2<->3 and the R index t -> (1,0,3,2), with signs kept.
-  φ is a graph isomorphism, so P3 (torus triangulation) and P.periodic (area identity, order-free) transfer.
+- *The graph.* (Corrected M63, R20 referee_21 sec. 1.3.) G_m = (φ, M)(G): φ relabels slots 2<->3 and the R index
+  t -> (1,0,3,2), signs kept, on the 18 labelled figure tiles; on the quotient graph the face/edge offsets in the
+  stored basis (v01, v02) transform by **M(a, b) = (b - a, b)** (det -1), the map κ induces on L. The earlier
+  wording "G_m = φ(G)" with offsets kept is **false** for 8 of the 12 faces (R20 `r21_faces.py`: offsets kept are
+  right on 1,680 of 5,040 mirror rows). (φ, M) is an isomorphism of periodic graphs, so P3 (torus triangulation,
+  lift checks) and P.periodic (area identity, order-free) transfer. **Warning:** in mirror rows of
+  `annals_rho.FACES`-derived tables, the "@(a,b)" strings are labels, not offsets; any consumer that reads them as
+  offsets must apply M. L23's own scripts (`annals_rho.py`, `annals_succ.py` and the ef4 scripts) take positions from
+  the relabelled source triples and use the face strings as labels only, so no committed result changes. The same
+  sentence in referee_17 sec. 1.2 (R16's text) is wrong in the same way.
 - *P1, P2 under the mirror genealogy [proved, exact, POLY degree 1 in v21, v32].*
   - P1m: all 18 relabelled Claim 7.5 triangles are exact T3/T4/T5 instances for Q1 = (1; 2, 3, 4) or Q2 = (3; 2).
   - P2m: all 6 relabelled C2/C3 triples are exact T4 instances for Q2 = (3; 2).
@@ -2184,6 +2192,10 @@ about p = cent(T4).
     - Every one of these has child curvature < c0, since c4, c2, c3 < c1 < c0. Each was proved at its own level by
       the same scheme: (R) and 7.9 there, then 6.1, then T1-T6.
     - The base is Lemma 7.3 at Ford/Diamond quadruples, plus unit and degenerate tiles. Its proof does not use (R).
+      (M63, R20 referee_21 sec. 2.4: the base also contains **ROOT4**, the two c0 = 4 roots (two units and a line),
+      which occur as the youngest quadruple when c2 = 4. 11.14/11.16 (c > 4) and 11.15 (k >= 2) do not cover them;
+      T3-T5 there are a finite exact check, R20 `analysis/referee_21/r21_root4.py` (EDGE sense, every pair and
+      rotation, 72/72; mutant fails), also [cert] by `annals_tiles73.py` at c = 4.)
     - So the dependency graph is well-founded.
 - Route (ii), the finite identity check R14 suggested, was tried and **fails as an identity check**.
   - The G(Q1)-neighbours of Q4^- at nonzero offset are only partially inside T1^-, with contacts of 2 to 16
@@ -2765,18 +2777,27 @@ orientations and at most one unit parent.
   `annals_mirror_sym.py`). Independently, R16's conjugation κ maps every mirror circle's labelled configuration
   piece for piece onto its conjugate Annals-order circle's (referee_17 sec. 2.1, proved symbolically plus a finite
   base).
-- P3: G_m = φ(G), and φ is a graph isomorphism G_m -> G (referee_17 sec. 1.2), so the torus-triangulation checks
-  and the lift checks transfer.
+- P3: G_m = (φ, M)(G) with M(a, b) = (b - a, b) on the offsets (11.11(a) as corrected M63, R20 referee_21 sec. 1.3),
+  an isomorphism of periodic graphs, so the torus-triangulation checks and the lift checks transfer. ("G_m = φ(G)"
+  with offsets kept, here and in referee_17 sec. 1.2, was false for 8 of 12 faces; no result used it.)
 - P4: each face's ρ is the unique common vertex of its source triple. That triple is a T4/T5 instance (P1m/P2m), so
   T4/T5 of the induction hypothesis makes it a touching triple with exactly one common vertex. So P4 holds as
-  proved. The ρ's are pairwise distinct because they are distinct triple points of a dual cell complex: 6.1-EDGE at
-  level Q, as in the Annals-order case.
+  proved.
+  - (M63, R20 referee_21 sec. 3.) Distinct ρ's are a **conclusion**, not a hypothesis: the order at level Q is P1-P4,
+    Claim 7.7, 6.1-EDGE, (F2), then distinct ρ's (a repeated ρ would put a vertex in >= 4 cells). Only Proposition
+    A at the parent level uses distinctness. Not circular: P.threes asks only for some ρ(F) (R15, R20).
+  - P4's path hypotheses: P.ints / P.threes for T-faces by R14's label argument (referee_16: the two faces at an
+    edge use the same touching pair, or its P2 sub-pieces), a label-level fact that holds verbatim at unit Q and via
+    φ / κ at mirror Q; for the overlap faces, the L+ path is Claim 7.9 at Q, i.e. 11.12's (R), proved in all six
+    tangency orders, both orientations, at most one unit parent.
 - The L+/overlap faces and Claim 7.9 in φ labels: 11.12 "R14's item 6" (M36), and κ.
 - The data ([cert to 600], 2,520/2,520, 11.11) are now corroboration only.
 
 **One unit parent** (normalised c3 = 1, c1 > c2 >= 4, c0 > 4; 11.11(b)).
 - P1, P2: the Claim 7.5/7.6 instance identities are linear forms in (v21, v32). They do not involve curvatures, so
-  they hold verbatim with C3 a unit circle (T3±, R3t unit squares).
+  they hold verbatim with C3 a unit circle (T3±, R3t unit squares). (NIT, R20: `annals_75sym.match` accepts any T5
+  pair Dj != Di, not only rotation pairs; all 12 T5 hits are rotation pairs, so nothing changes. "The only unit tiles
+  are the C3 pieces" below holds among the 18 figure tiles.)
 - **Claim 7.5's exception** ("not all three tiles unit squares") is vacuous.
   - The only unit tiles are the C3 pieces (T3±, R3t), since c1, c2 >= 4.
   - No face of G and no Claim 7.5 triangle has all three members of circle 3 (checked by inspection of the finite
@@ -2785,8 +2806,14 @@ orientations and at most one unit parent.
 - **The induction hypothesis** is used for the smaller quadruples Q1 = (C1; C4, C2, C3) and Q2 = (C2; C3, C5, C6).
   With C3 a unit, these have a unit parent. Each is either:
   - generic with one unit parent (covered by this same induction, lower c0);
-  - Diamond (two unit parents): the Diamond base, tabled in 11.15 [proved, given 9.7 (R18 PASS WITH FIX)];
-  - or Ford (if C4 or C5/C6 is a line): the Ford base, tabled in 11.14/11.16.
+  - Diamond (two unit parents, k >= 2): the Diamond base, tabled in 11.15 [proved, given 9.7 (R18 PASS WITH FIX)];
+  - Ford (a line parent, c > 4): the Ford base, tabled in 11.14/11.16;
+  - **(iv) ROOT4 (M63, R20 referee_21 sec. 2.4): Q2 the c0 = 4 root (C2; U, U', L), exactly when c2 = 4** (72/420
+    circles at c <= 600, e.g. Q = (28; 9, 4, 1)). T1-T5 there by direct finite check at the two root quadruples
+    (R20 `r21_root4.py`, EDGE sense; `annals_tiles73.py` at c = 4). The earlier reading "Ford if C5/C6 is a line"
+    for c2 = 4 is withdrawn: 11.14/11.16 assume c > 4.
+  - Exhaustive for all q (R20's argument): Q1 is FORD, DIAM (k >= 2) or GEN1; Q2 is ROOT4, FORD, DIAM or GEN1 (two
+    lines would force c2 = 1; parents (x, x, 1) are impossible since x² + 2x is never a square).
   T6 is not needed at the Diamond base: its hypothesis c2 > 1 fails there, and P1/P2 use only T1-T5.
 - P4: as for mirror Q. The touching triple from T4/T5 (IH) has a unique common vertex.
 - The data (2,520/2,520 to 600, 11.11(b)) are corroboration.
@@ -2909,9 +2936,21 @@ Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centr
   full hierarchy, matching L21's 216/216 "exactly one partner". (Partners in this model: the other copy's hierarchy.
   A partner elsewhere in C0's hierarchy is not looked for; not needed for "at least one".)
 
+**(d) ROOT4 centres, c0 = 4 [proved; finite; `annals_ef4_root4.py 300`, log `annals_ef4_root4_300.log`] (M63).**
+- Scope answer (orchestrator / L32 question): `annals_succ` files the two c0 = 4 roots (two units and a line) as
+  "Ford" terminals, and they occur: 288 same-sign Ford splits at 600 with U = the c = 4 tile (a Q copy). (a)'s table
+  is over r = q1/q2 in (1, oo), i.e. c > 4, so it does **not** cover them; c = 4 is a separate case (R20's ROOT4).
+- Check: at both root quadruples, every instance combination from the real tiles (as (b)): 12 same-sign splits
+  (U = a Q copy, 24 U-cases in all), all partners exist (a piece of the other Q copy and/or a unit tile itself), and
+  LAT/SLOPE given (S-inst) 24/24. 8 combinations have no common vertex (not touching triples, out of scope). Other
+  translates by J-invariance (10.15(1)).
+- Mirror offsets (R20 question): 11.21's tables never read "@(a,b)" face strings as offsets. (a)-(d) take positions
+  from the instance placements (and `annals_ef4.py` / `annals_ef4_scope.py` from the relabelled source triples via
+  `annals_succ.config`), so M (11.11(a)) is not needed anywhere here.
+
 **Status of (EF-4).**
 - Tile part (the partner is an actual piece owning s_i', translation S_i + r_i e_i): **[proved for all q]** at every
-  terminal kind. Ford Q and Diamond Q: both partners. c4 = 0 centre: one partner per split. It rests on (R2)'s
+  terminal kind (Ford Q c > 4, Diamond Q, ROOT4, c4 = 0 centre). Ford Q and Diamond Q: both partners. c4 = 0 centre: one partner per split. It rests on (R2)'s
   instance identification (11.12, R16), 11.14/11.16 with R19's SEQ/RT/DD, and Def. 7.1/Lemma 5.1 [cited].
 - Lattice part, translation r_i e_i in Λ_{C(S_i)}: at Ford/Diamond Q and at the c4 = 0 centre, e_i is parallel to Q's
   (resp. C1's) line axis (E2/E4 are on the line-facing sides; L21 JC 2.41: all line axes are horizontal in the
@@ -2935,9 +2974,31 @@ triple is three level-1 subtiles of T0, and (R2) matches each successor member t
 Def. 9.3 subtile ("sub"). At the terminal face the partner is the owner or the owner's Def. 9.3 subtile, so it is an
 actual piece. At the c4 = 0 centre it is a level-3 piece of T0 itself.
 
+**(S-inst) and (S-trace), stated precisely for L27 (M63; routing: orchestrator, L27 owns both).**
+Setting: C0 generic; a (P) trace from a base state of T0 (a k = 3 junction, or the c4 = 0 centre) runs through the
+(R2) successor faces to a terminal face F of G(q) (q the last generic circle) whose centre quadruple Q is Ford
+(c > 4), Diamond, or ROOT4. F's source triple is three NAMED pieces N_1, N_2, N_3 of G(q)'s configuration (names
+T_i^±, R_i^t, Q/S). Along the trace, (R2) identifies each N_m with an ACTUAL piece M_m of C0's hierarchy (T0 and its
+six Λ_{C0}-neighbours, down to units): same circle, same square set after the trace's translation frame. Each actual
+piece has its hierarchy slope slope(M) (average gradient of C0's odometer over the piece = accumulated Def. 9.3 slope,
+annals_odo's P.S + Σ al). annals_succ.instance(N_1, N_2, N_3) returns the roles (X, Y, Z), kind T4 or T5, rotation s
+and Q's parent(s) i (and j), with Q's real vectors v_i0, a_i0 (annals_odo.vi0) and v_0i = i v_i0, a_0i = -i a_i0.
+- **(S-inst)** For the actual pieces M_X, M_Y, M_Z:
+  - T4: slope(M_Y) - slope(M_X) = (-i)^s a_i0 and slope(M_Z) - slope(M_X) = (-i)^s (a_i0 + a_0i)/2;
+  - T5: slope(M_Y) - slope(M_X) = (-i)^s (a_i0 + a_0i)/2 and slope(M_Z) - slope(M_X) = (-i)^s (a_j0 - a_0j)/2.
+  (The centroid differences i^s v_i0, i^s (v_i0 + v_0i)/2, i^s (v_j0 - v_0j)/2 are the tile part, already given by
+  (R2).) This is the twin of the instance's centroid statement.
+- **(S-trace)** slope(M_m) - slope(M_m') = fslope(N_m) - fslope(N_m') for the members of F, where fslope is Annals'
+  figure slope of the named piece relative to h_q (T: Def. 9.3; R_i^t: the T piece's slope ± a_0k / a_0j; Q/S: Def.
+  9.3 inside T_1^±), 11.23. Since 11.23 certifies (S-inst) for figure slopes to 1500, (S-trace) implies (S-inst).
+- What uses it: 11.24's SLOPE at Ford Q, Diamond Q and ROOT4 (the c4 = 0 centre needs neither: all its pieces are
+  T0's own Def. 9.3 pieces). Nothing else in L23 depends on it.
+
 **What the slope clause needs (not done).**
 - (S-inst) A slope-carrying (R2): along the trace, the actual members' slope differences are the Lemma 7.3 instance
-  offsets (T4: Y - X slope = i^s a_i0 with Y = X + i^s v_i0; the T4/T5 parent placements with (a_i0 ± a_0i)/2).
+  offsets (T4: Y - X slope = (-i)^s a_i0 with Y = X + i^s v_i0; the T4/T5 parent placements with (-i)^s (a_i0 ± a_0i)/2).
+  (M64 correction, L27 SINST.md: the slope offsets rotate by (-i)^s, not i^s, since a(C,P) = -i a(P,C); the two agree
+  at even s. The precise statement below and the M61 scripts already use (-i)^s.)
   This is an induction along the trace, like L21's Lemma 0 steps (JC: "Q = P shifted by ±v_i, slope ±a_i").
 - (S-id) Given (S-inst), the clause at 11.21 (a)-(c) is an identity in Q's (v, a) vectors per combination:
   slope(partner) - slope(S_i) = (instance slope offset of the owner) + (Def. 9.3 offset inside the owner) - (Def. 9.3
@@ -2962,6 +3023,9 @@ actual piece. At the c4 = 0 centre it is a level-3 piece of T0 itself.
   Diamond T4 200, Diamond T5 8; 0 failures.
 - LAT [cert]: C(P_i) = C(S_i) =: C and r_i e_i ∈ Λ_C. SLOPE [cert]: slope(P_i) - slope(S_i) = A_C(r_i e_i). Split
   children: Ford T4 9,472, Ford T5 1,072, Diamond T4 256, Diamond T5 16; 0 failures.
+- Second mutant (M63): A_C perturbed (off-diagonal + 1) in SLOPE fails everywhere at 600, T4 included (Ford T4
+  3,392, Ford T5 432, Diamond 144 split children; log `annals_ef4_slope2_mutA_600.log`). So the T4 SLOPE check has
+  teeth.
 - Non-vacuity (mutant a_0k = +i a_k0, must fail): FAIL at 600 as expected. (S-inst) fails in 1,544 faces, and SLOPE
   fails at all 448 T5 split children. The T4 SLOPE clause is insensitive to this mutant: its partners are the owning
   parent tile or a piece of the other Q copy, and neither slope involves a_0k at the faces where they occur. So the
@@ -3011,10 +3075,16 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
 |---|---|---|---|
 | Ford Q (11.21 (a)) | [proved] | [proved] (EDIR + LINE + PAIR) | **[proved given (S-inst)]**; [cert to 1500] with figure slopes (11.23) |
 | Diamond Q (11.21 (b)) | [proved] | [proved] (finite; unit C, Λ = Z²) | **[proved given (S-inst)]**: finite exact check in Q's a-vectors, 24/24 (`annals_ef4_diam.py`); other translates by J-invariance (10.15(1)) |
+| ROOT4 (11.21 (d), M63) | [proved] (finite) | [proved] (finite; unit C) | **[proved given (S-inst)]**: finite exact check 24/24 (`annals_ef4_root4.py`); J-invariance |
 | c4 = 0 centre (11.21 (c)) | [proved] | [proved] | **[proved]**: all pieces are T0's own Def. 9.3 pieces (twin by construction), no (S-inst) needed. VAL 216/216 to 600 with hierarchy slopes |
 
-- (S-inst) is [cert to 1500] for figure slopes (11.23). It holds for actual trace members by (S-trace), the trace's
-  slope bookkeeping (11.22), which stays with L21/L27.
+- (S-inst) and (S-trace): **L27 `lines/L27/SINST.md`** (a809d25) proves (S-inst) along every trace for all q via
+  the twin map τ (v_xy -> a_xy, c -> conj c; its Lemma T: τ respects Lemma 5.1, the forest step and Def. 9.3), on
+  ACTUAL members, [proved given its cited identity tables; referee R22 pending]; `sinst_check.py` checks actual
+  member = configuration member at every level, 24,816/24,816 to 1500. So 11.24's "given (S-inst)" rows are proved
+  given SINST. 11.23's figure-slope cert is corroboration only.
+- This matches 11.24's own route: TWIN above is τ, so the slope identities follow from the position identities by
+  applying τ, which is what INDEP + TWIN do; no separate a-vector class law is needed.
 - Status tags: PAIR is Annals' definition plus Lemma 5.1(c), [cert]-corroborated. Lemma 5.2 is [cited] (Annals),
   [cert] L101.
 
@@ -3087,6 +3157,8 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
 | `annals_ef4_slope.py K`, `annals_ef4_slope_600.log` | M59: recorded fact: all 10,080 R tiles of G(q) at 600 are L = iΛ translates of T pieces, none a Λ translate; G(q) cannot supply slopes | 600: 2 min |
 | `annals_ef4_slope2.py K [--mut]`, `annals_ef4_slope2_1500.log`, `annals_ef4_slope2_mut_600.log` | M61: (EF-4) (S-inst), LAT, SLOPE at terminal faces with Annals' figure slopes, 0 failures to 1500; mutant (a_0k = +i a_k0) fails as expected | 1500: 30 s |
 | `annals_ef4_sid.py K`, `annals_ef4_sid_1500.log` | M62: (S-id) inputs: LINE (sympy, 4 classes; cert 898 Ford), INDEP (sympy, 12 cases, Q and c4 = 0 X bases), PAIR (cert 1,648, v and a) | 1500: 1 min |
+| `annals_ef4_root4.py K`, `annals_ef4_root4_300.log` | M63: (EF-4) at the two c0 = 4 ROOT centres (finite, real tiles): partners, LAT/SLOPE given (S-inst) | 300: 5 s |
+| `annals_ef4_slope2_mutA_600.log` | M63: second mutant of `annals_ef4_slope2.py` (--mutA, A_C perturbed): fails in T4 and T5 | 600: 10 s |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
 | `annals_r2_sym.py`, `annals_r2_sym.log` | M48: (R2) input (a): every T4/T5 parent-tile placement = Def. 7.1 piece + integer L-combination (24 exact identities) | seconds |
