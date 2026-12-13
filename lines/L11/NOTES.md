@@ -337,8 +337,10 @@ The strict criterion handles the exact s^2 factor (exactly vanishing edge coeffi
 **Result (after referee 3b's B2 fix and degenerate-fan audit): all 108 strict relations S1-S4 certified on the real
 set, and Lemma Y (ii)/(iii) re-certified on the same real pieces with the same strictly non-degenerate fans: 1210
 relations** (5831 polynomials, 5688 cells in total, smallest certified coefficient 244.9). Pieces: the open-topped 2D region j < -3, the curves j = -3, ..., 3,
-and the 2D region j >= 4. On each piece the fan of every container is certified with the three-arc winding test and
-a strict check that no vertex coincides with the fan centre. On the curves j = -3, -2, -1 one octagon vertex
+and the 2D region j >= 4. On each piece the fan of every container is certified with the three-arc winding test and,
+strictly on the piece, every fan-triangle orientation and the exterior-wedge orientation > 0 (this replaced an
+earlier, weaker strict check that no vertex coincides with the fan centre; the earlier run's smallest certified
+coefficient 14.7 came from those removed squared-distance tests, re-measured: 14.740). On the curves j = -3, -2, -1 one octagon vertex
 coincides exactly with another (B_R = S(b), B = S(b), B_L = S(m): certified identities), so that container is a
 heptagon there and is certified as such (the previous run, without this, failed exactly on these three curves). With the fill reduction this gives Y-side (II) and hence fill-level (1a)/(1b); also the inputs
 gating secs. 4.2 and 4.4 are now in place.
