@@ -1,0 +1,29 @@
+  ('D', 'depth below X', 1) 64
+  ('D', 'depth below X', 2) 64
+  ('D', 'terminal explicit tile', 'Y') 128
+  ('F', 'depth below X', 1) 1552
+  ('F', 'depth below X', 2) 2576
+  ('F', 'terminal explicit tile', 'A') 1024
+  ('F', 'terminal explicit tile', 'Y') 3104
+  ('U', 'depth below X', 1) 392
+  ('U', 'depth below X', 2) 2168
+  ('U', 'terminal explicit tile', 'A') 1808
+  ('U', 'terminal explicit tile', 'Y') 728
+  ('U', 'terminal explicit tile', 'pred (explicit)') 24
+  ('g', 'depth below X', 2) 632
+  ('g', 'depth below X', 3) 632
+  ('g', 'depth below X', 4) 112
+  ('g', 'depth below X', 5) 32
+  ('g', 'terminal explicit tile', 'A') 480
+  ('g', 'terminal explicit tile', 'other D') 48
+  ('g', 'terminal explicit tile', 'other F') 48
+  ('g', 'terminal explicit tile', 'parent of A') 64
+  ('g', 'terminal explicit tile', 'parent of Y') 768
+  other: ((313, (529, 236)), (4, (7, 4)), (57, (97, 42)), (2, 1), (9, (17, 6)), 4)
+  other: ((313, (529, 236)), (4, (7, 4)), (57, (97, 42)), (2, 0), (9, (17, 6)), 4)
+  other: ((313, (529, 236)), (4, (7, 4)), (57, (97, 42)), (-10, -8), (9, (17, 6)), 4)
+  other: ((313, (529, 236)), (4, (7, 4)), (57, (97, 42)), (-10, -9), (9, (17, 6)), 4)
+  other: ((313, (529, 390)), (4, (7, 4)), (57, (97, 72)), (2, -2), (9, (17, 12)), 4)
+  other: ((313, (529, 390)), (4, (7, 4)), (57, (97, 72)), (2, -1), (9, (17, 12)), 4)
+  other: ((313, (529, 390)), (4, (7, 4)), (57, (97, 72)), (-10, 7), (9, (17, 12)), 4)
+  other: ((313, (529, 390)), (4, (7, 4)), (57, (97, 72)), (-10, 8), (9, (17, 12)), 4)

@@ -1993,6 +1993,60 @@ X-piece) owning each outside square.
   - What remains for (b) is to state the X-level datum carried along the trace and check that the (R2) step preserves
     it. Not done.
 
+### 14.5 (B-F, c4 > 0): AFF along {A, Y} chains [proved]; (I_k) along whole sides [cert]; P4 status
+**AFF for {A, Y} chains [proved].** This is the argument of L23 REPORT 10.12 (AFF) and L27 W2.md, made directly from
+the enumeration recursion, with no square roots.
+- In L23's annals_odo.enumerate_quads, the circle N = soddy(A0, C0, A1, A2) is created exactly once. It is the child
+  of the quadruple (C0; A0, A1, A2) rotated so that A0 is the replaced parent. Then N.P = (C0, A1, A2) and
+  - v(N) = (v21 − i v32, v32, v13 + i v32),
+  - a(N) = (a21 + i a32, a32, a13 − i a32),
+
+  with (v21, v32, v13), (a21, a32, a13) the rotated data of C0 (Prop. 5.4 successor; Lemma 5.1(b)).
+- Take a chain X_0, X_1, X_2, … on {A, Y}: X_{k+1} has parents X_k, A, Y. X_{k+1} is the child of X_k that replaces
+  X_{k−1}. Since X_k.P = (X_{k−1}, A', Y') with {A', Y'} = {A, Y}, the replaced parent is X_k.P[0]. So for k ≥ 1
+  the rotation is the identity, and X_{k+1}.P = (X_k, A', Y') with the same (A', Y').
+- Hence v32 = v(Y', A') and a32 are constant along the chain, and
+  - v21(k) = v21(1) − (k − 1) i v32 and v13(k) = v13(1) + (k − 1) i v32;
+  - a21(k) = a21(1) + (k − 1) i a32 and a13(k) = a13(1) − (k − 1) i a32.
+
+  These are exactly affine in k, by induction.
+- vi0 (annals_odo.vi0) is linear in v. Def. 7.1's piece placements (cent(T_i^±) − cent(T0) = ±(v − iv)/2, and the
+  identities of annals_r2_sym.py) are linear in the vi0. So **every piece placement is affine in k, for all k ≥ 1**.
+- All quantities live in the one global frame of the enumeration. That is why c4chain found every X_k frame equal to
+  A's up to translation.
+- This replaces the square-root sketch of 14.4 (i). c4chain [cert] is consistent with it.
+- Control (`c4aff.py`, `c4aff_600.log`): at all 600 c4 > 0 circles with a chain pred, pred = X.P[0]. In the 352 where
+  pred is past the chain start, v(X) and a(X) equal the identity-rotation step of pred's data exactly.
+- *Symbolic (α, β).* With v(1) the X_1 data: α_P = (placement at k = 1) and β_P = (linear form in i·v32, i·a32 from
+  Def. 7.1). Explicit per piece; they are not yet expressed in (q1, q2, Y-data). That last translation is the open
+  part.
+
+**(I_k) along whole sides [cert to 600; `c4ik.py`, logs `c4ik_300.log`, `c4ik_600.log`].**
+- Take every square of T_X \ A edge-adjacent to A, over all 1,200 Ford slot-2/3 pieces in c4 > 0 X. Descend from its
+  X-level piece through level-1 subtiles while the tile is generic, until the owning tile is explicit
+  (unit/Ford/Diamond).
+- Owners are unique at every step: 0 failures.
+- **Y ∈ {U, F, D}: depth ≤ 2 always.** The terminal tile is a copy of A (2,832), a copy of Y (3,960), or the explicit
+  pred itself (24). Nothing else occurs.
+  - So the pred pieces' own pred-copies (the copies of X_{k−2}) never touch A, and every square next to A lies in an
+    explicit A- or Y-copy at depth ≤ 2, placed affinely in k by AFF.
+  - Counts by depth: 1 (2,008), 2 (4,808).
+- **Y generic: depth 2 to 5**, with terminals A (480), parents of Y (768), parents of A (64), other F/D (96). The
+  depth is not uniformly bounded by this data. This is consistent with route (b) being the right tool there.
+
+**What (S) needs now, for z3 (Y ∈ {U, F, D}).**
+- (1) Explicit shapes: A-copies are q-blocks; Y-copies are unit, block or odd-L1 Diamond. Both are known.
+- (2) Placements α + kβ, from AFF.
+- (3) **(EXCL)**: the X_{k−2}-copies at depth 2 avoid the 1-neighbourhood of A. They are generic, so this needs a
+  coarse containment bound for T_{X_{k−2}} (for example a box or L1 ball about its centroid, affine in k), proved
+  along the chain by the same AFF induction.
+- With (1)–(3), (S_k) and (I_k) become linear integer arithmetic over (v(1), a(1), v32, a32, k, side position), as in
+  fcz3. (3) is the one new lemma.
+
+**P4 status (for 14.4 (iii)).** The 368 unit-parent and 24 mirror non-terminal steps rely on P4 at those Q. L23
+REPORT 11.20 (M56, 723ff41) claims P4 at mirror and unit-parent Q. R15 passed it on a first read, and R20 is
+refereeing it in full. Cited with that status: route (b)'s trace rows are covered once R20 confirms.
+
 ## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
