@@ -1,0 +1,14 @@
+   ('R', 'diamond', 'REL', 'edge', 'compat') 600  e.g. ((12, (17, 12)), (0, 1, (2, '+')))
+   ('R', 'ford', 'REL', 'edge', 'compat') 7184  e.g. ((4, (1, 4)), (0, 1, (3, '-')))
+   ('R', 'ford', 'noREL', 'corner', 'compat') 3592  e.g. ((4, (1, 4)), (0, 1, (1, '-')))
+   ('R', 'generic', 'REL', 'edge', 'compat') 36912  e.g. ((28, (49, 20)), (0, 1, (2, '+')))
+   ('S', 'diamond', 'REL', 'corner', 'compat') 200  e.g. ((12, (17, 12)), (1, 1, (2, '+')))
+   ('S', 'diamond', 'REL', 'edge', 'compat') 600  e.g. ((12, (17, 12)), (0, 0, (1, '-')))
+   ('S', 'diamond', 'noREL', 'edge', 'compat') 200  e.g. ((12, (17, 12)), (1, 1, (3, '-')))
+   ('S', 'ford', 'REL', 'corner', 'compat') 8  e.g. ((4, (1, 4)), (0, 0, (1, '-')))
+   ('S', 'ford', 'REL', 'edge', 'compat') 8968  e.g. ((4, (1, 4)), (0, 1, (1, '+')))
+   ('S', 'ford', 'noREL', 'corner', 'compat') 3592  e.g. ((4, (1, 4)), (0, 1, (3, '+')))
+   ('S', 'ford', 'noREL', 'edge', 'compat') 8  e.g. ((4, (1, 4)), (0, 0, (3, '+')))
+   ('S', 'generic', 'REL', 'edge', 'compat') 55368  e.g. ((28, (49, 20)), (0, 0, (1, '-')))
+failures: 0 []
+RESULT PASS
