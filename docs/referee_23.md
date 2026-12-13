@@ -242,3 +242,60 @@ review and are outside these fixes. One remark on a first read: Lemma F's R-tile
 where that bullet of (T1) is used for an a-quantity. My sec. 1 remark ("never used") applies to secs. 0-2 only.
 
 **Verdict on the fixes: all six CLOSED.** SINST secs. 0-2 now stand at PASS, with one nit ((F2) in the input list).
+
+## 9. SINST sec. 4, (S-trace) (be17f61, ee3e881, with the 87185d1 edits; checked at 18c11ca)
+
+### 9.0 Verdict
+
+| item | verdict |
+|---|---|
+| Statement | PASS |
+| Derivation from Lemma F and H_j | PASS (one wording nit on Lemma F's R bullet) |
+| Scope: Annals and mirror Q, one unit parent, ROOT4 | PASS |
+| Certificate gated | PASS WITH FIX (stale mutant logs; level-0 T rows are tautological, which the text should say) |
+
+Overall **PASS WITH FIX**. Both fixes are nits; neither touches the theorem.
+
+### 9.1 Statement [PASS]
+"slope_act(n) = figslope_{q_j}(n) + c_j for the three source members of F_j" is equivalent to REPORT M63's (S-trace),
+"slope(M_m) - slope(M_m') = fslope(N_m) - fslope(N_m')". The figure slopes are 11.23's (T: Def. 9.3; R_i^t: T piece
++- a_0k / a_0j with a_0m = -i a_m0; Q/S: Def. 9.3 inside T1+-). The code (`figslopes`) builds R tiles with the same
+loop and names as `annals_succ.config`, so mirror names agree.
+
+### 9.2 Derivation [PASS]
+- Lemma F, T and Q/S bullets: (T3), with (T2) for Q1. Correct.
+- Lemma F, R bullet: correct, but **true by definition**. 11.23 assigns R_i^t the slope (T piece) +- a_0k with
+  a_0k := -i a_k0, and the configuration places it at (T piece) +- v_0k with v_0k := i v_k0. Then tau(i v_k0) =
+  -i a_k0 is the whole proof. Lemma 9.6 (R_s^t is sla to h0) is not used. It is the reason 11.23's assignment is
+  Annals', a separate cited fact. **Nit:** say "by 11.23's definition" and keep 9.6 as context. Likewise "the check
+  has teeth exactly where Lemma 9.6 enters" should read "where 11.23's R assignment enters".
+- Theorem: H_j gives slope differences = tau(instance offsets). P1/P2 (P1m/P2m at mirror q) give instance offsets =
+  figure position differences as forms in M(q_j). Lemma F turns those into figure slope differences. That is three
+  lines and correct. It inherits all of sec. 2's inputs and adds none.
+- "The same holds for Def. 9.3 subtiles of members": correct by (T3), applied to the actual piece and to the figure
+  piece alike.
+
+### 9.3 Scope [PASS]
+- Annals and mirror Q: Lemma F is in stored labels and involves no v23. The face sources at mirror q are the `mren`
+  images, and `figslopes` names R tiles as `config` does.
+- One unit parent: the identities have no curvature. A unit T piece has a figure slope from `unit_quad`. Q1 is never a
+  unit (generic needs c(P1) > 4).
+- ROOT4: the terminal centre can be the c = 4 root only as Q2 of the base (`r23_root4_probe.py 600`: 288 ROOT4
+  terminals, all at level 0, 144 per order). (S-trace) uses G(q) of the last generic q, and ROOT4 enters only through
+  its a-vectors in H_0, which P2 covers. Consistent with R20's case split (Q1 is never ROOT4).
+
+### 9.4 Certificate [PASS WITH FIX]
+Clean archive of 18c11ca (`r23_strace_check.sh 18c11ca 600`, log `r23_strace_check_600.log`):
+- baseline 600: RESULT PASS, byte-identical to the committed log; (S-trace) 5,056 / 5,056 ({Q,S,T} 1,680, {Q,T} 840,
+  {S,T} 840, {R,T} 1,696).
+- `--mutant-R`: fails at all 1,696 R levels, RESULT FAIL. Gating is real: an "S-trace" key with False is in `bad`.
+- My mutants: ST1 (R_i0 with a_0j for a_0k) fails at 848 R levels; ST2 (Q/S figure slope without T1+-'s shift)
+  fails at 2,520 level-0 rows; ST3 (R offsets perturbed in the comparison) fails at 1,696. All give RESULT FAIL.
+
+Fixes (both nits):
+1. **Stale mutant logs.** The committed `sinst_check_mutR_600.log` and `sinst_check_mutR_300.log` predate 87185d1's
+   gates: no "chains started/terminal" lines, no GATE lines. Counts and RESULT are unchanged; regenerate them.
+2. **Say which rows carry the test.** At level 0 the members are T0's own pieces. Their figure slopes are their
+   hierarchy slopes by the same Def. 9.3 shifts, so the {T,...} part there is a tautology (only the Q/S part has
+   content: ST2 bites there). The substantive rows are the {R,T} levels: 1,696 at 600, 12,512 at 1500. SINST should
+   quote those as the test count, next to 24,816.
