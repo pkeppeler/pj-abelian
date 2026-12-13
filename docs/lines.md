@@ -38,7 +38,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | JC 2.54 fixes F1-F9 (f201bf4): Cor. 2.54.1 (N = 1), gates on f1_ef4/jc_check/ef_sym; ownership at junctions [cert], not proved; R26 closing check |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | JC [N20] (2.52 + 2.54) [proved] given its table: R26 closing PASS, F1-F9 closed (ae43e57); ownership at junctions [cert]; now: cite 8.7 (i)-(iv) in Cor. 2.54.1, refresh 2.54 unrefereed list |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | 11.27 fixes (0e837fd) and NIT 5 (079ec82: (P) keyed by circle, --mutunits FAILS) applied; FD-ID status R27 PASS; awaiting R27 sec. 11 |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
@@ -59,7 +59,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
 | R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | DONE (c40b90b, 034a554, f8bc4b0, 5ac6d86 final): post-Diamond SLOPE [proved for all k >= 2]; parent-class patterns = LAP 14.10 parent class. Retired |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | FD-ID closing PASS, FIX 1-7 applied (fee6ab7, sec. 10), NIT 5 open; 11.27 PASS WITH FIX (dced18a); now: sec. 11 on FIX 8 when it lands |
-| R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27 complete; now: sec. 9 closing check on L21 f201bf4 |
+| R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | DONE (ae43e57): JC 2.54 F1-F9 closed, Cor. 2.54.1 PASS, 10 reruns identical, all mutants FAIL. Retired |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | DONE: Lemma 10.4 PASS; Thm 10.3 superseded; post-Diamond tile part PASS for all k >= 2 (fad36a2). Retired |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 final (c58c37a): (P-chain) PASS given cited inputs. Retired |
 | R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | now: L29 identity-free 600 run + Lemma 8 / burncheck (0ee132b) |

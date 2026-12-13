@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:44Z (R26 ae43e57, L23 0e837fd + 079ec82, L27 d71cc68, R28 5ac6d86): JC closed by its referee; last FD-ID nits in
+
+- **JC [N20] (L21 2.52 + 2.54): R26 closing PASS** (docs/referee_27.md sec. 9). F1-F9 are closed and Corollary 2.54.1 (N = 1 at junctions) passes. R26 reran all 10 scripts from a clean archive of 3bee2af (c4z3, c4z_derive, ef_sym, c4z_layout 600, jc_check 300, f1_ef4 300/600, trace_rows 300/600/1500): exit 0 and byte-identical. All R26 mutants (MJ3, ME1-ME4, MS1) now exit 1, so R26 withdraws its earlier gating FAIL. One citation NIT: the "below Y_m" half also uses LAP 8.7 (i) and (iv). Net: JC is [proved] given its table; ownership at junctions stays [cert].
+- **L23 11.27 (M79, 0e837fd)**: FIX 8 makes the coverage key geometric (circles plus translations) with an injectivity gate (600 keys for 600 distinct geometries; 1,760 terminals covered). L1 now asserts the exact gradient formula, and NIT 4 adds J-invariance. **FD-ID NIT 5 (M80, 079ec82)**: clause (P) is keyed by circle. A new mutant that swaps the two unit circles FAILS on 82 circles; 1500 is unchanged. R27 is writing sec. 11 on both.
+- **Not yet rerun by me**: rr117 (L27 SLOPE, R28 compare, base180), rr118 (L23 11.27, plus my own key-coarsening mutant) and rr119 (FD-ID with all five mutants and base180) are queued behind the 28800 rerun.
+
 ## 2026-12-13 23:39Z (R27 fee6ab7, R28 f8bc4b0, L27 460eea4, L24 3fc9484): FD-ID referee closed; SLOPE fixes applied
 
 - **FD-ID: R27 closing PASS** (docs/referee_28.md sec. 10). FIX 6 (J part proved, sign of R explained by labels) and FIX 7 (clauses (P) and (L), exactly one rotation enforced) are closed at 3bee2af. R27's clean reruns: 1500 exit 0, the four mutants at 300 exit 1, all IDENTICAL to the committed logs. R27's own 180-degree base-frame mutant now FAILS, rejected by labels alone for all 105 base circles. New NIT 5 (minor): (P) keys pieces by size, not by circle, so in the base frame the gate cannot tell the two Diamond unit circles apart; R27's independent check covers that case. Sent to L23 with FIX 8.
