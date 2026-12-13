@@ -184,11 +184,13 @@ for q in sorted(quads.values(), key=lambda q: q.C[0]):
                 yres = "Y-centred successor: %d matches" % len(goodY)
             st[("Y-CENTRED", r2rot[:13], yres)] += 1
             if len(goodY) == 1:
+                st[("SUCC FACE SOURCE (Y-centred)", tuple(sorted(mm.keys())))] += 1
                 own2 = all(s__ in {(a_ + tY[0] - tX[0], b_ + tY[1] - tX[1]) for (a_, b_) in mm[ym][1]} for s__ in
                            [s_ for s_ in atx if (s_[0] + tX[0], s_[1] + tX[1]) in T[nY]])
                 jc = "Y-centred: unique; U = its Y-member, %s, owns both squares: %s" % ("a Def. 9.3 piece of Y" if isdefY else "NOT a Def. 9.3 piece", own2)
             else: jc = "Y-centred: NOT unique (%d)" % len(goodY)
         else:
+            st[("SUCC FACE SOURCE (X-centred)", tuple(sorted(canon.keys())))] += 1
             mu = [m for m in canon if sum(1 for s__ in atx if cown[s__] == m) == 2][0]
             nU = [n for n in src if canon[mu] <= {(a_ - tX[0], b_ - tX[1]) for (a_, b_) in T[n]}][0]
             PnU, tnU = META[nU][1], META[nU][2]

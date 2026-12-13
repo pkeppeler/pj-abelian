@@ -2006,3 +2006,57 @@ mirror "@(a,b)" must be read through M(a,b) = (b - a, b) on (v01, v02). Here is 
   face offsets, it must go through M, as R20 says. As placements it is what mirror_sym verified, so no claim changes.
 
 So no JC claim or script depends on reading a mirror face's offset literally.
+
+### 2.49 2.34's (R2) on even-s T4 rows: Lemma C' plus (P4+); no third-member nesting needed
+
+**Audit: what 2.34 consumes [proved by inspection of secs. 2.31, 2.34, 2.35].** (R2) asks that the successor τ' be
+a *2-1-1 triple* in the sense of sec. 2.34: pairwise touching, unique common vertex x, U' owning two of the four
+squares and the other two members one each, of T4/T5 type, with U' = U's child (or string tile).
+- The other members V', W' enter only as figure tiles of the active quadruple's figure. They make x a face vertex
+  (the (R1) premise) and give the next step its T4/T5 source.
+- No consumer uses them as actual hierarchy pieces: (T7-g) at U, (R1) at U, (R1-base) on Ω, (T7-D), (T7-F).
+- The exception is (EF-4) at the Ford terminal, whose S-partners must be actual pieces. That is L23's, and it is not
+  an even-s T4 step: terminal rows have Q Ford, and r2_rot excludes them.
+- So the nesting of the third member (11.18's c ⊆ Y, L32's "canonical source nesting") is **not** consumed by JC.
+
+**The step.** Let W be the two-square T_Q-translate, or X if Z is the two-square member (sec. 2.46). Lemma C' (sec.
+2.47) gives:
+- x = ρ(f) + λ for a face f of the complex centred on W (K or K_σ);
+- exactly three cells at x, one per source member, owning 2-1-1;
+- the W-cell and the Z-cell nested.
+
+Take τ' = S(f) + λ, the source triple of f translated. It is an exact T4/T5 instance at level Q (P1/P2, proved),
+touching with common vertex x (Lemma 7.3 T4/T5 at level Q; P4). It remains to show (P4+): τ' owns all four squares
+at x, 2-1-1, and its two-square member is U or U's child.
+
+**(P4+) for the 8 Claim-7.5 faces [proved, given Lemma C'].** For these faces, P1 (L23 11.7) makes the source
+triangle's tiles exactly the face's tiles, as full figure pieces (T_i^± or R-tiles, i.e. T_i^± + L vectors).
+- Each source member s contains its face cell c(s): s = c(s) except s = T1+ + μ, where s = T~1+ + μ ∪ (Q4^- + μ).
+- The extra part Q4^- + μ lies in the T1- cell at the same offset μ. None of the 8 faces contains T1+ and T1- at the
+  same offset; only the two overlap faces do. So that cell is not one of the three cells at x, and s owns no extra
+  square at x.
+- By Lemma C' the three cells at x own 2-1-1. So the three source members own exactly the four squares, 2-1-1.
+- The two-square source member is the full piece of the two-square cell. In W's frame that cell is W's piece at
+  offset 0, so the member is U. If Z is the two-square member, the cell is Z, so the member is Z. ∎
+
+**Which faces occur.** On even-s T4 rows the successor face is always one of the 8 Claim-7.5 faces [cert, 600]. The
+source sets are (R10,R23,T1-), (R10,T1-,T2+), (R11,R32,T1-), (R11,T1-,T3+), (R20,R33,T2-), (R20,T2-,T3+),
+(R22,R31,T3-), (R31,T2+,T3-), in both the X-centred and the Y-centred readings (`r2_bridge.py` "SUCC FACE SOURCE").
+No T-only or overlap face, i.e. no Q/S source, ever occurs. This is consistent with L32's 12-entry successor-face
+function.
+
+**(P4+) in general [cert, `p4plus.py`].** On every circle and all 12 faces, the source triple at ρ_f is 2-1-1 and
+covers the four squares: 10,080/10,080 at 600 and 36,912/36,912 at 1500.
+- For the 4 P2 faces the two-square source is a Q/S sub-piece. There (P4+) is a "one sub-piece of T1± owns both
+  squares" statement, which is not proved here.
+- Those faces do not occur as even-s successors, so this does not affect the result.
+
+**Status of 2.34 on even-s T4 rows: [proved]**, given:
+- Lemma C' (6.1-EDGE at level Q, (F2), annals_r2_sym, Lemma 9.5, and H4 = the current state is 2-1-1, inherited along
+  the trace);
+- P1/P2;
+- Lemma 7.3 T4/T5 at level Q;
+- one [cert] input: the successor face is a Claim-7.5 face (8 of the 12).
+
+If L32's successor-face table proves that last input, the step is fully proved. Otherwise, (P4+) for the four P2
+faces would replace it. The K'-bridge is not used.
