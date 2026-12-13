@@ -1,0 +1,21 @@
+saddle point mod 1: (Fraction(0, 1), Fraction(0, 1)) 71
+saddle point mod 1: (Fraction(0, 1), Fraction(1, 2)) 101
+saddle point mod 1: (Fraction(1, 2), Fraction(0, 1)) 122
+shift = smallest NONNEGATIVE excess D(m) - s over p-minimisers m near the saddle: False 2
+shift = smallest NONNEGATIVE excess D(m) - s over p-minimisers m near the saddle: True 292
+  trace 1/4 {True: 57}
+  trace 1/9 {True: 33}
+  trace 1/12 {True: 38, False: 1}
+  trace 1/16 {True: 31, False: 1}
+  trace 1/24 {True: 24}
+  trace 1/25 {True: 12}
+  trace 1/28 {True: 22}
+  trace 1/33 {True: 17}
+  trace 1/36 {True: 1}
+  trace 1/40 {True: 11}
+  trace 1/52 {True: 9}
+  trace 1/57 {True: 7}
+  trace 1/64 {True: 13}
+  trace 1/72 {True: 11}
+  trace 1/73 {True: 3}
+  trace 1/88 {True: 3}

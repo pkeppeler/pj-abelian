@@ -1679,7 +1679,7 @@ checked against). All 12 face orbits have a source:
   fixing with L21 before (T7-g) can be a finite check. The tool reports the owners at any level and can be extended
   to descend to the string tile once U is pinned down.
 
-**Successor faces (M29, WORK IN PROGRESS)** (`annals_succ.py`, log `annals_succ_600.log`).
+**Successor faces (M29-M32; resolved at c <= 600, see M32 below)** (`annals_succ.py`, log `annals_succ_600.log`).
 - **Canonical overlap successor [cert to 600, every generic circle].** (Q2+, S3-, T2+) and (Q3+, S2-, T2-), the P2
   triples and Annals l.1662's choice, ARE T4 instances for Q2. L21's first-found candidates (Q2+, T1-, T2+) and
   (S2-, T1+, T2-) are NOT T4/T5 instances: they mix levels, a C1 tile with C2 pieces. Canonical: the P2 triples.
@@ -1694,6 +1694,65 @@ checked against). All 12 face orbits have a source:
   - Also, the script's generic test demands Annals' slot order, so some generic Q are wrongly reported as terminal.
     Ford/Diamond terminality must be decided by the circle type.
   - These are fixes to the matcher, not to the mathematics.
+- **Matcher, second pass (M31) [cert to 600, partial].**
+  - Method: for each rotation r, d = 2x - X_c is rotated by i^r. A face f of G(Q) is accepted when both hold:
+    - the doubled offset is in L_Q (the inL test);
+    - each of the 4 squares at x lands, in Q's frame, in a Q-tile of f's source triple. A square owned by X must land
+      inside Q (T/Q/S pieces). A square owned by another piece must land outside Q's T-pieces (R pieces, or nothing).
+  - Results, K = 600:
+    - Self-test [PASS]: the two non-overlap junction faces (T1+,T2+,T3-) and (T1-,T2-,T3+) realise the P2 triples
+      (Q2+,T2+,T3-) and (S2-,T2-,T3+) at every generic circle, 210/210 each. L21 reported 208/208; their bound differs.
+    - The rotation is now unique in every matched row. r - s takes only these values per source face:
+      - r - s = 2 for the T1-face pairs and (T2+,T2-,T3±);
+      - r - s = 3 for the two T5 faces;
+      - r - s = 0 for the T-only faces with a generic Q.
+    - Ambiguous: 26 + 26 rows, both at the T4 faces (T1+,T1-@(1,1),T2±) with a two-square member. Three faces fit
+      there, at r - s = 0, 1, 3.
+    - Per-face outcome counts: matched (12 face-rows), mirror (Q generic but not in Annals' slot order), Ford/Diamond
+      terminal. No face is unmatched.
+  - **Red flag (M31), resolved in M32: the rotation search was the wrong frame.** Every successor landed in only 2
+    face orbits because the filter tested containment, not face identity.
+- **Matcher, third pass (M32) [cert to 600; every row resolved].**
+  - **Frame.** Tiles are translates. The centre X of the T4/T5 instance is T_Q + t_X in q's frame, so q's frame maps
+    to Q's frame by the translation -t_X, with no rotation (asserted: the moved X equals T_Q's square set, every row).
+    rho positions are unique per face (P4), so x' = x - t_X fixes the face f of G(Q) and its lattice shift λ ∈ L_Q.
+  - **Identity test, piece by piece.** Every member of f + λ must be contained in exactly one source member, and the
+    three source members must be hit one-to-one. Each member is recorded as "=" (the same tile) or "sub" (a Def. 9.3
+    subtile).
+  - **Mirror circles (NEW, scope).**
+    - Half the non-unit generic circles have parents in transposed curvature order: c(P0) > c(P2) > c(P1) in the
+      code's slot order. That is 54/108 at c <= 300.
+    - `generic()` excluded them, so the P3/P4 runs (annals_77graph, annals_rho) covered only the Annals-order half.
+    - Their tile is a reflection of an Annals-order tile, but the Def. 9.3 subtile decomposition is NOT the
+      reflection of any Annals-order decomposition. All 4 reflections were checked, 54/54 negative.
+    - An exhaustive search over 288 relabellings (σ on slots, ± swap, R-index permutation) finds exactly one that
+      gives all 12 single-vertex faces: slots 2<->3 and R index t -> (1,0,3,2), with no ± swap (`faces()`,
+      `mren()` in annals_succ.py).
+    - Under it, the self-test, overlap canonicity and the matcher all pass on mirror circles, as listed below.
+    - P4 on mirror circles [cert to 600] (`annals_rho.py 600 --mirror`, log `annals_rho_mirror_600.log`):
+      - every relabelled face has a unique common vertex, 2,520/2,520;
+      - the 12 rho's are pairwise distinct on all 420 circles.
+    - P3 (annals_77graph) is purely combinatorial on the figure's adjacency list. It transfers under the relabelling,
+      which is a graph isomorphism of the 6 orbits.
+    - Still open: P2's VAL (figure offsets equal real placements) has run only on Annals-order circles. For mirror
+      circles it is now implied face by face by the rho check, but not yet edge by edge. **So T6's write-up
+      (11.5-11.10) should state its scope as "both orientations, mirror via the relabelling (cert)".** Referee note
+      for R14.
+  - Results, K = 600: 420 circles x 12 faces = 5,040 rows. 210 Annals-order circles and 210 mirror circles serve as q.
+    - SELFTEST [PASS]: the junction faces give the P2 triples, 210/210 for each face, for each orientation.
+    - Overlap canonicity, both orientations, 210/210: (Q2+,S3-,T2+) and (Q3+,S2-,T2-) are T4/T5 instances.
+      (Q2+,T1-,T2+) and (S2-,T1+,T2-) are not.
+    - Matched uniquely and one-to-one: 2,496 rows. Q is Annals-order in 864 and mirror in 1,632.
+      **0 ambiguous, 0 no-match, 0 not-one-to-one.**
+    - Ford/Diamond terminal: 1,776. R-tile partners are recorded.
+    - Q with one unit parent: 768. These are outside P4's scope; the orchestrator's item 3 (L27's Diamond-entry
+      base cases) covers them.
+  - **Member pattern (matches L21 JC.md 2.33).**
+    - T5 instances: X is refined (sub), and the other two members are kept (=).
+    - T4 instances: X and the same-circle neighbour are refined, and the P_i member is kept.
+    - So every successor member sits at depth 0 or 1 below the current face.
+    - Per face, the pattern splits by circle only between "X refined + R refined" and "X refined + T refined", for
+      example 124/176 at the T1-pair faces.
 
 **Open: P.threes paths and "W_T simple".**
 - P.threes needs, for each edge orbit, a touching pair of pieces whose common path contains both adjacent rho's.
@@ -1877,7 +1936,8 @@ T6 has two clauses. Let 6.1-EDGE be applied to the tilde tiling (Claim 7.7; hypo
 | `annals_pa1_c1.py K`, `annals_pa1_c1_600.log` | (PA_1) at c_i = 1: interior string tiles are unit pieces of C_i, for G1 / G1' / per circle | 1500: slow |
 | `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
 | `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus; P4: rho source for every face orbit (machine-readable) | seconds |
-| `annals_rho.py K [--down]`, `annals_rho_600.log`, `annals_rho_down_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
+| `annals_rho.py K [--down] [--mirror]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
+| `annals_succ.py K`, `annals_succ_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |

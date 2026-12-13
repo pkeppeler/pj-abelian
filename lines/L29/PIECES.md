@@ -213,6 +213,48 @@ Ladder Hessians in U* convention: P_k = (2, 1, -k), Y_k = (1, 2, -k).
   kink lines between them are where they tie. The gap (Ford) pieces do not appear among the binding cells of the ladder
   candidates inside the ladder piece's own domain.
 
+## 3b. L31's blind c(W) hook and the corner fill (W = 600) [cert]
+
+**Envelope hooks cannot decide c (`envelope_test.py`, `hook_envelope.py`, `results/hook_envelope_600.txt`).**
+L31's `recursion.py` was run with its solution hook replaced in four ways:
+
+| hook | survivors | c returned | P1 right? |
+|---|---|---|---|
+| U* (control) | 1 | 409 (true) | yes, (-298, -195) |
+| min of the TRUE level-0/1 formulas (P0, P1, Y0, Y1 sub-patches, Q(1/2)) | 1 | 409 | yes |
+| min of all 45 exact records of the least solution | 0 | none | - |
+| blind, per candidate: min of the candidate's own P0, P1, Y1 formulas | 45 / 45 | 407-413, the whole window | no selection |
+
+* The second row is not blind: the true P0 formula is T(c + 1 - y), so the hook contains c.
+* The blind version accepts every candidate. With the candidate's own pieces in the envelope, each test reduces to
+  "the candidate piece is the minimum on a 3x3 block". That holds for every candidate, so the test carries no
+  information.
+* Where the envelope differs from U*:
+  - Every one of the 45 exact formulas lies below U* somewhere on the half strip, on 63k-123k cells, by up to 146940
+    (P3) or 89779 (the band).
+  - The min of all 45 equals U* on NO cell of the half strip.
+  - The min of the level-0/1 formulas plus Q(1/2):
+    - on P1's triangle: exact on 1652 of 17062 cells, below U* on 14466;
+    - on P0's strip: exact on 6130 of 30090 cells, below U* on 17403;
+    - the main offender is the Y0 formula, which extends into P1's region.
+  So the first thing wrong is not a missing piece or a wrong branch. It is the missing domain cut: Lemma 6's undercut
+  channels.
+* What discriminates candidates is admissibility (Lap <= 3) plus minimality, i.e. a least-action solve. A blind c(W)
+  test must contain one.
+
+**Blind corner fill (`corner_fill.py`, `fill.c`).** Let C_k be the region cut off from the top-left corner by the
+level-k ladder pieces P_k, Y_k (all their sub-patches). Fill C_k by least action, with boundary values taken only from
+the P_k / Y_k formulas on its outer layer, starting from the proved lower bound. No U* is used inside C_k.
+* W = 600, k = 0: C_0 has 95109 cells and holds 25 deeper sub-patches (P1-P3, Y1-Y2 and the Farey webs). The fill
+  equals U* on every cell.
+* W = 600, k = 1: 22525 cells, exact.
+* For k >= 2 the segmented P_k / Y_k do not close off the corner (too small or missing), so the region leaks.
+* By the locality lemma (L18 item 6) exactness is guaranteed once the barrier closes, so the test's content is that
+  P_k and Y_k do close it [cert].
+* Reading: everything below a ladder level is determined by that level's two formulas and their patch geometry, by a
+  local least-action fill whose area shrinks geometrically with k. This runs DOWNWARD only. It does not produce c,
+  because the level-0 formula P0 = T(c + 1 - y) already contains c.
+
 ## 4. Answer to the first question, and what extra information is needed
 
 * **Is the minimal solution of the piece system the identity?** Yes exactly when Theorem 3's criterion holds; then the

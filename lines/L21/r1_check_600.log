@@ -1,0 +1,27 @@
+r1_check.py: K = 600
+  ('R1: generic state', 'x in arc ends', False, 'x in J_u (own direction)', False, "x in some J_u'", False) 2288
+  ('base states', (('junction', 3360), ('centre', 216))) 1
+  ('centre', 'outcome', 'Ford split, same-sign labels') 216
+  ('centre', 'word', 'F') 216
+  ('closure: intermediate state in Omega(C)', True, 'type', 'D') 728
+  ('closure: intermediate state in Omega(C)', True, 'type', 'F') 2336
+  ('closure: intermediate state in Omega(C)', True, 'type', 'g') 456
+  ('junction', 'outcome', 'Ford split, same-sign labels') 3360
+  ('junction', 'word', 'DDDDDDDF') 8
+  ('junction', 'word', 'DDDDDDF') 16
+  ('junction', 'word', 'DDDDDF') 16
+  ('junction', 'word', 'DDDDF') 24
+  ('junction', 'word', 'DDDF') 40
+  ('junction', 'word', 'DDF') 64
+  ('junction', 'word', 'DF') 120
+  ('junction', 'word', 'F') 1024
+  ('junction', 'word', 'FF') 216
+  ('junction', 'word', 'gDDDF') 24
+  ('junction', 'word', 'gDDF') 48
+  ('junction', 'word', 'gDF') 136
+  ('junction', 'word', 'gF') 1256
+  ('junction', 'word', 'ggDF') 16
+  ('junction', 'word', 'ggF') 280
+  ('junction', 'word', 'gggF') 56
+  ('junction', 'word', 'ggggF') 16
+RESULT: PASS

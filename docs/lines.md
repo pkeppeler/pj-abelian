@@ -38,15 +38,15 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (P) PASS to 600; (EF-4) = Ford-terminal case of (T7) (f5d8a86); (T7-g) = (R1) avoidance + (R2) successor (2f86195); certifying (R1); U depth definition requested |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (T7) consolidated (b101b54): open = (R1), (R2)+(EF-4), (T7-D) entry, (B) base; now: (R1) proof |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | 6.1-EDGE PROVED (7b438d1, b88b08f); T6 PROVED in the joint induction (P6, 11.10), pending R14; next: successor matcher, then REPORT 5.3 gaps |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | matcher done (b81cf1a/2e7695e): 2496/2496 unique to 600; mirror-order circles need relabelling [cert]; now: P2 VAL mirror, prove relabelling, 768 unit-parent rows, then T1/T2 |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 12 shift mechanism [cert 294/294], Diamond shift conjecture (c5fd2b3); pending: R15 fixes; then shift law out of sample |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 13 (2c21cc7): Ford (R1') <=> wall touching [proved identity], (R2') zero saddle from line agreement [proved]; now: Diamond Cor. B, wall touching from minimality |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | ledger (6ecf45f): (M) proved mod cited, K2 proved except (DF); Lemma U = second (U') proof without (PA_1); now: DIAG vs L23 10.12 |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | (W2_g) PROVED (a749e2b); D-entry level 1 [cert 288/288], radial invariants fail at 144 unit-parent junctions (bf70fb9); now: triple-vs-unit-pieces claim, time-boxed |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | (T7-D) parked with precise statement, cert 288/288 to 600 by family (422e91b); now: (T7-D) entry proof by family route (affine rho + pigeonhole) |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
@@ -54,9 +54,9 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | items 1-4 (SS, LE, DS, Fact 1') PASS / PASS WITH FIXES (55f92ee); now item 5 (L25) |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | exact at 600 [cert, reproduced]; K offsets at 4 widths (3d4da8b); binddist (2b2bf92): free integer pinned at cusp (O(1)) and far end (~0.3 L); 4800 solve running; next: R-generated mode with rgen.py |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | blind envelope hook cannot select c (45/45 survive) [cert 600]; downward least-action corner fill exact at k=0,1, leaks at k>=2 (55ffdf7); now: k>=2 leak, upward strip |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | piece barrier 600/3001/4800 [cert]: rim ~L^1.71, tracks residue area (dim ~1.71-1.74); axis readout exact; cb38794 |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | per-level pins at cusp/rung/wall [cert 600/1000/3001]; semi-blind triangle selects c-cell (93eb18f); recursion conjecture; recursion.py next |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | recursion.py (c965ed6); blind envelope fails structurally (L29 55ffdf7); now: blind test = domain cuts + Lap<=3 on P1 contacts, else minimal selecting region vs W |
 
 ---
 

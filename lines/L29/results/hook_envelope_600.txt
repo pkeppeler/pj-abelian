@@ -1,0 +1,96 @@
+{
+ "W": 600,
+ "c": 409,
+ "z_XY": [
+  216.0,
+  302.0
+ ],
+ "rung_XY": [
+  123.5,
+  89.5
+ ],
+ "wall_XY": [
+  0.0,
+  194.5
+ ],
+ "records": 45,
+ "ladder_records": 31,
+ "env_all:halfstrip": {
+  "cells": 122700,
+  "exact": 0,
+  "below_Ustar": 122700,
+  "above_Ustar": 0,
+  "min": -146940,
+  "max": -507
+ },
+ "env_all:P1_triangle": {
+  "cells": 17062,
+  "exact": 0,
+  "below_Ustar": 17062,
+  "above_Ustar": 0,
+  "min": -54993,
+  "max": -6573
+ },
+ "env_all:P0_strip": {
+  "cells": 30090,
+  "exact": 0,
+  "below_Ustar": 30090,
+  "above_Ustar": 0,
+  "min": -143235,
+  "max": -1797
+ },
+ "env_lad:halfstrip": {
+  "cells": 122700,
+  "exact": 0,
+  "below_Ustar": 122700,
+  "above_Ustar": 0,
+  "min": -146940,
+  "max": -1
+ },
+ "env_lad:P1_triangle": {
+  "cells": 17062,
+  "exact": 0,
+  "below_Ustar": 17062,
+  "above_Ustar": 0,
+  "min": -54993,
+  "max": -6573
+ },
+ "env_lad:P0_strip": {
+  "cells": 30090,
+  "exact": 0,
+  "below_Ustar": 30090,
+  "above_Ustar": 0,
+  "min": -143235,
+  "max": -6
+ }
+}
+=== hook: true
+W=600: (b0, b1) pairs tested: 45; survivors: 1; implied c: [409]; true c (from the hook): 409
+   test outcomes (P0 test, P1 test): counts {(False, False): 38, (False, np.True_): 1, (np.True_, False): 5, (np.True_, np.True_): 1}
+   c values passing the P0 test alone: [409]  passing the P1 test alone: [409, 410]
+   {'c': 409, 'P0': (-601, -410), 'P1': (-298, -195), 'Y1_nearest': (-175, -282), 'rung_saddle': '0', 'z': (215.0, 303.0), 'r': (123.5, 86.5)}
+=== hook: env_gen
+W=600: (b0, b1) pairs tested: 45; survivors: 1; implied c: [409]; true c (from the hook): 409
+   test outcomes (P0 test, P1 test): counts {(False, False): 39, (np.True_, False): 5, (np.True_, np.True_): 1}
+   c values passing the P0 test alone: [409]  passing the P1 test alone: [409]
+   {'c': 409, 'P0': (-601, -410), 'P1': (-298, -195), 'Y1_nearest': (-175, -282), 'rung_saddle': '0', 'z': (215.0, 303.0), 'r': (123.5, 86.5)}
+=== hook: env_all
+W=600: (b0, b1) pairs tested: 45; survivors: 0; implied c: []; true c (from the hook): 409
+   test outcomes (P0 test, P1 test): counts {(False, False): 45}
+   c values passing the P0 test alone: []  passing the P1 test alone: []
+=== hook: per-candidate blind envelope (P0, P1, Y1 formulas only)
+W=600: (b0, b1) pairs tested: 45; survivors: 45; implied c: [407, 408, 409, 410, 411, 412, 413]; true c (from the hook): 409
+   test outcomes (P0 test, P1 test): counts {(np.True_, np.True_): 45}
+   c values passing the P0 test alone: [407, 408, 409, 410, 411, 412, 413]  passing the P1 test alone: [407, 408, 409, 410, 411, 412, 413]
+   {'c': 413, 'P0': (-601, -414), 'P1': (-294, -199), 'Y1_nearest': (-182, -280), 'rung_saddle': '341', 'z': (215.0, 307.0), 'r': (112.5, 80.5)}
+   {'c': 413, 'P0': (-601, -414), 'P1': (-295, -197), 'Y1_nearest': (-182, -280), 'rung_saddle': '-6', 'z': (217.0, 306.0), 'r': (113.5, 82.5)}
+   {'c': 413, 'P0': (-601, -414), 'P1': (-296, -195), 'Y1_nearest': (-182, -284), 'rung_saddle': '0', 'z': (219.0, 305.0), 'r': (114.5, 88.5)}
+   {'c': 413, 'P0': (-601, -414), 'P1': (-297, -193), 'Y1_nearest': (-175, -283), 'rung_saddle': '-2', 'z': (221.0, 304.0), 'r': (122.5, 89.5)}
+   {'c': 413, 'P0': (-601, -414), 'P1': (-298, -191), 'Y1_nearest': (-174, -286), 'rung_saddle': '0', 'z': (223.0, 303.0), 'r': (124.5, 94.5)}
+   {'c': 413, 'P0': (-601, -414), 'P1': (-299, -189), 'Y1_nearest': (-176, -290), 'rung_saddle': '-21', 'z': (225.0, 302.0), 'r': (123.5, 100.5)}
+   {'c': 412, 'P0': (-601, -413), 'P1': (-294, -200), 'Y1_nearest': (-182, -280), 'rung_saddle': '461', 'z': (213.0, 307.0), 'r': (112.5, 79.5)}
+   {'c': 412, 'P0': (-601, -413), 'P1': (-295, -198), 'Y1_nearest': (-182, -280), 'rung_saddle': '110', 'z': (215.0, 306.0), 'r': (113.5, 81.5)}
+   {'c': 412, 'P0': (-601, -413), 'P1': (-296, -196), 'Y1_nearest': (-181, -282), 'rung_saddle': '1', 'z': (217.0, 305.0), 'r': (115.5, 85.5)}
+   {'c': 412, 'P0': (-601, -413), 'P1': (-297, -194), 'Y1_nearest': (-180, -285), 'rung_saddle': '-3', 'z': (219.0, 304.0), 'r': (117.5, 90.5)}
+   {'c': 412, 'P0': (-601, -413), 'P1': (-298, -192), 'Y1_nearest': (-176, -286), 'rung_saddle': '-4', 'z': (221.0, 303.0), 'r': (122.5, 93.5)}
+   {'c': 412, 'P0': (-601, -413), 'P1': (-299, -190), 'Y1_nearest': (-177, -290), 'rung_saddle': '16', 'z': (223.0, 302.0), 'r': (122.5, 99.5)}

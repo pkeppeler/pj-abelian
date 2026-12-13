@@ -1212,3 +1212,118 @@ By (a)/(b) these are exactly the cases v_U ∉ 𝒜 ∪ J_u.
 So after L27's sets, (T7-g) is (R1) + (R2). Both are statements about ρ's of two consecutive levels of Claim 7.7's
 triangulations: (R1) the two ρ systems are disjoint at two-square vertices; (R2) consecutive faces nest. A proof would
 come from the Lemma 7.3 / Thm 7.4 induction that produces both triangulations (L23's 6.1*/T6 track).
+
+### 2.32 (R1) certified by L27's ρ construction; the proof idea tested; depth of U (for L23's --down)
+
+**(R1) [cert].** Script `r1_check.py` (logs `r1_check_300.log`, `r1_check_600.log`). For every generic state on a (P)
+trace, the base A and every intermediate generic level, the arc-end set 𝒜(C) and the joint sets J_u(C) are built from
+L27's string/face construction (`joints.py` logic, copied read-only: crossed faces of the C_i string along π_u, ρ =
+the common vertex of the three footprints). They are **not** built from the owners of the actual squares.
+
+| c <= | generic states | x ∈ 𝒜(C) | x ∈ J_u(C), own direction | x ∈ J_u'(C), any direction |
+|---|---|---|---|---|
+| 300 | 528 | 0 | 0 | 0 |
+| 600 | 2288 | 0 | 0 | 0 |
+
+So the JC point avoids every ρ of the member's six string triangulations, not only the one in its own direction.
+
+**The proof idea "two squares at the parent level ⟹ not a ρ at the child level" is false in general [cert].**
+`gs2_check.py 300` (sec. 2.22): at boundary vertices of generic tiles where the tile owns two squares and x is a
+two-tile point, **2424** have the two squares in two different C_i string tiles. By L27 (a) these are points of J_u,
+i.e. child-level ρ's, and 576 of them are actual seam ends. So two-squareness alone gives nothing. What the JC points
+have in addition is that v is itself a ρ of the **parent** triangulation (the common vertex of the X-level face
+(A, B, C)). (R1) is therefore genuinely the statement:
+
+> a parent-level ρ that is a two-square vertex of a member is not a ρ of that member's string triangulation,
+
+and it stays [cert] for L23's 7.3/7.4 induction.
+
+**Depth of U, for L23's --down** (script `ustring_depth.py`, log `ustring_depth_300.log`, with 10 sample rows at
+c <= 100).
+- (R1) and (F1) never assumed a one-level U. In (P), U is the string tile returned by `ct_predict(q_Y, k, s)`:
+  (C_i, j, n, t) = (circle, string index, string length, translation in T_Y's canonical frame).
+- U is located as the unique piece of T_Y's Def. 9.3 hierarchy with circle C_i and translation t. It owns both
+  squares.
+- Its depth below Y over the 528 generic states to c = 300:
+  - depth 1 (a Def. 9.3 subtile of Y): 480;
+  - depth 2: 48, with the skipped level Diamond (16) or generic (32).
+
+  This is (PA): string tiles are proper ancestors at variable depth. (Whether the skipped level's own string step
+  would land on the same U is not checked.)
+- The sample rows give Y, x in T_Y's frame, the two squares, k, U's circle, j/n, t, depth and label path Y.(slot)...
+  (labels = L24/L27 `lab`, (index, sign)).
+
+**V' and W'** (successor triple, `jc_t7.py`'s construction, which takes U as the next piece of A's tower, i.e. the
+Def. 9.3 child): V' is B itself (depth 0) in 1056 of 1120 generic levels and a depth-1 piece of B in 64; W'
+likewise. So in most cases the successor face keeps B and C and refines only the two-square member, matching L23's
+P4 successors for the two non-overlap faces (sec. 2.30). A version of jc_t7 with U = the ct string tile (depth 2 in
+48 cases) has not been run.
+
+### 2.33 (R2) aligned with L23 M29's canonical successors; definition of U, V', W'
+
+**Correction to sec. 2.29.** My "first-found" successors for the overlap faces, (Q2+, T1-, T2+) and (S2-, T1+, T2-),
+are **not** T4/T5 instances: L23 M29, `annals_succ.py`, 0/210, because they mix a C1 tile with C2 pieces. My test in
+`jc_t7.py` checked only circle relations (same circle or parent) and was too weak to detect that. The canonical
+successor (Annals l.1662, L23 P2, T4 for Q2, 210/210) refines **both** T1 members: (Q2+, S3-, T2+) and
+(Q3+, S2-, T2-).
+
+[cert, `jc_t7canon.py 300`, log `jc_t7canon_300.log`] At every overlap junction level (512), a pairwise touching
+successor triple exists with **no** C1-circle member: A refined to its child, and the other T1 member refined to its
+own child. That is the shape of the canonical successor. So (R2) is to be read with L23's canonical successor, and the
+data support it. The non-overlap faces were already canonical (sec. 2.30). The A = T2 faces are, per M29, T4 instances
+for Q2 with T2± as centre tile, handled by the same tables with Q2 as the new quadruple.
+
+**Definition of U, V', W' (for L23's --down).** At each step the successor triple (U, V', W') is the P1/P2 successor
+of the current face at x, read as tiles of the **active quadruple's figure**: U is the two-square member's Def. 9.3
+subtile at x, and V', W' are the other members, refined to their Def. 9.3 subtiles exactly when the canonical successor
+refines them (both T1 members at overlap faces; B and C unchanged at the two non-overlap faces). So every member is at
+depth 0 or 1 relative to the current face, and the depth relative to the original junction comes from the recursion
+over q, with no separate definition.
+
+The string tile `ct_predict` returns (sec. 2.32: depth 2 below Y in 48/528 cases, skipping one generic or Diamond
+level) is the member reached after one or two such recursion steps. It is the same object, reached by the string
+closed form instead of step by step.
+
+### 2.34 Coverage of the depth-2 cases, and (T7) consolidated (statuses for the open list)
+
+**Depth-2 string tiles** (`jc_t7all.py 300`, log `jc_t7all_300.log`). The 48 cases where `ct_predict`'s string tile
+lies two levels below Y skip one generic level (32) or one Diamond level (16). Both steps are checked level by level:
+- generic → anything: the triple step exists at every generic level, 1120/1120 (this includes the 32 skipped generic
+  levels and the generic → Diamond entries, U' type D: 128).
+- Diamond → next: a touching T4/T5-shaped next triple is found at only 432 of 720 Diamond levels. So the triple step
+  is **not** the mechanism at Diamond levels. There the continuation is L24 Lemma 10.4 (layout-based, proved), and
+  (T7-D) below does not use (R2).
+- Ford one-owner A (word FF) → Ford: triple step 208/208.
+
+---
+
+**(T7), consolidated.** Notation: a *2-1-1 triple* τ = (U, V, W) at v is pairwise touching, has unique common vertex
+v, U owns two of the four squares at v and V, W one each. "Successor" = L23's canonical P1/P2 successor (sec. 2.33).
+The Annals induction (Lemma 7.3 with T1-T6) supplies the triangulations, and (T7) is the extra clause carried along.
+
+| clause | statement | status |
+|---|---|---|
+| **(B) base, junctions** | At a k = 3 junction x of a generic X, (A, B, C) is a 2-1-1 triple of T4/T5 type, with A the two-square member | [cited] L23 P1/P2 (subtile triples are exact T4/T5 instances) + [proved] L24 (O3) 2-1-1; [cert] 496/496 typed (2.25) |
+| (B) by type of A | generic: (x, k) ∈ Ω(C_A). Diamond: x not a tip. Ford: x a non-corner vertex of a line-facing side (L24 28bcd18) | generic: definitional. Diamond: [cert] (L27 W2_D, 200/200). Ford: [cert to 600], then L24 10.5 |
+| **(B) base, centres** | At the c4 = 0 centre the two-square subtile A is Ford, and x is its same-sign seam end | [cert] 104/104 (300), 216/216 (600) |
+| **(T7-g)** U generic: (W2_g) + string clause | v_U ∉ 𝒜(C) and v_U ∉ J_u(C), so u is unique, one C_i string tile U' owns both squares, and there is no split | [proved] given L27 JOINTS (a), (b) (on L25 Lemma S / UPRIME / PA) and the one-piece lemma (2.22), **modulo (R1)** |
+| (R1) avoidance | a parent-level ρ at a member's two-square vertex is never a ρ of that member's string triangulation | **[cert to 600]** 2288/2288 (2.32); open as proof; general version false (2424 counterexamples without the parent-ρ hypothesis) |
+| (R2) successor | the successor of τ at v is again a 2-1-1 T4/T5 triple, with U's child (or string tile) as two-square member | **[cert to 300]** existence of a touching T4/T5-shaped successor at 1120/1120 generic levels; canonical overlap successor 512/512. **Pending L23's matcher** (exact P4 successor per face, self-tested on 208/208). Open as proof |
+| **(T7-D)** U Diamond | entry: v is a pole, not a tip; continuation: a pole descends to a same-sign c = 4 Ford split | entry: [cert] L27 W2_D (200/200), (P)-D 728 states to 600. Continuation: **[proved]** L24 Lemma 10.4 (z3) |
+| **(T7-F)** U Ford | v a non-corner vertex of a line-facing side ⟹ same-sign seam end (E2/E4) at U or one level down; same-sign ⟺ line neighbour | **[proved]** L24 Lemma 10.5 (fcz3) and fordiface (z3). [cert] reached from a generic step, U always splits at once (3360/3360 to 600) |
+| **(T7-F) terminal = (EF-4)** | at the split, the S-partner subtiles (R-tiles R11/R20 at E2, R13/R22 at E4) across A''s side are actual pieces, one Lemma 0 step from the split children (both at junctions, at least one at centres) | **[cert to 600]** 3360/3360 + 216/216 (2.27); L26 to 1500 running; pending L23's matcher (Ford-terminal successor). Open as proof (it is the Ford case of (R2)) |
+| L steps | (R11, T1-), (R20, T2-), (R13, T1+), (R22, T2+) are L via C3 | **[proved]** 2.16 (L23 engine; slot-3 via L23 10.13 / R14 sec. 10) |
+
+**Consequences.**
+- (P) [cert to 600; L26 running to 1500] ⟸ (B) + (T7-g) + (T7-D) + (T7-F).
+- (P) + (B) ⟹ (FS) ⟹ (N1) [proved, L24 Thm 10.3].
+- JC ⟸ (P) + (B) + (EF-4) + Lemma 0 + the L steps [proved, secs. 2.2 and 2.27].
+
+**Open items, for the README.**
+1. **(R1)**, a proof. Comparison of consecutive ρ systems. [cert to 600]
+2. **(R2)**, a proof, including its Ford-terminal case (EF-4). [cert to 300/600; awaiting L23's exact-successor matcher
+   for a canonical certificate]
+3. **(T7-D) entry**, a proof (L27, W2_D). [cert]
+4. **(B)** Ford and Diamond base clauses and the centre base, proofs from Def. 7.1 at the top level. [cert]
+
+Everything else in (T7) is proved, given the cited Annals inputs and L23/L24/L27's proved lemmas.
