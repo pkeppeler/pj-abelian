@@ -19,4 +19,6 @@ run M2_parity_flip L27/pchain_check.py 's/"T4 odd s" if s_ % 2 else "T4 even s"/
 run M3_instance_s_shift L23/annals_succ.py 's/return ("T4", perm\[0\], D0, s_)/return ("T4", perm[0], D0, (s_ + 1) % 4)/'
 # M4 cited input: successor matcher loses the lattice test (canonical (R2) matcher broken)
 run M4_no_lattice_test L27/pchain_check.py 's/if not inL(lam): continue/pass/'
+# M5 (for 40e0d2c+): Diamond-centred Ford A_n sign test inverted
+run M5_dia_sign L27/pchain_check.py 's/same = (labs_\[hold\[0\]\]\[1\] == labs_\[hold\[1\]\]\[1\]) if len(hold) == 2 else None/same = (labs_[hold[0]][1] != labs_[hold[1]][1]) if len(hold) == 2 else None/'
 rm -rf "$W"
