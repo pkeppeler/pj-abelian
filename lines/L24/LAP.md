@@ -1529,6 +1529,20 @@ integer function with Lap U <= 3.
 - Status: (R1') ⟺ wall touching (Thm 13.1, proved). Wall touching: [cert] (13.5, 91/91). A proof is open, and the
   single-function minimality route is refuted by the data above.
 
+**13.8 Is wall touching the minimality of k_v in L29's system? No [cert, `wallpin.py`, log `wallpin_4800.log`].**
+- In L29's system with D_v = the record's owned cells, k_v = max over D_v of (U* - F_v) holds automatically: records
+  are normalised so that F = U* on owned cells. So "k_v minimal" by itself carries no wall information.
+- The informative test: lower record v alone by 1 (G' = U* - 1 on A = D_v). Then Lap G'(p) = e(p) + out_A(p) on A,
+  where out_A counts neighbours outside A, the sink included. G' fails admissibility exactly where e + out_A >= 4.
+- At W = 4800, for all 91 wall records, G' is inadmissible **even if the wall's contribution is removed** (sink
+  neighbours counted as lowered): 91/91. In 90 of them there are failures off the wall column.
+- So each wall record's constant is pinned by its domain boundary (its contacts with neighbouring pieces), not by
+  the wall. Wall touching is an independent fact. It is not equivalent to per-piece constant minimality, and it does
+  not follow from minimality of that one constant.
+- Consequence for a proof: wall touching has to come from the joint structure. For example, the ladder chain's
+  zero-saddle contacts (R2') together with the position of the chain's end at the wall, i.e. contact laws plus wall
+  geometry, rather than from least action on one piece. Open.
+
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
   line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are
