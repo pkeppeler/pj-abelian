@@ -1,0 +1,158 @@
+# Referee 25 (R24): L27 PCHAIN.md, Theorem (P-chain), its audit, and pchain_check.py
+
+Target: `lines/L27/PCHAIN.md` and `lines/L27/pchain_check.py` at 4026dd4 (branch head 16359ff). Brief: docs/lines.md
+"R24". Files: `analysis/referee_25/`. Item 3 was written and committed (4487c6d,
+`analysis/referee_25/item3_before_2_49.md`) before I read JC.md 2.49.
+
+## 0. Verdicts
+
+| item | verdict |
+|---|---|
+| 1. Theorem (P-chain), as written | **FAIL in step 5, two citation gaps in step 6.** Repairable from inputs that are already proved (fixes F1-F3). With the fixes: **PASS WITH FIX** |
+| 2. Audit: (R1), (R1-base), (W2_g), ct_predict, (Ω) closure enter only through (T7-g) | **PASS WITH FIX** (see 2.2: the (EF-4) slope/lattice clause stays on the path; PCHAIN's table reads as if (EF-4) were done) |
+| 3. Dependencies after (P-chain) | none of the three README open statements is consumed on the path to (FS)/(N1)/JC, given F1-F3. (EF-4) lattice and slope clauses still are |
+| 4. pchain_check.py | reruns byte-identical (1500), counts agree at 300/600. **FAIL as a gated certificate**: no verdict is gated; every mutant exits 0 with no FAIL line |
+
+## 1. The proof, step by step
+
+Independent check used throughout (`r25_pchain_detail.py`, a copy of pchain_check with two added records): for every
+chain, (i) the bottom of A's tower computed directly from Def. 9.3 pieces (no chain), and (ii) at every terminal, the
+kind and curvature of Q_n and A_n, kind and parity of the instance, and whether A_n splits with equal signs.
+Gate `r25_gate.py`. Logs `r25_pchain_detail_600.log`, `r25_pchain_detail_1500.log`, `r25_gate.log` (PASS).
+
+**Result [cert to 1500]:** the tower bottom is a Ford piece splitting x into two same-sign pieces in 12,304 / 12,304
+chains (c = 4: 3,952; c > 4: 8,352). So the theorem's conclusion holds on the data. The issues below concern the proof.
+
+### Step 1 (tower walk; transfer lemma + touching cover, W2.md 10.12): PASS
+Source says exactly this: (I_j) ⟹ (I_{j+1}) and A_{j+1} = A_j or a Def. 9.3 piece of A_j, given canonical (R2) at the
+step and Lemma 7.3 T4/T5 (IH) in the 6.1-EDGE sense. Level-0 passage for A = T1± is in 10.12 "Base". Status: proved,
+R20 PASS WITH FIX (referee_21 sec. 10, cover corrected). Scope: generic, mirror and one-unit-parent Q, since it only
+uses P1/P2/P4 and (R2), which are cited at that scope (11.20). Data: N1-N3 and "A_j on tower" 24,816 / 24,816.
+
+### Step 2 (rows used; DT2(b) 10.16 + referee_22 sec. 1.6; canonical (R2) L23 11.18, M51-M56): PASS
+- DT2(b): proved for every generic Q, Annals or mirror, at most one unit parent (R21, referee_22 sec. 1.0, C1-C7, with
+  the fixes listed there: cite 11.20 for one unit parent; the C3 reason). The overlap junction faces go to the T5 face
+  of the opposite sign, which is still T5, s even. So every non-terminal row is T4 odd s (P2) or T5 s even (P1).
+- Canonical (R2) on exactly these rows: Prop. A + input (a) + Lemma B + 6.1-EDGE + (F2), R15 PASS; P4 at mirror and
+  unit-parent Q is 11.20 (R20). Matches PCHAIN's use.
+
+### Step 3 (termination): PASS WITH FIX (F4, citation)
+"Centre curvature strictly decreases" has no citation. It follows from P1/P2 (the source instance of a face of G(Q) is
+centred on a parent of Q, so of smaller curvature). Cite it.
+
+### Step 4 (G'; 10.14 step 3): PASS
+10.14 step 3 says a generic piece is never a member of a Ford or Diamond instance (members are T_Q and parent
+placements). Then the generic tower pieces lie above A_n, and A_n holds both squares, so none splits. The step also
+needs "no generic piece below a Ford or Diamond piece". 10.14 step 2 gives the Ford case; the Diamond case (D_k's pieces
+are D_{k-1}, units, and at k = 1 the c = 4 tile; L23 11.15) is not written. Minor: add it.
+
+### Step 5 (D'; 10.14, DT1 10.15, L24 Lemma 10.4): FAIL as written (F1)
+- PCHAIN: "At a Diamond terminal, A_n is a Diamond at a pole (DT1)". **False in 1,712 of 3,472 Diamond-terminal
+  chains at 1500** (448 / 960 at 600). There Q_n is one of the two c = 12 Diamonds and A_n is the **c = 4 Ford tile**,
+  which splits at x (T4 s odd 128, T5 s even 1,584; all same-sign; A_n is the tower bottom).
+- DT1 says nothing about a Ford member. Step 6 covers Ford terminals only. So these chains are covered by no step.
+  pchain_check records this case (`terminal: kind of A_n F, terminal Q Diamond 1712`) but never checks its signs.
+- **F1:** cite L23 11.21(b) (proved, finite; R21 PASS WITH FIX, referee_22 sec. 2.6). Its log
+  `annals_ef4_diam_1500.log` lists the same-sign splits with U = the c = 4 tile exactly at T4 s ∈ {1, 3} and T5
+  s ∈ {0, 2}, and 12 opposite-sign combinations at the other parities. DT2 gives the first class, so A_n splits
+  same-sign. The "first Diamond at a pole" half of (D') is unaffected.
+- The other parts check: (E1)/(E2) exits are 10.14 (R20 PASS); DT1 is 10.15 (proved given AFF, SHAPE, SPLIT; R20 PASS,
+  referee_21 sec. 12a). L24 Lemma 10.4 (`dcz3.py`): source says exactly "a pole descends pole to pole to the c = 4
+  tile, whose poles are its same-sign seam ends (via fordiface)". Rerun byte-identical (`dcz3_rerun.log`). **Status:
+  machine-proved, no referee report names it** (grep of docs/referee_*.md for dcz3 / "Lemma 10.4": none). The JC
+  table calls it [proved] too. Data: the 1,760 Diamond-A_n chains all bottom out in a same-sign c = 4 split.
+
+### Step 6 (F'; L23 11.21(a), annals_ef4_sym.log): PASS WITH FIX (F2, F3)
+- Correct as far as it goes: CLAIM P (U is a Q copy), and the per-combination list gives same-sign splits exactly at
+  T4 s odd and T5 s even, both partners. R21 PASS WITH FIX.
+- **F2 (scope, ROOT4):** 11.21(a) is for r = q1/q2 > 1 only, i.e. Ford Q with c > 4. 480 of the 8,832 Ford terminals
+  at 1500 (288 at 600) have Q_n = c = 4 (ROOT4), which (a) does not cover (R21 referee_22 sec. 2.4 found exactly this
+  gap in 11.21). Cite 11.21(d) (`annals_ef4_root4_300.log`; second check `r22_ef4_c4ford.py`). Its log has the same
+  parity rule (same-sign at T4 s odd, T5 s even; 12 opposite-sign combinations otherwise; 144 such faces exist at 600,
+  R21's census), so the parity filter is load-bearing there.
+- **F3 (frame):** the s in `annals_ef4_sym.log` is s', the rotation after pulling the instance back to Q's canonical
+  frame by a D4 map g. PCHAIN reads it as the instance's s without comment. It is fine, since g R g^{-1} = R^{±1} for
+  every g in D4, so parity is preserved, but say it.
+- "Pieces above A_n are not split": trivially true, since A_n holds both squares. PASS.
+
+### Remaining cited inputs
+Lemma 7.3 T4/T5 (IH) with 6.1-EDGE: cited as in 10.12; that is the Lemma 7.3 re-proof, modulo its Ford/Diamond
+base tables (README), a dependency PCHAIN shares with the whole route.
+
+## 2. The audit
+
+### 2.1 Every use found
+Searched `lines/L21/JC.md`, `lines/L24/*`, `lines/L26/*`, `docs/paper/*`, `README.md`.
+- **JC.md:** (W2_g) and ct_predict appear in 2.23-2.26 (engines), 2.31 ("v_U ∉ 𝒜 ⟹ (W2_g), so ct_predict applies"),
+  2.34 table ((T7-g) row). (R1)/(R1-base) appear in 2.31-2.35, 2.44 ((B-F) = Ford case of (R1-base)), 2.46-2.47
+  (Lemma C supplies the (R1) premise). (Ω) closure: 2.26 (cert) and 2.35 (reduction (R1) ⟸ (R1-base) + closure).
+  All of these feed (T7-g) or (B-F). (T7-g) feeds (P)(G), and (P) feeds L24 Thm 10.3 and JC (2.34 "Consequences").
+- **L24 LAP.md:** sec. 10.4 Thm 10.3 consumes (P) and (B); sec. 14 is proof attempts at (R1-base), (B-F). One
+  ct_predict use (14, D1/D2) is inside an (R1-base) attempt. `r1probe.py`, `jcorner.py`, `c4line.py`: probes.
+- **L26:** `r1_cmp.py`, `p_cert.py`: certificates only. **paper / README:** status rows (paper rows 26-31).
+
+### 2.2 What the consumers need
+- L24 Thm 10.1 needs only the split level and that it is a same-sign Ford seam end ((FS); step 1 of 10.1 is purely
+  about the tower). Thm 10.2 ((W2) ⟹ no Diamond split) is replaced by (D').
+- JC 2.1/2.2 need A' (the deepest piece holding both squares), its split children, and (E) = (EF-4).
+- (EF-4)'s tile part at chain terminals is 11.21 (a), (b), (d) (and (c) at centres). The world statement (two-tileness
+  of A's world, or that the next state is a string tile R^l) is used by nobody except inside (T7-g) and (B-F) themselves.
+- So the audit holds: (P-chain) + F1-F3 supplies everything (T7-g) and (B-F) gave to (P), (FS), (N1) and JC.
+- **FIX:** PCHAIN sec. 2 says "(EF-4) tile part ... unchanged". The (EF-4) **lattice** clause (hand sketch, "not
+  claimed") and **slope** clause (OPEN, 11.22) are still consumed by JC. PCHAIN should say so, so that nobody reads
+  "off the critical path" as "Lemma 10.3 closed".
+
+## 3. Dependencies after (P-chain)
+
+**My answer** (committed before reading 2.49):
+- **(R1-base):** not consumed. Its only consumer, (T7-g), is replaced by (G').
+- **Canonical (R2) on even-s T4 rows (JC 2.34):** not consumed.
+  - Chains never use such a row (DT2(b), proved). The gate confirms 0 even-s T4 rows in 12,304 chains.
+  - Base states: junction faces are T4 with s odd (P2).
+  - c4 = 0 centres: no chain (word F; c4z3, 11.21(c)).
+  - Diamond exits: L24 10.4 is a layout argument with no successor faces.
+  - Even-s T4 instances do occur at terminals (11.21 tables; opposite-sign faces at ROOT4 and c = 12), but no
+    junction chain reaches them.
+  - It is consumed only if L21's string-tile trace (2.34) is kept as the route.
+- **Ford base c4 > 0 (B-F):** not consumed. Ford-A junctions run the same chain (Ford terminals: 11.21(a)/(d); c = 12
+  terminals with A_n the c = 4 tile: 11.21(b), F1).
+- **Still on the path:** the (EF-4) lattice and slope clauses (JC), PCHAIN's F1-F3, and the unrefereed L24 Lemma 10.4.
+
+**Comparison with JC 2.49** (674ca66). 2.49 is not a post-PCHAIN dependency audit. It proves 2.34's even-s T4 step
+for L21's own route, given one [cert] input (the successor face is one of the 8 Claim-7.5 faces). Its consumer list
+((T7-g), (R1) at U, (R1-base), (T7-D), (T7-F)) agrees with mine. It also agrees that (EF-4) is the only consumer
+needing actual pieces, and that (EF-4) is not an even-s step. No factual disagreement. One difference of framing:
+2.49 shows that even-s T4 rows **are** reached on L21's trace, while PCHAIN's chain never reaches them. So the
+two routes are different objects at the same x, and "even-s T4 is off the path" holds only for the PCHAIN route.
+
+## 4. pchain_check.py
+
+- **Reruns** (clean `git archive HEAD lines`): 1500 is byte-identical to `pchain_check_1500.log` (51 s). 300 and 600
+  have no committed log. Their counts agree with ydeep and f1_omega2 (3,360 chains at 600; Ford 2,400, Diamond 960).
+  Logs: `pchain_rerun_300.log`, `pchain_rerun_600.log`.
+- **Mutants** (`r25_mutants.sh 600`, log `r25_mutants_600.log`):
+  - M1, sign relabel: 2,400 Ford terminals read "signs same False".
+  - M2, parity rule flipped in the row classifier: "even-s T4 used: True".
+  - M3, a cited input broken (annals_succ.instance returns s + 1 for T4): "even-s T4 used: True".
+  - M4, lattice test removed from the successor matcher: 1,168 chains are silently dropped as UNMATCHED.
+  - **pchain_check exits 0 and prints no FAIL line in all four.** Each mutant shows up only by diffing logs. My gate
+    FAILS on all four and PASSES on the unmutated runs.
+- **Ungated claims** (the script asserts nothing; it has no RESULT line):
+  - Every chain ends at a terminal: not checked. UNMATCHED and the 40-level cap both drop a chain silently.
+  - "Ford split signs same" counts only chains with two holders. It is never compared with the Ford-terminal count.
+  - "No even-s T4 / overlap row": printed, not asserted.
+  - Counts > 0 per category: not asserted. At 300 there is no non-terminal T5 row, so my strict gate flags that.
+  - Diamond-terminal Ford A_n splits (F1): not checked at all.
+  - The pole descent below a Diamond A_n: not checked.
+- **FIX:** add a gate like `r25_gate.py`, plus the tower-bottom and Diamond-terminal records of `r25_pchain_detail.py`.
+
+## 5. Fix list for L27
+
+- F1: in step 5, treat Diamond terminals with A_n the c = 4 tile, citing 11.21(b) and its parity listing.
+- F2: in step 6, cite 11.21(d) for ROOT4 terminals.
+- F3: in step 6, add the D4 parity-invariance sentence.
+- F4: in step 3, cite P1/P2 for termination.
+- In step 4, add the Diamond-pieces sentence.
+- In sec. 2, mark the (EF-4) lattice and slope clauses as still open.
+- Mark L24 Lemma 10.4 as not yet refereed.
+- Gate pchain_check.

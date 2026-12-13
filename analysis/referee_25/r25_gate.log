@@ -1,0 +1,16 @@
+== ../../lines/L27/pchain_check_1500.log
+chains 12304 Ford 8832 Diamond 3472
+RESULT PASS
+== pchain_rerun_300.log
+chains 1152 Ford 832 Diamond 320
+FAIL: row T5 not witnessed
+RESULT FAIL
+== pchain_rerun_600.log
+chains 3360 Ford 2400 Diamond 960
+RESULT PASS
+== r25_pchain_detail_600.log
+chains 3360 Ford 2400 Diamond 960
+RESULT PASS
+== r25_pchain_detail_1500.log
+chains 12304 Ford 8832 Diamond 3472
+RESULT PASS

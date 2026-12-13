@@ -1,0 +1,35 @@
+== base exit 0
+RESULT PASS
+== M1_sign_relabel: pchain_check exit 0; diff lines vs unmutated: 2
+   ('FORD split signs same', False) 2400
+   ('row types used (any even-s T4 / overlap?)', False, False) 3360
+   ('terminal', 'Diamond') 960
+   ('terminal', 'Ford') 2400
+chains 3360 Ford 2400 Diamond 960
+FAIL: Ford same-sign 0 != Ford terminals 2400
+RESULT FAIL
+== M2_parity_flip: pchain_check exit 0; diff lines vs unmutated: 14
+   ('FORD split signs same', True) 2400
+   ('row types used (any even-s T4 / overlap?)', True, False) 3360
+   ('terminal', 'Diamond') 960
+   ('terminal', 'Ford') 2400
+FAIL: row T4 odd s [terminal] not witnessed
+FAIL: other row type
+RESULT FAIL
+== M3_instance_s_shift: pchain_check exit 0; diff lines vs unmutated: 22
+   ('FORD split signs same', True) 2400
+   ('row types used (any even-s T4 / overlap?)', True, False) 3360
+   ('terminal', 'Diamond') 960
+   ('terminal', 'Ford') 2400
+FAIL: row T4 odd s [terminal] not witnessed
+FAIL: other row type
+RESULT FAIL
+== M4_no_lattice_test: pchain_check exit 0; diff lines vs unmutated: 48
+   ('FORD split signs same', True) 1696
+   ('row types used (any even-s T4 / overlap?)', False, False) 2192
+   ('terminal', 'Diamond') 496
+   ('terminal', 'Ford') 1696
+   UNMATCHED 1168
+FAIL: row T5 [terminal] not witnessed
+FAIL: Y_D exits != Y_D rows
+RESULT FAIL
