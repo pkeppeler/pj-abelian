@@ -37,13 +37,15 @@ s, member circles and translations relative to the centre copy, x, U), to an enu
 Gates (exit 1 on any failure):
   - non-vacuity (splits and partners counted; every pattern class present);
   - mutant --mutant: r off by one, A_C (2 e). Must FAIL.
-Usage: python3 annals_ef4_pdslope.py K [--mutant]"""
+  - mutant --mutweakkey (M81, R27 NIT 6): the pre-M79 key on both sides. Must FAIL (keys seen twice; keys != splits).
+Usage: python3 annals_ef4_pdslope.py K [--mutant | --mutweakkey]"""
 import sys
 from fractions import Fraction as Fr
 from collections import Counter, defaultdict
 import sympy as sp
 
 MUT = "--mutant" in sys.argv
+MUTWEAK = "--mutweakkey" in sys.argv   # M81 (R27 NIT 6): the pre-M79 key on both sides; the injectivity gate must FAIL
 
 def lemma_L1():
     a, b = sp.symbols('a b', integer=True)
@@ -144,7 +146,18 @@ def main():
         k = 1
         while 2 * k * (k + 1) < C[0]: k += 1
         return k
-    st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict); ENUM = {}
+    def decode(key):
+        """M81 (R27 NIT 6): the fixed left inverse of the geometric key: reads (members {(circle, translation)}, x, (U circle,
+        U translation)) back off the key. decode(key(g)) = g on every case means the key is injective BY CONSTRUCTION,
+        not merely on the data (the pre-M79 key is injective on the data to c <= 1500, R27 sec. 8.3, but has no left
+        inverse: it drops the translations, x and the T5 parent order)."""
+        try:
+            mem, x_, U_ = key[3], key[4], key[5]
+            ok_ = isinstance(mem, frozenset) and all(len(e) == 2 and len(e[1]) == 2 for e in mem) and len(x_) == 2 and len(U_) == 2
+            return (mem, x_, U_) if ok_ else None
+        except Exception:
+            return None
+    st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict); ENUM = {}; GEO = {}
     for Q in sorted(quads.values(), key=lambda q: q.C[0]):
         if not isdiam(Q.C): continue
         k = k_of(Q.C)
@@ -178,8 +191,12 @@ def main():
             # M79 (R27 FIX 8): GEOMETRIC key: (Q, kind, s, members {(circle, translation rel. to X)}, x rel. to X,
             # U (circle, translation)); X is the centre copy at translation (0, 0) here
             gkey = (Q.C, kind[0], kind[1], frozenset((m["C"], m["t"]) for m in M), x, (two[0]["C"], two[0]["t"]))
-            if gkey in ENUM and ENUM[gkey] != kind: st["COVERAGE KEY NOT INJECTIVE (!)"] += 1; fails.append(gkey)
-            ENUM[gkey] = kind
+            geo = gkey                                                     # the full relative geometry (never mutated)
+            if MUTWEAK: gkey = (Q.C, kind[0], kind[1], tuple(sorted(m["C"] for m in M)), two[0]["C"])
+            # M81 (R27 NIT 6): ANY key seen twice is a failure, whatever its label
+            if gkey in ENUM: st["COVERAGE KEY NOT INJECTIVE (!)"] += 1; fails.append(("dup key", gkey))
+            if decode(gkey) != geo[3:]: st["COVERAGE KEY DOES NOT CARRY THE GEOMETRY (!)"] += 1; fails.append(("no left inverse", gkey))
+            ENUM[gkey] = kind; GEO[gkey] = geo
             U = two[0]; others = [m for m in M if m is not U]
             s12 = [s_ for s_ in sq4 if s_ in U["sq"]]
             cur = U
@@ -242,7 +259,7 @@ def main():
     # chains, counted with multiplicity) is one of the enumerated (Q, kind, s, member circles, U circle) cases.
     import annals_ef4_trace as TR
     import annals_succ as S
-    cov = Counter(); miss = Counter()
+    cov = Counter(); miss = Counter(); keyclash = set(); noinv = set()
     for q in TR.quads.values():
         if not (S.generic(q) or S.mirror(q)): continue
         for face in TR.bases(q):
@@ -262,14 +279,28 @@ def main():
             rel = lambda t_: (t_[0] - tX[0], t_[1] - tX[1])
             twoN = [n for n in src if sum(s2 in Tm[n] for s2 in sq4) == 2][0]
             key = (D0, kd, s_, frozenset((META[n][0], rel(META[n][2])) for n in src), rel(xx), (META[twoN][0], rel(META[twoN][2])))
+            geo_c = key
+            if MUTWEAK: key = (D0, kd, s_, tuple(sorted(META[n][0] for n in src)), twoC)
+            if decode(key) != geo_c[3:]: noinv.add(key)
+            # M81 (R27 NIT 6): the matched enumerated case must have the chain terminal's geometry (key -> geometry is a
+            # function on BOTH sides), else one key stands for two geometries
+            if key in ENUM and GEO[key] != geo_c: keyclash.add((key, geo_c)); continue
             role = "Q copy" if twoC == D0 else "big parent"
             (cov if key in ENUM else miss)["chain post-Diamond terminals, U = %s" % role] += 1
     for k_, v_ in sorted(cov.items()): print("# COVERAGE covered:", k_, v_)
     for k_, v_ in sorted(miss.items()): print("# COVERAGE NOT COVERED (!):", k_, v_)
     # injectivity of the key on the enumerated geometries: distinct geometries (member sets with positions) <-> keys
+    # M81 (R27 NIT 6): injectivity holds by construction (the key carries the full relative geometry); the gate checks it:
+    # one key per enumerated split (len(ENUM) == splits checked) and no key seen twice, whatever its label.
     geoms = {(k_[0], k_[3]) for k_ in ENUM}
-    inj = len(ENUM) == len({k_ for k_ in ENUM}) and not st.get("COVERAGE KEY NOT INJECTIVE (!)")
-    print("# COVERAGE key injective: %s (%d keys, %d distinct (Q, member-geometry) pairs)" % (inj, len(ENUM), len(geoms)))
+    ndup = st.get("COVERAGE KEY NOT INJECTIVE (!)", 0)
+    nninv = st.get("COVERAGE KEY DOES NOT CARRY THE GEOMETRY (!)", 0) + len(noinv)
+    print("# COVERAGE key left inverse: decode(key) = (members with translations, x, U with translation) on every enumerated"
+          " split and every chain terminal: %s (%d failures)" % (nninv == 0, nninv))
+    inj = len(ENUM) == st["post-Diamond splits checked"] and ndup == 0 and not keyclash and nninv == 0
+    print("# COVERAGE key injective: %s (%d keys = %d splits checked required; %d keys seen twice; %d chain geometries"
+          " matched to a key of another geometry; %d distinct (Q, member-geometry) pairs)"
+          % (inj, len(ENUM), st["post-Diamond splits checked"], ndup, len(keyclash), len(geoms)))
     cov_ok = not miss and sum(cov.values()) > 0 and inj
     print("# COVERAGE: %d chain terminals (with multiplicity) map to %d distinct enumerated cases: %s" % (
         sum(cov.values()), len(ENUM), "PASS" if cov_ok else "FAIL"))

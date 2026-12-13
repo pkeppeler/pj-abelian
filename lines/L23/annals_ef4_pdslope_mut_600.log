@@ -26,7 +26,8 @@ L1: PASS
 # SIGNGATE: every L1 sign variable affine in k and sign-stable for all k >= 3: True
 # COVERAGE covered: chain post-Diamond terminals, U = Q copy 384
 # COVERAGE covered: chain post-Diamond terminals, U = big parent 128
-# COVERAGE key injective: True (360 keys, 360 distinct (Q, member-geometry) pairs)
+# COVERAGE key left inverse: decode(key) = (members with translations, x, U with translation) on every enumerated split and every chain terminal: True (0 failures)
+# COVERAGE key injective: True (360 keys = 360 splits checked required; 0 keys seen twice; 0 chain geometries matched to a key of another geometry; 360 distinct (Q, member-geometry) pairs)
 # COVERAGE: 512 chain terminals (with multiplicity) map to 360 distinct enumerated cases: PASS
 # non-vacuity: True (splits 360, classes 96)
 # RESULT FAIL (540)
