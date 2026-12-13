@@ -1461,3 +1461,71 @@ The self-test passes 840/840.
 So the fifth item is closed **at the [cert] level**: the canonical successor exists, is unique and is one-to-one at
 every unit-parent quadruple, by the same P4 tables with the unit in slot 3. The order choice per circle is the same
 kind of [cert] relabelling as L23's mirror case.
+
+### 2.38 The mirror relabelling σ, proved symbolically (R14 ruling, docs/referee_16.md sec. 9, items 1-5)
+
+Script `mirror_sym.py` (log `mirror_sym_600.log`). It is built on copies of L23's engines: it uses annals_96sym's
+Gaussian-linear-form helpers, the figure facts and annals_odo, read-only; nothing in lines/L23 is modified.
+
+**Item 1: the mirror engine [proved: construction].**
+- Data are stored-slot data of the annals_odo forest, q = (C0; C1, C2, C3), with basis v21 = v(C2,C1), v32 = v(C3,C2)
+  and v13 = -(v21 + v32) (Lemma 5.1(a)), the same for a.
+- Mirror normalisation (L23's transposed order c(P0) > c(P2) > c(P1)): C1 youngest, par(C1) = {C2, C3, C4}, and
+  **C2 ∈ par(C3)**.
+- Flips (Lemma 5.1(c)) are taken with this parenthood: v(1,2) = i v21 and v(3,1) = -i v13 (as in Annals), but
+  **v(2,3) = -i v32** (Annals: +i v32).
+- The children (Lemma 5.1(b)) and v(4,1) = -(v(2,1) + v(3,1)) are slot formulas, identical in both normalisations.
+- The placements T_i^±, R_i^t, and Q/S (via the inverse forest step u21 = v21 + i v32, u32 = v32, u13 = v13 - i v32)
+  are the stored-slot formulas of annals_odo / 96sym / 76sym. They do not depend on the normalisation.
+- The middle smaller quadruple is **Q2' = (C3; C2, C5, C6)** (Annals: Q2 = (C2; C3, C5, C6)). Q1 = (C1; C4, C2, C3)
+  is unchanged.
+
+**Item 2: P1 under σ [proved, as identities of linear forms in (v21, v32)].** Each σ-image of the 18 R-triangles of
+Fig. f.righttile is an exact T3/T4/T5 instance for Q1 or Q2': **18/18**. The full list is in the log. For example,
+σ(R10, R23, T1-) = (R11, R32, T1-) is T4 for Q1 at s = 0, and σ(R20, R33, T2-) = (R31, R22, T3-) is T4 for Q2' at
+s = 0.
+
+**Item 3: P2 under σ [proved, identities].**
+- S_4^+ = Q_4^- as an identity.
+- The σ-images of the 6 C2/C3 triples of annals_76sym are exact T4 instances for Q2': **6/6**. For example,
+  σ(Q2+, T2+, T3-) = (Q3+, T3+, T2-) is T4 for Q2' at s = 3.
+
+**Mutation tests.** With the Annals flip v(2,3) = +i v32 kept under σ, or with the mirror flips but no σ, P1 drops to
+14/18 and P2 to 0/6. The four Q2-type triangles and all P2 triples are exactly where the normalisation matters.
+
+**VAL (corroboration) [cert].** Every T, R, Q, S offset of the engine, evaluated at the circle's actual (v21, v32),
+equals the real Def. 9.3 placement. This covers all generic circles to 600, in both orders, with and without a unit
+parent:
+
+| circles | count |
+|---|---|
+| mirror order, no unit | 210 |
+| mirror order, unit parent (slot 1) | 210 |
+| Annals order, no unit | 210 |
+| Annals order, unit parent (slot 2) | 210 |
+| offsets compared | 24,768, 0 mismatches |
+
+**Items 4-5: G and P4's face sources [proved, given items 2-3 and Lemma 7.3 for the smaller quadruples].**
+- G's vertices are the labelled tiles, its edges the touching pairs, and its faces the touching triples. By items
+  2-3 every σ-image of an Annals face is an exact T3/T4/T5 instance for Q1 or Q2', hence (Lemma 7.3 for those
+  quadruples, by induction) a touching triple of the mirror circle's tiles, with a unique common vertex. So σ(G)
+  ⊆ G(mirror) as a set of faces.
+- σ(G) is a triangulated torus (P3, via the graph isomorphism), so with E = σ(E) Lemma 6.1-EDGE's hypotheses hold
+  on the mirror circle: P.graph and P.periodic by the isomorphism, P.ints and P.threes by the touching instances
+  above. Lemma 6.1-EDGE is orientation-free (R14 ruling). Its conclusion, "every intersecting pair is in E", then
+  gives completeness: G(mirror) = σ(G).
+- P4's source triples are the σ-images of the Annals sources, and ρ = their unique common vertex (touching triple).
+  This gives L23's 2520/2520 [cert] its proof.
+
+**Does the unit-in-slot-1 case need anything beyond 1-5? No.**
+- With one unit parent the unit is the oldest parent. It is C2 in mirror order (slot 1) or C3 in Annals order (slot
+  2), so its parenthood is exactly the normalisation's, and Lemma 5.1(a)-(c) hold with a unit (definitional, as R14
+  ruled for a line).
+- Items 2-3 are identities in (v21, v32), so they cover these circles verbatim.
+- VAL shows the Def. 9.3 data of unit-parent circles fit the same slot formulas (210 + 210 circles to 600, 0
+  mismatches). In particular, the unit's canonical one-square tile does not change any offset.
+- The only extra input is Lemma 7.3 (T4) for Q2' when Q2' has the unit as a parent. That is within Annals' 7.3
+  scope ("at most one unit parent", L23 REPORT 11.1), so it comes from the same induction.
+
+**Status.** σ is [proved] for mirror circles, both with and without a unit parent, as R14's items 1-5, given L23's
+Lemma 7.3 induction. Item 6 (L+/overlap faces and Claim 7.9 in σ labels) stays with L23.
