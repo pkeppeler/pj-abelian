@@ -1,0 +1,13 @@
+L1 case a >=0, a-b even: avg grad = (a/2 + b/2, a/2 - b/2), degree 1
+L1 case a >=0, a-b odd: avg grad = (a/2 + b/2, a/2 - b/2), degree 1
+L1 case a <=-1, a-b even: avg grad = (a/2 + b/2 + 1, a/2 - b/2), degree 1
+L1 case a <=-1, a-b odd: avg grad = (a/2 + b/2 + 1, a/2 - b/2), degree 1
+L1: PASS
+# SLOPE T4 s odd (level-1 unit piece of a Q copy): PASS 200
+# SLOPE T4 s odd (unit member itself): PASS 200
+# SLOPE T5 s even (unit member itself): PASS 200
+# post-Diamond splits checked 300
+# LIFTGATE: 48 (pattern, child, parity) classes; each passes at every k and has >= 2 values k >= 3: True
+# SIGNGATE: every L1 sign variable affine in k and sign-stable for all k >= 3: True
+# non-vacuity: True (splits 300, classes 48)
+# RESULT PASS
