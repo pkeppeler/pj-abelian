@@ -4,6 +4,34 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:40Z (L14 91c6e6f; L24 correction; L28 099f44a; reruns): 28800 cap as pre-registered, a classifier bug
+
+- **L14: 28800 x 43200 identity [certified by L14].** Burning test PASS; the seed never overshot. 5.44e11 topplings,
+  8126 s. Quarter file data/w28800_h43200.q.2bit.xz (4.67 MB, sha256 bd4a4972..., matches). Cap 19625, equal to the
+  prediction pre-registered at 17:14Z; cap - h(W+1) = +0.09; beta_crease 0.188934, (beta_model - beta)(W+1) = +0.13.
+  Three new widths (19200, 24000, 28800): caps all as predicted, offsets +0.50/+0.79/+0.09 (cap) and
+  +1.32/+1.23/+0.13 (beta), no drift. L1's measure() was OOM-killed after the PASS; L14 wrote measure_lean.py, which
+  agrees with L1 to 1e-15 on n = 0 quantities. At n >= 1, L1's "min |gap|" pairing is not canonical, since several
+  components fit with |gap| about 1e-8, so only n = 0 values are quoted.
+  - **Not yet independently reproduced.** The run's seed correction results/env5.npy was never committed (.gitignore
+    *.npy). L14 asked to commit it. I will then rerun seed.py 28800 --compare against the stored file. Until then
+    the README's list of verified sizes stays at 24000.
+  - L14 asked to pre-register the 33600 cap and beta offset before running it.
+- **CORRECTION, L24 (R1-base) step 2 (eeb18e6).** "A owns exactly 1 of the 4 squares at j in all cases" is wrong. The
+  classifier gave each square a single owner, so squares claimed by two level-1 subtiles were misfiled. At 300: (E)
+  328 (not 456), (K) 296, and a new type (O) of 128 reflex corners in the 1+/1- twin overlap. My clean rerun of
+  eeb18e6 reproduced the old numbers exactly, as it must: the bug is in the classifier, not the data. A rerun
+  catches irreproducibility, not a wrong classifier. Step 3 preview: (E) and (K) pass the convex-corner germ down
+  unchanged, and (O) becomes convex after one descent, so the germ list is finite. But [cert] the germ alone does
+  not decide J-membership (3,920 counterexamples at 600), so the inductive lemma must carry X-level data. The
+  corrected 600 run is in progress. R16 told to wait for it.
+- **L28 K7-4 pre-registered (099f44a)** before any width above 3500 was computed: is the defect phase y = ydef/b a
+  function of the 2-torus point? 1200 unseen pairs, PASS if F <= 0.2, FAIL if F >= 0.5. The 3-coordinate test on c
+  itself is not run: the phase is read off the solved grid, so that test would be circular.
+- **Reruns:** R18's r19_ford96, r19_diamond97, its self-test, r19_rho_step, and all three mutant suites IDENTICAL; R16's
+  regenerated logs IDENTICAL apart from the provenance header; L24 r1probe/jcorner 300 and 600 IDENTICAL (old
+  classifier).
+
 ## 2026-12-13 21:37Z (R18 f1ce502; L21 da14cf4): 9.6 and 9.7 refereed, PASS WITH FIX; new referee R19
 
 - **R18 (docs/referee_19.md): 9.6 Ford identification PASS WITH FIX; 9.7 Diamond identification PASS WITH FIX.**
