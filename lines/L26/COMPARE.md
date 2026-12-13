@@ -434,3 +434,34 @@ Then u_P(z) >= 0.
 | `cmp_cousin.py K [DMAX]` | GHOST: u_P at the two exits of one-square corners (the sec. 4.2 configuration); pair table for cousins | `cmp_cousin_150.log` |
 
 All scripts import L24's `l24common.py` (and `seamend.py` for the piece trees), run from a scratch copy.
+
+## 8. Relation to L24's Unit Lemma (LAP.md sec. 8.6, L24 01424ed)
+
+**(a) + (b) ⟺ generic SG ⟺ (with FD-SG) UL1.**
+1. [proved] At generic tiles, SG ⟺ (a) + (b), with (b) in its equality form G_S(z_in) = G_S'(z_in):
+   - one-exit cases: F0, sec. 3.3;
+   - corner: F0 gives u(y1) + u(y2) = 0, so SG ⟺ (a);
+   - split: u_S(y) = -u_S(z_in), so SG ⟺ (b) with equality. The form (b) <= is equivalent only given MT0.
+2. [proved, modulo the overlap convention] SG at all tiles (generic SG + L24's FD-SG) ⟹ UL1. Telescope
+   G_T(y) - G_U(y) = Σ_l (G_{T^l} - G_{T^{l+1}})(y) along the chain.
+   - Each level is an SG configuration for T^l: y ∉ T(T^l), so x ∈ ∂T^l, and T^{l+1} owns some of T^l's squares
+     at x.
+   - T^l owns at most two squares at x (with three, x would have no exit), so its squares lie in one subtile or two:
+     the one-owner clause or the split clause applies.
+   - Generic levels give 0. Ford levels give FD-SG's value, 1 at same-sign Ford seam ends, else 0. The sum is
+     N_{T→U}.
+   - Not checked by hand: a level where a square at x lies in both T_1^± (overlap) needs SG's split clause read with
+     the overlap convention. L24's `ulcheck` certifies UL1 there.
+   - UL1 ⟹ SG is L24's direction.
+3. So UL1 is the same content as (a) + (b) + FD-SG. Comparison's contribution is the reduction of SG to the two
+   one-vertex statements (a) and (b).
+
+**Inputs at U + Λ (LAP.md sec. 6.2 warning).**
+- LS-red (sec. 6) uses SG at the ancestors and MT0 at the first ancestor containing the exit. At the top step these
+  are SG(T0) and MT0(C0). It never uses Lap g at U + Λ. MT0 at U gives the R2 side (Lap <= 1), not (LB). So **the
+  sign LS is non-circular at U**.
+- **The upper half of SE-i at x ∈ U + Λ is circular on the F0 route.** F0 gives dev = 1 - Lap g(x) - (other exit),
+  which needs Lap g(x) at U, and that is (LB).
+- UL2' (L24) expresses dev through a directional second difference Δ_ee g(x) whose three values come from explicit
+  unit quadratics, not from Lap g at U. It is the non-circular replacement for that half. The comparison route does
+  not supply it.
