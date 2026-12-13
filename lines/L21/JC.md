@@ -779,3 +779,47 @@ same-sign Ford split). (EF) is then the statement that the two meet:
 - the circle of Q, namely the CT terminal or an anchored square below it, equals the circle of A''s split child
   (one of the two Farey parents of A''s Ford circle);
 - Q sits at the mirror square.
+
+### 2.22 Step 2, generic exclusion: reduced to a positional statement (F1)
+
+Scripts `gs2_check.py` (log `gs2_check_300.log`, all generic tiles) and `jc_gx.py` (log `jc_gx_300.log`, the JC
+towers).
+
+**Setting.** x is a boundary vertex of a generic tile Y where Y owns two squares and x is a two-tile point of Y's
+world (one translate Y + v_j owns the other two; this is (W2) for the JC towers). Let C_i be the parent circle of
+direction j, so that Y's boundary at x is covered by Y's C_i boundary string (Lemma 9.7).
+
+**Lemma (one-piece ⇒ no split) [proved].** If a single piece Z ≠ Y of Y's hierarchy owns both of Y's squares at x,
+then x is not a seam end of Y.
+
+*Proof.* Z's level-1 ancestor in Y's hierarchy is a subtile of Y owning both squares. []
+
+**Dichotomy over all generic tiles** [cert c <= 300, `gs2_check.py`]:
+
+| | one C_i piece owns both | two different C_i pieces |
+|---|---|---|
+| no split | 5944 (all c_i > 1) | 1848 (c_i = 1: 1624; c_i > 1: 224) |
+| split (seam end) | **0** | 576 (c_i = 1: 360; c_i > 1: 216) |
+
+So every seam end of a generic tile at a two-tile point lies **between two consecutive C_i string tiles** (or between
+two unit pieces in a unit direction). The converse fails: 1848 such points do not split.
+
+**At the JC towers** [cert, `jc_gx.py 300`]: at every generic piece Y on A's tower above the split (1120 instances),
+the direction circle has c_i > 1, exactly one C_i piece Z of Y's hierarchy touches A's squares, Z owns **both**, and
+Z lies on A's tower below Y.
+
+So **generic exclusion ⟸ (F1)**:
+
+> (F1) At a JC point x, for every generic piece Y on A's tower that still owns both of A's squares, x is a two-tile
+> point of Y's world in a direction i with c_i > 1, and x lies inside a single C_i boundary-string tile of Y: one
+> C_i piece owns both squares.
+
+(F1) also drives the descent. The C_i piece Z is the next generic-or-FD piece on the tower whose circle is a parent of
+Y's, and the question repeats at Z until the circle is Ford or Diamond. In STRINGS terms: x is never at a joint
+between consecutive tiles of the C_i string, and never on a unit-direction arc.
+
+**What (F1) needs [open].** A reason why x is interior to a string tile. Candidate: in the STRINGS closed form
+P_k = R^- + (k, ⌈qk/p⌉), the boundary vertices of ∂Y at joints between P_k and P_{k+1} form an explicit set. One would
+show that x, as the image of a junction of the generic top piece X under the placements along A's tower, never lands
+on that set. The top step (Y = A, x a k = 3 junction of X) is the base case. L27's corner analysis is the B-side
+analogue (CT1: exactly one interior string tile contains s0).
