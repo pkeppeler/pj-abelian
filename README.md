@@ -82,11 +82,11 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L31 | Exact c(W) in polylog(W) from the self-similar corner: a recursion for the defect-line crossings that fix c(W) | started |
 | L18 | Does each sub-patch's integer data follow from the two cusps it touches? | running |
 | L14 | Seeded solver at larger sizes; 28800 × 43200 running (predicted cap 19625) | running |
-| L16 | Exact c(W) scan over a contiguous range of widths; reduction of the window theorem to one axis point | running |
+| L16 | Exact c(W) for every W from 1 to 2963 (certified table `lines/L16/cW.tsv`); reduction of the window theorem to one axis point | closing |
 | L21, L24-L27 | Repair of the Annals Laplacian lemma (10.3): three combinatorial statements left | running |
 | L23 | Line-by-line check of the Annals paper; now re-proving its tiling lemma 7.3 (T6), the last cited input of the odometer existence proof | running |
 | L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated | running |
-| R14 | Referee for the repaired lemmas 8.1 and 9.6 | running |
+| R14 | Referee: passed the repaired lemmas 8.1 and 9.6 (existence of the tile odometers holds for every circle, given cited inputs); now refereeing the diamond-corner clause of the 10.3 repair | running |
 | Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
 
 ---
@@ -118,8 +118,8 @@ published proofs that do not work as written. Each was confirmed by an independe
 | Prop. 4.3 Claim / Lemma 10.5 (maximality of every circle) | counterexample at denominator 3 | proved for Ford circles, diamond circles and all others (given cited lemmas); certified to curvature 600 by two independent programs; refereed |
 | Lemma 10.3 (Laplacian rule inside a tile) and Lemma 10.2 | proof breaks in three of four cases; 10.2 false as stated | induction over circles plus chain statements; audited twice, no analytic step open; **three combinatorial statements open**, each verified to curvature 300-1500 |
 | Lemma 8.1 (string concatenation) | Pick-type area step false; lemma false at unit circles | new proof for every circle, diagonal-step fix at unit circles; refereed |
-| Lemma 9.6 (tiling at Ford and diamond circles) | published proof covers general circles only | proved for every circle given cited Lemma 7.3; with a referee |
-| Lemma 7.3 (tiling, "T6") | proof correct up to fixable gaps | being re-proved so that it is no longer cited |
+| Lemma 9.6 (tiling at Ford and diamond circles) | published proof covers general circles only | proved for every circle given cited Lemma 7.3; refereed (PASS) |
+| Lemma 7.3 (tiling, "T6") | proof correct up to fixable gaps; stated only for c1 ≥ c2 > 1, so Ford circles with a unit parent are covered by computer check only | being re-proved, unit-parent case first, so that it is no longer cited |
 
 The upper half of the result, ratio ≤ 1.3627941, needs one direction of the Laplacian rule; the lower half
 needs maximality and the other direction. Le Borgne and Rossin's bound, ratio ≤ √2, is machine-checked.
@@ -326,8 +326,8 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 ## What is still open
 
-* **The three combinatorial statements** in the repair of the Annals Laplacian lemma, the re-proof of Annals
-  Lemma 7.3, and the referee report on the repaired Lemma 9.6.
+* **The three combinatorial statements** in the repair of the Annals Laplacian lemma (one of them now reduced
+  to an explicit statement about Ford tiles), and the re-proof of Annals Lemma 7.3.
 * **Moving the rest into Lean.** The seam-side certificates need a verified polynomial checker inside Lean
   (line L8). The topological assembly needs a Jordan curve theorem.
 * **Exact finite-size structure** (lines L28-L31, L14, L16, L18): c(W) for every W, a window theorem, the exact
