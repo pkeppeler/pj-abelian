@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:59Z (L24 3ba1445, L27 829086f): wall touching and the free integer per level are one question
+
+- **L24, LAP 13.9 (wallchain.py, 4800).** Lemma 13.5 [proved, sympy]: for two wall records with U_XX = 2, D = E_i - E_j = B X (Y - Y_c) + d(Y), Y_c = -(βx_i - βx_j)/B. So a zero saddle holds iff the two wall parabolas meet at the cross row Y_c. Level-indexed implication [proved]: (T_k) wall touch + (Z_k) zero saddle + (M_k) "Y_c is a meeting point of two parabolas with minimum -1/8" ⟹ (T_{k+1}); conversely (T_k)+(T_{k+1})+(Z_k) ⟹ (M_k). The base (T_0) is R1. Data: 224 zero-saddle wall pairs, all touching; 42/42 equal-leading-coefficient pairs satisfy the midpoint form; the zero-saddle graph on the 91 records is one component of 89 plus 2 isolated ladder records.
+- **Consequence (L24's claim, relayed to L31 for an exact check).** (M_k) does not follow from contacts. Y_c is the contact-abscissa difference of consecutive levels, which L24 identifies with L31's free per-level integer a_k. If that identification holds, "wall touching" and "what fixes c(W) level by level" are the same open statement, (M_k). That is the sharpest form of the c(W) wall so far. Next for L24: joint least action on a pair or chain of levels. Next for L31: verify Y_c = a_k exactly at 600 and 1000, then test (M_k) as a bottom-up self-pin.
+- **L27, W2 10.5 (dug_local.py, 600).** The local 6×6 picture around DUg split tips is n-stable: 72/80 groups have one pattern for all n, and the other 8 (next to the c = 4 Ford block) differ only between n = 2 and n ≥ 3. That supports an induction with finite base. DUg stays [cert 600]; the depth-2 encoding is under way.
+- Clean reruns: L21 ford_base 600 IDENTICAL. L24 wallchain and wallpin, and L27 dug_local and dug_explore, are running.
+
 ## 2026-12-13 20:58Z (R16 0d0f14b, 06ef162; L23 b261450)
 
 - **R16: the Claim 7.9 reduction (L23 REPORT 11.12) is a PASS, line by line, with no new circularity.** Inputs are IH (C1, C4, Q1), Q4- = S4+, the Def 7.1 offsets and the local statement (R). So R14's circular chain is broken, and M33 and T6 inherit "modulo (R)". Small FIXes: list Q4- = S4+ among step 1's inputs; status "modulo (R) at every level". (R) itself stays open from R16's side: cert 732/732, and L23's six-order proof is now with R16.
