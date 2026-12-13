@@ -39,7 +39,8 @@ and Diamond tiles (certified to curvature 1500). A referee session found a circu
 paper's Claim 7.9 used clause T1 at the same level, which only comes out of Lemma 6.1, whose hypotheses use
 Claim 7.9. The fix proves 7.9 from the induction hypothesis alone, through one local statement about two tiles
 sharing an edge next to a third. That statement is now proved symbolically in all six orders in which the parent
-circles can touch (and certified on all 732 relevant circles to curvature 600). The fix is with a referee. The write-up gaps in clauses T1 and T2 are
+circles can touch (and certified on all 732 relevant circles to curvature 600). A referee has passed the reduction of 7.9
+to that statement, finding no new circular step; its proof in the six orders is now with the referee. The write-up gaps in clauses T1 and T2 are
 now closed. About half the circles have their parents in the other curvature order. The paper reduces these to the first
 order by a reflection. A referee session has shown that this works: the reflection carries each tile's whole
 decomposition onto the reflected circle's, relabelling the pieces, though the paper leaves the transformation
@@ -126,9 +127,9 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
 | L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (W2) at generic levels (L27), (PA_1) and the unit-circle step (two independent proofs, L23 and L27), the Ford continuation (L24 Lemma 10.5), and (N1) from the induction (P). The open part is one clause (T7) of the induction, consolidated by L21 into four certified statements: (R1), (R2) with its Ford end case (EF-4), the Diamond entry step, and the base cases. (P) certified to curvature 1500 | running |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what; its issues log drove the corrections on this page | running |
-| L23 | Line-by-line check of the Annals paper. Re-proof of its tiling lemma 7.3 written (Lemma 6.1 in edge form, T1/T2 gaps closed, T6), modulo the Ford/Diamond base cases (certified to 1500). Exact successor matcher for (R2) done (2496/2496 to 600). The circular step at Claim 7.9 found by the referee is fixed: 7.9 now follows from the induction hypothesis through one local statement, proved in all six tangency orders; with the referee | running |
+| L23 | Line-by-line check of the Annals paper. Re-proof of its tiling lemma 7.3 written (Lemma 6.1 in edge form, T1/T2 gaps closed, T6), modulo the Ford/Diamond base cases (certified to 1500). Exact successor matcher for (R2) done (2496/2496 to 600). The circular step at Claim 7.9 found by the referee is fixed: 7.9 now follows from the induction hypothesis through one local statement (reduction refereed), proved in all six tangency orders (proof with the referee) | running |
 | L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated | running |
-| R14, R16, R17 | Referees. R14 passed our re-proofs of lemmas 8.1 and 9.6, the diamond-corner clause of the 10.3 re-proof, and most of the 7.3 package, finding one circular step at Claim 7.9. R16 passed the T1/T2 closures with small fixes and showed the paper's reflection argument for the other parent order is valid; it now referees the 7.9 fix. R17 referees L23's unit-circle induction (REPORT 10.15) | running |
+| R14, R16, R17 | Referees. R14 passed our re-proofs of lemmas 8.1 and 9.6, the diamond-corner clause of the 10.3 re-proof, and most of the 7.3 package, finding one circular step at Claim 7.9. R16 passed the T1/T2 closures with small fixes, showed the paper's reflection argument for the other parent order is valid, and passed the reduction of 7.9 to one local statement; it now referees that statement's proof. R17 referees L23's unit-circle induction (REPORT 10.15) | running |
 | Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
 
 ---
@@ -398,8 +399,8 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 * **Four certified statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level, (R2) with
   its Ford end case, the Diamond entry step (two of five families proved), the base cases (the Ford case reduced
-  to one direction statement). In the re-proof of Annals Lemma 7.3: refereeing of the fix for the circular step
-  at Claim 7.9, and the paper's own base cases at Ford and Diamond tiles (certified to curvature 1500).
+  to one direction statement). In the re-proof of Annals Lemma 7.3: refereeing of the proof of the local statement
+  that the Claim 7.9 fix rests on, and the paper's own base cases at Ford and Diamond tiles (certified to curvature 1500).
 * **Moving the rest into Lean.** The seam-side certificates need a verified polynomial checker inside Lean
   (line L8). The topological assembly needs a Jordan curve theorem.
 * **Exact finite-size structure** (lines L28-L31, L14, L16, L18): c(W) for every W, a window theorem, the exact

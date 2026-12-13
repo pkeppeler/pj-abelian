@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:58Z (R16 0d0f14b, 06ef162; L23 b261450)
+
+- **R16: the Claim 7.9 reduction (L23 REPORT 11.12) is a PASS, line by line, with no new circularity.** Inputs are IH (C1, C4, Q1), Q4- = S4+, the Def 7.1 offsets and the local statement (R). So R14's circular chain is broken, and M33 and T6 inherit "modulo (R)". Small FIXes: list Q4- = S4+ among step 1's inputs; status "modulo (R) at every level". (R) itself stays open from R16's side: cert 732/732, and L23's six-order proof is now with R16.
+- **R16: 6.1-EDGE (2) PASS WITH FIX.** When both consecutive components are single vertices, T2 ∩ T3 can be the whole other arc and be connected. Patch: {T1,T3} is then a 2-cut of G, contradicting 3-connectivity. P3 lift checks PASS (mutants caught).
+- **R16: L21 JC 2.38 items 1-5 PASS.** Only phi survives the R-index mutants. One wording FIX, so the first bullet does not read as circular. "Exactly one relation flips" is a complete account of the mirror case.
+- **L23 b261450:** retracts REPORT 11.7's "54/54, no reflection maps the decompositions" (an uncommitted inline script) and the "conjugation is not the right reduction" sentence. Final position: the Annals normalisation is valid, with (G1)-(G3) unstated in the paper. T1 F1/F2 and T2 wording fixes applied. USES.md flags downstream consumers that must transport labels at mirror circles. Assessment 11.13: the Ford and Diamond base cases are provable as finite symbolic tables; LAYOUT (sec. 4's Ford odometer tile is the block layout) remains as a cited + cert item.
+- **Reruns (clean copy, IDENTICAL):** r17_m35_mutants 300 (all mutants caught). The earlier batch (r17_conj, r17_conj_sym, r17_t6lit, annals_79) is also IDENTICAL.
+- README: the 7.9 paragraph now says the reduction is refereed and the proof of (R) is with the referee.
+
 ## 2026-12-13 20:57Z (L24 e871a1e, L27 359b055; reruns)
 
 - **L24, LAP 13.8 (wallpin.py, 4800).** The question "is wall touching equivalent to k_v-minimality?" is empty: k_v = 0 holds automatically, because records are normalised to F = U* on owned cells. Informative replacement: lower one record by 1 on its own domain. Result: inadmissible for 91/91 wall records even after discounting the wall (90/91 fail off the wall column). So each wall record's constant is pinned by its contacts with neighbouring pieces, not by the wall. Wall touching is an independent fact [cert 91/91], with proof open. Next: a level-indexed implication from the ladder chain's zero-saddle contacts plus where the chain meets the wall, composable with L31's bottom-up self-pin test.
