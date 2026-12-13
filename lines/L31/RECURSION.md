@@ -72,7 +72,7 @@ piece).
   - P1 in the table is the largest tangent cell. For (C), use the tangent cell that touches P0 (contact_rules.py
     does this).
 * Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `classify_failures.py` (3 min), `web_hessians.py` (3 min).
-* Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`.
+* Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`, `units.py` (needs `pip install cypari2`).
 * Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
   (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
 
@@ -304,6 +304,18 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
   does not exclude recursions that iterate W -> round(lambda W) with carries, Ostrowski-type numerations, or
   transducers with counters.
 * Also relevant to L28's K7: Z[tau] is not a lattice, because tau is not integral.
+* Arithmetic of Q(tau) [cert: `units.py`, PARI with bnfcertify, so unconditional]:
+  - Q(tau) = Q(sigma), sigma = 2 tau. Discriminant -431, class number 1.
+  - Fundamental unit eps = 21 sigma^2 + 51 sigma + 49 = 470.917..., minimal polynomial x^3 - 471x^2 + 39x - 1,
+    conjugates of modulus 0.0461. So the only Pisot units > 1 of the field are eps^n, n >= 1. Any unit (substitution)
+    inflation in this field has ratio >= 470.9.
+  - Prime ideals: 2 = p_a p_b p_c (three primes of degree 1), and 7 = q_7 q_7' (degrees 1 and 2). Factorisations:
+    tau = p_c / p_b; lambda = p_c^2 / q_7; mu = p_b^2 / q_7; tau^2 + tau + 1 = q_7 / p_b^2; h = p_47 / (2 p_13).
+  - [proved, determinant trick] If lambda M is contained in M for a nonzero finitely generated Z-module M in Q(tau),
+    then lambda is an algebraic integer. lambda has a pole at q_7 and 1/lambda a pole at p_c, so no lattice of Q(tau)
+    is invariant under lambda or 1/lambda.
+  - So an exact discrete lambda-renormalisation must carry rounding data: the denominators at q_7 and the 2-adic part.
+    That matches what the ladder shows: one rounding digit per level (sec. 2.4).
 
 ## 4. Next steps
 1. Finish the table to 2964 and rerun everything on it.
