@@ -1,0 +1,7 @@
+   ('first Diamond: parent kind', 'g', 'label', (1, '+'), 'x is tip', ('2-square vertices of Y_D: 4 (split 2)', 'x among them', True), 'split', False, 'two-tile', True) 28
+   ('first Diamond: parent kind', 'g', 'label', (1, '-'), 'x is tip', ('2-square vertices of Y_D: 4 (split 2)', 'x among them', True), 'split', False, 'two-tile', True) 28
+   ('first Diamond: parent kind', 'g', 'label', (2, '+'), 'x is tip', ('2-square vertices of Y_D: 4 (split 2)', 'x among them', True), 'split', False, 'two-tile', True) 36
+   ('first Diamond: parent kind', 'g', 'label', (2, '-'), 'x is tip', ('2-square vertices of Y_D: 4 (split 2)', 'x among them', True), 'split', False, 'two-tile', True) 36
+   ('first Diamond: parent kind', 'g', 'label', (3, '+'), 'x is tip', ('2-square vertices of Y_D: 4 (split 2)', 'x among them', True), 'split', False, 'two-tile', True) 36
+   ('first Diamond: parent kind', 'g', 'label', (3, '-'), 'x is tip', ('2-square vertices of Y_D: 4 (split 2)', 'x among them', True), 'split', False, 'two-tile', True) 36
+   no Diamond on tower 952
