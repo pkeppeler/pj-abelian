@@ -1113,17 +1113,26 @@ of Def. 9.1):
     - e = 1 + i: one common vertex, so compatibility is trivial.
   - Slopes telescope along a G1 string by linearity of A_C. That is exactly what Lemma 9.8's slope sum uses at
     c_i = 1.
-- **R14-7: P is an induced path [proved].**
-  - Suppose a grid edge uv joined two non-consecutive vertices of P = foot(T0) ∩ foot(T0^i). Then uv together with
-    the arc of P from u to v is a simple closed curve. Since uv is not an edge of P, it encloses at least one square.
-  - Every enclosed square lies in T0 or T0^i: the curve consists of seam edges plus uv, whose endpoints are on both
-    tiles.
-  - But the squares adjacent to the P-arc on one side are in T0, and on the other side in T0^i. Two disks with
-    disjoint interiors cannot both lie on the inside of the curve, and a disk with the P-arc on its boundary cannot
-    lie entirely inside it without containing the other side.
-  - So the enclosed squares are in neither tile, a contradiction. [cert: SP, 1,432/1,432; R14 S1 for c_i > 1,
-    9,742/9,742.]
-  - Hence step 5 of 10.9 holds: a walk inside V(P) between P's endpoints covers V(P).
+- **R14-7: 10.9 step 5 without assuming P induced [proved]; R14's one-line proof is wrong.**
+  - Step 5 as written needs every grid walk inside V(P) between P's endpoints to cover V(P), i.e. P induced.
+  - R14's proposed proof ("a chord plus the P-arc encloses squares belonging to neither disk") fails. Take T0 with a
+    width-1 column of squares (0,0), (0,-1), ..., and let T0^i wrap the column's tip on three sides with the squares
+    (-1,1), (0,1), (1,1), (-1,0), (1,0), (-1,-1), (1,-1), .... Both are disks with disjoint interiors.
+  - The seam ... (0,-1), (0,0), (0,1), (1,1), (1,0), (1,-1) ... is a simple path. But the grid edge (0,0)-(1,0)
+    joins two non-consecutive seam vertices, and the enclosed square (0,0) lies in T0, not in neither tile.
+  - Annals' convention (l.1083) takes footprint intersections as INDUCED subgraphs. Under that reading "touch"
+    requires the induced seam to be a simple path, so this configuration is not a touching pair, and Thm 7.4 gives
+    "induced" by definition. The convention is easy to miss, so the step is better made independent of it.
+  - **Fix (convention-free).** Each step of the face walk joins rho(F^j) and rho(F^{j+1}) along foot(U) ∩ foot(U')
+    for a crossed pair U ∈ int(R) ⊆ T0, U' ∈ int(S) ⊆ T0^i.
+    - c_i = 1, edge-sharing pair: one grid edge with U on one side and U' on the other.
+    - c_i = 1, diagonal pair: rho(F^j) = rho(F^{j+1}), no step.
+    - c_i > 1: the touching path ∂U ∩ ∂U', each of whose edges has a U-square on one side and a U'-square on the
+      other.
+  - So every edge the walk uses separates a T0 square from a T0^i square, i.e. it is an edge of the seam P. A walk along
+    the edges of the simple path P from one endpoint to the other traverses all of P. No chord is ever used, so
+    inducedness is not needed.
+  - [cert anyway: P is induced in all 1,432 c_i = 1 instances (SP) and in R14's 9,742 c_i > 1 seams.]
 - **10.9 for c_i > 1 (repairs Annals l.1999 for every c_i).** Two substitutions, as R14 proposed:
   - Step 3: rho(F^j) and rho(F^{j+1}) both lie on foot(U) ∩ foot(U'), the touching path of the crossed pair. This is
     a simple path inside W (Thm 7.4), so consecutive rho's are joined inside W. This is Annals' l.stringpair argument.
