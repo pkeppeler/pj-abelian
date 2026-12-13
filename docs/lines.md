@@ -40,7 +40,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
 | L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | JC [N20] [proved] given its table (R26 PASS); JC 2.55 (eedf0cd): 8.7 (i)-(iv) cited, unrefereed list empty, f1_ef4 partner gate; ownership at junctions [cert]; standing by |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | 11.27 FIX 8 closed by R27 sec. 11 (203e47a); NIT 5 applied (079ec82); now: NIT 6 (enforce key injectivity, --mutweakkey) |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | 11.27 NIT 6 applied (e7621e4: keys = splits, no repeat, geometry match, decoder left inverse, --mutweakkey FAILS); awaiting R27 sec. 12 |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | no open items; LAP 8.5 FD-ID heading and status sweep done (3fc9484); standing by |
@@ -62,13 +62,13 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | DONE (ae43e57): JC 2.54 F1-F9 closed, Cor. 2.54.1 PASS, 10 reruns identical, all mutants FAIL. Retired |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | DONE: Lemma 10.4 PASS; Thm 10.3 superseded; post-Diamond tile part PASS for all k >= 2 (fad36a2). Retired |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 final (c58c37a): (P-chain) PASS given cited inputs. Retired |
-| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | now: L29 identity-free 600 run + Lemma 8 / burncheck (0ee132b) |
+| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | identity-free 600 run PASS WITH FIX, prereg timing not verifiable; Lemma 8 PASS, repair termination proved in 13.3 (5af5f9b); now: optional check of L29 relabel |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | obstacle construction PASSES T and W at 3001/4800 (c6ec5bd); 57/2 Hessian built; 11 |P| = 2 phase ambiguities at 3001; now: cap deviation check, (V) gate, internal-tangent family, 7801 |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | 4800 identity-free run pre-registered (bb9fa1f), starts after the current 4800 solve; Lemma 8 under R23 |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | identity-free 600 = reproducibility (in-sample); now: R23 fixes (K = 400 listed, in-sample caveat, prereg timing relabel, cite 13.3 termination); 4800 identity-free prereg bb9fa1f queued |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law holds on touching records (58ee3cd); H_thin pre-registered on B_h, W >= 1000 |
 

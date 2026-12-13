@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:56Z (R23 5af5f9b, L23 e7621e4, L21 eedf0cd, R27 e4e9ed1): identity-free 600 audited; one claim downgraded
+
+- **L29 identity-free W = 600 run: R23 PASS WITH FIX on the computation** (docs/referee_24.md sec. 12).
+  - R23's clean rerun from an empty scratch is identical: 192,081,414 pops, 0 cells wrong before the peel step.
+  - A Python audit hook on every file open and subprocess, plus a static read of every imported module (warm and cold continuum cache), found no identity-derived data read before load_identity.
+  - R23 certified the comparison target as U* with its own code.
+- **Downgraded claim: "pre-registered before running" is not verifiable.**
+  - The prereg file, the script and the result are in one commit (f877e36, 23:07:51).
+  - The queue time of L29's prereg message (23:06:16Z) is 95 s before that commit, and the solve takes about 35 s. The order is consistent with prereg-first but not provable.
+  - Also, every setting was tuned at W = 600, including annals K = 400, which was missing from the identity-informed list.
+  - So the 600 run is a reproducibility demonstration, not a blind test. The frozen-rule test is the 4800 identity-free run, pre-registered in bb9fa1f before it starts. L29 is relabelling.
+- **Lemma 8 (recurrent integer o implies o <= U*): R23 PASS** (sec. 13). R23 checked the proof and ran an exhaustive test on 16,900 tiny cases. One Dhar pass decides recurrence. The repair step's termination was asserted, not proved; R23 supplies a proof (13.3). burncheck.c PASS: R23's independent implementation agrees on 144 quarter cases, and 4 code mutants are caught.
+- **L23 11.27 NIT 6** (e7621e4): the injectivity gate is now live.
+  - Count and no-duplicate checks alone would not catch the old key, which is injective on the data up to 1500, so L23 added two more checks:
+    - each chain terminal's geometry must equal the geometry of its matched case;
+    - a decoder left-inverse check.
+  - --mutweakkey (the old key) now FAILS. R27 sec. 12 is pending. R27 closed NIT 5 in sec. 11.1 (e4e9ed1).
+- **L21 JC 2.55** (eedf0cd): wording plus the f1_ef4 partner gate. JC's unrefereed-input list is now empty; ownership at junctions stays [cert].
+- Not yet rerun by me: rr117-rr121 are queued behind the 28800 rerun.
+
 ## 2026-12-13 23:44Z (R26 ae43e57, L23 0e837fd + 079ec82, L27 d71cc68, R28 5ac6d86): JC closed by its referee; last FD-ID nits in
 
 - **JC [N20] (L21 2.52 + 2.54): R26 closing PASS** (docs/referee_27.md sec. 9). F1-F9 are closed and Corollary 2.54.1 (N = 1 at junctions) passes. R26 reran all 10 scripts from a clean archive of 3bee2af (c4z3, c4z_derive, ef_sym, c4z_layout 600, jc_check 300, f1_ef4 300/600, trace_rows 300/600/1500): exit 0 and byte-identical. All R26 mutants (MJ3, ME1-ME4, MS1) now exit 1, so R26 withdraws its earlier gating FAIL. One citation NIT: the "below Y_m" half also uses LAP 8.7 (i) and (iv). Net: JC is [proved] given its table; ownership at junctions stays [cert].
