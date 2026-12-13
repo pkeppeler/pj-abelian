@@ -2891,12 +2891,34 @@ Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centr
   frame). C(S_i) is a Ford circle on the same line or a unit, and r_i (line direction) = its v_30 up to sign (FE:
   v_30 = g_C(-q i)), so r_i e_i ∈ Λ. **Not claimed yet:** this is a hand sketch with no committed check (rule:
   every statement needs a script and log). It will be machine-checked together with the slope part.
-- **Slope part (slope difference A_C(r_i e_i)): OPEN.** It needs the a-vectors in every FE class, i.e. an a-vector
-  analogue of 11.16's class law (9.6 proves Ford slopes only in sec. 4's frame, with Prop. 5.4's a-vectors). Plan:
-  extend CL to (v, a) pairs (the successor rule acts on a by the same formula), then the slope clause at (a)-(c)
-  is an affine identity in (p1, q1, p2, q2) per case, as in 9.6. L21's f1_ef4 certifies the whole clause to 600.
+- **Slope part (slope difference A_C(r_i e_i)): OPEN; see 11.22.** It needs a slope-carrying (R2), (S-inst), and then
+  an identity in Q's (v, a) vectors. L21's f1_ef4 certifies the whole clause to 600.
 - **Hand-off:** the Diamond-to-Ford passage of the trace (g* D* F words) is L27's (W2.md 10.11, `dgg_chain`); not
   duplicated.
+
+### 11.22 M59: the (EF-4) slope clause: what it needs (`annals_ef4_slope.py 600`, log `annals_ef4_slope_600.log`)
+**Fact [cert to 600].** G(q)'s configuration (Claim 7.7's figure, `annals_succ.config`) is slope-free, and its R tiles
+are not pieces of q's hierarchy. All 10,080 R tiles (generic and mirror q, --unit) are right-lattice translates
+T_i^± + w, w ∈ L = iΛ_q, of a same-circle T piece. None is a Λ_q-translate, and at level 1 only T_i^± + Λ_q could
+carry circle C_i. So a slope cannot be read off the level-q configuration for a face member. The (R2) matcher (11.7,
+11.18) and 11.21's tile part are slope-blind by design.
+
+**Consequence for 11.21.** The tile part is unaffected. Along a (P) trace the members are ACTUAL pieces: the base
+triple is three level-1 subtiles of T0, and (R2) matches each successor member to a source member ("=") or to its
+Def. 9.3 subtile ("sub"). At the terminal face the partner is the owner or the owner's Def. 9.3 subtile, so it is an
+actual piece. At the c4 = 0 centre it is a level-3 piece of T0 itself.
+
+**What the slope clause needs (not done).**
+- (S-inst) A slope-carrying (R2): along the trace, the actual members' slope differences are the Lemma 7.3 instance
+  offsets (T4: Y - X slope = i^s a_i0 with Y = X + i^s v_i0; the T4/T5 parent placements with (a_i0 ± a_0i)/2).
+  This is an induction along the trace, like L21's Lemma 0 steps (JC: "Q = P shifted by ±v_i, slope ±a_i").
+- (S-id) Given (S-inst), the clause at 11.21 (a)-(c) is an identity in Q's (v, a) vectors per combination:
+  slope(partner) - slope(S_i) = (instance slope offset of the owner) + (Def. 9.3 offset inside the owner) - (Def. 9.3
+  offset inside U) = A_{C(S_i)}(r_i e_i). Since a_i0 = A_C v_i0 (Lemma 5.2; [cert] L101 to 1500), this needs Q's
+  a-vectors in each FE class (an a-vector class law; the successor rule acts on a by na = (c21 + i c32, c32,
+  c13 - i c32)) and the parents' A_C.
+- L21's `f1_ef4` certifies the whole clause on actual pieces to 600 (JC 2.27). The proof needs (S-inst), which
+  belongs with whoever owns the trace's slope bookkeeping (L21 JC / L27). It is not in L23's (R2) matcher.
 
 ## 8. Impact on the project
 
@@ -2964,6 +2986,7 @@ Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centr
 | `annals_ef4_diam.py K`, `annals_ef4_diam_1500.log` | M58: (EF-4) tile part at the two c = 12 Diamond Q (finite; all instance combinations from the real tiles) | 1500: 1 min |
 | `annals_ef4_c4z.py K`, `annals_ef4_c4z_600.log` | M58: (EF-4) at the c4 = 0 centre: w' derived (sympy, 12 cases), ratio cells (21), one partner per split; VAL 108 real centres | 600: 3 min |
 | `annals_ef4_scope.py K`, `annals_ef4_scope_600.log` | M58: scope record: the M54-form partner identity fails at 528/840 generic-centre splits (not terminal; recorded negative); 0 failures at terminal faces | 600: 10 min |
+| `annals_ef4_slope.py K`, `annals_ef4_slope_600.log` | M59: recorded fact: all 10,080 R tiles of G(q) at 600 are L = iΛ translates of T pieces, none a Λ translate; G(q) cannot supply slopes | 600: 2 min |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
 | `annals_r2_sym.py`, `annals_r2_sym.log` | M48: (R2) input (a): every T4/T5 parent-tile placement = Def. 7.1 piece + integer L-combination (24 exact identities) | seconds |
