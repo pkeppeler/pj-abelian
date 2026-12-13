@@ -1,0 +1,20 @@
+('annals', 'no unit parent', '12 distinct rho', True) 54
+('annals', 'no unit parent', 'cells at rho', 3) 648
+('annals', 'no unit parent', 'face = FACES string', True) 648
+('annals', 'one unit parent', '12 distinct rho', True) 90
+('annals', 'one unit parent', 'cells at rho', 3) 1080
+('annals', 'one unit parent', 'face = FACES string', True) 1080
+('mirror', 'no unit parent', '12 distinct rho', True) 54
+('mirror', 'no unit parent', 'cells at rho', 3) 648
+('mirror', 'no unit parent', 'face = (A) offsets kept', False) 432
+('mirror', 'no unit parent', 'face = (A) offsets kept', True) 216
+('mirror', 'no unit parent', 'face = (B) offsets mapped by M', False) 432
+('mirror', 'no unit parent', 'face = (B) offsets mapped by M', True) 216
+('mirror', 'one unit parent', '12 distinct rho', True) 90
+('mirror', 'one unit parent', 'cells at rho', 3) 1080
+('mirror', 'one unit parent', 'face = (A) offsets kept', False) 720
+('mirror', 'one unit parent', 'face = (A) offsets kept', True) 360
+('mirror', 'one unit parent', 'face = (B) offsets mapped by M', False) 720
+('mirror', 'one unit parent', 'face = (B) offsets mapped by M', True) 360
+failures: 1152 [('mirror face', (28, (7, 36)), 'T1+@0 T1-@(0,1) T3+@(0,1)', (('T1+', (0, 0)), ('T1-', (1, 1)), ('T2+', (1, 1))), (('T1+', (0, 0)), ('T1-', (0, 1)), ('T2+', (0, 1)))), ('mirror face', (28, (7, 36)), 'T1+@0 T1-@(0,1) T3-@0', (('T1+', (0, 0)), ('T1-', (1, 1)), ('T2-', (0, 0))), (('T1+', (0, 0)), ('T1-', (0, 1)), ('T2-', (0, 0)))), ('mirror face', (28, (7, 36)), 'T1+@0 T1-@(1,1) T2+@(1,1)', (('T1+', (0, 0)), ('T1-', (0, 1)), ('T3+', (0, 1))), (('T1+', (0, 0)), ('T1-', (1, 0)), ('T3+', (1, 0)))), ('mirror face', (28, (7, 36)), 'T1+@0 T1-@(1,1) T2-@0', (('T1+', (0, 0)), ('T1-', (0, 1)), ('T3-', (0, 0))), (('T1+', (0, 0)), ('T1-', (1, 0)), ('T3-', (0, 0))))]
+# RESULT FAIL

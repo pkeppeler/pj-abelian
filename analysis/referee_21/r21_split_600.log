@@ -1,0 +1,28 @@
+('Q1', 'DIAM') 28
+('Q1', 'FORD') 40
+('Q1', 'GEN1') 352
+('Q2', 'DIAM') 96
+('Q2', 'FORD') 152
+('Q2', 'GEN1') 100
+('Q2', 'ROOT4') 72
+('genealogy C3|C1, C3|C2, C2|C1', True) 420
+('orientation', 'Annals') 210
+('orientation', 'mirror') 210
+('pair', 'DIAM', 'DIAM') 24
+('pair', 'DIAM', 'ROOT4') 4
+('pair', 'FORD', 'FORD') 36
+('pair', 'FORD', 'ROOT4') 4
+('pair', 'GEN1', 'DIAM') 72
+('pair', 'GEN1', 'FORD') 116
+('pair', 'GEN1', 'GEN1') 100
+('pair', 'GEN1', 'ROOT4') 64
+examples (Q, parent curvatures, Qx, Qx parent curvatures):
+  ('Q1', 'DIAM') ((33, (49, 36)), [12, 4, 1], (12, (17, 12)), [4, 1, 1])
+  ('Q1', 'FORD') ((28, (49, 20)), [9, 4, 1], (9, (17, 6)), [4, 1, 0])
+  ('Q1', 'GEN1') ((57, (97, 42)), [28, 4, 1], (28, (49, 20)), [9, 4, 1])
+  ('Q2', 'DIAM') ((73, (97, 76)), [24, 12, 1], (12, (17, 12)), [4, 1, 1])
+  ('Q2', 'FORD') ((52, (97, 28)), [16, 9, 1], (9, (17, 6)), [4, 1, 0])
+  ('Q2', 'GEN1') ((168, (287, 120)), [57, 28, 1], (28, (49, 20)), [9, 4, 1])
+  ('Q2', 'ROOT4') ((28, (49, 20)), [9, 4, 1], (4, (7, 4)), [1, 1, 0])
+# ROOT4 occurrences (not covered by 11.14 or 11.15): 72
+# RESULT PASS (split exhaustive given ROOT4 as a 4th case)

@@ -1,0 +1,12 @@
+R21 reruns from a clean copy: git archive 343c5c4 | tar -x into a scratch dir; each script run with python3 -I (L23 scripts via run_iso.py). sha256 of fresh output vs committed log.
+annals_unit_vac.log  fresh 2df6afad956c666c  committed 2df6afad956c666c  IDENTICAL  (# RESULT PASS)
+annals_mirror_sym.log  fresh 9039ab9d9907adf1  committed 9039ab9d9907adf1  IDENTICAL  (# RESULT PASS)
+annals_75sym.log  fresh 6b5596ac14e3c2c9  committed 6b5596ac14e3c2c9  IDENTICAL  (RESULT PASS)
+annals_77graph.log  fresh 3064f8fe97a5fe20  committed 3064f8fe97a5fe20  IDENTICAL  (RESULT PASS)
+annals_t12.log  fresh 5e33e7e271985f16  committed 5e33e7e271985f16  IDENTICAL  (# RESULT PASS)
+annals_r2_sym.log  fresh cdf05242765a4db8  committed cdf05242765a4db8  IDENTICAL  (# RESULT PASS)
+annals_76sym_mirror_unit_600.log  fresh 5d040d066c8d3ab6  committed 5d040d066c8d3ab6  IDENTICAL  (RESULT PASS)
+annals_rho_mirror_unit_600.log  fresh dd7ea4f518e236e9  committed dd7ea4f518e236e9  IDENTICAL  (# RESULT PASS)
+r17_conj_sym.log  fresh bc8200de2359b8ca  committed bc8200de2359b8ca  IDENTICAL  (# RESULT PASS)
+r17_conj_600.log  fresh e600d0e9074a5d35  committed e600d0e9074a5d35  IDENTICAL  (# RESULT PASS)
+r17_conj_600_mutant.log  fresh 7c20808257624796  committed 7c20808257624796  IDENTICAL  (# RESULT FAIL)
