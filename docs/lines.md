@@ -44,6 +44,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1 (1336bde); 3ae1984: W at seam ends given (M) with hypothesis; Lemma 10.3 [proved] from pair lemma F + combinatorial certs + Mass Lemma. d9dfc1b: seam-end lemma SE [cert 300] gives K3 and the stalled half of F; W/K2 needs SE + F for all touching pairs. NOW: joint hypothesis H(c) and its induction step |
+| L25 | (starting) | claude/line-L25-chains | NEW: chain existence, K2 and (M) in chain form (combinatorial half of the 10.3 repair) |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED (310b925): no FAIL; chain W + K2 + (LB) + Mass Lemma => Lap g_C = P_C proved; open inputs exactly K2, (LB), (M) chain form; fixes F1-F12 sent |
 
@@ -418,3 +419,20 @@ Audits the finished parts of the repair of Annals Lemma 10.3 (whose published pr
 Out of scope: K2 chain existence and the junction bound (open), (D)/MT0 (certified only) and (M) (L23).
 Deliverable: docs/referee_12.md with per-item verdicts, the final list of open and cited inputs, citations checked
 against the LaTeX, and an independent machine check with its own odometer to c >= 600.
+
+## L25: chain existence (K2 and (M) in chain form)  (branch `claude/line-L25-chains`, full-network environment)
+
+Why: referee 12 (docs/referee_12.md sec. 2.4) reduced the Lemma 10.3 repair to three open inputs. Two of them, K2 and
+(M) in chain form, are purely combinatorial statements about the Annals tile hierarchy (no odometer values). L24's
+pairsall (2d5d0ba) showed they do not follow from the analytic hypothesis H(c), so they need their own proof. They
+are the same kind of problem as L21's P1-P3 (tile topology, refereed by R9/R11).
+
+Targets, for every generic circle C0 (c0 > 1, not Ford/Diamond):
+- **K2:** for x in int T0 with k(x) = 2 and x != cent(T0), a chain of pieces of one smaller circle C' (left-lattice
+  adjacent, hence one global extension by LAP Lemma 0) covers N̄(x), with x on the boundary of a member.
+- **(M) in chain form:** for x on ∂T0 (a seam point of T0 and a neighbour T0', including seam ends via the diagonal
+  pair of LAP sec. 2), a chain of one smaller circle covers N̄(x), with x on a member's boundary. Its core is L23's
+  diagonal lemma (S2), lines/L23/REPORT.md sec. 3.3.
+Inputs: LAP.md secs. 1-2 and the "which chains occur" data under K2; thick.py / thickweb.py; L23 REPORT 3.3,
+annals_moreover.py; L21 P1-P3 and K1; Annals secs. 7-9 (double decomposition, Lemmas 9.6-9.8, boundary strings).
+Out of scope: H(c), SE, F (L24 and L21).
