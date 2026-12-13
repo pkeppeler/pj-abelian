@@ -22,3 +22,4 @@ W=1092 candidate (205, 0, 744): max(u - v) = 48, min 0
     largest component of the band removable set B: 39908 cells, rows 92..266, columns 267..826 (scaled rows 0.084..0.244, columns 0.245..0.756)
       patches of v_inf meeting it: 15 (of 140 in the strip); patches with >= 1% of its cells: 9; unsegmented cells 14228 in 44 components (largest 2911)
     H_thin record: h = 113, thin = False, one-patch = False
+W=1170 candidate (220, 0, 797): max(u - v) = 1, min 0
