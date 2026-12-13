@@ -613,15 +613,67 @@ c_i <= 1 directions (4,660 to 1500, "skip_ci<=1"). The c_i = 1 situation is chec
   Together with the piece structure of sec. 9.6 and the unit mixed differences, this makes g_k a Def. 9.3 tile
   odometer. It is proved by induction on k, from the base c = 4, which is the Ford tile with q = 2.
 
-### 9.5 Row 15 after M6
-Existence (Lemma 9.10 / 9.8 / 9.7 / 9.6 / 8.1) is now [proved] except:
-- (a) Lemma 8.1's concatenation step (sec. 9.4);
-- (b) the routine Lemma 4.5 consistency and the Lemma 4.6 boundary clause for the diamond base;
-- (c) that diamond sec. 4 odometers are Def. 9.3 tile odometers.
+### 9.8 Ford 10.3 base vs L13, diamond k-rule, Lemma 8.1 concatenation (M6d)
+**Cross-check of L13 against LAP sec. 6's FD base.** LAP's counting reduction needs, for each FD circle, "Lap g_C = P_C
+on Z^2". P_C is the predicted pattern: 1 on dT, 3 - k - 1[cent] at k >= 2, and recursion inside subtiles.
 
-(b) and (c) are [cert] to c <= 1500, and (a) is a planar lemma about the triangular lattice. Row 15 moves from CERT
-to "proved up to (a)-(c)".
+Ford: covered, no gap. L13 `C1a_ford_repair.md` proves the following for all q:
+- Lemma W (sec. 2.2): web(T) = int T minus the open piece interiors consists exactly of the four arms and two corners,
+  in both layouts q_1 > q_2 and q_1 < q_2, and web(T) = {(1,1)} for q = 2.
+- Lemma L (sec. 2.1): Lap = 1 on arms, 0 at corners, -2 at the q = 2 centre. The degenerate cases a = 1 and m = 3
+  are covered.
+- Lap = 1 on dT is Lemma 4.2's first clause, with a complete published proof.
 
+I checked that the 10.3 counts agree on these points, using the E_i as the Def. 9.3 subtiles (sec. 9.6) and not
+counting degenerate T_3 (whose footprint is on dT0):
+- arms have k = 2;
+- corners have k = 3: in the q_1 > q_2 layout, (b,a) lies on dE_1, dE_2, dE_3 and not on E_4, since b > a; in the
+  q_1 < q_2 layout, (a,a) lies on dE_1, dE_3, dE_4;
+- the q = 2 centre has k = 4;
+- for q >= 3 the centre lies in int E_1 (and int E_2), so it is not a web point.
+
+So L13's values are exactly 3 - k - 1[cent] at every k >= 2 point. Points on <= 1 boundary follow from the restriction.
+Other Ford orientations: sec. 9.1 symmetry [cert] (equivariance of Def. 9.3 under the rotation is the "obvious way").
+
+Diamond: Lemma 4.6's formula is not the k-rule, and the equality was not written.
+- [cert] `annals_diamond_krule.py 100`, log `annals_diamond_krule_100.log`: at every point of T_k' on >= 2 of the six
+  piece boundaries (only k = 2 and k = 4 occur), (-1)^(x1+x2) - [x1 = 0] = 3 - k - 1[cent], for k <= 100.
+- At points on <= 1 boundary the agreement is automatic: the pieces are translates of g_{k-1} plus affine terms, and
+  the formula is invariant under (0,2).
+- A symbolic proof would use the same signature method as sec. 9.7. Not done.
+
+**Lemma 8.1's concatenation step, stated precisely (S81).** Let Lambda = Z w1 + Z w2 and w3 = -w1 - w2. Let G be the
+graph on Lambda with edges +-w1, +-w2, +-w3 (the touching graph of a regular tiling, Thm 7.4 / Lemma 8.2), drawn with
+straight edges, so its faces are the lattice triangles of area det/2. Annals' string from A to B is a sequence
+A = P^0, ..., P^n = B of G-adjacent points such that every interior P^m lies in the closed left half-plane H of the
+ray AB and is G-adjacent to a point outside H.
+- (i) The string from A to B exists and is unique. This is asserted in Annals ("not hard to show").
+- (ii) **[S81]** If M is strictly left of AB, the triangle AMB has area det/2, and **A and B are not G-adjacent**, then
+  string(A,B) = string(A,M) followed by string(M,B).
+
+The non-adjacency hypothesis is necessary, and Annals omits it.
+- If A and B are adjacent, (A, B) is a string.
+- M is then the third vertex of the face AMB, and its neighbours lie on its own row or on the line AB, so none is
+  strictly right. Hence (A, M, B) is not a string, and (ii) fails.
+
+Our uses satisfy the hypothesis: R_i^+ - R_i^- = v_0i is never a C_i-lattice neighbour vector. [cert]
+`annals_s81.py 1500`: 9,742 (circle, parent) pairs with c_i > 1, 0 violations. For c_i = 1 the C_i tiling is Z^2 and
+the base case is Annals' four-unit-tile argument.
+
+I have not proved (i) or (ii). A proof should use the face-sequence description from the proof of Lemma 8.2: the
+interior string points are the vertices in H of the faces met by the open segment AB. (ii) then says that the
+unimodular triangle AMB, which contains no other lattice point by Pick, does not change the left fringe. This is a
+statement about one lattice, independent of the circles.
+
+### 9.5 Row 15 and row 16 after M6
+- **Existence (row 15):** [proved], except Lemma 8.1's concatenation step, now stated precisely as S81 (sec. 9.8). The
+  hypothesis S81 needs (non-adjacent endpoints) is [cert] to 1500.
+- **FD base (row 16):** [proved] for Ford: the sec. 4 to Def. 9.3 identification, Lemma 4.2 with L13's values, and
+  10.3 counts.
+- **FD base (row 16), Diamond:**
+  - [proved]: the identification, Lemma 4.6's boundary clause and Lemma 4.5 on all verified signatures (stability of
+    the signature list is [cert] to k = 60), and the interior formula (DIAMOND.md);
+  - [cert]: the diamond k-rule equality, to k = 100.
 
 ## 8. Impact on the project
 
@@ -660,6 +712,8 @@ to "proved up to (a)-(c)".
 | `annals_fordid_sym.py`, `annals_fordid_sym.log` | Ford sec. 4 odometer is a Def. 9.3 tile odometer: symbolic proof (needs sympy); Prop. 5.4 erratum | seconds |
 | `annals_diamond_sym.py K`, `annals_diamond_sym_60.log` | Lemma 4.5 consistency, Lemma 4.6 boundary clause per signature (sympy) | 60: seconds |
 | `annals_diamondid_sym.py`, log | diamond sec. 4 = Def. 9.3, symbolic | seconds |
+| `annals_diamond_krule.py K`, `annals_diamond_krule_100.log` | diamond: Lemma 4.6 formula = Lemma 10.3 k-rule | 100: seconds |
+| `annals_s81.py K`, `annals_s81_1500.log` | S81's hypothesis: string endpoints never adjacent | 1500: 10 s |
 | `annals_96sym.py tile4.tikz`, `annals_96sym.log` | Lemma 9.6's hand check, symbolic (all c) | seconds |
 | `annals_strings_sym.py`, `annals_strings_sym.log` | Lemma 8.1 offsets (sign typo), Lemma 9.7 decomposition for i = 1, 2, 3, symbolic | seconds |
 | `annals_t1x.py K`, `annals_t1x_1500.log` | T0 \ (T_1^+- \ Q) is a disc (overlapping-index T1, used by L21 R2_upper) | 1500: 1 min |
