@@ -1,0 +1,5 @@
+S4 mutant (G2 constant +1): families identity holds -> False (expected False)
+S4 mutant (G3 family (j+1,j) dropped): overlap-set mismatches k<=12 -> 12 (expected > 0)
+S4 mutant (Annals' printed range j = 1..k-1 for (-j,j), l.780): overlap-set mismatches k<=12 -> 12 (expected 12)
+N1    FAIL UNION: T_k squares = L1-ball = union of the six pieces, overlap only T3+/T3-, |T_k| = 2k(k+1): k = 2..12, 11 bad
+N1 mutant (unit (k-1,k) -> (k,k)): result -> False (expected False; the FAIL line above is this mutant)

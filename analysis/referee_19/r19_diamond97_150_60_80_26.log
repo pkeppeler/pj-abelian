@@ -1,0 +1,11 @@
+S1    PASS Prop 5.5 vs Lemma 5.1(d): True; third (b) True; parent (d) True; (e) True; v21 = -1 + I, v32 = -k*(1 + I) + 1, v13 = k*(1 + I) - I
+S2    PASS a_i.v_j symmetric True; composition constant 0; a_i = A_k v_i True
+S3    PASS pieces -> labels (bijective): T_{k-1}=T_3^-, T_{k-1}+(0,2)=T_3^+, u(k-1,k)=T_1^-, u(-k,k-1)=T_1^+, u(k-1,k-1)=T_2^+, u(-k,k)=T_2^-
+S4    PASS Lemma 4.5 for all k: overlap families (by hand) satisfy the rules identically in (j, k); the overlap sets equal the families for k = 1..80
+N1    PASS UNION: T_k squares = L1-ball = union of the six pieces, overlap only T3+/T3-, |T_k| = 2k(k+1): k = 2..150, 0 bad
+N2    PASS piece restrictions, unit mixed differences, measured centroid/slope = Def 9.3 targets (bijective): k = 2..60, 0 bad
+N3    PASS k = 1: units tile T_1, line feet [(0, 0), (0, 2)] in T_1; g_1 - g_{1,2}(. + (1,0)) = 0 x1 + -1 x2 + 0 (integer affine: True)
+N4    PASS own extension by Lemma 4.5's rules consistent; Lemma 4.6 (periodic, boundary = 1, interior formula): k = 1..80, 0 bad
+N5    PASS own forest: chain x = Prop 5.5 in clockwise order, k = 1..26 (0 bad, common sign {-1: 26}); chain y = rho-image: v' = eps i v, a' = eps i (a - (1+i) conj v) (0 bad, eps i {'(-0-1j)': 26})
+N6    PASS SHAPE: Def 7.1 prototile from real data = L1-ball of radius k about a vertex, both chains, k = 1..26: 0 bad
+RESULT PASS
