@@ -1,0 +1,130 @@
+# L27: the SG corner clause (A1)(a) by chains, a second route
+
+Task (orchestrator): an independent route to (A1)(a), the corner sign of SG at generic tiles.
+- Setting (L26 COMPARE.md sec. 3.3): T is the canonical tile of a generic circle C, g = g_C, and x is a convex
+  corner of T, meaning T owns exactly one square s0 of the four at x.
+- S is the subtile of T owning s0, with u_S = G_S - g.
+- y1, y2 are the two neighbours of x outside T. F0 gives u_S(y1) + u_S(y2) = 0. The claim is that both vanish.
+
+Labels: [proved], [cert] (script, range, log), [open]. Script: `corner_check.py K`, log `corner_check_300.log`. It
+reuses L24's builders through `boundary_check.py`.
+
+## 0. Result
+
+**Theorem (corner clause) [proved, from IH + (CC)].** Assume:
+- SG (corner clause) for every circle smaller than C, FD circles included (the orchestrator's induction hypothesis);
+- the combinatorial statement (CC) below for C.
+
+Then u_S(y1) = u_S(y2) = 0.
+
+The proof uses no odometer value of C and no Laplacian: neither Lap g at U + Λ, nor W, nor F0, nor MT0, nor
+Lemma 10.3 for C. Its inputs are:
+- Lemma 0 (LAP.md sec. 1), which rests on Lemma 10.1 for a parent circle of C;
+- Def. 9.3 placements;
+- SG for smaller circles.
+
+**(CC) corner chain [cert, all 5,552 corner configurations of all generic tiles with c <= 300; L26 counts 5,552].**
+At every convex corner x of T, with S and s0 as above, and for each i ∈ {1, 2}, there are:
+- a piece R_i of T with s0 ∈ R_i, where R_i is S or an iterated subtile of S;
+- a piece P_i of T's world (one of T's six Lemma 10.1 neighbour tiles, or an iterated subtile of one) with
+  y_i ∈ T(P_i);
+
+such that R_i and P_i are pieces of the same circle C' that are **left-lattice adjacent** (Lemma 0: centroids differ
+by ±v_{j0}(C'), slopes by the matching ±a_{j0}(C')), or, for c' = 1, satisfy a = A_{C'} v. Also
+T(R_i) ∩ T(P_i) ≠ ∅.
+
+## 1. Proof of the theorem
+
+Fix i and write R = R_i, P = P_i, y = y_i.
+1. **Lemma 0 gives G_R = G_P on Z^2.** R and P are left-lattice adjacent with intersecting footprints, so their global
+   extensions differ by a constant that vanishes on T(R) ∩ T(P) (LAP.md Lemma 0, from Lemma 10.1 for C'). C' is a
+   parent of C (sec. 2), so this is the induction hypothesis's Lemma 10.1, not C's.
+2. **u_R(y) = 0.** y ∈ T(P), and P carries the restriction of g (Lemma 9.4 [cited] for pieces of T, and Lemma 10.1
+   for the neighbour tiles of T's world). So g(y) = G_P(y) = G_R(y).
+3. **G_S(y) = G_R(y).** Let S = Q_0 ⊋ Q_1 ⊋ ... ⊋ Q_m = R be the tower of pieces owning s0.
+   - Each Q_{l+1} is a subtile of Q_l, and Q_l owns only s0 among the squares at x, since Q_l ⊆ T and T owns only
+     s0.
+   - So x is a convex corner of Q_l, y ∉ T(Q_l), and (Q_l, Q_{l+1}, x, y) is an SG corner configuration for Q_l's
+     circle, which is smaller than C.
+   - SG's corner clause for that circle, transported by Q_l's placement (an affine change that preserves the
+     configuration), gives G_{Q_{l+1}}(y) = G_{Q_l}(y).
+   - Chaining these: G_R(y) = G_S(y). If m = 0 (R = S), there is nothing to do.
+4. So u_S(y) = G_S(y) - g(y) = G_R(y) - G_P(y) = 0. ∎
+
+**Remark.** Step 3 needs SG at FD circles too. L26's `cmp_sg_300` certifies the FD corner clause, and FD-SG (L24
+sec. 8.5) proves only the split clause there. The theorem applies to FD tiles as well, given (CC) for FD circles,
+so the corner clause can be carried through the induction for all circles at once. I checked (CC) only for generic
+C here. [open: (CC) at FD tiles, a quick extension of the script.]
+
+## 2. Data: what the chains are [cert, `corner_check.py 300`]
+
+| statement | count |
+|---|---|
+| corner configurations (all have u_S = (0, 0)) | 5,552 |
+| x on an arc, the three outside squares in ONE neighbour tile | 4,400 |
+| x a triple point, the outside squares in TWO neighbour tiles | 1,152 (4 per generic tile) |
+| (CC) holds for both exits | 5,552 of 5,552 |
+| chain circle C' is a parent of C | 11,104 of 11,104 exits |
+| relation type: left-lattice neighbour (Lemma 0 proper) | 7,832 |
+| relation type: unit circle (a = A v) | 3,272 |
+| relation by a lattice vector that is not a neighbour vector | 0 |
+
+The script also re-checks G_R = G_P on a 7 × 7 box around x for every chain it uses.
+
+Levels below S needed for R (max over the two exits): 0: 2,624; 1: 1,544; 2: 760; 3: 360; 4: 168; 5: 72; 6: 24.
+
+Reading. R is always a C_i piece of T with C_i one of C's three parents (possibly a unit). R owns the corner square s0,
+so it lies on T's C_i boundary arc: it is a tile of T's Lemma 9.7 C_i boundary string, or an iterated subtile of S
+of circle C_i. P is a C_i tile of a neighbour tile, touching R at x, so it is the tile strictly to the right of R
+across the arc in the C_i touching graph. The theorem therefore says:
+
+> the corner sign holds because, at every convex corner, T's C_i boundary string and the neighbour's C_i tiles across
+> the arc form one Lemma 0 chain.
+
+The depth of R varies (up to 6 levels below S at c <= 300), because the string tile containing s0 can be a deep
+proper ancestor. That's the Lemma 9.7/L23 "interior string tiles are proper ancestors" phenomenon.
+
+## 3. What strings give, and what is open
+
+**What the strings supply.**
+- By STRINGS.md (U)/(F), the C_i boundary string of T is the left fringe of the segment R_i^- R_i^+ in the C_i
+  lattice.
+- Every interior string tile has a touching tile strictly right, and that tile lies in a neighbour tile.
+- At the arc ends, the string leaves R_i^- along the edge vector just counterclockwise of d and enters R_i^+ along
+  the one just clockwise of d (BOUNDARY.md sec. 1).
+
+So for each convex corner on the C_i arc, the candidate pair (R, P) is forced: R is the string tile owning s0 and P
+the touching tile across x. **Strings fix the lattice relation** v = cent(P) - cent(R) ∈ ±{v_{j0}(C_i)}: P and R
+touch, and touching tiles of one C_i tiling differ by a touching-graph edge vector.
+
+**What strings do not supply: the slope relation.** Lemma 0 also needs slope(P) - slope(R) = a(v), the Lemma 10.1
+slope of v. This says that T's C_i string tiles and the neighbour's C_i tiles are pieces of ONE coherent copy of the
+C_i tiling. That is a cross-boundary coherence statement. It is Annals Lemma 9.6 (l.induct-adjacency: pieces
+covering ∂T_0 and their neighbours are left- or subtile-lattice adjacent), restricted to the pairs at convex
+corners, plus the fact that they are LEFT-lattice adjacent there (never subtile-lattice).
+- L23: Lemma 9.6's hand check is not written out in Annals; its pairs are [cert] by `annals_96.py 1500`.
+
+**(CC) is therefore reduced to** "the corner pairs are left-lattice adjacent", a finite, symbolic computation on the
+Def. 7.1/9.3 offsets in the style of L23's `annals_strings_sym.py`. It is not done here. [open]
+
+At the 1,152 triple-point corners the string changes from one parent to another. There, the arc-end steps say which
+string tile owns s0 (R_i^+ or R_k^-, entered or left along the edge vector adjacent to d). The data say a chain
+still exists for both exits. [cert only]
+
+## 4. Non-circularity audit
+
+| input | status | used at C itself? |
+|---|---|---|
+| Lemma 0 | [proved] from Lemma 10.1 for C' | only for C' a parent of C |
+| Def. 9.3 placements, Lemma 9.4 | [cited] | combinatorial, plus restriction of g to pieces (existence) |
+| SG corner clause for smaller circles | induction hypothesis | no |
+| (CC) | [cert] c <= 300 | combinatorial only: placements, no odometer values |
+
+No use of Lap g at U + Λ, W, F0, MT0 or Lemma 10.3 for C. The argument does not even need the F0 sum identity: it
+gives each exit separately.
+
+## 5. Relation to the other routes
+- L24 LAP.md sec. 8.8 reduces (A2) to (A1) + FD-SG + (JC), a junction chain statement. (CC) is the corner analogue
+  of (JC). With this section, (A1)(a) also becomes "IH + a chain-existence statement", so the analytic core shrinks
+  to (A1)(b), the split equality G_S(z_in) = G_S'(z_in) at generic tiles.
+- L26 (primary on (A1)) works via comparison. This route is independent of it: no maximum principle, no MT0.

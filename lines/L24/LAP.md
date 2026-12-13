@@ -261,6 +261,14 @@ squares along the edge xy lie in T(p1) ∪ T(p2).
 xy has a square outside T(p1) ∪ T(p2). `k3pair.py 600 k2 3` (log `k3pair_600.log`). To c = 600: all 3,360 junctions and
 all 108 centres (c = 150: 352 and 24); depth 2 suffices at the junctions, the centres need depth 3.
 
+**Warning: this route is circular at U [L26 F0; checked here].** Lemma 1 for p1 at x is L26's flux identity F0:
+Σ_{y ∈ N(x) \ T(p1)} u_{p1}(y) = 1 - Lap g(x), with u_{p1} = G_{p1} - g = -D. Every F instance this corollary uses
+sits at the junction point x itself, so x ∈ U. At each junction and centre (c <= 300: 1,152 junctions, 52 centres,
+`k3pair_circ.py 300 k3 3`, log `k3pair_circ_300.log`) it uses exactly one uncovered-edge bound D01 at the single
+uncovered exit y*. In 740 of the junctions it also uses one covered-edge equality GA. Given GA, D01 at y* says
+u_{p1}(y*) <= 1, i.e. Lap g(x) >= 0: it IS (LB) at x. So F at U is not a weaker input; this corollary only
+restates (LB). The same holds for SE-i at the junction (L26). The open input is (LB) at U itself.
+
 **Corollary ((LB) at junctions and centres) [proved from F and (J)].** At such x, Lemma 1 for p1 gives Lap g(x) = 1 + Σ_{y ∈ N(x) \ T(p1)} D(y)
 (the y lie in T(p2), so g(y) = G_{p2}(y)), with Lap G_{p1}(x) = 1 by W (x ∈ ∂T(p1)). By F the covered-edge terms
 vanish and the one remaining term is >= -1. So Lap g(x) >= 0 = P(x). ∎
@@ -327,6 +335,8 @@ interior. Otherwise it equals 0.
 
 [cert, two independent implementations] L21 `lines/L21/se_check.py` (e2d6f66; no L23/L24 code; log
 `se_check_300_d3.log`): SE-i at every seam end, and SE-ii at all 102,272 seam ends where it applies, with c <= 300.
+`seamend.py 1500 3` (log `seamend_1500.log`): SE-i at all 2,087,064 seam ends, and the exact rule at all
+1,931,552 where A is not strictly inside P. No failure.
 `seamend.py 300 3` (pieces to depth 3, log `seamend_300.log`): 115,008 seam ends, every deviation in {0, 1};
 104,696 of them have A not strictly inside P, and the exact rule holds at all of these. The naive rule ("1 iff A is
 a subtile of P") fails only in cases (b) and (c): 7,112 + 2,232 overlaps, 632 + 144 centres.
@@ -386,7 +396,8 @@ Steps of H(c) → H(c'), c' the next curvature, and their status:
 - F's bound |D| <= 1 at uncovered edges: open (no inductive argument yet; [cert]).
 - SE-i, SE-ii for circle c': OPEN. This is the core. Both routes attack it: L24 by boundary strings / the diagonal
   lemma, L21 by descent.
-- SG for circle c': OPEN ([cert], c <= 300). It is not a consequence of chain existence or of F on smaller pairs:
+- SG for circle c': OPEN ([cert], c <= 300; generic tiles to c <= 1500: `sginherit_1500.log`, 350,248 one-owner
+  and 12,304 split configurations, all deviation 0). It is not a consequence of chain existence or of F on smaller pairs:
   at about half of the SG configurations neither S's own chain nor any L/R/S pair (S, B') across a covered edge reaches
   the outside neighbour (`sgchain.py 150`, log `sgchain_150.log`).
 Uses: H(all c) gives (LB) at junctions and at c4 = 0 centres (SE-i, case (a)/(c)), hence L21's K3 face. (LB) at
@@ -574,6 +585,182 @@ FD-SG is proved for all q and k, given FD-ID.
 at junctions. SE-i gives (LB) there directly: at a k = 3 point, A = the two-square subtile and B, C the one-square
 subtiles, so Lap g(x) = 1 - dev(A) >= 0 by Lemma 1 and W. Whether |D| <= 1 itself reduces to SG was not tested
 further.
+
+### 8.6 The Unit Lemma (UL)
+
+Setting: generic C0; pieces are T0, its six left-lattice neighbours and their full hierarchies (down to unit pieces),
+each with its global extension G (Def. 9.3 placement of the circle's Lemma 10.1 odometer). For a chain of pieces
+T = T^0 ⊃ T^1 ⊃ ... ⊃ T^m = U through x (each a subtile of the previous, U a unit piece), with y ∈ N(x), y ∉ T(T):
+
+    N_{T→U}(x, y) := #{ l < m : T^l is a Ford tile, and T^l's squares at x lie in exactly two of its subtiles,
+                                which have the same sign }
+
+(the same-sign Ford seam ends of FD-SG, sec. 8.5; y is then the outside neighbour there).
+
+**UL1 (tower).** For every piece T, x ∈ ∂T(T), y ∈ N(x) \ T(T), and every unit piece U in T's hierarchy with x ∈ T(U):
+G_T(y) - G_U(y) = N_{T→U}(x, y).
+
+**UL2 (units).** For every seam end (P, B, C, x, y, A) (sec. 8.1), every unit piece U in A's hierarchy owning one of A's
+squares at x, and every unit piece V owning a square of B or C along the edge xy:
+G_U(y) - G_V(y) + N_{A→U}(x, y) ∈ {0, 1}.
+(G_V(y) = g(y), since V is a piece containing y. Both G_U and G_V are integer quadratics with unit Hessians, equal at
+x, so G_U(y) - G_V(y) is the difference of their increments along the edge xy.)
+
+**UL2' (equivalent form) [proved equivalence].** Let e = y - x. U's square at x lies on the -e side (y ∉ T(U)),
+so x, x - e ∈ T(U), and G_U = g at both. G_U is a quadratic with Hessian A_U, so G_U(x + e) = 2g(x) - g(x - e) + (A_U)_ee,
+and therefore
+    dev(U) := G_U(y) - g(y) = (A_U)_ee - Δ_ee g(x),     Δ_ee g(x) := g(x+e) - 2 g(x) + g(x-e).
+Hence UL2 ⟺ Δ_ee g(x) ∈ (A_U)_ee + N_{A→U}(x, y) - {0, 1}. This is one directional second difference of g across the
+seam normal at x, not Lap g(x), and its three values g(x - e), g(x), g(x + e) are values of the explicit unit
+quadratics G_U (at x - e, x) and G_V (at x + e). With UL1, SE-i at a seam end reads:
+    Δ_ee g(x) - (A_U)_ee ∈ N_{A→U} - {0, 1}.
+
+**Non-circularity requirement.** A proof of UL must use only piece data: the unit Hessians A_U and the affine data
+(translations t, slopes α, constants b) produced by the Def. 9.3 / Lemma 5.1 recursion along the label paths. It must
+never use Lap g at points of U + Λ (the junctions and the c4 = 0 centre) for the circle being proved, nor any
+statement equivalent to (LB) there (sec. 6.2 warning). In particular it may not invoke F, SE or |D| <= 1 at U.
+
+**What UL implies [proved].**
+- SG on generic tiles, both clauses: for T generic and S a subtile owning T's squares at x (or one of two at a seam
+  end), take U below S. Then G_S(y) - G_T(y) = (G_U(y) + N_{S→U}) - (G_U(y) + N_{T→U}) = -[level T counts] = 0,
+  since only Ford levels count. At FD tiles the same identity gives FD-SG's values.
+- SE-i at every seam end, including x ∈ U + Λ: dev(A) = G_A(y) - g(y) = (G_U(y) + N_{A→U}) - G_V(y) ∈ {0, 1} by UL1
+  and UL2. Hence (LB) at the junctions and the c4 = 0 centre (sec. 6.2) without circularity, provided UL is proved
+  from piece data as required.
+- So UL1 + UL2 is the whole analytic core: with W, K2 (chains, L25) and the Mass Lemma, they give Lap g_C = P_C.
+
+**Relation to the other lines' statements.**
+- L21's SG-unit (lines/L21/SG.md sec. 3), G_U(y) - g_C(y) = -#(FD splits with ε = 1 on the branch), is UL1 with T
+  the canonical tile (G_T = g_C there): the same statement. UL1 for an arbitrary piece T is its affine transport.
+- L26's (a) corner sign and (b) G_S(z_in) <= G_S'(z_in) at split seam ends (COMPARE.md sec. 3.5) are consequences of SG
+  (L26 shows SG's corner and split clauses reduce to them), so UL1 implies them. The converse (L26's (a)+(b) ⇒ UL1)
+  was not checked here. L26's forms are sign statements at one vertex inside or just outside T; UL1 is an exact
+  identity along the whole branch.
+- UL2 is new: it is the unit-level comparison that SE needs beyond SG, i.e. the base term of sec. 8.5's correction.
+- **Converse, by telescoping (L26, COMPARE.md; checked here) [proved].** G_T(y) - G_U(y) = Σ_l (G_{T^l} - G_{T^{l+1}})(y).
+  Every level is an SG configuration for T^l: y ∉ T(T) ⊇ T(T^l), so x ∈ ∂T^l. T^l owns at most two squares at x (a
+  third would leave no exit y), so T^{l+1} is a one-owner or split subtile. Generic levels contribute 0 (SG); FD levels
+  contribute FD-SG's value. So **UL1 ⟺ SG at generic tiles** (given FD-SG), and by L26's F0 (proved from W),
+  SG ⟺ (a) the corner sign + (b) the split pair equality G_S(z_in) = G_S'(z_in). Caveat: at an overlap square (T_1^± at
+  some level), the split clause is read with the overlap convention; this is covered by the certificate, not by hand.
+- **Status at U + Λ.** L26's LS route gives the sign dev >= 0 non-circularly (it uses SG at ancestors and MT0, the R2
+  side, never Lap g at U). The upper bound dev <= 1 at U is what (LB) needs. The F0 route supplies it only by assuming
+  (LB). UL2' is the non-circular form: one directional second difference built from explicit unit quadratics.
+- **Analytic core, final form:** SG at generic tiles (equivalently L26's (a) + (b)) plus the upper half of UL2 at
+  U + Λ, proved from piece data only.
+
+**[cert]** `ulcheck.py 120 2`: UL1 in 36,752 cases (N = 0: 27,552; N = 1: 9,200), UL2 in 47,856 cases (value = dev(A)
+every time). No failure. `ulcheck.py 300 2` (log `ulcheck_300.log`): UL1 in 297,584 cases (N = 0: 214,784; N = 1: 82,800), UL2 in 379,000
+cases (value = dev(A) every time). No failure.
+
+**Route to a proof.** Write each unit piece's quadratic through its label path: G_U(z) = q_{A_U}(z - t_U) + α_U·z + b_U,
+where t_U, α_U and b_U are sums along the path of the Def. 9.3 offsets (± (v_kj - i v_kj)/2, ± (a_kj + i a_kj)/2 and the
+gluing constants). G_U(y) - G_V(y) at a point where both equal g(x) is a difference of edge increments: (A_U and A_V
+rows) · (x - t) terms + (α_U - α_V)·e. Telescoping from lca(U, V) cancels the common prefix. What remains is a
+function of the two branches below lca(U, V) and the position of x, and that function is what has to be controlled.
+Not done.
+
+### 8.7 (A2): the upper half of UL2 at U + Λ (milestone 1 of the assignment)
+
+Setting: x a junction (k = 3) of a generic T0, or the centre when c4 = 0. A is the subtile owning two squares at x
+(at the centre, one of the two), y the neighbour across the seam between the other two, e = y - x. U is a unit piece
+under A containing x and x - e; V is a unit piece containing x and y (under B or C). By UL1,
+dev(A) = dev(U) + N_{A→U}(x, y), with dev(U) = G_U(y) - G_V(y).
+
+**Explicit form of dev(U) [proved].** With G_W(z) = g_{z_W}(z - t_W) + α_W·z + b_W for a unit piece W (g_z the
+canonical unit odometer of the circle (1, 1+2z)), and G_U(x) = G_V(x):
+    dev(U) = h(z_U, c_U, e) - h(z_V, c_V, e) + (α_U - α_V)·e,
+where c_W = x - t_W ∈ {0, 1}^2 is x's corner in W's square, and h(z, c, e) = g_z(c + e) - g_z(c) is explicit. All terms
+are piece data: z_W, t_W and α_W are sums of Def. 9.3 offsets along W's label path. [cert] `junit.py 300`: the
+identity holds in all 4,816 (x, y, U, V) cases.
+
+**Data at the junctions (c <= 300, `junit.py 300`, log `junit_300.log`; c <= 1500: `junit_1500.log`, run in progress).**
+- Every junction and every c4 = 0 centre has **dev(U) = 0 and N_{A→U} = 1**: 4,608 junction cases, 208 centre cases,
+  no exception. So the +1 of dev(A) always comes from exactly one same-sign Ford seam end on A's tower, and the unit
+  term vanishes.
+- dev(U) is a function of the local unit data (z_U, z_V, c_U, c_V, e): 40 keys, no conflicts. So the slope difference
+  (α_U - α_V)·e ∈ {-2, -1, 0, 1} is locally determined too.
+- U and V are not always in one chain (same unit circle and identical global extension). Some choice of (U, V) is a
+  chain pair at 1,072 of 1,152 junction (x, y) and 28 of 52 centre (x, y). So dev(U) = 0 is not just Lemma 0.
+- Branch depth below lca(U, V) = T0 is unbounded in c: maximal depth of U or V, by count, is 2: 416, 3: 1,992, 4: 1,496,
+  5: 432, 6: 144, 7: 80, 8: 32, 9: 16 (junction cases to c = 300). So the branch types do not form a finite set.
+- The counted Ford level is not at a fixed place in the tower. Sometimes it is U's parent, sometimes higher.
+
+**N_{A→U}(x, y) <= 1 at every seam end [proved, given FD-ID for the Ford tile layout].**
+- Ford circles have only Ford or line parents (Annals sec. 4), so every piece below a Ford piece is Ford or a unit.
+  A's tower therefore meets at most one maximal run of Ford pieces, and only Ford levels count.
+- Inside that run, take a Ford tile T^l = [0, q]^2 (in its own sec. 4 coordinates) with x ∈ ∂T^l. By Lemma 4.1's
+  layout, T^l's squares at x lie in two subtiles only at the four seam ends (q1, 0), (0, q1), (q2, q), (q, q2).
+  Squares of E1 ∩ E2 and E3 ∩ E4 lie in the interior [1, q-1]^2, so no overlap square sits at x ∈ ∂T^l.
+- At such a seam end, x is a corner of both subtiles (e.g. (q1, 0) is the lower-right corner of E1 = [0, q1]^2 and
+  the lower-left corner of E3). At a corner of a square tile only one of its squares is at x, so no deeper level of
+  the run splits at x.
+- So at most one level of the whole tower is a Ford split at x, and N <= 1.
+
+**Consequence.** dev(A) = dev(U) + N <= dev(U) + 1. So **(A2) at U + Λ reduces to dev(U) <= 0 at the junctions and the
+c4 = 0 centre**: a statement about two unit pieces at x, i.e. about the slope difference (α_U - α_V)·e of two unit
+pieces from different level-1 subtiles. [cert]: it holds with equality at every case to c = 300.
+
+**What needs more than finite piece data.** dev(U) is piece data, but α_U - α_V is a telescoped sum of Def. 9.3 slope
+offsets along two branches from T0 whose depth is unbounded (above). The finite table (40 keys) says the sum always
+lands on a locally determined value; a proof must show why the long branches cancel. Two facts already in hand:
+- Going round the four unit pieces at x (U, U' under A; V, V' under B and C), adjacent ones agree on their common
+  edge. This gives dev(U) - dev(U') = (A_U - A_{U'})_ee, a pure Hessian difference. So it suffices to handle one of U, U'.
+- dev(U) = (A_U)_ee - Δ_ee g(x) (UL2'). So the statement is Δ_ee g(x) >= (A_U)_ee at junctions.
+Not proved.
+
+### 8.8 (A2) reduced to (A1) plus a combinatorial chain statement
+
+**(JC) junction chain [cert].** At every junction x of a generic tile and at the c4 = 0 centre, with A, y and e as in
+sec. 8.7: some piece P strictly below A on A's tower at x (x, x - e ∈ T(P), y ∉ T(P)) lies in one chain with a piece Q
+containing x and y, i.e. G_P = G_Q (same circle, identical global extension; e.g. via Lemma 0).
+`junit_tc.py 300` (log `junit_tc_300.log`): all 1,152 junction (x, y) and all 52 centre (x, y). c <= 600:
+`junit_tc_600.log` (run in progress). (JC) is purely about tiles and adjacency (no odometer values), like K2.
+
+**Theorem [proved, from (A1) = SG at generic tiles, FD-SG, (JC)].** At every junction and c4 = 0 centre,
+dev(A) ∈ {0, 1}; hence (LB) holds there.
+*Proof.*
+- dev(P) = G_P(y) - g(y) = G_Q(y) - g(y) = 0, since y ∈ T(Q).
+- Telescope from A down to P: each level T^l of the chain A ⊃ ... ⊃ P is an SG configuration at x for the tile T^l
+  (y ∉ T(A) ⊇ T(T^l), so x ∈ ∂T^l; T^l owns at most two squares at x). Each step contributes 0 at a generic level
+  (SG) and FD-SG's ε at an FD level.
+- So dev(A) = dev(P) + N_{A→P}(x, y) = N_{A→P}, and N_{A→P} <= 1 (sec. 8.7: one Ford run; a Ford split at x leaves x a
+  corner). So dev(A) ∈ {0, 1}.
+- Lemma 1 for A (x ∈ ∂T(A), one exit y) gives Lap g(x) = 1 - dev(A) >= 0, which is (LB) at x. ∎
+
+**Non-circularity.** The inputs are:
+- SG for the tiles T^l on A's tower: these are smaller circles than C0, statements at x ∈ ∂T^l about their own odometers;
+- FD-SG [proved from sec. 4 formulas];
+- N <= 1 [proved, tile geometry];
+- (JC) [combinatorial].
+None uses Lap g_{C0} at U + Λ, nor F, SE or |D| <= 1 at x. The unit-level comparison UL2 and the slope differences of
+sec. 8.7 are not needed at all on this route. (Data: N_{A→P} = 1 at every case, so dev(A) = 1 and Lap g(x) = 0, as
+Lemma 10.3 says.)
+
+**Status.** (A2) ⟸ (A1) + FD-SG + (JC). The analytic core is (A1) alone; (JC) joins K2 and (M) as a chain-existence
+statement (assigned to L21).
+
+**Induction scheme (for R13; well-foundedness in one place).** Induction on the curvature c, over all circles of B.
+At stage C (generic, c > 1) the following are assumed for every circle C' with c' < c: Lap g_{C'} = P_{C'} on Z^2
+(Lemma 10.3 and the k <= 1 rule), W(C'), and SG(C') (both clauses, generic C') or FD-SG(C') (FD C'). The following
+are used for C itself, and are NOT consequences of the induction:
+- (M)(C) and K2(C): chain existence [cert; L25];
+- (JC)(C): junction chain existence [cert; L21];
+- the Mass Lemma [proved, L21] and the sec. 9 restriction [cited];
+- the FD base (Lemmas 4.1, 4.2, 4.5, 4.6, FD-ID) [cited/proved] for FD circles.
+Proved at stage C:
+1. W(C) from (M)(C) and W(C') for the chain circles C' < C (sec. 2).
+2. Lap g_C = 1 at k = 2 points from K2(C), Lemma 2, W(C') (sec. 2).
+3. (LB) at the junctions and the c4 = 0 centre from (JC)(C) and the sec. 8.8 telescoping. **Every SG instance that
+   telescoping uses is SG(C_l) for the circle C_l of a piece T^l on A's tower, and A is a level-1 subtile of T0. So
+   c_l <= c_A < c.** No SG(C) is used. FD-SG is proved outright (sec. 8.5). N <= 1 is tile geometry.
+4. Lap g_C = P_C on Z^2 from 1-3, the restriction and the induction hypothesis on interior-to-subtile points, and the
+   Mass Lemma (sec. 6.1).
+5. SG(C) for generic C: OPEN, (A1). It is needed only at later stages (for circles C'' > c). Per L26, SG(C) ⟸
+   Lemma 10.3(C) + the two-exit clauses (corner sign (a) and split equality (b)), so the scheme is
+   Lemma 10.3(C) ⇐ [SG(C' < C), (M), K2, (JC), Mass, W(C)];  SG(C) ⇐ [Lemma 10.3(C), (a)(C), (b)(C)].
+   It is well founded: stage C uses SG only below C.
+
 
 ## 9. What fails (smallest counterexamples)
 

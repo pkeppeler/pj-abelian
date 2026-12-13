@@ -1,0 +1,58 @@
+K = 600: 1228 proper quadruples (circles) with c0 <= K, one translation class
+tiles built for 1230 circles (c <= 600); Def 7.1 defects: 0
+geometric touching sets: 1229 circles; tiling/Thm 7.4 issues: 0
+  unit circle touching vectors (doubled): [(-2, 0), (0, -2), (0, 2), (2, 0)]; its +-2v(P,C): [(-2, -2), (-2, 0), (0, -2), (0, 2), (2, 0), (2, 2)]
+self-test CE: string(A,B) = [[(0, 0), (-1, 0), (-1, 1)]] | string(A,M)+string(M,B) = [[(0, 0), (0, -1), (-1, -1), (-1, 0), (-1, 1)]]
+  first LIT non-existence: C0 = (4, (1, 4)), slot 1, C_i = (1, (1, 0)), B - A = (2, 4) (doubled), |v_0i|^2 = 5
+  R^+ - T^- = i v_ik: 3326
+  T^- - R^- = +v_ji (printed -v_ji): 3326
+  c_i=1[DIAM]/LAT: CONCAT holds: 60
+  c_i=1[DIAM]/LAT: M on string(A,B): 60
+  c_i=1[DIAM]/LAT: instances: 60
+  c_i=1[DIAM]/LAT: max length: 33
+  c_i=1[DIAM]/LIT: NO string AB: 60
+  c_i=1[DIAM]/LIT: NO string AM: 60
+  c_i=1[DIAM]/LIT: NO string MB: 60
+  c_i=1[DIAM]/LIT: instances: 60
+  c_i=1[FORD]/LAT: CONCAT holds: 92
+  c_i=1[FORD]/LAT: M on string(A,B): 92
+  c_i=1[FORD]/LAT: instances: 92
+  c_i=1[FORD]/LAT: max length: 25
+  c_i=1[FORD]/LIT: NO string AB: 92
+  c_i=1[FORD]/LIT: NO string AM: 46
+  c_i=1[FORD]/LIT: NO string MB: 46
+  c_i=1[FORD]/LIT: instances: 92
+  c_i=1[GEN]/LAT: CONCAT holds: 420
+  c_i=1[GEN]/LAT: M on string(A,B): 420
+  c_i=1[GEN]/LAT: instances: 420
+  c_i=1[GEN]/LAT: max length: 34
+  c_i=1[GEN]/LIT: NO string AB: 420
+  c_i=1[GEN]/LIT: NO string AM: 420
+  c_i=1[GEN]/LIT: NO string MB: 420
+  c_i=1[GEN]/LIT: instances: 420
+  c_i>1/GEO: CONCAT holds: 2754
+  c_i>1/GEO: M on string(A,B): 2754
+  c_i>1/GEO: instances: 2754
+  c_i>1/GEO: max length: 13
+  lit_example: 1
+  slot c_i=0 (line): Lemma 8.1 not applicable: 358
+  9.8geom c_i=1/LAT: UNI (M10 invariant): 572
+  9.8geom c_i=1/LAT: checked: 572
+  9.8geom c_i=1/LAT: int(rrr) squares in T0: 572
+  9.8geom c_i=1/LAT: int(sss) squares in T0+v_i0: 572
+  9.8geom c_i=1/LAT: seam == int(rrr) meet int(sss) (S1): 572
+  9.8geom c_i>1: UNI (M10 invariant): 2754
+  9.8geom c_i>1: checked: 2754
+  9.8geom c_i>1: int(rrr) squares in T0: 2754
+  9.8geom c_i>1: int(sss) squares in T0+v_i0: 2754
+  9.8geom c_i>1: seam == int(rrr) meet int(sss) (S1): 2754
+  9.6 R-pairs: [C_i FD] left-lattice pair (T_i^+-, R_i^t) along parent of curvature 0: 1248
+  9.6 R-pairs: [C_i FD] left-lattice pair (T_i^+-, R_i^t) along parent of curvature 1: 1072
+  9.6 R-pairs: [C_i FD] left-lattice pair (T_i^+-, R_i^t) along parent of curvature >1: 1400
+  9.6 R-pairs: [C_i GEN] left-lattice pair (T_i^+-, R_i^t) along parent of curvature 1: 904
+  9.6 R-pairs: [C_i GEN] left-lattice pair (T_i^+-, R_i^t) along parent of curvature >1: 2496
+   example (C0, slot, C_i, T, R^t): ((57, (17, 72)), 1, (28, (7, 36)), 'T+', 2)
+   example (C0, slot, C_i, T, R^t): ((57, (17, 72)), 1, (28, (7, 36)), 'T-', 0)
+   example (C0, slot, C_i, T, R^t): ((57, (17, 42)), 1, (28, (7, 20)), 'T+', 3)
+other failures: 0
+RESULT PASS

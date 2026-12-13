@@ -1,0 +1,10 @@
+U: 1680 directions, exactly one simple string in each (window search): True
+path-graph lemma (admissible points in window induce one path): 1680 of 1680
+F: 1674 non-adjacent directions checked
+S81c: 1018 instances (all height-1 points on the string, all primitive directions)
+Annals form (M off the string, |t| <= 3): 6108 instances, 6108 fail; remark checked on 7126
+CE: A=(0,0) B=(-1,1) M=(0,-1): det=1, adjacent=False, string=[(0, 0), (-1, 0), (-1, 1)], concatenation=[(0, 0), (0, -1), (-1, -1), (-1, 0), (-1, 1)], M on string=False
+CE: concatenation interior points not admissible for AB: [(-1, -1)]
+CE: all Annals-form failures with coordinates in {-1,0,1} (non-adjacent B): [((-1, 1), (0, -1)), ((1, -1), (0, 1))]
+failures: 0 []
+RESULT PASS

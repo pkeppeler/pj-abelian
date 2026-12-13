@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | M2+M3 merged (efcb133, CI green): 19 band-0 leaves via checker (~0.5 s each), one faithfulness chain end to end; next M4 all of ystrict |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | M4 done: 3,513 ystrict instances as Lean theorems, CI green (eb6bda3). In progress: relation-level S1-S4 + two-triangle lemma (f20c5e2, CI running); then winding-lemma note |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | PROOF.md two halves applied (cd9d18a merged): upper complete on trust base (a1 only); lower conditional on (a2) all circles |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
@@ -26,7 +26,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | librarian, full network: SWEEP.md 8362265 merged; requests routed via orchestrator (its brief forbids direct contact; push only to its own branch) |
 | L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | Ford repair final (27c739b, merged): R7 fixes F1-F5 applied; PASS q<=64 |
-| L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | M1 merged (3b48853); e924a7a merged: caps pre-registered for 19200/24000/28800 (13084/16355/19625, from h plus empirical offset band); (U-V)/L table, V <= U at 5 widths, max ~0.2-0.28L; 19200/24000 runs in flight |
+| L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | 19200 and 24000 verified (orchestrator rerun PASS), caps as predicted. 28800 running (pred. 19625). Next: two-sided correction loop (2 h box), generator guarantees section |
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | CLOSED (0ebddd1, tree imported): patches 76-78% exact, patterns = LPS, integer-data laws, defect lines exact; contact points (about 2 integers per patch) not predictable from the continuum; 22-23% of cells undescribed |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d), d807f37 merged: comparison Lemma C [proved, orch-checked]; (N1) reduced to two explicit integer barriers within O(L) at one axis point, not built. c(W) certified to ~1460. IDLE |
 | L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | DONE (42a7603 merged): Kaiser L_m measured = (2m+1)(1-1/tau) +-1.2; rho=1 needs only a Lemma G variant + cell-level rigidity (9.3a); general rho not a theorem |
@@ -38,17 +38,19 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1-P3 DONE (R9, R11). Mass Lemma [proved, R12]. (*) [proved, R12] (Lemma 4T + Cor. 1 fix f5babe1). K2: reduced to DG at double junctions (db46a02, cf299d4); DIAG closes it in data (0506eed); K2 handed to L25, L21 to re-certify. NOW: second route to SG on generic tiles (induction over the decomposition) |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | JC = CC seen from B (20767ce); candidate common statement (UA) [open]; next: CC across-piece = split child?, R = T cases, slope half at split via L27's endpoint identity |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M1-M8 merged; M9 (328c450): (CROSS) i=2,3 reduced to a wedge condition [proved via Pick]; strict-left + unimodular [proved]; rank table [cert 1500]; curvature order alone insufficient. NOW: the rank-2 and rank-3 tangency-order facts with exact sign bookkeeping (sector lemma in full); base-forest correspondence (low) |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M15 (5497095): 9.6 proved at all Diamonds + c = 4. Row 15 rests on 9.6 at Ford c > 4 [cert, 0 failures] + T6 [cited]. Next: Ford c > 4 via explicit sec. 4 Ford tiles |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1; 3ae1984; d9dfc1b (SE); 2d5d0ba (F false for cousins, H(c)); e19bc04 (R12 fixes); d0c165d (SG separate); 22f76d8 (automaton route KILLED, exact inheritance); 15a8769 (SE-inh and generic SE-cross are SG [proved]; FD cross table [cert 300]); ad0c5c0 (R12 addendum fixes). NOW: FD cross table symbolic for all q, k; |D| <= 1 vs SG; H(c) certificates to 1500 |
-| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | M1 (plan): single-piece principle, DIAG via Lemma 9.6, K2 by seam type (S/P/O), (M) via Lemma 8.2 faces. Owns K2 and (M) chain form alone now; L* must include same-circle unit pairs (L21 test). NOW: certify steps to 1500, write CHAINS.md |
-| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | STARTED: comparison / potential-theory route to the core of H(c) (SE-i, SE-ii, SG, MT0) |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | M1: (U), (F), (S81c) proved on paper (admissible set is a bi-infinite path, one point per column); setting reduction confirmed. NOW: STRINGS.md + strings_check.py to N = 20 |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M2 (805e715): (A2) <= (A1) + FD-SG + N<=1 + (JC). Next: induction paragraph in 8.8, 1500 runs, then the one-page summary of the Lemma 10.3 repair |
+| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | (U') first (open input of (M) and CH); (DF) moved to L26; short CHAINS.md note on 9.6 usage |
+| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | Assigned (DF) (K2 residual, Ford corner configurations; CHAINS.md 2.3): prefer local fallback; check common lemma with L27 (N0). Deliverable lines/L26/DF.md |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | CH proved modulo (U') and (N0) (d01f348); slope half via (E) a_0i = A_{C_i} v_0i proved (6e4dcbc). Next: (N0) via seam-side orientation |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
+| R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | RUNNING: audit of FD-SG, transports (SE-inh/SE-cross = SG), F0 + corollaries, tower lemma, (LB)-at-U chain and circularity |
+| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | DONE. Final follow-up e8748dc: all written fixes PASS; own R14-7 one-liner conceded; row 15 blocking only on the 208 unit-unit 9.6 pairs (T6 cited) |
 
 ---
 
@@ -464,3 +466,16 @@ M = (0,-1)). Existence of the tile odometers for general c (USES.md row 15) need
 - (S81c): concatenation at M, given that M is on the string and the triangle is unimodular.
 Deliverables: lines/L27/STRINGS.md (written proofs), strings_check.py (independent, to size 20), and a Lean
 feasibility note. Milestones: plan; (U)+(F) proved; (S81c) proved plus check.
+
+## R14: referee for the Lemma 8.1 repair  (branch `claude/referee-14`, full network)
+
+Annals' proof of Lemma 8.1 (string concatenation) is invalid (L23 REPORT 10.3). The repair:
+- L27 STRINGS.md: (U), (F), (S81c), the exact criterion, ADJ.
+- L23 REPORT 10.6 step 2 (Pick wedge reduction) and 10.7 (M10): (CROSS) for every slot, by a mediant invariant.
+
+R14 referees both halves (PASS / FIX / FAIL per item). It also:
+- lists every invocation of 8.1 in the Annals LaTeX and checks the repaired statement covers each one;
+- settles the c_i <= 1 scope item;
+- checks concatenation at T_i^- independently from the definition (graph search) to c >= 600.
+
+Deliverable: docs/referee_14.md, and analysis/referee_14/ for scripts and logs.

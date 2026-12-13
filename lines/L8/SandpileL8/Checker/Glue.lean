@@ -191,3 +191,69 @@ theorem band_cross_pos {C Qn Qd L : P2} {k1 k2 : Int} {s w : ℝ}
   exact pos_of_mul_pos_right h3 h2.le
 
 end SandpileL8.Checker
+
+namespace SandpileL8.Checker
+
+open P2
+
+/-! ## Fast substitution of a `w`-degree-2 polynomial with precomputed powers -/
+
+/-- Column `j` of `C` (the coefficient of `w^j`), as a polynomial in `s` only. -/
+def colP (j : Nat) (C : P2) : P2 := C.map (fun r => [r.getD j QS.zero])
+
+/-- `C(s, Qn/Qd) · Qd^2` from `A = Qd^2`, `B = Qn Qd`, `D = Qn^2`. -/
+def subst2q (A B D C : P2) : P2 := add (add (mul (colP 0 C) A) (mul (colP 1 C) B)) (mul (colP 2 C) D)
+
+theorem evW_getD : ∀ (r : List QS) (w : ℝ), r.length ≤ 3 →
+    evW r w = (r.getD 0 QS.zero).val + (r.getD 1 QS.zero).val * w + (r.getD 2 QS.zero).val * w ^ 2
+  | [], w, _ => by simp [evW]
+  | [a], w, _ => by simp [evW]
+  | [a, b], w, _ => by simp [evW]; ring
+  | [a, b, c], w, _ => by simp [evW]; ring
+  | _ :: _ :: _ :: _ :: _, _, h => by simp at h
+
+theorem ev_colP (j : Nat) : ∀ (C : P2) (s w : ℝ), ev (colP j C) s w = ev (C.map (fun r => [r.getD j QS.zero])) s w
+  | _, _, _ => rfl
+
+theorem ev_cols : ∀ (C : P2) (s w : ℝ), (∀ r ∈ C, r.length ≤ 3) →
+    ev C s w = ev (colP 0 C) s w + ev (colP 1 C) s w * w + ev (colP 2 C) s w * w ^ 2
+  | [], s, w, _ => by simp [colP, ev]
+  | r :: rs, s, w, h => by
+    simp only [colP, List.map_cons, ev] at *
+    rw [ev_cols rs s w (fun r' hr' => h r' (List.mem_cons_of_mem _ hr')), evW_getD r w (h r (List.mem_cons_self ..))]
+    simp only [colP, evW, mul_zero, add_zero]
+    ring
+
+theorem ev_colP_indep (j : Nat) : ∀ (C : P2) (s u v : ℝ), ev (colP j C) s u = ev (colP j C) s v
+  | [], s, u, v => by simp [colP, ev]
+  | r :: rs, s, u, v => by
+    have ih := ev_colP_indep j rs s u v
+    simp only [colP, List.map_cons, ev, evW, mul_zero, add_zero] at ih ⊢
+    rw [ih]
+
+theorem ev_subst2q {A B D C Qn Qd : P2} {s w : ℝ} (hA : ev A s w = ev Qd s w ^ 2)
+    (hB : ev B s w = ev Qn s w * ev Qd s w) (hD : ev D s w = ev Qn s w ^ 2) (hQd : ev Qd s w ≠ 0)
+    (hC : ∀ r ∈ C, r.length ≤ 3) :
+    ev (subst2q A B D C) s w = ev Qd s w ^ 2 * ev C s (ev Qn s w / ev Qd s w) := by
+  rw [ev_cols C s _ hC]
+  have c0 := fun u v => ev_colP_indep 0 C s u v
+  have c1 := fun u v => ev_colP_indep 1 C s u v
+  have c2 := fun u v => ev_colP_indep 2 C s u v
+  simp only [subst2q, ev_add, ev_mul, hA, hB, hD]
+  rw [c0 w (ev Qn s w / ev Qd s w), c1 w (ev Qn s w / ev Qd s w), c2 w (ev Qn s w / ev Qd s w)]
+  field_simp
+  ring
+
+/-- The precomputed powers of a piece are correct. -/
+def powsOK (Qn Qd A B D : P2) : Bool :=
+  isZeroP (sub A (mul Qd Qd)) && isZeroP (sub B (mul Qn Qd)) && isZeroP (sub D (mul Qn Qn))
+
+theorem powsOK_sound {Qn Qd A B D : P2} (h : powsOK Qn Qd A B D = true) (s w : ℝ) :
+    ev A s w = ev Qd s w ^ 2 ∧ ev B s w = ev Qn s w * ev Qd s w ∧ ev D s w = ev Qn s w ^ 2 := by
+  simp only [powsOK, Bool.and_eq_true] at h
+  obtain ⟨⟨h1, h2⟩, h3⟩ := h
+  have e1 := isZeroP_sound _ h1 s w; have e2 := isZeroP_sound _ h2 s w; have e3 := isZeroP_sound _ h3 s w
+  rw [ev_sub, ev_mul] at e1 e2 e3
+  exact ⟨by linarith, by linarith, by nlinarith⟩
+
+end SandpileL8.Checker

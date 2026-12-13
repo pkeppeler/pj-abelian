@@ -1,0 +1,4 @@
+   one-owner, 1 exit(s) of T0 | CH (L* chain) found: True | with N = 0: True 8368
+   one-owner, 2 exit(s) of T0 | CH (L* chain) found: True | with N = 0: True 11104
+   split, 1 exit(s) of T0 | CH (L* chain) found: True | with N = 0: True 1152
+K = 300 time 16.8s

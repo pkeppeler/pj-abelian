@@ -1,0 +1,15 @@
+   ENDP 1432
+   IN 1432
+   NB in G1 48668
+   NB touching pairs 48668
+   RS 1432
+   SP 1432
+   SUB 1432
+   instances 1432
+   len(R) 3 2
+   len(R) 4 6
+   len(R) 5 6
+   len(R) 6 12
+   len(R) >6 1406
+failures: 0 []
+RESULT PASS

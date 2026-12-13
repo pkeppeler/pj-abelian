@@ -1,0 +1,188 @@
+# L14: continuum-seeded exact generator
+
+Branch `claude/line-L14-generator`. Labels: **[proved]** (argument given or cited), **[certified]** (burning-test PASS on
+Lap of an integer U, i.e. an exact identity), **[measured]** (exact arithmetic on verified data, no claim beyond the
+widths named), **[conjecture]**.
+
+## SUMMARY (read this first)
+
+* **Evaluator.** `ueval.py` + `fill.py` evaluate V = L^2 u*((x+1)/L, (y+1)/L), L = W + 1, on every cell of the quarter.
+  * They use L6's construction (vdfull) for Ford pieces, seam gaps, wall trees and the band.
+  * New here: **LPS's recursive Apollonian fill of every acute gap** (P, Y, both wall families), down to hexagons of
+    W/1200 cells (about 370k gaps, 0 solve failures).
+  * Deeper seam gaps (Farey depth 6), and wall trees refined adaptively until each wall gap is < 1e-3.
+  * Coverage is the whole quarter except 3-9 corner cells. Those get the band value x(x - L), which is a proved lower
+    bound of U*.
+* **Error U_exact - V** [measured, W = 4800, 9600, 12000, 14400, 16800, 19200]:
+  * **V <= U_exact on every cell at every width tested** (integer min of U - floor(V) is 0). The continuum potential is
+    a lower bound, so **margin 0 works**.
+  * E = U - V is a smooth positive tent of size O(L). Its mean E/L is 0.126, 0.081, 0.094, 0.089, 0.099, 0.117 and its
+    max is about 0.2-0.28.
+  * E is zero on the band (exact) and on the walls, and rises about 1.5 per cell from each wall. In P_0 it is exactly
+    the P_0 vertex offset, E = delta (hL - y').
+  * delta is lattice rounding: it is erratic in W (1.11 at 4800, 0.53 at 9600), like the cap offset. So **E/L does not
+    converge in W**, and it is not removable by a correction learned at other widths.
+* **Seeded solver.** U0 = floor(V) - margin, no margin on the band rows, run by `qidc.c` (L1's qid plus checkpoints).
+  * Every run PASSES at margin 0 and is identical cell for cell to L1's identity.
+  * Topplings vs L1 (all tries): 2.0x fewer at 4800, 5.3x at 9600, 2.9x at 16800.
+  * Wall time: 2.3x faster at 16800, including about 6 min of evaluator time.
+  * Best simple correction: + 0.6 x (pointwise minimum of E/L over the other widths) x L, with margin 0.02 L.
+    * Leave-one-out over 5 widths, it never overshoots: worst residual -0.0154 L, at 9600.
+    * At 16800 it cuts the topplings by a further 1.37x (4.0x vs L1 in total) and PASSES.
+* **New identities** [certified]: W = 19200 (cap 13084, beta 0.188870) and W = 24000 (cap 16355, beta 0.188888), at
+  H = 1.5 W. 24000 used the corrected seed, which did not overshoot: mean odometer 0.060 L. 28800: see sec. 5.
+  * Both caps equal the pre-registered predictions (`PREDICTIONS.md`). cap - h(W+1) = +0.50 and +0.79, inside L1's band
+    [-0.12, 0.93]. (beta_model - beta)(W+1) = +1.32 and +1.23 cells, inside L1's [-0.3, 1.8]. No drift: consistent with
+    the proved h and beta, and not a new test of them at this precision.
+* **Verdict on "how far can the grid come from the equations".**
+  * The continuum solution is a safe seed with zero margin, worth a constant factor of about 3 (up to about 4 with the
+    correction) over doubling.
+  * It does not make the exact grid "computable from the equations". What separates them is an O(L) lattice term with an
+    erratic amplitude. It is fixed by where each piece's lattice pattern lands, i.e. by the same rounding that makes the
+    cap offset noisy.
+  * The leading-order effect is the P_0 vertex offset delta_W. The seed would become O(1)-accurate only if one could
+    predict delta_W, and the per-piece offsets that follow from it, before solving.
+
+## 1. Evaluator (`ueval.py`, `fill.py`)
+
+* Pieces: l10core (L10) for the seam Ford pieces P_c, Y_c, their contacts and S(c), at any c <= 0 through the corner
+  self-similarity. L6's exact-branch wall solver (`wallexact.py`, run here with nx = 201; same roots as nx = 4001 to 1e-13
+  on a depth-5 test) for both wall Ford families.
+* Domains (as vdfull, L6 NOTES sec. 15):
+  * contact-chain polygons for Ford pieces at Farey depth <= 6 (chains of 4 contacts);
+  * the integer pieces, closed through their wall contacts and wall touch (P_0 also through the band corner (0, h));
+  * seam-gap polygons at depth 6 with min(P_a, P_b, Y_a, Y_b);
+  * wall pieces as (touch, contact, contact) triangles;
+  * wall gaps (touch, contact, touch) with min of the two pieces;
+  * band x(x - L) on eta >= h.
+* **Acute-gap fill (new).** Every Farey contact triangle (P side, Y side to depth 10; each wall tree triple) is filled by
+  LPS's recursion:
+  * child Hessian = inner Soddy circle of the three Hessian circles (centre (a - b, 2c), radius a + b - 2, so P_{p/k} is
+    the Ford circle (1/k^2, 2p/k; 1/k^2));
+  * child affine part = the root of gap(child, outer_i) = 0, i = 1..3. Parametrised by its contact z0 with outer_0, the
+    gradient conditions make the other contacts affine in z0, and the two value conditions are two conics. All 4 roots
+    come from the resultant quartic plus Newton. **Exactly one root had all three contacts in the hexagon, in every one of
+    the about 370k solves.** The solve is done in a local frame (centroid origin, outer_0's tangent plane removed) so the
+    root test is not lost to cancellation.
+  * hexagon Z = conv(contacts, apexes); apex_i = intersection of piece i's tangent lines; tangent of i at its contact with j
+    at angle arg(C_j - C_i)/2 (LPS Thm 5.5). Agrees with L10 Theorem 5's closed form to 1e-14 on 8 test triples.
+  * Rasterisation per hexagon: the outer triangle (x_ij, apex_i, x_ik) gets piece i, the contact triangle gets the child,
+    and the sub-hexagons override recursively. An unrefined leaf's contact triangle gets min(3 outer pieces), with
+    overshoot about 0.09 d^2 cells for a d-cell leaf.
+* Value on a cell = min over the domains containing it.
+* Cost: the base (wall trees) about 70 s, cached. Fills about 70-135 s on 4 processes, rasterisation about 230 s, at
+  every W (the fill threshold scales with W).
+* Defects found while building, recorded because they matter for any seed of this type [measured]:
+  * Depth-3 seam gaps (L6's choice) overshoot U by 0.17 L (4800) and 0.58 L (9600): min(P_a, P_b, Y_a, Y_b) is far above
+    the deeper Ford pieces. Depth 6 removes it.
+  * Painting min(outer pieces, child) over the whole hexagon undercuts by up to 2 L: the child extends past its patch.
+    The outer-triangle rule removes it.
+  * Fixed wall depth 4: the wall gaps overshoot by 2.3e-6 L^2 (54 cells at 4800, 223 at 9600, growing like L^2). Adaptive
+    wall depth removes it.
+
+## 2. Error distribution (`errdist.py`, `results/errdist_*.json`, `results/errdist_table.md`)
+
+(U_exact - V)/L by region: min / mean / max (all widths with the final parameters):
+
+| W | all cells | band | P_0..P_-n | Ford P | P fills | wall pieces | wall fills | wall gaps |
+|---|---|---|---|---|---|---|---|---|
+| 4800 | 0 / 0.126 / 0.278 | 0 | 0 / 0.138 / 0.257 | 0.001 / 0.246 / 0.278 | 0 / 0.233 / 0.278 | 0 / 0.053 / 0.157 | 0 / 0.100 / 0.267 | 0 / 0.001 / 0.002 |
+| 9600 | 0 / 0.081 / 0.223 | 0 | 0 / 0.071 / 0.207 | 0.001 / 0.174 / 0.219 | 0 / 0.147 / 0.219 | 0 / 0.041 / 0.126 | 0 / 0.063 / 0.220 | 0 / 0.000 / 0.002 |
+| 12000 | 0 / 0.094 / 0.199 | 0 | 0 / 0.107 / 0.171 | 0 / 0.170 / 0.199 | 0 / 0.162 / 0.198 | 0 / 0.043 / 0.126 | 0 / 0.081 / 0.191 | 0 / 0.000 / 0.002 |
+| 14400 | 0 / 0.089 / 0.241 | 0 | 0 / 0.088 / 0.240 | 0 / 0.187 / 0.221 | 0 / 0.168 / 0.221 | 0 / 0.039 / 0.136 | 0 / 0.068 / 0.210 | 0 / 0.000 / 0.002 |
+| 16800 | 0 / 0.099 / 0.227 | 0 | 0 / 0.099 / 0.221 | 0 / 0.189 / 0.225 | 0 / 0.169 / 0.225 | 0 / 0.053 / 0.141 | 0 / 0.082 / 0.218 | 0 / 0.000 / 0.002 |
+| 19200 | mean 0.117 (from the solver's odometer) | | | | | | | |
+
+Area fractions of the quarter: band 0.091, integer pieces 0.33, Ford 0.06, seam fills 0.13, wall pieces 0.12, wall
+fills 0.26. Full per-kind table in `results/errdist_table.md`.
+
+Structure of E [measured]:
+* E >= 0 everywhere: the lattice potential is above the continuum one. No region is a guess-error hot spot. The error is
+  a global tent, not dominated by any one region; the large-E area is the centre of the cap (Ford pieces and seam fills,
+  E/L about 0.2).
+* Near each wall, E grows linearly with distance from the wall at about 1.4-1.5 lattice units per cell (4800). The slope
+  is lower near the band corner.
+* In P_0 (above the band): E = delta (hL - y') + O(1). delta = 1.11 at 4800 and 0.53 at 9600, i.e. the lattice P_0 vertex
+  sits at hL + delta. With L1's convention that vertex is cap +- 0.5, so delta is set by the cap's rounding residual.
+* E/L across W is non-monotone (0.126, 0.081, 0.094, 0.089, 0.099, 0.117). 9600 is pointwise below 4800 almost
+  everywhere. This is the erratic-amplitude picture, not a 1/W expansion.
+* Tried and rejected as global fits on 4800:
+  * an eta-shift E = a(-L u_eta) (residual std 0.10 L);
+  * eta + xi shifts plus a constant (residual std 0.078 L).
+  E is piecewise affine with per-piece offsets, not a smooth shift of u*.
+
+### 2.1 Corrections
+
+* Constant or uniform shift: useless. E is 0 on the band and the walls, and the band alone is 9% of the area.
+* Envelope correction: corr = s x min_{other widths} E_W/L (resampled on a 300 x 450 continuum grid, bilinear).
+  Leave-one-out over 5 widths, residual mean / min in units of L:
+
+| target | s = 0.5 | s = 0.6 | s = 0.8 |
+|---|---|---|---|
+| 4800 | 0.088 / 0.000 | 0.081 / 0.000 | 0.066 / 0.000 |
+| 9600 | 0.042 / -0.016 | 0.034 / -0.015 | 0.018 / -0.014 |
+| 12000 | 0.055 / 0.000 | 0.047 / 0.000 | 0.031 / -0.014 |
+| 14400 | 0.051 / 0.000 | 0.043 / -0.001 | 0.028 / -0.007 |
+| 16800 | 0.062 / 0.000 | 0.055 / 0.000 | 0.040 / 0.000 |
+
+  Chosen rule: s = 0.6 with margin 0.02 L (30% above the worst leave-one-out overshoot). For new widths the envelope is
+  over all 5 (`results/env5.npy`). Mean cost about 0.05-0.07 L vs 0.08-0.13 L plain, i.e. a 1.3-1.8x gain, at a small
+  risk of overshoot. Overshoot is detected only at the end, and costs the run.
+* Per-piece affine corrections fitted on the target itself would remove most of E. But they need the answer:
+  delta_W is not known before the solve. L1 found the cap noise is not a Beatty sequence (+-0.55 cells), so delta_W
+  cannot be predicted to better than about 1 cell.
+
+## 3. Solver changes (`qidc.c`)
+
+Copy of lines/L1/qid.c (L1's file unchanged) with:
+* checkpoint of (h, odometer, topplings) every QID_CKPT_SEC seconds (checked every 2^26 pops; write tmp, fsync, rename),
+  and resume from it. By the abelian property, any intermediate state of a legal toppling sequence leads to the same
+  final configuration and odometer. Test at 4800: a run killed at 2e8 topplings and resumed gives a configuration and U
+  identical to the uninterrupted run.
+* the odometer is always kept; U = U0 + odometer is written even on failure (then it is an upper bound of U*), and on
+  failure the unburnt mask is written;
+* U0 is freed after the Laplacian and re-read in chunks to write U. Peak is about 16 bytes/cell (h, stack, odometer, then
+  burning arrays), so 33600 x 50400 (4.2e8 quarter cells) fits in 15 GB.
+* An attempted "local repair after overshoot" idea does not work [measured, 4800]: a 50 x 50 bump of +200 above U* raised
+  U_f above U* on 2.7M cells (the whole cap), and left negative cells. Overshoots are not local; margins must be safe.
+
+## 4. Timings (`results/seed_runs.jsonl`, logs in `results/seed_w*.log`)
+
+1 core per solver run. Evaluator = Python seed construction. L1 numbers from lines/L1/results/*.json.
+
+| W | L1 margin, tries | L1 topplings | L1 solver time | seed | margin | topplings | mean odometer | solver wall | evaluator | speedup (topplings) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4800 | 1440, 1 | 1.05e10 | 88 s | V | 0 | 5.22e9 | 604 | 52 s | 304 s | 2.0x |
+| 9600 | 2880 fail + 4032, 2 | 1.43e11 | 1371 s | V | 0 | 2.70e10 | 781 | 262 s | 260 s | 5.3x |
+| 16800 | 5400, 1 | 5.10e11 | 5884 s | V | 0 | 1.76e11 | 1667 | 2201 s | 346 s | 2.9x |
+| 16800 | | | | V + 0.6 env4 (LOO) | 336 | 1.29e11 | 1221 | 1524 s | 376 s | 4.0x |
+| 19200 | 6900 fail (8.5e11) + lost retry | > 8.5e11 | > 3.2 h + lost | V | 0 | 3.11e11 | 2250 | 5357 s* | 377 s | > 2.7x |
+| 24000 | - | (doubling-seed estimate about 0.29 W mean odometer: about 1.5e12) | - | V + 0.6 env5 | 480 | 3.13e11 | 1449 | 4658 s* | 391 s | about 4.8x (est.) |
+
+\* 19200 and 24000 ran concurrently (2 solver processes sharing memory bandwidth). The 19200 rate was 5.8e7
+topplings/s vs about 8.5e7 alone.
+
+Topplings are the machine-independent measure. The evaluator's fixed cost (about 5-6 min) dominates at small W.
+
+## 5. New identities (`data/*.q.2bit.xz`, L1's format: quarter, 2-bit packed, xz)
+
+| W x H | cap | cap - h(W+1) | beta_crease | (beta_model - beta)(W+1) | exact P0/Y0 contact | file |
+|---|---|---|---|---|---|---|
+| 19200 x 28800 | 13084 (pred. 13084) | +0.50 | 0.188870 | +1.32 | yes, gap 2.7e-7 lattice, S_lattice(0) = (9599.5, 3625.5) | 2.4 MB |
+| 24000 x 36000 | 16355 (pred. 16355) | +0.79 | 0.188888 | +1.23 | yes, gap -5.0e-7 lattice, S_lattice(0) = (11999.5, 4532.5) | 3.5 MB |
+
+* Model values: h = 0.681397, beta = 0.188939. L1's bands: cap offset [-0.12, 0.93]; beta offset [-0.3, 1.8].
+* 19200 and 24000 independently re-verified from the stored file: exact U by quarter Poisson + rint (Lap U == e checked exactly),
+  then L1's unmodified `qid` on U0 = U: burning test PASS, identical output.
+* 19200: the centre column has a long non-P0 dyy = 1 segment between the contact (row 3625) and the P0 run (from row 8221),
+  as L1 saw at 14400. beta_crease equals the exact contact S_eta(0) here.
+
+## 6. Files
+
+* `ueval.py` evaluator (domains, rasterisation); `fill.py` LPS recursive fill; `errdist.py` error distribution;
+  `table_err.py`; `exactU.py` exact quarter potential from a stored identity; `seed.py` driver; `qidc.c` solver.
+* `results/`: errdist JSONs and table, `seed_runs.jsonl`, run logs, `env5.npy` (correction field, 300 x 450 float32,
+  E/L envelope over 4800..16800).
+* `data/`: new verified identities. `PREDICTIONS.md`: cap predictions committed before the runs finished.
+* Reproduce: `gcc -O3 -march=native -o qidc qidc.c`; `L14_QIDC=./qidc python3 seed.py 19200 --margin 0 --save data`.
+  Uses lines/L6/ustar (wall solver, l10core) and lines/L1 (qpipe, measure) read-only.

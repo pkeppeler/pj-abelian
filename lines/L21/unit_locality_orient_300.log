@@ -1,0 +1,13 @@
+unit_locality.py orientation_table(300, [3..8])
+  orientation key (top-3): 243792 keys, 26560 conflicting
+  orientation key (top-4): 427528 keys, 64456 conflicting
+  orientation key (top-5): 762480 keys, 142608 conflicting
+  orientation key (top-6): 1316432 keys, 232016 conflicting
+  orientation key (top-7): 2027672 keys, 199440 conflicting
+  orientation key (top-8): 2286496 keys, 0 conflicting
+  orientation key (bottom-3): 170128 keys, 216 conflicting
+  orientation key (bottom-4): 445464 keys, 88 conflicting
+  orientation key (bottom-5): 908032 keys, 0 conflicting
+  orientation key (bottom-6): 1687856 keys, 0 conflicting
+  orientation key (bottom-7): 2283232 keys, 0 conflicting
+  orientation key (bottom-8): 2285856 keys, 0 conflicting
