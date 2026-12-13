@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:38Z (L23 5497095, M15): Lemma 9.6 proved at every Diamond circle; row 15 now rests on Ford c > 4 and T6
+
+**L23 REPORT 10.12 [proved].** Lemma 9.6 is proved at every Diamond circle D_k (two chains, c = 2k(k+1)), for all k.
+- AFF: the quadruple data v, a are affine in k, invariant under the forest step (symbolic).
+- PAT: every 9.6 pair has a k-independent label, and its relative data are affine in k.
+- REL, 28 patterns per chain: the conclusion is one of at most 16 affine equalities and holds at the 25 values
+  k = 2..26. So some equality holds at two k, hence identically. Relations used: S, L, and same-circle unit L*, which is
+  compatible because the unit odometer is the restriction of a quadratic form.
+- NOREL: exactly 4 patterns per chain, unit-unit of different unit circles. Their offsets are constant in k, so one
+  finite compatibility check covers every k.
+- SEP: 76 patterns never meet for k > 26, by odd-L1-ball shapes with affine margins.
+- The two c = 4 Ford circles are explicit finite cases (8 edge pairs, exact).
+
+This closes the 208 unit-unit edge failures of M13. Orchestrator rerun annals_96diamond 1500 from a clean copy:
+IDENTICAL (14 s). The pigeonhole step is valid: both sides are affine in k, so agreement at two k gives an identity.
+
+**Correction to the 18:40Z entry.** R14 called the 208 pairs "the only real gap", but that was about pairs where 9.6
+FAILS. 9.6's published proof is generic-only. So Ford circles with c > 4 are a gap of a second kind: 9.6 holds
+there at every edge pair to 1500 (0 failures among 896 Ford circles), with no proof. Row 15 now reads:
+- PROVED: Lemma 8.1 (all c_i >= 1), 9.8's string steps (all c_i), 9.6 at Diamonds and c = 4, corner failures harmless.
+- CITED: Lemma 7.3 T6, the completeness of the generic pair list. It is proof-read and [cert].
+- [cert] only: 9.6 at Ford circles c > 4, edge pairs. Ford data is a two-parameter Farey family, so the affine-chain
+  argument does not apply. The route is the explicit sec. 4 Ford tiles.
+
 ## 2026-12-13 18:36Z (L21 900a854 + 20767ce; reassignment): JC is CC seen from B; candidate common statement (UA); (DF) to L26
 
 **L21, JC.md sec. 2.5 [cert c <= 300].** At a junction, B owns one square at x, so x is a convex corner of B, with
