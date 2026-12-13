@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:19Z (L32 01dbc9d, L27 4015a40; merged ba926de)
+
+- L32 feasibility on even-s T4 rows (JC 2.34; NOTES sec. 7): NEGATIVE for an (S)-style closure. X's and Z's cells pin each even-s type to 2 or 3 candidate faces. In the data (3,400 rows at 600) the successor is a fixed 12-entry function of (Q orientation, i, s). Choosing among the candidates needs to know which cell at x lies in Y = T_Q ± v_i0, which is 11.18's open nesting lemma, and no linear identity decides containment of an L-cell in a non-L-translate. JC 2.34 would also need canonical source nesting. L32 now makes a time-boxed depth-2 attempt at the nesting lemma, then a conditional table with VAL. L21's K'-bridge stays the alternative. This is now the crux of the last uncovered junction type.
+- L32 flag: annals_succ files c0 = 4 root terminals as "Ford", so W2 10.12's Ford-terminal class includes ROOT4. Asked L23 whether 11.21 covers c = 4.
+- L27 10.17: R20's (phi, M) correction does not affect 10.11-10.16. The only offset read is the all-@0 junction filter, which is M-invariant; mirror_face_check 1500 PASS on 1,538 + 1,538 circles. The "labels kept" citation in 10.16 is withdrawn anyway. Mirror Q in DT2(b) now cites L32 (awaiting a referee). Rerun queued.
+
 ## 2026-12-13 22:18Z (L27 6bd7dc6, L23 M60 01db4ef, L29 4e4cc6d; merged 3cfd305)
 
 - L27: non-vacuity gates added. ddu/dug/ddg_z3 FAIL unless the pole version is SAT; dt1_z3 has a SAT gate on every UNSAT encoding (48+48+48+216, all SAT). Mutants (radius m -> m+1) at 600 all FAIL as they should. (W) relabelled [cert] 384/384; the earlier "[proved] modulo the T6 base" is withdrawn, so DUg and DDg are "proved given (W) [cert]". 10.13 "Q_0 is Diamond" is [proved] by genealogy, with one stated gap: DDU with A = T1± needs the level-0 cover N3 [cert 800/800]. DDU is covered independently by 10.2's z3 proof. W2.md has a status block. Reruns queued. L27 now takes (S-inst) (moved from L21) after a (phi, M) check.

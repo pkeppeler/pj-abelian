@@ -46,7 +46,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 14.5 AFF proved (325b63f, reruns IDENTICAL). Next: (EXCL), then (S') in z3 with non-vacuity gates |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | gates + R15 fixes + 10.13 done (6bd7dc6). Next: (phi,M) check, then (S-inst) for (EF-4) slopes (from L23 11.22), side: N3 |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | gates, fixes, 10.13, 10.17 mirror check (6bd7dc6, 4015a40). Next: (S-inst) for (EF-4) slopes, side: N3 |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
@@ -58,7 +58,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | referee_22: L27 W2 10.16 DT2(b) (unanchored, no lines/L32), then L23 11.21 (EF-4) tile part |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: L23 11.20 PASS WITH FIX (8b053d1: ROOT4 gap closed, (phi,M) correction). Now L27 W2 10.11-10.15 |
-| L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | DT2(b) independent proof + VAL done (d9d920a, 14f7552). Next: compare with L27 10.16; feasibility read on even-s T4 (2.34) |
+| L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | DT2(b) proof, VAL, 36/36 agreement with L27 (b5e6a6f). Even-s T4 feasibility NEGATIVE (needs 11.18 nesting lemma). Now: time-boxed depth-2 attack on the nesting lemma, then conditional table |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K7-3b' FAIL (b35691e); K7-4 pre-registered (099f44a): is the defect phase a function of the 2-torus point; data 3501..3800 running |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | W=4800 piece system by least action: 97.7% of sub-patch cells exact, + 10-round peel = U* (4e4cc6d). Asked: start independence, fitted inputs, peel inputs. Then rgen |
