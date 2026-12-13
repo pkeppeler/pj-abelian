@@ -1378,3 +1378,34 @@ two-squareness and two-tileness.
   arc ends and joints are not the instance's distinguished points, and no symbolic shortcut is visible.
 - I see no route other than L23's vertex-level induction. I recommend (R1-base) be carried with (R2) as one
   [cert] item for L23's 7.3/7.4 track, with this reduction recorded.
+
+### 2.36 (R2): L23's canonical successor certificate, and the unit-parent rows
+
+**(R2) [cert to 600, canonical, except unit-parent Q]**, from L23 `annals_succ.py` (b81cf1a + 2e7695e, log
+`annals_succ_600.log`, REPORT 11.7, "Matcher, third pass").
+- Frame map: translation by -t_X, no rotation. ρ uniqueness per face (P4) fixes the face and the lattice shift.
+- Members are matched one-to-one, each "=" or a Def. 9.3 "sub".
+- K = 600, 5040 rows:
+  - 2496 matched uniquely: 0 ambiguous, 0 without a match, 0 not one-to-one;
+  - 1776 Ford/Diamond terminal, with the R-partners recorded (the (EF-4) case);
+  - 768 with a unit-parent Q, outside P4's scope.
+- The member pattern is as in sec. 2.33: a T5 step refines the centre member only, and a T4 step refines it and its
+  same-circle neighbour. So the depth per step is 0 or 1.
+- Half the generic circles are in mirror order and use L23's relabelling (slots 2 ↔ 3, R index (1,0,3,2)). That
+  relabelling is [cert].
+
+Together with my existence data (secs. 2.28-2.34), (R2) is [cert to 600] canonically wherever Q has no unit parent.
+
+**The 768 unit-parent rows: not covered canonically by anything in my (T7) table.**
+- In my JC towers, 928 of the 1120 generic levels (c <= 300) have a circle with a unit parent (`jc_t7all.py 300`,
+  log updated).
+- At all 928 a pairwise touching successor with T4/T5-shaped circle relations exists. But that is my **loose** test
+  (circle relations only), which sec. 2.33 showed is too weak to identify the canonical successor at overlap faces.
+- The (T7-g) **string clause** does hold there: `ct_predict` and L27's J/𝒜 treat unit-parent circles (L27 via
+  UPRIME), and (R1) is certified at those levels too.
+- What is missing for unit-parent Q is the **canonical** successor: P4 does not tabulate quadruples with a unit
+  parent.
+
+So the unit-parent rows are a **fifth open item**: "(R2) canonical successor at unit-parent quadruples: extend P4,
+or certify the successor directly". It is not [proved] or [cert-canonical] anywhere I know of. My loose existence
+certificate (928/928 at 300) is the only data, and it is weaker.
