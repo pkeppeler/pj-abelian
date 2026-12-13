@@ -52,6 +52,10 @@ Algebra (h = closed form, 2h in (1.3627941, 1.3627942)): [Lean] L8 `Algebra.lean
   certificate is kept as a cross-check). These are rationals, Q(tau) exact, arb intervals and Bernstein, audited by
   referee 3b (`docs/referee_3b.md`, with follow-up at 411fd6e) including mutation tests. The orchestrator has rerun all
   of them cleanly, with identical logs.
+  * **Valid fan** (used by the Y-side certificates and the star-polygon lemma "valid fan => simple star polygon"): the
+    three-arc test plus strictly positive fan-triangle and exterior-wedge orientations on each real piece (L11 NOTES 3.7,
+    251745f). Fan triangles are read as convex hulls conv{v, V_i, V_(i+1)}. This point was raised by L8's Lean
+    definition (`YSide.lean`, 7b0c992): with only ">= 0", a degenerate "triangle" is a whole line or plane.
 * (c) **Hand-written topology**, refereed by referee 3a (`docs/referee_3a.md`; fixes L10 d2f1c69, 2b7c47d): Lemma G,
   Lemma T, the fill reduction F, Y-side (2), and the derivation of (II) from S1-S4. Mathlib has no Jordan curve
   theorem (`docs/literature_apollonian.md` Q4), so these steps are not formalisable at present without new library work.
@@ -209,9 +213,9 @@ Paths: "L10" = `lines/L10/NOTES.md`, "L11" = `lines/L11/NOTES.md`, on branch cla
 | Fa | (a) R cap dZ = the three contacts | written, given C1(b) | L10 11.5 (a) | - | ce3eb89 |
 | FI-W | (I) wall hexagons: closed (1a)/(1b) and in {eta >= Dw/3}, all depths, all r | **Lean** (`CertPilot.lean` `lemma_WZ`, CI 49030818351); Python cert kept as cross-check (referee 3b) | L11 1.5 (Lemma WZ) | `wall_hex_proof.py` / `.log` | 57ff7e0; Lean 27a84db / 4b4d904 |
 | FI-P | (I) seam-P hexagons: (1a)/(1b), and Z in {S_xi(a) < xi < S_xi(b), eta > f(xi)} | cert + written (Minkowski-sum step); audited by referee 3b | L11 2.5 | `pside_hex_proof.py` / `.log` | db4e56d |
-| FI-Y | (I) seam-Y hexagons: disjoint interiors at all depths and all j; no seam point inside any Z; unit intervals by the 135-degree cones | cert; audited by referee 3b | L11 3.7; three-arc test, heptagon pieces (108 strict relations on 9 pieces) | `yside_hex_proof.py` / `.log` | 665017c (script ed48263); L11 ea39733 |
+| FI-Y | (I) seam-Y hexagons: disjoint interiors at all depths and all j; no seam point inside any Z; unit intervals by the 135-degree cones | cert; audited by referee 3b (incl. degenerate-fan follow-up, B closed) | real parameter set: Lemma Y (ii)/(iii) re-certified in `ystrict_proof.py` on all 9 real pieces with strictly non-degenerate fans (1210 relations); cone nesting and unit-interval parts (fan-independent): `yside_hex_proof.py` Part 4; L11 3.7 | `ystrict_proof.py` / `.log`; `yside_hex_proof.py` / `.log` | 251745f (fix), 0853b6f (audit `docs/referee_3b_degenerate.md`); 665017c; L11 ea39733 |
 | FII-PW | (II') contacts injective, seam-P and walls (disjoint intervals: open strips; nested: strictly decreasing eta) | written | L10 11.5 (II') | `lemmaG_checks.py` | ce3eb89 |
-| FII-Y | (II) seam-Y within a unit interval: S1-S4 at every real node (96 strict relations on the real covering j <= -3, j = -2..3, j >= 4); derivation of (II) from S1-S4 | cert (S1-S4) + written (derivation); audited by referee 3b | statement and derivation L10 12.5; certificate L11 3.8 | `ystrict_proof.py` / `.log`, `bern2.py` | 18ddd60 (script 2c5e7f4); L10 cfd7cff; L11 ea39733 (three-arc test, heptagon pieces) |
+| FII-Y | (II) seam-Y within a unit interval: S1-S4 at every real node (108 strict relations: 12 on each of the 9 real pieces j <= -3, j = -3..3 curves incl. heptagons, j >= 4); fans certified strictly non-degenerate; derivation of (II) from S1-S4 | cert (S1-S4) + written (derivation); audited by referee 3b (degenerate-fan audit: no issue) | statement and derivation L10 12.5; certificate L11 3.8 | `ystrict_proof.py` / `.log`, `bern2.py` | 251745f; 18ddd60; L10 cfd7cff; L11 ea39733 (three-arc test, heptagon pieces); 0853b6f |
 | FII-S3 | S3 corner: exact r^2 asymptotics; the degenerate points Q = tau^-5, tau^5 are not real | cert (supporting; absorbed into FII-Y); audited by referee 3b | L10 12.2, 12.4 | `s3_asym.py`, `s3_check.py`, `s3_corner.py` | a82d813, 2625b25 |
 | FII-U | (II) seam-Y across unit intervals: root contacts of I_n strictly inside / outside the 135-degree cones | cert; audited by referee 3b | L11 4.4 | `yunit_contacts.py` / `.log` | 8299b02 |
 | FII-X | cross-family contact distinctness: seam and wall contacts coincide only at z_(n,n+1) | cert; audited by referee 3b | L11 4.5 | `crosscontacts.py` / `.log` | 0525507, log f49074c |
@@ -330,7 +334,8 @@ sentence. We do not re-prove it, and it is a citation-level input in the same se
 ## 6. Citations, and how the open-input list was closed
 
 No input is open. Each former open input and where it was closed (details in the ledger, sec. 4.2):
-* (G2c-side) per family: walls FI-W; P side FI-P; Y side FI-Y + FII-Y + FII-U + S-Y. The hexagon-level (1a)/(1b) route of the
+* (G2c-side) per family: walls FI-W; P side FI-P; Y side FI-Y + FII-Y + FII-U + S-Y (with "valid fan" as in sec. 0.1 (b):
+  three-arc test plus strictly positive orientations on the real pieces; fan triangles read as convex hulls). The hexagon-level (1a)/(1b) route of the
   earlier sec. 6.1 is superseded for the Y side by L10 11.5: interiors (I) + contact injectivity (II') + (a) give the
   fill-level statement F directly. The strict-convexity step of the earlier 6.1 is now 11.5 (a).
 * Referee 2's (alpha)-(gamma) and the Lemma G list: E1-E3, B1, B2, B4 (written + checks), (alpha_Y), (alpha_P), cross-family
@@ -384,7 +389,8 @@ referee 3a. All findings are closed. The list stays as the reading order for any
    * The theta-curve step; the corner step (R_n shrinks to the corner); the face fix for all three families.
    * Topological, many cases, and new. It consumes exactly the ledger rows S-*, G-*, F and FII-X.
 2. **Script-to-object interface of the certificates.** [Refereed: referee 3b, `docs/referee_3b.md` and follow-up 411fd6e; all
-   11 cert rows sound; B1, B2 fixed by L11 f2197dd, bb31091, ea39733.] For each cert row, check that:
+   11 cert rows sound; B1, B2 fixed by L11 f2197dd, bb31091, ea39733. Degenerate-fan follow-up (from the Lean
+   formalisation): one B, closed by a certified run (`docs/referee_3b_degenerate.md`, 0853b6f; fix L11 251745f).] For each cert row, check that:
    * the script's normalised object (the octagon / pentagon / Minkowski containers, H(r), the eps or (s, q)
      parametrisation) is exactly L10's definition;
    * the real nodes are covered by the parameter set certified. For the Y side: Q = rho_0 tau^{2j} only (L10 Thm 4,
