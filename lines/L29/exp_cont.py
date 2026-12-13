@@ -1,0 +1,141 @@
+"""Non-oracle domains: the piece-level system with domains from the CONTINUUM piece map (L14 evaluator, cont29.py).
+
+For each continuum piece with >= minpiece cells whose Hessian has a known periodic pattern (catalogue = patterns seen
+in the segmentation; patterns are W-independent [L15, certified], so this uses no integer data of the target width):
+  domain = the piece's continuum region eroded by delta cells;
+  versions = every lattice translate / integer linear part with linear part within K (sup norm, lattice units) of
+             the continuum slope L * grad q;
+  free cells = everything else.
+Exactness is decided by the criterion (pieces.criterion, proved equivalent to G(theta*) = U*), then optionally by the
+actual least solution from the proved lower bound.
+usage: python exp_cont.py W [--K 3] [--deltas 0,1,2,4,8] [--minpiece 200] [--solve DELTA]
+"""
+import sys, time, argparse, json
+from fractions import Fraction as Fr
+import numpy as np
+from scipy.ndimage import binary_erosion
+from common29 import load_identity
+from seg29 import segment_U
+from catalog import Canon
+from pieces import System, criterion, real_lower_bound
+from cont29 import continuum
+
+
+def catalogue(pats):
+    cat = {}
+    for P in sorted(pats, key=lambda P: -len(P.ys)):
+        key = tuple(float(x) for x in P.A)
+        cat.setdefault(key, P)
+    return cat
+
+
+def match(cat, A, tol=1e-7):
+    for k, P in cat.items():
+        if max(abs(k[0] - A[0]), abs(k[1] - A[1]), abs(k[2] - A[2])) < tol:
+            return P
+    return None
+
+
+def build(W, U, H, cont, cat, delta, K, minpiece, log=print):
+    Hq, Wq = U.shape
+    L_ = W + 1
+    PID = cont["PID"]; plist = cont["plist"]
+    cnt = np.bincount(PID[PID >= 0].ravel(), minlength=len(plist))
+    Sy = System(W, H, Hq, Wq)
+    dom = np.zeros((Hq, Wq), bool)
+    stats = dict(pieces_big=0, pieces_matched=0, cells_big=0, cells_matched=0)
+    for pid in np.nonzero(cnt >= minpiece)[0]:
+        p = plist[pid]
+        A = (p[0], p[1], p[2])
+        stats["pieces_big"] += 1; stats["cells_big"] += int(cnt[pid])
+        P = match(cat, A)
+        if P is None: continue
+        stats["pieces_matched"] += 1; stats["cells_matched"] += int(cnt[pid])
+        m = PID == pid
+        if delta > 0: m = binary_erosion(m, iterations=delta)
+        if not m.any(): continue
+        ys, xs = np.nonzero(m); cells = ys * Wq + xs
+        C = Canon(P)
+        bc = (Fr(L_ * p[3]).limit_denominator(10 ** 6), Fr(L_ * p[4]).limit_denominator(10 ** 6))
+        for (tx, ty, mx, my, bx, by) in C.versions([bc], K):
+            Sy.add_version(cells, C.eval_version(xs + 1, ys + 1, tx, ty, mx, my), tag=(int(pid), (bx, by), tuple(P.A)))
+        dom |= m
+    Sy.R = ~dom.ravel()
+    Sy.finalize()
+    return Sy, dom, stats
+
+
+def score(Sy, k, G, U, pats, mincells=20):
+    """piece integers determined by the system: a true sub-patch (segmentation of U*, >= mincells quarter cells) is
+    determined if at some domain cell of it the least solution's value is attained by a version with the sub-patch's
+    Hessian and linear part (then the version IS the sub-patch's function, constant included)."""
+    Hq, Wq = U.shape
+    Uf = U.ravel()
+    nv = Sy.nv
+    VG = Sy.G(k, np.full(Sy.n, np.int64(1) << 60))
+    # attaining version per covered cell (one of them)
+    val = k[Sy.pv] + Sy.pf
+    att = val == VG[Sy.pc]
+    cell_ver = {}
+    for c, v in zip(Sy.pc[att], Sy.pv[att]):
+        cell_ver.setdefault(int(c), set()).add(int(v))
+    tot = det = tc = dc = 0
+    for P in pats:
+        q = (P.ys < Hq) & (P.xs < Wq)
+        if q.sum() < mincells: continue
+        cells = P.ys[q] * Wq + P.xs[q]
+        tot += 1; tc += len(cells)
+        ok = False
+        for c in cells:
+            for v in cell_ver.get(int(c), ()):
+                tag = Sy.ver_tag[v]
+                if tag is not None and tuple(tag[1]) == tuple(P.beta) and tuple(tag[2]) == tuple(P.A) and VG[c] == Uf[c]:
+                    ok = True; break
+            if ok: break
+        if ok: det += 1; dc += len(cells)
+    return dict(subpatches=tot, subpatches_determined=det, subpatch_cells=tc, subpatch_cells_determined=dc,
+                cells_from_versions=int(((VG == Uf) & (VG <= G)).sum()))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("W", type=int); ap.add_argument("--K", type=float, default=3)
+    ap.add_argument("--deltas", default="0,1,2,3,4,6,8"); ap.add_argument("--minpiece", type=int, default=200)
+    ap.add_argument("--solve", type=int, default=None)
+    ap.add_argument("--catW", type=int, default=None, help="width whose segmentation supplies the pattern catalogue")
+    ap.add_argument("--start", default="uR", help="uR (proved lower bound) or V (continuum, measured lower bound)")
+    o = ap.parse_args()
+    eq, U, H, src = load_identity(o.W)
+    from prep import segmentation
+    sg = segmentation(o.W)
+    pats = sg["pats"]
+    cat = catalogue(segmentation(o.catW)["pats"] if o.catW else pats)
+    cont = continuum(o.W, H)
+    for delta in [int(x) for x in o.deltas.split(",")]:
+        t0 = time.time()
+        Sy, dom, st = build(o.W, U, H, cont, cat, delta, o.K, o.minpiece)
+        c, E = criterion(Sy, U)
+        res = dict(W=o.W, K=o.K, delta=delta, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
+                   free_frac=round(float(Sy.R.mean()), 4), criterion_fail_cells=int((E > 0).sum()), **st)
+        if o.solve is not None and o.solve == delta:
+            if o.start == "V":
+                lb = np.floor(cont["V"]).astype(np.int64).ravel()
+                bad = ~np.isfinite(cont["V"].ravel())
+                lb[bad] = real_lower_bound(o.W, H, *U.shape)[bad]
+            else:
+                lb = real_lower_bound(o.W, H, *U.shape)
+            k0 = np.array([np.max(lb[cl] - F) for cl, F in zip(Sy.ver_cells, Sy.ver_F)], np.int64)
+            k, g, it = Sy.solve_c(k0, lb)
+            G = Sy.G(k, g)
+            res.update(iterations=int(it), solved_wrong_cells=int((G != U.ravel()).sum()),
+                       free_raise_total=int((g - lb)[Sy.R].sum()), **score(Sy, k, G, U, pats))
+        res["seconds"] = round(time.time() - t0, 1)
+        print(json.dumps(res), flush=True)
+        if o.solve is not None and o.solve == delta:
+            import os
+            os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results"), exist_ok=True)
+            open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "cont_runs_new.jsonl"), "a").write(json.dumps(res) + "\n")
+
+
+if __name__ == "__main__":
+    main()
