@@ -232,3 +232,39 @@ The F-lattice works because heights are in {0,1}, so all patches are 0/1 chequer
   - Examples: a Sturmian/mechanical word with slope a rational function of tau, or a 3D lattice Z^3 projected along (1, tau, tau^2) with a polygonal or interval window.
   - Since Z + Z tau + Z tau^2 is a rank-3 Z-module, this is an ordinary Euclidean model set (internal space R^2). No p-adic factor is needed unless a self-similarity (multiplication by tau) is also required.
 - **Practical advice for L28's K7 class:** test whether the sequence is a mechanical word or a 1D model set with rank-3 module Z[1, tau, tau^2] (window = interval or polygon). Do not expect a substitution or self-replicating structure with factor tau. Self-similarity, if any, must come from a different (Pisot) multiplier, e.g. a unit in Q(tau)'s ring of integers. That needs checking for this field and is not done here.
+
+### F5. Berend-Frougny 1994 (for L31): exact statement and scope
+
+**Citation (Crossref-verified):** D. Berend, Ch. Frougny, "Computability by finite automata and Pisot bases", *Mathematical Systems Theory* 27 (1994) 275-282, doi:10.1007/BF01578846. Note the page range 275-282; Frougny's survey prints 274-282. I did not get the full text: the Springer page gave no abstract to my scraper, and the academia.edu copy was not tried.
+
+**Statement, as restated by Frougny** in "Non-standard number representation: computer arithmetic, beta-numeration and quasicrystals" (survey, IOS Press 2003; https://www.irif.fr/~cf/publications/cargese.pdf [read]), Sec. 4.1, citing [22] = Frougny, Math. Systems Theory 25 (1992), [7] = Berend-Frougny, and [25] = Frougny-Sakarovitch, IJAC 9 (1999):
+- **Definitions.**
+  - beta > 1 is real. A_beta = {0, ..., ceil(beta) - 1} is the canonical alphabet.
+  - A digit set D is a finite alphabet of non-negative integers.
+  - Normalisation nu_D : D^N -> A_beta^N maps any infinite word (d_j)_{j>=1} with x = sum d_j beta^-j in [0,1] onto the greedy beta-expansion of x. That is, real numbers in [0,1] and infinite words; transducers, Büchi-type.
+- "**Theorem 3** If beta is a Pisot number then for every alphabet D of non-negative digits normalization nu_D on D is computable by a finite transducer. Conversely, if beta is not a Pisot number, then for any alphabet D of non-negative digits, D ⊇ {0, ..., floor(beta), floor(beta)+1}, the normalization nu_D on D is not computable by a finite transducer."
+- "The transducer realizing normalization cannot be sequential."
+- Pisot means "an algebraic integer > 1 such that all its algebraic conjugates are smaller than 1 in modulus."
+- Attribution: the direct (Pisot) half is Frougny 1992. The converse is Berend-Frougny 1994. Its proof goes through the zero automaton: recognisability of the representations of 0 on the alphabet {-c, ..., c}.
+
+**Hypotheses, summarised:**
+- beta is any real > 1. No algebraicity is assumed for the converse.
+- The alphabet is finite, non-negative, and must contain {0, ..., floor(beta)+1} for the converse.
+- The normalisation is greedy expansions of reals in [0,1] (infinite words).
+- Finite-word (integer) versions for linear numeration systems U are in Frougny 1992 and Frougny-Sakarovitch 1999. Those are not checked here.
+
+**Application to L31's base 1/lambda**, with lambda such that 1/lambda is the real root of 4x^3 - 11x^2 + 10x - 7. My numerics: 1/lambda = 1.92322773, complex conjugates 0.41339 +- 0.85967 i (modulus 0.95390).
+- 1/lambda is **not an algebraic integer** (leading coefficient 4), hence **not Pisot**. So the converse half applies directly: for every non-negative digit alphabet D ⊇ {0, 1, 2}, normalisation in base 1/lambda is **not** computable by a finite transducer.
+- Note that the conjugate moduli < 1 do not help, since integrality fails.
+- 2 tau (an algebraic integer, but with a conjugate of modulus 1.527) is likewise not Pisot. The same conclusion holds for base 2 tau.
+- **Caveat:** this is the real-number (infinite-word, greedy) normalisation. A finite-automaton structure in another sense is not excluded by this theorem. Examples: automatic recognition of a particular integer sequence, or a non-greedy representation.
+
+**What does treat non-integral algebraic bases:**
+- **Rational bases p/q:** S. Akiyama, Ch. Frougny, J. Sakarovitch, "Powers of rationals modulo 1 and rational base number systems", *Israel J. Math.* 168 (2008) 53-91, doi:10.1007/s11856-008-1056-4 (Crossref-verified; not on arXiv; not read).
+  - From my memory of the abstract: every positive integer has a unique finite representation in base p/q with digits {0, ..., p-1}, and the language of these representations is **not context-free** (so a fortiori not regular).
+  - This is the standard reference showing that non-integral algebraic bases leave the finite-automaton world.
+- Follow-ups [titles verified on arXiv]:
+  - Akiyama-Marsault-Sakarovitch, "Auto-similarity in rational base number systems", arXiv:1305.6757;
+  - Marsault-Sakarovitch, "On sets of numbers rationally represented in a rational base number system", arXiv:1208.5412 (CAI 2013);
+  - Morgenbesser-Steiner-Thuswaldner, "Patterns in rational base number systems", arXiv:1203.4919 (J. Fourier Anal. Appl. 19 (2013)).
+- **Non-integral algebraic, non-rational bases (like 1/lambda):** no automata-theoretic positive result found. The Pisot/Salem obstruction (Meyer) and the Berend-Frougny converse both point to no finite-automaton normalisation.
