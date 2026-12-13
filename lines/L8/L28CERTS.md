@@ -1,6 +1,6 @@
 # L28 certificates in the L8 build
 
-Source: `lines/L28/lean/L28Certs.lean` at commit 9a5732f (branch `claude/sleepy-newton-ik980m`), copied to
+Source: `lines/L28/lean/L28Certs.lean` at commit 9ffa4e5 (branch `claude/sleepy-newton-ik980m`; the file is byte-identical to 9a5732f), copied to
 `SandpileL8/L28Certs.lean` with one header comment line giving the source; imported by `SandpileL8.lean` (default
 target, so it is checked by the `build` job and listed in `AxiomCheck.lean`).
 
