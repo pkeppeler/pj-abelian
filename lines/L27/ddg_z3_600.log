@@ -1,0 +1,10 @@
+  (k, n) pairs observed: [(2, 2), (2, 3), (3, 2)]
+   ('POS affine in k (series)', True) 8
+   ('POS n-independent per (label triple, k)', True) 6
+   ('W witnesses exist', True) 24
+   ('Z: pole version SAT (non-vacuity)', True) 8
+   ('Z: split-tip junction impossible', True) 8
+   ('chain index known (parent chain reaches a DDU/DFU circle)', True) 12
+   ('encoding equals real tiles cell for cell', True) 24
+   ('model series', 8) 1
+RESULT PASS
