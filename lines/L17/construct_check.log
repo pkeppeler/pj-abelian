@@ -1,0 +1,26 @@
+A. band amplitudes: max |l17core - l10core| over pieces = 2.2e-16
+
+B/C. tau = 1.714805916733987, lam = 0.519959225036774, mu = 0.176823238819493, rho* = 1.362794139866048, depth 9
+special aspect ratios rho_m = (tau^m+1)/(tau^m-1) (Q hits 1 for odd m, the S3 corner Q = tau^(+-5) for even m):
+   m=4: 1.261544, m=5: 1.144637, m=6: 1.081878, m=7: 1.046946, m=8: 1.027112
+      rho      xiL     etaT     gapP     gapY    gapWt    gapWl  wallres min|LY|/LP     Pi-Y  PiYdist #Yxi>xiL   Pi-Pxi  Pi-Peta     Ytop    Pleft E3(xi,eta,etamin)
+ 1.000000  0.29158  0.29158  2.4e-16  2.6e-16  6.9e-17  6.9e-17  1.7e-16  1.000e+00  4.9e-08  4.9e-08     1349  4.9e-08  0.00002  8.6e-05  8.6e-05 (1.6e-07, 0.2084, 2.1e-02)  centre res 3e-16
+ 1.020000  0.30307  0.28592  2.7e-16  2.6e-16  2.8e-17  2.8e-17  2.8e-17  1.187e-01  2.4e-04  2.4e-04     1238  2.4e-05  0.00002  8.6e-05  8.7e-05 (8.5e-05, 0.2230, 2.2e-02)  centre res 1e-16
+ 1.050000  0.32030  0.27743  3.5e-16  2.8e-16  6.9e-17  5.6e-17  2.8e-16  3.075e-02  6.0e-04  6.0e-04     1126  6.0e-05  0.00002  8.6e-05  8.9e-05 (2.1e-04, 0.2435, 2.2e-02)  centre res 6e-16
+ 1.100000  0.34903  0.26329  9.2e-17  9.7e-17  2.8e-17  5.6e-17  2.8e-17  1.723e-01  1.2e-03  1.2e-03      991  1.2e-04  0.00002  8.7e-05  9.2e-05 (4.2e-04, 0.2755, 2.2e-02)  centre res 1e-16
+ 1.144637  0.37467  0.25066  1.7e-16  1.7e-16  2.8e-17  5.6e-17  1.1e-16  8.627e-17  1.7e-03  1.7e-03      852  1.7e-04  0.00002  8.8e-05  9.5e-05 (6.1e-04, 0.3038, 2.3e-02)  centre res 2e-16
+ 1.200000  0.40648  0.23500  3.1e-16  2.3e-16  4.2e-17  8.3e-17  1.9e-16  1.482e-01  2.4e-03  2.4e-03      637  2.4e-04  0.00002  8.9e-05  9.9e-05 (8.5e-04, 0.3352, 2.3e-02)  centre res 2e-16
+ 1.261544  0.44183  0.21758  1.3e-16  1.4e-16  1.4e-17  2.8e-17  2.8e-17  2.633e-01  3.2e-03  3.2e-03      450  3.1e-04  0.00002  9.0e-05  1.0e-04 (1.1e-03, 0.3702, 2.4e-02)  centre res 1e-16
+ 1.300000  0.46393  0.20670  5.3e-16  4.2e-16  2.8e-17  8.3e-17  3.1e-16  2.065e-01  3.6e-03  3.6e-03      301  3.6e-04  0.00003  9.1e-05  1.1e-04 (1.3e-03, 0.3920, 2.4e-02)  centre res 4e-16
+ 1.340000  0.48690  0.19539  2.6e-16  2.4e-16  2.8e-17  5.6e-17  5.6e-17  1.543e-01  4.1e-03  4.1e-03      138  4.0e-04  0.00003  9.2e-05  1.1e-04 (1.4e-03, 0.4147, 2.5e-02)  centre res 1e-16
+ 1.362794  0.50000  0.18894  4.7e-16  3.3e-16  4.2e-17  8.3e-17  3.9e-16  1.272e-01  4.4e-03  4.4e-03        0  4.3e-04  0.00003  9.2e-05  1.1e-04 (1.5e-03, 0.4276, 2.5e-02)  centre res 6e-16
+min margins over the grid: Pi-Y vertex 4.93e-08, Pi-Y hexagon distance 4.93e-08, Pi-P(eta) 1.83e-05
+   (Pi-P eta, Ytop, Pleft -> 0 with depth because wall hexagons accumulate at the touches (0, rho/2), (xi, 0): B1 covers them)
+
+fine scan of the Pi-Y margin, depth 7, 41 values of rho in [1, rho*]:
+   min hexagon-to-pillar-quadrant distance 1.58e-06 at rho = 1.0000 (vertex margin there 1.58e-06); at rho = 1: 1.58e-06; at rho*: 1.30e-02
+   (the margin is attained on the chain [-1/k, 0] accumulating at S(0) and tends to 0 with depth; see NOTES 3.3)
+
+D. Q-invariant: rho_0(rho) = tau^3 (rho-1)/(rho+1); node j has Q = rho_0 tau^(2j)
+   rho_5 = 1.1446368294: rho_0 = 0.3400713562 = tau^-2 (0.3400713562); nodes with Q = 1 (j = 1): 49, e.g. [-1/2, 0] |Q-1| = 2.2e-16, |z_ab - z_am| + |z_ab - z_mb| = 1.2e-15 (three Y contacts coincide)
+   rho_7 = 1.0469463295: rho_0 = 0.1156485273 = tau^-4 (0.1156485273); nodes with Q = 1 (j = 2): 20, e.g. [-3/8, -1/3] |Q-1| = 4.4e-16, |z_ab - z_am| + |z_ab - z_mb| = 1.0e-14 (three Y contacts coincide)
