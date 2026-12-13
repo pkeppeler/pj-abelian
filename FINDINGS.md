@@ -4,6 +4,34 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:08Z (librarian 9d58663; orchestrator c386828): no other maximality proof; Lemma 4.4 may drop out
+
+Librarian (`docs/library/MAXIMALITY.md`):
+- **No independent published proof** of maximality for general circles. GAFA (1208.4839) and Pegden-Smart (1708.09432)
+  cite the Annals paper for it.
+- **No erratum** for Prop. 4.3 or Lemma 10.5. The only acknowledged correction is the cutoff typo (2 -> 0) in v4.
+- **arXiv v1 (Sept 2013) of the Annals paper has a different argument.** v1 Prop. 2.3 handles Ford circles with a
+  2/3/4-boundary case split. v1 Lemma 8.5 handles general circles with a forest/cycle sketch, close to L20's Lemma A.
+  v2-v4 replaced both with the Claim-based induction that fails at q = 3. Whether v1's step survives the q = 3
+  counterexample is untested. v1 Lemma 8.5 is a prior appearance of Lemma A's idea and should be credited.
+- **Bou-Rabee (Adv. Math. 2024, 2110.07556) gets "on the boundary of Gamma" from recurrence alone,** on the F-lattice.
+
+Orchestrator (`analysis/recurrence/LEMMA_BR.md`, unrefereed): Bou-Rabee's argument written out on Z^2 in Annals
+conventions.
+- **Lemma BR.** If g = (1/2)x^t A x + o(|x|^2) is integer valued and no nonempty finite set is stable for Delta g,
+  then A is not in int Gamma.
+- **Proof.** If A + delta I were in Gamma with witness f, then the top level set of g - f would be a finite stable set.
+- **Finite-set version of Theorem R step 2.** A finite stable set cannot touch the web: there Lap = 1 forces all
+  four neighbours into the set, and the web is connected and infinite. So the set splits into stable pieces inside
+  tile interiors, and (R_T) empties each.
+
+**Consequence, if refereed:**
+- (a2) follows from (R_T) plus the web facts.
+- Annals Lemma 4.4 and the infinite-X step leave the trust base.
+- The open gap ((R_T) for every circle, via G0-G5) is unchanged.
+
+Sent to referee 8 (R8b), together with testing v1 Prop. 2.3 at q = 3.
+
 ## 2026-12-13 16:04Z (R8 af66543, L20 b3972fc, merged): R8's c <= 1500 run; L20 fixes applied
 
 - Referee 8's own implementation (no project imports) matched L20's stepA.log exactly to c <= 1500: 678,144 clusters

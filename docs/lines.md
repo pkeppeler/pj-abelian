@@ -37,7 +37,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | DONE, refereed by R8 (no fatal error; R8 fixes applied in b3972fc, merged) (e9561f1 merged): Lemma A + Thm R proved; (a2) cert c<=600 (crosscheck PASS 1228 circles); G1-G5 cert c<=1500; G2,G3,G5 open in general |
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
-| R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93 merged): no fatal error; Lemma A PASS, Thm R and inputs PASS WITH FIXES; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500, af66543 merged) |
+| R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543 merged): no fatal error; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500). Follow-up R8b: referee Lemma BR; test Annals v1 Prop 2.3 at q=3 |
 | L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | topological route: single-tile abs(X)=2, Step B classification, chain layout |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | finite-type route for chain layouts (kill criterion: type count grows) |
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | line-check of Annals Lemma 7.3, Thm 7.4, secs. 8-9, Lemma 10.1-10.3 |
