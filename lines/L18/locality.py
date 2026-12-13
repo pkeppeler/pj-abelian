@@ -138,22 +138,38 @@ def run(W, a, b, side, path, work, modes=("exact", "formula", "continuum", "cont
     tri = interstice(pcs, z, path)
     out, lab = interstice_outline(pcs, z, tri)
     oc = np.array([D.to_cell(p) for p in out])
-    r0, r1 = int(oc[:, 0].min()) - 6, int(oc[:, 0].max()) + 7; c0, c1 = int(oc[:, 1].min()) - 6, int(oc[:, 1].max()) + 7
+    pad_ = 6 + max(0, -int(os.environ.get('L18_ERODE', '0')))
+    r0, r1 = int(oc[:, 0].min()) - pad_, int(oc[:, 0].max()) + pad_ + 1; c0, c1 = int(oc[:, 1].min()) - pad_, int(oc[:, 1].max()) + pad_ + 1
     rr, cc = np.mgrid[r0:r1, c0:c1]
     mask = Path(oc).contains_points(np.c_[rr.ravel(), cc.ravel()]).reshape(rr.shape)
     mask[[0, -1], :] = False; mask[:, [0, -1]] = False
+    ERODE = int(os.environ.get("L18_ERODE", "0"))
+    if ERODE < 0:   # grow the region outward into the bounding patches (layer moves away from the arcs)
+        mask = binary_dilation(mask, iterations=-ERODE); mask[[0, -1], :] = False; mask[:, [0, -1]] = False
+    elif ERODE:
+        from scipy.ndimage import binary_erosion
+        mask = binary_erosion(mask, iterations=ERODE)
+        lab_, n_ = label(mask)                       # keep the largest piece (erosion can cut the cusps off)
+        if n_ > 1: mask = lab_ == (np.bincount(lab_.ravel())[1:].argmax() + 1)
     layer = binary_dilation(mask) & ~mask
     Uex = D.U[r0:r1, c0:c1].astype(np.int64)
     # assign layer cells to the nearest arc's piece
     lc = np.argwhere(layer)
     dd = ((lc[:, None, :] - (oc[None, :, :] - [r0, c0])) ** 2).sum(-1)
     owner = lab[dd.argmin(1)]
-    res = dict(W=W, gap=[str(a), str(b)], side=side, path=path, pieces=[int(t) for t in tri],
+    res = dict(W=W, gap=[str(a), str(b)], side=side, path=path, erode=int(os.environ.get("L18_ERODE", "0")), pieces=[int(t) for t in tri],
                hess=[[str(x) for x in pcs[t].circ.hess()] for t in tri], cells=int(mask.sum()), layer=int(layer.sum()),
                size_cells=float(np.ptp(oc, 0).max()))
     maps = {}
+    corners = np.array([D.to_cell(z[(tri[s_], tri[(s_ + 1) % 3])]) for s_ in range(3)]) - [r0, c0]
+    lcd = np.sqrt(((lc[:, None, :] - corners[None]) ** 2).sum(-1)).min(1)   # layer cell -> nearest corner contact
+    Bform = None
     for mode in modes:
         B = Uex.copy()
+        if mode.startswith("fcusp"):
+            rc = float(mode[5:]); B = Bform.copy()
+            near = lc[lcd <= rc]; B[near[:, 0], near[:, 1]] = Uex[near[:, 0], near[:, 1]]
+            res[f"{mode}_layer_mismatch"] = int((B[layer] != Uex[layer]).sum())
         if mode in ("formula", "continuum", "contaffine"):
             B[layer] = 0
             for t in tri:
@@ -200,6 +216,9 @@ def run(W, a, b, side, path, work, modes=("exact", "formula", "continuum", "cont
             if mode == "continuum":
                 c0f = np.median(Uex[layer] - B[layer]); B[layer] += int(np.round(c0f)); res["continuum_c0"] = float(c0f)
             res[f"{mode}_layer_mismatch"] = int((B[layer] != Uex[layer]).sum())
+            mm = B[lc[:, 0], lc[:, 1]] != Uex[lc[:, 0], lc[:, 1]]
+            res[f"{mode}_layer_mismatch_corner_dist_q50_max"] = [float(np.median(lcd[mm])), float(lcd[mm].max())] if mm.any() else None
+            if mode == "formula": Bform = B.copy()
             res[f"{mode}_layer_maxdev"] = int(np.abs(B[layer] - Uex[layer]).max())
         V0 = lower_bound(mask, B)
         t = time.time(); V, log = lsolve(V0, mask)
@@ -232,6 +251,6 @@ if __name__ == "__main__":
     work = os.environ.get("L18_WORK", ".")
     res, maps = run(W, a, b, side, path, work)
     print(json.dumps(res))
-    tag = f"loc_{side}{a}_{b}_{path or 'root'}_W{W}".replace("/", "o")
+    tag = f"loc_{side}{a}_{b}_{path or 'root'}_W{W}".replace("/", "o") + (f"_e{os.environ['L18_ERODE']}" if os.environ.get("L18_ERODE", "0") != "0" else "")
     json.dump(res, open(os.path.join(work, tag + ".json"), "w"))
     np.savez_compressed(os.path.join(work, tag + ".npz"), **maps)
