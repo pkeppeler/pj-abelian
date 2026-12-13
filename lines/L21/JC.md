@@ -153,3 +153,42 @@ Candidate unified statement (UA) [open, cert only via JC and CC data]:
 
 JC is (UA) with U = B or C and V = A. CC at triple-point corners is (UA) with U = T and V a neighbour tile. CC
 at arc corners (all three outside squares in one neighbour tile) is a different configuration.
+
+### 2.6 Bridge test: is Q_i the image of an A-world piece? No, and it cannot be [proved given dev(A) = 1; cert]
+
+This is the orchestrator's test of L27 CH.md sec. 4. Script `jc_world.py` (log `jc_world_300.log`, PASS).
+
+**Construction.** A's world is built by transporting A by its own lattice. The ghost neighbour is
+N = A + λ (λ = ±v_j(C_A)) owning s_i + e, together with N's hierarchy. Every A-world piece carries the restriction
+of G_A (Def. 9.3 / Lemma 9.4 [cited]).
+
+**Sanity check.** The real split child P_i is reproduced exactly as an A-world piece (same set, same extension):
+752/752 at c <= 150. Every junction has exactly one ghost N owning s_i + e.
+
+| c <= 300, split-child witnesses | count |
+|---|---|
+| Q_i equals an A-world piece (set and extension) | 0 / 2408 |
+| Q_i is in one chain with an A-world piece owning s_i + e | 0 / 2408 |
+| Q_i equals an A-world piece as a set only | 56 / 2408 |
+| (A-world piece owning s_i + e)(y) - G_{Q_i}(y) | always exactly 1 |
+| dev(A) = G_A(y) - g(y) | 1, all 2408 (centre included) |
+| G_{P_i}(y) - g(y) | 0, all 2408 |
+
+The 2408 rows are the 2304 junction witnesses plus 104 centre witnesses. The failure is the same in the local
+(1376) and non-local (928 + 104) descent classes. The 40% split is irrelevant here.
+
+**Why it must fail [proved, given dev(A) = 1, which is cert: L27 boundary_check 300 and this log].**
+- Any A-world piece W containing y has G_W(y) = G_A(y) = g(y) + 1. This is L27's identity lemma, BOUNDARY.md sec. 4.
+- Any C0-world piece Q containing y has G_Q(y) = g(y).
+- So no A-world piece containing y has the global extension of Q_i. In particular, no member of the A-world
+  Lemma S chain that reaches y does.
+- JC's chain {P_i, Q_i} is a genuinely C0-world chain. Its value at y is g(y), whereas the A-world chain has
+  g(y) + 1 there. P_i is an A-world piece, but G_{P_i}(y) = g(y) = G_A(y) - 1, so P_i is **not** in the A-world
+  chain through y. The tower from A down to P_i is exactly
+  where the ghost value at y drops by one.
+
+**Consequence.** (E) does not reduce to "Lemma S in A's world plus an identification of worlds". The worlds differ
+at y by exactly dev(A) = 1 (L27's D = δ_y, or affine in the 28 + 28 same-unit-circle cases; here the 56 same-set
+cases). Any world comparison has to carry that correction. That is (A2'), whose open content is D(y) <= 1, i.e.
+the same gap. Following the orchestrator's fallback, the route for (E) is the R/S descent at the split, without
+Lemma 9.6.
