@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:24Z (L23 M61 c48201c, L29 c6136e0/bdda8c0, R21 1faebea, R20 7648515; merged ef38f6e)
+
+- R21 on L27 W2 10.16 (DT2(b)): PASS WITH FIX. Clean rerun byte-identical; exhaustive 12-face search; every match an exact identity; R21's independent reimplementation agrees 36/36. Fixes: the step "Prop A uniqueness, so the match is the successor" needs the vertex argument (rho(f)+lambda is a common vertex, hence x by Lemma 7.3 IH, and rho is distinct mod L by P4); drop the Diamond-only dt1_z3 citation; cite 11.20 for unit-parent Q. Gap in the checker: the same/opposite sign table is NOT gated by dt2b_sym (sign-swap mutants still PASS there), though the pole conclusion needs only parity, which is gated. New: mirror-Q DT2(b) follows directly from the same identity search. DT2(b) now has three derivations: L27, L32 (independent, 36/36) and R21's reimplementation.
+- R20 on 10.15 (DT1, gated dt1_z3): PASS. All gates SAT. R20 added gates for the 24 non-touching keys (G1) and non-tip (G2), and checked against real tiles with no z3: T5 touches exactly on rotation pairs (600/600), never reversed. NIT: L27's m+1 mutant bites only one UNSAT family; for the other two, the gates carry non-vacuity. Upgrade: 10.13's N3 at level 0 is [proved] by the touching-triple argument. 10.12's "(E1) never occurs" is still unfixed. So R20 has now refereed all of 10.11-10.15.
+- L23 M61, REPORT 11.23: with Annals' figure slopes on G(q)'s pieces, (S-inst) holds at 8,920 terminal faces and LAT/SLOPE at 10,816 split children to 1500 [cert], with a mutant (a_0k = +i a_k0) that fails, except on T4 SLOPE, which this mutant does not touch (stated). Remaining: (S-trace), the actual trace members carry the figure slopes (L27), and (S-id), the symbolic proof given (S-inst) (L23).
+- L29 answers (PIECES.md 3c):
+  - Start independence is proved (Theorem 4: Kleene from any lower bound reaches the unique least solution). At W = 600, an identity-free proved lower bound and L14's V give the same grid. At 4800, V <= U* is measured, not proved.
+  - What came from identity data: the pattern catalogue (but replacing it with 7801's gives 97.8%, so it is not needed), K = 2.5 (fitted), and delta/block/minpiece (tuned with criterion scans that evaluate U*).
+  - Not from identity data: the continuum piece map and W.
+  - The peel uses only Dhar burning on the current grid.
+  - So the exact final grid does not depend on the tuning; the 97.7% figure does. A fresh referee will check Theorem 4, Lemma 2 and Lemma 7 before any README claim.
+- Reruns of all new scripts queued (rr92). README update for DT2(b) and the gates waits for the gated dt1_z3 rerun.
+
 ## 2026-12-13 22:22Z (orchestrator: corner zoom strip; rerun status)
 
 - New figure script analysis/figures/render_zoom.py: successive zooms into the grid corner, each by 1/lambda (lambda = tau^2/(tau^2+tau+1) = 0.5199592250), from a verified identity. On 28800 x 43200 the corner looks the same through about 7 frames (7200 down to 142 cells across) before single cells show; on 4800 x 7200 the same frames break up about 2.7 frames earlier (frame 5 is 46 cells there, 274 at 28800), matching ln 6 / ln(1/lambda) = 2.74. The figure is staged and goes into the README with the 28800 hero swap, after my independent rerun of 28800. The user approved the strip.
