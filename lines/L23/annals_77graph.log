@@ -1,5 +1,8 @@
 P3: V = 6 tile orbits, E = 18 edge orbits, F = 12 face orbits, V - E + F = 0
     vertex degrees: {'T1+': 8, 'T1-': 8, 'T2+': 6, 'T2-': 6, 'T3+': 4, 'T3-': 4}
+P3 lift (S): loops 0, edge orbits 18
+P3 lift (C): copies of T1+ reached at offsets generating a sublattice of index 1
+P3 lift (O): coherent orientation of the 12 face orbits: True
 P4 rho table (face orbit | source):
   FACE T1+@(0, 0) T1-@(0, 0) T2+@(0, 0) | SOURCE T-only face ('T1+', 'T1-', 'T2+') -> (Q2+, S3-, T2+) T4 for Q2 [P2] + L+ argument
   FACE T1+@(0, 0) T1-@(0, 0) T2-@(0, 0) | SOURCE T-only face ('T1+', 'T1-', 'T2-') -> (Q3+, S2-, T2-) T4 for Q2 [P2, reflection] + L+ argument

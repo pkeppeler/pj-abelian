@@ -1,0 +1,7 @@
+108 no Q4 (c4 = 0 or degenerate)
+732 ('(R) holds', True)
+366 (('Q2+', 'S3-', 'S4+'), 'orient A', 'touching')
+366 (('Q2+', 'S3-', 'S4+'), 'orient M', 'touching')
+366 (('Q3+', 'S2-', 'S4+'), 'orient A', 'touching')
+366 (('Q3+', 'S2-', 'S4+'), 'orient M', 'touching')
+# RESULT PASS
