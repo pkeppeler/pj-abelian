@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:51Z (orchestrator): batch merge, README corrections from P1's issues log, librarian links
+
+**Merged** (each scope-checked to its own directory): L27 badb16d + b3b4bc8 + 71946f3 (Fact 1'; (U') given (PA_1)),
+L21 79bb020 + db07965 + e15a1cd ((F1)/(F1-base) reductions), L24 784201a + 48405db + ef74c88 + 0a5086d + a461c44
+((LE), (SS), (DS) proved; (N1) cert 1500), L30 66d12b8 + 9ac1bb9, R14 2c41bd9 (sec. 13), L28 7460c10 + c55c35e +
+3a45179, L23 adc638f + e53f501, L29 1b959e9, L31 11fdba4, L26 eed3c0e + 918ccec, P1 4418723 + 8a1221a, librarian
+a0355ac + 493ee54. L8 c8e3e4c / 88e60c0 / 0aa9f5a not merged yet (CI still running). Clean-copy reruns of the new
+proof scripts are running.
+
+**README corrected** per `docs/paper/ISSUES.md` (P1):
+- E1/E2: prediction record stated as it is: 13200 predicted 8996, measured 8995 (off by one); 14400, 19200, 24000
+  committed after their runs started. Removed "every prediction came out right".
+- E3: h interval from the 19200/24000 caps is [0.681391, 0.681429] (width 3.8e-5); 28800 separates the cubic
+  (19625) from 0.681425 (19626). My earlier chat remark that 28800 would not discriminate was wrong.
+- E4: the excluded alternative beta came from L2's tau_X = 1.722, later withdrawn; README now says so.
+- E5/E6/E8/E9: measured values switched to L1's preferred fits and current fits.txt; lambda from 12 widths;
+  tau from 43 squares, conditional on x0 = 1/(2 tau).
+- E7: c(W) examples were switch heights; now c = 13083 (19200), 16354 (24000).
+- E10: 41/60 is the ordinary offset at multiples of 60, not a plateau.
+- F1/F2/F3/F4/F9: certified ranges 150 to 1500 by statement; maximality for general circles cites the lower half
+  of 10.3, so the lower bound shares the open statements; referee confirmation stated per item (6.1 and 7.3 scope
+  not refereed); 9.6 false as stated at Ford tiles; error count corrected.
+- D1: the Marguin / Le Borgne-Rossin attributions are marked second-hand and unverified; the HAL text we read
+  does not discuss the flip.
+
 ## 2026-12-13 19:45Z (reproducibility checks; P1 paper line)
 
 - **L29 W = 600 does NOT rerun from a clean copy.** In a full `git archive HEAD` checkout with scikit-image installed, exp_cont.py 600 fails after 584 s: L29's pieces.py shadows L6/ustar's pieces module, and the leftwall import fails. It probably works in L29's container only through a cached continuum. Until L29 fixes it, the W = 600 exactness result is [cert, not reproduced by the orchestrator].
