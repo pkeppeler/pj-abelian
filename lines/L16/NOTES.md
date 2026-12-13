@@ -183,4 +183,78 @@ the full graph degree being 4). This is the forbidden-subconfiguration test.
   its boundary passes through cells where v is unknown, and bounding v there to O(L) is the same problem again.
   I did not construct either barrier. **Status: Lemma C proved; (N1) still open.**
 
+### 4.5 Does Pegden-Smart Thm 22 apply? (orchestrator task; quotes from docs/library/PS_THM22.md on claude/sleepy-newton-ik980m)
+**Verdict: not with any input that exists. It would apply given one new lemma (eps-approximation of u*). The route
+that lemma suggests (one LPS pattern per piece) is blocked by the residue exponent. And if the lemma were proved, the
+resulting window would say nothing at any size we can compute.**
+
+Statements [cited, PS 2020, arXiv 1708.09432v2]:
+* (1) u_n = least integer u with Lap u <= 2 in nOmega and u >= 0 outside, for Omega bounded and convex.
+* Def. 21: u-bar is eps-approximated if, for a 1 - K n^-eps fraction of x, some integer u is recurrent on
+  B_{n^(1-eps)}(x) and within K n^(2-3eps) of n^2 u-bar there.
+* Thm 22: eps-approximated implies sup |u_n - n^2 u-bar(./n)| <= L n^(2 - eps/8), with L not explicit.
+
+1. **Setting [proved, apart from one routine renormalisation].**
+   * L8's `Admissible` is: U = 0 off the grid and Lap U <= 3 on it. `Ustar` is the least such U, which is not
+     restricted in sign on the grid. So U* is exactly PS problem (1) with 3 in place of 2 and zero exterior data, on
+     Omega = (0,1) x (0, H/W). That is bounded, convex and has exterior balls.
+   * The librarian's caveat (a) about nonzero boundary data does not arise. It comes from converting to their
+     cutoff-2 normalisation via q = x1(x1+1)/2, which we do not need. I checked the orchestrator's reading against the
+     Lean definition, and it is right.
+   * Constant 3 instead of 2: Gamma_3 = Gamma_2 + diag(1,0) [proved: add or subtract q on Z^2, where there is no
+     boundary]. The analogues of their Prop. 6 follow: tr A <= 2 implies A in Gamma_3, and A in Gamma_3 implies
+     tr A <= 3.
+   * Their sec. 5 (recurrence as a maximum principle, Lemma 23 with |Lap| <= const, the Thm 22 argument) uses the
+     constant only through these bounds. [plausible; I have not read the proof line by line, and the PDF is not
+     reachable from this container.]
+   * Uniqueness of u-bar for Gamma_3 with zero data is PS Duke 2013 with the same shift. [open, routine]
+2. **What our use needs.** Thm 22's sup bound at the axis points gives E = L n^(2-eps/8) in (N1). Lemma 4.2 then gives:
+   * |c - hL| <= C n^(1 - eps/8) if (N2) also holds [N2 is measured only];
+   * |c - hL| <= sqrt(2E) + 2 = C n^(1 - eps/16) without (N2). Proof: v = 0 at row c+1 forces Q(c+1) <= E, and
+     v >= 1 wherever Q > E.
+
+   Both need u-bar = Q on the lower axis, which is PROOF.md's conditional limit identification (C1(a2), which has
+   the gap noted there).
+3. **Is u* eps-approximated? [open; the obvious route fails]**
+   * *Route A, one pattern per ball.* Inside a piece where u* is quadratic with a circle Hessian A_C, the LPS
+     odometer g_C (integer, A_C-periodic up to an affine term, period ~ sqrt(curvature)) approximates n^2 u*.
+     - Error: at most O(curvature) from the periodic part. A linear-part mismatch of at most 1 costs at most
+       n^(1-eps) <= n^(2-3eps) for eps <= 1/2.
+     - So any ball of relative radius r = n^-eps inside one piece of curvature <= n^(2-3eps) is fine, provided g_C
+       is recurrent on it. That last point is an extra cited input (LPS Annals), close to the maximality half
+       C1(a2) that has the gap.
+     - **But** a ball inside a single piece needs a piece of size >= r. So the exceptional fraction is at least the
+       area left uncovered by pieces of size >= r, about r^gamma.
+     - L18 measures gamma = 0.28 (fit over s in [1e-3, 1e-2] L) and 0.155 (per-generation law: 3x pieces, 0.843x
+       uncovered area, 1/3 size). The Apollonian heuristic 2 - 1.3057 ~ 0.69 is also < 1.
+     - Def. 21 needs this fraction <= K r with the same eps that sets the radius. For gamma < 1 that fails for every
+       eps > 0. [proved given gamma < 1; gamma is measured]
+     - The same obstruction appears for PS's own square: a triadic residue of (8/9)^k at size 3^-k gives
+       gamma = 0.107. So their one-line "Thm 15 implies alpha-approximated" must use approximants built from the
+       explicit recursive construction inside the residue, not single patterns. We have no such construction.
+       Building one is the L14/L18 generator programme.
+   * *Route B, Hessian continuity in the residue (my suggestion, not checked).* A ball that straddles many small pieces
+     can still use one pattern if D^2 u* varies by <= r across it. Then error ~ n^2 r^2 * r = n^(2-3eps), and a
+     circle of curvature ~ 1/r keeps the periodic error at O(1/r) <= n^2 r^3 when eps < 1/2.
+     - L18's size-vs-bend scatter (log-log slope -0.34, i.e. Hessian radius ~ size^2.9, very noisy) hints that deep
+       pieces have Hessian spread far below their physical size. So this route is not obviously dead.
+     - It needs three proved inputs, none of which exists:
+       (i) the full piece decomposition of u* on the rectangle, not just the cap and lower axis that PROOF.md covers;
+       (ii) a quantitative size-vs-Hessian-radius law for pieces;
+       (iii) a perimeter bound for pieces of size >= r^0.34. Measured perimeter is constant per generation, so this
+             gives an exceptional fraction ~ r log(1/r). That would also cost a (log n)^(1/8) factor in Thm 22's
+             constant (L^8 must beat K log n). A small change, but outside the theorem as stated.
+4. **What the window would say [proved arithmetic].**
+   * eps < 1/2 is forced by Def. 21, so the best possible exponent is 1 - 1/16 = 15/16 with (N2), and 31/32 without.
+   * Even with L = 1, n^(15/16) = 2826 at n = 4800 and 12778 at n = 24001, against c = 3271 and 16354. n^(31/32)
+     exceeds hL at both sizes. At n = 10^6 it is still 421697 against hL = 681397.
+   * So there is nothing to test against the table: every verified row, including L14's c = 13083 (W = 19200,
+     delta = -0.505) and 16354 (W = 24000, delta = -0.211), satisfies any such bound trivially. Both also satisfy the
+     pre-registered P1 and P2.
+   * eps is not explicit on either route. L is not explicit in Thm 22.
+5. **Bottom line.** Thm 22 is the right template, and the setting matches, modulo the routine Gamma_3 renormalisation.
+   The hypothesis, though, is a statement about discrete approximants inside the fractal residue, i.e. a weak form of
+   the generator problem in 4.3. Proving it would give a sublinear but vacuous-at-scale rate, O(n^(15/16)) at best.
+   It does not touch the O(1) window that the data show.
+
 <!-- data sections appended below -->
