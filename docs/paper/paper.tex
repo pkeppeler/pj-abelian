@@ -117,13 +117,12 @@ Smart's theorem that the maximal integer superharmonic Hessians are the
 circles of the Apollonian band packing. As far as we can tell, several
 of the published proofs behind that theorem do not work as written. We
 give small counterexamples and repairs; the repairs are complete except
-for four combinatorial statements that are checked by computer (to
-curvature 600) but not yet proved, the base cases of a re-proved tiling
-lemma (finite tables, checked to curvature 1500), and referee audits of
-some recent proofs. The constant comes from a self-similar corner: a
-seam between two Ford families of Apollonian pieces obeys exact local
-laws on the Farey tree, one shape number survives as the fixed point of
-an explicit contraction, and a centre closure gives \(h\). Verified
+for three combinatorial statements that are checked by computer (to
+curvature 600) but not yet fully proved, and referee audits of some
+recent proofs. The constant comes from a self-similar corner: a seam
+between two Ford families of Apollonian pieces obeys exact local laws on
+the Farey tree, one shape number survives as the fixed point of an
+explicit contraction, and a centre closure gives \(h\). Verified
 identities up to \(24000\times36000\) agree with the closed form, but we
 show that the large-grid data pin \(h\) only to an interval of width
 about \(4\times10^{-5}\).
@@ -239,11 +238,9 @@ their status (Section 2 has the precise statements):
   \(2h\). The status of (A1) and (A2) is the subject of Section 2.4 and
   Appendix A: both are published theorems, but as far as we can tell
   several of the published proofs do not work as written, and our
-  repairs leave four combinatorial statements open (Section 2.4, rows
-  28-31; each computer-certified to curvature 600) and the base cases of
-  our re-proof of a cited tiling lemma (finite tables, certified to
-  curvature 1500; row 32). Several of the newest repair proofs are not
-  yet refereed.
+  repairs leave three combinatorial statements open (Section 2.4, rows
+  28, 29, 31; each computer-certified to curvature 600). Several of the
+  newest repair proofs are not yet refereed.
 \item
   \textbf{The derivation} (Section 3). The constant comes from a
   self-similar corner. The seam between two Ford families of Apollonian
@@ -433,14 +430,13 @@ stated at denominator 3). Our repairs prove:
   include the lower half of the Lemma 10.3 pattern {[}proved here, given
   cited X; refereed{]};
 \item
-  (A1) and the lower half of Lemma 10.3 for every circle, given four
-  statements that are computer-certified but not yet proved: (R1) at the
-  first level, (R2) with its Ford end case, the entry step at Diamond
-  tiles (three of its five families proved), and the base cases (rows
-  28-31); and given the re-proof of {[}LPS-Ann, Lemma 7.3{]}, which
-  stands modulo its base cases at Ford and Diamond tiles (finite tables,
-  refereed with write-up fixes; row 32). Several recent proofs used here
-  are still under referee audit (row 27).
+  (A1) and the lower half of Lemma 10.3 for every circle, given three
+  statements that are computer-certified but not yet fully proved: (R1)
+  at the first level, (R2) for its third junction type and one clause of
+  its Ford/Diamond end case, and the Ford base case with \(c_4>0\) (rows
+  28, 29, 31). The re-proof of {[}LPS-Ann, Lemma 7.3{]}, including its
+  base cases, is written and refereed (row 32). Several recent proofs
+  used here are still under referee audit (rows 27, 29).
 \end{itemize}
 
 Both (A1) and the needed half of Lemma 10.3 are computer-certified for
@@ -572,9 +568,9 @@ edge sense the proof uses is proved within the Ford base table) and L23
 9.7{]}; ref. R14 & \texttt{lines/L27/STRINGS.md},
 \texttt{lines/L23/REPORT.md} 10.6-10.13 \\
 26 & Lemma 10.3 pattern (both halves) for every circle: re-proof by
-induction over circles & {[}proved here, given rows 28-31, the Lemma 7.3
-re-proof (row 32) and cited Annals statements{]}; no analytic step open
-(R13); ref. R12, R13, R14 & \texttt{lines/L24/LAP.md},
+induction over circles & {[}proved here, given rows 28, 29, 31, the
+Lemma 7.3 re-proof (row 32) and cited Annals statements{]}; no analytic
+step open (R13); ref. R12, R13, R14 & \texttt{lines/L24/LAP.md},
 \texttt{lines/L25/CHAINS.md}, \texttt{lines/L26},
 \texttt{lines/L21/JC.md}, \texttt{lines/L27} \\
 27 & Earlier chain statements: (U'), (M), K2, (DF) with (DF-a), (N1),
@@ -588,56 +584,48 @@ junction point inside a child tile's own triangulation & general (R1)
 \textbf{{[}open{]}}, {[}computer-certified: 1832/1832 base states,
 \(c\le600\){]}; owner L24 & \texttt{lines/L24} \\
 29 & (R2): each three-tile junction has a successor of the same shape
-one level down, including the Ford-tile end case (EF-4) &
-\textbf{{[}open{]}}; {[}computer-certified: exact piece-by-piece
-matcher, 3264 matched and 1776 Ford and Diamond end cases,
-\(c\le600\){]}, using for about half the circles the reflection
-relabelling of row 32; partly proved, \textbf{volatile} (changed several
-times on 2026-12-13; L23 M53, refereed by R15 round 2: PASS for (F2),
-Proposition A and Lemma B, with fix L23-A pending, which restates
-Proposition A in local form because 348 of the rows use it locally): at
-\(c\le600\), the 2576 rows of types T5 and odd-\(s\) T4 satisfy the
-canonical (R2), {[}proved here{]} for circles with no unit parent in the
-Annals orientation, and {[}proved here, given P4, computer-certified to
-600{]} for circles with one unit parent and in the mirror orientation
-(\texttt{lines/L23/REPORT.md} 11.11, 11.18); inputs: the induction
-hypothesis, Lemma 6.1 in edge form, (F2), RING, input (a), Lemma B; the
-3400 even-\(s\) T4 rows: canonical form {[}computer-certified{]}, weak
-form {[}proved here{]} for 3092 of them, the bridge from weak to
-canonical failed (L21 JC 2.45), and a local corner lemma (L21) or a
-nesting lemma \(c\subseteq Y\) (L23 11.18) are the candidate routes; the
-Ford/Diamond end case (EF-4) {[}open{]}; owner L23 &
-\texttt{lines/L23} \\
-30 & The entry step at Diamond tiles & \textbf{{[}open{]}} in general;
-{[}computer-certified: 288/288, \(c\le600\){]}; of its five families,
-DDU and DFU {[}proved here{]}, DUg {[}proved here, given a certified
-witness table, 384/384 to \(c\le1500\){]}, DDg and Dgg {[}open{]}; owner
-L27 & \texttt{lines/L27} \\
-31 & Base cases at Ford tiles, Diamond tiles and the centre &
-\textbf{{[}open{]}}; {[}computer-certified{]} (the Ford case to
-\(c\le600\)); the Ford case is reduced to one direction statement; owner
-L21 & \texttt{lines/L21} \\
-32 & LPS-Ann Lemma 7.3 (with T6), re-proved & {[}proved here{]}
-(written), with Lemma 6.1 in the edge form and T6 inside a joint
-induction, \textbf{modulo the base cases at Ford and Diamond tiles}. The
-circular step found in the proof of Claim 7.9 is fixed through a local
-statement about two tiles sharing an edge next to a third, {[}proved
-here{]} symbolically in all six tangency orders
-({[}computer-certified{]} on all 732 relevant circles, \(c\le600\));
-reduction and proof refereed PASS. Base cases (not proved in
-{[}LPS-Ann{]}, whose sec.~4 proves the odometer statements there, not
-the tile statements): finite symbolic tables, Ford (11 ratio cells,
-checked against all 896 Ford circles to \(c\le1500\)) and Diamond (every
-size via a stretching lemma reducing to \(k=2,\dots,8\); the referee
-replaced a wrong step in its written proof), both refereed PASS WITH
-FIX; still with a referee (R18): Annals Lemma 9.7 (cited by the Diamond
-table) and the layout in rotated and shifted orientations (L23 REPORT
-11.16). Coverage of mirror-image Ford frames is refereed PASS (referee
-17 sec.~12). T6, in the edge sense the proof uses, is proved within the
-Ford base table. The reflection reduction to the first curvature order
-is refereed as valid (relabelling implicit in {[}LPS-Ann{]}), and the
+one level down, including the Ford/Diamond end case (EF-4) &
+\textbf{{[}open{]}}, \textbf{volatile}; {[}computer-certified: exact
+piece-by-piece matcher, 3264 matched and 1776 end cases, \(c\le600\){]}.
+Two of three junction types (2576 of 6560 cases to \(c\le600\)):
+{[}proved here{]}, refereed (R15). Third type (3400 cases): what the
+argument uses at the junction is {[}proved here, given one certified
+statement{]} (refereed with small fixes); the successor statement is
+{[}computer-certified{]} only, two routes under way. End case (EF-4)
+(1984 cases to \(c\le600\)): written as a proof for every size; the tile
+part refereed (R21, PASS WITH FIX), the lattice/slope parts await
+referees (R20, R22); its first clause (how the seam ends at a Ford tile)
+is {[}computer-certified{]} only. Owner L23 &
+\texttt{lines/L23/REPORT.md} 11.11-11.24, \texttt{lines/L27/SINST.md},
+README d1cf4d6 \\
+30 & The entry step at Diamond tiles & {[}proved here{]} for all five
+families, refereed (R15, R20, R21; fixes applied, scripts rerun); the
+face-transition table it uses has two independently written proofs that
+agree case by case (L27, L32; 36/36). Earlier {[}computer-certified:
+288/288, \(c\le600\){]} & \texttt{lines/L27/W2.md} \\
+31 & Base cases of the 10.3 induction: Ford tiles, Diamond tiles, centre
+& centre {[}proved here{]}; Ford with \(c_4=0\) {[}proved here{]}; Ford
+with \(c_4>0\) \textbf{{[}open{]}}, reduced by a refereed argument to a
+statement about the sides of a single tile, {[}computer-certified:
+\(c\le600\){]}; owner L21. (Separate from the 7.3 base cases of row 32.)
+& \texttt{lines/L21} \\
+32 & LPS-Ann Lemma 7.3 (with T6), re-proved & {[}proved here{]},
+refereed, small write-up fixes being applied: Lemma 6.1 in edge form and
+T6 (edge sense) inside a joint induction. The circular step found in the
+proof of Claim 7.9 is fixed through a local statement about two tiles
+sharing an edge next to a third, {[}proved here{]} symbolically in all
+six tangency orders; reduction and proof refereed PASS. Base cases (not
+proved in {[}LPS-Ann{]}, whose sec.~4 proves the odometer statements
+there, not the tile statements), now {[}proved here{]}: Ford tiles by
+finite symbolic tables over 11 ratio cells plus symbolic identities for
+the rotated and shifted orientations over four frame classes (signed
+form proved by a second referee), so for all sizes; Diamond tiles for
+every size by a stretching lemma reducing to \(k=2,\dots,8\) (written
+argument corrected by the referee), using our refereed proof of Annals
+Lemma 9.7. Mirror-image Ford frames covered (refereed). The reflection
+reduction to the first curvature order is refereed as valid, and the
 relabelled identities are proved directly & \texttt{lines/L23/REPORT.md}
-11, README 8ba3aea \\
+11, README d1cf4d6 \\
 33 & LPS-Ann Lemma 6.1 (used in 7.3) & false as literally stated
 (Appendix A.7); the edge form the argument needs is {[}proved here{]}
 within the Lemma 7.3 re-proof (row 32) & \texttt{lines/L23/REPORT.md}
@@ -655,9 +643,10 @@ theorem & \texttt{lines/L7/derivation.md} sec.~7 \\
 \end{longtable}
 
 What would make Theorem 3.2 unconditional, given the trust base: proofs
-of rows 28-31 for all curvatures, completion of the referee audits in
-rows 27 and 32, and then (A1), (A2) follow from rows 21-26 and 32. of
-rows 32-33, and then (A1), (A2) follow from rows 21-26.
+of the certified parts of rows 28, 29 and 31 for all curvatures,
+completion of the referee audits in rows 27, 29 and 32, and then (A1),
+(A2) follow from rows 21-26 and 32. of rows 32-33, and then (A1), (A2)
+follow from rows 21-26.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1460,16 +1449,14 @@ reconstruction from the model alone matches the verified identity at
 \tightlist
 \item
   \textbf{Finish the re-proof of {[}LPS-Ann, Lemma 10.3{]}.} Prove the
-  four certified statements of rows 28-31: (R1) at the first level
-  (owner L24), (R2) with its Ford end case (EF-4) (L23), the Diamond
-  entry step, where the families DDg and Dgg remain (L27), and the base
-  cases, where the Ford case is reduced to one direction statement
-  (L21). Finish the referee audits of row 27.
+  three certified statements: (R1) at the first level (row 28, owner
+  L24), the successor statement of (R2)'s third junction type and the
+  first clause of its end case (row 29, owner L23), and the Ford base
+  case with \(c_4>0\) (row 31, owner L21). Finish the referee audits of
+  rows 27 and 29.
 \item
-  \textbf{Finish the re-proof of {[}LPS-Ann, Lemma 7.3{]}.} It stands
-  modulo the base cases at Ford and Diamond tiles; the tables are
-  refereed with write-up fixes, and Annals Lemma 9.7 and the rotated and
-  shifted layout are still with a referee (row 32).
+  \textbf{Lemma 7.3.} The re-proof is written and refereed; small
+  write-up fixes are being applied (row 32).
 \item
   \textbf{Derive the structural hypotheses.} The derivation in Section 3
   rests on S1-S5. The proof avoids them by construction, but a direct
@@ -1589,13 +1576,13 @@ interior. Proof of 10.3: \(c=28\), \(w=49+20i\), \(x=(0,0)\); \(c=52\),
 \texttt{lines/L26/DF.md}, \texttt{lines/L21/JC.md},
 \texttt{lines/L27/CH.md}). Referee 12: no FAIL; referee 13: PASS WITH
 FIXES and no analytic statement open; referee 14: several components
-PASS. \textbf{Open:} four computer-certified statements, (R1) at the
-first level, (R2) with its Ford end case, the Diamond entry step (three
-of five families proved) and the base cases (status table rows 28-31);
-the earlier chain statements are proved or follow from these, several
-still under referee audit. The statement of Lemma 10.3 itself is
-certified for every circle with \(c\le1500\) by three independent
-implementations.
+PASS. \textbf{Open:} three computer-certified statements, (R1) at the
+first level, (R2) for its third junction type and the first clause of
+its end case, and the Ford base case with \(c_4>0\) (status table rows
+28, 29, 31); the Diamond entry step is proved and refereed; the earlier
+chain statements are proved or follow, several still under referee
+audit. The statement of Lemma 10.3 itself is certified for every circle
+with \(c\le1500\) by three independent implementations.
 
 \hypertarget{a.3-the-clause-delta1-on-the-web-via-the-moreover-clause-m-of-lemma-9.8}{%
 \subsubsection{\texorpdfstring{A.3 The clause ``\(\Delta=1\) on the
@@ -1725,13 +1712,13 @@ correct with fixable gaps (\texttt{lines/L23/REPORT.md} secs. 5, 11).
 14 passes T6 ``as cited''.
 
 \emph{Repair.} A self-contained re-proof of Lemma 7.3 (with Lemma 6.1 in
-edge form and T6 inside a joint induction) is written and stands modulo
-the base cases at Ford and Diamond tiles. Those base cases are not
-proved in {[}LPS-Ann{]}, whose sec.~4 proves the odometer statements
-there rather than the tile statements; they are now finite symbolic
-tables, refereed with write-up fixes. A circular step found by a referee
-in the re-proof of Claim 7.9 is fixed and the fix is refereed. Details
-and what is still with a referee: status table row 32.
+edge form and T6 inside a joint induction) is written and refereed, with
+small write-up fixes being applied. Its base cases at Ford and Diamond
+tiles are not proved in {[}LPS-Ann{]}, whose sec.~4 proves the odometer
+statements there rather than the tile statements; they are now proved
+(finite symbolic tables and symbolic identities, refereed). A circular
+step found by a referee in the re-proof of Claim 7.9 is fixed and the
+fix is refereed. Details: status table row 32.
 
 \hypertarget{a.9-minor-misprints}{%
 \subsubsection{A.9 Minor misprints}\label{a.9-minor-misprints}}

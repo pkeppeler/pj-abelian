@@ -409,3 +409,11 @@ marked volatile in the paper itself.
 pending (Prop. A in local form, 348 rows use it locally). Scope: [proved] at no-unit-parent, Annals orientation;
 [proved mod P4, cert 600] at one-unit-parent and mirror orientation (REPORT 11.11). (F2) now independently checked.
 Row 29 kept volatile until L23-A is applied.
+
+**I9 (M). Sync to README d1cf4d6 (orchestrator 22:44Z).** Diamond entry step proved for all five families and refereed
+(R15, R20, R21; two independent proofs of DT2(b), 36/36). (EF-4) written as a proof except its first clause [cert];
+tile part refereed (R21 PASS WITH FIX), LAT/SLOPE and (S-inst)/(S-trace) await R20/R22. Lemma 7.3 re-proof including
+its Ford and Diamond base cases written and refereed (9.7 proof refereed; rotated/shifted orientations proved as
+symbolic identities, signed form by a second referee), small write-up fixes being applied. Three certified statements
+remain: (R1) first level; (R2) third-type successor statement plus (EF-4) first clause; Ford base case with c4 > 0.
+P1 did not read the W2.md, SINST.md or the R20/R21 reports; status follows the README and the orchestrator.
