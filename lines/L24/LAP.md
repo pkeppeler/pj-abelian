@@ -1676,6 +1676,13 @@ the side wall's contribution.
   base (T_0) is L31's R1 for P_0's tangent cell (an identity, given the tangent cell). The step is not implied by the
   contact laws (13.9, corrected) and is not reachable by single-piece or joint lowering (13.8, 13.10).
 
+**13.13 (T_k) parked (orchestrator), in its sharpest form.**
+- If U* = F at a wall-adjacent cell (1, Y) and its three interior neighbours, then F(0, Y) = Lap F(1, Y) - e(1, Y).
+  So wall touching ⟺ some owned wall-adjacent cell has e(1, Y) = Lap F(1, Y).
+- The open input: where the identity's value-3 cells on the boundary column fall relative to the Ford web.
+- [cert] at 3001 and 4800, both walls (13.12); at 600 and 1000 via L31's R1 tables.
+- (T_k) belongs to the c(W) theory, not to the main proof of Lemma 10.3.
+
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
   line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are
