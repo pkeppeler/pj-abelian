@@ -1,0 +1,4 @@
+   ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c=12', 'split tile c=4', 'same sign', 'PARTNER MISSING') 96
+   ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c>12', 'split tile c=4', 'same sign', 'PARTNER MISSING') 96
+GATE L24: post-Diamond splits witnessed, all c=4 same-sign with both (EF-4) partners False
+RESULT FAIL
