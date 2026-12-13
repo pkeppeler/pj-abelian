@@ -1,0 +1,5 @@
+delta 0.040: pairs   8485, disagreeing   572, D = 0.0674; most common W'-W: [(270, 2533), (794, 2009), (1064, 1739), (1720, 1083)]
+delta 0.020: pairs     19, disagreeing     0, D = 0.0000; most common W'-W: [(2784, 19)]
+delta 0.010: pairs      0, disagreeing     0, D = nan; most common W'-W: []
+delta 0.005: pairs      0, disagreeing     0, D = nan; most common W'-W: []
+D(0.005)/D(0.04) = nan -> INCONCLUSIVE (too few pairs)
