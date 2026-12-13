@@ -1,0 +1,38 @@
+  ('Ford slot-2/3 pieces A',) 1200
+  ('line-facing', 'X-piece changes at interior side vertices', 0) 1592
+  ('line-facing', 'X-piece changes at interior side vertices', 1) 808
+  ('line-facing', 'owner roles along side', ('Y', 'pred'), 'Y type', 'D') 32
+  ('line-facing', 'owner roles along side', ('Y', 'pred'), 'Y type', 'F') 88
+  ('line-facing', 'owner roles along side', ('Y', 'pred'), 'Y type', 'U') 160
+  ('line-facing', 'owner roles along side', ('Y', 'pred'), 'Y type', 'g') 144
+  ('line-facing', 'owner roles along side', ('Y',), 'Y type', 'F') 88
+  ('line-facing', 'owner roles along side', ('Y',), 'Y type', 'g') 56
+  ('line-facing', 'owner roles along side', ('out',), 'Y type', 'D') 32
+  ('line-facing', 'owner roles along side', ('out',), 'Y type', 'F') 528
+  ('line-facing', 'owner roles along side', ('out',), 'Y type', 'U') 368
+  ('line-facing', 'owner roles along side', ('out',), 'Y type', 'g') 272
+  ('line-facing', 'owner roles along side', ('pred',), 'Y type', 'F') 352
+  ('line-facing', 'owner roles along side', ('pred',), 'Y type', 'U') 208
+  ('line-facing', 'owner roles along side', ('pred',), 'Y type', 'g') 72
+  ('non-line', 'X-piece changes at interior side vertices', 0) 2400
+  ('non-line', 'owner roles along side', ('Y', 'out'), 'Y type', 'D') 32
+  ('non-line', 'owner roles along side', ('Y', 'out'), 'Y type', 'F') 176
+  ('non-line', 'owner roles along side', ('Y', 'out'), 'Y type', 'U') 208
+  ('non-line', 'owner roles along side', ('Y', 'out'), 'Y type', 'g') 144
+  ('non-line', 'owner roles along side', ('Y',), 'Y type', 'F') 176
+  ('non-line', 'owner roles along side', ('Y',), 'Y type', 'g') 72
+  ('non-line', 'owner roles along side', ('out', 'pred'), 'Y type', 'D') 32
+  ('non-line', 'owner roles along side', ('out', 'pred'), 'Y type', 'F') 176
+  ('non-line', 'owner roles along side', ('out', 'pred'), 'Y type', 'U') 208
+  ('non-line', 'owner roles along side', ('out', 'pred'), 'Y type', 'g') 144
+  ('non-line', 'owner roles along side', ('out',), 'Y type', 'F') 352
+  ('non-line', 'owner roles along side', ('out',), 'Y type', 'U') 160
+  ('non-line', 'owner roles along side', ('out',), 'Y type', 'g') 128
+  ('non-line', 'owner roles along side', ('pred',), 'Y type', 'F') 176
+  ('non-line', 'owner roles along side', ('pred',), 'Y type', 'U') 160
+  ('non-line', 'owner roles along side', ('pred',), 'Y type', 'g') 56
+  ('side pattern of A (sorted)', (('line-facing', ('Y', 'pred')), ('line-facing', ('out',)), ('non-line', ('Y', 'out')), ('non-line', ('out', 'pred')))) 176
+  ('side pattern of A (sorted)', (('line-facing', ('Y', 'pred')), ('line-facing', ('out',)), ('non-line', ('out',)), ('non-line', ('pred',)))) 248
+  ('side pattern of A (sorted)', (('line-facing', ('Y',)), ('line-facing', ('out',)), ('non-line', ('out',)), ('non-line', ('pred',)))) 144
+  ('side pattern of A (sorted)', (('line-facing', ('out',)), ('line-facing', ('pred',)), ('non-line', ('Y', 'out')), ('non-line', ('out', 'pred')))) 384
+  ('side pattern of A (sorted)', (('line-facing', ('out',)), ('line-facing', ('pred',)), ('non-line', ('Y',)), ('non-line', ('out',)))) 248

@@ -1849,6 +1849,79 @@ adjacent squares at x), and j is a convex corner of T (T owns 1 square at j).
   - A version carrying X-level placement data needs J_u(C) at vertex level for generic C, which no finite form list
     supplies.
 
+### 14.3 (B-F, c4 > 0): the Ford instance of (R1-base) (L21 JC.md 2.44). Routes assessed (`c4sides.py`, `c4line.py`, logs at 300 and 600)
+**Setting.**
+- X is generic with c4(X) > 0. A is a Ford level-1 piece of X in slot 2/3, a q × q block.
+- Y is the older of X's other two parents; pred is the newer one.
+- A side of A is *line-facing* if its outward neighbour in A's world is the line translate (axis vector of length
+  q, the ±v30 of L23 11.14). Selection and roles are as in L21 c4p_series.py (logic copied read-only).
+
+**Side table [cert to 600: 1,200 Ford slot-2/3 pieces, 4,800 sides; 408 pieces at 300].** Walk each side of A and
+record the owners of the outside squares (X-level pieces, or "out" when outside T_X).
+- **Every A has exactly one line-facing side entirely on ∂T_X (out).** 1,200/1,200.
+- **No non-line side ever has a change between two X-pieces at an interior vertex.** 0 of 2,400 sides. Each
+  non-line side is all out, all one piece, or out plus one piece.
+- The other line-facing side has 0 or 1 piece changes. The 808 changes are exactly L21's 808 junctions.
+- Only 5 side patterns occur (counts at 600; roles of the pieces across each side):
+
+| pattern | line-facing sides | non-line sides | count |
+|---|---|---|---|
+| P1 | {Y, pred}, out | {Y, out}, {pred, out} | 176 |
+| P2 | {Y, pred}, out | pred, out | 248 |
+| P3 | {Y}, out | pred, out | 144 |
+| P4 | {pred}, out | {Y, out}, {pred, out} | 384 |
+| P5 | {pred}, out | Y, out | 248 |
+
+  ({pred} can be two different pred-pieces: X has two level-1 pieces per parent.)
+
+**Reduction [proved].**
+- A is a q-block. So a vertex where A owns exactly two squares is an interior vertex of one side of A.
+- It is a k = 3 junction with A as the two-square owner iff its two outside squares lie in T_X and belong to two
+  different X-pieces, that is, iff the owner sequence along that side changes there.
+- Hence **(B-F, c4 > 0) ⟺ (S): no non-line side of A meets two different pieces of X.**
+
+**What sits across x [cert to 600, `c4line.py`].** For each of the 808 junctions, take the depth-2 tile (inside the
+X-piece) owning each outside square.
+- It is never the line translate of A from A's world. So **X's tiling does not agree with A's world across x**: no
+  world argument works.
+- On the pred side, in 632/808, the tile is an A-copy at (line vector + e). e is a unit-axis multiple along the side,
+  |e| ∈ {1, …, 6}: an A-copy shifted along the side.
+- On the other side the tile is a Y-copy, a unit, or one of Y's parents.
+- Only A-copies and Y-copies (and Y's parents) occur across x. The chain predecessor's own predecessor never does.
+- **Generic tiles across x: in exactly the 144 junctions with Y generic; never when Y is U, F or D (664).**
+
+**Route (a), direct placement. Assessment.**
+- (S) is a statement about where contact paths end along ∂A.
+  - The cyclic order of contacts around A is combinatorial (the 5 patterns).
+  - The position of the one piece change, which L21's table puts at A's own seam ends (offset q1 or q2 on a
+    line-facing side), is metric.
+- **Y ∈ {U, F, D}: plausibly finite type.** Everything across x is an explicit block or Diamond. Its placement is
+  given by Def. 7.1 forms in (A's q1, q2; Y's data; the chain index k on {A, Y}), via L23 annals_r2_sym.py, read-only.
+  L21 found x constant along each chain (376/376).
+  - So an fcz3-style z3 statement over (q1, q2, Y-parameters, k) is in reach, provided the placements are linear in
+    k along the chain. That is not yet checked; it is the first thing to verify.
+  - Covers 664/808.
+- **Y generic: not finite type by this route.** Across x there is a generic Y-copy, so the transition point is a
+  corner of a recursive tile: the same vertex-level gap as general (R1-base) (14.2). 144/808.
+- **L21's heuristic (Lemma 5.1 square-root direction map: L-adjacent gaps go to line-facing sides) does not reach
+  vertex level.** Pieces in the L-adjacent gaps touch A along line-facing sides AND along non-line sides (patterns P1,
+  P4: Y and pred both touch non-line sides). So a direction or sector bound cannot separate line from non-line sides.
+  What (S) needs is "at most one piece per non-line side", a contact-count statement. The heuristic is not refuted,
+  but it does not decide (S).
+
+**Route (b), along the trace. Assessment.**
+- Carrying "where X's neighbour along ∂A changes" through L23's (R2) successor-face step would avoid describing J_u
+  directly. But that change point is a k = 3 vertex of X's web, so the property to carry is (R1-base)(c) itself, and
+  (R2) is proved for 2,228/6,560 rows.
+- For c4 > 0 Ford A there is a cheaper chain to induct along: the Apollonian chain on {A, Y}, along which the
+  junction is constant [cert, L21]. That is route (a) with k as a parameter, not (b).
+
+**Choice: route (a), for Y ∈ {U, F, D} only.**
+- Finite-type statement to prove: (S) for X on the chain on {A, Y}, with Y ∈ {U, F, D}. Parameters: q1, q2 (A),
+  Y's Farey/Diamond data, k.
+- First step: check that the Def. 7.1 placements of the pieces across A's sides are affine in k along the chain.
+- Y generic (144/808): **no finite-type statement by either route**. Stop there, as instructed.
+
 ## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
