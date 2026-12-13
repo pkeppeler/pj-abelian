@@ -6,7 +6,7 @@ C2 a parent of C1, so parents(C1) = {C4, C2, C3}, C3 in parents(C2). Every vecto
 {v21, v32} (resp. {a21, a32}) with Gaussian-rational coefficients, using only Lemma 5.1:
   (a) v21 + v32 + v13 = 0, a21 + a32 + a13 = 0;
   (b) v10 = v13 - i v21, a10 = a13 + i a21 (and rotations);
-  (c) v_ji = i v_ij, a_ji = -i a_ij;
+  (c) v(child, parent) = i v(parent, child), a(child, parent) = -i a(parent, child);
 and, for the parents of C1, v(C4,C1) = -(v(C2,C1) + v(C3,C1)) (Lemma 5.1(a) for C1's own quadruple).
 Placements (Def. 7.1 / Def. 9.3 and the R_i^t of the proof of Lemma 9.6 = e.leftdecomp):
   cent(T_i^+-) = +-(v_kj - i v_kj)/2, slope(h_i^+-) = +-(a_kj + i a_kj)/2 (relative to h0);
@@ -40,9 +40,11 @@ v = {}
 v[(2, 1)] = (ONE, gq(0)); v[(3, 2)] = (gq(0), ONE); v[(1, 3)] = vneg(vadd(v[(2, 1)], v[(3, 2)]))
 a = {}
 a[(2, 1)] = (ONE, gq(0)); a[(3, 2)] = (gq(0), ONE); a[(1, 3)] = vneg(vadd(a[(2, 1)], a[(3, 2)]))
-# flips
-for (i, j) in list(v):
-    v[(j, i)] = vscale(I, v[(i, j)]); a[(j, i)] = vscale(gq(0, -1), a[(i, j)])
+# flips, Lemma 5.1(c) applied to a proper quadruple: v(child, parent) = i v(parent, child), a(child, parent) =
+# -i a(parent, child). With C3 parent of C2 parent of C1: v12 = i v21, v23 = i v32, v13 = i v31.
+v[(1, 2)] = vscale(I, v[(2, 1)]); a[(1, 2)] = vscale(gq(0, -1), a[(2, 1)])
+v[(2, 3)] = vscale(I, v[(3, 2)]); a[(2, 3)] = vscale(gq(0, -1), a[(3, 2)])
+v[(3, 1)] = vscale(gq(0, -1), v[(1, 3)]); a[(3, 1)] = vscale(I, a[(1, 3)])
 # children: v_i0
 for (i, j, k) in ((1, 2, 3), (2, 3, 1), (3, 1, 2)):
     v[(i, 0)] = vadd(v[(i, k)], vneg(vscale(I, v[(j, i)])))      # v10 = v13 - i v21
