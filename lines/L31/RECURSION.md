@@ -257,6 +257,23 @@ piece).
   integer level-k pairs satisfy every wall touch and every contact. Whatever pins a_k is not a wall-touch or contact
   law; on the W = 1000 top-step evidence (sec. 2.7, axisfill) it is global minimality.
 
+### 2.4c Theorem: the local laws leave a free integer at every mirror level, for all W and k [proved, sympy] (`lawfamily_proof.py`, logs/lawfamily_proof.log)
+* Statement. Let level k+1 be a mirror pair: Y_{k+1} = (a1, b1, T(-a1-1)), P_{k+1} = (b1, a1+1, T(-a1-1)). For every
+  integer a with a + a1 odd, put b = b1 + (a + a1 + 1)/2, Y_k = (a, b, T(-a-1)), P_k = (b, a+1, T(-a-1)). Then all
+  four records touch their walls, and the full piece differences (with Q_Y(k), Q_P(k), k and W symbolic) Y_k - Y_{k+1},
+  P_k - P_{k+1}, P_k - Y_k are indefinite quadratics (Hessian determinant -1) with critical value exactly 0. Level k is
+  again a mirror pair, so the family propagates to every shallower mirror level.
+* Range. The laws impose no bound on a. With the contact conditions we can justify (contacts inside the half strip and
+  ordered: 0 < -a1 < -a <= W/2 + 1, 0 < -(a1+1) < -(a+1)) about (W/2 + 1 + a1)/2 values remain: Theta(W).
+* Rules out: any rule that decides level k, or c through c = 2W + 2a1 + b1, from wall touch (T) and zero-saddle
+  contacts (Z) on the ladder pieces, integrality, parity and contact ordering. With the blind no-go (sec. 2.7: no
+  contact-set Lap test selects c) no rule built from these local laws determines c.
+* Does not rule out: global minimality (the completion test, which does decide, sec. 2.7); the inequality system
+  (pieces weakly above U*, L29 Thm 3); consistency of the Ford/Farey web generated from a candidate ladder;
+  piece-level completions; cross-level scaling laws (tested in sec. 3.6, negative on the table).
+* On the table the deep levels (k >= 3) are exact mirror pairs whenever the laws hold (sec. 2.4b), so the theorem
+  applies to them; the top levels (k <= 2) are not mirror pairs and have finitely many survivors (4-5 on average).
+
 ### 2.5 The gap webs contain Ford-type LPS pieces at Farey fractions [measured] (`web_hessians.py`, about 3 min)
 * Sampling the textured regions at W = 1000 and 1100 (left half, rows < 0.45 W), exact averages over full period
   cells give the following frequent periodic pieces.
@@ -753,6 +770,18 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
     is invariant under lambda or 1/lambda.
   - So an exact discrete lambda-renormalisation must carry rounding data: the denominators at q_7 and the 2-adic part.
     That matches what the ladder shows: one rounding digit per level (sec. 2.4).
+
+### 3.6 Cross-level scaling a_k ~ a_{k+1}/lambda + bounded correction [cert: collisions] (`scaling_test.py`, logs/scaling_test.log)
+* lambda = tau^2/(tau^2 + tau + 1) = 0.51996. Residual a_k - a_{k+1}/lambda on the tangent Y cells (5%..95%):
+  k = 0: 18..171 (median 97); k = 1: 4..31; k = 2: 0..7.6; k = 3: -1.7..3.9; k = 4: -2.0..3.0; k = 5: -1.8..1.9;
+  k = 6: -1.2..1.6. P side similar (k = 0 median -92). So the scaling is good to O(1) at depth and broken at the top
+  (residual Theta(W) at k = 0, as in sec. 3.3b).
+* A bounded correction does not give uniqueness even at depth: the residual spans about 4-6 integers at k = 3..5,
+  i.e. 2-3 survivors per level after the parity condition of sec. 2.4c.
+* Collision certificates: the true a_k is not a function of a_{k+1}, nor of (a_{k+1}, b_{k+1}), nor of
+  (a_{k+1}, W mod 2), at any level k = 0..6 in either family (e.g. Y, k = 3: 223 inputs (a, b)_{k+1} with 2-4
+  distinct true a_k). So no rule a_k = f(level k+1 tangent data), with any correction, is exact.
+* Not excluded: rules that also read deeper levels, W itself beyond its parity, or the non-tangent cells.
 
 ## 4. Next steps
 0. The top step is decided by minimality (sec. 2.7, axisfill). A polylog route must replace the Theta(W^2) completion
