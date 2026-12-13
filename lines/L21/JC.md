@@ -1140,3 +1140,35 @@ also confirms that ref8's slot signs agree with the figure's labels once C2/C3 a
 **Next.** When L23's machine-readable P4 lands (face, rho triple, Q1/Q2, pattern, s, ordering), compare row by row:
 each junction face's rho = x, and its successor face should be the triple above. The first-found choice will be
 replaced by matching the P4 successor exactly.
+
+### 2.30 Cross-checks against L23's P4 (annals_77graph) and RHO (annals_rho_600) [cert]
+
+**Positions.** Script `rho_cross.py` (log `rho_cross_300.log`). It reads `lines/L23/annals_rho_600.log` as data. On
+every generic circle <= 300 present in L23's RHO log, every k = 3 junction x of T0 (my computation, L27/L24 builders,
+faces named by parent role) appears among L23's T-only RHO faces with the **same face label set and the same 2x - D0**:
+216/216, 0 mismatches. The other 234 generic circles <= 300 are not in the RHO log (L23's scope: 210 generic circles
+to 600), so they are not compared.
+
+**Successor faces.** L23's P4 sources for the four T-only faces (annals_77graph.log):
+
+| face | P4 successor | my first-found next triple (sec. 2.29) |
+|---|---|---|
+| (T1+, T2+, T3-) | (Q2+, T2+, T3-), T4 for Q2 | identical (A = T1+) |
+| (T1-, T2-, T3+) | (S2-, T2-, T3+), T4 for Q2 | identical (A = T1-) |
+| (T1+, T1-, T2+) | (Q2+, S3-, T2+) + L+ | A = T1+: (Q2+, T1-, T2+); A = T1-: (S3-, T1+, T2+). Each is P4's with one member unrefined |
+| (T1+, T1-, T2-) | (Q3+, S2-, T2-) + L+ | A = T1-: (S2-, T1+, T2-); A = T1+: (Q3+, T1-, T2-). Same |
+
+So where my step refines the two-square member, it agrees with P4's successor, which also refines the other T1 member.
+The A = T2 cases (A = T2± at faces (T1+, T2+, T3-) and (T1-, T2-, T3+), 32 each) refine T2 first in my step, while P4
+refines T1 to Q2+/S2- and keeps T2. Both are touching T4/T5 triples at the same x. The precise successor and its
+two-square member is what L23's `annals_rho.py --down` will tabulate.
+
+**Answer on (EF-4): vertex-level, not a lattice-placement consequence.**
+- The partner Q_i is a subtile of a right-lattice translate F + iλ of the Ford split piece (secs. 2.14, 2.16). But that
+  translate is itself an actual piece in only 736 of 2304 witnesses (sec. 2.14). Lemma 4.1/4.5 placement of U alone
+  therefore cannot produce Q_i. Its existence needs B's and C's actual towers.
+- In figure terms the partners are R_s^t tiles (R11/R20 at E2, R13/R22 at E4). So (EF-4) is the terminal (Ford) case
+  of (T7)'s triple step: the successor face at the split contains the R-tile partners. That is a Claim 7.5 triangle
+  sourced in P4 (e.g. ('R11', 'T1-', 'T3+'), ('R20', 'T2-', 'T3+')).
+- So (EF-4) should come out of the same (T7) step plus P4. It is not separate content. The data are [cert] (3360/3360
+  junctions, 216/216 centres with one partner, to 600).
