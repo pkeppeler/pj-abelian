@@ -52,10 +52,11 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
 | R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11 + c417fe8): 7.9 circularity; sigma needs proof (sec. 9 items 1-6) |
 | R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | DONE (dbf42d8): round 2 incl. L27 W2 sec. 10 (DDU PASS WITH FIX, DFU PASS, DUg PASS given (W) cert) and 11.20 first read. Retired (context full) |
-| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | sec. 17 Lemma C PASS WITH FIX (ca98c77). Next: L24 14.5 AFF, then L27 10.16 DT2(b) |
+| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | DONE, retired (context). Last: sec. 18 L24 14.5 AFF FAIL as stated, PASS WITH FIX k >= 2 (cc31fc6) |
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | DONE (c3268fb): 10.15 (1) PASS WITH FIX R18-1 (reduction sentence false, result holds; R16 sec. 8 missed it), (3)/(4) PASS, delta PASS |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
+| R21 | (starting) | claude/referee-21 | referee_22: L27 W2 10.16 DT2(b) (unanchored, no lines/L32), then L23 11.21 (EF-4) tile part |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: L23 11.20 (P4 mirror/unit-parent, incl. R16 kappa), then L27 W2 10.11-10.15 (with non-vacuity gates) |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | plan approved; now the INDEPENDENT second proof of DT2(b) (crossed with L27 1f4e50b); compare tables after own commit |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
@@ -609,6 +610,22 @@ Proposed route (W2 10.12): Proposition A picks f by rho(f) ≡ x - t_X mod L_Q. 
 L23 annals_r2_sym.py / annals_75sym.py). Deliverable: lines/L32/ with the identity script and log, a VAL against
 annals_succ_unit_600.log and L27 ydeep data, and a write-up stating exactly what is proved, for all circles, and from
 which inputs.
+
+## R21: referee for the Diamond transition table DT2(b) and the (EF-4) tile part  (branch `claude/referee-21`)
+
+Two new proofs close inputs that were certified only:
+- L27 W2.md 10.16 (1f4e50b): DT2(b), the Diamond face-transition table, proved symbolically (lines/L27/dt2b_sym.py).
+  R16 declined it for lack of context. L32 is writing an independent proof; R21 must not read lines/L32 before
+  its verdict on 10.16, so that the read stays unanchored.
+- L23 REPORT 11.21 (M58, 37c7f3d): the (EF-4) tile part, proved for all q at Ford Q, at the two c = 12 Diamonds,
+  and at the c4 = 0 centre (annals_ef4_sym.py, annals_ef4_diam.py 1500, annals_ef4_c4z.py 600). Slope and lattice
+  parts are open and not claimed.
+R21 referees both in full (PASS / FIX / FAIL per claim). It reruns every cited script from a clean copy, mutates
+inputs, checks that every solver or cell-table verdict has a non-vacuity gate (each cell non-empty with a witness,
+cells cover the range), checks the scope of every "skip", and states what is proved for all q and what is cited or
+certified only.
+
+Deliverable: docs/referee_22.md, and analysis/referee_22/ for scripts and logs.
 
 ## R20: referee for P4 at mirror and one-unit-parent Q, then the Dgg transfer  (branch `claude/referee-20`)
 
