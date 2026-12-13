@@ -43,7 +43,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | FD-ID R27 items 1-2 fixes applied (30046e6); 11.27 under R27 after FD-ID |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | post-Diamond (EF-4) tile part PASS (R25 fad36a2); now: C1 stale ef4chain log, scale-aware T5 gate, exit codes; then stand by |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | post-Diamond (EF-4) tile part [proved all k >= 2; R25 PASS]; closing fixes done (ff67b27); no open items on the path; standing by |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | FD-ID citations (d5c5d20); (EF-4) 1500 cert running as corroboration only |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | CH.md FD-ID citations (715aab6); standing by for R28 |
