@@ -72,7 +72,8 @@ piece).
     tangent slopes and area; 'cells' = [a, b, e, area, xmin, xmax, ymin, ymax]).
   - P1 in the table is the largest tangent cell. For (C), use the tangent cell that touches P0 (contact_rules.py
     does this).
-* Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `classify_failures.py` (3 min), `web_hessians.py` (3 min).
+* Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `classify_failures.py` (3 min), `web_hessians.py` (3 min),
+  `w600_contacts.py` and `w600_overdet.py` (read L29's lines/L29/data/w600_pieces.json; 5 min).
 * Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`, `units.py` (needs `pip install cypari2`).
 * Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
   (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
@@ -208,6 +209,31 @@ piece).
 * Consequence for the wall: the missing equation per level should be the integer adjacency rule between a Ford web
   piece and its two Farey parents (for q = 2, the ladder pieces themselves), applied down the Stern-Brocot tree. That
   is the Annals Lemma 9.6 / (UA) / (E) circle of statements that L21-L27 are proving. [conjecture]
+
+### 2.7 Exact local laws for ALL pieces, on L29's exact W = 600 records [cert on L29 1b959e9's data] (`w600_contacts.py`, `w600_overdet.py`)
+* Setting: L29's records give each piece version as U = quadratic + beta.(X,Y) + gamma + p, with p periodic, mean 0.
+* Envelope: E = quadratic + beta.(X,Y) + gamma + o, with one constant o per Hessian family:
+  - o = min p for the Ford-type families: -3/16 for q = 2, -8/27 for q = 3;
+  - o = min p + 1/24 = -41/144 for the trace-1/12 family;
+  - o = 0 for the ladder pieces.
+* (R1') Side-wall tangency: for every side-wall version that touches the wall, min over Y of E(0, Y) = -1/8 exactly.
+  This holds for P0, P1, P2, P3 and the Farey pieces (0, 1/4, -1/2) and (0, 1/9, -1/3). For q = 1 it is R1.
+* (R2') Contacts: touching versions have exactly zero saddle of E_i - E_j. This covers 44 pairs: chain, rung,
+  ladder-Farey, Farey-Farey (e.g. (0,1/4,-1/2)-(0,1/9,-1/3)), and P-Ford-ladder. For q = 1 it is R2.
+  - Each non-ladder record has a single o_eff fitting all its contacts, except two versions (#29, #33) that are off by
+    an integer.
+* Generation [cert]: solving (R1') plus zero saddles with P0 (record #0) and P1 (record #3 or #6) for the Q(1/2)
+  piece gives 4 rational solutions. One is exactly L29's record #11, (-827/2, -76, 92415/8). So the side-wall
+  Farey pieces are generated from their two parents and the wall, up to a finite branch choice. This is an
+  Apollonian/Descartes-type recursion down the Stern-Brocot tree.
+* Does a 4-contact gap piece over-determine the ladder? Example: the trace-1/12 piece T touching P0, P1, Q(1/2) and
+  Q(1/3). Inconclusive (see w600_overdet.py): branch ambiguity, and T touches a different Q(1/2) version than the one
+  generated from (wall, P0, P1). Deciding it needs the version/defect combinatorics, which L29's system has.
+* Remaining candidates for the missing equation per level:
+  - integrality of the generated Farey pieces (rational solutions with denominators q^2 must be compatible with the
+    periodic part's residues);
+  - the closure where the P-side and Y-side Farey trees meet at the seam. This is the discrete analogue of L10's
+    corner closure, the step that produces tau's cubic.
 
 ### 2.6 The Y defect on the centre column is a tropical edge [measured on W = 1000..1019]
 * Inside Y_0, v - Q is the minimum of a few integer affine functions. At W = 1000 its cells are:
