@@ -614,13 +614,31 @@ Cost at 4800 with the proved start:
   - Suppose M = max(o - U*) >= 1, and let A = argmax(o - U*). The sink carries o - U* = 0 <= M - 1.
   - For p in A, Lap(o - U*)(p) <= deg_A(p) M + (4 - deg_A(p))(M - 1) - 4M = deg_A(p) - 4.
   - So Lap o(p) <= Lap U*(p) + deg_A(p) - 4 <= deg_A(p) - 1 for every p in A. Then A is forbidden, a contradiction.
+* Conventions, checked against this file's definition of U*:
+  - U* is the least integer U with U = 0 on the sink and Lap U <= 3, where Lap = (sum of 4 neighbours) - 4 x centre;
+    U* <= 0.
+  - The proof uses only Lap U* <= 3 and o - U* = 0 on the sink.
+  - If o > U* somewhere, then M >= 1 because both are integers.
+  - Signs: o above U* on A makes Lap(o - U*) negative on A, and Lap o(p) <= deg_A(p) - 1 is exactly "A is forbidden".
+* Provenance:
+  - L16 NOTES sec. 4.4, Lemma C, is the half-strip version with s = 2 + Lap and the bound s_v <= 3.
+  - Here it is restated for the full grid with e = Lap and e_{U*} <= 3. The proof is the same argument with v = U*.
+  - The repair step and the burning decision procedure are new here.
 * Recurrence is decided exactly by one Dhar burning pass: burn p when Lap o(p) >= its number of unburnt neighbours.
   o is recurrent iff every cell burns. Mirror multiplicities on the quarter are handled as in the fixed peel.c.
 * Repair: if A is the unburnt set, o - 1_A is again a candidate. Lowering never invalidates the certificate test,
   because the test is rerun at the end. Repeat until every cell burns. The end point is recurrent, hence a PROVED lower
   bound, and no identity is used anywhere.
 
-Measured [cert], W = 600:
+Gates (`test_burncheck.py`) [cert]:
+* The check reads only the candidate and the neighbour table, never U*. U* is used only to build test candidates.
+* Non-vacuity: U* itself and floor(u_R) - 1 pass at 9 x 13, 10 x 14, 31 x 45 and 600 x 900.
+* Mutants: 160 functions that exceed U* somewhere were all rejected, as Lemma 8 requires. Per width there were 40:
+  - U* + 1 on one cell;
+  - U* + 1 on a random 5% of cells;
+  - U* + 1..3 on a 5 x 5 block.
+
+Measured [cert], W = 600 (EXPLORATORY: this floor(V) test was not pre-registered):
 * Start: o = floor(V), with V's 4 undefined cells filled by the min of their neighbours. It is not recurrent: 904
   cells are unburnt.
 * After 147 repair rounds (421,163 cell-units lowered, 0.6 s) it is recurrent.
@@ -631,6 +649,14 @@ Measured [cert], W = 600:
 * Consequence: the 4800 blocker of sec. 3f, the lack of a provable near-tight start, is removed in principle. The
   repair costs O(rounds x cells), and the solve should then cost about as much as the V-start run. A 4800 run with
   this start will be pre-registered before it is run.
+
+## 3h. Catalogue keys: XY and diag(1, -1) equivalences (L32's remark)
+
+* Adding the integer harmonic quadratics X Y (c -> c + 1) or (X(X-1) - Y(Y-1))/2 (A -> A + diag(1, -1)) changes the
+  Hessian but not the Laplacian pattern. So Hessians in one class share their pattern.
+* gencat generates each Hessian directly from its own circle. The equivalence would only shrink the lookup table, and
+  adopting it changes no committed result: the generated functions differ from the data ones by integer affine
+  functions either way. Not adopted, and nothing rerun.
 
 ## 4. Answer to the first question, and what extra information is needed
 
