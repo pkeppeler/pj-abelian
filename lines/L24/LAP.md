@@ -382,7 +382,9 @@ Steps of H(c) → H(c'), c' the next curvature, and their status:
 - F's bound |D| <= 1 at uncovered edges: open (no inductive argument yet; [cert]).
 - SE-i, SE-ii for circle c': OPEN. This is the core. Both routes attack it: L24 by boundary strings / the diagonal
   lemma, L21 by descent.
-- SG for circle c': OPEN ([cert], c <= 300).
+- SG for circle c': OPEN ([cert], c <= 300). It is not a consequence of chain existence or of F on smaller pairs:
+  at about half of the SG configurations neither S's own chain nor any L/R/S pair (S, B') across a covered edge reaches
+  the outside neighbour (`sgchain.py 150`, log `sgchain_150.log`).
 Uses: H(all c) gives (LB) at junctions and at c4 = 0 centres (SE-i, case (a)/(c)), hence L21's K3 face. (LB) at
 k >= 4 points is not in H(c): it is vacuous if generic circles have no k >= 4 point, which is [cert] only (R12, c <= 1500)
 and would follow from a proof that Σ_W(k - 2) = 4 is attained only by four k = 3 points. Together

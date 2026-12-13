@@ -115,3 +115,10 @@ implication; edge fact (E) [cert, R12]. F7 CNT cites L21's Mass Lemma. F8-F10 th
 base and the restriction, uses (LB) at every k >= 3 point and the centre, and its induction statement is
 "Lap g_C = P_C on Z^2". F11 symmetry remark for c4 = 0. Sec. 8.2: (LB) at k >= 4 is outside H(c); vacuous given
 "no generic k >= 4 point" [cert].
+
+### H(c): SG does not reduce to chains or to F (sgchain.py, log sgchain_150.log)
+At SG configurations (x ∈ ∂T0, subtile S owning T0's squares at x, y outside T0), S's own chain covers the outside
+neighbours in only about half the cases. In none of the rest is every outside neighbour across a covered edge of an
+L/R/S pair (S, B'). So SG follows neither from chain existence (L25) nor from F on smaller pairs; it remains a
+separate input of H(c).
+k3pair 600 done: (J) holds at all 3,360 junctions and 108 centres (LAP 6.2 updated).
