@@ -95,9 +95,10 @@ Algebra (h = closed form, 2h in (1.3627941, 1.3627942)): [Lean] L8 `Algebra.lean
   extension in LPS Thm 7.2 has a one-sentence proof in LPS (sec. 4.6).
   * C1(a) splits into (a1) m(C) in Gamma (existence) and (a2) m(C) not in int Gamma (maximality). The trust base of the
     **upper half** contains (a1) only.
-  * (a2) is **not** in the trust base. Its published proof has a gap (L13 ad774f6; referee 4, `docs/referee_4.md`
-    addendum 293d115 / 9ef9116; referee 5 pending). It is certified for Ford q <= 64 and gasket curvature <= 150 only.
-    The **lower half** is stated conditionally on (a2) for every circle (sec. 0).
+  * (a2) is **not** in the trust base for general circles. Its published proof has a gap (L13 ad774f6; referees 4
+    and 5). Repaired: Ford circles, all q (L13 `C1a_ford_repair.md`, refereed by R7); diamond circles, all k
+    (`analysis/diamond_orch/DIAMOND.md`, unrefereed). Certified for every circle with c <= 1500 (L20). The **lower
+    half** is stated conditionally on (a2) for every circle (sec. 0).
 * (b) **Exact-arithmetic Python certificates**: every cert row of the ledger except FI-W, which is now Lean (its Python
   certificate is kept as a cross-check). These are rationals, Q(tau) exact, arb intervals and Bernstein, audited by
   referee 3b (`docs/referee_3b.md`, with follow-up at 411fd6e) including mutation tests. The orchestrator has rerun all
