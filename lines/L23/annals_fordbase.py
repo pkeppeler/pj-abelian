@@ -73,8 +73,14 @@ def tile_at(k, c):
     return [rect(fadd(c[0], fneg(h)), fadd(c[0], h), fadd(c[1], fneg(h)), fadd(c[1], h))]
 def shiftU(U, v): return [shift(o, v) for o in U]
 
-def objects():
-    """every named union of rectangles/points used by the checks"""
+ROT_MIRROR = ((1, 3, 2), (3, 2, 1), (2, 1, 3))
+def objects(vsign=1, rots=ROT):
+    """every named union of rectangles/points used by the checks. vsign = +1: v_0i = i v_i0 in the canonical frame
+    (the real circle maps to it by an orientation-PRESERVING D4 map); vsign = -1: v_0i = -i v_i0 (orientation-REVERSING
+    map, R16 referee_17 sec. 10). rots: the real stored rotations, read in Annals roles (ROT if the Annals labels are
+    clockwise in stored order, ROT_MIRROR otherwise)."""
+    V0i = {k: (vi(v) if vsign > 0 else vneg(vi(v))) for k, v in V0.items()}
+    ROT = rots
     O = {"F": [F]}
     for n, U in PIECES.items(): O[n] = U
     for (i, j, k) in ROT:
@@ -203,7 +209,7 @@ def tripleE(A, B, C):
     return len(foot(A)[0] & foot(B)[0] & foot(C)[0]) == 1
 def minus(A, B): return (A[0] - B[0], set())
 
-def check_cell(q1, q2, O):
+def check_cell(q1, q2, O, ROT=ROT, transport=False):
     C = {n: concrete(U, q1, q2) for n, U in O.items()}
     q = q1 + q2; res = {}
     Fc = C["F"]
@@ -215,12 +221,13 @@ def check_cell(q1, q2, O):
     rot = {(q - 1 - y, x) for (x, y) in Fc[0]}
     res["T2 F 90-degree symmetric"] = rot == Fc[0]
     for (i, j, k) in ROT:
+        if "F-v%d0" % j not in C: C["F-v%d0" % j] = concrete(shiftU([F], vneg(V0[j])), q1, q2)
         res["T3 (F, F+v%d0, F-v%d0)" % (i, j)] = tripleE(Fc, C["F+v%d0" % i], C["F-v%d0" % j])
     for i in (1, 2, 3):
         res["T4 (F, F+v%d0, T%d)" % (i, i)] = tripleE(Fc, C["F+v%d0" % i], C["T4tile%d" % i])
     for (i, j, k) in ROT:      # Lemma 7.3: (i, j, k) a rotation of (1, 2, 3)
         res["T5 (F, T%d, T%d)" % (i, j)] = tripleE(Fc, C["T5a%d" % i], C["T5b%d" % j])
-    for (i, j) in ((1, 3), (2, 1), (3, 2)):   # control: non-rotation pairs are NOT claimed; recorded
+    for (i, j) in [(b, a) for (a, b, c) in ROT]:   # control: non-rotation pairs are NOT claimed; recorded
         res["control (not claimed): T5 at non-rotation pair (%d,%d) fails" % (i, j)] = not tripleE(Fc, C["T5a%d" % i], C["T5b%d" % j])
     nbr = {"(1,0)", "(-1,0)", "(0,1)", "(0,-1)", "(-1,1)", "(1,-1)"}
     ok_n = ok_far = True
@@ -234,11 +241,19 @@ def check_cell(q1, q2, O):
         import annals_tiles73 as A7
         names, E, _ = A7.fig_from_txt(A7.FIG_TXT)
         Eset = {frozenset(e) for e in E}
+        PHI_R = (1, 0, 3, 2)   # mirror-labelled circles: T6 holds only in phi-transported labels ((G3), referee_17 sec. 2.3)
+        def tr(n):
+            return n[:2] + str(PHI_R[int(n[2])]) if (transport and n[0] == "R") else n
+        if transport:
+            # record that the LITERAL reading (no transport) fails in this frame type
+            Ts0 = ("T1+", "T1-", "T2+", "T2-", "T3+", "T3-")
+            lit_bad = [(x, y) for x in Ts0 for y in names if y != x and ((foot(C[x])[1] & foot(C[y])[1]) or (C[x][0] & C[y][0])) and frozenset((x, y)) not in Eset]
+            res["(G3) T6 first clause read LITERALLY in mirror labels FAILS (EDGE sense)"] = bool(lit_bad)
         def sig(n):   # central symmetry sigma on labels (the eps = +1 class)
             if n[0] == "T": return n[:2] + ("-" if n[2] == "+" else "+")
             if n[0] == "R": return n[:2] + str((int(n[2]) + 2) % 4)
             return {"Q": "S", "S": "Q"}[n[0]] + n[1] + ("-" if n[2] == "+" else "+")
-        for lab, mp in (("", lambda n: n), (" [sigma labels]", sig)):
+        for lab, mp in (("", lambda n: tr(n)), (" [sigma labels]", lambda n: sig(tr(n)))):
             def V(n): return foot(C[mp(n)])[0]
             def Ed(n): return foot(C[mp(n)])[1]
             Ts = ("T1+", "T1-", "T2+", "T2-", "T3+", "T3-")
@@ -257,6 +272,7 @@ def check_cell(q1, q2, O):
     res["T74 other translates (coeffs <= 3) vertex-disjoint"] = ok_far
     return res
 
+FRAMES = set()
 def val(K):
     """VAL against the real tiles (canonical frame as in annals_fordseam, plus the lattice condition)"""
     import annals_odo as AO
@@ -325,6 +341,50 @@ def val(K):
                             good = real == S_
                         st["VAL double decomposition piece matched"] += good
                         if not good: ok = False
+            if ok:
+                # M45 (R16 referee_17 sec. 10, FIX 1): the v_0i-derived objects (R tiles, T4/T5 placements) of the REAL
+                # circle, mapped to the canonical frame, equal the symbolic ones of its frame type
+                # (vsign = det of g's linear part, rotation order = whether the Annals labels are clockwise in stored order)
+                e1, e2 = lin((1, 0)), lin((0, 1)); detg = e1[0] * e2[1] - e1[1] * e2[0]
+                inv = {role[m]: m for m in range(3)}
+                orient = "cw" if (inv[1], inv[2], inv[3]) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)) else "mirror"
+                Osym = objects(vsign=detg, rots=ROT if orient == "cw" else ROT_MIRROR)
+                def sg_(S):     # central symmetry of F in canonical coordinates
+                    return ({(Q - 1 - x, Q - 1 - y) for (x, y) in S[0]}, {(Q - x, Q - y) for (x, y) in S[1]})
+                def symc(name):
+                    S_ = concrete(Osym[name], q1, q2)
+                    return S_ if eps == -1 else sg_(S_)
+                def canpiece(m, sgn):
+                    lab = "T%d%s" % (role[m], sgn if eps == -1 else ("-" if sgn == "+" else "+"))
+                    S_ = concrete(PIECES[lab], q1, q2)
+                    return S_ if eps == -1 else sg_(S_)
+                v0r = {m: (-vs[m][1], vs[m][0]) for m in range(3)}           # real v_0m = i v_m0
+                def sh(S_, u): return ({(x + u[0], y + u[1]) for (x, y) in S_[0]}, {(x + u[0], y + u[1]) for (x, y) in S_[1]})
+                okR = True
+                for (m, n_, o) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
+                    reals = {0: sh(canpiece(m, "+"), lin(v0r[o])), 1: sh(canpiece(m, "+"), lin((-v0r[n_][0], -v0r[n_][1]))),
+                             2: sh(canpiece(m, "-"), lin((-v0r[o][0], -v0r[o][1]))), 3: sh(canpiece(m, "-"), lin(v0r[n_]))}
+                    for t, X in reals.items():
+                        Y = symc("R%d%d" % (role[m], t))
+                        if eps == 1: Y = symc("R%d%d" % (role[m], t))
+                        okR &= (X == Y)
+                # T4 / T5 placements: parent tile of role r at cent + lin((v + v0)/2) and cent + lin((v - v0)/2)
+                for m in range(3):
+                    r_ = role[m]
+                    for nm, w in (("T4tile%d", (vs[m][0] + v0r[m][0], vs[m][1] + v0r[m][1])), ("T5b%d", (vs[m][0] - v0r[m][0], vs[m][1] - v0r[m][1]))):
+                        Y = symc(nm % r_)
+                        # real tile: centre (Q/2, Q/2) + lin(w)/2 in canonical coordinates
+                        lw = lin(w); c2 = (Q + lw[0], Q + lw[1])          # doubled centre
+                        if r_ == 3:
+                            X = (set(), {(c2[0] // 2, c2[1] // 2)})
+                        else:
+                            s_ = q1 if r_ == 1 else q2
+                            x0, y0 = (c2[0] - s_) // 2, (c2[1] - s_) // 2
+                            X = ({(x0 + a, y0 + b) for a in range(s_) for b in range(s_)}, set())
+                        okR &= (X == Y)
+                st["VAL v_0i-derived objects (R tiles, T4/T5 placements), frame type (det %+d, %s)" % (detg, orient)] += okR
+                FRAMES.add((detg, orient))
+                if not okR: ok = False
             if ok: done = eps; break
         st["VAL Ford circle matched, eps = %s" % done] += 1
         if done is None: bad.append(q.C)
@@ -339,21 +399,25 @@ def val(K):
 
 def main():
     K = int(sys.argv[1])
-    O = objects(); xs, ys = forms(O)
-    bps, reps = cells(xs, ys)
-    print("forms: %d x-forms, %d y-forms; breakpoints r = q1/q2: %s" % (len(xs), len(ys), [str(b) for b in bps]))
-    allok = True; table = Counter()
-    for name, r, q1, q2 in reps:
-        res = check_cell(q1, q2, O)
-        fails = [k for k, v in res.items() if not v]
-        print("CELL %-22s rep (q1,q2) = (%d,%d): %d checks, %s" % (name, q1, q2, len(res), "ALL PASS" if not fails else "FAIL " + str(fails)))
-        for k, v in res.items(): table[(k, v)] += 1
-        allok &= not fails
-    for k in sorted(table, key=str): print("#", k, table[k])
     st, bad = val(K)
     for k in sorted(st): print("# VAL", k, st[k])
     print("# VAL failures:", bad[:5])
-    allok &= not bad
+    allok = not bad
+    print("frame types realised by the real Ford circles: %s" % sorted(FRAMES))
+    for (vsign, orient) in sorted(FRAMES):
+        rots = ROT if orient == "cw" else ROT_MIRROR
+        O = objects(vsign=vsign, rots=rots); xs, ys = forms(O)
+        bps, reps = cells(xs, ys)
+        tag = "[frame det %+d, %s]" % (vsign, orient)
+        print("%s forms: %d x-forms, %d y-forms; breakpoints r = q1/q2: %s" % (tag, len(xs), len(ys), [str(b) for b in bps]))
+        table = Counter()
+        for name, r, q1, q2 in reps:
+            res = check_cell(q1, q2, O, rots, transport=(orient == "mirror"))
+            fails = [k for k, v in res.items() if not v]
+            print("CELL %s %-22s rep (q1,q2) = (%d,%d): %d checks, %s" % (tag, name, q1, q2, len(res), "ALL PASS" if not fails else "FAIL " + str(fails)))
+            for k, v in res.items(): table[(tag, k, v)] += 1
+            allok &= not fails
+        for k in sorted(table, key=str): print("#", k, table[k])
     print("# RESULT", "PASS" if allok else "FAIL"); sys.exit(0 if allok else 1)
 
 if __name__ == "__main__":
