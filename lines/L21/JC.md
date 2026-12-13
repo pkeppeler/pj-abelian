@@ -714,3 +714,38 @@ gives values at y; it does not give the location of the split or the existence o
 alone to carry steps 2-4. They need a positional statement about where A's two-square vertex x sits in the Ford
 pieces of A's tower, of the same kind as L26's (CJ) and L27's string positions.
 **Status: (SO)(⇐) is reduced to steps 2-4, all [cert], none proved.**
+
+### 2.20 Step 3, Diamond exclusion: reduced to two [cert] facts
+
+Script `jc_firstfd.py` (log `jc_firstfd_300.log`).
+
+| tower from A down to the split piece A' (g generic, D Diamond, F Ford) | junction witnesses |
+|---|---|
+| F (A' = A) | 832 |
+| gF | 736 |
+| FF | 208 |
+| ggF | 128 |
+| DF | 128 |
+| gDF | 96 |
+| DDF | 64 |
+| gDDF, DDDF, DDDDF | 32 each |
+| DDDDDF | 16 |
+| centre: F | 104 |
+
+[cert] For **every** piece Y on the tower from A down to A', x is a **two-tile** point of Y's own world: exactly one
+lattice translate of Y owns the other squares at x (2304/2304 junction, 104/104 centre).
+
+- Diamond pieces do occur above the split (in 400 junction witnesses), always as one-owner steps, never splitting.
+- Ford pieces can too (FF: the first Ford piece does not split, the second does).
+
+**Diamond exclusion** [proved given the two cert facts]:
+- (W2) x is a two-tile point of the world of every tower piece above the split [cert, above];
+- (DS) a Diamond tile's decomposition seam meets its boundary only at triple points of its world [cert,
+  `gs_check.py 300`: 40/40 Diamond seam ends are triple points].
+
+(DS) should be provable from the explicit Diamond layout (FD-ID), like L23's Ford seam lemma [open]. Given both, no
+Diamond piece on A's tower can split at x.
+
+**Generic exclusion stays open.** Generic tiles do have seam ends at two-tile points (576, sec. 2.19), so (W2) does
+not exclude a generic split. Why the generic pieces on A's tower (the g's above) never have their seam end at x is the
+remaining positional question of step 2.
