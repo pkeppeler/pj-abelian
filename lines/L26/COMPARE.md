@@ -641,7 +641,7 @@ subtile of T or of one of its six neighbours T + v_{i0}, with global extension G
 | 2 | Lap g = P at points interior to a subtile | Def. 9.3 restriction [cited] | (I1) for the parents |
 | 3 | Lap g = 1 at k = 2, non-centre points | **K2(C)** [comb]; Lemma 2 | W(C') for the chain circle |
 | 4 | (LB) at the four junctions and the c4 = 0 centre | **JC(C)** [comb]; N <= 1 [proved, FD-ID layout]; L24's 8.8 theorem (telescoping + Lemma 1 for A) | (I2) for every tile on A's tower (all circles < c, FD-SG at Ford levels); W(C_A) for Lemma 1 |
-| 5 | (I1) for C | Mass Lemma [proved, L21; refereed R12]; period sum (Lemma 10.1, (1.3)); **no generic k >= 4 point (NK4)** [proved, L21 K3.md sec. 1.1: Lemma 4T + Cor. 1, given cited Lemma 6.1 (with L23's edge-graph fix) and Claim 7.7 `c.applytop`]; R12 sec. 2.2 / LAP 6.1 counting | steps 1-4 |
+| 5 | (I1) for C | Mass Lemma [proved, L21; refereed R12]; period sum (Lemma 10.1, (1.3)); **no generic k >= 4 point (NK4)** [proved, L21 K3.md sec. 1.1: Lemma 4T + Cor. 1; PASS, R12 addendum 2; given cited Lemma 6.1 (with L23's edge-graph fix) and Claim 7.7 `c.applytop`]; R12 sec. 2.2 / LAP 6.1 counting | steps 1-4 |
 | 6 | (I2) for C | **CH(C)** [comb]; Prop. SG-CH (sec. 9.2) | (I2) for every tile in S's hierarchy (circles < c; FD-SG at FD levels) |
 
 Step 6 does not use steps 1-5. It can run at any point of the stage.
@@ -685,10 +685,13 @@ Step 6 does not use steps 1-5. It can run at any point of the stage.
 - Lemmas 4.1, 4.2, 4.5, 4.6 and Props. 5.4, 5.5 (FD base; FD-SG);
 - for the Mass Lemma and the partition of int T: Lemma 7.3 (T1, T2, T6), Thm. 7.4, Lemma 6.1 `l.topological`,
   Claims 7.6, 7.7, 7.9.
-- Lemma 9.6 is **not** used by the scheme. It may enter proofs of the combinatorial inputs.
+- Lemma 9.6 `l.induct-adjacency` is not used at the top level of the scheme. It **does enter through K2's proof**:
+  L25's CHAINS.md (13db1b7) proves K2 via DIAG, which uses Lemma 9.6.
+  - L25 found 9.6 false for Ford tiles. It is only certified per circle at generic tiles.
+  - So the scheme's dependence on 9.6 is exactly at generic tiles, inside K2.
 
 **Proved combinatorial input:** NK4 (no generic k >= 4 point in W; also k(cent) = 2 when c4 = 0). L21 K3.md
-sec. 1.1 (Lemma 4T, Cors. 1-2) [proved, given cited Lemma 6.1 `l.topological` with L23's edge-graph reading, and
+sec. 1.1 (Lemma 4T, Cors. 1-2) [proved; PASS, R12 addendum 2; given cited Lemma 6.1 `l.topological` with L23's edge-graph reading, and
 Claim 7.7 `c.applytop` with its verification of (P.ints)]. Earlier versions of this table listed it as open.
 
 **Exact hypotheses of the step-4 inputs (L24's wording, LAP 8.8):**
