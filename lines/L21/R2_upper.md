@@ -29,7 +29,7 @@ pattern ⟹ R2; the Mass Lemma is proved here.
 - **Pieces.** The level-1 pieces are the non-degenerate subtiles S of the tiles T_C + λ, λ ∈ Λ_C. They cover the
   plane: every square lies in one of them, because T_C + Λ is a tiling (Thm 7.4) and each T_C is the union of its
   subtiles (Def. 7.1) [cited].
-- **Restriction (sec. 9) [cited; L23: Lemma 9.5's "Moreover" holds with one added hypothesis].** For a piece S of
+- **Restriction (sec. 9) [cited: Def. 9.3 (subodometers); proved in L23 REPORT sec. 3.2, row 1'; does not use (M)].** For a piece S of
   circle P placed by t (S = T_P + t), g_C on foot(S) equals g_P(· - t) plus an affine function with integer gradient.
   For P a unit circle (1, 1+2z), the tile odometer on one square extends to
   g_U(x) = (1+r) x_1(x_1-1)/2 - r x_2(x_2-1)/2 + m x_1x_2 (r = Re z, m = Im z), which has Lap g_U ≡ 1. Its twist m
@@ -176,7 +176,8 @@ W = int T_0 \ ∪_S int S, and c_0 = cent(T_0).
 - So the claim is equivalent to
   (J)  Σ_{x ∈ W} (k(x) - 2) + 1[c_0 ∈ W] = n - 1 - [Q].
 - The centre.
-  - With overlap, c_0 ∈ int Q (`P1_single_tiles.md`, Lemma P1-core Step 0), so c_0 ∉ W.
+  - With overlap, c_0 ∈ int I(Q) (`P1_single_tiles.md`, Lemma P1-core Step 0; for c_4 = 1, Q is one square and c_0
+    is its centre, not a vertex), so c_0 ∉ W.
   - Without overlap, c_0 is a vertex and lies in W. T_0 is 90°-symmetric (T2) [cited], so c_0 is a vertex or a
     square centre. A square centred at c_0 would be ρ-invariant and lie in a single subtile (no overlap). That subtile
     S would satisfy ρS ∩ S ≠ ∅, but ρS is S's partner, which S does not overlap. So c_0 is a vertex. It is interior to
