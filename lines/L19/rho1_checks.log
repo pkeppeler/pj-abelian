@@ -1,0 +1,18 @@
+Part 1: exact algebra at rho = 1
+  ok   Y0 = 0 at rho = 1 
+  ok   I_X(0) = tau X0 = 1 exactly (mod the cubic) 
+  ok   v_0 = w_0 = 1/2 
+  ok   xiL = S_xi(0) = 1/(2 tau) 
+  ok   Dv = (1 - lam)/2 < xiL (xiL - Dv = 0.0515577994; Dv = 0.2400203875, xiL = 0.2915781868)
+  ok   eta(z^P_{-1,0}) < 1/2 (eta = 0.3799898063, xi = 0.2400203875, margin 0.1200101937)
+  ok   xi(z^P_{-1,0}) < xiL (margin 0.0515577994)
+  ok   pillar side 1 - 2 xiL = 1 - 1/tau = 0.4168436263
+Part 2: l17core at rho = 1 (float64)
+  ok   Y_c = P_c transposed, all Farey c in [-1, 0] to depth 10 (max coeff diff 0.0e+00, 1025 points)
+  ok   seam points on the diagonal (max |S_xi - S_eta| = 0.0e+00)
+  ok   top-wall family = left-wall family transposed (touches and slopes), [-1,0], [-2,-1], depth 8 (max diff 0.0e+00)
+  ok   1022 P-side hexagons (depth 9 on [-1,0], [-2,-1]) have xi < xiL (max xi 0.291578 vs xiL 0.291578)
+  ok   ... and eta < 1/2 (max eta 0.379990)
+  ok   ... and eta > xi (below the diagonal seam) (min eta - xi 5.31e-08; -> 0 at seam points)
+  ok   I_xi(0) = I_eta(0) = 1/2 (float) (0.49999999999999956, 0.49999999999999956)
+RESULT: ALL CHECKS TRUE
