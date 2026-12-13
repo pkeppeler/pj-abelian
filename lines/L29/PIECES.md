@@ -531,7 +531,7 @@ Percentages are shares of all patch cells (W = 7801: 17.78M).
   - Curvature-4 patterns are fixed by the lattice once their multiset is given, so they match by construction: 4 of
     9 rows at 600, and 22 of 468 rows (about 26% of the circle cell weight) at 7801. The real evidence therefore
     covers about 74% of the circle cells at 7801.
-  - The identity-free run below takes the list from the continuum as well.
+  - The run in sec. 3f (no identity data at solve time) takes the list from the continuum as well.
 * **SUCCESS at both catalogues:** every circle Hessian matches exactly, in one common orientation.
   - Mirror Hessians (b, a, c) are reached through the swap X <-> Y, because annals_odo enumerates one side.
   - Integer-Hessian pieces (unit circles, band) are exact quadratics and trivially generated.
@@ -600,7 +600,7 @@ Result:
 
 Cost at 4800 with the proved start:
 * From u_R the gap U* - u_R is about 0.1 L^2, about 2e6 per cell. From V it is at most about 0.28 L, about 1.3e3.
-* The bulk passes and worklist work grow with that gap, so the identity-free 4800 run would be roughly 10^2-10^3 times
+* The bulk passes and worklist work grow with that gap, so the same run at 4800 (proved start) would be roughly 10^2-10^3 times
   the 2.4 h V-start run. That is not feasible here.
 * What would make it feasible is a PROVABLE lower bound close to U*, e.g. a certified subsolution built from the
   continuum. Not available yet.
