@@ -1923,6 +1923,68 @@ T6 has two clauses. Let 6.1-EDGE be applied to the tilde tiling (Claim 7.7; hypo
 - **So Lemma 7.3 T6 is [proved]**, inside the joint induction, for every generic circle, modulo that same
   Ford/Diamond base.
 
+### 11.11 M34: scope of 11.5-11.10. Mirror orientation [proved] and one unit parent [cert to 600]
+(`annals_mirror_sym.py`, log `annals_mirror_sym.log`; `annals_76sym.py 600 --mirror [--unit]`, logs
+`annals_76sym_mirror_600.log`, `annals_76sym_mirror_unit_600.log`; `annals_rho.py 600 --mirror --unit`, log
+`annals_rho_mirror_unit_600.log`; `annals_succ.py 600 --unit`, log `annals_succ_unit_600.log`)
+
+The machine runs of 11.5-11.10 used only circles with no unit parent whose stored slots are in Annals' curvature
+order. Annals' scope (l.1592) also has (a) the transposed orientation, which Annals reaches by "possibly conjugating",
+and (b) circles with exactly one unit parent (c_3 = 1, c_0 > 4). Each makes up half of the circles in scope at
+c <= 600 (210 + 210 + 210 + 210).
+
+**(a) Mirror orientation [proved for P1-P4, same footing as 11.10; 5.4/5.5 re-check open].**
+- *Why conjugation is not the right reduction.* No reflection maps the Def. 9.3 decomposition of a mirror circle
+  onto that of an Annals-order circle (all 4 reflections, 54/54 negative at c <= 300). Def. 7.1's offset
+  (v_kj - i v_kj)/2 is chiral, so conjugating the tuple produces a different decomposition (with +i).
+  - So Annals' "possibly conjugating" does not literally reduce Lemma 7.3 for mirror circles to normal form: T6's
+    figure labels would be wrong.
+  - It is a citation gap, not a false statement. The fix is below.
+- *What actually changes.* Work in stored slot labels (C1, C2, C3) = (P1, P2, P3), so Annals' (C1, C2, C3) =
+  stored (1, 3, 2). The genealogy is: 2 and 3 are parents of 1, and 2 is a parent of 3. Lemma 5.1(c) then gives
+  v12 = i v21 and v13 = i v31 as before, and **v23 = -i v32 (the only change)**. Q2 becomes (3; 2, ...).
+  - Def. 7.1 / e.leftdecomp placements and the double decomposition never use v23. So all 18 + 12 piece placements
+    are the same linear forms in both orientations (VAL --mirror: 2,384/2,384 real placements, 0 failures).
+- *The graph.* Define G_m = φ(G), where φ relabels slots 2<->3 and the R index t -> (1,0,3,2), with signs kept.
+  φ is a graph isomorphism, so P3 (torus triangulation) and P.periodic (area identity, order-free) transfer.
+- *P1, P2 under the mirror genealogy [proved, exact, POLY degree 1 in v21, v32].*
+  - P1m: all 18 relabelled Claim 7.5 triangles are exact T3/T4/T5 instances for Q1 = (1; 2, 3, 4) or Q2 = (3; 2).
+  - P2m: all 6 relabelled C2/C3 triples are exact T4 instances for Q2 = (3; 2).
+  - Control: without φ, 4/18 triangles fail. So φ is the relabelling the identities force, not a fit to data.
+- *P4.* The source table maps under φ. [cert to 600]: 2,520/2,520 unique vertices, and 12 distinct rho on every
+  circle.
+- *Remaining inputs.*
+  - Claim 7.9 (5.4) and the L+ argument (5.5) are stated with labels. As far as I can see, their proofs use T1 for
+    Q1 and the Q4/S4 identity, both independent of v23, so they should transfer under φ.
+    - **Not yet re-checked line by line under the flipped genealogy.** Their mirror-circle conclusions are covered
+      only by the [cert] rho/matcher runs. Open item; referee note.
+  - 6.1-EDGE (11.8-11.9) is generic in G.
+  - So 11.10 applies verbatim to G_m: **T6 holds at mirror circles, with the statement's labels relabelled by
+    φ** (e.g. foot(T_1^+) n foot(T_3^+) ⊆ foot(Q_3^+) n foot(T_3^+)).
+- Uniqueness of φ among the 288 slot/sign/R-index relabellings is [cert] (12 single-vertex faces); it is not needed
+  for the proof.
+
+**(b) One unit parent (c_3 = 1, c_0 > 4).**
+- *Which statement was uncovered.* It was P4 (and the P3/P4-based runs of 11.5-11.10), not the successor itself.
+  `generic()` excluded these circles from the face table, so the matcher had no G(Q) to match against. The 768
+  "unit-parent Q" rows of `annals_succ_600.log` are all of this kind.
+- *Symbolic side.*
+  - P1/P2 are identities in v21, v32 and do not see c_3, so they hold here [proved].
+  - Claim 7.5's exception (all three tiles unit squares) is vacuous, since c_1 > c_2 >= 4.
+  - Q2 = (C2; C3, C5, C6) then has a unit parent. When Q2 is Ford/Diamond the step is terminal (sec. 4 / P7).
+- *[cert to 600, both orientations]:*
+  - VAL 2,440 + 2,440 real placements, 0 failures;
+  - P4: 2,520 + 2,520 unique vertices, 12 distinct rho on every circle;
+  - matcher (`--unit`): 10,080 rows over 840 circles. 5,976 match uniquely and one-to-one (2,988 per orientation),
+    4,104 are Ford/Diamond terminal, and 0 are ambiguous, unmatched or non-bijective. The junction self-test
+    passes 420/420 per face and orientation, and overlap canonicity holds 420/420.
+- *Status:* T6 at one-unit-parent circles [proved, same footing as 11.10]. The only circle-dependent input of
+  11.10 is P4's face table, which is label-identical here [cert to 600]. No separate clause is needed.
+
+**Net scope of T6 after M34:** every circle in Annals' scope (both orientations, at most one unit parent),
+[proved] inside the joint induction, modulo the Ford/Diamond base and the open re-check of 5.4/5.5 under the
+mirror genealogy (cert meanwhile). Mirror circles use the relabelled statement.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1975,15 +2037,16 @@ T6 has two clauses. Let 6.1-EDGE be applied to the tilde tiling (Claim 7.7; hypo
 | `annals_fordseam.py K`, `annals_fordseam_1500.log` | Ford seam lemma: LAYOUT, LATTICE, seam ends, LEFT and RIGHT outside owners, relations (for (DF)) | 1500: 50 s |
 | `annals_96fordunit.py K`, `annals_96fordunit_1500.log` | P7: Lemma 9.6 at Ford circles with a unit parent, all q (AFF, PAT, REL, corner-only, SEP; exact block criterion) | 1500: 19 s |
 | `annals_75sym.py`, `annals_75sym.log` | P1: Claim 7.5 triples = T4/T5 instances for Q1/Q2, symbolic, linear in (v21, v32) | seconds |
-| `annals_76sym.py K [fig]`, `annals_76sym_600.log`, `fig_tile5_adjacency.txt` | P2: Claim 7.6 restricted: VAL of Q/S offsets vs real placements; C2/C3 triples = T4 instances for Q2 | 600: 30 s |
+| `annals_76sym.py K [fig] [--mirror] [--unit]`, `annals_76sym_600.log`, `annals_76sym_mirror_600.log`, `annals_76sym_mirror_unit_600.log`, `fig_tile5_adjacency.txt` | P2: Claim 7.6 restricted: VAL of Q/S offsets vs real placements; C2/C3 triples = T4 instances for Q2 | 600: 30 s |
 | `lemma61_harness.py NMAX`, `lemma61_harness_8.log` | P5 harness: Lemma 6.1 on all one-tile periodic configurations n <= 8, IND vs EDGE footprint conventions; certificate of falsity under IND | 8: 26 s |
 | `lemma61k_harness.py NMAX K` (env CONV=EDGE/IND), `lemma61k_harness_7.log`, `lemma61k_harness_IND_6.log` | P5 harness with k <= 2 tiles per period, geometric E, combinatorial P.graph; 6.1-EDGE and 6.1* | 7: ~10 min |
 | `annals_pa1_c1.py K`, `annals_pa1_c1_600.log` | (PA_1) at c_i = 1: interior string tiles are unit pieces of C_i, for G1 / G1' / per circle | 1500: slow |
 | `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
 | `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus; P4: rho source for every face orbit (machine-readable) | seconds |
-| `annals_rho.py K [--down] [--mirror]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
+| `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
-| `annals_succ.py K`, `annals_succ_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
+| `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
+| `annals_succ.py K [--unit]`, `annals_succ_600.log`, `annals_succ_unit_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |

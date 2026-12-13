@@ -5,7 +5,7 @@ to the centre tile X, rotate by i^-s), equals x = rho(F). Reported per (circle, 
   SUCC c0 w0 | face | source | instance (T4/T5, centre circle, s) | successor face of G(Q) | two-square member at x
 If Q is Ford/Diamond (not generic), the step is TERMINAL and the R-tile partners of the source triple are recorded.
 Also: is L21's overlap candidate (Q2+/S2-, T1-/T1+, T2+/T2-) a T4/T5 instance (canonicity question)?
-Usage: python3 annals_succ.py K"""
+Usage: python3 annals_succ.py K [--unit]"""
 import sys, itertools
 from collections import Counter
 import annals_odo as AO
@@ -40,7 +40,11 @@ def mren(n):
     k, i, rest = n[0], int(n[1]), n[2:]
     return k + str(MIRROR_SLOT[i]) + (rest if k in "TQS" else str(MIRROR_T[int(rest)]))
 
-def mirror(q): return (not any(p[0] <= 1 for p in q.P)) and q.P[0][0] > q.P[2][0] > q.P[1][0]
+UNIT = "--unit" in sys.argv   # M34: also circles with exactly one unit parent (Annals' scope: c3 = 1 allowed)
+def okpar(q):
+    r = [p[0] for p in q.P]
+    return 0 not in r and (r.count(1) == 0 or (UNIT and r.count(1) == 1 and r[0] > 4))
+def mirror(q): return okpar(q) and q.P[0][0] > q.P[2][0] > q.P[1][0]
 
 def faces(q):
     """Claim 7.7 face orbits with source triples. Annals slot order: annals_rho.FACES (P4). Transposed order
@@ -49,7 +53,7 @@ def faces(q):
     if mirror(q): return [(f, tuple(mren(n) for n in src)) for f, src in R.FACES]
     return list(R.FACES)
 
-def generic(q): return not any(p[0] <= 1 for p in q.P) and q.P[0][0] > q.P[1][0] > q.P[2][0]
+def generic(q): return okpar(q) and q.P[0][0] > q.P[1][0] > q.P[2][0]
 
 def rho_table(q, quads, cache={}):
     if q.C in cache: return cache[q.C]
