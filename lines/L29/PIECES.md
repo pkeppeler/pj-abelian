@@ -411,6 +411,34 @@ remaining tuned inputs; L31's generator (rgen) is the planned replacement for K.
 **The peel [proved].** It reads only the current function G and runs Dhar's burning test on Lap G, which is a local
 rule. It uses no U* and no identity data. Lemma 7 proves it stops exactly at U*.
 
+## 3d. R-generated versions in place of the K window (`rgen_mode.py`, `results/rgen_mode_600.jsonl`) [cert, W = 600]
+
+Setup:
+* The four wall Farey children get as versions only the slopes that L31's laws generate (`lines/L31/rgen.py`: zero
+  saddle with each parent, plus wall tangency -1/8).
+* Every pair of parent versions is used. The parent versions are taken from the least solution's own output, with no
+  branch rule.
+* The constants stay free, so minimality chooses.
+* Domains are as in sec. 3 (continuum, eroded by 3).
+
+| child | parent pairs | generated slopes | true sub-patch slopes generated | versions (window vs generated) | criterion fails (window vs generated) |
+|---|---|---|---|---|---|
+| (2, 1/4, -1/2) side Q(1/2) | 12 | 10 | 1 of 3 | 64 vs 9 | 0 vs 2257 of 3455 |
+| (2, 1/9, -1/3) side Q(1/3) | 6 | 10 | 1 of 1 (>= 20 cells) | 144 vs 9 | 0 vs 396 of 663 |
+| (1/4, 2, -1/2) top | 3 | 4 | 0 of 3 | 64 vs 3 | 0 vs 979 of 982 |
+| (1/4, 2, -3/2) top | 18 | 8 | 1 of 1 | 64 vs 7 | 0 vs **0** |
+
+Reading:
+* The laws generate the MAIN version of a side-wall child, and every version of the deeper top child (1/4, 2, -3/2).
+  There the generated set alone is exact, with 7 versions instead of 64.
+* They do NOT generate the split versions. These are the extra sub-patches, offset from the main one by one M_A step,
+  e.g. beta (-827/2, -151/2) and (-414, -303/4) next to (-827/2, -76). The domain then cannot be covered and the
+  criterion fails on most of it.
+* For the top child (1/4, 2, -1/2) none of the true slopes is generated. L31 tested its generator only on side-wall
+  pieces, so the top-wall law (min_X E(X, 0) = -1/8) or the orientation convention needs checking there.
+* Next variant [planned]: generated slopes plus their M_A neighbours within one step, which should cover the splits
+  at a small fraction of the window's cost.
+
 ## 4. Answer to the first question, and what extra information is needed
 
 * **Is the minimal solution of the piece system the identity?** Yes exactly when Theorem 3's criterion holds; then the
