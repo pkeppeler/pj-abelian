@@ -30,7 +30,8 @@ piece).
     0/880 widths on full cells and 2/880 on tangent cells, with W' searched over [0.42W, 0.68W] [cert, given the
     extraction].
   - Collision certificates exclude every low-information class tried (sec. 3.2).
-  - There is no Pisot base among the natural candidates (sec. 3.5).
+  - There is no Pisot base among the natural candidates (sec. 3.5). That excludes only finite-transducer normalisation
+    of greedy beta-expansions, not the nested ladder recursion.
 * **The remaining wall, stated precisely.** What fixes the one free integer per ladder level? The equations come only
   from piece contacts, and the contact graph is a ladder, so the missing equation must come from the textured web
   filling each quadrilateral gap (Y_k, Y_{k+1}, P_{k+1}, P_k). In the continuum this gap is the Farey segment of
@@ -175,6 +176,17 @@ piece).
     one Sturmian digit: the change events of level 2 come at gaps 1-3, of level 3 at gaps 1-6, of level 4 at gaps
     1-12, and each level-(k+1) value has 1-6 preimages.
 
+* Mirror relation [measured, table 3..1479]. delta_k = tangent(Y_k) - swap(tangent(P_k)), where swap maps (a, b) to
+  (b, a):
+  - k = 6: (-1, 0) in 157/157;
+  - k = 5: (-1, 0) in 488/523, plus (0, 0) and (-2, 0);
+  - k = 4: (-1, 0) 419, (0, 0) 196, (-2, 0) 73, ... out of 744;
+  - k = 3: spread over about +-2 in each coordinate;
+  - k = 2: 2..7;
+  - k = 1: 10..45.
+  So deep in the corner the mirror symmetry supplies the missing equation up to a finite digit. At the top it is
+  broken by an amount proportional to the scale. Same picture as sec. 3.3b.
+
 ### 2.5 The gap webs contain Ford-type LPS pieces at Farey fractions [measured] (`web_hessians.py`, about 3 min)
 * Sampling the textured regions at W = 1000 and 1100 (left half, rows < 0.45 W), exact averages over full period
   cells give the following frequent periodic pieces.
@@ -182,7 +194,9 @@ piece).
   - Examples: (-3/4, 1, -1/2), (-8/9, 1, -1/3), (-8/9, 1, -2/3), (-3/4, 1, -3/2). Period covolume q^2.
 * Y side: (-2 + 1/q^2, 2, -p/q).
   - Examples: (-7/4, 2, -1/2), (-17/9, 2, -1/3), (-17/9, 2, -2/3).
-* A third family with trace 1/12 and covolume 12: (-2/3, 3/4, -1/2), (-5/3, 7/4, -1/2), (-1/4, 1/3, -3/2).
+* A third family (0, 1/q^2, -p/q): (0, 1/4, -1/2), (0, 1/9, -2/3) at W = 1150 (20000 samples). Also q = 4 on the
+  P side: (-15/16, 1, -3/4). And a deeper gap: (-3/4, 1, -3/2), (-7/4, 2, -3/2).
+* A fourth family with trace 1/12 and covolume 12: (-2/3, 3/4, -1/2), (-5/3, 7/4, -1/2), (-1/4, 1/3, -3/2).
   Probably the pieces between the P and Y families (seam proper); not identified yet.
 * The ladder pieces are exactly the q = 1 members of the first two families: P_k = (0, 1, -k), Y_k = (-1, 2, -k).
   The trace of the Hessian is 1/q^2.
@@ -231,6 +245,13 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
   structural argument instead.
 * Bottom-up with Beatty digits: level k <- (level k+1, floor(s L) for the fitted slopes s of level k), with offset 0.
   Excluded at k = 1..4, but only for those slopes and that offset, so this is a weak negative.
+
+### 3.2b Residue-class Beatty exclusions by L28 [cert, L28 c55c35e, lines/L28/PREREG_L31.md, on this table at 34665c7]
+* L28 scored formula classes on this table. a1, b1, the Y_k and P_k slopes, yd, MY and b are not residue-class
+  Beatty sequences floor(alpha W + beta_r), r = W mod m, for any m <= 12.
+* Also from L28: a1 + (W+1)/2 lies in [1, 4] on the table. With (C) this gives c = W - 1 + 2r + b1, where
+  r = a1 + L/2 is in [1, 4]. So P1 touches the side wall at y = -b1 = W - c - 1 + 2r = (1 - h)L + O(1). That fits the
+  dominant 1 - h peak in the periodogram of delta (L16/L28).
 
 ### 3.3 Cell-level self-similarity of the corner fails [cert] (`corner_cert.py`, about 3 min)
 * Lap v is unchanged by adding any harmonic integer function (a x + b y + k xy). So
@@ -284,7 +305,7 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
 * Rounding offsets x_{k+1} - lambda x_k span 3-4 units at levels 1-3. There is no "x_{k+1} = round(lambda x_k + const)"
   rule at the levels that matter.
 
-### 3.5 No Pisot base among the natural ones [cert: `algebra.py`; consequence cited]
+### 3.5 No Pisot base among the natural ones [cert: `algebra.py`; scoped consequence cited]
 * Exact minimal polynomials:
 
   | number | minimal polynomial | note |
@@ -298,11 +319,19 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
   | 2 tau | x^3 - x^2 - 6x - 8 | monic; conjugates of modulus 1.527 |
 
 * So 1/lambda, 1/mu, tau and tau^2 are not algebraic integers, and 2 tau is an algebraic integer but not Pisot.
-* [cited, being verified by the librarian] Berend-Frougny 1994: normalisation in base beta is computable by a finite
-  automaton iff beta is Pisot.
-* So a recursion of the form "finite transducer reading the beta-expansion of W" does not exist for these bases. This
-  does not exclude recursions that iterate W -> round(lambda W) with carries, Ostrowski-type numerations, or
-  transducers with counters.
+* [cited: Berend-Frougny 1994, Math. Systems Theory 27, 275-282, as restated in Frougny's survey; librarian
+  WALLS.md sec. F5] If beta is not Pisot and the alphabet contains {0, ..., floor(beta) + 1}, normalisation in base
+  beta is not computable by a finite transducer. The statement is about greedy real beta-expansions only.
+* Scoped consequence: for beta = 1/lambda, 1/mu, tau, tau^2 or 2 tau, no finite transducer normalises greedy
+  beta-expansions. So a recursion that works by normalising a greedy beta-expansion of W in one of these bases with a
+  finite transducer is excluded.
+* This says NOTHING about:
+  - the nested ladder recursion of sec. 2.4 (one digit per ladder level with carried integer data);
+  - recursions that iterate W -> round(lambda W) with carries;
+  - non-greedy, Ostrowski-type or integer-lattice numerations;
+  - Farey / Stern-Brocot-indexed recursions;
+  - transducers with counters.
+  None of those is excluded by anything in this section.
 * Also relevant to L28's K7: Z[tau] is not a lattice, because tau is not integral.
 * Arithmetic of Q(tau) [cert: `units.py`, PARI with bnfcertify, so unconditional]:
   - Q(tau) = Q(sigma), sigma = 2 tau. Discriminant -431, class number 1.
