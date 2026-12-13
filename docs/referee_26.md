@@ -468,3 +468,68 @@ Still open on L24's side (not 10.4):
 - Sec. 8 above already referees `ef4lift.py` (now LAP 14.10), Q-copy case: (a) PASS WITH FIX (A1, A2), (b) PASS,
   (c) FAIL (missing class), (d) PASS, (e) PASS WITH FIX (A3). The extension will be refereed as a new section (10)
   when its hash arrives.
+
+## 10. Closing check of L24 5f646bf (merged 551dc9c)
+
+The orchestrator asked for this as "sec. 9"; sec. 9 already holds the 10.4 spot-check (ede2ac6), so it is sec. 10.
+Files: `analysis/referee_26/r26_close.py` (log `r26_close_300.log`). Reruns are from a clean `git archive` of lines/
+(L24 at 551dc9c, L23 at 8870f90).
+
+### 10.1 Reruns and gates
+| script | rerun | verdict |
+|---|---|---|
+| `ef4diam.py` 300, 1500 | byte-identical; 588 in-scope splits at 1500 (Q copy T4 200 / T5 100; big parent T4 96 / T5 192); new tower-unique and c = 4 same-sign gates PASS | PASS |
+| `ef4diam.py 300 --mut-sign / --mut-rot / --mut-side` | RESULT FAIL each, matching `ef4diam_mut_300.log` | PASS |
+| `ef4lift.py` 300, 1500 | byte-identical; 24 patterns (12 per class); C1, C2, C3 unsat-negated for all k ≥ 3, 24/24; gates PASS | PASS |
+| `ef4chain.py 300` | byte-identical; RESULT FAIL from the one L27 gate (10.3 below), exit 1 | see 10.3 |
+| `ef4chain.py 1500 --expect 1760` | **RESULT PASS, 20/20 gates**: 944 Q copy + 816 big parent = 1,760, all c = 4 same-sign with both partners. **But the committed `ef4chain_1500.log` is stale.** It lacks the seven "Y_D exit" lines and two gates ("Y_D exits witnessed: E1 and E2", "every E2 exit a pole"), so it shows 18 gates, not the 20 LAP 14.10 cites. | **FIX C1: regenerate the log** |
+
+**My mutants on the extended `ef4lift.py`** (`r26_close_300.log`): all five give RESULT FAIL, with no `unknown`.
+- M1: one ownership bit flipped.
+- M2: radius + 1.
+- M3: L∞ ball instead of L1.
+- M4: C2 without "p ≠ x".
+- M5 (new, on C3): the partner square claimed one step further along e.
+
+So C3 is load-bearing and really reaches the solver. L24's own x-shift and partner-shift mutants also kill.
+
+### 10.2 Sec. 8 fixes and the earlier ones
+| fix | status |
+|---|---|
+| (c) / E4: big-parent class | **closed**. Both scripts are extended in L24's own code, and 14.9 / 14.10 state the two classes and the counts |
+| E2: "U = A_n is a Q copy" | **closed** (14.9 sec. 1 rewritten) |
+| E3: lift bullet | **closed** (qualified) |
+| A1: relative frame | **closed** (14.10 and the script comment: positions relative to cQ = Q.D/2, which is integral by the shape gate; C1-C3 translation-invariant) |
+| A2: C3 dead code | **closed**. C3 is now a real z3 clause: the partner object is looked up by label at every k and fitted independently of s_i'; its square = s_i', edge-adjacent, s_i ∈ U, s_i' ∉ U, s_i' in the partner's member. M5 kills it |
+| A3: C(S_i) constancy | **closed, given F4(ii)**. Pieces are translates in L23's model, and DC2 sends lo to lo, hi to hi. So the pole-type map is the identity (the involution case is allowed for). C(S_i) has period ≤ 2 in k, is constant on k = 3..26 (both parities), hence constant. The argument is sound; its input F4(ii) (LAP 8.5 G_{D_lo} + FD-ID) is cited, as stated |
+| ef4chain gates (sec. 7.4 NIT) | **closed**: rebuilt on pchain_check 842cc26, all gates, exit 1 on FAIL, A_n class gate, --expect 1760 |
+| T1, T2, T3 (Theorem 10.3) | **closed**. Frame transport cited; one-piece lemma noted kind-independent; Lemma 10.4a in the Diamond clause; Theorem 10.3 marked superseded; (N1) route = Theorem 10.1 step 1 + PCHAIN + CEN (LAP l. 1271) |
+
+### 10.3 Ruling on L27's "non-terminal T5 rows witnessed" gate at K = 300
+- The gate is a coverage gate. It checks that PCHAIN step 2's non-terminal T5 transitions are exercised by the run.
+  Below 300 no chain has a non-terminal T5 row, so at 300 the run genuinely does not exercise step 2. Reporting FAIL
+  there is the gate telling the truth, not a defect.
+- **Ruling: acceptable. Do not weaken or drop the gate.** The cleanest form is scale-aware *reporting*, not a
+  scale-aware pass:
+  - print "not exercised at this K" for that gate;
+  - make the RESULT line "PASS (step 2 not exercised at K = 300)";
+  - exit 0 only when every other gate passes.
+- Until then, cite `ef4chain_300.log` as a smoke test, not as a certificate; only the 1500 run is the certificate.
+  L24's own block (192 post-Diamond terminals at 300, all with both partners) is exercised and passes at 300, so
+  nothing in L24's claim depends on that gate.
+
+### 10.4 Still open
+- **C1 (fix):** regenerate `ef4chain_1500.log`. The committed log is from before the Y_D block. The script passes 20/20
+  on rerun, but the log does not show it.
+- **NIT:** `ef4diam.py` and `ef4lift.py` exit 0 on RESULT FAIL (`ef4diam.py 300 --mut-sign` exits 0). Add
+  `sys.exit(1)`, as dcz3 and ef4chain now do.
+- **NIT:** the ef4chain_300 reporting, per 10.3.
+- Cited, not open: SHAPE, AFF, 11.22, DT1 / DT2(b), and Lemma 10.4's frame input F4(ii) (LAP 8.5 G_{D_lo}, FD-ID).
+- Open as mathematics: the (EF-4) **slope part**, at every terminal, as before (now R28's brief).
+
+**Verdict.** The post-Diamond (EF-4) tile part is **PASS: proved for all k ≥ 2, given the cited inputs above**:
+- k = 2 by enumeration;
+- k ≥ 3 by z3 over k on 24 patterns, both member classes;
+- [cert] on all 1,760 chain cases to 1500.
+
+The one required fix (C1) is clerical: a stale log.
