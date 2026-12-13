@@ -372,3 +372,17 @@ adding the chain's translates.
 
 All scripts use exact integer and rational arithmetic and exit nonzero on failure. Paper text is not reproduced
 beyond short quotes.
+
+## 7. Notes added by the orchestrator (2026-12-13, after referee 8b)
+
+- **Prior appearance of the cycle idea.** The idea that the web part of a stable set has minimum degree >= 2, so
+  contains a cycle, which must meet the tile boundary, appears in a one-paragraph sketch in arXiv v1 (Sept 2013) of the
+  Annals paper, Lemma 8.5. There it is incomplete: it misses the deficit-1 points (which force the leaves argument and
+  G5) and sets spread across overlapping subtiles (Step B). Its first reduction is also false as stated (referee 8b,
+  `docs/referee_8b.md` sec. 2b: periodic co-infinite stable sets exist from c = 12). v2 replaced it with the
+  Claim-based induction. Lemma A's additions beyond v1: separating edges in place of the induced graph, the forest
+  proof via G1-G3, the leaves argument via G4-G5, and group separation.
+- **Theorem R step 2 can use finite sets only.** By Lemma BR' (`analysis/recurrence/LEMMA_BR.md`, refereed by
+  referee 8b), (a2) follows from "no nonempty finite set is stable for Lap g_C", and that follows from (R_T), Lap = 1 on
+  the web, web connectivity (Thm 7.4) and covering. Annals Lemma 4.4 and the infinite-X form of step 2 are then not
+  needed.

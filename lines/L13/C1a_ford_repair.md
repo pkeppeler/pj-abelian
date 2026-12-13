@@ -402,3 +402,11 @@ Referee 5's `ford_chain.py` reports 689,687 clusters for q <= 64. The difference
 
 My script reimplements referee 5's grouping as a count-only recursion and gets **exactly 689,687**, which reconciles
 the two numbers. Neither script imports the other.
+
+## Note added by the orchestrator (2026-12-13): the last step can use Lemma BR'
+
+(IR_q) is a statement about arbitrary subsets of [1, q-1]^2, so it plugs into Lemma BR'
+(`analysis/recurrence/LEMMA_BR.md`, refereed by referee 8b, `docs/referee_8b.md` sec. 1(c)). (a2) for Ford circles then
+needs only (IR_q), Annals Lemma 4.2's first clause, covering and web connectivity of the L_pq-translates of [0,q]^2
+(elementary), and growth from the Lemma 4.1 translation rules. Annals Lemma 4.4, both Prop. 4.3 reductions and Lemma B
+are no longer needed for (a2) (Lemma B stays an (a1) input).

@@ -4,6 +4,37 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:15Z (referee 8b, d4db37c, merged): Lemma BR' refereed; Annals Lemma 4.4 leaves the trust base
+
+Referee 8b (`docs/referee_8b.md`):
+- **Lemma BR': PASS WITH FIX.** The proof is correct. The fix: state it one-sidedly (g <= q_A + o, competitor
+  f >= q_{A+dI} - o), because PROOF.md's (a2) is "m(C) not in int Gamma_3" with one-sided witnesses, and
+  C1a_hessians only shows Gamma_3 contains Gamma_Annals + I. The same proof covers it verbatim. Applied in
+  `analysis/recurrence/LEMMA_BR.md`, with a corollary in PROOF.md's form via the shift e(x).
+- **Finite web reduction: PASS.** (W2), web connectivity, holds via Thm 7.4. (W3) follows from the definitions.
+  Covering must be listed; it is now.
+- **Ford and diamond: PASS.** Both repairs prove (R_T) for arbitrary subsets of the tile interior, so they plug in
+  directly. Annals Lemma 4.4, the Prop. 4.3 reductions and Lap g <= 1 (Lemma B, D-F3) drop out of (a2). Lap g <= 1
+  stays an (a1) input.
+- **Annals arXiv v1 Prop. 2.3 (Ford): fails, but not on the q = 3 set.** That set has tile-boundary points, so it is
+  outside v1's case. v1's "otherwise some point lies on >= 2 E-boundaries" is false from q = 4. At p/q = 1/4,
+  X = {(2,1),(2,2),(3,2)} straddles int E_1 and int E_2 with every point on at most one boundary; I checked this by
+  hand. This happens in 450 of the 488 Ford tiles with q <= 40. It is the same E_1/E_2 coupling gap as v4's Claim.
+  So no published version proves Ford maximality; the chain induction is needed.
+- **Annals arXiv v1 Lemma 8.5 (general): false as stated.** Periodic co-infinite stable sets
+  X = Z^2 - (h + Lambda) exist for 492 of 498 circles with c <= 300 (smallest: diamond c = 12). This is also why
+  Lemma BR' must quantify over finite sets. Its cycle idea is credited in `lines/L20/general_repair.md` sec. 7 as a
+  partial prior appearance.
+
+Orchestrator rerun of `v1_checks.py 40 600 300` from a clean archive: identical up to one blank line, 7 s.
+
+**Net effect.**
+- The (a2) trust base for Ford and diamond circles is now: our own proofs, plus Annals Lemmas 4.1/4.2 (Ford) or the
+  explicit closed form (diamond).
+- For general circles: (R_T) via L20 (open in general, certified to c <= 1500), plus the cited Annals tile facts that
+  L23 is line-checking.
+- Not verified by anyone: Bou-Rabee's paper itself. We use only the argument, which is written out and refereed here.
+
 ## 2026-12-13 16:08Z (librarian 9d58663; orchestrator c386828): no other maximality proof; Lemma 4.4 may drop out
 
 Librarian (`docs/library/MAXIMALITY.md`):

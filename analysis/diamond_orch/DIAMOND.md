@@ -104,3 +104,11 @@ These are the "first part of the argument of Proposition 4.3" (the two reduction
   - PASS.
 - These are independent of the L13 and L20 scripts (no imports). They overlap L20's c <= 1500 certificate only for
   k <= 26.
+
+## Note (2026-12-13): the last step can use Lemma BR'
+
+Lemma D is a statement about arbitrary subsets of T_k^0, so it plugs into Lemma BR' (`analysis/recurrence/LEMMA_BR.md`,
+refereed by referee 8b, `docs/referee_8b.md` sec. 1(c)). (a2) for diamond circles then needs only Lemmas D0 and D, the
+web clause of Lemma 4.6, covering and web connectivity (referee 7), the fact from D0's proof that all four neighbours of
+a point of T_k^0 lie in T_k, and growth from the Lemma 4.5 rules. Annals Lemma 4.4, reduction 1 and D-F3 are no
+longer needed for (a2).

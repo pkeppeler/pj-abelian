@@ -17,11 +17,12 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
   published proof of (a2) (LPS Annals Prop. 4.3 Claim, Lemma 10.5) has a gap: L13 `C1a_followup.md` (ad774f6),
   confirmed by referees 4 and 5. Status of the repair (orchestrator update, 2026-12-13):
   * **Ford circles, all q: proved.** Referee 5's chain induction, written out in `lines/L13/C1a_ford_repair.md`, and
-    audited PASS by referee 7 (`docs/referee_7.md`, ac3e9ee). Inputs: Annals Lemma 4.1, the boundary clause of
-    Lemma 4.2, Lemma 4.4 and the two fixed reductions.
+    audited PASS by referee 7 (`docs/referee_7.md`, ac3e9ee). Inputs: Annals Lemma 4.1 (growth), the boundary
+    clause of Lemma 4.2, and elementary covering and web connectivity. Annals Lemma 4.4 and the two Prop. 4.3
+    reductions are no longer needed, by Lemma BR' (below).
   * **Diamond circles, all k: proved and refereed** (`analysis/diamond_orch/DIAMOND.md`; referee 7 part D, 29b20dd).
     A direct extremal argument on the explicit interior Laplacian, as Annals Prop. 4.7 indicates; referee 7 proved
-    the Lemma 4.5/4.6 inputs for all k, so only Annals Lemma 4.4 and the two fixed reductions are used.
+    the Lemma 4.5/4.6 inputs for all k. With Lemma BR' (below) nothing else from the Annals is used for (a2).
   * **All other circles: open, reduced and refereed.** L20 (`lines/L20/general_repair.md`) proves a general Step A
     (Lemma A) and Theorem R: (a2) follows from layout properties G1-G5 of the clusters of Annals tiles that the
     recursion produces. Referee 8 (`docs/referee_8.md`, 8edcb93) found no fatal error (Lemma A PASS; Theorem R and the
@@ -32,6 +33,11 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
     Lines L21 (topological route), L22 (finite-type route) and L23 (Annals line-check) work on these. (a2) itself is
     certified for every circle with c <= 600 by two independent integer-odometer checks (L20 crosscheck, referee 8),
     and G1-G5 for c <= 1500 given the Lemma 10.3 pattern.
+  * **Lemma BR' (2026-12-13, refereed by referee 8b, `docs/referee_8b.md`).** `analysis/recurrence/LEMMA_BR.md`, after
+    Bou-Rabee (Adv. Math. 2024, sec. 1.2): if g_C <= q_{A_C} + o(|x|^2) and no nonempty FINITE set is stable for
+    Lap g_C, then m(C) is not in int Gamma_3. A finite stable set cannot touch the web (Lap = 1 there, web connected and
+    infinite), so it reduces to (R_T) in tile interiors. Annals Lemma 4.4, the infinite-X reductions and Lap g_C <= 1
+    leave the trust base of (a2) for every circle. The open part, (R_T) for general circles, is unchanged.
   See sec. 0 and sec. 6, C1(a).
 
 ---------------------------------------------------------------------------------------------------------------------
