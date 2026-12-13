@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 00:01Z (L9 3fb78a4 + 2934929, merged): PROOF.md updated for the degenerate-fan follow-up
+
+- FI-Y: interior disjointness on the real set now comes from ystrict's Lemma Y re-certification (strict fans). yside_hex Part 4 is kept for the fan-independent parts.
+- FII-Y: corrected from 96 to 108 relations (12 on each of the 9 real pieces). The old row had a stale count.
+- "Valid fan" is defined in sec. 0.1 (b) and sec. 6 as the three-arc test plus strictly positive orientations on the real pieces, with fan triangles read as convex hulls. L8's Lean definition is credited.
+- Referee summary: "degenerate-fan follow-up (from the Lean formalisation): one B, closed by a certified run".
+
 ## 2026-12-13 00:00Z (L11 251745f, merged): degenerate-fan fix adopted; clean rerun identical
 
 - ystrict_proof.py now selects only strictly non-degenerate fans. On each real piece, every fan-triangle and exterior-wedge orientation is certified > 0.
