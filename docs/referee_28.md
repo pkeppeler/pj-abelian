@@ -19,6 +19,9 @@ Secs. 1-2 (items 1-2) were pushed first, at 51c973e. Secs. 3-6 complete the repo
 | Item 3: transport lemma E, A-transport | **PASS.** Re-derived independently, plus the residual's exact form and the pair-vector (flip) case. |
 | Item 4: induction and coverage | **PASS WITH FIX** (FIX 6). It covers every Ford and Diamond circle in every period. The J part is **proved**, not only symbolic: steps 3-5 are uniform in (R, H), and 10.15(1) proves the J data transport. 11.26's "covered symbolically only" undersells it. |
 | Item 5: scripts | **PASS WITH FIX** (FIX 7). Clean rerun IDENTICAL (both logs). Independent check PASS: 4,191 circle-instances, periods −1, 0, +1, to c = 1500. But L23's gate cannot see the sign of R, does not check the subodometer clause, and its mutant is weak. A base-frame 180° mutant **passes** it. |
+| 11.27 (EF-4) SLOPE, post-Diamond (sec. 8) | **PASS WITH FIX** (FIX 8, NIT 4). L1 verified independently. The lift is sound given the tile part's case constancy (under R25). The coverage key is not injective by construction, but it is at c ≤ 1500 (checked with a geometric key). |
+
+Sec. 9 checks L23's application of FIX 1-5 (30046e6): all applied, with one residual heading (LAP l. 604).
 
 **Overall: FD-ID [proved], PASS WITH FIX.** No mathematical error. The fixes are: the unstated uniformity of H,
 inputs and errata to list, one citation error, consumer wording, and gate coverage (sign of R, pieces, labels).
@@ -362,3 +365,143 @@ H = nJ (449 + 449). All PASS. Mutant noJ (H = 0 at n ≠ 0) fails on all of them
 | `r28_fdid_mutants_300.log` | 9 mutants (8 fail, swaplab recorded vacuous) |
 | `r28_l23gate_mutants_300.log` | prediction mutants of L23's gate (base-frame 180° passes it) |
 | `r28_reruns.sh` | how each log was produced |
+
+## 8. L23 REPORT 11.27: (EF-4) SLOPE at post-Diamond Ford splits (second item, at merged head 03ec227 / be0cc22)
+
+Requested by the orchestrator after FD-ID. I read 11.27 (M73, extended M75-M77) and `annals_ef4_pdslope.py`. I did
+**not** read lines/L27/PCHAIN.md sec. 9, L27's independent route.
+
+**Reruns.**
+- I extracted a clean copy of the merged head with `git archive` and ran it there.
+- `annals_ef4_pdslope.py 1500`: **IDENTICAL** to its log (30 s).
+- `--mutant 600`: **IDENTICAL**.
+
+### 8.1 (a) Lemma L1, the average gradient of g_k on a unit square
+
+Claim: for the closed form g = |x0|(|x0|−1)/2 − ⌊(x0−x1)²/4⌋, the Annals square-average gradient on the unit square
+with lower-left corner (a, b) is ((a+b)/2, (a−b)/2), plus (1, 0) when a ≤ −1. It does not depend on the parity of a −
+b. Its average over T_k is (k/2)(1 − i).
+
+**The script's own check.**
+- Its sympy part asserts only "degree ≤ 1" per case.
+- It prints the four formulas, and they are the claimed ones. The two parity cases agree, which is the parity
+  independence.
+- The a ≤ −1 case uses −x0 for both columns. That is right because |0| = −0 at x0 = 0 when a = −1.
+
+**My own check** (`r28_pd_L1.py`, exact enumeration, no sympy, no project imports).
+- L1a: the formula holds on all 14,641 squares with |a|, |b| ≤ 60.
+- L1b: on each case (sign of a, parity of a − b) the vertex values are quadratic polynomials (⌊u²/4⌋ = (u² − [u odd])/4).
+  So the identity holds for all (a, b) once it holds on a 3 × 3 grid.
+- L1c: the T_k average is (k/2, −k/2) for k ≤ 60.
+
+L1 is used correctly. Slopes of pieces are Def. 9.3 slopes, i.e. average gradients of the member's odometer, because
+pieces at every depth are restrictions (Lemma 9.4). By FD-ID that odometer is F_M plus an affine function, so slope
+differences equal F_M's average-gradient differences exactly.
+
+Two side points.
+- The script builds F_M with ½xᵀHx rather than Q_H. They differ by a linear term, which cancels.
+- It uses the +90 rotation in ρ frames, which is the label-wrong sign (sec. 4). Slopes of actual squares do not see
+  the sign (Lemma 9.5), so this is harmless here.
+
+**(a): PASS.**
+
+### 8.2 (b) LIFTGATE + SIGNGATE: what the all-k lift takes from case constancy
+
+The residual slope(P_i) − slope(S_i) − A_C e_i on a class (pattern, child, parity of k, U-case) is a sum of five
+terms. Each must be affine in k for k ≥ 3 on that class:
+1. member slopes from (S-inst): Q's a-vectors are affine (AFF, 10.12);
+2. avg grad F_M over the whole member: R·(k/2)(1 − i), or ((k−1)/2)(1 − i) for the big parent D_{k−1}, plus
+   H·cent(M) + const;
+3. avg grad F_M over S_i or over the partner: L1 in the closed-form frame, ((a+b)/2, (a−b)/2) + [a ≤ −1](1, 0) rotated,
+   plus H·cent(square);
+4. A_C e: the unit circle C and the direction e must be **constant on the class**;
+5. the quadratic parts, which enter only as H·(centroid differences).
+
+**What it takes from case constancy (L24's tile part).** Exactly two things:
+- (i) the same pieces for all k on the class: which member is U, the S_i, the partner and its depth, the unit circle C,
+  and e;
+- (ii) piece positions affine in k in each member's frame.
+
+Given (i) and (ii), terms 1, 2, 4 and 5 are affine. Term 3 is affine as long as the L1 sign case is fixed.
+- SIGNGATE closes that. The sign variable a(k) is a frame coordinate, hence affine by (ii).
+- Two values fix it, the other values are checked, and "a(3) ≥ 0 and slope ≥ 0, or a(3) ≤ −1 and slope ≤ 0" gives
+  a constant sign for all k ≥ 3. That is correct.
+- SIGNGATE's fit is not itself a proof of affinity. Affinity comes from (ii), and the gate only verifies consistency
+  with it.
+- Parity of a − b does not matter (L1).
+
+LIFTGATE then needs ≥ 2 zeros at k ≥ 3 per class: an affine function with two zeros vanishes. k = 2 is direct. So the
+lift is sound **given (i)-(ii) for all k and given that every class occurring at some k appears at k ≤ 26**. Both are
+the tile part's case constancy:
+- Q-copy classes: L24 14.9, z3 over k, under R25;
+- big-parent classes: L24 5f646bf, under R25.
+
+I did not referee those. 11.27's status line names them correctly.
+
+**Mutants of the SLOPE check** (`r28_pd_mutants_600.log`, scratch copies of the script).
+- L23's own mutant (A_C(2e)) cannot see the rows with A_C e = 0. 11.27 discloses this.
+- I added three, each one line.
+
+| Mutant | Change | Result |
+|---|---|---|
+| noH | H = 0 in ρ frames (FD-ID without its harmonic quadratic) | FAIL: 360 of 720 checks, half of every row. These are the ρ-chain classes, so FD-ID's quadratic is load-bearing here. |
+| sq | S_i's slope taken from the neighbouring square | FAIL: 360 |
+| nogU | member-average term dropped | FAIL: 712 |
+
+**NIT 4.**
+- 11.27 enumerates one vertical period.
+- Other periods follow by J-invariance. Slope differences change by J·Δcent, and A_C by J, with Δcent = e because the
+  partner is S_i translated by e. The residual is therefore unchanged, as in 10.15(1).
+- Say this in one line.
+
+**(b): PASS**, given the tile part (under R25) and NIT 4.
+
+### 8.3 (c) Is the coverage key injective enough?
+
+The coverage key is (Q, instance kind, s, sorted member circles, U's circle).
+
+**In principle, no.**
+- It drops the parent order of a T5 instance. (Pi at +, Pj at −) and (Pj at +, Pi at −) are different configurations
+  with the same sorted circles.
+- It drops all positions. `instance()` returns X's index, not the parents.
+- So "every terminal maps to an enumerated key" could in principle hold while a terminal's actual configuration was
+  never checked.
+
+**At c ≤ 1500, it is.** I patched a scratch copy (`r28_pd_keytest.diff`) to add a translation-invariant geometric key:
+the set of (circle, doubled centroid − min) over the three members, which determines the configuration.
+- The 600 L23 keys correspond to exactly 600 geometries. No L23 key covers two.
+- All 1,760 chain terminals (944 Q copy + 816 big parent) have their **geometric** key enumerated.
+- No terminal hits an ambiguous key.
+
+So the coverage claim holds to 1500 as stated, by luck of the data rather than by construction of the key. Beyond 1500
+coverage is not the gate's business. It is the tile part's case constancy (which patterns occur, for all k), as in (b).
+
+**FIX 8 (`annals_ef4_pdslope.py`).** Replace the key with the geometric one (or add the T5 parent order and s-rotated
+offsets), so that injectivity holds by construction.
+
+**(c): PASS WITH FIX (FIX 8).**
+
+**Verdict on 11.27:**
+- **PASS WITH FIX** (FIX 8, NIT 4).
+- Status: [proved given FD-ID (this report) and the tile part's case constancy (L24 14.9 and 5f646bf, under R25)].
+- 11.27 states this status correctly.
+
+## 9. L23's application of FIX 1-5 (30046e6, merged), checked at be0cc22
+
+| Fix | Applied? |
+|---|---|
+| FIX 1 (uniformity of (R, H) over the hierarchy; non-uniqueness note) | Yes, REPORT 11.26 "Uniformity over the hierarchy", as worded here. |
+| FIX 2 (LAP 13) | Yes: LAP l. 1436-1437 ("harmonic integer quadratic (zero for left-line Ford circles) ... periodic part transports up to a constant") and l. 1534. |
+| FIX 3 (status lines) | Yes for LAP 2 (l. 104-108), LAP 8.5 step 2 body (l. 616-618), REPAIR_SUMMARY, COMPARE (l. 180, 355, 671, 750, 765), CH.md (l. 208, 232-234, 274-275). **Residue:** the step heading at LAP l. 604 still reads "Equivariance [cited] and FD-ID [cited, implicit; cert]". |
+| FIX 4 (errata E1, E2 as inputs) | Yes, with the P5 numbers. |
+| FIX 5 (R18 re-citation) | Yes, in REPORT, PROOFMAP N8 and `annals_fdid.py` (docstring, print; log regenerated, only those lines changed). |
+| NIT 1, NIT 2 | Yes. |
+| FIX 6, FIX 7 (items 4-5) | Not yet. They were sent after 30046e6. The "J covered symbolically only" sentence and the gate's missing pieces/labels clause remain. |
+
+### Files added for secs. 8-9 (`analysis/referee_28/`)
+
+| File | What |
+|---|---|
+| `r28_pd_L1.py`, `.log` | Lemma L1, independent (exact enumeration) |
+| `r28_pd_keytest.diff` | patch to a scratch copy of `annals_ef4_pdslope.py`: geometric coverage key (result quoted in 8.3) |
+| `r28_pd_mutants_600.log` | noH, sq, nogU mutants of the SLOPE check |
