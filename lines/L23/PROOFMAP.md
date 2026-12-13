@@ -39,12 +39,31 @@ one says what covers the gap, if anything.
 - PCHAIN: R24 PASS given cited inputs (referee_25 sec. 8).
 - JC 2.50 B: [proved] per R21.
 - SINST sec. 4: R22 PASS WITH FIXES (referee_23 sec. 9).
-- L24 LAP 14.9, (EF-4) after a Diamond level: [proved 2 <= k <= 26, ⚠CERT k > 26]. Not yet placed in the tree; see Q15.
+- L24 LAP 14.9, (EF-4) after a Diamond level: superseded in M71, see N23b and sec. 0.
 
 **Where this map relies on a summary** (marked "(summary)" in the rows):
 - the Lemma 10.5 subtree: README and docs/lines.md, not L20/L21's P1-P3 files;
 - the Diamond-corner one-owner clause of SG: REPAIR_SUMMARY.md / LAP 8.5 summary, not the z3 script;
 - older referee verdicts (R12-R16), read from their verdict tables only.
+
+---
+
+## 0. Still open or unrefereed on the path to Lemma 10.3 (M71, against 4ab060c)
+
+| # | input | node | state | who |
+|---|---|---|---|---|
+| a | FD-ID | N8 (REPORT 11.26) | proved, unrefereed | R27 (referee_28) |
+| b | post-Diamond (EF-4), tile part | N23b (L24 LAP 14.9) | proved for all k ≥ 2 (k = 2 enumeration, k ≥ 3 z3), under review | R25 |
+| c | post-Diamond (EF-4), SLOPE part | N23b | **open** | L27 (τ + AFF route) |
+| d | Lemma 10.4 (Diamond continuation) fixes | N14 / N21 input (LAP 10.4) | PASS WITH FIX; fixes pending | L24; R25 |
+| e | consolidated JC (JC 2.52) | N20 | unrefereed | R26 |
+| f | LAP Thm 10.3 ((P) + (B) ⟹ (N1)) beyond its Diamond clause | N14 | unrefereed | R25 (asked) |
+| g | CEN at the c4 = 0 centre (L21 c4z3 / c4z_derive, from L23 11.16 FE) | N22 | proved, not refereed as such (R19 checked only the FE copies) | R26 if JC 2.52 includes it; else unassigned |
+| h | PCHAIN citation fixes: ROOT4 → L23 11.21 (d); Diamond-centred terminals with U = the c = 4 Ford parent → 11.21 (b) | N21 (sec. 3.2) | citation-level; both targets proved and refereed (R21) | L27 addendum |
+
+Differences from the orchestrator's list (4ab060c): **g** and **h** are added. Nothing on the orchestrator's list is
+missing from the tree. Not on the 10.3 path, so not listed: Lemma 10.5 (Q12); route B for even-s rows (Q11; off the
+critical path on route A); (R1) (Q13).
 
 ---
 
@@ -116,6 +135,7 @@ Edge N13 ← N14 is DF-N: (CC') ⟺ (N1), given CJ-Lap (L26 DF.md 5). That edge 
 | N20 | (JC): at each junction and the c4 = 0 centre, a piece strictly below A on A's tower at x is in one chain with a piece containing x and y | L21 JC 2.2 (reduction to (E)), 2.27; LAP 8.8 | P\|N21, N22, N23, N24, N25 (JC 2.34 "Consequences"; 2.51) | — as a whole. R13 sec. 9 audited JC 1-2.6 and listed (E) open at 7fbd3c7 | N21-N25 |
 | N21 | (P) at junctions = PCHAIN Theorem: (G') no generic split, (D') no Diamond split, (F') the first split is a same-sign Ford seam end | L27 PCHAIN.md 1; JC 2.50-2.51 | P\|PCHAIN's cited inputs; **⚠ two citation gaps** (sec. 3) | R24 (referee_25 sec. 8): PASS given cited inputs; JC 2.50 B [proved] per R21 | N26, transfer lemma W2 10.12, DT1 W2 10.15, DT2(b) W2 10.16 / L32, L24 10.4, L23 11.21 |
 | N22 | base (B): the c4 = 0 centre (CEN: both T1± split same-sign at x) and the junction A types | L21 JC 2.40-2.42 (c4z3, c4z_derive, from L23 11.16 FE); junction A types: covered by N21's chain (PCHAIN sec. 2) | centre P\|L23 11.16 FE + size-2 base; junctions P\|N21 | R19 (referee_20 sec. 2.4: L21's copies of FE faithful); CEN itself: — | N31 |
+| N23b | (EF-4) at post-Diamond Ford splits: a g*D*F trace ends at a Diamond centre D_k with U a Diamond copy; Lemma 10.4 descends pole to pole to a c = 4 same-sign split into units; both partners are actual pieces (the unit member, or a level-1 unit piece of the other Q copy) | L24 LAP 14.9 (`ef4diam.py`, `ef4chain.py`, `ef4lift.py`) | tile: P for all k ≥ 2 (k = 2 enumeration; k ≥ 3 z3 over k, given AFF (L23 10.12), SHAPE (9.7), Lemma 10.4); LAT trivial (units); **SLOPE open** | tile: R25 (under review) | AFF, SHAPE, Lemma 10.4, L23 11.22, DT1/DT2(b) |
 | N23 | (EF-4): at the terminal split, U Ford at a same-sign seam end (clause 1); both partners are actual pieces (tile part), lattice-related with slope difference A_C v (LAT, SLOPE) | clause 1: PCHAIN (F') + L23 11.25; tile: L23 11.21 (a)-(d); LAT/SLOPE: L23 11.24; slopes along the trace: L27 SINST | clause 1 P\|N21 (with the sec. 3 gaps); tile P; LAT P; SLOPE P at the c4 = 0 centre, P\|SINST at Ford/Diamond/ROOT4 | tile: R21 (referee_22) PASS WITH FIX, applied M65, 09c825e; 11.22-11.24: R20 (referee_21 sec. 15) PASS with FIX 1, applied M66, 247cdf8; SINST: R22 (referee_23) PASS WITH FIX, 7dd8539 | N26, N31, N32, N33, R19 SEQ/RT/DD, Lemma 5.2 (cited) |
 | N24 | the four L steps (R11,T1-), (R20,T2-), (R13,T1+), (R22,T2+) are left-lattice via the line parent | L21 JC 2.16 (L23 annals_96sym engine) | P generic; at Ford A' P\|L23 9.6 | 9.6: R18 (referee_19) PASS WITH FIX | L23 9.3, 9.6 |
 | N25 | Lemma 0: L*-related pieces have one global extension | LAP 1 | P\|Lemma 10.1, uniqueness after 9.5 (cited) | R12 PASS WITH FIXES (F1: unit circles) | cited |
@@ -215,4 +235,4 @@ lemma, to N23 and to SINST would need third-member actuality on even-s rows, whi
 | 12 | Lemma 10.5 [N40] for general circles: proof given 10.3's lower half; mapped here from summaries only | L20 / L21 |
 | 13 | (R1) / (R1-base): off the critical path for junctions if PCHAIN holds; stays a ⚠CERT fact | L27 / L24 (README) |
 | 14 | README / REPAIR_SUMMARY status lines predate R17-R22. E.g. REPAIR_SUMMARY still lists (M)'s (U'), (JC) and CH as open. They should be refreshed against this map | orchestrator |
-| 15 | L24 LAP 14.9, (EF-4) after a Diamond level: [proved 2 <= k <= 26], ⚠CERT for k > 26. Place it in the tree, i.e. which (EF-4) case it serves next to L23 11.21 (b) | L24 |
+| 15 | Placed as N23b (M71): L24 76452fd claims the tile part for all k ≥ 2 (R25 reviewing); the SLOPE part is open (L27) | R25 / L27 |
