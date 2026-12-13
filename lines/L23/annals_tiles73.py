@@ -423,6 +423,10 @@ def main():
                                 inS = all(x[0] == "S" or (x[0] == "Q" and dd[x].sq == Q4t.sq) for x in (a, b, c))
                                 if inQ or inS: continue    # all inside one T1+- (Q4 = S4 lies in both)
                                 if all(len(dd[x].sq) == 1 for x in (a, b, c)): continue
+                                if any(dd[x].sq & dd[y].sq for (x, y) in ((a, b), (a, c), (b, c))):
+                                    yp = max(get(P1).P, key=lambda P: P[0]) == C4
+                                    st["C76_triple_with_overlapping_pair_(C4_youngest_parent_of_C1=%s)" % yp] += 1
+                                    continue
                                 if not triple(dd[a], dd[b], dd[c], st):
                                     st["C76_triple_fail"] += 1
                                     if st["C76_triple_fail"] <= 3: print("C76 non-touching triple:", q.C, a, b, c)
@@ -444,10 +448,16 @@ def main():
                     degs = Counter(); vcount = Counter()
                     for (_, _, T) in placed:
                         for v in T.V: vcount[v] += 1
+                    def bbox(T):
+                        xs = [v[0] for v in T.V]; ys = [v[1] for v in T.V]
+                        return (min(xs), max(xs), min(ys), max(ys))
+                    bb = [bbox(T) for (_, _, T) in placed]
                     for ia, (ua, ta, A_) in enumerate(placed):
                         if ua != (0, 0): continue
-                        for (ub, tb, B_) in placed:
+                        for ib, (ub, tb, B_) in enumerate(placed):
                             if (ub, tb) == (ua, ta): continue
+                            if bb[ia][1] < bb[ib][0] or bb[ib][1] < bb[ia][0] or bb[ia][3] < bb[ib][2] or bb[ib][3] < bb[ia][2]:
+                                continue
                             I = A_.V & B_.V
                             if I:
                                 degs[ta] += 1
@@ -458,7 +468,9 @@ def main():
                     tagx = "_unit_exception" if small else ""
                     if max(vcount[v] for T in tl for v in T.V) >= 4:
                         st["C77_vertex_in_4_tiles" + tagx] += 1
-                        if not small: print("C77 4-tile vertex:", q.C, q.P, "C4", C4)
+                        if not small:
+                            st["C77_4tile_c4=%d_unitparent=%d" % (C4[0], sum(1 for p in q.P if p[0] == 1))] += 1
+                            if st["C77_vertex_in_4_tiles"] <= 3: print("C77 4-tile vertex:", q.C, q.P, "C4", C4)
                     if sum(degs.values()) != 36: st["C77_avg_degree_not_6" + tagx] += 1
             st["circles"] += 1
         except Fail as e:
