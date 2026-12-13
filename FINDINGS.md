@@ -24,7 +24,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
 - [cert, W = 600, 1000; ccut.py + cstrip.c] Least-action fill on full width x rows y_cut+1..c+6 with Dirichlet data = true v_inf + delta on row y_cut: c is invariant for all delta in {±1, ±2} when y_cut <= 0.22 L (600) / 0.19 L (1000), and moves when y_cut >= 0.21 L (1000). Side cuts inside P0 carry c directly. So the smallest c-fixing region found is the whole P0 below S(0), about 0.49 W^2 cells: Theta(W^2) non-locality for fill-based methods. Polylog c(W) needs P0 pinned by its contacts (cusp with P1, rung with Y0 at S(0)), as P1 is. Assigned: test exactly that, using L24 Thm 13.2 for the rung.
 
 **L8**: 459bf23 merged on green CI (run 49156878334). 325eb4e CI running.
-**Reruns (clean copy)**: L27 dentry 600 IDENTICAL.
+**Reruns (clean copy)**: L27 dentry 600 IDENTICAL; L23 annals_t12 IDENTICAL; L31 ccut 600 on my own certified v600.bin reproduces the RECURSION.md rows (c = 409; fixed for all delta at y_cut <= 133, moves at 349 and 389). Note: the strip threshold at 600 is only bracketed (133..349), and Theta(W^2) is an upper bound among full-width strips, not a lower bound; README wording corrected to say so.
 
 ## 2026-12-13 20:37Z (L24 2c21cc7, merged 24829fb): Ford shift laws reduced to wall touching and line agreement
 
