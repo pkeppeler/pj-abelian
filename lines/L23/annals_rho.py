@@ -25,6 +25,11 @@ FACES = [  # (face tiles with offsets in basis (v01, v02)), source triple names
     ("T2+@0 T2-@(-1,0) T3+@(-1,0)", ("R20", "T2-", "T3+")), ("T2+@0 T2-@(-1,0) T3-@0", ("R20", "R33", "T2-"))]
 
 DOWN = "--down" in sys.argv
+MIRROR = "--mirror" in sys.argv   # M32: also the transposed-order circles c(P0) > c(P2) > c(P1), FACES relabelled
+MIRROR_SLOT = {1: 1, 2: 3, 3: 2}; MIRROR_T = (1, 0, 3, 2)
+def mren(n):
+    k, i, rest = n[0], int(n[1]), n[2:]
+    return k + str(MIRROR_SLOT[i]) + (rest if k in "TQS" else str(MIRROR_T[int(rest)]))
 
 def tri_pattern(pcs):
     """pcs: three (circle, doubled centroid). Is it a T4/T5 instance (some ordering, rotation s) for the quadruple of
@@ -101,7 +106,9 @@ def main():
     global QUADS; QUADS = quads
     st = Counter(); bad = []
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
-        if any(p[0] <= 1 for p in q.P) or not (q.P[0][0] > q.P[1][0] > q.P[2][0]): continue
+        if any(p[0] <= 1 for p in q.P): continue
+        ism = q.P[0][0] > q.P[2][0] > q.P[1][0]
+        if not (q.P[0][0] > q.P[1][0] > q.P[2][0]) and not (MIRROR and ism): continue
         vs, _ = AO.vi0(q); v0 = {m + 1: gi(vs[m]) for m in range(3)}
         sub = {u["lab"]: u for u in q.subs}
         T = {}; META = {}      # META[name] = (circle, canonical P, translation t)
@@ -124,6 +131,7 @@ def main():
                 T[nm] = {(x + t1["t"][0] + u["t"][0], y + t1["t"][1] + u["t"][1]) for (x, y) in u["P"].sq}
                 META[nm] = (u["C"], u["P"], ga(t1["t"], u["t"]))
         for face, src in FACES:
+            if MIRROR and ism: src = tuple(mren(n) for n in src)
             common = set.intersection(*[verts_of(T[n]) for n in src])
             ok = len(common) == 1
             if ok:
@@ -135,9 +143,10 @@ def main():
                     print("DOWN %d %s | %s | %s | %s" % (q.C[0], q.C[1], face, " ".join(src), line))
                     for t_ in tags: st[t_] += 1
                     pass
+            if MIRROR: st[("mirror" if ism else "Annals order", "unique" if ok else "NOT unique")] += 1
             st["unique common vertex" if ok else "NOT unique (%d)" % len(common)] += 1
             if not ok: bad.append((q.C, face, len(common)))
-    for k in sorted(st): print("#", k, st[k])
+    for k in sorted(st, key=str): print("#", k, st[k])
     print("# failures:", len(bad), bad[:5]); print("# RESULT", "PASS" if not bad else "FAIL"); sys.exit(1 if bad else 0)
 
 if __name__ == "__main__":
