@@ -80,13 +80,13 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L29 | Exact grid from piece-level equations: integer data per piece as a monotone system on O(#pieces) unknowns, then U = min over pieces | started |
 | L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | started |
 | L31 | Exact c(W) in polylog(W) from the self-similar corner: a recursion for the defect-line crossings that fix c(W) | started |
-| L18 | Does each sub-patch's integer data follow from the two cusps it touches? | running |
+| L18 | Does each sub-patch's integer data follow from the two cusps it touches? No: exactly one free integer per sub-patch is left (the candidates lie on a line); kink geometry is fixed by the sub-patch formulas | closed |
 | L14 | Seeded solver at larger sizes; 28800 × 43200 running (predicted cap 19625) | running |
-| L16 | Exact c(W) for every W from 1 to 2963 (certified table `lines/L16/cW.tsv`); reduction of the window theorem to one axis point | closing |
-| L21, L24-L27 | Repair of the Annals Laplacian lemma (10.3): three combinatorial statements left | running |
+| L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
+| L21, L24-L27 | Repair of the Annals Laplacian lemma (10.3). Left: (U'), and one Ford seam-end statement whose two directions are (CJ) and (EF); (DF) is now equivalent to an exact junction count | running |
 | L23 | Line-by-line check of the Annals paper; now re-proving its tiling lemma 7.3 (T6), the last cited input of the odometer existence proof | running |
 | L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated | running |
-| R14 | Referee: passed the repaired lemmas 8.1 and 9.6 (existence of the tile odometers holds for every circle, given cited inputs); now refereeing the diamond-corner clause of the 10.3 repair | running |
+| R14 | Referee: passed the repaired lemmas 8.1 and 9.6 (tile odometers exist for every circle, given cited inputs) and the diamond-corner clause of the 10.3 repair; now refereeing the (DF) and (EF) reductions | running |
 | Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
 
 ---
