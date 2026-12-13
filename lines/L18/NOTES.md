@@ -3,7 +3,19 @@
 Branch `claude/line-L18-fractal`. Labels: **proved** (argument given here), **certified** (exact computation, every
 cell checked), **measured** (numerical statistic, method stated), **conjecture**.
 
-## SUMMARY (milestone 1: depth of agreement and residue; locality and verdict follow)
+## SUMMARY
+
+**Verdict (task 4, sec. 4).** The fractal parts can be generated hierarchically, one interstice at a time from the
+exact integer data around it. But not with "integer data from the parents plus small solves at the finest scale":
+* the integer linear part of a child is not fixed by a parent at a cusp (ambiguous by 1-2 lattice units);
+* a patch carries kink lines that span it, whose placement is set by boundary data;
+* unresolved pieces are absorbed into neighbours over large areas.
+So each interstice needs a least-action solve over its whole area. The residue is not global in the strict sense:
+exact data on a closed curve determine everything inside (proved), and the bounding pieces' formulas supply all but
+a few cusp and kink cells. It is not local in the "small patches" sense either: one wrong boundary cell can rewrite
+e along a line across the region.
+
+Results by task: items 1-5 depth of agreement and residue (milestone 1), 6-8 locality (milestone 2), 9 cusp test.
 
 Data: the exact potentials U* of the L1 identities at W = 3600, 4800, 6000, 7801, 9600, 12000, 14400, 16800
 (H = 1.5 W), recomputed from `lines/L1/data` by the quarter Poisson solve; Lap U* = e is checked on every quarter
@@ -14,7 +26,7 @@ Y(-1,-2/3,-1/2) (written below as P(-1,0), P(-1,-1/2), ... by their outer Farey 
    recursion (child touches parent i at centroid(z_ij, z_ik, c_i)), child quadratic = parent + (x - z)^T dH (x - z)/2.
    Every child is checked to C^1-touch all three parents (gaps < 4e-7 relative, i.e. float accumulation).
    Measured on the P(-1,0) fill: each generation g covers a fixed share of what is left; unfilled area after g is
-   0.843^g (to 3 digits for g = 1..7). Counting by physical size s (max side of a piece's contact triangle):
+   0.843^g (to about 1% for g = 1..6; the polygonal outlines are approximate). Counting by physical size s (max side of a piece's contact triangle):
    N(size >= s) ~ s^-1.78 and unfilled(s) ~ s^0.28 on 1e-3 <= s/L <= 1e-2.
 2. **Exact, window-free patch test** (`detect.py`, `lattice.py`). For a piece with rational Hessian A the period
    lattice is Lam_A = {v : A v in Z^2} (index = bend of the circle, checked). A patch is a maximal 4-connected set
@@ -84,7 +96,17 @@ Y(-1,-2/3,-1/2) (written below as P(-1,0), P(-1,-1/2), ... by their outer Farey 
    (57-93% no change, otherwise a few cells). The patches carry nearly free defect lines whose positions are fixed
    by boundary data.
 
-Verdict (task 4): sec. 4.
+9. **Cusp inheritance test (measured, `cusp.py`, `cuspcand.py`, P(-1,0) gens 1-2 at W = 9600 and 16800).**
+   * Near each contact, U* equals both the parent's and the child's exact formula on 32-160 cells, covering 11/12 to
+     33/33 cosets of the child lattice (mostly with two translates each). So the parent's formula shares enough
+     cells with the child to pin it, provided one knows where they agree.
+   * But that set is not predictable a priori. Among all integer variants of the child formula (lattice translate
+     t in Z^2/Lam_G times integer linear part m in {-2..2}^2, best constant each; 300-825 candidates), agreement with
+     the parent near the cusp ranks the true one:
+     * W = 9600: 1st (strictly or tied) in 4 of 12 cusps, 2nd-7th otherwise;
+     * W = 16800: 1st in 4 of 11, 2nd-27th otherwise.
+     Competitors are within 1-4 cells of score. The translate is essentially always right: every top-3 candidate has
+     t = 0, except one at 9600. But m is ambiguous by +-1-2. That is exactly the freedom realised by the sub-patches and their kink lines.
 
 ## 1. Method details
 
@@ -172,3 +194,68 @@ floor(Poisson with Lap = 3) - 1, which converges to the least solution). Driver 
 | Y(-1,0) root | 14400 | 4 | 51690 | 72 | 0.0358 | 0.023 | 0.673 | 0 |
 | Y(-1,0) root | 16800 | 4 | 69703 | 58 | 0.0255 | 0.016 | 0.664 | 0 |
 | Y(-1,0) root | 16800 | 0 | 65875 | 1 | 0.0000 | 0.000 | 0.659 | 0 |
+
+## 2. Continuum fill: numbers used above (measured, `continuum.py`, P(-1,0) fill to size 3e-4 L)
+
+* 60538 pieces. Unfilled fraction after removing pieces of size >= s: 0.84 (s = 0.063 L), 0.51 (0.01), 0.38 (0.004),
+  0.26 (0.001). Slope of log(unfilled) vs log s = 0.28, of log N vs log s = -1.78 on [1e-3, 1e-2] L.
+* Curvature counting on our packing (measured, librarian's request via the orchestrator): circles of the P(-1,0) gap
+  fill with bend <= T: 280 (T = 1e3), 10613 (1.6e4), 392111 (2.5e5), 5869140 (2e6). The log-log fit on 1e4..2e6
+  gives exponent 1.30564, which matches the Apollonian constant 1.30568 (Kontorovich-Oh/McMullen). The gap fill is
+  a curvilinear triangle of a bounded gasket, so the strip-packing caveat does not arise inside one gap. The
+  resolved count does not follow this exponent (it follows rho, sec. 1 item 3).
+* Size vs bend: wide scatter, log-log slope -0.34; pmax/sqrt(bend) in [1.00, 1.10] (reduced lattice basis).
+* Resolution by rho >= 3 is decided generation by generation, since rho is nearly constant within a generation. At
+  W = 3600-7801 gens 1-4 are resolvable (40 pieces, unfilled 0.51); at 9600-16800 gens 1-5 (121 pieces, 0.43);
+  gens 1-6 from about W = 30000 (364 pieces, 0.36). Long-run laws: N_resolved ~ W, unfilled ~ W^-0.155 (both from
+  "3x pieces and 0.843x area per generation, 3x W per generation").
+
+## 4. Verdict for an exact generator (task 4)
+
+What a piece-by-piece generator would need, and what the data say.
+
+| step | status |
+|---|---|
+| Piece Hessians, placement, parent-child tree | **exact from the continuum** (fill.py: rational circles, C^1-checked); found patches sit within 0.1-1.2 cells of the continuum placement (measured) |
+| Which pieces appear at width W | rho = size/period >= 3 (measured transition, sec. 1 item 3); smaller ones are absorbed into neighbours (47-97% of their area carries a neighbour's formula) |
+| Periodic pattern phase of a child | pinned by the parent near a cusp: every top-3 candidate has the true lattice translate except one (item 9; measured, 23 cusps at 9600 and 16800) |
+| Integer linear part of a child (sub-patch data) | **not pinned** by one parent: ambiguous by +-1-2 lattice units (item 9). Patches split into 1-4 sub-patches by kink lines, with a W-dependent count (item 5) |
+| Kink lines | nearly free: one +1 boundary error launches a line across the region in 3-57% of trials (item 8). Positions set by boundary data, not by local geometry |
+| Interior of an interstice from its boundary | **determined** by exact data on a closed curve (proved); bounding pieces' formulas supply all but 0-130 layer cells; with those few cells right the solve is exact (certified on 7 runs up to 142k cells) |
+| Continuum data as boundary | useless (50-76% wrong); continuum Hessians plus fitted affine parts, rounded: 0-27% wrong |
+
+Reading.
+* **Hierarchical generation is plausible**: a top-down recursion that solves each interstice by least action, given
+  the bounding pieces' exact integer data and the cusp cells. This is local in the tree sense: an interstice
+  depends only on its boundary. The evidence is item 7 plus the proof in item 6.
+* **"Small solves only at the finest scale" is not supported.** Three reasons:
+  (a) each interstice solve must cover its whole area, because absorbed small pieces and kink lines span it;
+  (b) the child's integer linear part was not obtained from parent data by any local rule found here;
+  (c) the cusp cells are not supplied by the bounding pieces' formulas. They belong to the neighbouring
+      interstice's fill, so sibling interstices couple through tiny cusp neighbourhoods.
+* **Is the residue global?** Not in the strict sense: there is no dependence beyond a closed curve (proved). Two
+  measurements suggest a W-dependent control parameter carried by the big pieces' integer data:
+  * residue fractions jump by 2-5x between widths;
+  * they co-vary between gaps that share a big parent (r = 0.93, 0.77, 0.63 on 8 widths; measured).
+  That parameter is L15's lane (rounding rule for patch data). The fractal part looks slaved to the big pieces'
+  integer data plus cusp data, not to anything farther away.
+* **Open, testable next steps.**
+  * Score each sub-patch against BOTH cusps it touches (item 5: each touches two). This may pin m; conjecture: two
+    cusps determine the sub-patch data.
+  * Check whether the kink-line endpoints are exactly the cusps and junctions (then the kink geometry is finite data
+    per piece).
+  * Solve an interstice with cusp neighbourhoods taken from the sibling's solve, to measure the coupling radius.
+
+## 5. Files
+
+* `fill.py` continuum gap fill (exact circles, LPS recursion, predicted outlines); `continuum.py` its statistics.
+* `lattice.py` period lattice Lam_A; `getU.py` exact U* crops (scratch only, not committed).
+* `detect.py` exact patch detection per gap and W; `stats.py`, `residue.py`, `viz.py` tables, residue, owner maps;
+  `subpatch.py` sub-patch structure; `eper.py` a defect-tolerant periodicity check. It is too sensitive to kink
+  lines (bands of width ~period) to be used as a presence test, and is kept only as a cross-check: correct lattice
+  0.6-0.96 vs parents' 0.03-0.27 on gens 1-4.
+* `locality.py` + `lsolve.c` local least-action solves with exact / formula / continuum boundary data; `locsummary.py`;
+  `perturb.py` single-cell sensitivity; `cusp.py`, `cuspcand.py` cusp inheritance.
+* `data/*.json` all tables quoted here (small); `fig/patchmap_P-1_0_W4800.png` owner map with predicted outlines.
+* Reproduce: `gcc -O2 -o lsolve lsolve.c`; `export L18_WORK=<scratch> L18_LSOLVE=<path>/lsolve`; `python3 getU.py W $L18_WORK`;
+  then `python3 detect.py W a b side`, `python3 locality.py W a b side path` (L18_ERODE=-4 for the offset-4 layer).
