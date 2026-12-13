@@ -1,0 +1,24 @@
+rhoH0 edits: 2
+  # Diamond, base frame (C* = C): h_C = g*(Diamond) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 10
+  # Diamond, rho image (C* = rho C): PREDICTED TRANSPORT FAILS (!) 10
+  # Ford, base frame (C* = C): h_C = g*(Ford) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 95
+  # Ford, rho image (C* = rho C): PREDICTED TRANSPORT FAILS (!) 95
+  # RESULT FAIL
+rho180 edits: 1
+  # Diamond, base frame (C* = C): h_C = g*(Diamond) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 10
+  # Diamond, rho image (C* = rho C): PREDICTED TRANSPORT FAILS (!) 10
+  # Ford, base frame (C* = C): h_C = g*(Ford) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 95
+  # Ford, rho image (C* = rho C): PREDICTED TRANSPORT FAILS (!) 95
+  # RESULT FAIL
+base180 edits: 1
+  # Diamond, base frame (C* = C): h_C = g*(Diamond) o S^-1 + quadratic (0, 0, 0) + affine, S = rotation 180 10
+  # Diamond, rho image (C* = rho C): h_C = g*(Diamond) o S^-1 + quadratic (1, 1, -1) + affine, S = rotation +90 10
+  # Ford, base frame (C* = C): h_C = g*(Ford) o S^-1 + quadratic (0, 0, 0) + affine, S = rotation 180 95
+  # Ford, rho image (C* = rho C): h_C = g*(Ford) o S^-1 + quadratic (1, 1, -1) + affine, S = rotation +90 95
+  # RESULT PASS
+rhoHtrace edits: 1
+  # Diamond, base frame (C* = C): h_C = g*(Diamond) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 10
+  # Diamond, rho image (C* = rho C): PREDICTED TRANSPORT FAILS (!) 10
+  # Ford, base frame (C* = C): h_C = g*(Ford) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 95
+  # Ford, rho image (C* = rho C): PREDICTED TRANSPORT FAILS (!) 95
+  # RESULT FAIL

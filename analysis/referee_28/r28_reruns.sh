@@ -1,0 +1,14 @@
+#!/bin/sh
+# R27 (referee_28): how every log in this directory was produced. S = a scratch dir outside the repo.
+# Clean copy of L23's gate (item 5):
+#   git archive HEAD | tar -x -C $S; cd $S/lines/L23
+#   python3 annals_fdid.py 1500          -> diff against annals_fdid_1500.log: IDENTICAL (14 s)
+#   python3 annals_fdid.py 300 --mutant  -> diff against annals_fdid_mut_300.log: IDENTICAL (RESULT FAIL, exit 1)
+#   prediction mutants of the gate (sed on the scratch copy): r28_l23gate_mutants_300.log
+# Own code (run from a directory outside the repo, python3 -I):
+#   python3 -I r28_paper_checks.py                       > r28_paper_checks.log
+#   python3 -I r28_transport.py                          > r28_transport.log
+#   python3 -I r28_fdid_indep.py 1500 --periods -1,1     > r28_fdid_indep_1500.log   (1 min 52 s)
+#   for m in H0 Htr refl wrongp noJ wrongsign unit_half paperbase swaplab; do
+#     python3 -I r28_fdid_indep.py 300 --mutant $m | grep -E "# FAIL|ABORT|BUILD|RESULT"; done > r28_fdid_mutants_300.log
+# sympy 1.14.0 (pip-installed in this container).
