@@ -31,6 +31,8 @@ one says what covers the gap, if anything.
 - referee reports 12, 13, 15, 22 and 23 (verdict tables);
 - L23's own REPORT and logs.
 
+**Update M69:** N8 (FD-ID) is now proved (REPORT 11.26), no longer ⚠CERT.
+
 **Where this map relies on a summary** (marked "(summary)" in the rows):
 - the Lemma 10.5 subtree: README and docs/lines.md, not L20/L21's P1-P3 files;
 - the Diamond-corner one-owner clause of SG: REPAIR_SUMMARY.md / LAP 8.5 summary, not the z3 script;
@@ -75,7 +77,7 @@ The induction is well founded: stage C uses SG only for circles < c, and Lap g_C
 | N5 | NK4: no generic k ≥ 4 point; k(cent) = 2 when c4 = 0 | L21 K3.md 1.1 (Lemma 4T, Cors. 1-2) | P\|Lemma 6.1 (L23 6.1-EDGE reading), Claim 7.7 | R12 addendum 2 PASS | N30 (6.1-EDGE, 7.7) |
 | N6 | Mass Lemma: Σ_period P_C = 1 | L21 R2_upper.md 4.2 | P\|Lemma 7.3 T1/T2/T6, Thm 7.4, 6.1, Claims 7.6/7.7/7.9 | R12 PASS (by hand) | N30 |
 | N7 | Σ_period Lap g_C = 1 | LAP 5 | P\|Lemma 10.1 (cited), (1.3) tr A = 1/c | R12 | cited |
-| N8 | FD base: Lap g = P at Ford/Diamond circles; the sec. 9-10 odometer equals the sec. 4 one up to affine terms (FD-ID) | Annals Lemmas 4.1/4.2/4.5/4.6 (cited); FD-ID: LAP, L23 9.6/9.7 | 4.x cited; **FD-ID: cited (implicit) + ⚠CERT** (L23, R12) | R12 F4; R13-1 (transfer by orbit/equivariance) | cited |
+| N8 | FD base: Lap g = P at Ford/Diamond circles; FD-ID: the sec. 9-10 odometer equals the sec. 4 one after a grid rotation, up to a harmonic quadratic (traceless Hessian: 0 in the base frame, [[1,1],[1,-1]] for ρ, J per period) plus affine | Annals Lemmas 4.1/4.2/4.5/4.6 (cited); FD-ID: L23 REPORT 11.26 (M69), from 9.6/9.7 | 4.x cited; **FD-ID: P** given 9.6/9.7 (R18), cited 9.2 / uniqueness after 9.5 / 10.1 / 4.1-4.5 rules / 5.2, R19's ρ v-transport, 10.15(1); gate C≤1500 (948/948, mutant fails) | FD-ID: — (new, M69); 9.6/9.7: R18 | 9.6, 9.7, cited |
 
 ### 2.2 The chain-existence inputs (M), K2, (DF)
 
@@ -139,7 +141,6 @@ Edge N13 ← N14 is DF-N: (CC') ⟺ (N1), given CJ-Lap (L26 DF.md 5). That edge 
 
 | node | what is certified only | range | consumer |
 |---|---|---|---|
-| N8 FD-ID | that the sec. 9-10 odometer of an FD circle equals the sec. 4 one up to affine terms (Annals: implicit) | per circle, L23 / R12 | N0 (FD base), N17 |
 | N17 (Diamond corners) | SG's one-owner clause at Diamond corners. LAP 8.5 / REPAIR_SUMMARY say it is proved for all k (z3 key-list completeness). R13 sec. 9.6 lists it as [cert] k ≤ 150. Not re-read here | — | N15 at Diamond levels (not N4) |
 | N40 | Lemma 10.5 for general circles | 600 | the lower half of the main theorem |
 | (off the main line) | even-s route: H_Z on the 308 K_σ rows (JC 2.49); (W) depth-2 witnesses (W2 10.5-10.8, superseded by W2 10.13); (R1) / (R1-base) (JC 2.35) | 600-1500 | none on the chain route (PCHAIN sec. 2) |
@@ -200,7 +201,7 @@ lemma, to N23 and to SINST would need third-member actuality on even-s rows, whi
 | 5 | (JC) [N20] as a consolidated statement (JC 2.2 + 2.27 + 2.34 with PCHAIN replacing (T7-g)) has no referee report of its own | L21 / orchestrator |
 | 6 | (N1) [N14] via LAP 10.4 Thm 10.3, with (P) now from PCHAIN: no referee report covers LAP sec. 10 | L24 / orchestrator |
 | 7 | CEN at the c4 = 0 centre (L21 c4z3 / c4z_derive): not refereed as such (R19 checked only the FE copies) | L21 |
-| 8 | FD-ID [N8]: cited (implicit) + certified only | open in all lines; no owner named |
+| 8 | FD-ID [N8]: now proved, L23 REPORT 11.26 (M69); needs a referee | orchestrator to assign a referee |
 | 9 | SG's one-owner clause at Diamond corners [N17]: R13 had it ⚠CERT, LAP 8.5 / REPAIR_SUMMARY claim proved; reconcile | L24 |
 | 10 | T6 EDGE-sense lift at Ford (row 15): R19's one-line confirmation | R19 |
 | 11 | Route B (even-s) third-member actuality / NL, only if route A fails review | L21 / L32 |

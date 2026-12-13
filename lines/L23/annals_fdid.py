@@ -1,0 +1,184 @@
+"""L23 M69: FD-ID, the identification of the sec. 9-10 odometer of a Ford/Diamond circle with the sec. 4 one
+(REPORT 11.26; PROOFMAP N8; R12 F4, LAP 8.5 step 2).
+
+SYMBOLIC part (sympy, all parameters):
+  E   Transport lemma for Def. 9.3. Let R be a rotation of Z^2 by a multiple of 90 degrees (complex-linear: z -> u z,
+      u in {1, i, -1, -i}), H a real symmetric 2x2 matrix, and transport the data of a quadruple by
+      v' = R v, a' = R a + H R v (every pair vector and every v_i0, a_i0). Then the transported subodometer offsets
+      (centroid R c, slope R s + H R c, for Def. 9.3's c = +-(v - i v)/2, s = +-(a + i a)/2) are exactly Def. 9.3's
+      offsets for the transported data, IFF tr H = 0. (Checked as an identity in v, a and H; the residual is
+      proportional to tr H.)
+  A   The band packing's symmetries move A_C (annals_odo.AC) by a constant traceless integer matrix:
+      rho (z -> 2 + 2i - z, the point reflection exchanging the two lines; w' = c(2 + 2i) - w), with R the
+      90-degree rotation: A_{rho C} - R A_C R^T = [[1, 1], [1, -1]];
+      the vertical period (w' = w + 2 c i): A' - A = [[0, 1], [1, 0]] = J (REPORT 10.15(1)).
+      Mutant (gate): w' = c(2 + 2i) + w gives a non-constant difference.
+  D   R19's data transport for rho, a' = eps i (a - (1 + i) conj v), v' = eps i v (referee_20 sec. 6; REPORT 9.6
+      "Frames"), is the case R = eps i, H = H_rho of E. And a = A v implies a' = A' v' for any (R, H) of A.
+
+NUMERICAL gate (exact integers): for every Ford or Diamond circle C with c <= K in annals_odo's tree (both lines, both
+Diamond chains, the c = 4 roots' Ford circles included), the REAL sec. 9-10 tile odometer h_C (annals_odo.build) is
+compared with the sec. 4 function g* (annals_fd.ford_square: Lemma 4.1; Lemma 4.5's closed form) of the same
+curvature: over the 8 grid symmetries S and all p, find S with matching vertex sets (after translation) such that
+D = h_C - g* o S^-1 is EXACTLY a quadratic polynomial on the tile's vertices (constant second differences). Record its
+Hessian. Required: a match for every circle (non-vacuity: counts per class printed), Hessian integer and traceless;
+Hessian 0 and integer gradient for the base frames (left-line Ford, the Annals Diamond chain D_k); and the Hessian
+must equal A_C - S A* S^T (A* of the sec. 4 circle), which is the A-transport of part A made numeric.
+--mutant: add 1 to one interior value of every g*; then no circle matches and RESULT is FAIL.
+Usage: python3 annals_fdid.py K [--mutant]"""
+import sys
+from fractions import Fraction as Fr
+from collections import Counter
+import sympy as sp
+
+MUT = "--mutant" in sys.argv
+
+def symbolic():
+    ok = True
+    x1, y1, x2, y2, h11, h12, h22 = sp.symbols('vx vy ax ay h11 h12 h22', real=True)
+    v = sp.Matrix([x1, y1]); a = sp.Matrix([x2, y2]); H = sp.Matrix([[h11, h12], [h12, h22]])
+    I2 = sp.Matrix([[0, -1], [1, 0]])                       # multiplication by i
+    res = []
+    for k in range(4):
+        R = I2 ** k
+        for sg in (1, -1):
+            c = sg * (v - I2 * v) / 2; s = sg * (a + I2 * a) / 2
+            vp = R * v; ap = R * a + H * R * v
+            want_c = sg * (vp - I2 * vp) / 2; want_s = sg * (ap + I2 * ap) / 2
+            got_c = R * c; got_s = R * s + H * (R * c)
+            dc = sp.simplify(got_c - want_c); ds = sp.simplify(got_s - want_s)
+            ok_c = dc == sp.zeros(2, 1)
+            ok_tr = sp.simplify(ds.subs(h22, -h11)) == sp.zeros(2, 1)
+            nonzero = sp.simplify(ds.subs({h11: 1, h22: 0, h12: 0})) != sp.zeros(2, 1)   # tr != 0 => fails
+            res.append(ok_c and ok_tr and nonzero)
+            ok &= ok_c and ok_tr and nonzero
+    print("E  transport lemma (8 cases R, sign): centroid exact; slope exact iff tr H = 0 (residual nonzero for tr H = 1):",
+          "PASS" if all(res) else "FAIL")
+    c, w1, w2, eps = sp.symbols('c w1 w2 eps', real=True)
+    def AC(c, w1, w2):
+        x1_, x2_, r = w1 / c, w2 / c, 1 / c
+        return sp.Matrix([[(r + x1_) / 2, x2_ / 2], [x2_ / 2, (r - x1_) / 2]])
+    R90 = sp.Matrix([[0, -1], [1, 0]])
+    A = AC(c, w1, w2)
+    d_rho = sp.simplify(AC(c, 2 * c - w1, 2 * c - w2) - R90 * A * R90.T)
+    ok_rho = d_rho == sp.Matrix([[1, 1], [1, -1]])
+    d_per = sp.simplify(AC(c, w1, w2 + 2 * c) - A)
+    ok_per = d_per == sp.Matrix([[0, 1], [1, 0]])
+    d_mut = sp.simplify(AC(c, 2 * c + w1, 2 * c + w2) - R90 * A * R90.T)
+    mut_dead = any(sp.diff(e, w) != 0 for e in d_mut for w in (w1, w2))
+    print("A  rho: A' - R A R^T =", d_rho.tolist(), "PASS" if ok_rho else "FAIL")
+    print("A  period 2i: A' - A =", d_per.tolist(), "PASS" if ok_per else "FAIL")
+    print("A  mutant w' = c(2+2i) + w: difference depends on w:", "yes (mutant caught)" if mut_dead else "NO (gate dead)")
+    ok &= ok_rho and ok_per and mut_dead
+    # D: R19's formula = (R = eps i, H_rho)
+    vx, vy, ax, ay = sp.symbols('vx vy ax ay', real=True)
+    vz = vx + sp.I * vy; az = ax + sp.I * ay
+    for e in (1, -1):
+        ap = e * sp.I * (az - (1 + sp.I) * sp.conjugate(vz))
+        R = e * sp.I; Rv = R * vz
+        HRv = (1 + sp.I) * sp.conjugate(Rv)                 # H_rho(w) = (1 + i) conj(w) = [[1,1],[1,-1]]
+        good = sp.simplify(sp.expand(ap - (R * az + HRv))) == 0
+        print("D  R19 rho data transport (eps = %+d) = (R = eps i, H_rho):" % e, "PASS" if good else "FAIL")
+        ok &= good
+    # H_rho as a matrix
+    wx, wy = sp.symbols('wx wy', real=True)
+    hw = sp.expand((1 + sp.I) * (wx - sp.I * wy))
+    ok_h = (sp.re(hw), sp.im(hw)) == (wx + wy, wx - wy)
+    print("D  H_rho(w) = (1+i) conj w is the matrix [[1,1],[1,-1]]:", "PASS" if ok_h else "FAIL")
+    return ok and ok_h
+
+def numeric(K):
+    """prescriptive gate: each FD circle C is matched to the sec. 4 function of a PREDICTED base circle C*, by a
+    PREDICTED symmetry class, with a PREDICTED Hessian of the difference."""
+    import annals_odo as AO
+    import annals_fd as FD
+    quads = AO.enumerate_quads(K); units = {}
+    def get(C):
+        if C[0] == 0: return None
+        if C[0] == 1:
+            if C not in units: units[C] = AO.unit_quad(C)
+            return units[C]
+        return quads[C]
+    for q in sorted(quads.values(), key=lambda q: q.C[0]): AO.build(q, get, Counter())
+    def diamond_sq(k):
+        def inT(x): return max(abs(x[0]), abs(x[1] - k), abs(x[0]) + abs(x[1] - k) - 1) <= k
+        Tk = [(a_, b_) for a_ in range(-k - 1, k + 2) for b_ in range(-2, 2 * k + 3) if inT((a_, b_))]
+        return {x: abs(x[0]) * (abs(x[0]) - 1) // 2 - ((x[0] - x[1]) ** 2) // 4 for x in Tk}
+    def gstar(Cs):
+        """sec. 4 function for a base circle: Ford (q^2, 1 + 2pq i) or Diamond (2k(k+1), (2k^2-1) + 2k(k+1) i)"""
+        c, (w1, w2) = Cs
+        r = int(round(c ** 0.5))
+        if r * r == c and w1 == 1 and w2 % (2 * r) == 0:
+            g = dict(FD.ford_square(w2 // (2 * r), r)); lab = "Ford p=%d q=%d" % (w2 // (2 * r), r)
+        else:
+            ks = [k for k in range(1, 400) if 2 * k * (k + 1) == c]
+            if not ks or (w1, w2) != (2 * ks[0] ** 2 - 1, 2 * ks[0] * (ks[0] + 1)): return None, None
+            k = ks[0]
+            g = diamond_sq(k); lab = "Diamond k=%d" % k
+        if MUT:
+            xs = sorted(g); g[xs[len(xs) // 2]] += 1
+        return g, lab
+    def quad_fit(D):
+        pts = set(D)
+        hx = {D[(x + 2, y)] - 2 * D[(x + 1, y)] + D[(x, y)] for (x, y) in pts if (x + 1, y) in pts and (x + 2, y) in pts}
+        hy = {D[(x, y + 2)] - 2 * D[(x, y + 1)] + D[(x, y)] for (x, y) in pts if (x, y + 1) in pts and (x, y + 2) in pts}
+        hxy = {D[(x + 1, y + 1)] - D[(x + 1, y)] - D[(x, y + 1)] + D[(x, y)] for (x, y) in pts
+               if (x + 1, y) in pts and (x, y + 1) in pts and (x + 1, y + 1) in pts}
+        if len(hx) > 1 or len(hy) > 1 or len(hxy) != 1: return None
+        Hxx = hx.pop() if hx else 0; Hyy = hy.pop() if hy else 0; Hxy = hxy.pop()
+        E = {p_: D[p_] - Fr(Hxx * p_[0] ** 2 + 2 * Hxy * p_[0] * p_[1] + Hyy * p_[1] ** 2, 2) for p_ in pts}
+        sx = next(p_ for p_ in pts if (p_[0] + 1, p_[1]) in pts); sy = next(p_ for p_ in pts if (p_[0], p_[1] + 1) in pts)
+        gx = E[(sx[0] + 1, sx[1])] - E[sx]; gy = E[(sy[0], sy[1] + 1)] - E[sy]
+        o = min(pts); b = E[o] - gx * o[0] - gy * o[1]
+        if any(E[p_] != gx * p_[0] + gy * p_[1] + b for p_ in pts): return None
+        return (Hxx, Hxy, Hyy, gx, gy)
+    ROTS = {0: "identity", 1: "rotation +90", 2: "rotation 180", 3: "rotation -90"}       # FD.SYM indices 0..3
+    st = Counter(); bad = []
+    for C, q in quads.items():
+        isF = any(p[0] == 0 for p in q.P); isD = (not isF) and sum(1 for p in q.P if p[0] == 1) >= 2
+        if not (isF or isD): continue
+        c, (w1, w2) = C
+        base_g, lab = gstar(C)
+        if base_g is not None:
+            kind = "base frame (C* = C)"; Cs = C; allowed = (0,); Hwant = (0, 0, 0)
+        else:
+            Cs = (c, (2 * c - w1, 2 * c - w2))                       # rho(C)
+            base_g, lab = gstar(Cs)
+            kind = "rho image (C* = rho C)"; allowed = (1, 3); Hwant = (1, 1, -1)
+        if base_g is None: st["%s: no predicted base circle (!)" % (C,)] += 1; bad.append(C); continue
+        cls = ("Ford" if isF else "Diamond") + ", " + kind
+        h = q.h; got = None
+        for si in allowed:
+            S = FD.SYM[si]
+            G = {S(x): v for x, v in base_g.items()}
+            mg = (min(x[0] for x in G), min(x[1] for x in G)); mh = (min(x[0] for x in h), min(x[1] for x in h))
+            G = {(x[0] - mg[0] + mh[0], x[1] - mg[1] + mh[1]): v for x, v in G.items()}
+            if set(G) != set(h): continue
+            fit = quad_fit({x: h[x] - G[x] for x in h})
+            if fit is None: continue
+            Hxx, Hxy, Hyy, gx, gy = fit
+            # tie to part A: Hessian(D) = A_C - S A* S^T
+            Ac = AO.AC(C); As = AO.AC(Cs); e1 = S((1, 0)); e2 = S((0, 1)); Sm = ((e1[0], e2[0]), (e1[1], e2[1]))
+            Am = ((As[0], As[1]), (As[1], As[2]))
+            SAS = [[sum(Sm[i][k] * Am[k][l] * Sm[j][l] for k in range(2) for l in range(2)) for j in range(2)] for i in range(2)]
+            tie = (Hxx, Hxy, Hyy) == (Ac[0] - SAS[0][0], Ac[1] - SAS[0][1], Ac[2] - SAS[1][1])
+            integ = (gx.denominator == 1 and gy.denominator == 1) if Hwant == (0, 0, 0) else True
+            if (Hxx, Hxy, Hyy) == Hwant and tie and integ:
+                got = ROTS[si]; break
+        if got is None: st["%s: PREDICTED TRANSPORT FAILS (!)" % cls] += 1; bad.append(C)
+        else: st["%s: h_C = g*(%s) o S^-1 + quadratic %s + affine, S = %s" % (cls, lab.split()[0], Hwant, got)] += 1
+    for k_, v_ in sorted(st.items()): print("#", k_, v_)
+    classes = Counter()
+    for k_, v_ in st.items(): classes[k_.split(":")[0]] += v_
+    print("# non-vacuity: circles per class:", dict(classes))
+    need4 = all(any(k_.startswith(cl) for k_ in classes) for cl in ("Ford, base", "Ford, rho", "Diamond, base", "Diamond, rho"))
+    print("# all four classes present:", need4)
+    return (not bad) and need4, st
+
+if __name__ == "__main__":
+    K = int(sys.argv[1])
+    ok_s = symbolic()
+    ok_n, st = numeric(K)
+    ok = ok_s and ok_n
+    print("# RESULT", "PASS" if ok else "FAIL")
+    sys.exit(0 if ok else 1)
