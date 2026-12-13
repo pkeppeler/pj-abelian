@@ -32,3 +32,14 @@ X = col + 1, Y = row + 1, L = W + 1. U <= 0 convention, U = 0 on the sink, Lap U
 `w600_owner.npz`: array `owner` (450 x 300, int16), the record id owning each cell, or -1.
 Several records can share a Hessian. Those are sub-patches of one piece, separated by kink lines where their
 formulas tie.
+
+## w{W}_patches.json, w{W}_patch_owner.npz (`python emit_seg.py W`)
+
+These are TRUE patch data read off U* by segmentation (L15's algorithm). They are not outputs of the piece system.
+Every patch the segmentation finds is included, however small, but the segmentation itself only finds patches with
+seeds of at least 40 cells and periods of at most 12. Only owned cells are listed: a cell goes to the first, i.e.
+largest, patch whose formula holds there.
+- Fields: as in w600_pieces.json, without `cells_attained` and `continuum_piece`.
+- Every owned cell is checked against U* in exact integers.
+- Owner map: -1 where no patch formula holds (residue, creases, small or long-period pieces).
+- W = 3001 (L1 identity, H = 4502): 315 records, 2555884 of 3378751 quarter cells owned, c_last_nonband_row_Y = 2045.
