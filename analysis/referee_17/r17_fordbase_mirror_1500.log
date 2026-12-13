@@ -1,4 +1,5 @@
-extended forms: 56 x, 12 y; breakpoints ['3/2', '2', '3', '4', '5']
+# run against L23 at commit 812a91c (lines/L23 of origin/claude/sleepy-newton-ik980m head 47b1882, git archive)
+extended forms: 56 x, 16 y; breakpoints ['3/2', '2', '3', '4', '5']
 CELL r = 3/2            (3,2): T4m1=Y T4m2=Y T4m3=Y
 CELL 1 < r < 3/2        (5,4): T4m1=Y T4m2=Y T4m3=Y
 CELL r = 2              (4,2): T4m1=Y T4m2=Y T4m3=Y

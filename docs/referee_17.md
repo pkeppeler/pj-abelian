@@ -715,3 +715,64 @@ from the real v_0i = i v_i0 in slot labels, on every Ford circle with q2 >= 2 to
   - Diamond: rewrite Lemma S's (c)/(d) step as in 11.2.
 - **Open:** LAYOUT (i) (rotation/shift equivariance written out; conjugation is sec. 2), and a referee pass on 9.7.
 - Erratum to record: T6 (vertex sense) is false at Ford circles with q2 >= 2.
+
+## 12. L23 M45 (6b79ac7, 812a91c): Ford frame types; log provenance; T6 vertex-sense audit
+
+### 12.1 M45 meets the sec. 10.2 (e) / sec. 11.3 FIX: **PASS**
+
+`annals_fordbase.py 1500` rerun at L23 812a91c (clean archive of branch head 47b1882): IDENTICAL (5 min).
+- `objects(vsign, rots)` builds the reversed frame type with v_0i = -i v_i0 (all v_0i-derived objects: R tiles,
+  T4/T5 placements) and the stored rotations read in mirror roles.
+- Both realised types (det +1 cw, det -1 mirror; 448 circles each) run the full table in all 11 cells. All pass:
+  - T1, T3 (frame-type rotations), T4, T5;
+  - reversed-type T5 pairs (1,3), (2,1), (3,2), with the non-rotation controls failing;
+  - T6 (b), (c) and the EDGE first clause;
+  - T74.
+- This covers my sec. 10.2 (e) T4/T5 conjugated checks, which they match exactly (`r17_fordbase_mirror`: T4m all i;
+  T5m at (1,3), (2,1), (3,2)). It also covers sec. 11.3's φ-transported T6 in the reversed type, which matches
+  `r17_ford_t6_real`: PASS in the reversing class, 376/376.
+- The literal mirror-label failure is recorded as (G3). The vertex-sense negative is recorded in both types.
+- VAL now checks the real R tiles and T4/T5 placements against the symbolic objects of their frame type, 448 + 448,
+  0 failures.
+- By hand or trivial, and stated so: |F| = q², T2, the line-slot T1. The non-existent sympy claim is removed, and
+  PIECES cites 9.6 + 11.16.
+- Not refereed here: 11.16 (FE, LAYOUT (i)) and 11.17. Per the orchestrator, R18 has them.
+
+### 12.2 Log provenance (each log's first line now names the L23 commit)
+
+| log | made against | change from the earlier version |
+|---|---|---|
+| `r17_fordbase_checks_40.log` | L23 812a91c (earlier: 01dc02d) | (1) y-forms now give breakpoints 2 and 3: M41 added the double-decomposition y-forms (12 → 16), e.g. q1-q2 vs q2 at r = 2. The global set is unchanged. (2) "T1+ grown" is now caught (77): M41's T6 EDGE/square checks see the grown T1+ overlap T2+, while 01dc02d had only T1, whose statement is insensitive to it. (3) v30 mutant 43 → 71: more checks per cell (T6, double decomposition). (4) My third mutant (patch the global FB.V0i) is a no-op from M45 on, because `objects()` builds V0i locally. It is replaced by "frame mismatch: vsign = -1 with canonical rotations", caught 55. The orchestrator's 44 was presumably the old mutant at the M41 state 7e1faab; I did not run that state. SWEEP: all 380 points True and constant per cell, unchanged. |
+| `r17_fordbase_mirror_1500.log` | L23 812a91c (earlier: 01dc02d) | Only the y-form count 12 → 16 (M41 objects). Every result is identical: T4m, T5m, REAL 1792/896, PAIRS 448/448. |
+| `r17_ford_t6_real_1500.log` | L23 812a91c (earlier: the archive of branch head at L23 cb08eb2) | The header only; results identical. It uses `annals_odo`, `annals_succ` and `annals_tiles73` only, not `annals_fordbase`. |
+
+Earlier logs (`r17_conj`, `r17_t6lit`, `r17_sigma_phi`, `r17_R_t5`, `r17_R_sym`, `r17_t12`, `r17_m35_mutants`,
+`r17_diamond_stretch_mut`) were made against the L23 commits named in the section that introduces them: HEAD 792594e
+(L23 3f45146) for secs. 1-2; 553cedb, fdcc6f4 and the M37 head for secs. 3-8; cb08eb2 for sec. 11.
+
+### 12.3 Audit: T6 first clause in the VERTEX sense at Ford circles with q2 >= 2: **none found**
+
+Read line by line where T6 / "intersect" / corner contacts occur:
+- **L25 CHAINS.md:**
+  - Step lemma SPLIT (l.238-245): T6 is used only for D generic ("k meets P (at x), so by T6 + Claim 7.5"). D Ford is
+    explicitly the separate item (DF).
+  - E1/E2 (l.224-236): edge contacts, where Ford is covered by L23 10.13.
+  - K2 (l.285-320): T6 on a 2-2 split at x, where the two subtiles share edges, so EDGE sense. (P) uses clause (b),
+    which holds at Ford in the vertex sense (M41). K2 is stated for generic T0 anyway (`k2proof` on the 3076 generic
+    circles).
+  - Lemma BS (l.441-447): generic T only ("BS fails for Ford and Diamond tiles").
+  - Sec. 2.3 / (DF) (l.139-195): Ford corner configurations are treated as their own conjecture (DF), not via T6.
+- **L23 REPORT:**
+  - 3.4 Gap 2 (l.203-204): T6 clause (c), a vertex-set inclusion, which holds at Ford (M41).
+  - 4.2 (l.264): Annals' Lemma 10.3 proof cites "Def. 9.3 and T6" at generic circles; that proof is replaced by L24.
+  - 9.3/10.10 (l.564, l.1110-1121, l.1176-1184): generic completeness, with corner-only contacts handled separately
+    ("irrelevant for otileR").
+  - 10.13 (l.1322): Ford edge-contact pairs only.
+  - 11.4: Ford q2 = 1, without T6.
+- **L21 JC.md** (l.960, l.1214, l.1302): the generic triangulation/induction only.
+- **L24** (LAP.md l.211; REPAIR_SUMMARY l.64): the square-overlap sense ("only overlap is T1+ ∩ T1-"), plus a citation
+  list.
+- **USES.md** rows 8, 15 and l.183: square sense; 9.6 via edge pairs; Ford q2 = 1 without T6.
+
+So no consumer uses T6's first clause in the footprint sense at a Ford circle with q2 >= 2. L23's claim holds. The
+only footprint-sense uses at Ford are clauses (b) and (c), which are true there.
