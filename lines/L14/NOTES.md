@@ -128,7 +128,10 @@ Structure of E [measured]:
 | 16800 | 0.062 / 0.000 | 0.055 / 0.000 | 0.040 / 0.000 |
 
   Chosen rule: s = 0.6 with margin 0.02 L (30% above the worst leave-one-out overshoot). For new widths the envelope is
-  over all 5 (`results/env5.npy`). Mean cost about 0.05-0.07 L vs 0.08-0.13 L plain, i.e. a 1.3-1.8x gain, at a small
+  over all 5 (`results/env5.npy`, built by `make_env5.py`). Provenance: the 12000-16800 inputs come from the final
+  evaluator; the 4800 and 9600 inputs come from the earlier depth-6 run with fixed depth-4 wall trees, which undershoots
+  in some wall gaps (E/L down to -0.011 and -0.022). So env5 is lower (safer) there than a rebuild from the final
+  evaluator would be. Rerunning that recipe reproduces the committed file to 1e-9. Mean cost about 0.05-0.07 L vs 0.08-0.13 L plain, i.e. a 1.3-1.8x gain, at a small
   risk of overshoot. Overshoot is detected only at the end, and costs the run.
 * Per-piece affine corrections fitted on the target itself would remove most of E. But they need the answer:
   delta_W is not known before the solve. L1 found the cap noise is not a Beatty sequence (+-0.55 cells), so delta_W
