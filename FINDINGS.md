@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:35Z (L23 b81cf1a + 2e7695e, merged a7f2d16): (R2) successor matcher done; mirror-order scope gap in 7.3
+
+- **Matcher** [cert to 600]: frame map = translation by -t_X (no rotation); rho uniqueness per face fixes face and lattice shift; members checked piece by piece, one-to-one. 5040 rows: 2496 matched uniquely (0 ambiguous / no-match / non-bijective), 1776 Ford/Diamond terminal (R-partners recorded), 768 with a unit-parent Q (outside P4's scope). Self-test 210/210 per face, both orientations. Member depth 0 or 1 per step (T5 refines X; T4 refines X and its same-circle neighbour), matching L21 2.33. This is the canonical (R2) certificate at 600 except the 768 unit-parent rows.
+- **Scope gap.** Half the non-unit generic circles (54/108 at c <= 300) have transposed parent order c(P0) > c(P2) > c(P1). generic() excluded them, so P3/P4/rho and REPORT 11.5-11.10 (6.1-EDGE, T6) as run covered only the Annals-order half.
+  - Their Def. 9.3 decomposition is not a reflection of an Annals-order one (4 reflections, 54/54 negative).
+  - Exactly one of 288 relabellings works (slots 2<->3, R index t -> (1,0,3,2), no ± swap); under it P4 holds, 2520/2520 unique common vertices and 12 distinct rho's on 420 circles; P3 transfers as a graph isomorphism. P2 VAL not yet run on mirror circles.
+  - Status: 7.3 re-proof [proved, given inputs] on Annals-order circles; mirror circles [cert to 600] via the relabelling. README updated.
+- **Open question raised:** are the 768 unit-parent rows covered by any (T7) clause? L23 put them under item 3 ((T7-D)), which is about Diamond two-square subtiles, so I asked L23 and L21 to check rather than assume. If not covered, it becomes a fifth open item.
+- Routed: scope note to R14 (judge T6 with split scope; does the relabelling need a proof?); L23 now: P2 VAL on mirror circles, prove the relabelling from Def. 9.3, the 768 rows, then T1/T2; L21 to record (R2) with this certificate.
+- Reruns (clean copy, stdout vs committed logs): L21 jc_t7canon 300, jc_t7all 300, r1_check 300 IDENTICAL; r1_check 600, ustring_depth 300, L27 dentry 600, L23 annals_succ 600 and annals_rho 600 --mirror running.
+
 ## 2026-12-13 20:34Z (L27 422e91b, L29 55ffdf7): Diamond entry parked precisely; blind envelope cannot pick c
 
 **L27, (T7-D) entry** [cert 288/288 to c = 600, no proof] (W2.md sec. 9, dentry_triple.py).

@@ -32,7 +32,10 @@ lemma (Annals 10.3) that are certified by computer but not yet proved:
 The items listed here earlier ((N1), the generic half of (EF), (W2), (PA_1)) are now proved or follow from these
 four. The re-proof of the published tiling lemma it uses (Annals 7.3, with Lemma 6.1) is written: Lemma 6.1 in
 the edge form the argument needs, and clause T6 inside the joint induction, both modulo the paper's own base cases
-at Ford and Diamond tiles (certified to curvature 1500) and two write-up gaps in clauses T1 and T2. Those, and
+at Ford and Diamond tiles (certified to curvature 1500) and two write-up gaps in clauses T1 and T2. That
+argument covers the circles whose parents come in the paper's curvature order; for the other half (transposed
+order) it transfers through a relabelling of the tile decomposition that is so far certified to curvature 600,
+not proved. Those, and
 several statements proved this week ((SS), (LE), (DS), (DF-a), (M), (W2), the unit-circle step), are still
 being refereed. "Refereed" in this repository means checked by separate Claude sessions acting as referees; no
 human expert has reviewed any of it yet. The large-grid predictions test "closed form plus an empirical
@@ -113,7 +116,7 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
 | L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (W2) at generic levels (L27), (PA_1) and the unit-circle step (two independent proofs, L23 and L27), the Ford continuation (L24 Lemma 10.5), and (N1) from the induction (P). The open part is one clause (T7) of the induction, consolidated by L21 into four certified statements: (R1), (R2) with its Ford end case (EF-4), the Diamond entry step, and the base cases. (P) certified to curvature 1500 | running |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what; its issues log drove the corrections on this page | running |
-| L23 | Line-by-line check of the Annals paper. Re-proof of its tiling lemma 7.3 written: Lemma 6.1 in edge form and clause T6, inside the joint induction, modulo the Ford/Diamond base cases (certified to 1500); being refereed. Now: an exact successor matcher for (R2), then the T1/T2 write-up gaps | running |
+| L23 | Line-by-line check of the Annals paper. Re-proof of its tiling lemma 7.3 written: Lemma 6.1 in edge form and clause T6, inside the joint induction, modulo the Ford/Diamond base cases (certified to 1500); being refereed. Exact successor matcher for (R2) done (2496/2496 unique to 600). Found that half the circles have transposed parent order and need a relabelling, certified to 600. Now: prove the relabelling, check the 768 unit-parent rows, then the T1/T2 write-up gaps | running |
 | L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated | running |
 | R14 | Referee: passed our re-proofs of lemmas 8.1 and 9.6 (tile odometers exist for every circle, given cited inputs) and the diamond-corner clause of the 10.3 re-proof; now refereeing L23's 7.3 package (Lemma 6.1 in edge form, T6) | running |
 | Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
