@@ -1,0 +1,6 @@
+# run against L23 at 8870f90 (git archive); claims of L24 LAP 14.5 (9e55339/325b63f)
+('step j', 1, 'X_j.P[0] == X_{j-1}', False, 'identity rotation', False) 156
+('step j', 1, 'X_j.P[0] == X_{j-1}', True, 'identity rotation', False) 164
+('step j', 2, 'X_j.P[0] == X_{j-1}', True, 'identity rotation', False) 156
+('step j', 2, 'X_j.P[0] == X_{j-1}', True, 'identity rotation', True) 116
+('step j', 3, 'X_j.P[0] == X_{j-1}', True, 'identity rotation', True) 236
