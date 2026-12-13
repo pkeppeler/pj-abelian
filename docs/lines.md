@@ -30,7 +30,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | exact patch structure (patterns, integer data, defect lines) (running) |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d merged): c(W) certified to ~1460; exact rule c = f(axis Y0 moment) (orch-checked 141/141); predictions pre-registered (3762434); O(1) bound reduced to pointwise rate (N1) |
 | L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | M1+M2 done (53a5836 merged): construction, exact decoupling, rates derived; theorem needs certs (rho_m special ratios); continuing |
-| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | fractal regions at finite W, residue locality (running) |
+| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | M1 done (03244df merged): fill resolved to ~3 periods; residue ~17% median; 3-way kink sub-patches; parent integer data nearly determine fill; locality scan running |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | running: adversarial audit of L13 Theorem F (C^{1,1} fill; replaces C1(d),(e),(f)) |
 
 ---

@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:20Z (L18 03244df, merged): fractal fills at finite W: depth, residue, sub-patches, locality preview
+
+Not rerun by the orchestrator; it needs exact U* at W = 3600..16800.
+- **Method.** Exact U* at 8 widths, 3600..16800, with Lap U* = e checked on every cell. Six acute gaps. The continuum fill is built exactly (rational Descartes circles plus the LPS recursion, every child C^1-checked). Patches are detected as maximal connected sets where U* equals ONE exact formula: Q_A + linear + a Lam_A-periodic part, in integer arithmetic.
+- **Depth [measured].**
+  - The board reproduces the fill down to pieces about 3 periods across: 96% of pieces with rho = 3-3.5 are found, 0-19% below rho = 2.5.
+  - Placement is within 0.1-1.2 cells.
+  - The resolved depth grows by one generation per factor 3 in W, and the resolved count grows about like W (not with the packing exponent).
+  - It is not monotone in W: some generations are complete at 4800 and 14400 but not at 16800, where dense defect lines cut the patches.
+- **Residue** (cells with no exact fill formula): 2.5-36%, median about 17%, with no trend over this range.
+  - It is far below the continuum's unfilled area, because tiny pieces are absorbed by a neighbour's exact formula.
+  - It is mostly blobs, not thin lines.
+  - Across W it correlates between gaps that share a parent (r = 0.93, 0.77, 0.63; 8 points). That suggests parent integer data control the fill.
+- **Sub-patches [measured, 9600, generations 1-2].** Every resolved patch is split into exactly 3 near-equal sub-patches by a Y of one-cell kink lines. The lines run from an interior junction to the patch's 3 cusps. On a kink both formulas hold, and U* = min of the two.
+- **Locality preview (4800).**
+  - With exact boundary data the interior is exact (minimality).
+  - With the parents' exact patch formulas as boundary data, e is wrong on 0-13.5% of cells.
+  - With rounded continuum data plus one constant, 62-74% is wrong. The errors are thin kink lines spawned near cusps.
+- **Implication.** The exact integer data of parent pieces nearly determine the fill; rounding the continuum does not. This is consistent with L16 (no rounding model for c(W)).
+
 ## 2026-12-13 14:10Z (L8 0a1553b, CI 49118048172 green, merged): verified reflective checker core (M1); about 50x faster leaves
 
 - **SandpileL8/Checker/.** Every computation is a Bool function on Int/Nat data, run by `decide +kernel`, with soundness proved once:
