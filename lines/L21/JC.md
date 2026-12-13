@@ -776,6 +776,6 @@ So on B's side, L27's closed form plus Fact 1 locates the JC partner exactly at 
 
 **Division of labour (orchestrator).** L27 takes B's side (the terminal circle). I take A's side (the descent to the
 same-sign Ford split). (EF) is then the statement that the two meet:
-- the circle of Q, namely the CT terminal or an anchored square below it, equals the Farey-parent circle of A''s
-  split child;
+- the circle of Q, namely the CT terminal or an anchored square below it, equals the circle of A''s split child
+  (one of the two Farey parents of A''s Ford circle);
 - Q sits at the mirror square.
