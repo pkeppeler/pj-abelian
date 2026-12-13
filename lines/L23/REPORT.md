@@ -2244,6 +2244,9 @@ All 1,648 parent tiles are q_i-squares.
   clockwise in stored order) and (det -1, mirror labels), 448 circles each.
   - In the reversed type: v_0i = -i v_i0, and the stored rotations read in Annals roles are (1,3,2), (3,2,1),
     (2,1,3).
+  - **Link to 11.16's four classes.** The two clockwise classes of 11.16 (L = (1,0): g_C = i z; L = (-1,0): g_C = -z)
+    are rotations, so they are frame type det +1. The two mirror classes (g_C = -i conj z, conj z) are reflections,
+    so they are frame type det -1. The ε-sign of the VAL map absorbs the remaining rotation by ±1, ±i.
 - VAL now also checks that the real R tiles and T4/T5 placements, mapped to the canonical frame, equal the
   symbolic ones of their frame type: 448 + 448, 0 failures.
 - In the reversed type, T6 is checked in the φ-transported labels (R index (1,0,3,2); the roles are fixed by
