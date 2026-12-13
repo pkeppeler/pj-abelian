@@ -1,0 +1,17 @@
+sg_check.py: K = 300, depth <= 1, generic circles only
+  SG I (one neighbour subtile owns both edge squares); T's squares at x split among subtiles: False: dev = 0: 16056
+  SG I (one neighbour subtile owns both edge squares); T's squares at x split among subtiles: True: dev = 0: 1072
+  SG II (edge squares in two neighbour subtiles: seam end of the neighbour); T's squares at x split among subtiles: False: dev = 0: 1688
+  SG II (edge squares in two neighbour subtiles: seam end of the neighbour); T's squares at x split among subtiles: True: dev = 0: 80
+  case I: relation of (S, S') = -: 12440
+  case I: relation of (S, S') = L: 4688
+  tower to unit: dev changes ('FD-split:0->-1',): 8944
+  edge squares in two different neighbour tiles (skipped): 1728
+  tower step at a FD piece, single owner: dev -1->-1: 2288
+  tower step at a FD piece, single owner: dev 0->0: 23680
+  tower step at a FD piece, split: dev 0->-1: 8944
+  tower step at a FD piece, split: dev 0->0: 4816
+  tower step at a gen piece, single owner: dev 0->0: 15824
+  tower step at a gen piece, split: dev 0->0: 1824
+  tower to unit: dev changes never: 17744
+RESULT: PASS
