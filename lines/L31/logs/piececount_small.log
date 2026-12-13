@@ -31,3 +31,34 @@ W=282 candidate (52, 0, 192): max(u - v) = 14, min 0
       patches of v_inf meeting it: 1 (of 17 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 212 in 1 components (largest 212)
       patches of candidate u meeting it: 2 (of 16 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 244 in 1 components (largest 244)
 W=320 candidate (59, 0, 218): max(u - v) = 19, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 160 cells, rows 60..100, columns 140..181 (scaled rows 0.188..0.312, columns 0.438..0.566)
+      patches of v_inf meeting it: 2 (of 16 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 0 in 0 components (largest 0)
+      patches of candidate u meeting it: 2 (of 9 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 120 in 1 components (largest 120)
+    largest removable set R: 5248 cells, rows 44..116, columns 88..233 (scaled rows 0.138..0.362, columns 0.275..0.728)
+      patches of v_inf meeting it: 7 (of 16 in the strip); patches with >= 1% of its cells: 5; unsegmented cells 3635 in 12 components (largest 1520)
+      patches of candidate u meeting it: 4 (of 9 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 5090 in 1 components (largest 5090)
+W=390 candidate (72, 0, 266): max(u - v) = 15, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 4618 cells, rows 73..186, columns 151..240 (scaled rows 0.187..0.477, columns 0.387..0.615)
+      patches of v_inf meeting it: 2 (of 20 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 248 in 34 components (largest 21)
+      patches of candidate u meeting it: 5 (of 23 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 274 in 41 components (largest 46)
+    largest removable set R: 6358 cells, rows 73..186, columns 151..240 (scaled rows 0.187..0.477, columns 0.387..0.615)
+      patches of v_inf meeting it: 2 (of 20 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 1740 in 18 components (largest 280)
+      patches of candidate u meeting it: 7 (of 23 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 1978 in 13 components (largest 904)
+W=298 candidate (55, 0, 203): max(u - v) = 12, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 1268 cells, rows 35..100, columns 98..201 (scaled rows 0.117..0.336, columns 0.329..0.674)
+      patches of v_inf meeting it: 4 (of 14 in the strip); patches with >= 1% of its cells: 4; unsegmented cells 478 in 20 components (largest 137)
+      patches of candidate u meeting it: 4 (of 8 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 1192 in 1 components (largest 1192)
+    largest removable set R: 4254 cells, rows 31..124, columns 98..201 (scaled rows 0.104..0.416, columns 0.329..0.674)
+      patches of v_inf meeting it: 6 (of 14 in the strip); patches with >= 1% of its cells: 4; unsegmented cells 2696 in 8 components (largest 822)
+      patches of candidate u meeting it: 4 (of 8 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 4124 in 1 components (largest 4124)
+W=452 candidate (84, 0, 308): max(u - v) = 19, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 592 cells, rows 85..163, columns 187..266 (scaled rows 0.188..0.361, columns 0.414..0.588)
+      patches of v_inf meeting it: 2 (of 20 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 52 in 12 components (largest 10)
+      patches of candidate u meeting it: 4 (of 20 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 370 in 3 components (largest 184)
+    largest removable set R: 2976 cells, rows 85..163, columns 167..286 (scaled rows 0.188..0.361, columns 0.369..0.633)
+      patches of v_inf meeting it: 2 (of 20 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 2420 in 8 components (largest 1182)
+      patches of candidate u meeting it: 6 (of 20 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 2722 in 9 components (largest 1357)
