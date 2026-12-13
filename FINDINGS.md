@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:21Z (L24 9f4d1da, R25 ede2ac6 merged at cfcaa1a)
+
+- **Lemma 10.4: PASS (R25 referee_26 sec. 9).** All fixes are closed and dcz3 reruns byte-identical. R25's mutants M1-M7 are caught; M8 is an equivalent mutant. Status: proved, given the cited Diamond model and the LAP 8.5 transfer.
+- **Post-Diamond (EF-4) tile part: L24 claims [proved for all k >= 2] (9f4d1da).**
+  - Inputs: SHAPE, AFF, 11.22, DT1/DT2(b) and Lemma 10.4's frame inputs.
+  - A1: positions are taken relative to Q's centroid, using translation invariance.
+  - A2: the partner clause C3 is now proved in z3 for all k, and a partner-shift mutant is caught.
+  - A3: the C(S_i) period-2 argument, from F4(ii).
+  - z3 proves C1/C2/C3 on 24/24 patterns. R25 is checking it (sec. 10).
+
 ## 2026-12-13 23:21Z (L23 42e09fb, L32 c6ec5bd, R27 51c973e merged at 5ba40bf)
 
 - **Every patch pattern tested so far can be built from its Hessian alone (L32, prereg 168e292): PASS, interim.**
