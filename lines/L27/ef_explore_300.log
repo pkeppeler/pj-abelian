@@ -1,0 +1,42 @@
+   ('B', "depth of Q on X's tower", 0) 252
+   ('B', "depth of Q on X's tower", 1) 560
+   ('B', "depth of Q on X's tower", 2) 324
+   ('B', "depth of Q on X's tower", 3) 16
+   ('B', "mirror on X's tower", True, 'Q = X') 252
+   ('B', "mirror on X's tower", True, 'circle(Q) ancestor of circle(X)') 252
+   ('B', "mirror on X's tower", True, 'circle(Q) parent of circle(X)') 648
+   ('B', 'E circle vs youngest common ancestor(A, X)', 'E older') 900
+   ('B', 'E circle vs youngest common ancestor(A, X)', 'equal') 252
+   ('C', "depth of Q on X's tower", 0) 252
+   ('C', "depth of Q on X's tower", 1) 560
+   ('C', "depth of Q on X's tower", 2) 324
+   ('C', "depth of Q on X's tower", 3) 16
+   ('C', "mirror on X's tower", True, 'Q = X') 252
+   ('C', "mirror on X's tower", True, 'circle(Q) ancestor of circle(X)') 252
+   ('C', "mirror on X's tower", True, 'circle(Q) parent of circle(X)') 648
+   ('C', 'E circle vs youngest common ancestor(A, X)', 'E older') 900
+   ('C', 'E circle vs youngest common ancestor(A, X)', 'equal') 252
+   ('E circle', 'ancestor of A', 'not a parent of C0') 504
+   ('E circle', 'parent of A', 'is a parent of C0') 1008
+   ('E circle', 'parent of A', 'not a parent of C0') 792
+   ('split piece', 'Ford', 'depth below A', 0) 416
+   ('split piece', 'Ford', 'depth below A', 1) 536
+   ('split piece', 'Ford', 'depth below A', 2) 144
+   ('split piece', 'Ford', 'depth below A', 3) 32
+   ('split piece', 'Ford', 'depth below A', 4) 16
+   ('split piece', 'Ford', 'depth below A', 5) 8
+ROW ('YCA', (28, (49, 20)), (0, 0), 'B', (9, (17, 6)), (9, (17, 6)), (1, (1, 0)), (9, (17, 6)), (4, (7, 4)))
+ROW ((28, (49, 20)), (0, 0), 'B', (9, (17, 6)), (1, (1, 0)), 1, [9, 1])
+ROW ('YCA', (28, (49, 20)), (0, 0), 'C', (9, (17, 6)), (4, (7, 4)), (1, (1, 2)), (4, (7, 4)), (4, (7, 4)))
+ROW ((28, (49, 20)), (0, 0), 'C', (4, (7, 4)), (1, (1, 2)), 1, [4, 1])
+ROW ('YCA', (28, (49, 20)), (0, -1), 'B', (4, (7, 4)), (9, (17, 6)), (1, (1, 2)), (4, (7, 4)), (4, (7, 4)))
+ROW ((28, (49, 20)), (0, -1), 'B', (9, (17, 6)), (1, (1, 2)), 2, [9, 4, 1])
+ROW ((28, (49, 20)), (0, -1), 'C', (1, (1, 0)), (1, (1, 0)), 0, [1])
+ROW ('YCA', (28, (49, 20)), (0, 2), 'B', (9, (17, 6)), (4, (7, 4)), (1, (1, 2)), (4, (7, 4)), (4, (7, 4)))
+ROW ((28, (49, 20)), (0, 2), 'B', (4, (7, 4)), (1, (1, 2)), 1, [4, 1])
+ROW ('YCA', (28, (49, 20)), (0, 2), 'C', (9, (17, 6)), (9, (17, 6)), (1, (1, 0)), (9, (17, 6)), (4, (7, 4)))
+ROW ((28, (49, 20)), (0, 2), 'C', (9, (17, 6)), (1, (1, 0)), 1, [9, 1])
+ROW ((28, (49, 20)), (0, 3), 'B', (1, (1, 0)), (1, (1, 0)), 0, [1])
+ROW ('YCA', (28, (49, 20)), (0, 3), 'C', (4, (7, 4)), (9, (17, 6)), (1, (1, 2)), (4, (7, 4)), (4, (7, 4)))
+ROW ((28, (49, 20)), (0, 3), 'C', (9, (17, 6)), (1, (1, 2)), 2, [9, 4, 1])
+ROW ('YCA', (28, (49, 36)), (0, 0), 'B', (9, (17, 12)), (4, (7, 4)), (1, (1, 0)), (4, (7, 4)), (4, (7, 4)))

@@ -1,0 +1,14 @@
+test range W = 1365..2963 (N = 1599), mean P = 0.0328
+  # 1 theta = 0.37035  P = 0.782  dist to S7 = 0.00001  dist to module(|a|+|b|<=4) = 0.00001
+  # 2 theta = 0.05169  P = 0.682  dist to S7 = 0.00004  dist to module(|a|+|b|<=4) = 0.00004
+  # 3 theta = 0.23312  P = 0.669  dist to S7 = 0.00001  dist to module(|a|+|b|<=4) = 0.00001
+  # 4 theta = 0.08553  P = 0.607  dist to S7 = 0.00006  dist to module(|a|+|b|<=4) = 0.01871
+  # 5 theta = 0.14777  P = 0.437  dist to S7 = 0.04117  dist to module(|a|+|b|<=4) = 0.00302
+  # 6 theta = 0.31096  P = 0.430  dist to S7 = 0.00010  dist to module(|a|+|b|<=4) = 0.00010
+  # 7 theta = 0.28504  P = 0.381  dist to S7 = 0.02602  dist to module(|a|+|b|<=4) = 0.01063
+  # 8 theta = 0.17092  P = 0.331  dist to S7 = 0.01802  dist to module(|a|+|b|<=4) = 0.00293
+  # 9 theta = 0.39636  P = 0.328  dist to S7 = 0.02602  dist to module(|a|+|b|<=4) = 0.01094
+  #10 theta = 0.46641  P = 0.291  dist to S7 = 0.02605  dist to module(|a|+|b|<=4) = 0.01060
+T1: 4 of top 5 within 5e-4 of S7 -> PASS
+T2: 4 of top 10 within 5e-4 of the module -> FAIL
+T3: 5 of top 6 within 5e-4 of the module(|a|+|b|<=5) -> FAIL

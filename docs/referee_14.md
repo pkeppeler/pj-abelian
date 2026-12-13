@@ -475,3 +475,41 @@ for Diamonds) stands.
 **Sec. 11 final verdict:** LAP 8.5 **PASS**. All my sec. 11 fixes are resolved. The Diamond-corner one-owner clause
 and FD-SG are proved for all q and k, conditional only on the cited transfer: FD-ID for the base circles, plus
 equivariance under ρ and the shifts (L23 10.4 sketch; shifts proved in sec. 5.3).
+
+## 12. Lemma 10.3 reductions: L26 DF.md sec. 5 (CJ-Lap, DF-N) and L21 JC.md 2.16 (at b7ef331; L21 c47c8d7 read from claude/line-L21-chains)
+
+**Reruns.** `lines/L26/cmp_cj.py 150` from a clean `git archive` of `lines/L23-L26`: IDENTICAL to `cmp_cj_150.log`
+apart from timing (28 s). At all 58,464 corner configurations: Lap g = 1 - delta, delta = 1, with the split
+1 (FD-SG term) + 0 (P L* E').
+
+**Own script** `analysis/referee_14/r14_ef.py K` (log `r14_ef_300.log`), nothing from `lines/`. Uses my `r14_96.py`
+tiles, data and two-normalisation sympy engine (sec. 10).
+
+### 12.1 L26 DF.md sec. 5
+
+| Item | Verdict | Notes |
+|---|---|---|
+| R0, L-loc, (CC') ⇒ (DF), (CJ) ⇒ (CC') (secs. 1, context) | PASS (read) | L-loc: an interior point of a piece Q is interior to its level-0 tile, which contradicts x ∈ ∂T for web points. For K2 points only T_1^± overlap, so k <= 1. Correct. |
+| CJ-Lap step 1 (one exit y; y ∈ T(P)) | PASS | Two adjacent squares on one side of x leave exactly one neighbour outside F, and it is a vertex of P's square. |
+| CJ-Lap step 2 (LAP Lemma 1 + W(C_F)) | PASS | Lemma 1 with P = F: Lap g(x) = Lap G_F(x) + (g - G_F)(y), and Lap G_F(x) = Lap g_{C_F}(x - t) = 1 by W(C_F), with x - t ∈ ∂T_{C_F} and c_F < c0. g(y) = G_P(y) since y ∈ T(P). |
+| CJ-Lap step 3 (Lemma 0 term) | PASS given (LE) | Lemma 0 (LAP sec. 1) needs E' and P of one circle, L* (c > 1: L; c' = 1: slope = A·Δ), and meeting. They share x. |
+| CJ-Lap step 3 (FD-SG term) | **FIX** | FD-SG gives G_{E'}(y) - G_F(y) = -1 only at a **same-sign** seam end; at an opposite-sign end ε = 0 and Lap g(x) = 1. "Every corner configuration is same-sign" is only [cert] (sec. 0 table, 58,464/58,464; also implied by `cmp_cj`'s delta = 1). The Proposition's header lists FD-SG, Lemma 0 and (LE) but **not this input**. Add it as a hypothesis (corner ⇒ same sign, [cert]) or prove it. It is load-bearing for DF-N too: an opposite-sign corner configuration at a K2/web point would have Lap g = 1, so (CC') fails without changing (N1), and the equivalence breaks. |
+| (LE) | [cert]; **upgrade available** | P sits in an S-placement (C_i, s) of F's circle, and E' is F's sub-block owning the inside square edge-adjacent to P's square. So (P, E') is an edge-contact 9.6 pair at a Ford piece. In sec. 10, all 36 such patterns at Ford circles c > 4, both line slots, are sympy identities; same-circle ones are L. Here (A) confirms the four E2/E4 ones directly: L via the line parent C3. So (LE) is **[proved] for Ford F with c > 4** once the same-sign end is fixed (it selects the four E2/E4 patterns). c = 4 Ford F is a finite case ([cert]). I suggest L26 cite this rather than leave (LE) open. |
+| DF-N (period count) | **PASS WITH FIX** | The bookkeeping is correct. Every point is interior-to-subtile, a junction/centre, or a K2/web point (NK4 + L-loc). Lap g - P is 0, 1 - N ∈ {0, 1}, and 0 (good) or -1 (bad) respectively. Σ_period(Lap g - P) = 0 (Lemma 10.1 (1.3) and the Mass Lemma), so #bad = Σ_U (1 - N) and #bad = 0 ⟺ N ≡ 1. That is an equivalence, not just an implication. FIX: the same-sign hypothesis above (via CJ-Lap at bad points). Step 1 ("good points: DIAG never meets a 9.6D failure") cites L25's "9.6D fails only at corner configurations"; that should carry L25's label ([cert] to 1500 as far as I can see). |
+| Non-circularity | **PASS (NIT)** | CJ-Lap uses W only for C_F < c0. The period sum uses Lemma 10.1 for g_{C0} (from existence, row 15, and Annals 10.1; not W(C0)), the Mass Lemma, IH, NK4 and LAP 8.8's telescoping (SG < c0, FD-SG). NIT: step 1 *does* run K2's and (M)'s proofs at C0, pointwise at good points, using their non-(DF) inputs. "Never K2(C0)" is true of the *conclusion*, not of the proof machinery, and the text should say so. |
+
+### 12.2 L21 JC.md 2.16 (`ef_sym.py`)
+
+| Item | Verdict | Notes |
+|---|---|---|
+| Engine evaluation | **PASS** | `ef_sym.py` only calls `annals_96sym.relations` on (R_i^t, T_i^±), and 96sym is refereed PASS in sec. 10. Independent check (A), with my own engine in the line-slot-3 normalisation (L ∈ par(C1), L ∈ par(C2), C2 ∈ par(C1); flips and v(4,1) set accordingly): (R11, T1-), (R20, T2-), (R22, T2+), (R13, T1+) are **L via P = C3 (the line)**, as identities (signs +, +, -, -). |
+| Faithfulness: are JC's partners these R_i^t? | **PASS (upgrade of L21's own caveat)** | L21 says the match "is by the step direction ... not a separate per-witness label check". I did that label check geometrically (B). At every Ford circle 4 < c <= 300 with the line in slot 3 (94 circles), at the same-sign seam end with T1-/T2- inside (E2), the outside square next to T1- is owned by S-placement (C1, s=0) = R11 and the one next to T2- by (C2, s=3) = R20. At E4 (T1+/T2+), the one next to T1+ is owned by (C1, s=2) = R13 and the one next to T2+ by (C2, s=1) = R22. That is 94/94 per row (map S-placement (C_i, s) = R_i^{(s+1) mod 4}, as in 96ford). This matches JC's table exactly. |
+| Caveat "Lemma 5.1 with a line in slot 3" | **resolved** | It holds: (a)-(c) are definitional, and the sign consistency of C1's own quadruple holds by construction (sec. 10, 9.3 row). Also my own slot-3 engine, which is not 96sym's generic normalisation, gives the same four L relations. The Def. 9.3 = sec. 4 identification for Ford tiles remains cited (FD-ID), as in L23 9.6. |
+| Scope | NIT | 2.16 is about the S-*placements*; whether they are **actual** pieces is (EF)'s content (2.14), [cert], not touched here. The Ford c = 4 case (q1 = q2 = 1, E1..E4 degenerate) is outside both (A) and (B). |
+
+**Verdict.**
+- L26 sec. 5: **PASS WITH FIX.** CJ-Lap and DF-N are correct given an unlisted [cert] input, corner configurations
+  are same-sign; it should be stated or proved. (LE) can be upgraded to [proved] for c > 4 from the sec. 10
+  identities.
+- L21 2.16: **PASS.** The engine evaluation is faithful, and the R_i^t identification is now checked label by label
+  (94/94 per row). Its caveat is resolved, apart from the cited FD-ID.

@@ -1,0 +1,9 @@
+(A) symbolic, line in slot 3 (Annals C3 = line; P = 3 means via the line):
+   E2 NW-NE (R11, T1-): L via (P, sign) = [(3, 1)]
+   E2 SW-SE (R20, T2-): L via (P, sign) = [(3, 1)]
+   E4 NE-NW (R22, T2+): L via (P, sign) = [(3, -1)]
+   E4 SE-SW (R13, T1+): L via (P, sign) = [(3, -1)]
+   (B) ('E2', ((1, '-'),), ((1, 0),)) 94
+   (B) ('E2', ((2, '-'),), ((2, 3),)) 94
+   (B) ('E4', ((1, '+'),), ((1, 2),)) 94
+   (B) ('E4', ((2, '+'),), ((2, 1),)) 94
