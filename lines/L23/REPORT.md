@@ -2575,16 +2575,22 @@ piece T_i^σ translated by an L_Q vector.
 **The tilde subtlety (M48).**
 - If the placement is the FULL T1+ (i = 1, σ = +), the tile is T~1+ + μ together with Q4^- + μ. The latter lies in
   the T1^- + μ cell, so the tile is not a union of tilde cells there.
-- Proposition A applies verbatim unless x lies on that Q4^- part. `annals_r2.py` records this: at c <= 600, x is on
-  the Q4^- part in 348 rows (80 T4 with s = 1, and 268 T5 with s = 2). These are the overlap faces at level Q. They
-  need the L+/overlap-face argument (R14's 7.9-free L+ path, referee_16; 11.12), not Proposition A.
+- Proposition A applies verbatim unless x lies on that Q4^- part.
+  - ~~"x is on the Q4^- part in 348 rows (80 T4, s = 1; 268 T5, s = 2); these need an L+ argument."~~ **RETRACTED
+    (M51): a bug in my classifier.** T1+ and T1- have the same shape (both are C1 tiles). The test matched the T1+
+    shape and offset without requiring the offset to lie in L_Q.
+  - In those rows Z is actually T1^- + (L vector), an ordinary tilde cell. Example: q = (88, (127, 80)), where Z =
+    T1- + (5, 3) with (5, 3) ∈ L, while T1+ + (4, 0) has (4, 0) ∉ L.
+  - With the L-condition imposed, rerun at 600: a T1+-placed Z (as an L-cell) occurs in 656 rows. In **none** of them
+    is x on the Q4^- part: Z's tilde cell at x is always T~1+ + μ, which is inside Z. So Proposition A applies to
+    every T5 and odd-s T4 row.
 
-**Coverage (M48).**
-- Proposition A, with input (a) proved, covers T5 and odd-s T4 minus the overlap-adjacent rows: 2,228 of 6,560 rows
-  at c <= 600.
-- Open:
-  - the 348 overlap-adjacent rows (L+ argument at level Q);
-  - the 3,400 even-s T4 rows (the nesting lemma below).
+**Coverage (M51).**
+- Proposition A, with input (a) proved, covers ALL T5 and odd-s T4 rows: 2,576 of 6,560 at c <= 600.
+- One hypothesis is part of the proof and is not just checked: x is not on the Q4^- part of a T1+-placed Z. On the
+  data this never happens, but the general argument is still owed. Precisely: if x were on that part, Z's squares at
+  x would lie in Q4^- + μ ⊆ T1^- + μ, a different copy's cell, while X and Y are disjoint from that copy.
+- Open: the 3,400 even-s T4 rows (canonical form; below).
 
 **Open: the even-s T4 family (3,400 rows).**
 - Here Y = T_Q + w with w ∈ Λ \ L. The data show that Y is not a union of L-cells.
@@ -2632,7 +2638,22 @@ piece T_i^σ translated by an L_Q vector.
   nests. The canonical form for even-s rows remains [cert to 600] (`annals_succ.py`). Whether the weak form suffices
   for the Laplacian argument (subodometers are Def. 9.3 pieces) is for L21 to judge.
 
-**Status of (R2) (M49):** [cert to 600]. Rows at c <= 600, generic Q, --unit:
+**L21's ruling on the weak form (M51):** the weak form is **not enough anywhere**. JC 2.31/2.34 (the trace recursion),
+2.35 (the Ω-closure) and (EF-4) all need U, and for iteration V' and W', to be CANONICAL Def. 9.3 pieces, because the
+A and J sets and the subodometers live in the canonical frame. So the even-s rows are **canonical [cert], weak
+[proved]**, and the weak proof does not discharge them. L21 is running a bridge cert: does each K'-cell own the same
+squares at x as the canonical piece, with footprint agreement near x? If it holds, a local identification would
+upgrade them.
+
+**Status of (R2) (M51; supersedes M49's table):** [cert to 600]. Rows at c <= 600, generic Q, --unit:
+
+| rows | status |
+|---|---|
+| 2,576 (all T5 and odd-s T4) | **canonical (R2) [proved]** (Proposition A + input (a)); the "x not on Q4^- part" hypothesis is [cert], argument owed |
+| 3,400 (even-s T4) | canonical [cert]; weak [proved] for 3,092 (K'), which is not sufficient (L21) |
+| Ford/Diamond terminal (EF-4) | open |
+
+M49's table, superseded (it counted 348 spurious overlap rows):
 
 | rows | status |
 |---|---|
