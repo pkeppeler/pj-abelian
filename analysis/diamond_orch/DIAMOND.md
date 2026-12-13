@@ -65,23 +65,28 @@ These are the "first part of the argument of Proposition 4.3" (the two reduction
 - **Reduction to one tile interior.** This needs:
   - Lap g_k = 1 on the web R_k = T_k minus T_k^0, and on its L_k-translates (Annals Lemma 4.6, second clause, proof
     "analogous to Lemma 4.2");
-  - Lap g_k <= 1 everywhere (Lemma D0 plus the web clause);
+  - the covering T_k + L_k = Z^2, which, with Lemma D0 and the web clause, gives Lap g_k <= 1 everywhere;
   - the union of the translated webs is connected;
-  - the interiors T_k^0 + v are finite and pairwise disjoint.
+  - the interiors T_k^0 + v are finite. (They are also pairwise disjoint, but the reduction does not use that.)
   Then a point of X^C on the web next to X has Lap(g + 1_X) >= 2, and a connected infinite X cannot sit inside one
   finite interior.
 - **Lemma D** rules out the remaining case.
 - **Annals Lemma 4.4** (complete; referee 5 sec. 4.1) turns rigidity into maximality. `C1a_hessians.md` sec. 2 turns
   maximality into (a2).
 
-**Status.**
-- (a2) for every diamond circle: **proved**, given:
-  - Annals Lemma 4.5 (existence and consistency of g_k);
-  - the web clause of Lemma 4.6;
-  - Lemma 4.4.
-- The web clause and the web connectivity are **certified** for k <= 200 (`diamond_web.py`, below). They are not
-  hand-proved here for general k.
+**Status (updated after referee 7, part D, `docs/referee_7.md`, 29b20dd).**
+- (a2) for every diamond circle, all k: **proved and refereed**, given only Annals Lemma 4.4 and the two fixed
+  reductions of Prop. 4.3.
+- Referee 7 checked Lemmas D0 and D by hand and found them correct. It also proved, for all k, the inputs this note had
+  only certified for k <= 200:
+  - by hand (sec. D3): the covering T_k + L_k = Z^2 and the connectivity of the web network;
+  - by exact polynomial identities on cones in (k, j) (`analysis/referee_7/diamond_allk.py`; orchestrator rerun PASS):
+    the consistency of Annals Lemma 4.5 and the web clause of Lemma 4.6.
+  So Lemmas 4.5 and 4.6 are no longer citations.
 - Lemma D itself does not use the Annals induction anywhere.
+- Minor fixes applied: covering, not disjointness, is what the reduction uses (D-F2), and Lap <= 1 everywhere needs
+  covering (D-F3). Referee 7 also notes an Annals typo that is harmless here: in the proof of Lemma 4.5, the family
+  (-j, j) runs to j = k.
 
 ## Machine checks (exact integers)
 

@@ -19,9 +19,9 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
   * **Ford circles, all q: proved.** Referee 5's chain induction, written out in `lines/L13/C1a_ford_repair.md`, and
     audited PASS by referee 7 (`docs/referee_7.md`, ac3e9ee). Inputs: Annals Lemma 4.1, the boundary clause of
     Lemma 4.2, Lemma 4.4 and the two fixed reductions.
-  * **Diamond circles, all k: proved, not yet refereed** (`analysis/diamond_orch/DIAMOND.md`, 5b4cb5b). A direct
-    extremal argument on the explicit interior Laplacian, as Annals Prop. 4.7 indicates. The web clause of Lemma 4.6
-    is certified for k <= 200.
+  * **Diamond circles, all k: proved and refereed** (`analysis/diamond_orch/DIAMOND.md`; referee 7 part D, 29b20dd).
+    A direct extremal argument on the explicit interior Laplacian, as Annals Prop. 4.7 indicates; referee 7 proved
+    the Lemma 4.5/4.6 inputs for all k, so only Annals Lemma 4.4 and the two fixed reductions are used.
   * **All other circles: open.** L20 (`lines/L20/general_repair.md`) proves a general Step A (Lemma A) and reduces
     (a2) to three layout properties of chains of Annals tiles (G2, G3, G5). These are certified for every circle with
     c <= 1500 (given the Lemma 10.3 pattern, which is cross-checked against an integer odometer for c <= 600) and
@@ -57,7 +57,7 @@ in int Gamma, then h_inf >= h. Hence H_switch(W)/W -> 2h and cap_rows(W)/W -> h.
 * Status of (a2). The published proof (LPS Annals Prop. 4.3 Claim, used as the base case of Lemma 10.5) has a gap. The
   Claim is false as stated at q = 3: L13 `lines/L13/C1a_followup.md` (ad774f6), re-verified mechanically, hypotheses
   included, by referee 4 (`docs/referee_4.md` addendum, 293d115 / 9ef9116) and referee 5 (no erratum in v1-v4).
-  Repaired since: Ford circles all q (refereed, R7), diamond circles all k (unrefereed); the remaining circles are
+  Repaired since: Ford circles all q and diamond circles all k (both refereed, R7); the remaining circles are
   open (L20). See the status list at the top of this file.
 * What is certified. L13's exact certificates (ad774f6) cover (a2) for Ford circles with q <= 64 (1260 circles) and
   gasket circles of curvature <= 150 (51 up to symmetry). Referee 5 audits these scripts; referee 4 did not. By
@@ -98,7 +98,7 @@ Algebra (h = closed form, 2h in (1.3627941, 1.3627942)): [Lean] L8 `Algebra.lean
     **upper half** contains (a1) only.
   * (a2) is **not** in the trust base for general circles. Its published proof has a gap (L13 ad774f6; referees 4
     and 5). Repaired: Ford circles, all q (L13 `C1a_ford_repair.md`, refereed by R7); diamond circles, all k
-    (`analysis/diamond_orch/DIAMOND.md`, unrefereed). Certified for every circle with c <= 600, and for c <= 1500 given the Annals Lemma 10.3 pattern
+    (`analysis/diamond_orch/DIAMOND.md`, refereed by R7 part D). Certified for every circle with c <= 600, and for c <= 1500 given the Annals Lemma 10.3 pattern
     (L20, 631d5f1, not yet merged or refereed; earlier L13 certificate: c <= 150). The **lower
     half** is stated conditionally on (a2) for every circle (sec. 0).
 * (b) **Exact-arithmetic Python certificates**: every cert row of the ledger except FI-W, which is now Lean (its Python

@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:48Z (referee 7 part D, 29b20dd, merged): (a2) for all diamond circles is proved and refereed, with no Annals citations left except Lemma 4.4
+
+- Referee 7 audited `analysis/diamond_orch/DIAMOND.md`. **Verdict: correct.**
+  - Lemmas D0 and D check by hand, including the extremal choice, the tie-break, the reflection symmetry and both cases.
+  - The setting matches Annals Lemmas 4.5 and 4.6.
+- **Upgrade:** the inputs the note had only certified for k <= 200 are now proved for all k.
+  - By hand (D3): T_k ∩ (T_k + w) is nonempty only for w in {0, ±u_i}; the overlap sizes are 3, 2k and 2k; a residue count gives the covering T_k + L_k = Z^2; the web network is connected.
+  - By machine (D4, `analysis/referee_7/diamond_allk.py`): exact polynomial identities per parity class, with signs and T_k membership proved on cones in (k, j), prove for all k:
+    - Lemma 4.5's consistency;
+    - the rule cocycle;
+    - the Lemma 4.6 web clause (Lap = 1 on all 16 web families).
+    Three mutations each make it fail.
+  - **So (a2) holds for every diamond circle given only Annals Lemma 4.4 (complete) and the two fixed reductions.**
+- Minor fixes D-F2 and D-F3 are applied in DIAMOND.md: the reduction uses covering, not disjointness.
+- Orchestrator rerun of `diamond_allk.py` from a clean archive: PASS, 0.08 s.
+- Not checked by referee 7: which circles of our band packing are diamond circles. This is not needed. (a2) is required for every circle, and the diamond family is one fully covered subfamily.
+- **(a2) status:**
+  - Ford, all q: proved and refereed.
+  - Diamond, all k: proved and refereed.
+  - All other circles: reduced to G2, G3 and G5 (L20); referee 8 is auditing.
+
 ## 2026-12-13 15:46Z (orchestrator): digest of the remaining uploaded papers, relayed to L14, L15 and L16
 
 `docs/library/DIGEST_uploads_1213.md` covers Friedrich-Levine, Dhar-Sadhu-Chandra, Melchionna, Levine-Peres, Bou-Rabee and Kalinin-Shkolnikov. A reading agent wrote it; the orchestrator spot-checked the key quotes.
