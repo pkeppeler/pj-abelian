@@ -56,13 +56,13 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
   - The (B-F, c4 > 0) base clause: [proved] in Cases I and II-D, and [proved given PCHAIN steps 1-2] in Case II-g
     (LAP 14.7, 14.7a).
   - LAP sec. 10 itself has no referee report (PROOFMAP open question 6).
-- (EF-4) tile part at post-Diamond Ford splits (LAP 14.9, 14.10):
+- (EF-4) tile part at post-Diamond Ford splits (LAP 14.9, 14.10): **[proved all k ≥ 2; R25 PASS]** (referee_26 sec. 10),
+  given SHAPE, AFF, L23 11.22, DT1/DT2(b) and Lemma 10.4's F4(ii)/FD-ID.
   - [proved for 2 ≤ k ≤ 26] by exhaustive enumeration;
   - [proved for all k ≥ 2] given LAP 14.10 (z3 over k);
   - [cert] on all 1,760 chain cases to 1,500.
 
-  Both two-square member classes are covered (a Q copy, or Q's big Diamond parent; R25 E4), 24 patterns. R25 is
-  refereeing 14.10. Together with L23 11.21 (a)-(d), this covers every terminal kind on junction chains.
+  Both two-square member classes are covered (a Q copy, or Q's big Diamond parent; R25 E4), 24 patterns. Together with L23 11.21 (a)-(d), this covers every terminal kind on junction chains.
 - The (LB) deduction from (JC) [LAP 8.8]. The counting closure [LAP 6.1; refereed R12].
 
 **Chain-existence inputs: status per L23 PROOFMAP (2f79ec4, nodes N10-N23).** None of these is open as a statement
@@ -77,8 +77,8 @@ any more. What remains is referee coverage and the listed conditional inputs.
 - CH(C) (N16): [proved given (LS), (END), (PA), (U')] (L27 CH.md). R15 item 4 PASS; CH sec. 2 audited in R13 sec. 9.
 - (JC) (N20): [proved given (P), (B), (EF-4), Lemma 0, L steps] (L21 JC 2.2, 2.27, 2.34, 2.51).
   - (P) is PCHAIN (N21): R24 pending, with two citation gaps flagged in PROOFMAP sec. 3.
-  - (EF-4) (N23): tile part proved (L23 11.21; post-Diamond splits: LAP 14.9, all k); LAT proved; SLOPE proved
-    given SINST.
+  - (EF-4) (N23): tile part proved (L23 11.21; post-Diamond splits: LAP 14.9/14.10, all k, R25 PASS); LAT proved;
+    SLOPE proved given SINST.
   - (JC) as a consolidated statement has no referee report of its own (PROOFMAP open question 5).
 - FD-ID (N8): [proved, L23 11.26; referee R27 in progress, items 1-2 PASS WITH FIX], up to a grid rotation, a harmonic quadratic
   and affine terms. Off the main line: (R1) / (R1-base) [cert to 600].

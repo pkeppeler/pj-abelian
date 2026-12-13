@@ -153,6 +153,8 @@ def main():
     print("  GATE every in-scope split is a c = 4 same-sign split: %s (%d failures)" % (not SPLITFAIL, len(SPLITFAIL)))
     gates = [nsplit > 0, mut_fail > 0, lift_ok, not TOWERFAIL, not SPLITFAIL]
     print("  GATES: non-vacuous (%d splits), mutant detected (%d): %s" % (nsplit, mut_fail, gates))
-    print("RESULT", "PASS" if not fails and all(gates) and st[("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", True)] == nsplit else "FAIL")
+    _ok = not fails and all(gates) and st[("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", True)] == nsplit
+    print("RESULT", "PASS" if _ok else "FAIL")
+    if not _ok: sys.exit(1)   # R25 NIT: exit 1 on FAIL
 
 main()

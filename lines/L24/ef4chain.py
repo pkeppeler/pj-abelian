@@ -45,7 +45,7 @@ def main():
             if u["deg"]: continue
             out.append((u["C"], {(a + t[0] + u["t"][0], b + t[1] + u["t"][1]) for (a, b) in u["P"].sq}))
         return out
-    st = Counter(); ex = []
+    st = Counter(); ex = []; NOTES = []
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
         if not (S.generic(q) or S.mirror(q)): continue
         T0, META0 = S.config(q, quads)
@@ -242,7 +242,14 @@ def main():
     G["every Ford terminal splits"] = len(ford) > 0 and all(k[-1] == "two pieces (split)" for k in ford)
     G["every Ford split same-sign (and some witnessed)"] = st[("FORD split signs same", True)] > 0 and st[("FORD split signs same", False)] == 0
     G["same-sign count equals the Ford-terminal count"] = st[("FORD split signs same", True)] == st[("terminal", "Ford")] > 0
-    G["non-terminal T5 rows witnessed (step 2 exercised)"] = st[("row", "T5")] > 0
+    # L24 (R25 referee_26 sec. 10 (1)): scale-aware. Below the first non-terminal T5 row this gate cannot be exercised;
+    # it is then reported "not exercised at this K" and left out of RESULT. From K >= T5MIN (first T5 row, measured:
+    # see LAP 14.9) it is required.
+    T5MIN = 600
+    if st[("row", "T5")] == 0 and K < T5MIN:
+        NOTES.append("GATE non-terminal T5 rows witnessed (step 2 exercised): not exercised at this K (K = %d < %d)" % (K, T5MIN))
+    else:
+        G["non-terminal T5 rows witnessed (step 2 exercised)"] = st[("row", "T5")] > 0
     yd = {k: v for k, v in st.items() if k[0] == "Y_D exit"}
     G["Y_D exits witnessed: E1 and E2"] = any(str(k[3]).startswith("E1") for k in yd) and any(str(k[3]).startswith("E2") for k in yd)
     G["every E2 exit a pole"] = all(not str(k[3]).startswith("E2") or str(k[3]).endswith("pole") for k in yd)
@@ -266,7 +273,8 @@ def main():
         N_ = int(MUTFLAGS[MUTFLAGS.index("--expect") + 1])
         G["L24: post-Diamond terminal total == %d" % N_] = sum(ncl.values()) == N_
     for g, v in G.items(): print("GATE", g, v)
-    print("RESULT", "PASS" if all(G.values()) else "FAIL")
+    for n_ in NOTES: print(n_)
+    print("RESULT", ("PASS" if all(G.values()) else "FAIL") + (" (note: %d gate(s) not exercised at this K)" % len(NOTES) if NOTES else ""))
     if not all(G.values()): sys.exit(1)
 
 if __name__ == "__main__":
