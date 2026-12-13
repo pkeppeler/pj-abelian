@@ -1,0 +1,9 @@
+# (info) base frame, candidate R = rotation 180 rejected by: labels 105
+# (info) rho image, candidate R = rotation +90 rejected by: labels 105
+# Diamond, base frame (C* = C): PREDICTED TRANSPORT FAILS (!) 10
+# Diamond, rho image (C* = rho C): values + pieces + labels, R = rotation -90 (label-fixed), H = (1, 1, -1) 10
+# Ford, base frame (C* = C): PREDICTED TRANSPORT FAILS (!) 95
+# Ford, rho image (C* = rho C): values + pieces + labels, R = rotation -90 (label-fixed), H = (1, 1, -1) 95
+# non-vacuity: circles per class: {'Ford, base frame (C* = C)': 95, 'Ford, rho image (C* = rho C)': 95, 'Diamond, rho image (C* = rho C)': 10, 'Diamond, base frame (C* = C)': 10}
+# all four classes present: True
+# RESULT FAIL
