@@ -44,6 +44,8 @@ MUTANTS = {
     "L_S2minus_sign": "(L) P2: S2- placed with the sign of S2+ (one sign)",
     "L_R31_shift": "(L) P1: placement of R31 shifted by v32",
     "C_claim_sign": "(C) claimed table: overlap -> T5 of the SAME sign (the claim itself mutated)",
+    "C_claim_even": "(C) claimed table: T-only+ -> the even-s face (T1+, T1-@(0,1), T3-@0) (a junction face sent to an even-s successor)",
+    "L_parity": "(L) every reading's s shifted by 1 (junction faces read as even-s T4, T5 faces at odd s)",
 }
 MUT = None
 for a in sys.argv[1:]:
@@ -177,6 +179,8 @@ SRC = {   # face (transported label) -> source triple (annals_rho.FACES), and th
     "T5-": (T5M, ("R12", "R33", "T2-"), T5M)}
 if MUT == "C_claim_sign":
     SRC["overlap(T2+)"] = SRC["overlap(T2+)"][:2] + (T5P,); SRC["overlap(T2-)"] = SRC["overlap(T2-)"][:2] + (T5M,)
+if MUT == "C_claim_even":
+    SRC["T-only+"] = SRC["T-only+"][:2] + ("T1+@0 T1-@(0,1) T3-@0",)
 fr = dict(R.FACES)
 check("source triples agree with annals_rho.FACES", all(fr[f] == src for f, src, _ in SRC.values()))
 
@@ -220,6 +224,7 @@ def run_L(orient):
     for nm, (face, src, claimed) in SRC.items():
         tri = tuple(ren(n) for n in src)
         rd = readings(tri, quads)
+        if MUT == "L_parity": rd = [r[:4] + ((r[4] + 1) % 4,) for r in rd]
         ks = {(r[0], r[4]) for r in rd}
         ok = len(ks) == 1
         det = "readings %s" % [(r[0], r[1], r[2], r[3], "s=%d" % r[4]) for r in rd]
@@ -246,7 +251,7 @@ for oq, LL in (("Annals q", LA), ("mirror q", LM)):
             ks = LL[nm]
             got = LEVELQ.get((oQ,) + ks, set()) if ks else set()
             ok = got == {claimed}
-            check("(C) [%s, %s] %-13s %s -> %s" % (oq, oQ, nm, ks, "T5+" if claimed == T5P else "T5-"), ok,
+            check("(C) [%s, %s] %-13s %s -> %s" % (oq, oQ, nm, ks, {T5P: "T5+", T5M: "T5-"}.get(claimed, claimed)), ok,
                   "table gives %s" % sorted(got))
 
 n = len(RES); nf = RES.count(False)

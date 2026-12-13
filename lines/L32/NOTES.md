@@ -173,7 +173,7 @@ Q is in mirror order. It drops out entirely:
 
 So no case split on curvatures is needed.
 
-## 3. Mutation test (`dt2b_mut.py`, log `dt2b_mut.log`): 8/8 caught
+## 3. Mutation test (`dt2b_mut.py`, log `dt2b_mut.log`): 10/10 caught
 
 | mutant | what changes | failing checks |
 |---|---|---|
@@ -185,6 +185,22 @@ So no case split on curvatures is needed.
 | L_S2minus_sign | P2: S2- placed at S2+ | 9 |
 | L_R31_shift | P1: R31 + v32 | 3 |
 | C_claim_sign | the claim itself: overlap -> same sign | 8 |
+| C_claim_even | the claim itself: T-only+ -> the even-s face (T1+, T1-@(0,1), T3-@0) | 4 |
+| L_parity | every source reading's s shifted by 1 (junction faces read as even-s T4) | 24 |
+
+**For L21 JC 2.50.** Junction chains never reach an even-s T4 row. JC 2.50 needs the six-face successor graph with
+its orientation, and that graph is exactly DT2(b) extended plus the closure corollary of sec. 1:
+- the 4 all-@0 junction faces (odd-s T4) go to the T5 face of the stated sign;
+- each T5 face goes to itself.
+
+Status:
+- [proved] given the sec. 4 inputs, for generic Q in Annals and mirror order, one-unit-parent Q, and both orientations
+  of q;
+- vacuous at terminal Q (Ford, Diamond, ROOT4);
+- not yet refereed independently; L27's independent proof agrees 36/36 (sec. 6).
+
+Witnesses: all 6 transitions occur (sec. 5), and 0 even-s steps in 12,304 chains to 1500. The two mutants above send a
+junction face to an even-s successor, or read it at even s, and both FAIL.
 
 ## 4. Inputs and their status
 
