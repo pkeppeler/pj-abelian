@@ -221,3 +221,64 @@ C_i. An analogous (S→L) table is needed for the S case.
 
 These two cover 60% of junction witnesses. The other 40% are non-local (sec. 2.4): they need either iterating the
 rule through R/S chains of ancestors, or the case Q_i = B or C.
+
+### 2.8 (UA) at L27's (CC) triple-point corners [cert c <= 300]
+
+Script `cc_split.py` (log `cc_split_300.log`, PASS). It uses L27's builders read-only (`lines/L27/boundary_check.py`:
+`full_world`, `Gp`, via L24's `l24common`) and re-implements the lattice test of `corner_check.py`.
+
+**Setting.**
+- T is the canonical tile of a generic C, and x a convex corner of T (T owns s0) that is a triple point: N_a owns
+  two outside squares sa1, sa2, and N_b owns one.
+- Exits: y1 lies between sa1 and sa2 (the JC-type exit) and y2 lies between N_a's and N_b's squares.
+- A split child of N_a is a piece of N_a's hierarchy that owns exactly one of sa1, sa2 while its parent owns both.
+- A chain pair is (R, P): R on S's tower owning s0, P in T's world with y ∈ T(P), the two footprints sharing a
+  vertex, P = R + v with v in the lattice and slope A v.
+
+| exit y1, 1152 configurations | count |
+|---|---|
+| some split child of N_a is a chain partner | **1152 / 1152** |
+| exactly one split child is a partner, and it owns the square edge-adjacent to s0 | 1152 |
+| R for that pair lies strictly below S: depth 1..8 below S (1: 160, 2: 288, 3: 296, 4: 200, 5: 112, 6: 64, 7: 24, 8: 8) | 1152 |
+| the split partner is a unit piece | 1152 |
+| other partners also exist, owning both sa1, sa2 (c > 1: CH's (END) cross pair {U, V}) | 792 |
+| the split child is the only partner | 360 |
+| the shallowest-R pair (CC's choice) uses the split child | 360 |
+| R = T works (T and N_a are Lemma 10.1 neighbours) | 1152 (trivial) |
+
+At y2 the partners lie in N_b (all 1152), and in 208 cases also in N_a, at depths 1..7. y2 is not a (UA)
+configuration.
+
+**Answers to the orchestrator.**
+1. *Is CC's across-piece always the split child?*
+   - Not CC's chosen one: that is the split child in only 360/1152.
+   - But a split-child partner always exists, with R strictly below S. So (UA) holds at every triple-point
+     y1 exit to c = 300.
+   - In 792 configurations CH's c > 1 cross pair {U, V} (V owning both of N_a's squares) is a second,
+     different chain.
+   - In JC such "owns both" partners never occur (every JC witness is a split child, sec. 2.1). That is
+     consistent with sec. 2.6: in C0's world a piece of A owning both of A's squares at x is not in the chain
+     through y.
+2. **(UA), common statement** [cert for JC to 300 and for CC triple-point y1 exits to 300; open as a theorem]:
+
+   > Let x be a triple point of a top-level configuration: U owns one square s0 at x, V owns two squares at x, and
+   > the third piece owns the fourth. Let z be the exit between V's two squares, and P the split child of V's
+   > tower at x owning the square edge-adjacent to s0. Then some piece R on U's tower owning s0 is left-lattice
+   > adjacent to P (one Lemma 0 step).
+
+   - JC: U = B (or C), V = A, top level = T0's level-1 subtiles.
+   - CC triple points: U = T, V = N_a, top level = T and its Lemma 10.1 neighbours.
+3. *CH coverage.* (UA) covers exactly CH.md 2.3's case "T owns 1 square s0, N_a owns 2, N_b owns 1", at exit y1:
+   - When (T, N_a) has c > 1, CH already has the (END) pair. (UA) gives a second, unit chain.
+   - In the 360 configurations where the split child is the only partner, (UA)'s pair is a unit pair. This is the
+     count of CH's "(T, N_a) with c = 1" exits, which CH covers by (U'), one of its two open inputs. I matched
+     counts, not the sets. If the sets agree, proving (UA) discharges (U') at that exit.
+   - (UA) says nothing about y2, the case "T owns 2", or two-tile points (CH 2.1, 2.2).
+4. *The 120 JC pairs whose only witness is Q = B/C.* (UA) as stated covers them, because U's tower includes U
+   itself.
+   - In CC the analogous clause R = T is trivial and useless for SG (T and N_a are world neighbours), and
+     (UA) holds there with R strictly below S anyway.
+   - In JC, R = U = B is not trivial: A and B are not world neighbours (sec. 2.6).
+   - If a single statement must also serve SG, it needs "R strictly below the top piece" for CC, and must
+     allow R = U for JC. So it needs a top-tile clause, R = U allowed, which carries content only in the
+     C0-subtile setting.

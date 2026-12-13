@@ -1,0 +1,44 @@
+cc_split.py: K = 300, generic circles, CC triple-point corners
+  ("y1 (JC-type, between N_a's two squares)", 'P of a shallowest-R pair is a split child', False) 792
+  ("y1 (JC-type, between N_a's two squares)", 'P of a shallowest-R pair is a split child', True) 360
+  ("y1 (JC-type, between N_a's two squares)", 'R = T works (T and the tile across lattice-related)', True) 1152
+  ("y1 (JC-type, between N_a's two squares)", 'across-piece tiles', ('N_a',)) 1152
+  ("y1 (JC-type, between N_a's two squares)", 'both split children are partners', False) 1152
+  ("y1 (JC-type, between N_a's two squares)", 'kinds of P present', ('owns both (at/above split level)', 'split child')) 792
+  ("y1 (JC-type, between N_a's two squares)", 'kinds of P present', ('split child',)) 360
+  ("y1 (JC-type, between N_a's two squares)", 'kinds', ('owns both (at/above split level)', 'split child'), 'split partner circle unit', True, 'owns-both partners unit', (False,)) 792
+  ("y1 (JC-type, between N_a's two squares)", 'kinds', ('split child',), 'split partner circle unit', True, 'owns-both partners unit', ()) 360
+  ("y1 (JC-type, between N_a's two squares)", 'some P is a split child of N_a', True, "every P on N_a's side is a split child", False) 792
+  ("y1 (JC-type, between N_a's two squares)", 'some P is a split child of N_a', True, "every P on N_a's side is a split child", True) 360
+  ("y1 (JC-type, between N_a's two squares)", 'split partner owns the square edge-adjacent to s0', True, 1) 1152
+  ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (1,)) 160
+  ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (2,)) 288
+  ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (3,)) 296
+  ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (4,)) 200
+  ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (5,)) 112
+  ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (6,)) 64
+  ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (7,)) 24
+  ("y1 (JC-type, between N_a's two squares)", 'split-child pairs: depth of R below S', (8,)) 8
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (1, 2)) 232
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (1, 2, 3)) 400
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (1, 2, 4)) 8
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (1, 3)) 64
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (1, 3, 4)) 8
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (1, 4)) 16
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (1,)) 120
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (2, 3)) 80
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (2, 3, 4)) 32
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (2, 4)) 8
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (2,)) 72
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (3, 4)) 8
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (3, 4, 5)) 8
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (3,)) 40
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (4, 5)) 8
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (4,)) 24
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (5,)) 8
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (6,)) 8
+  ('y2 (between N_a and N_b)', 'P depth below its tile (N_a/N_b)', (7,)) 8
+  ('y2 (between N_a and N_b)', 'R = T works (T and the tile across lattice-related)', True) 1152
+  ('y2 (between N_a and N_b)', 'across-piece tiles', ('N_a', 'N_b')) 792
+  ('y2 (between N_a and N_b)', 'across-piece tiles', ('N_b',)) 360
+RESULT: PASS
