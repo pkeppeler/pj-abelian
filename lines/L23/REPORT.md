@@ -62,7 +62,7 @@ Labels: **[proved]** proof written here; **[cert]** exact computation, with scri
 | 5a | Claim 7.5 (c.outtouch) | correct (adjacency = shared boundary portion) | [cert] 1500 |
 | 5b | Claim 7.6 (c.doubledecomp), Q_4^- = S_4^+ | Q_4^- = S_4^+ [proved]; triple claim **ill-posed** when C_4 is C_1's youngest parent (Q_4^+-, S_4^+- then overlap); every use in the proof holds | [proved] sec. 5.2; [cert] 1500 |
 | 5c | Claim 7.7 (c.applytop) | correct on real tiles | [cert] 1500 (tilde tiling on L = i Lambda) |
-| 5d | Claim 7.9 (c.isolatetwin), L^+ is a path | claimed only outside Ford/Diamond (excluded by the text). Statement (vertex and edge form) true to 1500. Proof: edge form correct with a fixable gap; vertex form proof incomplete | [cert] 1500; [proved] fix sec. 5.4 |
+| 5d | Claim 7.9 (c.isolatetwin), L^+ is a path | claimed only outside Ford/Diamond (excluded by the text). Both forms true; proof correct with a fixable gap (fix covers both forms) | [cert] 1500; [proved] fix sec. 5.4 |
 | 6 | **Thm 7.4** (T_C + Lambda_C a tiling by discs, 6 neighbours) | **correct** (proof typo v_0i for v_i0) | [cert] `annals_tiles73.py 1500` (T74), and gtiles / ref8 |
 | 7 | **Lemma 6.1** (topological lemma) | **correct with a fixable gap** (footprint as induced subgraph; use the square-edge graph) | [proved] fix, sec. 6; [cert] no chord edges or phantom squares on any tile to 1500 |
 | 8 | **Lemma 5.1** (lattice rules), Lemma 5.2 | **correct, given the corrected base a-vectors** (the printed ones break (d)) | [proved] base fix, sec. 2; [cert] `annals_tiles73.py 1500` (L51) |
@@ -364,29 +364,34 @@ c_4 > 0]:
 
 The 268 circles with c_4 = 0 (C_1 Ford, Q_4 degenerate) have no overlap and the claim is empty there.
 
-**Proof: thin; correct with a fixable gap for the edge form; gap not closed for the vertex form.** The written
-argument:
+**Proof: thin; correct with a fixable gap, which I fix here for both forms.** The written argument:
 - (i) T_1^+ \ Q_4^- and T_1^- \ S_4^+ are tiles touching T_4 := Q_4^- = S_4^+, by T1 for (C_1, C_4, C_2, C_3).
   Correct, also when Q_4^+- overlap.
-- (ii) Their intersection contains edges, so the union S has a connected dual. Correct.
+- (ii) Their intersection contains edges, so the union S has a connected dual. Correct, from Claim 7.6 / Lemma 7.3
+  ([cert] C96).
 - (iii) "S is centrally symmetric about cent(S_4^+), so the squares of S surround T_4". This needs two steps.
   - (a) A centrally symmetric, connected set of squares not containing the centre p contains a closed dual curve
-    with odd (so nonzero) winding number about p: a dual path from a square to its image, followed by its rotation.
-    T_4 is connected, contains p and is disjoint from S, so it lies inside that curve. [proved; standard, not stated
-    in Annals.]
-  - (b) No square outside S u T_4 lies inside the curve and touches T_4. This is not argued.
-- Fix for (b), edge form [proved, sketch]. Suppose a square s, edge-adjacent to T_4 and not in T_1^+ u T_1^-, lies
-  inside the curve. Then s lies in I(T_0), because the curve lies in S, inside T_0, which is a disc.
-  - So s belongs to some T_j^+- (j = 2, 3).
-  - That subtile is edge-connected and cannot cross S u T_4 (no overlaps other than T_1^+ n T_1^- = Q_4), so it lies
-    entirely inside the curve, away from dT_0.
-  - Then T_0 \ T_j^+- is an annulus, contradicting T1 (as in referee 8's G3).
-- Vertex form: a square s meeting T_4 at a single corner v, with the two squares at v other than s and T_4's square
-  in S, need not lie inside the curve. The written proof does not exclude it. [cert] It never happens in scope to
-  1500. L21 reports that it does happen for overlapping Ford tiles, which Annals excludes.
+    gamma (through square centres and midpoints of S-S edges) with odd, hence nonzero, winding number about p: a
+    dual path from a square to its image, followed by its rotation. T_4 is connected, contains p and is disjoint from
+    gamma, so every point of I(T_4) has nonzero winding. [proved; standard, not stated in Annals.]
+  - (b) No square outside S u T_4 touches T_4. This is not argued in Annals.
+- Fix for (b), both forms [proved].
+  - Let s be a square not in T_1^+ u T_1^- sharing an edge, or only a vertex v, with a square t of T_4.
+  - The segment from the centre of t to the centre of s runs through the interiors of t and s and (in the vertex
+    case) through v. gamma meets none of these: it runs only through interiors of S-squares and midpoints of S-S
+    edges, never through a lattice vertex. So s has the same nonzero winding as t.
+  - gamma lies in the interior of the disc I(T_0), so winding is 0 outside I(T_0) and on dI(T_0). Hence s is in
+    T_0, and so s lies in some T_j^+- (j = 2, 3).
+  - An edge-connected set of non-S squares cannot cross gamma: a square containing a point of gamma is an S-square.
+    So all of T_j^+- has nonzero winding, and all its vertices lie in the open disc, i.e. in int T_0.
+  - Then T_j^+- misses dT_0 and T_0 \ T_j^+- is an annulus, contradicting T1 (as in referee 8's G3).
+  - This proves the vertex form, and with it the edge form, in the general case.
+- The argument needs (ii). (ii) fails for Ford tiles, where T_1^+ \ Q and T_1^- \ Q meet only at corners, which
+  explains L21's Ford counterexample to the vertex form.
+- [cert] Both forms hold in scope to 1500.
 
-**Verdict:** edge form correct with a fixable gap (fix above); vertex form true in scope to 1500 [cert], proof
-incomplete; Ford/Diamond excluded by the text.
+**Verdict:** correct with a fixable gap, for both the vertex and the edge form (fix above, [proved] given T1 and
+step (ii)). Ford/Diamond are excluded by the text, and there step (ii) fails.
 
 ### 5.5 Smaller slips (referee 9, checked against the LaTeX)
 - The note after Def. 7.1 writes foot(T_3^+-) = cent(T_0) +- (1/2)(v_12 - i v_12). For i = 3 the rotation is
@@ -482,6 +487,8 @@ replaced by the direct certificate of sec. 3, which does not use them.
 | `annals_96_1500.log` | log | |
 | `annals_tiles73.py K [--fig tile4.tikz] [--shard i n]` | Lemma 5.1, T1-T6, Claims 7.5-7.7, 7.9, L^+ path, Thm 7.4, Lemma 6.1 side conditions, figure signature | 1500: 4 shards x 11 min |
 | `annals_tiles73_1500.log` | log | |
+| `annals_t1x.py K`, `annals_t1x_1500.log` | T0 \\ (T_1^+- \\ Q) is a disc (overlapping-index T1, used by L21 R2_upper) | 1500: 1 min |
+| `USES.md` | M5: every use of Annals secs. 5-10 in L20, L21, L24, with status | |
 | `annals_fig.py K tile4.tikz` | 18-tile layout vs Annals Fig. f.righttile | |
 | `annals_fig_1500.log` | log | |
 
