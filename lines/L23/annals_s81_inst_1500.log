@@ -1,4 +1,8 @@
    T_i^- on string 9742
+   WEDGE rank 1: |det|=1, A-M edge True, B-M edge True, edge dirs inside 1 4022
+   WEDGE rank 2: |det|=1, A-M edge False, B-M edge True, edge dirs inside 2 1914
+   WEDGE rank 2: |det|=1, A-M edge True, B-M edge False, edge dirs inside 2 1914
+   WEDGE rank 3: |det|=1, A-M edge False, B-M edge False, edge dirs inside 3 1892
    concatenation holds 9742
    edge from T_i^- crosses the open segment 9742
    instances 9742
