@@ -4,6 +4,38 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:53Z (L19 milestone, reported, not yet committed; L15 M2 f4cbf7b and L13 fixes 71323a6, merged)
+
+**L19: Kaiser's question looks answerable, conditionally.** Reported by L19, not yet written up or refereed.
+- Kaiser's discrete lemmas (secs. 3-4; burning plus integrality; L19 line-checked them) turn o(m^2) continuum information into exact cell information. Kaiser's sec. 5 continuum obstruction is not needed.
+  - Cor. 3.6: the corrected potential h = u - q is constant on Q_r with r = r_m := min{i : h(i,0) > h(i,i)}, so L_m >= 2 r_m - 2.
+  - Prop. 4.3: if r_m < m, then A_j - A_0 >= floor((j - r_m)^2/4) for all r_m <= j <= m - 1.
+- **Lower bound.** If u_1 = u*_1, the limit H vanishes on [-kappa, kappa]^2, kappa = 1 - 1/tau. Prop. 4.3 then forces liminf r_m/m >= kappa.
+- **Upper bound.** An all-2 square larger by eps m would make the limit harmonic past the pillar edge. But Lap H = 1 on the neighbouring trace-3 piece, a contradiction.
+- **Result:** lim L_m/(2m) = 1 - 1/tau = 0.4168436, conditional on u_1 = u*_1. That needs PROOF.md's trust base including (a2) for all circles, the same input as our lower half.
+- [num] kaiser_check.py on 88 verified even sides 2m in 2..4800: every statement of Kaiser 3.1-3.6 and 4.1-4.3 holds.
+  - L_m = 2 r_m - 2 exactly for every 2m >= 8.
+  - L = 2002 at 2m = 4800, against (2m+1) kappa = 2001.27.
+  - The axis trace matches (t - kappa)_+^2/2 to 3e-4 m^2. Kaiser's constant 1/4 is half the true 1/2.
+- Orchestrator note sent to L19: the pillar Hessian I may inherit the band's LPS-free (a2) through the integral shift diag(1,-1). Not yet checked.
+
+**L15 M2: the integer data of the exact grid.**
+- [measured, negative] No rounding of the scaled continuum reproduces it: at best 4.1% of sub-pieces (R0) or 20.6% (R1, with fitted offsets), over 2458 cases at 12 widths.
+- Exact local laws:
+  - beta mod M_A is fixed by the Hessian [cert];
+  - contacts lie in (1/2 Z)^2, 9862/9884 [cert per contact];
+  - a gap law per Hessian pair [measured];
+  - a wall law, 529/529 [measured].
+  - Together: given the Hessians and the band, **all integer data are fixed by the half-integer contact points z_ij.**
+- [measured] W-dependence: U = L^2 u + L phi_W. 84% of the W-to-W fluctuation is the continuum's vertical rescaling mode (cosine 0.989), and its amplitude correlates with the cap offset (r = 0.89-0.94).
+  - Model R3 gets 46.7% of sub-pieces and 77.7% of cells. It is a model, not an exact rule.
+- [cert, 7 widths] Same-Hessian defect strips: the least fill of min(F_i, F_j) reproduces all 1,935,721 strip cells. Between different Hessians, min is right on only 24% of the strip; that rule is open.
+
+**L13: referee 4's fixes applied (71323a6).**
+- B1: T1 now proves the corner angle is pi/2 by the flip argument. One flip would need phi or psi in {0, pi}; two flips give 3pi/2 + theta_u.
+- C1-C7 and the addendum items are applied. Read by the orchestrator; the flip arithmetic checks out.
+- **Theorem F is now in final form, refereed, with B1 closed.**
+
 ## 2026-12-13 14:51Z (L13 route A c9503e0, merged): repair of Annals interior rigidity not closed
 
 - [proved, all q]

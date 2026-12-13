@@ -27,13 +27,13 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | librarian, full network: SWEEP.md 8362265 merged; requests routed via orchestrator (its brief forbids direct contact; push only to its own branch) |
 | L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | route A not closed (c9503e0 merged; rerun identical): P1 least-solution form + P2 arm reduction proved; staircase Lemma I fails e<d,n>=2; continuing (copy order, web order, finite interface types) |
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | continuum-seeded exact generator (running) |
-| L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | M1 merged (7412c84): exact segmentation, L_C lattice + one pattern per Hessian certified, LPS Ford/diamond match 725/725, defect strips = local fill of min; running |
+| L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | M2 merged (f4cbf7b): integer data fixed by half-integer contact points; no rounding rule; W-dependence ~ one rescaling mode tied to cap; large widths running |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d merged): c(W) certified to ~1460; exact rule c = f(axis Y0 moment) (orch-checked 141/141); predictions pre-registered (3762434); O(1) bound reduced to pointwise rate (N1) |
 | L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | DONE (42a7603 merged): Kaiser L_m measured = (2m+1)(1-1/tau) +-1.2; rho=1 needs only a Lemma G variant + cell-level rigidity (9.3a); general rho not a theorem |
 | L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | DONE (4cf8ea6, eca7420 merged): hierarchical per-interstice generation works; child integer data not fixed by parent at cusps (+-1-2); bend exponent 1.30564 |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | running: audit of L13 C1a_followup (counterexample vs Annals text, reduction lemma, certificate code, repair attempt) |
-| L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | Kaiser lim L_m/2m: rho=1 Lemma G variant + cell-level rigidity via Kaiser secs. 3-6 |
+| L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | milestone: Kaiser secs. 3-4 + u_1=u*_1 => lim L_m/2m = 1-1/tau (conditional, both directions); L_m = 2r_m-2 exactly [num]; writing up |
 
 ---
 
