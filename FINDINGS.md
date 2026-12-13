@@ -4,6 +4,32 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:17Z (L23 f16e823): Annals Lemma 7.3 and Thm 7.4 line-checked to c <= 1500
+
+- **Statements [cert], all 4024 circles 1 < c <= 1500** (`annals_tiles73.py`, 4 shards of about 11 min each), all
+  PASS:
+  - Lemma 5.1(a,d,e); T1-T6;
+  - Thm 7.4 (tiling, exactly 6 neighbours, each meeting T0 in a path of >= 2 vertices);
+  - Claims 7.5 (c.outtouch), 7.7 (c.applytop on L = iΛ: a tiling with path intersections, no 4-tile vertices,
+    average degree 6) and 7.9 (c.isolatetwin, vertex and edge forms; L+ a path);
+  - Lemma 6.1 side conditions (no chord edges or phantom squares);
+  - the 18-tile layout equals the paper's figure in 3076/3076 in-scope circles.
+- **Proofs:**
+  - Lemma 7.3 and Thm 7.4 are correct with fixable gaps: T1 at i = 1 needs the symmetric tilde collection; T2 is a
+    sketch; Thm 7.4 writes v_0i for v_i0, a real slip because iΛ != Λ in general.
+  - **c.isolatetwin:** Annals states it only outside Ford/Diamond (excluded in the text), so L21's Ford
+    counterexample is out of scope (agrees with R9). The written proof skips a step. L23 proves the EDGE form, the
+    part (a2) uses, from T1 by an annulus argument [proved, sketch]. The vertex form is [cert] only.
+  - **c.doubledecomp:** Q4- = S4+ [proved]. The triple part is ill-posed when C4 is C1's youngest parent: Q4+ and
+    Q4- then overlap in 816 triples, smallest c = 96. It holds for triples with no overlapping pair, which covers
+    every use in Lemma 7.3. Open: whether our own proof (L21 P1-P3) uses the triple part.
+  - Referee 9's three slips confirmed against the LaTeX; all typos with correct conclusions.
+- **Effect on the trust base:** of the eight cited inputs to (a2) (R11 sec. 3), items 1-3 and 7 now have true
+  statements (cert 1500) and proofs that are correct or repaired. Item 4 (the sec. 9 restriction) is certified only
+  (Lemma 9.6 adjacency, 1500). Items 5-6 are the Lemma 10.3 repair (L24/L21; F and (S2) open). Item 8 follows from
+  item 7.
+- **Rerun from a clean copy:** shard 2 of 4 at 1500: running; result to follow.
+
 ## 2026-12-13 17:15Z (L15 1cb23e5, imported as files): literature follow-up tests on the exact patches
 
 - **Rank-one interfaces (DSC):** 540 of 3971 adjacent different-Hessian pairs have rank-one jumps. For those, the
