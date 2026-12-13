@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 808 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3513 generated test instances (shards, separate CI job `instances`). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 822 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3513 generated test instances (shards, separate CI job `instances`). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -274,6 +274,19 @@ Not done: the relation-level statements (assembling the tests into `YStrict` com
 certificates need one more lemma; 11 S1-S4 certificates of type `W` / `E_i` / near-centre and Lemma Y's region-type
 containment rest on "valid fan ⇒ winding 1", a paper lemma); the covering `RealParam ⇒` one of the 9 pieces.
 `YStrictTheorem` stays a statement.
+
+### `yStrictTheorem` (`YAssemble.lean`): proved; scope
+
+**`yStrictTheorem : YStrictTheorem` states:** for every `r > 0` and `0 < q < 1` with `RealParam r q` (L10 Thm 4:
+`Qf tau r (q/(1-q)) = rho0 tau^(2j)` for some integer `j`), there are fan choices for the three containers (the octagons
+`contY`, `contL`, `contR` of `YSide.lean` at `(tau, r, dX = 1-q, dY = q)`, with one coincident vertex dropped on the
+curves `j = -3, -2, -1`) such that `YStrict` holds: the three fans are valid (`ValidFan3`: every fan-triangle and the
+exterior orientation strictly positive, plus the three-arc test), and S1-S4 hold, stated as `¬ InU` / `StrictIn` for the
+union `InU` of the fan triangles (convex hulls). It takes no hypotheses beyond `RealParam`; its content rests on the
+definitions of the objects (`zY`, `hexY` = L10 Thm 5's hexagon, the containers, the child rule `sX`, `sY`, `Qf`,
+`rho0`), whose faithfulness to L10 is covered by `zY_eq`, `contY_A/B/Ap`, `child_endpoints`, `hexY_child_contacts`,
+`unit_rho`; it does not include the identification of `InU` with the polygon's interior ("valid fan ⇒ winding 1", the
+note below) nor the paper step from S1-S4 to contact injectivity (II). Axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ### Note: the winding lemma (requested by the orchestrator; NOT formalised)
 
