@@ -659,7 +659,8 @@ Proof. Work in the sec. 4 normalisation (`diamondsg.py`).
   - 120 of the keys occur only at k <= 7 (small-k special positions, each checked directly);
   - every other key has its interpolation grid.
 - *What is not proved.* That no new key appears for k > KMAX. The last new key appears at k = 11, and none appear
-  through k = 80. This is the only [cert] step; `diamondsg_300.log` extends it.
+  through k = 300 (`diamondsg_300.log`: 361,192 checks, all dev 0, the same 280 keys). This is the only [cert]
+  step.
 ∎
 
 The Diamond unit corners (±k, k ± 1) are among these checks: they are 1-D keys owned by a unit piece.

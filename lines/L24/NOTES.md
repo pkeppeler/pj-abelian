@@ -156,3 +156,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
   [proved]). LAP secs 2-6 unchanged.
 - junit_tc_600.log committed: (JC) at all 3,360 junction and 108 centre (x, y).
 - thickweb_1500 and thick_1500 were OOM-killed again; both queued to rerun alone (runall4.sh, runall5.sh).
+- diamondsg_300.log: 361,192 checks, dev 0, same 280 keys, last new key k = 11.
