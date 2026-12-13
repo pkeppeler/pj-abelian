@@ -1,0 +1,9 @@
+   dev == dev_unit for every unit piece of A at x: False 3400
+   dev == dev_unit for every unit piece of A at x: True 8512
+differs: ((28, (49, 20)), (0, 0), (-1, 0), (9, (17, 6)), 1, [Fraction(0, 1)])
+differs: ((28, (49, 20)), (0, 0), (-1, 0), (4, (7, 4)), 1, [Fraction(0, 1)])
+differs: ((28, (49, 20)), (0, -1), (1, -1), (4, (7, 4)), 1, [Fraction(0, 1)])
+differs: ((28, (49, 20)), (0, 3), (-1, 3), (4, (7, 4)), 1, [Fraction(0, 1)])
+differs: ((28, (49, 20)), (0, 2), (1, 2), (9, (17, 6)), 1, [Fraction(0, 1)])
+unit-data classes: 4  ambiguous (both dev values): 4
+K = 100 DMAX = 3 time 2.2s

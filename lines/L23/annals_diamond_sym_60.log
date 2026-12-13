@@ -1,0 +1,5 @@
+signatures: 64  unreached neighbours: 0  largest k at which a new signature appears: 5
+Lemma 4.6 boundary clause, per signature: all 64 verified identically
+Lemma 4.5 consistency on T_k n (T_k - v), k <= 60: PASS ; overlap signatures: 26 ; largest k with a new one: 4
+Lemma 4.5 consistency per signature: all verified identically
+RESULT PASS

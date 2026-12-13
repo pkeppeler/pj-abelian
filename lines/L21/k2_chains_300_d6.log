@@ -1,0 +1,22 @@
+k2_chains.py: K = 300, depth <= 6, generic circles
+  2+2 points: a chain owns a diagonal pair of squares at x: True: 2416
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 2, circle of S: 1016
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 2, circle of a smaller circle: 48
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 3, circle of S: 264
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 3, circle of a smaller circle: 192
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 4, circle of S: 24
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 4, circle of a smaller circle: 40
+  S-adjacent T_i^s|T_j^-s [split 2+2]: chain found, min depth 5, circle of S: 8
+  S-adjacent T_i^s|T_j^-s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 768
+  S-adjacent T_i^s|T_j^-s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 2, circle of S: 232
+  S-adjacent T_i^s|T_j^-s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 2, circle of a smaller circle: 88
+  S-adjacent T_i^s|T_j^-s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 3, circle of S: 24
+  T1+|T1- [split 2+2]: chain found, min depth 3, circle of a smaller circle: 176
+  T1+|T1- [split 2+2]: chain found, min depth 4, circle of a smaller circle: 72
+  T1+|T1- [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 104
+  T1+|T1- [split 3+2: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 304
+  T1+|T1- [split 3+3: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 168
+  same sign T_i^s|T_j^s [split 2+2]: chain found, min depth 3, circle of a smaller circle: 536
+  same sign T_i^s|T_j^s [split 2+2]: chain found, min depth 4, circle of a smaller circle: 40
+  same sign T_i^s|T_j^s [split 3+1: one subtile covers Nbar(x)]: chain found, min depth 1, circle of S: 496
+RESULT: PASS

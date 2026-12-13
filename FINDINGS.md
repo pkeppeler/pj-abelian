@@ -4,6 +4,237 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:44Z (L21 3a208d7): depth needed for the diagonal chain tracks junction depth
+
+- **Measured [cert c <= 300]** (lines/L21/K2.md sec. 7, k2_chains.py 300 8): at each double junction, compare the
+  junction depth d_J with the least depth d_C of a chain owning a diagonal pair of squares at x.
+  - d_C <= d_J + 1 at every double junction where the descent concludes.
+  - Deep junctions (d_J = 5 to 7) are covered by shallow chains (depth 2 to 3).
+  - The 8 points needing depth 5 (C0 = (268, 7+236i)) are junctions at depth 4. So the growth seen earlier is
+    explained by junction depth, not by something new.
+- **Caveat:** 8 of the 1,064 double junctions hit the descent's depth cap of 8, so their d_J is not measured.
+  "At every double junction" in K2.md holds for the other 1,056. DG itself still holds at all 2,416 2+2 points
+  (the chain finder is separate from the descent).
+- **New conjecture, DG-int depth form** [cert c <= 300]: a chain of depth <= d_J + 1 owns a diagonal pair. This
+  gives a bounded search for a proof by descent.
+- **Rerun from a clean copy:** k2_chains 300 8: identical.
+
+## 2026-12-13 17:44Z (L24 22f76d8, 2863535): finite-automaton route for SE killed; exact inheritance found
+
+- **Killed: SE as a finite automaton** (lines/L24/LAP.md sec. 8.3, time box used).
+  - The natural recursion state is local labels plus the ghost matrix at x's four neighbours. That state does not
+    determine the next level: 97 of 6,423 transition keys have two outcomes (setrans.py 150).
+  - Every conflict sits where a square enters a T_1^± overlap. There the next ghosts depend on where x lies along
+    the overlap, which is positional and unbounded data.
+  - Matrix entries reach 2, so the state is not confined to {-1, 0, 1}. New keys keep appearing (3,014 to c = 100,
+    then 3,409 in 101-150).
+  - This is L22's obstruction (unbounded position along parabolic runs) in another guise.
+- **Kept: one-level inheritance is exact** [cert c <= 150, sestep.py 150]. If the subtile A' of A owns all of A's
+  squares at x, then dev(A) = dev(A') in 15,408 of 15,408 cases.
+  - So the deviation can change only at a "cross": a level where x also lies on a seam of A's own decomposition.
+  - At a cross, dev(A) = dev(A_j) + (0 or 1), with dev(A_j) in {-1, 0}.
+  - Descending all the way to unit pieces loses the +1 (3,400 of 11,912 seam ends differ, seunit.py 100). The +1 is
+    created at a cross, not at the bottom.
+- **Uninformative:** fine types (label paths plus ownership, 2 levels) determine dev with 0 conflicts in 9,845 types
+  to c = 150. But the count does not stabilise, and it is bounded only by the depth-3 truncation.
+- **Consequence for the plan:** SE splits into (i) inheritance at non-cross levels, the seam-end analogue of SG, and
+  (ii) a statement at crosses only. Both are still open. Inheritance is a natural target for L26's comparison
+  route.
+- **Rerun from a clean copy:** sestep 150, setrans 150, seunit 100, setype 150: all identical apart from timing.
+  (Cosmetic: sestep's log lists the same dev value twice at crosses, as int and as Fraction.)
+- Still running on L24: H(c) certificates to 1500, thick/thickweb 1500, tower depth.
+
+## 2026-12-13 17:41Z (L21 db46a02): K2 reduced to one diagonal lemma
+
+- **K2 (interior chain existence), reduced but not proved** (lines/L21/K2.md):
+  - **K2-T [proved]:** if one subtile owns >= 3 squares at x, it alone covers N̄(x). This covers 2,184 of the 4,600
+    non-centre k = 2 points with c <= 300.
+  - **K2-DG [proved]:** at a 2+2 point, K2 follows from (DG), which says some chain owns two diagonally opposite
+    squares at x. [cert] DG at all 2,416 2+2 points to c <= 300 with pieces of depth <= 6. Depth 4 fails at
+    8 points (C0 = (268, 7+236i)).
+  - **K2-Desc [proved]:** descending on a side's unique two-square child ends either at a left-lattice pair (DG by
+    Lemma 0; 1,352 points, <= 5 steps) or at a "double junction", where both sides split and seams of both
+    decompositions end on the common seam (1,064 points; 318 of them already settled by an L1 pair).
+  - **Open:** DG at double junctions. This has the same shape as the web diagonal lemma (S2), moved inside a tile.
+- **Plan:** one common diagonal lemma (DL) for the web and interior cases, with its text agreed between L21 and L25.
+  L25 proves it through the boundary strings: Lemma 9.7 (now proved), Lemma 9.8, and S81. L21 attacks it by descent
+  and topology. Open question: why the depth needed grows (6 at c = 268).
+- So the combinatorial half of the repair (K2 + (M)) now reduces to DL, and the analytic half to SE inside H(c).
+- **Rerun from a clean copy:** k2_chains 300 6, k2_descent 300: identical (k2_descent differs only in the header line, because the rerun passed depth 6 where the log used 1; the script uses depth only for its piece cache).
+
+## 2026-12-13 17:39Z (L23 28b46e0, 3f30683, 7291040): diamond base proved; Lemma 8.1 needs a missing hypothesis
+
+- **Diamond base [proved symbolically, up to one stability fact]:**
+  - Lemma 4.6's boundary clause (Lap = 1 on T_k \ T_k'): every boundary vertex gets a signature, and on each
+    signature Lap - 1 is a polynomial in the parameters. All 64 signatures give 0 identically. Mutation test:
+    changing one generator constant by 1 makes 18 fail.
+  - Lemma 4.5 consistency: same method, on 26 overlap signatures.
+  - Gap [cert only]: no new signatures appear for larger k. They stabilise at k = 5 and are checked to k = 60.
+- **Diamond sec. 4 odometer = Def. 9.3 tile odometer [proved symbolically in k]**, using Prop. 5.5's vectors.
+  Together with the Ford proof this closes referee 12's F4 (FD identification), up to the signature-stability fact.
+- **Lemma 8.1's concatenation step, stated precisely as S81. NEW FINDING: Annals omits a necessary hypothesis.**
+  If the endpoints A, B are adjacent in the touching graph, concatenation fails.
+  - Our uses satisfy non-adjacency (R_i^+ - R_i^- = v_0i is never a C_i neighbour vector): [cert] for 9,742
+    (circle, parent) pairs to 1500.
+  - S81 itself is not proved. Suggested route: the left-fringe face sequence plus Pick.
+- **Ford FD base vs LAP sec. 6: no gap.** L13's Lemmas W and L give Lap = 1 on the arms, 0 at the corners and -2 at
+  the q = 2 centre, for all q. L23 checked the k counts (arms 2, corners 3, q = 2 centre 4), so L13's values equal
+  3 - k - 1[cent] at every Ford point with k >= 2.
+- **Diamond k-rule** (Lemma 4.6's formula = 3 - k - 1[cent]): nobody had written this equality. [cert] k <= 100; only
+  k = 2 and k = 4 points occur.
+- **Residue, all with L23 now, none blocking:** signature stability; diamond k-rule symbolic; a proof of S81;
+  equivariance of Def. 9.3 under the sec. 5 rotation.
+- **Rerun from a clean copy:** diamondid, diamond_sym 60, krule 100, s81 1500: all four identical.
+
+## 2026-12-13 17:35Z (L21 3e3b75d, e2d6f66; L23 c454c80; L24 status): Ford base proved; SE has two certificates and no proof
+
+- **L23 M6b: Ford identification [proved symbolically]** (`annals_fordid_sym.py`, rerun identical). g_pq on [0,q]^2 is
+  a Def. 9.3 tile odometer with the E_i as subodometers, for all p/q. This closes referee 12's F4 for Ford circles.
+  - Diamond: the piece structure is [proved]; the slope offsets and Lemma 4.6's boundary clause are [cert] k <= 26.
+    Symbolic versions are next.
+  - NEW ERRATUM: Prop. 5.4 prints a(C3, C0) = -p i; it must be -p.
+  - Why pattern matching identifies odometers: two integer odometers with the same A_C, lattice and Laplacian
+    differ by a periodic harmonic function plus an affine term, hence by an affine term (Liouville).
+  - The c_i = 1 base case of (M) (R12 F2) is not covered by annals_moreover (4,660 points skipped); only the WEB
+    certificate covers it.
+- **L21 e2d6f66: independent SE-i/SE-ii check** (`se_check.py 300 3`, no L24 code): PASS. A second implementation
+  now agrees with L24's seamend. Refinement: the exact rule also needs a flag for whether B and C overlap at x
+  (an edge square in both). With that flag, dev is not determined by cases (a)/(b), since 0 and 1 both occur.
+  SE-i (dev ∈ {0, 1}) and SE-ii (dev = 0 for A outside P) hold everywhere.
+- **L21 3e3b75d:** Lemma 4T rests on L23's edge-graph footprint fix of Lemma 6.1, as noted. L21 recommends closing
+  its SE work; it is reassigned to K2 chain existence.
+- **L24 status:**
+  - Both routes on SE (tile decomposition, descent) stall at the same configuration: a seam end where A is a cousin
+    of B and C and no chain passes through x.
+  - H(c) proved parts: F for L pairs; F's covered-edge sides for R/S pairs given SG + SE-ii (except at centres).
+  - H(c) certified only: SE-i, SE-ii, SG, and F at uncovered edges.
+  - Next: certificates to 1500, and a time-boxed finite-type exploration. Is dev a function of a bounded-depth local
+    type, do the types stop growing, and does the recursion act on them as a finite automaton? If so, SE would be a
+    finite check.
+- **Rerun from a clean copy:** L21 se_check 300 3: identical.
+
+## 2026-12-13 17:34Z (L21 bdbf8af..5773810, L23 1101fa0..05a6de8, CI 61bfd00): (*) proved; descent stalls; existence nearly proved
+
+- **L21, count (*) [proved, given cited Lemma 6.1 and c.applytop incl. its P.ints verification].**
+  - Lemma 4T: no vertex has its four squares in four distinct tilde tiles. If it did, the diagonal pair would meet
+    only at x, contradicting P.ints (pairs in Ẽ meet in >= 2 vertices).
+  - Hence no W point has k >= 4, and k(cent) = 2 when c4 = 0.
+  - This closes R12's side input "no generic k >= 4 point" and replaces a cert by a deduction.
+- **L21 descent (route 1): STALLED, a negative result.** At the 1152 junctions with c <= 300:
+  - 272 have a gap pair (S, S1) that is not an L/R/S pair at all (cousins, where F is false);
+  - 952 have no chain of one smaller circle through x at depth 2.
+  So the descent does not land on a smaller statement of the same shape. It needs SE-type input at x itself and
+  gives no independent proof of SE-i. Both of L21's alternative routes have now stalled at the seam-end values;
+  only L24's and L26's routes remain on the core of H(c).
+- **L23 M6, sec. 4 and existence:**
+  - Sec. 4 run literally: Lemmas 4.1/4.2 for q <= 38 and 4.5/4.6 for k <= 26.
+  - The sec. 4 patterns equal the sec. 9-10 construction for all 449 Ford and 26 diamond circles in range.
+    Referee 12's F4 (FD identification) is [cert] there and [proved] for Ford via Lemma 4.1 / 4.2's first clause.
+  - The diamond base (the 4.6 boundary clause, the 4.5 consistency, diamond sec. 4 = Def. 9.3) is [cert] only.
+    L23 now does it symbolically.
+  - Lemma 9.6's hand check and Lemma 9.7, all i, are [proved symbolically] over Q(i), using only Lemma 5.1(a-c).
+    Lemma 9.7's i = 2 case is not the literal 2<->3 image of the others. "String tiles are proper ancestors"
+    [proved, given 8.1].
+  - NEW ERRATA: Lemma 8.1 (e.rioffset) sign, +v_ji not -v_ji; Lemma 9.7's slope is (a_i0 ± a_0i)/2, not v.
+  - Existence (row 15) is proved up to Lemma 8.1's concatenation step (a planar lemma about unimodular triangles)
+    and the diamond base. Nothing blocking.
+  - Reruns: annals_strings_sym identical. annals_96sym cannot be rerun outside L23 because it reads the paper's
+    figure file; L23 is asked to commit the extracted adjacency facts. (Resolved in a29cca8: lines/L23/fig_tile4_adjacency.txt holds only the derived adjacency facts; annals_96sym.py now reruns from a clean copy with output identical to its log.) annals_fd 38 26 1500: identical.
+- **CI:** L8's generated ystrict instances (3513) left the default target for speed. The orchestrator added a sharded
+  CI job (3 shards) so they stay independently checked. Both jobs now use a stricter axiom check: one report per
+  listed theorem, and robust to Lean wrapping long reports.
+
+## 2026-12-13 17:31Z (L21 cd095cb, L24 d0c165d): flawed step withdrawn; SG is a separate input
+
+- **L21 cd095cb:**
+  - Confirms the orchestrator's query: "exclude Δ = 0 at one class" gave only L_I ∈ {-1, 0}, L_II ∈ {0, 1}. Withdrawn.
+    K3.md now says (K3+) alone suffices (Δ <= 1 at the junctions and the centre), without MT0.
+  - "Δ ∈ {0, ±1}" is F, which is [cert] only.
+  - Fixed the R2_upper sec. 1 citation (the restriction is Def. 9.3, not (M)) and applied R12's F12 wording.
+  - SE agreed with L24 in the minimal form (SE-i, SE-ii) inside H(c).
+- **L24 d0c165d:** SG (ghost inheritance) is a genuinely separate input of H(c) (`sgchain.py 150`, rerun identical).
+  At 1,552 of 3,280 SG configurations, neither S's own chain nor any L/R/S pair across a covered edge reaches the
+  outside neighbour. So SG follows from neither chain existence nor F on smaller pairs.
+- **Open core of H(c), unchanged:** SE-i, SE-ii and SG for the new circle, and |D| <= 1 at uncovered edges. No proof
+  idea yet from L24. L21's descent covers only the K3 piece (SE-i at the junctions and the centre).
+
+## 2026-12-13 17:29Z (L21 198be63..386bb1f, L24 e19bc04, de74421): second implementation agrees; R12 fixes applied
+
+- **L21 independent check of L24's F and (J)** (`k3_pairs.py`, written from scratch on ref8 tiles and R10's toppled
+  odometer, with its own L/R/S adjacency), c <= 600, depth 3:
+  - F holds at all 2,780,096 (pair, x, y) tests.
+  - (J): a suitable pair exists at all 3360 k = 3 points and at all 108 c4 = 0 centres. The centres need depth 3.
+  - The identity Lap g(x) = 1 + Σ D is used correctly, signs included.
+  - No W point with k >= 4 other than the centre exists.
+  - So two codes that share nothing agree on every input to the (LB) step to 600. L24's k3pair 600 log (de74421)
+    matches: (J) at all 3360 junctions and 108 centres.
+- **L21 transport route: STOPPED (negative result).**
+  - In the two-square subtile's own tiling, the junction is an ordinary seam point, so Δ becomes a second difference
+    of g across a virtual neighbour V. [proved, given a cert fact]
+  - But g - G_S on foot(V) is a staircase with values 0/-1, and -2 at 136 of 608 junctions with c <= 200.
+  - So the route needs boundary data of the same seam-end kind, and gives no proof.
+- **L24 e19bc04:** referee 12's fixes F1-F11 applied to LAP.md. R12's three open inputs now map to:
+  - (LB) at k = 3 points and the centre: covered by H(c), via SE-i;
+  - "no generic k >= 4 point": a separate combinatorial input, [cert] 1500 by R12, also [cert] 600 by L21;
+  - K2 and (M) in chain form: chain existence (L25).
+- **Next:** L21 proves "no k >= 4 W point" and k(cent) = 2 (combinatorial), then decides whether descent on SE-i is a
+  genuinely separate route.
+- **Rerun from a clean copy:** L21's k3_pairs 300 3: identical.
+
+## 2026-12-13 17:27Z (L24 2d5d0ba): F is false for cousin pairs; the open inputs split into two kinds
+
+- **Correction (L24):** the pair lemma F's covered-edge agreement is FALSE for general touching pieces.
+  - `pairsall.py 200 2` (rerun identical from a clean copy). Smallest failure: C0 = (28, 49+20i), x = (-3, 1) on the
+    web, y = (-2, 1), p1 = T1+, p2 a depth-2 piece of curvature 4 in a neighbouring tile, D = -1.
+  - It also fails inside one tile: 288 covered edges at plain points, plus more at centres, junctions and overlaps.
+  - F holds only for L/R/S pairs (0 failures to depth 3, c <= 200).
+  - L24's claim that W/K2 follow from "SE + F for all touching pairs" is withdrawn.
+- **The three open inputs (R12) now split by kind:**
+  - **(LB) at junctions and the c4 = 0 centre:** analytic. It follows from H(c) = F for L/R/S pairs + SE-i
+    (dev ∈ {0, 1}) + SE-ii (dev = 0 for A outside P, disjoint from it, x not a piece centre) + SG (ghost
+    inheritance), over all smaller circles (LAP 8.2).
+    - Proved steps: F for L pairs; F for R/S pairs on both covered-edge sides, from smaller F + SG + SE-ii, except
+      at piece centres.
+    - Open: |D| <= 1 at uncovered edges, and SE-i, SE-ii and SG for the new circle (the core).
+  - **K2 and (M) in chain form (with the diagonal lemma S2):** COMBINATORIAL. These are statements about the Annals
+    tiles only (a chain of tiles of one circle covers N̄(x) with x on a member's boundary). No odometer values are
+    involved.
+    - Certified: K2 to 600, (M) chain form to 400 (1500 runs in progress); their consequences W and K2 values are
+      certified to 1500 (R12).
+- **Orchestrator:** the combinatorial half is the same kind of problem as L21's P1-P3 (tile topology, refereed) and
+  is separable from H(c). It gets its own line (L25), so that L24 and L21 can concentrate on H(c).
+
+## 2026-12-13 17:26Z (R12 310b925): the Lemma 10.3 repair chain is refereed, no FAIL
+
+- **Scope:** L24 LAP.md secs. 1-6 and L21 R2_upper.md secs. 2, 4 (docs/referee_12.md).
+- **Verdicts:**
+  - Lemma 0, Theorem W, ghost rule, CNT and the sec. 6 reduction: PASS WITH FIXES.
+  - 10.2-GA / 10.2*, the K2 deduction, MT0 => R2, Theorem R2-red, the Mass Lemma (every step by hand) and Route B:
+    PASS.
+- **Combined chain [proved]:** W + K2 + (LB) + Mass Lemma + sec. 9 restriction + FD base => Lap g_C = P_C on Z^2 for
+  every circle, hence the exact Lemma 10.3 and Lap g_C <= 1. Well founded; the overlap and the centre are handled.
+  Here (LB) is Lap >= 3 - k - 1[cent] at every k >= 3 point, and at the centre when it is in W.
+- **Open inputs, exactly three:**
+  - K2 chain existence [cert 600];
+  - (LB) [cert 1500 as equality];
+  - (M) in chain form [cert 400 in chain form; its consequence W cert 1500].
+  These are the three faces of the seam-end obstacle, so the joint hypothesis H(c) should cover exactly them.
+- **Fixes F1-F12 (statement, not substance), sent to L24 and L21:**
+  - F1: Lemma 0 for unit circles.
+  - F2: the c_i = 1 case of (M) is in the proof of 10.2, not 9.8's Moreover.
+  - F3: (M) in chain form.
+  - F4: the FD identification, sec. 4 g_pq / g_k = sec. 9-10 g_C. Asserted in the Annals, never proved; [cert].
+    Sent to L23.
+  - F7, F9: Mass Lemma for (*), (LB) for (K3±).
+  - F10: induction statement Lap = P on Z^2.
+  - F11: symmetry remark wrong when c4 = 0.
+- **Independent machine check (R12's own torus-toppling odometer; ref8 tiles only), all 4024 circles to 1500,
+  PASS:** period sum 1; junction count n - 2; the unknown values equal P; W, K2 and 22,348 subtile restrictions.
+  No generic k = 4 point exists [cert].
+- Citations all check against the LaTeX v4; the only misattribution is F2.
+- R12's clean-clone reruns of mass_check, counts and pairs are identical.
+- **Orchestrator rerun from a clean copy:** ref12_check 600 PASS (0 failures); ref12_edges 1500 identical.
+
 ## 2026-12-13 17:24Z (L24 d9dfc1b): the seam-end lemma (SE) stated; it settles two of the three faces
 
 - **SE (LAP.md sec. 8.1).** A seam end is (P, B, C, x, y, A): xy is a seam of P's decomposition between subtiles B
@@ -98,7 +329,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   correct [proved, L23 sec. 3.2]; it rests on Lemmas 8.1, 8.2, 9.6, 9.7, which L23 read without finding an error and
   whose consequences are [cert] to 1500. Items 5-6 are the Lemma 10.3 repair (L24/L21; F and (S2) open). Item 8 follows from
   item 7.
-- **Rerun from a clean copy:** shard 2 of 4 at 1500: running; result to follow.
+- **Rerun from a clean copy:** shard 2 of 4 at 1500 (without the figure check): identical.
 
 ## 2026-12-13 17:15Z (L15 1cb23e5, imported as files): literature follow-up tests on the exact patches
 

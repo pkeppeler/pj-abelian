@@ -107,3 +107,27 @@ exactly when A is a subtile of P, or A and P share squares, or x is the centre o
 rule (1 iff A is a sibling of B and C) fails only at overlaps and piece centres. SE gives K3 and F's stalled half
 (except at piece centres). It gives W and K2 only together with F for all touching pairs. LAP.md layout: the old
 sec. 7 ("What fails") is now sec. 9; there is no sec. 7. Secs. 2-6 are unchanged since 3ae1984.
+
+### Referee 12 fixes (docs/referee_12.md sec. 1), applied in one commit
+F1 Lemma 0 for unit circles (slope difference = A·centroid difference). F2 (M)'s c_i = 1 case cited from the proof of
+Lemma 10.2. F3 (M) stated in chain form. F4 FD identification listed as input FD-ID. F5/F6 the ghost rule is one
+implication; edge fact (E) [cert, R12]. F7 CNT cites L21's Mass Lemma. F8-F10 the sec. 6.1 theorem lists W/(M), the FD
+base and the restriction, uses (LB) at every k >= 3 point and the centre, and its induction statement is
+"Lap g_C = P_C on Z^2". F11 symmetry remark for c4 = 0. Sec. 8.2: (LB) at k >= 4 is outside H(c); vacuous given
+"no generic k >= 4 point" [cert].
+
+### H(c): SG does not reduce to chains or to F (sgchain.py, log sgchain_150.log)
+At SG configurations (x ∈ ∂T0, subtile S owning T0's squares at x, y outside T0), S's own chain covers the outside
+neighbours in only about half the cases. In none of the rest is every outside neighbour across a covered edge of an
+L/R/S pair (S, B'). So SG follows neither from chain existence (L25) nor from F on smaller pairs; it remains a
+separate input of H(c).
+k3pair 600 done: (J) holds at all 3,360 junctions and 108 centres (LAP 6.2 updated).
+
+### Finite-type exploration for SE (time-boxed; LAP.md sec. 8.3)
+- setype.py 150: fine types determine dev (0 conflicts), but the count is uninformative (it grows with the label paths).
+- sestep.py 150: one-level inheritance dev(A) = dev(A') is exact when A' owns A's squares at x (15,408 cases).
+  Changes happen only at crosses (x on a seam of A).
+- seunit.py 100: descending to unit pieces loses the +1 (3,400 of 11,912).
+- setrans.py 150: the ghost-matrix recursion is not a finite table (97 conflicting keys of 6,423, at T_1^± overlap
+  entries; entries up to 2; keys still growing). Verdict: the route fails in this form.
+- towerdepth.py 1500: running.

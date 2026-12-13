@@ -6,9 +6,9 @@ name: Lean proofs (lines/L8)
 
 on:
   push:
-    paths: ["lines/L8/**", ".github/workflows/lean-l8.yml"]
+    paths: ["lines/L8/**", ".github/workflows/lean-l8.yml", ".github/scripts/lean_axiom_check.sh"]
   pull_request:
-    paths: ["lines/L8/**", ".github/workflows/lean-l8.yml"]
+    paths: ["lines/L8/**", ".github/workflows/lean-l8.yml", ".github/scripts/lean_axiom_check.sh"]
   workflow_dispatch:
 
 permissions:
@@ -54,15 +54,52 @@ jobs:
       - name: Axiom check
         if: steps.proj.outputs.present == 'true'
         working-directory: lines/L8
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/lean_axiom_check.sh" AxiomCheck.lean
+
+  # The generated ystrict test instances are kept out of the default target (too slow for one job).
+  # Each shard builds one root module and checks its own axiom file.
+  instances:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is there a shard here?
+        id: proj
         run: |
-          if [ ! -f AxiomCheck.lean ]; then echo "lines/L8/AxiomCheck.lean is missing"; exit 1; fi
-          if ! lake env lean AxiomCheck.lean > axioms.txt 2>&1; then cat axioms.txt; echo "AxiomCheck.lean failed to elaborate"; exit 1; fi
-          cat axioms.txt
-          n=$(grep -cE "depends on axioms|does not depend on any axioms" axioms.txt || true)
-          echo "theorems checked: $n"
-          if [ "$n" -eq 0 ]; then echo "AxiomCheck.lean printed no axiom reports"; exit 1; fi
-          if grep -q "sorryAx" axioms.txt; then echo "A theorem listed as proved depends on sorry"; exit 1; fi
-          bad=$(grep -oE "depends on axioms: \[[^]]*\]" axioms.txt | sed -e 's/.*\[//' -e 's/\]//' | tr ',' '\n' \
-                | tr -d ' ' | grep -vE '^(propext|Classical\.choice|Quot\.sound)$' | grep -v '^$' | sort -u || true)
-          if [ -n "$bad" ]; then echo "Unexpected axioms:"; echo "$bad"; exit 1; fi
-          echo "OK: every listed theorem uses only propext, Classical.choice, Quot.sound."
+          if [ -f lines/L8/lean-toolchain ] && [ -f "lines/L8/SandpileL8/YTShard${{ matrix.shard }}.lean" ] \
+             && [ -f "lines/L8/AxiomCheckYT${{ matrix.shard }}.lean" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No shard ${{ matrix.shard }} in lines/L8 on this commit; nothing to check."
+          fi
+
+      - name: Install elan
+        if: steps.proj.outputs.present == 'true'
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        if: steps.proj.outputs.present == 'true'
+        working-directory: lines/L8
+        run: lake exe cache get
+
+      - name: Build shard
+        if: steps.proj.outputs.present == 'true'
+        working-directory: lines/L8
+        run: lake build "SandpileL8.YTShard${{ matrix.shard }}"
+
+      - name: Axiom check (shard)
+        if: steps.proj.outputs.present == 'true'
+        working-directory: lines/L8
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/lean_axiom_check.sh" "AxiomCheckYT${{ matrix.shard }}.lean"

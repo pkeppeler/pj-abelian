@@ -1,0 +1,62 @@
+# Adjacency facts read off Annals Fig. f.righttile (file tile4.tikz in the arXiv source of 1309.3267v4).
+# Extracted by annals_tiles73.fig_graph: squares inside each labelled polygon; two tiles are adjacent if their
+# footprints share >= 2 vertices. No pair shares exactly one vertex. Only derived facts, no figure source.
+# TILE <label> <number of squares> <size rank: 0 = largest>
+TILE R10 81 0
+TILE R11 81 0
+TILE R12 81 0
+TILE R13 81 0
+TILE R20 28 1
+TILE R21 28 1
+TILE R22 28 1
+TILE R23 28 1
+TILE R30 9 2
+TILE R31 9 2
+TILE R32 9 2
+TILE R33 9 2
+TILE T1+ 81 0
+TILE T1- 81 0
+TILE T2+ 28 1
+TILE T2- 28 1
+TILE T3+ 9 2
+TILE T3- 9 2
+# EDGE <label> <label>   (39 pairs; 0 corner-only contacts)
+EDGE R10 R23
+EDGE R10 R31
+EDGE R10 T1-
+EDGE R10 T2+
+EDGE R11 R20
+EDGE R11 R32
+EDGE R11 T1-
+EDGE R11 T3+
+EDGE R12 R21
+EDGE R12 R33
+EDGE R12 T1+
+EDGE R12 T2-
+EDGE R13 R22
+EDGE R13 R30
+EDGE R13 T1+
+EDGE R13 T3-
+EDGE R20 R33
+EDGE R20 T2-
+EDGE R20 T3+
+EDGE R21 R30
+EDGE R21 T1+
+EDGE R22 R31
+EDGE R22 T2+
+EDGE R22 T3-
+EDGE R23 R32
+EDGE R23 T1-
+EDGE R30 T1+
+EDGE R31 T2+
+EDGE R32 T1-
+EDGE R33 T2-
+EDGE T1+ T1-
+EDGE T1+ T2+
+EDGE T1+ T2-
+EDGE T1+ T3-
+EDGE T1- T2+
+EDGE T1- T2-
+EDGE T1- T3+
+EDGE T2+ T3-
+EDGE T2- T3+

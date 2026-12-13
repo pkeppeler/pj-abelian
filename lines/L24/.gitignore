@@ -1,5 +1,8 @@
 # logs of runs still in progress (removed from this list when the run finishes and its log is committed)
-k3pair_600.log
 thick_1500.log
 thickweb_1500.log
 __pycache__/
+seamend_1500.log
+sginherit_1500.log
+pairs_d2_1500.log
+towerdepth_1500.log
