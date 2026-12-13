@@ -46,4 +46,5 @@ NEEDED ('T5', 2, 3, 1) -> ['T1-@0 T2-@(-1,-1) T3-@(0,-1)'] OK
 NEEDED ('T4', 3, 1) -> ['T1+@0 T2+@(1,1) T3+@(0,1)'] OK
 NEEDED ('T4', 3, 2) -> ['T1+@0 T2+@(1,1) T3+@(0,1)'] OK
 NEEDED ('T4', 3, 3) -> ['T1+@0 T2+@(1,1) T3+@(0,1)'] OK
-RESULT PASS: every needed instance type has a unique symbolic successor face, a T5 face
+sign table (same / opposite sign automaton): PASS
+RESULT PASS: every needed instance type has a unique symbolic successor face, the T5 face of the predicted sign

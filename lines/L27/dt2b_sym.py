@@ -11,9 +11,11 @@ integer constants A, B and a one-to-one nesting of f's source members in X, Y, Z
 target (same circle, same centroid) or a Def. 9.3 piece of it (target T_Q-copy: its T_i^+-; target a C1 tile: its
 Q1 pieces).  Every equation is an identity of linear forms in (v21, v32), so a match holds for every generic Q.
 By L23 11.18 Proposition A the successor face is unique, so a symbolic match IS the successor face.
-Usage: python3 dt2b_sym.py"""
+Sign gate (R21 C5) added; --mutant M1 | M2 reproduces R21's two sign-swapping mutations and must FAIL.
+Usage: python3 dt2b_sym.py [--mutant M1|M2]"""
 import sys, os, itertools
 _h = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(_h, "..", "L23"))
+MUT = sys.argv[sys.argv.index("--mutant") + 1] if "--mutant" in sys.argv else None
 sys.argv = [sys.argv[0]]
 import annals_96sym as S
 import annals_rho as R
@@ -23,7 +25,7 @@ V = S.v; I = S.I; HALF = S.HALF
 add, neg, sc = S.vadd, S.vneg, S.vscale
 def sub(x, y): return add(x, neg(y))
 def rot(s, x):
-    for _ in range(s): x = sc(I, x)
+    for _ in range(s): x = sc(I if MUT != "M2" else (Fr(0), Fr(-1)), x)    # M2 (R21): rotation by -i
     return x
 u = {"21": add(V[(2, 1)], sc(I, V[(3, 2)])), "32": V[(3, 2)], "13": sub(V[(1, 3)], sc(I, V[(3, 2)]))}
 def d71(w): return sc(HALF, sub(w, sc(I, w)))
@@ -59,7 +61,8 @@ def instance_types():
     vi = {i: V[(i, 0)] for i in (1, 2, 3)}
     for s in range(4):
         for i in (1, 2, 3):
-            out.append((("T4", s, i), [(0, S.ZERO), (0, rot(s, vi[i])), (i, rot(s, sc(HALF, add(vi[i], sc(I, vi[i])))))]))
+            zT4 = sub(vi[i], sc(I, vi[i])) if MUT == "M1" else add(vi[i], sc(I, vi[i]))   # M1 (R21): T4 Z at i^s (v - iv)/2
+            out.append((("T4", s, i), [(0, S.ZERO), (0, rot(s, vi[i])), (i, rot(s, sc(HALF, zT4)))]))
             for j in (1, 2, 3):
                 if j != i:
                     out.append((("T5", s, i, j), [(0, S.ZERO), (i, rot(s, sc(HALF, add(vi[i], sc(I, vi[i]))))),
@@ -104,7 +107,18 @@ def main():
             good = len(faces) == 1 and faces[0] in T5_FACES
             ok &= good
             print("NEEDED", typ, "->", faces, "OK" if good else "FAIL")
-    print("RESULT", "PASS: every needed instance type has a unique symbolic successor face, a T5 face" if ok else "FAIL")
+    # sign gate (R21 C5): T4 s = 3 and T5 s = 0 -> plus T5 face; T4 s = 1 and T5 s = 2 -> minus T5 face
+    PLUS, MINUS = "T1+@0 T2+@(1,1) T3+@(0,1)", "T1-@0 T2-@(-1,-1) T3-@(0,-1)"
+    oksign = True
+    for typ, faces, f in rows:
+        if typ in need:
+            want = PLUS if (typ[0] == "T4" and typ[1] == 3) or (typ[0] == "T5" and typ[1] == 0) else MINUS
+            good = faces == [want]
+            oksign &= good
+            if not good: print("SIGN MISMATCH", typ, faces, "expected", want)
+    print("sign table (same / opposite sign automaton):", "PASS" if oksign else "FAIL")
+    ok = ok and oksign
+    print("RESULT", "PASS: every needed instance type has a unique symbolic successor face, the T5 face of the predicted sign" if ok else "FAIL")
 
 if __name__ == "__main__":
     main()
