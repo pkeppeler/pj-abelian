@@ -28,7 +28,7 @@ L23 milestone 2 (`lines/L23/`). This is a line-check of the Annals inputs behind
   translated the tilde tiles by Lambda instead of L = i*Lambda, the lattice the paper uses. On the correct lattice
   the family has no 4-tile vertices, every intersection is a path with >= 2 vertices, and C77 passes to 300. R11
   and L24 have been told. Logged because I had already flagged it to them.
-- **Reruns from a clean copy:** `annals_96.py 1500` and `annals_moreover.py 1500`: annals_96 IDENTICAL to the committed log (apart from timing); annals_moreover still running, result to follow.
+- **Reruns from a clean copy:** `annals_96.py 1500` and `annals_moreover.py 1500`: both IDENTICAL to the committed logs (apart from timing and one blank line from `time`).
   Also L21's `p3_check.py 1500`, both backends: IDENTICAL to the committed logs.
 
 ## 2026-12-13 16:30Z (referee 9, 2b3e993, merged): L21's single-tile theorem P1 holds
