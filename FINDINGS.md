@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:51Z (R16 21c2ba6 on L24 steps 2-3; L24 3630ece; merged 9548ca5)
+
+- **R16 on L24 (R1-base) steps 2-3 (5283a39):**
+  - Step 2 (three joint types): PASS, independently. R16's own classifier gives 1832 base states with E 736 / K 1168 / O 336 and no others, matching L24's base sums. The 456 string-step states were rerun, not reclassified.
+  - Step 3 (finite germ list): PASS WITH FIX. "G persists along the (P) descent" is cert at base only; it must be argued or marked [cert].
+  - (R1-G)(c): the counterexamples are real. R16 recounts 1056/4152 at 300; 3920/15216 at 600 reruns IDENTICAL.
+  - Level-2 intrinsic data does not separate the outcomes either. FIX the wording to "not decidable from level-1 or level-2 intrinsic data; X-level is the natural candidate".
+  - (R1-G)(a), (b) [cert]: PASS.
+- **L24 3630ece (LAP 14.3), (B-F, c4 > 0).**
+  - Side table [cert 600]: every Ford slot-2/3 piece A has exactly one line-facing side on the boundary of T_X. No non-line side ever changes X-piece (0/2400). The 808 changes are exactly L21's 808 junctions.
+  - Reduction [proved]: (B-F, c4 > 0) is equivalent to (S), "no non-line side of A meets two X-pieces".
+  - Across x, the depth-2 tile is never A's world-line translate, so no world argument works. A generic tile across x occurs exactly at the 144 Y-generic junctions.
+  - Route (a), finite type for Y in {U, F, D} (664/808), is approved, starting with a test that the placements are affine in the chain index k.
+  - For Y generic (144) I told L24 its route (b) premise was stale: (R2) now covers 2576 proved rows, not 2228. L24 is to check whether those traces use only proved (R2) rows, as L23 did for the Dgg chains.
+- **Orchestrator reruns.**
+  - R15 round 2: r15_r2local 600 IDENTICAL; r2sym mutants as logged (m1 PASS, an equivalent mutant; m2, m3 FAIL).
+  - c4sides, c4line, r17_germ and r17_r1step2 are running.
+
 ## 2026-12-13 21:50Z (R15 0ae1d27 round 2, merged 8870f90): (F2), Prop. A, Lemma B PASS with fixes
 
 - **(F2) "no lattice vertex in 4 tiles": PASS. This is the independent check.**
