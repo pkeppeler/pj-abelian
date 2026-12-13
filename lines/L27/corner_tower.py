@@ -24,9 +24,16 @@ UNIT_E = [(1, 0), (0, 1), (1, 1)]
 
 def _cr(u, v): return u[0] * v[1] - u[1] * v[0]
 
+def unit_diag(C):
+    """the diagonal lattice-adjacency vector of a unit circle C = (1, 1 + 2z): 1 + i for z_i even ((1,1)),
+    1 - i for z_i odd ((1, 1+2i)). Found in L27 UPRIME.md: with the other diagonal, some interior string tiles are not
+    unit pieces of C."""
+    zi = C[1][1] // 2
+    return (1, 1) if zi % 2 == 0 else (1, -1)
+
 def ct_edges(quads, C):
-    """lattice-adjacency edge vectors of Lambda_C (undoubled): +-vi0(C); units: +-1, +-i, +-(1+i) (R14-1)."""
-    base = UNIT_E if C[0] == 1 else list(AO.vi0(quads[C])[0])
+    """lattice-adjacency edge vectors of Lambda_C (undoubled): +-vi0(C); units: +-1, +-i, +-unit_diag(C)."""
+    base = [(1, 0), (0, 1), unit_diag(C)] if C[0] == 1 else list(AO.vi0(quads[C])[0])
     return base + [gk(-1, e) for e in base]
 
 def ct_string(quads, C, Dm, Dp):
