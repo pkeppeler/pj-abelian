@@ -2709,7 +2709,7 @@ orientations and at most one unit parent.
 - **Claim 7.5's exception** ("not all three tiles unit squares") is vacuous.
   - The only unit tiles are the C3 pieces (T3±, R3t), since c1, c2 >= 4.
   - No face of G and no Claim 7.5 triangle has all three members of circle 3 (checked by inspection of the finite
-    table: `annals_rho.FACES` and the 18 P1 triangles, 0 such).
+    table: `annals_rho.FACES` and the 18 P1 triangles, 0 such; `annals_unit_vac.py`, log `annals_unit_vac.log`).
 - P3: G is defined from the figure, independently of curvatures; the same graph and the same checks.
 - **The induction hypothesis** is used for the smaller quadruples Q1 = (C1; C4, C2, C3) and Q2 = (C2; C3, C5, C6).
   With C3 a unit, these have a unit parent. Each is either:
