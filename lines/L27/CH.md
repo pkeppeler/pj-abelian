@@ -339,3 +339,10 @@ L21 reports [cert, c <= 300, generic], using `boundary_check.py`'s builders read
 
 So all of the load that (U') carries in CH is split-child pairs. This is the same shape as L21's junction statement
 (UA). At these points the split child is a unit, so this restates (U') rather than weakening it.
+
+## 9. Update: (U') (UPRIME.md)
+(U') is now proved in UPRIME.md from the face walk of the unit triangulation. This needs the circle-correct unit
+diagonal: 1 + i for (1, 1), 1 - i for (1, 1+2i). It rests on (PA_1) (interior string tiles are unit pieces of C_i;
+L23's induction, to be re-read with that diagonal; [cert] 360/360), 9.7's unit slopes (R14-5) and (E). So CH has no
+open input left except cited or certified ones: (PA), (PA_1), Lemma S, (END), 9.7, 9.8 (S3), Lemma 5.1, FD-ID,
+Lemma 4.1.
