@@ -1,0 +1,11 @@
+1164 ('K reading: faces at x', 1, 'role of two-square member', 'X')
+1164 ('K reading: faces at x', 1, 'role of two-square member', 'Y')
+1072 ('K reading: faces at x', 1, 'role of two-square member', 'Z')
+3400 ('K', 'Claim-7.5 face')
+516 ('even-s step -> successor triple centre', 'Diamond')
+1372 ('even-s step -> successor triple centre', 'Ford')
+1512 ('even-s step -> successor triple centre', 'generic')
+3400 ('sigma reading: faces at x', 1)
+3400 ('sigma', 'Claim-7.5 face')
+rows 3400
+RESULT PASS
