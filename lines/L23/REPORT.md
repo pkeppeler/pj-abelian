@@ -751,6 +751,49 @@ remains open for general c.
   90-degree rotation (`annals_fd.py`, SYM).
 
 
+### 10.5 M8: toward S81 for general c (time-boxed exploration)
+The statement needed is (INST): "T_i^- lies on the C_i string from R_i^- to R_i^+, and that string is the
+concatenation at T_i^-". It splits into two planar lemmas about one lattice and one circle-dependent inequality.
+
+- **(F) Left-fringe characterisation [cert]** (`s81_fringe.py 14`, all 834 non-adjacent directions B - A with
+  coordinates <= 14, in the standard triangular lattice).
+  - Statement: for A, B not adjacent, the interior points of the unique simple string from A to B are exactly the
+    points M != A, B in the closed left half-plane such that either M lies on the open segment AB, or the open
+    segment AB crosses an edge MN with N strictly right.
+  - This is the face-sequence description used in Annals' proof of Lemma 8.2: the left vertices of the faces met by
+    the open segment.
+  - Not proved here. It implies uniqueness of simple strings (task 3), since the fringe set determines the string,
+    but the ordering along the fringe still needs a short argument.
+- **(S81c) [cert]**, sec. 10.3.
+- **(CROSS), the invariant [cert, all 9,742 instances to c = 1500].** An edge from T_i^- to a C_i-neighbour strictly
+  right of the ray R_i^- R_i^+ crosses the open segment (`annals_s81_inst.py`, CROSS). By (F) this gives T_i^- on
+  the string.
+- **Where T_i^- sits, and which edge crosses.**
+  - i = 1 (C_1 the youngest parent): always the edge (T_1^-, T_1^- + v(C_4, C_1)), in 4,022 of 4,022 instances.
+  - i = 1 is in fact [proved]. R_1^- = T_1^- - v(C_2,C_1) and R_1^+ = T_1^- +- v(C_3,C_1) are two neighbours of
+    T_1^- at 120 degrees (non-adjacent; `annals_s81.py`). So R_1^-, T_1^-, R_1^+ and W = T_1^- + v(C_4,C_1) form a
+    rhombus, and the segment R_1^- R_1^+ crosses the edge T_1^- W.
+  - In normal form this is one finite configuration up to lattice symmetry. Its string (R_1^-, T_1^-, R_1^+) and
+    its uniqueness are covered by the exhaustive `s81_check.py` search.
+  - i = 2, 3: T_i^- is the second point of the string (i = 2, 1,914 cases) or the second-to-last (i = 3, 1,914), or
+    in the middle (946 each).
+  - The crossing edge is not of a single relation type. It depends on the curvature rank of C_i among the parents
+    (2 or 3) and on whether C_4 is a parent of C_i: four patterns, each involving C_4 or C_i's other parents.
+- **Proof route for (CROSS) at i = 2, 3 (not done).** The crossing is a conjunction of sign conditions on cross
+  products of lattice vectors v(.,.). Each cross product reduces, via Lemma 5.1 and |v_ij|^2 = c_i + c_j, to a
+  linear combination of curvatures. So (CROSS) becomes curvature inequalities, one set per tangency order (the six
+  orders of Fig. f.sixdecompositions), provable from c_1 > c_2 > c_3 and the Descartes relation. Cost estimate:
+  moderate (24 sign conditions times the orders). Not started.
+- **Clean negative so far:** no single invariant fixes the crossing edge for i = 2, 3, so there is no uniform
+  one-line proof. The structure is a finite case analysis over tangency orders.
+
+**Status of row 15 (existence), for general c: BLOCKING** until (F), (S81c) and (CROSS) are proved. All three are
+[cert]: (F) and (S81c) on the standard lattice to size 12-14, and (CROSS) and INST on every instance to c = 1500.
+Annals' own argument for Lemma 8.1 is invalid (sec. 10.3).
+
+**Base-forest correspondence for the rotation (task 4):** not started.
+
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -794,6 +837,7 @@ remains open for general c.
 | `annals_diamond_krule2.py`, log | diamond k-rule for all k (K* = 5) | seconds |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
+| `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
 | `annals_96sym.py tile4.tikz`, `annals_96sym.log` | Lemma 9.6's hand check, symbolic (all c) | seconds |
 | `annals_strings_sym.py`, `annals_strings_sym.log` | Lemma 8.1 offsets (sign typo), Lemma 9.7 decomposition for i = 1, 2, 3, symbolic | seconds |
 | `annals_t1x.py K`, `annals_t1x_1500.log` | T0 \ (T_1^+- \ Q) is a disc (overlapping-index T1, used by L21 R2_upper) | 1500: 1 min |
