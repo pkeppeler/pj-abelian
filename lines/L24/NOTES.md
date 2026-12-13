@@ -167,3 +167,15 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
   (b) Diamond transfer uses only rho (L23 10.4) + shifts (chains related by -(17+12i) + 24 + 24i = 7 + 12i); conj
   dropped; Ford: whether rho + shifts suffice is flagged as unchecked (conj would inherit L23 10.4's gap).
 - Ford orbit: C_pq = (q^2, 1, 2pq) for all reduced p/q (Annals 4.1); vertical shift reduces to 0 <= p < q, rho + horizontal shift gives the line Re z = 2. So rho + shifts suffice for Ford too; conj unused.
+
+## (LE) (LAP sec. 9; "What fails" is now sec. 10)
+- lecheck.py (reads L23/L25/L26 copies from a scratch dir, read-only): all 58,464 corner configurations to c = 150 are
+  ONE left-lattice step along F's own line parent (same circle, lam = +-v(line, C), slope +-a(line, C)), 16 classes.
+- lesym.py: symbolic proof in the Prop. 5.4 frame for all (p1, q1, p2, q2), q_i >= 1. Uses only Prop. 5.4 (+erratum),
+  Lemma 5.1 (a), (b), flips between C0 and its Ford parents, Def. 9.3 placements (L23 9.6). No line flip, no engine,
+  so L21's slot-3 caveat does not arise. Mutants: opposite-inside pairing 4/4 fail, printed a30 inconsistent, wrong
+  flip 4/4 fail. Library commits read: L23 1e54d57, L25 13db1b7, L26 b748164, L21 faf8a42.
+- LAP 9 rewritten as an assembly per orchestrator: c > 4 cited (R14 secs. 10/12, L23 10.13), c = 4 finite cert (lecheck tallies 44,576 c(F) = 4 configs), lesym/lecheck as independent check.
+- (SS) LAP 9.1: sssym.py (sympy relation table both q-orders + 704 z3 queries unsat; mutants: 8 real failures at same-sign ends, 20/20 table entries load-bearing); sscheck_1500 census (c = 4 finite cert).
+- (DS) LAP 9.2: dsz3.py (D1-D3 unsat all k; seam ends only at the tips; mutants + numeric k <= 40 cross-check).
+- Container restart killed background jobs; junit_1500 had finished (N = 1 at all 49,216 junction + 1,072 centre configs); lecheck_300 1,275,456 all one step. thick/thickweb/pairs_d2 1500 requeued sequentially (runall6.sh).

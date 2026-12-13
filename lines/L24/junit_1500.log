@@ -1,0 +1,15 @@
+   centre (x, y): SOME choice of U, V is a chain pair: False 200
+   centre (x, y): SOME choice of U, V is a chain pair: True 68
+   centre: U and V in one chain (same unit circle, identical global extension): False 936
+   centre: U and V in one chain (same unit circle, identical global extension): True 136
+   centre: dev(U) = 0, N = 1, dev(A) = 1 1072
+   junction (x, y): SOME choice of U, V is a chain pair: False 2608
+   junction (x, y): SOME choice of U, V is a chain pair: True 9696
+   junction: U and V in one chain (same unit circle, identical global extension): False 35568
+   junction: U and V in one chain (same unit circle, identical global extension): True 13648
+   junction: dev(U) = 0, N = 1, dev(A) = 1 49216
+   split identity holds: True 50288
+dev(U) a function of (z_U, z_V, c_U, c_V, e)? keys 40, ambiguous 0
+slope difference (alpha_U - alpha_V).e: min -2 max 1, distinct 4
+max branch depth below T0 (junction/centre):  {('centre', 2): 68, ('centre', 3): 308, ('centre', 4): 236, ('centre', 5): 196, ('centre', 6): 120, ('centre', 7): 60, ('centre', 8): 36, ('centre', 9): 12, ('centre', 10): 12, ('centre', 11): 12, ('centre', 12): 12, ('junction', 2): 1736, ('junction', 3): 10424, ('junction', 4): 14920, ('junction', 5): 11104, ('junction', 6): 5480, ('junction', 7): 2560, ('junction', 8): 1232, ('junction', 9): 672, ('junction', 10): 368, ('junction', 11): 192, ('junction', 12): 160, ('junction', 13): 144, ('junction', 14): 80, ('junction', 15): 32, ('junction', 16): 32, ('junction', 17): 32, ('junction', 18): 32, ('junction', 19): 16}
+K = 1500 time 3968.3s
