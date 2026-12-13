@@ -1,3 +1,40 @@
+   K2 points 1864
+   O S diff-circle 96
+   O T6-pair available 96
+   O4 pieces at x = 2 96
+   ONE 848
+   P 232
+   S 688
+   circles 152
+   DIAG R-step decomposes diamond 16
+   DIAG R-step decomposes ford 168
+   DIAG R-step decomposes gen 48
+   DIAG S-step decomposes diamond (owns 2, partner 1) 32
+   DIAG S-step decomposes ford (owns 2, partner 1) 214
+   DIAG S-step decomposes ford (owns 2, partner 2) 872
+   DIAG S-step decomposes gen (owns 2, partner 1) 8
+   DIAG S-step decomposes gen (owns 2, partner 2) 400
+K = 200 time 1.1s
+RESULT PASS
+   W211 END 912
+   W22 ALL ci=1 960
+   W22 ALL ci>1 2608
+   W31 BS2 1216
+   W31 ONE 2496
+   circles 152
+   web points 8192
+   DIAG R-step decomposes diamond 16
+   DIAG R-step decomposes ford 168
+   DIAG R-step decomposes gen 48
+   DIAG S-step decomposes diamond (owns 1, partner 2) 112
+   DIAG S-step decomposes diamond (owns 2, partner 1) 144
+   DIAG S-step decomposes ford (owns 2, partner 1) 1254
+   DIAG S-step decomposes ford (owns 2, partner 2) 872
+   DIAG S-step decomposes gen (owns 1, partner 2) 224
+   DIAG S-step decomposes gen (owns 2, partner 1) 456
+   DIAG S-step decomposes gen (owns 2, partner 2) 400
+K = 200 time 2.7s
+RESULT PASS
 === DF instrumentation
      ... at a placement that HAS corner vertices; x is elsewhere 392
    Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner larger parent owns 1 | via S 22
@@ -145,4 +182,4 @@ split Ford seam end reached (a 9.6D success, not a corner configuration): ((4, (
 split Ford seam end reached (a 9.6D success, not a corner configuration): ((9, (17, 6)), (4, (7, 4)), (-1, 0), 'initial')
 split Ford seam end reached (a 9.6D success, not a corner configuration): ((4, (7, 4)), (1, (1, 0)), (-1, 0), 'S')
 split Ford seam end reached (a 9.6D success, not a corner configuration): ((9, (17, 12)), (4, (7, 4)), (1, -2), 'initial')
-time 5.2s
+time 3.8s
