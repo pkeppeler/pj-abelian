@@ -1,0 +1,78 @@
+   ('Diamond member owning two squares', 'T4', 's%2', 0, 'X', 'SPLIT TIP') 100
+   ('Diamond member owning two squares', 'T4', 's%2', 0, 'Y', 'SPLIT TIP') 100
+   ('Diamond member owning two squares', 'T4', 's%2', 0, 'Z', 'SPLIT TIP') 96
+   ('Diamond member owning two squares', 'T4', 's%2', 1, 'X', 'pole (one piece)') 100
+   ('Diamond member owning two squares', 'T4', 's%2', 1, 'Y', 'pole (one piece)') 100
+   ('Diamond member owning two squares', 'T4', 's%2', 1, 'Z', 'pole (one piece)') 96
+   ('Diamond member owning two squares', 'T5', 's%2', 0, 'X', 'pole (one piece)') 100
+   ('Diamond member owning two squares', 'T5', 's%2', 0, 'Y', 'pole (one piece)') 96
+   ('Diamond member owning two squares', 'T5', 's%2', 0, 'Z', 'pole (one piece)') 96
+   ('Diamond member owning two squares', 'T5', 's%2', 1, 'X', 'SPLIT TIP') 100
+   ('Diamond member owning two squares', 'T5', 's%2', 1, 'Y', 'SPLIT TIP') 96
+   ('Diamond member owning two squares', 'T5', 's%2', 1, 'Z', 'SPLIT TIP') 96
+   ('Diamond member', 'T4', 'X', 'owns', 1, 'squares at x') 400
+   ('Diamond member', 'T4', 'Y', 'owns', 1, 'squares at x') 400
+   ('Diamond member', 'T5', 'X', 'owns', 1, 'squares at x') 400
+   ('instance with', 0, 'common vertices', 'T5') 600
+   ('touching instance; four squares owned once each', 'T4', True) 600
+   ('touching instance; four squares owned once each', 'T5', True) 600
+SPLIT ((12, (17, 12)), 'T4', 0, 'Y', (12, (17, 12)))
+SPLIT ((12, (17, 12)), 'T4', 0, 'X', (12, (17, 12)))
+SPLIT ((12, (17, 12)), 'T5', 1, 'X', (12, (17, 12)))
+SPLIT ((12, (17, 12)), 'T4', 2, 'Y', (12, (17, 12)))
+SPLIT ((12, (17, 12)), 'T4', 2, 'X', (12, (17, 12)))
+SPLIT ((12, (17, 12)), 'T5', 3, 'X', (12, (17, 12)))
+SPLIT ((12, (7, 12)), 'T4', 0, 'Y', (12, (7, 12)))
+SPLIT ((12, (7, 12)), 'T4', 0, 'X', (12, (7, 12)))
+SPLIT ((12, (7, 12)), 'T5', 1, 'X', (12, (7, 12)))
+SPLIT ((12, (7, 12)), 'T4', 2, 'Y', (12, (7, 12)))
+SERIES ('w<c', 'T4', 0, ('D', 'D'), 'Z') k=3..26 offset(k) = (4,0) + (k-3)(2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T4', 0, ('D', 'U0'), 'X') k=2..26 offset(k) = (4,0) + (k-2)(2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T4', 0, ('D', 'U2'), 'Y') k=2..26 offset(k) = (4,0) + (k-2)(2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T4', 1, ('D', 'D'), 'Z') k=3..26 offset(k) = (0,4) + (k-3)(0,2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T4', 1, ('D', 'U0'), 'X') k=2..26 offset(k) = (0,4) + (k-2)(0,2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T4', 1, ('D', 'U2'), 'Y') k=2..26 offset(k) = (0,4) + (k-2)(0,2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T4', 2, ('D', 'D'), 'Z') k=3..26 offset(k) = (-4,0) + (k-3)(-2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T4', 2, ('D', 'U0'), 'X') k=2..26 offset(k) = (-4,0) + (k-2)(-2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T4', 2, ('D', 'U2'), 'Y') k=2..26 offset(k) = (-4,0) + (k-2)(-2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T4', 3, ('D', 'D'), 'Z') k=3..26 offset(k) = (0,-4) + (k-3)(0,-2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T4', 3, ('D', 'U0'), 'X') k=2..26 offset(k) = (0,-4) + (k-2)(0,-2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T4', 3, ('D', 'U2'), 'Y') k=2..26 offset(k) = (0,-4) + (k-2)(0,-2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T5', 0, ('D', 'U2'), 'Y') k=3..26 offset(k) = (0,-4) + (k-3)(0,-2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T5', 0, ('U0', 'D'), 'Z') k=3..26 offset(k) = (0,-4) + (k-3)(0,-2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T5', 0, ('U2', 'U0'), 'X') k=2..26 offset(k) = (0,-4) + (k-2)(0,-2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T5', 1, ('D', 'U2'), 'Y') k=3..26 offset(k) = (4,0) + (k-3)(2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T5', 1, ('U0', 'D'), 'Z') k=3..26 offset(k) = (4,0) + (k-3)(2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T5', 1, ('U2', 'U0'), 'X') k=2..26 offset(k) = (4,0) + (k-2)(2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T5', 2, ('D', 'U2'), 'Y') k=3..26 offset(k) = (0,4) + (k-3)(0,2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T5', 2, ('U0', 'D'), 'Z') k=3..26 offset(k) = (0,4) + (k-3)(0,2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T5', 2, ('U2', 'U0'), 'X') k=2..26 offset(k) = (0,4) + (k-2)(0,2) AFFINE pole (one piece) const
+SERIES ('w<c', 'T5', 3, ('D', 'U2'), 'Y') k=3..26 offset(k) = (-4,0) + (k-3)(-2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T5', 3, ('U0', 'D'), 'Z') k=3..26 offset(k) = (-4,0) + (k-3)(-2,0) AFFINE SPLIT TIP const
+SERIES ('w<c', 'T5', 3, ('U2', 'U0'), 'X') k=2..26 offset(k) = (-4,0) + (k-2)(-2,0) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T4', 0, ('D', 'D'), 'Z') k=3..26 offset(k) = (0,-4) + (k-3)(0,-2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T4', 0, ('D', 'U0'), 'Y') k=2..26 offset(k) = (0,-4) + (k-2)(0,-2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T4', 0, ('D', 'U2'), 'X') k=2..26 offset(k) = (0,-4) + (k-2)(0,-2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T4', 1, ('D', 'D'), 'Z') k=3..26 offset(k) = (4,0) + (k-3)(2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T4', 1, ('D', 'U0'), 'Y') k=2..26 offset(k) = (4,0) + (k-2)(2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T4', 1, ('D', 'U2'), 'X') k=2..26 offset(k) = (4,0) + (k-2)(2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T4', 2, ('D', 'D'), 'Z') k=3..26 offset(k) = (0,4) + (k-3)(0,2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T4', 2, ('D', 'U0'), 'Y') k=2..26 offset(k) = (0,4) + (k-2)(0,2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T4', 2, ('D', 'U2'), 'X') k=2..26 offset(k) = (0,4) + (k-2)(0,2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T4', 3, ('D', 'D'), 'Z') k=3..26 offset(k) = (-4,0) + (k-3)(-2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T4', 3, ('D', 'U0'), 'Y') k=2..26 offset(k) = (-4,0) + (k-2)(-2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T4', 3, ('D', 'U2'), 'X') k=2..26 offset(k) = (-4,0) + (k-2)(-2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T5', 0, ('D', 'U0'), 'Y') k=3..26 offset(k) = (-4,0) + (k-3)(-2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T5', 0, ('U0', 'U2'), 'X') k=2..26 offset(k) = (-4,0) + (k-2)(-2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T5', 0, ('U2', 'D'), 'Z') k=3..26 offset(k) = (-4,0) + (k-3)(-2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T5', 1, ('D', 'U0'), 'Y') k=3..26 offset(k) = (0,-4) + (k-3)(0,-2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T5', 1, ('U0', 'U2'), 'X') k=2..26 offset(k) = (0,-4) + (k-2)(0,-2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T5', 1, ('U2', 'D'), 'Z') k=3..26 offset(k) = (0,-4) + (k-3)(0,-2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T5', 2, ('D', 'U0'), 'Y') k=3..26 offset(k) = (4,0) + (k-3)(2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T5', 2, ('U0', 'U2'), 'X') k=2..26 offset(k) = (4,0) + (k-2)(2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T5', 2, ('U2', 'D'), 'Z') k=3..26 offset(k) = (4,0) + (k-3)(2,0) AFFINE pole (one piece) const
+SERIES ('w>c', 'T5', 3, ('D', 'U0'), 'Y') k=3..26 offset(k) = (0,4) + (k-3)(0,2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T5', 3, ('U0', 'U2'), 'X') k=2..26 offset(k) = (0,4) + (k-2)(0,2) AFFINE SPLIT TIP const
+SERIES ('w>c', 'T5', 3, ('U2', 'D'), 'Z') k=3..26 offset(k) = (0,4) + (k-3)(0,2) AFFINE SPLIT TIP const
+series: 48 affine: 48 verdict constant: 48
+RESULT SPLIT TIPS FOUND
