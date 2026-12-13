@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:28Z (L23 48080e5 M48; P1 e546bd0, 8fd8c51): (R2) coverage corrected down to 2228/6560
+
+- **Parent tile = L-cell is proved** (annals_r2_sym.py): all 24 T4/T5 parent-tile placements (i = 1..3, s = 0..3, +-)
+  equal a Def. 7.1 piece +-w_i plus A v01 + B v02 with constant integers, as exact identities in generic (v21, v32).
+  This is Annals' T_i = R_i^1 with rotation.
+- **Correction to M46's count.** A full T1+ placement contains Q4- + mu, which belongs to the T1- + mu cell, so the
+  tile is not a union of cells there. At c <= 600 the junction vertex lies on that part in 348 rows (80 T4 with s = 1,
+  268 T5 with s = 2). Proposition A does not cover them. Proved coverage is therefore 2228 of 6560 rows, not 2576.
+  Open: the 348 overlap rows (L+ argument at level Q, R14's 7.9-free path), the 3400 even-s T4 rows (nesting lemma),
+  and the Ford/Diamond end case.
+- Reruns from a clean copy: annals_r2_sym IDENTICAL (1 s), annals_r2 600 IDENTICAL (16 s).
+- **P1 paper synced** to README 8ba3aea (e546bd0, then 8fd8c51); row 29 being corrected to 2228. README now separates
+  the base cases of the 10.3 induction from those of the 7.3 tiling re-proof (P1 ISSUES I3).
+- **R18 on 9.6 (Ford identification): PASS WITH FIX, reported but not yet committed.** Not cited until committed and
+  rerun.
+
 ## 2026-12-13 21:26Z (L23 adef250 M46 + 40aa239 M47; L31 certshape rerun): first pass at (R2); 7.3 write-up fixes in
 
 - **L23 M46: (R2), first pass (REPORT 11.18, annals_r2.py, log to 600).** The junction rows at generic circles to 600,
