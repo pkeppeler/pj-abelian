@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:49Z (L31 78c7110; P1 2d80196; merged 2518acd; reruns)
+
+- **L31 band test, complete (RECURSION 2.7) [measured].**
+  - Even W 60..600: 65 above-truth cases, h = 2..144 (median 11). The truth control has no removable set in any case.
+  - Thin strips (h <= 3) occur in 11 of 74 cases; every one is the "no Y defect" alternative.
+  - A thin strip needs a large true defect gap, (b - yd)/b in 0.21..0.37, but that is not sufficient: 11 of 33 such cases are thin. No predictor found among W mod 4, s0, a1, the Y0 count or pd.
+  - Verdict: local in height (h = 36..65 for W >= 1000, which cannot yet be told apart from O(1) or O(log W)), Theta(W) in width.
+  - An O(W h) band algorithm would need either a proof that h is bounded or a certified h per survivor.
+- **P1 2d80196.** Row 29 follows M53 and is marked volatile in the table; ISSUES I7.
+- **(EF-4) plan (L23).**
+  - The E2/E4 partners (R11/R20, R13/R22) are exactly the four corner pairs where Ford T6 fails in the point sense. That is why Prop. A, which needs (F2), stops at Ford levels.
+  - Method: tiles by 11.14 ratio cells, slopes by an affine identity, VAL against f1_ef4 (3360 + 216) and annals_succ's terminal rows.
+  - Diamond-to-Ford passage: L27's.
+  - Centre case: in (EF-4), per my reading of JC; L21 is asked to confirm.
+- **Orchestrator reruns, clean copy, all IDENTICAL:** annals_r2_l27agree 600, r2_bridge 300/600, c4z3, c4z_derive, ddg_z3 600.
+
 ## 2026-12-13 21:48Z (L23 49cbf39 = M53; L31 bd01305; merged ce6ab22)
 
 - **L23 Lemma B [proved, not refereed]: x is never on the Q4^- part of a T1+-placed Z.**
