@@ -1,0 +1,43 @@
+   ('VAL form = real offset', True) 4736
+   ('c in both T1+ and T1-', False) 3704
+   ('descent length (rank-1 steps)', 2) 96
+   ('descent length (rank-1 steps)', 3) 172
+   ('descent length (rank-1 steps)', 4) 224
+   ('descent length (rank-1 steps)', 5) 120
+   ('descent length (rank-1 steps)', 6) 60
+   ('descent length (rank-1 steps)', 7) 24
+   ('descent length (rank-1 steps)', 8) 8
+   ('descent length (rank-1 steps)', 9) 8
+   ('straddle: A kind', 'Diamond', 'c curvature', '>4', 'after rank-1 steps', 2) 8
+   ('straddle: A kind', 'Diamond', 'c curvature', 4, 'after rank-1 steps', 2) 20
+   ('straddle: A kind', 'Diamond', 'c curvature', 4, 'after rank-1 steps', 3) 36
+   ('straddle: A kind', 'Diamond', 'c curvature', 4, 'after rank-1 steps', 4) 4
+   ('straddle: A kind', 'Ford', 'c curvature', '>4', 'after rank-1 steps', 2) 64
+   ('straddle: A kind', 'Ford', 'c curvature', '>4', 'after rank-1 steps', 3) 8
+   ('straddle: A kind', 'Ford', 'c curvature', 4, 'after rank-1 steps', 2) 48
+   ('straddle: A kind', 'Ford', 'c curvature', 4, 'after rank-1 steps', 3) 88
+   ('straddle: A kind', 'Ford', 'c curvature', 4, 'after rank-1 steps', 4) 16
+   ('straddle: A kind', 'Ford', 'c curvature', 4, 'after rank-1 steps', 5) 8
+   ('straddle: A kind', 'unit-parent', 'c curvature', '>4', 'after rank-1 steps', 2) 20
+   ('terminal A kind', 'Ford', 'zero form', False) 712
+   ('terminal A', (4, (1, 4)), "c's circle curvature", 1) 356
+   ('terminal A', (4, (7, 4)), "c's circle curvature", 1) 356
+   ('terminal piece slot j', 1) 356
+   ('terminal piece slot j', 2) 174
+   ('terminal piece slot j', 3) 182
+   ('terminal: c = piece T_j^sigma of A; d - sigma w_j is the zero form', False) 712
+   ('type rows', ('A', 1, 0)) 206
+   ('type rows', ('A', 1, 2)) 206
+   ('type rows', ('M', 3, 0)) 310
+   ('type rows', ('M', 3, 2)) 310
+   c straddles pieces of A (not a single-piece row) 320
+distinct states (forms a V21 + b V32): 6
+distinct (state, sigma, r) transitions: 20 ; next state a function of (state, sigma, r): True
+sigma a function of the state: True ; states with both signs used: 0
+distinct states at straddle points: 2
+   state (('1/2', '1/2'), ('1/2', '1/2')) 1123
+   state (('-1/2', '-1/2'), ('-1/2', '-1/2')) 1123
+   state (('-1/2', '-1/2'), ('0', '0')) 907
+   state (('1/2', '1/2'), ('0', '0')) 907
+   state (('0', '0'), ('-1/2', '-1/2')) 338
+   state (('0', '0'), ('1/2', '1/2')) 338

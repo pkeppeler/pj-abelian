@@ -366,6 +366,66 @@ would be a P2-type identity, via the inverse forest step in the current circle's
 - Estimate: 1 to 2 days to set up and test. The outcome is uncertain.
 - Even if it succeeds, it proves NL (the face), not canonical source nesting (JC 2.34).
 
+### 7.4 Data probe: is the rank-1-descent induction viable? (`nl_descent.py`, logs `nl_descent_300.log`, `nl_descent_600.log`)
+
+**Verdict: FINITE on the generic part, NOT closed at the exits.** This is a probe, not a proof.
+
+**Scope.** The probe covers 4 of the 12 even-s types: (Annals, i = 1) and (mirror, i = 3), each with s = 0, 2. These are
+the types where c usually EQUALS a single Y-piece. The other 8 (the C2 cell at Annals i = 3 / mirror i = 1, and the
+straddling C1 cell at i = 2) were not probed. For them, c must first be decomposed (sec. 7.3).
+
+**State and steps.** The state is d = cent(c) − cent(A), as an exact linear form a·V21 + b·V32 in the current tile
+A's stored parameters.
+- The initial state comes from Def. 7.1 / e.leftdecomp.
+- A step into A's T1^σ piece is three operations:
+  - subtract σ·w_1;
+  - apply L23 P2's inverse forest step, v21 = U21 − i·U32, v32 = U32;
+  - cyclically rotate to the new circle's stored labels, by r ∈ {0, 1, 2}, read from the circles.
+- **Every step is validated**: the form evaluated at the real circle equals the real offset. This holds on 1,180 / 1,180
+  steps at 300 and 4,736 / 4,736 at 600.
+
+**Numbers.**
+
+| | c0 <= 300 | c0 <= 600 |
+|---|---|---|
+| rows (4 types) | 296 | 1,032 |
+| distinct states | 6 | **6** |
+| distinct (state, σ, r) transitions, including terminal moves | 20 | **20** |
+| next state a function of (state, σ, r) | yes | yes |
+| σ (the piece entered) a function of the state | yes, no state uses both signs | yes |
+| a step into a non-rank-1 piece before the end | 0 | 0 |
+| descents ending with c EQUAL to a piece | 236 | 712 |
+| descents leaving the single-piece regime (c straddles A's pieces) | 60 | 320 |
+
+- **The six states**, in closed form: d = ±((1+i)/2)·v, with v ∈ {v21, v32, v13} of the current circle. That is,
+  ± (1+i)/2 times one of its three parent-pair vectors. The count does not grow from 300 to 600, while descent lengths
+  grow from 2-6 to 2-9 rank-1 steps.
+
+**The terminals are NOT generic identities.**
+- All 712 equality terminals occur at the c0 = 4 root (4; U, U', L), with c a unit square:
+  - 356 at the root (4, (7, 4)) and 356 at (4, (1, 4));
+  - the final piece is slot 1 in 356 rows, slot 2 in 174, slot 3 in 182.
+- At the root, d − σ·w_j is a NONZERO form that vanishes at the root's own degenerate parameters (the line parent).
+  So the base case is a finite evaluation at the two root quadruples, the same ROOT4 R20 closed. It is not an identity.
+
+**What would grow / stay open.**
+- The 320 straddle exits. The descent reaches a tile A in which c lies but crosses A's pieces. At 600 these A are:
+  - Ford: 232 rows, with c of curvature 4 or > 4;
+  - Diamond: 68 rows;
+  - generic with one unit parent: 20 rows. These appear at 600 and not at 300, so they are inside the generic regime.
+- Only 2 automaton states occur at straddle points. But continuing needs c's OWN decomposition against A's pieces, at
+  Ford/Diamond A (11.14/11.15 base families: Ford by q, Diamond by k) and at those 20 generic A. That second phase was
+  not probed, so its finiteness is unclear.
+
+**If built, the induction would need:**
+- (a) the 6-state / 20-transition table. Each transition is a composition of Def. 7.1 offsets, P2's inverse forest step
+  and a cyclic relabelling, so about 20 P2-type identities. They are computed symbolically in the probe already.
+- (b) a finite root check: 2 quadruples x the reachable (state, j, σ).
+- (c) the straddle exits: a containment argument for c inside a Ford / Diamond / unit-parent tile A, uniform in the
+  family parameter. This is not an identity table, and it is the real remaining work.
+- (d) the 8 unprobed types (C2 / C1 cells), where c is not a single Y-piece.
+- Even when complete, this gives NL (face identity), not the canonical source nesting JC 2.34 needs.
+
 ## 8. Files
 
 - `dt2b_sym.py`, `dt2b_sym.log`: the identity tables (S), (L), (C). `# RESULT PASS`, 73 checks. It runs in about 1.5 s
@@ -373,6 +433,7 @@ would be a P2-type identity, via the inverse forest step in the current circle's
 - `dt2b_mut.py`, `dt2b_mut.log`: the mutation test, 8/8.
 - `dt2b_cmp.py`, `dt2b_cmp.log`: the comparison with `lines/L27/dt2b_sym.py`. It takes the file's path as an argument and defaults to `../L27/dt2b_sym.py`.
 - `even_cond.py` (logs `even_cond_sym.log`, `even_cond_val600.log`, `even_cond_mut300.log`): the conditional even-s table and its VAL. `nest_depth.py` (log `nest_depth_600.log`): the negative depth measurement for NL.
+- `nl_descent.py` (logs `nl_descent_300.log`, `nl_descent_600.log`): the rank-1-descent probe (sec. 7.4).
 - `dt2b_val.py`: the VAL, modes `log`, `rows K`, `chains K`. Logs `dt2b_val_log600.log`, `dt2b_val_rows600.log`,
   `dt2b_val_chains1500.log`. It reads L23 `annals_succ` / `annals_odo` read-only, and its matcher is copied from L27
   `ydeep.py`.

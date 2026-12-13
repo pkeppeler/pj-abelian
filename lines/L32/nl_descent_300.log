@@ -1,0 +1,33 @@
+   ('VAL form = real offset', True) 1180
+   ('c in both T1+ and T1-', False) 884
+   ('descent length (rank-1 steps)', 2) 64
+   ('descent length (rank-1 steps)', 3) 96
+   ('descent length (rank-1 steps)', 4) 48
+   ('descent length (rank-1 steps)', 5) 20
+   ('descent length (rank-1 steps)', 6) 8
+   ('straddle: A kind', 'Diamond', 'c curvature', 4, 'after rank-1 steps', 2) 16
+   ('straddle: A kind', 'Ford', 'c curvature', '>4', 'after rank-1 steps', 2) 4
+   ('straddle: A kind', 'Ford', 'c curvature', 4, 'after rank-1 steps', 2) 32
+   ('straddle: A kind', 'Ford', 'c curvature', 4, 'after rank-1 steps', 3) 8
+   ('terminal A kind', 'Ford', 'zero form', False) 236
+   ('terminal A', (4, (1, 4)), "c's circle curvature", 1) 118
+   ('terminal A', (4, (7, 4)), "c's circle curvature", 1) 118
+   ('terminal piece slot j', 1) 118
+   ('terminal piece slot j', 2) 58
+   ('terminal piece slot j', 3) 60
+   ('terminal: c = piece T_j^sigma of A; d - sigma w_j is the zero form', False) 236
+   ('type rows', ('A', 1, 0)) 58
+   ('type rows', ('A', 1, 2)) 58
+   ('type rows', ('M', 3, 0)) 90
+   ('type rows', ('M', 3, 2)) 90
+   c straddles pieces of A (not a single-piece row) 60
+distinct states (forms a V21 + b V32): 6
+distinct (state, sigma, r) transitions: 20 ; next state a function of (state, sigma, r): True
+sigma a function of the state: True ; states with both signs used: 0
+distinct states at straddle points: 2
+   state (('1/2', '1/2'), ('1/2', '1/2')) 276
+   state (('-1/2', '-1/2'), ('-1/2', '-1/2')) 276
+   state (('-1/2', '-1/2'), ('0', '0')) 225
+   state (('1/2', '1/2'), ('0', '0')) 225
+   state (('0', '0'), ('-1/2', '-1/2')) 89
+   state (('0', '0'), ('1/2', '1/2')) 89
