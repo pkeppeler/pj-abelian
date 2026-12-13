@@ -29,7 +29,7 @@ label (or a refereed project result); **[conjecture]** = not proved.
   - SE is a statement about the values Lap g(x), plus a local sign at the remaining "two-exit" points.
   - At the unknown points U + Λ, SE is the same statement as (LB), not an independent input.
 - What remains is a **sign** statement (LS): u_P >= 0 at a neighbour one step off T(P).
-- **LS is pinned down (sec. 7).** It holds at every two-exit configuration without an "FD split step" on P's
+- **LS is pinned down (sec. 6).** It holds at every two-exit configuration without an "FD split step" on P's
   ancestor chain at x: 119,168 of 119,168 to c = 300, 0 conflicts. Every failure (11,336) has such a step.
 - **Under that predicate, LS follows from SG and MT0** [proved reduction]. So the analytic core is SG (+ MT0) alone.
 - **Obstruction (sec. 4.2).** At a split seam end of a Ford tile, the local data a comparison argument sees match an
