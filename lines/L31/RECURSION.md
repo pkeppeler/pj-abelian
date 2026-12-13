@@ -34,9 +34,12 @@ piece).
 * **The remaining wall, stated precisely.** What fixes the one free integer per ladder level? The equations come only
   from piece contacts, and the contact graph is a ladder, so the missing equation must come from the textured web
   filling each quadrilateral gap (Y_k, Y_{k+1}, P_{k+1}, P_k). In the continuum this gap is the Farey segment of
-  L10/L12's seam between ladder levels k and k+1. [conjecture] The integer version of that Farey (Stern-Brocot) seam
-  closure supplies the missing equation. If so, c(W) is computable by a nested recursion of depth O(log W) per gap
-  over O(log W) gaps.
+  L10/L12's seam between ladder levels k and k+1.
+  - [measured, sec. 2.5] The largest web pieces are periodic LPS pieces with Hessians (-1 + 1/q^2, 1, -p/q) (P side)
+    and (-2 + 1/q^2, 2, -p/q) (Y side). The ladder pieces are the q = 1 members.
+  - [conjecture] The integer adjacency rules for these Ford-type pieces along the Stern-Brocot tree (the Annals
+    9.6 / (UA) / (E) statements L21-L27 work on) supply the missing equation. If so, c(W) is computable by a nested
+    recursion of depth O(log W) per gap over O(log W) gaps.
 * **No predictions pre-registered**, including W = 28800: no candidate fits the table yet.
 
 ## 1. Pipeline (all under lines/L31/)
@@ -57,7 +60,18 @@ piece).
     Q_P = y(y-1)/2 - kxy.
   - Up to 8 cells of area >= 8 are stored per piece, with area and bounding box.
 * `build_data.py`: merges work directories into data/; refuses any width whose hs.c row is not certified.
-* Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A).
+* **data/table.tsv columns (kept stable for L28):**
+  - W, c, MY, b, yd, pd, s0: as in L16's cW.tsv (yd = ydef, pd = pdef);
+  - dxxc: dxx v at (xc, 1);
+  - Y{k}_a, Y{k}_b and P{k}_a, P{k}_b for k = 0..5: slopes (a, b) of the tangent cell of piece Y_k / P_k. If a piece
+    has several tangent cells, this is the one of largest area. "-" means no tangent cell was found.
+  - The constant is fixed by tangency: e = T(-a-1) for Y, e = T(-b) for P.
+  - Contact points: x = -a on the top wall (Y), y = -b on the side wall (P).
+  - All cells, with constants, areas and bounding boxes, are in data/feats.jsonl.gz (keys Y0..Y9, P0..P9; 't' =
+    tangent slopes and area; 'cells' = [a, b, e, area, xmin, xmax, ymin, ymax]).
+  - P1 in the table is the largest tangent cell. For (C), use the tangent cell that touches P0 (contact_rules.py
+    does this).
+* Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `classify_failures.py` (3 min), `web_hessians.py` (3 min).
 * Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`.
 * Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
   (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
@@ -93,8 +107,8 @@ piece).
   - s is the saddle value.
   - s = 0 means the two pieces meet in a cross of two axis-parallel lattice lines through the integer point
     (b_B - b_A, a_B - a_A). This is the discrete form of two pieces touching at a point.
-* For a rung (P_k, Y_k), the quadratic part of the difference is (y^2 - x^2)/2 (plus (j-k)xy for other pairs). With s defined as the value at the
-  critical point, computed exactly), s = 0 means a cross of two diagonal lattice lines.
+* For a rung (P_k, Y_k), the quadratic part of the difference is (y^2 - x^2)/2. With s defined as the value of the
+  difference at its critical point (computed exactly), s = 0 means a cross of two diagonal lattice lines.
 * **Contact graph (G) [cert on extracted cells, 3..1479].** Exact zero-saddle contacts occur for these piece pairs
   (number of widths):
   - P0-P1 1379, Y0-Y1 1355, P1-P2 1303, Y1-Y2 1275, P0-Y0 1242, Y2-Y3 1163, P1-Y1 1149, P2-P3 1124, ...;
@@ -122,6 +136,21 @@ piece).
     "neither" cases are mostly W < 60, where the pieces do not exist yet; the rest are probably extraction limits.
   - Through the upper cell, the contact equation links c, pd and P1's cell. With L16's centre-column identities
     (T(c+1) = R + pd), this still determines c from local integer data.
+* **Classification of the widths without (C) or (C')** (W >= 60 in 3..1479; `classify_failures.py`). Of 1420
+  widths:
+  - (C) applies in 1293;
+  - P1 touches only P0's upper cell in 69;
+  - P1 touches P0's tangent cell through a non-tangent P1 cell in 6;
+  - no contact is found among the stored cells in 52.
+  The 40 of these 52 with W <= 805 were recomputed with "loose" cells (no 3x3-uniform requirement, so thin cells
+  1-2 lattice steps wide are kept). A contact counts if the zero-saddle equation holds AND both cells come within 3
+  steps of the cross point.
+  - Result: a contact exists in 40/40 widths. The P0 side uses the tangent cell (offset (0,0)), the upper cell
+    ((0,1), the P defect) or the (1,1) cell (across a vertical and a horizontal defect line).
+  - Control, with P0's constant shifted by -1, +2, -2, +3: 3, 3, 4, 0 out of 40. Shift +1 gives 21/40, a
+    near-degeneracy next to the cross point.
+  - So these failures are extraction limits (thin P1 cells), not missing contacts [measured]. In them the P1 contact
+    cell is thin and not tangent, so c comes from the general contact equation below, not from (C).
 * General contact equation, for a P1 cell (a, b, e) touching P0's tangent cell: m = c + 1 solves
   m^2 + m - 2Am - 2(Ab + e) = 0 with A = W + 1 + a. For a tangent cell the discriminant is a square, and the root
   gives (C).
@@ -146,7 +175,27 @@ piece).
     one Sturmian digit: the change events of level 2 come at gaps 1-3, of level 3 at gaps 1-6, of level 4 at gaps
     1-12, and each level-(k+1) value has 1-6 preimages.
 
-### 2.5 The Y defect on the centre column is a tropical edge [measured on W = 1000..1019]
+### 2.5 The gap webs contain Ford-type LPS pieces at Farey fractions [measured] (`web_hessians.py`, about 3 min)
+* Sampling the textured regions at W = 1000 and 1100 (left half, rows < 0.45 W), exact averages over full period
+  cells give the following frequent periodic pieces.
+* P side: Hessian (dxx v, dyy v, dxy v) = (-1 + 1/q^2, 1, -p/q).
+  - Examples: (-3/4, 1, -1/2), (-8/9, 1, -1/3), (-8/9, 1, -2/3), (-3/4, 1, -3/2). Period covolume q^2.
+* Y side: (-2 + 1/q^2, 2, -p/q).
+  - Examples: (-7/4, 2, -1/2), (-17/9, 2, -1/3), (-17/9, 2, -2/3).
+* A third family with trace 1/12 and covolume 12: (-2/3, 3/4, -1/2), (-5/3, 7/4, -1/2), (-1/4, 1/3, -3/2).
+  Probably the pieces between the P and Y families (seam proper); not identified yet.
+* The ladder pieces are exactly the q = 1 members of the first two families: P_k = (0, 1, -k), Y_k = (-1, 2, -k).
+  The trace of the Hessian is 1/q^2.
+* So the web in the gap between ladder levels k and k+1 contains Ford-type pieces at Farey fractions
+  p/q in (k, k+1). This is the discrete version of L10/L12's Farey seam, and these are LPS circle pieces whose
+  odometers the Annals construction gives (L20/L23 code).
+* Caveat: 85% of non-uniform samples have no two periods of length <= 12. Those are smaller pieces, boundaries and
+  defects, so this identifies only the largest web pieces.
+* Consequence for the wall: the missing equation per level should be the integer adjacency rule between a Ford web
+  piece and its two Farey parents (for q = 2, the ladder pieces themselves), applied down the Stern-Brocot tree. That
+  is the Annals Lemma 9.6 / (UA) / (E) circle of statements that L21-L27 are proving. [conjecture]
+
+### 2.6 The Y defect on the centre column is a tropical edge [measured on W = 1000..1019]
 * Inside Y_0, v - Q is the minimum of a few integer affine functions. At W = 1000 its cells are:
   - (-501, -870, 125250) above row 145;
   - (-501, -871, 125395) below row 145;
@@ -190,6 +239,16 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
   (round(lambda W) = 520). Witness: (y, x) = (9, 26), with values 0 vs 1.
 * Neighbouring widths agree further: r(1000, 1001..1003) = 73.
 * The webs look alike between W and lambda W. The difference is in the defect lines inside the uniform pieces.
+
+### 3.3b Summary: the renormalisation is exact deep in the ladder and broken near the top
+* Cell level: exact lambda-self-similarity of the corner configuration holds only on O(1) squares. Here: side <= 25 at
+  W = 1000 (sec. 3.3). L30's corner_check (WINDOW.md 4.1): side 13, 3, 9, 22 at W = 100, 150, 200, 400, using
+  f = v_W + x(W'-W) - xy with W'+1 ~ (W+1)/lambda.
+* Piece level: tangent(fam_k)(W) = tangent(fam_{k-1})(W') holds for 57-100% of widths at k >= 3. It fails at k = 1
+  (0-1%) and mostly at k = 2 (10-12%) (sec. 3.4).
+* No single partner W' reproduces all levels >= 3 (sec. 3.4 (C)).
+* So the renormalisation W -> lambda W is exact deep in the ladder and broken near the top. The window, i.e. c, lives
+  at the top: c = 2W + 2a1 + b1 reads it from level 1.
 
 ### 3.4 Piece-level renormalisation [measured hit rates; cert for the exclusions] (`ladder_tests.py`, table 3..1479)
 * (A) Hit rate of tangent(Y_k)(W) = tangent(Y_{k-1})(W') for some |W' - round(lambda W)| <= 12:
