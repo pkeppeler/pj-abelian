@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:52Z (L23 196bb5e M54, 43b755d M55; L14 b2307e1; P1 b0964be; merged e3355c7)
+
+- **L14 33600x(3/2) PRE-REGISTRATION, logged before the run ends** (run started 21:50:40Z, ETA about 02:30Z; PREDICTIONS.md at b2307e1):
+  - cap = 22896, the only integer in h(W+1) + [-0.12, 0.93] = [22895.50, 22896.55];
+  - crease_last_Y0_row y = 6346 by L14's narrow band [0.13, 1.32]; {6346, 6347} by L1's band [-0.3, 1.8]. Here beta_crease = (y + 1.5)/(W + 1);
+  - settings: V + 0.6 env5, margin 672, no peeling, measure_lean.
+- **L14 env5.npy is committed** (sha256 04dc1ba0..., 540 kB, matches).
+  - Correction to L14's earlier description: the 4800 and 9600 inputs come from the earlier depth-6 run, which undershoots in wall gaps, so env5 is more conservative there.
+  - The rebuild via make_env5.py reproduces it to 9e-10.
+  - The orchestrator's independent rerun of seed.py 28800 is queued.
+- **L23 M54 (EF-4), first pass (REPORT 11.19) [cert 600].**
+  - At every face with Ford or Diamond centre quadruple and Ford two-square U with a same-sign split, both partners exist: 1984 faces (Ford 1912, Diamond 72), 0 failures. This is trace-free, so it covers every (P) trace.
+  - Obstacle: owners' subtiles depend on C2's own Farey parents, so the two-parameter 11.14 cell method does not close it.
+  - Planned fix: a corner-block lemma, reducing the claim to Farey/affine identities via the Ford forest recursion.
+  - The c4 = 0 centre case needs a separate check. Slopes are not started.
+  - Sense: the partner check is square-level. At E2/E4 the contact is a single vertex, so Ford-level T6/6.1 uses must be in the EDGE sense.
+- **L23 M55:** R15's round-2 fixes are applied (Prop. A local form, scope split, (F2) citations, docstring). R15 is asked to confirm.
+  - P4 at mirror and one-unit-parent Q: L23 estimates a short write-up citing 11.11(a), P1m/P2m and R16's kappa, and is doing it next, before the (EF-4) lemma.
+- **P1 b0964be:** row 29 per R15 round 2 (volatile); ISSUES I8.
+
 ## 2026-12-13 21:51Z (R16 21c2ba6 on L24 steps 2-3; L24 3630ece; merged 9548ca5)
 
 - **R16 on L24 (R1-base) steps 2-3 (5283a39):**
