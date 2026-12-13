@@ -175,6 +175,9 @@ parent), tracking all three members as actual pieces: circle, translation, and s
 
 ## 4. (S-trace): actual members carry the figure slopes (L23 REPORT 11.23) [proved, given sec. 2]
 
+**Referee:** R22 (referee_23 sec. 9): PASS WITH FIX. The fixes are applied at the end of this section: the {R, T} count
+is quoted as the substantive one, and the mutant logs are regenerated.
+
 **Statement (11.23).** L23 certifies (S-inst), LAT and SLOPE at the terminal faces with Annals' **figure** slopes of
 G(q):
 - T_i^±: Def. 9.3, ±(a_kj + i a_kj)/2;

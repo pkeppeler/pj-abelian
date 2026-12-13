@@ -240,7 +240,8 @@ integers, so the chain terminates.
 
 **(EF-4) is not closed by this note (R24 2.2).** Sec. 2's table should not be read as "(EF-4) done". On the JC path:
 - (EF-4) tile part at chain terminals: L23 11.21 (a), (b), (d) [proved]; at centres 11.21 (c).
-- (EF-4) lattice clause: L23's hand sketch, not claimed (11.21 "Status").
+- (EF-4) lattice clause: [proved] by L23 11.24 (R20 PASS). The first version of this line said "hand sketch, not
+  claimed", reading 11.21's superseded Status paragraph. Corrected; see sec. 8.
 - (EF-4) slope clause: proved given (S-inst) per R20 sec. 15; (S-inst) is closed by SINST (R22 PASS WITH FIX, fixes
   applied). The status of the slope clause is as L23 / R20 state it, not settled here.
 - (EF-4) at post-Diamond c = 4 splits: OPEN (sec. 6 A4; L24).
@@ -284,3 +285,34 @@ with R24's own sed expressions at 600: all four exit 1 with RESULT FAIL, and the
   1500: RESULT PASS.
 - At K = 300 `pchain_check` FAILs by design: no non-terminal T5 row exists there (R24 noted this), so the "step 2
   exercised" gate cannot be met. Certificates are quoted at 600 and 1500.
+
+## 8. (EF-4) on the JC path: status by terminal kind (read from L23 11.21/11.24, L24 LAP 14.9, SINST)
+
+**Correction to sec. 7.** Sec. 7 called the (EF-4) lattice clause "L23's hand sketch, not claimed". That reading
+came from 11.21's "Status" paragraph, which 11.24 (M62) supersedes. 11.24 proves LAT at every chain-terminal kind
+(EDIR + LINE + PAIR, or finite with unit C), and R20 (referee_21 sec. 15) gives 11.24 PASS with two wording fixes. R24
+read it correctly.
+
+**Is 11.24's LAT the lattice clause JC consumes? Yes.**
+- JC 2.27: the partner sits at translation t(S_i) + r_i e_i, and is "lattice-related to S_i (translation in Λ, slope
+  difference A v)".
+- 11.24: Δcent = r e = ±q_C u_L = ±v_{L0}(C) ∈ Λ_C (EDIR: e is parallel to the line axis, and r = q_C), and
+  Δslope = ±a_{L0}(C) = A_C Δcent.
+- So "translation in Λ" is LAT and "slope difference A v" is SLOPE, with the same Δcent.
+- For a unit C (Diamond- or ROOT4-centred, post-Diamond) Λ_C = Z², so LAT is immediate. SLOPE uses a(P, C) = A_C v(P, C)
+  for P a line or unit (REPORT 10.15(1)) in place of Lemma 5.2.
+
+| terminal kind on junction chains | tile part | lattice part (LAT) | slope part (SLOPE) |
+|---|---|---|---|
+| **Ford, c > 4** (8,352 at 1500) | [proved] 11.21 (a) (`annals_ef4_sym`); R21 PASS WITH FIX (referee_22 sec. 2) | [proved] 11.24 (EDIR + LINE + PAIR; INDEP with the cell step); R20 PASS (referee_21 sec. 15) | [proved given (S-inst)] 11.24 (TWIN = SINST's τ + Lemma 5.2 [cited], [cert] L101); (S-inst): SINST [proved], R22 PASS WITH FIX (fixes applied) |
+| **ROOT4, Ford c = 4** (480) | [proved, finite] 11.21 (d) (`annals_ef4_root4`, R21's `r22_ef4_c4ford.py`); R20 / R21 fix items | [proved, finite; unit C, Λ = Z²] 11.24 | [proved given (S-inst)] 11.24: finite exact check 24/24 + J-invariance (10.15(1)); (S-inst) as above |
+| **Diamond-centred, A_n = the c = 4 Ford parent** (1,712; 11.21 (b) "Diamond Q") | [proved, finite] 11.21 (b) (`annals_ef4_diam`); R21 PASS WITH FIX (referee_22 sec. 2.6) | [proved, finite; unit C] 11.24 | [proved given (S-inst)] 11.24: finite exact check in Q's a-vectors 24/24 + J-invariance; (S-inst) as above |
+| **post-Diamond c = 4 split** (Diamond-centred with A_n a Diamond, descended by L24 10.4; 1,760) | [proved for 2 <= k <= 26, cert for k > 26] L24 LAP 14.9 (relabelled at 1b0eedf; `ef4diam`, `ef4chain`; gated, mutant FAIL); referee R25 pending. It rests on L24 Lemma 10.4 (also R25 pending) | [proved: unit C, Λ = Z²] (LAP 14.9 sec. 1: trivial for units) | **OPEN** (LAP 14.9: "not claimed", as in 11.22). Not covered by 11.24, whose tables are at chain terminals, nor by SINST, which stops at the chain terminal; the partner pairs here come from 10.4's descent below the terminal. Possible route: the partners are depth ≤ 1 units of the terminal members (actual pieces, SINST H_n) and S_i is reached by 10.4's affine-in-k descent, so a τ argument along that descent with AFF may work. Not attempted. |
+| **c4 = 0 centre** (216 at 600) | [proved] 11.21 (c) (`annals_ef4_c4z`, 12 sympy cases + 21 cells); R21 PASS WITH FIX | [proved] 11.24 | [proved] 11.24: all pieces are T0's own Def. 9.3 pieces, twin by construction, no (S-inst) needed. VAL 216/216 with hierarchy slopes |
+
+**Summary for JC's (EF-4).**
+- Tile and lattice parts: proved at every terminal kind, except that the post-Diamond tile part is [proved 2 <= k <= 26,
+  cert k > 26] (LAP 14.9) and awaits R25 (14.9 and 10.4).
+- Slope part: proved at the chain terminals and the c4 = 0 centre, given (S-inst) (SINST, refereed). Open at
+  post-Diamond c = 4 splits.
+- Lemma 5.2 (a_i0 = A_C v_i0) is [cited] from Annals with [cert] L101 to 1500; it is used for non-unit C.
