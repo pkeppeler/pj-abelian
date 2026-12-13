@@ -97,3 +97,17 @@ squares at x", is
 - **For (P)-D-entry.** The Diamond-slot case of (T7): a junction of T0 is never a split tip of a Diamond subtile.
   It uses the same objects, with the Diamond tips of W2.md sec. 7 in place of J_u. When L23's P4 table lands I will
   use its ρ's for the junction positions in the child's frame.
+
+## 5. Dependency ledger (status and commit of every input cited above)
+
+| input | statement | status | where / commit |
+|---|---|---|---|
+| L25 Lemma S | at a two-tile point of T0 \| T0' (c_i > 1), every C_i tile owning a square is an interior string tile, one L\*-class; the face walk covers π | [proved mod cited Annals 8.1, 8.2, 9.7, 9.8, Thm 7.4] | lines/L25/CHAINS.md sec. 4.2; latest revision 44db0ce |
+| L25 Lemma C2 | interior vertices of a touching path are owned by the two tiles only | [proved] | CHAINS.md sec. 1; 44db0ce |
+| UPRIME (G) | faces of the unit graph with diagonal δ have a unique common vertex ρ | [proved] | lines/L27/UPRIME.md sec. 1; b3b4bc8 (invariant δ: fbdb4ee) |
+| (PA) | interior string tiles are iterated subtiles (c_i > 1) | [proved given 8.1 concatenation] | L23 REPORT 9.4 (05a6de8); 8.1 concatenation by L23 10.7 + L27 STRINGS.md |
+| (PA_1) | the same at c_i = 1, with the invariant δ | [proved under δ; cert 600] | L23 REPORT 10.15(4) (2b70b5e and later) |
+| 9.7 / DEC slopes | string offsets and slopes | [proved, symbolic] | L23 REPORT 9.4 (05a6de8) |
+| 1 - i slope step | consecutive unit string tiles are L\* | [proved], two proofs | L27 UPRIME.md sec. 5 (c7562d4); L23 REPORT 10.15(1) |
+| Thm 7.4 / T3 / T4 | touching graph triangular; no vertex in four tiles (c > 1); touching triples | [cited, Annals] | L23 REPORT secs. 5, 7 |
+| STRINGS (U), (F), Corollary | string closed form | [proved; refereed R14 PASS] | lines/L27/STRINGS.md (dd04697 ff.) |
