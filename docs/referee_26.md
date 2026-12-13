@@ -2,7 +2,9 @@
 
 Scope: L24 `lines/L24/LAP.md` sec. 10.4, Lemma 10.4 (around line 1201), its frame (sec. 4 / sec. 8.5 piece model), its
 machine proof `lines/L24/dcz3.py` (log `dcz3.log`), and the `fordiface.py` step it uses. Read at 99f9ccf.
-Task 2 ((EF-4) at post-Diamond Ford splits) is not covered here; it waits for L24's proof.
+Added scope (orchestrator, after Task 1): LAP sec. 10.4 Theorem 10.3, (P) + (B) ⟹ (FS) (sec. 6). Task 2: L24 LAP
+14.9, (EF-4) at post-Diamond Ford splits (sec. 7), read at 2648986 (14.9 relabelled; L24 commits 2f56c83, 9d11011,
+a9df478, merged e9b0937), with L23 at 8870f90.
 
 Files: `analysis/referee_26/`
 - `dcz3_rerun.log`, `fordiface_rerun.log`: reruns from a clean `git archive HEAD lines` copy;
@@ -18,6 +20,12 @@ Files: `analysis/referee_26/`
 | 2. Reduction to z3: hypotheses, "all k >= 2", fordiface step | **PASS WITH FIX** (F4, F5). Uniform in k, no finite-k gap. Two inputs are used but not encoded or cited in the lemma |
 | 3. `dcz3.py` as a certificate: rerun, mutants, non-vacuity, scope | **PASS WITH FIX** (F6, NITs) |
 | 4. Proved / cited / certified | table in sec. 4 |
+| 5. Theorem 10.3 ((P) + (B) ⟹ (FS)) as an implication | **PASS WITH FIX** (T1, T2) |
+| 5'. Theorem 10.3 as the route to (N1) [N14] with (P) from PCHAIN | **FAIL as cited** (T3): PCHAIN does not prove L21's (P). Repair: (N1) follows from PCHAIN + CEN + Thm 10.1 directly, without Thm 10.3 |
+| 6. Task 2 (EF-4) post-Diamond, item 1 (requirement) | **PASS WITH FIX** (E1, E2) |
+| 6. item 2 (affine-in-k lift) | **not a proof for all k**: affinity proved, case constancy certified only. L24's relabelled status at 2648986 is right; one leftover bullet still claims more (E3) |
+| 6. item 3 (inputs) | **PASS** (statuses in sec. 7.3) |
+| 6. item 4 (gating, scope) | **FAIL as written** (E4: the enumeration misses 816 of the 1,760 chain cases). PASS WITH FIX once extended; I ran the extension and it passes to c = 1,500 |
 
 Net status of Lemma 10.4: **proved, given the cited Diamond piece model (Annals Lemma 4.5 / 4.6) and the FD-ID +
 ρ/shift transfer of LAP 8.5 ([cited] + [cert])**. That is the same footing as (DS) (R15, referee_15 sec. 3). The
@@ -178,3 +186,149 @@ an item; this is the first. With G5, DC3 no longer needs it.
 
 None of these changes the conclusion. Lemma 10.4 supports what PCHAIN (D') and Theorem 10.3 take from it, once F1-F5
 are written in.
+
+## 6. LAP sec. 10.4, Theorem 10.3: (P) + (B) ⟹ (FS)
+
+Read at 2648986. Sec. 10.4 is unchanged since 99f9ccf. (P) is taken as given, per the orchestrator.
+
+**The implication, step by step.**
+- *Start.* Y = A generic with (x, k) ∈ Ω(C_A). At a T0 junction with A generic this is true by the definition of Ω
+  (Ω is built from those junctions). So (B) clause 1 is a tautology there, not an input. PASS.
+- *(P)(i): a C_i string tile U owns both squares, and U is on A's tower.* PASS. U is a piece of Y's hierarchy owning
+  both squares, hence a tower piece. This needs (P) to be transported from T_C's canonical frame to the placed Y
+  (Def. 9.3 equivariance / FD-ID for generic circles). Implicit; it should be cited (T1).
+- *Levels strictly between Y and U do not split (one-piece lemma, JC 2.22).* PASS. JC 2.22's setting is "generic Y at
+  a two-tile point", but its proof ("Z's level-1 ancestor owns both squares") uses neither, so applying it "whatever
+  the kind" is valid. Say so.
+- *At U.*
+  - Generic: repeat with (x_U, k_U) ∈ Ω(C_i). Termination: curvature strictly decreases. PASS.
+  - Ford: x_U is a same-sign seam end. U owns both squares and its children separate them, so U is the split level.
+    PASS.
+  - Diamond: x_U is one-owner, so Lemma 10.4 applies. This needs "one-owner ⇒ not a tip", which is missing from L24
+    (F2 above; proved here as G2). With it, PASS.
+- *A Ford or Diamond (via (B), Lemmas 10.5, 10.4).* PASS. For A Diamond, x is a two-square boundary vertex because A
+  owns exactly two squares there.
+- *Conclusion (FS).* At the unique split level F (Theorem 10.1 step 1), x is a same-sign seam end. Then fordiface
+  puts the outside squares in F ± v(line, F). Those squares are outside A, hence outside F, so this is exactly (FS).
+  PASS.
+- **T1:** cite the frame transport for (P), and the kind-independence of the one-piece lemma.
+- **T2:** add "one-owner ⇒ not a tip" (= F2) to the Diamond clause.
+
+**T3: the route to (N1) as now cited is a type mismatch.** PROOFMAP N14 reads "(N1) via Theorem 10.3, with (P) from
+PCHAIN". But PCHAIN does not prove L21's (P) (JC 2.24).
+- PCHAIN proves (G') / (D') / (F') along the tower. It proves neither (P)(i)'s "C_i *string* tile" clause nor
+  (P)(ii)'s Ω-closure, and JC 2.51 (a) says these are not needed.
+- So Theorem 10.3's hypothesis is never discharged as stated. The conclusion still holds, by a shorter route that
+  bypasses Theorem 10.3:
+  - *junctions:* (G') + (D') + (F') say the unique split level on A's tower is a same-sign Ford seam end. Theorem
+    10.1 step 1 then gives N = 1, i.e. (N1). Equivalently, fordiface gives (FS).
+  - *c4 = 0 centre:* CEN (JC 2.41-2.42; proved given L23 11.16 FE, R19 PASS WITH FIX) says T1± each split same-sign at
+    x. That is the split at A itself, so Theorem 10.1 step 1 again gives (N1).
+- Theorem 10.3 is then a correct implication that the main line no longer uses. **Fix:** re-cite N14 as "Theorem
+  10.1 step 1 + PCHAIN (junctions) + CEN (centre)", and mark Theorem 10.3 as superseded. Also: no referee report
+  covers Theorem 10.1 itself. Its step 1 relies on sec. 8.7's N ≤ 1 argument (FD-ID for the Ford layout). I read
+  step 1 and it is sound as a combinatorial argument. Step 2 is fordiface (PASS above).
+
+## 7. Task 2: L24 LAP 14.9, (EF-4) tile part at post-Diamond Ford splits
+
+Files (`analysis/referee_26/`): `r26_task2.py` (log `r26_task2_1500.log`) builds a probe of `ef4chain.py`, an
+extension of `ef4diam.py`, and four mutants, all in scratch.
+Reruns from clean extracts (L24 at 2648986, L23 at 8870f90): `ef4diam.py` 300 and 1500 and `ef4chain.py` 300 and 1500
+are byte-identical to their logs. `ef4chain_mut_300.log` is a filtered excerpt of the full mutant run: the lines it
+keeps match.
+
+### 7.1 The requirement (item 1): PASS WITH FIX
+JC 2.27 states (EF-4) in three parts:
+- the piece of circle C(S_i) at t_abs(S_i) + r_i e_i is an actual piece of C0's hierarchy;
+- it owns s_i';
+- it is lattice-related to S_i (translation in Λ, slope difference A v).
+
+L24 14.9 restates the first two exactly (r_i = 1 for units). The translation-in-Λ part is trivial for units (Λ = Z²).
+The slope part is not claimed, as at every other terminal (11.21 / 11.22). So "(EF-4) holds at post-Diamond splits"
+must always be written as "(EF-4) **tile part**".
+- **E1:** keep "tile part" in every citation, e.g. PCHAIN A4 and JC.
+- **E2:** 14.9 sec. 1 says "the two-square member U = A_n is a Q copy". **False in 816 of 1,760 chain cases** (sec.
+  7.4).
+
+### 7.2 The affine-in-k lift (item 2): not a proof for all k
+- *Is affinity proved?* Yes, for placements. Member and depth-1 piece centroids are affine in k by AFF (L23 10.12;
+  R14 PASS) and Def. 7.1. Poles are affine given SHAPE / SPLIT (cited; inputs refereed with DDU by R15).
+- *Does "seen at 24 values of k" plus affinity give all k?* **No.** The conditions that pick the case are not
+  equalities of affine functions. They are linear-integer membership predicates in (position, k):
+  - x is the unique common vertex of the three members;
+  - which pole x is;
+  - which member owns which square;
+  - which unit circle C(S_i) is reached after k − 1 Diamond descents. That can depend on k through the 180°
+    rotation of T^- pieces; L24's own `ucol` side fact, "(x + y) mod 2", is about exactly this.
+  Agreement at finitely many k does not make such predicates constant. Only the final "partner square = s_i'" step is
+  an affine equality, and it lifts only after the case is fixed. L24's relabelled status says exactly this ("case
+  constancy [cert k ≤ 26]"). R14's REL pigeonhole (L23 10.12) does not transfer: it bounds affine *targets*, not the
+  case selection.
+- **E3:** 14.9 still has a bullet saying ""It owns s_i'" is an equality of two affine functions of k, so it holds for
+  all k once it holds at 2 values". That is true only after case constancy. Qualify it or delete it.
+- **Route to a proof:** everything here is linear integer arithmetic in k once the placements are affine (Diamond
+  tiles as in `diamondz3.inT`, unit squares). A z3 encoding with symbolic k per pattern, as for dcz3/dsz3, would
+  prove case constancy outright.
+
+### 7.3 Inputs (item 3): PASS
+
+| input | status |
+|---|---|
+| AFF (L23 10.12) | proved, R14 PASS |
+| Lemma 10.4 (descent to the c = 4 split) | proved given the cited Diamond model and 8.5 transfer (this report, PASS WITH FIX) |
+| Def. 7.1 / 9.3 placements | cited (Annals) |
+| L23 11.22, members are actual pieces at the terminal | refereed (R20 referee_21 item 5; R21 referee_22 row 9 PASS) |
+| DT2(b) (scope: only T4 odd s / T5 even s at terminals) | proved, R21 |
+| DT1 (x is a pole of A_n) | proved given AFF, SHAPE, SPLIT; R20 PASS |
+| L23's `annals_odo` / `annals_succ.instance` as the model of the construction | the same implementation trust as 11.21 (b) "proved; finite" |
+
+"Proved for k ≤ 26 by exhaustive enumeration" is a finite exact computation on that model. That matches the
+project's convention for 11.21 (b).
+
+### 7.4 Gating and scope (item 4): FAIL as written, PASS WITH FIX
+
+**E4 (scope hole).** `ef4diam.py` admits only instances whose two-square member is a Q copy
+(`two[0][0] != Q.C: continue`). My probe of `ef4chain.py` 1500 records, at every post-Diamond terminal, whether A_n is
+Q:
+
+| A_n | T4 odd s | T5 even s | total |
+|---|---|---|---|
+| a Q copy | 944 | 0 | 944 |
+| Q's big Diamond parent D_{k-1} (c = 12..84 under Q = 24..112) | 176 | **640** | 816 |
+
+- So 816 / 1,760 (46%) of the real post-Diamond splits lie outside the enumeration that 14.9 calls a proof. That
+  includes **every** T5 case on chains.
+- Conversely, ef4diam's four T5 Q-copy patterns never occur on a chain.
+- `ef4chain` checks all 1,760 and they pass, so the claim is [cert to 1500] for everything. Only the "[proved k ≤ 26]"
+  scope is wrong.
+
+**Fix, run here.** I allowed the big Diamond parent as the two-square member (`r26_task2.py` EXT, 1500).
+- 288 more in-scope splits (T4 odd 96, T5 even 192) and 12 more patterns. Every pattern passes at every k it occurs
+  at, and every pattern with k ≥ 3 occurs at ≥ 2 values of k. RESULT PASS, 588 in-scope splits in all.
+- With that extension, "[proved for 2 ≤ k ≤ 26]" is justified for both member classes.
+- L24 should adopt it and state the two classes.
+
+**Mutants** (`r26_task2_1500.log`, K = 300). All four give RESULT FAIL, with the in-scope "(EF-4) both partners" count
+false on all 120 splits:
+- partner offset t − r e instead of t + r e;
+- e rotated 90°;
+- side r doubled;
+- scope parity flipped.
+L24's own mutant (the other child's circle) is weaker. Mine show the partner geometry is load-bearing.
+
+**Gates.** Non-vacuity is real (300 in-scope splits at 1500). The off-parity scope control fails (EF-4) (300 / 300 at
+1500), so the parity filter is load-bearing. NITs:
+- `ef4diam.py` records "split tile c = 4 and same sign" and "tower: not a unique owner" but does not gate on them.
+  Both are clean in the logs.
+- `ef4chain.py` is a copy of an *older* `pchain_check.py`. It lacks the current N1-N4, descent and same-sign-count
+  gates, and it exits 0 on FAIL. "Every gate passes, pchain_check's own included" means the older gate set.
+
+### 7.5 Status of (EF-4) tile part at post-Diamond splits
+
+| claim | status |
+|---|---|
+| all 1,760 chain cases to c = 1,500, both partners | **cert** (ef4chain) |
+| 2 ≤ k ≤ 26, A_n a Q copy (T4 odd s) | **proved** (finite enumeration on L23's model) |
+| 2 ≤ k ≤ 26, A_n = Q's big Diamond parent (T4 odd s, T5 even s) | **not covered by L24**; proved once ef4diam is extended (my EXT run passes) |
+| all k | **cert only**: affinity proved, case constancy certified to k = 26 |
+| slope part | open (as at all terminals) |

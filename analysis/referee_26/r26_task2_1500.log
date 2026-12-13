@@ -1,0 +1,68 @@
+== PROBE ef4chain 1500
+   ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c=12', 'split tile c=4', 'same sign', 'both partners') 288
+   ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c>12', 'split tile c=4', 'same sign', 'both partners') 832
+   ('POST-DIAMOND split (EF-4)', 'T5', 's%2', 0, 'Q c>12', 'split tile c=4', 'same sign', 'both partners') 640
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', False, 'A_n c', 12, 'Q c', 24, 'A_n is a parent of Q', True, 'kind', 'T4', 's%2', 1) 64
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', False, 'A_n c', 12, 'Q c', 24, 'A_n is a parent of Q', True, 'kind', 'T5', 's%2', 0) 448
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', False, 'A_n c', 24, 'Q c', 40, 'A_n is a parent of Q', True, 'kind', 'T4', 's%2', 1) 48
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', False, 'A_n c', 24, 'Q c', 40, 'A_n is a parent of Q', True, 'kind', 'T5', 's%2', 0) 128
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', False, 'A_n c', 40, 'Q c', 60, 'A_n is a parent of Q', True, 'kind', 'T4', 's%2', 1) 32
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', False, 'A_n c', 40, 'Q c', 60, 'A_n is a parent of Q', True, 'kind', 'T5', 's%2', 0) 64
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', False, 'A_n c', 60, 'Q c', 84, 'A_n is a parent of Q', True, 'kind', 'T4', 's%2', 1) 16
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', False, 'A_n c', 84, 'Q c', 112, 'A_n is a parent of Q', True, 'kind', 'T4', 's%2', 1) 16
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 112, 'Q c', 112, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 48
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 12, 'Q c', 12, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 288
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 144, 'Q c', 144, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 48
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 180, 'Q c', 180, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 16
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 220, 'Q c', 220, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 16
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 24, 'Q c', 24, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 192
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 264, 'Q c', 264, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 16
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 312, 'Q c', 312, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 16
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 40, 'Q c', 40, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 128
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 60, 'Q c', 60, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 96
+   ('R25 PROBE A_n Diamond: A_n circle == terminal Q', True, 'A_n c', 84, 'Q c', 84, 'A_n is a parent of Q', False, 'kind', 'T4', 's%2', 1) 80
+RESULT PASS
+== EXT ef4diam 1500 (Q copy OR big Diamond parent as the two-square member)
+  ('OUT of scope (T4 even / T5 odd: never on a chain)', 'split tile c = 4 and same sign', False, '(EF-4) both partners exist', False) 492
+  ('OUT of scope (T4 even / T5 odd: never on a chain)', 'split tile c = 4 and same sign', False, '(EF-4) both partners exist', True) 96
+  ('R25 two-square member', 'Q copy', 'T4', 0) 200
+  ('R25 two-square member', 'Q copy', 'T4', 1) 200
+  ('R25 two-square member', 'Q copy', 'T5', 0) 100
+  ('R25 two-square member', 'Q copy', 'T5', 1) 100
+  ('R25 two-square member', 'big Diamond parent', 'T4', 0) 96
+  ('R25 two-square member', 'big Diamond parent', 'T4', 1) 96
+  ('R25 two-square member', 'big Diamond parent', 'T5', 0) 192
+  ('R25 two-square member', 'big Diamond parent', 'T5', 1) 192
+  ('scope (T4 odd s / T5 even s: the rows chains use, DT2(b))', 'split tile c = 4 and same sign', True, '(EF-4) both partners exist', True) 588
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 1, 'big parent (slot 0)'), (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 1, 'unit slot 1'), (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 1, 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 3, 'big parent (slot 0)'), (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 3, 'unit slot 1'), (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T4', 3, 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 0, 'big parent (slot 0)', 'unit slot 1'), (1, 1, 2), 1) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 0, 'unit slot 1', 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 0, 'unit slot 2', 'big parent (slot 0)'), (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 2, 'big parent (slot 0)', 'unit slot 1'), (1, 1, 2), 1) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 2, 'unit slot 1', 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (1, 4)), (True, False, False)), ('T5', 2, 'unit slot 2', 'big parent (slot 0)'), (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 1, 'big parent (slot 0)'), (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 1, 'unit slot 1'), (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 1, 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 3, 'big parent (slot 0)'), (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 3, 'unit slot 1'), (1, 1, 2), 1) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T4', 3, 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 0, 'big parent (slot 0)', 'unit slot 1'), (1, 1, 2), 1) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 0, 'unit slot 1', 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 0, 'unit slot 2', 'big parent (slot 0)'), (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 2, 'big parent (slot 0)', 'unit slot 1'), (1, 1, 2), 1) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 2, 'unit slot 1', 'unit slot 2'), (1, 1, 2), 0) k values [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  PATTERN (((4, (7, 4)), (True, False, False)), ('T5', 2, 'unit slot 2', 'big parent (slot 0)'), (1, 1, 2), 2) k values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] all pass True k>=3 count 24
+  LIFT: every pattern passes at every k, and each k>=3 pattern has >= 2 k values: True
+  GATES: non-vacuous (588 splits), mutant detected (588): [True, True, True]
+RESULT PASS
+== MUTANTS ef4diam 300
+  Ma partner offset sign flipped: RESULT FAIL | ("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", False) 120
+  Mb e rotated 90 degrees: RESULT FAIL | ("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", False) 120
+  Mc partner side doubled: RESULT FAIL | ("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", False) 120
+  Md scope parity flipped: RESULT FAIL | ("(EF-4) both partners exist (actual pieces of the other members' hierarchies)", False) 120
