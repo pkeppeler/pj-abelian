@@ -1,0 +1,39 @@
+   ('NEG control (un-conjugated i^s) holds', 's%2', 0, True) 1696
+   ('NEG control (un-conjugated i^s) holds', 's%2', 1, False) 3360
+   ('PROBE Q_{j+1} == C1(Q_j)', True) 1696
+   ('PROBE chain end', 'terminal') 3360
+   ('PROBE chain started', 'T1+@0 T1-@0 T2+@0') 840
+   ('PROBE chain started', 'T1+@0 T1-@0 T2-@0') 840
+   ('PROBE chain started', 'T1+@0 T2+@0 T3-@0') 840
+   ('PROBE chain started', 'T1-@0 T2-@0 T3+@0') 840
+   ('PROBE face skipped (not all @0)', 'T1+@0 T1-@(0,1) T3+@(0,1)') 840
+   ('PROBE face skipped (not all @0)', 'T1+@0 T1-@(0,1) T3-@0') 840
+   ('PROBE face skipped (not all @0)', 'T1+@0 T1-@(1,1) T2+@(1,1)') 840
+   ('PROBE face skipped (not all @0)', 'T1+@0 T1-@(1,1) T2-@0') 840
+   ('PROBE face skipped (not all @0)', 'T1+@0 T2+@(1,1) T3+@(0,1)') 840
+   ('PROBE face skipped (not all @0)', 'T1-@0 T2-@(-1,-1) T3-@(0,-1)') 840
+   ('PROBE face skipped (not all @0)', 'T2+@0 T2-@(-1,0) T3+@(-1,0)') 840
+   ('PROBE face skipped (not all @0)', 'T2+@0 T2-@(-1,0) T3-@0') 840
+   ('PROBE level', 0, 'T4', 's=1') 1680
+   ('PROBE level', 0, 'T4', 's=3') 1680
+   ('PROBE level', 1, 'T5', 's=0') 584
+   ('PROBE level', 1, 'T5', 's=2') 584
+   ('PROBE level', 2, 'T5', 's=0') 232
+   ('PROBE level', 2, 'T5', 's=2') 232
+   ('PROBE level', 3, 'T5', 's=0') 32
+   ('PROBE level', 3, 'T5', 's=2') 32
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'FD/other', True) 2192
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'annalsQ', True) 584
+   ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'mirrorQ', True) 584
+   ('SI slope offsets = twin offsets', 'T5', 's%2', 0, 'FD/other', True) 1168
+   ('SI slope offsets = twin offsets', 'T5', 's%2', 0, 'annalsQ', True) 264
+   ('SI slope offsets = twin offsets', 'T5', 's%2', 0, 'mirrorQ', True) 264
+   ('actual member = configuration member (squares)', True) 5056
+   ('instance Y/Z identified', True) 5056
+   ('nest sub: actual Def. 9.3 child found', True) 2864
+   ('nest sub: target is', 'a T_Q copy') 2864
+   ('terminal', 'Diamond') 960
+   ('terminal', 'Ford') 2400
+   nest = 2224
+NEG control bites at odd s: True
+RESULT PASS
