@@ -302,7 +302,10 @@ two squares along an edge of π at x.
 Cited inputs (all refereed in R14):
 - (T) Thm 7.4 / T3 for C_i: for c_i > 1, 𝒯 is a tiling by discs whose touching graph G is the triangular lattice drawn
   affinely by centroids, with no vertex in four tiles. For c_i = 1, **R14-1**: in the string definition "touch" means
-  lattice adjacency ±1, ±i, ±(1+i), so G is again a triangular lattice.
+  lattice adjacency, i.e. the edges ±v(P, C_i) over the parents P. That is ±1, ±i and ONE diagonal, which depends on
+  the unit circle: ±(1+i) for (1, 1), ±(1-i) for (1, 1+2i) (L27 UPRIME.md, b3b4bc8). So G is again a triangular
+  lattice. The proof below uses only "G is a triangulation whose edges join lattice-adjacent tiles", so it holds with
+  either diagonal.
 - (L8.1) R^+ - R^- = v_ki - v_ji with (-v_ji, v_ki) a basis of Lambda_{C_i} (Lemma 8.1's offsets; L23 10.6-10.7,
   R14 sec. 0): the segment L = [cent R^-, cent R^+] contains no other centroid. (Only the offsets, not 8.1's
   concatenation, are used here.)
@@ -336,7 +339,10 @@ with T0' owning one square s, the π-edges at x are the two sides of s at x, so 
 the two neighbours are opposite. Finally x lies on the boundary of each member,
 since each member lies in T0 or T0' and x ∈ ∂T0 ∩ ∂T0'. ∎
 
-For c_i = 1 this is (U') of the earlier version: every square with a side on π is a unit piece of C_i, all pairwise
+Independent proof of the c_i = 1 case: L27 `lines/L27/UPRIME.md` (b3b4bc8 on claude/line-L27-strings), by the same
+crossed-face walk in the unit triangulation with the correct diagonal; it also shows that the interior string tiles are
+exactly the π-bordering squares, and certifies with `uprime_check.py 300`. For c_i = 1 this is (U') of the earlier
+version: every square with a side on π is a unit piece of C_i, all pairwise
 L\*. For c_i > 1 the earlier Lemma S (every C_i-tile at x is an interior string tile) is stronger than needed; the
 bordering form suffices for (M) and is what `mproof.py` now certifies.
 
@@ -395,7 +401,8 @@ Open: **(DF)** only (K2 only). (M) has no open input.
 - The full Lemma 9.6 trichotomy for an R-step can fail when the member owning MORE squares at x is decomposed (Ford);
   decomposing the member owning fewer squares works for every circle <= 1500.
 - Observation (unit strings). Under Annals' literal "touch" (edge path with >= 2 vertices) no unit string exists
-  (R14 sec. 0 item 2: false in all 1,432 instances). Example: C0 = (28, 49+20i), unit parent (1, 1), v_i0 = (-2, 5),
+  (R14 sec. 0 item 2: false in all 1,432 instances).
+  Note: the circle-dependent diagonal (±(1+i) or ±(1-i)) matters here, see sec. 4. Example: C0 = (28, 49+20i), unit parent (1, 1), v_i0 = (-2, 5),
   seam (-3,3)-(-2,3)-(-1,3)-(-1,4)-(0,4)-(1,4); on one side the bordering squares with lower-left corners (-2,3) and
   (-1,4) meet only at a corner. R14-1 (touch = lattice adjacency, which includes ±(1+i)) repairs this, and Lemma U
   (sec. 4) uses that reading.
