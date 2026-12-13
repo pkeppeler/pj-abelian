@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:39Z (L21 4c808f4, merged): referee 9's fixes to P1 applied
+
+- **F1/F2: the Ford shape lemma is now orientation-free.** It is proved from Def. 7.1 and Lemma 5.1 alone, with no
+  symmetry reduction and no use of p.fordlattice's proof, which has the v_13 sign typo.
+  - Key step: the two Def. 7.1 offset vectors v, v' are axis-parallel with |v| = q_b and |v'| = q_a.
+  - They are orthogonal because |v +- v'|^2 = |v(C_a,C_b)|^2 = c_a + c_b = |v|^2 + |v'|^2 for tangent circles.
+  - I checked this step by hand.
+  - Diamond circles in non-Annals orientations stay [cited] (sec. 5 symmetry reduction) + [cert] to 1500. L21 has no
+    self-contained proof there; this is stated in P1.
+- **F3:** T1 for unit, Ford or diamond C_1/C_4 now comes from the shape lemmas. rho T_1^+ = T_1^- is justified by
+  uniqueness of prototiles and 180-degree symmetry.
+- **F4:** the c.isolatetwin exception is vacuous in the general case.
+- **F6:** Annals' inference in c.applytop is noted as a fixable slip. Only L21's version is used.
+- **F7:** one-line justifications added.
+- **F5:** the vacuous centre test is removed. Both certificates now assert rho T_1^+ = T_1^- directly (4024/4024).
+  Counts are otherwise unchanged.
+- P2's Ford (K1) paragraph uses only the block positions, which the typo does not affect. It is left for referee 11.
+- **Rerun from a clean copy:** `p1_check.py 1500` and `p1_check_ref8.py 1500`: both IDENTICAL to the committed logs, including the new check line (4024/4024).
+
 ## 2026-12-13 16:39Z (referee 11, 3a31fe3, merged): L21's chain proofs P2 and P3 hold; (a2) needs only the lower bound of Lemma 10.3
 
 Referee 11 (`docs/referee_11.md`, `analysis/referee_11/`). No fatal error.
