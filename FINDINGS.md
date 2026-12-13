@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:56Z (L20 final e9561f1, merged): (a2) certified for every circle with c <= 600
+
+- **The integer-odometer cross-check to c <= 600 passes** (`lines/L20/crosscheck.log`, 4a6fe8b).
+  - It covers 1228 circles: 358 Ford and 870 non-Ford, including all 435 of L13's gasket circles with c <= 600.
+  - For every one: the tile is a disc and tiles the plane, Λ_C = L_C, and the Lemma 10.3 pattern equals the Laplacian of an independently built integer odometer.
+- **(a2) is certified for every circle with c <= 600** (was 150). The chain: tile and pattern, then direct burning of int T_C, then Theorem R steps 2-3 and Annals Lemma 4.4.
+- **For c <= 1500,** G1-G5 hold and the tile interior burns, given the Lemma 10.3 pattern.
+- **General circles: not closed.** (a2) reduces to G2, G3 and G5 (and the overlap half of G4) for chains of Annals tiles.
+  - Next candidate: a chain layout lemma (L1)-(L3) from the double decomposition of Annals Lemma 7.3.
+  - Alternative: a finite-type computer-assisted proof. It is unverified whether the layout is finite-type.
+- L20 is done pending referee 8's audit.
+
 ## 2026-12-13 15:49Z (L13 cdd4e73 + 27c739b, merged): referee 7's fixes are applied to the Ford repair
 
 - **F1:** `C1a_ford_repair.md` now lists its Annals inputs exactly: Lemma 4.1, the first clause of Lemma 4.2, Lemma 4.4, and the two fixed reductions of Prop. 4.3.

@@ -34,7 +34,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | DONE (ae5725f merged): Claim false as printed (v2-v4; no erratum), gap genuine; chain-induction repair for all Ford circles (q<=64 real, m<=40 synthetic); tile-free cert sound |
 | L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | DONE (05afd19, a5eb9fb, 18353ad merged; refereed by R6, findings closed): K1 proved mod C2 (no LPS); K2 = 1-1/tau conditional on (a2) |
-| L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | merged 631d5f1+24b0a04: Lemma A + Thm R proved; G2,G3,G5 certified c<=1500, open in general; crosscheck c<=600 pending; under audit by R8 |
+| L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | DONE pending R8 (e9561f1 merged): Lemma A + Thm R proved; (a2) cert c<=600 (crosscheck PASS 1228 circles); G1-G5 cert c<=1500; G2,G3,G5 open in general |
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | auditing L20 general_repair.md (Lemma A, Thm R, G1-G5 certificates) |
