@@ -1,0 +1,7 @@
+64 ('Diamond Q', 'T4', ('partner = canonical subtile of the owner', 'partner = canonical subtile of the owner'))
+8 ('Diamond Q', 'T5', ('partner = canonical subtile of the owner', 'partner = canonical subtile of the owner'))
+800 ('Ford Q', 'T4', ('owner itself = partner', 'partner = canonical subtile of the owner'))
+896 ('Ford Q', 'T4', ('partner = canonical subtile of the owner', 'partner = canonical subtile of the owner'))
+136 ('Ford Q', 'T5', ('owner itself = partner', 'owner itself = partner'))
+80 ('Ford Q', 'T5', ('owner itself = partner', 'partner = canonical subtile of the owner'))
+# RESULT PASS

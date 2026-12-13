@@ -2553,13 +2553,20 @@ R18 (PASS WITH FIX, applied M50).
 | T4, s odd | 1,168 | T_Q + w with w ∈ L_Q: a union of L-cells | a parent tile, exactly an L-cell |
 | T4, s even | 3,400 | T_Q + w with w ∈ Λ_Q \ L_Q: **not** a union of L-cells | a parent tile, exactly an L-cell |
 
-**Proposition A [proved, given the induction hypothesis at level Q].** Suppose X, Y, Z are each unions of cells of
-Q's L-cell complex (the tilde tiling of Claim 7.7 at Q), and touch pairwise with the unique common vertex x. Then
+**Proposition A, LOCAL form (M55, FIX L23-A by R15) [proved, given the induction hypothesis at level Q].** Let X, Y, Z
+touch pairwise with the unique common vertex x. Suppose that *at x*, each tilde cell of Q's L-cell complex (the tilde
+tiling of Claim 7.7 at Q) that holds one of the squares at x lies inside the member owning that square. Then
 x = ρ(f) + λ for exactly one face f, and its three cells lie one each in X, Y, Z.
+- The global form ("X, Y, Z are unions of tilde cells") implies the local one.
+- A T1+-placed Z is NEVER globally a union of tilde cells, because Q4^- + μ belongs to the T1^- + μ cell. So the
+  348 rows of the 2,576 with a T1+-placed member (80 odd-s T4, 268 T5) use the local form; Lemma B supplies its
+  hypothesis at x. The proof below is the same: it uses only the cells at x.
 
 *Proof.*
 - By 6.1-EDGE at level Q (induction hypothesis) the complex is a tiling dual to G(Q). No lattice vertex lies in 4
-  cells: (F2), proved in docs/referee_17.md sec. 1.1 (first version, commit 7084017; also cited in REPORT 5.3, M38).
+  cells, in the sense that no vertex lies in the EDGE footprints I(A) ∩ I(C) of two non-adjacent cells; this is not
+  the IND footprint sense, because of IND's phantom vertices. (F2) uses 6.1-EDGE step (2) (E-pair intersections are
+  paths) and step (4): proved in docs/referee_17.md sec. 1.1 (first version, commit 7084017; also cited in REPORT 5.3, M38).
   **Status of (F2): [proved by referee R16, not independently checked].** R16 both proved it and refereed its use, so
   this is not an independent check until another session reads it.
 - X, Y, Z have disjoint interiors and each owns a square at x. So x meets at least 3 cells, one inside each of X, Y
@@ -2658,7 +2665,7 @@ upgrade them.
 
 | rows | status |
 |---|---|
-| 2,576 (all T5 and odd-s T4) | **canonical (R2) [proved]** (Proposition A + input (a) + Lemma B) |
+| 2,576 (all T5 and odd-s T4) | **canonical (R2) [proved]** at no-unit-parent, Annals-orientation Q (Proposition A (local form) + input (a) + Lemma B; R15 PASS, referee_15 secs. 10-11.5); **[proved mod P4, P4 cert 600]** at one-unit-parent or mirror Q, where P4's face table is [cert] only (11.11) |
 | 3,400 (even-s T4) | canonical [cert]; weak [proved] for 3,092 (K'), which is not sufficient (L21) |
 | Ford/Diamond terminal (EF-4) | open |
 
@@ -2677,6 +2684,56 @@ Previous status line, superseded:
   - the overlap-adjacent rows (348; L+ at level Q);
   - the even-s T4 family (3,400; nesting lemma);
   - the Ford/Diamond terminal case.
+
+### 11.19 M54: (EF-4), the Ford-terminal partner clause. Trace-free tile part [cert]; proof route (`annals_ef4.py 600`, log `annals_ef4_600.log`)
+**Statement (L21 JC 2.27).** At the terminal state of every (P) trace, U is a Ford piece and x is a same-sign seam end,
+with split children S_1, S_2 owning s_1, s_2. Let s_i' be the outside square at x edge-adjacent to s_i, e_i = s_i' - s_i,
+and r_i the side of S_i. Then the partner S_i + r_i e_i is an actual piece, owns s_i', and is lattice-related to S_i
+(translation in Λ, slope difference A v). This holds for both i at a junction, and for at least one i at the c4 = 0
+centre.
+
+**Geometry.** The seam ends E2/E4 (10.14) are exactly the four 4-cell corners of the Ford T6 erratum (11.14:
+T1-/R20, T2-/R11, T1+/R22, T2+/R13). The partners R11/R20 (E2) and R13/R22 (E4) are the outside cells there. So
+Proposition A, which needs (F2), stops at Ford levels, and (EF-4) needs its own argument.
+
+**Trace-free form, tile part [cert to 600].** At EVERY face of G(q) (q generic, both orientations, --unit) whose
+centre quadruple is Ford or Diamond, and whose two-square member U is a Ford tile with a same-sign split, both
+partners exist:
+- either the member owning s_i' IS the partner;
+- or its Def. 9.3 subtile owning s_i' is.
+
+Results: 1,984 faces, 0 failures.
+- Ford Q: 1,912, of which T4 1,696 and T5 216.
+- Diamond Q: 72.
+
+This is stronger than (EF-4), which needs it only at terminal states of (P) traces, so it covers every trace.
+
+**Proof route (in progress).**
+- In Q's Ford frame (11.14/11.16) the source triple (F, Y, Z) is a T4/T5 instance. The placements of Y and Z are
+  input (a)'s identities with the Ford vectors of 11.16's class law. The triple point x and the split are rectangle
+  statements in (q1, q2), so the 11.14 ratio-cell method applies.
+- **Obstacle.** The partner identity needs the owners' refinements at x. When the owner is a q2-tile (C2), its
+  Def. 9.3 subtiles depend on C2's own Farey parents: new parameters, not expressible in (q1, q2).
+- **Planned way around: a corner-block lemma.** By LAYOUT, each corner square of a Ford tile lies in a block anchored
+  at that corner (T2- at (0,0), T1+ at (q-1,0), T1- at (0,q-1), T2+ at (q-1,q-1); "corner towers are squares
+  anchored at the corner", referee_12 Fact 1). So the owner's subtile at a corner of the owner depends only on that
+  corner's block size, which is one of the owner's two Farey parts. The partner identity then reduces to equalities
+  of block sizes at the corner, i.e. relations among the Farey parts of neighbouring Ford circles. Those are
+  affine/Farey identities, provable by the Ford forest recursion (as in 11.16 CL).
+- Slopes: an affine identity in (p, q), as in 9.6. Not started.
+
+**Scope and hand-offs.**
+- **Diamond-to-Ford passage:** this is L27's Diamond-entry work (W2.md 10.11, `dgg_chain`); not duplicated here. The
+  Diamond-Q rows above (72) are the faces where a Ford member already splits at a Diamond Q. They are covered by the
+  same check.
+- **The c4 = 0 centre case** (exactly one partner; JC 2.27) belongs to (EF-4) (orchestrator, pending L21's
+  confirmation). It is NOT a face of G(q): the centre is a Def. 7.1 position of a c4 = 0 tile. It needs a separate
+  check. To do.
+- **Sense of "meet"** (orchestrator's request): the partner check above is square-level, i.e. ownership of the
+  squares s_i, s_i' and equality of square sets. It uses no "meet". At the E2/E4 corners, the 4-cell contact is a
+  single vertex. Any later step that invokes T6 or 6.1-EDGE at a Ford level must use the EDGE sense (11.14 erratum).
+  Lemma B's use of 6.1-EDGE (4) is at a GENERIC Q, where non-E pairs share no vertex, i.e. the vertex sense, which
+  holds at generic levels (11.9).
 
 ## 8. Impact on the project
 
@@ -2739,6 +2796,7 @@ Previous status line, superseded:
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
+| `annals_ef4.py K`, `annals_ef4_600.log` | M54: (EF-4) trace-free tile part at every same-sign Ford split face (1,984 at 600, 0 failures) | 600: 10 min |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
 | `annals_r2_sym.py`, `annals_r2_sym.log` | M48: (R2) input (a): every T4/T5 parent-tile placement = Def. 7.1 piece + integer L-combination (24 exact identities) | seconds |

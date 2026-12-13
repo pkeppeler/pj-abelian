@@ -1,7 +1,8 @@
 """L23 M49: (R2) for the even-s T4 family via the ROTATED cell complex K' (REPORT 11.18).
 
-K' = Q's L-cell complex (tilde tiling of Claim 7.7 at level Q) rotated by 90 degrees about cent(T_Q). (The same for
-+-90 degrees, since the L-complex is invariant under the central symmetry.) Facts used (proved): X = T_Q is
+K' = Q's L-cell complex (tilde tiling of Claim 7.7 at level Q) rotated by +90 degrees about cent(T_Q). (M55: an
+earlier remark that -90 gives the same complex was false at Q4^-, since sigma swaps which of T1+- is trimmed; it was
+unused and is removed. This script uses +90 only.) Facts used (proved): X = T_Q is
 90-degree symmetric (T2), so it is a union of K'-cells; for even s, Y = T_Q + i^s v_i0 with i^s v_i0 in Lambda = i L,
 so Y is a union of K'-cells; Z: the placement at s rotated back is the placement at s-1, an L-cell by
 annals_r2_sym.py, so Z is a K'-cell; K' is a rotated copy of a dual cell complex, so (F2) holds in K'.
