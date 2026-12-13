@@ -14,5 +14,8 @@ L1: PASS
 # splits, U = big parent 300
 # LIFTGATE: 96 (pattern, child, parity) classes; each passes at every k and has >= 2 values k >= 3: True
 # SIGNGATE: every L1 sign variable affine in k and sign-stable for all k >= 3: True
+# COVERAGE covered: chain post-Diamond terminals, U = Q copy 944
+# COVERAGE covered: chain post-Diamond terminals, U = big parent 816
+# COVERAGE: 1760 chain terminals (with multiplicity) map to 600 distinct enumerated cases: PASS
 # non-vacuity: True (splits 600, classes 96)
 # RESULT PASS

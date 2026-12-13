@@ -137,7 +137,7 @@ def main():
         k = 1
         while 2 * k * (k + 1) < C[0]: k += 1
         return k
-    st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict)
+    st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict); ENUM = set()
     for Q in sorted(quads.values(), key=lambda q: q.C[0]):
         if not isdiam(Q.C): continue
         k = k_of(Q.C)
@@ -168,6 +168,7 @@ def main():
             two = [m for m in M if sum(s_ in m["sq"] for s_ in sq4) == 2]
             if len(two) != 1 or two[0]["C"][0] <= 1: continue
             ucase = "Q copy" if two[0]["C"] == Q.C else "big parent"
+            ENUM.add((Q.C, kind[0], kind[1], tuple(sorted(m["C"] for m in M)), two[0]["C"]))
             U = two[0]; others = [m for m in M if m is not U]
             s12 = [s_ for s_ in sq4 if s_ in U["sq"]]
             cur = U
@@ -226,7 +227,35 @@ def main():
             if not ((v3 >= 0 and b_ >= 0) or (v3 <= -1 and b_ <= 0)): sign_ok = False
     print("# SIGNGATE: every L1 sign variable affine in k and sign-stable for all k >= 3:", sign_ok)
     lift_ok &= sign_ok
-    nonvac = st["post-Diamond splits checked"] > 0 and ncls > 0
+    # COVERAGE (M76, orchestrator): every post-Diamond terminal that the junction chains produce (annals_ef4_trace's
+    # chains, counted with multiplicity) is one of the enumerated (Q, kind, s, member circles, U circle) cases.
+    import annals_ef4_trace as TR
+    import annals_succ as S
+    cov = Counter(); miss = Counter()
+    for q in TR.quads.values():
+        if not (S.generic(q) or S.mirror(q)): continue
+        for face in TR.bases(q):
+            cur = (q.C, face)
+            while True:
+                combo, nxt, err = TR.info(*cur)
+                if err or combo: break
+                cur = nxt
+            if not combo or combo[0] != "Diamond" or combo[5] != "U Diamond": continue
+            qq = TR.quads[cur[0]]; Tm, META = TR.cfg(qq); src = dict(S.faces(qq))[cur[1]]
+            def piece(n): C_, P_, t_ = META[n]; return (C_, (P_.D[0] + 2 * t_[0], P_.D[1] + 2 * t_[1]))
+            (xx,) = tuple(set.intersection(*[verts_of(Tm[n]) for n in src]))
+            kd, ix, D0, s_ = S.instance([piece(n) for n in src], TR.quads)
+            sq4 = [(xx[0], xx[1]), (xx[0] - 1, xx[1]), (xx[0] - 1, xx[1] - 1), (xx[0], xx[1] - 1)]
+            twoC = [META[n][0] for n in src if sum(s2 in Tm[n] for s2 in sq4) == 2][0]
+            key = (D0, kd, s_, tuple(sorted(META[n][0] for n in src)), twoC)
+            role = "Q copy" if twoC == D0 else "big parent"
+            (cov if key in ENUM else miss)["chain post-Diamond terminals, U = %s" % role] += 1
+    for k_, v_ in sorted(cov.items()): print("# COVERAGE covered:", k_, v_)
+    for k_, v_ in sorted(miss.items()): print("# COVERAGE NOT COVERED (!):", k_, v_)
+    cov_ok = not miss and sum(cov.values()) > 0
+    print("# COVERAGE: %d chain terminals (with multiplicity) map to %d distinct enumerated cases: %s" % (
+        sum(cov.values()), len(ENUM), "PASS" if cov_ok else "FAIL"))
+    nonvac = st["post-Diamond splits checked"] > 0 and ncls > 0 and cov_ok
     print("# non-vacuity:", nonvac, "(splits %d, classes %d)" % (st["post-Diamond splits checked"], ncls))
     ok = okL1 and lift_ok and nonvac and not fails
     print("# RESULT", "PASS" if ok else "FAIL (%d)" % len(fails))

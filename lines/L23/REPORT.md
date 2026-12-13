@@ -3316,6 +3316,23 @@ correspondingly weaker on those rows.
 - The big-parent lift consumes the big-parent tile part's case constancy and affine positions. That is ⚠CERT to 1500
   (R25), with a proof in progress (L24).
 
+**Count reconciliation and coverage gate (M76).**
+- The 300 + 300 are DISTINCT cases: one per (Diamond centre Q with c <= 1500, instance kind, s, member circles, U's
+  circle), enumerated at pattern level.
+- The chain counts 944 (Q copy) + 816 (big parent) = 1,760 are post-Diamond chain TERMINALS with multiplicity. Many
+  junction bases end at the same terminal face: annals_ef4_trace's 12,304 chains to 1500, and L27 / R25's counts.
+- COVERAGE gate (`annals_ef4_pdslope.py`, log): every one of the 1,760 chain terminals is mapped to its enumerated
+  case by that key, and all are covered: 944 + 816 -> 600 distinct cases, PASS. A missing case fails the run.
+
+**What the lift consumes (M76, R25 referee_26 sec. 8).** It needs, per (pattern, child, parity) class: the same
+pieces (S_i, the partner and its depth) for all k, and positions affine in k.
+- Q-copy classes: this is L24 14.9 items 4-5's case constancy (ef4lift, z3 over k), proved for all k for the Q-copy
+  class (under R25). The Q-copy SLOPE label is therefore "[proved given FD-ID (R27) and the Q-copy tile part (R25)]".
+- Big-parent classes: the corresponding constancy is ⚠CERT to 1500 (R25's extended check). L24 is proving it. The
+  big-parent SLOPE label inherits it: "[proved given FD-ID; case constancy ⚠CERT ≤ 1500, proof in progress (L24)]".
+- SIGNGATE (sign stability of the L1 variables) is this script's own check. It is proved from the affinity, given the
+  above.
+
 **Status.** (EF-4) SLOPE at post-Diamond splits:
 - Q-copy case: **[proved given FD-ID (under referee R27)]**.
 - Big-parent case: **[proved given FD-ID and the big-parent tile part (⚠CERT, proof in progress)]**., plus the other inputs

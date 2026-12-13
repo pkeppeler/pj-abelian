@@ -54,7 +54,7 @@ one says what covers the gap, if anything.
 |---|---|---|---|---|
 | a | FD-ID | N8 (REPORT 11.26) | proved, unrefereed | R27 (referee_28) |
 | b | post-Diamond (EF-4), tile part | N23b (L24 LAP 14.9) | **Q-copy case** (U = A_n a Q copy): proved for all k (under R25). **Big-parent case** (A_n = the big Diamond parent D_{k-1}: 816 of 1,760 terminals at 1500, all 640 T5 included): ⚠CERT to 1500 (R25's extended check: +288 splits, +12 patterns, PASS); proof in progress | R25; L24 |
-| c | post-Diamond (EF-4), SLOPE part | N23b | **Q-copy case: proved given FD-ID (under referee)**, L23 REPORT 11.27 (M73), FD-ID closed-form route. **Big-parent case: proved given FD-ID and the big-parent tile part** (11.27 extended in M75: 300 splits / 600 checks to 1500; its lift consumes the big-parent case constancy, ⚠CERT). A second route (τ + AFF) by L27, independent, not compared | needs a referee; L27 (second route) |
+| c | post-Diamond (EF-4), SLOPE part | N23b | **Q-copy case: proved given FD-ID (under referee)**, L23 REPORT 11.27 (M73), FD-ID closed-form route. **Big-parent case: proved given FD-ID; case constancy ⚠CERT ≤ 1500, proof in progress (L24)** (11.27 extended in M75). Coverage gate (M76): all 1,760 chain post-Diamond terminals (944 + 816, with multiplicity) map to the 600 enumerated cases. A second route (τ + AFF) by L27, independent, not compared | needs a referee; L27 (second route) |
 | d | Lemma 10.4 (Diamond continuation) fixes | N14 / N21 input (LAP 10.4) | PASS WITH FIX; fixes pending | L24; R25 |
 | e | consolidated JC (JC 2.52) | N20 | unrefereed | R26 |
 | ~~f~~ | LAP Thm 10.3: superseded, off the path (M74, R25 referee_26 secs. 6-7) | N14 | — | — |
