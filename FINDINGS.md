@@ -4,6 +4,50 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:56Z (referee 5 ae5725f, merged): Annals gap genuine; Ford case repaired by chain induction
+
+**Verdict on the counterexample: genuine.**
+- Checked against the arXiv LaTeX of v1-v4. The Claim's text is identical in v2-v4; v1 used a different argument with its own gap. The Annals page lists no erratum.
+- Definitions quoted:
+  - "connected" uses 4-adjacency;
+  - "simply connected" means Z^2 minus X is connected;
+  - Lemma 4.1 gives g = ceil(p x1 x2/q) on the outer two layers, which is the whole tile for q = 3;
+  - the Claim's Y may contain tile-boundary points by design.
+- g was recomputed by an independent implementation of the full recursion.
+- **The gap is genuine:** Case 4 needs the boundary-point version, and q = 3 refutes every L-shaped strengthening.
+- Lemma 10.5 inherits the gap; referee 5 did not show that Lemma 10.5's own Claim is false for a non-Ford circle. The Diamond Prop. 4.7 has no Claim.
+
+**Repair for ALL Ford circles: chain induction** (sec. 3).
+- A chain is k overlapping copies of a tile, stepped diagonally by q2 or anti-diagonally by q1.
+- Step A: freeze all piece interiors. The web of each copy is 2 arms (Lap 1) and 2 corners (Lap 0). Each arm burns from an endpoint lying on a neighbouring copy's boundary, then the corners burn. Written out for all 4 orientation cases.
+- Step B: the leftover interiors split into diagonal or anti-diagonal chains of parent tiles (4 cluster types tabulated), so induction on m closes.
+- Checks:
+  - real tiles: every cluster for q <= 64, 689,687 clusters, PASS;
+  - synthetic chains with m <= 40: 3,379, PASS.
+- Still needed:
+  - a clean write-up (L13);
+  - Annals Lemma 4.2's "moreover" cases for all q.
+
+**Tile-free certificate: sound.**
+- The reduction lemma is correct, and Annals Lemma 4.4 has a complete proof (quoted).
+- Finite-window checks (A) and (B) are rigorous for the infinite periodic set.
+- Clean reruns are byte-identical, and an independent band-packing enumeration gives exactly the 51 gasket circles.
+- B1: L13's mutation tests were not in the repo. Referee 5 wrote them (mutations_general.py) and they behave as claimed.
+- B2: the "859 configurations" figure is unreproducible; L13 asked to commit its script or withdraw the number.
+
+**Risk after the repair:**
+- Ford pieces: low, once written up.
+- Diamond: low to moderate.
+- **Other gasket circles: moderate.**
+- The upper bound is unaffected.
+
+**Referee 5 recommends that the user consider contacting Levine, Pegden and Smart.** It contacted no one; the decision is the user's.
+
+**Actions:**
+- L13 (redirected): reconcile its failing Lemma I (S(5,3,2)) with referee 5's Step A, then write the Ford repair as a lemma with Lemma 4.2's cases for all q.
+- **L20 (new, full network, session_01Vp5YgUqkkErc28VQj5sps2):** extend the chain induction to general circles (Annals Lemma 10.5), testing every lemma exhaustively on real tiles first.
+- Orchestrator reruns of ford_chain.py 64 and chain_stepA_synthetic.py are in progress.
+
 ## 2026-12-13 14:53Z (L19 milestone, reported, not yet committed; L15 M2 f4cbf7b and L13 fixes 71323a6, merged)
 
 **L19: Kaiser's question looks answerable, conditionally.** Reported by L19, not yet written up or refereed.

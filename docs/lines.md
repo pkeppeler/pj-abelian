@@ -34,7 +34,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | DONE (ae5725f merged): Claim false as printed (v2-v4; no erratum), gap genuine; chain-induction repair for all Ford circles (q<=64 real, m<=40 synthetic); tile-free cert sound |
 | L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | milestone: Kaiser secs. 3-4 + u_1=u*_1 => lim L_m/2m = 1-1/tau (conditional, both directions); L_m = 2r_m-2 exactly [num]; writing up |
-| L20 | (launching) | claude/line-L20-maximality | general-circle maximality: chain induction for Annals Lemma 10.5 |
+| L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | general-circle maximality: chain induction for Annals Lemma 10.5 |
 
 ---
 
