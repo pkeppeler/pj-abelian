@@ -2211,6 +2211,13 @@ This is the last cited input of T6: Lemma 7.3 T1-T6 at Ford and Diamond quadrupl
     - (ii) the double-decomposition identification of 11.14 (M41), which is 9.6 applied to C1, i.e. at level q1.
   - Diamond: 9.7 proves the piece structure symbolically in k.
   - So "LAYOUT" reduces to the frame-equivariance item (i).
+  - **Update M45 (R16 referee_17 sec. 10): LAYOUT for Ford is [proved], not cited.**
+    - Proof: 9.6 (`annals_fordid_sym.py`, rerun IDENTICAL by R16), plus induction on q (the parent tiles are
+      q_i-squares, and the E_i cover [0,q)²), plus frame equivariance (11.16 FE: rotation is linear; conjugation as
+      in referee_17 sec. 2).
+    - Ford: nothing remains of (i), beyond the referee of 9.6 and of 11.16.
+    - Diamond: both chains are handled directly in 11.15's real frames, so no frame map is needed. 9.7 gives the
+      piece structure in each chain. Nothing remains beyond the referee of 9.7.
 - Recommendation: Ford table first (it also feeds 9.6/(DF)), then Diamond via 10.12's harness, then LAYOUT.
 
 ### 11.14 M40: Ford base of Lemma 7.3, T1-T5 and Thm 7.4, as a finite table over ratio cells (`annals_fordbase.py 1500`, log `annals_fordbase_1500.log`)
@@ -2219,14 +2226,29 @@ This is the last cited input of T6: Lemma 7.3 T1-T6 at Ford and Diamond quadrupl
 - F = [0,q)²; T1+ = [q2,q) x [0,q1), T1- = [0,q1) x [q2,q), T2- = [0,q2)², T2+ = [q1,q)². T3± are the points (0,q2) and
   (q,q1), which are the seam ends E2 and E4 of 10.14.
 - v10 = (-q1, q), v20 = (-q2, -q), v30 = (q, 0), and v_0i = i v_i0. Parent tiles are q_i x q_i squares.
-- Solving Lemma 5.1 gives v21 = -i q1 - q2, v32 = q2, v13 = i q1. The Def. 7.1 offsets then put T_i^± exactly on the
-  LAYOUT blocks (sympy, in the script's derivation).
+- Solving Lemma 5.1 gives v21 = -i q1 - q2, v32 = q2, v13 = i q1. That PIECES = the Def. 7.1 decomposition is REPORT
+  9.6 (E_i = T_i^±, `annals_fordid_sym.py`) together with 11.16 FE for the frame. (M45 correction: an earlier sentence
+  claimed "a sympy derivation in the script"; there is none.)
 - This is the ε = -1 class. The other class (ε = +1) is its image under the central symmetry σ: v -> -v and
   T_i^± -> T_i^∓.
 
 **VAL [cert to 1500].** Every real Ford circle with 4 < c <= 1500 maps, by a D4 frame map that also matches the
-lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 matching. That is 896 circles, 448 per
-ε-class, 0 failures. All 1,648 parent tiles are q_i-squares.
+lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 matching. That is 896 circles, 0 failures.
+All 1,648 parent tiles are q_i-squares.
+
+**Frame types (M45, R16 referee_17 sec. 10, FIX 1).**
+- Half the Ford circles reach the canonical frame only by an *orientation-reversing* D4 map. For those,
+  lin(i v) = -i lin(v), so every v_0i-derived object lands at the conjugate position: the R tiles and the T4/T5
+  placements.
+- The table is therefore run in both frame types realised by the data. Only two occur: (det +1, Annals labels
+  clockwise in stored order) and (det -1, mirror labels), 448 circles each.
+  - In the reversed type: v_0i = -i v_i0, and the stored rotations read in Annals roles are (1,3,2), (3,2,1),
+    (2,1,3).
+- VAL now also checks that the real R tiles and T4/T5 placements, mapped to the canonical frame, equal the
+  symbolic ones of their frame type: 448 + 448, 0 failures.
+- In the reversed type, T6 is checked in the φ-transported labels (R index (1,0,3,2); the roles are fixed by
+  size). That T6 read *literally* in mirror labels fails is recorded as a check in every cell ((G3), referee_17
+  sec. 2.3).
 
 **Method [proved, modulo the cell enumeration being exact, which it is: exact rational arithmetic].**
 - (INV) Every coordinate of every rectangle and point used is a *homogeneous* linear form in (q1, q2).
@@ -2239,24 +2261,27 @@ lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 match
   all pairs (56 x-forms, 12 y-forms): r ∈ {3/2, 2, 3, 4, 5}.
   - That gives 11 cells: 5 breakpoints, 5 open intervals, and r > 5. Each is evaluated at one integer point.
   - Ford-unit circles (q2 = 1) are included, since their ratio r = q1 lies in some cell.
-- **Results: all 11 cells pass every claimed check:**
-  - T1: F is a disc with |F| = q², and F \ T_i^± is a disc EDGE-touching T_i^±, for i = 1, 2;
-  - T3: all 3 rotations;
+- **Results (M45: both frame types): all 11 cells pass every claimed check, in each frame type:**
+  - T1: F is a disc, and F \ T_i^± is a disc EDGE-touching T_i^±, for i = 1, 2. Line-slot T1 is trivial: F minus a
+    point is F, and the point lies on ∂F.
+  - T3: all 3 rotations of the frame type;
   - T4: i = 1, 2, 3, the line included as a point;
   - T5: the 3 rotation pairs (i, j);
   - T74: the 6 neighbours touch F, and all other translates with coefficients in [-3,3]² are vertex-disjoint.
 - **Control:** T5 at the 3 non-rotation pairs fails in every cell. Lemma 7.3 does not claim those, since (i,j,k) is
   a rotation. This is recorded in the log.
 - **By hand, not by cells:**
-  - T2 (F is a square, so it is 90-degree symmetric; rotation is not order-type invariant, so the cell argument is
-    not used for it);
+  - |F| = q², and T2 (F is a square, so it is 90-degree symmetric). Neither area nor rotation is order-type
+    invariant, so the cell argument is not used for them; the script's concrete checks of both are corroboration
+    only.
   - Thm 7.4's tiling: F ∩ (F + a(q,0) + b(q2,q)) ≠ ∅ forces |bq| < q, so b = 0, then |aq| < q, so a = 0. And
     |F| = det Λ.
   - Translates with a coefficient outside [-3,3] are disjoint by the same gaps.
 
 **Status.**
 - T1-T5 and Thm 7.4 at Ford quadruples are [proved] given LAYOUT + LATTICE and the v_i0 identification. Those three
-  are [cited: sec. 4, L27 Fact 2] and [cert to 1500] (VAL here and in annals_fordseam).
+  are [proved] (M45): LAYOUT by 9.6 + induction + 11.16; LATTICE and v_i0 by 11.16 CL. All are [cert to 1500] (VAL).
+  Referee status: REPORT 11.17.
 - **T6 at Ford (M41, q2 >= 2, the same script and log).**
   - Double decomposition, fitted from the real tiles. One formula covers both cases 2q2 > q1 and 2q2 < q1:
     - Q2+ = [q1,q) x [q1-q2,q1), Q2- = [q2,2q2) x [0,q2);
