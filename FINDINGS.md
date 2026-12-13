@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:00Z (L16 5699c16, merged): exact switch rows for all verified widths; certified half-strip solver
+
+- **Convention fixed.** L1's "cap" = cap_rows = c(W) + 1, with c = Lean capC.
+  - H_switch(W) = 2c + 3 = 2 cap + 1, and the first band row is c + 2.
+  - Every earlier "cap - h(W+1)" residual is (c + 1) - h(W+1).
+  - The table has 36 verified widths, not 34 as I said earlier.
+- **Exact switch rows for all 36 verified widths, 300..16800** (lines/L16/switch_rows_verified.md).
+  - They were re-extracted from the stored identities by L16's own code, which checks the full Lean row pattern on e: 0 mismatches.
+  - Status: computer-proved, given the burning-verified identity and Lean's band_of_twos_iff.
+  - Example: W = 4800, c = 3271, H_switch = 6545.
+- **Independent half-strip solver hs.c [certified].** It computes Lean's v_inf directly, with no W x H grid, in a box of depth c + 2 (about 0.68 W rows).
+  - Leastness is certified by a peeling lemma: Dhar-type burning with the zero set pre-burnt. The orchestrator read the hand proof (NOTES sec. 2) and it is sound: w = v_inf, A = argmax(v - w), and v - 1_A = min(v, w + m - 1) is admissible.
+  - A proved monotone seeding v_{W+1}(x) >= max(v_W(x), v_W(x-1)) also gives c(W) nondecreasing [proved].
+- **Orchestrator cross-check** with its own v_inf code (analysis/check_t4_switch.py, monotone iteration from 0): c = 41, 82, 204, 245, 286 at W = 60, 120, 300, 360, 420. These match L16 at 300, 360 and 420; 500..720 are still running.
+- **Early structure [measured], W <= 1288.**
+  - Row c of v_inf is all 1s, so row c+1 of e is all 3s.
+  - delta = c - h(W+1) lies in [-1.26, 0.07] for W >= 200, so no floor(hL + const) fits.
+  - c = floor(hL) holds in 87% of widths; the misses sit at frac(hL) < 0.3 or > 0.9 and depend on the parity of W.
+  - Scans to W = 3000 and a window near 4800 are running.
+
 ## 2026-12-13 13:57Z (L13 138c105, merged): complete proof of the C^{1,1} fill (Theorem F), claimed; referee 4 auditing
 
 - **Claim** (lines/L13/C11_extension.md): a self-contained proof, for our acute gaps, of the fill theorem.
