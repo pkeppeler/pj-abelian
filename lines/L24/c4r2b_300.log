@@ -1,0 +1,89 @@
+   ('Q != A, terminal at first step', 'Diamond', 'Y', 'D') 32
+   ('Y generic', "TERMINAL two-square member circle == A (the junction's A)", True) 64
+   ('Y generic', 'FIRST STEP', 'T4', 's', 1, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'Q2') 8
+   ('Y generic', 'FIRST STEP', 'T4', 's', 1, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'S3') 8
+   ('Y generic', 'FIRST STEP', 'T4', 's', 1, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'T2') 8
+   ('Y generic', 'FIRST STEP', 'T4', 's', 1, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'T3') 8
+   ('Y generic', 'FIRST STEP', 'T4', 's', 3, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'Q3') 8
+   ('Y generic', 'FIRST STEP', 'T4', 's', 3, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'S2') 8
+   ('Y generic', 'FIRST STEP', 'T4', 's', 3, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'T2') 8
+   ('Y generic', 'FIRST STEP', 'T4', 's', 3, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'T3') 8
+   ('Y generic', 'Q != A: successor face in Q: junction face', False, 'two-square member is A', True, 'A slot in Q', 1, 'c4(Q)>0', False, 'A slot in X', 2) 16
+   ('Y generic', 'Q != A: successor face in Q: junction face', False, 'two-square member is A', True, 'A slot in Q', 1, 'c4(Q)>0', False, 'A slot in X', 3) 16
+   ('Y generic', 'Q != A: successor face in Q: junction face', False, 'two-square member is A', True, 'A slot in Q', 2, 'c4(Q)>0', True, 'A slot in X', 2) 8
+   ('Y generic', 'Q != A: successor face in Q: junction face', False, 'two-square member is A', True, 'A slot in Q', 2, 'c4(Q)>0', True, 'A slot in X', 3) 8
+   ('Y generic', 'Q != A: successor face in Q: junction face', False, 'two-square member is A', True, 'A slot in Q', 3, 'c4(Q)>0', True, 'A slot in X', 2) 8
+   ('Y generic', 'Q != A: successor face in Q: junction face', False, 'two-square member is A', True, 'A slot in Q', 3, 'c4(Q)>0', True, 'A slot in X', 3) 8
+   ('Y generic', 'TERMINAL detail (kind, s parity, Q == member circle, role, ...)', 'Diamond', 'T5', 0, False, 'parent tile', 'two-square member Ford', 'x on line-facing side', True) 32
+   ('Y generic', 'TERMINAL detail (kind, s parity, Q == member circle, role, ...)', 'Ford', 'T5', 0, True, 'centre', 'two-square member Ford', 'x on line-facing side', True) 32
+   ('Y generic', 'chain length', 2) 64
+   ('Y generic', 'chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', True) 64
+   ('Y generic', 'non-terminal step Q scope', 'Annals-orientation', 'unit parent') 32
+   ('Y generic', 'non-terminal step Q scope', 'mirror', 'unit parent') 32
+   ('Y generic', 'row type used', 'T4 odd s') 64
+   ('Y generic', 'row type used', 'T5') 64
+   ('Y generic', 'terminal', 'TERMINAL Diamond') 32
+   ('Y generic', 'terminal', 'TERMINAL Ford') 32
+   ('Y in {U,F,D} (control)', "TERMINAL two-square member circle == A (the junction's A)", True) 560
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', '0', '0') 66
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', '0', 'q') 66
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', '0', 'q1') 40
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', '0', 'q2') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', 'q', '0') 66
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', 'q', 'q') 66
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', 'q', 'q1') 48
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', 'q', 'q2') 18
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', 'q1', '0') 48
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', 'q1', 'q') 40
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', 'q2', '0') 18
+   ('Y in {U,F,D} (control)', 'FIRST STEP x rel. centre A-block (raw frame)', 'q2', 'q') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'Q2') 4
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'S3') 4
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'T2') 4
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'T3') 4
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', True, 'centre is the two-square member', False, 'centre name', 'Q2') 40
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', True, 'centre is the two-square member', False, 'centre name', 'S3') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', True, 'centre is the two-square member', False, 'centre name', 'T2') 40
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', True, 'centre is the two-square member', False, 'centre name', 'T3') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', True, 'centre is the two-square member', True, 'centre name', 'Q2') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', True, 'centre is the two-square member', True, 'centre name', 'S3') 40
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', True, 'centre is the two-square member', True, 'centre name', 'T2') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 1, 'Q == A', True, 'centre is the two-square member', True, 'centre name', 'T3') 40
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'Q3') 4
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'S2') 4
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'T2') 4
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', False, 'centre is the two-square member', False, 'centre name', 'T3') 4
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', True, 'centre is the two-square member', False, 'centre name', 'Q3') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', True, 'centre is the two-square member', False, 'centre name', 'S2') 40
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', True, 'centre is the two-square member', False, 'centre name', 'T2') 40
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', True, 'centre is the two-square member', False, 'centre name', 'T3') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', True, 'centre is the two-square member', True, 'centre name', 'Q3') 40
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', True, 'centre is the two-square member', True, 'centre name', 'S2') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', True, 'centre is the two-square member', True, 'centre name', 'T2') 26
+   ('Y in {U,F,D} (control)', 'FIRST STEP', 'T4', 's', 3, 'Q == A', True, 'centre is the two-square member', True, 'centre name', 'T3') 40
+   ('Y in {U,F,D} (control)', 'TERMINAL detail (kind, s parity, Q == member circle, role, ...)', 'Diamond', 'T4', 1, False, 'parent tile', 'two-square member Ford', 'x on line-facing side', True) 32
+   ('Y in {U,F,D} (control)', 'TERMINAL detail (kind, s parity, Q == member circle, role, ...)', 'Ford', 'T4', 1, True, 'Q-copy', 'two-square member Ford', 'x on line-facing side', True) 264
+   ('Y in {U,F,D} (control)', 'TERMINAL detail (kind, s parity, Q == member circle, role, ...)', 'Ford', 'T4', 1, True, 'centre', 'two-square member Ford', 'x on line-facing side', True) 264
+   ('Y in {U,F,D} (control)', 'chain length', 1) 560
+   ('Y in {U,F,D} (control)', 'chain uses only canonical-proved rows (T5 / odd-s T4, no overlap-adjacent)', True) 560
+   ('Y in {U,F,D} (control)', 'row type used', 'T4 odd s') 560
+   ('Y in {U,F,D} (control)', 'terminal', 'TERMINAL Diamond') 32
+   ('Y in {U,F,D} (control)', 'terminal', 'TERMINAL Ford') 528
+   ('start junctions (Ford slot-2/3 A, c4 > 0)', 'Y type', 'D') 32
+   ('start junctions (Ford slot-2/3 A, c4 > 0)', 'Y type', 'F') 160
+   ('start junctions (Ford slot-2/3 A, c4 > 0)', 'Y type', 'U') 368
+   ('start junctions (Ford slot-2/3 A, c4 > 0)', 'Y type', 'g') 64
+   ('orientation', 'generic', 'D') 16
+   ('orientation', 'generic', 'F') 80
+   ('orientation', 'generic', 'U') 184
+   ('orientation', 'generic', 'g') 32
+   ('orientation', 'mirror', 'D') 16
+   ('orientation', 'mirror', 'F') 80
+   ('orientation', 'mirror', 'U') 184
+   ('orientation', 'mirror', 'g') 32
+   distinct (circle, x) start points, Y type D 32
+   distinct (circle, x) start points, Y type F 160
+   distinct (circle, x) start points, Y type U 368
+   distinct (circle, x) start points, Y type g 64
+   Diamond terminal Q (curvature, centre) ((12, (17, 12)), '-') 20
+   Diamond terminal Q (curvature, centre) ((12, (7, 12)), '-') 20

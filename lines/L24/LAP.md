@@ -2096,6 +2096,104 @@ refereeing it in full. Cited with that status: route (b)'s trace rows are covere
 - **So route (a) is not finite type with present tools. The single missing ingredient is (EXCL), equivalently a
   metric tile-shape lemma.**
 
+### 14.7 (B-F, c4 > 0) by route (b), for all 808 junctions (`c4r2b.py`, `fordt4s.py`, `dterm.py`; logs)
+Orchestrator decision: (ii), route (b) for all junctions. Below, everything is labelled as proved for all q, or [cert
+to 600]. L23 is used read-only at 8870f90.
+
+**Data [cert to 600; `c4r2b.py`, logs `c4r2b_300.log`, `c4r2b_600.log`].** This is c4r2trace plus probes.
+- Start faces are the junction faces of c4 > 0 circles whose two-square member is a Ford A in slot 2/3: 1,616 =
+  2 × 808, both orientations. Per Y type this is exactly twice c4line's junction count.
+- Every trace uses only T5 and odd-s T4 rows, never even-s T4 and never overlap-adjacent (14.4 (iii)).
+- At every non-terminal step the successor face's two-square member is again A (288/288 at the second step). At every
+  terminal the two-square member's circle is the junction's A (1,616/1,616).
+- **Every terminal is one of four types, and at every terminal x is a non-corner point of a line-facing side of the
+  A-copy (1,616/1,616).**
+
+| terminal | instance | s parity | A's role | count |
+|---|---|---|---|---|
+| Ford Q = A | T4 | odd | centre or Q-copy | 1,264 (Y ∈ {U, F}) |
+| Diamond Q = D_2 (c = 12) | T4 | odd | parent tile (A = the c = 4 Ford) | 64 (Y = D) |
+| Ford Q = A | T5 | even | centre | 160 (Y generic) |
+| Diamond Q = D_2 | T5 | even | parent tile | 128 (Y generic) |
+
+  The Diamond terminal is always c = 12, both copies.
+
+**(PAR) Terminal parity law [proved].**
+- At a Ford Q, and at the c = 12 Diamond, take any genuine T4 or T5 instance (annals_succ.instance's pattern; all
+  parent slots, all rotations s) whose two-square member at the triple point x is a Ford tile. Then **x lies on that
+  tile's line-facing side iff (T4 and s odd) or (T5 and s even)**. Otherwise it lies on a non-line side, never at a
+  corner.
+- *Ford Q, all q1 > q2 ≥ 1* (`fordt4s.py`, `fordt4s.log`):
+  - Configurations are built from L23 annals_fordbase's canonical model in both frame types; an orientation-reversing
+    frame map turns i into −i.
+  - Each is evaluated on every ratio cell of its own forms. The order type is invariant on a cell, as in L23 11.14
+    (INV).
+  - The two-square member is always an F-copy, never the parent tile. Slot-3 (line) instances have no two-square
+    member.
+  - Gates: an independent control at 60 random (q1, q2) must show 0 violations and be non-vacuous; a mutant with the
+    parities swapped must be detected. RESULT is FAIL unless every gate passes.
+  - **Gated run: RESULT PASS** (`fordt4s.log`).
+    - Cell claim: 24/24 genuine configurations.
+    - Control: 0 violations in 1,440 evaluations at 60 random (q1, q2). Every configuration shows a single class at all
+      60 points, consistent with its single cell.
+    - Mutant (parities swapped): detected in 1,440/1,440.
+
+    **(PAR) at Ford Q: [proved].**
+- *D_2 (c = 12), both copies* (`dterm.py`, `dterm_600.log`): all T4/T5 patterns, all slots and s are enumerated
+  exhaustively at Q. The configuration depends only on (Q, kind, slots, s), so this finite check is a proof for these
+  two circles. Diamonds with c > 12 have no Ford parent, so there is nothing to check.
+
+**What is proved for all q.**
+- **Case I: A = C2 of X (Annals orientation; C3 in the mirror relabelling).** The four junction faces' source triples
+  are exact T4 instances at the C2-quadruple Q2 with s = 1, 3, 3, 1. These are L23 P2 (`annals_76sym.log`), identities
+  of linear forms in (v21, v32), [proved] for every circle.
+  - If C2 = A is Ford, the step is terminal at Q = A with T4 and odd s, and the two-square member is an A-copy.
+  - By (PAR), **x is on a line-facing side of the A-copy: (B-F) holds, for all q, whenever A = C2 is Ford.** This needs
+    no Y type and no c4 condition.
+  - In the data this case is the 1,264 Ford-terminal control junctions.
+- **Case II: A = C3 (c_A < c_Y).** The first step is a T4 instance at Q2 = Y with A as the parent tile (odd s, by P2).
+  - Y = D: Y is the c = 12 Diamond, the step is terminal, and (PAR) at D_2 gives (B-F). **Proved, for those circles.**
+  - Y generic: the trace continues in Y's world. What carries the conclusion is the **transfer step**: the two-square
+    member is the same A-copy translated, so x's position relative to it, and hence "line-facing" (tiles are
+    translates of canonical tiles, never rotated), is unchanged along the trace.
+    - Proof sketch: the A-copy is a parent tile, which is exactly an L-cell, a Q-piece plus an L_Q vector
+      (annals_r2_sym, [proved] identity). The (R2) successor face's member inside it is that piece, by canonical
+      (R2) at the proved rows.
+    - Status: the sketch rests on canonical (R2) (L23 11.20; R20: PASS WITH FIX, ROOT4 closed by r21_root4, as reported
+      by the orchestrator) and on L32's closure corollary (cited, not re-checked here). The transfer itself is [cert
+      288/288].
+  - At the terminal, (PAR) gives (B-F) **provided the terminal row is T5 with even s or T4 with odd s**. That parity is
+    [cert] (288/288) and not derived symbolically for multi-step traces.
+
+**Summary of labels.**
+- (B-F, c4 > 0), Case I (A = C2 Ford): **[proved for all q]**, from P2 [proved] and (PAR) at Ford [proved].
+- Case II with Y = D: **[proved]** (finite: D_2, plus P2).
+- Case II with Y generic (144 junctions): **conditional.** The A-transfer along (R2) is [cert, sketch via L-cells and
+  canonical (R2)]; the terminal parity class is [cert]; (PAR) is [proved].
+- The identification "every L21 junction is ρ of one of the four junction faces" is [cert 1,616 = 2 × 808]. It is
+  L23 P4's ρ table; I have not re-derived it.
+- "Every trace from a c4 > 0 Ford junction is a one-step odd-s T4 to a terminal" is **false as stated**. It holds for
+  Y ∈ {U, F, D} (proved by P2 + Case I/II-D). For Y generic, traces have 2 to 4 steps and end in T5 with even s.
+
+**What may transfer to generic (R1-base) (for L27).**
+- (i) *Mechanism.* At a junction, the source triple is a T4/T5 instance (L23 P2 for the junction faces, with s odd).
+  The two-square member's side is decided by the instance's kind and rotation parity alone, as in (PAR): T4 with odd s,
+  or T5 with even s, puts x on the side facing the Q-direction that the rotation turns toward.
+- (ii) *Transfer.* Along (R2) the two-square member stays the same tile up to translation [cert 1,616], so x's
+  position relative to it is a trace invariant.
+- (iii) For generic C the analogue of "line-facing" would be "facing the direction of the joint set J_u". (PAR) is
+  only proved at Ford Q and at D_2. A generic-Q version would need the T4/T5 triple point's side as a function of
+  (kind, s), and that is where the 14.2 negatives say intrinsic data do not suffice.
+
+### 14.8 Open lemma: metric tile shape (from 14.6)
+- **(OCT, open).** T_C ⊆ the octagon about cent(T_C) with L∞ radius ≤ κ∞√c and L1 radius ≤ κ1√c.
+- Data: L∞ radius / √c ∈ [0.539, 0.651] over the generic W-copies of 14.6. The exact octagon hull proves (EXCL) in
+  3,680/3,680 cases; a centroid box fails in 144.
+- The naive Def. 7.1 induction R(C) ≤ max_i (|offset_i| + R(P_i)) grows quadratically in k along a chain, against a
+  true linear growth.
+- Planned measurement (≤ 2 h, after route (b)): is "radius ≤ κ√c" inductive under Def. 7.1 with exact offsets?
+  Answer yes, no or unclear, with data.
+
 ## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
