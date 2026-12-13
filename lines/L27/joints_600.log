@@ -1,0 +1,6 @@
+   ('B1 triple point <=> arc end', True) 79072
+   ('J1 rho on pi', True) 59744
+   ('J1 three footprints share exactly one vertex', True) 59744
+   ('J2 joint set == owner-change vertices + ends of pi', True) 5040
+   ('J3 face types (circle, step, across)', 2492) 1
+RESULT PASS
