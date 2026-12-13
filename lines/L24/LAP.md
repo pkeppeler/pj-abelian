@@ -659,6 +659,55 @@ rows) · (x - t) terms + (α_U - α_V)·e. Telescoping from lca(U, V) cancels th
 function of the two branches below lca(U, V) and the position of x, and that function is what has to be controlled.
 Not done.
 
+### 8.7 (A2): the upper half of UL2 at U + Λ (milestone 1 of the assignment)
+
+Setting: x a junction (k = 3) of a generic T0, or the centre when c4 = 0. A is the subtile owning two squares at x
+(at the centre, one of the two), y the neighbour across the seam between the other two, e = y - x. U is a unit piece
+under A containing x and x - e; V is a unit piece containing x and y (under B or C). By UL1,
+dev(A) = dev(U) + N_{A→U}(x, y), with dev(U) = G_U(y) - G_V(y).
+
+**Explicit form of dev(U) [proved].** With G_W(z) = g_{z_W}(z - t_W) + α_W·z + b_W for a unit piece W (g_z the
+canonical unit odometer of the circle (1, 1+2z)), and G_U(x) = G_V(x):
+    dev(U) = h(z_U, c_U, e) - h(z_V, c_V, e) + (α_U - α_V)·e,
+where c_W = x - t_W ∈ {0, 1}^2 is x's corner in W's square, and h(z, c, e) = g_z(c + e) - g_z(c) is explicit. All terms
+are piece data: z_W, t_W and α_W are sums of Def. 9.3 offsets along W's label path. [cert] `junit.py 300`: the
+identity holds in all 4,816 (x, y, U, V) cases.
+
+**Data at the junctions (c <= 300, `junit.py 300`, log `junit_300.log`; c <= 1500: `junit_1500.log`, run in progress).**
+- Every junction and every c4 = 0 centre has **dev(U) = 0 and N_{A→U} = 1**: 4,608 junction cases, 208 centre cases,
+  no exception. So the +1 of dev(A) always comes from exactly one same-sign Ford seam end on A's tower, and the unit
+  term vanishes.
+- dev(U) is a function of the local unit data (z_U, z_V, c_U, c_V, e): 40 keys, no conflicts. So the slope difference
+  (α_U - α_V)·e ∈ {-2, -1, 0, 1} is locally determined too.
+- U and V are not always in one chain (same unit circle and identical global extension). Some choice of (U, V) is a
+  chain pair at 1,072 of 1,152 junction (x, y) and 28 of 52 centre (x, y). So dev(U) = 0 is not just Lemma 0.
+- Branch depth below lca(U, V) = T0 is unbounded in c: maximal depth of U or V, by count, is 2: 416, 3: 1,992, 4: 1,496,
+  5: 432, 6: 144, 7: 80, 8: 32, 9: 16 (junction cases to c = 300). So the branch types do not form a finite set.
+- The counted Ford level is not at a fixed place in the tower. Sometimes it is U's parent, sometimes higher.
+
+**N_{A→U}(x, y) <= 1 at every seam end [proved, given FD-ID for the Ford tile layout].**
+- Ford circles have only Ford or line parents (Annals sec. 4), so every piece below a Ford piece is Ford or a unit.
+  A's tower therefore meets at most one maximal run of Ford pieces, and only Ford levels count.
+- Inside that run, take a Ford tile T^l = [0, q]^2 (in its own sec. 4 coordinates) with x ∈ ∂T^l. By Lemma 4.1's
+  layout, T^l's squares at x lie in two subtiles only at the four seam ends (q1, 0), (0, q1), (q2, q), (q, q2).
+  Squares of E1 ∩ E2 and E3 ∩ E4 lie in the interior [1, q-1]^2, so no overlap square sits at x ∈ ∂T^l.
+- At such a seam end, x is a corner of both subtiles (e.g. (q1, 0) is the lower-right corner of E1 = [0, q1]^2 and
+  the lower-left corner of E3). At a corner of a square tile only one of its squares is at x, so no deeper level of
+  the run splits at x.
+- So at most one level of the whole tower is a Ford split at x, and N <= 1.
+
+**Consequence.** dev(A) = dev(U) + N <= dev(U) + 1. So **(A2) at U + Λ reduces to dev(U) <= 0 at the junctions and the
+c4 = 0 centre**: a statement about two unit pieces at x, i.e. about the slope difference (α_U - α_V)·e of two unit
+pieces from different level-1 subtiles. [cert]: it holds with equality at every case to c = 300.
+
+**What needs more than finite piece data.** dev(U) is piece data, but α_U - α_V is a telescoped sum of Def. 9.3 slope
+offsets along two branches from T0 whose depth is unbounded (above). The finite table (40 keys) says the sum always
+lands on a locally determined value; a proof must show why the long branches cancel. Two facts already in hand:
+- Going round the four unit pieces at x (U, U' under A; V, V' under B and C), adjacent ones agree on their common
+  edge. This gives dev(U) - dev(U') = (A_U - A_{U'})_ee, a pure Hessian difference. So it suffices to handle one of U, U'.
+- dev(U) = (A_U)_ee - Δ_ee g(x) (UL2'). So the statement is Δ_ee g(x) >= (A_U)_ee at junctions.
+Not proved.
+
 ## 9. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.

@@ -4,6 +4,103 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:16Z (L23 f5153f8 M12, L24 085b388, L21 834a03a + 9858861 + 2b312de): existence proved pending referee; (A2) is an exact identity; orientation matters
+
+**Existence (USES row 15): proved for every circle, pending R14.**
+- L23 M12 (REPORT 10.9) [proved]: the string-pair step of Lemma 9.8, T_0 ∩ T_0^i = int R ∩ int S, for unit circles
+  with G1 strings. The argument:
+  - the point reflection swapping R^± maps R to S, by uniqueness;
+  - Lemma 9.7's induction gives int R ∩ int S inside the 4-path P = foot(T0) ∩ foot(T0^i);
+  - a face walk along the primitive direction v_0i covers it;
+  - the walk's ends are P's endpoints, by a local disk argument.
+- [cert] annals_stringpair_c1.py 1500 on real Def. 9.3 tiles, in all 1,432 unit-circle instances: uniqueness, the
+  inclusion, the intersection, the endpoints and 48,668 G1 adjacencies. Orchestrator rerun IDENTICAL.
+- L23's side note for R14: Annals' "so T_0 ∩ T_0^i equals the intersection" silently needs the same endpoint argument
+  for c_i > 1 too.
+- Row 15 now reads: PROVED for general c, pending R14. Combined with the earlier entries, existence of the integer
+  tile odometers rests on L27's string lemmas and L23's REPORT 10.6-10.9, all to be refereed together.
+
+**(A2) is an exact identity, and the unbounded part is located** (L24 LAP.md sec. 8.7).
+- [proved] Explicit form: dev(U) = h(z_U, c_U, e) - h(z_V, c_V, e) + (α_U - α_V)·e, with every term a label-path sum
+  of Def. 9.3 offsets. This is piece data only. The identity is checked in all 4,816 cases.
+- [proved] N_{A→U} <= 1 at every seam end, given FD-ID. Below a Ford piece everything is Ford or unit, and a corner
+  never splits again. So (A2) ⟺ dev(U) <= 0 at the junctions and the c4 = 0 centre.
+- [cert] junit.py 300: dev(U) = 0 EXACTLY and N = 1 at all 4,608 junction cases and 208 centres. dev(U) is a function
+  of (z_U, z_V, c_U, c_V, e): 40 keys, no conflict. Orchestrator rerun IDENTICAL.
+- Negative: branch depth below the lca is unbounded (max 2 to 9 to c = 300), so the branch types are not finite.
+  U and V are not always on one chain: 80 of 1,152 junction (x, y) pairs and 24 of 52 centres have no chain pair.
+- **Orchestrator's proposed reduction, sent to L24 to check.**
+  - On V's side nothing telescopes.
+  - On U's side, UL1 (= (A1)) moves G_U(y) up to P*, the top ancestor without y.
+  - So dev(U) = G_{P*}(y) - G_{Q*}(y) - N_{P*→U}, where P* and Q* are the lca's children on the two branches.
+  - If this is valid, (A2) given (A1) is a bounded-depth comparison of two top-level pieces, possibly L26's split
+    equality (b) shifted by one step.
+  - Risks: whether UL1's hypotheses (x ∈ ∂T, y ∉ T) hold along the whole chain, and the overlap and no-chain cases.
+
+**Orientation is essential** (L21 SG.md sec. 7).
+- D = G_U(y) - g(y) at unit pieces is NOT determined by the combinatorial towers, including labels, order types,
+  c4 = 0 flags and even curvatures. There are 3,912 conflicting keys at c <= 200. Smallest: (28, 7+20i) against its
+  mirror (28, 49+36i), with D = +1 vs -1.
+- Adding each circle's orientation class (w1 > c, w2 > c) along both towers removes all conflicts.
+- The bottom window needs depth 3, 5, 5 at c <= 100, 200, 300. Key counts are still growing, so whether a finite
+  table exists is open. L21 runs c <= 600 with saturation statistics.
+- L21 retracted one claim: the "same root tile" bit does NOT separate L26's twin. The full orientation key does,
+  through the FD split step in U's tower.
+- Orchestrator rerun of unit_locality.py 200: IDENTICAL.
+
+## 2026-12-13 18:12Z (L8 eb6bda3 merged; CI run 49141239047 green on d818347): seam-side test instances are in Lean
+
+- Every test instance that the seam-side certificate script ystrict_proof.py uses is now a Lean theorem: 3,513 of them,
+  400 strict and 3,113 non-negative, recorded by rerunning the current script over 1,399 certificate records.
+  - Each theorem says sg · cross(b - a, d - c) > 0 (or >= 0) for the actual geometric objects on the stated sub-box of
+    the piece. It is proved by a generic soundness lemma plus one `decide +kernel` Bernstein check.
+  - The 26 named points (34 roles) are tied to their Lean definitions.
+  - CI: four jobs, all green (build 16 min; three instance shards 27-36 min). 4,330 distinct axiom entries, all
+    reporting only the three standard axioms. The shared axiom-check script ran on every job.
+- **Not yet in Lean:**
+  - the relation-level assembly into the strict-containment theorem. Separating-line and one-triangle lemmas exist for
+    81 of 108 relation-pieces, and the two-triangle case (16) is formalisable;
+  - the winding lemma ("a valid fan has winding number 1"), which the remaining 11 + 798 relations rest on. It is
+    still a paper lemma;
+  - the covering lemma (L10 Thm 4 plus the band order).
+  So the seam-side strict-containment theorem is still a Lean statement, not a Lean theorem.
+- Cost: kernel integer arithmetic is the floor, about 2.5 CPU-hours for 3,513 instances. The hexagon side (M5, 11,591
+  polynomials) would be about 8 CPU-hours. Deferred.
+
+## 2026-12-13 18:10Z (L23 1815255, M11): another Annals error, at unit circles; fixed by a triangular graph
+
+- **Lemma 8.1 is used at unit circles, and there it is false as stated** (L23 REPORT 10.8).
+  - Lemmas 8.1 and 9.7 assume c_i > 0. So lines are excluded, but unit circles C_i = (1, 1) and (1, 1 + 2i) are in
+    scope.
+  - These instances are not finitely many: 1,432 up to c = 1500, with B - A unbounded.
+  - For c = 1 the tile is a single square, so "touching" tiles share an edge and the touching graph is the 4-grid. On
+    the 4-grid the boundary string from R_i^- to R_i^+ does not exist.
+  - Smallest case: C0 = (4, 1+4i), C_i = (1, 1), A = 0, M = (0, 1), B = (1, 2). The only admissible first step from A,
+    to (0, 1), is a dead end, and B is not adjacent to it.
+  - Exhaustively, no 4-grid string exists in any of the 1,432 instances. King moves give two strings, so they don't fix
+    it.
+  - Annals' remark that strings exist uniquely in any regular tiling is false for the square tiling.
+- **Fix [proved; cert in all 1,432 instances].** For c_i = 1, take strings in G1, the grid plus the diagonal ±(1 + i).
+  - Its edges are ±v(P, C) for the base quadruple's parent vectors (-1-i, 1, i). That is all that Lemma 9.8's slope
+    argument uses.
+  - G1 is the standard triangular normal form, so L27's lemmas and the Pick step apply verbatim.
+  - The mediant invariant has its base cases: (1, 1) is the centre of the base quadruple, and (1, 1+2i) is slot 0, with
+    consecutive (a, b) = (-1, i).
+  - [cert] G1 strings are unique, concatenation holds and UNI holds in all 1,432 instances. Orchestrator rerun of
+    annals_s81_c1.py 1500 is IDENTICAL.
+- **Still open:** Lemma 9.8 also uses the string-pair lemma (l.stringpair), whose c = 1 case Annals calls "easy to
+  verify directly". With G1 strings it has to be re-verified. Its conclusions (compatibility, E96, L101) are [cert] to
+  1500 by annals_odo. This goes to L23. R14 now has REPORT 10.8 in its package.
+- Annals errors found by the project so far:
+  - the Prop 4.3 Claim;
+  - Lemma 10.2 (false as stated);
+  - the proof of 10.3;
+  - (M) as stated;
+  - the proof of 8.1;
+  - the string-existence remark at c = 1 (new);
+  - plus smaller slips.
+  None changes a conclusion that we have checked numerically.
+
 ## 2026-12-13 18:07Z (L23 6f8d5f7 + 4624f4d + 6988f7a, L24 c157908..f791a15, L26 91c15e9..e4ae1b5, L27 41c9cd6; R14 launched): Lemma 8.1 repaired pending referee; the Lemma 10.3 core is the junction bound itself
 
 **Existence (USES row 15): the Lemma 8.1 concatenation is now proved, pending referee R14.**

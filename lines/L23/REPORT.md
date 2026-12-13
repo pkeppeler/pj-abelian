@@ -789,7 +789,7 @@ concatenation at T_i^-". It splits into two planar lemmas about one lattice and 
 - **Clean negative so far:** no single invariant fixes the crossing edge for i = 2, 3, so there is no uniform
   one-line proof. The structure is a finite case analysis over tangency orders.
 
-**Status of row 15 (existence), for general c: BLOCKING** until (F), (S81c) and (CROSS) are proved ((CROSS) is now proved for all i, sec. 10.7). All three are
+**Status of row 15 (existence), for general c (as of M8): BLOCKING** until (F), (S81c) and (CROSS) are proved. *Update M12: all three are proved ((CROSS) sec. 10.7; (F), (S81c) by L27), the c_i = 1 case is fixed (secs. 10.8-10.9), and row 15 is PROVED pending referee R14.* All three are
 [cert]: (F) and (S81c) on the standard lattice to size 12-14, and (CROSS) and INST on every instance to c = 1500.
 Annals' own argument for Lemma 8.1 is invalid (sec. 10.3).
 
@@ -905,10 +905,113 @@ and (a, b) = (alpha, -beta).
 - **Answer to M9's question, revised.** The condition does not reduce to curvature inequalities, and it does not need
   to. It is a sign invariant of the Stern-Brocot descent around C_i. 10.6 steps 3-5 are superseded; step 4 (the
   half-angle lemma) is no longer used.
-- **Scope.** C_i with c_i > 1, i.e. C_i has a quadruple Q_i in the forest. Instances with c_i <= 1 (the base
-  circles and lines) are outside this argument, and `annals_s81_inst.py` skipped them too. I have not checked whether
-  Lemma 8.1 is ever invoked for them. If it is, those are finitely many base configurations, to be checked directly.
-  Open item, small.
+- **Scope.** C_i with c_i > 1. The c_i = 1 case is sec. 10.8: the statement is false as literally defined, and fixed
+  with G1 strings. c_i = 0 is excluded by Lemma 8.1's hypothesis.
+
+### 10.8 M11: Lemma 8.1 for parents of curvature 1: false as stated, fixed [proved + cert] (`annals_s81_c1.py 1500`, log `annals_s81_c1_1500.log`)
+**Scope.**
+- Lemma 8.1 (l.boundarystring) and Lemma 9.7 assume only c_i > 0, so unit circles (c_i = 1) are included. Lines
+  (c_i = 0) are excluded.
+- Lemma 9.8's proof uses 9.7 for every c_i > 0. It excludes only c_i = 0 (Ford).
+- Lemma 9.10's base case for left-lattice adjacency is exactly c_i = 1. It cites "the proof of Lemma 9.8" plus a
+  hand check of four unit-circle tiles.
+- These are invocations of Lemma 8.1 with c_i = 1, and they form an INFINITE family, not finitely many
+  configurations: 1,432 instances to c = 1500, with B - A unbounded. The only C_i that occur are (1, 1) and
+  (1, 1+2i).
+
+**The literal statement is false [proved, smallest case; cert for all instances to 1500].**
+- For c = 1 the tile is one square s_x and Lambda = Z^2. "Touch" (the boundaries meet in a simple path with >= 2
+  vertices) means sharing an edge, so the touching graph is the 4-neighbour grid. Annals' proof of l.stringpair says
+  as much ("triangular ... unless c_0 = 1").
+- Smallest counterexample: C0 = (4, 1+4i), C_i = (1, 1), A = 0, M = (0,1), B = (1,2), d = B - A.
+  - An interior string point P needs 0 <= h(P) := cr(d, P) = y - 2x and a 4-neighbour with h < 0.
+  - A 4-step lowers h by at most 2, so h in {0, 1}.
+  - From A the only such neighbour is (0,1). From (0,1) there is none, and B is not adjacent to it.
+  - So no string from R_i^- to R_i^+ exists, and the "C_i boundary string" is undefined.
+- In general the admissible band has width max(|d_x|, |d_y|) < |d_x| + |d_y|, so it is not 4-connected whenever d
+  is not axis-parallel.
+- Exhaustive check: no 4-grid string A -> B in any of the 1,432 instances. Annals' remark that strings exist uniquely
+  in any regular tiling is false for the square tiling.
+- With 8-neighbour (king) adjacency instead, strings exist but there are two of them, so uniqueness fails. That is
+  not a fix either.
+
+**Fix [proved].**
+- For c_i = 1, take strings in the triangular graph G1 on Z^2 with edges +-1, +-i, +-(1+i). These are +-v(P, C) for
+  the parent vectors e = vi0(base) = (-1-i, 1, i) of the base quadruple.
+- That is all Lemma 9.8's slope argument uses: consecutive string tiles differ by +-v(C_i, C_i^n).
+- G1 is the standard triangular normal form, so L27's (U), (F), (S81c) and the Pick reduction (10.6 step 2) apply
+  verbatim.
+- The mediant invariant of 10.7 has the base cases it needs:
+  - C_i = (1, 1) is the centre of the base quadruple, so BASE (symbolic, generic) applies with e = vi0(base). The
+    child replacing (1, 1+2i) has curvature 1 and is not in the forest, which only removes cases.
+  - C_i = (1, 1+2i) is slot 0 of the base quadruple, where (a, b) = (alpha, -beta) = (-1, i), consecutive in G1.
+  - MOVE then applies unchanged.
+- Hence (CROSS) and the concatenation hold in G1 for every c_i = 1 instance.
+- Cert to 1500: G1 strings are unique, the concatenation holds, and UNI(G1) holds in all 1,432 instances. The other
+  diagonal G1' = grid + +-(1, -1) also passes, for comparison.
+
+**Lemma 9.8's l.stringpair step for c_i = 1:** done in sec. 10.9 [proved; cert].
+
+### 10.9 M12: the l.stringpair step of Lemma 9.8 for c_i = 1 with G1 strings [proved; cert] (`annals_stringpair_c1.py 1500`, log `annals_stringpair_c1_1500.log`)
+**Statement (SP).**
+- Setting: q a proper quadruple with c0 > 1, and a parent C_i with c_i = 1. T0^i = T0 + v_i0. R^-+ are the unit
+  squares with cent = cent T0 + (v_i0 -+ v_0i)/2.
+- R is the G1-string from R^- to R^+, and S the G1-string from R^+ to R^-. int(.) is the union of the footprints (4
+  vertices each) of the interior tiles.
+- Claim: foot(T0) ∩ foot(T0^i) = int(R) ∩ int(S).
+- This is the step "so T_0 ∩ T_0^i equals the intersection of the interiors" in Annals' proof of Lemma 9.8.
+
+**Cert, of the statement itself, on all 1,432 instances to c = 1500.**
+- RS: R and S exist, are unique, and S = sigma(R).
+- IN: int(R) tiles ⊆ T0 and int(S) tiles ⊆ T0^i.
+- SP itself, with P := foot(T0) ∩ foot(T0^i) an induced simple 4-path.
+- ENDP: R^- and R^+ each meet P in exactly one point, and these are P's two endpoints.
+- SUB: R^-+ are squares of third C0-tiles.
+- NB: 48,668 R/S edge-sharing pairs, all of them G1 edges.
+
+**Proof, for all c.** The inputs are L27's (U) and (F), secs. 10.7-10.8, Lemma 9.7's induction, and Lemma 7.3 / Thm 7.4
+(touching, 90-degree symmetry, intersections are simple paths).
+1. *Reflection.* Let sigma(x) = cent R^- + cent R^+ - x, the point reflection in cent T0 + v_i0/2.
+   - sigma preserves G1 and maps the left of the ray R^- -> R^+ to the left of the ray R^+ -> R^-. So sigma(R) is
+     a G1-string from R^+ to R^-, and by (U) it equals S.
+   - T0 is 180-degree symmetric about cent T0, so sigma(T0) = T0 + v_i0 = T0^i.
+2. *IN.* With G1 strings, Lemma 9.7's induction runs unchanged for c_i = 1: the concatenation is 10.8, and the
+   subtile offset identities are generic (sec. 9.4).
+   - So the interior tiles of R are T_i^- or interior tiles of boundary strings of subtiles, hence lie in T0.
+   - Apply sigma to get int(S) ⊆ T0^i.
+   - So int(R) ∩ int(S) ⊆ P. This is the inclusion "⊇" of the statement.
+3. *A walk inside W := int(R) ∩ int(S).*
+   - d = cent R^+ - cent R^- = v_0i is primitive, since the triangle AMB is unimodular (10.7). So the segment
+     [cent R^-, cent R^+] meets no other lattice point, and it crosses faces F^0, ..., F^k of G1 through edges.
+   - By (F), the left end of each crossed edge is an interior tile of R. Since S = sigma(R), the right end is an
+     interior tile of S.
+   - G1 has two face types, {s_x, s_{x+1}, s_{x+1+i}} and {s_x, s_{x+i}, s_{x+1+i}}. Their three squares share
+     exactly one vertex, rho(F) = x+1+i, and for an edge-sharing pair of squares in a face, rho lies on the shared
+     edge.
+   - So for consecutive faces, rho(F^j) and rho(F^{j+1}) both lie in foot(U) ∩ foot(U'), where {U, U'} is the crossed
+     edge. That set is one grid edge (if U, U' share an edge) or one vertex (a diagonal pair). Either way the two
+     points are equal or grid-adjacent, inside W.
+   - Hence W contains a grid walk from a := rho(F^0) to b := rho(F^k), with a ∈ foot(R^-) and b ∈ foot(R^+).
+4. *a and b are the endpoints of P.*
+   - a ∈ P by step 2. R^- touches T0 and T0^i (Lemma 7.3), so its square is in neither.
+   - The four squares at a therefore include R^- and squares of both T0 and T0^i (those of U, U').
+   - If a had two P-edges, they would either be collinear, forcing all four squares into T0 ∪ T0^i (impossible), or
+     perpendicular. In the perpendicular case one tile owns the two diagonal squares at a and nothing else there,
+     so I(T0) or I(T0^i) is pinched at a. That is impossible for a closed topological disk.
+   - So a has P-degree 1, and likewise b.
+   - a ≠ b: otherwise cent R^-+ would both be within sup-distance 1/2 of a, so |d|_inf <= 1, but |d|^2 =
+     c0 + c_i >= 5.
+5. *Conclusion.* P is an induced simple path (Thm 7.4: touching tiles meet in a simple path, taken as the induced
+   subgraph). A grid walk inside V(P) between its two endpoints visits every vertex. So W ⊇ V(P), and with step 2,
+   W = P. ∎
+
+**Remarks.**
+- Annals' l.stringpair proof (the face walk) is the right idea and transfers to G1. Its "c_0 = 1: easy to verify
+  directly" refers to the C0 tiling; the gap filled here is that the strings for c_i = 1 must be G1 strings
+  (sec. 10.8).
+- The final "so T0 ∩ T0^i equals the intersection" in Annals also silently uses steps 4-5 (endpoints, induced path),
+  for c_i > 1 as well. For c_i > 1 the same argument works with the triangular tiling of C_i: R^- lies in a C_i tile
+  touching both T0 and T0^i, and the pinch argument is unchanged. I have not run a separate cert for c_i > 1.
 
 ## 8. Impact on the project
 
@@ -953,6 +1056,8 @@ and (a, b) = (alpha, -beta).
 | `annals_diamond_krule2.py`, log | diamond k-rule for all k (K* = 5) | seconds |
 | `annals_cross_sym.py K`, `annals_cross_sym_1500.log` | (CROSS) for all i: ALPHA, MOVE, BASE, CONE symbolic (sympy), UNI and MOVEN on all instances | 1500: 5 s |
 | `annals_crit3.py K`, `annals_crit3_1500.log` | L27's exact criterion 3 on all instances | 1500: 5 s |
+| `annals_s81_c1.py K`, `annals_s81_c1_1500.log` | Lemma 8.1 for c_i = 1: no 4-grid string (literal statement false); G1 fix: uniqueness, concatenation, UNI | 1500: 5 s |
+| `annals_stringpair_c1.py K`, `annals_stringpair_c1_1500.log` | l.stringpair step of 9.8 for c_i = 1 with G1 strings: RS, IN, SP, ENDP, SUB, NB | 1500: 20 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
