@@ -1505,15 +1505,20 @@ parent:
 | Annals order, unit parent (slot 2) | 210 |
 | offsets compared | 24,768, 0 mismatches |
 
-**Items 4-5: G and P4's face sources [proved, given items 2-3 and Lemma 7.3 for the smaller quadruples].**
-- G's vertices are the labelled tiles, its edges the touching pairs, and its faces the touching triples. By items
-  2-3 every σ-image of an Annals face is an exact T3/T4/T5 instance for Q1 or Q2', hence (Lemma 7.3 for those
-  quadruples, by induction) a touching triple of the mirror circle's tiles, with a unique common vertex. So σ(G)
-  ⊆ G(mirror) as a set of faces.
-- σ(G) is a triangulated torus (P3, via the graph isomorphism), so with E = σ(E) Lemma 6.1-EDGE's hypotheses hold
-  on the mirror circle: P.graph and P.periodic by the isomorphism, P.ints and P.threes by the touching instances
-  above. Lemma 6.1-EDGE is orientation-free (R14 ruling). Its conclusion, "every intersecting pair is in E", then
-  gives completeness: G(mirror) = σ(G).
+**Items 4-5: G and P4's face sources [proved modulo (R), given items 2-3 and Lemma 7.3 for the smaller quadruples].**
+(Reworded after R16, docs/referee_17.md sec. 6, to the non-circular reading R16 checked.)
+- Define E := σ(E_fig) combinatorially, as Annals does: the labelled tiles of the mirror circle, with the σ-images of
+  the figure's edges and faces. Nothing is assumed about the real touching graph yet.
+- Check Lemma 6.1-EDGE's hypotheses for this E on the mirror circle:
+  - P.graph and P.periodic hold via the graph isomorphism σ (σ(G_fig) is a triangulated torus, P3);
+  - P.ints and P.threes hold because, by items 2-3, every σ-image of an Annals face is an exact T3/T4/T5 instance
+    for Q1 or Q2'. By Lemma 7.3 for those quadruples (induction), it is a touching triple with a unique common
+    vertex.
+
+  Lemma 6.1-EDGE is orientation-free (R14 ruling).
+- 6.1's conclusion, "every intersecting pair is in E", then *gives* G(mirror) = σ(G): the real touching graph equals
+  the combinatorial one. That equality is 6.1's output, not an input.
+- "Modulo (R)": P.ints/P.threes at the T~1± pieces go through the same (R) inputs as the rest of JC (secs. 2.34-2.37).
 - P4's source triples are the σ-images of the Annals sources, and ρ = their unique common vertex (touching triple).
   This gives L23's 2520/2520 [cert] its proof.
 
@@ -1528,7 +1533,7 @@ parent:
   scope ("at most one unit parent", L23 REPORT 11.1), so it comes from the same induction.
 
 **Status.** σ is [proved] for mirror circles, both with and without a unit parent, as R14's items 1-5, given L23's
-Lemma 7.3 induction. Item 6 (L+/overlap faces and Claim 7.9 in σ labels) stays with L23.
+Lemma 7.3 induction; items 4-5 modulo (R). R16 PASS (docs/referee_17.md sec. 6). Item 6 (L+/overlap faces and Claim 7.9 in σ labels) stays with L23.
 
 ### 2.39 σ: agreement with L23's independent proof, and of the per-circle order choice
 
