@@ -1,0 +1,22 @@
+c4z3 exit=0
+c4z_derive exit=0
+ef_sym exit=0
+c4z_layout_600 exit=0
+jc_check_300 exit=0
+f1_ef4_300 exit=0
+trace_rows_300 exit=0
+trace_rows_600 exit=0
+f1_ef4_600 exit=0
+trace_rows_1500 exit=0
+DONE
+c4z3: 4.125 s
+c4z_derive: 3.302 s
+c4z_layout_600: 80.894 s
+ef_sym: 0.037 s
+f1_ef4_300: 25.245 s
+f1_ef4_600: 174.898 s
+jc_check_300: 16.268 s
+trace_rows_1500: 87.444 s
+trace_rows_300: 1.303 s
+trace_rows_600: 7.258 s
+all 10 outputs byte-identical to the committed logs at 3bee2af

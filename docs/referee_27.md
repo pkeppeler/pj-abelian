@@ -458,3 +458,79 @@ LAP Thm 10.1 step 1 (this report, sec. 8.2)". Remove "one open input". Remove 10
 - F9: pointers at JC 2.34 "Consequences" and 2.26 (B) to say Theorem 10.3 is superseded on the main line.
 - F10: LAP Theorem 10.1 step 1: cite 8.7 (ii)-(iii) instead of the definitional parenthesis; 8.7 (i) "Ford, unit or line".
 - F7 and F4 revised as above.
+
+## 9. Closing check of L21 JC 2.54 (f201bf4, merged 3bee2af)
+
+Read at 3bee2af (fast-forward of `claude/referee-26` to origin/claude/sleepy-newton-ik980m). Reruns and mutants are from
+a fresh `git archive` of 3bee2af, run without `--log`. Files: `analysis/referee_27/closing/`.
+
+### 9.1 Fixes
+
+| fix | where in JC | status |
+|---|---|---|
+| F1 (FS)/N = 1 as a corollary | 2.54, Corollary 2.54.1 | **CLOSED** (proof checked in 9.2) |
+| F2 junction ⟺ ρ of a junction face; ownership | 2.54 "Statement additions" | **CLOSED**. P2/P4 cited for the ρ side; ownership honestly labelled [cert] (my check), no proof claimed |
+| F3 step (1) wording | 2.54 "Step (1), reworded" | **CLOSED**: Lemma 0 translate defined with its slope; P_1 ≠ P_2 with the overlap argument (LAP 8.7 at junctions, CEN uniqueness at the centre); "below A in the nested chain" |
+| F4 labels: Lemma 10.4, DT1, FD-ID | 2.54 table | **CLOSED** (10.4 now cites 0f950e6 and R25's spot-check; DT1 "given AFF, SHAPE, SPLIT") |
+| F5 step (3) via tile + LAT + SLOPE + Lemma 0; N24 a remark; Lemma 5.2 | 2.54 "Step (3), rewritten", table | **CLOSED** |
+| F6 (F2) row, 11.20 row, NITs | 2.54 table | **CLOSED** (R15 sec. 10; R20 referee_21; referee_25 sec. 8; DT2(b) "applied"; N30) |
+| F7 post-Diamond row split three ways, both classes | 2.54 table | **CLOSED** |
+| F8 gating | `jc_check.py`, `f1_ef4.py`, `ef_sym.py` | **CLOSED** (9.3) |
+| F9 Thm 10.3 pointers | 2.26 (B) (l. 1049), 2.34 "Consequences" (l. 1318), 2.50 A row 5 (l. 2104) | **CLOSED** |
+
+**Stale, no action asked by me beyond noting it.** 2.54's "Unrefereed inputs" lists post-Diamond SLOPE (PCHAIN sec. 9,
+"R28 refereeing") and FD-ID ("R27 refereeing"). Both now have reports: R28 = docs/referee_29.md (PCHAIN sec. 9;
+restated verdicts PASS WITH FIX, citation-level fixes) and R27 = docs/referee_28.md ("FD-ID [proved], PASS WITH FIX").
+L23 11.27 (the second SLOPE proof) still has no referee, which does not matter while PCHAIN sec. 9 carries the clause.
+The 2.52 table, kept for the record, is marked superseded at its head, which is enough.
+
+### 9.2 Corollary 2.54.1, the proof
+
+- *First bullet* (A' Ford, x a same-sign seam end): this is 2.52 step (2), PCHAIN (G'), (D'), (F') with secs. 6-7 at
+  junctions, CEN at the centre. Correct, as in sec. 2.2.
+- *N = 1 for P a split child*: the counted levels are A down to A'. Above A' a child owns both squares (A' is the deepest
+  such), so none splits; A' splits same-sign. That is the "above Y_m" half of LAP Thm 10.1 step 1 and is immediate.
+  Correct.
+- *N = 1 for P a unit below the split*: the levels between A' and P must not split. Below a Ford split every piece is
+  Ford or a unit (8.7 (i)); a Ford level T^l has x ∈ ∂T^l (y ∉ T^l) and its overlap squares lie in [1, q-1]² (8.7
+  (iii)), so no overlap square sits at x; at the seam end x is a corner of both children (8.7 (ii), (iv)), so each later
+  level owns one square at x and cannot split. Below a post-Diamond c = 4 split the pieces are units. Correct.
+  **NIT:** the corollary cites 8.7 (ii)-(iii); the argument also uses (i) (only Ford or unit pieces below a Ford piece)
+  and the corner fact (iv). Cite "8.7 (i)-(iv)". Not a gap: both are in the 8.7 paragraph I refereed in sec. 8.2.
+- *No Diamond split counted*: (D') excludes Diamond splits on the tower, so the count is of same-sign Ford splits only.
+  Correct.
+
+**Verdict: Corollary 2.54.1 PASS** (one citation NIT). F10 (LAP's own wording of Thm 10.1 step 1 and 8.7 (i)) is L24's;
+I did not check whether L24 has applied it.
+
+### 9.3 Reruns and mutants at 3bee2af
+
+Reruns (log `closing/rerun_summary.txt`): `c4z3`, `c4z_derive`, `ef_sym`, `c4z_layout 600`, `jc_check 300`,
+`f1_ef4 300` and `600`, `trace_rows 300`, `600`, `1500`. **All 10 exit 0 and are byte-identical to the committed logs.**
+New gates seen in the output:
+- `jc_check 300`: "non-vacuity: junction pairs checked 1152, centre pairs checked 104: PASS";
+- `f1_ef4 600`: junction states with both partners 3,360, centre states with exactly one partner 216, post-Diamond
+  splits 512 (all partners PASS), three gates PASS; exit 1 on FAIL;
+- `ef_sym`: the six LEFT pairs checked (four (EF) steps via C3, two via C2), all others "none"; RESULT PASS.
+
+Mutants (`r27_mutants.py`, unchanged, log `closing/r27_mutants_3bee2af.log`):
+
+| mutant | at b56a39e | at 3bee2af |
+|---|---|---|
+| MJ1, MJ2 (jc_check) | exit 1 | exit 1, FAIL |
+| MJ3 (jc_check, vacuity) | **exit 0, PASS** | **exit 1, FAIL** (non-vacuity gate) |
+| ME1, ME2, ME3 (f1_ef4) | **exit 0**, RESULT FAIL | **exit 1**, FAIL |
+| ME4 (f1_ef4, vacuity) | **exit 0, PASS** | **exit 1, FAIL** (three count gates) |
+| MT1 (trace_rows), MC1 (c4z3), MD1 (c4z_derive), ML1 (c4z_layout) | exit 1 | exit 1, FAIL |
+| MS1 (ef_sym) | exit 0, no verdict | **exit 1, FAIL** |
+
+Every mutant is now killed with exit 1. L21's report (all exit 1) is confirmed.
+NIT: `f1_ef4.py` gates "centre states with exactly one partner > 0" but not that both centre partner patterns
+((True, False) and (False, True)) occur; the 600 log shows 108 / 108, so the data are fine. Optional.
+
+### 9.4 Closing verdict
+
+All of F1-F9 are **CLOSED**. Corollary 2.54.1 **PASS**. Gating **PASS** (the sec. 5.2 FAIL is withdrawn). Two NITs
+(cite 8.7 (i)-(iv) in the corollary; optionally gate both centre partner patterns) and one stale list (R27, R28 now
+reported). With these, (JC) [N20] as stated in 2.52 + 2.54 is **[proved] given its table**, every input proved and now
+refereed, except L23 11.27, which is a second proof and not needed.
