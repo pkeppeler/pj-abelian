@@ -1,4 +1,7 @@
 """L23 M24: the slope relation for consecutive actual unit string tiles, including the 1-i step of the upper unit circle.
+NOTE (M60, R17 referee_18 sec. 5): the diagonal below is keyed on the parity of Im z. That rule agrees with the
+invariant delta = +-v(U, C_i) (REPORT 10.15(2)) only in the z = 0 class enumerated here (enumerate_quads' period), so
+the logs are valid; the code is not the invariant statement. R17 checked the invariant rule in classes -1, 0, 1, 2.
 
 Claim (needed by 9.7 "respects" at c_i = 1, by L27's (PA_1) route and by L25's Lemma U): consecutive tiles X, Y of a
 C_i boundary string, C_i a unit circle, carry odometers (restrictions of h0 / the R^+- placements) with

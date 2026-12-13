@@ -165,6 +165,22 @@ catalogued pattern and cover 5.98M of the 8.64M quarter cells. Sub-patches: 563 
 * Sub-patches not determined: 86 of 563, 2.1% of sub-patch cells. These include sub-patches in pieces with no domain
   (below 500 cells or eroded away) as well as failing blocks.
 
+**W = 4800 least solution, computed [cert]** (`exp_cont.py 4800 --K 2.5 --deltas 3 --block 32 --solve 3 --kernel lsys4
+--disk --skipcrit --start V --maxpairs 1000000000 --minpiece 500`; `results/cont_runs_new.jsonl`).
+* Size: 2,997,150 versions in 32x32 blocks, 1.10e9 version values, 284 continuum pieces, 35.2% free cells.
+* Start: L14's continuum V; final result checked against L1's identity.
+* Runtime: 8649 s, of which about 3000 bulk passes, then the event-driven tail.
+* The least solution is >= U* on every cell, as Lemma 2 requires.
+  - It differs from U* on 51127 of 8.64M quarter cells (0.59%), by at most +10.
+  - These are the consequences of the 1167 cells where the criterion fails (crease cells and channel hits).
+* The peel (Lemma 7) brings it to U* exactly in 10 rounds, lowering 122566 cell-units in total.
+* 471 of 563 true sub-patches (6.77M of 6.93M sub-patch cells, 97.7%) come out of the least solution as versions
+  with their exact beta and gamma.
+* So at 4800 the piece system gives every piece integer it covers except about 2% of sub-patch cells. The cell-level
+  remainder (free cells plus a local peel) gives the rest exactly.
+* Note: with `--skipcrit` the JSON field criterion_fail_cells is not computed (it prints 0). The criterion value 1167
+  is from `crit_stream.py`.
+
 **Window K grows with W [measured].** The true sub-patch slopes sit at sup-norm distance up to 1.73 from the
 continuum slope L grad q at W = 600 (29 sub-patches) and up to 2.48 at W = 4800 (508 matched sub-patches). At 4800 the
 median is 0.82, the 90% quantile 1.69 and the 99% quantile 2.28. So K = 2 is enough at 600 and not at 4800, and K is

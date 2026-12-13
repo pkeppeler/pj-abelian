@@ -134,9 +134,9 @@ def main():
         from common29 import SCR
         Sy, dom, st = build(o.W, U, H, cont, cat, delta, o.K, o.minpiece, o.maxpairs, o.block,
                             disk=os.path.join(SCR, f"F_{o.W}.i32") if o.disk else None)
-        c, E = criterion(Sy, U) if not o.skipcrit else (None, np.zeros(Sy.n, np.int64) - 1)
+        c, E = criterion(Sy, U) if not o.skipcrit else (None, None)
         res = dict(W=o.W, K=o.K, delta=delta, block=o.block, kernel=o.kernel, pairs=Sy.npairs, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
-                   free_frac=round(float(Sy.R.mean()), 4), criterion_fail_cells=int((E > 0).sum()), **st)
+                   free_frac=round(float(Sy.R.mean()), 4), criterion_fail_cells=(int((E > 0).sum()) if E is not None else None), **st)
         if o.solve is not None and o.solve == delta:
             if o.start == "V":
                 lb = np.floor(cont["V"]).astype(np.int64).ravel()

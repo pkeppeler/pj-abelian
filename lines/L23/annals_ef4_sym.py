@@ -11,7 +11,9 @@ v_0i = -i v_i0), and with R pulled back to some rotation i^s' (s' enumerated ove
   - a parent tile i is a q_i-square (11.14) placed by the T4/T5 formula (R19 RT, [proved]).
 Every coordinate is a homogeneous linear form in (q1, q2). For each combination (vsign, s', kind, i[, j]) the script
   (1) intersects the three closed rectangles; if that is not a single point, the combination is not a touching triple
-      and is skipped (recorded);
+      and is skipped (recorded). Out of scope: a face's source triple is a touching T4/T5 instance with a unique
+      triple point (P3/P4, 11.7), so a combination without one never is a face's source. These are exactly the
+      non-rotation T5 pairs (11.14's control: they fail T5);
   (2) reads which of the 4 unit squares at x each member owns (comparisons of forms);
   (3) requires the pattern 2+1+1 (recorded otherwise) and finds U, the two-square member;
   (4) records whether U is a Q copy or a parent tile (CLAIM P: never a parent tile, so no parent's own Farey
@@ -69,6 +71,26 @@ def all_forms():
                     add(shift(o, (fsc(e[0], side), fsc(e[1], side))))
     return xs, ys
 
+def cells_gate(bps, reps):
+    """non-vacuity gate (orchestrator, M58 review): the cells are non-empty (each has an integer witness point
+    (q1, q2), q1 > q2 >= 1, with q1/q2 in the cell) and cover r = q1/q2 in (1, oo) with no gap: (1, b1), b1, (b1, b2),
+    ..., bk, (bk, oo) in this order. Returns a list of problems (empty = pass)."""
+    bad = []; bps = sorted(bps); pts = [Fr(1)] + list(bps)
+    exp = []
+    for k, b in enumerate(bps): exp += [("pt", b), ("iv", pts[k], b)]
+    exp.append(("iv", pts[-1], None))
+    if len(exp) != len(reps): return ["cell count %d != expected %d" % (len(reps), len(exp))]
+    got = sorted(reps, key=lambda t: (t[1], 0 if t[0].startswith("r =") else 1))
+    seen = set()
+    for (name, r, a, b) in reps:
+        if not (a > b >= 1 and Fr(a, b) == r): bad.append("bad witness %s: (%s, %s)" % (name, a, b))
+    for e in exp:
+        if e[0] == "pt": ok = any(r == e[1] and name.startswith("r =") for name, r, a, b in reps)
+        elif e[2] is None: ok = any(r > e[1] and name.startswith("r >") for name, r, a, b in reps)
+        else: ok = any(e[1] < r < e[2] and "<" in name for name, r, a, b in reps)
+        if not ok: bad.append("no witness for cell %s" % (e,))
+    return bad
+
 def ev(f, q1, q2): return f[0] * q1 + f[1] * q2
 def conc(o, q1, q2): return tuple(ev(o[k], q1, q2) for k in (1, 2, 3, 4))
 def owns(r, sq):        # unit square with lower-left corner sq inside half-open rectangle r = (x0, x1, y0, y1)
@@ -115,6 +137,9 @@ def main():
     bps, reps = cells(xs, ys)
     print("# breakpoints r = q1/q2:", sorted(bps))
     print("# x-forms %d, y-forms %d, cells %d" % (len(xs), len(ys), len(reps)))
+    gb = cells_gate(bps, reps)
+    print("# GATE (cells non-empty with integer witnesses, covering r in (1, oo) without gaps):", "PASS" if not gb else "FAIL %s" % gb)
+    print("# witnesses:", [(n, a, b) for n, r, a, b in reps])
     tot = Counter(); bycell = {}
     for name, r, q1, q2 in reps:
         st = Counter(); detail = {n: set() for n, _ in combos()}
@@ -127,7 +152,7 @@ def main():
     for n in names:
         print("  %s: %s" % (n, sorted(set().union(*[bycell[c][n] for c in bycell]))))
     for k, v in sorted(tot.items()): print("# TOTAL", k, v)
-    bad = sum(v for k, v in tot.items() if "FAILS" in k or "(!)" in k)
+    bad = sum(v for k, v in tot.items() if "FAILS" in k or "(!)" in k) + len(gb)
     print("# RESULT", "PASS" if not bad else "FAIL")
     sys.exit(1 if bad else 0)
 

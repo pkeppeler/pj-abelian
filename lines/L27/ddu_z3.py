@@ -1,4 +1,5 @@
-"""L27 (T7-D), base family DDU: a proof for all k >= 3 by affinity + z3 (UPRIME/W2 style), and the finite DFU check.
+"""L27 (T7-D), base family DDU: a proof for all k >= 3 by affinity + z3 (UPRIME/W2 style). The four DFU circles
+(k = 2) are only LISTED here; their finite check is in dentry.py / dentry_triple.py (R15 NIT).
 
 Family DDU: generic C0 whose parents are (D_k, D_{k-1}, U) (two consecutive Diamonds of one chain and a unit circle),
 k >= 3. Four shape keys (two Diamond chains x two orientations; see ddu_affine.py).
@@ -21,7 +22,7 @@ from boundary_check import *
 import z3
 
 def main():
-    K = int(sys.argv[1])
+    K = int(sys.argv[1]); global MUT; MUT = 1 if "--mutant" in sys.argv else 0
     quads, units, globs, laps, fd, get = build_all(K)
     isford = {C: any(p[0] == 0 for p in qq.P) for C, qq in quads.items()}
     kind = lambda C: "U" if C[0] == 1 else ("F" if isford.get(C) else "D" if fd.get(C) else "g")
@@ -104,7 +105,7 @@ def main():
             kd, al, be, ma, mb, ax = model[lab]
             cx = al[0] + be[0] * k; cy = al[1] + be[1] * k
             if kd == "U": return z3.And(S[0] == cx, S[1] == cy)
-            m = ma + mb * k
+            m = ma + mb * k + MUT   # MUT = 1 only in the --mutant run (radius m -> m+1)
             return absz(S[0] - cx) + absz(S[1] - cy) <= 2 * m
         own = {(lab, j): inside(lab, sqc[j]) for lab in labs for j in range(4)}
         # each square in exactly one subtile (restrict to non-overlap points, as junctions are defined)
@@ -132,7 +133,9 @@ def main():
             # non-vacuity: a junction at a pole of A does occur for some k >= kmin
             pole = z3.And(absz(X - cx) == 2 * m, Y == cy) if ax == "y" else z3.And(X == cx, absz(Y - cy) == 2 * m)
             s3 = z3.Solver(); s3.add(s_.assertions()); s3.add(nA == 2, diff, pole)
-            st[("non-vacuity: junction at a pole of A satisfiable", s3.check() == z3.sat)] += 1
+            r3 = s3.check()
+            st[("non-vacuity: junction at a pole of A satisfiable", r3 == z3.sat)] += 1
+            if r3 != z3.sat: fails.append(("non-vacuity gate (R15 FIX L27-W1)", key, A, str(r3)))
         print("key", key, "k range", kk[0], "..", kk[-1], "subtiles", labs)
     # DFU: finite family (k = 2), direct check on the actual tiles
     for q in dfu:

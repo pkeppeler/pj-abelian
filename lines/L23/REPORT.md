@@ -1661,17 +1661,27 @@ the harness to k > 1 tiles per period is the next step.
 
 ### 10.15 M24: unit circles at c_i = 1: the 1-i slope step, the invariant diagonal, (PA_1), and corrections to 10.8/10.11 (`annals_unitstep.py`, `annals_pa1_c1.py`, `annals_s81_c1.py`, `annals_stringpair_c1.py`)
 
-**(1) The slope relation along unit strings, including the 1-i step [proved].**
+**(1) The slope relation along unit strings, including the 1-i step [proved; refereed R17 (referee_18) PASS WITH FIX R18-1, applied M60].**
 - Claim: if X, Y are consecutive tiles of a C_i boundary string with C_i a unit circle, their odometers (restrictions
   of h0, or the R^± placements at the ends) satisfy slope(Y) - slope(X) = A_{C_i} (cent Y - cent X).
   - This is L*: unit odometers related this way are restrictions of one quadratic Q, hence compatible (10.12).
   - It is what 9.7 "respects", 9.8's slope sum, L27's (PA_1) route and L25's Lemma U need. It covers all steps,
     including the diagonal ±(1-i) of the upper unit circle, which R14-5's base list (10.11) did not.
-- **Reduction.** In 9.7's induction (sec. 9.4: DEC plus 8.1's concatenation), the C_i string of T0 is the
-  concatenation of the C_i strings of subtiles. Concatenation creates no new consecutive pair (Annals' own remark at
-  l.1972). Every consecutive pair therefore lies in a base 3-tile string (R^-, T_i^-, R^+) of a quadruple whose
-  youngest parent is C_i. For a unit C_i the other two parents have c <= 1, so that quadruple is a c0 = 4 circle (two
-  units and a line).
+- **Reduction (M60: replaced, R17 referee_18 sec. 2.3, FIX R18-1).** The earlier text claimed every consecutive pair
+  lies in a base 3-tile string of a c0 = 4 quadruple. **That is false**: it misses DEC's 2-tile halves where C_i is
+  the middle parent, e.g. at Ford quadruples (big, unit, line) and at (big, lower, upper). R17's witness: C0 = (28,
+  49+20i), C_i = (1, 1), pair 4 created at the Ford circle (9, 17+6i). Census: 2,652 of 6,676 pairs (generic C0 <=
+  600) are created at c0 > 4. R16 sec. 8 had accepted the false sentence. Corrected reduction:
+  - By DEC (sec. 9.4) and induction, every consecutive pair of T0's C_i string is a 2-tile half (R^-, T_i^-) or
+    (T_i^-, R^+) of some proper quadruple Q in the descent having C_i as a parent.
+  - By 9.4's offsets (O81, symbolic for any proper Q), its (Δcent, Δslope) is ±(v(P, C_i), a(P, C_i)), where P is a
+    parent of Q with c_P <= c_i. For a unit C_i, P is one of the two lines or U (the other unit circle).
+  - So L* for the pair is the identity a(P, C_i) = A_{C_i} v(P, C_i), a property of the ordered pair (P, C_i) alone.
+    The 8 BASE pairs below contain each of the three P for each unit circle, and the identity is J-invariant (A + J
+    against a + Jv, "All translates" below). Hence it holds for every pair.
+  - Second proof: L27 UPRIME sec. 5 (c7562d4). Its step 1 is this reduction; its step 2 proves a_ji = A_{C_i} v_ji
+    symbolically from Lemma 5.1 (a), (b), (d). R17 checked its algebra.
+  - [cert, R17 `r18_dec.py`, classes -1, 0, 1, 2]: every pair is ±(v, a)(P, C_i) with P in {lines, U}, and L*.
 - **Base, exact.** At the two c0 = 4 circles of a period, both unit slots, both steps: 8 pairs. Here slope(R^±) =
   slope(h0) + (a_i0 ∓ i a_i0)/2 and slope(T_i^-) is its Def. 9.3 slope. All 8 satisfy the relation exactly, including
   the steps (1,-1) of C_i = (1,1+2i) (`annals_unitstep.py`, BASE).
@@ -1686,7 +1696,8 @@ the harness to k > 1 tiles per period is the next step.
 - [cert] Along every actual unit string to c = 1500 (unit_diag graph, slopes as Def. 9.3 averages): 19,524 axis
   steps and 13,856 diagonal steps, all exact.
 - Note: a unit piece's Def. 9.3 "slope" is the average gradient over its square, (bottom/left differences) + (m/2)(1,1)
-  with m = Im z. That is 1/2 off the edge differences for the upper circle; the computation must use the average.
+  with m = Im z. That is 1/2 off the edge differences when Im z is odd (for the upper circle in the z = 0 class only;
+  M60, R17 NIT); the computation must use the average.
 
 **(2) The diagonal is circle-dependent, in translation-invariant form.**
 - The string graph of a unit circle C_i is the grid plus ±δ, with δ = ±v(U, C_i), where U is the other unit circle
@@ -1694,24 +1705,34 @@ the harness to k > 1 tiles per period is the next step.
   - For the lower circle of a pair this is 1 + i (from v(parent) = -1-i).
   - For the upper circle it is i(-1-i) = 1 - i.
 - L27's first rule (parity of Im z) is not translation-invariant, since z -> z + i swaps the roles. The invariant form
-  above is the one to use; on the period used here they agree.
+  above is the one to use; on the period used here they agree. (M60, R17 NIT: `annals_unitstep.py`, `annals_s81_c1.py`
+  and `annals_stringpair_c1.py` still key the diagonal on parity; valid in the z = 0 class they enumerate, noted in
+  their docstrings. R17 checked the invariant rule in classes -1, 0, 1, 2.)
 - **Correction to 10.8.** "1 - i is not a parent vector of a unit circle", and R14-8's "G1 forced" read for both
   circles, are wrong for the upper circle. The correct statement: each unit circle uses grid + ±δ(C_i), forced by the
   same reason (string steps must be ±v(C_i, P)).
 
 **(3) Lemma 8.1 at c_i = 1 under δ: the corrected base case [proved].**
-- Lower circle: unchanged (BASE at the base quadruple, e = (-1-i, 1, i)).
-- Upper circle: my 10.8 base case "slot 0 of the base quadruple, (a,b) = (-1, i), consecutive" is FALSE in its own
+(M60, R17 NIT R18-3: "lower/upper" below means the ROLE of C_i, C0 in the gap above C_i (δ = 1+i) or below it
+(δ = 1-i). Each unit circle plays both roles; only in the z = 0 class do the names coincide with the circles.)
+- Lower role: unchanged (BASE at the base quadruple, e = (-1-i, 1, i)), restricted to the instances descending
+  through the base's two line-replacing children ((a, b) = (-i, -1-i) and (1+i, 1)); the third child leads to
+  upper-role instances.
+- Upper role: my 10.8 base case "slot 0 of the base quadruple, (a,b) = (-1, i), consecutive" is FALSE in its own
   hexagon (cyclic order 1, i, -1+i, -1, -i, 1-i). But the base quadruple is not an instance (its centre has c = 1).
 - Every instance descends from one of the base's two children that keep the upper circle. By MOVE these have
   (a,b) = (-1+i, i) and (-1, -1+i), both consecutive, so M10 starts one level down. (R14 certifies UNI 180/180.)
 - [cert, `annals_s81_c1.py` rerun with δ, 1,432 instances to 1500]: unique strings, concatenation and UNI all hold.
 
 **(4) (PA_1) "interior string tiles are proper ancestors" [proved under δ; cert].**
-- The induction (DEC plus concatenation, base = the 3-tile strings of (1)) is unchanged once each unit circle uses its
-  own δ.
-- The diagonal enters only through the base strings, whose steps are ±v(C_j, C_i). These are edges only in the
-  δ-graph.
+- The induction (DEC plus 8.1's concatenation in the δ-graph, item (3)) is unchanged once each unit circle uses its
+  own δ. (M60, R18-2: the earlier "base = the 3-tile strings of (1)" and "the diagonal enters only through the base
+  strings" are withdrawn with (1)'s old reduction. The diagonal enters through every 2-tile half with P = U, which
+  occur at c0 > 4, e.g. (12; 4, 1, 1), and through 8.1's concatenation; (PA_1)'s proof does not depend on it.)
+- **T0' side (M60, R18-4).** The same holds for 𝒮, the string from R^+ to R^- on the T0' side, which all three users
+  need. σ, the point reflection in cent T0 + v_i0/2, maps T0 to T0', the δ-graph to itself and ℛ to 𝒮 (10.9 step 1).
+  By l.osym and the ± symmetry of Def. 9.3's offsets (T_i^± -> T_i^∓, by induction), σ maps T0's hierarchy onto
+  T0''s with the same labels, and L* is σ-invariant (λ and slope differences both change sign).
 - [cert, `annals_pa1_c1.py 600`]:
   - with δ, every interior tile is a unit piece of C_i in all instances;
   - with 1+i for both circles it fails for the upper circle in 286/286 (e.g. C0 = (4,1+4i), tile (-1,1));
@@ -2846,7 +2867,11 @@ Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centr
 - Table: 2 frame types x 4 rotations x (T4 i = 1, 2; T5 (1,2), (2,1)) = 32 combinations, in all 11 ratio cells of
   11.14 (28 x-forms, 28 y-forms including every partner rectangle; breakpoints {3/2, 2, 3, 4, 5}). Each combination's
   outcome is the same in every cell. The line is excluded as a member (a point).
-  - 8 combinations are not touching triples (the non-rotation T5 pairs; 11.14's control).
+  - 8 combinations are not touching triples (the non-rotation T5 pairs; 11.14's control). The 88 skips in the log (8
+    per cell) are these. They are out of scope: a face's source triple is a touching T4/T5 instance with a unique
+    triple point (P3/P4, 11.7), so a combination without one is never a face's source.
+  - Non-vacuity gate (M60, orchestrator): every cell has an integer witness (q1, q2), q1 > q2 >= 1, with q1/q2 in the
+    cell, and the 11 cells cover r in (1, oo) in order with no gap. PASS, witnesses printed in the log.
   - CLAIM P: in all 24 others the two-square member U is a Q copy, never a parent tile. So no parent's own Farey
     parameters enter.
   - 12 have no split at x; 12 have a same-sign split (at E2 or E4 of U). In all 12 BOTH partners exist: each is the
@@ -2860,7 +2885,8 @@ Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centr
   units and L are mutually tangent, so sqrt(c3) = 1 + 1, c3 = 4, and Q = the other child of (1, 1, 4): c = 12. Two
   such Q (one per c = 4 circle); [cert] the script finds exactly these two up to 1500.
 - The configuration around Q depends on Q only. All instance combinations are enumerated from the real tiles (s in
-  0..3, T4 and T5, line excluded): 12 have U = the c = 4 tile with a same-sign split, and in all 12 the partners exist
+  0..3, T4 and T5, line excluded): 24 combinations have no common vertex (not touching triples; out of scope for the
+  same reason as in (a)); 12 have U = the c = 4 tile with a same-sign split, and in all 12 the partners exist
   (both are pieces of the other Q copy: 4; one Q-copy piece and one unit tile itself: 8). The 24 combinations with U a
   Q copy are not Ford and are outside (EF-4).
 - Sense of "meet": x is the unique common vertex of the three tiles (vertex sets); the rest is square-level.
@@ -2873,7 +2899,8 @@ Diamond (L21 JC 2.27, 2.37: "1776 Ford/Diamond terminal"), plus the c4 = 0 centr
   of C1's v_i0 is V0, eta = -1). **In all 12 cases w' = (-(q1 + q2), q2 - q1).** This is L21's L1 offset (n, a - b),
   now derived (L21 JC 2.41 L1).
 - Model: copy+ = F with PIECES and the Q/S level-3 pieces of its T1± (R19 DD); copy- = F - w'; x = (n/2, n/2) - w'/2.
-  Ratio cells (10 breakpoints, 21 cells); every case and cell gives the same outcome:
+  Ratio cells (10 breakpoints, 21 cells; non-vacuity gate PASS: integer witnesses, no gaps); every case and cell gives
+  the same outcome:
   - each copy owns two squares at x, with a same-sign split T1±/T2± at x (E4 of copy+, E2 of copy-);
   - the T2± child's partner is a level-3 piece of the other copy (S2- for copy+, Q2+ for copy-): **one partner per
     split, as (EF-4) asks at the centre** ("at least one i");

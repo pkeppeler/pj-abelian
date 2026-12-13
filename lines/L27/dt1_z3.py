@@ -14,10 +14,13 @@ z3 then proves, for ALL integers k >= k_min of the key:
        not touching at any k in range);
   (Z2) for every two-square Diamond member M (radius m): x - cent(M) = +-(2m) e with e an axis unit vector (doubled
        coordinates), i.e. x is a tip of M; pole iff e is perpendicular to M's split axis.
-Usage: python3 dt1_z3.py K"""
+Non-vacuity gates (R15 FIX L27-W1): every UNSAT verdict has a SAT check of the same encoding with the claim removed;
+RESULT is FAIL unless all gates are SAT.  --mutant: every Diamond radius m -> m+1 inside z3 (shapes/data unchanged);
+this must give RESULT FAIL.
+Usage: python3 dt1_z3.py K [--mutant]"""
 import sys, os
 _h = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(_h, "..", "L23"))
-K = int(sys.argv[1]); sys.argv = ["x", "--unit"]
+K = int(sys.argv[1]); MUT = 1 if "--mutant" in sys.argv else 0; sys.argv = ["x", "--unit"]
 import annals_odo as AO
 from annals_odo import ga, gs, gi, gk, verts_of
 from collections import Counter
@@ -113,12 +116,18 @@ def main():
             def absz(e): return z3.If(e >= 0, e, -e)
             def sq_in(j, Sx, Sy):
                 unit, af, ax, dia = model[j]
-                m = af[0][0] + af[0][1] * k; cx = af[1][0] + af[1][1] * k; cy = af[2][0] + af[2][1] * k
+                m = af[0][0] + af[0][1] * k + (MUT if not unit else 0); cx = af[1][0] + af[1][1] * k; cy = af[2][0] + af[2][1] * k
                 if unit: return z3.And(Sx == cx, Sy == cy)
                 return absz(Sx - cx) + absz(Sy - cy) <= 2 * m
             sqc = lambda Px, Py: [(Px + 1, Py + 1), (Px - 1, Py + 1), (Px - 1, Py - 1), (Px + 1, Py - 1)]
             def isvert(j, Px, Py): return z3.Or([sq_in(j, a, b) for (a, b) in sqc(Px, Py)])
             commonv = lambda Px, Py: z3.And([isvert(j, Px, Py) for j in range(3)])
+            def gate(name, cons):
+                g = z3.Solver(); g.add(cons); r = g.check()
+                st[("non-vacuity gate (SAT)", name, r == z3.sat)] += 1
+                if r != z3.sat: fails.append(("GATE", name, key, str(r)))
+            # gates: the same encodings with the claim removed must be satisfiable (R15 FIX L27-W1)
+            for j in range(3): gate("member has a vertex", base + [isvert(j, X, Y)])
             if ncom == 0:
                 s1 = z3.Solver(); s1.add(base + [commonv(X, Y)])
                 r = s1.check(); ok = r == z3.unsat
@@ -128,6 +137,8 @@ def main():
             xa = affine({kk: byk[kk][2] for kk in ks})
             if xa is None: fails.append(("x not affine", key)); continue
             px = xa[0][0] + xa[0][1] * k; py = xa[1][0] + xa[1][1] * k
+            gate("Z1a: p(k) common vertex, claim side", base[:1] + [commonv(px, py)])
+            gate("Z1b: some common vertex", base + [commonv(X, Y)])
             s1 = z3.Solver(); s1.add(base[:1] + [z3.Not(commonv(px, py))])
             r1 = s1.check()
             s2 = z3.Solver(); s2.add(base + [commonv(X, Y), z3.Or(X != px, Y != py)])
@@ -145,6 +156,7 @@ def main():
                 else:
                     # not a tip: then M owns 1 or 3 squares at x (check with z3 that it never owns exactly 2)
                     cnt = z3.Sum([z3.If(sq_in(j, a, b), 1, 0) for (a, b) in sqc(px, py)])
+                    gate("Z2 non-tip: M owns a square at p", base[:1] + [cnt >= 1])
                     s3 = z3.Solver(); s3.add(base[:1] + [cnt == 2]); r3 = s3.check()
                     st[("Z2 Diamond member, x not a tip: never two squares (UNSAT)", r3 == z3.unsat)] += 1
                     if r3 != z3.unsat: fails.append(("Z2-nontip", key, j))
