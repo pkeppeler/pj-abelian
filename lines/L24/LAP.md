@@ -1693,6 +1693,33 @@ the side wall's contribution.
   i.e. the minimiser pair of p for Diamond and generic circles. For Diamonds this is computable from Lemma 4.5 (the
   natural next step); for generic circles it needs the recursive odometer.
 
+## 14. (R1-base) (L21 JC.md 2.35): step 1, how tight it is
+
+**Statement (L21 JC.md 2.35).** For every generic C and every (x, {s1, s2}) ∈ Ω(C): x ∉ 𝒜(C) ∪ J_u(C). L21's
+r1_check shows the stronger x ∉ J_u'(C) for EVERY direction u'. That is (F1-base): x is interior to an edge U|V of the
+C_i-level tiling of A's world.
+
+**Probe [cert, `r1probe.py` (a copy of L21 r1_check.py at ae0587d with a marked PROBE block), log `r1probe_600.log`].**
+Boundary-path distance from x to the nearest two joints of its own direction. Counts by (d1, d2) over all c <= 600
+states (base, lvl 0, and intermediate):
+
+| (d1, d2) | (1,1) | (1,2) | (1,3) | (1,4) | (1,5) | (1,6) | (1,7) | (2,3) | (2,4) | (2,5) | (2,6) | (3,4) | (3,5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| count | 712 | 872 | 200 | 200 | 24 | 48 | 24 | 144 | 8 | 16 | 8 | 16 | 16 |
+
+- **(R1-base) has no slack.** In 2,152 of 2,288 states (94%), x is ONE boundary step from a joint of its own string.
+  In 712 states x is the midpoint of a U|V edge of length 2.
+- So any proof must be exact at vertex level. An estimate, or a centroid-level identity (the engines' level), cannot
+  give it: a single unit shift would put x on a joint.
+- **What this suggests for a proof.** Along ∂A, x is where A's X-level neighbour changes from B to C. The nearest
+  joint is the adjacent vertex on one side. A proof would identify that adjacent joint as an X-level vertex (for
+  example the end of the A|B or A|C contact) and show it is offset from x by exactly the unit step that the
+  Def. 7.1 placements force.
+
+  That needs vertex-level Def. 7.1 data, which L27's DDU has only along one-parameter chains. Not done.
+- **Status.** (R1-base) [cert to 600, L21], sharp (no slack). No proof yet. Step 2, identifying the adjacent joint as
+  a named X-level vertex, is the next concrete item.
+
 ## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
