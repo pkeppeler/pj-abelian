@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:55Z (R16 7084017; L23 5806e40/1c1e5b8/2dbf840; L27 a5fe54c; L21 1af369a/ae0587d)
+
+**R16, referee_17 (tasks 1-2).**
+- T1 (i = 1): PASS WITH FIX. (F1) "any 5 of the 6 tiles connected and co-connected" was unchecked; now [cert] by R16 (r17_t12 C5 on G's lift). (F2) "no lattice vertex in 4 tiles" needed for passing from G's dual cells to tiles; 2-line proof from P.ints supplied.
+- T2: PASS WITH FIX (SYM, RING reruns identical, mutants rejected; Brouwer/component step complete). Scope sentence wrong: phi is an isomorphism G_m -> G, not an automorphism.
+- Ordering: PASS; T1/T2 inherit only the 7.9 issue (now fixed, below).
+- **Mirror circles: Annals' normalisation DOES justify the relabelled decomposition** [proved symbolically + cert 210/210 on all 30 labelled tiles, r17_conj.py]. Conjugation kappa(z) = conj(z) maps each mirror circle's tile and Def. 9.3 decomposition piece for piece onto the conjugate Annals-order circle's; v transforms as v -> eps·i·conj(v) with indices reversed; induced label map phi (eps = +1) or sigma∘phi (eps = -1).
+- So L23's 11.7 claim ("not the reflection of any Annals-order decomposition, 4 reflections 54/54 negative") and 11.11(a) ("conjugation is not the right reduction") are FALSE; the 54/54 check is in no committed script. R14's sec. 9 ruling relied on that claim. **Correction to my README and FINDINGS entries since 20:41Z**: the "we could not follow the reflection step" wording is withdrawn; README now says the referee showed the step works and the earlier note rested on an uncommitted check.
+- What Annals leaves unstated (fixable, not false): (G1) the v-law under conjugation (l.1052-1063 says "in the obvious way"); (G2) conjugation-equivariance of Def. 7.1 prototiles; (G3) T6 and G are label statements: a mirror circle in its own clockwise labels satisfies T6's hypothesis but T6's first clause is false there (176/176); it holds in the transported labels, which Annals gets implicitly from c1 >= c2 >= c3 (l.1418, l.1520).
+- Lesson logged: a negative claim from an uncommitted check propagated through a referee ruling and the README within 20 minutes. Rule going forward: no README change on a claim whose check is not committed and rerun.
+
+**L23 M37: Claim 7.9 fix complete** (5806e40, wording 1c1e5b8, counts 2dbf840; REPORT 11.12). (R) [proved, exact, POLY degree 1] in all six tangency orders: with reverse vectors from Lemma 5.1(c), v(child, parent) = i v(parent, child), child = larger curvature, both (Q2+,S3-,S4+) and (Q3+,S2-,S4+) are exact T5 instances (rotation i^s) of the quadruple whose child is the youngest of C2, C3, C4 (curvature < c0, so in the IH or the Ford/Diamond base). Ties only at c3 = c4 = 1 (Diamond Q1), centred at C2. The M35 "mixed flips" were an artefact (reverse vectors built by negation). Orders among 732 circles: c2>c3>c4 78 (+14 ties), c2>c4>c3 94, c4>c2>c3 180 per orientation. So 7.9 ⟸ IH; T6 [proved] modulo the Ford/Diamond base, pending R16 (task 3).
+
+**L27 (a5fe54c, W2.md sec. 10): (T7-D) on DDU and DFU.**
+- Split-tip lemma [proved]: at each Diamond split tip the two unit pieces belong to different unit parents (Lemma 4.5, Def. 9.3, central symmetry Lemma 9.5).
+- AFF in k [cert 24/24 series to 1500]: subtile centroids and radii affine in k, kind and split axis constant; junction offsets affine on all 4 shape keys.
+- (T7-D) on DDU, all k >= 3 [proved given AFF (L23 10.12), Def 7.1, SHAPE, SPLIT axis]: z3 UNSAT for all 16 (key x Diamond subtile) cases for every integer k >= 3; pole version SAT in all 16 (non-vacuous). DFU (k = 2): 4 circles, exhaustive, all 8 junctions at poles.
+- Not covered: DUg (next), DDg/Dgg, deeper levels, (B) Diamond clause one level down.
+
+**L21 (1af369a, ae0587d; JC.md 2.40, ford_base.py).**
+- (B) Ford clause ⟺ (B-F): the world direction at x is the line direction, u = ±v(L, C_A) [proved reduction: a Ford tile is a q x q block, so a two-square boundary vertex is never a corner]; (B-F) [cert 1240/1240 to 600, direction unique].
+- Slot-1 Ford A forces c4(X) = 0 [proved].
+- Pattern table [cert 600]: centre and slots 2/3 split same-sign at one of eight seam-end positions (L23 10.14 E2/E4); slot 1 one-owner at a line-facing side point, split one level down (L24 10.5).
+- Next: z3 proof for the c4 = 0 family (explicit squares in (q1, q2)); check whether L27's affinity route covers the 808 c4 > 0 cases.
+
 ## 2026-12-13 20:53Z (L24 ca22d5d; L23 4948833; L30 81dbf80)
 
 **L24 LAP 13.7 (wallchannel.py) [cert, W = 4800, U* from L1's verified identity]: the single-function channel condition is FALSE.** For 85/91 wall records (ladder and Ford, e.g. record 0 A = (2,1,0), record 4 Ford q = 2) the component of {F < U* + 1} through the owned cells reaches another sink side at a cell with F <= 0 (all four sides 50, right + bottom 18, top 16, right 1). F falls below U* + 1 on large regions off its domain. This refutes the single-function minimality route, not (R1'). Status: (R1') ⟺ wall touching [proved]; wall touching [cert 91/91]; proof open, now multi-piece (L29's domain-restricted system; first check whether wall touching ⟺ minimality of k_v).
