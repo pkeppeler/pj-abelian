@@ -1,0 +1,8 @@
+forms: 38  K* = 5
+combos with >= 2 boundaries occurring for k <= K* + 8 = 13:
+    ((0, 1, 3, 5), False, False, 1) first at k = 2
+    ((0, 1), True, True, 0) first at k = 2
+    ((0, 1, 2, 4), False, False, 1) first at k = 2
+    ((0, 1), False, False, 0) first at k = 3
+formula != rule: 0 []
+RESULT PASS: Lemma 4.6's formula equals the 10.3 rule at every >= 2-boundary point, all k
