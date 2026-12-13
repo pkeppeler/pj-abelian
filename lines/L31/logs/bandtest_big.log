@@ -1,0 +1,16 @@
+W=606 (114, 92, 413): truth; removable set anywhere: False
+W=606 (113, 0, 413): above the truth, max excess 22; smallest band half-height h = 22 (removable set 2344 cells, rows 102..135, columns 216..391; h/W 0.0363, h/log2 W 2.38)
+W=1000 (189, 145, 681): truth; removable set anywhere: False
+W=1000 (188, 0, 681): above the truth, max excess 24; smallest band half-height h = 56 (removable set 28872 cells, rows 161..244, columns 218..783; h/W 0.0560, h/log2 W 5.62)
+W=1000 (187, 0, 682): above the truth, max excess 43; smallest band half-height h = 57 (removable set 12112 cells, rows 157..244, columns 341..660; h/W 0.0570, h/log2 W 5.72)
+W=1500 (283, 282, 1022): truth; removable set anywhere: False
+W=1500 (282, 0, 1022): above the truth, max excess 1; smallest band half-height h = 48 (removable set 13416 cells, rows 257..330, columns 543..958; h/W 0.0320, h/log2 W 4.55)
+W=1994 (376, 344, 1359): truth; removable set anywhere: False
+W=1994 (375, 0, 1359): above the truth, max excess 32; smallest band half-height h = 58 (removable set 26010 cells, rows 340..433, columns 665..1330; h/W 0.0291, h/log2 W 5.29)
+W=2008 (379, 250, 1368): truth; removable set anywhere: False
+W=2008 (378, 0, 1368): above the truth, max excess 126; smallest band half-height h = 2 (removable set 580 cells, rows 376..379, columns 931..1078; h/W 0.0010, h/log2 W 0.18)
+W=2008 (377, 0, 1369): above the truth, max excess 128; smallest band half-height h = 2 (removable set 294 cells, rows 378..379, columns 931..1078; h/W 0.0010, h/log2 W 0.18)
+W=2502 (472, 341, 1705): truth; removable set anywhere: False
+W=2502 (471, 0, 1705): above the truth, max excess 131; smallest band half-height h = 65 (removable set 19376 cells, rows 472..536, columns 977..1526; h/W 0.0260, h/log2 W 5.76)
+W=2950 (557, 394, 2010): truth; removable set anywhere: False
+W=2950 (556, 0, 2010): above the truth, max excess 163; smallest band half-height h = 36 (removable set 11382 cells, rows 557..592, columns 1232..1719; h/W 0.0122, h/log2 W 3.12)

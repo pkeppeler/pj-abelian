@@ -83,7 +83,8 @@ def describe(name,A,owners,W):
     for on,(ow,npat) in owners.items():
         ids=ow[A]; met=np.unique(ids[ids>=0])
         cnt=np.bincount(ids[ids>=0]) if (ids>=0).any() else np.array([0])
-        s+=f'\n      patches of {on} meeting it: {len(met)} (of {npat} in the strip); unsegmented cells {int((ids<0).sum())}; patches with >= 1% of its cells: {int((cnt>=0.01*A.sum()).sum())}'
+        un=A&(ow<0); lab,nun=ndimage.label(un); usz=np.bincount(lab.ravel())[1:] if nun else np.array([0])
+        s+=f'\n      patches of {on} meeting it: {len(met)} (of {npat} in the strip); patches with >= 1% of its cells: {int((cnt>=0.01*A.sum()).sum())}; unsegmented cells {int(un.sum())} in {nun} components (largest {int(usz.max())})'
     print(s)
 
 if __name__=='__main__':
