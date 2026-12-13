@@ -2381,6 +2381,64 @@ k >= 2:
 With 11.14 (Ford), the Ford/Diamond base of T6 is complete except for the frame-equivariance item of 11.13 (LAYOUT
 (i)). The c0 = 4 roots are finite and already [cert].
 
+### 11.16 M44: LAYOUT (i), frame equivariance of the Ford base [proved; VAL cert to 1500] (`annals_fordframe.py 1500`, log `annals_fordframe_1500.log`)
+**Statement (FE).** Let C be a Ford circle with 4 < c = q², line parent L and Ford parents of sizes q1 > q2 >= 1.
+Use Annals' labels: 1 = the q1-circle, 2 = the q2-circle, 3 = the line. Let p54 = (q + q1 i, -q + q2 i, -q i) be
+Prop. 5.4's vectors, i.e. REPORT 9.6's frame. Then C lies in exactly one of four classes, fixed by L and by whether
+the Annals labels are in C's stored clockwise order. Its vectors, in Annals labels, are v_k0 = g_C(p54_k):
+
+| class | g_C |
+|---|---|
+| L = (1,0), clockwise | z -> i z |
+| L = (-1,0), clockwise | z -> -z |
+| L = (1,0), mirror | z -> -i conj(z) |
+| L = (-1,0), mirror | z -> conj(z) |
+
+**Proof.**
+- **CL [proved, sympy in (q1, q2)]: the class law is inherited.**
+  - Every Ford circle with q >= 4 is a child of the quadruple of its larger Ford parent C1, replacing a Ford parent
+    and keeping L. The successor rule (enumerate_quads) is applied to all 6 placements of the roles in the stored
+    slots and to both Ford children.
+  - In each case, the child's vectors, read in the child's Annals labels, satisfy the law of the child's class with
+    (q1', q2') = (q, q_kept). That is 24 cases, all PASS.
+  - The class can change between parent and child: the label orientation flips. The law of each class is still
+    reproduced.
+  - Base [cert]: the four q = 3 circles (c = 9), one per class, satisfy the law. Ford circles with q1 = 2 have
+    q = 3.
+- **EQ [proved, sympy]: the decomposition follows the class map.** In each class and role placement (12 cases), the
+  Def. 7.1 centroid offsets ±(v_kj - i v_kj)/2 of the q1- and q2-pieces, computed in C's STORED clockwise labels,
+  equal g_C applied to 9.6's E-block centres (relative to the centre of [0,q]²). This holds as multisets with sizes.
+  - The parent tiles are q_i-squares, which every isometry g_C preserves. So T_C is g_C of 9.6's decomposition piece
+    for piece, and LAYOUT holds in every class.
+  - The line points come from Def. 7.1 directly. No identification is needed: 11.14 uses the formula and VALs it.
+- **VAL [cert to 1500]:** all 896 Ford circles are in exactly one class (224 each) and satisfy its law.
+
+**Consequences.**
+- LATTICE (Λ = span v_i0) and the v_i0 identification used in 11.14 are now [proved] from CL. They no longer rest on
+  L27's Fact 2 or Prop. 5.4 as citations: p54 enters only as a formula, checked against the base.
+- The double decomposition of 11.14 (M41) is 9.6 applied to C1 (q1 >= 3) together with FE for C1. For q1 = 2, Q1
+  has a unit parent and the pieces are unit squares.
+
+### 11.17 M44: inputs of the Ford/Diamond base tables and their referee status
+This list decides what still needs a referee before "proved" can go in the README.
+
+| L23 statement | used by | status here | refereed? |
+|---|---|---|---|
+| REPORT 9.6 (Ford sec. 4 = Def. 9.3: E_i = T_i^± symbolically, induction on q) | 11.14 LAYOUT (sec. 4 frame); 11.16 EQ target | [proved] (`annals_fordid_sym.py`) | **Not refereed on its own.** referee_13 used it as proved (FD-ID: "Ford identification [proved], L23 9.6") but did not referee it. |
+| REPORT 9.7 (Diamond sec. 4 = Def. 9.3, symbolic in k) | 11.15 SHAPE | [proved] (`annals_diamondid_sym.py`) | **Not refereed.** R14 says "I have not refereed 9.7 itself; cited" (referee_14 sec. 10, row 10.12 SEP+SHAPE). |
+| REPORT 10.12 AFF (D_k vectors affine in k, forest-step invariant) | 11.15 MODEL for all k | [proved] | **Refereed: R14 PASS** (referee_14 sec. 10). |
+| REPORT 10.12 SHAPE (pieces are odd L1-balls / unit squares) | 11.15 MODEL | [proved], given 9.7 | **R14 PASS with NIT** (referee_14 sec. 10). It rests on 9.7, which is not refereed. |
+| LATTICE + v_i0 identification (Ford) | 11.14 | [proved] by 11.16 CL (M44); previously cited (L27 CH.md sec. 7 Fact 2 / Prop. 5.4) | **Not refereed** (11.16 is new). |
+| Frame equivariance FE (11.16) | 11.14 in all four classes | [proved] + VAL | **Not refereed** (new). |
+| Double decomposition (11.14, M41) | Ford T6 | 9.6 at C1 + FE; VAL 9,024/9,024 | **Not refereed.** It inherits 9.6's status. |
+| Ford table 11.14 (ratio cells; T1-T6) | Ford base | [proved] given the above | **R16 refereeing** (queued after 11.15). |
+| Diamond table 11.15 (Lemma S, K0, table) | Diamond base | [proved] given the above | **R16 refereeing.** |
+| Claim 7.9 / (R) chain (11.12) | T6 at generic C0 | [proved] | **Refereed: R16 PASS** (referee_17 secs. 3, 7, 8), FIXes applied in M42. |
+| Mirror relabelling / conjugation (11.11) | both orientations | [proved] (P1m/P2m) + R16's κ proof | **Refereed: R16** (referee_17 sec. 2). |
+
+**Still needing a referee before README "proved":** 9.6, 9.7, 11.16 (FE, CL), the double-decomposition step, and
+11.14/11.15, which are in R16's queue.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -2442,6 +2500,7 @@ With 11.14 (Ford), the Ford/Diamond base of T6 is complete except for the frame-
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
+| `annals_fordframe.py K`, `annals_fordframe_1500.log` | M44: Ford frame equivariance (FE): class law CL by successor rule (24 cases, sympy), EQ (12 cases), VAL 896 circles in 4 classes | 1500: 1 min |
 | `annals_diamondbase.py K`, `annals_diamondbase_1500.log` | M43: Diamond base T1-T5, Thm 7.4 for all k (discrete rectangles in rotated coords, affine bounds, K0 = 7, stretching-lemma check 0 diffs) + VAL both chains | 1500: 3 min |
 | `annals_fordbase.py K`, `annals_fordbase_1500.log` | M40-M41: Ford base T1-T6, Thm 7.4 by ratio cells (11 cells, exact breakpoints) + VAL vs real Ford tiles (pieces, v, double decomposition); T6 vertex sense fails by 4 corners (recorded) | 1500: 5 min |
 | `annals_79.py K`, `annals_79_600.log` | M35-M37: Claim 7.9 repair: SYM (both triples exact T5 in all six tangency orders), touching + (R) cert | 600: 1 min |
