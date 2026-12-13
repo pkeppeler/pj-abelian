@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:14Z (L14 e924a7a, L16 d807f37): pre-registered caps at 19200/24000/28800; comparison lemma
+
+- **L14 pre-registration (committed 16:46Z, before the 19200 verification finished):** caps 13084 (W = 19200),
+  16355 (24000), 19625 (28800). Each is the only integer in h(W+1) + [-0.12, 0.93], the empirical offset band from
+  L1's 34 widths. This tests the closed form h plus an empirical O(1) offset, not a proved O(1) bound (L16 sec. 4.3:
+  none exists yet). Scoring when the runs verify.
+- **L14 error table (U_exact - V)/L by region, W = 4800..16800:** min 0 everywhere (V <= U holds at all five
+  widths), max about 0.20-0.28, with no trend to 0. So the continuum seed sits below the exact odometer by an O(L)
+  tent, as before. This is a per-width observation, not a theorem.
+- **L16 Lemma C (comparison) [proved; orchestrator checked]:** if s_v <= 3 on Y and o is recurrent on Y (no
+  forbidden subconfiguration), then max_Y(o - v) <= max_dY(o - v). L16's Lemma P is exactly recurrence of v on {v >= 1},
+  so both directions hold for the least odometer. Consequence: an exact switch row for a given W reduces to two
+  explicit integer barriers within O(L) of L^2 u* at one axis point (N1). Neither barrier is built. **(N1) open.**
+
 ## 2026-12-13 17:13Z (L24 3ae1984, a2a45e9): Lemma 10.3 reduced to one pair lemma F; W at seam ends
 
 - **Theorem W (Lap = 1 on the web)** now uses (M) in its true, hypothesised form (N̄(x) ⊆ T0 ∪ T0') and handles seam
