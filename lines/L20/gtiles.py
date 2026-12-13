@@ -1,14 +1,14 @@
 """L20: general Annals tiles T_C and the Laplacian pattern of g_C, for every circle C of the band packing B.
 
 Independent implementation of Annals (LPS, arXiv 1309.3267 v4):
-  * sec. 6 (lattice vectors): the forest of semi-proper Descartes quadruples, starting from the base quadruple
+  * sec. 5 (lattice vectors): the forest of semi-proper Descartes quadruples, starting from the base quadruple
     ((1,1), (1,1+2i), (0,1), (0,-1)) with v(C3,C2) = 0, v(C2,C1) = 1, v(C1,C3) = -1, and the successor rule
         v(C2,C0) = v(C2,C1) - i v(C3,C2),  v(C0,C3) = v(C1,C3) + i v(C3,C2).
-    The child's lattice vectors v(Ci,C0) come from Lemma 6.1(b): v10 = v13 - i v21 (and rotations).
-  * sec. 8 (tiles), Definition 8.1: T_0 = union of T_i^+-, T_i^+- a tile of C_i with
+    The child's lattice vectors v(Ci,C0) come from Lemma 5.1(b): v10 = v13 - i v21 (and rotations).
+  * sec. 7 (tiles), Definition 7.1: T_0 = union of T_i^+-, T_i^+- a tile of C_i with
         cent(T_i^+-) - cent(T_0) = +-(1/2)(v_kj - i v_kj),  (i,j,k) a rotation of (1,2,3).
     Lines have degenerate (empty) tiles whose footprint is the single point at that centroid; curvature-1 circles have a
-    single square. We build T_0 directly from this formula (it is equivalent to the Lemma 8.2 construction).
+    single square. We build T_0 directly from this formula (it is equivalent to the Lemma 7.2 construction).
   * Lemma 10.3 (interior Laplacian): for x in T_0 minus dT_0 on k >= 2 subtile boundaries, Lap g = 3 - k - 1[x = cent];
     otherwise x is interior to a subtile and Lap g(x) is that subtile's pattern; Lap g = 1 on dT_0 (Lemma 10.2).
 
@@ -44,13 +44,13 @@ class Node:
     @property
     def c(self): return self.C[0]
     def vi0(self):
-        """v(P1,C0), v(P2,C0), v(P3,C0) (Lemma 6.1(b) and rotations): v10 = v13 - i v21 etc."""
+        """v(P1,C0), v(P2,C0), v(P3,C0) (Lemma 5.1(b) and rotations): v10 = v13 - i v21 etc."""
         v10 = gsub(self.v13, gmuli(self.v21))
         v20 = gsub(self.v21, gmuli(self.v32))
         v30 = gsub(self.v32, gmuli(self.v13))
         return v10, v20, v30
     def sub_offsets(self):
-        """doubled centroid offsets of T_i^+- relative to cent(T_0), i = 1, 2, 3 (Def. 8.1):
+        """doubled centroid offsets of T_i^+- relative to cent(T_0), i = 1, 2, 3 (Def. 7.1):
         T_1: v32, T_2: v13, T_3: v21; offset = +-(v - i v)/2, doubled = +-(v - i v)."""
         out = []
         for P, v in ((self.P[0], self.v32), (self.P[1], self.v13), (self.P[2], self.v21)):
@@ -113,7 +113,7 @@ def interior_boundary(T):
 def shift(T, d): return frozenset((s[0] + d[0], s[1] + d[1]) for s in T)
 
 def make_tile(nodes, nd):
-    """Definition 8.1 for node nd, assuming the parents' tiles exist. Returns (tile, subs) with
+    """Definition 7.1 for node nd, assuming the parents' tiles exist. Returns (tile, subs) with
     subs = list of (P, doubled centroid offset, placed squares or None, sign, label)."""
     T = set(); subs = []
     for idx, (P, dp, dm) in enumerate(nd.sub_offsets()):
@@ -199,8 +199,13 @@ def build_all(K, check=True):
             for v in (v10, v20, v30):
                 a0 = ((r + x1) * v[0] + x2 * v[1]) / 2; a1 = (x2 * v[0] + (r - x1) * v[1]) / 2
                 assert a0.denominator == 1 and a1.denominator == 1, ("Lambda not in L_C", nd.C, v)
-            for v in (v10, v20, v30, gsub(v10, v20)):
-                assert not (T & shift(T, gscale(2, v))), ("translates overlap", nd.C, v)
+            # T + Lambda is a tiling: |T| = det and the squares of T are pairwise distinct mod Lambda
+            reps = set()
+            for s in T:
+                # doubled centre s = 2(a v10 + b v20) + r; reduce (a, b) mod 1
+                a = F(s[0] * v20[1] - s[1] * v20[0], 2 * det); b = F(v10[0] * s[1] - v10[1] * s[0], 2 * det)
+                reps.add((a - (a.numerator // a.denominator), b - (b.numerator // b.denominator)))
+            assert len(reps) == len(T), ("T + Lambda is not a tiling", nd.C)
         nd.lap, _ = lap_pattern(nodes, nd)
     return nodes
 

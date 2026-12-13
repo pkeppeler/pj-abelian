@@ -1,0 +1,12 @@
+stepA.py: 4024 circles with 1 < c <= 1500; clusters 678144
+  B: shares T1, no overlapping pair: 84632
+  B: shares T1, pair overlaps (c4 > 0, c1 > 1): 102676
+  B: shares T2/T3, no overlapping pair: 83656
+  B: shares T2/T3, pair overlaps (c4 > 0, c1 > 1): 28200
+  B: single, no overlapping pair: 249068
+  B: single, pair overlaps (c4 > 0, c1 > 1): 129912
+  deficit-1 points: 1765000
+  group size 1: 3800336
+  group size 2: 196488
+  group size 3+: 102676
+RESULT: PASS
