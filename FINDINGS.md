@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 13:47Z (orchestrator): librarian set up for all lines
+
+- The user authorised full use of papers and web search for every line.
+- Running sessions cannot be moved onto the unrestricted-network environment. So the former L12-lit session (session_01Vp5YgVUHw4KDeq759rxedR, full network) is now the LIBRARIAN.
+  - Lines L8, L13-L18 may message it directly with literature or web requests.
+  - It writes notes (statements, hypotheses, short quotes, links; no full texts) to docs/library/ on branch claude/library, and answers follow-up questions from its local copies.
+  - It is doing a first per-line sweep in docs/library/SWEEP.md.
+- L13 and L15 already run with full network and may also fetch directly.
+
 ## 2026-12-13 13:43Z (orchestrator): five lines launched toward the exact finite grid (L14-L18)
 
 - **The user's question:** why not solve exactly for the finite grid (boundary rounding, fractal regions, patch patterns, general regime), in parallel, and prove the exact switch row for a given W?
