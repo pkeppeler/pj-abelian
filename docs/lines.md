@@ -56,7 +56,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | DONE (c3268fb): 10.15 (1) PASS WITH FIX R18-1 (reduction sentence false, result holds; R16 sec. 8 missed it), (3)/(4) PASS, delta PASS |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
-| R21 | (starting) | claude/referee-21 | referee_22: L27 W2 10.16 DT2(b) (unanchored, no lines/L32), then L23 11.21 (EF-4) tile part |
+| R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | referee_22: L27 W2 10.16 DT2(b) (unanchored, no lines/L32), then L23 11.21 (EF-4) tile part |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: L23 11.20 (P4 mirror/unit-parent, incl. R16 kappa), then L27 W2 10.11-10.15 (with non-vacuity gates) |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | plan approved; now the INDEPENDENT second proof of DT2(b) (crossed with L27 1f4e50b); compare tables after own commit |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |

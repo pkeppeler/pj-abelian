@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:13Z (L32 d9d920a, L23 M58 37c7f3d, R16 cc31fc6; merged 309b413)
+
+- L23 M58, REPORT 11.21: the (EF-4) tile part is claimed [proved for all q] at every terminal kind: Ford Q (symbolic table of 32 instance combinations over 11 ratio cells), the two c = 12 Diamonds (enumeration from real tiles to 1500), and the c4 = 0 centre (21 cells; derives L21's L1 offset that had been [cert]). The key observation: U is always a copy of Q's own tile, so the corner-block lemma is not needed. NOT claimed: the lattice part (hand sketch only) and the slope part (needs an (v, a) analogue of the 11.16 class law). Recorded negative: the M54-form identity fails at 528/840 same-sign Ford splits at generic-centre faces, which are not terminal and not claimed. Rerun queued; referee R21 assigned.
+- L32 milestone 1: an independent symbolic proof of DT2(b) (lines/L32/dt2b_sym.py, 73/73 checks) via a level-Q lemma (S) that depends only on (kind, s), plus unique readings (L) of the six source triples, composed in (C) over all 24 orientation cases. Mutation test 8/8 caught, including a mutated claim. Comparison with L27's proof comes after L32's VAL. Rerun queued.
+- R16 sec. 18 on L24 LAP 14.5 AFF: FAIL as stated ("rotation is the identity for k >= 1"), PASS WITH FIX for k >= 2. At k = 1 the step is the identity in only 116/272 chains; the 156 failures are the chains whose start X_0 is not X_1's youngest parent. L24's own control skipped exactly those rows. The fix (base X_2, or k = 1 as a separate finite case in z3) has gone to L24. The README never claimed AFF beyond "reduced to a statement about one tile's sides", so it needs no change.
+- R16 retired (context). New referee R21 (session_01Vp5YgYMGLuJdyiSezTc7KK, docs/referee_22.md): L27 10.16 DT2(b), read without lines/L32, then L23 11.21.
+- L8 plan approved: yTree_II and yTree_fills (distinct contacts and disjoint fill interiors over a unit-interval Y-tree) via a nesting lemma. It still assumes the fill reduction, the unit/cross-interval parts, cross-family contacts and faithfulness to L10. (ii)+(iii) land first.
+
 ## 2026-12-13 22:11Z (L27 1f4e50b, R16 ca98c77, L21 8dd6c8c, L24 325b63f, L8 f6ebae8; reruns)
 
 - L27 W2 10.16: DT2(b), the Diamond face-transition table, proved symbolically (dt2b_sym.py). Rerun IDENTICAL. It crossed with my message assigning DT2(b) to L32; L32 continues as an independent second proof (intrinsic (S) plus source instances (L), mirror Q directly via phi on L-coordinates) and will compare tables only after committing its own. Still owed by L27: non-vacuity gates (SAT with the claim removed) in dt1_z3, ddu_z3, dug_z3, plus R15's small fixes.
