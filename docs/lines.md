@@ -46,7 +46,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | no open items; LAP 8.5 FD-ID heading and status sweep done (3fc9484); standing by |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | FD-ID citations (d5c5d20); (EF-4) 1500 cert running as corroboration only |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | post-Diamond SLOPE: R28 fixes F1-F5, N1-N6 applied (460eea4), [proved for all k >= 2]; now: CH.md FD-ID wording to R27 closing PASS |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | post-Diamond SLOPE [proved for all k >= 2]: R28 fixes applied (460eea4), FD-ID wording to R27 PASS (d71cc68); standing by |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
