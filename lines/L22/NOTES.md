@@ -68,3 +68,47 @@ NI2 that imply this (proof in WRITEUP.md sec. 3).
 - reduce_single_1500.log: 299,164 chain clusters, 1,256,108 components, all whole single-copy components.
 - ni_1500.log / xcheck_ni_ref8_1500.log: NI 8,835,032 pairs, NI2 842,592 copies, identical on both.
 - Write-up: WRITEUP.md (reduction lemma proved in sec. 3).
+
+## Final section (wrap-up at the orchestrator's request; finite-type route superseded by L21 P2/P3)
+
+**Type counts and verdict.**
+- N1 (contract every label-boundary arc; whole cluster): to c <= 1500, 1,853 types.
+  - Single tiles: 14 (stable from c = 100). 2-chains: 56 (stable from c = 500).
+  - k >= 3: new types in every band of 250.
+  - Cause: reach r and square multiplicity m grow linearly along parabolic runs (Ford staircases and the
+    (P1,1,1) analogue): r = 7..19, m = 8..19 by band, both implementations.
+  - **Verdict: not finite type; kill criterion met.**
+  - Even a stable count would not have been a proof without a type recursion closed under Def. 7.1, and unbounded m
+    rules that out.
+- N2 (Sigma-components, arm interiors contracted): 9 types, stable from c = 250 to 1500, both implementations.
+  - Exactly one d = 1 point per component (1,765,000 = stepA's d = 1 count).
+  - Each component lies in one copy, and every type already occurs in single tiles.
+  - Per type: max d = 1, one d = 1 point [cert]. Completeness beyond 1500 is not proved.
+- Side question: no admissible grouping avoids chains of length >= 3 [proved]. Smallest case c = 25. The finest
+  grouping passes G1-G5 on 116,972 clusters to c = 600.
+
+**Bearing on L21's localization argument** (I have not read L21 P2/P3; this is independent).
+- WRITEUP.md sec. 3 proves a localization lemma: if NI and NI2 hold, then
+  W = union of the W_j, d = d_j on W_j, and every Sigma-component is a whole Sigma-component of one copy.
+  - NI: no foreign sub-piece has a footprint vertex in W_j.
+  - NI2: no vertex of W_j is 4-adjacent to a vertex of W outside int T^j.
+- NI and NI2 are explicit, checkable sufficient conditions for "W, deficits and separating edges localize to the
+  copies", which is what L21 says it uses. Referee 11 can compare L21's interval-property argument against them.
+- Data any localization proof must reproduce:
+  - ni.py and xcheck_ni_ref8.py: NI on 8,835,032 pairs, NI2 on 842,592 copies, PASS and identical on both
+    implementations to c <= 1500.
+  - reduce_single.py: the conclusion holds directly on 1,256,108 components in 299,164 chain clusters; no
+    single-copy component is split or lost.
+- Caution for the audit:
+  - Localization has to survive the parabolic runs, where a square lies in up to 19 sub-pieces and up to 20 copies
+    pairwise touch (C = (1444,(1,76)), 20-chain of (361,(1,38))). Non-consecutive copies touch there, so an argument
+    that only uses consecutive overlaps is incomplete.
+  - The NI2 step (a Sigma-edge from W_j cannot leave int T^j into another copy's W) is the one I could not derive
+    from NI alone.
+
+**Lemma 10.3 usage.**
+- The N1 normalisation lemma uses the k >= 2 rule as an equality.
+- The per-type G4 check (d <= 1) uses only the Lap >= 2 - s direction.
+- The reduction lemma uses neither: it needs only that the cluster and the single copies use the same ambient
+  Lap g_C.
+- Cite as [cited; statement cert c <= 1500; published proof under audit].
