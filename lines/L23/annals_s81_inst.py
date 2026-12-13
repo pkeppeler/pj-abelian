@@ -3,6 +3,7 @@ work in the C_i tiling (lattice Lambda_{C_i}, neighbour vectors w1 = v(P1,C_i), 
 coordinates (a, b) w.r.t. (w1, w2), swapped if det(w1, w2) < 0 so orientation is preserved). Check:
   INST  T_i^- lies on the (unique simple) string from R_i^- to R_i^+, and the string equals the concatenation of the
         strings R_i^- -> T_i^- and T_i^- -> R_i^+ (the claim of Lemma 8.1 for this instance).
+  CROSS the invariant: an edge from T_i^- to a C_i-neighbour strictly right crosses the open segment R_i^- R_i^+.
 Lattice: Lambda_{C_i}. Usage: python3 annals_s81_inst.py K"""
 import sys
 from collections import Counter
@@ -37,6 +38,12 @@ def main():
             okM = M in sab[0]; okc = len(s1) == 1 and len(s2) == 1 and s1[0] + s2[0][1:] == sab[0]
             st["instances"] += 1; st["T_i^- on string"] += okM; st["concatenation holds"] += okc
             st["string length %d" % len(sab[0])] += 1
+            # the invariant: some edge (T_i^-, N), N a C_i-neighbour strictly right of the ray, crosses the open segment
+            def crs(P, Q, R, T_):
+                d1 = cr((Q[0] - P[0], Q[1] - P[1]), (R[0] - P[0], R[1] - P[1])); d2 = cr((Q[0] - P[0], Q[1] - P[1]), (T_[0] - P[0], T_[1] - P[1]))
+                e1 = cr((T_[0] - R[0], T_[1] - R[1]), (P[0] - R[0], P[1] - R[1])); e2 = cr((T_[0] - R[0], T_[1] - R[1]), (Q[0] - R[0], Q[1] - R[1]))
+                return d1 * d2 < 0 and e1 * e2 < 0
+            st["edge from T_i^- crosses the open segment"] += any(cr(B, (M[0] + e[0], M[1] + e[1])) < 0 and crs(A, B, M, (M[0] + e[0], M[1] + e[1])) for e in S.E)
             if not (okM and okc): bad.append((q.C, P, A, M, B))
     for k in sorted(st): print("  ", k, st[k])
     print("failures:", len(bad), bad[:5]); print("RESULT", "PASS" if not bad else "FAIL"); sys.exit(1 if bad else 0)
