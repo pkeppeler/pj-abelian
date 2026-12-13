@@ -311,11 +311,55 @@ What SE gives, and what it does not:
   fail either. With SG (the other half, [cert]) the induction for F closes.
 - W and K2 (the (S2) face): at x on ∂T0 or on an interior k = 2 seam, write Lap g(x) by Lemma 1 for a subtile S
   owning squares at x. A neighbour y outside S is either at a seam end of a piece across the seam (then SE gives 0,
-  case "otherwise") or across a covered edge of a pair (S, B'). That pair is not L/R/S in general (subtiles of two
-  neighbouring tiles), so the covered-edge case needs F extended to all touching pairs, and F's induction needs SE.
-  **Follows from SE together with F for all touching pairs.** It does not follow from SE alone.
+  case "otherwise") or across a covered edge of a pair (S, B') that is in general not L/R/S. That case would need F
+  for all touching pairs, which is FALSE (below). **Does not follow from SE.** W and K2 rest on chain existence.
 So SE is the single seam-end input. Its exact form, with the three cases where the ghost exceeds g by one, is the
 statement to prove.
+
+**Scope of the exact rule (correction).** The exact characterisation (a)-(c) is certified only at seam ends where A
+is NOT strictly inside P (104,696 of 115,008). At the 10,312 with A strictly inside P (an iterated subtile of P
+that is not a subtile), only dev ∈ {0, 1} is certified (896 zeros, 9,416 ones), so (a) is read as "A is a
+(first-level) subtile of P". The minimal version used below is:
+- (SE-i) G_A(y) - g(y) ∈ {0, 1} at every seam end;
+- (SE-ii) G_A(y) - g(y) = 0 when A is not inside P, shares no square with P, and x is not the centre of a piece
+  containing x in its interior.
+K3 uses only the upper half of SE-i (dev <= 1). The value 1 is never needed.
+
+**F does NOT extend to all touching pairs [cert counterexample].** `pairsall.py 200 2` (log `pairsall_200.log`)
+tests F on every pair of touching pieces (depth <= 2, T0 and its neighbours, neither an ancestor of the other).
+Covered-edge agreement fails:
+- across the web, at points of no special type: smallest C0 = (28, 49+20i), x = (-3, 1) ∈ ∂T0, y = (-2, 1),
+  p1 = T_1^+ of T0, p2 = a depth-2 C=4 piece of a neighbouring tile, D = -1;
+- inside one tile: 288 covered edges at ordinary points (not centres, not junctions), and more at centres, junctions
+  and overlapping pairs.
+For L/R/S pairs F has no failure (`pairs.py`, depth 3, c <= 200). So F must stay restricted to L/R/S pairs, and the
+W/K2 argument sketched above through cousin pairs does not work. W and K2 rest on chain existence ((M) and K2 [cert])
+instead.
+
+### 8.2 The joint hypothesis H(c)
+
+For c >= 1, H(c) is the conjunction, over all pieces (hierarchies of any tile and its six neighbours) of circles with
+curvature < c, and over generic circles, of:
+- (F) the pair lemma for left-, right- and subtile-lattice adjacent pairs (|D| <= 1 at neighbours of a common vertex,
+  D = 0 across covered edges);
+- (SE-i), (SE-ii) at every seam end;
+- (SG) ghost inheritance (sec. 8): a subtile owning a tile's squares at a boundary point has the tile's ghost at the
+  outside neighbours.
+
+Steps of H(c) → H(c'), c' the next curvature, and their status:
+- F for L pairs: [proved] (Lemma 0, D ≡ 0).
+- F for R/S pairs, covered edge inside h (the side away from h0's decomposition): [proved] from F on the smaller
+  pair (h, k0) (Lemma 9.6) and SG for h0.
+- F for R/S pairs, covered edge on a seam of h0's decomposition ending at x: [proved] from SE-ii at that seam end
+  (h is outside h0, shares no square with it), except when x is a piece centre. That exception is open; no failure
+  is observed there.
+- F's bound |D| <= 1 at uncovered edges: open (no inductive argument yet; [cert]).
+- SE-i, SE-ii for circle c': OPEN. This is the core. Both routes attack it: L24 by boundary strings / the diagonal
+  lemma, L21 by descent.
+- SG for circle c': OPEN ([cert], c <= 300).
+Uses: H(all c) gives (K3+) at junctions and at c4 = 0 centres (SE-i, case (a)/(c)), hence L21's K3 face. Together
+with W (needs (M), i.e. (S2)) and K2 (chain existence), it gives R3 and, through sec. 6, Lemma 10.3. W and K2 are not
+consequences of H(c) as stated.
 
 ## 9. What fails (smallest counterexamples)
 
