@@ -75,10 +75,10 @@ def main():
         cnt["boundary_exact"] += res["boundary_exact"]
         cnt["pairs_exact_given_boundary"] += (res["ok"] == res["R"]) and res["boundary_exact"]
         cnt["defect_cells"] += res["defect"]
+    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", f"defect_fill_{W}{'_diff' if DIFF else ''}.json"), "w"))
     print(W, "different-A pairs" if DIFF else "same-A pairs", dict(cnt), "cell accuracy %.6f" % (cnt["ok"] / cnt["R"]))
     for o in sorted(out, key=lambda o: o["ok"] - o["R"])[:8]:
         if o["ok"] < o["R"]: print("  ", o)
-    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", f"defect_fill_{W}{'_diff' if DIFF else ''}.json"), "w"))
 
 
 if __name__ == "__main__":

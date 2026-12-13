@@ -226,28 +226,31 @@ def main():
         np.savez(cache, b1=b1, b2=b2, has2=has2)
     print(f"lattice scan {time.time() - t0:.0f}s, frac 2-periodic {has2.mean():.4f}", flush=True)
     a, b, d = hnf(b1, b2); del b1, b2
-    a[~has2] = 0; b[~has2] = 0; d[~has2] = 0
-    key = (a.astype(np.int64) * 1024 + b) * 1024 + d
+    del code
+    key = ((a * 1024 + b) * 1024 + d).astype(np.int32)      # a < 2048 always (|v| <= R)
     del a, b, d
-    flat = np.flatnonzero(has2)
+    key[~has2] = 0
+    flat = np.flatnonzero(has2).astype(np.int64); del has2
     kv = key.ravel()[flat]
-    order = np.argsort(kv, kind="stable"); kv = kv[order]; flat = flat[order]
+    order = np.argsort(kv, kind="stable"); kv = kv[order]; flat = flat[order]; del order
     starts = np.flatnonzero(np.r_[True, kv[1:] != kv[:-1]]); ends = np.r_[starts[1:], len(kv)]
-    hsh = np.zeros((Hn, Wn), np.int64)
-    # one global integral image per second difference (zero-padded), box sums looked up per cell
-    SS = []
-    for x in (dxx, dyy, dxy):
-        S = np.zeros((Hn + 1, Wn + 1), np.int64); S[1:, 1:] = x.cumsum(0, dtype=np.int64).cumsum(1); SS.append(S)
+    keep = np.zeros(len(kv), bool)
     for s0, s1 in zip(starts, ends):
-        if s1 - s0 < o.minseed: continue
-        k = int(kv[s0])
-        ka, kb, kd = int(k // 1048576), int((k // 1024) % 1024), int(k % 1024)
-        idx = flat[s0:s1]; ry, rx = np.divmod(idx, Wn)
-        y1 = np.minimum(ry + ka, Hn); x1 = np.minimum(rx + kd, Wn)
-        sums = [S[y1, x1] - S[ry, x1] - S[y1, rx] + S[ry, rx] for S in SS]
-        h = ((k * 1000003 + sums[0]) * 1000003 + sums[1]) * 1000003 + sums[2]
-        hsh.ravel()[idx] = h | 1
-    del SS
+        if s1 - s0 >= o.minseed: keep[s0:s1] = True
+    flat = flat[keep]; kv = kv[keep]; del keep
+    ry, rx = np.divmod(flat, Wn)
+    ka_ = (kv // 1048576).astype(np.int64); kd_ = (kv % 1024).astype(np.int64)
+    y1 = np.minimum(ry + ka_, Hn); x1 = np.minimum(rx + kd_, Wn); del ka_, kd_
+    # box sums of the three second differences over the HNF box, one integral image at a time (|sum| < 2^15)
+    bs = []
+    for x in (dxx, dyy, dxy):
+        S = np.zeros((Hn + 1, Wn + 1), np.int64); S[1:, 1:] = x.cumsum(0, dtype=np.int64).cumsum(1)
+        bs.append((S[y1, x1] - S[ry, x1] - S[y1, rx] + S[ry, rx]).astype(np.int32)); del S
+    del ry, rx, y1, x1
+    h = ((kv.astype(np.int64) * 1000003 + bs[0]) * 1000003 + bs[1]) * 1000003 + bs[2]; del bs
+    _, hid = np.unique(h, return_inverse=True); del h
+    hsh = np.zeros((Hn, Wn), np.int32)
+    hsh.ravel()[flat] = (hid + 1).astype(np.int32); del hid, flat, kv
     lab = sk_label(hsh, background=0, connectivity=1)
     sizes = np.bincount(lab.ravel()); sizes[0] = 0
     big = np.nonzero(sizes >= o.minseed)[0]

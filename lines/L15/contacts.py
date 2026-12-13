@@ -61,7 +61,12 @@ def main():
           " of their pair: %d/%d" % (len(rep), sum(1 for v in rep.values() if len(v) == 1),
                                       sum(1 for v in rep.values() if len({g % 1 for g in v}) == 1),
                                       sum(v.most_common(1)[0][1] for v in rep.values()), sum(sum(v.values()) for v in rep.values())))
-    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "contacts.json"), "w"))
+    import gzip, csv
+    with gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "contacts.csv.gz"), "wt", newline="") as f:
+        w = csv.writer(f); w.writerow(["W", "i", "j", "A_i", "A_j", "z_x", "z_y", "gap", "boundary", "dist_i", "dist_j"])
+        for o in out:
+            w.writerow([o["W"], o["i"], o["j"], " ".join(o["Ai"]), " ".join(o["Aj"]), o["z"][0], o["z"][1], o["gap"], o["boundary"],
+                        "%.2f" % o["dist"][0], "%.2f" % o["dist"][1]])
 
 
 if __name__ == "__main__":
