@@ -551,7 +551,7 @@ replaced by the direct certificate of sec. 3, which does not use them.
 | Lemma 4.5 | one consistency case stated ("we then compute"), the others "similarly" | not covered | correct ([cert] k <= 26); proof is routine algebra, not written |
 | Lemma 4.6, third clause (interior formula) | "by inspection" | `DIAMOND.md` Lemma D0 [proved] | correct |
 | Lemma 4.6, first two clauses (periodic; Lap = 1 on T_k \ T_k') | "analogous computations", not written | not covered | correct ([cert] k <= 26); **proof missing**: this is the diamond base of LAP's Theorem W |
-| sec. 4 odometers are Def. 9.3 tile odometers | asserted (Lemma 9.10, after Def. 7.1, proofs of 9.8 and 10.3), never proved | - | **Ford: [proved]** (sec. 9.6; Prop. 5.4 erratum a30 = -p). **Diamond:** piece structure [proved], slope offsets [cert] k <= 26; identification [cert] via Liouville (sec. 9.6) |
+| sec. 4 odometers are Def. 9.3 tile odometers | asserted (Lemma 9.10, after Def. 7.1, proofs of 9.8 and 10.3), never proved | - | **Ford: [proved]** (sec. 9.6; Prop. 5.4 erratum a30 = -p). **Diamond: [proved]** (sec. 9.7; the earlier "slope offsets [cert] k <= 26 via Liouville" of sec. 9.6 is superseded, M50 per R18) |
 | Props. 4.3, 4.7 (maximality) | 4.3's Claim false (L13); 4.7 sketch | replaced by Lemma BR' (R8b), L13, DIAMOND.md | not needed |
 
 ### 9.3 Lemma 9.6's "checked by hand" [proved, symbolic, for the touching pairs of the figure at generic circles; scope corrected in sec. 10.10] (`annals_96sym.py`, log `annals_96sym.log`)
@@ -609,16 +609,34 @@ odometer whose subodometers are the E_i (resp. the parent and unit pieces)". Ann
   - E_1 = T_1^+, E_2 = T_1^-, E_3 = T_2^+, E_4 = T_2^-, positions and slopes all identically;
   - the reference slope is slope(g_pq) = (p/2)(1+i). [proved] by telescoping the outer-layer formula: g = 0 on the
     two axes, g(q,y) = p y, g(x,q) = p x. Also asserted numerically for q < 30.
-- T_3^+- is degenerate (Def. 9.3 imposes nothing), and its footprint condition is Annals' note after Def. 7.1.
+- T_3^+- is degenerate (Def. 9.3 imposes nothing). **M50 (R18 referee_19 sec. 2.5):** Annals' note after Def. 7.1
+  (l.1370) says the footprint condition "is only necessary to check", but never checks it. It is true. With
+  v21 = -q1 + q2 i, the line footprints are cent0 ± (v21 - i v21)/2 = (q2, q) and (q1, 0). These are lattice points of
+  [0,q]² for all q1, q2 >= 1. [proved, R18 S3]. Annals NIT: l.1370 writes v_12 where Def. 7.1 gives v_21. That points
+  to (0, q2), (q, q1), also on ∂[0,q]², so it has no consequence.
+- **M50: bijection.** `annals_fordid_sym.py` now asserts that E_1..E_4 -> {T_1^±, T_2^±} is a bijection. R18's
+  mutants F7/F8 (E4 dropped, E4 = a copy of E1) previously passed.
+- **M50: parent order and signs.** Prop. 5.4's parent order is Annals' clockwise (proper) order; Lemma 5.1(b) is
+  chiral, and R18 checked this (S2, S4c, N5). Prop. 5.4's printed (v, a) are the NEGATIVES of the forest's data. That
+  is harmless (a common sign swaps T_i^+ and T_i^-), but labels taken from Prop. 5.4 have T^± swapped relative to the
+  forest.
 - **New erratum (Prop. 5.4, p.fordlattice).** a(C3,C0) is printed as -p i; it is -p.
   - With -p i, sum_i a_i0 = p - p i != 0, against Lemma 5.1.
   - A_pq (0,-q) = (-p, 0).
   - Lemma 4.1's own rule g(x + (0,-q)) = g(x) + (-p, 0).x uses -p.
   - The script asserts that the printed value breaks the third Lemma 5.1(b) relation.
-- Other orientations of Ford circles: by the sec. 5 symmetries (90-degree rotation, shifts), sec. 9.1, [cert] to 1500;
+- **Frames (rewritten M50, R18 sec. 2.8).**
+  - Every left-line Ford circle (q², 1 + 2pq i), any integer p coprime to q, is covered DIRECTLY, in its own proper
+    labels. Conjugates are included: conj maps Ford(p,q) to Ford(-p,q), exchanging q1 and q2.
+  - The right-line Ford circles are the ρ-images, with ρ: z -> 2+2i-z orientation-preserving.
+    - Tiles: the data transport is [proved] (R18 sec. 6: v' = ε i v; 11.16 FE).
+    - Odometers: a' = ε i (a - (1+i) conj v). This transport is REPORT 10.4's sketch plus the pattern-level [cert] of
+      `annals_fd` SYM. It is not 9.6.
+  - No orientation-reversing transport is used in 9.6.
+- (old wording, superseded:) Other orientations of Ford circles: by the sec. 5 symmetries (90-degree rotation, shifts), sec. 9.1, [cert] to 1500;
   equivariance of Def. 9.3 under the rotation is the paper's "obvious way".
 
-**Diamond: structure [proved], slope conditions [cert].**
+**Diamond: structure [proved], slope conditions [cert]. SUPERSEDED by sec. 9.7 (M50, R18 sec. 2.9); kept for the record.**
 - Pieces of the parent C_{k-1}.
   - On T_{k-1} (offset 0 in Annals' frame centred at (0,k)), g_k = g_{k-1} literally: the closed form does not
     depend on k.
@@ -652,11 +670,34 @@ c_i <= 1 directions (4,660 to 1500, "skip_ci<=1"). The c_i = 1 situation is chec
   - Mutation test: changing one generator constant by 1 makes 18 signatures fail.
 - **Lemma 4.5 consistency.** Numerically for k <= 60. Symbolically on the 26 overlap signatures (generator, signs,
   parities); on families where x1 is an affine function of k, that function is fitted from the samples and imposed.
-- **Completeness of the signatures: [cert].** No new boundary signature appears after k = 5, and no new overlap
-  signature after k = 4, up to k = 60. A signature is decided by finitely many linear inequalities in (x1, x2, k), so
-  stabilisation is expected, but I have not proved it.
+  **M50: that fit is a hidden finite check (R18 sec. 3.2).** It is replaced by R18's all-k proof:
+  - Only the six generator translates of T_k meet T_k: μ = a(0,-2k) + b(k+1,k) needs |b|(k+1) <= 2k, so b ∈ {0, ±1},
+    and then a is forced.
+  - The overlaps are seven explicit families:
+    - G1: x = (e, 2k), e ∈ {-1, 0, 1};
+    - G2: x = (-j, j), 1 <= j <= k, and (-1-j, j), 0 <= j <= k-1;
+    - G3: x = (j, j), 1 <= j <= k, and (j+1, j), 0 <= j <= k-1.
+  - On each family the signs and the parity are fixed, so the rule is a polynomial identity in (j, k). Each is a sympy
+    identity (R18 `r19_diamond97.py` S4). The cocycle conditions and a_i = A_k v_i are R18's S2.
+  - **Annals slip (new, R18):** l.780 lists (-j, j) for j = 1..k-1. It should be j = 1..k: the point (-k, k) is
+    also in the overlap, and the identity holds there.
+- **Completeness of the signatures: [cert] here; [proved] in REPORT 10.1** (`annals_diamond_stab.py`, the arrangement
+  argument; R18 reran it IDENTICAL but did not referee it line by line). No new boundary signature appears after
+  k = 5, and no new overlap signature after k = 4, up to k = 60.
+- **Union lemma (M50, R18 sec. 3.3; Def. 9.3 needs T_k = the union of the six pieces).** It was unstated before; R18
+  proved it by hand:
+  - T_k's squares are the L1-ball |c1| + |c2 - k| <= k in square centres.
+  - The two T_{k-1} copies are the radius-(k-1) balls about (0, k ∓ 1), both inside T_k.
+  - A square with c2 > k lies in the upper copy, except the units (k-1, k) and (-k, k); symmetrically below.
+  - Only the two copies share squares, and they are the largest pair (Def. 7.1's overlap).
+  - [proved, R18], checked for k <= 150.
+- **M50: bijection.** `annals_diamondid_sym.py` now asserts that the six pieces map bijectively onto
+  {T_1^±, T_2^±, T_3^±}. R18's mutant D7 (one unit dropped) previously passed. The sign-branch choice in `unit()` at
+  k = 10 is valid for every k >= 1 (commented).
 - **Diamond sec. 4 = Def. 9.3 [proved]** (`annals_diamondid_sym.py`), symbolically in k from Prop. 5.5's vectors (its
-  a-vectors sum to 0 and equal A_k v, checked):
+  a-vectors sum to 0 and equal A_k v: the latter is checked in R18's `r19_diamond97.py` S2, not in
+  `annals_diamondid_sym.py`). Prop. 5.5's order is the clockwise one, and its printed data is the negative of the
+  forest's (R18 3.6):
   - the two C_{k-1} pieces are T_3^-+;
   - the (1, 1+2i) unit squares are T_1^-+;
   - the (1, 1) unit squares are T_2^+-;
@@ -2427,7 +2468,8 @@ k >= 2:
 - T74 tiling: |T0| = det Λ, plus disjointness from the vertex-disjointness above for coefficients in [-3,3]²,
   and a distance bound beyond.
 
-**Status.** The Diamond base T1-T5 and Thm 7.4 is **[proved] for all k, given 9.7 (cited, not refereed; with R18)**
+**Status.** The Diamond base T1-T5 and Thm 7.4 is **[proved] for all k, given 9.7 (refereed PASS WITH FIX by R18,
+referee_19; fixes applied M50) + R18's union lemma (3.3) and data transport (sec. 6) for chain y**
 and 10.12 AFF/SHAPE (R14 PASS). R16: PASS WITH FIX (referee_17 sec. 11.2); the FIX (Lemma S (c)/(d)) is applied in
 M47.
 With 11.14 (Ford), the Ford/Diamond base of T6 is complete except for the frame-equivariance item of 11.13 (LAYOUT
@@ -2476,20 +2518,21 @@ This list decides what still needs a referee before "proved" can go in the READM
 
 | L23 statement | used by | status here | refereed? |
 |---|---|---|---|
-| REPORT 9.6 (Ford sec. 4 = Def. 9.3: E_i = T_i^± symbolically, induction on q) | 11.14 LAYOUT (sec. 4 frame); 11.16 EQ target | [proved] (`annals_fordid_sym.py`) | **Not refereed on its own.** referee_13 used it as proved (FD-ID: "Ford identification [proved], L23 9.6") but did not referee it. |
-| REPORT 9.7 (Diamond sec. 4 = Def. 9.3, symbolic in k) | 11.15 SHAPE | [proved] (`annals_diamondid_sym.py`) | **Not refereed.** R14 says "I have not refereed 9.7 itself; cited" (referee_14 sec. 10, row 10.12 SEP+SHAPE). |
+| REPORT 9.6 (Ford sec. 4 = Def. 9.3: E_i = T_i^± symbolically, induction on q) | 11.14 LAYOUT (sec. 4 frame); 11.16 EQ target | [proved] (`annals_fordid_sym.py`) | **Refereed: R18 PASS WITH FIX** (referee_19 sec. 2); fixes applied M50. |
+| REPORT 9.7 (Diamond sec. 4 = Def. 9.3, symbolic in k) | 11.15 SHAPE | [proved] (`annals_diamondid_sym.py`) | **Refereed: R18 PASS WITH FIX** (referee_19 sec. 3); fixes applied M50. |
 | REPORT 10.12 AFF (D_k vectors affine in k, forest-step invariant) | 11.15 MODEL for all k | [proved] | **Refereed: R14 PASS** (referee_14 sec. 10). |
 | REPORT 10.12 SHAPE (pieces are odd L1-balls / unit squares) | 11.15 MODEL | [proved], given 9.7 | **R14 PASS with NIT** (referee_14 sec. 10). It rests on 9.7, which is not refereed. |
 | LATTICE + v_i0 identification (Ford) | 11.14 | [proved] by 11.16 CL (M44); previously cited (L27 CH.md sec. 7 Fact 2 / Prop. 5.4) | **Not refereed** (11.16 is new). |
-| Frame equivariance FE (11.16) | 11.14 in all four classes | [proved] + VAL | **Not refereed** (new). |
+| Frame equivariance FE (11.16) | 11.14 in all four classes | [proved] + VAL | **Not refereed; routed to R19** (R18 declined to extend its brief). |
 | Double decomposition (11.14, M41) | Ford T6 | 9.6 at C1 + FE; VAL 9,024/9,024 | **Not refereed.** It inherits 9.6's status. |
 | Ford table 11.14 (ratio cells; T1-T6) | Ford base | [proved] given the above | **R16 refereeing** (queued after 11.15). |
 | Diamond table 11.15 (Lemma S, K0, table) | Diamond base | [proved] given the above | **R16 refereeing.** |
 | Claim 7.9 / (R) chain (11.12) | T6 at generic C0 | [proved] | **Refereed: R16 PASS** (referee_17 secs. 3, 7, 8), FIXes applied in M42. |
 | Mirror relabelling / conjugation (11.11) | both orientations | [proved] (P1m/P2m) + R16's κ proof | **Refereed: R16** (referee_17 sec. 2). |
 
-**Still needing a referee before README "proved":** 9.6, 9.7, 11.16 (FE, CL), the double-decomposition step, and
-11.14/11.15, which are in R16's queue.
+**Still needing a referee before README "proved" (updated M50):** 11.16 (FE, CL) and the double-decomposition step
+(with R19), and 11.14/11.15 (R16: PASS WITH FIX, FIXes applied, confirmation pending). 9.6 and 9.7 are refereed by
+R18 (PASS WITH FIX, applied M50).
 
 ### 11.18 M46: (R2), successor existence. Structure, a partial proof, and the open family (`annals_r2.py 600`, log `annals_r2_600.log`)
 **(R2), as L21 JC.md 2.33 reads it with L23's canonical successor.**
