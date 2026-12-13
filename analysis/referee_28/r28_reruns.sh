@@ -19,3 +19,7 @@
 #   mutants (one sed line each): noH  S = FD.SYM[1]; H = (0, 0, 0);  sq  gS on the neighbouring square;
 #     nogU  slS without "- gU"  -> r28_pd_mutants_600.log
 #   python3 -I r28_pd_L1.py 60 > r28_pd_L1.log
+# Sec. 10 (closing), on a git-archive of the merged head 3bee2af (contains 93635a7):
+#   python3 annals_fdid.py 1500 ; 300 --mutant / --mutH0 / --mutrefl / --mutsign -> exits 0,1,1,1,1, all IDENTICAL
+#   sed "s/else (0,)); Hwant = (0, 0, 0)/else (2,)); Hwant = (0, 0, 0)/" annals_fdid.py > r28_base180.py
+#   python3 r28_base180.py 300 | grep -E "^# |RESULT" > r28_closing_base180_300.log   (RESULT FAIL, labels 105)
