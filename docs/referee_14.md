@@ -651,3 +651,19 @@ it computes:
 
 **(LE): PASS** (c > 4 proved; c = 4 proved by `lesym` and certified by `lecheck`). CJ-Lap is now proved given FD-SG,
 Lemma 0, (LE) and (SS), modulo the cited Annals/FD-ID inputs.
+
+## 16. L27 Fact 1' (CH.md 7.2, badb16d) and L24 (DS) (LAP 9.2, 0a5086d; at 0ff29fa)
+
+**Reruns** from a clean `git archive` of `lines/`: `fact1_check.py 300` is IDENTICAL (apart from timing): 52 centres,
+208 towers. `dsz3.py` is IDENTICAL: D1/D2/D3 all unsat; numeric cross-check k = 2..40 gives 78 split vertices, all
+triple points.
+
+| Item | Verdict | Notes |
+|---|---|---|
+| Fact 1' (side points split once, then follow Fact 1) | **PASS** | Induction checked by hand. Along the bottom, E1 = [0,q1]² owns x-range [0, q1) and E3 = [q1, q] × [0, q2] owns [q1, q). E2 and E4 have y >= min(q1, q2) >= 1, and the only overlaps (E1∩E2, E3∩E4, whichever order) lie in [1, q-1]². So each bottom square has one owner. a < q1 or a > q1 recurses into a Ford square of side q1 or q2, a translate in the same layout (Lemma 4.1 places the parents' tiles by translation), and a = q1 is the split. The other sides: left splits at (0, q1) E1\|E4, top at (q2, q) E4\|E2, right at (q, q2) E3\|E2. q = 1 has no side points; unit children are consistent (a < 1 is impossible). The ends agree with FD-SG's. Frame-freeness is via FD-ID and grid symmetries (cited). |
+| Fact 1' consequence at the c4 = 0 centre | PASS as [proved given CT and Fact 1'; cert 52/52] | |
+| (DS) z3 encoding | **PASS (NIT)** | D1 is a positive statement (each outside square lies in one of the six neighbour translates), so translates further away need not be considered. Together with the tiling T_k + L_k (Annals Lemma 4.5, cited), D3 gives exactly three world tiles. L_k: (-k-1, k) = (0, 2k) - (k+1, k) ∈ L_k. **NIT:** the script only enumerates *edge-adjacent* pairs of inside squares. The missing case, T_k owning two *diagonal* squares at a vertex (a pinch), is impossible, which I checked: z3 unsat for all k >= 2. A line saying so should be added. **My mutation:** replacing (k+1, k) by (k+1, k+1) in the neighbour set makes D1 satisfiable (FAIL), alongside the script's own drop-a-vector and drop-the-split mutants. |
+| (DS) seam ends = tips (±k, k) | **PASS** | Consistent with FD-SG's Diamond case and sec. 11. |
+| (DS) transfer | PASS (cited) | ρ and the shifts only (sec. 11b); triple points are invariant. |
+
+**Verdicts:** Fact 1' **PASS**; (DS) **PASS** (one NIT).
