@@ -1790,3 +1790,51 @@ the top/bottom normals to the far side of A (between its two Ford parents). The 
 parent sit in the gaps of A adjacent to L, between L and a Ford parent. The far gap is where the c4 = 0 circle and
 its descendants live; at c4 = 0, BF holds anyway by c4z3. A proof might bound the argument of cent(T_Y) - cent(T_A)
 from Def. 7.1 by the gap's angular range. I have not tested this.
+
+### 2.45 The weak-(R2) bridge, as a cert: the squares at x agree, the circles do not [cert to 600]
+
+`r2_bridge.py` (logs `r2_bridge_300.log` and `r2_bridge_600.log`). It copies L23's `annals_r2_rot.py` (6a02799):
+the row selection, and the rotated tilde complex K' of Q. It imports annals_succ and annals_odo read-only. It runs on
+every even-s T4 row with Q generic and at most one unit parent.
+- **Rows.** 3,400 at 600, matching L23. 3,092 have r2_rot's status "3 K'-cells at x, X, Y, Z unions of K'-cells".
+  The other 308 have 3 cells but some member is not a union. At 300 there are 960 rows (888 + 72).
+- **Canonical successor.** It is unique on every row: annals_succ's G(Q) face f + λ nesting in X, Y, Z (sec. 2.33).
+
+| check | result at 600 |
+|---|---|
+| (S1) the partition of the 4 squares at x by K'-cell equals the partition by canonical member | **3400/3400** |
+| (S2) the corresponding K'-cell has the canonical member's circle: two-square member | 2236 equal, **1164 differ** (on the 3092 rows: 2030 / **1062**) |
+| (S2) the same, one-square members | 4564 equal, 2236 differ |
+| (N) the largest box (2r × 2r about x) on which all three pairs agree as square sets | r = 1: 1400, 2: 876, 3: 564, 4: 408, 5: 108, 6: 28, 7: 16 |
+
+**The bridge as proposed fails.** "Each K'-cell of the weak triple owns the same squares at x as the canonical piece
+of the same circle and label" is false.
+- The squares at x always agree.
+- The circles differ in a **fixed** way: there are exactly 8 label tables, canonical -> K', one per face family and
+  s ∈ {0, 2}. For example:
+  - (R10, T1-, T2+) -> (T3+, T1+, T2+): 644 rows; here R10 (circle C1) corresponds to a rotated T3+ cell (circle C3);
+  - (R11, T1-, T3+) -> (T1-, T1-, T3-): 412 rows.
+
+  So a K'-cell is a rotated piece of a *different* circle whose corner coincides with the canonical piece's corner at
+  x. The agreement is local only: radius 1 (just the 2 × 2 box) in 1400 rows, never beyond 7.
+- First failure, on an r2_rot-OK row:
+  - circle (57, 97+42i), face T1+@0 T1-@(0,1) T3+@(0,1), source (R10, T1-, T2+), s = 0, Q = (28, 49+20i);
+  - canonical -> K': T1- -> T1+, T2+ -> T2+, R10 -> T3+.
+
+  The two-square member is first different on the row with source (R11, T1-, T3+), s = 2, of the same circle.
+
+**What this means for JC.**
+- JC's consumers (sec. 2.31/2.34 recursion, 2.35 closure, EF-4; my 21:37 answer) need the two-square member U as a
+  Def. 9.3 piece of its own circle C_U. 𝒜(C_U) and J(C_U) depend on C_U and its frame.
+- The weak triple gets U's circle wrong in 1062 of the 3092 rows. So the weak form, even with (S1), does not supply
+  U.
+- **What would bridge it (a local fact; not proved):**
+  - (S1) plus the fixed label table hold on all rows.
+  - Proposed **local corner lemma**: at a face's triple vertex ρ_f, the 2 × 2 ownership pattern depends only on the
+    face type, and the same holds for the rotated figure.
+  - Then the canonical members own the K' partition's squares at x. With the weak triple's touching, that gives the
+    canonical successor at x.
+  - This is a statement about L23's RHO/P4 tables: ρ = cent + κ(face type), together with the 2 × 2 pattern at ρ per
+    face type. It is not a statement about global tile shapes. Whether L23's P4 already proves the pattern
+    per face type, I have not checked.
+- **Status.** (R2) canonical stays [cert to 600]. The weak-to-canonical bridge needs that local corner lemma.
