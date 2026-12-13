@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 00:00Z (L11 251745f, merged): degenerate-fan fix adopted; clean rerun identical
+
+- ystrict_proof.py now selects only strictly non-degenerate fans. On each real piece, every fan-triangle and exterior-wedge orientation is certified > 0.
+- It re-certifies Lemma Y (ii)/(iii) on all 9 real pieces with those fans: 108 S1-S4 relations plus 1210 Lemma Y relations, all pass.
+- FI-Y on the real parameter set therefore no longer depends on yside_hex's band boundaries or on any continuity argument.
+- NOTES 3.7 defines "valid fan" as the three-arc test plus strictly positive orientations on the real pieces. The continuity paragraph is kept as commentary only.
+- **Orchestrator rerun from a clean git archive of 251745f:** exit 0, 398 s. The log is identical to the committed one apart from timings: 133 ok lines, 0 FAIL. This covers L11's note that its committed log came from an in-place rerun.
+- Residual wording: one sentence in NOTES 3.8 still says "a strict check that no vertex coincides with the fan centre". It should now say "strictly positive orientations". Cosmetic.
+- Next: L9 updates PROOF.md rows FI-Y/FII-Y (sec. 0.1 and the ledger).
+
 ## 2026-12-12 23:33Z (referee 3b 0853b6f, merged b35dc48): degenerate fan triangles: one class-B gap, fixed and rerun
 
 - **(a) Where degeneracy occurs.** Checked at 5339 real nodes, in an 80-digit model.
