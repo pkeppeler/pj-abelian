@@ -431,13 +431,13 @@ stated at denominator 3). Our repairs prove:
   include the lower half of the Lemma 10.3 pattern {[}proved here, given
   cited X; refereed{]};
 \item
-  (A1) and the lower half of Lemma 10.3 for every circle, given (N1)
-  (which, with the recently proved (DF-a), gives the Ford gap (DF)),
-  (EF) in its generic direction, (W2), the cited tiling lemma
-  {[}LPS-Ann, Lemma 7.3{]}, which is being re-proved, and recent proofs
-  of (U'), (SS), (LE), (DS), (DF-a) and (M) that are still under referee
-  audit; (PA\_1) is needed only if the second proof of (U') fails audit
-  (rows 27-31).
+  (A1) and the lower half of Lemma 10.3 for every circle, given the
+  junction statement JC (on the current route, via (EF) in its generic
+  direction and (W2)), (N1) (which, with the recently proved (DF-a),
+  gives the Ford gap (DF)), the cited tiling lemma {[}LPS-Ann, Lemma
+  7.3{]}, which is being re-proved, and recent proofs of (U'), (SS),
+  (LE), (DS), (DF-a) and (M) that are still under referee audit; (PA\_1)
+  is needed only if the second proof of (U') fails audit (rows 27-31).
 \end{itemize}
 
 Both (A1) and the needed half of Lemma 10.3 are computer-certified for
@@ -607,17 +607,20 @@ ef74c88, 784201a/48405db, 0a5086d); clean reruns identical;
 \textbf{under referee audit (R15)}; earlier {[}computer-certified:
 58,464/58,464 (SS), 40/40 (DS){]} & \texttt{lines/L24},
 \texttt{lines/L26/DF.md} status block \\
-31 & (EF) in the X-generic direction; (W2); Diamond DIAG steps; Lemma
-6.1 (EDGE form) on real tiles; slope step of L23 10.11 & (EF)
-{[}open{]}: reduced to (F1-base) {[}computer-certified: 496/496{]},
-proof in progress (L21). (W2) (used for JC's Diamond exclusion)
-{[}open{]}, {[}computer-certified: 2304/2304, 104/104, \(c\le300\){]};
-the natural induction is false, a route via arc ends is being tried
-(L27). Diamond DIAG steps {[}proved here{]} via L23 REPORT 10.12 (L25
-eed45f9). Lemma 6.1 EDGE on real tiles {[}computer-certified:
-\(c\le1500\){]}. The \(1-i\) slope step in L23 10.11
-{[}computer-certified{]} only (R14 sec.~14) & \texttt{lines/L21/JC.md},
-\texttt{lines/L27}, ISSUES F6 \\
+31 & JC (the junction statement), with L21's route to it: (EF) in the
+X-generic direction including its step-4 partners, and (W2); Diamond
+DIAG steps; Lemma 6.1 (EDGE form) on real tiles; slope step of L23 10.11
+& \textbf{JC {[}open{]}}: load-bearing for Lemma 10.3 directly ((LB) at
+junctions and centres, LAP 8.8) and for (DF) through DF-N step 4. On
+L21's route: (EF) {[}open{]}, reduced to (F1-base)
+{[}computer-certified: 496/496{]}; (W2) {[}open{]},
+{[}computer-certified: 2304/2304, 104/104, \(c\le300\){]}, the natural
+induction is false, a route via arc ends is being tried (L27). (EF),
+(F1-base) and (W2) are inputs only to JC. Diamond DIAG steps {[}proved
+here{]} via L23 REPORT 10.12 (L25 eed45f9). Lemma 6.1 EDGE on real tiles
+{[}computer-certified: \(c\le1500\){]}. The \(1-i\) slope step in L23
+10.11 {[}computer-certified{]} only (R14 sec.~14) &
+\texttt{lines/L21/JC.md}, \texttt{lines/L27}, ISSUES H8 \\
 32 & LPS-Ann Lemma 7.3 (T6) & {[}cited{]}; proof checked line by line,
 correct with fixable gaps; scope misses Ford circles with a unit parent,
 now {[}proved here{]} for those; full re-proof {[}open, in progress{]} &
@@ -1442,11 +1445,11 @@ reconstruction from the model alone matches the verified identity at
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Finish the repair of {[}LPS-Ann, Lemma 10.3{]}.} Prove (N1)
-  (row 29), prove (EF) in its generic direction and (W2) (row 31), and
-  finish the referee audits of the new proofs of (U'), (SS), (LE), (DS),
-  (DF-a) and (M) (rows 27-30); (PA\_1) only if the second proof of (U')
-  fails.
+  \textbf{Finish the repair of {[}LPS-Ann, Lemma 10.3{]}.} Prove JC (row
+  31; on the current route this means (EF) in its generic direction with
+  its step-4 partners, and (W2)) and (N1) (row 29), and finish the
+  referee audits of the new proofs of (U'), (SS), (LE), (DS), (DF-a) and
+  (M) (rows 27-30); (PA\_1) only if the second proof of (U') fails.
 \item
   \textbf{Re-prove {[}LPS-Ann, Lemma 7.3{]}} without citing it,
   including a proof of the EDGE form of Lemma 6.1 (Appendix A.7).
@@ -1569,11 +1572,12 @@ interior. Proof of 10.3: \(c=28\), \(w=49+20i\), \(x=(0,0)\); \(c=52\),
 \texttt{lines/L26/DF.md}, \texttt{lines/L21/JC.md},
 \texttt{lines/L27/CH.md}). Referee 12: no FAIL; referee 13: PASS WITH
 FIXES and no analytic statement open; referee 14: several components
-PASS. \textbf{Open:} (N1), (EF) in its generic direction and (W2)
-(status table rows 29, 31); (M) is proved with no open input; the new
-proofs of (U'), (SS), (LE), (DS), (DF-a) and (M) await referee audit.
-The statement of Lemma 10.3 itself is certified for every circle with
-\(c\le1500\) by three independent implementations.
+PASS. \textbf{Open:} the junction statement JC (on the current route via
+(EF) and (W2)) and (N1) (status table rows 29, 31), besides the cited
+T6; (M) is proved with no open input; the new proofs of (U'), (SS),
+(LE), (DS), (DF-a) and (M) await referee audit. The statement of Lemma
+10.3 itself is certified for every circle with \(c\le1500\) by three
+independent implementations.
 
 \hypertarget{a.3-the-clause-delta1-on-the-web-via-the-moreover-clause-m-of-lemma-9.8}{%
 \subsubsection{\texorpdfstring{A.3 The clause ``\(\Delta=1\) on the

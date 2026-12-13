@@ -319,7 +319,7 @@ reruns" claim and that line may refer to different scripts. P1 did not read the 
 **[fixed in README, checked at f8f613d: now 'a few combinatorial statements'] H2 (C). README count of open statements.** After H1 the README's "three open combinatorial statements" should become
 two open ((CJ), (EF)) plus (U') given (PA_1). Check on the next README pass.
 
-**[PARTLY RESOLVED: orchestrator 19:58Z lists (EF) generic direction as open on the 10.3 path, so it is load-bearing; (DF) needs both (DF-a) and (N1)] H3 (S). What (DF) needs: L25 and L26 disagree.**
+**[RESOLVED by L21 via orchestrator 20:03Z, see H8; earlier note: PARTLY RESOLVED: orchestrator 19:58Z lists (EF) generic direction as open on the 10.3 path, so it is load-bearing; (DF) needs both (DF-a) and (N1)] H3 (S). What (DF) needs: L25 and L26 disagree.**
 - `lines/L26/DF.md:15-34` (status block, 8112b35): "(DF) [proved given (CC')] (R0); hence [proved given (N1)]" and
   "the one open input on this route is **(N1)**".
 - L25 ledger (6ecf45f), as summarised in `FINDINGS.md` 19:54Z: "(DF) = (DF-a) + (DF-b)"; (DF-a), the Ford
@@ -352,3 +352,13 @@ cited completeness of the corner-pattern list (Ford case of T6 / L23 10.13 COMP)
 So (DF) reduces to (DF-b) <=> (N1) plus a finite check. Not yet refereed. Whether (EF) and (W2) are load-bearing for
 DF-N through JC is still asked of L21/L26; until answered the paper keeps (N1), (EF), (W2) as open inputs (weaker
 reading).
+
+**H8 (S). JC is the load-bearing statement; (EF) and (W2) are a route to it (L21, via orchestrator 20:03Z).**
+- JC is load-bearing for Lemma 10.3 directly (LAP 8.8, (LB) at junctions and centres) and for (DF) through DF-N
+  step 4. (EF), (F1-base) and (W2) are L21's proof route for JC and inputs nowhere else.
+- Honest open list: JC (on L21's route: (EF) including its step-4 partners, plus (W2)); (N1); (PA_1) only if Lemma U
+  fails; cited T6.
+- Pending, not in the paper: whether L21's induction (P) gives both (N1) (via L24's (NG)) and the Diamond exclusion
+  without (W2). If confirmed, the open content becomes (P) plus the partner step.
+- Note for the README: earlier summaries listed JC's route items as if they were independent open statements; the
+  paper now names JC itself. P1 has not read L21's message directly.
