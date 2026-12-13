@@ -1,17 +1,21 @@
-"""L13 task 3: exact certificate of LPS Annals Prop. 4.5 (Ford-circle odometers) for all Ford circles with q <= Q.
+"""L13 task 3: exact certificate of LPS Annals Prop. 4.3 (Ford-circle odometers) for all Ford circles with q <= Q.
+
+Lemma numbers below follow the arXiv source of 1309.3267 (shared counter per section): Lemma 4.1 = recursive
+definition (`fordodo`), Lemma 4.2 = Laplacian values (`fordlap`), Prop. 4.3 = periodicity, Lap <= 1, rigidity
+(`p.ford`), Lemma 4.4 = rigidity implies maximality (`suffmax`). (The log text says "Lemma 4.3 consistency"; read Lemma 4.1.)
 
 LPS Annals = Levine-Pegden-Smart, The Apollonian structure of integer superharmonic matrices, Ann. Math. 186 (2017),
 arXiv 1309.3267, sec. 4.2. For a reduced fraction p/q the Ford circle C_pq (centre (1/q^2, 2p/q), radius 1/q^2) has peak
-A_pq = (1/q^2) [[1, pq], [pq, 0]] (Annals normalisation: Laplacian <= 1). Lemma 4.3 defines g_pq recursively on [0,q]^2
+A_pq = (1/q^2) [[1, pq], [pq, 0]] (Annals normalisation: Laplacian <= 1). Lemma 4.1 defines g_pq recursively on [0,q]^2
 (parents p1/q1, p2/q2 with p1 q - q1 p = 1, p2 q - q2 p = -1, 0 <= q1 < q, 0 < q2 <= q) and extends it by the cocycle
 g(x + v) = g(x) + x.A v + g(v), v in L_pq = <(0,q), (q,q1)>.
 
 For every 1 <= q <= Q and 0 <= p < q, gcd(p,q) = 1, this script checks in exact integer/rational arithmetic:
-  (a) the five prescriptions of Lemma 4.3 are consistent on [0,q]^2 (the recursion is well defined);
-  (b) the cocycle is consistent (the three translation rules of Lemma 4.3 agree with g(x+v) = g(x) + x.Av + g(v));
+  (a) the five prescriptions of Lemma 4.1 are consistent on [0,q]^2 (the recursion is well defined);
+  (b) the cocycle is consistent (the three translation rules of Lemma 4.1 agree with g(x+v) = g(x) + x.Av + g(v));
   (c) Laplacian g_pq <= 1 everywhere (periodic: checked on a full period plus a margin), and = 1 on the tile boundary
-      (Lemma 4.4);
-  (d) rigidity in finite form (the Claim inside Prop. 4.5): the greatest set Y in the tile interior [1,q-1]^2 with
+      (Lemma 4.2);
+  (d) rigidity in finite form (the Claim inside Prop. 4.3): the greatest set Y in the tile interior [1,q-1]^2 with
       Lap(g - 1_Y) <= 1 on Y is empty (valid sets are closed under union, so the greatest one is the fixed point of
       removing violators);
   (e) our Hessians: P_c = A_pq + I, Y_c = swap, top wall [[1/q^2, c],[c, 2]] = A_pq + diag(0, 2), left wall = swap,
@@ -48,7 +52,7 @@ def ceil_frac(fr): return -((-fr.numerator) // fr.denominator)
 
 @lru_cache(maxsize=None)
 def tile(p, q):
-    """g_pq on [0,q]^2 as a dict, by Lemma 4.3 (with consistency checks)."""
+    """g_pq on [0,q]^2 as a dict, by Annals Lemma 4.1 (with consistency checks)."""
     if q == 1:
         return {(a, b): a * (a - 1) // 2 + p * a * b for a in range(2) for b in range(2)}
     (p1, q1), (p2, q2) = parents(p, q)

@@ -24,15 +24,15 @@ unproved remark).
 | 4 | "Y_t is a disjoint union of open R_l bordered by three pairwise intersecting Apollonian triangles, and X_{t+1} contains in each R_l an Apollonian triangle V_l" | this is the finite-level structure (Thm 7.1 and the Claim), asserted not proved | gap (topology), closed by our Prop. K, T |
 | 5 | "it suffices that A(V_l) >= kappa A(R_l) ... giving mu(Y_t) <= (1 - kappa)^{t-1} mu(Y_1)" | correct given 4 and null boundaries | OK |
 | 6 | R_l contained in Delta' u Delta_i u Delta_j u Delta_k (contact triangle plus three outer tangent triangles) | correct (our T1: cl R_l = T u conv(gamma_s), conv(gamma_s) in Delta_s) | OK |
-| 7 | "Obs. 6.4, 6.5 and Prop. 7.6 imply area(Delta_i) universally bounded relative to Delta'" | Obs. 6.4 (angles > arctan(3/4)) rests on Prop. 4.4(4), stated without proof ("rather straightforward"); Obs. 6.4 concerns the vertex triangle of an Apollonian triangle, while here it is applied to the contact triangle Delta' of R_l, which is not the vertex triangle of one Apollonian triangle (its vertices are contacts of three different pieces). Obs. 6.5 rests on Prop. 4.4(1), also unproved | gap (unproved inputs, loose application). Our M1 gives the exact ratio area(Delta_i)/area(Delta') = k_i/k_0 < 1 |
+| 7 | "Observations 6.5, 6.6, and 7.6 imply area(Delta_i) universally bounded relative to Delta'" | Obs. 6.5 (angles > arctan(3/4)) rests on Prop. 4.5(4), stated without proof ("rather straightforward"); Obs. 6.5 concerns the vertex triangle of an Apollonian triangle, while here it is applied to the contact triangle Delta' of R_l, which is not the vertex triangle of one Apollonian triangle (its vertices are contacts of three different pieces). Obs. 6.6 rests on Prop. 4.5(1), also unproved | gap (unproved inputs, loose application). Our M1 gives the exact ratio area(Delta_i)/area(Delta') = k_i/k_0 < 1 |
 | 8 | "the bound angle x_s x_t x_u > pi/4" for the contact triangle | stated without argument | true: our A5 proves every contact-triangle angle is in (45, 90) deg |
-| 9 | the three corner pieces of Delta' outside Delta'' (vertex triangle of V_l) have area bounded by that of Delta'' (Obs. 6.4) | same unproved input as 7 | gap; our M2 gives area(Delta'') = area(Delta')/3 exactly |
-| 10 | Lemma 6.3: area(V_l) = (4/7) area(Delta'') | proof is a complete geometric-series computation (we re-derive it in C11_extension (D3) and M2, where the apex of the three sides is X_0 rather than the centroid; the computation does not use the centroid) | OK |
+| 9 | the three corner pieces of Delta' outside Delta'' (vertex triangle of V_l) have area bounded by that of Delta'' (Obs. 6.5) | same unproved input as 7 | gap; our M2 gives area(Delta'') = area(Delta')/3 exactly |
+| 10 | Lemma 6.4: area(V_l) = (4/7) area(Delta'') | proof is a complete geometric-series computation (re-derived in C11_extension (D3) and M2; the three sides of V_l have the common apex X_0, which is the centroid of (y_1, y_2, y_3) since mu_s is proportional to \|e_s\|/t_s, constant in s, as LPS Lemma 6.1 says; the area computation does not need this) | OK |
 | 11 | remark: mu(V_l) = (4/21) A(Delta') "can in fact be shown" | no proof given | true: our M2 |
 | 12 | "kappa = kappa' kappa'' ... mu(Y_t) = (1 - kappa)^{t-1} mu(Y_1)" | "=" should be "<="; no value of kappa | typo; kappa = 2/15 here |
 
 **Classification.** The structure of LPS's argument is right, and the claim is true. The proof as printed rests on
-Prop. 4.4 and Obs. 6.4, 6.5, which have no proofs, applies Obs. 6.4 to a triangle it does not cover, and gives no
+Prop. 4.5 and Obs. 6.5, 6.6, which have no proofs, applies Obs. 6.5 to a triangle it does not cover, and gives no
 kappa. All of this is bypassed: Proposition M gives exact ratios, and the explicit universal kappa = 2/15.
 
 **Numerics.** `omega_scan.py` (1681 circle triples, radius ratios 10^-5..10^5): kappa in [0.13359, 0.15888], the

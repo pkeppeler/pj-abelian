@@ -16,8 +16,12 @@ References: LPS = Levine-Pegden-Smart, *Apollonian structure in the abelian sand
 **Setting (an acute gap of our construction).** Three outer quadratics phi_1, phi_2, phi_3 of u* (seam P side, seam Y
 side, or a wall family) whose Hessians are m(C_1), m(C_2), m(C_3), C_s pairwise externally tangent proper circles of
 the band packing (Ford circles of a Farey triple), C^1-matched pairwise at three non-collinear contacts x_1, x_2, x_3
-(x_s = contact of the two pieces other than s). R is the open region bounded by the three LPS arcs gamma_s (gamma_s is
-the boundary arc of piece s from x_t to x_u; (s, t, u) always denotes a permutation of (1, 2, 3)).
+(x_s = contact of the two pieces other than s), and satisfying the **chord rule**: the edge x_t x_u is perpendicular to
+(o_s - o_0)^{1/2}, C_0 the successor (inner Soddy circle) of (C_1, C_2, C_3); equivalently, A2's matrix is
+B = m(C_0)^- (referee 4, C2: without this hypothesis the reduction to K(omega) fails for general triples whose outer
+Soddy circle is proper; for our Ford triples it is verified in sec. 7, Lean). R is the open region bounded by the three
+fill arcs gamma_s = D(x_t, c_s, x_u) with tangent-rule apexes c_s (3.1, sec. 7) (gamma_s is the boundary arc of piece s
+from x_t to x_u; (s, t, u) always denotes a permutation of (1, 2, 3)).
 
 **Theorem F (fill theorem).** There is a function ubar on cl R such that:
 * (F1) **matching:** ubar = phi_s and D ubar = D phi_s on gamma_s, for s = 1, 2, 3;
@@ -52,10 +56,16 @@ Classification: **a gap in the proof, claim true** (proved below). Further defec
 * the topology of Thm 7.1 ("the three Apollonian curves given by the claim bound an Apollonian triangle", the gaps
   splitting into three) is asserted, not argued: sec. 4 proves it;
 * Lemma 7.4 is printed with wrong constants (tr B in place of tr B - 2, and the matching scalars): corrected in A4;
-* the selection "B is the successor, not B_k" uses Prop. 4.4, stated without proof: replaced by sec. 3 (connectedness
-  plus one exact computation);
-* sec. 7.2 (full measure) uses Prop. 4.4 and Obs. 6.4, 6.5 without proof and gives no value of kappa: replaced by
-  closed-form area identities (sec. 5), kappa = 2/15. LPS's remark "mu(V) = 4/21 A(T)" is proved (5.2).
+* the selection "B is the successor, not B_k" uses Prop. 4.5 (1), stated without proof: replaced by sec. 3
+  (connectedness plus one exact computation);
+* sec. 7.2 (full measure) cites "Observations 6.5, 6.6, and 7.6" (Obs. 6.5 rests on Prop. 4.5 (4), Obs. 6.6 on
+  Prop. 4.5 (1), both stated without proof), uses an angle bound > pi/4 for the contact triangle with no source, and
+  gives no value of kappa: replaced by closed-form area identities (sec. 5), kappa = 2/15. LPS's remark
+  "mu(V) = 4/21 A(T)" is proved (M2);
+* in the Claim's setup LPS write "B_i - B_0 = v_i (x) v_i"; it should read B_i - B_0^- = v_i (x) v_i (the same kind of
+  misprint as the A^- factor).
+(LPS numbering here and below is that of arXiv 1208.4839v2: Prop. 4.5 is the list of circle bounds, 4.4 is a Remark;
+Lemma 6.4 is the 4/7 lemma; Obs. 6.5, 6.6 are the angle observations; Thm 5.4 is existence of Apollonian curves.)
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -89,14 +99,15 @@ c1 = (2 p1 + c)/3, c2 = (2 p2 + c)/3, children (p1, c1, s), (s, c2, p2). Facts u
   meets it in at most two points; it contains no segment), contained in the closed triangle (p1, c, p2), and meeting
   the boundary of that triangle only at p1 and p2. [Containment: the child triangles lie in the parent; they meet the
   chord p1p2 only at p1, p2 (s is at height 1/3) and the side p1c only in [p1, c1] with |c1 - p1| = |c - p1|/3, so by
-  recursion the curve meets p1c only at p1; same for c p2. C^1, simplicity, strict convexity: L12 Thm 4(a), Cor. 2.]
+  recursion the curve meets p1c only at p1; same for c p2. C^1, simplicity, strict convexity: de Rham 1947 secs. 1-4 (the curve is de Rham's 1:1:1 trisection curve, L12 Thm 1)
+  and LPS Thm 5.5 (C^1, strictly convex); also re-proved in L12 Thm 4(a), Cor. 2 (unrefereed).]
 * (D2) D(p1, c, p2) = D(p1, c1, s) u D(s, c2, p2), the two halves meeting only at s; the tangent at s is parallel to
   p1p2 (s is the "splitting point").
 * (D3) the region conv D(p1, c, p2) between the arc and its chord has area (3/7) area(p1, c, p2). [The region is the
   union, up to the null set D, of the triangles (p1', p2', s') over all control triangles of the recursion; area
   (p1', p2', s') = (1/3) area(p1', c', p2'), and the two children have total area (2/9) of their parent, so the total is
-  (1/3)(1 + 2/9 + (2/9)^2 + ...) = 3/7 of area(p1, c, p2). This is LPS Lemma 6.3's computation. D has zero area since
-  it is rectifiable (L12 Lemma 3).]
+  (1/3)(1 + 2/9 + (2/9)^2 + ...) = 3/7 of area(p1, c, p2). This is LPS Lemma 6.4's computation. D has zero area since
+  it is a convex arc.]
 * (D4) the image of D under a homothety-translation x -> sigma x + tau (sigma real, nonzero) is the de Rham curve of
   the image control triangle (the recursion is affine-equivariant).
 
@@ -195,7 +206,8 @@ theta_u/2 lie in (0, pi/2) and sum to pi; flipping one or three of them gives a 
 o_s o_0 o_t with sides r_s + r_0, r_t + r_0, r_s + r_t: 2 (r_s + r_0)(r_t + r_0)(1 - cos theta_u) = (r_s + r_t)^2 -
 (r_s - r_t)^2 = 4 r_s r_t, i.e. sin^2(theta_u/2) = r_s r_t/((r_s + r_0)(r_t + r_0)), which is the formula. For the bound:
 k_0 >= k_s + k_t + 2 sqrt(k_s k_t) (Descartes, dropping k_u >= 0 terms), so k_0^2 > k_0 (k_s + k_t) + k_s k_t, i.e.
-sin^2 > 1/2. [] (This proves LPS's uniform acuteness, Obs. 6.4, with the better bound 45 deg.)
+sin^2 > 1/2. [] (This proves uniform acuteness of the contact triangles with the bound 45 deg, which LPS sec. 7.2 uses ("> pi/4")
+without a source; LPS Obs. 6.5's bound arctan(3/4) concerns vertex triangles of Apollonian triangles.)
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -322,8 +334,19 @@ Local convexity: at an interior point of T or of a cap conv(gamma_s), clear; at 
 is locally T u conv(gamma_s), a disc (gamma_s is at positive distance from the open edge by D1); at a relative-interior
 point p of gamma_s, d_s(p) > 0, and T and the other caps lie in {d_s <= 0}, so K_g is locally conv(gamma_s). At x_u:
 the tangents of gamma_s and gamma_t at x_u are the lines x_u c_s, x_u c_t, which are perpendicular (their directions
-(o_t - o_s)^{1/2} and (o_s - o_t)^{1/2} are perpendicular by Q2). By (ii) (d_t(c_s) < 0 < d_s(c_s) and symmetrically),
-the rays x_u -> x_s and x_u -> x_t lie strictly inside the right angle between the rays x_u -> c_t and x_u -> c_s.
+(o_t - o_s)^{1/2} and (o_s - o_t)^{1/2} are perpendicular by Q2). Perpendicularity alone allows the corner angle through
+T to be 3 pi/2 (referee 4, B1); we show it is pi/2. Let beta be the angle of Delta_s at x_u (between the rays x_u -> x_t
+and x_u -> c_s) and gamma the angle of Delta_t at x_u (between x_u -> x_s and x_u -> c_t). By (ii), c_s lies in the
+wedge {d_s > 0, d_t < 0} at x_u and c_t in {d_t > 0, d_s < 0}, so the angle swept from the ray x_u -> c_t through T to
+the ray x_u -> c_s is gamma + A_u + beta, with beta, gamma in (0, pi). By Q2, beta is phi/2 or pi - phi/2 with
+phi = angle o_t o_s o_0 (the lines are ell_s along (o_0 - o_s)^{1/2} and the tangent along (o_t - o_s)^{1/2}); likewise
+gamma is psi/2 or pi - psi/2 with psi = angle o_s o_t o_0; and A_u = theta_u/2 (A5), with phi + psi + theta_u = pi (the
+angles of the triangle o_s o_t o_0, which contains no other circle centre in its interior... it is a nondegenerate
+triangle since o_0 is off the line o_s o_t, 1.3). The sum is pi/2 (no flip), or 3 pi/2 - phi or 3 pi/2 - psi (one flip),
+or 3 pi/2 + theta_u (two flips). Perpendicularity forces the sum to be pi/2 or 3 pi/2: one flip would need phi or psi in
+{0, pi}, impossible; two flips give a sum > 3 pi/2. So the sum is pi/2, beta = phi/2, gamma = psi/2, and the rays
+x_u -> x_s and x_u -> x_t lie strictly inside the right angle between the rays x_u -> c_t and x_u -> c_s (the corner of
+K_g at x_u has interior angle pi/2). (Referee 4 checked this at 50 digits on 60 triples.)
 Take coordinates at x_u with x_u -> c_s along +e1 and x_u -> c_t along +e2. Near x_u, gamma_s is a graph y = f(x),
 x in [0, eps), f convex with f(0) = f'(0) = 0 (D1: C^1, convex, tangent to e1, bending toward the chord direction,
 which points into the open first quadrant), and gamma_t is a graph x = g(y) with the same properties. Near x_u,
@@ -380,8 +403,7 @@ circumradius of T, so |e_s| = 2 R_T sin A_s and area(T) = 2 R_T^2 prod sin A. Le
   Y_u tile Y; so area(V_0) = (4/7) area(Y).
 * (M1) Delta_s has base e_s and base angles beta (at x_u) and beta' (at x_t). The lines at x_u are ell_s (direction
   (o_0 - o_s)^{1/2}) and the tangent (direction (o_t - o_s)^{1/2}), so by Q2 beta is phi/2 or pi - phi/2 with
-  phi = angle o_t o_s o_0; by (ii) the ray x_u -> c_s lies inside the right angle of T1 together with x_u -> x_t, so
-  beta < pi/2 and beta = phi/2. Likewise beta' = phi'/2, phi' = angle o_u o_s o_0, and phi + phi' = angle o_t o_s o_u.
+  phi = angle o_t o_s o_0; by the corner argument in the proof of T1, beta = phi/2. Likewise beta' = phi'/2, phi' = angle o_u o_s o_0, and phi + phi' = angle o_t o_s o_u.
   The same law-of-cosines computation as in A5, centred at o_s, gives sin(phi/2) = k_s / sqrt((k_s + k_t)(k_s + k_0)),
   sin(phi'/2) = k_s / sqrt((k_s + k_u)(k_s + k_0)), sin((phi + phi')/2) = k_s / sqrt((k_s + k_t)(k_s + k_u)). Then
   area(Delta_s) = |e_s|^2 sin beta sin beta' / (2 sin(beta + beta')) = 2 R_T^2 sin^2 A_s * k_s/(k_s + k_0), and
@@ -484,8 +506,10 @@ data are a transported K(omega) with omega = (C_a, C_m, C_b), the three Ford cir
   C^1-matched at the same points. A2's pair (B, alpha) depends only on the Hessians and the points (uniqueness in A2),
   so our B is the standard one, B = m(G)^-, and by A3 our phi_s are the transported standard quadratics plus one common
   affine function.
-* *Arcs*: the LPS arcs with apexes given by the tangent rule; in closed form these are the hexagon apexes c_a, c_m,
-  c_b of L10 Theorem 5 (**Lean** `Hexagon.lean`, `Hexagon2.lean`; right angles at the contacts exact).
+* *Arcs*: our fill arcs are **defined** as gamma_s := D(x_t, c_s, x_u), the de Rham curves whose apexes c_s are given by
+  the tangent rule (3.1). In closed form these apexes are the hexagon apexes c_a, c_m, c_b of L10 Theorem 5 (**Lean**
+  `Hexagon.lean`, `Hexagon2.lean`; right angles at the contacts exact), so our patches are bounded by exactly these
+  arcs. With this definition no identification with LPS's circle-defined curves (Def. 5.1, Thm 5.5, sec. 6) is used.
 So Theorem F applies, with R the region bounded by the three arcs (L10's "newly filled set R = Z minus the outer
 degenerate triangles"). The numerical run `fill_c11_check.py` (sec. 8) builds the recursion directly from L10's actual
 pieces (not from K(omega)) and checks every hypothesis at every gap to depth 6.
@@ -501,6 +525,11 @@ pieces (not from K(omega)) and checks every hypothesis at every gap to depth 6.
 | `fill_c11_check.py 6` / `.log` | float, recursion from L10's actual pieces (P side and Y side for 4 Farey triples, top wall for 2), depth 6 (1093 gaps each): normal form at every gap, common Q, touching point = splitting point, first-order matching at new contacts, right angles and tangent rule, Lemma H on sampled arcs, apex signs; Lipschitz ratio of D U_6 on random and close pairs vs L | PASS; max errors 3e-13 (normal form), 1e-10 ([Y]), 3e-10 (angles), H3 violation 1e-16; Lipschitz ratio <= L in all 10 cases (attained to 1e-6 on close pairs) |
 | `lpsgap.py` | helper (standard configuration, Lemma 7.5 solver) | - |
 
+Caveats (referee 4, C5): the "right angle" checks in `anchor_exact.py` and `omega_scan.py` test perpendicularity only,
+not the orientation of the corner (pi/2 versus 3 pi/2; that is now proved in T1, and referee 4's `indep_identities.py`
+checks it). `fill_c11_check.py` computes the level-0 apexes from the tangent rule, not from L10's hexagon formulas
+(they agree, L10 8.1, to 7e-9).
+
 `fill_c11_check.py` reports kappa from polygonal approximations of the arcs (min 0.1434 over 10930 gaps); the exact values
 are given by M4.
 
@@ -509,9 +538,9 @@ are given by M4.
 ## 9. Dependencies and residual risk
 
 Inputs of Theorem F, with status:
-1. **De Rham curve facts (D1)-(D4)**: L12 Thm 1 (exact identification with LPS's recursion), Thm 4(a) (C^1, strictly
-   convex), Lemma 3 (length); classical (de Rham 1947/1959, `docs/literature_apollonian.md`). Written in L12 (a side line,
-   not refereed); short proofs. Low risk.
+1. **De Rham curve facts (D1)-(D4)**: classical (de Rham 1947 secs. 1-4, 1959; `docs/literature_apollonian.md`) and
+   LPS Thm 5.5 (C^1, strictly convex; LPS's proof uses only Def. 5.1 and density, Obs. 5.3); also re-proved in L12
+   Thm 1, 4(a) (side line, unrefereed). Low risk.
 2. **Median lemma (Med)**, LPS Lemma 4.3: published, with a complete computational proof (Moebius normalisation plus a
    trigonometric identity). Used only in K3. Its conclusion [Y] is checked exactly at the anchor and numerically on 1681
    triples and 10930 of our gaps. Low risk.
@@ -522,8 +551,8 @@ Inputs of Theorem F, with status:
    (written, exact algebra, ledger P2a).
 6. **C1(a)** for the final inclusion m(C) in dGamma (task 3 of L13, `docs/citations_hardening.md`).
 
-No input of Theorem F rests on LPS's Thm 7.1, Thm 7.2, sec. 7.2, Prop. 4.4, Obs. 6.4, 6.5, Def. 5.1 (circle-defined
-Apollonian curves), Thm 5.3 or Thm 5.5 as stated; the tangent rule enters only as the *definition* of the apexes (3.1),
+No input of Theorem F rests on LPS's Thm 7.1, Thm 7.2, sec. 7.2, Prop. 4.5, Obs. 6.5, 6.6, Def. 5.1 (circle-defined
+Apollonian curves) or Thm 5.4 as stated (Thm 5.5 is cited only as one source for the classical D1); the tangent rule enters only as the *definition* of the apexes (3.1),
 and consistency of that definition through the recursion is Proposition K.
 
 Residual risk: **low**. The places a referee should push: (i) Lemma K2's closedness step (the passage of the

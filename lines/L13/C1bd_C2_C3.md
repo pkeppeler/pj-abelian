@@ -6,20 +6,21 @@
 P5 (patch-boundary arcs rectifiable, finitely many hits per line), L10 9.2 ("a fill meets the line l through a contact
 only at that contact"), Lemma T input (A).
 
-**LPS's proof.** Thm 5.5 follows from Def. 5.1 (circle-defined curves) and Obs. 5.3 (density). Existence (Thm 5.3) uses
-the contraction beta <= 2/3, derived from Prop. 4.4(2),(3), which LPS state without proof. Sec. 6 then derives the
+**LPS's proof.** Thm 5.5 follows from Def. 5.1 (circle-defined curves) and Obs. 5.3 (density). Existence (Thm 5.4) uses
+the contraction beta <= 2/3, derived from Prop. 4.5(2),(3), which LPS state without proof. Sec. 6 then derives the
 centroid recursion from the median lemma (Lemma 4.3, complete proof).
 
 **Independent proofs in the repo.**
 * L12 Thm 1: LPS's recursion (p1, c, p2) -> (p1, c1, s), (s, c2, p2) *is* de Rham's 1:1:1 trisection of the polygon
-  (2p1 - c, c, 2p2 - c), so the curve exists, with contraction 2/3 per level, without Prop. 4.4 (L12 "Limit").
+  (2p1 - c, c, 2p2 - c), so the curve exists, with contraction 2/3 per level, without Prop. 4.5 (L12 "Limit").
 * L12 Thm 4(a): C^1 and strictly convex (no segment); Lemma 3: rectifiable, explicit lengths. Classical: de Rham 1947
   secs. 1-4 (centroid rule, C^1, curvature), 1959 Thm I (`docs/literature_apollonian.md`).
 * L13 `C11_extension.md` 1.4 (D1)-(D4): exactly the properties used, with short proofs or pointers to L12.
 
 **What changes.** In Theorem F the arcs are *defined* as de Rham curves of control triangles whose apexes are given by
 the tangent rule, and Proposition K proves that the recursion stays consistent with that definition. So for acute gaps
-**C1(b) no longer rests on LPS** (not on Def. 5.1, Thm 5.3, Thm 5.5, Prop. 4.4). It rests on L12 (written, not refereed;
+**C1(b) no longer rests on LPS** (not on Def. 5.1, Thm 5.4, Prop. 4.5; Thm 5.5 only as one source for C^1/strict convexity). It rests on de Rham
+1947/1959 (classical), LPS Thm 5.5, and L12 (written, not refereed;
 short) and de Rham (classical). The tangent rule at level 0 for our gaps is L10 Theorem 5 (Lean hexagons), which is
 derived from the tangent rule; it matches the constructed patches to 7e-9 (L10 8.1).
 
