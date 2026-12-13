@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:16Z (L20 milestone 1 c8944c8, merged): general tiles working; the chain induction passes on them
+
+- gtiles.py is an independent, exact implementation of the general tiles and patterns: the Annals sec. 6 Descartes forest, Def. 8.1 tiles, and the Lemma 10.3 Laplacian recursion.
+- [cert] crosscheck.py 300 covers all 498 circles with 1 < c <= 300 in one period: 190 Ford, 308 non-Ford including Diamond. Each passes:
+  - |T| = c, T is a disc, and T has 90-degree symmetry;
+  - Lambda = L_C with det c;
+  - the Lemma 10.3 pattern is well defined, with period sum 1;
+  - it equals, up to translation, the Laplacian of the independently stabilised odometer (L13's certodo).
+  - It covers all 154 L13 gasket circles with c <= 300.
+  - **Orchestrator:** rerun from a clean archive gives an identical log (124 s).
+- [num/cert] chain.py 600: referee 5's chain induction, run literally on the general tiles. It covers all 1228 circles with c <= 600 and 116,972 clusters (up to 22 copies).
+  - Step A passes.
+  - Step B: every multi-piece group is a single circle with arithmetic offsets.
+  - Plain finite rigidity passes.
+  - Caveat: for 300 < c <= 600, Lap comes from Lemma 10.3 and is not cross-checked against an integer odometer.
+- The Ford-style hand proof of Step A ("arms burn from anchored ends, then corners") does not transfer verbatim: junction dependencies go up to depth 3.
+- Next: a general Step A lemma via a planar forest argument. Its hypotheses G1-G5 pass up to c = 200; the test is running to 600.
+
 ## 2026-12-13 15:13Z (referee 6 fe7d132, merged): L19's Kaiser theorem refereed, no class A
 
 **Verdict:** no A, two minor B, C1-C8.
