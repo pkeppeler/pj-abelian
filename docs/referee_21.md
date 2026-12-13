@@ -616,3 +616,74 @@ instance of one of the six faces, so it is T4 odd (r = 0) or T5 even (r >= 1). C
   - H_Z still holds on all 308.
 
   So the corroboration stands, but the per-label counts in the log are inflated. Add the test.
+
+---
+
+# Item 5: L23 REPORT 11.22-11.24 (M59 b71a3e1, M61 c48201c, M62 0cb6f93; read at 247918a)
+
+11.21's tile part (R21) and L27's SINST (R22) are cited, not refereed here.
+
+## 15. Verdicts
+
+**Reruns** (clean archive 247918a, `python3 -I` via run_iso), all IDENTICAL to the committed logs:
+- `annals_ef4_slope.py 600`;
+- `annals_ef4_slope2.py 1500`, and its two mutants `--mut` and `--mutA` at 600, both FAIL as designed;
+- `annals_ef4_sym.py`;
+- `annals_ef4_c4z.py 600`;
+- `annals_ef4_sid.py 1500`.
+
+**11.22 (the level-q figure carries no slopes): PASS.**
+- R tiles are T_i^± + w with w ∈ L = iΛ_q. At level 1 only T_i^± + Λ_q carries circle C_i's hierarchy, so a
+  right-lattice translate is not a hierarchy piece and has no hierarchy slope. The 10,080/10,080 "none a
+  Λ_q-translate" is the cert; the reason is structural.
+- The (S-inst)/(S-trace) statements are precise, including the (-i)^s correction (a(C,P) = -i a(P,C)).
+
+**11.23 ((S-inst), LAT, SLOPE with figure slopes, [cert to 1500]): PASS as [cert].**
+- The two mutants give teeth exactly where 11.23 says:
+  - a_0k = +i a_k0 breaks (S-inst) and T5 SLOPE, but not T4 SLOPE (correctly disclosed);
+  - A_C + off-diagonal 1 breaks SLOPE everywhere, T4 included.
+
+**11.24 ((S-id)): PASS, with two wording FIXes.**
+- TWIN: matches annals_odo's rules (v/a pairs under Lemma 5.1 (b), (c), the successor rule and Def. 9.3). PASS.
+- LINE: sympy on the four FE classes, plus the c <= 4 base. Rerun PASS.
+- PAIR: Annals' definition plus Lemma 5.1(c), [cert] 1,648 v and a. PASS as labelled.
+- EDIR: the check sits in `annals_ef4_sym.py` (6) and `annals_ef4_c4z.py`, not in `annals_ef4_sid.py` as its
+  docstring suggests.
+  - Δcent = r e by the partner definition.
+  - r is the piece's side, i.e. q_C as a form.
+  - e is a discrete datum, constant per cell. The sign-constancy method of 11.14 evaluates it at one integer point
+    per cell, which is valid.
+  - So Δcent = ±q_C·(axis) is an identity of forms on each cell, not a sampled value. PASS.
+- **INDEP, checked hardest.**
+  - The algebra is right. v21 and v32 are R-linear in (q1, q2), so c1 v21 + c2 v32 ≡ 0 iff (c1, c2) is in the
+    kernel of the 2x2 coefficient matrix. det = ±i in all 12 cases (rerun), so they are C-independent.
+  - **The risk is the domain, not the algebra.** Several ratio cells are rays (r = 3/2, 2, 3, 4, 5 in 11.21 (a); 10
+    breakpoint rays at c4 = 0). On a ray two different combinations can agree: `r21_indep_ray.py` shows
+    v21 = -(i r + 1) v32 on every ray r = 3/2..5, while the formal combinations differ.
+  - So "an identity valid on the cone holds coefficientwise" applies only if each identity used also holds on an
+    open cell. It does here:
+    - Δcent's and v(L, C)'s formal combinations are fixed by the labels (piece, partner, PAIR slot);
+    - the per-combination outcome is the same on every cell, ray cells included (`annals_ef4_sym.log`: "union over
+      cells" is a single entry for every combination; `annals_ef4_c4z_600.log`: "cells agree: True" in all 12
+      cases);
+    - so every identity used holds on a 2-dimensional open cell, and INDEP applies.
+  - **FIX 1:** state this step in 11.24. At present INDEP's premise ("valid on the cone") is asserted, not derived,
+    and on a ray cell alone it would be false.
+  - **FIX 2 (NIT):** Def. 9.3 offsets carry halves, so the combinations are over Q(i), not Z[i]. INDEP is over C,
+    so nothing breaks.
+- Conclusion step. Twin of PAIR's -i v_CL is +i a_CL, matching PAIR's twin cert, and the sign ± is carried by
+  conj(±1) = ±1. This avoids 11.23's worry that A_C is not i-equivariant: the combination is literally the pair
+  vector. PASS, given Lemma 5.2 [cited, cert L101] and (S-inst) (SINST, R22).
+- c4 = 0 centre.
+  - The T1± child's partner is "none modelled". That is by design: (EF-4) at the centre needs at least one partner
+    per split, and the T2± side supplies it.
+  - SLOPE there with no hypothesis is right: all pieces are T0's own Def. 9.3 pieces, so they are twins by
+    construction. VAL 216/216.
+- ROOT4 is now 11.21 (d) (M63), taking up my item-1 FIX: finite, LAT/SLOPE 24/24 given (S-inst).
+
+**Status claim checked.**
+- LAT [proved] at Ford Q, Diamond Q, ROOT4 and the c4 = 0 centre. Diamond and ROOT4 are finite with unit C,
+  Λ = Z²; Ford uses EDIR + LINE + PAIR.
+- SLOPE [proved] at the c4 = 0 centre with no hypothesis, and [proved given (S-inst)] at the other three.
+
+Both agree with my reading, with FIX 1 added.
