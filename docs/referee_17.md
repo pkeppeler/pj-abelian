@@ -462,3 +462,74 @@ Still open from my FIXes (L23 has not applied them yet; the orchestrator is forw
 | T2 RING scope wording | Applied (φ an isomorphism G_m → G, not an automorphism). |
 | G3 and downstream flags | Applied. 9.6, 9.10, 10.3 and L21's (T7) are flagged, and the unaudited `annals_96*.py` are named honestly. |
 | 11.13 (Ford/Diamond base as a symbolic table) | An assessment, not a proof; nothing to referee. The plan (Presburger cells in (q1, q2); AFF in k for Diamonds) is reasonable. |
+
+## 9. The Ford/Diamond base: citation or gap? (orchestrator item 2; L23 REPORT 11.13)
+
+Source: `gamma.tex` sec. 4 (l.444-821; sec. 4.1 Ford l.451ff, sec. 4.2 Diamond l.721ff), sec. 7 (l.1366-1371, l.1520).
+
+### 9.1 What Annals sec. 4 proves
+
+Only statements about **odometers**:
+- Ford: Lemma 4.1 (l.fordodo: existence and uniqueness of g_pq from the boundary formula, the three lattice
+  translation rules and the E_i recursion); Lemma 4.2 (l.fordlap: Δ-periodicity, Δ = 1 on ∂[0,q]², the
+  1/0/-2 values at E_i boundary crossings); Prop. 4.3 (p.ford: Δ <= 1, quasi-periodicity, maximality); Lemma 4.4
+  (l.suffmax).
+- Diamond: Lemma 4.5 (l.diamondodo), Lemma 4.6 (l.diamondlap), Prop. 4.7 (p.diamond); the same three kinds of
+  statement, with the closed formula on T_k.
+- Sec. 5.4 (Props. 5.4/5.5, l.995 and l.1022) identifies the lattice vectors with those in Lemmas 4.1/4.5.
+
+A grep of sec. 4 for tile/tiling/touch/disc finds only descriptive uses: "fundamental domain", "the subtiles E_i
+of a Ford tile [0,q]²" (a figure caption), "the fundamental tiles are square shaped". Sec. 4 **states no tile
+lemma**:
+- no tiling of Z² by T + Λ, and no 6 neighbours;
+- no touching pairs or triples;
+- no "T0 \ T_i^± is a tile touching T_i^±";
+- no T6-type footprint inclusions.
+
+### 9.2 What Annals claims sec. 4 covers
+
+- l.1520, opening Lemma 7.3's proof: "Since we have already addressed the case of Ford circles and diamond circles,
+  we may assume ...". So Lemma 7.3 (T1-T6) at Ford and Diamond quadruples is attributed to sec. 4.
+- l.1366-1371 asserts that sec. 4's construction "recursively assigns tiles to each Ford circle with decompositions
+  T0 = T1^± ∪ T2^±". For Def. 7.1 it says "it is only necessary to check, via p.fordlattice", the containment of the
+  degenerate line footprints. That identification is asserted with a one-line indication and no proof.
+- Diamond circles get no corresponding sentence at all.
+
+### 9.3 What our chain uses at Ford/Diamond tiles, against what sec. 4 proves
+
+| Statement used at a Ford/Diamond quadruple or circle | Where our chain uses it | In sec. 4? |
+|---|---|---|
+| Def. 7.1 prototile = sec. 4 tile with the E_i (Ford) / parent pieces (Diamond) as subtiles (LAYOUT) | everything below; the IH quadruples Q1, Q2 and the (R) centres | **No.** Asserted (l.1366-1371, Ford only). Proved by L23 REPORT 9.6 (Ford, symbolic in (p1,q1,p2,q2)) and 9.7 (Diamond, symbolic in k). Used as proved by referee_13; not re-refereed by me. |
+| T1: the tile is a disc of area c; T0 \ T_i^± is a tile touching T_i^± | Claim 7.9 reduction step 1 (T1 for Q1 when Q1 is F/D); P.periodic (\|T̃1^+\| = c1 - c4); L+ argument | **No** |
+| T2: 90° symmetry | σ in 7.9; the i^s rotations in P1, P2 and (R) | **No** (immediate for the square [0,q)² and for the L1-ball T_k, but not stated) |
+| T4, T5: touching triples | P1/P2 (Claim 7.5/7.6 instances with Q1 or Q2 F/D); (R) with an F/D centre (196/732 per orientation, sec. 7.2) | **No** |
+| T3 / Thm 7.4: T + Λ a tiling, 6 neighbours, touching = simple path | 9.6 completeness at F/D tiles; L23 10.13/10.14 (LATTICE) | **No.** Sec. 4 has the lattice (Lemmas 4.1/4.5 translation rules; Props. 5.4/5.5), but not the tiling. |
+| T6 at Ford circles with q2 >= 2 (T6's hypothesis c1 >= c2 > 1 holds there) | 9.6 pair-list completeness at Ford (L23 10.13) | **No.** Lemma 7.3's own proof also sets Ford aside (l.1520). L23 proves the 9.6 consequence directly from LAYOUT + LATTICE (10.13, 10.14). |
+
+### 9.4 Verdict
+
+- **"Modulo the Ford/Diamond base" is not a citation of a published proof.** The paper defers Lemma 7.3 at Ford and
+  Diamond quadruples to sec. 4, and sec. 4 proves only the odometer statements. The tile statements T1-T6 (and the
+  Λ-tiling) at Ford/Diamond circles are never stated or proved in Annals. Nor is the identification of sec. 4's
+  tiles with Def. 7.1 prototiles: one sentence for Ford, nothing for Diamond. In the agreed register: **a step we
+  could not follow as written**. The paper treats these cases as done, but the text it points to does not contain
+  them.
+- **Mathematically it is elementary, not doubtful.** Given LAYOUT and LATTICE, every statement is about finitely many
+  translated axis-parallel squares and rectangles (Ford) or L1-balls (Diamond), with corners affine in (q1, q2) or
+  in k. All are [cert] to 1500 (`annals_tiles73.py`).
+- **So L23's base tables (11.13) are a necessity for a complete proof, not a hardening.** Until they exist, T1-T6
+  (and with them Claim 7.9 and (R)) are [proved] modulo a base that is [cert to 1500] plus an elementary-but-unwritten
+  argument, not modulo a published lemma. USES row 15 and the README should say "Ford/Diamond base: not in Annals;
+  [cert to 1500]; symbolic tables planned (L23 11.13)", not "[cited]".
+- **On 11.13's "residual cited input LAYOUT".** For Ford this looks already discharged by REPORT 9.6. That section
+  proves E_1 = T_1^+, E_2 = T_1^-, E_3 = T_2^+, E_4 = T_2^- (positions and slopes) symbolically, and the E_i's squares
+  cover [0,q)² (a one-line check). By induction on q this gives Def. 7.1's prototile = [0,q)² with the LAYOUT blocks.
+  The Diamond piece structure is proved in 9.7. L23 should either cite 9.6/9.7 there or say what LAYOUT needs beyond
+  them, e.g. the sec. 9 frame or symmetry classes (10.14's four classes).
+- **Recommended order** (agreeing with 11.13):
+  1. Ford T1-T5 + T3/Thm 7.4 + T6 as a cell table in (q1, q2). This also covers the 196 F/D (R)-centres and the F/D
+     IH quadruples.
+  2. Diamond by the 10.12 AFF harness in k.
+  3. The c0 = 4 roots by enumeration.
+- **Not re-refereed here:** REPORT 9.6/9.7 themselves (Ford/Diamond identification). They should get a referee pass
+  if the base tables lean on them.
