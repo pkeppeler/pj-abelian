@@ -4,7 +4,7 @@ A *cluster* is a list of placed copies (circle C', doubled centroid d) of tiles 
 (iterated) subtiles of T_C, so Lap g_C at an interior vertex of a copy is that copy's own pattern (Lemma 10.3 recursion,
 gtiles.lap_pattern); this is asserted on every vertex used.
   Z(cluster)      = union of the copies' interior vertices;
-  sub-pieces      = the non-degenerate subtiles T_i^+- of every copy (Definition 8.1), deduplicated;
+  sub-pieces      = the non-degenerate subtiles T_i^+- of every copy (Definition 7.1), deduplicated;
   Step A          : with every vertex outside Z burnt and every sub-piece interior vertex frozen, Dhar burning
                     (x burns iff #unburnt neighbours <= Lap g(x) + 2) burns exactly Z minus the sub-piece interiors;
   Step B (groups) : sub-pieces with non-empty interior, grouped by "interiors overlap or are 4-adjacent", form the
@@ -54,7 +54,7 @@ def dhar(region, lap, frozen=frozenset()):
 def step_label(nodes, C, step):
     """name the doubled step between consecutive copies of circle C as +-2(u - i u) for a parent vector u of C
     (v32 = v(P3,P2), v13 = v(P1,P3), v21 = v(P2,P1); P1 the youngest parent). Consecutive T_i^+ / T_i^- of one tile
-    differ by (u - i u) (Definition 8.1), i.e. by 2(u - i u) in doubled coordinates."""
+    differ by (u - i u) (Definition 7.1), i.e. by 2(u - i u) in doubled coordinates."""
     if C[0] <= 1: return "unit"
     nd = nodes[C]
     for name, u in (("v32", nd.v32), ("v13", nd.v13), ("v21", nd.v21)):
