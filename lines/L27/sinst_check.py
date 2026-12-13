@@ -185,7 +185,9 @@ def main():
     g_sub = n_sub_tq > 0 and n_sub_other == 0
     print("GATE every chain terminal:", g_term, st["chains terminal"], "/", st["chains started"])
     print("GATE every sub nesting into a T_Q copy (and some occur):", g_sub, n_sub_tq, "other", n_sub_other)
-    print("RESULT", "PASS" if not bad and "UNMATCHED" not in st and neg_bites and g_term and g_sub else "FAIL")
+    ok_all = not bad and "UNMATCHED" not in st and neg_bites and g_term and g_sub
+    print("RESULT", "PASS" if ok_all else "FAIL")
+    if not ok_all: sys.exit(1)
 
 if __name__ == "__main__":
     main()

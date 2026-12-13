@@ -18,7 +18,11 @@
    ('nest sub: target is', 'a T_Q copy') 2864
    ('terminal', 'Diamond') 960
    ('terminal', 'Ford') 2400
+   chains started 3360
+   chains terminal 3360
    nest = 2224
 NEG control bites at odd s: True
 MUTANT (R-tile figure slope with a_0k = +i a_k0): S-trace failures: 1696
+GATE every chain terminal: True 3360 / 3360
+GATE every sub nesting into a T_Q copy (and some occur): True 2864 other 0
 RESULT FAIL

@@ -137,7 +137,7 @@ identity at level q_n, so H_n holds by the same step. Beyond that, 11.21's partn
 - canonical (R2) (Prop. A + input (a) + Lemma B + 6.1-EDGE + (F2), R15 PASS; (F2) independently checked by R15 sec. 10).
   Restored after R22's nit: the drop was not deliberate. Prop. A uses (F2): x lies in exactly three cells;
 - P4 (ρ distinct mod L_Q) and Lemma 7.3 T4/T5 at Q (induction hypothesis), for the match => successor step;
-- the nesting identity tables: dt2b_sym for Annals Q (R21 PASS WITH FIX); R21 1.6 and R22's r23_formal_step for mirror
+- the nesting identity tables: dt2b_sym for Annals Q (R21 PASS WITH FIX); R21 1.6 (with P4 at mirror Q, L23 11.11 / 11.20: the search omits the Q/S faces, which is safe because ρ's are distinct mod L_Q) and R22's r23_formal_step for mirror
   Q;
 - Lemma T, read off Lemma 5.1, the forest rule and Def. 9.3 as annals_odo implements them (L23 secs. 5, 9).
 
@@ -218,3 +218,14 @@ proves (S-inst) for actual slopes directly. The (EF-4) slope clause still needs 
   RESULT FAIL. The check has teeth exactly where Lemma 9.6 enters.
 - Counts: 300: 1,344 / 1,344; 600: 5,056 / 5,056; 1500: 24,816 / 24,816 (R levels 12,512). Mutant at 600: fails at
   all 1,696 R levels, RESULT FAIL.
+
+**(S-trace) count, after R22 (referee_23 sec. 9: PASS WITH FIX).**
+- The substantive test count is the {R, T} levels: 12,512 at 1500, and 1,696 at 600.
+- At level 0 the members are T and Q/S pieces of T0 itself. There, "actual = figure + const" is the definition of the
+  figure slopes (Def. 9.3), so it is tautological.
+- At the {R, T} levels the figure assigns an R tile the slope of a T piece ± a_0k, and the trace reaches it as an actual
+  piece through a different chain of Def. 9.3 children. That is where Lemma 9.6 / Lemma F is tested, and where the
+  mutant bites.
+- The mutant logs `sinst_check_mutR_300.log` and `sinst_check_mutR_600.log` are regenerated with the current gates.
+  Both give RESULT FAIL with exit 1, at 192 / 192 and 1,696 / 1,696 R levels.
+- `sinst_check.py` exits 1 on any failed gate.

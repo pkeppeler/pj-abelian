@@ -266,3 +266,21 @@ R24's four mutants, M1 (sign relabel), M2 (parity flip), M3 (annals_succ T4 s + 
 with R24's own sed expressions at 600: all four exit 1 with RESULT FAIL, and the unmutated run gives PASS (log
 `pchain_check_r25mutants_600.log`). 1500 rerun: RESULT PASS, exit 0.
 - Not gated: the pole descent below a Diamond A_n. That is L24 10.4's content and is not traced here.
+
+**Sec. 7, continued (R24's closing check, referee_25 sec. 6).**
+- **P4 at mirror Q.** R21 1.6's mirror search leaves out the faces with Q/S members. That is safe only through P4 (ρ's
+  distinct mod L_Q, so a match names the successor). The mirror row of the step-2 coverage table and sec. 5 therefore
+  also cite P4 at mirror Q (L23 11.11 / 11.20).
+- **F1 gate.** The gate added in 40e0d2c (Diamond-centred terminals with A_n = the c = 4 Ford: witnessed, every one
+  splits, every split same-sign) is what R24 asks for in 6.1: "their split and signs". It holds at 1500: T4 odd s 128,
+  T5 even s 1,584, all same-sign.
+- **New gates**, all in `pchain_check.py`, which exits 1 on any failed gate since 4329785:
+  - N1-N4, each "all true and witnessed". At 1500: N1-N3 24,816 / 24,816 steps; N4 8,544 / 8,544 strict steps.
+  - **Descent below a Diamond A_n.** At every Diamond-centred terminal whose A_n is a Diamond, the rest of A's tower
+    below A_n is Diamonds and then a c = 4 Ford block whose two squares lie in two pieces with the same sign label.
+    1,760 / 1,760 at 1500. This checks L24 Lemma 10.4's conclusion on the chains' data; it does not prove 10.4.
+- **dt2b_coverage gates.** No other class of non-terminal Q occurs, and every one of the 4 classes and 6 faces is
+  witnessed. It exits 1 on failure. The full 4 x 6 grid is witnessed at 1500, not at 600, so it is printed as INFO.
+  1500: RESULT PASS.
+- At K = 300 `pchain_check` FAILs by design: no non-terminal T5 row exists there (R24 noted this), so the "step 2
+  exercised" gate cannot be met. Certificates are quoted at 600 and 1500.
