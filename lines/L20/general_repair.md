@@ -39,15 +39,15 @@ Labels:
      `lines/L13/odometer_cert_general.py`.
 
    This covers all 154 L13 gasket circles with c <= 300.
-2. **Referee 5's chain induction, run literally on general tiles, passes** [cert]: `chain.py 600`, all 1228 circles
-   with c <= 600, 116,972 clusters, chains up to 22 copies.
+2. **Referee 5's chain induction, run literally on general tiles, passes** [cert]: `chain.py 1500`, all 4024 circles
+   with c <= 1500, 945,852 clusters, chains up to 36 copies.
 3. **The Ford proof of Step A does not transfer** [cert, counterexample]. Referee 5's argument (arms burn from anchored
    endpoints, then corners, in one round) fails already for the single Diamond tile c = 12 (sec. 3.1).
 4. **A general Step A lemma (Lemma A) is proved** [proved]. It replaces "arms and corners" by a planar forest argument
    and needs five hypotheses G1-G5 on each cluster. Step B (the induction over clusters) then follows with no further
    input (Theorem R, sec. 2).
 5. **G1-G5 hold on every cluster of every circle with c <= 1500** [cert]: `stepA.py 1500`, 4024 circles (898 Ford,
-   3126 non-Ford). The Step B classification of clusters into chains holds there too (sec. 4).
+   3126 non-Ford), 678,144 clusters. The Step B classification of clusters into chains holds there too (sec. 4).
    - G1 [proved].
    - G4 is reduced to a local overlap statement.
    - **G2, G3, G5 are not proved in general.** They are statements about the layout of chains of tiles. They are the
@@ -306,8 +306,8 @@ adding the chain's translates.
 | `gtiles.py` | Descartes forest, tiles, Lemma 10.3 pattern, structural checks | 1500: about 1 min |
 | `certodo.py` | the L13 least-action odometer (copied functions; importing the original truncates its log) | - |
 | `crosscheck.py K` → `crosscheck.log` | sec. 1 cross-check | 300: 81 s |
-| `chain.py K --log` → `chain.log` | referee 5's chain induction, literal | 600: 9 s |
-| `stepA.py K --log` → `stepA.log` | G1-G5 for every cluster, Step B classification, direct burning control | see log |
+| `chain.py K --log` → `chain.log` | referee 5's chain induction, literal | 1500: 1 min 51 s |
+| `stepA.py K --log` → `stepA.log` | G1-G5 for every cluster, Step B classification, direct burning control | 1500: 4 min 14 s |
 | `failed_candidates.py K` → `failed_candidates.log` | F1-F3 and their smallest counterexamples | 100: seconds |
 
 All scripts use exact integer and rational arithmetic and exit nonzero on failure. Paper text is not reproduced
