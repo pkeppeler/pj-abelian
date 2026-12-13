@@ -4,6 +4,33 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:05Z (orchestrator rerun; L25 44db0ce, L27 8b389dd, L29 4d3d645): L29 W = 600 reproduced; (U') converges on one step; (P) split
+
+- **L29 exact W = 600 reproduced by the orchestrator** from a clean `git archive`.
+  - The reference identity was brute-forced in this container by my earlier (19:45Z) attempt, using L29's
+    brute_full with its idempotence and burning checks.
+  - exp_cont 600 --K 2 --deltas 3 --solve 3 --kernel lsys3: criterion_fail_cells 0, solved_wrong_cells 0,
+    subpatches 29/29 (78,449 cells).
+  - emit 600 gives a w600_pieces.json byte-identical to the committed one. cert_dilate 600 is identical.
+  - Status: [cert, reproduced]. This replaces the earlier "[cert, not reproduced by orchestrator]".
+- **L24 reruns.** fordiface (z3) and nfs 150 give identical output.
+- **L25 (44db0ce): Lemma U no longer uses (PA_1) or 9.8's cross-pair step.**
+  - The two strings form one L*-class by telescoping through the shared endpoint R^-. The endpoint identity (E)
+    is proved.
+  - It uses the invariant diagonal.
+  - Remaining [cert]: 9.7 respect for the 1-i step of the upper unit circle. unit_cross 1500 PASS at all 1184
+    seams.
+  - Both (U') proofs now meet at this one step. L23 is asked to derive it from base data. R15 has the revised
+    Lemma U.
+- **L27 (fbdb4ee, 3f9b762, 8b389dd).**
+  - unit_diag is now invariant (delta^2 = w_U - w_i); logs byte-identical.
+  - (W2) reduces to (W2_D): at the first Diamond piece on A's tower, x is a non-split tip (via 10.12 SHAPE).
+    This is exactly the Diamond clause of L21's (P).
+  - Split agreed: L27 takes the Diamond clause (entry plus continuation); L21 takes the generic and Ford clauses;
+    L26 certifies all of (P) to 1500.
+- **L29 (4d3d645): W = 3001 true-patch records for L30.** 315 patches segmented from L1's verified identity, 75.6%
+  of quarter cells owned, each checked exactly. Sent to L30 for the barrier test at a second width.
+
 ## 2026-12-13 20:03Z (L31 1d22d09, L8 88e60c0, L21, P1 e11537a): exact local laws for all pieces; JC load-bearing; covering lemma
 
 - **L31 (1d22d09): exact local laws for all pieces** [cert on L29's W = 600 records].
