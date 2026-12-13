@@ -1,0 +1,7 @@
+l = (0, -1/2) makes psi L_k-periodic (k <= 8, numeric): True
+l = (0, -1/2): psi(x+v) = psi(x) for the three Lemma 4.5 rules, identically in (x, k) (sympy): True
+  case sign x1 +1, parity 0: M1 counterexample? unsat   M2 other equality point? unsat   equality realised? sat
+  case sign x1 +1, parity 1: M1 counterexample? unsat   M2 other equality point? unsat   equality realised? sat
+  case sign x1 -1, parity 0: M1 counterexample? unsat   M2 other equality point? unsat   equality realised? sat
+  case sign x1 -1, parity 1: M1 counterexample? unsat   M2 other equality point? unsat   equality realised? sat
+RESULT PASS
