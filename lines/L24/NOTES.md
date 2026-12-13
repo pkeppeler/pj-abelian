@@ -177,3 +177,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
   flip 4/4 fail. Library commits read: L23 1e54d57, L25 13db1b7, L26 b748164, L21 faf8a42.
 - LAP 9 rewritten as an assembly per orchestrator: c > 4 cited (R14 secs. 10/12, L23 10.13), c = 4 finite cert (lecheck tallies 44,576 c(F) = 4 configs), lesym/lecheck as independent check.
 - (SS) LAP 9.1: sssym.py (sympy relation table both q-orders + 704 z3 queries unsat; mutants: 8 real failures at same-sign ends, 20/20 table entries load-bearing); sscheck_1500 census (c = 4 finite cert).
+- (DS) LAP 9.2: dsz3.py (D1-D3 unsat all k; seam ends only at the tips; mutants + numeric k <= 40 cross-check).

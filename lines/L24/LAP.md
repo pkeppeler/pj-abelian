@@ -1060,6 +1060,38 @@ L26's count of actual corner configurations (58,464 to c = 150, all same-sign) i
 **Consequence.** CJ-Lap is proved, given FD-SG, Lemma 0, (LE) and (SS). These are all proved, except the cited Annals
 inputs and the c = 4 finite certificates.
 
+### 9.2 (DS): a Diamond tile's seam meets its boundary only at triple points of its world [proved, all k >= 2]
+
+**Statement (L21 JC.md 2.20).** Let C_k be a Diamond circle, k >= 2, with tile T_k, and let x be a boundary vertex of
+T_k where:
+- T_k owns exactly two squares;
+- they lie in two different pieces with no common owner (a seam end of T_k's decomposition on ∂T_k; the twin overlap
+  is excluded, as in L21's `gs_check.py`).
+
+Then x is a triple point of T_k's world T_k + L_k: the two outside squares lie in two different translates. With
+L21's (W2) [cert], this excludes Diamond splits on A's tower.
+
+*Proof* (`dsz3.py`, log `dsz3.log`; z3, linear integer arithmetic, symbolic k).
+- *Setup.* Sec. 4 frame, with the pieces of LAP 8.5 / `diamondz3.py`: D_lo, D_hi and the four unit squares. They
+  cover T_k and overlap only in the twin tile (diamondz3 P1).
+- *Lattice.* L_k = <(0, -2k), (k+1, k)> (Annals sec. 4). Its six neighbour vectors are ±(0, -2k), ±(k+1, k) and
+  ±(-k-1, k).
+- *What z3 refutes, for all k >= 2, in each of the four orientations of the two inside squares:*
+  - D1: an outside square at such an x lies in none of the six neighbour translates;
+  - D2: the two outside squares lie in a common neighbour translate;
+  - D3: an outside square lies in two of the neighbour translates.
+- So exactly three world tiles meet at x. ∎
+- *Where the seam ends are.* Only two orientations are realisable: the tips (±k, k), each between two unit pieces.
+  This agrees with FD-SG's Diamond case (LAP 8.5).
+- *Non-vacuity.*
+  - The tips are two-square boundary vertices for every k >= 2 (z3).
+  - Dropping the "different pieces" hypothesis lets D2 hold: one-owner two-square vertices are two-tile points.
+  - Removing any one neighbour vector breaks D1 for some choice.
+  - A numeric cross-check of the encoding with explicit sets, k = 2..40, gives 78 split vertices, all triple points
+    (2 per k), and 78 one-owner vertices, all two-tile points. This matches L21's `gs_check_300.log` (40 / 40).
+- *Transfer to the sec. 9-10 orientations.* Use ρ and the shifts (LAP 8.5, step 1). The maps of step 2 carry tiles,
+  pieces and world translates to tiles, pieces and world translates, so the triple-point count is invariant.
+
 ## 10. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.

@@ -39,6 +39,8 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
   c > 4: R14 secs. 10, 12 + L23 10.13 [proved, cited]. c = 4: finite cert (lecheck.py). Independent symbolic proof for
   all q: lesym.py [LAP 9]. (SS) (every Ford corner configuration is at a same-sign seam end): proved for c > 4 (sympy table + z3,
   sssym.py), c = 4 finite cert [LAP 9.1]. So CJ-Lap is proved.
+- (DS): a Diamond tile's seam meets its boundary only at its tips (±k, k), which are triple points of its world;
+  all k >= 2, z3 [LAP 9.2]. With L21's (W2) [cert] this excludes Diamond splits on A's tower.
 - The (LB) deduction from (JC) [LAP 8.8]. The counting closure [LAP 6.1; refereed R12].
 
 **Open, combinatorial (no odometer values):**
