@@ -2553,13 +2553,20 @@ R18 (PASS WITH FIX, applied M50).
 | T4, s odd | 1,168 | T_Q + w with w ∈ L_Q: a union of L-cells | a parent tile, exactly an L-cell |
 | T4, s even | 3,400 | T_Q + w with w ∈ Λ_Q \ L_Q: **not** a union of L-cells | a parent tile, exactly an L-cell |
 
-**Proposition A [proved, given the induction hypothesis at level Q].** Suppose X, Y, Z are each unions of cells of
-Q's L-cell complex (the tilde tiling of Claim 7.7 at Q), and touch pairwise with the unique common vertex x. Then
+**Proposition A, LOCAL form (M55, FIX L23-A by R15) [proved, given the induction hypothesis at level Q].** Let X, Y, Z
+touch pairwise with the unique common vertex x. Suppose that *at x*, each tilde cell of Q's L-cell complex (the tilde
+tiling of Claim 7.7 at Q) that holds one of the squares at x lies inside the member owning that square. Then
 x = ρ(f) + λ for exactly one face f, and its three cells lie one each in X, Y, Z.
+- The global form ("X, Y, Z are unions of tilde cells") implies the local one.
+- A T1+-placed Z is NEVER globally a union of tilde cells, because Q4^- + μ belongs to the T1^- + μ cell. So the
+  348 rows of the 2,576 with a T1+-placed member (80 odd-s T4, 268 T5) use the local form; Lemma B supplies its
+  hypothesis at x. The proof below is the same: it uses only the cells at x.
 
 *Proof.*
 - By 6.1-EDGE at level Q (induction hypothesis) the complex is a tiling dual to G(Q). No lattice vertex lies in 4
-  cells: (F2), proved in docs/referee_17.md sec. 1.1 (first version, commit 7084017; also cited in REPORT 5.3, M38).
+  cells, in the sense that no vertex lies in the EDGE footprints I(A) ∩ I(C) of two non-adjacent cells; this is not
+  the IND footprint sense, because of IND's phantom vertices. (F2) uses 6.1-EDGE step (2) (E-pair intersections are
+  paths) and step (4): proved in docs/referee_17.md sec. 1.1 (first version, commit 7084017; also cited in REPORT 5.3, M38).
   **Status of (F2): [proved by referee R16, not independently checked].** R16 both proved it and refereed its use, so
   this is not an independent check until another session reads it.
 - X, Y, Z have disjoint interiors and each owns a square at x. So x meets at least 3 cells, one inside each of X, Y
@@ -2658,7 +2665,7 @@ upgrade them.
 
 | rows | status |
 |---|---|
-| 2,576 (all T5 and odd-s T4) | **canonical (R2) [proved]** (Proposition A + input (a) + Lemma B) |
+| 2,576 (all T5 and odd-s T4) | **canonical (R2) [proved]** at no-unit-parent, Annals-orientation Q (Proposition A (local form) + input (a) + Lemma B; R15 PASS, referee_15 secs. 10-11.5); **[proved mod P4, P4 cert 600]** at one-unit-parent or mirror Q, where P4's face table is [cert] only (11.11) |
 | 3,400 (even-s T4) | canonical [cert]; weak [proved] for 3,092 (K'), which is not sufficient (L21) |
 | Ford/Diamond terminal (EF-4) | open |
 
