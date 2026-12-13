@@ -1,12 +1,14 @@
-built 1228 circles, 59s
-Omega built: 1832 base cases, 1080 points, 360 circles, 61s
-  (P) checked 50 / 360 circles, 61s
-  (P) checked 100 / 360 circles, 61s
-  (P) checked 150 / 360 circles, 61s
-  (P) checked 200 / 360 circles, 61s
-  (P) checked 250 / 360 circles, 61s
-  (P) checked 300 / 360 circles, 61s
-  (P) checked 350 / 360 circles, 61s
+built 1228 circles, 62s
+Omega built: 1832 base cases, 1080 points, 360 circles, 63s
+  (P) checked 50 / 360 circles, 63s
+  (P) checked 100 / 360 circles, 63s
+  (P) checked 150 / 360 circles, 63s
+  (P) checked 200 / 360 circles, 63s
+  (P) checked 250 / 360 circles, 63s
+  (P) checked 300 / 360 circles, 63s
+  (P) checked 350 / 360 circles, 63s
+   (B') A Diamond: two-tile point along v(line, A): False, corner of A: False 288
+   (B') A Ford: two-tile point along v(line, A): True, corner of A: False 1240
    (B) A Diamond: one-owner (pole, not a tip) 288
    (B) A Ford: one-owner at x (not split; the tower continues) 216
    (B) A Ford: split at x, same-sign 1024
@@ -31,4 +33,4 @@ Omega built: 1832 base cases, 1080 points, 360 circles, 61s
    centre: A kind = Ford 216
    centre: A not generic (Ford) 216
    centre: Ford A, split at x, same-sign 216
-RESULT (P) PASS | K = 600 | time 61s
+RESULT (P) PASS | K = 600 | time 63s
