@@ -140,8 +140,11 @@ Measured: K <= 1 for every W computed (sec. 3.2), and |v(xc,y*) - Q(y*)| / L is 
 
 ### 4.3 Why I could not prove (N1), and what would
 * (N1) is a rate O(1/L) in relative sup norm (v ~ L^2, error O(L)). For this problem (Apollonian/fractal limit) no
-  convergence rate of any order is known; PROOF.md has convergence only (C1, viscosity/Gamma). Known sandpile rate
-  results are for other settings and are polynomially weaker. A rate L^(-alpha) only gives |c - hL| = O(L^(1-alpha)) via
+  convergence rate of any order is known; PROOF.md has convergence only (C1, viscosity/Gamma). The only quantitative
+  sandpile rate in the literature (librarian sweep, docs/library/SWEEP.md sec. L16 at 04cb0e1) is Pegden-Smart
+  (arXiv 1708.09432) Thm 22: sup |u_n - n^2 u(x/n)| <= C n^(2 - eps/8) when the limit is "eps-approximated" (their
+  Def. 21). Not checked for our half-strip limit; if it applied, the lemma gives |c - hL| = O(L^(1 - eps/8)) with (N2).
+  The sweep found no finite-size-correction result for sandpile identities. A rate L^(-alpha) only gives |c - hL| = O(L^(1-alpha)) via
   the lemma, or O(L^(1-alpha/2)) without (N2).
 * Barrier route (an explicit discrete super- and subsolution within O(L) of L^2 u*). Sampling L^2 u* and rounding gives
   Lap errors of order 1 on a positive fraction of cells, because a piece's linear part is irrational in lattice units.
