@@ -20,7 +20,7 @@ agree with it. Of six cap predictions, five were exact and one (W = 13200) was o
 were committed only after their runs had started (details [below](#verified-widths-put-the-switch-at-136279)).
 
 **How solid this is.** The proof is not complete. It is conditional on an explicit trust base. Beyond the
-range checked by computer, both the upper and the lower bound rest on statements in our repair of a cited lemma
+range checked by computer, both the upper and the lower bound rest on statements in our re-proof of a cited lemma
 (Annals 10.3) that are certified by computer but not yet proved:
 - (N1), a junction count, certified to curvature 1500;
 - the generic direction of (EF), reduced to a base case certified at all 496 instances to curvature 300;
@@ -79,8 +79,8 @@ The project started from one question: derive H/W = 1.3629 from first principles
 up to the trust base below. The goal now has four parts.
 
 1. **A watertight proof.** No cited result is taken on trust. Every published lemma the proof uses is
-   checked line by line, broken proofs are repaired, cited lemmas are re-proved, and the computer
-   certificates move into Lean through a verified checker.
+   checked line by line; steps we cannot verify, and in the end the cited lemmas themselves, are re-proved;
+   and the computer certificates move into Lean through a verified checker.
 2. **The exact switch row for every width.** The switch height is exactly 2c(W) + 3, where c(W) comes from a
    half-strip problem. The aim is c(W) for every W from equations: a formula, or an algorithm polylogarithmic
    in W, together with a proved window |c(W) − h(W+1)| ≤ C. Today c(W) is computer-proved for each computed
@@ -105,11 +105,11 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L18 | Does each sub-patch's integer data follow from the two cusps it touches? No: exactly one free integer per sub-patch is left (the candidates lie on a line); kink geometry is fixed by the sub-patch formulas | closed |
 | L14 | Seeded solver at larger sizes; 28800 × 43200 running (predicted cap 19625) | running |
 | L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
-| L21, L24-L27 | Repair of the Annals Laplacian lemma (10.3). Proved since the last update: (SS), (LE), (DS) (L24, sympy + z3), (U') given one certified induction (PA_1) (L27), CJ-Lap from these. Left: the generic-exclusion half of (EF), reduced to a base case (F1-base) certified 496/496; (N1), the junction count equivalent to (DF), certified to curvature 1500; (PA_1), certified 360/360, to be re-read | running |
+| L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (SS), (LE), (DS) (L24, sympy + z3), (U') given one certified induction (PA_1) (L27), CJ-Lap from these. Left: the generic-exclusion half of (EF), reduced to a base case (F1-base) certified 496/496; (N1), the junction count equivalent to (DF), certified to curvature 1500; (PA_1), certified 360/360, to be re-read | running |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what; its issues log drove the corrections on this page | running |
 | L23 | Line-by-line check of the Annals paper; now re-proving its tiling lemma 7.3 (T6), the last cited input of the odometer existence proof | running |
 | L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated | running |
-| R14 | Referee: passed the repaired lemmas 8.1 and 9.6 (tile odometers exist for every circle, given cited inputs) and the diamond-corner clause of the 10.3 repair; now refereeing the (DF) and (EF) reductions | running |
+| R14 | Referee: passed our re-proofs of lemmas 8.1 and 9.6 (tile odometers exist for every circle, given cited inputs) and the diamond-corner clause of the 10.3 re-proof; now refereeing the (DF) and (EF) reductions | running |
 | Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
 
 ---
@@ -135,21 +135,31 @@ reran all of them and checked that deliberately falsified inequalities are rejec
 topology for the tiling assembly, refereed (Lean's library has no Jordan curve theorem yet). (d) Links 3
 and 4, written and refereed.
 
-**Apparent errors in the cited Annals paper, and their repair.** Checking item (a) line by line found several
-published proofs that, as far as we can tell, do not work as written. The first four rows below were confirmed
-by a separate AI referee session; the Lemma 6.1 counterexample and the Lemma 7.3 scope gap have so far only been
-rerun by the orchestrator, not refereed. Most come with a small explicit counterexample. None has been confirmed by the authors or by
-another human expert. These are claims about proofs, not about the theorems: in every case so far the statement
-needed here appears to be true and a repair is given or in progress.
+**Proof steps in the cited Annals paper that we could not follow as written.** No theorem of Levine, Pegden
+and Smart is in question here, and our computations agree with the paper's conclusions on every circle we
+tested. What follows is about intermediate statements and steps inside proofs. These were found and checked by
+Claude (AI) sessions only, with no human review, and the authors have not been contacted yet. Numbering is that
+of arXiv:1309.3267v4; we have not compared the published Annals text. Hand-checkable versions of the smallest
+examples, with standalone scripts, are in [`docs/annals_minimal_checks.md`](docs/annals_minimal_checks.md).
 
-| Annals statement | Problem | Repair |
+| Annals statement | What we could not follow | Our replacement proof |
 |---|---|---|
-| Prop. 4.3 Claim / Lemma 10.5 (maximality of every circle) | counterexample at denominator 3 | proved for Ford circles and diamond circles; for all other circles proved given cited lemmas that include the lower half of Lemma 10.3, which is itself under repair (next row), so the lower bound shares the open statements; certified to curvature 600 by two independent programs; refereed |
-| Lemma 10.3 (Laplacian rule inside a tile) and Lemma 10.2 | proof breaks in three of four cases; 10.2 false as stated | induction over circles plus chain statements; audited twice, no analytic step open; **a few combinatorial statements open** ((N1), (EF) via (F1-base), (W2), and (PA_1) unless a second proof of (U') passes refereeing), certified to curvature 150 to 1500 depending on the statement; (DF-a) proved this week (no content beyond curvature 4) |
-| Lemma 8.1 (string concatenation) | Pick-type area step false; lemma false at unit circles | new proof for every circle, diagonal-step fix at unit circles; refereed |
-| Lemma 9.6 (tiling at Ford and diamond circles) | false as stated at Ford tiles (counterexample C0 = (4, 1+4i)); the published proof covers general circles only | the form the proof uses is proved for every circle, given cited Lemma 7.3 and a lemma (9.7) not yet refereed; refereed (PASS) modulo those |
-| Lemma 6.1 (combinatorial criterion for a tiling, used in 7.3) | false as literally stated under the paper's own convention for footprints: a five-square U-shaped tile satisfies all four hypotheses but overlaps its neighbour (4,734 such configurations with up to 8 squares) | the version with paths along shared square edges holds in all 1,624 test configurations, and the real tiles never hit the defect (checked to curvature 1500); a proof of that version is in progress |
-| Lemma 7.3 (tiling, "T6") | proof correct up to fixable gaps; stated only for c1 ≥ c2 > 1, which misses Ford circles with a unit parent | unit-parent case now proved for all sizes without it; the rest is being re-proved so that it is no longer cited |
+| Prop. 4.3 Claim (and Lemma 10.5, which uses the same scheme) | the Claim as written fails for a 4-cell set at q = 3; the proposition itself holds in every case tested | proved for Ford circles and diamond circles; for all other circles proved given cited lemmas that include the lower half of Lemma 10.3, which is itself being re-proved (next row), so the lower bound shares the open statements; certified to curvature 600 by two independent programs; refereed |
+| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and have not been independently rechecked | induction over circles plus chain statements; audited twice, no analytic step open; **a few combinatorial statements open** ((N1), (EF) via (F1-base), (W2), and (PA_1) unless a second proof of (U') passes refereeing), certified to curvature 150 to 1500 depending on the statement; (DF-a) proved this week (no content beyond curvature 4) |
+
+Smaller items: conventions, likely misprints and degenerate cases.
+- **Lemma 6.1** (criterion for a tiling, used in 7.3): needs paths along square edges instead of the induced
+  subgraph. That version holds in all 1,624 test configurations and the real tiles never hit the difference
+  (checked to curvature 1500); a proof is in progress.
+- **Lemma 8.1** (string concatenation): the unit-parent case needs diagonal steps, and one area step in the
+  proof needs an extra condition that holds in every instance tested. We have a new proof for every circle,
+  refereed.
+- **Lemma 9.6** (tiling at Ford and diamond circles): the proof uses the generic picture, and corner contacts
+  at Ford tiles need separate treatment (smallest case C0 = (4, 1+4i)). The form our proof uses is proved for
+  every circle, given cited Lemma 7.3 and a lemma (9.7) not yet refereed; refereed modulo those.
+- **Def. 9.3, unit-circle base value**: printed as Im(z)/2; the lattice gives Im(z).
+- **Sec. 5, base a-vectors**: two printed values do not satisfy Lemma 5.1(d); the values it forces are
+  consistent.
 
 The upper half of the result, ratio ≤ 1.3627941, needs one direction of the Laplacian rule; the lower half
 needs maximality and the other direction. Le Borgne and Rossin's bound, ratio ≤ √2, is machine-checked.
@@ -367,7 +377,7 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 ## What is still open
 
-* **The three combinatorial statements** in the repair of the Annals Laplacian lemma (one of them now reduced
+* **The three combinatorial statements** in our re-proof of the Annals Laplacian lemma (one of them now reduced
   to an explicit statement about Ford tiles), and the re-proof of Annals Lemma 7.3.
 * **Moving the rest into Lean.** The seam-side certificates need a verified polynomial checker inside Lean
   (line L8). The topological assembly needs a Jordan curve theorem.
@@ -400,9 +410,10 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 * One proof step assumed each gap's fill lies inside its contact triangle, and credited this to Levine, Pegden
   and Smart. Their paper says the fill is a hexagon.
 * I presented a curvature property of Apollonian curves as new; de Rham proved a stronger one in 1959.
-* I counted the Annals maximality theorem as solid because it is published. A line-by-line check found a
-  counterexample to a step of its proof, and later problems in five more (Lemmas 10.2/10.3, 8.1, 9.6, 6.1 and
-  the scope of 7.3), plus the (M) clause of Lemma 9.8 and an ill-posed part of Claim 7.6.
+* I counted the Annals maximality theorem as solid because it is published, and did not check its proof. A
+  line-by-line check found a counterexample to one intermediate claim in that proof, and gaps in further proof
+  steps elsewhere in the paper. None of this puts a theorem of the paper in question (see
+  [Proof status](#proof-status)).
 * I said the proof rested on a single open input; a referee showed that fitting the gap families together
   needed further conditions and a global topological lemma. I also once described a restatement of the
   junction bound as a reduction of it. Both claims were withdrawn.
