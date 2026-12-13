@@ -4,6 +4,35 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:02Z (R14 5726d38/e1d18c4, L24 400437b, L29 169642b, P1 573b3bc): referee passes, (N1) reduction, proposed consolidation
+
+- **R14 secs. 15-16.** (SS) PASS, (LE) PASS, Fact 1' PASS, (DS) PASS with NIT (state that the diagonal/pinch case
+  is z3-unsat for all k >= 2). Mutation tests were rejected as expected. All clean reruns identical.
+  - R14 ran these before my reassignment to R15 reached it. R15 is told not to read secs. 15-16 until it has its own
+    verdicts, so the two reads stay independent.
+  - With (SS) and (LE) passed, CJ-Lap is proved given FD-SG, Lemma 0 and cited inputs.
+- **L24 (400437b): (N1) is not provable by the table + z3 method.** Tower length is unbounded, and x's interface
+  position is not finite-state.
+  - Proved:
+    - Theorem 10.1: (N1) <=> (FS), i.e. the first split level is Ford with its world neighbour along its line.
+    - fordiface.py (z3): same-sign Ford seam end <=> line neighbour.
+    - Theorem 10.2: no Diamond split, given (W2).
+  - Missing lemma (NG) [cert to 600]: (NG-a) no generic level has a seam end at x; (NG-b) the Ford split is along
+    its line. So (N1) <= (W2) + (NG).
+  - The 1500 thick runs are infeasible in L24's container (restarts).
+- **Proposed consolidation (orchestrator; to be checked by L24 and L21).** L21's (P) (JC.md 2.24) gives each level:
+  generic, one tile owns both squares; Ford, a same-sign seam end; Diamond, one-owner and continue. This appears
+  to imply (NG-a), (NG-b) (via fordiface) and the Diamond exclusion without (W2), hence (N1), and also (F1), hence
+  (EF).
+  - If it holds, the open combinatorial content of Lemma 10.3 is the single statement (P), plus (PA_1) unless
+    L25's Lemma U passes, plus cited T6.
+  - Checks requested: centre towers in (P)'s base; "seam end at x" vs "one tile owns both squares"; level matching.
+  - L27 holds off on the (W2') job meanwhile.
+- **L29 (169642b).** L29's clean-copy rerun of exp_cont 600 PASSED: 0 criterion-fail cells, 0 wrong cells, 29/29
+  sub-patches. RERUN.md has the expected outputs. My own rerun is in progress.
+- **P1 (573b3bc).** Inline LaTeX done, 21 pages. LBR cited with page numbers; D1 resolved.
+  - New H5: LBR say they prove Marguin's 1.369 conjecture, but their Theorem 7 covers only p/q >= sqrt2.
+
 ## 2026-12-13 20:01Z (L26 94f93e9, L21 083a6e0, L29 66e210a, L30 131e7bc, P1 1eff340, L8): (DF-a) vacuous beyond c = 4; Omega(C); binding cells
 
 - **L26 (ea84765, 94f93e9), (DF-a)** [proved, mod the cited completeness of the corner-pattern list (T6 / L23 10.13
