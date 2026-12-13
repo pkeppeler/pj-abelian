@@ -1323,6 +1323,80 @@ q2 = 1 and q2 > 1, and for 2q2 < q1 and 2q2 >= q1). For the RIGHT-tiling (S-part
 - The relation column is [cert] only. A proof would be the 96sym-style identities for these specific pairs. They are
   not among the 18 figure pairs.
 
+## 11. Self-proving Lemma 7.3 T6 (M20: inventory and plan)
+
+### 11.1 T6 as stated (e.tgooddecomp, l.1478; proof l.1606-1614)
+- **Statement.** If c_1 >= c_2 > 1, then among the labelled tiles of Fig. f.righttile (l.1414), the subtile T_i^±
+  intersects only those drawn adjacent to it or with overlap. Moreover:
+  - foot(T_1^+) ∩ foot(T_2^+) ⊆ foot(Q_2^+) ∩ foot(T_2^+);
+  - foot(T_1^+) ∩ foot(T_1^-) ⊆ (foot(Q_2^+) ∩ foot(S_3^-)) ∪ foot(Q_4^-) ∪ (foot(Q_3^+) ∩ foot(S_2^-)).
+- **Annals' proof.** "Both are consequences of the application of Lemma 6.1": the conclusion of Lemma 6.1 for the
+  tilde tiling of Claim 7.7. The first part is "intersecting pairs are exactly the pairs in E". The inclusions follow
+  from "the intersection of an E-pair is a path between rho(F) and rho(F')", with the rho chosen in Claim 7.7's proof.
+- **Scope.** The proof of Lemma 7.3 (l.1520) sets Ford and Diamond circles aside and assumes no line and at most one
+  unit parent (c_0 > 4, c_1 > c_2 >= 4 after normalisation). T6 is used generically (9.6 completeness, 9.10, 10.3).
+
+### 11.2 Every Annals input T6 depends on, and its status here
+| input | where | status in this repo |
+|---|---|---|
+| Lemma 7.3 T1-T5 for the smaller quadruples (C_1,C_4,C_2,C_3), (C_2,C_3,C_5,C_6) | induction (l.1520) | proved jointly with T6 by the same induction; [cert] to 1500 (`annals_tiles73.py`) |
+| Lemma 5.1 lattice rules, e.lattice.determinant | l.898-907 | cited; symbolic engine `annals_96sym.py` uses only (a)-(c) |
+| Lemma 7.2 (subtile translation integrality) / Def. 7.1 offsets | l.1346-1349 (d.T0, e.tdecomp) | [proved] symbolic (secs. 9.3-9.4) |
+| e.leftdecomp, the R_i^t | l.1423 | [proved] symbolic (9.3) |
+| e.soddy (area identity 2c_1 + 2c_2 + 2c_3 - c_4 = c_0) | l.285 | algebraic identity (Descartes), to be checked symbolically |
+| Claim 7.5 c.outtouch | l.1524 | statement [cert]; reduction to T4/T5 instances "one can check": TO DO symbolically |
+| Claim 7.6 c.doubledecomp | l.1538 | **ill-posed** in one tangency order (sec. 5.2); fix = restrict to triples with no overlapping pair [cert]; Q_4^- = S_4^+ [proved]; reduction to T4/T5: TO DO symbolically |
+| Claim 7.9 c.isolatetwin | l.1652 | **[proved]** (sec. 5.4), given T1 and step (ii) (Claim 7.6) |
+| L^+ path argument | l.1675-1682 | proof read; last inference fixed (sec. 5.5); [cert] |
+| Claim 7.7 c.applytop (verification of P.graph, P.periodic, P.ints, P.threes) | l.1558, proof l.1645-1684 | [cert]; each hypothesis to be proved (plan below) |
+| Lemma 6.1 l.topological | l.1089, proof l.1109ff | statement [cert] in application; proof correct with a fixable gap (sec. 6: edge-graph footprints), rest **read in outline only** |
+| Fig. f.righttile / f.doubledecomp adjacency ("drawn adjacently") | tile4.tikz, l.1514 | figure parsed (`fig_tile4_adjacency.txt`); real layout = figure [cert] (`annals_fig.py`) |
+| Fig. f.sixdecompositions (tangency orders) | l.1639 | relevant to Claim 7.6's scope (sec. 5.2) |
+
+### 11.3 Plan (proof by induction on the forest, T1-T6 together, as Annals)
+- **P1. Claim 7.5, symbolic [planned].**
+  - Task: for each triple of mutually adjacent tiles of Fig. f.righttile not all in T_0, show that the offsets are
+    exactly those of a T4 or T5 instance for (C_1,C_4,C_2,C_3) or (C_2,C_3,C_5,C_6).
+  - Method: identities in the {v21, v32, a21, a32} basis, reusing the 96sym engine. All 18 tiles are covered.
+  - Base case: all three tiles unit squares, a finite check.
+  - Checker: symbolic, plus the existing cert to 1500.
+- **P2. Claim 7.6, restricted, symbolic [planned].**
+  - Task: the same reduction for Fig. f.doubledecomp, restricted to triples not inside one T_1^± and with no
+    overlapping pair.
+  - Parse f.doubledecomp's adjacency the way tile4 was parsed.
+  - Show the restriction keeps every triple that Claim 7.7's proof uses (the rho choices and P.ints pairs).
+- **P3. P.graph and P.periodic [planned, finite + symbolic].**
+  - P.graph: G is the L-periodic graph on the tilde tiles with the figure's adjacencies. It is a finite quotient
+    graph, and 3-connected planar triangulation is a finite check on the quotient plus its periodic embedding.
+  - P.periodic: the area identity, by symbolic Descartes plus c_4 = |Q_4|.
+- **P4. P.ints, P.threes [planned].**
+  - Both come from P1, P2, Claim 7.9 [proved] and the L^+ argument (fix of 5.5).
+  - Write out the rho assignment for every face of G, symbolically by label.
+  - Show consecutive rho's are joined inside one touching pair, by naming the pair per face pair: a finite table over
+    the quotient faces.
+- **P5. Lemma 6.1, full proof [risk item].** Write a complete proof under the edge-graph footprint convention (sec. 6).
+  - Plan A: Annals' homotopy argument, written out in full, including the cut-vertex step.
+  - Plan B, if A stalls: a degree/area argument. The tiles' disks, glued along the paths required by P.threes, form
+    a periodic cell complex whose quotient is a torus (Euler characteristic from the triangulation). The covering
+    map has degree 1 by P.periodic's area identity, hence is a homeomorphism.
+  - Either way, a checker on the real data to c >= 600: tiling, intersections = E pairs, each a path between the
+    rho's (already in `annals_tiles73.py` T74/C77; extended to the rho paths).
+  - If Lemma 6.1 as stated is false, give a counterexample with a certificate (as for 8.1).
+- **P6. T6 from Lemma 6.1 [planned, short].** The conclusion gives "intersecting ⇒ E-pair" (first part of T6). The
+  paths between the rho of P4 give the two inclusions, with the rho choices named in P4.
+- **P7. Ford circles with a unit parent (q2 = 1; outside T6's hypothesis c_2 > 1) [planned, elementary].**
+  - Ford tiles and Ford lattices are explicit: LAYOUT and LATTICE, sec. 10.14.
+  - So 9.6's pair-list completeness at Ford circles follows directly: neighbouring tiles are explicit blocks. This also
+    replaces "Ford layout cited" in sec. 10.13.
+- **Order and checkpoints.**
+  - M21: P1 + P2. M22: P3 + P4 + P6. M23: P5. P7 fits into M21 or M22.
+  - Each step gets a checker to c >= 600 (symbolic where possible), with any counterexample certified.
+- **Risk.**
+  - P5 is the topological core. Plan B avoids Annals' contraction argument but needs a careful cell-complex
+    construction.
+  - P2 needs the six tangency orders. The restriction (no overlapping pair) might not suffice in a tangency order not
+    yet examined. The cert to 1500 says it does in all occurring orders.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024

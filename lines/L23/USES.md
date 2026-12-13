@@ -128,3 +128,45 @@ proved from Def. 9.3 directly.
 - Every other cited input is OK, or superseded, or OUT (sec. 4, for which Ford (a2) has an independent proof).
 - None of the ill-posed or false Annals statements (c.doubledecomp's 816 triples, Lemma 10.2's R/S half, (M) without
   Nbar, Def. 9.3's printed base, the printed sec. 5 a-vectors) is used anywhere in our proof.
+
+## 5. Row 15 final: exactly what the existence proof cites from Annals (M19)
+Line numbers are in the arXiv LaTeX of 1309.3267v4 (gamma.tex). "Proved here" refers to REPORT sections. Everything
+not listed is proved here or by L27.
+
+**Cited (statement used, Annals' proof proof-read, [cert] to c = 1500):**
+1. **Lemma 5.1, the lattice rules** e.lattice (l.898-907), including **e.lattice.determinant** (l.907).
+   - Used for the sign in 10.7 (R14-2) and throughout the symbolic identities.
+   - Base data corrected (REPORT sec. 2 errata).
+   - [cert] L72, L101.
+2. **Lemma 6.1, topological** (l.1089). Used only inside Lemma 7.3. Proof correct with a fixable gap (REPORT sec. 6).
+3. **Lemma 7.3, tiling** (l.1458), the parts used:
+   - **T1** e.tarea (l.1462): tiles, area, T_0 \ T_i^± a tile;
+   - **T2** e.t90: 90-degree symmetry, used for sigma(T0) = T0^i (10.9);
+   - **T3** e.ttile (l.1469): the touching triple T0, T0 + v_i0, T0 - v_j0, and "no vertex in 4 tiles" for c > 1;
+   - **T4** e.ttouch1 (l.1472) and **T5** e.ttouch2 (l.1475): R^± touch T0 and T0^i (10.9 step 4, 10.10);
+   - **T6** e.tgooddecomp (l.1478): the pair-list completeness behind Lemma 9.6, generic circles.
+   - All [cert] `annals_tiles73.py 1500`. Proof correct with fixable gaps (REPORT sec. 5).
+4. **Thm 7.4 / t.Lambdatiling** (l.1489): the tiling T_C + Lambda_C, 6 neighbours, touching = simple induced path
+   (l.1083 convention).
+5. **Lemma 9.2, gluing** (l.1805), with Def. 9.1 d.comp (l.1800). Proof correct with typos fixed (REPORT sec. 7).
+6. **Sec. 4, Ford and Diamond tiles and odometers**: fordodo, fordlap, diamondodo, diamondlap (l.519, 590, 760, 788),
+   via s.degenerate (l.445).
+   - Identified with Def. 9.3 symbolically (REPORT 9.6-9.7).
+   - Used for the Ford LAYOUT (10.14) and the Diamond SHAPE (10.12).
+
+**Annals statements used only in corrected form (correction proved here):**
+- Def. 9.3 d.O0 (l.1815): base value Im z.
+- Lemma 8.1 l.boundarystring (l.1733): G1 strings for c_i = 1 (10.8), concatenation proof replaced (10.7 + L27).
+- Lemma 8.2 l.stringpair (l.1762): c = 1 case (10.9).
+- Lemma 9.6 l.induct-adjacency (l.1890): false at Ford/Diamond. Used in the corrected form of 10.10, 10.12, 10.13.
+- Lemma 9.7 l.odomboundarystring (l.1924) (9.4, 10.8).
+- Lemma 9.8 l.otile (l.1986): l.1999 sentence repaired (10.9, 10.11).
+- "Left-lattice adjacent" (l.1855): extended to unit odometers (R14-5).
+- l.otileR (l.2025) and l.hasodom (l.2032): as in Annals, given the above.
+
+**One scope point a reader should check:**
+- T6 is stated under c_1 >= c_2 > 1. It therefore covers generic circles and Ford circles with two Ford parents, but
+  NOT Ford circles whose second parent is a unit (q2 = 1; 144 circles to 1500).
+- For those, the completeness of the 9.6 pair list is [cert] only (`annals_96ford.py`: 896/896, including all 144).
+- They form one-parameter chains (q1 = q - 1, q2 = 1), so the affine-chain method of REPORT 10.12 should close them.
+  Not done; flagged.
