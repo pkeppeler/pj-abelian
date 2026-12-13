@@ -1,0 +1,66 @@
+PASS  (F) the faces of G with one common L-offset are exactly the 4 P2 faces  | ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0', 'T1-@0 T2-@0 T3+@0']
+PASS  (F) ('A', 'K'): common-offset faces = the P2 face names  | ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0', 'T1-@0 T2-@0 T3+@0']
+PASS  (F) ('A', 'Ksigma'): common-offset faces = the P2 face names  | ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0', 'T1-@0 T2-@0 T3+@0']
+PASS  (F) ('M', 'K'): common-offset faces = the P2 face names  | ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0', 'T1-@0 T2-@0 T3+@0']
+PASS  (F) ('M', 'Ksigma'): common-offset faces = the P2 face names  | ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL  (Z) X-centred T4 i=1 s=0: Z = T1+@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') X-centred i=1 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('A', 'Ksigma') X-centred i=1 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'K') X-centred i=1 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'Ksigma') X-centred i=1 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL  (Z) X-centred T4 i=2 s=0: Z = T2+@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') X-centred i=2 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('A', 'Ksigma') X-centred i=2 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'K') X-centred i=2 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'Ksigma') X-centred i=2 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1+@0 T2+@0 T3-@0']
+FAIL  (Z) X-centred T4 i=3 s=0: Z = T3+@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') X-centred i=3 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1-@0 T2-@0 T3+@0']
+FAIL      ('A', 'Ksigma') X-centred i=3 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'K') X-centred i=3 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'Ksigma') X-centred i=3 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL  (Z) X-centred T4 i=1 s=2: Z = T1-@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') X-centred i=1 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('A', 'Ksigma') X-centred i=1 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'K') X-centred i=1 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'Ksigma') X-centred i=1 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0']
+FAIL  (Z) X-centred T4 i=2 s=2: Z = T2-@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') X-centred i=2 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('A', 'Ksigma') X-centred i=2 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'K') X-centred i=2 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'Ksigma') X-centred i=2 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1-@0 T2-@0 T3+@0']
+FAIL  (Z) X-centred T4 i=3 s=2: Z = T3-@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') X-centred i=3 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1+@0 T2+@0 T3-@0']
+FAIL      ('A', 'Ksigma') X-centred i=3 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'K') X-centred i=3 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'Ksigma') X-centred i=3 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T2+@0 T3-@0']
+FAIL  (Z) Y-centred T4 i=1 s=0: Z = T1-@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') Y-centred i=1 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('A', 'Ksigma') Y-centred i=1 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'K') Y-centred i=1 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'Ksigma') Y-centred i=1 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0']
+FAIL  (Z) Y-centred T4 i=2 s=0: Z = T2-@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') Y-centred i=2 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('A', 'Ksigma') Y-centred i=2 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'K') Y-centred i=2 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'Ksigma') Y-centred i=2 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1-@0 T2-@0 T3+@0']
+FAIL  (Z) Y-centred T4 i=3 s=0: Z = T3-@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') Y-centred i=3 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1+@0 T2+@0 T3-@0']
+FAIL      ('A', 'Ksigma') Y-centred i=3 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'K') Y-centred i=3 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'Ksigma') Y-centred i=3 s=0: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T2+@0 T3-@0']
+FAIL  (Z) Y-centred T4 i=1 s=2: Z = T1+@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') Y-centred i=1 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('A', 'Ksigma') Y-centred i=1 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'K') Y-centred i=1 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'Ksigma') Y-centred i=1 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 5 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL  (Z) Y-centred T4 i=2 s=2: Z = T2+@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') Y-centred i=2 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('A', 'Ksigma') Y-centred i=2 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'K') Y-centred i=2 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1-@0 T2-@0 T3+@0']
+FAIL      ('M', 'Ksigma') Y-centred i=2 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1+@0 T2+@0 T3-@0']
+FAIL  (Z) Y-centred T4 i=3 s=2: Z = T3+@(0, 0), offset nonzero (input (a) identity)
+FAIL      ('A', 'K') Y-centred i=3 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1-@0 T2-@0 T3+@0']
+FAIL      ('A', 'Ksigma') Y-centred i=3 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 3 candidates; P2: ['T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'K') Y-centred i=3 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2+@0', 'T1+@0 T2+@0 T3-@0']
+FAIL      ('M', 'Ksigma') Y-centred i=3 s=2: faces through a W-cell at 0 and Z's cell are all Claim-7.5  | 4 candidates; P2: ['T1+@0 T1-@0 T2-@0', 'T1-@0 T2-@0 T3+@0']
+# RESULT FAIL

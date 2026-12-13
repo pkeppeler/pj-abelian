@@ -1,0 +1,93 @@
+   ('cell face (X, K) = annals_succ matched successor', True) 14200
+   ('even-s T4 rows, terminal (no successor; vacuous)',) 4256
+   ('face at x is Claim-7.5', 'X', 'K', True) 14200
+   ('face at x is Claim-7.5', 'X', 'Ksigma', True) 14200
+   ('face at x is Claim-7.5', 'Y', 'K', True) 14200
+   ('face at x is Claim-7.5', 'Y', 'Ksigma', True) 14200
+   ('face class witnessed', 'X', 'K', 'T1+@0 T1-@(0,1) T3+@(0,1)') 2244
+   ('face class witnessed', 'X', 'K', 'T1+@0 T1-@(0,1) T3-@0') 2244
+   ('face class witnessed', 'X', 'K', 'T1+@0 T1-@(1,1) T2+@(1,1)') 2152
+   ('face class witnessed', 'X', 'K', 'T1+@0 T1-@(1,1) T2-@0') 2152
+   ('face class witnessed', 'X', 'K', 'T2+@0 T2-@(-1,0) T3+@(-1,0)') 2704
+   ('face class witnessed', 'X', 'K', 'T2+@0 T2-@(-1,0) T3-@0') 2704
+   ('face class witnessed', 'X', 'Ksigma', 'T1+@0 T1-@(0,1) T3+@(0,1)') 2244
+   ('face class witnessed', 'X', 'Ksigma', 'T1+@0 T1-@(0,1) T3-@0') 2244
+   ('face class witnessed', 'X', 'Ksigma', 'T1+@0 T1-@(1,1) T2+@(1,1)') 2152
+   ('face class witnessed', 'X', 'Ksigma', 'T1+@0 T1-@(1,1) T2-@0') 2152
+   ('face class witnessed', 'X', 'Ksigma', 'T2+@0 T2-@(-1,0) T3+@(-1,0)') 2704
+   ('face class witnessed', 'X', 'Ksigma', 'T2+@0 T2-@(-1,0) T3-@0') 2704
+   ('face class witnessed', 'Y', 'K', 'T1+@0 T1-@(0,1) T3+@(0,1)') 2244
+   ('face class witnessed', 'Y', 'K', 'T1+@0 T1-@(0,1) T3-@0') 2244
+   ('face class witnessed', 'Y', 'K', 'T1+@0 T1-@(1,1) T2+@(1,1)') 2152
+   ('face class witnessed', 'Y', 'K', 'T1+@0 T1-@(1,1) T2-@0') 2152
+   ('face class witnessed', 'Y', 'K', 'T2+@0 T2-@(-1,0) T3+@(-1,0)') 2704
+   ('face class witnessed', 'Y', 'K', 'T2+@0 T2-@(-1,0) T3-@0') 2704
+   ('face class witnessed', 'Y', 'Ksigma', 'T1+@0 T1-@(0,1) T3+@(0,1)') 2244
+   ('face class witnessed', 'Y', 'Ksigma', 'T1+@0 T1-@(0,1) T3-@0') 2244
+   ('face class witnessed', 'Y', 'Ksigma', 'T1+@0 T1-@(1,1) T2+@(1,1)') 2152
+   ('face class witnessed', 'Y', 'Ksigma', 'T1+@0 T1-@(1,1) T2-@0') 2152
+   ('face class witnessed', 'Y', 'Ksigma', 'T2+@0 T2-@(-1,0) T3+@(-1,0)') 2704
+   ('face class witnessed', 'Y', 'Ksigma', 'T2+@0 T2-@(-1,0) T3-@0') 2704
+   ('linked p4plus row (Q, f) is 2-1-1 with a full-piece two-square source', True) 14200
+   ('p4plus rows', '2-1-1') 36912
+   ('p4plus total rows',) 36912
+   ('type rows', 'A', 'i=1', 's=0', 'X', 'K') 846
+   ('type rows', 'A', 'i=1', 's=0', 'X', 'Ksigma') 846
+   ('type rows', 'A', 'i=1', 's=0', 'Y', 'K') 846
+   ('type rows', 'A', 'i=1', 's=0', 'Y', 'Ksigma') 846
+   ('type rows', 'A', 'i=1', 's=2', 'X', 'K') 846
+   ('type rows', 'A', 'i=1', 's=2', 'X', 'Ksigma') 846
+   ('type rows', 'A', 'i=1', 's=2', 'Y', 'K') 846
+   ('type rows', 'A', 'i=1', 's=2', 'Y', 'Ksigma') 846
+   ('type rows', 'A', 'i=2', 's=0', 'X', 'K') 1306
+   ('type rows', 'A', 'i=2', 's=0', 'X', 'Ksigma') 1306
+   ('type rows', 'A', 'i=2', 's=0', 'Y', 'K') 1306
+   ('type rows', 'A', 'i=2', 's=0', 'Y', 'Ksigma') 1306
+   ('type rows', 'A', 'i=2', 's=2', 'X', 'K') 1306
+   ('type rows', 'A', 'i=2', 's=2', 'X', 'Ksigma') 1306
+   ('type rows', 'A', 'i=2', 's=2', 'Y', 'K') 1306
+   ('type rows', 'A', 'i=2', 's=2', 'Y', 'Ksigma') 1306
+   ('type rows', 'A', 'i=3', 's=0', 'X', 'K') 1398
+   ('type rows', 'A', 'i=3', 's=0', 'X', 'Ksigma') 1398
+   ('type rows', 'A', 'i=3', 's=0', 'Y', 'K') 1398
+   ('type rows', 'A', 'i=3', 's=0', 'Y', 'Ksigma') 1398
+   ('type rows', 'A', 'i=3', 's=2', 'X', 'K') 1398
+   ('type rows', 'A', 'i=3', 's=2', 'X', 'Ksigma') 1398
+   ('type rows', 'A', 'i=3', 's=2', 'Y', 'K') 1398
+   ('type rows', 'A', 'i=3', 's=2', 'Y', 'Ksigma') 1398
+   ('type rows', 'M', 'i=1', 's=0', 'X', 'K') 846
+   ('type rows', 'M', 'i=1', 's=0', 'X', 'Ksigma') 846
+   ('type rows', 'M', 'i=1', 's=0', 'Y', 'K') 846
+   ('type rows', 'M', 'i=1', 's=0', 'Y', 'Ksigma') 846
+   ('type rows', 'M', 'i=1', 's=2', 'X', 'K') 846
+   ('type rows', 'M', 'i=1', 's=2', 'X', 'Ksigma') 846
+   ('type rows', 'M', 'i=1', 's=2', 'Y', 'K') 846
+   ('type rows', 'M', 'i=1', 's=2', 'Y', 'Ksigma') 846
+   ('type rows', 'M', 'i=2', 's=0', 'X', 'K') 1398
+   ('type rows', 'M', 'i=2', 's=0', 'X', 'Ksigma') 1398
+   ('type rows', 'M', 'i=2', 's=0', 'Y', 'K') 1398
+   ('type rows', 'M', 'i=2', 's=0', 'Y', 'Ksigma') 1398
+   ('type rows', 'M', 'i=2', 's=2', 'X', 'K') 1398
+   ('type rows', 'M', 'i=2', 's=2', 'X', 'Ksigma') 1398
+   ('type rows', 'M', 'i=2', 's=2', 'Y', 'K') 1398
+   ('type rows', 'M', 'i=2', 's=2', 'Y', 'Ksigma') 1398
+   ('type rows', 'M', 'i=3', 's=0', 'X', 'K') 1306
+   ('type rows', 'M', 'i=3', 's=0', 'X', 'Ksigma') 1306
+   ('type rows', 'M', 'i=3', 's=0', 'Y', 'K') 1306
+   ('type rows', 'M', 'i=3', 's=0', 'Y', 'Ksigma') 1306
+   ('type rows', 'M', 'i=3', 's=2', 'X', 'K') 1306
+   ('type rows', 'M', 'i=3', 's=2', 'X', 'Ksigma') 1306
+   ('type rows', 'M', 'i=3', 's=2', 'Y', 'K') 1306
+   ('type rows', 'M', 'i=3', 's=2', 'Y', 'Ksigma') 1306
+PASS  X-centred, K: the face at x is a Claim-7.5 face on every even-s non-terminal row  | 14200 rows, 0 P2
+PASS      non-vacuity: all 12 (orientation, i, s) types occur (X, K)  | 12
+PASS  X-centred, Ksigma: the face at x is a Claim-7.5 face on every even-s non-terminal row  | 14200 rows, 0 P2
+PASS      non-vacuity: all 12 (orientation, i, s) types occur (X, Ksigma)  | 12
+PASS  Y-centred, K: the face at x is a Claim-7.5 face on every even-s non-terminal row  | 14200 rows, 0 P2
+PASS      non-vacuity: all 12 (orientation, i, s) types occur (Y, K)  | 12
+PASS  Y-centred, Ksigma: the face at x is a Claim-7.5 face on every even-s non-terminal row  | 14200 rows, 0 P2
+PASS      non-vacuity: all 12 (orientation, i, s) types occur (Y, Ksigma)  | 12
+PASS  cell face (X, K) equals the matched canonical successor on every row
+PASS  no cell-search anomalies
+PASS  every even-s successor's p4plus row is 2-1-1 with a full-piece source
+# RESULT PASS
