@@ -1,5 +1,12 @@
 # L27 M1 on (A2): does the string closed form give g on a tile's boundary layer, and dev at junctions?
 
+**Status note (after L24 LAP.md sec. 8.8).** L24 proved (A2) from (A1) + FD-SG + N <= 1 + the junction chain statement
+(JC), which L21 owns. (A2') below is a **backup route**.
+- Proved: the identity dev(A) = G_{V'}(y) - G_V(y) (sec. 4), and the arc-end steps (sec. 1).
+- [cert]: D = δ_y or (z - x)·e on s_B, and dev(A) = 1, at all 1,152 junctions to c = 300.
+- Open: D(y) <= 1 via the two towers (B's tower against the tower of A's ghost neighbour N).
+- Not covered: the c4 = 0 centre.
+
 Task (orchestrator, after the L27 strings work). At a junction x ∈ U + Λ, with e = y - x:
 
     dev(U) = G_U(y) - G_V(y) = (A_U)_ee - Δ_ee g(x) <= 1 - N_{A→U}(x, y),

@@ -1,0 +1,17 @@
+   ('chain circle is a parent of C', True, 'tiles outside', 1) 8800
+   ('chain circle is a parent of C', True, 'tiles outside', 2) 2304
+   ('chain circle is a unit', False) 4096
+   ('chain circle is a unit', True) 1456
+   ('chain found for both exits', True, 'tiles outside', 1) 4400
+   ('chain found for both exits', True, 'tiles outside', 2) 1152
+   ('chain relation', 'left-lattice nb') 7832
+   ('chain relation', 'unit') 3272
+   ('corner', 'tiles outside', 1, 'u_S', (0, 0)) 4400
+   ('corner', 'tiles outside', 2, 'u_S', (0, 0)) 1152
+   ('levels below S needed (max over exits)', 0) 2624
+   ('levels below S needed (max over exits)', 1) 1544
+   ('levels below S needed (max over exits)', 2) 760
+   ('levels below S needed (max over exits)', 3) 360
+   ('levels below S needed (max over exits)', 4) 168
+   ('levels below S needed (max over exits)', 5) 72
+   ('levels below S needed (max over exits)', 6) 24
