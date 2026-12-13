@@ -68,7 +68,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | obstacle construction PASSES T and W at 3001/4800 (c6ec5bd); 57/2 Hessian built; 11 |P| = 2 phase ambiguities at 3001; now: cap deviation check, (V) gate, internal-tangent family, 7801 |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | identity-free 600 = reproducibility (in-sample); now: R23 fixes (K = 400 listed, in-sample caveat, prereg timing relabel, cite 13.3 termination); 4800 identity-free prereg bb9fa1f queued |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | R23 fixes applied (4afb0a71): 600 identity-free = reproducibility, timing unverifiable, repair termination [proved]; now: 4800 generated-catalogue solve, then 4800 identity-free run per prereg bb9fa1f |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law holds on touching records (58ee3cd); H_thin pre-registered on B_h, W >= 1000 |
 
