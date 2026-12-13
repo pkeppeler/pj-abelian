@@ -1,0 +1,14 @@
+p1_check.py: 4024 circles with 1 < c <= 1500 (lines/L20/gtiles.py tiles)
+  diamond: H4' full isolatetwin holds: 48
+  diamond: no overlap: 2
+  diamond: overlap, H0-H4 and S1-S3 hold; |X| = 2: 48
+  diamond: shape lemma: 50
+  ford: H4' full isolatetwin FAILS (allowed): 896
+  ford: no overlap: 2
+  ford: overlap, H0-H4 and S1-S3 hold; |X| = 2: 896
+  ford: shape lemma: 896
+  general: H4' full isolatetwin holds: 2808
+  general: no overlap: 268
+  general: overlap, H0-H4 and S1-S3 hold; |X| = 2: 2808
+  rho T_1^+ = T_1^- checked: 4024
+RESULT: PASS

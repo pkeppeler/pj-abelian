@@ -1,0 +1,128 @@
+# L23 M5: where our proof uses Annals secs. 5-10, and the status of each use
+
+Files audited (as merged on `claude/sleepy-newton-ik980m` at c2141fe):
+- `lines/L20/general_repair.md` (Lemma A, Theorem R);
+- `lines/L21/P1_single_tiles.md`, `P2_stepB.md`, `P3_chains.md` (with `docs/referee_11.md` sec. 3, the input list);
+- `lines/L21/R2_upper.md`;
+- `lines/L24/LAP.md`.
+
+Status refers to `lines/L23/REPORT.md` (table sec. 1). Numbering as in REPORT.md: every theorem-like environment
+shares one counter per section. In particular c.isolatetwin is Claim 7.9 and l.otile is Lemma 9.8.
+
+**Status key:**
+- OK: the form used is true and has a valid proof (Annals', or Annals' with a fix written in REPORT.md);
+- CERT: the form used is true to c <= 1500 [cert], with no complete proof yet;
+- OUT: outside L23's scope (sec. 4 of Annals), not line-checked by L23;
+- **BLOCKING**: the use is not covered for general c.
+
+## 1. Answers to the four specific questions
+
+1. **c.doubledecomp's triple part when C_4 is C_1's youngest parent** (the 816 ill-posed triples): **not used
+   anywhere.**
+   - All files use only Q_4^- = S_4^+ (P1 (b), P2 (K1), LAP 5, R2_upper 4.2), which is [proved] (REPORT 5.2).
+   - The triples are used only inside Annals' own proof of c.applytop: the rho(F) choices (Q_2^+, T_2^+, T_3^-),
+     (Q_2^+, T_2^+, S_3^-) and the touching pairs for P.ints and P.threes. None contains Q_4^+ or S_4^-, so none is
+     ill-posed (REPORT 5.2; [cert] C96/B96).
+2. **c.isolatetwin's VERTEX form: used once**, in `R2_upper.md` sec. 4.2 step 4(i) ("foot(Q) in int T_0: in the
+   general case by Claim c.isolatetwin (vertex form ...)"). P1 uses only the edge form (E).
+   - Status: **OK.** In my milestone-3 message I said the vertex form's proof was incomplete. That is now closed.
+     The symmetric-curve argument proves the vertex form in the same stroke as the edge form (REPORT 5.4, revised):
+     the segment from a square of Q to a square meeting Q at a single corner v avoids the dual curve, because the
+     curve never passes through lattice vertices.
+   - The proof uses T1 (for C_0 and for (C_1, C_4, C_2, C_3)) and step (ii) of Annals' proof, which says that
+     T_1^+ \ Q_4^- and T_1^- \ S_4^+ share an edge.
+   - Step (ii) fails exactly in the Ford case, where A and B meet only at corners. This is consistent with L21's Ford
+     counterexample to the vertex form.
+   - R2_upper only needs the weaker "no square outside T_0 meets foot(Q)".
+3. **Lemma 10.2's R/S half: not used anywhere.**
+   - L20 cites "Lemma 10.2" only for Lap = 1 on the web (the remark, i.e. the L case).
+   - LAP replaces the R/S half by its own pair lemma F (CERT, owned by L24) and states that it does not use Lemma 10.2.
+   - P1-P3 do not use the Laplacian beyond the lower bounds listed below.
+   - **(M) without the Nbar hypothesis: not used.** LAP's Theorem W uses (M) with Nbar(x) in T0 u T0', and at triple
+     points chooses the diagonal pair, which satisfies it. R2_upper's only mention of (M) is a mis-citation, see 3(a).
+4. **Def. 9.3 with the printed base value Im(z)/2: not used.**
+   - R2_upper sec. 1 uses Im z explicitly (referee 10 erratum), and LAP's c = 1 case uses "the integer quadratic form
+     of A_C plus an affine function", which is the corrected value.
+   - No project script builds odometers from the printed value: gtiles/ref8 build no odometers, and certodo/ref8
+     find them by toppling.
+   - The printed sec. 5 base a-vectors are also unused. No project file uses a-vectors from the base data except
+     `annals_odo.py`, which uses the corrected ones.
+
+## 2. The table
+
+| # | where | Annals statement cited | exact form used | status |
+|---|---|---|---|---|
+| 1 | P1 3.1 (a), (c); P3 4 item 1; R11 input 1; R2_upper 4.2 | Lemma 7.3 T1 (tiles are discs; T_0 \ T_i^+- is a tile) | T_1^+- discs (via C_1); A = T_1^+ \ Q_4^- a disc (T1 for (C_1, C_4, C_2, C_3)); T_0 \ T_i^+- a tile (G3, step 4(iii)) | OK (cert 1500; proof correct, T1 for i = 1 needs the symmetric tilde collection, REPORT 5.3) |
+| 2 | R2_upper 4.2 step 4(iii) | "Annals' proof of T1 gives" T_0 \ (T_1^+ \ Q_4^-) a tile | union of five tilde tiles is a disc | OK: this is literally the published argument ("any 5 tilde tiles"). [cert] `annals_t1x.py 1500`: all 3752 overlapping circles, both signs, PASS |
+| 3 | P1 3.1 (b); P2 (K1); LAP 5; R2_upper 4.2 | c.doubledecomp | Q_4^- = S_4^+ only | OK [proved] REPORT 5.2 |
+| 4 | P1 3.1 (b), (e); P2 (K1); R11 input 2 | c.applytop | T_1^+ \ Q_4^-, T_1^-, T_2^+-, T_3^+- belong to one tiling (non-overlap; only overlap is Q) | OK. [cert] 1500 (C77 on L = i Lambda). The proof uses Lemma 6.1 (fixable footprint gap, REPORT 6), Claim 7.5, the well-posed part of 7.6, and the L^+ argument, whose last inference is fixed (P1 Step 2 / REPORT 5.5). |
+| 5 | P1 3.1 (d) | c.isolatetwin, edge form (E) | every square sharing an edge with Q lies in T_1^+ u T_1^- | OK [proved] REPORT 5.4, given T1 and step (ii) (cert) |
+| 6 | R2_upper 4.2 step 4(i) | c.isolatetwin, vertex form | foot(Q) in int T_0 | OK [proved] REPORT 5.4 (revised), same inputs |
+| 7 | P1 Step 2 | proof of c.applytop, "L^+ is a path" | L^+ is one arc of dQ (P1 re-proves it) | OK (P1's own proof; Annals' last inference fixed) |
+| 8 | P1 3.1, P2, LAP 5, L20 sec. 6, R8 | T6 / "only overlap is T_1^+ n T_1^-" | subtiles overlap only in Q | OK (follows from c.applytop; [cert] annals_odo E96 overlap check) |
+| 9 | P1 3.1 (rho), LAP 6.1 | uniqueness of tiles/odometers up to translation; Lemma 9.5 (l.osym, central symmetry) | rho swaps T_i^+ and T_i^-; x -> h(2cent - x) is an odometer translation | OK. Tiles: immediate from Def. 7.1 by induction. Odometers: [proved] by induction on Def. 9.3. The base (0,0,0,m) maps to (m,0,0,0), which differs by m(1 - y_1 - y_2), affine. Gluing preserves it, since constants are unique given connected intersections. Not separately certified. |
+| 10 | P3 4 item 3; R11 input 3; LAP 2 and 5; R2_upper 1 | Thm 7.4 | T_C + Lambda a tiling by discs; exactly 6 neighbours; no vertex in 4 tiles (T3, c > 1); web connectivity; covering | OK ([cert] 1500 T74, T3; proof correct up to the v_0i -> v_i0 typo, REPORT 5.3) |
+| 11 | P3 4 item 4; R11 input 4; P1 Laplacian note; R2_upper 1; LAP 1 | sec. 9 subodometer restriction (Def. 9.3) | Lap g_C at int of an iterated subtile = that subtile's own Lap; g_C on foot(S) = g_P(. - t) + affine | OK [proved] REPORT 3.2 (row 1'), given Def. 9.3 with the corrected base value and existence (row 15) |
+| 12 | **P1 / P3 / R11 input 5 (G4, G5); R2_upper (LB1)** | **Lemma 10.3, lower bound only (R3)** | Lap g_P >= 3 - k - 1[cent] at k >= 2 points of int T_P, every P | **BLOCKING for general c.** CERT 1500 (annals_odo L103, exact). Published proof invalid (REPORT 4.2). L24 reduces it to F, (M), K2, (J), (*), all CERT. Owned by L24. |
+| 13 | **P3 4 item 6; R11 input 6; L20 Thm R step 2; LAP W; R2_upper (LB2)** | **remark after Lemma 10.2 (web)**, lower bound | Lap g_C >= 1 (LAP: = 1) on the web | **BLOCKING for general c** (narrowly). CERT 1500 (annals_odo WEB). LAP's Theorem W is proved given (M) with the Nbar hypothesis, and (M) is CERT 1500. Its proof needs the diagonal lemma (S2), open, owned by L24 (REPORT 3.3). |
+| 14 | P3 4 item 7; R11 input 7; R2_upper 1; LAP 0, 5 | Lemma 10.1 | Lap g_C Lambda-periodic; g_C quasi-periodic with a_i0 = A_C v_i0; growth g <= q_A + o(\|x\|^2) | OK (REPORT 3.1; [cert] L101) |
+| 15 | P3 4 item 8; R11 input 8; R2_upper 1 | existence of the integer tile odometers and their gluing (Lemma 9.10, Lemma 9.8 main part, secs. 8-10) | an integer g_C with the tile structure exists | M6 (REPORT sec. 9.3-9.5): 9.6's hand check [proved, symbolic]; 9.7 all i [proved, symbolic; i = 2 decomposes differently from i = 3]; string tiles are proper ancestors [proved given 8.1]; 8.1 offsets [proved; sign typo e.rioffset]. Remaining: 8.1's concatenation step (planar lemma, [cited]); diamond base (CERT). Not blocking. |
+| 16 | LAP 2 (FD base of W), LAP 5, 6 (FD circles); R2_upper 2 (c = 4) | sec. 4: Lemmas 4.1, 4.2 (Ford odometer and Laplacian), 4.6 (Diamond) | Lap = 1 on the FD tile boundary; FD patterns | M6 (REPORT sec. 9): Ford W base (Lemma 4.2 first clause): OK (complete proof). Ford 10.3 base (moreover values): Annals proof partial, L13 proves the values it uses; [cert] q <= 38. Diamond W base (Lemma 4.6 boundary clause): **CERT only** (k <= 26; 'analogous computations' not written). Diamond interior: OK (DIAMOND.md D0). sec. 4 = sec. 9 patterns [cert] to 1500. |
+| 17 | P1 3.2, 3.3; P2; R11 input 2 | Lemma 5.1, p.fordlattice, p.diamondlattice, sec. 5 symmetry reduction | lattice rules; Ford/diamond vectors; tiles in other orientations | Lemma 5.1: OK with the corrected base a-vectors ([cert] L51, 1500; the a-vectors do not enter tiles). p.fordlattice: sign slip, conclusion right. p.diamondlattice: read, not separately certified (its vectors are re-derived in P1 3.3). Symmetry reduction: OUT, as P1 states. |
+| 18 | L20 Thm R step 3 | Lemma 4.4 | rigidity implies maximality | superseded by Lemma BR' (R11 fix 3.2); no longer an input |
+| 19 | L20 G4 (sec. 2) | Lemma 10.3, exact value | d = k - s + 1[cent] | superseded: R11 sec. 3 shows only the lower bound (row 12) is needed |
+| 20 | LAP 1 (Lemma 0) | "tile odometers of one circle are unique up to odometer translation" (sentence after Lemma 9.5) | uniqueness | OK (immediate by induction from Def. 9.3; see row 9) |
+
+### 3(a). Citation slips in our own files (cosmetic)
+- `R2_upper.md` sec. 1 justifies the sec. 9 restriction with "L23: Lemma 9.5's 'Moreover' holds with one added
+  hypothesis". The restriction is Def. 9.3 (row 11), proved in REPORT 3.2, and does not use (M). Also, 9.5 should
+  read 9.8 (my old numbering).
+- `general_repair.md` (L20) sec. 6.1 still lists Lemma 4.4 and the exact Lemma 10.3. Both are superseded (rows 18,
+  19), and it predates REPORT.md. Its "Lemma 10.2 (Lap = 1 on the web)" means the remark (row 13), not the
+  statement of 10.2.
+- `general_repair.md` line 216 cites c.isolatetwin as "Q_4^- surrounded by T_1^+ u T_1^-". That is explanatory (F2),
+  not an input.
+
+## 3. Line-check of Lemmas 8.1, 8.2, 9.6, 9.7 (rows 11, 15)
+
+The sec. 9 restriction (row 11) itself uses only Def. 9.3 and existence. These four lemmas enter through existence
+(row 15) and through (M).
+- **Lemma 8.1 (l.boundarystring).**
+  - Statement: the offsets e.rioffset, cent(R_i^+) - cent(T_i^-) = v_ki and cent(T_i^-) - cent(R_i^-) = -v_ji, and
+    the concatenation of strings.
+  - The offsets: I re-derived them from Def. 7.1 and Lemma 5.1(b),(c). They agree with the R_i^t of e.leftdecomp
+    (R_i^+ = R_i^1, R_i^- = R_i^0), as the proof says. [cert] in effect by `annals_fig.py`, whose R tiles are built
+    from these formulas and match the figure.
+  - The concatenation: the Pick argument (a lattice triangle of area det/2 contains no other lattice point) is
+    correct.
+  - The step "the concatenation fails only if the triangle contains another centre" uses the string definition's
+    left half-plane condition and uniqueness of strings. Plausible, not written out.
+  - Verdict: correct with a thin step.
+- **Lemma 8.2 (l.stringpair).**
+  - Uses that the touching graph of T_0 + Lambda is the triangular lattice (Thm 7.4, six neighbours, faces = touching
+    triples). The affine straight-line drawing and the face sequence along the segment are correct.
+  - Consecutive faces share an edge (touching tiles, one per string) or a vertex (a tile in both strings).
+  - The joining path through the intersection of the interiors is asserted. It is valid when consecutive rho(F) are
+    joined inside one touching pair, which T3 gives.
+  - Verdict: correct in outline.
+- **Lemma 9.6 (l.induct-adjacency).**
+  - The reduction (the R_i^t cover dT_0 by T4 and Lemma 6.1; T6 restricts the pairs) is correct.
+  - "It can be checked by hand using the lattice rules that such pairs are left- or subtile-lattice adjacent" is not
+    written out.
+  - Its content for the pairs that occur is [cert] (`annals_96.py 1500`: 18,456 S-pairs, 6,152 R-pairs, 6,152 seam
+    pairs).
+  - Verdict: statement true to 1500; proof omitted by Annals (routine lattice computation). Fixable by writing the
+    computation out; I have not.
+- **Lemma 9.7 (l.odomboundarystring).** See REPORT sec. 7: i = 1 correct, i = 3 correct as an induction, i = 2
+  "similar" (by the 2 <-> 3 symmetry of the rotation, routine). "Interior string tiles are proper ancestors" is
+  asserted after Lemma 8.1, not proved; it is consistent at every seam point to 1500.
+
+None of these is a false statement. The thin steps are routine and do not affect the restriction (row 11), which is
+proved from Def. 9.3 directly.
+
+## 4. Bottom line
+- **BLOCKING for general c:** only rows 12 and 13: the lower bound of Lemma 10.3 (R3), and the web value (via (M)'s
+  diagonal lemma (S2)). Both are owned by L24 and both are [cert] to 1500.
+- Every other cited input is OK, or superseded, or OUT (sec. 4, for which Ford (a2) has an independent proof).
+- None of the ill-posed or false Annals statements (c.doubledecomp's 816 triples, Lemma 10.2's R/S half, (M) without
+  Nbar, Def. 9.3's printed base, the printed sec. 5 a-vectors) is used anywhere in our proof.

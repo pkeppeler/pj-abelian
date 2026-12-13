@@ -1,0 +1,7 @@
+omega_scan: 1681 configurations, radii (1, 10^e2, 10^e3), e2, e3 in [-5, 5] step 0.25
+  (ii) apex sign margin (min, /diam): 7.038e-11; right-angle |cos| max 8.67e-15
+  (E) min |det|/diam^2 of new contact triangles 5.608e-02; min distance of B'_u's circle to the wrong option C_u (relative to r') 4.038e+00; [Y] max |y_s - centroid|/diam 5.60e-08
+  contact-triangle angles in [45.0902, 89.8194] deg (min at radii (1.0, np.float64(1e-05), np.float64(100000.0)))
+  kappa = area(V0)/area(gap) in [0.133585, 0.158876] (min at (1.0, np.float64(1e-05), np.float64(56234.13251903491))); area(gap)/area(T) <= 1.425878; area(V0)/area(T) in [0.190476, 0.190476]
+  identities: max |area(Delta_s)/area(T) - k_s/k_0| 2.64e-08; max |area(y-triangle)/area(T) - 1/3| 1.92e-08; max |angle_T(x_u) - theta_u/2| 1.73e-14 rad; max |kappa - 4k0/(3(7k0+3 sum k))| 7.64e-09
+RESULT: PASS

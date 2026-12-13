@@ -17,15 +17,37 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 7b0c992 merged (CI 49038228886): Y-side objects + S1-S4 stated; 19 band-0 leaves + 1 end-to-end; cost measured (ystrict ~35-45 CPU-h, yside_hex 100s of h; needs reflective checker); idle pending decision |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | DONE (b75f2bf merged): PROOF.md "complete; refereed (3a, 3b); all findings closed", trust base sec. 0.1 |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | M2+M3 merged (efcb133, CI green): 19 band-0 leaves via checker (~0.5 s each), one faithfulness chain end to end; next M4 all of ystrict |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | PROOF.md two halves applied (cd9d18a merged): upper complete on trust base (a1 only); lower conditional on (a2) all circles |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
 | R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0 + follow-up f20a996, merged): no class A; B1-B3, C1-C5 closed (L10 d2f1c69, L9 dc9eec2) |
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | DONE (e560ee2, 411fd6e; degenerate fans 0853b6f, merged): FI-Y B fixed by run (1210 rel.), FII-Y no issue |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
-| L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | DONE (9e58055 merged): main result not found in print; Apollonian curve facts known (de Rham 1947/1959, Baake-Coons, Protasov); seam family a+b+sqrt(ab)=1 not found |
-| L13 | (starting) | claude/line-L13-citations | citation hardening C1-C3 (brief below) |
+| LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | librarian, full network: SWEEP.md 8362265 merged; requests routed via orchestrator (its brief forbids direct contact; push only to its own branch) |
+| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | Ford repair final (27c739b, merged): R7 fixes F1-F5 applied; PASS q<=64 |
+| L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | M1 merged (3b48853); e924a7a merged: caps pre-registered for 19200/24000/28800 (13084/16355/19625, from h plus empirical offset band); (U-V)/L table, V <= U at 5 widths, max ~0.2-0.28L; 19200/24000 runs in flight |
+| L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | CLOSED (0ebddd1, tree imported): patches 76-78% exact, patterns = LPS, integer-data laws, defect lines exact; contact points (about 2 integers per patch) not predictable from the continuum; 22-23% of cells undescribed |
+| L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d), d807f37 merged: comparison Lemma C [proved, orch-checked]; (N1) reduced to two explicit integer barriers within O(L) at one axis point, not built. c(W) certified to ~1460. IDLE |
+| L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | DONE (42a7603 merged): Kaiser L_m measured = (2m+1)(1-1/tau) +-1.2; rho=1 needs only a Lemma G variant + cell-level rigidity (9.3a); general rho not a theorem |
+| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | DONE (4cf8ea6, eca7420 merged): hierarchical per-interstice generation works; child integer data not fixed by parent at cusps (+-1-2); bend exponent 1.30564 |
+| R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
+| R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | DONE (ae5725f merged): Claim false as printed (v2-v4; no erratum), gap genuine; chain-induction repair for all Ford circles (q<=64 real, m<=40 synthetic); tile-free cert sound |
+| L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | DONE (05afd19, a5eb9fb, 18353ad merged; refereed by R6, findings closed): K1 proved mod C2 (no LPS); K2 = 1-1/tau conditional on (a2) |
+| L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | DONE, refereed by R8 (no fatal error; R8 fixes applied in b3972fc, merged) (e9561f1 merged): Lemma A + Thm R proved; (a2) cert c<=600 (crosscheck PASS 1228 circles); G1-G5 cert c<=1500; G2,G3,G5 open in general |
+| R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
+| R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
+| R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1-P3 DONE (R9, R11). Mass Lemma [proved, R12 PASS]. K3 M1 (2777641); independent check of F, (J), identity to 600 (198be63) agrees with L24; transport route stopped (386bb1f). NOW: prove no k >= 4 W point and k(cent) = 2; then decide on descent for SE-i |
+| L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M1-M4 merged (10.2 false / 10.3 proof invalid, CONFIRMED R10; (M); Lemma 7.3 / Thm 7.4 true to 1500); M5 (a64d531): USES.md, only 10.3 lower bound and web (S2) block general c; isolatetwin both forms proved. NOW M6: sec. 4 Lemmas 4.1/4.2/4.6 line-check, then existence gaps (8.1, 9.6, 9.7) to [proved] |
+| R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
+| R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1 (1336bde); 3ae1984: W at seam ends given (M) with hypothesis; Lemma 10.3 [proved] from pair lemma F + combinatorial certs + Mass Lemma. d9dfc1b: seam-end lemma SE [cert 300] gives K3 and the stalled half of F; W/K2 needs SE + F for all touching pairs. NOW: joint hypothesis H(c) and its induction step |
+| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | STARTED: chain existence, K2 and (M) in chain form ((S2)); combinatorial half of the 10.3 repair |
+| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | STARTED: comparison / potential-theory route to the core of H(c) (SE-i, SE-ii, SG, MT0) |
+| R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
+| R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED (310b925): no FAIL; chain W + K2 + (LB) + Mass Lemma => Lap g_C = P_C proved; open inputs exactly K2, (LB), (M) chain form; fixes F1-F12 sent |
 
 ---
 
@@ -292,3 +314,140 @@ it would take months or more. Instead, harden each cited input in order of risk:
 5. C2, C3 (textbook): pin exact statements and hypotheses, and say what Mathlib has.
 Deliverable: docs/citations_hardening.md (per item: statement used, where, status of the published proof, our hardening,
 residual risk), with proofs and scripts in lines/L13/. A fresh referee checks item 1 afterwards.
+
+## L14-L18: toward the exact finite grid  (user request, 2026-12-13)
+
+The user asked why the exact grid cannot be solved from equations, and asked for the parts to be pursued in parallel.
+This is open research: no exact description of a sandpile identity on a rectangle is known. Footholds:
+* LPS Annals gives exact periodic integer patterns for every Apollonian Hessian.
+* L1 sees structured one-row defect lines.
+* P0/Y0 contacts sit exactly at half-integer lattice points.
+
+Each line targets concrete, testable rules, validated cell by cell against verified identities.
+
+* **L14, continuum-seeded exact generator** (`claude/line-L14-generator`): build an evaluator for W^2 u*(x/W), seed
+  L1's least-action solver with it, and measure the margin and speedup at 4800, 9600 and 16800. Go beyond 16800 if it pays.
+* **L15, exact patch structure** (`claude/line-L15-patches`, full network): segment verified identities into patches.
+  For each: the Hessian, the exact periodic pattern (LPS Annals), and the integer linear part, constant and phase. Find
+  the rounding rule for that integer data. Find the defect lines between patches. Target: every cell of every patch
+  above size s predicted exactly.
+* **L16, exact switch row** (`claude/line-L16-switchrow`): make the switch row for each verified W computer-proved
+  (cap extraction vs the Lean definition of c(W)). Collect consecutive-W data for c(W) and find the structure of
+  c(W) - h(W+1). Target: an exact rule, or a proved bound |c(W) - h(W+1)| <= C.
+* **L17, square and pillar regime from first principles** (`claude/line-L17-square`): construct u* for 1 <= rho < rho*,
+  starting from L5's two-mode corner. Derive the pillar rates, the side 1 - 1/tau and the pinch, and state what is
+  proved, certified or measured.
+* **L18, fractal regions at finite W** (`claude/line-L18-fractal`): find down to what piece size finite boards follow
+  the Apollonian fill. Characterise the residue: area vs W, structure, and locality (whether a local least-action
+  solve inside small gap regions reproduces the exact cells). Decide whether a piece-by-piece exact generator is plausible.
+
+## L19: Kaiser's open question, rigorously  (branch `claude/line-L19-kaiser`, full network)
+
+Why: Kaiser (arXiv 2612.11003, sec. 7) asks for lim L_m/(2m), where L_m is the side of the largest concentric all-2
+square of the identity on Q_m = {-m..m-1}^2. L17 measured L_m = (2m+1)(1 - 1/tau) to within 1.2 cells at 2m = 300..2400,
+and showed the rho = 1 continuum solution u_1 = u*_1 needs no new certificate, only a written variant of Lemma G. What is
+missing is cell-level rigidity: uniform convergence does not control every cell (L17 NOTES 9.3).
+
+Tasks: (1) the rho = 1 Lemma G variant, written; (2) read Kaiser secs. 3-6 (the axis/diagonal characterisation of the
+central constant region, and quadratic growth beyond it from burning) and decide whether they combine with the continuum
+limit to give lim L_m/(2m) = 1 - 1/tau, both directions; (3) write the theorem with explicit dependencies (including
+C1(a), now under review), or report precisely what fails.
+
+## L20: maximality for general circles (repair of Annals Lemma 10.5)  (branch `claude/line-L20-maximality`, full network)
+
+Why: the lower half of the main theorem, and L19's answer to Kaiser's question, both need (a2), maximality of the
+Annals odometer for every circle of the band packing. Its published proof has a gap: the Prop. 4.3 Claim is false at
+q = 3 (L13 ad774f6; referees 4 and 5). Referee 5 repaired the Ford case by chain induction (docs/referee_5.md sec. 3;
+L13 writes it up). Non-Ford gasket circles are certified only to curvature 150.
+
+Task: extend the chain induction to the general tiles of Annals secs. 5-10 (Lemma 10.5): the analogue of Step A (arms of
+the web burn from anchored endpoints, using Lemmas 10.2-10.3 and the general tile topology of Lemma 7.3) and Step B
+(leftover interiors split into chains of smaller tiles). Test every candidate lemma exhaustively on real tiles before
+proving it; report the smallest counterexample to anything that fails.
+
+## L21-L23: closing (a2) for every circle  (after referee 8, 2026-12-13)
+
+Why: the lower half of the main theorem needs (a2), maximality of the Annals odometer, for every circle of the band
+packing. After L20 (Lemma A, Theorem R) and referee 8 (docs/referee_8.md), (a2) follows from G1-G5 for every cluster
+that Theorem R's recursion produces, plus cited Annals inputs. It is certified for c <= 600 (odometer cross-check)
+and G1-G5 are certified for c <= 1500. What is still open in general:
+- single tiles: only |X| = 2 (referee 8 sec. 6; G2, G3, G4 and G5 without overlap are proved);
+- the Step B classification: every group the recursion produces is a chain (one circle, arithmetic offsets,
+  consecutive copies overlapping in exactly one shared sub-piece), [cert] only (L20 sec. 4);
+- G2, G3, G5 and the overlap half of G4 for chains (L20 sec. 5, chain layout lemma (L1)-(L3));
+- the cited Annals inputs for general c (Lemma 7.3 and its proof, Thm 7.4, secs. 8-9, Lemma 10.1, the web remark,
+  Lemma 10.3): cited, not line-checked. Annals Prop. 4.3's Claim was false, so these get line-checked too.
+
+### L21: topological route  (branch `claude/line-L21-chains`, full network)
+Prove, in this order: (P1) |X| = 2 for single tiles, from the double decomposition in the proof of Annals Lemma 7.3;
+(P2) the Step B classification; (P3) the chain layout lemma, giving G2-G5 for chains. Route: Annals' own topology
+(Lemma 6.1 and the proof of Lemma 7.3), applied to the tiling with the chain's translates added.
+
+### L22: finite-type route  (branch `claude/line-L22-finitetype`)
+Decide whether the layout of a chain near each seam tip, corner and junction depends only on finite combinatorial
+data (for example the order type of (c, c_1, ..., c_4) and its parents'), once arm lengths are normalised. If it
+does, state and prove the normalisation lemma, enumerate the types, and check G2-G5 for each, which gives a
+computer-assisted proof. Kill criterion: if the normalised type count still grows up to c = 1500, report that and
+stop. Also test whether some other grouping of sub-pieces avoids chains longer than 2.
+
+### L23: line-check of the Annals inputs  (branch `claude/line-L23-annals`, full network)
+Line-check, from the arXiv LaTeX of 1309.3267, each Annals statement that the general-circle proof uses: Lemma 7.3
+(T1-T6) and its proof (double decomposition, isolated twin), Thm 7.4, secs. 8-9 (odometer construction and
+subodometer restriction), Lemma 10.1, the remark after Lemma 10.2 (Lap = 1 on the web), and Lemma 10.3. For each,
+report one of: correct as written; correct with a fixable gap (give the fix); or false (give the smallest
+counterexample). Machine-check each claim on real tiles to c <= 1500 wherever it is checkable.
+
+All three: test every candidate lemma on real tiles before proving it (lines/L20/gtiles.py and
+analysis/referee_8/ref8_tiles.py; the two implementations share no code). Mark each claim [proved], [cert] or
+[cited]. Report the smallest counterexample to anything that fails. Edit only lines/L2x/.
+
+## L24: repair of Annals Lemma 10.3  (branch `claude/line-L24-lap`, full network)
+
+Why: L23 (bf3f212) reports that Annals Lemma 10.2 is false as stated (R/S half; smallest counterexample the diamond
+c = 12) and that the published proof of Lemma 10.3 fails in three of its four cases, while the statement holds for
+c <= 1500. For general circles, (a1) (Lap g_C <= 1, upper bound) and the deficit bound of Lemma A (lower bound) rest on
+Lemma 10.3. Referee 10 audits L23 in parallel.
+Task, in order: (R1) a correct replacement for Lemma 10.2, starting from L23's "Lemma 10.2*"; (R2) Lap g_C <= 1 at
+every k >= 2 interior point, for every circle; (R3) Lap g_C >= 3 - k - 1[cent] there; (R4) the full equality.
+
+
+## R12: referee for the Lemma 10.3 repair  (branch `claude/referee-12`, full network)
+
+Audits the finished parts of the repair of Annals Lemma 10.3 (whose published proof referee 10 found broken):
+- L24's Theorem W (Lap = 1 on the web, given the Moreover clause (M) of Lemma 9.8), the corrected pair lemma
+  10.2-GA, the ghost-rule equivalence, Lemma CNT, and the reduction "W + K2 + one-sided junction bound => Lemma 10.3";
+- L21's domination reduction R2-red, the Mass Lemma (Euler's formula) and Route B.
+Out of scope: K2 chain existence and the junction bound (open), (D)/MT0 (certified only) and (M) (L23).
+Deliverable: docs/referee_12.md with per-item verdicts, the final list of open and cited inputs, citations checked
+against the LaTeX, and an independent machine check with its own odometer to c >= 600.
+
+## L25: chain existence (K2 and (M) in chain form)  (branch `claude/line-L25-chains`, full-network environment)
+
+Why: referee 12 (docs/referee_12.md sec. 2.4) reduced the Lemma 10.3 repair to three open inputs. Two of them, K2 and
+(M) in chain form, are purely combinatorial statements about the Annals tile hierarchy (no odometer values). L24's
+pairsall (2d5d0ba) showed they do not follow from the analytic hypothesis H(c), so they need their own proof. They
+are the same kind of problem as L21's P1-P3 (tile topology, refereed by R9/R11).
+
+Targets, for every generic circle C0 (c0 > 1, not Ford/Diamond):
+- **K2:** for x in int T0 with k(x) = 2 and x != cent(T0), a chain of pieces of one smaller circle C' (left-lattice
+  adjacent, hence one global extension by LAP Lemma 0) covers N̄(x), with x on the boundary of a member.
+- **(M) in chain form:** for x on ∂T0 (a seam point of T0 and a neighbour T0', including seam ends via the diagonal
+  pair of LAP sec. 2), a chain of one smaller circle covers N̄(x), with x on a member's boundary. Its core is L23's
+  diagonal lemma (S2), lines/L23/REPORT.md sec. 3.3.
+Inputs: LAP.md secs. 1-2 and the "which chains occur" data under K2; thick.py / thickweb.py; L23 REPORT 3.3,
+annals_moreover.py; L21 P1-P3 and K1; Annals secs. 7-9 (double decomposition, Lemmas 9.6-9.8, boundary strings).
+Out of scope: H(c), SE, F (L24 and L21).
+
+## L26: comparison route to the core of H(c)  (branch `claude/line-L26-comparison`, full-network environment)
+
+Why: after referee 12 and L24's 2d5d0ba/d0c165d, the analytic half of the Lemma 10.3 repair is one joint induction
+hypothesis H(c) (LAP.md sec. 8.2). Its open core is SE-i, SE-ii and SG for the new circle, and |D| <= 1 at uncovered
+edges. L24 attacks it through the tile decomposition / boundary strings; L21 by descent, on the K3 piece only.
+L26 is a third, methodologically different attack: maximum principle, comparison and discrete potential theory.
+- In the induction on c, every smaller circle C' already satisfies Lap G' = P_{C'} on all of Z^2 (referee 12, F10).
+- At a seam end, D = G_A - G_B vanishes on T(A) ∩ T(B), since both equal g there. It is integer-valued, has known
+  Laplacian P_A - P_B, and is quasi-periodic (Lemma 10.1).
+- SE-i/SE-ii ask for its value one step off that zero set; SG and F ask similar one-step questions.
+- MT0 (g <= G_S on T0, [cert] 1500) is a comparison statement of the same kind.
+Target: a proof of any one of SE-i, SE-ii, SG or MT0 for the new circle from the induction hypothesis. Failing that,
+a precise reason why comparison arguments cannot see these values.

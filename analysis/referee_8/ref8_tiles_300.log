@@ -1,0 +1,18 @@
+ref8_tiles.py: K=300, odometer cross-check for c <= 300
+  circles: 498
+  clusters: 16746
+  deficit-1 points: 44446
+  group size 1: 8822
+  group size 2: 4666
+  group size 3: 1368
+  group size 4+: 1392
+  odometer match: 498
+  single no-overlap: d=1 only at the centre: 6254
+  single overlap: local lemma and |X| = 2 verified: 3066
+  single: #d1=1, #rho-orbits=1, centre in W=True, centre on Sigma edge=False: 6254
+  single: #d1=2, #rho-orbits=1, centre in W=False, centre on Sigma edge=False: 3066
+RESULT: PASS
+
+real	0m15.278s
+user	0m15.184s
+sys	0m0.031s

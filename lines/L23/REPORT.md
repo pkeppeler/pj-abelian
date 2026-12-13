@@ -1,0 +1,593 @@
+# L23: line-check of the Annals inputs (Lemma 7.3, Thm 7.4, secs. 8-9, Lemmas 10.1-10.3)
+
+Brief: `docs/lines.md`, section L23. Background: `docs/referee_8.md` secs. 2, 3, 8 and `lines/L20/general_repair.md`
+sec. 6, which list the Annals statements that the general-circle proof of (a2) cites.
+
+Source: Levine-Pegden-Smart, *The Apollonian structure of integer superharmonic matrices*, Ann. of Math. 186 (2017),
+arXiv 1309.3267 v4 ("Annals"), read from the arXiv LaTeX (`gamma.tex`, figure sources `tile4.tikz`, `tile5.tikz`).
+The source sits in a scratch directory outside the repo and is not committed. This file has summaries and short
+quotes only. Numbering is counted from the `\section` commands; every theorem-like environment (lemma, claim, remark,
+definition, ...) shares one counter per section. My milestone messages 1-2 numbered sec. 9 wrongly (9.1 gluing,
+9.2 d.O0, 9.5 otile, 9.6 hasodom); the correct numbers are: Lemma 5.1 `l.lattice`, Lemma 5.2 `l.lattice1`, Lemma 6.1 `l.topological`, Def. 7.1, Lemma 7.2
+`l.prototile`, Lemma 7.3 `l.tiling`, Thm 7.4 `t.Lambdatiling`, Claims 7.5 `c.outtouch`, 7.6 `c.doubledecomp`,
+7.7 `c.applytop`, 7.9 `c.isolatetwin` (7.8 and 7.10 are remarks), Lemma 8.1 `l.boundarystring`, Lemma 8.2 `l.stringpair`, Def. 9.1 `d.comp`,
+Lemma 9.2 `l.gluing`, Def. 9.3 `d.O0`, Lemma 9.6 `l.induct-adjacency`, Lemma 9.7 `l.odomboundarystring`,
+Lemma 9.8 `l.otile`, Lemma 9.10 `l.hasodom`, Lemma 10.1 `l.periodic`, Lemma 10.2 `l.web`, Lemma 10.3 `l.interior`.
+
+Labels: **[proved]** proof written here; **[cert]** exact computation, with script, range and log;
+**[cited]** taken from Annals without a complete check here.
+
+## 0. Summary
+
+1. **The conclusions hold on every real tile up to c = 1500** [cert]. `annals_odo.py` is a third implementation
+   (it imports nothing from gtiles or ref8_tiles). It runs the Annals construction literally for all 4024 circles
+   of one vertical period with 1 < c <= 1500:
+   - tile odometers glued from subodometers (Def. 9.3), with gluing constants found and then checked;
+   - the global odometer glued from the six left-lattice translates (Lemma 10.1).
+
+   It checks the Laplacian of the result against the Lemma 10.3 rule, the k <= 1 restriction rule and the web
+   remark. All pass, and the pattern agrees with `gtiles.py` on every circle. This extends the c <= 600 odometer
+   cross-check (`lines/L20/crosscheck.py`) to c <= 1500.
+2. **Annals Lemma 10.2 is false as stated** (its right/subtile-lattice half). Smallest counterexample: c = 12
+   (sec. 4.1). The left-lattice half, and the "1" half of the right/subtile case, hold in every test.
+3. **The published proof of Lemma 10.3 is invalid.** It rests on Lemma 10.2, and three of its four cases fail on
+   real tiles independently of that (smallest counterexamples c = 28, 33, 52; sec. 4.2). The statement of 10.3 is
+   true to c = 1500 [cert]. **For general c, Lemma 10.3 has no valid proof**, and I do not have a repair.
+   - Through Lemma 10.3, the same holds for the superharmonicity Δg_C <= 1 of the Annals odometers (our (a1)) and
+     for the Laplacian values that Theorem R / Lemma A need (our (a2)).
+   - Both are now [cert] for c <= 1500 and unproved beyond.
+4. **Sec. 7 is sound** on everything machine-checkable to c = 1500:
+   - Lemma 7.3 (T1-T6), Thm 7.4, Claims 7.5-7.7, 7.9 and the L^+ path claim all hold [cert];
+   - the 18-tile layout of Fig. `f.righttile` is the actual layout of every circle in scope.
+
+   The proof has fixable gaps: the footprint convention in Lemma 6.1, and Claim 7.6 being ill-posed when C_4 is
+   the youngest parent of C_1. There are also typos: Thm 7.4's proof uses v_0i for v_i0.
+5. **Errata in the definitions** (fixable; secs. 5 and 9):
+   - the base a-vectors printed in sec. 5 contradict Lemma 5.1(d);
+   - the base value of the unit-circle odometer in Def. 9.3 is off by a factor 2.
+
+   With the printed values the construction fails at c = 4 (sec. 2).
+
+## 1. Verdict table
+
+| # | statement | verdict | evidence |
+|---|---|---|---|
+| 1 | **Lemma 10.3** (Lap g = 3 - k - 1[cent] for k >= 2) | **statement true to c = 1500; published proof invalid; no proof for general c** | [cert] `annals_odo.py 1500` (L103); proof failures [cert] `annals_web.py 1500`, sec. 4.2 |
+| 1' | k <= 1 rule (sec. 9 subodometer restriction) | **correct** (given Def. 9.3) | [proved] sec. 3.2; [cert] `annals_odo.py 1500` (K01) |
+| 1'' | convention: degenerate subtiles not counted in k | **moot**: degenerate footprints always lie on dT0 | [proved] from T1; [cert] 0 interior occurrences to 1500 |
+| 2 | **Lemma 10.2** (adjacency Laplacian lemma) | **FALSE as stated** (R/S half); L half and "1" half true in all tests | [cert] `annals_web.py 1500`: 127,440 counterexamples; smallest c = 12, checked by hand (sec. 4.1) |
+| 3 | **remark after 10.2** (Lap g = 1 on the web) | **statement true to 1500; proof correct with a fixable gap** (Lemma 9.8 "Moreover" needs Nbar(x) in T0 u T0') | [cert] `annals_odo.py 1500` (WEB), `annals_moreover.py 1500`; sec. 3.3 |
+| 4 | **Lemma 10.1** (periodic global odometer) | **correct** (typos in Lemma 9.2's proof) | [cert] `annals_odo.py 1500` (L101); proof read, sec. 3.1 |
+| 5 | **Lemma 7.3** T1-T6 | **statements true to c = 1500; proof correct with fixable gaps** | [cert] `annals_tiles73.py 1500`; sec. 5 |
+| 5a | Claim 7.5 (c.outtouch) | correct (adjacency = shared boundary portion) | [cert] 1500 |
+| 5b | Claim 7.6 (c.doubledecomp), Q_4^- = S_4^+ | Q_4^- = S_4^+ [proved]; triple claim **ill-posed** when C_4 is C_1's youngest parent (Q_4^+-, S_4^+- then overlap); every use in the proof holds | [proved] sec. 5.2; [cert] 1500 |
+| 5c | Claim 7.7 (c.applytop) | correct on real tiles | [cert] 1500 (tilde tiling on L = i Lambda) |
+| 5d | Claim 7.9 (c.isolatetwin), L^+ is a path | claimed only outside Ford/Diamond (excluded by the text). Both forms true; proof correct with a fixable gap (fix covers both forms) | [cert] 1500; [proved] fix sec. 5.4 |
+| 6 | **Thm 7.4** (T_C + Lambda_C a tiling by discs, 6 neighbours) | **correct** (proof typo v_0i for v_i0) | [cert] `annals_tiles73.py 1500` (T74), and gtiles / ref8 |
+| 7 | **Lemma 6.1** (topological lemma) | **correct with a fixable gap** (footprint as induced subgraph; use the square-edge graph) | [proved] fix, sec. 6; [cert] no chord edges or phantom squares on any tile to 1500 |
+| 8 | **Lemma 5.1** (lattice rules), Lemma 5.2 | **correct, given the corrected base a-vectors** (the printed ones break (d)) | [proved] base fix, sec. 2; [cert] `annals_tiles73.py 1500` (L51) |
+| 9 | Lemma 7.2 (prototiles) | correct | [cert] `annals_odo.py 1500` (L72) |
+| 10 | **Def. 9.3** (tile odometers) | **base value wrong** (Im(z)/2 should be Im(z)) | [proved] sec. 2 |
+| 11 | **Lemma 9.10** (existence of tile odometers) | **statement true to 1500; proof correct with fixable gaps** (missing slope consistency, proved here) | [cert] `annals_odo.py 1500` (E96, SLOPE), `annals_96.py 1500`; [proved] sec. 3.4 |
+| 12 | Lemma 9.8 (left-lattice compatibility) and its Moreover clause (M) | compatibility true to 1500. (M) **false as stated** (12,504 seam-end points); **true with Nbar(x) in T0 u T0'**, even with C_i string tiles; the published one-sentence proof is **inadequate** (the diagonal lemma (S2) is missing) | [cert] `annals_odo.py` (L101), `annals_moreover.py 1500`; sec. 3.3 |
+| 13 | Lemmas 8.1, 8.2, 9.6, 9.7 (boundary strings) | read; no error found; [cited] beyond their consequences, which are [cert] through 9.8/9.10/10.1 | sec. 7 |
+| 14 | well-definedness of v(C,C') (sec. 5) | only up to a common sign of (v, a); harmless (every adjacency relation is sign-symmetric) | [cert] `annals_web.py` WELLDEF |
+
+## 2. Sec. 5 and Def. 9.3: errata in the base data [proved, cert]
+
+**Base a-vectors.**
+- The paper sets, for the base quadruple ((1,1+2z),(1,1+2z+2i),(0,1),(0,-1)): a(C3,C2) = 1, a(C2,C1) = z,
+  a(C1,C3) = -1-z.
+- Its proof of Lemma 5.1(d) (`e.lattice.matrix`: 2 v_ij a_ij = w_i + w_j, w = c times the centre, the unit normal
+  for a line) begins "we first observe that it holds for the base case". It does not:
+  - with v21 = 1 it forces a21 = (w2 + w1)/2 = (1 + 1 + 2z + 2i)/2 = 1 + z + i, not z;
+  - with v13 = -1 it forces a13 = -(w1 + w3)/2 = -z - i, not -1-z;
+  - then a32 = -1 by (a).
+- With the printed values, the successor rule gives a_i0 != A_C v_i0 already for both circles of curvature 4 and for
+  most circles after that (`annals_odo.py 100 --paper-base`, log `annals_odo_paperbase.log`: FAIL at c = 4, 4, 9).
+- A brute-force search over small base triples finds (1+i, -1, -i) as the only one that works at z = 0.
+- With it, Lemma 5.1(a), (d), (e) hold for all six tangent pairs of every quadruple to c = 1500
+  (`annals_tiles73.py`, L51), and a_i0 = A_C v_i0 (Lemma 5.2) holds exactly.
+
+**Base odometer value.** Def. 9.3 gives the unit circle (1, 1+2z) the odometer 0, 0, 0, Im(z)/2 on 0, 1, i, 1+i.
+- For the unit circle, L_C = Z^2, so an odometer is q_A(x) + b.x + const exactly.
+- Its mixed difference h(1+i) - h(1) - h(i) + h(0) is therefore (A_C)_12.
+- With centre 1 + 2z = (1+2k) + 2mi (k = Re z, m = Im z): A_C = (1/2)[[2+2k, 2m], [2m, -2k]], so (A_C)_12 = m = Im z.
+- The printed Im(z)/2 is not even an integer for the unit circle (1, 1+2i) of the base period.
+- We use Im(z); the check BASE in `annals_odo.py` asserts it.
+
+**Well-definedness.**
+- Sec. 5 says the recursion assigns v(C,C') "well-defined" to every tangent pair. In fact different quadruples
+  give some pairs (v, a) and others (-v, -a) (e.g. both unit circles; a line and a Ford circle).
+- Lemma 5.1(d) fixes (v, a) only up to a common sign.
+- This is harmless. Left/right-lattice adjacency uses +-v with matching +-a, and subtile-lattice adjacency uses
+  i^s(v_i0 + v_0i) with (-i)^s(...), so a common sign change is absorbed by s -> s + 2.
+- `annals_web.py` stores both signs and checks that no other disagreement occurs (WELLDEF).
+
+## 3. Secs. 9-10: what is correct
+
+### 3.1 Lemma 10.1 [cert, proof read]
+- The proof glues the translates h(k,l) = h(x - k v10 - l v20) + (k a10 + l a20).x by Lemma 9.2, then extends
+  the cocycle g(x+v) = g(x) + a.x + g(v) from the generators to Lambda. The extension is the usual one: if it holds
+  for v and w, then setting x = v gives g(v+w) = g(v) + v^T A w + g(w), and so it holds for v + w. Correct.
+- Lemma 9.2's proof has typos:
+  - the cycle identity should read d(h0,h1) + d(h1,h2) + d(h2,h0) = 0;
+  - the glued function should be h(x) + f(T(h)), not h0(x - y) + f(T(h)), which drops the linear term.
+- Certified for c <= 1500 (`annals_odo.py`, L101):
+  - each of the six translates by +-(v_i0, a_i0) is compatible with h0, meeting it in >= 2 vertices;
+  - the translates are pairwise consistent (no cocycle defect);
+  - a_i0 = A_C v_i0 exactly;
+  - every neighbour of a vertex of T0 is covered by T0 and its six neighbours;
+  - Lap g is Lambda-periodic with period sum 1 = c tr A_C;
+  - Lap g <= 1.
+
+### 3.2 The k <= 1 rule [proved]
+Let x in int T0 with k(x) <= 1, where k counts the non-degenerate subtiles whose boundary contains x.
+- If k = 0, then x lies in the footprint of some subtile and on no boundary, so x is interior to it.
+- If k = 1, then x is on dA for exactly one A. Some square at x is not in A, since x is interior to T0. That square
+  lies in some other subtile B, and x is not on dB, so x is in int B.
+- In both cases Nbar(x) lies in the domain of the subodometer h_B. By Def. 9.3, g = h_B + const there.
+- h_B is h_P(x - t) + alpha.x + b, and alpha.x is harmonic, so Lap g(x) = Lap h_P(x - t). That is the parent's
+  pattern at the corresponding interior point, recursively.
+
+[cert] `annals_odo.py 1500` (K01) checks this value against the glued g at every such point.
+
+**Degenerate subtiles.** T1 for a degenerate T_i^+- says T0 \ T_i^+- = T0 touches T_i^+-. For a degenerate tile,
+"touches" means foot(T_i^+-) is in dT0. So degenerate footprints never lie in int T0, and whether they count
+towards k is irrelevant [proved; cert: 0 occurrences to 1500].
+
+### 3.3 The web remark and the Moreover clause of Lemma 9.8 [cert; proof correct with a fixable gap]
+- Lap g = 1 at every boundary vertex of T0, for c <= 1500 [cert, WEB]. Independently, the left-lattice case of
+  Lemma 10.2 holds in all 981,572 instances tested (`annals_web.py 1500`).
+- Annals proves it as the left-lattice case of Lemma 10.2, by induction through the "Moreover" clause of Lemma 9.8
+  (l.otile), referred to below as (M): if c_i > 1, any vertex x in T(h0) n T(h0') lies, together with all of its
+  lattice neighbours, in the union of the domains of some pair of proper ancestor odometers of h0 and h0' which are
+  left-lattice adjacent.
+- Its whole justification is one sentence: c_i > 1 implies that no vertex lies in 4 tiles of the T_i + Lambda_{C_i}
+  tiling, "justifying the Moreover clause".
+
+**(M) as stated is FALSE** [cert]. At the two ends of every seam T0 n T0', Nbar(x) is not contained in T0 u T0'
+(a third tile of the tiling meets x), so it cannot lie in two sub-pieces. Up to c = 1500 there are 12,504 such
+points (`annals_moreover.py 1500`, log `annals_moreover_1500.log`). The smallest is the Diamond circle c = 12,
+w = 17+12i, u = v_10 = 4, x = (2,-1).
+
+**(M) with the hypothesis Nbar(x) in T(h0) u T(h0') is TRUE to c = 1500** [cert], at all 429,764 seam points. That
+hypothesis is exactly the one Lemma 10.2 assumes; at a triple point of the tiling one uses the diagonal pair of
+tiles.
+- Moreover, the pair can always be taken from the C_i boundary strings: two string tiles of circle C_i, one of T0 and
+  one of T0', left-lattice adjacent, with squares on a common diagonal at x (hence covering Nbar(x)). This holds at
+  all 429,764 points.
+- Following (M) down, the recursion always ends at a left-lattice pair along a parent of curvature 1 (309,312 points)
+  or 0 (120,452). The paper names only the c_i = 1 base case; the c_i = 0 (Ford) case is dismissed in Lemma 9.8 as
+  "easy to verify from sec. 4" and should be named in 10.2 as well.
+
+**The published sentence does NOT prove (M).**
+- It bounds the number of C_i-tiles meeting at x (at most 3), and the body of Lemma 9.8 shows that touching string
+  tiles (R^l, S^m) are left-lattice adjacent.
+- To conclude, it would need every square at x to lie in a string tile. That is false at 26,464 of the 429,764
+  points (19,872 in non-Ford/Diamond tiles). Smallest general case: c = 28, w = 49+20i, u = -(4+4i), x = (-1,-2).
+  There one square at x lies in T0 u T0' but in no C_i-ancestor: it belongs to a piece of another circle.
+- At all those points a diagonal string pair still exists, so (M) survives, but the sentence does not show it.
+
+**What a proof of (M) needs** (stated, not proved):
+- (S1) The seam T0 n T0' (vertex sets) equals the intersection of the interiors of the strings R (in T0) and S (in
+  T0'). This is asserted in the proof of Lemma 9.8 from Lemma 8.2. I read it as correct in outline.
+- (S2) The diagonal lemma: for every seam point x with Nbar(x) in T0 u T0', some touching string pair (R^l, S^m) has
+  squares at x on a common diagonal. This is the missing step; [cert] to 1500.
+  - A route: R^l and S^m are tiles of one tiling touching along a path through x, so their squares at x are two
+    disjoint arcs, and if together they cover >= 3 squares a diagonal exists.
+  - If each covers exactly one square, adjacent across the seam, the other two squares must be shown to lie in a
+    string tile of the other side, which by the 26,464 exceptions is not automatic. One must instead pick a
+    different touching pair of the seam through x and show that one of the pairs through x has a diagonal.
+- (S3) Touching cross pairs (R^l, S^m) are left-lattice adjacent. This is proved in the body of Lemma 9.8 (the slope
+  telescoping argument), which I checked line by line; it is correct given Lemma 9.7.
+- L24's K2 (interior k = 2 points) is the same diagonal lemma for the two subtiles' boundary strings and needs the
+  same (S2).
+
+### 3.4 Lemma 9.10 (existence of tile odometers) [cert; gaps fixed here]
+- [cert] E96: the six subodometers of Def. 9.3 have a common extension for every circle to c = 1500. The
+  constants are found from one common vertex and checked on all common vertices.
+- [cert] `annals_96.py 1500`, the adjacency claims of the proof in label-free form:
+  - every intersecting (T_i^s, T_j^-s) with i != j is subtile-lattice adjacent (18,456 pairs);
+  - every same-sign intersection (T_1^s, T_m^s) lies in foot(X), where X is the piece of T_1^s for C_m, and X is
+    right-lattice adjacent to T_m^s (6,152);
+  - seam pieces of different circles are subtile-lattice adjacent (6,152), and no same-circle pieces meet on the
+    seam.
+- **Gap 1, slope consistency (fixed).** Def. 9.3 measures the subodometer slopes from slope(h0), but slope(h0) is
+  defined only after gluing, and the proof never checks that the glued h0 has the reference slope sigma.
+  - Proof [proved]: slope is additive over squares and the six subtiles cover T0 with only the overlap
+    Q := T_1^+ n T_1^- counted twice, so c0 slope(h0) = sum_i c_i (slope(h_i^+) + slope(h_i^-)) - c4 slope(h0|Q).
+  - The +- terms cancel, leaving 2(c1+c2+c3) sigma - c4 slope(h0|Q).
+  - slope(h0|Q) = sigma (Gap 2), so slope(h0) = (2(c1+c2+c3) - c4) sigma / c0 = sigma by the Soddy relation.
+  - [cert] SLOPE.
+- **Gap 2, the overlap (fixed).** The proof checks compatibility of h_1^+ and h_1^- only on (Q_2^+ n S_3^-) and
+  (Q_3^+ n S_2^-). By T6 their common domain also contains foot(Q_4^-).
+  - By Lemma 7.2's construction T_1^+ = T_1^- + (v32 - i v32), with slope shift a32 + i a32.
+  - Inside T_1^- the piece S_4^+ has slope slope(h_1^-) + (a32 + i a32)/2.
+  - Inside T_1^+ the piece Q_4^- has slope slope(h_1^+) - (a32 + i a32)/2 = slope(h_1^-) + (a32 + i a32)/2.
+  - So h_1^+|Q_4^- and h_1^-|S_4^+ are tile odometers of C_4 on the same tile with the same slope. By uniqueness
+    up to translation they differ by a constant [proved].
+  - That constant agrees with the seam constants because the pieces meet (the touching triples of Claim 7.6)
+    [cert, E96].
+
+## 4. Secs. 9-10: what fails
+
+### 4.1 Lemma 10.2 is false as stated
+**Statement (Annals).** h^1, h^2 compatible tile odometers (tangent or identical circles), h = h^1 u h^2,
+x in T(h^1) n T(h^2), Nbar(x) in T(h^1) u T(h^2).
+- If h^1, h^2 are left-lattice adjacent: Lap h(x) = 1.
+- If they are right- or subtile-lattice adjacent: Lap h(x) = 0 if x in s_y "not contained in" T(h^1) u T(h^2)
+  for some square s_y, and 1 otherwise.
+
+**Smallest counterexample (checked by hand from the glued g).**
+- Circle: Diamond, c = 12, w = 17 + 12i, parents (4, 7+4i), (1, 1), (1, 1+2i). The canonical tile in our
+  coordinates (squares by lower-left corner) is {(-2,-1), (-2,0), (-1,-2), (-1,-1), (-1,0), (-1,1), (0,-2), (0,-1),
+  (0,0), (0,1), (1,-1), (1,0)}.
+- h^1 = T_1^+ = the 2x2 block {(-2,-1), (-2,0), (-1,-1), (-1,0)}, a tile of (4, 7+4i).
+- h^2 = T_3^- = {(-1,-2)}, a unit tile of (1, 1+2i).
+- They are subtile-lattice adjacent: the centroid difference is cent(T_3^-) - cent(T_1^+) = (0.5, -1.5) =
+  i^2 (v_i0 + v_0i)/2 with v_i0 = v(C3,C1) = 1+2i and v_0i = i v_i0 (Lemma 5.1(c)), and the slope relation holds.
+  The centroid relation was checked by hand, the slope relation by the script from the definitions.
+- x = (-1,-1): NE and NW are in T_1^+, SE is in T_3^-, SW = (-2,-2) is outside T0. Nbar(x) is covered.
+- The lemma predicts Lap h(x) = 0. But g(x) = 0, with neighbours g(0,-1) = 0, g(-2,-1) = 1, g(-1,0) = 0,
+  g(-1,-2) = 0, so Lap h(x) = 1. (x is on dT0, a web point.)
+
+**Interior counterexample in a non-Ford, non-Diamond tile.** c = 28, w = 49 + 20i, x = (1, 2):
+- h^1 = T_3^+ (c = 4), h^2 = a unit piece of T_1^- (level 2), subtile-lattice adjacent;
+- three squares are covered and SE is uncovered;
+- the lemma says 0, the truth is 1.
+
+**Scale (`annals_web.py 1500`, log `annals_web_1500.log`).** Pairs tested: every pair of placements among T0, its
+six neighbours, their subodometers and their sub-subodometers that is L, R or S related.
+- Right/subtile pairs with an uncovered square: Lap = 0 in 101,792 cases (10,096 R + 91,696 S) and Lap = 1 in
+  127,440 cases (all S).
+  - 46,688 of the failures are at interior points of non-Ford/Diamond tiles.
+  - Both readings of "contained" (square of h^1 or h^2; all four corners in the vertex union) fail identically.
+- What survives, with 0 failures:
+  - the L case (981,572 tests);
+  - the "1" half (pair L/R/S, all four squares at x in h^1 u h^2, then Lap = 1; 401,688 R/S tests).
+- Where the proof breaks: the R/S induction step replaces h^1 by a subodometer h' and asserts that "the condition
+  on s_y is unchanged". Squares of h^1 \ h' at x become uncovered. In the counterexamples the reduced pair is
+  left-lattice adjacent (value 1) while the condition says 0.
+
+### 4.2 The proof of Lemma 10.3 fails in three of its four cases
+The statement holds to c = 1500 [cert, `annals_odo.py`]. The proof (Ford/Diamond excluded, as in Annals) fails as
+follows. Counts are for c <= 1500, non-Ford/Diamond circles, `annals_web.py 1500`.
+
+- **(k = 3).** The paper says the two subtiles covering Nbar(x) are subtile-lattice adjacent, then applies Lemma
+  10.2's 0-clause. At 2,608 of 12,304 k = 3 points, no pair of subtiles covering a diagonal at x is subtile-lattice
+  adjacent.
+  - Smallest: c = 28, w = 49 + 20i, parents (9, 17+6i), (1, 1), (4, 7+4i), x = (0,0).
+  - Squares NE, NW, SW, SE lie in T_1^-, T_1^+, T_3^-, T_1^-; the diagonal pairs are (T_1^-, T_3^-) (same sign)
+    and (T_1^+, T_1^-).
+  - And the 0-clause it uses is false in general (4.1).
+- **(k = 2, pair not {T_1^+, T_1^-}).** The paper says the pair is subtile-lattice adjacent "by Def. 9.3 and T6".
+  At 36,816 points the pair is (T_1^s, T_m^s) with the same sign. The paper's own Lemma 9.10 treats exactly these
+  pairs as not subtile-lattice adjacent, handling them through the right-lattice pair (Q_m, T_m).
+  - Smallest: c = 52, w = 97 + 28i, x = (0, 4).
+- **(k = 2 on dT_1^+ n dT_1^-).** The paper picks two double-decomposition tiles covering Nbar(x), which are
+  subtile- or right-lattice adjacent, and applies 10.2 to get 1. At 5,616 of 18,024 such points the two tiles do
+  not cover all four squares (the other square at x lies in a third piece). So even granting Lemma 10.2, its
+  0-clause would give 0, not the true value 1.
+  - Smallest: c = 33, w = 49 + 36i, x = (0, -2).
+  - The paper's side remark that the remaining pairs {Q_2^+, S_2^-}, {S_3^-, Q_3^+} only occur when c_i = 0
+    (i in {3,4}), "in which case C0 is a Ford circle", is also wrong: c_4 = 0 makes C_1, not C_0, a Ford circle.
+    (No such pair meets on the seam to c = 1500: `annals_96.py`, C96.)
+- **(centre).** x = cent(T0) on dT_1^+ n dT_1^- forces c_4 = 0, since otherwise Q_4^- is centred at cent(T0) and
+  contains it in its interior [proved: cent(S_4^+) = cent(T_1^-) + (v32 - i v32)/2 = cent(T0)]. The paper then
+  evaluates by the Ford formula of sec. 4. Not line-checked beyond [cert].
+
+**Consequence.** For general c, Lemma 10.3 is [cited, published proof invalid]; for c <= 1500 it is [cert]. Annals
+derives the superharmonicity Δg_C <= 1 (Thm 1.2's existence half; our (a1)) from Lemmas 10.2-10.3, so that also
+rests on this proof for general c, and so do the exact Laplacian values used by L20's Lemma A / Theorem R (our (a2)).
+
+**What a repair needs** (not done): a proof of the interior rule that does not go through the pairwise dichotomy.
+- A purely local per-piece formula does not exist. The half-boundary Laplacian of a tile odometer at a boundary
+  vertex, corrected by its slope term, takes unboundedly many values (tested to c = 300 with a scratch script, not
+  committed).
+- The facts that survive every test, and could be the induction statement:
+  - Lemma 10.2*: an L/R/S pair covering all four squares at x gives Lap = 1;
+  - the L case;
+  - at interior points of T0, the 0-clause for pairs of first-level subtiles (0 failures in 90,992 tests on
+    non-Ford/Diamond tiles; on dT0 it fails in all 24,608).
+- The k = 3 and seam cases would need a new argument, for instance a three-piece version of Lemma 10.2 proved by
+  the same subodometer descent.
+
+## 5. Sec. 7: Lemma 7.3, Thm 7.4 [cert to 1500; proof read]
+
+### 5.1 Statements
+`annals_tiles73.py 1500`, run in 4 shards (logs `annals_tiles73_1500_s{0..3}.log`, summed in `annals_tiles73_1500.log`).
+Every circle 1 < c <= 1500 (4024 circles); the double-decomposition checks cover the 3076 in-scope circles with
+c_4 > 0. The 268 with c_4 = 0 have no T_1^+- overlap, and the Q_4 checks are vacuous there.
+
+| check | content | result |
+|---|---|---|
+| T1 | T0 a disc, area c0; T0 \ T_i^+- a disc touching T_i^+- (degenerate: point on dT0) | PASS |
+| T2 | 90-degree symmetry about the centroid | PASS |
+| T3 | (T0, T0 + v_i0, T0 - v_j0) touching triple, all rotations | PASS |
+| T4 | (T0, T0 + v_i0, T_i) touching triple, cent(T_i) - cent(T0) = (v_i0 + v_0i)/2 | PASS |
+| T5 | (T0, T_i, T_j) touching triple | PASS |
+| T6 | the two footprint inclusions (label-free form) | PASS |
+| T74 | T0 + Lambda a tiling; exactly 6 neighbours; each intersection a path with >= 2 vertices | PASS |
+
+"Touch" is taken literally: no common square, dT1 n dT2 induces a simple path of Z^2 with >= 2 vertices; a
+touching triple also has exactly one common boundary vertex.
+
+### 5.2 The claims in the proof
+- **Claim 7.5** (c.outtouch). Every triple of the 18 tiles {T_i^+-, R_i^t} (e.leftdecomp) that pairwise share a
+  portion of boundary (>= 2 common vertices), not all T's and not all unit squares, is a touching triple [cert].
+  The paper's "drawn adjacently" is figure-based. `annals_fig.py` parses the figure source `tile4.tikz` (polygons
+  and labels) and compares adjacency graphs (WL signature, colours = T/R and curvature rank). The 18-tile layout of
+  **every** circle in scope (two parents > 1, not Ford/Diamond) equals the figure's [cert, `annals_fig_1500.log`].
+- **Claim 7.6** (c.doubledecomp).
+  - Q_4^- = S_4^+ [proved]: by Lemma 7.2, T_1^+ = T_1^- + (v32 - i v32), so cent(Q_4^-) = cent(T_1) +
+    (v32 - i v32) - (v32 - i v32)/2 = cent(S_4^+), and the tile of C_4 is unique up to translation. Also [cert] it
+    equals the overlap T_1^+ n T_1^-.
+  - The touching-triple part holds for every triple not inside one T_1^+- and containing no overlapping pair
+    [cert].
+  - It is **ill-posed** in one of the six tangency orders. When C_4 is the youngest parent of C_1 (smallest c = 96),
+    Q_4^+ overlaps Q_4^- = S_4^+, which overlaps S_4^-. So triples such as (Q_4^+, Q_4^-, S_4^-) cannot be touching,
+    while Fig. `f.doubledecomp` (drawn with C_4 smallest) gives no guidance. The paper says the claim "does not
+    depend on the relative size of C_4", which is not literally true.
+  - Every triple the proof actually uses survives: the touching triples behind rho(F), the right/subtile pairs of
+    Lemma 9.10, and the seam pieces (`annals_96.py`, C96, B96) [cert].
+  - Fix: restrict the claim to triples with no overlapping pair.
+- **Claim 7.7** (c.applytop), checked on the correct lattice L = span(v_0i) = i Lambda:
+  - the tilde collection (T_1^+ \ Q_4^-, T_1^-, T_2^+-, T_3^+-) + L is a tiling;
+  - every intersecting pair meets in a simple path with >= 2 vertices;
+  - no vertex is in 4 tiles;
+  - average degree 6.
+
+  [cert] (One earlier run of mine used Lambda instead of i Lambda and reported spurious 4-tile vertices at
+  c = 8k^2+1. That was a bug in my script, retracted.)
+- **Claim 7.9** (c.isolatetwin): no square outside T_1^+ u T_1^- meets foot(Q_4^-) [cert, no exceptions needed to
+  1500].
+- **L^+ is a path:** the edges of dQ_4^- with both incident squares in T_1^+ form a path, and L^+ u L^- = dQ_4^-
+  [cert].
+
+### 5.4 Claim 7.9 (c.isolatetwin) in detail
+**What Annals claims.**
+- Text: if s_x is not in T_1^- u T_1^+, then s_x n foot(Q_4^-) is empty, unless |T_3^-| = |T_2^+| = 1. This is the
+  *vertex* form (s_x and foot are vertex sets).
+- Scope: the proof of Claim 7.7, inside the proof of Lemma 7.3, which opens by excluding Ford and Diamond circles
+  ("already addressed"). So the claim is made only for proper quadruples with no line and at most one unit parent,
+  normalised so that c_1 > c_2 >= 4. Ford/Diamond are excluded explicitly, not covered by "similarly".
+- In that scope the exception |T_3^-| = |T_2^+| = 1 is vacuous, since |T_2^+| = c_2 >= 4.
+- So L21's Ford counterexample to the vertex form is outside what Annals claims. The edge form used later ("L^+ u L^-
+  equals the edge set of dQ_4^-") is a consequence.
+
+**Statement: true to c = 1500** [cert, `annals_tiles73.py`, C78/LP, 0 violations in the 3076 in-scope circles with
+c_4 > 0]:
+- vertex form: no square outside T_1^+ u T_1^- has a vertex in foot(Q_4^-);
+- edge form;
+- L^+, L^- are paths.
+
+The 268 circles with c_4 = 0 (C_1 Ford, Q_4 degenerate) have no overlap and the claim is empty there.
+
+**Proof: thin; correct with a fixable gap, which I fix here for both forms.** The written argument:
+- (i) T_1^+ \ Q_4^- and T_1^- \ S_4^+ are tiles touching T_4 := Q_4^- = S_4^+, by T1 for (C_1, C_4, C_2, C_3).
+  Correct, also when Q_4^+- overlap.
+- (ii) Their intersection contains edges, so the union S has a connected dual. Correct, from Claim 7.6 / Lemma 7.3
+  ([cert] C96).
+- (iii) "S is centrally symmetric about cent(S_4^+), so the squares of S surround T_4". This needs two steps.
+  - (a) A centrally symmetric, connected set of squares not containing the centre p contains a closed dual curve
+    gamma (through square centres and midpoints of S-S edges) with odd, hence nonzero, winding number about p: a
+    dual path from a square to its image, followed by its rotation. T_4 is connected, contains p and is disjoint from
+    gamma, so every point of I(T_4) has nonzero winding. [proved; standard, not stated in Annals.]
+  - (b) No square outside S u T_4 touches T_4. This is not argued in Annals.
+- Fix for (b), both forms [proved].
+  - Let s be a square not in T_1^+ u T_1^- sharing an edge, or only a vertex v, with a square t of T_4.
+  - The segment from the centre of t to the centre of s runs through the interiors of t and s and (in the vertex
+    case) through v. gamma meets none of these: it runs only through interiors of S-squares and midpoints of S-S
+    edges, never through a lattice vertex. So s has the same nonzero winding as t.
+  - gamma lies in the interior of the disc I(T_0), so winding is 0 outside I(T_0) and on dI(T_0). Hence s is in
+    T_0, and so s lies in some T_j^+- (j = 2, 3).
+  - An edge-connected set of non-S squares cannot cross gamma: a square containing a point of gamma is an S-square.
+    So all of T_j^+- has nonzero winding, and all its vertices lie in the open disc, i.e. in int T_0.
+  - Then T_j^+- misses dT_0 and T_0 \ T_j^+- is an annulus, contradicting T1 (as in referee 8's G3).
+  - This proves the vertex form, and with it the edge form, in the general case.
+- The argument needs (ii). (ii) fails for Ford tiles, where T_1^+ \ Q and T_1^- \ Q meet only at corners, which
+  explains L21's Ford counterexample to the vertex form.
+- [cert] Both forms hold in scope to 1500.
+
+**Verdict:** correct with a fixable gap, for both the vertex and the edge form (fix above, [proved] given T1 and
+step (ii)). Ford/Diamond are excluded by the text, and there step (ii) fails.
+
+### 5.5 Smaller slips (referee 9, checked against the LaTeX)
+- The note after Def. 7.1 writes foot(T_3^+-) = cent(T_0) +- (1/2)(v_12 - i v_12). For i = 3 the rotation is
+  (3,1,2), so it should be v_21. Typo, confirmed.
+- Proof of p.fordlattice: the chain v_30 = v_32 - i v_13 = v_32 + i v_13 = -i q_2 - i q_1 has a sign slip. With the
+  rule v_30 = v_32 - i v_13 and v_13 = +q_1 (as referee 9 says), v_30 = -i q_2 - i q_1 = -i q directly. The middle
+  step is wrong, the conclusion right. Typo.
+- Last inference in Claim 7.7 (the L^+ path argument): "T_1^+ \ Q_4^- cannot be simply connected". From the
+  enclosed s_2 or s_4 it only follows that the union (T_1^+ \ Q_4^-) u Q_4^- = T_1^+ encloses a non-T_1^+ square,
+  i.e. T_1^+ is not a disc, which still contradicts the induction hypothesis (T1 for the quadruple of C_1). Fixable;
+  agrees with referee 9.
+
+### 5.3 Gaps in the written proof (fixable)
+- **T1 for i = 1.** The proof says T0 \ T_i^+- is a tile because "any 5 of the 6 tilde tiles" induce a connected
+  subgraph with connected complement. For T_1^+ the relevant union is (T_1^- \ S_4^+) u T_2^+- u T_3^+-, which uses
+  T_1^- \ S_4^+, not a tilde tile. Fix: run the same argument with the centrally symmetric tilde collection (remove
+  S_4^+ from T_1^- instead). [cert anyway, T1.]
+- **T2's proof** ("T0 is the bounded component of the complement of S \ dS") is a sketch. [cert, T2.]
+- **Thm 7.4's proof** joins tiles that "differ by +-v_0i". Those are not even in T_C + Lambda in general, since
+  i Lambda != Lambda: for the Ford circle q = 2, i(2+i) is not in Lambda. Read +-v_i0, matching T3.
+- **Claim 7.6:** see 5.2.
+
+## 6. Lemma 6.1 (the topological lemma): correct with a fixable gap
+- The footprint foot(T) is defined as the **induced** subgraph of Z^2 on the vertices of T's squares, and
+  hypothesis P.threes asks for paths in foot(T1) n foot(T2).
+- The contraction step uses that a closed walk in foot(T) winding around a square s forces s in T ("a single tile,
+  which is simply connected"). With induced footprints this can fail. A disc tile with a one-square notch (a U)
+  has an induced edge across the notch, and a walk using it winds around the missing square.
+- **Fix [proved]:** take foot(T) to be the graph of edges of squares of T. Every walk then lies in I(T), which is
+  simply connected, so the winding argument is valid.
+  - The paths used in sec. 7 are paths along common boundaries of touching tiles, which lie in both edge graphs.
+  - So the applications are unaffected, provided every "simple path" in the touching relation is taken along
+    common boundary edges.
+- [cert] On real tiles the distinction never arises:
+  - no tile (and no tilde tile) to c = 1500 has a chord edge (both ends in foot(T), neither incident square in T)
+    or a phantom square (not in T, all four corners in foot(T)): L61 = 0;
+  - every touching path found uses only common boundary edges.
+
+  So also the slope in Def. 9.3 (an average over "squares contained in T") agrees with the average over T's squares.
+- The rest of the proof (dual-cycle contraction, maximal S* argument, drawing argument) I read and found correct
+  in outline. The "cut-vertex" step needs the dual cycle C' to remain simple after the contraction, which holds for
+  a face C'' whose intersection with C is contiguous.
+
+## 7. Secs. 8-9, boundary strings and adjacency reduction [cited, consequences cert]
+- **Lemma 8.1.** Pick's-theorem argument correct: a lattice triangle of area det/2 has no other lattice points.
+- **Lemma 8.2.** Uses Thm 7.4 (the touching graph is the triangular lattice). Correct in outline.
+- **Lemma 9.6** (l.induct-adjacency). "It can be checked by hand ... that such pairs are left- or subtile-lattice
+  adjacent" is not written out. Its label-free content for the pairs that occur is [cert] (`annals_96.py`).
+- **Lemma 9.7** (l.odomboundarystring), line-checked against the LaTeX.
+  - Case i = 1: correct. It uses c_1 > c_2, c_3 (strict, true outside the Diamond case) and the sign in Lemma 5.1(e)
+    to fix the direction of the string.
+  - Case i = 3: correct as an induction. The string is the concatenation of the C_3 boundary strings of T_1^+ and
+    T_2^+ (Lemma 8.1), with the offsets e.string-tiles / e.string-slopes, which I re-derived from Lemma 5.1.
+  - Case i = 2: "similar", not written out.
+  - The induction implicitly gives that the interior string tiles are iterated subtiles of T0 (proper ancestors),
+    which (M) needs. This is stated after Lemma 8.1 ("it is not hard ... to show inductively") and not proved
+    separately. [cited]; consistent with every seam point to 1500 (sec. 3.3).
+- **Lemma 9.8** (l.otile). Compatibility [cert] (L101); the Moreover clause: see 3.3.
+
+These are used only for existence (tile odometers glue, the global odometer is periodic). For c <= 1500 that is
+replaced by the direct certificate of sec. 3, which does not use them.
+
+## 9. M6: sec. 4 (Ford/Diamond) and the existence inputs (secs. 8-9)
+
+### 9.1 Sec. 4, run literally [cert] (`annals_fd.py 38 26 1500`, log `annals_fd_1500.log`)
+- **Lemma 4.1 (l.fordodo).** Built from its own prescriptions for every reduced p/q with q <= 38:
+  - the outer two layers ceil(p x1 x2 / q);
+  - E_1..E_4 copied from the parents;
+  - the three translation rules.
+  All five prescriptions are consistent and cover [0,q]^2 (451 squares), and the extension is consistent on a
+  window (449).
+- **Lemma 4.2 (l.fordlap).**
+  - Lap is periodic and Lap = 1 on d[0,q]^2.
+  - The "moreover" values as printed, Lap = 1, 0, -2 at points of [1,q-1]^2 on 2, 3, 4 of the dE_i, hold in all
+    9744 + 896 + 1 cases. k = 4 occurs only at q = 2, the centre, and that is [proved]: a point on dE_1, dE_2, dE_3,
+    dE_4 forces q_1 = q_2.
+  - Lap <= 1 everywhere, and a = A_pq v on the generators.
+- **Lemma 4.5 (l.diamondodo) and Lemma 4.6 (l.diamondlap), k <= 26.**
+  - The closed form and the three translation rules are consistent.
+  - Lap is periodic, Lap = 1 on T_k \ T_k', and Lap = (-1)^(x1+x2) - [x1 = 0] on T_k'.
+  - Lap <= 1.
+- **Sec. 4 = sec. 9.** For every Ford circle (q^2, 1 + 2pq i) (449) and every diamond circle (26) in the tree, the
+  sec. 4 Laplacian pattern equals the pattern of the sec. 9-10 construction (`annals_odo.py`, built from units and
+  lines by Def. 9.3) with the identity alignment. So the sec. 4 odometers are the Def. 9.3 tile odometers, up to an
+  odometer translation, in this range.
+- **Sec. 5 symmetry reduction, at pattern level.** Every Ford and diamond circle of the period has the pattern of a
+  sec. 4 odometer of the same curvature, up to the identity or a 90-degree rotation. That covers 898 Ford (450
+  identity, 448 rotated) and 50 diamond (25 + 25).
+  - A 90-degree rotation R is what (c, z) -> (c, -z) does to A_C: A_{-C} = R^T A_C R. So g o R is an integer
+    odometer for the image circle with the rotated Laplacian. [proved; the claim that the sec. 9 construction is
+    equivariant is the paper's "obvious way", certified here.]
+  - The shift rule g_{C'} = g_C + h_w is correct as printed: h_w is integer valued, Lap h_w = 0, and its quadratic
+    part is A_{C'} - A_C.
+
+### 9.2 Sec. 4: proofs
+| statement | Annals' proof | our documents | verdict |
+|---|---|---|---|
+| Lemma 4.1 | complete (Cases 1-3 read; Case 3's ceil argument holds, including the equality case x_1 = q_1) | used by L13 as complete (R7) | correct |
+| Lemma 4.2, first clause (periodic; Lap = 1 on d[0,q]^2) | complete, written | L13 (R7) | correct; this is the Ford base of LAP's Theorem W |
+| Lemma 4.2, moreover (1/0/-2) | one case written, the rest "similarly" | L13 `C1a_ford_repair.md` proves the values it uses, for all q (R7) | correct; [cert] q <= 38. For LAP's 10.3 induction base, check that L13's list covers every k = 2, 3 configuration of the three E-layouts (I have not cross-checked L13's list against LAP's needs) |
+| Lemma 4.5 | one consistency case stated ("we then compute"), the others "similarly" | not covered | correct ([cert] k <= 26); proof is routine algebra, not written |
+| Lemma 4.6, third clause (interior formula) | "by inspection" | `DIAMOND.md` Lemma D0 [proved] | correct |
+| Lemma 4.6, first two clauses (periodic; Lap = 1 on T_k \ T_k') | "analogous computations", not written | not covered | correct ([cert] k <= 26); **proof missing**: this is the diamond base of LAP's Theorem W |
+| sec. 4 odometers are Def. 9.3 tile odometers | asserted in Lemma 9.10 ("in light of sec. 4") | - | Ford: Lemma 4.1's E-rules are a Def. 9.3 decomposition (T_3 degenerate), given p.fordlattice's vectors (sign slip in its proof; conclusion right). Diamond: not argued. [cert] both to 1500 |
+| Props. 4.3, 4.7 (maximality) | 4.3's Claim false (L13); 4.7 sketch | replaced by Lemma BR' (R8b), L13, DIAMOND.md | not needed |
+
+### 9.3 Lemma 9.6's "checked by hand" [proved, symbolic] (`annals_96sym.py`, log `annals_96sym.log`)
+- The basis is v21, v32 (and a21, a32) with Gaussian-rational coefficients, using only Lemma 5.1 (a), (b), (c). The
+  flip is v(child, parent) = i v(parent, child), with the paper's normalisation C3 parent of C2 parent of C1. Under
+  these:
+  - every R_s^t is subtile-lattice adjacent to h0 (the first statement of 9.6, all 12);
+  - every T-R pair drawn adjacent in Fig. f.righttile (18 pairs) is left- or subtile-lattice adjacent.
+- These hold as identities, so for every circle at once.
+- The pairs come from the figure. Their completeness is T6's first clause (Lemma 7.3, via Lemma 6.1 in Claim 7.7),
+  and the figure layout equals the real layout for every in-scope circle to 1500 (`annals_fig.py`).
+- Mutation test: replacing R_i^1 = T_i^+ - v_0j by T_i^+ + v_0j makes 7 pairs fail.
+- The T-T pairs: (T_i^s, T_j^-s), i != j, are subtile-lattice adjacent (Lemma 9.10's claim), and (T_1^s, T_m^s)
+  and (T_1^+, T_1^-) have no relation (handled by the double decomposition).
+
+### 9.4 Lemma 8.1 offsets, Lemma 9.7 for all i, string tiles are proper ancestors [proved, symbolic] (`annals_strings_sym.py`)
+- **e.rioffset has a sign typo.** cent(T_i^-) - cent(R_i^-) = **+v_ji**, not -v_ji. This holds symbolically for
+  i = 1, 2, 3, and numerically on all circles c <= 200.
+  - cent(R_i^+) - cent(T_i^-) = v_ki is as printed, up to the common sign of the pair (v, a).
+  - Slopes match.
+  - Also in the statement of Lemma 9.7 the slope offset of h_{R_i^+-} is printed as (v_i0 +- v_0i)/2. It should be
+    (a_i0 +- a_0i)/2. Typo.
+- **Decomposition of the C_i boundary string of T0** (positions and slopes):
+  - i = 1: R_1^-, T_1^-, R_1^+ are consecutive tiles: offsets v(C2,C1) and v(C3,C1), both C_1-lattice neighbours.
+  - i = 2: R_2^- -> T_2^- is two consecutive tiles (offset v(C3,C2), a C_2-lattice neighbour); T_2^- -> R_2^+ is
+    the C_2 boundary string of T_1^+. So "i = 2 is similar to i = 3" is true, but the decomposition is not the
+    literal 2 <-> 3 image: only C_1 has C_2 as a parent.
+  - i = 3: R_3^- -> T_3^- is the C_3 boundary string of T_1^+, and T_3^- -> R_3^+ that of T_2^+ (as Annals says).
+- **String tiles are proper ancestors [proved, given Lemma 8.1's concatenation].** By induction on c, using DEC:
+  - the interior tiles of T0's C_i string are T_i^- (a subtile) together with the interior tiles of the C_i strings
+    of T_1^+ or T_2^+;
+  - by induction those are proper ancestors of those subtiles;
+  - 2-tile halves have no interior tiles.
+- **Lemma 8.1's concatenation step: still a sketch.** Annals' reduction ("fails only if the triangle cent(T_i^-),
+  cent(R_i^-), cent(R_i^+) contains another tile centre") plus Pick is correct as a heuristic.
+  - A proof needs the face description of strings used in Lemma 8.2's proof (the string is the left fringe of the
+    faces of the triangular touching graph met by the open segment).
+  - It also needs the fact that a unimodular triangle (area det/2, Pick: no other lattice points) does not change
+    the left fringe.
+  - I have not written this. It is a planar statement about the triangular lattice, independent of the circles.
+  - Status [cited, plausible]; its consequences are [cert] to 1500 (the (M) string check, 429,764 seam points).
+
+### 9.5 Row 15 after M6
+Existence (Lemma 9.10 / 9.8 / 9.7 / 9.6 / 8.1) is now [proved] except:
+- (a) Lemma 8.1's concatenation step (sec. 9.4);
+- (b) the routine Lemma 4.5 consistency and the Lemma 4.6 boundary clause for the diamond base;
+- (c) that diamond sec. 4 odometers are Def. 9.3 tile odometers.
+
+(b) and (c) are [cert] to c <= 1500, and (a) is a planar lemma about the triangular lattice. Row 15 moves from CERT
+to "proved up to (a)-(c)".
+
+
+## 8. Impact on the project
+
+- **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
+  circles, by running the paper's own construction:
+  - tiling;
+  - Lap pattern = Lap of an integer odometer (extending L20's crosscheck from 600 to 1500);
+  - Lap <= 1, web = 1, Lemma 10.3, the k <= 1 rule, Lemma 10.1.
+
+  Together with L20's G1-G5 certificate to 1500 and Lemma 4.4, this gives (a2) for every circle with c <= 1500
+  (previously c <= 600).
+- **General c.**
+  - Lemma 7.3 / Thm 7.4 / sec. 6: proof correct with fixable gaps (secs. 5-6). Risk low.
+  - Secs. 8-9 (existence of the integer tile odometers and their gluing): proof read, gaps fixable, typo-level
+    errata in the base data. Risk low-moderate.
+  - **Lemma 10.3 and the web remark's companion (Lap <= 1 in the interior):** published proof invalid, and Lemma
+    10.2 false as stated. Risk **high** until a new proof exists. This affects (a1) (superharmonicity of g_C) for
+    general c as well as (a2).
+  - The web remark itself has a valid proof after the 3.3 fix.
+
+## 9. Files
+
+| file | what | runtime |
+|---|---|---|
+| `annals_odo.py K [--compare-gtiles] [--paper-base]` | secs. 5, 9, 10 run literally: tile odometers, global odometer, L72, BASE, E96, SLOPE, L101, WEB, L103, K01, SUP, DEG | 1500: 2 min |
+| `annals_odo_1500.log`, `annals_odo_600.log`, `annals_odo_paperbase.log` | logs (PASS; PASS; FAIL as expected with the printed base) | |
+| `annals_web.py K` | Lemma 10.2 test, proof-of-10.3 audit, WELLDEF | 1500: 6 min |
+| `annals_web_1500.log`, `annals_web_300.log` | logs | |
+| `annals_moreover.py K` | Lemma 9.8 Moreover clause and the recursion to the base case | 1500: 2.5 min |
+| `annals_moreover_1500.log` | log | |
+| `annals_96.py K` | Lemma 9.10 adjacency claims | 1500: 20 s |
+| `annals_96_1500.log` | log | |
+| `annals_tiles73.py K [--fig tile4.tikz] [--shard i n]` | Lemma 5.1, T1-T6, Claims 7.5-7.7, 7.9, L^+ path, Thm 7.4, Lemma 6.1 side conditions, figure signature | 1500: 4 shards x 11 min |
+| `annals_tiles73_1500.log` | log | |
+| `annals_fd.py QMAX KMAX [K]`, `annals_fd_1500.log` | sec. 4 Ford/Diamond odometers run literally; vs sec. 9-10; symmetry reduction at pattern level | 38 26 1500: 1 min |
+| `annals_96sym.py tile4.tikz`, `annals_96sym.log` | Lemma 9.6's hand check, symbolic (all c) | seconds |
+| `annals_strings_sym.py`, `annals_strings_sym.log` | Lemma 8.1 offsets (sign typo), Lemma 9.7 decomposition for i = 1, 2, 3, symbolic | seconds |
+| `annals_t1x.py K`, `annals_t1x_1500.log` | T0 \ (T_1^+- \ Q) is a disc (overlapping-index T1, used by L21 R2_upper) | 1500: 1 min |
+| `USES.md` | M5: every use of Annals secs. 5-10 in L20, L21, L24, with status | |
+| `annals_fig.py K tile4.tikz` | 18-tile layout vs Annals Fig. f.righttile | |
+| `annals_fig_1500.log` | log | |
+
+The figure source `tile4.tikz` is read from the arXiv tarball at run time. It is not committed (paper content).
+All scripts use exact integer and rational arithmetic.

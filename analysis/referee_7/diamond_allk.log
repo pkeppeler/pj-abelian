@@ -1,0 +1,11 @@
+(i.a) rules: u1 + u2 + u3 = 0 cocycle closes, u1/u2 commute: polynomial identity PASS
+(i.b) Lemma 4.5 consistency on all overlaps T_k ∩ (T_k - u), u = u1, u2, u3 (u3 = mirror), all k: done
+(ii) Lap g_k = 1 on the web R_k (16 families x 4 parity classes; 296 neighbour representations, all agreeing), all k: done
+RESULT: PASS
+--- mutation controls (sed-modified copies, run from scratch):
+mutation: s/return k \* x\[0\] + x\[1\] + Fr(k \* (k + 1), 2)/return k * x[0] + x[1] + Fr(k * (k + 1), 2) + 1/
+RESULT: FAIL (73)
+mutation: s/- 4 \* gp(k, j) - 1, par)/- 4 * gp(k, j) - 0, par)/
+RESULT: FAIL (48)
+mutation: s/return -k \* x\[0\] + (k - 1) \* x\[1\] - k \* (k - 2)/return -k * x[0] + (k - 1) * x[1] - k * (k - 1)/
+RESULT: FAIL (37)

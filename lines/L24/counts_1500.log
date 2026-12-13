@@ -1,0 +1,22 @@
+   FD c4=0 overlap=c4:True 4
+   FD c4=>=1 overlap=c4:True 944
+   FD circles 948
+   FD n3=0 n4=1 sum(k-2)=2 centre_k=4 2
+   FD n3=0 n4=2 sum(k-2)=4 centre_k=0 48
+   FD n3=0 n4=2 sum(k-2)=4 centre_k=2 2
+   FD n3=2 n4=0 sum(k-2)=2 centre_k=0 312
+   FD n3=2 n4=0 sum(k-2)=2 centre_k=None 584
+   FD sum_int(1-Lap)=c-1:True 948
+   gen c4=0 overlap=c4:True 268
+   gen c4=>=1 overlap=c4:True 2808
+   gen circles 3076
+   gen n3=4 n4=0 sum(k-2)=4 centre_k=0 1388
+   gen n3=4 n4=0 sum(k-2)=4 centre_k=2 268
+   gen n3=4 n4=0 sum(k-2)=4 centre_k=None 1420
+   gen sum_int(1-Lap)=c-1:True 3076
+identity failures: []
+K = 1500 time 90.4s
+
+real	1m31.322s
+user	1m29.753s
+sys	0m0.956s

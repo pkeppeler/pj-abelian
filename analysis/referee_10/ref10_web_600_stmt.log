@@ -1,0 +1,13 @@
+ref10_web.py K=600 depth=-1
+  Def 9.3 slope rule holds: 6652
+  Lap <= 1 on foot(T_0): 1228
+  circles: 1228
+  odometer matches Lemma 10.3 pattern: 1228
+  subodometer is a translation of parent odometer: 5508
+  unit subodometer twist == Im(z): 1144
+  unit twist == Im(z)/2 (paper as printed): 572
+first examples:
+
+real	1m9.803s
+user	1m9.039s
+sys	0m0.289s

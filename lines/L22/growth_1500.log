@@ -1,0 +1,21 @@
+growth.py K=1500: 4024 circles, 678144 clusters, 1853 N1 types, 740s
+band       max_r max_m | new N1 types: k=1,r<=1 k=1,r>=2 k=2,r<=1 k=2,r>=2 k>=3,r<=1 k>=3,r>=2
+    1-250       7     8 |        14         0        50         0        32       220
+  251-500      11    11 |         0         0         6         0        36       293
+  501-750      13    14 |         0         0         0         0        30       276
+  751-1000     15    16 |         0         0         0         0        30       277
+ 1001-1250     17    18 |         0         0         0         0        22       317
+ 1251-1500     19    19 |         0         0         0         0        18       232
+total                  |        14         0        56         0       168      1615
+  extreme ('m', 0): (top C, copied circle, k) = ((225, (1, 30)), (81, (1, 18)), 7)
+  extreme ('m', 1): (top C, copied circle, k) = ((441, (1, 42)), (144, (1, 24)), 10)
+  extreme ('m', 2): (top C, copied circle, k) = ((729, (1, 54)), (225, (1, 30)), 13)
+  extreme ('m', 3): (top C, copied circle, k) = ((961, (1, 62)), (289, (1, 34)), 15)
+  extreme ('m', 4): (top C, copied circle, k) = ((1225, (1, 70)), (361, (1, 38)), 17)
+  extreme ('m', 5): (top C, copied circle, k) = ((1369, (1, 74)), (400, (1, 40)), 18)
+  extreme ('r', 0): (top C, copied circle, k) = ((196, (1, 28)), (49, (1, 14)), 8)
+  extreme ('r', 1): (top C, copied circle, k) = ((484, (1, 44)), (121, (1, 22)), 12)
+  extreme ('r', 2): (top C, copied circle, k) = ((676, (1, 52)), (169, (1, 26)), 14)
+  extreme ('r', 3): (top C, copied circle, k) = ((900, (1, 60)), (225, (1, 30)), 16)
+  extreme ('r', 4): (top C, copied circle, k) = ((1156, (1, 68)), (289, (1, 34)), 18)
+  extreme ('r', 5): (top C, copied circle, k) = ((1444, (1, 76)), (361, (1, 38)), 20)

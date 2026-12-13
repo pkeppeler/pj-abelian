@@ -1,0 +1,20 @@
+   D45 consistent 26
+   D46 26
+   DCMP compared 26
+   DCMP symmetry 0 26
+   F41 extension consistent 449
+   F41 squares 451
+   F42b k=2 9744
+   F42b k=3 896
+   F42b k=4 1
+   FCMP compared 449
+   FCMP symmetry 0 449
+   SYM Diamond matched with symmetry 0 25
+   SYM Diamond matched with symmetry 1 25
+   SYM Ford matched with symmetry 0 450
+   SYM Ford matched with symmetry 1 448
+RESULT PASS
+
+real	1m6.401s
+user	1m5.017s
+sys	0m1.034s

@@ -1,0 +1,5 @@
+p1_check_ref8.py: 4024 circles with 1 < c <= 1500 (analysis/referee_8/ref8_tiles.py tiles)
+  no overlap: 272
+  overlap: all checks pass, |X| = 2: 3752
+  rho T_1^+ = T_1^- checked: 4024
+RESULT: PASS

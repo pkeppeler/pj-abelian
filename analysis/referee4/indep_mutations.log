@@ -1,0 +1,8 @@
+mutation M1: RESULT: FAIL (21)
+mutation M2: RESULT: FAIL (7)
+mutation V0: RESULT: FAIL (7)
+mutation kappa: RESULT: FAIL (7)
+mutation selection: RESULT: FAIL (21)
+mutation apex: RESULT: FAIL (105)
+mutation orientation: RESULT: FAIL (21)
+mutation LipB: RESULT: FAIL (80)

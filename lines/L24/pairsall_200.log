@@ -1,0 +1,35 @@
+   F-01 across web, disjoint x:plain ok 211072
+   F-01 same tile, disjoint x:centre ok 2448
+   F-01 same tile, disjoint x:centre+junction FAIL 1024
+   F-01 same tile, disjoint x:centre+junction ok 2048
+   F-01 same tile, disjoint x:junction ok 54272
+   F-01 same tile, disjoint x:plain ok 91392
+   F-01 same tile, overlapping x:centre FAIL 208
+   F-01 same tile, overlapping x:centre ok 5248
+   F-01 same tile, overlapping x:junction ok 14176
+   F-01 same tile, overlapping x:plain FAIL 176
+   F-01 same tile, overlapping x:plain ok 65904
+   F-GA across web, disjoint x:plain FAIL 2848
+   F-GA across web, disjoint x:plain ok 116272
+   F-GA same tile, disjoint x:centre FAIL 504
+   F-GA same tile, disjoint x:centre ok 936
+   F-GA same tile, disjoint x:centre+junction ok 512
+   F-GA same tile, disjoint x:junction FAIL 480
+   F-GA same tile, disjoint x:junction ok 19360
+   F-GA same tile, disjoint x:plain FAIL 288
+   F-GA same tile, disjoint x:plain ok 53104
+   F-GA same tile, overlapping x:centre FAIL 720
+   F-GA same tile, overlapping x:centre ok 4448
+   F-GA same tile, overlapping x:junction FAIL 1104
+   F-GA same tile, overlapping x:junction ok 5768
+   F-GA same tile, overlapping x:plain FAIL 4152
+   F-GA same tile, overlapping x:plain ok 53536
+F failure ('across web, disjoint x:plain', (28, (49, 20)), (-3, 1), (-2, 1), (9, (17, 6)), 1, (4, (7, 4)), 2, -1)
+F failure ('across web, disjoint x:plain', (28, (49, 20)), (-3, 1), (-2, 1), (9, (17, 6)), 1, (1, (1, 0)), 2, Fraction(-1, 1))
+F failure ('across web, disjoint x:plain', (28, (49, 20)), (-3, 1), (-2, 1), (4, (7, 4)), 2, (4, (7, 4)), 2, -1)
+F failure ('across web, disjoint x:plain', (28, (49, 20)), (-3, 1), (-2, 1), (4, (7, 4)), 2, (1, (1, 0)), 2, Fraction(-1, 1))
+F failure ('across web, disjoint x:plain', (28, (49, 20)), (-3, 2), (-4, 2), (4, (7, 4)), 2, (9, (17, 6)), 1, 1)
+F failure ('across web, disjoint x:plain', (28, (49, 20)), (-3, 2), (-4, 2), (4, (7, 4)), 2, (4, (7, 4)), 2, 1)
+F failure ('across web, disjoint x:plain', (28, (49, 20)), (-3, 2), (-4, 2), (1, (1, 0)), 2, (9, (17, 6)), 1, Fraction(1, 1))
+F failure ('across web, disjoint x:plain', (28, (49, 20)), (-3, 2), (-4, 2), (1, (1, 0)), 2, (4, (7, 4)), 2, Fraction(1, 1))
+K = 200 DMAX = 2 time 11.9s

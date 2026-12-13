@@ -1,0 +1,7 @@
+=== left wall vs seam-P
+  ok   case 3: left-wall left child: all vertices strictly on its side of l
+  ok   case 3: left-wall right child: all vertices strictly on its side of l
+  ok   case 3: P left child: all vertices strictly on its side of l
+  ok   case 3: P right child: all vertices strictly on its side of l
+  ok   case 3: (P m, left wall m-1): Dv_(m-1) < S_xi(m) strictly (containers disjoint)
+RESULT: ALL CHECKS PASSED

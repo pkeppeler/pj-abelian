@@ -1,0 +1,9 @@
+r2_dom.py: 4024 circles with 1 < c <= 1500
+  base case c = 4, web: D-some fails (handled directly; Lap = 1): 4
+  interior: D-all holds: 169084
+  interior: points: 169084
+  web: D-all holds: 554076
+  web: D-some holds, D-all fails: 3584
+  web: points: 557664
+  x interior to a piece (trivial): 2981488
+RESULT: PASS

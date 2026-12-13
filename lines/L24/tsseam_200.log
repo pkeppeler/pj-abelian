@@ -1,0 +1,15 @@
+   Sadj TS1 FAIL 624
+   Sadj TS1 ok 288
+   Sadj TS2 ok 288
+   Sadj ends=2 288
+   Sadj single piece suffices: False 624
+   Sadj single piece suffices: True 288
+   same TS1 FAIL 304
+   same single piece suffices: False 304
+TS1 failure ((28, (49, 20)), (1, '+'), (2, '-'), 2)
+TS1 failure ((28, (49, 20)), (1, '+'), (3, '+'), 0)
+TS1 failure ((28, (49, 20)), (1, '+'), (3, '-'), 1)
+TS1 failure ((28, (49, 20)), (1, '-'), (2, '+'), 2)
+TS1 failure ((28, (49, 20)), (1, '-'), (3, '+'), 1)
+TS1 failure ((28, (49, 20)), (1, '-'), (3, '-'), 0)
+K = 200 time 5.2s

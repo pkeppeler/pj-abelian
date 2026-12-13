@@ -1,0 +1,8 @@
+Referee 4: clean rerun of the L13 scripts
+source: git archive 138c105 (branch claude/line-L13-citations) into an empty directory; committed logs deleted before each run; Python 3.13.18, sympy 1.14.0, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2
+anchor_exact.py: exit 0, 2 s, RESULT: PASS, log identical to committed log
+omega_scan.py: exit 0, 1 s, RESULT: PASS, log identical to committed log
+fill_c11_check.py 6: exit 0, 38 s, RESULT: PASS, log identical to committed log
+LPS source read: arXiv 1208.4839v2 PDF, sha256 afbf7d3780c59e58f911ff173605372862301644900681e5c4d50b742032dc89 (not committed)
+ford_odometer_cert.py 40 (git archive fd397f2, committed log deleted first): exit 0, 118 s, RESULT: PASS, log identical to committed log
+LPS Annals read: arXiv 1309.3267 (current version, dated May 22, 2014 on p. 1), sha256 d3df4612dcfc099af45e49e3b2ff1af1078902f7f4132953e7399e9c3f242e09 (not committed)

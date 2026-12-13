@@ -4,6 +4,1646 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:31Z (L21 cd095cb, L24 d0c165d): flawed step withdrawn; SG is a separate input
+
+- **L21 cd095cb:**
+  - Confirms the orchestrator's query: "exclude Δ = 0 at one class" gave only L_I ∈ {-1, 0}, L_II ∈ {0, 1}. Withdrawn.
+    K3.md now says (K3+) alone suffices (Δ <= 1 at the junctions and the centre), without MT0.
+  - "Δ ∈ {0, ±1}" is F, which is [cert] only.
+  - Fixed the R2_upper sec. 1 citation (the restriction is Def. 9.3, not (M)) and applied R12's F12 wording.
+  - SE agreed with L24 in the minimal form (SE-i, SE-ii) inside H(c).
+- **L24 d0c165d:** SG (ghost inheritance) is a genuinely separate input of H(c) (`sgchain.py 150`, rerun identical).
+  At 1,552 of 3,280 SG configurations, neither S's own chain nor any L/R/S pair across a covered edge reaches the
+  outside neighbour. So SG follows from neither chain existence nor F on smaller pairs.
+- **Open core of H(c), unchanged:** SE-i, SE-ii and SG for the new circle, and |D| <= 1 at uncovered edges. No proof
+  idea yet from L24. L21's descent covers only the K3 piece (SE-i at the junctions and the centre).
+
+## 2026-12-13 17:29Z (L21 198be63..386bb1f, L24 e19bc04, de74421): second implementation agrees; R12 fixes applied
+
+- **L21 independent check of L24's F and (J)** (`k3_pairs.py`, written from scratch on ref8 tiles and R10's toppled
+  odometer, with its own L/R/S adjacency), c <= 600, depth 3:
+  - F holds at all 2,780,096 (pair, x, y) tests.
+  - (J): a suitable pair exists at all 3360 k = 3 points and at all 108 c4 = 0 centres. The centres need depth 3.
+  - The identity Lap g(x) = 1 + Σ D is used correctly, signs included.
+  - No W point with k >= 4 other than the centre exists.
+  - So two codes that share nothing agree on every input to the (LB) step to 600. L24's k3pair 600 log (de74421)
+    matches: (J) at all 3360 junctions and 108 centres.
+- **L21 transport route: STOPPED (negative result).**
+  - In the two-square subtile's own tiling, the junction is an ordinary seam point, so Δ becomes a second difference
+    of g across a virtual neighbour V. [proved, given a cert fact]
+  - But g - G_S on foot(V) is a staircase with values 0/-1, and -2 at 136 of 608 junctions with c <= 200.
+  - So the route needs boundary data of the same seam-end kind, and gives no proof.
+- **L24 e19bc04:** referee 12's fixes F1-F11 applied to LAP.md. R12's three open inputs now map to:
+  - (LB) at k = 3 points and the centre: covered by H(c), via SE-i;
+  - "no generic k >= 4 point": a separate combinatorial input, [cert] 1500 by R12, also [cert] 600 by L21;
+  - K2 and (M) in chain form: chain existence (L25).
+- **Next:** L21 proves "no k >= 4 W point" and k(cent) = 2 (combinatorial), then decides whether descent on SE-i is a
+  genuinely separate route.
+- **Rerun from a clean copy:** L21's k3_pairs 300 3: identical.
+
+## 2026-12-13 17:27Z (L24 2d5d0ba): F is false for cousin pairs; the open inputs split into two kinds
+
+- **Correction (L24):** the pair lemma F's covered-edge agreement is FALSE for general touching pieces.
+  - `pairsall.py 200 2` (rerun identical from a clean copy). Smallest failure: C0 = (28, 49+20i), x = (-3, 1) on the
+    web, y = (-2, 1), p1 = T1+, p2 a depth-2 piece of curvature 4 in a neighbouring tile, D = -1.
+  - It also fails inside one tile: 288 covered edges at plain points, plus more at centres, junctions and overlaps.
+  - F holds only for L/R/S pairs (0 failures to depth 3, c <= 200).
+  - L24's claim that W/K2 follow from "SE + F for all touching pairs" is withdrawn.
+- **The three open inputs (R12) now split by kind:**
+  - **(LB) at junctions and the c4 = 0 centre:** analytic. It follows from H(c) = F for L/R/S pairs + SE-i
+    (dev ∈ {0, 1}) + SE-ii (dev = 0 for A outside P, disjoint from it, x not a piece centre) + SG (ghost
+    inheritance), over all smaller circles (LAP 8.2).
+    - Proved steps: F for L pairs; F for R/S pairs on both covered-edge sides, from smaller F + SG + SE-ii, except
+      at piece centres.
+    - Open: |D| <= 1 at uncovered edges, and SE-i, SE-ii and SG for the new circle (the core).
+  - **K2 and (M) in chain form (with the diagonal lemma S2):** COMBINATORIAL. These are statements about the Annals
+    tiles only (a chain of tiles of one circle covers N̄(x) with x on a member's boundary). No odometer values are
+    involved.
+    - Certified: K2 to 600, (M) chain form to 400 (1500 runs in progress); their consequences W and K2 values are
+      certified to 1500 (R12).
+- **Orchestrator:** the combinatorial half is the same kind of problem as L21's P1-P3 (tile topology, refereed) and
+  is separable from H(c). It gets its own line (L25), so that L24 and L21 can concentrate on H(c).
+
+## 2026-12-13 17:26Z (R12 310b925): the Lemma 10.3 repair chain is refereed, no FAIL
+
+- **Scope:** L24 LAP.md secs. 1-6 and L21 R2_upper.md secs. 2, 4 (docs/referee_12.md).
+- **Verdicts:**
+  - Lemma 0, Theorem W, ghost rule, CNT and the sec. 6 reduction: PASS WITH FIXES.
+  - 10.2-GA / 10.2*, the K2 deduction, MT0 => R2, Theorem R2-red, the Mass Lemma (every step by hand) and Route B:
+    PASS.
+- **Combined chain [proved]:** W + K2 + (LB) + Mass Lemma + sec. 9 restriction + FD base => Lap g_C = P_C on Z^2 for
+  every circle, hence the exact Lemma 10.3 and Lap g_C <= 1. Well founded; the overlap and the centre are handled.
+  Here (LB) is Lap >= 3 - k - 1[cent] at every k >= 3 point, and at the centre when it is in W.
+- **Open inputs, exactly three:**
+  - K2 chain existence [cert 600];
+  - (LB) [cert 1500 as equality];
+  - (M) in chain form [cert 400 in chain form; its consequence W cert 1500].
+  These are the three faces of the seam-end obstacle, so the joint hypothesis H(c) should cover exactly them.
+- **Fixes F1-F12 (statement, not substance), sent to L24 and L21:**
+  - F1: Lemma 0 for unit circles.
+  - F2: the c_i = 1 case of (M) is in the proof of 10.2, not 9.8's Moreover.
+  - F3: (M) in chain form.
+  - F4: the FD identification, sec. 4 g_pq / g_k = sec. 9-10 g_C. Asserted in the Annals, never proved; [cert].
+    Sent to L23.
+  - F7, F9: Mass Lemma for (*), (LB) for (K3±).
+  - F10: induction statement Lap = P on Z^2.
+  - F11: symmetry remark wrong when c4 = 0.
+- **Independent machine check (R12's own torus-toppling odometer; ref8 tiles only), all 4024 circles to 1500,
+  PASS:** period sum 1; junction count n - 2; the unknown values equal P; W, K2 and 22,348 subtile restrictions.
+  No generic k = 4 point exists [cert].
+- Citations all check against the LaTeX v4; the only misattribution is F2.
+- R12's clean-clone reruns of mass_check, counts and pairs are identical.
+- **Orchestrator rerun from a clean copy:** ref12_check 600 PASS (0 failures); ref12_edges 1500 identical.
+
+## 2026-12-13 17:24Z (L24 d9dfc1b): the seam-end lemma (SE) stated; it settles two of the three faces
+
+- **SE (LAP.md sec. 8.1).** A seam end is (P, B, C, x, y, A): xy is a seam of P's decomposition between subtiles B
+  and C, and A owns the remaining squares at x. Then the ghost G_A(y) - g(y) is in {0, 1}. It is 1 exactly when A is
+  a subtile of P, or A and P overlap (the T1± pair), or x is a piece centre.
+- **Certified [cert] (seamend.py 300 3, rerun identical from a clean copy):**
+  - dev ∈ {0, 1} at all 115,008 seam ends;
+  - the exact rule at all 104,696 where A is not strictly inside P.
+  - For A deeper inside P only the {0, 1} bound is certified (896 zeros, 9,416 ones). The orchestrator has asked
+    for the statement to say so.
+- **What SE gives:**
+  - K3 (L21's face) follows; it needs only dev <= 1.
+  - F's stalled half follows, except at piece centres, where F never failed either.
+  - W/K2 (the (S2) face) does NOT follow from SE alone. It also needs F's covered-edge agreement for all touching
+    pairs, including cousins (subtiles of two neighbouring tiles), and that induction in turn needs SE.
+- **Target now (orchestrator):** one joint induction hypothesis H(c) = SE-i (dev ∈ {0, 1}) + SE-ii (dev = 0 when A
+  is outside P, disjoint from it, and x is not a piece centre) + F for all touching pairs. L24 writes H(c) and the
+  induction step; L21 attacks the same H(c) by descent.
+- The naive rule "1 iff A is a sibling of B and C" fails at overlaps (9,344 cases) and piece centres (776).
+
+## 2026-12-13 17:21Z (L23 0779aae, a64d531): use-by-use audit; only two cited inputs block general c
+
+- **lines/L23/USES.md:** a 20-row table of every Annals sec. 5-10 citation in L20, L21 P1-P3, R2_upper and LAP, with
+  the exact form used and its status.
+- **BLOCKING for general c (both [cert] to 1500, both under repair by L24/L21):**
+  - row 12: the lower bound of Lemma 10.3;
+  - row 13: the web value via (M), whose proof needs (S2).
+  These are the seam-end obstacle of the previous entry.
+- **Not used anywhere:** the ill-posed triple part of c.doubledecomp; Lemma 10.2's R/S half; (M) without the
+  N̄ hypothesis; Def. 9.3's printed base value; the printed sec. 5 a-vectors.
+- **c.isolatetwin vertex form [proved, sketch]:** used once (R2_upper 4.2 step 4(i)); L23 closes it by an
+  odd-winding dual-curve argument from T1 and step (ii). Step (ii) is what fails for Ford tiles, which explains
+  L21's Ford counterexample. This retracts L23's earlier "vertex form proof incomplete".
+- **Overlapping-index T1** (R2_upper 4.2 step 4(iii)): it is the published "five tilde tiles" argument; [cert] for
+  all 3752 overlapping circles to 1500 (`annals_t1x.py`).
+- **Not blocking, but not fully proved:**
+  - Existence of g_C (row 15): [cert] 1500. Lemma 9.10's gaps are fixed; 9.6's hand check and 9.7's i = 2 case
+    are not written out; 8.1's concatenation step is thin. Line-check of 8.1, 8.2, 9.6, 9.7: no false statements.
+    Low-moderate risk.
+  - Sec. 4 (Lemmas 4.1, 4.2, 4.6, the FD base cases) and the sec. 5 symmetry reduction: OUTSIDE L23's scope so
+    far. The construction agrees with them to 1500.
+- **Our citation slips:** R2_upper sec. 1 cites (M) for the sec. 9 restriction, which is Def. 9.3 and doesn't use
+  (M) (sent to L21). L20 sec. 6.1 is outdated; the orchestrator added a superseded note.
+- **Rerun from a clean copy:** `annals_t1x.py 1500`: identical to the committed log (33 s).
+
+## 2026-12-13 17:19Z (L21 2777641 + orchestrator synthesis): the whole remaining gap is one seam-end comparison
+
+- **L21 K3 milestone 1 (lines/L21/K3.md): K3 NOT proved.**
+- **Count (*):**
+  - |T1+ ∩ T1-| = c4 [proved].
+  - Σ_W (k - 2) = 4 [proved].
+  - At the centre: k <= 1 if c4 > 0, and k ∈ {2, 4} if c4 = 0 [proved].
+  - Still [cert] only: no W point with k >= 4, and k(cent) = 2.
+- **Locations [cert c <= 600, 840 circles x 4 points]:** the four k = 3 points are the triple points of the four
+  internal faces of the tilde triangulation, of two types (I: {T1+, T1-, Tj}; II: {T1^σ, T2^τ, T3^-τ}). At each one,
+  a subtile S owns two adjacent squares and S1, S2 own one each.
+- **Reduction [proved given W]:** Lap g(x) = 1 - Δ with Δ = G_S(y) - g(y) across the S1|S2 seam end. This is
+  L24's 6.2 identity (Δ = -D), so (K3+) needs only Δ <= 1. Δ = 1 at all 3360 points to c <= 600 [cert].
+- **Obstacle:** Δ compares two global extensions across a seam END, where the pair data does not decide the value.
+- **Synthesis (orchestrator):** (S2) on the web (L23/L24), the stalled half of the induction for F (LAP sec. 8)
+  and Δ <= 1 at internal triple points (L21) are three faces of one obstacle: a one-step comparison of global
+  extensions across a seam end.
+- **Plan:**
+  - L21 and L24 agree on one statement (SE) that implies all three, recorded identically in both files.
+  - L24 attacks (SE) via the diagonal lemma / boundary strings.
+  - L21 attacks it by descent, an induction on circles through the touching triple one level down.
+- **Query to L21:** K3.md says that with MT0 "it suffices to exclude Δ = 0 at one class". That step appears to also
+  need Δ <= 1. L21 is checking it.
+
+## 2026-12-13 17:17Z (L23 f16e823): Annals Lemma 7.3 and Thm 7.4 line-checked to c <= 1500
+
+- **Statements [cert], all 4024 circles 1 < c <= 1500** (`annals_tiles73.py`, 4 shards of about 11 min each), all
+  PASS:
+  - Lemma 5.1(a,d,e); T1-T6;
+  - Thm 7.4 (tiling, exactly 6 neighbours, each meeting T0 in a path of >= 2 vertices);
+  - Claims 7.5 (c.outtouch), 7.7 (c.applytop on L = iΛ: a tiling with path intersections, no 4-tile vertices,
+    average degree 6) and 7.9 (c.isolatetwin, vertex and edge forms; L+ a path);
+  - Lemma 6.1 side conditions (no chord edges or phantom squares);
+  - the 18-tile layout equals the paper's figure in 3076/3076 in-scope circles.
+- **Proofs:**
+  - Lemma 7.3 and Thm 7.4 are correct with fixable gaps: T1 at i = 1 needs the symmetric tilde collection; T2 is a
+    sketch; Thm 7.4 writes v_0i for v_i0, a real slip because iΛ != Λ in general.
+  - **c.isolatetwin:** Annals states it only outside Ford/Diamond (excluded in the text), so L21's Ford
+    counterexample is out of scope (agrees with R9). The written proof skips a step. L23 proves the EDGE form, the
+    part (a2) uses, from T1 by an annulus argument [proved, sketch]. The vertex form is [cert] only.
+  - **c.doubledecomp:** Q4- = S4+ [proved]. The triple part is ill-posed when C4 is C1's youngest parent: Q4+ and
+    Q4- then overlap in 816 triples, smallest c = 96. It holds for triples with no overlapping pair, which covers
+    every use in Lemma 7.3. Open: whether our own proof (L21 P1-P3) uses the triple part.
+  - Referee 9's three slips confirmed against the LaTeX; all typos with correct conclusions.
+- **Effect on the trust base:** of the eight cited inputs to (a2) (R11 sec. 3), items 1-3 and 7 now have true
+  statements (cert 1500) and proofs that are correct or repaired. Item 4 (the sec. 9 restriction, the k <= 1 rule) is
+  correct [proved, L23 sec. 3.2]; it rests on Lemmas 8.1, 8.2, 9.6, 9.7, which L23 read without finding an error and
+  whose consequences are [cert] to 1500. Items 5-6 are the Lemma 10.3 repair (L24/L21; F and (S2) open). Item 8 follows from
+  item 7.
+- **Rerun from a clean copy:** shard 2 of 4 at 1500 (without the figure check): identical.
+
+## 2026-12-13 17:15Z (L15 1cb23e5, imported as files): literature follow-up tests on the exact patches
+
+- **Rank-one interfaces (DSC):** 540 of 3971 adjacent different-Hessian pairs have rank-one jumps. For those, the
+  boundary direction matches ker(A_i - A_j) within 5 deg in 345/540, but only 55/540 are straight to one cell.
+  [measured, W = 4800..4804, 9600]
+- **Strings:** dbeta between adjacent sub-pieces is primitive in 1508/1724 pairs and exactly twice primitive in 216;
+  no higher multiples. The crease lies within 5 deg of the line perpendicular to dbeta in 1721/1724 (CPS kink
+  direction). [cert]
+- **Recurrence of periodic extensions (Bou-Rabee):** circle patterns 30/30 recurrent, band 1/1, tangency points
+  144/145. "Other" Hessians: 41/51 NOT recurrent. So most non-circle patches only exist inside their surroundings.
+  [cert per box, N = 150, 300]
+- **For the exact switch row (L16):** these rules fix the axis defect rows only given the neighbouring sub-pieces'
+  integer data, which is the unpredicted contact data. So L15's rules don't give c(W).
+- Imported as three files without branch history (same reason as the 0ebddd1 import: a 3.8 MB blob in L15's history).
+
+## 2026-12-13 17:14Z (L14 e924a7a, L16 d807f37): pre-registered caps at 19200/24000/28800; comparison lemma
+
+- **L14 pre-registration (committed 16:46Z, before the 19200 verification finished):** caps 13084 (W = 19200),
+  16355 (24000), 19625 (28800). Each is the only integer in h(W+1) + [-0.12, 0.93], the empirical offset band from
+  L1's 34 widths. This tests the closed form h plus an empirical O(1) offset, not a proved O(1) bound (L16 sec. 4.3:
+  none exists yet). Scoring when the runs verify.
+- **L14 error table (U_exact - V)/L by region, W = 4800..16800:** min 0 everywhere (V <= U holds at all five
+  widths), max about 0.20-0.28, with no trend to 0. So the continuum seed sits below the exact odometer by an O(L)
+  tent, as before. This is a per-width observation, not a theorem.
+- **L16 Lemma C (comparison) [proved; orchestrator checked]:** if s_v <= 3 on Y and o is recurrent on Y (no
+  forbidden subconfiguration), then max_Y(o - v) <= max_dY(o - v). L16's Lemma P is exactly recurrence of v on {v >= 1},
+  so both directions hold for the least odometer. Consequence: an exact switch row for a given W reduces to two
+  explicit integer barriers within O(L) of L^2 u* at one axis point (N1). Neither barrier is built. **(N1) open.**
+
+## 2026-12-13 17:13Z (L24 3ae1984, a2a45e9): Lemma 10.3 reduced to one pair lemma F; W at seam ends
+
+- **Theorem W (Lap = 1 on the web)** now uses (M) in its true, hypothesised form (N̄(x) ⊆ T0 ∪ T0') and handles seam
+  ends (triple points of the tiling) with the "diagonal pair": the tile owning two of the four squares at x plus one
+  of the one-square tiles. [proved given (M)]. (M) itself is [cert 1500] (L23) and its proof needs the diagonal lemma
+  (S2), still open.
+- **Pair lemma F** (the corrected Annals 10.2: GA + |D| <= 1 for adjacent pieces): [cert] at depth <= 2 to c <= 300
+  and depth <= 3 to c <= 200, 0 failures. Unproved.
+- **Junction bound from F** (LAP 6.2): at every k = 3 point and every c4 = 0 centre some L/R/S pair of depth <= 3
+  leaves at most one uncovered-edge neighbour, so F gives Lap >= 0 there. [proved from F; the pair-existence step is
+  cert c <= 150, 600 running]. This is exactly L21's open junction bound (ii), so (ii) now reduces to F.
+- **Consequence:** Lemma 10.3 for every circle follows from F (analytic, cert) plus combinatorial certificates
+  ((M), K2 chains, pair existence) and L21's Mass Lemma (proved). The analytic content of the repair is now one
+  statement, F.
+- **Induction for F:** ghost inheritance SG [cert 300, 15,072 checks] closes one side. The other side stalls when a
+  seam of the far tile's decomposition ends on its boundary: the same configuration as (S2). So (S2) and F share one
+  obstacle.
+- **Chains:** all 21,672 generic k = 2 points to c <= 600 and all 33,904 web points to c <= 400 have covering chains
+  [cert]; 1500 runs in progress.
+- **Negative (killed):** boundary-string chains alone cover only 288 of 912 S-adjacent seams; R-pair differences are
+  not staircases (osc about 2.1); an S-adjacent tile is not a piece of the adjacent tile's own tiling.
+- **Rerun from a clean copy:** k3pair 150, sginherit 300, pairs depth 3 to 200, thick 600: all four identical to the committed logs.
+
+## 2026-12-13 17:10Z (L23 d79637d, merged): the Annals clause behind "Lap = 1 on the web" is false as stated and unproved as amended
+
+L23 line-checked (M), the "Moreover" clause of Annals Lemma 9.8 [l.otile]. This is the clause that both the published
+web statement and L24's Theorem W rest on (`lines/L23/REPORT.md` sec. 3.3).
+- **Numbering correction.** In this paper, claims and remarks share the theorem counter. L23's earlier "Lemma 9.5
+  Moreover" (in my 16:35Z entry) is Lemma 9.8; its "Lemma 9.6" is 9.10; c.isolatetwin is Claim 7.9.
+- **(M) as stated: false.**
+  - At the two ends of every seam T0 n T0', N(x) is not inside T0 u T0': 12,504 points to 1500.
+  - Smallest: diamond c = 12, w = 17+12i, x = (2,-1).
+- **(M) with the hypothesis N(x) in T0 u T0': true to 1500 [cert].** It holds at all 429,764 seam points, even in a
+  strong form: two C_i string tiles, one per side, with squares on a common diagonal at x.
+- **The published one-sentence justification does not prove it.**
+  - It would need every square at x to lie in a string tile. That fails at 26,464 points (19,872 in general tiles).
+  - Smallest general case: c = 28, w = 49+20i, x = (-1,-2).
+  - A diagonal string pair still exists at every such point, so the amended (M) survives, but nothing in the paper
+    shows it.
+- **What a proof needs.**
+  - (S1), the seam as an intersection of string interiors: correct in outline.
+  - (S3), touching cross pairs are left-lattice adjacent: checked line by line, correct given Lemma 9.7.
+  - (S2), the missing step, a "diagonal lemma": at each seam point some touching string pair has squares on a common
+    diagonal at x.
+  - Lemma 9.7: the i = 1 and i = 3 cases are correct. The i = 2 case and "interior string tiles are proper ancestors"
+    are only asserted, so they stay [cited] (consistent to 1500).
+- **Consequences.**
+  - L24's Theorem W needs a separate argument at seam ends (triple points: pick the pair whose union contains N(x)),
+    plus (S2).
+  - L24's K2 (interior k = 2 points) needs the same diagonal lemma. So (S2) is the common core of W and K2. Assigned
+    to L24; referee 12 has been told.
+  - Updated list of what Lemma 10.3 still needs: (S2), which gives W and K2; and the junction lower bound (L21).
+- **Rerun from a clean copy:** `annals_moreover.py 1500` (updated script): output identical to the committed log (MO_IDENTICAL, 3 min).
+
+## 2026-12-13 17:04Z (L21 d2d7b8c, merged): the Mass Lemma is proved; only two local bounds and (M) remain for Lemma 10.3
+
+- **Mass Lemma [proved, given cited Lemma 7.3 T1, c.isolatetwin, c.applytop and the refereed P1]**
+  (`lines/L21/R2_upper.md` sec. 4). The predicted Laplacian pattern sums to 1 over a period, for every circle.
+  - Induction reduces it to a junction count: Σ_{x in W}(k(x) - 2) = n - 2, with n the number of non-degenerate
+    subtiles (4 for generic circles).
+  - The count follows from Euler's formula on the plane graph of region boundaries inside T_0.
+  - It replaces L24's certified count (*) with a proof. I checked the Euler arithmetic in both cases (overlap: r =
+    n + 1; none: r = n).
+  - [cert] `mass_check.py 1500`, both tile backends.
+- **Route B [proved]: the lower bounds force the exact pattern.** Assume (LB1) Lap >= 3 - k - 1[cent] at every k >= 2
+  point and (LB2) Lap >= 1 on the web. Then Lap g_C = P_C everywhere, since both sum to 1 over a period and one
+  dominates the other. This gives the full Lemma 10.3, so R2 (a1) follows from the lower bounds.
+  - This is the same mechanism as L24's sec. 6 reduction, stated as lower bounds.
+- **What remains open for Lemma 10.3, hence for both halves beyond c = 1500:**
+  - (i) K2: Lap >= 1 at k = 2 non-centre points (L24, via covering chains, [cert] to 600);
+  - (ii) Lap >= 0 at k = 3 points, and >= 3 - k - 1[cent] at the centre and any k >= 4 point. L21 takes this,
+    pending L24's agreement;
+  - (iii) (M), the Moreover clause of Annals Lemma 9.8, which W uses (L23 line-checking).
+- **Referee 12 started** (session_01Vp5YgXWNWaqNRVzRFXGuUC, full network). It audits the finished parts: L24's W, the
+  pair lemma, the ghost rule, CNT and the reduction; and L21's R2-red, the Mass Lemma and Route B. It will run an
+  independent machine check with its own odometer.
+- **My rerun of `mass_check.py 1500` from a clean copy:** both backends IDENTICAL to the committed logs.
+
+## 2026-12-13 17:02Z (L24 1336bde, merged): the Lemma 10.3 repair reduces to two local statements and a count
+
+L24 milestone 1 (`lines/L24/LAP.md`); unrefereed.
+- **Theorem W: Lap g_C = 1 on the web, for every circle [proved, given one cited input].**
+  - The proof is by induction on c. Key step: left-lattice-adjacent compatible pieces have the same global extension
+    (Lemma 10.1 cocycle), so a covering chain gives Lap g(x) = Lap g_{C'}(x - t) = 1.
+  - Input (M) is the Moreover clause of Annals Lemma 9.8. The paper justifies it in one sentence that does not cover
+    the neighbours of x. In chain form it is [cert] at every web point of every generic circle with c <= 400.
+  - L23 has been asked to line-check (M) next.
+- **Lemma 10.2-GA, the corrected pair form [cert c <= 300]:** L/R/S-adjacent pieces agree at every neighbour across
+  an edge whose two squares they cover (197,488 edges, 0 failures). This implies R10's "Lemma 10.2*".
+  - Where a square is uncovered, the difference is 0 or a +-1 dipole, and the pair does not say which.
+  - So no pair-level rule can give the k = 3 value. That is the structural reason the published proof fails.
+- **K2: Lap = 1 at k = 2 non-centre points.**
+  - Covering-chain existence is [cert] to 600; the deduction from it is [proved].
+  - No chain exists at k = 3, k = 4 or centre points, as it must not.
+  - A general proof is open: it is the interior analogue of (M).
+- **MT0: g_C <= G_S on T_C, for each of the six subtiles [cert c <= 1500, 22,348 subtiles].** It implies R2 (Lap <= 1,
+  what (a1) needs). It has no proof, and it is false one level deeper (c = 28) and one step outside T_C.
+- **The reduction [proved], the main result.**
+  - Full Lemma 10.3 for every circle follows from: W; K2; a one-sided bound Lap >= 0 (or <= 0) at the four k = 3
+    points of each generic tile, and at the centre when c4 = 0; and a topological count (*).
+  - (*) says: T_1^+ n T_1^- has c4 squares, there are exactly four k = 3 points and no k = 4 point, and the centre has
+    k = 2 iff c4 = 0. It is [cert] for all 3076 generic circles to 1500.
+  - Proof idea: by Lemma 10.1 the Laplacian sums to 1 over a period. By Pick's theorem, the Descartes relation and
+    inclusion-exclusion, the predicted pattern also sums to 1. So the 4-5 unknown values sum to 0, and a one-sided
+    bound forces each to be 0.
+- **In parallel, L21 (d02dee8, `lines/L21/R2_upper.md`) reduced R2 to a domination property (D) [proved reduction].**
+  - (D): at each point not interior to a piece, some piece S through x has g_C <= its extension at x's four
+    neighbours. A min of functions with Lap <= 1 has Lap <= 1 where attained.
+  - Its value: it covers web points too, and it uses neither Lemma 10.2 nor 10.3.
+  - (D) is [cert] to 300 (36,820 points; it fails only at 4 web points of c = 4, the base case). Its tile-level form
+    is L24's MT0, found independently.
+  - Unproved, like MT0. Since (*) is needed for R3, and R3 is what (a2) needs, L21 is now moved to proving (*).
+- **What is left for Lemma 10.3, hence for both halves of the main theorem beyond c = 1500:**
+  - (i) K2 chain existence (L24);
+  - (ii) the one-sided k = 3 bound (L24);
+  - (iii) the count (*) (L21, re-scoped from R2 to this tile-topology task);
+  - (iv) input (M) (L23 line-check).
+  - Everything holds in every case computed.
+- **My reruns from a clean copy:** counts.py 1500, pairs.py 300 and minform.py 600 all IDENTICAL to the committed logs (timing stripped).
+
+## 2026-12-13 16:51Z (L15 0ebddd1, imported; line closed): the exact grid inside patches follows from laws; the contact points do not
+
+L15's final report (`lines/L15/NOTES.md`, FINAL SUMMARY first) covers 19 verified widths from 3001 to 16800, including
+4800-4804, 9600 and 16800. It answers the user's question of whether the exact grid can be solved from equations.
+**Inside patches, yes. Where the patches meet, no.**
+- **Exact [certified on every width]:**
+  - **Patches.** 76-78% of the quarter is covered by patches on which U* = quadratic + periodic exactly.
+  - **Patterns are LPS's.** For circle-point patches the period lattice is LPS's L_C, and det = curvature. There is
+    one pattern per Hessian across all widths. Every Ford and diamond pattern equals LPS's explicit odometer
+    Laplacian: 1849/1849 tests. General circles are not compared.
+  - **Integer-data laws.**
+    - Coset law: beta mod (Z^2 + A Z^2) depends only on A (283 Hessians).
+    - Contacts between neighbours lie on half-integer points: 22,103 of 22,134.
+    - Gap law: the contact gap is a function of the Hessian pair (21,117 of 21,189) [measured, exact rationals].
+  - **Defect lines.** Between sub-pieces with the same Hessian, U = min(F_i, F_j) off a one-cell crease, and the
+    crease is the least Lap<=3 fill. It is reproduced at every cell for 6074/6074 pairs (9.7M cells). At 16800, 5
+    pairs could not be cut back (14 cells).
+  - So given the packing, LPS's patterns and the contact points, everything inside patches and along defect lines is
+    determined exactly.
+- **Not exact: the finite-W integer data (a negative answer) [measured, 5531 cases].**
+  - No rounding of the scaled continuum fixes them. The nearest coset point is right for 3.4% of sub-pieces; with an
+    offset fitted on other widths, 21%. The best corrector model gets 37%.
+  - Contact points sit 1-4 cells from their scaled continuum positions, irregularly in W, even across 4800-4804.
+  - These are the irreducible unknowns: about 2 integers per patch, about 1850 patches at 16800.
+  - So no cell is predicted exactly from the continuum alone.
+- **Structure [measured].** U = L^2 u + L phi_W, with 79% of phi_W's variation in one mode, the vertical rescaling
+  mode. Its amplitude tracks the cap offset (cap - hL) with R^2 = 0.68. This is consistent with L14's finding that
+  U - W^2 u* is an O(L) tent driven by the same lattice rounding.
+- **Not described (failures):** 22-23% of cells.
+  - A boundary layer within 3 cells of patches: 5.6% at 4800, 2.8% at 16800.
+  - Gap regions: 16-20%, mostly aperiodic fractal residue.
+  - Boundaries between different Hessians: U = min(F_i, F_j) holds on only 24% of the strip.
+- **Housekeeping.** L15's branch history carries a 3.8 MB contacts.json, which it later removed. I imported the tree
+  of 0ebddd1 as one commit, without that history; lines/L15 is identical to 0ebddd1 and is 2.8 MB of compressed
+  summaries. Not rerun here: the analysis needs the stored large identities, which live in L15's environment.
+
+## 2026-12-13 16:48Z (referee 10, dfcec9d, merged): CONFIRMED, Annals Lemma 10.2 is false and the proof of Lemma 10.3 has gaps
+
+Referee 10 (`docs/referee_10.md`, `analysis/referee_10/`) audited L23's milestone 1 against the LaTeX. Its code is
+independent: tiles from ref8_tiles, g from its own torus toppling, nothing imported from L23.
+- **(A) Lemma 10.2, R/S half: false.**
+  - By hand, on the paper's own diamond (12, 7+12i), at x = (1,1): the pair (T_3^-, T_2^+) is S-adjacent with s = 2,
+    so the lemma predicts 0. But Lap g(1,1) = 1.
+  - I rechecked the arithmetic from the closed form g = |x_1|(|x_1|-1)/2 - floor((x_1-x_2)^2/4): the neighbours give
+    1 + 0 + 0 + 0 - 0 = 1.
+  - The lemma also contradicts itself there: its own L clause, via the pair (T_0, T_0 + lambda), predicts 1 at the
+    same point.
+  - Interior example, also by hand: c = 28, w = 7+20i.
+  - Machine counts equal L23's exactly: 10,376 of 29,440 S-tests fail at c <= 300. The L half (54,000 tests) and the
+    R clause (2,888) have 0 failures.
+  - The proof's error: the induction claims the s_y condition is "unchanged", but the inductive step can land in the
+    L clause.
+- **(B) The proof of Lemma 10.3 fails in three cases: k = 3, same-sign k = 2, and k = 2 on the boundary of T_1^+-.**
+  All three of L23's examples are confirmed:
+  - (a) c = 52, by a norm test by hand;
+  - (b) c = 28, 272 of 1,152 points with k = 3;
+  - (c) c = 33.
+  - The paper's "c_4 = 0" attribution is wrong, not just cosmetic: c = 28 is a general circle with c_4 = 0.
+- **(C) The statement of Lemma 10.3 holds for all 4,024 circles with c <= 1500**, independently. The toppled g
+  matches the pattern, has Lap <= 1, and has the Def. 9.3 structure.
+- **(D) Errata.** The base a-vectors are misprinted; the correct ones are a32 = -1, a21 = 1+z+i, a13 = -z-i. Def. 9.3
+  should read Im(z), not Im(z)/2. L23's "v only defined up to sign" was not reproduced, and it is immaterial.
+- **What survives** (0 failures, proofs not audited): the L half of 10.2, the R clause, and a corrected "Lemma 10.2*":
+  an L/R/S pair covering N(x) and all four squares at x gives Lap = 1. 10.2* is unproved.
+- **Consequence for the main theorem.**
+  - **Upper half (a1).** Lap g_C <= 1 for general circles is true to c = 1500 by three independent implementations,
+    but has no valid published proof. The paper's only route for interior points is the broken proof of 10.3. Sec.
+    4 covers only Ford and diamond, and the appendix is computation to c <= 100.
+  - **Lower half (a2).** It needs only the lower bound of 10.3 (referee 11). Its published proof is broken in the
+    same three cases.
+  - **So both halves now rest on L24's repair** (R3 for the lower half, R2 for the upper) for circles beyond
+    curvature 1500. Below 1500 both are certified.
+  - The librarian found no proof of existence that avoids Annals secs. 9-10 (`docs/library/EXISTENCE.md`).
+- **My reruns from a clean copy:** ref10_examples and ref10_errata 300 IDENTICAL; ref10_web 300 identical apart from one blank line from `time`; ref10_web 600 (statement mode) identical apart from timing and a blank line (1,228 odometers match the 10.3 pattern).
+- **This is the second error found in Levine-Pegden-Smart (Annals 2017).** The first was the Prop. 4.3 Claim
+  induction. Whether to contact the authors is the user's decision; nothing has been sent.
+
+## 2026-12-13 16:41Z (L21 df9ffb3 and referee 11 addendum 3566bc3, merged): R11's fixes applied; P1-P3 closed
+
+- **L21 applied all of referee 11's fixes** (`lines/L21/P2_stepB.md`, `P3_chains.md`; no script changed).
+  - P2: Step 1(d), the case of one piece in two copies, is added.
+  - P3's corollary now states what is proved: every cluster satisfies Lemma A's conclusion, and Theorem R's step 1
+    runs with Theorem P3 in place of Lemma A. G2/G3 for chains are explicitly not claimed.
+  - The step (R_T) => (a2) goes through Lemma BR' and its finite-web reduction. Annals Lemma 4.4 is no longer used.
+  - The cited-input list is referee 11's items 1-8, with Lemma 10.3 and the web remark used only for their lower
+    bounds.
+- **Referee 11 addendum** (`docs/referee_11.md`); verdicts unchanged.
+  - From c.applytop, P2/P3 use only that six specific tiles are pairwise disjoint. Together with c.doubledecomp, that
+    is all of (K1).
+  - They do not use "only the listed pairs intersect" or the path property. (K1) is cert to 1500, including the
+    c = 8k^2+1 family.
+  - Lemma L does NOT imply L22's conditions NI/NI2, and does not need them. It proves weaker statements that suffice
+    for Sigma to split into the single copies' graphs. So L22's caution about deriving NI2 from NI does not apply.
+  - Many pairwise-touching copies are covered, because Lemma L (i) is proved for every pair via IP. The 1500 run
+    includes C = (1444, (1,76)), where 20 copies touch pairwise, and passes.
+- **L21's line is complete.** P1 (refereed by R9) and P2/P3 (refereed by R11) are done, with all fixes in.
+- **What (a2) still needs, all cited:** the Annals inputs on R11's list. L23 is line-checking them. The one with a
+  reported broken proof is Lemma 10.3's lower bound, which L24 is repairing.
+- **L24 progress, from its session log; nothing pushed, unreviewed:** at k = 2 non-centre points, the lower bound
+  appears to follow from a "string thickening" argument via a smaller circle's web (tested to c <= 120). The k = 3 and
+  centre points are being analysed. Every generic tile to 300 has exactly 4 interior k = 3 points.
+
+## 2026-12-13 16:39Z (L21 4c808f4, merged): referee 9's fixes to P1 applied
+
+- **F1/F2: the Ford shape lemma is now orientation-free.** It is proved from Def. 7.1 and Lemma 5.1 alone, with no
+  symmetry reduction and no use of p.fordlattice's proof, which has the v_13 sign typo.
+  - Key step: the two Def. 7.1 offset vectors v, v' are axis-parallel with |v| = q_b and |v'| = q_a.
+  - They are orthogonal because |v +- v'|^2 = |v(C_a,C_b)|^2 = c_a + c_b = |v|^2 + |v'|^2 for tangent circles.
+  - I checked this step by hand.
+  - Diamond circles in non-Annals orientations stay [cited] (sec. 5 symmetry reduction) + [cert] to 1500. L21 has no
+    self-contained proof there; this is stated in P1.
+- **F3:** T1 for unit, Ford or diamond C_1/C_4 now comes from the shape lemmas. rho T_1^+ = T_1^- is justified by
+  uniqueness of prototiles and 180-degree symmetry.
+- **F4:** the c.isolatetwin exception is vacuous in the general case.
+- **F6:** Annals' inference in c.applytop is noted as a fixable slip. Only L21's version is used.
+- **F7:** one-line justifications added.
+- **F5:** the vacuous centre test is removed. Both certificates now assert rho T_1^+ = T_1^- directly (4024/4024).
+  Counts are otherwise unchanged.
+- P2's Ford (K1) paragraph uses only the block positions, which the typo does not affect. It is left for referee 11.
+- **Rerun from a clean copy:** `p1_check.py 1500` and `p1_check_ref8.py 1500`: both IDENTICAL to the committed logs, including the new check line (4024/4024).
+
+## 2026-12-13 16:39Z (referee 11, 3a31fe3, merged): L21's chain proofs P2 and P3 hold; (a2) needs only the lower bound of Lemma 10.3
+
+Referee 11 (`docs/referee_11.md`, `analysis/referee_11/`). No fatal error.
+- **P2 (every cluster is a chain with the interval property): PASS WITH FIXES.**
+  - The derivation of K2, K3 and IP from (K1) is correct, and IP propagates to the child chain.
+  - The induction is well founded and covers every cluster type, and the groups match L20's table.
+  - (K1) is exactly what c.doubledecomp plus c.applytop give in the general case of Lemma 7.3's proof. Ford and
+    diamond circles are excluded there and handled by P1.
+  - Fix 1.1 (minor): one missing line for a piece that is a sub-piece of two copies. The rest is wording.
+- **P3 (Lemma L, chains localize; Lemma A'): PASS.**
+  - Theorem R's Z is the union of the copies' interiors. By machine this matters: int(union V) minus union int V has
+    189,384 points to 1500.
+  - "Ambient Lap = copy pattern" needs only the sec. 9 restriction.
+- **Overall chain: PASS WITH FIXES.**
+  - 3.1: the corollary should say that Lemma A's conclusion holds for every cluster, which is all Theorem R's proof
+    uses, not that "Theorem R's hypotheses are met" (G2/G3 for chains are not proved).
+  - 3.2: P3 sec. 4 still cited Annals Lemma 4.4, which needs Lap <= 1; switch it to Lemma BR'.
+- **The headline: (a2) uses Lemma 10.3 only through its lower bound**, Lap >= 3 - k - 1[cent], plus Lap >= 1 on the
+  web.
+  - Lap <= 1, the equality case, Lemma 4.4 and the infinite-X reductions are not needed.
+  - Reason: Lemma A uses Lap only through d = 3 - s - Lap, the lower bound gives d <= d_rule, and referee 8's
+    analysis of d_rule is purely combinatorial.
+  - So the lower half of the main theorem is affected by L23's report only through L24's R3 and the sec. 9
+    restriction. The upper half (a1) needs Lap <= 1 (R2).
+  - Full input list: referee 11 sec. 3, items 1-8. Item 8 (existence of g_C with quadratic growth) was missing from
+    P3's list; it follows from Lemma 10.1, which L23 found correct.
+- **Certificates: PASS.**
+  - p2/p3 at 1500 reproduce exactly on both backends.
+  - The mutation test catches every IP and K2 corruption in p2_check, and every vertex-visible corruption in
+    p3_check.
+- **Independent check:** ref11_chains.py, R11's own recursion on the ref8 tiles. It passes K2, K3, IP, Lemma L, G4, the
+  Sigma forest, G5 and Lemma A's conclusion on 678,144 clusters (299,164 chains) to 1500. Counts match R8 and stepA
+  exactly.
+- **Not verified by R11:** the Annals claims behind (K1) (L23), P1 (R9), the sec. 9 restriction and the lower bound
+  of 10.3 (L23, L24, R10).
+- **My reruns from a clean copy:**
+  - ref11_chains.py 300: identical to the log apart from timing.
+  - ref11_chains.py 600: PASS.
+  - mutation_test.py 300 gtiles: identical to the gtiles half of the log, "all mutations behave as expected".
+- **Fixes sent to L21:** 1.1, 3.1, 3.2 (with R11's input list), and 3.3 (P1 is now refereed).
+- **L24 told to put R3 first.** It alone closes (a2) for all circles, given the other cited inputs.
+- **Updated:** `lines/L9/PROOF.md` status (both bounds complete on the trust base; the weak point is Lemma 10.3's
+  published proof) and `docs/citations_hardening.md`.
+
+## 2026-12-13 16:37Z (L22 6aea76c, merged; line closed): finite type fails; an independent cross-check of Lemma L
+
+L22 asked whether the clusters of the Lemma 10.3 recursion come in finitely many types up to normalisation. If they
+did, G0-G5 could be checked once per type. Write-up: `lines/L22/WRITEUP.md`.
+- **Failed: finite type, for whole clusters (kill criterion met).**
+  - Normalisation N1 contracts every label-boundary arc to one edge.
+  - Single tiles: 14 types, all present by c = 100. 2-chains: 56 types, stable after c = 500.
+  - k >= 3: new types in every band of 250 up to 1500, 1,853 types in all.
+  - The cause is structural. Along parabolic runs (Ford staircases, and the analogue with parents (P,1,1)), the reach
+    r grows linearly, and so does the square multiplicity m (sub-pieces containing one square). Both implementations
+    agree on 678,144 clusters. m is a property of single squares, so no arc contraction bounds it.
+- **What did stabilise: Sigma-component types (N2), 9 types**, all present by c = 250 and stable to 1500 on both
+  tile implementations. Each has exactly one d = 1 point, so G4/G5 hold per type [cert]. Completeness beyond 1500 is
+  not proved.
+- **Reduction lemma [proved, sec. 3; I read the proof].**
+  - Hypotheses: (NI) no foreign sub-piece of the chain touches a copy's own W_j; (NI2) W_j has no neighbours in W
+    outside its copy.
+  - Conclusion: W is the union of the W_j, d = d_j, and every Sigma-component is a whole single-copy component. So
+    G4/G5 for chains follow from single tiles (P1).
+  - This is the same conclusion as L21's Lemma L (P3), reached by a different route and in code written
+    independently of L21's.
+  - [cert] to 1500 on both implementations: NI on 8,835,032 pairs, NI2 on 842,592 copies, and the conclusion
+    directly on 1,256,108 components in 299,164 chain clusters.
+  - NI/NI2 have no proof for all c, since the reach is unbounded. They are a fallback target if Lemma L's proof
+    fails review. Referee 11 has been asked whether L21's argument implies them.
+- **Side question: no grouping avoids long chains [proved].** Every admissible grouping coarsens the finest one, and
+  that already forces a 3-chain. Smallest case: c = 25, three 3x3 Ford squares at unit diagonal steps.
+- **Rerun from a clean copy at c <= 300:** ni.py and xcheck_ni_ref8.py both give 197,068 NI pairs and 21,276 NI2 copies, matching the write-up; reduce_single.py: 32,060 components in 7,426 chain clusters, all whole single-copy components.
+
+## 2026-12-13 16:35Z (L23 f605a70, merged): Lemma 10.1 correct; "Lap = 1 on the web" holds with a fixable gap
+
+L23 milestone 2 (`lines/L23/`). This is a line-check of the Annals inputs behind (a1) and (a2). It is unrefereed.
+- **Lemma 10.1 (periodic global odometer): CORRECT, typos only.** [cert] c <= 1500 (`annals_odo.py`, check L101): the
+  six translates are compatible with h0 and pairwise consistent, and a_i0 = A_C v_i0 exactly. The proof is
+  line-checked. Typos: in Lemma 9.1's proof the linear term is dropped, and d(h2,h1) should be d(h2,h0).
+- **Remark "Lap g = 1 on the web": statement [cert] c <= 1500; proof correct with a fixable gap.** The remark is the
+  L case of Lemma 10.2, which is proved from the "Moreover" clause of Lemma 9.5.
+  - That clause is false as written at the two ends of each seam T0 n T0' (12,504 points to 1500). There N(x) is not
+    even inside T0 u T0'.
+  - Fix: add the hypothesis N(x) in T(h0) u T(h0'), which Lemma 10.2 assumes anyway. With it the clause holds at all
+    429,764 seam points (`annals_moreover.py`).
+  - The recursion ends at parent curvature 0 (Ford, 120,452 points) or 1 (309,312). The paper writes out only the
+    curvature-1 base case. The Ford base case is dismissed as "easy to verify from sec. 4".
+- **Lemma 9.6 adjacency claims (label-free form): PASS to 1500** (`annals_96.py`, 3076 circles). L23 also proved by
+  hand the slope gap it had flagged in 9.6, from slope additivity and the Soddy relation.
+- **Lemma 10.2, 1500 numbers.** The R/S half has 127,440 counterexamples, 46,688 of them at interior points of
+  non-Ford/diamond tiles. The "1" half and the L case have 0 failures in 1,393,260 tests. So the half that (a2) and
+  the web remark use is fine as a statement; the false half is the one Lemma 10.3's proof leans on (under audit by R10).
+- **Retracted within minutes: a "gap" in Claim c.applytop (Claim 7.7) for c = 8k^2+1.** L23's preview said the
+  application of Lemma 6.1 fails there (4-tile vertices). L23 then traced this to a bug in its own check: it
+  translated the tilde tiles by Lambda instead of L = i*Lambda, the lattice the paper uses. On the correct lattice
+  the family has no 4-tile vertices, every intersection is a path with >= 2 vertices, and C77 passes to 300. R11
+  and L24 have been told. Logged because I had already flagged it to them.
+- **Reruns from a clean copy:** `annals_96.py 1500` and `annals_moreover.py 1500`: both IDENTICAL to the committed logs (apart from timing and one blank line from `time`).
+  Also L21's `p3_check.py 1500`, both backends: IDENTICAL to the committed logs.
+
+## 2026-12-13 16:30Z (referee 9, 2b3e993, merged): L21's single-tile theorem P1 holds
+
+Referee 9 (`docs/referee_9.md`).
+- **Theorem P1 holds as stated, given the cited Annals inputs.** With referee 8 sec. 6, G0-G5 hold for every
+  single-tile cluster. No fatal error, and no error that changes a statement.
+- **Fact 1, Fact 2 and Lemma P1-core: PASS**, every line by hand, including the winding argument.
+- **General circles: PASS WITH FIXES.** The cited inputs match the LaTeX with the right hypotheses, and the case split
+  is exhaustive. Fixes: T1 for Ford, diamond or unit C_1/C_4 must come from L21's own shape lemmas, since Annals sec. 4
+  proves no tile statement; and the c.isolatetwin exception is vacuous in the general case.
+- **Shape lemmas: PASS WITH FIXES.**
+  - v_13 = +q_1, not -q_1. L21 had copied a sign typo from the Annals proof of p.fordlattice; the statement is
+    unaffected.
+  - WLOG q_1 >= q_2 must be stated.
+  - "Other orientations" now has an argument from Lemma 5.1 for Ford; diamond stays [cited] + [cert].
+- **Side remark resolved.** c.isolatetwin's vertex form is claimed only in the general case of Lemma 7.3's proof, so
+  there is no second Annals error there.
+- **Annals slips for L23 (fixable, no false claim):**
+  - c.applytop's "T_1^+ minus Q_4^- not simply connected" does not follow;
+  - the p.fordlattice sign typo;
+  - v_12 for v_21 after Def. 7.1;
+  - c.isolatetwin's own proof is thin. It is P1's only non-formal input, so L23 is told to prioritise it.
+- **Certificates.** Both reproduce. 11 mutants are caught; one is equivalent on the true data. One sub-check is
+  vacuous (cosmetic).
+- **Independent check.** `r9_xcheck.py` (ref8 tiles, no L21 imports) to c <= 1500: in all 3752 overlap cases
+  |X| = 2 and X = {x, ρx}.
+
+Orchestrator reruns from a clean archive: `r9_xcheck.py 600` PASS (6 s); `r9_mutation.py 300` identical up to one
+blank line (26 s).
+
+Fixes F1-F7 sent to L21. Status of the (a2) chain:
+- Theorem R and Lemma A (R8), Lemma BR' (R8b) and P1 (R9) are refereed.
+- P2 and P3 are with referee 11.
+- The cited Annals inputs are with L23. The Lemma 10.3 lower bound is with referee 10 and L24.
+
+## 2026-12-13 16:28Z (L21 4e4325f, merged): chains localize; (a2) for every circle modulo cited inputs (unrefereed)
+
+L21 milestone 3 (`lines/L21/P3_chains.md`). The layout lemma turned out to be unnecessary.
+
+- **Lemma L [proved, from (K2) and (IP)].** In a chain cluster:
+  - W is the disjoint union of the copies' single-tile W_l;
+  - separation and deficits at y in W_l equal the single-tile values;
+  - no separating edge joins different copies.
+
+  So Σ is the disjoint union of single-tile forests. The proof rests on one consequence of (IP): whatever a sub-piece
+  of another copy contains inside V_l, a shared sub-piece of V_l also contains.
+- **Lemma A' [proved].** Lemma A with "Σ is a forest" in place of G2 and G3. Those two were used only in step 3.
+- **Theorem P3.** Lemma A's conclusion holds for every chain cluster, from the single-tile G1-G5 (P1 plus referee 8).
+  G2 and G3 for chains as L20 stated them are not proved and not needed (still [cert] to 1500).
+- **[cert]** `p3_check.py 1500`, both backends: PASS, 50,828 chain clusters, 1,095,988 W points, identical counts.
+  Orchestrator: c <= 300 rerun PASS; the c <= 1500 rerun is running.
+
+I read Lemma L and Lemma A' and found no gap. That is not a referee pass.
+
+**Net, if referees 9 and 11 pass:**
+- Theorem R's induction closes for every circle.
+- With Lemma BR', (a2) holds for every circle of the band packing, given only cited Annals inputs:
+  - Def. 7.1, Lemma 7.2, Lemma 7.3 T1 with the claims c.doubledecomp and c.applytop and the edge part of c.isolatetwin;
+  - p.fordlattice, p.diamondlattice;
+  - Thm 7.4, Lemma 10.1, Lap = 1 on the web;
+  - the Lemma 10.3 pattern with the sec. 9 restriction.
+- The last of these has a published proof reported invalid (L23; referee 10 auditing; L24 repairing).
+- So the lower bound would no longer depend on any open step of our own, only on cited inputs being line-checked or
+  repaired.
+
+Actions:
+- Referee 11 audits P2 and P3 (definitions, the (IP) induction, Lemma L, Lemma A', the cited (K1), certificates with
+  a mutation test, an independent script).
+- L22 (finite-type route) is superseded and asked to record its findings and stop.
+
+## 2026-12-13 16:24Z (librarian 05fbf28, merged): no proof of existence avoids Annals secs. 9-10
+
+`docs/library/EXISTENCE.md`.
+- **No published proof covers every circle without Annals secs. 9-10.**
+  - Ford and diamond circles have independent closed forms (Annals sec. 4), with Lap <= 1 read off the formula.
+  - GAFA sec. 3 gives a self-contained finite decision procedure per rational matrix: the torus stabilisation test,
+    Lemmas 3.1, 3.3 and 3.4. It certifies A_C in Gamma one circle at a time.
+  - No closure or density argument for all circles is in print.
+- **arXiv v1's Laplacian rule (Lemmas 8.3/8.4) uses the same induction as v4's 10.2/10.3**, with the k = 3 case not
+  even written out. So it is not an independent route.
+- The appendix patterns in the Annals paper are generated by the Lemma 10.3 rule. The authors note they are not
+  guaranteed integer valued.
+
+**Consequence.** Our upper bound needs (a1) for every circle of the band packing, because the gap fills use the whole
+gasket. So if referee 10 confirms L23, the upper bound for general circles depends on L24's repair (R2:
+Lap g_C <= 1). Each circle up to c <= 1500 is already certified three ways. The GAFA torus test would give a fourth,
+Annals-independent certificate per circle; that is optional.
+
+## 2026-12-13 16:23Z (L21 eeabcc7, merged): the recursion only produces chains (unrefereed)
+
+L21 milestone 2 (`lines/L21/P2_stepB.md`). **Theorem P2 [proved, given (K1)]:** every cluster of Theorem R's
+recursion is a chain U_0..U_{k-1} of one circle, with three properties:
+- (K2) consecutive copies overlap in exactly one shared sub-piece D_j;
+- (K3) D_j = T_τ^σ(U_j) = T_τ^{-σ}(U_{j+1}), so the offsets are arithmetic;
+- (IP) the interval property, U_a ∩ U_b ⊂ U_c for a < c < b.
+
+The groups are exactly L20's sec. 4 table.
+- **The only input is (K1)** (in a single tile only T_1^± overlap, in exactly the C_4 piece). It is [cited] from the
+  proof of Annals Lemma 7.3 for general circles, and [proved] for Ford and diamond circles from the P1 shape lemmas.
+- **(IP) is the new ingredient.** It controls non-consecutive overlaps (Ford staircases) and propagates to the child
+  chain in two lines.
+- **[cert]** `p2_check.py 1500`, gtiles and ref8 backends: PASS, 54,852 chain clusters, 210,668 non-consecutive
+  overlapping copy pairs.
+- **Orchestrator rerun.** At c <= 300 both backends PASS (5,320 non-consecutive pairs). At c <= 1500 both logs are
+  identical to the committed ones.
+
+L21 expects P3 (G0-G5 for chains) to follow almost directly. With (K2) and (IP), a chain's W should be the disjoint
+union of its copies' single-tile W's, with single-tile deficits and no Σ-edge between copies. So Σ is a disjoint union
+of single-tile forests, and Lemma A for chains reduces to single-tile G1-G5, which are complete via P1 and referee 8.
+L21 has checked this to c <= 300 and is running c <= 1500. **If this holds, (a2) for every circle reduces to cited
+Annals inputs** (the Lemma 7.3 proof claims, Thm 7.4, Lemma 10.1, the Lemma 10.3 pattern), which L23 is
+line-checking and L24 is repairing. A referee will audit P2 and P3 together once P3 is committed.
+
+## 2026-12-13 16:22Z (L23 bf3f212, merged): Annals Lemma 10.2 reported false, Lemma 10.3's proof reported invalid
+
+L23's milestone 1 (`lines/L23/`), unrefereed.
+
+**Third implementation.** It runs the Annals secs. 9-10 construction literally: Def. 9.2 tile odometers glued from
+subodometers, then the Lemma 10.1 gluing.
+- The statement of Lemma 10.3 holds for all 4024 circles with c <= 1500.
+- So do the web remark (Lap = 1 on the tile boundary), Lap <= 1, period sum 1, a_i0 = A_C v_i0, Lemma 9.6
+  compatibility and Lemma 7.2 integrality.
+- It agrees with gtiles on every circle.
+- So the pattern is now matched by a construction from the paper's own definitions up to 1500, not only 600.
+
+**k <= 1 rule [proved]** from Def. 9.2. The degenerate-subtile convention is moot: degenerate footprints lie on dT_0.
+
+**Lemma 10.2 false as stated** (right/subtile-lattice half: "Lap h(x) = 0 if a square at x is uncovered").
+- 10,376 counterexamples to c <= 300, under both readings of "contained".
+- Smallest: the diamond c = 12, at a corner of dT_0. The lemma predicts 0, and Lap g = 1 there (L23 checked it by hand).
+- Interior example: c = 28.
+- What survives in every test: the left-lattice case (Lap = 1 on the web), and the "1" half (a pair covering all four
+  squares gives Lap = 1).
+
+**Published proof of Lemma 10.3 invalid in three of four cases.**
+- (a) k = 2 with two same-sign subtiles, which are not subtile-lattice adjacent (c = 52).
+- (b) k = 3, where 272 of 1152 points (c <= 300) have no subtile-lattice adjacent covering pair (c = 28).
+- (c) k = 2 on dT_1^+ ∩ dT_1^-, where the double-decomposition pair does not cover all four squares (c = 33).
+
+**Errata.**
+- The sec. 5 base a-vectors are misprinted (they violate Lemma 5.1(d) already at c = 4).
+- In Def. 9.2 the unit odometer value should be Im(z), not Im(z)/2.
+- v(C, C') is defined only up to sign.
+
+**Consequence, if confirmed.**
+- For general circles, the existence half of the Annals main theorem, Lap g_C <= 1 (our (a1), used by the UPPER
+  bound), rests on a broken proof.
+- So does the Laplacian pattern our (a2) proof uses (Lemma A needs Lap >= 3 - k - 1[cent]).
+- Both statements are [cert] for c <= 1500.
+
+Orchestrator reruns from a clean archive:
+- `annals_odo.py 600 --compare-gtiles`: identical, PASS.
+- `annals_web.py 300`: identical apart from timing, "LEMMA 10.2 AS STATED: FALSE, 10376 counterexamples".
+- I read Lemma 10.2's statement and the proof of Lemma 10.3 in the Annals text. The proof does apply the "0" half of
+  Lemma 10.2 in the k = 3 and k = 2 cases as L23 says. I have not checked the adjacency definitions myself; referee 10
+  will.
+
+Also merged-check: L21 P1 certificates rerun to c <= 1500 from a clean archive, both identical (`p1_check.py`,
+`p1_check_ref8.py`).
+
+Actions:
+- Referee 10 audits L23 (definitions, both readings, hand checks of the smallest examples, own implementation).
+- L24 repairs Lemma 10.3. Order: a corrected 10.2, then Lap <= 1 for (a1), then Lap >= the rule for (a2), then the
+  equality.
+- Librarian: is there any proof of existence independent of Annals secs. 9-10?
+- PROOF.md and citations_hardening carry the caveat.
+
+## 2026-12-13 16:17Z (L21 03c3436, merged): single tiles done, G1-G5 for every single-tile cluster (unrefereed)
+
+L21's milestone 1 (`lines/L21/P1_single_tiles.md`).
+- **The theorem.** For every single tile whose twin subtiles overlap, X = W ∩ foot(Q) is contained in {x, ρx} with
+  x ≠ ρx, so |X| <= 2. With referee 8 sec. 6, this completes G5, and so G1-G5, for every single-tile cluster.
+- **General circles [proved]** by an abstract lemma. A winding argument makes one label class an arc of ∂Q; then the
+  absence of pinch points puts X at the two label changes. Cited inputs from the proof of Annals Lemma 7.3:
+  c.doubledecomp, c.applytop, T1, and the edge part of c.isolatetwin.
+- **Ford and diamond circles [proved]** directly from explicit shape lemmas, which L21 proves from Def. 7.1 and the
+  sec. 5 lattice propositions.
+- **[cert]** for all 4024 circles with c <= 1500, by two implementations (gtiles and ref8_tiles): |X| = 2 in all 3752
+  overlap cases.
+- **Side finding for L23.** The full vertex form of c.isolatetwin is false for every overlapping Ford tile. L21 reads
+  the Annals as claiming it only in the general case. L23 will check the text.
+
+Orchestrator rerun from a clean archive: `p1_check.py 600` PASS (13 s) and `p1_check_ref8.py 600` PASS (6 s). The full
+c <= 1500 reruns are running.
+
+Referee 9 launched to audit P1 (proof, cited inputs, case split, certificates, mutation test, own script). L21 has
+moved on to P2, the Step B classification.
+
+## 2026-12-13 16:15Z (referee 8b, d4db37c, merged): Lemma BR' refereed; Annals Lemma 4.4 leaves the trust base
+
+Referee 8b (`docs/referee_8b.md`):
+- **Lemma BR': PASS WITH FIX.** The proof is correct. The fix: state it one-sidedly (g <= q_A + o, competitor
+  f >= q_{A+dI} - o), because PROOF.md's (a2) is "m(C) not in int Gamma_3" with one-sided witnesses, and
+  C1a_hessians only shows Gamma_3 contains Gamma_Annals + I. The same proof covers it verbatim. Applied in
+  `analysis/recurrence/LEMMA_BR.md`, with a corollary in PROOF.md's form via the shift e(x).
+- **Finite web reduction: PASS.** (W2), web connectivity, holds via Thm 7.4. (W3) follows from the definitions.
+  Covering must be listed; it is now.
+- **Ford and diamond: PASS.** Both repairs prove (R_T) for arbitrary subsets of the tile interior, so they plug in
+  directly. Annals Lemma 4.4, the Prop. 4.3 reductions and Lap g <= 1 (Lemma B, D-F3) drop out of (a2). Lap g <= 1
+  stays an (a1) input.
+- **Annals arXiv v1 Prop. 2.3 (Ford): fails, but not on the q = 3 set.** That set has tile-boundary points, so it is
+  outside v1's case. v1's "otherwise some point lies on >= 2 E-boundaries" is false from q = 4. At p/q = 1/4,
+  X = {(2,1),(2,2),(3,2)} straddles int E_1 and int E_2 with every point on at most one boundary; I checked this by
+  hand. This happens in 450 of the 488 Ford tiles with q <= 40. It is the same E_1/E_2 coupling gap as v4's Claim.
+  So no published version proves Ford maximality; the chain induction is needed.
+- **Annals arXiv v1 Lemma 8.5 (general): false as stated.** Periodic co-infinite stable sets
+  X = Z^2 - (h + Lambda) exist for 492 of 498 circles with c <= 300 (smallest: diamond c = 12). This is also why
+  Lemma BR' must quantify over finite sets. Its cycle idea is credited in `lines/L20/general_repair.md` sec. 7 as a
+  partial prior appearance.
+
+Orchestrator rerun of `v1_checks.py 40 600 300` from a clean archive: identical up to one blank line, 7 s.
+
+**Net effect.**
+- The (a2) trust base for Ford and diamond circles is now: our own proofs, plus Annals Lemmas 4.1/4.2 (Ford) or the
+  explicit closed form (diamond).
+- For general circles: (R_T) via L20 (open in general, certified to c <= 1500), plus the cited Annals tile facts that
+  L23 is line-checking.
+- Not verified by anyone: Bou-Rabee's paper itself. We use only the argument, which is written out and refereed here.
+
+## 2026-12-13 16:08Z (librarian 9d58663; orchestrator c386828): no other maximality proof; Lemma 4.4 may drop out
+
+Librarian (`docs/library/MAXIMALITY.md`):
+- **No independent published proof** of maximality for general circles. GAFA (1208.4839) and Pegden-Smart (1708.09432)
+  cite the Annals paper for it.
+- **No erratum** for Prop. 4.3 or Lemma 10.5. The only acknowledged correction is the cutoff typo (2 -> 0) in v4.
+- **arXiv v1 (Sept 2013) of the Annals paper has a different argument.** v1 Prop. 2.3 handles Ford circles with a
+  2/3/4-boundary case split. v1 Lemma 8.5 handles general circles with a forest/cycle sketch, close to L20's Lemma A.
+  v2-v4 replaced both with the Claim-based induction that fails at q = 3. Whether v1's step survives the q = 3
+  counterexample is untested. v1 Lemma 8.5 is a prior appearance of Lemma A's idea and should be credited.
+- **Bou-Rabee (Adv. Math. 2024, 2110.07556) gets "on the boundary of Gamma" from recurrence alone,** on the F-lattice.
+
+Orchestrator (`analysis/recurrence/LEMMA_BR.md`, unrefereed): Bou-Rabee's argument written out on Z^2 in Annals
+conventions.
+- **Lemma BR.** If g = (1/2)x^t A x + o(|x|^2) is integer valued and no nonempty finite set is stable for Delta g,
+  then A is not in int Gamma.
+- **Proof.** If A + delta I were in Gamma with witness f, then the top level set of g - f would be a finite stable set.
+- **Finite-set version of Theorem R step 2.** A finite stable set cannot touch the web: there Lap = 1 forces all
+  four neighbours into the set, and the web is connected and infinite. So the set splits into stable pieces inside
+  tile interiors, and (R_T) empties each.
+
+**Consequence, if refereed:**
+- (a2) follows from (R_T) plus the web facts.
+- Annals Lemma 4.4 and the infinite-X step leave the trust base.
+- The open gap ((R_T) for every circle, via G0-G5) is unchanged.
+
+Sent to referee 8 (R8b), together with testing v1 Prop. 2.3 at q = 3.
+
+## 2026-12-13 16:04Z (R8 af66543, L20 b3972fc, merged): R8's c <= 1500 run; L20 fixes applied
+
+- Referee 8's own implementation (no project imports) matched L20's stepA.log exactly to c <= 1500: 678,144 clusters
+  and 1,765,000 deficit-1 points. Its single-tile anatomy: in all 249,068 single tiles without overlap, the only
+  deficit-1 point is the centre; in all 129,912 with overlap, |X| = 2 and X is one orbit of the 180-degree rotation.
+  So the one open single-tile statement holds for every circle to c <= 1500 [cert, two-implementation agreement on
+  the counts]. Run time 7 m 47 s; I have not rerun the 1500 job (I reran its 300 and 600 runs, identical).
+- L20 applied fixes 1-9 (G0 added; web connectivity from Thm 7.4; k <= 1 rule from sec. 9; Lemma 7.3 proof cited;
+  "nonempty F_G"; Step B classification listed as open; chain.py vs Theorem R cluster counts; stepA labels; dead code).
+  Orchestrator rerun of `stepA.py 300` from clean archives at e9561f1 and at the fix: byte-identical, PASS.
+- Process slip: L20 pulled before my push of the R8 merge, so it wrote its sec. 5 note from my message, not the
+  report. The report is on the remote now; L20 is asked to check the wording.
+
+## 2026-12-13 16:02Z (referee 8, 8edcb93, merged): L20's reduction holds; the gap is now precise
+
+Referee 8 audited L20's general-circle repair (`docs/referee_8.md`).
+- **No fatal error.** Lemma A: PASS (it needs one unstated hypothesis, G0: sub-pieces are edge-connected, which holds
+  for Annals tiles). Theorem R and the Annals inputs: PASS WITH FIXES (citations: web connectivity comes from Thm 7.4,
+  the k <= 1 Laplacian rule from the sec. 9 subodometers, and the Lemma 7.3 proof must be listed). Certificates: PASS.
+- **Stress test.** 30,000 synthetic clusters with an adversarial Laplacian: the lemma holds whenever G1-G5 hold, and
+  dropping any single one of G2-G5 produces failures. So each hypothesis is needed.
+- **Second implementation.** The referee wrote its own tiles, pattern, integer odometer, burning and G1-G5 from the
+  Annals text, sharing no code with L20. It matched L20 exactly at c <= 300 and matched the odometer for all 1,228
+  circles with c <= 600. So (a2) for c <= 600 now rests on two independent certificates.
+- **New proofs.** For single tiles: G2, G3 and G4 are proved, and so is G5 when the twin subtiles do not overlap. With
+  overlap, G5 reduces (by a 180-degree symmetry argument) to one statement: the set X of deficit-1 points has
+  exactly 2 elements.
+- **Gap statement corrected.** Besides G2/G3/G5 for chains, the fact that the recursion produces only chains (L20's
+  Step B classification) is itself only certified, so it is part of the gap.
+
+Orchestrator reruns (clean archive, `python3 -I`): `lemmaA_synthetic.py 30000 8`, `ref8_tiles.py 300 300` and
+`ref8_tiles.py 600 600` (1 m 48 s) all PASS with logs identical to the committed ones.
+
+Next: fixes 1-9 sent to L20. Three new lines on what is left:
+- L21, the topological route: |X| = 2, then the classification, then the chain layout lemma;
+- L22, a finite-type computer-assisted route, with a kill criterion;
+- L23, a line-check of the cited Annals inputs (Lemma 7.3, Thm 7.4, secs. 8-9, Lemmas 10.1-10.3), since the paper
+  already had one false claim.
+
+## 2026-12-13 15:56Z (L20 final e9561f1, merged): (a2) certified for every circle with c <= 600
+
+- **The integer-odometer cross-check to c <= 600 passes** (`lines/L20/crosscheck.log`, 4a6fe8b).
+  - It covers 1228 circles: 358 Ford and 870 non-Ford, including all 435 of L13's gasket circles with c <= 600.
+  - For every one: the tile is a disc and tiles the plane, Λ_C = L_C, and the Lemma 10.3 pattern equals the Laplacian of an independently built integer odometer.
+- **(a2) is certified for every circle with c <= 600** (was 150). The chain: tile and pattern, then direct burning of int T_C, then Theorem R steps 2-3 and Annals Lemma 4.4.
+- **For c <= 1500,** G1-G5 hold and the tile interior burns, given the Lemma 10.3 pattern.
+- **General circles: not closed.** (a2) reduces to G2, G3 and G5 (and the overlap half of G4) for chains of Annals tiles.
+  - Next candidate: a chain layout lemma (L1)-(L3) from the double decomposition of Annals Lemma 7.3.
+  - Alternative: a finite-type computer-assisted proof. It is unverified whether the layout is finite-type.
+- L20 is done pending referee 8's audit.
+
+## 2026-12-13 15:49Z (L13 cdd4e73 + 27c739b, merged): referee 7's fixes are applied to the Ford repair
+
+- **F1:** `C1a_ford_repair.md` now lists its Annals inputs exactly: Lemma 4.1, the first clause of Lemma 4.2, Lemma 4.4, and the two fixed reductions of Prop. 4.3.
+  - The new Lemma B proves Lap g <= 1 on [0,m]^2 by induction, from the boundary clause, Lemma L and Lemma W, and extends it by periodicity.
+- **F3, F4:** done.
+- **F2:** referee 7's stronger mutation control is added (no freezing, chains k >= 3 from the real recursion with q <= 40, corner of a middle copy lowered by 1). It fires in 17,554/17,554 chains. The old control is kept and labelled weak.
+- **F5:** Lemma 4.1 consistency is now asserted directly on all five prescriptions at every point of [0,m]^2 for m <= 64, and Lap <= 1 on int T is checked.
+  - L13 reports that a first version of the assert failed because of a bug in the check itself (the parent's p was reduced mod q1, which drops the x1 x2 term). After the fix it passes, which shows the assert is live.
+- **Full rerun at q <= 64:** PASS with the same counts (1259 tiles, 435,575 chains, referee-5 count 689,687).
+- **`docs/citations_hardening.md`:** Ford (a2) is low risk (proved, refereed). The orchestrator updated diamond (a2) to low (refereed, R7 part D). The moderate-high risk is now only non-Ford, non-diamond circles (L20, referee 8).
+- Orchestrator rerun of the updated script (clean archive of 27c739b): exit 0, RESULT: PASS, 6m53s, log identical to the committed one.
+
+## 2026-12-13 15:48Z (referee 7 part D, 29b20dd, merged): (a2) for all diamond circles is proved and refereed, with no Annals citations left except Lemma 4.4
+
+- Referee 7 audited `analysis/diamond_orch/DIAMOND.md`. **Verdict: correct.**
+  - Lemmas D0 and D check by hand, including the extremal choice, the tie-break, the reflection symmetry and both cases.
+  - The setting matches Annals Lemmas 4.5 and 4.6.
+- **Upgrade:** the inputs the note had only certified for k <= 200 are now proved for all k.
+  - By hand (D3): T_k ∩ (T_k + w) is nonempty only for w in {0, ±u_i}; the overlap sizes are 3, 2k and 2k; a residue count gives the covering T_k + L_k = Z^2; the web network is connected.
+  - By machine (D4, `analysis/referee_7/diamond_allk.py`): exact polynomial identities per parity class, with signs and T_k membership proved on cones in (k, j), prove for all k:
+    - Lemma 4.5's consistency;
+    - the rule cocycle;
+    - the Lemma 4.6 web clause (Lap = 1 on all 16 web families).
+    Three mutations each make it fail.
+  - **So (a2) holds for every diamond circle given only Annals Lemma 4.4 (complete) and the two fixed reductions.**
+- Minor fixes D-F2 and D-F3 are applied in DIAMOND.md: the reduction uses covering, not disjointness.
+- Orchestrator rerun of `diamond_allk.py` from a clean archive: PASS, 0.08 s.
+- Not checked by referee 7: which circles of our band packing are diamond circles. This is not needed. (a2) is required for every circle, and the diamond family is one fully covered subfamily.
+- **(a2) status:**
+  - Ford, all q: proved and refereed.
+  - Diamond, all k: proved and refereed.
+  - All other circles: reduced to G2, G3 and G5 (L20); referee 8 is auditing.
+
+## 2026-12-13 15:46Z (orchestrator): digest of the remaining uploaded papers, relayed to L14, L15 and L16
+
+`docs/library/DIGEST_uploads_1213.md` covers Friedrich-Levine, Dhar-Sadhu-Chandra, Melchionna, Levine-Peres, Bou-Rabee and Kalinin-Shkolnikov. A reading agent wrote it; the orchestrator spot-checked the key quotes.
+- **No finite-size correction, rate or exact formula exists for any feature of the identity on rectangles or squares.** Levine-Peres (p.27) list the identity's scaling limit as open; Kalinin-Shkolnikov (p.3) likewise. So L16's pre-registered prediction method has no exact alternative to compare against.
+- **The only proved first-order pointwise bound** for an abelian identity is Melchionna Lemma 4.4 (peak ellipses, O(R) on an odometer of size R^2). It uses the comparison sup_E |o - v| <= sup_dE |o - v| for two recurrent functions.
+  - It might transfer to subregions of the rectangle. That is unverified; L16 is checking it as a route to its gap (N1).
+- **L14:** Friedrich-Levine correct the seed in both directions (fire hills, unfire holes), and "the correctness of the output does not" depend on the seed (p.10).
+  - With L16's hs.c peeling, this suggests seeding by rounding and peeling, instead of needing a margin proved safe.
+  - Seed construction (304 s) now dominates toppling (52 s) at W=4800.
+- **L15:**
+  - Dhar-Sadhu-Chandra's interface rule (rank-one jump across straight C^1 interfaces) and junction rule (no three-patch junctions).
+  - Kalinin-Shkolnikov's proof that (p,q)-strings exist, but only on the all-3 background.
+  - Bou-Rabee's "recurrent implies boundary of Gamma" argument, and his recurrent but non-maximal odometers, a precedent for patches that carry two patterns.
+  - Each is relayed as a cheap test.
+- All three lines received these notes as information, not as new tasks ahead of their current milestones.
+
+## 2026-12-13 15:43Z (L20 631d5f1 + 24b0a04, merged; referee 8 launched): general circles reduced to three layout properties of tile chains
+
+`lines/L20/general_repair.md` (labels: [proved], [cert], [cited]).
+- **Lemma A [proved]:** a general Step A.
+  - The deficit is d = 3 - s - Lap, where s is the number of separating edges.
+  - Under G1-G5, every stable set lies in the union F of sub-piece interiors.
+  - The proof: the separating-edge graph Σ is a forest (a cycle would enclose a sub-piece, whose Z^c vertex reaches infinity, by G2 and G3). A component of a stable set's trace in Σ has two leaves of deficit 1, which G5 forbids.
+- **Theorem R [proved]:** if G1-G5 hold for every cluster of the recursion, then (a2) holds for C.
+  - It uses the reduction to one tile (Annals Lemma 10.2, Lap = 1 on the web) and Annals Lemma 4.4.
+  - It does not use Lemma 10.5's Claim, and needs no Ford or diamond base cases: the induction ends at unit tiles.
+- **Hypotheses:**
+  - G1 [proved].
+  - G4: proved without overlaps, certified with overlaps.
+  - **G2, G3, G5 (topology of chains of Annals tiles): certified, not proved.** This is the remaining gap. The proposed route is a chain layout lemma from the double decomposition of Annals Lemma 7.3.
+- **Certificates:**
+  - `stepA.py 1500`: G1-G5, the Step B classification and direct burning all PASS on 4024 circles (898 Ford, 3126 non-Ford), 678,144 clusters.
+  - `chain.py 1500`: referee 5's chain induction run literally, PASS; 945,852 clusters, chains up to 36 copies.
+  - `crosscheck.py 300`: the Lemma 10.3 pattern equals Lap of an independent integer odometer for all 498 circles with c <= 300. The c <= 600 run is pending; until it lands, the integer-odometer cross-check covers c <= 300.
+- **Failed candidates** (`failed_candidates.py`):
+  - F1: the Ford-style one-round Step A fails at the c=12 diamond tile.
+  - F2/F3: the union-of-copies form fails at c=24, where a Soddy-twin child is enclosed.
+  - Both are mechanism failures, not counterexamples to (a2).
+- **Orchestrator rerun** (clean archive of 24b0a04):
+  - `chain.py 600`: PASS, 1228 circles, 116,972 clusters, chains up to 22 copies, matching the write-up's figures; 14 s.
+  - `stepA.py 300`: PASS, 498 circles, 16,746 clusters; 6 s.
+  - The c <= 1500 runs were not repeated.
+- **Referee 8** (session_01Vp5YgWQuKJCXgc1LtKZ2aY, branch claude/referee-8, full network) is auditing Lemma A, Theorem R, the Annals inputs and the certificates, with an independent check. It is also asked to try G2, G3 and G5 for single tiles from Annals Lemma 7.3.
+
+## 2026-12-13 15:41Z (referee 7 ac3e9ee, merged): the Ford repair is correct; (a2) holds for all Ford circles
+
+Referee 7 audited `lines/L13/C1a_ford_repair.md` (dfe04e8) line by line against the Annals LaTeX source (`docs/referee_7.md`).
+- **Verdict:** the repair is correct, with no fatal error and no gap.
+  - Secs. 0-3 and 6: PASS.
+  - Secs. 4-5: PASS WITH FIXES, for one bookkeeping item.
+  - **Given Annals Lemma 4.1, the boundary clause of Lemma 4.2, Lemma 4.4 and the two fixed reductions of Prop. 4.3, (a2) is proved for all Ford circles, all q.**
+- **By hand:**
+  - every ceil/floor identity of Lemma L, in both layouts, including a=1, m=3 and m=2;
+  - Lemma 4.1 against the LaTeX (matches, including the affine terms and the parent conventions);
+  - Lemmas W, E (all 8 rows), N and P;
+  - the Step B table and the parent steps;
+  - that the induction hypothesis applies exactly (the final unburnt set restricted to Z_G is a valid set for chain G).
+- **Fix F1 (bookkeeping):** "nothing else from the Annals is used" is not true.
+  - The reductions and Lemma 4.4 also need Lap g <= 1 everywhere and Lap g = 1 on the tile boundary.
+  - The first follows in one line from Lemmas L and W by induction. The second is Annals Lemma 4.2's boundary clause, which has a complete published proof.
+  - Both go into the inputs table. No change to the mathematics.
+- **F2-F6 (cosmetic):**
+  - The script's mutation control cannot fail to fire, because a frozen corner has 2 frozen neighbours. It is weak, not wrong. Referee 7's stronger control (unfrozen chains of length 3) fires 1252/1252.
+  - The m=1 base-case wording.
+  - A docstring section number.
+  - A consistency failure for 41 <= q <= 64 would surface as an exception, not a FAIL line (exit status still nonzero).
+- **Machine:**
+  - reran ford_repair_check at Q=30 and Q=64, and reconcile_stepA: identical.
+  - An independent script built from the Annals source, with no project imports, passes:
+    - Lemma 4.1 consistency and the web Laplacians for m <= 100, with Lap <= 1 everywhere;
+    - (IR_m) for m <= 60;
+    - (S) on 8,320 explicitly glued ambient chains (m <= 45, k <= 6, both orientations).
+- **Not verified by referee 7:** the hand derivation in sec. 0 (rerun only), and C1a_hessians sec. 2 beyond the statement.
+- **Effect on the Main Theorem:** the lower half now needs (a2) only for circles that are neither Ford nor diamond. Ford is proved and refereed. Diamond is proved by the orchestrator, with the referee pending. L20 is working on the rest.
+- L13 has been asked to apply F1-F5.
+
+## 2026-12-13 15:40Z (orchestrator): the uploaded papers are checked against our citations; (a2) is proved for all diamond circles
+
+The user uploaded the full texts of 1309.3267 (Annals), 1105.0111, 0809.3416, 1006.1003, 2007.05792, 1611.00411,
+0808.1732, 2110.07556 and 1502.06284. They are read locally and not committed; this entry has short quotes only.
+
+- **Annals (1309.3267v4), checked by the orchestrator directly from the text:**
+  - Lemma 4.1's five prescriptions match L13's transcription in `C1a_ford_repair.md` term by term: E_1..E_4, the affine terms, the outer-two-layer closed form, and p_1 q - p q_1 = 1.
+  - The printed Prop. 4.3 Claim fails on our q=3 example Y = {(2,2),(3,2),(3,3),(2,3)} for 1/3. Y meets only E_2 outside [1,2]^2, and the Claim's inequality fails at the only interior point (difference 0, not > 1).
+  - Case 4 then applies "the induction hypothesis to Y ∩ E_2" without checking the hypotheses. In E_2's own tile, Y meets E_2, E_3 and E_4 outside the interior. This is the gap, read off the source.
+  - Lemma 10.5 (general circles) has the same structure. Its Case 1 base cases cite Props. 4.3 and 4.7, and Case 4 recurses into T_1^± without checking the hypotheses. L20's reading of secs. 7-10 is consistent with the text.
+- **Pegden-Smart, "Convergence of the Abelian sandpile" (1105.0111): not load-bearing.**
+  - Its theorems are for the single source n·δ_0 on Z^d (Thm 1.1, Thm 4.2). Bounded domains and the identity are not covered.
+  - Our convergence step is L9's own Theorem T1 (half-relaxed limits plus comparison, modulo C2 = CIL), which does not cite it. `docs/literature.md` already says this.
+- **Caracciolo-Paoletti-Sportiello (0809.3416):**
+  - Exact, telescopic (ratio 1/3) identity structure is proved only for the directed pseudo-Manhattan lattice.
+  - For the undirected BTW rectangle (our case) they say the exact configuration "seems to be unpredictable", with defect lines of width order 1, and that the filling-number parabola "is not exact, but only a good fitting formula".
+  - This is consistent with L15 (no rounding rule) and L16 (erratic offsets). No exact finite-size result exists there to import.
+- **New result: (a2) for every diamond circle, all k** (`analysis/diamond_orch/DIAMOND.md`).
+  - Annals Prop. 4.7 says the diamond case avoids the recursion because Lap g_k is explicit on the interior, but it does not write the argument out.
+  - Lemma D [proved] is a 10-line extremal argument. Take y ∈ Y maximising x_2 + |x_1| and, among those, |x_1|. The checkerboard Laplacian (-1)^(x_1+x_2) - [x_1 = 0] then forces a contradiction at y or at its down neighbour.
+  - With the two fixed reductions of Prop. 4.3 and Annals Lemma 4.4, this gives (a2) for all diamond circles. It does not use the broken induction.
+  - Inputs: Annals Lemma 4.5 and the web clause of Lemma 4.6 (Lap = 1 on T_k minus T_k^0). The web clause is certified for k <= 200, not hand-proved.
+  - Checks:
+    - `diamond_ir.py 120`: burning plus a test of the proof's extremal step; mutation control 38/38; PASS, 81 s.
+    - `diamond_web.py 200`: tiling, consistent extension, web Laplacian, web connectivity; PASS, 15 s.
+  - Not yet refereed.
+- **Status of (a2):**
+  - Ford circles, all q: L13's write-up, under audit by referee 7.
+  - Diamond circles, all k: proved above, pending a referee.
+  - All other circles: L20's reduction to G2, G3 and G5, certified to c = 1500.
+- A digest of the remaining papers for L14, L15 and L16 is in progress.
+
+## 2026-12-13 15:23Z (L13 768dae7 + 23cec9f, merged): the Ford repair is written out as a full lemma; referee 7 launched
+
+- **`lines/L13/C1a_ford_repair.md`** writes referee 5's chain induction out as a lemma, with every case. The idea is credited to referee 5.
+  - **Lemma L:** the Annals Lemma 4.2 values the proof uses (arms Lap 1, corners Lap 0, m=2 centre Lap -2) are proved for all q, in both layouts. They are explicit ceil/floor identities from Lemma 4.1's piece formulas, p_1 q_2 - p_2 q_1 = 1, and "rh/n is at distance >= 1/n from Z". The Annals prints one case and says "similarly".
+  - **Lemmas W, E, N (geometry of the web and the chain):**
+    - the web is listed explicitly;
+    - arm endpoints lie in no other copy's interior;
+    - web points lie in no other copy's interior.
+  - **Step A** burns arms from their endpoints, then corners, then m=2 centres. All four (orientation, layout) cases are covered.
+  - **Step B:**
+    - a classification table for the four cases;
+    - the parent-step identities q2(C1)=q2 and q1(C2)=q1;
+    - Lemma P (pieces in different groups have disjoint open interiors) and separation.
+    - The groups are smaller chains, so the induction on m closes.
+  - **Plug-in:** (S) with k=1 is (IR_q). The fixed Prop. 4.3 reductions, Annals Lemma 4.4 and C1a_hessians sec. 2 then give **(a2) for all Ford circles, all q** [proved, pending referee 7].
+- **Reconciliation:** L13's earlier "Lemma I fails at S(5,3,2)" was an artifact and is **withdrawn**.
+  - Round 1 burned the interior of the *union* of the copies. The correct region is the union of the copies' *interiors*.
+  - The difference is copy-boundary crossing points, which are parent-level junctions burnt earlier.
+  - On the correct region, all 684 staircases pass (`repair/reconcile_stepA.py`).
+- **Machine check** (`repair/ford_repair_check.py 64`): PASS.
+  - It checks 1259 tiles, plus the literal induction in every tile with q <= 64 (435,575 chains).
+  - Mutation control: 44/44 detected.
+  - A count-only reimplementation of referee 5's grouping reproduces its 689,687 clusters.
+  - Orchestrator rerun in a clean copy (archive of 768dae7; the script is unchanged in 23cec9f): exit 0, RESULT: PASS, 6m03s, log identical to the committed one.
+- **The "859" figure is now reproducible** (`repair/claim_search_859.py`): 859 sets satisfying the hypotheses of the false Annals Claim, for 3 <= q < 22.
+- `docs/citations_hardening.md`:
+  - Ford (a2) is now low risk, pending the audit.
+  - The residual moderate-high risk is now only non-Ford circles (Annals Lemma 10.5). L20 is working on those.
+- **Referee 7** (session_01Vp5YgY2ahkzTn1zu2bFG6e, branch claude/referee-7, full network) is auditing C1a_ford_repair.md line by line against the Annals LaTeX, with its own independent check.
+- **L20 interim** (631d5f1, not merged; the logs are still running):
+  - Lemma A is a general Step A, proved under hypotheses G1-G5.
+  - Theorem R reduces (a2) for every circle to G1-G5 for every cluster.
+  - G1 is proved. G2, G3, G5 are certified to c=1500 and are the remaining gap: a topological statement about chains of Annals tiles.
+
+## 2026-12-13 15:20Z (L14 milestone 1 3b48853, merged): the continuum potential is a near-exact lower bound for the exact grid
+
+Not rerun by the orchestrator: it needs exact U at 4800-16800.
+- **Evaluator** (ueval.py, fill.py): L6's domain construction plus a new recursive LPS fill of every acute gap (P, Y, both walls) down to hexagons of W/1200 cells.
+  - About 370k gaps, with 0 solve failures.
+  - The hexagons from the tangent rule match L10 Thm 5 to 1e-14.
+  - Coverage is everything except 3-6 corner cells.
+- **Error E = U_exact - L^2 u*(x/L)** [measured]:
+  - E >= 0 on every cell at 9600 and 16800; at 4800 too, once the walls use adaptive depth.
+  - E/L: max 0.22-0.28, mean 0.08-0.13.
+  - E = 0 on the band and at the walls. Elsewhere it is a piecewise-affine tent with O(1) lattice slopes.
+  - In P_0, E equals the P_0 vertex offset, which is erratic in W (1.11 at 4800, 0.53 at 9600), like the cap offset.
+  - An envelope correction learned at other widths overshoots by 0.02-0.1 L out of sample.
+- **Seeded solve at 4800 with margin 0:** PASS, identical to L1's identity cell for cell. It took 5.2e9 topplings in 52 s, against L1's 1.05e10 in 88 s.
+- Next: timings at 9600 and 16800.
+- Note: "V <= U on every cell" is numerical evidence consistent with the theorem's upper half (u <= u*). It is not a proof at finite W.
+
+## 2026-12-13 15:16Z (L19 18353ad, merged; L20 milestone 2, reported, not yet committed)
+
+**L19 closes referee 6's findings** (read by the orchestrator, not re-refereed):
+- B1: u_m = Ustar is now proved in THEOREM.md sec. 1, citing Lean `sandpile_identity`.
+- B2: T1 replaces only the compactness half of Kaiser's Prop. 5.1. The -2 <= Delta H <= 1 half now comes from Lemma 3.2(d), and sigma > 0 is attributed to Kaiser's eq. (3.4).
+- C1-C8 fixed. verify_ids.log now shows stability and burning PASS on all 88 identity files.
+- **The Kaiser result is final:**
+  - K1, existence of the limit: proved modulo C2, refereed.
+  - K2, the value 1 - 1/tau: refereed, conditional on C1(a)(a2).
+
+**L20, step 3 test verdict (general-circle maximality).**
+- Referee 5's Step A and Step B, run literally on general tiles: PASS [cert] for all 1228 circles with c <= 600 (116,972 clusters).
+- The Ford hand proof does not transfer: the Diamond tile c = 12 needs 2 burning rounds. The depth goes up to 3 rounds for c <= 200.
+- The first general lemma fails:
+  - H3 at c = 24: a shared 4-tile is enclosed inside a 2-chain.
+  - H5 at c = 40.
+- **Revised Lemma A [proved, short]:** under G1-G5, the web W = Z - F burns. Here d := 3 - s - Lap <= 1 on W, with s the number of separating edges, and each component of the separating-edge forest holds at most one d = 1 point.
+  - Proof: a cycle of separating edges would enclose a sub-piece, which G2 and G3 forbid, so the graph is a forest. A stable remainder would be a tree with at least 2 leaves of d = 1, contradicting G5.
+  - Step B is then automatic.
+- G1-G5: PASS [cert] on every cluster for c <= 600 (84,300 clusters); the run to c = 1500 is in progress.
+  - G1 is proved (Def. 8.1).
+  - G4 follows from Lemma 10.3.
+  - **G2, G3 and G5 are verified, not proved.** Next: prove them from the chain layout (Annals Lemma 8.3 plus the lattice rules).
+- If G2, G3 and G5 are proved, (a2) holds for every circle, and both conditional results (the lower half, and K2) become theorems on the remaining trust base.
+
+## 2026-12-13 15:16Z (L20 milestone 1 c8944c8, merged): general tiles working; the chain induction passes on them
+
+- gtiles.py is an independent, exact implementation of the general tiles and patterns: the Annals sec. 6 Descartes forest, Def. 8.1 tiles, and the Lemma 10.3 Laplacian recursion.
+- [cert] crosscheck.py 300 covers all 498 circles with 1 < c <= 300 in one period: 190 Ford, 308 non-Ford including Diamond. Each passes:
+  - |T| = c, T is a disc, and T has 90-degree symmetry;
+  - Lambda = L_C with det c;
+  - the Lemma 10.3 pattern is well defined, with period sum 1;
+  - it equals, up to translation, the Laplacian of the independently stabilised odometer (L13's certodo).
+  - It covers all 154 L13 gasket circles with c <= 300.
+  - **Orchestrator:** rerun from a clean archive gives an identical log (124 s).
+- [num/cert] chain.py 600: referee 5's chain induction, run literally on the general tiles. It covers all 1228 circles with c <= 600 and 116,972 clusters (up to 22 copies).
+  - Step A passes.
+  - Step B: every multi-piece group is a single circle with arithmetic offsets.
+  - Plain finite rigidity passes.
+  - Caveat: for 300 < c <= 600, Lap comes from Lemma 10.3 and is not cross-checked against an integer odometer.
+- The Ford-style hand proof of Step A ("arms burn from anchored ends, then corners") does not transfer verbatim: junction dependencies go up to depth 3.
+- Next: a general Step A lemma via a planar forest argument. Its hypotheses G1-G5 pass up to c = 200; the test is running to 600.
+
+## 2026-12-13 15:13Z (referee 6 fe7d132, merged): L19's Kaiser theorem refereed, no class A
+
+**Verdict:** no A, two minor B, C1-C8.
+- **K1 is correct modulo C2.** The referee checked it against Kaiser's TeX source: D1-D7, Cor. 3.6, Prop. 4.3, Lemma 5.2, Prop. 5.3 and the sec. 6 proof, with hypotheses, index ranges and coordinates.
+  - The liminf/limsup arguments are sound.
+  - The unique-continuation upper bound is correct: only open squares with s > sigma are involved.
+  - The weak-Laplacian step is exact summation by parts.
+- **K2 is correct given R1.** The exact margins are confirmed.
+- **R1's new steps are sound:**
+  - Lemma G1 Step 0 and the start cut;
+  - the homothety transfer, verified concretely for alpha_P at m = -1 (degree-1 sign tests, scripts rerun identical);
+  - Theorem I1;
+  - the a5eb9fb shift lemma, Gamma_3 + diag(1,-1) = Gamma_3.
+- **B1:** T1 is stated for Ustar, but it is applied to Kaiser's u_m; Ustar = u_m is never proved. The referee gives a 5-line proof.
+- **B2:** sigma > 0 also needs -2 <= Delta H <= 1 in D', the second half of Kaiser's Prop. 5.1. The source of liminf r_m/m > 0 is misattributed. Both were sent to L19.
+- **Numerics:** an independent C generator (exact U, stability, Lap U = e, burning) matches r_m and L_m at all 85 common sizes, with 0 Kaiser failures.
+  - L = 2r - 2 for every 2m >= 8.
+  - New sizes 400, 500, 700 and 800 are all within 1.2 cells of (2m+1) kappa.
+  - On R1's P_0 rectangle e is identically 3 up to 2m = 600; at 700 and 800 there is a single line defect of 2s, consistent with Delta = 3.
+- **Status:** K1, the existence of lim L_m/2m = sigma, is proved modulo C2 and refereed, with no LPS input. K2, sigma = 1 - 1/tau, is refereed and conditional on R1, i.e. on C1(a)(a2) for every circle.
+
+## 2026-12-13 15:00Z (L19 final 05afd19, merged; referee 6 launched): Kaiser's question as a two-layer theorem
+
+Setting: Q_m = {-m..m-1}^2 with wired boundary; L_m is the side of the largest concentric all-2 square, r_m is Kaiser's axis/diagonal index.
+
+**K1 [proved, unrefereed; modulo C2 and Kaiser's discrete lemmas D1-D7, re-proved by L19; NO LPS input].**
+- lim L_m/(2m) = lim r_m/m = sigma, where sigma is the side of the largest centred square on which D^2 u_1 = I, equivalently Delta u_1 = 2. Also sigma > 0 (Kaiser Thm 1.1).
+- Kaiser proved only liminf > 0. **K1 shows the limit exists** and reduces it exactly to one continuum quantity.
+- Proof outline:
+  - r_m/m -> s_1, the length of the zero set of the axis trace of the limit, by Prop. 4.3 and Cor. 3.6.
+  - L_m >= 2 r_m - 2.
+  - Upper bound: e = 2 on a larger square makes the limit harmonic there, and unique continuation gives a contradiction.
+
+**K2 [conditional on Theorem R1, u_1 = u*_1].** sigma = 1 - 1/tau = 0.4168436, in both directions. No rate.
+- Lower bound: u_1 = q_0 on the pillar.
+- Upper bound: Delta u_1 = 3 on the open rectangle (Dv, xi_L) x (0.38, 1/2) inside P_0, with exact margins.
+- K2 inherits R1's trust base: PROOF.md sec. 0.1 including C1(a)(a2) in full, plus R1's new written steps, which are unrefereed.
+- If (a2) failed, K1 would survive and only the value of sigma would be open.
+- Follow-up (a5eb9fb, merged): the pillar Hessian I lies on dGamma_3 modulo C2 alone, by the integral shift A -> A + diag(1,-1) (w0 = (x(x-1) - y(y-1))/2) from the band's LPS-free row 1a. Neither one-sided bound alone gives an inequality on sigma.
+
+**Not proved:** any rate; odd sides.
+
+[num] On 88 verified even squares (2m = 2..4800), every Kaiser statement holds.
+- L_m = 2 r_m - 2 exactly for every 2m >= 8, so Cor. 3.6 appears sharp.
+- At 2m = 300, 600, 1200, 2400, 4800: r_m = 64, 126, 251, 502, 1002 and L_m = 126, 250, 500, 1002, 2002.
+
+**Referee 6** (session_01Vp5YgVD2B6LQFSVLEttvgS, full network) audits:
+- THEOREM.md;
+- rho1_continuum.md: Lemma G1 Step 0 and the start cut, the homothety transfer, Theorem I1;
+- the Kaiser lemmas against the paper;
+- independent identities up to 2m of about 600.
+
+## 2026-12-13 14:57Z (L19 a6982f1, L13 53d183b; both merged)
+
+**L19, task 1: the rho = 1 continuum, Theorem R1 (u_1 = u*_1), written in PROOF.md's style** (lines/L19/rho1_continuum.md).
+- Lemma G1 cuts off the pillar by a polygonal arc through S(0), and the seam is the diagonal. Steps 2-4 reuse L10 11.3 and transposition.
+- Three new facts are proved exactly (sympy, modulo the cubic):
+  - v_0 = w_0 = 1/2;
+  - left-wall material stays at xi <= (1 - lam)/2 = 0.2400204, below xi_L = 0.2915782;
+  - eta(z^P_{-1,0}) = 0.3799898, below 1/2.
+- Homothety transfer: at Y0 = 0, each certified object is a positive multiple of the eps = 0 object. **No Y-side certificate is used.**
+- Side result: Kaiser Thm 1.1 + T1 give "I on dGamma_3" without LPS, which removes C1(a) from the pillar row only.
+- Correction from L19: the axis deviation at 2m = 4800 is 2e-4 m^2, not 3e-4. The first run had read an unverified file. All 88 files now pass verification.
+- **Orchestrator:** rho1_checks.py reran from a clean archive: exit 0, ALL CHECKS TRUE, identical log.
+
+**L13, route A round 2 (sent before my redirect; not closed).**
+- Copy-by-copy orders fail: [1/2, n = 3], [2/3, n = 2].
+- Web-lines-first fails in 128/171 tiles [2/5].
+- Locality holds for e < d (lookahead 1; 51/51 with q < 19). It fails for e > d at every fixed lookahead.
+- A combined scheme reduces the gap to two exhaustively verified lemmas: Lemma I for e > d, and lookahead-1 locality for e < d. n is bounded by the continued-fraction partial quotients.
+- No finite-state version exists with these objects.
+- Superseded by referee 5's chain induction. L13 now reconciles the two and writes the Ford repair up.
+- Note: wall pieces are Ford circles (A_pq + diag(0,2)), and their gaskets are translates of the seam gaskets, so the wall and corner gaps add nothing new to C1(a).
+
+## 2026-12-13 14:56Z (referee 5 ae5725f, merged): Annals gap genuine; Ford case repaired by chain induction
+
+**Verdict on the counterexample: genuine.**
+- Checked against the arXiv LaTeX of v1-v4. The Claim's text is identical in v2-v4; v1 used a different argument with its own gap. The Annals page lists no erratum.
+- Definitions quoted:
+  - "connected" uses 4-adjacency;
+  - "simply connected" means Z^2 minus X is connected;
+  - Lemma 4.1 gives g = ceil(p x1 x2/q) on the outer two layers, which is the whole tile for q = 3;
+  - the Claim's Y may contain tile-boundary points by design.
+- g was recomputed by an independent implementation of the full recursion.
+- **The gap is genuine:** Case 4 needs the boundary-point version, and q = 3 refutes every L-shaped strengthening.
+- Lemma 10.5 inherits the gap; referee 5 did not show that Lemma 10.5's own Claim is false for a non-Ford circle. The Diamond Prop. 4.7 has no Claim.
+
+**Repair for ALL Ford circles: chain induction** (sec. 3).
+- A chain is k overlapping copies of a tile, stepped diagonally by q2 or anti-diagonally by q1.
+- Step A: freeze all piece interiors. The web of each copy is 2 arms (Lap 1) and 2 corners (Lap 0). Each arm burns from an endpoint lying on a neighbouring copy's boundary, then the corners burn. Written out for all 4 orientation cases.
+- Step B: the leftover interiors split into diagonal or anti-diagonal chains of parent tiles (4 cluster types tabulated), so induction on m closes.
+- Checks:
+  - real tiles: every cluster for q <= 64, 689,687 clusters, PASS;
+  - synthetic chains with m <= 40: 3,379, PASS.
+- Still needed:
+  - a clean write-up (L13);
+  - Annals Lemma 4.2's "moreover" cases for all q.
+
+**Tile-free certificate: sound.**
+- The reduction lemma is correct, and Annals Lemma 4.4 has a complete proof (quoted).
+- Finite-window checks (A) and (B) are rigorous for the infinite periodic set.
+- Clean reruns are byte-identical, and an independent band-packing enumeration gives exactly the 51 gasket circles.
+- B1: L13's mutation tests were not in the repo. Referee 5 wrote them (mutations_general.py) and they behave as claimed.
+- B2: the "859 configurations" figure is unreproducible; L13 asked to commit its script or withdraw the number.
+
+**Risk after the repair:**
+- Ford pieces: low, once written up.
+- Diamond: low to moderate.
+- **Other gasket circles: moderate.**
+- The upper bound is unaffected.
+
+**Referee 5 recommends that the user consider contacting Levine, Pegden and Smart.** It contacted no one; the decision is the user's.
+
+**Actions:**
+- L13 (redirected): reconcile its failing Lemma I (S(5,3,2)) with referee 5's Step A, then write the Ford repair as a lemma with Lemma 4.2's cases for all q.
+- **L20 (new, full network, session_01Vp5YgUqkkErc28VQj5sps2):** extend the chain induction to general circles (Annals Lemma 10.5), testing every lemma exhaustively on real tiles first.
+- Orchestrator reruns from a clean archive:
+  - chain_stepA_synthetic.py: identical log, 17 s.
+  - ford_chain.py 64: 689,687 clusters, PASS, 136 s. Identical to the committed log apart from its trailing "rc=0" wrapper line.
+- Referee 5 addendum (6047ecd, merged): the chain-induction check up to q <= 100 passes, 4,014,443 clusters. Not rerun by the orchestrator.
+
+## 2026-12-13 14:53Z (L19 milestone, reported, not yet committed; L15 M2 f4cbf7b and L13 fixes 71323a6, merged)
+
+**L19: Kaiser's question looks answerable, conditionally.** Reported by L19, not yet written up or refereed.
+- Kaiser's discrete lemmas (secs. 3-4; burning plus integrality; L19 line-checked them) turn o(m^2) continuum information into exact cell information. Kaiser's sec. 5 continuum obstruction is not needed.
+  - Cor. 3.6: the corrected potential h = u - q is constant on Q_r with r = r_m := min{i : h(i,0) > h(i,i)}, so L_m >= 2 r_m - 2.
+  - Prop. 4.3: if r_m < m, then A_j - A_0 >= floor((j - r_m)^2/4) for all r_m <= j <= m - 1.
+- **Lower bound.** If u_1 = u*_1, the limit H vanishes on [-kappa, kappa]^2, kappa = 1 - 1/tau. Prop. 4.3 then forces liminf r_m/m >= kappa.
+- **Upper bound.** An all-2 square larger by eps m would make the limit harmonic past the pillar edge. But Lap H = 1 on the neighbouring trace-3 piece, a contradiction.
+- **Result:** lim L_m/(2m) = 1 - 1/tau = 0.4168436, conditional on u_1 = u*_1. That needs PROOF.md's trust base including (a2) for all circles, the same input as our lower half.
+- [num] kaiser_check.py on 88 verified even sides 2m in 2..4800: every statement of Kaiser 3.1-3.6 and 4.1-4.3 holds.
+  - L_m = 2 r_m - 2 exactly for every 2m >= 8.
+  - L = 2002 at 2m = 4800, against (2m+1) kappa = 2001.27.
+  - The axis trace matches (t - kappa)_+^2/2 to 3e-4 m^2. Kaiser's constant 1/4 is half the true 1/2.
+- Orchestrator note sent to L19: the pillar Hessian I may inherit the band's LPS-free (a2) through the integral shift diag(1,-1). Not yet checked.
+
+**L15 M2: the integer data of the exact grid.**
+- [measured, negative] No rounding of the scaled continuum reproduces it: at best 4.1% of sub-pieces (R0) or 20.6% (R1, with fitted offsets), over 2458 cases at 12 widths.
+- Exact local laws:
+  - beta mod M_A is fixed by the Hessian [cert];
+  - contacts lie in (1/2 Z)^2, 9862/9884 [cert per contact];
+  - a gap law per Hessian pair [measured];
+  - a wall law, 529/529 [measured].
+  - Together: given the Hessians and the band, **all integer data are fixed by the half-integer contact points z_ij.**
+- [measured] W-dependence: U = L^2 u + L phi_W. 84% of the W-to-W fluctuation is the continuum's vertical rescaling mode (cosine 0.989), and its amplitude correlates with the cap offset (r = 0.89-0.94).
+  - Model R3 gets 46.7% of sub-pieces and 77.7% of cells. It is a model, not an exact rule.
+- [cert, 7 widths] Same-Hessian defect strips: the least fill of min(F_i, F_j) reproduces all 1,935,721 strip cells. Between different Hessians, min is right on only 24% of the strip; that rule is open.
+
+**L13: referee 4's fixes applied (71323a6).**
+- B1: T1 now proves the corner angle is pi/2 by the flip argument. One flip would need phi or psi in {0, pi}; two flips give 3pi/2 + theta_u.
+- C1-C7 and the addendum items are applied. Read by the orchestrator; the flip arithmetic checks out.
+- **Theorem F is now in final form, refereed, with B1 closed.**
+
+## 2026-12-13 14:51Z (L13 route A c9503e0, merged): repair of Annals interior rigidity not closed
+
+- [proved, all q]
+  - P1: interior rigidity IR_q holds iff g on the tile interior is the least integer solution of Lap h <= 1 with h = g off the interior. This gives a comparison principle for subtiles.
+  - P2: when q1 > q2, the Lap = 1 arms and the junctions are excluded from any valid Y. So IR_q reduces to the coupled region int E_1 u int E_2.
+- [verified, not proved]
+  - g_pq = the min of the four translated parent pieces (269 tiles, q < 30).
+  - Ford staircases S(Q,d,n) burn from their boundary (513 cases, plus 417 chains with n <= 4).
+  - With the singles held, the rest burns.
+- **Where the natural induction breaks.**
+  - Lemma I (interfaces burn while singles and the overlapping family are held) fails for e < d with n >= 2. Smallest case: S(5,3,2) for 2/5.
+  - The recursion makes n grow, so the case is unavoidable.
+- Other failed candidates, with smallest counterexamples:
+  - network-first: 4/7, n = 2;
+  - local Lap = 3 - k rule: 1/3, n = 2;
+  - corner-L hold and stage-A: q = 2.
+- **Orchestrator:** repair_checks.py reran from a clean archive, log identical (65 s).
+- (a2) status unchanged: certified for Ford q <= 64 and gasket bend <= 150, unproved beyond. L13 continues for one more time-box:
+  - a copy-by-copy burning order;
+  - an induction ordered along the web lines;
+  - a finite-interface-type computer-assisted induction.
+
+## 2026-12-13 14:48Z (librarian 59e117e, merged): kink-line directions in the literature
+
+- **Lattice rule** (Caracciolo-Paoletti-Sportiello, EPL 2010, arXiv 1002.3974, p. 3; Paoletti's thesis, sec. 5.4): in a recurrent background with translation lattice V, a string of momentum k exists, and is unique, iff k is a primitive vector of V.
+  - With LPS's L_A = {v : A v in Z^2}, the prediction is that kink directions are the primitive vectors of L_A.
+  - No direction is preferred: E = |k|^2.
+- **Caveats:**
+  - CPS's V is the minimal period lattice; LPS prove only that L_C is *a* period lattice.
+  - Movability is proved only on the constant-3 background (Kalinin-Shkolnikov, CMP 2020, Thm 1).
+  - Pegden-Smart give no direction rule.
+- **Cusp linear part:** no result in the literature. The librarian suggests that L18's ±1-2 ambiguity may be the coset freedom Z^2/L_C.
+- Both tests were sent to L15.
+
+## 2026-12-13 14:47Z (L8 efcb133, CI 49122033668 green; L9 cd9d18a; both merged)
+
+**PROOF.md now states the main theorem in two halves** (L9 cd9d18a):
+- **Upper half, complete on the trust base:** h_inf <= h, so limsup H_switch/W <= 2h. From C1(a) it uses only (a1), existence.
+- **Lower half, conditional:** if (a2) holds for every circle of the band packing, then h_inf >= h, and H_switch/W -> 2h.
+  - The gap is named, with its sources: L13 ad774f6, and referee 4 293d115/9ef9116.
+  - The certified range is stated: Ford q <= 64; gasket curvature <= 150.
+  - Monotone-limit form: (a2) along any exhausting family suffices.
+  - Fallback: h_L ~ 0.6708; the inequality is rigorous, the value numerical.
+- (a2) is removed from the trust base in sec. 0.1. Sec. 6 now lists an open input. Referee 5 is marked pending throughout.
+
+**Orchestrator rerun:** referee 4's independent Ford reimplementation (annals_ford_check.py 40) from a clean archive: exit 0 in 25 s. Output matches the committed log, including the mechanical check of all five Claim hypotheses for the q = 3 set.
+
+**L8 M2 + M3 (verified checker in use).**
+- M2: the 19 band-0 Y-side strict leaves, each proved by one `decide +kernel` plus `checkBox_sound`. Kernel time is 0.21-0.85 s per leaf, against about 25 s of CPU per leaf with `ring`.
+- M3: one Y-side test proved end to end through the checker, `gLmb0_geom`: orient(S(b), S(a), gLmb) > 0 on band 0.
+  - It chains three pieces: reified mirrors with eval lemmas, point lemmas tying the Lean objects to ystrict_proof.py's homogeneous forms, and a normalised polynomial identity.
+  - Cost: 20 s per file, versus about 3 min with `ring`.
+- Independent CI is green and the axiom check is unchanged.
+
+## 2026-12-13 14:45Z (R4 addendum 293d115 + 9ef9116, L18 final 4cf8ea6 + eca7420, L9 route B ea932f9; all merged)
+
+**The Annals gap is independently confirmed.**
+- Referee 4 checked the Annals Prop. 4.3 Claim against the paper's text, in scope via C1a_hessians.md sec. 3.
+- It re-verified the q = 3 counterexample mechanically, hypotheses included, and classifies it as **A against the cited input C1(a)(a2)**.
+- Annals Lemma 10.5 calls the Ford/Diamond Claims as its base case and has the same Case 2 issue (quoted in the report).
+- So two sessions, L13 and R4, now say the Claim is false as stated. R5 is still checking versions, errata and a repair.
+- Also from R4:
+  - Its independent reimplementation of the Ford certificate (annals_ford_check.py) gives 490/490 PASS for q <= 40.
+  - The Prop. 4.3 reduction step "Lap 1_X~ <= Lap 1_X" is false pointwise, but L13's repair of it is correct.
+  - C1f_full_measure.md is sound: no A or B; C items are LPS numbering, off by one throughout.
+  - All C items were sent to L13.
+
+**L9 route B: partial.** Can the lower bound use only finitely many circles? Not exactly.
+- [proved] Premise confirmed: (a2) enters only the subsolution half, i.e. h_inf >= h. It is needed for non-integer Ford pieces, the wall Ford families and every gasket piece. Integer pieces and the band are elementary.
+- [proved] An a2-free characterisation: u* solves the problem for the LPS set Gamma_LPS = {t <= 2 + m(z)}, where m(z) = inf_C (r + |z - c|). So (a1) alone gives h_inf <= h.
+- [proved] Monotone limit: (a2) along any exhausting sequence of circle sets gives h_inf >= h. This needs infinitely many circles.
+- [num] A fixed finite certified set leaves 0.002-0.10 of trace slack at every uncertified circle. The slack does not decay with depth.
+  - The cap edge is quadratically degenerate, so the slack costs a square root in cap height.
+  - The best finitary bound is about 0.46, worse than the LPS-free h_L ~ 0.6708.
+- L9 is now updating PROOF.md: the main theorem stated as two halves, with the lower half conditional on (a2).
+
+**L18 final: the fractal parts can be generated hierarchically.**
+- [proved] Exact boundary data determine the interior exactly. Each acute gap can be solved alone by least action, given the exact integer data on a curve around it.
+- Not supported: deriving a child's integer data from its parent's formula alone.
+  - [measured] At a cusp, the child's integer linear part m is ambiguous by ±1-2 lattice units. The pattern phase t is essentially always right: the true candidate ranks 1st in 8/23 cases, otherwise 2nd-27th, with competitors within 1-4 cells.
+  - Kink lines are nearly free, unresolved pieces are absorbed by neighbours, and cusp cells couple sibling gaps.
+- [num] Packing check: circles with bend <= T inside a gap fill grow like T^1.30564, against the expected 1.30568 (5.87M circles at T = 2e6).
+- [conj] Scoring a sub-patch against both of its cusps pins m; kink endpoints are exactly cusps and junctions.
+- Not covered: wall-family and corner gaps; W = 2400.
+- Kink-direction question sent to the librarian, for L15.
+- L18 is closed.
+
+## 2026-12-13 14:43Z (R4 5931f1c, L17 42a7603, L18 c471e66, L15 7412c84; all merged)
+
+**Referee 4 on L13 Theorem F (C^{1,1} fill): no A, one B, seven C.** Once the B is fixed, Theorem F replaces C1(d), (e) and (f) for PROOF.md's uses.
+- B1, T1 (also used in M1): "by (ii)" does not rule out a corner angle of 3pi/2. The referee gave a fix, verified at 50 digits on 60 triples. L13's scripts test only |cos| = 0, so they cannot see the difference.
+- C1-C7: LPS numbering and misprints; state the chord rule as a hypothesis; cite de Rham or LPS Thm 5.5 rather than L12, which is unrefereed; script caveats. Sent to L13.
+- Checked sound:
+  - the exact anchor;
+  - K2 and K3 (median lemma, 38,882 cases);
+  - T2, and M1-M4 with the proof of 4/21;
+  - kappa > 2/15, with infimum exactly 2/15;
+  - all of sec. 6, including no Cantor part.
+- Reruns:
+  - The referee's reruns of L13's scripts are byte-identical, and 10/10 mutations are caught.
+  - The referee wrote independent checks (indep_identities, med_check, fill_lipschitz to depth 6), and all pass.
+  - **Orchestrator:** indep_identities.py 60 reran from a clean archive: PASS, output matches the committed log.
+- Still cited after Theorem F: LPS Lemma 4.3, the de Rham facts, Lean level-0 data, and **C1(a)**, now under dispute; see the entry below.
+
+**L17 final (square and pillar regime).**
+- **Kaiser's L_m, measured directly** (kaiser_Lm.py; the largest concentric all-2 square on Q_m):
+  | 2m | L measured | (2m+1)(1 - 1/tau) |
+  |---|---|---|
+  | 300 | 126 | 125.47 |
+  | 600 | 250 | 250.52 |
+  | 1200 | 500 | 500.63 |
+  | 2400 | 1002 | 1000.84 |
+  - All agree within 1.2 cells.
+  - The surrounding 2-component is larger (1008 x 1008 at 2400) because defect lines cross outside the pillar, so L_m must be measured as the concentric square.
+  - Odd W = 301: the centre cell is not 2, so L = 0. Odd sides need a different statement.
+- **rho = 1:**
+  - The Y side reduces exactly to the P side plus the left wall, so u_1 = u*_1 needs no new certificate, only a written variant of Lemma G (diagonal cross-cut plus pillar boundary).
+  - Kaiser's discrete limit additionally needs cell-level rigidity of the Hessian-I patch (NOTES 9.3(a)): uniform convergence does not reach every cell.
+- **General 1 < rho < rho*: not a theorem.** The largest remaining job is the strict Y-side certificates over the continuous (s, Q) square. alpha_Y is certified only for eps in [0, 9/16]; the run was stopped by hand.
+- New exact identity: at eps = 1/tau (rho = 1.196693), the root Y container of [-1, 0] has c_b = B.
+- **Orchestrator:** decouple_proof.py reran from a clean archive: exit 0, "RESULT: ALL CHECKS TRUE", log identical (56 lines). The earlier stale log is resolved.
+- L17 is closed.
+
+**L18 M2 (locality).** Not rerun by the orchestrator: it needs exact U* up to W = 16800.
+- [proved] Exact boundary data determine the interior exactly, by minimality: glue V into U*. Certified with 0 errors in 58 runs.
+- [measured] How much boundary information suffices:
+  - rounded continuum plus a constant: 50-76% of cells wrong;
+  - continuum Hessians plus an affine fit per bounding piece: median 6.6% wrong;
+  - the bounding pieces' exact integer formulas: median 3.9% wrong.
+  - The only error source is the few cusp and kink cells that no bounding formula covers. With at most 2 such cells the interior is exact (7 runs, up to 142k cells).
+- [measured] A +1 change in one boundary cell launches a long kink line in 3-57% of trials; a -1 change never propagates.
+- Correction to M1: the 3-sector split is not universal. Patches have 1-4 sub-patches, depending on W and generation.
+
+**L15 M1 (patch structure).** Not rerun by the orchestrator: it needs exact U* at 10 widths.
+- [measured] An exact cell-by-cell segmentation covers 75.7-78.4% of the quarter (W = 3001..6000).
+- [certified]
+  - The period lattice is L_C = {v : A v in Z^2} for all 5371 patches, and det = curvature.
+  - Each circle Hessian has one Laplacian pattern across all widths (656 Hessians).
+  - Every Ford/diamond patch matches the LPS Lemma 4.1/4.6 pattern up to symmetry: 725/725.
+  - beta mod M_A is fixed by the Hessian.
+  - Defect strips between same-Hessian sub-pieces are reproduced exactly by the local least fill of min(F_i, F_j): 285,287/285,287 cells at W = 4800.
+  - Contacts sit at half-integer lattice points (862/864).
+- [measured, negative] No rounding rule from the continuum fixes the integer phase. beta - L g wanders by about one lattice unit with W.
+
+## 2026-12-13 14:37Z (L13 5e86c5b + ad774f6, merged; referee 5 pending): Annals maximality proof has a gap (claimed); trust-base downgrade
+
+**What L13 claims** (lines/L13/C1a_followup.md):
+- **The Claim inside Annals Prop. 4.3 is false as stated.** That Claim is the induction in the Ford-circle maximality proof. Counterexample at p/q = 1/3:
+  - Y = {(2,2), (3,2), (3,3), (2,3)}.
+  - Lap g(2,2) = -2 and Lap 1_Y(2,2) = -2, so the difference is 0, not > 1.
+  - Case 4 of the proof applies the induction to Y n E_2, which breaks the Claim's own "meets at most one E_i" hypothesis.
+  - 859 such configurations exist for q < 22. The natural L-corner repair fails.
+- **Lemma 10.5 (all circles) uses the same induction**, with Ford/Diamond base cases. So the published proof of (a2) has a gap for every circle of the band packing. Here (a2) means m(C) is not in int Gamma, i.e. maximality.
+- **A new tile-free exact certificate**, using only Annals Lemma 4.4 (complete) and a short reduction lemma, certifies (a1) and (a2) for:
+  - all 1260 Ford circles with q <= 64;
+  - all 51 gasket circles of curvature <= 150, modulo symmetries (154 exist up to curvature 300).
+  - Finitely many circles do not suffice: D^2 u in dGamma is needed almost everywhere.
+
+**Checked by the orchestrator:**
+- The q = 3 arithmetic from g = ceil(x1 x2/3) (analysis/l13_orch/q3check.py): Lap g(2,2) = -2, Lap 1_Y(2,2) = -2, difference 0. Lap g on [0,3]^2 is in [-2, 1].
+- gasket_circles.py 300 rerun from a clean `git archive ad774f6`: log identical (154 circles, none tangent to a line).
+- odometer_cert_general.py 150 rerun from a clean archive: log identical, PASS 51/51, exit 0, 253 s.
+- **NOT checked:** the quote against the Annals text (arXiv is blocked in my environment). Referee 5 is auditing that, plus the reduction lemma and the certificate code.
+
+**Consequences, if confirmed:**
+- **Trust base downgraded.** Row C1(a)(a2) goes from "cited" to "published proof has a gap; certified for finitely many circles".
+- The **upper bound** h_inf <= h (switch ratio <= 2h) uses only existence (a1) and is unaffected. Annals secs. 5-9 and 10.1-10.4 are not touched by this flaw, though they have not been line-checked.
+- The **lower bound** h_inf >= h rests on (a2) for all circles. It is now conditional on a statement whose published proof has a gap. The statement is believed true and agrees with every certified case.
+- Unconditional fallback, already in PROOF.md sec. 5: the LPS-free bound liminf c(W)/W >= h_L, h_L ~ 0.6708 [num, not certified], modulo C2.
+
+**Actions:**
+- Referee 5 (session_01Vp5YgUd4WMmcHLC34sqRhM, full network): line-check against the paper, all versions and any errata; audit the reduction lemma and the code; attempt a repair, time-boxed.
+- L13, route A: a correct proof of interior finite rigidity (Ford circles first), with every candidate lemma tested exhaustively for q < 30 first.
+- L9, route B: make the lower bound depend on (a2) for finitely many circles only, via a limiting argument (w_K built from circles certified up to K, error -> 0).
+- Referee 4: scope unchanged; C1a_followup goes to referee 5.
+- Contacting Levine, Pegden and Smart is the user's decision. Not done.
+
+## 2026-12-13 14:23Z (orchestrator): correction and Kaiser's definitions
+
+- **Correction.** 1 - 1/tau = 0.4168436, not 0.41686 as I wrote in the librarian-sweep entry and told the user, nor "0.4169". Fixed above. L17 caught it. Measured: 0.41708 at W = 4800.
+- **Kaiser (arXiv 2612.11003), from the orchestrator's earlier copy.**
+  - Q_m = {-m..m-1}^2, wired boundary (single sink), so W = H = 2m.
+  - Thm 1.1: there exist c in (0,1) and m_0 with e_m = 2 on Q_floor(cm) for all m >= m_0. c is not explicit.
+  - Open question (sec. 7): L_m = side of the largest CONCENTRIC square of constant height 2; determine lim L_m/(2m) and identify it explicitly. No numerics or upper bound are given.
+  - Odd sides are left open.
+  - Sent to L17 with the request to match its square to Kaiser's concentric square.
+
+## 2026-12-13 14:20Z (L18 03244df, merged): fractal fills at finite W: depth, residue, sub-patches, locality preview
+
+Not rerun by the orchestrator; it needs exact U* at W = 3600..16800.
+- **Method.** Exact U* at 8 widths, 3600..16800, with Lap U* = e checked on every cell. Six acute gaps. The continuum fill is built exactly (rational Descartes circles plus the LPS recursion, every child C^1-checked). Patches are detected as maximal connected sets where U* equals ONE exact formula: Q_A + linear + a Lam_A-periodic part, in integer arithmetic.
+- **Depth [measured].**
+  - The board reproduces the fill down to pieces about 3 periods across: 96% of pieces with rho = 3-3.5 are found, 0-19% below rho = 2.5.
+  - Placement is within 0.1-1.2 cells.
+  - The resolved depth grows by one generation per factor 3 in W, and the resolved count grows about like W (not with the packing exponent).
+  - It is not monotone in W: some generations are complete at 4800 and 14400 but not at 16800, where dense defect lines cut the patches.
+- **Residue** (cells with no exact fill formula): 2.5-36%, median about 17%, with no trend over this range.
+  - It is far below the continuum's unfilled area, because tiny pieces are absorbed by a neighbour's exact formula.
+  - It is mostly blobs, not thin lines.
+  - Across W it correlates between gaps that share a parent (r = 0.93, 0.77, 0.63; 8 points). That suggests parent integer data control the fill.
+- **Sub-patches [measured, 9600, generations 1-2].** Every resolved patch is split into exactly 3 near-equal sub-patches by a Y of one-cell kink lines. The lines run from an interior junction to the patch's 3 cusps. On a kink both formulas hold, and U* = min of the two.
+- **Locality preview (4800).**
+  - With exact boundary data the interior is exact (minimality).
+  - With the parents' exact patch formulas as boundary data, e is wrong on 0-13.5% of cells.
+  - With rounded continuum data plus one constant, 62-74% is wrong. The errors are thin kink lines spawned near cusps.
+- **Implication.** The exact integer data of parent pieces nearly determine the fill; rounding the continuum does not. This is consistent with L16 (no rounding model for c(W)).
+
+## 2026-12-13 14:10Z (L8 0a1553b, CI 49118048172 green, merged): verified reflective checker core (M1); about 50x faster leaves
+
+- **SandpileL8/Checker/.** Every computation is a Bool function on Int/Nat data, run by `decide +kernel`, with soundness proved once:
+  - Z[tau] signs, with tau enclosed to 1e-40;
+  - the integer Bernstein transform and its bivariate tensor version;
+  - checkPos_sound, which is exactly L11's Cert2.positive rule including required and open edges, and checkNN_sound;
+  - dyadic cells by an integer Taylor shift, and certificate trees of bisections;
+  - reduction mod the cubic, exact in Z[sigma] with sigma = 2 tau, where ev is proved a ring homomorphism;
+  - reification of rational expressions with norm_sound.
+- **Fans.** ValidFan3 now requires strict fan-triangle and exterior orientations, matching the degenerate-fan fix. Heptagons are expressible.
+- **Axiom check.** 622 entries, all on standard axioms or a subset. No sorry, no native_decide. The CI axiom-check logic is unchanged.
+- **M2 early numbers** (local, commit pending): the 19 band-0 leaves take 0.21-0.85 s of kernel time each (0.49 s mean), against about 25 s before, so about 50x faster. The file builds in 17.5 s wall. Memory beyond the ~5 GB Mathlib import baseline is about 0.7 GB. Correction: the earlier 8.6 GB faithfulness figure included that baseline.
+
+## 2026-12-13 14:09Z (L13 fd397f2 + 4e8f328, merged): all cited inputs hardened; largest remaining risk is C1(a) for gasket circles
+
+docs/citations_hardening.md lists, per item, the statement used, the published proof, the hardening, and the residual risk:
+- **C1(e)** LPS Thm 7.2, C^{1,1}: a real gap in LPS (the claim is true). New complete proof, Theorem F. Risk LOW, pending referee 4.
+- **C1(d)** Thm 7.1, the hexagon and tiling: the topology is asserted in LPS, and its selection step uses the unproved Prop. 4.4. New proof (standard configurations plus an exact anchor). Risk LOW.
+- **C1(f)** full measure: LPS's constants rest on unproved Prop. 4.4 / Obs. 6.4-6.5, and Obs. 6.4 is misapplied. New exact identities give kappa = 4k_0/(3(7k_0 + 3 sum k)) > 2/15, which is 8/51 at our roots. Risk LOW.
+- **C1(a)**, Hessians on dGamma:
+  - The normalisation is pinned: Gamma_3 = Gamma_Annals + I.
+  - All our outer pieces are Ford circles. An exact certificate covers all 490 Ford circles with q <= 40.
+  - Annals defects found: a false pointwise inequality in Prop. 4.3's reduction (fixed), and a presentation gap in the Claim's Cases 2-3 (not fixed in general).
+  - Gasket circles rest on Annals Thm 1.2 (about 40 pp.).
+  - Risk LOW-MODERATE. **This is now the largest remaining citation risk.**
+- **C1(b)** arcs: these are de Rham curves (L12); LPS Thm 5.3/5.5 are no longer used. Risk LOW.
+- **C2** CIL: pinned and hypotheses checked; the semijet-equivalence input is removed. Risk VERY LOW.
+- **C3** Federer 2.10.25: pinned; an elementary replacement is the Banach indicatrix. Federer's own text was not accessed. Risk VERY LOW.
+- **Mathlib:** Theorem F is formalisable in a few months if the topology is done by convex geometry. Viscosity theory (C2) is the dominant cost.
+- **Addendum 4e8f328.** Whitney-Glaeser extension theorems cannot replace Theorem F's hard step: the cross-piece bound over infinitely many pieces, which the fillers provide. PROOF 4.4/4.6 also need D^2 u = m(C) a.e., first-order matching on the arcs, and equality on the pieces, none of which a bare extension gives.
+- **Orchestrator rerun:** ford_odometer_cert.py 40 from a clean archive exits 0 in 187 s, with the log identical. Task 1 scripts were rerun earlier and are identical.
+- **Next.** L13 follow-up: close C1(a) for all Ford circles (q > 40) in general, and reduce the gasket-circle risk. Referee 4's scope now includes C1f_full_measure.md and C1a_hessians.md.
+- **Separately:** the orchestrator's own v_inf gives c(W) = 41, 82, 204, 245, 286, 341, 409, 491 at W = 60, 120, 300, 360, 420, 500, 600, 720. All match L16's table.
+
+## 2026-12-13 14:05Z (L16 3762434 + 442d38d, merged): c(W) reduces to one axis moment; predictions pre-registered; no O(1) proof yet
+
+- **Data [certified].** c(W) for every W = 1..~1460, each with a peeling certificate and 0 failures. Increments are always 0 or 1. The run continues to 3000, plus a window 4779..4830.
+- **Structure [measured, no exception].**
+  - Row c of v_inf is all 1s.
+  - On the centre column, n_j = dyy v lies in {0, 1, 2}: a block of 2s (Y0) with at most one defect row, then 1s (P0) with at most one zero row.
+- **Exact rule.** g(xc) = sum_j j n_j [proved, given row c = 1s]. With R = g(xc) - (sum of the rows where n = 2), c = ceil(sqrt(2R + 1/4) - 1/2) - 1.
+  - L16 checked it on 1408 widths.
+  - **Orchestrator check with its own v_inf code on W = 20..160 (141 widths): 141/141 match, and n_j is in {0, 1, 2} throughout** (analysis/l16_orch/rulecheck.py and .log).
+  - So c is a monotone function of ONE integer, the Y0 moment on the axis. But that moment depends on where two defect lines cross the axis, which is 2D seam data, and L16 found no cheap shortcut.
+- **Why no rounding model works.** delta = -X + rho, where rho in [-1.5, -0.5] is pure rounding and X (the moment excess) spreads about 0.5 at fixed parity.
+- **Pre-registered parity predictor** (3762434, committed before computing those widths): c = floor(hL - 0.20) for even W and floor(hL - 0.01) for odd W, for W 1600..3000 and 4779..4830.
+  - In-sample 95.9%; on L1's widths 34/36.
+  - The misses at 9600 and 16800 suggest a slow drift.
+- **Theory.** No proved O(1) bound. The reduction lemma [proved] shows |c - hL| <= 2K + 9 C0 + 2 follows from two inputs:
+  - (N1) first-order pointwise convergence at one axis point. No rate of any order is known; measured C0 is 0.04..0.28.
+  - (N2) at most K defect rows on the lower axis; measured K <= 1.
+  So a bound on the switch row reduces to a pointwise convergence rate, which is exactly L14/L15/L18's programme.
+
+## 2026-12-13 14:01Z (L17 53a5836, merged): square/pillar regime constructed; exact decoupling; rates derived (not yet a theorem)
+
+- **Construction.** u*_rho for 1 <= rho <= rho* is L10's construction with seam amplitudes X0 = (rho+1)/(2 tau) and Y0 = tau(rho-1)/2. These are forced by the centre conditions I_xi(0) = rho/2 and I_eta(0) = 1/2. The centre pieces are:
+  - the pillar = q_0 (Hessian I) on [xiL, 1/2] x [etaT, rho/2];
+  - P_0 = q_0 + (xi - xiL)^2/2;
+  - Y_0 = q_0 + (eta - etaT)^2/2.
+  All of L5's measured centre facts are identities of this construction.
+- **Decoupling of the two corner modes is exact** [proved algebra, sympy]. The cross term vanishes by k_b^2 thX thY = k_a^2 (1 - thX)(1 - thY). A mutation produces a cross term, so the check is not vacuous. So L5's kappa = 0, and the corner constant is the same tau.
+- **Derived** [proved given the construction]:
+  - width rate (1 + tau^2)/(2 tau) and height rate 1 + (tau^2 - 1)/(2 tau);
+  - side 1 - 1/tau at rho = 1;
+  - x0 = 1/(2 tau) for all rho;
+  - death exactly at rho*, with the amplitudes equal to the band's identically, so the pillar top at death = beta and death = birth (the pinch).
+- **Data, no fit.** 95 verified pillar corners lie within 1.62 cells. 43 squares with W >= 1000 give x0 - 1/(2 tau) = +1.3e-5 +- 3.1e-5. Two L5 outliers were failed centre fits; one was regenerated and agrees.
+- **New structure.** rho_0(rho) = tau^3 (rho - 1)/(rho + 1). At rho_m = (tau^m + 1)/(tau^m - 1), m >= 4:
+  - odd m gives Lam_Y = 0 at infinitely many nodes;
+  - even m makes the S3 corner real.
+  Neither happens for rho >= rho*. These special ratios will need care in any certificate.
+- **Other regimes.** rho > rho* follows from existing results; rho < 1 follows by transpose.
+- **Status: NOT yet a theorem for 1 <= rho < rho*.** It still needs:
+  - strict Y-side certificates on the continuous (s, Q) square, with special handling at rho_m;
+  - the unit-interval certificates extended to all eps in [0, 1];
+  - a new Pi-Y containment certificate;
+  - Lemma G steps rewritten for the pillar.
+  This bears on Kaiser's open question: the side 1 - 1/tau at rho = 1 is derived but not yet proved.
+- **Orchestrator rerun from a clean archive:** all three scripts exit 0. construct_check and compare_L5 logs are identical. The committed decouple_proof.log is stale: the rerun prints 39 more lines, all True, with no False. decouple_proof.py has no nonzero exit on failure. Both are minor and reported to L17.
+
+## 2026-12-13 14:00Z (L16 5699c16, merged): exact switch rows for all verified widths; certified half-strip solver
+
+- **Convention fixed.** L1's "cap" = cap_rows = c(W) + 1, with c = Lean capC.
+  - H_switch(W) = 2c + 3 = 2 cap + 1, and the first band row is c + 2.
+  - Every earlier "cap - h(W+1)" residual is (c + 1) - h(W+1).
+  - The table has 36 verified widths, not 34 as I said earlier.
+- **Exact switch rows for all 36 verified widths, 300..16800** (lines/L16/switch_rows_verified.md).
+  - They were re-extracted from the stored identities by L16's own code, which checks the full Lean row pattern on e: 0 mismatches.
+  - Status: computer-proved, given the burning-verified identity and Lean's band_of_twos_iff.
+  - Example: W = 4800, c = 3271, H_switch = 6545.
+- **Independent half-strip solver hs.c [certified].** It computes Lean's v_inf directly, with no W x H grid, in a box of depth c + 2 (about 0.68 W rows).
+  - Leastness is certified by a peeling lemma: Dhar-type burning with the zero set pre-burnt. The orchestrator read the hand proof (NOTES sec. 2) and it is sound: w = v_inf, A = argmax(v - w), and v - 1_A = min(v, w + m - 1) is admissible.
+  - A proved monotone seeding v_{W+1}(x) >= max(v_W(x), v_W(x-1)) also gives c(W) nondecreasing [proved].
+- **Orchestrator cross-check** with its own v_inf code (analysis/check_t4_switch.py, monotone iteration from 0): c = 41, 82, 204, 245, 286 at W = 60, 120, 300, 360, 420. These match L16 at 300, 360 and 420; 500..720 are still running.
+- **Early structure [measured], W <= 1288.**
+  - Row c of v_inf is all 1s, so row c+1 of e is all 3s.
+  - delta = c - h(W+1) lies in [-1.26, 0.07] for W >= 200, so no floor(hL + const) fits.
+  - c = floor(hL) holds in 87% of widths; the misses sit at frac(hL) < 0.3 or > 0.9 and depend on the parity of W.
+  - Scans to W = 3000 and a window near 4800 are running.
+
+## 2026-12-13 13:57Z (L13 138c105, merged): complete proof of the C^{1,1} fill (Theorem F), claimed; referee 4 auditing
+
+- **Claim** (lines/L13/C11_extension.md): a self-contained proof, for our acute gaps, of the fill theorem.
+  - ubar is C^{1,1} on cl R with an explicit L = 1 + rho/2.
+  - It matches the three outer pieces with value and gradient on the arcs.
+  - The pieces have Hessians m(C), and the residual has area 0.
+  - The distributional Hessian is in L^inf, so there is no Cantor part.
+  - This replaces cited C1(e) (LPS Thm 7.2), C1(d) (Thm 7.1 finite-level structure) and C1(f) (full measure) for our use.
+- **LPS defects as L13 classifies them** (unconfirmed until referee 4 reports):
+  - the C^{1,1} sentence is a genuine proof gap (claim true);
+  - the Thm 7.1 topology is asserted, not proved;
+  - Lemma 7.4 is misprinted (tr B for tr B - 2);
+  - the "successor, not B_k" selection uses Prop. 4.4, which has no proof.
+- **Method.**
+  - Every gap at every level is a transported standard configuration of its circle triple.
+  - The discrete facts are open and closed on the connected space of triples, plus one exact anchor in Q(sqrt13) at our P gap (-1, -1/2, 0).
+  - The level-k extensions use fillers Q_g + (1/2) sum a_s (d_s^+)^2, with Hessians uniformly bounded.
+- **By-products.**
+  - area(Delta_s)/area(T) = k_s/k_0.
+  - LPS's unproved remark area(V)/area(T) = 4/21, now proved.
+  - kappa = 4k_0/(3(7k_0 + 3 sum k)) > 2/15. The bound is equivalent to k_0 > sum k, which holds by Descartes; orchestrator check.
+  - Contact-triangle angles lie in (45, 90) deg.
+- **Orchestrator rerun from a clean git archive:** anchor_exact.py (3 s), omega_scan.py (2 s) and fill_c11_check.py 6 (61 s) all exit 0, with logs byte-identical to the committed ones.
+- **Status:** claimed proof, not yet refereed. Referee 4 (session_01Vp5YgVnHAfN7YmgmGcMRwj, full network) is auditing it adversarially against the LPS text. PROOF.md's trust base is unchanged until it reports.
+
+## 2026-12-13 13:50Z (librarian 8362265, merged): literature sweep per line
+
+docs/library/SWEEP.md. Arxiv IDs were checked against the arXiv API, and each entry is tagged read, abstract or snippet. Highlights:
+- **L14.**
+  - Friedrich-Levine (1006.1003) is the seed-and-correct odometer algorithm (it corrects under- and over-estimates), for abelian stacks. The paper says the sandpile extension is open.
+  - Fey-Levine-Peres (0901.3805) Lemma 2.3 is the citable sandpile least action principle.
+  - No published seeded exact algorithm for the sandpile identity was found.
+- **L15/L18.**
+  - Pegden-Smart (1708.09432):
+    - Thm 1 and Thm 10 cover pattern stability.
+    - Open Problem 2 asks for a 1 - L_k r/n defect fraction; L15's target is a sharpened version of it.
+    - For n = 3^m the patterns are defect-free ("perfect Sierpinski", Sportiello). That is worth testing on rectangles.
+  - LPS Annals: Thm 1.2 and 1.3; Lemma 4.1 gives explicit Ford odometers ceil(p/q x1 x2).
+  - Kalinin-Shkolnikov solitons are the candidate model for defect lines; CPS strings give the bookkeeping.
+  - Kontorovich-Oh/McMullen: the Apollonian count is about T^1.30568, but that is for bounded packings; the strip packing is unchecked.
+- **L16.** Pegden-Smart Thm 22 is the only known rate, sup |u_n - n^2 u(x/n)| <= L n^(2-eps/8). It is far weaker than the O(1) bound L16 wants. Nothing on finite-size corrections exists.
+- **L17.**
+  - No pillar-regime result exists anywhere.
+  - **Kaiser (2612.11003, Dec 2026) asks for lim L_m/2m (the central square's side on even squares) explicitly as an open problem.** The project's conditional value is 1 - 1/tau = 0.4168436, from L5's two-mode analysis (measured 0.4168).
+  - If L17 makes this rigorous, it answers a recently posed open question.
+- **L13.** Wells 1973, Le Gruyer GAFA 2009, and Azagra-Le Gruyer-Mudarra (1706.02235, 1706.01721) give explicit C^{1,1} Whitney-Glaeser extensions of 1-jets. If our jets satisfy the Whitney condition, this is a complete citable replacement for LPS Thm 7.2's one-sentence proof.
+- **L8.** ValidSDP, Zumkeller, PVS Bernstein, Flyspeck. Lean kernel Nat literals are GMP-backed; `decide +kernel` skips the elaborator. Shen et al. (2604.13514) have a computable multivariate polynomial type in Lean 4.
+- **Process.** The librarian's push permission covers only claude/line-L12-lit, and its original brief forbids contacting other sessions. So it pushes to its own branch, and lines' requests go through the orchestrator until the user confirms the change in the librarian's own session.
+
+## 2026-12-13 13:47Z (orchestrator): librarian set up for all lines
+
+- The user authorised full use of papers and web search for every line.
+- Running sessions cannot be moved onto the unrestricted-network environment. So the former L12-lit session (session_01Vp5YgVUHw4KDeq759rxedR, full network) is now the LIBRARIAN.
+  - Lines L8, L13-L18 may message it directly with literature or web requests.
+  - It writes notes (statements, hypotheses, short quotes, links; no full texts) to docs/library/ on branch claude/library, and answers follow-up questions from its local copies.
+  - It is doing a first per-line sweep in docs/library/SWEEP.md.
+- L13 and L15 already run with full network and may also fetch directly.
+
+## 2026-12-13 13:43Z (orchestrator): five lines launched toward the exact finite grid (L14-L18)
+
+- **The user's question:** why not solve exactly for the finite grid (boundary rounding, fractal regions, patch patterns, general regime), in parallel, and prove the exact switch row for a given W?
+- **Assessment:** this is open research. No exact description of any sandpile identity on a rectangle is known.
+  - Footholds: LPS Annals gives exact periodic patterns for every Apollonian Hessian; L1 sees structured one-row defect lines and exact half-integer contacts.
+  - Obstacles:
+    - exactness is global, because U* is the least solution and the integer data of all pieces are coupled;
+    - the fractal fills reach the cell scale;
+    - c(W) - h(W+1) is not a constant-offset floor (span 1.04 cells at 4800..4804).
+- **Data note:** the brief's "plateau at exactly 41/60 for W <= 720" is not a separate phenomenon. Those caps (205, 246, 287, 410, 492 at W = 300, 360, 420, 600, 720) all lie within [-0.12, 0.71] of h(W+1). They are the same O(1) offset, at widths that are multiples of 60.
+- **Lines launched:**
+  - L14, continuum-seeded generator: session_01Vp5YgYHqiwkmWpdbwRJp7H.
+  - L15, exact patch structure: session_01Vp5YgUpBjmpQdngQQqQLR2, full network.
+  - L16, exact switch row: session_01Vp5YgXZnQ7iNrGPzgixUDy. Task 1 makes the switch row for the 34 verified widths computer-proved, after checking the cap extraction against the Lean c(W).
+  - L17, square/pillar regime from first principles: session_01Vp5YgVyoiBthBDNEjPzoJq.
+  - L18, fractal residue and locality: session_01Vp5YgUVowEqZWwviXkDMG3.
+
+## 2026-12-13 13:26Z (orchestrator): L8 checker approved; L13 citation hardening launched
+
+- **User approved L8's verified reflective checker.**
+  - Milestones: M1 checker core with soundness theorem, then M2 the 19 leaves, then M3 faithfulness, then M4 all of ystrict with a CI split, then M5 yside_hex if cheap.
+  - L8 stops and reports if M2 is not clearly below 25 s per leaf.
+  - YStrict is to adopt the strict "valid fan".
+- **User asked whether to machine-prove the cited results.**
+  - Decision: not a full Lean formalisation. Mathlib has no viscosity solutions, no Apollonian theory and no Jordan curve theorem, so it would take months or more.
+  - Instead, line L13 (session_01Vp5YgULz8KKWD2xB7nPoCH, full-network environment) hardens C1-C3 by hand, in order of risk:
+    - C1(e) (LPS Thm 7.2 C^{1,1}, one-sentence proof): a complete proof;
+    - C1(f): a line-by-line check, with explicit kappa;
+    - C1(a): a direct dGamma proof for our circle family if feasible;
+    - C1(b)/(d): cross-link to de Rham and L12;
+    - C2/C3: pinned statements and hypotheses.
+  - A fresh referee will check the C1(e) proof.
+
 ## 2026-12-13 00:12Z (L1 994a15c, merged): L1 final; W = 19200 not obtained; line closed
 
 - The W = 19200 run was not obtained.

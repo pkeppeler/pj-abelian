@@ -1,0 +1,14 @@
+[printed (P)] base a(C3,C2), a(C2,C1), a(C1,C3) = ((1, 0), (0, 0), (-1, 0)); quadruples with c0 <= 300: 498
+   FAIL (5.1d) 2 v_kj a_kj != w_k + w_j: 1472   first: ((4, (1, 4)), (1, (1, 2)), (0, (-1, 0)), (-1, 0), (-1, 0))
+   FAIL a_i0 != A_C0 v_i0: 1494   first: ((4, (1, 4)), (1, (1, 0)), (2, -1), (1, 2), ('0', '1'))
+   ordered pairs given more than one v: 0; all of them differ only by sign: True
+   of which involve a line: 0
+[corrected (F)] base a(C3,C2), a(C2,C1), a(C1,C3) = ((-1, 0), (1, 1), (0, -1)); quadruples with c0 <= 300: 498
+   all relations hold
+   ordered pairs given more than one v: 0; all of them differ only by sign: True
+   of which involve a line: 0
+well-definedness printed (P): successor of base(z=0) gives a(C2,C0), a(C0,C3) = ((0, 1), (-1, -1)); base(z=-i) has ((0, -1), (-1, 1)): MISMATCH
+well-definedness corrected (F): successor of base(z=0) gives a(C2,C0), a(C0,C3) = ((1, 0), (0, 0)); base(z=-i) has ((1, 0), (0, 0)): OK
+C = (1, (1, 0)): off-diagonal A_12 = 0 = Im(z) = 0; printed Def. 9.3 value Im(z)/2 = 0
+C = (1, (1, 2)): off-diagonal A_12 = 1 = Im(z) = 1; printed Def. 9.3 value Im(z)/2 = 1/2
+C = (1, (7, -4)): off-diagonal A_12 = -2 = Im(z) = -2; printed Def. 9.3 value Im(z)/2 = -1

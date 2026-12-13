@@ -1,0 +1,4 @@
+# logs of runs still in progress (removed from this list when the run finishes and its log is committed)
+thick_1500.log
+thickweb_1500.log
+__pycache__/

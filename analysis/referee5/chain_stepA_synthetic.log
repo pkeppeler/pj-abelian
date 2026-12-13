@@ -1,0 +1,2 @@
+synthetic chains: 3379 (m, s, k) with 1 <= s < m <= 40, gcd 1; failures 0
+RESULT: PASS

@@ -1,0 +1,5 @@
+W = 300: L (largest concentric all-2 square) = 126, L/W = 0.42000; 2-component bbox side 126 x 126, defects in bbox 0; prediction (W+1)(1 - 1/tau) = 125.47; L - pred = +0.53 cells
+W = 301: L (largest concentric all-2 square) = 0, L/W = 0.00000; 2-component bbox side 301 x 301, defects in bbox 28912; prediction (W+1)(1 - 1/tau) = 125.89; L - pred = -125.89 cells
+W = 600: L (largest concentric all-2 square) = 250, L/W = 0.41667; 2-component bbox side 250 x 250, defects in bbox 0; prediction (W+1)(1 - 1/tau) = 250.52; L - pred = -0.52 cells
+W = 1200: L (largest concentric all-2 square) = 500, L/W = 0.41667; 2-component bbox side 500 x 500, defects in bbox 0; prediction (W+1)(1 - 1/tau) = 500.63; L - pred = -0.63 cells
+W = 2400: L (largest concentric all-2 square) = 1002, L/W = 0.41750; 2-component bbox side 1008 x 1008, defects in bbox 12028; prediction (W+1)(1 - 1/tau) = 1000.84; L - pred = +1.16 cells

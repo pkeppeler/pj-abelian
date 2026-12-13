@@ -1,0 +1,23 @@
+STRING gap example: (28, (49, 20)) C_i = (4, (7, 4)) u = (-4, -4) x = (-1, -2) squares covered (NE,NW,SW,SE): [True, True, True, False]
+STRING gap example: (28, (49, 20)) C_i = (4, (7, 4)) u = (-4, -4) x = (-3, 0) squares covered (NE,NW,SW,SE): [True, False, True, True]
+STRING gap example: (28, (49, 20)) C_i = (4, (7, 4)) u = (4, 4) x = (1, 4) squares covered (NE,NW,SW,SE): [True, False, True, True]
+K = 1500  time 167.0s
+   STRING: all four squares in C_i-ancestors 403300
+   STRING: and a cross diagonal pair is L-adjacent 403300
+   STRING_gap: some square at x in no C_i-ancestor of T0 or T0' 26464
+   STRING_gap: yet a C_i cross diagonal pair (L) covers Nbar(x) 26464
+   STRING_gap_FordDiamond 6592
+   STRING_gap_general 19872
+   as_written_fails_(Nbar(x) not in T0 u T0') 12504
+   bottom: direction parent curvature [0] 120452
+   bottom: direction parent curvature [1] 309312
+   found pair circle != C_i 212416
+   found pair circle = C_i 217348
+   points 429764
+   skip_ci<=1 4660
+first MORE failures: []
+RESULT PASS
+
+real	2m48.180s
+user	2m45.266s
+sys	0m1.539s

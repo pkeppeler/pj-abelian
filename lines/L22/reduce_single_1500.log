@@ -1,0 +1,5 @@
+reduce_single.py K=1500: 339s
+  H2 component = full single-tile component: 1256108
+  H3 single comp survives whole: 1256108
+  clusters k>=2: 299164
+RESULT: H2 holds on every component

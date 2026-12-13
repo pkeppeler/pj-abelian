@@ -1,0 +1,18 @@
+FIG: parsed 18 tiles; sizes [('R10', 81), ('R11', 81), ('R12', 81), ('R13', 81), ('R20', 28), ('R21', 28), ('R22', 28), ('R23', 28), ('R30', 9), ('R31', 9), ('R32', 9), ('R33', 9), ('T1+', 81), ('T1-', 81), ('T2+', 28), ('T2-', 28), ('T3+', 9), ('T3-', 9)] edges 39
+K = 1500  time 670.3s
+   C75_checked 1006
+   C76_triple_with_overlapping_pair_(C4_youngest_parent_of_C1=True) 201
+   L51 1006
+   L61_chords_T0 0
+   L61_chords_tilde 0
+   L61_phantoms_T0 0
+   L61_phantoms_tilde 0
+   T1 1006
+   T2 1006
+   T3-T5 1006
+   T74 1006
+   circles 1006
+   dd_c4=0 68
+   dd_circles 768
+FIG signature matches (two parents > 1): {True: 768}
+RESULT PASS

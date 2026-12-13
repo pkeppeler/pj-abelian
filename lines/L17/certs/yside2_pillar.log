@@ -1,0 +1,28 @@
+  ok   xi_ax(1) = 1/2 (band axis), exact
+case eps in [0, 1] (pillar, [-1, 0])
+  ok   (iv) Sa: eta > 0
+  ok   (iv) Sa: xi > 0
+  ok   (iv) Sa: xi < xi_ax
+  ok   (iv) A: eta > 0
+  ok   (iv) A: xi > 0
+  ok   (iv) A: xi < xi_ax
+  ok   (iv) ca: eta > 0
+  ok   (iv) ca: xi > 0
+  ok   (iv) ca: xi < xi_ax
+  ok   (iv) Z: eta > 0
+  ok   (iv) Z: xi > 0
+  ok   (iv) Z: xi < xi_ax
+  ok   (iv) cb: eta > 0
+  ok   (iv) cb: xi > 0
+  ok   (iv) cb: xi < xi_ax
+  ok   (iv) B: eta > 0
+  ok   (iv) B: xi > 0
+  ok   (iv) B: xi < xi_ax
+  ok   (iv) Sb: eta > 0
+  ok   (iv) Sb: xi > 0
+  ok   (iv) Sb = S(0): xi <= xi_ax (the pillar corner; equality only at death e = 1)
+  ok   (iv) Ap: eta > 0
+  ok   (iv) Ap: xi > 0
+  ok   (iv) Ap: xi < xi_ax
+  ok   (iii) root contact z^Y of [-1,0] strictly below the extended seam graph, all e in [0,1]: [0,1/2]:flat, [1/2,3/4]:cone, [3/4,1]:cone
+RESULT: ALL CHECKS PASSED

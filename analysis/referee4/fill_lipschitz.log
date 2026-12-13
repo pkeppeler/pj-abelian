@@ -1,0 +1,7 @@
+fill_lipschitz.py: depth 6, mutation = None
+  P side (-1,-1/2,0): depth 6, pieces 364, gaps 1093; L = 1 + rho/2 = 2.618034, max Hessian norm used 2.618034; on 67 chords (25 random + cap probes): max |dG|/(L|dx|) = 0.880649 (pairs), 1.000000 (consecutive); max |U(y)-U(x)-G(x)(y-x)|/((L/2)|dx|^2) = 0.681811
+  Y side (-1,-1/2,0): depth 6, pieces 364, gaps 1093; L = 1 + rho/2 = 2.618034, max Hessian norm used 2.618034; on 67 chords (25 random + cap probes): max |dG|/(L|dx|) = 1.000000 (pairs), 1.000000 (consecutive); max |U(y)-U(x)-G(x)(y-x)|/((L/2)|dx|^2) = 0.676434
+  P side (-2/3,-3/5,-1/2): depth 6, pieces 364, gaps 1093; L = 1 + rho/2 = 1.724533, max Hessian norm used 1.724533; on 67 chords (25 random + cap probes): max |dG|/(L|dx|) = 1.000000 (pairs), 1.000000 (consecutive); max |U(y)-U(x)-G(x)(y-x)|/((L/2)|dx|^2) = 0.943962
+  generic radii [7.693, 1.054, 8.964]: depth 6, pieces 364, gaps 1093; L = 1 + rho/2 = 12.928985, max Hessian norm used 12.928985; on 67 chords (25 random + cap probes): max |dG|/(L|dx|) = 1.000000 (pairs), 1.000000 (consecutive); max |U(y)-U(x)-G(x)(y-x)|/((L/2)|dx|^2) = 0.365532
+RESULT: PASS
+exit 0

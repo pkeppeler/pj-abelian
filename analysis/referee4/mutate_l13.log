@@ -1,0 +1,11 @@
+M1 identity k_s/k_0 -> k_s/(k_0+k_s) [anchor_exact.py]: FAILS as required (exit 1); last line: RESULT: FAIL (3)
+M2 identity 1/3 -> 1/4 [anchor_exact.py]: FAILS as required (exit 1); last line: RESULT: FAIL (1)
+(E) target m(C'_u)^- -> m(C_u)^- [anchor_exact.py]: FAILS as required (exit 1); last line: RESULT: FAIL (3)
+(ii) apex: tangent rule rotated (swap end tangents) [anchor_exact.py]: FAILS as required (exit 1); last line: RESULT: FAIL (9)
+M4 kappa formula 3*sum k -> 2*sum k [omega_scan.py]: FAILS as required (exit 1); last line: RESULT: FAIL (1)
+kappa bound 2/15 -> 0.134 [omega_scan.py]: FAILS as required (exit 1); last line: RESULT: FAIL (1)
+A5 angle theta/2 -> theta/2.01 [omega_scan.py]: FAILS as required (exit 1); last line: RESULT: FAIL (1)
+filler without positive part [fill_c11_check.py]: FAILS as required (exit 1); last line: RESULT: FAIL (10 failures)
+Lipschitz bound L -> 0.97 L [fill_c11_check.py]: FAILS as required (exit 1); last line: RESULT: FAIL (10 failures)
+level-0 hypothesis: wrong Soddy root (B = m(C_u)^- in normal form) [fill_c11_check.py]: FAILS as required (exit 1); last line: RESULT: FAIL (6912 failures)
+ford_odometer_cert.py (fd397f2) rigidity with Lap g - 1 (non-maximal), Q = 8: exit 1, FAILS as required
