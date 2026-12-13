@@ -1,0 +1,29 @@
+r27_junction_scope.py K = 100 MUTANT
+  ('centre A: edge-adjacent pair', True, 'exits', 1, 'A circle', 'T1') 32
+  ('centre: subtiles owning exactly 2', 2, 'squares uniquely owned', True) 16
+  ('class with junctions', 'annals', 0) 6
+  ('class with junctions', 'annals', 1) 20
+  ('class with junctions', 'mirror', 0) 6
+  ('class with junctions', 'mirror', 1) 20
+  ('junction A: edge-adjacent pair', True, 'exits', 1) 640
+  ('junctions per circle', 10) 4
+  ('junctions per circle', 11) 4
+  ('junctions per circle', 14) 12
+  ('junctions per circle', 15) 8
+  ('junctions per circle', 18) 4
+  ('junctions per circle', 6) 16
+  ('junctions per circle', 7) 4
+  first bad: ('count', (28, (49, 20)), 7)
+  first bad: ('count', (28, (49, 36)), 7)
+  first bad: ('count', (28, (7, 20)), 7)
+  first bad: ('count', (28, (7, 36)), 7)
+  first bad: ('count', (33, (49, 36)), 6)
+  first bad: ('count', (33, (49, 30)), 6)
+GATE every circle has exactly 4 junctions: FAIL
+GATE no ambiguous (overlap) junction: PASS
+GATE J = LAP k = 3 points: PASS
+GATE A shape (edge-adjacent pair, one exit) at junctions and centres: PASS
+GATE non-vacuity: all 4 (order, unit-parent) classes witnessed: PASS
+GATE non-vacuity: some c4 = 0 centre: PASS
+RESULT FAIL
+exit=1
