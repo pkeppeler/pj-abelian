@@ -1,0 +1,2 @@
+=== seed.py W=28800 margin=576 corr=results/env5.npy:0.6 fill=None tag=_c 2026-12-13 18:12:24Z
+fills: 11024 trees, 370784 gaps (121s); fill failures 0
