@@ -147,3 +147,32 @@ C_k string of A (sec. 2) at the level where it first separates s_B from A's squa
 | D = δ_y or (z - x)·e on s_B; dev(A) = 1 | [cert] c <= 300 |
 | (A2') D(y) <= 1 from piece data | [open] |
 | c4 = 0 centre | [open], not checked here |
+
+## 6. Addendum after L24 sec. 8.7 (target now dev(U) = 0, i.e. G_U(y) = G_V(y)): two negative tests [cert]
+
+Two mechanisms tested here would have explained cheaply why the long branches cancel. Neither is generally true.
+
+1. **Unit extension across an edge is not generally exact.** `unitnb_check.py 150` (log `unitnb_check_150.log`)
+   tests every unit square s of T0 and each of its four edge-neighbour squares s2. For a unit piece p owning s, it
+   records G_p - g at the two far corners of s2. Both are 0 in only 12,488 of 46,912 cases. The pattern (0, 1) is the
+   most common, at 18,352.
+   - So G_U(y) = g(y) at junctions is not an instance of a local unit compatibility rule.
+   - It is specific to the junction configuration.
+2. **The parent-string chain holds only sometimes.** `chain_check.py 150` (log `chain_check_150.log`) asks, at each
+   top-level junction and side X ∈ {B, C}, whether some piece of A of X's circle, adjacent to s_X at x, has the same
+   global extension as X. If so, X continues A's boundary string as a chain (Lemma 0).
+   - Yes: 84 of 352.
+   - A piece of X's circle exists but its extension differs from X's: 132.
+   - No piece of X's circle in A at x: 136.
+
+   So in most cases g across the junction isn't one chain extension of a parent of A's circle. The boundary-string
+   picture of sec. 2 doesn't extend across the seam end, which is consistent with sec. 3's finding that the
+   mismatch first appears at unit level.
+
+Together with L21's orientation finding (D is not a function of the label towers alone; adding the orientation
+classes removes all conflicts), this points to a proof of dev(U) = 0 that tracks:
+- the frame (orientation) along both branches;
+- a local invariant of bounded size, such as L24's (z_U, z_V, c_U, c_V, e) key;
+
+rather than the values of g on the boundary layer. That's the same shape as L23's mediant invariant for (CROSS):
+a state carried down the Stern-Brocot descent that stays in a finite set. I did not construct it. [open]

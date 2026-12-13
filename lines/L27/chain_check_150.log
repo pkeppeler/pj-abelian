@@ -1,0 +1,6 @@
+('B', "no piece of B's circle in A at x") 136
+('B', 'piece of same circle in A at x; chain with B on 5x5 box', False) 132
+('B', 'piece of same circle in A at x; chain with B on 5x5 box', True) 84
+('C', "no piece of B's circle in A at x") 136
+('C', 'piece of same circle in A at x; chain with C on 5x5 box', False) 132
+('C', 'piece of same circle in A at x; chain with C on 5x5 box', True) 84
