@@ -433,3 +433,81 @@ annals_odo at K = 400 (0.032%). Missing or overstated:
 4. gen_catalog.py: add the periodicity check (data lattice vs generated lattice in the found orientation) and a
    mutant self-test; state the affine argument for the identity orientation.
 5. PREREG: have the orchestrator confirm the 22:52 message time in its log.
+
+## 12. L29 identity-free W = 600 run (f877e36, relabelled 8b188ac, e1099cd; merged 4ab060c): PIECES 3f, idfree.py, PREREG_idfree.md
+
+Claim: pre-registered; with no identity data consumed at solve time, the PRE-PEEL least solution equals the verified
+identity's U* on all 135,000 quarter cells (0 peel rounds). Hessians from the continuum map (48 pieces >= 200 cells,
+48/48 patterns generated: 39 annals circles, 9 integer quadratics); start floor(u_R) - 1; K = 3, delta = 3,
+block = 32, minpiece = 200.
+
+Verdict: **PASS WITH FIX** on the computation (leakage-free, bound proved, comparison independently certified,
+reproduced). **NOT VERIFIED** on the pre-registration timing (12.1). The result is in-sample in its tuning (12.2 end).
+
+### 12.1 Pre-registration timing: not verifiable from git, and internally inconsistent
+* `PREREG_idfree.md`, `idfree.py` and `results/idfree_runs.jsonl` were added in ONE commit, f877e36 (23:07:51 UTC).
+  Git cannot show the pre-registration preceded the run.
+* The file says the text was sent to the orchestrator "at ~23:08 UTC, before idfree.py was written or run". That is
+  after the commit that contains the result. Either "~23:08" is loose (the message would have to be earlier than
+  23:07:51 minus the run time: about 2.5 min with a warm continuum cache, 9 min cold), or the order is not as stated.
+* "First and only run" cannot be checked from the repository (the results file is append-only but was created in the
+  same commit).
+* I could not find the message in the orchestrator's recent transcript. FIX: the orchestrator should state the queue
+  times of L29's pre-registration message and of its first result message; if the pre-registration is not before the
+  run, relabel 3f as [cert, not pre-registered].
+
+### 12.2 Leakage
+Static read of idfree.py and every module it loads (cont29, ueval, fill, l10core, leftwall, wallexact, wallfamily,
+pieces, seam, seam_solver, gencat, segment (exact_data only), inspect_patches (lps_lattice_hnf only), exp_cont (build
+only), catalog, psys, common29, qpipe, sandpile.core):
+* The continuum chain (L14 ueval and L6/ustar modules) reads no data files; its only file I/O is its own pickle
+  cache. The JSON files in lines/L6/ustar are written only by those modules' `__main__` blocks.
+* gencat imports prep.segmentation but `generate` never calls it; exp_cont.build receives a zero array for U (shape
+  only); Canon reads the generated (A, beta, gamma, p, lattice).
+* load_identity is called only after the solve and the peel.
+Dynamic audit (`analysis/referee_24/idfree_audit.py`: sys.addaudithook on every open and subprocess, wrappers on
+load_identity, brute_full, prep.segmentation), twice:
+* warm continuum cache (`idfree_audit_600.log`): before load_identity, the only non-library opens are the continuum
+  pickle and the solver/peel temp files; subprocesses gcc, lsys3, peel. No identity-like path, no brute_full, no
+  segmentation call.
+* cold continuum cache (`idfree_audit_600_cold.log`, continuum rebuilt): same, no identity-like path. (The fill step
+  runs in a 4-process pool whose children are not audited; fill.py has no file I/O.)
+* Clean rerun from an empty scratch (12.5): the brute-force identity did not exist until after the solve; the log
+  shows it being built after the continuum map and the solve.
+So no identity or identity-derived DATA reaches the solve. Identity-informed CHOICES that reach it:
+1. L14's BASE/fill constants (disclosed);
+2. K = 3, delta = 3, block = 32, minpiece = W/3 (disclosed as informed by earlier scans);
+3. **annals K = 400** in `gencat.init(annals, 400)`: chosen in the catalogue round to cover the data's curvatures
+   (sec. 11.4 item 3). Harmless here (all 48 Hessians generated, curvatures far below 400), but not on the disclosed
+   list. FIX: add it.
+4. limit_denominator(1000) and the 1e-9 exactness tolerance: knobs, not binding (48/48 exact).
+5. The code itself (version enumeration, erosion, blocks, the min-of-versions system) was developed at W = 600 with
+   the identity in view.
+**In-sample caveat.** W = 600 is the width at which every one of these choices was made (sec. 3 scans, RERUN.md).
+The run shows that the fixed rule reproduces the identity with nothing read from it; it does not show that the rule
+generalises. FIX: state this in 3f, and pre-register the same frozen rule at an unseen width (for example W = 601,
+900 or 1200) before running it.
+
+### 12.3 The bound
+floor(u_R) - 1 with u_R the real solution of Lap u = 3, u = 0 on the sink (`real_lower_bound`, quarter DST solve):
+* Proved: U* - u_R has Lap <= 0 and is 0 on the sink, so U* >= u_R (minimum principle; sec. 2.1). floor(u_R) - 1 is
+  then <= U* provided the float error of u_R is below 1.
+* The float error is not bounded by a proof in the code, but: max |Lap u_R - 3| = 5.2e-10 on the quarter, the
+  minimum distance of u_R to an integer is 4.3e-8, and directly max(floor(u_R) - 1 - U*) = -4 (`certify_ustar_600.log`).
+  Independently, burncheck (Lemma 8, sec. 13) certifies floor(u_R) - 1 recurrent at 600 x 900, hence <= U*, without
+  U*. So the bound is proved up to float error and certified by recurrence. PASS.
+* Used as: theta0 = (kmax(lb), lb), so k0 <= c (theta_env) and g0 <= U*: theta0 <= theta* (sec. 4). Correct.
+
+### 12.4 The comparison
+* load_identity(600, 900) takes the brute-force identity (`solver/brute`: idempotence and burning test) and U by
+  quarter Poisson plus rounding, asserting Lap U = e.
+* Independent certificate (`certify_ustar.py`, own code, full grid): U = rint(Poisson(e)) has Lap U = e exactly,
+  Lap U <= 3, and every cell burns in my own Dhar pass on Lap U. By Lemma 7 (sec. 3) that is U = U*. Its quarter equals
+  load_identity's U. So "equals U* on every cell" is against a target certified twice by independent code. PASS.
+
+### 12.5 Rerun
+Clean copy (`git archive` of the merged branch at b56a39e, which contains 4ab060c), EMPTY scratch, 4 GB limit:
+`python3 idfree.py 600 ../L23/annals_odo.py`, 9 min 14 s in total (continuum 71 s, brute force after the solve).
+Output identical to the committed row except timings: 48 pieces, 48/48 generated (39 + 9), 49,826 versions,
+6,269,130 pairs, 61,508 domain cells, free 0.5444, 192,081,414 pops, pre-peel wrong 0, excess 0/0, peel 0 rounds,
+post-peel wrong 0. PASS.

@@ -1,0 +1,2 @@
+{"W": 600, "H": 900, "potential_exact": true, "admissible": true, "all_burn": true, "U_min": -90300, "symmetric": true, "load_identity_quarter_equals_own_U": true, "load_identity_source": "brute"}
+max|Lap u_R - 3| 5.238689482212067e-10  max(lb-U*) -4  min(U*-u_R) 2.922952326157258  frac dist to int of u_R min 4.336470738053322e-08
