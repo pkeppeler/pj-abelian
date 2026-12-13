@@ -23,5 +23,6 @@ f1_ef4.py: K = 300
   ('post-Diamond split (tower word contains D)', 'partners PASS', True) 192
 GATE junction states with both partners > 0 (1152 / 104 / 192): PASS
 GATE centre states with exactly one partner > 0 (1152 / 104 / 192): PASS
+GATE both centre partner patterns occur (52, 52) (1152 / 104 / 192): PASS
 GATE post-Diamond splits witnessed (> 0) (1152 / 104 / 192): PASS
 RESULT: PASS
