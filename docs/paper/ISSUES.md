@@ -362,3 +362,24 @@ reading).
   without (W2). If confirmed, the open content becomes (P) plus the partner step.
 - Note for the README: earlier summaries listed JC's route items as if they were independent open statements; the
   paper now names JC itself. P1 has not read L21's message directly.
+
+## I. Status sync to README 8ba3aea (orchestrator 21:25Z)
+
+**I1 (M). Open list replaced.** The 10.3 re-proof's open items are now four certified statements: (R1) first level
+(1832/1832, c <= 600; L24), (R2) with (EF-4) (3264 + 1776, c <= 600; L23), Diamond entry step (288/288, c <= 600; DDU,
+DFU proved, DUg given a certified witness table 384/384 to 1500, DDg and Dgg open; L27), base cases (Ford reduced to
+one direction statement; L21). (N1), generic (EF), (W2), (PA_1) are proved or follow (README 8ba3aea). P1 has not read
+the underlying (R1)/(R2) files; status taken from README and the orchestrator. H8's pending (P) question is
+superseded.
+
+**I2 (M). Lemma 7.3 re-proof.** Written; stands modulo base cases at Ford and Diamond tiles; Claim 7.9 circularity
+fixed via a local statement, refereed PASS; base tables refereed PASS WITH FIX; Annals 9.7, rotated/shifted layout and
+mirror-image Ford frames still with a referee (README 8ba3aea). The Annals-issue wording in Appendix A (what fails,
+counterexamples) is left unchanged pending the user's decision; only repair-status lines were updated. The T6 vertex
+sense (fails at four corner points at Ford circles with q2 >= 2) is deliberately left out pending the orchestrator's
+final audit.
+
+**I3 (C). Ford base case range.** README "What is still open" says the 7.3 base cases are "certified to curvature
+1500", while "How solid" says the 10.3 base cases are certified "the Ford case to curvature 600". These are different
+base cases (7.3 tile tables vs 10.3 induction base); the paper keeps them in separate rows (31, 32). Worth one
+clarifying phrase in the README.
