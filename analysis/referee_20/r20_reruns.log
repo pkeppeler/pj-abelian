@@ -1,0 +1,5 @@
+# R19 reruns, clean copy: git archive d61c7b2 | tar -x into a scratch dir; python 3.13.18, sympy 1.14.0 (sympy was not installed in this container; installed with pip)
+lines/L23: python3 annals_fordframe.py 1500   -> diff vs annals_fordframe_1500.log: IDENTICAL, exit 0, 0m2.016s
+lines/L23: python3 annals_fordbase.py 1500    -> diff vs annals_fordbase_1500.log:  IDENTICAL, exit 0, 0m14.976s
+lines/L21: python3 c4z_derive.py (no args; it has no --log path) -> diff vs c4z_derive.log: IDENTICAL, exit 0
+L21 c4z_derive.py copies vs git show 93a6d88:lines/L23/annals_fordframe.py (AST compare, docstrings stripped): p54, CLASSES, ROTS, eq, stored_from_vi0, class_of: all IDENTICAL; annals_fordframe.py and its log are unchanged from 93a6d88 to d61c7b2 (git diff empty)
