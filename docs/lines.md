@@ -57,6 +57,8 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | CEN PASS WITH FIX (91fd9f5); now: independent ROOT4 base check |
+| R27 | (pending) | claude/referee-27 | referee_28: L23 FD-ID (REPORT 11.26) |
+| R26 | (pending) | claude/referee-26 | referee_27: L21 JC 2.52 consolidated (JC) |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | Lemma 10.4 PASS WITH FIX (6290faa); now: L24 14.9 tile part (k <= 26 proof, affine-in-k, k > 26 label); asked whether Thm 10.3 was covered beyond its Diamond clause |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 final (c58c37a): (P-chain) PASS given cited inputs. Retired |
 | R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | catalogue PASS WITH FIX (39e7ae5), timing fix closed (8bd7abe); held for L29 identity-free run |
@@ -626,6 +628,43 @@ of linear forms are used, and the citations (dt2b_sym, refereed by R21; L32 for 
 mirror proof). Rerun sinst_check from a clean copy; mutate.
 
 Deliverable: docs/referee_23.md, and analysis/referee_23/.
+
+## R27: referee for L23 FD-ID, the Ford/Diamond identification (REPORT 11.26)  (branch `claude/referee-27`)
+
+L23 REPORT 11.26 (66ad5e4, PROOFMAP N8 in e2b7122) claims FD-ID [proved]: for every Ford or Diamond circle C,
+g_C(Rx + t) = g*(x) + Q(Rx + t), where g* is the sec. 4 odometer of a base circle C* and Q is integer-valued of degree
+at most 2 with traceless Hessian. Base frames: R = id, Q affine. Rho-image: R = 90 degrees, H_rho = [[1,1],[1,-1]].
+Periods: + J. It corrects R12 F4: "up to affine" is exact only in the base frame. The Annals paper uses this
+identification without a separate proof, and until now it was certified only (948 circles to c = 1500). R27 referees:
+1. the statement against each consumer (N0, N17, LAP 8.5 step 3): is "up to a harmonic quadratic plus affine" enough
+   for every use, and does any consumer use more than Lap and epsilon/dev?
+2. the base-frame proof: 9.6/9.7 (R18), the uniqueness sentence after Annals 9.5, Lemma 9.2 gluing, the 4.1/4.5
+   rules. Check each Annals statement against the arXiv source of 1309.3267v4, not only against L23's paraphrase;
+3. transport lemma E (Def. 9.3 preserved iff tr H = 0) and A-transport, re-derived with R27's own code;
+4. the induction on curvature from the unit circles: that it covers every Ford and Diamond family at every curvature
+   (the D_k chain, its rho-chain, period translates), and whether the period J part is proved or only symbolic;
+5. annals_fdid.py 1500: rerun from a clean copy, an independent check in R27's own code, mutants, non-vacuity.
+
+Deliverable: docs/referee_28.md, and analysis/referee_28/. R27 runs in the full-network environment so it can fetch
+the arXiv source; it never commits any part of it.
+
+## R26: referee for L21 JC 2.52, the consolidated (JC)  (branch `claude/referee-26`)
+
+L21 JC 2.52 (cf97623; CEN fixes in b0a6aa9, recorded in JC 2.53) states (JC) [N20] in one place: LAP 8.8 at generic C0
+(at most one unit parent, both orders), at junctions (rho of the four junction faces) and at the c4 = 0 centre. Proof:
+(1) reduction to (E) by Lemma 0; (2) the split is a same-sign Ford seam end, by PCHAIN (P-chain) with its A1-A4 and
+F3/F4 fixes at junctions and by CEN at the centre; (3) (E) from (EF-4) plus the L steps. It claims [proved] given an
+input table, with one open input, (EF-4) at post-Diamond c = 4 splits. No referee has read (JC) as a whole. R26:
+1. checks the statement against what LAP Theorem 10.3 and the Annals 10.3 re-proof consume (PROOFMAP N20);
+2. checks steps (1)-(3) line by line;
+3. checks the input table: each input as cited matches its source, its label matches the referee report cited, and
+   none is used beyond its proved scope (faces, centre, mirror q, both orders, unit-parent count);
+4. says whether the open input is really the only one, and what it needs now that L24 76452fd claims the tile
+   part for all k (slope stays open, L27);
+5. reruns L21's cited scripts from a clean copy and checks the gates.
+Referee reports on PCHAIN, CEN, DT2(b) and SINST exist; R26 treats those as cited inputs and checks only how JC uses them.
+
+Deliverable: docs/referee_27.md, and analysis/referee_27/.
 
 ## R25: referee for L24 Lemma 10.4 (Diamond continuation), then (EF-4) at post-Diamond Ford splits  (branch `claude/referee-25`)
 
