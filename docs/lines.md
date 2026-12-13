@@ -18,7 +18,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
 | L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | M1 done (0a1553b merged, CI 49118048172): reflective checker core; M2 leaves ~0.5 s each (50x); M3 faithfulness in progress |
-| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | reopened: route B, lower bound from finitely many certified circles (lower_bound_finitary.md) |
+| L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | route B partial (ea932f9 merged): finitary lower bound only ~0.46; monotone-limit + a2-free u* characterisation proved; now updating PROOF.md wording |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
 | R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0 + follow-up f20a996, merged): no class A; B1-B3, C1-C5 closed (L10 d2f1c69, L9 dc9eec2) |
@@ -30,8 +30,8 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | M1 merged (7412c84): exact segmentation, L_C lattice + one pattern per Hessian certified, LPS Ford/diamond match 725/725, defect strips = local fill of min; running |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d merged): c(W) certified to ~1460; exact rule c = f(axis Y0 moment) (orch-checked 141/141); predictions pre-registered (3762434); O(1) bound reduced to pointwise rate (N1) |
 | L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | DONE (42a7603 merged): Kaiser L_m measured = (2m+1)(1-1/tau) +-1.2; rho=1 needs only a Lemma G variant + cell-level rigidity (9.3a); general rho not a theorem |
-| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | M2 merged (c471e66): exact boundary -> exact interior (proved); bounding-piece integer formulas miss only cusp/kink cells; running |
-| R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c merged): Theorem F no A, B1 (corner pi/2 vs 3pi/2, fix given), C1-C7; sent to L13 |
+| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | DONE (4cf8ea6, eca7420 merged): hierarchical per-interstice generation works; child integer data not fixed by parent at cusps (+-1-2); bend exponent 1.30564 |
+| R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | running: audit of L13 C1a_followup (counterexample vs Annals text, reduction lemma, certificate code, repair attempt) |
 | L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | Kaiser lim L_m/2m: rho=1 Lemma G variant + cell-level rigidity via Kaiser secs. 3-6 |
 

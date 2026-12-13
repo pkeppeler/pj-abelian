@@ -4,6 +4,39 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:45Z (R4 addendum 293d115 + 9ef9116, L18 final 4cf8ea6 + eca7420, L9 route B ea932f9; all merged)
+
+**The Annals gap is independently confirmed.**
+- Referee 4 checked the Annals Prop. 4.3 Claim against the paper's text, in scope via C1a_hessians.md sec. 3.
+- It re-verified the q = 3 counterexample mechanically, hypotheses included, and classifies it as **A against the cited input C1(a)(a2)**.
+- Annals Lemma 10.5 calls the Ford/Diamond Claims as its base case and has the same Case 2 issue (quoted in the report).
+- So two sessions, L13 and R4, now say the Claim is false as stated. R5 is still checking versions, errata and a repair.
+- Also from R4:
+  - Its independent reimplementation of the Ford certificate (annals_ford_check.py) gives 490/490 PASS for q <= 40.
+  - The Prop. 4.3 reduction step "Lap 1_X~ <= Lap 1_X" is false pointwise, but L13's repair of it is correct.
+  - C1f_full_measure.md is sound: no A or B; C items are LPS numbering, off by one throughout.
+  - All C items were sent to L13.
+
+**L9 route B: partial.** Can the lower bound use only finitely many circles? Not exactly.
+- [proved] Premise confirmed: (a2) enters only the subsolution half, i.e. h_inf >= h. It is needed for non-integer Ford pieces, the wall Ford families and every gasket piece. Integer pieces and the band are elementary.
+- [proved] An a2-free characterisation: u* solves the problem for the LPS set Gamma_LPS = {t <= 2 + m(z)}, where m(z) = inf_C (r + |z - c|). So (a1) alone gives h_inf <= h.
+- [proved] Monotone limit: (a2) along any exhausting sequence of circle sets gives h_inf >= h. This needs infinitely many circles.
+- [num] A fixed finite certified set leaves 0.002-0.10 of trace slack at every uncertified circle. The slack does not decay with depth.
+  - The cap edge is quadratically degenerate, so the slack costs a square root in cap height.
+  - The best finitary bound is about 0.46, worse than the LPS-free h_L ~ 0.6708.
+- L9 is now updating PROOF.md: the main theorem stated as two halves, with the lower half conditional on (a2).
+
+**L18 final: the fractal parts can be generated hierarchically.**
+- [proved] Exact boundary data determine the interior exactly. Each acute gap can be solved alone by least action, given the exact integer data on a curve around it.
+- Not supported: deriving a child's integer data from its parent's formula alone.
+  - [measured] At a cusp, the child's integer linear part m is ambiguous by ±1-2 lattice units. The pattern phase t is essentially always right: the true candidate ranks 1st in 8/23 cases, otherwise 2nd-27th, with competitors within 1-4 cells.
+  - Kink lines are nearly free, unresolved pieces are absorbed by neighbours, and cusp cells couple sibling gaps.
+- [num] Packing check: circles with bend <= T inside a gap fill grow like T^1.30564, against the expected 1.30568 (5.87M circles at T = 2e6).
+- [conj] Scoring a sub-patch against both of its cusps pins m; kink endpoints are exactly cusps and junctions.
+- Not covered: wall-family and corner gaps; W = 2400.
+- Kink-direction question sent to the librarian, for L15.
+- L18 is closed.
+
 ## 2026-12-13 14:43Z (R4 5931f1c, L17 42a7603, L18 c471e66, L15 7412c84; all merged)
 
 **Referee 4 on L13 Theorem F (C^{1,1} fill): no A, one B, seven C.** Once the B is fixed, Theorem F replaces C1(d), (e) and (f) for PROOF.md's uses.
