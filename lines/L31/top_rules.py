@@ -8,7 +8,7 @@ usage: python3 lines/L31/top_rules.py"""
 import json, gzip, os, sys
 from collections import Counter
 here=os.path.dirname(os.path.abspath(__file__)); sys.argv=[sys.argv[0]]
-src=open(os.path.join(here,'top_step.py')).read().split("args=sys.argv[1:]")[0]
+src=open(os.path.join(here,'top_step.py')).read().split("args=[a for")[0]
 SUMID=True; CHAIN=False   # rules use the extracted Y0 centre cell
 exec(src)
 T=lambda n:n*(n+1)//2
