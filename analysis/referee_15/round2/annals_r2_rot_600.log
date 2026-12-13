@@ -1,0 +1,4 @@
+1392 ('s=0', ("union of K'-cells", "union of K'-cells", "union of K'-cells"), "K'-cells at x: 3")
+308 ('s=0', ('NOT a union', "union of K'-cells", "union of K'-cells"), "K'-cells at x: 3")
+1700 ('s=2', ("union of K'-cells", "union of K'-cells", "union of K'-cells"), "K'-cells at x: 3")
+# RESULT PASS

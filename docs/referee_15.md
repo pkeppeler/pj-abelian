@@ -859,3 +859,97 @@ input (a), and may not need the L+ route at all. The even-s family needs the nes
 - Add the scope note above to the coverage line.
 - (R2) canonical for the 2,576 rows: [proved] at Annals-orientation, no-unit-parent Q; [proved modulo P4, cert to
   600] at one-unit-parent and mirror Q.
+
+## 12. L27 W2.md sec. 10: Diamond-entry proofs for DDU, DFU, DUg (at 208f885)
+
+**Reruns** (clean copy): `ddu_z3.py 1500`, `dug_z3.py 1500`, `dug_local.py 600 3` and `dug_explore.py 600` are all
+IDENTICAL to the committed logs (`round2/`).
+
+### 12.1 DDU (all k >= 3): PASS WITH FIX
+
+**The encoding against the real tiles.**
+- (SHAPE) Every Diamond subtile's footprint equals the odd L1 ball of its radius about its centroid vertex, and every
+  unit subtile is one square. Checked against the actual tiles, 264/264 at c <= 1500. Lemma 4.5's T_k (gamma.tex
+  721-785) is exactly this ball.
+- (AFF)/(D71): every subtile centroid and radius is exactly affine in k, with kind and split axis constant. 24/24
+  series.
+- The extension to all k rests on L23 10.12 (AFF, refereed PASS by R14) and Def. 7.1. A fit from two values of k
+  determines an affine function, and the fit is verified at every k in range.
+
+**The overlap question.**
+- The encoding forces each square at x into *exactly one* subtile (`PbEq(..., 1)`), i.e. it excludes vertices
+  touching the T1± overlap. In DDU, T1± are Diamonds and can be A.
+- I reran with `PbGe(..., 1)`, so overlap squares are allowed (`round2/r15_ddu_overlap.py`, log at 600). Still
+  UNSAT 16/16, pole SAT 16/16. So the restriction is harmless.
+
+**Mutants.**
+
+| mutant | result | log |
+|---|---|---|
+| split tips and poles both allowed | sat 16/16, FAIL (caught) | `round2/r15_ddu_m1.log` |
+| model's Diamond radius m -> m + 1 (one term) | UNSAT survives, but the non-vacuity line turns **False 16/16**, and the script still prints **RESULT PASS** | `round2/r15_ddu_m2.log` |
+
+- **FIX L27-W1.** Neither `ddu_z3.py` nor `dug_z3.py` (`round2/r15_dug_m1.log`) adds a non-vacuity failure to
+  `fails`. Both record "pole version SAT" but never enforce it. A model that encodes no junction at all would pass.
+  Make non-vacuity part of RESULT.
+- The committed logs show non-vacuity True 16/16 in both scripts, so the *results* stand. The gate is just missing.
+
+**DFU.** `ddu_z3.py` only lists the four DFU circles; its docstring's "direct check on the actual tiles" is not in
+that script. The check is `dentry_triple.py` (log `dentry_triple_600.log`): 8 DFU junctions, none at a split tip, all
+four circles (c = 33). This is a finite, exhaustive check. NIT: point the docstring at `dentry_triple.py`.
+
+### 12.2 DUg: PASS, as [proved given cited/cert inputs]
+
+**What DUg takes as cited.**
+- **(W)**, the depth-2 witnesses: at each level-1 junction, B's and C's squares at x are owned by Diamond/unit pieces
+  B', C' of depth <= 2. This is "[cited: Claim 7.6 / L23 11.7 source triples]" but is **[cert] only** (384/384 to
+  1500). No argument derives depth <= 2 for all n and k from Claim 7.6.
+  - Dgg shows it can fail (10.7: C0 = (465, 625+444i)). So for DUg it is a genuine certified input, not a formality.
+- **AFF** (L23 10.12): proved and refereed.
+- **SHAPE** (L23 9.7) and **SPLIT** (Lemma 4.5 / L24 10.4): cited.
+
+**(POS).** Offsets are bilinear in (k, n). v_n = v_1 + (n - 1) N v_1, with N linear in the kept pair's vector, which
+is affine in k. Constancy in n at two or more values of k kills the n and kn coefficients; the remainder a + bk is
+fitted and verified. The argument is correct given bilinearity.
+
+**(Z) z3.**
+- The encoding (A = ball of radius k at the origin, B', C' at the POS offsets, "A owns exactly two squares and B', C'
+  own the other two") matches the real tiles cell for cell, 384/384.
+- Split-tip UNSAT 16/16; pole SAT 16/16.
+- Mutant: split and pole swapped gives FAIL (caught).
+- **NIT L27-W2.** The vertex-parity constraint is disabled (`(X + kk) % 2 == 0 if False else True`). UNSAT over the
+  superset is still valid, but the pole SAT may then be met at a non-lattice point. Re-enable it, or check the SAT
+  model's parity.
+
+**Verdict, item 3.**
+- DDU: PASS WITH FIX (L27-W1). Proved for all k >= 3 given AFF, D71, SHAPE, SPLIT.
+- DFU: PASS (finite, exhaustive).
+- DUg: PASS as "[proved given (W) (cert 384/384), AFF, SHAPE, SPLIT]". The write-up's "[proved given W, cited]"
+  should say that (W) is [cert], not a consequence of Claim 7.6.
+
+## 13. Addendum: L23 M55 fixes (43b755d) and 11.20 (M56, 723ff41 / 9899660), at head 2f6f8c0
+
+**M55 fixes, as applied.**
+- L23-A: done. Proposition A is stated in local form; the 348 rows use it, with Lemma B.
+- Scope line: done. It is now superseded by 11.20 (below).
+- (F2) cites 6.1-EDGE (2) and (4): done. Two NITs remain:
+  - (F2)'s status line still reads "[proved by referee R16, not independently checked]". Sec. 10 here is that
+    independent check (PASS); please update.
+  - The new sentence "no vertex lies in the EDGE footprints I(A) ∩ I(C) of two non-adjacent cells" states (4), not
+    (F2). (F2) is "no vertex lies in 4 cells".
+- `annals_r2_rot.py`: the ±90 remark is removed. Done.
+
+**11.20 (P1-P4 at mirror and one-unit-parent Q): PASS, on a first read.**
+- *P4 without the face-table certificate.*
+  - Each face's ρ is the common vertex of its source triple, which is a T4/T5 instance by P1m/P2m (mirror) or by the
+    curvature-free identities (unit). T4/T5 of the IH make it a touching triple with one common vertex.
+  - Distinctness of the ρ's is taken from 6.1-EDGE's conclusion. That is **not circular**: P.threes (REPORT 11.6)
+    asks only for *some* choice of ρ(F) in the triple intersection joined by EDGE paths, not for distinctness.
+- *Claim 7.5's all-unit exception is vacuous.* A finite table inspection (`annals_unit_vac.py`). I did not rerun it.
+- *IH at Q1, Q2 with a unit parent.* This goes to the generic, Diamond-base (11.15) or Ford-base (11.14/11.16)
+  cases. The Ford base's T6 vertex-sense failure (M54: the E2/E4 4-cell corners) does not matter, because P1/P2 use
+  only T1-T5. That matches the note that Lemma B uses (4) only at generic Q.
+- *Caveats.*
+  - 11.20 inherits R16's κ (mirror) and L23 11.15/11.16, which I have not refereed.
+  - The canonical (R2) claim for the 2,576 rows is therefore "[proved at every generic Q, given 11.20's cited bases]".
+- I did not rerun `annals_unit_vac.py` or the mirror scripts in this round. A full referee of 11.20 should do both.

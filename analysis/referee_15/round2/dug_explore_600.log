@@ -1,0 +1,16 @@
+   ('n', '>3', 'split tip of A: outside squares in one subtile', False, 'owner kinds', ((), ('U',))) 16
+   ('n', '>3', 'split tip of A: outside squares in one subtile', False, 'owner kinds', ((), ('g',))) 16
+   ('n', '>3', 'split tip of A: outside squares in one subtile', True, 'owner kinds', (('g',), ('g',))) 32
+   ('n', '>3', 'split tip of A: outside squares in one subtile', True, 'owner kinds', ((), ())) 32
+   ('n', 2, 'split tip of A: outside squares in one subtile', False, 'owner kinds', ((), ('U',))) 24
+   ('n', 2, 'split tip of A: outside squares in one subtile', False, 'owner kinds', ((), ('g',))) 24
+   ('n', 2, 'split tip of A: outside squares in one subtile', True, 'owner kinds', (('g',), ('g',))) 32
+   ('n', 2, 'split tip of A: outside squares in one subtile', True, 'owner kinds', ((), ())) 32
+   ('n', 3, 'split tip of A: outside squares in one subtile', False, 'owner kinds', ((), ('U',))) 16
+   ('n', 3, 'split tip of A: outside squares in one subtile', False, 'owner kinds', ((), ('g',))) 16
+   ('n', 3, 'split tip of A: outside squares in one subtile', True, 'owner kinds', (('g',), ('g',))) 24
+   ('n', 3, 'split tip of A: outside squares in one subtile', True, 'owner kinds', ((), ())) 24
+
+real	0m52.414s
+user	0m52.092s
+sys	0m0.180s
