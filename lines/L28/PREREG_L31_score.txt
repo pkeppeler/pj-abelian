@@ -1,0 +1,40 @@
+c = 2W + 2 a1 + b1 holds on 858 of 968 widths where P1 tangent cell exists
+P0_a  defined on 1004 widths: residue-class Beatty EXCLUDED for m = []; NOT excluded for m = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+P0_b  defined on 1004 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=200, 1201, n=3, increments -3 vs -1
+P1_a  defined on  968 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=211, 1107, n=2, increments -2 vs 0
+P1_b  defined on  968 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=623, 1104, n=1, increments -3 vs 3
+P2_a  defined on  919 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=289, 1208, n=2, increments -2 vs 0
+P2_b  defined on  919 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=745, 1148, n=1, increments -3 vs 3
+Y0_a  defined on  940 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=607, 1192, n=1, increments -3 vs 2
+Y0_b  defined on  940 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=215, 1208, n=1, increments -2 vs 0
+Y1_a  defined on  940 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=277, 860, n=1, increments -3 vs 4
+Y1_b  defined on  940 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=463, 1207, n=1, increments -2 vs 0
+Y2_a  defined on  879 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=712, 1032, n=1, increments -3 vs 3
+Y2_b  defined on  879 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=586, 1208, n=2, increments -2 vs 0
+yd    defined on 1011 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=1203, 1207, n=1, increments -209 vs 221
+MY    defined on 1011 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=1204, 1203, n=1, increments -227 vs 436
+b     defined on 1011 widths: residue-class Beatty EXCLUDED for m = 1..12; NOT excluded for m = []
+        m=1 witness: W=202, 1207, n=1, increments -1 vs 2
+
+Restricted to the 858 widths where L31's identity c = 2W + 2 a1 + b1 holds (consistent cell choice; ad hoc filter,
+added after the first run, disclosed): a1 increments over n = 1 lie in {-1, 0} (347 / 366) and a1 + (W+1)/2 in [1, 4];
+b1 increments in {-2, -1, 0, 1}. Both still EXCLUDED as residue-class Beatty for every m = 1..12
+(a1: W = 211 vs 1107, n = 2, increments -2 vs 0; b1: W = 284 vs 1209, n = 1, increments -2 vs 1).
+P-L1 (at least one of a1, b1 not residue-class Beatty, m <= 12): PASS, both are excluded.
+P-L2: the non-Beatty part is in BOTH. a1 is close to Beatty with slope 1/2 (3-cell window); b1 is rougher. Caveat: the
+"tangent cell" of a piece is chosen by L31's extractor among cells differing by unit slopes (defect lines), so
+jumps of size 2-3 in the full table are partly cell-choice artefacts; the filtered run removes most of them.
+Data dependency: L31 table.tsv (34665c7) as committed, W = 200..1210.
