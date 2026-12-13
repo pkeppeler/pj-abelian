@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 13:50Z (librarian 8362265, merged): literature sweep per line
+
+docs/library/SWEEP.md. Arxiv IDs were checked against the arXiv API, and each entry is tagged read, abstract or snippet. Highlights:
+- **L14.**
+  - Friedrich-Levine (1006.1003) is the seed-and-correct odometer algorithm (it corrects under- and over-estimates), for abelian stacks. The paper says the sandpile extension is open.
+  - Fey-Levine-Peres (0901.3805) Lemma 2.3 is the citable sandpile least action principle.
+  - No published seeded exact algorithm for the sandpile identity was found.
+- **L15/L18.**
+  - Pegden-Smart (1708.09432):
+    - Thm 1 and Thm 10 cover pattern stability.
+    - Open Problem 2 asks for a 1 - L_k r/n defect fraction; L15's target is a sharpened version of it.
+    - For n = 3^m the patterns are defect-free ("perfect Sierpinski", Sportiello). That is worth testing on rectangles.
+  - LPS Annals: Thm 1.2 and 1.3; Lemma 4.1 gives explicit Ford odometers ceil(p/q x1 x2).
+  - Kalinin-Shkolnikov solitons are the candidate model for defect lines; CPS strings give the bookkeeping.
+  - Kontorovich-Oh/McMullen: the Apollonian count is about T^1.30568, but that is for bounded packings; the strip packing is unchecked.
+- **L16.** Pegden-Smart Thm 22 is the only known rate, sup |u_n - n^2 u(x/n)| <= L n^(2-eps/8). It is far weaker than the O(1) bound L16 wants. Nothing on finite-size corrections exists.
+- **L17.**
+  - No pillar-regime result exists anywhere.
+  - **Kaiser (2612.11003, Dec 2026) asks for lim L_m/2m (the central square's side on even squares) explicitly as an open problem.** The project's conditional value is 1 - 1/tau = 0.41686, from L5's two-mode analysis (measured 0.4168).
+  - If L17 makes this rigorous, it answers a recently posed open question.
+- **L13.** Wells 1973, Le Gruyer GAFA 2009, and Azagra-Le Gruyer-Mudarra (1706.02235, 1706.01721) give explicit C^{1,1} Whitney-Glaeser extensions of 1-jets. If our jets satisfy the Whitney condition, this is a complete citable replacement for LPS Thm 7.2's one-sentence proof.
+- **L8.** ValidSDP, Zumkeller, PVS Bernstein, Flyspeck. Lean kernel Nat literals are GMP-backed; `decide +kernel` skips the elaborator. Shen et al. (2604.13514) have a computable multivariate polynomial type in Lean 4.
+- **Process.** The librarian's push permission covers only claude/line-L12-lit, and its original brief forbids contacting other sessions. So it pushes to its own branch, and lines' requests go through the orchestrator until the user confirms the change in the librarian's own session.
+
 ## 2026-12-13 13:47Z (orchestrator): librarian set up for all lines
 
 - The user authorised full use of papers and web search for every line.

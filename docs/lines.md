@@ -24,7 +24,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R3a | session_01Vp5YgVFvYSzmGK7tRHEAix | claude/referee-3a | DONE (cde9ae0 + follow-up f20a996, merged): no class A; B1-B3, C1-C5 closed (L10 d2f1c69, L9 dc9eec2) |
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | DONE (e560ee2, 411fd6e; degenerate fans 0853b6f, merged): FI-Y B fixed by run (1210 rel.), FII-Y no issue |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
-| LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/library | librarian, full network: serves paper/web requests from all lines; notes in docs/library/; first SWEEP.md pending |
+| LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | librarian, full network: SWEEP.md 8362265 merged; requests routed via orchestrator (its brief forbids direct contact; push only to its own branch) |
 | L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | running: citation hardening C1-C3 (brief below) |
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | continuum-seeded exact generator (running) |
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | exact patch structure (patterns, integer data, defect lines) (running) |
