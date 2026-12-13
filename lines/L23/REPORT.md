@@ -653,8 +653,10 @@ ray AB and is G-adjacent to a point outside H.
 
 The non-adjacency hypothesis is necessary, and Annals omits it.
 - If A and B are adjacent, (A, B) is a string.
-- M is then the third vertex of the face AMB, and its neighbours lie on its own row or on the line AB, so none is
-  strictly right. Hence (A, M, B) is not a string, and (ii) fails.
+- Unimodularity puts M at lattice height 1 to the left of the line AB. M need not be the third vertex of the face
+  on AB: any height-1 point qualifies, e.g. d = (1,0), M = (5,1) in normal form (correction from L27).
+- M's neighbours lie on its own row, the row above, or the line AB, so none is strictly right. Hence M is never an
+  interior string point, the concatenation through M is not the string, and (ii) fails.
 
 Our uses satisfy the hypothesis: R_i^+ - R_i^- = v_0i is never a C_i-lattice neighbour vector. [cert]
 `annals_s81.py 1500`: 9,742 (circle, parent) pairs with c_i > 1, 0 violations. For c_i = 1 the C_i tiling is Z^2 and
