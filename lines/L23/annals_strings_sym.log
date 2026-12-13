@@ -1,0 +1,7 @@
+O81 i=1: R+ - T- = +-v_31 with matching slope: True;  T- - R- = +v_21 (Annals prints -v_21: sign typo)
+DEC i=1: [('R1- -> T1-', 'two consecutive tiles (offset +-v(C2,C1): C_1 lattice neighbours, left-lattice adjacent)'), ('T1- -> R1+', 'two consecutive tiles (offset +-v(C3,C1): C_1 lattice neighbours, left-lattice adjacent)')]
+O81 i=2: R+ - T- = +-v_12 with matching slope: True;  T- - R- = +v_32 (Annals prints -v_32: sign typo)
+DEC i=2: [('R2- -> T2-', 'two consecutive tiles (offset +-v(C3,C2): C_2 lattice neighbours, left-lattice adjacent)'), ('T2- -> R2+', 'the C_2 boundary string of T1+')]
+O81 i=3: R+ - T- = +-v_23 with matching slope: True;  T- - R- = +v_13 (Annals prints -v_13: sign typo)
+DEC i=3: [('R3- -> T3-', 'the C_3 boundary string of T1+'), ('T3- -> R3+', 'the C_3 boundary string of T2+')]
+RESULT PASS
