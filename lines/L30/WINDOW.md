@@ -405,6 +405,37 @@ Reading:
 * So yes, **the leak cells are residue-rim cells**: the rung interstices are places where the barrier fails. But they
   are a tiny part of the rim: about 60 of the 64,299 violations. The rim is dominated by the general residue.
 
+## 9. The Y-side target: |s0 - s0_cont| <= C
+
+The task (orchestrator, after L31's split): can the barrier method bound Y0's top slope s0 = v(xc, 1) - g(xc) to O(1)
+uniformly in W? Together with L16's identity, that would give the O(1) window.
+
+* [measured, cW.tsv, every certified W >= 200] s0 + (h + beta) L lies in [1.50, 3.62]:
+  [1.50, 3.38] for W = 200..1000, [1.51, 3.49] for 1000..2000, [1.63, 3.62] for 2000..2963, [1.59, 3.39] for 4779..4830.
+  The window is about 2.1 cells wide and shows no drift. (c - hL is in [-1.28, 0.13]; b - beta L in [-2.84, 0.25].)
+* **Equivalence [proved, given the centre-column pattern].** Summing by parts down from row 0 on the axis: for
+  y <= b, v(xc, y) = g(xc) + s0 y + y(y - 1) - (y - yd)^+. So a two-sided barrier with error E at one axis point
+  (xc, y), 1 <= y <= b, gives |s0 - s0_cont| <= E/y + O(1); conversely an O(1) bound on s0 gives the axis values in the
+  Y0 block to O(y). Also s0 = -1 - b - c + [yd > 0] + [pd > 0] (L16).
+  **So "s0 to O(1)" is exactly the sharpest target of sec. 1.3, placed at a Y0 row (y ~ beta L / 2) instead of a P0
+  row.** It is neither easier nor harder: it needs O(L) barrier accuracy at one interior axis point. Moving the
+  point to the boundary row (y = 1) would need O(1) accuracy, which is harder.
+* **Does the barrier leak at Y1's scale? [cert at W = 3001, 4800].** Take the r = 0 piece barrier of sec. 6 and count
+  its violations inside the bounding boxes of the Y0, Y1 and P1 records:
+
+| W | Y0 bbox: violations (/ area) | Y1 bbox | P1 bbox |
+|---|---|---|---|
+| 3001 | 6277 (0.026) | 9575 (0.025) | 26414 (0.023) |
+| 4800 | 14596 (0.024) | 22581 (0.024) | 57115 (0.020) |
+
+  Slopes 3001 -> 4800: 1.80 (Y0 box), 1.83 (Y1 box). The violation density inside Y1's box is a nearly constant 2.4%
+  of its area (which grows like L^2). So the leak is not confined away from the Y ladder. It has the same density
+  there as everywhere else.
+* **Answer: no, not with the present method.** The barrier is exact at the axis point (value w - v = 0 there), but
+  it is not admissible. Its failures fill a constant fraction (~2%) of every region at Y0/Y1 scale, growing like L^1.8.
+  A bound on s0 needs the same missing object as sec. 6: an explicit residue filler that glues. Restricting to the Y
+  side does not avoid the residue.
+
 ## 7. Next steps
 1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
    fixed affine/defect correction that can be added exactly.
