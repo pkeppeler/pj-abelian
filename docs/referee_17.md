@@ -533,3 +533,64 @@ lemma**:
   3. The c0 = 4 roots by enumeration.
 - **Not re-refereed here:** REPORT 9.6/9.7 themselves (Ford/Diamond identification). They should get a referee pass
   if the base tables lean on them.
+
+## 10. L23 M39 (de32297) and M40 (01dc02d, the Ford base table, REPORT 11.14)
+
+### 10.1 M39: **PASS** (three items)
+
+- Q4^- = S4^+ is now a listed step-1 input of 11.12, with the midpoint argument.
+- The 6.1-EDGE (2) single-vertex 2-cut patch is in, verbatim in substance.
+- The status wording is interim ("modulo (R) at every level"). It is to be replaced by the sec. 8.3 induction
+  statement now that (R) is accepted (sec. 8); the orchestrator has forwarded this.
+
+### 10.2 M40: the Ford base, T1-T5 and Thm 7.4, over ratio cells: **PASS WITH FIX**
+
+Reruns (clean archive of 01dc02d): `annals_fordbase.py 1500` IDENTICAL (5 min).
+
+Scripts:
+- `r17_fordbase_checks.py 40` (log `r17_fordbase_checks_40.log`): empirical INV sweep, breakpoint provenance,
+  mutants;
+- `r17_fordbase_mirror.py 1500` (log `r17_fordbase_mirror_1500.log`): reflection-frame coverage.
+
+| Item | Verdict | Notes |
+|---|---|---|
+| (a) INV: the predicates depend only on r = q1/q2 | **PASS** | Disc, EDGE-touching, a unique triple point, vertex-disjointness, and "a point touches iff it is a boundary vertex" are all functions of the *real* arrangement of closed rectangles with integer corners. Distinct integer coordinates differ by >= 1, so the lattice data (common vertices and unit edges, path with >= 2 vertices, exactly one common vertex) are read off the real intersection sets (a positive-length arc, a single point, empty). Those are invariant under strictly increasing PL maps of each axis. **Empirical:** every check at all 380 points (q1 > q2, q <= 40, coprime or not) is True, and constant on every cell. **Not cell statements:** \|F\| = q² is quadratic, and T2 is a rotation. Both are by hand: F = [0,q)², so \|F\| = q² = det Λ and F is 90° symmetric. The script's combined check "F disc, \|F\| = q²" is then fine, but 11.14 should say that the area half is by hand. |
+| (b) the breakpoints {3/2, 2, 3, 4, 5} are complete | **PASS** | Exact rational enumeration of all pairs within each axis. All five come from the x-forms; the 12 y-forms give none (`r17_fordbase_checks` BP). Every predicate uses only objects in `objects()`; F \ T_i^± has corners among those of F and T. Adding my reflection-frame objects (below) adds no new forms and no new breakpoints. Dropping a form is not a meaningful mutant here: all checks are true at every sampled point, so a coarser cell set would still "pass". Completeness is a proof obligation, met by the exact enumeration and corroborated by the constancy sweep. |
+| (c) q2 = 1, and r near 1 | **PASS** | q2 = 1 gives r = q1 in {2, 3, 4, 5} or r > 5: cells with representatives. r close to 1: the cell 1 < r < 3/2 (rep (5,4)). r = 1 (q1 = q2 = 1, c = 4) is outside, with the roots. |
+| (d) hand steps | **PASS** | T2: F is a square. T74: F ∩ (F + a(q,0) + b(q2,q)) ≠ ∅ forces \|b\|q < q, so b = 0, then a = 0; and \|F\| = q² = det Λ, so this is a tiling. Vertex-meeting translates have \|a\|, \|b\| <= 1, so the [-3,3]² window suffices. The six neighbours in that basis are ±v30 = ±(1,0), ±v20 = ∓(0,1), ±v10 = ±(-1,1), matching `nbr`. T1 for the line slot (T3^± points on ∂F) is trivial; 11.14 should say so. |
+| (e) VAL and the D4 map | **PASS WITH FIX (coverage)** | Lattice-compatibility is right, and in fact implied: matching all three v_i0 under lin already maps Λ onto Λ. **But VAL matches half the Ford circles through an orientation-REVERSING square symmetry**: g1 (q-1-a, b) and g4 (b, a); 178 + 178 of 356 at c <= 600 (instrumented). For a reflection, lin(i v) = -i lin(v). So a real T4/T5 statement (tiles at (v ± i v)/2) becomes a canonical statement at the **conjugate** positions, which the table never checks. T1, T3, T74 and T2 involve no i and are covered. **The missing statements are true:** in all 11 cells, the conjugated T4 holds for i = 1, 2, 3, and the conjugated T5 holds exactly at the role pairs (1,3), (2,1), (3,2) and fails at the others. For the 448 orientation-reversing Ford circles (to 1500), the real slot-rotation pairs become exactly the role pairs (1,3), (2,1), (3,2); the 448 orientation-preserving ones give (1,2), (2,3), (3,1). Real-frame T4 1792/1792 and T5 896/896 (all non-line slots and pairs). **FIX:** add the conjugated objects and checks (T4m, T5m at the three reversed pairs) to `annals_fordbase.py`, and state in 11.14 which frame class uses which. This is the same chirality point as sec. 2 (conjugation, (G1)). |
+| Mutants | **PASS** | v30 = (q2,0): 43 failing checks; v01 = -i v10 (T4 tile conjugated): 22 failing. Control: T1+ grown by q2 in y is NOT caught, and correctly so. The T1 checks do not, and need not, pin the piece positions: those are LAYOUT, an input. |
+
+**Unstated input:** 11.14 says "the Def. 7.1 offsets put T_i^± exactly on the LAYOUT blocks (sympy, in the
+script's derivation)", but `annals_fordbase.py` contains no sympy and no such derivation. The PIECES are hard-coded,
+and VAL ties them to real data [cert]. The symbolic link is REPORT 9.6 (`annals_fordid_sym.py`). FIX: cite it there.
+
+### 10.3 LAYOUT: do REPORT 9.6/9.7 already give it? Have they been refereed?
+
+- **9.6 (Ford):** `annals_fordid_sym.py` rerun IDENTICAL. It checks, symbolically in (p1, q1, p2, q2), that
+  E_1, ..., E_4 have exactly the Def. 9.3 (hence Def. 7.1) centroids T_1^+, T_1^-, T_2^+, T_2^- relative to
+  cent([0,q]²) = (q/2)(1+i). The inputs are Prop. 5.4's v-vectors (a published proof; the slip noted in REPORT 5.5
+  does not affect the conclusion) and Lemma 5.1. The degenerate T_3^± need only the footprint condition.
+- **Induction on q:** the parents' prototiles are the q_i-squares (base q = 1: a unit square). Def. 7.1 places them
+  on the E_i, and the union of the E_i squares is [0,q)²; I checked this case by case. So **Def. 7.1's prototile of
+  a Ford circle is [0,q)² with the LAYOUT blocks: [proved] in Annals' frame.**
+- **Other frames:**
+  - rotations: Def. 7.1 is linear in v and commutes with multiplication by i;
+  - lattice shifts: they leave v unchanged;
+  - conjugation: sec. 2 (G1, G2), proved.
+- So LAYOUT is no longer a cited input for Ford, contrary to 11.13/11.14 ("[cited: sec. 4, L27 Fact 2]"). FIX:
+  replace that with "[proved]: REPORT 9.6 + induction on q + frame equivariance (referee_17 sec. 2)".
+- **9.7 (Diamond):** `annals_diamondid_sym.py` rerun IDENTICAL. It proves Def. 9.3's centroid and slope conditions
+  for the six diamond pieces identically in k. The piece structure is [proved]; slope offsets are symbolic here, and
+  the earlier "[cert] k <= 26" note is superseded.
+- **Referee status:** I find no referee pass on 9.6 or 9.7. referee_13 uses them as inputs ("Ford identification
+  [proved], L23 9.6") without refereeing them. My reruns are IDENTICAL, and the logic above is a partial read, not
+  a full referee. If the Diamond base table leans on 9.7, it should get a pass first.
+
+### 10.4 Status of the Ford/Diamond base after M40
+
+- **Ford:** T1-T5 and Thm 7.4 are [proved] once the conjugated-frame checks (10.2 (e)) are added, with LAYOUT
+  [proved] via 9.6.
+  - Still to do: T6 at Ford (the double decomposition, same method).
+- **Diamond:** still to do (AFF in k).
+- **c0 = 4 roots:** enumeration.

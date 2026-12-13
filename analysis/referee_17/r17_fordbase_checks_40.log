@@ -1,0 +1,6 @@
+SWEEP: 380 points (q <= 40); all checks True: True; checks non-constant on a cell: 0
+BP: global ['3/2', '2', '3', '4', '5']; from x-forms only ['3/2', '2', '3', '4', '5']; from y-forms only []
+MUT (control) T1+ grown by q2 in y                          failing checks over all cells: 0  NOT CAUGHT
+MUT v30 = (q2, 0) instead of (q, 0)                         failing checks over all cells: 43  caught
+MUT v01 = -i v10 (T4 tile 1 conjugated)                     failing checks over all cells: 22  caught
+# RESULT PASS

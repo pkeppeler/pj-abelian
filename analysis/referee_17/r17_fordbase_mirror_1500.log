@@ -1,0 +1,25 @@
+extended forms: 56 x, 12 y; breakpoints ['3/2', '2', '3', '4', '5']
+CELL r = 3/2            (3,2): T4m1=Y T4m2=Y T4m3=Y
+CELL 1 < r < 3/2        (5,4): T4m1=Y T4m2=Y T4m3=Y
+CELL r = 2              (4,2): T4m1=Y T4m2=Y T4m3=Y
+CELL 3/2 < r < 2        (7,4): T4m1=Y T4m2=Y T4m3=Y
+CELL r = 3              (6,2): T4m1=Y T4m2=Y T4m3=Y
+CELL 2 < r < 3          (5,2): T4m1=Y T4m2=Y T4m3=Y
+CELL r = 4              (8,2): T4m1=Y T4m2=Y T4m3=Y
+CELL 3 < r < 4          (7,2): T4m1=Y T4m2=Y T4m3=Y
+CELL r = 5              (10,2): T4m1=Y T4m2=Y T4m3=Y
+CELL 4 < r < 5          (9,2): T4m1=Y T4m2=Y T4m3=Y
+CELL r > 5              (12,2): T4m1=Y T4m2=Y T4m3=Y
+# ('T4m1', True) 11
+# ('T4m2', True) 11
+# ('T4m3', True) 11
+# ('T5m(1,2)', False) 11
+# ('T5m(1,3)', True) 11
+# ('T5m(2,1)', True) 11
+# ('T5m(2,3)', False) 11
+# ('T5m(3,1)', False) 11
+# ('T5m(3,2)', True) 11
+# REAL ('real T4 (non-line slot)', True) 1792
+# REAL ('real T5 rotation pair, both non-line', True) 896
+# PAIRS ('orientation-REVERSING', 'slot rotation pairs as role pairs', ((1, 3), (2, 1), (3, 2))) 448
+# PAIRS ('orientation-preserving', 'slot rotation pairs as role pairs', ((1, 2), (2, 3), (3, 1))) 448
