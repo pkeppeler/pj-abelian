@@ -874,3 +874,42 @@ generic X to 600:
   is not refereeable as a proof yet.
 
 ### 13.4 Item 2 (L24 (R1-base) step 2): not started
+
+## 14. L21 JC.md 2.42 (f5d2954): L1-L3 derived from FE (`c4z_derive.py`): **PASS WITH FIX**
+
+Rerun (clean archive of the branch at 8007422+): `c4z_derive.py` IDENTICAL to `c4z_derive.log` (4 + 12 + 8 cases,
+PASS).
+
+- **Copied helpers faithful to 93a6d88: yes.** `p54`, `CLASSES`, `ROTS`, `eq`, `stored_from_vi0` and `class_of`
+  are textually identical to `lines/L23/annals_fordframe.py` at 93a6d88 (diffed by eye, line for line).
+- **Slots.** L24's `build_all` (`l24common.py:77`) calls `annals_odo.enumerate_quads`, so L21's "stored slots" are
+  those slots, as claimed. c4z_derive's `child()` is that code's successor rule, verbatim.
+- **STORED vs. FE's CL premise: consistent, and in fact [proved] by construction for every q >= 3, with no base
+  needed.**
+  - CL derives each Ford child's roles as `croles = {0: 1, kept: 2, other: 3}`: stored slot 1 = Annals label 1 = the
+    old child = the larger Ford parent. That is STORED.
+  - More simply, `enumerate_quads` gives every child stored parents (C0, A[1], A[2]), where C0 is the parent node's
+    child. A proper quadruple has c0 > the other parents (l.840), so C0 is the child's largest parent. So stored
+    slot 1 is always the largest parent, for every node below the base.
+  - For a Ford circle with q = 3 that is the c = 4 circle (q = 2), its larger Ford parent. So the "q = 3 base
+    [cert]" of STORED can be replaced by this one-line argument.
+  - The 568/568 data are corroboration.
+- **Mutants** (on a copy; all caught by FAIL lines):
+  - H swapped (transpose <-> quarter turn): 13 FAILs;
+  - the L3 T1 condition flipped: 5;
+  - the class law without the conjugation for the mirror class: 3;
+  - STORED dropped (all 6 placements of C): the script crashes (KeyError).
+
+  **FIX:** `c4z_derive.py` and `c4z3.py` print "RESULT FAIL" but always exit 0. Add `sys.exit(0 if ok else 1)`, so
+  that a failing run is visible to harnesses.
+- **The derivation matches my sec. 13.2.** L1's g_X ∈ {z, -iz} are exactly the data's D4 classes 0 and 3, both
+  rotations. L2 is the class law composed with g_X. L3 reproduces the successor-rule argument I gave (T1, and T2/T3
+  with m > o).
+  - Coverage is complete: L1 for both lines and both C placements; L2 for C and for any Ford block B with the same
+    line and either placement, own sizes r1 > r2 symbolic; L3 for both placements of B and both orders of o, m - o.
+- **Remaining finite bases:**
+  - size-2 Ford blocks (c = 4: four unit squares, D4-symmetric, so z3 leaves the orientation free there and
+    quantifies it);
+  - STORED at q = 3, which is now [proved] as above.
+- **Status: c4 = 0 (item 4) is [proved] given L23 11.16 FE** (under R18's referee) and the trivial size-2 base. This
+  supersedes sec. 13.2's "L1 not derived". Once 11.16 passes, c4 = 0 is proved outright.
