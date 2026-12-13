@@ -665,7 +665,7 @@ interior string points are the vertices in H of the faces met by the open segmen
 unimodular triangle AMB, which contains no other lattice point by Pick, does not change the left fringe. This is a
 statement about one lattice, independent of the circles.
 
-### 9.5 Row 15 and row 16 after M6
+### 9.9 Row 15 and row 16 after M6
 - **Existence (row 15):** [proved], except Lemma 8.1's concatenation step, now stated precisely as S81 (sec. 9.8). The
   hypothesis S81 needs (non-adjacent endpoints) is [cert] to 1500.
 - **FD base (row 16):** [proved] for Ford: the sec. 4 to Def. 9.3 identification, Lemma 4.2 with L13's values, and
