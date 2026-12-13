@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:23Z (orchestrator): correction and Kaiser's definitions
+
+- **Correction.** 1 - 1/tau = 0.4168436, not 0.41686 as I wrote in the librarian-sweep entry and told the user, nor "0.4169". Fixed above. L17 caught it. Measured: 0.41708 at W = 4800.
+- **Kaiser (arXiv 2612.11003), from the orchestrator's earlier copy.**
+  - Q_m = {-m..m-1}^2, wired boundary (single sink), so W = H = 2m.
+  - Thm 1.1: there exist c in (0,1) and m_0 with e_m = 2 on Q_floor(cm) for all m >= m_0. c is not explicit.
+  - Open question (sec. 7): L_m = side of the largest CONCENTRIC square of constant height 2; determine lim L_m/(2m) and identify it explicitly. No numerics or upper bound are given.
+  - Odd sides are left open.
+  - Sent to L17 with the request to match its square to Kaiser's concentric square.
+
 ## 2026-12-13 14:20Z (L18 03244df, merged): fractal fills at finite W: depth, residue, sub-patches, locality preview
 
 Not rerun by the orchestrator; it needs exact U* at W = 3600..16800.
@@ -167,7 +177,7 @@ docs/library/SWEEP.md. Arxiv IDs were checked against the arXiv API, and each en
 - **L16.** Pegden-Smart Thm 22 is the only known rate, sup |u_n - n^2 u(x/n)| <= L n^(2-eps/8). It is far weaker than the O(1) bound L16 wants. Nothing on finite-size corrections exists.
 - **L17.**
   - No pillar-regime result exists anywhere.
-  - **Kaiser (2612.11003, Dec 2026) asks for lim L_m/2m (the central square's side on even squares) explicitly as an open problem.** The project's conditional value is 1 - 1/tau = 0.41686, from L5's two-mode analysis (measured 0.4168).
+  - **Kaiser (2612.11003, Dec 2026) asks for lim L_m/2m (the central square's side on even squares) explicitly as an open problem.** The project's conditional value is 1 - 1/tau = 0.4168436, from L5's two-mode analysis (measured 0.4168).
   - If L17 makes this rigorous, it answers a recently posed open question.
 - **L13.** Wells 1973, Le Gruyer GAFA 2009, and Azagra-Le Gruyer-Mudarra (1706.02235, 1706.01721) give explicit C^{1,1} Whitney-Glaeser extensions of 1-jets. If our jets satisfy the Whitney condition, this is a complete citable replacement for LPS Thm 7.2's one-sentence proof.
 - **L8.** ValidSDP, Zumkeller, PVS Bernstein, Flyspeck. Lean kernel Nat literals are GMP-backed; `decide +kernel` skips the elaborator. Shen et al. (2604.13514) have a computable multivariate polynomial type in Lean 4.
