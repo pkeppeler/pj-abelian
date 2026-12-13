@@ -1352,7 +1352,7 @@ own circle.)
 | c <= | base states with x ∉ 𝒜 ∪ J_u | intermediate (via closure) |
 |---|---|---|
 | 300 | 496/496 | 32/32 |
-| 600 | (see log) | (see log) |
+| 600 | 1832/1832 | 456/456 |
 
 **Where the hypothesis enters, on the test set.** The test set is every boundary vertex x of every generic T_C, for C
 in Ω's range (116 circles to 300), where T_C owns exactly two squares and x is a two-tile point. These are the
@@ -1362,6 +1362,9 @@ candidates.
 |---|---|---|
 | in Ω(C) (a JC position) | **0** | 336 |
 | not in Ω(C) | 920 | 1120 |
+
+At c <= 600 (Ω built from all generic C0 <= 600): in Ω and in J_u, **0**; in Ω and not in J_u, 1080; not in Ω and in
+J_u, 4088; not in Ω and not in J_u, 6192.
 
 So the step of a proof that uses the parent-ρ hypothesis is exactly **"x ∈ Ω(C)"**: every one of the 920 counterexamples
 in range fails it. (The 2424 of sec. 2.22 are over all generic tiles to 300 in ref8's frame; restricted to Ω's 116
