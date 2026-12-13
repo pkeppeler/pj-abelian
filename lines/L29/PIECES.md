@@ -16,8 +16,8 @@ Status after referee_24 (R23):
   - The Kleene iteration from any lower bound reaches theta*, with Jacobi or asynchronous safe updates.
   - theta* is the identity iff a checkable criterion holds (Theorem 3).
   - Every component of {F_v < U*} reaches the sink (Lemma 6).
-  - The Dhar peel takes any admissible grid to U* (Lemma 7). Consequence: integer data are outputs of least action,
-    not inputs.
+  - The Dhar peel takes any admissible grid to U* (Lemma 7).
+  - The least solution is unique (Corollary 5), so integer data are outputs of least action, not inputs.
 * **[cert] W = 600:** domains from the continuum, K = 2, delta = 3. The least solution, from the proved bound u_R, is
   the identity on every cell, and all 29 sub-patches come out with exact (beta, gamma). Reproduced from a clean copy.
   K and delta were chosen with U* in view.
@@ -274,8 +274,9 @@ catalogued pattern and cover 5.98M of the 8.64M quarter cells. Sub-patches: 563 
   with their exact beta and gamma.
 * So at 4800 the piece system gives every piece integer it covers except about 2% of sub-patch cells. The cell-level
   remainder (free cells plus a local peel) gives the rest exactly.
-* Note: with `--skipcrit` the JSON field criterion_fail_cells is not computed (it prints 0). The criterion value 1167
-  is from `crit_stream.py`.
+* Note: with `--skipcrit` the criterion is not computed and the JSON field criterion_fail_cells is null. The W = 4800
+  row was run before that fix and printed a sentinel 0; it is now set to null with a note. The criterion value for this
+  system, 1167, is from `crit_stream.py`.
 
 **Window K grows with W [measured].** The true sub-patch slopes sit at sup-norm distance up to 1.73 from the
 continuum slope L grad q at W = 600 (29 sub-patches) and up to 2.48 at W = 4800 (508 matched sub-patches). At 4800 the
