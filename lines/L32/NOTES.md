@@ -3,6 +3,9 @@
 Brief: docs/lines.md sec. "L32". Consumer: L27 W2.md 10.12 (DT2) and 10.14 step 5.
 Branch `claude/line-L32-dt2b`.
 
+**Naming.** `dt2b_sym.py` below means `lines/L32/dt2b_sym.py`. L27 has a file with the same name,
+`lines/L27/dt2b_sym.py` (W2.md 10.16). Whenever L27's file is meant, it is cited with its full path.
+
 **Status.** DT2(b) extended is **[proved] for every generic circle**, given the cited inputs in sec. 4. Before this
 line it was [cert to 600].
 - The proof is two finite tables of exact identities. `dt2b_sym.py` checks them: `# RESULT PASS`, 73/73.
@@ -194,7 +197,7 @@ So no case split on curvatures is needed.
 | P1m / P2m, φ, G_m = φ(G) | 11.11(a), 11.20; referee_17 secs. 1.2, 2.1 | proved; 11.20 under referee R20 (in progress) |
 | P3/P4 (G, the 12 faces, distinct ρ) | 11.7 (R14 PASS WITH FIX, FIX applied); 11.20 for mirror / unit-parent Q | proved; 11.20 under R20 |
 | 6.1-EDGE at level Q | 11.8-11.9 | proved; R14 PASS / R16 FIX applied |
-| (F2) "no vertex in 4 cells" | referee_17 sec. 1.1 | **[proved by referee R16, not independently checked]** |
+| (F2) "no vertex in 4 cells" | referee_17 sec. 1.1 (R16) | proved; independently checked by R15 (docs/referee_15.md sec. 10, PASS, two NITs) |
 | Q1's clockwise order (C4, 2, 3), stored labels | 11.5 P2 (derivation + VAL), referee_17 7.2 (proof from l.847) | proved (R16); also needed by P1 itself |
 | Lemma 5.1(b)/(c) forms of v_i0, v_0i in stored labels, both orientations | 11.11(a) (only v23 changes; unused) | proved; VAL 2,384/2,384 |
 | frame change q -> Q is a translation | 11.7 M32 | asserted on every row by `annals_succ` (X = T_Q); this is how the successor is defined |
@@ -205,8 +208,7 @@ The induction hypothesis (Lemma 7.3 T2/T4/T5 at the smaller quadruples) enters o
 **What stays [cert] or open.**
 - Nothing in DT2(b) itself. The script is a complete check of finitely many identities, and the proof above covers
   every generic circle.
-- (F2) has one prover and no independent check. This status is inherited from 11.18 and applies to all of
-  canonical (R2).
+- (F2): R15 has now checked it independently (referee_15 sec. 10, PASS). It is no longer an open input.
 - 11.20 (mirror / unit-parent P4) is under referee R20. If R20 FIXes it, the mirror and unit-parent half of (S)
   inherits the fix.
 - DT2(b) says nothing about the terminal step. Termination, and Ford vs Diamond, are W2 10.12. DT1 is L27's.
@@ -223,11 +225,57 @@ The induction hypothesis (Lemma 7.3 T2/T4/T5 at the smaller quadruples) enters o
 A data remark at c <= 600: the 2,576 rows covered by (S) are exactly the rows of the six faces (4 x 292 + 2 x 704).
 The other six faces all have even-s T4 sources.
 
-## 6. Files
+## 6. Comparison with L27's independent proof (`lines/L27/dt2b_sym.py`, W2.md 10.16)
+
+The orchestrator asked for this section. I read L27's script and 10.16 only after my own table and VAL were committed
+(d9d920a, 14f7552). The comparison is mechanical: `dt2b_cmp.py`, log `dt2b_cmp.log`, `# RESULT PASS`. It imports L27's
+file read-only, git blob 8584cd40 from the orchestrator branch at e96942c.
+
+**Agreement, case by case: 36 / 36 instance types agree. 0 disagreements.** The types are T4 and T5, s = 0..3, every
+slot and both pair orders, at Annals Q. Both tables give the same face set in every case, including the cases neither
+proof needs:
+- T4 with s = 1 or 3 -> the T5 face of the matching sign, for every slot i;
+- T5 on rotation pairs with s = 0 or 2 -> the T5 face of the matching sign;
+- T5 on rotation pairs with s = 1 or 3 -> the same slot-dependent faces in both tables;
+- even-s T4 and reversed-pair T5 -> no face in either table.
+
+The translations λ differ by one constant per face, from (±1, ±1), (0, 1) and (−1, 0) (log). The two proofs place
+different objects:
+- L27 translates f's source triple;
+- L32 translates f's cells (the face's tile orbits).
+
+They agree exactly up to that fixed offset.
+
+**The (L) side agrees.** L27 cites the same s values from P1/P2: T-only + / − : 3 / 1, overlap + / − : 1 / 3, and
+T5 + / − : s = 0 / 2 on the cyclic pair (2, 3).
+
+**Where the two proofs differ.**
+
+| point | L27 (10.16) | L32 (this file) |
+|---|---|---|
+| what is matched | f's SOURCE triple nested one to one in X, Y, Z ("=" or Def. 9.3 piece). This is canonical (R2) directly, and it uses Q's own Q/S pieces via Q1's inverse-step u-forms | f's CELLS, one in each member, as in Proposition A's conclusion. It uses no Q/S pieces |
+| why the match is the successor | a symbolic match makes ρ(f) + λ a common vertex of X, Y, Z; the touching triple has a unique common vertex, and Proposition A + P4 give a unique face | Proposition A puts x's three cells one per member; the cell lists per member are complete (6.1-EDGE tiling, Def. 7.1 decomposition, input (a), Lemma B), so the enumeration contains the successor, and it finds exactly one face |
+| input (a), Lemma B | not used explicitly (Z is matched as "=" to a source member) | used. input (a) is re-derived; Lemma B handles the T1+ tilde cell |
+| mirror-order Q | cited: L23's κ transfer (11.11, referee_17 sec. 2), "preserves the parity of s" | derived: the same stored-label linear forms (11.11(a)), and G_m = φ(G) with φ on L-coordinates (a, b) -> (b − a, b), checked against `mren`. The exact s (not only its parity) is the same, and VAL'd per row |
+| unit-parent Q | cited (11.11(b)) | the identities do not involve curvatures; cited on the same footing; VAL'd |
+| (L) source instances | cites P1/P2's s values, Annals q | re-derives every reading, with uniqueness, for Annals q AND mirror q (P1m/P2m genealogy) |
+| exclusion of reversed T5 pairs | dt1_z3 (Z1): they are not touching triples | Lemma 7.3 T5 is stated only for rotation pairs (referee_17 sec. 7.2), and the T5 face's parents are a clockwise pair of Q1 (11.5 P2 / referee_17 7.2) |
+| VAL on real tiles | the 600 counts | 600 log, a full recompute at 600 with the actual slot i, and the 12,304 L27 chains to 1500 |
+| mutation test | none reported | 8 / 8 |
+
+The two proofs share P1/P2, P3/P4 (the face list), Proposition A's uniqueness, and Lemma 5.1. A false step in any of
+these would hit both. Everything else is independent:
+- the matching criterion;
+- the mirror route;
+- the use of input (a) and Lemma B versus Q/S pieces;
+- the exclusion argument for reversed pairs.
+
+## 7. Files
 
 - `dt2b_sym.py`, `dt2b_sym.log`: the identity tables (S), (L), (C). `# RESULT PASS`, 73 checks. It runs in about 1.5 s
   and needs sympy.
 - `dt2b_mut.py`, `dt2b_mut.log`: the mutation test, 8/8.
+- `dt2b_cmp.py`, `dt2b_cmp.log`: the comparison with `lines/L27/dt2b_sym.py`. It takes the file's path as an argument and defaults to `../L27/dt2b_sym.py`.
 - `dt2b_val.py`: the VAL, modes `log`, `rows K`, `chains K`. Logs `dt2b_val_log600.log`, `dt2b_val_rows600.log`,
   `dt2b_val_chains1500.log`. It reads L23 `annals_succ` / `annals_odo` read-only, and its matcher is copied from L27
   `ydeep.py`.
