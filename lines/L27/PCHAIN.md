@@ -307,17 +307,16 @@ read it correctly.
 | **Ford, c > 4** (8,352 at 1500) | [proved] 11.21 (a) (`annals_ef4_sym`); R21 PASS WITH FIX (referee_22 sec. 2) | [proved] 11.24 (EDIR + LINE + PAIR; INDEP with the cell step); R20 PASS (referee_21 sec. 15) | [proved given (S-inst)] 11.24 (TWIN = SINST's τ + Lemma 5.2 [cited], [cert] L101); (S-inst): SINST [proved], R22 PASS WITH FIX (fixes applied) |
 | **ROOT4, Ford c = 4** (480) | [proved, finite] 11.21 (d) (`annals_ef4_root4`, R21's `r22_ef4_c4ford.py`); R20 / R21 fix items | [proved, finite; unit C, Λ = Z²] 11.24 | [proved given (S-inst)] 11.24: finite exact check 24/24 + J-invariance (10.15(1)); (S-inst) as above |
 | **Diamond-centred, A_n = the c = 4 Ford parent** (1,712; 11.21 (b) "Diamond Q") | [proved, finite] 11.21 (b) (`annals_ef4_diam`); R21 PASS WITH FIX (referee_22 sec. 2.6) | [proved, finite; unit C] 11.24 | [proved given (S-inst)] 11.24: finite exact check in Q's a-vectors 24/24 + J-invariance; (S-inst) as above |
-| **post-Diamond c = 4 split** (Diamond-centred with A_n a Diamond, descended by L24 10.4; 1,760) | [proved for 2 <= k <= 26, cert for k > 26] L24 LAP 14.9 (relabelled at 1b0eedf; `ef4diam`, `ef4chain`; gated, mutant FAIL); referee R25 pending. It rests on L24 Lemma 10.4 (also R25 pending) | [proved: unit C, Λ = Z²] (LAP 14.9 sec. 1: trivial for units) | **[proved for 2 <= k <= 26; k > 26 given L24's case constancy]**, sec. 9 (added later; the text that follows in this cell is the earlier status). Earlier: OPEN (LAP 14.9: "not claimed", as in 11.22). Not covered by 11.24, whose tables are at chain terminals, nor by SINST, which stops at the chain terminal; the partner pairs here come from 10.4's descent below the terminal. Possible route: the partners are depth ≤ 1 units of the terminal members (actual pieces, SINST H_n) and S_i is reached by 10.4's affine-in-k descent, so a τ argument along that descent with AFF may work. Not attempted. |
+| **post-Diamond c = 4 split** (Diamond-centred with A_n a Diamond, descended by L24 10.4; 1,760) | [proved for 2 <= k <= 26]: L24 LAP 14.9 for the Q-copy role and sec. 9 part A for both roles (partner found, unique, at t(S_i) + e_i). For k > 26: [proved given LAP 14.10 (C1)-(C3), both roles (L24 5f646bf + 9f4d1da; R25 PASS, referee_26 sec. 10), and Lemma 10.4 (R25 PASS), on FD-ID (R27)] | [proved: unit C, Λ = Z²] (LAP 14.9 sec. 1: trivial for units) | **[proved for 2 <= k <= 26; for k > 26 proved given LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS), on FD-ID (R27)]**, sec. 9. R28 (referee_29): part A PASS, fixes applied. Not covered by 11.24 or by SINST alone, which stop at the chain terminal; sec. 9 continues along 10.4's descent with τ. |
 | **c4 = 0 centre** (216 at 600) | [proved] 11.21 (c) (`annals_ef4_c4z`, 12 sympy cases + 21 cells); R21 PASS WITH FIX | [proved] 11.24 | [proved] 11.24: all pieces are T0's own Def. 9.3 pieces, twin by construction, no (S-inst) needed. VAL 216/216 with hierarchy slopes |
 
 **Summary for JC's (EF-4).**
-- Tile and lattice parts: proved at every terminal kind, except that the post-Diamond tile part is [proved 2 <= k <= 26,
-  cert k > 26] (LAP 14.9) and awaits R25 (14.9 and 10.4).
-- Slope part: proved at the chain terminals and the c4 = 0 centre, given (S-inst) (SINST, refereed). Open at
-  post-Diamond c = 4 splits.
+- Tile and lattice parts: proved at every terminal kind. The post-Diamond tile part is [proved for 2 <= k <= 26; for k > 26 proved given LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS), on FD-ID (R27)].
+- Slope part: proved at the chain terminals and the c4 = 0 centre, given (S-inst) (SINST, refereed). At post-Diamond
+  c = 4 splits it is [proved for 2 <= k <= 26; for k > 26 proved given LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS), on FD-ID (R27)] (sec. 9; R28 part A PASS).
 - Lemma 5.2 (a_i0 = A_C v_i0) is [cited] from Annals with [cert] L101 to 1500; it is used for non-unit C.
 
-## 9. (EF-4) SLOPE at post-Diamond c = 4 splits [proved for 2 <= k <= 26; all k given L24's case constancy]
+## 9. (EF-4) SLOPE at post-Diamond c = 4 splits [proved for 2 <= k <= 26; for k > 26 proved given LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS), on FD-ID (R27)]
 
 Scripts: `postdiam_slope.py K` (part A, the proof check; logs `postdiam_slope_1500.log`, mutants
 `postdiam_slope_mutnoconj_1500.log`, `postdiam_slope_mutsign_1500.log`) and `postdiam_chain.py K` (part B, a
@@ -339,9 +338,10 @@ DT2), with a two-square Diamond member U.
   cover it: the induction runs to the terminal instance, Diamond-centred included, and `sinst_check` verifies SI at
   every terminal row.
 - Lemma T (SINST sec. 1): every Def. 9.3 slope offset is τ of its position offset.
-- The identity of P_i and of the tower below U: taken here from the real tiles for each k (part A recomputes them). For
-  all k, from L24's tile part (LAP 14.9) and the pole-to-pole descent (Lemma 10.4). That part inherits LAP 14.9's
-  label.
+- The identity of P_i and of the tower below U: taken from the real tiles for each k <= 26 (part A recomputes them, both
+  roles). For k > 26: LAP 14.10 (C1), (C2), (C3), both roles (L24 5f646bf + 9f4d1da; R25 PASS, referee_26 sec. 10), and
+  Lemma 10.4 (R25 PASS) on its footing: the Diamond piece model and LAP 8.5 FD-ID (R27). LAP 14.9 is not cited for
+  k > 26 (R28 F2).
 - Nothing else. Lemma 5.2 and 10.15(1) are not used: the identity is checked exactly, not reduced to a pair-vector
   law.
 
@@ -363,20 +363,29 @@ DT2), with a two-square Diamond member U.
    For each such k this is a proof of the SLOPE clause, given the inputs above.
 
 **All k (structural, given L24's case constancy).**
-- The chain step D_k -> D_{k+1} is annals_odo's successor rule after rotation 0, at every step (gate). So the formal
-  triples satisfy D_{k+1} - 2 D_k + D_{k-1} = 0 (gate; N = M - I with N^2 = 0). Hence D_k = D_2 + (k - 2)(D_3 - D_2) is
-  affine in k.
+- **The chain step is rotation 0, by induction (R28 F3).** In annals_odo the child of D_m's quadruple that reflects
+  P[0](D_m) is produced by rotation 0. P[0](D_m) = D_{m-1} is the generator, and D_{m+1} reflects it, so
+  P[0](D_{m+1}) = D_m and the induction continues. So D_{m+1} = M D_m with M = I + N and N v = (-i v32, 0, i v32).
+  Then N^2 = 0 algebraically, because the middle entry of N v is 0. Hence D_k = D_2 + (k - 2) N D_2 is affine in k. The
+  gates ("rotation 0 everywhere", "D_{k+1} - 2 D_k + D_{k-1} = 0", 46 chain triples) stay as checks.
+- **v32 is constant along the chain** (M leaves v32 unchanged). So DC2's D_lo / D_hi, which sit at ∓(v32 - i v32)/2 from
+  the parent's centroid, has a fixed Def. 9.3 label at every level (R28 F2).
 - Per pattern key (chain, kind, s, role of U, label of S_i), for k = 2..26 (gates):
   - the Def. 9.3 label taken at every Diamond level of the descent is the same;
   - C(S_i) and e_i are the same;
   - F's formal coefficients are an exact quadratic in k (Lagrange through 3 values, checked at all values).
-- If for all k the descent label is constant (Lemma 10.4's pole-to-pole descent) and the partner's member and label
-  are constant (LAP 14.9's case constancy), then F is a sum of affine-in-m Def. 9.3 offsets over the k - 2 Diamond
-  levels plus affine terms. So F is quadratic in k, and τ(F) evaluated at the root a-vectors is a quadratic polynomial
-  in k.
+- What the all-k step needs, per pattern (R28 sec. 3.3):
+  - (a) the instance has x(k) as its unique common vertex and U owns the same two squares: LAP 14.10 (C1), (C2), z3
+    for all k >= 3, both roles.
+  - (b) the Diamond-level descent label is the same at every level: Lemma 10.4 DC2 plus the v32 sentence above.
+  - (c) the D_2 -> c = 4 label, S_i's label, C(S_i) and e_i: fixed by (a) and (b).
+  - (d) the partner's member and label: follows by affinity. Once (a)-(c) fix the case, "position = t(S_i) + e_i" is
+    an equality of affine functions of k, true at >= 2 values. So 14.10's "partner constant" record is not an input.
+- Given these, F is a sum of affine-in-m Def. 9.3 offsets over the k - 2 Diamond levels plus affine terms. So F is
+  quadratic in k, and τ(F) evaluated at the root a-vectors is a quadratic polynomial in k.
 - It equals the constant A_C(e_i) at 25 (or 24) values of k, so it equals it for all k.
-- **Label: [proved for 2 <= k <= 26]; for k > 26 [proved given L24's case constancy], which LAP 14.9 labels [cert for
-  k > 26] pending L24. No data beyond k = 26 is used here.**
+- **Label: [proved for 2 <= k <= 26; for k > 26 proved given LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS), on FD-ID (R27)].** No data beyond k = 26 is used here. R28's own τ-free check passes to c = 3280 (referee_29),
+  as corroboration.
 
 **Part B, a certificate on actual pieces [cert to 1500].**
 - On the real junction chains, `postdiam_chain.py` tracks the three members as actual pieces (sinst_check's trace)
@@ -385,17 +394,28 @@ DT2), with a two-square Diamond member U.
   satisfy slope(P) - slope(S) = A_C(e) exactly.
 - This check does not use τ, so it is independent of part A's formalism.
 
+**Gates added after R28 (referee_29 sec. 5, N1-N6).**
+- N1: for every Def. 9.3 child, the numeric part of the formal offset equals the actual doubled-centroid offset.
+- N2: no T4 instance is skipped. The 300 skipped good-parity T5 instances (no common vertex at all) are counted.
+- N3: no good-parity descent ends without a two-piece split.
+- N4: witness counts for the N^2 gate (46 chain triples) and for the bottom-split gate (588).
+- N5 (part B): Diamond-centred terminals = 1,760 post-Diamond splits + 1,712 with U the c = 4 Ford parent = 3,472.
+- N6: the docstring now says "either role".
+- 1500: RESULT PASS for both scripts. R28's five mutants (A-dropform, A-otherC, A-halfstep, B-dropchild, B-otherC) are
+  killed (referee_29 sec. 5).
+
 **Mutants (all FAIL, exit 1).**
 - `--mut-noconj`, τ without conjugation: 882 of 1,176 fail.
 - `--mut-sign`, comparing with A_C(-e): 882 fail. The 294 that survive have A_C(e) = 0, a unit circle with e in its
   kernel.
 - `--mut-al` (part B), the descent without the Def. 9.3 slope shift: 3,080 of 3,520 fail.
 
-**A finding for L24 / R25.** LAP 14.9 sec. 2 enumerates instances "whose two-square member is a Q copy". In 816 of the
+**A finding for L24 / R25** (found independently by R25 as E4, docs/referee_26.md sec. 7.4; L24 has since extended LAP
+14.10 to both roles). LAP 14.9 sec. 2 enumerates instances "whose two-square member is a Q copy". In 816 of the
 1,760 post-Diamond splits at 1500, U is instead the parent D_{k-1} placement (L23 11.25: 176 T4 + 640 T5). LAP 14.9's
 chain check (`ef4chain`) covers all 1,760, but its pattern-table proof may not cover the parent role. Part A here
 covers both roles for the tile identity (partner found, unique, at t(S_i) + e_i, at every k = 3..26) as well as for
-SLOPE.
+SLOPE. So for k <= 26 part A supplies the parent-role tile identity.
 
-**Status in sec. 8's table.** The post-Diamond SLOPE cell becomes [proved for 2 <= k <= 26; k > 26 given L24's case
-constancy], with no referee yet.
+**Status in sec. 8's table.** The post-Diamond SLOPE cell is [proved for 2 <= k <= 26; for k > 26 proved given LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS), on FD-ID (R27)]. R28 (referee_29): part A PASS; F1-F5 and N1-N6
+applied; R28 is confirming the k > 26 label in an addendum.
