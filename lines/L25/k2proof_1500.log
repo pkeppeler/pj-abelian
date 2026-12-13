@@ -14,10 +14,17 @@
    DIAG S-step decomposes ford (owns 2, partner 2) 47712
    DIAG S-step decomposes gen (owns 2, partner 1) 2738
    DIAG S-step decomposes gen (owns 2, partner 2) 67904
-K = 1500 time 83.3s
+   DIAG case E1 at diamond 152
+   DIAG case E1 at ford 54952
+   DIAG case E1 at gen 80368
+   DIAG case E2 at ford 5244
+   DIAG case E2 at gen 2738
+   DIAG case SPLIT at diamond 1054
+   DIAG case SPLIT at ford 3176
+K = 1500 time 83.8s
 RESULT PASS
 
-real	1m23.749s
-user	1m22.558s
-sys	0m0.703s
+real	1m24.296s
+user	1m23.295s
+sys	0m0.626s
 exit 0

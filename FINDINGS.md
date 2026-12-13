@@ -4,6 +4,47 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:54Z (P1 4a51fc7, L25 6ecf45f, L26 8112b35, L29 15c6372, L31 152e9c2): paper draft, dependency ledgers, gap webs
+
+- **P1 (b42781e, 93eb1b1, 4a51fc7): full paper draft.** docs/paper/paper.md (about 11.8k words), paper.tex, and
+  paper.pdf (20 pages), built by build.sh. The disclaimer is on page 1. Appendix A gives each Annals item with
+  a minimal counterexample, its confirmation status and its repair status. References are limited to texts the
+  repo read; second-hand attributions are marked. Inline formulas are still ASCII. Nothing has been posted or
+  submitted.
+- **analysis/h_interval.py** (orchestrator, for paper sec. 5.3). Under the band rule h(W+1) + [-0.12, 0.93],
+  the caps 13084 (19200) and 16355 (24000) allow h in [0.681391, 0.681429], width 3.79e-5. The closed form and
+  0.681425 both lie inside. At 28800 they predict 19625 and 19626.
+- **L25 ledger (ef52455, 9cce997, 6ecf45f).**
+  - (M) is [proved mod cited], with no open input.
+  - K2 is [proved mod cited], except for the SPLIT steps at Ford pieces, which are exactly (DF).
+  - (DF) = (DF-a) + (DF-b):
+    - (DF-a): the Ford corner-only patterns DIAG uses satisfy their L/S identity. This is a finite sympy check,
+      **not done yet**. DF-N does not cover it.
+    - (DF-b) = (CC') <=> (N1).
+  - L25 also has a second proof of (U') (Lemma U), using the 9.8 cross-pair body plus 9.7 telescoping, with
+    **no (PA_1)**. It needs 9.8's cross-pair argument to hold at c_i = 1 with the circle-correct diagonal edges.
+    R14 is to check it. If it holds, (PA_1) is not load-bearing.
+  - Clean reruns by L25: mproof 1500 (459,792 web points), u_check 1500, k2proof 1500 (135,032 K2 points).
+- **L26 status block (8112b35).** On the DF-N route the only open input is (N1), [cert c <= 300] (L24 has it
+  to 1500). (CJ) is not load-bearing; it is kept as a fallback, and work on it has stopped.
+- **L29 (8dd64af, 15c6372).**
+  - RERUN.md committed.
+  - Minimality fixes L31's free integer per ladder level [proved, Theorem 3]: c_v = max over the domain of
+    (U* - F_v). So the missing equation is an inequality system, with equality on binding cells.
+  - W = 4800 is **not exact yet**. With one constant per version, 23.8k cells fail. With 16x16 blocks of
+    constants, 683 cells fail.
+  - The slope window K must grow with W (true offsets 1.73 at 600, 2.48 at 4800), so K is not fixed in W on
+    present data.
+- **L31 (648b531, 152e9c2).**
+  - Failure classes, over 1420 widths: (C) 1293; P defect 69; P0 tangent 6; no stored contact 52. A recheck of
+    40 of the 52 with loose cells finds a contact in 40/40, so those are extraction limits.
+  - New [measured]: the gap webs between ladder levels contain LPS pieces with exact Hessians:
+    - P side (-1 + 1/q^2, 1, -p/q);
+    - Y side (-2 + 1/q^2, 2, -p/q);
+    - a covolume-12 family.
+    The ladder pieces are the q = 1 members. So the gaps are Ford/Farey families, the integer form of the L10/L12
+    seam.
+
 ## 2026-12-13 19:51Z (orchestrator): batch merge, README corrections from P1's issues log, librarian links
 
 **Merged** (each scope-checked to its own directory): L27 badb16d + b3b4bc8 + 71946f3 (Fact 1'; (U') given (PA_1)),

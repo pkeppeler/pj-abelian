@@ -23,8 +23,11 @@ INF = np.int64(1) << 60
 class System:
     """Versions are stored in GROUPS sharing one domain: group gi has cells (int32) and a matrix F (nver x ncells,
     int32 or int64). Version ids are global, in order of addition."""
-    def __init__(self, W, H, Hq, Wq):
+    def __init__(self, W, H, Hq, Wq, disk=None):
+        """disk: optional path of a scratch file; version values are then streamed there (int32) and memory-mapped,
+        so only the domains stay in RAM."""
         self.W, self.H, self.Hq, self.Wq = W, H, Hq, Wq
+        self.disk = disk; self._fh = open(disk, "wb") if disk else None; self._off = 0; self._mm = None
         n = Hq * Wq
         idx = np.arange(n).reshape(Hq, Wq)
         # left, up: sink at col/row -1;  right/down: mirror past the quarter, sink past the grid
@@ -47,21 +50,41 @@ class System:
         lo, hi = F.min(), F.max()
         F = F.astype(np.int32 if (lo > -2 ** 31 + 2 ** 26 and hi < 2 ** 31 - 2 ** 26) else np.int64)
         gi = len(self.groups)
-        self.groups.append((cells, F))
+        if self._fh is not None:
+            assert F.dtype == np.int32
+            F.tofile(self._fh)
+            self.groups.append((cells, (self._off, F.shape)))
+            self._off += F.size
+        else:
+            self.groups.append((cells, F))
         tags = tags if tags is not None else [None] * len(F)
         self.ver_tag.extend(tags); self.ver_group.extend([gi] * len(F))
 
     def add_version(self, cells, F, tag=None):
         self.add_group(cells, np.asarray(F)[None], [tag])
 
+    def _F(self, gi):
+        c, F = self.groups[gi]
+        if isinstance(F, tuple):
+            off, shp = F
+            return self._mm[off:off + shp[0] * shp[1]].reshape(shp)
+        return F
+
+    def iter_groups(self):
+        for gi in range(len(self.groups)):
+            yield gi, self.groups[gi][0], self._F(gi)
+
     @property
     def npairs(self):
-        return int(sum(F.size for c, F in self.groups))
+        return int(sum((F[1][0] * F[1][1]) if isinstance(F, tuple) else F.size for c, F in self.groups))
 
     def finalize(self):
+        if self._fh is not None:
+            self._fh.close(); self._fh = None
+            self._mm = np.memmap(self.disk, np.int32, "r") if self._off else np.zeros(0, np.int32)
         self.nv = len(self.ver_tag)
         self.ver_group = np.asarray(self.ver_group, np.int64)
-        self.gfirst = np.r_[0, np.cumsum([len(F) for c, F in self.groups])].astype(np.int64)
+        self.gfirst = np.r_[0, np.cumsum([(F[1][0] if isinstance(F, tuple) else len(F)) for c, F in self.groups])].astype(np.int64)
         covered = np.zeros(self.n, bool)
         for c, F in self.groups: covered[c] = True
         unc = ~covered & ~self.R
@@ -71,7 +94,7 @@ class System:
     def versions_min(self, k):
         """min over versions only (INF where no version)."""
         G = np.full(self.n, INF, np.int64)
-        for gi, (c, F) in enumerate(self.groups):
+        for gi, c, F in self.iter_groups():
             kk = k[self.gfirst[gi]:self.gfirst[gi + 1]]
             m = np.full(len(c), INF, np.int64)
             for j in range(len(F)):
@@ -87,7 +110,7 @@ class System:
     def kmax(self, need):
         """per version: max over its domain of need - F."""
         out = np.empty(self.nv, np.int64)
-        for gi, (c, F) in enumerate(self.groups):
+        for gi, c, F in self.iter_groups():
             nc = need[c]
             for j in range(len(F)):
                 out[self.gfirst[gi] + j] = np.max(nc - F[j])
@@ -103,14 +126,16 @@ class System:
     def lap(self, G):
         return self.nbsum(G) - 4 * G
 
-    def solve_c(self, k, g, maxit=10 ** 7, exe=None):
-        """same iteration in C (lsys.c); exe defaults to $L29_SCRATCH/lsys, built on demand."""
+    def solve_c(self, k, g, maxit=10 ** 7, exe=None, kernel="lsys"):
+        """same iteration in C: kernel "lsys" (Jacobi, as solve) or "lsys2" (worklist schedule, same fixed point).
+        Returns (k, g, iterations); for lsys2 iterations = outer passes."""
         import os, subprocess, tempfile, shutil
         from common29 import SCR
         here = os.path.dirname(os.path.abspath(__file__))
-        exe = exe or os.path.join(SCR, "lsys")
-        if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(os.path.join(here, "lsys.c")):
-            subprocess.run(["gcc", "-O3", "-march=native", "-o", exe, os.path.join(here, "lsys.c")], check=True)
+        exe = exe or os.path.join(SCR, kernel)
+        src = os.path.join(here, kernel + ".c")
+        if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src):
+            subprocess.run(["gcc", "-O3", "-march=native", "-o", exe, src], check=True)
         d = tempfile.mkdtemp(dir=SCR)
         ng = len(self.groups)
         gstart = np.r_[0, np.cumsum([len(c) for c, F in self.groups])].astype(np.int64)
@@ -121,13 +146,16 @@ class System:
         gstart.tofile(os.path.join(d, "gstart.i64")); self.gfirst.tofile(os.path.join(d, "gfirst.i64"))
         with open(os.path.join(d, "gcells.i32"), "wb") as f:
             for c, F in self.groups: c.astype(np.int32).tofile(f)
-        with open(os.path.join(d, "F.i32"), "wb") as f:
-            for c, F in self.groups:
-                assert F.dtype == np.int32, "version values must fit in int32"
-                F.tofile(f)
+        if self.disk:
+            os.symlink(os.path.abspath(self.disk), os.path.join(d, "F.i32"))
+        else:
+            with open(os.path.join(d, "F.i32"), "wb") as f:
+                for c, F in self.groups:
+                    assert F.dtype == np.int32, "version values must fit in int32"
+                    F.tofile(f)
         subprocess.run([exe, d], check=True)
         g2 = np.fromfile(os.path.join(d, "g.out.i64"), np.int64); k2 = np.fromfile(os.path.join(d, "k.out.i64"), np.int64)
-        it = int(open(os.path.join(d, "it.txt")).read())
+        it = int(open(os.path.join(d, "it.txt")).read().split()[0])
         shutil.rmtree(d)
         if it < 0: raise RuntimeError("no convergence")
         return k2, g2, it
