@@ -29,7 +29,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   - Next: certificates to 1500, and a time-boxed finite-type exploration. Is dev a function of a bounded-depth local
     type, do the types stop growing, and does the recursion act on them as a finite automaton? If so, SE would be a
     finite check.
-- **Rerun:** L21 se_check 300 3: running.
+- **Rerun from a clean copy:** L21 se_check 300 3: identical.
 
 ## 2026-12-13 17:34Z (L21 bdbf8af..5773810, L23 1101fa0..05a6de8, CI 61bfd00): (*) proved; descent stalls; existence nearly proved
 
