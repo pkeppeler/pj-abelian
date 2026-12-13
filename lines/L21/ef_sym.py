@@ -8,8 +8,20 @@ _h = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(_h, "..", "L23"))
 import annals_96sym as S
 
+EXPECT = {("R11", "T1-"): "L(P=C3)", ("R20", "T2-"): "L(P=C3)", ("R22", "T2+"): "L(P=C3)", ("R13", "T1+"): "L(P=C3)",   # the (EF) steps
+          ("R10", "T1-"): "L(P=C2)", ("R12", "T1+"): "L(P=C2)"}                                                      # the other LEFT pairs
+ok = True; nL = 0
 for i in (1, 2, 3):
     for t in range(4):
         R = "R%d%d" % (i, t)
         for T in ("T%d+" % i, "T%d-" % i):
-            print(R, T, "->", S.relations(R, T) or "none")
+            rel = S.relations(R, T)
+            print(R, T, "->", rel or "none")
+            exp = EXPECT.get((R, T))
+            got = rel or []
+            if exp is None: ok &= (not got)                 # no relation expected
+            else: ok &= (got == [exp]); nL += 1
+gate = nL == 6
+print("GATE the 6 LEFT pairs checked (incl. the four (EF) steps via C3): %d: %s" % (nL, "PASS" if gate else "FAIL"))
+print("RESULT", "PASS" if ok and gate else "FAIL")
+sys.exit(0 if ok and gate else 1)

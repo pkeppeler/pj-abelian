@@ -22,3 +22,5 @@ R32 T3+ -> none
 R32 T3- -> none
 R33 T3+ -> none
 R33 T3- -> none
+GATE the 6 LEFT pairs checked (incl. the four (EF) steps via C3): 6: PASS
+RESULT PASS
