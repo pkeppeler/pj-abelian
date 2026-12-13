@@ -2270,11 +2270,16 @@ This is the last cited input of T6: Lemma 7.3 T1-T6 at Ford and Diamond quadrupl
 - Solving Lemma 5.1 gives v21 = -i q1 - q2, v32 = q2, v13 = i q1. That PIECES = the Def. 7.1 decomposition is REPORT
   9.6 (E_i = T_i^±, `annals_fordid_sym.py`) together with 11.16 FE for the frame. (M45 correction: an earlier sentence
   claimed "a sympy derivation in the script"; there is none.)
-- This is the ε = -1 class. The other class (ε = +1) is its image under the central symmetry σ: v -> -v and
-  T_i^± -> T_i^∓.
+- This is the frame of a VAL map of sign η = -1. A map of sign η = +1 is its composition with the central symmetry
+  σ: v -> -v and T_i^± -> T_i^∓. (M57, R19 referee_20 sec. 3.6: η is a frame choice, **not a class of circles**:
+  -1 is in D4, so every circle has an η = -1 map. Earlier text called this sign ε and spoke of an "ε = +1 class";
+  η is not referee_17's VEC lineage sign ε of (S2)-(S4).)
 
 **VAL [cert to 1500].** Every real Ford circle with 4 < c <= 1500 maps, by a D4 frame map that also matches the
-lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 matching. That is 896 circles, 0 failures.
+lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 matching. That is 896 circles, 0 failures
+(M57: 448 first matched at η = -1, 448 at η = +1, 0 rejected maps; before M57 a double σ in the η = +1 branch of
+`canpiece` rejected 448 valid η = +1 maps and all 896 ended at η = -1, R19 referee_20 sec. 3.6. Harmless: VAL is an
+existence check and the bug only rejected).
 All 1,648 parent tiles are q_i-squares.
 
 **Frame types (M45, R16 referee_17 sec. 10, FIX 1).**
@@ -2287,7 +2292,7 @@ All 1,648 parent tiles are q_i-squares.
     (2,1,3).
   - **Link to 11.16's four classes.** The two clockwise classes of 11.16 (L = (1,0): g_C = i z; L = (-1,0): g_C = -z)
     are rotations, so they are frame type det +1. The two mirror classes (g_C = -i conj z, conj z) are reflections,
-    so they are frame type det -1. The ε-sign of the VAL map absorbs the remaining rotation by ±1, ±i.
+    so they are frame type det -1. The sign η of the VAL map absorbs the remaining rotation by ±1, ±i.
 - VAL now also checks that the real R tiles and T4/T5 placements, mapped to the canonical frame, equal the
   symbolic ones of their frame type: 448 + 448, 0 failures.
 - In the reversed type, T6 is checked in the φ-transported labels (R index (1,0,3,2); the roles are fixed by
@@ -2302,7 +2307,9 @@ All 1,648 parent tiles are q_i-squares.
     strictly increasing PL map of each axis, so they depend only on the order type of the x-forms and the y-forms.
   - That order type depends only on r = q1/q2.
 - (CELLS) Two forms of the same axis coincide only at finitely many ratios. The script computes them exactly from
-  all pairs (56 x-forms, 12 y-forms): r ∈ {3/2, 2, 3, 4, 5}.
+  all pairs (56 x-forms, 16 y-forms at HEAD; 56 and 14 without the 12 Q/S objects, which add only the y-forms 2q2
+  and q1 - q2 and no x-form; M57, R19 referee_20 sec. 3.4, correcting a stale "12 y-forms"): r ∈ {3/2, 2, 3, 4, 5},
+  with or without Q/S.
   - That gives 11 cells: 5 breakpoints, 5 open intervals, and r > 5. Each is evaluated at one integer point.
   - Ford-unit circles (q2 = 1) are included, since their ratio r = q1 lies in some cell.
 - **Results (M45: both frame types): all 11 cells pass every claimed check, in each frame type:**
@@ -2333,13 +2340,27 @@ All 1,648 parent tiles are q_i-squares.
     - S2+ = [q1-q2,q1) x [q1,q), S2- = [0,q2) x [q2,2q2);
     - S4- = [0,q1-q2) x [2q2,q);
     - line points Q3+ = (q2,q2), Q3- = (q,q1-q2), S3+ = (0,2q2), S3- = (q1,q1).
-  - Q4± overlap exactly when q1 > 2q2 (C4 youngest), as in 5.2. VAL [cert to 1500]: 9,024/9,024 double-decomposition
-    pieces match the real tiles, and the forms stay homogeneous.
-  - Checked in every cell, in canonical labels AND σ-labels (the ε = +1 class):
+  - Q4± overlap exactly when q1 > 2q2 (C4 youngest), as in 5.2 (hand proof: Q4+ ∩ Q4- = [2q2,q1) x [q2,q1-q2),
+    R19 referee_20 sec. 3.3).
+  - **The formula, with labels, is [proved] for all q and all four classes**: R19's DD (referee_20 sec. 3.2,
+    `r20_fe_signed.py`), symbolically from Def. 7.1 at C1 plus FE, 24 cases, both q1 > 2q2 and q1 < 2q2 (M57).
+    VAL [cert to 1500] corroborates: 9,024/9,024 = 12 x 752 pieces match the real tiles under the accepted maps (the
+    log counter counts only those since M57; it read 13,536 before, including maps later rejected).
+  - Checked in every cell, in canonical labels AND σ-labels (an extra reading; σ is a symmetry of the model):
     - first clause in the EDGE/square sense (a piece T_i^± shares an edge or a square only with figure-adjacent tiles):
       PASS;
     - (b) foot(T1+) ∩ foot(T2+) ⊆ foot(Q2+) ∩ foot(T2+): PASS;
     - (c) foot(T1+) ∩ foot(T1-) ⊆ (Q2+ ∩ S3-) ∪ Q4- ∪ (Q3+ ∩ S2-): PASS.
+  - **(b), (c) are proved by hand, not by the cells (M57, R19 referee_20 sec. 3.5, FIX 5).** They are inclusions of
+    lattice-vertex sets, and lattice-point inclusion is not in general order-type invariant ([0,2] x {0} contains the
+    lattice point (1,0); its order-equivalent [0,1] x {0} has none). So INV does not cover them, and the cell table
+    is corroboration only. For all q:
+    - (b) [proved]: closed T1+ = [q2,q] x [0,q1] and closed T2+ = [q1,q]² meet in the segment [q1,q] x {q1}, which is
+      the top edge of closed Q2+ = [q1,q] x [q1-q2,q1] and lies in T2+. So foot(T1+) ∩ foot(T2+) ⊆ foot(Q2+) ∩ foot(T2+).
+    - (c) [proved]: T1+ ∩ T1- = ([q2,q] ∩ [0,q1]) x ([0,q1] ∩ [q2,q]) = [q2,q1]², the closed Q4-. So
+      foot(T1+) ∩ foot(T1-) = foot(Q4-), and the other two terms of (c) are not needed at Ford.
+    - In σ-labels both are the σ-images. In the mirror frame type the T, Q, S objects are the same canonical sets (φ
+      moves only R indices), so the same proof applies.
   - **ERRATUM to Annals Lemma 7.3 (T6, l.1478), M47, confirmed by R16 on real data (referee_17 sec. 11.3).** T6 as
     printed uses "intersects" in the footprint (vertex) sense (l.1083). Its hypothesis c1 >= c2 > 1 covers the Ford
     circles with q2 >= 2 in normalised labels, and there T6's first clause is **false**. It fails at exactly four
@@ -2357,10 +2378,17 @@ All 1,648 parent tiles are q_i-squares.
       affected: it applies 6.1 only at generic C0. At Ford Q1/Q2 the induction hypothesis uses T1-T5 (P1/P2, 11.12),
       not T6's vertex clause.
 - **Status after M41.** At Ford quadruples, T1-T5, Thm 7.4 and T6 (EDGE sense; (b), (c)) are [proved] given LAYOUT +
-  LATTICE + the v_i0 and double-decomposition identifications. All of those are [cited] and [cert to 1500] by VAL.
-- **Not yet done:**
-  - the Diamond base (AFF harness);
-  - LAYOUT itself (and the double-decomposition identification, which is LAYOUT one level down).
+  LATTICE + the v_i0 and double-decomposition identifications.
+- **Status (M57, after R19 referee_20).** LAYOUT, LATTICE, the v_i0 identification, the signed piece labels, the
+  R/T4/T5 placements in both frame types, and the double decomposition are all **[proved] for all q**: 11.16 CL (with
+  R19's proof of its premise) for LATTICE/v_i0; R19's SEQ (signed pieces, 12 cases, all four classes) and RT (R tiles
+  and T4/T5 placements equal `objects()` of the frame type, 12 cases) for LAYOUT and the placements; R19's DD (24
+  cases) for the double decomposition. These rest on Def. 7.1 / Lemma 5.1 [cited], the successor rule of
+  `annals_odo.enumerate_quads` [cited, Annals sec. 5.3], and the exact base (the four q = 3 circles). So T1-T5,
+  Thm 7.4 and T6 (EDGE sense; (b), (c) by hand) at Ford are [proved]. VAL to 1500 is corroboration.
+  Refereed: R16 (referee_17, PASS WITH FIX, T6 erratum) and R19 (referee_20, PASS WITH FIX, fixes applied M57).
+- **Not yet done (as of M41; both later done):** the Diamond base (done, 11.15); LAYOUT and the double-decomposition
+  identification (done: 11.16 and R19's SEQ/RT/DD, M57).
 
 ### 11.15 M43: Diamond base of Lemma 7.3 (T1-T5, Thm 7.4) for all k, via a stretching lemma (`annals_diamondbase.py 1500`, log `annals_diamondbase_1500.log`)
 **Scope.** Diamond circles D_k: c = 2k(k+1), k >= 2, in two chains. Their parents are D_{k-1} and the two unit circles.
@@ -2475,7 +2503,7 @@ M47.
 With 11.14 (Ford), the Ford/Diamond base of T6 is complete except for the frame-equivariance item of 11.13 (LAYOUT
 (i)). The c0 = 4 roots are finite and already [cert].
 
-### 11.16 M44: LAYOUT (i), frame equivariance of the Ford base [proved; VAL cert to 1500] (`annals_fordframe.py 1500`, log `annals_fordframe_1500.log`)
+### 11.16 M44: LAYOUT (i), frame equivariance of the Ford base [proved; refereed R19 PASS WITH FIX, fixes applied M57; VAL cert to 1500] (`annals_fordframe.py 1500`, log `annals_fordframe_1500.log`)
 **Statement (FE).** Let C be a Ford circle with 4 < c = q², line parent L and Ford parents of sizes q1 > q2 >= 1.
 Use Annals' labels: 1 = the q1-circle, 2 = the q2-circle, 3 = the line. Let p54 = (q + q1 i, -q + q2 i, -q i) be
 Prop. 5.4's vectors, i.e. REPORT 9.6's frame. Then C lies in exactly one of four classes, fixed by L and by whether
@@ -2491,7 +2519,22 @@ the Annals labels are in C's stored clockwise order. Its vectors, in Annals labe
 **Proof.**
 - **CL [proved, sympy in (q1, q2)]: the class law is inherited.**
   - Every Ford circle with q >= 4 is a child of the quadruple of its larger Ford parent C1, replacing a Ford parent
-    and keeping L. The successor rule (enumerate_quads) is applied to all 6 placements of the roles in the stored
+    and keeping L.
+  - **Proof of this premise [proved; R19, referee_20 sec. 2.2; added M57].**
+    - In `enumerate_quads`, a generated circle N gets stored parents (C0, A[1], A[2]), where (C0; A[0], A[1], A[2])
+      is the quadruple being expanded. So C0 is a parent of N, and N's other two parents are parents of C0.
+    - C0 is never a line: the circles ever expanded are the root unit circle and generated circles (curvature > 1).
+    - C's parents are C1 (size q1), C2 (size q2) and L, with q = q1 + q2, q1 > q2 >= 1.
+    - If C0 = C2, then C1 is a parent of C2. But a Ford circle's Ford parents are strictly smaller than it (their sizes
+      add to its size), and a unit circle's parents are the other unit circle and the lines. So no parent of C2 has
+      size q1 > q2. Contradiction. Hence C0 = C1, which sits in C's stored slot 1.
+    - q1 > q/2, so for q >= 4, q1 >= 3 and c(C1) > 4: C1 is in FE's scope. C2 and L are parents of C1, so C
+      replaced C1's third parent, a Ford or unit circle of size q1 - q2. These are exactly CL's two "child replacing a
+      Ford parent" cases.
+    - q = 3: the same argument gives C0 = C1 = the c = 4 circle (not the root unit circle, whose parents are a unit
+      circle and the two lines). So the premise holds at q = 3 as well; FE's law at q = 3 is the finite base.
+      q <= 2 is outside FE (c > 4).
+    - Before M57 the premise was only asserted here (and [cert] 896/896 by VAL); L21 JC.md 2.42 cites it. The successor rule (enumerate_quads) is applied to all 6 placements of the roles in the stored
     slots and to both Ford children.
   - In each case, the child's vectors, read in the child's Annals labels, satisfy the law of the child's class with
     (q1', q2') = (q, q_kept). That is 24 cases, all PASS.
@@ -2499,7 +2542,12 @@ the Annals labels are in C's stored clockwise order. Its vectors, in Annals labe
     reproduced.
   - Base [cert]: the four q = 3 circles (c = 9), one per class, satisfy the law. Ford circles with q1 = 2 have
     q = 3.
-- **EQ [proved, sympy]: the decomposition follows the class map.** In each class and role placement (12 cases), the
+- **EQ [proved, sympy]: the decomposition follows the class map.** (M57, R19 referee_20 sec. 2.3, FIX 2: EQ as
+  scripted compares *unsigned* multisets of piece centres, so it cannot see T^+ vs T^-: a mutant swapping every T^+
+  with T^- passes it. **The statement used downstream is R19's signed SEQ** [proved for all q, 12 cases, all four
+  classes, reflection classes included, `r20_fe_signed.py`], together with R19's RT: the R tiles and the T4/T5
+  placements equal `annals_fordbase.objects()` of the frame type, 12 cases. 11.14 needs the labels, for R tiles,
+  T6 (b)/(c) and Q/S. EQ below is kept as what the script checks.) In each class and role placement (12 cases), the
   Def. 7.1 centroid offsets ±(v_kj - i v_kj)/2 of the q1- and q2-pieces, computed in C's STORED clockwise labels,
   equal g_C applied to 9.6's E-block centres (relative to the centre of [0,q]²). This holds as multisets with sizes.
   - The parent tiles are q_i-squares, which every isometry g_C preserves. So T_C is g_C of 9.6's decomposition piece
@@ -2511,7 +2559,8 @@ the Annals labels are in C's stored clockwise order. Its vectors, in Annals labe
 - LATTICE (Λ = span v_i0) and the v_i0 identification used in 11.14 are now [proved] from CL. They no longer rest on
   L27's Fact 2 or Prop. 5.4 as citations: p54 enters only as a formula, checked against the base.
 - The double decomposition of 11.14 (M41) is 9.6 applied to C1 (q1 >= 3) together with FE for C1. For q1 = 2, Q1
-  has a unit parent and the pieces are unit squares.
+  has a unit parent and the pieces are unit squares. **[proved] for all q, with labels, in all four classes, by R19's
+  DD** (referee_20 sec. 3.2, 24 cases, both q1 > 2q2 and q1 < 2q2) (M57).
 
 ### 11.17 M44: inputs of the Ford/Diamond base tables and their referee status
 This list decides what still needs a referee before "proved" can go in the README.
@@ -2522,17 +2571,17 @@ This list decides what still needs a referee before "proved" can go in the READM
 | REPORT 9.7 (Diamond sec. 4 = Def. 9.3, symbolic in k) | 11.15 SHAPE | [proved] (`annals_diamondid_sym.py`) | **Refereed: R18 PASS WITH FIX** (referee_19 sec. 3); fixes applied M50. |
 | REPORT 10.12 AFF (D_k vectors affine in k, forest-step invariant) | 11.15 MODEL for all k | [proved] | **Refereed: R14 PASS** (referee_14 sec. 10). |
 | REPORT 10.12 SHAPE (pieces are odd L1-balls / unit squares) | 11.15 MODEL | [proved], given 9.7 | **R14 PASS with NIT** (referee_14 sec. 10). It rests on 9.7, which is not refereed. |
-| LATTICE + v_i0 identification (Ford) | 11.14 | [proved] by 11.16 CL (M44); previously cited (L27 CH.md sec. 7 Fact 2 / Prop. 5.4) | **Not refereed** (11.16 is new). |
-| Frame equivariance FE (11.16) | 11.14 in all four classes | [proved] + VAL | **Not refereed; routed to R19** (R18 declined to extend its brief). |
-| Double decomposition (11.14, M41) | Ford T6 | 9.6 at C1 + FE; VAL 9,024/9,024 | **Not refereed.** It inherits 9.6's status. |
-| Ford table 11.14 (ratio cells; T1-T6) | Ford base | [proved] given the above | **R16 refereeing** (queued after 11.15). |
-| Diamond table 11.15 (Lemma S, K0, table) | Diamond base | [proved] given the above | **R16 refereeing.** |
+| LATTICE + v_i0 identification (Ford) | 11.14 | [proved] by 11.16 CL (M44), premise proved (R19 sec. 2.2, M57) | **Refereed: R19 PASS WITH FIX** (referee_20 sec. 2); fixes applied M57. |
+| Frame equivariance FE (11.16), signed: SEQ + RT | 11.14 in all four classes (labels, R tiles, T4/T5) | [proved] for all q (CL; R19's SEQ, RT) + VAL | **Refereed: R19 PASS WITH FIX** (referee_20 sec. 2); fixes applied M57. |
+| Double decomposition (11.14, M41) | Ford T6 | [proved] for all q, with labels (R19's DD, 24 cases); VAL 9,024/9,024 | **Refereed: R19 PASS WITH FIX** (referee_20 sec. 3); fixes applied M57. |
+| Ford table 11.14 (ratio cells; T1-T6) | Ford base | [proved] given the above; T6 (b), (c) by hand (M57) | **Refereed: R16 PASS WITH FIX** (referee_17) and R19 (referee_20 sec. 3). |
+| Diamond table 11.15 (Lemma S, K0, table) | Diamond base | [proved] given 9.7 | **Refereed: R16 PASS WITH FIX** (referee_17); fixes applied M47. |
 | Claim 7.9 / (R) chain (11.12) | T6 at generic C0 | [proved] | **Refereed: R16 PASS** (referee_17 secs. 3, 7, 8), FIXes applied in M42. |
 | Mirror relabelling / conjugation (11.11) | both orientations | [proved] (P1m/P2m) + R16's κ proof | **Refereed: R16** (referee_17 sec. 2). |
 
-**Still needing a referee before README "proved" (updated M50):** 11.16 (FE, CL) and the double-decomposition step
-(with R19), and 11.14/11.15 (R16: PASS WITH FIX, FIXes applied, confirmation pending). 9.6 and 9.7 are refereed by
-R18 (PASS WITH FIX, applied M50).
+**Still needing a referee before README "proved" (updated M57):** none of the rows above. 11.16 and the double
+decomposition are refereed by R19 (PASS WITH FIX, applied M57); 11.14/11.15 by R16 (PASS WITH FIX, applied); 9.6 and
+9.7 by R18 (PASS WITH FIX, applied M50). 11.20 (P1-P4 at mirror/one-unit Q) is with R20.
 
 ### 11.18 M46: (R2), successor existence. Structure, a partial proof, and the open family (`annals_r2.py 600`, log `annals_r2_600.log`)
 **(R2), as L21 JC.md 2.33 reads it with L23's canonical successor.**
@@ -2564,11 +2613,11 @@ x = ρ(f) + λ for exactly one face f, and its three cells lie one each in X, Y,
 
 *Proof.*
 - By 6.1-EDGE at level Q (induction hypothesis) the complex is a tiling dual to G(Q). No lattice vertex lies in 4
-  cells, in the sense that no vertex lies in the EDGE footprints I(A) ∩ I(C) of two non-adjacent cells; this is not
-  the IND footprint sense, because of IND's phantom vertices. (F2) uses 6.1-EDGE step (2) (E-pair intersections are
+  cells: (F2) no lattice vertex lies in the EDGE footprints of 4 distinct cells (EDGE footprints, not the IND
+  footprint sense, because of IND's phantom vertices). (M57, R15 referee_15 sec. 13 nit: the earlier sentence here,
+  "no vertex lies in I(A) ∩ I(C) of two non-adjacent cells", is step (4), an input of (F2), not (F2) itself.) (F2) uses 6.1-EDGE step (2) (E-pair intersections are
   paths) and step (4): proved in docs/referee_17.md sec. 1.1 (first version, commit 7084017; also cited in REPORT 5.3, M38).
-  **Status of (F2): [proved by referee R16, not independently checked].** R16 both proved it and refereed its use, so
-  this is not an independent check until another session reads it.
+  **Status of (F2): [proved by referee R16; independently checked by R15, PASS]** (docs/referee_15.md sec. 10; M57).
 - X, Y, Z have disjoint interiors and each owns a square at x. So x meets at least 3 cells, one inside each of X, Y
   and Z; by (F2) it meets exactly 3. Three cells at a vertex form a face of the dual triangulation.
 - Uniqueness: x determines the face, since the ρ's are distinct (P4). ∎
@@ -2627,7 +2676,8 @@ piece T_i^σ translated by an L_Q vector.
 - P1/P2 (11.5): R14 PASS (referee_16).
 - P3/P4 (11.7): R14 PASS with FIX (referee_16), FIX applied in M35.
 - 6.1-EDGE (11.8-11.9): R14 PASS / R16 FIX applied.
-- (F2) "no vertex in 4 tiles": [proved by referee R16, not independently checked] (referee_17 sec. 1.1, 7084017).
+- (F2) "no vertex in 4 tiles": [proved by referee R16 (referee_17 sec. 1.1, 7084017); independently checked by R15,
+  PASS (referee_15 sec. 10)].
 - The matcher (11.7 M29-M32): [cert], not refereed as such.
 - σ / mirror (11.11): R16.
 
@@ -2842,7 +2892,7 @@ This is stronger than (EF-4), which needs it only at terminal states of (P) trac
 | `annals_r2.py K`, `annals_r2_600.log` | M46: (R2) source-triple structure in Q's L-cell complex: families, parent tile = L-cell, even-s T4 nesting patterns | 600: 10 min |
 | `annals_fordframe.py K`, `annals_fordframe_1500.log` | M44: Ford frame equivariance (FE): class law CL by successor rule (24 cases, sympy), EQ (12 cases), VAL 896 circles in 4 classes | 1500: 1 min |
 | `annals_diamondbase.py K`, `annals_diamondbase_1500.log` | M43: Diamond base T1-T5, Thm 7.4 for all k (discrete rectangles in rotated coords, affine bounds, K0 = 7, stretching-lemma check 0 diffs) + VAL both chains | 1500: 3 min |
-| `annals_fordbase.py K`, `annals_fordbase_1500.log` | M40-M41: Ford base T1-T6, Thm 7.4 by ratio cells (11 cells, exact breakpoints) + VAL vs real Ford tiles (pieces, v, double decomposition); T6 vertex sense fails by 4 corners (recorded) | 1500: 5 min |
+| `annals_fordbase.py K`, `annals_fordbase_1500.log` | M40-M41, M45, M57: Ford base T1-T6, Thm 7.4 by ratio cells (11 cells, exact breakpoints) + VAL vs real Ford tiles (pieces, v, double decomposition, R/T4/T5 by frame type); T6 vertex sense fails by 4 corners (recorded); M57: eta = +1 double flip fixed (448/448), DD counter 9,024 under accepted maps | 1500: 5 min |
 | `annals_79.py K`, `annals_79_600.log` | M35-M37: Claim 7.9 repair: SYM (both triples exact T5 in all six tangency orders), touching + (R) cert | 600: 1 min |
 | `annals_succ.py K [--unit]`, `annals_succ_600.log`, `annals_succ_unit_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |

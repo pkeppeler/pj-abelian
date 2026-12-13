@@ -1,5 +1,6 @@
-# VAL VAL Ford circle matched, eps = -1 896
-# VAL VAL double decomposition piece matched 13536
+# VAL VAL Ford circle matched, eta = -1 (sign of the VAL map, not referee_17's VEC sign) 448
+# VAL VAL Ford circle matched, eta = 1 (sign of the VAL map, not referee_17's VEC sign) 448
+# VAL VAL double decomposition piece matched (accepted map only) 9024
 # VAL VAL parent tile is a square 1648
 # VAL VAL parent tiles checked 1648
 # VAL VAL v_0i-derived objects (R tiles, T4/T5 placements), frame type (det +1, cw) 448
