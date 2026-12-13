@@ -1737,33 +1737,36 @@ states (base, lvl 0, and intermediate):
 - 2,080 states have at least one distance-1 joint (1,368 have one, 712 have two). 208 have none (d1 >= 2). In total
   that is 2,792 joints.
 
-**Result [cert to 600; same at 300 on 528 states].**
-- **In all 2,792 cases, A owns exactly one of the four squares at j.** So the adjacent joint is always a convex
-  corner of T_A, and x is the straight boundary point of T_A one unit before that corner. The unit offset is
-  x = j − d, where d is the unit vector along the A|N edge, from x toward the corner.
-- There are only two types, depending on the X-level picture at j:
+**Result [cert to 600; at 300 on 528 states].**
+- *Correction to eeb18e6.* The first version classified each square at j by a single owner, and filed a square
+  claimed by two level-1 subtiles under a separate owner "overlap". That misfiled 336 twin-overlap joints as END
+  and produced the false claim "A always owns exactly 1 of the 4 squares at j". The classifier now works on
+  footprints, keeping overlaps (r1probe.py STEP 2 block, "fixed after eeb18e6"). The counts below are the corrected
+  ones.
+- Every distance-1 joint is one of three types:
 
-| type | at j | 300 | 600 |
-|---|---|---|---|
-| (E) END of the A|N contact | triple point: A (1 square), N, a third tile | 456 | 1,504 |
-| (K) corner of the A|N contact | N wraps A's corner (owners A, N, N, N) | 296 | 1,288 |
+| type | at j (X level) | T_A at j | 300 | 600 |
+|---|---|---|---|---|
+| (E) END of the A|N contact | ≥ 3 tiles meet: A, N and a third | convex corner (1 square) | 328 | 1,168 |
+| (K) corner of the A|N contact | only A and N; N wraps A's corner (A, N, N, N) | convex corner | 296 | 1,288 |
+| (O) twin overlap | only A and N = 1±, 1∓; they overlap on 2 of the 4 squares | reflex corner (3 squares) | 128 | 336 |
 
-- No other configuration occurs: no straight point, no reflex corner of A, no pinch, no "outside", no overlap.
-- So the orchestrator's "other" bucket (not an A|B end or an A|C end) is exactly type (K). Every (K) instance is
-  listed as a NONEND line in the logs: 1,288 at 600 and 296 at 300.
-- Per label triple (A, N), at 600, totalled over the third label at x (counts are E / K):
+- No other configuration occurs: no straight point of T_A, no pinch, no "outside" square, and no overlap except the
+  1+/1− twin overlap of (O).
+- In (E) and (K), x = j − d is the straight boundary point of T_A one unit before the convex corner j. Here d is the
+  unit vector along the A|N edge, pointing from x to j. In (O), x is straight and j is a reflex corner of T_A.
+- **Why (K) and (O) must be treated apart from (E).** An argument per label triple (A, B, C) that places "the end of
+  the A|B or A|C contact" via the Def. 7.1 placement of the third tile covers only (E).
+  - In (K), no third tile is at j. The vertex is a corner of A's own outline that N wraps around, so its position is
+    fixed by T_A's shape, not by any placement in X.
+  - In (O), no third tile is at j either, and j is a vertex of the A∩N overlap region: a seam end of A's own level-1
+    tiling (14.2).
+  - (K) is the type my first "other" bucket missed. (O) was hidden inside (E) by the classifier bug.
+- Per label pair (A, N) at 600, for (E) and (K): as in the first version of this table, except that (O) is now split
+  out of the (1±, 1∓) END counts. The full keyed counts are in the log (STEP2 TRIPLE lines). Every non-END instance
+  is listed as a NONEND line.
 
-| A \ N | 1∓ (opposite sign) | 2± | 3± |
-|---|---|---|---|
-| 1± | 168 / 100 | same sign 70 / 86, opposite 92 / 46 | same sign 70 / 86, opposite 92 / 46 |
-| 2± | — | — | with 3∓: 22 / 10 |
-| 3± | — | with 2∓: 22 / 10 | — |
-
-  - Rows for A = 2±, 3± with N = 1±: K only, 62 (same sign) / 38 (opposite sign).
-  - String entries (A = string tile P1, P2, P3, N = off-string): E 432, K 120.
-  - The ± mirror is exact (ρ symmetry).
-
-**Intrinsic reformulation, tested and refuted (`jcorner.py`, logs `jcorner_300.log`, `jcorner_600.log`).**
+**[cert] (R1-base) is not intrinsic to T_C. Intrinsic reformulations, tested and refuted (`jcorner.py`, logs `jcorner_300.log`, `jcorner_600.log`).**
 - Joints are not only corners of T_C. Over the 840 generic circles to 600:
   - J_u points are convex corners in 17,560 cases, straight boundary points in 14,496, and reflex corners in 10,840;
   - arc ends: 3,360 convex, 1,680 straight.
@@ -1771,7 +1774,7 @@ states (base, lvl 0, and intermediate):
 - "A straight two-tile point w is not in J_{k(w)}" is false: 11,136 counterexamples.
 - So (R1-base) is **not** a property of T_C alone. Which straight points x get is X-level information. A proof must
   carry the junction's position relative to A's corner, and the facts above only say that this position is one unit
-  from a convex corner of T_A.
+  from a corner of T_A (convex in (E) and (K), reflex in (O)).
 
 **Can L23's ratio-cell method (REPORT 11.14) supply vertex-level data for generic C? Assessment: not directly.**
 - The method needs every coordinate to be a homogeneous linear form in a fixed, finite set of parameters, with the
@@ -1786,12 +1789,65 @@ states (base, lvl 0, and intermediate):
     x without an inductive input.
 - What would make it work: an induction in which the germ of ∂T_A near each placement-determined junction point is
   one of finitely many types, with its corner offset given by forms in the parent data. The data above is the base
-  of that: the offset is always exactly one unit, to a convex corner.
+  of that: the offset is always exactly one unit, to a corner of T_A.
   - Proposed step 3, cheap: for each (E)/(K) instance, identify j inside A's own level-1 tiling (which subtile of A
     owns A's square at j, and whether j is a seam end there). If that is again a finite type list, the induction
     has a shape.
-- Status: (R1-base) [cert to 600]. Step 2 [cert to 600]: two types; the adjacent joint is always a convex corner of
-  T_A. No proof yet.
+- Status: (R1-base) [cert to 600]. Step 2 [cert to 600]: three types (E), (K), (O), as corrected above. No proof
+  yet.
+
+### 14.2 Step 3: the joint inside A's own level-1 tiling (`r1probe.py` STEP 3 block, same logs; `jcorner.py` GERM lines)
+**Data [cert to 600, all 2,792 distance-1 joints; 0 irregular].**
+- **(E) and (K), 2,456 joints.**
+  - The level-1 subtile S of A owning A's square at j also owns both of A's squares at x.
+  - Neither j nor x is a seam end of A's level-1 tiling.
+  - The boundary distance from j to the nearest seam end beyond j varies from 1 to more than 12, and so does the
+    distance from x. Example pairs (j, x): (1,2) 736, (2,3) 464, (3,4) 344, (5,6) 208. These distances are not bounded
+    by a type.
+- **(O), 336 joints.**
+  - j is a seam end of A's level-1 tiling: distance 0 in all 336.
+  - A's three squares at j lie in two subtiles: 1± together with 2∓ or 3∓.
+  - x's two squares lie in one of those two subtiles, S. **S owns exactly one of A's squares at j** (336/336). By
+    label of S: 1±: 52 each; 2±, 3±: 58 each.
+
+**Germ.** Write G(T; x, j) for: x and j are adjacent boundary vertices of T, x is a straight boundary point (T owns 2
+adjacent squares at x), and j is a convex corner of T (T owns 1 square at j).
+- (D1) *Descent.* If G(T; x, j) holds and one level-1 subtile S of T owns T's square at j and both of T's squares at
+  x, then G(T_S; x − t_S, j − t_S) holds.
+  - [proved] T_S ⊂ T, so S owns at most T's squares at j, which is 1. S owns both of x's T-squares, which are
+    adjacent. And x, j stay adjacent.
+- (D2) *(O) reduces to G after one step.* In (O), S owns exactly 1 of A's squares at j [cert]. So G(T_S; x − t_S,
+  j − t_S) holds [proved from the cert by the same argument].
+- **So the germ list is finite: one germ G, plus the one-step reduction (O) → G.** Along the (P) descent of x, G
+  persists until x's squares split, which is the (P) terminal step.
+
+**The lemma the induction would need, stated before encoding.**
+- **Lemma (R1-G), proposed.** Let C be generic, (x, {s1, s2}) ∈ Ω(C), u the own direction at x, and j ∈ J_u(C)
+  at boundary distance 1 from x. Then:
+  - (a) [cert, types (E)/(K)/(O)] G(T_C; x, j) holds, or the (O) configuration holds and G holds in x's subtile;
+  - (b) j − x = d, the unit vector along the A|N contact, with N given in X by Def. 7.1;
+  - (c) x ∉ J_u(C).
+- (c) is (R1-base) itself, so (R1-G) is only useful if (c) follows from (a), (b) and finitely many forms. **It does
+  not follow from the germ data. [cert, `jcorner.py` GERM lines]:**
+  - At 600, look at straight neighbours w of a convex-corner joint c ∈ J_{k(w)} with neither point a seam end and
+    both in one subtile, the exact Ω-germ of (E)/(K).
+  - w ∈ J_{k(w)} in **3,920 of 15,216** cases (1,056 of 4,152 at 300).
+  - So no statement in terms of T_C, its level-1 tiling and the germ can give (c). The extra input has to be X-level:
+    x is where X's neighbour along ∂A changes (B to C). That fact is invisible in A's own world, where both outside
+    squares at x belong to one neighbour k (W2).
+- **On forms for corner offsets.** The offset j − x is always the unit d (14.1), so it needs no forms. What needs
+  forms is the position of x itself: the B|C junction on ∂A. That position is affine in the Def. 7.1 placements of
+  B and C relative to A. L23's annals_r2_sym.py placements (read-only) would supply it.
+  - But matching it against J_u(C) requires J_u(C) as forms in the same parameters. J_u(C) comes from C_i string
+    footprints, which are recursive tiles, not finite unions of rectangles. **This is the point where the ratio-cell
+    approach would need an infinite family. So the inductive statement is not of finite type in the sense asked.** I
+    stop here as instructed.
+- **Finite / not finite, plainly.**
+  - The germ list is finite (G, plus (O) → G).
+  - A finite-type lemma that decides x ∉ J_u(C) is refuted at the germ level (3,920 counterexamples to the intrinsic
+    version).
+  - A version carrying X-level placement data needs J_u(C) at vertex level for generic C, which no finite form list
+    supplies.
 
 ## 11. What fails (smallest counterexamples)
 

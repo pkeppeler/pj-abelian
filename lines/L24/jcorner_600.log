@@ -1,3 +1,6 @@
+  ('GERM: convex-corner joint c in J_{k(w)}, straight nbr w', 'w seam end', False, 'c seam end', False, 'c,w squares in one subtile', True, 'w in J_{k(w)}', False) 11296
+  ('GERM: convex-corner joint c in J_{k(w)}, straight nbr w', 'w seam end', False, 'c seam end', False, 'c,w squares in one subtile', True, 'w in J_{k(w)}', True) 3920
+  ('GERM: convex-corner joint c in J_{k(w)}, straight nbr w', 'w seam end', True, 'c seam end', False, 'c,w squares in one subtile', False, 'w in J_{k(w)}', True) 840
   ('arc end', '1') 3360
   ('arc end', '2-adjacent (straight)') 1680
   ('generic circles',) 840
