@@ -429,3 +429,37 @@ Results:
 all k >= 2, given FD-ID/equivariance (cited) and key-list completeness ([cert]; structurally guaranteed once L24's
 explicit k0 lands). The fixes are a sentence on the polynomiality of the fitted affine part, and narrowing the cited
 orbit generators to {ρ, shifts} for Diamonds.
+
+### 11a. Addendum: L24's z3 proof of key completeness (`diamondz3.py`, `diamondz3_mut.py`; L24 15719bc, merged 9dc17a5)
+
+**Reruns** (scratch copy, z3 4.x installed): `diamondz3.py 40` and `diamondz3_mut.py 40` are IDENTICAL to the committed
+logs. 292 obligations, all unsat. Non-vacuity PASS.
+
+**Own probes** (`analysis/referee_14/r14_z3probe.py`, my own z3 encoding, nothing imported; log `r14_z3probe.log`), all
+k >= 2 symbolic:
+- **E1:** no exit y of a corner lies in T_k (unsat, all 4 directions). So `diamondsg`'s closed-form branch (rule index
+  -1) never applies to g_k(y), and z3's `ruleinfo`, which never yields -1, has the same semantics.
+- **E3':** for diamond owners, "y - t in T_{k-1} and also some rule lands" is unsat. So the -1 branch for f_S is
+  unambiguous.
+- **E2/E3: two different rules can both land (sat) for vertical exits.** Adjacent translates of T_k share boundary
+  points. So the rule index in the key is *order-dependent*, not canonical. This is harmless here: `diamondz3`'s
+  reversed If-chain picks the first true candidate in exactly `diamondsg`'s order (y - v_i, then y + v_i, for
+  i = 0, 1, 2), and every rule gives the same value of g_k. It does mean an independent re-implementation must use the
+  same order. My first-pass greedy key did not; I switched it.
+
+**Key-set cross-check.** `r14_diamondsg.py 160 41 <L24 list>` uses first-in-order rules. The keys realised by my own
+enumeration at k = 41..160 are **exactly** L24's 160 non-early keys (set equality, 0 missing, 0 extra). Still 280
+keys in all, last new at k = 11, dev = 0 in 103,032 checks, POLY one polynomial on all 280 keys.
+
+| Item | Verdict | Notes |
+|---|---|---|
+| (1) Encoding = `diamondsg` key semantics | **PASS** | Checked component by component: sign via `zsgn` = Python (x>0)-(x<0); parity via z3's Euclidean `%` (non-negative for modulus 2) = Python `%`; r = a1 + a2 - k; end flags If(a >= k-3, a - k, 99) with "gen" ↔ 99 (a - k >= -3 never equals 99); exit = not a vertex of a T_k square; corner = exactly one T_k square; owner via that square; rule order identical (above); the diamond-owner -1 branch identical; unit owners (0,0,0). The key is fine enough: owner, the signs of x1 and x2 - k, and r fix x2 affinely, and the rule index, sign and parity fix both closed-form evaluations, so one formula holds per key. That is the soundness direction. Not too fine to be useful: non-vacuity, plus my exact set match at k = 41..160. |
+| (2) P1-P7 + k = 2 suffice | **PASS** | The chain is: P4 (every corner/exit/owner key is in the list) → P5 (early keys only at k <= 7, all computed exactly) or non-early. Non-early keys are either 2-D (diamond-owned, dev of degree <= 2, 3×3 grid of zeros) or 1-D (P6: x1 affine in k; >= 4 zeros, degree <= 3). In both cases dev ≡ 0 on the key. P1/P3 give the one-owner setting for k >= 3, and the k = 2 computation covers k = 2. P2/P2' give the single-rule formulas. The global extensions G_{D_lo} = g_{k-1} and G_{D_hi} = g_{k-1}(x - (0,2)) + x1 - x2 + 1 I checked by hand: ⌊(d+2)^2/4⌋ = ⌊d^2/4⌋ + d + 1, and the closed form does not depend on k. This also closes my sec. 11 FIX for diamond owners: their affine terms are constants. It remains conditional on steps 1-2 of the transfer (cited; for Diamonds only ρ and the shifts, sec. 11 (b)). |
+| (3a) Degree <= 3 for unit owners | **PASS (conservative)** | The bound is valid and the >= 4 values are checked in the script. In fact dev has degree <= 2 there too: the fitted slope is a difference of g_k values at adjacent corners, which is linear in k, times y, which is affine, giving degree 2. That matches my POLY test, where every unit-owned key's values fit degree <= 2. Using 4 points is harmless. |
+| (3b) Unit-parent lemma (R13-4) | **PASS** | P7: mixed differences 1, 0, 0, 1 on the four unit squares for all k >= 2 (z3; fixed signs and parities make it a polynomial identity). The parent odometer (1+zr)(x1²-x1)/2 - zr(x2²-x2)/2 + zi x1 x2 has Hessian [[1+zr, zi], [zi, -zr]] = L23's A_C, and mixed difference zi. So the mixed difference forces zi = β per square. zr = 0 (hence (A_U)_11 = 1) comes from the parent pair being (1,1), (1,1+2i), which is Annals' p.diamondlattice (cited, l.~1030). The lemma is a correct reduction of R13-4 to P7 + p.diamondlattice. |
+
+**Verdict on 8.5 after the addendum:** **PASS.** The Diamond-corner one-owner clause is proved for all k >= 2 with no
+range check left. It is conditional only on the cited transfer (FD-ID and equivariance, which for Diamonds need only
+ρ and the shifts). My sec. 11 FIX on the polynomiality of the fitted affine part is resolved: constants for diamond
+owners, linear-in-k slopes for unit owners (degree <= 2, with <= 3 used). The scope FIX on step 1 (drop conjugation
+for Diamonds) stands.
