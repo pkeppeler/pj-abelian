@@ -4,6 +4,36 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:00Z (L19 final 05afd19, merged; referee 6 launched): Kaiser's question as a two-layer theorem
+
+Setting: Q_m = {-m..m-1}^2 with wired boundary; L_m is the side of the largest concentric all-2 square, r_m is Kaiser's axis/diagonal index.
+
+**K1 [proved, unrefereed; modulo C2 and Kaiser's discrete lemmas D1-D7, re-proved by L19; NO LPS input].**
+- lim L_m/(2m) = lim r_m/m = sigma, where sigma is the side of the largest centred square on which D^2 u_1 = I, equivalently Delta u_1 = 2. Also sigma > 0 (Kaiser Thm 1.1).
+- Kaiser proved only liminf > 0. **K1 shows the limit exists** and reduces it exactly to one continuum quantity.
+- Proof outline:
+  - r_m/m -> s_1, the length of the zero set of the axis trace of the limit, by Prop. 4.3 and Cor. 3.6.
+  - L_m >= 2 r_m - 2.
+  - Upper bound: e = 2 on a larger square makes the limit harmonic there, and unique continuation gives a contradiction.
+
+**K2 [conditional on Theorem R1, u_1 = u*_1].** sigma = 1 - 1/tau = 0.4168436, in both directions. No rate.
+- Lower bound: u_1 = q_0 on the pillar.
+- Upper bound: Delta u_1 = 3 on the open rectangle (Dv, xi_L) x (0.38, 1/2) inside P_0, with exact margins.
+- K2 inherits R1's trust base: PROOF.md sec. 0.1 including C1(a)(a2) in full, plus R1's new written steps, which are unrefereed.
+- If (a2) failed, K1 would survive and only the value of sigma would be open.
+
+**Not proved:** any rate; odd sides.
+
+[num] On 88 verified even squares (2m = 2..4800), every Kaiser statement holds.
+- L_m = 2 r_m - 2 exactly for every 2m >= 8, so Cor. 3.6 appears sharp.
+- At 2m = 300, 600, 1200, 2400, 4800: r_m = 64, 126, 251, 502, 1002 and L_m = 126, 250, 500, 1002, 2002.
+
+**Referee 6** (session_01Vp5YgVD2B6LQFSVLEttvgS, full network) audits:
+- THEOREM.md;
+- rho1_continuum.md: Lemma G1 Step 0 and the start cut, the homothety transfer, Theorem I1;
+- the Kaiser lemmas against the paper;
+- independent identities up to 2m of about 600.
+
 ## 2026-12-13 14:57Z (L19 a6982f1, L13 53d183b; both merged)
 
 **L19, task 1: the rho = 1 continuum, Theorem R1 (u_1 = u*_1), written in PROOF.md's style** (lines/L19/rho1_continuum.md).

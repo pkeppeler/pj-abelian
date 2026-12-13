@@ -33,8 +33,9 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | DONE (4cf8ea6, eca7420 merged): hierarchical per-interstice generation works; child integer data not fixed by parent at cusps (+-1-2); bend exponent 1.30564 |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | DONE (ae5725f merged): Claim false as printed (v2-v4; no erratum), gap genuine; chain-induction repair for all Ford circles (q<=64 real, m<=40 synthetic); tile-free cert sound |
-| L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | task 1 merged (a6982f1; rho1_checks rerun identical): Theorem R1 u_1=u*_1 written, no Y-side certs; THEOREM.md next |
+| L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | DONE (05afd19 merged): K1 lim L_m/2m = sigma exists, LPS-free [proved, unrefereed]; K2 sigma = 1-1/tau conditional on R1; referee 6 auditing |
 | L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | general-circle maximality: chain induction for Annals Lemma 10.5 |
+| R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | running: audit of L19 THEOREM.md (K1, K2) and rho1_continuum.md (R1) |
 
 ---
 
