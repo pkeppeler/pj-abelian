@@ -1,0 +1,2 @@
+annals_ford_check: Q = 12, 46 Ford circles; mutation = True; tiles with nonempty peel residue: 45
+RESULT: FAIL (45)
