@@ -1,6 +1,8 @@
 
 # The sandpile identity on a rectangle switches from a pillar to a band at aspect ratio 1.3627941399...
 
+> **Disclaimer.** "Hobby project by a non-mathematician. Nearly all the work, including every 'referee' check, was done by Claude (AI) sessions. Nothing here has been reviewed by a human expert."
+
 *Notation: displayed formulas are LaTeX; inline formulas are in ASCII (tau, beta, lambda, mu for the Greek
 letters, Lap for the discrete Laplacian, <= for less or equal, int for an integral). Converting the inline formulas is
 a pending editorial task.*
