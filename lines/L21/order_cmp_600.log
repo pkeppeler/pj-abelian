@@ -1,0 +1,5 @@
+order_cmp.py: K = 600
+  ('no unit', 'L23', 'annals', 'L21', 'annals', 'AGREE') 210
+  ('no unit', 'L23', 'mirror', 'L21', 'mirror', 'AGREE') 210
+  ('unit parent', 'L23', 'annals', 'L21', 'annals', 'AGREE') 210
+  ('unit parent', 'L23', 'mirror', 'L21', 'mirror', 'AGREE') 210
