@@ -4,6 +4,29 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:13Z (L24 3ae1984, a2a45e9): Lemma 10.3 reduced to one pair lemma F; W at seam ends
+
+- **Theorem W (Lap = 1 on the web)** now uses (M) in its true, hypothesised form (N̄(x) ⊆ T0 ∪ T0') and handles seam
+  ends (triple points of the tiling) with the "diagonal pair": the tile owning two of the four squares at x plus one
+  of the one-square tiles. [proved given (M)]. (M) itself is [cert 1500] (L23) and its proof needs the diagonal lemma
+  (S2), still open.
+- **Pair lemma F** (the corrected Annals 10.2: GA + |D| <= 1 for adjacent pieces): [cert] at depth <= 2 to c <= 300
+  and depth <= 3 to c <= 200, 0 failures. Unproved.
+- **Junction bound from F** (LAP 6.2): at every k = 3 point and every c4 = 0 centre some L/R/S pair of depth <= 3
+  leaves at most one uncovered-edge neighbour, so F gives Lap >= 0 there. [proved from F; the pair-existence step is
+  cert c <= 150, 600 running]. This is exactly L21's open junction bound (ii), so (ii) now reduces to F.
+- **Consequence:** Lemma 10.3 for every circle follows from F (analytic, cert) plus combinatorial certificates
+  ((M), K2 chains, pair existence) and L21's Mass Lemma (proved). The analytic content of the repair is now one
+  statement, F.
+- **Induction for F:** ghost inheritance SG [cert 300, 15,072 checks] closes one side. The other side stalls when a
+  seam of the far tile's decomposition ends on its boundary: the same configuration as (S2). So (S2) and F share one
+  obstacle.
+- **Chains:** all 21,672 generic k = 2 points to c <= 600 and all 33,904 web points to c <= 400 have covering chains
+  [cert]; 1500 runs in progress.
+- **Negative (killed):** boundary-string chains alone cover only 288 of 912 S-adjacent seams; R-pair differences are
+  not staircases (osc about 2.1); an S-adjacent tile is not a piece of the adjacent tile's own tiling.
+- **Rerun from a clean copy:** k3pair 150, sginherit 300, pairs depth 3 to 200, thick 600: running; result to follow.
+
 ## 2026-12-13 17:10Z (L23 d79637d, merged): the Annals clause behind "Lap = 1 on the web" is false as stated and unproved as amended
 
 L23 line-checked (M), the "Moreover" clause of Annals Lemma 9.8 [l.otile]. This is the clause that both the published
