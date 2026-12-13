@@ -1,0 +1,9 @@
+Lemma L / Lap<=1 on interior: 3043 tiles, m <= 100
+(IR_m): 1101 tiles, m <= 60, all burn
+(S): 3312 explicit chains (m <= 30, k <= 6, both orientations) all burn
+negative control (corner Lap - 1 in middle copy, k = 3): unburnt points remain in 552/552
+RESULT: PASS
+
+real	1m41.157s
+user	1m39.656s
+sys	0m0.539s

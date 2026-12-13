@@ -1,0 +1,5 @@
+(L),(W): 277 Ford tiles 2 <= m <= 30 checked
+mutation control (corner Lap lowered by 1, 3 <= q <= 12): Step A fails in 44/44 tiles
+(A),(B): chain induction inside every Ford tile p/q, 2 <= q <= 30: 21391 chains checked
+  comparison count: the recursion with adjacency clusters (referee 5 grouping) visits 33957 clusters
+RESULT: PASS
