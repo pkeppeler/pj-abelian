@@ -1,0 +1,17 @@
+   dev == dev_unit for every unit piece of A at x: False 6528
+   dev == dev_unit for every unit piece of A at x: True 17664
+   one level down, A' owns all of A's squares at x: (dev A, dev A') = (0, 0) 10984
+   one level down, A' owns all of A's squares at x: (dev A, dev A') = (1, 1) 4424
+   one level down, A's squares at x split (x on a seam of A): dev A = 0, dev A' in [-1] 264
+   one level down, A's squares at x split (x on a seam of A): dev A = 0, dev A' in [0] 1456
+   one level down, A's squares at x split (x on a seam of A): dev A = 0, dev A' in [Fraction(-1, 1)] 776
+   one level down, A's squares at x split (x on a seam of A): dev A = 0, dev A' in [Fraction(0, 1)] 800
+   one level down, A's squares at x split (x on a seam of A): dev A = 1, dev A' in [0] 440
+   one level down, A's squares at x split (x on a seam of A): dev A = 1, dev A' in [Fraction(0, 1)] 848
+differs: ((28, (49, 20)), (0, 0), (-1, 0), (9, (17, 6)), 1, [Fraction(0, 1)])
+differs: ((28, (49, 20)), (0, 0), (-1, 0), (4, (7, 4)), 1, [Fraction(0, 1)])
+differs: ((28, (49, 20)), (0, -1), (1, -1), (4, (7, 4)), 1, [Fraction(0, 1)])
+differs: ((28, (49, 20)), (0, 3), (-1, 3), (4, (7, 4)), 1, [Fraction(0, 1)])
+differs: ((28, (49, 20)), (0, 2), (1, 2), (9, (17, 6)), 1, [Fraction(0, 1)])
+unit-data classes: 4  ambiguous (both dev values): 4
+K = 150 DMAX = 3 time 5.6s

@@ -122,3 +122,12 @@ neighbours in only about half the cases. In none of the rest is every outside ne
 L/R/S pair (S, B'). So SG follows neither from chain existence (L25) nor from F on smaller pairs; it remains a
 separate input of H(c).
 k3pair 600 done: (J) holds at all 3,360 junctions and 108 centres (LAP 6.2 updated).
+
+### Finite-type exploration for SE (time-boxed; LAP.md sec. 8.3)
+- setype.py 150: fine types determine dev (0 conflicts), but the count is uninformative (it grows with the label paths).
+- sestep.py 150: one-level inheritance dev(A) = dev(A') is exact when A' owns A's squares at x (15,408 cases).
+  Changes happen only at crosses (x on a seam of A).
+- seunit.py 100: descending to unit pieces loses the +1 (3,400 of 11,912).
+- setrans.py 150: the ghost-matrix recursion is not a finite table (97 conflicting keys of 6,423, at T_1^± overlap
+  entries; entries up to 2; keys still growing). Verdict: the route fails in this form.
+- towerdepth.py 1500: running.
