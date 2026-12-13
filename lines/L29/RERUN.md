@@ -33,3 +33,50 @@ certifying keys are:
 * `solved_wrong_cells`: cells where the least solution, computed from the proved lower bound without U*, differs from
   the identity.
 * `after_peel_wrong_cells`: the same after Lemma 7's peel.
+
+## Clean-copy check (git archive 8dd64af, empty $L29_SCRATCH, 2026-12-13)
+
+`python3 exp_cont.py 600 --K 2 --deltas 3 --solve 3 --kernel lsys3` took 9 min 57 s in total, with these steps:
+
+| step | time |
+|---|---|
+| brute-force identity | about 8 min (prints `600x900 brute: idempotent PASS, burning PASS`) |
+| wall base | 72 s |
+| continuum map | 83 s (4449 pieces) |
+| segmentation | 1 s (29 patches) |
+
+Expected JSON keys from that run:
+
+| key | value |
+|---|---|
+| pairs | 1809706 |
+| versions | 1601 |
+| dom_cells | 56866 |
+| cells | 135000 |
+| free_frac | 0.5788 |
+| criterion_fail_cells | 0 |
+| pieces_big | 48 |
+| pieces_matched | 17 |
+| iterations | 225527416 (worklist pops) |
+| solved_wrong_cells | 0 |
+| after_peel_wrong_cells | 0 |
+| subpatches_determined | 29 / 29 |
+| subpatch_cells_determined | 78449 |
+
+The Jacobi kernel (`--kernel lsys` or no flag) gives the same cell values in 10686 iterations.
+
+`python3 emit.py 600` prints, among its meta keys:
+
+| key | value |
+|---|---|
+| iterations | 10686 (emit uses the Jacobi kernel) |
+| solved_wrong_cells | 0 |
+| c_last_nonband_row_Y | 409 |
+| versions_in_system | 1601 |
+| records | 45 |
+| cells_owned_by_records | 56866 |
+| cells_free_only | 78134 |
+| spot_checked_cells | 56866 |
+
+It rewrites data/w600_pieces.json, which should match the committed file; diff it to check. emit.py was not part of
+the clean-copy run.

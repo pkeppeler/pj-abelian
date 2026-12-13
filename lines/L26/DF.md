@@ -22,12 +22,16 @@ Labels: **[proved]**, **[cert]** (script, range, log), **[cited]**, **[open]**.
 | **DF-N**: (CC') ⟺ (N1) | **[proved given** CJ-Lap and the inputs of K2 / (M) other than (DF), and JC (for dev(A) = N_{A→P}, LAP 8.8)**]** |
 | (CC') no corner configuration at web / K2 points | [cert] c <= 150 directly (c <= 300 run in progress); ⟺ (N1) by DF-N |
 | (N1) N_{A→P} = 1 at junctions and the c4 = 0 centre | [cert] c <= 300 (L24 8.7); **[open]**; L24 working on a symbolic proof |
-| (DF) | [proved given (CC')] (R0); hence [proved given (N1)] |
+| (DF-a) corner-only Ford patterns used by SPLIT steps satisfy their identity (L25 ledger) | **[proved]**, modulo the cited completeness of the Ford corner-pattern list (as for R14's edge patterns): at c > 4 no REL corner-only pattern exists (all 8 are noREL = (DF-b)); c = 4 finite. See `DFA.md` |
+| (DF) = (DF-a) + (DF-b) | [proved given (CC')] (R0 + DFA.md); hence [proved given (N1)] |
 | (CJ) every corner configuration is at an interior junction / centre of some piece | [cert] c <= 150 (in the form "X generic or Ford" on all 58,464); [open] |
 
 **Load-bearing for Lemma 10.3.**
 - (DF) is needed: K2 and (M) run DIAG through Ford pieces (R13-7).
-- (DF) ⟸ (CC') ⟺ (N1) (DF-N). So the one open input on this route is **(N1)**, with CJ-Lap proved.
+- (DF) ⟸ (CC') ⟺ (N1) (DF-N), with (DF-a) closed (DFA.md: vacuous at c > 4, finite at c = 4). So the one open input
+  on this route is **(N1)**, with CJ-Lap proved.
+- L25's remark that DF-N does not cover (DF-a) is right about scope. But (DF-a) has no content at c > 4: every Ford
+  corner-only S-pattern there is noREL, i.e. a (DF-b) configuration.
 - **(CJ) is NOT needed.** (CJ) ⟹ (CC') is an alternative route to the same (CC'). Once (N1) is proved, (CJ) is a side
   statement. Equivalently, DF-N shows (CC') and (N1) are the same fact, so proving either closes (DF).
 - I therefore stop work on (CJ). If (N1) resists, (CJ) in its "X generic or Ford" form (sec. 5.1) is the fallback

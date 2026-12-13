@@ -626,15 +626,21 @@ partners are searched among all actual pieces of C0's hierarchy.
 - At Ford and Diamond X it fails, exactly as SG fails at FD tiles (sginherit). The generic hypothesis is used at the
   top piece only.
 
-**Combined with L26's (CJ)** (actual S-partner at E2/E4 ⇒ x is an interior junction or centre of some piece): the
-data are consistent with one lemma, by induction on depth:
+**(EF) stated on its own (the ⟸ direction).** *Superseded wording:* an earlier version of this section proposed an
+iff (SO) with L26's (CJ). **That iff is false.** L26 (DF.md sec. 5.1, eed3c0e) found that the "generic X" form of the
+(CJ) direction fails at 22,848 of 58,464 configurations (c <= 150). Every failure is at a k = 3 junction of a
+**Ford** X, with F on the tower of X's subtile that owns exactly F's two squares at x. The consistent pair of
+statements is:
+- (CJ), L26's: actual S-partner at E2/E4 ⇒ x is a junction or centre of some generic **or Ford** piece X [cert];
+- (EF), mine, as a stand-alone statement:
 
-> (SO) At a same-sign Ford seam end x (E2/E4) of an actual Ford piece F, the outside squares are owned by actual
-> S-partner subtiles of F **iff** x is a junction or centre of some **generic** piece X whose two-square subtile's
-> tower splits at F.
+> **(EF)** Let X be a **generic** piece, x a k = 3 junction of X (or its centre when c4(X) = 0), A the subtile owning
+> two squares at x, and F the first piece on A's tower at x that separates them. Then F is Ford and x is a same-sign
+> seam end E2/E4 of F. The S-partner subtiles of F owning the two outside squares are actual pieces of the C0
+> hierarchy (for the centre: at least one of them).
 
-[cert (⇐): T0 to c = 300, and depths <= 2 to c = 150. (⇒) is L26's (CJ), cert to 150. The "generic X" refinement of
-(CJ) is untested here: L26's statement says "some piece".]
+[cert: T0 junctions to c = 300, and junctions of generic pieces to depth 2 to c = 150.] Below, "(SO)(⇐)" in secs.
+2.19-2.23 means this (EF).
 
 ### 2.18 L27's recursive corner-tower rule on the JC witnesses [cert c <= 300, circle sequence only]
 
@@ -715,7 +721,7 @@ alone to carry steps 2-4. They need a positional statement about where A's two-s
 pieces of A's tower, of the same kind as L26's (CJ) and L27's string positions.
 **Status: (SO)(⇐) is reduced to steps 2-4, all [cert], none proved.**
 
-### 2.20 Step 3, Diamond exclusion: reduced to two [cert] facts
+### 2.20 Step 3, Diamond exclusion: reduced to (W2) [cert], with (DS) [proved, L24]
 
 Script `jc_firstfd.py` (log `jc_firstfd_300.log`).
 
@@ -738,13 +744,13 @@ lattice translate of Y owns the other squares at x (2304/2304 junction, 104/104 
 - Diamond pieces do occur above the split (in 400 junction witnesses), always as one-owner steps, never splitting.
 - Ford pieces can too (FF: the first Ford piece does not split, the second does).
 
-**Diamond exclusion** [proved given the two cert facts]:
-- (W2) x is a two-tile point of the world of every tower piece above the split [cert, above];
-- (DS) a Diamond tile's decomposition seam meets its boundary only at triple points of its world [cert,
-  `gs_check.py 300`: 40/40 Diamond seam ends are triple points].
+**Diamond exclusion** [proved given (W2)]:
+- (W2) x is a two-tile point of the world of every tower piece above the split [cert, above; L27 is asked to prove
+  it from the layouts];
+- (DS) a Diamond tile's decomposition seam meets its boundary only at triple points of its world. **[proved]** by L24
+  for all Diamond k (z3, 0a5086d, `lines/L24/dsz3.py`). Consistent with `gs_check.py 300`: 40/40.
 
-(DS) should be provable from the explicit Diamond layout (FD-ID), like L23's Ford seam lemma [open]. Given both, no
-Diamond piece on A's tower can split at x.
+Given (W2), no Diamond piece on A's tower can split at x.
 
 **Generic exclusion stays open.** Generic tiles do have seam ends at two-tile points (576, sec. 2.19), so (W2) does
 not exclude a generic split. Why the generic pieces on A's tower (the g's above) never have their seam end at x is the
@@ -875,3 +881,44 @@ happens there.
 Note that x **is** a vertex of X's own level-1 tiling (three subtiles meet there). So the claim is that the B|C seam
 end does not continue into A's world as a C_i-tiling vertex. The B|C split is invisible in A's world, consistent with
 BOUNDARY.md sec. 3 (s_B and s_C belong to one neighbour tile N there).
+
+### 2.24 (F1) as an induction over circles: the position sets Ω(C) [cert c <= 300]
+
+Script `f1_omega.py` (log `f1_omega_300.log`). It uses L27's `ct_predict` read-only.
+
+**Ω(C)** = the canonical positions (x in the frame of the canonical tile T_C, with the neighbour index k of T_C's world
+at x) at which a JC point occurs with A of circle C. Data: T0 junctions, generic C0 <= 300, A generic.
+
+| statement | count |
+|---|---|
+| base cases | 496 |
+| distinct (C, x, k) | 336, over 116 circles |
+| points per circle | 2 (64 circles) or 4 (52 circles); always in pairs symmetric under x - c_T ↦ -(x - c_T), u ↦ -u |
+| x is exactly the midpoint of cent(A) and cent(N) | 24 of 336 only. Ω has no simple centroid formula |
+
+**Closure under the descent.** For each base case let U = (C_i, t) be the string tile owning both of A's squares, and
+x_U = x - t:
+
+| U | count | result |
+|---|---|---|
+| generic | 32 | x_U is a two-square two-tile boundary vertex of T_U, and **(C_i, x_U, k_U) ∈ Ω(C_i)**: 32/32 |
+| Ford | 408 | x_U is a seam end of U (the split), 408/408 |
+| Diamond | 56 | x_U is not a seam end (a one-owner Diamond step, as (DS) requires), 56/56 |
+
+**Reading: (F1) becomes a statement about canonical tiles only.** A JC position in a generic circle C maps, after
+one string step, to a JC position of the string circle C_i: the same kind of point, intrinsic to C_i, with no
+reference to X. This suggests the induction:
+
+> (P) For every generic C and every (x, k) ∈ Ω(C): (i) one C_i string tile U of T_C owns both squares at x; (ii)
+> if C_i is generic, (x_U, k_U) ∈ Ω(C_i); if C_i is Ford, x_U is a same-sign seam end of U; if C_i is Diamond,
+> x_U is a one-owner point and the descent continues.
+
+(P) for all C implies (F1) at every level, hence generic exclusion, given a base case from Def. 7.1. [cert c <= 300 as
+tabulated; Diamond continuation not traced further here.]
+
+**What is still needed [open].**
+- An intrinsic description of Ω(C) that does not go through X, so that (P) can be proved per circle.
+- Ω(C) is small (2 or 4 points) and centrally symmetric. Natural candidate: the images under the canonical
+  placements of the k = 3 points of C's children's level-1 webs, i.e. a fixed finite set of vertices of T_C
+  determined by Def. 7.1 at C's child slots. Writing it down needs Def. 7.1 at vertex level, not just centroids. That
+  is where the symbolic engines (centroid/slope level) stop.

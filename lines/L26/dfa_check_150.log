@@ -1,0 +1,30 @@
+=== Ford corner-contact S-patterns, circles 4 < c <= 150: numeric relation and symbolic identity ===
+  line slot 2 ('S', 0, 1, 2, 1) x44: numeric noREL, symbolic not an identity  ok
+  line slot 2 ('S', 0, 3, 2, -1) x44: numeric noREL, symbolic not an identity  ok
+  line slot 2 ('S', 2, 0, 0, -1) x44: numeric noREL, symbolic not an identity  ok
+  line slot 2 ('S', 2, 2, 0, 1) x44: numeric noREL, symbolic not an identity  ok
+  line slot 3 ('S', 0, 0, 1, -1) x44: numeric noREL, symbolic not an identity  ok
+  line slot 3 ('S', 0, 2, 1, 1) x44: numeric noREL, symbolic not an identity  ok
+  line slot 3 ('S', 1, 1, 0, 1) x44: numeric noREL, symbolic not an identity  ok
+  line slot 3 ('S', 1, 3, 0, -1) x44: numeric noREL, symbolic not an identity  ok
+patterns: 8  (REL 0, noREL 8); disagreements / mixed: 0
+noREL patterns per line slot: {2: 4, 1: 4}
+
+=== c = 4 (finite check) ===
+   ((4, (1, 4)), ('S', 0, 0, 0, -1), 'REL', 1) 1
+   ((4, (1, 4)), ('S', 0, 1, 2, 1), 'noREL', 1) 1
+   ((4, (1, 4)), ('S', 0, 2, 0, 1), 'REL', 1) 1
+   ((4, (1, 4)), ('S', 0, 3, 2, -1), 'noREL', 1) 1
+   ((4, (1, 4)), ('S', 2, 0, 0, -1), 'noREL', 1) 1
+   ((4, (1, 4)), ('S', 2, 1, 2, 1), 'REL', 1) 1
+   ((4, (1, 4)), ('S', 2, 2, 0, 1), 'noREL', 1) 1
+   ((4, (1, 4)), ('S', 2, 3, 2, -1), 'REL', 1) 1
+   ((4, (7, 4)), ('S', 0, 0, 1, -1), 'noREL', 1) 1
+   ((4, (7, 4)), ('S', 0, 1, 0, 1), 'REL', 1) 1
+   ((4, (7, 4)), ('S', 0, 2, 1, 1), 'noREL', 1) 1
+   ((4, (7, 4)), ('S', 0, 3, 0, -1), 'REL', 1) 1
+   ((4, (7, 4)), ('S', 1, 0, 1, -1), 'REL', 1) 1
+   ((4, (7, 4)), ('S', 1, 1, 0, 1), 'noREL', 1) 1
+   ((4, (7, 4)), ('S', 1, 2, 1, 1), 'REL', 1) 1
+   ((4, (7, 4)), ('S', 1, 3, 0, -1), 'noREL', 1) 1
+RESULT DF-a PASS

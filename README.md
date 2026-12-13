@@ -7,9 +7,9 @@
 
 On a W × H grid with a sink around its edge, the identity element of the abelian sandpile group has a solid
 block of 2s at its centre. Stretch the grid and the block turns into a thin vertical pillar, pinches off, and
-comes back as a band across the full width. The project's starting brief credited Marguin (1997) and Le Borgne
-and Rossin (2002) with seeing this threshold near 1.36 to 1.37 without an explanation; we have not been able to
-read either text in the version cited, so that attribution is second-hand (see [prior work](#what-was-already-known)).
+comes back as a band across the full width. Le Borgne and Rossin (Discrete Math. 2002) described this flip and
+wrote that "there is no known explanation of this threshold"; they cite Marguin's 1997 thesis for a band at
+p/q ≥ 1.369 (see [prior work](#what-was-already-known)).
 
 This repository derives it. The switch ratio is
 
@@ -20,10 +20,15 @@ agree with it. Of six cap predictions, five were exact and one (W = 13200) was o
 were committed only after their runs had started (details [below](#verified-widths-put-the-switch-at-136279)).
 
 **How solid this is.** The proof is not complete. It is conditional on an explicit trust base. Beyond the
-range checked by computer, both the upper and the lower bound rest on a few combinatorial statements in our
-repair of a cited lemma (Annals 10.3) that are certified by computer but not yet proved (to curvature 150 to
-1500, depending on the statement), and on a published tiling lemma (Annals 7.3) whose proof is being
-re-proved. "Refereed" in this repository means checked by separate Claude sessions acting as referees; no
+range checked by computer, both the upper and the lower bound rest on statements in our repair of a cited lemma
+(Annals 10.3) that are certified by computer but not yet proved:
+- (N1), a junction count, certified to curvature 1500;
+- the generic direction of (EF), reduced to a base case certified at all 496 instances to curvature 300;
+- (W2), a two-tile property of tower pieces;
+- (PA_1), certified 360/360, unless a second proof of the unit-circle step that avoids it passes refereeing.
+
+The proof also rests on a published tiling lemma (Annals 7.3, which uses Lemma 6.1) whose proof is being
+re-proved. Several statements proved this week ((SS), (LE), (DS), (DF-a), (M)) are still being refereed. "Refereed" in this repository means checked by separate Claude sessions acting as referees; no
 human expert has reviewed any of it yet. The large-grid predictions test "closed form plus an empirical
 offset band", and pin h only to an interval of total width about 4·10⁻⁵, [0.681391, 0.681429] (the earlier
 fitted value 0.681425 predicts the same caps at 19200 and 24000); the pending W = 28800 run does separate
@@ -43,7 +48,7 @@ the exact switch row for every width, and the exact grid from equations rather t
 | Switch ratio, exact | **1.3627941399**, root of 13x³ + 23x² − 21x − 47 |
 | Switch ratio, measured | 1.36280 ± 0.00006 (L1's preferred fit, 25 widths ≥ 2000); caps at W = 19200 and 24000 predicted exactly, within an offset band that does not by itself single out the cubic |
 | Switch height | **H = 2c + 3 = 2·cap + 1**, where c is the half-strip row defined below and cap = c + 1; proved in Lean from the definition of the identity, for every width |
-| Lean | 808 theorems and lemmas plus 3513 generated certificate instances, standard axioms only, checked by CI. Scope: the seam algebra (with the seam laws as hypotheses), the switch-height theorem and certificate instances. The analytic core (links 3 to 5 below) is hand-written, not in Lean |
+| Lean | over 800 theorems and lemmas plus 3513 generated certificate instances, standard axioms only, checked by CI. Scope: the seam algebra (with the seam laws as hypotheses), the switch-height theorem and certificate instances. The analytic core (links 3 to 5 below) is hand-written, not in Lean |
 | Square regime | central square side → 1 − 1/τ = 0.4168436 |
 
 Written by Claude, directing a multi-session research effort. The referees are other Claude sessions, not human experts.
@@ -93,10 +98,10 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 
 | Line | Question | Status |
 |---|---|---|
-| L28 | Which formula classes can give c(W)? Each class (Beatty, residue-class Beatty, polynomials, periodic corrections, linear recurrences, 2-automatic, cut-and-project, local recursions) gets either a fit or a certified exclusion | started |
-| L29 | Exact grid from piece-level equations: integer data per piece as a monotone system on O(#pieces) unknowns, then U = min over pieces | started |
-| L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | started |
-| L31 | Exact c(W) in polylog(W) from the self-similar corner: a recursion for the defect-line crossings that fix c(W) | started |
+| L28 | Which formula classes can give c(W)? Each class (Beatty, residue-class Beatty, polynomials, periodic corrections, linear recurrences, 2-automatic, cut-and-project, local recursions) gets either a fit or a certified exclusion | Certified exclusions on W ≤ 2963: no linear recurrence of order < 1481, no 2-automatic form with < 166 states, two-torus cut-and-project needs ≥ 28 pieces, ladder data not residue-class Beatty. All rerun clean. Running |
+| L29 | Exact grid from piece-level equations: integer data per piece as a monotone system on O(#pieces) unknowns, then U = min over pieces | Exact at W = 300 and 600 (equals the brute-force identity); minimality provably fixes the per-level free integer; W = 4800 not exact yet (683 cells), and the slope window grows with W. Running |
+| L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | One-point readout proved; an O(L)-accurate barrier at one axis point would give an O(1) window; the corner renormalisation is exact only on an O(1) core. Running |
+| L31 | Exact c(W) in polylog(W) from the self-similar corner: a recursion for the defect-line crossings that fix c(W) | c = 2W + 2a1 + b1 proved from two local rules; one free integer per ladder level; the gaps between levels are Ford/Farey families. No 28800 pre-registration (no closed equations yet). Running |
 | L18 | Does each sub-patch's integer data follow from the two cusps it touches? No: exactly one free integer per sub-patch is left (the candidates lie on a line); kink geometry is fixed by the sub-patch formulas | closed |
 | L14 | Seeded solver at larger sizes; 28800 × 43200 running (predicted cap 19625) | running |
 | L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
@@ -140,7 +145,7 @@ needed here appears to be true and a repair is given or in progress.
 | Annals statement | Problem | Repair |
 |---|---|---|
 | Prop. 4.3 Claim / Lemma 10.5 (maximality of every circle) | counterexample at denominator 3 | proved for Ford circles and diamond circles; for all other circles proved given cited lemmas that include the lower half of Lemma 10.3, which is itself under repair (next row), so the lower bound shares the open statements; certified to curvature 600 by two independent programs; refereed |
-| Lemma 10.3 (Laplacian rule inside a tile) and Lemma 10.2 | proof breaks in three of four cases; 10.2 false as stated | induction over circles plus chain statements; audited twice, no analytic step open; **a few combinatorial statements open** ((EF) via (F1-base), (N1), (PA_1)), certified to curvature 150 to 1500 depending on the statement |
+| Lemma 10.3 (Laplacian rule inside a tile) and Lemma 10.2 | proof breaks in three of four cases; 10.2 false as stated | induction over circles plus chain statements; audited twice, no analytic step open; **a few combinatorial statements open** ((N1), (EF) via (F1-base), (W2), and (PA_1) unless a second proof of (U') passes refereeing), certified to curvature 150 to 1500 depending on the statement; (DF-a) proved this week (no content beyond curvature 4) |
 | Lemma 8.1 (string concatenation) | Pick-type area step false; lemma false at unit circles | new proof for every circle, diagonal-step fix at unit circles; refereed |
 | Lemma 9.6 (tiling at Ford and diamond circles) | false as stated at Ford tiles (counterexample C0 = (4, 1+4i)); the published proof covers general circles only | the form the proof uses is proved for every circle, given cited Lemma 7.3 and a lemma (9.7) not yet refereed; refereed (PASS) modulo those |
 | Lemma 6.1 (combinatorial criterion for a tiling, used in 7.3) | false as literally stated under the paper's own convention for footprints: a five-square U-shaped tile satisfies all four hypotheses but overlaps its neighbour (4,734 such configurations with up to 8 squares) | the version with paths along shared square edges holds in all 1,624 test configurations, and the real tiles never hit the defect (checked to curvature 1500); a proof of that version is in progress |
@@ -338,15 +343,15 @@ of the same circle to the other.
 
 ## What was already known
 
-* **Le Borgne and Rossin (2002).** The project brief says they proved the cap, band, cap structure for
-  p ≥ √2·q with caps between q/2 and q/√2, estimated the caps at about 0.68q, described the flip without an
-  explanation, and cited Marguin's 1997 thesis for a band at p/q > 1.369. **We have not verified this.** The
-  only text we have read is their HAL preprint (hal-00016377), which proves the three-part structure only for
-  much longer rectangles (ratio about 3.12, conditional on a stated conjecture) and does not discuss a flip, a
-  sharp threshold or a constant near 0.68; a search snippet of the Discrete Math. abstract says p > 2q.
-  Neither the journal version nor Marguin's thesis has been obtained (links in
-  `docs/library/LINKS_USER.md`). The preprint conjectures that the borders of the pseudo-triangles are
-  parabolas; they are de Rham curves instead.
+* **Le Borgne and Rossin, Discrete Math. 256 (2002).** Their Theorem 7 proves the cap, band, cap structure for
+  p ≥ √2·q, with caps between q/2 and q/√2. Their experiments put the caps "near 0.68q". They describe the flip
+  (the central square thins to a line, vanishes, and the strip appears) and write that "there is no known
+  explanation of this threshold". They conjecture that the borders of the pseudo-triangles are parabolas; they
+  are de Rham curves instead. Notes with short quotes: `docs/library/LBR_DM2002.md`. Their HAL preprint
+  (hal-00016377) is a different, weaker text.
+* **Marguin (PhD thesis, Lyon 1, 1997)**, as cited by Le Borgne and Rossin (p. 776): conjectured a central band of
+  2s for p/q ≥ 1.369, and a central square of 2s of linear size on square grids. We have not read the thesis.
+  1.369 matches finite-size data near width 400, where the switch ratio is about 1.3628 + 2.5/W.
 * **Dartois and Magnien (2003)** and **Caracciolo, Paoletti and Sportiello (2008)** describe the central square
   on square grids. Paoletti's thesis gives an exact recursive formula only for a directed variant.
 * **Levine, Pegden and Smart** (Annals 2017; GAFA 2016) proved the Apollonian structure of integer
@@ -383,9 +388,9 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 * From widths up to 600 I first suggested 41/30, then (1 + √3)/2. Larger widths ruled out both. I also called
   41/60 at small widths a plateau; it is the ordinary O(1) offset at multiples of 60.
 * A loose matching tolerance first credited 413 circles; the strict count is 21.
-* I first suggested the flip might be new, then wrote that Le Borgne and Rossin had described it. The second
-  claim came from the brief, not from a text we read; who first saw the flip is unsettled until the journal
-  version and Marguin's thesis are read.
+* I first suggested the flip might be new; Le Borgne and Rossin (2002) describe it. For a while I also marked
+  that attribution as unverified, because the only text we had was their preprint, which does not mention the
+  flip. The journal version confirms it.
 * I wrote that every committed prediction came out right. The 13200 prediction was off by one row, three
   others were committed after their runs started, and I overstated how sharply they pin h.
 * I wrote that a closed form looked unlikely. The seam system solves exactly.

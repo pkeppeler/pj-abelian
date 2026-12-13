@@ -4,6 +4,87 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:01Z (L26 94f93e9, L21 083a6e0, L29 66e210a, L30 131e7bc, P1 1eff340, L8): (DF-a) vacuous beyond c = 4; Omega(C); binding cells
+
+- **L26 (ea84765, 94f93e9), (DF-a)** [proved, mod the cited completeness of the corner-pattern list (T6 / L23 10.13
+  COMP)].
+  - Every corner-only Ford S-pattern at c > 4 is one of 8 noREL patterns, which are exactly the (DF-b) corner
+    configurations.
+  - c = 4 is a finite table.
+  - So (DF) = (DF-b) + finite, and (DF-b) <=> (N1).
+  - DIAG makes Ford SPLIT steps only at c = 4 (220 to c = 300).
+  - Clean rerun: dfa_check 150 and cmp_split 300 identical.
+- **L21 (5056954, 083a6e0).** (EF) is restated as a stand-alone <= statement for generic X, and the (SO) iff is
+  marked superseded. The Diamond exclusion now cites (DS) [proved]; (W2) is its only [cert] input.
+  - JC.md 2.24: a purely symbolic (F1-base) does not fit the centroid/slope engines.
+  - New object Omega(C): the canonical JC positions per circle, 336 points over 116 circles [cert c <= 300].
+    It is closed under the descent: generic 32/32, Ford seam end 408/408, Diamond one-owner 56/56.
+  - So (F1) becomes an induction (P) over circles, with no reference to X.
+  - Open: an intrinsic, vertex-level description of Omega(C) from Def 7.1.
+  - Decision: L21 does the vertex-level proof; L26 certifies (P) to c = 1500 in parallel. Clean rerun: f1_omega 300
+    identical.
+- **L29 (66e210a), binding cells** [cert, W = 300, 600]. Minimality does NOT pick one member of L31's per-level
+  family.
+  - Several members coexist as sub-patches, separated by tie lines. For example, P_1 at 600 has four.
+  - Absent members, at their least constant, touch U* only at 1-268 isolated cells.
+  - Ford gap pieces are never the binding constraint inside a ladder domain.
+  - The free-cell split at 4800 is 35.2% in total: 21.0% residue, 10.0% small true patches, 4.1% erosion band.
+- **L30 (d6ea871, d7c5df1, 131e7bc).** R14 fix applied. Min-of-pieces barrier on L29's W = 600 records: the axis
+  value is in exact piece data (c <= 409 = true c after dilation r >= 3). But no dilation gives an admissible
+  barrier: 3,881 to 6,321 rim failures next to the residue, which is 58% of the quarter. Larger-W records requested
+  from L29.
+- **L8.** Milestone 1 green (c8e3e4c, merged). yStrictTheorem has been assembled in YAssemble.lean (7e06e6d); CI is
+  running. STATUS.md says 808 theorems, AxiomCheck.lean has 816 entries; L8 is regenerating the count.
+- **P1 (1eff340).** The status table is synced; the paper cites analysis/h_interval.py. H3 (is JC, hence (EF) and
+  (W2), load-bearing for DF-N?) has been put to L21 and L26. H4 (the README open list) is fixed.
+
+## 2026-12-13 19:58Z (orchestrator): Le Borgne-Rossin journal version read; reruns; R14 sec. 14; L25 Diamond DIAG; L27 (W2) negative
+
+- **Le Borgne-Rossin, Discrete Math. 256 (2002)**, PDF supplied by the user. Notes are in
+  docs/library/LBR_DM2002.md (short quotes only). It confirms the brief's attributions, which P1's D1 had flagged
+  as unverified:
+  - Theorem 7: three parts for p >= sqrt2 q, with caps between q/2 and q/sqrt2.
+  - Caps "near 0.68q" (experimental), and the parabola conjecture.
+  - The flip, described with "no known explanation of this threshold".
+  - Marguin's thesis (Lyon 1, 1997, p. 48) cited for p/q >= 1.369, and paraphrased in sec. 4 as p >= 1.36q.
+  The earlier doubt came from the HAL preprint, which is a different, weaker text. README restored to the
+  verified claims. Marguin's thesis itself is still unread.
+- **Clean reruns of the 19:3xZ batch: all match.**
+  - Identical stdout or log: L24 dsz3, sssym, lesym; L27 uprime_check 300, fact1_check 300; L21 jc_base 300,
+    jc_gx 300, gs2_check 300; L23 lemma61k_harness 7 2; R14 r14_window 3 160.
+  - L28 run_all.sh: ALL CERTIFICATES VERIFIED, K7_1 >= 47 arcs, K7_2 >= 28 convex pieces (now deterministic,
+    3a45179), DFAO >= 166 states, 2-regular rank >= 63.
+  - This answers P1 H1: the 19:51Z entry was written while the reruns were still running.
+- **L8 c8e3e4c merged** on green CI (run 49152289856). 88e60c0 and 0aa9f5a are still building.
+- **R14 sec. 14 (486d21b).** L27's unit-diagonal correction is RIGHT, and R14's own R14-1 was incomplete.
+  - FIX: corner_tower.unit_diag keys on the parity of Im z, which is not invariant under z -> z + i (an exact
+    symmetry of B). Invariant form: delta = +-v(U, C_i), with U the other big circle bounding C0's gap.
+    Certified 360/360.
+  - L23 10.8 base case "(1,1+2i) slot 0: (-1, i) consecutive" is FALSE in the 1-i hexagon. Both level-1 children
+    are consecutive, so M10 starts one level down.
+  - The 1-i slope step in 10.11 is certified, not derived.
+  - (U') given (PA_1): PASS WITH FIX.
+  - R14 recommends a fresh referee for (SS), (LE), Fact 1' and (DS), for independence and because its own
+    context is long.
+- **L25 (eed45f9).** The Diamond DIAG steps are superseded by L23 10.12: proved for all k >= 2. NOREL cannot
+  occur in DIAG (edge-adjacent unit pairs own adjacent squares, while DIAG pairs own opposite squares). The only
+  uncovered DIAG steps are the Ford SPLIT steps = (DF). 9.6 wording is aligned with L23 ("proved given the cited
+  T6").
+- **L27 (c28d57d, a3a1af5), (W2) negative milestone.**
+  - The natural induction "two-tile point of T => two-tile point of child S" is FALSE: g->g 32, g->F 144,
+    g->D 40, F->F 256 at c <= 300. Smallest witness: C = (25, 49+20i), x = (1, -3).
+  - (W2) <=> (W2'): x is never an arc end of a piece on A's tower above the split. Proving that needs explicit
+    arc-end positions against the T0 junctions (Def 7.1). This is a bigger symbolic job.
+  - Cross-citation to L25's Lemma U added. L27 has no explicit Ford-offset formula for L31; pointers are Annals
+    Lemma 4.1 placements and L24 LAP 8.5 outer-row closed forms.
+- **L31 (f705cf9, b8e4c1f).**
+  - Berend-Frougny is scoped exactly.
+  - units.py [cert, PARI bnfcertify]: fundamental unit 21s^2 + 51s + 49 = 470.917 (s = 2 tau). Its inverse is
+    L28's 25 + 3x - 3x^2. No lattice of Q(tau) is invariant under lambda.
+  - Mirror relation: deep in the corner, Y_k and P_k agree up to a finite digit; at the top the difference
+    scales with W.
+  - No 28800 pre-registration (no closed equations yet).
+
 ## 2026-12-13 19:54Z (P1 4a51fc7, L25 6ecf45f, L26 8112b35, L29 15c6372, L31 152e9c2): paper draft, dependency ledgers, gap webs
 
 - **P1 (b42781e, 93eb1b1, 4a51fc7): full paper draft.** docs/paper/paper.md (about 11.8k words), paper.tex, and

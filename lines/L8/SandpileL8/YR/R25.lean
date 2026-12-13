@@ -170,4 +170,13 @@ theorem rel25_S4_gRmb_L : ∀ s w : ℝ, 0 < s → s < 1 → 0 ≤ w → w ≤ 1
   · simp only [pt25]; rw [cross4_self_right]; simp
   · simp only [pt25]; rw [cross4_self_left]; simp
 
+theorem rel25_S3_gLam_P : ∀ s w : ℝ, 0 < s → s < 1 → 0 ≤ w → w ≤ 1 → (false = true → w ≠ 0) → (false = true → w ≠ 1) →
+    StrictIn (pt25 (.P 6) s w) [(pt25 (.P 7) s w), (pt25 (.P 0) s w), (pt25 (.P 1) s w), (pt25 (.P 2) s w), (pt25 (.P 3) s w), (pt25 (.P 4) s w)] (pt25 (.HL 2) s w) := by
+  intro s w hs0 hs1 hw0 hw1 f0 f1
+  have h1 := t3515.at hs0 hs1 hw0 hw1 f0 f1
+  have h2 := t1101.at hs0 hs1 hw0 hw1 f0 f1
+  have h3 := t3516.at hs0 hs1 hw0 hw1 f0 f1
+  exact strictIn_of_tri (i := 2) (by simp) (by simpa [pt25, orient_eq_cross4] using h1)
+    (by simpa [pt25, orient_eq_cross4] using h2) (by simpa [pt25, orient_eq_cross4] using h3)
+
 end SandpileL8.YT
