@@ -35,6 +35,9 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
   (polynomial identity per key, LAP 8.5; completeness of the key list machine-proved with z3 for all k, diamondz3.py;
   unit-parent assignment proved once, LAP 8.5, used also by FD-SG's tips).
 - N <= 1 (at most one same-sign Ford split on a tower at x) [LAP 8.7].
+- (LE), the one [cert]-only input of L26's CJ-Lap: at a same-sign Ford seam end, the S-partner P and F's edge-adjacent
+  sub-block E' are one left-lattice step apart along F's line parent, so G_P = G_E' [LAP 9; symbolic, lesym.py;
+  58,464/58,464 configurations to c = 150 are single line steps, lecheck.py]. So CJ-Lap is proved.
 - The (LB) deduction from (JC) [LAP 8.8]. The counting closure [LAP 6.1; refereed R12].
 
 **Open, combinatorial (no odometer values):**
