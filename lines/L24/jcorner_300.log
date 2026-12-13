@@ -1,0 +1,45 @@
+  ('arc end', '1') 1152
+  ('arc end', '2-adjacent (straight)') 576
+  ('generic circles',) 288
+  ('joint', '1') 5280
+  ('joint', '2-adjacent (straight)') 4016
+  ('joint', '3') 2976
+  ('nbr of convex-corner joint along boundary', '2-adjacent (straight)', 'in same J_k', False, 'in A(C)', False) 4704
+  ('nbr of convex-corner joint along boundary', '2-adjacent (straight)', 'in same J_k', True, 'in A(C)', False) 1416
+  ('nbr of convex-corner joint along boundary', '2-adjacent (straight)', 'in same J_k', True, 'in A(C)', True) 344
+  ('nbr of convex-corner joint along boundary', '3', 'in same J_k', False, 'in A(C)', False) 1288
+  ('nbr of convex-corner joint along boundary', '3', 'in same J_k', True, 'in A(C)', False) 2808
+  ('straight point, outside squares not in one neighbour', 2) 576
+  ('straight two-tile point w: w in J_{k(w)}', False, 'w in A(C)', False) 5504
+  ('straight two-tile point w: w in J_{k(w)}', True, 'w in A(C)', False) 2864
+  ('straight two-tile w, #adjacent convex corners', 0, '#of them in J_{k(w)}', 0, 'w in J_{k(w)}', False) 2136
+  ('straight two-tile w, #adjacent convex corners', 0, '#of them in J_{k(w)}', 0, 'w in J_{k(w)}', True) 1360
+  ('straight two-tile w, #adjacent convex corners', 1, '#of them in J_{k(w)}', 0, 'w in J_{k(w)}', False) 456
+  ('straight two-tile w, #adjacent convex corners', 1, '#of them in J_{k(w)}', 0, 'w in J_{k(w)}', True) 16
+  ('straight two-tile w, #adjacent convex corners', 1, '#of them in J_{k(w)}', 1, 'w in J_{k(w)}', False) 2616
+  ('straight two-tile w, #adjacent convex corners', 1, '#of them in J_{k(w)}', 1, 'w in J_{k(w)}', True) 1416
+  ('straight two-tile w, #adjacent convex corners', 2, '#of them in J_{k(w)}', 0, 'w in J_{k(w)}', False) 16
+  ('straight two-tile w, #adjacent convex corners', 2, '#of them in J_{k(w)}', 0, 'w in J_{k(w)}', True) 72
+  ('straight two-tile w, #adjacent convex corners', 2, '#of them in J_{k(w)}', 1, 'w in J_{k(w)}', False) 80
+  ('straight two-tile w, #adjacent convex corners', 2, '#of them in J_{k(w)}', 2, 'w in J_{k(w)}', False) 200
+  straight: ('joint', (28, (7, 20)), 2, (-2, -1))
+  straight: ('joint', (28, (7, 20)), 3, (4, 1))
+  straight: ('joint', (28, (7, 20)), 4, (4, 0))
+  straight: ('joint', (28, (7, 20)), 4, (3, -2))
+  straight: ('joint', (28, (7, 20)), 4, (4, 1))
+  straight: ('joint', (28, (7, 20)), 5, (-2, -1))
+  straight: ('joint', (28, (7, 20)), 5, (-2, 0))
+  straight: ('joint', (28, (7, 20)), 5, (-1, 2))
+  straight: ('arc end', (28, (7, 20)), (-2, -1))
+  straight: ('arc end', (28, (7, 20)), (4, 1))
+  straight: ('joint', (28, (7, 36)), 2, (-3, -2))
+  straight: ('joint', (28, (7, 36)), 2, (-4, 1))
+  straight: ('joint', (28, (7, 36)), 2, (-4, 0))
+  straight: ('joint', (28, (7, 36)), 3, (2, -1))
+  straight: ('joint', (28, (7, 36)), 3, (1, 2))
+  straight: ('joint', (28, (7, 36)), 3, (2, 0))
+  straight: ('joint', (28, (7, 36)), 4, (2, -1))
+  straight: ('joint', (28, (7, 36)), 5, (-4, 1))
+  straight: ('arc end', (28, (7, 36)), (2, -1))
+  straight: ('arc end', (28, (7, 36)), (-4, 1))
+RESULT (candidate claim: no joint or arc end is a straight boundary point): REFUTED (expected; see LAP 14.1)

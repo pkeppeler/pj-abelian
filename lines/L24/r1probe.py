@@ -1,5 +1,8 @@
 # L24 copy of L21 r1_check.py (ae0587d) with a PROBE block (marked "PROBE (L24)"): boundary-path distances from x to
-# the joints of its own direction. Run with L21_DIR set as in the _h line (a read-only worktree of L21 ae0587d).
+# the joints of its own direction. STEP 2 block (marked "STEP 2 (L24)"): each own-direction joint j at boundary distance 1
+# from x is classified as a vertex of the parent-level tiling (X's level-1 tiling for base states and one-owner
+# entries; the C_i string tiling, ct_tile_at footprints, after a generic step): owners of the 4 squares at j.
+# Logs r1step2_300.log, r1step2_600.log (STEP2 counts; NONEND = every joint that is not a triple point). Run with L21_DIR set as in the _h line (a read-only worktree of L21 ae0587d).
 """L21 r1_check.py (JC.md sec. 2.32): direct certificate of (R1) by L27's rho/kappa construction (lines/L27/joints.py,
 logic copied read-only: crossed faces of the C_i string along pi_u, rho(F) = common vertex of the three footprints).
 For every GENERIC state (C, x, {s1, s2}) met on a (P) trace (base or intermediate, as in f1_omega2.py), with u the
@@ -35,7 +38,7 @@ sys.path.insert(0, os.path.join(_h, "..", "L27")); sys.path.insert(0, os.path.jo
 from boundary_check import *
 from corner_tower import ct_predict, ct_string, ct_edges, ct_tile_at
 
-PROBE = Counter()
+PROBE = Counter(); CTX = []; STEP2 = Counter(); OTHER = []
 def main():
     K = int(sys.argv[1])
     quads, units, globs, laps, fd, get = build_all(K)
@@ -101,11 +104,13 @@ def main():
                 A = W[Ai]
                 sq2 = tuple(sorted(gs(s, A["t"]) for s in sq4 if owners[s][0] == Ai))
                 base.append((kind, A["C"], gs(x, A["t"]), sq2))
+                CTX.append((q, W, x, Ai, [owners[s][0] for s in sq4], A["t"]))
     Omega = defaultdict(set)
     for kind, C, x, sq2 in base: Omega[C].add((x, sq2))
     st[("base states", tuple(Counter(b[0] for b in base).most_common()))] += 1
-    for kind, C, x, sq2 in base:
+    for bi, (kind, C, x, sq2) in enumerate(base):
         word = ""; state = (C, x, sq2); lvl = 0; outcome = None
+        ctx_ = (CTX[bi][1], CTX[bi][3], CTX[bi][5], "base (X level-1 tiling)")
         while True:
             C, x, sq2 = state; t_ = ctype(C); word += t_
             if lvl > 0 and C in Omega:
@@ -137,11 +142,69 @@ def main():
                                 if w_ in tgt: dists.append(seen_[w_])
                     fr_ = nf_
                 PROBE[("dist to nearest two joints of own direction", tuple(sorted(dists)[:2]), "lvl", lvl)] += 1
+                # STEP 2 (L24): identify each own-direction joint at boundary distance 1 from x as a vertex of the
+                # parent-level tiling (ctx_ = parent world, index of the tile, its translation; set on base and
+                # one-owner entries, None after a generic step).
+                if ctx_ is None:
+                    STEP2[("ENTRY", "via generic step (no parent-level tiling)", "lvl", lvl)] += 1
+                else:
+                    WX, Ai, tA, how = ctx_
+                    STEP2[("ENTRY", how, "lvl", lvl)] += 1
+                    xX = ga(x, tA)
+                    def own1(s_):
+                        o_ = [i_ for i_, p_ in enumerate(WX) if p_["depth"] == WX[Ai]["depth"] and s_ in p_["sq"]]
+                        if not o_: return "out"
+                        if len(o_) > 1: return "overlap"
+                        return o_[0]
+                    labs = lambda o_: o_ if isinstance(o_, str) else str(WX[o_]["lab"])
+                    ox = [own1(s_) for s_ in sqs_at(xX)]
+                    nj1 = 0
+                    for d_ in N4:
+                        jA = ga(x, d_)
+                        if jA not in tgt: continue
+                        nj1 += 1
+                        j = ga(jA, tA)
+                        edge_sq = [s_ for s_ in sqs_at(xX) if s_ in sqs_at(j)]
+                        eo = [own1(s_) for s_ in edge_sq]
+                        if Ai not in eo or len(set(eo)) != 2:
+                            typ = "edge x-j not on boundary of A"; Nn = None
+                        else:
+                            Nn = [o_ for o_ in eo if o_ != Ai][0]
+                            oj = [own1(s_) for s_ in sqs_at(j)]
+                            cj = Counter(oj); nA = cj[Ai]
+                            if len(cj) >= 3: typ = "END of A|N (triple point), A has %d square(s) at j%s" % (nA, ", A corner" if nA != 2 or oj[0] == oj[2] or [o_ == Ai for o_ in oj] in ([True, True, False, False], [False, True, True, False], [False, False, True, True], [True, False, False, True]) and False else "")
+                            elif nA == 1: typ = "corner of A|N, A convex"
+                            elif nA == 3: typ = "corner of A|N, A reflex"
+                            elif oj[0] == oj[2]: typ = "pinch (diagonal)"
+                            else: typ = "straight interior of A|N"
+                        third = [o_ for o_ in ox if o_ != Ai and o_ != Nn]
+                        dd = "along A|N, away from x"
+                        key = ("TYPE", typ)
+                        STEP2[key] += 1
+                        STEP2[("TRIPLE (A, N, third)", labs(Ai), labs(Nn) if Nn is not None else "-", labs(third[0]) if third else "-", typ)] += 1
+                        if not typ.startswith("END") and len(OTHER) < 100000:
+                            OTHER.append((how, lvl, C, x, d_, labs(Ai), labs(Nn) if Nn is not None else "-", typ, [labs(own1(s_)) for s_ in sqs_at(j)]))
+                    STEP2[("number of distance-1 own-direction joints", nj1)] += 1
                 if (inA or inJ) and len(fails) < 8: fails.append(("R1", C, x, inA, inJ))
                 preds = [ct_predict(quads, units, get, q, ks[0], s) for s in sq2]
                 if not all(preds) or preds[0] != preds[1] or preds[0][0][0] <= 1:
                     outcome = "FAIL generic step (squares not in one c_i>1 string tile)"; break
                 Ci, j, n, t = preds[0]
+                # L24 step 2: parent-level tiling after a generic step = the C_i lattice tiles along and next to the
+                # string (footprints by ct_tile_at, in T_Y's frame); A = the string tile P_j holding s1, s2.
+                u_ = q.nb[ks[0]][0]
+                Dm_ = ga(q.D, gs(u_, gi(u_))); Dp_ = ga(q.D, ga(u_, gi(u_)))
+                path_ = ct_string(quads, Ci, Dm_, Dp_, q.C)
+                E2_ = [gk(2, e) for e in ct_edges(quads, Ci, q.C)]
+                Dcs_ = list(path_) + sorted({ga(P_, e_) for P_ in path_ for e_ in E2_} - set(path_))
+                WS = []
+                for ii_, Dc_ in enumerate(Dcs_):
+                    tt_, fp_ = ct_tile_at(get, units, Ci, Dc_)
+                    if fp_ is None: continue
+                    WS.append({"sq": fp_, "depth": 1, "lab": ("string P%d" % ii_) if ii_ < len(path_) else "off-string", "t": tt_})
+                Ai_ = [ii_ for ii_, p_ in enumerate(WS) if p_["t"] == t and all(s_ in p_["sq"] for s_ in sq2)]
+                ctx_ = (WS, Ai_[0], t, "generic step (C_i string tiling)") if len(Ai_) == 1 else None
+                if ctx_ is None: STEP2[("generic-step entry: string tile of s1,s2 not identified",)] += 1
                 state = (Ci, gs(x, t), tuple(sorted(gs(s, t) for s in sq2))); lvl += 1; continue
             WY = world(C)
             k1 = [i for i, p in enumerate(WY) if p["pid"] == 0]
@@ -150,6 +213,7 @@ def main():
             if common:
                 S = WY[sorted(common)[0]]
                 if t_ == "F" and lvl > 0: st[("Ford one-owner step below the base level",)] += 1; outcome_note = True
+                ctx_ = (WY, sorted(common)[0], S["t"], "one-owner step from " + t_)
                 state = (S["C"], gs(x, S["t"]), tuple(sorted(gs(s, S["t"]) for s in sq2))); lvl += 1; continue
             if t_ == "D": outcome = "FAIL Diamond split"; break
             sg = sorted(WY[o[0]]["lab"][1] for o in own)
@@ -166,6 +230,8 @@ def main():
 
 def _p():
     for k_, v_ in sorted(PROBE.items(), key=str): print("PROBE", v_, k_)
+    for k_, v_ in sorted(STEP2.items(), key=str): print("STEP2", v_, k_)
+    for o_ in OTHER: print("NONEND", o_)
 import atexit; atexit.register(_p)
 if __name__ == "__main__":
     main()
