@@ -1,0 +1,77 @@
+ford_base.py: K = 600
+  ('centre', 'A type', 'F', 'A at x', 'split same-sign', 'X parents', 'FFF') 136
+  ('centre', 'A type', 'F', 'A at x', 'split same-sign', 'X parents', 'FFU') 80
+  ('centre', 'x - corner(A) in (q, q1, q2)', ('0', 'q1')) 27
+  ('centre', 'x - corner(A) in (q, q1, q2)', ('0', 'q2')) 27
+  ('centre', 'x - corner(A) in (q, q1, q2)', ('q', 'q1')) 27
+  ('centre', 'x - corner(A) in (q, q1, q2)', ('q', 'q2')) 27
+  ('centre', 'x - corner(A) in (q, q1, q2)', ('q1', '0')) 27
+  ('centre', 'x - corner(A) in (q, q1, q2)', ('q1', 'q')) 27
+  ('centre', 'x - corner(A) in (q, q1, q2)', ('q2', '0')) 27
+  ('centre', 'x - corner(A) in (q, q1, q2)', ('q2', 'q')) 27
+  ('junction, Ford A', 'A slot index', 1, 'c4(X) = 0', True, 'X parents', 'FFF') 136
+  ('junction, Ford A', 'A slot index', 1, 'c4(X) = 0', True, 'X parents', 'FFU') 80
+  ('junction, Ford A', 'A slot index', 2, 'c4(X) = 0', False, 'X parents', 'DFU') 4
+  ('junction, Ford A', 'A slot index', 2, 'c4(X) = 0', False, 'X parents', 'DFg') 16
+  ('junction, Ford A', 'A slot index', 2, 'c4(X) = 0', False, 'X parents', 'FFg') 132
+  ('junction, Ford A', 'A slot index', 2, 'c4(X) = 0', False, 'X parents', 'FUg') 180
+  ('junction, Ford A', 'A slot index', 2, 'c4(X) = 0', False, 'X parents', 'Fgg') 72
+  ('junction, Ford A', 'A slot index', 2, 'c4(X) = 0', True, 'X parents', 'FFF') 68
+  ('junction, Ford A', 'A slot index', 2, 'c4(X) = 0', True, 'X parents', 'FFU') 40
+  ('junction, Ford A', 'A slot index', 3, 'c4(X) = 0', False, 'X parents', 'DFU') 4
+  ('junction, Ford A', 'A slot index', 3, 'c4(X) = 0', False, 'X parents', 'DFg') 16
+  ('junction, Ford A', 'A slot index', 3, 'c4(X) = 0', False, 'X parents', 'FFg') 132
+  ('junction, Ford A', 'A slot index', 3, 'c4(X) = 0', False, 'X parents', 'FUg') 180
+  ('junction, Ford A', 'A slot index', 3, 'c4(X) = 0', False, 'X parents', 'Fgg') 72
+  ('junction, Ford A', 'A slot index', 3, 'c4(X) = 0', True, 'X parents', 'FFF') 68
+  ('junction, Ford A', 'A slot index', 3, 'c4(X) = 0', True, 'X parents', 'FFU') 40
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('0', 'other')) 52
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('0', 'q1')) 1
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('0', 'q2')) 1
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('other', '0')) 52
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('other', 'q')) 52
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('q', 'other')) 52
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('q', 'q1')) 1
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('q', 'q2')) 1
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('q1', '0')) 1
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('q1', 'q')) 1
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('q2', '0')) 1
+  ('junction, Ford A', 'c4=0', 'slot', 1, 'x - corner(A) in (q, q1, q2)', ('q2', 'q')) 1
+  ('junction, Ford A', 'c4=0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('0', 'q1')) 10
+  ('junction, Ford A', 'c4=0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('0', 'q2')) 17
+  ('junction, Ford A', 'c4=0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q', 'q1')) 18
+  ('junction, Ford A', 'c4=0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q', 'q2')) 9
+  ('junction, Ford A', 'c4=0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q1', '0')) 18
+  ('junction, Ford A', 'c4=0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q1', 'q')) 10
+  ('junction, Ford A', 'c4=0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q2', '0')) 9
+  ('junction, Ford A', 'c4=0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q2', 'q')) 17
+  ('junction, Ford A', 'c4=0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('0', 'q1')) 18
+  ('junction, Ford A', 'c4=0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('0', 'q2')) 9
+  ('junction, Ford A', 'c4=0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q', 'q1')) 10
+  ('junction, Ford A', 'c4=0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q', 'q2')) 17
+  ('junction, Ford A', 'c4=0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q1', '0')) 10
+  ('junction, Ford A', 'c4=0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q1', 'q')) 18
+  ('junction, Ford A', 'c4=0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q2', '0')) 17
+  ('junction, Ford A', 'c4=0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q2', 'q')) 9
+  ('junction, Ford A', 'c4>0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('0', 'q1')) 64
+  ('junction, Ford A', 'c4>0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('0', 'q2')) 37
+  ('junction, Ford A', 'c4>0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q', 'q1')) 66
+  ('junction, Ford A', 'c4>0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q', 'q2')) 35
+  ('junction, Ford A', 'c4>0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q1', '0')) 66
+  ('junction, Ford A', 'c4>0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q1', 'q')) 64
+  ('junction, Ford A', 'c4>0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q2', '0')) 35
+  ('junction, Ford A', 'c4>0', 'slot', 2, 'x - corner(A) in (q, q1, q2)', ('q2', 'q')) 37
+  ('junction, Ford A', 'c4>0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('0', 'q1')) 66
+  ('junction, Ford A', 'c4>0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('0', 'q2')) 35
+  ('junction, Ford A', 'c4>0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q', 'q1')) 64
+  ('junction, Ford A', 'c4>0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q', 'q2')) 37
+  ('junction, Ford A', 'c4>0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q1', '0')) 64
+  ('junction, Ford A', 'c4>0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q1', 'q')) 66
+  ('junction, Ford A', 'c4>0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q2', '0')) 37
+  ('junction, Ford A', 'c4>0', 'slot', 3, 'x - corner(A) in (q, q1, q2)', ('q2', 'q')) 35
+  ('junction, Ford A', 'world direction is the LINE direction', True, 'A at x', 'one-owner', 'A slot', (1, '+')) 108
+  ('junction, Ford A', 'world direction is the LINE direction', True, 'A at x', 'one-owner', 'A slot', (1, '-')) 108
+  ('junction, Ford A', 'world direction is the LINE direction', True, 'A at x', 'split same-sign', 'A slot', (2, '+')) 256
+  ('junction, Ford A', 'world direction is the LINE direction', True, 'A at x', 'split same-sign', 'A slot', (2, '-')) 256
+  ('junction, Ford A', 'world direction is the LINE direction', True, 'A at x', 'split same-sign', 'A slot', (3, '+')) 256
+  ('junction, Ford A', 'world direction is the LINE direction', True, 'A at x', 'split same-sign', 'A slot', (3, '-')) 256
