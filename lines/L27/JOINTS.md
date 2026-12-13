@@ -106,8 +106,8 @@ squares at x", is
 | L25 Lemma C2 | interior vertices of a touching path are owned by the two tiles only | [proved] | CHAINS.md sec. 1; 44db0ce |
 | UPRIME (G) | faces of the unit graph with diagonal δ have a unique common vertex ρ | [proved] | lines/L27/UPRIME.md sec. 1; b3b4bc8 (invariant δ: fbdb4ee) |
 | (PA) | interior string tiles are iterated subtiles (c_i > 1) | [proved given 8.1 concatenation] | L23 REPORT 9.4 (05a6de8); 8.1 concatenation by L23 10.7 + L27 STRINGS.md |
-| (PA_1) | the same at c_i = 1, with the invariant δ | [proved under δ; cert 600] | L23 REPORT 10.15(4) (2b70b5e and later) |
+| (PA_1) | the same at c_i = 1, with the invariant δ | [proved under δ; cert 600] | L23 REPORT 10.15(4) (82c66b7) |
 | 9.7 / DEC slopes | string offsets and slopes | [proved, symbolic] | L23 REPORT 9.4 (05a6de8) |
-| 1 - i slope step | consecutive unit string tiles are L\* | [proved], two proofs | L27 UPRIME.md sec. 5 (c7562d4); L23 REPORT 10.15(1) |
+| 1 - i slope step | consecutive unit string tiles are L\* | [proved], two proofs | L27 UPRIME.md sec. 5 (c7562d4); L23 REPORT 10.15(1) (82c66b7) |
 | Thm 7.4 / T3 / T4 | touching graph triangular; no vertex in four tiles (c > 1); touching triples | [cited, Annals] | L23 REPORT secs. 5, 7 |
 | STRINGS (U), (F), Corollary | string closed form | [proved; refereed R14 PASS] | lines/L27/STRINGS.md (dd04697 ff.) |
