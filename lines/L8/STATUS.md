@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 716 theorems/lemmas (regenerate with `./gen_axiomcheck.sh`) in `SandpileL8/` and `SandpileL8/Checker/`. Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 808 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3513 generated test instances (shards, separate CI job `instances`). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -249,6 +249,31 @@ Design note: polynomials are dense in the two variables `(s, w)` that every Y-si
 coefficient), rather than sparse multivariate; this keeps the kernel arithmetic simple and covers all of ystrict.
 First measurement: the largest band-0 leaf (Bernstein degree (24, 2)) checks in about 1 s of kernel time, against 35 s
 with `ring`-based certificates.
+
+## M4: every test of `ystrict_proof.py` on the 9 real pieces (`YPoints.lean`, `YTest.lean`, `YT/`, `YGeom.lean`): proved
+
+* `YPoints.lean`: 34 roles of the 26 named points (container vertices of P, L, R; hexagon vertices; grandchild
+  contacts). `pt_eq`: the actual Lean object at `r = s/(1-s)`, `dX = 1-q`, `dY = q` equals the script's homogeneous form
+  `(X/W, Y/W)` (`roleOK`, one kernel check per role); `wsg_pos`: each `W` has a certified constant sign.
+* `YTest.lean`: `TestP` / `TestN` (`sg · cross(b - a, d - c) > 0` / `≥ 0` for the actual objects on a dyadic sub-box of
+  a piece `q = Qn/Qd`, with the script's open edges); `testP_of`, `testN_of` (soundness: points, cross polynomial,
+  substitution `subst2q` with the piece's certified powers, Bernstein tree); `piece_facts` (`0 < q < 1` on the piece).
+* `YT/Piece*.lean` (9 pieces: band 0, last band, curves `j = -3..3`) and `YT/T*.lean`: **3513 theorems**, every test
+  instance the script's certificates use (recorded by re-running the script, `tools/checker/m4_extract.py`):
+  400 strict, 3113 nonnegative; S1-S4 (108 relation-pieces), fan tests (27 three-arc, 27 strict), Lemma Y (ii)/(iii)
+  (1237). Each is `testP_of`/`testN_of` + one `decide +kernel`. The flint leaf polynomials are not used: the kernel
+  computes each test polynomial from the verified point forms.
+* `YGeom.lean`: `fanTri_of_orient`, `strictIn_of_tri` (S3 "one triangle" certificates); with `not_InU_of_line` (S1, S2,
+  S4 "line" certificates) these cover 81 of the 108 S1-S4 relation-pieces at the geometric level.
+* CI: the default target excludes `YT/`; job `instances` builds `SandpileL8/YTShard{0,1,2}.lean` and checks
+  `AxiomCheckYT{0,1,2}.lean` (27-36 min per shard). Kernel time per instance about 1-2.5 s; the floor is kernel integer
+  arithmetic (about 35-100 µs per `Int` operation). The generated files set `Elab.async false` (asynchronous elaboration
+  kept about 100 MB per kernel-reduction theorem alive).
+
+Not done: the relation-level statements (assembling the tests into `YStrict` components; 16 S3 "two triangles"
+certificates need one more lemma; 11 S1-S4 certificates of type `W` / `E_i` / near-centre and Lemma Y's region-type
+containment rest on "valid fan ⇒ winding 1", a paper lemma); the covering `RealParam ⇒` one of the 9 pieces.
+`YStrictTheorem` stays a statement.
 
 ## Phase C, the construction's corner integrals (`SandpileL8/Construction.lean`): proved; answers referee_2 issue 6
 
