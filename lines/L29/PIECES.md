@@ -271,6 +271,16 @@ the P_k / Y_k formulas on its outer layer, starting from the proved lower bound.
   - So a level determines everything below it exactly when its P_k and Y_k patches touch at the rung. That happens at
     some levels and not at others (at 3001: yes for k = 0, 1, 3, no for k = 2, 4). The deepest closing level still
     determines the whole corner below it.
+* Leak size against the level's scale (`leak_scale.py`, `results/leak_scale.jsonl`, k = 2):
+
+  | W | closing radius | P2 extent | Y2 extent | radius / P2 extent |
+  |---|---|---|---|---|
+  | 600 | 5 | 91 | 49 | 0.055 |
+  | 3001 | 31 | 465 | 376 | 0.067 |
+
+  The radius grows by 6.2x against 5.0x in W and 5.1x in the P2 extent. So the gap scales with the level, i.e. it is
+  proportional to W at fixed k [measured, two widths]. It is a continuum-scale interstice at the rung, filled by pieces
+  too small to be resolved at that level, not an O(1) lattice defect.
 * Upward (`up_fill.py`): fill everything above level 1, with the level-1 formulas as the only boundary data.
   - The fill is exact, and it recovers c = 409 (W = 600) and c = 2045 (W = 3001).
   - The region is 71.9% (600) and 72.2% (3001) of the quarter, i.e. Theta(W^2).
