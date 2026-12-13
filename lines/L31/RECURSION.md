@@ -202,6 +202,15 @@ piece).
   - k = 1: 10..45.
   So deep in the corner the mirror symmetry supplies the missing equation up to a finite digit. At the top it is
   broken by an amount proportional to the scale. Same picture as sec. 3.3b.
+* Why [proved for the boundary data; measured for the pieces]. In L29's coordinates U* = X(X - L) + v, both walls
+  carry zero data: U* = 0 on X = 0, and U* = X(X - L) + g = 0 on Y = 0. So near the corner the problem is X<->Y
+  symmetric; only the far boundary (centre line, band) breaks the symmetry.
+  - Under the swap, P_k = (2, 1, -k) and Y_k = (1, 2, -k) (U Hessians) map to each other.
+  - The W = 4800 families pair up: side-wall Farey (2, 1/q^2, -p/q) <-> Y-Ford (1/q^2, 2, -p/q);
+    P-Ford (1 + 1/q^2, 1, -p/q) <-> (1, 1 + 1/q^2, -p/q); and so on.
+  - Self-symmetric seam pieces occur, e.g. (1, 1, -1/8), (37/36, 1, -1/6) and (1, 50/49, -1/7).
+  - So delta_k measures the far-field asymmetry, which decays with depth. The seam closure (b) is the meeting of
+    the two mirror Farey trees on the diagonal.
 
 ### 2.5 The gap webs contain Ford-type LPS pieces at Farey fractions [measured] (`web_hessians.py`, about 3 min)
 * Sampling the textured regions at W = 1000 and 1100 (left half, rows < 0.45 W), exact averages over full period
