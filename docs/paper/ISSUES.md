@@ -399,3 +399,8 @@ were a classifier bug and are retracted, so 2228 is wrong. At c <= 600: 2576 row
 6.1-EDGE and (F2), using one [cert] hypothesis (0 of 656 rows) whose general argument is owed; 3400 even-s T4 rows
 canonical [cert], weak form proved for 3092 via K'; (EF-4) open. Paper row 29 updated. This row has changed three
 times in 20 minutes (2576, 2228, 2576 with a new caveat); it should be treated as volatile until refereed.
+
+**I7 (M). (R2) again (orchestrator 21:47Z; L23 M53, 49cbf39).** The owed hypothesis of I6 is proved as Lemma B
+(REPORT 11.18), not yet refereed (R15). 2576 rows: proved given IH + 6.1-EDGE + (F2) + RING + input (a). 3400 even-s T4
+rows: canonical [cert], weak form proved for 3092; weak-to-canonical bridge failed (L21 JC 2.45). (EF-4) open. Row 29
+marked volatile in the paper itself.
