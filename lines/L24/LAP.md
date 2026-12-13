@@ -105,7 +105,7 @@ C_i = (1, 1+2z) ... cyclically left-lattice adjacent"), attributed there to the 
   terms (R27 FIX 3). Annals implies this
   (Props. 5.4/5.5 [p.fordlattice, p.diamondlattice], the uniqueness sentence after Lemma 9.5, Lemma 9.2) but needs
   "g_pq on [0,q]^2 is a Def. 9.3 tile odometer with the E_i as subodometers", which it asserts and never proves
-  [R12 F4]. Status: **[proved, L23 11.26; referee R27 (referee_28), PASS WITH FIX]**. Earlier: [cited, implicit] +
+  [R12 F4]. Status: **[proved, L23 11.26; referee R27 in progress, items 1-2 PASS WITH FIX]**. Earlier: [cited, implicit] +
   [cert] (L23 annals_odo WEB, c <= 1500; R12 W check, all 948 FD circles to 1500).
 - Generic C0, x ∈ ∂T0. T0 + Λ is a tiling by discs in which each tile meets exactly the six tiles T0 ± v_{i0}, and
   for c0 > 1 no vertex lies in four tiles (Thm 7.4 and (T3) of Lemma 7.3 [cited]). So x lies in two or three tiles,
@@ -615,7 +615,7 @@ global extensions G_S). The transfer has three steps.
    FD-ID is the case σ = id: the sec. 9-10 tile odometer of a base circle, with its Def. 9.3 subtiles, is the sec. 4
    function on [0,q]^2 or T_k with the pieces E_i or D_lo, D_hi, U, up to a grid rotation, a harmonic quadratic and
    affine terms (R27 FIX 3).
-   - Status: **[proved, L23 11.26; referee R27, PASS WITH FIX]**. Previously [cited, implicit] (Props. 5.4/5.5, Lemma
+   - Status: **[proved, L23 11.26; referee R27 in progress, items 1-2 PASS WITH FIX]**. Previously [cited, implicit] (Props. 5.4/5.5, Lemma
      9.2, the uniqueness sentence after Lemma 9.5).
    - [cert] L23 annals_odo WEB to c <= 1500, and `fdtable.py 400` run on the sec. 9-10 construction itself, all
      orientations.
@@ -667,7 +667,7 @@ check].**
   - sec. 11a (4d9d973): PASS, with R14's own z3 probes and an exact key-set match at k = 41..160;
   - sec. 11b (6d47d00): **final verdict PASS**, all fixes resolved.
 - **Status: [proved for all k >= 2], conditional on the transfer.** That is FD-ID for the base circles (PROOFMAP N8;
-  now [proved], L23 11.26, R27 PASS WITH FIX) plus equivariance under ρ and the shifts (L23 10.4 sketch; shifts
+  now [proved], L23 11.26; referee R27 in progress, items 1-2 PASS WITH FIX) plus equivariance under ρ and the shifts (L23 10.4 sketch; shifts
   proved in sec. 5.3). So N17's Diamond-corner entry is P given N8 and the equivariance.
 Setting:
 - C_k is a Diamond circle, k >= 2, with tile T_k.
