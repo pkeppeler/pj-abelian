@@ -1,0 +1,6 @@
+   E2 finite level comps of G_S - G_S': 0 8640
+   E2 pairs tested 8640
+   T1 u_S at U \ T(S): >0 3664
+   T1 u_S on dT0 \ T(S): 0 18896
+   T1 u_S on dT0 \ T(S): >0 73856
+K = 300 MARG = 8 time 168.8s
