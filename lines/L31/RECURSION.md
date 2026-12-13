@@ -5,7 +5,7 @@ the stated data; [conjecture]; [cited]. Data dependency: every [cert] on the tab
 (L16 NOTES sec. 2) and, where it says so, the completeness of extract.py's cell list (cells of area >= 8, at most 8 per
 piece).
 
-## 0. Status (milestone 2)
+## 0. Status (milestone 3)
 
 * Table: certified v_inf for every W in 3..1479, contiguous (data/feats.jsonl.gz, data/table.tsv). The run to 2964 is
   still going. Each row holds the centre column data (c, MY, b, yd, pd, s0) and the integer cells of the side-wall and
@@ -32,15 +32,24 @@ piece).
   - Collision certificates exclude every low-information class tried (sec. 3.2).
   - There is no Pisot base among the natural candidates (sec. 3.5). That excludes only finite-transducer normalisation
     of greedy beta-expansions, not the nested ladder recursion.
-* **The remaining wall, stated precisely.** What fixes the one free integer per ladder level? The equations come only
-  from piece contacts, and the contact graph is a ladder, so the missing equation must come from the textured web
-  filling each quadrilateral gap (Y_k, Y_{k+1}, P_{k+1}, P_k). In the continuum this gap is the Farey segment of
-  L10/L12's seam between ladder levels k and k+1.
-  - [measured, sec. 2.5] The largest web pieces are periodic LPS pieces with Hessians (-1 + 1/q^2, 1, -p/q) (P side)
-    and (-2 + 1/q^2, 2, -p/q) (Y side). The ladder pieces are the q = 1 members.
-  - [conjecture] The integer adjacency rules for these Ford-type pieces along the Stern-Brocot tree (the Annals
-    9.6 / (UA) / (E) statements L21-L27 work on) supply the missing equation. If so, c(W) is computable by a nested
-    recursion of depth O(log W) per gap over O(log W) gaps.
+* **Exact local laws for all pieces (sec. 2.7)** [cert on L29's exact records at W = 600 (45) and W = 4800 (563); Farey generation also at W = 1000].
+  - Every piece version has an envelope E = quadratic + affine + o, with o a constant per Hessian family (min p for
+    Ford-type pieces).
+  - Touching versions have zero saddle of E_i - E_j (44 pairs at W = 600).
+  - Wall-touching side-wall versions have min_Y E(0, Y) = -1/8.
+  - The gap webs contain Ford-type Farey pieces (sec. 2.5); the ladder pieces are their q = 1 members.
+  - Farey pieces are generated from their two parents and the wall by these laws, with a geometric branch rule.
+* **The remaining wall, stated precisely.** What fixes the one free integer per ladder level? The local laws
+  generate the Farey web from the ladder, but they do not fix the ladder's free integer.
+  - Integrality does not fix it either [cert, W = 600 and 1000]. When the free integer has the "wrong" residue, an
+    extra sub-patch (defect line) appears and gives an integral parent.
+  - With L29's Theorem 3 and binding cells, the free integer is fixed by global minimality: each version lies weakly
+    above U* on its whole domain, an inequality system, not an equation.
+  - [conjecture, counting] If the full contact graph triangulates, the equation system is globally rigid (circle
+    packing type) although every local solve is free.
+  - So a polylog recursion for c(W) needs global admissibility to be decidable along the chain P0 -> P1 -> ... with
+    O(1) work per level. Open. The test is whether the cells that rule out the wrong family members lie within O(1) of
+    the contact points (asked of L29).
 * **No predictions pre-registered**, including W = 28800: no candidate fits the table yet.
 
 ## 1. Pipeline (all under lines/L31/)
@@ -73,7 +82,8 @@ piece).
   - P1 in the table is the largest tangent cell. For (C), use the tangent cell that touches P0 (contact_rules.py
     does this).
 * Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `classify_failures.py` (3 min), `web_hessians.py` (3 min),
-  `w600_contacts.py` and `w600_overdet.py` (read L29's lines/L29/data/w600_pieces.json; 5 min).
+  `w600_contacts.py` and `w600_overdet.py` (read L29's lines/L29/data/w600_pieces.json; 5 min), `q2_extract.py`,
+  `big_check.py` (W = 4800, 15 min).
 * Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`, `units.py` (needs `pip install cypari2`).
 * Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
   (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
@@ -215,7 +225,7 @@ piece).
   piece and its two Farey parents (for q = 2, the ladder pieces themselves), applied down the Stern-Brocot tree. That
   is the Annals Lemma 9.6 / (UA) / (E) circle of statements that L21-L27 are proving. [conjecture]
 
-### 2.7 Exact local laws for ALL pieces, on L29's exact W = 600 records [cert on L29 1b959e9's data] (`w600_contacts.py`, `w600_overdet.py`)
+### 2.7 Exact local laws for ALL pieces, on L29's exact records at W = 600 and 4800 [cert on L29's data] (`w600_contacts.py`, `w600_overdet.py`)
 * Setting: L29's records give each piece version as U = quadratic + beta.(X,Y) + gamma + p, with p periodic, mean 0.
 * Envelope: E = quadratic + beta.(X,Y) + gamma + o, with one constant o per Hessian family:
   - o = min p for the Ford-type families: -3/16 for q = 2, -8/27 for q = 3;
@@ -227,10 +237,39 @@ piece).
   ladder-Farey, Farey-Farey (e.g. (0,1/4,-1/2)-(0,1/9,-1/3)), and P-Ford-ladder. For q = 1 it is R2.
   - Each non-ladder record has a single o_eff fitting all its contacts, except two versions (#29, #33) that are off by
     an integer.
+* **Second scale, W = 4800** [cert on L29 de4b58b's true-patch data lines/L29/data/w4800_patches.json: 563 records,
+  every owned cell checked against the verified identity]. `w600_contacts.py <path>` gives:
+  - (R1') all 90 side-wall records reaching X <= 30 have min_Y E(0, Y) = -1/8;
+  - (R2') with one offset per Hessian family, 1139 zero-saddle pairs.
+  - Offset per family: o = min p + shift(family). shift = 0 for the Ford-type families (trace 1/q^2). Otherwise
+    shift = 1/24 (trace 1/12), 1/16 (trace 1/24), 3/40 (trace 1/40), 9/128 (trace 1/64), 2/33, 1/19, 1/26, 1/28,
+    6/73, 7/88, 7/144, ...; a few families have an integer-sized shift.
+  - Only 2 of these families have a record that disagrees, by exactly 1.
+  - 335 pairs have 0 < |saddle| < 1; these are presumably non-touching neighbours.
+  - At W = 600: 58 zero-saddle pairs with per-family offsets; one family with a record off by 1 or 7/8.
+* Generator for L29 (`rgen.py`): generate_versions(child_A, parents, child_o, walls) returns all rational
+  (beta, gamma) from three conditions, and branch_rule() applies the geometric + integrality rule. The self-test
+  reproduces L29's record #11 at W = 600 as the unique kept branch.
 * Generation [cert]: solving (R1') plus zero saddles with P0 (record #0) and P1 (record #3 or #6) for the Q(1/2)
   piece gives 4 rational solutions. One is exactly L29's record #11, (-827/2, -76, 92415/8). So the side-wall
   Farey pieces are generated from their two parents and the wall, up to a finite branch choice. This is an
   Apollonian/Descartes-type recursion down the Stern-Brocot tree.
+* Branch rule, tested at two widths [cert] (`q2_extract.py`; the W = 1000 piece extracted from hs.c's v_inf).
+  - Among the 4 rational solutions, the realised one is the unique solution whose wall contact lies strictly between
+    the two parents' wall contacts, whose two parent contacts have x > 0, and whose beta has denominators <= 2
+    (x) and <= 4 (y).
+  - W = 600 (L29 #11): (-827/2, -76, 92415/8).
+  - W = 1000: (-1379/2, -126, g = 254015/8), generated from (wall, P0 tangent, P1 tangent (-497, -325)).
+* Integrality does NOT pin the free ladder integer [cert, two widths].
+  - Let the tangent P1 cell run over its family B1 (A1 from the P0-P1 zero saddle) and generate Q(1/2) with the
+    branch rule. beta_x has denominator 6, 1, 6, 3, 2, 3, 6, 1, 6 as B1 steps by 2, a period of 6 in B1.
+  - W = 1000: admissible denominators occur for B1 in {-331, -325, -319}. The true B1 = -325 is one of them.
+  - W = 600: the true c-cell (B1 = -195) generates a NON-integral Q(1/2), beta_x = -1241/3. The realised Q(1/2) (#11)
+    is the child of a different P1 sub-patch, #6 = (-298, -194), which does not touch P0's tangent cell.
+  - So when the residue of B1 is "wrong", an extra P1 sub-patch (a defect line) appears and supplies an integral
+    parent. The web adapts through sub-patch multiplicity instead of constraining B1.
+  - This matches L29 (Theorem 3, binding cells): the free integer is fixed by global minimality (an inequality
+    system), not by a local equation.
 * Does a 4-contact gap piece over-determine the ladder? Example: the trace-1/12 piece T touching P0, P1, Q(1/2) and
   Q(1/3). Inconclusive (see w600_overdet.py): branch ambiguity, and T touches a different Q(1/2) version than the one
   generated from (wall, P0, P1). Deciding it needs the version/defect combinatorics, which L29's system has.
@@ -387,10 +426,13 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
     That matches what the ladder shows: one rounding digit per level (sec. 2.4).
 
 ## 4. Next steps
-1. Finish the table to 2964 and rerun everything on it.
-2. Gap webs. In the quadrilateral gap (Y_k, Y_{k+1}, P_{k+1}, P_k), extract the largest web pieces (periodic textures;
-   at W = 1000 their local period lattices have covolume 4, 9, 12, 16, 25, ...). Test whether their integer data plus
-   the contact rules fix the free integer per level. This is the Farey seam of L10/L12 in integer form.
-3. If a closed set of local equations appears, solve it level by level. Pre-register c(W) for unseen W, including
-   28800, before computing. Then prove the equations.
-4. The contact rules (R1, R2, ladder contact graph) are local equations for L29's piece-level system. Relay suggested.
+1. With L29's binding cells (binding_600.jsonl): find which cells exclude the wrong members of the P1 family, and
+   whether they lie within O(1) of the P0-P1 cross point. If they do, the free integer per level is decided by a local
+   inequality test, and the ladder recursion (O(log W) levels, each with a Farey generation step of depth O(log W)) is
+   a candidate polylog algorithm. Pre-register c(W) only then.
+2. Seam closure (b): the P-side and Y-side Farey trees meet at the seam through the trace-1/12 family. Write its
+   zero-saddle equations with o = min p + 1/24 and test them as a predictor of the realised branches at W = 600 and
+   1000, as in sec. 2.7.
+3. Proofs: R1, R2, (C) are identities given the rules. The rules themselves (tangency at -1/8, zero-saddle contact of
+   envelopes) are [cert]/[measured] and need a proof, presumably from least action and the LPS odometer structure
+   (L23, L27).
