@@ -258,11 +258,50 @@ This is the general form of referee 5's sec. 3.3 table. The Ford case is the spe
   offsets, consecutive copies overlapping in exactly one shared sub-piece). This is only [cert] (c <= 1500). A proof of
   G2-G5 for chains is useful only together with it.
 
-**Referee 8** (docs/referee_8.md sec. 6, as relayed by the orchestrator; the report was not on the remote when this was
-written, so I have not read it). For single tiles (k = 1) it proved G2, G3 and G4, and G5 without overlap. G5 with
-overlap is reduced to the case where the set of deficit points X has |X| = 2.
+**Single tiles (k = 1): referee 8's proofs** (docs/referee_8.md sec. 6; run log
+analysis/referee_8/ref8_tiles_1500.log, on claude/sleepy-newton-ik980m).
 
-**Single tile (k = 1): my sketch, superseded by referee 8's proofs above.**
+Inputs:
+- Lemma 7.3 (T1): tiles are discs, and T_0 \ T_i^± is a tile.
+- T6 and its proof: the subtiles overlap only in T_1^+ ∩ T_1^- =: Q, which is a tile (Q_4^- = S_4^+) or empty.
+- Lemma 10.3.
+- Def. 7.1: ρ, the rotation by 180° about c_0 = cent(T_0), swaps T_i^+ and T_i^-.
+
+Results:
+- **G2 [proved].** Z^c is the vertex set of the closure of the complement of I(T_0), which is connected.
+- **G3 [proved].** A subtile with all footprint vertices interior to T_0 would make T_0 \ T_i^± an annulus,
+  contradicting T1.
+- **G4 [proved].** By a local arc analysis at y (no pinch vertices in disc tiles):
+  - without overlap at y: s = k, so d = 1[y = c_0];
+  - with overlap: the only d = 1 points are seam tips (k = 2, s = 1) and corners (k = 2 + j, s = 1 + j);
+  - c_0 is not in W in the overlap case (Brouwer: c_0 ∈ I(Q)).
+
+  So without overlap the only possible d = 1 point is c_0. With overlap, the d = 1 set is exactly
+  X = W ∩ foot(Q).
+- **G5.**
+  - Without overlap: [proved], since there is at most one d = 1 point in all of W.
+  - With overlap: reduced to |X| = 2. ρ preserves Σ, and a ρ-invariant tree component would need a ρ-fixed vertex
+    or a reversed edge at c_0, both excluded. So y and ρy always lie in different components, and |X| = 2 (one
+    ρ-orbit) gives G5.
+  - The referee could not derive "exactly two" from the quoted Annals statements. It needs the double-decomposition
+    picture.
+- **[cert]** The referee's own implementation (`ref8_tiles.py`, sharing no code with this line) checks every step for
+  all 378,980 single-copy clusters with c <= 1500:
+  - for all **129,912 overlapping single-tile clusters, |X| = 2** (one ρ-orbit), and c_0 is neither in W nor the
+    midpoint of a Σ-edge;
+  - for the 249,068 without overlap, the d = 1 set lies in {c_0}.
+
+So for k = 1, G1-G4 are proved and G5 is proved up to |X| = 2, which is [cert] to c <= 1500. My "four internal
+faces" sketch below is not needed for this route.
+
+The referee also reproduced this line's certificates independently (referee 8 sec. 5):
+- `ref8_tiles.py` 600: all 1,228 circles, odometer match 1,228/1,228;
+- the c <= 1500 cluster counts equal `stepA.log` exactly.
+
+For chains the ρ-argument does not transfer directly: a k-chain has one 180° symmetry but up to k centres and
+2(k-1) seam tips or corners. The referee agrees that (L1)-(L3) are the right statements and that the gap is not proved.
+
+**Single tile (k = 1): my earlier sketch (superseded by the proofs above).**
 - G2: I(T_0) is a disc.
 - G3: Lemma 7.3 (T1) says T_0 \ T_i^± is a tile. A subtile disjoint from ∂T_0 would leave a hole.
 - G5: by the proof of Lemma 7.3 (the touching triples), the tiling of T_0 by T_1^+ \ Q_4, T_1^-, T_2^±, T_3^± has
