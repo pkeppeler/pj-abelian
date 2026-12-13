@@ -43,3 +43,4 @@ largest, patch whose formula holds there.
 - Every owned cell is checked against U* in exact integers.
 - Owner map: -1 where no patch formula holds (residue, creases, small or long-period pieces).
 - W = 3001 (L1 identity, H = 4502): 315 records, 2555884 of 3378751 quarter cells owned, c_last_nonband_row_Y = 2045.
+- W = 4800 (L1 identity, H = 7200): 563 records, 6776582 of 8640000 quarter cells owned, c_last_nonband_row_Y = 3271.
