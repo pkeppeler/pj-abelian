@@ -25,15 +25,16 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | DONE (e560ee2, 411fd6e; degenerate fans 0853b6f, merged): FI-Y B fixed by run (1210 rel.), FII-Y no issue |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | librarian, full network: SWEEP.md 8362265 merged; requests routed via orchestrator (its brief forbids direct contact; push only to its own branch) |
-| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | route A not closed (c9503e0 merged; rerun identical): P1 least-solution form + P2 arm reduction proved; staircase Lemma I fails e<d,n>=2; continuing (copy order, web order, finite interface types) |
+| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | writing up R5 Ford chain-induction repair (C1a_ford_repair.md) + reconciling with its Lemma I failure |
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | continuum-seeded exact generator (running) |
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | M2 merged (f4cbf7b): integer data fixed by half-integer contact points; no rounding rule; W-dependence ~ one rescaling mode tied to cap; large widths running |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d merged): c(W) certified to ~1460; exact rule c = f(axis Y0 moment) (orch-checked 141/141); predictions pre-registered (3762434); O(1) bound reduced to pointwise rate (N1) |
 | L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | DONE (42a7603 merged): Kaiser L_m measured = (2m+1)(1-1/tau) +-1.2; rho=1 needs only a Lemma G variant + cell-level rigidity (9.3a); general rho not a theorem |
 | L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | DONE (4cf8ea6, eca7420 merged): hierarchical per-interstice generation works; child integer data not fixed by parent at cusps (+-1-2); bend exponent 1.30564 |
 | R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c, 293d115, 9ef9116 merged): Theorem F B1+C1-C7; C1f sound; Annals Claim false as stated confirmed (A vs C1(a)(a2)); Ford q<=40 reimpl 490/490 |
-| R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | running: audit of L13 C1a_followup (counterexample vs Annals text, reduction lemma, certificate code, repair attempt) |
+| R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | DONE (ae5725f merged): Claim false as printed (v2-v4; no erratum), gap genuine; chain-induction repair for all Ford circles (q<=64 real, m<=40 synthetic); tile-free cert sound |
 | L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | milestone: Kaiser secs. 3-4 + u_1=u*_1 => lim L_m/2m = 1-1/tau (conditional, both directions); L_m = 2r_m-2 exactly [num]; writing up |
+| L20 | (launching) | claude/line-L20-maximality | general-circle maximality: chain induction for Annals Lemma 10.5 |
 
 ---
 
@@ -338,3 +339,15 @@ Tasks: (1) the rho = 1 Lemma G variant, written; (2) read Kaiser secs. 3-6 (the 
 central constant region, and quadratic growth beyond it from burning) and decide whether they combine with the continuum
 limit to give lim L_m/(2m) = 1 - 1/tau, both directions; (3) write the theorem with explicit dependencies (including
 C1(a), now under review), or report precisely what fails.
+
+## L20: maximality for general circles (repair of Annals Lemma 10.5)  (branch `claude/line-L20-maximality`, full network)
+
+Why: the lower half of the main theorem, and L19's answer to Kaiser's question, both need (a2), maximality of the
+Annals odometer for every circle of the band packing. Its published proof has a gap: the Prop. 4.3 Claim is false at
+q = 3 (L13 ad774f6; referees 4 and 5). Referee 5 repaired the Ford case by chain induction (docs/referee_5.md sec. 3;
+L13 writes it up). Non-Ford gasket circles are certified only to curvature 150.
+
+Task: extend the chain induction to the general tiles of Annals secs. 5-10 (Lemma 10.5): the analogue of Step A (arms of
+the web burn from anchored endpoints, using Lemmas 10.2-10.3 and the general tile topology of Lemma 7.3) and Step B
+(leftover interiors split into chains of smaller tiles). Test every candidate lemma exhaustively on real tiles before
+proving it; report the smallest counterexample to anything that fails.
