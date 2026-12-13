@@ -1,0 +1,10 @@
+=== seed.py W=9600 margin=0 corr=None fill=None tag=_m0 2026-12-13 15:20:31Z
+fills: 8223 trees, 368010 gaps (73s); fill failures 0
+polys rasterised 4s
+fills rasterised 186s
+uncovered cells set to the band bound: 3
+seed ready 260s
+9600x14400 (quarter 4800x7200): start had 84301 negative cells; 26989613770 topplings; odometer min 0 mean 780.9 max 1092252; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 259.9s wall 262s
+
+cell-for-cell vs ../L1/data/w9600_h14400.q.2bit.xz: True
+{"W": 9600, "H": 14400, "margin": 0.0, "corr": null, "tag": "_m0", "verified": true, "seed_seconds": 259.7986180782318, "qidc_wall": 262.00516986846924, "topplings": 26989613770, "odo_mean": 780.9, "odo_max": 1092252, "odo_min": 0, "cpu": 259.9, "seed_minus_U": {"max": 0, "mean": -780.9494725115741, "min": -1092252}, "matches_reference": true, "measure": {"W": 9600, "H": 14400, "cap": 6543, "crease_first_P0_row": 1813, "crease_last_Y0_row": 1811, "beta_crease": 0.18878241849807312, "S(0)": [0.5000000000000011, 0.18878241849807442], "gap_lattice(0)": -1.0489795812529401e-07, "S_lattice(0)": [4799.500000000011, 1811.5000000000125], "S(-1)": [0.20680137485677602, 0.1517029476096059], "gap_lattice(-1)": -7.24371570590826e-08, "S_lattice(-1)": [1984.4999999999065, 1455.4999999998263], "S(-2)": [0.09795854598477052, 0.08827205499423851], "gap_lattice(-2)": -6.353242376167054e-08, "S_lattice(-2)": [939.4999999997818, 846.499999999684], "beta_fit": 0.18878241849807442, "y0_fit": 0.6814394333923545, "y0^2+beta^2": 0.4999985029160752, "ratio_cap": 1.363125}, "maxrss_self_MB": 2191.9375, "maxrss_children_MB": 1677.25}

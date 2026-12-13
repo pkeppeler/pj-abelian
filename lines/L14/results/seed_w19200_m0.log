@@ -1,0 +1,6 @@
+=== seed.py W=19200 margin=0 corr=None fill=None tag=_m0 2026-12-13 16:13:12Z
+fills: 10007 trees, 369794 gaps (142s); fill failures 0
+polys rasterised 13s
+fills rasterised 233s
+uncovered cells set to the band bound: 9
+seed ready 377s
