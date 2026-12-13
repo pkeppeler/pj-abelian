@@ -761,3 +761,56 @@ input (a), and may not need the L+ route at all. The even-s family needs the nes
 - [proved] coverage: 2,228 rows at c <= 600 as claimed. More precisely, Proposition A + input (a) cover T5 and
   odd-s T4 rows away from the flag, for all circles, not only to 600.
 - The 2,228 count is the c <= 600 census of those rows.
+
+### 11.4 Addendum: L23 M51 (2361ec0) and the K' complex (6a02799), at head 1f0339a
+
+**(a) The L_Q offset condition: matches the definition. PASS.**
+- The write-up defines a T1+-placed tile as the full piece T1+ translated by μ ∈ L_Q (input (a)).
+- `annals_r2.py` at 2361ec0 now requires `inL(off)` before treating a C1 tile as T1+-placed.
+- Without it, a tile equal to T1^- + λ (λ ∈ L) also matched T1+'s shape at a non-lattice offset, because T1± are
+  translates of one C1 tile, so the Q4^- part was computed in the wrong frame.
+- The classification is unambiguous. By input (a), each placement equals exactly one of T1+ + L or T1- + L, so
+  2 w_1 ∉ L: `annals_r2_sym.log` lists a single piece per case.
+- M51's retraction of the 348 rows agrees with my independent local test (11.3), which had found the local
+  hypothesis true at all 348.
+
+**(b) The 2,576 count: correct, but only with Proposition A in its LOCAL form. PASS WITH FIX.**
+- A T1+-placed Z = (T~1+ + μ) ∪ (Q4^- + μ) is **never** a union of tilde cells: Q4^- + μ belongs to the T1^- + μ cell.
+  So Proposition A *as stated* (X, Y, Z unions of cells) does not apply to any row whose Z is T1+-placed, whatever x
+  is.
+- The new log has 656 such rows: 268 (T5, s = 0), 80 (T4, s = 3) and 308 (T4, s = 0, even, not in the 2,576).
+- Inside the 2,576, the 348 rows (268 + 80) follow only from the **local** form: "each member's squares at x lie in
+  cells contained in that member". Its proof is the same.
+- The local hypothesis at those 348 rows is [cert]. `annals_r2.py` records "tilde cell of Z's squares at x: T~1+ + μ
+  (inside Z)" (the exact local condition) and "x not on the Q4^- part" (a stronger vertex-level condition).
+- So:
+  - 2,228 rows follow from Proposition A as stated plus input (a);
+  - 348 rows follow from the local form plus the [cert] hypothesis "Z's squares at x lie in T~1+ + μ".
+  - Total 2,576 = 1,408 + 1,168. The count is right.
+- **FIX L23-A:** restate Proposition A locally and attach the [cert] hypothesis to exactly those 348 rows (it is
+  currently phrased as "applies verbatim unless ...", i.e. a local use of a globally stated proposition).
+
+**K' (6a02799, `annals_r2_rot.py`): the four claims PASS; the 308-row exclusion is sound. One NIT.**
+- *X = T_Q is a union of K'-cells.* T_Q is 90-degree symmetric (T2) and is the union of the six tilde cells at λ = 0,
+  so ρ(T_Q) = T_Q is the union of their images. Correct.
+- *Even-s Y is a union of K'-cells.* ρ(cell + λ) = ρ(cell) + iλ and iL = i·iΛ = Λ, so K' is Λ-periodic. Y = T_Q + u
+  with u = ±v_i0 ∈ Λ is therefore a union of K'-cells. Correct.
+- *Z is a K'-cell.* Rotating the s-placement back gives the (s - 1)-placement, which is a piece T_i^σ + L-vector by
+  input (a). The parents' tiles are 90-degree symmetric (T2 at the parents), so ρ of that piece is the C_i tile at
+  Z's centroid. Correct, **except** when the (s - 1) piece is the full T1+: then Z = ρ(T~1+ + λ) ∪ ρ(Q4^- + λ) is not
+  a single K'-cell.
+- *(F2) in K'.* K' is a rotated copy of a dual complex. The rotation acts on squares (the T2 / Brouwer step of
+  referee_17 sec. 1.2), so (F2) transfers (sec. 10). Correct.
+- *The 308 excluded rows.* The script's test is exact and global: every square of each member is covered, and every
+  covering cell is ⊆ the member. A row is kept only if all three members pass. So the 3,092 kept rows (1,392 s = 0,
+  1,700 s = 2) satisfy Proposition A's hypotheses as stated, and the 308 "NOT a union" rows are those with a failing
+  member. **Sound** (possibly conservative, by the same local remark as in (b)). The count 3,092 + 308 = 3,400 is
+  right.
+  - The script does not label the failing member as "the rotated Q4^- part". The label is L23's reading, consistent
+    with the Z clause above, and not separately checked by the script.
+- **NIT L23-K1.** `annals_r2_rot.py`'s docstring says the construction is "the same for ±90 degrees, since the
+  L-complex is invariant under the central symmetry". That is false at the overlap. σ fixes Q4^- = T1+ ∩ T1-
+  (REPORT 5.3) but maps the tilde convention (T1+ trimmed, T1- full) to the opposite one. The script fixes +90
+  degrees, so nothing depends on it. Delete the remark.
+- What K' proves is the **weak** (R2) (nested pieces are rotated Q-pieces, not Def. 9.3 subtiles), as L23 says.
+  `annals_r2_nest.log` records that the canonical nesting fails for these cells (6 FAILs), consistent with "weak".
