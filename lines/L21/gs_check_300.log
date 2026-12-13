@@ -1,0 +1,9 @@
+gs_check.py: K = 300, tiles with c > 4
+  ('Diamond', 'one subtile owns both', 'world tiles at x', 2) 40
+  ('Diamond', 'split (seam end)', 'world tiles at x', 3) 40
+  ('Ford', 'one subtile owns both', 'world tiles at x', 2) 7176
+  ('Ford', 'one subtile owns both', 'world tiles at x', 3) 376
+  ('Ford', 'split (seam end)', 'world tiles at x', 2) 752
+  ('generic', 'one subtile owns both', 'world tiles at x', 2) 7792
+  ('generic', 'one subtile owns both', 'world tiles at x', 3) 576
+  ('generic', 'split (seam end)', 'world tiles at x', 2) 576
