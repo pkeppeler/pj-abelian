@@ -15,4 +15,8 @@ L_R31_shift      CAUGHT     3 failing checks  ((L) P1: placement of R31 shifted 
     first: FAIL  (L) [Annals q] T5+           source R10 R31 T2+ is a T4/T5 instance with a unique (kind, s)  | readings []
 C_claim_sign     CAUGHT     8 failing checks  ((C) claimed table: overlap -> T5 of the SAME sign (the claim itself mutated))
     first: FAIL  (C) [Annals q, Annals Q (G)] overlap(T2+)  ('T4', 1) -> T5+  | table gives ['T1-@0 T2-@(-1,-1) T3-@(0,-1)']
+C_claim_even     CAUGHT     4 failing checks  ((C) claimed table: T-only+ -> the even-s face (T1+, T1-@(0,1), T3-@0) (a junction face sent to an even-s successor))
+    first: FAIL  (C) [Annals q, Annals Q (G)] T-only+       ('T4', 3) -> T1+@0 T1-@(0,1) T3-@0  | table gives ['T1+@0 T2+@(1,1) T3+@(0,1)']
+L_parity         CAUGHT    24 failing checks  ((L) every reading's s shifted by 1 (junction faces read as even-s T4, T5 faces at odd s))
+    first: FAIL  (C) [Annals q, Annals Q (G)] T-only+       ('T4', 0) -> T5+  | table gives []
 # RESULT PASS
