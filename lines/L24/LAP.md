@@ -1373,6 +1373,72 @@ At a contact with saddle point x_c and difference Hessian H_D:
 - Open: the general closed form.
 - Proving 12.2 requires the zero-saddle law (R2') itself, which L31 lists as unproved.
 
+## 13. The local laws (R1'), (R2') for Ford pieces: what is proved
+
+Setting: L29's record conventions (LAP 12). A Ford family is one with v-trace 1/q^2. Its periodic part is the LPS
+Ford periodic part (12.1), and by FD-ID the record is g_pq transported by a grid symmetry plus an integer affine
+function. The side-wall records all have U_XX = 2 (v_XX = 0) and U_YY = 1/q^2. The wall column X = 0 corresponds to a
+line parallel to the x1-axis of Annals' sec. 4 frame.
+
+**Lemma A (Ford dominance) [proved].** g_pq(x) >= p x1 x2 / q on [0,q]^2, with equality on x1 ∈ {0, q}.
+*Proof.* Induction on q over Lemma 4.1's layout.
+- Base q = 1: g = x1(x1-1)/2 + p x1 x2 on {0,1}^2.
+- Boundary layers: g = ⌈p x1 x2 / q⌉.
+- E1 = [0,q1]^2: g_{p1q1} >= p1 x1 x2 / q1 >= p x1 x2 / q, since p1/q1 > p/q (p1 q - p q1 = 1).
+- E3: g_{p2q2}(x - (q1,0)) + p1 x2 >= x2 [p2 (x1 - q1)/q2 + p1]. The bracket minus p x1/q is linear in x1, equal to
+  1/q at x1 = q1 and to 0 at x1 = q. E4 is symmetric.
+- E2: g_{p1q1}(x - (q2,q2)) + p2(x1 + x2) - p2 q2 + 1 - p x1 x2/q is >= a bilinear function. Its corner values on
+  [q2,q]^2 are q1/q, 0, 0, 0, so it is >= 0.
+
+The identities are checked in sympy (`fordwall.py` part 1). [cert] on Lemma 4.1's implementation for all 490 Ford
+circles with q <= 40 (part 2). ∎
+
+**Corollary B (Ford minimisers) [proved].**
+- The periodic part is ψ = g - Q - l·x with Q = x1^2/(2q^2) + p x1 x2/q and l = (-1/(2q), 0). l is forced by the
+  rules (0,-q) and (q,q1) of Lemma 4.1, using p1 q - p q1 = 1.
+- So ψ = [g - p x1 x2/q] + x1(q - x1)/(2q^2), which is >= 0, with equality exactly on x1 ∈ {0, q}.
+- Hence min p is attained exactly on the lines x1 ∈ qZ (mod Λ): nmin = q, and the minimisers on any line parallel to
+  the x1-axis are spaced exactly q apart. This explains LAP 12.2's nmin = q.
+
+**Theorem 13.1 ((R1') for Ford and ladder wall pieces = wall touching) [proved, given FD-ID and integrality of the
+formula].** For a Ford (or q = 1) side-wall record with wall-column function F(0, Y) (integer-valued) and envelope
+E(0, Y) = F(0, Y) - p(0, Y) + min p:
+
+    min over Z of F(0, ·)  -  min over R of E(0, ·)  =  1/8,   for every value of beta_Y.
+
+So (R1') ⟺ min_Z F(0, ·) = 0: the piece's formula touches the zero boundary on the wall column.
+*Proof.*
+- On the minimiser coset Y = t0 + q n (Corollary B), F = E with leading coefficient (1/(2q^2)) q^2 = 1/2. It is
+  integer-valued, so it has the form T(n + m) + k (the linear coefficient is ≡ 1/2 mod 1). Its integer minimum is k,
+  and its real minimum, which equals min_R E, is k - 1/8.
+- Off the coset, F > E >= k - 1/8, and F is an integer, so F >= k. ∎
+
+[cert] `fordwall.py` part 3: 90 side-wall records × 7 shifts of beta_Y, all exactly 1/8.
+
+**Theorem 13.2 ((R2') for Ford-ladder contacts, line form) [proved: line ⟹ zero saddle].** Let a Ford record r
+(o = min p) and an exact quadratic record j (p = 0) agree along a full lattice line ℓ, i.e. U_r = U_j on ℓ ∩ Z^2.
+Suppose ℓ is a minimiser line of p_r (Corollary B) and D = (quadratic+affine)_r - (quadratic+affine)_j is
+nondegenerate. Then the saddle value of E_r - E_j is 0.
+*Proof.*
+- On ℓ, D = -min p is constant. So ℓ's direction d is D-null, and ∇D(x0)·d = 0.
+- In 2D, the H_D-orthogonal complement of a null vector of an indefinite nondegenerate form is span(d). So ℓ passes
+  through the critical point x_c, and D(x_c) = -min p.
+- The saddle of E_r - E_j = D + min p is therefore 0. ∎
+
+[cert] `fordline.py` (log `fordline_4800.log`): every one of the 142 Ford-ladder zero-saddle contacts at W = 4800
+(q = 2..7) has such a line through a touching point. The agreement was checked at 13 consecutive points, in a D-null
+direction with p ≡ min p along it.
+
+**What is NOT proved.**
+- That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
+  line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are
+  now reduced to them, but not derived from them.
+- Ford-Ford contacts: Theorem 13.2's argument needs p_r - p_j constant on a common line. Two Ford pieces' minimiser
+  lines are parallel only if their line directions agree. Not done.
+- Non-Ford families: there the excess law (12.5) replaces the line. A proof would need the analogue of Corollary B,
+  i.e. the minimiser pair of p for Diamond and generic circles. For Diamonds this is computable from Lemma 4.5 (the
+  natural next step); for generic circles it needs the recursive odometer.
+
 ## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
