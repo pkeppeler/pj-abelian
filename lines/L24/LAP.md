@@ -1543,6 +1543,43 @@ integer function with Lap U <= 3.
   zero-saddle contacts (R2') together with the position of the chain's end at the wall, i.e. contact laws plus wall
   geometry, rather than from least action on one piece. Open.
 
+**13.9 Wall touching along the contact chain: the level-indexed implication (`wallchain.py`, log `wallchain_4800.log`).**
+
+**Lemma 13.5 (contact = wall intersection) [proved, sympy].** Let i, j be wall records (U_XX = 2 for both). Then
+D = E_i - E_j has no X^2 term, so D = B X (Y - Y_c) + d(Y), with B = (U_XY)_i - (U_XY)_j,
+Y_c = -(β_x,i - β_x,j)/B, and d(Y) = D(0, Y) = E_i(0, Y) - E_j(0, Y). The saddle value of D is d(Y_c). Hence:
+
+    zero saddle (R2') of i, j  ⟺  the wall parabolas E_i(0, ·) and E_j(0, ·) meet at the cross row Y = Y_c.
+
+**Implication (level-indexed, named hypotheses).** For consecutive wall records i = level k and j = level k+1 of a
+contact chain:
+- (T_k) i touches the wall: min E_i(0, ·) = -1/8 (⟺ min_Z F_i(0, ·) = 0, Thm 13.1);
+- (Z_k) i and j have a zero envelope saddle;
+- (M_k) the cross row Y_c is a meeting point of two parabolas with the two leading coefficients and BOTH minima
+  -1/8. For equal leading coefficients (ladder-ladder, or within a Ford family) this says Y_c is the midpoint of the
+  two wall vertices.
+
+Then (T_k) + (Z_k) + (M_k) ⟹ (T_{k+1}). Conversely, (T_k) + (T_{k+1}) + (Z_k) ⟹ (M_k). [proved: Lemma 13.5 plus
+elementary parabola geometry.]
+- The base is (T_0) for the bottom ladder piece P_0. Its tangent cell is (-(W+1), -(c+1), T(c+1)), so (T_0) is
+  L31's R1 identity at q = 1.
+
+**Data at W = 4800.**
+- 224 zero-saddle pairs among the 91 wall records. In every pair both records touch. All 42 equal-leading-coefficient
+  pairs satisfy the midpoint form of (M_k).
+- The zero-saddle graph on wall records has one component of 89 records plus 2 isolated ladder records. Every
+  component contains a q = 1 record.
+
+**What this does and does not prove.**
+- (M_k) is NOT a consequence of (T_k) and (Z_k). Given (T_k) and (Z_k), it is equivalent to (T_{k+1}). So contacts
+  alone never imply wall touching. Each level carries exactly one extra condition, namely where the cross row
+  Y_c = -(β_x,i - β_x,j)/B lies.
+- Y_c is the X-slope (contact abscissa) difference of the two levels: exactly L31's free per-level contact datum a_k.
+  So **wall touching at level k+1 is the statement that pins L31's free abscissa at level k**, given the levels below.
+  This matches L31's bottom-up self-pin test: the two results compose, and both reduce to (M_k).
+- A proof of (M_k) is open. It is the same open content as "what fixes the free integer per ladder level"
+  (RECURSION.md 2.7).
+
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
   line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are
