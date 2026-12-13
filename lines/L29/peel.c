@@ -29,7 +29,11 @@ int main(int argc, char **argv) {
             int32_t c = q[qh++];
             for (int k = 0; k < 4; k++) {
                 int32_t j = nb[k * n + c]; if (j < 0 || burnt[j]) continue;
-                un[j]--;
+                // decrement by the multiplicity of c in j's neighbour list (mirror cells on odd quarters hold their
+                // inner neighbour in two slots); handle a repeated j in c's own list once (fix from referee_24 sec. 3.3)
+                int dup = 0; for (int k2 = 0; k2 < k; k2++) if (nb[k2 * n + c] == j) dup = 1;
+                if (dup) continue;
+                for (int k2 = 0; k2 < 4; k2++) if (nb[k2 * n + j] == c) un[j]--;
                 if (e[j] >= un[j]) { burnt[j] = 1; q[qt++] = j; }
             }
         }

@@ -166,7 +166,7 @@ class System:
         from common29 import SCR
         here = os.path.dirname(os.path.abspath(__file__))
         exe = exe or os.path.join(SCR, "peel")
-        if not os.path.exists(exe):
+        if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(os.path.join(here, "peel.c")):
             subprocess.run(["gcc", "-O3", "-march=native", "-o", exe, os.path.join(here, "peel.c")], check=True)
         d = tempfile.mkdtemp(dir=SCR)
         open(os.path.join(d, "meta.txt"), "w").write(f"{self.n}\n")
