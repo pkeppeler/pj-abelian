@@ -1203,7 +1203,11 @@ Steps:
   - Most patterns have an affine margin that is non-decreasing and > 4 beyond the range.
   - 12 are borderline (margin 4) with an axis-aligned offset (|Δ| <= 1 on one axis, constant). Then the facing tips
     are 3 or more apart, so the pieces don't meet.
-  - 4 have index projections separated by >= 2, the gap affine and non-decreasing.
+  - 4 have index projections separated by >= 2, the gap affine and non-decreasing. All 4 have a Diamond partner. The
+    unit-partner branch of PROJ had a parity slip (R14 NIT). It was never reached and is now removed; the log is
+    unchanged.
+  - REL's pigeonhole needs T + 1 values of k (T <= 16 targets; 25 are checked). The docstring's "2T + 1" was wrong
+    (R14 NIT) and is corrected.
 
 **Reachability (does otileR's induction use these pairs?) [argument].** Yes, at least for 2 of the 4 patterns per
 chain.
@@ -1251,9 +1255,13 @@ circles. So the 208 edge failures of sec. 10.10 are all covered, for every k.
     with a line (sec. 5, corrected base; [cert] L72/L101). For a unit C2, the L relation is R14-5's unit
     left-lattice adjacency (sec. 10.11).
   - So for every Ford circle in this normalisation, 9.6's conclusion holds for these pairs as an identity.
-  - Line in slot 2: the mirror (sec. 5 conjugation, as Annals uses it). Swapping slots 2 <-> 3, sending s -> 3 - s and
-    reversing the right-lattice orientation maps it onto the slot-3 case, verified pair by pair on all 448 such
-    circles.
+  - Line in slot 2 [proved; replaces an earlier heuristic]. The earlier "mirror by sec. 5 conjugation" argument was
+    heuristic: conjugation reverses clockwise, so the image quadruple is not proper (R14 sec. 10). It is replaced by
+    R14's direct check, `analysis/referee_14/r14_96.py`. Every one of the 36 Ford edge-pair patterns (18 per line
+    slot) is a sympy identity in its OWN parent normalisation. For slot 2 that is L ∈ par(C1), L ∈ par(C3),
+    C3 ∈ par(C1), with v(4,1) = -(v(L,1) + v(3,1)). Mutants hold in 0/36. Rerun here from a scratch copy:
+    "Ford patterns: 36, not identities: 0, RESULTFORD PASS". The mapping in `annals_96ford.py` stays as a numeric
+    cross-check.
 - **Completeness (COMP) [cert to 1500].** The Ford edge-pair list equals the figure list minus the line pairs, in all
   896 circles. This is the Ford case of Lemma 7.3's T6. Lemma 7.3's statement covers Ford circles; its proof
   delegates them to sec. 4 ("already addressed"). So it has the same footing as generic T6: [cited], plus [cert] here.

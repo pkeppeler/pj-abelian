@@ -164,6 +164,9 @@ not listed is proved here or by L27.
 - "Left-lattice adjacent" (l.1855): extended to unit odometers (R14-5).
 - l.otileR (l.2025) and l.hasodom (l.2032): as in Annals, given the above.
 
+**Refereeing status (R14 sec. 10).** Row 15 PASS. R14 cites, without refereeing, the Diamond SHAPE / sec. 4 = Def. 9.3
+identification (REPORT 9.7, [proved] symbolic in k). **REPORT 9.7 has not been independently refereed.**
+
 **One scope point a reader should check:**
 - T6 is stated under c_1 >= c_2 > 1. It therefore covers generic circles and Ford circles with two Ford parents, but
   NOT Ford circles whose second parent is a unit (q2 = 1; 144 circles to 1500).
