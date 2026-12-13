@@ -4,6 +4,11 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:22Z (orchestrator: corner zoom strip; rerun status)
+
+- New figure script analysis/figures/render_zoom.py: successive zooms into the grid corner, each by 1/lambda (lambda = tau^2/(tau^2+tau+1) = 0.5199592250), from a verified identity. On 28800 x 43200 the corner looks the same through about 7 frames (7200 down to 142 cells across) before single cells show; on 4800 x 7200 the same frames break up about 2.7 frames earlier (frame 5 is 46 cells there, 274 at 28800), matching ln 6 / ln(1/lambda) = 2.74. The figure is staged and goes into the README with the 28800 hero swap, after my independent rerun of 28800. The user approved the strip.
+- rr71 finished: dgg_w3 1500, r1step2 300, jcorner 300/600 IDENTICAL. L24 r1probe 600 was OOM-killed (rc 137, 9.5 GB resident, cgroup limit) while other jobs ran. It must be rerun alone; scheduled after the 28800 rerun.
+
 ## 2026-12-13 22:20Z (R20 1c95ae3, L24 18454f5/9984105; merged 0a74e3a)
 
 - R20 on L27 W2 10.11-10.14: 10.11 PASS (a mutant dropping only inL(off) brings back exactly the 248 retracted rows); 10.12 PASS WITH FIX; 10.13 PASS WITH FIX; 10.14 PASS given canonical (R2), DT1, DT2(b). 10.12's "(E1) never occurs, 0/656" is an artefact of row selection: R20's own census finds 752 Diamond two-square junctions at c <= 1500. The extra 96 (A = T1±) are level-0 E1, already covered by 10.14 step 1, so nothing is missing mathematically, but the sentence is wrong. 10.13: "In DDU, C3 is Diamond" is wrong (C3 = U, C1 = D_k); the second proof covers only A in {T2±, T3±}. R20 sketches an all-q argument for N3 (the level-0 cover), which L27 will check. R20 also confirms that R15's 13.1(b) was wrong that the Ford base includes c = 4, so ROOT4 stands. All of R20's reruns IDENTICAL. 10.15 next, now with the gated dt1_z3.
