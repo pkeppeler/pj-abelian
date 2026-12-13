@@ -1,0 +1,6 @@
+continuum map 4800: 329s, 125473 pieces, uncovered 3
+{"W": 4800, "H": 7200, "identity": "lines/L1/data/w4800_h7200.q.2bit.xz", "cells": 8640000, "nonfinite_V": 3, "lb_above_Ustar_cells": 0, "max_lb_minus_Ustar": 0, "min_lb_minus_Ustar": -59508, "max_V_minus_Ustar": 0.0}
+
+real	5m33.366s
+user	8m44.434s
+sys	0m3.381s
