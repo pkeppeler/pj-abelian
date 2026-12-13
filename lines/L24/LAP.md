@@ -1093,7 +1093,81 @@ L21's (W2) [cert], this excludes Diamond splits on A's tower.
 - *Transfer to the sec. 9-10 orientations.* Use ρ and the shifts (LAP 8.5, step 1). The maps of step 2 carry tiles,
   pieces and world translates to tiles, pieces and world translates, so the triple-point count is invariant.
 
-## 10. What fails (smallest counterexamples)
+## 10. (N1): an exact reduction, the proved parts, and the missing lemma
+
+**Statement (L26 DF.md sec. 5, DF-N).** At every junction x of a generic T0, and at the c4 = 0 centre, with A, y, e as in
+sec. 8.7: N_{A→P}(x, y) = 1. This is the number of same-sign Ford splits on A's tower at x. L26 proved
+(DF) ⟺ (N1), given CJ-Lap (now proved, secs. 9, 9.1).
+
+**Verdict.** (N1) is NOT reached by a finite relation table plus z3, as (SS) and (LE) were. The obstruction is real:
+- the tower from A to the split has unbounded length and kind sequence (towerdepth, junit);
+- x's position along each level's world interface is not a finite-state datum. The distance from x to the nearer end
+  of the interface takes the values 1-8 to c = 600 (POS below), growing with c.
+
+I prove an exact equivalence (N1) ⟺ (FS), prove the Ford and Diamond parts of (FS), and isolate one missing positional
+lemma (NG).
+
+**Tower (definitions).** A = Y_0 ⊃ Y_1 ⊃ ..., where Y_{l+1} is the subtile of Y_l owning both of A's squares s1, s2
+at x. Units own one square, so there is a first level Y_m whose subtiles separate s1 and s2: the **split level**.
+
+**Theorem 10.1 [proved]. (N1) ⟺ (FS):** Y_m is a Ford piece F, and the outside squares at x lie in F + v(line, F)
+or F - v(line, F) (x is a two-tile point of F's world, along its line).
+
+*Proof.*
+1. *Only one split level.* N_{A→P} counts the tower levels at which F's squares at x lie in two subtiles of the
+   same sign, F Ford (sec. 8.7; purely combinatorial). Above Y_m one subtile owns both of A's squares, so no level
+   there splits. Below Y_m each piece owns one square at x, so its squares at x cannot lie in two subtiles (an
+   overlap square lies in T_1^+ ∩ T_1^-, which is not a split). So Y_m is the only level that can count, and
+   N_{A→P} = 1 iff Y_m is a Ford piece and x is a same-sign seam end of Y_m. This re-proves N <= 1.
+2. *Same-sign ⟺ line neighbour* [machine-proved, `fordiface.py`, log `fordiface.log`; z3, all q1, q2 >= 1]. At the
+   four seam ends of F = [0,q]^2 (sec. 4 frame), the outside squares lie in exactly one world translate:
+   - F + v30 or F - v30 = F ± v(line, F) at the same-sign ends (q1, 0) and (q2, q);
+   - F ± v20 (q1 > q2) or F ± v10 (q1 < q2) at the opposite-sign ends;
+   - for q1 = q2 = 1 (c = 4) the opposite-sign ends are triple points, with no outside square in a line translate.
+
+   Non-vacuity: the line translate never serves an opposite-sign end. ∎
+
+**Theorem 10.2 [proved, given (W2)]. Y_m is not a Diamond piece.**
+- (W2) [cert, L21 JC.md 2.20; `nfs.py` TT below]: x is a two-tile point of the world of every Y_l, l <= m.
+- A Diamond split at x would be a seam end on ∂Y_m, hence a triple point (DS, sec. 9.2): a contradiction.
+
+**The missing lemma (NG) [cert; open].** On A's tower at a junction or c4 = 0 centre of a generic T0:
+1. (NG-a) no generic Y_l has a seam end at x;
+2. (NG-b) if Y_m is Ford, its world neighbour at x is along its line.
+
+(N1) ⟺ (FS) ⟸ (W2) + (NG) [Theorems 10.1, 10.2]. Generic seam ends at two-tile points DO occur in general (L21
+`gs_check.py`: 576 to c = 300). So (NG-a) is positional: it depends on where A's x sits, not on Y_l alone.
+
+**What the data say about (NG)** (`nfs.py K`, logs `nfs_150.log`, `nfs_600.log`). At every junction and centre tower:
+- TT: x is a two-tile point of every level's world. Its neighbour is Y_l ± v(P_l, C_l) for one parent P_l of C_l:
+  the **interface parent**.
+- SP: the split level is always Ford, with interface parent the line, and it is same-sign. That is (FS), hence (N1).
+- TR: the interface parent obeys a two-case transition rule.
+  - If the child's circle is not P_l, then P_{l+1} = P_l (kept).
+  - If the child's circle is P_l (the tower enters P_l), then P_{l+1} is a parent of P_l that is not a parent of C_l.
+  - Entering a Ford piece always makes the line the interface parent.
+
+  When the tower enters P_l = C_1, the largest parent of a quadruple with no line parent, the new interface parent is
+  forced to be the line by Apollonian bookkeeping [proved]: parents(C_1) = {C_2, C_3, C_4} and, if C_1 is Ford,
+  {C_2, C_3} are its Farey parents, so C_4 is the line. The other entry cases (P_l = C_2, C_3) are [cert] only.
+- POS: x is near an end of each interface (distance 1 in most cases), but not at a fixed distance. To c = 600 the
+  distances are 1-8 at generic levels and 1-6 at Ford levels.
+- Counts to c = 600: 3,360 junction and 216 centre towers, all TT and SP, so (FS) holds. TR: 392 kept, 3,304
+  entered, 2,120 Ford entries all onto the line. There are 18 distinct kind sequences, the longest 8 levels.
+
+**A route to (NG) (not carried out).** A Lemma 9.7 / L27-string statement: "if x is a two-tile point of Y's world
+along P, at distance d from the interface end, then the child owning x's squares has x on its own world interface
+along P' (rule TR), at a distance determined by d and the string data, and Y's seam ends on that interface sit at
+string junctions that x avoids unless Y is Ford and P is the line". That is the positional content of L21's (SO)
+steps 2-3 and L27's string recursion. It is not a finite-pattern identity, which is why the z3/sympy method stops
+here.
+
+**Status.** (N1) holds iff (NG) does, given (W2). Proved: Theorem 10.1, the Ford orientation step (`fordiface.py`),
+the Diamond exclusion given (W2), and the C_1-entry case of TR. Open: (NG-a), (NG-b) in the C_2/C_3-entry cases, and
+(W2). [cert] (N1) itself to c = 1500 (`junit_1500.log`), and (FS) with TT and TR to c = 600 (`nfs_600.log`).
+No counterexample was found.
+
+## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
 - "The 0/1 value at an uncovered square is a function of the pair": false. In `pairs.py` the same relation type and

@@ -1,0 +1,19 @@
+ order q1>q2
+  (q1,0) same-sign       outside squares in F + ['+v30'] (this order; and in no other neighbour): True   OK
+  (q2,q) same-sign       outside squares in F + ['-v30'] (this order; and in no other neighbour): True   OK
+  (0,q1) opposite-sign   outside squares in F + ['+v20'] (this order; and in no other neighbour): True   OK
+  (q,q2) opposite-sign   outside squares in F + ['-v20'] (this order; and in no other neighbour): True   OK
+ order q1<q2
+  (q1,0) same-sign       outside squares in F + ['+v30'] (this order; and in no other neighbour): True   OK
+  (q2,q) same-sign       outside squares in F + ['-v30'] (this order; and in no other neighbour): True   OK
+  (0,q1) opposite-sign   outside squares in F + ['-v10'] (this order; and in no other neighbour): True   OK
+  (q,q2) opposite-sign   outside squares in F + ['+v10'] (this order; and in no other neighbour): True   OK
+ order q1=q2=1
+  (q1,0) same-sign       outside squares in F + ['+v30'] (this order; and in no other neighbour): True   OK
+  (q2,q) same-sign       outside squares in F + ['-v30'] (this order; and in no other neighbour): True   OK
+    (c = 4: triple point, neither outside square in a line translate: True)
+  (0,q1) opposite-sign   outside squares in F + [] (this order; and in no other neighbour): False   OK
+    (c = 4: triple point, neither outside square in a line translate: True)
+  (q,q2) opposite-sign   outside squares in F + [] (this order; and in no other neighbour): False   OK
+non-vacuity: the line translate contains the outside squares of an opposite-sign end for some q: 0 (expected 0)
+RESULT PASS
