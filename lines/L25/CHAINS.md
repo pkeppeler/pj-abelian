@@ -22,7 +22,7 @@ statements X; **[cited]** = Annals (number + label) or another line's refereed r
 |---|---|---|
 | **(M) in chain form**, every web point of every generic circle | **[proved mod cited]** (sec. 4): Lemma S (c_i > 1), Lemma U (c_i = 1), triple-point lemma. No DIAG, no Lemma 9.6, no BS | **none** |
 | **K2**, every k = 2, x != cent point of every generic tile | **[proved mod cited]** (sec. 3), except the S-steps of DIAG at Ford pieces in a SPLIT configuration | **(DF)** only |
-| (U') | **[proved mod cited]**, = Lemma U (sec. 4.3), via R14-1 and R14-7 | none (was open) |
+| (U') | proved in L27 `UPRIME.md` (b3b4bc8, to R14); this file's Lemma U (sec. 4) is superseded by it | none (was open) |
 | (DF) | [open]; [cert] to 1500 (never fails); reduced by L26 (below) | itself |
 
 So after this revision the only open input of K2 and (M) on paper is (DF). (U') is no longer open: it follows from
@@ -37,13 +37,13 @@ refereed PASS.
 | C0 | L\*-related pieces meeting at x have one global extension (a chain) | [proved mod] | Lemma 10.1 [cited]; LAP Lemma 0 + R12 F1; unit L per R14-5 / L23 10.11 is a special case of L\* (sec. 2.4) |
 | C1 | single piece owning 3 squares at x is a covering chain | [proved] | none |
 | C2 | at an interior vertex of a touching path only the two tiles own squares | [proved] | Fact A |
-| D | DIAG' terminates, each step keeps the pair admissible, except SPLIT S-steps at Ford pieces | [proved mod] | sec. 2.5: Lemma 9.6 edge-contact form: generic L23 9.3 (symbolic) + Lemma 7.3 T6 and Claim 7.5 [cited]; Diamond L23 10.12 (all k, refereed R14 sec. 10); Ford c > 4 L23 10.13 + R14 sec. 10 (both slots, sympy); Ford c = 4 finite [cert = proof, 2 circles]; partners touch: Lemma 7.3 T3/T4 and sec. 4 tiles [cited, L23 10.10 proviso] |
+| D | DIAG' terminates, each step keeps the pair admissible, except SPLIT S-steps at Ford pieces | [proved mod] | sec. 2.5: Lemma 9.6 edge-contact form: generic L23 9.3 (symbolic) + Lemma 7.3 T6 and Claim 7.5 [cited]; Diamond L23 10.12 (all k, refereed R14 sec. 10; reconciliation sec. 2.6); Ford c > 4 L23 10.13 + R14 sec. 10 (both slots, sympy); Ford c = 4 finite [cert = proof, 2 circles]; partners touch: Lemma 7.3 T3/T4 and sec. 4 tiles [cited, L23 10.10 proviso] |
 | D-F | SPLIT S-steps at Ford pieces are admissible | **[open] = (DF)**; [cert] 1500 | see 0.3 |
 | K2-S | S-seams | [proved mod] | proof of Lemma 9.10 (S-adjacency of (T_i^s, T_j^-s)) [cited; L23 9.3 symbolic, A96 cert]; D |
 | K2-P | P-seams | [proved mod] | Lemma 7.3 T6 [cited]; proof of 9.10 ((Q_2^+, T_2^+) right-lattice) [cited; L23 9.3]; D |
 | K2-O | O-seam | [proved mod] | T6; Claim 7.6 triple (Q_2^+, T_2^+, S_3^-) [cited, well-posed L23]; the endpoint of Q_2^+ ∩ S_3^- in foot(Q) as used in the proof of Claim 7.7 [cited, implicit; cert O4 1500]; proof of 9.10 ((Q_2^+, S_3^-) S) [cited; L23 9.3]; D |
 | S | Lemma S (c_i > 1) | [proved mod] | Thm 7.4 and T3 for C_i; T4 for C0; Lemma 8.1 offsets only (primitivity of R^+ - R^-); proof of Lemma 8.2 (crossed faces); Lemma 9.7 (L23 symbolic, all i; R14 sec. 0, 9: 8.1/9.7/9.8 string steps PROVED for every c_i >= 1); Lemma 9.8 body (cross pairs L; T0 ∩ T0' = int ℛ ∩ int 𝒮; R14-7 replacement for the walk) |
-| U | Lemma U (c_i = 1) = (U') | [proved mod] | the same, with R14-1 (strings at c_i = 1 use lattice adjacency, touching graph triangular), R14-5 (unit L), R14-7 replacement (walk steps along seam edges) |
+| U | Lemma U (c_i = 1) = (U') | **superseded by L27 UPRIME.md (b3b4bc8)**; this file's version [proved mod] kept as history | the same, with R14-1 (strings at c_i = 1 use lattice adjacency, touching graph triangular), R14-5 (unit L), R14-7 replacement (walk steps along seam edges) |
 | T | triple points | [proved mod] | inputs of S; generic: at most one unit parent |
 | M | (M) | [proved mod] | S, U, T, C0, C1; no DIAG |
 
@@ -138,11 +138,10 @@ C0 <= 1500 (3076), all 6 right-lattice neighbours and all 12 subtile-lattice adj
 invariance makes this a finite statement per circle), the full trichotomy holds for every intersecting subtile:
 36,912 R-pairs, 55,368 S-pairs, 0 failures.
 
-### 2.2 Diamond pieces [cert]
-The full trichotomy fails for Diamond tiles (units of the two different unit parents meet at a vertex), but the form
-DIAG uses (only subtiles owning a square opposite a square of the partner; R-step on the member with fewer squares;
-S-step: some subtile owning the square is admissible) holds for every Diamond circle <= 1500 (`lemma96.py`). Diamond
-tiles are explicit (D_k, L21 P1 sec. 3.3), so a proof by hand is possible; not written.
+### 2.2 Diamond pieces [superseded by L23 10.12: proved for all k; see 2.6]
+(History.) The full trichotomy fails for Diamond tiles (units of the two different unit parents meet at a vertex), but
+the form DIAG uses holds for every Diamond circle <= 1500 (`lemma96.py`, [cert]). Sec. 2.6 shows that L23 REPORT 10.12
+proves it for every k.
 
 ### 2.3 Ford pieces: Lemma 9.6 is false; the gap (DF)
 - **Counterexample to Lemma 9.6 for Ford tiles [cert].** C = (4, 1+4i), tile the 2 x 2 block [-1,1] x [0,2], parents
@@ -179,12 +178,14 @@ so the chain {P, adjacent sub-block} plus one piece outside F ∪ P would close 
 - **Form of 9.6 used.** At a step of DIAG on a pair (A, B) owning opposite squares sA, sB at x: R-step, the subtile of
   the member owning FEWER squares at x that owns its square of the diagonal is S-adjacent to the other member;
   S-step, some subtile of the larger-curvature member owning its square is L\*, S or reverse-S adjacent to the other.
-  This is implied by Annals Lemma 9.6 wherever 9.6 holds. For GENERIC decomposed pieces: L23 has a symbolic proof of
-  9.6 (REPORT sec. 9, `annals_96sym.py`), in the Annals' scope (no line parent, at most one unit parent), and
-  `lemma96.py` certifies the full trichotomy per circle to 1500. So generic DIAG steps are [proved | L23 9.6].
-  Diamond pieces: [proved] since, by L23 10.12 (all k), see 2.5. Ford pieces: 9.6 is false (sec. 2.3); the
-  DIAG form fails at exactly 4 corner configurations per Ford circle; (DF) is now L26's (reduced there to (CJ)).
-  There is no conflict with L23's "9.6 proved": its proof is for the Annals' scope, which excludes Ford and Diamond.
+  This is implied by Annals Lemma 9.6 wherever 9.6 holds. For GENERIC decomposed pieces, in L23's own wording
+  (REPORT 10.10 (b) and "Generic 9.6, precisely [M16]"): the symbolic identities for the 12 placements and the 18 figure
+  pairs are [proved] (sec. 9.3, `annals_96sym.py`); completeness of the pair list is Lemma 7.3 T6 [cited,
+  proof-read; cert `annals_fig.py` 1500]; so generic 9.6 is "proved given the cited T6", and the conclusion itself is
+  [cert] to 1500 (`annals_96fd.py`, matching `lemma96.py`: 36,912 R and 55,368 S pairs). L23 10.10 (b) calls the earlier
+  USES entry "9.6 proved (symbolic)" overstated; this file follows the corrected wording. Generic DIAG steps are
+  therefore [proved mod T6 (cited)]. Diamond pieces: [proved, all k] by L23 10.12, sec. 2.6. Ford pieces: 9.6 is
+  false (sec. 2.3); the DIAG form fails at exactly 4 corner configurations per Ford circle; that is (DF).
 - **Who depends on it.** DIAG at every step. K2: all three 2-2 cases (S, P, O) run DIAG. (M): only the 3-1 points of
   the unit-parent direction (BS + DIAG); Lemma S and the triple-point argument do not use 9.6.
 - **L\* at the unit level.** L\* for unit circles is "same unit circle, centroid difference lam in Z^2 \ {0}, slope
@@ -247,6 +248,36 @@ the stop rule. Termination: c(A) + c(B) drops at each step.
 [cert] `k2proof.py 1500` (clean rerun of ef52455, PASS, 135,032 K2 points) logs every step by case and kind of D:
 E1 generic 80,368 / Ford 54,952 / Diamond 152; E2 generic 2,738 / Ford 5,244; SPLIT Diamond 1,054 / Ford 3,176 /
 **generic 0**. All SPLIT steps at Ford pieces were admissible (the (DF) certificate).
+
+### 2.6 Reconciliation: Diamond DIAG steps versus L23 REPORT 10.12 [verdict: superseded by L23 10.12, proved for all k >= 2]
+
+**What DIAG needs at a Diamond piece D** (sec. 2.5). At a step decomposing D: a subtile k of D owns a square sA at x,
+the partner P (D's S-placement partner in an S-step, its right-lattice neighbour in an R-step) owns the opposite
+square sB, and we need (k, P) admissible (L\*, R or S). (k, P) is then a Lemma 9.6 pair at the Diamond circle of D: k
+is a subodometer meeting the partner (they share x). It is one of the pairs `lemma96.py` enumerates and certifies per
+circle ("9.6D generic + Diamond PASS" to 1500).
+
+**What 10.12 proves** (L23 REPORT 10.12, refereed PASS in R14 sec. 10). At D_k^±, for every k >= 2 (both Diamond
+chains; c = 2k(k+1)), every 9.6 pair has a k-independent label pattern (PAT), 108 patterns per chain:
+- REL: 28 patterns satisfy 9.6's conclusion at every k (S: 20; L: 4; L\* of one unit circle: 4, which is exactly this
+  file's L\* for units);
+- NOREL: 4 patterns fail it, all unit-unit pairs of the two DIFFERENT unit circles, with EDGE contact;
+- SEP: the other 76 never meet, for any k.
+
+**Does 10.12 prove what DIAG certifies? Yes, for every k >= 2.** Every DIAG pair (k, P) at a Diamond meets (at x), so
+it is REL or NOREL. NOREL cannot occur: a NOREL pair is two unit squares sharing an edge, while in a DIAG pair k owns sA
+and P owns the opposite square sB at x, and two unit squares owning opposite squares at a vertex share no edge there
+(two edge-adjacent unit squares own ADJACENT squares at both common vertices). So every Diamond DIAG step is REL, i.e.
+admissible. This covers all three cases of sec. 2.5 (E1, E2, SPLIT) at once, and R-steps need no fewer-squares rule at
+Diamonds.
+
+**Inputs of the verdict.** L23 10.12 (AFF, PAT, REL, NOREL, SEP; SHAPE via the L23 9.7 Diamond identification, which
+R14 cites and did not referee) and the fact that the Diamond circles of B are the two chains up to the proved shifts
+and ρ (R14 sec. 11 (b), 11b). k = 2 (c = 12) is included (Data(2)).
+
+**Verdict.** Diamond DIAG steps: [cert to 1500] in this file (`lemma96.py`, `k2proof.py` case statistics: 152 E1 and
+1,054 SPLIT Diamond steps to 1500, all admissible) is **superseded by [proved for all k >= 2, L23 10.12]**. No gap
+remains at Diamond pieces. The only uncovered DIAG steps are the Ford SPLIT S-steps, (DF).
 
 ## 3. K2
 
@@ -339,6 +370,8 @@ with T0' owning one square s, the π-edges at x are the two sides of s at x, so 
 the two neighbours are opposite. Finally x lies on the boundary of each member,
 since each member lies in T0 or T0' and x ∈ ∂T0 ∩ ∂T0'. ∎
 
+**Superseded for c_i = 1:** the (U') argument here is superseded by L27 `lines/L27/UPRIME.md` (b3b4bc8), which uses
+the circle-correct unit diagonal and goes to R14 for refereeing; cite that. The text below is kept as history.
 Independent proof of the c_i = 1 case: L27 `lines/L27/UPRIME.md` (b3b4bc8 on claude/line-L27-strings), by the same
 crossed-face walk in the unit triangulation with the correct diagonal; it also shows that the interior string tiles are
 exactly the π-bordering squares, and certifies with `uprime_check.py 300`. For c_i = 1 this is (U') of the earlier
