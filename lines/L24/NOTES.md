@@ -187,3 +187,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
   entered), C1-entry case forced to the line by Apollonian bookkeeping.
 - Container restarts (~every 20-40 min; likely the thick 1500 memory spike) kill background runs: thick 1500,
   thickweb 1500, pairs_d2 1500 are not feasible in this environment. Committed certs stay at thick 600, thickweb 400.
+- LAP 10.4 Theorem 10.3: (P) + base (B) => (N1), no (W2) below level 0; dcz3.py proves the Diamond continuation (two-square boundary vertices = tips + poles; poles descend to same-sign ends of the c = 4 tile).
