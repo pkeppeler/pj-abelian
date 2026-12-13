@@ -29,3 +29,10 @@ internal space the 2-torus ({hL}, {beta L}) times Z/2). It would NOT be a proof 
 as a failed prediction.
 
 Scorer: score_prereg_k7.py (committed with this file; run unchanged).
+
+## Addendum (committed after 5088601, still before any analysis of W > 1364)
+Running the scorer on the TRAINING range 150..1364 gives T1 PASS (5/5) but T2 FAIL (7/10): T2 was mis-designed
+(4h + beta, in S7, has |a| + |b| = 5 > 4; peaks 7 and 10, at 0.14772 and 0.17093, are outside the module bound).
+T2 stays as written and will be reported as scored. Added test, fixed now on training data only:
+* T3: all top 6 peaks lie within 0.0005 of {a h + b beta + e/2 mod 1, folded : |a| + |b| <= 5, e in {0, 1}}.
+  (Null per-peak hit probability <= 122 * 0.001 / 0.5 = 0.244; P(6 of 6) < 2.1e-4.) In-sample: 6/6.

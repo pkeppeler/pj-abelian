@@ -41,4 +41,7 @@ for r, i in enumerate(peaks):
     hit2 += dm <= 5e-4
     print('  #%2d theta = %.5f  P = %.3f  dist to S7 = %.5f  dist to module(|a|+|b|<=4) = %.5f' % (r + 1, th[i], P[i], d7, dm))
 print('T1: %d of top 5 within 5e-4 of S7 -> %s' % (hit1, 'PASS' if hit1 >= 3 else 'FAIL'))
+mod5 = sorted({fold(a * h + b * be + e / 2) for a in range(-5, 6) for b in range(-5, 6) for e in (0, 1) if abs(a) + abs(b) <= 5})
+hit3 = sum(min(abs(th[i] - s) for s in mod5) <= 5e-4 for i in peaks[:6])
 print('T2: %d of top 10 within 5e-4 of the module -> %s' % (hit2, 'PASS' if hit2 == 10 else 'FAIL'))
+print('T3: %d of top 6 within 5e-4 of the module(|a|+|b|<=5) -> %s' % (hit3, 'PASS' if hit3 == 6 else 'FAIL'))
