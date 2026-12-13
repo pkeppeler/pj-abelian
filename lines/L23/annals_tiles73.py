@@ -35,6 +35,8 @@ Checks per circle C0, 1 < c0 <= K:
   FIG  Weisfeiler-Lehman signature of the 18-tile intersection graph {T_i^+-, R_i^t} (vertex colour = T/R and the
        curvature rank of its circle) vs the graph of Annals Fig. f.righttile (tile4.tikz), if given with --fig.
 Usage: python3 annals_tiles73.py K [--fig path/to/tile4.tikz] [--shard i n]  (checks circles with index = i mod n)
+Lattices used: T3/T4/T74 use Lambda = span(v_i0); the R_i^t tiles use v_0i = i v_i0 (as e.leftdecomp); the tilde
+tiling C77 uses L = i Lambda = span(v_0i). Sanity: C77 asserts no two placed tilde tiles share a square and total area c0.
 """
 import sys, time
 from collections import Counter

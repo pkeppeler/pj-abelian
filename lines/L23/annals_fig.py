@@ -3,7 +3,8 @@ arXiv source; pass its path). Adjacency = footprints share >= 2 vertices ("drawn
 boundary). Reports circles whose layout differs from the figure (Weisfeiler-Lehman signature, vertex colour = T/R and
 curvature rank) and pairs that meet in exactly ONE vertex (corner contacts, absent from the figure).
 Scope: non-Ford, non-Diamond circles with two parents of curvature > 1 (the paper's c1 >= c2 > 1).
-Usage: python3 annals_fig.py K path/to/tile4.tikz"""
+Usage: python3 annals_fig.py K path/to/tile4.tikzLattice used: the R_i^t tiles are T_i^+- shifted by v_0i = i v_i0 (e.leftdecomp); nothing else is translated.
+"""
 import sys
 from collections import Counter
 import annals_odo as AO, annals_tiles73 as A7

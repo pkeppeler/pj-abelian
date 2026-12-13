@@ -62,7 +62,7 @@ Labels: **[proved]** proof written here; **[cert]** exact computation, with scri
 | 5a | Claim 7.5 (c.outtouch) | correct (adjacency = shared boundary portion) | [cert] 1500 |
 | 5b | Claim 7.6 (c.doubledecomp), Q_4^- = S_4^+ | Q_4^- = S_4^+ [proved]; triple claim **ill-posed** when C_4 is C_1's youngest parent (Q_4^+-, S_4^+- then overlap); every use in the proof holds | [proved] sec. 5.2; [cert] 1500 |
 | 5c | Claim 7.7 (c.applytop) | correct on real tiles | [cert] 1500 (tilde tiling on L = i Lambda) |
-| 5d | Claim 7.9 (c.isolatetwin), L^+ is a path | correct | [cert] 1500 |
+| 5d | Claim 7.9 (c.isolatetwin), L^+ is a path | claimed only outside Ford/Diamond (excluded by the text). Statement (vertex and edge form) true to 1500. Proof: edge form correct with a fixable gap; vertex form proof incomplete | [cert] 1500; [proved] fix sec. 5.4 |
 | 6 | **Thm 7.4** (T_C + Lambda_C a tiling by discs, 6 neighbours) | **correct** (proof typo v_0i for v_i0) | [cert] `annals_tiles73.py 1500` (T74), and gtiles / ref8 |
 | 7 | **Lemma 6.1** (topological lemma) | **correct with a fixable gap** (footprint as induced subgraph; use the square-edge graph) | [proved] fix, sec. 6; [cert] no chord edges or phantom squares on any tile to 1500 |
 | 8 | **Lemma 5.1** (lattice rules), Lemma 5.2 | **correct, given the corrected base a-vectors** (the printed ones break (d)) | [proved] base fix, sec. 2; [cert] `annals_tiles73.py 1500` (L51) |
@@ -296,7 +296,9 @@ rests on this proof for general c, and so do the exact Laplacian values used by 
 ## 5. Sec. 7: Lemma 7.3, Thm 7.4 [cert to 1500; proof read]
 
 ### 5.1 Statements
-`annals_tiles73.py 1500` (log `annals_tiles73_1500.log`), every circle 1 < c <= 1500 (4024 circles):
+`annals_tiles73.py 1500`, run in 4 shards (logs `annals_tiles73_1500_s{0..3}.log`, summed in `annals_tiles73_1500.log`).
+Every circle 1 < c <= 1500 (4024 circles); the double-decomposition checks cover the 3076 in-scope circles with
+c_4 > 0. The 268 with c_4 = 0 have no T_1^+- overlap, and the Q_4 checks are vacuous there.
 
 | check | content | result |
 |---|---|---|
@@ -342,6 +344,60 @@ touching triple also has exactly one common boundary vertex.
   1500].
 - **L^+ is a path:** the edges of dQ_4^- with both incident squares in T_1^+ form a path, and L^+ u L^- = dQ_4^-
   [cert].
+
+### 5.4 Claim 7.9 (c.isolatetwin) in detail
+**What Annals claims.**
+- Text: if s_x is not in T_1^- u T_1^+, then s_x n foot(Q_4^-) is empty, unless |T_3^-| = |T_2^+| = 1. This is the
+  *vertex* form (s_x and foot are vertex sets).
+- Scope: the proof of Claim 7.7, inside the proof of Lemma 7.3, which opens by excluding Ford and Diamond circles
+  ("already addressed"). So the claim is made only for proper quadruples with no line and at most one unit parent,
+  normalised so that c_1 > c_2 >= 4. Ford/Diamond are excluded explicitly, not covered by "similarly".
+- In that scope the exception |T_3^-| = |T_2^+| = 1 is vacuous, since |T_2^+| = c_2 >= 4.
+- So L21's Ford counterexample to the vertex form is outside what Annals claims. The edge form used later ("L^+ u L^-
+  equals the edge set of dQ_4^-") is a consequence.
+
+**Statement: true to c = 1500** [cert, `annals_tiles73.py`, C78/LP, 0 violations in the 3076 in-scope circles with
+c_4 > 0]:
+- vertex form: no square outside T_1^+ u T_1^- has a vertex in foot(Q_4^-);
+- edge form;
+- L^+, L^- are paths.
+
+The 268 circles with c_4 = 0 (C_1 Ford, Q_4 degenerate) have no overlap and the claim is empty there.
+
+**Proof: thin; correct with a fixable gap for the edge form; gap not closed for the vertex form.** The written
+argument:
+- (i) T_1^+ \ Q_4^- and T_1^- \ S_4^+ are tiles touching T_4 := Q_4^- = S_4^+, by T1 for (C_1, C_4, C_2, C_3).
+  Correct, also when Q_4^+- overlap.
+- (ii) Their intersection contains edges, so the union S has a connected dual. Correct.
+- (iii) "S is centrally symmetric about cent(S_4^+), so the squares of S surround T_4". This needs two steps.
+  - (a) A centrally symmetric, connected set of squares not containing the centre p contains a closed dual curve
+    with odd (so nonzero) winding number about p: a dual path from a square to its image, followed by its rotation.
+    T_4 is connected, contains p and is disjoint from S, so it lies inside that curve. [proved; standard, not stated
+    in Annals.]
+  - (b) No square outside S u T_4 lies inside the curve and touches T_4. This is not argued.
+- Fix for (b), edge form [proved, sketch]. Suppose a square s, edge-adjacent to T_4 and not in T_1^+ u T_1^-, lies
+  inside the curve. Then s lies in I(T_0), because the curve lies in S, inside T_0, which is a disc.
+  - So s belongs to some T_j^+- (j = 2, 3).
+  - That subtile is edge-connected and cannot cross S u T_4 (no overlaps other than T_1^+ n T_1^- = Q_4), so it lies
+    entirely inside the curve, away from dT_0.
+  - Then T_0 \ T_j^+- is an annulus, contradicting T1 (as in referee 8's G3).
+- Vertex form: a square s meeting T_4 at a single corner v, with the two squares at v other than s and T_4's square
+  in S, need not lie inside the curve. The written proof does not exclude it. [cert] It never happens in scope to
+  1500. L21 reports that it does happen for overlapping Ford tiles, which Annals excludes.
+
+**Verdict:** edge form correct with a fixable gap (fix above); vertex form true in scope to 1500 [cert], proof
+incomplete; Ford/Diamond excluded by the text.
+
+### 5.5 Smaller slips (referee 9, checked against the LaTeX)
+- The note after Def. 7.1 writes foot(T_3^+-) = cent(T_0) +- (1/2)(v_12 - i v_12). For i = 3 the rotation is
+  (3,1,2), so it should be v_21. Typo, confirmed.
+- Proof of p.fordlattice: the chain v_30 = v_32 - i v_13 = v_32 + i v_13 = -i q_2 - i q_1 has a sign slip. With the
+  rule v_30 = v_32 - i v_13 and v_13 = +q_1 (as referee 9 says), v_30 = -i q_2 - i q_1 = -i q directly. The middle
+  step is wrong, the conclusion right. Typo.
+- Last inference in Claim 7.7 (the L^+ path argument): "T_1^+ \ Q_4^- cannot be simply connected". From the
+  enclosed s_2 or s_4 it only follows that the union (T_1^+ \ Q_4^-) u Q_4^- = T_1^+ encloses a non-T_1^+ square,
+  i.e. T_1^+ is not a disc, which still contradicts the induction hypothesis (T1 for the quadruple of C_1). Fixable;
+  agrees with referee 9.
 
 ### 5.3 Gaps in the written proof (fixable)
 - **T1 for i = 1.** The proof says T0 \ T_i^+- is a tile because "any 5 of the 6 tilde tiles" induce a connected
@@ -424,7 +480,7 @@ replaced by the direct certificate of sec. 3, which does not use them.
 | `annals_moreover_1500.log` | log | |
 | `annals_96.py K` | Lemma 9.10 adjacency claims | 1500: 20 s |
 | `annals_96_1500.log` | log | |
-| `annals_tiles73.py K [--fig tile4.tikz]` | Lemma 5.1, T1-T6, Claims 7.5-7.7, 7.9, L^+ path, Thm 7.4, Lemma 6.1 side conditions, figure signature | see log |
+| `annals_tiles73.py K [--fig tile4.tikz] [--shard i n]` | Lemma 5.1, T1-T6, Claims 7.5-7.7, 7.9, L^+ path, Thm 7.4, Lemma 6.1 side conditions, figure signature | 1500: 4 shards x 11 min |
 | `annals_tiles73_1500.log` | log | |
 | `annals_fig.py K tile4.tikz` | 18-tile layout vs Annals Fig. f.righttile | |
 | `annals_fig_1500.log` | log | |
