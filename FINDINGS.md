@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:48Z (L21 e3cf9c3; L30 ec810dd): order choice agrees; s0 window and the residue filler
+
+**L21 (e3cf9c3, JC.md 2.39, order_cmp.py):** per-circle order choice (up_succ.py) vs L23's annals_succ.py --unit on every circle with no line and at most one unit parent, c <= 600: AGREE 840/840, 0 disagreements. L21 now on (B) Ford + centre base clauses.
+
+**L30 (ec810dd, WINDOW.md sec. 9).**
+- [measured, cW.tsv, W >= 200] s0 + (h + beta)L lies in [1.50, 3.62], a 2.1-cell window with no drift over 200..2963 and 4779..4830.
+- [proved, given the centre-column pattern] for y <= b: v(xc, y) = g + s0 y + y(y-1) - (y - yd)^+, so an axis barrier with error E in the Y0 block gives |s0 - s0_cont| <= E/y + O(1). The s0 bound is exactly the one-point target at a Y0 row (y ~ beta L/2), needing O(L) accuracy; neither easier nor harder. Also s0 = -1 - b - c + [yd] + [pd].
+- [cert 3001/4800] r = 0 piece-barrier violations inside record boxes scale like the rim (Y0 6277 -> 14596, Y1 9575 -> 22581, P1 26414 -> 57115), density ~2.4% of box area, the same on the Y ladder as elsewhere.
+- L30's conclusion: the present barrier method cannot bound s0; the missing object is an explicit residue filler that glues. Under the walls rule this is not a wall yet. Assigned a concrete construction: (1) measure u_R's gap at the Y0 axis point; (2) upper barrier = min over continuum-built records, each shifted up by the least integer making it >= 0 on the sink (admissible since every record has Lap <= 3 on Z^2 and any admissible function is >= U*), measure its error vs W; (3) if it fails, certify the smallest obstruction.
+
 ## 2026-12-13 20:47Z (L21 044219f+d3a6a57; L30 183acf9; L25 f4addba): second sigma proof; rung carries no information; L25 closed
 
 **L21 (JC.md 2.38, mirror_sym.py): independent symbolic proof of sigma (R14 items 1-5).** The redirect crossed the work, so sigma now has two proofs (L21 and L23 553cedb).
