@@ -5,10 +5,9 @@ the stated data; [conjecture]; [cited]. Data dependency: every [cert] on the tab
 (L16 NOTES sec. 2) and, where it says so, the completeness of extract.py's cell list (cells of area >= 8, at most 8 per
 piece).
 
-## 0. Status (milestone 3)
+## 0. Status (milestone 4)
 
-* Table: certified v_inf for every W in 3..1479, contiguous (data/feats.jsonl.gz, data/table.tsv). The run to 2964 is
-  still going. Each row holds the centre column data (c, MY, b, yd, pd, s0) and the integer cells of the side-wall and
+* Table: certified v_inf for every W in 3..2964, contiguous (data/feats.jsonl.gz, data/table.tsv; 2962 widths). Each row holds the centre column data (c, MY, b, yd, pd, s0) and the integer cells of the side-wall and
   top-wall ladder pieces P_k, Y_k.
 * **Positive structure (sec. 2).**
   - Every ladder piece is a tropical minimum of a few integer quadratics. Consecutive pieces differ by exactly -xy.
@@ -17,7 +16,8 @@ piece).
   - The contact graph is exactly a ladder: chain edges Y_k-Y_{k+1} and P_k-P_{k+1}, rungs P_k-Y_k. No other pair of
     pieces ever has such a contact [cert on the extracted cells, 3..1479].
   - Consequence [proved from the rules]: c(W) = 2W + 2 a1 + b1, with (a1, b1) the slopes of the first side-wall
-    ladder piece P1. The hypotheses hold in 1298/1477 widths and the formula holds in all 1298. Most of the other
+    ladder piece P1. The hypotheses hold in 2704/2962 widths (3..2964) and the formula holds in all 2704, no
+    exception [cert, given the table]. (On 3..1479: 1298/1477, all hold.) Most of the other
     widths are explained by the P defect line, which moves the contact to P0's upper cell (sec. 2.3).
 * **What the rules do not fix.** Per level, the contact equations leave a one-parameter family of integer
   solutions [cert: explicit enumeration]. So there is one free integer per level, plus the defect offsets between the
@@ -50,6 +50,15 @@ piece).
   - So a polylog recursion for c(W) needs global admissibility to be decidable along the chain P0 -> P1 -> ... with
     O(1) work per level. Open. The test is whether the cells that rule out the wrong family members lie within O(1) of
     the contact points (asked of L29).
+* **The top step at W = 1000, resolved as a mechanism** [cert at W = 1000; rule proved] (sec. 2.7, `axisfill.py`).
+  - The two wrong survivors (188, 0) and (187, 0) complete to genuine integer supersolutions above v_inf
+    (excess up to 24 and 43). So no local datum, on or off the axis, distinguishes them: every Lap <= 1 holds.
+  - They first differ from the truth on the axis itself, at row 146 = true yd + 1. The difference covers
+    ~10^5 cells, and the smallest removable set that refutes them does not fit in a 128 x 128 box.
+  - So the exclusion is global minimality. The exact rule (least passing column among the completed survivors) is
+    proved and costs Theta(W^2).
+  - Candidate (ii), the side-cell / vertical-edge datum, fails as a hard constraint (c unique and correct falls from
+    1160 to 578 of 1851).
 * **No predictions pre-registered**, including W = 28800: no candidate fits the table yet.
 
 ## 1. Pipeline (all under lines/L31/)
@@ -84,6 +93,8 @@ piece).
 * Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `classify_failures.py` (3 min), `web_hessians.py` (3 min),
   `w600_contacts.py` and `w600_overdet.py` (read L29's lines/L29/data/w600_pieces.json; 5 min), `q2_extract.py`,
   `big_check.py` (W = 4800, 15 min).
+* Top-step checks (sec. 2.7): `top_step.py` [--extracted], `top_rules.py`, `combine.py`, `sidecell.py`, `minaxis.py`
+  (each a few minutes on the full table); `axisfill.py` (W = 1000 survivors, 3 min); `selectfill.py [Wmax]`.
 * Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`, `units.py` (needs `pip install cypari2`).
 * Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
   (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
@@ -110,7 +121,7 @@ piece).
 * Most ladder pieces have such a tangent cell, so their main integer data are just the slope pair (a, b).
 * Examples at W = 1000: Y1 (-292, -474), Y3 (-83, -130), Y4 (-44, -67), Y5 (-23, -34), P0 (-1001, -682),
   P1 (-497, -325), P2 (-254, -162), P4 (-67, -43), P5 (-34, -22).
-* P0's tangent cell is (-(W+1), -(c+1)) in 1446/1477 widths: P0 = T(c+1-y) touches the side wall at y = c + 1.
+* P0's tangent cell is (-(W+1), -(c+1)) in 2930/2962 widths (3..2964; 1446/1477 on 3..1479): P0 = T(c+1-y) touches the side wall at y = c + 1.
 * Deep pieces are nearly x<->y mirror images: Y_k(a, b) is close to P_k(b, a).
 
 ### 2.3 Zero-saddle contacts (R2) and the formula for c [proved identity; cert given the table] (`contact_rules.py`)
@@ -141,6 +152,7 @@ piece).
   **c = 2W + 2 a1 + b1**.
   - Check at W = 1000: P1 = (-497, -325) gives 2000 - 994 - 325 = 681.
   - Over 3..1479 the hypotheses hold in 1298 widths, and the formula holds in all 1298 [cert, given the table].
+    Over the full table 3..2964: 2704 widths, all hold, no failure (`contact_rules.py` (C)).
   - Larger widths:
     - 1700..2705, partial run: 358/358.
     - W = 4800 (outside the table; c = 3271 from hs.c's certified scale run, matching the verified identity): P1's
@@ -449,8 +461,56 @@ piece).
     - L16's slope identity b + c - [yd > 0] - [pd > 0] = -1 - s0 is also automatic: the survivors are identical.
     - Preference rules among survivors (prefer yd > 0; then the largest Y1 contact area; or the largest b) raise c
       unique-and-correct only from 569 to 599-603 of 890.
-    - The residual cases (e.g. (187, 0), (188, 0), (189, 145) at 1000) satisfy every axis identity. The missing datum
-      is off-axis. Candidate (ii), a Y0 side-cell contact, is not yet tested.
+    - The residual cases (e.g. (187, 0), (188, 0), (189, 145) at 1000) satisfy every axis identity.
+    - Candidate (ii) as a HARD constraint fails [cert on the table] (`sidecell.py`). Rule: the vertical edge of the
+      Y defect (sec. 2.6) is present, i.e. some Y1 cell has a zero saddle with the side cell S = (a0 + 1, b0, e_S) at
+      x_V = eT - e_S in the window, iff yd > 0. Full table 3..2964:
+      - extracted: the rule matches the true [yd > 0] in only 637/1851; c unique and correct drops from 1160 to 578;
+        the true (b, yd) survives the rule in 593.
+      - blind: 941/2125 match; c unique and correct drops from 1098 to 685; true survives in 744.
+      - (3..1479: 297/890 match, 569 -> 247; blind 410/983, 522 -> 298.) Same with the window 0.0-0.2.
+      So the side cell's contact is not what decides the Y defect.
+    - **What distinguishes the W = 1000 residuals from the truth** [cert at W = 1000] (`axisfill.py`, about 3 min).
+      For each candidate (b, yd, c'), build its axis column from L16's pattern and fill the left half
+      (columns 1..W/2) by the exact least fill with that column as Dirichlet data (cstrip.c); mirror to the right.
+      - The true (189, 145, 681) reproduces v_inf exactly (0 cells differ).
+      - (188, 0, 681) and (187, 0, 682) give integer functions that are >= 0, have Lap <= 1 at EVERY cell
+        (axis included, mirror identity exact) and the right boundary data. So they are genuine supersolutions, and
+        lie pointwise above v_inf: fill - true is in [0, 24] and [0, 43].
+      - Their axis columns agree with the truth up to row 145 (= the true yd) and first differ at row 146, so the
+        first disagreeing cell is ON the axis at distance 0, right above the true Y defect. The difference is not
+        local: its support is rows 90..501 x columns 100..W-99 (95094 cells per half) for (188, 0), and rows
+        90..682 x all columns (249593 per half) for (187, 0).
+      - Hence no local datum (axis or off-axis) rules them out: every local Lap <= 1 constraint holds. They are
+        excluded only by MINIMALITY of v_inf. The refutation is a removable set A (u - 1_A still a supersolution;
+        A is removable iff every x in A has u >= 1 and 1 - Lap u(x) >= #neighbours of x outside A; such sets are
+        closed under union, so the largest one in a window is found by pruning). The fill is least given the axis, so
+        A must cross the mirror line. Square windows centred on it (half-sizes 2, 4, ..., 128, 192, 256, centres
+        every half-size along the axis): for (188, 0) none up to half-size 192 contains a removable set, 256 does
+        (23166 cells); for (187, 0) none up to 128, 192 does (26560 cells). The true v gives none up to 256
+        (control). Since the window centres step by the half-size, no removable set fits in a box of about
+        r x r crossing the mirror line, r = 192 resp. 128: the smallest refutation spans >= ~0.13-0.19 W in both
+        directions, i.e. Theta(W^2) cells at this width, matching the Theta(W^2) fill region of the blind no-go.
+      - Consequence [cert at W = 1000]: the "missing datum" asked for is not a piece at a cell. It is the global
+        least-ness of the fill, and it is visible only through a removable set of diameter >= ~W/7.
+    - **Selection by completion: the least passing axis column** [proved; checked on the table] (`minaxis.py`,
+      `selectfill.py`).
+      - Rule: complete every survivor (axis column from the pattern + least fill of the half strip). It passes iff
+        Lap <= 1 on the axis and the mirror identity holds (the open half is fine by least-ness of the fill).
+        Choose the survivor whose axis column is pointwise least among those that pass.
+      - Proof: a passing completion is an integer supersolution with the right data, so it is >= v_inf; the true
+        survivor's completion is v_inf itself (cert: 0 cells differ). Hence, whenever the truth survives, it is the
+        pointwise-least passing column. Exact; cost Theta(W^2) per survivor, so this is a check, not a polylog step.
+      - The wrong survivors come in two kinds. ABOVE the truth (W = 1000's (188, 0), (187, 0)): they pass, and only
+        minimality excludes them. BELOW the truth (e.g. W = 70 (13, 0, 47), 92 (17, 0, 62), 120 (23, 0, 81)): their
+        fill fails on the axis (Lap > 1 on 41, 56, 63 axis rows, starting at row 8-20), so they are excluded by a
+        local test on the axis, but only after the Theta(W^2) fill.
+      - Without the fill (`minaxis.py`: just take the pointwise-least column; the survivors' columns turned out to be
+        totally ordered in every width): c unique and correct rises from 1160 to 1245/1851 (extracted) and from 1098
+        to 1450/2125 (blind). The truth is the least column in only 919/1806 and 1006/1921, because the
+        below-truth survivors are common. That is a preference rule and is not counted as progress; it is listed
+        to show the direction of the errors.
+      - Table check of the exact rule: see `selectfill.py` (even W in 60..600 with >= 2 survivors).
   - Extraction-free coverage: Y0's top cell from the Y0-Y1 chain instead of the extraction (default mode now;
     a0 in {-xc, -xc+1}, b0 = b1 + (a0 + a1 + 1)/2):
     - the true s0 is among 1-2 chain candidates in 1273/1414 widths (W >= 60);
@@ -469,6 +529,12 @@ piece).
     |---|---|---|---|---|---|
     | extraction | 890 | 569 | 318 | 800 (90%) | 65 |
     | Y0-Y1 chain (blind) | 983 | 522 | 346 | 834 (85%) | 73 |
+    | extraction, full table 3..2964 | 1851 | 1160 | 639 | 1699 (92%) | 82 |
+    | Y0-Y1 chain (blind), full table | 2125 | 1098 | 721 | 1833 (86%) | 103 |
+
+    The first two rows are on 3..1479. Full table, `top_step.py` alone: extracted mode, true (b, yd) survives in
+    1806/1851 and c is unique and correct in 1160; blind mode, 1921/2751 and 1098/2751 (154 widths skipped, no
+    usable Y0/Y1 input).
 
     - The empty intersections are P-side misses: the c-cell of P1 is thin and not extracted (classify_failures.py).
     - So only about 25 widths stay genuinely ambiguous: two c values on both sides, e.g. W = 109 with {74, 75}.
@@ -642,6 +708,10 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
     That matches what the ladder shows: one rounding digit per level (sec. 2.4).
 
 ## 4. Next steps
+0. The top step is decided by minimality (sec. 2.7, axisfill). A polylog route must replace the Theta(W^2) completion
+   by a piece-level one: complete a candidate in the L29 piece model (O(polylog) pieces) and test passing and
+   minimality on pieces. The above-truth survivors need a removable set of diameter >= ~W/7, so a piece-level
+   removable-set certificate (a union of piece domains) is the natural object. Untested.
 1. With L29's binding cells (binding_600.jsonl): find which cells exclude the wrong members of the P1 family, and
    whether they lie within O(1) of the P0-P1 cross point. If they do, the free integer per level is decided by a local
    inequality test, and the ladder recursion (O(log W) levels, each with a Farey generation step of depth O(log W)) is
