@@ -72,7 +72,7 @@ what is missing (sec. 7): (a) the strict Y-side certificates (S1-S4 and strict f
 instead of the band's discrete set, with separate arguments at Q = 1 (rho_m, m odd: S1 genuinely fails) and at the S3
 corners (rho_m, m even); (b) the unit-interval certificates over the full amplitude range eps in (tau^-2, 1);
 (c) a new centre certificate Pi-Y, including an r -> 0 asymptotic analysis at S(0); (d) Lemma G's Steps 0-1 rewritten
-for the pillar (written, short). Everything else is the band proof verbatim. Done here toward (b): the top-wall beta3 (with the pillar top as boundary), alpha_P and the Y-side unit parts (iv)/(iii) are certified on the full range eps in [0, 1]; alpha_Y on all of it except one cell around eps = 1/tau (rho = 1.196693), where a container vertex coincidence becomes real (sec. 7b). Status of the rates: they are theorems
+for the pillar (written, short). Everything else is the band proof verbatim. Done here toward (b): the top-wall beta3 (with the pillar top as boundary), alpha_P, crosscontacts (P half) and the Y-side unit parts (iv)/(iii) are certified on the full range eps in [0, 1]; alpha_Y only on eps in [0, 9/16] (rest incomplete; at eps = 1/tau, rho = 1.196693, a container vertex coincidence becomes real; sec. 7b). Status of the rates: they are theorems
 about u*_rho (proved), and statements about the sandpile limit only conditionally on (a)-(d) (measured: agree).
 
 ---
@@ -333,7 +333,7 @@ For each row of PROOF.md sec. 4.2: does it transfer? "generic" = the statement a
 | G-E | E1 generic, E2/E3 new [num] | E3': seam in (0, xiL) x (0, rho/2): S_eta <= X0/2 = (rho+1)/(4 tau) < rho/2 |
 | G-B4 | generic | Lam_Y > 0 on unit intervals: Q = rho_0 tau^-2k < 1 since rho_0 <= 0.7742 |
 | G-aP, G-b3T | **cert** for the pillar (sec. 7b) | eps in [0, 1]; beta3 top with f extended by etaT also gives the top-wall part of Pi-Y |
-| G-aY | **cert except one cell** (sec. 7b) | the cell around eps = 1/tau, where the root container's c_b = B (heptagon), is open |
+| G-aY | **cert on eps in [0, 9/16] only** (sec. 7b) | rest of the fan-separation run not finished; the cell around eps = 1/tau (c_b = B, heptagon) needs a split |
 | G-b3L | generic (cert) | affine in eps on [0, 1] (L10 12.1) |
 | G-gY | generic (cert) | cone nesting on [0, q_0] |
 | G Lemma G | **rewrite Steps 0-1** | cross-cut = seam + pillar boundary instead of eta = h; uses Pi-Y |
@@ -379,7 +379,11 @@ engine (`lines/L11/certify.py`: exact reduction mod the cubic, 1D Bernstein, arb
 * `certs/alpha_pillar.py` (G-aY): (A1), (A2), (B) certified on [0, 1]; the separating line (C) through the shared
   contact holds for e in [0, 9/16] and no line through z separates the vertex sets beyond e ~ 0.6 [num], so for
   e in [9/16, 1] the band's fan-piece separation (D) is done per e-cell of width 1/16 (split once more where no fan
-  centre works on a whole cell). Result: see the log (summary in sec. 9).
+  centre works on a whole cell). **Result: incomplete.** Certified: (A1), (A2), (B) on [0, 1]; (C) on [0, 9/16]; on
+  [9/16, 37/64] a valid fan (centre B) and 3 of its 6 pieces separated; then the run was stopped (about 3 min per piece
+  with this naive candidate search, so roughly 3 h for the rest). The cells [37/64, 1] are not certified. A faster
+  implementation (precomputed candidate lines per piece, as L11 does at e = 1) should finish it; the cell containing
+  e = 1/tau needs the heptagon split described next.
 * Found on the way: at **e = 1/tau exactly** (exact identity mod the cubic; x = x*/tau, rho_0 = rho_0(band)/tau,
   **rho = 1.196693**) the root Y container of [-1, 0] has c_b = B (c_b at height S_eta(b)): one of L11's 15 container
   band boundaries becomes real. The octagon is a heptagon there and the reflex vertex moves from B to c_b; no single
@@ -430,9 +434,18 @@ No new certificate. This is the cheapest theorem in the pillar regime by far.
 
 Kaiser (arXiv 2612.11003, via docs/library/SWEEP.md) proves a lower bound on the central square of 2s of even squares
 and asks for lim L_m/2m. Our value is **1 - 1/tau = 0.4168436** (side in units of W + 1 = 2m + 1, so the same limit per
-2m). Data (L5, verified squares): side W1 - 2 XL = 2002 cells at W = 4800 (0.41708 W); 43 squares W >= 1000 agree with
-1 - 1/tau after a constant -0.3 (even) / -1.0 (odd) cell offset in XL (sec. 4.2). His exact definition of L_m and his
-constant have been requested (orchestrator relay); the comparison with his lower bound will be added.
+2m). Kaiser's definitions (quoted by the orchestrator): grid Q_m = {-m, ..., m-1}^2 with wired boundary (= our W = H = 2m,
+sink outside); L_m = side length of the largest CONCENTRIC square on which e_m is constant 2; Thm 1.1: there are c in
+(0, 1) and m_0 with e_m = 2 on Q_floor(cm) for m >= m_0, so liminf L_m/(2m) >= c, with c not explicit. No upper bound,
+no numerics. Our value: **lim L_m/(2m) = 1 - 1/tau = 0.4168436** (conditional: u_1 = u*_1 plus sec. 9.3 (a), (b)).
+It is consistent with his theorem (any c < 0.4168 is compatible; he gives no number to compare).
+Direct measurement of L_m (`kaiser_Lm.py`, `kaiser_Lm.log`, fresh verified identities): L = 126, 250, 500, 1002 at
+2m = 300, 600, 1200, 2400 vs (2m + 1)(1 - 1/tau) = 125.47, 250.52, 500.63, 1000.84 (within 1.2 cells); at 2400 x 2400
+L equals L5's pillar side W1 - 2 XL = 1002 although the 2-component around it is larger (1008 x 1008 with 12028
+non-2 cells: defect lines cross it outside the pillar). L5's squares: 2002 at 4800 (0.41708). Odd sides: at W = 301
+the centre cell is not 2 (the centre defect cross; L5 saw odd W with integer XL, about 0.7 cell lower), so Kaiser's
+concentric L is 0 there, while the pillar (the 2-square minus the cross) still has side ~ (W + 1)(1 - 1/tau): the
+limit statement for odd sides has to be about the pillar, not about a concentric all-2 square.
 Caveat: u_1 = u*_1 does NOT by itself give L_m/2m -> 1 - 1/tau. Uniform convergence of W^-2 U to u says nothing
 cell by cell, and a region whose limit Hessian is I could in principle carry a pattern of 1s and 3s with mean 2. One
 needs the analogue of Step C for the pillar: (a) a lower bound: e = 2 on every cell at distance >= o(W) inside
@@ -450,4 +463,5 @@ the explicit integer pattern W1^2 q_0 + (x(x-1) + y(y-1))/2-type witness on the 
 * `construct_check.py` / `.log`: numerical checks of secs. 2.4, 3.1, 3.3.
 * `compare_L5.py` / `.log`: the construction against L5's verified-identity data.
 * `fresh_check.py` / `.log`: pillar box on freshly generated identities (300 x 306 .. 2400 x 2448; files not committed).
+* `kaiser_Lm.py` / `.log`: Kaiser's L_m on fresh verified squares (300, 301, 600, 1200, 2400; files not committed).
 * `certs/`: pillar-range copies of five L11 certificates (top-wall beta3, alpha_P, alpha_Y, yside2 parts, crosscontacts P half), with logs (sec. 7b).

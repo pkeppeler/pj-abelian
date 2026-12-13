@@ -45,3 +45,8 @@
   [9/16,19/32]: no single valid fan centre on the cell; splitting
   ok   [9/16,37/64]: Y octagon of [-1,0] is a valid fan from B on the whole cell
   ok   [9/16,37/64] (D') piece ('B', 'Sb', 'Ap') separated from the wall container by line ('Sa', 'Z')
+  ok   [9/16,37/64] (D') piece ('B', 'Ap', 'Sa') separated from the wall container by line ('Sa', 'Z')
+  ok   [9/16,37/64] (D') piece ('B', 'Sa', 'A') separated from the wall container by line ('A', 'B')
+  ok   [9/16,37/64] (D') piece ('B', 'A', 'ca') separated from the wall container by line ('ca', 'Z')
+  ok   [9/16,37/64] (D') piece ('B', 'ca', 'Z') separated from the wall container by line ('ca', 'Z')
+STOPPED BY HAND after cell [9/16,37/64] partially (fan valid, 3 of 6 pieces separated): run too slow (~3 min per piece); cells [37/64,1] not reached. NOT a complete certificate.
