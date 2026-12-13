@@ -9,8 +9,8 @@ Target: `lines/L27/PCHAIN.md` and `lines/L27/pchain_check.py` at 4026dd4 (branch
 | item | verdict |
 |---|---|
 | 1. Theorem (P-chain), as written | **FAIL in step 5, two citation gaps in step 6.** Repairable from inputs that are already proved (fixes F1-F3). With the fixes: **PASS WITH FIX** |
-| 2. Audit: (R1), (R1-base), (W2_g), ct_predict, (Ω) closure enter only through (T7-g) | **PASS WITH FIX** (see 2.2: the (EF-4) slope/lattice clause stays on the path; PCHAIN's table reads as if (EF-4) were done) |
-| 3. Dependencies after (P-chain) | none of the three README open statements is consumed on the path to (FS)/(N1)/JC, given F1-F3. (EF-4) lattice and slope clauses still are |
+| 2. Audit: (R1), (R1-base), (W2_g), ct_predict, (Ω) closure enter only through (T7-g) | **PASS WITH FIX** (see 2.2; the (EF-4) slope/lattice status there is outdated, corrected in sec. 7.3) |
+| 3. Dependencies after (P-chain) | none of the three README open statements is consumed on the path to (FS)/(N1)/JC, given F1-F3. What else stays on the path: sec. 7.3 (corrected) |
 | 4. pchain_check.py | reruns byte-identical (1500), counts agree at 300/600. **FAIL as a gated certificate**: no verdict is gated; every mutant exits 0 with no FAIL line |
 
 ## 1. The proof, step by step
@@ -99,7 +99,7 @@ Searched `lines/L21/JC.md`, `lines/L24/*`, `lines/L26/*`, `docs/paper/*`, `READM
   of A's world, or that the next state is a string tile R^l) is used by nobody except inside (T7-g) and (B-F) themselves.
 - So the audit holds: (P-chain) + F1-F3 supplies everything (T7-g) and (B-F) gave to (P), (FS), (N1) and JC.
 - **FIX:** PCHAIN sec. 2 says "(EF-4) tile part ... unchanged". The (EF-4) **lattice** clause (hand sketch, "not
-  claimed") and **slope** clause (OPEN, 11.22) are still consumed by JC. PCHAIN should say so, so that nobody reads
+  claimed") and **slope** clause (OPEN, 11.22) are still consumed by JC [**outdated: I read 11.21's status line; 11.24 (R20 PASS) and SINST (R22) supersede it, see sec. 7.3**]. PCHAIN should say so, so that nobody reads
   "off the critical path" as "Lemma 10.3 closed".
 
 ## 3. Dependencies after (P-chain)
@@ -200,3 +200,59 @@ So JC 2.50's "[cert to 1500]" face-graph closure is [proved via DT2(b)], given P
   L24 Lemma 10.4.
 - PCHAIN sec. 5's caveat says it did not audit JC after 2.45. I did (2.46-2.49 consumers, sec. 2): nothing further
   consumes (R1)-type or even-s inputs.
+
+## 7. Closing check at 1a2f614 (PCHAIN addendum sec. 6, 40e0d2c and 955bb34)
+
+**7.1 Fixes.**
+
+| fix | status | reason |
+|---|---|---|
+| F1: Diamond-centred terminals with A_n the c = 4 Ford | **CLOSED** | A2 gives the three-way case split at Q_n (Ford; Diamond with A_n Diamond; Diamond with A_n the c = 4 parent) and cites 11.21(b) with its parity dichotomy (12 same-sign / 12 opposite-sign). The counts match my independent run (T4 odd 128 + T5 even 1,584 = 1,712), and a new gate covers them. Sec. 1 step 5 is left as first written, and A2 is marked as its correction. |
+| F2: ROOT4 terminals | **CLOSED** | A1 cites 11.21(d) (r22_ef4_c4ford). The Remark is corrected: the other parity gives an opposite-sign split at c = 4, not a one-owner. 480 matches my count. |
+| F3: s' in 11.21(a)'s canonical frame vs the instance's s | **OPEN** | Not addressed. The one-line fix stands: for g in D4, g R g^{-1} = R^{±1}, so the parity of s is preserved. (A1 and A2 do not need it: 11.21(b) and (d) enumerate real tiles with real s.) |
+| F4: termination citation | **OPEN** | Step 3 still has no citation. Cite P1/P2: the source instance of a face of G(Q) is centred on a parent of Q. |
+
+A3, which makes the transfer step's (R2) instance explicit (row fixed by DT2(b) applied to F_j), is correct and
+answers R21's 2.49 point for this route. (F2) is restored in the inputs list. The step-4 Diamond-pieces sentence is
+still missing (minor).
+
+**7.2 Gates and mutants at 1a2f614** (`r25_mutants.sh 600 1a2f614`, log `r25_mutants_600_1a2f614.log`).
+- Clean baseline: RESULT PASS.
+- M1-M4: RESULT FAIL each (sign relabel, parity flip, annals_succ s + 1, matcher without lattice test).
+- New M5, aimed at the new gate (Diamond-centred Ford A_n sign test inverted): RESULT FAIL.
+
+Against my sec. 4 list:
+| item | status |
+|---|---|
+| UNMATCHED and the 40-level cap | gated, via "every chain terminal" (terminal = started, no UNMATCHED; a capped chain is not terminal) |
+| signs vs counts | gated: every Ford terminal splits, 0 opposite-sign, > 0 witnessed |
+| no-even-s | gated, with rows witnessed |
+| Diamond-terminal Ford splits | gated (A2). Nit: the gate does not assert that A_n has c = 4; it only puts c in the label |
+| category counts > 0 | gated for Ford rows of both kinds, E1/E2, and Diamond-Ford. Not per row type: a non-terminal T5 row is not required, which is fine, since it is absent at 300 |
+| pole descent below a Diamond A_n | **still ungated** (it is L24 10.4's content; my r25_pchain_detail tower-bottom check covers it, 12,304/12,304) |
+| N1 | enforced by a crash at `(n,) = own` |
+| N2-N4 | printed, not gated |
+| exit code | still 0 on FAIL, so only the RESULT line signals a failure |
+
+**7.3 Correction to sec. 2.2 and sec. 3 (slope and lattice clauses).** My "lattice clause not claimed / slope clause
+OPEN (11.22)" came from 11.21's status lines. That is an older status:
+- 11.24 (S-id) now gives the lattice clause [proved] (EDIR + LINE + PAIR), and the slope clause [proved given
+  (S-inst)] at Ford c > 4, Diamond c = 12 and ROOT4 terminals; at the c4 = 0 centre it is [proved] outright. R20
+  passed 11.22-11.24 (referee_21 sec. 15, two wording FIXes).
+- (S-inst) along traces is L27 SINST sec. 2. R22 passed it with all six fixes CLOSED (referee_23 sec. 8).
+- What R22 did not cover: SINST sec. 4 ((S-trace), Lemma F) and the `--mutant-R` control, added after its review.
+- So on the chain route the (EF-4) lattice and slope clauses at chain terminals are proved given cited inputs, with
+  SINST sec. 4 not yet refereed.
+
+**What does stay open, and I missed it in sec. 2.2/3:** PCHAIN A4.
+- In the 1,760 chains with a Diamond A_n at a Diamond-centred terminal, the first split lies **below** the chain
+  terminal (L24 10.4's c = 4 block). So 11.21 does not supply its (EF-4) partners.
+- My sec. 2.2 said "(EF-4)'s tile part at chain terminals is 11.21". That is true, but it does not cover these splits,
+  which are not chain terminals. JC needs partners there.
+- Status: OPEN as proof, [cert] via f1_ef4 to 600 (L24 owns it).
+- Corrected list of what stays on the path after (P-chain):
+  - (EF-4) at post-Diamond c = 4 splits (A4), the whole clause;
+  - F3, F4 (write-up);
+  - L24 Lemma 10.4 (now with R25);
+  - SINST sec. 4 (not refereed).
+- My answer to item 3 (none of the three README statements is consumed) is unchanged.
