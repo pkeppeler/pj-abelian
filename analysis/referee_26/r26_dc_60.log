@@ -1,0 +1,30 @@
+G1 non-vacuity of DC1
+  hypothesis k>=2, exactly two T_k squares at x: satisfiable                               sat OK
+  tip (k,k) is a two-square vertex for all k >= 2                                          unsat OK
+  tip (-k,k) is a two-square vertex for all k >= 2                                         unsat OK
+  pole (0,0) is a two-square vertex for all k >= 2                                         unsat OK
+  pole (0,2k) is a two-square vertex for all k >= 2                                        unsat OK
+G2 tips split between two different unit pieces
+  tip (k, k): no piece holds both T-squares                                                unsat OK
+  tip (k, k): every T-square has an owner                                                  unsat OK
+  tip (-k, k): no piece holds both T-squares                                               unsat OK
+  tip (-k, k): every T-square has an owner                                                 unsat OK
+G3 no unit piece at a pole
+  pole (0, 0): no unit-square piece holds a square there                                   unsat OK
+  pole (0, 2*k): no unit-square piece holds a square there                                 unsat OK
+G4 nesting: the pole of T_k is a two-square, non-tip vertex of the owning diamond piece
+  k>=3: (0, 0) has exactly two squares of T_{k-1}+(0, 0)                                   unsat OK
+  k>=3: (0, 0) is not a tip of T_{k-1}+(0, 0)                                              unsat OK
+  k>=3: (0, 0) IS a pole of T_{k-1}+(0, 0) (non-tautological form)                         unsat OK
+  k>=3: (0, 2*k) has exactly two squares of T_{k-1}+(0, 2)                                 unsat OK
+  k>=3: (0, 2*k) is not a tip of T_{k-1}+(0, 2)                                            unsat OK
+  k>=3: (0, 2*k) IS a pole of T_{k-1}+(0, 2) (non-tautological form)                       unsat OK
+    mutant: D_hi misplaced by (0,1) -> counterexample                                      sat OK
+G5 frame of the c = 4 tile
+  Diamond-frame g_1 vs Ford(1/2) translated by (1,0), 37 points: affine-equivalent True (0, -1, 0) OK
+  ... vs Ford(1/2) rotated 90 degrees: affine-equivalent False OK (orientation pinned)
+  Ford same-sign ends (q1,0), (q2,q) with q1=1 q2=1, translated by (-1,0): [(0, 0), (0, 2)] OK
+  L_1 (Annals sec. 4 at k = 1) equals the Ford Prop. 5.4 lattice at q = 2: True
+G6 explicit-set descent k = 2..KMAX
+  118 pole descents (k = 2..60), every level one-owner diamond, ending split at a pole of a c = 4 copy: OK
+RESULT PASS
