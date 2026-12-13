@@ -250,3 +250,50 @@ Mutants: `r17_m35_mutants.py 300`, log `r17_m35_mutants.log`. All are caught:
   - The RING scope sentence.
   - Retracting the two mirror statements (sec. 2.4).
 - Row 15 correctly keeps T6 at [cited + cert] until (R) is proved.
+
+## 6. Task 2 follow-up: R14's sec. 9 ruling, L21 JC.md 2.38, and "one relation flips"
+
+Sources: docs/referee_16.md sec. 9 (c417fe8); `lines/L21/JC.md` 2.38-2.39 and `mirror_sym.py` (044219f, d3a6a57).
+All read on `claude/sleepy-newton-ik980m` at da6cf29.
+
+**Which reading of Annals is right.**
+- L23's reading is right in substance: the l.1520 normalisation by conjugation covers the mirror circles. Sec. 2.1
+  proves it.
+- R14's ruling ("conjugation ... and L23 shows no reflection maps the decompositions, so the mirror half is [cert]
+  only") rests on L23's 54/54-negative reflection check. That check is wrong (sec. 2.4). κ maps every mirror circle's
+  decomposition onto its conjugate's, piece for piece.
+- So the paper's proof of 7.3 has no gap here in the argument. It has **a step we could not follow as written**: the
+  paper says the symmetries extend to the vectors "in the obvious way" (sec. lattice-sym). The needed law is
+  v' = ε·i·v̄ with indices reversed and the parent order transposed. With it, Def. 7.1 prototiles, the R tiles and
+  the double decomposition are conjugation-equivariant. The labelled T6 statement and Fig. f.righttile must then be
+  read in the transported labels (sec. 2.3).
+- Both repairs (L23 11.11, L21 2.38) are valid direct proofs that bypass this step. They are not needed to rescue
+  Annals.
+
+**L21 JC.md 2.38 (items 1-5): PASS.**
+- `mirror_sym.py 600` rerun from a clean archive: IDENTICAL. It is consistent with L23's `annals_mirror_sym.py`
+  (same flip, 18/18, 6/6, 4/18 control).
+- My mutants, monkey-patching L21's R-index map:
+  - identity → P1 0/18;
+  - (3,2,1,0) with signs kept → P1 0/18;
+  - (1,0,3,2) → 18/18.
+  So only φ passes, as sec. 2.1 predicts: σ∘φ also needs the sign swap and Q <-> S.
+- **Items 4-5 (G(mirror) = σ(G) via 6.1-EDGE): not circular, given one reading.** 6.1-EDGE is applied to the tilde
+  tiling of the mirror circle with **E := σ(E_fig)**, a combinatorially defined set (as Annals defines G from the
+  figure, l.1567). Its hypotheses are then checked for that E:
+  - P.graph, P.periodic: by the isomorphism and the area identity;
+  - P.ints, P.threes: from the items 2-3 touching instances via the IH, plus, at T̃1^±, Claim 7.9 / L+. These are now
+    IH + (R) (sec. 3), label-free.
+  - "G(mirror) = σ(G)", meaning the real intersection graph, is then 6.1's *conclusion*. It is not used before.
+- FIX (wording): L21's first bullet ("G's edges are the touching pairs ... so σ(G) ⊆ G(mirror) as a set of faces")
+  reads as if G were the real touching graph *before* 6.1. That would be circular. Drop the bullet, or reword it as
+  "σ(G)'s faces are touching triples (IH), which supplies P.ints/P.threes".
+- Items 4-5 are also modulo (R), through P.ints/P.threes at T̃1^±. L21 does not say so.
+
+**"Exactly one Lemma 5.1(c) relation flips": a complete account, PASS.**
+- Among the pairs used, {C1,C2}, {C1,C3}, {C1,C4}, {C2,C3}, only {C2,C3} reverses parenthood between the two
+  normalisations. The children (5.1(b)), the superbasis (5.1(a)), the Def. 7.1/leftdecomp/inverse-step placements
+  and v(4,1) are slot formulas.
+- The only other change is which middle quadruple is the IH one (Q2' = (C3; C2, ...)). Both repairs have it.
+- Independent confirmation: sec. 2.1's conjugation check uses the *real* forest vectors (VEC on 1,226 quadruples) and
+  real tiles (all 30 labels, 210/210). That would expose any further hidden difference, and there is none.
