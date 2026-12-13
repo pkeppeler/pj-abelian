@@ -60,7 +60,18 @@ piece).
     Q_P = y(y-1)/2 - kxy.
   - Up to 8 cells of area >= 8 are stored per piece, with area and bounding box.
 * `build_data.py`: merges work directories into data/; refuses any width whose hs.c row is not certified.
-* Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `web_hessians.py` (sec. 2.5).
+* **data/table.tsv columns (kept stable for L28):**
+  - W, c, MY, b, yd, pd, s0: as in L16's cW.tsv (yd = ydef, pd = pdef);
+  - dxxc: dxx v at (xc, 1);
+  - Y{k}_a, Y{k}_b and P{k}_a, P{k}_b for k = 0..5: slopes (a, b) of the tangent cell of piece Y_k / P_k. If a piece
+    has several tangent cells, this is the one of largest area. "-" means no tangent cell was found.
+  - The constant is fixed by tangency: e = T(-a-1) for Y, e = T(-b) for P.
+  - Contact points: x = -a on the top wall (Y), y = -b on the side wall (P).
+  - All cells, with constants, areas and bounding boxes, are in data/feats.jsonl.gz (keys Y0..Y9, P0..P9; 't' =
+    tangent slopes and area; 'cells' = [a, b, e, area, xmin, xmax, ymin, ymax]).
+  - P1 in the table is the largest tangent cell. For (C), use the tangent cell that touches P0 (contact_rules.py
+    does this).
+* Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A), `classify_failures.py` (3 min), `web_hessians.py` (3 min).
 * Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`.
 * Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
   (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
@@ -125,6 +136,21 @@ piece).
     "neither" cases are mostly W < 60, where the pieces do not exist yet; the rest are probably extraction limits.
   - Through the upper cell, the contact equation links c, pd and P1's cell. With L16's centre-column identities
     (T(c+1) = R + pd), this still determines c from local integer data.
+* **Classification of the widths without (C) or (C')** (W >= 60 in 3..1479; `classify_failures.py`). Of 1420
+  widths:
+  - (C) applies in 1293;
+  - P1 touches only P0's upper cell in 69;
+  - P1 touches P0's tangent cell through a non-tangent P1 cell in 6;
+  - no contact is found among the stored cells in 52.
+  The 40 of these 52 with W <= 805 were recomputed with "loose" cells (no 3x3-uniform requirement, so thin cells
+  1-2 lattice steps wide are kept). A contact counts if the zero-saddle equation holds AND both cells come within 3
+  steps of the cross point.
+  - Result: a contact exists in 40/40 widths. The P0 side uses the tangent cell (offset (0,0)), the upper cell
+    ((0,1), the P defect) or the (1,1) cell (across a vertical and a horizontal defect line).
+  - Control, with P0's constant shifted by -1, +2, -2, +3: 3, 3, 4, 0 out of 40. Shift +1 gives 21/40, a
+    near-degeneracy next to the cross point.
+  - So these failures are extraction limits (thin P1 cells), not missing contacts [measured]. In them the P1 contact
+    cell is thin and not tangent, so c comes from the general contact equation below, not from (C).
 * General contact equation, for a P1 cell (a, b, e) touching P0's tangent cell: m = c + 1 solves
   m^2 + m - 2Am - 2(Ab + e) = 0 with A = W + 1 + a. For a tangent cell the discriminant is a square, and the root
   gives (C).
@@ -213,6 +239,16 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
   (round(lambda W) = 520). Witness: (y, x) = (9, 26), with values 0 vs 1.
 * Neighbouring widths agree further: r(1000, 1001..1003) = 73.
 * The webs look alike between W and lambda W. The difference is in the defect lines inside the uniform pieces.
+
+### 3.3b Summary: the renormalisation is exact deep in the ladder and broken near the top
+* Cell level: exact lambda-self-similarity of the corner configuration holds only on O(1) squares. Here: side <= 25 at
+  W = 1000 (sec. 3.3). L30's corner_check (WINDOW.md 4.1): side 13, 3, 9, 22 at W = 100, 150, 200, 400, using
+  f = v_W + x(W'-W) - xy with W'+1 ~ (W+1)/lambda.
+* Piece level: tangent(fam_k)(W) = tangent(fam_{k-1})(W') holds for 57-100% of widths at k >= 3. It fails at k = 1
+  (0-1%) and mostly at k = 2 (10-12%) (sec. 3.4).
+* No single partner W' reproduces all levels >= 3 (sec. 3.4 (C)).
+* So the renormalisation W -> lambda W is exact deep in the ladder and broken near the top. The window, i.e. c, lives
+  at the top: c = 2W + 2a1 + b1 reads it from level 1.
 
 ### 3.4 Piece-level renormalisation [measured hit rates; cert for the exclusions] (`ladder_tests.py`, table 3..1479)
 * (A) Hit rate of tangent(Y_k)(W) = tangent(Y_{k-1})(W') for some |W' - round(lambda W)| <= 12:
