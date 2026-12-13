@@ -4,6 +4,11 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:33Z (L23 93635a7 merged at 9724aef; my L28 spot check)
+
+- **FD-ID gate strengthened (L23 93635a7, R27 FIX 6-7).** annals_fdid.py now checks the subodometer clause and the label clause as well as values. The labels fix R, and exactly one rotation must pass: in all 474 rho circles the +90 candidate passes values and pieces and is rejected by labels alone. The mutants H0, refl, sign (including R27's 180-degree base-frame case) and g* + 1 all FAIL at 300. 1500: 948/948 PASS. R27 will do a closing check.
+- **My spot check of c(W) at W = 3496-3500 did not finish.** It ran verify_data.sh with hs.c and hit the 7000 s timeout with no output. It shared the machine with the 28800 rerun, and the from-scratch start at W = 3496 costs more than I estimated. No reproduction of those values exists yet. A single-width check at W = 3500 with a 4 h limit is queued after the other reruns.
+
 ## 2026-12-13 23:29Z (R27 7518eda, L24 e18d305 merged at be0cc22)
 
 - **FD-ID: proved, PASS WITH FIX, no mathematical error (R27 referee_28, final).**
