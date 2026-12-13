@@ -102,6 +102,7 @@ Setting: Q_m = {-m..m-1}^2 with wired boundary; L_m is the side of the largest c
 - Orchestrator reruns from a clean archive:
   - chain_stepA_synthetic.py: identical log, 17 s.
   - ford_chain.py 64: 689,687 clusters, PASS, 136 s. Identical to the committed log apart from its trailing "rc=0" wrapper line.
+- Referee 5 addendum (6047ecd, merged): the chain-induction check up to q <= 100 passes, 4,014,443 clusters. Not rerun by the orchestrator.
 
 ## 2026-12-13 14:53Z (L19 milestone, reported, not yet committed; L15 M2 f4cbf7b and L13 fixes 71323a6, merged)
 
