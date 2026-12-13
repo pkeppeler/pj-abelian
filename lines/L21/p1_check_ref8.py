@@ -2,7 +2,7 @@
 analysis/referee_8/ref8_tiles.py (which shares no code with lines/L20/gtiles.py). Squares by lower-left corner,
 vertices integer points. Only build() and the tile records are imported from ref8_tiles; all checks are written here.
 Checks per circle with Q := T_1^+ cap T_1^- nonempty:
-  Q, A = T_1^+ - Q, B = T_1^- - Q are pinch-free discs; rho Q = Q; the only overlap among the subtiles is Q;
+  rho T_1^+ = T_1^- (rho = rotation about cent T_0); Q, A = T_1^+ - Q, B = T_1^- - Q are pinch-free discs; rho Q = Q; the only overlap among the subtiles is Q;
   (E) every edge-neighbour of Q lies in T_1^+ cup T_1^-;
   the vertices of dQ touching both A and B (= the label-change vertices) are exactly 2 and form a rho-orbit;
   X := W cap foot(Q) lies within them; |X| recorded.
@@ -49,12 +49,14 @@ def main(K):
         pcs = [(i, R.shift(get(P).S, sh)) for i, (P, sh, pt) in enumerate(T.subs) if sh is not None]
         if T.subs[0][1] is None or T.subs[1][1] is None: st["T_1 degenerate"] += 1; continue
         Tp = R.shift(get(T.subs[0][0]).S, T.subs[0][1]); Tm = R.shift(get(T.subs[1][0]).S, T.subs[1][1])
+        p = T.cen2
+        rho = lambda q: (p[0] - 1 - q[0], p[1] - 1 - q[1])
+        if {rho(q) for q in Tp} != set(Tm): fails.append(("rho T_1^+ != T_1^-", C)); continue
+        st["rho T_1^+ = T_1^- checked"] += 1
         Q = Tp & Tm
         cnt = Counter(q for i, S in pcs for q in S)
         if {q for q, n in cnt.items() if n > 1} != set(Q): fails.append(("overlap other than Q", C)); continue
         if not Q: st["no overlap"] += 1; continue
-        p = T.cen2
-        rho = lambda q: (p[0] - 1 - q[0], p[1] - 1 - q[1])
         if {rho(q) for q in Q} != set(Q): fails.append(("rho Q != Q", C)); continue
         A = Tp - Q; B = Tm - Q
         if not (pf_disc(Q) and pf_disc(A) and pf_disc(B)): fails.append(("Q, A, B pinch-free discs", C)); continue

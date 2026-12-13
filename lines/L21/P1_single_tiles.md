@@ -20,8 +20,9 @@ interiors and X := W ∩ foot(Q). Then X ⊂ {x, ρx} for one vertex x ≠ ρx, 
 cent(T_0). In particular |X| <= 2, and X = ∅ or X = {x, ρx}. (In fact |X| = 2 always: [proved] for Ford and
 diamond circles, [cert] for all circles with c <= 1500.)
 
-Status: [proved] for Ford circles and diamond circles from explicit shape lemmas (themselves [proved] from Def. 7.1
-and Props. `p.fordlattice`, `p.diamondlattice` [cited]); [proved] for all other circles from five inputs of the
+Status: [proved] for Ford circles and diamond circles from explicit shape lemmas (Ford: [proved] from Def. 7.1 and
+Lemma 5.1 [cited], in every orientation; diamond: [proved] from Def. 7.1 and Prop. `p.diamondlattice` [cited] in
+Annals' orientation, other orientations [cited] sec. 5 symmetry reduction + [cert] to c <= 1500); [proved] for all other circles from five inputs of the
 proof of Annals Lemma 7.3 [cited]. Every input and every step is [cert] for all 4024 circles with c <= 1500 by two
 implementations that share no code.
 
@@ -49,7 +50,8 @@ and (a ∩ B) \ {v}, (c ∩ B) \ {v} are disjoint and relatively closed, and bot
 for some ε > 0). So N \ {v} is disconnected, for every such N. Contradiction. ∎
 
 **Fact 2 [proved].** If T is a pinch-free disc tile, its boundary edges (one square in T, one not) form one simple
-cycle ∂T (Annals sec. 6 states the cycle; pinch-freeness makes every boundary vertex lie on exactly two boundary
+cycle ∂T (Annals sec. 6 states the cycle. One cycle: the union of the boundary edges is the topological boundary of
+I(T), a single circle; pinch-freeness makes every boundary vertex lie on exactly two boundary
 edges: at a vertex with 1, 2 adjacent, or 3 squares of T there are exactly two boundary edges, and 2 diagonal
 squares are excluded by Fact 1). At a boundary vertex v the squares of T form one cyclic arc of 1, 2 or 3 squares,
 and the two boundary edges at v are the two ends of that arc.
@@ -70,7 +72,8 @@ and X ⊂ {x, ρx}.
 *Proof.*
 
 *Step 0 (ρ fixes Q; p ∈ int I(Q)).* ρ swaps T^±, so ρQ = Q. By Brouwer, ρ has a fixed point in the disc I(Q), so
-p ∈ I(Q). If p is a vertex: the squares at p are permuted by ρ in two diagonal pairs; Q has a square at p, hence its
+p ∈ I(Q). Since ρ maps lattice squares to lattice squares, 2p ∈ Z^2, so p is a vertex, an edge midpoint or a
+square centre. If p is a vertex: the squares at p are permuted by ρ in two diagonal pairs; Q has a square at p, hence its
 diagonal partner too; by Fact 1 Q has a third, hence all four, so p ∈ int Q. If p is an edge midpoint: ρ swaps the
 two squares along that edge, so both are in Q. If p is a square centre, that square is in Q. In all cases p lies in
 the topological interior of I(Q); in particular p is not a vertex of ∂Q.
@@ -83,12 +86,13 @@ and then both are nonempty.
 *Step 2 (L^+ is one arc of J).* Suppose not. Then there are edges e_1, e_2, e_3, e_4 in this cyclic order on J
 with labels +, -, +, -. Write s_i = o_{e_i} (s_1, s_3 ∈ A, s_2, s_4 ∈ B), q_i for the square of Q at e_i, and m_i
 for the midpoint of e_i.
-- A is edge-connected (c), so there is a simple path of edge-adjacent squares of A from s_1 to s_3. Joining
+- A is edge-connected (c): it is connected and pinch-free, and two edge-components of a union of squares meeting
+  at a vertex would form a pinch there. So there is a simple path of edge-adjacent squares of A from s_1 to s_3. Joining
   consecutive centres, and adding the half-segments from m_1 to the centre of s_1 and from the centre of s_3 to m_3,
   gives a simple arc π from m_1 to m_3. Every point of π other than m_1, m_3 lies in the open interior of a square of
   A or at the midpoint of an edge between two squares of A; none of these points is on J (an edge on J has a square
   of Q on one side). So π \ {m_1, m_3} lies in the exterior of J.
-- Likewise Q is edge-connected, giving an arc σ from m_3 to m_1 inside I(Q), meeting J only at m_1, m_3.
+- Likewise Q is edge-connected (same reason), giving an arc σ from m_3 to m_1 inside I(Q), meeting J only at m_1, m_3.
 - π is a cross-cut of the exterior domain of J (a disc on the Riemann sphere, by Schoenflies). It splits the
   exterior into two components; the bounded one, U, has boundary π ∪ J_a, where J_a is one of the two arcs of J
   between m_1 and m_3. J_a contains m_2 or m_4; by symmetry of the argument say m_2.
@@ -120,7 +124,10 @@ Remarks.
   that the d = 1 points are exactly X), where it comes from the same cited inputs (3.1 (e)).
 - Step 2 is Annals' own argument at the end of the proof of Claim `c.applytop` ("L^+ is the edge-set of a path"),
   written out. Annals concludes that T_1^+ \ Q_4^- is not simply connected; the curve γ above runs through Q, so the
-  contradiction is with T_1^+ itself being a disc. Either works; mine needs only (a) and (c).
+  contradiction is with T_1^+ itself being a disc. Annals' inference does not follow (referee 9 sec. 1: a U-shaped
+  disc A whose arms end on two edges of Q, with s_2 in the pocket, is simply connected while A ∪ Q encloses s_2);
+  only the version here is valid. It needs only (a) and (c). This is a fixable slip in Annals' proof of
+  `c.applytop`, not a false claim (reported to L23 by referee 9).
 - Step 3 is new: it replaces Annals' isolated-twin claim at the corner squares of Q (which is false for Ford tiles,
   see sec. 4) by pinch-freeness of A.
 
@@ -134,35 +141,52 @@ line) or diamond (two unit parents)).
 
 Apply Lemma P1-core with T^± = T_1^± (Def. 7.1; T_1 is the subtile of the youngest parent C_1, the one of largest
 curvature, as in Annals' normalisation c_1 >= c_2 >= c_3). The inputs:
-- (a) T_1^± are tiles: Lemma 7.3 T1 for C_1 (induction) [cited]; pinch-free by Fact 1.
+- (a) T_1^± are tiles: Lemma 7.3 T1 for C_1 (induction) [cited]; pinch-free by Fact 1. If C_1 is a unit, Ford or
+  diamond circle, Annals sec. 4 proves no tile statement; T1 then comes from the shape lemmas of secs. 3.2-3.3
+  (a block, D_m) [proved].
 - (b) Q = T_1^+ ∩ T_1^- = Q_4^- = S_4^+: Claim `c.doubledecomp` gives S_4^+ = Q_4^- (so Q_4^- ⊂ T_1^+ ∩ T_1^-), and
   Claim `c.applytop` gives that T_1^+ \ Q_4^- and T_1^- belong to one tiling (so they do not overlap, and
-  T_1^+ ∩ T_1^- ⊂ Q_4^-) [cited]. Q_4^- is a tile of C_4 (T1 for C_4) [cited].
+  T_1^+ ∩ T_1^- ⊂ Q_4^-) [cited]. Q_4^- is a tile of C_4 (T1 for C_4) [cited; if C_4 is a unit, Ford or diamond
+  circle, by the shape lemmas].
 - (c) A = T_1^+ \ Q_4^- is a tile: Lemma 7.3 T1 for the quadruple (C_1, C_4, C_2, C_3), as used in the proof of
-  Claim `c.isolatetwin` [cited].
+  Claim `c.isolatetwin` [cited]. If C_1 is Ford or diamond, by the shape lemmas instead: a block minus a corner
+  block, or D_m minus D_{m-1} ± i or minus one tip square, is a pinch-free disc ([proved] by inspection; [cert] H3).
 - (d) (E): Claim `c.isolatetwin` ("if s_x ∉ T_1^- ∪ T_1^+ then s_x ∩ foot(Q_4^-) = ∅, unless |T_3^-| = |T_2^+| = 1")
-  [cited]. The exception is exactly two unit parents, i.e. the diamond case. Only the edge-neighbour part is used.
+  [cited]. Its exception needs c_2 = c_3 = 1, which the general-case normalisation (c_1 > c_2 >= 4) excludes, so it
+  is vacuous here. Only the edge-neighbour part is used.
 - (e) and the rest of the non-overlap: `c.applytop` (the T̃ family is a tiling) [cited].
 
-ρ is the rotation about cent(T_0); ρ swaps T_i^+ and T_i^- by Def. 7.1, and ρT_0 = T_0.
+ρ is the rotation about cent(T_0); ρ swaps T_i^+ and T_i^- by Def. 7.1 (opposite centroid offsets) together with
+uniqueness of tiles up to translation and their 180° symmetry (Annals after Def. 7.1: "any circle in B has at most
+one prototile up to translation"; Lemma 7.3 T2) [cited], and ρT_0 = T_0. [cert]: asserted directly in both
+`p1_check` scripts.
 
-### 3.2 Ford circles [proved, given cited lattice vectors]
+### 3.2 Ford circles [proved, given Lemma 5.1, cited]
 
-**Ford shape lemma [proved from Def. 7.1 and Prop. `p.fordlattice`].** In Annals' coordinates for the Ford circle
-C_{pq} (parents C_{p_1q_1}, C_{p_2q_2}, the line), T_0 is the q x q block of squares centred at 0; T_1^± are
-q_1 x q_1 blocks at the bottom-left and top-right corners, T_2^± are q_2 x q_2 blocks at the other two corners, T_3^±
-degenerate.
-*Proof.* Induction on q; q = 1 is a single square. Prop. `p.fordlattice` and the inductive computation in its
-proof give v_32 = -i q_2 and v_13 = -q_1. By Def. 7.1, cent(T_1^±) = ±(1/2)(v_32 - i v_32) = ∓(q_2/2)(1 + i) and
-cent(T_2^±) = ±(1/2)(v_13 - i v_13) = ±(q_1/2)(-1 + i). By induction T_i^± are blocks of side q_i, so T_1^+ spans
-[-q/2, q/2 - q_2]^2 (bottom-left, since q = q_1 + q_2), T_1^- = -T_1^+, T_2^+ spans [-q/2, -q/2 + q_2] x
-[q/2 - q_2, q/2] (top-left), T_2^- = -T_2^+. With a := q/2 - q_2 = -q/2 + q_1 >= b := -q/2 + q_2: a point with
-x <= a, y <= a is in T_1^+; with x >= b, y >= b in T_1^-; with x > a, y < b in T_2^-; with x < b, y > a in T_2^+.
-These cases cover [-q/2, q/2]^2, and the four blocks lie in it. ∎
+**Ford shape lemma [proved from Def. 7.1 and Lemma 5.1; no symmetry reduction needed].** Let C be a Ford circle
+with parents C_a, C_b (curvatures q_a^2, q_b^2, q_a >= q_b, WLOG by naming) and a line L. Then T_C is a q x q block of
+squares, q = q_a + q_b; the two C_a subtiles are q_a x q_a blocks at two opposite corners, the two C_b subtiles are
+q_b x q_b blocks at the other two corners, and the L subtiles are degenerate.
+*Proof.* Induction on q; a unit circle has a single square (q = 1).
+- The Def. 7.1 offset of the C_a pair is ±(1/2)(v - iv) = ±(1/2)(1 - i)v, where v is the lattice vector between
+  C_b and L (in one order or the other), and that of the C_b pair is ±(1/2)(1 - i)v' with v' between C_a and L.
+- Lemma 5.1(d) gives v(C_b, L)^2 = c_L w_b - c_b w_L = ∓c_b, since c_L = 0 and w_L = ±1 for a vertical line. So v
+  is real or purely imaginary, with |v| = q_b. Likewise v' is axis-parallel with |v'| = q_a.
+- v and v' are orthogonal: by Lemma 5.1(a) the three vectors of the triple (C_a, C_b, L) sum to zero, so
+  v(C_a, C_b) = ±v ± v', and Lemma 5.1(d) gives |v(C_a, C_b)|^2 = |c_b w_a - c_a w_b| = c_a c_b |z_a - z_b| =
+  c_a + c_b = |v|^2 + |v'|^2 for the tangent circles C_a, C_b (z = w/c their centres). Hence Re(v conj v') = 0.
+- So (1/2)(1 - i)v and (1/2)(1 - i)v' point along the two different diagonals, with coordinates (±q_b/2, ±q_b/2)
+  and (±q_a/2, ±q_a/2) respectively. By induction the C_a and C_b tiles are blocks of sides q_a and q_b. A q_a-block
+  centred at (ε_1 q_b/2, ε_2 q_b/2) spans [ε_1 q_b/2 - q_a/2, ε_1 q_b/2 + q_a/2] in x: it is a corner block of the
+  square [-q/2, q/2]^2 at the corner (ε_1, ε_2). The q_b-blocks sit at the corners of the other diagonal.
+- Covering, in the frame where the C_a blocks are at the bottom-left and top-right: with a := q/2 - q_b =
+  -q/2 + q_a >= b := -q/2 + q_b (this uses q_a >= q_b), a point with x <= a, y <= a is in the bottom-left C_a block;
+  with x >= b, y >= b in the top-right one; with x > a, y < b in the bottom-right C_b block; with x < b, y > a in the
+  top-left one. These cover [-q/2, q/2]^2, and the four blocks lie in it. ∎
 
-The other orientations of Ford circles in B are images under the symmetries of Annals sec. 5 (symmetry reduction)
-[cited]; `p1_check.py` checks the shape in every orientation to c <= 1500 (orientation-free form: T_0 a block, the
-youngest-parent blocks at opposite corners, the others at the remaining corners) [cert].
+This argument is orientation-free, so it covers every Ford circle of B. (An earlier version used v_13 = -q_1 from
+Annals' proof of `p.fordlattice`; that is a sign typo there, the correct value is v_13 = +q_1, referee 9 F1. The
+lemma's statement was unaffected.) `p1_check.py` checks the shape in every orientation to c <= 1500 [cert].
 
 **|X| = 2 for Ford circles [proved].** Take squares [i, i+1] x [j, j+1] with T_0 = [0, q]^2 and, with the larger
 parent q_1 > q_2 >= 1 (q_1 = q_2 = 1 is q = 2, where c_1 = 1 and Q = ∅), T_1^+ = [0, q_1]^2,
@@ -181,7 +205,7 @@ not an error in Annals.
 
 Let D_k = {squares with centre (x, y) ∈ (Z + 1/2)^2, |x| + |y| <= k}; |D_k| = 2k(k+1).
 
-**Diamond shape lemma [proved from Def. 7.1 and Prop. `p.diamondlattice`].** In Annals' coordinates, the tile of the
+**Diamond shape lemma [proved from Def. 7.1 and Prop. `p.diamondlattice`, in Annals' orientation].** In Annals' coordinates, the tile of the
 diamond circle C_k (c = 2k(k+1)) is D_k, with the subtiles of the parent C_{k-1} equal to D_{k-1} ± i and the four
 unit subtiles the squares centred ±(k - 1/2 + i/2), ±(k - 1/2 - i/2).
 *Proof.* Annals' quadruple is (C_k; C_1 = (1, 1+2i), C_2 = (1, 1), C_3 = C_{k-1}) with v_10 = k+1+ki,
@@ -193,7 +217,9 @@ By induction (base k = 1: the 2 x 2 block, which is D_1 and the Ford tile q = 2)
 (D_{k-1} + i) ∪ (D_{k-1} - i) = {|x| + ||y| - 1| <= k - 1}. For |y| >= 3/2 this is |x| + |y| <= k; for |y| = 1/2
 it is |x| <= k - 3/2, which misses exactly the four squares (±(k - 1/2), ±1/2) of D_k, the unit subtiles. ∎
 
-Other orientations: as for Ford [cited] (symmetry reduction) and [cert].
+Other orientations (the diamond circles' images under the sec. 5 symmetries): [cited] (Annals sec. 5 symmetry
+reduction, which does not spell out how tiles transform) + [cert] to c <= 1500 (`p1_check.py`, shape lemma in every
+orientation). I have no self-contained proof for these orientations (referee 9 F2).
 
 **|X| = 2 for diamond circles [proved].** Here T_1^± = D_{k-1} ± i, Q = D_{k-2} (nonempty iff k >= 3; k = 2 is
 c = 12 with c_4 = 0). For a vertex v = (a, b) ∈ Z^2: max over the four squares at v of |x| is |a| + 1/2, and of
@@ -211,13 +237,13 @@ Both points are in int D_k and, lying on ∂T_1^+, ∂T_1^- and ∂Q only, in no
 
 | script | what | range | log | result |
 |---|---|---|---|---|
-| `p1_check.py 1500 --log` | on `lines/L20/gtiles.py` tiles: H0 (subtiles pinch-free discs), H1 (Q nonempty iff c_4 > 0, c_1 > 1; Q = tile of C_4 at centroid 0; Q pinch-free disc), H2 (only T_1^± overlap), H3 (A, B pinch-free discs), H4 (E), H4' full isolated twin (required in the general case; recorded elsewhere), S1 (L^+ one arc), S2 (change vertices a ρ-orbit, centre in Q), S3 (X within them), |X| = 2; Ford and diamond shape lemmas in all orientations | all 4024 circles, 1 < c <= 1500 | `p1_check_1500.log` | PASS: overlap 2808 general, 896 Ford, 48 diamond, all |X| = 2; full isolated twin holds in all general and diamond cases, fails in all 896 Ford cases (not required) |
-| `p1_check_ref8.py 1500 --log` | on `analysis/referee_8/ref8_tiles.py` tiles (no shared code; checks rewritten): Q, A, B pinch-free discs, ρQ = Q, only overlap Q, (E), exactly two change vertices forming a ρ-orbit, X within them, |X| | all 4024 circles | `p1_check_ref8_1500.log` | PASS: 272 without overlap, 3752 with overlap, all |X| = 2 |
+| `p1_check.py 1500 --log` | on `lines/L20/gtiles.py` tiles: H0 (subtiles pinch-free discs), H1 (Q nonempty iff c_4 > 0, c_1 > 1; Q = tile of C_4 at centroid 0; Q pinch-free disc), H2 (only T_1^± overlap), H3 (A, B pinch-free discs), H4 (E), H4' full isolated twin (required in the general case; recorded elsewhere), S1 (L^+ one arc), S2 (change vertices a ρ-orbit; ρT_1^+ = T_1^- asserted), S3 (X within them), |X| = 2; Ford and diamond shape lemmas in all orientations | all 4024 circles, 1 < c <= 1500 | `p1_check_1500.log` | PASS: overlap 2808 general, 896 Ford, 48 diamond, all |X| = 2; full isolated twin holds in all general and diamond cases, fails in all 896 Ford cases (not required) |
+| `p1_check_ref8.py 1500 --log` | on `analysis/referee_8/ref8_tiles.py` tiles (no shared code; checks rewritten): Q, A, B pinch-free discs, ρQ = Q, ρT_1^+ = T_1^-, only overlap Q, (E), exactly two change vertices forming a ρ-orbit, X within them, |X| | all 4024 circles | `p1_check_ref8_1500.log` | PASS: 272 without overlap, 3752 with overlap, all |X| = 2 |
 
 ## 5. What this does not do
 
 - It does not line-check the cited Annals claims (`c.doubledecomp`, `c.applytop`, `c.isolatetwin`, Lemma 7.3 T1,
-  Props. `p.fordlattice`, `p.diamondlattice`, sec. 5 symmetry reduction). L23 does that. If `c.isolatetwin` failed,
+  Lemma 5.1, Prop. `p.diamondlattice`, sec. 5 symmetry reduction for diamond orientations). L23 does that. If `c.isolatetwin` failed,
   only (E) is needed from it, and (E) is [cert] to c <= 1500.
 - It is about single-tile clusters only. Chains (k >= 2 copies) are P2/P3.
 
