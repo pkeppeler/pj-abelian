@@ -1,0 +1,20 @@
+   k2 THICK depth1 15872
+   k2 THICK depth2 5712
+   k2 THICK depth3 88
+   k2c noTHICK lap=0 108
+   k3 noTHICK lap=0 3360
+   k<=1 THICK depth1 17408
+   k<=1 THICK depth2 26512
+   k<=1 THICK depth3 16504
+   k<=1 THICK depth4 7040
+   k<=1 THICK depth5 2520
+   k<=1 THICK depth6 664
+   k<=1 THICK depth7 240
+   k<=1 noTHICK lap=-1 16816
+   k<=1 noTHICK lap=-2 56800
+   k<=1 noTHICK lap=0 100012
+K = 600 time 118.2s
+
+real	1m59.347s
+user	1m58.249s
+sys	0m0.405s

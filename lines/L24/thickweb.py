@@ -2,7 +2,8 @@
 For x in dT0: search the pieces of the full hierarchies of T0 AND of its six left-lattice neighbours T0 + u
 (placed with the glued g of Lemma 10.1) for a chain (pieces of one circle with identical global extension) whose
 union contains Nbar(x), with x on the boundary of a member (members are PROPER pieces, never T0 + u itself).
-THICK(x) + web for the chain's (smaller) circle => Lap g(x) = 1.  Usage: python3 thickweb.py K
+THICK(x) + web for the chain's (smaller) circle => Lap g(x) = 1.  Generic circles only unless --fd.
+Usage: python3 thickweb.py K [--fd]
 """
 import sys, time
 from collections import Counter, defaultdict
@@ -27,6 +28,7 @@ def main():
     quads, units, globs, laps, fd, get = build_all(K)
     st = Counter(); ex = []
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
+        if fd[q.C] and "--fd" not in sys.argv: continue   # FD circles: Annals sec. 4 (Lemmas 4.2, 4.6)
         g = globs[q.C]
         H = hierarchy_at(q, (0, 0), (0, 0), 0)
         for (u, al, beta) in q.nb:
