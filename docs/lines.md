@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 7b0c992 merged (CI 49038228886): Y-side objects + S1-S4 stated; 19 band-0 leaves + 1 end-to-end; cost measured (ystrict ~35-45 CPU-h, yside_hex 100s of h; needs reflective checker); idle pending decision |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | running: verified reflective checker approved by user (M1 core, M2 19 leaves, M3 faithfulness, M4 ystrict, M5 yside_hex) |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | DONE (b75f2bf merged): PROOF.md "complete; refereed (3a, 3b); all findings closed", trust base sec. 0.1 |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
@@ -25,7 +25,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | DONE (e560ee2, 411fd6e; degenerate fans 0853b6f, merged): FI-Y B fixed by run (1210 rel.), FII-Y no issue |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | DONE (9e58055 merged): main result not found in print; Apollonian curve facts known (de Rham 1947/1959, Baake-Coons, Protasov); seam family a+b+sqrt(ab)=1 not found |
-| L13 | (starting) | claude/line-L13-citations | citation hardening C1-C3 (brief below) |
+| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | running: citation hardening C1-C3 (brief below) |
 
 ---
 

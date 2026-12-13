@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 13:26Z (orchestrator): L8 checker approved; L13 citation hardening launched
+
+- **User approved L8's verified reflective checker.**
+  - Milestones: M1 checker core with soundness theorem, then M2 the 19 leaves, then M3 faithfulness, then M4 all of ystrict with a CI split, then M5 yside_hex if cheap.
+  - L8 stops and reports if M2 is not clearly below 25 s per leaf.
+  - YStrict is to adopt the strict "valid fan".
+- **User asked whether to machine-prove the cited results.**
+  - Decision: not a full Lean formalisation. Mathlib has no viscosity solutions, no Apollonian theory and no Jordan curve theorem, so it would take months or more.
+  - Instead, line L13 (session_01Vp5YgULz8KKWD2xB7nPoCH, full-network environment) hardens C1-C3 by hand, in order of risk:
+    - C1(e) (LPS Thm 7.2 C^{1,1}, one-sentence proof): a complete proof;
+    - C1(f): a line-by-line check, with explicit kappa;
+    - C1(a): a direct dGamma proof for our circle family if feasible;
+    - C1(b)/(d): cross-link to de Rham and L12;
+    - C2/C3: pinned statements and hypotheses.
+  - A fresh referee will check the C1(e) proof.
+
 ## 2026-12-13 00:12Z (L1 994a15c, merged): L1 final; W = 19200 not obtained; line closed
 
 - The W = 19200 run was not obtained.
