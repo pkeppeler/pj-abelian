@@ -1714,7 +1714,7 @@ placements occur: line in slot 2 (FE class "mirror") or line in slot 3 ("cw").
   about the block centre swaps E1 ↔ E2 and E3 ↔ E4, which preserves the same-sign partition, and a one-owner pair
   stays one-owner. So encoding one map per pair is sound.
 
-**Status: item 4 on c4 = 0 (sec. 2.41: BF, JUN, CEN) is [proved given L23 11.16 FE (under referee R19) plus the
+**Status: item 4 on c4 = 0 (sec. 2.41: BF, JUN, CEN) is [proved given L23 11.16 FE (PASS WITH FIX by R19, referee_20; CL premise proved there sec. 2.2) plus the
 trivial size-2 base].** Through FE it also rests on Def. 7.1 / Lemma 5.1. The scripts now exit with status 1 on FAIL.
 
 c4z_layout.py stays as corroboration, and its rules agree with the derivation. The c4z3.py header now records the
@@ -1882,7 +1882,7 @@ Then:
 - **What Lemma C does not give:** that the third member's cell (the member that is not a union of cells in that
   frame) lies inside it. That is L23's nesting lemma (11.18), and JC does not need it for U.
 
-**The JC successor [cert to 600 (1500 pending), `r2_bridge.py`].** Centre on the two-square T_Q-translate.
+**The JC successor [cert to 1500, `r2_bridge.py`, logs 300/600/1500].** Centre on the two-square T_Q-translate.
 - W = X when the two-square member is X or Z. This is annals_succ's canonical successor, unchanged.
 - W = Y when it is Y. This is the **Y-centred successor**: annals_succ's matcher run in Y's frame, where Y's pieces
   are exactly Q's pieces.
@@ -1895,7 +1895,8 @@ Then:
 | H_Z | 3,400/3,400 |
 | failures | 0 |
 
-At 300: 960 rows, 0 failures.
+At 300: 960 rows, 0 failures. At 1500: 14,200 rows (12,832 r2_rot-OK + 1,368), two-square X 4,900 / Y 4,900 / Z 4,400,
+H_Z 14,200/14,200, 0 failures; (S1) 14,200/14,200; the two-square circle mismatch is again exactly the 4,900 Y rows.
 
 **This explains sec. 2.45's mismatch.** The two-square member's K'-circle differs from the canonical member's in
 exactly 1,164 rows, exactly the Y-two-square rows. In those rows the X-centred canonical member inside Y is an L-cell
@@ -1912,7 +1913,7 @@ is right; the identification with U holds only after this recentring.
   and H_Z:
   - U is the hierarchy piece of the two-square member;
   - x = ρ_Q(f) + λ is a face vertex of Q's triangulation in U's own frame, with U as its two-square cell.
-- H_Z is [cert] (3,400/3,400). The full-T1+ placement with x on Q4^- never occurs on these rows.
+- H_Z is [cert] (3,400/3,400 at 600; 14,200/14,200 at 1500). The full-T1+ placement with x on Q4^- never occurs on these rows.
 - The nesting of the third member, and L23's weak/rotated route, are not needed for this.
 - Still open:
   - H_Z as a proof;
