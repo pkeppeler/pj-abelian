@@ -22,6 +22,8 @@ inductive RE where
   | div : RE → RE → RE
   | neg : RE → RE
   | pow : RE → Nat → RE
+  /-- A precomputed fraction `N / D`. -/
+  | lit : P2 → P2 → RE
 
 namespace RE
 
@@ -36,6 +38,7 @@ noncomputable def eval (s w : ℝ) : RE → ℝ
   | .div a b => eval s w a / eval s w b
   | .neg a => -eval s w a
   | .pow a n => eval s w a ^ n
+  | .lit N D => P2.ev N s w / P2.ev D s w
 
 def sigma : QS := ⟨0, 1, 0⟩
 
@@ -54,12 +57,14 @@ def norm : RE → P2 × P2
       (P2.mul x.1 y.2, P2.mul x.2 y.1)
   | .neg a => let x := norm a; (P2.neg x.1, x.2)
   | .pow a n => let x := norm a; (P2.pow x.1 n, P2.pow x.2 n)
+  | .lit N D => (N, D)
 
 /-- Numerators of all divisors. -/
 def divs : RE → List P2
   | .add a b | .sub a b | .mul a b => divs a ++ divs b
   | .div a b => (norm b).1 :: (divs a ++ divs b)
   | .neg a | .pow a _ => divs a
+  | .lit _ D => [D]
   | _ => []
 
 theorem norm_sound (s w : ℝ) : ∀ e : RE, (∀ d ∈ divs e, P2.ev d s w ≠ 0) →
@@ -106,6 +111,8 @@ theorem norm_sound (s w : ℝ) : ∀ e : RE, (∀ d ∈ divs e, P2.ev d s w ≠ 
     have ha := norm_sound s w a (fun d hd => h d (by simp [divs, hd]))
     simp only [norm, eval, P2.ev_pow]
     exact ⟨pow_ne_zero _ ha.1, by rw [ha.2, div_pow]⟩
+  | .lit N D, h => by
+    exact ⟨h D (by simp [divs]), rfl⟩
 
 end RE
 

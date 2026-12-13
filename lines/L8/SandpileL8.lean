@@ -22,3 +22,6 @@ import SandpileL8.YLeaves
 import SandpileL8.YFaith
 import SandpileL8.Checker
 import SandpileL8.Checker.Examples
+import SandpileL8.YLeavesK
+import SandpileL8.YReify
+import SandpileL8.YFaithK
