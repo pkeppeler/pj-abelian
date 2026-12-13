@@ -24,8 +24,21 @@ D = h_C - g* o S^-1 is EXACTLY a quadratic polynomial on the tile's vertices (co
 Hessian. Required: a match for every circle (non-vacuity: counts per class printed), Hessian integer and traceless;
 Hessian 0 and integer gradient for the base frames (left-line Ford, the Annals Diamond chain D_k); and the Hessian
 must equal A_C - S A* S^T (A* of the sec. 4 circle), which is the A-transport of part A made numeric.
---mutant: add 1 to one interior value of every g*; then no circle matches and RESULT is FAIL.
-Usage: python3 annals_fdid.py K [--mutant]"""
+M78 (R27 referee_28 FIX 7): each candidate frame must also pass
+  (P) the subodometer clause: C's Def. 9.3 pieces (circle size, squares) = the images of the sec. 4 pieces of C*
+      (Ford: the blocks E1..E4 of Lemma 4.1; Diamond: the two T_{k-1} copies and the four unit squares of Lemma 4.5,
+      with the union lemma asserted);
+  (L) the label clause: C's labelled pieces (circle, sign +-, squares; the stored slot index is not compared) = the transported labelled pieces of C*'s own
+      build (circles mapped by rho). In the base frame this compares C with itself, so it is vacuous at R = id
+      but live against a wrong R.
+  R is printed as fixed by the labels: exactly one rotation must pass all three clauses.
+Mutants (each must give RESULT FAIL):
+  --mutant   one value of every g* + 1;
+  --mutH0    rho frames with H = 0 (an affine-only FD-ID);
+  --mutrefl  a reflection in place of the rotation;
+  --mutsign  R forced to the other sign (base frame: 180 degrees; rho: +90, the rotation the labels reject); values
+             and pieces still pass, so the failure is the label clause's.
+Usage: python3 annals_fdid.py K [--mutant | --mutH0 | --mutrefl | --mutsign]"""
 import sys
 from fractions import Fraction as Fr
 from collections import Counter
@@ -132,7 +145,29 @@ def numeric(K):
         o = min(pts); b = E[o] - gx * o[0] - gy * o[1]
         if any(E[p_] != gx * p_[0] + gy * p_[1] + b for p_ in pts): return None
         return (Hxx, Hxy, Hyy, gx, gy)
-    ROTS = {0: "identity", 1: "rotation +90", 2: "rotation 180", 3: "rotation -90"}       # FD.SYM indices 0..3
+    ROTS = {0: "identity", 1: "rotation +90", 2: "rotation 180", 3: "rotation -90", 4: "reflection (y,x)", 5: "reflection (-x,y)"}
+    MUT_H0 = "--mutH0" in sys.argv; MUT_REFL = "--mutrefl" in sys.argv; MUT_SIGN = "--mutsign" in sys.argv
+    def rho_circ(Cc):
+        c_, (u1, u2) = Cc
+        return (c_, (2 * c_ - u1, 2 * c_ - u2))
+    def sec4_pieces(Cs, g):
+        """the sec. 4 pieces of a base circle, as (size, frozenset of squares) in g's coordinates (FIX 7 (a))"""
+        c_, (u1, u2) = Cs; r_ = int(round(c_ ** 0.5))
+        if r_ * r_ == c_ and u1 == 1:
+            (p1, q1), (p2, q2) = FD.ford_parents(u2 // (2 * r_), r_)
+            blk = lambda x0, y0, n: frozenset((x0 + i, y0 + j) for i in range(n) for j in range(n))
+            return [(q1 * q1, blk(0, 0, q1)), (q1 * q1, blk(q2, q2, q1)), (q2 * q2, blk(q1, 0, q2)), (q2 * q2, blk(0, q1, q2))]
+        k = [k for k in range(1, 400) if 2 * k * (k + 1) == c_][0]
+        ball = lambda m, cy: frozenset((x0, y0) for x0 in range(-m - 1, m + 1) for y0 in range(cy - m - 1, cy + m + 1)
+                                       if abs(2 * x0 + 1) + abs(2 * y0 + 1 - 2 * cy) <= 2 * m)
+        cm = 2 * (k - 1) * k
+        pcs = [(cm, ball(k - 1, k - 1)), (cm, ball(k - 1, k + 1))] + [(1, frozenset([u])) for u in ((k - 1, k), (-k, k - 1), (k - 1, k - 1), (-k, k))]
+        allsq = set().union(*[p_[1] for p_ in pcs])
+        assert allsq == set(ball(k, k)) and sum(len(p_[1]) for p_ in pcs) == len(ball(k, k)) + len(pcs[0][1] & pcs[1][1]), ("Diamond union lemma", k)
+        return pcs
+    def c_pieces(Qc):
+        """C's own Def. 9.3 pieces in C's tile coordinates: (circle, label, frozenset of squares)"""
+        return [(u["C"], u["lab"], frozenset((x0 + u["t"][0], y0 + u["t"][1]) for (x0, y0) in u["P"].sq)) for u in Qc.subs if not u["deg"]]
     st = Counter(); bad = []
     for C, q in quads.items():
         isF = any(p[0] == 0 for p in q.P); isD = (not isF) and sum(1 for p in q.P if p[0] == 1) >= 2
@@ -140,36 +175,57 @@ def numeric(K):
         c, (w1, w2) = C
         base_g, lab = gstar(C)
         if base_g is not None:
-            kind = "base frame (C* = C)"; Cs = C; allowed = (0,); Hwant = (0, 0, 0)
+            kind = "base frame (C* = C)"; Cs = C; allowed = (5,) if MUT_REFL else ((2,) if MUT_SIGN else (0,)); Hwant = (0, 0, 0)
         else:
-            Cs = (c, (2 * c - w1, 2 * c - w2))                       # rho(C)
+            Cs = rho_circ(C)
             base_g, lab = gstar(Cs)
-            kind = "rho image (C* = rho C)"; allowed = (1, 3); Hwant = (1, 1, -1)
+            kind = "rho image (C* = rho C)"; allowed = (4,) if MUT_REFL else ((1,) if MUT_SIGN else (1, 3)); Hwant = (0, 0, 0) if MUT_H0 else (1, 1, -1)
         if base_g is None: st["%s: no predicted base circle (!)" % (C,)] += 1; bad.append(C); continue
         cls = ("Ford" if isF else "Diamond") + ", " + kind
-        h = q.h; got = None
+        h = q.h; passing = []
+        mh = (min(x[0] for x in h), min(x[1] for x in h))
+        # C*'s own build (for the rho label clause): its tile coords = g* coords + (mh* - mg*), identity frame
+        qs = quads[Cs]; mhs = (min(x[0] for x in qs.h), min(x[1] for x in qs.h)); mgs = (min(x[0] for x in base_g), min(x[1] for x in base_g))
         for si in allowed:
             S = FD.SYM[si]
             G = {S(x): v for x, v in base_g.items()}
-            mg = (min(x[0] for x in G), min(x[1] for x in G)); mh = (min(x[0] for x in h), min(x[1] for x in h))
+            mg = (min(x[0] for x in G), min(x[1] for x in G))
             G = {(x[0] - mg[0] + mh[0], x[1] - mg[1] + mh[1]): v for x, v in G.items()}
             if set(G) != set(h): continue
+            def mapv(y): z = S(y); return (z[0] - mg[0] + mh[0], z[1] - mg[1] + mh[1])
+            def mapsq(sq):
+                vs_ = [mapv((sq[0] + d0, sq[1] + d1)) for d0 in (0, 1) for d1 in (0, 1)]
+                return (min(v_[0] for v_ in vs_), min(v_[1] for v_ in vs_))
+            # (V) values
             fit = quad_fit({x: h[x] - G[x] for x in h})
             if fit is None: continue
             Hxx, Hxy, Hyy, gx, gy = fit
-            # tie to part A: Hessian(D) = A_C - S A* S^T
             Ac = AO.AC(C); As = AO.AC(Cs); e1 = S((1, 0)); e2 = S((0, 1)); Sm = ((e1[0], e2[0]), (e1[1], e2[1]))
             Am = ((As[0], As[1]), (As[1], As[2]))
             SAS = [[sum(Sm[i][k] * Am[k][l] * Sm[j][l] for k in range(2) for l in range(2)) for j in range(2)] for i in range(2)]
             tie = (Hxx, Hxy, Hyy) == (Ac[0] - SAS[0][0], Ac[1] - SAS[0][1], Ac[2] - SAS[1][1])
             integ = (gx.denominator == 1 and gy.denominator == 1) if Hwant == (0, 0, 0) else True
-            if (Hxx, Hxy, Hyy) == Hwant and tie and integ:
-                got = ROTS[si]; break
-        if got is None: st["%s: PREDICTED TRANSPORT FAILS (!)" % cls] += 1; bad.append(C)
-        else: st["%s: h_C = g*(%s) o S^-1 + quadratic %s + affine, S = %s" % (cls, lab.split()[0], Hwant, got)] += 1
+            okV = (Hxx, Hxy, Hyy) == Hwant and tie and integ
+            # (P) subodometer clause: C's pieces (size, squares) = images of the sec. 4 pieces of C*
+            mine = Counter((pc[0][0], pc[2]) for pc in c_pieces(q))          # multisets (no str-sorting of sets)
+            img = Counter((sz, frozenset(mapsq(t_) for t_ in sq_)) for sz, sq_ in sec4_pieces(Cs, base_g))
+            okP = mine == img
+            # (L) label clause: C's labelled pieces = transported labelled pieces of C*'s own build
+            #     (base frame: C* = C, a self-comparison: vacuous at R = id, live against a wrong R)
+            mineL = Counter((pc[0], pc[1][1], pc[2]) for pc in c_pieces(q))        # (circle, sign, squares): slot index is storage
+            circ_map = (lambda cc: cc) if Cs == C else rho_circ
+            imgL = Counter((circ_map(pc[0]), pc[1][1], frozenset(mapsq((t_[0] - (mhs[0] - mgs[0]), t_[1] - (mhs[1] - mgs[1]))) for t_ in pc[2])) for pc in c_pieces(qs))
+            okL = mineL == imgL
+            if okV and okP and okL: passing.append(si)
+            else: st["(info) %s, candidate R = %s rejected by: %s" % (kind.split(" (")[0], ROTS[si], ", ".join(n_ for n_, o_ in (("values", okV), ("pieces", okP), ("labels", okL)) if not o_))] += 1
+        if not passing: st["%s: PREDICTED TRANSPORT FAILS (!)" % cls] += 1; bad.append(C)
+        else:
+            if len(passing) > 1: st["%s: label clause does not fix R (!)" % cls] += 1; bad.append(C)
+            st["%s: values + pieces + labels, R = %s (label-fixed), H = %s" % (cls, ROTS[passing[0]], Hwant)] += 1
     for k_, v_ in sorted(st.items()): print("#", k_, v_)
     classes = Counter()
-    for k_, v_ in st.items(): classes[k_.split(":")[0]] += v_
+    for k_, v_ in st.items():
+        if not k_.startswith("(info)"): classes[k_.split(":")[0]] += v_
     print("# non-vacuity: circles per class:", dict(classes))
     need4 = all(any(k_.startswith(cl) for k_ in classes) for cl in ("Ford, base", "Ford, rho", "Diamond, base", "Diamond, rho"))
     print("# all four classes present:", need4)
