@@ -131,3 +131,7 @@ k3pair 600 done: (J) holds at all 3,360 junctions and 108 centres (LAP 6.2 updat
 - setrans.py 150: the ghost-matrix recursion is not a finite table (97 conflicting keys of 6,423, at T_1^± overlap
   entries; entries up to 2; keys still growing). Verdict: the route fails in this form.
 - towerdepth.py 1500: running.
+
+### Referee 12 addendum (040df37) fixes
+(J) now states x ∈ T(p1) ∩ T(p2). The sec. 6.2 theorem lists its inputs and uses the form (J) at k = 3 + "no generic
+k >= 4" (L21 Lemma 4T, proved). thickweb_1500.log is marked as in progress.
