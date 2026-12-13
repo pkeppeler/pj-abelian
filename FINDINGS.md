@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:57Z (L19 a6982f1, L13 53d183b; both merged)
+
+**L19, task 1: the rho = 1 continuum, Theorem R1 (u_1 = u*_1), written in PROOF.md's style** (lines/L19/rho1_continuum.md).
+- Lemma G1 cuts off the pillar by a polygonal arc through S(0), and the seam is the diagonal. Steps 2-4 reuse L10 11.3 and transposition.
+- Three new facts are proved exactly (sympy, modulo the cubic):
+  - v_0 = w_0 = 1/2;
+  - left-wall material stays at xi <= (1 - lam)/2 = 0.2400204, below xi_L = 0.2915782;
+  - eta(z^P_{-1,0}) = 0.3799898, below 1/2.
+- Homothety transfer: at Y0 = 0, each certified object is a positive multiple of the eps = 0 object. **No Y-side certificate is used.**
+- Side result: Kaiser Thm 1.1 + T1 give "I on dGamma_3" without LPS, which removes C1(a) from the pillar row only.
+- Correction from L19: the axis deviation at 2m = 4800 is 2e-4 m^2, not 3e-4. The first run had read an unverified file. All 88 files now pass verification.
+- **Orchestrator:** rho1_checks.py reran from a clean archive: exit 0, ALL CHECKS TRUE, identical log.
+
+**L13, route A round 2 (sent before my redirect; not closed).**
+- Copy-by-copy orders fail: [1/2, n = 3], [2/3, n = 2].
+- Web-lines-first fails in 128/171 tiles [2/5].
+- Locality holds for e < d (lookahead 1; 51/51 with q < 19). It fails for e > d at every fixed lookahead.
+- A combined scheme reduces the gap to two exhaustively verified lemmas: Lemma I for e > d, and lookahead-1 locality for e < d. n is bounded by the continued-fraction partial quotients.
+- No finite-state version exists with these objects.
+- Superseded by referee 5's chain induction. L13 now reconciles the two and writes the Ford repair up.
+- Note: wall pieces are Ford circles (A_pq + diag(0,2)), and their gaskets are translates of the seam gaskets, so the wall and corner gaps add nothing new to C1(a).
+
 ## 2026-12-13 14:56Z (referee 5 ae5725f, merged): Annals gap genuine; Ford case repaired by chain induction
 
 **Verdict on the counterexample: genuine.**
