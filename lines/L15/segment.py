@@ -224,15 +224,19 @@ def main():
     a, b, d = hnf(b1, b2); del b1, b2
     a[~has2] = 0; b[~has2] = 0; d[~has2] = 0
     key = (a * 1024 + b) * 1024 + d
-    uk, cnt = np.unique(key[has2], return_counts=True)
+    flat = np.flatnonzero(has2)
+    kv = key.ravel()[flat]
+    order = np.argsort(kv, kind="stable"); kv = kv[order]; flat = flat[order]
+    starts = np.flatnonzero(np.r_[True, kv[1:] != kv[:-1]]); ends = np.r_[starts[1:], len(kv)]
     hsh = np.zeros((Hn, Wn), np.int64)
-    for k, n in zip(uk, cnt):
-        if n < o.minseed: continue
+    for s0, s1 in zip(starts, ends):
+        if s1 - s0 < o.minseed: continue
+        k = int(kv[s0])
         ka, kb, kd = int(k // 1048576), int((k // 1024) % 1024), int(k % 1024)
-        m = key == k
-        sl = find_objects(m.astype(np.int8))[0]
-        sl = (slice(sl[0].start, min(Hn, sl[0].stop + ka)), slice(sl[1].start, min(Wn, sl[1].stop + kd)))
-        mm = m[sl]
+        idx = flat[s0:s1]; ry, rx = np.divmod(idx, Wn)
+        sl = (slice(int(ry.min()), min(Hn, int(ry.max()) + 1 + ka)), slice(int(rx.min()), min(Wn, int(rx.max()) + 1 + kd)))
+        mm = np.zeros((sl[0].stop - sl[0].start, sl[1].stop - sl[1].start), bool)
+        mm[ry - sl[0].start, rx - sl[1].start] = True
         sums = [box_sum(x[sl], ka, kd) for x in (dxx, dyy, dxy)]
         h = ((k * 1000003 + sums[0]) * 1000003 + sums[1]) * 1000003 + sums[2]
         hsh[sl][mm] = h[mm] | 1          # nonzero
