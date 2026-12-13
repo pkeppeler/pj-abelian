@@ -85,7 +85,7 @@ no other centroid because the end tiles' offset v_0i is part of a lattice basis 
 ## 2. What is still cited or certified
 - **(PA_1) with the circle-correct diagonal.** L23's proof of "string tiles are proper ancestors" is by induction
   through DEC and Lemma 8.1's concatenation. For c_i = 1, L23 10.8 used one diagonal for both unit circles. The
-  induction should be re-read with unit_diag(C_i). That is L23's domain, and I flag it. [cert 360/360 to c = 300]
+  induction should be re-read with unit_diag(C_i, C0). That is L23's domain, and I flag it. [cert 360/360 to c = 300]
 - **9.7's slope relation for consecutive unit string tiles** uses the R14-5 base data (L23 10.11) [cited].
 - Everything else is proved here or in STRINGS.md / CH.md.
 
