@@ -1,5 +1,5 @@
 r"""L23 M12: the l.stringpair step of Lemma 9.8 (otile) for parents of curvature c_i = 1, with G1 strings
-(REPORT 10.8: G1 = Z^2 with edges +-1, +-i, +-(1+i)), checked on the statement itself.
+(REPORT 10.8/10.15: G1 = Z^2 with edges +-1, +-i, +-unit_diag(C_i); unit_diag = 1+i for (1,1), 1-i for (1,1+2i)), checked on the statement itself.
 For every proper quadruple q = (C0; P1,P2,P3), c0 <= K, and slot i with c_i = 1, build T0 (Def. 9.3 tiles, via
 annals_odo.build) and put T0^i = T0 + v_i0. R^-+ are the unit squares with cent = cent(T0) + (v_i0 -+ v_0i)/2.
   RS   R = G1-string from R^- to R^+ and S = G1-string from R^+ to R^- exist and are unique; S is the central
@@ -19,7 +19,10 @@ from collections import Counter
 import annals_odo as AO
 from annals_odo import ga, gs, gi, gk, verts_of
 import annals_s81_c1 as S1
-G1 = S1.N4 + [(1, 1), (-1, -1)]
+def unit_diag(C):
+    # M24 (correction, from L27): each unit circle uses its OWN diagonal: (1, 1 + 2z) with Im z even -> 1+i, odd -> 1-i
+    return (1, 1) if (C[1][1] // 2) % 2 == 0 else (1, -1)
+def G1of(C): d = unit_diag(C); return S1.N4 + [d, (-d[0], -d[1])]
 def is_simple_path(V):
     V = set(V); deg = {p: sum((p[0] + e[0], p[1] + e[1]) in V for e in S1.N4) for p in V}
     if len(V) < 2 or any(d > 2 for d in deg.values()) or sum(d == 1 for d in deg.values()) != 2: return False
@@ -49,7 +52,7 @@ def main():
             def sq_at(D2):   # doubled centroid -> lower-left corner of the unit square
                 return ((D2[0] - 1) // 2, (D2[1] - 1) // 2)
             Rm = sq_at(ga(D0, gs(vi0, gi(vi0)))); Rp = sq_at(ga(D0, ga(vi0, gi(vi0))))
-            R = S1.strings(Rm, Rp, G1); Sx = S1.strings(Rp, Rm, G1)
+            G1 = G1of(P); R = S1.strings(Rm, Rp, G1); Sx = S1.strings(Rp, Rm, G1)
             ok_rs = len(R) == 1 and len(Sx) == 1
             if ok_rs:
                 R, Sx = R[0], Sx[0]
