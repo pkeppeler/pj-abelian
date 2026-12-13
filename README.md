@@ -30,7 +30,8 @@ lemma (Annals 10.3) that are certified by computer but not yet proved:
   1776 Ford and Diamond end cases), using for about half the circles the relabelling described below;
 - the entry step at Diamond tiles, certified 288/288 to curvature 600 and now proved for three of its five
   families (one of them using a certified table of witnesses);
-- the base cases at Ford tiles, Diamond tiles and the centre, certified (the Ford case to curvature 600).
+- the base cases of this 10.3 induction, at Ford tiles, Diamond tiles and the centre, certified (the Ford case to
+  curvature 600). These are separate from the base cases of the 7.3 tiling re-proof below.
 
 The items listed here earlier ((N1), the generic half of (EF), (W2), (PA_1)) are now proved or follow from these
 four. The re-proof of the published tiling lemma it uses (Annals 7.3, with Lemma 6.1) is written: Lemma 6.1 in
@@ -416,8 +417,8 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 ## What is still open
 
 * **Four certified statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level, (R2) with
-  its Ford end case, the Diamond entry step (three of five families proved), the base cases (the Ford case reduced
-  to one direction statement). In the re-proof of Annals Lemma 7.3: the base cases at Ford and Diamond tiles, which the
+  its Ford end case, the Diamond entry step (three of five families proved), the base cases of that induction (the
+  Ford case reduced to one direction statement). In the re-proof of Annals Lemma 7.3: the base cases at Ford and Diamond tiles, which the
   paper does not prove (certified to curvature 1500; both tables refereed, passing with write-up fixes; still with a
   referee: the paper's Lemma 9.7, which the Diamond table cites, and the layout in rotated and shifted orientations),
   plus small write-up fixes.
