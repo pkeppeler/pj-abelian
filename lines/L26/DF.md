@@ -30,8 +30,8 @@ Labels: **[proved]**, **[cert]** (script, range, log), **[cited]**, **[open]**.
 **Load-bearing for Lemma 10.3.**
 - (DF) is needed: K2 and (M) run DIAG through Ford pieces (R13-7).
 - (DF) ⟸ (CC') ⟺ (N1) (DF-N), with (DF-a) closed (DFA.md: vacuous at c > 4, finite at c = 4). So the open inputs on
-  this route are **(N1), and JC** (through LAP 8.8; DF-N needs dev(A) = N_{A→P}). JC's own proof, on L21's route,
-  needs (EF), (F1) / (F1-base) and (W2). CJ-Lap is proved. JC is an input of Lemma 10.3 anyway (scheme step 4), so
+  this route are **(N1), and JC** (L21's route to JC: (EF), including its step 4 partners, and (W2)). JC is
+  load-bearing: LAP 8.8 uses it for (LB) at the junctions and centres, and DF-N uses it in step 4. CJ-Lap is proved. JC is an input of Lemma 10.3 anyway (scheme step 4), so
   DF-N adds no new input, but it is not "(N1) only".
 - L25's remark that DF-N does not cover (DF-a) is right about scope. But (DF-a) has no content at c > 4: every Ford
   corner-only S-pattern there is noREL, i.e. a (DF-b) configuration.
