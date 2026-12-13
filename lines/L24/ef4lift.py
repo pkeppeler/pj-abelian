@@ -15,6 +15,7 @@
 #      -> (C1) must become SAT (fail) for every pattern. RESULT FAIL unless every check passes.
 # Circle labels: S_i's circles come from Lemma 10.4's pole-to-pole descent (fixed T_1 layout, constant along the
 # chain) and the partner's circle is a fixed slot/label; both are recorded per pattern and checked constant over k.
+# R25 (referee_26 sec. 7.4): both two-square member classes, a Q copy and Q's big Diamond parent D_{k-1}.
 # Usage: python3 ef4lift.py K   (L23_DIR = lines/L23 at 8870f90)
 import sys, os
 sys.path.insert(0, os.environ["L23_DIR"])
@@ -86,7 +87,8 @@ def main():
             (x,) = tuple(com)
             sq4 = ((x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1))
             two = [i for i, m in enumerate(M) if sum(s in m[2] for s in sq4) == 2]
-            if len(two) != 1 or M[two[0]][0] != Q.C: continue
+            if len(two) != 1 or not (M[two[0]][0] == Q.C or (M[two[0]][0] in Q.P and isdiam(M[two[0]][0]))): continue
+            mclass = "Q copy" if M[two[0]][0] == Q.C else "big Diamond parent D_{k-1}"
             ui = two[0]; U = M[ui]
             bits = tuple(tuple(s in m[2] for s in sq4) for m in M)
             s12 = [s for s in sq4 if s in U[2]]
@@ -109,7 +111,7 @@ def main():
                         if p[0] == Si[0] and sp in p[2]: found = ("depth-1 piece of member", mi, Si[0], p[3]); break
                     if found: break
                 parts.append((si, sp, found))
-            key = (chain, kind, ui, bits)
+            key = (chain, kind, mclass, ui, bits)
             REC[key][k] = dict(members=[desc(m) for m in M], x=x, s12=s12, parts=parts,
                                labels=(S1[0], S2[0], S1[3], S2[3]))
     # ---- lift ----
@@ -159,7 +161,7 @@ def main():
                 return z3.If(d0 >= 0, d0, -d0) + z3.If(d1 >= 0, d1, -d1) <= 2 * r
             return z3.And(a == A(fits[("m%d" % j, 0)]), b == A(fits[("m%d" % j, 1)]))
         def sq4(p): return [(p[0], p[1]), (p[0] - 1, p[1]), (p[0] - 1, p[1] - 1), (p[0], p[1] - 1)]
-        bits = key[3]
+        bits = key[4]
         C1 = z3.And([inmem(j, s[0], s[1]) == bits[j][i] for j in range(3) for i, s in enumerate(sq4(X))])
         px, py = z3.Ints("px py")
         isv = lambda j: z3.Or([inmem(j, s[0], s[1]) for s in sq4((px, py))])
@@ -172,7 +174,7 @@ def main():
             r_ = sv.check(); res.append(r_ == z3.unsat)
             sv2 = z3.Solver(); sv2.add(kv >= 3); sv2.add(cl); nonvac = sv2.check() == z3.sat; nonvac_all &= nonvac
         # C2 is universally quantified over (px, py): unsat of (k >= 3, not C2) proves it for all p and k
-        st[("pattern", "C1 ownership at x(k) for all k >= 3", res[0], "C2 x(k) unique common vertex for all k >= 3", res[1])] += 1
+        st[("pattern", key[2], "C1 ownership at x(k) for all k >= 3", res[0], "C2 x(k) unique common vertex for all k >= 3", res[1])] += 1
         allok &= all(res)
         # MUTANT: x shifted by (1, 0): C1 must fail (sat)
         Xm = (X[0] + 1, X[1])

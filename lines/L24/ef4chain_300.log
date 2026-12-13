@@ -3,6 +3,7 @@
    ('A kind', 'g', 'Y_D depth below A', 1) 64
    ('A kind', 'g', 'Y_D depth below A', None) 432
    ('A_j is a tower piece', True) 1344
+   ('DESCENT below Diamond A_n: Diamonds then c=4 Ford, same-sign split', True) 192
    ('DIAMOND-centred terminal, A_n = Ford c=4', 'T4', 's%2', 1, 'split', 'same-sign') 32
    ('DIAMOND-centred terminal, A_n = Ford c=4', 'T5', 's%2', 0, 'split', 'same-sign') 96
    ('FORD split signs same', True) 832
@@ -16,6 +17,8 @@
    ('N4 first strict step: A_j+1 is a Def 9.3 piece of A_j', True) 640
    ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c=12', 'split tile c=4', 'same sign', 'both partners') 96
    ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c>12', 'split tile c=4', 'same sign', 'both partners') 96
+   ('POST-DIAMOND terminal, A_n class', 'Q copy', 'T4') 176
+   ('POST-DIAMOND terminal, A_n class', 'big Diamond parent of Q', 'T4') 16
    ('ROW PATH', ('T4 odd s [terminal]',)) 960
    ('ROW PATH', ('T4 odd s', 'T5 [terminal]')) 192
    ('Y_D exit', 'Y_D depth', 0, 'E1 (A_j a piece of Y_D, both squares in it)') 40
@@ -48,15 +51,24 @@
    ('terminal: kind of A_n', 'F', 'terminal Q', 'Ford') 832
    chains started 1152
    chains terminal 1152
+  L24 post-Diamond terminals by A_n class: {'Q copy': 176, 'big Diamond parent of Q': 16} total 192
 GATE every chain terminal True
 GATE Ford terminals witnessed (both T4 odd s and T5 even s) True
 GATE every Ford terminal splits True
 GATE every Ford split same-sign (and some witnessed) True
+GATE same-sign count equals the Ford-terminal count True
+GATE non-terminal T5 rows witnessed (step 2 exercised) False
 GATE Y_D exits witnessed: E1 and E2 True
 GATE every E2 exit a pole True
 GATE Y_D always reached True
 GATE no even-s T4 / overlap-adjacent row (and rows witnessed) True
 GATE tower walk: A_j always a tower piece True
 GATE Diamond-centred terminals with A_n = c4 Ford: witnessed, all split same-sign (11.21(b)) True
+GATE N1 exactly one member holds both A-squares (all, witnessed) True
+GATE N2 A_j+1 inside A_j (all, witnessed) True
+GATE N3 members own the four squares at x once each (all, witnessed) True
+GATE N4 first strict step: A_j+1 is a Def 9.3 piece of A_j (all, witnessed) True
+GATE descent below every Diamond A_n: Diamonds then a same-sign c = 4 split (witnessed) True
 GATE L24: post-Diamond splits witnessed, all c=4 same-sign with both (EF-4) partners True
-RESULT PASS
+GATE L24: A_n class is Q copy or big Diamond parent (no OTHER) True
+RESULT FAIL

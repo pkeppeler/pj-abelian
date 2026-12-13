@@ -45,16 +45,24 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
 - (DS): a Diamond tile's seam meets its boundary only at its tips (±k, k), which are triple points of its world;
   all k >= 2, z3 [LAP 9.2]. With L21's (W2) [cert] this excludes Diamond splits on A's tower.
 - (N1) ⟺ (FS): the first split on A's tower is a Ford piece whose world neighbour at x is along its line
-  [proved, LAP 10.1; Ford orientation step machine-proved, fordiface.py]. (N1) ⟸ (P) + (B) (LAP 10.4 Thm 10.3, with
-  Lemmas 10.4/10.5).
+  [proved, LAP 10.1; Ford orientation step machine-proved, fordiface.py].
+  - **Route to (N1) (R25, referee_26 sec. 6):** Theorem 10.1 step 1 + PCHAIN (G')/(D')/(F') at junctions + CEN at the
+    c4 = 0 centre.
+  - LAP Thm 10.3 ((P) + (B) ⟹ (FS)) is a correct implication, but superseded, because PCHAIN does not prove L21's (P).
+  - Lemma 10.4 (Diamond continuation): proved given the cited Diamond piece model and the 8.5 transfer (R25 PASS WITH
+    FIX, fixes applied). It gives the split only.
   - The former missing lemma (NG), no generic split on the tower, is now PCHAIN's (G') (L27 PCHAIN.md 1): [proved given
     PCHAIN's cited inputs], **R24 pending**.
   - The (B-F, c4 > 0) base clause: [proved] in Cases I and II-D, and [proved given PCHAIN steps 1-2] in Case II-g
     (LAP 14.7, 14.7a).
   - LAP sec. 10 itself has no referee report (PROOFMAP open question 6).
-- (EF-4) tile part at post-Diamond Ford splits (LAP 14.9): [proved for all k ≥ 2]: k = 2 by exhaustive enumeration,
-  k ≥ 3 by z3 over k (ef4lift.py, 12 patterns, gated). R25 will referee it. Together with L23 11.21 (a)-(d), this
-  covers every terminal kind on junction chains.
+- (EF-4) tile part at post-Diamond Ford splits (LAP 14.9, 14.10):
+  - [proved for 2 ≤ k ≤ 26] by exhaustive enumeration;
+  - [proved for all k ≥ 2] given LAP 14.10 (z3 over k);
+  - [cert] on all 1,760 chain cases to 1,500.
+
+  Both two-square member classes are covered (a Q copy, or Q's big Diamond parent; R25 E4), 24 patterns. R25 is
+  refereeing 14.10. Together with L23 11.21 (a)-(d), this covers every terminal kind on junction chains.
 - The (LB) deduction from (JC) [LAP 8.8]. The counting closure [LAP 6.1; refereed R12].
 
 **Chain-existence inputs: status per L23 PROOFMAP (2f79ec4, nodes N10-N23).** None of these is open as a statement
