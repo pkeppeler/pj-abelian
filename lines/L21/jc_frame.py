@@ -1,4 +1,5 @@
-"""L21: independent certificate of (JC), the junction chain statement of L24 (lines/L24/LAP.md sec. 8.8), written
+"""jc_frame.py: JC.md sec. 2.15 (frame check): label-free end type (relation of Q_i to the inside piece owning the opposite square), c(A') = 4 cases, mirror squares at every level of P_i's corner tower; also the sec. 2.12-2.14 statistics.
+Base: independent certificate of (JC), the junction chain statement of L24 (lines/L24/LAP.md sec. 8.8), written
 without L23's or L24's code. ref8 tiles, referee 10 odometer, own hierarchy (T0, its six neighbours, down to units).
 At every junction x (k = 3 point of W of T0) and at the centre when c4 = 0: A = the level-1 subtile owning two squares
 at x (at the centre: each subtile through x), y = a neighbour of x outside T(A), e = y - x. JC: some piece P strictly
