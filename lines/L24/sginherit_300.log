@@ -1,0 +1,13 @@
+   FD one subtile owns all: dev (0, 0) 1072
+   FD one subtile owns all: dev (0,) 7592
+   FD one subtile owns all: dev (Fraction(0, 1), Fraction(0, 1)) 208
+   FD split (seam ends on dT0): dev (-1,) 632
+   FD split (seam ends on dT0): dev (0,) 632
+   FD split (seam ends on dT0): dev (Fraction(-1, 1),) 128
+   FD split (seam ends on dT0): dev (Fraction(0, 1),) 208
+   gen one subtile owns all: dev (0, 0) 5192
+   gen one subtile owns all: dev (0,) 8368
+   gen one subtile owns all: dev (Fraction(0, 1), Fraction(0, 1)) 360
+   gen split (seam ends on dT0): dev (0,) 792
+   gen split (seam ends on dT0): dev (Fraction(0, 1),) 360
+K = 300 time 15.3s

@@ -69,7 +69,14 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
           (S2), `lines/L23/REPORT.md` sec. 3.3.
         - L24's Theorem W re-proves the web statement given (M).
       - Lemma 9.6's adjacency claims are certified to c <= 1500.
-      - Lemma 7.3 and Thm 7.4 are being checked.
+      - Lemma 7.3 and Thm 7.4 (L23 f16e823): statements [cert] for all 4024 circles to c <= 1500, including T1-T6,
+        Claims 7.5-7.7 and 7.9, and Lemma 6.1's side conditions. The proofs are correct with fixable gaps (a v_0i/v_i0 slip in
+        Thm 7.4, T2 sketched, the symmetric tilde collection for T1 at i = 1).
+        - c.isolatetwin edge part (the part (a2) uses): published proof has a gap, closed by L23 [proved, sketch].
+          The vertex form is [cert] only, and Annals claims it only outside Ford/Diamond.
+        - c.doubledecomp: Q4- = S4+ [proved]. Its triple part is ill-posed when C4 is C1's youngest parent (816
+          triples, smallest c = 96). It holds for triples with no overlapping pair, which covers every use in Lemma
+          7.3's proof. Whether L21's P1-P3 use the triple part is being checked.
     - **The weak point:** the published proof of item 5 is reported invalid (L23; referee 10 auditing). L24 is
       repairing exactly that bound (its R3). Its statement is certified to c <= 1500.
     - All certificates were reproduced by the orchestrator to c <= 1500.

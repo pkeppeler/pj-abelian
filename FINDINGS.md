@@ -4,6 +4,84 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:17Z (L23 f16e823): Annals Lemma 7.3 and Thm 7.4 line-checked to c <= 1500
+
+- **Statements [cert], all 4024 circles 1 < c <= 1500** (`annals_tiles73.py`, 4 shards of about 11 min each), all
+  PASS:
+  - Lemma 5.1(a,d,e); T1-T6;
+  - Thm 7.4 (tiling, exactly 6 neighbours, each meeting T0 in a path of >= 2 vertices);
+  - Claims 7.5 (c.outtouch), 7.7 (c.applytop on L = iΛ: a tiling with path intersections, no 4-tile vertices,
+    average degree 6) and 7.9 (c.isolatetwin, vertex and edge forms; L+ a path);
+  - Lemma 6.1 side conditions (no chord edges or phantom squares);
+  - the 18-tile layout equals the paper's figure in 3076/3076 in-scope circles.
+- **Proofs:**
+  - Lemma 7.3 and Thm 7.4 are correct with fixable gaps: T1 at i = 1 needs the symmetric tilde collection; T2 is a
+    sketch; Thm 7.4 writes v_0i for v_i0, a real slip because iΛ != Λ in general.
+  - **c.isolatetwin:** Annals states it only outside Ford/Diamond (excluded in the text), so L21's Ford
+    counterexample is out of scope (agrees with R9). The written proof skips a step. L23 proves the EDGE form, the
+    part (a2) uses, from T1 by an annulus argument [proved, sketch]. The vertex form is [cert] only.
+  - **c.doubledecomp:** Q4- = S4+ [proved]. The triple part is ill-posed when C4 is C1's youngest parent: Q4+ and
+    Q4- then overlap in 816 triples, smallest c = 96. It holds for triples with no overlapping pair, which covers
+    every use in Lemma 7.3. Open: whether our own proof (L21 P1-P3) uses the triple part.
+  - Referee 9's three slips confirmed against the LaTeX; all typos with correct conclusions.
+- **Effect on the trust base:** of the eight cited inputs to (a2) (R11 sec. 3), items 1-3 and 7 now have true
+  statements (cert 1500) and proofs that are correct or repaired. Item 4 (the sec. 9 restriction) is certified only
+  (Lemma 9.6 adjacency, 1500). Items 5-6 are the Lemma 10.3 repair (L24/L21; F and (S2) open). Item 8 follows from
+  item 7.
+- **Rerun from a clean copy:** shard 2 of 4 at 1500: running; result to follow.
+
+## 2026-12-13 17:15Z (L15 1cb23e5, imported as files): literature follow-up tests on the exact patches
+
+- **Rank-one interfaces (DSC):** 540 of 3971 adjacent different-Hessian pairs have rank-one jumps. For those, the
+  boundary direction matches ker(A_i - A_j) within 5 deg in 345/540, but only 55/540 are straight to one cell.
+  [measured, W = 4800..4804, 9600]
+- **Strings:** dbeta between adjacent sub-pieces is primitive in 1508/1724 pairs and exactly twice primitive in 216;
+  no higher multiples. The crease lies within 5 deg of the line perpendicular to dbeta in 1721/1724 (CPS kink
+  direction). [cert]
+- **Recurrence of periodic extensions (Bou-Rabee):** circle patterns 30/30 recurrent, band 1/1, tangency points
+  144/145. "Other" Hessians: 41/51 NOT recurrent. So most non-circle patches only exist inside their surroundings.
+  [cert per box, N = 150, 300]
+- **For the exact switch row (L16):** these rules fix the axis defect rows only given the neighbouring sub-pieces'
+  integer data, which is the unpredicted contact data. So L15's rules don't give c(W).
+- Imported as three files without branch history (same reason as the 0ebddd1 import: a 3.8 MB blob in L15's history).
+
+## 2026-12-13 17:14Z (L14 e924a7a, L16 d807f37): pre-registered caps at 19200/24000/28800; comparison lemma
+
+- **L14 pre-registration (committed 16:46Z, before the 19200 verification finished):** caps 13084 (W = 19200),
+  16355 (24000), 19625 (28800). Each is the only integer in h(W+1) + [-0.12, 0.93], the empirical offset band from
+  L1's 34 widths. This tests the closed form h plus an empirical O(1) offset, not a proved O(1) bound (L16 sec. 4.3:
+  none exists yet). Scoring when the runs verify.
+- **L14 error table (U_exact - V)/L by region, W = 4800..16800:** min 0 everywhere (V <= U holds at all five
+  widths), max about 0.20-0.28, with no trend to 0. So the continuum seed sits below the exact odometer by an O(L)
+  tent, as before. This is a per-width observation, not a theorem.
+- **L16 Lemma C (comparison) [proved; orchestrator checked]:** if s_v <= 3 on Y and o is recurrent on Y (no
+  forbidden subconfiguration), then max_Y(o - v) <= max_dY(o - v). L16's Lemma P is exactly recurrence of v on {v >= 1},
+  so both directions hold for the least odometer. Consequence: an exact switch row for a given W reduces to two
+  explicit integer barriers within O(L) of L^2 u* at one axis point (N1). Neither barrier is built. **(N1) open.**
+
+## 2026-12-13 17:13Z (L24 3ae1984, a2a45e9): Lemma 10.3 reduced to one pair lemma F; W at seam ends
+
+- **Theorem W (Lap = 1 on the web)** now uses (M) in its true, hypothesised form (N̄(x) ⊆ T0 ∪ T0') and handles seam
+  ends (triple points of the tiling) with the "diagonal pair": the tile owning two of the four squares at x plus one
+  of the one-square tiles. [proved given (M)]. (M) itself is [cert 1500] (L23) and its proof needs the diagonal lemma
+  (S2), still open.
+- **Pair lemma F** (the corrected Annals 10.2: GA + |D| <= 1 for adjacent pieces): [cert] at depth <= 2 to c <= 300
+  and depth <= 3 to c <= 200, 0 failures. Unproved.
+- **Junction bound from F** (LAP 6.2): at every k = 3 point and every c4 = 0 centre some L/R/S pair of depth <= 3
+  leaves at most one uncovered-edge neighbour, so F gives Lap >= 0 there. [proved from F; the pair-existence step is
+  cert c <= 150, 600 running]. This is exactly L21's open junction bound (ii), so (ii) now reduces to F.
+- **Consequence:** Lemma 10.3 for every circle follows from F (analytic, cert) plus combinatorial certificates
+  ((M), K2 chains, pair existence) and L21's Mass Lemma (proved). The analytic content of the repair is now one
+  statement, F.
+- **Induction for F:** ghost inheritance SG [cert 300, 15,072 checks] closes one side. The other side stalls when a
+  seam of the far tile's decomposition ends on its boundary: the same configuration as (S2). So (S2) and F share one
+  obstacle.
+- **Chains:** all 21,672 generic k = 2 points to c <= 600 and all 33,904 web points to c <= 400 have covering chains
+  [cert]; 1500 runs in progress.
+- **Negative (killed):** boundary-string chains alone cover only 288 of 912 S-adjacent seams; R-pair differences are
+  not staircases (osc about 2.1); an S-adjacent tile is not a piece of the adjacent tile's own tiling.
+- **Rerun from a clean copy:** k3pair 150, sginherit 300, pairs depth 3 to 200, thick 600: running; result to follow.
+
 ## 2026-12-13 17:10Z (L23 d79637d, merged): the Annals clause behind "Lap = 1 on the web" is false as stated and unproved as amended
 
 L23 line-checked (M), the "Moreover" clause of Annals Lemma 9.8 [l.otile]. This is the clause that both the published
@@ -33,7 +111,7 @@ web statement and L24's Theorem W rest on (`lines/L23/REPORT.md` sec. 3.3).
   - L24's K2 (interior k = 2 points) needs the same diagonal lemma. So (S2) is the common core of W and K2. Assigned
     to L24; referee 12 has been told.
   - Updated list of what Lemma 10.3 still needs: (S2), which gives W and K2; and the junction lower bound (L21).
-- **Rerun from a clean copy:** `annals_moreover.py 1500` (updated script): running; result to follow.
+- **Rerun from a clean copy:** `annals_moreover.py 1500` (updated script): output identical to the committed log (MO_IDENTICAL, 3 min).
 
 ## 2026-12-13 17:04Z (L21 d2d7b8c, merged): the Mass Lemma is proved; only two local bounds and (M) remain for Lemma 10.3
 

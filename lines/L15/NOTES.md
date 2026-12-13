@@ -328,3 +328,29 @@ scan). The first W = 16800 attempt ran out of memory (15 GB box, run alongside o
   local field.
 * Boundaries between different Hessians (4-5% of cells): characterise U there.
 * LPS sec. 5 (general Apollonian circles): implement and compare the remaining circle patterns.
+
+## 11. Follow-up tests from the literature (orchestrator requests after the final report; `lit_tests.py`, `recurrence.py`)
+
+Widths 4800..4804 and 9600 for T1-T3; 4800 and 9600 for T4.
+* **T1, DSC eq. (3) (rank-one jumps at straight interfaces)** [measured]. Of the adjacent different-Hessian pairs with
+  >= 20 boundary edges, 540 have rank(A_i - A_j) = 1 and 3431 rank 2. For rank 1, the boundary's principal direction lies
+  within 5 deg of ker(A_i - A_j) in 345/540, but only 55/540 boundaries are straight to within one cell. Rank-2 pairs
+  meet at the half-integer contact points of sec. 4. So rank one goes with interface orientation, but straight
+  interfaces are the exception at these widths. The junction balancing test was not done.
+* **T2, strings vs multi-strings** [certified]: dbeta of adjacent sub-pieces is primitive in M_A in 1508/1724 pairs
+  and exactly twice a primitive vector in 216 (no higher multiples). Crease width vs multiplicity was not measured.
+* **T3, CPS kink direction** [certified]: the measured crease lies within 5 deg of the line perpendicular to dbeta in
+  1721/1724 pairs. That direction is rational, so its primitive vector k of L_A always exists. It is the primitive Z^2
+  vector itself in 1222/1724 cases, otherwise m times it with m = 2..16. Note the CPS statement about the *minimal* period
+  lattice: our lattices are minimal by construction (successive minima of the observed periods), and they equal L_C
+  for circle Hessians.
+* **T4, recurrence of the periodic extension (Bou-Rabee p.5)** [certified per box]: tile the pattern on N x N boxes
+  with sink boundary (N = 150, 300) and run the burning test.
+  - recurrent: circle 30/30 (controls), band 1/1, tangency points 144/145;
+  - "other" Hessians: 41/51 NOT recurrent.
+  So most "other" patches are not self-sustaining patterns: they exist only inside their surroundings, consistent
+  with Bou-Rabee's statement that recurrent periodic-growth functions have A on the boundary of Gamma. Examples:
+  (0, 287/144, -19/12), (0, 241/121, -19/11), (23/13, 35/156, -15/26).
+* **L16's centre-column target**: the rules here give the defect rows on the axis only *given* the P0/Y0 sub-pieces'
+  integer data (beta, gamma). Those are exactly the unpredicted contact-point data, so this line does not deliver c(W).
+  The defect-fill law does say that, given the two neighbouring sub-pieces, the crease cells on the axis follow exactly.

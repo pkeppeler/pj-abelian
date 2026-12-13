@@ -6,7 +6,8 @@ THICK(x): there is a group whose union of footprints contains Nbar(x) and with x
    THICK(x) => Lap g(x) = Lap G_P(x) = 1 (web of C(P)).
 Records THICK at every interior x of T0, by k (k = number of level-1 subtile boundaries through x) and the
 smallest depth needed. Expect THICK at k = 2 (non-centre), never at k = 3 (Lap = 0 there).
-Usage: python3 thick.py K
+Generic circles only unless --fd (FD circles are Annals sec. 4).
+Usage: python3 thick.py K [--fd]
 """
 import sys, time
 from collections import Counter, defaultdict
@@ -42,6 +43,7 @@ def main():
     quads, units, globs, laps, fd, get = build_all(K)
     st = Counter(); ex = []
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
+        if fd[q.C] and "--fd" not in sys.argv: continue   # FD circles: Annals sec. 4 (Lemmas 4.2, 4.6)
         H = hierarchy(q, quads, globs)
         groups = defaultdict(list)
         for (C, t, al, b, sq, depth, top) in H:
@@ -78,7 +80,7 @@ def main():
     for e in ex: print("k2 without THICK:", e)
     print("K =", K, "time %.1fs" % (time.time() - t0))
 
-if __name__ == "__main__" and len(sys.argv) == 2:
+if __name__ == "__main__" and (len(sys.argv) == 2 or sys.argv[2] != "compose"):
     main()
 
 def compose(K):

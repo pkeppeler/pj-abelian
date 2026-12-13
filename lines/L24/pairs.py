@@ -12,7 +12,7 @@ Checks (counted, not asserted):
         x is on dT(p1));
    D01  |D(y)| <= 1 at every neighbour.
 Output: the GA / D01 counts, then the table cfg -> Counter of (D, Lap g(x)), per relation type.
-Usage: python3 pairs.py K [--table]
+Usage: python3 pairs.py K [depth of pieces, default 2] [--table]
 """
 import sys, time
 from collections import Counter, defaultdict
@@ -22,7 +22,7 @@ import annals_web as AW
 
 NB = ((1, 0), (0, 1), (-1, 0), (0, -1))   # E, N, W, S
 
-def pieces_of(q, globs):
+def pieces_of(q, globs, depth=2):
     g = globs[q.C]
     lvl0 = [AW.place(q, (0, 0), (0, 0))] + [AW.place(q, u, al) for (u, al, beta) in q.nb]
     allp = [(p, 0) for p in lvl0]
@@ -31,6 +31,9 @@ def pieces_of(q, globs):
             allp.append((s1, 1))
             for (s2, lab2) in AW.subs_of(s1):
                 allp.append((s2, 2))
+                if depth >= 3:
+                    for (s3, lab3) in AW.subs_of(s2):
+                        allp.append((s3, 3))
     out = []
     for (p, lv) in allp:
         C, t, al = p[0], p[5], p[6]
@@ -43,13 +46,15 @@ def pieces_of(q, globs):
     return out
 
 def main():
+    global DEPTH
     K = int(sys.argv[1]); t0 = time.time()
+    DEPTH = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 2
     quads, units, globs, laps, fd, get = build_all(K)
     V, conflicts = AW.collect_vectors(quads)
     table = defaultdict(Counter); ex = {}; st = Counter(); gafail = []
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
         inn0, bd0 = interior_boundary(q.sq)
-        P = pieces_of(q, globs)
+        P = pieces_of(q, globs, DEPTH)
         idx = defaultdict(list)
         for j, (p, lv, Gp) in enumerate(P):
             for x in p[4] & inn0: idx[x].append(j)

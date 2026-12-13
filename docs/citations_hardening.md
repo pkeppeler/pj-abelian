@@ -33,8 +33,9 @@ maximality of the Annals odometers, now has a refereed proof for every circle gi
 
 The cited inputs are listed in `docs/referee_11.md` sec. 3: Lemma 7.3 and its proof claims, Thm 7.4, the sec. 9
 restriction, the lower bound of Lemma 10.3, Lap >= 1 on the web, Lemma 10.1 and the growth of g_C. L23 is
-line-checking them. Lemma 10.1 is correct; the web remark is correct after a small fix; Lemma 7.3 and Thm 7.4 are in
-progress. (a2) itself is certified to c <= 600 by two independent odometer checks. Earlier history:
+line-checking them. Lemma 10.1 is correct; the web remark is correct after a small fix; Lemma 7.3 and Thm 7.4 are true to c <= 1500
+[cert, L23 f16e823] with proofs correct up to fixable gaps (c.isolatetwin edge part repaired; c.doubledecomp's triple
+part ill-posed in 816 cases but every use in Lemma 7.3 holds). (a2) itself is certified to c <= 600 by two independent odometer checks. Earlier history:
 The published proof has a genuine gap
 (`lines/L13/C1a_followup.md`). For Ford circles the gap is closed for all q (`lines/L13/C1a_ford_repair.md`, chain
 induction of referee 5; refereed by referee 7, ac3e9ee). Diamond circles: direct proof in `analysis/diamond_orch/DIAMOND.md`

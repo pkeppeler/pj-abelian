@@ -16,6 +16,7 @@ Checks, for every circle C0 with 1 < c0 <= K and every x in T0 n (T0 + u), u = +
          that no longer has a proper L-pair below it; we record the depth reached and the circle at the bottom;
   BASE   at the bottom, the four squares at x lie in unit tiles from the two sides (recorded).
 Usage: python3 annals_moreover.py K
+Lattice used for translates: Lambda = span(v_i0) (left-lattice neighbours T0 + u, u = +-v_i0).
 """
 import sys, time
 from collections import Counter

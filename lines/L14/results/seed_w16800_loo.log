@@ -1,0 +1,10 @@
+=== seed.py W=16800 margin=336 corr=/tmp/claude-0/s/550345135559/scratchpad/env_loo16800.npy:0.6 fill=None tag=_loo 2026-12-13 16:13:05Z
+fills: 9695 trees, 369482 gaps (140s); fill failures 0
+polys rasterised 11s
+fills rasterised 230s
+uncovered cells set to the band bound: 6
+seed ready 376s
+16800x25200 (quarter 8400x12600): start had 271350 negative cells; 129235452596 topplings; odometer min 0 mean 1221.0 max 50683; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 1514.8s wall 1524s
+checkpoint: 104595401702 topplings
+cell-for-cell vs ../L1/data/w16800_h25200.q.2bit.xz: True
+{"W": 16800, "H": 25200, "margin": 336.0, "corr": "/tmp/claude-0/s/550345135559/scratchpad/env_loo16800.npy:0.6", "tag": "_loo", "verified": true, "seed_seconds": 375.5350365638733, "qidc_wall": 1524.489428281784, "topplings": 129235452596, "odo_mean": 1221.0, "odo_max": 50683, "odo_min": 0, "cpu": 1514.8, "seed_minus_U": {"max": 0, "mean": -1221.045470483749, "min": -50683}, "matches_reference": true, "measure": {"W": 16800, "H": 25200, "cap": 11449, "crease_first_P0_row": 3174, "crease_last_Y0_row": 3172, "beta_crease": 0.18888756621629665, "S(0)": [0.4999999999999949, 0.188887566216298], "gap_lattice(0)": 4.4265864464210214e-07, "S_lattice(0)": [8399.499999999915, 3172.5000000000223], "S(-1)": [0.20668412594488228, 0.1516278792928975], "gap_lattice(-1)": 3.6724998172740775e-08, "S_lattice(-1)": [3471.4999999999673, 2546.499999999971], "S(-2)": [0.09800011904053241, 0.08817927504315154], "gap_lattice(-2)": 1.1568374424413344e-08, "S_lattice(-2)": [1645.499999999985, 1480.499999999989], "beta_fit": 0.188887566216298, "y0_fit": 0.6814177727516214, "y0^2+beta^2": 0.5000086936928967, "ratio_cap": 1.3629761904761906}, "maxrss_self_MB": 6000.78125, "maxrss_children_MB": 4145.3046875}

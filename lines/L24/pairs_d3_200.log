@@ -1,0 +1,10 @@
+   D01_ok 460672
+   GA_L_ok 32400
+   GA_R_ok 24560
+   GA_S(p1<p2)_ok 91784
+   GA_S(p1>p2)_ok 91784
+K = 200 time 76.3s
+
+real	1m16.368s
+user	1m15.827s
+sys	0m0.088s
