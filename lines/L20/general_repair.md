@@ -40,13 +40,15 @@ Labels:
 
    This covers all 435 L13 gasket circles with c <= 600.
 2. **Referee 5's chain induction, run literally on general tiles, passes** [cert]: `chain.py 1500`, all 4024 circles
-   with c <= 1500, 945,852 clusters, chains up to 36 copies.
+   with c <= 1500, 945,852 clusters, chains up to 36 copies. chain.py groups sub-pieces by "interiors overlap or are
+   4-adjacent", as in referee 5's ford_chain.py. Its clusters are therefore not those of Theorem R, which groups by
+   shared squares (`stepA.py`: 678,144 clusters).
 3. **The Ford proof of Step A does not transfer** [cert, counterexample]. Referee 5's argument (arms burn from anchored
    endpoints, then corners, in one round) fails already for the single Diamond tile c = 12 (sec. 3.1).
 4. **A general Step A lemma (Lemma A) is proved** [proved]. It replaces "arms and corners" by a planar forest argument
-   and needs five hypotheses G1-G5 on each cluster. Step B (the induction over clusters) then follows with no further
+   and needs six hypotheses G0-G5 on each cluster. Step B (the induction over clusters) then follows with no further
    input (Theorem R, sec. 2).
-5. **G1-G5 hold on every cluster of every circle with c <= 1500** [cert]: `stepA.py 1500`, 4024 circles (898 Ford,
+5. **G0-G5 hold on every cluster of every circle with c <= 1500** [cert]: `stepA.py 1500`, 4024 circles (898 Ford,
    3126 non-Ford), 678,144 clusters. The Step B classification of clusters into chains holds there too (sec. 4).
    - G1 [proved].
    - G4 is reduced to a local overlap statement.
@@ -75,8 +77,13 @@ about how copies of Annals tiles sit in a chain, the same kind of statement Anna
   - This is Lemma 7.2 / Thm 7.4 for these circles [cert].
 * **Laplacian** (Lemma 10.3 recursion).
   - At a point of int T_0 on k >= 2 subtile boundaries: Lap = 3 - k - 1[centre].
-  - Otherwise the point is interior to a subtile, and Lap is the subtile's value (asserted unique where T_1^±
-    overlap).
+  - Otherwise (k <= 1) the point is interior to a subtile, and Lap is that subtile's value (asserted unique where
+    T_1^± overlap). This rule is not Lemma 10.3, which covers only k >= 2. It comes from the sec. 9 decomposition: each
+    subtile carries a restriction of g_C up to an affine term, so Lap g_C equals the subtile odometer's Laplacian at
+    the subtile's interior points.
+  - Convention: k counts only non-degenerate subtiles. Degenerate subtiles (empty tiles of lines, footprint one point)
+    are ignored. With this convention the pattern matches the integer odometer for every circle with c <= 600
+    (cross-check below).
   - On ∂T_0: Lap = 1 (Lemma 10.2).
 * **Cross-check** (`crosscheck.py`, log `crosscheck.log`). For every circle, the pattern is well defined on
   Z^2/Λ_C. That gives Λ_C = L_C, since the stabilised odometer lives on Z^2/L_C and every L_C-class is hit consistently.
@@ -102,6 +109,9 @@ about how copies of Annals tiles sit in a chain, the same kind of statement Anna
 * The *groups* (next-level clusters) are the classes of sub-pieces under "share a square".
 
 **Hypotheses on a cluster:**
+* G0: every sub-piece is edge-connected (its squares are connected through shared edges). This holds because
+  sub-pieces are Annals tiles, which are discs (Lemma 7.3 (T1)); [cert] to c <= 1500 (`gtiles.build_all` asserts
+  every tile is a disc).
 * G1: the sub-pieces cover the copies, and F ⊂ Z.
 * G2: Z^c = Z^2 \ Z has no finite component.
 * G3: every sub-piece has a footprint vertex in Z^c.
@@ -111,7 +121,7 @@ about how copies of Annals tiles sit in a chain, the same kind of statement Anna
 Y ⊂ Z is *stable* if every y ∈ Y has at least Lap(y) + 3 neighbours in Y; equivalently, Lap(g - 1_Y) <= 1 on Y.
 Dhar burning of Z (with Z^c burnt) leaves exactly the largest stable subset.
 
-**Lemma A.** Under G1-G5, every stable Y ⊂ Z lies in F.
+**Lemma A.** Under G0-G5, every stable Y ⊂ Z lies in F.
 
 *Proof.*
 1. **Setup.** Let Y' = Y ∩ W. Every y ∈ Y' has at least Lap(y) + 3 neighbours in Y ⊂ Y' ∪ F.
@@ -123,7 +133,7 @@ Dhar burning of Z (with Z^c burnt) leaves exactly the largest stable subset.
 3. **Σ is a forest.**
    - Let γ be a cycle of Σ, a simple closed lattice curve. Some square q inside γ is incident to an edge of γ. The
      ends of that edge are in W, so q lies in a sub-piece A (G1).
-   - A's squares are edge-connected (I(A) is a disc). Edges between two squares of A are not separating, so no such
+   - A's squares are edge-connected (G0). Edges between two squares of A are not separating, so no such
      edge is on γ. Hence A lies entirely inside γ.
    - By G3, A has a vertex v ∈ Z^c. Since γ ⊂ W ⊂ Z, v is strictly inside γ. By G2, v is joined to infinity by a
      lattice path in Z^c. That path meets γ in a vertex, which would lie in Z^c ∩ Z. Contradiction.
@@ -137,7 +147,8 @@ along xy*, which lie in A. So A and B are in the same group. Hence F is the disj
 F_𝒢 = ∪_{A∈𝒢} int A, no two of them adjacent. For a stable Y ⊂ F, each Y ∩ F_𝒢 is stable inside Z(𝒢) = F_𝒢.
 
 **Theorem R.** Let C ∈ B with c > 1. Define clusters recursively: start with 𝒦_0 = {T_C}; the children of 𝒦 are its
-groups whose circle has c > 1. If G1-G5 hold for every cluster in this recursion, then:
+groups 𝒢 with nonempty F_𝒢 (groups whose pieces all have empty interior, e.g. unit squares, need nothing).
+If G0-G5 hold for every cluster in this recursion, then:
 - (R_T) holds for T_C: no nonempty Y ⊂ int T_C has Lap(g_C - 1_Y) <= 1 on Y;
 - hence g_C is maximal, and m(C) is not in int Γ_3, i.e. (a2) holds.
 
@@ -149,8 +160,9 @@ groups whose circle has c > 1. If G1-G5 hold for every cluster in this recursion
    - Base case: unit tiles have empty interior. Then (R_T) is the statement for 𝒦_0.
 2. **Reduction to one tile.** Let X be infinite and connected, X ≠ Z^2, with Lap(g + 1_X) <= 1, and Y = Z^2 \ X
    (L13's reduction lemma; C1a_hessians sec. 3).
-   - The union of the boundaries of the tiling T_C + Λ is connected, and Lap g = 1 on it (Lemma 10.2; [cert]
-     for c <= 600).
+   - The union of the boundaries of the tiling T_C + Λ is connected. This follows from Thm 7.4 (T_C + Λ is a tiling
+     by discs), [cert] to c <= 1500; it does not follow from Lemma 10.2.
+   - Lap g = 1 on that union: Lemma 10.2, [cert] to c <= 600.
    - X meets it: otherwise X would lie in one finite tile interior.
    - If Y met it too, two adjacent points of the web would lie in Y and X. The one in Y would have
      Lap(g + 1_X) >= 1 + 1.
@@ -158,7 +170,7 @@ groups whose circle has c > 1. If G1-G5 hold for every cluster in this recursion
 3. **Maximality.** Annals Lemma 4.4 (rigidity implies maximality; complete, referee 5 sec. 4.1) gives maximality, and
    C1a_hessians sec. 2 turns maximality into (a2). ∎
 
-So **(a2) for every circle of B reduces to G1-G5 for every cluster.** Annals Lemma 10.5's Claim is not used.
+So **(a2) for every circle of B reduces to G0-G5 for every cluster.** Annals Lemma 10.5's Claim is not used.
 
 **G1 [proved].** Every copy is the union of its sub-pieces (Def. 7.1), and int(sub-piece) ⊂ int(copy).
 
@@ -240,9 +252,17 @@ This is the general form of referee 5's sec. 3.3 table. The Ford case is the spe
 
 ## 5. What is open, and the next candidate
 
-**Open:** G2, G3 and G5 (and the overlap half of G4) for a k-chain of copies of a general tile.
+**Open:**
+- G2, G3 and G5, and the overlap half of G4, for a k-chain of copies of a general tile;
+- the Step B classification (sec. 4): that the recursion of Theorem R only produces chains (one circle, arithmetic
+  offsets, consecutive copies overlapping in exactly one shared sub-piece). This is only [cert] (c <= 1500). A proof of
+  G2-G5 for chains is useful only together with it.
 
-**Single tile (k = 1): essentially the Annals topology.**
+**Referee 8** (docs/referee_8.md sec. 6, as relayed by the orchestrator; the report was not on the remote when this was
+written, so I have not read it). For single tiles (k = 1) it proved G2, G3 and G4, and G5 without overlap. G5 with
+overlap is reduced to the case where the set of deficit points X has |X| = 2.
+
+**Single tile (k = 1): my sketch, superseded by referee 8's proofs above.**
 - G2: I(T_0) is a disc.
 - G3: Lemma 7.3 (T1) says T_0 \ T_i^± is a tile. A subtile disjoint from ∂T_0 would leave a hole.
 - G5: by the proof of Lemma 7.3 (the touching triples), the tiling of T_0 by T_1^+ \ Q_4, T_1^-, T_2^±, T_3^± has
@@ -278,6 +298,7 @@ adding the chain's translates.
 | Def. 7.1, Lemma 7.2 (prototiles) | tiles | complete for existence | [cert] c <= 1500 |
 | Lemma 7.3, Thm 7.4 (tiles are 90°-symmetric discs, tiling, touching structure) | the tiling in Thm R; G2/G3 for single tiles; any general proof of (L1)-(L3) | long; rests on Lemma 6.1 (homotopy argument) and figure-based claims. **Not line-checked** [cited] | [cert] c <= 1500 (disc, area, symmetry, tiling) |
 | secs. 8-9, Lemma 10.1 (boundary strings, tile odometers, gluing, global odometer) | existence of an integer g_C with the pattern | long. **Not line-checked** [cited] | [cert] c <= 600 (pattern = Lap of an integer odometer) |
+| proof of Lemma 7.3: the double decomposition, Q_4^- = S_4^+, the claim isolating the Soddy twin (Q_4^- surrounded by T_1^+ ∪ T_1^-) | the Step B picture (sec. 4), F2's explanation (sec. 3.2), the single-tile G5 sketch, the candidate (L1)-(L3) | figure-based claims inside the proof of 7.3. **Not line-checked** [cited] | consistent with every computed cluster (c <= 1500): consecutive copies always overlap in exactly one shared sub-piece |
 | Lemma 10.2 (Lap = 1 on the web), 10.3 (interior Lap) | Lap values in Lemma A and Thm R | induction via the adjacency lemmas of sec. 9. 10.3's centre case uses the Ford formula. **Not line-checked** [cited] | [cert] c <= 600 |
 | Lemma 10.5 (maximality) | **not used**: its Claim is replaced by Thm R; its first reduction is reproved in Thm R step 2 | the Claim's induction is broken (referee 5 A2) | - |
 | Lemma 4.4 (rigidity implies maximality) | Thm R step 3 | complete (referee 5 sec. 4.1) | - |
@@ -293,7 +314,7 @@ adding the chain's translates.
   - Thm R steps 2-3 then give maximality and (a2).
 
   This extends the L13 certificate (c <= 150) by a different method.
-* **All circles with c <= 1500:** G1-G5 and (R_T) [cert], given the Lemma 10.3 pattern. The pattern is cross-checked
+* **All circles with c <= 1500:** G0-G5 and (R_T) [cert], given the Lemma 10.3 pattern. The pattern is cross-checked
   against an integer odometer only to c = 600.
 * **General c:** reduced to (L1)-(L3), a topological statement about chains of Annals tiles. Not proved. The risk
   rating of referee 5 sec. 5 ("moderate") is unchanged, though the remaining gap is now narrower and of a different
@@ -307,7 +328,7 @@ adding the chain's translates.
 | `certodo.py` | the L13 least-action odometer (copied functions; importing the original truncates its log) | - |
 | `crosscheck.py K` → `crosscheck.log` | sec. 1 cross-check | 300: 81 s; 600: about 1 h |
 | `chain.py K --log` → `chain.log` | referee 5's chain induction, literal | 1500: 1 min 51 s |
-| `stepA.py K --log` → `stepA.log` | G1-G5 for every cluster, Step B classification, direct burning control | 1500: 4 min 14 s |
+| `stepA.py K --log` → `stepA.log` | G0-G5 for every cluster (G0 via `gtiles.build_all`), Step B classification, check of Lemma A's conclusion, plain burning of int T_C ((R_T)) | 1500: 4 min 14 s |
 | `failed_candidates.py K` → `failed_candidates.log` | F1-F3 and their smallest counterexamples | 100: seconds |
 
 All scripts use exact integer and rational arithmetic and exit nonzero on failure. Paper text is not reproduced
