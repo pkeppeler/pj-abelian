@@ -4,7 +4,8 @@ frame). Hence every actual Ford corner configuration (F, P, x) is at a same-sign
 
 Frame and data (as lesym.py): F = [0,q]^2, C0 = C_pq, C1 = C_{p1 q1}, C2 = C_{p2 q2}, line C3; p1 q2 - p2 q1 = 1,
 q1, q2 >= 1, q1 != q2 (c > 4). Blocks (L23 9.6): T1+ = [0,q1]^2, T1- = [q2,q]^2, T2+ = [q1,q] x [0,q2],
-T2- = [0,q2] x [q1,q], with Def. 9.3 centroids/slopes from Prop. 5.4 (+ erratum a30 = -p) and Lemma 5.1 (a), (b).
+T2- = [0,q2] x [q1,q], with Def. 9.3 centroids/slopes from Prop. 5.4's v10, v20, v30, a10, a20 and Lemma 5.1 (a), (b). (a30 is not read: the
+a-data come from a10, a20 and sum a = 0, so the a30 erratum is not exercised here; lesym.py exercises it. R15 SS-4.)
 The eight S-adjacent placements H(i, s) (i = 1, 2; s = 0..3), exactly as L26 cmp_df.placements / L25 lemma96 build
 them: circle C_i, centroid cent0 + i^s (v_i0 + i v_i0)/2, slope sig0 + (-i)^s (a_i0 - i a_i0)/2, squares = the Ford tile
 [0,q_i)^2 of C_i translated to that centroid. No flip rule is used for the placements.
@@ -19,8 +20,8 @@ Step A (sympy): the table of (H(i,s), T_j^+-) pairs with a positive relation, as
   order q1 > q2 and for q1 < q2 (the order decides which Ford parent is a parent of the other).
 Step B (z3, linear integer arithmetic): for each order, there is no (q1, q2), side, vertex x = non-corner boundary point,
   diagonal pair (inside square s_a of F, outside square s_b), placement H owning s_b, block T owning s_a, with (H, T)
-  NOT in the table, unless x is a same-sign end. (Inside squares on dF have one owner: the T1+/T1- overlap [q2,q1)^2 or
-  [q1,q2)^2 is interior; the query quantifies over all owners anyway.)
+  NOT in the table, unless x is a same-sign end. (Inside squares on dF have one owner: the overlap is T1+ ∩ T1- on [q2,q1)^2
+  when q1 > q2, and T2+ ∩ T2- on [q1,q2)^2 when q1 < q2, interior in both cases; the query quantifies over all owners anyway.)
 Non-vacuity: with the same-sign ends not excluded the query is sat (they are the real failures); deleting any single
   table entry that the boundary uses makes it sat.
 c = 4 (q1 = q2 = 1): finite, intrinsic to F; `ssexplore`-style census in sscheck.py.
