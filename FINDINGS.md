@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:45Z (L23 2361ec0 = M51, merged 9771edd): RETRACTION of the 348 "overlap-adjacent" (R2) rows
+
+- L23 retracts the 348 "overlap-adjacent" rows reported in M48. They came from a classifier bug: the T1+-placement test did not require the offset (mu - w) to lie in L_Q. This is not a mathematical finding.
+- With the L_Q condition in place (rerun at 600), a T1+-placed Z occurs in 656 rows, and in none of them is x on the Q4^- part.
+- (R2) status at 600:
+  - 2576 rows (all T5 and odd-s T4): canonical (R2) [proved given IH + 6.1-EDGE + (F2)]. One hypothesis, "x not on the Q4^- part of a T1+-placed Z", is [cert], with the general argument owed.
+  - 3400 even-s T4 rows: canonical [cert]; weak form [proved] for 3092 via K'.
+  - Ford/Diamond terminal (EF-4): open.
+- This supersedes the 2228 count in the earlier entries.
+- Orchestrator rerun: annals_r2.py 600 from a clean copy is IDENTICAL to L23's log, RESULT PASS.
+- Knock-on: L27's dgg_chain flagged 248 Dgg chain rows as "overlap-adjacent" with a reimplementation of the old test. L27 has been asked to rerun with the L_Q condition. R15 has been told the scope of 11.18 changed. P1 has been asked to correct paper row 29 to 2576.
+- Same lesson as the L24 classifier correction: a rerun reproduces a classifier bug and cannot catch it. Only a check against the definition can.
+- Other reruns this batch: r17_c4z_real 600, annals_fd 38 26 1500 and r15_unitU 600 differ from the committed logs only by a provenance header, a trailing blank line and `time` output. annals_fordid_sym, annals_diamondid_sym and c4p_series 300/600 are IDENTICAL.
+
 ## 2026-12-13 21:41Z (L21 27500bd, d2a8fe7; R16 1a287fa, b6b014b; L24 5283a39; L23 e7cedfc; L27 86862e9..eaa76ec)
 
 - **Weak (R2) does not suffice (L21).** Every consumer needs canonical Def. 9.3 pieces: JC 2.31/2.34 (trace recursion;
