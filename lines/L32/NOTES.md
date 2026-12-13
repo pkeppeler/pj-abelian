@@ -426,6 +426,67 @@ A's stored parameters.
 - (d) the 8 unprobed types (C2 / C1 cells), where c is not a single Y-piece.
 - Even when complete, this gives NL (face identity), not the canonical source nesting JC 2.34 needs.
 
+## 7.5 L21 JC 2.49's [cert] input: on even-s T4 rows the successor face is a Claim-7.5 face [proved] (`p4face.py`)
+
+**The input as L21 uses it** (JC 2.49, after Lemma C' of 2.47; `lines/L21/p4plus.py`).
+- W is the two-square T_Q-translate: Y, or X; W = X if Z owns two squares.
+- In W's frame, Lemma C' gives:
+  - x = ρ(f) + λ for a face f of the complex centred on W. That complex is K, or K_σ = σ(K) when Z is a full T1+.
+  - Exactly three cells at x, one per source member.
+  - The W-cell is one of W's pieces at L-offset 0, and the Z-cell is Z itself.
+- **Input:** f is one of the 8 Claim-7.5 faces of G (resp. G_m, or their σ-images). It is never one of the 4 P2 faces:
+  T-only± (T1±, T2±, T3∓), or overlap± (T1+, T1-, T2±).
+- This must hold in the X-centred and the Y-centred readings.
+
+**Proof** (no NL, no third-member nesting, no vertex positions).
+- **(F) Combinatorial.** The 4 P2 faces are exactly the faces of G whose three cells sit at ONE common L-offset (all
+  "@0"). Every Claim-7.5 face uses two different offsets.
+  - φ acts on offsets by the linear map M, and σ by negation. Both fix 0, so the property transfers to G_m and to the
+    σ-images. Checked on all 4 complexes: {G, G_m} x {K, K_σ}.
+- **(Z) Identities.** Z's L-offset μ in W's frame is NONZERO for every even-s type (i = 1, 2, 3; s = 0, 2):
+  - X-centred: Z − X = i^s (v_i0 + v_0i)/2;
+  - Y-centred: Z − Y = i^(s+2) (v_i0 − v_0i)/2.
+  - By input (a), re-derived here as exact identities, Z = T_i^σ' + μ with μ an integer L-vector, and in all 12 cases
+    μ ∈ {±(0,1), ±(1,1), ±(1,0)}.
+- **Conclusion.** f + λ contains a cell at offset 0 (W's) and a cell at offset μ ≠ 0 (Z's). So f is not a common-offset
+  face, i.e. not a P2 face. ∎
+
+**Scope.**
+- Annals and mirror q and Q, and one-unit-parent Q: the identities do not see curvatures.
+- Terminal rows (Q Ford, Diamond, or the c0 = 4 root, ROOT4) have no successor face, so the statement is vacuous there.
+  There are 1,640 such even-s rows at 600 and 4,256 at 1500.
+- Inputs: input (a) (L23 11.18 M48, re-derived) and the face list (P3/P4). Lemma C' itself is L21's.
+
+**Gates.**
+- `p4face.py sym` (log `p4face_sym.log`): PASS.
+  - (F) holds on all 4 complexes.
+  - (Z) holds on all 12 (reading, i, s) types.
+  - The faces through a W-cell at 0 and Z's cell are all Claim-7.5 in every (complex, reading, type), with a
+    non-empty candidate set each time.
+- Mutant `--mutate`, which forces μ = 0: P2 faces become admissible, and 60 checks FAIL (log `p4face_mut.log`).
+
+**VAL on real tiles** (`p4face.py val 600 / 1500`, logs `p4face_val600.log`, `p4face_val1500.log`): PASS.
+- The three Q-cells at x are read directly, in the X- and Y-centred K and K_σ.
+  - The face is Claim-7.5 on 3,400 / 3,400 rows at 600 and 14,200 / 14,200 at 1500, in all four readings.
+  - All 12 (orientation, i, s) types occur in every reading.
+  - Witnessed classes: the six faces (T1+, T1-@(0,1), T3±), (T1+, T1-@(1,1), T2±) and (T2+, T2-@(-1,0), T3±). The two
+    T5 faces are Claim-7.5 faces too, but they do not occur at even s.
+- The X-centred K face equals annals_succ's matched canonical successor on every row.
+- **Against L21's p4plus.** I recomputed (P4+) on every (circle, face) row, with the logic copied from
+  `lines/L21/p4plus.py`.
+  - The totals match L21's logs: 10,080 at 600 and 36,912 at 1500, all 2-1-1.
+  - Each even-s successor (Q, f) was linked to its p4plus row: 3,400 / 3,400 and 14,200 / 14,200 are 2-1-1 with a
+    FULL-piece two-square source. These are the rows where JC 2.49's (P4+) argument for the 8 faces applies.
+  - L21's logs are aggregated, so "row by row" means against the recomputed rows. The aggregates are identical.
+
+**Consequence for JC 2.49.** Its one [cert] input is now proved. So 2.34 on even-s T4 rows holds given:
+- Lemma C' (L21; 6.1-EDGE, (F2), annals_r2_sym, Lemma 9.5, H4);
+- P1/P2;
+- Lemma 7.3 T4/T5 at level Q;
+- the inputs above.
+
+This rests on L21's audit that 2.34's consumers never read the third member as an actual piece.
+
 ## 8. Files
 
 - `dt2b_sym.py`, `dt2b_sym.log`: the identity tables (S), (L), (C). `# RESULT PASS`, 73 checks. It runs in about 1.5 s
@@ -434,6 +495,7 @@ A's stored parameters.
 - `dt2b_cmp.py`, `dt2b_cmp.log`: the comparison with `lines/L27/dt2b_sym.py`. It takes the file's path as an argument and defaults to `../L27/dt2b_sym.py`.
 - `even_cond.py` (logs `even_cond_sym.log`, `even_cond_val600.log`, `even_cond_mut300.log`): the conditional even-s table and its VAL. `nest_depth.py` (log `nest_depth_600.log`): the negative depth measurement for NL.
 - `nl_descent.py` (logs `nl_descent_300.log`, `nl_descent_600.log`): the rank-1-descent probe (sec. 7.4).
+- `p4face.py` (logs `p4face_sym.log`, `p4face_mut.log`, `p4face_val600.log`, `p4face_val1500.log`): JC 2.49's input proved (sec. 7.5).
 - `dt2b_val.py`: the VAL, modes `log`, `rows K`, `chains K`. Logs `dt2b_val_log600.log`, `dt2b_val_rows600.log`,
   `dt2b_val_chains1500.log`. It reads L23 `annals_succ` / `annals_odo` read-only, and its matcher is copied from L27
   `ydeep.py`.
