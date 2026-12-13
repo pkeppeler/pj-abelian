@@ -9,6 +9,11 @@ Notation as in L17: tau = real root of 2t^3 - t^2 - 3t - 2, K = tau^2 + tau + 1,
 W x W grid, n = W + 1, Omega = (0, 1)^2, top-left quadrant Q = [0, 1/2]^2, xi from the left wall, eta down from the top
 wall, units of n. kappa := 1 - 1/tau = 0.4168436263.
 
+**Referee status.** Refereed by referee 6 (`docs/referee_6.md`, fe7d132, on claude/sleepy-newton-ik980m): no class A;
+K1 correct modulo C2, K2 correct given R1, R1's new steps sound. Findings B1, B2, C1-C8 are addressed in this version
+(B1: sec. 1 of THEOREM.md, u_m = Ustar; B2: THEOREM.md 2.3 and 4; C1-C4, C6: THEOREM.md 2.1, 2.2, 4, 7; C5, C8:
+rho1_continuum 4.3 and THEOREM.md 0.1; C7: rho1_continuum sec. 5 ledger).
+
 ---------------------------------------------------------------------------------------------------------------------
 
 ## 0. Statement
@@ -238,10 +243,11 @@ hence so are its closure and interior. (In LPS's exact convention, w >= q_A, the
 L9 NOTES 4.11 (a); closures and interiors agree.)
 **Consequence.** I + diag(1, -1) = diag(2, 0). diag(2, 0) is not in int Gamma_3 by L9 NOTES 4.5 row 1a (LPS-free: by
 Step A (Lean) + T1 the true band limit equals b on an open strip, and a subsolution touched from above by b). So
-**I is not in int Gamma_3**, and with the witness x(x-1)/2 + y(y-1)/2 (Lap = 2), **I is on dGamma_3, modulo C2
-only.** In LPS coordinates this is the translation z -> z + (2, 0) taking the tangency point 0 of the c = 0 circles to
+**I is not in int Gamma_3**, and with the witness x(x-1)/2 + y(y-1)/2 (Lap = 2), **I is on dGamma_3 without C1**, using
+Step A (Lean), the half-strip identification T4 (L9 NOTES 2.7, written) and T1 (modulo C2), which are row 1a's inputs. In LPS coordinates this is the translation z -> z + (2, 0) taking the tangency point 0 of the c = 0 circles to
 the tangency point (2, 0) of the band Hessian.
-Alternative route (also LPS-free, needs Kaiser): Kaiser's Theorem 1.1 makes u_1 a quadratic with Hessian exactly I on
+Alternative route (also LPS-free, needs Kaiser): Kaiser's eq. (3.4) (the content of his proof of Thm 1.1, plus the
+Laplacian-bound half of his Prop. 5.1, see THEOREM.md 2.3) makes u_1 a quadratic with Hessian exactly I on
 an open centred square (THEOREM.md sec. 3), and u_1 is a viscosity subsolution, so I is not in int Gamma_3.
 Either way this removes C1(a) from the pillar row of P3 only; the Ford pieces, wall pieces and fills still need C1(a)
 in full, so R1 as a whole still depends on (a2).
@@ -260,11 +266,11 @@ by the homothety of sec. 1.4. I opened each script or log named below and checke
 | P2x axes | proved, two axes | L17 1.2 |
 | P3 | C1(a) (Ford, walls, pillar) + C1(e); pillar also via 4.3 | - |
 | FI-W walls | **Lean** (`lemma_WZ`, normalised by (w_a, Dw), depends on r only) | amplitude-free |
-| FI-P seam-P | **cert**, all dX, dY >= 0 (Minkowski sum of mode containers; L11 2.5 "General (dX, dY)") | `pside_hex_proof.py`; dY = 0 included |
+| FI-P seam-P | **cert**, all dX, dY >= 0 (Minkowski sum of mode containers; L11 2.5 "General (dX, dY)") | `pside_hex_proof.py`; dY = 0 included. Normalisation: per node, shear frame with S(a) = 0 and unit increment, so the certificate is scale-free; no eps parameter |
 | FII-PW (II') | written, amplitude-free (open strips, strictly decreasing eta) | L10 11.5 |
-| FII-X, P half | **cert**: L11 case covering eps in [0, tau^-2] contains eps = 0; L17 `crosscontacts_P_pillar.py` on e in [0, 1] | L17 7b, `crosscontacts_P_pillar.log` |
-| G-aP (alpha_P) | **cert**: `alphaP_proof.py` case 2 "eps in [0, tau^-2]" (log: ALL CHECKS PASSED) contains eps = 0 at every level, including m = -1 by sec. 1.4; also L17 `alphaP_pillar.py` on e in [0, 1] | both logs end "ALL CHECKS PASSED" |
-| G-b3L (beta3 left) | **cert**, affine in eps on [0, 1] | L10 12.1, `leftwall_beta3.py` |
+| FII-X, P half | **cert**: L11 case covering eps in [0, tau^-2] contains eps = 0; L17 `crosscontacts_P_pillar.py` on e in [0, 1] | L17 7b, `crosscontacts_P_pillar.log`. Same normalisation as alpha_P (`Spt(X0 lam, e Y0 mu)`, `dX = X0(1 - lam)`, touches `vv(i)` linear in X0, e Y0): at e = 0 every coordinate is X0 times a function of tau, and every test is a strict side of a line or a coordinate comparison (degree 1), so the homothety applies (my reading of the script) |
+| G-aP (alpha_P) | **cert**: `alphaP_proof.py` case 2 "eps in [0, tau^-2]" (log: ALL CHECKS PASSED) contains eps = 0 at every level, including m = -1 by sec. 1.4; also L17 `alphaP_pillar.py` on e in [0, 1] | both logs end "ALL CHECKS PASSED". Mechanism confirmed by referee 6 (`docs/referee_6.md` 3.2): case 2 is Bernstein in s = tau^2 e on [0, 1], s = 0 included; data linear in X0 at e = 0; tests are signs of coordinate differences |
+| G-b3L (beta3 left) | **cert**, affine in eps on [0, 1] | L10 12.1, `leftwall_beta3.py`: (i), (ii) are affine in eps and homogeneous of degree 1 in (X0, Y0, X(d), Y(d)), certified at eps = 0 and 1 |
 | G-E (E1'-E3') | [exact] | sec. 2 |
 | G-B (B1', B2') | written + [exact] margins 0.0516 and 0.1200 | sec. 2 |
 | G-B4 | written, amplitude-free | L10 11.1 (B4) |

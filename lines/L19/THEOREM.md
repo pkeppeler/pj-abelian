@@ -7,6 +7,11 @@ conditions", arXiv 2612.11003v1 (7 Dec 2026). His text is not reproduced; below 
 
 kappa := 1 - 1/tau = 0.4168436263, tau the real root of 2t^3 - t^2 - 3t - 2.
 
+**Referee status.** Refereed by referee 6 (`docs/referee_6.md`, fe7d132, on claude/sleepy-newton-ik980m): no class A;
+K1 correct modulo C2, K2 correct given R1, R1's new steps sound. Findings B1, B2, C1-C8 are addressed in this version
+(B1: sec. 1 of THEOREM.md, u_m = Ustar; B2: THEOREM.md 2.3 and 4; C1-C4, C6: THEOREM.md 2.1, 2.2, 4, 7; C5, C8:
+rho1_continuum 4.3 and THEOREM.md 0.1; C7: rho1_continuum sec. 5 ledger).
+
 ---------------------------------------------------------------------------------------------------------------------
 
 ## 0. Statements
@@ -42,7 +47,7 @@ limit exists (Kaiser has liminf > 0 only) and reduces it exactly to one continuu
 | input | used for | status |
 |---|---|---|
 | D1-D7 (Kaiser secs. 2-4: comparison by burning, angular/diagonal/transverse monotonicity, the central constant region, convexity and quadratic growth beyond it) | K1, K2 | [proved]: Kaiser's proofs, read line by line, no gap; my summaries in sec. 2. [num]: every statement holds on 88 verified even squares, 2m = 2..4800 |
-| Kaiser Thm 1.1 (sigma > 0), incl. his continuum obstruction Prop. 5.3 and Lemma 5.2 | K1 only (sigma > 0); not needed for K2 | [proved]: read line by line, no gap (sec. 2.3) |
+| Kaiser's eq. (3.4) liminf r_m/m > 0 (proof of his Thm 1.1): his Lemma 5.2, Prop. 5.3, and the Laplacian-bound half of Prop. 5.1 | K1 only (sigma > 0); not needed for K2 | [proved]: read line by line, no gap (sec. 2.3) |
 | Step B (T1) at rho = 1: u_n -> u_1 uniformly on [0, 1]^2 | K1, K2 | PROOF.md sec. 2: proved modulo **C2** (Crandall-Ishii-Lions) |
 | Theorem R1: u_1 = u*_1 | K2 only | `rho1_continuum.md`: written, conditional on **PROOF.md's trust base (sec. 0.1 there), including C1(a) in full**, i.e. (a1) existence and (a2) maximality for every circle of the band packing; (a2)'s published proof has a gap (FINDINGS 14:37Z, under review by referee 5) |
 | from R1: u_1 = q_0 on the pillar [xiL, 1 - xiL]^2 | K2, lower bound | R1 + L17 1.2 |
@@ -51,7 +56,8 @@ limit exists (Kaiser has liminf > 0 only) and reduces it exactly to one continuu
 So **K1 does not depend on C1 (LPS) at all**, and K2 inherits exactly R1's trust base. If C1(a)(a2) were to fail,
 K1 would still hold and only the value of sigma would be open. One part of R1 is now LPS-free: "I is on dGamma_3" (the
 pillar Hessian), by the integral shift A -> A + diag(1, -1) (w0 = (x(x-1) - y(y-1))/2, Lap w0 = 0), which maps I to the band
-Hessian diag(2, 0), on dGamma_3 by L9 4.5 row 1a (`rho1_continuum.md` 4.3). The Ford pieces still need C1(a).
+Hessian diag(2, 0), on dGamma_3 by L9 4.5 row 1a, whose inputs are Step A (Lean), T4 / L9 NOTES 2.7 (written) and T1
+(modulo C2) (`rho1_continuum.md` 4.3). The Ford pieces still need C1(a).
 
 **Unconditional corollary.** K1 itself is the unconditional part (modulo C2): the limits exist, coincide, are
 positive, and equal sigma, whatever u_1 is. Nothing further about the value of sigma follows without R1.
@@ -74,6 +80,13 @@ itself, not about a bound for it.
 * Grid: Kaiser's Q_m = {-m..m-1}^2 is our {1..W}^2 with W = 2m, cell X = i + m + 1. Wired boundary = our sink outside
   the grid. The identity is unique, so e_m = our e, and u_m = our exact integer potential U (U <= 0, Lap U = e, U = 0
   off the grid; unique by the maximum principle). `kaiser_check.py` uses our U directly.
+* **u_m = Ustar** (referee 6, B1; proof from `docs/referee_6.md` sec. 2). T1 is a statement about Ustar, the least
+  integer function with Lap <= 3 on the grid and 0 off it (PROOF.md 1). (i) u_m is admissible (Lap u_m = e_m <= 3), so
+  Ustar <= u_m. (ii) Ustar - delta_x is not admissible and only its Laplacian at x changes (by +4), so Lap Ustar(x) >= 0:
+  c := Lap Ustar is stable and in the class of 0. (iii) If c had a forbidden set F, Ustar - 1_F would be admissible (on F
+  its Laplacian is c(x) + 4 - deg_F(x) <= 3, off F it decreases), contradicting leastness. So c is recurrent, hence
+  c = e (the unique recurrent configuration in the class of 0), and Ustar = u_m (uniqueness of the Dirichlet problem).
+  This is the content of Lean `sandpile_identity` (PROOF.md 1, `Burning.lean`: e = Lap Ustar is the identity).
 * Centre: Kaiser's centre (-1/2, -1/2) is the corner shared by our four central cells (W/2, W/2), (W/2 + 1, W/2), ....
   Concentric squares have even side 2s; Q_s is our {m - s + 1, ..., m + s}^2. Odd W has no such centre and is not
   covered (sec. 6).
@@ -119,19 +132,23 @@ i -> -i-1, j -> -j-1 and i <-> j. Lemma 2.1 below is the only tool; everything e
 ### 2.1 Numerical check of D1-D7  [num, `kaiser_check.py`, log `kaiser_check.log`]
 
 88 verified even squares (every 2m in 2..160, and 200, 240, 280, 300, 600, 1200, 2400, 4800; each passes
-`solver/verify` (stable, burning) and the exact class-of-0 check of `sandpile.core.exact_U`). Tested on each: all
+`solver/verify` (stability 0 <= e <= 3 and Dhar's burning test, i.e. recurrence; logged in `verify_ids.log`, 88/88
+PASS) and the exact class-of-0 check e = Lap U, U integer, inside `kaiser_check.py` (`sandpile.core.exact_U`);
+`kaiser_check.py` itself does not test stability or recurrence). Tested on each: all
 symmetries of h; D2; D3 (k >= 0 on the whole triangle); D4 (concavity and monotonicity of the interlaced sequence); D5
 (l >= 0 on the whole triangle); A, B, G monotone; D6 (h constant on Q_r and e = 2 on Q_{r-1}); D7 (Lemma 4.1 at every
 i >= r, Lemma 4.2 at every i >= r, Prop. 4.3 at every j >= r). **0 failures.**
 
 ### 2.2 An observation [num, not proved]
 
-**L_m = 2 r_m - 2 exactly for every 2m >= 8 tested** (82 of 82: every even 2m in 8..160 and 2m = 200, 240, 280, 300, 600, 1200, 2400, 4800; exceptions 2m = 2 (L = 2, r = 1) and 2m = 6 (L = 4,
+**L_m = 2 r_m - 2 exactly for every 2m >= 8 tested** (85 of 85: every even 2m in 8..160 and 2m = 200, 240, 280, 300, 600, 1200, 2400, 4800; also at 2m = 4, so 86 of the 88 files; referee 6 confirms it independently at 2m = 400, 500, 700, 800; exceptions 2m = 2 (L = 2, r = 1) and 2m = 6 (L = 4,
 r = 2)). So Kaiser's lower bound L_m >= 2r_m - 2 (D6) appears to be sharp: e is never 2 on all of Q_{r_m}. Not needed.
 
 ### 2.3 Kaiser's continuum part (used only for sigma > 0 in K1)
 
-His Prop. 5.1 (compactness, harmonic approximation) is replaced here by T1. Lemma 5.2 (a continuous H on the unit disc
+The compactness half of his Prop. 5.1 is replaced here by T1. Its second half is NOT supplied by T1 and is used: the
+limit H satisfies -2 <= Delta H <= 1 in D'(-1, 1)^2. Proof: the summation by parts of Lemma 3.2 (d) below, with
+-2 <= Delta h_m <= 1 (stability of e_m) in place of Delta h_m = 0 (referee 6, B2). Lemma 5.2 (a continuous H on the unit disc
 with H(0) = 0, -2 <= Delta H <= 1 and quarter-turn symmetry is O(|x|^2): the harmonic part has no terms of degree < 4)
 and Prop. 5.3 (no D4-symmetric H with those Laplacian bounds, H(t, 0) >= t^2/4 and H(t, t) <= 0: a log-averaged
 2-homogeneous blow-up r^2 g(theta) gives g'' + 4g <= 1, and testing against sin 2theta on [0, pi/4] with
@@ -171,9 +188,10 @@ Delta_m phi -> Delta phi uniformly and H_m -> H uniformly on supp phi, so int H 
 
 ---------------------------------------------------------------------------------------------------------------------
 
-## 4. Proof of Theorem K1  [proved, modulo C2 and D1-D7; sigma > 0 also uses Kaiser Thm 1.1]
+## 4. Proof of Theorem K1  [proved, modulo C2 and D1-D7; sigma > 0 also uses Kaiser's Lemma 5.2, Prop. 5.3 (sec. 2.3)]
 
-Let s_1 := sup{t in [0, 1) : H(t, 0) = 0}. By Lemma 3.2 (a), {t >= 0 : H(t, 0) = 0} = [0, s_1].
+Let s_1 := sup{t in [0, 1) : H(t, 0) = 0}. By Lemma 3.2 (a) and continuity, {t in [0, 1) : H(t, 0) = 0} is [0, s_1]
+(or [0, 1) if s_1 = 1; only the sup is used).
 * **lim r_m/m = s_1.** If liminf r_m/m = rho0 < s_1, pick t in (rho0, s_1): Lemma 3.2 (b) gives H(t, 0) > 0, but
   H(t, 0) = 0. If limsup r_m/m = rho1 > s_1, Lemma 3.2 (c) with s in (s_1, rho1) gives H(t, 0) = 0 for t < s, so
   s_1 >= s. Contradiction both ways.
@@ -181,7 +199,10 @@ Let s_1 := sup{t in [0, 1) : H(t, 0) = 0}. By Lemma 3.2 (a), {t >= 0 : H(t, 0) =
   open square of half-side s then H(t, 0) = 0 for t < s. So s_1 = sup{s : H = 0 on (-s, s)^2}. Since H = 0 on a centred
   square iff u_1 is a quadratic with Hessian I there (H is D4-symmetric with H(0) = 0, so an affine H on a centred
   square is 0), and half-side s in x is side s in zeta (sec. 1), **s_1 = sigma**.
-* **sigma > 0**: Kaiser's Thm 1.1 (liminf r_m/m > 0), with lim r_m/m = s_1.
+* **sigma > 0**: Kaiser's proof of his Thm 1.1, i.e. his eq. (3.4) liminf r_m/m > 0 (sec. 6 of his paper; the theorem's
+  statement is the consequence e_m = 2 on Q_floor(cm)). Directly with our unique limit: if s_1 = 0, Lemma 3.2 (b) with
+  rho0 = 0 gives H(t, 0) >= t^2/4, Lemma 3.2 (a) gives H(t, t) <= 0, and sec. 2.3 gives -2 <= Delta H <= 1 and the D4
+  symmetry; Kaiser's Prop. 5.3 says no such H exists.
 * **liminf L_m/(2m) >= sigma**: D6 gives L_m >= 2 r_m - 2.
 * **limsup L_m/(2m) <= sigma.** Suppose L_m >= 2 s m along a subsequence with s > sigma, i.e. e_m = 2 on Q_{s_m},
   s_m >= s m. By Lemma 3.2 (d), H is harmonic on (-s, s)^2 (Weyl's lemma). H = 0 on the open subsquare
@@ -201,7 +222,7 @@ D7 does not matter; any quadratic lower bound beyond r_m suffices.
 
 By R1 and L17 1.2 (rho1_continuum.md sec. 0): u_1 = q_0 on the square Pi_full = [xiL, 1 - xiL]^2 of side
 1 - 2 xiL = 1 - 1/tau = kappa, so D^2 u_1 = I there and **sigma >= kappa**. (Directly: H = 0 on [-kappa, kappa]^2,
-so Lemma 3.2 (b) forbids liminf r_m/m < kappa. This lower bound needs neither Kaiser's Thm 1.1 nor unique
+so Lemma 3.2 (b) forbids liminf r_m/m < kappa. This lower bound needs neither Kaiser's sec. 5 nor unique
 continuation.)
 For **sigma <= kappa**: u_1 = P_0 = q_0 + (xi - xiL)^2/2 on the region P_0, which contains the open set
 (Dv, xiL) x (0.38, 1/2), Dv = 0.2400 (rho1_continuum.md sec. 2: all other P-side material lies in xi <= Dv or
@@ -210,7 +231,7 @@ Delta u_1 = 3 != 2. Every centred square of side s > kappa contains points (xi, 
 xiL - (s - kappa)/2 < xi < xiL and delta small, which lie in that open set. So Delta u_1 = 2 fails on every centred
 square of side > kappa, and by K1 (last line) sigma <= kappa. (Directly, without K1's last line: if e_m = 2 on Q_{s_m}
 with s_m/m >= s > kappa, Lemma 3.2 (d) makes H harmonic on (-s, s)^2, but Delta H = Delta u_1 - 2 = 1 on an open
-subset. This direct route needs neither Kaiser's Thm 1.1 nor unique continuation.)
+subset. This direct route needs neither Kaiser's sec. 5 nor unique continuation.)
 Hence sigma = kappa = 1 - 1/tau. []
 
 So, conditional on R1, the whole proof of K2 uses: D1-D7 (elementary), T1 (C2), and R1. Kaiser's continuum section
@@ -247,13 +268,28 @@ So, conditional on R1, the whole proof of K2 uses: D1-D7 (elementary), T1 (C2), 
 | 4800 | 1002 | 2002 | 2002 | 0.4175 | 0.4171 | 2001.27 | 0.0002 |
 
 cont_j = ((j + 1/2) - kappa m)_+^2 / 2 is the axis trace of K2's H, H(t, 0) = (t - kappa)_+^2/2 (from P_0 along the
-axis), in lattice units. The last column is the uniform distance of the measured axis trace from it; it decays like
-1/m, as Lemma 3.1 requires. Kaiser's D7 constant 1/4 is half the true 1/2. L_m agrees with (2m + 1) kappa within 1.2
-cells (L17's measurement, reproduced independently here from fresh identities); L = 2r - 2 in every case.
+axis), in lattice units. The last column is the uniform distance of the measured axis trace from it; it decays roughly like
+1/m (an observation; Lemma 3.1 requires only o(1)). Kaiser's D7 constant 1/4 is half the true 1/2. L_m agrees with (2m + 1) kappa within 1.2
+cells (L17's measurement, reproduced here from fresh identities made with the repo's own solvers, so not independent code;
+referee 6's independent generator `analysis/referee6/ident.c` agrees at every common size up to 600); L = 2r - 2 in every case.
+
+Referee 6's additional sizes (independent code; fe7d132, `docs/referee_6.md` sec. 4):
+
+| 2m | r_m | L_m | L_m/2m | (2m+1) kappa |
+|---|---|---|---|---|
+| 400 | 85 | 168 | 0.4200 | 167.15 |
+| 500 | 106 | 210 | 0.4200 | 208.84 |
+| 700 | 147 | 292 | 0.4171 | 292.21 |
+| 800 | 168 | 334 | 0.4175 | 333.89 |
+
+All within 1.2 cells of (2m + 1) kappa. L_m is even, so a residual up to about one cell is forced by parity. Referee 6 also
+found e = 3 on the K2 rectangle except for a single one-cell column of 2s at 2m = 700 and 800: a line defect, of density
+O(1/n), consistent with Delta u_1 = 3 in D' but showing that K2 does not give e = 3 cell by cell there.
 
 ## 8. Files
 
 * `THEOREM.md` (this file), `rho1_continuum.md` (Theorem R1).
+* `verify_ids.log`: `solver/verify` (stability, burning) on all 88 identities, 88 PASS.
 * `kaiser_check.py` / `.log`: D1-D7 and r_m, L_m on verified identities. `gen_ids.sh`: how the identities were made
   (brute force up to 301, from-coarse doubling to 4800; files outside the repo).
 * `rho1_checks.py` / `.log`: exact margins and float cross-checks for R1.
