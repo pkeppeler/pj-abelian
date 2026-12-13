@@ -405,11 +405,53 @@ step (ii)). Ford/Diamond are excluded by the text, and there step (ii) fails.
   agrees with referee 9.
 
 ### 5.3 Gaps in the written proof (fixable)
-- **T1 for i = 1.** The proof says T0 \ T_i^+- is a tile because "any 5 of the 6 tilde tiles" induce a connected
-  subgraph with connected complement. For T_1^+ the relevant union is (T_1^- \ S_4^+) u T_2^+- u T_3^+-, which uses
-  T_1^- \ S_4^+, not a tilde tile. Fix: run the same argument with the centrally symmetric tilde collection (remove
-  S_4^+ from T_1^- instead). [cert anyway, T1.]
-- **T2's proof** ("T0 is the bounded component of the complement of S \ dS") is a sketch. [cert, T2.]
+- **T1 for i = 1 (gap).** The proof says T0 \ T_i^+- is a tile because "any 5 of the 6 tilde tiles" induce a
+  connected subgraph with connected complement. For T_1^+ the relevant union is (T_1^- \ S_4^+) u T_2^+- u T_3^+-,
+  which uses T_1^- \ S_4^+, not a tilde tile. **Closed in M33 [proved, given the induction hypothesis and
+  6.1-EDGE].** Proof:
+  1. T_1^+ n T_1^- = Q_4^-.
+     - ⊇: Q_4^- is a subtile of T_1^+, and Q_4^- = S_4^+ (sec. 5.2, proved) is a subtile of T_1^-.
+     - ⊆: the tilde tiles are pairwise disjoint (6.1-EDGE conclusion, sec. 11.9), so (T_1^+ \ Q_4^-) n T_1^- is
+       empty.
+  2. Likewise T_2^+-, T_3^+- are disjoint from T_1^-. So T0 \ T_1^- = (T_1^+ \ Q_4^-) u T_2^+- u T_3^+-, which IS a
+     union of 5 tilde tiles. Annals' argument (via the disc-set step of 11.8) applies verbatim: it is a disc
+     touching T_1^-. The same holds for i = 2, 3 with either sign.
+  3. Point symmetry. Let σ be the point reflection about cent(T0).
+     - Each T_i^+- is a translate of T_{C_i}, which is 90-degree, hence 180-degree, symmetric (T2 for the parents,
+       induction).
+     - Def. 7.1 places cent(T_i^+-) at cent(T0) +- w_i (`annals_t12.py` SYM).
+     - So σ(T_i^+) = T_i^-, σ(T0) = T0, and σ(T0 \ T_1^-) = T0 \ T_1^+.
+     - σ preserves "disc" and "touching", so T0 \ T_1^+ is a disc touching T_1^+.
+  - This uses only the parents' T2, not T0's, so it is not circular.
+- **T2's proof (gap).** Annals' proof ("T0 is the bounded component of the complement of S \ dS", with
+  S = u R_i^t) is a sketch: neither "surround" nor the uniqueness of the component is argued. **Closed in M33
+  [proved, given the induction hypothesis and 6.1-EDGE]** (`annals_t12.py`, log `annals_t12.log`). Let ρ be the
+  90-degree rotation about c* = cent(T0).
+  1. **S is ρ-invariant.**
+     - SYM, an exact sympy identity (POLY degree 1 in v21, v32): i * (cent(R_i^t) - c*) = cent(R_i^{t+1}) - c*,
+       for each i and t mod 4.
+     - Each R_i^t is a translate of T_{C_i}, which is 90-degree symmetric about its own centroid (induction).
+     - Hence ρ(R_i^t) = R_i^{t+1}, and ρ(S) = S.
+     - ρ preserves the square grid: otherwise c* is an edge midpoint and ρ(S) would have boundary on half-integer
+       lines, while S's lies on integer lines.
+  2. **T0 is a 4-connected component of Z^2 \ S.**
+     - Disjoint: S n T0 is empty, because each R_i^t is a translate of a piece by a nonzero vector of L, and the
+       tilde tiles + L tile the plane (6.1-EDGE).
+     - Closed off: let s be a square edge-adjacent to T0 with s not in T0. The tile containing s meets T0, so by
+       6.1-EDGE (meeting pairs = E-pairs) it is an E-neighbour of the cluster at nonzero offset. RING, a finite
+       check on G, says these are exactly the 12 R placements. So s is in S.
+     - T0 is 4-connected (T1).
+  3. **ρ(T0) = T0.**
+     - T0 is a closed disc (T1) and σ-symmetric (step 3 of T1 above). By Brouwer, σ has a fixed point in it, and
+       the only fixed point is c*. So c* lies in the closed polygon of T0.
+     - ρ(T0) is again a 4-component of Z^2 \ S (step 1), and its closure also contains c*.
+     - If c* is a square centre, that square lies in both, so the components coincide.
+     - If c* is a vertex, T0 contains a square s at c* and also σ(s). If ρ(T0) != T0, then ρ(T0) contains the
+       other diagonal pair, so all 4 squares at c* are outside S. But s and ρ(s) are edge-adjacent, so they lie in
+       one component. Contradiction.
+  - This uses only the parents' T2 and the tiling, not T0's T2, so it is not circular.
+  - Scope: generic circles in both orientations. SYM is a universal identity, and RING lives on G, which the
+    mirror relabelling of sec. 11.7 (M32) maps to itself.
 - **Thm 7.4's proof** joins tiles that "differ by +-v_0i". Those are not even in T_C + Lambda in general, since
   i Lambda != Lambda: for the Ford circle q = 2, i(2+i) is not in Lambda. Read +-v_i0, matching T3.
 - **Claim 7.6:** see 5.2.
@@ -1723,6 +1765,9 @@ checked against). All 12 face orbits have a source:
     - Half the non-unit generic circles have parents in transposed curvature order: c(P0) > c(P2) > c(P1) in the
       code's slot order. That is 54/108 at c <= 300.
     - `generic()` excluded them, so the P3/P4 runs (annals_77graph, annals_rho) covered only the Annals-order half.
+    - Annals itself handles them by normalisation: "rotating the parents and possibly conjugating the original tuple
+      using the symmetries in sec. lattice-sym" (l.1592). So this is a gap in the machine coverage here, not in
+      Annals. The relabelling below is a [cert] check of that cited conjugation step.
     - Their tile is a reflection of an Annals-order tile, but the Def. 9.3 subtile decomposition is NOT the
       reflection of any Annals-order decomposition. All 4 reflections were checked, 54/54 negative.
     - An exhaustive search over 288 relabellings (σ on slots, ± swap, R-index permutation) finds exactly one that
@@ -1937,6 +1982,7 @@ T6 has two clauses. Let 6.1-EDGE be applied to the tilde tiling (Claim 7.7; hypo
 | `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
 | `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus; P4: rho source for every face orbit (machine-readable) | seconds |
 | `annals_rho.py K [--down] [--mirror]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
+| `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_succ.py K`, `annals_succ_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
