@@ -1,0 +1,6 @@
+  ('c = 12', 'T4', 's parity', 0, 'Ford two-square member', 'tile_i', 'x on', 'NON-line') 4
+  ('c = 12', 'T4', 's parity', 1, 'Ford two-square member', 'tile_i', 'x on', 'line-facing') 4
+  ('c = 12', 'T5', 's parity', 0, 'Ford two-square member', 'tile_i', 'x on', 'line-facing') 4
+  ('c = 12', 'T5', 's parity', 0, 'Ford two-square member', 'tile_j', 'x on', 'line-facing') 4
+  ('c = 12', 'T5', 's parity', 1, 'Ford two-square member', 'tile_i', 'x on', 'NON-line') 4
+  ('c = 12', 'T5', 's parity', 1, 'Ford two-square member', 'tile_j', 'x on', 'NON-line') 4
