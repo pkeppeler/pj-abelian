@@ -823,3 +823,34 @@ P_k = R^- + (k, ⌈qk/p⌉), the boundary vertices of ∂Y at joints between P_k
 show that x, as the image of a junction of the generic top piece X under the placements along A's tower, never lands
 on that set. The top step (Y = A, x a k = 3 junction of X) is the base case. L27's corner analysis is the B-side
 analogue (CT1: exactly one interior string tile contains s0).
+
+### 2.23 (F1) at the base case Y = A, located by L27's closed form [cert c <= 300]
+
+Script `jc_base.py` (log `jc_base_300.log`). It uses L27's `ct_predict` (lines/L27/corner_tower.py) read-only, in A's
+canonical frame. k is the neighbour index of A's world owning the other two squares at x; (W2) says it is unique. For
+each of A's two squares s, `ct_predict(q_A, k, s)` returns the C_i string tile P_j containing s.
+
+| junctions (one A each) | count |
+|---|---|
+| A Ford/Diamond (F1 not applicable at Y = A) | 656 |
+| A generic: **the same string tile P_j owns both squares** (c_i > 1) | **496 / 496** |
+| of these, P_j is an end interior tile (j = 1 or n - 1) | 472 |
+| of these, P_j is a middle tile (2 <= j <= n - 2) | 24 (n = 4, j = 2: 8; n = 5, j = 2, 3: 16) |
+
+String lengths n run from 2 to 7.
+
+**Reading.**
+- (F1) holds at the base case by L27's closed form [cert]: x lies inside one interior tile of A's C_i string,
+  never at a joint.
+- Unlike CT3 (a triple-point corner sits in the 2nd or 2nd-to-last tile), the index is **not** pinned to the ends.
+  24 base cases sit in middle tiles. So a proof cannot be "x is an arc end". It has to show directly that x is not a
+  joint vertex of the string on ∂A.
+
+**What a proof of (F1) at the base must show [open].**
+- In A's world, x is a two-tile point between A and one neighbour N = A + v (W2). The joint vertices of A's C_i
+  string on ∂A are the boundary vertices where consecutive P_k, P_{k+1} meet. They are an explicit set from the
+  closed form P_k = R^- + (k, ⌈qk/p⌉) and the canonical C_i tile's corners.
+- (F1) at the base says the k = 3 junctions of X on ∂A avoid that set.
+- The natural link: x is where the B|C seam of X meets ∂A. A joint of A's string at x would make x a seam end of A's
+  own world at the same vertex. Whether the two seam systems (X's level-1 seams and A's string joints) can share a
+  boundary vertex is the precise positional question.
