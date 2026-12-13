@@ -20,13 +20,13 @@ statements X; **[cited]** = Annals (number + label) or another line's refereed r
 
 | statement | status | open inputs |
 |---|---|---|
-| **(M) in chain form**, every web point of every generic circle | **[proved mod cited]** (sec. 4) at all seam points of directions with c_i > 1 and at all triple points (Lemma S, Lemma T). At unit-parent directions (Lemma U): [proved mod cited **and L23 REPORT 10.15** (merged, NOT refereed; R15 takes it next)], otherwise [cert] to 1500. No DIAG, no Lemma 9.6, no BS | L23 10.15 (unit directions only) |
+| **(M) in chain form**, every web point of every generic circle | **[proved mod cited]** (sec. 4) at all seam points of directions with c_i > 1 and at all triple points (Lemma S, Lemma T). At unit-parent directions (Lemma U): [proved mod cited, including L23 REPORT 10.15 (refereed by R17, docs/referee_18.md: PASS after fix R18-1; δ invariant PASS, 840/840 in classes -1 and 2)]. No DIAG, no Lemma 9.6, no BS | none (10.15 closed after R18-1) |
 | **K2**, every k = 2, x != cent point of every generic tile | **[proved mod cited]** (sec. 3; R15 sec. 5.3: PASS WITH NITS), except the S-steps of DIAG at Ford pieces in a SPLIT configuration | **(DF) = (DF-b)** only (sec. 0.3) |
-| (U') | L27 `UPRIME.md` (b3b4bc8) and this file's Lemma U (sec. 4, invariant δ; R15 sec. 5.4: PASS WITH FIXES). Both rest on the same input: Lemma 9.7's induction at c_i = 1 under δ ((a) slope relation for every step, (b) 8.1's concatenation at c_i = 1, (c) the C_i-odometer property of interior tiles), claimed [proved] in L23 REPORT 10.15, unrefereed | L23 10.15 |
+| (U') | L27 `UPRIME.md` (b3b4bc8) and this file's Lemma U (sec. 4, invariant δ; R15 sec. 5.4: PASS WITH FIXES). Both rest on the same input: Lemma 9.7's induction at c_i = 1 under δ ((a) slope relation for every step, (b) 8.1's concatenation at c_i = 1, (c) the C_i-odometer property of interior tiles), [proved] in L23 REPORT 10.15 (refereed by R17, docs/referee_18.md: PASS after fix R18-1) | none |
 | (DF) | = (DF-a) [proved, L24 sssym; R15 secs. 5.1, 9] + (DF-b) [open; cert 1500]; (DF-b) ⟸ (CC') ⟺ (N1) (L26, R14 sec. 12, R15 secs. 1-2) | (DF-b) |
 
-So the open inputs on paper are: (DF-b) for K2 (sec. 0.3), and, for (M) at unit-parent directions only, L23 REPORT
-10.15 until it is refereed (R15 sec. 5.4, fix L25-6). Lemma U's telescoping avoids the STATEMENT (PA_1), but not its
+So the only open input on paper is (DF-b), for K2 (sec. 0.3). (M) at unit-parent directions rests on L23 REPORT 10.15,
+now refereed by R17, docs/referee_18.md: PASS after fix R18-1. Lemma U's telescoping avoids the STATEMENT (PA_1), but not its
 proof: the c_i = 1 input is the whole 9.7 induction under δ (R15 sec. 5.6, question 3).
 
 ### 0.2 Step-by-step ledger
@@ -43,7 +43,7 @@ proof: the c_i = 1 input is the whole 9.7 induction under δ (R15 sec. 5.6, ques
 | K2-P | P-seams | [proved mod] | Lemma 7.3 T6 [cited]; proof of 9.10 ((Q_2^+, T_2^+) right-lattice) [cited; L23 9.3]; D |
 | K2-O | O-seam | [proved mod] | T6; Claim 7.6 triple (Q_2^+, T_2^+, S_3^-) [cited, well-posed L23]; the endpoint of Q_2^+ ∩ S_3^- in foot(Q) as used in the proof of Claim 7.7 [cited, implicit; cert O4 1500]; proof of 9.10 ((Q_2^+, S_3^-) S) [cited; L23 9.3]; D |
 | S | Lemma S (c_i > 1) | [proved mod] | Thm 7.4 and T3 for C_i; T4 for C0; Lemma 8.1 offsets only (primitivity of R^+ - R^-); proof of Lemma 8.2 (crossed faces); Lemma 9.7 "respects" (L23 symbolic, all i; R14 sec. 0, 9: 8.1/9.7/9.8 string steps PROVED for every c_i > 1); Lemma 9.5; Lemma 9.8 body (T0 ∩ T0' = int ℛ ∩ int 𝒮, the touching triples; R14-7 replacement for the walk) |
-| U | Lemma U (c_i = 1) = (U') | [proved mod cited + L23 10.15 (unrefereed)]; [cert] 1500 (`u_check.py`, `unit_cross.py`; R15 two translation classes). L27 UPRIME.md is an independent proof on the same input | the same as S, with R14-1 **as corrected in R14 sec. 14** (invariant diagonal δ = v(U, C_i)), the 9.7 induction at c_i = 1 under δ (L23 10.15 (a)-(c)), the endpoint identity (E) [proved, sec. 4], R14-7 replacement |
+| U | Lemma U (c_i = 1) = (U') | [proved mod cited, incl. L23 10.15 (refereed by R17, docs/referee_18.md: PASS after fix R18-1)]; [cert] 1500 (`u_check.py`, `unit_cross.py`; R15 two translation classes). L27 UPRIME.md is an independent proof on the same input | the same as S, with R14-1 **as corrected in R14 sec. 14** (invariant diagonal δ = v(U, C_i)), the 9.7 induction at c_i = 1 under δ (L23 10.15 (1)-(4), with R18-1; the T0' side by R18-4: σ, the point reflection in cent T0 + v_i0/2, with Lemma 9.5), the endpoint identity (E) [proved, sec. 4], R14-7 replacement |
 | T | triple points | [proved mod] | inputs of S; generic: at most one unit parent |
 | M | (M) | [proved mod] | S, U, T, C0, C1; no DIAG |
 
@@ -202,7 +202,7 @@ so the chain {P, adjacent sub-block} plus one piece outside F ∪ P would close 
   Lemma 9.7 ("h0 ∪ h_{R^+} ∪ h_{R^-} respects the string"), whose i = 2, 3 cases use 8.1's concatenation. For c_i > 1
   this is [proved]: R14 sec. 0 item 1 and sec. 9 (row 15), after L23 10.6-10.7 and L27 STRINGS.md. (An earlier
   version of this bullet said the S81c hypothesis was still only [cert]; that is out of date.) For c_i = 1 see
-  Lemma U: the input is L23 10.15, unrefereed.
+  Lemma U: the input is L23 10.15, refereed by R17, docs/referee_18.md: PASS after fix R18-1.
 
 ### 2.5 The step lemma for DIAG' (supersedes 2.1-2.3 as the proof of D)
 
@@ -361,7 +361,9 @@ Cited inputs (all refereed in R14):
   h0 to consecutive string tiles are C_i tile odometers, consecutively left-lattice adjacent; with Lemma 9.8's proof,
   the interior tiles lie in T0 (resp. T0' for 𝒮). (Earlier versions said "are pieces of T0", which is (PA_1); fix
   L25-3. Lemma C0 and LAP Lemmas 0/2 need only tile odometers.) For c_i > 1: L23 symbolic + R14 row 15. For c_i = 1:
-  the 9.7 induction under δ, i.e. L23 REPORT 10.15 (a)-(c), unrefereed.
+  the 9.7 induction under δ, L23 REPORT 10.15 (1)-(4) (refereed by R17, docs/referee_18.md: PASS after fix R18-1); (PA_1) under δ is 10.15(4), so the stronger "pieces"
+  wording is also proved. For 𝒮 (the T0' side) apply σ, the point reflection in cent T0 + v_i0/2, which maps T0's
+  hierarchy onto T0''s with the same labels (Lemma 9.5 and the ± symmetry of Def. 9.3; R18-4); L\* is σ-invariant.
 - (L9.8) The body of Lemma 9.8: touching cross pairs (U, U') of interior tiles are left-lattice adjacent;
   π = int ℛ ∩ int 𝒮; (R^±, T0, T0') are touching triples (T4).
 - (W) R14-7 replacement (R14 sec. 9): the Lemma 8.2 walk ω from ρ(F^0) to ρ(F^k) is a concatenation of steps along
@@ -378,7 +380,7 @@ common edge, so the two squares along e are U and U'. For c_i > 1, e ⊂ ∂U �
 on one side and a U'-square on the other (U, U' do not overlap). ∎
 
 **Lemma S/U [proved mod (T), (L8.1), (L8.2), (L9.7), Lemma 9.5, (W), and from (L9.8) only "π = int ℛ ∩ int 𝒮" and
-the touching triples; at c_i = 1 the δ-step case of (L9.7) is [cert] (R14 sec. 14)].** At a seam point x (all four squares at x in
+the touching triples; at c_i = 1, (L9.7) is L23 10.15 (refereed by R17, docs/referee_18.md: PASS after fix R18-1)].** At a seam point x (all four squares at x in
 T0 ∪ T0'), the squares bordering π at x lie in interior string tiles, all in one L\*-class, and they include two
 opposite squares. So these tiles form a chain covering Nbar(x), with x on a member's boundary, of circle c_i < c0.
 *Proof.* By Lemma W0 each bordering square lies in an interior string tile. All interior string tiles are in one
@@ -397,10 +399,10 @@ L-adjacent) is NOT needed: it is a consequence. Lemma C0 applies at x.
 At c_i = 1 the input "consecutive tiles, endpoints included, are L\*" is the whole Lemma 9.7 induction at c_i = 1
 under δ (R15 sec. 5.6 question 3): (a) the slope relation for every step, not only the upper circle's 1-i step;
 (b) 8.1's concatenation at c_i = 1 under δ (its base case is false for the upper circle in the old form, R14 sec. 14);
-(c) the C_i tile-odometer property of each interior restriction. L23 REPORT 10.15 claims (a)-(c) [proved];
-unrefereed. So "(PA_1) is not needed" holds for the statement (PA_1) only, not for its proof: Lemma U and L27 UPRIME
-rest on the same induction and differ only in how ℛ and 𝒮 are joined. [cert]
-`unit_cross.py 1500`: every graph-adjacent pair of bordering squares (same side or across π, edge or δ steps) is L\*
+(c) the C_i tile-odometer property of each interior restriction. L23 REPORT 10.15 proves (a)-(c) (refereed by R17, docs/referee_18.md: PASS after fix R18-1; R18-1 corrects
+its reduction step, the conclusion stands). So "(PA_1) is not needed" holds for the statement (PA_1) only, not for its proof: Lemma U and L27 UPRIME
+rest on the same induction and differ only in how ℛ and 𝒮 are joined. Supporting [cert] (not load-bearing since
+R17's PASS of 10.15): `unit_cross.py 1500`: every graph-adjacent pair of bordering squares (same side or across π, edge or δ steps) is L\*
 with λ = the step, R^- equals both placements and is L\* to both strings. Opposite squares: at a 2-2 point the two π-edges at x are
 opposite edges (they separate T0's two adjacent squares from T0''s), so all four squares border π. At a 3-1 point,
 with T0' owning one square s, the π-edges at x are the two sides of s at x, so s and both its neighbours border π, and
@@ -459,7 +461,7 @@ L21 Mass Lemma step 4 and P1 Facts 1-2; LAP Lemmas 0 and 2 with R12 F1.
 Not used: odometer values, H(c), SE, F, (LB), FD-SG (only through L26's reduction of (DF)).
 
 Open: **(DF-b)** for K2 ((DF-a) proved by L24 sssym, R15 sec. 5.1/9). For (M): no open input at c_i > 1 directions and
-triple points; at unit-parent directions L23 REPORT 10.15 (merged, unrefereed).
+triple points; at unit-parent directions none either: L23 REPORT 10.15 is refereed by R17, docs/referee_18.md: PASS after fix R18-1.
 
 ## 6. False statements found
 
