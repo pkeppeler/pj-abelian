@@ -199,3 +199,20 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
 - LAP 13.8: wall touching is not k_v-minimality; lowering a wall record alone is inadmissible off the wall in 91/91 (wallpin.py).
 - LAP 13.9: Lemma 13.5 (zero saddle <=> wall parabolas meet at the cross row); (T_k)+(Z_k)+(M_k) => (T_{k+1}); M_k is L31's free per-level abscissa; data 224 pairs, one component of 89.
 - LAP 13.10: joint least action (pairs, component, all wall, all owned) blocked by free-cell boundaries, not the wall; isolated #1 = band X(X-L), #470 = P_5 with missing neighbours.
+
+## PROVENANCE of the W = 4800 inputs (wallchannel.py, wallpin.py, wallpin2.py, walldeficit.py, wallchain.py)
+- L29 branch commit used: 2b2bf92 (origin/claude/line-L29-pieces).
+- w4800_patches.json: `git show 2b2bf92:lines/L29/data/w4800_patches.json > w4800.json`
+  sha256 be9b4b369aa5297ff44ec320b9bd09210f23ab34f427792d59e7944a4a4eb8b9.
+- own4800.npz: `git show 2b2bf92:lines/L29/data/w4800_patch_owner.npz > own4800.npz`
+  sha256 cccfd038fdf6108d728ac11a2d232549256d0917f62eaa4c69b6ae1299538302.
+- U4800.npy (U* quarter, shape (3600, 2400), int64, min -5762400, max -12):
+  `git worktree add --detach L29WT 2b2bf92; pip install scipy; python3 ucheck.py L29WT U4800.npy`.
+  ucheck.py calls L29's common29.load_identity(4800): it reads lines/L1/data/w4800_h7200.q.2bit.xz (the verified
+  identity e, H = 7200), solves the quarter Poisson problem and rounds, then checks Lap U = e exactly.
+  sha256 1a76c37db74d4493d0dda4abaf2b7e8ecaa2a06f117889bd8fe62bf2ce8bd9fc.
+- Certificate (ucheck.py, log ucheck_4800.log), independent of the loader's own check:
+  - (1) Lap U = e;
+  - (2) e <= 3 and U <= 0;
+  - (3) L29 Lemma 7 / Dhar: all 8,640,000 quarter cells burn, so U is the LEAST admissible function, U = U*.
+  PASS.
