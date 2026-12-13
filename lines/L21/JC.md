@@ -1856,8 +1856,16 @@ The L-complex is Q's tilde tiling translated by L = L_Q (Claim 7.7). Its inputs:
 - (F2): no lattice vertex lies in 4 cells (R16, referee_17 sec. 1.1; REPORT 11.18 marks it as not independently
   checked).
 
-**Lemma C [proved, given 6.1-EDGE at level Q, (F2), L23's input (a) = annals_r2_sym, and H_Z].** Let W ∈ {X, Y} and
-read everything in W's frame (translation by -t_W, so W = T_Q). Assume H_Z: Z's squares at x lie in Z's tilde part.
+**Lemma C [proved, given 6.1-EDGE at level Q, (F2), L23's input (a) = annals_r2_sym, H_Z and H4].** Let W ∈ {X, Y}
+and read everything in W's frame (translation by -t_W, so W = T_Q). Use **the L-complex centred on W**: Q's tilde
+cells placed at W, translated by L. For W = Y, in X's frame this is the L-complex translated by w ∉ L (R16 FIX 1).
+Hypotheses:
+- H_Z: Z's squares at x lie in Z's tilde part. Removed in sec. 2.47.
+- **H4 (R16 FIX 2):** all four squares at x lie in X ∪ Y ∪ Z, with one member owning two of them. This does not
+  follow from touching alone. It is the (T7) hypothesis that the current state at x is a 2-1-1 triple (sec. 2.34
+  notation), inherited along the trace. On these rows it holds 3,400/3,400 at 600 and 14,200/14,200 at 1500
+  (`r2_bridge.py`: every row has a two-square member).
+
 Then:
 - exactly three cells of the L-complex meet x;
 - one of them owns W's squares at x, one owns Z's, and one owns the third member's;
@@ -1868,17 +1876,21 @@ Then:
 2. In either frame, Z's offset from W is i^s (v_i0 + v_0i)/2 (from X), or i^{s+2} (v_i0 - v_0i)/2 (from Y, since
    Z - Y = i^s (v_0i - v_i0)). Both are rows of annals_r2_sym (all s, both signs, proved). So Z = T_j^σ + μ with
    μ ∈ L, a full piece. By H_Z its squares at x lie in the tilde cell T~_j^σ + μ ⊆ Z.
-3. A cell owning a square of the third member at x meets neither W's interior nor Z's interior. W is a union of
-   cells, and Z's cell at x is a cell inside Z. So that cell is distinct from W's and Z's cells at x.
+3. A cell owning a square of the third member at x is distinct from every W-cell, since those lie inside W and the
+   square does not. It is also distinct from Z's cell at x, which lies inside Z while the square does not. (Only
+   distinctness is used. The cell may well meet Z elsewhere: for Z = T1+ + μ, the T1- cell covering Q4^- + μ meets
+   Z; R16.)
 4. Hence at least 3 distinct cells meet x: one for W, one for Z, at least one for the third member. By (F2) at most
-   3 do. So there are exactly 3, one per member, and each owns all of that member's squares at x. ∎
+   3 do. So there are exactly 3, one per member. By H4 the four squares are the members' squares, so each cell owns
+   exactly that member's squares at x. ∎
 
 *Consequences.*
 - **(S1) is proved**, with the L-complex in place of K'. The partition of the 4 squares at x by cells equals the
   partition by X, Y, Z. Three cells at a vertex form a face of the dual triangulation, so x = ρ_Q(f) + λ for one
   face f and λ ∈ L (ρ's distinct, P4).
 - If W is the two-square member, its cell U is a Def. 9.3 piece of W, or T~1+ ⊆ T1+. The hierarchy piece owning both
-  squares is then U, or T1+ ⊇ U. If Z is the two-square member, U = Z (depth 0).
+  squares is then U, or T1+ ⊇ U. If Z is the two-square member, U = Z (depth 0), and x is a face vertex in W = X's
+  frame, where U = Z is a cell (R16 FIX 3).
 - **What Lemma C does not give:** that the third member's cell (the member that is not a union of cells in that
   frame) lies inside it. That is L23's nesting lemma (11.18), and JC does not need it for U.
 
@@ -1908,7 +1920,11 @@ X-centred canonical successor, is false on the even-s T4 rows whose two-square m
 the Y-centred reading above. Secs. 2.36-2.37 certified annals_succ's match, which is "nested", not "is U". The match
 is right; the identification with U holds only after this recentring.
 
-**Status for JC's consumers** (secs. 2.31/2.34 recursion, 2.35 closure; see sec. 2.45).
+**Status for JC's consumers** (secs. 2.31/2.34 recursion, 2.35 closure; see sec. 2.45). **Scope (R16):** Lemma C
+supplies 2.31's (R1) premise (x is a level-Q face vertex with U as two-square cell) and 2.35's base position. It does
+**not** supply 2.34's (R2): "the successor source triple is a 2-1-1 T4/T5 triple with U or U's child as two-square
+member". On even-s T4 rows that stays the matcher [cert] (r2_bridge JC successor, 14,200/14,200 to 1500). It is held
+pending L32's nesting-lemma attempt.
 - On even-s T4 rows, what the next step uses is proved by Lemma C, given (F2), 6.1-EDGE at level Q, annals_r2_sym
   and H_Z:
   - U is the hierarchy piece of the two-square member;
@@ -1950,7 +1966,8 @@ with H_Z dropped.
   Q's cells. The two-square member's cell is still a Def. 9.3 piece of W or Z, or a tilde subset of one. So U, the
   hierarchy piece owning both squares, is unaffected.
 
-**Consequence.** Even-s T4 is closed for JC's consumers:
+**Consequence.** On even-s T4 rows, 2.31's (R1) premise and 2.35's base position are proved. 2.34's (R2) successor
+triple is not; it stays [cert], see the scope note in 2.46:
 - U is the hierarchy piece of the two-square member, with x a vertex of a face of Q's triangulation (or of its
   σ-image) in U's frame.
 - The proof is Lemma C' with the Y-centred recentring (sec. 2.46), given 6.1-EDGE at level Q, (F2), annals_r2_sym and
@@ -1961,6 +1978,7 @@ with H_Z dropped.
   G(Q). JC's next step uses the face only through:
   - U (frame data, unaffected);
   - (R1) at U, whose base (R1-base) is stated on actual junction positions Ω (sec. 2.35), not on K's labels.
+  (H4 is needed here as in Lemma C.)
 
   So I believe the σ-reading suffices. The referee should check this point. The data show x is also a K-face vertex
   on every such row (H_Z held 3,400/3,400 and 14,200/14,200), so annals_succ's K-labelled match exists there too.
@@ -1968,3 +1986,23 @@ with H_Z dropped.
 **Remaining (R2) item for JC: (EF-4) only (L23).** Per the orchestrator:
 - the 348 overlap rows were a classifier bug (L23 M51);
 - T5 and odd-s T4 are proved (Prop. A local form + Lemma B, M53).
+
+### 2.48 R20's mirror offsets (φ, M): no JC script reads a mirror face's offset
+
+R20 (docs/referee_21.md) finds that "G_m = φ(G)" with face offsets kept literally is false for 8 of 12 faces. A
+mirror "@(a,b)" must be read through M(a,b) = (b - a, b) on (v01, v02). Here is what JC and my scripts use.
+- `up_succ.py` and `r2_bridge.py` (copies of / imports from annals_succ):
+  - a mirror face is used only by NAME, as a dictionary key;
+  - its members are the σ-renamed source tiles (`mren`), placed by `config` from the real vectors;
+  - its vertex comes from `rho_table` on the real tiles.
+
+  No "@(a,b)" string is parsed.
+- `rho_cross.py` parses face strings, but only from `annals_rho_600.log`. That log holds Annals-order circles (no
+  --mirror), and the script keeps only faces whose members are all at offset 0.
+- `mirror_sym.py` (sec. 2.38) checks σ-images of R-triangles and P2 triples as identities of linear forms in the
+  mirror engine. Positions are computed from vectors, never from face offsets.
+- `grep` finds no other "@(" parser in lines/L21.
+- JC text, sec. 2.38: "E := σ(E_fig)" is taken on tiles, i.e. on placements computed by the mirror engine. Read with
+  face offsets, it must go through M, as R20 says. As placements it is what mirror_sym verified, so no claim changes.
+
+So no JC claim or script depends on reading a mirror face's offset literally.
