@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:13Z (L26 1d1dfa1+5f7f21b, librarian 703db3f): (DF) reduced to a static positional statement
+
+* L26 (DF.md): (DF) is not a property of DIAG's dynamics. R0 [proved]: DIAG at x only handles actual pieces at a
+  fixed K2 or web point. L-loc [proved]: web and K2 points of T0 are never an interior junction or centre of a
+  piece. (CC') [cert c <= 150]: no actual Ford corner configuration sits at a web or K2 point, and
+  (CC') => (DF) [proved]. (CJ) [cert c <= 150, OPEN]: every actual corner configuration sits at an interior
+  junction or centre of some piece, and (CJ) => (CC') via L-loc. Data: 58,464 actual corner configurations up to
+  c = 150, all at junctions or centres, all same-sign Ford seam ends (they sit at E2/E4 of L23's 10.14 frame).
+  Killed: L25 route (i) ("the S-partner is never a piece there" is false); L25 route (ii)'s fallback (no third
+  L*-member, no covering chain at 30,632 configurations); the naive lemma "same-sign seam ends only at
+  junctions" (false at 1,808 web and 320 K2 points). R13-5/6/7/8 fixes applied (5f7f21b).
+  L26 now proves (CJ). L21's (EF) is about the same configurations, so both lines were asked to restate in L23's
+  10.14 convention so that one "seam-side orientation" lemma can serve both.
+  Reruns from a clean copy: cmp_cc 150 and cmp_ssj 150 IDENTICAL; cmp_df 200 identical except 35 extra leading
+  lines printed by the imported L25 modules (both RESULT PASS), which the committed log omits.
+* Librarian 703db3f (WALLS.md F1-F4): the open HAL version of Le Borgne-Rossin (2006 deposit) has nothing on the
+  flip, the threshold or 0.68; its 3-part result rests on a stated conjecture. The DM 2002 version is still
+  needed to check what the README attributes to it. CPS Thm 1 in exact form (baseline subtraction, decoupling
+  edges, 3 x 2 residue cases, verified on 12 consecutive sizes) relayed to L29/L31. tau is not an algebraic
+  integer and 1/lambda is not either (7l^3 - 10l^2 + 11l - 4 is not monic), so no substitution or self-similar
+  Meyer set has inflation tau or 1/lambda [cited: Perron-Frobenius, Meyer]. Q(tau) is a complex cubic field
+  (2tau: x^3 - x^2 - 6x - 8, disc -1724), so its fundamental unit is Pisot; I found no unit with coefficients
+  <= 12 in Z[2tau]. Relayed to L28/L31.
+
 ## 2026-12-13 19:10Z (orchestrator): user uploads checked against the librarian's WALLS digests
 
 * The user uploaded 1109.2908, 1310.1359, 1607.01525, 1711.02089 (kept outside the repo). Spot-read against
