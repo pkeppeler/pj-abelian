@@ -1,0 +1,22 @@
+r9_mutation.py, K = 300
+  [ok ] p1_check baseline: checker PASSES (expected PASS) 
+  [ok ] p1_check_ref8 baseline: checker PASSES (expected PASS) 
+  [ok ] p1: W keeps subtile interiors (S3 should fail): checker FAILS (expected FAIL) ['S3 X not within the label-change vertices', '|X| != 2 (not needed for G5)']
+  [ok ] p1: (E) tested against T_1^+ only: checker FAILS (expected FAIL) ['H4 (E)']
+  [ok ] p1: labels from B instead of A (should still pass: symmetric): checker PASSES (expected PASS) 
+  [ok ] p1: rho-orbit test about a wrong centre: checker FAILS (expected FAIL) ['S2 not a rho-orbit']
+  [ok ] p1: A := T_1^+ (Q not removed) (equivalent on true data): checker PASSES (expected PASS) 
+  [ok ] p1: data, T_1^- shifted by one square: checker FAILS (expected FAIL) ['H2']
+  [ok ] r8: W keeps subtile interiors: checker FAILS (expected FAIL) ['FAIL X not within the label-change vertices: 442']
+  [ok ] r8: rho about the wrong point: checker FAILS (expected FAIL) ['FAIL rho Q != Q: 442']
+  [ok ] r8: (E) tested against T_1^+ only: checker FAILS (expected FAIL) ['FAIL (E): 442']
+  [ok ] r8: A := T_1^+ (Q not removed): checker FAILS (expected FAIL) ['FAIL label changes != 2: 442']
+  [ok ] r8: data, T_1^- shifted by one square: checker FAILS (expected FAIL) ['FAIL overlap other than Q: 1']
+  [ok ] p1 pinchfree_disc on annulus: checker FAILS (expected FAIL) 
+  [ok ] r8 pf_disc on annulus: checker FAILS (expected FAIL) 
+  [ok ] p1 pinchfree_disc on two diagonal squares: checker FAILS (expected FAIL) 
+  [ok ] r8 pf_disc on two diagonal squares: checker FAILS (expected FAIL) 
+  [ok ] p1 pinchfree_disc on L-tromino: checker PASSES (expected PASS) 
+  [ok ] r8 pf_disc on L-tromino: checker PASSES (expected PASS) 
+  [ok ] p1: S2 centre test on a rho-symmetric Q with centre outside I(Q) (vacuity demo): checker PASSES (expected PASS) 
+RESULT: all mutants behave as expected
