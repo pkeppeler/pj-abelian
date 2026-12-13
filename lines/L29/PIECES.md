@@ -305,6 +305,55 @@ the P_k / Y_k formulas on its outer layer, starting from the proved lower bound.
   local least-action fill whose area shrinks geometrically with k. This runs DOWNWARD only. It does not produce c,
   because the level-0 formula P0 = T(c + 1 - y) already contains c.
 
+## 3c. What the runs read, start independence, the peel
+
+**Start independence [proved].**
+* By Theorem 4, the Kleene iteration started from ANY theta0 <= theta* ends exactly at theta*, the unique least
+  element. The start changes only the run time.
+* The start must be a LOWER bound. Phi only raises coordinates, so an upper-bound start cannot descend to theta*.
+  Starting from above is the job of the peel (Lemma 7).
+* Two starts are used:
+  - u_R: the real solution of Lap u = 3, which is a proved lower bound, contains no identity data and no continuum.
+  - V: L14's continuum potential, computed from the continuum alone. That it lies below U* is [measured] at every W
+    tested, not proved. If it ever overshot, the end point could differ from theta*; the final comparison or a burning
+    test would detect that.
+* Demonstration [cert], W = 600, same system:
+
+  | start | worklist pops | result |
+  |---|---|---|
+  | u_R | 225,527,416 | identical grid, equal to U* on every cell |
+  | V | 18,924,750 | identical grid, equal to U* on every cell |
+
+  At 4800 only V was used, for speed. A u_R start there is admissible but slower; it was not run.
+
+**What the W = 4800 run reads that came from a computed identity (apart from the final comparison).** Stated plainly:
+1. **The pattern catalogue: from the 4800 identity's own segmentation.**
+   - It supplies, for each Hessian, the LPS periodic pattern and a canonical integer function.
+   - It also decides WHICH continuum pieces get a domain: only Hessians present in the catalogue.
+   - Patterns are W-independent [L15, certified], and in principle computable from LPS's construction. But this run
+     read them from the target identity, so the set of Hessians used is identity-informed.
+   - Replacement test, criterion with the catalogue taken from OTHER widths' identities: W = 600 with the 3001
+     catalogue gives 48 pieces matched (vs 17), criterion 0, 29/29 sub-patches. The W = 4800 rows are below.
+2. **K = 2.5: chosen from offsets measured on the 4800 identity** (max 2.48). Fitted, not derived. The four-width table
+   (sec. 3) says K = 2.5 covers 99% at every width; full coverage needs the maximum, which is identity-dependent.
+3. **delta = 3, block = 32, minpiece = 500: chosen after criterion scans that evaluate U*.**
+   - delta = 3 was also the 600 choice; at 4800 the scan was delta in {0, 3, 6} x block in {0, 16, 32}.
+   - These are tuning parameters picked with the identity in view.
+   - Exactness of the final grid does not depend on them, because the peel finishes the job. The 97.7% figure does.
+4. **Not identity-derived:**
+   - the continuum piece map (domains, Hessians, slopes), from L14's evaluator, which is closed forms and LPS fills;
+   - the start V;
+   - W.
+5. **Scoring only:** the segmentation of U* (sub-patch counts) and U* itself, for the comparison.
+
+So the honest statement for 4800 is this. The least solution of a system built from the continuum, plus a pattern
+catalogue and three bounds (K, delta, block) that were tuned on identity data, gives 97.7% of sub-patch cells exactly,
+and the grid after the peel is exact. The catalogue dependence can be removed (rows below). K, delta and block are the
+remaining tuned inputs; L31's generator (rgen) is the planned replacement for K.
+
+**The peel [proved].** It reads only the current function G and runs Dhar's burning test on Lap G, which is a local
+rule. It uses no U* and no identity data. Lemma 7 proves it stops exactly at U*.
+
 ## 4. Answer to the first question, and what extra information is needed
 
 * **Is the minimal solution of the piece system the identity?** Yes exactly when Theorem 3's criterion holds; then the
