@@ -57,7 +57,7 @@ def soddy(A1, C0, A2, A3):
     return (2 * (C0[0] + A2[0] + A3[0]) - A1[0], gs(gk(2, ga(ga(C0[1], A2[1]), A3[1])), A1[1]))
 
 class Q:
-    __slots__ = ("C", "P", "v", "a", "sq", "h", "D", "S", "subs", "lap", "kind")
+    __slots__ = ("C", "P", "v", "a", "sq", "h", "D", "S", "subs", "lap", "kind", "nb")
 
 def enumerate_quads(K):
     """proper quadruples (C0; P1, P2, P3) with vectors (v21, v32, v13), (a21, a32, a13)."""
@@ -302,7 +302,8 @@ def global_check(q, stats, ford_or_diamond):
     need(len(reps) == q.C[0], "vertices of T0 do not cover Z^2/Lambda", q.C, len(reps))
     need(sum(reps.values()) == 1, "SUP period sum != 1", q.C, sum(reps.values()))
     q.lap = {x: lap[x] for x in inn}
-    return lap
+    q.nb = [(u, al, beta) for (u, al, beta, dom, fn) in nb]
+    return lap, g
 
 def is_ford(C):  return C[1][0] == C[0] - 1 or C[1][0] == -(C[0] - 1) or C[1][0] == C[0] + 1
 def main():
