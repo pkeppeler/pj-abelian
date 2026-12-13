@@ -1,0 +1,137 @@
+ref10_web.py K=150 depth=3
+  (a) k=2 opp-sign (general): 472
+  (a) k=2 same-sign i!=j (general): 176
+  (a) k=2 same-sign pair not S-adjacent: 176
+  (b) k=3 point with no S-adjacent covering pair: 88
+  (b) k=3 points (general): 352
+  (c) k=2 on dT1+ n dT1- (general): 168
+  (c) no R/S covering pair that covers all four squares: 128
+  10.2* tested: 3896
+  10.3 statement holds: 1840
+  Def 9.3 slope rule holds: 972
+  FAIL10.2[Q] R1_int_D: 100
+  FAIL10.2[Q] R1_int_G: 140
+  FAIL10.2[Q] S_bd_D: 288
+  FAIL10.2[Q] S_bd_G: 2208
+  FAIL10.2[Q] S_int_D: 456
+  FAIL10.2[Q] S_int_F: 1152
+  FAIL10.2[Q] S_int_G: 2792
+  FAIL10.2[Q] int-G by level lv12: 120
+  FAIL10.2[Q] int-G by level lv13: 176
+  FAIL10.2[Q] int-G by level lv22: 688
+  FAIL10.2[Q] int-G by level lv23: 500
+  FAIL10.2[Q] int-G by level lv33: 1448
+  FAIL10.2[V] R1_int_D: 100
+  FAIL10.2[V] R1_int_G: 140
+  FAIL10.2[V] S_bd_D: 288
+  FAIL10.2[V] S_bd_G: 2208
+  FAIL10.2[V] S_int_D: 456
+  FAIL10.2[V] S_int_F: 1152
+  FAIL10.2[V] S_int_G: 2792
+  FAIL10.2[W] R1_int_D: 100
+  FAIL10.2[W] R1_int_G: 140
+  FAIL10.2[W] S_bd_D: 288
+  FAIL10.2[W] S_bd_G: 2208
+  FAIL10.2[W] S_int_D: 456
+  FAIL10.2[W] S_int_F: 1152
+  FAIL10.2[W] S_int_G: 2792
+  Lap <= 1: 20132
+  circles: 192
+  covering pairs with no adjacency: 530064
+  level-1 intersecting opp-sign i!=j: S: 760
+  level-1 intersecting opp-sign i!=j: none: 32
+  level-1 intersecting same index: none: 194
+  level-1 intersecting same-sign i!=j: none: 412
+  odometer matches Lemma 10.3 pattern: 192
+  opp-sign pair not S (neither circle a parent of the other, D): 28
+  opp-sign pair not S (neither circle a parent of the other, F): 4
+  subodometer is a translation of parent odometer: 684
+  tested L1_bd_D: 104
+  tested L1_bd_F: 128
+  tested L1_bd_G: 536
+  tested L1_int_D: 48
+  tested L1_int_F: 48
+  tested L1_int_G: 268
+  tested L_bd_D: 716
+  tested L_bd_F: 6372
+  tested L_bd_G: 8768
+  tested L_int_F: 664
+  tested L_int_G: 1400
+  tested R1_int_D: 100
+  tested R1_int_G: 140
+  tested R_int_F: 488
+  tested R_int_G: 1272
+  tested S_bd_D: 288
+  tested S_bd_G: 2208
+  tested S_int_D: 456
+  tested S_int_F: 4824
+  tested S_int_G: 8624
+  unit subodometer twist == Im(z): 288
+  unit twist == Im(z)/2 (paper as printed): 144
+first examples:
+  (a) k=2 same-sign pair not S-adjacent:
+      ((52, (7, 28)), (-2, 0), (1, '-'), (2, '-'), [])
+  (b) k=3 point with no S-adjacent covering pair:
+      ((28, (7, 20)), (-1, 0), [(1, '+'), (1, '-'), (2, '-')], [((1, '+'), (1, '-'), []), ((1, '-'), (2, '-'), [])])
+  (c) no R/S covering pair that covers all four squares:
+      ((33, (17, 30)), (1, 0), [(((1, '+'), (1, '+')), ((1, '+'), (2, '-')), ['S'], False), (((1, '+'), (1, '+')), ((1, '-'), (2, '+')), ['S'], False), (((1, '+'), (1, '+')), ((1, '-'), (3, '-')), ['S'], False)])
+  FAIL10.2[Q] R1_int_D:
+      ((12, (7, 12)), (1, 0), (1, (1, 0)), ((0, 0), (3, '-')), (1, (1, 0)), ((0, 0), (1, '-'), (1, '-')), 'pred', 0, 'Lap', -1)
+  FAIL10.2[Q] R1_int_G:
+      ((33, (17, 30)), (3, 1), (1, (1, 0)), ((0, 0), (1, '+'), (3, '-')), (1, (1, 0)), ((0, 0), (1, '+'), (1, '-'), (1, '-')), 'pred', 0, 'Lap', -1)
+  FAIL10.2[Q] S_bd_D:
+      ((12, (7, 12)), (-1, -1), (4, (1, 4)), ((0, 0), (1, '+')), (1, (1, 2)), ((0, 0), (2, '-')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[Q] S_bd_G:
+      ((28, (7, 20)), (3, -1), (9, (1, 6)), ((-1, -1), (1, '-')), (1, (1, 0)), ((-1, -1), (3, '+')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[Q] S_int_D:
+      ((24, (17, 24)), (1, 0), (4, (1, 4)), ((0, 0), (1, '+'), (1, '-')), (1, (1, 2)), ((0, 0), (1, '+'), (2, '+')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[Q] S_int_F:
+      ((25, (1, 20)), (0, -1), (9, (1, 6)), ((0, 0), (1, '-')), (1, (1, 0)), ((0, 0), (3, '-'), (1, '-')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[Q] S_int_G:
+      ((28, (7, 20)), (-1, -1), (4, (1, 4)), ((0, 0), (2, '-')), (1, (1, 0)), ((0, 0), (1, '+'), (2, '+')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[Q] int-G by level lv12:
+      ((28, (7, 20)), (-1, -1))
+  FAIL10.2[Q] int-G by level lv13:
+      ((33, (17, 30)), (1, 0))
+  FAIL10.2[Q] int-G by level lv22:
+      ((33, (17, 30)), (1, 0))
+  FAIL10.2[Q] int-G by level lv23:
+      ((33, (17, 30)), (3, 1))
+  FAIL10.2[Q] int-G by level lv33:
+      ((64, (31, 56)), (2, 2))
+  FAIL10.2[V] R1_int_D:
+      ((12, (7, 12)), (1, 0), (1, (1, 0)), ((0, 0), (3, '-')), (1, (1, 0)), ((0, 0), (1, '-'), (1, '-')), 'pred', 0, 'Lap', -1)
+  FAIL10.2[V] R1_int_G:
+      ((33, (17, 30)), (3, 1), (1, (1, 0)), ((0, 0), (1, '+'), (3, '-')), (1, (1, 0)), ((0, 0), (1, '+'), (1, '-'), (1, '-')), 'pred', 0, 'Lap', -1)
+  FAIL10.2[V] S_bd_D:
+      ((12, (7, 12)), (-1, -1), (4, (1, 4)), ((0, 0), (1, '+')), (1, (1, 2)), ((0, 0), (2, '-')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[V] S_bd_G:
+      ((28, (7, 20)), (3, -1), (9, (1, 6)), ((-1, -1), (1, '-')), (1, (1, 0)), ((-1, -1), (3, '+')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[V] S_int_D:
+      ((24, (17, 24)), (1, 0), (4, (1, 4)), ((0, 0), (1, '+'), (1, '-')), (1, (1, 2)), ((0, 0), (1, '+'), (2, '+')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[V] S_int_F:
+      ((25, (1, 20)), (0, -1), (9, (1, 6)), ((0, 0), (1, '-')), (1, (1, 0)), ((0, 0), (3, '-'), (1, '-')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[V] S_int_G:
+      ((28, (7, 20)), (-1, -1), (4, (1, 4)), ((0, 0), (2, '-')), (1, (1, 0)), ((0, 0), (1, '+'), (2, '+')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[W] R1_int_D:
+      ((12, (7, 12)), (1, 0), (1, (1, 0)), ((0, 0), (3, '-')), (1, (1, 0)), ((0, 0), (1, '-'), (1, '-')), 'pred', 0, 'Lap', -1)
+  FAIL10.2[W] R1_int_G:
+      ((33, (17, 30)), (3, 1), (1, (1, 0)), ((0, 0), (1, '+'), (3, '-')), (1, (1, 0)), ((0, 0), (1, '+'), (1, '-'), (1, '-')), 'pred', 0, 'Lap', -1)
+  FAIL10.2[W] S_bd_D:
+      ((12, (7, 12)), (-1, -1), (4, (1, 4)), ((0, 0), (1, '+')), (1, (1, 2)), ((0, 0), (2, '-')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[W] S_bd_G:
+      ((28, (7, 20)), (3, -1), (9, (1, 6)), ((-1, -1), (1, '-')), (1, (1, 0)), ((-1, -1), (3, '+')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[W] S_int_D:
+      ((24, (17, 24)), (1, 0), (4, (1, 4)), ((0, 0), (1, '+'), (1, '-')), (1, (1, 2)), ((0, 0), (1, '+'), (2, '+')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[W] S_int_F:
+      ((25, (1, 20)), (0, -1), (9, (1, 6)), ((0, 0), (1, '-')), (1, (1, 0)), ((0, 0), (3, '-'), (1, '-')), 'pred', 0, 'Lap', 1)
+  FAIL10.2[W] S_int_G:
+      ((28, (7, 20)), (-1, -1), (4, (1, 4)), ((0, 0), (2, '-')), (1, (1, 0)), ((0, 0), (1, '+'), (2, '+')), 'pred', 0, 'Lap', 1)
+  opp-sign pair not S (neither circle a parent of the other, D):
+      ((12, (7, 12)), (2, '+'), (1, (1, 2)), (3, '-'), (1, (1, 0)))
+  opp-sign pair not S (neither circle a parent of the other, F):
+      ((4, (1, 4)), (1, '+'), (1, (1, 0)), (3, '-'), (1, (1, 2)))
+
+real	0m12.779s
+user	0m12.648s
+sys	0m0.052s
