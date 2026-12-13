@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:04Z (R19 e12f16a, L25 513200b, L8 f6ebae8 green; merged 01a913a; README 2c40e74)
+
+- **R19 confirms the T6 flag lift.** T6 at Ford circles (q2 >= 2), edge sense, is proved for all q, and no clause rests on [cert].
+  - First clause: "shares a unit edge" and "shares a square" are real-arrangement properties with integer corners, so INV and the exact cells prove them, using only T pieces (SEQ) and R tiles (RT).
+  - (b) and (c) are by hand, with Q2+ and Q4- placed by DD. Mirror circles go via R16's phi or sigma∘phi.
+  - Still cited: the Fig. f.righttile adjacency set E, Def. 7.1 / Lemma 5.1, the successor rule. The q = 3 FE base is an exact finite check.
+  - The vertex-sense failure at the 4 corners is order-type invariant, so it holds at every q2 >= 2, not just to 1500.
+  - R19's own rerun of annals_fordbase 1500 at 2c451fa: IDENTICAL.
+- **L25 513200b:** R15's L25-3/4/6 were already applied in f4addba; R17 had read an older commit.
+  - New: the 10.15 status is now "refereed by R17, PASS after R18-1"; the delta-step is no longer [cert]; unit_cross relabelled as supporting; R18-4 added.
+  - L25 reports that (M) has no open input; the only open input on paper is (DF-b) for K2.
+- **L8 f6ebae8 merged on green CI** (run 49163308398): lemmaYTheorem (Lemma Y (ii)/(iii) on the 9 real pieces), with L28Certs data to W = 3002.
+- **Orchestrator reruns:**
+  - IDENTICAL: L27 ddg_z3 1500 (so DDg reproduces); dt1_z3 1500; the L27/L21/L24 batch (dgg_chain 600/1500, dgg_inv, r2_bridge 300/600, c4chain 300, c4r2trace 300); R19 r20_fe_signed (header aside) and r20_val_eps 1500 (header aside).
+- **README updated (2c40e74):**
+  - (R2) is proved and refereed for 2 of 3 junction types; the third is proved given one [cert] statement, not refereed; (EF-4) is cert and being proved.
+  - Diamond entry: written for all five families, three refereed, two awaiting a referee, one cert transition table.
+  - Base cases: centre and c4 = 0 Ford proved; c4 > 0 reduced (refereed) to a side statement.
+  - The 7.3 Ford/Diamond tables are proved for all sizes and refereed.
+  - T6 vertex-sense failure: at every q2 >= 2.
+
 ## 2026-12-13 22:02Z (L27 e4eae06, merged c746951): DT1 proved for all k
 
 - **W2 10.15: DT1 [proved for all k >= 3, via AFF + SHAPE + SPLIT + z3].** This is the same footing as DDU in 10.2, and it uses neither Lemma S nor 11.15's T4/T5.

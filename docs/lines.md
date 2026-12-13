@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | 459bf23 merged (green); 325eb4e CI running; 966fe85 WIP (lemmaYTheorem assembly); CI kept single heavy shard |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | f6ebae8 merged (green, run 49163308398): lemmaYTheorem on the 9 real pieces; L28Certs to W=3002 |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | PROOF.md two halves applied (cd9d18a merged): upper complete on trust base (a1 only); lower conditional on (a2) all circles |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
@@ -44,7 +44,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (R1-base) 14.2 fixed per R16; (B-F, c4>0) <=> (S) [proved]; route (a) affine in k [cert 600, 56 chains]; route (b) traces all on proved rows (ad70445). Now: (I_k) along sides, symbolic (alpha,beta), z3 for (S) |
-| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (f4addba): R15 fixes applied; open inputs (DF-b), L23 10.15 |
+| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | Diamond entry: DT1 proved all k (e4eae06, z3; non-vacuity gates owed), deeper Y_D settled (10.14); only DT2(b) [cert] left (L32). Now: non-vacuity gates, R15 fixes, Q_0-Diamond proof, W2 status block |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
@@ -55,7 +55,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | L24 LAP 14.3 refereed (88ec96e): reduction PASS WITH FIX ((B-F) <=> (S')), side table PASS independent, c4line PASS. Next: L21 JC 2.46 (Lemma C) |
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | DONE (c3268fb): 10.15 (1) PASS WITH FIX R18-1 (reduction sentence false, result holds; R16 sec. 8 missed it), (3)/(4) PASS, delta PASS |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
-| R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3): FE 11.16 PASS WITH FIX (signed SEQ and RT proved for all q), double decomposition 11.14 PASS WITH FIX (DD proved for all q); 6 fixes to L23 |
+| R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: L23 11.20 (P4 mirror/unit-parent, incl. R16 kappa), then L27 W2 10.11-10.15 (with non-vacuity gates) |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | DT2(b) label automaton as a P1-type identity table (for L27 Diamond entry) |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
