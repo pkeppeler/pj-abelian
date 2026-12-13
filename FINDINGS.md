@@ -4,6 +4,41 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:49Z (merge a4545fa: R21 ff8f8ef, R20 591e41a/247cdf8, L32 835e051, L27 4026dd4, L21 674ca66, L23 8482b62, L28 b037128, R22 7dd8539, R23 947fd38)
+
+- **L27 PCHAIN (4026dd4): claimed bypass of (R1-base).** Theorem (P-chain) [proved given cited inputs]: at every
+  level-1 junction of a generic X, A's tower has (G') no generic split, (D') first Diamond at a pole then a same-sign
+  c = 4 split (L24 10.4), (F') first split a same-sign Ford seam end (L23 11.21(a)). Audit: (R1), (R1-base), (W2_g),
+  ct_predict have one consumer, L21's (T7-g), which needs only "no generic split, next state = piece holding both
+  squares". pchain_check 1500: 12,304 chains, 8,832/8,832 Ford terminals same-sign, Diamond exits E1 96 / E2 1,672,
+  no even-s T4 rows on chains. NOT refereed. New referee R24 (session_01Vp5YgWqBKyLC9SLedCJrxt) checks the proof,
+  the audit and which open statements remain consumed. README unchanged until then.
+- **L21 2.49 (674ca66): 2.34 on even-s T4 rows proved modulo one [cert] input** (successor face always one of the 8
+  Claim-7.5 faces). (P4+) cert 10,080/10,080 at 600, 36,912/36,912 at 1500. 11.18's third-member nesting is not
+  consumed by JC (audit). R21 now rules on it. L32 asked to prove the [cert] input from its face-transition table.
+- **R20 (591e41a, 247cdf8):** L21 2.47 Lemma C' PASS; caveat PASS WITH FIX (on K_sigma rows only (U, x_U, squares)
+  carry over; "x is a face vertex of G(Q)" still needs H_Z). r2_bridge NIT: H_Z classifier matched by shape only;
+  with the mu-in-L test, genuine full-T1+ rows at 600 are 308, not 616; H_Z holds on all 308. L23 11.22-11.24 PASS,
+  FIX 1 on INDEP (identities hold on open 2D cells; on rays formal combinations differ, r21_indep_ray.py), NIT Q(i).
+  R20 retired.
+- **R21 addendum (ff8f8ef):** DT2(b) reads no face offsets, so R20's (phi, M) finding does not affect it. Item 2
+  verdict stands against 11.21 as amended (M60); the c = 4 Ford centre is closed by r22_ef4_c4ford.py.
+- **L23 M65 (8482b62):** R21's 11.21 fixes applied; cell gate recomputes every pairwise root, mutant S5 now FAILS.
+  EF-4 clause 1 plan redirected: independent trace as cross-check of PCHAIN (F'), then name what is left.
+- **L32 (835e051):** rank-1 descent probe for NL is FINITE on the generic part (6 states d = +-((1+i)/2) v, 20
+  transitions, 300 -> 600) but not closed at straddle exits (320/1,032 rows at 600) and ROOT4 terminals; 8 types not
+  probed. Paused; L32 now proves L21's [cert] 8-face input.
+- **R22 (7dd8539): L27 SINST secs. 0-2 PASS WITH FIX**, no false step: base covers Annals q only (mirror centre C3,
+  pair -i v32); step needs R21's 1.4 match => successor argument; citations stale; mutants SM3/SM4 still PASS
+  (ungated). Fixes sent to L27.
+- **R23 (947fd38): L29 piece-system theorems.** Lemma 2 and Theorem 4 PASS WITH FIX, Theorem 3 and Lemma 7 PASS.
+  peel.c FAILS on odd W or H quarters (aborts, never a wrong grid; no committed run affected; patch peel_fixed.c).
+  3c claim that a V overshoot would be detected: FAIL, replaced by floor V <= U*, which holds at 600 and 4800 (tight).
+  "Exact after peel" is vacuous as evidence for the pieces (the peel reaches U* from G = 0). Fixes sent to L29.
+- **L28 (b037128): K7-4 INCONCLUSIVE as pre-registered** (F = 0.4875; PASS <= 0.2, FAIL >= 0.5). c_W.tsv now 1..3800.
+  Defect-phase formula question passed to L31.
+- Reruns of all new scripts queued (rr95) behind the 28800 rerun and the earlier queue.
+
 ## 2026-12-13 22:43Z (L23 M63/M64 062d80f/9ac99d3, L27 85d673f, R21 5035dc6; merged 247918a; README: Diamond entry proved)
 
 - R21 on L23 11.21 ((EF-4) tile part): PASS WITH FIX. Cells partition r > 1 with coprime witnesses and real quadruples; constancy on cells is proved (homogeneous integer forms, sign tests, partner forms in the breakpoint set); all four logs byte-identical. Found: the c = 4 Ford centre (q1 = q2 = 1) lies outside all 11 cells (288 of the 1,912 Ford same-sign faces at 600). L23's M63 annals_ef4_root4.py and R21's r22_ef4_c4ford.py each close it by a finite exact check (12/12). Gate gap: the sym RESULT does not certify constancy (a no-breakpoint mutant passes). Open and unclaimed: (EF-4)'s first clause (U Ford, same-sign seam end at terminal states), now assigned to L23.
