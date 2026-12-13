@@ -1627,7 +1627,8 @@ the side wall's contribution.
 | 4800 | P0-P1 | 1,413,195 | 7,793,666 | 90.2% | 1,834,127 | 561 / 563 | 370 | 781 / 948 |
 | 4800 | P1-P2 | 153,364 | 8,568,114 | 99.2% | 1,838,301 | 561 / 563 | 370 | 792 / 910 |
 
-  The remaining 4800 pairs were still running at commit time. W = 600 is not run: its records are system output, not
+  All 4800 ladder pairs, in `pinclosure_4800.log`: P0-P1 90.2%, P1-P2 99.2%, P2-P3 99.1%, P3-P4 99.3% of the quarter.
+  Each touches 561/563 records. W = 600 is not run: its records are system output, not
   true patches.
 - **Diameter.** The closure spans the whole quarter (bbox = full quarter) at both widths. That is far above L31's
   lower bound of about W/7 from the wrong-candidate side.

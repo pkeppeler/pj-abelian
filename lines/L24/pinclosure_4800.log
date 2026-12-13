@@ -1,0 +1,6 @@
+W = 4800 quarter (3600, 2400)
+pair P0 (#0) - P1 (#6): |A0| = 1413195, |A_final| = 7793666 (90.2% of quarter); free cells absorbed 1834127; other records touched 561 (ladder levels [0, 1, 2, 3, 4, 5]); final failures by sink side {'sinkT': 781, 'sinkL': 948}; bbox rows 0-3599 cols 0-2399
+pair P1 (#15) - P2 (#8): |A0| = 153364, |A_final| = 8568114 (99.2% of quarter); free cells absorbed 1838301; other records touched 561 (ladder levels [0, 1, 2, 3, 4, 5]); final failures by sink side {'sinkT': 792, 'sinkL': 910}; bbox rows 0-3599 cols 0-2399
+pair P2 (#8) - P3 (#57): |A0| = 112490, |A_final| = 8558284 (99.1% of quarter); free cells absorbed 1838317; other records touched 561 (ladder levels [0, 1, 2, 3, 4, 5]); final failures by sink side {'sinkT': 802, 'sinkL': 909}; bbox rows 0-3599 cols 0-2399
+pair P3 (#82) - P4 (#59): |A0| = 16271, |A_final| = 8576546 (99.3% of quarter); free cells absorbed 1838903; other records touched 561 (ladder levels [0, 1, 2, 3, 5]); final failures by sink side {'sinkT': 800, 'sinkL': 954}; bbox rows 0-3599 cols 0-2399
+pair P4 (#59) - P5 (#460): |A0| = 10253, |A_final| = 8572101 (99.2% of quarter); free cells absorbed 1838668; other records touched 561 (ladder levels [0, 1, 2, 3, 5]); final failures by sink side {'sinkT': 801, 'sinkL': 930}; bbox rows 0-3599 cols 0-2399
