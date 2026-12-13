@@ -636,6 +636,17 @@ statement equivalent to (LB) there (sec. 6.2 warning). In particular it may not 
   was not checked here. L26's forms are sign statements at one vertex inside or just outside T; UL1 is an exact
   identity along the whole branch.
 - UL2 is new: it is the unit-level comparison that SE needs beyond SG, i.e. the base term of sec. 8.5's correction.
+- **Converse, by telescoping (L26, COMPARE.md; checked here) [proved].** G_T(y) - G_U(y) = Σ_l (G_{T^l} - G_{T^{l+1}})(y).
+  Every level is an SG configuration for T^l: y ∉ T(T) ⊇ T(T^l), so x ∈ ∂T^l. T^l owns at most two squares at x (a
+  third would leave no exit y), so T^{l+1} is a one-owner or split subtile. Generic levels contribute 0 (SG); FD levels
+  contribute FD-SG's value. So **UL1 ⟺ SG at generic tiles** (given FD-SG), and by L26's F0 (proved from W),
+  SG ⟺ (a) the corner sign + (b) the split pair equality G_S(z_in) = G_S'(z_in). Caveat: at an overlap square (T_1^± at
+  some level), the split clause is read with the overlap convention; this is covered by the certificate, not by hand.
+- **Status at U + Λ.** L26's LS route gives the sign dev >= 0 non-circularly (it uses SG at ancestors and MT0, the R2
+  side, never Lap g at U). The upper bound dev <= 1 at U is what (LB) needs. The F0 route supplies it only by assuming
+  (LB). UL2' is the non-circular form: one directional second difference built from explicit unit quadratics.
+- **Analytic core, final form:** SG at generic tiles (equivalently L26's (a) + (b)) plus the upper half of UL2 at
+  U + Λ, proved from piece data only.
 
 **[cert]** `ulcheck.py 120 2`: UL1 in 36,752 cases (N = 0: 27,552; N = 1: 9,200), UL2 in 47,856 cases (value = dev(A)
 every time). No failure. `ulcheck.py 300 2` (log `ulcheck_300.log`): UL1 in 297,584 cases (N = 0: 214,784; N = 1: 82,800), UL2 in 379,000
