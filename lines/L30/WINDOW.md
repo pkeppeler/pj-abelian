@@ -303,33 +303,43 @@ it fails at every W tested, always and only on the centre column x = W/2 + 1, wi
 creates the centre crease of Y0. Neither (C) nor (R1) is proved for general W; the even step is open. This bounds
 increments only; it gives no window.
 
-## 6. Min-of-pieces barrier from L29's exact W = 600 pieces [cert at W = 600]
+## 6. Min-of-pieces barriers from exact piece data [cert at W = 600 and 3001]
 
-`piece_barrier.py` (input: lines/L29/data/w600_pieces.json at 1b959e9, plus hs.c's v600.bin):
-* Barrier w_r = min(0, min_i F_i on D_i(r)). F_i is record i's exact formula (integer quadratic + periodic part, checked
-  to reproduce U* on every owned cell). D_i(r) is the owned set dilated by r. U = 0 (v = g) is the admissible fallback.
-* Exact test: every cell needs a designated minimiser whose 4 neighbours are in its domain and whose own Lap <= 3 (sec. 1.4).
-* Data facts:
-  - the 45 records own 56,866 of the 135,000 quarter cells (42%); the rest is residue and boundary bands;
-  - **the centre column is owned by no record** (domains are eroded by 3 cells), so the axis point (300, 270) is
-    covered only for r >= 3.
+`piece_barrier.py pieces.json owner.npz v<W>.bin r-list`. Inputs:
+* L29's records: w600_pieces.json (system output, 45 records, at 1b959e9) and w3001_patches.json (315 true patches
+  segmented from L1's verified 3001 identity, at 4d3d645);
+* v<W>.bin from hs.c.
 
-| r | designated-minimiser failures | min(w - U*) | w - v at (xc, 0.45L) | readout bound on c (true 409) |
-|---|---|---|---|---|
-| 0 | 6321 | 0 | 80443 (fallback) | 694 |
-| 2 | 4427 | 0 | 80443 (fallback) | 694 |
-| 5 | 3922 | -3 | 0 | 409 |
-| 10 | 3881 | -28 | 0 | 409 |
+Method:
+* Barrier w_r = min(0, min_i F_i on D_i(r)). F_i is record i's exact formula (integer quadratic + periodic part, in
+  exact integer arithmetic, checked to reproduce U* on every owned cell). D_i(r) is the owned set dilated by r.
+* Admissibility test: Lap w <= 3 on every quarter cell, with mirror neighbours across the quarter edges. A pass
+  would make w an upper barrier (w >= U*), and the readout would bound c.
 
-* Verdict [cert at W = 600]: **no r gives a valid barrier.**
-  - The failures are spread over the whole quarter: 269-566 per 50-row band, none closer than 40 cells to the axis point.
-  - All of them are piece-rim cells next to the residue; the fallback is never the failing minimiser.
-  - Dilating far enough to cover the gaps makes extended pieces dip below U* (600 cells at r = 5). So "min of
-    parents" over these gaps is not admissible at this size.
-* The axis value itself is exact once covered (w - v = 0 at r >= 5): the 0.45L point sits in exact piece data.
-  The whole obstruction is gluing to the residue, which is 58% of the quarter at W = 600.
-* So W = 600 is too small to test the relative-cutoff idea. That needs records at a width where the gaps are small
-  relative to their parents, together with a residue filler that is explicit and glues. The filler is the open part.
+| W | owned | r | cells with Lap w > 3 | / quarter | / L | next to an unowned cell | cells with w < U* | w - v at (xc, 0.45L) | readout bound (true c) |
+|---|---|---|---|---|---|---|---|---|---|
+| 600 | 42.1% | 0 | 4054 | 0.0300 | 6.7 | all | 0 | fallback | 694 (409) |
+| 600 | | 5 | 3883 | 0.0288 | 6.5 | all | 600 | 0 | 409 (409) |
+| 600 | | 10 | 3664 | 0.0271 | 6.1 | 3410 | 2133 | 0 | 409 (409) |
+| 3001 | 75.6% | 0 | 64299 | 0.0190 | 21.4 | all | 0 | 0 | 2045 (2045) |
+| 3001 | | 2 | 51147 | 0.0151 | 17.0 | 50608 | 10360 | 0 | 2045 (2045) |
+| 3001 | | 5 | 50518 | 0.0150 | 16.8 | 44007 | 42292 | 0 | 2045 (2045) |
+| 3001 | | 10 | 48276 | 0.0143 | 16.1 | 34554 | 134082 | 0 | 2045 (2045) |
+
+Findings:
+* **No valid barrier at either width** [cert]. At r = 0 every violation touches an unowned cell (residue, crease, or
+  pieces the segmentation missed: seed < 40 cells or period > 12). Dilating does not help: extended pieces go below
+  U* on growing sets (up to 134k cells at 3001, r = 10).
+* The violations shrink as a fraction of the quarter (3.0% -> 1.9% at r = 0), but in absolute count they grow like
+  L^1.72 (4054 -> 64299 for L = 601 -> 3002), far faster than O(L). So the rim between exact pieces and the residue is
+  not a confined (O(L)-cell) error set at these widths [measured, two widths only].
+* The axis readout is exact wherever the axis point is covered. At 3001 the point (1501, 1350) is owned by P0
+  (record 0), and w gives c <= 2045 = true c. **The value at the axis is never the problem; gluing is.**
+* Consequence for the relative-cutoff idea: min of exact pieces plus extensions does not glue across the residue at
+  W = 600 or 3001. A filler is needed whose values on the residue are explicit and admissible. "Extend the parents"
+  dips below U*. The fallback U = 0 is far too high, so the pieces at its rim violate Lap <= 3. Whether the violation
+  count becomes o(L^2) relative to a growing set of resolved pieces is open; a third width (L29 can emit 4800 or 7801)
+  would give a slope.
 
 ## 7. Next steps
 1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
@@ -345,5 +355,5 @@ increments only; it gives no window.
 * `residue_cost.py`: sec. 3 table (default W = 200, 300, 400, l = 2, 4; reuses $L30_DUMPS).
 * `n2_check.py`: sec. 2 checks (no args: certified scan W = 3..300 by itself).
 * `corner_check.py`: sec. 4.1 (default W = 100, 150, 200, about 1 min).
-* `piece_barrier.py`: sec. 6 (needs L29's w600_pieces.json / w600_owner.npz and v600.bin from hs.c).
+* `piece_barrier.py`: sec. 6 (needs L29's piece json + owner npz and v<W>.bin from hs.c).
 * `fold_check.py`: sec. 5 (no args: W = 3..149 by itself).
