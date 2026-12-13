@@ -1,0 +1,13 @@
+ua_twotile.py: K = 300, generic circles, CH 2.2 two-tile unit-direction points
+  ('1-3', "split on T' side", 'split child is a chain partner of a piece owning the edge-adjacent square', True, 'split child unit', True) 2912
+  ('2-2', "CH-style: for subtile S of T at x, some split child of T' pairs with a piece on S's tower owning a square at x", True, "S owns both of T's squares", False) 720
+  ('2-2', "CH-style: for subtile S of T at x, some split child of T' pairs with a piece on S's tower owning a square at x", True, "S owns both of T's squares", True) 1624
+  ('2-2', "split on T' side", 'split child is a chain partner of a piece owning the edge-adjacent square', False, 'split child unit', False) 1984
+  ('2-2', "split on T' side", 'split child is a chain partner of a piece owning the edge-adjacent square', True, 'split child unit', True) 1984
+  ('2-2', 'split on T side', 'split child is a chain partner of a piece owning the edge-adjacent square', False, 'split child unit', False) 1984
+  ('2-2', 'split on T side', 'split child is a chain partner of a piece owning the edge-adjacent square', True, 'split child unit', True) 1984
+  fail: ((28, (49, 20)), (0, -2), '2-2', "split on T' side")
+  fail: ((28, (49, 20)), (0, -2), '2-2', 'split on T side')
+  fail: ((28, (49, 20)), (2, -1), '2-2', "split on T' side")
+  fail: ((28, (49, 20)), (2, -1), '2-2', 'split on T side')
+  fail: ((28, (49, 20)), (0, 4), '2-2', "split on T' side")

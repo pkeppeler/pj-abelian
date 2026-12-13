@@ -86,6 +86,10 @@ def main():
                         sp_pairs = [(ri, pi) for ri, pi in pairs if pi in split]
                         st[(tag, "split-child pairs: depth of R below S", tuple(sorted(set(W[ri]["depth"] - W[Si]["depth"] for ri, pi in sp_pairs))))] += 1
                         kinds_ = tuple(sorted(set(kind(pi) for pi in Ps)))
+                        cNa = q.P[(roots.index(Na) - 1) // 2][0]
+                        cNb = q.P[(roots.index(Nb) - 1) // 2][0]
+                        splitonly = kinds_ == ("split child",)
+                        st[(tag, "SET CHECK: split child is the only partner", splitonly, "direction (T, N_a) has c = 1", cNa == 1, "(T, N_b) c = 1", cNb == 1)] += 1
                         st[(tag, "kinds", kinds_, "split partner circle unit", all(W[pi]["C"][0] == 1 for ri, pi in sp_pairs),
                             "owns-both partners unit", tuple(sorted(set(W[pi]["C"][0] == 1 for pi in Ps if kind(pi).startswith("owns")))))] += 1
                         adj = [s_ for s_ in (sa1, sa2) if abs(s_[0] - s0[0]) + abs(s_[1] - s0[1]) == 1]

@@ -317,3 +317,54 @@ apart. Child L-adjacency needs Δslope = A_{C_j} Δcent. Split the defect into:
 where o and σ are the centroid and slope offsets of the Def. 7.1 slots of C''s canonical tile. Proving it needs
 the slot offsets in symbolic form (L23's `annals_strings_sym.py` setting), then a Lemma 5.1 computation like the
 proof of (E_L27). It does not reduce to (E_L27) alone.
+
+### 2.10 SET CHECK: (UA) carries CH's (U') load [cert c <= 300]
+
+Scripts `cc_split.py` (log `cc_split_300.log`) and `ua_twotile.py` (log `ua_twotile_300.log`). Both use L27's
+builders read-only.
+
+**Triple points, exit y1** (CH.md 2.3, "T owns 1, N_a owns 2, N_b owns 1"). Set against set, configuration by
+configuration:
+
+| split child is the only partner | (T, N_a) has c = 1 | count |
+|---|---|---|
+| yes | yes | 360 |
+| no | no | 792 |
+| yes | no | 0 |
+| no | yes | 0 |
+
+So the 360 configurations are **exactly** CH's "(T, N_a) with c = 1" exits, the ones CH covers by (U'). There,
+(UA)'s pair is the unit split child of N_a owning the square edge-adjacent to s0, paired with a unit on S's tower.
+(UA) at these 360 is the (U') instance CH uses.
+
+**Two-tile unit-direction points** (CH.md 2.2). (UA) as stated needs a triple point, so these are not (UA)
+configurations. The split-child form still holds there:
+- **1-3** (T owns s0, T' three squares): for each square of T' edge-adjacent to s0, the split child of T''s tower
+  owning it is a unit and a chain partner of a piece of T's hierarchy owning s0 (on S's tower by (H)): 2912/2912.
+  That is CH's count of 1-3 (configuration, exit) pairs. Each exit y is a corner of that edge-adjacent square.
+- **2-2**: for every subtile S of T at x, some split child of T' is a chain partner of a piece on S's tower
+  owning a square at x: 2344/2344, CH's 2-2 count (1624 with S owning both of T's squares, 720 with S owning one).
+  Of T''s two split children, only the unit one works. The non-unit one has no partner (1984 vs 1984, each side).
+  So "every split child is a partner" is false at 2-2, and "some split child" is true.
+
+**Reading.**
+- At every configuration where CH uses (U') (to c = 300), the needed unit pair is a split-child pair: the first
+  piece of the across tile's tower at x owning a single one of its squares, which is already a unit, together
+  with a piece on S's tower.
+- So (U')'s load in CH moves onto one split-child statement. (UA) covers the triple-point case, and its
+  two-tile analogue (UA2), with "some split child" at 2-2, covers 2.2.
+- Caveat: at these points the split child is a unit, so (UA)/(UA2) there say the same as (U') at those pairs.
+  The gain is one uniform statement (descent to the split), not a weaker hypothesis. It helps only if (UA) gets a
+  proof that does not go through (U').
+
+### 2.11 Centre form of (E) (R13-9)
+
+At the c4 = 0 centre, only one of the two split children of A' is a witness (104/104, sec. 2.1). So the reduction
+of sec. 2.2 uses:
+
+**(E-centre)** for at least one i ∈ {1, 2}, the Lemma 0 translate of the split child P_i owning s_i + e is a piece of
+the hierarchy.
+
+JC at the centre needs only one witness per (x, y), so JC(centre) ⟸ (E-centre) by the proof of sec. 2.2, unchanged.
+[cert c <= 300: (E-centre) holds at all 104 centre pairs, with exactly one i working.] Which i works is not yet
+characterised [open].

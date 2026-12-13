@@ -2,6 +2,8 @@ cc_split.py: K = 300, generic circles, CC triple-point corners
   ("y1 (JC-type, between N_a's two squares)", 'P of a shallowest-R pair is a split child', False) 792
   ("y1 (JC-type, between N_a's two squares)", 'P of a shallowest-R pair is a split child', True) 360
   ("y1 (JC-type, between N_a's two squares)", 'R = T works (T and the tile across lattice-related)', True) 1152
+  ("y1 (JC-type, between N_a's two squares)", 'SET CHECK: split child is the only partner', False, 'direction (T, N_a) has c = 1', False, '(T, N_b) c = 1', False) 792
+  ("y1 (JC-type, between N_a's two squares)", 'SET CHECK: split child is the only partner', True, 'direction (T, N_a) has c = 1', True, '(T, N_b) c = 1', False) 360
   ("y1 (JC-type, between N_a's two squares)", 'across-piece tiles', ('N_a',)) 1152
   ("y1 (JC-type, between N_a's two squares)", 'both split children are partners', False) 1152
   ("y1 (JC-type, between N_a's two squares)", 'kinds of P present', ('owns both (at/above split level)', 'split child')) 792
