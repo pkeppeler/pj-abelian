@@ -1656,6 +1656,13 @@ checked against). All 12 face orbits have a source:
 - 2 overlap faces, (T1+, T1-, T2±): the P2 triples (Q2+, S3-, T2+) and (Q3+, S2-, T2-), with the L+ argument for the
   path between them (Annals l.1675ff; edges EDGE-native, 11.6).
 
+**P4 vertex positions (M26)** (`annals_rho.py 600`, log `annals_rho_600.log`).
+- The actual rho(F) for every face orbit on every generic circle to 600 (210 circles x 12 faces = 2,520): the source
+  triple placed on the real tiles has a UNIQUE common vertex in every case.
+- One machine-readable line per (circle, face): `RHO c0 w0 | face | source | 2 rho - D0` (the doubled offset from
+  cent T0).
+- Consumers: L21's (T7) and L27's Diamond-entry case.
+
 **Open: P.threes paths and "W_T simple".**
 - P.threes needs, for each edge orbit, a touching pair of pieces whose common path contains both adjacent rho's.
   That holds edge by edge from P1/P2 (the rho's are common vertices of touching triples containing the pair) and the
@@ -1722,6 +1729,7 @@ checked against). All 12 face orbits have a source:
 | `annals_pa1_c1.py K`, `annals_pa1_c1_600.log` | (PA_1) at c_i = 1: interior string tiles are unit pieces of C_i, for G1 / G1' / per circle | 1500: slow |
 | `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
 | `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus; P4: rho source for every face orbit (machine-readable) | seconds |
+| `annals_rho.py K`, `annals_rho_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
