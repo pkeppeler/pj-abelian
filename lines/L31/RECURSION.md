@@ -256,16 +256,20 @@ piece).
   - Only 2 of these families have a record that disagrees, by exactly 1.
   - 335 pairs have 0 < |saddle| < 1; these are presumably non-touching neighbours.
   - At W = 600: 58 zero-saddle pairs with per-family offsets; one family with a record off by 1 or 7/8.
-* **Offset table for hand-over** (`shift_table.py`, full table in `shift_table.md`). shift = o - min p, by trace of
-  the v-Hessian; the shift is the same for every family with that trace at W = 4800:
+* **Offset table for hand-over** (`shift_table.py`, full table in `shift_table.md`; contact window (-3/2, 1), widened
+  after L24 pointed out that (-3/2, 1/2) misses Diamond k = 5, s = 389/720).
+  - shift = o - min p, by trace of the v-Hessian. At W = 4800 the shift is the same for every family with that trace:
 
-  | trace | 1/q^2 (q = 2, 3, 4, 5) | 1/12 | 1/24 | 1/28 | 1/33 | 1/40 | 1/52 | 1/57 | 1/64 | 1/72 | 1/73 | 1/88 |
-  |---|---|---|---|---|---|---|---|---|---|---|---|---|
-  | shift | 0 | 1/24 | 1/16 | 1/28 | 2/33 | 3/40 | 1/26 | 1/19 | 9/128 | 7/144 | 6/73 | 7/88 |
+    | trace | 1/q^2 (q = 2..7) | 1/12 | 1/24 | 1/28 | 1/33 | 1/40 | 1/52 | 1/57 | 1/60 (Diamond k = 5) | 1/64 | 1/72 | 1/73 | 1/84 | 1/88 |
+    |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+    | shift | 0 | 1/24 | 1/16 | 1/28 | 2/33 | 3/40 | 1/26 | 1/19 | 1/12 | 9/128 | 7/144 | 6/73 | 1/24 | 7/88 |
 
-  - Odd ones, one family each at W = 4800: trace 1/36 -> 7/8, trace 1/49 -> 17/8, two trace-0 families -> 1 and 13/11.
-  - Disagreeing records: none at W = 4800 with the contact window (-3/2, 1/2). At W = 600, family (5/4, 1, -1/2)
-    (shift 0, 6 records) has #29 at 1 and #33 at 7/8.
+  - The earlier odd values (7/8 at trace 1/36, 17/8 at trace 1/49) were window artifacts; both are 0 now.
+  - Remaining oddities: two trace-0 families (1 and 13/11), and one single-record row (10/9, 73/81, -44/27) at shift
+    -571/11745, probably a non-touching near pair.
+  - Disagreeing records:
+    - W = 4800: none;
+    - W = 600: family (5/4, 1, -1/2), shift 0 over 6 records, has #29 at 1 and #33 at 7/8.
 * Generator for L29 (`rgen.py`): generate_versions(child_A, parents, child_o, walls) returns all rational
   (beta, gamma) from three conditions, and branch_rule() applies the geometric + integrality rule. The self-test
   reproduces L29's record #11 at W = 600 as the unique kept branch.
@@ -361,6 +365,32 @@ piece).
     pieces.
   - The Y1 cell used for the rung is only approximate (the nearest-saddle tangent cell, e.g. (-175, -282) vs the true
     (-176, -284) at 600). The true rung joins non-tangent cells.
+* **Blind contact-local test: cannot select c** [proved, short argument].
+  - The minimum of admissible pieces is admissible, so a check of Lap <= 1 along P1's contact set (cusp, rung, wall
+    touch) passes for every candidate assembled from exact pieces.
+  - P0 = T(c' + 1 - y) is an exact Lap = 1 piece for every c'.
+  - So excluding a wrong c' needs minimality (a removable set, Lemma P) or a global admissibility failure, not a local
+    admissibility check. This matches L29's blind-envelope result (45/45 survivors).
+* **How non-local c is: smallest robust fill region** [cert at W = 600, 1000] (`ccut.py`, `cstrip.c`).
+  - Side cuts are useless inside P0. P0 does not depend on x, so side Dirichlet data on P0's rows carries c directly
+    (`cstrip.py`: a +1 on such data moves c at every strip half-width r). Side data above P0 can be perturbed by +-2
+    at any r >= 8 without moving c, but that is circular.
+  - So the region's sides must be the walls. Region = full width x rows y_cut+1 .. c+6, data on row y_cut = true
+    v_inf + delta (delta = +-1, +-2):
+
+    | y_cut range | W = 600 | W = 1000 |
+    |---|---|---|
+    | c fixed for all delta | <= 133 (0.22 L) | <= 193 (0.19 L) |
+    | c moves for delta = +1, +2 | >= 349 (0.58 L) | >= 213 (0.21 L) |
+
+  - The switch is at the Y0/P0 junction on the centre column (block bottom b, about beta L): noise above it is
+    absorbed by the fill, noise inside P0 shifts c.
+  - So the smallest region found whose least-action fill fixes c robustly is the full width times rows from about
+    beta L down to c, about (h - beta) L x W = 0.49 W^2 cells.
+  - Upper bound on the non-locality: Theta(W^2) cells, the whole P0 piece below the seam point S(0) (consistent with
+    L30's localisation to S(0)).
+  - A polylog method has to replace this fill by the ladder recursion: P0 is pinned by its contacts (cusp with P1,
+    rung with Y0 at S(0)), as P1 is.
 * Remaining candidates for the missing equation per level:
   - integrality of the generated Farey pieces (rational solutions with denominators q^2 must be compatible with the
     periodic part's residues);
