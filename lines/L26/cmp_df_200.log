@@ -1,0 +1,148 @@
+=== DF instrumentation
+     ... at a placement that HAS corner vertices; x is elsewhere 392
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner larger parent owns 1 | via S 22
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner larger parent owns 1 | via initial 20
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner larger parent owns 2 | via R 22
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner larger parent owns 2 | via S 32
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner larger parent owns 2 | via initial 40
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner smaller parent owns 1 | via S 5
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner smaller parent owns 1 | via initial 8
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner smaller parent owns 2 | via R 2
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner smaller parent owns 2 | via initial 4
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner unit owns 1 | via S 43
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 1 | partner unit owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner larger parent owns 1 | via S 5
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner larger parent owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner larger parent owns 2 | via R 12
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner larger parent owns 2 | via S 4
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner larger parent owns 2 | via initial 20
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner smaller parent owns 1 | via initial 4
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner smaller parent owns 2 | via S 4
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner smaller parent owns 2 | via initial 4
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner unit owns 1 | via S 20
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 2 | partner unit owns 1 | via initial 8
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 3 | partner larger parent owns 1 | via initial 16
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 3 | partner larger parent owns 2 | via R 6
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 3 | partner larger parent owns 2 | via initial 6
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 3 | partner smaller parent owns 1 | via initial 4
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 3 | partner smaller parent owns 2 | via initial 8
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 3 | partner unit owns 1 | via S 15
+   Ford S-step | F owns 2 | split False | x on bottom | dist to seam end 3 | partner unit owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner larger parent owns 1 | via S 22
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner larger parent owns 1 | via initial 20
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner larger parent owns 2 | via R 22
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner larger parent owns 2 | via S 32
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner larger parent owns 2 | via initial 40
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner smaller parent owns 1 | via S 5
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner smaller parent owns 1 | via initial 8
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner smaller parent owns 2 | via R 2
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner smaller parent owns 2 | via initial 4
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner unit owns 1 | via S 41
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 1 | partner unit owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner larger parent owns 1 | via S 5
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner larger parent owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner larger parent owns 2 | via R 12
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner larger parent owns 2 | via S 4
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner larger parent owns 2 | via initial 20
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner smaller parent owns 1 | via initial 4
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner smaller parent owns 2 | via S 4
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner smaller parent owns 2 | via initial 4
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner unit owns 1 | via S 20
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 2 | partner unit owns 1 | via initial 8
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 3 | partner larger parent owns 1 | via initial 16
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 3 | partner larger parent owns 2 | via R 6
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 3 | partner larger parent owns 2 | via initial 6
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 3 | partner smaller parent owns 1 | via initial 4
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 3 | partner smaller parent owns 2 | via initial 8
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 3 | partner unit owns 1 | via S 15
+   Ford S-step | F owns 2 | split False | x on left | dist to seam end 3 | partner unit owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner larger parent owns 1 | via S 22
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner larger parent owns 1 | via initial 20
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner larger parent owns 2 | via R 22
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner larger parent owns 2 | via S 32
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner larger parent owns 2 | via initial 40
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner smaller parent owns 1 | via S 5
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner smaller parent owns 1 | via initial 8
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner smaller parent owns 2 | via R 2
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner smaller parent owns 2 | via initial 4
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner unit owns 1 | via S 43
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 1 | partner unit owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner larger parent owns 1 | via S 5
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner larger parent owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner larger parent owns 2 | via R 12
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner larger parent owns 2 | via S 4
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner larger parent owns 2 | via initial 20
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner smaller parent owns 1 | via initial 4
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner smaller parent owns 2 | via S 4
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner smaller parent owns 2 | via initial 4
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner unit owns 1 | via S 20
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 2 | partner unit owns 1 | via initial 8
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 3 | partner larger parent owns 1 | via initial 16
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 3 | partner larger parent owns 2 | via R 6
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 3 | partner larger parent owns 2 | via initial 6
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 3 | partner smaller parent owns 1 | via initial 4
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 3 | partner smaller parent owns 2 | via initial 8
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 3 | partner unit owns 1 | via S 15
+   Ford S-step | F owns 2 | split False | x on right | dist to seam end 3 | partner unit owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner larger parent owns 1 | via S 22
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner larger parent owns 1 | via initial 20
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner larger parent owns 2 | via R 22
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner larger parent owns 2 | via S 32
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner larger parent owns 2 | via initial 40
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner smaller parent owns 1 | via S 5
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner smaller parent owns 1 | via initial 8
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner smaller parent owns 2 | via R 2
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner smaller parent owns 2 | via initial 4
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner unit owns 1 | via S 43
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 1 | partner unit owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner larger parent owns 1 | via S 5
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner larger parent owns 1 | via initial 12
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner larger parent owns 2 | via R 12
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner larger parent owns 2 | via S 4
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner larger parent owns 2 | via initial 20
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner smaller parent owns 1 | via initial 4
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner smaller parent owns 2 | via S 4
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner smaller parent owns 2 | via initial 4
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner unit owns 1 | via S 20
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 2 | partner unit owns 1 | via initial 8
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 3 | partner larger parent owns 1 | via initial 16
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 3 | partner larger parent owns 2 | via R 6
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 3 | partner larger parent owns 2 | via initial 6
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 3 | partner smaller parent owns 1 | via initial 4
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 3 | partner smaller parent owns 2 | via initial 8
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 3 | partner unit owns 1 | via S 15
+   Ford S-step | F owns 2 | split False | x on top | dist to seam end 3 | partner unit owns 1 | via initial 12
+   Ford S-step | F owns 2 | split True | x on bottom | dist to seam end 0 | partner larger parent owns 2 | via S 24
+   Ford S-step | F owns 2 | split True | x on bottom | dist to seam end 0 | partner larger parent owns 2 | via initial 30
+   Ford S-step | F owns 2 | split True | x on bottom | dist to seam end 0 | partner unit owns 1 | via S 94
+   Ford S-step | F owns 2 | split True | x on bottom | dist to seam end 0 | partner unit owns 1 | via initial 16
+   Ford S-step | F owns 2 | split True | x on left | dist to seam end 0 | partner larger parent owns 2 | via S 24
+   Ford S-step | F owns 2 | split True | x on left | dist to seam end 0 | partner larger parent owns 2 | via initial 30
+   Ford S-step | F owns 2 | split True | x on left | dist to seam end 0 | partner unit owns 1 | via S 86
+   Ford S-step | F owns 2 | split True | x on left | dist to seam end 0 | partner unit owns 1 | via initial 16
+   Ford S-step | F owns 2 | split True | x on right | dist to seam end 0 | partner larger parent owns 2 | via S 24
+   Ford S-step | F owns 2 | split True | x on right | dist to seam end 0 | partner larger parent owns 2 | via initial 30
+   Ford S-step | F owns 2 | split True | x on right | dist to seam end 0 | partner unit owns 1 | via S 94
+   Ford S-step | F owns 2 | split True | x on right | dist to seam end 0 | partner unit owns 1 | via initial 16
+   Ford S-step | F owns 2 | split True | x on top | dist to seam end 0 | partner larger parent owns 2 | via S 24
+   Ford S-step | F owns 2 | split True | x on top | dist to seam end 0 | partner larger parent owns 2 | via initial 30
+   Ford S-step | F owns 2 | split True | x on top | dist to seam end 0 | partner unit owns 1 | via S 94
+   Ford S-step | F owns 2 | split True | x on top | dist to seam end 0 | partner unit owns 1 | via initial 16
+   Ford S-step: placement class (parent 0, rotation 0) | x is a 9.6D-failure (corner) vertex: False 331
+   Ford S-step: placement class (parent 0, rotation 1) | x is a 9.6D-failure (corner) vertex: False 342
+   Ford S-step: placement class (parent 0, rotation 2) | x is a 9.6D-failure (corner) vertex: False 310
+   Ford S-step: placement class (parent 0, rotation 3) | x is a 9.6D-failure (corner) vertex: False 347
+   Ford S-step: placement class (parent 1, rotation 0) | x is a 9.6D-failure (corner) vertex: False 185
+   Ford S-step: placement class (parent 1, rotation 1) | x is a 9.6D-failure (corner) vertex: False 6
+   Ford S-step: placement class (parent 1, rotation 2) | x is a 9.6D-failure (corner) vertex: False 169
+   Ford S-step: placement class (parent 1, rotation 3) | x is a 9.6D-failure (corner) vertex: False 6
+   Ford S-step: placement class (parent 2, rotation 0) | x is a 9.6D-failure (corner) vertex: False 6
+   Ford S-step: placement class (parent 2, rotation 1) | x is a 9.6D-failure (corner) vertex: False 198
+   Ford S-step: placement class (parent 2, rotation 2) | x is a 9.6D-failure (corner) vertex: False 6
+   Ford S-step: placement class (parent 2, rotation 3) | x is a 9.6D-failure (corner) vertex: False 220
+split Ford seam end reached (a 9.6D success, not a corner configuration): ((9, (17, 6)), (4, (7, 4)), (1, 2), 'initial')
+split Ford seam end reached (a 9.6D success, not a corner configuration): ((4, (7, 4)), (1, (1, 0)), (1, 2), 'S')
+split Ford seam end reached (a 9.6D success, not a corner configuration): ((9, (17, 6)), (4, (7, 4)), (-1, 0), 'initial')
+split Ford seam end reached (a 9.6D success, not a corner configuration): ((4, (7, 4)), (1, (1, 0)), (-1, 0), 'S')
+split Ford seam end reached (a 9.6D success, not a corner configuration): ((9, (17, 12)), (4, (7, 4)), (1, -2), 'initial')
+time 5.2s

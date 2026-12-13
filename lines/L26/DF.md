@@ -1,0 +1,142 @@
+# L26: the Ford gap (DF) of DIAG (K2's residual)
+
+Assignment (orchestrator, after aba8dbc): (DF) of `lines/L25/CHAINS.md` sec. 2.3. DIAG, started from the pairs of
+CHAINS.md secs. 3-4, never reaches a **Ford corner configuration**:
+- a Ford piece F owns 2 squares at x, split between two of its corner sub-blocks (x is where F's own seam meets ∂F);
+- its S-adjacent partner P (a piece of a parent circle, placed in one of the four corner placements of F's circle,
+  L25 `lemma96.py`) owns the third square;
+- the fourth square lies outside F ∪ P.
+
+There Lemma 9.6's S-step fails (L25: Lemma 9.6 is false for Ford tiles). Lemma 9.6 is not used at Ford pieces
+anywhere below.
+
+Labels: **[proved]**, **[cert]** (script, range, log), **[cited]**, **[open]**.
+
+## 0. Summary
+
+| item | statement | status |
+|---|---|---|
+| R0 | DIAG at x touches only actual pieces owning squares at x, and x never changes | [proved] (definition of DIAG) |
+| L-loc | web points of the level-0 tiling and K2 points of T0 are not an interior junction or centre of any piece | [proved] |
+| **(CC')** | at web points and K2 points of a generic T0, no two actual pieces form a Ford corner configuration | [cert] c <= 150 (`cmp_cc.py`; 300 running) |
+| (CC') ⟹ (DF) | static form implies the dynamic one | **[proved]** from R0 |
+| (CJ) | every actual Ford corner configuration sits at an interior junction or centre of some piece | [cert] c <= 150 (300 running); [open] |
+| (CJ) ⟹ (CC') | | [proved] from L-loc |
+| Route (i) as stated | "the S-partner in a corner configuration is never a piece at that position" | **FALSE** (sec. 3) |
+| Route (ii) | "{P, adjacent sub-block} + one piece outside closes the chain" | **fails**: P is always L* to the adjacent sub-block, but no third member exists (sec. 3) |
+| corner ⟹ same sign | at every actual corner configuration, F's two sub-blocks at x have the same sign | [cert] c <= 150 |
+| (SSJ) | "every same-sign Ford seam end is at a junction" | **FALSE**: same-sign seam ends occur at web and K2 points (sec. 4), so the partner condition is essential |
+
+**Bottom line.**
+- (DF) is not a property of DIAG's dynamics. It follows from a static statement about where corner configurations of
+  actual pieces can sit, (CC'), which holds to c = 150 (the c <= 300 run is in progress).
+- Corner configurations are plentiful: 58,464 to c = 150. Every one of them is at a point that is an interior
+  junction or centre of some piece, and none is at a web point or a K2 point, the only points where DIAG runs.
+- So the robust form of (DF) is (CJ). It is [cert] and open. Route (i) as literally stated is false, and route (ii)
+  does not close.
+
+## 1. The static reduction
+
+**R0 [proved].** In K2 and (M) (CHAINS.md secs. 3-4), DIAG is started at a K2 point of T0 or a web point x, with two
+actual pieces owning opposite squares at x. Each step replaces one member by a subtile owning the same square at x
+(CHAINS.md sec. 2). So every pair DIAG handles consists of actual pieces of the hierarchies of T0 and its neighbours,
+both owning squares at the original x. In particular, if DIAG reaches a corner configuration (F, P) at x, then
+(F, P, x) is a corner configuration of actual pieces at a K2 or web point.
+
+**Lemma L-loc [proved].** Let x be (a) a web point (x ∈ ∂T for a level-0 tile T), or (b) a K2 point of T0 (x ∈ int T0,
+k(x) = 2, x ≠ cent T0). Then no piece Q has x ∈ int Q with k_Q(x) >= 3, or with x = cent Q and k_Q(x) >= 2.
+*Proof.*
+- If x ∈ int Q, all four squares at x lie in Q, hence in the level-0 tile T'' containing Q. So x ∈ int T''.
+- (a) x ∈ ∂T means some square at x is outside T. Since x ∈ int T'', all four squares lie in T'', so T'' ≠ T. But
+  T ∩ T'' then contains x and T owns a square at x, so tiles of the level-0 tiling overlap (impossible).
+- (b) T'' = T0, because tiles do not overlap.
+  - Q = T0 is excluded by k = 2, x ≠ cent.
+  - Otherwise Q lies in a subtile S of T0 and x ∈ int S. Then S owns all four squares at x. Any other subtile whose
+    footprint contains x owns a square at x, which S also owns. That can only be T_1^∓ with S = T_1^± (the only
+    overlapping pair). So at most one subtile has x on its boundary: k(x) <= 1. Contradiction. ∎
+
+**Theorem [proved].** (CC') ⟹ (DF). Moreover (CJ) ⟹ (CC').
+*Proof.*
+- By R0, a corner configuration reached by DIAG is an actual one at a K2 or web point. (CC') excludes it.
+- (CJ) puts every actual corner configuration at an interior junction or centre of some piece, and L-loc says K2 and
+  web points are never such points. ∎
+
+(CJ) is also natural from the other side: points that are not an interior junction or centre of any piece are exactly
+the web points and the K2 points of the smallest piece containing them in its interior. That is where all the
+chains of K2 and (M) live.
+
+## 2. Certificates
+
+`cmp_cc.py K` (needs L25's `l25common.py`; log `cmp_cc_150.log`, `cmp_cc_300.log`).
+- For every actual Ford piece F in the hierarchies of T0 and its six neighbours (generic C0 <= K, all depths), it
+  looks up every actual piece P sitting exactly in one of the eight S-adjacent placements of F's circle (parent i,
+  rotation s; L25 `lemma96.py`).
+- For the placements with a 9.6D-failure vertex x, it checks the full corner configuration: P disjoint from F, F
+  owns 2 squares at x, P owns one more.
+- For each actual corner configuration it records the type of x, (CJ), route (ii), and the signs.
+
+| c <= 150 | count |
+|---|---|
+| Ford pieces | 20,440 |
+| corner placements checked / occupied by an actual piece | 81,760 / 36,736 |
+| actual full corner configurations (F, P, x) | **58,464** |
+| x a web point / a K2 point of T0 | **0 / 0** |
+| x a junction or centre of a level-0 tile | 5,264 |
+| x interior to a level-1 subtile | 53,200 |
+| (CJ): x an interior junction or centre of some piece | **58,464 / 58,464** |
+| F's two sub-blocks at x of the same sign | 58,464 / 58,464 |
+
+c <= 300: `cmp_cc_300.log`, run in progress; added when it finishes.
+
+`cmp_df.py K` wraps L25's own DIAG and runs L25's `k2proof.py` and `mproof.py` unchanged (log `cmp_df_200.log`):
+- every Ford S-step's partner matches one of the canonical placements;
+- DIAG does step at placements that have corner vertices (392 times to c = 200), but always at other vertices;
+- it never reaches a 9.6D-failure vertex. This agrees with L25's (DF) certificate to 1500.
+
+## 3. L25's two routes
+
+- **Route (i), "the S-partner in a corner configuration is never a piece of the hierarchy at that position": FALSE as
+  stated.** 36,736 of the 81,760 corner placements are occupied by actual pieces, giving 58,464 actual corner
+  configurations to c = 150. Smallest: C0 = (28, 49+20i), F = (9, 17+6i) at doubled centroid (-3, 3), partner the
+  unit piece (1, 1) in placement (parent 2, rotation 2), x = (0, 1). The true statement is positional: the
+  configurations exist, but only at junctions/centres, never at the K2 and web points DIAG visits.
+- **Route (ii), local fallback.**
+  - Its first half holds: P is L*-related to F's sub-block next to P's square at all 58,464 actual configurations
+    [cert].
+  - Its second half fails: no actual piece of P's L*-class owns the fourth square or F's square opposite P's
+    (0 / 58,464). So {P, sub-block} never closes into a chain covering N̄(x).
+  - At 30,632 of the configurations no covering chain of actual pieces exists at x at all.
+  - So route (ii) cannot make (DF) unnecessary. It could only replace DIAG at points that are, by (CJ), junctions,
+    where K2/(M) never need a chain.
+
+## 4. Relation to L27's (N0)
+
+- Every actual corner configuration is a **same-sign** Ford seam end (58,464 / 58,464). (N0) (L27 CH.md sec. 3)
+  says Ford levels split at x on CH's towers are always **opposite-sign**. So both are statements of the form "the
+  relevant x is never a same-sign Ford seam end of a certain kind".
+- The obvious common lemma is false. **(SSJ)** "every same-sign seam end of an actual Ford piece on its boundary is an
+  interior junction or centre of some piece" fails: `cmp_ssj.py 150` (log `cmp_ssj_150.log`) finds same-sign seam
+  ends at 1,808 web points and 320 K2 points. Smallest: C0 = (28, 49+20i), F = (9, 17+6i), x = (-3, 2) on ∂T0. This
+  is the family of sec. 4.2 of COMPARE.md, where FD-SG gives -1.
+- So same-sign Ford seam ends DO occur at web and K2 points. What never occurs there is such a seam end **together
+  with an S-adjacent partner in a corner placement** (DF), or **on the tower that CH's chain telescopes along** (N0).
+  The extra hypothesis differs between the two, and I found no single lemma that gives both.
+- The shared ingredient is the orientation of the S-partner (or of the chain arriving from the parents) relative to
+  the same-sign sides of F. L27's seam-side orientation analysis is the right place for that.
+
+## 5. Status and what a proof of (CJ) needs
+
+- **(DF) is reduced to (CC') [proved].** (CC') is the static statement that at K2 and web points of T0 no actual Ford
+  piece has an actual S-adjacent partner in a corner placement. [cert c <= 150]
+- **(CJ) is the natural general form [cert c <= 150; open].** A proof would show: if a Ford piece F's same-sign seam
+  end x on ∂F has an actual S-partner in a corner placement, then the pieces owning the four squares at x come from
+  three different subtiles of their lowest common ancestor Q (or x is Q's centre).
+  - Data (lca analysis in `cmp_cc.py`, c <= 150): the lowest common ancestor of F and P has x as a k = 3 junction
+    in 27,664 cases, often with F or P a subtile of it, and as its centre (k = 2) in 1,792.
+  - The remaining cases have k_Q(x) <= 1 at the lca because of the T_1^± overlap (F and P in different overlapping
+    subtiles), with x a junction or centre one level down.
+  - Not proved. It is a statement about the explicit Ford block layout (L21 P1 sec. 3.2) together with where an
+    S-partner of a parent circle can sit next to it inside a larger tile.
+
+Scripts: `cmp_df.py`, `cmp_cc.py`, `cmp_ssj.py` (all need `lines/L25` and `lines/L23` next to `lines/L26`; run from
+the merged branch). Lemma 9.6 is used nowhere at Ford pieces. DIAG itself is L25's, unchanged.
