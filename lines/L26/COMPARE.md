@@ -573,3 +573,37 @@ exits individually anyway.
     covers all of N̄(x) in 12,928 and does not in 1,784.
   - The 360 triple-point corners need the per-exit form.
   - So CH is a separate combinatorial ask for L25, close to but not implied by (M) as certified.
+
+## 10. Does Lemma 10.3(C) for the tile's own circle help SG(C)? (orchestrator, after L24 M2)
+
+Scheme: Lemma 10.3(C) ⇐ SG(C') for C' < C (+ FD-SG, JC, K2, Mass, W). So SG(C) may use Lap g_C = P_C on all of
+Z^2. Question: which clauses of SG(C) become easier?
+
+**Answer: none of (a), (b) shrinks. The remaining content is still exactly (a) + (b), equivalently CH (sec. 9).**
+1. **SG configurations never see the new Laplacian values.**
+   - F0 at x ∈ ∂T uses only Lap g_C(x) and Lap G_S(x). Both are 1 by W(C) and W(C_S), which were available before.
+   - The values Lemma 10.3(C) adds are at C's interior junctions and centre (U(C)), which are not on ∂T.
+   - The one-exit cases were already proved (sec. 3.3). Corner: u(y1) + u(y2) = 0, as before.
+2. **(a) and (b) do not involve g at all.**
+   - (b) is G_S(z_in) = G_S'(z_in), with S, S' subtiles of T.
+   - In (a), the exits y_i lie outside T, where g = G_R for the piece R of a neighbouring tile T + v owning y_i. So
+     (a) is G_S(y_i) = G_R(y_i).
+   - Both are equalities between global extensions of smaller circles, placed by the Def. 9.3 / Lemma 10.1 data.
+     Lemma 10.3(C) is a statement about g_C and constrains neither side.
+3. **LS-red within C's world is circular for SG.**
+   - For a depth-1 subtile S and an exit y outside T, the telescope reaches T after one step:
+     u_S(y) = (G_S - G_T)(y) + u_T(y), with u_T ≡ 0.
+   - The one term is SG(T) itself.
+4. **What does improve: MT0(C).**
+   - With Lap g_C known at U(C), E-down (sec. 3.5) runs on Y = int T with no exceptional points, given R(C), a
+     property of the now-known pattern P_C ([cert]).
+   - So MT0(C) ⟺ MT0(C) on ∂T: the U part disappears.
+   - On ∂T, MT0 at the first point past a split seam end is again the split sign (b) (sec. 4.1). So nothing new for
+     SG.
+5. **Nothing needs SG(C) before Lemma 10.3(C).**
+   - SG-CH (sec. 9) uses SG only at tiles in S's hierarchy, whose circles are strictly smaller than C, plus the
+     combinatorial CH.
+   - F0, SE1, SG1 use W only.
+   - LS-red (sec. 6) uses SG(T0) and MT0(C0) at its top step. It is needed only for SE, and SE is no longer an input
+     of the chain once L24's M2 proves (A2) from (A1) directly. If it is ever used, it must come after SG(C0) and
+     MT0(C0).
