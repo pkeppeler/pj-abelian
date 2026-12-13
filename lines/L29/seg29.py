@@ -5,8 +5,10 @@ learnt at a seed cell in exact rational arithmetic (L15 NOTES sec. 2). Used here
 (Hessians and canonical integer functions) and (b) score results. Returns patches on the quarter extended by a mirrored
 margin M.
 """
+import os, sys
 import numpy as np
-from scipy.ndimage import label as nd_label, find_objects
+from scipy.ndimage import find_objects
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../L15"))
 import segment as S
 
 
@@ -42,10 +44,8 @@ def segment_U(Uq, W, H, R=12, w=9, minseed=40, M=48):
     _, hid = np.unique(h, return_inverse=True)
     hsh = np.zeros((Hn, Wn), np.int64); hsh.ravel()[flat] = hid + 1
     # 4-connected components of equal hash
-    lab = np.zeros((Hn, Wn), np.int64); nl = 0
-    for hv in np.unique(hsh[hsh > 0]):
-        l, n = nd_label(hsh == hv)
-        lab[l > 0] = l[l > 0] + nl; nl += n
+    from skimage.measure import label as sk_label
+    lab = sk_label(hsh, background=0, connectivity=1)
     sizes = np.bincount(lab.ravel()); sizes[0] = 0
     objs = find_objects(lab)
     seeds = []

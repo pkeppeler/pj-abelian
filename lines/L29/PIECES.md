@@ -39,7 +39,7 @@ and in that case theta* = theta_env: every version's constant is k*_v = c_v, the
 on its domain. Proof. (<=) G_{theta_env} = U* is admissible, so theta* <= theta_env and G_{theta*} <= U*; Lemma 2
 gives >= and theta* >= theta_env. (=>) G_{theta*} = U*, so Lemma 2 gives theta* >= theta_env, hence
 G_{theta_env} <= U*; and G_{theta_env} >= U* by the choice of c.
-The criterion is evaluated from U* in O(#pairs) operations without solving anything (`pieces.criterion`); it is how
+The criterion is evaluated from U* in O(#pairs) operations without solving anything (`psys.criterion`); it is how
 domain policies are scanned below. Free cells never violate it, and a version can only fail it on non-free cells.
 
 **Theorem 4 (solving without U*) [proved].** need_theta(p) := ceil((sum_{q~p} G_theta(q) - 3)/4). The map
@@ -52,7 +52,7 @@ term of the min defining G*(p) is >= G*(p). (b): need(p) <= G(p) <=> Lap G(p) <=
 A valid start: U* >= u_R, Lap u_R = 3 (reals), u_R = 0 on the sink (U* - u_R is superharmonic and vanishes on the sink),
 and theta0 = (max_{D_v} (floor(u_R) - 1 - F_v), floor(u_R) - 1) <= theta_env <= theta*. The continuum V of L14 is also
 below U* at every width tested [measured, L14]; starting from it is allowed because the end result is checked anyway.
-Implementation: `pieces.System.solve` (numpy) and `lsys.c` (same Jacobi iteration in C; identical iterates).
+Implementation: `psys.System.solve` (numpy) and `lsys.c` (same Jacobi iteration in C; identical iterates).
 
 **Corollary 5 (no hidden global mode) [proved].** The least solution of the system is unique, and when the
 criterion holds it IS the identity. So "the system does not determine the data" cannot occur: two different
@@ -67,5 +67,13 @@ sink. Proof: otherwise f = F on C, U* elsewhere is admissible (on C its neighbou
 neighbours in C carry F < U*) and f < U* on C, contradicting minimality.
 Consequence: a version's domain must avoid N_F, and N_F is a union of channels running from the piece's boundary to
 the sink (the saddle sectors at contacts, continued). A domain one cell too large usually reaches into such a channel.
+
+**Lemma 7 (peel from above) [proved; grid form of L16 Lemma P].** Let G be admissible. Then G = U* iff every cell
+burns in Dhar's test on e = Lap G (a cell burns when e(p) >= its number of unburnt neighbours; sink = burnt). If the
+unburnt set A is nonempty, G - 1_A is admissible and still >= U*. Proof: G - 1_A is admissible iff deg_A(p) >= e(p) + 1
+on A, which is what survival means; if G != U*, A' = {G - U* = max} satisfies it (G - 1_A' = min(G, U* + max - 1)), so
+the largest such set is nonempty; and G - 1_A >= U* because G - 1_A is admissible. So repeated peeling from the least
+piece solution reaches U* exactly, and its cost (rounds, cells lowered) measures how far the piece system is from
+exact. Implementation: `peel.c`.
 
 DETAILS_PLACEHOLDER
