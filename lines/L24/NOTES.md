@@ -197,3 +197,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
 - LAP 13.6: Lap F = 2 + Lap g_C <= 3 (translation); u_R irrelevant (Lemma 2); refined Lemma 6; Thm 13.3 wall touching <= no undercut channel to another sink side.
 - LAP 13.7: channel condition false at 85/91 wall records (W = 4800, full grid); single-function minimality route refuted.
 - LAP 13.8: wall touching is not k_v-minimality; lowering a wall record alone is inadmissible off the wall in 91/91 (wallpin.py).
+- LAP 13.9: Lemma 13.5 (zero saddle <=> wall parabolas meet at the cross row); (T_k)+(Z_k)+(M_k) => (T_{k+1}); M_k is L31's free per-level abscissa; data 224 pairs, one component of 89.
