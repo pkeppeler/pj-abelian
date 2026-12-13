@@ -52,6 +52,15 @@ def main():
     print(dict(cnt))
     print("most common gaps among near contacts:", gaps.most_common(12))
     print("most common contact fractional parts:", fr.most_common(8))
+    # gap law: is the gap a function of the (ordered) Hessian pair?
+    gl = collections.defaultdict(collections.Counter)
+    for o in out:
+        if max(o["dist"]) < 3: gl[(tuple(o["Ai"]), tuple(o["Aj"]))][Fr(o["gap"])] += 1
+    rep = {k: v for k, v in gl.items() if sum(v.values()) > 1}
+    print("gap law: Hessian pairs seen > 1 time: %d; single gap value: %d; single gap mod 1: %d; contacts equal to the modal gap"
+          " of their pair: %d/%d" % (len(rep), sum(1 for v in rep.values() if len(v) == 1),
+                                      sum(1 for v in rep.values() if len({g % 1 for g in v}) == 1),
+                                      sum(v.most_common(1)[0][1] for v in rep.values()), sum(sum(v.values()) for v in rep.values())))
     json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "contacts.json"), "w"))
 
 
