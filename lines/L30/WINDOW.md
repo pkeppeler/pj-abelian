@@ -43,8 +43,9 @@ k(V) = least k >= 0 with T(k) >= V.
   finitely many pieces at a fixed relative scale therefore cannot pass through it, and the window theorem localises to the
   discrete seam near (xc, beta L). This is the same integer L16 and L31 isolate (the crossing rows).
 * **Discrete corner renormalisation [measured, sec. 4.1].** At (W+1)/(W'+1) ~ lambda, v_W' = v_W + x(W'-W) - xy
-  exactly on a corner square (side 9-22 cells at W = 100..400) and within O(1)-O(10) on 40 x 40. Controls at ratios 1/2
-  and 2/3 are off by about 100. This gives corner barrier pieces by induction on W.
+  exactly on a corner square of 9-22 cells. Controls at ratios 1/2 and 2/3 are off by about 100. The exact core does not
+  grow with W (10, 10, 18, 10 along a lambda-chain to 1378). Beyond it the mismatch is the continuum's, about L^2 rho^3
+  on a box of relative side rho. So it yields corner pieces with O(L) margin only on relative scale L^(-1/3).
 * **Side result [proved reduction + cert]:** for odd W, c(W+1) <= c(W) + 1 follows from two local inequalities on v_W
   via an explicit fold barrier; both hold for all odd W <= 399 (sec. 5).
 * **Not done:** no explicit barrier with confined errors; no proof of (N1) or (N2'). No O(1) or O(log L) theorem yet.
@@ -230,9 +231,15 @@ With f = v_W + x(W' - W) - xy (Lap f = Lap v_W on columns 1..W, row-0 data exact
   neighbours q satisfy sum_q (w - v)(q) <= 1 - Lap v(p) = 3 - s(p). So a piece that is exact on N can only be glued to
   pieces that are within the local slack of v just outside N. Fillers must be extensions of the exact neighbouring
   pieces (min of parents), not unrelated crude functions.
+* Along the chain W = 100 -> 193 -> 372 -> 716 -> 1378 (`corner_check.py --chain 100 4`), the exact core does **not**
+  grow: s0 = 10, 10, 18, 10. On boxes of side rho L', max |D| is 39, 101, 430, 1475 at rho = 0.2, i.e. about
+  8e-4 L'^2, and about 1e-4 L'^2 at rho = 0.1. So D ~ L^2 F(rho) with F roughly rho^3: the discrete relation is the
+  continuum's asymptotic (not exact) self-similarity (L9: the Y mode is off by mu/lam = 0.34 per level), plus an exact
+  lattice core of O(1) cells. The large +/- regions of D are the top-wall (Y) and left-wall (P) sides of the corner.
 * Use for barriers: f + max(-D) is an upper-barrier piece near the corner of width W' built from width W (an induction on W).
-  Its rim must glue to the seam and wall pieces. D grows on larger squares (the Y-mode anisotropy, mu/lam = 0.34 per
-  level, L9), so the piece covers a corner neighbourhood, not a fixed fraction of the strip.
+  Its rim must glue to the seam and wall pieces. With D ~ L^2 rho^3, a margin K = O(L) allows only rho ~ L^(-1/3).
+  So an induction on W through corner pieces needs the O(log L) levels between relative scales L^(-1/3) and 1 built
+  from fresh pieces. That route aims at O(log L), not O(1).
 * Relevant to L31 (a recursion W -> lambda W).
 
 ## 5. Side result: increments of c through the fold barrier

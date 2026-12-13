@@ -7,6 +7,7 @@ exactly g_W'. Reports s0 = side of the largest top-left corner square with D == 
 Controls: ratios 1/2 and 2/3. All v certified by L16's hs.c.
 
 usage: python3 corner_check.py [W1,W2,...]   (default 100,150,200; W' = round((W+1)/lambda) - 1 and +-1)
+       python3 corner_check.py --chain W0 n    (chain W_{k+1}+1 = round((W_k+1)/lambda), boxes of side rho L')
 """
 import os, sys, subprocess, tempfile
 import numpy as np
@@ -41,6 +42,23 @@ def compare(W, Wp):
     return s0, boxes
 
 
+if len(sys.argv) > 1 and sys.argv[1] == '--chain':
+    W0, n = int(sys.argv[2]), int(sys.argv[3]); chain = [W0]
+    for _ in range(n): chain.append(round((chain[-1] + 1) / lam) - 1)
+    print('chain', chain)
+    for W, Wp in zip(chain, chain[1:]):
+        v, vp = v_of(W), v_of(Wp); d = Wp - W; H = vp.shape[0]
+        X, Y = np.meshgrid(np.arange(1, Wp + 1), np.arange(1, H + 1))
+        vv = np.zeros((H, Wp), dtype=np.int64); r = min(v.shape[0], H); vv[:r, :W] = v[:r]
+        D = vv + d * X - X * Y - vp
+        s0 = 0
+        while s0 < min(H, W) and not D[:s0 + 1, :s0 + 1].any(): s0 += 1
+        Lp = Wp + 1
+        out = [(rho, int(D[:max(1, int(rho * Lp)), :max(1, int(rho * Lp))].min()),
+                int(D[:max(1, int(rho * Lp)), :max(1, int(rho * Lp))].max())) for rho in (0.05, 0.1, 0.2)]
+        print(f"{W} -> {Wp}: s0 = {s0}; (rho, min D, max D) on rho L' boxes: {out}; max|D| / L'^2 at rho = 0.2: "
+              f"{max(-out[2][1], out[2][2]) / Lp**2:.2e}", flush=True)
+    sys.exit(0)
 Ws = [int(t) for t in sys.argv[1].split(',')] if len(sys.argv) > 1 else [100, 150, 200]
 print(f'lambda = {lam:.12f}')
 print("W\tW'\t(W+1)/(W'+1)\tL/lambda-L'\ts0(exact corner square)\t[(side, min D, max D)]")
