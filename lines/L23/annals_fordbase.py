@@ -22,6 +22,10 @@ coefficients in [-3,3]^2 are vertex-disjoint from F; tiling: |F| = det Lambda an
 proved by hand in REPORT 11.14). Degenerate (line) pieces: a point touches a tile iff it is a boundary vertex.
 VAL [cert]: on every real Ford circle 4 < c <= K (both classes), the real F, labelled T-pieces and v_i0, mapped to
 the canonical frame, equal the symbolic ones (class eps = -1 directly; eps = +1 via sigma: v -> -v, T_i^+- -> T_i^-+).
+T6 (q2 >= 2), in canonical AND sigma labels (the eps = +1 class): double decomposition Q/S fitted from the real tiles
+(one formula for both cases 2q2 > q1, 2q2 < q1; VAL below); first clause in the EDGE/square sense; the VERTEX sense
+FAILS at Ford, by exactly 4 single-vertex corner contacts (T1+ R22, T1- R20, T2+ R13, T2- R11), recorded as a check;
+(b), (c) footprint (vertex-set) inclusions.
 Usage: python3 annals_fordbase.py K"""
 import sys, itertools
 from fractions import Fraction as Fr
@@ -54,6 +58,14 @@ F = rect(ZERO, QQ, ZERO, QQ)
 CENT = (fsc(Fr(1, 2), QQ), fsc(Fr(1, 2), QQ))
 PIECES = {"T1+": [rect(Q2, QQ, ZERO, Q1)], "T1-": [rect(ZERO, Q1, Q2, QQ)], "T2-": [rect(ZERO, Q2, ZERO, Q2)],
           "T2+": [rect(Q1, QQ, Q1, QQ)], "T3+": [point(ZERO, Q2)], "T3-": [point(QQ, Q1)]}
+def frm(a, b): return F_(a, b)
+# double decomposition (fitted from the real tiles, VAL below; one formula for both cases 2q2 > q1, 2q2 < q1)
+QS = {"Q2+": [rect(frm(1, 0), frm(1, 1), frm(1, -1), frm(1, 0))], "Q2-": [rect(frm(0, 1), frm(0, 2), frm(0, 0), frm(0, 1))],
+      "Q4+": [rect(frm(0, 2), frm(1, 1), frm(0, 0), frm(1, -1))], "Q4-": [rect(frm(0, 1), frm(1, 0), frm(0, 1), frm(1, 0))],
+      "S2+": [rect(frm(1, -1), frm(1, 0), frm(1, 0), frm(1, 1))], "S2-": [rect(frm(0, 0), frm(0, 1), frm(0, 1), frm(0, 2))],
+      "S4+": [rect(frm(0, 1), frm(1, 0), frm(0, 1), frm(1, 0))], "S4-": [rect(frm(0, 0), frm(1, -1), frm(0, 2), frm(1, 1))],
+      "Q3+": [point(frm(0, 1), frm(0, 1))], "Q3-": [point(frm(1, 1), frm(1, -1))],
+      "S3+": [point(frm(0, 0), frm(0, 2))], "S3-": [point(frm(1, 0), frm(1, 0))]}
 def tile_at(k, c):
     """tile of parent k (q_k square, or a point for the line) with centroid c (pair of forms)"""
     if SIDE[k] is None: return [point(c[0], c[1])]
@@ -71,6 +83,11 @@ def objects():
         O["T4tile%d" % i] = tile_at(i, vadd(CENT, vsc(Fr(1, 2), vadd(V0[i], V0i[i]))))
         O["T5a%d" % i] = O["T4tile%d" % i]
         O["T5b%d" % i] = tile_at(i, vadd(CENT, vsc(Fr(1, 2), vadd(V0[i], vneg(V0i[i])))))
+    for (i, j, k) in ROT:
+        Tp, Tm = PIECES["T%d+" % i], PIECES["T%d-" % i]
+        O["R%d0" % i] = shiftU(Tp, V0i[k]); O["R%d1" % i] = shiftU(Tp, vneg(V0i[j]))
+        O["R%d2" % i] = shiftU(Tm, vneg(V0i[k])); O["R%d3" % i] = shiftU(Tm, V0i[j])
+    for n, U in QS.items(): O[n] = U
     lat = (vec(QQ, ZERO), vec(Q2, QQ))
     for a in range(-3, 4):
         for b in range(-3, 4):
@@ -213,6 +230,30 @@ def check_cell(q1, q2, O):
         if key in nbr: ok_n &= touchE(Fc, C[n])
         else: ok_far &= not (foot(Fc)[0] & foot(C[n])[0])
     res["T74 the 6 neighbours touch F"] = ok_n
+    if q2 >= 2:
+        import annals_tiles73 as A7
+        names, E, _ = A7.fig_from_txt(A7.FIG_TXT)
+        Eset = {frozenset(e) for e in E}
+        def sig(n):   # central symmetry sigma on labels (the eps = +1 class)
+            if n[0] == "T": return n[:2] + ("-" if n[2] == "+" else "+")
+            if n[0] == "R": return n[:2] + str((int(n[2]) + 2) % 4)
+            return {"Q": "S", "S": "Q"}[n[0]] + n[1] + ("-" if n[2] == "+" else "+")
+        for lab, mp in (("", lambda n: n), (" [sigma labels]", sig)):
+            def V(n): return foot(C[mp(n)])[0]
+            def Ed(n): return foot(C[mp(n)])[1]
+            Ts = ("T1+", "T1-", "T2+", "T2-", "T3+", "T3-")
+            edge_bad = [(x, y) for x in Ts for y in names
+                        if y != x and ((Ed(x) & Ed(y)) or (C[mp(x)][0] & C[mp(y)][0])) and frozenset((x, y)) not in Eset]
+            res["T6 first clause, EDGE/square sense: T_i^+- shares an edge or square only with figure-adjacent tiles" + lab] = not edge_bad
+            corners = sorted({tuple(sorted((x, y))) for x in Ts for y in names
+                              if y != x and (V(x) & V(y)) and frozenset((x, y)) not in Eset})
+            res["T6 first clause, VERTEX sense FAILS at Ford: non-adjacent vertex contacts are exactly 4 single-vertex corners" + lab] = (
+                corners == sorted(tuple(sorted(p)) for p in (("T1+", "R22"), ("T1-", "R20"), ("T2+", "R13"), ("T2-", "R11")))
+                and all(len(V(x) & V(y)) == 1 for x, y in corners))
+            res["T6 (b) foot(T1+) n foot(T2+) <= foot(Q2+) n foot(T2+), vertices" + lab] = (V("T1+") & V("T2+")) <= (V("Q2+") & V("T2+"))
+            rhs = (V("Q2+") & V("S3-")) | V("Q4-") | (V("Q3+") & V("S2-"))
+            res["T6 (c) foot(T1+) n foot(T1-) <= (Q2+ n S3-) u Q4- u (Q3+ n S2-), vertices" + lab] = (V("T1+") & V("T1-")) <= rhs
+    q2 = q2
     res["T74 other translates (coeffs <= 3) vertex-disjoint"] = ok_far
     return res
 
@@ -264,6 +305,26 @@ def val(K):
                 if real != symS: ok = False; break
             realF = {g(a - ox, b - oy, Q) for (a, b) in q.sq}
             ok &= realF == concrete([F], q1, q2)[0]
+            if ok and q2 >= 2:
+                # double decomposition: C1's own Def. 9.3 subtiles placed in T1+-, and the degenerate (line) points
+                gv = lambda x, y, g=g: g(x - ox, y - oy, Q + 1)
+                C1 = q.P[0]; QA = quads[C1]; C4 = [P for P in QA.P if P not in q.P][0]
+                c2 = [p for m, p in enumerate(q.P) if role[m] == 2][0]
+                t1 = {u["lab"][1]: u for u in subs if u["C"] == C1}
+                for sgT, pre in (("+", "Q"), ("-", "S")):
+                    for w in QA.subs:
+                        circ = "4" if w["C"] == C4 else ("2" if w["C"] == c2 else "3")
+                        pre2 = pre if eps == -1 else {"Q": "S", "S": "Q"}[pre]
+                        sg2 = w["lab"][1] if eps == -1 else ("-" if w["lab"][1] == "+" else "+")
+                        S_, P_ = concrete(QS[pre2 + circ + sg2], q1, q2)
+                        if w["deg"]:
+                            real = {gv(w["pt"][0] + t1[sgT]["t"][0], w["pt"][1] + t1[sgT]["t"][1])}
+                            good = real == P_
+                        else:
+                            real = {g(a + t1[sgT]["t"][0] - ox, b + t1[sgT]["t"][1] - oy, Q) for (a, b) in w["sq"]}
+                            good = real == S_
+                        st["VAL double decomposition piece matched"] += good
+                        if not good: ok = False
             if ok: done = eps; break
         st["VAL Ford circle matched, eps = %s" % done] += 1
         if done is None: bad.append(q.C)
