@@ -25,6 +25,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | DONE (e560ee2, 411fd6e; degenerate fans 0853b6f, merged): FI-Y B fixed by run (1210 rel.), FII-Y no issue |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | DONE (9e58055 merged): main result not found in print; Apollonian curve facts known (de Rham 1947/1959, Baake-Coons, Protasov); seam family a+b+sqrt(ab)=1 not found |
+| L13 | (starting) | claude/line-L13-citations | citation hardening C1-C3 (brief below) |
 
 ---
 
@@ -275,3 +276,19 @@ margin. A failing cell is a finding, not something to hide by refining forever: 
 
 Output: `lines/L11/NOTES.md` (what is proved, by which script, margins; what fails), scripts, logs. Message the
 orchestrator at each task. Ask L10 (session_01Vp5YgTk8sjzBw6Fu6aNqPr) about formulas; do not edit lines/L10.
+
+## L13: citation hardening  (branch `claude/line-L13-citations`, full-network environment)
+
+Why: the proof is conditional on published results C1-C3 (lines/L9/PROOF.md sec. 6). The user asked how to make them
+watertight. Full Lean formalisation of LPS / viscosity theory / GMT is out of reach: Mathlib lacks the foundations, so
+it would take months or more. Instead, harden each cited input in order of risk:
+1. C1(e), LPS Thm 7.2's C^{1,1} extension (one-sentence proof in LPS; flagged in sec. 0.1): a complete self-contained
+   proof for exactly our use (PROOF.md secs. 4.4, 4.6), or a complete published proof elsewhere.
+2. C1(f), the geometric shrinking of the unfilled set: check the proof line by line, write it out for our use, and give
+   an explicit kappa if possible.
+3. C1(a), of which only "the Hessians we use are on dGamma" is needed: assess a direct proof for our circle family
+   (explicit integer representatives), or pin the normalisation; not the full Annals theorem.
+4. C1(b)/(d): cross-link to de Rham and to L12's own proofs.
+5. C2, C3 (textbook): pin exact statements and hypotheses, and say what Mathlib has.
+Deliverable: docs/citations_hardening.md (per item: statement used, where, status of the published proof, our hardening,
+residual risk), with proofs and scripts in lines/L13/. A fresh referee checks item 1 afterwards.
