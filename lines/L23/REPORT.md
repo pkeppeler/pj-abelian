@@ -2996,7 +2996,9 @@ and Q's parent(s) i (and j), with Q's real vectors v_i0, a_i0 (annals_odo.vi0) a
 
 **What the slope clause needs (not done).**
 - (S-inst) A slope-carrying (R2): along the trace, the actual members' slope differences are the Lemma 7.3 instance
-  offsets (T4: Y - X slope = i^s a_i0 with Y = X + i^s v_i0; the T4/T5 parent placements with (a_i0 ± a_0i)/2).
+  offsets (T4: Y - X slope = (-i)^s a_i0 with Y = X + i^s v_i0; the T4/T5 parent placements with (-i)^s (a_i0 ± a_0i)/2).
+  (M64 correction, L27 SINST.md: the slope offsets rotate by (-i)^s, not i^s, since a(C,P) = -i a(P,C); the two agree
+  at even s. The precise statement below and the M61 scripts already use (-i)^s.)
   This is an induction along the trace, like L21's Lemma 0 steps (JC: "Q = P shifted by ±v_i, slope ±a_i").
 - (S-id) Given (S-inst), the clause at 11.21 (a)-(c) is an identity in Q's (v, a) vectors per combination:
   slope(partner) - slope(S_i) = (instance slope offset of the owner) + (Def. 9.3 offset inside the owner) - (Def. 9.3
@@ -3076,8 +3078,13 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
 | ROOT4 (11.21 (d), M63) | [proved] (finite) | [proved] (finite; unit C) | **[proved given (S-inst)]**: finite exact check 24/24 (`annals_ef4_root4.py`); J-invariance |
 | c4 = 0 centre (11.21 (c)) | [proved] | [proved] | **[proved]**: all pieces are T0's own Def. 9.3 pieces (twin by construction), no (S-inst) needed. VAL 216/216 to 600 with hierarchy slopes |
 
-- (S-inst) is [cert to 1500] for figure slopes (11.23). It holds for actual trace members by (S-trace), the trace's
-  slope bookkeeping (11.22), which stays with L21/L27.
+- (S-inst) and (S-trace): **L27 `lines/L27/SINST.md`** (a809d25) proves (S-inst) along every trace for all q via
+  the twin map τ (v_xy -> a_xy, c -> conj c; its Lemma T: τ respects Lemma 5.1, the forest step and Def. 9.3), on
+  ACTUAL members, [proved given its cited identity tables; referee R22 pending]; `sinst_check.py` checks actual
+  member = configuration member at every level, 24,816/24,816 to 1500. So 11.24's "given (S-inst)" rows are proved
+  given SINST. 11.23's figure-slope cert is corroboration only.
+- This matches 11.24's own route: TWIN above is τ, so the slope identities follow from the position identities by
+  applying τ, which is what INDEP + TWIN do; no separate a-vector class law is needed.
 - Status tags: PAIR is Annals' definition plus Lemma 5.1(c), [cert]-corroborated. Lemma 5.2 is [cited] (Annals),
   [cert] L101.
 
