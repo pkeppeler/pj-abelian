@@ -145,3 +145,14 @@ G_S(y) - g(y) = -1 outside.
 ### 1500 runs
 seamend 1500 done (log committed). thick 1500 was killed (memory, running alongside others); to be rerun alone.
 thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
+
+## Diamond corners + R13-1 transfer (LAP 8.5)
+- diamondsg.py: SG one-owner clause at Diamond corners, sec. 4 normalisation, all k >= 2. dev = G_S(y) - g_k(y) is a
+  degree <= 2 polynomial in (x1, k) per key (owner, side, r, end flags, exit, parities, rule indices, signs); each key
+  vanishes on a 3x3 grid (2-D) or 3 values (1-D). k <= 80: 25,912 checks, 280 keys, all dev 0; last new key at k = 11.
+  First version mislabelled the left unit parents (beta swapped) and expected the pieces to be disjoint; both fixed
+  (D_lo ∩ D_hi = twin tile T_{k-2} + (0,2)).
+- LAP 8.5: written the transfer argument (orbit [cited], equivariance + FD-ID [cited; cert], invariance of eps/dev
+  [proved]). LAP secs 2-6 unchanged.
+- junit_tc_600.log committed: (JC) at all 3,360 junction and 108 centre (x, y).
+- thickweb_1500 and thick_1500 were OOM-killed again; both queued to rerun alone (runall4.sh, runall5.sh).
