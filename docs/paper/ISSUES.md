@@ -291,3 +291,14 @@ smallest c = 96) are absent from the README table. Paper lists all, separating s
 programs" (matches `lines/L9/PROOF.md:93-94`); `lines/L23/REPORT.md:1514-1518` claims c <= 1500, and
 `lines/L20/general_repair.md:362-363` says 1500 "given the Lemma 10.3 pattern". Paper: 600 unconditionally (two
 programs), 1500 given the 10.3 pattern.
+
+## G. Novelty statements
+
+**G1 (M). De Rham and LPS Problem 2.** `FINDINGS.md:3139`: "de Rham 1947 already contains the Apollonian closed form.
+LPS Problem 2 is essentially answered in the literature; the project's contribution there is only the
+identification." `README.md:296-301` is softer ("Whether that counts as the closed form ... is their call"). Paper
+uses both: credits de Rham explicitly and leaves the judgement to LPS.
+
+**G2 (C). "No earlier statement of the switch ratio".** Based on a search of the 54 arXiv papers citing LPS
+(`README.md:338-339`) and `docs/literature_apollonian.md` Q3. Marguin's thesis and the DM version of Le Borgne-Rossin
+were not read (D1), so the claim is "not found in what we read". Paper says so.
