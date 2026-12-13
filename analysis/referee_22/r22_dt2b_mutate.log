@@ -1,0 +1,39 @@
+== baseline
+  L27 dt2b_sym : RESULT PASS:
+  R22 indep    : RESULT PASS annals=True mirror=True 0 sign mismatches
+== M1 T4: Z at i^s(v - iv)/2 instead of i^s(v + iv)/2 (dt2b_sym)
+  L27 dt2b_sym : RESULT PASS:
+  R22 indep    : RESULT PASS annals=True mirror=True 0 sign mismatches
+== M1' same mutation in R22 indep
+  L27 dt2b_sym : RESULT PASS:
+  R22 indep    : RESULT FAIL annals=False mirror=False 12 sign mismatches
+== M2 rotation direction -i (dt2b_sym)
+  L27 dt2b_sym : RESULT PASS:
+  R22 indep    : RESULT PASS annals=True mirror=True 0 sign mismatches
+== M2' rotation direction -i (R22 indep)
+  L27 dt2b_sym : RESULT PASS:
+  R22 indep    : RESULT FAIL annals=False mirror=False 12 sign mismatches
+== M3 FACES: T5+ source R31 -> R30 (annals_rho)
+  L27 dt2b_sym : RESULT FAIL
+  R22 indep    : RESULT FAIL annals=False mirror=False 0 sign mismatches
+== M4 lattice test demands even A, B (dt2b_sym)
+  L27 dt2b_sym : RESULT FAIL
+  R22 indep    : RESULT PASS annals=True mirror=True 0 sign mismatches
+== M4' lattice test demands even A, B (R22 indep)
+  L27 dt2b_sym : RESULT PASS:
+  R22 indep    : RESULT FAIL annals=False mirror=False 0 sign mismatches
+== M5 T5: Y at i^s(v - iv)/2 (dt2b_sym)
+  L27 dt2b_sym : RESULT FAIL
+  R22 indep    : RESULT PASS annals=True mirror=True 0 sign mismatches
+== M6 R31 placement shifted by v01 (annals_96sym)
+  L27 dt2b_sym : RESULT FAIL
+  R22 indep    : RESULT FAIL annals=False mirror=True 0 sign mismatches
+== M7 Lemma 5.1(b) sign: v10 = v13 + i v21 (annals_96sym)
+  L27 dt2b_sym : RESULT FAIL
+  R22 indep    : RESULT FAIL annals=False mirror=False 0 sign mismatches
+== M8 mirror genealogy v23 = -i v32 in annals_96sym (should NOT change anything: placements do not use v23)
+  L27 dt2b_sym : RESULT PASS:
+  R22 indep    : RESULT PASS annals=True mirror=True 0 sign mismatches
+== baseline again
+  L27 dt2b_sym : RESULT PASS:
+  R22 indep    : RESULT PASS annals=True mirror=True 0 sign mismatches
