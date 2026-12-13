@@ -1,0 +1,14 @@
+r9_xcheck.py: 4024 circles with 1 < c <= 1500 (tiles: analysis/referee_8/ref8_tiles.py)
+  Ford lattice algebra: v13 = +q1, v32 = -i q2 for all 1 <= q1, q2 < 60 (3481 pairs)
+  diamond: (E) holds; vertex-form isolatetwin holds: 48
+  diamond: no overlap: 2
+  diamond: overlap, |X| = 2, X = {x, rho x}, X = Step-2 change vertices, shape ok: 48
+  ford: (E) holds; vertex-form isolatetwin FAILS: 896
+  ford: no overlap: 2
+  ford: overlap, |X| = 2, X = {x, rho x}, X = Step-2 change vertices, shape ok: 896
+  general, c4 = 0: vertex-form isolatetwin at the degenerate point holds: 268
+  general: (E) holds; vertex-form isolatetwin holds: 2808
+  general: no overlap: 268
+  general: overlap, |X| = 2, X = {x, rho x}, X = Step-2 change vertices, shape ok: 2808
+RESULT: PASS
+EXIT 0
