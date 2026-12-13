@@ -64,7 +64,7 @@ def solutions(W,a1,b1,A1,B1):
                 assert rungv(a,b,A,B)==0
                 sols.append((a,b,A,B))
     return sorted(set(sols)), N
-F=[json.loads(l) for l in gzip.open(os.path.join(here,'data','feats.jsonl.gz'),'rt')]
+F=[d for d in (json.loads(l) for l in gzip.open(os.path.join(here,'data','feats.jsonl.gz'),'rt')) if d['W']<=int(os.environ.get('L31_WMAX','99999'))]  # L31_WMAX=1479 restricts to the earlier table
 stat=defaultdict(lambda: defaultdict(int)); detail={}
 ident=defaultdict(int)
 for d in F:
@@ -85,6 +85,7 @@ for d in F:
         ident['P chain cross row = midpoint of wall rows']+= (A1-A)*2 == -(B+B1-1)
         ident['Y chain cross column = midpoint of wall columns']+= (b1-b)*2 == -(a+a1+1)
         ident['n']+=1
+        if W in (600,1000,3001): print(f'  W={W} k={k}: level k {(a,b,A,B)}, level k+1 {(a1,b1,A1,B1)}; P cross row A1-A = {A1-A} = -(B+B1-1)/2 = {-(B+B1-1)/2}; Y cross column b1-b = {b1-b} = -(a+a1+1)/2 = {-(a+a1+1)/2}')
         sols,N=solutions(W,a1,b1,A1,B1)
         st=stat[k]; st['tested']+=1
         if N==0:
@@ -112,3 +113,17 @@ for (W,k),(N,nf,nw,tr,fl) in sorted(detail.items()):
 m={A1_:b1_,B1_:a1_+1}
 print('[proved] N on a mirror level k+1:',sp.expand((P.coeff_monomial(a_)**2-P.coeff_monomial(B_)**2-28*P.coeff_monomial(1)).subs(m)),
       '; rung on B = a + 1:',sp.expand(rung.subs(m).subs(B_,a_+1)))
+# Per-family check of the identification at W = 600, 1000 (chain zero saddle between tangent cells of levels k, k+1,
+# without the rung): the cross point equals the midpoint of the two wall contacts, exactly.
+print('per-family chain contacts at W = 600, 1000 (tangent cells, exact zero saddle e_k - e_{k+1} = da * db):')
+for d in F:
+    if d['W'] not in (600,1000): continue
+    for f in 'YP':
+        for k in range(0,9):
+            for (a,b) in tcells(d,f,k):
+                for (a1,b1) in tcells(d,f,k+1):
+                    e=T(-a-1) if f=='Y' else T(-b); e1=T(-a1-1) if f=='Y' else T(-b1)
+                    if e-e1!=(a-a1)*(b-b1): continue
+                    X,Y=b1-b,a1-a     # cross point (x, y) of the zero saddle in cell coordinates
+                    if f=='Y': print(f"  W={d['W']} Y{k}-Y{k+1}: cells {(a,b)} {(a1,b1)}; cross point {(X,Y)}; wall contacts x = {-a}, {-a1}; midpoint form X = -(a+a1+1)/2: {X==-(a+a1+1)/2}")
+                    else: print(f"  W={d['W']} P{k}-P{k+1}: cells {(a,b)} {(a1,b1)}; cross point {(X,Y)}; wall contacts y = {-b}, {-b1}; midpoint form Y = -(b+b1-1)/2: {Y==-(b+b1-1)/2}")

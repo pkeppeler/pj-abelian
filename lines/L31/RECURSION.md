@@ -94,7 +94,9 @@ piece).
   `w600_contacts.py` and `w600_overdet.py` (read L29's lines/L29/data/w600_pieces.json; 5 min), `q2_extract.py`,
   `big_check.py` (W = 4800, 15 min).
 * Top-step checks (sec. 2.7): `top_step.py` [--extracted], `top_rules.py`, `combine.py`, `sidecell.py`, `minaxis.py`
-  (each a few minutes on the full table); `axisfill.py` (W = 1000 survivors, 3 min); `selectfill.py [Wmax]`.
+  (each a few minutes on the full table); `axisfill.py` (W = 1000 survivors, 3 min); `selectfill.py [Wmax]`;
+  `selfpin.py` (2 s). Logs of each run are in `logs/` (`*_full.log` on 3..2964; `*_1479.log` with `L31_WMAX=1479`,
+  which restricts any of these scripts to the earlier table 3..1479).
 * Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`, `units.py` (needs `pip install cypari2`).
 * Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
   (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
@@ -245,6 +247,10 @@ piece).
     among them, never unique. Only 6, 23, 26 widths tested at these levels (the top levels mostly involve defect
     cells, so the plain tangent hypotheses fail).
   - The counts do not shrink with k; at depth they grow like W (one free integer per level).
+* Per-family check at W = 600 and 1000 (chain contacts only, no rung; logs/selfpin.log): all 15 exact chain zero
+  saddles between tangent cells (Y0-Y1 .. Y4-Y5, P0-P1 .. P4-P5) have their cross point at the midpoint form. In L24's
+  terms Y_c = a_{k+1} - a_k (P cells' x-slopes) = -(b_k + b_{k+1} - 1)/2 (their wall rows). So Y_c ties a_k to the
+  wall rows; given level k+1, a_k and b_k carry the same single free integer.
 * Verdict [cert]: the self-pin is not overdetermined. Wall touching (taken as a law, L24's [cert 91/91]) plus all
   zero-saddle contacts leaves exactly the one free integer per level of sec. 2.4. In particular, the claim that wall
   touching at level k+1 pins a_k given the levels below is false in the integer model: at W = 1000, k = 4, 489
@@ -518,6 +524,11 @@ piece).
         (control). Since the window centres step by the half-size, no removable set fits in a box of about
         r x r crossing the mirror line, r = 192 resp. 128: the smallest refutation spans >= ~0.13-0.19 W in both
         directions, i.e. Theta(W^2) cells at this width, matching the Theta(W^2) fill region of the blind no-go.
+      - Which level: on the centre column rows 1..b = 189 belong to Y0 (n_j = 2 block), rows b+1..c to P0. Row 146
+        = true yd + 1 lies in Y0's block, between its two cells (top cell and below-cell). So the top step is the
+        choice of Y0's cell structure, level 0 of the Y ladder. All three candidates satisfy T_0, T_1, the Y0-Y1
+        chain saddle (hence M_0, sec. 2.4b) and the Y0-P0 rung. So the minimality that decides them is NOT L24's
+        (M_0): (M_0) holds for all three.
       - Consequence [cert at W = 1000]: the "missing datum" asked for is not a piece at a cell. It is the global
         least-ness of the fill, and it is visible only through a removable set of diameter >= ~W/7.
     - **Selection by completion: the least passing axis column** [proved; checked on the table] (`minaxis.py`,

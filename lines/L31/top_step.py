@@ -69,7 +69,7 @@ args=[a for a in sys.argv[1:] if a not in ('--nosum','--extracted')]; SUMID='--n
 if args and args[0]=='--feats': Fs=[json.load(open(args[1]))]
 else:
     Fall=[json.loads(l) for l in gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','feats.jsonl.gz'),'rt')]
-    Fs=[d for d in Fall if (not args or str(d['W']) in args)]
+    Fs=[d for d in Fall if (not args or str(d['W']) in args) and d['W']<=int(os.environ.get('L31_WMAX','99999'))]
 C=Counter(); ex=[]
 for d in Fs:
     if d['W']<60 and len(Fs)>5: continue

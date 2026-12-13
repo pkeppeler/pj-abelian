@@ -15,7 +15,7 @@ src=open(os.path.join(here,'top_step.py')).read().split("args=[a for")[0]
 SUMID=True; CHAIN=True
 exec(src)
 T=lambda n:n*(n+1)//2
-F=[json.loads(l) for l in gzip.open(os.path.join(here,'data','feats.jsonl.gz'),'rt')]
+F=[d for d in (json.loads(l) for l in gzip.open(os.path.join(here,'data','feats.jsonl.gz'),'rt')) if d['W']<=int(os.environ.get('L31_WMAX','99999'))]  # L31_WMAX=1479 restricts to the earlier table
 def tops(d,chain):
     W=d['W']; xc=W//2+1
     if not chain:

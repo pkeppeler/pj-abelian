@@ -11,7 +11,7 @@ SUMID=True; CHAIN=True
 exec(src)
 T=lambda n:n*(n+1)//2
 zs=lambda A,B: A[2]-B[2]==(A[0]-B[0])*(A[1]-B[1])
-F=[json.loads(l) for l in gzip.open(os.path.join(here,'data','feats.jsonl.gz'),'rt')]
+F=[d for d in (json.loads(l) for l in gzip.open(os.path.join(here,'data','feats.jsonl.gz'),'rt')) if d['W']<=int(os.environ.get('L31_WMAX','99999'))]  # L31_WMAX=1479 restricts to the earlier table
 for mode in (False,True):
     C=Counter(); fails=[]
     for d in F:

@@ -88,3 +88,39 @@ for (b,yd,cp) in cands:
                 if n: found=(r,yc,n); break
             if found: break
         print(f'   smallest scanned window holding a removable set: half-size {found[0]} at axis row {found[1]} (largest removable subset {found[2]} cells)' if found else '   no removable set in windows up to half-size 256')
+    if os.environ.get('AXISFILL_PIECES')=='1':
+        # Piece count of the candidate on its LARGEST removable set (pruning over the whole computed domain), against the
+        # same count for v_inf on the same set. Proxy for "pieces": connected components of constant local Hessian
+        # (dxx, dyy, dxy) of the function; ladder pieces are large components, Ford/Farey pieces (non-integer Hessian)
+        # appear as periodic mosaics of small components, so components of area >= 8 are reported separately.
+        from scipy import ndimage
+        U=np.zeros((Hh+2,W+2),dtype=np.int64); U[:,:xc+1]=G[:,:xc+1]; U[:,xc+1:W+1]=G[:,1:W//2][:,::-1]
+        U[0,1:W+1]=[g(x) for x in range(1,W+1)]
+        V=np.zeros_like(U); V[0,1:W+1]=U[0,1:W+1]; m=min(c,Hh+1); V[1:m+1,1:W+1]=v[:m]
+        lapU=np.zeros_like(U); lapU[1:-1,1:-1]=U[:-2,1:-1]+U[2:,1:-1]+U[1:-1,:-2]+U[1:-1,2:]-4*U[1:-1,1:-1]
+        A=(U>=1); A[0,:]=False; A[:,0]=False; A[:,W+1:]=False; A[-1,:]=False; sl=1-lapU
+        while True:
+            out=4-(np.roll(A,1,0).astype(int)+np.roll(A,-1,0)+np.roll(A,1,1)+np.roll(A,-1,1))
+            bad=A&(sl<out)
+            if not bad.any(): break
+            A&=~bad
+        def hess(Z):
+            H=np.zeros(Z.shape+(3,),dtype=np.int64)
+            H[1:-1,1:-1,0]=Z[1:-1,:-2]+Z[1:-1,2:]-2*Z[1:-1,1:-1]; H[1:-1,1:-1,1]=Z[:-2,1:-1]+Z[2:,1:-1]-2*Z[1:-1,1:-1]
+            H[1:-1,1:-1,2]=Z[2:,2:]-Z[2:,1:-1]-Z[1:-1,2:]+Z[1:-1,1:-1]
+            return H
+        def pieces(Z,mask):
+            H=hess(Z); key=(H[...,0]+8)*10000+(H[...,1]+8)*100+(H[...,2]+50)
+            n=0; big=0; bigarea=0
+            for kv in np.unique(key[mask]):
+                lab,nl=ndimage.label(mask&(key==kv)); n+=nl
+                if nl:
+                    sz=np.bincount(lab.ravel())[1:]; big+=int((sz>=8).sum()); bigarea+=int(sz[sz>=8].sum())
+            return n,big,bigarea
+        ys,xs=np.nonzero(A)
+        if len(ys)==0: print('   largest removable set: empty (candidate is least)')
+        else:
+            print(f'   largest removable set: {int(A.sum())} cells, rows {ys.min()}..{ys.max()}, columns {xs.min()}..{xs.max()}, components {ndimage.label(A)[1]}')
+            for name,Z in (('candidate',U),('v_inf',V)):
+                n,big,ba=pieces(Z,A); print(f'   constant-Hessian components of {name} on it: {n} (area >= 8: {big}, covering {ba} cells)')
+            n,big,ba=pieces(V,np.ones_like(A)&(V>0)); print(f'   for scale, v_inf on its whole support: {n} components (area >= 8: {big}, covering {ba})')
