@@ -1,0 +1,32 @@
+c4z3.py: IDENTICAL to c4z3.log
+c4z_derive.py: IDENTICAL to c4z_derive.log
+ef_sym.py: IDENTICAL to ef_sym.log
+c4z_layout_600: IDENTICAL to c4z_layout_600.log
+jc_check_300: IDENTICAL to jc_check_300.log
+f1_ef4_300: IDENTICAL to f1_ef4_300.log
+f1_ef4_600: IDENTICAL to f1_ef4_600.log
+trace_rows_300: IDENTICAL to trace_rows_300.log
+trace_rows_600: IDENTICAL to trace_rows_600.log
+trace_rows_1500: IDENTICAL to trace_rows_1500.log
+c4z3 exit=0
+c4z_derive exit=0
+ef_sym exit=0
+c4z_layout_600 exit=0
+jc_check_300 exit=0
+f1_ef4_300 exit=0
+trace_rows_300 exit=0
+trace_rows_600 exit=0
+f1_ef4_600 exit=0
+trace_rows_1500 exit=0
+
+c4z3: 2.568 s
+c4z_derive: 2.921 s
+c4z_layout_600: 84.817 s
+ef_sym: 0.045 s
+f1_ef4_1500: 
+f1_ef4_300: 26.353 s
+f1_ef4_600: 186.214 s
+jc_check_300: 16.070 s
+trace_rows_1500: 85.469 s
+trace_rows_300: 1.523 s
+trace_rows_600: 7.190 s
