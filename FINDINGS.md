@@ -26,7 +26,10 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   - F1: the Ford-style one-round Step A fails at the c=12 diamond tile.
   - F2/F3: the union-of-copies form fails at c=24, where a Soddy-twin child is enclosed.
   - Both are mechanism failures, not counterexamples to (a2).
-- Not rerun by the orchestrator yet.
+- **Orchestrator rerun** (clean archive of 24b0a04):
+  - `chain.py 600`: PASS, 1228 circles, 116,972 clusters, chains up to 22 copies, matching the write-up's figures; 14 s.
+  - `stepA.py 300`: PASS, 498 circles, 16,746 clusters; 6 s.
+  - The c <= 1500 runs were not repeated.
 - **Referee 8** (session_01Vp5YgWQuKJCXgc1LtKZ2aY, branch claude/referee-8, full network) is auditing Lemma A, Theorem R, the Annals inputs and the certificates, with an independent check. It is also asked to try G2, G3 and G5 for single tiles from Annals Lemma 7.3.
 
 ## 2026-12-13 15:41Z (referee 7 ac3e9ee, merged): the Ford repair is correct; (a2) holds for all Ford circles
