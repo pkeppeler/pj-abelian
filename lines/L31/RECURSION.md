@@ -412,6 +412,18 @@ piece).
   - But this uses MY = T(b) - yd, which by L16's rule determines c on its own (T(c) < g - MY <= T(c+1)). So the upward
     pin reduces to pinning Y0's data (block end b and Y-defect yd) by Y0's contacts: the Y0-Y1 chain and the Y0-P0 rung
     at S(0). That is the same seam point L30 isolates.
+* **Y0's Y-defect row from the Y0-Y1 chain alone** [cert on the table 3..1479] (`ydpin.py`).
+  - The below-defect cell of Y0 has slopes (a0, b0 - 1). A zero saddle with a Y1 cell q fixes its constant, which gives
+    yd_cand(q) = e_B - T(-a0-1).
+  - Widths where Y0's centre-symmetric tangent cell (a0 = -xc) is in the extraction (291 widths with yd > 0):
+    - the true yd is a candidate in 262 (90%);
+    - the candidate set has 1, 2, 3, 4 elements in 146, 101, 32, 3 widths;
+    - it is exactly {yd} in 130 (45%).
+  - The other 386 widths fail only because the centre cells are missing from the extraction (a crease, dxx v = -2,
+    fails the 3x3-uniform criterion).
+  - Verdict: the chain pins yd up to a finite choice, namely which Y1 cell the below-cell touches (extra candidates
+    lie within a few rows). Choosing it needs a second contact. The natural one is the Y0-P0 rung at S(0), which also
+    sets the block end b. That is the shared target with L30.
 * Remaining candidates for the missing equation per level:
   - integrality of the generated Farey pieces (rational solutions with denominators q^2 must be compatible with the
     periodic part's residues);
