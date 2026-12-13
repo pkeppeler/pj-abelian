@@ -1,0 +1,8 @@
+   ('POS affine in k (series)', True) 16
+   ('POS n-independent per (label triple, k)', True) 12
+   ('W witnesses exist', True) 384
+   ('Z: pole version SAT (non-vacuity)', True) 16
+   ('Z: split-tip junction impossible', True) 16
+   ('encoding equals real tiles cell for cell', True) 384
+   ('model series', 16) 1
+RESULT PASS
