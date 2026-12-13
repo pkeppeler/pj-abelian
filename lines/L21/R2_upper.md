@@ -4,7 +4,9 @@ Task (orchestrator, after referee 10, `docs/referee_10.md`): for every circle P 
 x ∈ int T_P, Lap g_P(x) <= 1. The published route (Annals Lemma 10.3 via Lemma 10.2) is broken at k = 3, at
 same-sign k = 2 and at k = 2 on ∂T_1^±. L24 owns the lower bound (R3); this file is the upper bound (R2) only.
 
-Labels: [proved], [cited], [cert] as in `P1_single_tiles.md`. Status: **milestone 1, plan and reduction.**
+Labels: [proved], [cited], [cert] as in `P1_single_tiles.md`. Status: **milestone 2.** Route A (secs. 2-3): reduction
+to a domination property (D), [cert] but not proved. Route B (sec. 4): R3 + web lower bound + Mass Lemma ⟹ exact
+pattern ⟹ R2; the Mass Lemma is proved here.
 
 ## 0. Summary
 
@@ -120,3 +122,132 @@ Plan, in order:
 Risk: step 3 is the substance and I do not have it yet. Expect it to be about as hard as Annals' own sec. 9
 compatibility lemmas. It has one advantage over Lemma 10.2: the claim is an inequality that only needs one good
 piece, not an exact value.
+
+## 4. Route B: the lower bound forces the exact pattern (R3 + web lower bound ⟹ R2)
+
+This route is independent of (D). It shows that the lower bound L24 is working on, together with the web lower bound,
+already gives the exact Lemma 10.3 pattern, and hence R2. The new ingredient is a combinatorial **mass identity** for
+the pattern, proved below by Euler's formula.
+
+### 4.1 The pattern P_C
+
+For C ∈ B with c > 1, P_C is the function on foot(T_C) given by:
+- P_C = 1 on ∂T_C;
+- at x ∈ int T_C with k(x) >= 2: P_C(x) = 3 - k(x) - 1[x = cent T_C];
+- at the other interior points, x is interior to a non-degenerate subtile S (circle C_S, S = T_{C_S} + t), and
+  P_C(x) = P_{C_S}(x - t).
+
+Here k(x) is the number of non-degenerate subtiles whose footprint contains x. P_C is extended Λ_C-periodically.
+Base: P ≡ 1 for unit circles.
+
+Well defined [proved]:
+- A point interior to a subtile S lies in the footprint of no other subtile, except its T_1 partner when T_1^± overlap.
+  In that case it lies in int Q (Q = T_1^+ ∩ T_1^-), and both subtiles give P_{C_4} there, because Q is the same
+  C_4-piece of both (K1, `P2_stepB.md`).
+- So x interior to a subtile has k(x) <= 1, and the three clauses do not conflict.
+
+P_C <= 1 everywhere, by induction (3 - k - 1[cent] <= 1 for k >= 2). This is the pattern of `gtiles.lap_pattern` and
+`ref8_tiles.lap_pattern`.
+
+### 4.2 Mass Lemma [proved, given the cited inputs listed in the proof]
+
+**Mass Lemma.** For every C ∈ B with c >= 1: Σ_{x ∈ int T_C} (1 - P_C(x)) = c - 1. Equivalently, the sum of P_C over
+one period of Λ_C is 1.
+
+*Equivalence.* Λ_C has index c, so a period has c vertex classes. Interior vertices of T_C are pairwise inequivalent
+(a translate of an interior vertex is interior to a different tile), and every other class meets ∂T_C, where P = 1.
+So Σ_period P_C = c - Σ_{int T_C} (1 - P_C).
+
+*Proof.* Induction on c. For c = 1, int T is empty.
+
+For c > 1, let n be the number of non-degenerate subtiles, [Q] = 1 if T_1^± overlap (else 0),
+W = int T_0 \ ∪_S int S, and c_0 = cent(T_0).
+- Interior points of subtiles. The only vertices interior to two subtiles are those of int Q, where the values agree
+  (4.1). By induction, applied to each subtile and to Q (a tile of C_4):
+  Σ_{x ∈ ∪ int S} (1 - P) = Σ_S (c_S - 1) - [Q](c_4 - 1) = c - n + [Q].
+  This uses |T_0| = Σ_S |S| - [Q]|Q|, since the only overlap is Q (K1), and |T_0| = c (Lemma 7.3 T1) [cited].
+- Points of W. Here 1 - P = k - 2 + 1[x = c_0].
+- So the claim is equivalent to
+  (J)  Σ_{x ∈ W} (k(x) - 2) + 1[c_0 ∈ W] = n - 1 - [Q].
+- The centre.
+  - With overlap, c_0 ∈ int Q (`P1_single_tiles.md`, Lemma P1-core Step 0), so c_0 ∉ W.
+  - Without overlap, c_0 is a vertex and lies in W. T_0 is 90°-symmetric (T2) [cited], so c_0 is a vertex or a
+    square centre. A square centred at c_0 would be ρ-invariant and lie in a single subtile (no overlap). That subtile
+    S would satisfy ρS ∩ S ≠ ∅, but ρS is S's partner, which S does not overlap. So c_0 is a vertex. It is interior to
+    no subtile by the same argument, hence c_0 ∈ W.
+  - So (J) is equivalent, in both cases, to the **junction count**
+    (J')  Σ_{x ∈ W} (k(x) - 2) = n - 2.
+
+*Proof of (J').* Regions:
+- with overlap: A = T_1^+ \ Q, B = T_1^- \ Q, Q, and the other subtiles, so r = n + 1 regions;
+- without overlap: the n subtiles.
+
+The regions partition T_0 into pinch-free discs (P1 inputs (a)-(c), Fact 1). Let H be the plane graph of the lattice
+edges whose two squares lie in different regions, or one in T_0 and one outside.
+
+1. *Faces.* Each region's interior is an open disc containing no edge or vertex of H. A vertex all of whose four
+   squares lie in one region has no H-edge. So the faces of H are the r region interiors and the outer face.
+2. *H is connected.* Every region other than Q touches ∂T_0 (step 4), and ∂Q meets ∂A. So Euler gives
+   V_H - E_H + r + 1 = 2, i.e. Σ_{v ∈ V_H} (deg_H v - 2) = 2r - 2.
+3. *Degrees.*
+   - For x ∈ W off foot(Q): the squares at x lie in k(x) regions, each forming one arc (pinch-free), so
+     deg_H x = k(x).
+   - For x ∈ W ∩ foot(Q), there are exactly two such points, the change vertices of P1 (P1 Lemma P1-core, and
+     step 4 below puts them in int T_0). Around x the regions are Q, A, (possibly one other subtile), B, while
+     the subtiles through x are T_1^+, T_1^- and that other subtile. So deg_H x = k(x) + 1.
+   - At the other vertices of ∂Q (interior to T_1^+ or T_1^-, P1 Step 3): deg_H = 2.
+   - There are no other H-vertices in int T_0. A vertex of int T_0 on H not in W is interior to some subtile, hence
+     interior to T_1^± and on ∂Q.
+   - Summing: Σ_W (k - 2) + 2[Q] + D = 2r - 2, where D = Σ_{v ∈ ∂T_0} (deg_H v - 2).
+4. *Boundary.*
+   - (i) foot(Q) ⊂ int T_0: in the general case by Claim `c.isolatetwin` (vertex form, its exception being vacuous,
+     referee 9 F4) [cited]; for Ford and diamond by the shape lemmas [proved].
+   - (ii) Every region R ≠ Q has a square with a vertex on ∂T_0: G3 for single tiles (referee 8 sec. 6, from T1), plus
+     (i) for R = A, B.
+   - (iii) Each such R occupies exactly one run of the cyclic sequence of T_0-squares met when walking around ∂T_0.
+     Suppose R occupies two runs, separated on both sides by squares u_1, u_2 ∉ R. An edge path in R between squares of
+     the two runs, closed off by half-segments to boundary vertices v_1, v_2 of those squares, is a crosscut of the disc
+     I(T_0). It separates u_1 from u_2. Its interior points are centres of R-squares or midpoints of R-R edges, which no
+     edge path in T_0 \ R passes through. So T_0 \ R is not edge-connected. But T_0 \ R is a tile: Lemma 7.3 T1 for
+     R = T_i^± [cited]; for R = A, B the overlapping-index version T_0 \ (T_1^+ \ Q_4^-), which Annals' proof of T1
+     gives (referee 9 sec. 2) [cited]; for Ford and diamond by the shape lemmas. Contradiction.
+   - deg_H v - 2 at a boundary vertex is the number of region changes among the T_0-squares at v. Hence D = the number
+     of runs = the number of regions other than Q = n.
+5. So Σ_W (k - 2) = 2r - 2 - 2[Q] - n = 2(n + [Q]) - 2 - 2[Q] - n = n - 2. ∎
+
+[cert] (`mass_check.py`, both backends, all circles with c <= 1500): the identity itself (M0), the junction count
+(M1), the degree facts (E1), foot(Q) ⊂ int T_0 (E2), D = n (E3), and the Euler count (E4).
+
+### 4.3 Theorem R2-B
+
+**Theorem R2-B [proved, given the hypotheses].** Suppose that, for every C ∈ B with c > 1:
+- (LB1) Lap g_C(x) >= 3 - k(x) - 1[x = cent T_C] at every x ∈ int T_C with k(x) >= 2. This is L24's R3, the lower
+  half of Lemma 10.3.
+- (LB2) Lap g_C >= 1 on ∂T_C. This is the web lower bound, input (W1) of the Lemma BR' reduction (`P3_chains.md`
+  sec. 4, item 6).
+
+Suppose also the cited inputs:
+- the sec. 9 restriction (g_C on foot(S) is g_{C_S}(· - t) plus affine, for every subtile S);
+- the quasi-periodicity g_C(x + λ) = g_C(x) + x·A_C λ + g_C(λ) for λ ∈ Λ_C (Annals (1.5) / Lemma 10.1; L23
+  line-checked 10.1);
+- Thm 7.4, Lemma 7.3, and the inputs of the Mass Lemma.
+
+Then Lap g_C = P_C on all of Z^2, for every C ∈ B. In particular Lap g_C <= 1 everywhere (R2 and (a1)), and the
+statement of Lemma 10.3 holds.
+
+*Proof.* Induction on c. For c = 1, Lap g_C ≡ 1 = P_C, by quasi-periodicity with Λ = Z^2 and c·tr A_C = 1. Let c > 1.
+- **Lap g_C >= P_C pointwise.** On ∂T_C, by (LB2). At k >= 2 points, by (LB1). At an x interior to a subtile S (shift
+  t): N̄(x) ⊂ foot(S), so Lap g_C(x) = Lap g_{C_S}(x - t) by the restriction, = P_{C_S}(x - t) by induction (exact),
+  = P_C(x) by definition. Both sides are Λ_C-periodic (Lemma 10.1), so the inequality holds everywhere.
+- **Equal sums.** Put h = g_C - q_{A_C}, with q_A(x) = x^t A x / 2 and Lap q_A ≡ tr A_C = 1/c. Quasi-periodicity gives
+  h(x + λ) - h(x) = g_C(λ) - q_A(λ), independent of x and additive in λ. So h is a Λ-periodic function plus a linear
+  function, and Σ_period Lap h = 0. Hence Σ_period Lap g_C = c·tr A_C = 1. By the Mass Lemma, Σ_period P_C = 1.
+- A nonnegative periodic function with zero sum over a period vanishes, so Lap g_C = P_C. Since P_C <= 1, R2
+  follows. ∎
+
+**Consequences.**
+- R2 is a corollary of R3 together with the web lower bound (LB2). LB2 is already an input of (a2).
+- With route B, the lower and upper halves of the main theorem need the same two Laplacian inputs, (LB1) and (LB2),
+  plus the exact restriction at k <= 1 points.
+- If L24 proves (LB1) and (LB2), the full Lemma 10.3 statement follows for every circle. Route A (sec. 2-3,
+  domination) then becomes a cross-check rather than a necessity.
