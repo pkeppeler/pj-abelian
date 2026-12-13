@@ -1,0 +1,62 @@
+   ('A kind', 'D', 'Y_D depth below A', 0) 136
+   ('A kind', 'F', 'Y_D depth below A', None) 520
+   ('A kind', 'g', 'Y_D depth below A', 1) 64
+   ('A kind', 'g', 'Y_D depth below A', None) 432
+   ('A_j is a tower piece', True) 1344
+   ('DIAMOND-centred terminal, A_n = Ford c=4', 'T4', 's%2', 1, 'split', 'same-sign') 32
+   ('DIAMOND-centred terminal, A_n = Ford c=4', 'T5', 's%2', 0, 'split', 'same-sign') 96
+   ('FORD split signs same', True) 832
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', False, 'T4', 's%2', 1, 'A-squares in', 'two pieces (split)') 368
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', False, 'T5', 's%2', 0, 'A-squares in', 'two pieces (split)') 80
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', True, 'T4', 's%2', 1, 'A-squares in', 'two pieces (split)') 368
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', True, 'T5', 's%2', 0, 'A-squares in', 'two pieces (split)') 16
+   ('N1 exactly one member holds both A-squares', True) 1344
+   ('N2 A_j+1 inside A_j', True) 1344
+   ('N3 members own the four squares at x once each', True) 1344
+   ('N4 first strict step: A_j+1 is a Def 9.3 piece of A_j', True) 640
+   ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c=12', 'split tile c=4', 'same sign', 'both partners') 96
+   ('POST-DIAMOND split (EF-4)', 'T4', 's%2', 1, 'Q c>12', 'split tile c=4', 'same sign', 'both partners') 96
+   ('ROW PATH', ('T4 odd s [terminal]',)) 960
+   ('ROW PATH', ('T4 odd s', 'T5 [terminal]')) 192
+   ('Y_D exit', 'Y_D depth', 0, 'E1 (A_j a piece of Y_D, both squares in it)') 40
+   ('Y_D exit', 'Y_D depth', 0, 'E2: Y_D in terminal T4 s%2=1, pole') 96
+   ('Y_D exit', 'Y_D depth', 1, 'E2: Y_D in terminal T4 s%2=1, pole') 64
+   ('Y_D parent kind', 'T0 (generic)') 136
+   ('Y_D parent kind', 'g') 64
+   ('first strict step at level', 0, 'A_j+1 kind', 'D') 96
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=16)') 56
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=25)') 72
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=36)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=4)') 128
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=49)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=64)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=9)') 120
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=28)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=33)') 32
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=4)') 32
+   ('first strict step at level', 1, 'A_j+1 kind', 'F(c=9)') 32
+   ('first strict step: A_j is A itself', False) 56
+   ('first strict step: A_j is A itself', True) 584
+   ('row types used (any even-s T4 / overlap?)', False, False) 1152
+   ('row', 'T4 odd s [terminal]') 960
+   ('row', 'T4 odd s') 192
+   ('row', 'T5 [terminal]') 192
+   ('terminal', 'Diamond') 320
+   ('terminal', 'Ford') 832
+   ('terminal: kind of A_n', 'D', 'terminal Q', 'Diamond') 192
+   ('terminal: kind of A_n', 'F', 'terminal Q', 'Diamond') 128
+   ('terminal: kind of A_n', 'F', 'terminal Q', 'Ford') 832
+   chains started 1152
+   chains terminal 1152
+GATE every chain terminal True
+GATE Ford terminals witnessed (both T4 odd s and T5 even s) True
+GATE every Ford terminal splits True
+GATE every Ford split same-sign (and some witnessed) True
+GATE Y_D exits witnessed: E1 and E2 True
+GATE every E2 exit a pole True
+GATE Y_D always reached True
+GATE no even-s T4 / overlap-adjacent row (and rows witnessed) True
+GATE tower walk: A_j always a tower piece True
+GATE Diamond-centred terminals with A_n = c4 Ford: witnessed, all split same-sign (11.21(b)) True
+GATE L24: post-Diamond splits witnessed, all c=4 same-sign with both (EF-4) partners True
+RESULT PASS
