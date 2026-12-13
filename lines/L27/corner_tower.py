@@ -24,23 +24,28 @@ UNIT_E = [(1, 0), (0, 1), (1, 1)]
 
 def _cr(u, v): return u[0] * v[1] - u[1] * v[0]
 
-def unit_diag(C):
-    """the diagonal lattice-adjacency vector of a unit circle C = (1, 1 + 2z): 1 + i for z_i even ((1,1)),
-    1 - i for z_i odd ((1, 1+2i)). Found in L27 UPRIME.md: with the other diagonal, some interior string tiles are not
-    unit pieces of C."""
-    zi = C[1][1] // 2
-    return (1, 1) if zi % 2 == 0 else (1, -1)
+def unit_diag(C, C0):
+    """diagonal lattice-adjacency vector of a unit circle C = (1, w) used as a parent of C0 = (c0, w0).
+    Invariant rule (R14 sec. 14): delta^2 = w_U - w_C, where U is the unit circle tangent to C that bounds C0's gap,
+    i.e. U = C + 2i if C0's centre w0/c0 lies above C's centre (Im), and C - 2i if below. So delta = 1 + i (above)
+    or 1 - i (below), up to sign. (On the z = 0 class this agrees with the earlier parity rule: (1,1) -> 1+i,
+    (1,1+2i) -> 1-i.)"""
+    from fractions import Fraction as _Fr
+    above = _Fr(C0[1][1], C0[0]) > C[1][1]
+    assert _Fr(C0[1][1], C0[0]) != C[1][1], ("C0 level with its unit parent", C, C0)
+    return (1, 1) if above else (1, -1)
 
-def ct_edges(quads, C):
-    """lattice-adjacency edge vectors of Lambda_C (undoubled): +-vi0(C); units: +-1, +-i, +-unit_diag(C)."""
-    base = [(1, 0), (0, 1), unit_diag(C)] if C[0] == 1 else list(AO.vi0(quads[C])[0])
+def ct_edges(quads, C, C0=None):
+    """lattice-adjacency edge vectors of Lambda_C (undoubled): +-vi0(C); units (C a parent of C0): +-1, +-i,
+    +-unit_diag(C, C0)."""
+    base = [(1, 0), (0, 1), unit_diag(C, C0)] if C[0] == 1 else list(AO.vi0(quads[C])[0])
     return base + [gk(-1, e) for e in base]
 
-def ct_string(quads, C, Dm, Dp):
+def ct_string(quads, C, Dm, Dp, C0=None):
     """the unique simple string from doubled centroid Dm to Dp in the lattice-adjacency graph of Lambda_C
     (STRINGS.md (U)/Corollary): list of doubled centroids, Dm first, Dp last. Asserts it is a lattice path."""
     d = gs(Dp, Dm)
-    E2 = [gk(2, e) for e in ct_edges(quads, C)]
+    E2 = [gk(2, e) for e in ct_edges(quads, C, C0)]
     m = max(_cr(d, e) for e in E2)
     es = [e for e in E2 if _cr(d, e) == m][0]
     D = lambda P: _cr(d, gs(P, Dm))
@@ -79,7 +84,7 @@ def ct_predict(quads, units, get, q, k, s0):
     if Ci[0] == 0: return None
     u = q.nb[k][0]
     Dm = ga(q.D, gs(u, gi(u))); Dp = ga(q.D, ga(u, gi(u)))
-    path = ct_string(quads, Ci, Dm, Dp)
+    path = ct_string(quads, Ci, Dm, Dp, q.C)
     hit = []
     for j, Dc in enumerate(path[1:-1], 1):
         t, sqs = ct_tile_at(get, units, Ci, Dc)

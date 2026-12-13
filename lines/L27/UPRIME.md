@@ -11,10 +11,18 @@ Labels: [proved], [cited], [cert]. Script: `uprime_check.py K` (log `uprime_chec
 
 ## 0. Result
 
-**A correction first [cert].** For c_i = 1 the lattice-adjacency graph of R14-1 must use the unit circle's own
-diagonal:
-- for C_i = (1, 1): edges ±1, ±i, ±(1 + i);
-- for C_i = (1, 1 + 2i): edges ±1, ±i, ±(1 - i).
+**A correction first [cert].** For c_i = 1 the lattice-adjacency graph of R14-1 must use the right diagonal δ.
+Edges are ±1, ±i, ±δ, where, in the translation-invariant form (R14 sec. 14):
+
+    δ = ±v(U, C_i), with δ^2 = w_U - w_i, where U is the unit circle tangent to C_i that bounds C0's gap.
+
+That is, U = C_i + 2i if C0's centre w0/c0 lies above C_i's centre, and U = C_i - 2i if below; so δ = 1 + i or 1 - i
+respectively. On the z = 0 class, which is all that occurs to c = 600 (420 of 420 instances), this means:
+- C_i = (1, 1): C0 is always above, so δ = 1 + i;
+- C_i = (1, 1 + 2i): C0 is always below, so δ = 1 - i.
+
+An earlier version keyed on the parity of Im z, which is not invariant under the symmetry z ↦ z + i (R14). The code
+(`corner_tower.unit_diag(C, C0)`) now uses the invariant rule. corner_tower 300 and uprime_check 300 are unchanged.
 
 With one diagonal for both circles, as in L23 10.8's G1, the string from R^- to R^+ contains tiles that are NOT unit
 pieces of C_i in exactly half of the cases:
