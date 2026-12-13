@@ -290,3 +290,24 @@ bookkeeping (FIX 3, 4, 6).
 
 Usage: `python3 r20_fe_signed.py <repo>/lines/L23`, `python3 r20_mutants.py <repo> 600`,
 `python3 r20_val_eps.py <repo>/lines/L23 1500`, with `<repo>` a clean archive. Nothing in lines/ is written.
+
+## 6. Follow-up: can referee_16 sec. 6's flag on T6 at Ford be lifted? (after L23 M57, ef0bcec / 2c451fa)
+
+Rerun: `annals_fordbase.py 1500` from a clean archive of 2c451fa is IDENTICAL to its log (eta = -1: 448,
+eta = +1: 448, DD 9024 under the accepted map only).
+
+**Answer: yes, in the EDGE sense, for Ford circles with q2 >= 2 (T6's scope), no clause rests on [cert].**
+- First clause (a T piece shares a unit edge or a square only with figure-adjacent tiles). "Shares a unit edge" is
+  the same as "the closed intersection contains a segment of positive length", and "shares a square" the same as
+  "the interiors meet", because all corners are integers. Both are properties of the real arrangement, hence
+  order-type invariant, so INV and the exact cell enumeration do prove this clause for all q. The objects it uses are
+  the T pieces (SEQ) and the R tiles (RT), both [proved]; Q/S do not enter.
+- (b) and (c): by hand (sec. 3.5), with Q2+ and Q4- placed by DD [proved].
+- Mirror circles: the clauses are read through φ or σ∘φ. That transport is R16's (S2)-(S4) [proved], and RT shows
+  the mirror-type R tiles are the vsign = -1, ROT_MIRROR objects for all q.
+- Inputs that remain [cited]: the adjacency set E of Fig. f.righttile (parsed from the Annals figure; it is part of
+  T6's statement, not of its proof), Def. 7.1 / Lemma 5.1, and the successor rule. The q = 3 FE base is an exact
+  finite check.
+- Caveat, unchanged: in the VERTEX (footprint) sense the first clause fails at exactly the 4 single-vertex corners
+  (T1+/R22, T1-/R20, T2+/R13, T2-/R11). That negative is itself order-type invariant ("non-empty intersection" and
+  "a single point" are real-arrangement properties), so it holds for all q2 >= 2, not only to 1500.
