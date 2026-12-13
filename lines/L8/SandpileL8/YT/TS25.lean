@@ -184,4 +184,10 @@ theorem t1387 : TestN Qn25 Qd25 false false (-1) (.L 4) (.HL 2) (.L 4) (.R 2) 0 
 theorem t1388 : TestN Qn25 Qd25 false false (-1) (.L 4) (.HL 2) (.L 4) (.R 4) 0 0 0 0 :=
   testN_of .leaf piece25_ok (by decide +kernel) ok_L4 ok_HL2 ok_L4 ok_R4 wok_L4 wok_HL2 wok_L4 wok_R4
 
+theorem t3515 : TestP Qn25 Qd25 false false (1) (.P 6) (.P 1) (.P 6) (.HL 2) 0 0 0 0 :=
+  testP_of .leaf piece25_ok (by decide +kernel) ok_P6 ok_P1 ok_P6 ok_HL2 wok_P6 wok_P1 wok_P6 wok_HL2
+
+theorem t3516 : TestP Qn25 Qd25 false false (1) (.P 2) (.P 6) (.P 2) (.HL 2) 0 0 0 0 :=
+  testP_of .leaf piece25_ok (by decide +kernel) ok_P2 ok_P6 ok_P2 ok_HL2 wok_P2 wok_P6 wok_P2 wok_HL2
+
 end SandpileL8.YT

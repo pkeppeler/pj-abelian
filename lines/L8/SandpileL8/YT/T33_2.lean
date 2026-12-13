@@ -10,9 +10,6 @@ open SandpileL8.Checker SandpileL8.YTest SandpileL8.YPoints
 -- elaboration keeps memory flat (measured: 13.6 GB vs 5.8 GB peak for 100 instances, same time).
 set_option Elab.async false
 
-theorem t2961 : TestP Qn33 Qd33 false false (1) (.L 6) (.R 7) (.L 6) (.R 1) 0 0 0 0 :=
-  testP_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R7 ok_L6 ok_R1 wok_L6 wok_R7 wok_L6 wok_R1
-
 theorem t2964 : TestN Qn33 Qd33 false false (-1) (.L 6) (.R 5) (.L 6) (.L 1) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R5 ok_L6 ok_L1 wok_L6 wok_R5 wok_L6 wok_L1
 
@@ -21,9 +18,6 @@ theorem t2965 : TestN Qn33 Qd33 false false (-1) (.L 6) (.R 5) (.L 6) (.L 5) 0 0
 
 theorem t2966 : TestN Qn33 Qd33 false false (1) (.L 6) (.R 5) (.L 6) (.P 6) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R5 ok_L6 ok_P6 wok_L6 wok_R5 wok_L6 wok_P6
-
-theorem t2967 : TestP Qn33 Qd33 false false (1) (.L 6) (.R 5) (.L 6) (.P 6) 0 0 0 0 :=
-  testP_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R5 ok_L6 ok_P6 wok_L6 wok_R5 wok_L6 wok_P6
 
 theorem t2968 : TestN Qn33 Qd33 false false (-1) (.L 6) (.R 5) (.L 6) (.L 3) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R5 ok_L6 ok_L3 wok_L6 wok_R5 wok_L6 wok_L3
@@ -39,9 +33,6 @@ theorem t2971 : TestN Qn33 Qd33 false false (-1) (.L 6) (.P 6) (.L 6) (.L 1) 0 0
 
 theorem t2972 : TestN Qn33 Qd33 false false (1) (.L 6) (.P 6) (.L 6) (.R 7) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_P6 ok_L6 ok_R7 wok_L6 wok_P6 wok_L6 wok_R7
-
-theorem t2973 : TestP Qn33 Qd33 false false (1) (.L 6) (.P 6) (.L 6) (.R 7) 0 0 0 0 :=
-  testP_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_P6 ok_L6 ok_R7 wok_L6 wok_P6 wok_L6 wok_R7
 
 theorem t2974 : TestN Qn33 Qd33 false false (-1) (.L 6) (.P 6) (.L 6) (.L 5) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_P6 ok_L6 ok_L5 wok_L6 wok_P6 wok_L6 wok_L5
@@ -79,9 +70,6 @@ theorem t2984 : TestN Qn33 Qd33 false false (-1) (.L 6) (.R 3) (.L 6) (.L 4) 0 0
 theorem t2985 : TestN Qn33 Qd33 false false (1) (.L 6) (.R 3) (.L 6) (.R 4) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R3 ok_L6 ok_R4 wok_L6 wok_R3 wok_L6 wok_R4
 
-theorem t2986 : TestP Qn33 Qd33 false false (1) (.L 6) (.R 3) (.L 6) (.R 4) 0 0 0 0 :=
-  testP_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R3 ok_L6 ok_R4 wok_L6 wok_R3 wok_L6 wok_R4
-
 theorem t2987 : TestN Qn33 Qd33 false false (-1) (.L 6) (.R 2) (.L 6) (.L 1) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R2 ok_L6 ok_L1 wok_L6 wok_R2 wok_L6 wok_L1
 
@@ -100,9 +88,6 @@ theorem t2991 : TestN Qn33 Qd33 false false (-1) (.L 6) (.R 2) (.L 6) (.L 3) 0 0
 theorem t2992 : TestN Qn33 Qd33 false false (1) (.L 6) (.R 2) (.L 6) (.R 3) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R2 ok_L6 ok_R3 wok_L6 wok_R2 wok_L6 wok_R3
 
-theorem t2993 : TestP Qn33 Qd33 false false (1) (.L 6) (.R 2) (.L 6) (.R 3) 0 0 0 0 :=
-  testP_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R2 ok_L6 ok_R3 wok_L6 wok_R2 wok_L6 wok_R3
-
 theorem t2994 : TestN Qn33 Qd33 false false (-1) (.L 6) (.R 2) (.L 6) (.L 2) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R2 ok_L6 ok_L2 wok_L6 wok_R2 wok_L6 wok_L2
 
@@ -120,9 +105,6 @@ theorem t2998 : TestN Qn33 Qd33 false false (-1) (.L 6) (.R 4) (.L 6) (.L 5) 0 0
 
 theorem t2999 : TestN Qn33 Qd33 false false (1) (.L 6) (.R 4) (.L 6) (.R 5) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R4 ok_L6 ok_R5 wok_L6 wok_R4 wok_L6 wok_R5
-
-theorem t3000 : TestP Qn33 Qd33 false false (1) (.L 6) (.R 4) (.L 6) (.R 5) 0 0 0 0 :=
-  testP_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R4 ok_L6 ok_R5 wok_L6 wok_R4 wok_L6 wok_R5
 
 theorem t3001 : TestN Qn33 Qd33 false false (-1) (.L 6) (.R 4) (.L 6) (.P 0) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_L6 ok_R4 ok_L6 ok_P0 wok_L6 wok_R4 wok_L6 wok_P0
@@ -309,5 +291,23 @@ theorem t3071 : TestN Qn33 Qd33 false false (1) (.P 4) (.P 5) (.P 4) (.R 5) 0 0 
 
 theorem t3072 : TestN Qn33 Qd33 false false (1) (.P 4) (.P 5) (.P 4) (.P 0) 0 0 0 0 :=
   testN_of .leaf piece33_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_P0 wok_P4 wok_P5 wok_P4 wok_P0
+
+theorem t3073 : TestN Qn33 Qd33 false false (1) (.P 4) (.P 5) (.P 4) (.L 6) 0 0 0 0 :=
+  testN_of .leaf piece33_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_L6 wok_P4 wok_P5 wok_P4 wok_L6
+
+theorem t3074 : TestN Qn33 Qd33 false false (1) (.P 4) (.P 5) (.P 4) (.P 3) 0 0 0 0 :=
+  testN_of .leaf piece33_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_P3 wok_P4 wok_P5 wok_P4 wok_P3
+
+theorem t3075 : TestN Qn33 Qd33 false false (1) (.P 4) (.P 5) (.P 4) (.L 3) 0 0 0 0 :=
+  testN_of .leaf piece33_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_L3 wok_P4 wok_P5 wok_P4 wok_L3
+
+theorem t3076 : TestN Qn33 Qd33 false false (1) (.P 4) (.P 5) (.P 4) (.R 3) 0 0 0 0 :=
+  testN_of .leaf piece33_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_R3 wok_P4 wok_P5 wok_P4 wok_R3
+
+theorem t3077 : TestN Qn33 Qd33 false false (1) (.P 4) (.P 5) (.P 4) (.P 2) 0 0 0 0 :=
+  testN_of .leaf piece33_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_P2 wok_P4 wok_P5 wok_P4 wok_P2
+
+theorem t3078 : TestN Qn33 Qd33 false false (1) (.P 4) (.P 5) (.P 4) (.L 2) 0 0 0 0 :=
+  testN_of .leaf piece33_ok (by decide +kernel) ok_P4 ok_P5 ok_P4 ok_L2 wok_P4 wok_P5 wok_P4 wok_L2
 
 end SandpileL8.YT
