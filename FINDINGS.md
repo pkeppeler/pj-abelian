@@ -4,6 +4,68 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:07Z (L23 6f8d5f7 + 4624f4d + 6988f7a, L24 c157908..f791a15, L26 91c15e9..e4ae1b5, L27 41c9cd6; R14 launched): Lemma 8.1 repaired pending referee; the Lemma 10.3 core is the junction bound itself
+
+**Existence (USES row 15): the Lemma 8.1 concatenation is now proved, pending referee R14.**
+- Planar half (L27, STRINGS.md) [proved]:
+  - (U), (F), (S81c);
+  - the exact criterion: for det = 1, concatenation iff M on the string iff 0 < cross(M - A, e*) < cross(B - A, e*);
+  - ADJ.
+- Apollonian half (L23 REPORT sec. 10.7, M10) [proved]: (CROSS), T_i^- on the string, for EVERY slot i. The proof
+  is a mediant invariant of the Stern-Brocot descent around C_i:
+  - ALPHA: (alpha, beta) = (A - M, B - M) are the other two parent vectors, with definite signs.
+  - MOVE: the C_i-keeping children act on (a, b) = (alpha, -beta) as the mediant moves (a + b, b) and (a, a + b).
+  - BASE: the first step has (a, b) = (-e_{k+1}, e_{k+2}), two consecutive edge directions.
+  - So a and b stay in one closed sector, and det(a, b) is preserved: the triangle AMB is unimodular for free.
+  - CONE: then an edge direction lies strictly inside the angle AMB, and the Pick wedge reduction (10.6 step 2,
+    checked earlier) gives the crossing.
+  - This replaces the rank-by-rank route. Curvature order never enters, which matches M9's finding that it can't
+    decide the question.
+- Orchestrator checks:
+  - CONE by hand (Cramer: x = (m1 + m2)/D, y = (l1 + l2)/D);
+  - MOVE in (a, b) coordinates;
+  - reruns from a clean copy: annals_cross_sym.py 1500 (9,742 instances, UNI and MOVEN all pass) and
+    annals_crit3.py 1500 (L27's criterion 3 on all 9,742), both IDENTICAL.
+- Open, small: M10's scope is c_i > 1. Instances whose parent C_i is a base circle or line are outside the argument.
+  Whether Annals ever invokes 8.1 there is unchecked. L23 and R14 are checking it independently.
+- **R14 launched** (claude/referee-14, full network): referee STRINGS.md plus REPORT 10.6 step 2 and 10.7; list every
+  Annals invocation of 8.1 and whether the repaired statement covers it; machine-check concatenation from the
+  definition (graph search, not L27's closed form) to c >= 600.
+- If R14 passes, row 15 moves from BLOCKING to proved (modulo the base-instance item). Then existence of the integer
+  tile odometers for general c rests only on refereed lemmas plus the Annals statements we have rechecked.
+
+**Lemma 10.3 analytic core, corrected: the reduction through H(c) was circular at U.**
+- L24 (c157908) confirmed L26's warning. The F + (J) route to (LB) uses exactly one |D| <= 1 instance, and sometimes
+  one GA instance, at a point x ∈ U. Given GA, that instance IS (LB) at x.
+  - k3pair_circ.py 300: 100% of the instances used are at U (1,152 junctions + 52 centres).
+  - So F, SE-i (via F0) and |D| <= 1 at U are restatements of (LB) at U, not reductions of it. My earlier entries,
+    and the write-up, presented the analytic half as reduced to unit-level statements. At U that was wrong.
+- **Unit Lemma UL** (L24 LAP.md sec. 8.6):
+  - UL1 (tower): G_T(y) - G_U(y) = N_{T→U}(x, y), the number of same-sign Ford seam-end levels.
+  - UL2 (units): G_U(y) - G_V(y) + N_{A→U} ∈ {0, 1}.
+  - UL2': dev(U) is a directional second difference Δ_ee g(x) built from explicit unit quadratics at x - e, x, x + e.
+  - [cert] ulcheck.py 300: UL1 297,584 cases, UL2 379,000 cases, no failure. Orchestrator rerun IDENTICAL.
+- **L24 and L26 now agree** (L24 f791a15, L26 e4ae1b5 sec. 8):
+  - UL1 ⟺ SG at generic tiles, given FD-SG, by telescoping along the chain. Not checked by hand: levels where a
+    square lies in both T_1^± (overlap convention). There it is [cert] only.
+  - Generic SG ⟺ L26's (a) corner sign + (b) split equality G_S(z_in) = G_S'(z_in), via F0 [proved].
+  - **Lower half (sign) at U + Λ is non-circular.** L26's LS-red uses SG at the ancestors and MT0 (the R2 side,
+    Lap <= 1), never Lap g at U. cmp_ls.py 300 rerun IDENTICAL: not-phi ⇒ LS, 0 conflicts.
+  - **Upper half at U + Λ is the real open statement.** The F0 route supplies it only by assuming (LB). UL2' is the
+    non-circular form, and nothing proves it yet.
+- **The analytic core, final form:**
+  - (A1) SG at generic tiles, i.e. (a) + (b);
+  - (A2) the upper half of UL2 at U + Λ, proved from piece data only (unit Hessians and the affine data of the
+    recursion).
+  - R13 is ruling on whether this is non-circular, including whether MT0 at the top step depends on (LB) anywhere.
+- Reruns, all IDENTICAL from a clean copy: cmp_flux 300, cmp_cousin 150, cmp_recur 300, cmp_test 300,
+  cmp_extremum 300 8 (243 s), cmp_ls 300 3, ulcheck 300 2. k3pair_circ 300 is still running.
+
+**Honest status.**
+- Existence (combinatorial half): one referee away from closed.
+- Maximality (analytic half): two clean statements, (A1) and (A2), both [cert] to c = 300 with no failure, neither
+  proved. (A2) is the hard one. It is the junction bound, rephrased so that a proof cannot quietly assume it.
+
 ## 2026-12-13 18:00Z (L24 6635abc..8f0f73e, L26 af578a5 + 933677f, L21 6d3d412 + 253a11f, L27 dd04697; R13 launched): Ford/Diamond table proved; planar string lemmas proved; analytic core is one unit-level statement
 
 - **Theorem FD-SG [proved for all q and k, given FD-ID]** (LAP.md sec. 8.5). At a two-subtile seam end of a Ford or

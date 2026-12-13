@@ -40,16 +40,17 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
 | L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1-P3 DONE; Mass Lemma, (*) [proved, R12]; K2 handed to L25. SG M1 (6d3d412): independent SG cert, cross-web route fails, tower lemma [proved] => SG <=> SG-unit + FD. NOW: independent UL cert + locality test below lca |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M1-M8 merged; M9 (328c450): (CROSS) i=2,3 reduced to a wedge condition [proved via Pick]; strict-left + unimodular [proved]; rank table [cert 1500]; curvature order alone insufficient. NOW: the rank-2 and rank-3 tangency-order facts with exact sign bookkeeping (sector lemma in full); base-forest correspondence (low) |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M10 (4624f4d): (CROSS) proved for every slot by a mediant invariant (rerun IDENTICAL); M10b crit3 cert; Lemma 8.1 package with R14. Open: c_i <= 1 base instances; USES row 15 wording update; base-forest (low) |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1; d9dfc1b (SE); 2d5d0ba; e19bc04; d0c165d; 22f76d8 (automaton KILLED); 15a8769 (SE-inh, generic SE-cross = SG); 6635abc FD-SG [proved all q, k]; c3190a8 (unit-level base term needed; |D| <= 1 not needed). NOW: single Unit Lemma (UL) in LAP.md (non-circular, piece data only); prove UL by telescoping affine data from lca; H(c) 1500 certificates |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | c157908: F/(J) route circular at U (conceded). UL (sec. 8.6): UL1 = SG by telescoping; ulcheck 300 [cert], rerun IDENTICAL. Core: (A1) generic SG + (A2) upper half of UL2 at U from piece data. Working on (A2) |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | M1 (plan): single-piece principle, DIAG via Lemma 9.6, K2 by seam type (S/P/O), (M) via Lemma 8.2 faces. Owns K2 and (M) chain form alone now; L* must include same-circle unit pairs (L21 test). NOW: certify steps to 1500, write CHAINS.md |
-| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | af578a5: F0 [proved]; SE/SG one-exit [proved]; obstruction twin (local data insufficient); circularity warning at U. 933677f: SG open core = corner sign (a) + split pair bound (b). NOW: separating predicate for LS, proof under it; check (a)/(b) vs UL |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | DONE (dd04697): (U), (F), (S81c) [proved], exact criterion for concatenation, independent check to N = 20; Lean est. 300 (core) to 1000 lines |
+| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | LS-red (91c15e9): sign at U non-circular (rerun IDENTICAL). Sec. 8 (e4ae1b5): (a)+(b) = generic SG = UL1; upper half at U is not supplied by comparison |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | DONE (41c9cd6): (U), (F), (S81c), exact criterion, ADJ [proved]; strings_check 20 [cert]. Under review by R14 |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | RUNNING: audit of FD-SG, transports (SE-inh/SE-cross = SG), F0 + corollaries, tower lemma, (LB)-at-U chain and circularity |
+| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | RUNNING: referee of the Lemma 8.1 repair (L27 STRINGS.md + L23 REPORT 10.6 step 2, 10.7); invocation list; own machine check to c >= 600 |
 
 ---
 
@@ -465,3 +466,16 @@ M = (0,-1)). Existence of the tile odometers for general c (USES.md row 15) need
 - (S81c): concatenation at M, given that M is on the string and the triangle is unimodular.
 Deliverables: lines/L27/STRINGS.md (written proofs), strings_check.py (independent, to size 20), and a Lean
 feasibility note. Milestones: plan; (U)+(F) proved; (S81c) proved plus check.
+
+## R14: referee for the Lemma 8.1 repair  (branch `claude/referee-14`, full network)
+
+Annals' proof of Lemma 8.1 (string concatenation) is invalid (L23 REPORT 10.3). The repair:
+- L27 STRINGS.md: (U), (F), (S81c), the exact criterion, ADJ.
+- L23 REPORT 10.6 step 2 (Pick wedge reduction) and 10.7 (M10): (CROSS) for every slot, by a mediant invariant.
+
+R14 referees both halves (PASS / FIX / FAIL per item). It also:
+- lists every invocation of 8.1 in the Annals LaTeX and checks the repaired statement covers each one;
+- settles the c_i <= 1 scope item;
+- checks concatenation at T_i^- independently from the definition (graph search) to c >= 600.
+
+Deliverable: docs/referee_14.md, and analysis/referee_14/ for scripts and logs.
