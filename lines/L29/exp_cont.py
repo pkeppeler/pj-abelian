@@ -36,12 +36,12 @@ def match(cat, A, tol=1e-7):
     return None
 
 
-def build(W, U, H, cont, cat, delta, K, minpiece, maxpairs=3 * 10 ** 7, block=0, log=print):
+def build(W, U, H, cont, cat, delta, K, minpiece, maxpairs=3 * 10 ** 7, block=0, disk=None, log=print):
     Hq, Wq = U.shape
     L_ = W + 1
     PID = cont["PID"]; plist = cont["plist"]
     cnt = np.bincount(PID[PID >= 0].ravel(), minlength=len(plist))
-    Sy = System(W, H, Hq, Wq)
+    Sy = System(W, H, Hq, Wq, disk=disk)
     dom = np.zeros((Hq, Wq), bool)
     stats = dict(pieces_big=0, pieces_matched=0, cells_big=0, cells_matched=0, pieces_too_many_pairs=0)
     for pid in np.nonzero(cnt >= minpiece)[0]:
@@ -85,7 +85,7 @@ def score(Sy, k, G, U, pats, mincells=20):
     VG = Sy.G(k, np.full(Sy.n, np.int64(1) << 60))
     # attaining version per covered cell (one of them)
     cell_ver = {}
-    for gi, (cl, F) in enumerate(Sy.groups):
+    for gi, cl, F in Sy.iter_groups():
         v0 = Sy.gfirst[gi]
         for j in range(len(F)):
             att = (k[v0 + j] + F[j]) == VG[cl]
@@ -115,6 +115,9 @@ def main():
     ap.add_argument("--deltas", default="0,1,2,3,4,6,8"); ap.add_argument("--minpiece", type=int, default=200)
     ap.add_argument("--solve", type=int, default=None)
     ap.add_argument("--maxpairs", type=int, default=3 * 10 ** 7)
+    ap.add_argument("--kernel", default="lsys")
+    ap.add_argument("--disk", action="store_true", help="stream version values to a scratch file (large W)")
+    ap.add_argument("--skipcrit", action="store_true")
     ap.add_argument("--block", type=int, default=0, help="split each domain into block x block squares, own constants")
     ap.add_argument("--catW", type=int, default=None, help="width whose segmentation supplies the pattern catalogue")
     ap.add_argument("--start", default="uR", help="uR (proved lower bound) or V (continuum, measured lower bound)")
@@ -127,9 +130,12 @@ def main():
     cont = continuum(o.W, H)
     for delta in [int(x) for x in o.deltas.split(",")]:
         t0 = time.time()
-        Sy, dom, st = build(o.W, U, H, cont, cat, delta, o.K, o.minpiece, o.maxpairs, o.block)
-        c, E = criterion(Sy, U)
-        res = dict(W=o.W, K=o.K, delta=delta, block=o.block, pairs=Sy.npairs, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
+        import os
+        from common29 import SCR
+        Sy, dom, st = build(o.W, U, H, cont, cat, delta, o.K, o.minpiece, o.maxpairs, o.block,
+                            disk=os.path.join(SCR, f"F_{o.W}.i32") if o.disk else None)
+        c, E = criterion(Sy, U) if not o.skipcrit else (None, np.zeros(Sy.n, np.int64) - 1)
+        res = dict(W=o.W, K=o.K, delta=delta, block=o.block, kernel=o.kernel, pairs=Sy.npairs, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
                    free_frac=round(float(Sy.R.mean()), 4), criterion_fail_cells=int((E > 0).sum()), **st)
         if o.solve is not None and o.solve == delta:
             if o.start == "V":
@@ -139,7 +145,7 @@ def main():
             else:
                 lb = real_lower_bound(o.W, H, *U.shape)
             k0 = Sy.kmax(lb)
-            k, g, it = Sy.solve_c(k0, lb)
+            k, g, it = Sy.solve_c(k0, lb, kernel=o.kernel)
             G = Sy.G(k, g)
             G2, rounds, lowered = Sy.peel(G)
             res.update(peel_rounds=rounds, peel_cells_lowered=lowered, after_peel_wrong_cells=int((G2 != U.ravel()).sum()))

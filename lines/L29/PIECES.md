@@ -76,4 +76,142 @@ the largest such set is nonempty; and G - 1_A >= U* because G - 1_A is admissibl
 piece solution reaches U* exactly, and its cost (rounds, cells lowered) measures how far the piece system is from
 exact. Implementation: `peel.c`.
 
-DETAILS_PLACEHOLDER
+## 2. Oracle geometry: domains from the true patches (`exp_oracle.py`, `cert_dilate.py`)
+
+Pieces = same-Hessian patches of the segmentation of U* grouped by proximity (`catalog.group_pieces`). Domain = union
+of the piece's sub-patches, optionally closed (fills the kink lines between sub-patches, so kink positions are NOT
+given) and eroded by e cells (negative e = dilated). Versions: every translate and integer linear part within K = 2 of a
+sub-patch's linear part. Constants unknown, free cells elsewhere, solved by Theorem 4 from u_R.
+
+| W | closing | e | criterion fails (cells) | least solution wrong (cells) | sub-patches exact |
+|---|---|---|---|---|---|
+| 300 | 0 | 0 | 0 | 0 / 33750 | 8/8 |
+| 300 | 2 | 0 | | 461 (all +1) | 8/8 |
+| 300 | 2 | 1, 3 | 0 | 0 | 8/8 |
+| 300 | 0 | -1 | | 19559 (max +7) | |
+| 300 | 0 | -3, -6 | | 32893, 33234 (max +38, +114) | |
+| 600 | 0 | 0, 1, 2, 4 | 0 | | |
+| 600 | 2 | 0 / 1 / 2 | 113 / 14 / 0 | | |
+| 600 | 0 or 2 | -1 / -2 | 31205-31271 / 39311-39368 of 135000 | | |
+
+[cert] The criterion and the solves agree wherever both were run.
+* **Dilation certificate [cert, `results/cert_dilate_600.txt`].** At W = 600, 17 of the 29 true sub-patch functions
+  (exact constant) are strictly below U* at some cell at 4-distance 1 from their patch. Examples: the band X(X - L) at
+  (row 408, col 1), the cap edge; (2, 1/4, -1/2) by 2 at (376, 106). Any domain containing such a cell forces that
+  version's constant above the true one (Lemma 2). So min-of-true-pieces is exact only with domains that stop at the
+  patch, to the cell. The undercut cells are Lemma 6's channels.
+* Closing plus erosion by 1-2 cells is exact. Kink lines inside a domain cost at most crease cells (+1), and here
+  not even those.
+
+## 3. Continuum geometry: no integer data of the target width (`cont29.py`, `exp_cont.py`, `crit_stream.py`)
+
+Domains come from the continuum piece map. cont29.py wraps L14's evaluator: L10/L6 closed forms, LPS recursive fills,
+rasterised with the attaining piece recorded per cell. Each continuum piece region of >= minpiece cells whose Hessian
+has a known periodic pattern gets a domain, eroded by delta cells and optionally cut into block x block squares (each
+block with its own constants). The versions are all lattice translates and integer linear parts with linear part within
+K (sup norm, lattice units) of the continuum slope L grad q. Every other cell is free.
+Inputs: the continuum tree, W, the pattern catalogue (Hessian -> LPS pattern; W-independent [L15, certified]; here
+read off the segmentation, which uses no integer data beyond the pattern), and the two bounds K and delta. Integer
+data (beta, gamma, sub-patch splits, kink lines) are NOT inputs.
+
+**W = 300, 600 (brute-force identities) [cert].**
+
+| W | K | delta | block | free cells | criterion fails | least solution wrong | after peel | sub-patches determined | Kleene iterations |
+|---|---|---|---|---|---|---|---|---|---|
+| 300 | 2 | 0 | - | 58% | 4 | 4 (+1, one kink line) | 0 (1 round) | 8/8 | 3728 |
+| 300 | 2 | 4 | - | 74% | 0 | | | | |
+| 600 | 2 | 0 | - | 47% | 1233 | 7961 (max +8) | 0 (8 rounds) | 27/29 | 7860 |
+| 600 | 2 | 1 | - | 51% | 119 | 6108 (max +5) | 0 (5 rounds) | 27/29 | 9020 |
+| 600 | 2 | 2 | - | 55% | 6 | | | | |
+| 600 | 2 | **3** | - | 58% | **0** | **0 / 135000** | - | **29/29 (78449 cells)** | 10686 (Jacobi), 520 outer (lsys2) |
+| 600 | 1 | 2-8 | - | | 7945-14803 | | | | |
+| 600 | 2 | 0 / 1 / 2 | 16 | | 7 / 7 / 0 | | | | |
+| 600 | 2 | 0 / 1 / 2 | 32 | | 63 / 8 / 1 | | | | |
+
+* At W = 600, delta = 3, K = 2, the least solution of the piece system is the identity on all 135000 quarter cells. Its
+  versions are the 29 true sub-patches with their exact beta and gamma, so the sub-patch splits and the kink lines come
+  out too. Theorem 3 says this was forced once the criterion holds; the solve (from u_R, no U*) confirms it.
+* K = 1 fails everywhere and K = 2 is enough at 600. The measured offsets beta - L g of true sub-patches are at most
+  1.73 (600) and 2.48 (4800) in sup norm. The 4800 offsets: median 0.82, 90% 1.69, 99% 2.28.
+* The cells the criterion rejects at small delta are of two kinds:
+  1. crease cells of kink lines (U* below both formulas by 1, every 4th cell along a row at 300 and 600);
+  2. channel hits: a domain reaching a cell where the version's formula undercuts U*, which raises that version
+     everywhere on its domain.
+  Blocks confine the second kind to one block.
+* Work: free cells are 47-74% of the quarter at these small W (few pieces are resolved). The Kleene iteration takes
+  10686 sweeps against 44297 for pure cell-level relaxation from the same start (`baseline.py`). The event-driven
+  kernel `lsys3.c` solves 600 in about 10 s.
+
+**W = 4800 (L1 identity, quarter 3600 x 2400) [cert, criterion].** `crit_stream.py` evaluates Theorem 3's criterion
+without holding the system in memory (`results/crit_stream_4800.jsonl`). 284 continuum pieces of >= 500 cells have a
+catalogued pattern and cover 5.98M of the 8.64M quarter cells. Sub-patches: 563 in the segmentation, 6.93M cells.
+
+| K | delta | block | pairs | domain cells | criterion fails | sub-patches determined (cells) |
+|---|---|---|---|---|---|---|
+| 2 | 3 | 32 | 0.72e9 | 5.60M | 72065 | 460 (96.4%) |
+| 2.5 | 0 | - | 1.36e9 | 5.98M | 165874 | 411 (94.1%) |
+| 2.5 | 3 | - | 1.10e9 | 5.60M | 23784 | 460 (97.2%) |
+| 3 | 3 | - | 1.60e9 | 5.60M | 23783 | 460 (97.2%) |
+| 2.5 | 0 | 32 | 1.36e9 | 5.98M | 5889 | 476 (97.8%) |
+| 2.5 | 3 | 32 | 1.10e9 | 5.60M | 1167 | 477 (97.9%) |
+
+* With one constant per version over a whole continuum piece, exactness fails on whole sub-patches. Diagnosis for the
+  largest failures (patches 101, 217, 329): the sub-patch's exact function undercuts U* inside its own continuum piece,
+  59-2538 cells away, on cells owned by OTHER sub-patches of the same piece. Depths reach -189, -143 and -1642.
+  So at 4800 one piece is not "min of its sub-patch formulas" over its whole region. The sub-patch formulas are tangent
+  planes of a curved residual (L15's corrector phi_W), and they undercut far away. Blocks of 32 cells reduce the
+  failures to 1167 cells, 0.02% of the domain. Their beta offsets are inside the window (1.07-2.48 < 2.5), so these are
+  domain effects, not window misses.
+* Sub-patches not determined: 86 of 563, 2.1% of sub-patch cells. These include sub-patches in pieces with no domain
+  (below 500 cells or eroded away) as well as failing blocks.
+
+RESULTS_4800_PLACEHOLDER
+
+## 4. Answer to the first question, and what extra information is needed
+
+* **Is the minimal solution of the piece system the identity?** Yes exactly when Theorem 3's criterion holds; then the
+  data are unique and are the true ones [proved]. There is no certificate of non-determination to give: the least
+  element is unique (Corollary 5). The failure mode is modelling, and the criterion detects it.
+* **Inputs that suffice at W = 600 [cert]:**
+  - the continuum tree;
+  - the pattern catalogue;
+  - K = 2 (window around the continuum slope);
+  - delta = 3 (erosion);
+  - least action.
+  No integer data, no c(W), no vertical mode.
+* **At W = 4800,** the same scheme with blocks is exact on all but 1167 domain cells. The remaining wall is
+  geometric: domains must avoid the undercut channels, which Lemma 6 shows reach the sink. The extra information
+  needed is a cell-precise inner domain per sub-patch, or blocks small enough that no block straddles a channel. The
+  blocks then become the unknowns: O(#cells / block^2) constants instead of O(#pieces).
+* **Cell-level work that remains:** the free cells (residue plus boundary bands; 26-35% of the quarter at 4800 with
+  delta = 0-3) and the peel at crease cells. This is not tier 1 in the strict "no cell-level relaxation" sense.
+  L18's proof that an interstice is determined by its boundary says this residue is a local least fill. It still has
+  to be computed.
+
+## 5. Files
+
+* `psys.py`: the system (groups of versions sharing a domain, optional disk-backed storage), Theorem 4's Jacobi
+  iteration (numpy), C drivers, criterion (Theorem 3), peel.
+* `lsys.c`: Jacobi kernel, the same iterates as `psys.System.solve`.
+* `lsys2.c`: outer/inner schedule.
+* `lsys3.c`: event-driven schedule. All three reach the same least fixed point (any order of Theorem 4's safe updates
+  does).
+* `peel.c`: Lemma 7.
+* `common29.py`: identities and exact U*. Sources: brute force cached in $L29_SCRATCH; lines/L1/data; lines/L14/data.
+* `seg29.py`: L15's segmentation as a function. `catalog.py`: canonical integer functions, version enumeration.
+* `cont29.py`: continuum piece map (L14 evaluator, read-only). `prep.py`: caches segmentation and continuum map.
+* Experiments:
+  - `exp_oracle.py`: sec. 2.
+  - `exp_cont.py`: sec. 3, solve plus score.
+  - `crit_stream.py`: the criterion at large W.
+  - `cert_dilate.py`: the dilation certificate.
+  - `baseline.py`: pure cell-level relaxation.
+  - `emit.py`: the W = 600 piece data for L30 (`data/`, format in `data/README.md`).
+* `results/`:
+  - `cont_runs*.jsonl`, `baseline_runs.jsonl`, `crit_stream_4800.jsonl`, `cert_dilate_600.txt`.
+* Rerun:
+  - `export L29_SCRATCH=<dir>; python3 exp_cont.py 600 --K 2 --deltas 3 --solve 3 --kernel lsys3`. Brute force at
+    600 takes about 10 min the first time; the continuum map about 80 s.
+  - `python3 crit_stream.py 4800 --K 2.5 --delta 3 --block 32`. The 4800 segmentation and continuum map take about
+    6 min the first time.
+  - Dependencies: numpy, scipy, scikit-image; gcc.
