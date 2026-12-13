@@ -46,7 +46,13 @@ earlier hand-written times ran up to 34 min ahead of the commit).
     slot term D2 are both nonzero, but D1 + D2 = 0 always.
   - The needed identity [open] is e(a_0k - A_{C_j} v_0k)(C') + Δσ(T_j^∓) - A_{C_j} Δo(T_j^∓) = 0.
   - L21 is proving it symbolically with L23's slot offsets, read-only.
-- Rerun from a clean copy: cc_split 300 IDENTICAL. jc_slope and eid_check reruns are running.
+- Rerun from a clean copy: cc_split 300, jc_slope 300 and eid_check 300 IDENTICAL.
+
+**Write-up page updated** (version 1797187735-7d16):
+- R13's verdict, the remaining three open statements, and 9.6 proved for every circle given cited Lemma 7.3.
+- A new open-list paragraph on the exact switch row: computer-proved per width, e.g. H_switch = 2 cap + 1 = 26169 at
+  19200 and 32711 at 24000. It also says why there is no formula: c depends on one centre-column integer, fed by about
+  2 free integers per patch. L18 is now testing whether two cusps pin those integers.
 
 ## 2026-12-13 18:45Z (L23 b956d41 M17; L24 82cf972 + ccae428; librarian 230a1a4): 9.6 proved at Ford c > 4 given T6; (O3) proved; Pegden-Smart Thm 22 details
 
