@@ -2008,11 +2008,18 @@ the enumeration recursion, with no square roots.
 
   with (v21, v32, v13), (a21, a32, a13) the rotated data of C0 (Prop. 5.4 successor; Lemma 5.1(b)).
 - Take a chain X_0, X_1, X_2, … on {A, Y}: X_{k+1} has parents X_k, A, Y. X_{k+1} is the child of X_k that replaces
-  X_{k−1}. Since X_k.P = (X_{k−1}, A', Y') with {A', Y'} = {A, Y}, the replaced parent is X_k.P[0]. So for k ≥ 1
-  the rotation is the identity, and X_{k+1}.P = (X_k, A', Y') with the same (A', Y').
+  X_{k−1}. The rotation used is the identity exactly when X_k.P[0] = X_{k−1}.
+  - **(R16 FIX, referee_17 sec. 18.)** The first version claimed this for k ≥ 1. That is false at k = 1: X_1.P[0] is
+    A or Y whenever X_0 is not X_1's youngest parent (R16: 156 of 272 chains at 600).
+  - For k ≥ 2, X_k is created as the child of X_{k−1} replacing X_{k−2}, so X_k.P = (X_{k−1}, A', Y'), and every
+    later step uses the identity rotation (R16: 236/236).
+  - So: **AFF holds for k ≥ 2 with base X_2, and for k ≥ 1 when X_0 is younger than A and Y.** In the (S') z3
+    statement, k = 1 is a separate finite case in the other chains.
 - Hence v32 = v(Y', A') and a32 are constant along the chain, and
-  - v21(k) = v21(1) − (k − 1) i v32 and v13(k) = v13(1) + (k − 1) i v32;
-  - a21(k) = a21(1) + (k − 1) i a32 and a13(k) = a13(1) − (k − 1) i a32.
+  - v21(k) = v21(2) − (k − 2) i v32 and v13(k) = v13(2) + (k − 2) i v32;
+  - a21(k) = a21(2) + (k − 2) i a32 and a13(k) = a13(2) − (k − 2) i a32
+
+  (for k ≥ 2; base X_1 when X_0 is younger than A and Y).
 
   These are exactly affine in k, by induction.
 - vi0 (annals_odo.vi0) is linear in v. Def. 7.1's piece placements (cent(T_i^±) − cent(T0) = ±(v − iv)/2, and the
@@ -2020,9 +2027,13 @@ the enumeration recursion, with no square roots.
 - All quantities live in the one global frame of the enumeration. That is why c4chain found every X_k frame equal to
   A's up to translation.
 - This replaces the square-root sketch of 14.4 (i). c4chain [cert] is consistent with it.
-- Control (`c4aff.py`, `c4aff_600.log`): at all 600 c4 > 0 circles with a chain pred, pred = X.P[0]. In the 352 where
-  pred is past the chain start, v(X) and a(X) equal the identity-rotation step of pred's data exactly.
-- *Symbolic (α, β).* With v(1) the X_1 data: α_P = (placement at k = 1) and β_P = (linear form in i·v32, i·a32 from
+- Control (`c4aff.py`, `c4aff_600.log`, rerun after R16 to include the chain start), over (X, A) pairs at 600 with a
+  chain pred, pred = X.P[0] in all 600 cases:
+  - pred past the chain start (pred.P[0] ∉ {A, Y}): the identity-rotation step holds exactly in 352/352;
+  - pred = chain start (pred.P[0] ∈ {A, Y}): it fails in 248/248.
+
+  This agrees with R16's count by chains (156 non-identity first steps).
+- *Symbolic (α, β).* With v(2) the X_2 data: α_P = (placement at k = 2) and β_P = (linear form in i·v32, i·a32 from
   Def. 7.1). Explicit per piece; they are not yet expressed in (q1, q2, Y-data). That last translation is the open
   part.
 
