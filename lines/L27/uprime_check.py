@@ -24,7 +24,7 @@ def main():
                     s2 = ga(s, d)
                     if s2 in Tp: border |= {s, s2}
             Dm = ga(q.D, gs(u, gi(u))); Dp = ga(q.D, ga(u, gi(u)))
-            R = ct_string(quads, Ci, Dm, Dp); S = ct_string(quads, Ci, Dp, Dm)
+            R = ct_string(quads, Ci, Dm, Dp, q.C); S = ct_string(quads, Ci, Dp, Dm, q.C)
             tiles = lambda path: {((c[0] - 1) // 2, (c[1] - 1) // 2) for c in path[1:-1]}
             tR, tS = tiles(R), tiles(S)
             st[("border squares in T", "all are interior R tiles", all(s in tR for s in border if s in T))] += 1

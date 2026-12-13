@@ -168,7 +168,22 @@ catalogued pattern and cover 5.98M of the 8.64M quarter cells. Sub-patches: 563 
 **Window K grows with W [measured].** The true sub-patch slopes sit at sup-norm distance up to 1.73 from the
 continuum slope L grad q at W = 600 (29 sub-patches) and up to 2.48 at W = 4800 (508 matched sub-patches). At 4800 the
 median is 0.82, the 90% quantile 1.69 and the 99% quantile 2.28. So K = 2 is enough at 600 and not at 4800, and K is
-not fixed in W on present data. Two points cannot tell K ~ log W from K ~ W^a. The cost matters: the number of
+not fixed in W on present data.
+
+Four widths (`offsets.py`, `results/offsets_3001_7801.txt`), sup-norm offset of beta - L grad q:
+
+| W | sub-patches | median | 90% | 99% | max |
+|---|---|---|---|---|---|
+| 600 | 29 | 0.68 | 1.35 | 1.69 | 1.73 |
+| 3001 | 275 | 0.75 | 1.66 | 2.03 | 2.39 |
+| 4800 | 508 | 0.82 | 1.69 | 2.28 | 2.48 |
+| 7801 | 806 | 0.87 | 1.62 | 2.03 | 3.07 |
+
+The bulk of the distribution is stable in W: from W = 3001 on, the 90% quantile is 1.6-1.7 and the 99% quantile
+2.0-2.3. Only the maximum grows, as an extreme over 3x more sub-patches would [measured]. Reading [conjecture]: the
+offsets have a W-independent distribution with a tail, so the window needed for ALL sub-patches grows slowly (like the
+extreme of #pieces ~ W samples), while a fixed K = 2.5 misses about 0.5%. The R1'/R2' generator relayed from L31 would
+remove the window altogether. On two widths alone the growth law could not be read off; see the four-width table below. The cost matters: the number of
 versions per piece is about (2K+1)^2 x curvature, so the system stays O(#pieces) only if K = O(log W) or better.
 Continuum reading [conjecture]: U* = L^2 u + L phi_W + O(1) with phi_W smooth gives offsets O(sup |grad phi_W|) = O(1).
 The tails would then come from local O(1) noise near contacts, which would suggest bounded K. Not tested beyond two

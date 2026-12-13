@@ -11,10 +11,18 @@ Labels: [proved], [cited], [cert]. Script: `uprime_check.py K` (log `uprime_chec
 
 ## 0. Result
 
-**A correction first [cert].** For c_i = 1 the lattice-adjacency graph of R14-1 must use the unit circle's own
-diagonal:
-- for C_i = (1, 1): edges ±1, ±i, ±(1 + i);
-- for C_i = (1, 1 + 2i): edges ±1, ±i, ±(1 - i).
+**A correction first [cert].** For c_i = 1 the lattice-adjacency graph of R14-1 must use the right diagonal δ.
+Edges are ±1, ±i, ±δ, where, in the translation-invariant form (R14 sec. 14):
+
+    δ = ±v(U, C_i), with δ^2 = w_U - w_i, where U is the unit circle tangent to C_i that bounds C0's gap.
+
+That is, U = C_i + 2i if C0's centre w0/c0 lies above C_i's centre, and U = C_i - 2i if below; so δ = 1 + i or 1 - i
+respectively. On the z = 0 class, which is all that occurs to c = 600 (420 of 420 instances), this means:
+- C_i = (1, 1): C0 is always above, so δ = 1 + i;
+- C_i = (1, 1 + 2i): C0 is always below, so δ = 1 - i.
+
+An earlier version keyed on the parity of Im z, which is not invariant under the symmetry z ↦ z + i (R14). The code
+(`corner_tower.unit_diag(C, C0)`) now uses the invariant rule. corner_tower 300 and uprime_check 300 are unchanged.
 
 With one diagonal for both circles, as in L23 10.8's G1, the string from R^- to R^+ contains tiles that are NOT unit
 pieces of C_i in exactly half of the cases:
@@ -77,7 +85,7 @@ no other centroid because the end tiles' offset v_0i is part of a lattice basis 
 ## 2. What is still cited or certified
 - **(PA_1) with the circle-correct diagonal.** L23's proof of "string tiles are proper ancestors" is by induction
   through DEC and Lemma 8.1's concatenation. For c_i = 1, L23 10.8 used one diagonal for both unit circles. The
-  induction should be re-read with unit_diag(C_i). That is L23's domain, and I flag it. [cert 360/360 to c = 300]
+  induction should be re-read with unit_diag(C_i, C0). That is L23's domain, and I flag it. [cert 360/360 to c = 300]
 - **9.7's slope relation for consecutive unit string tiles** uses the R14-5 base data (L23 10.11) [cited].
 - Everything else is proved here or in STRINGS.md / CH.md.
 
@@ -94,3 +102,39 @@ diagonal correction, the 9.7 telescoping and (E). They differ in how the π-bord
 - in L25 by the cross-pair structure.
 
 R14 referees both.
+
+## 5. The 1 - i slope step, derived (R14 sec. 14 Finding 3)
+
+**Claim.** Consecutive actual tiles R, R' of a C_i boundary string, with C_i the upper unit circle and
+cent R' - cent R = λ = ±(1 - i), satisfy slope(R') - slope(R) = A_{C_i} λ, i.e. they are L\*. This is the same
+statement R14-5 proves from base data for the other three steps.
+
+**Derivation [proved, given L23 REPORT 9.4 (Lemma 9.7's decomposition DEC with slopes, symbolic) and Annals Lemma
+5.1 (a), (b), (d) [cited, L23-checked]].**
+1. **Every step of a string is a quadruple step.**
+   - By DEC (L23 9.4), the C_i string of a tile T0 is:
+     - i = 1: R_1^-, T_1^-, R_1^+;
+     - i = 2: R_2^-, T_2^-, then T_1^+'s C_2 string;
+     - i = 3: T_1^+'s C_3 string, then T_2^+'s.
+   - By induction on c, every pair of consecutive tiles is a placed copy of a pair (R^-, T^-) or (T^-, R^+) of some
+     proper quadruple Q in the descent having C_i as a parent. Its offsets are cent(T_i^-) - cent(R_i^-) = v_ji and
+     cent(R_i^+) - cent(T_i^-) = v_ki, with slope offsets a_ji and a_ki ("slopes match", L23 9.4).
+   - Placement adds the same translation and the same slope shift to both tiles, so the differences are unchanged.
+2. **The step identity (E') a_ji = A_{C_i} v_ji for every tangent parent pair, units included.** Write
+   A_C v = (v/c + (w/c) v̄)/2 (CH.md sec. 6). Then (E') ⟺ c_i (w_i + w_j) = v(v + w_i v̄), using 2 v a = w_i + w_j
+   (5.1d). The right side is v^2 + w_i |v|^2 = (c_i w_j - c_j w_i) + w_i (c_i + c_j) = c_i (w_i + w_j), by (5.1b)
+   v^2 = c_i w_j - c_j w_i and (5.1a) |v|^2 = c_i + c_j. ∎
+3. **A diagonal unit step comes only from a unit-unit pair.** |v_ji|^2 = c_i + c_j = 2 forces c_j = 1. So in Q both
+   unit circles are parents, and v_ji = v(lower, upper) = ±(1 - i) (or ±(1 + i) in the other orientation), and the
+   slope step is a_ji = A_{C_i} v_ji by (E').
+
+So the 1 - i step follows from Lemma 5.1 at the proper quadruples where both unit circles are parents. R14-5's base
+data are not needed: the semi-proper base quadruple is never a step of DEC.
+
+[cert] `slope_step_check.py 1500` (log `slope_step_check_1500.log`) checks (5.1a), (5.1b), (5.1d) and (E') at every
+stored parent pair of every proper quadruple with c0 <= 1500, PASS. That includes all 52 unit-unit pairs, whose step
+vectors are (-1, -1) (26) and (1, -1) (26), the two diagonals of R14's invariant rule.
+
+**Exact inputs.** DEC with slopes (L23 9.4 [proved, symbolic]); Lemma 5.1 (a), (b), (d) [cited; L23 sec. 2 checked
+(d) with the corrected base a-vectors]; the identification of string steps with quadruple steps by induction on c
+(the "proper ancestors" induction, L23 9.4). Nothing else.

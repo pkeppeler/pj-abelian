@@ -1093,7 +1093,185 @@ L21's (W2) [cert], this excludes Diamond splits on A's tower.
 - *Transfer to the sec. 9-10 orientations.* Use ρ and the shifts (LAP 8.5, step 1). The maps of step 2 carry tiles,
   pieces and world translates to tiles, pieces and world translates, so the triple-point count is invariant.
 
-## 10. What fails (smallest counterexamples)
+## 10. (N1): an exact reduction, the proved parts, and the missing lemma
+
+**Statement (L26 DF.md sec. 5, DF-N).** At every junction x of a generic T0, and at the c4 = 0 centre, with A, y, e as in
+sec. 8.7: N_{A→P}(x, y) = 1. This is the number of same-sign Ford splits on A's tower at x. L26 proved
+(DF) ⟺ (N1), given CJ-Lap (now proved, secs. 9, 9.1).
+
+**Verdict.** (N1) is NOT reached by a finite relation table plus z3, as (SS) and (LE) were. The obstruction is real:
+- the tower from A to the split has unbounded length and kind sequence (towerdepth, junit);
+- x's position along each level's world interface is not a finite-state datum. The distance from x to the nearer end
+  of the interface takes the values 1-8 to c = 600 (POS below), growing with c.
+
+I prove an exact equivalence (N1) ⟺ (FS), prove the Ford and Diamond parts of (FS), and isolate one missing positional
+lemma (NG).
+
+**Tower (definitions).** A = Y_0 ⊃ Y_1 ⊃ ..., where Y_{l+1} is the subtile of Y_l owning both of A's squares s1, s2
+at x. Units own one square, so there is a first level Y_m whose subtiles separate s1 and s2: the **split level**.
+
+**Theorem 10.1 [proved]. (N1) ⟺ (FS):** Y_m is a Ford piece F, and the outside squares at x lie in F + v(line, F)
+or F - v(line, F) (x is a two-tile point of F's world, along its line).
+
+*Proof.*
+1. *Only one split level.* N_{A→P} counts the tower levels at which F's squares at x lie in two subtiles of the
+   same sign, F Ford (sec. 8.7; purely combinatorial). Above Y_m one subtile owns both of A's squares, so no level
+   there splits. Below Y_m each piece owns one square at x, so its squares at x cannot lie in two subtiles (an
+   overlap square lies in T_1^+ ∩ T_1^-, which is not a split). So Y_m is the only level that can count, and
+   N_{A→P} = 1 iff Y_m is a Ford piece and x is a same-sign seam end of Y_m. This re-proves N <= 1.
+2. *Same-sign ⟺ line neighbour* [machine-proved, `fordiface.py`, log `fordiface.log`; z3, all q1, q2 >= 1]. At the
+   four seam ends of F = [0,q]^2 (sec. 4 frame), the outside squares lie in exactly one world translate:
+   - F + v30 or F - v30 = F ± v(line, F) at the same-sign ends (q1, 0) and (q2, q);
+   - F ± v20 (q1 > q2) or F ± v10 (q1 < q2) at the opposite-sign ends;
+   - for q1 = q2 = 1 (c = 4) the opposite-sign ends are triple points, with no outside square in a line translate.
+
+   Non-vacuity: the line translate never serves an opposite-sign end. ∎
+
+**Theorem 10.2 [proved, given (W2)]. Y_m is not a Diamond piece.**
+- (W2) [cert, L21 JC.md 2.20; `nfs.py` TT below]: x is a two-tile point of the world of every Y_l, l <= m.
+- A Diamond split at x would be a seam end on ∂Y_m, hence a triple point (DS, sec. 9.2): a contradiction.
+
+**The missing lemma (NG) [cert; open].** On A's tower at a junction or c4 = 0 centre of a generic T0:
+1. (NG-a) no generic Y_l has a seam end at x;
+2. (NG-b) if Y_m is Ford, its world neighbour at x is along its line.
+
+(N1) ⟺ (FS) ⟸ (W2) + (NG) [Theorems 10.1, 10.2]. Generic seam ends at two-tile points DO occur in general (L21
+`gs_check.py`: 576 to c = 300). So (NG-a) is positional: it depends on where A's x sits, not on Y_l alone.
+
+**What the data say about (NG)** (`nfs.py K`, logs `nfs_150.log`, `nfs_600.log`). At every junction and centre tower:
+- TT: x is a two-tile point of every level's world. Its neighbour is Y_l ± v(P_l, C_l) for one parent P_l of C_l:
+  the **interface parent**.
+- SP: the split level is always Ford, with interface parent the line, and it is same-sign. That is (FS), hence (N1).
+- TR: the interface parent obeys a two-case transition rule.
+  - If the child's circle is not P_l, then P_{l+1} = P_l (kept).
+  - If the child's circle is P_l (the tower enters P_l), then P_{l+1} is a parent of P_l that is not a parent of C_l.
+  - Entering a Ford piece always makes the line the interface parent.
+
+  When the tower enters P_l = C_1, the largest parent of a quadruple with no line parent, the new interface parent is
+  forced to be the line by Apollonian bookkeeping [proved]: parents(C_1) = {C_2, C_3, C_4} and, if C_1 is Ford,
+  {C_2, C_3} are its Farey parents, so C_4 is the line. The other entry cases (P_l = C_2, C_3) are [cert] only.
+- POS: x is near an end of each interface (distance 1 in most cases), but not at a fixed distance. To c = 600 the
+  distances are 1-8 at generic levels and 1-6 at Ford levels.
+- Counts to c = 600: 3,360 junction and 216 centre towers, all TT and SP, so (FS) holds. TR: 392 kept, 3,304
+  entered, 2,120 Ford entries all onto the line. There are 18 distinct kind sequences, the longest 8 levels.
+
+**A route to (NG) (not carried out).** A Lemma 9.7 / L27-string statement: "if x is a two-tile point of Y's world
+along P, at distance d from the interface end, then the child owning x's squares has x on its own world interface
+along P' (rule TR), at a distance determined by d and the string data, and Y's seam ends on that interface sit at
+string junctions that x avoids unless Y is Ford and P is the line". That is the positional content of L21's (SO)
+steps 2-3 and L27's string recursion. It is not a finite-pattern identity, which is why the z3/sympy method stops
+here.
+
+**Status.** (N1) holds iff (NG) does, given (W2). Proved: Theorem 10.1, the Ford orientation step (`fordiface.py`),
+the Diamond exclusion given (W2), and the C_1-entry case of TR. Open: (NG-a), (NG-b) in the C_2/C_3-entry cases, and
+(W2). [cert] (N1) itself to c = 1500 (`junit_1500.log`), and (FS) with TT and TR to c = 600 (`nfs_600.log`).
+No counterexample was found.
+
+### 10.4 Theorem 10.3: (P) ⟹ (N1)
+
+**L21's (P)** (JC.md 2.24, 083a6e0). For generic C and (x, k) ∈ Ω(C):
+- (i) one C_i string tile U of T_C owns both squares at x;
+- (ii) if C_i is generic, (x_U, k_U) ∈ Ω(C_i); if C_i is Ford, x_U is a same-sign seam end of U; if C_i is
+  Diamond, x_U is a one-owner point and the descent continues.
+
+Here Ω(C) is the set of canonical positions (x, k) at which a T0 junction occurs with A of circle C, x being a
+two-tile point of A's world with neighbour index k. Ω is built from junctions with A generic only.
+
+**Lemma 10.4 (Diamond continuation) [machine-proved, `dcz3.py`, log `dcz3.log`; z3, all k >= 2, sec. 4 frame].**
+- DC1: the boundary vertices of T_k with exactly two squares of T_k are the tips (±k, k) and the poles (0, 0),
+  (0, 2k).
+- DC2: at a pole both squares lie in one diamond piece (D_lo at (0, 0), D_hi at (0, 2k)), and the pole of T_k is the
+  pole of that T_{k-1}. So a pole is never a seam end, and the tower descends through diamonds, pole to pole, down
+  to T_1.
+- DC3: T_1 is the c = 4 Ford tile. Its poles are two-tile points of its world, and its other two side midpoints are
+  triple points. By `fordiface.py` (c = 4: the opposite-sign ends are the triple points), the poles are its same-sign
+  seam ends.
+- Hence: if a Diamond piece owns both of A's squares at a non-tip two-square boundary vertex, the tower ends with a
+  same-sign split at a c = 4 Ford piece. (DS) excludes the tips. Mutants: swapping the pole owners is sat, and at
+  k = 1 the non-pole midpoints are triple.
+
+**Lemma 10.5 (Ford continuation) [machine-proved, `fcz3.py`, log `fcz3.log`; z3, all q1, q2 >= 1].**
+- Setting: F = [0,q]^2 with Lemma 4.1's blocks. Each block is its parent's Ford tile placed by a translation, so it
+  has the same orientation as F.
+- The *line-facing sides* of F are the bottom and top sides. Their outside squares lie in F ∓ (0, q) = F ± v(line, F)
+  (FC3).
+- At a non-corner vertex of the bottom side, x = (t, 0):
+  - if t = q1, x is the same-sign seam end E1|E3;
+  - otherwise one block (E1 if t < q1, E3 if t > q1) owns both squares, and x is a non-corner vertex of that block's
+    bottom side.
+- The top side is the same, with seam end t = q2 (E4|E2).
+- By induction on q, a tower holding both squares at a non-corner vertex of a line-facing side of a Ford piece ends in a
+  same-sign Ford split. A q = 1 block has no such vertex, so the split comes first.
+- Non-vacuity: on the left side at y = q1 the squares split as E1|E4 (opposite sign).
+
+So (P)'s Diamond clause "one-owner, and the descent continues" is **automatically** completed. It needs no extra
+hypothesis: one-owner at a two-square boundary vertex forces a pole (DC1), and a pole descends to a same-sign end
+(DC2-3).
+
+**Theorem 10.3 [proved].** Assume (P), and the base clause (B):
+
+> (B) at every T0 junction, and at the c4 = 0 centre for each of its two A's:
+> - if A is generic, (x, k) ∈ Ω(C_A) (in particular x is a two-tile point of A's world: (W2) at level 0 only);
+> - if A is Ford, x is a non-corner vertex of a line-facing side of A (equivalently, by FC3 and `fordiface.py`, x is a
+>   two-tile point of A's world along v(line, A));
+> - if A is Diamond, x is not a tip.
+
+Then (FS) holds, hence (N1) (Theorem 10.1). (W2) is not used below level 0.
+
+*Proof.*
+- Follow A's tower. Let Y be a generic level owning both squares, with (x_Y, k) ∈ Ω(C_Y) (by (B) at Y = A).
+- By (P)(i) a C_i string tile U owns both squares. U is a piece of Y's hierarchy on A's tower.
+- Every tower level from Y down to, but excluding, U has U below it. By L21's one-piece lemma (JC.md 2.22 [proved]:
+  if a piece Z ≠ Y of Y's hierarchy owns both squares, x is not a seam end of Y), none of these levels splits,
+  whatever its kind.
+- At U:
+  - C_i generic: (x_U, k_U) ∈ Ω(C_i) by (P)(ii); repeat. Curvature strictly decreases, so this terminates.
+  - C_i Ford: x_U is a same-sign seam end of U by (P)(ii). U is the split level, a same-sign Ford split.
+  - C_i Diamond: x_U is one-owner by (P)(ii). Lemma 10.4 finishes with a same-sign split at a c = 4 Ford piece.
+- If A itself is Ford or Diamond, (B) and Lemma 10.5 (Ford) or Lemma 10.4 (Diamond) give the same conclusion.
+- (P)(ii)'s Ford clause may be weakened to "x_U is a non-corner vertex of a line-facing side of U". Lemma 10.5 then
+  supplies the split. In the data the split is always at U itself when U is entered from a generic level.
+- In every case the unique split level (Theorem 10.1, step 1) is a same-sign Ford seam end, so N = 1. ∎
+
+**The three checks asked for.**
+- **(a) Centres.** Ω is built from T0 junctions with A generic, so (P) has no centre base and no Ford/Diamond-A base.
+  That is why (B) is stated separately.
+  - Junctions with A Ford or Diamond: (B) clauses 2-3 [cert]. To c = 600 (`nfs.py` with kind sequences):
+    - A Ford: 1,024 towers split at A itself, and 216 split one level down, at a Ford child.
+    - A Diamond: 288 towers, with Diamond runs of length 1-7 before a Ford split.
+
+    **Correction to the first version of this section:** "A Ford ⇒ x is a same-sign seam end of A" is false in
+    those 216 Ford-Ford towers. Clause 2 is now the line-facing-side condition, and Lemma 10.5 does the rest.
+  - Centres: to c = 600 every centre A (216 towers; 104 to c = 300) is Ford and splits at A itself, same-sign. So
+    the centres need only (B) clause 2.
+  - If (P) is to carry the centres, Ω(C) must be enlarged by the centre positions (x = cent T0, k) with A of circle
+    C, and (P) checked there. Otherwise (B) at centres stays a separate [cert] input.
+- **(b) Seam end vs "one C_i tile owns both".**
+  - "One C_i tile owns both" implies no seam end at that level and every level above it: this is the one-piece
+    lemma.
+  - The converse fails: L21 `gs2_check` finds 1,848 two-tile points where two different C_i tiles own the squares
+    and Y still does not split. That direction is not needed: (P)(i) is used only as a sufficient condition.
+  - Conversely, a seam end at x forces "no single tile owns both" (same lemma, contrapositive). So (P)(i) at a
+    generic level is exactly what excludes a generic split, i.e. (NG-a).
+- **(c) Tower levels vs string steps.** They are NOT one to one.
+  - A string step goes from Y to U, the first tower piece of the direction circle C_i. It is unique, because the
+    circles of descendants have strictly smaller curvature, so no C_i piece lies inside another.
+  - The tower levels strictly between Y and U are skipped. In `nfs.py`'s transition table (TR) these are the "kept"
+    transitions (child circle ≠ interface parent, interface parent unchanged): 392 to c = 600. The "entered"
+    transitions (child circle = interface parent: 3,304) are exactly the string steps.
+  - The skipped levels are covered by the one-piece lemma, since U lies below them.
+  - The interface parent P_l of `nfs.py` is L21's direction circle C_i. TR's "kept" rule is the statement that the
+    direction does not change until the tower enters C_i.
+
+**Comparison with (NG).**
+- (P)(i) at generic levels ⟹ (NG-a).
+- (P)(ii) Ford ⟹ (NG-b): same-sign ⟺ line neighbour by `fordiface.py`.
+- (P)(ii) Diamond ⟹ no Diamond split, by Lemma 10.4. This needs neither (W2) nor (DS) below level 0.
+
+So, given (P) and (B), the open combinatorial content for (N1) is (P) itself plus the base (B). (B) is local to T0's
+junctions and centre.
+
+## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
 - "The 0/1 value at an uncovered square is a function of the pair": false. In `pairs.py` the same relation type and

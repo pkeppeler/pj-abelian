@@ -179,3 +179,13 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
 - (SS) LAP 9.1: sssym.py (sympy relation table both q-orders + 704 z3 queries unsat; mutants: 8 real failures at same-sign ends, 20/20 table entries load-bearing); sscheck_1500 census (c = 4 finite cert).
 - (DS) LAP 9.2: dsz3.py (D1-D3 unsat all k; seam ends only at the tips; mutants + numeric k <= 40 cross-check).
 - Container restart killed background jobs; junit_1500 had finished (N = 1 at all 49,216 junction + 1,072 centre configs); lecheck_300 1,275,456 all one step. thick/thickweb/pairs_d2 1500 requeued sequentially (runall6.sh).
+
+## (N1) (LAP sec. 10; "What fails" is now sec. 11)
+- Not provable by a finite table: tower depth unbounded, x's interface position 1-8 to c = 600 (nfs.py POS).
+- Proved: (N1) ⟺ (FS) (only one split level; same-sign ⟺ line neighbour, fordiface.py z3, all q, c = 4 opposite ends
+  are triple points). Diamond excluded via (DS) + (W2). Missing lemma (NG) stated; TR transition rule observed (kept /
+  entered), C1-entry case forced to the line by Apollonian bookkeeping.
+- Container restarts (~every 20-40 min; likely the thick 1500 memory spike) kill background runs: thick 1500,
+  thickweb 1500, pairs_d2 1500 are not feasible in this environment. Committed certs stay at thick 600, thickweb 400.
+- LAP 10.4 Theorem 10.3: (P) + base (B) => (N1), no (W2) below level 0; dcz3.py proves the Diamond continuation (two-square boundary vertices = tips + poles; poles descend to same-sign ends of the c = 4 tile).
+- fcz3.py: Ford continuation (line-facing sides keep both squares in one block until the same-sign seam end). Fixes LAP 10.4 base clause (B) for A Ford: 216 Ford-Ford towers to c = 600 split one level below A.

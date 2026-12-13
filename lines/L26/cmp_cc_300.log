@@ -1,0 +1,99 @@
+     (CJ) x is an interior junction (k >= 3) or the centre (k >= 2) of some piece: True 1275456
+     F's two subtiles at x: same sign 1275456
+     corner configuration at a point of type: interior to a level-1 subtile (k <= 1) 1258600
+     corner configuration at a point of type: junction or centre of a level-0 tile 16856
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q ford, F 3 and P 3 levels below Q 39984
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q ford, F 3 and P 5 levels below Q 560
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q ford, F 4 and P 4 levels below Q 67424
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q ford, F 5 and P 5 levels below Q 92400
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q ford, F 6 and P 6 levels below Q 117040
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q ford, F 7 and P 7 levels below Q 88592
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 3 and P 3 levels below Q 10920
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 3 and P 4 levels below Q 5320
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 3 and P 5 levels below Q 11984
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 4 and P 3 levels below Q 5320
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 4 and P 4 levels below Q 45472
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 4 and P 5 levels below Q 9744
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 4 and P 6 levels below Q 32144
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 5 and P 3 levels below Q 168
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 5 and P 4 levels below Q 9688
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 5 and P 5 levels below Q 70000
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 5 and P 6 levels below Q 12320
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 5 and P 7 levels below Q 32032
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 6 and P 5 levels below Q 12320
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 6 and P 6 levels below Q 80192
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 6 and P 7 levels below Q 11704
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 6 and P 8 levels below Q 44128
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 7 and P 6 levels below Q 11704
+     lca(F, P): x interior to Q, k_Q(x) = 0, Q gen, F 7 and P 7 levels below Q 67648
+     lca(F, P): x interior to Q, k_Q(x) = 0, x = cent Q, Q gen, F 3 and P 5 levels below Q 6104
+     lca(F, P): x interior to Q, k_Q(x) = 0, x = cent Q, Q gen, F 5 and P 7 levels below Q 8736
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 2 and P 2 levels below Q 38416
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 2 and P 4 levels below Q 896
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 3 and P 3 levels below Q 13328
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 3 and P 5 levels below Q 224
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 4 and P 4 levels below Q 4816
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 5 and P 5 levels below Q 1680
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 6 and P 6 levels below Q 560
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q ford, F 7 and P 7 levels below Q 112
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 2 and P 2 levels below Q 1848
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 2 and P 3 levels below Q 4816
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 2 and P 4 levels below Q 15624
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 3 and P 2 levels below Q 4592
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 3 and P 3 levels below Q 19768
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 3 and P 4 levels below Q 2408
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 3 and P 5 levels below Q 5824
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 4 and P 2 levels below Q 280
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 4 and P 3 levels below Q 2688
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 4 and P 4 levels below Q 7392
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 4 and P 5 levels below Q 784
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 4 and P 6 levels below Q 2296
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 5 and P 2 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 5 and P 3 levels below Q 112
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 5 and P 4 levels below Q 840
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 5 and P 5 levels below Q 2744
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 5 and P 6 levels below Q 224
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 5 and P 7 levels below Q 784
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 6 and P 5 levels below Q 224
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 6 and P 6 levels below Q 896
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 6 and P 7 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 6 and P 8 levels below Q 224
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 7 and P 6 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 1, Q gen, F 7 and P 7 levels below Q 224
+     lca(F, P): x interior to Q, k_Q(x) = 2, x = cent Q, Q gen, F 1 and P 3 levels below Q 10248
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q ford, F 1 and P 1 levels below Q 112448
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q ford, F 1 and P 3 levels below Q 3360
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 1 and P 1 levels below Q 14672
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 1 and P 2 levels below Q 12936
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 1 and P 3 levels below Q 27664
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 1 and P 4 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 2 and P 1 levels below Q 13328
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 2 and P 2 levels below Q 43400
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 2 and P 3 levels below Q 2800
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 2 and P 4 levels below Q 168
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 3 and P 1 levels below Q 1064
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 3 and P 2 levels below Q 3360
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 3 and P 3 levels below Q 504
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 4 and P 1 levels below Q 224
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 4 and P 2 levels below Q 392
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 4 and P 3 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 5 and P 1 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 5 and P 2 levels below Q 112
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 5 and P 3 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 6 and P 1 levels below Q 56
+     lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 6 and P 2 levels below Q 56
+     route (ii): P is L*-related to F's sub-block next to it: True 1275456
+     route (ii): chain {P, sub-block} + a third L*-member closes N(x): False 1275456
+   Ford pieces 183848
+   corner placement occupied by an actual piece 340256
+   corner placement occupied | partner disjoint from F: True | at the failing vertex F owns 2, partner owns 1 more | full corner configuration: True 1275456
+   corner placements checked 735392
+   plain placement occupied by an actual piece 211456
+   plain placements checked 735392
+occupied corner placement ((28, (49, 20)), (9, (17, 6)), (-3, 3), 2, 2, (1, (1, 0)), (0, 1))
+occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 0, 0, (1, (1, 0)), (-2, 2))
+occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 0, 2, (1, (1, 0)), (0, 2))
+occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 1, 1, (1, (1, 2)), (0, 2))
+occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-4, 2), 0, 2, (1, (1, 0)), (-1, 1))
+occupied corner placement ((28, (49, 20)), (9, (17, 6)), (3, 1), 2, 0, (1, (1, 0)), (0, 1))
+K = 300 time 3262.8s

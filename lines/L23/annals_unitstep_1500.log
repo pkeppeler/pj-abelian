@@ -1,0 +1,13 @@
+  BASE (4, (1, 4)) C_i (1, (1, 0)) R- -> T- step (0, 1) slope diff ('0', '0') = A_C step
+  BASE (4, (1, 4)) C_i (1, (1, 0)) T- -> R+ step (1, 1) slope diff ('1', '0') = A_C step
+  BASE (4, (1, 4)) C_i (1, (1, 2)) R- -> T- step (1, -1) slope diff ('0', '1') = A_C step
+  BASE (4, (1, 4)) C_i (1, (1, 2)) T- -> R+ step (0, -1) slope diff ('-1', '0') = A_C step
+  BASE (4, (7, 4)) C_i (1, (1, 0)) R- -> T- step (-1, -1) slope diff ('-1', '0') = A_C step
+  BASE (4, (7, 4)) C_i (1, (1, 0)) T- -> R+ step (-1, 0) slope diff ('-1', '0') = A_C step
+  BASE (4, (7, 4)) C_i (1, (1, 2)) R- -> T- step (1, 0) slope diff ('1', '1') = A_C step
+  BASE (4, (7, 4)) C_i (1, (1, 2)) T- -> R+ step (1, -1) slope diff ('0', '1') = A_C step
+   BASE pairs exact 8
+   CERT consecutive pairs ok (step axis) 19524
+   CERT consecutive pairs ok (step diag) 13856
+failures: 0 []
+RESULT PASS

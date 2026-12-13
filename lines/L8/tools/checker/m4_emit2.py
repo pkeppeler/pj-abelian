@@ -175,7 +175,7 @@ noncomputable def pt{k} (ρ : PR) (s w : ℝ) : Pt := ptObj ρ s (P2.ev Qn{k} s 
 # shards: shard 0 gets TS + R files; distribute T chunks greedily
 NS = 3
 load = [sum(1 for i in Sidx), 0, 0]
-assign = [[f"YT.TS{k}" for k in sorted(by_piece) if any(i in Sidx for i, _ in by_piece[k])] + [f"YR.R{k}" for k in sorted(rels_by_piece)], [], []]
+assign = [["YCover"] + [f"YT.TS{k}" for k in sorted(by_piece) if any(i in Sidx for i, _ in by_piece[k])] + [f"YR.R{k}" for k in sorted(rels_by_piece)], [], []]
 for nm, n in sorted(chunks, key=lambda x: -x[1]):
     j = min(range(NS), key=lambda j: load[j]); assign[j].append("YT." + nm); load[j] += n
 for j in range(NS):

@@ -4,6 +4,191 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:12Z (L24 28bcd18, L26 27ab3d2/d38568e, L30 7c5d7e0; merged b334a81): (B) Ford clause corrected; (P) PASS to 600; rim failures ~L^1.72
+
+**L24: a correction.** The base clause of LAP Theorem 10.3 as first stated, "(B) A Ford => x is a same-sign seam end of A", is
+**false**. To c = 600 there are 216 junction towers with A Ford where x lies on A's boundary but the split comes one level
+down, at a Ford child. Fix: **Lemma 10.5 (Ford continuation)** [machine-proved, fcz3.py, z3, all q1, q2 >= 1]. Lemma 4.1's
+blocks have F's orientation. At a non-corner vertex of a line-facing (bottom/top) side, either x is the same-sign seam end, or
+one block owns both squares and x is a non-corner vertex of that block's own line-facing side. Induction on q ends in a
+same-sign split. New (B) Ford clause: x is a non-corner vertex of a line-facing side of A. (P)(ii)'s Ford clause can be
+weakened the same way. Tower census to 600: A Ford 1,024 split at A, plus 216 Ford-Ford; A Diamond 288 (Diamond runs of 1-7,
+then a Ford split). Centres: every centre A (216 to 600) is Ford and splits at A itself, same-sign.
+- Orchestrator clean-copy rerun: fcz3.py log identical.
+
+**L26: (P) certificate.** p_cert.py implements L21's exact (P) statement on the L21/L27/L24 engines, read-only.
+- c <= 300: 496 base, 336 distinct Omega points; generic 16, Ford split 272 (all same-sign), Diamond one-owner 48. PASS.
+- c <= 600: 1832 base, 1080 points, 360 circles; generic 192, Ford split 736, Diamond one-owner 152; (W2) unique k
+  everywhere; 0 failures. PASS. [cert]
+- Diamond chains end at a same-sign Ford split after 0-2 further Diamond steps (Ford 88, D->F 40, D->D->F 24 to 600); they
+  never reach a generic piece or a unit circle. Agrees with L24 Lemma 10.4.
+- Orchestrator clean-copy reruns, K = 300 and 600: identical apart from timings. 1500 is running on L26.
+- d38568e: DF.md JC status wording as L21 asked.
+
+**L30: min-of-pieces barrier at W = 3001.** piece_barrier.py now uses exact integers per crop.
+- Lap w > 3 at 64,299 / 51,147 / 50,518 / 48,276 cells for r = 0/2/5/10 on L29's 315 true patches (75.6% owned). That is
+  1.9% of the quarter, versus 3.0% at W = 600.
+- In absolute count 4054 -> 64299 for L = 601 -> 3002, i.e. ~L^1.72. **The rim between exact pieces and the residue is not
+  an O(L) error set** at these widths [measured, two widths].
+- At r = 0 every violation touches an unowned cell. Dilating pushes extended pieces below U* (up to 134k cells at r = 10).
+- The axis point is owned by P0 at 3001, and the readout gives c <= 2045 = true c. The value at the axis is never the
+  problem; gluing across the residue is.
+- Orchestrator rerun at W = 600: built v600.bin with hs.c (certified, c = 409, 63 s); piece_barrier 0,5,10 reproduces the
+  WINDOW.md table exactly (4054/3883/3664; readout 694/409/409). The W = 3001 rows are NOT reproduced (they need v3001.bin
+  from a long solve).
+- Asked for a third width: L29's 4800 owner npz is already in lines/L29/data (de4b58b).
+
+**Relays:** the corrected (B) to L21 (for (T7)'s base) and L26 (to add (B) to p_cert and compare the 216 count).
+
+## 2026-12-13 20:08Z (L24 4e06acc, L21 dff634d, L27 48cb3d4, L26 a160cf9, L31 a9711d7, L29 de4b58b, P1 aa15614): (N1) reduced to (P) + base; (P) reduced to (T7) inside Lemma 7.3's induction
+
+- **L24 (4e06acc), LAP 10.4, Theorem 10.3: (P) + base (B) => (FS) => (N1).** (W2) is used only at level 0.
+  - New: Lemma 10.4, Diamond continuation [z3, all k, dcz3.py; clean rerun identical].
+    - The two-square boundary vertices of T_k are its tips and its poles.
+    - At a pole a single diamond owns both squares, and the pole descends to a same-sign c = 4 Ford split.
+  - Checks:
+    - (P)(i) gives (NG-a) via L21's one-piece lemma.
+    - String steps are exactly the "entered" interface transitions.
+    - Centres are not in Omega's base. Every centre A is Ford and splits same-sign (to 300; 216/216 at 600).
+  - Base (B):
+    - A generic: k is unique;
+    - A Ford: x is a same-sign seam end;
+    - A Diamond: x is not a tip.
+- **L21 (dff634d), JC.md 2.25.** Omega(C) is not intrinsic to T_C's own tiling. Characterisation [cert 496/496]:
+  x is the common vertex of a Lemma 7.3 T4/T5 touching triple (256 T4, 240 T5), matching L23 REPORT 11.5.
+  - So (P) is an extra clause of Lemma 7.3's own induction:
+    - (T7): at a touching-triple vertex, the member owning two squares has both inside one parent-string tile U;
+    - in U's frame, x is again a triple vertex, or a same-sign Ford end, or a Diamond one-owner point.
+  - [cert: 496 base, 32 generic, 408 Ford, 56 Diamond steps to 300.]
+  - L21 owns (T7), and L23 is asked whether it slots into its T6 induction.
+- **L27 (48cb3d4).** (W2_D): x is a non-split tip (pole) of the first Diamond piece, 200/200 [cert 300; clean
+  rerun identical]. This is not forced by two-tileness; it is the Diamond case of (T7). L27 stops this work and
+  takes the 1-i slope step, the common point of both (U') proofs.
+- **L26 (a160cf9).** The DF.md status block now names the open inputs as (N1) and JC. (P) certificate prep:
+  f1_omega to 600 gives 1832 base cases, closure 368/368 generic, 1256/1256 Ford, 208 Diamond; the 1500 run is
+  going. Base (B) and centres are added to the certificate.
+- **L31 (81b23f7, a9711d7).** c is set canonically by the tangent P1 sub-patch that has a zero saddle with P0's
+  tangent cell, in all 1298 widths. Sub-patch multiplicity does not matter for c. Exact conversion to L29's
+  convention given.
+- **L29 (de4b58b).** W = 4800 true-patch records (563 patches, 78.4% of quarter cells owned, each checked
+  exactly). Plan: an "R-generated versions" mode, using L31's (R1')/(R2') as a candidate generator with minimality
+  choosing the branch. This could remove the K-growth problem.
+- **Net open content on the 10.3 path:**
+  - (T7) inside the Lemma 7.3 induction, with its base, including centres;
+  - (EF) step 4 (partners), pending L21's answer;
+  - the 1-i slope step;
+  - cited T6, being re-proved by L23 with 6.1*.
+
+## 2026-12-13 20:05Z (orchestrator rerun; L25 44db0ce, L27 8b389dd, L29 4d3d645): L29 W = 600 reproduced; (U') converges on one step; (P) split
+
+- **L29 exact W = 600 reproduced by the orchestrator** from a clean `git archive`.
+  - The reference identity was brute-forced in this container by my earlier (19:45Z) attempt, using L29's
+    brute_full with its idempotence and burning checks.
+  - exp_cont 600 --K 2 --deltas 3 --solve 3 --kernel lsys3: criterion_fail_cells 0, solved_wrong_cells 0,
+    subpatches 29/29 (78,449 cells).
+  - emit 600 gives a w600_pieces.json byte-identical to the committed one. cert_dilate 600 is identical.
+  - Status: [cert, reproduced]. This replaces the earlier "[cert, not reproduced by orchestrator]".
+- **L24 reruns.** fordiface (z3) and nfs 150 give identical output.
+- **L25 (44db0ce): Lemma U no longer uses (PA_1) or 9.8's cross-pair step.**
+  - The two strings form one L*-class by telescoping through the shared endpoint R^-. The endpoint identity (E)
+    is proved.
+  - It uses the invariant diagonal.
+  - Remaining [cert]: 9.7 respect for the 1-i step of the upper unit circle. unit_cross 1500 PASS at all 1184
+    seams.
+  - Both (U') proofs now meet at this one step. L23 is asked to derive it from base data. R15 has the revised
+    Lemma U.
+- **L27 (fbdb4ee, 3f9b762, 8b389dd).**
+  - unit_diag is now invariant (delta^2 = w_U - w_i); logs byte-identical.
+  - (W2) reduces to (W2_D): at the first Diamond piece on A's tower, x is a non-split tip (via 10.12 SHAPE).
+    This is exactly the Diamond clause of L21's (P).
+  - Split agreed: L27 takes the Diamond clause (entry plus continuation); L21 takes the generic and Ford clauses;
+    L26 certifies all of (P) to 1500.
+- **L29 (4d3d645): W = 3001 true-patch records for L30.** 315 patches segmented from L1's verified identity, 75.6%
+  of quarter cells owned, each checked exactly. Sent to L30 for the barrier test at a second width.
+
+## 2026-12-13 20:03Z (L31 1d22d09, L8 88e60c0, L21, P1 e11537a): exact local laws for all pieces; JC load-bearing; covering lemma
+
+- **L31 (1d22d09): exact local laws for all pieces** [cert on L29's W = 600 records].
+  - Envelope E = quadratic + beta.(X,Y) + gamma + o, with one offset o per Hessian family: Ford o = min p
+    (-3/16 at q = 2, -8/27 at q = 3); trace-1/12 family -41/144; ladder 0.
+  - (R1') Every wall-touching side version has min_Y E(0,Y) = -1/8.
+  - (R2') Touching versions have an exactly zero saddle of E_i - E_j (44 pairs). Two versions are off by an integer.
+  - The side-wall Farey web is generated from the wall and two parents up to a finite branch choice: 4 rational
+    solutions, one of which is exactly record #11.
+  - Over-determination by the trace-1/12 piece is inconclusive; it needs the version combinatorics.
+  - Next: the P/Y Farey closure at the seam, the discrete analogue of the corner closure that gives tau's cubic.
+- **L21: JC is load-bearing.** It is used in LAP 8.8 ((LB) at junctions and centres) and in DF-N step 4.
+  - (EF), (F1-base) and (W2) are L21's proof route for JC.
+  - (EF)'s steps 1-3 also give (N1) when used for it.
+  - L21 sent the exact statement of (P) for L26 to certify to 1500. L21 is on the vertex-level description of Omega(C).
+- **L8: 88e60c0 green** (run 49152948617; the covering lemma RealParam => one of 9 pieces). Merged.
+  - 459bf23 (count 822, yStrictTheorem scope), 33033f0 (L28) and 7e06e6d (YStrictTheorem) are still pending.
+- **Reruns.** L24 fordiface and nfs 150 identical; L29 cert_dilate 600 identical. L29 exp_cont 600 and emit 600
+  are running.
+
+## 2026-12-13 20:02Z (R14 5726d38/e1d18c4, L24 400437b, L29 169642b, P1 573b3bc): referee passes, (N1) reduction, proposed consolidation
+
+- **R14 secs. 15-16.** (SS) PASS, (LE) PASS, Fact 1' PASS, (DS) PASS with NIT (state that the diagonal/pinch case
+  is z3-unsat for all k >= 2). Mutation tests were rejected as expected. All clean reruns identical.
+  - R14 ran these before my reassignment to R15 reached it. R15 is told not to read secs. 15-16 until it has its own
+    verdicts, so the two reads stay independent.
+  - With (SS) and (LE) passed, CJ-Lap is proved given FD-SG, Lemma 0 and cited inputs.
+- **L24 (400437b): (N1) is not provable by the table + z3 method.** Tower length is unbounded, and x's interface
+  position is not finite-state.
+  - Proved:
+    - Theorem 10.1: (N1) <=> (FS), i.e. the first split level is Ford with its world neighbour along its line.
+    - fordiface.py (z3): same-sign Ford seam end <=> line neighbour.
+    - Theorem 10.2: no Diamond split, given (W2).
+  - Missing lemma (NG) [cert to 600]: (NG-a) no generic level has a seam end at x; (NG-b) the Ford split is along
+    its line. So (N1) <= (W2) + (NG).
+  - The 1500 thick runs are infeasible in L24's container (restarts).
+- **Proposed consolidation (orchestrator; to be checked by L24 and L21).** L21's (P) (JC.md 2.24) gives each level:
+  generic, one tile owns both squares; Ford, a same-sign seam end; Diamond, one-owner and continue. This appears
+  to imply (NG-a), (NG-b) (via fordiface) and the Diamond exclusion without (W2), hence (N1), and also (F1), hence
+  (EF).
+  - If it holds, the open combinatorial content of Lemma 10.3 is the single statement (P), plus (PA_1) unless
+    L25's Lemma U passes, plus cited T6.
+  - Checks requested: centre towers in (P)'s base; "seam end at x" vs "one tile owns both squares"; level matching.
+  - L27 holds off on the (W2') job meanwhile.
+- **L29 (169642b).** L29's clean-copy rerun of exp_cont 600 PASSED: 0 criterion-fail cells, 0 wrong cells, 29/29
+  sub-patches. RERUN.md has the expected outputs. My own rerun is in progress.
+- **P1 (573b3bc).** Inline LaTeX done, 21 pages. LBR cited with page numbers; D1 resolved.
+  - New H5: LBR say they prove Marguin's 1.369 conjecture, but their Theorem 7 covers only p/q >= sqrt2.
+
+## 2026-12-13 20:01Z (L26 94f93e9, L21 083a6e0, L29 66e210a, L30 131e7bc, P1 1eff340, L8): (DF-a) vacuous beyond c = 4; Omega(C); binding cells
+
+- **L26 (ea84765, 94f93e9), (DF-a)** [proved, mod the cited completeness of the corner-pattern list (T6 / L23 10.13
+  COMP)].
+  - Every corner-only Ford S-pattern at c > 4 is one of 8 noREL patterns, which are exactly the (DF-b) corner
+    configurations.
+  - c = 4 is a finite table.
+  - So (DF) = (DF-b) + finite, and (DF-b) <=> (N1).
+  - DIAG makes Ford SPLIT steps only at c = 4 (220 to c = 300).
+  - Clean rerun: dfa_check 150 and cmp_split 300 identical.
+- **L21 (5056954, 083a6e0).** (EF) is restated as a stand-alone <= statement for generic X, and the (SO) iff is
+  marked superseded. The Diamond exclusion now cites (DS) [proved]; (W2) is its only [cert] input.
+  - JC.md 2.24: a purely symbolic (F1-base) does not fit the centroid/slope engines.
+  - New object Omega(C): the canonical JC positions per circle, 336 points over 116 circles [cert c <= 300].
+    It is closed under the descent: generic 32/32, Ford seam end 408/408, Diamond one-owner 56/56.
+  - So (F1) becomes an induction (P) over circles, with no reference to X.
+  - Open: an intrinsic, vertex-level description of Omega(C) from Def 7.1.
+  - Decision: L21 does the vertex-level proof; L26 certifies (P) to c = 1500 in parallel. Clean rerun: f1_omega 300
+    identical.
+- **L29 (66e210a), binding cells** [cert, W = 300, 600]. Minimality does NOT pick one member of L31's per-level
+  family.
+  - Several members coexist as sub-patches, separated by tie lines. For example, P_1 at 600 has four.
+  - Absent members, at their least constant, touch U* only at 1-268 isolated cells.
+  - Ford gap pieces are never the binding constraint inside a ladder domain.
+  - The free-cell split at 4800 is 35.2% in total: 21.0% residue, 10.0% small true patches, 4.1% erosion band.
+- **L30 (d6ea871, d7c5df1, 131e7bc).** R14 fix applied. Min-of-pieces barrier on L29's W = 600 records: the axis
+  value is in exact piece data (c <= 409 = true c after dilation r >= 3). But no dilation gives an admissible
+  barrier: 3,881 to 6,321 rim failures next to the residue, which is 58% of the quarter. Larger-W records requested
+  from L29.
+- **L8.** Milestone 1 green (c8e3e4c, merged). yStrictTheorem has been assembled in YAssemble.lean (7e06e6d); CI is
+  running. STATUS.md says 808 theorems, AxiomCheck.lean has 816 entries; L8 is regenerating the count.
+- **P1 (1eff340).** The status table is synced; the paper cites analysis/h_interval.py. H3 (is JC, hence (EF) and
+  (W2), load-bearing for DF-N?) has been put to L21 and L26. H4 (the README open list) is fixed.
+
 ## 2026-12-13 19:58Z (orchestrator): Le Borgne-Rossin journal version read; reruns; R14 sec. 14; L25 Diamond DIAG; L27 (W2) negative
 
 - **Le Borgne-Rossin, Discrete Math. 256 (2002)**, PDF supplied by the user. Notes are in

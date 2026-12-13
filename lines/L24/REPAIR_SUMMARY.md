@@ -41,6 +41,10 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
   sssym.py), c = 4 finite cert [LAP 9.1]. So CJ-Lap is proved.
 - (DS): a Diamond tile's seam meets its boundary only at its tips (±k, k), which are triple points of its world;
   all k >= 2, z3 [LAP 9.2]. With L21's (W2) [cert] this excludes Diamond splits on A's tower.
+- (N1) ⟺ (FS): the first split on A's tower is a Ford piece whose world neighbour at x is along its line
+  [proved, LAP 10.1; Ford orientation step machine-proved, fordiface.py]. Diamond excluded given (W2). Missing lemma
+  (NG): no generic split on the tower, and line orientation at the Ford split [cert to c = 600, nfs.py; open, and not
+  finite-state: x's distance to the interface end grows with c].
 - The (LB) deduction from (JC) [LAP 8.8]. The counting closure [LAP 6.1; refereed R12].
 
 **Open, combinatorial (no odometer values):**
