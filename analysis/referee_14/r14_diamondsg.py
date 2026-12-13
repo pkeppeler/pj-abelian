@@ -11,7 +11,7 @@ Imports nothing from lines/.
     functions of (x1, k), are each fitted by one polynomial of total degree <= 2 on all of the key's points.
     This is the structural premise of the interpolation argument (dev polynomial on the key), tested on the values
     themselves rather than on dev = 0.
-Usage: python3 -I r14_diamondsg.py KMAX"""
+Usage: python3 -I r14_diamondsg.py KMAX [KLO REFKEYFILE]  (KEYCMP: keys realised at k >= KLO vs a reference list)"""
 import sys
 from fractions import Fraction as F
 from collections import defaultdict, Counter
@@ -32,6 +32,13 @@ def g(k, y, cache):
     """value of g_k at y, number of rule steps used, and the rule index + sign/parity data of the first step."""
     if inT(k, y):
         return gT(y), 0, ("in", (y[0] > 0) - (y[0] < 0), (y[0] - y[1]) % 2)
+    # first single-step rule in Lemma 4.5 order (y - v, then y + v, rule by rule): canonical tag, as in diamondsg
+    for i, (v, a, b) in enumerate(rules(k)):
+        for s in (1, -1):
+            z = (y[0] - s * v[0], y[1] - s * v[1])
+            if inT(k, z):
+                val = gT(z) + a[0] * z[0] + a[1] * z[1] + b if s == 1 else gT(z) - a[0] * y[0] - a[1] * y[1] - b
+                return val, 1, (2 * i + (0 if s == 1 else 1), (z[0] > 0) - (z[0] < 0), (z[0] - z[1]) % 2)
     best = None
     for i, (v, a, b) in enumerate(rules(k)):
         for s in (1, -1):
@@ -134,6 +141,12 @@ def main():
         pk[(tag, "k-range>=3" if len(kspan) >= 3 else "few k")] += 1
         if tag != "ok": badpoly.append((key, kspan[:6], len(sm), okG, okg, oka))
     ks_first = sorted(first.values())
+    if len(sys.argv) > 2:
+        lo = int(sys.argv[2]); conv = lambda t: (0, 0, 0) if t == ("unit",) else t
+        mine = {key[:10] + (conv(key[10]),) for key in samples if any(xk[1] >= lo for xk, *_ in samples[key])}
+        ref = set(eval(open(sys.argv[3]).read()))
+        print(f"KEYCMP keys realised at k >= {lo}: mine {len(mine)}, L24 non-early list {len(ref)}, equal: {mine == ref}; "
+              f"mine-ref {len(mine - ref)}, ref-mine {len(ref - mine)}")
     print(f"KMAX = {KMAX}: checks {st['checks']}, dev values {dict((k_, v) for k_, v in st.items() if k_.startswith('dev'))}")
     print(f"keys: {len(first)}; last new key first appears at k = {max(ks_first)}; keys first seen at k > 11: {sum(1 for v in ks_first if v > 11)}")
     print(f"multi-step reductions needed (one rule not enough): {multi}")
