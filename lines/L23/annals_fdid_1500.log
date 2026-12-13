@@ -5,10 +5,11 @@ A  mutant w' = c(2+2i) + w: difference depends on w: yes (mutant caught)
 D  R18 rho data transport (eps = +1) = (R = eps i, H_rho): PASS
 D  R18 rho data transport (eps = -1) = (R = eps i, H_rho): PASS
 D  H_rho(w) = (1+i) conj w is the matrix [[1,1],[1,-1]]: PASS
-# Diamond, base frame (C* = C): h_C = g*(Diamond) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 25
-# Diamond, rho image (C* = rho C): h_C = g*(Diamond) o S^-1 + quadratic (1, 1, -1) + affine, S = rotation +90 25
-# Ford, base frame (C* = C): h_C = g*(Ford) o S^-1 + quadratic (0, 0, 0) + affine, S = identity 449
-# Ford, rho image (C* = rho C): h_C = g*(Ford) o S^-1 + quadratic (1, 1, -1) + affine, S = rotation +90 449
+# (info) rho image, candidate R = rotation +90 rejected by: labels 474
+# Diamond, base frame (C* = C): values + pieces + labels, R = identity (label-fixed), H = (0, 0, 0) 25
+# Diamond, rho image (C* = rho C): values + pieces + labels, R = rotation -90 (label-fixed), H = (1, 1, -1) 25
+# Ford, base frame (C* = C): values + pieces + labels, R = identity (label-fixed), H = (0, 0, 0) 449
+# Ford, rho image (C* = rho C): values + pieces + labels, R = rotation -90 (label-fixed), H = (1, 1, -1) 449
 # non-vacuity: circles per class: {'Ford, base frame (C* = C)': 449, 'Ford, rho image (C* = rho C)': 449, 'Diamond, rho image (C* = rho C)': 25, 'Diamond, base frame (C* = C)': 25}
 # all four classes present: True
 # RESULT PASS

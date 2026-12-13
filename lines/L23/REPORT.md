@@ -3229,8 +3229,8 @@ quadratic plus affine".
    - Where a = A v comes from (M77, R27 NIT 2): it is display e.ai0vi0 in the PROOF of Lemma 5.2, for proper
      quadruples with c0 > 1, and only with the corrected a-base below.
    - For unit children (pair vectors (P, U), P a line or the other unit) it is REPORT 10.15(1) after R18-1, or L27
-     UPRIME sec. 5, not Lemma 5.2. For the
-   period it is REPORT 10.15(1).
+     UPRIME sec. 5, not Lemma 5.2.
+   - For the period it is REPORT 10.15(1) [proved; refereed R17]: (R, H) = (id, J).
 5. *Transported tile odometers, by induction on curvature.* x -> h_C(R^{-1}(x - s)) + Q_H(x) is a Def. 9.3 tile
    odometer of ρC (resp. of the translate). Here Q_H(x) = (xᵀ H x + diag(H)·x)/2 is integer-valued.
    - Units: on one square the only invariant is the mixed difference. The transported one is (R A Rᵀ)_12 + H_12 =
@@ -3243,23 +3243,46 @@ quadratic plus affine".
    - left-line Ford circles are in the base frame directly (9.6 covers every p coprime to q);
    - right-line Ford circles are ρ-images;
    - the Diamond circles of the period are the D_k chain and its ρ-image (both chains between the two unit circles);
-   - other periods by J.
+   - other periods by J: this is step 5 with (R, H) = (id, J) and the data transport 10.15(1) (M78, R27 FIX 6). It is
+     **proved**, not only symbolic. Numeric gate: one period in `annals_fdid.py`; three periods (-1, 0, +1, 4,191
+     circle-instances) in R27's independent `r28_fdid_indep.py`.
+   - **The sign of R (M78, R27 FIX 6).** On values and pieces, R and -R both work: Lemma 9.5's central symmetry makes
+     the 180-degree flip invisible, and it maps E1 <-> E2, E3 <-> E4 (same circles). Only the ± labels fix it. With
+     labels, ε = -1 (R = multiplication by -i, i.e. the -90 rotation, for ρ; R = id in the base frames), as in R18's
+     e = -i. LAP 8.5 step 3 uses the labels, so consumers need this labelled R.
    ∎
 
-**Gate [cert to 1500].** `annals_fdid.py` prescribes C*, R and H, and does not search for them. For every Ford and
-Diamond circle with c <= 1500 (948 circles, R12's count):
-- h_C - g* ∘ S^-1 must be EXACTLY a polynomial of degree <= 2 with Hessian H on the tile's vertices;
-- in the base frame its gradient must be an integer;
-- H must equal A_C - S A* Sᵀ, which ties the numbers to part A.
+**Gate [cert to 1500].** `annals_fdid.py` prescribes C*, the rotation class and H, and does not search over them.
+For every Ford and Diamond circle with c <= 1500 (948 circles, R12's count), a candidate frame must pass three clauses
+(the last two added in M78, R27 FIX 7):
+- (V) values:
+  - h_C - g* ∘ S^-1 is EXACTLY a polynomial of degree <= 2 with Hessian H on the tile's vertices;
+  - in the base frame its gradient is an integer;
+  - H = A_C - S A* Sᵀ (ties the numbers to part A).
+- (P) subodometer clause: C's Def. 9.3 pieces (circle size, squares) are the images of the sec. 4 pieces of C*
+  (Ford: E1-E4 of Lemma 4.1; Diamond: the two T_{k-1} copies and four units of Lemma 4.5, union lemma asserted).
+- (L) label clause: C's labelled pieces (circle, sign, squares) are the transported labelled pieces of C*'s own build,
+  with circles mapped by ρ.
+  - In the base frame this compares C with itself: vacuous at R = id (base labels are 9.6 / 9.7, R18), but live
+    against a wrong R.
+  - The stored slot index is not compared: the two c = 4 roots store the line in different slots.
 
-Results, all PASS:
-- Ford base 449: identity, H = 0;
-- Ford ρ 449: +90 rotation, H_ρ;
-- Diamond base 25: identity, H = 0;
-- Diamond ρ 25: +90 rotation, H_ρ.
+R is printed as the one the labels fix; exactly one rotation must pass all three clauses.
 
-All four classes are present (non-vacuity gate). Mutant `--mutant` (one value of every g* shifted by 1): all 948 fail,
-RESULT FAIL. The period shift J is covered symbolically only (A part, 10.15(1)); the enumeration covers one period.
+Results (`annals_fdid_1500.log`), all PASS:
+- Ford base 449 and Diamond base 25: R = id, H = 0;
+- Ford ρ 449 and Diamond ρ 25: R = **-90** (label-fixed), H_ρ.
+- In every ρ case the +90 candidate passes values and pieces and is rejected by the labels alone (474/474).
+
+Non-vacuity: all four classes present. Mutants, each RESULT FAIL (logs `annals_fdid_{mut,mutH0,mutrefl,mutsign}_300.log`):
+- `--mutant`, one value of every g* + 1: all 210 fail;
+- `--mutH0`, ρ frames with H = 0: all 105 ρ circles fail, on values;
+- `--mutrefl`, a reflection in place of the rotation: all 210 fail;
+- `--mutsign`, R forced to the other sign: base 180 and ρ +90. All 210 fail, on the label clause alone.
+  R27's base-frame 180° mutant, which passed the pre-M78 gate, now fails.
+
+Periods: one period here; other periods are proved by step 5 with (id, J) and checked numerically in R27's
+`r28_fdid_indep.py` (periods ±1).
 
 **Inputs and status.**
 - FD-ID is **[proved]** for every Ford and Diamond circle, given:
@@ -3276,10 +3299,9 @@ RESULT FAIL. The period shift J is covered symbolically only (A part, 10.15(1));
   - Lemma 10.1's gluing family is in its PROOF (R27 NIT 1). Lemma 5.2's a = A v is in its proof, for c0 > 1 (NIT 2,
     as above);
   - 10.15(1) for the period.
-- Not refereed.
-- It replaces "[cited, implicit] + [cert]" in R12 F4, LAP 2 / 6.1 / 8.5 and PROOFMAP N8. Refereeing: R27
-  (docs/referee_28.md): items 1-2 PASS WITH FIX, FIX 1, 4, 5 applied here (M77); FIX 2 (LAP 13) and the other lines'
-  status lines of FIX 3 are L24 / L26 / L27's files; items 3-5 in progress.
+- **Status: [proved; R27 PASS WITH FIX, fixes applied]** (docs/referee_28.md, final 7518eda: no mathematical error;
+  FIX 1, 4, 5 in M77; FIX 6, 7 in M78; FIX 2, 3 are other lines' files).
+- It replaces "[cited, implicit] + [cert]" in R12 F4, LAP 2 / 6.1 / 8.5 and PROOFMAP N8. 
 
 ### 11.27 M73: (EF-4) SLOPE at post-Diamond Ford splits, by the FD-ID closed-form route [proved given FD-ID (under referee)] (`annals_ef4_pdslope.py 1500`, log `annals_ef4_pdslope_1500.log`; mutant `annals_ef4_pdslope_mut_600.log`)
 Independent of L27's τ + AFF route, which was not read (orchestrator's instruction).

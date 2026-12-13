@@ -52,7 +52,7 @@ one says what covers the gap, if anything.
 
 | # | input | node | state | who |
 |---|---|---|---|---|
-| a | FD-ID | N8 (REPORT 11.26) | proved; R27 items 1-2 PASS WITH FIX (fixes applied M77), items 3-5 in progress | R27 (referee_28) |
+| ~~a~~ | FD-ID: **closed**. [proved; R27 PASS WITH FIX, fixes applied] (docs/referee_28.md 7518eda; FIX 1/4/5 M77, FIX 6/7 M78) | N8 (REPORT 11.26) | proved, refereed | — |
 | b | post-Diamond (EF-4), tile part | N23b (L24 LAP 14.9) | **Q-copy case** (U = A_n a Q copy): proved for all k (under R25). **Big-parent case** (A_n = the big Diamond parent D_{k-1}: 816 of 1,760 terminals at 1500, all 640 T5 included): proved for all k, L24 5f646bf (24 patterns, z3 over k), under R25's closing check | R25 |
 | c | post-Diamond (EF-4), SLOPE part | N23b | **Q-copy case: proved given FD-ID (under referee)**, L23 REPORT 11.27 (M73), FD-ID closed-form route. **Big-parent case: proved given FD-ID and the big-parent tile part (L24 5f646bf, under R25)** (11.27 extended in M75). Coverage gate (M76): all 1,760 chain post-Diamond terminals (944 + 816, with multiplicity) map to the 600 enumerated cases. A second route (τ + AFF) by L27, independent, not compared | needs a referee; L27 (second route) |
 | d | Lemma 10.4 (Diamond continuation) fixes | N14 / N21 input (LAP 10.4) | PASS WITH FIX; fixes pending | L24; R25 |
@@ -105,7 +105,7 @@ The induction is well founded: stage C uses SG only for circles < c, and Lap g_C
 | N5 | NK4: no generic k ≥ 4 point; k(cent) = 2 when c4 = 0 | L21 K3.md 1.1 (Lemma 4T, Cors. 1-2) | P\|Lemma 6.1 (L23 6.1-EDGE reading), Claim 7.7 | R12 addendum 2 PASS | N30 (6.1-EDGE, 7.7) |
 | N6 | Mass Lemma: Σ_period P_C = 1 | L21 R2_upper.md 4.2 | P\|Lemma 7.3 T1/T2/T6, Thm 7.4, 6.1, Claims 7.6/7.7/7.9 | R12 PASS (by hand) | N30 |
 | N7 | Σ_period Lap g_C = 1 | LAP 5 | P\|Lemma 10.1 (cited), (1.3) tr A = 1/c | R12 | cited |
-| N8 | FD base: Lap g = P at Ford/Diamond circles; FD-ID: the sec. 9-10 odometer equals the sec. 4 one after a grid rotation, up to a harmonic quadratic (traceless Hessian: 0 in the base frame, [[1,1],[1,-1]] for ρ, J per period) plus affine | Annals Lemmas 4.1/4.2/4.5/4.6 (cited); FD-ID: L23 REPORT 11.26 (M69), from 9.6/9.7 | 4.x cited; **FD-ID: P** given 9.6/9.7 (R18), cited 9.2 / uniqueness after 9.5 / 10.1 / 4.1-4.5 rules / 5.2, R18's ρ v-transport (referee_19 sec. 6), 10.15(1); gate C≤1500 (948/948, mutant fails) | FD-ID: R27 (referee_28) items 1-2 PASS WITH FIX, FIX 1/4/5 applied M77; items 3-5 in progress; 9.6/9.7: R18 | 9.6, 9.7, cited |
+| N8 | FD base: Lap g = P at Ford/Diamond circles; FD-ID: the sec. 9-10 odometer equals the sec. 4 one after a grid rotation, up to a harmonic quadratic (traceless Hessian: 0 in the base frame, [[1,1],[1,-1]] for ρ, J per period) plus affine | Annals Lemmas 4.1/4.2/4.5/4.6 (cited); FD-ID: L23 REPORT 11.26 (M69), from 9.6/9.7 | 4.x cited; **FD-ID: P** given 9.6/9.7 (R18), cited 9.2 / uniqueness after 9.5 / 10.1 / 4.1-4.5 rules / 5.2, R18's ρ v-transport (referee_19 sec. 6), 10.15(1); gate C≤1500 (948/948, mutant fails) | FD-ID: R27 (referee_28, 7518eda) PASS WITH FIX, fixes applied (M77, M78); 9.6/9.7: R18 | 9.6, 9.7, cited |
 
 ### 2.2 The chain-existence inputs (M), K2, (DF)
 
