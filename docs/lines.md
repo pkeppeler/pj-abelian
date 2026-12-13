@@ -38,15 +38,15 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | 2.47 Lemma C' removes H_Z; R16 fixes; (phi,M) none (3bac735). Next: 2.34 even-s via K'-bridge (parallel to L32) |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | 2.50 (2222feb): consumer audit; no even-s T4 on junction chains (trace_rows); 2.46-2.49 off path. R21 rules on 2.50 |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M62 (S-id): LAT proved all terminals, SLOPE given (S-inst) (0cb6f93). Next: R20 11.20 fixes, 11.22 text fix; then hold |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M65 (8482b62) R21 fixes applied; EF-4 clause 1: independent trace cross-check of PCHAIN (F) |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | AFF fixed; route (a) blocked at (EXCL). Now: route (b) for all 808 junctions; then shape-lemma probe. (R1-base) generic moved to L27 |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | route (b) all 808 junctions (62ab9a0): (PAR) proved, (B-F) Case I and II/Y=D proved, II/Y generic conditional; OCT on hold |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | independent (R1) cert to 600 (bdb8548); (EF-4) 1500 running |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | (S-inst) along trace proved via twin map (a809d25). Next: R20/R21 fixes, then (R1-base) for generic C (new owner) |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | PCHAIN (4026dd4): (P-chain) claims (R1-base) off the critical path, under R24; next: R22 SINST fixes, even-s question |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
@@ -56,17 +56,17 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | DONE (c3268fb): 10.15 (1) PASS WITH FIX R18-1 (reduction sentence false, result holds; R16 sec. 8 missed it), (3)/(4) PASS, delta PASS |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
-| R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | referee_23: L27 SINST (S-inst) + Lemma T |
-| R24 | (starting) | claude/referee-24 | referee_25: L27 PCHAIN (P-chain), audit and dependency check |
-| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | referee_24: L29 PIECES 1b (Lemma 2, Lemma 7, Theorem 4, Theorem 3) |
-| R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | referee_22: L27 10.16 DT2(b) PASS WITH FIX (1faebea; sign table ungated). Now: L23 11.21 tile part |
-| R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: 11.20, 10.11-10.17, L32 corollary PASS (0e9d6fc). Next: L21 2.47, then L23 11.22-11.24 |
-| L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | NL negative for fixed-depth identities; conditional table proved given NL, VAL 3400/3400 (6a89ae3). Next: 2h finiteness probe of rank-1 descent automaton |
+| R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | referee_23 SINST PASS WITH FIX (7dd8539); idle for L27 fix check |
+| R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25: L27 PCHAIN, audit and dependency check (started) |
+| R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | referee_24 PIECES 1b (947fd38): no false theorem; peel.c odd bug, 3c claim FAIL; idle for L29 fix check |
+| R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | addendum ff8f8ef; now: L21 2.49 audit (674ca66) |
+| R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
+| L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | priority: does its table prove the 6 junction-trace face transitions; 8-face even-s input second |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
-| L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K7-3b' FAIL (b35691e); K7-4 pre-registered (099f44a): is the defect phase a function of the 2-torus point; data 3501..3800 running |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | start independence proved (Thm 4); inputs disclosed: K/delta/block tuned on 4800, catalogue not needed; peel identity-free (bdda8c0). Next: Lemma 7 chain, then rgen |
+| L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K7 summary (7eb51b8); K9 synchronized-automaton bound + K4 rerun approved, pre-registered |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | rgen (6155949); R23 fixes, then catalogue from annals_odo staged at 600 |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | all-W local-law no-go [proved]; certshape 7 widths (38c1642); now: piece count via L29 segmentation, W=2008 strip, band-height test |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | W=2008 thin strip = single-piece event (bf963d8); thin hypothesis test at 84..390; top-wall law check for L29 |
 
 ---
 

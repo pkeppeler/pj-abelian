@@ -1,0 +1,66 @@
+   ('A kind', 'D', 'Y_D depth below A', 0) 288
+   ('A kind', 'F', 'Y_D depth below A', None) 1240
+   ('A kind', 'g', 'Y_D depth below A', 1) 208
+   ('A kind', 'g', 'Y_D depth below A', 2) 24
+   ('A kind', 'g', 'Y_D depth below A', None) 1600
+   ('A_j is a tower piece', True) 3360
+   ('FORD split signs same', True) 1696
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', False, 'T4', 's%2', 1, 'A-squares in', 'two pieces (split)') 848
+   ('FORD terminal: A_n kind', 'F', 'A_n is base A', True, 'T4', 's%2', 1, 'A-squares in', 'two pieces (split)') 848
+   ('N1 exactly one member holds both A-squares', True) 3360
+   ('N2 A_j+1 inside A_j', True) 3360
+   ('N3 members own the four squares at x once each', True) 3360
+   ('N4 first strict step: A_j+1 is a Def 9.3 piece of A_j', True) 1680
+   ('ROW PATH', ('T4 odd s [terminal]',)) 2192
+   ('Y_D exit', 'Y_D depth', 0, 'E1 (A_j a piece of Y_D, both squares in it)') 56
+   ('Y_D exit', 'Y_D depth', 0, 'E2: Y_D in terminal T4 s%2=1, pole') 216
+   ('Y_D exit', 'Y_D depth', 1, 'E2: Y_D in terminal T4 s%2=1, pole') 168
+   ('Y_D parent kind', 'T0 (generic)') 288
+   ('Y_D parent kind', 'g') 232
+   ('first strict step at level', 0, 'A_j+1 kind', 'D') 232
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=100)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=121)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=16)') 128
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=25)') 160
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=36)') 48
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=4)') 240
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=49)') 112
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=64)') 48
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=81)') 24
+   ('first strict step at level', 0, 'A_j+1 kind', 'F(c=9)') 232
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=105)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=108)') 8
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=28)') 88
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=33)') 64
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=52)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=57)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=64)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=72)') 24
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=73)') 24
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=76)') 32
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=81)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=84)') 24
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=88)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=96)') 16
+   ('first strict step at level', 0, 'A_j+1 kind', 'g(c=97)') 8
+   ('first strict step: A_j is A itself', True) 1680
+   ('row types used (any even-s T4 / overlap?)', False, False) 2192
+   ('row', 'T4 odd s [terminal]') 2192
+   ('row', 'T4 odd s') 1168
+   ('terminal', 'Diamond') 496
+   ('terminal', 'Ford') 1696
+   ('terminal: kind of A_n', 'D', 'terminal Q', 'Diamond') 432
+   ('terminal: kind of A_n', 'F', 'terminal Q', 'Diamond') 64
+   ('terminal: kind of A_n', 'F', 'terminal Q', 'Ford') 1696
+   chains started 3360
+   chains terminal 2192
+GATE every chain terminal False
+GATE Ford terminals witnessed (both T4 odd s and T5 even s) False
+GATE every Ford terminal splits True
+GATE every Ford split same-sign (and some witnessed) True
+GATE Y_D exits witnessed: E1 and E2 True
+GATE every E2 exit a pole True
+GATE Y_D always reached True
+GATE no even-s T4 / overlap-adjacent row (and rows witnessed) True
+GATE tower walk: A_j always a tower piece True
+RESULT FAIL

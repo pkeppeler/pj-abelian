@@ -4,6 +4,89 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:52Z (merge f7c553e: L29 14d7376/df8d363, L21 35837b5, L27 553f8b0/87185d1/dcc5492)
+
+- **L29 applied R23's fixes:** Lemma 2 hypotheses (u_R lower bound; D_v, A nonempty); peel.c odd-quarter fix with
+  test_peel.py (8 shapes, odd and even, from G = 0 and from min(0, U*+t)); Theorem 4 safe-update argument; 3c's false
+  overshoot sentence replaced by V <= U* [cert] (logged per run as start_max_lb_minus_Ustar); Lemma 7 caveat (pre-peel
+  counts are the evidence: 51127 wrong cells, 10 peel rounds, 471/563 sub-patches); 4800 criterion_fail_cells -> null;
+  input list now says continuum BASE/fill were identity-informed (from L14 seed.py). Sent to R23 for a closing check.
+- **L21 JC 2.51:** (P) uses (T7-g) only as "no split down to the piece holding both squares; next state = that piece";
+  no step on the path consumes even-s T4 (DT2(b) plus the 0-even-s reachability cert). 2.49 is [proved] on K-rows,
+  [cert] (H_Z, 308/308) on K_sigma rows. r2_bridge H_Z classifier fixed (mu in L_Q); 300/600 logs regenerated.
+- **L27 (87185d1, dcc5492):** R22's SINST fixes applied (mirror base at C3; step via R21 1.4 with members defined by
+  the identity; citations; SM3/SM4 mutants now FAIL). pchain_check gated (every chain terminal; Ford terminals in both
+  row types, all same-sign 8,832; E1/E2 both witnessed; no even-s rows while rows are witnessed); --mutant-cut and
+  --mutant-sign FAIL at 600. PCHAIN sec. 5: no even-s T4 row on the path to (P), checked place by place; caveat: 2.45+
+  and other weak-(R2) uses not audited. Sent to R22 (SINST) and R24 (PCHAIN).
+- Open question put to L21, L27 and L32 separately: does DT2(b) as proved name the successor face on all 6 junction-
+  trace faces at every generic, mirror and one-unit-parent Q, or only at Diamond Q?
+- Reruns queued: rr97 (pchain_check 1500 and mutants, sinst_check 300/1500 and SM3/SM4, r2_bridge 300/600,
+  test_peel).
+
+## 2026-12-13 22:51Z (merge 74c4fe4: L21 2222feb, L24 62ab9a0 (b7361fc, 527ea57), L29 6155949, L31 bf963d8, L28 7eb51b8, P1 3f2e077)
+
+- **No even-s T4 rows on junction chains: three separately written codes agree.** L21 trace_rows.py (a copy of L24
+  c4r2trace with all junction faces of every generic or mirror circle as starts): 0 even-s steps on 1,152 / 3,360 /
+  12,304 chains at 300 / 600 / 1500. L27 pchain_check (12,304 chains at 1500). L24 c4r2b: 1,616/1,616 traces at 600
+  use only T5 and odd-s T4, terminals Ford Q = A (T4 odd s 1,264; T5 even s 160) or D_2 (64; 128). [cert]
+- **L21 JC 2.50 (2222feb):** consumer audit with line references. JC proper uses only U, U's position and "x is a
+  next-level face vertex"; three consumers need canonical identification of non-U members (W2 10.12 transfer lemma,
+  L23 11.21, L23 11.22). On junction traces every (R2) step is a canonical-proved row, so 2.46-2.49 (Lemma C', (P4+))
+  are off the critical path. Finite form: the successor graph closes on 6 faces (4 junction faces -> 2 T5 faces,
+  T5 -> T5). What makes it a proof is the successor-face name on those 6 faces; asked L32 whether its table proves
+  them. R21 re-aimed to rule on 2.50 A and B. Not refereed; README unchanged.
+- **L24 route (b) for all 808 junctions (LAP 14.7-14.8):** (PAR) terminal parity law [proved; fordt4s gated, 24/24
+  cells, control 0/1,440, parity-swap mutant detected; D_2 by exhaustive dterm]. (B-F) [proved] for Case I (A = C2
+  Ford, any Y, no c4 condition) and Case II Y = D. Case II Y generic (144): CONDITIONAL (A-transfer cert 288/288,
+  terminal parity class cert). OCT shape lemma recorded open and put on hold (route (b) replaces (EXCL)).
+- **L29 rgen (6155949) [cert, W = 600]:** R-generated versions reproduce the main version at the side children and all
+  of (1/4,2,-3/2), not the one-M_A-step split versions, and none of the 3 true slopes at (1/4,2,-1/2) top. Feasibility
+  note: the pattern catalogue for circle Hessians (~98% of patch cells) can be generated from LPS's odometer
+  (annals_odo); missing: coordinate map, c -> c+1 shift, K up to ~2000, check vs the 7801 catalogue. Go given, after
+  R23's fixes, staged at 600.
+- **L31 (bf963d8):** the W = 2008 thin-strip refutation lies inside ONE patch of v_inf (fat cases meet 4-33 patches);
+  thin <=> single-piece support is a conjecture to test on W = 84..390.
+- **L28 (7eb51b8):** K7 summary written. K9 (k-synchronized c, Myhill-Nerode lower bound, bases 2 and 3) approved
+  with pre-registration; K4 rerun on 1..3800.
+- **P1 (3f2e077):** paper status table follows the README (three certified statements).
+- Reruns queued: rr96 (trace_rows 300/600/1500, c4r2b 300/600, dterm 600, fordt4s).
+
+## 2026-12-13 22:49Z (merge a4545fa: R21 ff8f8ef, R20 591e41a/247cdf8, L32 835e051, L27 4026dd4, L21 674ca66, L23 8482b62, L28 b037128, R22 7dd8539, R23 947fd38)
+
+- **L27 PCHAIN (4026dd4): claimed bypass of (R1-base).** Theorem (P-chain) [proved given cited inputs]: at every
+  level-1 junction of a generic X, A's tower has (G') no generic split, (D') first Diamond at a pole then a same-sign
+  c = 4 split (L24 10.4), (F') first split a same-sign Ford seam end (L23 11.21(a)). Audit: (R1), (R1-base), (W2_g),
+  ct_predict have one consumer, L21's (T7-g), which needs only "no generic split, next state = piece holding both
+  squares". pchain_check 1500: 12,304 chains, 8,832/8,832 Ford terminals same-sign, Diamond exits E1 96 / E2 1,672,
+  no even-s T4 rows on chains. NOT refereed. New referee R24 (session_01Vp5YgWqBKyLC9SLedCJrxt) checks the proof,
+  the audit and which open statements remain consumed. README unchanged until then.
+- **L21 2.49 (674ca66): 2.34 on even-s T4 rows proved modulo one [cert] input** (successor face always one of the 8
+  Claim-7.5 faces). (P4+) cert 10,080/10,080 at 600, 36,912/36,912 at 1500. 11.18's third-member nesting is not
+  consumed by JC (audit). R21 now rules on it. L32 asked to prove the [cert] input from its face-transition table.
+- **R20 (591e41a, 247cdf8):** L21 2.47 Lemma C' PASS; caveat PASS WITH FIX (on K_sigma rows only (U, x_U, squares)
+  carry over; "x is a face vertex of G(Q)" still needs H_Z). r2_bridge NIT: H_Z classifier matched by shape only;
+  with the mu-in-L test, genuine full-T1+ rows at 600 are 308, not 616; H_Z holds on all 308. L23 11.22-11.24 PASS,
+  FIX 1 on INDEP (identities hold on open 2D cells; on rays formal combinations differ, r21_indep_ray.py), NIT Q(i).
+  R20 retired.
+- **R21 addendum (ff8f8ef):** DT2(b) reads no face offsets, so R20's (phi, M) finding does not affect it. Item 2
+  verdict stands against 11.21 as amended (M60); the c = 4 Ford centre is closed by r22_ef4_c4ford.py.
+- **L23 M65 (8482b62):** R21's 11.21 fixes applied; cell gate recomputes every pairwise root, mutant S5 now FAILS.
+  EF-4 clause 1 plan redirected: independent trace as cross-check of PCHAIN (F'), then name what is left.
+- **L32 (835e051):** rank-1 descent probe for NL is FINITE on the generic part (6 states d = +-((1+i)/2) v, 20
+  transitions, 300 -> 600) but not closed at straddle exits (320/1,032 rows at 600) and ROOT4 terminals; 8 types not
+  probed. Paused; L32 now proves L21's [cert] 8-face input.
+- **R22 (7dd8539): L27 SINST secs. 0-2 PASS WITH FIX**, no false step: base covers Annals q only (mirror centre C3,
+  pair -i v32); step needs R21's 1.4 match => successor argument; citations stale; mutants SM3/SM4 still PASS
+  (ungated). Fixes sent to L27.
+- **R23 (947fd38): L29 piece-system theorems.** Lemma 2 and Theorem 4 PASS WITH FIX, Theorem 3 and Lemma 7 PASS.
+  peel.c FAILS on odd W or H quarters (aborts, never a wrong grid; no committed run affected; patch peel_fixed.c).
+  3c claim that a V overshoot would be detected: FAIL, replaced by floor V <= U*, which holds at 600 and 4800 (tight).
+  "Exact after peel" is vacuous as evidence for the pieces (the peel reaches U* from G = 0). Fixes sent to L29.
+- **L28 (b037128): K7-4 INCONCLUSIVE as pre-registered** (F = 0.4875; PASS <= 0.2, FAIL >= 0.5). c_W.tsv now 1..3800.
+  Defect-phase formula question passed to L31.
+- Reruns of all new scripts queued (rr95) behind the 28800 rerun and the earlier queue.
+
 ## 2026-12-13 22:43Z (L23 M63/M64 062d80f/9ac99d3, L27 85d673f, R21 5035dc6; merged 247918a; README: Diamond entry proved)
 
 - R21 on L23 11.21 ((EF-4) tile part): PASS WITH FIX. Cells partition r > 1 with coprime witnesses and real quadruples; constancy on cells is proved (homogeneous integer forms, sign tests, partner forms in the breakpoint set); all four logs byte-identical. Found: the c = 4 Ford centre (q1 = q2 = 1) lies outside all 11 cells (288 of the 1,912 Ford same-sign faces at 600). L23's M63 annals_ef4_root4.py and R21's r22_ef4_c4ford.py each close it by a finite exact check (12/12). Gate gap: the sym RESULT does not certify constancy (a no-breakpoint mutant passes). Open and unclaimed: (EF-4)'s first clause (U Ford, same-sign seam end at terminal states), now assigned to L23.

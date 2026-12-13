@@ -40,7 +40,8 @@ genealogy rules. Let 𝓜' be the same module on a21, a32.
 - **(T1) Lemma 5.1.**
   - v21 + v32 + v13 = 0 has real coefficients, and the same relation holds for the a's.
   - v10 = v13 - i v21 versus a10 = a13 + i a21.
-  - v(child, parent) = i v(parent, child) versus a(child, parent) = -i a(parent, child).
+  - v(child, parent) = i v(parent, child) versus a(child, parent) = -i a(parent, child). (R22: the a-side of this
+    bullet is never compared with a stored a-vector; it is kept for completeness.)
   - The mirror genealogy has the same form (L23 M34).
 - **(T2) Successor (forest) rule.**
   - v: nv = (b21 - i b32, b32, b13 + i b32); a: na = (c21 + i c32, c32, c13 - i c32) (annals_odo.enumerate_quads).
@@ -48,6 +49,13 @@ genealogy rules. Let 𝓜' be the same module on a21, a32.
     with the forest step and with its inverse.
   - Hence for every circle's quadruple reached from Q by forest steps, its v-vectors are 𝓜-forms in Q's symbols and
     its a-vectors are their τ-images.
+  - Pair vectors are intrinsic to the ordered pair of circles (R22, referee_23 sec. 1). The step maps the parent B's
+    child vectors to the child's pair vectors:
+    - nv21 = v20(B), nv32 = v32(B), nv13 = i v30(B);
+    - na21 = a20(B), na32 = a32(B), na13 = -i a30(B).
+
+    These are again conjugate pairs, so "a(P_i, Q) = τ(v(P_i, Q))" holds for whichever quadruple the pair appears in,
+    however many steps away.
 - **(T3) Def. 9.3 placement** (annals_odo.build, Annals Def. 9.3).
   - The piece T_i^± sits at doubled-centroid offset ±(v - i v) with slope offset ±(a + i a)/2.
   - The canonical tile sits at D0 = D(P1) + (v32 - i v32) with slope S = S(P1) + (a32 + i a32)/2.
@@ -75,14 +83,29 @@ the τ-images.
 **Base H_0.**
 - The members are T-pieces of T0 and Q/S pieces (Def. 9.3 children of T1±). Their positions relative to cent(T0) are
   𝓜(q)-forms: Def. 9.3 for q, and for Q/S via Q1 = (C1; C4, C2, C3) with u = inverse step (L23 annals_76sym, VAL).
-- By P2 (L23 11.5, an identity of linear forms in (v21, v32)), each junction face's source triple is a T4 instance
-  for Q2 = (C2; C3, C5, C6), using only v(C3, C2) = v32.
-- The Corollary applied to the pairs (X, Y) and (X, Z) gives the slope column with a(C3, C2) = a32 = τ(v32).
+- **Annals-order q.** By P2 (L23 11.5, an identity of linear forms in (v21, v32)), each junction face's source triple
+  is a T4 instance for Q2 = (C2; C3, C5, C6), using only v(C3, C2) = v32. The Corollary applied to the pairs (X, Y)
+  and (X, Z) gives the slope column with a(C3, C2) = a32 = τ(v32).
+- **Mirror-order q** (fix after R22, referee_23 sec. 2.1). C2 is then the parent of C3, so the centre is stored C3's
+  quadruple and the pair vector is v(C2, C3) = -i v32 (mirror genealogy; P2m, L23 11.11(a), 11.20). The slope is
+  a(C2, C3) = +i a32 = τ(-i v32). The table holds with these vectors.
+  - R22's `r23_base_centre.py 600`: centre = stored P2 at Annals q (1,680 / 1,680), stored P3 at mirror q
+    (1,680 / 1,680).
+  - R22's `r23_formal_step.py` checks both orders as identities, 8 / 8 base rows.
 
-**Step H_j => H_{j+1}.** By canonical (R2) the successor members are:
+**Step H_j => H_{j+1}.** Which face is the successor (fix after R22 sec. 2.2, importing R21's referee_22 sec. 1.4):
+1. a nesting match of face f, translated by λ, puts ρ(f) + λ at a common vertex of X, Y and Z (P4);
+2. Lemma 7.3 T4/T5 at Q (induction hypothesis) gives exactly one common vertex, x;
+3. the ρ's are distinct mod L_Q (P4).
+
+So the matched face is the successor. **The members are defined by the identity, not by squares:** each successor
+member is the actual piece named by the identity "member + λ = target" (target "=") or "member + λ = the target's Def.
+9.3 child with that label" ("sub"). It has the same circle and centroid as the configuration member, hence the same
+squares, and its slope is defined through the chain of Def. 9.3 children. No uniqueness of square containment is
+used. The successor members are:
 - the level-j members themselves ("="), or
-- their actual Def. 9.3 children ("sub"), and then only of a T_Q-copy: dt2b_sym.py's symbolic nestings for the needed
-  instance types; [cert] 18,832 / 18,832 in sec. 3. L32 covers mirror Q.
+- their actual Def. 9.3 children ("sub"), and then only of a T_Q-copy. This is formal: every needed row of
+  dt2b_sym.log nests by "Xsub" or, for T4, "Ysub", and R22 re-derived it. It is also [cert] and now gated (sec. 3).
 
 The successor face's source triple is the next instance. Its centre circle Q_{j+1} is Q_j's C1, whose quadruple is
 the inverse forest step of Q_j, so 𝓜(Q_{j+1}) ⊆ 𝓜(Q_j) compatibly with τ by (T2). Then:
@@ -95,9 +118,12 @@ the inverse forest step of Q_j, so 𝓜(Q_{j+1}) ⊆ 𝓜(Q_j) compatibly with �
 
 and the same for Z. The third and fourth equalities are the nesting identities and P1/P2 at level j+1, all
 identities of linear forms:
-- dt2b_sym.py (W2.md 10.16) for Annals-order Q, with λ ∈ L_Q an integer combination;
-- for mirror Q: R21's direct identity search (docs/referee_22.md sec. 1.6; the placements do not involve v23) and L32's
-  proof (lines/L32/NOTES.md, awaiting a referee);
+- dt2b_sym.py (W2.md 10.16; R21 PASS WITH FIX, fixes applied) for Annals-order Q, with λ ∈ L_Q an integer
+  combination;
+- for mirror Q: R21's direct identity search (docs/referee_22.md sec. 1.6; the placements do not involve v23) and R22's
+  `r23_formal_step.py` (all 12 faces, with slopes, 12/12 per order). L32's proof (lines/L32/NOTES.md) is kept as an
+  independent, unrefereed source;
+- one unit parent: L23 11.20;
 - P1 for the T5 faces' instances.
 
 λ enters both targets in the same way, so it cancels in the differences.
@@ -107,10 +133,15 @@ identity at level q_n, so H_n holds by the same step. Beyond that, 11.21's partn
 9.3 subtile, and its slope is τ of its offset by (T3). That is (S-id)'s input, which is L23's half.
 
 **Theorem (S-inst) [proved, given]:**
-- P1/P2 (L23, refereed);
-- canonical (R2) (Prop. A + input (a) + Lemma B + 6.1-EDGE + (F2), R15 PASS);
-- the nesting identity tables (dt2b_sym for Annals Q, R21 refereeing; L32 for mirror Q, awaiting a referee);
-- Lemma T (read off Lemma 5.1, the forest rule and Def. 9.3).
+- P1/P2 (L23 11.5; P2m 11.11(a) and 11.20 at mirror and unit-parent q);
+- canonical (R2) (Prop. A + input (a) + Lemma B + 6.1-EDGE, R15 PASS);
+- P4 (ρ distinct mod L_Q) and Lemma 7.3 T4/T5 at Q (induction hypothesis), for the match => successor step;
+- the nesting identity tables: dt2b_sym for Annals Q (R21 PASS WITH FIX); R21 1.6 and R22's r23_formal_step for mirror
+  Q;
+- Lemma T, read off Lemma 5.1, the forest rule and Def. 9.3 as annals_odo implements them (L23 secs. 5, 9).
+
+**Credit.** L23 11.23 (M61) states and certifies the twin rule (i^s -> (-i)^s, a_0i = -i a_i0) at terminal faces with
+figure slopes, alongside 11.22's statement. R22 (referee_23) refereed secs. 0-2: PASS WITH FIX, fixes applied here.
 
 ## 3. Certificate [cert]
 
@@ -121,6 +152,11 @@ parent), tracking all three members as actual pieces: circle, translation, and s
 - At every level the slope offsets equal the (-i)^s twin offsets: (SI).
 - NEG control: with i^s in place of (-i)^s, the check fails at every odd-s row and holds at every even-s row.
   RESULT requires the control to bite.
+- **Gates (added after R22 sec. 6.3).**
+  - Every chain reaches a terminal (chains terminal = chains started).
+  - Every "sub" nesting targets a T_Q copy, and such nestings occur.
+  - R22's mutants now FAIL: `--mutant-SM3` (no target classified as a T_Q copy) and `--mutant-SM4` (chains cut after
+    level 0). Logs `sinst_check_mutSM3_300.log`, `sinst_check_mutSM4_300.log`.
 
 | K | levels checked | SI | NEG control at odd s |
 |---|---|---|---|

@@ -92,6 +92,16 @@ the first class, because junction faces are odd-s T4 (P2) and T5 faces are even-
   3,664 + 432; split by whether A_n is the base A). The two pieces' sign labels agree in 8,832 / 8,832.
 - **Diamond terminals:** 3,472. Every Y_D exit is (E1) (96) or an (E2) pole (1,672), as in ydeep.
 - No chain uses an even-s T4 row or an overlap-adjacent row (ydeep).
+- **Gates** (R22 standard; RESULT is FAIL unless all hold, each with a witness):
+  - every chain reaches a terminal;
+  - Ford terminals occur in both row kinds (T4 odd s, T5 even s);
+  - every Ford terminal splits, and every split is same-sign;
+  - Y_D exits of both kinds (E1, E2) occur, every E2 is a pole, and Y_D is always reached;
+  - no even-s T4 or overlap-adjacent row occurs, while rows are witnessed;
+  - A_j is always a tower piece.
+- **Mutants** (must FAIL, and do; logs at 600):
+  - `--mutant-cut`, chains cut after level 0: the terminal gates fail;
+  - `--mutant-sign`, the sign test inverted: the same-sign gate fails.
 
 ## 4. What remains open around (R1-base)
 
@@ -100,3 +110,31 @@ L26) and is not proved here. If a later consumer needs the world-level statement
 at x, or that the holding piece is a string tile R^l), the route sketched in my plan applies. That route treats arc
 ends as vertices of even-s T4 instances of C, Ω points as odd-s instance vertices, and separates the two classes mod
 the lattice, as in the parity dichotomy above. I found no such consumer in the audit.
+
+## 5. Can even-s T4 rows enter anywhere on the path to (P) or JC? (orchestrator's question)
+
+Short answer: not on the routes used here. Checked place by place:
+- **Junction base states.**
+  - The chain visits only junction faces and T5 faces: DT2(b) [proved: 10.16 + R21 1.6 + R22's formal step].
+  - Junction faces' sources are T4 with s odd: P2/P2m, identities with fixed s = 1, 3.
+  - T5 faces' sources are T5 with s even: P1, s = 0, 2.
+  - So no even-s T4 row occurs on any junction chain [proved]. [cert: 0 such rows in 12,304 chains, gated]
+- **c4 = 0 centres.** They are not traced by (R2) chains. The centre base is Def. 7.1 at the c4 = 0 tile plus the
+  Ford model (L21 c4z3; L23 11.21 (c), proved for all q). No successor step, so no (R2) row of any kind.
+- **Diamond exits.**
+  - (E1)/(E2) happen at chain levels, covered above.
+  - Below a Diamond terminal the descent is L24 Lemma 10.4 (layout plus z3 in the Diamond's own frame). It uses no
+    (R2) step.
+- **Ford terminal and (EF-4) partners.** L23 11.21 (a)/(b) works at the terminal instance itself. That instance is T4
+  odd s or T5 even s by the automaton, with no successor beyond it.
+
+**So, for (P) as proved in sec. 1 (junction base states) and for the c4 = 0 centre base, JC 2.34's even-s T4 item
+(the K'-bridge / nesting lemma) is not consumed.** The same holds for the (EF-4) tile part at the terminals reached.
+
+Caveats, so as not to overclaim:
+- I audited (R2)'s uses only along (P), the c4 = 0 centre base and (EF-4) as listed in JC 2.34's "Consequences" and in
+  L23 11.21.
+- I have not audited other places where JC or LAP may use (R2) or weak (R2), e.g. L21's 2.45 bridge or anything after
+  2.45.
+- L21, as owner of (T7-g) and JC, should confirm that (P) + (B) + (EF-4) + Lemma 0 + L steps is still the complete
+  list for JC. R24 is checking the same.

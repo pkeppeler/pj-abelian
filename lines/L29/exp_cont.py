@@ -135,7 +135,8 @@ def main():
         Sy, dom, st = build(o.W, U, H, cont, cat, delta, o.K, o.minpiece, o.maxpairs, o.block,
                             disk=os.path.join(SCR, f"F_{o.W}.i32") if o.disk else None)
         c, E = criterion(Sy, U) if not o.skipcrit else (None, None)
-        res = dict(W=o.W, K=o.K, delta=delta, block=o.block, kernel=o.kernel, pairs=Sy.npairs, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
+        res = dict(W=o.W, K=o.K, delta=delta, block=o.block, start=o.start, minpiece=o.minpiece, maxpairs=o.maxpairs,
+                   catW=o.catW, kernel=o.kernel, pairs=Sy.npairs, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
                    free_frac=round(float(Sy.R.mean()), 4), criterion_fail_cells=(int((E > 0).sum()) if E is not None else None), **st)
         if o.solve is not None and o.solve == delta:
             if o.start == "V":
@@ -144,6 +145,9 @@ def main():
                 lb[bad] = real_lower_bound(o.W, H, *U.shape)[bad]
             else:
                 lb = real_lower_bound(o.W, H, *U.shape)
+            # start check (referee_24 sec. 5.2): theta0 <= theta* holds if lb <= U* cellwise; U* is available in every
+            # [cert] run, so log it. A positive value means the pre-peel output need not be theta*.
+            res["start_max_lb_minus_Ustar"] = int((lb - U.ravel()).max())
             k0 = Sy.kmax(lb)
             k, g, it = Sy.solve_c(k0, lb, kernel=o.kernel)
             G = Sy.G(k, g)
