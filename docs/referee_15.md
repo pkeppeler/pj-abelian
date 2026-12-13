@@ -438,7 +438,9 @@ and [cert] to 300.
   directions, I tested which diagonal makes every interior string tile an actual unit piece of C_i, and Lemma U's
   conclusions under the invariant δ.
 
-Results at c <= 600 (log `r15_unitU_600.log`; 840 instances per class: generic C0, unit parent, both directions):
+Results at c <= 1500 (log `r15_unitU_1500.log`, 66 min; 2,368 instances per class: generic C0, unit parent, both
+directions). Every row below reads 2,368/2,368, except "old parity rule, class 1", which is **0/2,368**. The table
+shows the c <= 600 run (`r15_unitU_600.log`, 840 per class), which has the identical pattern:
 
 | | class 0 (z = 0) | class 1 (shifted by i) |
 |---|---|---|

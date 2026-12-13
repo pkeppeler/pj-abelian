@@ -1,0 +1,25 @@
+K = 1500
+   (0, '(E) endpoint identity') 2368
+   (0, '(L*) consecutive string tiles, endpoints included', True) 2368
+   (0, '(PA1) interior tiles are unit pieces of C_i', True) 2368
+   (0, '(W0) bordering squares are interior string tiles', True) 2368
+   (0, 'C_i above C0', 'diagonal(s) with all string tiles pieces', ('1-i',)) 1184
+   (0, 'C_i below C0', 'diagonal(s) with all string tiles pieces', ('1+i',)) 1184
+   (0, 'all bordering pieces in one L*-class (direct)', True) 2368
+   (0, 'invariant rule correct', True) 2368
+   (0, 'parity rule correct', True) 2368
+   (1, '(E) endpoint identity') 2368
+   (1, '(L*) consecutive string tiles, endpoints included', True) 2368
+   (1, '(PA1) interior tiles are unit pieces of C_i', True) 2368
+   (1, '(W0) bordering squares are interior string tiles', True) 2368
+   (1, 'C_i above C0', 'diagonal(s) with all string tiles pieces', ('1-i',)) 1184
+   (1, 'C_i below C0', 'diagonal(s) with all string tiles pieces', ('1+i',)) 1184
+   (1, 'all bordering pieces in one L*-class (direct)', True) 2368
+   (1, 'invariant rule correct', True) 2368
+   (1, 'parity rule correct', False) 2368
+violations: 0
+RESULT PASS
+
+real	66m31.290s
+user	65m16.120s
+sys	1m5.049s
