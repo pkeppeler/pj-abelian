@@ -13,7 +13,7 @@ Labels: [proved] argument given here; [cert] exact-arithmetic certificate with a
 * **Data dependency of every [cert] below:** "if the c(W) in data/c_W.tsv are the values of capC W" (each row is
   certified by hs.c; Lean `capC` = c by L16 NOTES sec. 1).
 
-## Verdict table (data W = 1..2963 unless stated; certificate files regenerated on 1..3002, checker output in run_all.sh)
+## Verdict table (run_all.sh rerun on W = 1..3002: ALL CERTIFICATES VERIFIED; numbers below hold on 1..3002, some quoted from the 1..2963 run where unchanged)
 
 | class | verdict | certificate / checker | statement |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Labels: [proved] argument given here; [cert] exact-arithmetic certificate with a
 | K3 floor(poly deg <= 4) | **excluded** [cert] | certs/k3.json, check_k3.py, k3lib.py | deg 1..4 on all W and on each parity class; e.g. deg 4 from W0 = 2874 (5th difference = 16 >= 2^4) |
 | K3 floor(aW + b + g/W) | **excluded** [cert] | same | from W0 = 2940; also on the odd class from W0 = 2909 |
 | K4 c - floor(hW + b) P-periodic, h exact | **excluded for every P <= 733**, and 992 of the P <= 1000 [cert] | k1k2k4k8.json | residue class with spread of c - hW > 1 (exact, via a 2^-120 enclosure of h). **Not excluded** with this data (W <= 3002): P in {734, 828, 850, 872, 894, 928, 982} (988 closed by the extension to 3002) (each class has only ~4 members). The start W0(P) of the excluded range is small for some P (min 10); per-P values are in the json |
-| K5 linear recurrences | **excluded up to order 1481** on [1, 2963]; 1381 on [200, 2963]; 731 on [1500, 2963] [cert] | check_k5.py | nonsingular Hankel matrix mod p = 2^31 - 1; with a constant term (Hankel of the differences) the same orders minus one |
+| K5 linear recurrences | **excluded up to order 1500** on [1, 3002]; 1401 on [200, 3002] [cert] | check_k5.py | nonsingular Hankel matrix mod p = 2^31 - 1; with a constant term (Hankel of the differences) the same orders minus one |
 | K5, all orders | **excluded** [proved, conditional on c(W)/W -> h] | below | |
 | K6 2-automatic / 2-regular correction | **no lsd-first DFAO with < 166 states, for every b** [cert]; c not 2-regular with kernel rank < 63 [cert] | check_k6.py | e takes <= 3 values, so no msd-first DFAO with < 5 states |
 | K7, internal space a circle | **excluded below 47 arcs per class** [cert] | check_k7_1d.py | every t = a h + b beta, |a|+|b| <= 3, m in {1, 2}, every b, s, on [200, 2963] |
