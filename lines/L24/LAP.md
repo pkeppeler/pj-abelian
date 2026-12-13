@@ -1190,6 +1190,20 @@ two-tile point of A's world with neighbour index k. Ω is built from junctions w
   same-sign split at a c = 4 Ford piece. (DS) excludes the tips. Mutants: swapping the pole owners is sat, and at
   k = 1 the non-pole midpoints are triple.
 
+**Lemma 10.5 (Ford continuation) [machine-proved, `fcz3.py`, log `fcz3.log`; z3, all q1, q2 >= 1].**
+- Setting: F = [0,q]^2 with Lemma 4.1's blocks. Each block is its parent's Ford tile placed by a translation, so it
+  has the same orientation as F.
+- The *line-facing sides* of F are the bottom and top sides. Their outside squares lie in F ∓ (0, q) = F ± v(line, F)
+  (FC3).
+- At a non-corner vertex of the bottom side, x = (t, 0):
+  - if t = q1, x is the same-sign seam end E1|E3;
+  - otherwise one block (E1 if t < q1, E3 if t > q1) owns both squares, and x is a non-corner vertex of that block's
+    bottom side.
+- The top side is the same, with seam end t = q2 (E4|E2).
+- By induction on q, a tower holding both squares at a non-corner vertex of a line-facing side of a Ford piece ends in a
+  same-sign Ford split. A q = 1 block has no such vertex, so the split comes first.
+- Non-vacuity: on the left side at y = q1 the squares split as E1|E4 (opposite sign).
+
 So (P)'s Diamond clause "one-owner, and the descent continues" is **automatically** completed. It needs no extra
 hypothesis: one-owner at a two-square boundary vertex forces a pole (DC1), and a pole descends to a same-sign end
 (DC2-3).
@@ -1198,7 +1212,8 @@ hypothesis: one-owner at a two-square boundary vertex forces a pole (DC1), and a
 
 > (B) at every T0 junction, and at the c4 = 0 centre for each of its two A's:
 > - if A is generic, (x, k) ∈ Ω(C_A) (in particular x is a two-tile point of A's world: (W2) at level 0 only);
-> - if A is Ford, x is a same-sign seam end of A;
+> - if A is Ford, x is a non-corner vertex of a line-facing side of A (equivalently, by FC3 and `fordiface.py`, x is a
+>   two-tile point of A's world along v(line, A));
 > - if A is Diamond, x is not a tip.
 
 Then (FS) holds, hence (N1) (Theorem 10.1). (W2) is not used below level 0.
@@ -1213,15 +1228,22 @@ Then (FS) holds, hence (N1) (Theorem 10.1). (W2) is not used below level 0.
   - C_i generic: (x_U, k_U) ∈ Ω(C_i) by (P)(ii); repeat. Curvature strictly decreases, so this terminates.
   - C_i Ford: x_U is a same-sign seam end of U by (P)(ii). U is the split level, a same-sign Ford split.
   - C_i Diamond: x_U is one-owner by (P)(ii). Lemma 10.4 finishes with a same-sign split at a c = 4 Ford piece.
-- If A itself is Ford or Diamond, (B) and Lemma 10.4 give the same conclusion at once.
+- If A itself is Ford or Diamond, (B) and Lemma 10.5 (Ford) or Lemma 10.4 (Diamond) give the same conclusion.
+- (P)(ii)'s Ford clause may be weakened to "x_U is a non-corner vertex of a line-facing side of U". Lemma 10.5 then
+  supplies the split. In the data the split is always at U itself when U is entered from a generic level.
 - In every case the unique split level (Theorem 10.1, step 1) is a same-sign Ford seam end, so N = 1. ∎
 
 **The three checks asked for.**
 - **(a) Centres.** Ω is built from T0 junctions with A generic, so (P) has no centre base and no Ford/Diamond-A base.
   That is why (B) is stated separately.
-  - Junctions with A Ford or Diamond: (B) clauses 2-3 [cert: every such tower in `nfs_600.log` splits same-sign].
-  - Centres: to c = 300 every centre A (104 towers) is Ford and splits at A itself, same-sign. So the centres need
-    only (B) clause 2. c <= 600: see `nfs_600.log` (216 centre towers, all same-sign Ford splits).
+  - Junctions with A Ford or Diamond: (B) clauses 2-3 [cert]. To c = 600 (`nfs.py` with kind sequences):
+    - A Ford: 1,024 towers split at A itself, and 216 split one level down, at a Ford child.
+    - A Diamond: 288 towers, with Diamond runs of length 1-7 before a Ford split.
+
+    **Correction to the first version of this section:** "A Ford ⇒ x is a same-sign seam end of A" is false in
+    those 216 Ford-Ford towers. Clause 2 is now the line-facing-side condition, and Lemma 10.5 does the rest.
+  - Centres: to c = 600 every centre A (216 towers; 104 to c = 300) is Ford and splits at A itself, same-sign. So
+    the centres need only (B) clause 2.
   - If (P) is to carry the centres, Ω(C) must be enlarged by the centre positions (x = cent T0, k) with A of circle
     C, and (P) checked there. Otherwise (B) at centres stays a separate [cert] input.
 - **(b) Seam end vs "one C_i tile owns both".**
