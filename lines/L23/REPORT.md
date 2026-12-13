@@ -905,10 +905,54 @@ and (a, b) = (alpha, -beta).
 - **Answer to M9's question, revised.** The condition does not reduce to curvature inequalities, and it does not need
   to. It is a sign invariant of the Stern-Brocot descent around C_i. 10.6 steps 3-5 are superseded; step 4 (the
   half-angle lemma) is no longer used.
-- **Scope.** C_i with c_i > 1, i.e. C_i has a quadruple Q_i in the forest. Instances with c_i <= 1 (the base
-  circles and lines) are outside this argument, and `annals_s81_inst.py` skipped them too. I have not checked whether
-  Lemma 8.1 is ever invoked for them. If it is, those are finitely many base configurations, to be checked directly.
-  Open item, small.
+- **Scope.** C_i with c_i > 1. The c_i = 1 case is sec. 10.8: the statement is false as literally defined, and fixed
+  with G1 strings. c_i = 0 is excluded by Lemma 8.1's hypothesis.
+
+### 10.8 M11: Lemma 8.1 for parents of curvature 1: false as stated, fixed [proved + cert] (`annals_s81_c1.py 1500`, log `annals_s81_c1_1500.log`)
+**Scope.**
+- Lemma 8.1 (l.boundarystring) and Lemma 9.7 assume only c_i > 0, so unit circles (c_i = 1) are included. Lines
+  (c_i = 0) are excluded.
+- Lemma 9.8's proof uses 9.7 for every c_i > 0. It excludes only c_i = 0 (Ford).
+- Lemma 9.10's base case for left-lattice adjacency is exactly c_i = 1. It cites "the proof of Lemma 9.8" plus a
+  hand check of four unit-circle tiles.
+- These are invocations of Lemma 8.1 with c_i = 1, and they form an INFINITE family, not finitely many
+  configurations: 1,432 instances to c = 1500, with B - A unbounded. The only C_i that occur are (1, 1) and
+  (1, 1+2i).
+
+**The literal statement is false [proved, smallest case; cert for all instances to 1500].**
+- For c = 1 the tile is one square s_x and Lambda = Z^2. "Touch" (the boundaries meet in a simple path with >= 2
+  vertices) means sharing an edge, so the touching graph is the 4-neighbour grid. Annals' proof of l.stringpair says
+  as much ("triangular ... unless c_0 = 1").
+- Smallest counterexample: C0 = (4, 1+4i), C_i = (1, 1), A = 0, M = (0,1), B = (1,2), d = B - A.
+  - An interior string point P needs 0 <= h(P) := cr(d, P) = y - 2x and a 4-neighbour with h < 0.
+  - A 4-step lowers h by at most 2, so h in {0, 1}.
+  - From A the only such neighbour is (0,1). From (0,1) there is none, and B is not adjacent to it.
+  - So no string from R_i^- to R_i^+ exists, and the "C_i boundary string" is undefined.
+- In general the admissible band has width max(|d_x|, |d_y|) < |d_x| + |d_y|, so it is not 4-connected whenever d
+  is not axis-parallel.
+- Exhaustive check: no 4-grid string A -> B in any of the 1,432 instances. Annals' remark that strings exist uniquely
+  in any regular tiling is false for the square tiling.
+- With 8-neighbour (king) adjacency instead, strings exist but there are two of them, so uniqueness fails. That is
+  not a fix either.
+
+**Fix [proved].**
+- For c_i = 1, take strings in the triangular graph G1 on Z^2 with edges +-1, +-i, +-(1+i). These are +-v(P, C) for
+  the parent vectors e = vi0(base) = (-1-i, 1, i) of the base quadruple.
+- That is all Lemma 9.8's slope argument uses: consecutive string tiles differ by +-v(C_i, C_i^n).
+- G1 is the standard triangular normal form, so L27's (U), (F), (S81c) and the Pick reduction (10.6 step 2) apply
+  verbatim.
+- The mediant invariant of 10.7 has the base cases it needs:
+  - C_i = (1, 1) is the centre of the base quadruple, so BASE (symbolic, generic) applies with e = vi0(base). The
+    child replacing (1, 1+2i) has curvature 1 and is not in the forest, which only removes cases.
+  - C_i = (1, 1+2i) is slot 0 of the base quadruple, where (a, b) = (alpha, -beta) = (-1, i), consecutive in G1.
+  - MOVE then applies unchanged.
+- Hence (CROSS) and the concatenation hold in G1 for every c_i = 1 instance.
+- Cert to 1500: G1 strings are unique, the concatenation holds, and UNI(G1) holds in all 1,432 instances. The other
+  diagonal G1' = grid + +-(1, -1) also passes, for comparison.
+
+**Not checked by me.** Lemma 9.8 also uses l.stringpair: T_0 ∩ T_0^i equals the intersection of the two strings'
+interiors. Annals dismisses its c = 1 case as "easy to verify directly". With G1 strings this has to be re-verified
+for c_i = 1. The conclusions (compatibility, E96, L101) are [cert] to 1500 by `annals_odo.py`.
 
 ## 8. Impact on the project
 
@@ -953,6 +997,7 @@ and (a, b) = (alpha, -beta).
 | `annals_diamond_krule2.py`, log | diamond k-rule for all k (K* = 5) | seconds |
 | `annals_cross_sym.py K`, `annals_cross_sym_1500.log` | (CROSS) for all i: ALPHA, MOVE, BASE, CONE symbolic (sympy), UNI and MOVEN on all instances | 1500: 5 s |
 | `annals_crit3.py K`, `annals_crit3_1500.log` | L27's exact criterion 3 on all instances | 1500: 5 s |
+| `annals_s81_c1.py K`, `annals_s81_c1_1500.log` | Lemma 8.1 for c_i = 1: no 4-grid string (literal statement false); G1 fix: uniqueness, concatenation, UNI | 1500: 5 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
