@@ -1,0 +1,6 @@
+R28 parent-filter patterns: 12  head 14.10 patterns: 24
+head classes: ['Q copy', 'big Diamond parent D_{k-1}']
+every R28 pattern (key, ui, ownership bits, k values) is a head pattern: True
+head patterns not in R28's run: 12 (expected 12: the Q-copy class)
+head class of the matched patterns: ['big Diamond parent D_{k-1}']
+RESULT PASS

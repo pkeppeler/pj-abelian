@@ -298,7 +298,7 @@ the τ check, so the τ check carries weight beyond the tile part.
   re-derived.
 - **L23's independent route** to the same cell. Not read, by instruction.
 
-## 8. Addendum: after L24 5f646bf / 9f4d1da and R25 sec. 10 (checked on claude/sleepy-newton-ik980m at 03b1c0e)
+## 8. Addendum: after L24 5f646bf / 9f4d1da and R25 sec. 10 (checked on claude/sleepy-newton-ik980m at 03b1c0e and 3bee2af)
 
 The orchestrator reported that the F1 gap had been closed upstream. I checked this against the primary sources:
 - 5f646bf, 9f4d1da, fad36a2, 7518eda and 93635a7 are all ancestors of the main branch head.
@@ -309,8 +309,19 @@ The orchestrator reported that the F1 gap had been closed upstream. I checked th
   and A3 (C(S_i) constant, given F4(ii) = LAP 8.5 G_{D_lo} + FD-ID).
 - FD-ID is R27 PASS WITH FIX (docs/referee_28.md).
 
-My `r29_ef4lift_parent.py` run (12 / 12 on the parent class, from L24's earlier code) agrees with L24's own extension.
-It stays here as a cross-check.
+**(a) Same patterns.** `r29_ef4lift_compare.py` (log `r29_ef4lift_compare_1500.log`) reruns two scripts at 1500 and
+dumps the pattern keys of each before the lift:
+- the head's `ef4lift.py` (3bee2af; its filter admits U = Q or U ∈ Q.P Diamond);
+- my filter-switched copy of the earlier script.
+
+Each key is (chain, kind, U index, ownership bits at x, set of k).
+- All 12 of my parent-class patterns are patterns of the head's 14.10, and all 12 carry the head's label "big Diamond
+  parent D_{k-1}".
+- The head's other 12 are the Q-copy class.
+- RESULT PASS.
+
+So L24's extension covers exactly the patterns of my run. `r29_ef4lift_parent.py` stays here as an independent
+cross-check.
 
 **Restated verdicts.**
 - **3b becomes PASS WITH FIX, citation level.** Items (a), (c) and (d) of sec. 3.3 are now supplied for both classes
