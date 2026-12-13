@@ -2274,7 +2274,7 @@ All 1,648 parent tiles are q_i-squares.
 - **Control:** T5 at the 3 non-rotation pairs fails in every cell. Lemma 7.3 does not claim those, since (i,j,k) is
   a rotation. This is recorded in the log.
 - **By hand, not by cells:**
-  - |F| = q², and T2 (F is a square, so it is 90-degree symmetric). Neither area nor rotation is order-type
+  - |F| = q² **[proved by hand, not certified]** (F = [0,q)²), and T2 (F is a square, so it is 90-degree symmetric). Neither area nor rotation is order-type
     invariant, so the cell argument is not used for them; the script's concrete checks of both are corroboration
     only.
   - Thm 7.4's tiling: F ∩ (F + a(q,0) + b(q2,q)) ≠ ∅ forces |bq| < q, so b = 0, then |aq| < q, so a = 0. And
@@ -2299,6 +2299,13 @@ All 1,648 parent tiles are q_i-squares.
       PASS;
     - (b) foot(T1+) ∩ foot(T2+) ⊆ foot(Q2+) ∩ foot(T2+): PASS;
     - (c) foot(T1+) ∩ foot(T1-) ⊆ (Q2+ ∩ S3-) ∪ Q4- ∪ (Q3+ ∩ S2-): PASS.
+  - **ERRATUM to Annals Lemma 7.3 (T6, l.1478), M47, confirmed by R16 on real data (referee_17 sec. 11.3).** T6 as
+    printed uses "intersects" in the footprint (vertex) sense (l.1083). Its hypothesis c1 >= c2 > 1 covers the Ford
+    circles with q2 >= 2 in normalised labels, and there T6's first clause is **false**. It fails at exactly four
+    corners: T1+/R22, T1-/R20, T2+/R13, T2-/R11, each a single common vertex, 376/376 per frame class to 1500.
+    - The EDGE/square sense holds, and it is the sense every consumer uses. R16's consumer audit (sec. 11.3 (a))
+      covers USES row 8, L24 LAP, REPORT 10.13/9.6, 11.12/P1/P2/(R) and L21 JC.md.
+    - Audit still in progress (R16): L25 CHAINS/(DF) and the 9.10/10.3 texts.
   - **Negative, a checked fact:** T6's first clause in the VERTEX (footprint) sense is **FALSE at every Ford circle**.
     - The non-adjacent vertex contacts are exactly 4 single-vertex corners: T1+/R22, T1-/R20, T2+/R13, T2-/R11. That
       is 1 common vertex, no common edge and no common square, in all 11 cells and both labellings.
@@ -2370,15 +2377,30 @@ The same holds for W.
   - (a) "disc" is preserved: the union region is mapped homeomorphically.
   - (b) A common footprint graph meets Σ in a product of paths in U with a fixed set in W. Lengthening every U-path
     by two vertices preserves being a simple path, the vertex count >= 2, and "no common square".
-  - (c) and (d) concern single vertices or emptiness. A common vertex inside Σ belongs to a U-invariant common set,
-    so it lies on a U-segment of >= 2 vertices and is not isolated. Isolated common vertices therefore lie outside
-    Σ, where the map is identity or translation. So "exactly one common vertex" and "vertex-disjoint" are preserved.
-    (The common-vertex count inside Σ changes, but it is >= 2 before and after, so "exactly one" is unaffected.)
+  - (c) and (d): **corrected M47, per R16 referee_17 sec. 11.2.** The earlier sentence ("a common vertex inside Σ
+    belongs to a U-invariant common set") was false at column c'-1: an object with U0 = c' contributes footprint
+    vertices there. Correct argument (it is where gap >= 4 is used):
+    - The square patterns are products (U-interval x fixed W-set) on old columns c+1 .. c'-1. The non-product
+      columns are c'-1 for *vertices* (objects starting at c') and c (objects ending at c-1, whose vertices sit at
+      c); squares are product on all of Σ.
+    - The stretch keeps columns <= a = c+2, shifts columns > a by +2, and the two inserted columns copy the square
+      patterns of columns a-1 = c+1 and a = c+2.
+    - Old columns c+1, c+2, c+3 (all <= c'-1, since c' - c >= 4) have product square patterns. So every vertex, edge
+      and square of the new configuration has a 3x3 neighbourhood with the same object memberships as some old one:
+      the map is a local isomorphism.
+    - No isolated common vertex lies in the inserted vertex columns, which copy columns c+1 and c+2. Membership at
+      column c+1 implies membership at column c+3, and membership at column c+2 implies membership at column c,
+      since both translates' squares lie in the product region.
+    - The pinned vertices at column c'-1 move by translation together with their neighbourhoods. So "exactly one
+      common vertex" and "vertex-disjoint" are preserved.
   - (e) is preserved likewise.
 - Translations by (2, 0) or (1, 1) in (U, W) are lattice symmetries preserving parity, so the absolute position does
   not matter either. ∎
 
-*Mechanical check (in the script).* For k = 2..6 in both chains, every U- and W-gap >= 4 was stretched: 53
+*Mechanical check (in the script); corroboration only.* It cannot confirm the threshold: R16's mutants
+(`r17_diamond_stretch_mut.py`) show no difference at gap >= 3, or >= 2 at the boundary, on this data. Only a
+one-column, parity-breaking insert is caught. So the proof above carries the gap >= 4 threshold. For k = 2..6 in both
+chains, every U- and W-gap >= 4 was stretched: 53
 configurations per chain. 0 predicate differences.
 
 **K0 and the reduction to finitely many k.**
@@ -2405,7 +2427,9 @@ k >= 2:
 - T74 tiling: |T0| = det Λ, plus disjointness from the vertex-disjointness above for coefficients in [-3,3]²,
   and a distance bound beyond.
 
-**Status.** The Diamond base T1-T5 and Thm 7.4 is [proved] for all k, given 10.12 AFF/SHAPE and 9.7 (all proved).
+**Status.** The Diamond base T1-T5 and Thm 7.4 is **[proved] for all k, given 9.7 (cited, not refereed; with R18)**
+and 10.12 AFF/SHAPE (R14 PASS). R16: PASS WITH FIX (referee_17 sec. 11.2); the FIX (Lemma S (c)/(d)) is applied in
+M47.
 With 11.14 (Ford), the Ford/Diamond base of T6 is complete except for the frame-equivariance item of 11.13 (LAYOUT
 (i)). The c0 = 4 roots are finite and already [cert].
 
