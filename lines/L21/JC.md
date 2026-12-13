@@ -424,3 +424,36 @@ C2), which are not in the configuration. No identity is claimed there.
 descent ends at a same-sign Ford seam end every time. So the right target for (E) is the explicit Ford statement
 (EF), in FD-ID coordinates. Lemma 9.6 is not needed and must not be used there (it is false at Ford pieces). The
 remaining question is what the C0 hierarchy looks like just across A''s side at x, from B's and C's side.
+
+### 2.13 (EF) in normal form: what it asks of B's and C's corner towers [cert c <= 300; open]
+
+Script `jc_across.py` (log `jc_across_300.log`).
+
+**Normal form.** FD-ID frame of the split piece: A' = [0, q]^2 of the Ford circle p/q, x = (q1, 0) the same-sign
+seam end, e = (0, -1), split children E1 = [0, q1]^2 (p1/q1) and E3 = [q1, q] × [0, q2] (p2/q2), with q = q1 + q2.
+Then (EF) reads:
+- B's tower at x contains the square Q_1 = [0, q1] × [-q1, 0] as a piece of circle p1/q1, with the Ford-rule slope;
+- C's tower at x contains Q_2 = [q1, q] × [-q2, 0] as a piece of circle p2/q2, likewise.
+
+Equivalently, Q_1 and Q_2 are the mirror images of A''s two split children across A''s side. The B|C seam leaves x
+in direction e, so the left mirror lies in B and the right one in C.
+
+**What the data say about that side** [cert]:
+- At x, Q_i and every piece above it in B's (C's) tower own exactly one square: x is a convex corner of B (C) and
+  of every piece of its corner tower down to Q_i. That is 2304/2304, except where Q_i = B or C itself (360
+  witnesses with Q_i = B a unit, and 144 with Q_i = B a Ford tile, both directly under T0).
+- The tower from B down to Q_i is of mixed type. Writing U unit, F Ford, D Diamond, g generic, the paths from B to
+  Q_i include U, F, FU, FF, FFF, DU, DDU, gU, gF, gFU, gFF, gDU, ggU, ggF, ggDU.
+- So B's side is not uniformly Ford. (EF) is a statement about **B's corner tower at a convex corner**: its
+  corner pieces must include the Ford square of the Farey parent p1/q1 of A''s circle, at size q1.
+
+**Proposed route [open].**
+- L27's CORNER.md analyses exactly B's corner tower at a convex corner. There R is the C_i boundary-string tile
+  owning s0, at a string end (BOUNDARY.md sec. 1, arc ends).
+- (EF) would follow from: "at a junction corner x of B, B's corner tower passes through a piece of circle p1/q1
+  placed as the mirror of E1".
+- That needs the circle p1/q1 to be a string circle of B at that arc end. In 1296/2304 witnesses P_i's circle is
+  a parent of B's circle (sec. 2.5), and otherwise a deeper ancestor (string tiles as proper ancestors).
+
+A note on a discarded test: tangency of circles via |c2 w1 - c1 w2| = c1 + c2 is vacuous when one circle is a line
+(c = 0 gives c1^2 = c1^2). So no line-tangency claims are made here.
