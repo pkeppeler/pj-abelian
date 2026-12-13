@@ -174,6 +174,35 @@ The other two kinds:
 
 So SG reduces to one sign: u_S >= 0 at the exits outside T.
 
+### 3.5 SG at generic and at Ford/Diamond tiles: where genericity enters
+
+`cmp_sg.py 300` (log `cmp_sg_300.log`) runs F0 on every SG configuration of every tile T_C with 1 < c <= 300,
+**FD tiles included**. W holds for FD circles (Lemmas 4.2, 4.6 + FD-ID), so F0 applies there too.
+
+| tiles | clause | n_out | u_S at the exit inside T ; at the exit(s) outside T | count |
+|---|---|---|---|---|
+| generic | one-owner | 1 | - ; (0) | 8,368 |
+| generic | one-owner | 2 (corner) | - ; (0, 0) | 5,552 |
+| generic | split | 2 | (0) ; (0) | 1,152 |
+| FD | one-owner | 1 | - ; (0) | 7,592 |
+| FD | one-owner | 2 (corner) | - ; (0, 0) | 1,280 |
+| FD | split | 2 | (0) ; (0) | 840 |
+| FD | split | 2 | **(1) ; (-1)** | **760** |
+
+F0 holds at all 25,544 configurations, FD included.
+
+What this shows:
+- **One-owner clause, one exit: [proved]** at every tile (sec. 3.3). Genericity is not needed.
+- **One-owner clause, corner:** it holds at FD tiles too. A proof of the corner case must NOT use genericity. The
+  obstruction of sec. 4.2 (the depth-2 sibling twin) is what it must get past.
+- **Split clause.** Let z_in be the exit inside T: the first vertex of ∂T past the seam end, in T(S') \ T(S).
+  - F0 gives u_S(y) = -u_S(z_in), and u_S(z_in) = G_S(z_in) - G_S'(z_in), a pair difference of the two subtiles
+    of T at a point of T. So **the split clause ⟺ G_S(z_in) = G_S'(z_in)** [proved equivalence].
+  - The FD failure is exactly this difference being +1, with -1 at the outside exit. The failure is a statement
+    about the two subtiles inside T, not about the outside.
+  - Given MT0 (u_S >= 0 on T), the split clause ⟺ u_S(z_in) <= 0, an upper bound on a pair difference at one
+    boundary point. Genericity must enter here and nowhere else in SG.
+
 ### 3.4 The integer maximum principle
 
 **Lemma C [cited, lines/L16/NOTES.md sec. 4.4, proved there].** For finite Y with outer vertex boundary ∂Y: if
@@ -335,6 +364,7 @@ Lemma C (L16) [proved there]; R(C) [cert] / [conjecture].
 | `cmp_test.py K [MARG]` | N1 superharmonicity, N2 recurrence (patterns, g on int T0), N3 sign/size of u_S on T0, ∂T0, U and one step outside, N4 superlevel component of the junction exit | `cmp_test_300.log`, `cmp_test_600.log` |
 | `cmp_extremum.py K [MARG]` | E1 finite level-set components of u_S, E2 of G_S - G_S', T1 tightness on ∂T0 and at U | `cmp_extremum_300.log` |
 | `cmp_flux.py K [DMAX]` | Lemma F0 at every seam end of L24's `seamend.py` enumeration and every SG configuration of `sginherit.py`; tables of sec. 3.2-3.3 | `cmp_flux_300.log` |
+| `cmp_sg.py K` | F0 at every SG configuration, generic and FD tiles (sec. 3.5) | `cmp_sg_300.log` |
 | `cmp_recur.py K` | the naive "isolated defects" criterion for R(C) (fails: P = -2 occurs, adjacent P <= 0 points everywhere) | `cmp_recur_300.log` |
 | `cmp_cousin.py K [DMAX]` | GHOST: u_P at the two exits of one-square corners (the sec. 4.2 configuration); pair table for cousins | `cmp_cousin_150.log` |
 

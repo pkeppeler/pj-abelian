@@ -1,0 +1,14 @@
+   FD  identity holds: True 10472
+   FD  one-owner n_out=1 | inside T () | outside T (0,) 7592
+   FD  one-owner n_out=2 | inside T () | outside T (0, 0) 1280
+   FD  split     n_out=2 | inside T (0,) | outside T (0,) 840
+   FD  split     n_out=2 | inside T (1,) | outside T (-1,) 760
+   gen identity holds: True 15072
+   gen one-owner n_out=1 | inside T () | outside T (0,) 8368
+   gen one-owner n_out=2 | inside T () | outside T (0, 0) 5552
+   gen split     n_out=2 | inside T (0,) | outside T (0,) 1152
+example (C, x, S, u inside, u outside) ((4, (1, 4)), (0, 0), (1, '-'), (1,), (-1,))
+example (C, x, S, u inside, u outside) ((4, (1, 4)), (0, 0), (3, '-'), (1,), (-1,))
+example (C, x, S, u inside, u outside) ((4, (1, 4)), (0, 2), (1, '+'), (1,), (-1,))
+example (C, x, S, u inside, u outside) ((4, (1, 4)), (0, 2), (3, '+'), (1,), (-1,))
+K = 300 time 21.4s
