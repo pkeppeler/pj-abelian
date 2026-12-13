@@ -40,10 +40,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
 | L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | JC 2.52 consolidated (cf97623) and CEN fixes (b0a6aa9) done; under fresh referee R26; standing by |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | FD-ID (66ad5e4, under R27); PROOFMAP sec. 0 open-inputs list (b66dce2); now: post-Diamond SLOPE via FD-ID + g_k closed form, independent of L27's route |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | post-Diamond SLOPE by FD-ID route (699ab9c, REPORT 11.27; Q-copy case only); now: extend to big parent, reconcile 300 vs 1,760, gate coverage; then R27 referees it |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | 10.4 fixes applied (0f950e6), case constancy as LAP 14.10 (z3 over k, Q-copy case); now: big-parent scope (816/1760 terminals), E3, ef4chain gates, Thm 10.3 superseded |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | 14.10 R25 sec. 8: (a) PASS WITH FIX, (b) PASS, (c) FAIL (big parent), (d) PASS, (e) PASS WITH FIX; now: 24-pattern extension, A1-A3, E3, ef4chain gates, Thm 10.3 superseded |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | independent (R1) cert to 600 (bdb8548); (EF-4) 1500 running |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | post-Diamond SLOPE [proved k <= 26; all k given LAP 14.10 case constancy] (344b6c5, PCHAIN sec. 9; under R28); standing by |
@@ -58,9 +58,9 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
 | R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | referee_29: L27 PCHAIN sec. 9, post-Diamond SLOPE; started |
-| R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | referee_28: L23 FD-ID (REPORT 11.26), full-network env, checks Annals citations at source; started |
+| R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | referee_28: FD-ID; then L23 11.27 (SLOPE, FD-ID route) after big-parent extension |
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27: L21 JC 2.52 consolidated (JC), plus Thm 10.1 step 1 and LAP 8.7 N <= 1 (added after R25 sec. 6) |
-| R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | 10.4 PASS WITH FIX (6290faa); Thm 10.3 + 14.9 (ee304ad): 10.3 route to (N1) is a type mismatch, superseded; 14.9 scope FAIL as written (big parent), fix found; next: 14.10 + big-parent extension |
+| R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | Thm 10.3 refereed as a whole (superseded on path); 14.10 ruling (52a6faa); next: closing check on L24's fixes |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 final (c58c37a): (P-chain) PASS given cited inputs. Retired |
 | R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | now: L29 identity-free 600 run + Lemma 8 / burncheck (0ee132b) |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |

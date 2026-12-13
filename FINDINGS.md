@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:19Z (L23 cab4ce5 + 699ab9c, R25 52a6faa merged at d41e4cd)
+
+- **Case constancy, LAP 14.10 (R25 referee_26 sec. 8).** The z3 encoding over symbolic k is genuine for every p and every k (PASS, 4 mutants killed). The 12-pattern table, however, has the same big-parent gap. As written, the result holds for all k only in the Q-copy class (944/1760).
+  - R25's 24-pattern extension passes at 1500.
+  - Fixes still to write:
+    - A1: AFF gives centres relative to Q's centroid, so translation invariance must be written out.
+    - A2: the C3 clause is dead code; the partner step exists only in prose.
+    - A3: the period-2 argument behind C(S_i) constancy.
+  - With these, 14.10 is proved for all k >= 2 given SHAPE, AFF, 11.22, DT1/DT2(b) and FD-ID.
+- **Second post-Diamond SLOPE proof (L23 REPORT 11.27).** It goes through the FD-ID closed form: by Lemma L1, the average gradient of g_k on a unit square is ((a+b)/2, (a-b)/2) + (1,0) when a <= -1. Its scope is the Q-copy case only, 300 splits. It is being extended to the big parent before R27 referees it, and neither proof's author has read the other.
+- **The big-parent scope gap has now been found by three independent sources:** R25 twice and L27 once. Every all-k claim on post-Diamond splits must cover U = D_{k-1}.
+
 ## 2026-12-13 23:18Z (L27 344b6c5, L29 bb9fa1f merged at ebfe73b)
 
 - **Post-Diamond SLOPE, the last open cell of (EF-4), claimed proved for 2 <= k <= 26 (L27 PCHAIN sec. 9).** For all k it is proved given L24's case constancy (LAP 14.10, under R25).
