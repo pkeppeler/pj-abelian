@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:16Z (L19 18353ad, merged; L20 milestone 2, reported, not yet committed)
+
+**L19 closes referee 6's findings** (read by the orchestrator, not re-refereed):
+- B1: u_m = Ustar is now proved in THEOREM.md sec. 1, citing Lean `sandpile_identity`.
+- B2: T1 replaces only the compactness half of Kaiser's Prop. 5.1. The -2 <= Delta H <= 1 half now comes from Lemma 3.2(d), and sigma > 0 is attributed to Kaiser's eq. (3.4).
+- C1-C8 fixed. verify_ids.log now shows stability and burning PASS on all 88 identity files.
+- **The Kaiser result is final:**
+  - K1, existence of the limit: proved modulo C2, refereed.
+  - K2, the value 1 - 1/tau: refereed, conditional on C1(a)(a2).
+
+**L20, step 3 test verdict (general-circle maximality).**
+- Referee 5's Step A and Step B, run literally on general tiles: PASS [cert] for all 1228 circles with c <= 600 (116,972 clusters).
+- The Ford hand proof does not transfer: the Diamond tile c = 12 needs 2 burning rounds. The depth goes up to 3 rounds for c <= 200.
+- The first general lemma fails:
+  - H3 at c = 24: a shared 4-tile is enclosed inside a 2-chain.
+  - H5 at c = 40.
+- **Revised Lemma A [proved, short]:** under G1-G5, the web W = Z - F burns. Here d := 3 - s - Lap <= 1 on W, with s the number of separating edges, and each component of the separating-edge forest holds at most one d = 1 point.
+  - Proof: a cycle of separating edges would enclose a sub-piece, which G2 and G3 forbid, so the graph is a forest. A stable remainder would be a tree with at least 2 leaves of d = 1, contradicting G5.
+  - Step B is then automatic.
+- G1-G5: PASS [cert] on every cluster for c <= 600 (84,300 clusters); the run to c = 1500 is in progress.
+  - G1 is proved (Def. 8.1).
+  - G4 follows from Lemma 10.3.
+  - **G2, G3 and G5 are verified, not proved.** Next: prove them from the chain layout (Annals Lemma 8.3 plus the lattice rules).
+- If G2, G3 and G5 are proved, (a2) holds for every circle, and both conditional results (the lower half, and K2) become theorems on the remaining trust base.
+
 ## 2026-12-13 15:16Z (L20 milestone 1 c8944c8, merged): general tiles working; the chain induction passes on them
 
 - gtiles.py is an independent, exact implementation of the general tiles and patterns: the Annals sec. 6 Descartes forest, Def. 8.1 tiles, and the Lemma 10.3 Laplacian recursion.
