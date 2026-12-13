@@ -87,7 +87,10 @@ def main():
                         if m == src[ix] or META[m][0] != Q.P[0]: continue
                         mS = {(a - tX0[0], b - tX0[1]) for (a, b) in T[m]}; t1 = TQ["T1+"]
                         off = (min(a for a, b in mS) - min(a for a, b in t1), min(b for a, b in mS) - min(b for a, b in t1))
-                        if {(a + off[0], b + off[1]) for (a, b) in t1} == mS:
+                        _v, _ = AO.vi0(Q); _L1, _L2 = gi(_v[0]), gi(_v[1]); _d = _L1[0] * _L2[1] - _L1[1] * _L2[0]
+                        _inLo = (off[0] * _L2[1] - off[1] * _L2[0]) % _d == 0 and (_L1[0] * off[1] - _L1[1] * off[0]) % _d == 0
+                        # M51/M52 fix (L23 annals_r2.py 2361ec0): the placement must be an L_Q-translate of T1+
+                        if {(a + off[0], b + off[1]) for (a, b) in t1} == mS and _inLo:
                             if xq0 in verts_of({(a + off[0], b + off[1]) for (a, b) in TQ["Q4-"]}): ovl = True
                 typ = ("T5" if kind == "T5" else "T4 odd s" if s_ % 2 else "T4 even s") + (" OVERLAP-ADJ" if ovl else "") + (" [terminal]" if fd else "")
                 rows.append(typ); st[("row", typ)] += 1

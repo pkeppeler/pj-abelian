@@ -49,7 +49,10 @@ def main():
                     # the member, in Q's frame, is T1+ + mu for some mu? (compare with TQ["T1+"])
                     t1 = TQ["T1+"]; mS = srcQ[n]
                     off = (min(a for a, b in mS) - min(a for a, b in t1), min(b for a, b in mS) - min(b for a, b in t1))
-                    if {(a + off[0], b + off[1]) for (a, b) in t1} == mS:
+                    _v, _ = AO.vi0(Q); _L1, _L2 = gi(_v[0]), gi(_v[1]); _d = _L1[0] * _L2[1] - _L1[1] * _L2[0]
+                    _inLo = (off[0] * _L2[1] - off[1] * _L2[0]) % _d == 0 and (_L1[0] * off[1] - _L1[1] * off[0]) % _d == 0
+                    # M51/M52 fix (L23 annals_r2.py 2361ec0): the placement must be an L_Q-translate of T1+
+                    if {(a + off[0], b + off[1]) for (a, b) in t1} == mS and _inLo:
                         q4 = {(a + off[0], b + off[1]) for (a, b) in TQ["Q4-"]}
                         if xq in verts_of(q4): ovl = True
         if fd:
