@@ -4,6 +4,50 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:48Z (R13 47bb51e final; L21 2fd0188 + 528b39f): the (LB) step is (E) alone; (UA) may absorb part of (U')
+
+**R13 second pass, final (docs/referee_13.md sec. 9).** No FAIL.
+- (a) PASS: the JC route discharges (O1) within the no-circularity restrictions.
+  - G_{Q_i}(y) = g(y) is a value identity (Def. 9.3 + Lemma 9.4).
+  - G_{P_i} = G_{Q_i} is Lemma 0 at a circle below c0.
+  - Lemma 1 at x enters only as the conclusion.
+- (b) PASS: telescoping only to the split child (r13_split.py 600). Above the split every step is one-owner with one
+  exit, which SG1 covers [proved; needs only W below c]. There is exactly one split step, always at a same-sign Ford A'
+  to 600, covered by FD-SG.
+- (c) (O3) is an input of the (LB) step; L24 has now proved it.
+- (d) IND(C) is not circular. The per-step table is in sec. 9.5.
+- (N0): PASS, read line by line.
+- New fix R13-9 (to L21): the centre needs a form of (E) with "for some i".
+- R13's open list:
+  1. (E) with its centre form;
+  2. (O3), since proved by L24;
+  3. (U');
+  4. K2 and (M) via (DF);
+  5. the Diamond corner one-owner clause (needed by (I2) through SG-CH, not by (LB));
+  6. FD-ID with R13-1/R13-4;
+  7. the cited Annals statements.
+- **No analytic statement is open.**
+- Rerun from a clean copy: r13_split 600 IDENTICAL.
+
+**L21.**
+- **CC triple-point corners [cert 300], with L27's builders read-only.** At exit y1, exactly one split child of N_a is
+  a chain partner (1152/1152): the one owning the square edge-adjacent to s0. It is always a unit piece, with R
+  strictly below S.
+- Common statement (UA), stated with a top clause (R = U allowed):
+  - Setting: x is a triple point of a top-level configuration; U owns one square s0; V owns two.
+  - Claim: the split child of V's tower at x owning the square edge-adjacent to s0 is one Lemma 0 step from some R on
+    U's tower owning s0.
+  - JC is the case U = B/C, V = A. CC is the case U = T, V = N_a.
+- In 360 configurations the split child is the only partner. That equals the count of CH's exits "(T, N_a) with
+  c = 1", which use (U'). If the sets agree, (UA) discharges (U') there. L21 is checking set equality first.
+- **Slope half at the split [cert 300].** It is NOT (E_L27) alone.
+  - (E_L27) is exactly the k = j case: 1304/1304 hold, and 0/2608 for k != j.
+  - In the 736 local R steps, the parent direction k is never the child slot j. The parent defect D1 and the Def. 7.1
+    slot term D2 are both nonzero, but D1 + D2 = 0 always.
+  - The needed identity [open] is e(a_0k - A_{C_j} v_0k)(C') + Δσ(T_j^∓) - A_{C_j} Δo(T_j^∓) = 0.
+  - L21 is proving it symbolically with L23's slot offsets, read-only.
+- Rerun from a clean copy: cc_split 300 IDENTICAL. jc_slope and eid_check reruns are running.
+
 ## 2026-12-13 18:45Z (L23 b956d41 M17; L24 82cf972 + ccae428; librarian 230a1a4): 9.6 proved at Ford c > 4 given T6; (O3) proved; Pegden-Smart Thm 22 details
 
 **L23 REPORT 10.13 (M17).** Lemma 9.6 at Ford circles c > 4 is proved given cited T6.

@@ -38,7 +38,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | Bridge test negative (461fb47); descent slot rule (452ed1b). Now (R->L) symbolic, reusing L23 annals_96sym + L27 (E_L27); then (S->L) |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (UA) common statement for JC + CC (2fd0188); slope half needs Def 7.1 slot identity (528b39f). Now: set check (UA) vs CH's (U') exits; R13-9 centre form; symbolic (R->L) slope identity |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M17 (b956d41): 9.6 at Ford c > 4 proved given cited T6; row 15 PROVED given cited lemmas (9.6 parts to R14). Next: vertex-level Ford-seam lemma for L26 (DF) |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
@@ -49,7 +49,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | (N0) proved (08023cf), ch_check 600 PASS (e19603b): CH rests only on (U'). Now helping L25 on (U') |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
-| R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | RUNNING: audit of FD-SG, transports (SE-inh/SE-cross = SG), F0 + corollaries, tower lemma, (LB)-at-U chain and circularity |
+| R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
 | R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | Second job: referee L23's 9.6 parts (M13, M15 Diamond, M17 Ford, annals_96sym) -> referee_14.md sec. 10 |
 
 ---
