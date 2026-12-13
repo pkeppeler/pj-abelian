@@ -283,7 +283,41 @@ chain of S' covers the whole seam in only 288 of 912 cases (`tsseam.py 200`); el
 over at the sub-seams of S. So all the open inputs live at one kind of point: where the decomposition of one tile
 meets the boundary of an adjacent tile.
 
-## 7. What fails (smallest counterexamples)
+### 8.1 The seam-end lemma (SE): the common core
+
+Setting (generic C0; pieces = T0, its six left-lattice neighbours and their hierarchies, each with its global
+extension G; g = g_{C0}). A **seam end** is a tuple (P, B, C, x, y, A) where:
+- P is a piece and B ≠ C are non-degenerate subtiles of P;
+- x ∈ T(B) ∩ T(C), y ∈ N(x), and the edge xy has one square in B and the other in C (so xy is a seam of P's
+  decomposition, and y ∈ T(B) ∩ T(C));
+- A is a piece with x ∈ T(A) and y ∉ T(A), which owns every square at x that lies in neither B nor C (at least one),
+  and owns none of the squares at x that lie in B or C.
+
+**SE.** At every seam end, G_A(y) - g(y) ∈ {0, 1}. It equals 1 exactly when (a) A is a subtile of P, or (b) A and P
+share a square (the overlapping pair T_1^± of some piece), or (c) x is the centre of a piece containing x in its
+interior. Otherwise it equals 0.
+
+[cert] `seamend.py 300 3` (pieces to depth 3, log `seamend_300.log`): 115,008 seam ends, every deviation in {0, 1};
+104,696 of them have A not strictly inside P, and the exact rule holds at all of these. The naive rule ("1 iff A is
+a subtile of P") fails only in cases (b) and (c): 7,112 + 2,232 overlaps, 632 + 144 centres.
+
+What SE gives, and what it does not:
+- K3 (L21's face): A = the subtile owning two squares at a junction, B, C the two one-square subtiles, P = T0. SE (a)
+  gives G_A(y*) - g(y*) = 1, so Lap g(x) = 1 - 1 = 0 by Lemma 1. Only the upper bound "<= 1" is needed for (K3+).
+  The c4 = 0 centre is case (c). **Follows.**
+- F's stalled half (sec. 8, the S-pair (h, h0) with a seam of h0's decomposition ending at x ∈ ∂T(h0)): P = h0,
+  B, C = the two subtiles of h0, A = h. h is outside h0 and does not overlap it, so SE gives G_h(y) = g(y), as F
+  needs, unless x is a piece centre (case (c)). **Follows, except at piece centres**, where F was never observed to
+  fail either. With SG (the other half, [cert]) the induction for F closes.
+- W and K2 (the (S2) face): at x on ∂T0 or on an interior k = 2 seam, write Lap g(x) by Lemma 1 for a subtile S
+  owning squares at x. A neighbour y outside S is either at a seam end of a piece across the seam (then SE gives 0,
+  case "otherwise") or across a covered edge of a pair (S, B'). That pair is not L/R/S in general (subtiles of two
+  neighbouring tiles), so the covered-edge case needs F extended to all touching pairs, and F's induction needs SE.
+  **Follows from SE together with F for all touching pairs.** It does not follow from SE alone.
+So SE is the single seam-end input. Its exact form, with the three cases where the ghost exceeds g by one, is the
+statement to prove.
+
+## 9. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
 - "The 0/1 value at an uncovered square is a function of the pair": false. In `pairs.py` the same relation type and
