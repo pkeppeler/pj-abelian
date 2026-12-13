@@ -131,6 +131,11 @@ piece).
   **c = 2W + 2 a1 + b1**.
   - Check at W = 1000: P1 = (-497, -325) gives 2000 - 994 - 325 = 681.
   - Over 3..1479 the hypotheses hold in 1298 widths, and the formula holds in all 1298 [cert, given the table].
+  - Larger widths:
+    - 1700..2705, partial run: 358/358.
+    - W = 4800 (outside the table; c = 3271 from hs.c's certified scale run, matching the verified identity): P1's
+      tangent cell (-2388, -1553) has a zero saddle with P0's tangent cell (-4801, -3272), and
+      2W + 2a1 + b1 = 9600 - 4776 - 1553 = 3271 = c [cert].
   - The Y side gives s0 the same way: s0 = b1(Y) + (a1(Y) - xc + 1)/2 + 1. At W = 1000: -474 - 396 + 1 = -869.
 * **(C') where (C) does not apply.** P0 carries the P-defect line, at row pd on the centre column. P0's cell above it
   is (-(W+1), -c, T(c+1) - pd). Example, W = 400: 37675 - 37425 = 250 = pd.
@@ -275,9 +280,10 @@ Output at W from input at W' = round(lambda W). Each excluded class has an expli
 ### 3.2b Residue-class Beatty exclusions by L28 [cert, L28 c55c35e, lines/L28/PREREG_L31.md, on this table at 34665c7]
 * L28 scored formula classes on this table. a1, b1, the Y_k and P_k slopes, yd, MY and b are not residue-class
   Beatty sequences floor(alpha W + beta_r), r = W mod m, for any m <= 12.
-* Also from L28: a1 + (W+1)/2 lies in [1, 4] on the table. With (C) this gives c = W - 1 + 2r + b1, where
-  r = a1 + L/2 is in [1, 4]. So P1 touches the side wall at y = -b1 = W - c - 1 + 2r = (1 - h)L + O(1). That fits the
-  dominant 1 - h peak in the periodogram of delta (L16/L28).
+* Also from L28: a1 + (W+1)/2 lies in [1, 4] on the table (W <= 1479). With (C), c = W - 1 + 2r + b1 exactly, where
+  r = a1 + L/2. But r is not bounded: r = 12.5 at W = 4800 (sec. 2.3). a1 = -0.4976 L + O(1), so r grows like
+  0.0024 L. Hence P1 touches the side wall at y = -b1 = W - c - 1 + 2r, about 0.3234 L. That is NOT (1 - h)L = 0.3186 L,
+  so an earlier remark linking it to the 1 - h periodogram peak is withdrawn.
 
 ### 3.3 Cell-level self-similarity of the corner fails [cert] (`corner_cert.py`, about 3 min)
 * Lap v is unchanged by adding any harmonic integer function (a x + b y + k xy). So
