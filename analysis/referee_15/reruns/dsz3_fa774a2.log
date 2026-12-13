@@ -1,0 +1,25 @@
+  ('D0 no pinch point (diagonal pair 0,2)', unsat)
+  ('D0 no pinch point (diagonal pair 1,3)', unsat)
+  ('D1', 0, 1, 2, unsat)
+  ('D1', 0, 1, 3, unsat)
+  ('mutant (b) no split hypothesis: D2 sat?', 0, 1, sat)
+  ('non-vacuity (a) seam end exists', 0, 1, unsat)
+  ('D1', 1, 2, 0, unsat)
+  ('D1', 1, 2, 3, unsat)
+  ('mutant (b) no split hypothesis: D2 sat?', 1, 2, unsat)
+  ('non-vacuity (a) seam end exists', 1, 2, sat)
+  ('D1', 2, 3, 0, unsat)
+  ('D1', 2, 3, 1, unsat)
+  ('mutant (b) no split hypothesis: D2 sat?', 2, 3, sat)
+  ('non-vacuity (a) seam end exists', 2, 3, unsat)
+  ('D1', 3, 0, 1, unsat)
+  ('D1', 3, 0, 2, unsat)
+  ('mutant (b) no split hypothesis: D2 sat?', 3, 0, unsat)
+  ('non-vacuity (a) seam end exists', 3, 0, sat)
+D1/D2/D3 all unsat: True
+non-vacuity: seam-end orientations realised: 2 / 4; orientations where dropping 'split' allows a two-tile point: 2 / 4
+non-vacuity: the tips (+-k, k) are two-square boundary vertices for every k >= 2: True
+non-vacuity (c): dropping a neighbour vector breaks D1 for some choice: True
+numeric cross-check k = 2..40 (split/one-owner, world tiles at x): {('split', 3): 78, ('one owner', 2): 78}
+numeric: every split two-square vertex is a triple point, 2 per k: True
+RESULT PASS
