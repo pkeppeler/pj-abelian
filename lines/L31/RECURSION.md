@@ -439,6 +439,10 @@ piece).
     - c is unique and correct in 569 (64%).
   - The extra survivors are mostly "no Y defect, b - 1" alternatives. These are near-degenerate: T(b) - yd and
     T(b-1) differ by b - yd, a few rows when yd is close to b.
+  - L30's rung lemma (183acf9, WINDOW.md sec. 8) [proved there]: given the axis pattern, the Y0-P0 rung zero saddle
+    holds automatically at row b + 1/2. So the rung adds no information beyond the pattern and L16's identity; all the
+    pinning here comes from the Y0-Y1 chain (s0 and the yd candidates). L30 finds the same residual ambiguity with s0
+    only: c unique at 600 and 3001, {681, 682} at 1000. It finds (b, c, pd) unique when the true yd is added.
   - Verdict: Y1 data plus the S(0) rung nearly closes the top step but not always. A residual binary-ish choice (defect
     present or not) remains, and it needs one more datum, e.g. a contact of the below-cell with P0's defect line or a
     side-cell contact.
