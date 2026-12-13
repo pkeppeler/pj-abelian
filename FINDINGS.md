@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 13:57Z (L13 138c105, merged): complete proof of the C^{1,1} fill (Theorem F), claimed; referee 4 auditing
+
+- **Claim** (lines/L13/C11_extension.md): a self-contained proof, for our acute gaps, of the fill theorem.
+  - ubar is C^{1,1} on cl R with an explicit L = 1 + rho/2.
+  - It matches the three outer pieces with value and gradient on the arcs.
+  - The pieces have Hessians m(C), and the residual has area 0.
+  - The distributional Hessian is in L^inf, so there is no Cantor part.
+  - This replaces cited C1(e) (LPS Thm 7.2), C1(d) (Thm 7.1 finite-level structure) and C1(f) (full measure) for our use.
+- **LPS defects as L13 classifies them** (unconfirmed until referee 4 reports):
+  - the C^{1,1} sentence is a genuine proof gap (claim true);
+  - the Thm 7.1 topology is asserted, not proved;
+  - Lemma 7.4 is misprinted (tr B for tr B - 2);
+  - the "successor, not B_k" selection uses Prop. 4.4, which has no proof.
+- **Method.**
+  - Every gap at every level is a transported standard configuration of its circle triple.
+  - The discrete facts are open and closed on the connected space of triples, plus one exact anchor in Q(sqrt13) at our P gap (-1, -1/2, 0).
+  - The level-k extensions use fillers Q_g + (1/2) sum a_s (d_s^+)^2, with Hessians uniformly bounded.
+- **By-products.**
+  - area(Delta_s)/area(T) = k_s/k_0.
+  - LPS's unproved remark area(V)/area(T) = 4/21, now proved.
+  - kappa = 4k_0/(3(7k_0 + 3 sum k)) > 2/15. The bound is equivalent to k_0 > sum k, which holds by Descartes; orchestrator check.
+  - Contact-triangle angles lie in (45, 90) deg.
+- **Orchestrator rerun from a clean git archive:** anchor_exact.py (3 s), omega_scan.py (2 s) and fill_c11_check.py 6 (61 s) all exit 0, with logs byte-identical to the committed ones.
+- **Status:** claimed proof, not yet refereed. Referee 4 (session_01Vp5YgVnHAfN7YmgmGcMRwj, full network) is auditing it adversarially against the LPS text. PROOF.md's trust base is unchanged until it reports.
+
 ## 2026-12-13 13:50Z (librarian 8362265, merged): literature sweep per line
 
 docs/library/SWEEP.md. Arxiv IDs were checked against the arXiv API, and each entry is tagged read, abstract or snippet. Highlights:
