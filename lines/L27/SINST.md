@@ -96,7 +96,8 @@ the inverse forest step of Q_j, so 𝓜(Q_{j+1}) ⊆ 𝓜(Q_j) compatibly with �
 and the same for Z. The third and fourth equalities are the nesting identities and P1/P2 at level j+1, all
 identities of linear forms:
 - dt2b_sym.py (W2.md 10.16) for Annals-order Q, with λ ∈ L_Q an integer combination;
-- L32's proof for mirror Q (lines/L32/NOTES.md, awaiting a referee);
+- for mirror Q: R21's direct identity search (docs/referee_22.md sec. 1.6; the placements do not involve v23) and L32's
+  proof (lines/L32/NOTES.md, awaiting a referee);
 - P1 for the T5 faces' instances.
 
 λ enters both targets in the same way, so it cancels in the differences.
@@ -178,4 +179,5 @@ proves (S-inst) for actual slopes directly. The (EF-4) slope clause still needs 
 - Member types along the chains: {T, Q, S}, {T, Q}, {T, S}, and {T, R} (the T5-face levels, with R tiles).
 - Mutant `--mutant-R` (R-tile figure slope with a_0k = +i a_k0): (S-trace) fails at every R level (192 / 192 at 300),
   RESULT FAIL. The check has teeth exactly where Lemma 9.6 enters.
-- Counts are in the logs (300, 600, 1500; mutant 300, 600).
+- Counts: 300: 1,344 / 1,344; 600: 5,056 / 5,056; 1500: 24,816 / 24,816 (R levels 12,512). Mutant at 600: fails at
+  all 1,696 R levels, RESULT FAIL.
