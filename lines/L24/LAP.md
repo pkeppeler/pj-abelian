@@ -1454,9 +1454,14 @@ direction with p ≡ min p along it.
   1 on a region R raises Lap by the number of R's outside neighbours at R's inner boundary cells, and lowers it
   outside. At the wall-adjacent cells the deficit F(0, Y) >= 1 gives exactly one unit of slack. So the natural R is
   the record's owned strip between two consecutive minimiser rows of the wall column (q apart, Corollary B).
-- *The obstruction.* Along R's other three sides, Lap U* = 3 must have slack too. On a Ford piece, Lap = 3 holds on
-  the web (Lemma 4.2: the tile boundaries), which crosses any strip of width q. So lowering R by 1 makes Lap = 4 at
-  the web cells on R's interior boundary.
+- *The obstruction [heuristic; not checked].* Along R's other three sides, Lap U* would need slack too.
+  - On a Ford piece the maximal Laplacian value is attained on the web (LPS Lemma 4.2: Lap g = 1, the maximum, on
+    the tile boundaries).
+  - The web crosses any strip of width q, so lowering a strip pushes the web cells on R's inner boundary over the
+    bound.
+  - So R must follow the web: a union of whole period tiles adjacent to the wall.
+  - I have NOT checked the translation between the LPS convention (Lap g <= 1) and U*'s (L29: Lap <= 3), nor
+    whether such an R stays >= L29's lower bound u_R. That is the open step.
 
   The argument therefore needs R to follow the web of the Ford pattern: R = a union of whole period tiles adjacent to
   the wall. Then the inner-boundary cells are interior tile cells, where Lap F ∈ {0, 1, 2} (Lemma 4.2), and lowering
