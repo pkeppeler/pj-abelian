@@ -22,7 +22,7 @@ Scripts and logs: `analysis/referee5/` (all exact integer/rational arithmetic):
   Claim for sets containing tile-boundary points, and that version is false. The conclusion the paper actually uses
   (finite rigidity in the tile interior) is still true. I give a corrected induction for **all Ford circles** (sec. 3):
   an induction over "chains" of overlapping copies of a parent tile. Its one combinatorial step is proved by hand in
-  all four orientation cases. It is checked against the real tiles for q <= 64 and synthetically for m <= 40. It
+  all four orientation cases. It is checked against the real tiles for q <= 100 and synthetically for m <= 40. It
   still has to be written up cleanly, and it rests on Annals Lemma 4.2's "moreover" clause, whose printed proof does
   one case and says "similarly" for the rest. **General circles (Lemma 10.5) are not repaired.**
 * **Item 4: the tile-free certificate is sound.** The reduction lemma is correct. Lemma 4.4's hypothesis is exactly
@@ -181,7 +181,8 @@ The other three cases work the same way:
 I wrote out all four cases, including the degenerate pieces (q_2 = 1, q_1 = 1).
 
 **Check, real tiles:** `ford_chain.py` runs Step A on every cluster arising in every Ford tile with q <= 64. That is
-689,687 clusters, all PASS. A run to q <= 100 was started; its result is not in this report.
+689,687 clusters, all PASS (`ford_chain.log`). A second run to q <= 100 checked 4,014,443 clusters, all PASS
+(`ford_chain_q100.log`).
 
 **Check, synthetic:** `chain_stepA_synthetic.py` uses only the piece geometry and Lemma 4.2's counting rule. All
 3,379 diagonal chains (m, s, k) with s < m <= 40 coprime and k up to ceil(m/s) + 2 pass.
