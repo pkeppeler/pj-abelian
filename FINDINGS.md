@@ -14,7 +14,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   - L13 reports that a first version of the assert failed because of a bug in the check itself (the parent's p was reduced mod q1, which drops the x1 x2 term). After the fix it passes, which shows the assert is live.
 - **Full rerun at q <= 64:** PASS with the same counts (1259 tiles, 435,575 chains, referee-5 count 689,687).
 - **`docs/citations_hardening.md`:** Ford (a2) is low risk (proved, refereed). The orchestrator updated diamond (a2) to low (refereed, R7 part D). The moderate-high risk is now only non-Ford, non-diamond circles (L20, referee 8).
-- Orchestrator rerun of the updated script: in progress.
+- Orchestrator rerun of the updated script (clean archive of 27c739b): exit 0, RESULT: PASS, 6m53s, log identical to the committed one.
 
 ## 2026-12-13 15:48Z (referee 7 part D, 29b20dd, merged): (a2) for all diamond circles is proved and refereed, with no Annals citations left except Lemma 4.4
 
