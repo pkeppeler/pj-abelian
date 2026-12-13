@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:35Z (R28 034a554 merged)
+
+- **Post-Diamond SLOPE: [proved for all k >= 2], with citation-level fixes (R28 addendum, referee_29 sec. 8).** R28 checked the current head against the primary sources (5f646bf, 9f4d1da, fad36a2, 7518eda, 93635a7) and confirmed that ef4lift covers both classes with 24 patterns. That reduces its F1 to a citation fix.
+  - Net footing for k > 26: LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS; its F4(ii) rests on LAP 8.5 and FD-ID, R27 PASS WITH FIX), plus SHAPE, AFF, 11.22 and DT1/DT2(b). This is the same footing as the tile part.
+  - R28 is retired. L27 applies F1-F5 and N1-N6.
+- **Every input on the path to the Annals 10.3 re-proof is now proved and refereed, with no FAIL left open.** Work outstanding: fix sets (L21, L27), R27 on the second SLOPE proof, closing checks (R26, R27), and my reruns.
+
 ## 2026-12-13 23:35Z (R28 447f5c3 + c40b90b merged at 03b1c0e)
 
 - **Post-Diamond SLOPE, L27 PCHAIN sec. 9 (R28 referee_29).**

@@ -57,7 +57,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
-| R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | referee_29 (c40b90b): part A PASS; k <= 26 [proved] both roles; own tau-free check to 3280; F1 resolved by L24 14.10 extension (addendum asked) |
+| R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | DONE (c40b90b, 034a554): post-Diamond SLOPE [proved for all k >= 2] with citation fixes F1-F5, N1-N6. Retired |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | FD-ID final (7518eda): [proved], PASS WITH FIX, no math error; own check 4,191 instances; now: L23 11.27, then closing check |
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27 complete (d4504db): (JC) PASS WITH FIX throughout; Thm 10.1 step 1 + 8.7 PASS; F8 gating FAILs in 3 L21 scripts; next: closing check |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | DONE: Lemma 10.4 PASS; Thm 10.3 superseded; post-Diamond tile part PASS for all k >= 2 (fad36a2). Retired |
