@@ -2239,6 +2239,65 @@ L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is re
   - Even if proved, a κ = 1/√2 box is looser than the exact-radius box that already fails (EXCL) in 144 cases. So OCT
     in this form would not have rescued route (a).
 
+### 14.9 (EF-4) at post-Diamond Ford splits (R21 referee_22 sec. 6 question) (`ef4diam.py`, `ef4chain.py`; logs)
+**1. What (EF-4) needs there (JC 2.27, L23 11.21 wording).**
+- A *post-Diamond split* is the chain terminal of a g*D*F trace. The terminal centre Q is a Diamond D_k (k ≥ 2), and
+  the two-square member U = A_n is a Q copy, a Diamond tile. By DT1, x is a pole of U.
+- Lemma 10.4 (DC1–DC3, proved z3 for all k) descends U's tower pole to pole to the c = 4 Ford tile T_1, where the two
+  squares split into two same-sign pieces S_1, S_2 (units).
+- (EF-4) tile part at that split: for i = 1, 2, let s_i' be the outside square at x edge-adjacent to s_i,
+  e_i = s_i' − s_i, and r_i the side of S_i (1 for a unit). Then **the piece of circle C(S_i) at translation
+  t(S_i) + r_i e_i is an actual piece of C0's hierarchy and owns s_i', for both i** (a junction trace).
+- The lattice part is trivial for units (Λ = Z²). The slope part is open everywhere, as in 11.21/11.22, and is not
+  claimed here.
+- 11.21(b) covers only the c = 12 centres with U = the c = 4 Ford tile. The case here (U a Diamond copy, Q = D_k, any
+  k) is not in 11.21.
+
+**2. Result: (EF-4) tile part holds at every post-Diamond split, for every Diamond D_k (k ≥ 2), on both Diamond
+chains. [proved, given AFF (L23 10.12), Lemma 10.4 and Def. 7.1; finite pattern table plus affine lift.]**
+- *Instances* (`ef4diam.py K`). Every T4/T5 pattern at Q (all slots, s = 0..3, members placed exactly at the
+  instance offsets) whose two-square member is a Q copy is enumerated. U's tower is descended and the partners are
+  searched in the other two members' hierarchies.
+- *Partners found:*
+  - T5 with even s: both partners are the instance's two unit members themselves (depth 0).
+  - T4 with odd s: one partner is the unit member (depth 0); the other is a level-1 unit piece of the other Q copy
+    (depth 1).
+
+  So both are actual pieces: members are actual pieces at the terminal (L23 11.22), and so are their Def. 9.3 pieces.
+- *Pattern table.* Up to translation the configuration has 12 patterns: 2 chains × (T4 s = 1, 3 with the unit in
+  slot 1 or 2; T5 s = 0, 2). **All 12 pass at every k = 2..26** (`ef4diam_1500.log`; 300 in-scope splits).
+- *Lift to all k (L23 10.12 REL style).*
+  - The members' placements are affine in k (AFF for Diamond chains, L23 10.12 [proved]; instance offsets are linear
+    in v), and so are x (a pole: U's translation plus (0,0) or (0,2k)) and the squares s_i, s_i'.
+  - The partner is a depth ≤ 1 unit at an affine position. "It owns s_i'" is an equality of two affine functions of k,
+    so it holds for all k once it holds at 2 values.
+  - Circles: the partner's circle is a fixed slot or label. C(S_i) is fixed by Lemma 10.4's pole-to-pole descent (the
+    same pole type of the same T_1 layout, with the chain's two unit circles fixed along the chain), so it is
+    independent of k.
+  - Each pattern is checked at 24 values k ≥ 3, plus k = 2 separately, where the big parent is the c = 4 Ford tile.
+    So every pattern holds for all k.
+  - Side fact [cert to k = 11, c ≤ 300; `ucol.py` in scratch, not committed]: inside each D_k the bottom unit circle
+    is (x + y) mod 2. It is consistent with the above and not used.
+- *Scope control.* The off-parity patterns (T4 even s, T5 odd s) never occur on chains (DT2(b)). There x is a tip,
+  the split is not c = 4 same-sign, and (EF-4) fails: 300 of them at 1,500. So the parity restriction is essential and
+  the check is not vacuous.
+
+**3. Gates.**
+- `ef4diam.py`: non-vacuity (300 in-scope splits at 1,500, 120 at 300); mutant (partner circle replaced by the other
+  child's circle) detected 300/300; lift gate (every pattern at ≥ 2 values of k ≥ 3). RESULT PASS at 300 and 1,500.
+- `ef4chain.py` (a copy of L27 pchain_check.py plus one block): on actual chains, every Diamond-centred terminal with
+  a Diamond A_n:
+  - c ≤ 300: 192 post-Diamond splits (96 at c = 12, 96 at c > 12), all T4 odd s, all c = 4 same-sign, all with both
+    partners. All of pchain_check's own gates PASS.
+  - Mutant `--mutant-ef4`: FAIL (192/192 "partner missing"), `ef4chain_mut_300.log`.
+  - c ≤ 1,500 (`ef4chain_1500.log`): **1,760 post-Diamond splits** (T4 odd s: 288 at c = 12, 832 at c > 12; T5
+    even s: 640 at c > 12), all c = 4 same-sign, all with both partners. Every gate PASSES, pchain_check's own
+    included. RESULT PASS.
+
+**4. Status.** (EF-4) tile part at post-Diamond Ford splits: **[proved for all k]**, given AFF (L23 10.12), Lemma 10.4
+(z3), Def. 7.1, L23 11.22 (members are actual pieces), and DT2(b)/DT1 for the scope. With L23 11.21 (a), (b), (c), (d),
+this covers the (EF-4) tile part at every terminal kind on junction chains. The slope part is still open (11.22).
+
 ## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
