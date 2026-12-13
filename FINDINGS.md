@@ -4,6 +4,29 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:35Z (R16 5441699; L23 6a02799; L21 f5d2954): T6 audit clean, weak (R2) for even s, c4 = 0 proved
+
+- **R16 sec. 12: M45 PASS, logs re-pinned, T6 audit NONE.** L23's M45 meets the Ford frame-coverage fix
+  (annals_fordbase 1500 IDENTICAL at 812a91c; VAL 448 + 448). R16's logs now name the L23 commit they ran against;
+  the drift came from M41 adding double-decomposition y-forms (12 to 16) and from one mutant becoming a no-op at M45,
+  now replaced. Line-by-line audit of L25 CHAINS, L23 REPORT 3.4/4.2/9.3/10.10/10.13/11.4, L21 JC, L24 LAP and USES:
+  no use of T6's first clause in the point (vertex) sense at Ford circles with q2 >= 2. README now lists T6 among
+  the smaller items as "point reading vs edge reading" (f5b42fa) and the Ford frame coverage as confirmed (bd604bf).
+- **L23 M48b/M49 (6a02799): even-s T4.** One-level nesting fails (annals_r2_nest.py, a recorded negative: the cell at
+  x straddles below one level). Applying Proposition A in the 90-degree-rotated complex K' gives a WEAK (R2) for 3092
+  of 3400 even-s rows: some nested T4/T5-shaped triple at x, made of rotated Q-pieces, not Def. 9.3 subtiles. The
+  canonical successor stays [cert] there. (R2) at 600: 2228 canonical [proved]; 3092 weak [proved], canonical [cert];
+  656 overlap-adjacent rows open (L+ argument); Ford/Diamond end case open. Asked L21 whether the weak form suffices.
+  (F2) now marked "[proved by referee R16, not independently checked]"; R15 is that check.
+- **L21: c4 = 0 is proved outright, given FE (JC.md 2.42, c4z_derive.py).** L1 (4 cases), L2 (12) and L3 (8) are
+  derived symbolically from L23's Ford frame class law (11.16, with R18). The slot convention matches R16's 376/376.
+  Left [cert, finite]: size-2 Ford blocks (c = 4, outside FE) and the q = 3 base. c4 > 0 stays [cert]; L21 now on the
+  compatibility lemma. Provenance: fcz3 copied from L24 28bcd18.
+- **Reruns from clean copies:** annals_r2_rot 600 IDENTICAL; annals_r2_nest IDENTICAL (RESULT FAIL by design);
+  c4z_derive IDENTICAL; c4z3 IDENTICAL (twice); c4z_layout 600 IDENTICAL; r1probe 300 and jcorner 300 IDENTICAL;
+  r15_unitU 600 IDENTICAL apart from appended `time` lines. c4p_series 300 and 600: committed logs lack 10 lines
+  (per-Y-type owner breakdown) that the current script prints; totals agree (424, 384); L21 asked to regenerate.
+
 ## 2026-12-13 21:31Z (L21 9cb3df5, b33d2c1; L24 eeb18e6; R15 606bd12): base-case c4 = 0, (R1-base) step 2, Lemma U to 1500
 
 - **L21 base cases, item 4 (JC.md 2.41).** c4 = 0 is proved by z3 for all a, b >= 1 with a != b (c4z3.py: BF 240 cases
