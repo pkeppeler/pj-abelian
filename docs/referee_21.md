@@ -309,8 +309,8 @@ one-unit circles: every face as in FACES (Annals) or its (φ, M)-image (mirror),
 
 Read at `claude/sleepy-newton-ik980m` head 56f8f37, which contains the inL(off) fix (0cc9301 via f6c19df), 1f61d13
 (10.13, 10.14) and e4eae06 (10.15). Clean copy: `git archive 56f8f37`. L27's scripts add `../L23` to sys.path
-themselves, so they run directly under `python3 -I`. **10.15 is pending**: the orchestrator will send the hash of
-the version with non-vacuity gates in `dt1_z3.py`.
+themselves, so they run directly under `python3 -I`. 10.15 is refereed at head 7e0e903, which has the gated
+`dt1_z3.py` (L27 6bd7dc6, merged at 3cfd305).
 
 ## 8. Reruns (item 2)
 
@@ -418,4 +418,72 @@ Step by step:
 - 5 (terminal parity): DT2(b) extended, cited (10.16; L32 is proving it).
 - Data: rerun IDENTICAL. It agrees with my census: "Y_D = A" 752 = my 752, and "E1 96" = my 96 T1± rows.
 
-**Sec. 12a. 10.15: pending the gated hash.**
+## 12a. 10.15 (DT1 for all k, `dt1_z3.py` with gates, at 7e0e903): **PASS**
+
+The gated version is 6bd7dc6, merged at 3cfd305. The 10.15 text is unchanged since e4eae06; only the script changed.
+
+**Rerun and mutant.**
+- `dt1_z3.py 1500` rerun (clean archive 7e0e903): IDENTICAL to the committed (regenerated) log. 72/72 keys AFF, SHAPE
+  5,400/5,400, Z1 48 + 24, Z2 48 tip identities plus 48 non-tip UNSATs, DT1 rule 48/48. All gates SAT: 216 + 48 +
+  48 + 48.
+- `--mutant` (Diamond radius m -> m+1 inside z3): RESULT FAIL, through Z1 on all 48 touching keys.
+
+**Is every UNSAT non-vacuous?**
+- **Z1 on touching keys (two UNSATs).** Gated by "p(k) is a common vertex" (SAT) and "some common vertex" (SAT).
+  Adequate.
+- **Z1 on the 24 non-touching keys.** L27's only gate is "each member has a vertex", which is weak. My copy
+  `r21_dt1_gates.py` (gates added, nothing else changed) adds G1:
+  - pairs (T0, Y) and (T0, Z) share a vertex for some k: SAT 24/24;
+  - pair (Y, Z): UNSAT 24/24.
+  So the triple's "no common vertex" has a concrete cause (the two parent placements of a reversed pair never meet),
+  and the encoding is live.
+  - NIT: add G1 to dt1_z3.
+- **Z2 non-tip (48 UNSATs).** Gated by "M owns a square at p" (SAT). My G2, "M owns exactly two squares at some free
+  vertex", is SAT 48/48, so the cnt == 2 encoding is live.
+- **Mutant teeth.** L27's mutant exercises only Z1-touching. The non-touching and non-tip UNSATs survive both m+1
+  and my m+2 (`r21_dt1_gates_1500_mutant2.log`), because enlarging the Diamonds does not make them meet a reversed
+  placement or put p at their tip. So for those two UNSAT families the gates, not the mutants, carry the
+  non-vacuity argument.
+
+**Independent check on the real tiles**, `r21_dt1_real.py 1500`. It uses no z3 model. Every Diamond Q, k = 2
+included, both chains, s = 0..3, all T4 and all ordered-pair T5; my own EDGE touching test.
+- T4 touching 600/600. T5 touching on the **rotation pairs** 600/600 and on the **reversed pairs** 0/600. So
+  dt1_z3's 24 non-touching keys are exactly the reversed pairs, which are not Lemma 7.3 instances. DT1's "every T4/T5
+  instance" therefore means the 48 touching keys.
+- DT1 classified from the Diamond member's own Def. 9.3 pieces: split = the two squares lie in two different unit
+  pieces; pole = both in one piece, at a tip. 1,176/1,176 follow "pole iff T4 s odd or T5 s even" (k = 2: 24;
+  k >= 3: 1,152). This matches diamond_term's 1,176 and covers the k = 2 finite case that 10.15 delegates.
+
+**Footing (checked as argued).**
+- Positions. The model's affine forms are fitted from data, so their validity for all k rests on AFF (L23 10.12,
+  refereed). An affine function is fixed by two values, and the script verifies the fit at every k in range.
+  Radii k, k-1, 0.
+- Parity. D_Q's parity is constant for all k: it is affine with integer coefficients and constant at consecutive k
+  in range, so its slope is even.
+- SHAPE: cited (9.7 / 10.12), and checked 5,400/5,400.
+- SPLIT: cited (L24 10.4), and checked in range. The pole/split verdict compares the tip axis (an identity of
+  affine forms) with the split axis, so it holds for all k given SPLIT.
+- Z1 proves the unique common vertex, not EDGE-touching. That the terminal instance is a touching triple comes from
+  11.15, as 10.12 says.
+
+**Verdict: PASS.** DT1 is [proved for all k >= 3 given AFF, SHAPE, SPLIT], and the k = 2 case is a finite check (two
+c = 12 quadruples mod the period; diamond_term and r21_dt1_real). NIT: add G1.
+
+## 12b. Changes at head 7e0e903 (L27 6bd7dc6) to 10.12-10.13, and the M question
+
+- **10.13 rewritten by L27.**
+  - The genealogy step now matches my sec. 11 argument, with DDU = (Y_0, M_0, O_0) = (D_k, D_{k-1}, U). FIX 1 is
+    applied.
+  - A = T1± is now treated as "[proved given DT1 + N3 (cert)]". **Upgrade:** N3 at level 0 is proved, not only
+    [cert]. The level-0 source is a P2 triple: touching by IH T4 at the Diamond Q2 (11.15), with x its unique common
+    vertex (P4). By the touching-triple argument of sec. 10, the four squares at x have one owner each. Applied to
+    T1± ⊇ P, both A-squares lie in P.
+- **10.12** still says "(E1) never occurs (0 / 656 rows, all families)" and (l.619) "10.1 is needed only for (E1),
+  which never occurs". The sec. 10 scope FIX stands: (E1) occurs in the 96 A = T1± rows at level 0.
+- **Mirror offsets (orchestrator's question).** No step of 10.11-10.15 reads a mirror face's "@(a,b)" as an offset.
+  - The scripts use face strings only (a) to select the four junction faces by "@0", which M fixes, and (b) as
+    labels in FACE PATH output.
+  - `dgg_inv.py` l.65 and `ydeep.py` l.80 parse "@" only inside a dead `if False` branch.
+  - Chain steps take positions from the relabelled source triples and the matcher's ρ, as in `annals_succ`.
+  - DT2(b)'s face table (`dt2b_sym.py` T5_FACES, 10.16) is in Annals labels. It is out of my scope (R21), but any
+    mirror use of it must read labels, not offsets.

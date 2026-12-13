@@ -10,3 +10,9 @@ annals_rho_mirror_unit_600.log  fresh dd7ea4f518e236e9  committed dd7ea4f518e236
 r17_conj_sym.log  fresh bc8200de2359b8ca  committed bc8200de2359b8ca  IDENTICAL  (# RESULT PASS)
 r17_conj_600.log  fresh e600d0e9074a5d35  committed e600d0e9074a5d35  IDENTICAL  (# RESULT PASS)
 r17_conj_600_mutant.log  fresh 7c20808257624796  committed 7c20808257624796  IDENTICAL  (# RESULT FAIL)
+
+Item 2 (L27), clean archive 56f8f37 (and 7e0e903 for dt1_z3), python3 -I, fresh output vs committed log:
+dgg_chain_600.log IDENTICAL; dgg_chain_1500.log IDENTICAL (and = L23 annals_r2_dggchain_fixed_1500.log minus its 3-line header)
+dgg_inv_1500.log IDENTICAL; dgg_inv_all_1500.log IDENTICAL; diamond_term_1500.log IDENTICAL
+ydeep_600.log IDENTICAL; ydeep_1500.log IDENTICAL; dt1_z3_1500.log (7e0e903, gated) IDENTICAL
+dt1_z3.py 1500 --mutant (7e0e903): RESULT FAIL (Z1 touching 48/48), as required
