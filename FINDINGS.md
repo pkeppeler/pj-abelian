@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:12Z (L24 cb31c22, b31f46d; L31 3c898ef; L8 325eb4e)
+
+- **L24 13.12: wall touching (T_k) not proved; parked with its sharpest form.** Route 1 (top wall plus mirror): Thm 13.1 holds on the top wall too, but the mirror only transfers touching, it does not create it. Route 2: U* is least, so raising never contradicts anything, and lowering is blocked away from the wall (13.8, 13.10). With the interior neighbours owned, F(0,Y) = Lap F(1,Y) − e(1,Y), so touching ⟺ some owned wall-adjacent cell has e = Lap F. The open input is where the identity's boundary value-3 cells fall relative to the Ford web. [cert]: W = 3001 side 41/41, top 24/24; W = 4800 side 91/91, top 39/39; ladder levels 0-5; 600/1000 via L31's R1 tables. (T_k) belongs to the c(W) theory, not the main proof. **L24 is reassigned to prove (R1-base)**, which is on the main proof's critical path and was unowned.
+- **L31 3c898ef: logs committed** for selfpin, combine, sidecell, minaxis and top_step (full table and 1479). The Y_c = a_{k+1} − a_k identification is exact at 600 and 1000 for all 15 chain saddles. Row 146 = yd + 1 is in Y0's block on the centre column, so the top step is the choice of Y0's cell structure. All three W = 1000 candidates satisfy T_0, T_1, the Y0-Y1 saddle (so M_0) and the Y0-P0 rung. **So the deciding minimality is a different statement from (M_0).**
+- **Clean reruns, all IDENTICAL:** L31 selfpin, combine_full, sidecell_full, minaxis_full, top_step blind and extracted (full table), combine_1479 and sidecell_1479. L24 tcheck 4800 matches the 4800 lines of tcheck.log.
+- **L8 325eb4e** (covering lemma W2-cover and the Lemma Y (ii) certificate semantics): CI green (run 49159160612), merged. Later commits (lemmaYTheorem, f6ebae8) are awaiting CI.
+
 ## 2026-12-13 21:10Z (L23 91046ce; reruns)
 
 - **L23 M42: the referee_17 FIX set is complete** (with M39 de32297), and no conclusion changed. The sec. 8.3 induction statement now replaces "modulo (R) at every level": strong induction on c0, inputs C1, C4, Q1, Y and Y's parents, all with curvature < c0, and the base does not use (R). annals_79.sym accepts T5 only for the rotation pair given by the successor rule (l.847); the rerun has all 12 hits unchanged, logged as annals_79_rot_600.log beside the old log. The sec. 4 base dependency is counted by script (98 circles per orientation, 196/732). l.840 is cited. USES row 15 now reads "Ford/Diamond base: NOT in Annals; [cert to 1500]; tables in progress". Sent to R16 for confirmation.
