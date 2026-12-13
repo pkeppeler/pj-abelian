@@ -2,9 +2,10 @@
 on the REAL parameter set: Q = rho (r+tau)/(r tau+1) in {rho_0 tau^(2j)} (L10 Thm 4), covered by the 2D region
 j <= -3 (Q <= rho_0 tau^-6, which is exactly band 0), the curves j = -2, ..., 3 (j = -2, -1 coincide exactly with the
 transition curves P4, L4) and the 2D region j >= 4 (Q >= rho_0 tau^8); split per L10 NOTES 12.2). Fan validity: the
-three-arc winding test (referee 3b) plus a strict check that no vertex coincides with the fan centre on the real
-piece, so winding 1 holds there directly (except in the fully degenerate collinear case, which needs the one-line
-continuity step of NOTES 3.7). With the interior-disjointness of
+three-arc winding test (referee 3b) plus a STRICT check on each real piece that every fan-triangle orientation and
+the exterior-wedge orientation is > 0 (referee 3b, degenerate-fan audit). Also re-certifies Lemma Y (ii)/(iii) on the
+real pieces with these fans (adopted from referee 3b's degenerate_fix.py), so interior-disjointness on the real set
+does not depend on yside_hex_proof.py's band boundaries or on any continuity argument. With the interior-disjointness of
 yside_hex_proof.py and the fill reduction (fills meet dZ only at contacts), this gives fill-level (1a)/(1b).
 Log: ystrict_proof.log.  Base (containers, bands) copied from yside_hex_proof.py:
 
@@ -485,6 +486,7 @@ def inside_cands(p, v, Vs):
     return C
 
 TOT = 0
+NLY = 0
 for (k, kind) in ACTIVE:
     tb = time.time()
     open_edges = {("s", 0), ("s", 1)}
@@ -506,12 +508,14 @@ for (k, kind) in ACTIVE:
         for (mg, c, pair) in opts[:12]:
             if certify_relation([tests_valid(*fan(key, c), pair)], k) is None: continue
             v_, Vs_ = fan(key, c)
-            # no other vertex coincides with the fan centre anywhere on the real piece (strict): all rays from v are
-            # defined, so the arc test gives winding 1 here directly, also on band boundaries / curves
-            if all(certify_strict([([("n", v_, x)], [])], k, open_edges) is not None for x in Vs_ if x != v_):
+            # strict non-degeneracy on the real piece (referee 3b, degenerate-fan audit): every fan-triangle orientation
+            # and the exterior-wedge orientation > 0. Hence no vertex at the centre, no collinear triple, every sector
+            # and the exterior wedge strictly between 0 and 180 deg; with the three-arc test: winding 1, at every real node.
+            strict = [("o", v_, Vs_[i], Vs_[i + 1], 1) for i in range(len(Vs_) - 1)] + [("o", v_, Vs_[-1], Vs_[0], 1)]
+            if certify_strict([(strict, [])], k, open_edges) is not None:
                 best = c; break
-        check(best is not None, f"[{kind} {k}] {key}: fan from {verts(key)[best] if best is not None else '-'} valid, "
-              f"winding 1 (three-arc test), no vertex coincides with the centre (strict)")
+        check(best is not None, f"[{kind} {k}] {key}: fan from {verts(key)[best] if best is not None else '-'} valid: "
+              f"three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece")
         if best is not None: fans[key] = fan(key, best)
     if len(fans) < 3: continue
     rels = [("S1", "Z", "L", "out"), ("S1", "Z", "R", "out"), ("S2", "ZL", "R", "out"), ("S2", "ZR", "L", "out"),
@@ -526,7 +530,31 @@ for (k, kind) in ACTIVE:
         if n is None:
             allok = False; check(False, f"[{kind} {k}] {lab}: {pnt} strictly {'outside' if how == 'out' else 'inside'} U_{cont}")
     if allok: log(f"  ok   [{kind} {k}] S1-S4 (12 strict point relations) certified [{time.time() - tb:.0f}s]")
+    # Lemma Y (ii) containment and (iii) disjointness ON THIS REAL PIECE with these strictly non-degenerate fans
+    # (adopted from referee 3b's degenerate_fix.py): makes the interior-disjointness (FI-Y) on the real parameter set
+    # independent of yside_hex_proof.py's band boundaries and of any continuity argument.
+    tb2 = time.time(); nf0 = len(FAIL)
+    vP, VsP = fans["P"]; regs = region_list(vP, VsP)
+    pieces = {"L": [(fans["L"][0], fans["L"][1][i], fans["L"][1][i + 1]) for i in range(len(fans["L"][1]) - 1)],
+              "R": [(fans["R"][0], fans["R"][1][i], fans["R"][1][i + 1]) for i in range(len(fans["R"][1]) - 1)],
+              "T": [tuple(TRI_T)]}
+    for nm, tris in pieces.items():
+        for i, tau in enumerate(tris):
+            for j, reg in enumerate(regs):
+                res = certify_relation(cands_region(tau, reg), k) or certify_relation(cands_region_lines(tau, reg), k)
+                NLY += 1
+                if res is None: check(False, f"[{kind} {k}] Lemma Y: {nm} piece {i} vs complement region {j} of U_P")
+    for (n1, A1), (n2, A2) in ((("T", pieces["T"]), ("L", pieces["L"])), (("T", pieces["T"]), ("R", pieces["R"])),
+                               (("L", pieces["L"]), ("R", pieces["R"]))):
+        for i, x in enumerate(A1):
+            for j, y in enumerate(A2):
+                res = certify_relation(cands_tri(x, y), k) or certify_relation(cands_lines(x, y), k)
+                NLY += 1
+                if res is None: check(False, f"[{kind} {k}] Lemma Y: {n1}{i} vs {n2}{j} not separated")
+    if len(FAIL) == nf0:
+        log(f"  ok   [{kind} {k}] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [{time.time() - tb2:.0f}s]")
 
+log(f"Lemma Y on the real pieces: {NLY} containment/disjointness relations certified with strictly non-degenerate fans")
 log(f"Part 3 summary: {TOT} strict relations; 2D certifier {C2.polys} polynomials, {C2.cells} cells, "
     f"smallest certified coefficient {C2.minpos:.3e}")
 log(f"RESULT: {'ALL CHECKS PASSED' if not FAIL else str(len(FAIL)) + ' FAILED'}  [{time.time() - T0:.0f}s]")

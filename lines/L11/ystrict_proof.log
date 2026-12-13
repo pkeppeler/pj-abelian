@@ -88,44 +88,54 @@ Part 2: band structure
   ok   curve Qm3 (Q = rho_0 tau^(2j)) coincides exactly with transition curve R4  [observation]
   ok   curve Qm2 (Q = rho_0 tau^(2j)) coincides exactly with transition curve P4  [observation]
 Part 3 (strict): real parameter set = 2D region j < -3 (its top edge j = -3 is the next piece); 2D region j >= 4; curve j = -3; curve j = -2; curve j = -1; curve j = 0; curve j = 1; curve j = 2; curve j = 3
-  ok   [2D region j < -3 (its top edge j = -3 is the next piece) 0] P: fan from Sb valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [2D region j < -3 (its top edge j = -3 is the next piece) 0] L: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [2D region j < -3 (its top edge j = -3 is the next piece) 0] R: fan from Sb valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [2D region j < -3 (its top edge j = -3 is the next piece) 0] S1-S4 (12 strict point relations) certified [60s]
-  ok   [2D region j >= 4 21] P: fan from Sa valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [2D region j >= 4 21] L: fan from Sa valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [2D region j >= 4 21] R: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [2D region j >= 4 21] S1-S4 (12 strict point relations) certified [57s]
+  ok   [2D region j < -3 (its top edge j = -3 is the next piece) 0] P: fan from Sb valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [2D region j < -3 (its top edge j = -3 is the next piece) 0] L: fan from Sm valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [2D region j < -3 (its top edge j = -3 is the next piece) 0] R: fan from Sb valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [2D region j < -3 (its top edge j = -3 is the next piece) 0] S1-S4 (12 strict point relations) certified [56s]
+  ok   [2D region j < -3 (its top edge j = -3 is the next piece) 0] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
+  ok   [2D region j >= 4 21] P: fan from Sa valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [2D region j >= 4 21] L: fan from Sa valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [2D region j >= 4 21] R: fan from Sm valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [2D region j >= 4 21] S1-S4 (12 strict point relations) certified [53s]
+  ok   [2D region j >= 4 21] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
   ok   [curve j = -3 23] BR = Sb exactly on this curve: container R is a heptagon here
-  ok   [curve j = -3 23] P: fan from Sb valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = -3 23] L: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = -3 23] R: fan from Sb valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = -3 23] S1-S4 (12 strict point relations) certified [52s]
+  ok   [curve j = -3 23] P: fan from Sb valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = -3 23] L: fan from Sm valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = -3 23] R: fan from Sb valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = -3 23] S1-S4 (12 strict point relations) certified [54s]
+  ok   [curve j = -3 23] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [5s]
   ok   [curve j = -2 25] B = Sb exactly on this curve: container P is a heptagon here
-  ok   [curve j = -2 25] P: fan from Sb valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = -2 25] L: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = -2 25] R: fan from BR valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = -2 25] S1-S4 (12 strict point relations) certified [51s]
+  ok   [curve j = -2 25] P: fan from Sb valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = -2 25] L: fan from Sm valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = -2 25] R: fan from BR valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = -2 25] S1-S4 (12 strict point relations) certified [53s]
+  ok   [curve j = -2 25] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
   ok   [curve j = -1 27] BL = Sm exactly on this curve: container L is a heptagon here
-  ok   [curve j = -1 27] P: fan from B valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = -1 27] L: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = -1 27] R: fan from cbR valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = -1 27] S1-S4 (12 strict point relations) certified [77s]
-  ok   [curve j = 0 29] P: fan from cb valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 0 29] L: fan from BL valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 0 29] R: fan from AR valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
+  ok   [curve j = -1 27] P: fan from B valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = -1 27] L: fan from Sm valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = -1 27] R: fan from cbR valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = -1 27] S1-S4 (12 strict point relations) certified [74s]
+  ok   [curve j = -1 27] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [10s]
+  ok   [curve j = 0 29] P: fan from cb valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 0 29] L: fan from BL valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 0 29] R: fan from AR valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
   ok   [curve j = 0 29] S1-S4 (12 strict point relations) certified [39s]
-  ok   [curve j = 1 31] P: fan from A valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 1 31] L: fan from cbL valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 1 31] R: fan from AR valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 1 31] S1-S4 (12 strict point relations) certified [43s]
-  ok   [curve j = 2 33] P: fan from A valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 2 33] L: fan from AL valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 2 33] R: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 2 33] S1-S4 (12 strict point relations) certified [52s]
-  ok   [curve j = 3 35] P: fan from Sa valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 3 35] L: fan from AL valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 3 35] R: fan from Sm valid, winding 1 (three-arc test), no vertex coincides with the centre (strict)
-  ok   [curve j = 3 35] S1-S4 (12 strict point relations) certified [49s]
-Part 3 summary: 108 strict relations; 2D certifier 1136 polynomials, 1146 cells, smallest certified coefficient 1.474e+01
-RESULT: ALL CHECKS PASSED  [498s]
+  ok   [curve j = 0 29] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
+  ok   [curve j = 1 31] P: fan from A valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 1 31] L: fan from cbL valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 1 31] R: fan from AR valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 1 31] S1-S4 (12 strict point relations) certified [42s]
+  ok   [curve j = 1 31] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [7s]
+  ok   [curve j = 2 33] P: fan from A valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 2 33] L: fan from AL valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 2 33] R: fan from Sm valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 2 33] S1-S4 (12 strict point relations) certified [47s]
+  ok   [curve j = 2 33] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [6s]
+  ok   [curve j = 3 35] P: fan from Sa valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 3 35] L: fan from AL valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 3 35] R: fan from Sm valid: three-arc winding test, every fan triangle and the exterior wedge strictly non-degenerate on the piece
+  ok   [curve j = 3 35] S1-S4 (12 strict point relations) certified [53s]
+  ok   [curve j = 3 35] Lemma Y (ii) containment and (iii) disjointness re-certified with these fans [7s]
+Lemma Y on the real pieces: 1210 containment/disjointness relations certified with strictly non-degenerate fans
+Part 3 summary: 108 strict relations; 2D certifier 5831 polynomials, 5688 cells, smallest certified coefficient 2.449e+02
+RESULT: ALL CHECKS PASSED  [546s]
