@@ -204,3 +204,96 @@ and for all k > 26:
   - Say that (c) and (d) follow from (a), (b) and affinity, so 14.10's "partner constant, recorded over k = 3..26" is
     not an input.
   - Note that (b) inherits Lemma 10.4's footing: the cited Diamond piece model and LAP 8.5 FD-ID (R27).
+
+## 4. Inputs, against source and referee status
+
+| input | where sec. 9 uses it | source and status | check here |
+|---|---|---|---|
+| SINST H_n at Diamond-centred terminals | step 3: slope(M) - slope(U) = τ(instance offset) | SINST sec. 2, "Terminal" paragraph: the last step goes from generic Q_{n-1} to Ford or Diamond Q_n = C1(Q_{n-1}), so Diamond-centred terminals are covered. R22 (docs/referee_23.md sec. 2.3) PASS; overall PASS WITH FIX, all fixes CLOSED (referee_23 sec. 8, as R24 records in referee_25 sec. 7.3) | Matches. Part B's rerun shows the twin offsets hold at every FD terminal row (12,304 rows, "FD/other" 5,984 + 6,320). My part N uses the table as stated, with (-i)^s, and the identity holds 1,176 / 1,176 |
+| Lemma T ((T1)-(T3)) and its Corollary | step 3 | SINST sec. 1; R22 PASS (referee_23 sec. 1), with the implicit pair-vector input written into (T2) | Matches. Part L: (T3) 308 / 308 children of Diamond and c = 4 tiles; the vi0 a-rule 52 / 52. Mutant SM5 (R22) shows (T3)'s conjugation is forced by annals_odo's gluing |
+| L24 Lemma 10.4 (DC1-DC3) | all-k step only, item (b) of sec. 3.3. For k <= 26 part A descends on the model and does not use 10.4 | LAP sec. 10.4: "[proved given the cited Diamond piece model (Annals 4.5/4.6) and LAP 8.5's FD-ID + ρ/shift transfer]". R25 PASS WITH FIX (docs/referee_26.md); LAP says F1-F5 and G1 are applied (0f950e6); PROOFMAP sec. 0 row d still says "fixes pending" | Matches as cited, with one gap: DC2 is in the sec. 4 frame, and turning "D_lo" into a fixed Def. 9.3 label is the sentence F2 asks for. Sec. 9 says "Lemma 10.4 (proved, z3)" in its inputs; it should carry the "given the Diamond model and FD-ID" footing (F2) |
+| L24 LAP 14.10 (case constancy) | all-k step, item (a) of sec. 3.3 | `ef4lift.py`: z3 (C1), (C2) for all k >= 3, 12 patterns, **Q-copy U only**. Unrefereed (R25 pending) | Reproduced (`r29_ef4lift_qcopy_1500.log` = the committed log). Missing the parent role (F1). The extension passes 12 / 12 (`r29_ef4lift_parent_1500.log`) |
+| L24 LAP 14.9 (tile part) | sec. 9 "Inputs": "for all k, from L24's tile part (LAP 14.9)" | 14.9: [proved] for k <= 26 by enumeration, **Q-copy role only** (R25 E4 open in L24); all k via 14.10 | For k <= 26 part A re-derives the tile identity for both roles (unique partner, F = e), so 14.9 is not needed there. For k > 26, 14.9 contributes nothing beyond 14.10. Cite 14.10 |
+| AFF (L23 10.12), Def. 7.1 / 9.3 placements | all-k step (affinity of the members and pieces) | AFF proved, R14 PASS; Def. 9.3 [cited]; along a Diamond chain the formal vectors are affine by sec. 3.1 | No gap |
+| L23 `annals_odo` as the model of the construction | everything | the same implementation trust as 11.21 (b) and 14.9's enumeration (R25 sec. 7.3) | Not re-audited here |
+
+## 5. Scripts
+
+**Reruns** (`r29_reruns.log`). From a clean `git archive HEAD` extract, all five committed logs are byte-identical:
+- `postdiam_slope_1500.log` and its mutant logs `_mutnoconj_1500`, `_mutsign_1500`;
+- `postdiam_chain_1500.log` and `postdiam_chain_mutal_1500.log`.
+
+Exit codes: 0 for both baselines, 1 for all three mutants. Run times: part A about 2 s, part B about 36 s.
+
+**Gates.** Both scripts end with `sys.exit(1)` unless every gate is True, and the SLOPE and partner gates require
+witnesses (> 0 True and 0 False). The counts in PCHAIN's text all match the logs:
+- part A: 1,176 identities, 4,024 circles, 48 pattern keys;
+- part B: 1,760 splits and 3,520 partners;
+- mutants: 882 / 1,176 (noconj), 882 (sign) and 3,080 / 3,520 (al) fail.
+
+Nits (no effect on the results; they make the gates harder to fool):
+- **N1** (part A): gate per child that the numeric part of the formal Def. 9.3 offset equals the actual
+  doubled-centroid offset (2 t + D(P) - D(parent)). It is now checked only in aggregate, through F = e.
+- **N2** (part A): count the instances skipped for "no unique common vertex" (300 good-parity T5 at 1500). Gate that
+  none of them has a Diamond member owning two squares at a would-be x.
+- **N3** (part A): gate "descent ends without a two-piece split" at good parity (0 now).
+- **N4** (part A): the N² gate and the "good-parity bottom splits are c = 4 same-sign" gate are True on empty input.
+  Require a witness count for each.
+- **N5** (part B): a Diamond-centred terminal with no Diamond two-square member is skipped by `if Us:`. Gate that the
+  Diamond terminals split as 1,760 post-Diamond + 1,712 with U the c = 4 parent = 3,472.
+- **N6** (part A): the docstring says "whose two-square member U is a Q copy". The code takes both roles; fix the
+  docstring.
+
+**My mutants** (`r29_mutants_1500.log`; each one is a patch on a copy of L27's script; all are KILLED, exit 1 with
+RESULT FAIL):
+
+| mutant | what is wrong | result |
+|---|---|---|
+| A-dropform | part A: the partner's Def. 9.3 child offset keeps its numeric part and loses its formal part. Positions stay right (F = e still holds) and the slope shift is forgotten | 584 / 1,176 fail (every depth-1 partner) |
+| A-otherC | part A: compare with A of the *other* split piece's circle | 1,176 / 1,176 fail (S_1 and S_2 always have different unit circles) |
+| A-halfstep | part A: formal part of every Def. 9.3 offset halved | 1,176 / 1,176 fail |
+| B-dropchild | part B: the partner's slope without its own Def. 9.3 shift | 1,900 / 3,520 fail |
+| B-otherC | part B: as A-otherC | 3,520 / 3,520 fail |
+
+The mutants of my own script (`r29_slope_1500_mutR-*.log`) are all KILLED:
+- otherC: 1,176 / 1,176;
+- dropchild: 583 / 1,176;
+- T3, the Def. 9.3 slope offset un-conjugated (±(a - i a)/2): 1,176 / 1,176.
+
+A-dropform is the one that answers the brief's question. A wrong slope that leaves every position right is caught by
+the τ check, so the τ check carries weight beyond the tile part.
+
+**My independent check** (`r29_slope.py`, 1500: RESULT PASS, 23 s; 3280: RESULT PASS, 31 s). It shares only the
+`annals_odo` model with L27, and its gates are:
+- Lemma T on the data;
+- partners unique and slope identity, witnessed;
+- both roles in scope;
+- off-parity control;
+- per-pattern constancy;
+- forest and affine law;
+- k > 26 extrapolation, witnessed.
+
+## 6. Fixes, in one list
+
+| id | where | fix |
+|---|---|---|
+| F1 | sec. 9 "All k", label | The parent role (816 / 1,760) has no case-constancy source for k > 26. L24 should adopt the parent-role filter in `ef4lift.py` / LAP 14.10 (R28's run: 12 / 12 pass), for R25 to referee. Until then, label k > 26 as "Q-copy role given LAP 14.10; parent role given 14.10's extension (run by R28, not in L24)" |
+| F2 | sec. 9 "All k", "Inputs" | Cite LAP 14.10 (C1), (C2), not "14.9's case constancy". Add the sentence: formal v32 is constant along the chain, so DC2's D_lo / D_hi has a fixed Def. 9.3 label. Say that (c) and (d) of sec. 3.3 follow by affinity, and carry Lemma 10.4's footing (Diamond model, LAP 8.5 FD-ID) into the k > 26 label |
+| F3 | sec. 9 "All k" | Replace "rotation 0 at every step (gate)" with the induction: P[0](D_m) = D_{m-1} is the generator, and D_{m+1} reflects it. N² = 0 is algebraic (N v = (-i v32, 0, i v32)). Keep the gates as checks |
+| F4 | sec. 8 Summary, the tile cell and the sec. 9 status paragraph; PROOFMAP sec. 0 row c; README | Update to the net status in sec. 0 |
+| F5 | sec. 9 "A finding for L24 / R25" | Credit R25's E4 (referee_26 sec. 7.4). Say that part A supplies the parent-role tile identity for k <= 26 |
+| N1-N6 | scripts | sec. 5 |
+
+## 7. What I could not check
+
+- **Whether `annals_odo` faithfully implements Annals Def. 9.3 and Lemma 5.1.** I took this as given, as R22 and R25
+  did. Every "[proved]" here is on that model.
+- **Lemma 10.4 itself.** I did not re-referee it (R25 did), nor whether R25 has confirmed that L24's F1-F5 fixes are
+  closed. PROOFMAP sec. 0 still says "pending".
+- **LAP 14.10 as a z3 encoding.** I did not referee it (R25's task). I only reran it, and its copy with the role filter
+  changed. Its (C3) formula is built but never solved: the partner step rests on the affine-fit argument (my sec. 3.3
+  (d)), which I think is enough.
+- **FD-ID (R27)**, which Lemma 10.4's frame transfer rests on.
+- **The L1-ball SHAPE for all m.** 14.10 gates it to 1,500 (52 / 52) and cites L23 9.7 / 10.12 for all m. Not
+  re-derived.
+- **L23's independent route** to the same cell. Not read, by instruction.
