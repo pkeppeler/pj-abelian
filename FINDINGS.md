@@ -4,6 +4,35 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:55Z (merge 8dc46e1: L23 51646aa/8ef77c2, L24 f96b446, R21 09c825e, L32 e2e1a4d, L31 58ee3cd)
+
+- **R21 ruling on L21 JC 2.49 (referee_22 sec. 5):** audit FAIL as stated. (T7-g), (R1), (R1-base), Omega closure
+  use only U, x_U, squares, figure tiles (PASS); but W2 10.12's transfer lemma uses nesting of the two non-A members,
+  and (EF-4) needs the non-U member of the terminal triple to be an actual piece (r22_evens_face 600: of 3,400
+  generic-centre even-s T4 rows, tau' has a Ford centre in 1,372 and a Diamond centre in 516). So third-member
+  actuality is consumed unless traces never take an even-s step, which is L21 2.50 B. Step and (P4+) PASS WITH FIX
+  (sigma(S(sigma^-1 f)) on K_sigma rows). Input PASS WITH FIX, re-certified gated 3,400/3,400.
+- **L32 (e2e1a4d) PROVED 2.49's input** (NOTES 7.5, p4face.py): P2 faces are exactly the single-offset faces; Z's
+  offset mu is nonzero for every even-s type; Annals, mirror and one-unit-parent Q; gated, mu := 0 mutant fails 60
+  checks; VAL 3,400/3,400 (600), 14,200/14,200 (1500). So 2.34 on even-s T4 (narrow sense) is proved given Lemma C',
+  P1/P2, 7.3 T4/T5 at Q, input (a) and the sigma fix; the even-s route still needs third-member actuality.
+- **L23 REPORT 11.25 (M66, M67): independent trace of (F')** (annals_ef4_trace.py 1500, written without reading
+  pchain_check): 12,304 junction bases, unique successor every step, only odd-s T4 and even-s T5 reached; Ford +
+  ROOT4 terminals 8,352 + 480 = 8,832 all same-sign; Diamond-centred terminals 3,472; all totals equal pchain_check.
+  Two PCHAIN citation gaps: ROOT4 needs 11.21(d) (wrong parity there is opposite-sign, not one-owner); Diamond-centred
+  terminals with U = c = 4 Ford parent (1,712) need 11.21(b). Conclusion unchanged; sent to L27 for an addendum.
+  11.24 R20 FIX 1 and NIT applied.
+- **L24 (f96b446): (B-F, c4 > 0) [proved given PCHAIN's inputs] at all 808 junctions** (Cases I, II-D proved
+  outright); replaces the 288/288 cert. OCT stopped (kappa needed 0.689-0.704 < 1/sqrt2; UNCLEAR; off path).
+- **L31 (58ee3cd):** top-wall law min_X E(X,0) = -1/8 holds exactly on wall-touching records #17, #20 (X0 = 237,
+  239); #21 is a non-touching sub-patch. L29's miss is likely transcription. Thin-strip test restated and
+  pre-registered on B_h, W >= 1000.
+- **Now on the critical path:** whether DT2(b) as proved names the successor on the 6 junction-trace faces at every
+  generic, mirror and one-unit-parent Q (asked of L21, L27, L32 separately; L24 offered a clean-room re-derivation).
+  L23 writes a proof map (PROOFMAP.md) of the 10.3 re-proof.
+- Reruns queued: rr98 (p4face sym/mut/val600/val1500, ef4_root4 300, r22_evens_face 600, topwall_check, ef4_trace
+  1500, ef4_diam 1500).
+
 ## 2026-12-13 22:52Z (merge f7c553e: L29 14d7376/df8d363, L21 35837b5, L27 553f8b0/87185d1/dcc5492)
 
 - **L29 applied R23's fixes:** Lemma 2 hypotheses (u_R lower bound; D_v, A nonempty); peel.c odd-quarter fix with
