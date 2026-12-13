@@ -496,8 +496,8 @@ E4 is the mirror case: Q = T2+ of F + (q, q1), and Q' = T1+ + (q1, 0) = T1- of F
 
 Each such partner is one Lemma 0 step from the inside piece owning the **edge-adjacent** square: NW–NE is
 T1+ vs T1- and SW–SE is T2+ vs T2- at E2. This is the "adjacent" pair, not L23's "opposite" pair, which has no
-relation. [cert 2304/2304; a 96sym-style identity for these two pairs would make it [proved]. They are not among the
-18 figure pairs.]
+relation. [cert 2304/2304. Correction, see sec. 2.16: these pairs ARE among L23's figure pairs. They are four of the six LEFT
+pairs, and the L step is an identity in L23's engine.]
 
 [cert, `jc_spartner.py 300`]:
 - Q_i is S-related to A' in 2304/2304 junction and 104/104 centre witnesses.
@@ -570,3 +570,33 @@ hierarchy:
 **Only at the first level.** The mirror of P_i is actual, and the mirror of every deeper corner square is not. So
 B's corner tower is not a mirror image of A''s below the split. (EF) is a one-level statement about the split
 children only.
+
+### 2.16 The two Lemma 0 steps of (EF) are L23 figure identities [proved in L23's engine; Ford instance: see caveat]
+
+Script `ef_sym.py` (log `ef_sym.log`). It imports `lines/L23/annals_96sym.py` read-only and evaluates
+`relations(R_i^t, T_i^±)` for all same-circle pairs.
+
+At E2 the partners are T1+ and T2+ of right-lattice translates of F. In L23's notation (e.leftdecomp) these are the
+R_i^t. The step Q_i - P_i runs along e, by the child's own size, which is the line-parent direction (sec. 2.12), so the
+L step must be via the line parent C3. The engine gives:
+
+| end | pair (partner, inside piece) | engine relation |
+|---|---|---|
+| E2, NW-NE | (R11 = T1+ - v_02, T1-) | **L (P = C3)** |
+| E2, SW-SE | (R20 = T2+ + v_01, T2-) | **L (P = C3)** |
+| E4, NE-NW | (R22 = T2- - v_01, T2+) | **L (P = C3)** |
+| E4, SE-SW | (R13 = T1- + v_02, T1+) | **L (P = C3)** |
+
+The other L pairs of the same subtiles go via C2: (R10, T1-) and (R12, T1+). All other (R_i^t, T_i^±) pairs have no
+relation. These six are exactly L23's list of LEFT figure pairs (REPORT 10.10).
+
+**Status.**
+- The four (EF) steps are identities in L23's engine, i.e. consequences of Lemma 5.1 (a)-(c) and the Def. 7.1 /
+  e.leftdecomp placements, for a proper quadruple in L23's normalisation (C3 a parent of C2, C2 a parent of C1).
+- For the Ford A' of JC, C3 is the line (10.14: "line in slot 3, Annals' normalisation C1 = q1-circle, C2 = q2-circle").
+- **Caveat.** I have not checked myself that the engine's Lemma 5.1 rules and placements hold verbatim with a line
+  in slot 3. L23 REPORT 9.6 identifies the Ford tile with its Def. 9.3 subtiles symbolically, and that is the citation
+  this needs.
+- So: [proved] for generic quadruples; at Ford A', [proved given L23 9.6's identification] and [cert 2304/2304].
+- The matching of each JC partner to the specific R_i^t is by the step direction (along e = the line direction) and
+  the C3 relation. It is not a separate per-witness label check.
