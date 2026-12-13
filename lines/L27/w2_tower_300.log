@@ -1,0 +1,10 @@
+   ('JC', 'D', '->', 'D', 'other side: one child with the same label', False, 'lam in Lambda(child)', False) 160
+   ('JC', 'D', '->', 'F', 'other side: one child with the same label', False, 'lam in Lambda(child)', True) 200
+   ('JC', 'D', 'two-tile', True) 360
+   ('JC', 'F', '->', 'F', 'other side: one child with the same label', False, 'lam in Lambda(child)', False) 104
+   ('JC', 'F', 'two-tile', True) 1256
+   ('JC', 'g', '->', 'D', 'other side: one child with the same label', False, 'lam in Lambda(child)', False) 64
+   ('JC', 'g', '->', 'F', 'other side: one child with the same label', False, 'lam in Lambda(child)', False) 384
+   ('JC', 'g', '->', 'F', 'other side: one child with the same label', False, 'lam in Lambda(child)', True) 48
+   ('JC', 'g', '->', 'g', 'other side: one child with the same label', False, 'lam in Lambda(child)', False) 64
+   ('JC', 'g', 'two-tile', True) 560
