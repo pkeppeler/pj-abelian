@@ -178,6 +178,8 @@ def main():
     G["Ford terminals witnessed (both T4 odd s and T5 even s)"] = any(k[4] == "T4" and k[6] == 1 for k in ford) and any(k[4] == "T5" and k[6] == 0 for k in ford)
     G["every Ford terminal splits"] = len(ford) > 0 and all(k[-1] == "two pieces (split)" for k in ford)
     G["every Ford split same-sign (and some witnessed)"] = st[("FORD split signs same", True)] > 0 and st[("FORD split signs same", False)] == 0
+    G["same-sign count equals the Ford-terminal count"] = st[("FORD split signs same", True)] == st[("terminal", "Ford")] > 0
+    G["non-terminal T5 rows witnessed (step 2 exercised)"] = st[("row", "T5")] > 0
     yd = {k: v for k, v in st.items() if k[0] == "Y_D exit"}
     G["Y_D exits witnessed: E1 and E2"] = any(str(k[3]).startswith("E1") for k in yd) and any(str(k[3]).startswith("E2") for k in yd)
     G["every E2 exit a pole"] = all(not str(k[3]).startswith("E2") or str(k[3]).endswith("pole") for k in yd)
@@ -188,6 +190,7 @@ def main():
     G["Diamond-centred terminals with A_n = c4 Ford: witnessed, all split same-sign (11.21(b))"] = len(dF) > 0 and all(k[4] == "split" and k[5] == "same-sign" for k in dF)
     for g, v in G.items(): print("GATE", g, v)
     print("RESULT", "PASS" if all(G.values()) else "FAIL")
+    if not all(G.values()): sys.exit(1)
 
 if __name__ == "__main__":
     main()

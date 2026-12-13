@@ -211,3 +211,58 @@ Sec. 1 is left as first written, so the diff is visible. Three corrections:
 - **Status: (EF-4) at post-Diamond c = 4 splits is OPEN as proof.** L24 owns it, building on Lemma 10.4. It is [cert]
   via L21's f1_ef4 (DF words, both partners) to 600. PCHAIN will cite L24's result when it lands.
 - A3's (R2) input list also includes (F2) (Prop. A uses it), as in the inputs paragraph above (corrected).
+
+## 7. Addendum after R24 (docs/referee_25.md)
+
+R24's verdict:
+- (P-chain) as first written: FAIL in step 5. With F1-F3 (sec. 6 A1/A2 and F3 below): PASS WITH FIX.
+- Audit: PASS WITH FIX.
+- Item 3: none of (R1-base), even-s T4 (R2) or (B-F, c4 > 0) is consumed, given the fixes.
+
+**F3 (frame of s in 11.21's tables).**
+- The s in `annals_ef4_sym.log` (and in the 11.21 (b), (d) listings) is s', the rotation after pulling the instance back
+  to Q's canonical frame by a D4 map g.
+- For every g in D4, g R g^{-1} = R^{±1}, where R is the rotation by i. So s' ≡ ±s mod 4, and the parity of s is
+  preserved.
+- So "same-sign exactly at T4 s odd / T5 s even" in those tables is the same parity statement as the chain's s.
+
+**F4 (step 3, termination).** By P1/P2 the source instance of a face of G(Q) is centred on Q or on a parent of Q:
+- junction faces: C2;
+- T5 faces: C1.
+
+Each step from q_j to Q_j = q_{j+1} passes to a parent circle, of strictly smaller curvature. Curvatures are positive
+integers, so the chain terminates.
+
+**Step 4, the missing half (R24).** "No generic piece lies below a Ford or Diamond piece."
+- Ford: 10.14 step 2.
+- Diamond: D_k's Def. 9.3 pieces are D_{k-1}, the units, and at k = 2 the c = 4 tile (L23 11.15). By induction none is
+  generic.
+
+**(EF-4) is not closed by this note (R24 2.2).** Sec. 2's table should not be read as "(EF-4) done". On the JC path:
+- (EF-4) tile part at chain terminals: L23 11.21 (a), (b), (d) [proved]; at centres 11.21 (c).
+- (EF-4) lattice clause: L23's hand sketch, not claimed (11.21 "Status").
+- (EF-4) slope clause: proved given (S-inst) per R20 sec. 15; (S-inst) is closed by SINST (R22 PASS WITH FIX, fixes
+  applied). The status of the slope clause is as L23 / R20 state it, not settled here.
+- (EF-4) at post-Diamond c = 4 splits: OPEN (sec. 6 A4; L24).
+
+"Off the critical path" in this note refers to (R1-base), the (Ω) closure, (W2_g), ct_predict, (B-F, c4 > 0) and
+even-s (R2). It does not mean the (EF-4) clauses or Lemma 10.3 are closed.
+
+**L24 Lemma 10.4 is not yet refereed** (R25 is starting on it). Step 5 and A2/A4 cite it as proved by L24 (z3), pending
+that referee.
+
+**Gating (R24 sec. 4).** `pchain_check.py` now exits 1 unless every gate holds. Gates:
+- every chain terminal (started = terminal, no UNMATCHED, so also the 40-level cap);
+- Ford terminals witnessed in both row kinds;
+- every Ford terminal splits;
+- every split is same-sign, and the same-sign count equals the Ford-terminal count;
+- non-terminal T5 rows witnessed;
+- E1 and E2 exits witnessed, every E2 a pole, Y_D always reached;
+- no even-s T4 or overlap row, while rows are witnessed;
+- A_j always a tower piece;
+- Diamond-centred terminals with A_n = the c = 4 Ford are witnessed and all split same-sign.
+
+R24's four mutants, M1 (sign relabel), M2 (parity flip), M3 (annals_succ T4 s + 1) and M4 (no lattice test), applied
+with R24's own sed expressions at 600: all four exit 1 with RESULT FAIL, and the unmutated run gives PASS (log
+`pchain_check_r25mutants_600.log`). 1500 rerun: RESULT PASS, exit 0.
+- Not gated: the pole descent below a Diamond A_n. That is L24 10.4's content and is not traced here.
