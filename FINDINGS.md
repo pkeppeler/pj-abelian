@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:02Z (merge e9b0937: L24 2f56c83/9d11011/a9df478, L27 4329785, R24 000d92c)
+
+- **L24 LAP 14.9: (EF-4) at post-Diamond Ford splits [proved for all k >= 2, both Diamond chains]** given AFF (L23
+  10.12), Lemma 10.4, Def 7.1, L23 11.22, DT2(b)/DT1 for scope. Partners explicit (T5 even s: the instance's two unit
+  members; T4 odd s: the unit member and a level-1 unit piece of the other Q copy); 12 patterns, lifted in k by
+  affinity (to be confirmed as proved, not only observed at k = 2..26). Gates: ef4diam 1500 (300 in-scope splits,
+  mutant 300/300, off-parity control fails EF-4), ef4chain 1500 (1,760 post-Diamond splits, all same-sign with both
+  partners; --mutant-ef4 FAILS 192/192 at 300). This closes PCHAIN's A4 gap, pending R25's referee report.
+- **L27 PCHAIN addendum sec. 7 (4329785):** F3 (s' = +-s mod 4 under D4), F4 (termination via P1/P2), step-4
+  Diamond-pieces sentence, (EF-4) status on the JC path stated, "off the critical path" restricted to (R1-base),
+  Omega closure, (W2_g), ct_predict, (B-F, c4 > 0), even-s (R2); Lemma 10.4 marked unrefereed; pchain_check exits 1 on
+  FAIL; R24's M1-M4 FAIL at 600.
+- **R24 sec. 7 (000d92c, at 1a2f614):** F1, F2 CLOSED; F3, F4 open at that commit (since addressed in sec. 7); all
+  5 mutants FAIL; "slope OPEN" corrected (11.24: LAT proved, SLOPE given (S-inst), R20 PASS); A4 acknowledged as
+  open and on the JC path at that time.
+- Open: reconcile the (EF-4) lattice clause (L27: "hand sketch, not claimed") with L23 11.24 LAT [proved] (asked
+  of L27 as one status table per terminal kind).
+- Reruns queued: rr101 (ef4diam 300/1500, ef4chain 300/1500 and mutant, R24 mutants at e9b0937, pchain_check 1500).
+
 ## 2026-12-13 23:01Z (merge fc3d413: L23 2f79ec4 PROOFMAP, R24 243829d, R22 53b08aa, L28 ba3b095/8e12bbb)
 
 - **L23 PROOFMAP.md:** a DAG of the 10.3 re-proof (30-odd nodes; status, referee, inputs per node), 10 scope flags,
