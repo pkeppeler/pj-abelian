@@ -27,7 +27,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   - It checks 1259 tiles, plus the literal induction in every tile with q <= 64 (435,575 chains).
   - Mutation control: 44/44 detected.
   - A count-only reimplementation of referee 5's grouping reproduces its 689,687 clusters.
-  - Orchestrator rerun in a clean copy: in progress.
+  - Orchestrator rerun in a clean copy (archive of 768dae7; the script is unchanged in 23cec9f): exit 0, RESULT: PASS, 6m03s, log identical to the committed one.
 - **The "859" figure is now reproducible** (`repair/claim_search_859.py`): 859 sets satisfying the hypotheses of the false Annals Claim, for 3 <= q < 22.
 - `docs/citations_hardening.md`:
   - Ford (a2) is now low risk, pending the audit.
