@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:20Z (L14 milestone 1 3b48853, merged): the continuum potential is a near-exact lower bound for the exact grid
+
+Not rerun by the orchestrator: it needs exact U at 4800-16800.
+- **Evaluator** (ueval.py, fill.py): L6's domain construction plus a new recursive LPS fill of every acute gap (P, Y, both walls) down to hexagons of W/1200 cells.
+  - About 370k gaps, with 0 solve failures.
+  - The hexagons from the tangent rule match L10 Thm 5 to 1e-14.
+  - Coverage is everything except 3-6 corner cells.
+- **Error E = U_exact - L^2 u*(x/L)** [measured]:
+  - E >= 0 on every cell at 9600 and 16800; at 4800 too, once the walls use adaptive depth.
+  - E/L: max 0.22-0.28, mean 0.08-0.13.
+  - E = 0 on the band and at the walls. Elsewhere it is a piecewise-affine tent with O(1) lattice slopes.
+  - In P_0, E equals the P_0 vertex offset, which is erratic in W (1.11 at 4800, 0.53 at 9600), like the cap offset.
+  - An envelope correction learned at other widths overshoots by 0.02-0.1 L out of sample.
+- **Seeded solve at 4800 with margin 0:** PASS, identical to L1's identity cell for cell. It took 5.2e9 topplings in 52 s, against L1's 1.05e10 in 88 s.
+- Next: timings at 9600 and 16800.
+- Note: "V <= U on every cell" is numerical evidence consistent with the theorem's upper half (u <= u*). It is not a proof at finite W.
+
 ## 2026-12-13 15:16Z (L19 18353ad, merged; L20 milestone 2, reported, not yet committed)
 
 **L19 closes referee 6's findings** (read by the orchestrator, not re-refereed):
