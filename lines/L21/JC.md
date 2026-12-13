@@ -779,3 +779,99 @@ same-sign Ford split). (EF) is then the statement that the two meet:
 - the circle of Q, namely the CT terminal or an anchored square below it, equals the circle of A''s split child
   (one of the two Farey parents of A''s Ford circle);
 - Q sits at the mirror square.
+
+### 2.22 Step 2, generic exclusion: reduced to a positional statement (F1)
+
+Scripts `gs2_check.py` (log `gs2_check_300.log`, all generic tiles) and `jc_gx.py` (log `jc_gx_300.log`, the JC
+towers).
+
+**Setting.** x is a boundary vertex of a generic tile Y where Y owns two squares and x is a two-tile point of Y's
+world (one translate Y + v_j owns the other two; this is (W2) for the JC towers). Let C_i be the parent circle of
+direction j, so that Y's boundary at x is covered by Y's C_i boundary string (Lemma 9.7).
+
+**Lemma (one-piece ⇒ no split) [proved].** If a single piece Z ≠ Y of Y's hierarchy owns both of Y's squares at x,
+then x is not a seam end of Y.
+
+*Proof.* Z's level-1 ancestor in Y's hierarchy is a subtile of Y owning both squares. []
+
+**Dichotomy over all generic tiles** [cert c <= 300, `gs2_check.py`]:
+
+| | one C_i piece owns both | two different C_i pieces |
+|---|---|---|
+| no split | 5944 (all c_i > 1) | 1848 (c_i = 1: 1624; c_i > 1: 224) |
+| split (seam end) | **0** | 576 (c_i = 1: 360; c_i > 1: 216) |
+
+So every seam end of a generic tile at a two-tile point lies **between two consecutive C_i string tiles** (or between
+two unit pieces in a unit direction). The converse fails: 1848 such points do not split.
+
+**At the JC towers** [cert, `jc_gx.py 300`]: at every generic piece Y on A's tower above the split (1120 instances),
+the direction circle has c_i > 1, exactly one C_i piece Z of Y's hierarchy touches A's squares, Z owns **both**, and
+Z lies on A's tower below Y.
+
+So **generic exclusion ⟸ (F1)**:
+
+> (F1) At a JC point x, for every generic piece Y on A's tower that still owns both of A's squares, x is a two-tile
+> point of Y's world in a direction i with c_i > 1, and x lies inside a single C_i boundary-string tile of Y: one
+> C_i piece owns both squares.
+
+(F1) also drives the descent. The C_i piece Z is the next generic-or-FD piece on the tower whose circle is a parent of
+Y's, and the question repeats at Z until the circle is Ford or Diamond. In STRINGS terms: x is never at a joint
+between consecutive tiles of the C_i string, and never on a unit-direction arc.
+
+**What (F1) needs [open].** A reason why x is interior to a string tile. Candidate: in the STRINGS closed form
+P_k = R^- + (k, ⌈qk/p⌉), the boundary vertices of ∂Y at joints between P_k and P_{k+1} form an explicit set. One would
+show that x, as the image of a junction of the generic top piece X under the placements along A's tower, never lands
+on that set. The top step (Y = A, x a k = 3 junction of X) is the base case. L27's corner analysis is the B-side
+analogue (CT1: exactly one interior string tile contains s0).
+
+### 2.23 (F1) at the base case Y = A, located by L27's closed form [cert c <= 300]
+
+Script `jc_base.py` (log `jc_base_300.log`). It uses L27's `ct_predict` (lines/L27/corner_tower.py) read-only, in A's
+canonical frame. k is the neighbour index of A's world owning the other two squares at x; (W2) says it is unique. For
+each of A's two squares s, `ct_predict(q_A, k, s)` returns the C_i string tile P_j containing s.
+
+| junctions (one A each) | count |
+|---|---|
+| A Ford/Diamond (F1 not applicable at Y = A) | 656 |
+| A generic: **the same string tile P_j owns both squares** (c_i > 1) | **496 / 496** |
+| of these, P_j is an end interior tile (j = 1 or n - 1) | 472 |
+| of these, P_j is a middle tile (2 <= j <= n - 2) | 24 (n = 4, j = 2: 8; n = 5, j = 2, 3: 16) |
+
+String lengths n run from 2 to 7.
+
+**Reading.**
+- (F1) holds at the base case by L27's closed form [cert]: x lies inside one interior tile of A's C_i string,
+  never at a joint.
+- Unlike CT3 (a triple-point corner sits in the 2nd or 2nd-to-last tile), the index is **not** pinned to the ends.
+  24 base cases sit in middle tiles. So a proof cannot be "x is an arc end". It has to show directly that x is not a
+  joint vertex of the string on ∂A.
+
+**What a proof of (F1) at the base must show [open].**
+- In A's world, x is a two-tile point between A and one neighbour N = A + v (W2). The joint vertices of A's C_i
+  string on ∂A are the boundary vertices where consecutive P_k, P_{k+1} meet. They are an explicit set from the
+  closed form P_k = R^- + (k, ⌈qk/p⌉) and the canonical C_i tile's corners.
+- (F1) at the base says the k = 3 junctions of X on ∂A avoid that set.
+- The natural link: x is where the B|C seam of X meets ∂A. A joint of A's string at x would make x a seam end of A's
+  own world at the same vertex. Whether the two seam systems (X's level-1 seams and A's string joints) can share a
+  boundary vertex is the precise positional question.
+
+**Addendum (same script): the neighbour's side** [cert c <= 300]. In A's world let N = A + u be the tile owning B's and
+C's squares at x (W2). Using `ct_predict` in direction -u, N's two squares at x also lie in **one** string tile of N:
+496/496, at every base case where A's two squares lie in one tile of A.
+
+So at the base, the C_i-level tiling of A's world has exactly **two** tiles at x: U ⊂ A owning A's two squares, and
+V ⊂ N owning the other two. x lies in the relative interior of the edge U|V, not at a vertex of the C_i tiling.
+(F1) at the base is therefore equivalent to:
+
+> (F1-base) A k = 3 junction x of a generic X, with A generic, is not a vertex of the parent-level (C_i) tiling of
+> A's world. It is interior to an edge of that tiling.
+
+The descent then repeats inside U, whose own world is the C_i tiling, where x is again a two-tile point (U vs V).
+At every generic level the same "edge-interior, not vertex" property is what keeps the two squares together
+(sec. 2.22). At the Ford level the edge-interior point is a same-sign seam end E2/E4 of the Ford tile, and the split
+happens there.
+
+**Open.** Why a k = 3 junction of X (where the B|C seam meets ∂A) never lands on a vertex of A's world's C_i tiling.
+Note that x **is** a vertex of X's own level-1 tiling (three subtiles meet there). So the claim is that the B|C seam
+end does not continue into A's world as a C_i-tiling vertex. The B|C split is invisible in A's world, consistent with
+BOUNDARY.md sec. 3 (s_B and s_C belong to one neighbour tile N there).

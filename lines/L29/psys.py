@@ -21,11 +21,12 @@ INF = np.int64(1) << 60
 
 
 class System:
+    """Versions are stored in GROUPS sharing one domain: group gi has cells (int32) and a matrix F (nver x ncells,
+    int32 or int64). Version ids are global, in order of addition."""
     def __init__(self, W, H, Hq, Wq):
         self.W, self.H, self.Hq, self.Wq = W, H, Hq, Wq
         n = Hq * Wq
         idx = np.arange(n).reshape(Hq, Wq)
-        nb = []
         # left, up: sink at col/row -1;  right/down: mirror past the quarter, sink past the grid
         left = np.full((Hq, Wq), -1); left[:, 1:] = idx[:, :-1]
         up = np.full((Hq, Wq), -1); up[1:, :] = idx[:-1, :]
@@ -35,43 +36,62 @@ class System:
         if H - 1 >= Hq: down[-1, :] = idx[H - 1 - Hq, :]
         self.nb = np.stack([a.ravel() for a in (left, up, right, down)])  # (4, n), -1 = sink
         self.n = n
-        self.ver_cells = []; self.ver_F = []; self.ver_tag = []
+        self.groups = []      # (cells, F matrix)
+        self.ver_tag = []; self.ver_group = []
         self.R = np.zeros(n, bool)
 
+    def add_group(self, cells, Fs, tags=None):
+        cells = np.asarray(cells, np.int32)
+        F = np.asarray(Fs)
+        if F.ndim == 1: F = F[None]
+        lo, hi = F.min(), F.max()
+        F = F.astype(np.int32 if (lo > -2 ** 31 + 2 ** 26 and hi < 2 ** 31 - 2 ** 26) else np.int64)
+        gi = len(self.groups)
+        self.groups.append((cells, F))
+        tags = tags if tags is not None else [None] * len(F)
+        self.ver_tag.extend(tags); self.ver_group.extend([gi] * len(F))
+
     def add_version(self, cells, F, tag=None):
-        self.ver_cells.append(np.asarray(cells, np.int64)); self.ver_F.append(np.asarray(F, np.int64))
-        self.ver_tag.append(tag)
-        return len(self.ver_cells) - 1
+        self.add_group(cells, np.asarray(F)[None], [tag])
+
+    @property
+    def npairs(self):
+        return int(sum(F.size for c, F in self.groups))
 
     def finalize(self):
-        nv = len(self.ver_cells)
-        lens = np.array([len(c) for c in self.ver_cells], np.int64)
-        self.nv = nv
-        if nv:
-            pc = np.concatenate(self.ver_cells); pf = np.concatenate(self.ver_F)
-            pv = np.repeat(np.arange(nv), lens)
-        else:
-            pc = np.zeros(0, np.int64); pf = pc.copy(); pv = pc.copy()
-        self.pv, self.pc, self.pf = pv, pc, pf
-        self.vstart = np.r_[0, np.cumsum(lens)[:-1]]
-        self.lens = lens
-        o = np.argsort(pc, kind="stable")
-        self.o = o
-        pcs = pc[o]
-        self.cstarts = np.flatnonzero(np.r_[True, pcs[1:] != pcs[:-1]]) if len(pcs) else np.zeros(0, np.int64)
-        self.ccells = pcs[self.cstarts] if len(pcs) else pcs
-        covered = np.zeros(self.n, bool); covered[pc] = True
+        self.nv = len(self.ver_tag)
+        self.ver_group = np.asarray(self.ver_group, np.int64)
+        self.gfirst = np.r_[0, np.cumsum([len(F) for c, F in self.groups])].astype(np.int64)
+        covered = np.zeros(self.n, bool)
+        for c, F in self.groups: covered[c] = True
         unc = ~covered & ~self.R
         if unc.any():
             raise ValueError(f"{unc.sum()} cells covered by nothing")
 
-    def G(self, k, g):
+    def versions_min(self, k):
+        """min over versions only (INF where no version)."""
         G = np.full(self.n, INF, np.int64)
-        if self.nv:
-            val = (k[self.pv] + self.pf)[self.o]
-            G[self.ccells] = np.minimum.reduceat(val, self.cstarts)
+        for gi, (c, F) in enumerate(self.groups):
+            kk = k[self.gfirst[gi]:self.gfirst[gi + 1]]
+            m = np.full(len(c), INF, np.int64)
+            for j in range(len(F)):
+                np.minimum(m, kk[j] + F[j], out=m)
+            G[c] = np.minimum(G[c], m)
+        return G
+
+    def G(self, k, g):
+        G = self.versions_min(k)
         G[self.R] = np.minimum(G[self.R], g[self.R])
         return G
+
+    def kmax(self, need):
+        """per version: max over its domain of need - F."""
+        out = np.empty(self.nv, np.int64)
+        for gi, (c, F) in enumerate(self.groups):
+            nc = need[c]
+            for j in range(len(F)):
+                out[self.gfirst[gi] + j] = np.max(nc - F[j])
+        return out
 
     def nbsum(self, G):
         s = np.zeros(self.n, np.int64)
@@ -89,19 +109,22 @@ class System:
         from common29 import SCR
         here = os.path.dirname(os.path.abspath(__file__))
         exe = exe or os.path.join(SCR, "lsys")
-        if not os.path.exists(exe):
+        if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(os.path.join(here, "lsys.c")):
             subprocess.run(["gcc", "-O3", "-march=native", "-o", exe, os.path.join(here, "lsys.c")], check=True)
         d = tempfile.mkdtemp(dir=SCR)
-        n, nv, npairs = self.n, self.nv, len(self.pc)
-        open(os.path.join(d, "meta.txt"), "w").write(f"{n} {nv} {npairs} {maxit}\n")
+        ng = len(self.groups)
+        gstart = np.r_[0, np.cumsum([len(c) for c, F in self.groups])].astype(np.int64)
+        open(os.path.join(d, "meta.txt"), "w").write(f"{self.n} {self.nv} {ng} {maxit}\n")
         self.nb.astype(np.int32).tofile(os.path.join(d, "nb.i32"))
         self.R.astype(np.uint8).tofile(os.path.join(d, "R.u8"))
         np.asarray(g, np.int64).tofile(os.path.join(d, "g.i64")); np.asarray(k, np.int64).tofile(os.path.join(d, "k.i64"))
-        np.r_[self.vstart, npairs].astype(np.int64).tofile(os.path.join(d, "vstart.i64"))
-        self.pc.astype(np.int32).tofile(os.path.join(d, "pc.i32")); self.pf.astype(np.int64).tofile(os.path.join(d, "pf.i64"))
-        cnt = np.bincount(self.pc, minlength=n)
-        np.r_[0, np.cumsum(cnt)].astype(np.int64).tofile(os.path.join(d, "cover.i64"))
-        self.o.astype(np.int32).tofile(os.path.join(d, "cpair.i32"))
+        gstart.tofile(os.path.join(d, "gstart.i64")); self.gfirst.tofile(os.path.join(d, "gfirst.i64"))
+        with open(os.path.join(d, "gcells.i32"), "wb") as f:
+            for c, F in self.groups: c.astype(np.int32).tofile(f)
+        with open(os.path.join(d, "F.i32"), "wb") as f:
+            for c, F in self.groups:
+                assert F.dtype == np.int32, "version values must fit in int32"
+                F.tofile(f)
         subprocess.run([exe, d], check=True)
         g2 = np.fromfile(os.path.join(d, "g.out.i64"), np.int64); k2 = np.fromfile(os.path.join(d, "k.out.i64"), np.int64)
         it = int(open(os.path.join(d, "it.txt")).read())
@@ -109,21 +132,36 @@ class System:
         if it < 0: raise RuntimeError("no convergence")
         return k2, g2, it
 
+    def peel(self, G, exe=None):
+        """lower an admissible G >= U* to U* by repeated Dhar burning (peel.c). Returns (G, rounds, cells lowered)."""
+        import os, subprocess, tempfile, shutil
+        from common29 import SCR
+        here = os.path.dirname(os.path.abspath(__file__))
+        exe = exe or os.path.join(SCR, "peel")
+        if not os.path.exists(exe):
+            subprocess.run(["gcc", "-O3", "-march=native", "-o", exe, os.path.join(here, "peel.c")], check=True)
+        d = tempfile.mkdtemp(dir=SCR)
+        open(os.path.join(d, "meta.txt"), "w").write(f"{self.n}\n")
+        self.nb.astype(np.int32).tofile(os.path.join(d, "nb.i32"))
+        np.asarray(G, np.int64).tofile(os.path.join(d, "G.i64"))
+        subprocess.run([exe, d], check=True)
+        G2 = np.fromfile(os.path.join(d, "G.out.i64"), np.int64)
+        r, a = map(int, open(os.path.join(d, "peel.txt")).read().split())
+        shutil.rmtree(d)
+        return G2, r, a
+
     def solve(self, k, g, maxit=10 ** 7, log=None, every=1000):
-        """Jacobi Kleene iteration to the least fixed point above (k, g). Returns (k, g, iterations)."""
+        """Jacobi Kleene iteration to the least fixed point above (k, g) (numpy reference version)."""
         k = k.copy(); g = g.copy()
         for it in range(maxit):
             G = self.G(k, g)
-            s = self.nbsum(G)
-            need = -((3 - s) // 4)  # ceil((s - 3) / 4)
+            need = -((3 - self.nbsum(G)) // 4)  # ceil((s - 3) / 4)
             viol = need > G
             if not viol.any():
                 return k, g, it
             g = np.where(self.R, np.maximum(g, need), g)
             if self.nv:
-                req = need[self.pc] - self.pf
-                kmax = np.maximum.reduceat(req, self.vstart) if len(req) else req
-                k = np.maximum(k, kmax)
+                k = np.maximum(k, self.kmax(need))
             if log and it % every == 0:
                 log(f"  it {it}: violations {int(viol.sum())}")
         raise RuntimeError("no convergence")
@@ -142,9 +180,9 @@ def criterion(Sy, U):
     G(theta*) = U*  <=>  for every covered non-free cell p: min_{v : p in D_v} (F_v(p) + c_v) = U*(p),
     where c_v = max_{D_v} (U* - F_v) (the least constant putting version v above U* on its domain).
     Returns (c, E) with E(p) = min_v (F_v(p) + c_v) - U*(p) >= 0 on covered cells (INF elsewhere); E is
-    ignored on free cells."""
+    set to 0 on free cells."""
     U = np.asarray(U).ravel()
-    c = np.array([np.max(U[cl] - F) for cl, F in zip(Sy.ver_cells, Sy.ver_F)], np.int64)
-    E = Sy.G(c, np.full(Sy.n, INF, np.int64)) - U
+    c = Sy.kmax(U)
+    E = Sy.versions_min(c) - U
     E[Sy.R] = 0
     return c, E

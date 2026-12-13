@@ -20,7 +20,7 @@ def feats(W, f, K=10):
     dxy=np.zeros_like(dxx); dxy[:-1,:]=V[2:-1,2:]-V[2:-1,1:-1]-V[1:-2,2:]+V[1:-2,1:-1]
     out=dict(W=W,c=c)
     n=[int(dyy[j-1,xc-1]) for j in range(1,c+1)]
-    two=[j for j in range(1,c+1) if n[j-1]==2]; b=max(two)
+    two=[j for j in range(1,c+1) if n[j-1]==2]; b=max(two,default=0)
     yd=[j for j in range(1,b+1) if n[j-1]!=2]; pd=[j for j in range(b+1,c+1) if n[j-1]==0]
     out.update(b=b,yd=yd[0] if yd else 0,pd=pd[0] if pd else 0,MY=sum(two),s0=int(V[1,xc]-V[0,xc]),dxxc=int(dxx[0,xc-1]))
     code=(dxx+8)*256+(dyy+8)*16+(dxy+8)

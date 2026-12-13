@@ -673,6 +673,11 @@ Proof. Work in the sec. 4 normalisation. The computations are in `diamondsg.py` 
   - The units are as in the unit-parent lemma, with affine part fitted on the square.
 - *Evaluating g off the tile.* At points outside T_k, g_k is evaluated by ONE Lemma 4.5 translation rule from a point
   z of the tile, and likewise f_S off T_{k-1} + t_S [machine-proved: P2, P2'].
+  The rule index is not canonical: for vertical exits two different rules can both land in T_k (R14 11a, E2; z3
+  sat). This does not matter, because Lemma 4.5's rules are consistent, so every applicable rule gives the same
+  value. The key records the FIRST applicable rule in the fixed order of `diamondsg.g`: (0,-2k), then its inverse,
+  (k+1,k), its inverse, (-k-1,k), its inverse. `diamondz3.ruleinfo` encodes exactly this priority order, as a
+  nested If built from the last candidate up. So the z3 key and the diamondsg key are the same function.
 - *Keys.* Each check gets a key:
   - the owner;
   - the signs of x1 and x2 - k, and r = |x1| + |x2 - k| - k;
@@ -875,7 +880,8 @@ sec. 8.7: some piece P strictly below A on A's tower at x (x, x - e ∈ T(P), y 
 containing x and y, i.e. G_P = G_Q (same circle, identical global extension; e.g. via Lemma 0).
 `junit_tc.py 300` (log `junit_tc_300.log`): all 1,152 junction (x, y) and all 52 centre (x, y). c <= 600:
 `junit_tc_600.log`: all 3,360 junction (x, y) and all 108 centre (x, y), 0 failures (dev(U) = 0, N = 1, dev(A) = 1 at
-all 13,440 junction and 432 centre configurations; split identity at all 13,872). (JC) is purely about tiles and adjacency (no odometer values), like K2.
+all 13,440 junction and 432 centre configurations; split identity at all 13,872). `junit_1500.log` (dev(U) = 0, N = 1, dev(A) = 1): all 49,216 junction and 1,072 centre configurations to c = 1500,
+split identity at all 50,288. (JC) is purely about tiles and adjacency (no odometer values), like K2.
 
 **Theorem [proved, from (A1) = SG at generic tiles, FD-SG, (JC)].** At every junction and c4 = 0 centre,
 dev(A) ∈ {0, 1}; hence (LB) holds there.
@@ -954,7 +960,140 @@ new citation.
 - O3b: at all 3,544 one-square change vertices, the diagonal square lies in T_1^+ ∪ T_1^-;
 - O3c: the vertex-form isolated twin holds globally, 0 failures.
 
-## 9. What fails (smallest counterexamples)
+## 9. (LE) proved
+
+**Statement (L26 DF.md sec. 5, as used in Proposition CJ-Lap).** Let (F, P, x) be an actual Ford corner configuration
+(L26 DF.md sec. 2, `cmp_cc.py`):
+- F is an actual Ford piece;
+- P is the actual piece occupying one of the eight S-adjacent placements of F's parents next to F, disjoint from F;
+- x is a vertex where F owns two squares and P owns one more.
+
+Let E' be the sub-block of F owning the square at x edge-adjacent to P's square. Then **P L* E'**: same circle,
+lam = (D(E') - D(P))/2 ∈ Λ_{C_{E'}}, and slope difference = A_{C_{E'}} lam. Hence G_{E'} = G_P by LAP Lemma 0 (they
+share x).
+
+**Proof (assembly).**
+1. *c(F) > 4: [proved, cited].*
+   - R14 sec. 12 (7d05b94): (P, E') is an edge-contact Lemma 9.6 pair at a Ford piece.
+   - All 36 Ford c > 4 patterns, for both line slots, are R14 sec. 10 sympy identities. The four at the same-sign
+     ends E2/E4 are L via the line (`analysis/referee_14/r14_ef.py`, part (A)). These are L21's pairs (JC.md 2.16):
+     (R11, T1-), (R20, T2-), (R22, T2+), (R13, T1+).
+   - With a line in slot 3, the engine is L23's M17 setting. It was validated pair by pair on all 448 slot-3 Ford
+     circles to c = 1500 (`annals_96ford.py` RMAP/SMAP, L23 REPORT 10.13). R14 confirmed it symbolically
+     (`r14_96.py`, 18/18); Lemma 5.1 (a)-(c) are definitional when one circle is a line.
+   - Labels are checked geometrically (R14): at all 94 Ford circles to c = 300 with the line in slot 3, the outside
+     squares at E2/E4 are owned by exactly R11, R20, R13, R22.
+2. *c(F) = 4: [cert, finite].*
+   - (LE) is a statement about F's own placements (E' a subtile of F, P an S-adjacent placement of F), so it does
+     not depend on C0.
+   - For c = 4 there are finitely many orientation classes. `lecheck.py 150` (log `lecheck_150.log`) checks every
+     c(F) = 4 configuration that occurs: 44,576, all one line step.
+3. Every orientation is reached by ρ and the shifts (LAP 8.5, transfer step 1). L* pairs map to L* pairs. ∎
+
+**Independent check (L24; not needed for the proof above).**
+- `lesym.py` (log `lesym.log`) proves the same four L steps symbolically in Annals' Prop. 5.4 frame, for all
+  (p1, q1, p2, q2) with q_i >= 1. This includes q = 2, i.e. c = 4.
+  - Inputs: Prop. 5.4 with the a30 erratum, Lemma 5.1 (a), (b), the flips between C0 and its Ford parents, and Def.
+    9.3 via L23 9.6. It uses no line flip and not the engine.
+  - Each outside square at the same-sign ends (q1, 0), (q2, q) reduces mod iΛ into one block, so its owner is
+    R13, R22, R20, R11.
+  - cent(E') - cent(P) = ±q_i i = ±v(line, C_i), and slope(E') - slope(P) = A_{C_i}(cent(E') - cent(P)) = ±p_i.
+  - Mutants: the opposite-inside pairing fails 4/4; the printed a30 = -p i is inconsistent; the wrong flip fails 4/4.
+- `lecheck.py 150` (log `lecheck_150.log`): all 58,464 configurations of L26's count. P and E' have the same circle,
+  and lam = ±v(line, C) with matching slope: ONE step along F's own line parent, never more. c <= 300
+  (`lecheck_300.log`): 1,275,456 configurations, all one line step (990,864 with c(F) = 4).
+
+**Consequence.** CJ-Lap (L26 DF.md sec. 5) holds given FD-SG, Lemma 0, (LE), and (SS) below. (SS) is needed because at
+an opposite-sign end ε = 0 and Lap g = 1.
+
+### 9.1 (SS): every Ford corner configuration is at a same-sign seam end [proved for c > 4; c = 4 finite cert]
+
+**Why it is needed.** R14's FIX. CJ-Lap uses FD-SG's same-sign value (ε = 1) at x. At an opposite-sign end ε = 0 and
+Lap g = 1, so CJ-Lap and DF-N both need (SS). L21's (SO) step 3 ("E2/E4 rather than E1/E3") is the same fact.
+
+**Statement (intrinsic, stronger).** Let F be a Ford tile and h one of the eight S-adjacent placements of F's Ford
+parents (L25 lemma96 / L26 `cmp_df.placements`). Let x be a vertex where F owns exactly two squares. Suppose x is a
+9.6D-failure vertex of h: for some diagonal pair (F-square s_a, h-square s_b) at x, no subtile of F owning s_a has an
+L*, R or S relation to h. Then x is a same-sign seam end of F: (q1, 0) or (q2, q) in Annals' sec. 4 frame (E2/E4
+in L23 10.14's frame). Every actual corner configuration (F, P, x) is such an x, with P occupying h. So it sits at a
+same-sign end.
+
+*Proof, c > 4* (`sssym.py`, log `sssym.log`). Frame and inputs as in sec. 9's `lesym.py`: Prop. 5.4 with the erratum,
+Lemma 5.1 (a), (b), and Def. 9.3 blocks via L23 9.6. c > 4 means q1 ≠ q2.
+- *Placements.* The eight placements are built exactly as L26 builds them, from v_i0 and a_i0 alone, with no flip
+  rule:
+  - circle C_i;
+  - centroid cent0 + i^s (v_i0 + i v_i0)/2;
+  - slope sig0 + (-i)^s (a_i0 - i a_i0)/2;
+  - squares: C_i's Ford tile [0, q_i)^2 translated to that centroid. The offsets come out integral and linear in
+    q1, q2.
+- *Step A (sympy, identities in (p1, q1, p2, q2) mod p1 q2 - p2 q1 = 1).* This is the table of (placement, block)
+  pairs with a positive relation. Three kinds are tested:
+  - L along the line: offset ±(0, q_i), slope ±(p_i, 0). This is L* for a unit circle.
+  - L along the other Ford parent when it is a parent: v(C2, C1) = v21. The ± absorbs Lemma 5.1(d)'s sign.
+  - S: i^s v(P, C)(1 + i)/2 and (-i)^s a(P, C)(1 - i)/2, as in annals_web.relation.
+
+  The table depends on which Ford parent is the parent of the other, so it is computed for q1 > q2 and for
+  q1 < q2. Each order has 10 related pairs.
+- *Step B (z3, linear integer arithmetic, all q1, q2 >= 1 in each order).* There is no:
+  - side of [0, q]^2;
+  - non-corner boundary vertex x other than (q1, 0) and (q2, q);
+  - diagonal pair (s_a inside F in block T, s_b outside F in placement H);
+  - with (H, T) outside the step-A table.
+
+  That is 704 queries, all unsat. So at every other boundary vertex, every diagonal pair has a relation, and x is
+  not a failure vertex. ∎
+- *Non-vacuity.*
+  - With the two same-sign ends allowed, 8 unrelated configurations are realised. These are the real failures.
+  - Deleting any one of the 20 table entries makes step B satisfiable, so every entry is used.
+
+*c = 4 (q1 = q2 = 1) [cert, finite].* The statement is intrinsic to F, and there are finitely many c = 4 Ford
+orientations. `sscheck.py 1500` (log `sscheck_1500.log`) gives, for c = 4: failures 8, all at same-sign ends; at the
+opposite-sign ends 8, all related (L*).
+
+*Census, all orientations of the sec. 9-10 construction* (`sscheck.py 1500`). For c > 4:
+- plain side: 129,408 pairs related by L, and 40,768 by S;
+- opposite-sign ends: 1,792 L and 1,792 S;
+- failures: 3,584, all at same-sign ends.
+
+L26's count of actual corner configurations (58,464 to c = 150, all same-sign) is consistent with this.
+
+**Consequence.** CJ-Lap is proved, given FD-SG, Lemma 0, (LE) and (SS). These are all proved, except the cited Annals
+inputs and the c = 4 finite certificates.
+
+### 9.2 (DS): a Diamond tile's seam meets its boundary only at triple points of its world [proved, all k >= 2]
+
+**Statement (L21 JC.md 2.20).** Let C_k be a Diamond circle, k >= 2, with tile T_k, and let x be a boundary vertex of
+T_k where:
+- T_k owns exactly two squares;
+- they lie in two different pieces with no common owner (a seam end of T_k's decomposition on ∂T_k; the twin overlap
+  is excluded, as in L21's `gs_check.py`).
+
+Then x is a triple point of T_k's world T_k + L_k: the two outside squares lie in two different translates. With
+L21's (W2) [cert], this excludes Diamond splits on A's tower.
+
+*Proof* (`dsz3.py`, log `dsz3.log`; z3, linear integer arithmetic, symbolic k).
+- *Setup.* Sec. 4 frame, with the pieces of LAP 8.5 / `diamondz3.py`: D_lo, D_hi and the four unit squares. They
+  cover T_k and overlap only in the twin tile (diamondz3 P1).
+- *Lattice.* L_k = <(0, -2k), (k+1, k)> (Annals sec. 4). Its six neighbour vectors are ±(0, -2k), ±(k+1, k) and
+  ±(-k-1, k).
+- *What z3 refutes, for all k >= 2, in each of the four orientations of the two inside squares:*
+  - D1: an outside square at such an x lies in none of the six neighbour translates;
+  - D2: the two outside squares lie in a common neighbour translate;
+  - D3: an outside square lies in two of the neighbour translates.
+- So exactly three world tiles meet at x. ∎
+- *Where the seam ends are.* Only two orientations are realisable: the tips (±k, k), each between two unit pieces.
+  This agrees with FD-SG's Diamond case (LAP 8.5).
+- *Non-vacuity.*
+  - The tips are two-square boundary vertices for every k >= 2 (z3).
+  - Dropping the "different pieces" hypothesis lets D2 hold: one-owner two-square vertices are two-tile points.
+  - Removing any one neighbour vector breaks D1 for some choice.
+  - A numeric cross-check of the encoding with explicit sets, k = 2..40, gives 78 split vertices, all triple points
+    (2 per k), and 78 one-owner vertices, all two-tile points. This matches L21's `gs_check_300.log` (40 / 40).
+- *Transfer to the sec. 9-10 orientations.* Use ρ and the shifts (LAP 8.5, step 1). The maps of step 2 carry tiles,
+  pieces and world translates to tiles, pieces and world translates, so the triple-point count is invariant.
+
+## 10. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
 - "The 0/1 value at an uncovered square is a function of the pair": false. In `pairs.py` the same relation type and

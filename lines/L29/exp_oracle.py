@@ -10,7 +10,7 @@ from scipy.ndimage import binary_erosion, binary_dilation, binary_closing, binar
 from common29 import load_identity
 from seg29 import segment_U
 from catalog import Canon, group_pieces
-from pieces import System, real_lower_bound
+from psys import System, real_lower_bound
 
 
 def run(W, K=2, e=0, minpiece=200, H=None, close=0, log=print):
@@ -39,29 +39,19 @@ def run(W, K=2, e=0, minpiece=200, H=None, close=0, log=print):
         refs = [P.beta for P in pc["patches"]]
         vers = C.versions(refs, K)
         truth = {tuple(P.beta): P for P in pc["patches"]}
-        for (tx, ty, mx, my, bx, by) in vers:
-            F = C.eval_version(X, Y, tx, ty, mx, my)
-            Sy.add_version(cells, F, tag=(pi, (bx, by)))
+        Sy.add_group(cells, np.stack([C.eval_version(X, Y, tx, ty, mx, my) for (tx, ty, mx, my, bx, by) in vers]),
+                     [(pi, (bx, by)) for (tx, ty, mx, my, bx, by) in vers])
         dom_union |= m
         info.append(dict(piece=pi, A=[str(a) for a in pc["A"]], cells=int(m.sum()), nsub=len(pc["patches"]),
                          nver=len(vers)))
     Sy.R = ~dom_union.ravel()
     Sy.finalize()
     lb = real_lower_bound(W, H, Hq, Wq)
-    k0 = np.array([np.max(lb[c] - F) for c, F in zip(Sy.ver_cells, Sy.ver_F)], np.int64)
+    k0 = Sy.kmax(lb)
     t1 = time.time()
     k, g, it = Sy.solve_c(k0, lb)
     G = Sy.G(k, g)
     diff = G != Uf
-    # which versions attain the min somewhere (on a cell where no free cell is lower)
-    att = np.zeros(Sy.nv, bool); natt = np.zeros(Sy.nv, np.int64)
-    for v in range(Sy.nv):
-        a = (k[v] + Sy.ver_F[v]) == G[Sy.ver_cells[v]]
-        natt[v] = a.sum(); att[v] = a.any()
-    # compare attained versions with the truth: on every attained cell, is U* equal? (exactness on those cells)
-    vexact = np.array([np.array_equal((k[v] + Sy.ver_F[v])[(k[v] + Sy.ver_F[v]) == G[Sy.ver_cells[v]]],
-                                      Uf[Sy.ver_cells[v]][(k[v] + Sy.ver_F[v]) == G[Sy.ver_cells[v]]]) for v in range(Sy.nv)])
-    # truth versions: true sub-patch betas; did the least solution produce them with the true constant?
     # piece integers: every true sub-patch (in the quarter, >= minpiece cells) must be reproduced on its cells by a
     # version with the same linear part (then also the same constant, since the values agree)
     rec = 0; tot = 0; reccells = 0; totcells = 0
@@ -79,7 +69,7 @@ def run(W, K=2, e=0, minpiece=200, H=None, close=0, log=print):
                dom_cells=int(dom_union.sum()), free_cells=int(Sy.R.sum()), cells=int(Sy.n),
                iterations=int(it), seconds=round(time.time() - t1, 1),
                cells_wrong=int(diff.sum()), max_over=int((G - Uf).max()), min_over=int((G - Uf).min()),
-               versions_attaining=int(att.sum()), close=close, **res0)
+               close=close, **res0)
     log(json.dumps(res))
     return res, Sy, k, g, G, U, info
 

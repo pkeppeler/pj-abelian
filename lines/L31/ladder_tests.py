@@ -50,3 +50,22 @@ for fam in 'YP':
 for k in range(0,5):
     coll(f'(Y{k+1},P{k+1}) <- (Y{k},P{k})', lambda W:(tg(W,'Y',k),tg(W,'P',k)) if tg(W,'Y',k) and tg(W,'P',k) else None,
          lambda W:(tg(W,'Y',k+1),tg(W,'P',k+1)) if tg(W,'Y',k+1) and tg(W,'P',k+1) else None)
+# (C) literal conjecture form: ladder(W) at levels >= k0 equals ladder(W') at levels >= k0-1 (shift by one level, i.e.
+#     w_W' = w_W + x y on every such piece) for ONE W' in [0.42 W, 0.68 W]. Tested on tangent cells and on all stored cells.
+#     Caveat: "all cells" depends on extraction completeness (cells of area >= 8, at most 8 per piece); tangent cells are
+#     the large wall-touching cells and are robust.
+def cellset(W,fam,k):
+    p=F.get(W,{}).get(f'{fam}{k}'); return frozenset(tuple(c[:3]) for c in p['cells']) if p else None
+print('(C) one partner W\' in [0.42W, 0.68W] reproducing all levels >= k0 (W >= 600):')
+for k0 in (2,3,4,5):
+    res={}
+    for W in Ws:
+        lo,hi=int(0.42*W),int(0.68*W)
+        if W<600 or lo<Ws[0]: continue
+        levels=[k for k in range(k0,10) if F[W].get(f'Y{k}') or F[W].get(f'P{k}')]
+        if not levels: continue
+        for mode,get in (('tangent',tg),('all cells',cellset)):
+            ok=any(all(get(W,f,k)==get(Wp,f,k-1) for k in levels for f in 'YP') for Wp in range(lo,hi+1))
+            res[(mode,ok)]=res.get((mode,ok),0)+1
+    print(f'  k0={k0}: partner exists (tangent) {res.get(("tangent",True),0)}/{res.get(("tangent",True),0)+res.get(("tangent",False),0)}, '
+          f'(all cells) {res.get(("all cells",True),0)}/{res.get(("all cells",True),0)+res.get(("all cells",False),0)}')

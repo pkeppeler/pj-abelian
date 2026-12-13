@@ -1,0 +1,6 @@
+gs2_check.py: K = 300, generic tiles, two-square two-tile boundary vertices
+  ('no split', 'c_i 1', 'two C_i pieces') 1624
+  ('no split', 'c_i >1', 'one C_i piece owns both') 5944
+  ('no split', 'c_i >1', 'two C_i pieces') 224
+  ('split', 'c_i 1', 'two C_i pieces') 360
+  ('split', 'c_i >1', 'two C_i pieces') 216

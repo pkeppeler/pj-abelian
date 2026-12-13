@@ -1,0 +1,13 @@
+   ("(SP) T0 n T0' == int R n int S (vertex sets)", True) 360
+   ("(U') border squares are unit pieces of C_i", True) 360
+   ("(U'-b) every interior R/S tile is a unit piece of C_i of T0/T0'", True) 360
+   ("(U'-b) failing tiles border pi", 'none') 360
+   ("(U'-c) all interior R/S tiles L* to one of them", True) 360
+   ("S interior tiles inside T'", True) 360
+   ("border squares in T'", 'all are interior S tiles', True) 360
+   ('R interior tiles == T-side border squares', True) 360
+   ('R interior tiles all border pi', True) 360
+   ('R interior tiles inside T', True) 360
+   ('border squares in T', 'all are interior R tiles', True) 360
+   ('k parity', 0, 'all pieces', True) 180
+   ('k parity', 1, 'all pieces', True) 180

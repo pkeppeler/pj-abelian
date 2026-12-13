@@ -1,0 +1,22 @@
+   6.1 (EDGE) hypotheses hold (k=1) 444
+   6.1 (EDGE) hypotheses hold (k=2) 958
+   6.1* hypotheses hold (k=1) 444
+   6.1* hypotheses hold (k=2) 958
+   COUNTEREXAMPLE 6.1* (k=1) 160
+   COUNTEREXAMPLE 6.1* (k=2) 44
+   COUNTEREXAMPLE 6.1-EDGE (k=1) 160
+   COUNTEREXAMPLE 6.1-EDGE (k=2) 44
+   P.graph holds (k=1) 1236
+   P.graph holds (k=2) 1619
+   conclusion holds (k=1) 284
+   conclusion holds (k=2) 914
+counterexamples: 408
+  CE ('6.1-EDGE', [[(0, 0), (0, 1), (1, 0), (2, 0), (2, 1)]], (-1, -2), (2, -1), ((3, 2), (1, 2)), ['not a tiling'])
+  CE ('6.1*', [[(0, 0), (0, 1), (1, 0), (2, 0), (2, 1)]], (-1, -2), (2, -1), ((3, 2), (1, 2)), ['not a tiling'])
+  CE ('6.1-EDGE', [[(0, 0), (0, 1), (1, 1), (2, 0), (2, 1)]], (-1, -2), (2, -1), ((3, 2), (1, 2)), ['not a tiling'])
+  CE ('6.1*', [[(0, 0), (0, 1), (1, 1), (2, 0), (2, 1)]], (-1, -2), (2, -1), ((3, 2), (1, 2)), ['not a tiling'])
+  CE ('6.1-EDGE', [[(0, 0), (0, 1), (0, 2), (1, 0), (1, 2)]], (-1, -2), (2, -1), ((1, 3), (0, 3)), ['not a tiling'])
+  CE ('6.1*', [[(0, 0), (0, 1), (0, 2), (1, 0), (1, 2)]], (-1, -2), (2, -1), ((1, 3), (0, 3)), ['not a tiling'])
+  CE ('6.1-EDGE', [[(0, 0), (0, 2), (1, 0), (1, 1), (1, 2)]], (-1, -2), (2, -1), ((1, 3), (0, 3)), ['not a tiling'])
+  CE ('6.1*', [[(0, 0), (0, 2), (1, 0), (1, 1), (1, 2)]], (-1, -2), (2, -1), ((1, 3), (0, 3)), ['not a tiling'])
+RESULT COUNTEREXAMPLE FOUND

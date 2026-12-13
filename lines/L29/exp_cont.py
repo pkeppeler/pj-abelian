@@ -6,7 +6,7 @@ in the segmentation; patterns are W-independent [L15, certified], so this uses n
   versions = every lattice translate / integer linear part with linear part within K (sup norm, lattice units) of
              the continuum slope L * grad q;
   free cells = everything else.
-Exactness is decided by the criterion (pieces.criterion, proved equivalent to G(theta*) = U*), then optionally by the
+Exactness is decided by the criterion (psys.criterion, proved equivalent to G(theta*) = U*), then optionally by the
 actual least solution from the proved lower bound.
 usage: python exp_cont.py W [--K 3] [--deltas 0,1,2,4,8] [--minpiece 200] [--solve DELTA]
 """
@@ -17,7 +17,7 @@ from scipy.ndimage import binary_erosion
 from common29 import load_identity
 from seg29 import segment_U
 from catalog import Canon
-from pieces import System, criterion, real_lower_bound
+from psys import System, criterion, real_lower_bound
 from cont29 import continuum
 
 
@@ -36,14 +36,14 @@ def match(cat, A, tol=1e-7):
     return None
 
 
-def build(W, U, H, cont, cat, delta, K, minpiece, log=print):
+def build(W, U, H, cont, cat, delta, K, minpiece, maxpairs=3 * 10 ** 7, block=0, log=print):
     Hq, Wq = U.shape
     L_ = W + 1
     PID = cont["PID"]; plist = cont["plist"]
     cnt = np.bincount(PID[PID >= 0].ravel(), minlength=len(plist))
     Sy = System(W, H, Hq, Wq)
     dom = np.zeros((Hq, Wq), bool)
-    stats = dict(pieces_big=0, pieces_matched=0, cells_big=0, cells_matched=0)
+    stats = dict(pieces_big=0, pieces_matched=0, cells_big=0, cells_matched=0, pieces_too_many_pairs=0)
     for pid in np.nonzero(cnt >= minpiece)[0]:
         p = plist[pid]
         A = (p[0], p[1], p[2])
@@ -57,8 +57,18 @@ def build(W, U, H, cont, cat, delta, K, minpiece, log=print):
         ys, xs = np.nonzero(m); cells = ys * Wq + xs
         C = Canon(P)
         bc = (Fr(L_ * p[3]).limit_denominator(10 ** 6), Fr(L_ * p[4]).limit_denominator(10 ** 6))
-        for (tx, ty, mx, my, bx, by) in C.versions([bc], K):
-            Sy.add_version(cells, C.eval_version(xs + 1, ys + 1, tx, ty, mx, my), tag=(int(pid), (bx, by), tuple(P.A)))
+        vl = C.versions([bc], K)
+        if len(vl) * len(cells) > maxpairs:
+            stats["pieces_too_many_pairs"] += 1; continue
+        if block:
+            bid = (ys // block) * 100000 + (xs // block)
+            groups = [np.nonzero(bid == b)[0] for b in np.unique(bid)]
+        else:
+            groups = [np.arange(len(cells))]
+        Fall = np.stack([C.eval_version(xs + 1, ys + 1, tx, ty, mx, my) for (tx, ty, mx, my, bx, by) in vl])
+        tags = [(int(pid), (bx, by), tuple(P.A)) for (tx, ty, mx, my, bx, by) in vl]
+        for gi in groups:
+            Sy.add_group(cells[gi], Fall[:, gi], tags)
         dom |= m
     Sy.R = ~dom.ravel()
     Sy.finalize()
@@ -74,11 +84,13 @@ def score(Sy, k, G, U, pats, mincells=20):
     nv = Sy.nv
     VG = Sy.G(k, np.full(Sy.n, np.int64(1) << 60))
     # attaining version per covered cell (one of them)
-    val = k[Sy.pv] + Sy.pf
-    att = val == VG[Sy.pc]
     cell_ver = {}
-    for c, v in zip(Sy.pc[att], Sy.pv[att]):
-        cell_ver.setdefault(int(c), set()).add(int(v))
+    for gi, (cl, F) in enumerate(Sy.groups):
+        v0 = Sy.gfirst[gi]
+        for j in range(len(F)):
+            att = (k[v0 + j] + F[j]) == VG[cl]
+            for c in cl[att]:
+                cell_ver.setdefault(int(c), set()).add(int(v0 + j))
     tot = det = tc = dc = 0
     for P in pats:
         q = (P.ys < Hq) & (P.xs < Wq)
@@ -102,6 +114,8 @@ def main():
     ap.add_argument("W", type=int); ap.add_argument("--K", type=float, default=3)
     ap.add_argument("--deltas", default="0,1,2,3,4,6,8"); ap.add_argument("--minpiece", type=int, default=200)
     ap.add_argument("--solve", type=int, default=None)
+    ap.add_argument("--maxpairs", type=int, default=3 * 10 ** 7)
+    ap.add_argument("--block", type=int, default=0, help="split each domain into block x block squares, own constants")
     ap.add_argument("--catW", type=int, default=None, help="width whose segmentation supplies the pattern catalogue")
     ap.add_argument("--start", default="uR", help="uR (proved lower bound) or V (continuum, measured lower bound)")
     o = ap.parse_args()
@@ -113,9 +127,9 @@ def main():
     cont = continuum(o.W, H)
     for delta in [int(x) for x in o.deltas.split(",")]:
         t0 = time.time()
-        Sy, dom, st = build(o.W, U, H, cont, cat, delta, o.K, o.minpiece)
+        Sy, dom, st = build(o.W, U, H, cont, cat, delta, o.K, o.minpiece, o.maxpairs, o.block)
         c, E = criterion(Sy, U)
-        res = dict(W=o.W, K=o.K, delta=delta, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
+        res = dict(W=o.W, K=o.K, delta=delta, block=o.block, pairs=Sy.npairs, versions=int(Sy.nv), dom_cells=int(dom.sum()), cells=int(Sy.n),
                    free_frac=round(float(Sy.R.mean()), 4), criterion_fail_cells=int((E > 0).sum()), **st)
         if o.solve is not None and o.solve == delta:
             if o.start == "V":
@@ -124,10 +138,13 @@ def main():
                 lb[bad] = real_lower_bound(o.W, H, *U.shape)[bad]
             else:
                 lb = real_lower_bound(o.W, H, *U.shape)
-            k0 = np.array([np.max(lb[cl] - F) for cl, F in zip(Sy.ver_cells, Sy.ver_F)], np.int64)
+            k0 = Sy.kmax(lb)
             k, g, it = Sy.solve_c(k0, lb)
             G = Sy.G(k, g)
+            G2, rounds, lowered = Sy.peel(G)
+            res.update(peel_rounds=rounds, peel_cells_lowered=lowered, after_peel_wrong_cells=int((G2 != U.ravel()).sum()))
             res.update(iterations=int(it), solved_wrong_cells=int((G != U.ravel()).sum()),
+                       solved_max_excess=int((G - U.ravel()).max()), solved_min_excess=int((G - U.ravel()).min()),
                        free_raise_total=int((g - lb)[Sy.R].sum()), **score(Sy, k, G, U, pats))
         res["seconds"] = round(time.time() - t0, 1)
         print(json.dumps(res), flush=True)

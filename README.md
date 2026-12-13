@@ -1,5 +1,8 @@
 # The sandpile identity flips from a square to a band at aspect ratio 1.3627941…
 
+> **Disclaimer.** Hobby project by a non-mathematician. Nearly all the work, including every "referee" check,
+> was done by Claude (AI) sessions. Nothing here has been reviewed by a human expert.
+
 <img src="docs/img/hero.webp" alt="The identity of the sandpile group on a 4800 by 7200 grid: fractal lobes and cream triangles above and below a solid teal band across the middle" width="360" align="right">
 
 On a W × H grid with a sink around its edge, the identity element of the abelian sandpile group has a solid

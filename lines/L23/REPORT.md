@@ -1485,6 +1485,59 @@ is sec. 4's explicit case: [cited], and [cert] in `annals_tiles73.py` (T4/T5 for
 the conclusion holds in all of them. Limitation: one tile per period. Claim 7.7 needs 6 tiles per period; extending
 the harness to k > 1 tiles per period is the next step.
 
+**Statement and convention (M23b; paraphrase with short quotes, per the brief's no-verbatim rule).**
+- Lemma 6.1 (l.topological, l.1089-1099). Let T be an infinite collection of tiles and E a set of pairs from T, such
+  that:
+  - P.graph: (T, E) is "a 3-connected planar triangulation";
+  - P.periodic: T and E are invariant under a full-rank lattice L ⊆ Z[i], and Σ_{T ∈ T/L} |T| = |det L|;
+  - P.ints: for every E-pair, foot(T1) ∩ foot(T2) "contains at least 2 vertices";
+  - P.threes: one can choose rho(F) ∈ foot(T1) ∩ foot(T2) ∩ foot(T3) for every face F, such that for faces F =
+    {T1,T2,T3} and F' = {T1,T2,T4}, rho(F) and rho(F') "lie on some path contained in foot(T1) ∩ foot(T2)".
+- Then T is a tiling, every intersecting pair is in E, and foot(T1) ∩ foot(T2) "is a path joining rho(F) and
+  rho(F')".
+- Convention (l.1083). foot(T) is "the subgraph of Γ induced by the union of squares" of T, and foot(T1) ∩ foot(T2)
+  is "the induced subgraph on the intersection of the vertex sets". This is IND.
+- **Why EDGE excludes the U-pentomino.** Take the pair (T, T + e1), e1 = (-1,-2).
+  - The common vertices are (0,0), (1,0), (2,0).
+  - IND adds the induced edge (0,0)-(1,0). It is an edge of T, but on the T + e1 side it borders the notch of
+    T + e1, a phantom square.
+  - EDGE keeps only (1,0)-(2,0), so rho(F1) = (0,0) is isolated in the common-edge graph and P.threes fails. With IND
+    the path exists, and the hypotheses hold for a non-tiling.
+
+**k tiles per period (M23b)** (`lemma61k_harness.py NMAX K`; logs `lemma61k_harness_7.log` (EDGE),
+`lemma61k_harness_IND_6.log` (IND control)).
+- Configurations: 1 or 2 disk polyomino tiles per period, total area = det L <= 7, all lattices, second-tile offsets
+  in a window. E is geometric (>= 2 common vertices).
+- P.graph is tested combinatorially on the torus quotient: every edge in 2 triangles, every vertex link one cycle,
+  V - E + F = 0.
+- P.threes is tested with a periodic rho search. 6.1* adds: each boundary walk W_T, built from shortest common-edge
+  paths, is simple.
+- EDGE, n <= 7: 552 (k = 1) and 1,844 (k = 2) configurations satisfy the 6.1 hypotheses. 6.1* holds in exactly the
+  same ones, and the conclusion holds in ALL of them. **0 counterexamples.**
+- IND control, n <= 6: 408 counterexamples (160 with k = 1, 44 configurations with k = 2), so the harness has power.
+  The "W_T simple" variant fails under IND too, so the extra hypothesis does NOT replace EDGE. (The IND log's labels
+  read "(EDGE)" because they are static text; the convention is set by CONV=IND.)
+- Observation: under EDGE, "W_T simple" held whenever the 6.1 hypotheses did. So 6.1* may be no stronger than 6.1-EDGE
+  on these classes. The proof will still assume it, and the application will verify it (P4).
+
+**Downstream uses of Lemma 6.1 in the T6 chain, all to be read in the EDGE form.**
+1. **Claim 7.7 (l.1645-1684)**, the application to the tilde tiling. Its P.threes paths are:
+   - (a) common boundaries of touching pairs from Claims 7.5/7.6, i.e. of the T4/T5 instances of P1/P2;
+   - (b) for the two overlap faces, (S3- ∩ Q2+) ∪ V(L+) ∪ (Q3+ ∩ S2-). Every edge of L+ has one incident square in
+     Q4^- = S4^+ ⊆ T1^- and the other in T1^+ \ Q4^-, so it is a common edge of T̃1^+ and T1^-: EDGE-native.
+   - For (a) to be EDGE paths, "touch" must mean the EDGE version (the common square edges form a simple path whose
+     vertex set is foot ∩ foot). The induction (T1-T5) is therefore carried in the EDGE sense. Its conclusions are
+     produced by 6.1-EDGE, so the induction closes. [cert] on real tiles: the two notions agree (sec. 6, L61 = 0 to
+     1500).
+2. **T1 (tarea), T3, T4, T5 proofs (l.1586-1604):** use only 6.1's conclusion (tiling; intersecting pairs = E; paths).
+3. **T6 (l.1606-1614):** uses the conclusion, with the rho of item 1.
+4. **Thm 7.4 / t.Lambdatiling (l.1495):** a second application, to the C0 tiling with G-edges ±v (read v_i0, sec.
+   5.3). Its P.threes paths come from T3 (touching triples): EDGE in the same sense as 1(a).
+5. **Lemma 9.6 (l.1910), Lemma 9.8 (l.1999):** cite "the application in sec. 7 of Lemma 6.1", i.e. the conclusions
+   of 1 and 4.
+- Under Annals' literal (IND) convention, items 1 and 4 would be invoking a false lemma. With EDGE they invoke
+  6.1-EDGE / 6.1*, which is what P5 proves.
+
 **Plan A vs Plan B (decision).**
 - Plan A, Annals' homotopy proof, written out under EDGE:
   - its contraction step needs closed walks in foot(T) to lie in I(T), which EDGE gives (sec. 6);
@@ -1563,6 +1616,7 @@ the harness to k > 1 tiles per period is the next step.
 | `annals_75sym.py`, `annals_75sym.log` | P1: Claim 7.5 triples = T4/T5 instances for Q1/Q2, symbolic, linear in (v21, v32) | seconds |
 | `annals_76sym.py K [fig]`, `annals_76sym_600.log`, `fig_tile5_adjacency.txt` | P2: Claim 7.6 restricted: VAL of Q/S offsets vs real placements; C2/C3 triples = T4 instances for Q2 | 600: 30 s |
 | `lemma61_harness.py NMAX`, `lemma61_harness_8.log` | P5 harness: Lemma 6.1 on all one-tile periodic configurations n <= 8, IND vs EDGE footprint conventions; certificate of falsity under IND | 8: 26 s |
+| `lemma61k_harness.py NMAX K` (env CONV=EDGE/IND), `lemma61k_harness_7.log`, `lemma61k_harness_IND_6.log` | P5 harness with k <= 2 tiles per period, geometric E, combinatorial P.graph; 6.1-EDGE and 6.1* | 7: ~10 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |

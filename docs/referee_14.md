@@ -513,3 +513,35 @@ tiles, data and two-normalisation sympy engine (sec. 10).
   identities.
 - L21 2.16: **PASS.** The engine evaluation is faithful, and the R_i^t identification is now checked label by label
   (94/94 per row). Its caveat is resolved, apart from the cited FD-ID.
+
+## 13. L30 WINDOW.md: the [proved] claims (at 604fd1e, merged)
+
+Setup read from L16 NOTES secs. 2 and 4: v = v_inf(W), the least integer v >= 0 on {1..W} × {1,2,...} with Lap v <= 1,
+v(x,0) = g(x) = x(L-x), and v = 0 on columns 0 and W+1. Lemma P (peeling) and Lemma C (comparison) are as there.
+
+**Own check** `analysis/referee_14/r14_window.py WMIN WMAX` (log `r14_window_160.log`), nothing from `lines/`. It is a
+least-fixed-point (Kleene) solver for v from 0, and checks every lemma below at every width W = 3..160. My c(W)
+equals L16's certified `cW.tsv` at all 158 widths. Results: **0 problems**. Checked:
+- L1: all fold inequalities, every admissible a;
+- C5: m nonincreasing, min m = c + 1, v(xc, c) = 1, v(xc, y) >= T(c - y) + 1;
+- L4: v <= F_{m(y1)} on rows >= y1, for every y1 <= c;
+- the baseline barriers: o <= v on rows 1..Y, c >= Y, Y <= 2s/3 - 1, and c < L/√2 + 1.
+
+**Rerun** of L30's `n2_check.py` (no args, W = 3..300) from a clean `git archive`: 0 failures, y_top/L <= 0.1846, as
+reported.
+
+| Claim | Verdict | Notes (hand check) |
+|---|---|---|
+| (i) Lemma 1, fold: rows increase toward the centre | **PASS** | w = min(v, ṽ). Row 0: g(x') - g(x) = (x' - x)(L - 2a - 1) >= 0. Column 0: min(0, v(2a+1, y)) = 0. Column W+1: ṽ = v. Lap of a minimum is <= the Lap of the minimiser at p. For x < a all neighbours stay on the reflected side, and at y = 1 the reflected row-0 value is g(x') = v(x', 0), so Lap ṽ(x,y) = Lap v(x',y) <= 1. At x = a: Lap ṽ(a,y) - Lap v(a+1,y) = v(a+1,y) - v(a,y), which is < 0 exactly when ṽ is the strict minimiser. On ties take v. So w is admissible and v <= ṽ. The centre-column consequences (row maximum at xc, dxx v(xc, y) <= 0) follow with the x ↦ L - x symmetry, for both parities of W. |
+| Lemma 2 (restriction), Lemma 3 (monotone, shift by integer d) | **PASS** | Standard. The minimum with the extension by v is admissible; constants have Lap 0. Read "d" as an integer. |
+| (ii) Lemma 4: downward propagation | **PASS** | F_m has Lap = 1 for y <= m (including y = m: 1 + 0 - 0), 0 below, and F >= 0. On row y1, v <= v(xc, y1) <= F_m(y1) by Lemma 1, so v is the minimiser. Where F_m is the strict minimiser (rows >= y1 + 1), all neighbours are in rows >= y1. The sides and row 0 are unchanged. |
+| (ii) Cor. 5: m nonincreasing, c + 1 = min m, half of (N2), (N2') equivalence | **PASS** | 1-2: v(xc, c) = 1 because Lap v(x, c+1) = v(x, c) <= 1 and the centre is the maximum. 3: k(v) >= c + 1 - y ⟺ v > T(c - y). 4: v(xc, y1) <= T(c+1-y1) ⟺ k <= c+1-y1 ⟺ m(y1) = c + 1, and it propagates down by monotonicity. (N2) ⇒ (N2') by summation by parts, v(xc, y1) = Σ_{j > y1} (j - y1) ∂yy v(xc, j); it uses only n_j <= 1, so zero rows and negative n_j are harmless. |
+| (ii) Theorem 6 (window from one axis point) | **PASS** | Upper: k(V) <= ⌈√(2V)⌉ <= √(2V) + 1 and √(a² + 2E) <= a + E/a. Lower: T(k) <= (k + ½)²/2, and √(a² - 2E) >= a - 2E/a ⟺ E <= a²/2 (the stated hypothesis). c >= y1 holds because v(xc, y1) > 0. Combined, |c - hL| <= 2 + 2E/a. With a = (h - 0.45)L ≈ 0.231 L this is 2 + 8.7 C0. |
+| (iii) Generalised Lemma C (max of pieces) | **PASS** | With M = max_Y(o - v) > max_dY(o - v) and A the argmax: integrality gives o - v <= M - 1 off A, including on dY. o_{i(p)}(q) <= o(q) and o_{i(p)}(p) = o(p) give s^(p) <= s_v(p) - 4 + deg_A(p) <= deg_A(p) - 1, so A is forbidden for s^. The pieces must be integer-valued (they are). "Lap >= 1 pieces are trivially fine" holds: a finite A cannot have deg_A = 4 everywhere. |
+| (iii) Min-of-pieces (upper barriers) | **PASS** | Lap w(p) <= Lap f_{i(p)}(p) needs only f_{i(p)}(p) = w(p) and w <= f_{i(p)} at the four neighbours, which holds because they lie in D_{i(p)}. "Values never propagate" is a correct reading of the calculus: the conclusion v <= w is pointwise. |
+| (iv) Window 0.408 L - O(√L) <= c < L/√2 + 1 | **PASS** | Upper: F_m with T(m) >= g(xc) is admissible ([Lean] cap_lt_sqrt2, cited). Lower: Lap(g - sy + 3T(y)) = -2 + 3 = 1, so o is trivially recurrent. On row 0, o = g. On the walls o = y(3(y+1)/2 - s) <= 0 for y <= 2s/3 - 1. On row Y+1, o(x, ·) <= o(xc, ·) <= 0. Lemma C gives o <= v on rows 1..Y, and o(xc, Y) > 0 gives c >= Y. Y ≈ ((s - 3/2) - √D)/3 with D = (s - 3/2)² - 6g(xc) = O(s) for the least s, so Y = s/3 - O(√L) and s = √(3/2) L + O(1). Hence 0.408 L. [cert] here: Y <= 2s/3 - 1 and o <= v at every W <= 160. |
+| (v) Two-piece obstruction at S(0) | **PASS WITH FIX** | The min half is correct: on the axis above b, min(Y0, P0) = P0 < v = Y0, so it is not an upper barrier. **FIX:** the reason given for max(Y0, P0) ("a convex crease off-axis with Lap > 1") only excludes it as an *upper* barrier. Under the doc's own calculus (iii), a max is a *lower*-barrier candidate, and Lap > 1 there is harmless (trivial pieces). The valid reason is the tangency: on the axis below b, v = P0 and Y0 - P0 = (y - b)²/2 + O(y - b) > 0 once \|y - b\| exceeds an O(1) constant, so max(Y0, P0) > v and it is not a lower barrier. The conclusion stands. The piece formulas Y0, P0 near (xc, b) are cited from L16/brief; I did not re-derive them. The localisation to S(0) is correctly labelled an argument, not a theorem. |
+
+**Verdict:** all [proved] claims of L30 WINDOW.md pass, except one misattributed reason in (v), which is a FIX with
+the conclusion unchanged. The window theorem itself (O(1) or O(log L)) is not claimed and is not proved: the
+document says so, and (N1) and (N2') remain [measured] / open.

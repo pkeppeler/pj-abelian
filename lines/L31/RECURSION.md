@@ -2,148 +2,255 @@
 
 Labels: [proved] short argument given here; [cert] exact computation by a committed script; [measured] observation on
 the stated data; [conjecture]; [cited]. Data dependency: every [cert] on the table assumes hs.c's certified v_inf
-(L16 NOTES sec. 2), which the scripts recompute on demand.
+(L16 NOTES sec. 2) and, where it says so, the completeness of extract.py's cell list (cells of area >= 8, at most 8 per
+piece).
 
-## 0. Status after milestone 1
+## 0. Status (milestone 2)
 
-* Table: certified v_inf for every W in a contiguous range (now 200..1210 committed; 200..2964 running), with the centre
-  column data (c, MY, b, yd, pd, s0) and the integer data of the side-wall and top-wall ladder pieces P_k, Y_k.
-* No recursion found yet. What is excluded so far, and what is not, is in sec. 3.
-* Positive structure (sec. 2): the ladder pieces are integer quadratics (tropical minima of a few) linked by two EXACT
-  local rules, tangency to the wall and a zero-saddle contact between neighbours. Consequence [proved from the two
-  rules; hypotheses hold in 938/1011 widths, formula true in all 938]: **c(W) = 2W + 2 a1 + b1**, where (a1, b1) are
-  the slopes of the first side-wall ladder piece P1 (it touches the side wall at y = -b1). So c is fixed by one piece
-  one level down the ladder, and the contact rules leave about one free integer per level.
-* An algebraic obstruction [cert + cited]: none of the natural bases (1/lambda, 1/mu, tau, tau^2, 2 tau) is a Pisot
-  number, so a finite-transducer recursion "in base 1/lambda" of the standard kind cannot exist (sec. 3.5).
+* Table: certified v_inf for every W in 3..1479, contiguous (data/feats.jsonl.gz, data/table.tsv). The run to 2964 is
+  still going. Each row holds the centre column data (c, MY, b, yd, pd, s0) and the integer cells of the side-wall and
+  top-wall ladder pieces P_k, Y_k.
+* **Positive structure (sec. 2).**
+  - Every ladder piece is a tropical minimum of a few integer quadratics. Consecutive pieces differ by exactly -xy.
+  - The pieces are linked by two exact local rules: tangency to the wall, and a zero-saddle contact (the difference of
+    two neighbouring quadratics factors into two lattice lines).
+  - The contact graph is exactly a ladder: chain edges Y_k-Y_{k+1} and P_k-P_{k+1}, rungs P_k-Y_k. No other pair of
+    pieces ever has such a contact [cert on the extracted cells, 3..1479].
+  - Consequence [proved from the rules]: c(W) = 2W + 2 a1 + b1, with (a1, b1) the slopes of the first side-wall
+    ladder piece P1. The hypotheses hold in 1298/1477 widths and the formula holds in all 1298. Most of the other
+    widths are explained by the P defect line, which moves the contact to P0's upper cell (sec. 2.3).
+* **What the rules do not fix.** Per level, the contact equations leave a one-parameter family of integer
+  solutions [cert: explicit enumeration]. So there is one free integer per level, plus the defect offsets between the
+  cells of a piece, which take a handful of values.
+  - The top-down map (level k cells -> level k+1 cells) is consistent on every repeat [measured].
+  - At depth >= 3 the top-down map is the same map at every depth: 1056 cross-depth coincidences, 0 disagreements
+    [measured].
+* **No recursion found that computes c from W.**
+  - The literal conjecture form fails: one partner W' reproducing the ladder of W at all levels >= 3 exists for
+    0/880 widths on full cells and 2/880 on tangent cells, with W' searched over [0.42W, 0.68W] [cert, given the
+    extraction].
+  - Collision certificates exclude every low-information class tried (sec. 3.2).
+  - There is no Pisot base among the natural candidates (sec. 3.5).
+* **The remaining wall, stated precisely.** What fixes the one free integer per ladder level? The equations come only
+  from piece contacts, and the contact graph is a ladder, so the missing equation must come from the textured web
+  filling each quadrilateral gap (Y_k, Y_{k+1}, P_{k+1}, P_k). In the continuum this gap is the Farey segment of
+  L10/L12's seam between ladder levels k and k+1. [conjecture] The integer version of that Farey (Stern-Brocot) seam
+  closure supplies the missing equation. If so, c(W) is computable by a nested recursion of depth O(log W) per gap
+  over O(log W) gaps.
+* **No predictions pre-registered**, including W = 28800: no candidate fits the table yet.
 
 ## 1. Pipeline (all under lines/L31/)
 
-* `run_range.sh W1 W2 WORKDIR`: compiles lines/L16/hs.c, runs its certified scan W1..W2 (seeded by hs.c's `scale`
-  mode from a certified W=1000 solution when W1 > 200; any guess gives the same certified answer), dumps each v_inf,
-  runs `extract.py` on it and deletes it. Cost about 0.3 s per width at W=700, 3-5 s at 1700, 15-25 s at 2900
-  (4 cores shared).
-* `extract.py`: per W, the centre column (L16 definitions) and, for the left half, the ladder pieces
-  Y_k (Hessian (dxx v, dyy v, dxy v) = (-1, 2, -k)) and P_k ((0, 1, -k)), k = 0..9. A "cell" is a connected set of
-  cells whose 3x3 neighbourhood has that Hessian; on it rho = v - (W+1)x - Q_k is affine, rho = a x + b y + e
-  (Q_Y = -x(x-1)/2 + y^2 - kxy, Q_P = y(y-1)/2 - kxy). Up to 8 cells per piece are stored with area and bounding box.
-* `build_data.py`: merges work directories into data/feats.jsonl.gz and data/table.tsv; refuses uncertified widths.
-* `contact_rules.py`: sec. 2.3. `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`: sec. 3.
+* `run_range.sh W1 W2 WORKDIR`
+  - Compiles lines/L16/hs.c and runs its certified scan W1..W2.
+  - When W1 > 200 the scan is seeded by hs.c's `scale` mode from a certified W = 1000 solution. Any guess gives the
+    same certified answer.
+  - Dumps each v_inf, runs `extract.py` on it, then deletes it.
+  - Cost per width: about 0.3 s at W = 700, 3-7 s at 1700-1900, 15-25 s at 2300-2900 (4 cores shared). 3..199 takes
+    2 s in total.
+* `extract.py`, per W:
+  - the centre column (L16 definitions);
+  - for the left half, the ladder pieces Y_k (Hessian (dxx v, dyy v, dxy v) = (-1, 2, -k)) and P_k ((0, 1, -k)),
+    for k = 0..9.
+  - A "cell" is a connected set of lattice points whose 3x3 neighbourhood has that Hessian. On a cell,
+    rho = v - (W+1)x - Q_k is affine: rho = a x + b y + e, with Q_Y = -x(x-1)/2 + y^2 - kxy and
+    Q_P = y(y-1)/2 - kxy.
+  - Up to 8 cells of area >= 8 are stored per piece, with area and bounding box.
+* `build_data.py`: merges work directories into data/; refuses any width whose hs.c row is not certified.
+* Sec. 2 checks: `contact_rules.py` (R1, R2, C, C', G, D, A).
+* Sec. 3 checks: `recur_tests.py`, `ladder_tests.py`, `corner_cert.py`, `algebra.py`.
+* Rerun all checks: `for s in contact_rules recur_tests ladder_tests algebra; do python3 lines/L31/$s.py; done`
+  (about 2 min); `python3 lines/L31/corner_cert.py` (3 min).
 
 ## 2. Structure found
 
 ### 2.1 Ladder pieces are integer quadratics with the renormalisation shift built in [measured]
-At W = 1000 (left half) the large uniform regions along the top wall have Hessian (-1, 2, -k) for k = 0..5 (Y_0 is
-the centre piece) and along the side wall (0, 1, -k) for k = 0..5 (P_0 is the bottom piece). So consecutive ladder
-pieces differ by exactly the integer form -xy, the discrete counterpart of u -> lambda^-2 u(lambda x) - xi eta.
-Positions: the Y_k contacts (below) are at x = 501, 292, 157, 83, 44, 23; successive ratios 0.583, 0.538, 0.529, 0.530,
-0.523, tending to lambda = 0.51996 only deep in the corner. The top pieces are not in the self-similar regime.
+* At W = 1000 (left half), the large uniform regions along the top wall have Hessian (-1, 2, -k) for k = 0..5. Y_0 is
+  the centre piece.
+* Along the side wall they have Hessian (0, 1, -k) for k = 0..5. P_0 is the bottom piece, P_0 = T(c+1-y).
+* Consecutive ladder pieces therefore differ by exactly the integer form -xy. This is the discrete counterpart of
+  u -> lambda^-2 u(lambda x) - xi eta.
+* The Y_k contacts with the top wall are at x = 501, 292, 157, 83, 44, 23. Successive ratios are 0.583, 0.538, 0.529,
+  0.530, 0.523, approaching lambda = 0.51996 only deep in the corner. The top pieces are not in the self-similar
+  regime.
+* All ladder pieces have Lap v = 1 exactly (trace of the Hessian = 1), i.e. sandpile value 3 throughout. The webs
+  between them are the textured, partly fractal regions.
 
-### 2.2 Tangency: two free integers per piece [proved identity; measured frequency]
-* Identity: if a Y-cell has e = T(-a-1) (T(n) = n(n+1)/2), then on row 0 its quadratic equals g(x) + T(x+a), so it
-  touches the top data exactly at x = -a, -a-1 and lies above it elsewhere. If a P-cell has e = T(-b), its quadratic
-  on column 0 is T(y+b-1): it touches 0 exactly at y = -b, 1-b. (Expand: T(x+a) = T(x) + ax + T(a).)
-* Most ladder pieces have such a tangent cell, so their integer data are just the slope pair (a, b): a contact point
-  and one transverse slope. Examples at W = 1000: Y1 (-292, -474), Y3 (-83, -130), Y4 (-44, -67), Y5 (-23, -34);
-  P0 (-1001, -682), P1 (-497, -325), P2 (-254, -162), P4 (-67, -43), P5 (-34, -22). Exceptions exist: Y2's largest
-  cell (-157, -250, 12275) is 29 above tangency, and P3 has no tangent cell.
-* P0's tangent cell is (-(W+1), -(c+1)) for 679/685 widths [measured, 200..884]: P0 touches the side wall at y = c+1,
-  which is the switch row. Y0's tangent cell has b = s0 - 1 in every width where it exists (627) and a = -xc in 436.
-* Deep pieces are nearly x<->y symmetric: Y_k(a, b) is close to P_k(b, a) (Y4 (-44, -67) vs P4 (-67, -43)).
+### 2.2 Tangency (R1) [proved identity; measured frequency]
+* Identity for Y: if a Y-cell has e = T(-a-1), with T(n) = n(n+1)/2, then on row 0 its quadratic equals g(x) + T(x+a).
+  It touches the top data exactly at x = -a, -a-1 and lies above it elsewhere. (Expand: T(x+a) = T(x) + ax + T(a).)
+* Identity for P: if a P-cell has e = T(-b), its quadratic on column 0 is T(y+b-1). It touches 0 exactly at
+  y = -b, 1-b.
+* Most ladder pieces have such a tangent cell, so their main integer data are just the slope pair (a, b).
+* Examples at W = 1000: Y1 (-292, -474), Y3 (-83, -130), Y4 (-44, -67), Y5 (-23, -34), P0 (-1001, -682),
+  P1 (-497, -325), P2 (-254, -162), P4 (-67, -43), P5 (-34, -22).
+* P0's tangent cell is (-(W+1), -(c+1)) in 1446/1477 widths: P0 = T(c+1-y) touches the side wall at y = c + 1.
+* Deep pieces are nearly x<->y mirror images: Y_k(a, b) is close to P_k(b, a).
 
-### 2.3 Zero-saddle contacts between neighbouring ladder pieces [proved identity; measured frequency] (`contact_rules.py`)
+### 2.3 Zero-saddle contacts (R2) and the formula for c [proved identity; cert given the table] (`contact_rules.py`)
 * Since Q_k - Q_{k+1} = xy, two cells A (level k) and B (level k+1) of one ladder satisfy
-  (quadratic A) - (quadratic B) = (x + b_A - b_B)(y + a_A - a_B) + [e_A - e_B - (a_A - a_B)(b_A - b_B)].
-  The bracket is the saddle value. Zero saddle means the two pieces meet in a cross of two lattice lines through the
-  integer point (b_B - b_A, a_B - a_A), the discrete version of two pieces touching at a point.
-* At W = 1000: Y0-Y1 (tangent cells) saddle 0 with cross point (396, 209), next to Y0's lower corner J; Y1-Y2, Y3-Y4,
-  Y4-Y5 also 0. Over 200..1210: a zero-saddle pair of cells exists between consecutive pieces in 982/1011 (P0-P1),
-  956 (P1-P2), 840/985 (P2-P3), 990/1011 (Y0-Y1), 950 (Y1-Y2), 879/980 (Y2-Y3) widths. Most misses are probably
-  extraction limits (only cells of area >= 8, at most 8 per piece, are stored); not checked yet.
-* Within one piece the cell that touches the shallower neighbour and the cell that touches the deeper neighbour can
-  differ (W = 601: P1's cell (-298, -196, 19306) touches P0, its cell (-299, -194, 18963) touches P2). The cells of one
-  piece differ by unit slopes, i.e. they are separated by the one-row defect lines. So the ladder data are: per piece,
-  a tropical polynomial with a few cells, linked to its neighbours by tangency and zero-saddle equations.
-* Tangent + zero saddle gives, for consecutive tangent cells (a, b), (a', b'):
-  Y: b - b' = (a + a' + 1)/2;   P: a - a' = (b + b' - 1)/2.
-  For P0 = (-(W+1), -(c+1)) (sec. 2.2) and a tangent P1 cell (a1, b1) this is **c = 2W + 2 a1 + b1** [proved given the
-  rules]. Check at W = 1000: P1 = (-497, -325): 2000 - 994 - 325 = 681. Over 200..1210 the hypotheses hold in 938 widths
-  and the formula holds in all 938 [cert, given the table]. Likewise s0 = b(Y0) + 1 is fixed by the Y contacts.
-* What is NOT fixed by these rules: per level, one integer (e.g. the contact ordinate -b of the tangent P cell) and the
-  defect offsets between cells of the same piece. That is where any recursion has to come from.
+  (quadratic A) - (quadratic B) = (x + b_A - b_B)(y + a_A - a_B) + s, with s = e_A - e_B - (a_A - a_B)(b_A - b_B).
+  - s is the saddle value.
+  - s = 0 means the two pieces meet in a cross of two axis-parallel lattice lines through the integer point
+    (b_B - b_A, a_B - a_A). This is the discrete form of two pieces touching at a point.
+* For a rung (P_k, Y_k), the quadratic part of the difference is (y^2 - x^2)/2 (plus (j-k)xy for other pairs). With s defined as the value at the
+  critical point, computed exactly), s = 0 means a cross of two diagonal lattice lines.
+* **Contact graph (G) [cert on extracted cells, 3..1479].** Exact zero-saddle contacts occur for these piece pairs
+  (number of widths):
+  - P0-P1 1379, Y0-Y1 1355, P1-P2 1303, Y1-Y2 1275, P0-Y0 1242, Y2-Y3 1163, P1-Y1 1149, P2-P3 1124, ...;
+  - **for no other pair of pieces, in any width.** So the contact graph is the ladder graph: chains plus rungs.
+* Contact points at W = 1000:
+  - Y chain: (396, 209), (225, 133), (119, 73), (63, 39), (33, 21).
+  - P chain: (357, 504), (161, 243), ..., (40, 63), (21, 33).
+  - Rungs: Y0-P0 (497.5, 189.5). This is at row b = 189 on the centre column: the bottom of Y0's block, which is
+    where the centre column switches from Y0 to P0. Further rungs: Y1-P1 (206.5, 151.5) and Y4-P4 (23.5, 23.5).
+* Within one piece, the cell touching the shallower neighbour and the cell touching the deeper neighbour can differ.
+  Example, W = 601: P1's cell (-298, -196, 19306) touches P0, and its cell (-299, -194, 18963) touches P2.
+  - The cells of a piece differ by unit slopes, so they are separated by the one-row defect lines.
+  - Offset types relative to the tangent cell: (0,0), (-1,1), (-2,2), (0,1), (0,2), (1,0), ... Five or six types
+    cover most widths at each level [measured].
+* **(C) [proved from R1 + R2].** Suppose P0's tangent cell (-(W+1), -(c+1), T(c+1)) has a zero saddle with a tangent
+  P1 cell (a1, b1). Then T(-b0) - T(-b1) = (b0 - b1)(b0 + b1 - 1)/2 = (a0 - a1)(b0 - b1), so
+  a1 = a0 - (b0 + b1 - 1)/2, which gives
+  **c = 2W + 2 a1 + b1**.
+  - Check at W = 1000: P1 = (-497, -325) gives 2000 - 994 - 325 = 681.
+  - Over 3..1479 the hypotheses hold in 1298 widths, and the formula holds in all 1298 [cert, given the table].
+  - The Y side gives s0 the same way: s0 = b1(Y) + (a1(Y) - xc + 1)/2 + 1. At W = 1000: -474 - 396 + 1 = -869.
+* **(C') where (C) does not apply.** P0 carries the P-defect line, at row pd on the centre column. P0's cell above it
+  is (-(W+1), -c, T(c+1) - pd). Example, W = 400: 37675 - 37425 = 250 = pd.
+  - P1 touches only the tangent cell in 1030 widths, only the upper cell in 70, both in 279, neither in 98. The
+    "neither" cases are mostly W < 60, where the pieces do not exist yet; the rest are probably extraction limits.
+  - Through the upper cell, the contact equation links c, pd and P1's cell. With L16's centre-column identities
+    (T(c+1) = R + pd), this still determines c from local integer data.
+* General contact equation, for a P1 cell (a, b, e) touching P0's tangent cell: m = c + 1 solves
+  m^2 + m - 2Am - 2(Ab + e) = 0 with A = W + 1 + a. For a tangent cell the discriminant is a square, and the root
+  gives (C).
 
-### 2.4 The Y defect on the centre column is a tropical edge [measured on W = 1000..1019]
-Inside Y_0, v - Q is the minimum of a few integer affine functions (a tropical polynomial). At W = 1000 its cells are
-(-501, -870, 125250) above row 145, (-501, -871, 125395) below, and side cells with x-slope one higher. The defect
-row is the difference of the constants: yd = 125395 - 125250 = 145. Geometrically the edge runs horizontally across
-the centre, turns at a vertex (x_V, yd) into a 45-degree edge down to a junction J, and a vertical edge leaves the
-vertex upwards (tropical balancing). On W = 1000..1019, yd = y_J - (x_V - x_J) in every width with a Y defect.
-So MY = T(b) - yd is set by the constants of Y_0's cells, i.e. by where tropical edges enter Y_0 from its neighbours.
+### 2.4 One free integer per level [cert: enumeration] and the top-down map [measured]
+* Unknowns per level: two tangent slope pairs, (a, b) for Y_k and (A, B) for P_k. Equations per level:
+  - Y chain: b_k - b_{k+1} = (a_k + a_{k+1} + 1)/2;
+  - P chain: A_k - A_{k+1} = (B_k + B_{k+1} - 1)/2;
+  - the rung (quadratic): 4(a(a+1) - B(B-1)) + (2(a - A) + 1)^2 - (2(b - B) + 1)^2 = 0.
+* That leaves one parameter per level. Integrality does not remove it: from W = 1000's (Y4, P4) = ((-44, -67),
+  (-67, -43)) there are 21 integer solutions for level 5 with contact abscissa in [-43, -5], including the true one
+  (-23, -34), (-34, -22). From (Y5, P5) there are 17. The mirror-symmetric family always solves the rung.
+* (D) Top-down determinism. Level k+1 (all stored cells of Y_{k+1} and P_{k+1}) as a function of level k:
+  - consistent on every repeat (nontrivial repeats 219, 505, 489, 140 for k = 2..5);
+  - partly forced by resolution: shallower data change more often.
+* (A) Autonomy. Whenever the level-k data at W equal the level-k' data at W' (k != k', both ladders present), the
+  next levels also agree: 1056 cases, 0 disagreements, at depth pairs (2,3), (3,4), (3,5), (4,5). So at depth >= 3
+  the top-down map is one map applied at every level.
+* What this means:
+  - Going down the ladder, information is lost (the integers shrink by about lambda per level).
+  - Going up, each level needs a "digit". The data say the digit is several rounding phases plus a defect state, not
+    one Sturmian digit: the change events of level 2 come at gaps 1-3, of level 3 at gaps 1-6, of level 4 at gaps
+    1-12, and each level-(k+1) value has 1-6 preimages.
+
+### 2.5 The Y defect on the centre column is a tropical edge [measured on W = 1000..1019]
+* Inside Y_0, v - Q is the minimum of a few integer affine functions. At W = 1000 its cells are:
+  - (-501, -870, 125250) above row 145;
+  - (-501, -871, 125395) below row 145;
+  - side cells with x-slope one higher.
+* The defect row is the difference of the constants: yd = 125395 - 125250 = 145.
+* Geometry: the edge runs horizontally across the centre and turns at a vertex (x_V, yd) into a 45-degree edge down
+  to a junction J. A vertical edge leaves the vertex upwards (tropical balancing).
+* On W = 1000..1019, yd = y_J - (x_V - x_J) in every width with a Y defect.
+* The below-cell is the cell that makes the Y0-Y1 and Y0-P0 contacts (sec. 2.3). So yd, like everything else, is set
+  by the contact network.
 
 ## 3. Recursion tests
 
 ### 3.1 Linear correlation with W' = round(lambda W) [measured, W 300..1210]
-Observables yd/L, pd/L, b - beta L, delta = c - hL, MY excess. Over W 300..1210, max |r| over the 5x5 matrix: 0.055 for
-W' = round(lambda W) (n = 827), 0.051 for round(lambda L) - 1, 0.059 for round(W/lambda) (n = 330), 0.095 for
-round(mu W) (n = 82); controls W-1, W-2 give |r| up to 0.52. So the top-level centre data at lambda W carry no linear information about those at W.
+* Observables: yd/L, pd/L, b - beta L, delta = c - hL, MY excess.
+* Max |r| over the 5x5 matrix:
+  - 0.055 for W' = round(lambda W) (n = 827);
+  - 0.051 for round(lambda L) - 1;
+  - 0.059 for round(W/lambda) (n = 330);
+  - 0.095 for round(mu W) (n = 82).
+* Controls: W-1 and W-2 give |r| up to 0.52.
 
 ### 3.2 Collision certificates [cert, given the table] (`recur_tests.py`)
 Output at W from input at W' = round(lambda W). Each excluded class has an explicit witness pair.
-* c(W) - floor(hL) <- (c - floor(hL))(W'), W mod m, for m = 1, 2, 4, 12: EXCLUDED.
-* [yd(W) = 0] <- ([yd(W') = 0], [pd(W') = 0], W mod m), m = 1, 2, 4, 12: EXCLUDED.
-* c(W) - c(W-1) <- (the two increments of c at W', W mod 2): EXCLUDED.
-* yd(W) <- (yd(W'), W mod 2): EXCLUDED. MY(W) - T(round(beta L)) <- (same at W', W mod 2): EXCLUDED.
-* MY(W) <- (MY, b, yd, pd, c)(W'), W mod 2: NOT excluded. The inputs never repeat, so the test is vacuous.
-That is the limit of collision certificates: any input carrying about log W bits never repeats. Classes with inputs
-that carry W-scale information need a structural (not collision) argument.
+* EXCLUDED:
+  - c(W) - floor(hL) <- (c - floor(hL))(W'), W mod m, for m = 1, 2, 4, 12;
+  - [yd(W) = 0] <- ([yd(W') = 0], [pd(W') = 0], W mod m), for m = 1, 2, 4, 12;
+  - c(W) - c(W-1) <- (the two increments of c at W', W mod 2);
+  - yd(W) <- (yd(W'), W mod 2);
+  - MY(W) - T(round(beta L)) <- (the same at W', W mod 2).
+* NOT excluded: MY(W) <- (MY, b, yd, pd, c)(W'), W mod 2. The inputs never repeat, so the test is vacuous.
+* This is the limit of collision certificates: inputs carrying about log W bits never repeat. Such classes need a
+  structural argument instead.
+* Bottom-up with Beatty digits: level k <- (level k+1, floor(s L) for the fitted slopes s of level k), with offset 0.
+  Excluded at k = 1..4, but only for those slopes and that offset, so this is a weak negative.
 
-### 3.3 Cell-level self-similarity of the corner fails [cert] (`corner_cert.py`)
-Lap v is unchanged by adding any harmonic integer function (a x + b y + k xy), so "v_W' = v_W + affine + k xy on the
-corner square of side r" is exactly "Lap v_W' = Lap v_W there". For W = 1000: max over W' in [450, 700] of the
-agreement radius is 25 (at W' = 518, 519; round(lambda W) = 520). Neighbouring widths agree much further: r(1000,
-1001..1003) = 73, r(1050, 1051) = 102, r(1150, 1149) = 113. So the corner configuration is NOT the same at W and
-lambda W beyond 25 cells. The webs (fractal regions) look alike; the difference is in the defect lines inside the
-uniform pieces, i.e. in the integer data of sec. 2.
+### 3.3 Cell-level self-similarity of the corner fails [cert] (`corner_cert.py`, about 3 min)
+* Lap v is unchanged by adding any harmonic integer function (a x + b y + k xy). So
+  "v_W' = v_W + affine + k xy on the corner square of side r" is exactly "Lap v_W' = Lap v_W there".
+* W = 1000: the maximum over W' in [450, 700] of the agreement radius is 25, at W' = 518 and 519
+  (round(lambda W) = 520). Witness: (y, x) = (9, 26), with values 0 vs 1.
+* Neighbouring widths agree further: r(1000, 1001..1003) = 73.
+* The webs look alike between W and lambda W. The difference is in the defect lines inside the uniform pieces.
 
-### 3.4 Piece-level renormalisation [measured hit rates; cert for the excluded maps] (`ladder_tests.py`)
-* W-renormalisation: tangent(Y_k)(W) = tangent(Y_{k-1})(W') for some |W' - round(lambda W)| <= 12:
-  Y1 0/759, Y2 50/733, Y3 407/702, Y4 474/574, Y5 318/318; P1 0/777, P2 65/749, P3 381/635, P4 449/546, P5 333/333
-  (table 200..1210).
-  Exact piece identity under W -> lambda W holds only deep in the corner, where the integers are small. The high rate
-  there is not strong evidence: a slowly varying small integer matches somewhere in a 25-wide window by chance.
-  At level 1 an exact identity is impossible for large W anyway: it would force W'/W -> a_1/a_0 = 0.587 and
-  W'/W -> b_1/b_0 = 0.545 at the same time [proved, given the measured linear growth of the slopes].
-* Same-W ladder maps. "Shallower from deeper" (Y_k <- Y_{k+1}, P_k <- P_{k+1}, with or without W mod 2) is EXCLUDED at
-  every level. "Deeper from shallower" (Y_{k+1} <- Y_k) is excluded at every level k <= 4, and so is the joint map
-  (Y_{k+1}, P_{k+1}) <- (Y_k, P_k) for k = 2, 3, 4 (on 200..884 it had looked consistent for k = 2, 4; more data broke
-  it). k = 0, 1: no repeats, not excluded. So the tangent-cell slopes of one level do not determine the next level's:
-  the extra information is in the defect offsets between cells (sec. 2.3).
-* Rounding offsets: x_{k+1} - lambda x_k for the slopes spans 3-4 units at levels 1-3 (Y contacts, P transverse
-  slopes) and under 1.6 at level 4. So no "x_{k+1} = round(lambda x_k + const)" rule at the levels that matter.
+### 3.4 Piece-level renormalisation [measured hit rates; cert for the exclusions] (`ladder_tests.py`, table 3..1479)
+* (A) Hit rate of tangent(Y_k)(W) = tangent(Y_{k-1})(W') for some |W' - round(lambda W)| <= 12:
+
+  | level k | Y | P |
+  |---|---|---|
+  | 1 | 0/1299 | 17/1347 |
+  | 2 | 117/1173 | 152/1245 |
+  | 3 | 621/1082 | 611/1020 |
+  | 4 | 703/861 | 682/847 |
+  | 5 | 536/542 | 556/556 |
+
+  - Exact piece identity under W -> lambda W holds only deep in the corner, where the integers are small. A slowly
+    varying small integer matches somewhere in a 25-wide window easily.
+  - At level 1 exact identity is impossible for large W [proved, given the measured linear growth of the slopes]. It
+    would force W'/W -> a_1/a_0 = 0.587 and W'/W -> b_1/b_0 = 0.545 at once.
+* (B) Same-W maps.
+  - "Shallower from deeper" (Y_k <- Y_{k+1}, P_k <- P_{k+1}, with or without W mod 2): EXCLUDED at every level.
+  - "Deeper from shallower" using tangent cells only: EXCLUDED, including the joint (Y, P) map for k = 2..4.
+  - With all cells it is consistent (sec. 2.4 D).
+* (C) **Literal conjecture form.** For W >= 600, is there one W' in [0.42W, 0.68W] whose ladder at levels >= k0 - 1
+  equals the ladder of W at levels >= k0?
+
+  | k0 | tangent cells | all cells |
+  |---|---|---|
+  | 2 | 0/880 | 0/880 |
+  | 3 | 2/880 | 0/880 |
+  | 4 | 271/880 | 70/880 |
+  | 5 | 687/712 | 606/712 |
+
+  So "the deep ladder at W is the ladder at some smaller width" is false from level 3 up [cert on the extracted
+  cells; the tangent-cell column is robust to extraction].
+* Rounding offsets x_{k+1} - lambda x_k span 3-4 units at levels 1-3. There is no "x_{k+1} = round(lambda x_k + const)"
+  rule at the levels that matter.
 
 ### 3.5 No Pisot base among the natural ones [cert: `algebra.py`; consequence cited]
-Exact minimal polynomials: lambda: 7x^3 - 10x^2 + 11x - 4; 1/lambda: 4x^3 - 11x^2 + 10x - 7 (conjugates of modulus
-0.9539); mu: 7x^3 - 26x^2 + 27x - 4; 1/mu: 4x^3 - 27x^2 + 26x - 7; tau: 2x^3 - x^2 - 3x - 2; tau^2:
-4x^3 - 13x^2 + 5x - 4; 2 tau: x^3 - x^2 - 6x - 8 (conjugates of modulus 1.527). So 1/lambda, 1/mu, tau, tau^2 are not
-algebraic integers, and 2 tau is an algebraic integer but not Pisot. [cited, to be verified by the librarian:
-Berend-Frougny 1994, normalisation in base beta is computable by a finite automaton iff beta is Pisot.] So a
-recursion of the form "finite transducer reading the beta-expansion of W" does not exist for these bases.
-This does not exclude recursions that iterate W -> round(lambda W) with carries, Ostrowski-type numerations, or
-transducers with unbounded counters. Also relevant to L28's K7: Z[tau] is not a lattice (tau is not integral).
+* Exact minimal polynomials:
 
-## 4. Reading of the data, and next steps
+  | number | minimal polynomial | note |
+  |---|---|---|
+  | lambda | 7x^3 - 10x^2 + 11x - 4 | |
+  | 1/lambda | 4x^3 - 11x^2 + 10x - 7 | conjugates of modulus 0.9539 |
+  | mu | 7x^3 - 26x^2 + 27x - 4 | |
+  | 1/mu | 4x^3 - 27x^2 + 26x - 7 | |
+  | tau | 2x^3 - x^2 - 3x - 2 | |
+  | tau^2 | 4x^3 - 13x^2 + 5x - 4 | |
+  | 2 tau | x^3 - x^2 - 6x - 8 | monic; conjugates of modulus 1.527 |
 
-* Information flow: going down the ladder the integers shrink by about lambda per level and the deeper data look like
-  a coarse function of the shallower data. Going up, each level needs about one "digit" of new information. The top
-  level is (W, c, Y_0's transverse slope, ...) because P_0 touches the side wall at y = c + 1. So any recursion that
-  computes c from W must find the closing constraint that fixes those top digits. That is the open problem in a
-  sharper form.
-* The contact rules turn the question into: what fixes the one free integer per level (and the defect offsets)?
-  Candidates: contacts with the seam pieces between the P and Y ladders, and the x<->y near-symmetry of deep pieces.
-  If those close the system, the ladder is a chain of O(log W) local integer problems, which is the polylog algorithm.
-* Next: (0) find the remaining equations (contacts across the P/Y seam) and test whether they determine the free
-  integer per level; (1) finish the contiguous table to 2964 (running) and add 1..199; (2) pin down the joint ladder map
-  (Y_k, P_k) -> (Y_{k+1}, P_{k+1}) exactly where it is a function, and characterise the exceptions; (3) trace the
-  tropical edges entering Y_0 (J and the vertical edge) back to the ladder pieces they come from, to see whether
-  yd and b depend on a bounded chain of pieces; (4) pre-register predictions only once a candidate fits the whole
-  table.
+* So 1/lambda, 1/mu, tau and tau^2 are not algebraic integers, and 2 tau is an algebraic integer but not Pisot.
+* [cited, being verified by the librarian] Berend-Frougny 1994: normalisation in base beta is computable by a finite
+  automaton iff beta is Pisot.
+* So a recursion of the form "finite transducer reading the beta-expansion of W" does not exist for these bases. This
+  does not exclude recursions that iterate W -> round(lambda W) with carries, Ostrowski-type numerations, or
+  transducers with counters.
+* Also relevant to L28's K7: Z[tau] is not a lattice, because tau is not integral.
+
+## 4. Next steps
+1. Finish the table to 2964 and rerun everything on it.
+2. Gap webs. In the quadrilateral gap (Y_k, Y_{k+1}, P_{k+1}, P_k), extract the largest web pieces (periodic textures;
+   at W = 1000 their local period lattices have covolume 4, 9, 12, 16, 25, ...). Test whether their integer data plus
+   the contact rules fix the free integer per level. This is the Farey seam of L10/L12 in integer form.
+3. If a closed set of local equations appears, solve it level by level. Pre-register c(W) for unseen W, including
+   28800, before computing. Then prove the equations.
+4. The contact rules (R1, R2, ladder contact graph) are local equations for L29's piece-level system. Relay suggested.

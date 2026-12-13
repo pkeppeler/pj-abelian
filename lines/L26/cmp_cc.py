@@ -53,6 +53,28 @@ def cj(x, here):
         if k >= 3 or (cent and k >= 2): return True
     return False
 
+def so_generic(W, F, x, here, par):
+    """L21's (SO) refinement: some piece X with x ∈ int X, X generic (or a level-0 tile, which is generic), x a junction
+    (k >= 3) or the centre (k >= 2) of X, A a subtile of X owning two squares at x, and F on A's tower at x (F = A or a
+    descendant of A owning exactly A's squares at x), with F's own decomposition splitting them."""
+    sq = sqs_at(x)
+    ownF = {z for z in sq if z in F[3]}
+    for X in here:
+        if X[0][0] <= 1 or kind_of(W, X[0]) != "gen": continue
+        inn, bd = interior_boundary(X[3])
+        if x not in inn: continue
+        nd = [k for (k, lb) in subs_of(X)]
+        k = sum(1 for kk in nd if x in interior_boundary(kk[3])[1])
+        D = X[1]; cent = D[0] % 2 == 0 and D[1] % 2 == 0 and x == (D[0] // 2, D[1] // 2)
+        if not (k >= 3 or (cent and k >= 2)): continue
+        for A in nd:
+            ownA = {z for z in sq if z in A[3]}
+            if ownA != ownF: continue
+            c = F
+            while c is not None and (c[0], c[1], c[2]) != (A[0], A[1], A[2]): c = par[id(c)]
+            if c is not None: return True
+    return False
+
 def ptype(x, tops):
     """type of x for the K2 / (M) proofs: web point (on the boundary of a level-0 tile), k = 2 non-centre point of a
     level-0 tile (a K2 point), junction / centre (k >= 3, or the centre), or interior to a level-1 subtile."""
@@ -138,6 +160,7 @@ def main():
                                     st["  lca(F, P): %s" % lca_type(W, F, P, x, par)] += 1
                                     labs = [lb for (k, lb) in subs_of(F) if any(z in k[3] for z in sqs_at(x) if z in F[3])]
                                     st["  F's two subtiles at x: %s sign" % ("same" if len(labs) == 2 and labs[0][1] == labs[1][1] else "opposite")] += 1
+                                    st["  (SO) generic X: x is a junction/centre of a GENERIC piece X whose two-square subtile's tower splits at F: %s" % so_generic(W, F, x, at_x(pieces_at, x), par)] += 1
                                     st["  (CJ) x is an interior junction (k >= 3) or the centre (k >= 2) of some piece: %s" % cj(x, at_x(pieces_at, x))] += 1
     for k in sorted(st): print("  ", k, st[k])
     for e in ex: print("occupied corner placement", e)
