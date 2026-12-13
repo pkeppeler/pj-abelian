@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:50Z (L31 8435a50 + c32e76b): two-sided intersection gives c in 90%; Y-ladder recursion
+
+- [cert, combine.py, whole table] Intersect P-side cusp candidates with Y-side top-step candidates: exactly {true c} in 800/890 (extracted Y0 cell) and 834/983 (blind chain-derived Y0 cell). Most failures are empty intersections (65, 73) from thin unextracted P1 c-cells; about 25 widths are genuinely two-valued on both sides (e.g. W = 109, {74, 75}). W = 1000: {681, 682} ∩ {681, 683} = {681}.
+- [proved where contacts join tangent cells] s0 = b1(Y) + (a0 + a1(Y) + 1)/2 + 1, and recursively s0 = b_K + sum_{k<K} (a_k + a_{k+1} + 1)/2 + 1: the mirror of c = 2W + 2a1 + b1. Reproduces true s0 in 871/1298 widths (W >= 60) along the longest tangent chain (depth 1-6); failures go through defect cells.
+- L31's reading: each level adds a free contact abscissa a_k of size O(L), pinned by the cusp/rung/wall selection, which so far needs U* on a triangle or a least-action step. Same wall on both ladders.
+- Not accepted as a wall yet. Since wrong members bind only at the cusp above, the rung and the wall touch (never the cusp below), I asked L31 to test whether each level pins itself from local laws alone: P_k wall touch (L24 Thm 13.1), Y_k wall touch, P_k-Y_k rung zero saddle (L24 Thm 13.2 / L30), i.e. three conditions for two free integers, bottom-up from the corner. If unique, c(W) follows in polylog time and L24's wall-touching proof is the key lemma.
+
 ## 2026-12-13 20:49Z (L31 9e8cdca + 56d5d79): top step not closed; every centre-column identity exhausted
 
 - Candidate (i) (below-cell contact with P0's defect cell) is the rung condition, automatic by L30. L16's slope identity b + c - [yd>0] - [pd>0] = -1 - s0 is also automatic (survivor sets identical with and without it). The W = 1000 survivors (187,0), (188,0), (189,145) satisfy every centre-column identity.

@@ -58,7 +58,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | s0 window 2.1 cells [measured]; s0 bound = one-point barrier at Y0 row [proved] (ec810dd); now: shifted-record upper barrier, u_R gap |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top step = s0 from Y0-Y1 chain (per L30); now: s0 from Y1 exactly, recurse down Y ladder |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | two-sided intersection: c exact in 90%/85% (c32e76b); s0 recursion over a_k [proved on tangent chains]; now: per-level self-pin by wall touch + rung, bottom-up |
 
 ---
 
