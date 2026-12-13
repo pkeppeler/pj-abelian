@@ -159,4 +159,28 @@ Measured: K <= 1 for every W computed (sec. 3.2), and |v(xc,y*) - Q(y*)| / L is 
 * Conclusion: **no proved O(1) bound.** The best proved statements are c(W) nondecreasing, c < L/sqrt2 + 1, and c/W -> h
   (conditional). The reduction lemma says exactly what is missing: an O(L) pointwise error at one axis point.
 
+### 4.4 Comparison lemma (suggested via the orchestrator, after Melchionna Lemma 4.4) [proved]
+Write s_f = 2 + Lap f (the box/half-strip configuration of sec. 2), on a finite region Y with outer boundary dY.
+Call f *recurrent on Y* if no nonempty A in Y has s_f(p) < deg_A(p) for all p in A (deg_A = number of neighbours in A,
+the full graph degree being 4). This is the forbidden-subconfiguration test.
+* **Lemma C.** If s_v <= 3 on Y and o is recurrent on Y, then max_Y (o - v) <= max_dY (o - v).
+  Proof: let M = max_Y (o - v) > max_dY (o - v) and A = {p in Y : (o-v)(p) = M}. For p in A, every neighbour outside A
+  (including the dY ones) has o - v <= M - 1, so Lap(o - v)(p) <= -(4 - deg_A(p)). Then
+  s_o(p) <= s_v(p) - 4 + deg_A(p) <= deg_A(p) - 1. So A is forbidden for o, a contradiction. The same argument with
+  the roles swapped needs v recurrent on Y and s_o <= 3.
+* **Lemma P is the recurrence of v.** Lemma P (sec. 2) says v_inf is least iff no A in {v >= 1} has
+  deg_A(p) >= 3 + Lap v(p) = s_v(p) + 1 for all p in A. That is exactly "v is recurrent on {v >= 1}". So both
+  directions of Lemma C hold for v_inf on any Y in {v >= 1}. Recurrence restricts to sub-regions, so the suggestion
+  that the comparison holds on any sub-region is correct.
+* **What (N1) reduces to.** v_inf(xc, y*) is pinned to within C0 L if there are two explicit integer barriers:
+  - an upper one o+ with Lap o+ <= 1, o+ >= g on row 0 and o+ >= 0 on the sides (no recurrence needed, since v is least);
+  - a lower one o- that is recurrent on a box Y (rows 1..m, columns 1..W) and is <= 0 on the sides and bottom of dY and
+    <= g on row 0 (Lemma C, since v >= 0 and s_v <= 3);
+  - both within C0 L of Q at the one axis point.
+  Lemma C removes one difficulty: the lower barrier does not need to know v on an interior boundary. It does not remove
+  the main one (sec. 4.3). Each barrier is a global integer object, within O(L) of L^2 u* at the axis. As argued there,
+  that needs lattice pieces glued along defect lines. A small region Y around the P0 patch does not help on its own:
+  its boundary passes through cells where v is unknown, and bounding v there to O(L) is the same problem again.
+  I did not construct either barrier. **Status: Lemma C proved; (N1) still open.**
+
 <!-- data sections appended below -->
