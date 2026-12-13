@@ -61,8 +61,9 @@ def parse_fig(path):
                                                       for y in range(int(min(ys)), int(max(ys)) + 1) if inside((x, y))}
     return T
 
+Q2_SLOTS = (2, 3)   # (centre, parent) of Q2 in slot labels; M34 mirror: (3, 2)
 def match(tri):
-    D0, Di = 2, 3
+    D0, Di = Q2_SLOTS
     vi0, v0i = V[(Di, D0)], V[(D0, Di)]
     for (X, Y, Z) in itertools.permutations(tri):
         (cX, oX), (cY, oY), (cZ, oZ) = pc[X], pc[Y], pc[Z]
@@ -72,7 +73,7 @@ def match(tri):
     return None
 
 def main():
-    K = int(sys.argv[1]); fig = sys.argv[2] if len(sys.argv) > 2 else __file__.rsplit('/', 1)[0] + '/fig_tile5_adjacency.txt'
+    K = int(sys.argv[1]); fig = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else __file__.rsplit('/', 1)[0] + '/fig_tile5_adjacency.txt'
     bad = []
     # Q4S4
     ok = pc["S4+"][1] == pc["Q4-"][1]; print("Q4S4: S_4^+ = Q_4^- as an identity:", ok); ok or bad.append("Q4S4")
@@ -85,7 +86,7 @@ def main():
             return units[C]
         return quads[C]
     for q in sorted(quads.values(), key=lambda q: q.C[0]): AO.build(q, get, Counter())
-    nval = 0
+    nval = 0; NV = Counter()
     def ev(lin, q):
         v21, v32, _ = q.v
         z21 = complex(*v21); z32 = complex(*v32)
@@ -93,8 +94,12 @@ def main():
         return (round(2 * z.real), round(2 * z.imag))     # doubled
     for q in quads.values():
         cs = sorted(p[0] for p in q.P)
-        if any(p[0] <= 1 for p in q.P): continue                   # generic scope (no line, no unit)
-        if not (q.P[0][0] > q.P[1][0] > q.P[2][0]): continue       # Annals' normalisation as in q's slot order
+        rr = [p[0] for p in q.P]                                   # generic scope (no line, no unit; --unit: one unit, c0 > 4)
+        if 0 in rr or rr.count(1) > ("--unit" in sys.argv) or (rr.count(1) == 1 and rr[0] <= 4): continue
+        ann = q.P[0][0] > q.P[1][0] > q.P[2][0]                    # Annals' normalisation as in q's slot order
+        mir = q.P[0][0] > q.P[2][0] > q.P[1][0]                    # M34: transposed order (mirror circles)
+        if not (ann or ("--mirror" in sys.argv and mir)): continue
+        orient = ("Annals order" if ann else "mirror") + (", one unit parent" if 1 in rr else "")
         Q1 = quads[q.P[0]]
         sub1 = {u_["lab"]: u_ for u_ in q.subs}
         for sgn, T1lab in (("+", (1, "+")), ("-", (1, "-"))):
@@ -106,15 +111,15 @@ def main():
                 # (C4, C2, C3), and Def. 7.1 is invariant under cyclic relabelling, so map by circle identity
                 C4 = [P for P in Q1.P if P not in q.P][0]
                 cyc = [Q1.P[(Q1.P.index(C4) + r) % 3] for r in range(3)]
-                if cyc != [C4, q.P[1], q.P[2]]: bad.append(("Q1 not cyclic (C4, C2, C3)", q.C)); break
+                if cyc != [C4, q.P[1], q.P[2]]: bad.append(("Q1 not cyclic (C4, C2, C3)", orient, q.C)); break
                 circ = {C4: 4, q.P[1]: 2, q.P[2]: 3}
                 i = circ[u_["C"]]
                 nm = ("Q" if sgn == "+" else "S") + "%d%s" % (i, u_["lab"][1])
                 Dpiece = (u_["P"].D[0] + 2 * (t1["t"][0] + u_["t"][0]), u_["P"].D[1] + 2 * (t1["t"][1] + u_["t"][1]))
                 real = (Dpiece[0] - q.D[0], Dpiece[1] - q.D[1])
-                if ev(pc[nm][1], q) != real: bad.append(("VAL", q.C, nm, ev(pc[nm][1], q), real))
-                nval += 1
-    print("VAL: %d piece offsets compared with the real Def. 9.3 placements" % nval)
+                if ev(pc[nm][1], q) != real: bad.append(("VAL", orient, q.C, nm, ev(pc[nm][1], q), real))
+                nval += 1; NV[orient] += 1
+    print("VAL: %d piece offsets compared with the real Def. 9.3 placements" % nval, dict(NV))
     # FIG + TRI
     if fig.endswith(".tikz"):
         T = parse_fig(fig)
