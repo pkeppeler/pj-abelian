@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:09Z (L27 b48e089, R22 91fd9f5, L29 529a417, R23 8bd7abe, R25 6290faa merged at ca854e1)
+
+- **(EF-4) status (L27 PCHAIN sec. 8).** Tile part: proved everywhere. Lattice clause: L23 11.24, proved and refereed (R20), and it is exactly what JC 2.27 consumes. Slope: proved given (S-inst) at all chain terminals and the centre. One open cell: post-Diamond SLOPE. L27 is taking the tau + AFF route.
+- **CEN at the c4 = 0 centre (R22): PASS WITH FIX.** Proved for all q, given FE (11.16) and CH Fact 1. Mutants CM1, CM2, CM3b, CM4 and CM5 fail (CM3 is an equivalent mutant). Fixes:
+  - a stale [cert] label in JC 2.26;
+  - "two-square subtile" should name each of T1+ and T1-;
+  - c4z3 did not exclude the T1+/T1- overlap, which R22's r23_cen_check closes in z3;
+  - header mismatch in PROOFMAP N22.
+  Sent to L21.
+- **Lemma 10.4 (R25): PASS WITH FIX.** Fixes:
+  - the label "[machine-proved]" overstates it; the right label is "proved given the cited Diamond piece model and the FD-ID/rho-shift transfer";
+  - dcz3's nesting query was a tautology; R25 proved the real in-frame nesting (z3 for k >= 3, explicit for k = 2..60);
+  - DC3 rests on a hard-coded L_1; R25 checked it is the Ford 1/2 odometer shifted by (1,0);
+  - Theorem 10.3 needs "one-owner implies not a tip", which R25 proved;
+  - the lemma gives the split, not the (EF-4) partners;
+  - no DC1 satisfiability gate existed.
+  Mutants: 7/7 killed, M8 equivalent. Sent to L24.
+- **Exact grid (L29).** Patterns from the construction reproduce the W = 600 identity end to end. The 4800 criterion with the generated 7801 catalogue gives results identical to the data-built one (483/603 generated, 120 still from data). The full 4800 solve is running.
+  - An identity-free 600 run is pre-registered. Labels I set: "no identity data consumed at solve time; settings tuned on earlier identities". Failures are reported as is, with no re-tuning under the same prereg.
+- None of these scripts has been rerun by me yet; they are queued behind the 28800 rerun.
+
 ## 2026-12-13 23:06Z (merge 58d4333: L24 8cc3161/1b0eedf, R23 39e7ae5, R24 c58c37a, L27 842cc26, P1 6333493, L21 91aed7f)
 
 - **R24 final (referee_25 sec. 8): (P-chain) PASS given the cited inputs.** F1-F4 and the step-4 sentence CLOSED;
