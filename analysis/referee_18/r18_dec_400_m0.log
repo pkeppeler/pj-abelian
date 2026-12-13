@@ -1,0 +1,46 @@
+K = 400 classes [0] (all C0 with a unit parent)
+   (0, 'Ford', 'LSTAR consecutive pairs, endpoints included', True) 76
+   (0, 'Ford', 'MUT wrong diagonal: rebuilt sequence is not its string (mutant killed)', True) 76
+   (0, 'Ford', 'PIECE interior tiles are the unique unit pieces on their squares, circle C_i', True) 76
+   (0, 'Ford', 'STEP every pair is +-(v,a)(P,C_i), P in {lines, U}', True) 76
+   (0, 'Ford', 'STR rebuilt sequence = unique delta-graph string', True) 76
+   (0, 'Ford', 'c0 > 4 pair equal to a c0 = 4 base pair of the hierarchy', False) 684
+   (0, 'Ford', 'delta = v(U,C_i)', 'C_i above C0', (1, -1)) 38
+   (0, 'Ford', 'delta = v(U,C_i)', 'C_i below C0', (1, 1)) 38
+   (0, 'Ford', 'pairs created at a quadruple with c0 = 4') 152
+   (0, 'Ford', 'pairs created at a quadruple with c0 > 4') 684
+   (0, 'Ford', 'strings with a pair created at c0 > 4', False) 4
+   (0, 'Ford', 'strings with a pair created at c0 > 4', True) 72
+   (0, 'generic', 'LSTAR consecutive pairs, endpoints included', True) 260
+   (0, 'generic', 'MUT wrong diagonal: rebuilt sequence is not its string (mutant killed)', True) 260
+   (0, 'generic', 'PIECE interior tiles are the unique unit pieces on their squares, circle C_i', True) 260
+   (0, 'generic', 'STEP every pair is +-(v,a)(P,C_i), P in {lines, U}', True) 260
+   (0, 'generic', 'STR rebuilt sequence = unique delta-graph string', True) 260
+   (0, 'generic', 'c0 > 4 pair equal to a c0 = 4 base pair of the hierarchy', False) 1312
+   (0, 'generic', 'delta = v(U,C_i)', 'C_i above C0', (1, -1)) 130
+   (0, 'generic', 'delta = v(U,C_i)', 'C_i below C0', (1, 1)) 130
+   (0, 'generic', 'pairs created at a quadruple with c0 = 4') 2136
+   (0, 'generic', 'pairs created at a quadruple with c0 > 4') 1312
+   (0, 'generic', 'strings with a pair created at c0 > 4', True) 260
+   (0, 'pairs total') 4692
+   (0, 'two unit parents', 'LSTAR consecutive pairs, endpoints included', True) 48
+   (0, 'two unit parents', 'MUT wrong diagonal: rebuilt sequence is not its string (mutant killed)', True) 48
+   (0, 'two unit parents', 'PIECE interior tiles are the unique unit pieces on their squares, circle C_i', True) 48
+   (0, 'two unit parents', 'STEP every pair is +-(v,a)(P,C_i), P in {lines, U}', True) 48
+   (0, 'two unit parents', 'STR rebuilt sequence = unique delta-graph string', True) 48
+   (0, 'two unit parents', 'c0 > 4 pair equal to a c0 = 4 base pair of the hierarchy', False) 312
+   (0, 'two unit parents', 'delta = v(U,C_i)', 'C_i above C0', (1, -1)) 24
+   (0, 'two unit parents', 'delta = v(U,C_i)', 'C_i below C0', (1, 1)) 24
+   (0, 'two unit parents', 'pairs created at a quadruple with c0 = 4') 96
+   (0, 'two unit parents', 'pairs created at a quadruple with c0 > 4') 312
+   (0, 'two unit parents', 'strings with a pair created at c0 > 4', True) 48
+first uncovered example per class/kind (C0, C_i, pair index, origin circle):
+   (0, 'Ford') ((9, (17, 12)), (1, (1, 2)), 'pair', 0, 'created at', (9, (17, 12)))
+   (0, 'generic') ((28, (49, 20)), (1, (1, 0)), 'pair', 4, 'created at', (9, (17, 6)))
+   (0, 'two unit parents') ((12, (17, 12)), (1, (1, 0)), 'pair', 0, 'created at', (12, (17, 12)))
+violations: 0
+RESULT PASS
+
+real	3m41.080s
+user	3m35.896s
+sys	0m4.026s
