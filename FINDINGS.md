@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:57Z (L24 e871a1e, L27 359b055; reruns)
+
+- **L24, LAP 13.8 (wallpin.py, 4800).** The question "is wall touching equivalent to k_v-minimality?" is empty: k_v = 0 holds automatically, because records are normalised to F = U* on owned cells. Informative replacement: lower one record by 1 on its own domain. Result: inadmissible for 91/91 wall records even after discounting the wall (90/91 fail off the wall column). So each wall record's constant is pinned by its contacts with neighbouring pieces, not by the wall. Wall touching is an independent fact [cert 91/91], with proof open. Next: a level-indexed implication from the ladder chain's zero-saddle contacts plus where the chain meets the wall, composable with L31's bottom-up self-pin test.
+- **L27, W2 10.4 (dug_explore.py, 600).** At split tips of Diamond subtiles in DUg circles, the two outside squares are: both outside T0 (88), in one generic subtile (88), or one outside plus one in another subtile (160). Never two different subtiles (0). So a split tip is never a junction [cert 600]. The obstacle to a z3 proof is that the DUg subtiles are generic tiles, not balls. Next: depth-2 encoding (X's own D_k- and U-pieces near the tip, affine in n), with a cell-for-cell footprint check committed before any z3 run.
+- **Clean reruns (IDENTICAL to committed logs):** R16 r17_conj 600, r17_conj_sym, r17_t6lit 600; L23 annals_79 600 (current version). Still running: L21 ford_base 600, L27 ddu_z3 1500.
+
 ## 2026-12-13 20:55Z (R16 7084017; L23 5806e40/1c1e5b8/2dbf840; L27 a5fe54c; L21 1af369a/ae0587d)
 
 **R16, referee_17 (tasks 1-2).**
