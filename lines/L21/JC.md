@@ -1552,20 +1552,20 @@ is equivalent to:
 > **(B-F)** the world direction at x (the unique translate A + u owning the other two squares) is the line direction,
 > u = ±v(L, C_A).
 
-[cert c <= 600] (B-F) holds at every Ford-A junction (1,280; no exception). The unique-direction part, (W2) at
+[cert c <= 600] (B-F) holds at every Ford-A junction (1,240; no exception). The unique-direction part, (W2) at
 level 0, holds there too.
 
 **Lemma (slot-1 Ford A forces c4 = 0) [proved].** Suppose A = T1± is Ford (C1 has a line parent L). C1's parents are
 {C2, C3, C4}, and C2, C3 are parents of the generic X, so they are not lines. Hence L = C4 and c4(X) = 0. Data
 (c <= 600): slot-1 Ford A occurs 216 times, all with c4 = 0 (X's parents FFF 136, FFU 80). Slot 2/3 Ford A occurs both
-with c4 = 0 (216) and with c4 > 0 (848; X's parents FFg, FUg, Fgg, DFg, DFU).
+with c4 = 0 (216) and with c4 > 0 (808; X's parents FFg, FUg, Fgg, DFg, DFU).
 
 **Where x sits on A** (A's block corner = 0, side q; A's Farey parents q1 > q2):
 
 | case | split at A? | x - corner(A) |
 |---|---|---|
 | centre (c4 = 0), 216 | split, same-sign, at A | (0 or q, q1 or q2) or (q1 or q2, 0 or q): a side point at offset q1 or q2, i.e. the E2/E4 positions of L23 10.14, 27 per position |
-| slot 2/3 Ford A, c4 = 0 (216) and c4 > 0 (848) | split, same-sign, at A | the same eight seam-end positions only |
+| slot 2/3 Ford A, c4 = 0 (216) and c4 > 0 (808) | split, same-sign, at A | the same eight seam-end positions only |
 | slot 1 Ford A (c4 = 0 only), 216 | one-owner at A (word FF); split one level down (L24 10.5) | a line-facing side point at another offset (208), or at q1/q2 (8) |
 
 So the centre clause and the slot 2/3 Ford clause say: **x is a same-sign seam end of A**, at one of the eight
@@ -1580,7 +1580,7 @@ explicit positions. The slot-1 clause is the weaker "line-facing side point" of 
   configuration of squares in two parameters. That is the same kind of statement as L24's fcz3 (z3, all q1, q2). So
   for c4 = 0 the clauses reduce to a **finite symbolic pattern table**, the one above, provable by the fcz3 route.
   Not yet done.
-- **c4 > 0 Ford A (slots 2/3, 848 cases)**: B or C is generic (X's parents FFg, FUg, Fgg, DFg, DFU), so the
+- **c4 > 0 Ford A (slots 2/3, 808 cases)**: B or C is generic (X's parents FFg, FUg, Fgg, DFg, DFU), so the
   configuration is not explicit. I see no AFF/unipotence family here: X ranges over a multi-parameter set. This part
   stays [cert to 600] and would need the vertex-level 7.3 induction, like (R1-base).
 
