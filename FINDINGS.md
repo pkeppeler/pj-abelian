@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:10Z (L8 0a1553b, CI 49118048172 green, merged): verified reflective checker core (M1); about 50x faster leaves
+
+- **SandpileL8/Checker/.** Every computation is a Bool function on Int/Nat data, run by `decide +kernel`, with soundness proved once:
+  - Z[tau] signs, with tau enclosed to 1e-40;
+  - the integer Bernstein transform and its bivariate tensor version;
+  - checkPos_sound, which is exactly L11's Cert2.positive rule including required and open edges, and checkNN_sound;
+  - dyadic cells by an integer Taylor shift, and certificate trees of bisections;
+  - reduction mod the cubic, exact in Z[sigma] with sigma = 2 tau, where ev is proved a ring homomorphism;
+  - reification of rational expressions with norm_sound.
+- **Fans.** ValidFan3 now requires strict fan-triangle and exterior orientations, matching the degenerate-fan fix. Heptagons are expressible.
+- **Axiom check.** 622 entries, all on standard axioms or a subset. No sorry, no native_decide. The CI axiom-check logic is unchanged.
+- **M2 early numbers** (local, commit pending): the 19 band-0 leaves take 0.21-0.85 s of kernel time each (0.49 s mean), against about 25 s before, so about 50x faster. The file builds in 17.5 s wall. Memory beyond the ~5 GB Mathlib import baseline is about 0.7 GB. Correction: the earlier 8.6 GB faithfulness figure included that baseline.
+
 ## 2026-12-13 14:09Z (L13 fd397f2 + 4e8f328, merged): all cited inputs hardened; largest remaining risk is C1(a) for gasket circles
 
 docs/citations_hardening.md lists, per item, the statement used, the published proof, the hardening, and the residual risk:
