@@ -1,0 +1,7 @@
+   one-owner, 1 exit(s) of T0 | CH (L* chain) found: False | with N = 0: False 1136
+   one-owner, 1 exit(s) of T0 | CH (L* chain) found: True | with N = 0: True 1164
+   one-owner, 2 exit(s) of T0 | CH (L* chain) found: False | with N = 0: False 88
+   one-owner, 2 exit(s) of T0 | CH (L* chain) found: True | with N = 0: True 1192
+   split, 1 exit(s) of T0 | CH (L* chain) found: False | with N = 0: False 360
+   split, 1 exit(s) of T0 | CH (L* chain) found: True | with N = 0: True 416
+K = 150 time 9.8s

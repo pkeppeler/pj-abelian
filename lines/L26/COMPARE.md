@@ -430,6 +430,8 @@ Then u_P(z) >= 0.
 | `cmp_flux.py K [DMAX]` | Lemma F0 at every seam end of L24's `seamend.py` enumeration and every SG configuration of `sginherit.py`; tables of sec. 3.2-3.3 | `cmp_flux_300.log` |
 | `cmp_sg.py K` | F0 at every SG configuration, generic and FD tiles (sec. 3.4) | `cmp_sg_300.log` |
 | `cmp_ls.py K [DMAX]` | LS at every two-exit configuration; the predicate φ (FD split step on the ancestor chain); sec. 6 | `cmp_ls_300.log` |
+| `cmp_ch2.py K [--fd]` | independent CH certificate via L25's L*-chains (sec. 9.5); needs lines/L25 | `cmp_ch2_300.log`, `cmp_ch2_fd_150.log` |
+| `cmp_sgm.py K [--fd]` | SG-CH: CH by global-extension values, telescoped level terms (sec. 9.3) | `cmp_sgm_300.log`, `cmp_sgm_fd_150.log` |
 | `cmp_recur.py K` | the naive "isolated defects" criterion for R(C) (fails: P = -2 occurs, adjacent P <= 0 points everywhere) | `cmp_recur_300.log` |
 | `cmp_cousin.py K [DMAX]` | GHOST: u_P at the two exits of one-square corners (the sec. 4.2 configuration); pair table for cousins | `cmp_cousin_150.log` |
 
@@ -552,6 +554,35 @@ exits individually anyway.
 - Wherever CH holds at an FD tile, the route gives u_S(y) = 0, which is the true value (2,572 evaluations).
 - So the route never yields a wrong value. It breaks exactly where it must. The FD web needs Annals Lemmas 4.2 / 4.6
   instead of (M), and the same is true here.
+
+### 9.5 Independent certificate of CH (`cmp_ch2.py`)
+
+Chains come from L25's combinatorial machinery (`lines/L25/l25common.py`, on the merged branch):
+- pieces are L25's placed records;
+- two pieces are linked iff they are L*-related (same circle, centroid difference in Λ_C \ {0}, slope difference
+  A_C λ: LAP Lemma 0) and their footprints meet;
+- chains are the connected components of that graph.
+No odometer values are used. cmp_sgm instead groups by global-extension values. The neighbour placements are
+±(v_i0, a_i0) from `annals_odo.vi0`. The N = 0 count is computed from labels: Ford levels whose squares at x lie in
+two subtiles of the same sign.
+
+| run | configuration (per exit) | CH found, N = 0 | CH not found |
+|---|---|---|---|
+| generic, c <= 300 (`cmp_ch2_300.log`) | one-owner, 1 exit | 8,368 | 0 |
+| | corner, per exit | 11,104 (= 5,552 × 2) | 0 |
+| | split | 1,152 | 0 |
+| FD control, c <= 150 (`cmp_ch2_fd_150.log`) | one-owner, 1 exit | 1,164 | 1,136 |
+| | corner, per exit | 1,192 | 88 |
+| | split | 416 | 360 |
+
+**Agreement with cmp_sgm (sec. 9.3).**
+- Generic: both find CH at all 15,072 configurations (20,624 exit evaluations), so 0 disagreements.
+- FD control: the failure counts coincide category by category: 1,136 one-exit; 88 corner exits (cmp_sgm's 44 + 44
+  single-exit misses among its 144 corners); 360 splits.
+- Wherever CH holds, N = 0 in both.
+
+Where the two searches differ: cmp_ch2 uses only L*-links between pieces whose footprints meet, so its chains are
+the ones Lemma 0 produces. That is the form a proof of CH (L27) has to produce.
 
 ### 9.4 What this does and does not settle
 
