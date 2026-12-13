@@ -653,6 +653,20 @@ In the sec. 4 normalisation the four unit pieces of T_k are the squares with low
 
 **SG's one-owner clause at Diamond corners [proved for all k >= 2, given steps 1-2; machine-checked, no range
 check].**
+*Provenance and referee status (reconciliation of L23 PROOFMAP open question 9 / node N17).*
+- The proof is the per-key polynomial identity below (a228b86, 2026-12-13 18:53 UTC; log 9bdc8bf) plus z3
+  completeness of the key list for all k (`diamondz3.py`, 15719bc, 19:12 UTC). R14's sec. 11 fixes are 06bda08 and
+  c68f66e.
+- R13 sec. 9.6's "[cert] k <= 150" was written before this proof existed. It refers to R13's own `r13_fdsg.py`
+  table.
+- **Refereed after R13 by R14** (docs/referee_14.md, on claude/line-P1-paper):
+  - sec. 11 (24b8a41): PASS WITH FIXES;
+  - sec. 11a (4d9d973): PASS, with R14's own z3 probes and an exact key-set match at k = 41..160;
+  - sec. 11b (6d47d00): **final verdict PASS**, all fixes resolved.
+- **Status: [proved for all k >= 2], conditional on the cited transfer.** That is FD-ID for the base circles (PROOFMAP
+  N8: cited, implicit in Annals, and ⚠CERT only) plus equivariance under ρ and the shifts (L23 10.4 sketch; shifts
+  proved in sec. 5.3). So N17's Diamond-corner entry is P given N8, not ⚠CERT. Its only certified-only dependency is
+  FD-ID, which it shares with FD-SG and the whole FD base.
 Setting:
 - C_k is a Diamond circle, k >= 2, with tile T_k.
 - x is a corner of T_k: exactly one square of T_k at x, so two exits.

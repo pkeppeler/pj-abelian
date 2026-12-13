@@ -17,8 +17,8 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
 |---|---|---|---|
 | W | Lap g_C = 1 on the web | [proved] given (M) | LAP 2 |
 | K2 | Lap g_C = 1 at k = 2 points (not the centre) | [proved] given chain existence K2 | LAP 2 |
-| LB | Lap g_C >= 0 at the junctions (k = 3) and the c4 = 0 centre | [proved] given (JC), SG(C' < C), FD-SG | LAP 8.8 |
-| SG | SG(C) on generic tiles (I2), both clauses | [proved] given CH(C), SG(C' < C): L26 Prop. SG-CH (not yet refereed; R13) | L26 COMPARE.md 9, 11 |
+| LB | Lap g_C >= 0 at the junctions (k = 3) and the c4 = 0 centre | [proved] given (JC), SG(C' < C), FD-SG (R13 secs. 8.5, 9) | LAP 8.8 |
+| SG | SG(C) on generic tiles (I2), both clauses | [proved] given CH(C), SG(C' < C): L26 Prop. SG-CH (R13 sec. 8.6 PASS WITH FIXES) | L26 COMPARE.md 9, 11 |
 | no k >= 4 | generic tiles have no k >= 4 point | [proved] L21 Lemma 4T (refereed R12) | K3.md 1.1 |
 | CNT | Σ_period P_C = 1 | [proved] L21 Mass Lemma | R2_upper.md 4 |
 | sum | Σ_period Lap g_C = 1 | [proved] from Lemma 10.1 | LAP 5 |
@@ -32,8 +32,11 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
   q and k, from Lemmas 4.1/4.5 [LAP 8.5]. Transferred to the sec. 9-10 construction by orbit + equivariance + FD-ID
   [cited; cert] and the invariance of ε, dev under those maps [proved] (R13-1, LAP 8.5).
 - SG's one-owner clause at FD tiles: one exit (L26 SG1), Ford corners (R13 sec. 2.2), Diamond corners for all k >= 2
-  (polynomial identity per key, LAP 8.5; completeness of the key list machine-proved with z3 for all k, diamondz3.py;
-  unit-parent assignment proved once, LAP 8.5, used also by FD-SG's tips).
+  (polynomial identity per key, LAP 8.5, a228b86; key-list completeness machine-proved with z3 for all k,
+  diamondz3.py, 15719bc; unit-parent assignment proved once, LAP 8.5, used also by FD-SG's tips).
+  - **Referee:** R14 secs. 11 / 11a / 11b, final PASS (6d47d00). R13 sec. 9.6's "[cert] k <= 150" predates the proof.
+  - Like all of FD-SG, it is conditional on the cited transfer: FD-ID (⚠CERT, PROOFMAP N8) and equivariance under ρ
+    and the shifts.
 - N <= 1 (at most one same-sign Ford split on a tower at x) [LAP 8.7].
 - (LE): at a Ford corner configuration (with x a 9.6D-failure vertex), P and F's edge-adjacent sub-block E' are one
   line step apart, so G_P = G_E'. [proved for all c, c = 4 included: lesym.py is the proof of record (R15 LE-1/2);
@@ -42,21 +45,32 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
 - (DS): a Diamond tile's seam meets its boundary only at its tips (±k, k), which are triple points of its world;
   all k >= 2, z3 [LAP 9.2]. With L21's (W2) [cert] this excludes Diamond splits on A's tower.
 - (N1) ⟺ (FS): the first split on A's tower is a Ford piece whose world neighbour at x is along its line
-  [proved, LAP 10.1; Ford orientation step machine-proved, fordiface.py]. Diamond excluded given (W2). Missing lemma
-  (NG): no generic split on the tower, and line orientation at the Ford split [cert to c = 600, nfs.py; open, and not
-  finite-state: x's distance to the interface end grows with c].
+  [proved, LAP 10.1; Ford orientation step machine-proved, fordiface.py]. (N1) ⟸ (P) + (B) (LAP 10.4 Thm 10.3, with
+  Lemmas 10.4/10.5).
+  - The former missing lemma (NG), no generic split on the tower, is now PCHAIN's (G') (L27 PCHAIN.md 1): [proved given
+    PCHAIN's cited inputs], **R24 pending**.
+  - The (B-F, c4 > 0) base clause: [proved] in Cases I and II-D, and [proved given PCHAIN steps 1-2] in Case II-g
+    (LAP 14.7, 14.7a).
+  - LAP sec. 10 itself has no referee report (PROOFMAP open question 6).
+- (EF-4) tile part at post-Diamond Ford splits: [proved for all k] (LAP 14.9). Together with L23 11.21 (a)-(d), the
+  (EF-4) tile part holds at every terminal kind on junction chains.
 - The (LB) deduction from (JC) [LAP 8.8]. The counting closure [LAP 6.1; refereed R12].
 
-**Open, combinatorial (no odometer values):**
-- (M), chain form, at web points with N̄(x) ⊆ T0 ∪ T0'. L25 CHAINS.md (13db1b7): proved for c_i > 1 and at triple
-  points. Open: (U'), the unit-parent directions. [cert: thickweb, generic c <= 400]. Its published proof (Lemma 9.8
-  Moreover) is insufficient and false at seam ends without the added hypothesis (L23). Owner: L25.
-- K2, chain existence at k = 2 points. L25: proved modulo cited statements plus the residual (DF), the S-steps at 4
-  Ford corner configurations. [cert: k2proof 1500; thick c <= 600]. It uses Lemma 9.6 at generic tiles (DIAG),
-  pending L23 (below). Owner: L25.
-- (JC), at the junctions and the c4 = 0 centre, a piece on A's tower is chained with a piece containing y. [cert:
-  junit_tc c <= 600, 3,360 junctions + 108 centres]. Owner: L21.
-- CH(C), the chain statement of L26's Prop. SG-CH. [cert: cmp_sgm 300, all 15,072 configurations]. Owner: L27.
+**Chain-existence inputs: status per L23 PROOFMAP (2f79ec4, nodes N10-N23).** None of these is open as a statement
+any more. What remains is referee coverage and the listed conditional inputs.
+- (M), chain form (N10): [proved given cited Lemmas S, T, U, C0, C1] (L25 CHAINS). R15 PASS WITH FIXES (6869b01).
+  - The unit-parent directions (U') are covered by the 9.7 induction at unit circles under the invariant diagonal
+    (N11, L23 10.15): R17 (referee_18) PASS WITH FIX, applied. (U') given (PA_1) was refereed in R14 sec. 14.
+  - The published Lemma 9.8 Moreover clause stays insufficient without the added hypothesis (L23).
+- K2 (N12): [proved given cited + (DF-b)] (L25 CHAINS 3), R15 PASS WITH NITS.
+  - (DF) = (DF-a) [proved] + (DF-b) [proved given (CC')] (N13). CJ-Lap [proved] (N13a).
+  - Lemma 9.6 enters in edge form: L23 9.3 generic, 10.12 Diamond, 10.13 Ford. It is replaced by (DF) at Ford pieces.
+- CH(C) (N16): [proved given (LS), (END), (PA), (U')] (L27 CH.md). R15 item 4 PASS; CH sec. 2 audited in R13 sec. 9.
+- (JC) (N20): [proved given (P), (B), (EF-4), Lemma 0, L steps] (L21 JC 2.2, 2.27, 2.34, 2.51).
+  - (P) is PCHAIN (N21): R24 pending, with two citation gaps flagged in PROOFMAP sec. 3.
+  - (EF-4) (N23): tile part proved (L23 11.21; post-Diamond splits: LAP 14.9); LAT proved; SLOPE proved given SINST.
+  - (JC) as a consolidated statement has no referee report of its own (PROOFMAP open question 5).
+- Certified only, on the main line (PROOFMAP sec. 3.1): FD-ID (N8). Off the main line: (R1) / (R1-base) [cert to 600].
 
 **No analytic input remains.** SG on generic tiles (formerly (A1)) is proved from CH and SG of smaller circles
 (L26 Prop. SG-CH). Its direct certificate is sginherit 1500 (362,552 configurations).
@@ -78,6 +92,11 @@ R12); the sec. 5.3 orbit statement and the equivariance of the construction unde
   which is reconciling it with its "9.6 symbolic" row.
 
 ## One-line status
-**Lemma 10.3 for every circle follows by induction from four chain-existence statements ((M), K2, (JC), CH). All
-four are certified and partly proved; their open residuals are (M)'s unit-parent directions (U'), K2's Ford-corner
-residual (DF), and all of (JC) and CH. No analytic statement remains. Pending referee R13.**
+**Lemma 10.3 for every circle follows by induction (LAP 8.8, COMPARE 11).**
+- Every chain-existence input ((M), K2, CH, (JC)) is now proved given cited statements.
+- The main-line items that are not yet unconditional:
+  - FD-ID (cited, implicit in Annals; ⚠CERT);
+  - PCHAIN (R24 pending, two citation gaps);
+  - referee coverage of (JC) as a whole, of LAP sec. 10, and of CEN at the c4 = 0 centre;
+  - SINST for the (EF-4) slopes along traces.
+- No analytic statement remains. Status lines refreshed against L23 PROOFMAP 2f79ec4 (2026-12-13).**
