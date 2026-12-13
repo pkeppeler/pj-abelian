@@ -11,7 +11,9 @@ For each of the two quadruples, every instance combination is enumerated from th
 annals_succ.instance): s in 0..3; T4: X = Q's tile, Y = X + i^s v_i0, Z = parent i's tile with doubled centre
 X.D + i^s (v_i0 + i v_i0); T5: Y = parent i at i^s (v_i0 + i v_i0), Z = parent j at i^s (v_j0 - i v_j0), i != j; line
 parents excluded (a line piece is a point, never a member). The same checks as annals_ef4_sym.py: single triple point,
-2+1+1 squares at x, which member is U, same-sign split, partner = owner itself or one of the owner's Def. 9.3 pieces.
+2+1+1 squares at x, which member is U,
+(combinations whose three tiles have no common vertex are skipped: they are not touching triples, and a face's
+source triple always is one with a unique triple point (P3/P4, 11.7), so they are out of scope), same-sign split, partner = owner itself or one of the owner's Def. 9.3 pieces.
 The configuration around Q depends on Q only, so this covers every face of every G(q) with this centre.
 Usage: python3 annals_ef4_diam.py K"""
 import sys

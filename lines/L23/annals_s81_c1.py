@@ -1,4 +1,7 @@
 """L23 M11: Lemma 8.1 (l.boundarystring) for parents C_i of curvature c_i = 1 (hypothesis c_i > 0 admits them).
+NOTE (M60, R17 referee_18 sec. 5): the diagonal below is keyed on the parity of Im z. That rule agrees with the
+invariant delta = +-v(U, C_i) (REPORT 10.15(2)) only in the z = 0 class enumerated here (enumerate_quads' period), so
+the logs are valid; the code is not the invariant statement. R17 checked the invariant rule in classes -1, 0, 1, 2.
 For c_i = 1 the tile is a single square s_x, Lambda_{C_i} = Z^2, and two tiles touch iff they share an edge
 (touch = boundary intersection a simple path with >= 2 vertices), so the touching graph G is the 4-neighbour grid
 (Annals' proof of l.stringpair: "G is ... triangular ... unless c_0 = 1").

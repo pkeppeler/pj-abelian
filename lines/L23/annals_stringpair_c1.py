@@ -1,4 +1,7 @@
 r"""L23 M12: the l.stringpair step of Lemma 9.8 (otile) for parents of curvature c_i = 1, with G1 strings
+NOTE (M60, R17 referee_18 sec. 5): the diagonal below is keyed on the parity of Im z. That rule agrees with the
+invariant delta = +-v(U, C_i) (REPORT 10.15(2)) only in the z = 0 class enumerated here (enumerate_quads' period), so
+the logs are valid; the code is not the invariant statement. R17 checked the invariant rule in classes -1, 0, 1, 2.
 (REPORT 10.8/10.15: G1 = Z^2 with edges +-1, +-i, +-unit_diag(C_i); unit_diag = 1+i for (1,1), 1-i for (1,1+2i)), checked on the statement itself.
 For every proper quadruple q = (C0; P1,P2,P3), c0 <= K, and slot i with c_i = 1, build T0 (Def. 9.3 tiles, via
 annals_odo.build) and put T0^i = T0 + v_i0. R^-+ are the unit squares with cent = cent(T0) + (v_i0 -+ v_0i)/2.

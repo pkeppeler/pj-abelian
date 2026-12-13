@@ -31,6 +31,7 @@ from collections import Counter
 import sympy as sp
 from annals_fordframe import q1, q2, I, p54, CLASSES, ROTS, expand, eq, stored_from_vi0, vi0_from_stored, class_of
 from annals_fordbase import F_, PIECES, QS, cells
+from annals_ef4_sym import cells_gate
 
 n_ = q1 + q2
 
@@ -189,6 +190,9 @@ def main():
     X, Y = allforms()
     bps, reps = cells(X, Y)
     print("# breakpoints r = q1/q2:", sorted(bps), "; cells:", len(reps))
+    gb = cells_gate(bps, reps)
+    print("# GATE (cells non-empty with integer witnesses, covering r in (1, oo) without gaps):", "PASS" if not gb else "FAIL %s" % gb)
+    print("# witnesses (evaluated at 2x for integral x):", [(n, a, b) for n, r, a, b in reps])
     tot = Counter(); percase = {}
     for nm, wp in cases:
         print("# %s: w' = (%s q1 + %s q2, %s q1 + %s q2)" % (nm, wp[0][0], wp[0][1], wp[1][0], wp[1][1]))
@@ -205,7 +209,7 @@ def main():
     for k, v in sorted(st.items()): print("# VAL", k, v)
     bad = any("NOT" in str(s) or "NO SPLIT" in str(s) or "OPPOSITE" in str(s) or "found 0" in str(s) or "lattice" in str(s)
               for s in percase.values()) or any(len(s) != 1 for s in percase.values()) \
-          or any("found in the other copy's hierarchy: 0" in k or "NOT" in k or "no same" in k or "(!)" in k for k in st)
+          or bool(gb) or any("found in the other copy's hierarchy: 0" in k or "NOT" in k or "no same" in k or "(!)" in k for k in st)
     print("# RESULT", "PASS" if not bad else "FAIL"); sys.exit(1 if bad else 0)
 
 if __name__ == "__main__":
