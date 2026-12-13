@@ -42,6 +42,26 @@ both squares. Then:
    face -> T5 face -> T5 face. DT2(b) is proved in Annals normalisation by `dt2b_sym.py` (10.16, with the sign gate),
    and for mirror Q by R21 (referee_22 sec. 1.6) and L32. Canonical (R2) is proved on these rows (L23 11.18 / M51-M56,
    R15).
+   **Coverage of step 2, case by case** (orchestrator's question). DT2(b) is used only at **non-terminal** centre
+   quadruples Q: the step from the source instance for Q to the successor face of G(Q).
+   - At Ford or Diamond Q the chain stops. The terminal instance's kind and parity come from the previous level's face
+     label through P1/P2 at that (generic) level, not from DT2(b). DT2(b) was never needed or stated at Diamond Q.
+   - Data (`dt2b_coverage.py 1500`): every non-terminal Q on every chain is generic, in Annals or mirror order, with 0
+     or 1 unit parent. "Other" never occurs. All six faces occur as sources in each of the four (order, unit-parent)
+     classes:
+     - 0 unit parents: 202 per junction face and 132 per T5 face, in each order;
+     - 1 unit parent: 588 per junction face and 1,416 per T5 face, in each order.
+
+   | class of Q | needed instance types | successor face named by | status |
+   |---|---|---|---|
+   | Annals order, no unit parent | T4 odd s (any i), T5 even s (cyclic pair) | `dt2b_sym.py` identities + R21 1.4 (P4, Lemma 7.3 T4/T5 at Q) | [proved] |
+   | mirror order, no unit parent | same, in stored labels | R21 1.6 (direct search; placements do not involve v23) and R22's `r23_formal_step.py` (all 12 faces) | [proved] (refereed-side checks); L32 independent |
+   | either order, one unit parent | same | the same identities, which are curvature-free (the unit tile is one square at the Def. 7.1 position). P4 and T4/T5 at such Q: L23 11.20, with R20's finite-check fix of the IH split (referee_21 sec. 2.4) | [proved, given 11.20] |
+
+   - Which types are needed at Q is fixed one level up by P1/P2 at q_j (P2m / 11.11(a) at mirror q_j, 11.20 at
+     unit-parent q_j): junction faces give T4 with s odd, T5 faces give T5 with s even on a cyclic pair.
+   - No case rests on the certificate alone. The data automaton (`annals_succ_unit_600.log`, both orders) and
+     `dt2b_coverage` are corroboration.
 3. **Termination.** The centre curvature strictly decreases along the chain, so the chain reaches a Ford or Diamond
    centre Q_n.
 4. **(G').** A generic piece is never a member of a Ford or Diamond instance (10.14 step 3). So while A_j is generic
