@@ -4,6 +4,63 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:43Z (R4 5931f1c, L17 42a7603, L18 c471e66, L15 7412c84; all merged)
+
+**Referee 4 on L13 Theorem F (C^{1,1} fill): no A, one B, seven C.** Once the B is fixed, Theorem F replaces C1(d), (e) and (f) for PROOF.md's uses.
+- B1, T1 (also used in M1): "by (ii)" does not rule out a corner angle of 3pi/2. The referee gave a fix, verified at 50 digits on 60 triples. L13's scripts test only |cos| = 0, so they cannot see the difference.
+- C1-C7: LPS numbering and misprints; state the chord rule as a hypothesis; cite de Rham or LPS Thm 5.5 rather than L12, which is unrefereed; script caveats. Sent to L13.
+- Checked sound:
+  - the exact anchor;
+  - K2 and K3 (median lemma, 38,882 cases);
+  - T2, and M1-M4 with the proof of 4/21;
+  - kappa > 2/15, with infimum exactly 2/15;
+  - all of sec. 6, including no Cantor part.
+- Reruns:
+  - The referee's reruns of L13's scripts are byte-identical, and 10/10 mutations are caught.
+  - The referee wrote independent checks (indep_identities, med_check, fill_lipschitz to depth 6), and all pass.
+  - **Orchestrator:** indep_identities.py 60 reran from a clean archive: PASS, output matches the committed log.
+- Still cited after Theorem F: LPS Lemma 4.3, the de Rham facts, Lean level-0 data, and **C1(a)**, now under dispute; see the entry below.
+
+**L17 final (square and pillar regime).**
+- **Kaiser's L_m, measured directly** (kaiser_Lm.py; the largest concentric all-2 square on Q_m):
+  | 2m | L measured | (2m+1)(1 - 1/tau) |
+  |---|---|---|
+  | 300 | 126 | 125.47 |
+  | 600 | 250 | 250.52 |
+  | 1200 | 500 | 500.63 |
+  | 2400 | 1002 | 1000.84 |
+  - All agree within 1.2 cells.
+  - The surrounding 2-component is larger (1008 x 1008 at 2400) because defect lines cross outside the pillar, so L_m must be measured as the concentric square.
+  - Odd W = 301: the centre cell is not 2, so L = 0. Odd sides need a different statement.
+- **rho = 1:**
+  - The Y side reduces exactly to the P side plus the left wall, so u_1 = u*_1 needs no new certificate, only a written variant of Lemma G (diagonal cross-cut plus pillar boundary).
+  - Kaiser's discrete limit additionally needs cell-level rigidity of the Hessian-I patch (NOTES 9.3(a)): uniform convergence does not reach every cell.
+- **General 1 < rho < rho*: not a theorem.** The largest remaining job is the strict Y-side certificates over the continuous (s, Q) square. alpha_Y is certified only for eps in [0, 9/16]; the run was stopped by hand.
+- New exact identity: at eps = 1/tau (rho = 1.196693), the root Y container of [-1, 0] has c_b = B.
+- **Orchestrator:** decouple_proof.py reran from a clean archive: exit 0, "RESULT: ALL CHECKS TRUE", log identical (56 lines). The earlier stale log is resolved.
+- L17 is closed.
+
+**L18 M2 (locality).** Not rerun by the orchestrator: it needs exact U* up to W = 16800.
+- [proved] Exact boundary data determine the interior exactly, by minimality: glue V into U*. Certified with 0 errors in 58 runs.
+- [measured] How much boundary information suffices:
+  - rounded continuum plus a constant: 50-76% of cells wrong;
+  - continuum Hessians plus an affine fit per bounding piece: median 6.6% wrong;
+  - the bounding pieces' exact integer formulas: median 3.9% wrong.
+  - The only error source is the few cusp and kink cells that no bounding formula covers. With at most 2 such cells the interior is exact (7 runs, up to 142k cells).
+- [measured] A +1 change in one boundary cell launches a long kink line in 3-57% of trials; a -1 change never propagates.
+- Correction to M1: the 3-sector split is not universal. Patches have 1-4 sub-patches, depending on W and generation.
+
+**L15 M1 (patch structure).** Not rerun by the orchestrator: it needs exact U* at 10 widths.
+- [measured] An exact cell-by-cell segmentation covers 75.7-78.4% of the quarter (W = 3001..6000).
+- [certified]
+  - The period lattice is L_C = {v : A v in Z^2} for all 5371 patches, and det = curvature.
+  - Each circle Hessian has one Laplacian pattern across all widths (656 Hessians).
+  - Every Ford/diamond patch matches the LPS Lemma 4.1/4.6 pattern up to symmetry: 725/725.
+  - beta mod M_A is fixed by the Hessian.
+  - Defect strips between same-Hessian sub-pieces are reproduced exactly by the local least fill of min(F_i, F_j): 285,287/285,287 cells at W = 4800.
+  - Contacts sit at half-integer lattice points (862/864).
+- [measured, negative] No rounding rule from the continuum fixes the integer phase. beta - L g wanders by about one lattice unit with W.
+
 ## 2026-12-13 14:37Z (L13 5e86c5b + ad774f6, merged; referee 5 pending): Annals maximality proof has a gap (claimed); trust-base downgrade
 
 **What L13 claims** (lines/L13/C1a_followup.md):

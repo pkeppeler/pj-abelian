@@ -27,11 +27,11 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | librarian, full network: SWEEP.md 8362265 merged; requests routed via orchestrator (its brief forbids direct contact; push only to its own branch) |
 | L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | C1(a) follow-up merged (ad774f6; reruns identical): claims Annals maximality proof has a gap (q=3 counterexample), tile-free certs Ford q<=64 + 51 gasket; now route A (repair interior rigidity) |
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | continuum-seeded exact generator (running) |
-| L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | exact patch structure (patterns, integer data, defect lines) (running) |
+| L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | M1 merged (7412c84): exact segmentation, L_C lattice + one pattern per Hessian certified, LPS Ford/diamond match 725/725, defect strips = local fill of min; running |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d merged): c(W) certified to ~1460; exact rule c = f(axis Y0 moment) (orch-checked 141/141); predictions pre-registered (3762434); O(1) bound reduced to pointwise rate (N1) |
-| L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | M1+M2 done (53a5836 merged): construction, exact decoupling, rates derived; theorem needs certs (rho_m special ratios); continuing |
-| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | M1 done (03244df merged): fill resolved to ~3 periods; residue ~17% median; 3-way kink sub-patches; parent integer data nearly determine fill; locality scan running |
-| R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | running: adversarial audit of L13 Theorem F (C^{1,1} fill; replaces C1(d),(e),(f)) |
+| L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | DONE (42a7603 merged): Kaiser L_m measured = (2m+1)(1-1/tau) +-1.2; rho=1 needs only a Lemma G variant + cell-level rigidity (9.3a); general rho not a theorem |
+| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | M2 merged (c471e66): exact boundary -> exact interior (proved); bounding-piece integer formulas miss only cusp/kink cells; running |
+| R4 | session_01Vp5YgVnHAfN7YmgmGcMRwj | claude/referee-4 | DONE (5931f1c merged): Theorem F no A, B1 (corner pi/2 vs 3pi/2, fix given), C1-C7; sent to L13 |
 | R5 | session_01Vp5YgUd4WMmcHLC34sqRhM | claude/referee-5 | running: audit of L13 C1a_followup (counterexample vs Annals text, reduction lemma, certificate code, repair attempt) |
 
 ---
