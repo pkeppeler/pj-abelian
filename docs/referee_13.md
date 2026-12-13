@@ -347,3 +347,162 @@ They are not the same statement.
 | R13-6 | COMPARE sec. 0, 3.2 | SE1 off U + Λ: "[proved] reduction to [cert] values of P_{C0}", not "[proved]" |
 | nit | LAP 8.5 | "four formulas also hold for q = 1": for 0 <= t <= 1 |
 | nit | LAP 8.5 | direction of "+1" (up the tower) |
+
+## 8. Addendum: scope updates (orchestrator messages of 18:04-18:20; repository at c47452d)
+
+New objects: LAP.md secs. 6.2 (warning), 8.6 (UL), 8.7 (N <= 1, junction data), 8.8 ((A2) from (A1) + JC, induction
+paragraph); COMPARE.md secs. 6 (LS-red), 8, 9 (Prop. SG-CH), 10, 11 (consolidated scheme).
+
+Reruns from a scratch copy: `ulcheck.py 120 2`, `ulcheck.py 300 2`, `cmp_ls.py 300 3`, `cmp_ch2.py 300` and
+`junit_tc.py 300`. All five outputs are identical to the committed logs (timing lines aside). Logs are
+`analysis/referee_13/rerun_*.log`. New check: `r13_overlap.py 300` (log `r13_overlap_300.log`).
+
+### 8.1 Verdicts on the new items
+
+| Item | Verdict |
+|---|---|
+| (i) UL2 at U + Λ vs (LB) | Not independent. Given UL1, UL2 at x ⟺ Lap g(x) ∈ {0, 1}, and UL2' is (LB) with Δ_ff g(x) known. Harmless only if proved from piece data. Superseded by 8.8 |
+| (ii) UL1 contains SG(c) | Yes. UL1 for the canonical tile telescopes to SG at every level, the top one included. Per circle, the new content was SG(c) two-exit + UL2 at U. Well founded |
+| (iii) LS-red at U | Not circular for (LB): it gives the sign dev >= 0, i.e. the R2 side. MT0(C0) does not depend on (LB) anywhere I can find. But it uses SG(T0) and MT0(C0), and the main scheme does not use it |
+| (v) LAP 8.8 | **PASS WITH FIXES** (R13-5 again: FD one-owner steps in the telescoping). Non-circular |
+| (vi) Induction scheme (LAP 8.8, COMPARE 11) | **PASS WITH FIXES** (R13-5; R13-7: the Lemma 9.6 dependence through K2 includes Ford pieces, via the conjecture (DF)) |
+| (vii) N <= 1 (LAP 8.7) | **PASS** |
+| (viii) Prop. SG-CH | **PASS WITH FIXES** (R13-5 in step 5; R13-8: the overlap remark's justification is wrong in the mixed case, but the case never occurs) |
+
+### 8.2 (i) and (ii): UL
+- **(i)** At x ∈ U + Λ, with A the one-exit piece, UL1 gives dev(A) = dev(U) + N, and Lemma 1 for A gives
+  Lap g(x) = 1 - dev(A). So UL2 at x ⟺ Lap g(x) ∈ {0, 1}.
+  - Read syntactically, UL2 is a statement about explicit unit quadratics. But modulo proved identities it is
+    equivalent to (LB) + R2 at x, so it is not logically independent.
+  - UL2': Lap g(x) = Δ_ee g(x) + Δ_ff g(x), where f is the direction along A's two squares. Then x ± f ∈ T(A), so
+    Δ_ff g(x) = Δ_ff G_A(x), which is known from the smaller circle.
+  - So UL2' is (LB) with the Δ_ff half filled in. That is not harmful. A proof of it from piece data (Def. 9.3
+    offsets, unit Hessians) would be a genuine proof of (LB); the restrictions of sec. 5.2 apply.
+  - It is moot now: LAP 8.8 no longer uses UL2.
+- **(ii)** UL1 at the canonical tile T of circle c: the telescope's top term is G_T - G_S at (x, y), i.e. SG(c)
+  itself. So UL1(c) ⟺ SG at every level, SG(c) included (LAP 8.6 "Converse", COMPARE 8). The new content per circle
+  was SG(c) at two-exit points plus UL2 at U.
+  - Well founded, provided UL1(c) is used only at later stages. The 8.8/11 scheme uses only SG(< c).
+
+### 8.3 (iii): LS-red at U
+- Inputs: SG at the ancestors up to T0 (the top step is SG(T0), i.e. SG(C0)) and MT0 at the first ancestor
+  containing the exit (at the top, MT0(C0)). The output is the sign u_P >= 0 at exits, which at a one-exit point of U
+  is dev(A) >= 0, i.e. Lap g(x) <= 1. That is the R2 side, not (LB).
+- **Does MT0(C0) depend on (LB)?**
+  - MT0 is [cert] only. No proof exists, so nothing in a proof can depend on (LB).
+  - The only proved piece is E-down / MT0-red (COMPARE 3.5). It uses Lap g on Y = int T0 \ U, K2, R(parents) and the
+    connectivity of H. It explicitly avoids U, and needs MT0 at U only as values (g <= G_S), not Laplacians.
+  - COMPARE 10.4 improves MT0 using Lemma 10.3(C0). That is fine after step 5, but then MT0(C0) cannot feed (LB)(C0).
+- So LS-red is non-circular for (LB) because it bounds the other side. It is not used in the scheme (COMPARE 11.4).
+  If it is ever used, it must come after SG(C0) (step 6) and after any MT0(C0) proof that uses Lemma 10.3(C0).
+
+### 8.4 (v): LAP 8.8, line by line
+- dev(P) = G_P(y) - g(y) = G_Q(y) - g(y) = 0, since Q is a piece of C0's tiling containing y and G_Q = g on T(Q).
+  Correct.
+- Telescoping from A to P: every level T^l has y ∉ T(A) ⊇ T(T^l) and x ∈ T(P) ⊆ T(T^l), so x ∈ ∂T^l, and T^{l+1} owns
+  a square of T^l at x (a square of P). Each level is an SG configuration of a circle c_l <= c_A < c0. Correct.
+- **R13-5 applies here.** At FD levels where T^{l+1} owns all of T^l's squares at x, the step needs SG's one-owner
+  clause at an FD tile, not FD-SG (split only).
+  - One exit: SG1 [proved].
+  - Ford corners: proved here, sec. 2.2.
+  - Diamond corners: [cert].
+  - In the U-towers to 600 the only FD one-owner steps are Ford (one and two exits) and Diamond one-exit, all proved
+    (sec. 5.3). Diamond corners are not excluded in general.
+  - COMPARE 11.1 (I2) "C Ford/Diamond: the values of FD-SG" must be read to include the one-owner clause.
+- N_{A→P} <= 1 (sec. 8.5 below), so dev(A) ∈ {0, 1}. Lemma 1 for A at x (one exit, W(C_A) by induction) gives
+  Lap g(x) = 1 - dev(A) >= 0.
+- **Non-circularity [proved].**
+  - F0 / Lemma 1 for A uses W(C_A), proved at stage C_A from (M)(C_A) and W of smaller circles. No (LB) at any stage
+    enters W.
+  - Every SG instance is for c_l <= c_A < c0. No value of Lap g_{C0} is an input.
+  - The depth-1 shortcut is not used: P is strictly below A, and dev(P) = 0 comes from JC, not from the conclusion.
+- JC's hypothesis "no overlap square at x" holds at all junctions to c = 600 (`r13_ustruct_600.log`). For c4 = 0 it
+  is proved (sec. 5.1).
+- [cert] `junit_tc.py 300` rerun identical: 1,152 junction and 52 centre (x, y), all with a JC pair, dev(U) = 0, N = 1.
+
+### 8.5 (vii): N <= 1 [proved]
+- Below a Ford piece everything is Ford or a unit: the E_i of Lemma 4.1 are the Ford parents p_i/q_i (q_i = 1 gives a
+  unit). Rotated Ford pieces have the rotated layout. So a tower meets at most one maximal Ford run. A Diamond's
+  C_{k-1} can be Ford (k = 2, c = 4), which still gives one run.
+- At a Ford level T^l with x ∈ ∂T^l, the squares at x split only at the four ends (sec. 1.3).
+- Each end is a corner of both subtiles: (q1,0) is the lower-right corner of E1 and the lower-left of E3; (0,q1) is
+  the upper-left of E1 and the lower-left of E4; (q2,q) is the upper-right of E4 and the upper-left of E2; (q,q2) is
+  the upper-right of E3 and the lower-right of E2.
+- Every corner of [0,q']^2 is a corner of the subtile owning its one square (E1 at (0,0), E3 at (q',0), E4 at (0,q'),
+  E2 at (q',q')). So below a Ford split the point stays a one-square corner, and no further split occurs.
+- Before the split, the Ford levels are one-owner (no count). So at most one Ford split, hence N <= 1. Correct. The
+  only input is the Lemma 4.1 layout in the sec. 9 frame (FD-ID; Ford identification [proved], L23 9.6).
+
+### 8.6 (viii): Prop. SG-CH, line by line
+- Step 1: g(y) = G_{P2}(y) = G'(y) = G_{P1}(y). Correct: pieces of T0 and its neighbours carry g, and chain members
+  share G'.
+- Step 2: the telescope. Correct.
+- Step 3: y ∉ T(Q_l); x ∈ T(P1) ⊆ T(Q_l) with an outside neighbour, so x ∈ ∂T(Q_l); Q_{l+1} owns a square of P1 at x.
+  Correct.
+- Step 4: the transport, sec. 2.1. Correct.
+- Step 5:
+  - "One-owner ... This holds at FD tiles too (FD-SG)" is **wrong as a citation**: FD-SG is the split clause. Fix:
+    R13-5.
+  - **The overlap remark (R13-8).** "When a square at x lies in both T_1^± of Q_l, each of them owns all the squares"
+    holds only if every square of Q_l at x is in the overlap. In the mixed case (two squares at x, one in
+    T_1^+ ∩ T_1^-, the other in T_1^- only), T_1^+ owns only part. That step is neither one-owner nor a clean
+    two-subtile split.
+  - It is still covered at generic levels: SG as carried in (I2) is stated for any subtile owning at least one of T's
+    squares at x, and CH quantifies over all such S.
+  - At FD levels it cannot occur: Ford overlaps E1 ∩ E2, E3 ∩ E4 lie in [1, q-1]^2, and the two C_{k-1} pieces of a
+    Diamond overlap only off ∂T_k (sec. 1.4). So the conclusion stands with the corrected justification.
+  - [cert] `r13_overlap.py 300`: across every tower of every SG configuration of every generic tile with c <= 300 (all
+    levels, all branches), **no overlap square ever sits at x** (0 overlap steps, 0 mixed).
+    `r13_overlap.py`'s detector does fire at interior points: 640 overlap steps to c = 60, 480 of them mixed with
+    the child owning part. So the zero is not a detector failure.
+  - Suggested fix: drop the remark, or replace it by "the overlap case does not arise at x ∈ ∂Q_l with an exit
+    ([cert] c <= 300); in any case SG's clause for 'S owns >= 1 square' covers it at generic levels".
+- Step 6. Correct.
+- CH: `cmp_ch2.py 300` rerun identical (8,368 + 11,104 + 1,152, all with N = 0).
+
+### 8.7 (vi): the induction scheme (LAP 8.8, COMPARE 11)
+- Stage C uses SG, W and Lemma 10.3 only for circles c' < c. SG(C) is proved at step 6 from CH(C) and SG(< c); it does
+  not use Lemma 10.3(C). The scheme is therefore well founded on curvature. I checked COMPARE 11.3's four bullets and
+  agree.
+- **W, (M), K2, Mass, NK4, JC, CH for circle C need neither SG(C) nor Lemma 10.3(C).**
+  - W(C): (M)(C), Lemma 2, W(C') for chain circles (LAP sec. 2).
+  - K2(C): Lemma 2 + W(C') given chain existence. Chain existence is combinatorial (L25 DIAG).
+  - Mass, NK4, JC, CH: combinatorial or tile geometry.
+  - The FD base: cited / proved, non-inductive.
+- **R13-7 (Lemma 9.6 at Ford pieces).** COMPARE 11.4 says "the scheme's dependence on 9.6 is exactly at generic
+  tiles, inside K2". That is not what L25 states.
+  - L25's DIAG decomposes Ford pieces (about 70,000 times to 1500) and is [proved] only "when every decomposed piece
+    is generic". At Ford pieces it rests on the conjecture **(DF)**: DIAG never reaches one of the four Ford corner
+    configurations where 9.6 fails (CHAINS.md sec. 2.3; [cert]).
+  - So K2, and (M) where proved by DIAG, depend on (DF) at Ford pieces, not only on 9.6 at generic tiles.
+  - K2 and (M) are listed as open combinatorial inputs anyway, so no conclusion changes, but the classification
+    should say so.
+  - None of the other items audited here recurses through 9.6: FD-SG, N <= 1, the 8.8 telescoping, SG-CH, F0 and
+    LS-red use no adjacency lemma. The old F route (LAP sec. 8) did, and it is no longer used.
+- Order within a stage: steps 1-5 as in COMPARE 11.2. Step 6 is independent and may come anywhere. LS-red and MT0, if
+  used at all, come after steps 5-6.
+
+### 8.8 Bottom line: open statements for the analytic half, as of c47452d
+With the scheme of LAP 8.8 / COMPARE 11, **no analytic statement is open**: (A1) is reduced to CH by Prop. SG-CH, and
+(A2) to (A1) + JC by LAP 8.8. What remains, as statements:
+1. **CH(C)** (COMPARE 9.1), combinatorial. [cert] 15,072 configurations, c <= 300, two independent searches.
+2. **JC(C)** (LAP 8.8 / COMPARE 11.4), combinatorial. [cert] c <= 300 (600 in progress). Plus its hypothesis "no
+   overlap square at a junction" for c4 >= 1: [cert] c <= 600 here.
+3. **K2(C)** and **(M)(C)** in chain form, combinatorial. [cert]. Proved by L25 modulo cited Annals statements and the
+   conjecture **(DF)** at Ford pieces (R13-7).
+4. **SG's one-owner clause at Diamond tiles, corner case** (R13-5). An explicit-formula statement. [cert] k <= 150
+   (sec. 4 frame) and c <= 300 (sec. 9 frame). Ford corners are proved; one-exit cases are proved by SG1.
+5. **FD-ID**, including the sec. 5 symmetry transfer to rotated and shifted FD circles (R13-1). Ford identification
+   proved; Diamond slopes [cert]; equivariance of the construction [cited].
+6. Cited Annals statements (COMPARE 11.4 list). Lemma 9.6 enters only through K2/(M) (item 3).
+- The overlap-convention levels are **not** an open item for this scheme. They never occur at x ∈ ∂Q_l with an exit
+  (c <= 300). Where they could, SG's general form covers generic levels, and FD levels cannot have them.
+- Not needed by the scheme: F, SE, |D| <= 1, UL2, MT0, LS-red, GR, R(C).
+
+### 8.9 Fix list, continued
+
+| id | where | fix |
+|---|---|---|
+| R13-5 | LAP 8.8 (telescoping); COMPARE 9.2 step 5 and 11.1 (I2) | FD one-owner clause is an input (one exit: SG1; Ford corners: sec. 2.2; Diamond corners: [cert]); FD-SG covers only splits |
+| R13-7 | COMPARE 11.4 | 9.6 enters through K2/(M) also at Ford pieces, via L25's conjecture (DF) |
+| R13-8 | COMPARE 9.2 step 5 | overlap remark false in the mixed case; replace by "does not occur at x ∈ ∂Q_l with an exit [cert c <= 300]; SG's 'owns >= 1 square' form covers generic levels; impossible at FD levels" |
