@@ -1,0 +1,9 @@
+   2-2 points 15428
+   squares with a side on pi 55472
+   unit-direction seams 1184
+K = 1500 failures 0 time 153.2s
+RESULT PASS
+
+real	2m33.595s
+user	2m32.187s
+sys	0m1.110s

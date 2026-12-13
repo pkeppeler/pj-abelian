@@ -1,0 +1,19 @@
+q1>q2  (q1,0)  outside SW: placement H12 (unique: True), E' = T1+ (unique: True), diag inside = ['T2+']; same circle C1: True; L via line with t = [-1] | mutants: opposite-block L False, slope-sign-flip L False
+q1>q2  (q1,0)  outside SE: placement H21 (unique: True), E' = T2+ (unique: True), diag inside = ['T1+']; same circle C2: True; L via line with t = [-1] | mutants: opposite-block L False, slope-sign-flip L False
+q1>q2  (q2,q)  outside NE: placement H10 (unique: True), E' = T1- (unique: True), diag inside = ['T2-']; same circle C1: True; L via line with t = [1] | mutants: opposite-block L False, slope-sign-flip L False
+q1>q2  (q2,q)  outside NW: placement H23 (unique: True), E' = T2- (unique: True), diag inside = ['T1-']; same circle C2: True; L via line with t = [1] | mutants: opposite-block L False, slope-sign-flip L False
+q1<q2  (q1,0)  outside SW: placement H12 (unique: True), E' = T1+ (unique: True), diag inside = ['T2+']; same circle C1: True; L via line with t = [-1] | mutants: opposite-block L False, slope-sign-flip L False
+q1<q2  (q1,0)  outside SE: placement H21 (unique: True), E' = T2+ (unique: True), diag inside = ['T1+']; same circle C2: True; L via line with t = [-1] | mutants: opposite-block L False, slope-sign-flip L False
+q1<q2  (q2,q)  outside NE: placement H10 (unique: True), E' = T1- (unique: True), diag inside = ['T2-']; same circle C1: True; L via line with t = [1] | mutants: opposite-block L False, slope-sign-flip L False
+q1<q2  (q2,q)  outside NW: placement H23 (unique: True), E' = T2- (unique: True), diag inside = ['T1-']; same circle C2: True; L via line with t = [1] | mutants: opposite-block L False, slope-sign-flip L False
+c=4    (q1,0)  outside SW: placement H12 (unique: True), E' = T1+ (unique: True), diag inside = ['T2+']; same circle C1: True; L via line with t = [-1] | mutants: opposite-block L False, slope-sign-flip L False
+c=4    (q1,0)  outside SE: placement H21 (unique: True), E' = T2+ (unique: True), diag inside = ['T1+']; same circle C2: True; L via line with t = [-1] | mutants: opposite-block L False, slope-sign-flip L False
+c=4    (q2,q)  outside NE: placement H10 (unique: True), E' = T1- (unique: True), diag inside = ['T2-']; same circle C1: True; L via line with t = [1] | mutants: opposite-block L False, slope-sign-flip L False
+c=4    (q2,q)  outside NW: placement H23 (unique: True), E' = T2- (unique: True), diag inside = ['T1-']; same circle C2: True; L via line with t = [1] | mutants: opposite-block L False, slope-sign-flip L False
+(d) correct flip v_0i = i v_i0: lesym partners = S-placements {'R13': ['H12'], 'R22': ['H21'], 'R20': ['H23'], 'R11': ['H10']}
+(d) MUTANT flip v_0i = -i v_i0: lesym partners = S-placements {'R13': [], 'R22': [], 'R20': [], 'R11': []}
+RESULT PASS
+
+real	0m1.137s
+user	0m1.086s
+sys	0m0.042s

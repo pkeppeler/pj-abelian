@@ -1,0 +1,11 @@
+('plain side', 'c>4', 'ok:L,L*') 129408
+('plain side', 'c>4', 'ok:S') 40768
+('seam end opposite-sign', 'c>4', 'ok:L,L*') 1792
+('seam end opposite-sign', 'c>4', 'ok:S') 1792
+('seam end opposite-sign', 'unit', 'ok:L*') 8
+('seam end same-sign', 'c>4', 'FAIL') 3584
+('seam end same-sign', 'unit', 'FAIL') 8
+
+real	0m15.282s
+user	0m14.733s
+sys	0m0.524s

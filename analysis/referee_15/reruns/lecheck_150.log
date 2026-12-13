@@ -1,0 +1,27 @@
+      the line is F's own line parent: True 58464
+   P L* E' (W.lstar): True 58464
+   P and E' have the same circle: True 58464
+   c(F) = 4 (q = 2, both parents units): configurations, all one line step: True 44576
+   class: E' label (1, '+'), P placement (i=0, s=1), circle Ford | one line step True 588
+   class: E' label (1, '+'), P placement (i=0, s=1), circle unit | one line step True 5572
+   class: E' label (1, '+'), P placement (i=0, s=2), circle Ford | one line step True 588
+   class: E' label (1, '+'), P placement (i=0, s=2), circle unit | one line step True 5572
+   class: E' label (1, '-'), P placement (i=0, s=0), circle Ford | one line step True 588
+   class: E' label (1, '-'), P placement (i=0, s=0), circle unit | one line step True 5572
+   class: E' label (1, '-'), P placement (i=0, s=3), circle Ford | one line step True 588
+   class: E' label (1, '-'), P placement (i=0, s=3), circle unit | one line step True 5572
+   class: E' label (2, '+'), P placement (i=1, s=1), circle Ford | one line step True 28
+   class: E' label (2, '+'), P placement (i=1, s=1), circle unit | one line step True 8428
+   class: E' label (2, '-'), P placement (i=1, s=3), circle Ford | one line step True 28
+   class: E' label (2, '-'), P placement (i=1, s=3), circle unit | one line step True 8428
+   class: E' label (3, '+'), P placement (i=2, s=2), circle Ford | one line step True 28
+   class: E' label (3, '+'), P placement (i=2, s=2), circle unit | one line step True 8428
+   class: E' label (3, '-'), P placement (i=2, s=0), circle Ford | one line step True 28
+   class: E' label (3, '-'), P placement (i=2, s=0), circle unit | one line step True 8428
+   configurations 58464
+   lam = +-v(line, C), slope +-a(line, C), one step: True 58464
+K = 150 time 7.9s
+
+real	0m7.962s
+user	0m7.948s
+sys	0m0.012s

@@ -1,0 +1,10 @@
+order q1>q2: related (H, T) pairs: [('H10', 'T1-', ('L(line)',)), ('H11', 'T1+', ('L(other)',)), ('H11', 'T2-', ('S(s=2)',)), ('H12', 'T1+', ('L(line)',)), ('H13', 'T1-', ('L(other)',)), ('H13', 'T2+', ('S(s=0)',)), ('H20', 'T1+', ('S(s=0)',)), ('H21', 'T2+', ('L(line)',)), ('H22', 'T1-', ('S(s=2)',)), ('H23', 'T2-', ('L(line)',))]
+order q1<q2: related (H, T) pairs: [('H10', 'T1-', ('L(line)',)), ('H11', 'T2-', ('S(s=3)',)), ('H12', 'T1+', ('L(line)',)), ('H13', 'T2+', ('S(s=1)',)), ('H20', 'T1+', ('S(s=1)',)), ('H20', 'T2-', ('L(other)',)), ('H21', 'T2+', ('L(line)',)), ('H22', 'T1-', ('S(s=3)',)), ('H22', 'T2+', ('L(other)',)), ('H23', 'T2-', ('L(line)',))]
+step B: 704 z3 queries (unrelated (H, T) pairs at non-end boundary vertices), counterexamples: 0
+non-vacuity: unrelated pairs realised when the same-sign ends are allowed: 8 (expected > 0)
+non-vacuity: table entries whose deletion breaks step B: 20 of 20
+RESULT PASS
+
+real	0m4.340s
+user	0m4.192s
+sys	0m0.096s
