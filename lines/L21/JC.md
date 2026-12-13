@@ -1212,3 +1212,49 @@ By (a)/(b) these are exactly the cases v_U ∉ 𝒜 ∪ J_u.
 So after L27's sets, (T7-g) is (R1) + (R2). Both are statements about ρ's of two consecutive levels of Claim 7.7's
 triangulations: (R1) the two ρ systems are disjoint at two-square vertices; (R2) consecutive faces nest. A proof would
 come from the Lemma 7.3 / Thm 7.4 induction that produces both triangulations (L23's 6.1*/T6 track).
+
+### 2.32 (R1) certified by L27's ρ construction; the proof idea tested; depth of U (for L23's --down)
+
+**(R1) [cert].** Script `r1_check.py` (logs `r1_check_300.log`, `r1_check_600.log`). For every generic state on a (P)
+trace, the base A and every intermediate generic level, the arc-end set 𝒜(C) and the joint sets J_u(C) are built from
+L27's string/face construction (`joints.py` logic, copied read-only: crossed faces of the C_i string along π_u, ρ =
+the common vertex of the three footprints). They are **not** built from the owners of the actual squares.
+
+| c <= | generic states | x ∈ 𝒜(C) | x ∈ J_u(C), own direction | x ∈ J_u'(C), any direction |
+|---|---|---|---|---|
+| 300 | 528 | 0 | 0 | 0 |
+| 600 | 2288 | 0 | 0 | 0 |
+
+So the JC point avoids every ρ of the member's six string triangulations, not only the one in its own direction.
+
+**The proof idea "two squares at the parent level ⟹ not a ρ at the child level" is false in general [cert].**
+`gs2_check.py 300` (sec. 2.22): at boundary vertices of generic tiles where the tile owns two squares and x is a
+two-tile point, **2424** have the two squares in two different C_i string tiles. By L27 (a) these are points of J_u,
+i.e. child-level ρ's, and 576 of them are actual seam ends. So two-squareness alone gives nothing. What the JC points
+have in addition is that v is itself a ρ of the **parent** triangulation (the common vertex of the X-level face
+(A, B, C)). (R1) is therefore genuinely the statement:
+
+> a parent-level ρ that is a two-square vertex of a member is not a ρ of that member's string triangulation,
+
+and it stays [cert] for L23's 7.3/7.4 induction.
+
+**Depth of U, for L23's --down** (script `ustring_depth.py`, log `ustring_depth_300.log`, with 10 sample rows at
+c <= 100).
+- (R1) and (F1) never assumed a one-level U. In (P), U is the string tile returned by `ct_predict(q_Y, k, s)`:
+  (C_i, j, n, t) = (circle, string index, string length, translation in T_Y's canonical frame).
+- U is located as the unique piece of T_Y's Def. 9.3 hierarchy with circle C_i and translation t. It owns both
+  squares.
+- Its depth below Y over the 528 generic states to c = 300:
+  - depth 1 (a Def. 9.3 subtile of Y): 480;
+  - depth 2: 48, with the skipped level Diamond (16) or generic (32).
+
+  This is (PA): string tiles are proper ancestors at variable depth. (Whether the skipped level's own string step
+  would land on the same U is not checked.)
+- The sample rows give Y, x in T_Y's frame, the two squares, k, U's circle, j/n, t, depth and label path Y.(slot)...
+  (labels = L24/L27 `lab`, (index, sign)).
+
+**V' and W'** (successor triple, `jc_t7.py`'s construction, which takes U as the next piece of A's tower, i.e. the
+Def. 9.3 child): V' is B itself (depth 0) in 1056 of 1120 generic levels and a depth-1 piece of B in 64; W'
+likewise. So in most cases the successor face keeps B and C and refines only the two-square member, matching L23's
+P4 successors for the two non-overlap faces (sec. 2.30). A version of jc_t7 with U = the ct string tile (depth 2 in
+48 cases) has not been run.
