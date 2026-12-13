@@ -25,9 +25,9 @@ c(W) is the last nonzero row of an explicit half-strip problem. We prove (with a
 Crandall-Ishii-Lions comparison lemmas) that c(W)/W converges, so the switch ratio exists. We prove that it equals 2h
 conditionally on the two halves of Levine, Pegden and Smart's theorem that the maximal integer superharmonic Hessians
 are the circles of the Apollonian band packing. As far as we can tell, several of the published proofs behind that
-theorem do not work as written. We give small counterexamples and repairs; the repairs are complete except for three
-combinatorial statements and some certificate-only hypotheses, each checked by computer up to curvature 150 to 1500,
-and a re-proof of a cited tiling lemma. The constant comes from a self-similar corner: a seam between two Ford families
+theorem do not work as written. We give small counterexamples and repairs; the repairs are complete except for two
+combinatorial statements, one certified statement on which a third now rests, and some certificate-only hypotheses,
+each checked by computer up to curvature 150 to 1500, and a re-proof of a cited tiling lemma. The constant comes from a self-similar corner: a seam between two Ford families
 of Apollonian pieces obeys exact local laws on the Farey tree, one shape number survives as the fixed point of an
 explicit contraction, and a centre closure gives h. Verified identities up to 24000 x 36000 agree with the closed form,
 but we show that the large-grid data pin h only to an interval of width about 4 x 10^-5.
@@ -95,8 +95,9 @@ statements):
    [LPS-Ann, Thm 1.2], the switch ratio is at most 2h. If in addition every circle satisfies the maximality half (A2),
    it equals 2h. The status of (A1) and (A2) is the subject of Section 2.4 and Appendix A: both are published
    theorems, but as far as we can tell several of the published proofs do not work as written, and our repairs leave
-   three combinatorial statements open (computer-certified to curvature 150 to 1500, depending on the statement),
-   some certificate-only hypotheses, and a re-proof of a cited tiling lemma.
+   two combinatorial statements open, a third proved only given a further certified statement (all
+   computer-certified to curvature 150 to 1500, depending on the statement), some certificate-only hypotheses, and
+   a re-proof of a cited tiling lemma. Several of the newest repair proofs are not yet refereed.
 4. **The derivation** (Section 3). The constant comes from a self-similar corner. The seam between two Ford families
    of Apollonian pieces satisfies a system of exact local laws indexed by the Farey tree; in rotated coordinates one
    shape number survives, the fixed point tau of an explicit contraction; the corner ratio is
@@ -208,9 +209,10 @@ denominator 3). Our repairs prove:
   Lemma 4.2 of [LPS-Ann] [proved here, given cited X; refereed];
 - (A2) for every other circle, given cited [LPS-Ann] inputs that include the lower half of the Lemma 10.3 pattern
   [proved here, given cited X; refereed];
-- (A1) and the lower half of Lemma 10.3 for every circle, given three open combinatorial statements (U'), (CJ),
-  (EF), several certificate-only hypotheses, and the cited tiling lemma [LPS-Ann, Lemma 7.3], which is being
-  re-proved.
+- (A1) and the lower half of Lemma 10.3 for every circle, given two open combinatorial statements (CJ) and (EF),
+  the statement (U') (now proved given a further certified statement (PA_1)), several certificate-only hypotheses,
+  and the cited tiling lemma [LPS-Ann, Lemma 7.3], which is being re-proved. Three hypotheses that were
+  certificate-only, (SS), (LE) and (DS), have just been proved symbolically; those proofs are not yet refereed.
 
 Both (A1) and the needed half of Lemma 10.3 are computer-certified for every circle of curvature at most 1500 by
 three independent implementations; (A2) is certified for every circle of curvature at most 600 by two independent
@@ -257,18 +259,18 @@ re-proving; **[open]**; **[measured]** numerical only. "Ref." names the Claude r
 | 24 | (A2) for every circle of curvature <= 600 | [computer-certified: L20 `crosscheck.py` and referee 8's independent code, c <= 600]; to c <= 1500 given the 10.3 pattern | ISSUES F10 |
 | 25 | Tile odometers exist for every circle (repaired Annals Lemmas 8.1, 9.6) | [proved here, given cited LPS-Ann Lemma 7.3 (T6) pair-list completeness and L23 9.7]; ref. R14 | `lines/L27/STRINGS.md`, `lines/L23/REPORT.md` 10.6-10.13 |
 | 26 | Lemma 10.3 pattern (both halves) for every circle: repair by induction over circles | [proved here, given 27-31 and cited Annals statements]; no analytic step open (R13); ref. R12, R13, R14 | `lines/L24/LAP.md`, `lines/L25/CHAINS.md`, `lines/L26/DF.md`, `lines/L21/JC.md`, `lines/L27/CH.md` |
-| 27 | (U') unit squares along a unit-parent seam form one chain | [open]; [computer-certified: `lines/L25/u_check.py`, c <= 1500] | `lines/L25/CHAINS.md` |
+| 27 | (U') unit squares along a unit-parent seam form one chain | [proved here, given (PA_1)] (L27 b3b4bc8, using the circle-correct unit diagonal at c_i = 1; not yet refereed); (PA_1) [computer-certified: 360/360, c <= 300], being re-read by L23; (U') itself [computer-certified: `lines/L25/u_check.py`, c <= 1500] | `lines/L27`, `lines/L25/CHAINS.md` |
 | 28 | (CJ) every Ford corner configuration is at an interior junction or centre | [open]; [computer-certified: `lines/L26/cmp_cj.py`, c <= 150] | `lines/L26/DF.md` |
-| 29 | (EF) the S-partner subtiles at a JC point are actual pieces | [open]; [computer-certified: c <= 300 at junctions, c <= 150 at depth <= 2] | `lines/L21/JC.md` |
-| 30 | (SS) every Ford corner configuration is same-sign; (LE) | (SS) [computer-certified: 58,464/58,464, c <= 150], load-bearing; (LE) [proved for c > 4 given (SS)], c = 4 certified | `lines/L26/DF.md`, R14 sec. 12 |
-| 31 | (W2), (DS), (N1), Diamond DIAG steps, Lemma 6.1 (EDGE form) on real tiles | [computer-certified] to c <= 300 (W2), 40/40 (DS), c <= 300 (N1), c <= 1500 (DIAG, 6.1) | ISSUES F6 |
+| 29 | (EF) the S-partner subtiles at a JC point are actual pieces (only the direction with X generic is needed: the proposed equivalence (SO) is false, L26) | [open]; generic-exclusion half reduced to (F1-base) [computer-certified: 496/496]; (EF) [computer-certified: c <= 300 at junctions, c <= 150 at depth <= 2] | `lines/L21/JC.md` |
+| 30 | (SS) every Ford corner configuration is same-sign; (LE); (DS) Diamond seams meet the boundary only at triple points | [proved here] symbolically (sympy + z3; c = 4 by finite certificate), L24 ef74c88, 784201a/48405db, 0a5086d; orchestrator's clean reruns identical; **referee audit (R14) in progress**. Earlier [computer-certified: 58,464/58,464 (SS), 40/40 (DS)] | `lines/L24` |
+| 31 | (W2), (N1), Diamond DIAG steps, Lemma 6.1 (EDGE form) on real tiles | [computer-certified] (W2) 2304/2304 and 104/104 to c <= 300 (proof attempt by L27); (N1) to c <= 1500 (proof attempt by L24); DIAG and 6.1 to c <= 1500 (DIAG being reconciled with L23 REPORT 10.12) | ISSUES F6 |
 | 32 | LPS-Ann Lemma 7.3 (T6) | [cited]; proof checked line by line, correct with fixable gaps; scope misses Ford circles with a unit parent, now [proved here] for those; full re-proof [open, in progress] | `lines/L23/REPORT.md` 11 |
 | 33 | LPS-Ann Lemma 6.1 (used in 7.3) | false as literally stated (Appendix A.7); EDGE version [open, proof in progress] | `lines/L23/REPORT.md` 11.6 |
 | 34 | (A1) and the Lemma 10.3 statement for every circle of curvature <= 1500 | [computer-certified: three implementations, L20 `gtiles.py`, referee 8/10 torus toppling, L23 literal construction] | `lines/L9/PROOF.md` header |
 | 35 | Closed forms of lambda, mu, beta, h and the cubic | [Lean] (algebra) | `Algebra.lean`, `Seam.lean` |
 | 36 | Square-regime constants (square side 1 - 1/tau, pillar slopes) | derived from measured structure; algebra [proved here]; not a theorem | `lines/L7/derivation.md` sec. 7 |
 
-What would make Theorem 3.2 unconditional, given the trust base: proofs of rows 27-31 for all curvatures, the re-proof
+What would make Theorem 3.2 unconditional, given the trust base: proofs of rows 27-31 for all curvatures where still open, referee audits of the new proofs there, the re-proof
 of rows 32-33, and then (A1), (A2) follow from rows 21-26.
 
 ---
@@ -656,8 +658,8 @@ Both together allow
 $$h\in[0.681391,\ 0.681429],\qquad\text{total width } 3.8\times10^{-5},$$
 
 which contains the closed form h = 0.6813971 and also, for example, h = 0.681425, the slope of a straight-line fit to
-the ten caps at W = 840..7200 that was used before the closed form was known. (This computation is ours, in P1; the
-repository states the conclusion but has no script for it, ISSUES E3.) The pending 28800 run separates these two
+the ten caps at W = 840..7200 that was used before the closed form was known. (Computation: `docs/paper/h_interval.py`, exact
+rationals; log `docs/paper/h_interval.log`.) The pending 28800 run separates these two
 values under the same rule: 19625 for the closed form, 19626 for 0.681425.
 
 So the large-grid caps confirm h to about 6 significant digits. They do not single out the cubic among nearby
@@ -714,8 +716,9 @@ to O(1)-cell defects (line L6).
 
 ## 6. Open problems
 
-1. **Finish the repair of [LPS-Ann, Lemma 10.3].** Prove (U'), (CJ) and (EF) (Section 2.4, rows 27-29) and the
-   certificate-only hypotheses (SS), (W2), (DS), (N1) and the Diamond DIAG steps (rows 30-31) for every circle.
+1. **Finish the repair of [LPS-Ann, Lemma 10.3].** Prove (CJ) and (EF) (Section 2.4, rows 28-29), (PA_1) (row 27),
+   and the certificate-only hypotheses (W2), (N1) and the Diamond DIAG steps (row 31) for every circle; referee the
+   new proofs of (U'), (SS), (LE) and (DS).
    (CJ) and (EF) are the two directions of one statement about Ford seam ends; if the equivalence holds level by
    level, one induction on depth could close both.
 2. **Re-prove [LPS-Ann, Lemma 7.3]** without citing it, including a proof of the EDGE form of Lemma 6.1
@@ -790,8 +793,9 @@ c = 28, w = 49 + 20i, x = (0, 0); c = 52, w = 97 + 28i, x = (0, 4); c = 33, w = 
 
 *Repair.* An induction over circles with chain statements (`lines/L24/LAP.md`, `lines/L25/CHAINS.md`,
 `lines/L26/DF.md`, `lines/L21/JC.md`, `lines/L27/CH.md`). Referee 12: no FAIL; referee 13: PASS WITH FIXES and no
-analytic statement open; referee 14: several components PASS. **Open:** (U'), (CJ), (EF), and the certificate-only
-hypotheses of rows 30-31 of the status table. The statement of Lemma 10.3 itself is certified for every circle with
+analytic statement open; referee 14: several components PASS. **Open:** (CJ), (EF), (PA_1) (on which the new proof of
+(U') rests), and the certificate-only hypotheses of row 31 of the status table; the new proofs of (U'), (SS), (LE)
+and (DS) await referee audit. The statement of Lemma 10.3 itself is certified for every circle with
 c <= 1500 by three independent implementations.
 
 ### A.3 The clause "Lap = 1 on the web" (via the "Moreover" clause (M) of Lemma 9.8)

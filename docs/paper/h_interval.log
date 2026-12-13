@@ -1,0 +1,5 @@
+W = 19200: cap 13084 predicted for h in [0.681374, 0.681429]
+W = 24000: cap 16355 predicted for h in [0.681391, 0.681435]
+intersection: h in [0.681391, 0.681429], total width 3.79e-05
+closed form: h = 0.6813971, inside interval: True, predicted caps {19200: [13084], 24000: [16355], 28800: [19625]}
+fit 0.681425: h = 0.6814250, inside interval: True, predicted caps {19200: [13084], 24000: [16355], 28800: [19626]}
