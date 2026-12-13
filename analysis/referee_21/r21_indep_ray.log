@@ -1,0 +1,6 @@
+det = -I
+ray r = 3/2: v21 == -(i r + 1) v32 on the ray: True; as formal combinations equal: False
+ray r = 2: v21 == -(i r + 1) v32 on the ray: True; as formal combinations equal: False
+ray r = 3: v21 == -(i r + 1) v32 on the ray: True; as formal combinations equal: False
+ray r = 4: v21 == -(i r + 1) v32 on the ray: True; as formal combinations equal: False
+ray r = 5: v21 == -(i r + 1) v32 on the ray: True; as formal combinations equal: False

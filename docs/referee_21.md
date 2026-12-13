@@ -566,3 +566,124 @@ instance of one of the six faces, so it is T4 odd (r = 0) or T5 even (r >= 1). C
 
 **Status.** The corollary is [proved for every generic circle] given DT2(b) (R21) and the cited (R2) inputs. W2
 10.11/10.14's "[cert] no even-s T4 rows" is thereby upgraded. No FIX.
+
+---
+
+# Item 4: L21 JC.md 2.47, Lemma C' (σ-tilde complex; a133e63, read at ea8669b)
+
+## 14. Verdict: **PASS**, the caveat **PASS WITH FIX (scope)**, one NIT on `r2_bridge.py`
+
+**The construction K_σ = σ(K): PASS.**
+- Lemma 9.5 (cited) gives σ(T_Q) = T_Q and σ(T_i^+) = T_i^-. So σ maps Q4^- = T1+ ∩ T1- to itself, and σ(c + λ) =
+  σ(c) - λ with -L = L. K_σ has cells T1+, T1- \ Q4^-, T2±, T3±, translated by L.
+- A simpler way to see it: **K_σ is K with each Q4^- + λ moved from the cell T1^- + λ to the cell T1^+ + λ.** It is
+  a partition at once. (F2), disc cells and the 6.1-EDGE conclusions (with dual graph σ(G(Q))) transfer through the
+  isometry σ: cent T_Q ∈ ½Z², so σ preserves the grid. T_Q is a union of K_σ-cells at λ = 0.
+
+**Lemma C' proof: PASS.**
+- Input (a) makes Z = T_j^σ' + μ a full piece with μ ∈ L. In the (1, +) case it is a K_σ-cell; otherwise a K-cell.
+- The count argument of Lemma C then runs verbatim in the chosen complex: >= 3 distinct cells at x, (F2), and H4
+  (still needed, as stated).
+- H_Z is no longer used.
+
+**The caveat (checked hardest).**
+- (a) **What is complex-independent.** The two-square member's cell at x in K or K_σ owns exactly that member's
+  squares at x and lies in one full Def. 9.3 piece of W, or is Z itself. So U (the hierarchy piece owning both
+  squares), x read in U's frame, and the two squares are the same objects whichever complex is used.
+  - 2.35's base position and (R1-base) are statements about these alone: Ω(C), 𝒜(C), J(C) in C's frame.
+  - **So the σ-reading suffices for them: PASS.**
+- (b) **What is not.** "x is a face vertex of G(Q)" is not proved on K_σ rows without H_Z.
+  - By K's own (F2), Z's squares at x cannot be split between Q4^- + μ and the tilde part. Nor can W's. That would
+    put 4 K-cells at x; note μ ≠ 0, since Z is not inside W.
+  - So if H_Z fails, *all* of Z's squares at x lie in Q4^- + μ, whose K-cell T1^- + μ is not inside Z. Then either
+    x is a K-face vertex whose Z-side cell is not nested in Z, or T1^- + μ also owns the third member's square and x
+    is not a K triple point at all.
+  - Hence anything that needs x = ρ_Q(f) + λ for a face f of **G(Q)**, or annals_succ's K-labelled match, still
+    needs H_Z or another argument. In JC that is 2.34's (R2) successor, which 2.46/2.47 already keep at [cert].
+  - Also, σ-faces carry σ-labels (T_i^± <-> T_i^∓, offsets negated), so G(Q)'s face table does not apply to them
+    directly. This is the same kind of point as (φ, M) for mirror circles.
+- **FIX (scope):** 2.47's Consequence bullet "x a vertex of a face of Q's triangulation (or of its σ-image)" should
+  say that only (U, x_U, squares) is passed on. No proof of the (Ω) closure or of (R2) may use G(Q)'s face labels on
+  K_σ rows unless H_Z is supplied. With that, L21's belief ("the σ-reading suffices") is right for (R1)/(R1-base).
+
+**Data.**
+- `r2_bridge.py 600` (no --log), clean archive ea8669b: IDENTICAL; H_Z holds on every row.
+- **NIT:** its H_Z classifier matches Z to a piece by *shape* only, with no μ ∈ L_Q test, which is L23's M51
+  pitfall: T_i^+ and T_i^- have the same shape, so it always reports "+". With the L_Q test added
+  (`r21_r2_bridge_inL.py`, one change, log `r21_r2_bridge_inL_600.log`):
+  - the genuine full-T1+ (K_σ-case) placements are **308** rows at 600, not 616;
+  - the T2/T3 placements split evenly between ±;
+  - H_Z still holds on all 308.
+
+  So the corroboration stands, but the per-label counts in the log are inflated. Add the test.
+
+---
+
+# Item 5: L23 REPORT 11.22-11.24 (M59 b71a3e1, M61 c48201c, M62 0cb6f93; read at 247918a)
+
+11.21's tile part (R21) and L27's SINST (R22) are cited, not refereed here.
+
+## 15. Verdicts
+
+**Reruns** (clean archive 247918a, `python3 -I` via run_iso), all IDENTICAL to the committed logs:
+- `annals_ef4_slope.py 600`;
+- `annals_ef4_slope2.py 1500`, and its two mutants `--mut` and `--mutA` at 600, both FAIL as designed;
+- `annals_ef4_sym.py`;
+- `annals_ef4_c4z.py 600`;
+- `annals_ef4_sid.py 1500`.
+
+**11.22 (the level-q figure carries no slopes): PASS.**
+- R tiles are T_i^± + w with w ∈ L = iΛ_q. At level 1 only T_i^± + Λ_q carries circle C_i's hierarchy, so a
+  right-lattice translate is not a hierarchy piece and has no hierarchy slope. The 10,080/10,080 "none a
+  Λ_q-translate" is the cert; the reason is structural.
+- The (S-inst)/(S-trace) statements are precise, including the (-i)^s correction (a(C,P) = -i a(P,C)).
+
+**11.23 ((S-inst), LAT, SLOPE with figure slopes, [cert to 1500]): PASS as [cert].**
+- The two mutants give teeth exactly where 11.23 says:
+  - a_0k = +i a_k0 breaks (S-inst) and T5 SLOPE, but not T4 SLOPE (correctly disclosed);
+  - A_C + off-diagonal 1 breaks SLOPE everywhere, T4 included.
+
+**11.24 ((S-id)): PASS, with two wording FIXes.**
+- TWIN: matches annals_odo's rules (v/a pairs under Lemma 5.1 (b), (c), the successor rule and Def. 9.3). PASS.
+- LINE: sympy on the four FE classes, plus the c <= 4 base. Rerun PASS.
+- PAIR: Annals' definition plus Lemma 5.1(c), [cert] 1,648 v and a. PASS as labelled.
+- EDIR: the check sits in `annals_ef4_sym.py` (6) and `annals_ef4_c4z.py`, not in `annals_ef4_sid.py` as its
+  docstring suggests.
+  - Δcent = r e by the partner definition.
+  - r is the piece's side, i.e. q_C as a form.
+  - e is a discrete datum, constant per cell. The sign-constancy method of 11.14 evaluates it at one integer point
+    per cell, which is valid.
+  - So Δcent = ±q_C·(axis) is an identity of forms on each cell, not a sampled value. PASS.
+- **INDEP, checked hardest.**
+  - The algebra is right. v21 and v32 are R-linear in (q1, q2), so c1 v21 + c2 v32 ≡ 0 iff (c1, c2) is in the
+    kernel of the 2x2 coefficient matrix. det = ±i in all 12 cases (rerun), so they are C-independent.
+  - **The risk is the domain, not the algebra.** Several ratio cells are rays (r = 3/2, 2, 3, 4, 5 in 11.21 (a); 10
+    breakpoint rays at c4 = 0). On a ray two different combinations can agree: `r21_indep_ray.py` shows
+    v21 = -(i r + 1) v32 on every ray r = 3/2..5, while the formal combinations differ.
+  - So "an identity valid on the cone holds coefficientwise" applies only if each identity used also holds on an
+    open cell. It does here:
+    - Δcent's and v(L, C)'s formal combinations are fixed by the labels (piece, partner, PAIR slot);
+    - the per-combination outcome is the same on every cell, ray cells included (`annals_ef4_sym.log`: "union over
+      cells" is a single entry for every combination; `annals_ef4_c4z_600.log`: "cells agree: True" in all 12
+      cases);
+    - so every identity used holds on a 2-dimensional open cell, and INDEP applies.
+  - **FIX 1:** state this step in 11.24. At present INDEP's premise ("valid on the cone") is asserted, not derived,
+    and on a ray cell alone it would be false.
+  - **FIX 2 (NIT):** Def. 9.3 offsets carry halves, so the combinations are over Q(i), not Z[i]. INDEP is over C,
+    so nothing breaks.
+- Conclusion step. Twin of PAIR's -i v_CL is +i a_CL, matching PAIR's twin cert, and the sign ± is carried by
+  conj(±1) = ±1. This avoids 11.23's worry that A_C is not i-equivariant: the combination is literally the pair
+  vector. PASS, given Lemma 5.2 [cited, cert L101] and (S-inst) (SINST, R22).
+- c4 = 0 centre.
+  - The T1± child's partner is "none modelled". That is by design: (EF-4) at the centre needs at least one partner
+    per split, and the T2± side supplies it.
+  - SLOPE there with no hypothesis is right: all pieces are T0's own Def. 9.3 pieces, so they are twins by
+    construction. VAL 216/216.
+- ROOT4 is now 11.21 (d) (M63), taking up my item-1 FIX: finite, LAT/SLOPE 24/24 given (S-inst).
+
+**Status claim checked.**
+- LAT [proved] at Ford Q, Diamond Q, ROOT4 and the c4 = 0 centre. Diamond and ROOT4 are finite with unit C,
+  Λ = Z²; Ford uses EDIR + LINE + PAIR.
+- SLOPE [proved] at the c4 = 0 centre with no hypothesis, and [proved given (S-inst)] at the other three.
+
+Both agree with my reading, with FIX 1 added.
