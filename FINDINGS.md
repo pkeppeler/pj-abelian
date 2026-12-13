@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:21Z (L23 42e09fb, L32 c6ec5bd, R27 51c973e merged at 5ba40bf)
+
+- **Every patch pattern tested so far can be built from its Hessian alone (L32, prereg 168e292): PASS, interim.**
+  - Construction: LPS's obstacle form, the least integer u with Lap u <= 3 and u >= q_A + beta.x + gamma.
+  - Tangency points: 19/19 at 3001 and 38/38 at 4800 are constructed.
+  - Twins: 19/19 and 14/14 are constructed.
+  - The one Hessian (57/2) whose origin is still unidentified is also built.
+  - Controls: circle Hessians 30/30 with |P| = 1; the Lap <= 2 mutant 0/10.
+  - Open: at 3001, 11 Hessians have two candidate patterns (|P| = 2) and the construction does not say which the identity picks.
+  - Deviation: the divergence cap was lowered for speed, and L32 must show this cannot change any outcome.
+  - Still to run: the (V) gate, the internally-tangent family and 7801.
+  - If this holds, "patterns come from data" is reduced to a phase choice in 11 cases at 3001.
+- **FD-ID referee, first half (R27): PASS WITH FIX.**
+  - "Harmonic quadratic + affine" is enough for every consumer. The statement must add that (R, H) is common to the whole hierarchy (FIX 1), and LAP 13's "integer affine" wording is wrong for right-line Ford circles, though harmless there (FIX 2).
+  - Every cited Annals statement was checked against the arXiv v4 source; the cited numbers point at the right objects.
+  - An Annals erratum is now listed as an input: step 5's unit case fails with the printed unit value Im(z)/2.
+  - R27 also proves the uniqueness sentence after Annals 9.5.
+- **Second SLOPE proof extended to the big parent (L23 11.27).** Big-parent case: 600 checks pass, and the mutant is caught 540/720 times (the survivors are rows where A_C e = 0). The big-parent lift consumes L24's case constancy.
+
 ## 2026-12-13 23:20Z (L24 5f646bf, R26 2c06ce3 merged at 551dc9c)
 
 - **Big-parent extension landed (L24 5f646bf).**
