@@ -1,0 +1,14 @@
+  G2-necessity example: G = {1: True, 2: False, 3: True, 4: True, 5: True}, |W| = 28, Sigma a forest: False, conclusion Y in F: False
+lemmaA_synthetic.py: 30000 random clusters, seed 8
+  W empty: 5394
+  normal: G1-G5 all hold: 20627
+  normal: G1-G5 not all: 7575
+  normal: all hold, conclusion TRUE: 20627
+  only G2 fails: conclusion true: 657
+  only G3 fails: conclusion FALSE: 18
+  only G3 fails: conclusion true: 6434
+  only G4 fails: conclusion FALSE: 8284
+  only G4 fails: conclusion true: 12343
+  only G5 fails: conclusion FALSE: 1703
+  only G5 fails: conclusion true: 16805
+RESULT: PASS
