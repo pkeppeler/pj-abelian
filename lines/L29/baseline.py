@@ -2,7 +2,7 @@
 import sys, json, time
 import numpy as np
 from common29 import load_identity
-from pieces import System, real_lower_bound
+from psys import System, real_lower_bound
 W = int(sys.argv[1]); start = sys.argv[2] if len(sys.argv) > 2 else "uR"
 eq, U, H, src = load_identity(W)
 Hq, Wq = U.shape

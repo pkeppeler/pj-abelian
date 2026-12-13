@@ -1,0 +1,11 @@
+{"W": 600, "subpatches": 29, "undercut_at_distance_1": 17}
+{"A": ["2", "0", "0"], "beta": ["-601", "0"], "cells": 12299, "ring_undercut_cells": 299, "example_cell_rowcol": [408, 1], "F_minus_U": -1}
+{"A": ["2", "1/4", "-1/2"], "beta": ["-827/2", "-76"], "cells": 2069, "ring_undercut_cells": 3, "example_cell_rowcol": [376, 106], "F_minus_U": -2}
+{"A": ["2", "1/4", "-1/2"], "beta": ["-827/2", "-151/2"], "cells": 2069, "ring_undercut_cells": 3, "example_cell_rowcol": [228, 106], "F_minus_U": -2}
+{"A": ["2", "1/4", "-1/2"], "beta": ["-414", "-303/4"], "cells": 2089, "ring_undercut_cells": 6, "example_cell_rowcol": [229, 108], "F_minus_U": -2}
+{"A": ["1", "2", "-1"], "beta": ["-349/2", "-284"], "cells": 1416, "ring_undercut_cells": 1, "example_cell_rowcol": [92, 113], "F_minus_U": -1}
+{"A": ["5/4", "1", "-1/2"], "beta": ["-1155/4", "-551/2"], "cells": 1348, "ring_undercut_cells": 3, "example_cell_rowcol": [222, 269], "F_minus_U": -2}
+{"A": ["4/3", "3/4", "-1/2"], "beta": ["-919/3", "-889/4"], "cells": 1405, "ring_undercut_cells": 13, "example_cell_rowcol": [265, 185], "F_minus_U": -2}
+{"A": ["7/4", "1/3", "-1/2"], "beta": ["-1559/4", "-607/6"], "cells": 1071, "ring_undercut_cells": 9, "example_cell_rowcol": [341, 165], "F_minus_U": -2}
+{"A": ["7/4", "1/3", "-1/2"], "beta": ["-390", "-101"], "cells": 1039, "ring_undercut_cells": 8, "example_cell_rowcol": [265, 168], "F_minus_U": -2}
+{"A": ["7/4", "1/3", "-1/2"], "beta": ["-1559/4", "-605/6"], "cells": 1071, "ring_undercut_cells": 9, "example_cell_rowcol": [263, 165], "F_minus_U": -2}
