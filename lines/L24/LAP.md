@@ -603,6 +603,15 @@ G_U(y) - G_V(y) + N_{A→U}(x, y) ∈ {0, 1}.
 (G_V(y) = g(y), since V is a piece containing y. Both G_U and G_V are integer quadratics with unit Hessians, equal at
 x, so G_U(y) - G_V(y) is the difference of their increments along the edge xy.)
 
+**UL2' (equivalent form) [proved equivalence].** Let e = y - x. U's square at x lies on the -e side (y ∉ T(U)),
+so x, x - e ∈ T(U), and G_U = g at both. G_U is a quadratic with Hessian A_U, so G_U(x + e) = 2g(x) - g(x - e) + (A_U)_ee,
+and therefore
+    dev(U) := G_U(y) - g(y) = (A_U)_ee - Δ_ee g(x),     Δ_ee g(x) := g(x+e) - 2 g(x) + g(x-e).
+Hence UL2 ⟺ Δ_ee g(x) ∈ (A_U)_ee + N_{A→U}(x, y) - {0, 1}. This is one directional second difference of g across the
+seam normal at x, not Lap g(x), and its three values g(x - e), g(x), g(x + e) are values of the explicit unit
+quadratics G_U (at x - e, x) and G_V (at x + e). With UL1, SE-i at a seam end reads:
+    Δ_ee g(x) - (A_U)_ee ∈ N_{A→U} - {0, 1}.
+
 **Non-circularity requirement.** A proof of UL must use only piece data: the unit Hessians A_U and the affine data
 (translations t, slopes α, constants b) produced by the Def. 9.3 / Lemma 5.1 recursion along the label paths. It must
 never use Lap g at points of U + Λ (the junctions and the c4 = 0 centre) for the circle being proved, nor any
