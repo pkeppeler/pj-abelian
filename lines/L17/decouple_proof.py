@@ -155,3 +155,10 @@ log('    rho_0(rho) =', r0, ' = t^2 (1 - mu)/(1 - lam) * (rho-1)/(rho+1)')
 cst = sp.simplify(t**2 * (1 - mu) / (1 - lam))
 log('    constant t^2 (1-mu)/(1-lam) =', sp.N(cst.subs(t, TV), 15), '; rho_0(rho*) (band) =', sp.N(r0.subs(rho, rstar).subs(t, TV), 15))
 out.close()
+# exit nonzero if any logged check is False
+import sys
+_txt = open(__file__.replace('.py', '.log')).read()
+_bad = [l for l in _txt.splitlines() if ' False' in l]
+print('RESULT:', 'ALL CHECKS TRUE' if not _bad else f'{len(_bad)} FALSE LINES')
+with open(__file__.replace('.py', '.log'), 'a') as f: f.write('RESULT: ' + ('ALL CHECKS TRUE' if not _bad else f'{len(_bad)} FALSE LINES') + '\n')
+sys.exit(1 if _bad else 0)

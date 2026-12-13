@@ -14,3 +14,43 @@ Part 1: Farey-neighbour gap for independent X and Y data
     YY coefficient == 0 mod cubic: True;  as a polynomial in t (not reduced) zero: True
     key identity k_b^2 thX thY = k_a^2 (1-thX)(1-thY): residual 0
 Part 2: integer-level wall laws, arbitrary amplitudes X0, Y0
+  I_X(0) = t X0 mod cubic: True ;  t I_Y(0) = Y0 mod cubic: True
+  2 IX2(0) = (t^2-1) X0^2 mod cubic: True
+  2 IY2(0) = (1-1/t^2) Y0^2 mod cubic: True
+  left wall: min of P_0 on xi=0 is R + sx^2/2 - ix^2/2 = 0: True
+  top wall:  min of Y_0 on eta=0 is R + se^2/2 - ie^2/2 = 0: True
+  (level -n: X -> lam^n X, Y -> mu^n Y, I and I2 scale the same way, so every integer level holds.)
+Part 3: centre, pillar regime
+  I_xi(0) = rho/2: True ;  I_eta(0) = 1/2: True
+  converse: the centre data (I_xi, I_eta) = (rho/2, 1/2) determine (X0, Y0) uniquely (2x2 linear system, det = -1/2)
+  pillar corner S(0) = (xiL, etaT): (rho + t**2*(rho - 1) + 1)/(4*t) , (rho + t**2*(1 - rho) + 1)/(4*t)
+  q_0 = (xi-1/2)^2/2 + (eta-rho/2)^2/2 - 1/8 - xiL^2/2  (L5 Q0 with k0 = -1/8 - xiL^2/2): True
+  k0 = -(etaT^2 + (rho/2)^2)/2 as well (L5 exact wall law XL^2 - YT^2 = (H1^2 - W1^2)/4): True
+  P_0 pinned at the left-wall midpoint: P_0(0, rho/2) = 0 and dP_0/deta = 0 there: True True
+  Y_0 pinned at the top-wall midpoint: Y_0(1/2, 0) = 0 and dY_0/dxi = 0 there: True True
+  C^1 symmetry: dQ0/dxi = dY_0/dxi = 0 on xi = 1/2; dQ0/deta = dP_0/deta = 0 on eta = rho/2: True
+  P_0 - Y_0 = (xi-xiL)^2/2 - (eta-etaT)^2/2 (crease lines through S(0) at +-45 deg): True
+Part 4: rates and the pinch
+  pillar width  1 - 2 xiL  = (-rho + t*(-rho*t + t + 2) - 1)/(2*t) ; d/drho = (-t**2 - 1)/(2*t) = -(1+t^2)/(2t): True
+  pillar height rho - 2 etaT = (-rho + t*(rho*t + 2*rho - t) - 1)/(2*t) ; d/drho - (1 + (t^2-1)/(2t)) == 0: True
+  side at rho = 1: width = height = 1 - 1/t: True True
+  x0 := (xiL + etaT)/(1 + rho) = 1/(2t) for every rho: True
+  (xiL - etaT)(1 + rho)... wall law xiL^2 - etaT^2 = (rho^2 - 1)/4: True
+  death (xiL = 1/2) at rho = (t**2 + 2*t - 1)/(t**2 + 1) ; equals (t^2+2t-1)/(t^2+1): True
+  at death the pillar amplitudes equal the band amplitudes: X0 = True , Y0 = True (both identically in t)
+  pillar top at death etaT* = (t*(1 - t) + t + 1)/(2*(t**2 + 1)) ; equals beta = (t+1)/(t^2+1) - 1/2: True
+  band centre data at death: I_xi(0) = rho*/2 = h, S_xi(0) = 1/2: so the dead pillar is the zero-height band (pinch).
+  remaining pillar height at death rho* - 2 beta = 2(h - beta) = 0.984915677465
+  numbers at tau:
+    tau                              1.71480591673399
+    x0 = 1/(2 tau)                   0.291578186849447
+    side 1 - 1/tau                   0.416843626301105
+    width rate (1+tau^2)/(2tau)      1.14898114521644
+    height rate                      1.56582477151755
+    rho*                             1.36279413986605
+    beta                             0.188939231200642
+    XL - YT per (H1 - W1): 1/(4 x0) = tau/2 0.857402958366993
+  L10 Thm 4 invariant on [-1,0]: rho_0(rho) = Y0 (1-mu) / (X0 (1-lam)):
+    rho_0(rho) = t**3*(rho - 1)/(rho + 1)  = t^2 (1 - mu)/(1 - lam) * (rho-1)/(rho+1)
+    constant t^2 (1-mu)/(1-lam) = 5.04248854113392 ; rho_0(rho*) (band) = 0.774246584668099
+RESULT: ALL CHECKS TRUE
