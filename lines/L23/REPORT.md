@@ -1425,6 +1425,39 @@ q2 = 1 and q2 > 1, and for 2q2 < q1 and 2q2 >= q1). For the RIGHT-tiling (S-part
 - **Consequence.** Lemma 9.6, as otileR uses it, is [proved] at Ford circles with a unit parent for all q, with no
   appeal to T6. This closes the scope hole of USES sec. 5.
 
+### 11.5 M22 (P1, P2): Claims 7.5 and 7.6, symbolic
+**P1, Claim 7.5 (c.outtouch) [proved, given the induction hypothesis]** (`annals_75sym.py`, log `annals_75sym.log`).
+- Fig. f.righttile has 22 triangles. The 18 that contain an R tile are Claim 7.5's scope.
+- Each of these 18 triples is an EXACT instance of T4 or T5, at some rotation s, for one of the two smaller
+  quadruples:
+  - Q1 = (C1; C4, C2, C3): 6 T4 and 6 T5 instances;
+  - Q2 = (C2; C3, C5, C6): 4 T4 and 2 T5 instances, using only v(C3,C2).
+- So by the induction hypothesis (Lemma 7.3 T4/T5 for Q1 and Q2, plus T2 for the rotation) each triple is a touching
+  triple.
+- No T3 instance and no C5/C6 vector is needed. The all-unit exception does not arise, since c1 > c2 >= 4.
+- Mutation: shifting R10 by v21 destroys all 3 of R10's matches.
+- POLY: every offset is linear (degree 1) in the two parameters v21, v32 ∈ Z[i], with Gaussian-rational
+  coefficients. Each match is an identity of linear forms, hence valid for every circle in scope.
+
+**P2, Claim 7.6 (c.doubledecomp) [proved in the restricted form the proof uses]** (`annals_76sym.py 600`, log
+`annals_76sym_600.log`; figure facts `fig_tile5_adjacency.txt`, derived only).
+- Q1's vectors in q's basis come from the inverse forest step: u21 = v(C2,C4) = v21 + i v32, u32 = v32,
+  u13 = v(C4,C3) = v13 - i v32. With these, the Def. 7.1 piece offsets Q_i^± and S_i^± are linear in (v21, v32).
+- VAL: these offsets equal the real Def. 9.3 placements for all 2,384 pieces of the generic circles to 600 (exact).
+  This validates the inverse-step derivation and the cyclic relabelling (C4, C2, C3).
+- S_4^+ = Q_4^- is an identity.
+- Every triple of pairwise adjacent figure tiles among the C2/C3 pieces {T2±, T3±, Q2±, Q3±, S2±, S3±} (not inside one
+  T1±, no overlapping pair) is an exact T4 instance for Q2 = (C2; C3, C5, C6), using only v(C3,C2). There are 6:
+  - (Q2+, T2+, T3-), (Q2+, S3-, T2+): the two rho triples of Claim 7.7;
+  - (Q2-, Q3+, T2-), (Q3+, S2-, T2-), (S2+, S3-, T2+), (S2-, T2-, T3+).
+- These do not involve C4, so they are independent of C4's tangency order (Fig. f.sixdecompositions). This is the
+  form Claim 7.7's proof uses. Triples containing a C4 piece (4 in the figure) are reported and not used; that is
+  where the ill-posedness of sec. 5.2 lives.
+- POLY: linear in (v21, v32), as in P1.
+
+**Induction hypothesis used.** Lemma 7.3 T2/T4/T5 for Q1 and Q2. When Q2 (or Q1) is a Ford or Diamond quadruple, this
+is sec. 4's explicit case: [cited], and [cert] in `annals_tiles73.py` (T4/T5 for all circles to 1500).
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1476,6 +1509,8 @@ q2 = 1 and q2 > 1, and for 2q2 < q1 and 2q2 >= q1). For the RIGHT-tiling (S-part
 | `annals_96ford.py K`, `annals_96ford_1500.log` | Lemma 9.6 at Ford c > 4: edge pairs mapped to the 96sym identities (RMAP, SMAP), layout = figure minus line pairs (COMP) | 1500: 24 s |
 | `annals_fordseam.py K`, `annals_fordseam_1500.log` | Ford seam lemma: LAYOUT, LATTICE, seam ends, LEFT and RIGHT outside owners, relations (for (DF)) | 1500: 50 s |
 | `annals_96fordunit.py K`, `annals_96fordunit_1500.log` | P7: Lemma 9.6 at Ford circles with a unit parent, all q (AFF, PAT, REL, corner-only, SEP; exact block criterion) | 1500: 19 s |
+| `annals_75sym.py`, `annals_75sym.log` | P1: Claim 7.5 triples = T4/T5 instances for Q1/Q2, symbolic, linear in (v21, v32) | seconds |
+| `annals_76sym.py K [fig]`, `annals_76sym_600.log`, `fig_tile5_adjacency.txt` | P2: Claim 7.6 restricted: VAL of Q/S offsets vs real placements; C2/C3 triples = T4 instances for Q2 | 600: 30 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
