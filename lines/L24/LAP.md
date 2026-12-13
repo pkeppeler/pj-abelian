@@ -1048,7 +1048,7 @@ Lemma 5.1 (a), (b), and Def. 9.3 blocks via L23 9.6. c > 4 means q1 ≠ q2.
 
 *c = 4 (q1 = q2 = 1) [proved by exhaustion] (R15 SS-3).*
 - Neither Ford parent is a parent of the other here, so the L(other) row is empty and c = 4 is a separate case.
-- Up to the vertical shift z ↦ z + 2ci [cited: Annals sec. 5.3; LAP 8.5 step 1], the construction has exactly two
+- Up to the vertical shift (centre ↦ centre + 2i; in curvature coordinates (c, w) ↦ (c, w + 2ci)) [cited: Annals sec. 5.3; LAP 8.5 step 1], the construction has exactly two
   c = 4 Ford circles, (4, 7 + 4i) and (4, 1 + 4i), one per line slot.
 - The statement is intrinsic to F, so checking these two circles is exhaustive, not a sample.
 - `sscheck.py 1500` (log `sscheck_1500.log`) covers both: 8 failures, all at same-sign ends; 8 opposite-sign pairs,
@@ -1073,7 +1073,7 @@ transfer step 1). These maps carry each of the following to its counterpart:
 L26's count of actual corner configurations (58,464 to c = 150, all same-sign) is consistent with this.
 
 **Consequence.** CJ-Lap is proved, given FD-SG, Lemma 0, (LE) and (SS). These are all proved, except the cited Annals
-inputs and the c = 4 finite certificates.
+inputs; c = 4 is covered by exhaustion (9.1) and, for (LE), by lesym's symbolic proof.
 
 ### 9.2 (DS): a Diamond tile's seam meets its boundary only at triple points of its world [proved, all k >= 2]
 
