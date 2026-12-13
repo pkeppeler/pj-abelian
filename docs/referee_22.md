@@ -452,3 +452,88 @@ Checked against the uses in JC.md and the cited proofs, not against 2.49's summa
 - **FIX:** restate the input as "the face of x in the W-centred complex Lemma C' uses is a Claim-7.5 face" and cite
   a gated, nesting-free certificate (this one or L21's equivalent). Add a count gate to `p4plus.py`.
 - **Rerun.** `p4plus.py 600` from a clean archive (no --log): exit 0, byte-identical to `p4plus_600.log`.
+
+## 6. L21 JC.md 2.50 (2222feb, merged 74c4fe4): consumer audit and reachability
+
+Per the orchestrator's re-aim, 2.49's points 2-3 (Lemma C' step, (P4+)) and point 4 (the 8-face input) are now off
+the critical path. Sec. 5's verdicts on them stand, as a ruling on a self-contained even-s result. My read here does
+not use L27 PCHAIN.md.
+
+### 6.0 Verdicts
+
+| point | verdict |
+|---|---|
+| A. Consumer audit (rows 1-9) | PASS WITH FIX: correct in substance, row 7 understated, one hand-off to list (6.1) |
+| B. Reduction to the successor-face name on the 6 reachable faces | PASS: exact, and the 6 transitions are proved by DT2(b) (sec. 1), so B is [proved], not [cert] (6.2) |
+| B. `trace_rows.py` gating | PASS WITH FIX: data clean, but no gate at all (no RESULT, exit 0 always, unmatched steps end a chain silently) (6.3) |
+| Rerun `trace_rows.py 300` (clean archive, no --log) | exit 0, byte-identical to `trace_rows_300.log` |
+
+Effect on sec. 5. My point-1 objection there was that (EF-4) consumes the third members of even-s successors (1,372
+faces at 600). It is resolved by B: those are faces, and no junction trace reaches an even-s row. So along traces,
+every step that feeds (EF-4), (S-inst) or the transfer lemma is a T5 or odd-s T4 row. On those rows canonical (R2),
+with full one-to-one nesting, is proved (11.18, R15).
+
+### 6.1 A, the consumer audit [PASS WITH FIX]
+Checked against the cited lines on the merged branch.
+- **Rows 1-3** (JC 2.31 l.1209, 2.34 l.1311, 2.35 l.1331-1350): they read U', its position, and "x is a parent-level
+  rho". This agrees with sec. 5.1. PASS.
+- **Row 4** (2.33 l.1276): a definition, not a consumer. PASS.
+- **Row 5** (LAP 10.3): reads (P)/(B) along A's tower only (consistent with 2.51 (a)). I did not reread LAP line by
+  line. PASS on the cited reading.
+- **Row 6** (LAP 14.4 route (b)): an open route, not a proof step. Correctly listed as not load-bearing.
+- **Row 7** (W2 10.12 transfer lemma): **understated.** The table says "yes for A (the tracked member)". The proof
+  (W2 l.516ff) places sq_A by excluding it from the two new members nested in the two *other* old members. So it
+  consumes one-to-one nesting of **all three** members, not only A's. Harmless on T5/odd-s rows, where 11.18 proves
+  all three nest. **FIX:** "yes, all three members (one-to-one nesting)".
+- **Row 8** (11.21): yes. The partner is the owner of s_i' or its Def. 9.3 piece, and the owner is a non-U member;
+  11.21 l.2982 says actuality comes from (R2)'s "=" / "sub" matching along the trace. PASS.
+- **Row 9** (11.22 / (S-inst)): yes, all three members. PASS. Nit: the table cites L23 REPORT 11.22, while the
+  verdict text says "L27's (S-inst)". 11.22 states it, and L27 owns the proof (M63). Say both.
+- **Completeness.** I found no further consumer of the non-U identification in JC 2.2-2.35, W2 10.12-10.16, or L23
+  11.18-11.22. One item should be listed for completeness:
+  - The Diamond-to-Ford passage of g*D*F traces (L27 W2 10.11 / `dgg_chain`; L23 11.21 l.2863 and l.2972 hand it
+    off).
+  - There the face chain stops at a Diamond terminal, and the trace continues by L24 Lemma 10.4, not by (R2). The
+    (EF-4) partners at the final Ford split must still be actual pieces, and they come from the Diamond-terminal
+    triple's members.
+  - It consumes the same identification as row 8, at the Diamond terminal, and is reached only through T5/odd-s rows
+    (B). So it adds no even-s dependence, but it belongs in the list as row 10, owned by L27.
+  - Which result proves (EF-4) at those post-Diamond splits is a separate question from this audit. 11.21 (b) covers
+    only the c = 12 Diamond centres where U is the c = 4 tile.
+
+### 6.2 B, the reduction [PASS; proved via DT2(b)]
+The claim "junction traces use only T5 / odd-s T4 rows" reduces to four facts:
+1. A trace's (R2) steps form the successor-face chain from a junction face. The level-1 junctions are exactly the rho
+   of the four junction faces (W2 10.8, P4).
+2. The row type is a function of (face name, orientation). This is structural: P2/P2m give T4 with s odd for the four
+   junction faces, and P1/P1m give T5 with s even on a cyclic pair for the two T5 faces. I checked this in sec. 1.5
+   and against `annals_succ_unit_600.log`.
+3. The successor of a T4 odd-s or a T5 even-s cyclic instance at a generic Q is a T5 face. This is DT2(b): sec. 1,
+   proved symbolically in Annals and in mirror labels, and for one unit parent via 11.20.
+4. A non-terminal step's Q is generic (definition), so Annals or mirror order with at most one unit parent. That is
+   exactly DT2(b)'s scope.
+
+So the reachable set is the 4 junction faces plus the 2 T5 faces, and B is [proved] given DT2(b)'s inputs (P1/P2/P4,
+the IH T4/T5, 11.20). 2.50's "[cert to 1500]" can be upgraded, as 2.51 (b) already says.
+
+The c4 = 0 centre is not a face and takes no (R2) step. That agrees with 11.21 (c), where the partner is a level-3
+piece of T0 itself.
+
+### 6.3 `trace_rows.py`: gating [PASS WITH FIX]
+- **Data.** Reruns from a clean archive of 74c4fe4: `trace_rows.py 300` (no --log) is byte-identical to the log. In
+  all three committed logs (300, 600, 1500):
+  - "FACEGRAPH type-by-name functional: True";
+  - no UNMATCHED or NOINST step;
+  - every chain ends "TERMINAL Ford" or "TERMINAL Diamond";
+  - even-s steps 0.
+- **No gate.** The script prints counts and always exits 0. There is no RESULT line, no check that start faces > 0
+  (an empty run would print "EVEN-S ... 0"), and no failure on a non-functional face type.
+- **Silent truncation.** In `step()`, an unmatched successor returns term = "UNMATCHED". The chain loop then
+  records "TERMINAL UNMATCHED" and stops, so any even-s step after an unmatched one would be invisible. The 40-step
+  cap is likewise silent.
+- **FIX:** add
+  - a RESULT line and exit code that fail on: start faces = 0; any even-s step; any UNMATCHED, NOINST or capped
+    chain; a non-functional type; any reachable even-s face;
+  - a count gate (start faces per A type > 0).
+
+  With B proved via DT2(b), the script becomes corroboration, but it should still not be able to pass vacuously.
