@@ -3139,10 +3139,29 @@ So clause 1 is a statement about which faces the traces reach.
 - Only odd-s T4 and even-s T5 are reached; no even-s T4 face is ever a terminal. So no one-owner Ford terminal and no
   ROOT4 opposite-sign terminal is reached. That is PCHAIN's mechanism.
 - Ford + ROOT4 terminals: 8,352 + 480 = **8,832**, all same-sign, equal to pchain_check's 8,832.
-- Diamond-centred terminals: 3,472. That is 1,712 with U the c = 4 Ford parent (same-sign, clause 1 holds there
-  directly) and 1,760 with a one-owner Diamond U, which continue by L24 10.4. pchain_check reports Diamond exits E1 96
-  / E2 1,672 (1,768). The bases match, so this is a difference in what is counted, not reconciled here.
+- Diamond-centred terminals: **3,472, equal to pchain_check's 3,472** (PCHAIN sec. 3; read after this run). That is
+  1,712 with U the c = 4 Ford parent (same-sign; clause 1 holds there directly) and 1,760 with a one-owner Diamond U,
+  which continue by L24 10.4. PCHAIN's "(E1) 96 / (E2) 1,672" classifies the Y_D exits, a different count; it is not
+  a total.
 - The c4 = 0 centre is not a face; clause 1 there is 11.21 (c) ([proved]; L21 c4z3 CEN).
+
+**Coverage of PCHAIN sec. 1 step 6 (read after the run), by terminal kind.**
+- Ford centre, c > 4: covered. Step 6 = CLAIM P + the parity rows of 11.21 (a) + DT2's parity; my traces agree
+  (8,352, only odd-s T4 / even-s T5).
+- **ROOT4 centre (c = 4; 480 of the 8,832): a citation gap.** Step 6 cites 11.21 (a) "[proved for all q]", but (a)'s
+  cells are r > 1 (c > 4). The c = 4 case is 11.21 (d) (`annals_ef4_root4.py`) and R21's `r22_ef4_c4ford.py`. There
+  CLAIM P holds (U is the Q copy in all 24 U-cases) and the parity dichotomy holds in the form "odd-s T4 / even-s T5
+  -> same-sign (12/12); the other parity -> **opposite-sign** (12/12)", not one-owner as PCHAIN's Remark says for c > 4
+  (M66 PARITY gate). The conclusion of step 6 is unchanged, since the chain only uses the first parity class.
+- **Diamond centre with U the c = 4 Ford parent (1,712 of the 3,472 Diamond-centred terminals): not named in PCHAIN.**
+  Step 5 treats a Diamond terminal as "A_n a Diamond at a pole (DT1) -> L24 10.4". In these terminals U = A_n is the
+  c = 4 Ford parent of the c = 12 Diamond Q (11.21 (b)), and U itself splits at x, same-sign. 11.21 (b)'s finite
+  table covers it: same-sign exactly for odd-s T4 / even-s T5 (12/12), opposite-sign otherwise (12/12), with both
+  partners. Either step 5 or step 6 should name this case and cite 11.21 (b).
+- c4 > 0 base: covered as PCHAIN says. The base states here are all junction faces (12,304), Ford A included, and
+  the chains end same-sign with no exception. The c4 = 0 centre is 11.21 (c).
+- Left open for clause 1: nothing beyond PCHAIN's own cited inputs (DT2(b), DT1, canonical (R2), P1/P2/P4, L24 10.4)
+  and the two citation fixes above (ROOT4 -> 11.21 (d); Ford-U Diamond terminals -> 11.21 (b)).
 
 ## 8. Impact on the project
 

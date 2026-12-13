@@ -11,6 +11,8 @@
   Q (4, (7, 4)) s 2 T5 (1, (1, 0)) (1, (1, 2)): x = (2, 0), ['partner = owner (unit) itself', 'partner = owner (unit) itself']
   Q (4, (7, 4)) s 3 T4 (1, (1, 0)): x = (2, 1), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
   Q (4, (7, 4)) s 3 T4 (1, (1, 2)): x = (0, 0), ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself']
+# PARITY T4 even / T5 odd: opposite-sign 12
+# PARITY T4 odd / T5 even: same-sign 12
 # Q (4, (1, 4)), U Ford same-sign split: ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 4
 # Q (4, (1, 4)), U Ford same-sign split: ['partner = owner (unit) itself', 'partner = owner (unit) itself'] 2
 # Q (4, (7, 4)), U Ford same-sign split: ['partner = a piece of the owner (Q copy)', 'partner = owner (unit) itself'] 4

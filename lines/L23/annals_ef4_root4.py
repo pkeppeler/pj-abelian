@@ -79,6 +79,12 @@ def main():
                 s_two = [s_ for s_ in sqs if s_ in U[1]]
                 own = {s_: [(l, S_) for l, S_ in U[2] if s_ in S_][0] for s_ in s_two}
                 (la, Sa), (lb, Sb) = own[s_two[0]], own[s_two[1]]
+                # M66: parity dichotomy (PCHAIN Remark): with a Ford U, same-sign split <=> (T4, s odd) or (T5, s even)
+                kd = "T4" if " T4 " in name else "T5"; sp_ = int(name.split()[1])
+                cls_ = "T4 odd / T5 even" if ((kd == "T4") == (sp_ % 2 == 1)) else "T4 even / T5 odd"
+                outc = "no split" if la == lb else ("opposite-sign" if la[1][1] != lb[1][1] else "same-sign")
+                st["PARITY %s: %s" % (cls_, outc)] += 1
+                if (outc == "same-sign") != (cls_ == "T4 odd / T5 even"): st["PARITY DICHOTOMY FAILS"] += 1
                 if la == lb: st["U Ford, no split"] += 1; continue
                 if la[1][1] != lb[1][1]: st["U Ford, opposite-sign split"] += 1; continue
                 res = []
