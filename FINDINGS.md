@@ -4,6 +4,33 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:57Z (merge 18c11ca: R21 1058083, L32 c1bea63, L27 a41a6ca, R22 af8e737, R23 ab2b112, L28 625a52d/4652b05/53d3707, L31 d8441d0)
+
+- **R21 ruled L21 JC 2.50 (referee_22 sec. 6): B (no even-s T4 step on any junction trace) PASS as [proved]**, via
+  rho of the 4 junction faces, row type a function of (face, orientation) by P1/P1m, P2/P2m, and DT2(b) (R21's own
+  proof, sec. 1, mirror order directly, one unit parent via 11.20). This resolves R21's sec. 5 objection (the 1,372
+  even-s rows feeding Ford terminals are off every trace). A (consumer audit) PASS WITH FIX: the transfer lemma
+  consumes one-to-one nesting of all three members (harmless on T5 / odd-s rows); add row 10, the g*D*F
+  Diamond-to-Ford passage. **New open item:** which result proves (EF-4) at post-Diamond Ford splits (11.21(b) covers
+  only c = 12 centres). Assigned to L24 (owner of 10.4). trace_rows.py PASS WITH FIX (no gate; fix with L21).
+  R21 retired.
+- **DT2(b) six transitions:** L32 (c1bea63) "DT2(b) extended" + closure corollary [proved], gated (all 6 witnessed;
+  mutants C_claim_even and L_parity caught; dt2b_mut 10/10). L27 (a41a6ca) coverage by class of Q in PCHAIN step 2
+  (Annals, mirror, one unit parent; DT2(b) never needed at terminal Q; dt2b_coverage 1500).
+- **R22 closed all six SINST fixes** (af8e737); nit: (F2) dropped from the input list. R22 now referees SINST sec. 4
+  (S-trace).
+- **R23 closed L29's fixes** (ab2b112): test_peel passes and FAILS with the pre-fix peel.c; two wording residues.
+  R23 held for the catalogue-from-construction result.
+- **L28 (625a52d, 4652b05, 53d3707):** K9 k-synchronized lower bound (Myhill-Nerode, integer-checked k9.json):
+  N(3800) = 222 base 2, 218 base 3 (N(1900) = 145, 126). K6 base 3: kernel >= 113, not 3-regular with rank < 45.
+  K4: excluded for every P <= 1000 except 982. L28 asked to write CLASSES.md as the final record and stop new tests.
+- **L31 (d8441d0):** H_thin prereg committed; the run started before the file (3 fat multi-patch records seen),
+  disclosed. Population is yd = 0 only.
+- New assignments: L32 -> non-circle Hessians (tangency points, "other") for the exact grid, pre-registered.
+- Reruns queued: rr99 (L32 dt2b_sym + dt2b_mut, L28 run_all incl. k9 check, L27 dt2b_coverage 1500).
+- README unchanged: the post-Diamond (EF-4) item falls inside the clause the README already lists as certified only;
+  the (R1-base) bypass waits for R24, and my reruns are queued.
+
 ## 2026-12-13 22:55Z (merge 8dc46e1: L23 51646aa/8ef77c2, L24 f96b446, R21 09c825e, L32 e2e1a4d, L31 58ee3cd)
 
 - **R21 ruling on L21 JC 2.49 (referee_22 sec. 5):** audit FAIL as stated. (T7-g), (R1), (R1-base), Omega closure
