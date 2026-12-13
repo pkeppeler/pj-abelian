@@ -1910,6 +1910,11 @@ Setting: (1) is done (11.8), so T is a tiling by tiles with I(T) closed disks, p
   between them lies in ∂T3:
   - P2 borders S, whose squares are in T_S, not T3;
   - the other arc carries the remaining T1-T2 contacts.
+  **Single-vertex case (M39, R16's patch, referee_17 sec. 4).** The last bullet fails if both consecutive components
+  are single vertices, X_a = {x} and X_b = {y}, with no other T1-T2 contacts. Then the complementary arc P2' of ∂T2
+  may be bordered entirely by T3, and T2 ∩ T3 = P2' is connected, so {T2, T3} does not qualify. In that case T2
+  meets only T_S tiles, T1 and T3. So {T1, T3} separates T_S ∪ {T2} from the infinite rest of G (G-edges imply
+  intersection, P.ints). That is a 2-cut, contradicting 3-connectivity (P.graph).
   T3 is only known to *meet* T2 here; that it is an E-pair is conclusion (4), so maximality must range over all such
   pairs.
 - The curve formed by P2 and an arc of ∂T3 encloses S ∪ I(T1) minus their boundaries, which is strictly larger than
@@ -2048,7 +2053,9 @@ about p = cent(T4).
    - |T1^±| are closed discs (T1 for C1);
    - T~1^± are tiles, i.e. dual-connected (T1 for Q1: "T0 \ T_i^± is a tile");
    - |T4| is a closed disc containing p (T1 and T2 for C4, with Brouwer as in M33);
-   - σ maps T1^+ to T1^- and fixes T4 (T2 for C1, plus the Def. 7.1 offsets).
+   - σ maps T1^+ to T1^- and fixes T4 (T2 for C1, plus the Def. 7.1 offsets). This needs **Q4^- = S4^+ (5.2,
+     proved)**: cent(T4) = cent(T1^+) - w4 = cent(T1^-) + w4, so p = cent(T4) is the midpoint of cent(T1^±), i.e.
+     cent(T0). (Input listed per R16, referee_17 sec. 3.)
 2. The curve γ. Take a dual path β in T~1^- from b- to σ(b+). Then
    α = b+ →(across e)→ b- →β→ σ(b+), and γ = α·σ(α) is a closed curve.
    - γ runs through interiors of S-squares and midpoints of S-S edges, where S = T~1^+ ∪ T~1^-. So γ misses |T4|
@@ -2096,15 +2103,18 @@ about p = cent(T4).
   - Correction of M35: the "mixed child/parent flips" reported there were an artefact. That run built reverse
     vectors by negation instead of by 5.1(c).
 - **So Claim 7.9 is [proved] from the induction hypothesis alone** (11.12 reduction + (R)). This removes the
-  ordering problem in referee_16's main finding. Not yet refereed (R16).
+  ordering problem in referee_16's main finding.
+  - The reduction is refereed: PASS, no new circularity (R16, referee_17 sec. 3).
+  - The six-order proof of (R) is under R16's referee.
+  - Until that ruling, the status reads **"modulo (R) at every level"**, since T1 for Q1 is used inductively.
 - Route (ii), the finite identity check R14 suggested, was tried and **fails as an identity check**.
   - The G(Q1)-neighbours of Q4^- at nonzero offset are only partially inside T1^-, with contacts of 2 to 16
     vertices at c <= 300 and growing.
   - So there is no bounded pattern, and no finiteness argument of the AFF kind is available for that form.
   - The (R) route above replaces it: (R) is a single local statement at one triple point.
 
-**Effect on T6 (M37).** With (R) proved, T6 is [proved] inside the joint induction, modulo only the Ford/Diamond
-base (sec. 4), pending R16's referee of 11.12.
+**Effect on T6 (M37, wording M39).** T6 (and T1, T2 at C0) is [proved] inside the joint induction, modulo (R) at every
+level, and the Ford/Diamond base (sec. 4). "Modulo (R)" drops once R16 accepts the six-order proof (M37).
 - Ordering check of M33 (T1 for i = 1, and T2):
   - both use 6.1's conclusions at level C0 (tilde disjointness; meeting pairs = E-pairs for RING), so they inherit
     whatever 6.1 rests on (now: the Ford/Diamond base only);
