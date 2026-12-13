@@ -194,14 +194,59 @@ FIX for L23:
 | 11.11(a): direct route (v23 = -i v32, P1m 18/18, P2m 6/6, VAL --mirror 2,384) | **PASS** | Reruns IDENTICAL (`annals_mirror_sym.py`, `annals_76sym.py 600 --mirror`, clean archive of 553cedb). An independent second proof of P1-P2 at mirror circles. |
 | 5.3 scope sentence on RING | FIX | sec. 1.2. |
 
-## 3. Task 3 (Claim 7.9 ordering fix)
+## 3. Task 3: the Claim 7.9 ordering repair (L23 M35, fdcc6f4, REPORT 11.12)
 
-Not yet received. It will be refereed first when it arrives.
+Reruns (clean `git archive` of `claude/sleepy-newton-ik980m` at da6cf29; L23's files are unchanged since fdcc6f4):
+- `annals_79.py 600`: IDENTICAL;
+- `annals_77graph.py`: IDENTICAL.
 
-## 4. Task 4 (R14's two PASS WITH FIX items)
+Mutants: `r17_m35_mutants.py 300`, log `r17_m35_mutants.log`. All are caught:
+- (R) tested against Q4^- shifted by (3,0);
+- (R) tested against T̃1^- shifted by (5,0);
+- all quotient offsets doubled → lift index 4;
+- one edge offset perturbed → E = 19, χ = -1, not orientable.
 
-As of 553cedb, neither is applied:
-- no lift connectivity / orientability / simpliciality in P3 (`r16_p3.py` content);
-- no opposite-cyclic-order sentence or "max over all intersecting pairs" in 11.9 (2).
+### 3.1 (a) The reduction "Claim 7.9 ⇐ IH + (R)", line by line: **PASS**
 
-To be confirmed when L23 applies them.
+| Step | Verdict | Notes |
+|---|---|---|
+| 1. IH inputs | **PASS** | All are exactly what the IH gives. (i) \|T1^±\| closed discs: T1 for C1. (ii) T̃1^± = T_{C1} \ (its C4-subtile) are tiles: T1 for Q1 = (C1; C4, C2, C3), slot 1. This is the i = 1 case of T1 *at Q1's level*, so the induction now carries "modulo (R)" at every level. That is fine, but the status line should say "(R) for all circles". (iii) \|T4\| a closed disc containing p: T1 for C4, plus Brouwer for the point reflection about cent(T4) (T2 for C4). If c4 = 0 the claim is empty, and c4 = 1 is a single square. (iv) σ(T1^+) = T1^-: this needs p = cent(T4) to be the midpoint of cent(T1^±), i.e. p = cent(T0). That follows from **Q4^- = S4^+ (5.2, proved from the Def. 7.1/Lemma 7.2 offsets)**, which step 1 uses but does not list. FIX: list it. |
+| 2. The curve γ = α·σ(α) | **PASS** | β exists by (ii). σ(α) ends at σ²(b+) = b+, so γ closes. γ meets only open S-squares, their centres, and relative interiors of S-S edges, so it misses \|T4\| and all lattice vertices. Odd winding: the argument change along α is π mod 2π (endpoints antipodal about p), and σ preserves it. \|T4\| is connected, contains p and misses γ. Note: T̃1^+ ∩ T̃1^- may be nonempty at this stage (the 6.1 tiling is not available). Nothing in the proof needs it to be empty. |
+| 3. γ = B·A, and the path C | **PASS** | B: m(e) → centre(b-) → β → centre(σb+) → m(σe), all in squares of T̃1^-, so B ⊂ \|T1^-\|. A = σ(B) ⊂ \|T1^+\|. C: e ⊂ \|b+\| ∩ \|b-\|, v ∈ \|T4\|, \|T4\| ⊂ \|T1^+\| ∩ \|T1^-\| (T4 is a subtile of both), and \|T4\| is path-connected. |
+| 4. Winding 0 off \|T1^+\| ∪ \|T1^-\| | **PASS** | "Simply connected by the IH" is exactly right: T1 for C1 makes I(T_{C1}) a closed topological disc, hence simply connected. Both homotopies stay inside the discs, so they avoid x. |
+| 5. Conclusion | **PASS** | The centre(t)–centre(s) segment avoids γ: int t (T4), int s (∉ U ⊇ S), a lattice vertex, or the relative interior of a T4|outside edge. centre(s) ∉ \|T1^+\| ∪ \|T1^-\|. This gives Annals' vertex form ("s_x ∩ foot(Q4^-) = ∅"), and the edge form and the l.1666ff uses follow. |
+| (R) ⇐ touching triple | **PASS** | Q2^+ and S3^- don't overlap S4^+ = T4, so they lie in T̃1^±. Their touching path contains the triple point x ∈ ∂T4 and has >= 2 vertices, so it has an edge at x. Each such edge has a Q2^+ square on one side and an S3^- square on the other (EDGE). The endpoint property is not even needed. |
+| (R) itself | **open, honestly labelled** | [cert] 732/732 (rerun IDENTICAL, mutants caught). The symbolic tie to an IH T5 instance needs the six-order case split. I agree that route (ii) (bounded pattern) is unavailable. |
+
+### 3.2 (b) No new circularity: **PASS**
+
+- The inputs are: T1/T2 for C1 and C4, T1 for Q1, Q4^- = S4^+ (symbolic, 5.2), the Def. 7.1 offsets, and (R).
+- None of them is T1-T6 for C0, a 6.1 conclusion at this level, Claim 7.6's step (ii) for C0, or 7.9 itself. (R) is
+  a statement about C1's and Q1's pieces, to be proved from IH T5 instances.
+- Hence 6.1's hypotheses at C0 (P.ints and the tilde paths) now depend only on the IH plus (R). The chain R14 found
+  (6.1 hyp ⇐ 7.9 ⇐ T1(C0) ⇐ 6.1) is broken.
+- The M33 closures (sec. 1) and T6 sit after 6.1 and inherit "modulo (R)". This agrees with L23's ordering note.
+- Orientation: the reduction names only C1, C4, Q1, T4 and σ, so it is label-free. sec. 2.1 (conjugation) covers
+  mirror circles in any case.
+
+**Residual FIXes (minor):**
+- (i) list Q4^- = S4^+ among step 1's inputs;
+- (ii) the status is "modulo (R) at every level of the induction", not just at C0;
+- (iii) USES l.144 "The T1/T2 gaps of REPORT 5.3 are closed (M33)" should add "modulo (R), with referee_17 FIXes F1/F2".
+
+## 4. Task 4: R14's two PASS WITH FIX items (applied in fdcc6f4)
+
+| Item | Verdict | Notes |
+|---|---|---|
+| P3 lift checks (`annals_77graph.py` `lift_checks`) | **PASS** | (S): no loops (a, a, 0), and 18 edge orbits = E from χ. Edges in the lift are determined by their endpoints, so this is simpliciality. (C): T1+ copies reachable within offset radius 6 generate Z² (determinant gcd 1). Since every link is one cycle, all orbits are connected to T1+. (O): a sign search over 2^11 finds an assignment using every oriented edge orbit exactly once. Together with χ = 0 this gives the plane as a Z²-cover of an orientable torus, so the lift is 3-connected (R14's argument). Mutants M77c and M77o are caught. |
+| 6.1-EDGE (2) restatement (11.9) | **PASS WITH FIX** | The opposite-cyclic-order sentence and "max over all pairs with disconnected intersection" are both in. The new justification that {T2, T3} qualifies has a hole. "The other arc carries the remaining T1-T2 contacts" holds only if one of the two consecutive components X_a, X_b has an edge, or X has a third component. If X_a = {x} and X_b = {y} are single vertices and there are no other contacts, the complementary arc P2' of ∂T2 may be bordered entirely by T3. Then T2 ∩ T3 = P2' is connected, and {T2, T3} does not qualify. **Patch:** in that case T2 meets only T_S tiles, T1 and T3, so {T1, T3} separates T_S ∪ {T2} from the (infinite) rest of G. G-edges imply intersection (P.ints), so this is a 2-cut, contradicting 3-connectivity (P.graph). Add that sentence. |
+
+## 5. Status after this round
+
+- T6, T1, T2 at C0: [proved] modulo (R) (at every level) and the Ford/Diamond base, plus the FIXes above.
+  - F1/F2 (sec. 1.1): the 5-set disc step.
+  - Q4S4 listed in 11.12 step 1.
+  - The 6.1-EDGE (2) single-vertex patch.
+  - The RING scope sentence.
+  - Retracting the two mirror statements (sec. 2.4).
+- Row 15 correctly keeps T6 at [cited + cert] until (R) is proved.
