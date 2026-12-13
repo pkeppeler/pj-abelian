@@ -1458,6 +1458,57 @@ q2 = 1 and q2 > 1, and for 2q2 < q1 and 2q2 >= q1). For the RIGHT-tiling (S-part
 **Induction hypothesis used.** Lemma 7.3 T2/T4/T5 for Q1 and Q2. When Q2 (or Q1) is a Ford or Diamond quadruple, this
 is sec. 4's explicit case: [cited], and [cert] in `annals_tiles73.py` (T4/T5 for all circles to 1500).
 
+### 11.6 M23a (P5): Lemma 6.1 counterexample harness, and Plan A vs Plan B (`lemma61_harness.py 8`, log `lemma61_harness_8.log`)
+**Harness.**
+- Exhaustive over ONE tile per period:
+  - T a polyomino whose region I(T) is a closed disk, n <= 8 squares (1,082 tiles);
+  - L a lattice with det L = n, all reduced bases;
+  - E the hexagonal triangulation with edge vectors ±e1, ±e2, ±(e1 + e2), all 3 choices.
+- P.graph and P.periodic hold by construction. P.ints is tested, and P.threes with a search over L-periodic rho.
+- Two conventions for "path in foot(T1) ∩ foot(T2)":
+  - IND, Annals' literal one (l.1083: footprints are induced subgraphs);
+  - EDGE, the fix of sec. 6: footprints are the graphs of the tile's square edges.
+
+**Result 1: Lemma 6.1 is FALSE as literally stated (IND) [cert, with certificate].**
+- 4,734 counterexamples for n <= 8. The smallest is n = 5:
+  - T = the U-pentomino {(0,0), (0,1), (1,0), (2,0), (2,1)} (a disk, notch at (1,1));
+  - L = <(-1,-2), (-2,1)>, det -5; E with e3 = e1 + e2 = (-3,-1);
+  - rho = (0,0) on the face orbit {0, e1, e3}, and (0,1) on {0, e2, e3}.
+- All four hypotheses hold under IND. The induced footprint of T contains the notch square's 4 corners (a phantom
+  square), and the rho-paths run through it.
+- The conclusion fails: T and T + (2,-1) (an E-neighbour, -e2) share the square (2,0), so T + L is not a tiling.
+- Under EDGE, P.threes fails for this configuration, as it should.
+- This is the defect sec. 6 suspected, now with a certificate. The fix (edge-graph footprints) is NECESSARY. Every
+  application in sec. 7 must use paths along common edges of squares (sec. 6 [cert]: L61 = 0 on real tiles to 1500).
+
+**Result 2: the EDGE version survives the search** [cert, small]. 1,624 configurations satisfy the hypotheses, and
+the conclusion holds in all of them. Limitation: one tile per period. Claim 7.7 needs 6 tiles per period; extending
+the harness to k > 1 tiles per period is the next step.
+
+**Plan A vs Plan B (decision).**
+- Plan A, Annals' homotopy proof, written out under EDGE:
+  - its contraction step needs closed walks in foot(T) to lie in I(T), which EDGE gives (sec. 6);
+  - the cut-vertex and maximal-S* steps remain long, and were read in outline only.
+- Plan B, degree argument [sketch, cleaner]:
+  - Build an L-equivariant map f from the plane, cut into the dual cells of the abstract triangulation G (one cell
+    per tile), to the plane: send the dual vertex of a face F to rho(F), the dual edge F|F' to the chosen path in
+    foot(T1) ∩ foot(T2), and extend over cell(T) into the disk I(T). The extension exists because, under EDGE, the
+    boundary walk W_T lies in I(T).
+  - f has degree 1 (equivariant for the same lattice).
+  - For every square s: Σ_{T ∋ s} w_T(s) = 1, where w_T is the winding number of W_T. Squares outside I(T) get 0,
+    because I(T) is simply connected.
+  - The area hypothesis gives Σ_T Σ_{s∈T} (1 - w_T(s)) = Σ_T |T| - det L = 0 per period.
+  - Hence: **if each W_T is a simple closed curve** (so w_T <= 1), every w_T(s) = 1. Each square then lies in exactly
+    one tile, so T is a tiling and W_T = ∂I(T).
+  - The remaining conclusions (intersecting pairs ⊆ E, intersections = paths) then follow locally from
+    ∂I(T) = concatenation of the 6 paths, plus "no vertex in a non-E tile". That local argument is still to be
+    written.
+- **Choice: Plan B**, proving a variant Lemma 6.1* = EDGE + "each W_T is a simple closed curve".
+  - In the application (Claim 7.7) every path is the common boundary of a touching pair of smaller tiles (Claims
+    7.5/7.6, P1-P2), so "W_T simple" becomes a finite statement about the rho-paths: a P4 table.
+  - The extra hypothesis is checkable and provable; Annals' Lemma 6.1 as stated is false.
+  - The harness will be extended to k tiles per period and to Lemma 6.1*: hypotheses + "W_T simple" ⇒ conclusion.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1511,6 +1562,7 @@ is sec. 4's explicit case: [cited], and [cert] in `annals_tiles73.py` (T4/T5 for
 | `annals_96fordunit.py K`, `annals_96fordunit_1500.log` | P7: Lemma 9.6 at Ford circles with a unit parent, all q (AFF, PAT, REL, corner-only, SEP; exact block criterion) | 1500: 19 s |
 | `annals_75sym.py`, `annals_75sym.log` | P1: Claim 7.5 triples = T4/T5 instances for Q1/Q2, symbolic, linear in (v21, v32) | seconds |
 | `annals_76sym.py K [fig]`, `annals_76sym_600.log`, `fig_tile5_adjacency.txt` | P2: Claim 7.6 restricted: VAL of Q/S offsets vs real placements; C2/C3 triples = T4 instances for Q2 | 600: 30 s |
+| `lemma61_harness.py NMAX`, `lemma61_harness_8.log` | P5 harness: Lemma 6.1 on all one-tile periodic configurations n <= 8, IND vs EDGE footprint conventions; certificate of falsity under IND | 8: 26 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
