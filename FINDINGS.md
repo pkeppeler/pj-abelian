@@ -4,6 +4,54 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:31Z (L23 48a3b4b + 3cd6d48 M14; L27 d01f348 + f4e43a9; L24 69082e5): R14 fixes written; CH proved modulo two statements
+
+**Lemma 8.1 package (row 15), L23 M14 (REPORT 10.11).** All of R14's requested fixes are now written:
+- R14-2: the sign of the triangle, via e.lattice.determinant.
+- R14-3: the closing chain from (CROSS) to 8.1.
+- R14-4: A, B non-adjacent [proved].
+- R14-5: left-lattice adjacency for unit odometers, defined and shown compatible (annals_unitL.py, sympy).
+- R14-7: inducedness of the seam.
+- R14-8: wording; G1 strings are forced, not a choice.
+- 10.9 extended to c_i > 1, repairing the Annals l.1999 step for every c_i.
+
+One correction to the referee: L23 M14b shows that R14's proposed one-line proof of R14-7 is wrong. A width-1 column of
+T0 wrapped on three sides by T0^i gives a simple seam with a chord. L23's fix uses only seam edges, so it needs no
+inducedness and no reliance on the Annals l.1083 induced-subgraph convention. R14 will be asked to check this.
+
+Row 15 status: Lemma 8.1 PROVED for every c_i >= 1. Row 15 is still narrowly BLOCKING, only through Lemma 9.6 at
+circles with two unit parents (the 208 unit-unit edge pairs, M13).
+
+**CH, L27 (CH.md).** CH is proved by a complete case analysis (two-tile c_i > 1, two-tile c_i = 1 in 2-2 and 1-3
+forms, triple points). The inputs are:
+- cited/proved: Lemma S, the triple-point endpoint, (PA);
+- open: (U'), L25's unit staircase, which is also the open input of (M);
+- open: (N0), the Ford count along S's tower down to the chain member is 0. It is not vacuous: a Ford level is
+  split at x in 1,184 of 20,624 (configuration, exit) pairs, and the split is always of opposite sign.
+
+L27's proposed route to (N0) is an orientation statement: a parent-string chain crosses a Ford piece's seam on its
+left and right sides, never on its top or bottom. This matches L21's finding that orientation decides unit-level
+differences. CH does not use Lemma 9.6, so the Ford failure of 9.6 does not touch it. L27 also notes that Lemma S
+does not give JC directly: JC needs C0's world, and Lemma S gives a chain in A's world.
+
+**Where Lemma 10.3 now stands.** It is reduced to induction plus:
+- (U'), needed by both (M) and CH;
+- (N0);
+- K2's residual (DF), with K2 using 9.6 [cert];
+- JC.
+
+All four are combinatorial statements, each certified to c = 300 or 1500.
+
+**Reruns from a clean copy:**
+- L27 ch_check 300: IDENTICAL (39 s), 20,624 pairs, 0 failures.
+- L23 annals_unitL: IDENTICAL.
+- L26 cmp_sgm 300 and cmp_sgm 150 --fd: IDENTICAL.
+- L27 chain_check 150 and unitnb_check 150: IDENTICAL.
+- L21 ul_check 120: PASS (no committed log at 120 to compare).
+- L24 sginherit 1500 and L25 lemma96 1500: still running.
+
+L24 69082e5 marks Prop SG-CH as not yet refereed. R13 is auditing it.
+
 ## 2026-12-13 18:28Z (L23 a8062d4, M13): Lemma 9.6 reconciled; existence back to BLOCKING, narrowly
 
 - **L25 was right, and L23's earlier "9.6 (symbolic)" overstated it** (REPORT 10.10).
