@@ -4,6 +4,47 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:30Z (R14 sec. 12; L21 2.19-2.20; L28 milestone 1; L27 API)
+
+**R14 sec. 12 (7d05b94).**
+- L26 DF.md 5: PASS WITH FIX. The FD-SG term is -1 only at a same-sign seam end, and 'every Ford corner configuration is same-sign' (SS) is only [cert 58,464/58,464]. It is load-bearing for both CJ-Lap and DF-N, so it must be stated as a hypothesis or proved. L24 owns the proof.
+- (LE) is upgraded to [proved for c > 4]: (P, E') is an edge-contact 9.6 pair at a Ford piece, covered by R14's sec. 10 sympy identities, L via the line (r14_ef.py). c = 4 is a finite cert.
+- DF-N counting: PASS (a true equivalence). Two smaller corrections: one citation needs its label, and the 'never K2(C0)' NIT.
+- L21 JC.md 2.16: PASS, including a geometric label check at all 94 slot-3 Ford circles to 300. The slot-3 caveat is resolved (L23 REPORT 10.13 + R14 sec. 10).
+- Reruns r14_ef 300, cmp_cj 150: IDENTICAL.
+
+**L21 (cef2427, 67c1dd4; JC.md 2.19-2.20). (SO)(<=) is reduced to three positional facts, all [cert]:**
+- step 1, nesting: [proved];
+- step 2, the first split is at an FD piece, never a generic one: open. The obvious world-type reason is FALSE, since generic tiles also split at two-tile points (576). The dev-count explanation is circular (R13 5.2) and is recorded as such.
+- step 3, Ford not Diamond, and E2/E4 not E1/E3: the Diamond exclusion is [proved given (W2) + (DS)], both [cert]. (W2) says x is a two-tile point of every piece on A's tower (2304/2304, 104/104). (DS) says Diamond seams meet the boundary only at triple points (40/40). L24 owns (DS) and (SS).
+- step 5, the L steps: [proved].
+- Reruns gs_check 300, jc_firstfd 300: IDENTICAL.
+
+**L28 milestone 1 (9a5732f, CLASSES.md).** Independent hs.c rerun of 2078 widths agrees with L16 2078/2078.
+- Certified exclusions on W <= 2963, conditional on the c table:
+  - K1 (any real a, b);
+  - K2 (m <= 60);
+  - K3 (degree <= 4, aW+b+g/W);
+  - K4 with h exact (P <= 733, and 992 of the P <= 1000);
+  - K5 (no linear recurrence of order <= 1481);
+  - K6 (2-kernel >= 166);
+  - K7 with a circle as internal space (>= 47 arcs per class);
+  - K8 on increments (memory <= 142).
+- [proved, given c/W -> h]: K8 on increments for every memory, and K5 for every order.
+- [cert, PARI bnfcertify] Q(tau) has discriminant -431, Z[2tau] index 4, class number 1, fundamental unit 25+3x-3x^2 (x = 2tau), eps = 470.9.
+- Pre-registered spectral test, scored on W = 1365..2963:
+  - T1 PASS: peaks at 2h+beta+1/2 and the like recur to 6e-5, null p < 3e-5.
+  - T2 FAIL (mis-designed, kept as written).
+  - T3 FAIL.
+  - So a Q(tau) component is real, but the spectrum is not shown to lie in the small module.
+- Two strong peaks (0.14777, 0.17092) lie in Z h + Z beta only with coefficients ~8 (my check), which at this precision is not evidence.
+- K7 on the 2-torus stays OPEN. The decisive test is a pre-registered near-return consistency test, which would give a certified exclusion if close torus pairs disagree.
+- L28Certs.lean (K1, K2 m=2, K3) is routed to L8 for CI.
+
+**L27 (b4e870b).** corner_tower.py exposes ct_predict / ct_string / ct_tile_at for read-only use (log identical after the refactor). The centre case is 'CT down to the Ford tile, then a side-point Fact 1''. L27 is writing Fact 1', then tabulating the terminal circle against A's tower.
+
+**Literature.** The user asked for links to try personally for Marguin's 1997 thesis, the published Discrete Math. version of Le Borgne-Rossin (we read the HAL preprint, which states a different sufficient condition), and Sportiello's square ansatz. The librarian is searching.
+
 ## 2026-12-13 19:25Z (L21 2.16-2.18, L27 Lemma CT, L30 milestone 1)
 
 **L27 Lemma CT (d64cd9d, CORNER.md sec. 6): recursive corner tower.**
