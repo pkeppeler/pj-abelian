@@ -40,6 +40,22 @@ r2_bridge.py: K = 600 (even-s T4 rows, Q generic, <= 1 unit parent)
   ('NEST', 'r2_rot: 3 cel', 'source role Y', 'two-square', 'inside one subtile (deeper)') 102
   ('NEST', 'r2_rot: 3 cel', 'source role Z', 'one-square', 'member = source or a Def. 9.3 subtile of it') 204
   ('NEST', 'r2_rot: 3 cel', 'source role Z', 'two-square', 'member = source or a Def. 9.3 subtile of it') 104
+  ('SUCC FACE SOURCE (X-centred)', ('R10', 'R23', 'T1-')) 332
+  ('SUCC FACE SOURCE (X-centred)', ('R10', 'T1-', 'T2+')) 332
+  ('SUCC FACE SOURCE (X-centred)', ('R11', 'R32', 'T1-')) 310
+  ('SUCC FACE SOURCE (X-centred)', ('R11', 'T1-', 'T3+')) 310
+  ('SUCC FACE SOURCE (X-centred)', ('R20', 'R33', 'T2-')) 190
+  ('SUCC FACE SOURCE (X-centred)', ('R20', 'T2-', 'T3+')) 190
+  ('SUCC FACE SOURCE (X-centred)', ('R22', 'R31', 'T3-')) 286
+  ('SUCC FACE SOURCE (X-centred)', ('R31', 'T2+', 'T3-')) 286
+  ('SUCC FACE SOURCE (Y-centred)', ('R10', 'R23', 'T1-')) 102
+  ('SUCC FACE SOURCE (Y-centred)', ('R10', 'T1-', 'T2+')) 102
+  ('SUCC FACE SOURCE (Y-centred)', ('R11', 'R32', 'T1-')) 168
+  ('SUCC FACE SOURCE (Y-centred)', ('R11', 'T1-', 'T3+')) 168
+  ('SUCC FACE SOURCE (Y-centred)', ('R20', 'R33', 'T2-')) 150
+  ('SUCC FACE SOURCE (Y-centred)', ('R20', 'T2-', 'T3+')) 150
+  ('SUCC FACE SOURCE (Y-centred)', ('R22', 'R31', 'T3-')) 162
+  ('SUCC FACE SOURCE (Y-centred)', ('R31', 'T2+', 'T3-')) 162
   ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role X', "one Def. 9.3 subtile of the source owns both squares: circle = canonical's, and it IS the canonical member") 1062
   ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role Y', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 1062
   ('TOWER at x', 'r2_rot OK (3 ', 'two-square source role Z', "one Def. 9.3 subtile of the source owns both squares: circle != canonical's") 632
