@@ -26,7 +26,8 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
     (Lemma A) and Theorem R: (a2) follows from layout properties G1-G5 of the clusters of Annals tiles that the
     recursion produces. Referee 8 (`docs/referee_8.md`, 8edcb93) found no fatal error (Lemma A PASS; Theorem R and the
     Annals inputs PASS WITH FIXES). It proved G2-G4 for single tiles and reduced their G5 to one counting statement
-    (|X| = 2). Still open in general: |X| = 2; the classification of clusters as chains; G2, G3, G5 and the overlap half
+    (|X| = 2), which its independent code certifies for all 129,912 overlapping single-tile clusters with c <= 1500
+    (`analysis/referee_8/ref8_tiles_1500.log`, af66543). Still open in general: |X| = 2; the classification of clusters as chains; G2, G3, G5 and the overlap half
     of G4 for chains; and a line-check of the cited Annals inputs (Lemma 7.3, Thm 7.4, secs. 8-9, Lemmas 10.1-10.3).
     Lines L21 (topological route), L22 (finite-type route) and L23 (Annals line-check) work on these. (a2) itself is
     certified for every circle with c <= 600 by two independent integer-odometer checks (L20 crosscheck, referee 8),

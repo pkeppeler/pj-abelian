@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:04Z (R8 af66543, L20 b3972fc, merged): R8's c <= 1500 run; L20 fixes applied
+
+- Referee 8's own implementation (no project imports) matched L20's stepA.log exactly to c <= 1500: 678,144 clusters
+  and 1,765,000 deficit-1 points. Its single-tile anatomy: in all 249,068 single tiles without overlap, the only
+  deficit-1 point is the centre; in all 129,912 with overlap, |X| = 2 and X is one orbit of the 180-degree rotation.
+  So the one open single-tile statement holds for every circle to c <= 1500 [cert, two-implementation agreement on
+  the counts]. Run time 7 m 47 s; I have not rerun the 1500 job (I reran its 300 and 600 runs, identical).
+- L20 applied fixes 1-9 (G0 added; web connectivity from Thm 7.4; k <= 1 rule from sec. 9; Lemma 7.3 proof cited;
+  "nonempty F_G"; Step B classification listed as open; chain.py vs Theorem R cluster counts; stepA labels; dead code).
+  Orchestrator rerun of `stepA.py 300` from clean archives at e9561f1 and at the fix: byte-identical, PASS.
+- Process slip: L20 pulled before my push of the R8 merge, so it wrote its sec. 5 note from my message, not the
+  report. The report is on the remote now; L20 is asked to check the wording.
+
 ## 2026-12-13 16:02Z (referee 8, 8edcb93, merged): L20's reduction holds; the gap is now precise
 
 Referee 8 audited L20's general-circle repair (`docs/referee_8.md`).
