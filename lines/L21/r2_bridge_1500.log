@@ -14,15 +14,19 @@ r2_bridge.py: K = 1500 (even-s T4 rows, Q generic, <= 1 unit parent)
   ('HIER successor', 'r2_rot: 3 cel', 'two-square source X', 'hierarchy triple is NOT a T4/T5 instance') 460
   ('HIER successor', 'r2_rot: 3 cel', 'two-square source Y', 'hierarchy triple is NOT a T4/T5 instance') 460
   ('HIER successor', 'r2_rot: 3 cel', 'two-square source Z', 'hierarchy triple is NOT a T4/T5 instance') 448
-  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T1+ placement)') 648
-  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T1+ placement, squares at x in the tilde part)') 908
-  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T2+ placement)') 2920
-  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T3+ placement)') 3916
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T1+ placement)') 324
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T1- placement)') 1232
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T2+ placement)') 1460
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T2- placement)') 1460
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T3+ placement)') 1958
+  ('H_Z', 'r2_rot OK (3 ', 'frame X', 'H_Z holds (Z = T3- placement)') 1958
   ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T1+ placement, squares at x in the tilde part)') 460
-  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T2+ placement)') 2488
-  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T3+ placement)') 1492
+  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T2+ placement)') 1244
+  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T2- placement)') 1244
+  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T3+ placement)') 746
+  ('H_Z', 'r2_rot OK (3 ', 'frame Y', 'H_Z holds (Z = T3- placement)') 746
   ('H_Z', 'r2_rot: 3 cel', 'frame X', 'H_Z holds (Z = T1+ placement, squares at x in the tilde part)') 908
-  ('H_Z', 'r2_rot: 3 cel', 'frame Y', 'H_Z holds (Z = T1+ placement, squares at x in the tilde part)') 460
+  ('H_Z', 'r2_rot: 3 cel', 'frame Y', 'H_Z holds (Z = T1- placement)') 460
   ('JC SUCCESSOR', 'two-square source X', 'X-centred (canonical): U = its two-square member, the source or a Def. 9.3 piece of it') 4900
   ('JC SUCCESSOR', 'two-square source Y', 'Y-centred: unique; U = its Y-member, a Def. 9.3 piece of Y, owns both squares: True') 4900
   ('JC SUCCESSOR', 'two-square source Z', 'X-centred (canonical): U = its two-square member, the source or a Def. 9.3 piece of it') 4400
