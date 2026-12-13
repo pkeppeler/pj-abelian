@@ -1,0 +1,16 @@
+  ('D', 'depth below X', 1) 32
+  ('D', 'depth below X', 2) 32
+  ('D', 'terminal explicit tile', 'Y') 64
+  ('F', 'depth below X', 1) 400
+  ('F', 'depth below X', 2) 608
+  ('F', 'terminal explicit tile', 'A') 208
+  ('F', 'terminal explicit tile', 'Y') 800
+  ('U', 'depth below X', 1) 208
+  ('U', 'depth below X', 2) 880
+  ('U', 'terminal explicit tile', 'A') 704
+  ('U', 'terminal explicit tile', 'Y') 360
+  ('U', 'terminal explicit tile', 'pred (explicit)') 24
+  ('g', 'depth below X', 2) 112
+  ('g', 'depth below X', 3) 112
+  ('g', 'terminal explicit tile', 'A') 80
+  ('g', 'terminal explicit tile', 'parent of Y') 144
