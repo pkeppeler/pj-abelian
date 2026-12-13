@@ -1,6 +1,6 @@
 """L31: per-family envelope offsets o - min p (RECURSION.md 2.7), from L29's records.
 For every record r with nonzero periodic part, o_eff(r) = minus the raw saddle value against each exact-quadratic
-record whose raw saddle lies in (-3/2, 1/2) (the window of w600_contacts.py); shift = o_eff - min p. Prints one row per family:
+record whose raw saddle lies in (-3/2, 1) (widened from the (-3/2, 1/2) of w600_contacts.py to catch Diamond k = 5, s = 389/720, per L24); shift = o_eff - min p. Prints one row per family:
 U Hessian, trace of the v-Hessian, most common shift, number of records, and the records that disagree.
 usage: python3 lines/L31/shift_table.py path/to/w*_pieces.json [more ...]"""
 import json, sys
@@ -24,7 +24,7 @@ for path in sys.argv[1:]:
         sh=set()
         for j in q1:
             s=raw(r,j)
-            if s is not None and F(-3,2)<s<F(1,2): sh.add(-s-pmin[r])
+            if s is not None and F(-3,2)<s<F(1): sh.add(-s-pmin[r])
         if sh: fam[tuple(P[r]['A'])][r]=sorted(sh)
     print(f"# {path}: W = {d['meta']['W']}")
     print("| U Hessian (a, b, c) | trace(v-Hessian) | shift = o - min p | records | disagreeing records (id: shifts) |")
