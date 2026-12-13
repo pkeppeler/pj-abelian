@@ -45,17 +45,18 @@ def main():
     from collections import OrderedDict
     WCACHE = OrderedDict()
     def world(C):
-        # L26 memory change: LRU cache of at most 24 worlds (was unbounded)
+        # L26 memory change: LRU cache of at most 3 worlds (was unbounded)
         if C in WCACHE: WCACHE.move_to_end(C); return WCACHE[C]
         WCACHE[C] = full_world(quads[C], (0, 0), (0, 0), 0)
-        if len(WCACHE) > 24: WCACHE.popitem(last=False)
+        if len(WCACHE) > 3: WCACHE.popitem(last=False)
         return WCACHE[C]
     def ctype(C):
         if C[0] <= 1: return "U"
         if not fd.get(C, False): return "g"
         return "F" if any(c[0] == 0 for c in quads[C].P) else "D"
     base = []
-    for q in sorted(quads.values(), key=lambda q: q.C[0]):
+    for _m, q in enumerate(sorted(quads.values(), key=lambda q: q.C[0])):
+        if _m % 100 == 0: print("  [L26 progress, stderr] base loop circle %d, c = %d, maxrss %d MB" % (_m, q.C[0], __import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss // 1024), file=sys.stderr, flush=True)
         if fd[q.C]: continue
         W = full_world(quads[q.C], (0, 0), (0, 0), 0)  # L26 memory change: not cached
         subs = [i for i, p in enumerate(W) if p["pid"] == 0]
@@ -92,7 +93,11 @@ def main():
         Av = (A_[0] * v[0] + A_[1] * v[1], A_[1] * v[0] + A_[2] * v[1])
         return Av[0] == da[0] and Av[1] == da[1]
     st[("base states", tuple(Counter(b[0] for b in base).most_common()))] += 1
-    for kind, C, x, sq2, C0, tA in base:
+    import resource
+    def _rss(tag): print("  [L26 progress, stderr] %s, maxrss %d MB" % (tag, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024), file=sys.stderr, flush=True)
+    _rss("base built: %d entries" % len(base))
+    for _n, (kind, C, x, sq2, C0, tA) in enumerate(base):
+        if _n % 200 == 0: _rss("trace %d / %d, C0 = %s" % (_n, len(base), (C0,)))
         word = ""; state = (C, x, sq2); lvl = 0; outcome = None; tabs = tA
         if C0 not in W0C: W0C.clear(); W0C[C0] = full_world(quads[C0], (0, 0), (0, 0), 0)  # L26: keep only the current C0
         W0 = W0C[C0]
