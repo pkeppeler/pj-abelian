@@ -585,10 +585,16 @@ global extensions G_S). The transfer has three steps.
      by 2c(1 + i). The equivariance of Def. 9.3 under ρ is L23 REPORT 10.4: T_{ρC} = i T_C, and h_{ρC} = h_C ∘ R^{-1}
      with R the 90-degree rotation. Its sketch is [proved], with one item listed there as not written: the forest of
      B_{-1} is the image of B_0's with the same base data up to sign. The shifts add the harmonic h_w.
-   - *Ford:* the Ford shape lemma is orientation-free (L21 P1, F1/F2: proved from Def. 7.1 and Lemma 5.1). For the
-     odometer transfer, I have not checked here whether ρ and the shifts reach every Ford circle from the Lemma 4.1
-     circles C_pq (0 < p < q). If conjugation z ↦ z̄ is needed for some Ford circles, the Ford transfer inherits L23
-     10.4's gap: the equivariance under conjugation is not written. The Diamond transfer does not use conjugation.
+   - *Ford: also only ρ and the shifts.*
+     - Annals sec. 4.1 parametrises the Ford circles tangent to the line Re z = 0 as C_pq = (q^2, 1 + 2pqi) (curvature
+       coordinates (q^2, 1, 2pq)), for EVERY reduced fraction p/q.
+     - C_{p+q, q} = C_pq + 2c i (c = q^2), so the vertical shift reduces these to 0 <= p < q. That range is p = 0,
+       q = 1, or 0 < p < q with q >= 2, which is the range of FD-SG's Ford proof and `fordse.py`.
+     - Ford circles tangent to the other line Re z = 2 are ρ followed by the shift z ↦ z + 2c of a circle tangent to
+       Re z = 0. This is the point reflection about 1, which maps one line to the other.
+     - So conjugation is not used anywhere in the transfer; for Ford the vertical shift is the case Annals writes out
+       (sec. 5.3, h_w).
+     - The Ford shape lemma is in any case orientation-free (L21 P1, F1/F2).
 
    Annals uses this reduction when it "extends the results of sec. 4 to the orbit" (sec. 5.3) and again when it
    "rotates the parents and possibly conjugates" at the start of the sec. 9 induction. It is asserted there, not

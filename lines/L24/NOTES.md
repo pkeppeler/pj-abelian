@@ -166,3 +166,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
 - R14 sec. 11 fixes to LAP 8.5: (a) explicit degree bookkeeping including the owner's fitted affine part (one block);
   (b) Diamond transfer uses only rho (L23 10.4) + shifts (chains related by -(17+12i) + 24 + 24i = 7 + 12i); conj
   dropped; Ford: whether rho + shifts suffice is flagged as unchecked (conj would inherit L23 10.4's gap).
+- Ford orbit: C_pq = (q^2, 1, 2pq) for all reduced p/q (Annals 4.1); vertical shift reduces to 0 <= p < q, rho + horizontal shift gives the line Re z = 2. So rho + shifts suffice for Ford too; conj unused.
