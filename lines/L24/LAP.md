@@ -1329,7 +1329,16 @@ plus affine parts. Then some touching lattice point x* (U_r(x*) = U_j(x*)) is a 
     shift(D_k) = (k - 1) / (8 (k + 1)) = c_{k-1} / (8 c_k),
 
 which gives 1/24, 1/16 and 3/40 for k = 2, 3, 4 (c = 12, 24, 40). Predictions: k = 5 (c = 60) 1/12, and k = 6
-(c = 84) 5/56. At W = 4800 these two families have no contacts in L31's window, so the predictions are untested.
+(c = 84) 5/56.
+
+**Out-of-sample test (`shiftoos.py`, logs `shiftoos_4800_k5.log`, `shiftoos_4800_k6.log`).**
+- k = 5: **confirmed.** At W = 4800, the two records whose periodic part is exactly the LPS Diamond k = 5 part
+  (min p = -449/720) have contacts with exact (ladder) pieces, and the touching point is a p-minimiser.
+  -s - min p = 1/12 at every such contact (2 + 2).
+- Why they are missing from L31's table: s = 389/720 ≈ 0.54 lies just outside L31's window (-3/2, 1/2). Recommend
+  widening the window to (-3/2, 1).
+- k = 6: untested. No W = 4800 (or 3001) record has the Diamond k = 6 periodic part; the five c = 84 records are a
+  different circle. It needs a larger W, e.g. L29's 7801 patch data if the k = 6 family appears there.
 
 **12.4 What does NOT give a closed form [cert, negative].**
 - *Parent curvatures alone.* With (c1, c2, c3) the parents' curvatures, shift·c is: (1,1,d) → d/8, but (1,4,9) → 1,
@@ -1341,8 +1350,25 @@ which gives 1/24, 1/16 and 3/40 for k = 2, 3, 4 (c = 12, 24, 40). Predictions: k
   the missing law is **which half-lattice point the saddle occupies relative to the minimiser pair**, as a function
   of the circle and its contact partners.
 
+**12.5 The shift law: smallest non-negative excess [cert, 292/294, `shiftlaw.py`, log `shiftlaw_4800.log`].**
+At a contact with saddle point x_c and difference Hessian H_D:
+
+    shift = min { ½ (m - x_c)^T H_D (m - x_c) >= 0 : m a minimiser of p near x_c }.
+
+- This holds at 292 of the 294 regular contacts at W = 4800. The two exceptions are one each at traces 1/12 and 1/16.
+- The rule uses only the saddle's position and the two Hessians, not s. So it predicts s, and hence γ:
+  s = -(min p + shift).
+- Reading: across the touching point the lattice difference U_r - U_j vanishes at the p-minimiser of least
+  non-negative excess. So at the p-minimisers where the quadratic part is non-negative, U_r - U_j is >= 0 with
+  equality there: one-sided touching on the positive cone of D.
+- Saddle points mod 1 (the orchestrator's parity candidate): (0,0) 71, (0,½) 101, (½,0) 122. Parity alone does not
+  fix the shift. The excess rule above makes it redundant.
+- Open: an intrinsic formula, from the circle alone, for which minimiser the excess picks. The Diamond formula 12.3
+  is the case where it can be read off.
+
 **Status.**
-- [cert]: the mechanism (12.2), and the identification of p with LPS periodic parts (12.1).
+- [cert]: the mechanism (12.2), the excess law (12.5), and the identification of p with LPS periodic parts (12.1).
+- [cert, out of sample]: the Diamond formula at k = 5.
 - [conjecture]: the Diamond formula (12.3).
 - Open: the general closed form.
 - Proving 12.2 requires the zero-saddle law (R2') itself, which L31 lists as unproved.
