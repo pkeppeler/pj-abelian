@@ -1,0 +1,6 @@
+shift s=1720 |d|=0.0247
+shift s=1990 |d|=0.0226
+shift s=2784 |d|=0.0116
+shift s=3054 |d|=0.0244
+K7-3b  (as worded, includes seen pairs): 3656 pairs, 217 disagree, rate 0.0594 -> FAIL for K7_2
+K7-3b' (PRIMARY, pairs touching W > 3002): 1741 pairs, 107 disagree, rate 0.0615 -> FAIL for K7_2
