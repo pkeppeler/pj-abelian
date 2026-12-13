@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:29Z (R27 7518eda, L24 e18d305 merged at be0cc22)
+
+- **FD-ID: proved, PASS WITH FIX, no mathematical error (R27 referee_28, final).**
+  - Transport lemma E and A-transport: PASS, re-derived with R27's own sympy code.
+  - Induction: covers every Ford and Diamond circle in every period. The J part is proved, not just symbolic. The sign of R cannot be seen in values and is fixed by the ± labels (eps = -1).
+  - Independent check, in R27's own code: 4,191 circle instances over periods -1, 0 and +1, up to c = 1500, all PASS. 8 mutants fail; 1 is recorded as vacuous.
+  - **Gate weakness (FIX 7):** L23's annals_fdid.py cannot see the sign of R, so a 180-degree base-frame mutant passes it. It also skips the subodometer and label clauses. Until that is fixed it certifies only the first bullet of the statement. The proof itself is unaffected, and R27's independent check covers the full statement.
+  - Checked against the arXiv v4 source: every cited Annals statement points at the right object.
+  - Not checked by R27: 9.6/9.7 (R18 did those), and the proofs of Annals Lemmas 4.1/4.5 (consistency only, to q <= 38).
+- **Theorem 10.1 step 1 and 8.7 marked [proved; R26 PASS] (L24 e18d305).**
+- **Path status:** the only input on the path without a referee verdict is the post-Diamond SLOPE. R28 has L27's proof and R27 has L23's. Fix sets are open at L21 (F1-F9) and L23 (FIX 6-7).
+
 ## 2026-12-13 23:28Z (R26 d4504db merged at 8f195be; L24 ff67b27)
 
 - **Consolidated (JC), JC 2.52: PASS WITH FIX in every part (R26 referee_27).**
