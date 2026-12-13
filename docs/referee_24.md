@@ -1,0 +1,262 @@
+# Referee report 24 (R23): L29 PIECES.md sec. 1b, the chain behind "the grid is exact"
+
+Object: `lines/L29/PIECES.md` sec. 1b at 1f1518f (secs. 1 and 3c for context), with `psys.py`, `exp_cont.py`,
+`lsys.c`, `lsys2.c`, `lsys3.c`, `lsys4.c`, `peel.c`. Read on branch `claude/referee-23` (ea8669b, which contains
+1f1518f). Scripts and logs: `analysis/referee_24/`.
+
+## 0. Verdicts
+
+| claim | statement | proof | code | verdict |
+|---|---|---|---|---|
+| Lemma 2 (admissible => >= U*; theta* exists) | true | complete for "G >= U*"; existence of theta* needs two unstated hypotheses (2.1) | n/a | PASS WITH FIX |
+| sec. 1b preamble "U* exists: nonempty and closed under min" | true | incomplete: needs a lower bound (u_R) | n/a | PASS WITH FIX |
+| Lemma 7 (peel) | true, and true under the weaker hypothesis G >= U* (3.2) | complete | `peel.c` is WRONG on quarters with odd W or odd H (3.3); its per-round check turns that into an abort, never a wrong grid. No committed run is affected (all even). | statement PASS; peel.c FAIL (fix supplied) |
+| Theorem 4 (a), (b), end point | true | complete for the Jacobi map Phi; the asynchronous kernels need one more sentence (4.2) | all four kernels stop only at an admissible grid (4.3) | PASS WITH FIX |
+| Theorem 3 (criterion) | true | complete | `psys.criterion` matches | PASS |
+| Chain step "final grid = U*" | true | valid | certified at runtime by peel.c's check | PASS, but see 5.1: it says nothing about the piece system |
+| 3c "if V overshot, the final comparison or a burning test would detect that" | false | | | FAIL (5.2); replaced by a direct check, run at 600 and 4800 |
+| `results/cont_runs_new.jsonl` W = 4800 row, `criterion_fail_cells: 0` | false as data | | sentinel artifact of the code at 15c6372 | FAIL (5.3): must be annotated |
+| 3c list of identity-derived inputs | incomplete | | | PASS WITH FIX (6) |
+| W = 600 start-independence demo, clean copy | reproduced | | | see 7 |
+
+What is **proved** (by an argument I checked): Lemma 1, Lemma 2 (with 2.1), Theorem 3, Theorem 4 (with 4.2), Lemma 7
+(also in the stronger form 3.2), Lemma 6 (read in passing, correct). What is **certified** (exact computation compared
+with a verified identity): the W = 600 runs (reproduced here from a clean copy), the W = 4800 run (log only, not
+rerun, per the brief), and the hypothesis "start V is a lower bound" at 600 and 4800 (computed here, 5.2).
+What is only **code-reviewed and tested**: that lsys2/lsys3/lsys4 implement Theorem 4's updates (4.3).
+
+## 1. Setting
+
+Finite grid, sink outside, Lap = sum of 4 neighbours - 4 x centre, sink = 0, admissible = integer with Lap <= 3.
+The quarter code uses mirror neighbours; for even W (H) the mirror of the last column (row) is itself, for odd W (H)
+it is the column (row) before it. The runs in the 1b cert table all have W, H even (300 x 450, 600 x 900, 4800 x 7200).
+
+## 2. Lemma 2
+
+Statement: G admissible => G >= U*. True: U* is the least admissible function, so this is the definition.
+
+2.1 Existence. Two places assume more than they state.
+* Sec. 1b: "U* exists and is admissible: the admissible set is nonempty and closed under min." Nonempty and
+  closed under finite min does not give a least element of an infinite set. The missing step is a lower bound:
+  Lap(G - u_R) <= 0 with G - u_R = 0 on the sink gives G >= u_R for every admissible G (minimum principle), so each
+  coordinate is an integer bounded below, its infimum is attained, and the min of the finitely many attaining
+  functions is the least element. The bound is already in Theorem 4; it should be cited here. FIX: one sentence.
+* Sec. 1, Lemma 2's second part (theta* exists): needs (i) every domain D_v nonempty (else c_v = -inf and k_v is
+  unbounded below; there is no least theta), and (ii) A nonempty. (ii) is stated ("if A is nonempty"); (i) is not.
+  The code satisfies (i): `exp_cont.build` skips empty eroded domains, and block groups are nonempty by
+  construction. FIX: add "every D_v nonempty" to the hypotheses (table row of Lemma 2 and Theorem 4).
+* A nonempty is not automatic for this system (a domain where every version has Lap F_v > 3 at some interior cell,
+  with no free cell there, makes A empty; 193 of 800 random systems in my tests did not converge within 3000 Jacobi
+  steps, see 8). For the runs it
+  is witnessed a posteriori: a run that stops has produced an element of A. That is how 1b uses it; correct.
+
+## 3. Lemma 7 (the peel)
+
+3.1 Proof check. For admissible G, with e = Lap G:
+* G - 1_A is admissible iff deg_A(p) >= e(p) + 1 on A (off A the Laplacian only drops). Correct.
+* Dhar's unburnt set is the largest set with that property (a set with the property is never burnt; survivors have
+  it). Correct. Tested against brute force over all subsets on 2x2 to 3x4 grids (240 cases, all equal).
+* If G != U*, A' = argmax(G - U*) has the property. Correct, but note the proof as written goes through
+  "min(G, U* + M - 1) is admissible", which uses admissibility of G. See 3.2 for a proof that does not.
+* G - 1_A >= U* by Lemma 2. Termination: the sum drops by |A| >= 1 per round and is bounded below. End: all cells
+  burn, and an admissible all-burn G equals U*. Complete.
+
+3.2 Stronger statement (new, proved here). **If G >= U* (admissible or not), the unburnt set A lies inside
+{G > U*}, A is nonempty iff G != U*, and repeated peeling ends at U*.**
+Proof. Put D = G - U* >= 0, e* = Lap U* <= 3.
+(a) A' = argmax D, M = max D >= 1. For p in A': e_G(p) = e*(p) + sum over grid neighbours of D(q) - 4M
+<= 3 + M deg_A'(p) + (M - 1)(4 - deg_A'(p)) - 4M = deg_A'(p) - 1. So A' has the survival property and A ⊇ A'.
+(b) Let B = A ∩ {D = 0}. For p in B: deg_A(p) >= e_G(p) + 1 = e*(p) + 1 + sum_{q~p} D(q), and
+deg_A(p) <= deg_B(p) + #{q ~ p : D(q) >= 1} <= deg_B(p) + sum_{q~p} D(q). So deg_B(p) >= e*(p) + 1 on B, i.e. U* - 1_B is
+admissible. By minimality of U*, B is empty.
+So each round keeps G >= U*, and the end (all burn) forces A' empty, i.e. G = U*. QED.
+Tested: 1983 random non-admissible G >= U* on grids up to 12 x 10, every round's unburnt set inside {G > U*}, every
+peel without the check ended at U*.
+Consequence for the chain: what the admissibility check really certifies is G >= U* (via Lemma 2). When G < U*
+somewhere (then G is never admissible), the peel without the check ends at a wrong grid: 1993 of 1993 such random cases
+did. So the check is necessary for G of unknown provenance, and an admissible input is sufficient.
+
+3.3 Code: `peel.c` is wrong on quarters with odd W or odd H. When cell c burns it does `un[j]--` once per slot of c's
+neighbour list that points at j. The decrement must be the multiplicity of c in j's list. On an odd quarter the mirror
+cell (last column or row) has its inner neighbour in two slots, but that neighbour has the mirror cell in one slot, so
+the mirror cell's unburnt count is decremented once instead of twice. The mirror cells then burn too rarely, the
+unburnt set is too large, and G - 1_A can be non-admissible.
+* Test (`small_tests.py`, part 2c): symmetric admissible G on quarters of 9 shapes. Original peel.c: 30/30 correct
+  with W, H even; 53/53 ABORT ("not admissible") when W or H is odd. Patched copy
+  (`analysis/referee_24/peel_fixed.c`, 5-line diff, decrements by the multiplicity): 83/83 end at U*.
+* Why this is not a wrong result anywhere: peel.c re-checks Lap G <= 3 at the start of every round (the check is
+  really there, line 21, and `psys.peel` calls it with `check=True`, so exit 2 raises). A buggy round either aborts at
+  the next check or leaves an admissible G, which is >= U* by Lemma 2. The buggy burning burns a subset of what true
+  burning burns, so "all burn" under the buggy test implies all burn under the true test; with admissibility that is
+  U*. So peel.c's output, when it exits 0, is U*; when the bug bites, it exits 2.
+* Scope: every exp_cont.py run in PIECES.md / RERUN.md has W and H even, so no committed number is affected. Any
+  future peel at W = 3001 or 7801 (odd, both used elsewhere in L29) would abort. FIX: apply the patch, or reject odd
+  quarters in `psys.peel`.
+* Minor: `psys.peel` compiles `peel` only if the binary is missing (no mtime check, unlike `solve_c`). A stale
+  scratch binary from an older peel.c would be used silently. FIX: same mtime test as `solve_c`.
+
+Statement and proof: PASS. Implementation: FAIL on odd quarters (safe failure), PASS on even quarters.
+
+## 4. Theorem 4 (Kleene from a lower bound)
+
+4.1 Proof check.
+* (b) need(p) <= G(p) iff Lap G(p) <= 3 (integers), and need(p) <= G(p) iff need(p) <= every term of the min, iff
+  need(p) - F_v(p) <= k_v for all v covering p and need(p) <= g_p if p in R. This needs every cell covered (stated).
+  Correct.
+* (a) theta <= theta* => G_theta <= G* => need_theta <= need_theta* <= G* <= each term of the min defining G*.
+  Correct. Needs theta* to exist (2.1).
+* End point: increasing, bounded by theta*, integer, so it stops; the stop is a fixed point, hence in A by (b), hence
+  >= theta*, hence = theta*. Correct.
+* Start u_R: floor(u_R) - 1 <= U* (proved: U* - u_R superharmonic, 0 on the sink; the -1 absorbs float error), so
+  theta0 = (kmax(lb), lb) <= theta_env <= theta*. Correct; `real_lower_bound` and `exp_cont` build exactly this.
+
+4.2 Gap: the kernels do not iterate Phi. lsys2 relaxes free cells by a worklist between version passes; lsys3/lsys4
+raise one cell's unknowns at a time (k_v <- max(k_v, need(c) - F_v(c)) for one c). The file headers say "any order of
+Theorem 4's safe updates converges to it"; PIECES.md does not prove it. The proof is one line and should be added:
+any update theta <- theta v N' with N' <= N(theta) coordinatewise keeps theta <= theta* by (a); each such update is
+monotone and integer, so the run stops; it stops only when no cell violates, i.e. Phi(theta) = theta, i.e. theta in A,
+hence theta = theta*. Every kernel update is of this form (need computed from the current G, which each kernel keeps
+equal to G_theta: checked below). FIX: add the sentence.
+
+4.3 Code: does every solver stop only at an admissible grid?
+* `psys.System.solve` (numpy): returns only when `need > G` is empty on all cells. Yes.
+* `lsys.c`: recomputes G from (k, g) each iteration, scans all cells, breaks only at viol = 0; at maxit it writes
+  it = -1 and `solve_c` raises. Yes.
+* `lsys2.c`: the inner worklist touches only free cells, but the break is on a full scan of all cells. Yes.
+* `lsys3.c`, `lsys4.c` (tail): stop when the worklist is empty. Invariant: every violating cell is queued. Initially all
+  cells are queued; a popped cell is either non-violating or made non-violating (all its unknowns raised to need);
+  violation at c can only be created by a rise of a neighbour's G, and every change of G (at the popped cell, and at
+  each cell whose argmin version was raised; non-argmin raises do not change the min) pushes the neighbours. The
+  neighbour relation is symmetric as a set relation on the quarter (also at mirrors), so pushing nb[c] reaches every
+  cell whose sum contains G[c]. The invariant holds; the stop is admissible. No maxit: if A is empty these run forever,
+  which produces no output. lsys4's bulk phase only exits into the tail, which pushes all cells again. Yes.
+* `ceil4` on negatives: `-((-a)/4)` with C truncation is ceil for a < 0, `(a+3)/4` for a >= 0. Correct.
+* Overflow: G, k, g int64; F int32, and `add_group` falls back to int64 only off-disk while `solve_c` asserts int32.
+  At 4800, |U*| ~ 1e7, fine. INF = 2^60 cannot reach a sum since every cell is covered (`finalize` raises otherwise).
+* Python does not re-check Lap G <= 3 after `solve_c`; peel.c's first-round check does it at runtime. So step 1 of the
+  chain is certified per run, not only argued.
+Tested (`small_tests.py` part 3): random systems on grids up to 13 x 13 (disjoint rectangular domains, 1-4 versions
+each of three kinds, free cells, sometimes free cells overlapping domains); in every converging trial all four C
+kernels and the numpy solver give identical theta; lowering any single k*_v or g*_p by 1 breaks admissibility
+(theta* is least); starts at theta_env and at theta_env minus noise give the same end point; random theta <= theta*
+satisfy Phi(theta) <= theta*; Phi(theta) = theta iff admissible on random theta. Counts in 8.
+
+Verdict: PASS WITH FIX (hypothesis "D_v nonempty", and the one-line asynchronous argument).
+
+## 5. The chain to "final grid = U*", and what each link needs
+
+| link | needs | status |
+|---|---|---|
+| 1. solver stop => G admissible | Theorem 4 (b); kernel stop test | proved; code checked (4.3); runtime-checked by peel.c round 0 |
+| 2. G >= U* | Lemma 2; G admissible | proved |
+| 3. peel ends at U* | Lemma 7 with G admissible (or 3.2 with G >= U*); peel.c correct | proved; peel.c correct on even quarters, aborts on odd (3.3) |
+| 4. final grid == identity, every cell | verified identity | certified per run |
+| 5. pre-peel output IS theta* | Theorem 4 end point; start <= theta*; kernel performs only safe updates | proved for u_R; for V needs lb <= U* (5.2) |
+
+The chain is valid. Link 4 alone already certifies the final grid; links 1-3 explain it.
+
+5.1 What "the grid after the peel is exact" says about the piece system: nothing. Lemma 7 (or 3.2) brings ANY
+admissible G, for example G = 0, to U*. Test: from G = 0 the peel reaches U* on every grid tried, in exactly
+max|U*| rounds (225 rounds on 31 x 40). So the sentences "exactness of the final grid needs only termination" and
+"the grid after the peel is exact" (3c) are true but are not evidence about the system; they must not be counted as a
+result of it. The informative numbers are the pre-peel ones: `solved_wrong_cells`, `solved_max_excess`, and the peel
+cost (`peel_rounds`, `peel_cells_lowered`). At 4800 these are 51127 cells, +10, 10 rounds, 122566 cell-units, versus
+roughly max|U*| rounds from a trivial start. PIECES.md should say this in 1b and 3c.
+
+5.2 FAIL: 3c says of the V start "If it ever overshot, the end point could differ from theta*; the final comparison or
+a burning test would detect that." Neither detects it. If theta0 is not <= theta*, the run ends at some admissible
+theta >= theta0; that grid is still >= U*, the peel still ends at U* (5.1), and the final comparison still reports 0
+wrong cells. Where the criterion fails (4800: 1167 cells), theta* != theta_env and theta* is not known, so
+`solved_wrong_cells` > 0 cannot be told apart from an overshoot either. The only check is on the start itself:
+lb <= U* cellwise gives k0 = kmax(lb) <= c = theta_env part and g0 <= U*, hence theta0 <= theta*. That check needs U*,
+which every [cert] run has. I ran it (`vcheck.py`, lb built exactly as `exp_cont.py --start V`):
+
+VCHECK_TABLE
+
+So the 4800 statement "the pre-peel output is theta*" is [proved, given kernel correctness] with its start hypothesis
+now [cert], not [measured]. FIX: replace the sentence, and log max(lb - U*) in every `--start V` row.
+
+5.3 FAIL (log): the W = 4800 row of `results/cont_runs_new.jsonl` has `"criterion_fail_cells": 0`. That run used
+`--skipcrit`, and at 15c6372 the code set `E = -1` everywhere under `--skipcrit`, so the field reads 0 by construction.
+4e4cc6d changed it to null, after the run. The 0 is contradicted by `solved_wrong_cells: 51127` (Theorem 3 with
+criterion 0 would force 0) and by the 1167 of PIECES.md sec. 3. Anyone reading the log as data would read a
+Theorem 3 certificate that does not exist. FIX: annotate or rewrite that field as null. Also: no row records `start`,
+`minpiece`, `maxpairs` or `catW`, so the u_R and V rows of the start-independence demo (rows 7 and 12) are told apart
+only by their iteration counts. FIX: add these keys.
+
+## 6. Sec. 3c: inputs that came from identity data
+
+Checked against `exp_cont.py`, `catalog.py`, `cont29.py`, `prep.py`, `common29.py`:
+* Catalogue: correct as stated. Note what it carries: `Canon` takes the pattern P.p, lattice P.lat, Hessian P.A and
+  also P.beta, P.gamma of one identity patch. beta enters the version enumeration only modulo A Z^2 + Z^2 (all
+  translates t, all integer m in the window), gamma is absorbed by k_v; so the identity data used is the residue class,
+  which is part of "the pattern". Correct to count it under the catalogue.
+* K, delta, block, minpiece at 4800: correctly declared as tuned.
+* Missing from the list:
+  1. **At W = 600, K = 2 and delta = 3 were also chosen after criterion scans that read U*** (RERUN.md rows "criterion
+     table over delta" with K = 1, 2, 3; PIECES.md sec. 3 tables). Sec. 4 lists them as "inputs that suffice at
+     W = 600" with "no integer data"; that is true of the inputs but hides that they were selected with U* in view.
+     Same status as at 4800; it should be said.
+  2. The continuum parameters `cont29.BASE = (d=6, D=4, WD=4, NL=12, wall_min=1e-3)` and the fill size
+     max(4, W/1200) passed to `ueval.add_fills`. I could not establish from L29 how they were chosen. If they were
+     tuned against identities (for example by comparing V with U*), they belong on the list; if not, say so.
+  3. The Hessian match tolerance 1e-7 in `exp_cont.match` and `maxpairs` (3e7 default, 1e9 at 4800). Harmless at the
+     reported runs (`pieces_too_many_pairs: 0`), but they are knobs.
+  4. Benign, for completeness: the quarter shape is read from U (`Hq, Wq = U.shape`), equal to qdims(W, H); H = 1.5 W.
+* "Not identity-derived: the start V" is right in the sense of data flow, but its use as a lower bound is now
+  certified with U* (5.2), which is fine for a certificate and should be labelled so.
+
+Verdict: PASS WITH FIX.
+
+## 7. W = 600 start-independence demo, clean copy
+
+`git archive HEAD | tar -x` into a scratch dir, empty `$L29_SCRATCH`, `ulimit -v 4 GB`, nice.
+
+RERUN_TABLE
+
+## 8. Own small-grid tests
+
+`analysis/referee_24/small_tests.py` (logs `small_tests_400_s11.json`, `small_tests_400_s12.json`). Independent parts:
+identity by explicit toppling e = stab(6 - stab(6)); U* by cell-level least action from floor(u_R) - 1, checked
+Lap U* = e on 10 shapes from 1 x 1 to 31 x 40; own Dhar peel, own Phi.
+
+Two runs, `small_tests.py 400 11` and `small_tests.py 400 12` (L29_SCRATCH in scratch):
+
+| test | cases | failures |
+|---|---|---|
+| U* by own least action vs toppling identity, 10 shapes | 10 | 0 |
+| peel from G = 0 ends at U*, rounds = max abs U* | 10 shapes | 0 |
+| Dhar survivors = largest set with the survival property (brute force over subsets) | 480 | 0 |
+| Lemma 2 on random admissible G (min of shifted quadratics and U* + c) | 480 | 0 |
+| peel.c on random admissible G, full grids up to 20 x 30: ends at U*, rounds equal own peel | 200 | 0 |
+| peel.c aborts (exit 2) on a non-admissible input | 200 | 0 |
+| peel without the check, G >= U* non-admissible: unburnt set inside {G > U*}, ends at U* (3.2) | 3978 | 0 |
+| peel without the check, G < U* somewhere: ends at a WRONG grid | 3979 | 3979 wrong (as expected) |
+| quarter Lap (psys neighbour table) = full-grid Lap on symmetric G | 9 shapes x 10 x 2 | 0 |
+| quarter peel, W and H even: original peel.c ends at U* | 60 | 0 |
+| quarter peel, W or H odd: original peel.c | 100 | 100 aborts (bug 3.3) |
+| quarter peel, patched peel_fixed.c, all parities | 160 | 0 |
+| random systems: converged (theta* found from u_R start) | 607 (193 did not converge in 3000 steps) | |
+| lsys, lsys2, lsys3, lsys4 end point = numpy solve | 4 x 607 | 0 |
+| theta* least: each single k*_v - 1 (and g*_p - 1, first 20 free cells) breaks admissibility | 607 | 0 |
+| Theorem 3: criterion <=> G(theta*) = U* (188 true, 419 false); theta* = theta_env when true; theta* >= theta_env always | 607 | 0 |
+| Theorem 4 (a): random theta <= theta* gives Phi(theta) <= theta* | 3035 | 0 |
+| Theorem 4 (b): Phi(theta) = theta iff admissible, random theta | 3035 | 0 |
+| starts theta_env and theta_env minus noise end at theta* | 1214 | 0 |
+
+No counterexample to Lemma 2, Lemma 7, Theorem 3 or Theorem 4 was found. The only defect found is peel.c on odd
+quarters.
+
+## 9. Fixes requested (for L29)
+
+1. 1b preamble: cite the u_R lower bound for the existence of U*.
+2. Lemma 2 / Theorem 4 hypotheses: add "every D_v nonempty".
+3. Theorem 4: add the one-line argument for asynchronous safe updates (4.2).
+4. peel.c: decrement by multiplicity (patch in `analysis/referee_24/peel_fixed.c`), or refuse odd quarters; recompile
+   on source change in `psys.peel`.
+5. 1b and 3c: state that "exact after the peel" holds from any admissible start and is not a result about the system;
+   report pre-peel numbers and peel cost as the result.
+6. 3c: replace "the final comparison or a burning test would detect that" by the start check lb <= U*; quote 5.2.
+   Optionally upgrade Lemma 7 to 3.2.
+7. Log: null the 4800 row's `criterion_fail_cells`; add `start`, `minpiece`, `maxpairs`, `catW` keys.
+8. 3c list: add items 6.1-6.3.
