@@ -30,15 +30,15 @@ Labels:
    - Def. 7.1 (T_0 = the union of the six T_i^±);
    - the Lemma 10.3 recursion for Lap g_C on the tile interior.
 
-   For **all 498 circles of B with 1 < c <= 300 in one vertical period** (190 Ford, 308 non-Ford), all of the
-   following hold (`crosscheck.py 300`):
+   For **all 1228 circles of B with 1 < c <= 600 in one vertical period** (358 Ford, 870 non-Ford), all of the
+   following hold (`crosscheck.py 600`):
    - the tile is a 90°-symmetric disc of area c, and T_C + Λ_C is a tiling (`build_all`, all 4024 circles to
      c = 1500);
    - Λ_C = L_C;
    - the Laplacian pattern equals, up to translation, the Laplacian of the independent integer odometer of
      `lines/L13/odometer_cert_general.py`.
 
-   This covers all 154 L13 gasket circles with c <= 300.
+   This covers all 435 L13 gasket circles with c <= 600.
 2. **Referee 5's chain induction, run literally on general tiles, passes** [cert]: `chain.py 1500`, all 4024 circles
    with c <= 1500, 945,852 clusters, chains up to 36 copies.
 3. **The Ford proof of Step A does not transfer** [cert, counterexample]. Referee 5's argument (arms burn from anchored
@@ -53,7 +53,7 @@ Labels:
    - **G2, G3, G5 are not proved in general.** They are statements about the layout of chains of tiles. They are the
      remaining gap, and sec. 5 gives the next candidate.
 6. **Consequence now:** (a2) holds for every circle of B with c <= 600 by a tile-based certificate (sec. 6.2)
-   [cert, conditional on the c <= 600 cross-check finishing as PASS; see the log]. Previously this was c <= 150.
+   [cert] (`crosscheck.py 600`: PASS, 1228 circles). Previously this was c <= 150.
    For general c, (a2) still rests on the Annals proof, which has the gap.
 
 **Verdict.** The chain induction is the right scheme for general circles: it passes every test. Its Step A has a
@@ -84,7 +84,7 @@ about how copies of Annals tiles sit in a chain, the same kind of statement Anna
   - Some translate equals Lap of the stabilised odometer g (L13's least-action construction, copied in `certodo.py`):
     g = ⌈q_A + b·x⌉ + ψ with ψ periodic, Lap g <= 1 and the exact cocycle.
   - So for these circles the Lemma 10.3 pattern **is** the Laplacian of an integer superharmonic representative of
-    A_C [cert]. This independently confirms Annals secs. 7-10 (existence part) for c <= 300.
+    A_C [cert]. This independently confirms Annals secs. 7-10 (existence part) for c <= 600.
 
 ## 2. Lemma A and Theorem R (the general chain induction) [proved]
 
@@ -150,7 +150,7 @@ groups whose circle has c > 1. If G1-G5 hold for every cluster in this recursion
 2. **Reduction to one tile.** Let X be infinite and connected, X ≠ Z^2, with Lap(g + 1_X) <= 1, and Y = Z^2 \ X
    (L13's reduction lemma; C1a_hessians sec. 3).
    - The union of the boundaries of the tiling T_C + Λ is connected, and Lap g = 1 on it (Lemma 10.2; [cert]
-     for c <= 300).
+     for c <= 600).
    - X meets it: otherwise X would lie in one finite tile interior.
    - If Y met it too, two adjacent points of the web would lie in Y and X. The one in Y would have
      Lap(g + 1_X) >= 1 + 1.
@@ -277,8 +277,8 @@ adding the chain's translates.
 | sec. 5, Lemma 5.1 (lattice rules), Lemma 5.2 (Λ ⊂ L) | vectors, centroids | short. (a)-(c) and (e) are written out; (d) is "analogous computations" for i = 2, 3 | [cert] c <= 1500 (Λ ⊂ L, det = c) |
 | Def. 7.1, Lemma 7.2 (prototiles) | tiles | complete for existence | [cert] c <= 1500 |
 | Lemma 7.3, Thm 7.4 (tiles are 90°-symmetric discs, tiling, touching structure) | the tiling in Thm R; G2/G3 for single tiles; any general proof of (L1)-(L3) | long; rests on Lemma 6.1 (homotopy argument) and figure-based claims. **Not line-checked** [cited] | [cert] c <= 1500 (disc, area, symmetry, tiling) |
-| secs. 8-9, Lemma 10.1 (boundary strings, tile odometers, gluing, global odometer) | existence of an integer g_C with the pattern | long. **Not line-checked** [cited] | [cert] c <= 300 (pattern = Lap of an integer odometer) |
-| Lemma 10.2 (Lap = 1 on the web), 10.3 (interior Lap) | Lap values in Lemma A and Thm R | induction via the adjacency lemmas of sec. 9. 10.3's centre case uses the Ford formula. **Not line-checked** [cited] | [cert] c <= 300 |
+| secs. 8-9, Lemma 10.1 (boundary strings, tile odometers, gluing, global odometer) | existence of an integer g_C with the pattern | long. **Not line-checked** [cited] | [cert] c <= 600 (pattern = Lap of an integer odometer) |
+| Lemma 10.2 (Lap = 1 on the web), 10.3 (interior Lap) | Lap values in Lemma A and Thm R | induction via the adjacency lemmas of sec. 9. 10.3's centre case uses the Ford formula. **Not line-checked** [cited] | [cert] c <= 600 |
 | Lemma 10.5 (maximality) | **not used**: its Claim is replaced by Thm R; its first reduction is reproved in Thm R step 2 | the Claim's induction is broken (referee 5 A2) | - |
 | Lemma 4.4 (rigidity implies maximality) | Thm R step 3 | complete (referee 5 sec. 4.1) | - |
 
@@ -305,7 +305,7 @@ adding the chain's translates.
 |---|---|---|
 | `gtiles.py` | Descartes forest, tiles, Lemma 10.3 pattern, structural checks | 1500: about 1 min |
 | `certodo.py` | the L13 least-action odometer (copied functions; importing the original truncates its log) | - |
-| `crosscheck.py K` → `crosscheck.log` | sec. 1 cross-check | 300: 81 s |
+| `crosscheck.py K` → `crosscheck.log` | sec. 1 cross-check | 300: 81 s; 600: about 1 h |
 | `chain.py K --log` → `chain.log` | referee 5's chain induction, literal | 1500: 1 min 51 s |
 | `stepA.py K --log` → `stepA.log` | G1-G5 for every cluster, Step B classification, direct burning control | 1500: 4 min 14 s |
 | `failed_candidates.py K` → `failed_candidates.log` | F1-F3 and their smallest counterexamples | 100: seconds |
