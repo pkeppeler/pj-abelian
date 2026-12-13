@@ -1610,6 +1610,37 @@ the side wall's contribution.
     seeds >= 40 cells and periods <= 12. So it is isolated by missing data, not by a different mechanism. It touches
     the wall (13.5's 91/91), as R1 predicts for a ladder piece.
 
+**13.11 The pinning closure: global, in cells and in pieces [cert, `pinclosure.py`, logs `pinclosure_3001.log`,
+`pinclosure_4800.log`].**
+- Definition: start from A0 = the owned cells of a ladder contact pair (P_k, P_{k+1}). Repeatedly add every outside
+  grid neighbour (free cells and other records alike) of every cell p ∈ A with e(p) + out_A(p) >= 4. Stop when the
+  only failures left are at sink cells.
+
+  This is the smallest set, grown outward from the pair, whose joint lowering is blocked only by the wall. It is the
+  global-minimality object, seen from U*'s side.
+- Results:
+
+| W | pair | abs. A0 | abs. A_final | of quarter | free cells absorbed | records touched / total | pieces (distinct Hessians) in data | final failures (top / side wall) |
+|---|---|---|---|---|---|---|---|---|
+| 3001 | P0-P1 | 665,958 | 2,364,942 | 70.0% | 578,108 | 251 / 315 | 219 | 495 / 309 |
+| 3001 | P3-P4 | 2,702 | 3,354,539 | 99.3% | 811,459 | 313 / 315 | 219 | 503 / 609 |
+| 4800 | P0-P1 | 1,413,195 | 7,793,666 | 90.2% | 1,834,127 | 561 / 563 | 370 | 781 / 948 |
+| 4800 | P1-P2 | 153,364 | 8,568,114 | 99.2% | 1,838,301 | 561 / 563 | 370 | 792 / 910 |
+
+  The remaining 4800 pairs were still running at commit time. W = 600 is not run: its records are system output, not
+  true patches.
+- **Diameter.** The closure spans the whole quarter (bbox = full quarter) at both widths. That is far above L31's
+  lower bound of about W/7 from the wrong-candidate side.
+- **Pieces.** The closure touches essentially every record: 99% at 4800 and 99.4% at 3001 for the deeper pair.
+  Records grow 315 → 563 (distinct Hessians 219 → 370) as W goes 3001 → 4800 (ratio 1.6). So at piece level the
+  closure is not O(log W). It is all pieces, and their number grows roughly linearly in W at these widths.
+- **Reading.** Within this definition (growth by failing cells), the least-action pin of a single ladder contact is
+  global in cells AND in pieces. This supports L31's picture that c-fixing is non-local.
+
+  Caveat: this closure is one particular saturation. A cleverer certificate, e.g. lowering by a non-constant amount
+  or using the contact laws to skip whole pieces, could be smaller. So "Θ(W^2) cells and Θ(#pieces)" is an upper
+  description of THIS certificate. It is not a lower bound on every certificate.
+
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
   line agreements. These are statements about U* globally (least admissible function, Lap <= 3). The local laws are
