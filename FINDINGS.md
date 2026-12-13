@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:50Z (R15 0ae1d27 round 2, merged 8870f90): (F2), Prop. A, Lemma B PASS with fixes
+
+- **(F2) "no lattice vertex in 4 tiles": PASS. This is the independent check.**
+  - 6.1-EDGE (2) gives every meeting pair an arc along common edges. None of the 4 edges at x borders both A and C, so I(A) ∩ I(C) = {x}, and (4) plus P.ints give the contradiction.
+  - Not circular: 6.1-EDGE (1)-(4) never use (F2).
+  - Nits: cite step (2); write "EDGE footprint".
+- **Prop. A + input (a): PASS.**
+  - Mutants are caught. Two candidate mutants turn out to be equivalent, not weaknesses.
+  - Prop. A's hypothesis holds locally at all 6560 rows, including the retracted 348.
+  - M51 inL condition = the definition of T1+-placement: PASS.
+  - **FIX L23-A:** a T1+-placed Z is never globally a union of tilde cells, because Q4^- + mu lies in the T1- + mu cell. So 348 of the 2576 rows need Prop. A in local form (same proof).
+- **K':** all four claims PASS, and the 308-row exclusion is sound. NIT: the annals_r2_rot docstring's central-symmetry remark is false at Q4^-; it is unused.
+- **Lemma B: PASS.**
+  - 6.1-EDGE (4) is in the vertex sense and uses no T6, so the Ford point-sense T6 failure does not enter.
+  - RING is like-for-like.
+  - phi preserves {R10,R11} and {R12,R13}.
+- **SCOPE NOTE:** annals_r2 includes one-unit-parent Q, where P4 (and the mirror face table) is only [cert to 600] (11.11). So canonical (R2) on the 2576 rows is [proved] at no-unit-parent, Annals-orientation Q, and [proved mod P4, cert 600] otherwise.
+  - P4 at unit-parent and mirror Q becomes an explicit open item. L23 is asked for an estimate.
+- **R15 item 3** (L27 Diamond entry W2, sec. 10) is still running.
+- **Orchestrator reruns** of r15_r2local 600 and the r2sym mutants are running.
+
 ## 2026-12-13 21:49Z (L31 78c7110; P1 2d80196; merged 2518acd; reruns)
 
 - **L31 band test, complete (RECURSION 2.7) [measured].**

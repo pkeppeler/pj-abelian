@@ -51,7 +51,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
 | R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11 + c417fe8): 7.9 circularity; sigma needs proof (sec. 9 items 1-6) |
-| R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | Lemma U two-class run to 1500 PASS (606bd12). Now: (F2), Proposition A (L23 11.18), then L27 DDU/DFU/DUg |
+| R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | round 2 (0ae1d27): (F2) PASS (independent), Prop. A + input (a) PASS (FIX L23-A: local form), K' PASS, Lemma B PASS; scope: P4 at unit-parent/mirror Q [cert 600]. Now: item 3, L27 Diamond entry |
 | R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | secs. 13-14: L21 c4 = 0 PASS, c4z_derive PASS WITH FIX. Now: L24 LAP 14.1/14.2 (5283a39) |
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
