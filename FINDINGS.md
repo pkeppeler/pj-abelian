@@ -68,7 +68,9 @@ earlier hand-written times ran up to 34 min ahead of the commit).
 **Actions:**
 - L13 (redirected): reconcile its failing Lemma I (S(5,3,2)) with referee 5's Step A, then write the Ford repair as a lemma with Lemma 4.2's cases for all q.
 - **L20 (new, full network, session_01Vp5YgUqkkErc28VQj5sps2):** extend the chain induction to general circles (Annals Lemma 10.5), testing every lemma exhaustively on real tiles first.
-- Orchestrator reruns of ford_chain.py 64 and chain_stepA_synthetic.py are in progress.
+- Orchestrator reruns from a clean archive:
+  - chain_stepA_synthetic.py: identical log, 17 s.
+  - ford_chain.py 64: 689,687 clusters, PASS, 136 s. Identical to the committed log apart from its trailing "rc=0" wrapper line.
 
 ## 2026-12-13 14:53Z (L19 milestone, reported, not yet committed; L15 M2 f4cbf7b and L13 fixes 71323a6, merged)
 
