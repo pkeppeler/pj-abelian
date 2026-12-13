@@ -30,12 +30,12 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
 - Lemmas 0-2 (left-lattice adjacent pieces share one global extension; the identity; the chain lemma) [LAP 1].
 - FD-SG: the split clause at Ford tiles (ε = 1 at same-sign seam ends, else 0) and Diamond tiles (ε = 0), for all
   q and k, from Lemmas 4.1/4.5 [LAP 8.5]. Transferred to the sec. 9-10 construction by orbit + equivariance [cited;
-  cert] + FD-ID [proved, L23 11.26; referee R27 in progress, items 1-2 PASS WITH FIX] and the invariance of ε, dev under those maps [proved] (R13-1, LAP 8.5).
+  cert] + FD-ID [proved, L23 11.26; R27 PASS WITH FIX, fixes applied] and the invariance of ε, dev under those maps [proved] (R13-1, LAP 8.5).
 - SG's one-owner clause at FD tiles: one exit (L26 SG1), Ford corners (R13 sec. 2.2), Diamond corners for all k >= 2
   (polynomial identity per key, LAP 8.5, a228b86; key-list completeness machine-proved with z3 for all k,
   diamondz3.py, 15719bc; unit-parent assignment proved once, LAP 8.5, used also by FD-SG's tips).
   - **Referee:** R14 secs. 11 / 11a / 11b, final PASS (6d47d00). R13 sec. 9.6's "[cert] k <= 150" predates the proof.
-  - Like all of FD-SG, it is conditional on the transfer: FD-ID (PROOFMAP N8, now proved, L23 11.26; referee R27 in progress, items 1-2 PASS WITH FIX) and
+  - Like all of FD-SG, it is conditional on the transfer: FD-ID (PROOFMAP N8, now proved, L23 11.26; R27 PASS WITH FIX, fixes applied) and
     equivariance under ρ and the shifts.
 - N <= 1 (at most one same-sign Ford split on a tower at x) [LAP 8.7].
 - (LE): at a Ford corner configuration (with x a 9.6D-failure vertex), P and F's edge-adjacent sub-block E' are one
@@ -80,7 +80,7 @@ any more. What remains is referee coverage and the listed conditional inputs.
   - (EF-4) (N23): tile part proved (L23 11.21; post-Diamond splits: LAP 14.9/14.10, all k, R25 PASS); LAT proved;
     SLOPE proved given SINST.
   - (JC) as a consolidated statement has no referee report of its own (PROOFMAP open question 5).
-- FD-ID (N8): [proved, L23 11.26; referee R27 in progress, items 1-2 PASS WITH FIX], up to a grid rotation, a harmonic quadratic
+- FD-ID (N8): [proved, L23 11.26; R27 PASS WITH FIX, fixes applied], up to a grid rotation, a harmonic quadratic
   and affine terms. Off the main line: (R1) / (R1-base) [cert to 600].
 
 **No analytic input remains.** SG on generic tiles (formerly (A1)) is proved from CH and SG of smaller circles
@@ -89,7 +89,7 @@ any more. What remains is referee coverage and the listed conditional inputs.
 **Cited (Annals, not re-proved here):** Def. 7.1, Lemma 7.3 (T1-T6), Thm 7.4, Claims 7.6/7.7/7.9; Def. 9.3 with
 the uniqueness sentence after Lemma 9.5; Lemmas 9.4, 9.5; Lemma 10.1; Lemmas 4.1, 4.2, 4.5, 4.6 (FD-ID itself, that the
 sec. 9-10 odometer of a Ford/Diamond circle equals the sec. 4 one up to a grid rotation, a harmonic quadratic and
-affine terms, is now [proved], L23 11.26; referee R27 in progress, items 1-2 PASS WITH FIX); the sec. 5.3 orbit statement and the equivariance of the construction under those symmetries.
+affine terms, is now [proved], L23 11.26; R27 PASS WITH FIX, fixes applied); the sec. 5.3 orbit statement and the equivariance of the construction under those symmetries.
 
 ## What is false (do not use)
 - Annals Lemma 10.2's R/S half; the published proof of 10.3 at k = 3, at same-sign k = 2 and at k = 2 on ∂T_1^±
