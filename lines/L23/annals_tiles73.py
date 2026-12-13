@@ -27,7 +27,7 @@ Checks per circle C0, 1 < c0 <= K:
   C78  Claim 7.8: no square outside T1+ u T1- has a vertex in foot(Q4), unless |T3-| = |T2+| = 1 (we record the
        unit exceptions).
   LP   L^+ (edges of dQ4 with both incident squares in T1+) is the edge set of a path; L^+ u L^- = all edges of dQ4.
-  C77  the tilde tiling (T1+ \\ Q4, T1-, T2+-, T3+- and Lambda-translates): squares distinct mod Lambda, total c0;
+  C77  the tilde tiling (T1+ \\ Q4, T1-, T2+-, T3+- and their translates by L = i Lambda = span(v_0i)): squares distinct mod Lambda, total c0;
        every intersecting pair meets in a simple path with >= 2 vertices; no vertex in 4 tiles; average degree 6.
   T74  Thm 7.4: T0 + Lambda is a tiling, T0 meets exactly 6 translates, each in a simple path with >= 2 vertices.
   L61  footprint side conditions of Lemma 6.1: CHORD edges (both ends in foot(T), neither incident square in T) and
@@ -436,10 +436,12 @@ def main():
                         need(is_disc(T.sq), "C77 tilde tile not a disc", q.C)
                         ch, ph = chords_phantoms(T.sq); st["L61_chords_tilde"] += ch; st["L61_phantoms_tilde"] += ph
                     need(sum(len(T.sq) for T in tl) == c0, "C77 area", q.C)
+                    # the tilde collection of Claim 7.7 lives on L = span(v_01, v_02, v_03) = i Lambda (right-lattice
+                    # translates, as in Fig. f.righttile); Lemma 7.3 then transfers to Lambda by 90-degree symmetry (T2)
                     placed = []
                     for m_ in range(-2, 3):
                         for n_ in range(-2, 3):
-                            u = ga(gk(m_, vs[0]), gk(n_, vs[1]))
+                            u = ga(gk(m_, v0[0]), gk(n_, v0[1]))
                             for ti, T in enumerate(tl): placed.append(((m_, n_), ti, shiftT(T, u, "")))
                     cover = Counter()
                     for (_, _, T) in placed:
