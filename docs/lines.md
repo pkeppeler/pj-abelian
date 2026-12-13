@@ -43,7 +43,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | post-Diamond SLOPE by FD-ID route (699ab9c, REPORT 11.27; Q-copy case only); now: extend to big parent, reconcile 300 vs 1,760, gate coverage; then R27 referees it |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | 14.10 R25 sec. 8: (a) PASS WITH FIX, (b) PASS, (c) FAIL (big parent), (d) PASS, (e) PASS WITH FIX; now: 24-pattern extension, A1-A3, E3, ef4chain gates, Thm 10.3 superseded |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | big-parent extension of ef4diam/ef4lift (24 patterns, 1,760 = 944 + 816 gated), E3, ef4chain on pchain_check, Thm 10.3 superseded (5f646bf); A1/A2 asked; R25 closing check |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | independent (R1) cert to 600 (bdb8548); (EF-4) 1500 running |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | post-Diamond SLOPE [proved k <= 26; all k given LAP 14.10 case constancy] (344b6c5, PCHAIN sec. 9; under R28); standing by |
@@ -59,8 +59,8 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
 | R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | referee_29: L27 PCHAIN sec. 9, post-Diamond SLOPE; started |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | referee_28: FD-ID; then L23 11.27 (SLOPE, FD-ID route) after big-parent extension |
-| R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27: L21 JC 2.52 consolidated (JC), plus Thm 10.1 step 1 and LAP 8.7 N <= 1 (added after R25 sec. 6) |
-| R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | Thm 10.3 refereed as a whole (superseded on path); 14.10 ruling (52a6faa); next: closing check on L24's fixes |
+| R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27 secs. 1-2 (2c06ce3): statement and steps 1-3 PASS WITH FIX (F1: (FS) via PCHAIN + CEN, not Thm 10.3; F2: cite P4 for junctions); next: input table, scripts |
+| R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | closing check on L24 5f646bf (big parent, E3, ef4chain gates, 10.3 supersession; A1-A3 status) |
 | R24 | session_01Vp5YgWqBKyLC9SLedCJrxt | claude/referee-24 | referee_25 final (c58c37a): (P-chain) PASS given cited inputs. Retired |
 | R23 | session_01Vp5YgXHb51JQo9zyt7atCu | claude/referee-23 | now: L29 identity-free 600 run + Lemma 8 / burncheck (0ee132b) |
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |

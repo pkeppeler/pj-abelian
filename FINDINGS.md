@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:20Z (L24 5f646bf, R26 2c06ce3 merged at 551dc9c)
+
+- **Big-parent extension landed (L24 5f646bf).**
+  - ef4diam and ef4lift now admit both member classes: Q copy and big parent D_{k-1}, 24 patterns in all. z3 over k >= 3 proves C1/C2 on 24/24.
+  - ef4chain is rebuilt on pchain_check, with --expect 1760 = 944 + 816 and all 20 gates PASS at 1500.
+  - At 300 the run reports RESULT FAIL, caused only by a pchain_check gate that needs T5 rows, which do not exist below 300. R25 will rule on that gate.
+  - Theorem 10.3 is marked superseded as the route to (N1).
+  - R25's sec. 8 fixes A1 and A2 may still be open; R25 is doing the closing check.
+- **R26 on JC 2.52, steps 1-3: PASS WITH FIX.**
+  - F1: (FS)/N = 1 is reached via PCHAIN + CEN, not via Theorem 10.3, so it should be stated as a corollary for PROOFMAP N14. This agrees with R25's repair, arrived at independently.
+  - F2: the junction <=> rho-of-junction-face equivalence needs a citation (P4). R26's own gated check finds exactly 4 junctions per circle, up to 300.
+  - Step 3: (E) closes from tile + LAT + SLOPE + Lemma 0. The L steps are corroboration only, and Lemma 5.2 is to be added as cited.
+
 ## 2026-12-13 23:19Z (L23 cab4ce5 + 699ab9c, R25 52a6faa merged at d41e4cd)
 
 - **Case constancy, LAP 14.10 (R25 referee_26 sec. 8).** The z3 encoding over symbolic k is genuine for every p and every k (PASS, 4 mutants killed). The 12-pattern table, however, has the same big-parent gap. As written, the result holds for all k only in the Q-copy class (944/1760).
