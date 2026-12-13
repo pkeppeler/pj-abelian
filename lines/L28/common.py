@@ -81,3 +81,40 @@ def rank_mod_p(M):
         r += 1
         if r == n: break
     return r
+
+
+def root_enclosure(poly, lo, hi, bits=120):
+    """Bisection enclosure of the unique root of an increasing polynomial on [lo, hi] (caller certifies monotonicity)."""
+    lo, hi = F(lo), F(hi)
+    assert poly(lo) < 0 < poly(hi)
+    while hi - lo > F(1, 2 ** bits):
+        mid = (lo + hi) / 2
+        if poly(mid) < 0: lo = mid
+        else: hi = mid
+    return lo, hi
+
+
+# beta = sqrt(1/2 - h^2) = root of 104x^3 + 60x^2 + 22x - 7 (check_beta_field.py); derivative > 0 for x > 0.
+BETA_ENC = root_enclosure(lambda x: 104 * x ** 3 + 60 * x ** 2 + 22 * x - 7, F(18, 100), F(19, 100))
+
+
+def lin_enclosure(a, b):
+    """Enclosure of a*h + b*beta (a, b integers)."""
+    hl, hh = H_ENC; bl, bh = BETA_ENC
+    xs = [a * hl, a * hh]; ys = [b * bl, b * bh]
+    return min(xs) + min(ys), max(xs) + max(ys)
+
+
+def frac_order(Ws, enc):
+    """Exact ordering of {t W} for W in Ws (t in enclosure enc, t irrational). Returns (order, floor dict).
+    Certified: floors agree at both enclosure ends and adjacent enclosures of {tW} are disjoint."""
+    lo, hi = enc
+    fl = {}; iv = {}
+    for W in Ws:
+        a, b = (lo * W).__floor__(), (hi * W).__floor__()
+        assert a == b, 'floor undecided'
+        fl[W] = a; iv[W] = (lo * W - a, hi * W - a)
+    order = sorted(Ws, key=lambda W: iv[W][0])
+    for A, B in zip(order, order[1:]):
+        assert iv[A][1] < iv[B][0], 'order undecided'
+    return order, fl
