@@ -1754,6 +1754,71 @@ in P.threes runs along common square edges. Hypotheses P.graph, P.periodic, P.in
 - Lemma 6.1-EDGE is thus proved modulo a careful write-up of (2) and (4), which do not involve the risk step. Next:
   P6 (T6 from 6.1-EDGE plus the P4 rho table).
 
+### 11.9 M30: Lemma 6.1-EDGE steps (2) and (4) written out [proved]
+Setting: (1) is done (11.8), so T is a tiling by tiles with I(T) closed disks, pairwise with disjoint interiors.
+
+**(2) For an E-pair, foot(T1) ∩ foot(T2) is a path.**
+- ∂I(T1) and ∂I(T2) are simple closed lattice curves. Since the interiors are disjoint, I(T1) ∩ I(T2) =
+  ∂I(T1) ∩ ∂I(T2) =: X.
+- If X had >= 2 components, take two consecutive ones. The arc P1 ⊆ ∂T1 and the arc P2 ⊆ ∂T2 between them (same
+  endpoints) form a simple closed curve C, whose interior S misses I(T1) ∪ I(T2).
+  - By the Jordan curve theorem for lattice curves, S is a nonempty union of open squares.
+  - Choose the E-pair and the components with |S| maximal. This is possible because tiles have bounded size by
+    P.periodic, so |S| is bounded.
+- Let T_S be the tiles covering S (tiling). A tile T ∉ T_S ∪ {T1, T2} meets a tile of T_S only at points of C not
+  covered by T1 or T2, i.e. only at the two common endpoints of P1, P2. At each endpoint at most one square lies
+  outside C, T1 and T2.
+- By P.ints, a G-neighbour of a T_S tile shares >= 2 vertices with it. So the only possible neighbours outside
+  T_S ∪ {T1, T2} are tiles containing both endpoints, and there is at most one such tile T3.
+- So {T1, T2, T3} separates T_S from the rest. Since G is 3-connected, T3 exists, and T3 ∩ T2 ⊇ both endpoints.
+- The curve formed by P2 and an arc of ∂T3 encloses S ∪ I(T1) minus their boundaries, which is strictly larger than
+  S. This contradicts maximality for the pair {T2, T3}. (This is Annals' argument with the Jordan facts made explicit.)
+- Hence X is connected: a single arc of both boundary curves, which is a path along common square edges (each edge of
+  the arc has a T1 square on one side and a T2 square on the other: EDGE). It is not all of ∂T1, since then T1 would
+  enclose T2 or vice versa, against the tiling and the area count.
+
+**(3)** As in 11.8 (pinch). So the path's endpoints are rho(F) and rho(F').
+
+**(4) Non-E pairs do not meet.**
+- Draw G with v_T in the interior of I(T), and each G-edge {T, T'} as a curve inside the interior of the union of a
+  T square and a T' square that share a common edge. Common edges exist by (2) and P.ints.
+- Distinct G-edges can be drawn disjoint except at their ends. This is a planar drawing in which the link cycle C_T of
+  T is a closed curve through the neighbours' squares, disjoint from I(T) (non-overlap), and enclosing v_T. Hence
+  I(T) lies in the open star of v_T.
+- Open stars of non-adjacent vertices of a planar triangulation are disjoint: no face contains both, and faces have
+  disjoint interiors. So I(T) ∩ I(T') = ∅ for every non-E pair, and they share no vertex. (Annals' argument; the
+  star-disjointness is the step it leaves implicit.)
+
+**Status.** Lemma 6.1-EDGE is **[proved]**: (1) and (3) in 11.8, (2) and (4) here. It uses only P.graph,
+P.periodic, P.ints and P.threes in the EDGE reading, which P3/P4 (11.7) supply for Claim 7.7.
+
+### 11.10 M30 (P6): T6 from Lemma 6.1-EDGE [proved, given the induction hypothesis]
+T6 has two clauses. Let 6.1-EDGE be applied to the tilde tiling (Claim 7.7; hypotheses P3/P4).
+- **First clause** ("T_i^± meets only the tiles drawn adjacent to it or with overlap").
+  - For the tilde tiles this is 6.1-EDGE's "intersecting pairs are E-pairs" (E = figure adjacency, by the
+    definition of G).
+  - For T1^+ = T̃1^+ ∪ Q4^-: a labelled tile X ≠ T1^± is a tilde tile or a translate of one. So its squares are
+    outside T1^+ ∪ T1^- (tiling; Q4^- ⊆ T1^-).
+  - By Claim 7.9 [proved, 5.4] no such square meets foot(Q4^-). So X meets T1^+ iff X meets T̃1^+, iff {T̃1^+, X}
+    ∈ E.
+- **Second clause, foot(T1^+) ∩ foot(T2^+) ⊆ foot(Q2^+) ∩ foot(T2^+).**
+  - By 6.1-EDGE (2)-(3), foot(T̃1^+) ∩ foot(T2^+) is a path whose endpoints are rho(F), rho(F') for the two faces on
+    the edge {T1^+, T2^+}. These are (T1+, T2+, T3-) and (T1+, T1-, T2+).
+  - By P4 these rho's are the common vertices of the touching triples (Q2+, T2+, T3-) and (Q2+, S3-, T2+). Both lie in
+    the touching path foot(Q2^+) ∩ foot(T2^+), which is P.threes' chosen path between them.
+  - A path between the two endpoints of a simple path, inside it, is all of it. So the intersection equals
+    foot(Q2^+) ∩ foot(T2^+), and adding Q4^- contributes nothing new by Claim 7.9.
+- **Third inclusion, foot(T1^+) ∩ foot(T1^-) ⊆ (foot(Q2^+) ∩ foot(S3^-)) ∪ foot(Q4^-) ∪ (foot(Q3^+) ∩ foot(S2^-)).**
+  - The same argument for the edge {T̃1^+, T1^-}: its path joins the rho's of the overlap faces (T1+, T1-, T2±).
+  - P.threes' chosen path between them is (S3- ∩ Q2+) ∪ V(L+) ∪ (Q3+ ∩ S2-), with V(L+) ⊆ foot(Q4^-).
+  - So the intersection is contained in that union, and the Q4^- part of T1^+ adds only foot(Q4^-).
+- **Inputs.**
+  - Proved here: Claims 7.5 and 7.6-restricted (P1/P2), 7.9 (5.4), L+ (5.5), P3/P4, and 6.1-EDGE.
+  - The induction hypothesis: T1-T5 (EDGE sense) for Q1 and Q2. At Ford/Diamond Q this is sec. 4: [cited; cert
+    `annals_tiles73.py` to 1500].
+- **So Lemma 7.3 T6 is [proved]**, inside the joint induction, for every generic circle, modulo that same
+  Ford/Diamond base.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
