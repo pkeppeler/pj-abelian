@@ -238,8 +238,10 @@ Nothing missing beyond the B1 fix and C2's explicit hypothesis.
 
 # Addendum (orchestrator's follow-up): `C1f_full_measure.md` and `C1a_hessians.md` at fd397f2
 
-Audited at fd397f2, the commit named by the orchestrator. I also read the later L13 follow-up `C1a_followup.md`
-(ad774f6) because it changes the classification of one item. Annals source: arXiv 1309.3267, current version (p. 1
+Audited at fd397f2, the commit named by the orchestrator. Scope: the later `C1a_followup.md` (ad774f6) and its
+scripts are out of scope (referee 5 audits them) and are not assessed here. The Claim counterexample below is my own
+check of the Annals text, which `C1a_hessians.md` sec. 3 discusses. The example Y is the one first written down in
+ad774f6; I used it only as a test input. Annals source: arXiv 1309.3267, current version (p. 1
 dated May 22, 2014; sha256 in `analysis/referee4/rerun_l13.log`; not committed). Its numbering is Lemma 4.1, Lemma 4.2,
 Prop. 4.3 and Lemma 4.4 in sec. 4.2, and Lemma 10.5. This matches the md.
 
@@ -247,8 +249,8 @@ Prop. 4.3 and Lemma 4.4 in sec. 4.2, and Lemma 10.5. This matches the md.
 
 | # | class | where | finding |
 |---|---|---|---|
-| A-cit | **A (cited input, not an L13 error)** | Annals Prop. 4.3 Claim, and Lemma 10.5 through its Case 1 | The Claim is **false as stated**. I re-verified the q = 3 counterexample mechanically, including every hypothesis. Lemma 10.5 (all circles) uses the same scheme with the Ford/Diamond Claims as base case. So the published proof of maximality, i.e. of (a2), has a gap with no evident fix. In PROOF.md this affects (a2) only, hence only the **lower bound** h_inf >= h, for circles not covered by certificates. L13 already reports this in ad774f6; I confirm it. |
-| B-a | B | `C1a_hessians.md` sec. 3 (fd397f2) | It calls Cases 2-3 a "presentation gap". That understates it (see A-cit). It is superseded by ad774f6, so update the fd397f2 text or point to the follow-up. |
+| A-cit | **A (cited input, not an L13 error)** | Annals Prop. 4.3 Claim, and Lemma 10.5 through its Case 1 | The Claim is **false as stated**. I re-verified the q = 3 counterexample mechanically, including every hypothesis. Lemma 10.5 (all circles) uses the same scheme with the Ford/Diamond Claims as base case. So the published proof of maximality, i.e. of (a2), has a gap with no evident fix. In PROOF.md this affects (a2) only, hence only the **lower bound** h_inf >= h, for circles not covered by certificates. |
+| B-a | B | `C1a_hessians.md` sec. 3 (fd397f2) | It calls Cases 2-3 a "presentation gap". That understates it (see A-cit). Update the fd397f2 text. |
 | C-a1 | C | `C1f_full_measure.md`, table rows 7, 9, 10 | LPS v2 numbering is off by one throughout: Obs. 6.4 -> 6.5, Obs. 6.5 -> 6.6, Prop. 4.4 -> 4.5, Lemma 6.3 -> 6.4. Same as C1 above. |
 | C-a2 | C | `C1f_full_measure.md` row 10 | "the apex of the three sides is X_0 rather than the centroid" is misleading. **X_0 is the centroid of (y_1, y_2, y_3)**: mu_s is proportional to \|e_s\|/t_s = 2R_T/(lambda P), the same for every s. This agrees with LPS Lemma 6.1. Checked numerically to 1e-15 (float error grows only at extreme radius ratios). |
 | C-b1 | C | `C1a_hessians.md` sec. 2 | "Gamma_3 = Gamma_Annals + I": only the inclusion "contains" is shown. The other direction (one-sided versus two-sided witnesses) is not argued. It is not needed, because (a2) is argued directly with one-sided witnesses. Say "contains" or prove equality. |
@@ -314,8 +316,7 @@ Prop. 4.3 and Lemma 4.4 in sec. 4.2, and Lemma 10.5. This matches the md.
     circles in Proposition 4.3 and Proposition 4.7", and its Case 2 has the same ∂Y issue.
   * So the published maximality proof is incomplete for every circle. The statement actually used (finite rigidity
     for Y inside the tile interior) is not refuted, and is certified where checked.
-  * **A, against the cited input (A-cit), and B against fd397f2's wording (B-a).** L13's ad774f6 already reaches this
-    conclusion.
+  * **A, against the cited input (A-cit), and B against fd397f2's wording (B-a).**
 
 **Certificate (`ford_odometer_cert.py 40`, 490 Ford circles).**
 * Rerun from `git archive fd397f2` with the log deleted first: exit 0 in 118 s, log **byte-identical**.
@@ -341,6 +342,6 @@ Prop. 4.3 and Lemma 4.4 in sec. 4.2, and Lemma 10.5. This matches the md.
 
 **Verdict (b).**
 * The normalisation, the (a2)-from-maximality argument, the reduction repair and the q <= 40 certificate are sound.
-* The C1(a) status in PROOF.md must reflect A-cit: (a2) for Ford circles with q > 40 (or 64 after ad774f6) and for all
+* The C1(a) status in PROOF.md must reflect A-cit: (a2) for Ford circles with q > 40 and for all
   uncertified gasket circles rests on a published proof that is invalid as written.
 * That conditions the **lower bound** of the Main Theorem only. The upper bound needs only (a1).

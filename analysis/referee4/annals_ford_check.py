@@ -12,7 +12,7 @@ Written from the Annals text (sec. 4.2), not from ford_odometer_cert.py. For eac
 Defects:
   * D1 (Prop. 4.3 reduction, "Lap 1_X~ <= Lap 1_X"): exhibits a point where it fails, and checks L13's repaired
     inequality Lap(g + 1_X~) <= 1 on the same example;
-  * D2 (Claim): the q = 3 counterexample of C1a_followup.md (ad774f6), evaluated directly, with each hypothesis of
+  * D2 (Claim): a q = 3 counterexample (the Y first written down in ad774f6, used only as test input), evaluated directly, with each hypothesis of
     the Claim checked mechanically.
 Mutation (--mutate): peeling with Lap g - 1 (the Laplacian of a non-maximal function) must leave a nonempty set, so the
 rigidity check must FAIL.
