@@ -1048,7 +1048,7 @@ Lemma 5.1 (a), (b), and Def. 9.3 blocks via L23 9.6. c > 4 means q1 ≠ q2.
 
 *c = 4 (q1 = q2 = 1) [proved by exhaustion] (R15 SS-3).*
 - Neither Ford parent is a parent of the other here, so the L(other) row is empty and c = 4 is a separate case.
-- Up to the vertical shift z ↦ z + 2ci [cited: Annals sec. 5.3; LAP 8.5 step 1], the construction has exactly two
+- Up to the vertical shift (centre ↦ centre + 2i; in curvature coordinates (c, w) ↦ (c, w + 2ci)) [cited: Annals sec. 5.3; LAP 8.5 step 1], the construction has exactly two
   c = 4 Ford circles, (4, 7 + 4i) and (4, 1 + 4i), one per line slot.
 - The statement is intrinsic to F, so checking these two circles is exhaustive, not a sample.
 - `sscheck.py 1500` (log `sscheck_1500.log`) covers both: 8 failures, all at same-sign ends; 8 opposite-sign pairs,
@@ -1073,7 +1073,7 @@ transfer step 1). These maps carry each of the following to its counterpart:
 L26's count of actual corner configurations (58,464 to c = 150, all same-sign) is consistent with this.
 
 **Consequence.** CJ-Lap is proved, given FD-SG, Lemma 0, (LE) and (SS). These are all proved, except the cited Annals
-inputs and the c = 4 finite certificates.
+inputs; c = 4 is covered by exhaustion (9.1) and, for (LE), by lesym's symbolic proof.
 
 ### 9.2 (DS): a Diamond tile's seam meets its boundary only at triple points of its world [proved, all k >= 2]
 
@@ -1467,6 +1467,43 @@ direction with p ≡ min p along it.
   the wall. Then the inner-boundary cells are interior tile cells, where Lap F ∈ {0, 1, 2} (Lemma 4.2), and lowering
   is admissible there. Whether such an R stays >= L29's proved lower bound u_R is not decided here. That is the open
   step.
+
+**13.6 The two flagged points, settled, and the minimality argument in its correct form.**
+L29's conventions (PIECES.md sec. 1): Lap U(p) = (sum of the 4 neighbours) - 4U(p), with sink = 0. U* is the least
+integer function with Lap U <= 3.
+
+- **(a) Translation [proved, given the record structure].** Every record's U-Hessian equals its v-Hessian plus
+  diag(2, 0) (L31's vH = (a - 2, b, c)). So F = X^2 + V, where V is the LPS odometer g_C transported by a grid
+  symmetry plus an integer linear part (FD-ID/12.1). Lap X^2 = 2, and the Laplacian commutes with grid symmetries and
+  kills linear parts. So
+
+      Lap F = 2 + Lap g_C <= 3,
+
+  by Annals' Lap g_C <= 1. Every version is an admissible pattern on Z^2.
+- **(b) The lower bound u_R plays no role [proved].** L29 Lemma 2: every admissible function is >= U*. A lowered
+  function therefore never needs a separate check against u_R. If it is admissible, it contradicts minimality
+  outright.
+- **Refined undercut lemma [proved, same proof as L29 Lemma 6].** Let F be an integer function with Lap F <= 3 on Z^2.
+  Every 4-connected component C of {p in grid : F(p) < U*(p)} contains a cell adjacent to a sink cell s with
+  F(s) < 0.
+  *Proof.* Otherwise f = F on C, U* elsewhere, satisfies Lap f <= 3:
+  - on C, its neighbours outside C carry U* <= F, and the sink neighbours carry 0 <= F;
+  - off C, its neighbours in C carry F < U*.
+
+  Also f < U* on C, which contradicts minimality. ∎
+- **Theorem 13.3 (wall touching, reduced to a channel condition) [proved].** Let F be a side-wall record owning at
+  least one cell (U* = F there). Suppose min over the wall column of F(0, ·) >= 1. Apply the lemma to F - 1. The
+  component of {F - 1 < U*} containing the record's owned cells, where F - 1 = U* - 1, must reach a sink cell s with
+  F(s) <= 0, and s is not on the wall column X = 0.
+
+  So (R1') holds for that record unless an undercut channel {F < U* + 1} runs from the record to ANOTHER part of the
+  sink (the top wall Y = 0, or the far sides of the full grid) where F <= 0.
+- **Where this leaves (R1').** By Theorem 13.1, (R1') ⟺ wall touching. By Theorem 13.3, wall touching ⟸ "no undercut
+  channel from the record to another sink side". That is a connectivity statement about U* versus one explicit
+  function. It is not proved here. It would follow, for example, from F > U* + 1 on a curve separating the record
+  from the other sink sides. The strip-lowering heuristic of 13.5 is superseded: lowering by min(U*, F - 1) needs no
+  region choice and no web analysis.
+- **Item 2 (deficit at the wall) and Ford-Ford contacts:** not done in this pass.
 
 **What is NOT proved.**
 - That the pieces of the least solution U* do touch the wall (min_Z F(0, ·) = 0), and that Ford-ladder contacts are
