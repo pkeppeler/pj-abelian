@@ -501,8 +501,13 @@ relation. [cert 2304/2304; a 96sym-style identity for these two pairs would make
 
 [cert, `jc_spartner.py 300`]:
 - Q_i is S-related to A' in 2304/2304 junction and 104/104 centre witnesses.
-- Its actual parent is the right-lattice translate itself in 640 of them. In the rest the translate is not an
-  actual piece, but its subtile Q_i is.
+- Q_i's actual parent is:
+  - the right-lattice translate F + iλ itself (same circle as A', R-adjacent) in 736 junction witnesses (the local
+    R class of sec. 2.4);
+  - a different-circle S-partner of A' in 640 (the local S class);
+  - unrelated to A' in the rest.
+
+  So the translate F + iλ need not be an actual piece, but its subtile Q_i always is.
 
 **Relation to L26's (CJ)** (DF.md). (CJ) says: an actual Ford corner configuration (a same-sign end E2/E4 whose
 outside square is owned by an actual S-partner) sits at an interior junction or centre of some piece. (EF) is the
