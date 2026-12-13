@@ -1,0 +1,12 @@
+R28 reruns of L27 part A / part B from a clean 'git archive HEAD' extract (HEAD b038d35; L27 at 344b6c5)
+postdiam_slope_1500.log: byte-identical
+postdiam_slope_mutnoconj_1500.log: byte-identical
+postdiam_slope_mutsign_1500.log: byte-identical
+postdiam_chain_1500.log: byte-identical
+postdiam_chain_mutal_1500.log: byte-identical
+exit codes (0 = PASS, 1 = FAIL):
+chain_1500 exit 0 36s
+chain_1500_mutal exit 1 37s
+slope_1500 exit 0 2s
+slope_1500_mutnoconj exit 1 2s
+slope_1500_mutsign exit 1 3s
