@@ -1,0 +1,2 @@
+pairs 1200, F = 0.4875 -> INCONCLUSIVE
+c-disagreement rate on the same pairs (no decision): 0.0517
