@@ -404,3 +404,8 @@ times in 20 minutes (2576, 2228, 2576 with a new caveat); it should be treated a
 (REPORT 11.18), not yet refereed (R15). 2576 rows: proved given IH + 6.1-EDGE + (F2) + RING + input (a). 3400 even-s T4
 rows: canonical [cert], weak form proved for 3092; weak-to-canonical bridge failed (L21 JC 2.45). (EF-4) open. Row 29
 marked volatile in the paper itself.
+
+**I8 (M). (R2) refereed (orchestrator 21:50Z; R15 round 2, 8870f90).** PASS for (F2), Proposition A, Lemma B; fix L23-A
+pending (Prop. A in local form, 348 rows use it locally). Scope: [proved] at no-unit-parent, Annals orientation;
+[proved mod P4, cert 600] at one-unit-parent and mirror orientation (REPORT 11.11). (F2) now independently checked.
+Row 29 kept volatile until L23-A is applied.
