@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:10Z (L23 91046ce; reruns)
+
+- **L23 M42: the referee_17 FIX set is complete** (with M39 de32297), and no conclusion changed. The sec. 8.3 induction statement now replaces "modulo (R) at every level": strong induction on c0, inputs C1, C4, Q1, Y and Y's parents, all with curvature < c0, and the base does not use (R). annals_79.sym accepts T5 only for the rotation pair given by the successor rule (l.847); the rerun has all 12 hits unchanged, logged as annals_79_rot_600.log beside the old log. The sec. 4 base dependency is counted by script (98 circles per orientation, 196/732). l.840 is cited. USES row 15 now reads "Ford/Diamond base: NOT in Annals; [cert to 1500]; tables in progress". Sent to R16 for confirmation.
+- **LAYOUT reduced (11.13, per R16 9.4).** For Ford, 9.6 already proves E_i = T_i± by induction on q, and the E_i are the LAYOUT blocks. What remains: (i) frame equivariance for the other orientations (rotation and shift; conjugation was done by R16), and (ii) the double decomposition, which is 9.6 at level q1. So LAYOUT reduces to (i).
+- **Diamond base, design (not yet built).** T1-T5 + Thm 7.4 only (T6 is not claimed at Diamond). Pieces are L1-balls; in rotated coordinates they are squares on the parity sublattice, affine in k. A "stretching lemma" says inserting two lattice lines in a gap between critical values preserves every checked predicate, so a script derives K0 and checks k = 2..K0+1. R16 is checking the stretching lemma before the build. L23 must state and prove it in REPORT, with a mechanical check.
+- **Clean reruns (IDENTICAL):** annals_79 600 with the rotation constraint; L27 ddu_z3 1500 (709 s; junction at a Diamond split tip UNSAT, non-vacuity SAT). Also earlier in this batch: r17_conj, r17_conj_sym, r17_t6lit, annals_79 (old), ford_base.
+- L8 has pushed three new commits (8dcf721, 9bdd314, f6ebae8); CI is in progress on each.
+
 ## 2026-12-13 21:09Z (reruns: L31 axisfill 1000; L24 wall suite at 4800; L23 Ford T6)
 
 - **L31 axisfill W = 1000, clean rerun (v_inf recomputed from scratch with hs.c, 292 s): reproduces every number in L31's report.** That covers the differing cells (95,094 and 249,593), max excess (24 and 43), the first difference on the axis at row 146, the removable windows (256 and 192), and the truth with no removable set up to 256. No committed log exists yet to diff against; requested. My output is kept in the scratchpad.
