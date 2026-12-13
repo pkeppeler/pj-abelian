@@ -1212,7 +1212,10 @@ No counterexample was found.
 Here Ω(C) is the set of canonical positions (x, k) at which a T0 junction occurs with A of circle C, x being a
 two-tile point of A's world with neighbour index k. Ω is built from junctions with A generic only.
 
-**Lemma 10.4 (Diamond continuation) [machine-proved, `dcz3.py`, log `dcz3.log`; z3, all k >= 2, sec. 4 frame].**
+**Lemma 10.4 (Diamond continuation) [proved given the cited Diamond piece model (Annals Lemma 4.5/4.6; LAP 8.5's
+G_{D_lo} = g_{k-1}, G_{D_hi} = g_{k-1}(· − (0, 2)) + affine) and the LAP 8.5 FD-ID + ρ/shift transfer ([cited] +
+[cert]); z3 for DC1, DC2, the in-frame nesting and Lemma 10.4a; `dcz3.py`, log `dcz3.log`; sec. 4 frame].**
+(R25, referee_26: PASS WITH FIX. Fixes F1–F5 and G1 applied here. The old label "[machine-proved]" overstated it.)
 - DC1: the boundary vertices of T_k with exactly two squares of T_k are the tips (±k, k) and the poles (0, 0),
   (0, 2k).
 - DC2: at a pole both squares lie in one diamond piece (D_lo at (0, 0), D_hi at (0, 2k)), and the pole of T_k is the
@@ -1221,9 +1224,26 @@ two-tile point of A's world with neighbour index k. Ω is built from junctions w
 - DC3: T_1 is the c = 4 Ford tile. Its poles are two-tile points of its world, and its other two side midpoints are
   triple points. By `fordiface.py` (c = 4: the opposite-sign ends are the triple points), the poles are its same-sign
   seam ends.
-- Hence: if a Diamond piece owns both of A's squares at a non-tip two-square boundary vertex, the tower ends with a
-  same-sign split at a c = 4 Ford piece. (DS) excludes the tips. Mutants: swapping the pole owners is sat, and at
-  k = 1 the non-pole midpoints are triple.
+- *Nesting (R25 F4).* The old query "(0, 2k) = (0, 2(k−1)) + (0, 2)" was a tautology and is removed. It is replaced by
+  the real in-frame statement: for k ≥ 3 (z3) the pole of T_k is a two-square, non-tip pole of the owning piece
+  (D_lo = T_{k−1}, D_hi = T_{k−1} + (0, 2)), with a mutant (D_hi misplaced by (0, 1)) that is sat. For k = 2..60 the
+  descent is checked on explicit sets (118 pole descents, every level one Diamond owner, ending at a pole of T_1).
+  - That D_lo's own hierarchy has the same orientation (poles to poles) is the cited input LAP 8.5
+    G_{D_lo} = g_{k−1} + FD-ID.
+- *DC3's lattice (R25 F5).* L_1 is now computed from the Ford p/q = 1/2 lattice (Lemma 4.1 rules, `fordse.parents`),
+  not hard-coded. The frame is pinned by R25's check: the Diamond-frame g_1 equals the Ford 1/2 odometer translated
+  by (1, 0), up to affine terms (37 points), and the 90°-rotated Ford odometer does not.
+- *Gates (R25 G1).* DC1's hypothesis is satisfiable; the tips and poles are two-square vertices for all k ≥ 2; the
+  script exits 1 on any failure. R25's mutants M1–M7 all kill (`dcz3_r26mutants.log`); M8 survives, as expected and
+  equivalent.
+- **Lemma 10.4a (one-owner ⇒ not a tip) [proved, z3, all k ≥ 2; R25 G2].** At each tip (±k, k) of T_k, the two
+  T_k squares lie in two different pieces (units), and each has an owner. So if one Def. 9.3 piece owns both of A's
+  squares at a two-square boundary vertex of T_k, that vertex is not a tip. Also (R25 G3): no unit piece holds a
+  square at a pole.
+- Hence: if a Diamond piece owns both of A's squares at a two-square boundary vertex, the vertex is a pole (DC1 +
+  10.4a), and the tower ends with a same-sign split at a c = 4 Ford piece.
+- **Scope of the conclusion (R25 F3).** Lemma 10.4 gives the SPLIT only: its existence, its location and its sign. It
+  does not give the (EF-4) partners at that split. Those are LAP 14.9.
 
 **Lemma 10.5 (Ford continuation) [machine-proved, `fcz3.py`, log `fcz3.log`; z3, all q1, q2 >= 1].**
 - Setting: F = [0,q]^2 with Lemma 4.1's blocks. Each block is its parent's Ford tile placed by a translation, so it
@@ -1249,7 +1269,7 @@ hypothesis: one-owner at a two-square boundary vertex forces a pole (DC1), and a
 > - if A is generic, (x, k) ∈ Ω(C_A) (in particular x is a two-tile point of A's world: (W2) at level 0 only);
 > - if A is Ford, x is a non-corner vertex of a line-facing side of A (equivalently, by FC3 and `fordiface.py`, x is a
 >   two-tile point of A's world along v(line, A));
-> - if A is Diamond, x is not a tip.
+> - if A is Diamond, x is not a tip (automatic when one piece owns both squares: Lemma 10.4a).
 
 Then (FS) holds, hence (N1) (Theorem 10.1). (W2) is not used below level 0.
 
@@ -1262,7 +1282,8 @@ Then (FS) holds, hence (N1) (Theorem 10.1). (W2) is not used below level 0.
 - At U:
   - C_i generic: (x_U, k_U) ∈ Ω(C_i) by (P)(ii); repeat. Curvature strictly decreases, so this terminates.
   - C_i Ford: x_U is a same-sign seam end of U by (P)(ii). U is the split level, a same-sign Ford split.
-  - C_i Diamond: x_U is one-owner by (P)(ii). Lemma 10.4 finishes with a same-sign split at a c = 4 Ford piece.
+  - C_i Diamond: x_U is one-owner by (P)(ii), so it is not a tip (Lemma 10.4a). Lemma 10.4 finishes with a same-sign
+    split at a c = 4 Ford piece.
 - If A itself is Ford or Diamond, (B) and Lemma 10.5 (Ford) or Lemma 10.4 (Diamond) give the same conclusion.
 - (P)(ii)'s Ford clause may be weakened to "x_U is a non-corner vertex of a line-facing side of U". Lemma 10.5 then
   supplies the split. In the data the split is always at U itself when U is entered from a generic level.
@@ -2270,7 +2291,8 @@ L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is re
 **2. Result: (EF-4) tile part holds at every post-Diamond split.**
 - **[proved] for 2 ≤ k ≤ 26 (c ≤ 1,500), both chains, by exhaustive enumeration.** Each Diamond Q is one finite
   configuration, and every T4/T5 instance pattern at Q is checked.
-- **All k ≥ 3: [proved] by z3 over k** (`ef4lift.py`, item 5 below). So **all k ≥ 2: [proved]**.
+- **All k ≥ 3: [proved] by z3 over k, in LAP 14.10** (kept out of 14.9 while R25 referees it). So **all k ≥ 2:
+  [proved]** given 14.10.
 - *Instances* (`ef4diam.py K`). Every T4/T5 pattern at Q (all slots, s = 0..3, members placed exactly at the
   instance offsets) whose two-square member is a Q copy is enumerated. U's tower is descended and the partners are
   searched in the other two members' hierarchies.
@@ -2307,7 +2329,7 @@ L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is re
       These are observed constant over k = 2..26 (3..26 for the c = 4-parent-free patterns). They are not derived. A
       proof would need fixed-sign margins for the triple-point and ownership inequalities, as in L23 10.12's SEP. Not
       done.
-    - So, before item 5: post-Diamond (EF-4) tile part [proved k ≤ 26; all k: cert]. **Item 5 closes this.**
+    - So, within 14.9: post-Diamond (EF-4) tile part [proved k ≤ 26; all k: cert]. **LAP 14.10 closes this.**
   - Side fact [cert to k = 11, c ≤ 300; `ucol.py` in scratch, not committed]: inside each D_k the bottom unit circle
     is (x + y) mod 2. It is consistent with the above and not used.
 - *Scope control.* The off-parity patterns (T4 even s, T5 odd s) never occur on chains (DT2(b)). There x is a tip,
@@ -2327,12 +2349,14 @@ L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is re
     included. RESULT PASS.
 
 **4. Status.** (EF-4) tile part at post-Diamond Ford splits: **[proved for all k ≥ 2]**.
-- k = 2 by exhaustive enumeration; k ≥ 3 by item 5.
+- k = 2 by exhaustive enumeration; k ≥ 3 by LAP 14.10.
 - Inputs: AFF (L23 10.12), Def. 7.1/9.3 (linear placements), SHAPE (L23 9.7; also re-checked here for every Diamond
   to 1,500), Lemma 10.4 (z3), L23 11.22 (members are actual pieces), DT2(b)/DT1 for the scope.
 - The lattice part is trivial (units). The slope part is open (11.22).
 
-**5. The case-constancy lift, proved (`ef4lift.py`, logs `ef4lift_300.log`, `ef4lift_1500.log`).**
+
+### 14.10 The all-k lift of post-Diamond (EF-4): case constancy by z3 over k
+Script `ef4lift.py`, logs `ef4lift_300.log`, `ef4lift_1500.log`. This closes the k > 26 gap of 14.9 item 2.
 - *Shape.* In L23's frame every Diamond tile D_m is exactly the odd L1 ball of radius m about its centroid vertex
   D/2: 52/52 Diamond and c = 4 tiles to 1,500 (gate). This is rotation-invariant, so no frame-orientation input
   enters. Units are single squares.
@@ -2354,6 +2378,7 @@ L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is re
 - *Gates:* shape 52/52; non-vacuity (each claim SAT under k ≥ 3); MUTANT (x shifted by one unit) makes (C1) fail in
   every pattern. RESULT PASS at 300 and 1,500. With L23 11.21 (a), (b), (c), (d),
 this covers the (EF-4) tile part at every terminal kind on junction chains. The slope part is still open (11.22).
+
 
 ## 11. What fails (smallest counterexamples)
 

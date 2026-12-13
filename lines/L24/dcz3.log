@@ -1,9 +1,30 @@
   DC1 two-square boundary vertices are only tips and poles                       unsat OK
   DC2 pole (0, 0): both squares in Dlo only                                      unsat OK
+  DC2 pole (0, 0) is a two-square vertex for all k >= 2                          unsat OK
     mutant: owner swapped to Dhi at pole (0, 0)                                  sat OK
   DC2 pole (0, 2*k): both squares in Dhi only                                    unsat OK
+  DC2 pole (0, 2*k) is a two-square vertex for all k >= 2                        unsat OK
     mutant: owner swapped to Dlo at pole (0, 2*k)                                sat OK
-  DC2 (0,2k) = (0, 2(k-1)) + (0,2)                                               unsat OK
+  G1 DC1 hypothesis (k >= 2, exactly two T_k squares at x) satisfiable           sat OK
+  G1 tip (k,k) is a two-square vertex for all k >= 2                             unsat OK
+  G1 tip (-k,k) is a two-square vertex for all k >= 2                            unsat OK
+  G1 pole (0,0) is a two-square vertex for all k >= 2                            unsat OK
+  G1 pole (0,2k) is a two-square vertex for all k >= 2                           unsat OK
+  F2 tip (k, k): no piece holds both T-squares (one-owner => not a tip)          unsat OK
+  F2 tip (k, k): every T-square has an owner                                     unsat OK
+  F2 tip (-k, k): no piece holds both T-squares (one-owner => not a tip)         unsat OK
+  F2 tip (-k, k): every T-square has an owner                                    unsat OK
+  G3 pole (0, 0): no unit piece holds a square there                             unsat OK
+  G3 pole (0, 2*k): no unit piece holds a square there                           unsat OK
+  F4 k>=3: (0, 0) has exactly two squares of T_{k-1}+(0, 0)                      unsat OK
+  F4 k>=3: (0, 0) is not a tip of T_{k-1}+(0, 0)                                 unsat OK
+  F4 k>=3: (0, 0) is a pole of T_{k-1}+(0, 0)                                    unsat OK
+  F4 k>=3: (0, 2*k) has exactly two squares of T_{k-1}+(0, 2)                    unsat OK
+  F4 k>=3: (0, 2*k) is not a tip of T_{k-1}+(0, 2)                               unsat OK
+  F4 k>=3: (0, 2*k) is a pole of T_{k-1}+(0, 2)                                  unsat OK
+    F4 mutant: D_hi misplaced by (0,1) -> counterexample                         sat OK
+  F4 explicit k = 2..60: 118 pole descents, every level one diamond owner, end at a pole of T_1 OK
+  F5 frame: Diamond g_1 = Ford(1/2) at +(1,0) up to affine (True), 90-deg rotation not (True); L1 computed = L1 used (True), 37 pts OK
   DC3 T_1 side midpoint (0, 0): outside squares in translates [((0, -2),), ((0, -2),)] -> two-tile
   DC3 T_1 side midpoint (0, 2): outside squares in translates [((0, 2),), ((0, 2),)] -> two-tile
   DC3 T_1 side midpoint (-1, 1): outside squares in translates [((-2, -1),), ((-2, 1),)] -> triple
