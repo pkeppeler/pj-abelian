@@ -4,6 +4,40 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:23Z (L13 768dae7 + 23cec9f, merged): the Ford repair is written out as a full lemma; referee 7 launched
+
+- **`lines/L13/C1a_ford_repair.md`** writes referee 5's chain induction out as a lemma, with every case. The idea is credited to referee 5.
+  - **Lemma L:** the Annals Lemma 4.2 values the proof uses (arms Lap 1, corners Lap 0, m=2 centre Lap -2) are proved for all q, in both layouts. They are explicit ceil/floor identities from Lemma 4.1's piece formulas, p_1 q_2 - p_2 q_1 = 1, and "rh/n is at distance >= 1/n from Z". The Annals prints one case and says "similarly".
+  - **Lemmas W, E, N (geometry of the web and the chain):**
+    - the web is listed explicitly;
+    - arm endpoints lie in no other copy's interior;
+    - web points lie in no other copy's interior.
+  - **Step A** burns arms from their endpoints, then corners, then m=2 centres. All four (orientation, layout) cases are covered.
+  - **Step B:**
+    - a classification table for the four cases;
+    - the parent-step identities q2(C1)=q2 and q1(C2)=q1;
+    - Lemma P (pieces in different groups have disjoint open interiors) and separation.
+    - The groups are smaller chains, so the induction on m closes.
+  - **Plug-in:** (S) with k=1 is (IR_q). The fixed Prop. 4.3 reductions, Annals Lemma 4.4 and C1a_hessians sec. 2 then give **(a2) for all Ford circles, all q** [proved, pending referee 7].
+- **Reconciliation:** L13's earlier "Lemma I fails at S(5,3,2)" was an artifact and is **withdrawn**.
+  - Round 1 burned the interior of the *union* of the copies. The correct region is the union of the copies' *interiors*.
+  - The difference is copy-boundary crossing points, which are parent-level junctions burnt earlier.
+  - On the correct region, all 684 staircases pass (`repair/reconcile_stepA.py`).
+- **Machine check** (`repair/ford_repair_check.py 64`): PASS.
+  - It checks 1259 tiles, plus the literal induction in every tile with q <= 64 (435,575 chains).
+  - Mutation control: 44/44 detected.
+  - A count-only reimplementation of referee 5's grouping reproduces its 689,687 clusters.
+  - Orchestrator rerun in a clean copy: in progress.
+- **The "859" figure is now reproducible** (`repair/claim_search_859.py`): 859 sets satisfying the hypotheses of the false Annals Claim, for 3 <= q < 22.
+- `docs/citations_hardening.md`:
+  - Ford (a2) is now low risk, pending the audit.
+  - The residual moderate-high risk is now only non-Ford circles (Annals Lemma 10.5). L20 is working on those.
+- **Referee 7** (session_01Vp5YgY2ahkzTn1zu2bFG6e, branch claude/referee-7, full network) is auditing C1a_ford_repair.md line by line against the Annals LaTeX, with its own independent check.
+- **L20 interim** (631d5f1, not merged; the logs are still running):
+  - Lemma A is a general Step A, proved under hypotheses G1-G5.
+  - Theorem R reduces (a2) for every circle to G1-G5 for every cluster.
+  - G1 is proved. G2, G3, G5 are certified to c=1500 and are the remaining gap: a topological statement about chains of Annals tiles.
+
 ## 2026-12-13 15:20Z (L14 milestone 1 3b48853, merged): the continuum potential is a near-exact lower bound for the exact grid
 
 Not rerun by the orchestrator: it needs exact U at 4800-16800.

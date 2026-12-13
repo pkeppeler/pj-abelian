@@ -25,7 +25,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R3b | session_01Vp5YgY1HZibisyS1yZSgPs | claude/referee-3b | DONE (e560ee2, 411fd6e; degenerate fans 0853b6f, merged): FI-Y B fixed by run (1210 rel.), FII-Y no issue |
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | LIB (was L12-lit) | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | librarian, full network: SWEEP.md 8362265 merged; requests routed via orchestrator (its brief forbids direct contact; push only to its own branch) |
-| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | writing up R5 Ford chain-induction repair (C1a_ford_repair.md) + reconciling with its Lemma I failure |
+| L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | Ford repair written as a lemma (C1a_ford_repair.md, 768dae7+23cec9f, merged); Lemma I withdrawn as artifact; 859 committed; under audit by R7 |
 | L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | M1 merged (3b48853): full continuum evaluator incl. recursive LPS fills; V <= U on every cell at 9600/16800; seeded margin-0 run at 4800 PASS, 2x fewer topplings; timings next |
 | L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | M2 merged (f4cbf7b): integer data fixed by half-integer contact points; no rounding rule; W-dependence ~ one rescaling mode tied to cap; large widths running |
 | L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | M2 partial (442d38d merged): c(W) certified to ~1460; exact rule c = f(axis Y0 moment) (orch-checked 141/141); predictions pre-registered (3762434); O(1) bound reduced to pointwise rate (N1) |
@@ -352,3 +352,5 @@ Task: extend the chain induction to the general tiles of Annals secs. 5-10 (Lemm
 the web burn from anchored endpoints, using Lemmas 10.2-10.3 and the general tile topology of Lemma 7.3) and Step B
 (leftover interiors split into chains of smaller tiles). Test every candidate lemma exhaustively on real tiles before
 proving it; report the smallest counterexample to anything that fails.
+
+| R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | auditing L13 C1a_ford_repair.md (Ford (a2), all q) |
