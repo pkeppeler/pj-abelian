@@ -963,85 +963,47 @@ new citation.
 
 **Statement (L26 DF.md sec. 5, as used in Proposition CJ-Lap).** Let (F, P, x) be an actual Ford corner configuration
 (L26 DF.md sec. 2, `cmp_cc.py`):
-- F is an actual Ford piece in the hierarchies of T0 and its six neighbours;
-- P is the actual piece occupying one of the eight S-adjacent placements of F's parents next to F (parent i,
-  rotation s), disjoint from F;
+- F is an actual Ford piece;
+- P is the actual piece occupying one of the eight S-adjacent placements of F's parents next to F, disjoint from F;
 - x is a vertex where F owns two squares and P owns one more.
 
-Let E' be the sub-block of F that owns the square at x edge-adjacent to P's square. Then **P L* E'**: same circle,
-lam = (D(E') - D(P))/2 ∈ Λ_{C_{E'}}, and slope(E') - slope(P) = A_{C_{E'}} lam. Hence G_{E'} = G_P by LAP Lemma 0
-(they share the vertex x).
+Let E' be the sub-block of F owning the square at x edge-adjacent to P's square. Then **P L* E'**: same circle,
+lam = (D(E') - D(P))/2 ∈ Λ_{C_{E'}}, and slope difference = A_{C_{E'}} lam. Hence G_{E'} = G_P by LAP Lemma 0 (they
+share x).
 
-**Theorem (LE) [proved, given the cited inputs below].** In fact P L E' by exactly ONE left-lattice step, along F's
-own line parent: lam = ±v(line, C_i) = ±(0, q_i) and slope difference = ±(p_i, 0) in the sec. 4 frame. The four
-cases are L21's four pairs (JC.md 2.16):
+**Proof (assembly).**
+1. *c(F) > 4: [proved, cited].*
+   - R14 sec. 12 (7d05b94): (P, E') is an edge-contact Lemma 9.6 pair at a Ford piece.
+   - All 36 Ford c > 4 patterns, for both line slots, are R14 sec. 10 sympy identities. The four at the same-sign
+     ends E2/E4 are L via the line (`analysis/referee_14/r14_ef.py`, part (A)). These are L21's pairs (JC.md 2.16):
+     (R11, T1-), (R20, T2-), (R22, T2+), (R13, T1+).
+   - With a line in slot 3, the engine is L23's M17 setting. It was validated pair by pair on all 448 slot-3 Ford
+     circles to c = 1500 (`annals_96ford.py` RMAP/SMAP, L23 REPORT 10.13). R14 confirmed it symbolically
+     (`r14_96.py`, 18/18); Lemma 5.1 (a)-(c) are definitional when one circle is a line.
+   - Labels are checked geometrically (R14): at all 94 Ford circles to c = 300 with the line in slot 3, the outside
+     squares at E2/E4 are owned by exactly R11, R20, R13, R22.
+2. *c(F) = 4: [cert, finite].*
+   - (LE) is a statement about F's own placements (E' a subtile of F, P an S-adjacent placement of F), so it does
+     not depend on C0.
+   - For c = 4 there are finitely many orientation classes. `lecheck.py 150` (log `lecheck_150.log`) checks every
+     c(F) = 4 configuration that occurs: 44,576, all one line step.
+3. Every orientation is reached by ρ and the shifts (LAP 8.5, transfer step 1). L* pairs map to L* pairs. ∎
 
-| same-sign end (sec. 4 frame, F = [0,q]^2) | outside square → its local square (mod iΛ) | P | E' (inside, edge-adjacent) | lam |
-|---|---|---|---|---|
-| (q1, 0), T1+ \| T2+ | (q1-1, -1) → (q-1, q-1) | R13 = T1- + v_02 | T1+ | +q1 i |
-| (q1, 0) | (q1, -1) → (0, q-1) | R22 = T2- - v_01 | T2+ | +q2 i |
-| (q2, q), T2- \| T1- | (q2-1, q) → (q-1, 0) | R20 = T2+ + v_01 | T2- | -q2 i |
-| (q2, q) | (q2, q) → (0, 0) | R11 = T1+ - v_02 | T1- | -q1 i |
+**Independent check (L24; not needed for the proof above).**
+- `lesym.py` (log `lesym.log`) proves the same four L steps symbolically in Annals' Prop. 5.4 frame, for all
+  (p1, q1, p2, q2) with q_i >= 1. This includes q = 2, i.e. c = 4.
+  - Inputs: Prop. 5.4 with the a30 erratum, Lemma 5.1 (a), (b), the flips between C0 and its Ford parents, and Def.
+    9.3 via L23 9.6. It uses no line flip and not the engine.
+  - Each outside square at the same-sign ends (q1, 0), (q2, q) reduces mod iΛ into one block, so its owner is
+    R13, R22, R20, R11.
+  - cent(E') - cent(P) = ±q_i i = ±v(line, C_i), and slope(E') - slope(P) = A_{C_i}(cent(E') - cent(P)) = ±p_i.
+  - Mutants: the opposite-inside pairing fails 4/4; the printed a30 = -p i is inconsistent; the wrong flip fails 4/4.
+- `lecheck.py 150` (log `lecheck_150.log`): all 58,464 configurations of L26's count. P and E' have the same circle,
+  and lam = ±v(line, C) with matching slope: ONE step along F's own line parent, never more. c <= 300:
+  `lecheck_300.log`.
 
-*Proof* (`lesym.py`, log `lesym.log`; sympy, symbolic in (p1, q1, p2, q2) with p1 q2 - p2 q1 = 1 and q1, q2 >= 1,
-so unit parents q_i = 1 are included). Frame: Annals sec. 4 / Prop. 5.4. C0 = C_pq, C1 = C_{p1 q1}, C2 = C_{p2 q2},
-C3 = the line.
-1. *Inputs.*
-   - Prop. 5.4's v_i0 and a_i0, with L23's erratum a30 = -p (REPORT 9.6).
-   - Lemma 5.1 (a), (b) for C0's quadruple, giving v21, v32, v13 and the a's.
-   - Lemma 5.1 (c) **only for C0 and its two Ford parents**: v_0i = i v_i0, a_0i = -i a_i0 for i = 1, 2.
-   - Def. 9.3 placements of T_i^± with L23 9.6's identification E1 = T1+, E2 = T1-, E3 = T2+, E4 = T2- [proved
-     there, symbolic].
-   - The right lattice iΛ of C0, whose translates F + v_0j (slope + a_0j) carry the S-partners e.leftdecomp calls
-     R_i^t.
-   - A_{C_pq} = [[1/q^2, p/q], [p/q, 0]]. It is forced by A v_i0 = a_i0; for q = 1 it is the unit Hessian
-     [[1, p], [p, 0]].
-2. *Same-sign ends* (LAP 8.5, FD-SG Ford). The seam ends of [0,q]^2 between same-sign blocks are (q1, 0) (T1+|T2+)
-   and (q2, q) (T2-|T1-). At each, F owns the two squares on one side.
-3. *Who owns the outside squares.*
-   - Each outside square minus the right-lattice vector in the table lands in [0,q)^2, in exactly one block, for
-     all q1, q2 >= 1. (The inequalities are linear in q_i = 1 + s_i, s_i >= 0, and decided coefficientwise.)
-   - Right translates tile the plane. Those four local squares avoid the T1+/T1- overlap [q2, q1)^2.
-   - So the owner of each outside square among the S-adjacent placements is unique: the R_i^t in the table.
-   - In a corner configuration P is that placement.
-   - The inside edge-adjacent squares lie in T1+, T2+, T2-, T1- by the same inequalities.
-4. *The L step.* For each pair, P and E' are placements of the same circle C_i. Symbolically:
-   - cent(E') - cent(P) = ±q_i i = ±v(line, C_i) (Prop. 5.4 for C_i: v30 = -q_i i);
-   - slope(E') - slope(P) = A_{C_i}(cent(E') - cent(P)) = ±p_i = ±a(line, C_i).
-
-   This is one left-lattice step of C_i along the line, which is Lemma 0's hypothesis. ∎
-
-**L21's slot-3 caveat is closed, by avoiding it.** The proof never uses a flip rule for the line, nor
-v(C_i, C_j) between the Ford parents. It also does not use L23's engine with a line in slot 3. It uses only:
-- Prop. 5.4 and Lemma 5.1 (a), (b) for C0 (the same inputs as L23 9.6's symbolic Ford identification);
-- the flips between C0 and its two Ford parents;
-- the Def. 9.3 placements.
-
-The engine's identities (L21 `ef_sym.py`) agree: they are the same four pairs, as identities for a generic proper
-quadruple.
-
-**Other orientations.** Every Ford circle is ρ and shifts applied to a C_pq with 0 <= p < q (LAP 8.5, transfer
-step 1). L*-pairs, actual pieces and corner configurations are carried along by the maps of step 2. A one-line-step
-pair maps to a one-line-step pair, because the lattice and A_C transform equivariantly. So (LE) holds at every Ford
-piece.
-
-**Non-vacuity** (`lesym.py`):
-- pairing each partner with the diagonally OPPOSITE inside piece fails in 4/4 cases (L23 10.14's "none" pairs);
-- the printed a30 = -p i makes Prop. 5.4 inconsistent with Lemma 5.1(b);
-- the wrong flip v_0i = -i v_i0 breaks all four L steps.
-
-**One step, not several, at every actual configuration** (`lecheck.py 150`, log `lecheck_150.log`):
-- all 58,464 configurations of L26's count;
-- P and E' have the same circle;
-- lam = ±v(line, C) with matching slope, one step along F's own line parent;
-- W.lstar holds.
-
-They fall into 16 classes (by E''s slot label and P's placement (i, s), Ford or unit circle).
-c <= 300: `lecheck_300.log`.
-
-**Consequence.** CJ-Lap (L26 DF.md sec. 5) is proved: its inputs are FD-SG, Lemma 0 and (LE), all proved. The
-remaining inputs are cited: Prop. 5.4 + erratum, Lemma 5.1, Def. 9.3 with L23 9.6, and the sec. 5.3 orbit and
-equivariance with FD-ID (LAP 8.5 transfer).
+**Consequence.** CJ-Lap (L26 DF.md sec. 5) holds given FD-SG, Lemma 0, (LE), and (SS) below. (SS) is needed because at
+an opposite-sign end ε = 0 and Lap g = 1.
 
 ## 10. What fails (smallest counterexamples)
 

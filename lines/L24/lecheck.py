@@ -8,6 +8,7 @@ lam = +-v(Lpar, C) and slope difference = +-a(Lpar, C) (same sign), where Lpar i
 It also records W.lstar (the L* relation of L25/L26) and whether lam is a step along any other parent of C.
 Read-only imports of L25 (l25common), L26 (cmp_df), L23 (annals_odo, annals_web) from a directory LIBDIR holding
 L23/, L25/, L26/ copies (git show of origin/claude/line-L23-annals, -L25-chains, -L26-comparison).
+Also tallies the c(F) = 4 configurations separately (the finite case outside R14 sec. 10's c > 4 identities).
 Usage: python3 lecheck.py K LIBDIR"""
 import sys, os, time
 from collections import Counter
@@ -72,6 +73,8 @@ def main():
                         if one_line:
                             Lp = [Par for (Par, Cc) in W.V if Cc == C and Par[0] == 0]
                             st["   the line is F's own line parent: %s" % (line in Lp)] += 1
+                        if F[0][0] == 4:
+                            st["c(F) = 4 (q = 2, both parents units): configurations, all one line step: %s" % one_line] += 1
                         st["class: E' label %s, P placement (i=%d, s=%d), circle %s | one line step %s" % (
                             lb, i, s, "unit" if C[0] == 1 else "Ford", one_line)] += 1
                         if not one_line and len(ex) < 5: ex.append((q.C, F[0], F[1], P[1], Ep[1], lb, i, s, steps, ls))

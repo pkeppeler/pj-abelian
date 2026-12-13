@@ -175,3 +175,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
   Lemma 5.1 (a), (b), flips between C0 and its Ford parents, Def. 9.3 placements (L23 9.6). No line flip, no engine,
   so L21's slot-3 caveat does not arise. Mutants: opposite-inside pairing 4/4 fail, printed a30 inconsistent, wrong
   flip 4/4 fail. Library commits read: L23 1e54d57, L25 13db1b7, L26 b748164, L21 faf8a42.
+- LAP 9 rewritten as an assembly per orchestrator: c > 4 cited (R14 secs. 10/12, L23 10.13), c = 4 finite cert (lecheck tallies 44,576 c(F) = 4 configs), lesym/lecheck as independent check.
