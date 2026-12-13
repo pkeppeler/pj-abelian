@@ -1,0 +1,17 @@
+   N1 Lap D_S on int T0 \ T(S): <0 35840
+   N1 Lap D_S on int T0 \ T(S): =0 69504
+   N1 Lap D_S on int T0 \ T(S): >0 97680
+   N2a pattern recurrent on box: True (FD) 210
+   N2a pattern recurrent on box: True (gen) 288
+   N2b g recurrent on int T0 \ U: True 288
+   N2b g recurrent on int T0: True 288
+   N3 max D_S on T0 / c0 bucket 0 1368
+   N3 max D_S on T0 / c0 bucket 2 344
+   N3 max D_S on T0 / c0 bucket 3 16
+   N3 min D_S at U >= 0: True 1728
+   N3 min D_S on dT0 >= 0: True 1728
+   N3 min D_S one step outside T0 < 0: True 1728
+   N4 dev at junction = 1 1152
+   N4 {u >= 1} comp of y: INFINITE(reaches box edge), U-pts own T0 U 1152
+   N4 {u>=1} comp size bucket 50 1152
+K = 300 MARG = 6 time 67.8s

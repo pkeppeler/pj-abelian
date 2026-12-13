@@ -38,17 +38,19 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1-P3 DONE (R9, R11). Mass Lemma [proved, R12]. (*) [proved] (Lemma 4T). SE routes stalled. K2 M1 (db46a02): K2 reduced by proved steps to DG at double junctions; cf299d4: d_C <= d_J + 1 at all 1,064 double junctions (c <= 300). NOW: common diagonal lemma DL with L25 (descent/topology route) |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1-P3 DONE; Mass Lemma, (*) [proved, R12]; K2 handed to L25. SG M1 (6d3d412): independent SG cert, cross-web route fails, tower lemma [proved] => SG <=> SG-unit + FD. NOW: independent UL cert + locality test below lca |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M1-M7 merged; M8 (f5e8b65): row 15 BLOCKING, S81 split into (F) + (S81c) + (CROSS); (CROSS) i=1 [proved], all instances [cert 1500]. NOW: (CROSS) i=2,3 via curvature inequalities; base-forest correspondence (low) |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M10 (4624f4d): (CROSS) proved for every slot by a mediant invariant (rerun IDENTICAL); M10b crit3 cert; Lemma 8.1 package with R14. Open: c_i <= 1 base instances; USES row 15 wording update; base-forest (low) |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | M1; 3ae1984; d9dfc1b (SE); 2d5d0ba (F false for cousins, H(c)); e19bc04 (R12 fixes); d0c165d (SG separate); 22f76d8 (automaton route KILLED, exact inheritance); 15a8769 (SE-inh and generic SE-cross are SG [proved]; FD cross table [cert 300]); ad0c5c0 (R12 addendum fixes). NOW: FD cross table symbolic for all q, k; |D| <= 1 vs SG; H(c) certificates to 1500 |
-| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | STARTED: (M) chain form / (S2) on the web; with L21, one common diagonal lemma DL (web + interior), boundary-string route |
-| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | STARTED: comparison / potential-theory route to the core of H(c) (SE-i, SE-ii, SG, MT0) |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | NEW: planar string lemmas for Annals Lemma 8.1 repair: (U) uniqueness, (F) left fringe, (S81c) concatenation, written proofs + independent check |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (A2) by telescoping from lca(U,V): dev(U) at junctions as a function of the branches below the lca; classify the branch types (finite or not); then prove dev <= 1. Also: k=2 chains to 1500 rerun alone. Core = (A1) + (A2); ulcheck 300 [cert] |
+| L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | M1 (plan): single-piece principle, DIAG via Lemma 9.6, K2 by seam type (S/P/O), (M) via Lemma 8.2 faces. Owns K2 and (M) chain form alone now; L* must include same-circle unit pairs (L21 test). NOW: certify steps to 1500, write CHAINS.md |
+| L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (A1): prove (b) split equality and (a) corner sign at generic tiles from the sibling offsets (must reproduce FD-SG at Ford tiles); overlap-convention levels by hand. LS-red = non-circular sign at U |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | STRINGS.md DONE, with R14. New task: (A2) by a second route: closed forms of g on the boundary layer of a general tile, from the string closed form plus Lemma 9.7 (generalising L24's Ford B/L/U/R); deliverable BOUNDARY.md |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
+| R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | RUNNING: audit of FD-SG, transports (SE-inh/SE-cross = SG), F0 + corollaries, tower lemma, (LB)-at-U chain and circularity |
+| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | RUNNING: referee of the Lemma 8.1 repair (L27 STRINGS.md + L23 REPORT 10.6 step 2, 10.7); invocation list; own machine check to c >= 600 |
 
 ---
 
@@ -464,3 +466,16 @@ M = (0,-1)). Existence of the tile odometers for general c (USES.md row 15) need
 - (S81c): concatenation at M, given that M is on the string and the triangle is unimodular.
 Deliverables: lines/L27/STRINGS.md (written proofs), strings_check.py (independent, to size 20), and a Lean
 feasibility note. Milestones: plan; (U)+(F) proved; (S81c) proved plus check.
+
+## R14: referee for the Lemma 8.1 repair  (branch `claude/referee-14`, full network)
+
+Annals' proof of Lemma 8.1 (string concatenation) is invalid (L23 REPORT 10.3). The repair:
+- L27 STRINGS.md: (U), (F), (S81c), the exact criterion, ADJ.
+- L23 REPORT 10.6 step 2 (Pick wedge reduction) and 10.7 (M10): (CROSS) for every slot, by a mediant invariant.
+
+R14 referees both halves (PASS / FIX / FAIL per item). It also:
+- lists every invocation of 8.1 in the Annals LaTeX and checks the repaired statement covers each one;
+- settles the c_i <= 1 scope item;
+- checks concatenation at T_i^- independently from the definition (graph search) to c >= 600.
+
+Deliverable: docs/referee_14.md, and analysis/referee_14/ for scripts and logs.

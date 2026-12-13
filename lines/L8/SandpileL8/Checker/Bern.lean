@@ -174,3 +174,53 @@ theorem bt_correct : ∀ (n : ℕ) (c : List QT) (s : ℝ), c.length ≤ n + 1 �
     rw [bt_correct n rest s hr]; ring
 
 end SandpileL8.Checker
+
+namespace SandpileL8.Checker
+
+/-! ## A faster transform: all binomial rows computed once -/
+
+/-- `[binomRow n, binomRow (n-1), ..., binomRow 0]`. -/
+def binomRows : Nat → List (List Int)
+  | 0 => [binomRow 0]
+  | n + 1 => binomRow (n + 1) :: binomRows n
+
+/-- `bt` with the binomial rows supplied. -/
+def btR : List (List Int) → List QT → List QT
+  | [], _ => []
+  | r :: _, [] => r.map (fun _ => QT.zero)
+  | [r], c :: _ => r.map (fun k => QT.smul k c)
+  | r :: r' :: rs, c :: rest => addL (r.map (fun k => QT.smul k c)) (QT.zero :: btR (r' :: rs) rest)
+
+/-- Same transform, binomial rows computed once (`O(n^2)` instead of `O(n^3)`). -/
+def btF (n : Nat) (c : List QT) : List QT := btR (binomRows n) c
+
+theorem zerosQT_eq (n : Nat) : zerosQT n = (binomRow n).map (fun _ => QT.zero) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [zerosQT, ih]
+    have h1 := binomRow_length n
+    have h2 := binomRow_length (n + 1)
+    apply List.ext_getElem
+    · simp [h1, h2]
+    · intro i hi1 hi2
+      simp only [List.getElem_map]
+      cases i <;> simp
+
+theorem btF_eq : ∀ (n : Nat) (c : List QT), btF n c = bt n c
+  | n, [] => by
+    cases n with
+    | zero => simp [btF, btR, binomRows, bt, zerosQT, binomRow, QT.zero]
+    | succ n => simp only [btF, binomRows, btR, bt]; rw [zerosQT_eq]
+  | 0, c :: rest => by
+    simp only [btF, binomRows, btR, bt, binomRow, List.map_cons, List.map_nil]
+    cases c; simp [QT.smul, Int.mul_def]
+  | n + 1, c :: rest => by
+    simp only [btF, binomRows, bt]
+    have := btF_eq n rest
+    simp only [btF] at this
+    cases n with
+    | zero => simp only [binomRows, btR] at this ⊢; rw [← this]
+    | succ m => simp only [binomRows, btR] at this ⊢; rw [← this]
+
+end SandpileL8.Checker

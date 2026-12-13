@@ -261,6 +261,14 @@ squares along the edge xy lie in T(p1) ∪ T(p2).
 xy has a square outside T(p1) ∪ T(p2). `k3pair.py 600 k2 3` (log `k3pair_600.log`). To c = 600: all 3,360 junctions and
 all 108 centres (c = 150: 352 and 24); depth 2 suffices at the junctions, the centres need depth 3.
 
+**Warning: this route is circular at U [L26 F0; checked here].** Lemma 1 for p1 at x is L26's flux identity F0:
+Σ_{y ∈ N(x) \ T(p1)} u_{p1}(y) = 1 - Lap g(x), with u_{p1} = G_{p1} - g = -D. Every F instance this corollary uses
+sits at the junction point x itself, so x ∈ U. At each junction and centre (c <= 300: 1,152 junctions, 52 centres,
+`k3pair_circ.py 300 k3 3`, log `k3pair_circ_300.log`) it uses exactly one uncovered-edge bound D01 at the single
+uncovered exit y*. In 740 of the junctions it also uses one covered-edge equality GA. Given GA, D01 at y* says
+u_{p1}(y*) <= 1, i.e. Lap g(x) >= 0: it IS (LB) at x. So F at U is not a weaker input; this corollary only
+restates (LB). The same holds for SE-i at the junction (L26). The open input is (LB) at U itself.
+
 **Corollary ((LB) at junctions and centres) [proved from F and (J)].** At such x, Lemma 1 for p1 gives Lap g(x) = 1 + Σ_{y ∈ N(x) \ T(p1)} D(y)
 (the y lie in T(p2), so g(y) = G_{p2}(y)), with Lap G_{p1}(x) = 1 by W (x ∈ ∂T(p1)). By F the covered-edge terms
 vanish and the one remaining term is >= -1. So Lap g(x) >= 0 = P(x). ∎
@@ -327,6 +335,8 @@ interior. Otherwise it equals 0.
 
 [cert, two independent implementations] L21 `lines/L21/se_check.py` (e2d6f66; no L23/L24 code; log
 `se_check_300_d3.log`): SE-i at every seam end, and SE-ii at all 102,272 seam ends where it applies, with c <= 300.
+`seamend.py 1500 3` (log `seamend_1500.log`): SE-i at all 2,087,064 seam ends, and the exact rule at all
+1,931,552 where A is not strictly inside P. No failure.
 `seamend.py 300 3` (pieces to depth 3, log `seamend_300.log`): 115,008 seam ends, every deviation in {0, 1};
 104,696 of them have A not strictly inside P, and the exact rule holds at all of these. The naive rule ("1 iff A is
 a subtile of P") fails only in cases (b) and (c): 7,112 + 2,232 overlaps, 632 + 144 centres.
@@ -459,7 +469,8 @@ dev(A^m) := G_{A^m}(y) - g(y).
   meeting the seam B | C), then dev(A) = dev(A_j) + ε for j = 1, 2, with ε ∈ {0, 1}, and ε is given by a table
   (below).
 
-**SE-inh is a special case of SG [proved].** SG (sec. 8) is a statement about one tile T, a point x ∈ ∂T, y ∈ N(x)
+**SE-inh is a special case of SG [proved].** (SG's one-owner clause itself is proved by L26 from W whenever x has a
+single outside neighbour: lines/L26/COMPARE.md sec. 3.5, 933677f.) SG (sec. 8) is a statement about one tile T, a point x ∈ ∂T, y ∈ N(x)
 \ T, and a subtile S of T owning T's squares at x: G_S(y) = G_T(y). Take T = A and S = A'. Then x ∈ ∂T(A), because
 B's and C's squares at x are not in A, and y ∉ T(A). Both G_A and G_{A'} are images, under the same affine transport,
 of g_{C_A} and of the global extension of the corresponding subtile of the canonical tile T_{C_A}. So SG for the
@@ -505,6 +516,148 @@ yet shown stable).
 of a generic tile grows: 8, 11, 14, 16, 18, 19 in the bands of 250 to c = 1500 (mean 3.95 → 6.42). This is the
 unbounded quantity behind setrans's growing keys. The reduction above sidesteps it: SG carries the deviation through
 any number of generic levels, so only the FD crosses need a table.
+
+### 8.5 SG's split clause at Ford/Diamond tiles: the FD cross table, proved for all q and k
+
+**Intrinsic form.** At a cross, ε = dev(A) - dev(A_j) = G_A(y) - G_{A_j}(y); the g terms cancel. So ε depends only on
+A's tile, its subtile A_j, x and y, and it is the split-clause quantity of SG for the tile of A:
+
+**Theorem FD-SG [proved, in the sec. 4 normalisation; transferred to g_C by FD-ID].** Let T be the tile of a Ford or
+Diamond circle, x ∈ ∂T a point where T's squares at x lie in exactly two subtiles S1, S2, and y the neighbour of x
+outside T. Then G_T(y) - G_{S1}(y) = G_T(y) - G_{S2}(y) = ε, with
+- Ford circle C_pq, T = [0,q]^2, subtiles E1..E4 of Lemma 4.1: the seam ends are (q1, 0) [E1|E3], (0, q1) [E1|E4],
+  (q2, q) [E4|E2] and (q, q2) [E3|E2]; ε = 1 at E1|E3 and E4|E2, and ε = 0 at E1|E4 and E3|E2;
+- Diamond circle C_k, T = T_k: the seam ends are the tips (±k, k), each between the two unit pieces there; ε = 0.
+In the sec. 9 labels this reads: ε = 1 exactly at Ford seam ends between two subtiles of the same sign, and ε = 0 at
+opposite-sign Ford seam ends and at Diamond tips (`fdtable.py 400`, log `fdtable_400.log`, on the sec. 9-10
+construction: 40 keys, no conflict, every key present by c = 12).
+
+*Proof, Ford.* Write p1 q - q1 p = 1, p2 q - q2 p = -1, q = q1 + q2, p = p1 + p2, q >= 2 (so q1, q2 >= 1). From
+Lemma 4.1 (outer layers g = ⌈p x1 x2 / q⌉ and the three translation rules), for 0 <= t <= q:
+- B(t) := g(t, -1) = -⌊pt/q⌋ (rule (0, -q) from (t, q-1));
+- L(t) := g(-1, t) = -⌊(pt - 1)/q⌋ (rule (q, q1) from (q-1, t+q1) for t <= q2, and rule (-q, q2) from (q-1, t-q2) for
+  t >= q2; both give the same expression after p q1 = p1 q - 1, p q2 = p2 q + 1);
+- U(t) := g(t, q+1) = pt + ⌈pt/q⌉;
+- R(t) := g(q+1, t) = pt + ⌈(pt + 1)/q⌉ (rule (q, q1) for t >= q1, rule (-q, q2) for t <= q1).
+The four formulas also hold for q = 1 (g_{p,1} = x1(x1-1)/2 + p x1 x2). The global extensions of the E_i are
+the Lemma 4.1 placements of the parents' odometers. So:
+- (q1, 0), y = (q1, -1): g(y) = B(q1) = -⌊p1 - 1/q⌋ = 1 - p1. G_{E1}(y) = B_{p1q1}(q1) = -p1. G_{E3}(y) =
+  B_{p2q2}(0) - p1 = -p1. So ε = 1 for both.
+- (0, q1), y = (-1, q1): g(y) = L(q1) = -⌊p1 - 2/q⌋ = 1 - p1. G_{E1}(y) = L_{p1q1}(q1) = 1 - p1. G_{E4}(y) =
+  L_{p2q2}(0) - p1 = 1 - p1. So ε = 0.
+- (q2, q), y = (q2, q+1): g(y) = U(q2) = p q2 + ⌈p2 + 1/q⌉ = p2 q + p2 + 2. G_{E4}(y) = U_{p2q2}(q2) + p1 q2 =
+  p q2 + p2 = p2 q + p2 + 1. G_{E2}(y) = U_{p1q1}(0) + p2(q + 1) + 1 = p2 q + p2 + 1. So ε = 1 for both.
+- (q, q2), y = (q+1, q2): g(y) = R(q2) = p q2 + ⌈p2 + 2/q⌉ = p2 q + p2 + 2. G_{E3}(y) = R_{p2q2}(q2) + p1 q2 =
+  p q2 + p2 + 1 = p2 q + p2 + 2. G_{E2}(y) = R_{p1q1}(0) + p2 q + p2 + 1 = p2 q + p2 + 2. So ε = 0.
+Here ⌊p1 - 2/q⌋ = p1 - 1 and ⌈p2 + 2/q⌉ = p2 + 1 use q >= 2. These are all the seam ends: on each side of [0,q]^2
+exactly two of the E_i own squares, meeting at one point, and E_i ∩ E_j has no squares except E1 ∩ E2 and E3 ∩ E4,
+which lie inside (Lemma 4.1's layout). [cert, independent of the algebra] `fordse.py 300` (log `fordse_300.log`):
+all 27,397 reduced p/q with 2 <= q <= 300, both subtiles at all four ends, exactly as stated. ∎
+
+*Proof, Diamond.* By Lemma 4.5, the six pieces of T_k are two diamonds D_{k-1} (centres (0, k ∓ 1)) and four unit
+squares with lower-left corners (k-1, k), (k-1, k-1), (-k, k), (-k, k-1) (as in L23's annals_diamond_krule2). The
+two-subtile seam ends on ∂T_k are the tips x = (k, k) and (-k, k), each between two unit pieces. Take x = (k, k),
+y = (k+1, k). The unit pieces' global extensions are integer quadratics with Hessian A_U, where A_U = [[1, b], [b, 0]]
+for both unit parents (1, 1, 0) and (1, 1, 2), so (A_U)_11 = 1. Both pieces contain (k-1, k) and (k, k). So for each,
+G_U(y) = 2 g(k, k) - g(k-1, k) + 1 = k(k-1) - (k-1)(k-2)/2 + 1, using g = |x1|(|x1|-1)/2 - ⌊(x1 - x2)^2/4⌋ on T_k.
+And g(y) = g(0) + k(k+1)/2 = k(k+1)/2 (rule (k+1, k) from 0 ∈ T_k). So ε = k(k+1)/2 - (k-1)(k+2)/2 - 1 = 0. The tip
+(-k, k) is the same computation with the rule (-k-1, k): g(-k-1, k) = -k(k+1)/2 and G_U(y) = 2g(-k, k) - g(-k+1, k) + 1
+= -k(k+1)/2. So ε = 0. That the tips are the only two-subtile seam ends on ∂T_k for every k is read off the piece
+list above. [cert] `fdtable.py 400`. ∎
+
+**Consequence for SE.** Along A's tower at x, the deviation dev changes only at Ford crosses of same-sign type, by
++1 (Theorem FD-SG plus SG on generic tiles). The A-P flags that `sestep --extra` needed were proxies for which
+seam end of A the point sits at, as the orchestrator suspected. The intrinsic key (seam-end type) has no
+conflicts and closes at c = 12.
+**What is left of SE (correction: SG alone is not enough).** Follow A's tower at x to its bottom, a unit piece U_A.
+By SG on generic tiles and FD-SG, dev(A) = dev(U_A) + (number of same-sign Ford crosses in the tower). But the bottom
+term is not 0: dev(U_A) ∈ {-1, 0, 1} (`seunit.py 150 3`, log `seunit_150.log`):
+- dev(A) = 0: dev(U_A) = 0 in 12,640 cases, and -1 in 4,120;
+- dev(A) = 1: dev(U_A) = 1 in 5,024 cases, and 0 in 2,408.
+So SE-i needs, besides SG, a **unit-level base statement**: dev(U_A) + #(same-sign Ford crosses) ∈ {0, 1}. Here
+dev(U_A) = G_{U_A}(y) - g(y) compares an explicit integer quadratic with g one step away. Descending B and C the same
+way turns g(y) into another unit quadratic, so this is a statement about pairs of unit pieces at x and their affine
+data. It is not proved; it is the next target.
+FD-SG is proved for all q and k, given FD-ID.
+
+**|D| <= 1 at uncovered edges is no longer needed.** Its only use was the corollary of (J) in sec. 6.2, which gives (LB)
+at junctions. SE-i gives (LB) there directly: at a k = 3 point, A = the two-square subtile and B, C the one-square
+subtiles, so Lap g(x) = 1 - dev(A) >= 0 by Lemma 1 and W. Whether |D| <= 1 itself reduces to SG was not tested
+further.
+
+### 8.6 The Unit Lemma (UL)
+
+Setting: generic C0; pieces are T0, its six left-lattice neighbours and their full hierarchies (down to unit pieces),
+each with its global extension G (Def. 9.3 placement of the circle's Lemma 10.1 odometer). For a chain of pieces
+T = T^0 ⊃ T^1 ⊃ ... ⊃ T^m = U through x (each a subtile of the previous, U a unit piece), with y ∈ N(x), y ∉ T(T):
+
+    N_{T→U}(x, y) := #{ l < m : T^l is a Ford tile, and T^l's squares at x lie in exactly two of its subtiles,
+                                which have the same sign }
+
+(the same-sign Ford seam ends of FD-SG, sec. 8.5; y is then the outside neighbour there).
+
+**UL1 (tower).** For every piece T, x ∈ ∂T(T), y ∈ N(x) \ T(T), and every unit piece U in T's hierarchy with x ∈ T(U):
+G_T(y) - G_U(y) = N_{T→U}(x, y).
+
+**UL2 (units).** For every seam end (P, B, C, x, y, A) (sec. 8.1), every unit piece U in A's hierarchy owning one of A's
+squares at x, and every unit piece V owning a square of B or C along the edge xy:
+G_U(y) - G_V(y) + N_{A→U}(x, y) ∈ {0, 1}.
+(G_V(y) = g(y), since V is a piece containing y. Both G_U and G_V are integer quadratics with unit Hessians, equal at
+x, so G_U(y) - G_V(y) is the difference of their increments along the edge xy.)
+
+**UL2' (equivalent form) [proved equivalence].** Let e = y - x. U's square at x lies on the -e side (y ∉ T(U)),
+so x, x - e ∈ T(U), and G_U = g at both. G_U is a quadratic with Hessian A_U, so G_U(x + e) = 2g(x) - g(x - e) + (A_U)_ee,
+and therefore
+    dev(U) := G_U(y) - g(y) = (A_U)_ee - Δ_ee g(x),     Δ_ee g(x) := g(x+e) - 2 g(x) + g(x-e).
+Hence UL2 ⟺ Δ_ee g(x) ∈ (A_U)_ee + N_{A→U}(x, y) - {0, 1}. This is one directional second difference of g across the
+seam normal at x, not Lap g(x), and its three values g(x - e), g(x), g(x + e) are values of the explicit unit
+quadratics G_U (at x - e, x) and G_V (at x + e). With UL1, SE-i at a seam end reads:
+    Δ_ee g(x) - (A_U)_ee ∈ N_{A→U} - {0, 1}.
+
+**Non-circularity requirement.** A proof of UL must use only piece data: the unit Hessians A_U and the affine data
+(translations t, slopes α, constants b) produced by the Def. 9.3 / Lemma 5.1 recursion along the label paths. It must
+never use Lap g at points of U + Λ (the junctions and the c4 = 0 centre) for the circle being proved, nor any
+statement equivalent to (LB) there (sec. 6.2 warning). In particular it may not invoke F, SE or |D| <= 1 at U.
+
+**What UL implies [proved].**
+- SG on generic tiles, both clauses: for T generic and S a subtile owning T's squares at x (or one of two at a seam
+  end), take U below S. Then G_S(y) - G_T(y) = (G_U(y) + N_{S→U}) - (G_U(y) + N_{T→U}) = -[level T counts] = 0,
+  since only Ford levels count. At FD tiles the same identity gives FD-SG's values.
+- SE-i at every seam end, including x ∈ U + Λ: dev(A) = G_A(y) - g(y) = (G_U(y) + N_{A→U}) - G_V(y) ∈ {0, 1} by UL1
+  and UL2. Hence (LB) at the junctions and the c4 = 0 centre (sec. 6.2) without circularity, provided UL is proved
+  from piece data as required.
+- So UL1 + UL2 is the whole analytic core: with W, K2 (chains, L25) and the Mass Lemma, they give Lap g_C = P_C.
+
+**Relation to the other lines' statements.**
+- L21's SG-unit (lines/L21/SG.md sec. 3), G_U(y) - g_C(y) = -#(FD splits with ε = 1 on the branch), is UL1 with T
+  the canonical tile (G_T = g_C there): the same statement. UL1 for an arbitrary piece T is its affine transport.
+- L26's (a) corner sign and (b) G_S(z_in) <= G_S'(z_in) at split seam ends (COMPARE.md sec. 3.5) are consequences of SG
+  (L26 shows SG's corner and split clauses reduce to them), so UL1 implies them. The converse (L26's (a)+(b) ⇒ UL1)
+  was not checked here. L26's forms are sign statements at one vertex inside or just outside T; UL1 is an exact
+  identity along the whole branch.
+- UL2 is new: it is the unit-level comparison that SE needs beyond SG, i.e. the base term of sec. 8.5's correction.
+- **Converse, by telescoping (L26, COMPARE.md; checked here) [proved].** G_T(y) - G_U(y) = Σ_l (G_{T^l} - G_{T^{l+1}})(y).
+  Every level is an SG configuration for T^l: y ∉ T(T) ⊇ T(T^l), so x ∈ ∂T^l. T^l owns at most two squares at x (a
+  third would leave no exit y), so T^{l+1} is a one-owner or split subtile. Generic levels contribute 0 (SG); FD levels
+  contribute FD-SG's value. So **UL1 ⟺ SG at generic tiles** (given FD-SG), and by L26's F0 (proved from W),
+  SG ⟺ (a) the corner sign + (b) the split pair equality G_S(z_in) = G_S'(z_in). Caveat: at an overlap square (T_1^± at
+  some level), the split clause is read with the overlap convention; this is covered by the certificate, not by hand.
+- **Status at U + Λ.** L26's LS route gives the sign dev >= 0 non-circularly (it uses SG at ancestors and MT0, the R2
+  side, never Lap g at U). The upper bound dev <= 1 at U is what (LB) needs. The F0 route supplies it only by assuming
+  (LB). UL2' is the non-circular form: one directional second difference built from explicit unit quadratics.
+- **Analytic core, final form:** SG at generic tiles (equivalently L26's (a) + (b)) plus the upper half of UL2 at
+  U + Λ, proved from piece data only.
+
+**[cert]** `ulcheck.py 120 2`: UL1 in 36,752 cases (N = 0: 27,552; N = 1: 9,200), UL2 in 47,856 cases (value = dev(A)
+every time). No failure. `ulcheck.py 300 2` (log `ulcheck_300.log`): UL1 in 297,584 cases (N = 0: 214,784; N = 1: 82,800), UL2 in 379,000
+cases (value = dev(A) every time). No failure.
+
+**Route to a proof.** Write each unit piece's quadratic through its label path: G_U(z) = q_{A_U}(z - t_U) + α_U·z + b_U,
+where t_U, α_U and b_U are sums along the path of the Def. 9.3 offsets (± (v_kj - i v_kj)/2, ± (a_kj + i a_kj)/2 and the
+gluing constants). G_U(y) - G_V(y) at a point where both equal g(x) is a difference of edge increments: (A_U and A_V
+rows) · (x - t) terms + (α_U - α_V)·e. Telescoping from lca(U, V) cancels the common prefix. What remains is a
+function of the two branches below lca(U, V) and the position of x, and that function is what has to be controlled.
+Not done.
 
 ## 9. What fails (smallest counterexamples)
 

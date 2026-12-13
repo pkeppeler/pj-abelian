@@ -43,6 +43,12 @@ def main():
                 d1 = cr((Q[0] - P[0], Q[1] - P[1]), (R[0] - P[0], R[1] - P[1])); d2 = cr((Q[0] - P[0], Q[1] - P[1]), (T_[0] - P[0], T_[1] - P[1]))
                 e1 = cr((T_[0] - R[0], T_[1] - R[1]), (P[0] - R[0], P[1] - R[1])); e2 = cr((T_[0] - R[0], T_[1] - R[1]), (Q[0] - R[0], Q[1] - R[1]))
                 return d1 * d2 < 0 and e1 * e2 < 0
+            # WEDGE (equivalent to CROSS by Pick): edge directions strictly inside the angle A M B, by rank of C_i
+            EDG = [(1, 0), (1, 1), (0, 1), (-1, 0), (-1, -1), (0, -1)]
+            a_ = (A[0] - M[0], A[1] - M[1]); b_ = (B[0] - M[0], B[1] - M[1]); sg_ = cr(a_, b_)
+            inside = [e for e in EDG if cr(a_, e) * sg_ > 0 and cr(e, b_) * sg_ > 0]
+            rk = sorted([pp[0] for pp in q.P], reverse=True).index(P[0]) + 1
+            st["WEDGE rank %d: |det|=%d, A-M edge %s, B-M edge %s, edge dirs inside %d" % (rk, abs(sg_), a_ in EDG, b_ in EDG, len(inside))] += 1
             st["edge from T_i^- crosses the open segment"] += any(cr(B, (M[0] + e[0], M[1] + e[1])) < 0 and crs(A, B, M, (M[0] + e[0], M[1] + e[1])) for e in S.E)
             if not (okM and okc): bad.append((q.C, P, A, M, B))
     for k in sorted(st): print("  ", k, st[k])

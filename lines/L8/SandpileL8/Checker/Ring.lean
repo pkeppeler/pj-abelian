@@ -23,16 +23,16 @@ namespace QS
 def zero : QS := ⟨0, 0, 0⟩
 def one : QS := ⟨1, 0, 0⟩
 def ofInt (k : Int) : QS := ⟨k, 0, 0⟩
-def add (x y : QS) : QS := ⟨x.a + y.a, x.b + y.b, x.c + y.c⟩
-def neg (x : QS) : QS := ⟨-x.a, -x.b, -x.c⟩
-/-- Product, reduced by `σ^3 = σ^2 + 6σ + 8`, `σ^4 = 7σ^2 + 14σ + 8`. -/
+def add (x y : QS) : QS := ⟨Int.add x.a y.a, Int.add x.b y.b, Int.add x.c y.c⟩
+def neg (x : QS) : QS := ⟨Int.neg x.a, Int.neg x.b, Int.neg x.c⟩
+/-- Product, reduced by `σ^3 = σ^2 + 6σ + 8`, `σ^4 = 7σ^2 + 14σ + 8` (written with `Int.add`/`Int.mul` directly, which
+the kernel reduces faster than the notation). -/
+def mulCore (a0 b0 c0 a1 b1 c1 : Int) (p3 p4 : Int) : QS :=
+  ⟨Int.add (Int.mul a0 a1) (Int.add (Int.mul 8 p3) (Int.mul 8 p4)),
+   Int.add (Int.add (Int.mul a0 b1) (Int.mul b0 a1)) (Int.add (Int.mul 6 p3) (Int.mul 14 p4)),
+   Int.add (Int.add (Int.add (Int.mul a0 c1) (Int.mul b0 b1)) (Int.mul c0 a1)) (Int.add p3 (Int.mul 7 p4))⟩
 def mul (x y : QS) : QS :=
-  let p0 := x.a * y.a
-  let p1 := x.a * y.b + x.b * y.a
-  let p2 := x.a * y.c + x.b * y.b + x.c * y.a
-  let p3 := x.b * y.c + x.c * y.b
-  let p4 := x.c * y.c
-  ⟨p0 + 8 * p3 + 8 * p4, p1 + 6 * p3 + 14 * p4, p2 + p3 + 7 * p4⟩
+  mulCore x.a x.b x.c y.a y.b y.c (Int.add (Int.mul x.b y.c) (Int.mul x.c y.b)) (Int.mul x.c y.c)
 def isZero (x : QS) : Bool := x.a == 0 && x.b == 0 && x.c == 0
 
 noncomputable def val (x : QS) : ℝ := (x.a : ℝ) + x.b * (2 * tau) + x.c * (2 * tau) ^ 2
@@ -42,10 +42,12 @@ def toQT (x : QS) : QT := ⟨x.a, 2 * x.b, 4 * x.c⟩
 @[simp] theorem val_zero : zero.val = 0 := by simp [val, zero]
 @[simp] theorem val_one : one.val = 1 := by simp [val, one]
 @[simp] theorem val_ofInt (k : Int) : (ofInt k).val = k := by simp [val, ofInt]
-@[simp] theorem val_add (x y : QS) : (add x y).val = x.val + y.val := by simp only [val, add, Int.cast_add]; ring
-@[simp] theorem val_neg (x : QS) : (neg x).val = -x.val := by simp only [val, neg, Int.cast_neg]; ring
+@[simp] theorem val_add (x y : QS) : (add x y).val = x.val + y.val := by
+  simp only [val, add, Int.add_def, Int.cast_add]; ring
+@[simp] theorem val_neg (x : QS) : (neg x).val = -x.val := by
+  simp only [val, neg, show ∀ z : Int, Int.neg z = -z from fun _ => rfl, Int.cast_neg]; ring
 @[simp] theorem val_mul (x y : QS) : (mul x y).val = x.val * y.val := by
-  simp only [val, mul, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
+  simp only [val, mul, mulCore, Int.add_def, Int.mul_def, Int.cast_add, Int.cast_mul, Int.cast_ofNat]
   have h := tau_root'
   linear_combination (-4 * ((x.b : ℝ) * y.c + x.c * y.b + 2 * x.c * y.c * tau + x.c * y.c)) * h
 theorem val_toQT (x : QS) : (toQT x).val = x.val := by simp only [QT.val, toQT, val, Int.cast_mul]; push_cast; ring

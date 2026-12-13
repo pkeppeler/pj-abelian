@@ -1,0 +1,23 @@
+   SE identity sum_out u_A = 1 - Lap g(x): True 115008
+   SE n_out=1 | x in U+L | Lap g(x)=0 | dev=1 | A deeper in P 936
+   SE n_out=1 | x in U+L | Lap g(x)=0 | dev=1 | A outside P, x a piece centre 104
+   SE n_out=1 | x in U+L | Lap g(x)=0 | dev=1 | A subtile of P 1152
+   SE n_out=1 | x not in U+L | Lap g(x)=0 | dev=1 | A deeper in P 1200
+   SE n_out=1 | x not in U+L | Lap g(x)=0 | dev=1 | A outside P, overlaps P 3112
+   SE n_out=1 | x not in U+L | Lap g(x)=0 | dev=1 | A outside P, x a piece centre 672
+   SE n_out=1 | x not in U+L | Lap g(x)=0 | dev=1 | A subtile of P 4160
+   SE n_out=1 | x not in U+L | Lap g(x)=1 | dev=0 | A outside P 42736
+   SE n_out=2 | x in U+L | Lap g(x)=0 | dev=1, other=(0,) | MT0 sign NOT available | A deeper in P 3024
+   SE n_out=2 | x in U+L | Lap g(x)=0 | dev=1, other=(0,) | MT0 sign available | A subtile of P 2304
+   SE n_out=2 | x not in U+L | Lap g(x)=0 | dev=0, other=(1,) | MT0 sign NOT available | A deeper in P 896
+   SE n_out=2 | x not in U+L | Lap g(x)=0 | dev=1, other=(0,) | MT0 sign NOT available | A deeper in P 4256
+   SE n_out=2 | x not in U+L | Lap g(x)=0 | dev=1, other=(0,) | MT0 sign NOT available | A outside P, overlaps P 5288
+   SE n_out=2 | x not in U+L | Lap g(x)=0 | dev=1, other=(0,) | MT0 sign NOT available | A subtile of P 8320
+   SE n_out=2 | x not in U+L | Lap g(x)=0 | dev=1, other=(0,) | MT0 sign available | A outside P, overlaps P 944
+   SE n_out=2 | x not in U+L | Lap g(x)=1 | dev=0, other=(0,) | MT0 sign NOT available | A outside P 34336
+   SE n_out=2 | x not in U+L | Lap g(x)=1 | dev=0, other=(0,) | MT0 sign available | A outside P 1568
+   SG identity sum = 0: True 15072
+   SG single: n_out(T(S))=1, n_out(T0)=1, u_S in T0 (), u_S outside T0 (0,) 8368
+   SG single: n_out(T(S))=2, n_out(T0)=2, u_S in T0 (), u_S outside T0 (0, 0) 5552
+   SG split: n_out(T(S))=2, n_out(T0)=1, u_S in T0 (0,), u_S outside T0 (0,) 1152
+K = 300 DMAX = 3 time 65.6s

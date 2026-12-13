@@ -75,6 +75,7 @@ def main():
                                 us = [w for s in rest for w in unit_of.get(s, []) if Ai in AN[w] or w == Ai]
                                 if not us: st["no unit piece found"] += 1; continue
                                 du = set(G(w, y) - g(y) for w in us)
+                                for dv in du: st["dev at the bottom unit piece = %s (dev A = %s)" % (int(dv), int(dev))] += 1
                                 same = du == {dev}
                                 st["dev == dev_unit for every unit piece of A at x: %s" % same] += 1
                                 if not same and len(ex) < 5: ex.append((q.C, x, y, out[Ai]["C"], dev, sorted(du)))

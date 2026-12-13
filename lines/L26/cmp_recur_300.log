@@ -1,0 +1,16 @@
+   FD circles 210
+   FD has a P=-1 point: False 190
+   FD has a P=-1 point: True 20
+   FD min P >= -1: False 210
+   FD some P=-1 point adjacent to a P<=0 point: False 190
+   FD some P=-1 point adjacent to a P<=0 point: True 20
+   FD two adjacent P<=0 points: False 2
+   FD two adjacent P<=0 points: True 208
+   gen circles 288
+   gen has a P=-1 point: False 184
+   gen has a P=-1 point: True 104
+   gen min P >= -1: False 288
+   gen some P=-1 point adjacent to a P<=0 point: False 184
+   gen some P=-1 point adjacent to a P<=0 point: True 104
+   gen two adjacent P<=0 points: True 288
+K = 300 time 22.5s

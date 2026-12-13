@@ -1,0 +1,16 @@
+   A deeper inside P: dev 0 n/a 9040
+   A deeper inside P: dev 1 n/a 146472
+   A outside P [x = centre of a piece containing x inside]: dev 1 FAIL 768
+   A outside P, A overlaps P: dev 1 FAIL 124464
+   A outside P, A sibling of P [x = centre of lca(A, P)]: dev 1 FAIL 4904
+   A outside P, A sibling of P, A overlaps P: dev 1 FAIL 44688
+   A outside P, A sibling of P: dev 0 OK 94072
+   A outside P: dev 0 OK 1299728
+   A sibling of B, C: dev 1 OK 362928
+   REFINED SE ok 1931552
+   dev in {0,1}: True 2087064
+K = 1500 DMAX = 3 time 1570.8s
+
+real	26m20.741s
+user	26m8.765s
+sys	0m3.736s

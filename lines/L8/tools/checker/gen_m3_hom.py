@@ -1,5 +1,5 @@
 import sys, pickle
-sys.path.insert(0, "/home/user/pj-abelian/lines/L11")
+sys.path.insert(0, __import__("os").environ.get("REPO", "../../../..") + "/lines/L11")
 exec(open("ys_base.py").read())
 import sympy as sp
 gS=sp.symbols('g')

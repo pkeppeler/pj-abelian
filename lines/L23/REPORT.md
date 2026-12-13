@@ -653,8 +653,10 @@ ray AB and is G-adjacent to a point outside H.
 
 The non-adjacency hypothesis is necessary, and Annals omits it.
 - If A and B are adjacent, (A, B) is a string.
-- M is then the third vertex of the face AMB, and its neighbours lie on its own row or on the line AB, so none is
-  strictly right. Hence (A, M, B) is not a string, and (ii) fails.
+- Unimodularity puts M at lattice height 1 to the left of the line AB. M need not be the third vertex of the face
+  on AB: any height-1 point qualifies, e.g. d = (1,0), M = (5,1) in normal form (correction from L27).
+- M's neighbours lie on its own row, the row above, or the line AB, so none is strictly right. Hence M is never an
+  interior string point, the concatenation through M is not the string, and (ii) fails.
 
 Our uses satisfy the hypothesis: R_i^+ - R_i^- = v_0i is never a C_i-lattice neighbour vector. [cert]
 `annals_s81.py 1500`: 9,742 (circle, parent) pairs with c_i > 1, 0 violations. For c_i = 1 the C_i tiling is Z^2 and
@@ -787,12 +789,170 @@ concatenation at T_i^-". It splits into two planar lemmas about one lattice and 
 - **Clean negative so far:** no single invariant fixes the crossing edge for i = 2, 3, so there is no uniform
   one-line proof. The structure is a finite case analysis over tangency orders.
 
-**Status of row 15 (existence), for general c: BLOCKING** until (F), (S81c) and (CROSS) are proved. All three are
+**Status of row 15 (existence), for general c: BLOCKING** until (F), (S81c) and (CROSS) are proved ((CROSS) is now proved for all i, sec. 10.7). All three are
 [cert]: (F) and (S81c) on the standard lattice to size 12-14, and (CROSS) and INST on every instance to c = 1500.
 Annals' own argument for Lemma 8.1 is invalid (sec. 10.3).
 
 **Base-forest correspondence for the rotation (task 4):** not started.
 
+
+### 10.6 M9: (CROSS) for i = 2, 3: reduction and partial proof
+Notation: A = R_i^-, M = T_i^-, B = R_i^+, all in the C_i tiling, whose touching graph is the triangular lattice on
+Lambda_{C_i}. The edge vectors are +-v(P, C_i) for the three parents P of C_i.
+
+**Step 1 (M is strictly left) [proved, all i].**
+- cr(B - A, M - A) = cr(v_0i, v_ji) = -Re(conj(v_i0) v_ji). Lemma 5.1(b) gives v_i0 = v_ik - i v_ji, and
+  i conj(v_ji) v_ji is imaginary, so this equals -Re(conj(v_ik) v_ji).
+- The rotation of Lemma 5.1(e) gives Re(conj(v_ik) v_ji) = -c_i.
+- So cr = c_i > 0. Also det(A - M, B - M) = det(Lambda_{C_i}), i.e. the triangle AMB is unimodular.
+
+**Step 2 (reduction of (CROSS) to a wedge condition) [proved].**
+- By Pick, the unimodular triangle AMB has no lattice point other than its vertices, including on its sides.
+- Hence an edge MN whose direction lies strictly inside the angle AMB leaves the triangle through the open side AB.
+  So N is strictly right of AB and MN crosses the open segment AB.
+- Conversely, if no edge direction is strictly inside the angle, then every edge MN avoids the open triangle, and no
+  edge from M crosses AB.
+- So (CROSS) holds iff A - M and B - M do NOT lie in a common closed sector cone(e, e') of two consecutive edge
+  directions.
+
+**Step 3 (the pattern) [cert, all 9,742 instances to 1500; `annals_s81_inst.py`, WEDGE].** In normal form, the
+pattern depends only on the curvature rank of C_i among C0's parents:
+| rank of C_i | A - M, B - M | edge directions strictly inside the angle AMB |
+|---|---|---|
+| 1 (youngest; i = 1) | both edges (v(C_j,C_i), v(C_k,C_i), both parents of C_i) | 1 |
+| 2 (middle) | one edge (to the oldest parent), one non-edge | 2 |
+| 3 (oldest) | two non-edges | 3 |
+
+In particular every instance has |det| = 1 in normal form, and the angle is never inside a closed sector.
+
+**Step 4 (half-angle and sector lemmas) [proved, sketch].**
+- Lemma 5.1(d) gives v(X,C)^2 = c_C c_X (z_X - z_C). So arg v(X,C) = (1/2) arg(z_X - z_C) mod pi: the direction of
+  v(X,C) is half the angle of X's tangency point on C.
+- The three parents' tangency points cut C into three arcs. Under the half-angle map the six edge directions
+  +-v(P,C) are the images of the three parents, and the six sectors are the images of the three arcs, each taken
+  twice (antipodally).
+- A circle X tangent to C that is not a parent of C touches C inside one arc. So +-v(X,C) lies strictly inside the
+  corresponding pair of opposite sectors.
+- Proof: the tangency point lies strictly between two parents' points, and arg is monotone along the arc.
+
+**Step 5 (rank 2, reduced to one orientation fact).** Take C_i = C2 (paper normalisation), with oldest parent C3 and
+the other parents of C2 being C5, C6.
+- One of A - M, B - M is +-e, e = v(C3,C2), an edge. The other, x, is +-v(C1,C2), and det(e, x) = +-1 because C1
+  and C3 are tangent.
+- In normal form e = (1,0) and x = (m, 1). Then m = 0 would make x an edge, impossible since C1 is not a parent of C2.
+- The angle AMB contains an edge direction iff x lies in the sector adjacent to -e, i.e. m <= -1.
+- Equivalently, det(f, x) > 0 for the parent vector f = +-v(C5 or C6, C2) with det(e, f) = 1.
+- By step 4 this is an ordering of tangency points on C2: C1's tangency point lies on the arc of C2 between C3's
+  point and the point of C2's other parent on the same side as C0.
+- That is plausible from the picture (C1 sits in the curvilinear triangle C2, C3, C4 next to C0). The sign bookkeeping
+  (the +- of the half-angle map against the signs fixed by Lemma 5.1(c), (e)) is not written. Status [cert].
+
+**Rank 3 (C_i = C3): not reduced.** Both A - M and B - M are non-edges (v(C1,C3), v(C2,C3) up to sign). (CROSS) needs
+their half-angle images to straddle a parent direction of C3, an ordering of the tangency points of C1, C2 and C3's
+parents on C3. Same method as rank 2. Not written; [cert].
+
+**Answer to "does every sign condition reduce to curvatures?":** No.
+- The conditions in step 1 (left side, unimodularity) reduce to curvatures exactly.
+- The wedge conditions for ranks 2 and 3 involve the vectors of C_i's own parents (C5, C6 for rank 2). Their cross
+  products with v(C1,C_i) are not determined by the curvature order alone.
+- They are determined by the cyclic order of tangency points on C_i (step 4), a statement about the Apollonian
+  configuration. A proof by curvature inequalities alone is not available.
+- The route that works is step 4 plus a short ordering argument about where C1 and C2 touch C_i relative to C_i's
+  parents.
+
+
+### 10.7 M10: (CROSS) proved for every slot i [proved] (`annals_cross_sym.py 1500`, log `annals_cross_sym_1500.log`)
+This replaces the rank-by-rank route of 10.6 steps 3-5. No curvature input, no tangency-order case analysis.
+
+Notation: q = (C0; P1, P2, P3) with (v21, v32, v13) as in `enumerate_quads`, parent slot i, C_i = P_{i+1}.
+A = R_i^-, B = R_i^+, M = T_i^- (Def. 7.1 offsets, as in `annals_s81_inst.py`). Put alpha = A - M, beta = B - M,
+and (a, b) = (alpha, -beta).
+
+- **ALPHA [proved, symbolic].** (alpha, beta) = (-v21, i v13), (-v32, i v21), (-v13, i v32) for i = 0, 1, 2. These are
+  the vectors of q's other two parents in the C_i lattice, with definite signs.
+- **MOVE [proved, symbolic].** Every quadruple with C_i as a parent is reached from C_i's own quadruple Q_i by a forest
+  path whose steps all keep C_i (forest uniqueness). The two C_i-keeping children of q act by
+  (alpha, beta) -> (alpha - beta, beta) and (alpha, beta - alpha). In (a, b) these are the mediant moves
+  (a + b, b) and (a, a + b).
+- **BASE [proved, symbolic].** Let Q_i have parent vectors e = vi0(Q_i), with e1 + e2 + e3 = 0. The child of Q_i
+  replacing P_k has (a, b) = (-e_{k+1}, e_{k+2}).
+  - -e_{k+1} = e_k + e_{k+2} lies strictly inside cone(e_k, e_{k+2}), so the cyclic order of the six edge
+    directions is e_k, -e_{k+1}, e_{k+2}, -e_k, e_{k+1}, -e_{k+2}.
+  - Hence -e_{k+1} and e_{k+2} are consecutive, and (a, b) spans one closed sector S.
+- **Invariant.** A closed convex cone is closed under +. By BASE and MOVE, a and -beta = b lie in one closed sector S
+  of consecutive edge directions for every instance (UNI). Also det(a, b) is preserved by the moves, so it equals
+  det(e_{k+2}, e_k) != 0: the triangle AMB is unimodular, which recovers step 1 without Lemma 5.1(e).
+- **CONE [proved, symbolic].**
+  - Setup: S = cone(p, r) with p, r consecutive, a = l1 p + l2 r and b = m1 p + m2 r (all coefficients >= 0),
+    D = l1 m2 - l2 m1 != 0, t = sign D.
+  - Then t(p - r) = t(m1 + m2)/D * a + t(l1 + l2)/D * (-b), and both coefficients are > 0.
+  - p - r = +-(third direction) is an edge direction, since for S = cone(e_k, -e_{k+1}) we get
+    p - r = e_k + e_{k+1} = -e_{k+2}.
+  - So an edge direction lies strictly inside the angle between alpha and beta, i.e. the angle AMB.
+- **Conclusion.** By the Pick reduction (10.6 step 2), the edge from M in that direction has its far end strictly right
+  of AB and crosses the open segment AB. That is (CROSS) for i = 1, 2, 3 and every curvature rank.
+  - The rank table of 10.6 step 3 is a corollary: rank 1 = the first step (a, b both edges), rank 2 = one coordinate
+    still an edge, rank 3 = both strictly inside S.
+- **Checks.**
+  - Symbolic: generic Gaussian vectors, sympy, exact.
+  - Numeric, all 9,742 instances to c = 1500: UNI holds, and the (a, b) obtained by running MOVE from BASE along the
+    actual forest path equals the instance's (a, b) (MOVEN).
+  - Mutation test: flipping the sign in 2T_i^-, swapping the two move rules, or using beta instead of -beta each make
+    the script FAIL. The last gives UNI = 0, which is (CROSS) itself.
+- **Cross-check with L27's exact criterion [cert]** (`annals_crit3.py 1500`, log `annals_crit3_1500.log`). L27 STRINGS.md
+  sec. 6, criterion 3, holds on all 9,742 instances: det(B - A, M - A) = 1, e* is unique, and
+  0 < cross(M - A, e*) < cross(B - A, e*). This independently confirms T_i^- on the string by L27's route.
+- **Answer to M9's question, revised.** The condition does not reduce to curvature inequalities, and it does not need
+  to. It is a sign invariant of the Stern-Brocot descent around C_i. 10.6 steps 3-5 are superseded; step 4 (the
+  half-angle lemma) is no longer used.
+- **Scope.** C_i with c_i > 1. The c_i = 1 case is sec. 10.8: the statement is false as literally defined, and fixed
+  with G1 strings. c_i = 0 is excluded by Lemma 8.1's hypothesis.
+
+### 10.8 M11: Lemma 8.1 for parents of curvature 1: false as stated, fixed [proved + cert] (`annals_s81_c1.py 1500`, log `annals_s81_c1_1500.log`)
+**Scope.**
+- Lemma 8.1 (l.boundarystring) and Lemma 9.7 assume only c_i > 0, so unit circles (c_i = 1) are included. Lines
+  (c_i = 0) are excluded.
+- Lemma 9.8's proof uses 9.7 for every c_i > 0. It excludes only c_i = 0 (Ford).
+- Lemma 9.10's base case for left-lattice adjacency is exactly c_i = 1. It cites "the proof of Lemma 9.8" plus a
+  hand check of four unit-circle tiles.
+- These are invocations of Lemma 8.1 with c_i = 1, and they form an INFINITE family, not finitely many
+  configurations: 1,432 instances to c = 1500, with B - A unbounded. The only C_i that occur are (1, 1) and
+  (1, 1+2i).
+
+**The literal statement is false [proved, smallest case; cert for all instances to 1500].**
+- For c = 1 the tile is one square s_x and Lambda = Z^2. "Touch" (the boundaries meet in a simple path with >= 2
+  vertices) means sharing an edge, so the touching graph is the 4-neighbour grid. Annals' proof of l.stringpair says
+  as much ("triangular ... unless c_0 = 1").
+- Smallest counterexample: C0 = (4, 1+4i), C_i = (1, 1), A = 0, M = (0,1), B = (1,2), d = B - A.
+  - An interior string point P needs 0 <= h(P) := cr(d, P) = y - 2x and a 4-neighbour with h < 0.
+  - A 4-step lowers h by at most 2, so h in {0, 1}.
+  - From A the only such neighbour is (0,1). From (0,1) there is none, and B is not adjacent to it.
+  - So no string from R_i^- to R_i^+ exists, and the "C_i boundary string" is undefined.
+- In general the admissible band has width max(|d_x|, |d_y|) < |d_x| + |d_y|, so it is not 4-connected whenever d
+  is not axis-parallel.
+- Exhaustive check: no 4-grid string A -> B in any of the 1,432 instances. Annals' remark that strings exist uniquely
+  in any regular tiling is false for the square tiling.
+- With 8-neighbour (king) adjacency instead, strings exist but there are two of them, so uniqueness fails. That is
+  not a fix either.
+
+**Fix [proved].**
+- For c_i = 1, take strings in the triangular graph G1 on Z^2 with edges +-1, +-i, +-(1+i). These are +-v(P, C) for
+  the parent vectors e = vi0(base) = (-1-i, 1, i) of the base quadruple.
+- That is all Lemma 9.8's slope argument uses: consecutive string tiles differ by +-v(C_i, C_i^n).
+- G1 is the standard triangular normal form, so L27's (U), (F), (S81c) and the Pick reduction (10.6 step 2) apply
+  verbatim.
+- The mediant invariant of 10.7 has the base cases it needs:
+  - C_i = (1, 1) is the centre of the base quadruple, so BASE (symbolic, generic) applies with e = vi0(base). The
+    child replacing (1, 1+2i) has curvature 1 and is not in the forest, which only removes cases.
+  - C_i = (1, 1+2i) is slot 0 of the base quadruple, where (a, b) = (alpha, -beta) = (-1, i), consecutive in G1.
+  - MOVE then applies unchanged.
+- Hence (CROSS) and the concatenation hold in G1 for every c_i = 1 instance.
+- Cert to 1500: G1 strings are unique, the concatenation holds, and UNI(G1) holds in all 1,432 instances. The other
+  diagonal G1' = grid + +-(1, -1) also passes, for comparison.
+
+**Not checked by me.** Lemma 9.8 also uses l.stringpair: T_0 ∩ T_0^i equals the intersection of the two strings'
+interiors. Annals dismisses its c = 1 case as "easy to verify directly". With G1 strings this has to be re-verified
+for c_i = 1. The conclusions (compatibility, E96, L101) are [cert] to 1500 by `annals_odo.py`.
 
 ## 8. Impact on the project
 
@@ -835,6 +995,9 @@ Annals' own argument for Lemma 8.1 is invalid (sec. 10.3).
 | `annals_s81.py K`, `annals_s81_1500.log` | S81's hypothesis: string endpoints never adjacent | 1500: 10 s |
 | `annals_diamond_stab.py K`, log | completeness of the diamond signatures (arrangement bound K* = 4) | seconds |
 | `annals_diamond_krule2.py`, log | diamond k-rule for all k (K* = 5) | seconds |
+| `annals_cross_sym.py K`, `annals_cross_sym_1500.log` | (CROSS) for all i: ALPHA, MOVE, BASE, CONE symbolic (sympy), UNI and MOVEN on all instances | 1500: 5 s |
+| `annals_crit3.py K`, `annals_crit3_1500.log` | L27's exact criterion 3 on all instances | 1500: 5 s |
+| `annals_s81_c1.py K`, `annals_s81_c1_1500.log` | Lemma 8.1 for c_i = 1: no 4-grid string (literal statement false); G1 fix: uniqueness, concatenation, UNI | 1500: 5 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
