@@ -46,14 +46,14 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | LAP 8.5 PASS (R14 sec. 11 final). Now: (LE) symbolic incl. the slot-3 (Ford A') check of L21's engine identities; rule-order sentence |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | (U') owner; status and a hand-off piece for L27 requested 13 Dec |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | b748164: CJ-Lap [proved given (LE)], DF-N: (DF) <=> (N1) exact junction count. Now: (N1)/(CJ) proof; test 'generic X' refinement for (SO); regenerate cmp_df_200 log |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | (N0) proved; corner-tower recursive rule (message). Now: write it as a labelled lemma in CORNER.md with a per-level checker to c >= 150; (U') piece pending L25 |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | d64cd9d: Lemma CT (recursive corner tower) [proved given CH inputs], cert 5,552 corners to 300. Now: terminal circle of string recursion = Farey parent of A's Ford split (B side of (EF)) |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
 | R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | LAP 8.5 PASS (0cf541c, 6d47d00). Now sec. 12: referee L26 DF.md 5 (CJ-Lap, DF-N) and L21 JC.md 2.16 |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | 4317cc7 interim: c(W) to 1364, K1-K8 exclusions on W<=1101/1364; periodogram points to 2-torus (hL, beta L) class, pre-registration asked; scan to 3000 running |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | started 19:00Z: exact grid from piece-level equations |
-| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | started 19:00Z: window theorem for c(W) |
+| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | 604fd1e: one-point readout c+1 = min m(y) [proved]; upper side needs no (N2); (N2') weakening; barrier calculus; deficit fillers cost L^0.28; window localised to seam at S(0); discrete corner renormalisation at lambda [measured] |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | started 19:00Z: exact c(W) from the corner recursion |
 
 ---

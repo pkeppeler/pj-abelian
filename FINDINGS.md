@@ -4,6 +4,33 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:25Z (L21 2.16-2.18, L27 Lemma CT, L30 milestone 1)
+
+**L27 Lemma CT (d64cd9d, CORNER.md sec. 6): recursive corner tower.**
+- For a generic tile T of circle C at a convex corner x, the next tower piece is the unique interior tile of the STRINGS closed-form string from D_T + u - iu to D_T + u + iu in Lambda_{C_i}. At triple points it is P_1 or P_{n-1}.
+- x is again a convex corner of that tile, so the rule iterates; it stops at units or Ford, then uses CH 7.2 Fact 1.
+- Status: [proved given CH's inputs, including (U') for unit directions] and [cert] at 5,552 convex corners to c = 300, every level.
+
+**L21 (c47c8d7, 4b06650, faf8a42; JC.md 2.16-2.18).**
+- 2.16: the four (EF) Lemma 0 steps are identities in L23's engine (4 of its 6 LEFT figure pairs, via C3). [proved] for generic quadruples. At Ford A' it is [proved given L23 9.6] and [cert 2304/2304]. L24 owns the slot-3 check and the match to L26's (LE).
+- 2.17: (EF) is level-independent at generic pieces to depth 2, and fails at Ford/Diamond pieces [cert c <= 150]. This gives the proposed lemma (SO).
+- 2.18: L27's rule, run in each piece's own frame, reaches the JC partner in 2304/2304 junctions within 3 levels. Centres: 0/104, because after one step the tower piece is a Ford tile with two squares at x, which needs the Ford layout.
+- Proof shape for (EF) at junctions: the terminal circle of the string recursion from B is the Farey parent of A's Ford split. L27 is asked to prove this; L21 takes the A side.
+- Reruns ef_sym, jc_deep 150, jc_cornerrec 300: IDENTICAL.
+
+**L30 milestone 1 (604fd1e, WINDOW.md).**
+- [proved] Rows increase toward the centre (moving plane), so the row maximum is on the centre column.
+- [proved] One-point readout: with m(y) = y + k(v(xc,y)) and k(V) = least k with T(k) >= V, m is nonincreasing and c+1 = min_y m(y).
+  - Upper side: any admissible w gives c <= y-1+k(w(xc,y)), so no (N2) is needed.
+  - (N2) weakens to (N2'): v(xc,y1) <= T(c+1-y1), i.e. the exact readout c = y1-1+k(v(xc,y1)). The defect count K drops out.
+- [proved] Barrier calculus: generalised Lemma C for max-of-pieces lower barriers; for min-of-pieces upper barriers, value errors never propagate.
+- [proved] Baseline explicit window: 0.408L - O(sqrt L) <= c < L/sqrt2 + 1.
+- [measured] (N2') holds at every row below 0.187L for W = 20..1000 and 1600.
+- Negative [cert per W, measured scaling]: deficit-type fillers (Lap <= 0 on the residue) cost c_+ - c ~ L^0.28, so they cannot give O(1).
+- Two-piece obstruction [proved]: Y0 and P0 are tangent on the axis, so neither their min nor their max glues at S(0) = (xc, beta L). The window localises to the discrete seam at S(0) [argued].
+- [measured] Discrete corner renormalisation: for W'+1 ~ (W+1)/lambda, v_W + x(W'-W) - xy - v_W' vanishes EXACTLY on a top-left corner square (side 13, 9, 22 at W = 100, 200, 400) and is small on 40x40. Controls at ratios 1/2 and 2/3 are off by ~100. This is the discrete form of L9's corner map R. Relayed to L31.
+- Net: the window theorem is equivalent to an O(L)-accurate barrier at one axis point below 0.187L, which needs control of the discrete seam at S(0). That is the same integer data as L16/L31's defect-line crossings.
+
 ## 2026-12-13 19:23Z (R14 LAP 8.5 PASS; L26 CJ-Lap + DF-N; L23 P1+P2; L16 and L18 closed; L28 interim)
 
 **R14 sec. 11 final (0cf541c, 6d47d00): LAP 8.5 PASS.** The Diamond-corner key completeness in z3 is refereed.
