@@ -4,6 +4,41 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:28Z (L21 4e4325f, merged): chains localize; (a2) for every circle modulo cited inputs (unrefereed)
+
+L21 milestone 3 (`lines/L21/P3_chains.md`). The layout lemma turned out to be unnecessary.
+
+- **Lemma L [proved, from (K2) and (IP)].** In a chain cluster:
+  - W is the disjoint union of the copies' single-tile W_l;
+  - separation and deficits at y in W_l equal the single-tile values;
+  - no separating edge joins different copies.
+
+  So Σ is the disjoint union of single-tile forests. The proof rests on one consequence of (IP): whatever a sub-piece
+  of another copy contains inside V_l, a shared sub-piece of V_l also contains.
+- **Lemma A' [proved].** Lemma A with "Σ is a forest" in place of G2 and G3. Those two were used only in step 3.
+- **Theorem P3.** Lemma A's conclusion holds for every chain cluster, from the single-tile G1-G5 (P1 plus referee 8).
+  G2 and G3 for chains as L20 stated them are not proved and not needed (still [cert] to 1500).
+- **[cert]** `p3_check.py 1500`, both backends: PASS, 50,828 chain clusters, 1,095,988 W points, identical counts.
+  Orchestrator: c <= 300 rerun PASS; the c <= 1500 rerun is running.
+
+I read Lemma L and Lemma A' and found no gap. That is not a referee pass.
+
+**Net, if referees 9 and 11 pass:**
+- Theorem R's induction closes for every circle.
+- With Lemma BR', (a2) holds for every circle of the band packing, given only cited Annals inputs:
+  - Def. 7.1, Lemma 7.2, Lemma 7.3 T1 with the claims c.doubledecomp and c.applytop and the edge part of c.isolatetwin;
+  - p.fordlattice, p.diamondlattice;
+  - Thm 7.4, Lemma 10.1, Lap = 1 on the web;
+  - the Lemma 10.3 pattern with the sec. 9 restriction.
+- The last of these has a published proof reported invalid (L23; referee 10 auditing; L24 repairing).
+- So the lower bound would no longer depend on any open step of our own, only on cited inputs being line-checked or
+  repaired.
+
+Actions:
+- Referee 11 audits P2 and P3 (definitions, the (IP) induction, Lemma L, Lemma A', the cited (K1), certificates with
+  a mutation test, an independent script).
+- L22 (finite-type route) is superseded and asked to record its findings and stop.
+
 ## 2026-12-13 16:24Z (librarian 05fbf28, merged): no proof of existence avoids Annals secs. 9-10
 
 `docs/library/EXISTENCE.md`.

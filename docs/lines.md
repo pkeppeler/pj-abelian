@@ -38,12 +38,13 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
 | R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
-| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | P1 DONE (03c3436, R9 auditing); P2 DONE (eeabcc7 merged): every cluster is a chain with the interval property, proved given (K1) (cited Annals Lemma 7.3 proof claims; proved for Ford/diamond), cert c<=1500 two backends. P3 in progress (claims it reduces to single-tile G1-G5) |
-| L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | finite-type route for chain layouts (kill criterion: type count grows) |
+| L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | DONE pending referees: P1 (03c3436; R9), P2 (eeabcc7) and P3 (4e4325f; localization, no layout lemma needed) merged; R11 audits P2+P3. Claims (a2) for every circle given cited Annals inputs |
+| L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | WRAPPING UP: superseded by L21 P3 (localization makes the layout lemma unnecessary); asked to record findings and stop |
 | L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | M1 (bf3f212 merged): Lemma 10.3 statement cert c<=1500 (literal secs. 9-10 construction); its published proof invalid in 3 of 4 cases; Lemma 10.2 R/S half false (c=12); errata in sec. 5, Def 9.2. Under audit by R10. Next: web remark, Lemma 10.1, Lemma 7.3 |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | auditing L21 P1 (abs(X)<=2, single-tile G5) |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | auditing L23 M1 (Lemma 10.2 false? Lemma 10.3 proof invalid?) |
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | repair of Annals Lemma 10.3: R1 corrected 10.2, R2 Lap<=1 (a1), R3 Lap>=rule (a2), R4 equality |
+| R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | auditing L21 P2 + P3 (chains, interval property, Lemma L, Lemma A') |
 
 ---
 

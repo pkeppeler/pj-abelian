@@ -30,7 +30,17 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
   * **Diamond circles, all k: proved and refereed** (`analysis/diamond_orch/DIAMOND.md`; referee 7 part D, 29b20dd).
     A direct extremal argument on the explicit interior Laplacian, as Annals Prop. 4.7 indicates; referee 7 proved
     the Lemma 4.5/4.6 inputs for all k. With Lemma BR' (below) nothing else from the Annals is used for (a2).
-  * **All other circles: open, reduced and refereed.** L20 (`lines/L20/general_repair.md`) proves a general Step A
+  * **All other circles (update 2026-12-13, unrefereed): L21 closes the reduction.** P1 (`lines/L21/P1_single_tiles.md`,
+    |X| <= 2, so single-tile G5), P2 (`P2_stepB.md`, every cluster is a chain with the interval property, from the
+    cited single-tile statement (K1)) and P3 (`P3_chains.md`, Lemma L: chains localize to their copies, so Lemma A for
+    chains follows from single tiles). With Theorem R and Lemma BR', (a2) then holds for **every** circle of the
+    band packing, given only cited Annals inputs: Def. 7.1, Lemma 7.2, Lemma 7.3 T1 and the proof claims
+    c.doubledecomp, c.applytop, and the edge part of c.isolatetwin; Props. p.fordlattice, p.diamondlattice; Thm 7.4;
+    Lemma 10.1; Lap = 1 on the web; the Lemma 10.3 pattern (lower-bound direction) with the sec. 9 restriction.
+    Referee 9 audits P1, referee 11 audits P2 and P3. L23 line-checks the cited inputs. The Lemma 10.3 pattern's
+    published proof is reported invalid (L23; referee 10 auditing; L24 repairing). All certificates reproduced by
+    the orchestrator to c <= 1500.
+  * **All other circles (before L21): open, reduced and refereed.** L20 (`lines/L20/general_repair.md`) proves a general Step A
     (Lemma A) and Theorem R: (a2) follows from layout properties G1-G5 of the clusters of Annals tiles that the
     recursion produces. Referee 8 (`docs/referee_8.md`, 8edcb93) found no fatal error (Lemma A PASS; Theorem R and the
     Annals inputs PASS WITH FIXES). It proved G2-G4 for single tiles and reduced their G5 to one counting statement
