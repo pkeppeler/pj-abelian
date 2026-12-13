@@ -4,6 +4,33 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:35Z (L23 f605a70, merged): Lemma 10.1 correct; "Lap = 1 on the web" holds with a fixable gap
+
+L23 milestone 2 (`lines/L23/`). This is a line-check of the Annals inputs behind (a1) and (a2). It is unrefereed.
+- **Lemma 10.1 (periodic global odometer): CORRECT, typos only.** [cert] c <= 1500 (`annals_odo.py`, check L101): the
+  six translates are compatible with h0 and pairwise consistent, and a_i0 = A_C v_i0 exactly. The proof is
+  line-checked. Typos: in Lemma 9.1's proof the linear term is dropped, and d(h2,h1) should be d(h2,h0).
+- **Remark "Lap g = 1 on the web": statement [cert] c <= 1500; proof correct with a fixable gap.** The remark is the
+  L case of Lemma 10.2, which is proved from the "Moreover" clause of Lemma 9.5.
+  - That clause is false as written at the two ends of each seam T0 n T0' (12,504 points to 1500). There N(x) is not
+    even inside T0 u T0'.
+  - Fix: add the hypothesis N(x) in T(h0) u T(h0'), which Lemma 10.2 assumes anyway. With it the clause holds at all
+    429,764 seam points (`annals_moreover.py`).
+  - The recursion ends at parent curvature 0 (Ford, 120,452 points) or 1 (309,312). The paper writes out only the
+    curvature-1 base case. The Ford base case is dismissed as "easy to verify from sec. 4".
+- **Lemma 9.6 adjacency claims (label-free form): PASS to 1500** (`annals_96.py`, 3076 circles). L23 also proved by
+  hand the slope gap it had flagged in 9.6, from slope additivity and the Soddy relation.
+- **Lemma 10.2, 1500 numbers.** The R/S half has 127,440 counterexamples, 46,688 of them at interior points of
+  non-Ford/diamond tiles. The "1" half and the L case have 0 failures in 1,393,260 tests. So the half that (a2) and
+  the web remark use is fine as a statement; the false half is the one Lemma 10.3's proof leans on (under audit by R10).
+- **Retracted within minutes: a "gap" in Claim c.applytop (Claim 7.7) for c = 8k^2+1.** L23's preview said the
+  application of Lemma 6.1 fails there (4-tile vertices). L23 then traced this to a bug in its own check: it
+  translated the tilde tiles by Lambda instead of L = i*Lambda, the lattice the paper uses. On the correct lattice
+  the family has no 4-tile vertices, every intersection is a path with >= 2 vertices, and C77 passes to 300. R11
+  and L24 have been told. Logged because I had already flagged it to them.
+- **Reruns from a clean copy:** `annals_96.py 1500` and `annals_moreover.py 1500`: annals_96 IDENTICAL to the committed log (apart from timing); annals_moreover still running, result to follow.
+  Also L21's `p3_check.py 1500`, both backends: IDENTICAL to the committed logs.
+
 ## 2026-12-13 16:30Z (referee 9, 2b3e993, merged): L21's single-tile theorem P1 holds
 
 Referee 9 (`docs/referee_9.md`).
