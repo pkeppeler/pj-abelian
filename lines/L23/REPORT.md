@@ -2286,6 +2286,101 @@ lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 match
   - the Diamond base (AFF harness);
   - LAYOUT itself (and the double-decomposition identification, which is LAYOUT one level down).
 
+### 11.15 M43: Diamond base of Lemma 7.3 (T1-T5, Thm 7.4) for all k, via a stretching lemma (`annals_diamondbase.py 1500`, log `annals_diamondbase_1500.log`)
+**Scope.** Diamond circles D_k: c = 2k(k+1), k >= 2, in two chains. Their parents are D_{k-1} and the two unit circles.
+T6 is not claimed: its hypothesis c1 >= c2 > 1 fails, since two parents are units. So the table covers T1-T5 and
+Thm 7.4.
+
+**Rotated coordinates.** A unit square with lower-left corner (x, y) has centre coordinates (U, W) = (x+y+1, x-y). A
+lattice vertex (x, y) has (U, W) = (x+y, x-y).
+- Square centres are the lattice points with U - W odd; vertices are those with U - W even.
+- Two squares share an edge iff their centres differ by (±1, ±1). A square's 4 vertices are its centre ± (1, 0) and
+  ± (0, 1).
+- A *discrete rectangle* is R = {(U, W) : U0 <= U <= U1, W0 <= W <= W1, U - W odd}, viewed as a set of squares.
+- A unit square is one; an L1-ball of squares about a lattice vertex is one (|dx| + |dy| <= m iff max(|U'|, |W'|) <= m
+  in centred coordinates).
+
+**MODEL + VAL [cert to 1500; affine for all k by 10.12 AFF].** In both chains, every object is built from the real data:
+- T0;
+- its six pieces;
+- T0 ± v_i0;
+- the T4/T5 placements of the parent tiles, at the Lemma 7.3 centroids;
+- the lattice translates with coefficients in [-3,3]².
+That is 67 objects. Each is exactly a discrete rectangle, with all four bounds affine in k (fitted at k = 2, 3 and
+verified at all k = 2..26 in each chain).
+- For all k, affinity follows from 10.12's AFF (v_i0 affine in k, proved by the forest step) and the linear
+  placement rules.
+- The shapes follow from 10.12's SHAPE (units: one square; D_m: L1-ball about a vertex, proved by 9.7).
+
+**Critical values.** For each axis, the critical values are the forms U0 and U1 + 1 of every object (W0 and W1 + 1
+for W). A *gap* is the difference of two consecutive critical values.
+
+**Lemma S (stretching).** Let a configuration of finitely many discrete rectangles have consecutive critical
+U-values c < c' with c' - c >= 4. Put a = c + 2. Shift every bound that exceeds a (U0 > a, or U1 + 1 > a) by +2. Then
+each of the following predicates has the same value before and after:
+- (a) a union or difference of the objects is a disc;
+- (b) EDGE-touching: no common square, and the common footprint graph is a simple path with >= 2 vertices;
+- (c) a triple has exactly one common footprint vertex;
+- (d) two objects are vertex-disjoint;
+- (e) the set of common edges of two objects is empty or not.
+The same holds for W.
+
+*Proof.*
+- Let Σ = {c+1 <= U <= c'-1}, the open slab between the two critical values. By construction no object bound lies in
+  it, so each object's squares in Σ form a set {U ∈ Σ} x (a fixed W-set with the parity condition). That set is
+  invariant under U -> U + 2, which preserves U - W parity.
+- The stretch inserts the two columns U = a+1, a+2 (a square column and a vertex column) and maps the configuration
+  for U <= a identically and for U > a by U -> U + 2.
+- Consider any structure the predicates use: square sets, footprint vertices and edges, the square graph, and the
+  common-footprint graph of two objects. Restricted to Σ, each is a product of the U-interval with a fixed W-pattern,
+  periodic of period 2 in U.
+- So the stretch replaces the U-interval [c+1, c'-1] by [c+1, c'+1], i.e. it lengthens a product strip by one
+  period, and is the identity on the rest.
+- On the plane region this is realised by a homeomorphism: affine along U inside a neighbourhood of Σ, identity
+  left of it, translation right of it. It maps squares, edges and vertices of each object onto those of its image
+  (each period goes to two periods). Hence:
+  - (a) "disc" is preserved: the union region is mapped homeomorphically.
+  - (b) A common footprint graph meets Σ in a product of paths in U with a fixed set in W. Lengthening every U-path
+    by two vertices preserves being a simple path, the vertex count >= 2, and "no common square".
+  - (c) and (d) concern single vertices or emptiness. A common vertex inside Σ belongs to a U-invariant common set,
+    so it lies on a U-segment of >= 2 vertices and is not isolated. Isolated common vertices therefore lie outside
+    Σ, where the map is identity or translation. So "exactly one common vertex" and "vertex-disjoint" are preserved.
+    (The common-vertex count inside Σ changes, but it is >= 2 before and after, so "exactly one" is unaffected.)
+  - (e) is preserved likewise.
+- Translations by (2, 0) or (1, 1) in (U, W) are lattice symmetries preserving parity, so the absolute position does
+  not matter either. ∎
+
+*Mechanical check (in the script).* For k = 2..6 in both chains, every U- and W-gap >= 4 was stretched: 53
+configurations per chain. 0 predicate differences.
+
+**K0 and the reduction to finitely many k.**
+- Every critical value is an integer affine form a k + b. For each same-axis pair with a ≠ 0, |difference| >= 6 for
+  k >= ceil((6 + |b|)/|a|).
+- K0 is the maximum of these: **K0 = 7 in both chains**. The script prints it and the attaining pair: U-forms
+  (-8k-1, -6k+6) in chain x, (-2k-1, 6) in chain y.
+- For k >= K0:
+  - the order of the critical values is fixed;
+  - every gap is either constant in k or >= 6;
+  - every parity (gaps, and U-W alignment) depends only on k mod 2.
+- So the configuration at k comes from the one at k' ∈ {K0, K0+1} with k' ≡ k (mod 2) by stretches in gaps >= 4
+  (Lemma S, repeatedly) and a parity-preserving translation. Hence every predicate at k equals its value at k'.
+
+**TABLE [proved, given MODEL].** All predicates at k = 2..8 pass in both chains, which by the above covers every
+k >= 2:
+- T1: T0 is a disc, and T0 \ T_i^± is a disc EDGE-touching T_i^± (i = 1, 2, 3, including unit pieces);
+- T3, T4, T5: rotation pairs;
+- T74: the 6 neighbours touch T0, and the other translates are vertex-disjoint.
+
+**By hand.**
+- |T0| = 2k(k+1) (the L1-ball count).
+- T2: an L1-ball about a vertex is 90-degree symmetric.
+- T74 tiling: |T0| = det Λ, plus disjointness from the vertex-disjointness above for coefficients in [-3,3]²,
+  and a distance bound beyond.
+
+**Status.** The Diamond base T1-T5 and Thm 7.4 is [proved] for all k, given 10.12 AFF/SHAPE and 9.7 (all proved).
+With 11.14 (Ford), the Ford/Diamond base of T6 is complete except for the frame-equivariance item of 11.13 (LAYOUT
+(i)). The c0 = 4 roots are finite and already [cert].
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -2347,6 +2442,7 @@ lattice, onto the symbolic model, with F, all labelled pieces and all v_i0 match
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
+| `annals_diamondbase.py K`, `annals_diamondbase_1500.log` | M43: Diamond base T1-T5, Thm 7.4 for all k (discrete rectangles in rotated coords, affine bounds, K0 = 7, stretching-lemma check 0 diffs) + VAL both chains | 1500: 3 min |
 | `annals_fordbase.py K`, `annals_fordbase_1500.log` | M40-M41: Ford base T1-T6, Thm 7.4 by ratio cells (11 cells, exact breakpoints) + VAL vs real Ford tiles (pieces, v, double decomposition); T6 vertex sense fails by 4 corners (recorded) | 1500: 5 min |
 | `annals_79.py K`, `annals_79_600.log` | M35-M37: Claim 7.9 repair: SYM (both triples exact T5 in all six tangency orders), touching + (R) cert | 600: 1 min |
 | `annals_succ.py K [--unit]`, `annals_succ_600.log`, `annals_succ_unit_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
