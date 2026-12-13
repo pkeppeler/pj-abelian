@@ -1679,6 +1679,22 @@ checked against). All 12 face orbits have a source:
   fixing with L21 before (T7-g) can be a finite check. The tool reports the owners at any level and can be extended
   to descend to the string tile once U is pinned down.
 
+**Successor faces (M29, WORK IN PROGRESS)** (`annals_succ.py`, log `annals_succ_600.log`).
+- **Canonical overlap successor [cert to 600, every generic circle].** (Q2+, S3-, T2+) and (Q3+, S2-, T2-), the P2
+  triples and Annals l.1662's choice, ARE T4 instances for Q2. L21's first-found candidates (Q2+, T1-, T2+) and
+  (S2-, T1+, T2-) are NOT T4/T5 instances: they mix levels, a C1 tile with C2 pieces. Canonical: the P2 triples.
+- **A = T2 faces.** Their source triple is a T4 instance for Q2 with T2± as the centre tile. So the next step is the
+  same tables (P1/P2/P4) applied with Q2 as the new q: Q2's own figure, with circles C3, C5, C6 as parents. No new
+  case, provided Q2 is generic; Ford/Diamond Q2 is terminal.
+- **Successor face per face: not yet resolved.** The first attempt maps x into Q's frame (centre tile, rotation
+  i^-s) and compares with G(Q)'s 12 representative rho's. It matches only a few rows, for two known reasons:
+  - G(Q)'s lattice is span(v_0i) while T4 is stated with v_i0 (Annals' T4 proof uses v_0i, l.1594), so the
+    rotation convention needs i^{-(s+1)};
+  - faces must be matched modulo L_Q (and via the full face orbit), not by representative offset.
+  - Also, the script's generic test demands Annals' slot order, so some generic Q are wrongly reported as terminal.
+    Ford/Diamond terminality must be decided by the circle type.
+  - These are fixes to the matcher, not to the mathematics.
+
 **Open: P.threes paths and "W_T simple".**
 - P.threes needs, for each edge orbit, a touching pair of pieces whose common path contains both adjacent rho's.
   That holds edge by edge from P1/P2 (the rho's are common vertices of touching triples containing the pair) and the
