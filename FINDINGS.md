@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:26Z (L23 adef250 M46 + 40aa239 M47; L31 certshape rerun): first pass at (R2); 7.3 write-up fixes in
+
+- **L23 M46: (R2), first pass (REPORT 11.18, annals_r2.py, log to 600).** The junction rows at generic circles to 600,
+  both orientations, are T5 (1408), T4 with odd s (1168), and T4 with even s (3400). In every row the parent tiles are
+  exactly cells of the circle's L-cell complex.
+  - **Proposition A [proved, given the induction hypothesis]:** if three unions of L-cells meet at a unique vertex x,
+    then x is the image of exactly one face of G(Q), with members nested one to one. This covers T5 and odd-s T4,
+    2576 of 6560 rows, and explains why the matcher always finds a unique face. Inputs: 6.1-EDGE (refereed) and R16's
+    (F2) "no vertex in 4 cells" (referee_17 sec. 1.1). (F2) was proved by the referee itself and has no second reader
+    yet; L23 asked to mark it so. One input is [cert] only: the parent tile at i^s(v_i0 +- v_0i)/2 is an L-cell
+    (Annals' T_i = R_i^1 with rotation), a linear identity per case; L23 makes it symbolic next.
+  - **Open: even-s T4 (3400 rows).** Y is not a union of L-cells, but the L-cell at x always lies inside Y (0
+    exceptions), in three patterns (C1 straddling Y's pieces, C2 inside T1 of one sign, C3 inside the other). Needs a
+    nesting lemma via the double-decomposition identities and the Q4+/Q4- overlap (R16 sec. 11.3(b)).
+  - Rerun annals_r2 600 from a clean copy: IDENTICAL (16 s).
+- **L23 M47 (40aa239): R16 sec. 11 wording fixes done, no new computation.** Lemma S now carries R16's
+  local-isomorphism argument (gap >= 4 used there; the STRETCH check is corroboration only); |F| = q^2 marked proved
+  by hand; the T6 vertex-sense erratum recorded in REPORT 11.14 and USES (audit of L25 CHAINS/(DF) and 9.10/10.3
+  texts in progress); Diamond table "[proved] given 9.7". Ford frame coverage left to R16's answer on M45.
+- **L31 certshape rerun:** IDENTICAL (451 s).
+
 ## 2026-12-13 21:23Z (R16 c0156a2, merged at 6a1a1c2): referee of the 7.3 base tables, sec. 11
 
 - **FIX set 91046ce + de32297: PASS.** annals_79 rerun by R16 IDENTICAL to the rotation-constrained log.
