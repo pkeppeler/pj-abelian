@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:28Z (L23 a8062d4, M13): Lemma 9.6 reconciled; existence back to BLOCKING, narrowly
+
+- **L25 was right, and L23's earlier "9.6 (symbolic)" overstated it** (REPORT 10.10).
+  - The statement of 9.6 has no hypothesis excluding Ford/Diamond circles.
+  - Its proof uses Lemma 7.3's generic structure, and 7.3's proof sets FD aside. So the published proof covers generic
+    circles only.
+  - L23's symbolic work proves only the 12 R_s^t placements and the 18 figure-touching T-R pairs, at generic circles.
+    The completeness of the pair list rests on Lemma 7.3 T6, which is cited and [cert] by annals_fig.
+  - Corrected status: generic 9.6 is [cert] to 1500, plus proved given cited T6. All 36,912 R and 55,368 S pairs pass.
+- **Failures to 1500:** 7,392, all at Ford/Diamond circles.
+  - 7,184 are corner-only contacts at Ford circles. They are **harmless [proved]**: Def. 9.1 compatibility is vacuous
+    on one point, and the edge-contact pieces already pin the offset constants along the shared path.
+  - 208 are edge contacts between unit tiles of the two different unit circles, at circles with two unit parents:
+    4 per circle, at 50 Diamonds and the two c = 4 Fords. No L/S relation connects them, but they are compatible
+    [cert].
+- **Where 9.6 is used:**
+  - otileR's induction, hence 9.8, 9.10 and USES row 15. The recursion does reach FD pieces.
+  - Annals' 10.2 proof (already broken).
+  - L25's DIAG / (DF) inside K2.
+- **Row 15 is back to BLOCKING, but narrowly.** The gap is the compatibility of the 208-pair family: the Diamonds,
+  symbolically in k from the explicit sec. 4 odometers, and two explicit c = 4 Fords. L23 is doing it next.
+  R14's "no mathematical step open" predates this finding.
+- Orchestrator rerun of annals_96fd.py 1500 (independent of L25's code): IDENTICAL.
+- Earlier reruns, all IDENTICAL: jc_check 300 (L21), cmp_ch2 300 (L26), corner_check 300 (L27).
+
 ## 2026-12-13 18:25Z (R14 addendum 35db189; L27 de96692; L21 3c139ea; L26 eeaceef + aba8dbc; L24 64b0172): existence refereed with no mathematical step open; the chain statements share one adjacency fact
 
 **Existence (USES row 15): OK WITH FIXES for every circle** (R14 addendum, docs/referee_14.md secs. 6 and 8).
