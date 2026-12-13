@@ -176,6 +176,10 @@ v_0 = 1/2, so the start cut is the analogue of the band's.
   fix with the left-wall strips v_{n-1} < eta < v_n. None of these uses h, the axis, or the Y amplitude, and each is
   certified at eps = 0 (sec. 5).
 * The theta-curve theorem gives each piece as a Jordan domain bounded by the listed arcs.
+* Consequence used in THEOREM.md sec. 5: **the open rectangle (Dv, xiL) x (0.38, 1/2) lies in P_0.** It lies in
+  int C_P (there xi < xiL < 0.38 < eta < 1/2), it is connected, and it misses A_0, whose seam part has
+  eta <= eta(z^P_{-1,0}) = 0.37999 and whose wall part has xi <= Dv (sec. 2). Its closure meets the relative interior
+  of the axis segment [(0, 1/2), (xiL, 1/2)], which lies on dP_0 and not on dR_0, so the rectangle is in the face P_0.
 
 **Step 3 (corner).** R_n lies in the disc of radius C lam^{-n} about the corner: its boundary is the wall segment
 [0, v_n] (v_n = lam^{-n}/2) plus chains of P_n of size O(lam^{-n}) (G3 and B1 scale with the unit-interval increments
