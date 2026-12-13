@@ -194,8 +194,8 @@ So no case split on curvatures is needed.
 | Lemma B (x not on Q4^- of a T1+-placed member) | 11.18 (M53) | proved; R15 PASS |
 | input (a) (parent placement = one L-cell) | 11.18 (M48), `annals_r2_sym.py` | proved (identity); re-derived in `dt2b_sym.py` |
 | P1 / P2 (source triples are exact T4/T5 instances) | 11.5 | proved; R14 PASS (referee_16) |
-| P1m / P2m, φ, G_m = φ(G) | 11.11(a), 11.20; referee_17 secs. 1.2, 2.1 | proved; 11.20 under referee R20 (in progress) |
-| P3/P4 (G, the 12 faces, distinct ρ) | 11.7 (R14 PASS WITH FIX, FIX applied); 11.20 for mirror / unit-parent Q | proved; 11.20 under R20 |
+| P1m / P2m, φ, G_m = φ(G) | 11.11(a), 11.20; referee_17 secs. 1.2, 2.1 | proved; 11.20 refereed by R20: PASS WITH FIX (docs/referee_21.md). R20's corrected mirror transfer is (φ, M) with M(a, b) = (b − a, b) on L-coordinates. That is exactly the map derived and used here, so the mirror half of (S) is consistent with the corrected statement |
+| P3/P4 (G, the 12 faces, distinct ρ) | 11.7 (R14 PASS WITH FIX, FIX applied); 11.20 for mirror / unit-parent Q | proved; 11.20 R20 PASS WITH FIX; distinct ρ is a conclusion of (F2), per R20 sec. 3 |
 | 6.1-EDGE at level Q | 11.8-11.9 | proved; R14 PASS / R16 FIX applied |
 | (F2) "no vertex in 4 cells" | referee_17 sec. 1.1 (R16) | proved; independently checked by R15 (docs/referee_15.md sec. 10, PASS, two NITs) |
 | Q1's clockwise order (C4, 2, 3), stored labels | 11.5 P2 (derivation + VAL), referee_17 7.2 (proof from l.847) | proved (R16); also needed by P1 itself |
@@ -209,8 +209,17 @@ The induction hypothesis (Lemma 7.3 T2/T4/T5 at the smaller quadruples) enters o
 - Nothing in DT2(b) itself. The script is a complete check of finitely many identities, and the proof above covers
   every generic circle.
 - (F2): R15 has now checked it independently (referee_15 sec. 10, PASS). It is no longer an open input.
-- 11.20 (mirror / unit-parent P4) is under referee R20. If R20 FIXes it, the mirror and unit-parent half of (S)
-  inherits the fix.
+- 11.20: R20 gave PASS WITH FIX. Its lattice FIX is M(a, b) = (b − a, b), and (S) already uses this map.
+- **ROOT4** (R20 sec. 2.4: Q2 is the c0 = 4 root (C2; U, U', L) when c2 = 4). Neither (S) nor (L) assumes that Q2 is
+  not a root.
+  - (L) uses only identities in q's (v21, v32). These do not see Q2's type, and P2's T4 readings hold verbatim.
+  - That the triple is touching at a root Q2 is the IH base, which R21's `r21_root4.py` now closes.
+  - (S) applies only to generic Q. The root has a line parent, so a step with Q = root is TERMINAL and lies outside
+    DT2(b). `annals_succ` and `dt2b_val.py` classify it with the Ford terminals, since their test is "some parent has
+    curvature 0".
+  - For the consumers: W2 10.12's terminal "Ford" class therefore includes the c0 = 4 root. Whether the Ford-terminal
+    argument (EF-4) covers c = 4 is outside this line's scope.
+
 - DT2(b) says nothing about the terminal step. Termination, and Ford vs Diamond, are W2 10.12. DT1 is L27's.
 - Lemma (S)(ii) (T5 with s odd) is recorded, not used.
 
@@ -270,7 +279,21 @@ these would hit both. Everything else is independent:
 - the use of input (a) and Lemma B versus Q/S pieces;
 - the exclusion argument for reversed pairs.
 
-## 7. Files
+## 7. Even-s T4 rows: feasibility only (for L21 JC 2.34)
+
+This section is not proved here. A scratch run gives the following.
+- With only X's and Z's cells pinned (both are identities), the even-s types still have 2 or 3 candidate faces.
+- The data at c <= 600 (3,400 rows) shows the real successor is a function of (Q orientation, i, s), a 12-entry
+  table, and always one of those candidates. For Annals Q:
+  - i = 1: s = 0 -> (T1+, T1-@(0,1), T3-@0); s = 2 -> (T1+, T1-@(0,1), T3+@(0,1));
+  - i = 2: s = 0 -> (T1+, T1-@(1,1), T2+@(1,1)); s = 2 -> (T1+, T1-@(1,1), T2-@0);
+  - i = 3: s = 0 -> (T2+, T2-@(-1,0), T3+@(-1,0)); s = 2 -> (T2+, T2-@(-1,0), T3-@0).
+
+  Mirror Q gives the φ-images.
+- Choosing among the candidates needs Y's cell at x. That is exactly 11.18's open nesting lemma (c ⊆ Y, with
+  Y = T_Q ± v_i0 not an L-translate), whose one-level identities fail (M49).
+
+## 8. Files
 
 - `dt2b_sym.py`, `dt2b_sym.log`: the identity tables (S), (L), (C). `# RESULT PASS`, 73 checks. It runs in about 1.5 s
   and needs sympy.
