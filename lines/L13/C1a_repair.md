@@ -7,7 +7,13 @@ Task (orchestrator, 2026-12-13, about 3 hours): prove the statement the maximali
 
 First for Ford circles, all q; then for the general circles of Annals Lemma 10.5.
 
-**Outcome: not closed.**
+> **Superseded (2026-12-13, later):** Ford circles are closed for all q by referee 5's chain induction, written out in
+> `C1a_ford_repair.md`. **The "Lemma I fails for e < d, n >= 2" result below is withdrawn.** It was an artifact: the
+> staircase tests burned Iu (interior of the union of the copies), which contains copy-boundary crossing points that are
+> not interior to any copy. On Z (union of the copies' interiors) Lemma I and Step A pass in all 684 cases
+> (`repair/reconcile_stepA.py`; `C1a_ford_repair.md` sec. 0). The N and LL failures persist on Z, but neither is used.
+
+**Outcome (at the time): not closed.**
 * I prove a reformulation and a partial reduction.
 * I found a structural fact and an inductive family ("Ford staircases") for which the needed burning statement holds in
   every exhaustive test.
@@ -81,7 +87,7 @@ Exactly one of the two families overlaps; the other consists of disjoint "single
 | S0: consecutive copies agree on overlaps | **PASS** |
 | **S: every staircase S(Q, d, n) burns from its boundary** | **PASS** (also 417 chains with n <= 4, q < 22) |
 | **H: with the interiors of the single pieces held unburnt, everything else burns** | **PASS** |
-| I: with the singles *and* the interior of the overlapping family held, all interface points burn | **FAIL** for e < d, n >= 2 (128 cases); smallest **S(5, 3, 2) for 2/5** (4 points unburnt). Passes for e > d (all n) and for n = 1 |
+| I: with the singles *and* the interior of the overlapping family held, all interface points burn | **FAIL** for e < d, n >= 2 (128 cases); smallest **S(5, 3, 2) for 2/5** (4 points unburnt). Passes for e > d (all n) and for n = 1. **Withdrawn: artifact of the region Iu; passes on Z (`C1a_ford_repair.md` sec. 0)** |
 | N: "network first" (points on >= 2 piece boundaries burn with the rest held) | FAIL; smallest **4/7, n = 2** (n = 1 passes) |
 | LL: Lap = 1, 0, -2 at points on 2, 3, 4 piece boundaries | FAIL for n >= 2; smallest **1/3, n = 2** at (2, 2) (n = 1 passes: this is Annals Lemma 4.2) |
 
@@ -132,6 +138,9 @@ computations.
 ----------------------------------------------------------------------------------------------------------------------
 
 ## 6. Round 2 (orchestrator, 2026-12-13): copy-by-copy orders, web lines, locality
+
+(Superseded by `C1a_ford_repair.md`. The reduction below was built around the Lemma I failure, which was an artifact of
+the region Iu; see the note at the top.)
 
 Script `repair/ra2_checks.py` (log `repair/ra2_checks.log`): exact, Ford tiles q < 24, staircases with n = 2, 3, and the
 lookahead test with q < 19, n = 5. `repair/ra2_lib.py` reuses `repair_checks.py`'s machinery.

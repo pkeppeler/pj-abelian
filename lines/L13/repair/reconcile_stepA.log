@@ -1,0 +1,13 @@
+2/5, n = 2: (e, d) = (2, 3) |Z| = 31 |Iu| = 33 Iu \ Z = [(3, 5), (5, 3)]
+  pieces: [((0, 2, 0, 2), 'e'), ((3, 5, 3, 5), 'e'), ((2, 5, 0, 3), 'd'), ((0, 3, 2, 5), 'd'), ((6, 8, 6, 8), 'e'), ((5, 8, 3, 6), 'd'), ((3, 6, 5, 8), 'd')]
+  I on Iu leaves [(3, 4), (4, 3), (4, 5), (5, 4)]
+  I on Z leaves [] ; Step A leaves []
+reconcile_stepA.py: Ford q < 24, staircases n = 1..4
+  Iu \ Z nonempty (n >= 2) / empty (n = 1): 684 cases, PASS
+  I on Iu (round 1): 684 cases, 192 FAIL, first (2, 5, 2, 'e<d')
+  I on Z: 684 cases, PASS
+  Step A (referee 5): Z, all piece interiors frozen: 684 cases, PASS
+  S on Z: Z burns: 684 cases, PASS
+  H on Z: hold singles, rest burns: 684 cases, PASS
+  N on Z: network first: 684 cases, 108 FAIL, first (4, 7, 2, 'e>d')
+  LL on Z: Lap = 1, 0, -2 at points of Z on 2, 3, 4 piece boundaries: 684 cases, 171 FAIL, first (1, 3, 2, 'e>d')
