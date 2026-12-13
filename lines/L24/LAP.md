@@ -15,7 +15,7 @@ LaTeX. "Generic" = neither Ford (a parent is a line) nor Diamond (two unit paren
 
 | item | statement | status |
 |---|---|---|
-| W | Lap g_C = 1 on the web (the true half of Lemma 10.2) | [proved] given (M), the Moreover clause of Lemma 9.8 [cited], and the FD base cases [cited]; (M) in the form used is [cert] (generic circles) |
+| W | Lap g_C = 1 on the web (the true half of Lemma 10.2) | [proved] given (M) = Moreover clause of Lemma 9.8 WITH the hypothesis N̄(x) ⊆ T0 ∪ T0' (false as printed at seam ends, L23), used with the diagonal pair at triple points; (M) [cert] to 1500; its proof needs L23's diagonal lemma (S2), open |
 | F | **pair lemma** (corrected Lemma 10.2): for L/R/S-adjacent pieces, the global extensions differ by at most 1 at every neighbour of a common vertex, and agree across every edge whose two squares the pair covers. Implies L23's Lemma 10.2* | [cert] depth <= 2, c <= 300; depth 3, c <= 200 |
 | K2 | k = 2, x != cent: Lap g = 1, via a covering chain | chain existence [cert] c <= 600; the deduction [proved] |
 | J | at each junction (k = 3) and each c4 = 0 centre, some L/R/S pair of pieces bounds Lap g >= 0 through F | pair existence [cert] c <= 600; the deduction [proved] |
@@ -76,27 +76,38 @@ only: (i) Lap g_C = 1 on the web, and (ii) the k = 2 values inside Lemma 10.3. T
 **Theorem W (web) [proved, given (M) below and the FD base cases].** For every C ∈ B, Lap g_C = 1 on ∂T_C, hence on
 the web ∂T_C + Λ_C (Lap g_C is Λ_C-periodic by Lemma 10.1).
 
-(M) [cited: Lemma 9.8, "Moreover" clause; checked in chain form by machine]. For generic C0 and x ∈ T0 ∩ T0', with
-T0' = T0 + v_{i0} a neighbour in the tiling: N̄(x) lies in the union of a pair of proper ancestor odometers of
-h0, h0' which are left-lattice adjacent (c_i > 1), or of four cyclically left-lattice adjacent unit tiles (c_i = 1).
+(M) [Lemma 9.8 [l.otile], "Moreover" clause, WITH the hypothesis N̄(x) ⊆ T0 ∪ T0' added; cert]. For generic C0, a
+neighbour T0' = T0 + v_{i0} in the tiling, and x ∈ T0 ∩ T0' with N̄(x) ⊆ T0 ∪ T0': N̄(x) lies in the union of a pair of
+proper ancestor odometers of h0, h0' which are left-lattice adjacent (c_i > 1), or of four cyclically left-lattice
+adjacent unit tiles (c_i = 1).
+- As printed (without the added hypothesis) (M) is FALSE at the two ends of every seam T0 ∩ T0', where N̄(x) is not
+  inside T0 ∪ T0' (L23 REPORT.md sec. 3.3, d79637d: 12,504 points to c = 1500; smallest the Diamond circle c = 12,
+  w = 17+12i, u = v_10, x = (2,-1)).
+- With the added hypothesis it holds at all seam points to c = 1500 (L23 `annals_moreover.py`) [cert], and in chain
+  form at every web point of every generic circle (`thickweb.py`; logs `thickweb_400.log`, `thickweb_1500.log`).
+- The published one-sentence justification does not prove it. The missing step is L23's diagonal lemma (S2): at
+  each seam point with N̄(x) ⊆ T0 ∪ T0', some touching pair of string tiles (one per side) has squares on a common
+  diagonal at x. (S2) is open (sec. 8). Lemma 9.7's i = 2 case and "interior string tiles are proper ancestors" are
+  [cited] (asserted in Annals, not proved there).
 
-*Proof of W.* Induction on c.
+*Proof of W (given (M) in the hypothesised form).* Induction on c.
 - c = 1: C = (1, 1+2z), A_C is integral, g_C is the integer quadratic form of A_C plus an affine function (L23's BASE
   check), so Lap g_C = tr A_C = 1/c = 1 everywhere.
 - FD circles: Lemma 4.2 (Ford: Lap = 1 on ∂[0,q]^2, the tile boundary) and Lemma 4.6 (Diamond: Lap = 1 on
-  T_k \ T_k') [cited]. (These are the sec. 4 formulas; the sec. 9-10 construction for FD circles agrees with them in
-  every case computed: L23 annals_odo WEB check, c <= 1500.)
-- Generic C0, x ∈ ∂T0: since T0 + Λ is a tiling and its neighbours are T0 ± v_{i0} (Thm 7.4 and (T3) of Lemma 7.3
-  [cited]), x ∈ T0 ∩ T0' for a neighbour T0'. By (M) and Lemma 0, a chain of a circle C' with c' < c0 covers N̄(x).
-  Every member containing x lies in T0 or in T0', and x ∈ ∂T0 ∩ ∂T0', so x is on the boundary of that member.
-  Lemma 2 and W(C') give Lap g(x) = 1. ∎
-
-*Caveat on (M).* Annals justifies (M) in one sentence ("c_i > 1 implies no vertex lies in 4 tiles of a T_i +
-Λ_{C_i} tiling"). That sentence does not show that the neighbours of x lie in string tiles. The machine check
-`thickweb.py` searches all pieces of T0 and of its six neighbours for a chain covering N̄(x) with x on a member's
-boundary: found at **every web point of every generic circle with c <= 400** (log `thickweb_py_400.log`); at FD
-circles it fails at some points (1412 of 3552 to c = 150), which the FD base case covers. L23 is line-checking sec. 9;
-this is the point to look at.
+  T_k \ T_k') [cited]. (The sec. 9-10 construction for FD circles agrees with these in every case computed: L23
+  annals_odo WEB check, c <= 1500.)
+- Generic C0, x ∈ ∂T0. T0 + Λ is a tiling by discs in which each tile meets exactly the six tiles T0 ± v_{i0}, and
+  for c0 > 1 no vertex lies in four tiles (Thm 7.4 and (T3) of Lemma 7.3 [cited]). So x lies in two or three tiles,
+  and each tile's squares at x form one arc (tiles are discs).
+  * Two tiles A, B (x interior to a seam): all four squares at x lie in A ∪ B, so N̄(x) ⊆ A ∪ B.
+  * Three tiles (x an end of a seam, i.e. a triple point): the squares split 2, 1, 1 among A, B, C, with A owning two.
+    Take the "diagonal pair" (A, B), dropping a one-square tile C. Each edge at x of C's square is shared with a
+    square of A or of B, so all four neighbours of x are vertices of squares of A ∪ B: N̄(x) ⊆ A ∪ B. (These are the
+    points where (M) as printed fails; this is why the pair must be chosen.)
+  In both cases A and B touch, so they differ by some ±v_{j0} and are left-lattice adjacent. After a translation by an
+  element of Λ (Lap g is Λ-periodic), (M) applies to (A, B, x). By (M) and Lemma 0, a chain of a circle C' with
+  c' < c0 covers N̄(x). Each member containing x is a proper ancestor tile of A or of B, and x ∈ ∂A ∩ ∂B, so x is on
+  that member's boundary. Lemma 2 and W(C') give Lap g(x) = 1. ∎
 
 **Lemma 10.2-GA (pair form, corrected) [cert].** Let p1, p2 be pieces (levels 0-2 around T0, as in L23's
 annals_web.py) related by L, R or S adjacency, x ∈ T(p1) ∩ T(p2) interior to T0, y ∈ N(x). If both squares along the
@@ -113,7 +124,7 @@ covers the missing square). That is why no pair-level rule gives Lemma 10.3 at k
 
 **K2 (the k = 2 case of Lemma 10.3) [cert; deduction proved].** For generic C0 and x ∈ int T0 with k(x) = 2,
 x ≠ cent(T0): a chain of the hierarchy of T0 (pieces of one smaller circle with one global extension) covers N̄(x), with
-x on the boundary of a member. Hence Lap g(x) = 1 by Lemma 2 and W. `thick.py 600` (log `thick_py_600.log`). The same
+x on the boundary of a member. Hence Lap g(x) = 1 by Lemma 2 and W. `thick.py 600` (log `thick_600.log`). The same
 search finds **no** covering chain at any k = 3, k = 4 or centre point (where Lap < 1), as it must.
 
 Which chains occur (`thick.py 150 compose`): at an S-adjacent seam T_i^±|T_j^∓, the parent-circle subtile together with

@@ -90,3 +90,13 @@ the remaining gap: Lemma 9.6 does not let us decompose h (the parent-circle tile
 ### Runs (generic circles; FD are Annals sec. 4)
 thick 600: all 21,672 k = 2 points have chains, no junction/centre does. thickweb 400: all 33,904 web points.
 pairs depth 3, c <= 200: no failure. Larger runs: runall.sh / runall2.sh (thick, thickweb to 1500; k3pair to 600).
+
+### Changes after orchestrator notes (L23 d79637d, L21 d2d7b8c), for referee 12
+- LAP.md sec. 2, (M) and the proof of W rewritten: (M) is now stated WITH the hypothesis N̄(x) ⊆ T0 ∪ T0' (false
+  without it at seam ends, L23). W's proof handles seam ends (triple points of the tiling) with the diagonal pair:
+  the tile owning two squares at x plus one of the one-square tiles. The proof of (M) needs L23's diagonal lemma
+  (S2), which is open and assigned to L24.
+- Sec. 5 (CNT): L21's Mass Lemma (lines/L21/R2_upper.md sec. 4) proves Σ_period P = 1 by Euler's formula, so the
+  count (*) is no longer a separate input. With it, the sec. 6 reduction needs the one-sided bound at EVERY k >= 3
+  point and at the centre when it is a k >= 2 point (L21's Route B). Secs. 3-6 are otherwise unchanged.
+- Split: L24 keeps K2 chain existence / (S2); L21 takes the junction lower bound.
