@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:15Z (L15 1cb23e5, imported as files): literature follow-up tests on the exact patches
+
+- **Rank-one interfaces (DSC):** 540 of 3971 adjacent different-Hessian pairs have rank-one jumps. For those, the
+  boundary direction matches ker(A_i - A_j) within 5 deg in 345/540, but only 55/540 are straight to one cell.
+  [measured, W = 4800..4804, 9600]
+- **Strings:** dbeta between adjacent sub-pieces is primitive in 1508/1724 pairs and exactly twice primitive in 216;
+  no higher multiples. The crease lies within 5 deg of the line perpendicular to dbeta in 1721/1724 (CPS kink
+  direction). [cert]
+- **Recurrence of periodic extensions (Bou-Rabee):** circle patterns 30/30 recurrent, band 1/1, tangency points
+  144/145. "Other" Hessians: 41/51 NOT recurrent. So most non-circle patches only exist inside their surroundings.
+  [cert per box, N = 150, 300]
+- **For the exact switch row (L16):** these rules fix the axis defect rows only given the neighbouring sub-pieces'
+  integer data, which is the unpredicted contact data. So L15's rules don't give c(W).
+- Imported as three files without branch history (same reason as the 0ebddd1 import: a 3.8 MB blob in L15's history).
+
 ## 2026-12-13 17:14Z (L14 e924a7a, L16 d807f37): pre-registered caps at 19200/24000/28800; comparison lemma
 
 - **L14 pre-registration (committed 16:46Z, before the 19200 verification finished):** caps 13084 (W = 19200),
