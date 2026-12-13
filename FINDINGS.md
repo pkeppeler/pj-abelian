@@ -105,7 +105,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   [cert]; 1500 runs in progress.
 - **Negative (killed):** boundary-string chains alone cover only 288 of 912 S-adjacent seams; R-pair differences are
   not staircases (osc about 2.1); an S-adjacent tile is not a piece of the adjacent tile's own tiling.
-- **Rerun from a clean copy:** k3pair 150, sginherit 300, pairs depth 3 to 200, thick 600: running; result to follow.
+- **Rerun from a clean copy:** k3pair 150, sginherit 300, pairs depth 3 to 200, thick 600: all four identical to the committed logs.
 
 ## 2026-12-13 17:10Z (L23 d79637d, merged): the Annals clause behind "Lap = 1 on the web" is false as stated and unproved as amended
 
