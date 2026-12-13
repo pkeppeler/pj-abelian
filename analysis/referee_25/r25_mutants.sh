@@ -1,13 +1,13 @@
 #!/bin/bash
-# R24 (referee_25): mutants of pchain_check.py and of a cited input, on a clean archive. Usage: bash r25_mutants.sh K
-K=${1:-600}; R=$(cd "$(dirname "$0")" && pwd); W=$(mktemp -d); cd "$R/../.." && git archive HEAD lines | tar -x -C "$W"
+# R24 (referee_25): mutants of pchain_check.py and of a cited input, on a clean archive. Usage: bash r25_mutants.sh K [REV]
+K=${1:-600}; REV=${2:-HEAD}; R=$(cd "$(dirname "$0")" && pwd); W=$(mktemp -d); cd "$R/../.." && git archive $REV lines | tar -x -C "$W"
 export PYTHONDONTWRITEBYTECODE=1
 run() { # name file sed-expr
   rm -rf "$W/m"; cp -r "$W/lines" "$W/m"; sed -i "$3" "$W/m/$2"
   if cmp -s "$W/lines/$2" "$W/m/$2"; then echo "== $1: SED DID NOT APPLY"; return; fi
   (cd "$W/m/L27" && python3 pchain_check.py $K > "$W/$1.log" 2>&1); rc=$?
   echo "== $1: pchain_check exit $rc; diff lines vs unmutated: $(diff "$W/base.log" "$W/$1.log" | grep -c '^[<>]')"
-  grep -E "signs same|row types used|UNMATCHED|terminal'|NOT REACHED|Traceback|Error" "$W/$1.log" | head -6
+  grep -E "^RESULT|signs same|row types used|UNMATCHED|terminal'|NOT REACHED|Traceback|Error" "$W/$1.log" | head -6
   python3 "$R/r25_gate.py" "$W/$1.log" | tail -3
 }
 (cd "$W/lines/L27" && python3 pchain_check.py $K > "$W/base.log" 2>&1); echo "== base exit $?"; python3 "$R/r25_gate.py" "$W/base.log" | tail -1
