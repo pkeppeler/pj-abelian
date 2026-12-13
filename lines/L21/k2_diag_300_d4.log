@@ -1,0 +1,6 @@
+k2_diag.py: K = 300, depth <= 4, generic circles only
+  descent ends at L-pair: DIAG from a related diagonal pair: chain reached (L, or identical extensions): 8206
+  descent ends at L-pair: some DIAG run reaches L: True: 1352
+  double junction: DIAG from a related diagonal pair: chain reached (L, or identical extensions): 7454
+  double junction: some DIAG run reaches L: True: 1064
+RESULT: PASS
