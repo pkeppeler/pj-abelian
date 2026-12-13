@@ -565,10 +565,11 @@ exits individually anyway.
   The chain route makes that formula unnecessary if CH is proved, since it gives the value 0 directly.
 - **Circularity.** None. SG-CH uses SG only at strictly smaller circles, and CH has no odometer content. W, K2, MT0,
   Lap g at U, F, SE, |D| <= 1: none is used.
-- **Relation to (M).**
-  - At web points x with N̄(x) inside two tiles, an (M)-chain covering N̄(x) has a member owning each of T's squares
-    at x, hence in S's tower, and covers y. So **(M) in chain form, plus N = 0 on the path, implies CH** there.
-  - The only extra case is the triple-point corners (360), where the per-exit form is needed.
-  - So for L25: (M) in chain form already covers 14,712 of the 15,072 SG configurations (all but the 360 triple-point
-    corners, where CH holds per exit but no single chain covers both exits). The per-exit extension at triple points
-    is the only new combinatorial ask.
+- **Relation to (M).** CH is weaker than (M) in chain form in one way and different in another.
+  - Weaker: CH needs the chain to cover only x and the exit, not all of N̄(x).
+  - Different: CH needs a member in S's tower at x. (M) only covers vertices, so its members need not own T's square
+    at x.
+  - Data to c = 300: of the 14,712 configurations reached by one chain covering x and all exits, that chain also
+    covers all of N̄(x) in 12,928 and does not in 1,784.
+  - The 360 triple-point corners need the per-exit form.
+  - So CH is a separate combinatorial ask for L25, close to but not implied by (M) as certified.
