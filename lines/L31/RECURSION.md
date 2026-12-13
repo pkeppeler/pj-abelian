@@ -292,6 +292,23 @@ piece).
 * Does a 4-contact gap piece over-determine the ladder? Example: the trace-1/12 piece T touching P0, P1, Q(1/2) and
   Q(1/3). Inconclusive (see w600_overdet.py): branch ambiguity, and T touches a different Q(1/2) version than the one
   generated from (wall, P0, P1). Deciding it needs the version/defect combinatorics, which L29's system has.
+* **Where the wrong P1 members are pinned** [cert at W = 600 and 1000] (`farpin.py`; answers L29/orchestrator).
+  - Domain: the lattice points owned by the true P1 sub-patches.
+  - Each candidate slope in a window (5 x 7 around the main sub-patch) is placed at its least admissible constant
+    e* = max_D(rho - a x - b y).
+  - Every wrong candidate binds within 3 cells of one of P1's OWN contacts: the P0-P1 cusp, the P1-Y1 rung, or the
+    wall touch.
+    - W = 600: cusp 6, rung 14, wall 9.
+    - W = 1000: cusp 10, rung 14, wall 5.
+  - Exceptions are candidates tying along a kink line between two true sub-patches:
+    - W = 600: two candidates touch a 44-cell segment X ~ 125, Y 92..136 that starts at the rung point;
+    - W = 1000: (-497, -324) touches the 301-cell kink line between (-497, -325) and (-497, -323).
+  - The P1-P2 cusp never binds.
+  - Reading: L29's "far end" pin is the rung contact with Y1 (or the wall touch), i.e. the piece's next contacts.
+    So each level's members are cut off by its own contacts: cusp with the shallower piece, rung, wall. That is local
+    in the ladder index.
+  - Caveat: this domain (union of true sub-patches) already encodes the answer. The test shows where the wrong
+    members fail, not that the domain can be built without knowing the answer.
 * Remaining candidates for the missing equation per level:
   - integrality of the generated Farey pieces (rational solutions with denominators q^2 must be compatible with the
     periodic part's residues);
