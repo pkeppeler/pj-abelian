@@ -708,6 +708,37 @@ lands on a locally determined value; a proof must show why the long branches can
 - dev(U) = (A_U)_ee - Δ_ee g(x) (UL2'). So the statement is Δ_ee g(x) >= (A_U)_ee at junctions.
 Not proved.
 
+### 8.8 (A2) reduced to (A1) plus a combinatorial chain statement
+
+**(JC) junction chain [cert].** At every junction x of a generic tile and at the c4 = 0 centre, with A, y and e as in
+sec. 8.7: some piece P strictly below A on A's tower at x (x, x - e ∈ T(P), y ∉ T(P)) lies in one chain with a piece Q
+containing x and y, i.e. G_P = G_Q (same circle, identical global extension; e.g. via Lemma 0).
+`junit_tc.py 300` (log `junit_tc_300.log`): all 1,152 junction (x, y) and all 52 centre (x, y). c <= 600:
+`junit_tc_600.log` (run in progress). (JC) is purely about tiles and adjacency (no odometer values), like K2.
+
+**Theorem [proved, from (A1) = SG at generic tiles, FD-SG, (JC)].** At every junction and c4 = 0 centre,
+dev(A) ∈ {0, 1}; hence (LB) holds there.
+*Proof.*
+- dev(P) = G_P(y) - g(y) = G_Q(y) - g(y) = 0, since y ∈ T(Q).
+- Telescope from A down to P: each level T^l of the chain A ⊃ ... ⊃ P is an SG configuration at x for the tile T^l
+  (y ∉ T(A) ⊇ T(T^l), so x ∈ ∂T^l; T^l owns at most two squares at x). Each step contributes 0 at a generic level
+  (SG) and FD-SG's ε at an FD level.
+- So dev(A) = dev(P) + N_{A→P}(x, y) = N_{A→P}, and N_{A→P} <= 1 (sec. 8.7: one Ford run; a Ford split at x leaves x a
+  corner). So dev(A) ∈ {0, 1}.
+- Lemma 1 for A (x ∈ ∂T(A), one exit y) gives Lap g(x) = 1 - dev(A) >= 0, which is (LB) at x. ∎
+
+**Non-circularity.** The inputs are:
+- SG for the tiles T^l on A's tower: these are smaller circles than C0, statements at x ∈ ∂T^l about their own odometers;
+- FD-SG [proved from sec. 4 formulas];
+- N <= 1 [proved, tile geometry];
+- (JC) [combinatorial].
+None uses Lap g_{C0} at U + Λ, nor F, SE or |D| <= 1 at x. The unit-level comparison UL2 and the slope differences of
+sec. 8.7 are not needed at all on this route. (Data: N_{A→P} = 1 at every case, so dev(A) = 1 and Lap g(x) = 0, as
+Lemma 10.3 says.)
+
+**Status.** (A2) ⟸ (A1) + FD-SG + (JC). The analytic core is (A1) alone; (JC) joins K2 and (M) as a chain-existence
+statement (L25's domain).
+
 ## 9. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
