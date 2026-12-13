@@ -1235,6 +1235,39 @@ circles. So the 208 edge failures of sec. 10.10 are all covered, for every k.
   tiles and odometers of sec. 4 (identified with Def. 9.3 symbolically, sec. 9.6).
 - Diamonds and c = 4: [proved] (this section).
 
+### 10.13 M17: Lemma 9.6 at Ford circles c > 4 [proved given the cited layout; layout cert] (`annals_96ford.py 1500`, log `annals_96ford_1500.log`)
+- **Structure first.** The edge-contact 9.6 pairs at all 896 Ford circles with 4 < c <= 1500 fall into exactly 4 layout
+  signatures: line in slot 3 or slot 2 (mirror images), each with second parent Ford or unit. Within a signature, the
+  labelled pair list and the relation found are identical for every circle.
+- **Reduction to sec. 9.3 [proved].**
+  - With the line in slot 3, the quadruple is in Annals' normalisation: C1 = q.P[0] youngest, C2 a parent of C1,
+    C3 = the line a parent of C2 (checked).
+  - Under the labels of `annals_96sym.py` (S-placement (C_i, s) = R_i^{(s+1) mod 4}; subodometer (j, ±) = T_j^±; right-
+    neighbour subtiles = R_j^t by e.leftdecomp), every Ford edge pair is one of the pairs 96sym proves:
+    - R-part: the 8 placements R_1^t, R_2^t, each S-adjacent to h0. 96sym proves this for all 12.
+    - S-part: the 10 figure T-R pairs not involving the line (T_3, R_3^t). The relation on the real circle is
+      exactly 96sym's: L for (R10,T1-), (R11,T1-), (R12,T1+), (R13,T1+), (R20,T2-), (R22,T2+); S for the other 4.
+  - 96sym's identities use only Lemma 5.1(a)-(c) in the basis {v21, v32, a21, a32}. These hold for proper quadruples
+    with a line (sec. 5, corrected base; [cert] L72/L101). For a unit C2, the L relation is R14-5's unit
+    left-lattice adjacency (sec. 10.11).
+  - So for every Ford circle in this normalisation, 9.6's conclusion holds for these pairs as an identity.
+  - Line in slot 2: the mirror (sec. 5 conjugation, as Annals uses it). Swapping slots 2 <-> 3, sending s -> 3 - s and
+    reversing the right-lattice orientation maps it onto the slot-3 case, verified pair by pair on all 448 such
+    circles.
+- **Completeness (COMP) [cert to 1500].** The Ford edge-pair list equals the figure list minus the line pairs, in all
+  896 circles. This is the Ford case of Lemma 7.3's T6. Lemma 7.3's statement covers Ford circles; its proof
+  delegates them to sec. 4 ("already addressed"). So it has the same footing as generic T6: [cited], plus [cert] here.
+  A self-contained proof would derive the layout from the explicit Ford blocks (sec. 4; L21 P1 sec. 3.2). Not written.
+- **Corner contacts** at Ford circles (the 7,184 9.6 failures of sec. 10.10) are irrelevant for otileR [proved,
+  10.10].
+- **Conclusion for Lemma 9.6 as otileR uses it.** Every circle is now [proved] given the cited T6 layout (generic and
+  Ford):
+  - generic: secs. 9.3, 10.10;
+  - Ford c > 4: this section;
+  - Diamond, all k, and Ford c = 4: sec. 10.12, which needs no layout citation (the SEP/SHAPE argument).
+- **Not done (requested for L26/L27):** a standalone lemma describing where a Ford block's decomposition seam meets
+  ∂F. The COMP data above (which subtiles of F touch which neighbour placements) is the raw input. Flagged as next.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1283,6 +1316,7 @@ circles. So the 208 edge failures of sec. 10.10 are all covered, for every k.
 | `annals_96fd.py K`, `annals_96fd_1500.log` | Lemma 9.6 pairs by kind, conclusion, contact type, compatibility (L25's counterexample, independent code) | 1500: 1 min |
 | `annals_unitL.py`, `annals_unitL.log` | R14-5: unit-odometer left-lattice adjacency, BASEA, compatibility (sympy) | seconds |
 | `annals_96diamond.py K`, `annals_96diamond_1500.log` | Lemma 9.6 at Diamond circles for all k: AFF (sympy), PAT, REL, NOREL, SEP, SHAPE | 1500: 16 s |
+| `annals_96ford.py K`, `annals_96ford_1500.log` | Lemma 9.6 at Ford c > 4: edge pairs mapped to the 96sym identities (RMAP, SMAP), layout = figure minus line pairs (COMP) | 1500: 24 s |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
