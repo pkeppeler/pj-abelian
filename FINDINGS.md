@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:19Z (L21 2777641 + orchestrator synthesis): the whole remaining gap is one seam-end comparison
+
+- **L21 K3 milestone 1 (lines/L21/K3.md): K3 NOT proved.**
+- **Count (*):**
+  - |T1+ ∩ T1-| = c4 [proved].
+  - Σ_W (k - 2) = 4 [proved].
+  - At the centre: k <= 1 if c4 > 0, and k ∈ {2, 4} if c4 = 0 [proved].
+  - Still [cert] only: no W point with k >= 4, and k(cent) = 2.
+- **Locations [cert c <= 600, 840 circles x 4 points]:** the four k = 3 points are the triple points of the four
+  internal faces of the tilde triangulation, of two types (I: {T1+, T1-, Tj}; II: {T1^σ, T2^τ, T3^-τ}). At each one,
+  a subtile S owns two adjacent squares and S1, S2 own one each.
+- **Reduction [proved given W]:** Lap g(x) = 1 - Δ with Δ = G_S(y) - g(y) across the S1|S2 seam end. This is
+  L24's 6.2 identity (Δ = -D), so (K3+) needs only Δ <= 1. Δ = 1 at all 3360 points to c <= 600 [cert].
+- **Obstacle:** Δ compares two global extensions across a seam END, where the pair data does not decide the value.
+- **Synthesis (orchestrator):** (S2) on the web (L23/L24), the stalled half of the induction for F (LAP sec. 8)
+  and Δ <= 1 at internal triple points (L21) are three faces of one obstacle: a one-step comparison of global
+  extensions across a seam end.
+- **Plan:**
+  - L21 and L24 agree on one statement (SE) that implies all three, recorded identically in both files.
+  - L24 attacks (SE) via the diagonal lemma / boundary strings.
+  - L21 attacks it by descent, an induction on circles through the touching triple one level down.
+- **Query to L21:** K3.md says that with MT0 "it suffices to exclude Δ = 0 at one class". That step appears to also
+  need Δ <= 1. L21 is checking it.
+
 ## 2026-12-13 17:17Z (L23 f16e823): Annals Lemma 7.3 and Thm 7.4 line-checked to c <= 1500
 
 - **Statements [cert], all 4024 circles 1 < c <= 1500** (`annals_tiles73.py`, 4 shards of about 11 min each), all
