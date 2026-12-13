@@ -21,15 +21,21 @@ low-moderate (part rests on a long published proof not checked here) / moderate 
 **New risk (2026-12-13, under audit by referee 10):** L23 reports that Annals Lemma 10.2 is false as stated and that
 the proof of Lemma 10.3 is invalid in three of four cases (`lines/L23/`). The statement of Lemma 10.3 holds for
 c <= 1500 (three implementations). If confirmed, both (a1) (Lap g_C <= 1) and the Laplacian pattern used for (a2)
-rest on a broken proof for general circles; repair line L24.
+rest on a broken proof for general circles; repair line L24. Referee 11 (`docs/referee_11.md` sec. 3) shows that
+(a2) uses only the LOWER bound Lap >= 3 - k - 1[cent] (L24's R3) and Lap >= 1 on the web; Lap <= 1 matters only
+for (a1).
 
-**Largest remaining risk:** C1(a)(a2), maximality of the Annals odometers, for the infinitely many non-Ford,
-non-diamond circles not certified (Annals Lemma 10.5). L20's replacement (Lemma A, Theorem R) was refereed by
-referee 8 with no fatal error (`docs/referee_8.md`); it reduces (a2) to layout properties G1-G5 of chains of tiles, open
-in general (lines L21, L22) and certified to c <= 1500, with (a2) itself certified to c <= 600 by two independent
-odometer checks. The Annals inputs it still cites (Lemma 7.3, Thm 7.4, secs. 8-9, Lemmas 10.1-10.3) are being
-line-checked (L23). Annals Lemma 4.4 is no longer used for (a2): Lemma BR' (`analysis/recurrence/LEMMA_BR.md`,
-after Bou-Rabee 2024; refereed by referee 8b) needs only finite stable sets. The published proof has a genuine gap
+**Largest remaining risk (revised after referee 11): Annals Lemma 10.3 (above), not (a2)'s structure.** C1(a)(a2),
+maximality of the Annals odometers, now has a refereed proof for every circle given cited Annals inputs:
+- L20's Lemma A and Theorem R (referee 8);
+- L21's P1 (referee 9), P2 and P3 (referee 11, PASS WITH FIXES, no fatal error);
+- Lemma BR' (referee 8b), which needs only finite stable sets.
+
+The cited inputs are listed in `docs/referee_11.md` sec. 3: Lemma 7.3 and its proof claims, Thm 7.4, the sec. 9
+restriction, the lower bound of Lemma 10.3, Lap >= 1 on the web, Lemma 10.1 and the growth of g_C. L23 is
+line-checking them. Lemma 10.1 is correct; the web remark is correct after a small fix; Lemma 7.3 and Thm 7.4 are in
+progress. (a2) itself is certified to c <= 600 by two independent odometer checks. Earlier history:
+The published proof has a genuine gap
 (`lines/L13/C1a_followup.md`). For Ford circles the gap is closed for all q (`lines/L13/C1a_ford_repair.md`, chain
 induction of referee 5; refereed by referee 7, ac3e9ee). Diamond circles: direct proof in `analysis/diamond_orch/DIAMOND.md`
 (orchestrator, 5b4cb5b; refereed by referee 7 part D, 29b20dd, which also proves its Lemma 4.5/4.6 inputs for all k). The lower bound of the Main Theorem

@@ -7,8 +7,10 @@ independently by the orchestrator with an identical log (not Lean); **written** 
 named lines, listed for the referee in sec. 7); **cited** a published statement (C1-C3). Older tags [proved] in secs. 1-3
 mean "written, with every inequality, and refereed" (referee 1 on NOTES secs. 1-3, referee 2 on this file).
 
-**Status of the whole (revised 2026-12-13): the upper bound is complete on the trust base; the lower bound is
-conditional on one cited input whose published proof has a gap.** Written steps refereed by referee 3a
+**Status of the whole (revised 2026-12-13, after referee 11): both bounds are complete on the trust base, and every
+step we wrote is refereed (referee 11's minor fixes to P2/P3 pending). One cited input, Annals Lemma 10.3, has a published proof that L23 reports invalid (under
+audit by referee 10; repair by L24). The lower bound uses only its lower half (Lap >= 3 - k - 1[cent]). The upper
+bound uses Lap <= 1. Both halves are [cert] to c <= 1500.** Written steps refereed by referee 3a
 (`docs/referee_3a.md`), certificates audited by referee 3b (`docs/referee_3b.md`); all their findings closed. This is
 conditional on the trust base of sec. 0.1, not "proved" unconditionally.
 * Upper bound h_inf <= h (switch ratio <= 2h): every input is Lean, cert, written or cited. It uses C1(a) only through
@@ -30,16 +32,41 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
   * **Diamond circles, all k: proved and refereed** (`analysis/diamond_orch/DIAMOND.md`; referee 7 part D, 29b20dd).
     A direct extremal argument on the explicit interior Laplacian, as Annals Prop. 4.7 indicates; referee 7 proved
     the Lemma 4.5/4.6 inputs for all k. With Lemma BR' (below) nothing else from the Annals is used for (a2).
-  * **All other circles (update 2026-12-13, unrefereed): L21 closes the reduction.** P1 (`lines/L21/P1_single_tiles.md`,
-    |X| <= 2, so single-tile G5), P2 (`P2_stepB.md`, every cluster is a chain with the interval property, from the
-    cited single-tile statement (K1)) and P3 (`P3_chains.md`, Lemma L: chains localize to their copies, so Lemma A for
-    chains follows from single tiles). With Theorem R and Lemma BR', (a2) then holds for **every** circle of the
-    band packing, given only cited Annals inputs: Def. 7.1, Lemma 7.2, Lemma 7.3 T1 and the proof claims
-    c.doubledecomp, c.applytop, and the edge part of c.isolatetwin; Props. p.fordlattice, p.diamondlattice; Thm 7.4;
-    Lemma 10.1; Lap = 1 on the web; the Lemma 10.3 pattern (lower-bound direction) with the sec. 9 restriction.
-    Referee 9 passed P1 (`docs/referee_9.md`, 2b3e993: holds as stated, minor fixes only); referee 11 audits P2 and P3. L23 line-checks the cited inputs. The Lemma 10.3 pattern's
-    published proof is reported invalid (L23; referee 10 auditing; L24 repairing). All certificates reproduced by
-    the orchestrator to c <= 1500.
+  * **All other circles (update 2026-12-13, refereed): L21 closes the reduction.**
+    - The proof:
+      - P1 (`lines/L21/P1_single_tiles.md`): |X| <= 2, so G5 holds for single tiles.
+      - P2 (`P2_stepB.md`): every cluster is a chain with the interval property. This follows from the cited
+        single-tile statement (K1).
+      - P3 (`P3_chains.md`): Lemma L, chains localize to their copies, so Lemma A's conclusion for chains follows
+        from single tiles.
+      - With Theorem R (run on Lemma A's conclusion) and Lemma BR', (a2) holds for **every** circle of the band
+        packing.
+    - Refereed:
+      - Referee 9 passed P1 (`docs/referee_9.md`); its fixes are applied in 4c808f4.
+      - Referee 11 passed P2 and P3 with fixes (`docs/referee_11.md`). It found no fatal error, and its independent
+        recursion (`analysis/referee_11/ref11_chains.py`) checks every step to c <= 1500. Its fixes, mostly wording,
+        are with L21.
+      - L22 proved the same localization conclusion by a different route, as a cross-check. Its two non-overlap
+        conditions are certified to c <= 1500 but not proved for all c.
+    - Cited Annals inputs (referee 11 sec. 3):
+      1. Def. 7.1, Lemma 7.2, Lemma 7.3 T1.
+      2. The proof claims c.doubledecomp, c.applytop and the edge part of c.isolatetwin; p.fordlattice;
+         p.diamondlattice with the sec. 5 symmetry reduction.
+      3. Thm 7.4.
+      4. The sec. 9 subodometer restriction.
+      5. The **lower bound only** of the Lemma 10.3 pattern: Lap >= 3 - k - 1[cent].
+      6. Lap >= 1 on the web.
+      7. Lemma 10.1.
+      8. Existence of g_C with growth <= q_{A_C} + o(|x|^2).
+    - Not needed for (a2): Lap g_C <= 1, the equality case of Lemma 10.3, Lemma 4.4, and the infinite-X reductions.
+    - Status of the cited inputs (L23 line-check, unrefereed):
+      - Lemma 10.1 is correct.
+      - Lap = 1 on the web: correct with a fixable gap in Lemma 9.5's "Moreover" clause.
+      - Lemma 9.6's adjacency claims are certified to c <= 1500.
+      - Lemma 7.3 and Thm 7.4 are being checked.
+    - **The weak point:** the published proof of item 5 is reported invalid (L23; referee 10 auditing). L24 is
+      repairing exactly that bound (its R3). Its statement is certified to c <= 1500.
+    - All certificates were reproduced by the orchestrator to c <= 1500.
   * **All other circles (before L21): open, reduced and refereed.** L20 (`lines/L20/general_repair.md`) proves a general Step A
     (Lemma A) and Theorem R: (a2) follows from layout properties G1-G5 of the clusters of Annals tiles that the
     recursion produces. Referee 8 (`docs/referee_8.md`, 8edcb93) found no fatal error (Lemma A PASS; Theorem R and the

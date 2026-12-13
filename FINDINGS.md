@@ -4,6 +4,50 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:39Z (referee 11, 3a31fe3, merged): L21's chain proofs P2 and P3 hold; (a2) needs only the lower bound of Lemma 10.3
+
+Referee 11 (`docs/referee_11.md`, `analysis/referee_11/`). No fatal error.
+- **P2 (every cluster is a chain with the interval property): PASS WITH FIXES.**
+  - The derivation of K2, K3 and IP from (K1) is correct, and IP propagates to the child chain.
+  - The induction is well founded and covers every cluster type, and the groups match L20's table.
+  - (K1) is exactly what c.doubledecomp plus c.applytop give in the general case of Lemma 7.3's proof. Ford and
+    diamond circles are excluded there and handled by P1.
+  - Fix 1.1 (minor): one missing line for a piece that is a sub-piece of two copies. The rest is wording.
+- **P3 (Lemma L, chains localize; Lemma A'): PASS.**
+  - Theorem R's Z is the union of the copies' interiors. By machine this matters: int(union V) minus union int V has
+    189,384 points to 1500.
+  - "Ambient Lap = copy pattern" needs only the sec. 9 restriction.
+- **Overall chain: PASS WITH FIXES.**
+  - 3.1: the corollary should say that Lemma A's conclusion holds for every cluster, which is all Theorem R's proof
+    uses, not that "Theorem R's hypotheses are met" (G2/G3 for chains are not proved).
+  - 3.2: P3 sec. 4 still cited Annals Lemma 4.4, which needs Lap <= 1; switch it to Lemma BR'.
+- **The headline: (a2) uses Lemma 10.3 only through its lower bound**, Lap >= 3 - k - 1[cent], plus Lap >= 1 on the
+  web.
+  - Lap <= 1, the equality case, Lemma 4.4 and the infinite-X reductions are not needed.
+  - Reason: Lemma A uses Lap only through d = 3 - s - Lap, the lower bound gives d <= d_rule, and referee 8's
+    analysis of d_rule is purely combinatorial.
+  - So the lower half of the main theorem is affected by L23's report only through L24's R3 and the sec. 9
+    restriction. The upper half (a1) needs Lap <= 1 (R2).
+  - Full input list: referee 11 sec. 3, items 1-8. Item 8 (existence of g_C with quadratic growth) was missing from
+    P3's list; it follows from Lemma 10.1, which L23 found correct.
+- **Certificates: PASS.**
+  - p2/p3 at 1500 reproduce exactly on both backends.
+  - The mutation test catches every IP and K2 corruption in p2_check, and every vertex-visible corruption in
+    p3_check.
+- **Independent check:** ref11_chains.py, R11's own recursion on the ref8 tiles. It passes K2, K3, IP, Lemma L, G4, the
+  Sigma forest, G5 and Lemma A's conclusion on 678,144 clusters (299,164 chains) to 1500. Counts match R8 and stepA
+  exactly.
+- **Not verified by R11:** the Annals claims behind (K1) (L23), P1 (R9), the sec. 9 restriction and the lower bound
+  of 10.3 (L23, L24, R10).
+- **My reruns from a clean copy:**
+  - ref11_chains.py 300: identical to the log apart from timing.
+  - ref11_chains.py 600: PASS.
+  - mutation_test.py 300 gtiles: identical to the gtiles half of the log, "all mutations behave as expected".
+- **Fixes sent to L21:** 1.1, 3.1, 3.2 (with R11's input list), and 3.3 (P1 is now refereed).
+- **L24 told to put R3 first.** It alone closes (a2) for all circles, given the other cited inputs.
+- **Updated:** `lines/L9/PROOF.md` status (both bounds complete on the trust base; the weak point is Lemma 10.3's
+  published proof) and `docs/citations_hardening.md`.
+
 ## 2026-12-13 16:37Z (L22 6aea76c, merged; line closed): finite type fails; an independent cross-check of Lemma L
 
 L22 asked whether the clusters of the Lemma 10.3 recursion come in finitely many types up to normalisation. If they
