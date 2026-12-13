@@ -43,7 +43,8 @@ def build(W, U, H, cont, cat, delta, K, minpiece, maxpairs=3 * 10 ** 7, block=0,
     cnt = np.bincount(PID[PID >= 0].ravel(), minlength=len(plist))
     Sy = System(W, H, Hq, Wq, disk=disk)
     dom = np.zeros((Hq, Wq), bool)
-    stats = dict(pieces_big=0, pieces_matched=0, cells_big=0, cells_matched=0, pieces_too_many_pairs=0)
+    stats = dict(pieces_big=0, pieces_matched=0, cells_big=0, cells_matched=0, pieces_too_many_pairs=0,
+                 max_piece_pairs=0, pieces_over_1e9_pairs=0)
     for pid in np.nonzero(cnt >= minpiece)[0]:
         p = plist[pid]
         A = (p[0], p[1], p[2])
@@ -58,6 +59,8 @@ def build(W, U, H, cont, cat, delta, K, minpiece, maxpairs=3 * 10 ** 7, block=0,
         C = Canon(P)
         bc = (Fr(L_ * p[3]).limit_denominator(10 ** 6), Fr(L_ * p[4]).limit_denominator(10 ** 6))
         vl = C.versions([bc], K)
+        stats["max_piece_pairs"] = max(stats["max_piece_pairs"], len(vl) * len(cells))
+        stats["pieces_over_1e9_pairs"] += len(vl) * len(cells) > 10 ** 9
         if len(vl) * len(cells) > maxpairs:
             stats["pieces_too_many_pairs"] += 1; continue
         if block:

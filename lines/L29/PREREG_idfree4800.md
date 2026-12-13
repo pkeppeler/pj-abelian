@@ -27,3 +27,15 @@ Cost estimate:
 * K = 3 instead of 2.5 adds about 1.4x pairs, about 1.5e9 values, near the memory limit.
 
 If the run does not fit in memory, I stop and report that, without changing the rule.
+
+## Corrections after registration (recorded before the run started)
+
+* Kernel: at bb9fa1f, idfree.py hard-coded lsys3, while this pre-registration says lsys4. ae14dd5 adds the kernel
+  argument, which brings the code in line with the pre-registration. It also adds disk-backed storage of the version
+  values for large W (memory only, the same system) and stage logging.
+* maxpairs: ae14dd5 raised the per-piece cap on (versions x cells) from 1e9 to 1e10. build skips any piece above the
+  cap, so the cap can change which pieces get domains. The run therefore logs the maximum per-piece pairs and the
+  number of pieces a 1e9 cap would have skipped.
+  - If that maximum is <= 1e9, the run matches this pre-registration.
+  - Otherwise it is reported as DEVIATING (cap raised after registration).
+  - No second run at 1e9 is made unless it is announced in advance, with both results reported.
