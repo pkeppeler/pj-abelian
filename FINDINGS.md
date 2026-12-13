@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:24Z (L24 d9dfc1b): the seam-end lemma (SE) stated; it settles two of the three faces
+
+- **SE (LAP.md sec. 8.1).** A seam end is (P, B, C, x, y, A): xy is a seam of P's decomposition between subtiles B
+  and C, and A owns the remaining squares at x. Then the ghost G_A(y) - g(y) is in {0, 1}. It is 1 exactly when A is
+  a subtile of P, or A and P overlap (the T1± pair), or x is a piece centre.
+- **Certified [cert] (seamend.py 300 3, rerun identical from a clean copy):**
+  - dev ∈ {0, 1} at all 115,008 seam ends;
+  - the exact rule at all 104,696 where A is not strictly inside P.
+  - For A deeper inside P only the {0, 1} bound is certified (896 zeros, 9,416 ones). The orchestrator has asked
+    for the statement to say so.
+- **What SE gives:**
+  - K3 (L21's face) follows; it needs only dev <= 1.
+  - F's stalled half follows, except at piece centres, where F never failed either.
+  - W/K2 (the (S2) face) does NOT follow from SE alone. It also needs F's covered-edge agreement for all touching
+    pairs, including cousins (subtiles of two neighbouring tiles), and that induction in turn needs SE.
+- **Target now (orchestrator):** one joint induction hypothesis H(c) = SE-i (dev ∈ {0, 1}) + SE-ii (dev = 0 when A
+  is outside P, disjoint from it, and x is not a piece centre) + F for all touching pairs. L24 writes H(c) and the
+  induction step; L21 attacks the same H(c) by descent.
+- The naive rule "1 iff A is a sibling of B and C" fails at overlaps (9,344 cases) and piece centres (776).
+
 ## 2026-12-13 17:21Z (L23 0779aae, a64d531): use-by-use audit; only two cited inputs block general c
 
 - **lines/L23/USES.md:** a 20-row table of every Annals sec. 5-10 citation in L20, L21 P1-P3, R2_upper and LAP, with
