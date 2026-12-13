@@ -139,6 +139,31 @@ an S-partner owning the third". I did not find one. Possible routes: (i) the exp
 local fallback at a corner configuration (the partner is L\*-related to the sub-block next to it in all cases seen,
 so the chain {P, adjacent sub-block} plus one piece outside F ∪ P would close it).
 
+### 2.4 Where Lemma 9.6 and Lemma 8.1 are used (note for the orchestrator and referees)
+- **Form of 9.6 used.** At a step of DIAG on a pair (A, B) owning opposite squares sA, sB at x: R-step, the subtile of
+  the member owning FEWER squares at x that owns its square of the diagonal is S-adjacent to the other member;
+  S-step, some subtile of the larger-curvature member owning its square is L\*, S or reverse-S adjacent to the other.
+  This is implied by Annals Lemma 9.6 wherever 9.6 holds. For GENERIC decomposed pieces: L23 has a symbolic proof of
+  9.6 (REPORT sec. 9, `annals_96sym.py`), in the Annals' scope (no line parent, at most one unit parent), and
+  `lemma96.py` certifies the full trichotomy per circle to 1500. So generic DIAG steps are [proved | L23 9.6].
+  Diamond pieces: the DIAG form only, [cert] per circle to 1500, no proof. Ford pieces: 9.6 is false (sec. 2.3); the
+  DIAG form fails at exactly 4 corner configurations per Ford circle; (DF) is now L26's (reduced there to (CJ)).
+  There is no conflict with L23's "9.6 proved": its proof is for the Annals' scope, which excludes Ford and Diamond.
+- **Who depends on it.** DIAG at every step. K2: all three 2-2 cases (S, P, O) run DIAG. (M): only the 3-1 points of
+  the unit-parent direction (BS + DIAG); Lemma S and the triple-point argument do not use 9.6.
+- **L\* at the unit level.** L\* for unit circles is "same unit circle, centroid difference lam in Z^2 \ {0}, slope
+  difference A lam". This includes two diagonal unit squares of one unit circle (lam = ±1 ± i), which L21 found as the
+  last DIAG step in 1,044 runs (not L-adjacent under the semi-proper base {-1-i, 1, i} of L23 R14-5, but one global
+  extension). Lemma C0 covers them: g' is the unit quadratic plus affine, and g'(y + lam) - g'(y) = (A lam).y + const
+  for every lam in Z^2, so equal slope-shifted placements have one global extension.
+- **Lemma 8.1 / S81.** Lemma S uses from Lemma 8.1 only the offsets e.rioffset and the determinant computation
+  (R^+ - R^- = v_ki - v_ji with (-v_ji, v_ki) a basis of Lambda_{C_i}, so L contains no other centroid), not the
+  concatenation, whose published proof is invalid (L23 REPORT 10.3). Lemma 8.2's proof does not use 8.1. But input
+  (L9.7) ("interior string tiles are pieces of T0, consecutively left-lattice adjacent") is Lemma 9.7, whose i = 2, 3
+  cases use 8.1's concatenation; with L23's symbolic 9.7 the remaining dependency is S81c's hypothesis "T_i^- lies on
+  the string", [cert] in all 9,742 instances to 1500 (L23). So Lemma S, the triple-point argument and hence (M) at
+  c_i > 1 directions inherit that one [cert] dependency.
+
 ## 3. K2
 
 **Theorem K2 [proved, modulo sec. 5 cited inputs and (DF)].** Let x ∈ int T0, k(x) = 2, x != cent(T0), A, B the two
