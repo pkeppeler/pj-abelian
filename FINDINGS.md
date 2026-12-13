@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:02Z (L27 e4eae06, merged c746951): DT1 proved for all k
+
+- **W2 10.15: DT1 [proved for all k >= 3, via AFF + SHAPE + SPLIT + z3].** This is the same footing as DDU in 10.2, and it uses neither Lemma S nor 11.15's T4/T5.
+  - Setup: 72 keys (chain, kind, s, Y type, Z type), of which 48 are touching and 24 are non-touching T5 pairs.
+  - (Z1): on each touching key the affine point p(k) is the unique common vertex of X, Y, Z (UNSAT x2, 48/48). Non-touching keys have no common vertex (24/24).
+  - (Z2): each Diamond member is either at a tip, as an identity of affine forms, or never owns exactly two squares at x (UNSAT 48/48).
+  - Verdicts: T4 with odd s and T5 with even s give a pole; T4 with even s and T5 with odd s give a split tip.
+  - k = 2 is a finite check (diamond_term).
+  - Inputs: AFF (L23 10.12, proved, R14 PASS), SHAPE (proved, refereed), SPLIT (W2 sec. 7 + L24 10.4, proved).
+- **Caveat raised by the orchestrator:** dt1_z3.py has no non-vacuity gates for its UNSAT verdicts, the same gap R15 found in ddu_z3/dug_z3. L27 is adding gates plus a domain-breaking mutant to all three scripts. DT1's status is "[proved], pending non-vacuity gates and referee (R20)".
+- **The Diamond entry now rests on:** canonical (R2) on T5 and odd-s T4 rows (proved and refereed), DT2(a) (proved), AFF, SHAPE, SPLIT, the split-tip lemma 10.1 and tangency facts, and DT2(b) [cert 600; L32 proving].
+- **Orchestrator reruns:** dt1_z3 1500, the R17 checks and fordbase 1500 are running.
+
 ## 2026-12-13 22:01Z (R17 c3268fb on L23 10.15; L23 ef0bcec M57; merged 2c451fa)
 
 - **R17 on L23 REPORT 10.15 (the unit-circle step, c_i = 1).**
