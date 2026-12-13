@@ -591,6 +591,27 @@ piece).
         - Max excess = b - yd of the truth in 6 of 9 (22, 1, 32, 131, 163 exactly; 126 and 128 vs 129; 24 and 43 vs 44
           at 1000).
         - T is only the top level set; smaller removable sets may exist (a removable subset of T need not be all of T).
+      - **Height locality: band test** [cert per case] (`bandtest.py`; logs/bandtest_big.log,
+        logs/bandtest_table_600.log). h = smallest half-height such that rows [b - h, b + h] (b = the candidate's OWN
+        b, so no knowledge of the truth; all columns) contain a removable set of the wrong completion. Bisection is valid
+        because removable sets are closed under union. Truth control: no removable set anywhere, every case.
+        - Large widths: 606: 22; 1000: 56, 57; 1500: 48; 1994: 58; 2008: 2, 2; 2502: 65; 2950: 36. For W >= 1000, h
+          stays in 36..65 (h/log2 W = 3.1..5.8), with no growth on these points; the band set is still Theta(W) wide
+          (e.g. columns 218..783 at 1000).
+        - Table, even W in 60..600 (65 above-truth cases): h ranges over 2..144, median 11. Over all 74 cases (table +
+          large widths) thin strips (h <= 3) occur in 11 (W = 84, 150, 188, 204, 228 x2, 282, 320, 390, and 2008 x2),
+          all of them the "no Y defect" alternative (b - 1 or b - 2, yd = 0).
+        - Thin strips need a large true defect gap, (b - yd)/b in 0.21..0.37, but that is not sufficient: among the 33
+          cases with (b - yd)/b >= 0.2, 11 are thin and 22 are not (h from 4 to 65). W mod 4, s0 mod 2, a1 mod 2, the
+          number of Y0 cells and the candidate's pd do not separate them. No predictor yet [measured].
+        - Verdict [measured]: on this sample the top step is local in height (h = O(log W) is consistent, but 7 large
+          widths cannot distinguish it from O(1) or slow growth) and Theta(W) in width.
+      - **Piece count of T with L29's exact segmentation** (`piececount.py`, logs/piececount.log; seg29 / L15
+        segment.py, run on the strip without the quarter extension). Patches of v_inf meeting T: 606: 4 of 49;
+        1000: 15 and 15 of 133; 1500: 16 of 296; 1994: 33 of 420. Patches covering >= 1% of T: 4, 15, 11, 14, 6.
+        25-50% of T's cells are unsegmented (patches below minseed 40, defect lines), so these are lower bounds. The
+        total grows roughly like the strip's own patch count (about W^1.6-1.7 here), so this is not evidence of a polylog
+        piece count; the number of substantial patches stays about 5-15.
       - Piece count of the refutation, first proxy (logs/axisfill_1000_pieces.log): the LARGEST removable set (whole
         domain) is 346532 cells for (187, 0) and 47560 for (188, 0). Constant-Hessian components on it: 172k and 31k,
         almost all tiny (the Ford mosaics), 238 and 102 of area >= 8. This proxy does not count L29 pieces (a Ford
