@@ -394,3 +394,52 @@ Independent check (`r23_cen_check.py`, log `r23_cen_check.log`; imports neither 
 - One unit parent: q2 = 1 makes b (or a) = 1, inside a, b >= 1; the unit block is 1 x 1.
 - a = b cannot occur (q1 > q2 strictly).
 - Data: 216/216 split states at 600 (JC 2.26; L23 VAL).
+
+## 11. ROOT4 base: Lemma 7.3 T3-T5 at the two c0 = 4 roots (R20's closure, docs/referee_21.md sec. 2.4; ISSUES I10)
+
+**Verdict: PASS.** R20 both closed and refereed this item, so it had no independent check. I re-derived it from the
+definitions (`r23_root4.py`, log `r23_root4.log`). I wrote it before reading `analysis/referee_21/r21_root4.py` and
+compared afterwards.
+
+**What I checked.**
+- **Quadruples.** `annals_odo.enumerate_quads` gives exactly two c0 = 4 quadruples per period: (4, 1+4i) with
+  parents (unit, line, unit) and (4, 7+4i) with parents (unit, unit, line). T3-T5 are translation invariant, so two
+  explicit quadruples cover every ROOT4 occurrence. This is a finite proof, given annals_odo's Def. 7.1 tiles at
+  c = 4 (whose own E96/SLOPE/L72 checks pass there).
+- **EDGE touch**, from annals_tiles73's definitions and REPORT 6.1 EDGE: no common square; the shared unit edges form
+  one simple path with at least 1 edge, and its vertex set equals foot(A) ∩ foot(B). A line parent is a point p, which
+  touches B iff p is a boundary vertex of B. A triple is pairwise touching with exactly one vertex common to all three
+  feet.
+- **Instances**, all s = 0..3, placed directly (not via T2):
+  - T3 (T0, T0 + i^s v_i0, T0 - i^s v_j0);
+  - T4 (T0, T0 + i^s v_i0, T_i at i^s (v_i0 + i v_i0)/2);
+  - T5 (T0, T_i at i^s (v_i0 + i v_i0)/2, T_j at i^s (v_j0 - i v_j0)/2) on the stored rotation pairs.
+
+**Results.**
+
+| check | result |
+|---|---|
+| T3, rotation pairs | 24 / 24 |
+| T4 | 24 / 24 |
+| T5, rotation pairs | 24 / 24 |
+| control: T5 on reversed pairs | fails 24 / 24 |
+| control: T4 with Z shifted by one square | fails 22 / 24 |
+| info: T3 on reversed pairs | holds 24 / 24 (T3 is symmetric in i, j up to s -> s + 2) |
+| info: T4 with Z at i^s (v_i0 - i v_i0)/2 | holds 24 / 24 |
+
+`RESULT PASS`. The second info row means a sign slip in T4's Z placement would go unseen at the roots, because the
+tiles are only 2 x 2 and 1 x 1. The statement as used (with +) holds, so this costs nothing here.
+
+**Comparison with R20, after my run.** R20's test is equivalent to mine:
+- touch: common boundary edges forming one simple path (exactly two ends), plus vertex-set equality;
+- the line is a point on a boundary edge;
+- a triple has exactly one common vertex;
+- the counts are the same (24/24/24, and reversed T5 fails 24/24).
+
+R20 checks T3 only on rotation pairs and has no second control; neither changes the verdict. Both checks take the
+tiles from annals_odo, so neither is independent of L23's construction of the c = 4 tile and its unit parents. That
+is the intended reading: ROOT4 is a base case of the same construction.
+
+**For ISSUES I10:** the ROOT4 base (T3-T5 at the two c0 = 4 roots, every rotation, EDGE sense) is now independently
+confirmed. T1/T2 at c = 4 (the 2 x 2 tile is a disc and 90-degree symmetric) are trivial and were not part of the
+question.

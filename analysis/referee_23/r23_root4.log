@@ -1,0 +1,11 @@
+c0 = 4 quadruples: [((4, (1, 4)), ((1, (1, 0)), (0, (-1, 0)), (1, (1, 2)))), ((4, (7, 4)), ((1, (1, 0)), (1, (1, 2)), (0, (1, 0))))]
+   ('T3', 'reversed pair (control)', True) 24
+   ('T3', 'rotation pair', True) 24
+   ('T4 with Z at (v - iv)/2 (info: tiny tiles, not discriminating)', True) 24
+   ('T4', True) 24
+   ('T4-control Z shifted by one square', False) 22
+   ('T4-control Z shifted by one square', True) 2
+   ('T5', 'reversed pair (control)', False) 24
+   ('T5', 'rotation pair', True) 24
+controls fail somewhere: True
+RESULT PASS
