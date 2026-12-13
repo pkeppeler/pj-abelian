@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:51Z (L23 fdcc6f4, REPORT 11.12): Claim 7.9 circularity reduced to a local statement (R)
+
+- R14's finding confirmed by L23. Route (i) gives a proved REDUCTION (pending R16): 7.9 ⟸ IH + (R), where (R): some square of T1+\Q4- and some square of T1-\S4+ share an edge e with an endpoint on dQ4-. Proof: gamma = alpha·sigma(alpha) through e has odd winding about Q4- (sigma-symmetry), splits as B·A with B ⊂ |T1-|, A ⊂ |T1+| joined inside |T1+| ∩ |T1-|; both simply connected by the IH, so winding 0 off T1+ ∪ T1-; contradiction by the segment argument. Uses only T1/T2 for C1, C4, T1 for Q1 and Def 7.1 offsets (no T1(C0), no 6.1 at this level, no 5.4 (ii)).
+- (R) ⟸ (Q2+,S3-,S4+) or (Q3+,S2-,S4+) touching [cert 732/732 circles with c4 > 0 to 600, 366 per orientation, at most one unit parent]. Symbolically both are T5 patterns only with mixed child/parent flips; tying them to an IH quadruple depends on the six tangency orders of C2, C3, C4 (Annals' remark on topology vs cases). OPEN; L23 doing the 6 x 2 case split.
+- Route (ii) fails as an identity check: G(Q1)-neighbours of Q4- overlap T1- in contacts of 2 to 16 vertices, growing, so no bounded pattern.
+- T6 is now [proved] modulo (R), not yet refereed; M33's T1 (i=1) and T2 use 6.1's conclusions at C0 and inherit "modulo (R)". USES row 15 keeps T6 at [cited + cert] until (R) is refereed.
+- R14 FIX items done: P3 lift checks (simplicial, 18 edge orbits; connected, index 1; orientable, 12 face orbits); 6.1-EDGE (2) restated.
+- Routed to R16 as priority. L8: CI stays a single heavy shard (about 95 min) for auditability.
+
 ## 2026-12-13 20:50Z (L31 8435a50 + c32e76b): two-sided intersection gives c in 90%; Y-ladder recursion
 
 - [cert, combine.py, whole table] Intersect P-side cusp candidates with Y-side top-step candidates: exactly {true c} in 800/890 (extracted Y0 cell) and 834/983 (blind chain-derived Y0 cell). Most failures are empty intersections (65, 73) from thin unextracted P1 c-cells; about 25 widths are genuinely two-valued on both sides (e.g. W = 109, {74, 75}). W = 1000: {681, 682} ∩ {681, 683} = {681}.
