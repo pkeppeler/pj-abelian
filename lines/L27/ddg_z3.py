@@ -17,7 +17,7 @@ from boundary_check import *
 import z3
 
 def main():
-    K = int(sys.argv[1])
+    K = int(sys.argv[1]); global MUT; MUT = 1 if "--mutant" in sys.argv else 0
     quads, units, globs, laps, fd, get = build_all(K)
     isford = {C: any(p[0] == 0 for p in qq.P) for C, qq in quads.items()}
     kind = lambda C: "U" if C[0] == 1 else ("F" if isford.get(C) else "D" if fd.get(C) else "g")
@@ -146,13 +146,15 @@ def main():
         kb, kc = next(iter(kinds)); ax = next(iter(axes))
         A = lambda e, nm: fits[nm][0] + fits[nm][1] * kk
         sqc = [(X + 1, Y + 1), (X - 1, Y + 1), (X - 1, Y - 1), (X + 1, Y - 1)]
-        def inA(S): return absz(S[0]) + absz(S[1]) <= 2 * kk
+        def inA(S): return absz(S[0]) + absz(S[1]) <= 2 * (kk + MUT)   # MUT = 1 only in the --mutant run (radius m -> m+1)
         def inW(S, which, kd):
             cx, cy, r = A(None, which + "x"), A(None, which + "y"), A(None, which + "r")
             if kd == "U": return z3.And(S[0] == cx, S[1] == cy)
             return absz(S[0] - cx) + absz(S[1] - cy) <= 2 * r
-        s = z3.Solver(); s.add(kk >= ks[0], (X + kk) % 2 == 0 if False else True)
-        # vertices of A's lattice: A's centroid is a vertex (doubled coords even offset): X, Y even
+        s = z3.Solver(); s.add(kk >= ks[0])
+        # parity (R15 NIT L27-W2): coordinates are doubled offsets from cent(A), and cent(A) is a lattice vertex
+        # (SHAPE: D_m is the odd L1 ball about a vertex), so every vertex has X, Y even. This is the only parity
+        # constraint; the former dead line '(X + kk) % 2 == 0 if False else True' was a no-op and is removed.
         s.add(X % 2 == 0, Y % 2 == 0)
         nA = z3.Sum([z3.If(inA(S), 1, 0) for S in sqc])
         others = z3.Or([z3.And(z3.Not(inA(sqc[j1])), z3.Not(inA(sqc[j2])), inW(sqc[j1], "b0", kb), inW(sqc[j2], "b1", kc),
@@ -167,6 +169,7 @@ def main():
         st[("Z: split-tip junction impossible", r1 == z3.unsat)] += 1
         st[("Z: pole version SAT (non-vacuity)", r2 == z3.sat)] += 1
         if r1 != z3.unsat: fails.append(("Z", lt, j, str(r1)))
+        if r2 != z3.sat: fails.append(("non-vacuity gate (R15 FIX L27-W1)", lt, j, str(r2)))
     kn = sorted({kn for d in sigs.values() for kn in d})
     print("  (k, n) pairs observed:", kn)
     for k in sorted(st, key=str): print("  ", k, st[k])

@@ -1,0 +1,18 @@
+   ('POS affine in k (series)', True) 16
+   ('POS n-independent per (label triple, k)', True) 12
+   ('W witnesses exist', True) 144
+   ('Z: pole version SAT (non-vacuity)', False) 16
+   ('Z: split-tip junction impossible', True) 16
+   ('encoding equals real tiles cell for cell', True) 144
+   ('model series', 16) 1
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((2, '+'), (1, '+'), (1, '-')), 0, 'unsat')
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((2, '+'), (1, '+'), (3, '-')), 0, 'unsat')
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((2, '+'), (1, '+'), (3, '-')), 1, 'unsat')
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((2, '+'), (1, '-'), (1, '+')), 0, 'unsat')
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((2, '-'), (1, '+'), (1, '-')), 0, 'unsat')
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((2, '-'), (1, '+'), (1, '-')), 1, 'unsat')
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((2, '-'), (1, '-'), (3, '+')), 0, 'unsat')
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((2, '-'), (3, '+'), (1, '-')), 0, 'unsat')
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((3, '+'), (1, '+'), (1, '-')), 0, 'unsat')
+FAIL ('non-vacuity gate (R15 FIX L27-W1)', ((3, '+'), (1, '-'), (1, '+')), 0, 'unsat')
+RESULT FAIL

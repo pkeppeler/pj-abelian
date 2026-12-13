@@ -39,7 +39,8 @@ side on π is an interior tile of the string ℛ (R^- → R^+, T0 side) or 𝒮 
 
 Inputs:
 - (PA_1) interior string tiles are pieces (unit pieces of C_i of T0, resp. T0'). This is L23's "proper ancestors"
-  induction, needed here with the circle-correct diagonal. [cert 360/360 here]
+  induction, needed here with the circle-correct diagonal. Now [proved] by L23 REPORT 10.15(4), refereed PASS by R17
+  (docs/referee_18.md; this file's sec. 5 algebra checked there). [cert 360/360 here as well]
 - (G) the face structure of Lemma 8.2's proof for the unit triangulation of this diagonal: consecutive crossed faces
   share an edge, and each face's three squares have a common vertex ρ(F). [proved below]
 - (π) π is a simple path whose endpoints are the common vertices of the touching triples (R^∓, T0, T0') (Annals
@@ -85,7 +86,9 @@ no other centroid because the end tiles' offset v_0i is part of a lattice basis 
 ## 2. What is still cited or certified
 - **(PA_1) with the circle-correct diagonal.** L23's proof of "string tiles are proper ancestors" is by induction
   through DEC and Lemma 8.1's concatenation. For c_i = 1, L23 10.8 used one diagonal for both unit circles. The
-  induction should be re-read with unit_diag(C_i, C0). That is L23's domain, and I flag it. [cert 360/360 to c = 300]
+  induction should be re-read with unit_diag(C_i, C0). That is L23's domain. **Update:** done by L23 REPORT
+  10.15(4), refereed PASS by R17 (docs/referee_18.md). No longer [cert] only; the cert 360/360 to c = 300 stays as a
+  cross-check.
 - **9.7's slope relation for consecutive unit string tiles** uses the R14-5 base data (L23 10.11) [cited].
 - Everything else is proved here or in STRINGS.md / CH.md.
 
