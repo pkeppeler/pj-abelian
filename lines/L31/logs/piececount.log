@@ -1,0 +1,17 @@
+W=606 candidate (113, 0, 413): max(u - v) = 22, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 6506 cells, rows 112..234, columns 216..391 (scaled rows 0.185..0.386, columns 0.356..0.645)
+      patches of v_inf meeting it: 4 (of 49 in the strip); patches with >= 1% of its cells: 4; unsegmented cells 2500 in 24 components (largest 981)
+      patches of candidate u meeting it: 7 (of 53 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 3594 in 8 components (largest 1756)
+    largest removable set R: 12276 cells, rows 102..234, columns 185..422 (scaled rows 0.168..0.386, columns 0.305..0.696)
+      patches of v_inf meeting it: 6 (of 49 in the strip); patches with >= 1% of its cells: 4; unsegmented cells 7752 in 10 components (largest 3565)
+      patches of candidate u meeting it: 11 (of 53 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 9178 in 4 components (largest 4588)
+W=1000 candidate (188, 0, 681): max(u - v) = 24, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 13222 cells, rows 163..316, columns 298..703 (scaled rows 0.163..0.316, columns 0.298..0.703)
+      patches of v_inf meeting it: 15 (of 133 in the strip); patches with >= 1% of its cells: 15; unsegmented cells 1916 in 80 components (largest 301)
+      patches of candidate u meeting it: 19 (of 137 in the strip); patches with >= 1% of its cells: 10; unsegmented cells 3748 in 200 components (largest 684)
+    largest removable set R: 47560 cells, rows 161..343, columns 218..783 (scaled rows 0.161..0.343, columns 0.218..0.783)
+      patches of v_inf meeting it: 29 (of 133 in the strip); patches with >= 1% of its cells: 21; unsegmented cells 21778 in 56 components (largest 3487)
+      patches of candidate u meeting it: 33 (of 137 in the strip); patches with >= 1% of its cells: 15; unsegmented cells 26318 in 152 components (largest 5943)
+W=1000 candidate (187, 0, 682): max(u - v) = 43, min 0

@@ -1,0 +1,2 @@
+W=606 (114, 92, 413): truth; removable set anywhere: False
+W=606 (113, 0, 413): above the truth, max excess 22; smallest band half-height h = 22 (removable set 2344 cells, rows 102..135, columns 216..391; h/W 0.0363, h/log2 W 2.38)
