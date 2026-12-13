@@ -1,0 +1,12 @@
+A-dropform exit 1 ['RESULT FAIL'] KILLED
+     ('SLOPE: tau(F) = A_C(e) exactly', False) 584
+     ('SLOPE: tau(F) = A_C(e) exactly', True) 592
+A-otherC exit 1 ['RESULT FAIL'] KILLED
+     ('SLOPE: tau(F) = A_C(e) exactly', False) 1176
+A-halfstep exit 1 ['RESULT FAIL'] KILLED
+     ('SLOPE: tau(F) = A_C(e) exactly', False) 1176
+B-dropchild exit 1 ['RESULT FAIL'] KILLED
+     ('PD SLOPE slope(P) - slope(S) = A_C(e)', False) 1900
+     ('PD SLOPE slope(P) - slope(S) = A_C(e)', True) 1620
+B-otherC exit 1 ['RESULT FAIL'] KILLED
+     ('PD SLOPE slope(P) - slope(S) = A_C(e)', False) 3520

@@ -1,0 +1,64 @@
+   ("N: partner owns s_i' (unit)", True) 1176
+   ('L: Def. 9.3 child offset = +-(w - i w), slope offset = +-(a + i a)/2', True) 308
+   ('L: vi0 = (v13 - i v21, ...), a_i0 = (a13 + i a21, ...)', True) 52
+   ('N: A_C(e) = 0 (identity reads slope(P) = slope(S))', False) 882
+   ('N: A_C(e) = 0 (identity reads slope(P) = slope(S))', True) 294
+   ('N: SLOPE slope(P) - slope(S) = A_C(e)', False) 583
+   ('N: SLOPE slope(P) - slope(S) = A_C(e)', True) 593
+   ('N: bottom split', 'good', 'c=4', 'same') 588
+   ('N: bottom split', 'off', 'c=1012', 'opp') 24
+   ('N: bottom split', 'off', 'c=1104', 'opp') 24
+   ('N: bottom split', 'off', 'c=112', 'opp') 24
+   ('N: bottom split', 'off', 'c=12', 'opp') 24
+   ('N: bottom split', 'off', 'c=1200', 'opp') 24
+   ('N: bottom split', 'off', 'c=1300', 'opp') 24
+   ('N: bottom split', 'off', 'c=1404', 'opp') 12
+   ('N: bottom split', 'off', 'c=144', 'opp') 24
+   ('N: bottom split', 'off', 'c=180', 'opp') 24
+   ('N: bottom split', 'off', 'c=220', 'opp') 24
+   ('N: bottom split', 'off', 'c=24', 'opp') 24
+   ('N: bottom split', 'off', 'c=264', 'opp') 24
+   ('N: bottom split', 'off', 'c=312', 'opp') 24
+   ('N: bottom split', 'off', 'c=364', 'opp') 24
+   ('N: bottom split', 'off', 'c=40', 'opp') 24
+   ('N: bottom split', 'off', 'c=420', 'opp') 24
+   ('N: bottom split', 'off', 'c=480', 'opp') 24
+   ('N: bottom split', 'off', 'c=544', 'opp') 24
+   ('N: bottom split', 'off', 'c=60', 'opp') 24
+   ('N: bottom split', 'off', 'c=612', 'opp') 24
+   ('N: bottom split', 'off', 'c=684', 'opp') 24
+   ('N: bottom split', 'off', 'c=760', 'opp') 24
+   ('N: bottom split', 'off', 'c=84', 'opp') 24
+   ('N: bottom split', 'off', 'c=840', 'opp') 24
+   ('N: bottom split', 'off', 'c=924', 'opp') 24
+   ('N: in-scope split', 'Q copy', 'T4') 200
+   ('N: in-scope split', 'Q copy', 'T5') 100
+   ('N: in-scope split', 'parent D_{k-1}', 'T4') 96
+   ('N: in-scope split', 'parent D_{k-1}', 'T5') 192
+   ('N: instance without a unique common vertex', 'T5', 'good') 300
+   ('N: instance without a unique common vertex', 'T5', 'off') 300
+   ('N: no Diamond two-square member', 'T4', 'good') 4
+   ('N: no Diamond two-square member', 'T4', 'off') 4
+   ('N: no Diamond two-square member', 'T5', 'good') 8
+   ('N: no Diamond two-square member', 'T5', 'off') 8
+   ('N: partner depth', 0) 592
+   ('N: partner depth', 1) 584
+   ('N: partner unique (depth <= 2, any member)', True) 1176
+BAD 583 [('slope', (12, (17, 12)), 'T4', 1, (Fraction(3, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(1, 1))), ('slope', (12, (17, 12)), 'T4', 1, (Fraction(1, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1))), ('slope', (12, (17, 12)), 'T4', 3, (Fraction(-1, 1), Fraction(0, 1)), (Fraction(-1, 1), Fraction(-1, 1))), ('slope', (12, (17, 12)), 'T4', 3, (Fraction(0, 1), Fraction(-2, 1)), (Fraction(-1, 1), Fraction(0, 1)))]
+   ('pattern', 'Q copy', 'Diamond-level label constant', True, 'c4-level label constant', True, 'S labels/circles/e/partner member/label constant', True, 'n_k>=4', True) 12
+   ('pattern', 'parent D_{k-1}', 'Diamond-level label constant', True, 'c4-level label constant', True, 'S labels/circles/e/partner member/label constant', True, 'n_k>=4', True) 12
+patterns 24 kmax 26
+X: my formal forest: P, numeric v and tau(v) = a on every Diamond / c = 4 quadruple: True
+X: affine law D_m = D_2 + (m - 2)(D_3 - D_2) on every Diamond to K: True
+X: formal v32 constant along each Diamond chain: True
+   ('X: num F = e and tau(F) = A_C(e)', 'k <= kmax', True) 1176
+   ('X: num F = e and tau(F) = A_C(e)', 'k > kmax', True) 1632
+XBAD 0 []
+GATE L: Lemma T (T3) and vi0 rule on every Diamond / c = 4 child (witnessed) True
+GATE N partners unique, slope identity, witnessed False
+GATE N both roles in scope True
+GATE N off-parity control: splits are not c = 4 same-sign True
+GATE constancy per pattern True
+GATE X forest, affine law True
+GATE X extrapolation k > kmax all pass, witnessed True
+RESULT FAIL
