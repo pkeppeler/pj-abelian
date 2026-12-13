@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:34Z (L27 422e91b, L29 55ffdf7): Diamond entry parked precisely; blind envelope cannot pick c
+
+**L27, (T7-D) entry** [cert 288/288 to c = 600, no proof] (W2.md sec. 9, dentry_triple.py).
+- Statement: at a junction x of a generic T0 whose two-square subtile A is a Diamond D_k, x is not a split tip of A.
+- By family of C0's parents: DDU 96, DFU 8, DUg 144, DDg 24, Dgg 16. A's two squares at x always lie in one child (D_{k-1} 168, c4 Ford 120).
+- Side fact [cert, 60/60 to 600]: at every Diamond split tip the two unit pieces belong to the two different unit circles (1,1) and (1,1+2i) (L23 10.12's NOREL pairs).
+- Radial geometry does not decide it, and JC or Lap at x would be circular.
+- Proposed route: PAT + affinity in the family parameter + pigeonhole, once rho is shown affine for a fixed face type. Assigned back to L27. L21 takes (R1).
+
+**L29, blind c(W) test via envelopes** [cert, W = 600].
+- The hook built from the min of each candidate's own P0, P1, Y1 formulas passes all 45 candidates (c = 407..413), because each test reduces to "the candidate piece is the min on a 3x3 block".
+- The min of all 45 exact records equals U* on no half-strip cell. The failure is the missing domain cuts (Lemma 6 channels), not a missing piece.
+- Consequence: any blind c(W) test must contain admissibility (Lap <= 3) plus minimality, i.e. a least-action step. This is a certified exclusion of one method class, not a wall for the problem.
+- Positive: a least-action fill below the level-k ladder pieces, from the proved lower bound with boundary values from P_k/Y_k formulas only, is exact at k = 0 (95,109 cells, 25 deeper sub-patches) and k = 1 (22,525 cells). It leaks at k >= 2. Each level fixes everything below it; c lives at level 0, so the open direction is upward.
+- Next: L31 tests domain cuts + Lap <= 3 on P1's contact set as a blind selector; L29 locates the k >= 2 leak and measures the upward strip.
+
+Reruns started (clean copy, stdout vs committed logs, no --log): L21 jc_t7canon 300, jc_t7all 300, r1_check 300/600, ustring_depth 300; L27 dentry 600.
+
 ## 2026-12-13 20:32Z (orchestrator): README open list updated to L21's (T7) consolidation (b101b54, JC.md 2.34)
 
 - The README's "How solid this is", proof-status table row, research-line rows (L21/L24-L27, L23, R14) and "What is still open" now list the four certified-but-unproved statements from JC.md 2.34: (R1) [cert 2288/2288 to 600], (R2) incl. (EF-4) [cert 1120/1120 generic to 300; 3360/3360 Ford to 600], (T7-D) entry [cert 200/200], (B) base clauses [cert].
