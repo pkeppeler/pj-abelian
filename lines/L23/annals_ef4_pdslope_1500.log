@@ -1,6 +1,10 @@
+   exact formula ((a+b)/2, (a-b)/2) + (1,0)[a <= -1]: True
 L1 case a >=0, a-b even: avg grad = (a/2 + b/2, a/2 - b/2), degree 1
+   exact formula ((a+b)/2, (a-b)/2) + (1,0)[a <= -1]: True
 L1 case a >=0, a-b odd: avg grad = (a/2 + b/2, a/2 - b/2), degree 1
+   exact formula ((a+b)/2, (a-b)/2) + (1,0)[a <= -1]: True
 L1 case a <=-1, a-b even: avg grad = (a/2 + b/2 + 1, a/2 - b/2), degree 1
+   exact formula ((a+b)/2, (a-b)/2) + (1,0)[a <= -1]: True
 L1 case a <=-1, a-b odd: avg grad = (a/2 + b/2 + 1, a/2 - b/2), degree 1
 L1: PASS
 # U Q copy | SLOPE T4 s odd (level-1 unit piece of a Q copy): PASS 200
@@ -16,6 +20,7 @@ L1: PASS
 # SIGNGATE: every L1 sign variable affine in k and sign-stable for all k >= 3: True
 # COVERAGE covered: chain post-Diamond terminals, U = Q copy 944
 # COVERAGE covered: chain post-Diamond terminals, U = big parent 816
+# COVERAGE key injective: True (600 keys, 600 distinct (Q, member-geometry) pairs)
 # COVERAGE: 1760 chain terminals (with multiplicity) map to 600 distinct enumerated cases: PASS
 # non-vacuity: True (splits 600, classes 96)
 # RESULT PASS
