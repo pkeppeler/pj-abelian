@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:14Z (R22 c677f92, L32 a62ef8f, L21 fb134d7, L29 293c6a7, L23 b66dce2 merged at 8bd8335)
+
+- **ROOT4: both parts independently re-derived (R22).** The base T3-T5 (517d62b) and 11.21(d) (c677f92) pass with R22's own code, which it wrote before reading L23's. All 24 partners exist. The mutant with a wrong c = 4 orientation fails (16 of 24 partners missing). The slope part was not re-derived.
+- **Missing circles (L32, prereg 6075d27): PASS. There are 6, not 9 (curvatures 36, 48, 50, 60, 78, 102), and none is a packing circle.** Each lies inside a packing circle and is internally tangent to it, which proves its absence because packing disks have disjoint interiors. Each is a rank-1 relative of its container, but the rank-1 pattern identity fails (5 FAIL, 1 VOID). The 7801 rerun is unchanged:
+  - tangency points: 96/96 fail the pre-registered test; det = c1 + c2 holds 96/96;
+  - "other": 17/18 are twins, and the exception lies in the internally tangent family.
+- **Pattern uniqueness:** all 50 multi-patch non-circle classes over 3001/4800/7801 give one pattern up to translation. The control passes 63/63. Hessians that differ by diag(1,-1) share a pattern, via the integer harmonic quadratic (X(X-1) - Y(Y-1))/2.
+- **Post-Diamond SLOPE: a second, independent route.** L23 uses FD-ID with the g_k closed form, checked as polynomial identities per pattern and parity. L27 keeps tau + AFF, and neither reads the other's work before committing.
+- **L29 lower bound plan:** Lemma C, a recurrent function is <= U*, certified by one Dhar burning pass. The proof is to be written out and refereed, and the 4800 run pre-registered.
+
 ## 2026-12-13 23:12Z (R22 517d62b, L32 122b465, L21 cf97623 + b0a6aa9, L29 f877e36 + e1099cd, L24 76452fd, L23 66ad5e4 + e2b7122 merged at 4ab060c)
 
 - **FD-ID claimed proved (L23 REPORT 11.26).** The statement: the Annals sec. 9-10 odometer of every Ford or Diamond circle equals the explicit sec. 4 one, up to a quadratic with traceless Hessian plus an affine term. Until now it was certified only, on 948 circles to curvature 1500.
