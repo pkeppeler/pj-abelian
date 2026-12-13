@@ -46,7 +46,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | 10.4 fixes applied (0f950e6), case constancy as LAP 14.10 (z3 over k, Q-copy case); now: big-parent scope (816/1760 terminals), E3, ef4chain gates, Thm 10.3 superseded |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (513200b): R17 status updates applied; (M) no open input; only (DF-b) for K2 open on paper |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | independent (R1) cert to 600 (bdb8548); (EF-4) 1500 running |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | (EF-4) status table done (907a6a5, b48e089); post-Diamond SLOPE is the one open cell; now: tau + AFF route |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | post-Diamond SLOPE [proved k <= 26; all k given LAP 14.10 case constancy] (344b6c5, PCHAIN sec. 9; under R28); standing by |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
@@ -57,7 +57,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
-| R28 | (pending) | claude/referee-28 | referee_29: L27 PCHAIN sec. 9, post-Diamond SLOPE |
+| R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | referee_29: L27 PCHAIN sec. 9, post-Diamond SLOPE; started |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | referee_28: L23 FD-ID (REPORT 11.26), full-network env, checks Annals citations at source; started |
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27: L21 JC 2.52 consolidated (JC), plus Thm 10.1 step 1 and LAP 8.7 N <= 1 (added after R25 sec. 6) |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | 10.4 PASS WITH FIX (6290faa); Thm 10.3 + 14.9 (ee304ad): 10.3 route to (N1) is a type mismatch, superseded; 14.9 scope FAIL as written (big parent), fix found; next: 14.10 + big-parent extension |
@@ -68,7 +68,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | missing circles PASS (a62ef8f); obstacle-form construction of patterns from A alone pre-registered (168e292), running on tangency and twin Hessians |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
-| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | identity-free 600 SUCCESS (under R23); Lemma 8 recurrence-certified lower bound + burncheck (0ee132b, under R23); 4800 identity-free run pre-registered by message, to be committed before it runs after the current 4800 solve |
+| L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | 4800 identity-free run pre-registered (bb9fa1f), starts after the current 4800 solve; Lemma 8 under R23 |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law holds on touching records (58ee3cd); H_thin pre-registered on B_h, W >= 1000 |
 

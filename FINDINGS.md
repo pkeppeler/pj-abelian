@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:18Z (L27 344b6c5, L29 bb9fa1f merged at ebfe73b)
+
+- **Post-Diamond SLOPE, the last open cell of (EF-4), claimed proved for 2 <= k <= 26 (L27 PCHAIN sec. 9).** For all k it is proved given L24's case constancy (LAP 14.10, under R25).
+  - Part A, the proof: a formal forest on annals_odo's successor rule. F = e and tau(F) = A_C(e) hold on 1,176/1,176 instances, covering both roles (600 Q copies, 576 parents).
+  - All-k step: every chain step has rotation 0, so F is quadratic in k. It equals a constant at 25 points, so it equals it identically, given that the case is constant.
+  - Part B, a certificate on actual pieces: 1,760 splits and 3,520 partners, all exact.
+  - Mutants: all three exit 1.
+  - L27 found independently the same big-parent scope gap as R25 (816/1,760).
+  - New referee R28. L23's independent route to the same cell continues; neither line reads the other's.
+- **With this, every cell of (EF-4) has a proof claim.** Still to land:
+  - referee verdicts (R25 on 14.10, R28 on SLOPE, R27 on FD-ID, R26 on JC);
+  - the big-parent extension of 14.10.
+- **L29's 4800 identity-free pre-registration is committed (bb9fa1f)** before any run.
+
 ## 2026-12-13 23:17Z (L29 0ee132b, L32 168e292 merged at eef2fda)
 
 - **A provable, near-tight lower bound for the exact grid (L29 Lemma 8, PIECES 3g).**
