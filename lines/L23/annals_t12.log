@@ -1,0 +1,5 @@
+SYM i=1: i * offset(R_i^t) = offset(R_i^{t+1}): [[1], [2], [3], [0]]  PASS
+SYM i=2: i * offset(R_i^t) = offset(R_i^{t+1}): [[1], [2], [3], [0]]  PASS
+SYM i=3: i * offset(R_i^t) = offset(R_i^{t+1}): [[1], [2], [3], [0]]  PASS
+RING: cluster neighbours at nonzero offset = 12, R placements = 12, equal: True  PASS
+# RESULT PASS
