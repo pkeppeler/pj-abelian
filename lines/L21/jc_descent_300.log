@@ -1,0 +1,94 @@
+jc_check.py: K = 300, generic circles
+  centre (x, y): JC holds: 104
+  centre every witness P is a split child: False: 104
+  centre lowest related ancestors: up 1 on P side, up 2 on Q side, rel =: 104
+  centre split children 2 witnesses 1: 104
+  centre witness Q owns s_i + e: True: 104
+  centre: min depth of P below A = 1: 104
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 48
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 56
+  centre: witness Q: Q under B or C (the subtiles owning the other squares): 104
+  junction (x, y): JC holds: 1152
+  junction every witness P is a split child: True: 1152
+  junction lowest related ancestors: up 0 on P side, up 0 on Q side, rel R: 736
+  junction lowest related ancestors: up 0 on P side, up 0 on Q side, rel S: 640
+  junction lowest related ancestors: up 1 on P side, up 0 on Q side, rel =: 208
+  junction lowest related ancestors: up 1 on P side, up 0 on Q side, rel S: 136
+  junction lowest related ancestors: up 2 on P side, up 0 on Q side, rel =: 208
+  junction lowest related ancestors: up 2 on P side, up 0 on Q side, rel S: 32
+  junction lowest related ancestors: up 2 on P side, up 1 on Q side, rel =: 208
+  junction lowest related ancestors: up 3 on P side, up 0 on Q side, rel =: 56
+  junction lowest related ancestors: up 3 on P side, up 0 on Q side, rel S: 24
+  junction lowest related ancestors: up 3 on P side, up 1 on Q side, rel =: 16
+  junction lowest related ancestors: up 4 on P side, up 0 on Q side, rel =: 16
+  junction lowest related ancestors: up 4 on P side, up 0 on Q side, rel S: 8
+  junction lowest related ancestors: up 5 on P side, up 0 on Q side, rel =: 8
+  junction lowest related ancestors: up 6 on P side, up 0 on Q side, rel =: 8
+  junction split children 2 witnesses 2: 1152
+  junction witness Q owns s_i + e: True: 2304
+  junction: min depth of P below A = 1: 416
+  junction: min depth of P below A = 2: 536
+  junction: min depth of P below A = 3: 144
+  junction: min depth of P below A = 4: 32
+  junction: min depth of P below A = 5: 16
+  junction: min depth of P below A = 6: 8
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 248
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 904
+  junction: witness Q: Q under B or C (the subtiles owning the other squares): 1152
+  local R pattern: P slot T1+ Q slot T1-; parents +iv1; children +v1; child circle = which quad of parent 0: 46
+  local R pattern: P slot T1+ Q slot T1-; parents +iv1; children +v2; child circle = which quad of parent 0: 62
+  local R pattern: P slot T1+ Q slot T1-; parents -iv2; children +iv1; child circle = which quad of parent 0: 24
+  local R pattern: P slot T1+ Q slot T1-; parents -iv2; children +v1; child circle = which quad of parent 0: 62
+  local R pattern: P slot T1+ Q slot T1-; parents -iv2; children +v2; child circle = which quad of parent 0: 22
+  local R pattern: P slot T1- Q slot T1+; parents +iv2; children -iv1; child circle = which quad of parent 0: 24
+  local R pattern: P slot T1- Q slot T1+; parents +iv2; children -v1; child circle = which quad of parent 0: 62
+  local R pattern: P slot T1- Q slot T1+; parents +iv2; children -v2; child circle = which quad of parent 0: 22
+  local R pattern: P slot T1- Q slot T1+; parents -iv1; children -v1; child circle = which quad of parent 0: 46
+  local R pattern: P slot T1- Q slot T1+; parents -iv1; children -v2; child circle = which quad of parent 0: 62
+  local R pattern: P slot T2+ Q slot T2-; parents -iv0; children +iv1; child circle = which quad of parent 1: 22
+  local R pattern: P slot T2+ Q slot T2-; parents -iv0; children +v1; child circle = which quad of parent 1: 50
+  local R pattern: P slot T2+ Q slot T2-; parents -iv0; children +v2; child circle = which quad of parent 1: 4
+  local R pattern: P slot T2- Q slot T2+; parents +iv0; children -iv1; child circle = which quad of parent 1: 22
+  local R pattern: P slot T2- Q slot T2+; parents +iv0; children -v1; child circle = which quad of parent 1: 50
+  local R pattern: P slot T2- Q slot T2+; parents +iv0; children -v2; child circle = which quad of parent 1: 4
+  local R pattern: P slot T3+ Q slot T3-; parents +iv0; children +iv1; child circle = which quad of parent 2: 46
+  local R pattern: P slot T3+ Q slot T3-; parents +iv0; children +v1; child circle = which quad of parent 2: 26
+  local R pattern: P slot T3+ Q slot T3-; parents +iv0; children +v2; child circle = which quad of parent 2: 4
+  local R pattern: P slot T3- Q slot T3+; parents -iv0; children -iv1; child circle = which quad of parent 2: 46
+  local R pattern: P slot T3- Q slot T3+; parents -iv0; children -v1; child circle = which quad of parent 2: 26
+  local R pattern: P slot T3- Q slot T3+; parents -iv0; children -v2; child circle = which quad of parent 2: 4
+  local R: same parent circle True; same child slot False; child offset = parent offset False: 736
+  local S pattern: P slot T1+ Q slot T2-; parents ?; children +iv1; child circle = which quad of parent 0: 15
+  local S pattern: P slot T1+ Q slot T2-; parents ?; children +v1; child circle = which quad of parent 0: 47
+  local S pattern: P slot T1+ Q slot T2-; parents ?; children +v2; child circle = which quad of parent 0: 16
+  local S pattern: P slot T1+ Q slot T3-; parents ?; children +iv1; child circle = which quad of parent 0: 33
+  local S pattern: P slot T1+ Q slot T3-; parents ?; children +v1; child circle = which quad of parent 0: 31
+  local S pattern: P slot T1+ Q slot T3-; parents ?; children +v2; child circle = which quad of parent 0: 14
+  local S pattern: P slot T1- Q slot T2+; parents ?; children -iv1; child circle = which quad of parent 0: 15
+  local S pattern: P slot T1- Q slot T2+; parents ?; children -v1; child circle = which quad of parent 0: 47
+  local S pattern: P slot T1- Q slot T2+; parents ?; children -v2; child circle = which quad of parent 0: 16
+  local S pattern: P slot T1- Q slot T3+; parents ?; children -iv1; child circle = which quad of parent 0: 33
+  local S pattern: P slot T1- Q slot T3+; parents ?; children -v1; child circle = which quad of parent 0: 31
+  local S pattern: P slot T1- Q slot T3+; parents ?; children -v2; child circle = which quad of parent 0: 14
+  local S pattern: P slot T2+ Q slot T2-; parents ?; children +iv1; child circle = which quad of parent 1: 4
+  local S pattern: P slot T2+ Q slot T2-; parents ?; children +v1; child circle = which quad of parent 1: 19
+  local S pattern: P slot T2+ Q slot T3-; parents ?; children +iv1; child circle = which quad of parent 1: 12
+  local S pattern: P slot T2+ Q slot T3-; parents ?; children +v1; child circle = which quad of parent 1: 46
+  local S pattern: P slot T2+ Q slot T3-; parents ?; children +v2; child circle = which quad of parent 1: 1
+  local S pattern: P slot T2- Q slot T2+; parents ?; children -iv1; child circle = which quad of parent 1: 4
+  local S pattern: P slot T2- Q slot T2+; parents ?; children -v1; child circle = which quad of parent 1: 19
+  local S pattern: P slot T2- Q slot T3+; parents ?; children -iv1; child circle = which quad of parent 1: 12
+  local S pattern: P slot T2- Q slot T3+; parents ?; children -v1; child circle = which quad of parent 1: 46
+  local S pattern: P slot T2- Q slot T3+; parents ?; children -v2; child circle = which quad of parent 1: 1
+  local S pattern: P slot T3+ Q slot T2-; parents ?; children +iv1; child circle = which quad of parent 2: 45
+  local S pattern: P slot T3+ Q slot T2-; parents ?; children +v1; child circle = which quad of parent 2: 13
+  local S pattern: P slot T3+ Q slot T2-; parents ?; children +v2; child circle = which quad of parent 2: 1
+  local S pattern: P slot T3+ Q slot T3-; parents ?; children +iv1; child circle = which quad of parent 2: 19
+  local S pattern: P slot T3+ Q slot T3-; parents ?; children +v1; child circle = which quad of parent 2: 4
+  local S pattern: P slot T3- Q slot T2+; parents ?; children -iv1; child circle = which quad of parent 2: 45
+  local S pattern: P slot T3- Q slot T2+; parents ?; children -v1; child circle = which quad of parent 2: 13
+  local S pattern: P slot T3- Q slot T2+; parents ?; children -v2; child circle = which quad of parent 2: 1
+  local S pattern: P slot T3- Q slot T3+; parents ?; children -iv1; child circle = which quad of parent 2: 19
+  local S pattern: P slot T3- Q slot T3+; parents ?; children -v1; child circle = which quad of parent 2: 4
+  local S: same parent circle False; same child slot False; child offset = parent offset False: 640
+RESULT: PASS

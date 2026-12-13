@@ -192,3 +192,32 @@ at y by exactly dev(A) = 1 (L27's D = δ_y, or affine in the 28 + 28 same-unit-c
 cases). Any world comparison has to carry that correction. That is (A2'), whose open content is D(y) <= 1, i.e.
 the same gap. Following the orchestrator's fallback, the route for (E) is the R/S descent at the split, without
 Lemma 9.6.
+
+### 2.7 The local step of the descent: a slot rule [cert c <= 300]
+
+Script `jc_descent.py` (log `jc_descent_300.log`). Write A' = parent of P_i, Q' = parent of Q_i, and look at the
+1376 local junction witnesses, where (A', Q') is R- or S-adjacent (sec. 2.4). Let T_j^s denote the subtile slot
+(Def. 7.1 index j, sign s) holding P_i in A', and likewise for Q_i in Q'.
+
+| (A', Q') | slots of (P_i, Q_i) | count |
+|---|---|---|
+| R-adjacent (same circle) | same j, **opposite sign** (T_j^s, T_j^-s): j = 1: 432, j = 2: 152, j = 3: 152 | 736 |
+| S-adjacent | different j, opposite sign | 548 |
+| S-adjacent | same j (2 or 3), opposite sign | 92 |
+
+**Rule [cert].** In every local case the two children sit in slots of opposite sign. In the R case they sit in
+the same slot index j. The child offset is never the parent offset (0/1376), so this is not "the same child
+translated". The parents' R step (by ±i v_k(C')) turns into the children's L step in C_j's lattice, with a sign
+flip of the slot.
+
+Candidate lemma (R→L) [open]:
+- Hypothesis: X and Y = X + (right-lattice step of C') are R-adjacent pieces of circle C'.
+- Conclusion: for the appropriate j (fixed by the direction k), X.T_j^s and Y.T_j^-s are left-lattice adjacent
+  pieces of C_j.
+
+This is a finite symbolic identity in the Def. 7.1 offsets. Its slope half should be L27's endpoint identity
+(E_L27) a_0i(C) = A_{C_i} v_0i(C) (Lemma 5.1, CH.md sec. 6), which converts an R pair of C into an L-type pair of
+C_i. An analogous (S→L) table is needed for the S case.
+
+These two cover 60% of junction witnesses. The other 40% are non-local (sec. 2.4): they need either iterating the
+rule through R/S chains of ancestors, or the case Q_i = B or C.
