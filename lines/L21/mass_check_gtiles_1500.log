@@ -1,0 +1,6 @@
+mass_check.py: backend gtiles, 4024 circles with 1 < c <= 1500
+  n=4, overlap=False: all checks: 2
+  n=4, overlap=True: all checks: 896
+  n=6, overlap=False: all checks: 270
+  n=6, overlap=True: all checks: 2856
+RESULT: PASS

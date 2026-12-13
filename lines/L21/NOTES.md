@@ -57,3 +57,10 @@ outside the repo (not committed).
   not Annals Lemma 4.4; "(a2)", not "g_C maximal"; cited-input list = referee 11 sec. 3 items 1-8 (adds growth of g_C;
   Lemma 10.3 and the web remark only through lower bounds). 3.3: corollary rests on P1 as refereed (R9).
 - No script changed; nothing rerun.
+
+### R2 (upper bound Lap <= 1), see `R2_upper.md`
+- Route A: Lap g <= 1 everywhere follows by induction from a local domination property (D): g_C is locally the min
+  of extended subodometers. (D) [cert] to 300 (1500 running), not proved.
+- Route B: R3 (lower bound at k >= 2) + web lower bound + Mass Lemma ⟹ Lap g_C = P_C exactly ⟹ R2. Mass Lemma
+  (sum over a period of the pattern = 1) proved via Euler's formula for the subtile decomposition (junction count
+  Σ_W (k - 2) = n - 2), from cited Lemma 7.3 inputs and P1. [cert] mass_check.py to 1500 (running).
