@@ -579,6 +579,68 @@ the open item.
 **The one unexplained Hessian:** (1/19, 113/57, −24/19) at 4800, with r = 2/57 and 709 cells. Its O1 test against the
 internally tangent circle c0 = 16 is VOID (all 16 τ pass), so it is classified O4. It is not a twin.
 
+### 9.2a W = 7801 (L29's dump, 529a417): same results (`noncircle_7801.log`)
+
+Tangency points: 96 Hessians, 170,018 cells (0.956%).
+- The pre-registered T2 fails on 96 / 96.
+- G1: 0 passes. G2: 0 / 133.
+- 49 circle checks had no pattern available.
+- Exploratory: det Λ_t = c1 + c2 on 96 / 96. There are 19 line cases.
+
+Other: 18 Hessians, 19,564 cells (0.110%).
+- Pre-registered classes: O2 8 (5,593 cells), O4 10 (13,971 cells).
+- 17 / 18 are negative-radius twins of packing circles.
+- The exception is (20/19, 56/57, −24/19), r = 2/57, 904 cells. It is internally tangent to the packing circle
+  c0 = 16, and its T2 test is VOID. It is the mirror counterpart of 4800's unexplained (1/19, 113/57, −24/19). Both
+  belong to the family of sec. 9.4: circles inside a packing disk.
+
+### 9.4 Circle Hessians missing from annals_odo (pre-registered: addendum A, 6075d27) (`missing_circles.py`, log `missing_circles.log`)
+
+L29's `gencat_7801.txt` lists 6 (not 9): curvatures 36, 48, 50, 60, 78, 102, with 708 to 1,183 cells each, 5,645 cells
+in total.
+
+**Pre-registered result: PASS, membership decided for all 6.**
+- (M1a) None is in annals_odo's enumeration at K = 2000, both sides, all vertical images.
+- (M1b) Each lies INSIDE a packing circle C, internally tangent to it. Packing circles have disjoint interiors, so this
+  is a proof that M is not a packing circle.
+
+| M | curvature | inside C (curvature) |
+|---|---|---|
+| (1/51, 203/102, −22/51) | 102 | 49 |
+| (33/26, 29/39, −19/13) | 78 | 33 |
+| (2/3, 27/20, −1/2) | 60 | 24 |
+| (1, 51/50, −12/5) | 50 | 25 |
+| (1, 49/48, −7/4) | 48 | 16 |
+| (1, 37/36, −1/3) | 36 | 9 |
+
+So the cause is "another object", not the vertical-period reduction and not a missing generator. Each is a circle
+inside a packing disk; its Hessian is a rank-1 relative of a packing circle, A_C − A_M = κ v vᵀ.
+
+**(M2) The rank-1 identity F_M = F_C∘τ − φ(v·x) + affine: FAIL 5, VOID 1.** The same negative result as for the
+tangency points.
+
+**Exploratory structure.**
+- Each M touches C at a point where C is tangent to another packing object: circle c0 = 4 or 12, or the line x = 0.
+- The curvature rule c_M = 2 c_C + c′ holds in 4 / 6: 102 = 2·49 + 4, 78 = 2·33 + 12, 60 = 2·24 + 12,
+  50 = 2·25 + line. It fails for 48 (C = 16) and 36 (C = 9). Not resolved.
+
+### 9.5 Non-unique patterns (`nonunique_xw.py`, log `nonunique_xw.log`)
+
+The "6 Hessians with non-unique patterns" are L15's (NOTES milestone 1: 6 patches; final: 27 patches over 19 widths,
+all at tangency points).
+- L15 never logged which ones: `patterns.py` only prints NONUNIQUE.
+- L29 finds 0 within 7801.
+
+What I can test is the three dumps at hand. Across W = 3001, 4800 and 7801, all 50 non-circle Hessian classes with
+several patches carry the SAME Laplacian pattern up to translation.
+- Control: 63 / 63 pairs of inequivalent Hessians with equal period box compare as different.
+- 39 pairs were excluded as equivalent by construction. Integer harmonic quadratics, (X(X−1) − Y(Y−1))/2 and XY,
+  shift A by diag(1, −1) resp. c by 1 without changing the Laplacian. The rest are c -> −c, with a reflection-symmetric
+  pattern.
+- Caveat: this equivalence may also explain some of L15's "non-unique" counts. If L15 keyed patterns by exact A, two
+  equivalent Hessians would compare as two catalogue entries and would not count as non-unique. So their 27 are not
+  that. Pinning them down needs L15's segmentation at the widths where they occur (4800-4804, 6000, ...).
+
 ### 9.3 Status
 
 - **Tangency points.** The pre-registered "rank-1 limit" hypothesis is refuted, gated and controlled. Exact structure:
@@ -598,6 +660,7 @@ internally tangent circle c0 = 16 is VOID (all 16 τ pass), so it is classified 
 - `nl_descent.py` (logs `nl_descent_300.log`, `nl_descent_600.log`): the rank-1-descent probe (sec. 7.4).
 - `p4face.py` (logs `p4face_sym.log`, `p4face_mut.log`, `p4face_val600.log`, `p4face_val1500.log`): JC 2.49's input proved (sec. 7.5).
 - `PREREG_noncircle.md`, `noncircle.py`, `noncircle_control.py` (logs `noncircle_4800.log`, `noncircle_3001.log`, `noncircle_control.log`): non-circle Hessians (sec. 9).
+- `missing_circles.py` (log `missing_circles.log`), `nonunique_xw.py` (log `nonunique_xw.log`), `noncircle_7801.log`: sec. 9.2a-9.5.
 - `dt2b_val.py`: the VAL, modes `log`, `rows K`, `chains K`. Logs `dt2b_val_log600.log`, `dt2b_val_rows600.log`,
   `dt2b_val_chains1500.log`. It reads L23 `annals_succ` / `annals_odo` read-only, and its matcher is copied from L27
   `ydeep.py`.
