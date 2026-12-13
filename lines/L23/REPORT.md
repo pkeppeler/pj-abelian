@@ -1932,11 +1932,11 @@ T6 has two clauses. Let 6.1-EDGE be applied to the tilde tiling (Claim 7.7; hypo
 - **Inputs.**
   - Proved here: Claims 7.5 and 7.6-restricted (P1/P2), L+ (5.5; independent of 7.9 per R14), P3/P4, and 6.1-EDGE.
   - **Claim 7.9 is needed BEFORE 6.1 (P.ints, tilde paths). Per R14 (referee_16), 5.4's proof is out of order.
-    11.12 re-proves it from the induction hypothesis plus (R), which is [cert to 600] and still open as a proof.**
+    11.12 re-proves it from the induction hypothesis alone (reduction + (R), both proved; M35-M37).**
   - The induction hypothesis: T1-T5 (EDGE sense) for Q1 and Q2. At Ford/Diamond Q this is sec. 4: [cited; cert
     `annals_tiles73.py` to 1500].
 - **So Lemma 7.3 T6 is [proved]**, inside the joint induction, for every generic circle, modulo that same
-  Ford/Diamond base **and (R) of 11.12** (M35; it was "modulo Claim 7.9's ordering" per referee_16).
+  Ford/Diamond base. (The referee_16 ordering issue at Claim 7.9 is repaired in 11.12, M35-M37, pending R16.)
 
 ### 11.11 M34: scope of 11.5-11.10. Mirror orientation [proved] and one unit parent [cert to 600]
 (`annals_mirror_sym.py`, log `annals_mirror_sym.log`; `annals_76sym.py 600 --mirror [--unit]`, logs
@@ -2047,22 +2047,32 @@ about p = cent(T4).
 - [cert to 600] `annals_79.py 600`, log `annals_79_600.log`: both triples are touching triples, and (R) holds on all
   732 circles with c4 > 0. That is 366 per orientation, at most one unit parent. There are 0 failures. The 108 with
   no Q4 (c4 = 0) have an empty Claim 7.9.
-- [proved, exact, POLY degree 1] Both triples are T5 *patterns* in v(C2,C4), v(C4,C3), v(C3,C2), with offsets
-  (1+i)v/2 and (1+i)v'/2.
-  - But they match only with **mixed child/parent flips**: the centre is the child of one partner and the parent of
-    the other.
-  - So they are not yet exact T5 instances of a quadruple covered by the induction hypothesis.
-  - Making that tie depends on the tangency order of C2, C3, C4: exactly the six orders of Annals' Remark
-    r.topologyvscases. **Open.**
+- **[proved, exact, POLY degree 1 in v21, v32] (M37): (R) holds in all six tangency orders** (`annals_79.py`,
+  SYM lines of the log).
+  - Genealogy among C2, C3, C4: in a tangent pair, the child has the larger curvature. With c2 > c3 (Annals
+    orientation) there are three cases, c4 > c2 > c3, c2 > c4 > c3 and c2 > c3 > c4, and three more in the mirror
+    orientation. These are Annals' six tangency orders. All occur (to 1500).
+  - Reverse vectors come from Lemma 5.1(c), v(child, parent) = i v(parent, child). The known vectors are
+    v(C2,C4) = v21 + i v32 and v(C4,C3) = v13 - i v32 (inverse step, VAL) and v(C3,C2) = v32.
+  - In every case, both (Q2+, S3-, S4+) and (Q3+, S2-, S4+) are EXACT T5 instances, up to the rotation i^s from T2.
+    The quadruple is the one whose child is the youngest of C2, C3, C4: C4 if c4 > c2, c3, otherwise the younger of
+    C2 and C3. Its other two circles are its parents.
+  - That quadruple's child has curvature < c0, so its T5 is in the induction hypothesis, or in the Ford/Diamond base
+    (sec. 4).
+  - Ties occur only as c3 = c4 = 1 (Diamond Q1; 24 per orientation to 1500). The instance there is centred at C2
+    and uses only C2's relations to C3 and C4, so it is covered.
+  - Correction of M35: the "mixed child/parent flips" reported there were an artefact. That run built reverse
+    vectors by negation instead of by 5.1(c).
+- **So Claim 7.9 is [proved] from the induction hypothesis alone** (11.12 reduction + (R)). This removes the
+  ordering problem in referee_16's main finding. Not yet refereed (R16).
 - Route (ii), the finite identity check R14 suggested, was tried and **fails as an identity check**.
   - The G(Q1)-neighbours of Q4^- at nonzero offset are only partially inside T1^-, with contacts of 2 to 16
     vertices at c <= 300 and growing.
   - So there is no bounded pattern, and no finiteness argument of the AFF kind is available for that form.
   - The (R) route above replaces it: (R) is a single local statement at one triple point.
 
-**Effect on T6.** T6 is [proved] modulo (R), in place of "modulo Claim 7.9".
-- (R) is [cert to 600] and is one local touching statement.
-- Its proof needs the six-order tie above.
+**Effect on T6 (M37).** With (R) proved, T6 is [proved] inside the joint induction, modulo only the Ford/Diamond
+base (sec. 4), pending R16's referee of 11.12.
 - Ordering check of M33 (T1 for i = 1, and T2):
   - both use 6.1's conclusions at level C0 (tilde disjointness; meeting pairs = E-pairs for RING), so they inherit
     "modulo (R)";
@@ -2094,7 +2104,7 @@ about p = cent(T4).
 - **Conclusion.** No step of 7.9 / (R) / L+ / the overlap faces depends on the orientation, except through φ's
   renaming. In σ labels, item 6 is [proved] to the same extent as in Annals labels: modulo (R), which is [cert] in
   both orientations.
-- Still open in both orientations: (R)'s six-tangency-order tie.
+- (R)'s six-tangency-order tie is done in M37 (SYM; mirror orders included).
 
 **R14's PASS-WITH-FIX items, done.**
 - P3 (11.7): `annals_77graph.py` now checks the lift. (S) simplicial: no loops, 18 distinct edge orbits. (C)
@@ -2165,7 +2175,7 @@ about p = cent(T4).
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
-| `annals_79.py K`, `annals_79_600.log` | M35: Claim 7.9 repair inputs: (Q2+,S3-,S4+), (Q3+,S2-,S4+) touching; (R) | 600: 1 min |
+| `annals_79.py K`, `annals_79_600.log` | M35-M37: Claim 7.9 repair: SYM (both triples exact T5 in all six tangency orders), touching + (R) cert | 600: 1 min |
 | `annals_succ.py K [--unit]`, `annals_succ_600.log`, `annals_succ_unit_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
