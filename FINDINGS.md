@@ -56,7 +56,7 @@ web statement and L24's Theorem W rest on (`lines/L23/REPORT.md` sec. 3.3).
   - L24's K2 (interior k = 2 points) needs the same diagonal lemma. So (S2) is the common core of W and K2. Assigned
     to L24; referee 12 has been told.
   - Updated list of what Lemma 10.3 still needs: (S2), which gives W and K2; and the junction lower bound (L21).
-- **Rerun from a clean copy:** `annals_moreover.py 1500` (updated script): running; result to follow.
+- **Rerun from a clean copy:** `annals_moreover.py 1500` (updated script): output identical to the committed log (MO_IDENTICAL, 3 min).
 
 ## 2026-12-13 17:04Z (L21 d2d7b8c, merged): the Mass Lemma is proved; only two local bounds and (M) remain for Lemma 10.3
 
