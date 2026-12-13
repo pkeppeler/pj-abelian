@@ -1,0 +1,10 @@
+  FC bottom, t<seam: both squares in E1, x a non-corner vertex of E1's bottom side     unsat OK
+  FC bottom, t>seam: both squares in E3, x a non-corner vertex of E3's bottom side     unsat OK
+  FC bottom seam end t = q1: E1 | E3                                                   unsat OK
+  FC3 bottom: outside squares in F - (0, q)                                            unsat OK
+  FC top, t<seam: both squares in E4, x a non-corner vertex of E4's top side           unsat OK
+  FC top, t>seam: both squares in E2, x a non-corner vertex of E2's top side           unsat OK
+  FC top seam end t = q2: E4 | E2                                                      unsat OK
+  FC3 top: outside squares in F + (0, q)                                               unsat OK
+  non-vacuity: left side at y = q1 is a split (E1 | E4), not one block                 unsat OK
+RESULT PASS
