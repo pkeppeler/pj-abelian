@@ -4,6 +4,44 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:09Z (R14 e35bd52, L21 ddeb5fe, L24 a228b86+9bdc8bf, L23 37bd869+e5375eb, L16 515e163, librarian 8ac2944): row 15 refereed; JC = Ford statement; c(W) table
+
+* R14 sec. 10 (docs/referee_14.md): ROW 15 PASS. Tile-odometer existence is proved for every circle given cited
+  inputs only (Lemma 7.3 T6 layout incl. Ford, Thm 7.4 / Lemma 6.1, Lemma 5.1, the forest structure) plus L23 9.7's
+  diamond identification (not refereed by R14; flagged). Independent check r14_96 1500: 10.10 classification
+  exact match (117,232 pairs). Fixes: REL docstring bound (T+1, as coded), SEP parity slip in an unused branch,
+  slot-2 mirror argument replaced by 36 sympy identities in both slots (mutants 0/36). Relayed to L23.
+  Rerun r14_96 1500 from a clean copy: IDENTICAL (57 s).
+* L23 M19 (37bd869): USES sec. 5 "row 15 final" list with gamma.tex line numbers. Scope hole found: T6 is
+  stated for c1 >= c2 > 1, so Ford circles with a unit second parent (144 to 1500) are covered by [cert] only.
+  L23 M20 (e5375eb, REPORT sec. 11): T6 = Claim 7.7 + Lemma 6.1 + rho choices; plan P1-P7, with Lemma 6.1 as
+  the risk item. Told L23: unit-parent Ford case (P7) first, certificate harness for 6.1 before investing.
+* L21 ddeb5fe (JC.md 2.12) [cert c <= 300]: every JC split is a same-sign Ford seam end (2304/2304 junction,
+  104/104 centre witnesses), i.e. exactly L27's N0-Ford configurations; the partner is the child square
+  pushed across A's side by its own side length. So (E) is equivalent to an explicit Ford statement (EF).
+  Generic (R->L) holds symbolically for k != j via the third parent (rl_sym), but JC never uses it.
+  L21 now attacks (EF) with L23's Ford-seam owner table (REPORT 10.14) and L27's N0-Ford normal form.
+  Reruns jc_ford 300, jc_rtype 300, rl_sym: IDENTICAL.
+* L24 a228b86, 9bdc8bf (LAP 8.5): SG one-owner clause at Diamond corners [proved] for all k >= 2 given FD-ID and
+  the key list; key-list completeness [cert] (280 keys, none new after k = 11, checked to k = 300, 361,192
+  checks). R13-1 symmetry transfer written out. Under the new rule, completeness must become [proved] (explicit
+  k0 via affine layout); assigned. R14 will referee LAP 8.5. Rerun diamondsg 80: IDENTICAL.
+* L16 515e163: lines/L16/cW.tsv, certified c(W), MY, b, ydef, pdef, s0 for W = 1..2963 contiguous plus
+  4779..4830 (hs.c blob 4d8b637). Orchestrator check: the exact rule T(c) < g(xc) - MY <= T(c+1) = g(xc) - MY
+  + pdef holds on all 3015 rows; increments are 0 or 1; c agrees with the identity-derived c at all 19
+  overlapping widths. Relayed to L28, L30, L31.
+* Librarian 8ac2944 (docs/library/WALLS.md): the CPS identity paper is 0809.3416 (my id 0710.4473 was wrong).
+  CPS Thm 1 is an exact ternary recursion for the identity on F-lattice squares, the only exact identity
+  renormalisation known; none for Z^2. Sadhu-Dhar: gradients exactly quantised per patch, continuum constants
+  solve a Laplace equation on the patch graph, finite-N integers not determined. No finite-size rates beyond
+  Pegden-Smart Thm 22. tau is neither an algebraic integer nor Pisot (2tau: x^3 - x^2 - 6x - 8, conjugate
+  modulus 1.527), so unimodular Pisot model sets do not apply to L28's K7. Kalinin-Shkolnikov 1711.02089 Thm 2:
+  Farey/SL(2,Z) sums of support-function defects give area and lattice length exactly.
+* L28 started: scanning hs.c to W = 6000; first certificates K1/K2 (balanced words), K4, K8.
+* L8 b72771a (winding-lemma note): S1-S4 need no winding lemma (per-triangle half-plane certificates);
+  the winding lemma is needed only for Lemma Y (ii). Decision sent: S1-S4, then covering lemma, then W1 via
+  oriented angles. Merge on green CI.
+
 ## 2026-12-13 19:04Z (orchestrator): new phase; L28-L31 launched; T6 to L23; README replaces the artifact
 
 * User's rule for this phase: break every wall; something counts as impossible only with a machine proof.
