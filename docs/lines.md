@@ -36,7 +36,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L19 | session_01Vp5YgVcz5SNq9roFKHFZ42 | claude/line-L19-kaiser | DONE (05afd19, a5eb9fb, 18353ad merged; refereed by R6, findings closed): K1 proved mod C2 (no LPS); K2 = 1-1/tau conditional on (a2) |
 | L20 | session_01Vp5YgUqkkErc28VQj5sps2 | claude/line-L20-maximality | merged 631d5f1+24b0a04: Lemma A + Thm R proved; G2,G3,G5 certified c<=1500, open in general; crosscheck c<=600 pending; under audit by R8 |
 | R6 | session_01Vp5YgVD2B6LQFSVLEttvgS | claude/referee-6 | DONE (fe7d132 merged): L19 no A; B1 Ustar=u_m, B2 Prop 5.1 second half; C1-C8; independent generator matches 85 sizes |
-| R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee merged): Ford repair correct, (a2) all Ford circles proved given Lemma 4.1, 4.2 boundary clause, 4.4, reductions; F1 bookkeeping, F2-F6 cosmetic; diamond note audit optional |
+| R7 | session_01Vp5YgY2ahkzTn1zu2bFG6e | claude/referee-7 | DONE (ac3e9ee Ford PASS; 29b20dd diamond PASS, Lemma 4.5/4.6 inputs proved for all k) |
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | auditing L20 general_repair.md (Lemma A, Thm R, G1-G5 certificates) |
 
 ---
