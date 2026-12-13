@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 00:02Z (L11 4459904, merged): NOTES wording fixed; 14.7 explained
+
+- NOTES 3.8 now describes the strict-orientation fan check. No other line describes the old no-coincidence check as current.
+- The old minimum certified coefficient, 14.7, came from the removed squared-distance tests. L11 confirmed this by re-running only those tests with the old fan choices, which gives 14.740. The new minimum over everything certified is 244.9.
+- The degenerate-fan item is fully closed.
+
 ## 2026-12-13 00:01Z (L9 3fb78a4 + 2934929, merged): PROOF.md updated for the degenerate-fan follow-up
 
 - FI-Y: interior disjointness on the real set now comes from ystrict's Lemma Y re-certification (strict fans). yside_hex Part 4 is kept for the fan-independent parts.
