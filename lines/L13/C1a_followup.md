@@ -14,9 +14,9 @@ Orchestrator's follow-up task, 2026-12-13: (1) all Ford circles, not just q <= 4
   Diamond Claims as base cases (its Case 1). **So the published proof of maximality, i.e. of (a2), is incomplete for
   every circle of the band packing.**
 * **What is now certified, by a tile-free exact method that does not use the Annals induction:**
-  * all Ford circles with q <= 40 (and up to 64 if the background run finishes; see the log);
-  * every gasket circle of curvature <= K for the K reported in `odometer_cert_general.log`, including the Diamond
-    circles that appear in our root gap.
+  * all 1260 Ford circles with q <= 64 (tile-based, all subsets of the tile interior), and the 46 with q^2 <= 150 again by the tile-free method;
+  * all 51 gasket circles of curvature <= 150 (mod symmetries), including the Diamond circles that appear in our
+    root gap.
   The rest (infinitely many circles) has **no complete published proof of (a2)** at present.
 * **Consequence for the main theorem.** (a2) is needed only for the subsolution half of Theorem V, i.e. for the
   **lower bound h_inf >= h** (switch ratio >= 2h). The upper bound (h_inf <= h, from (a1) + Corollary U) uses only
@@ -100,11 +100,10 @@ This replaces Annals Prop. 4.3 / Lemma 10.5 for each circle checked, using only 
 lemma above. It does not need the Annals tiles.
 
 **Results** (see the logs):
-* Ford circles: `ford_odometer_cert.py` (tile-based finite rigidity, all subsets of the tile interior) for q <= 64 if the
-  long run completed, else q <= 40 (committed log states which). `odometer_cert_general.py` cross-checks the Ford
+* Ford circles: `ford_odometer_cert.py` (tile-based finite rigidity, all subsets of the tile interior) for q <= 64 (1260
+  circles, PASS). `odometer_cert_general.py` cross-checks the Ford
   circles with q^2 <= K by the tile-free method.
-* Gasket circles of curvature <= K: every one passes. For K = 60, 12/12, the first being the Diamond circles of
-  curvature 12, 24, 40, 60.
+* Gasket circles of curvature <= 150: 51/51 pass (the first being the Diamond circles of curvature 12, 24, 40, 60).
 
 ## 4. Which circles are gasket circles (`gasket_circles.py`)
 
@@ -146,8 +145,8 @@ curvatures begin 12, 24, 28, 28, 33, 33, 40, 52, ...; each comes from exactly on
 
 | part of C1(a) | used for | status | risk |
 |---|---|---|---|
-| (a1) all circles | upper bound h_inf <= h, supersolution | Annals Thm 1.2 existence (secs. 5-9, 10.1-10.4), not line-checked; exact certificates for Ford q <= 40(64) and gasket circles up to the logged K | low-moderate |
-| (a2) Ford q <= 40 (64), gasket <= K | lower bound h_inf >= h | **exact certificates** (tile-based and tile-free) + Annals Lemma 4.4 (complete) | low |
+| (a1) all circles | upper bound h_inf <= h, supersolution | Annals Thm 1.2 existence (secs. 5-9, 10.1-10.4), not line-checked; exact certificates for Ford q <= 64 and gasket circles up to curvature 150 | low-moderate |
+| (a2) Ford q <= 64, gasket curvature <= 150 | lower bound h_inf >= h | **exact certificates** (tile-based and tile-free) + Annals Lemma 4.4 (complete) | low |
 | (a2) remaining Ford and gasket circles | lower bound h_inf >= h | **published proof invalid** (Claim false as stated, base case of the general induction); statement believed true, consistent with every certified case | **moderate-high** |
 | band diag(2, 0) | both | LPS-free (L9) | very low |
 
