@@ -21,6 +21,7 @@ Setting: Q_m = {-m..m-1}^2 with wired boundary; L_m is the side of the largest c
 - Upper bound: Delta u_1 = 3 on the open rectangle (Dv, xi_L) x (0.38, 1/2) inside P_0, with exact margins.
 - K2 inherits R1's trust base: PROOF.md sec. 0.1 including C1(a)(a2) in full, plus R1's new written steps, which are unrefereed.
 - If (a2) failed, K1 would survive and only the value of sigma would be open.
+- Follow-up (a5eb9fb, merged): the pillar Hessian I lies on dGamma_3 modulo C2 alone, by the integral shift A -> A + diag(1,-1) (w0 = (x(x-1) - y(y-1))/2) from the band's LPS-free row 1a. Neither one-sided bound alone gives an inequality on sigma.
 
 **Not proved:** any rate; odd sides.
 
