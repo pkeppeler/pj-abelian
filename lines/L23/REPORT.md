@@ -1729,8 +1729,15 @@ checked against). All 12 face orbits have a source:
       gives all 12 single-vertex faces: slots 2<->3 and R index t -> (1,0,3,2), with no ± swap (`faces()`,
       `mren()` in annals_succ.py).
     - Under it, the self-test, overlap canonicity and the matcher all pass on mirror circles, as listed below.
-    - P3/P4/rho uniqueness have not yet been rerun on mirror circles. **Action: rerun annals_77graph and annals_rho
-      with faces(q).** Until then, T6 at mirror circles rests on Annals' "by symmetry" plus this relabelling [cert].
+    - P4 on mirror circles [cert to 600] (`annals_rho.py 600 --mirror`, log `annals_rho_mirror_600.log`):
+      - every relabelled face has a unique common vertex, 2,520/2,520;
+      - the 12 rho's are pairwise distinct on all 420 circles.
+    - P3 (annals_77graph) is purely combinatorial on the figure's adjacency list. It transfers under the relabelling,
+      which is a graph isomorphism of the 6 orbits.
+    - Still open: P2's VAL (figure offsets equal real placements) has run only on Annals-order circles. For mirror
+      circles it is now implied face by face by the rho check, but not yet edge by edge. **So T6's write-up
+      (11.5-11.10) should state its scope as "both orientations, mirror via the relabelling (cert)".** Referee note
+      for R14.
   - Results, K = 600: 420 circles x 12 faces = 5,040 rows. 210 Annals-order circles and 210 mirror circles serve as q.
     - SELFTEST [PASS]: the junction faces give the P2 triples, 210/210 for each face, for each orientation.
     - Overlap canonicity, both orientations, 210/210: (Q2+,S3-,T2+) and (Q3+,S2-,T2-) are T4/T5 instances.
@@ -1929,7 +1936,7 @@ T6 has two clauses. Let 6.1-EDGE be applied to the tilde tiling (Claim 7.7; hypo
 | `annals_pa1_c1.py K`, `annals_pa1_c1_600.log` | (PA_1) at c_i = 1: interior string tiles are unit pieces of C_i, for G1 / G1' / per circle | 1500: slow |
 | `annals_unitstep.py K`, `annals_unitstep_1500.log` | unit string slope relation (L*) incl. the 1-i step: BASE exact at c0 = 4, CERT along all unit strings | 1500: ~2 min |
 | `annals_77graph.py`, `annals_77graph.log` | P3: Claim 7.7 quotient graph is a triangulated torus; P4: rho source for every face orbit (machine-readable) | seconds |
-| `annals_rho.py K [--down]`, `annals_rho_600.log`, `annals_rho_down_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
+| `annals_rho.py K [--down] [--mirror]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_succ.py K`, `annals_succ_600.log` | M29-M32 successor-face matcher: canonical T4/T5 successor of every face, as a face of G(Q), checked piece by piece; junction self-test; mirror-circle relabelling | 600: 3 s |
 | `lemma61_cutvertex.py NMAX`, `lemma61_cutvertex_7.log` | P5 risk step: cut-vertex/contiguous-cell lemma on Claim 7.7's G, all disk sets <= 7, plus annulus mutant | 7: 2 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
