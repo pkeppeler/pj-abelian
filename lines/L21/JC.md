@@ -1714,3 +1714,22 @@ symbolically for a Farey triple; that looks routine but is not done.
 
 c4z_layout.py stays as corroboration, and its rules agree with the derivation. The c4z3.py header now records the
 fcz3 provenance: L24 28bcd18.
+
+### 2.43 c4 > 0: what L23's Ford tools give, and what they don't (assessment, no new claims)
+
+- **annals_fordbase.py (11.14)** is Lemma 7.3 for a Ford tile F in its own frame. It covers F's level-1 pieces, F's
+  lattice neighbours F + v_i0, and the T3-T5 triples built from F's parent tiles. In that frame A's line-facing seam
+  ends are explicit: left side at y = q2, right side at y = q1 (11.14's eps = -1 frame).
+- **annals_r2_sym.py** places a generic quadruple's PARENT tiles as ±w_i + A v01 + B v02. That is a statement about
+  X's own pieces.
+- **The c4 > 0 lemma needs a link between the two.** The two other owners at x are X's level-1 pieces of Y and pred,
+  or pred±. Both are generic tiles, so their corners on A's side are not explicit polygons. Neither tool says where
+  a generic sibling's corner falls on A's side. The c4 = 0 proof worked only because there every block is a
+  square.
+- **The data points to the world-compatibility form.** At every junction, the two other squares lie, in A's world,
+  in the line-direction neighbour F + v30 (sec. 2.40: (B-F) holds at 1,240/1,240). In A's world, A's right side
+  meets that neighbour's left side, whose seam end is at height q2, while A's own seam end is at q1.
+- **Candidate lemma.** A level-1 junction of X on A's line-facing side is a seam end of A or of A's line-direction
+  world neighbour. Seen from A, both are among the eight positions.
+- **What proving it needs.** It needs X's odometer near x to agree with A's world odometer. That is LAP 10.4-type
+  input (L24), not a new symbolic engine. I have not proved it. c4 > 0 stays [cert to 600].
