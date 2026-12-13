@@ -989,3 +989,66 @@ else is mine:
 | (R1-G)(a), (b) [cert] | **PASS** (reruns IDENTICAL) |
 | (R1-G)(c) not implied by the germ; 3,920/15,216 | **PASS** (counterexamples real; recount at 300 exact) |
 | "The missing input is X-level" | **PASS WITH FIX (wording)**: level 1 and 2 are refuted as sufficient; X-level is not proven necessary |
+
+## 16. L24 LAP 14.3 (3630ece): (B-F, c4 > 0), side table and c4line
+
+Reruns (`L21_DIR` = `lines/` at ae0587d): `c4sides.py` and `c4line.py` at 300 and 600, all four IDENTICAL.
+
+Own script: `r17_c4sides.py 600`, log `r17_c4sides_600.log`. It is built on L23's builder (`annals_odo` at 812a91c),
+with no L21, L24 or L27 code. Everything is my own:
+- the selection (Ford slot-2/3 pieces of generic c4 > 0 X);
+- the side geometry (the line vector from A's own quadruple);
+- owner sequences with overlaps kept;
+- the junction set (by definition: all four squares single-owned by level-1 pieces, 3 distinct owners, A owning 2);
+- the Y/pred roles (Y = the parent of smaller curvature).
+
+### 16.1 (1) The reduction: **PASS WITH FIX**
+
+- **"A is a q-block" is established for every A in scope.** A is a level-1 piece in slot 2/3 whose circle is Ford
+  (its quadruple has a line parent). Its tile is the q x q square by Ford LAYOUT ([proved]: REPORT 9.6 + induction
+  on q + 11.16 FE; my sec. 10.3, sec. 12). My script also checks squareness on the data: 1,200/1,200.
+  - On a square block, a vertex where A owns exactly 2 squares is an interior vertex of exactly one side. Corners
+    have 1 square, interior points 4.
+- **⟸ is exact.** If no non-line side meets two pieces, there is no junction with A as owner on a non-line side.
+- **⟹ is exact only for a weaker (S').** A k = 3 junction needs all four squares *single-owned*. The contrapositive
+  of (B-F) therefore gives only (S'): no interior vertex of a non-line side where two consecutive outside squares are
+  owned by two different single pieces. (S) as written ("meets two different pieces") also fails for:
+  - a side reading P, out, Q (two pieces separated by out squares);
+  - a change through a T1± overlap square.
+
+  Neither of these is a junction.
+- **The data satisfy even (S)** (0/2,400 non-line sides meet >= 2 pieces; 0 overlap-involving changes), so nothing
+  breaks.
+- FIX: state the equivalence as (B-F) ⟺ (S'), with (S) ⟹ (S') and (S) [cert]. Or add the two lines that exclude
+  out-gaps and overlap squares on non-line sides.
+
+### 16.2 (2) The side table: **PASS** (independent and identical)
+
+My classifier at 600:
+- 1,200 Ford slot-2/3 pieces A;
+- every A has exactly one line-facing side entirely outside T_X: 1,200/1,200;
+- non-line sides: 2,400, with 0 single-piece changes, 0 meeting >= 2 pieces, and no overlap changes;
+- the other line-facing side: 808 changes, at 808 of the 2,400 line-facing sides (0 or 1 each).
+- **The 808 change vertices are identical, point for point and piece by piece, to the junction set computed by
+  definition: 1,200/1,200 pieces equal, 808 junctions.**
+  - Caveat: I compared against my own implementation of L21's junction definition, because L21's c4p_series prints
+    counts, not points. The count matches L21's 808.
+- **Patterns:** exactly five, with L24's counts. Line-facing {Y,pred}/out with non-line {Y,out},{pred,out}: 176.
+  {Y,pred}/out with out/pred: 248. {Y}/out with out/pred: 144. out/{pred} with {Y,out},{pred,out}: 384. out/{pred}
+  with {Y}/out: 248.
+
+### 16.3 (3) c4line: **PASS** (rerun IDENTICAL, spot-checked)
+
+In `c4line_600.log`:
+- the 808 outside-square rows sum to 808;
+- the rows with a shifted A-copy (not a world translate, offset |e| along the side) sum to **632**;
+- **0** rows have the line translate of A, and 0 have another world translate;
+- the generic depth-2 tile across x occurs only with Y generic (144), never with Y of type U, F or D
+  (368 + 264 + 32 = 664).
+
+The examples printed (e.g. c = 33, an A-copy at |e| = 1 = q/2 next to a Y = U unit) are consistent with the table.
+
+### 16.4 Assessment notes (no verdict requested)
+
+Route (a), for Y ∈ {U, F, D} via z3 over (q1, q2, Y data, k), needs "placements affine in k along the chain" first,
+as L24 says. That is the right first check. The Y-generic 144 are correctly left open.

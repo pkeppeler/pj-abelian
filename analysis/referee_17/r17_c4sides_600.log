@@ -1,0 +1,18 @@
+# run against L23 builder at 812a91c (git archive); claims of L24 3630ece (LAP 14.3)
+("junctions of A == change vertices on A's sides (identity)", True) 1200
+('A: line-facing sides entirely out', 1) 1200
+('line-facing', '(S) side meets >= 2 pieces', False) 1592
+('line-facing', '(S) side meets >= 2 pieces', True) 808
+('line-facing', 'single-piece changes', 0) 1592
+('line-facing', 'single-piece changes', 1) 808
+('non-line', '(S) side meets >= 2 pieces', False) 2400
+('non-line', 'single-piece changes', 0) 2400
+('pattern', (('Y', 'pred'), ('out',)), (('Y', 'out'), ('pred', 'out'))) 176
+('pattern', (('Y', 'pred'), ('out',)), (('out',), ('pred',))) 248
+('pattern', (('Y',), ('out',)), (('out',), ('pred',))) 144
+('pattern', (('out',), ('pred',)), (('Y', 'out'), ('pred', 'out'))) 384
+('pattern', (('out',), ('pred',)), (('Y',), ('out',))) 248
+Ford slot-2/3 piece A 1200
+junctions (A two-square owner) 808
+failures: 0 []
+# RESULT PASS
