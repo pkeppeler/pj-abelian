@@ -80,13 +80,13 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L29 | Exact grid from piece-level equations: integer data per piece as a monotone system on O(#pieces) unknowns, then U = min over pieces | started |
 | L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | started |
 | L31 | Exact c(W) in polylog(W) from the self-similar corner: a recursion for the defect-line crossings that fix c(W) | started |
-| L18 | Does each sub-patch's integer data follow from the two cusps it touches? | running |
+| L18 | Does each sub-patch's integer data follow from the two cusps it touches? No: exactly one free integer per sub-patch is left (the candidates lie on a line); kink geometry is fixed by the sub-patch formulas | closed |
 | L14 | Seeded solver at larger sizes; 28800 × 43200 running (predicted cap 19625) | running |
-| L16 | Exact c(W) for every W from 1 to 2963 (certified table `lines/L16/cW.tsv`); reduction of the window theorem to one axis point | closing |
-| L21, L24-L27 | Repair of the Annals Laplacian lemma (10.3): three combinatorial statements left | running |
+| L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
+| L21, L24-L27 | Repair of the Annals Laplacian lemma (10.3). Left: (U'), and one Ford seam-end statement whose two directions are (CJ) and (EF); (DF) is now equivalent to an exact junction count | running |
 | L23 | Line-by-line check of the Annals paper; now re-proving its tiling lemma 7.3 (T6), the last cited input of the odometer existence proof | running |
 | L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated | running |
-| R14 | Referee: passed the repaired lemmas 8.1 and 9.6 (existence of the tile odometers holds for every circle, given cited inputs); now refereeing the diamond-corner clause of the 10.3 repair | running |
+| R14 | Referee: passed the repaired lemmas 8.1 and 9.6 (tile odometers exist for every circle, given cited inputs) and the diamond-corner clause of the 10.3 repair; now refereeing the (DF) and (EF) reductions | running |
 | Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
 
 ---
@@ -119,7 +119,7 @@ published proofs that do not work as written. Each was confirmed by an independe
 | Lemma 10.3 (Laplacian rule inside a tile) and Lemma 10.2 | proof breaks in three of four cases; 10.2 false as stated | induction over circles plus chain statements; audited twice, no analytic step open; **three combinatorial statements open**, each verified to curvature 300-1500 |
 | Lemma 8.1 (string concatenation) | Pick-type area step false; lemma false at unit circles | new proof for every circle, diagonal-step fix at unit circles; refereed |
 | Lemma 9.6 (tiling at Ford and diamond circles) | published proof covers general circles only | proved for every circle given cited Lemma 7.3; refereed (PASS) |
-| Lemma 7.3 (tiling, "T6") | proof correct up to fixable gaps; stated only for c1 ≥ c2 > 1, so Ford circles with a unit parent are covered by computer check only | being re-proved, unit-parent case first, so that it is no longer cited |
+| Lemma 7.3 (tiling, "T6") | proof correct up to fixable gaps; stated only for c1 ≥ c2 > 1, which misses Ford circles with a unit parent | unit-parent case now proved for all sizes without it; the rest is being re-proved so that it is no longer cited |
 
 The upper half of the result, ratio ≤ 1.3627941, needs one direction of the Laplacian rule; the lower half
 needs maximality and the other direction. Le Borgne and Rossin's bound, ratio ≤ √2, is machine-checked.

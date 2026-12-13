@@ -387,3 +387,91 @@ Diamond family for all k (AFF/PAT/REL/NOREL/SEP), the c = 4 cases (finite), and 
 It rests on cited inputs only: Lemma 7.3 (T6 layout incl. Ford) / Thm 7.4 / Lemma 6.1, Lemma 5.1, forest structure,
 and the L23 9.7 diamond identification. It is [cert] to 1500 throughout, and no open mathematical step remains.
 Pending is the editorial fix to 10.13 (cite the direct slot-2 symbolic check), plus the NITs above.
+
+## 11. L24 LAP sec. 8.5: SG one-owner clause at Diamond corners, and the R13-1 transfer (at 6a6691f; L24 a228b86, 9bdc8bf)
+
+Checked against `gamma.tex`: Lemma 4.5 (l.diamondodo, l.760-771), i.e. the three translation rules, the closed form
+on T_k and T_k itself. `diamondsg.py`'s `rules(k)`, `gT` and `inT` match it exactly. Rerun of `diamondsg.py 80` from
+a scratch copy: IDENTICAL to `diamondsg_80.log`.
+
+**Independent scripts** (nothing imported from `lines/`):
+- `analysis/referee_14/r14_diamondsg.py KMAX`, log `r14_diamondsg_160.log`. It recomputes g_k off T_k by **greedy
+  multi-step reduction** in the Lemma 4.5 lattice, so L24's "one rule suffices" premise is tested rather than
+  assumed. It fits each piece's affine part on a different triple of points than L24, then checks it on the whole
+  piece. It recomputes corners, exits and dev, and re-implements L24's key. New in this check is the **POLY** test:
+  within each key and parity class, the *values* G_S(y), g_k(y) and the owner's affine data are each fitted by ONE
+  polynomial of total degree <= 2 in (x1, k) over all of the key's points. That is the structural premise behind
+  "dev is a polynomial on the key", tested on the values rather than on dev = 0.
+- `analysis/referee_14/r14_diamond_pieces.py K`: L24's sec. 4 piece list of T_k against my own Def. 7.1 subtiles
+  (`r14_96.py`), up to grid symmetry and translation.
+
+Results:
+- **k = 2..160:** 103,032 corner checks, dev = 0 in all. 280 keys; the last new key first appears at **k = 11**, and none
+  is new in 12..160. Multi-step reductions needed: **0**. POLY: **all 280 keys are one polynomial** (160 keys with
+  >= 3 values of k, and 120 early keys).
+- **Pieces:** all 50 Diamond circles to c = 1500 (k = 2..26, both chains). My Def. 7.1 subtiles equal L24's pieces:
+  - the chain through (12, 7+12i) under the identity / 180° rotation;
+  - the chain through (12, 17+12i) under the 90° rotations;
+  - in neither case under a reflection alone.
+
+| Item | Verdict | Notes |
+|---|---|---|
+| (a) Piece list and global extensions | **PASS** | Pieces D_lo = T_{k-1}, D_hi = T_{k-1} + (0,2), and four units. The overlap is exactly the twin T_{k-2} + (0,2), which is interior, so every corner has one owner. The unit Hessians [[1, β], [β, 0]] equal L23's A_C for (1,1) (β = 0) and (1,1+2i) (β = 1). [cert] by both scripts. The Def. 7.1 match is independent. |
+| (a) Single-rule evaluation off the tile | **PASS** | No exit point needs more than one rule step to 160 (greedy multi-step reduction finds none). Within a key the rule index is fixed, and membership of z in T_k is a conjunction of affine inequalities in (x1, k), so this persists wherever the key persists. |
+| (a) "dev is a polynomial of degree <= 2 on a key" | **PASS WITH FIX** | Correct for the g_k side: fixed signs and parities make the closed forms polynomial, and the rule terms have degree <= 2. **FIX:** the text omits that the owner's fitted affine part (al(k), b(k)) is polynomial in k on the key. It is: the fit points are fixed corners of the piece, affine in k, and their closed-form evaluations have fixed sign and parity per k-parity. [cert] POLY on all 280 keys. One sentence should be added; "G_S = g on S" for all k is the FD-ID / L23 9.7 identification. |
+| (a) Interpolation (3×3 grid for 2-D keys, 3 values of n for 1-D keys) | **PASS** | A degree-<= 2 polynomial vanishing on a 3×3 grid vanishes: row by row in m, then the coefficients in n. 1-D keys have x1 affine in k by the key's end flags. Early keys (last seen at k <= 7) are checked directly. |
+| (a) Key-list completeness (the only [cert] step) | **[cert]; cannot fail for structural reasons, proof pending at L24** | Every key component is the sign of an affine form in (j, k) along one of the boundary runs (position j), or a parity of j or k: sides, r, end flags within 3 of k, the exit, which rule's preimage lies in T_k (affine inequalities, tried in a fixed order), the sign of z1 and the parity of z1 - z2. So the set of keys at level k is determined by which cells of a finite line arrangement the slice k = const meets with given parities. It is constant (period 2) beyond the arrangement's largest critical k: the intersections of non-parallel lines, plus the bounded-width strips between parallel lines, whose integer content is periodic in k. The observed stabilisation at k = 11, unchanged through 300 (L24) and through 160 (here), is consistent with a critical k around 10. **So "no new key after 11" can only fail if that arrangement bound exceeds 300, which the bounded coefficients make implausible, but I have not computed it.** L24's explicit k0 will settle it, and I'll referee it when it lands. |
+| (b) R13-1 step 3 (ε and dev invariant under Φ) | **PASS** | Correct. Two transports of the same function differ by an affine function vanishing on a unit square, hence by 0. So G_{S'} = Φ(G_S) - ℓ, and h and ℓ cancel in G - g. Grid symmetries preserve corners, exits, one-owner points and seam ends. The ± labels are preserved because T_i^- is the 180° image of T_i^+ about the centre, which commutes with R. |
+| (b) Steps 1-2 (orbit, equivariance, FD-ID), cited | **PASS WITH FIX (scope)** | Correctly marked [cited] + [cert]. **FIX:** step 1 lists all four generators, including z ↦ z̄, whose equivariance is the one L23 10.4 says is *not* written: it reverses clockwise, so the image quadruple is not proper. **For Diamonds, conjugation is not needed.** The two chains are related by z ↦ -z followed by a shift: k = 2, -(17+12i) + 24 + 24i = 7 + 12i. My piece match uses rotations only, and L23's SYM cert ("identity or a 90° rotation", all FD circles to 1500) agrees. So the Diamond transfer needs only the rotation ρ (equivariance sketched [proved] in L23 10.4) and the shifts (h_w, [proved] from sec. 5.3). Step 1 should say so and drop conjugation from the load. For Ford circles, L23's SYM cert suggests the same, to 1500. |
+| (b) R13-4 orientation input ((A_U)_11 = 1 for both unit parents) | **PASS** | It holds in the sec. 4 normalisation. In the rotated chain the A_U rotate too, and that is absorbed by step 3's invariance (h_ρ = 0, R = 90° rotation). |
+
+**Verdict on 8.5 (Diamond corners):** **PASS WITH FIXES.** The one-owner clause at Diamond corners is proved for
+all k >= 2, given FD-ID/equivariance (cited) and key-list completeness ([cert]; structurally guaranteed once L24's
+explicit k0 lands). The fixes are a sentence on the polynomiality of the fitted affine part, and narrowing the cited
+orbit generators to {ρ, shifts} for Diamonds.
+
+### 11a. Addendum: L24's z3 proof of key completeness (`diamondz3.py`, `diamondz3_mut.py`; L24 15719bc, merged 9dc17a5)
+
+**Reruns** (scratch copy, z3 4.x installed): `diamondz3.py 40` and `diamondz3_mut.py 40` are IDENTICAL to the committed
+logs. 292 obligations, all unsat. Non-vacuity PASS.
+
+**Own probes** (`analysis/referee_14/r14_z3probe.py`, my own z3 encoding, nothing imported; log `r14_z3probe.log`), all
+k >= 2 symbolic:
+- **E1:** no exit y of a corner lies in T_k (unsat, all 4 directions). So `diamondsg`'s closed-form branch (rule index
+  -1) never applies to g_k(y), and z3's `ruleinfo`, which never yields -1, has the same semantics.
+- **E3':** for diamond owners, "y - t in T_{k-1} and also some rule lands" is unsat. So the -1 branch for f_S is
+  unambiguous.
+- **E2/E3: two different rules can both land (sat) for vertical exits.** Adjacent translates of T_k share boundary
+  points. So the rule index in the key is *order-dependent*, not canonical. This is harmless here: `diamondz3`'s
+  reversed If-chain picks the first true candidate in exactly `diamondsg`'s order (y - v_i, then y + v_i, for
+  i = 0, 1, 2), and every rule gives the same value of g_k. It does mean an independent re-implementation must use the
+  same order. My first-pass greedy key did not; I switched it.
+
+**Key-set cross-check.** `r14_diamondsg.py 160 41 <L24 list>` uses first-in-order rules. The keys realised by my own
+enumeration at k = 41..160 are **exactly** L24's 160 non-early keys (set equality, 0 missing, 0 extra). Still 280
+keys in all, last new at k = 11, dev = 0 in 103,032 checks, POLY one polynomial on all 280 keys.
+
+| Item | Verdict | Notes |
+|---|---|---|
+| (1) Encoding = `diamondsg` key semantics | **PASS** | Checked component by component: sign via `zsgn` = Python (x>0)-(x<0); parity via z3's Euclidean `%` (non-negative for modulus 2) = Python `%`; r = a1 + a2 - k; end flags If(a >= k-3, a - k, 99) with "gen" ↔ 99 (a - k >= -3 never equals 99); exit = not a vertex of a T_k square; corner = exactly one T_k square; owner via that square; rule order identical (above); the diamond-owner -1 branch identical; unit owners (0,0,0). The key is fine enough: owner, the signs of x1 and x2 - k, and r fix x2 affinely, and the rule index, sign and parity fix both closed-form evaluations, so one formula holds per key. That is the soundness direction. Not too fine to be useful: non-vacuity, plus my exact set match at k = 41..160. |
+| (2) P1-P7 + k = 2 suffice | **PASS** | The chain is: P4 (every corner/exit/owner key is in the list) → P5 (early keys only at k <= 7, all computed exactly) or non-early. Non-early keys are either 2-D (diamond-owned, dev of degree <= 2, 3×3 grid of zeros) or 1-D (P6: x1 affine in k; >= 4 zeros, degree <= 3). In both cases dev ≡ 0 on the key. P1/P3 give the one-owner setting for k >= 3, and the k = 2 computation covers k = 2. P2/P2' give the single-rule formulas. The global extensions G_{D_lo} = g_{k-1} and G_{D_hi} = g_{k-1}(x - (0,2)) + x1 - x2 + 1 I checked by hand: ⌊(d+2)^2/4⌋ = ⌊d^2/4⌋ + d + 1, and the closed form does not depend on k. This also closes my sec. 11 FIX for diamond owners: their affine terms are constants. It remains conditional on steps 1-2 of the transfer (cited; for Diamonds only ρ and the shifts, sec. 11 (b)). |
+| (3a) Degree <= 3 for unit owners | **PASS (conservative)** | The bound is valid and the >= 4 values are checked in the script. In fact dev has degree <= 2 there too: the fitted slope is a difference of g_k values at adjacent corners, which is linear in k, times y, which is affine, giving degree 2. That matches my POLY test, where every unit-owned key's values fit degree <= 2. Using 4 points is harmless. |
+| (3b) Unit-parent lemma (R13-4) | **PASS** | P7: mixed differences 1, 0, 0, 1 on the four unit squares for all k >= 2 (z3; fixed signs and parities make it a polynomial identity). The parent odometer (1+zr)(x1²-x1)/2 - zr(x2²-x2)/2 + zi x1 x2 has Hessian [[1+zr, zi], [zi, -zr]] = L23's A_C, and mixed difference zi. So the mixed difference forces zi = β per square. zr = 0 (hence (A_U)_11 = 1) comes from the parent pair being (1,1), (1,1+2i), which is Annals' p.diamondlattice (cited, l.1022). The lemma is a correct reduction of R13-4 to P7 + p.diamondlattice. |
+
+**Verdict on 8.5 after the addendum:** **PASS.** The Diamond-corner one-owner clause is proved for all k >= 2 with no
+range check left. It is conditional only on the cited transfer (FD-ID and equivariance, which for Diamonds need only
+ρ and the shifts). My sec. 11 FIX on the polynomiality of the fitted affine part is resolved: constants for diamond
+owners, linear-in-k slopes for unit owners (degree <= 2, with <= 3 used). The scope FIX on step 1 (drop conjugation
+for Diamonds) stands.
+
+### 11b. L24's fixes for sec. 11 (06bda08, c68f66e; merged on claude/sleepy-newton-ik980m)
+
+| Item | Verdict | Notes |
+|---|---|---|
+| Degree bookkeeping block (06bda08) | **PASS (NIT)** | Positions affine, closed form degree 2 at fixed sign and parity, rule terms degree 2. Diamond owners: affine constants (0,0,0) and (1,-1,1), so dev has degree <= 2; I checked D_hi by hand (sec. 11a). Unit owners: the bound "dev <= 3" is valid. NIT: the stated intermediate degrees are loose. al_S is a difference of g_k - f_U at adjacent vertices of the unit square, which is **linear** in k (the |x1| term gives k - 1, the floor term is constant at fixed x1 - x2, and β x1 x2 is linear). So b_S has degree <= 2 and al_S·y degree 2. My POLY test fits every unit-owned key at degree 2. As upper bounds the block is correct, and it uses >= 4 points where 3 would do. Harmless. |
+| Diamond transfer: ρ and shifts only (06bda08) | **PASS** | It matches my sec. 11 (b) finding (the two chains are related by ρ + shift by 2c(1+i); my piece match uses rotations only). The remaining cited item is L23 10.4's equivariance sketch under ρ, with its one unwritten point (forest of B_{-1} = image of B_0's). |
+| Ford transfer: ρ and shifts only (c68f66e) | **PASS** | Checked. In curvature coordinates C_pq = (q², 1 + 2pqi), and C_{p+q,q} has second coordinate 1 + 2pqi + 2q²i = (C_pq + 2ci)'s, so the vertical shift reduces p mod q, to 0 <= p < q (p = 0 for q = 1). w ↦ 2c - w (ρ then the shift +2c) is the point reflection z ↦ 2 - z, which swaps Re z = 0 and Re z = 2 and maps B to itself. The real shifts give the other bands. So conjugation is unused throughout. FD-ID for the base circles C_pq (identity orientation) stays cited, with L23's SYM cert ("identity or a 90° rotation") to 1500. |
+
+**Sec. 11 final verdict:** LAP 8.5 **PASS**. All my sec. 11 fixes are resolved. The Diamond-corner one-owner clause
+and FD-SG are proved for all q and k, conditional only on the cited transfer: FD-ID for the base circles, plus
+equivariance under ρ and the shifts (L23 10.4 sketch; shifts proved in sec. 5.3).

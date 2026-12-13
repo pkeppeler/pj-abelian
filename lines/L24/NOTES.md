@@ -157,3 +157,13 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
 - junit_tc_600.log committed: (JC) at all 3,360 junction and 108 centre (x, y).
 - thickweb_1500 and thick_1500 were OOM-killed again; both queued to rerun alone (runall4.sh, runall5.sh).
 - diamondsg_300.log: 361,192 checks, dev 0, same 280 keys, last new key k = 11.
+- Completeness made [machine-proved] (orchestrator: no range check alone): diamondz3.py encodes diamondsg's key in z3 LIA
+  for symbolic k and proves P1 (pieces/twin overlap, k >= 3), P2/P2' (single-rule evaluation), P3 (one owner), P4 (every
+  key in the 280-key list, all k >= 2), P5 (early keys absent for k >= 8), P6 (1-D keys: x1 affine in k), P7 (unit
+  mixed differences = beta; the unit-parent lemma, also discharging R13-4). Degree correction: unit-owned keys have dev
+  of degree <= 3 (fitted slope depends on k), so 1-D keys use >= 4 values; 2-D keys are all diamond-owned (degree 2).
+  Non-vacuity: diamondz3_mut.py (every key realised by the encoding, beyond the data for non-early keys).
+- R14 sec. 11 fixes to LAP 8.5: (a) explicit degree bookkeeping including the owner's fitted affine part (one block);
+  (b) Diamond transfer uses only rho (L23 10.4) + shifts (chains related by -(17+12i) + 24 + 24i = 7 + 12i); conj
+  dropped; Ford: whether rho + shifts suffice is flagged as unchecked (conj would inherit L23 10.4's gap).
+- Ford orbit: C_pq = (q^2, 1, 2pq) for all reduced p/q (Annals 4.1); vertical shift reduces to 0 <= p < q, rho + horizontal shift gives the line Re z = 2. So rho + shifts suffice for Ford too; conj unused.

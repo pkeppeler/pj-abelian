@@ -164,9 +164,9 @@ not listed is proved here or by L27.
 - "Left-lattice adjacent" (l.1855): extended to unit odometers (R14-5).
 - l.otileR (l.2025) and l.hasodom (l.2032): as in Annals, given the above.
 
-**One scope point a reader should check:**
-- T6 is stated under c_1 >= c_2 > 1. It therefore covers generic circles and Ford circles with two Ford parents, but
-  NOT Ford circles whose second parent is a unit (q2 = 1; 144 circles to 1500).
-- For those, the completeness of the 9.6 pair list is [cert] only (`annals_96ford.py`: 896/896, including all 144).
-- They form one-parameter chains (q1 = q - 1, q2 = 1), so the affine-chain method of REPORT 10.12 should close them.
-  Not done; flagged.
+**Refereeing status (R14 sec. 10).** Row 15 PASS. R14 cites, without refereeing, the Diamond SHAPE / sec. 4 = Def. 9.3
+identification (REPORT 9.7, [proved] symbolic in k). **REPORT 9.7 has not been independently refereed.**
+
+**Scope point (closed in M21).** T6 is stated under c_1 >= c_2 > 1, so it does not cover Ford circles whose second parent
+is a unit. For those, Lemma 9.6 as otileR uses it is now **[proved] for all q without T6** (REPORT 11.4,
+`annals_96fordunit.py`: affine chains plus an exact block-separation criterion).

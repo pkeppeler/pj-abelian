@@ -286,3 +286,16 @@ Ford input of 7.2. (N0) is no longer open. **The only open input of CH is (U')**
 g) decides which pairs of adjacent unit pieces can be L\* inside Ford pieces. (U') is about unit squares along a seam
 of the C0 tiling in a unit direction, which is a different setting (generic tiles, unit parent). I don't see a
 direct transfer. [no claim]
+
+## 8. Independent cross-check by L21 (JC.md secs. 2.8, 2.10, commit 632cdc2 on claude/line-L21-chains)
+
+L21 reports [cert, c <= 300, generic], using `boundary_check.py`'s builders read-only:
+- **Triple point, T owns 1, exit y1.** A split child of N_a is always a chain partner (1,152 of 1,152). "Only the
+  split child works" holds exactly when (T, N_a) is the unit direction, on the same set of exits: 360 of 360,
+  792 of 792, 0 off-diagonal. So my (U') case of sec. 2.3 is the split-child pair, and in the 792 c > 1 cases my
+  (END) cross pair is a second chain.
+- **Two-tile, unit direction.** In the 1-3 case a split child works at all 2,912 exits. In the 2-2 case some split
+  child works for every subtile, at all 2,344 exits. The non-unit split child never works.
+
+So all of the load that (U') carries in CH is split-child pairs. This is the same shape as L21's junction statement
+(UA). At these points the split child is a unit, so this restates (U') rather than weakening it.

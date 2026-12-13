@@ -1,0 +1,25 @@
+  ('E1 exit in T_k', (1, 0)) unsat
+  ('E2 two rules land', (1, 0)) unsat
+  ('E3 two rules land for g_{k-1}(.-t), t=(0, 0)', (1, 0)) unsat
+  ("E3' y-t in T_{k-1} AND a rule also lands, t=(0, 0)", (1, 0)) unsat
+  ('E3 two rules land for g_{k-1}(.-t), t=(0, 2)', (1, 0)) unsat
+  ("E3' y-t in T_{k-1} AND a rule also lands, t=(0, 2)", (1, 0)) unsat
+  ('E1 exit in T_k', (-1, 0)) unsat
+  ('E2 two rules land', (-1, 0)) unsat
+  ('E3 two rules land for g_{k-1}(.-t), t=(0, 0)', (-1, 0)) unsat
+  ("E3' y-t in T_{k-1} AND a rule also lands, t=(0, 0)", (-1, 0)) unsat
+  ('E3 two rules land for g_{k-1}(.-t), t=(0, 2)', (-1, 0)) unsat
+  ("E3' y-t in T_{k-1} AND a rule also lands, t=(0, 2)", (-1, 0)) unsat
+  ('E1 exit in T_k', (0, 1)) unsat
+  ('E2 two rules land', (0, 1)) sat
+  ('E3 two rules land for g_{k-1}(.-t), t=(0, 0)', (0, 1)) unsat
+  ("E3' y-t in T_{k-1} AND a rule also lands, t=(0, 0)", (0, 1)) unsat
+  ('E3 two rules land for g_{k-1}(.-t), t=(0, 2)', (0, 1)) sat
+  ("E3' y-t in T_{k-1} AND a rule also lands, t=(0, 2)", (0, 1)) unsat
+  ('E1 exit in T_k', (0, -1)) unsat
+  ('E2 two rules land', (0, -1)) sat
+  ('E3 two rules land for g_{k-1}(.-t), t=(0, 0)', (0, -1)) sat
+  ("E3' y-t in T_{k-1} AND a rule also lands, t=(0, 0)", (0, -1)) unsat
+  ('E3 two rules land for g_{k-1}(.-t), t=(0, 2)', (0, -1)) unsat
+  ("E3' y-t in T_{k-1} AND a rule also lands, t=(0, 2)", (0, -1)) unsat
+RESULT SEE ABOVE

@@ -43,8 +43,6 @@
      lca(F, P): x interior to Q, k_Q(x) = 3, Q gen, F 4 and P 2 levels below Q 56
      route (ii): P is L*-related to F's sub-block next to it: True 58464
      route (ii): chain {P, sub-block} + a third L*-member closes N(x): False 58464
-     some covering chain at x among actual pieces (3-square piece or opposite L*-pair): False 30632
-     some covering chain at x among actual pieces (3-square piece or opposite L*-pair): True 27832
    Ford pieces 20440
    corner placement occupied by an actual piece 36736
    corner placement occupied | partner disjoint from F: True | at the failing vertex F owns 2, partner owns 1 more | full corner configuration: True 58464
@@ -57,4 +55,4 @@ occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 0, 2, (1, (1, 0
 occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-2, 4), 1, 1, (1, (1, 2)), (0, 2))
 occupied corner placement ((28, (49, 20)), (4, (7, 4)), (-4, 2), 0, 2, (1, (1, 0)), (-1, 1))
 occupied corner placement ((28, (49, 20)), (9, (17, 6)), (3, 1), 2, 0, (1, (1, 0)), (0, 1))
-K = 150 time 69.6s
+K = 150 time 63.6s

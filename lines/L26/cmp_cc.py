@@ -79,21 +79,12 @@ def fallback(W, st, F, P, x, here):
     st["  route (ii): P is L*-related to F's sub-block next to it: %s" % lstar] += 1
     # a third member: an actual piece of P's L*-class (P itself excluded) owning the fourth square or the square
     # of F opposite P's square, sharing the vertex x
-    third = [R for R in here if R is not P and (sq[j3] in R[3] or sq[(jP + 2) % 4] in R[3])
-             and R[0] == P[0] and (W.lstar(P, R) or (R[1] == P[1] and R[2] == P[2]))]
+    third = [R for R in here if (R[1], R[2]) != (P[1], P[2]) and (sq[j3] in R[3] or sq[(jP + 2) % 4] in R[3])
+             and R[0] == P[0] and W.lstar(P, R)]
     st["  route (ii): chain {P, sub-block} + a third L*-member closes N(x): %s" % (lstar and bool(third))] += 1
-    # any covering chain at x among actual proper pieces: a piece owning 3 squares, or two L*-related pieces
-    # owning opposite squares
-    ok3 = any(sum(1 for z in sq if z in R[3]) == 3 for R in here)
-    okd = False
-    for a in range(len(here)):
-        for b in range(a + 1, len(here)):
-            A, B = here[a], here[b]
-            if A[0] != B[0] or A[0][0] < 1: continue
-            if not (W.lstar(A, B) or (A[1] == B[1] and A[2] == B[2])): continue
-            if any(sq[j] in A[3] and sq[(j + 2) % 4] in B[3] for j in range(4)): okd = True; break
-        if okd: break
-    st["  some covering chain at x among actual pieces (3-square piece or opposite L*-pair): %s" % (ok3 or okd)] += 1
+    # (Removed: an earlier "some covering chain at x" count was wrong. Q_4^- = S_4^+ is listed twice, once under
+    # each of T_1^+-, and the test paired that piece with itself. cmp_cj.py shows Lap g(x) = 0 at every corner
+    # configuration, so no covering chain exists there: a chain forces Lap g(x) = 1, LAP Lemma 2.)
 
 def main():
     K = int(sys.argv[1]); t0 = time.time()

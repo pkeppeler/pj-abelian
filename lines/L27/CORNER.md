@@ -128,3 +128,65 @@ gives each exit separately.
   of (JC). With this section, (A1)(a) also becomes "IH + a chain-existence statement", so the analytic core shrinks
   to (A1)(b), the split equality G_S(z_in) = G_S'(z_in) at generic tiles.
 - L26 (primary on (A1)) works via comparison. This route is independent of it: no maximum principle, no MT0.
+
+## 6. The corner-tower rule (CT): which circles sit on the tower at a convex corner, and where
+
+Requested by the orchestrator for L21's (EF), and possibly (CJ) and (U'). The setting is a convex corner x of a
+generic tile, in the tile's OWN world. Script `corner_tower.py K`, log `corner_tower_300.log`.
+
+**Setting.** T is the canonical tile of a generic circle C, x is a convex corner of T, and s0 is T's square at x. Let
+u be one of T's six neighbour vectors ±v_i0 whose neighbour tile T + u owns a square at x sharing an edge with s0
+(one such u at a two-tile point, two at a triple point). C_i = parent i of C.
+
+**Lemma CT.**
+- **(CT1) Position, with no odometer values.** Put D_± := D_T + u ± i u (doubled centroids, Lemma 9.7 / e.rioffset).
+  Let P_0 = D_-, …, P_n = D_+ be the string in the lattice-adjacency graph of Λ_{C_i}:
+  - edges ±vi0(C_i), or ±1, ±i, ±(1+i) for c_i = 1 (R14-1);
+  - in closed form, the points with 0 <= cross(d, P - D_-) <= m - 1 ordered by the window coordinate
+    cross(P - D_-, e*), STRINGS.md Corollary.
+
+  Then exactly one interior tile P_j, the canonical C_i tile translated to centroid P_j, contains s0.
+- **(CT2) It is on the tower.** That tile is a piece of T (of circle C_i, translation (P_j - D_{C_i})/2) owning s0.
+- **(CT3) Arc ends.** If x is a triple point of C's tiling, then j ∈ {1, n - 1}. That is, P_1 = D_- + 2f with f the
+  edge vector just counterclockwise of d, or P_{n-1} = D_+ - 2f' with f' just clockwise of d (BOUNDARY.md sec. 1).
+- **(CT4) Recursion.** In that tile's own world (subtract its translation), x is again a convex corner of the
+  canonical C_i tile, with the same square.
+
+So the tower at x is obtained by iterating CT, each time in the current parent's own world. The pieces strictly
+between two consecutive CT tiles are given by Lemma 9.7's decomposition (L23 REPORT 9.4, DEC): T_i^- directly for
+i = 1, 2 at R^-, and otherwise a recursion into T_1^+'s or T_2^+'s C_i string. The iteration stops when a CT tile is
+a unit or a Ford/Diamond tile. There the explicit sec. 4 structure applies (CH.md 7.2 Fact 1 for Ford: corner towers
+are anchored squares).
+
+**Proof status.**
+- (CT1) + (CT2) [proved, given the inputs of CH: L25 Lemma S, (END), (PA); and (U') for unit directions].
+  - By CH.md 2.1-2.3, the C_i tile owning s0 is an interior tile of T's C_i boundary string in direction u, and a
+    piece of T.
+  - STRINGS.md (U) and Corollary say which lattice points the string's tiles sit at. Tiles of one tiling with
+    distinct centroids don't overlap, so exactly one contains s0.
+- (CT3) [proved, given (END) and STRINGS (F)]. At a triple point, x = ρ(F^0) (or ρ(F^k)), and the C_i tile owning T's
+  square is U, the interior vertex of the first crossed face (R^-, U, V) on T's side. By (F), that face's left vertex
+  other than R^- is the first interior string point P_1. The arc-end step gives P_1 - P_0 = f.
+- (CT4) [proved]. The tile lies in T, which owns only s0 at x. The translation to its own world preserves this.
+
+**[cert]** `corner_tower.py 300`: all 5,552 convex corners of generic tiles with c <= 300, at every level of the
+iteration.
+
+| level | CT1 prediction exists | CT2 on the tower | CT3 (triple points) | CT4 | stops at unit | stops at Ford/Diamond |
+|---|---|---|---|---|---|---|
+| 0 | 5,552 / 5,552 | 5,552 | 1,152 / 1,152 | 1,520 continue | 1,544 | 2,488 |
+| 1 | 1,520 | 1,520 | 696 / 696 | 416 continue | 348 | 756 |
+| 2 | 416 | 416 | 296 / 296 | 168 continue | 40 | 208 |
+| 3 | 168 | 168 | 120 / 120 | 64 continue | 12 | 92 |
+| 4 | 64 | 64 | 48 / 48 | 32 continue | 0 | 32 |
+| 5 | 32 | 32 | 24 / 24 | - | 0 | 32 |
+
+At level 0 the two directions of a triple point both predict a tile, and both are on the tower. The string
+computation asserts at every call that the closed-form points form a lattice-adjacency path from D_- to D_+. Levels
+per corner: 1: 4,032; 2: 1,104; 3: 248; 4: 104; 5: 32; 6: 32.
+
+**For (EF).** L21's x = (q1, 0) in A's FD-ID frame is a seam end of A, and a convex corner of B and of C. Run CT in
+B's own frame. Level 0 gives the parent-circle string tile of B owning B's square at x: its circle, and its
+translation from the closed form. Iterating gives the whole parent-circle skeleton of B's tower. CT is stated and
+certified for GENERIC tiles. When the iteration reaches a Ford tile, CH.md 7.2 Fact 1 takes over: the anchored
+corner squares [q1 - r, q1] × [0, r] are exactly L21's mirrored blocks.

@@ -1,0 +1,47 @@
+   (0, "CT2 predicted tile is in T's tower", True) 5552
+   (0, 'CT1 prediction exists', True) 5552
+   (0, 'CT3 arc end: R is 2nd or 2nd-to-last', True) 1152
+   (0, 'CT4 convex corner again', True) 1520
+   (0, 'pattern', 'triple', 'directions predicting', 2) 1152
+   (0, 'pattern', 'two-tile', 'directions predicting', 1) 4400
+   (0, 'stop at', 'Ford/Diamond') 2488
+   (0, 'stop at', 'unit') 1544
+   (1, "CT2 predicted tile is in T's tower", True) 1520
+   (1, 'CT1 prediction exists', True) 1520
+   (1, 'CT3 arc end: R is 2nd or 2nd-to-last', True) 696
+   (1, 'CT4 convex corner again', True) 416
+   (1, 'pattern', 'triple', 'directions predicting', 2) 696
+   (1, 'pattern', 'two-tile', 'directions predicting', 1) 824
+   (1, 'stop at', 'Ford/Diamond') 756
+   (1, 'stop at', 'unit') 348
+   (2, "CT2 predicted tile is in T's tower", True) 416
+   (2, 'CT1 prediction exists', True) 416
+   (2, 'CT3 arc end: R is 2nd or 2nd-to-last', True) 296
+   (2, 'CT4 convex corner again', True) 168
+   (2, 'pattern', 'triple', 'directions predicting', 2) 296
+   (2, 'pattern', 'two-tile', 'directions predicting', 1) 120
+   (2, 'stop at', 'Ford/Diamond') 208
+   (2, 'stop at', 'unit') 40
+   (3, "CT2 predicted tile is in T's tower", True) 168
+   (3, 'CT1 prediction exists', True) 168
+   (3, 'CT3 arc end: R is 2nd or 2nd-to-last', True) 120
+   (3, 'CT4 convex corner again', True) 64
+   (3, 'pattern', 'triple', 'directions predicting', 2) 120
+   (3, 'pattern', 'two-tile', 'directions predicting', 1) 48
+   (3, 'stop at', 'Ford/Diamond') 92
+   (3, 'stop at', 'unit') 12
+   (4, "CT2 predicted tile is in T's tower", True) 64
+   (4, 'CT1 prediction exists', True) 64
+   (4, 'CT3 arc end: R is 2nd or 2nd-to-last', True) 48
+   (4, 'CT4 convex corner again', True) 32
+   (4, 'pattern', 'triple', 'directions predicting', 2) 48
+   (4, 'pattern', 'two-tile', 'directions predicting', 1) 16
+   (4, 'stop at', 'Ford/Diamond') 32
+   (5, "CT2 predicted tile is in T's tower", True) 32
+   (5, 'CT1 prediction exists', True) 32
+   (5, 'CT3 arc end: R is 2nd or 2nd-to-last', True) 24
+   (5, 'pattern', 'triple', 'directions predicting', 2) 24
+   (5, 'pattern', 'two-tile', 'directions predicting', 1) 8
+   (5, 'stop at', 'Ford/Diamond') 32
+levels per corner: {1: 4032, 2: 1104, 3: 248, 4: 104, 5: 32, 6: 32}
+RESULT PASS
