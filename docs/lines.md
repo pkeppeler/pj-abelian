@@ -46,17 +46,18 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (R1-base) 14.2 fixed per R16; (B-F, c4>0) <=> (S) [proved]; route (a) affine in k [cert 600, 56 chains]; route (b) traces all on proved rows (ad70445). Now: (I_k) along sides, symbolic (alpha,beta), z3 for (S) |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (f4addba): R15 fixes applied; open inputs (DF-b), L23 10.15 |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
-| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | inL fix applied (0cc9301): 672/672 Dgg chains on proved rows; Dgg (T7-D) proved given DT1 (all k), DT2(b), bases. Now: scout deeper Y_D, then DT2(b), DT1; R15 fixes pending |
+| L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | Diamond entry: deeper Y_D settled by chain argument (1f61d13, W2 10.14; 12,304 chains to 1500); DDU/DUg/DDg second proof (10.13). Owed: DT1 all k (doing), DT2(b) (to L32) |
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | DONE (030953a, 42ad6d8, 47bb51e): no FAIL; JC route non-circular, (O1) discharged by JC; no analytic statement open. Fixes R13-1..9 assigned |
 | R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | CLOSED (12b8a11 + c417fe8): 7.9 circularity; sigma needs proof (sec. 9 items 1-6) |
 | R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | DONE (dbf42d8): round 2 incl. L27 W2 sec. 10 (DDU PASS WITH FIX, DFU PASS, DUg PASS given (W) cert) and 11.20 first read. Retired (context full) |
-| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | L24 (R1-base) steps 2-3 refereed (21c2ba6): step 2 PASS, step 3 PASS WITH FIX, (R1-G)(c) counterexamples real. Idle for next assignment |
+| R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | L24 LAP 14.3 refereed (88ec96e): reduction PASS WITH FIX ((B-F) <=> (S')), side table PASS independent, c4line PASS. Next: L21 JC 2.46 (Lemma C) |
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3): FE 11.16 PASS WITH FIX (signed SEQ and RT proved for all q), double decomposition 11.14 PASS WITH FIX (DD proved for all q); 6 fixes to L23 |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21: L23 REPORT 11.20 (P4 mirror and unit-parent Q, incl. R16 kappa), then L27 W2 10.12 |
+| L32 | (starting) | claude/line-L32-dt2b | DT2(b) label automaton as a P1-type identity table (for L27 Diamond entry) |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | K7-3b' FAIL (b35691e); K7-4 pre-registered (099f44a): is the defect phase a function of the 2-torus point; data 3501..3800 running |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
@@ -594,6 +595,20 @@ script from a clean copy, mutates inputs, and states exactly what each proves fo
 and what is cited or certified only.
 
 Deliverable: docs/referee_19.md, and analysis/referee_19/ for scripts and logs.
+
+## L32: DT2(b), the label automaton of the (R2) successor  (branch `claude/line-L32-dt2b`)
+
+The Diamond-entry chain argument (L27 W2.md 10.12-10.14) is proved given DT1 (L27 writing it out), the bases, and
+DT2(b), which is [cert to 600] only. DT2(b) extended (W2 10.14 step 5), for the successor face of each non-terminal
+(R2) step at a generic circle:
+- the T-only face (T1±, T2±, T3∓) goes to the T5 face of the same sign;
+- the overlap face (T1+, T1-, T2±) goes to the T5 face of the opposite sign;
+- the T5 face goes to itself.
+Proposed route (W2 10.12): Proposition A picks f by rho(f) ≡ x - t_X mod L_Q. rho (P4, L23 REPORT 11.7/11.20) and t_X
+(P1/P2) are linear forms in (v21, v32), so DT2(b) is one more linear-identity table of P1 type (sympy, in the style of
+L23 annals_r2_sym.py / annals_75sym.py). Deliverable: lines/L32/ with the identity script and log, a VAL against
+annals_succ_unit_600.log and L27 ydeep data, and a write-up stating exactly what is proved, for all circles, and from
+which inputs.
 
 ## R20: referee for P4 at mirror and one-unit-parent Q, then the Dgg transfer  (branch `claude/referee-20`)
 
