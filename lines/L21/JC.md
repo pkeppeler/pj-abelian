@@ -1327,3 +1327,54 @@ The Annals induction (Lemma 7.3 with T1-T6) supplies the triangulations, and (T7
 4. **(B)** Ford and Diamond base clauses and the centre base, proofs from Def. 7.1 at the top level. [cert]
 
 Everything else in (T7) is proved, given the cited Annals inputs and L23/L24/L27's proved lemmas.
+
+### 2.35 (R1): reduction to its base case, and where the parent-ρ hypothesis enters
+
+Script `r1_base.py` (logs `r1_base_300.log`, `r1_base_600.log`).
+
+**Reduction [proved, given the (Ω) closure].** 𝒜(C) and J_u(C) depend only on the circle C and the position in T_C's
+canonical frame (L27 JOINTS: closed-form strings plus per-type κ). The (Ω) closure (secs. 2.24, 2.26) says every
+intermediate generic state (C_i, x_U, {s1', s2'}) of a (P) trace is a **base** position: (x_U, squares) ∈ Ω(C_i),
+i.e. the position of a k = 3 junction of some other generic X' with two-square subtile of circle C_i. Hence:
+
+> (R1) at every level ⟸ **(R1-base)** + (Ω)-closure, where
+> **(R1-base)**: for every generic C and every (x, {s1, s2}) ∈ Ω(C), x ∉ 𝒜(C) ∪ J_u(C) (u the world direction at x).
+> Equivalently, Ω(C) ∩ (𝒜(C) ∪ J(C)) = ∅.
+
+*Proof.* Apply (R1-base) to the configuration X' that realises the intermediate position. []
+
+(The closure is the (R2)-type content, [cert to 600]. So (R1) proper reduces to a statement about **level-1 junctions
+only**: Def. 7.1 placement of three subtiles of a generic X, against the string geometry of the two-square subtile's
+own circle.)
+
+**Certificates.**
+
+| c <= | base states with x ∉ 𝒜 ∪ J_u | intermediate (via closure) |
+|---|---|---|
+| 300 | 496/496 | 32/32 |
+| 600 | (see log) | (see log) |
+
+**Where the hypothesis enters, on the test set.** The test set is every boundary vertex x of every generic T_C, for C
+in Ω's range (116 circles to 300), where T_C owns exactly two squares and x is a two-tile point. These are the
+candidates.
+
+| | in J_u (general-version counterexample) | not in J_u |
+|---|---|---|
+| in Ω(C) (a JC position) | **0** | 336 |
+| not in Ω(C) | 920 | 1120 |
+
+So the step of a proof that uses the parent-ρ hypothesis is exactly **"x ∈ Ω(C)"**: every one of the 920 counterexamples
+in range fails it. (The 2424 of sec. 2.22 are over all generic tiles to 300 in ref8's frame; restricted to Ω's 116
+circles there are 920.) Ω picks 336 of the 1456 non-joint candidates, and none of the 920 joints. So (R1-base) is a
+genuine positional statement about where level-1 junctions sit on a subtile's boundary. It is not implied by
+two-squareness and two-tileness.
+
+**What a proof of (R1-base) needs [open].**
+- A description of Ω(C), the positions of X's level-1 junctions in the two-square subtile's frame, that can be
+  compared with J(C).
+- Ω(C) has 2 or 4 points per circle in centrally symmetric pairs (2.24), all at the common vertex of a T4/T5 instance
+  for Q1/Q2 (2.25, L23 P1/P2). But the instance's roles do not match A's own world: in the T4/T5 instance A often
+  plays "T0" while its partner of the same circle is a Def. 7.1 sibling (e.g. T1±), not A's lattice translate. So A's
+  arc ends and joints are not the instance's distinguished points, and no symbolic shortcut is visible.
+- I see no route other than L23's vertex-level induction. I recommend (R1-base) be carried with (R2) as one
+  [cert] item for L23's 7.3/7.4 track, with this reduction recorded.
