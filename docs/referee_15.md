@@ -643,3 +643,121 @@ completeness of the corner-pattern list (T6 Ford case / L23 10.13 COMP).
 
 **Verdict: PASS.** Suggested text change: cite sssym step B in place of the T6/COMP completeness. Then (DF-a) is
 [proved] at c > 4 and by exhaustion at c = 4, and (DF) = (DF-b) ⟺ (N1).
+
+# Round 2 (orchestrator's second assignment, at head 208f885)
+
+Independence: I wrote none of the three objects below. I had not read R16's (F2) or L23 11.18 before this round.
+My earlier report does cite L27's JOINTS/W2 chain (sec. 5.6), but only as a dependency; I had not read W2.md sec. 10.
+Scripts and logs for this round are in `analysis/referee_15/round2/`.
+
+## 10. R16's (F2): "no lattice vertex lies in 4 tiles" (docs/referee_17.md sec. 1.1; L23 REPORT 5.3 step 2)
+
+**The proof, line by line** (setting: the tilde tiling of Claim 7.7, with 6.1-EDGE (1)-(4) of REPORT 11.8-11.9).
+1. "If x lies in 4 tiles A, B, C, D in cyclic order, then A and C meet at x."
+   - Four distinct tiles at x own the four squares at x, one each. The opposite pair A, C contains x. Correct.
+2. "Under EDGE no edge at x is in both footprints, so A ∩ C = {x} (a path, hence connected)."
+   - The four lattice edges at x each border two consecutive squares: A|B, B|C, C|D, D|A. None borders both an
+     A-square and a C-square.
+   - So no edge at x lies in both EDGE footprints, nor in I(A) ∩ I(C). (An edge lies in a closed disc of squares
+     iff one of its two squares is in it, and A, C have disjoint interiors.)
+   - Step (2) of 6.1-EDGE (11.9) says I(A) ∩ I(C) is connected and is an arc along common square edges. That
+     intersection is a union of lattice vertices and edges containing x, with no edge at x. So it is {x}. Correct.
+   - Note: 11.9 proves (2) by maximality over **all** pairs with disconnected intersection, not only E-pairs, so (2)
+     applies to {A, C} even before (4) is used.
+3. "But {A, C} ∈ E by (4), and P.ints needs >= 2 common vertices. Contradiction."
+   - (4) is "non-E pairs do not meet", so meeting at x makes {A, C} an E-pair. P.ints (11.7, P3/P4) gives >= 2
+     common vertices. Correct.
+
+**Circularity.** Steps (1)-(4) of 6.1-EDGE as written in 11.8-11.9 never use "no vertex in 4 tiles":
+- (2) uses at most one square outside C, T1, T2 at each endpoint;
+- (4) uses the open-star argument;
+- (3) uses the pinch argument.
+So (F2) is downstream of (1)-(4), as R16 says. **Not circular.**
+
+**The consequences R16 draws** (dual cell complex; a G-connected set with no finite complementary component is a
+closed disc; "touching" by χ(A ∩ B) = 1) are standard once only three cells meet at any vertex and any two of them
+share an edge. The last point holds because, with 3 cells at x and 4 squares, one cell owns two adjacent squares and
+each pair is separated by an edge at x.
+
+**Verdict: PASS.**
+- NIT F2-1: cite 6.1-EDGE step (2) (11.9) explicitly for "A ∩ C is a path", and say that it is proved for all
+  meeting pairs.
+- NIT F2-2: say "EDGE footprint" or "I(A) ∩ I(C)", not "footprints", in step 2. Under Annals' literal IND footprints
+  the vertex sets could share a vertex adjacent to x (11.6's phantom-square issue).
+- The certificate C77 (`annals_tiles73.py`) remains the [cert] cross-check.
+
+## 11. L23 Proposition A and its inputs (REPORT 11.18; adef250, 48080e5)
+
+**Reruns** from a clean copy of 208f885: `annals_r2_sym.py` and `annals_r2.py 600` are both IDENTICAL to the
+committed logs (`round2/annals_r2_sym.log`, `round2/annals_r2_600.log`).
+
+### 11.1 Proposition A: PASS
+
+The proof, read line by line:
+- 6.1-EDGE at level Q gives a tiling dual to G(Q), and (F2) (sec. 10, PASS) gives at most 3 cells per vertex.
+- X, Y, Z own squares at x and have disjoint interiors. If each is a union of cells, the cell holding X's square at
+  x lies in X (likewise for Y and Z), so three distinct cells meet at x, and by (F2) exactly three.
+- Three cells at a vertex of the dual complex are a face, by 6.1-EDGE (3): the 3-tile points are the ρ's.
+- Uniqueness by P4: the ρ(f) + λ are distinct.
+
+All correct.
+
+**Observation (scope).**
+- The proof uses the "unions of cells" hypothesis only locally at x: each member's squares at x lie in cells
+  contained in that member.
+- Stated in that local form, Proposition A has the same proof and a wider reach. See 11.3.
+
+### 11.2 Input (a), `annals_r2_sym.py`: PASS
+
+- Each of the 24 placements i^s (v_i0 ± v_0i)/2 equals ±w_i + A v_01 + B v_02 with integer constants A, B, as an
+  exact identity of linear forms in generic (v21, v32) (v13 = -v21 - v32).
+- Same circle and same centroid means the same tile, so each parent tile is the piece T_i^σ translated by an
+  L_Q = span(v_01, v_02) vector.
+- The inputs match Lemma 5.1 (e.lattice.induct, flip; gamma.tex 897-916, line 904), Def. 9.3's w_i = (v_kj - i v_kj)/2
+  (gamma.tex 1814-1840), and Annals' subtile-lattice offset (sec. 9.1).
+
+**Mutants** (`round2/r2sym_mutants.log`):
+
+| mutant | result | comment |
+|---|---|---|
+| m1: flip v_0i = -i v_i0 | still PASS | equivalent mutant: it negates L_Q's generators (same lattice) and swaps the two offset families, both enumerated |
+| m2: sign of w_1 | FAIL, 8 cases | |
+| m3: one offset perturbed by v_10 ∉ L_Q | FAIL, 2 cases | |
+
+Changing i^s to (-i)^s alone is also equivalent: the same four rotations.
+
+### 11.3 The 348 overlap rows: correctly excluded, and conservatively
+
+- `annals_r2.py` flags a row when x ∈ verts(Q4^- + μ) for a T1+-placed C1 tile. That is a **vertex-level** test.
+- Proposition A fails only if a *square* of the tile at x lies in Q4^- + μ, i.e. in the T1^- + μ cell. Such a square
+  makes x a vertex of the Q4^- part, so every row where the hypothesis can fail is flagged.
+- The exclusion is therefore **sound**: it may over-exclude, but never under-excludes.
+- Counts: 80 (T4, s = 1) + 268 (T5, s = 2) = 348. Coverage (1,408 - 268) + (1,168 - 80) = 2,228 of 6,560. Confirmed.
+
+**My direct test** (`round2/r15_r2local.py`, a patched copy of `annals_r2.py`; log `round2/r15_r2local_600.log`).
+For every row and every member (X, Y, Z), each of its squares at x is located in a tilde L-cell (Q's pieces, T1+
+minus Q4^-, translated by L_Q), and I check that the cell lies inside the member:
+
+| family | rows | local hypothesis holds | cells at x |
+|---|---|---|---|
+| T5, unflagged | 1,140 | 1,140 | 3 |
+| T4 odd s, unflagged | 1,088 | 1,088 | 3 |
+| T5, overlap-flagged | 268 | **268** | 3 |
+| T4 odd s, overlap-flagged | 80 | **80** | 3 |
+| T4 even s | 3,400 | **3,400** | 3 |
+
+So:
+- the vertex-level flag over-excludes. At all 348 flagged rows the squares at x avoid the Q4^- part, and the local
+  form of Proposition A applies [cert];
+- the 3,400 even-s rows satisfy the same local hypothesis. This is L23's open "nesting lemma", seen through the same
+  test.
+
+**Suggestion (not a fix).** State Proposition A in the local form: "each member's squares at x lie in cells contained
+in it". Then the 348 rows need only a proof that their squares at x avoid Q4^- + μ, a local position statement like
+input (a), and may not need the L+ route at all. The even-s family needs the nesting lemma in the same local form.
+
+**Verdict, item 2: PASS.**
+- Proposition A is correct, input (a) is proved, and the 348-row exclusion is sound.
+- [proved] coverage: 2,228 rows at c <= 600 as claimed. More precisely, Proposition A + input (a) cover T5 and
+  odd-s T4 rows away from the flag, for all circles, not only to 600.
+- The 2,228 count is the c <= 600 census of those rows.
