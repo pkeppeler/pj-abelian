@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:55Z (L27 b64b2f8, merged c7fad60): Dgg invariant transfer and Diamond terminal (W2 10.12)
+
+- **Invariant (I_j): sq_A ⊆ A_j ⊆ A.**
+  - Transfer lemma [proved, given canonical (R2) at the step]: the new triple's members are L-cells that own the 4 squares at x once each (6.1-EDGE + (F2)), and they nest one-to-one into the old members.
+  - [cert]: N1-N3 pass at all 800 steps to 1500.
+- **Exit [proved].**
+  - (E1) A strict step puts sq_A in one Def. 9.3 piece, so x is not a split tip.
+  - (E2) Otherwise A is a member of the terminal instance, which is Diamond, never Ford. Data: (E2) always, 656/656.
+- **Diamond-terminal inputs.**
+  - (DT1): the pole versus split-tip verdict by instance kind and s parity. [cert] for k <= 26 (1176 members, affine in k). For all k it is only SKETCHED, from 11.15 MODEL + Lemma S + SHAPE + SPLIT, and must be written line by line.
+  - (DT2a) [proved, P1/P2].
+  - (DT2b), the label automaton: [cert 600] only; the planned proof is a P1-type table.
+- **Coverage of Dgg T7-D (96 rows to 1500).** L27 reports 92 chains proved and 4 conditional on overlap-adjacent rows, smallest C0 = (1300, 865+1276i).
+  - The orchestrator checked: dgg_chain.py and dgg_inv.py at b64b2f8 still use the RETRACTED overlap test (no inL(off)).
+  - L23 M52 shows that with the condition there are no overlap-adjacent rows in any of the 672 chains. The 4 are expected to become unconditional once L27 applies the fix.
+- **Side result:** for DDU, DUg and DDg (560 rows) the junction face's own instance is already terminal. T7-D there follows from DT1 + DT2a alone, a second route independent of z3 and (R2).
+- **Not covered yet:** deeper Y_D (L27 next).
+- **Open Diamond-entry inputs:** DT1 written for all k; a DT2b proof; deeper Y_D.
+- **Orchestrator reruns:**
+  - diamond_term 1500 and dgg_inv 1500 (± --all) are running;
+  - the seed.py 28800 rerun is queued, detached.
+
 ## 2026-12-13 21:54Z (L23 9899660 = M56, merged 73f945d): P4 at mirror and one-unit-parent Q
 
 - REPORT 11.20 gives P4 at mirror Q and at one-unit-parent Q.
