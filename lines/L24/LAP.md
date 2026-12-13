@@ -1720,6 +1720,79 @@ states (base, lvl 0, and intermediate):
 - **Status.** (R1-base) [cert to 600, L21], sharp (no slack). No proof yet. Step 2, identifying the adjacent joint as
   a named X-level vertex, is the next concrete item.
 
+### 14.1 Step 2: the adjacent joint, as a parent-level vertex (`r1probe.py`, logs `r1step2_300.log`, `r1step2_600.log`)
+**Setup.**
+- For every generic state, take each own-direction joint j at boundary distance 1 from x. Map it to the
+  parent-level tiling that produced the state:
+  - X's level-1 tiling, for base states;
+  - the C_i string tiling, for states reached by a generic step. Its tiles are the ct_tile_at footprints along
+    the string and one lattice step off it.
+- Classify j by the owners of its 4 squares. N is the tile across the unit edge x–j from A, so the edge x–j lies on
+  the A|N contact.
+- The r1_check output is unchanged by the added block. VAL, cell for cell, against L21's data: 2,288 generic states,
+  x ∉ 𝒜 ∪ J_u in all of them. Also x ∉ J_u' for every direction u'.
+
+**Coverage at 600.**
+- 1,832 states are base (lvl 0). 456 are reached by generic steps: 368 at lvl 1, 72 at lvl 2, 16 at lvl 3.
+- 2,080 states have at least one distance-1 joint (1,368 have one, 712 have two). 208 have none (d1 >= 2). In total
+  that is 2,792 joints.
+
+**Result [cert to 600; same at 300 on 528 states].**
+- **In all 2,792 cases, A owns exactly one of the four squares at j.** So the adjacent joint is always a convex
+  corner of T_A, and x is the straight boundary point of T_A one unit before that corner. The unit offset is
+  x = j − d, where d is the unit vector along the A|N edge, from x toward the corner.
+- There are only two types, depending on the X-level picture at j:
+
+| type | at j | 300 | 600 |
+|---|---|---|---|
+| (E) END of the A|N contact | triple point: A (1 square), N, a third tile | 456 | 1,504 |
+| (K) corner of the A|N contact | N wraps A's corner (owners A, N, N, N) | 296 | 1,288 |
+
+- No other configuration occurs: no straight point, no reflex corner of A, no pinch, no "outside", no overlap.
+- So the orchestrator's "other" bucket (not an A|B end or an A|C end) is exactly type (K). Every (K) instance is
+  listed as a NONEND line in the logs: 1,288 at 600 and 296 at 300.
+- Per label triple (A, N), at 600, totalled over the third label at x (counts are E / K):
+
+| A \ N | 1∓ (opposite sign) | 2± | 3± |
+|---|---|---|---|
+| 1± | 168 / 100 | same sign 70 / 86, opposite 92 / 46 | same sign 70 / 86, opposite 92 / 46 |
+| 2± | — | — | with 3∓: 22 / 10 |
+| 3± | — | with 2∓: 22 / 10 | — |
+
+  - Rows for A = 2±, 3± with N = 1±: K only, 62 (same sign) / 38 (opposite sign).
+  - String entries (A = string tile P1, P2, P3, N = off-string): E 432, K 120.
+  - The ± mirror is exact (ρ symmetry).
+
+**Intrinsic reformulation, tested and refuted (`jcorner.py`, logs `jcorner_300.log`, `jcorner_600.log`).**
+- Joints are not only corners of T_C. Over the 840 generic circles to 600:
+  - J_u points are convex corners in 17,560 cases, straight boundary points in 14,496, and reflex corners in 10,840;
+  - arc ends: 3,360 convex, 1,680 straight.
+- "A straight boundary point next to a convex-corner joint is not a joint" is false: 5,536 counterexamples at 600.
+- "A straight two-tile point w is not in J_{k(w)}" is false: 11,136 counterexamples.
+- So (R1-base) is **not** a property of T_C alone. Which straight points x get is X-level information. A proof must
+  carry the junction's position relative to A's corner, and the facts above only say that this position is one unit
+  from a convex corner of T_A.
+
+**Can L23's ratio-cell method (REPORT 11.14) supply vertex-level data for generic C? Assessment: not directly.**
+- The method needs every coordinate to be a homogeneous linear form in a fixed, finite set of parameters, with the
+  objects being finite unions of rectangles. Then the order type is constant on the cells of a finite arrangement.
+  - At Ford this holds with 2 parameters (q1, q2): one ratio, 5 breakpoints, 11 cells.
+- For generic C:
+  - (i) The placements of A, B, C in X (Def. 7.1, Prop. 5.4 vectors) are affine in the parent data. That is about
+    3 projective parameters, not 1, so the cells form a 2-dimensional arrangement. That is still finite, so this part
+    is in reach.
+  - (ii) The joint j is a corner of T_A, and T_A's boundary is not a bounded union of rectangles. Its corners come
+    from A's own recursive decomposition, whose complexity grows with depth. So the method cannot place j relative to
+    x without an inductive input.
+- What would make it work: an induction in which the germ of ∂T_A near each placement-determined junction point is
+  one of finitely many types, with its corner offset given by forms in the parent data. The data above is the base
+  of that: the offset is always exactly one unit, to a convex corner.
+  - Proposed step 3, cheap: for each (E)/(K) instance, identify j inside A's own level-1 tiling (which subtile of A
+    owns A's square at j, and whether j is a seam end there). If that is again a finite type list, the induction
+    has a shape.
+- Status: (R1-base) [cert to 600]. Step 2 [cert to 600]: two types; the adjacent joint is always a convex corner of
+  T_A. No proof yet.
+
 ## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
