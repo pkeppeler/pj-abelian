@@ -605,6 +605,33 @@ Cost at 4800 with the proved start:
 * What would make it feasible is a PROVABLE lower bound close to U*, e.g. a certified subsolution built from the
   continuum. Not available yet.
 
+## 3g. Certified lower bounds by recurrence (`burncheck.c`, `certlb.py`, `idfree.py ... cert`)
+
+**Lemma 8 (recurrent functions are lower bounds) [proved; grid form of L16's Lemma C].**
+* Statement: let o be an integer function on the grid (sink = 0) that is recurrent, i.e. every nonempty set A of grid
+  cells contains a p with Lap o(p) >= deg_A(p). Then o <= U*.
+* Proof:
+  - Suppose M = max(o - U*) >= 1, and let A = argmax(o - U*). The sink carries o - U* = 0 <= M - 1.
+  - For p in A, Lap(o - U*)(p) <= deg_A(p) M + (4 - deg_A(p))(M - 1) - 4M = deg_A(p) - 4.
+  - So Lap o(p) <= Lap U*(p) + deg_A(p) - 4 <= deg_A(p) - 1 for every p in A. Then A is forbidden, a contradiction.
+* Recurrence is decided exactly by one Dhar burning pass: burn p when Lap o(p) >= its number of unburnt neighbours.
+  o is recurrent iff every cell burns. Mirror multiplicities on the quarter are handled as in the fixed peel.c.
+* Repair: if A is the unburnt set, o - 1_A is again a candidate. Lowering never invalidates the certificate test,
+  because the test is rerun at the end. Repeat until every cell burns. The end point is recurrent, hence a PROVED lower
+  bound, and no identity is used anywhere.
+
+Measured [cert], W = 600:
+* Start: o = floor(V), with V's 4 undefined cells filled by the min of their neighbours. It is not recurrent: 904
+  cells are unburnt.
+* After 147 repair rounds (421,163 cell-units lowered, 0.6 s) it is recurrent.
+* Gap to U* after repair: mean 69.0, max 294. Unrepaired V has mean 65.9; u_R has about 0.1 L^2, about 3.6e4.
+* EXPLORATORY run, not pre-registered: the sec. 3f system with this certified start. The pre-peel least solution is
+  again equal to U* on every cell, with 19,950,499 pops and a 2.3 s solve, against 192M pops and 31.7 s from u_R.
+  (The 600 pre-registered result remains the u_R run of sec. 3f.)
+* Consequence: the 4800 blocker of sec. 3f, the lack of a provable near-tight start, is removed in principle. The
+  repair costs O(rounds x cells), and the solve should then cost about as much as the V-start run. A 4800 run with
+  this start will be pre-registered before it is run.
+
 ## 4. Answer to the first question, and what extra information is needed
 
 * **Is the minimal solution of the piece system the identity?** Yes exactly when Theorem 3's criterion holds; then the
