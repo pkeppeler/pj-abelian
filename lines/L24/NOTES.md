@@ -190,3 +190,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
 - LAP 10.4 Theorem 10.3: (P) + base (B) => (N1), no (W2) below level 0; dcz3.py proves the Diamond continuation (two-square boundary vertices = tips + poles; poles descend to same-sign ends of the c = 4 tile).
 - fcz3.py: Ford continuation (line-facing sides keep both squares in one block until the same-sign seam end). Fixes LAP 10.4 base clause (B) for A Ford: 216 Ford-Ford towers to c = 600 split one level below A.
 - LAP 12: L31 shift table. offsetmech.py (mechanism 294/294), diamondp.py (p = LPS periodic part), shiftcircles.py; Diamond conjecture (k-1)/(8(k+1)); no curvature-only closed form.
+- R15 fixes applied: SS-1 (9.6D clause), SS-2 (transfer), SS-3 (c = 4 exhaustive), SS-4 (sssym docstring), LE-1 (lesym = proof of record), LE-2 (c = 4 proved), DS-1 (dsz3 D0 no pinch point), DS-2, (W2) citation L27 a749e2b.
