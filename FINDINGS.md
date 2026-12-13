@@ -4,6 +4,32 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:02Z (referee 8, 8edcb93, merged): L20's reduction holds; the gap is now precise
+
+Referee 8 audited L20's general-circle repair (`docs/referee_8.md`).
+- **No fatal error.** Lemma A: PASS (it needs one unstated hypothesis, G0: sub-pieces are edge-connected, which holds
+  for Annals tiles). Theorem R and the Annals inputs: PASS WITH FIXES (citations: web connectivity comes from Thm 7.4,
+  the k <= 1 Laplacian rule from the sec. 9 subodometers, and the Lemma 7.3 proof must be listed). Certificates: PASS.
+- **Stress test.** 30,000 synthetic clusters with an adversarial Laplacian: the lemma holds whenever G1-G5 hold, and
+  dropping any single one of G2-G5 produces failures. So each hypothesis is needed.
+- **Second implementation.** The referee wrote its own tiles, pattern, integer odometer, burning and G1-G5 from the
+  Annals text, sharing no code with L20. It matched L20 exactly at c <= 300 and matched the odometer for all 1,228
+  circles with c <= 600. So (a2) for c <= 600 now rests on two independent certificates.
+- **New proofs.** For single tiles: G2, G3 and G4 are proved, and so is G5 when the twin subtiles do not overlap. With
+  overlap, G5 reduces (by a 180-degree symmetry argument) to one statement: the set X of deficit-1 points has
+  exactly 2 elements.
+- **Gap statement corrected.** Besides G2/G3/G5 for chains, the fact that the recursion produces only chains (L20's
+  Step B classification) is itself only certified, so it is part of the gap.
+
+Orchestrator reruns (clean archive, `python3 -I`): `lemmaA_synthetic.py 30000 8`, `ref8_tiles.py 300 300` and
+`ref8_tiles.py 600 600` (1 m 48 s) all PASS with logs identical to the committed ones.
+
+Next: fixes 1-9 sent to L20. Three new lines on what is left:
+- L21, the topological route: |X| = 2, then the classification, then the chain layout lemma;
+- L22, a finite-type computer-assisted route, with a kill criterion;
+- L23, a line-check of the cited Annals inputs (Lemma 7.3, Thm 7.4, secs. 8-9, Lemmas 10.1-10.3), since the paper
+  already had one false claim.
+
 ## 2026-12-13 15:56Z (L20 final e9561f1, merged): (a2) certified for every circle with c <= 600
 
 - **The integer-odometer cross-check to c <= 600 passes** (`lines/L20/crosscheck.log`, 4a6fe8b).
