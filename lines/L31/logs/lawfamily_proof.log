@@ -1,0 +1,7 @@
+(T) wall touch holds for all four records by construction (constants = T(.) of the wall contact).
+(Z) Y_k - Y_{k+1} (chain): Hessian determinant -1 (indefinite iff < 0), critical value 0
+(Z) P_k - P_{k+1} (chain): Hessian determinant -1 (indefinite iff < 0), critical value 0
+(Z) P_k - Y_k (rung): Hessian determinant -1 (indefinite iff < 0), critical value 0
+level k mirror pair: P_k slopes = (b_Y, a_Y + 1): True
+integrality: b - b1 = (a + a1 + 1)/2, an integer iff a + a1 is odd; constants T(n) are integers.
+THEOREM PROVED : for all W, k, integers a1, b1 and every integer a with a + a1 odd, the mirror level-k data satisfy every wall touch and every zero-saddle law; one free integer per level.
