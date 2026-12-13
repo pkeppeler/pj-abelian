@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:41Z (L21 db46a02): K2 reduced to one diagonal lemma
+
+- **K2 (interior chain existence), reduced but not proved** (lines/L21/K2.md):
+  - **K2-T [proved]:** if one subtile owns >= 3 squares at x, it alone covers N̄(x). This covers 2,184 of the 4,600
+    non-centre k = 2 points with c <= 300.
+  - **K2-DG [proved]:** at a 2+2 point, K2 follows from (DG), which says some chain owns two diagonally opposite
+    squares at x. [cert] DG at all 2,416 2+2 points to c <= 300 with pieces of depth <= 6. Depth 4 fails at
+    8 points (C0 = (268, 7+236i)).
+  - **K2-Desc [proved]:** descending on a side's unique two-square child ends either at a left-lattice pair (DG by
+    Lemma 0; 1,352 points, <= 5 steps) or at a "double junction", where both sides split and seams of both
+    decompositions end on the common seam (1,064 points; 318 of them already settled by an L1 pair).
+  - **Open:** DG at double junctions. This has the same shape as the web diagonal lemma (S2), moved inside a tile.
+- **Plan:** one common diagonal lemma (DL) for the web and interior cases, with its text agreed between L21 and L25.
+  L25 proves it through the boundary strings: Lemma 9.7 (now proved), Lemma 9.8, and S81. L21 attacks it by descent
+  and topology. Open question: why the depth needed grows (6 at c = 268).
+- So the combinatorial half of the repair (K2 + (M)) now reduces to DL, and the analytic half to SE inside H(c).
+- **Rerun from a clean copy:** k2_chains 300 6, k2_descent 300: running.
+
 ## 2026-12-13 17:39Z (L23 28b46e0, 3f30683, 7291040): diamond base proved; Lemma 8.1 needs a missing hypothesis
 
 - **Diamond base [proved symbolically, up to one stability fact]:**
