@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 21:09Z (reruns: L31 axisfill 1000; L24 wall suite at 4800; L23 Ford T6)
+
+- **L31 axisfill W = 1000, clean rerun (v_inf recomputed from scratch with hs.c, 292 s): reproduces every number in L31's report.** That covers the differing cells (95,094 and 249,593), max excess (24 and 43), the first difference on the axis at row 146, the removable windows (256 and 192), and the truth with no removable set up to 256. No committed log exists yet to diff against; requested. My output is kept in the scratchpad.
+- **New from the same output:** the top level set of (fill − true) is itself a removable set, one component each: 6,611 cells (rows 163..316, cols 298..500) for (188,0,681), and 3,554 cells (rows 186..315, cols 358..500) for (187,0,682). So the smallest known refutations are about W/7 to W/5 across but only 0.004 to 0.007 W² in area. L31 is measuring how these scale with W, in cells and in L29 pieces, and whether their location is fixed in scaled coordinates. README L31 row updated: c is pinned by least-ness at W = 1000.
+- **L24 wall suite at 4800, from the provenance recipe:** U4800 regenerated with matching sha256; ucheck, wallpin (13.8), wallpin2 (13.10) and wallchannel (13.7) all IDENTICAL to their committed logs.
+- **L23 annals_fordbase 1500 (M41 version, with T6): IDENTICAL.** README updated: the Ford base, T1-T6 and the tiling, is done as finite tables, not yet refereed; T6 holds in the edge sense used, and four pieces meet at single corner points.
+
 ## 2026-12-13 21:08Z (L23 7e1faab; L24 d784d76, b79718a)
 
 - **L23 M41: Ford T6 by ratio cells.** The double decomposition (T1+ as a q1-Ford tile with parents q2 and q1-q2) is one formula for both cases 2q2 ≷ q1. All forms are homogeneous; VAL 9024/9024 pieces match the real tiles to 1500. Q4± overlap exactly when q1 > 2q2, as in 5.2. Same 11 ratio cells. In canonical and σ labels, T6's first clause in the EDGE (square) sense and the (b)/(c) footprint inclusions PASS.
