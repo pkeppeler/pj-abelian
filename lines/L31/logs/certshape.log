@@ -1,0 +1,16 @@
+W=606 truth (b,yd,c)=(114, 92, 413), b - yd = 22
+  wrong (113, 0, 413): passes True, cells differing 21578, max excess 22; top level set 6506 cells (half: 3253), rows 112..234, columns 216..391; size 123 x 176; scaled rows 0.185..0.386, columns 0.356..0.645; area/W^2 0.01772
+W=1000 truth (b,yd,c)=(189, 145, 681), b - yd = 44
+  wrong (188, 0, 681): passes True, cells differing 95094, max excess 24; top level set 13222 cells (half: 6611), rows 163..316, columns 298..703; size 154 x 406; scaled rows 0.163..0.316, columns 0.298..0.703; area/W^2 0.01322
+  wrong (187, 0, 682): passes True, cells differing 249593, max excess 43; top level set 7108 cells (half: 3554), rows 186..315, columns 358..643; size 130 x 286; scaled rows 0.186..0.315, columns 0.358..0.643; area/W^2 0.00711
+W=1500 truth (b,yd,c)=(283, 282, 1022), b - yd = 1
+  wrong (282, 0, 1022): passes True, cells differing 21908, max excess 1; top level set 43816 cells (half: 21908), rows 257..464, columns 543..958; size 208 x 416; scaled rows 0.171..0.309, columns 0.362..0.639; area/W^2 0.01947
+W=1994 truth (b,yd,c)=(376, 344, 1359), b - yd = 32
+  wrong (375, 0, 1359): passes True, cells differing 258025, max excess 32; top level set 211038 cells (half: 105519), rows 374..974, columns 717..1278; size 601 x 562; scaled rows 0.188..0.488, columns 0.360..0.641; area/W^2 0.05308
+W=2008 truth (b,yd,c)=(379, 250, 1368), b - yd = 129
+  wrong (378, 0, 1368): passes True, cells differing 220572, max excess 126; top level set 580 cells (half: 290), rows 376..379, columns 931..1078; size 4 x 148; scaled rows 0.187..0.189, columns 0.464..0.537; area/W^2 0.00014
+  wrong (377, 0, 1369): passes True, cells differing 1002873, max excess 128; top level set 294 cells (half: 147), rows 378..379, columns 931..1078; size 2 x 148; scaled rows 0.188..0.189, columns 0.464..0.537; area/W^2 0.00007
+W=2502 truth (b,yd,c)=(472, 341, 1705), b - yd = 131
+  wrong (471, 0, 1705): passes True, cells differing 596306, max excess 131; top level set 73390 cells (half: 36695), rows 472..975, columns 977..1526; size 504 x 550; scaled rows 0.189..0.390, columns 0.390..0.610; area/W^2 0.01172
+W=2950 truth (b,yd,c)=(557, 394, 2010), b - yd = 163
+  wrong (556, 0, 2010): passes True, cells differing 717156, max excess 163; top level set 30940 cells (half: 15470), rows 557..848, columns 1232..1719; size 292 x 488; scaled rows 0.189..0.287, columns 0.418..0.583; area/W^2 0.00356

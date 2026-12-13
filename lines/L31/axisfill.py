@@ -124,3 +124,9 @@ for (b,yd,cp) in cands:
             for name,Z in (('candidate',U),('v_inf',V)):
                 n,big,ba=pieces(Z,A); print(f'   constant-Hessian components of {name} on it: {n} (area >= 8: {big}, covering {ba} cells)')
             n,big,ba=pieces(V,np.ones_like(A)&(V>0)); print(f'   for scale, v_inf on its whole support: {n} components (area >= 8: {big}, covering {ba})')
+    if os.environ.get('AXISFILL_DUMP'):
+        # full-strip arrays (rows 0..Hh+1, columns 0..W+1) of the candidate completion and of v_inf, for piececount.py
+        U=np.zeros((Hh+2,W+2),dtype=np.int64); U[:,:xc+1]=G[:,:xc+1]; U[:,xc+1:W+1]=G[:,1:W//2][:,::-1]
+        U[0,1:W+1]=[g(x) for x in range(1,W+1)]
+        V=np.zeros_like(U); V[0,1:W+1]=U[0,1:W+1]; m=min(c,Hh+1); V[1:m+1,1:W+1]=v[:m]
+        np.savez_compressed(os.path.join(os.environ['AXISFILL_DUMP'],f'cand_{W}_{b}_{yd}_{cp}.npz'),U=U,V=V)
