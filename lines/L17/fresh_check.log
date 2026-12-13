@@ -1,0 +1,4 @@
+1200 x 1224 (rho = 1.01998): pillar box XL = 363.5, YT = 343.5 (defect cells inside the box: 0); closed form XL = 363.97, YT = 343.40; diff -0.47, +0.10 cells
+2400 x 2448 (rho = 1.01999): pillar box XL = 726.5, YT = 686.5 (defect cells inside the box: 2148); closed form XL = 727.65, YT = 686.50; diff -1.15, +0.00 cells
+300 x 306 (rho = 1.01993): pillar box XL = 91.5, YT = 85.5 (defect cells inside the box: 0); closed form XL = 91.21, YT = 86.07; diff +0.29, -0.57 cells
+600 x 612 (rho = 1.01997): pillar box XL = 182.5, YT = 171.5 (defect cells inside the box: 0); closed form XL = 182.13, YT = 171.84; diff +0.37, -0.34 cells

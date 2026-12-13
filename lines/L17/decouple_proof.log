@@ -1,0 +1,16 @@
+Part 1: Farey-neighbour gap for independent X and Y data
+  gap(P_a,P_b) numerator, simplified: 0  (identically zero in all symbols, any t)
+    mutation thX + 1/7: gap numerator monomials [(1, 1), (2, 0)]  (nonzero: check works)
+  gap(P_a,P_b): monomials in (e_X, e_Y): [(0, 0)]; others [(0, 0)]
+    XY cross coefficient == 0 identically in t: True
+    XX coefficient == 0 mod cubic: True;  as a polynomial in t (not reduced) zero: True
+    YY coefficient == 0 mod cubic: True;  as a polynomial in t (not reduced) zero: True
+    key identity k_b^2 thX thY = k_a^2 (1-thX)(1-thY): residual 0
+  gap(Y_a,Y_b) numerator, simplified: 0  (identically zero in all symbols, any t)
+    mutation thX + 1/7: gap numerator monomials [(1, 1), (2, 0)]  (nonzero: check works)
+  gap(Y_a,Y_b): monomials in (e_X, e_Y): [(0, 0)]; others [(0, 0)]
+    XY cross coefficient == 0 identically in t: True
+    XX coefficient == 0 mod cubic: True;  as a polynomial in t (not reduced) zero: True
+    YY coefficient == 0 mod cubic: True;  as a polynomial in t (not reduced) zero: True
+    key identity k_b^2 thX thY = k_a^2 (1-thX)(1-thY): residual 0
+Part 2: integer-level wall laws, arbitrary amplitudes X0, Y0
