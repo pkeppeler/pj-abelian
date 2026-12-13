@@ -29,8 +29,10 @@ lemma (Annals 10.3) that are certified by computer but not yet proved:
   end case (EF-4): certified by an exact piece-by-piece matcher in every case to curvature 600 (3264 matched,
   1776 Ford and Diamond end cases), using for about half the circles the relabelling described below. It is now
   proved, and refereed, for two of the three junction types (2576 of 6560 cases to curvature 600). For the third
-  type (3400 cases) it is proved given one statement certified on all of them, not yet refereed. The Ford and
-  Diamond end case is certified (1984 cases to curvature 600) and is being proved;
+  type (3400 cases), what the main argument uses at the junction itself (which piece owns the two squares, and
+  where the point sits) is proved given one statement certified on all of them (refereed, with small fixes); the
+  successor statement there is still certified. The Ford and Diamond end case is certified (1984 cases to
+  curvature 600) and is being proved;
 - the entry step at Diamond tiles, certified 288/288 to curvature 600 and now written as a proof for all five
   families. Three are refereed (one uses a certified table of witnesses). The other two, including a chain
   argument that reaches every depth, await a referee and use one certified table of face transitions that is
@@ -433,7 +435,7 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 ## What is still open
 
 * **Four certified statements** in our re-proof of the Annals Laplacian lemma: (R1) at the first level; (R2), now
-  open only at its Ford and Diamond end case, plus one certified statement for the third junction type; the Diamond
+  open at its Ford and Diamond end case and, for the third junction type, at the successor statement itself; the Diamond
   entry step (written for all five families, two awaiting a referee, one certified transition table); the base case
   at Ford tiles with c4 > 0 (reduced to a statement about one tile's sides). The re-proof of
   Annals Lemma 7.3, including its Ford and Diamond base cases, is written and refereed; small write-up fixes are
