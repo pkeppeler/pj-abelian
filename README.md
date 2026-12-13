@@ -52,7 +52,7 @@ not claimed, T1 to T5 and the tiling for every size, by a stretching lemma that 
 are written, and a referee has passed both with write-up fixes. At Diamond tiles the stretching lemma is true but
 its written argument had a wrong step; the referee supplied a correct one, which needs exactly the gap the lemma
 assumes. At Ford tiles the checks must also cover mirror-image frames; our latest version runs them, and the referee
-is confirming that this is enough. The Diamond table uses the paper's Lemma 9.7, which we cite and which is now with a
+has confirmed that this is enough. The Diamond table uses the paper's Lemma 9.7, which we cite and which is now with a
 referee. The last step, that the tile layout is the same in the rotated and shifted orientations, is written as a
 symbolic check over four frame classes and is also with a referee.
 At Ford tiles clause T6 holds in the edge sense the proof uses; four pieces do meet at single corner points there. The write-up gaps in clauses T1 and T2 are
