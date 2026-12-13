@@ -2086,7 +2086,7 @@ about p = cent(T4).
   no Q4 (c4 = 0) have an empty Claim 7.9.
 - **[proved, exact, POLY degree 1 in v21, v32] (M37): (R) holds in all six tangency orders** (`annals_79.py`,
   SYM lines of the log).
-  - Genealogy among C2, C3, C4: in a tangent pair, the child has the larger curvature. With c2 > c3 (Annals
+  - Genealogy among C2, C3, C4: in a tangent pair, the child has the larger curvature (Annals l.840). With c2 > c3 (Annals
     orientation) there are three cases, c4 > c2 > c3, c2 > c4 > c3 and c2 > c3 > c4, and three more in the mirror
     orientation. These are Annals' six tangency orders. All occur. Among the 732 circles with c4 > 0 at
     c <= 600, per orientation: c2>c3>c4 78 (+14 ties c3 = c4 = 1), c2>c4>c3 94, c4>c2>c3 180 (mirror: the same
@@ -2094,10 +2094,20 @@ about p = cent(T4).
   - Reverse vectors come from Lemma 5.1(c), v(child, parent) = i v(parent, child). The known vectors are
     v(C2,C4) = v21 + i v32 and v(C4,C3) = v13 - i v32 (inverse step, VAL) and v(C3,C2) = v32.
   - In every case, both (Q2+, S3-, S4+) and (Q3+, S2-, S4+) are EXACT T5 instances, up to the rotation i^s from T2.
-    The quadruple is the one whose child is the youngest of C2, C3, C4: C4 if c4 > c2, c3, otherwise the younger of
-    C2 and C3. Its other two circles are its parents.
-  - That quadruple's child has curvature < c0, so its T5 is in the induction hypothesis, or in the Ford/Diamond base
-    (sec. 4).
+    The quadruple is the one whose child is the youngest Y of C2, C3, C4: C4 if c4 > c2, c3, otherwise the younger
+    of C2 and C3. Its other two circles are its parents.
+  - **Rotation pair (M42, referee_17 FIX).** T5 (l.1475) is stated for (i, j, k) a rotation of the centre
+    quadruple's clockwise order. By the successor rule (l.847), Y's parent order is Q1's (C4, C2, C3) with Y's third
+    parent in Y's slot. So the pair (i, j) must be:
+    - (C2, C3) for Y = C4;
+    - (C3, C4) for Y = C2;
+    - (C4, C2) for Y = C3.
+    `annals_79.py` now accepts only that ordered pair. All 12 hits are unchanged (log `annals_79_rot_600.log`; the
+    M37 log `annals_79_600.log` is kept beside it). R16's independent `r17_R_t5.py` finds 1,464/1,464 rotation-pair
+    instances on the real tiles, and its opposite-sense mutant fails 1,464/1,464.
+  - That quadruple's child has curvature < c0, so its T5 is in the induction hypothesis, or in the Ford/Diamond base.
+    **The base is used directly** (M42, counted by `annals_79.py`): the centre quadruple is Ford/Diamond in 98 circles
+    per orientation at c <= 600, i.e. 196 of the 732 triples per orientation.
   - Ties occur only as c3 = c4 = 1 (Diamond Q1; 24 per orientation to 1500). The instance there is centred at C2
     and uses only C2's relations to C3 and C4, so it is covered.
   - Correction of M35: the "mixed child/parent flips" reported there were an artefact. That run built reverse
@@ -2105,16 +2115,26 @@ about p = cent(T4).
 - **So Claim 7.9 is [proved] from the induction hypothesis alone** (11.12 reduction + (R)). This removes the
   ordering problem in referee_16's main finding.
   - The reduction is refereed: PASS, no new circularity (R16, referee_17 sec. 3).
-  - The six-order proof of (R) is under R16's referee.
-  - Until that ruling, the status reads **"modulo (R) at every level"**, since T1 for Q1 is used inductively.
+  - The six-order proof of (R): PASS (R16, referee_17 secs. 7-8), with the rotation-pair FIX applied above.
+  - **Induction statement (referee_17 sec. 8.3).** The proof is a strong induction on the curvature c0 of the child.
+    - At level c0, Claim 7.9 via (R) uses Lemma 7.3 for: C1 (T1, T2); C4 (T1, T2); Q1, whose child is C1 (T1); the
+      youngest Y of C2, C3, C4 (T5, T2); and Y's two named parents (T2).
+    - Every one of these has child curvature < c0, since c4, c2, c3 < c1 < c0. Each was proved at its own level by
+      the same scheme: (R) and 7.9 there, then 6.1, then T1-T6.
+    - The base is Lemma 7.3 at Ford/Diamond quadruples, plus unit and degenerate tiles. Its proof does not use (R).
+    - So the dependency graph is well-founded.
 - Route (ii), the finite identity check R14 suggested, was tried and **fails as an identity check**.
   - The G(Q1)-neighbours of Q4^- at nonzero offset are only partially inside T1^-, with contacts of 2 to 16
     vertices at c <= 300 and growing.
   - So there is no bounded pattern, and no finiteness argument of the AFF kind is available for that form.
   - The (R) route above replaces it: (R) is a single local statement at one triple point.
 
-**Effect on T6 (M37, wording M39).** T6 (and T1, T2 at C0) is [proved] inside the joint induction, modulo (R) at every
-level, and the Ford/Diamond base (sec. 4). "Modulo (R)" drops once R16 accepts the six-order proof (M37).
+**Effect on T6 (M37, wording M42).** T6 (and T1, T2 at C0) is [proved] inside the joint induction, by the strong
+induction on c0 stated above, **modulo the Ford/Diamond base only**.
+- The base is **not in Annals** (R16, referee_17 sec. 9): sec. 4 proves only odometer statements, while l.1520
+  attributes Lemma 7.3 at Ford/Diamond to it.
+- Status of the base: [cert to 1500], and the symbolic tables are in progress. Ford T1-T5 and Thm 7.4 are done
+  (11.14, M40); Ford T6 (EDGE sense) is done (M41); Diamond and the frame equivariance are still open.
 - Ordering check of M33 (T1 for i = 1, and T2):
   - both use 6.1's conclusions at level C0 (tilde disjointness; meeting pairs = E-pairs for RING), so they inherit
     whatever 6.1 rests on (now: the Ford/Diamond base only);
@@ -2178,9 +2198,19 @@ This is the last cited input of T6: Lemma 7.3 T1-T6 at Ford and Diamond quadrupl
   Diamonds for all k by pigeonhole on T+1 values plus exact block separation. T1-T6 are the same kind of
   statement (finite unions of affine blocks), so the same AFF argument applies.
 - **c0 = 4 and the roots:** finite, already [cert], and can be [proved] by enumeration.
-- **Residual cited input even after this:** LAYOUT itself, i.e. that sec. 4's Ford odometer tile with its Def. 9.3
-  subtiles IS this block layout. It is [cited, sec. 4] and [cert to 1500]. Proving it means re-deriving sec. 4's
-  explicit Ford odometer formula. That is a separate, larger item, and probably also affine in (q1, q2).
+- **LAYOUT (corrected M42, per R16 referee_17 sec. 9.4).** Earlier text called this a residual cited input. For
+  Ford it is largely discharged already.
+  - REPORT 9.6 proves, symbolically and by induction on q, that the sec. 4 subtiles are the Def. 9.3 pieces:
+    E_1 = T_1^+, E_2 = T_1^-, E_3 = T_2^+, E_4 = T_2^-, positions and slopes.
+  - The E_i are the four rectangles of sec. 4, which cover [0,q)². That is exactly the LAYOUT block table, in
+    sec. 4's frame.
+  - What LAYOUT still needs beyond 9.6:
+    - (i) the other orientations, i.e. the D4 frame classes (10.14's four classes; ε = ±1 in 11.14). 9.6 covers
+      them only by "the sec. 5 symmetries [cert]". This is the same equivariance R16 proved for conjugation
+      ((G1)/(G2), referee_17 sec. 2.1); the rotation and shift symmetries still need it written;
+    - (ii) the double-decomposition identification of 11.14 (M41), which is 9.6 applied to C1, i.e. at level q1.
+  - Diamond: 9.7 proves the piece structure symbolically in k.
+  - So "LAYOUT" reduces to the frame-equivariance item (i).
 - Recommendation: Ford table first (it also feeds 9.6/(DF)), then Diamond via 10.12's harness, then LAYOUT.
 
 ### 11.14 M40: Ford base of Lemma 7.3, T1-T5 and Thm 7.4, as a finite table over ratio cells (`annals_fordbase.py 1500`, log `annals_fordbase_1500.log`)
