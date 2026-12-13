@@ -89,13 +89,15 @@ def main():
         memo[key] = (kind, s_, D0, good[0] if len(good) == 1 else None, None if len(good) == 1 else "UNMATCHED", ovl)
         return memo[key]
     st = Counter(); ex = []; SEEN = {}; ORI = Counter()
+    NCIRC = 0; BADCHAIN = 0
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
         if not (S.generic(q) or S.mirror(q)): continue
+        NCIRC += 1
         T, META = S.config(q, quads)
         for face, src in S.faces(q):
             if not all("@0" in part for part in face.split()[0:3]): continue      # the four junction faces
             common = set.intersection(*[verts_of(T[n]) for n in src])
-            if len(common) != 1: continue
+            if len(common) != 1: st[("start: common vertex not unique",)] += 1; continue
             (x,) = tuple(common)
             sq4 = ((x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1))
             two = [n for n in src if sum(s in T[n] for s in sq4) == 2]
@@ -104,18 +106,21 @@ def main():
             ytype = kindc(Ac)          # here: the TYPE OF THE TWO-SQUARE MEMBER A
             st[("start junction faces", "A type", ytype)] += 1
             SEEN.setdefault(ytype, set()).add((q.C, x)); ORI[("orientation", "generic" if S.generic(q) else "mirror", ytype)] += 1
-            chain = []; cur = (q, face)
+            chain = []; cur = (q, face); ended = False
             for _ in range(40):
                 r = step(*cur)
                 if r is None: chain.append("NOINST"); break
                 kind, s_, D0, f, term, ovl = r
                 typ = ("T5" if kind == "T5" else "T4 odd s" if s_ % 2 else "T4 even s") + (" OVERLAP-ADJ" if ovl else "")
                 chain.append(typ)
-                if term: chain.append("TERMINAL " + term); break
+                if term: chain.append("TERMINAL " + term); ended = True; break
                 QQ_ = quads[D0]
                 st[("A type %s" % ytype, "steps by row type", typ)] += 1
                 st[("A type %s" % ytype, "non-terminal step Q scope", "mirror" if S.mirror(QQ_) else "Annals-orientation", "unit parent" if any(p[0] == 1 for p in QQ_.P) else "no unit parent")] += 1
                 cur = (quads[D0], f)
+            if not ended or chain[-1] in ("NOINST", "TERMINAL UNMATCHED"):
+                BADCHAIN += 1; st[("BAD CHAIN (no instance, unmatched successor, or no terminal in 40 steps)", chain[-1])] += 1
+                if len(ex) < 12: ex.append(("BAD", q.C, face, chain))
             types = set(t for t in chain if not t.startswith("TERMINAL"))
             covered = all(t in ("T5", "T4 odd s") for t in types)
             yg = "A type %s" % ytype
@@ -156,8 +161,21 @@ def main():
     out += gl
     ev = sum(v for k, v in st.items() if len(k) == 3 and k[1] == "steps by row type" and "even" in k[2])
     out.append("EVEN-S T4 STEPS ON JUNCTION CHAINS: %d" % ev)
+    nstart = sum(v for k, v in st.items() if k[0] == "start junction faces")
+    nbadstart = sum(v for k, v in st.items() if k[0].startswith("start:"))
+    reach_even = sum(1 for n in reach if "T4 even s" in ftype[n])
+    functional = all(len(v) == 1 for v in ftype.values())
+    gates = {"start count = 4 x circles (%d = 4 x %d)" % (nstart, NCIRC): nstart == 4 * NCIRC and nbadstart == 0,
+             "no bad chain (%d)" % BADCHAIN: BADCHAIN == 0,
+             "no even-s T4 step (%d)" % ev: ev == 0,
+             "row type a function of (face, orientation)": functional,
+             "no reachable even-s face (%d)" % reach_even: reach_even == 0}
+    for g, okg in gates.items(): out.append("GATE %s: %s" % (g, "PASS" if okg else "FAIL"))
+    OK = all(gates.values())
+    out.append("RESULT " + ("PASS" if OK else "FAIL"))
     print("\n".join(out))
     if LOG: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "trace_rows_%d.log" % K), "w").write("\n".join(out) + "\n")
+    sys.exit(0 if OK else 1)
 
 if __name__ == "__main__":
     main()
