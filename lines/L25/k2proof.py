@@ -20,7 +20,10 @@ from l25common import *
 def own(P, x): return [i for i, s in enumerate(sqs_at(x)) if s in P[3]]
 
 def covers(Ap, Bp, x):
+    """chain {Ap, Bp} (or the single piece Ap = Bp, Lemma C1) covers Nbar(x), with x on a member's boundary"""
     nb = [x] + [ga(x, d) for d in N4]
+    if Ap is Bp:
+        return all(y in Ap[4] for y in nb) and x in interior_boundary(Ap[3])[1]
     return all(y in Ap[4] or y in Bp[4] for y in nb) and x in interior_boundary(Ap[3])[1] and not (Ap[3] & Bp[3])
 
 def main():
