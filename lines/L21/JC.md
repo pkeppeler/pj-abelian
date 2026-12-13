@@ -1258,3 +1258,28 @@ Def. 9.3 child): V' is B itself (depth 0) in 1056 of 1120 generic levels and a d
 likewise. So in most cases the successor face keeps B and C and refines only the two-square member, matching L23's
 P4 successors for the two non-overlap faces (sec. 2.30). A version of jc_t7 with U = the ct string tile (depth 2 in
 48 cases) has not been run.
+
+### 2.33 (R2) aligned with L23 M29's canonical successors; definition of U, V', W'
+
+**Correction to sec. 2.29.** My "first-found" successors for the overlap faces, (Q2+, T1-, T2+) and (S2-, T1+, T2-),
+are **not** T4/T5 instances: L23 M29, `annals_succ.py`, 0/210, because they mix a C1 tile with C2 pieces. My test in
+`jc_t7.py` checked only circle relations (same circle or parent) and was too weak to detect that. The canonical
+successor (Annals l.1662, L23 P2, T4 for Q2, 210/210) refines **both** T1 members: (Q2+, S3-, T2+) and
+(Q3+, S2-, T2-).
+
+[cert, `jc_t7canon.py 300`, log `jc_t7canon_300.log`] At every overlap junction level (512), a pairwise touching
+successor triple exists with **no** C1-circle member: A refined to its child, and the other T1 member refined to its
+own child. That is the shape of the canonical successor. So (R2) is to be read with L23's canonical successor, and the
+data support it. The non-overlap faces were already canonical (sec. 2.30). The A = T2 faces are, per M29, T4 instances
+for Q2 with T2± as centre tile, handled by the same tables with Q2 as the new quadruple.
+
+**Definition of U, V', W' (for L23's --down).** At each step the successor triple (U, V', W') is the P1/P2 successor
+of the current face at x, read as tiles of the **active quadruple's figure**: U is the two-square member's Def. 9.3
+subtile at x, and V', W' are the other members, refined to their Def. 9.3 subtiles exactly when the canonical successor
+refines them (both T1 members at overlap faces; B and C unchanged at the two non-overlap faces). So every member is at
+depth 0 or 1 relative to the current face, and the depth relative to the original junction comes from the recursion
+over q, with no separate definition.
+
+The string tile `ct_predict` returns (sec. 2.32: depth 2 below Y in 48/528 cases, skipping one generic or Diamond
+level) is the member reached after one or two such recursion steps. It is the same object, reached by the string
+closed form instead of step by step.
