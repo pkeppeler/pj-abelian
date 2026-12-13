@@ -502,3 +502,67 @@ c = 12 quadruples mod the period; diamond_term and r21_dt1_real). NIT: add G1.
   (T1+, T3+@(0,1), T2+@(1,1)), the same face; the minus face likewise. So DT2(b)'s labels survive at mirror Q. That
   is consistent with r21_faces, where face = (φ, M)-image 5,040/5,040.
 - Withdrawing the "labels kept" citation in favour of L32 is a choice for L27 and R21. It is outside my scope.
+
+---
+
+# Item 3 (optional): L32's closure corollary (lines/L32/NOTES.md sec. 1, at ef38f6e)
+
+The claim: "The six faces are closed under succession. So the chain from any of the four level-1 junction faces is
+junction -> (T5 face)^r -> terminal; every non-terminal step is a T5 or odd-s T4 row; even-s T4 never occurs; the
+terminal instance is the junction's own T4 (s odd) or a T5 instance with s even."
+
+DT2(b) itself, i.e. (S)(i) composed with (L), is R21's and is not redone here. I checked the corollary, and the parts
+of (S)/(L)/(C) it uses beyond DT2(b).
+
+## 13. Verdict: **PASS**
+
+**The composition.** Given DT2(b) for all six faces (T-only± -> T5±, overlap(T2±) -> T5∓, T5± -> T5±), induction on
+the step count shows that a chain starting at a junction face only ever visits the six faces. The row type of a step
+is the instance type of the current face's source triple, which is (L)'s table. Junction faces are T4 with s odd and
+T5 faces are T5 with s even, so no step is even-s T4. The last instance, at a non-generic Q, is again a source
+instance of one of the six faces, so it is T4 odd (r = 0) or T5 even (r >= 1). Correct.
+
+**What the composition silently needs, checked.**
+- **Each source triple has exactly one reading.** Otherwise "the" instance, and its s, would be ambiguous.
+  - L32 enumerates readings for centres Q1 and Q2 only. That is exhaustive. A T5 reading needs three distinct
+    circles with the centre's parents among them: only C1 (parents C4, C2, C3) qualifies, since C2, C3 are not
+    parents of C1's children. A T4 reading needs two members of the centre's circle: C2 (stored 3 at mirror q) with
+    parent C3 (stored 2).
+  - Independent re-derivation, `r21_L32_readings.py`: my own sympy pieces, including Q/S from the inverse successor
+    step. Every ordering, both centres, every parent, s = 0..3, and T5 on both pair orders. All 12 (face,
+    orientation) cases give **exactly one** instance reading, with L32's centre tile and s, and no reversed-pair
+    match.
+  - **Mutant:** the mirror Q2 vector off by a factor i (v(2,3) = v32 instead of -i v32) flips s's parity on all 4
+    mirror junction faces (MISMATCH 4/12). So s's parity, the quantity DT1 reads, depends on Lemma 5.1(c)'s
+    genealogy, not only on the vector up to a unit.
+  - This sharpens my item-1 NIT (sec. 1.1): the *existence* of P1m matches is insensitive to v23, but the *parity*
+    of s is not. L32's VAL pins it to the real vectors: s from L23's per-row `annals_succ.instance` equals (L)'s s on
+    all 2,576 matched rows.
+- **(C) s is label-free.**
+  - The q -> Q frame change is a pure translation (11.7 M32), and s is defined from Lemma 5.1's vector of the ordered
+    pair (P, Q). So (L)'s s, computed in q's basis, is Q's s.
+  - Q's own slot order drops out, because (S)(i) does not depend on the slot i or on Q's orientation. Correct.
+- **Termination and the terminal set.**
+  - Each step strictly lowers c0.
+  - A centre quadruple Q is generic (no line, at most one unit parent) or terminal: Ford, Diamond (k >= 2), or the
+    c0 = 4 root (units and a line).
+  - Generic Q is always in Annals or mirror order: P2 and P3 are a tangent parent/child pair with neither a unit nor
+    a line, so the child's curvature is strictly larger (Annals l.840).
+  - So (L) and (S) apply at every non-terminal step. L32 sec. 4 treats ROOT4 as terminal, consistent with my
+    sec. 2.4.
+- **Mirror labels.** The T5 faces are fixed by (φ, M) (sec. 12c, r21_faces), so "T5±" names the same face in G and
+  G_m. L32's (S) uses M on L-coordinates explicitly, consistent with my FIX of sec. 1.3.
+- **Inputs (cited):**
+  - canonical (R2) on T5 / odd-s T4 rows: Proposition A local form + input (a) + Lemma B + 6.1-EDGE + (F2), and P4
+    distinctness at mirror/unit Q. This is L23 11.18 / 11.20, with my ROOT4 FIX;
+  - DT2(b) itself (R21).
+
+**Reruns** (clean archive ef38f6e, `python3 -I`), all IDENTICAL to the committed logs:
+- `dt2b_sym.py` (73/73);
+- `dt2b_mut.py` (8/8 caught);
+- `dt2b_val.py log`;
+- `dt2b_val.py rows 600`: 2,576 rows predicted, 3,400 even-s rows outside (S), all T5 readings on rotation pairs;
+- `dt2b_val.py chains 1500`: 12,304 chains, every one of the corollary's shape.
+
+**Status.** The corollary is [proved for every generic circle] given DT2(b) (R21) and the cited (R2) inputs. W2
+10.11/10.14's "[cert] no even-s T4 rows" is thereby upgraded. No FIX.
