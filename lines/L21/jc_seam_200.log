@@ -1,0 +1,19 @@
+jc_check.py: K = 200, generic circles
+  CA*: edge between level-1 subtiles: chain pair False, L-step pair False: 1800
+  CA*: edge between level-1 subtiles: chain pair True, L-step pair True: 6392
+  centre (x, y): JC holds: 72
+  centre: min depth of P below A = 1: 72
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 32
+  centre: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 40
+  centre: witness Q: Q under B or C (the subtiles owning the other squares): 72
+  junction (x, y): JC holds: 608
+  junction: min depth of P below A = 1: 224
+  junction: min depth of P below A = 2: 288
+  junction: min depth of P below A = 3: 80
+  junction: min depth of P below A = 4: 16
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = c > 1: 120
+  junction: witness (P, Q) relation: L (one Lemma 0 step); circle c = unit: 488
+  junction: witness Q: Q under B or C (the subtiles owning the other squares): 608
+  FAIL CA* fail: 5
+    first: ('CA* fail', (28, (7, 20)), (-1, -1), (-1, 0))
+RESULT: FAIL
