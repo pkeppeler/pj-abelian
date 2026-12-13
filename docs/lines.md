@@ -40,10 +40,10 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R8 | session_01Vp5YgWQuKJCXgc1LtKZ2aY | claude/referee-8 | DONE (8edcb93, af66543, d4db37c merged): no fatal error in L20; single-tile G2-G4 proved, G5 reduced to abs(X)=2 (cert c<=1500); R8b: Lemma BR' PASS WITH FIX (applied), Lemma 4.4 drops out of (a2); Annals v1 Prop 2.3 fails at q=4, v1 Lemma 8.5 false |
 | L21 | session_01Vp5YgY3DAAfLJo236xrRDF | claude/line-L21-chains | (B-F) reduction proved, slot-1 => c4=0 (ae0587d); JC 2.38 PASS (R16), one wording FIX; now: z3 for c4=0 family, AFF route for 808 |
 | L22 | session_01Vp5YgTgSNZAYdMJ9vEfbUX | claude/line-L22-finitetype | CLOSED (6aea76c): finite type fails for k>=3 (reach and square multiplicity grow linearly); 9 stable Sigma-component types; reduction lemma (NI, NI2 => Lemma L conclusion), cert to 1500 on both implementations, no proof for all c; no grouping avoids 3-chains |
-| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | Ford (7e1faab) and Diamond (cb08eb2) base tables; now: 11.14 FIXes (conjugate-frame T4/T5 checks, by-hand notes, cite 9.6, LAYOUT Ford proved), then LAYOUT (i) remainder |
+| L23 | session_01Vp5YgWeXd4AsJ8UMQqAK8H | claude/line-L23-annals | Ford/Diamond base tables + FE/LAYOUT (i) (93a6d88); 11.17 referee-status table; now: 11.14 FIXes (conjugate-frame checks) |
 | R9 | session_01Vp5YgVXiKgNL58M6Absych | claude/referee-9 | DONE (2b3e993 merged): L21 P1 holds as stated given cited inputs; no fatal error; fixes F1-F7 (minor/cosmetic) sent to L21; c.isolatetwin vertex-form remark resolved (no second Annals error); independent check PASS c<=1500 |
 | R10 | session_01Vp5YgY8MxvqJ2fL3Xjmvie | claude/referee-10 | CLOSED (dfcec9d): L23 M1 CONFIRMED. Lemma 10.2 R/S half false (by hand, c=12 and c=28); proof of 10.3 fails at k=3, same-sign k=2, k=2 on boundary of T_1; 10.3 statement independently cert to 1500; errata confirmed; L half, R clause, and "10.2*" survive (unproved) |
-| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (T_k) parked in 13.13 (9ba772b); now: (R1-base), probe of face re-reading at 300/600 then symbolic identities |
+| L24 | session_01Vp5YgUimoMdap3gKbJiJST | claude/line-L24-lap | (R1-base) is sharp: x one step from a joint in 94% (26538fd); face route withdrawn; now: tabulate the adjacent joint as an X-level vertex per label triple |
 | L25 | session_01Vp5YgTtiZgxwT3GibhGNdV | claude/line-L25-chains | CLOSED (f4addba): R15 fixes applied; open inputs (DF-b), L23 10.15 |
 | L26 | session_01Vp5YgTp1YUfJUU76DCD25W | claude/line-L26-comparison | (P)+(B) PASS to 1500 (2a17cb2); SS-1 applied (20b1cf8); (EF-4) 1500 running; next: independent (R1) check |
 | L27 | session_01Vp5YgUCvCFWExGuaCu14j2 | claude/line-L27-strings | DDU proved, DFU exhaustive; DUg [cert 600], local split-tip picture n-stable 72/80 (829086f); now: depth-2 DUg encoding, base n=2,3 + induction |
@@ -54,12 +54,12 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R15 | session_01Vp5YgTv4fijN6z531LDRf3 | claude/referee-15 | DONE (55f92ee, 5591a39); declined 10.15 for independence; pending: c<=1500 r15_unitU log |
 | R16 | session_01Vp5YgY6Y5cYjFNWsd48Fuz | claude/referee-16 | sec. 10 (73ba6df): M39 PASS; M40 Ford table PASS WITH FIX (VAL misses conjugate frames); LAYOUT for Ford [proved] via 9.6 + induction + equivariance; now: confirm 91046ce, referee 11.15 Diamond, then M41 |
 | R17 | session_01Vp5YgVN1fsC6nj75RRLcrs | claude/referee-17 | referee_18: L23 REPORT 10.15 (9.7 induction at c_i = 1 under delta), as used by UPRIME, Lemma U, JOINTS (W2) |
-| R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | referee_19: L23 REPORT 9.6 and 9.7 (Ford/Diamond tile identifications) |
+| R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | referee_19: L23 REPORT 9.6, 9.7, then 11.16 (FE) and the double-decomposition step |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7): paper.md/tex/pdf, 20 pp, disclaimer p. 1; now: inline LaTeX, status table update, then stand by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | table + certificates to W=3002 (1b67278); K7-3 inconclusive, post-hoc intercept 0.04; K7-3b forward test on 3003..3500 |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | corner fill closes at rung-touching levels only (2deb350); upward fill exact but 72% of board; now: 4800 solve, leak scaling |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | logs committed (3c898ef); (M_0) holds for all three W=1000 candidates, so the deciding minimality is a different statement; now: pieces on the smallest removable set, W-scaling, all-W local-law no-go |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | all-W no-go for local laws [proved, sympy] (ba6b7b1); scaling [cert] not exact; selectfill 95/95; now: W=2008 thin strip, band-height test (O(W) rule?), piece count via L29 |
 
 ---
 
