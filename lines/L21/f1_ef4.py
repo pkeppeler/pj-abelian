@@ -145,7 +145,10 @@ def main():
     nj = st[("junction", "EF-4 partners actual and Lemma-0 related", True)]
     nc = sum(v for k, v in st.items() if k[0] == "centre" and k[1] == "EF-4 partners actual and Lemma-0 related" and sum(k[2]) == 1)
     npd = st[("post-Diamond split (tower word contains D)", "partners PASS", True)]
+    nc1 = st[("centre", "EF-4 partners actual and Lemma-0 related", (True, False))]
+    nc2 = st[("centre", "EF-4 partners actual and Lemma-0 related", (False, True))]
     gates = [("junction states with both partners > 0", nj > 0), ("centre states with exactly one partner > 0", nc > 0),
+             ("both centre partner patterns occur (%d, %d)" % (nc1, nc2), nc1 > 0 and nc2 > 0),
              ("post-Diamond splits witnessed (> 0)", npd > 0)]
     for g, okg in gates: out.append("GATE %s (%d / %d / %d): %s" % (g, nj, nc, npd, "PASS" if okg else "FAIL"))
     if not all(okg for g, okg in gates): fails.append(("GATE",))

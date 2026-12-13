@@ -2425,3 +2425,31 @@ hierarchy slope (L23 11.22), so they neither replace SLOPE nor are needed given 
 
 **F9.** Pointers added in 2.26 (B), at 2.34 "Consequences" and at 2.50 A row 5: LAP Theorem 10.3 is superseded on
 the main line by Corollary 2.54.1.
+
+### 2.55 Closing status of (JC) after R26's closing check (referee_27 sec. 9); wording only, no new math
+
+R26 closed F1-F9. Corollary 2.54.1 PASS, all 10 reruns byte-identical, every R26 mutant FAILs. **(JC) [N20] is
+[proved] given its table; ownership at junctions stays [cert].**
+
+1. **Corollary 2.54.1, the "below Y_m" half.** It uses all of LAP 8.7 (i)-(iv), not only (ii)-(iii):
+   - (i): below a Ford split every piece is Ford or a unit (Ford, unit or line parents);
+   - (ii)-(iii): no overlap square has x ∈ ∂T^l as a corner;
+   - (iv): the corner fact, i.e. at a seam end x is a corner of both subtiles, so every deeper level owns one square
+     at x.
+2. **Inputs of 2.54's table, current verdicts.** This replaces 2.54's unrefereed list.
+
+   | input | verdict |
+   |---|---|
+   | FD-ID (L23 11.26, N8) | R27 PASS, FIX 1-7 applied (referee_28 sec. 10) |
+   | L23 11.27 (post-Diamond SLOPE, given FD-ID) | R27 PASS WITH FIX, fixes applied (0e837fd); R27 sec. 11 pending |
+   | L27 PCHAIN sec. 9 (post-Diamond SLOPE) | R28: [proved for all k >= 2] (referee_29) |
+   | post-Diamond tile part, LAP 14.9-14.10 | R25 PASS |
+   | L24 Lemma 10.4 | R25 PASS |
+   | LAP Thm 10.1 step 1 + 8.7 | R26 PASS |
+   | (JC) itself | R26 PASS (referee_27 sec. 9) |
+
+   **Unrefereed inputs: none.** The one remaining open sub-item is R27 sec. 11's closing note on 11.27. PCHAIN sec. 9
+   independently proves the same post-Diamond SLOPE (R28). **[cert] items:** unambiguous ownership at junctions
+   (R26's `r27_junction_scope.py`).
+3. **`f1_ef4.py`, an optional gate added.** Both centre partner patterns must occur. At 300: 52 + 52; at 600: 108 + 108. RESULT PASS,
+   exit 0 at both. Logs by stdout redirect.
