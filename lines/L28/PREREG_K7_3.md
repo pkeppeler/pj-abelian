@@ -36,3 +36,14 @@ W = 200..Wnew: pool all even shifts s with |shift| < 0.025 that have >= 100 pair
 * FAIL for K7_2 (finite boundary): pooled disagreement rate >= 0.03.
 * Consistent with K7_2: pooled rate <= 0.015.
 * Inconclusive in between, or if fewer than 500 pooled pairs.
+
+## Addendum K7-3b' (committed BEFORE any width past 3002 is computed; the scan starts after this commit)
+Problem found in K7-3b as worded: pooling over W = 200..Wnew includes pairs with both widths <= 3002, which were
+already seen post hoc (shifts 1720 and 1990, rates 0.050 and 0.069). Those pairs alone would push the pooled rate over
+0.03, so K7-3b is contaminated. K7-3b will still be scored as written, but the PRIMARY test is now:
+* K7-3b': same shifts (|shift| < 0.025, even s), pairs (W, W + s) with W >= 200 and W + s in 3003..Wnew only (every
+  pair involves at least one unseen width). Endpoint rule: Wnew = 3500; extend in steps of 100 only if there are fewer
+  than 500 such pairs (the count depends only on the range: 1741 at 3500, so Wnew = 3500).
+  FAIL for K7_2 (finite boundary): rate >= 0.03. Consistent: rate <= 0.015. Inconclusive between.
+Data: L28's own hs.c chains, contiguous 3003..3500, each width certified; table rows appended to data/c_W.tsv only
+after the whole range is done. Scorer: k7_3b_score.py (committed now).
