@@ -205,7 +205,7 @@ Annals' 9.8 body, which L23 checked line by line. With (E) proved, I see no rema
 
 ## 7. (N0) proved
 
-**Theorem (N0) [proved, given (LS)/(END)/(U') as in sec. 0, FD-ID and Lemma 4.1 [cited], and L24's sec.-9 reading of
+**Theorem (N0) [proved, given (LS)/(END)/(U') as in sec. 0, FD-ID (L23 11.26, under R27) and Lemma 4.1 [cited], and L24's sec.-9 reading of
 the FD-SG table].** In every case of sec. 2, N_{S→P1}(x, y) = 0.
 
 ### 7.1 Reduction to Ford tiles
@@ -229,8 +229,12 @@ the two subtiles owning Q's squares at x, owning that subtile's square at x, and
 Then R and R' are not L\*-related.
 
 ### 7.2 Proof of N0-Ford
-Work in the sec. 4 normalisation (FD-ID, L23 sec. 9.6 [Ford: proved]; the sec. 9 placement differs by a lattice
-symmetry that preserves L\* and maps the tile to [0, q]^2).
+Work in the sec. 4 normalisation (FD-ID, L23 REPORT 11.26 [proved, under referee R27; items 1-2 PASS WITH FIX]). The
+sec. 9 placement differs from it, up to a grid rotation R, by a harmonic quadratic with Hessian H and affine terms.
+This is not a lattice symmetry, and not merely affine (corrected after R27, docs/referee_28.md sec. 1). The step
+"preserves L\* and maps the tile to [0, q]^2" needs (R, H) to be common to C and its whole Def. 9.3 hierarchy, units
+included. 11.26 states this (R27 FIX 1). Under it, the frame change maps L\*-related pairs to L\*-related pairs, and
+the tile to [0, q]^2.
 - Q = [0, q]^2 for the Ford circle p/q, q >= 2, p1 q - q1 p = 1, p2 q - q2 p = -1, q = q1 + q2.
 - Subtiles (Lemma 4.1): E1 = [0, q1]^2 and E2 = [q2, q]^2 of circle p1/q1; E3 = [q1, q] × [0, q2] and
   E4 = [0, q2] × [q1, q] of circle p2/q2.
@@ -267,8 +271,10 @@ turns of the layout.
 - The other sides are the same: left side, E1 below (0, q1) and E4 above; top, E4 left of (q2, q) and E2 right;
   right side, E3 below (q, q2) and E2 above. ∎
 
-The sec. 9 placement differs from this frame by a lattice symmetry (FD-ID), which preserves squares, corners and
-sides, so the statement is frame-free. That is the form `fact1_check.py` checks.
+The sec. 9 placement differs from this frame by FD-ID's change (L23 11.26: up to a grid rotation R, a harmonic
+quadratic with Hessian H and affine terms; not a lattice symmetry). With (R, H) common to C and its whole Def. 9.3
+hierarchy, units included (11.26, R27 FIX 1), the rotation R preserves squares, corners and sides, and the odometer
+terms do not affect them. So the statement is frame-free. That is the form `fact1_check.py` checks.
 
 **Consequence for the c4 = 0 centre of (EF) [proved given CT and Fact 1'; cert].** At the centre, CT runs down to a
 Ford piece owning two squares at x. By Fact 1' that piece's tower splits exactly once, at the level where x is a seam
@@ -344,5 +350,5 @@ So all of the load that (U') carries in CH is split-child pairs. This is the sam
 (U') is now proved in UPRIME.md from the face walk of the unit triangulation. This needs the circle-correct unit
 diagonal: 1 + i for (1, 1), 1 - i for (1, 1+2i). It rests on (PA_1) (interior string tiles are unit pieces of C_i;
 L23's induction, to be re-read with that diagonal; [cert] 360/360), 9.7's unit slopes (R14-5) and (E). So CH has no
-open input left except cited or certified ones: (PA), (PA_1), Lemma S, (END), 9.7, 9.8 (S3), Lemma 5.1, FD-ID,
-Lemma 4.1.
+open input left except cited or certified ones: (PA), (PA_1), Lemma S, (END), 9.7, 9.8 (S3), Lemma 5.1, FD-ID (now
+L23 REPORT 11.26 [proved, under referee R27; PASS WITH FIX]), Lemma 4.1.

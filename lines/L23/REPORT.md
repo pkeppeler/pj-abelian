@@ -3085,7 +3085,7 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
     and the same on every cell. On an open cell (2-dimensional) the numeric identity E = ±v(L, C) holds on an open
     set, so INDEP makes it formal. Being formal, it then holds on the rays as well.
 - **Conclusion.** Δcent and ±v(L, C) are the same formal combination, so by TWIN, Δslope = ±a(L, C) = ±a_{L0}(C) =
-  A_C(±v_{L0}(C)) = A_C Δcent (Lemma 5.2 [cited]; [cert] L101 to 1500). LAT: Δcent = ±v_{L0}(C) ∈ Λ_C. For a unit C
+  A_C(±v_{L0}(C)) = A_C Δcent (a = A v: display e.ai0vi0 in Lemma 5.2's proof, c0 > 1, corrected a-base; units via 10.15(1); [cert] L101 to 1500). LAT: Δcent = ±v_{L0}(C) ∈ Λ_C. For a unit C
   (q2 = 1, Diamond), use a(P, C) = A_C v(P, C) for P in {lines, U}, REPORT 10.15(1) after R18-1, instead of Lemma 5.2.
 
 **Status of (EF-4) after M62.**
@@ -3182,6 +3182,18 @@ such that
 - the Def. 9.3 subodometers of h_C are the images of the sec. 4 pieces (E_i; the two C_{k-1} copies and the unit
   squares) under x -> R x + t.
 
+**Uniformity over the hierarchy (M77, R27 referee_28 FIX 1).** For each frame class, (R, H) is common to C and to
+every circle of C's Def. 9.3 hierarchy, its pieces at all depths and unit circles included. That is,
+A_{C'} = R A_{C'*} Rᵀ + H for every such C'. The proof gives this:
+- part A holds for every (c, w), units included;
+- step 5 transports whole hierarchies.
+
+LAP 8.5 step 3 and L27 CH 7.2 need this uniformity. The representation is not unique:
+- a left-line Ford circle in period n can be read with C* = C, H = 0, or as a period translate with H = nJ;
+- a unit circle is both left-line and right-line.
+
+A consumer must use ONE representation for a whole hierarchy.
+
 In the base frame, Q is integer affine. In general Q is a harmonic quadratic plus an affine function. That is all the
 consumers use:
 - Lap Q = tr H = 0, so Lap g_C = Lap g* transported (W, the FD base of LAP 6.1);
@@ -3210,8 +3222,14 @@ quadratic plus affine".
    - A_{ρC} - R A_C Rᵀ = H_ρ = [[1, 1], [1, -1]], for every (c, w);
    - the vertical period gives A' - A = J;
    - both H are constant, integer and traceless.
-   With v' = R v (R19 referee_20 sec. 6 for ρ; REPORT 11.16 FE) and Lemma 5.2 (a_i0 = A v_i0 [cited]), this gives
-   a' = R a + H R v. That is R19's formula a' = εi(a - (1 + i) conj v) (part D: H_ρ(w) = (1 + i) conj w). For the
+   With v' = R v (**R18, docs/referee_19.md sec. 6**, `analysis/referee_19/r19_rho_step.py`, by induction on the
+   forest from the two c = 4 roots; REPORT 11.16 FE; M77 FIX 5, earlier miscited as "R19 referee_20 sec. 6") and
+   a = A v, this gives a' = R a + H R v. That is R18's formula a' = εi(a - (1 + i) conj v) (part D: H_ρ(w) = (1 + i)
+   conj w).
+   - Where a = A v comes from (M77, R27 NIT 2): it is display e.ai0vi0 in the PROOF of Lemma 5.2, for proper
+     quadruples with c0 > 1, and only with the corrected a-base below.
+   - For unit children (pair vectors (P, U), P a line or the other unit) it is REPORT 10.15(1) after R18-1, or L27
+     UPRIME sec. 5, not Lemma 5.2. For the
    period it is REPORT 10.15(1).
 5. *Transported tile odometers, by induction on curvature.* x -> h_C(R^{-1}(x - s)) + Q_H(x) is a Def. 9.3 tile
    odometer of ρC (resp. of the translate). Here Q_H(x) = (xᵀ H x + diag(H)·x)/2 is integer-valued.
@@ -3248,10 +3266,107 @@ RESULT FAIL. The period shift J is covered symbolically only (A part, 10.15(1));
   - REPORT 9.6 / 9.7 (R18);
   - the cited Annals statements: Lemma 9.2, the uniqueness sentence after Lemma 9.5, Lemma 10.1, the translation rules
     of Lemmas 4.1 / 4.5, Lemma 5.2;
-  - R19's v-transport for ρ (11.16 FE);
+  - R18's v-transport for ρ (docs/referee_19.md sec. 6; 11.16 FE);
+  - **two base errata (M77, R27 FIX 4):**
+    - (E1) Def. 9.3's unit base value is Im z = (A_C)_12, not the printed Im(z)/2 (REPORT sec. 2). Step 5's unit case
+      is false with the printed value: the transported mixed difference is 1 - Im(z)/2, and the required one is
+      (1 - Im z)/2 (R27 `r28_paper_checks.py` P5).
+    - (E2) The base a-vectors are those forced by Lemma 5.1(d), not the printed a32 = 1, a21 = z, a13 = -1-z
+      (REPORT sec. 2; annals_odo docstring).
+  - Lemma 10.1's gluing family is in its PROOF (R27 NIT 1). Lemma 5.2's a = A v is in its proof, for c0 > 1 (NIT 2,
+    as above);
   - 10.15(1) for the period.
 - Not refereed.
-- It replaces "[cited, implicit] + [cert]" in R12 F4, LAP 2 / 6.1 / 8.5 and PROOFMAP N8.
+- It replaces "[cited, implicit] + [cert]" in R12 F4, LAP 2 / 6.1 / 8.5 and PROOFMAP N8. Refereeing: R27
+  (docs/referee_28.md): items 1-2 PASS WITH FIX, FIX 1, 4, 5 applied here (M77); FIX 2 (LAP 13) and the other lines'
+  status lines of FIX 3 are L24 / L26 / L27's files; items 3-5 in progress.
+
+### 11.27 M73: (EF-4) SLOPE at post-Diamond Ford splits, by the FD-ID closed-form route [proved given FD-ID (under referee)] (`annals_ef4_pdslope.py 1500`, log `annals_ef4_pdslope_1500.log`; mutant `annals_ef4_pdslope_mut_600.log`)
+Independent of L27's τ + AFF route, which was not read (orchestrator's instruction).
+
+**Statement.** Take every post-Diamond split (PROOFMAP N23b, L24 LAP 14.9):
+- Q = D_k is a Diamond centre, k >= 2, either chain;
+- U is a Q copy owning two squares at x, on an in-scope row (T4 with s odd, or T5 with s even);
+- S_i is the split child at x, a unit (r_i = 1), e_i = s_i' - s_i, and P_i is its partner (L24: the unit member itself,
+  or a level-1 unit piece of the other Q copy).
+
+Then slope(P_i) - slope(S_i) = A_C e_i, with C = C(S_i) = C(P_i).
+
+**Consumes.**
+- FD-ID (11.26; under referee R27);
+- (S-inst) (L27 SINST, R22);
+- N23b's tile part (L24 14.9; under R25): the patterns, case constancy in k, and positions affine in k;
+- AFF (10.12): a Diamond chain's vectors are affine in k;
+- A_C of the unit circles (annals_odo.AC).
+
+**Proof.**
+- *Member slopes.* (S-inst) gives the instance offsets in Q's a-vectors, with (-i)^s rotation.
+- *Piece slopes inside a member M* (a Q copy). A piece's Def. 9.3 slope is the average gradient of M's odometer over
+  the piece (annals_odo.slope). By FD-ID that odometer is the transported closed form g_k (Lemma 4.5) plus a harmonic
+  quadratic plus an affine function. The affine part cancels in slope(piece) - slope(M). So
+  slope(piece) - slope(M) = avg grad F_M(piece) - avg grad F_M(M), with F_M the FD-ID function, computed exactly.
+  - This is how both the S_i (inside U, at the end of the pole-to-pole descent) and the level-1 partners get their
+    slopes. No Def. 9.3 offsets are telescoped down the k-level tower.
+- *(L1) [proved, sympy].* On a unit square with lower-left corner (a, b), the closed form
+  |x0|(|x0|-1)/2 - floor((x0-x1)²/4) has average gradient ((a+b)/2, (a-b)/2), plus (1, 0) when a <= -1. It does not
+  depend on the parity of a - b. Its average over T_k is (k/2)(1 - i) (9.7).
+- *Lift to all k.* On each (pattern, child, parity of k) class:
+  - positions are affine in k (N23b, AFF);
+  - each L1 sign variable a(k) is affine and keeps its sign for all k >= 3 (SIGNGATE: fitted, verified at every k,
+    and a(3) and the slope agree in sign);
+  - the quadratic parts contribute H·Δcent (affine);
+  - the (S-inst) offsets are affine (AFF), and A_C e is constant.
+  So the SLOPE residual is affine in k on each class. It is 0 at every k checked, and each class has >= 2 values
+  with k >= 3 (LIFTGATE). Hence it is 0 for all k >= 3. k = 2 is checked directly.
+
+**Results [cert to 1500 for the instances; the lift as above]:**
+- 300 post-Diamond splits (L24's in-scope count at 1500), 600 SLOPE checks, all PASS:
+  - T4 s odd, partner a level-1 unit piece of a Q copy: 200;
+  - T4 s odd, partner the unit member: 200;
+  - T5 s even, partner the unit member: 200.
+- 48 (pattern, child, parity) classes; LIFTGATE and SIGNGATE PASS.
+
+Mutant (r off by one, A_C (2e)): FAIL, 270 of 360 checks at 600. The 90 survivors are T5 checks with A_C e = 0. There
+the unit circle's A_C = [[1, 0], [0, 0]] annihilates the vertical e, so no r can be detected; the check is
+correspondingly weaker on those rows.
+
+**Scope (M74, R25 referee_26), extended in M75.**
+- As first committed, 11.27 covered only the Q-copy case, U = A_n a Q copy (L24 14.9 / ef4diam's case).
+- In 816 of the 1,760 post-Diamond terminals at 1500 (all 640 T5 included), A_n is the big Diamond parent D_{k-1}.
+- **M75 extends the script to that case.** U may be the big-parent member (the c = 4 Ford tile at k = 2). Its slope
+  pieces come from its own FD-ID function, by the same route.
+- Results at 1500:
+  - big-parent case: 300 splits, 600 SLOPE checks, all PASS (T4 s odd 200; T5 s even 400). All partners are at depth
+    <= 1: the unit member, or a level-1 unit piece of a Q copy;
+  - Q-copy case: unchanged, 300 / 600;
+  - LIFTGATE: 96 classes; SIGNGATE PASS;
+  - mutant: 540 of 720 checks FAIL at 600 (the survivors have A_C e = 0).
+- The big-parent lift consumes the big-parent tile part's case constancy and affine positions. That is ⚠CERT to 1500
+  (R25), with a proof in progress (L24).
+
+**Count reconciliation and coverage gate (M76).**
+- The 300 + 300 are DISTINCT cases: one per (Diamond centre Q with c <= 1500, instance kind, s, member circles, U's
+  circle), enumerated at pattern level.
+- The chain counts 944 (Q copy) + 816 (big parent) = 1,760 are post-Diamond chain TERMINALS with multiplicity. Many
+  junction bases end at the same terminal face: annals_ef4_trace's 12,304 chains to 1500, and L27 / R25's counts.
+- COVERAGE gate (`annals_ef4_pdslope.py`, log): every one of the 1,760 chain terminals is mapped to its enumerated
+  case by that key, and all are covered: 944 + 816 -> 600 distinct cases, PASS. A missing case fails the run.
+
+**What the lift consumes (M76, R25 referee_26 sec. 8).** It needs, per (pattern, child, parity) class: the same
+pieces (S_i, the partner and its depth) for all k, and positions affine in k.
+- Q-copy classes: this is L24 14.9 items 4-5's case constancy (ef4lift, z3 over k), proved for all k for the Q-copy
+  class (under R25). The Q-copy SLOPE label is therefore "[proved given FD-ID (R27) and the Q-copy tile part (R25)]".
+- Big-parent classes: the corresponding constancy was ⚠CERT to 1500 (R25's extended check). L24 5f646bf now proves it
+  for all k (24 patterns, z3 over k), under R25's closing check (M77 update). The big-parent SLOPE label is therefore
+  "[proved given FD-ID (R27) and the big-parent tile part (L24 5f646bf, under R25)]".
+- SIGNGATE (sign stability of the L1 variables) is this script's own check. It is proved from the affinity, given the
+  above.
+
+**Status.** (EF-4) SLOPE at post-Diamond splits:
+- Q-copy case: **[proved given FD-ID (under referee R27)]**.
+- Big-parent case: **[proved given FD-ID and the big-parent tile part (L24 5f646bf, under R25)]**., plus the other inputs
+above. LAT is trivial (units, Λ = Z²). Together with N23b's tile part (under R25), post-Diamond (EF-4) is complete
+modulo those referees. This is a second route to L27's; the two have not been compared.
 
 ## 8. Impact on the project
 
@@ -3326,6 +3441,7 @@ RESULT FAIL. The period shift J is covered symbolically only (A part, 10.15(1));
 | `annals_ef4_gate_mut.sh`, `annals_ef4_gate_mut.log` | M65: cell-gate non-vacuity: dropping all breakpoints makes `annals_ef4_sym.py` FAIL | 5 s |
 | `annals_ef4_trace.py K`, `annals_ef4_trace_1500.log` | M66: (EF-4) clause 1: trace-free census of non-generic-centre faces; own traces from 12,304 junction bases to 1500; 8,832 Ford/ROOT4 terminals, all same-sign | 1500: 1 min |
 | `annals_fdid.py K [--mutant]`, `annals_fdid_1500.log`, `annals_fdid_mut_300.log` | M69: FD-ID: transport lemma E, A-transport (rho, period), R19 data transport (sympy); prescriptive gate on all 948 FD circles to 1500; mutant fails | 1500: 20 s |
+| `annals_ef4_pdslope.py K [--mutant]`, `annals_ef4_pdslope_1500.log`, `annals_ef4_pdslope_mut_600.log` | M73: (EF-4) SLOPE at post-Diamond splits via FD-ID closed forms; L1 (sympy), LIFTGATE, SIGNGATE; 600/600 to 1500; mutant fails | 1500: 20 s |
 | `annals_ef4_slope2_mutA_600.log` | M63: second mutant of `annals_ef4_slope2.py` (--mutA, A_C perturbed): fails in T4 and T5 | 600: 10 s |
 | `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
 | `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |

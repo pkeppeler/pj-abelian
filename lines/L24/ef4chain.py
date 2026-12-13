@@ -1,11 +1,13 @@
-"""L24 ef4chain.py: L24 copy of L27 pchain_check.py (logic read-only; L23 imported from L23_DIR at 8870f90) with ONE added
-block: at every Diamond-centred chain terminal whose two-square member A_n is a DIAMOND (the post-Diamond case; x a pole
-by DT1), descend A_n's tower (pieces holding both A-squares) to the split, and check (EF-4)'s tile part there: the
-split tile is the c = 4 Ford tile with same-sign children S_1, S_2, and for i = 1, 2 the piece of circle C(S_i) at
-t(S_i) + r_i e_i (e_i: S_i's square -> the edge-adjacent outside square s_i') is an actual piece in the hierarchy of one
-of the terminal triple's other two members (which are actual pieces, L23 11.22) and owns s_i'.
-Gates added: post-Diamond splits witnessed (> 0) and all pass; MUTANT --mutant-ef4 (partner circle replaced by the other
-child's circle) must FAIL.
+"""L24 ef4chain.py: L24 copy of L27 pchain_check.py at 842cc26 (logic read-only; all of its gates, N1-N4 and the
+descent gates included; exits 1 on FAIL; L23 imported from L23_DIR at 8870f90) with ONE added block: at every
+Diamond-centred chain terminal whose two-square member A_n is a DIAMOND (the post-Diamond case; A_n a Q copy OR Q's big
+Diamond parent, per R25 referee_26 sec. 7.4), descend A_n's tower to the split and check the (EF-4) TILE PART there:
+split tile c = 4, same sign, and for i = 1, 2 the piece of circle C(S_i) at t(S_i) + r_i e_i is an actual piece in the
+hierarchy of one of the other two terminal members and owns s_i'.
+Gates added: post-Diamond splits witnessed and all pass; A_n class counted (Q copy / big Diamond parent), no OTHER;
+--expect N: the total number of post-Diamond terminals must equal N (1760 at K = 1500, R25's count).
+MUTANT --mutant-ef4 (partner circle replaced by the other child's circle) must FAIL.
+Usage: python3 ef4chain.py K [--expect N] [--mutant-ef4 | --mutant-cut | --mutant-sign]
 Base docstring of pchain_check.py follows.
 L27 PCHAIN.md: (P) at junction base states via the successor chain (no (R1), no ct_predict).
 ydeep.py plus the Ford terminal record: for every junction face of every generic C0 (Annals and mirror order, at
@@ -67,6 +69,14 @@ def main():
             if iD is not None:
                 st[("Y_D parent kind", kinds[iD - 1] if iD > 0 else "T0 (generic)")] += 1
             towersets = [frozenset(p) for _, p, _ in tower]
+            sqA0 = set(sqA)
+            def bottom_split(i0):
+                """tower below index i0: kinds of the pieces, and the bottom piece's split (holders, same sign?)"""
+                C_, sq_, t_ = tower[-1]
+                pcs_ = pieces_of(C_, t_); labs_ = [u["lab"] for u in quads[C_].subs if not u["deg"]] if C_[0] > 1 else []
+                hold = [i for i, (c, s2) in enumerate(pcs_) if sqA0 & s2]
+                same = len(hold) == 2 and labs_[hold[0]][1] == labs_[hold[1]][1]
+                return [kindc(c) for c, _, _ in tower[i0:]], tower[-1][0], len(hold), same
             cum = (0, 0); reached = None; exitinfo = None
             path = []; rows = []
             cur_q, cur_face = q, face; prevA = set(T0[nA]); prevmeta = META0[nA]; first = None; log = []
@@ -124,6 +134,15 @@ def main():
                     st[("row types used (any even-s T4 / overlap?)", any("even" in r for r in rows), any("OVERLAP" in r for r in rows))] += 1
                     tk = kindc(META[n][0])
                     st[("terminal: kind of A_n", tk, "terminal Q", term)] += 1
+                    if term == "Diamond" and kindc(META[n][0]) == "D":
+                        # descent below a Diamond A_n at a pole (L24 Lemma 10.4): Diamonds down to a c = 4 Ford block
+                        # that splits same-sign
+                        back_n = frozenset((a + cum[0], b + cum[1]) for (a, b) in T[n])
+                        if back_n in towersets:
+                            ks_, Cb, nh, same = bottom_split(towersets.index(back_n))
+                            ok = all(k == "D" for k in ks_[:-1]) and Cb[0] == 4 and nh == 2 and same
+                            st[("DESCENT below Diamond A_n: Diamonds then c=4 Ford, same-sign split", ok)] += 1
+                        else: st[("DESCENT below Diamond A_n: A_n not on tower", True)] += 1
                     if term == "Diamond" and kindc(META[n][0]) == "F":
                         # Diamond-centred terminal whose two-square member is the c = 4 Ford parent (L23 11.21(b))
                         C_, P_, t_ = META[n]; pcs_ = pieces_of(C_, t_)
@@ -163,7 +182,9 @@ def main():
                                 Cw = So[0] if "--mutant-ef4" in MUTFLAGS else Si[0]
                                 oks.append(any(has(META[m][0], META[m][2], Cw, tw, sp) for m in src if m != n))
                             res = ("split tile c=%d" % cur_[0][0][0] if False else "split tile c=%d" % cur_[0][0], "same sign" if same_ else "OPPOSITE", "both partners" if all(oks) else "PARTNER MISSING")
+                        mcl = "Q copy" if Cn == D0 else ("big Diamond parent of Q" if Cn in quads[D0].P else "OTHER")
                         st[("POST-DIAMOND split (EF-4)", kind, "s%2", s_ % 2, "Q c=12" if D0[0] == 12 else "Q c>12") + tuple(res if isinstance(res, tuple) else (res,))] += 1
+                        st[("POST-DIAMOND terminal, A_n class", mcl, kind)] += 1
                     if term == "Ford":
                         C_, P_, t_ = META[n]; pcs_ = pieces_of(C_, t_)
                         hold = [i for i, (c, sq) in enumerate(pcs_) if sqA & sq]
@@ -220,6 +241,8 @@ def main():
     G["Ford terminals witnessed (both T4 odd s and T5 even s)"] = any(k[4] == "T4" and k[6] == 1 for k in ford) and any(k[4] == "T5" and k[6] == 0 for k in ford)
     G["every Ford terminal splits"] = len(ford) > 0 and all(k[-1] == "two pieces (split)" for k in ford)
     G["every Ford split same-sign (and some witnessed)"] = st[("FORD split signs same", True)] > 0 and st[("FORD split signs same", False)] == 0
+    G["same-sign count equals the Ford-terminal count"] = st[("FORD split signs same", True)] == st[("terminal", "Ford")] > 0
+    G["non-terminal T5 rows witnessed (step 2 exercised)"] = st[("row", "T5")] > 0
     yd = {k: v for k, v in st.items() if k[0] == "Y_D exit"}
     G["Y_D exits witnessed: E1 and E2"] = any(str(k[3]).startswith("E1") for k in yd) and any(str(k[3]).startswith("E2") for k in yd)
     G["every E2 exit a pole"] = all(not str(k[3]).startswith("E2") or str(k[3]).endswith("pole") for k in yd)
@@ -228,10 +251,23 @@ def main():
     G["tower walk: A_j always a tower piece"] = st[("A_j is a tower piece", True)] > 0 and st[("A_j is a tower piece", False)] == 0
     dF = {k: v for k, v in st.items() if str(k[0]).startswith("DIAMOND-centred terminal, A_n = Ford")}
     G["Diamond-centred terminals with A_n = c4 Ford: witnessed, all split same-sign (11.21(b))"] = len(dF) > 0 and all(k[4] == "split" and k[5] == "same-sign" for k in dF)
+    for nm in ("N1 exactly one member holds both A-squares", "N2 A_j+1 inside A_j", "N3 members own the four squares at x once each",
+               "N4 first strict step: A_j+1 is a Def 9.3 piece of A_j"):
+        G[nm + " (all, witnessed)"] = st[(nm, True)] > 0 and st[(nm, False)] == 0
+    G["descent below every Diamond A_n: Diamonds then a same-sign c = 4 split (witnessed)"] = st[("DESCENT below Diamond A_n: Diamonds then c=4 Ford, same-sign split", True)] > 0 and st[("DESCENT below Diamond A_n: Diamonds then c=4 Ford, same-sign split", False)] == 0 and st[("DESCENT below Diamond A_n: A_n not on tower", True)] == 0
     pdk = [k for k in st if k[0] == "POST-DIAMOND split (EF-4)"]
     G["L24: post-Diamond splits witnessed, all c=4 same-sign with both (EF-4) partners"] = len(pdk) > 0 and all(k[5] == "split tile c=4" and k[6] == "same sign" and k[7] == "both partners" for k in pdk)
+    ncl = Counter()
+    for k in st:
+        if k[0] == "POST-DIAMOND terminal, A_n class": ncl[k[1]] += st[k]
+    print("  L24 post-Diamond terminals by A_n class:", dict(ncl), "total", sum(ncl.values()))
+    G["L24: A_n class is Q copy or big Diamond parent (no OTHER)"] = ncl["OTHER"] == 0 and sum(ncl.values()) > 0
+    if "--expect" in MUTFLAGS:
+        N_ = int(MUTFLAGS[MUTFLAGS.index("--expect") + 1])
+        G["L24: post-Diamond terminal total == %d" % N_] = sum(ncl.values()) == N_
     for g, v in G.items(): print("GATE", g, v)
     print("RESULT", "PASS" if all(G.values()) else "FAIL")
+    if not all(G.values()): sys.exit(1)
 
 if __name__ == "__main__":
     main()

@@ -1,6 +1,7 @@
-  ('affine fits verified at every k in range', True) 12
-  ('discrete data constant over k (circle labels of S_i, partner identity, member kinds)', True) 12
-  ('pattern', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', True) 12
+  ('affine fits verified at every k in range', True) 24
+  ('discrete data constant over k (circle labels of S_i, partner identity, member kinds)', True) 24
+  ('pattern', 'Q copy', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', True, "C3 partner object owns s_i' for all k >= 3", True) 12
+  ('pattern', 'big Diamond parent D_{k-1}', 'C1 ownership at x(k) for all k >= 3', True, 'C2 x(k) unique common vertex for all k >= 3', True, "C3 partner object owns s_i' for all k >= 3", True) 12
   ('shape gate: tile = odd L1 ball(k) about D/2', True) 22
-  GATES: patterns 12; shape True; non-vacuity True; mutant (x shifted) detected in every pattern True
+  GATES: patterns 24; shape True; non-vacuity True; mutant (x shifted) detected in every pattern True; C3 mutant (partner shifted) detected in every pattern True
 RESULT PASS

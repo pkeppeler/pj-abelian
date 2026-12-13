@@ -1,0 +1,5 @@
+non-circle Hessian classes (mod c -> c+1) with >= 2 patches across W = 3001, 4800, 7801: 50
+same Laplacian pattern up to translation: 50 ; DIFFERENT: 0
+control: excluded 39 pairs equivalent under integer harmonic quadratics / c -> -c
+control: 63 pairs of different Hessians with equal period box; 63 compare as different
+# RESULT PASS

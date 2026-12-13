@@ -4,6 +4,152 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:24Z (R25 fad36a2, L23 30046e6, L26 d5c5d20, L27 715aab6, L24 977954a merged at a747c7d)
+
+- **Post-Diamond (EF-4) tile part: PASS (R25 referee_26 sec. 10).**
+  - Status: proved for all k >= 2, given SHAPE, AFF, 11.22, DT1/DT2(b) and the F4(ii)/FD-ID inputs of Lemma 10.4. Certified on all 1,760 chain cases.
+  - Checks: reruns are byte-identical, R25's 5 mutants are killed, and fixes A1-A3, E2-E4 and T1-T3 are closed.
+  - Small fixes still open: a stale ef4chain log, scale-aware reporting for the T5 gate, and exit codes. R25 is retired.
+- **Where the Annals 10.3 re-proof now stands.** Every input on the path has a proof. What is still open is refereeing:
+  - FD-ID: R27, first half PASS WITH FIX, with the fixes applied;
+  - post-Diamond SLOPE: R28;
+  - consolidated (JC) and Theorem 10.1 step 1: R26, first half PASS WITH FIX;
+  - second SLOPE proof, 11.27: R27, after FD-ID.
+- **FD-ID errata made explicit (L23 30046e6).** Two Annals base errata are now listed as inputs: the unit value is Im z, not Im(z)/2, and the a-base is the corrected one.
+
+## 2026-12-13 23:22Z (L23 41c8b2e, L24 f87d46b merged at 03ec227)
+
+- **Second SLOPE proof, coverage gate (L23 11.27).** The 1,760 chain terminals (944 Q copy, 816 big parent) fall into 600 distinct cases. A new gate fails the run if any terminal of L23's own 12,304 chains has no enumerated case; at 1500 it passes.
+- **Case constancy as consumed by 11.27:** proved for the Q-copy class, and for the big-parent class once R25 passes L24 9f4d1da.
+- **FD-ID wording propagated (L24 f87d46b, R27 FIX 2/3).** LAP 13 now says "harmonic integer quadratic + integer affine", and the cert flags on FD-ID are removed. L24's status line wrongly says "R27 PASS WITH FIX" when R27 is only halfway through, so it is being corrected. L27 CH.md and L26 COMPARE.md get the same citation update.
+
+## 2026-12-13 23:21Z (L24 9f4d1da, R25 ede2ac6 merged at cfcaa1a)
+
+- **Lemma 10.4: PASS (R25 referee_26 sec. 9).** All fixes are closed and dcz3 reruns byte-identical. R25's mutants M1-M7 are caught; M8 is an equivalent mutant. Status: proved, given the cited Diamond model and the LAP 8.5 transfer.
+- **Post-Diamond (EF-4) tile part: L24 claims [proved for all k >= 2] (9f4d1da).**
+  - Inputs: SHAPE, AFF, 11.22, DT1/DT2(b) and Lemma 10.4's frame inputs.
+  - A1: positions are taken relative to Q's centroid, using translation invariance.
+  - A2: the partner clause C3 is now proved in z3 for all k, and a partner-shift mutant is caught.
+  - A3: the C(S_i) period-2 argument, from F4(ii).
+  - z3 proves C1/C2/C3 on 24/24 patterns. R25 is checking it (sec. 10).
+
+## 2026-12-13 23:21Z (L23 42e09fb, L32 c6ec5bd, R27 51c973e merged at 5ba40bf)
+
+- **Every patch pattern tested so far can be built from its Hessian alone (L32, prereg 168e292): PASS, interim.**
+  - Construction: LPS's obstacle form, the least integer u with Lap u <= 3 and u >= q_A + beta.x + gamma.
+  - Tangency points: 19/19 at 3001 and 38/38 at 4800 are constructed.
+  - Twins: 19/19 and 14/14 are constructed.
+  - The one Hessian (57/2) whose origin is still unidentified is also built.
+  - Controls: circle Hessians 30/30 with |P| = 1; the Lap <= 2 mutant 0/10.
+  - Open: at 3001, 11 Hessians have two candidate patterns (|P| = 2) and the construction does not say which the identity picks.
+  - Deviation: the divergence cap was lowered for speed, and L32 must show this cannot change any outcome.
+  - Still to run: the (V) gate, the internally-tangent family and 7801.
+  - If this holds, "patterns come from data" is reduced to a phase choice in 11 cases at 3001.
+- **FD-ID referee, first half (R27): PASS WITH FIX.**
+  - "Harmonic quadratic + affine" is enough for every consumer. The statement must add that (R, H) is common to the whole hierarchy (FIX 1), and LAP 13's "integer affine" wording is wrong for right-line Ford circles, though harmless there (FIX 2).
+  - Every cited Annals statement was checked against the arXiv v4 source; the cited numbers point at the right objects.
+  - An Annals erratum is now listed as an input: step 5's unit case fails with the printed unit value Im(z)/2.
+  - R27 also proves the uniqueness sentence after Annals 9.5.
+- **Second SLOPE proof extended to the big parent (L23 11.27).** Big-parent case: 600 checks pass, and the mutant is caught 540/720 times (the survivors are rows where A_C e = 0). The big-parent lift consumes L24's case constancy.
+
+## 2026-12-13 23:20Z (L24 5f646bf, R26 2c06ce3 merged at 551dc9c)
+
+- **Big-parent extension landed (L24 5f646bf).**
+  - ef4diam and ef4lift now admit both member classes: Q copy and big parent D_{k-1}, 24 patterns in all. z3 over k >= 3 proves C1/C2 on 24/24.
+  - ef4chain is rebuilt on pchain_check, with --expect 1760 = 944 + 816 and all 20 gates PASS at 1500.
+  - At 300 the run reports RESULT FAIL, caused only by a pchain_check gate that needs T5 rows, which do not exist below 300. R25 will rule on that gate.
+  - Theorem 10.3 is marked superseded as the route to (N1).
+  - R25's sec. 8 fixes A1 and A2 may still be open; R25 is doing the closing check.
+- **R26 on JC 2.52, steps 1-3: PASS WITH FIX.**
+  - F1: (FS)/N = 1 is reached via PCHAIN + CEN, not via Theorem 10.3, so it should be stated as a corollary for PROOFMAP N14. This agrees with R25's repair, arrived at independently.
+  - F2: the junction <=> rho-of-junction-face equivalence needs a citation (P4). R26's own gated check finds exactly 4 junctions per circle, up to 300.
+  - Step 3: (E) closes from tile + LAT + SLOPE + Lemma 0. The L steps are corroboration only, and Lemma 5.2 is to be added as cited.
+
+## 2026-12-13 23:19Z (L23 cab4ce5 + 699ab9c, R25 52a6faa merged at d41e4cd)
+
+- **Case constancy, LAP 14.10 (R25 referee_26 sec. 8).** The z3 encoding over symbolic k is genuine for every p and every k (PASS, 4 mutants killed). The 12-pattern table, however, has the same big-parent gap. As written, the result holds for all k only in the Q-copy class (944/1760).
+  - R25's 24-pattern extension passes at 1500.
+  - Fixes still to write:
+    - A1: AFF gives centres relative to Q's centroid, so translation invariance must be written out.
+    - A2: the C3 clause is dead code; the partner step exists only in prose.
+    - A3: the period-2 argument behind C(S_i) constancy.
+  - With these, 14.10 is proved for all k >= 2 given SHAPE, AFF, 11.22, DT1/DT2(b) and FD-ID.
+- **Second post-Diamond SLOPE proof (L23 REPORT 11.27).** It goes through the FD-ID closed form: by Lemma L1, the average gradient of g_k on a unit square is ((a+b)/2, (a-b)/2) + (1,0) when a <= -1. Its scope is the Q-copy case only, 300 splits. It is being extended to the big parent before R27 referees it, and neither proof's author has read the other.
+- **The big-parent scope gap has now been found by three independent sources:** R25 twice and L27 once. Every all-k claim on post-Diamond splits must cover U = D_{k-1}.
+
+## 2026-12-13 23:18Z (L27 344b6c5, L29 bb9fa1f merged at ebfe73b)
+
+- **Post-Diamond SLOPE, the last open cell of (EF-4), claimed proved for 2 <= k <= 26 (L27 PCHAIN sec. 9).** For all k it is proved given L24's case constancy (LAP 14.10, under R25).
+  - Part A, the proof: a formal forest on annals_odo's successor rule. F = e and tau(F) = A_C(e) hold on 1,176/1,176 instances, covering both roles (600 Q copies, 576 parents).
+  - All-k step: every chain step has rotation 0, so F is quadratic in k. It equals a constant at 25 points, so it equals it identically, given that the case is constant.
+  - Part B, a certificate on actual pieces: 1,760 splits and 3,520 partners, all exact.
+  - Mutants: all three exit 1.
+  - L27 found independently the same big-parent scope gap as R25 (816/1,760).
+  - New referee R28. L23's independent route to the same cell continues; neither line reads the other's.
+- **With this, every cell of (EF-4) has a proof claim.** Still to land:
+  - referee verdicts (R25 on 14.10, R28 on SLOPE, R27 on FD-ID, R26 on JC);
+  - the big-parent extension of 14.10.
+- **L29's 4800 identity-free pre-registration is committed (bb9fa1f)** before any run.
+
+## 2026-12-13 23:17Z (L29 0ee132b, L32 168e292 merged at eef2fda)
+
+- **A provable, near-tight lower bound for the exact grid (L29 Lemma 8, PIECES 3g).**
+  - Statement: any integer o that is recurrent satisfies o <= U*. Recurrent means every nonempty set A has a cell with Lap o >= deg_A, where deg_A counts neighbours inside A.
+  - Proof sketch, checked by me: take B = argmax(o - U*) > 0. On B, Lap o <= Lap U* - (neighbours outside B) <= deg_B - 1, so B is a forbidden set.
+  - A single Dhar burning pass decides recurrence. The repair (lower o by 1 on the unburnt set and repeat) ends at a recurrent function, so the bound uses no identity data.
+  - W = 600: floor(V) is not recurrent (904 cells unburnt). After 147 repair rounds (0.6 s) its gap to U* is mean 69, max 294, against roughly 3.6e4 for u_R. Exploratory: with this start the 600 solve reaches U* in 20M pops instead of 192M.
+  - Gates: U* and floor(u_R) - 1 pass at four sizes; 160/160 mutants above U* are rejected.
+  - Under R23. The 4800 identity-free run is pre-registered with a two-part criterion, and L29 expects part (2), pre-peel = U*, to fail. It runs after the current 4800 solve.
+- **Patterns from the Hessian alone (L32 prereg 168e292).** LPS's obstacle form: the least integer u with Lap u <= 3 and u >= q_A + beta.x + gamma. It is tested first on tangency and twin Hessians, with a positive control on circle Hessians and a Lap <= 2 mutant.
+
+## 2026-12-13 23:15Z (L24 0f950e6, R25 ee304ad merged at 28ba06a)
+
+- **Theorem 10.3 is a correct implication, but the main line cannot use it as cited (R25 referee_26 sec. 6).**
+  - The implication (P) + (B) => (FS) passes with fixes T1/T2.
+  - PROOFMAP N14 cited "(N1) via Theorem 10.3 with (P) from PCHAIN". PCHAIN does not prove L21's (P): it has no string-tile clause and no Omega-closure. So that route never discharged its hypothesis. This is a citation error in our own proof tree, caught by a referee.
+  - The repaired route is shorter: (N1) = Theorem 10.1 step 1 + PCHAIN (G')/(D')/(F') at junctions + CEN at the centre. Theorem 10.3 is marked superseded.
+  - Theorem 10.1 itself has no referee report. R25 read step 1 and found it sound. R26 now covers step 1 and the 8.7 N <= 1 argument.
+- **Post-Diamond (EF-4) tile part: scope gap found (R25 sec. 7.4).**
+  - In ef4chain 1500, 816 of the 1,760 post-Diamond terminals have A_n = the big Diamond parent D_{k-1}, not a Q copy. All 640 T5 cases are among them.
+  - L24's ef4diam skipped these cases. Its "proved k <= 26" covered 944/1760, and 14.10's z3-over-k proof covers the Q-copy case only.
+  - R25 extended the check to the big parent: +288 splits and +12 patterns, all PASS at 1500. With that extension, the label "certified for all, proved k <= 26 for the Q-copy case" is accurate. L24 is extending the proof.
+  - Also from R25: case constancy is not implied by affinity plus finitely many k, because the case predicates are LIA membership tests, not affine equalities. 14.10's symbolic-k z3 encoding is the right tool; R25 referees it next. ef4chain is an ungated old copy of pchain_check that exits 0 on FAIL, and L24 is fixing it.
+- **Lemma 10.4 fixes applied (L24 0f950e6).** New Lemma 10.4a (one-owner => not a tip). The real in-frame nesting replaces the tautological query. L_1 is computed, not hard-coded. A DC1 gate is added. R25's mutants: M1-M7 killed, M8 survives as expected.
+
+## 2026-12-13 23:14Z (R22 c677f92, L32 a62ef8f, L21 fb134d7, L29 293c6a7, L23 b66dce2 merged at 8bd8335)
+
+- **ROOT4: both parts independently re-derived (R22).** The base T3-T5 (517d62b) and 11.21(d) (c677f92) pass with R22's own code, which it wrote before reading L23's. All 24 partners exist. The mutant with a wrong c = 4 orientation fails (16 of 24 partners missing). The slope part was not re-derived.
+- **Missing circles (L32, prereg 6075d27): PASS. There are 6, not 9 (curvatures 36, 48, 50, 60, 78, 102), and none is a packing circle.** Each lies inside a packing circle and is internally tangent to it, which proves its absence because packing disks have disjoint interiors. Each is a rank-1 relative of its container, but the rank-1 pattern identity fails (5 FAIL, 1 VOID). The 7801 rerun is unchanged:
+  - tangency points: 96/96 fail the pre-registered test; det = c1 + c2 holds 96/96;
+  - "other": 17/18 are twins, and the exception lies in the internally tangent family.
+- **Pattern uniqueness:** all 50 multi-patch non-circle classes over 3001/4800/7801 give one pattern up to translation. The control passes 63/63. Hessians that differ by diag(1,-1) share a pattern, via the integer harmonic quadratic (X(X-1) - Y(Y-1))/2.
+- **Post-Diamond SLOPE: a second, independent route.** L23 uses FD-ID with the g_k closed form, checked as polynomial identities per pattern and parity. L27 keeps tau + AFF, and neither reads the other's work before committing.
+- **L29 lower bound plan:** Lemma C, a recurrent function is <= U*, certified by one Dhar burning pass. The proof is to be written out and refereed, and the 4800 run pre-registered.
+
+## 2026-12-13 23:12Z (R22 517d62b, L32 122b465, L21 cf97623 + b0a6aa9, L29 f877e36 + e1099cd, L24 76452fd, L23 66ad5e4 + e2b7122 merged at 4ab060c)
+
+- **FD-ID claimed proved (L23 REPORT 11.26).** The statement: the Annals sec. 9-10 odometer of every Ford or Diamond circle equals the explicit sec. 4 one, up to a quadratic with traceless Hessian plus an affine term. Until now it was certified only, on 948 circles to curvature 1500.
+  - It corrects R12 F4: "up to affine" is exact only in the base frame. Consumers use only Lap and eps/dev, so the harmonic quadratic does no harm, if that holds up.
+  - Proof: base frames via 9.6/9.7 and cited Annals statements; a transport lemma (Def. 9.3 is preserved iff tr H = 0); induction on curvature.
+  - Script: annals_fdid.py 1500 is prescriptive, 948/948. The mutant fails 948/948.
+  - Not refereed. New referee R27, in the full-network environment, checks the Annals citations against the arXiv source.
+- **Post-Diamond (EF-4) tile part claimed proved for all k >= 2 (L24 76452fd).** k = 2 by enumeration; k >= 3 by z3 over integer k, on 12 patterns. The per-pattern data are fitted as affine in k from k = 3, 4 and justified by AFF.
+  - Gates: shape 52/52, non-vacuity, and an x-shift mutant.
+  - Not refereed; R25 has it. The slope part stays open (L27).
+- **Consolidated (JC), JC 2.52 (L21 cf97623).** [proved] given its input table, with one open input: post-Diamond (EF-4). The CEN fixes from R22 are applied (b0a6aa9). New fresh referee R26 reads (JC) as a whole.
+- **ROOT4 base: independent PASS (R22 517d62b).** Re-derived from the definitions before reading L23's script. T3, T4 and T5 hold 24/24; both controls fail. Limitation: the roots cannot catch a sign slip in Z (harmless here). Input: annals_odo's c = 4 tiles. R22 is retired.
+- **Exact grid, identity-free W = 600 run (L29): SUCCESS as pre-registered.** The pre-peel least solution equals U* on all 135,000 cells, with 0 peel rounds. It was the first and only run under that prereg.
+  - Hessians come from the continuum map, and patterns from the construction (48/48). The start is the proved bound floor(u_R) - 1.
+  - Identity-informed inputs remain, as disclosed: L14 BASE/fill constants, and K/delta/block/minpiece chosen after earlier scans. Label: "no identity data consumed at solve time; settings tuned on earlier identities". R23 is refereeing it.
+  - At 4800 the same standard is blocked: from u_R the gap is about 0.1 L^2 per cell. The missing piece is a provable near-tight lower bound, now L29's next wall.
+- **Non-circle Hessians (L32 122b465).**
+  - Pre-registered: the rank-1-limit hypothesis FAILS, 38/38 at 4800 and 19/19 at 3001. The gates are clean and the positive control passes.
+  - Exploratory and exact, not yet a construction:
+    - a tangency point behaves as a degenerate circle: det Lambda = c1 + c2, and (c1 + c2) t is integral;
+    - 33/34 "other" Hessians are negative-radius twins A_C - r_C I of packing circles;
+    - one Hessian, (1/19, 113/57, -24/19), is unexplained.
+  - Next: build odometers for both, with pre-registration.
+
 ## 2026-12-13 23:09Z (L27 b48e089, R22 91fd9f5, L29 529a417, R23 8bd7abe, R25 6290faa merged at ca854e1)
 
 - **(EF-4) status (L27 PCHAIN sec. 8).** Tile part: proved everywhere. Lattice clause: L23 11.24, proved and refereed (R20), and it is exactly what JC 2.27 consumes. Slope: proved given (S-inst) at all chain terminals and the centre. One open cell: post-Diamond SLOPE. L27 is taking the tau + AFF route.

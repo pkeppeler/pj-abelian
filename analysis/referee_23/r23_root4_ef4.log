@@ -1,0 +1,10 @@
+roots: [((4, (1, 4)), [1, 0, 1]), ((4, (7, 4)), [1, 1, 0])]
+   ('U kind', 'Q copy') 24
+   ('partner exists', 'member itself') 16
+   ('partner exists', 'piece of a member') 8
+   line member: excluded 40
+   no unique common vertex (out of scope) 8
+   opposite-sign split 12
+   same-sign split 12
+GATE non-vacuity (2 roots, touching instances, same-sign splits examined): True
+RESULT PASS
