@@ -14,7 +14,7 @@ Hypotheses (H*) and steps (S*) checked (overlap case, Q nonempty):
   H4' (Claim c.isolatetwin, full form): every square sharing a VERTEX with Q lies in T_1^+ cup T_1^-.
       Annals claims it only in the general case; recorded per case type, not required.
   S1  the edges of the cycle dQ with outside square in A (label +) form ONE arc (so exactly 2 label changes);
-  S2  the two label-change vertices form one rho-orbit, and the centre 0 is in int Q;
+  S2  the two label-change vertices form one rho-orbit; rho T_1^+ = T_1^- (rho = rotation about cent T_0 = 0);
   S3  X is contained in the set of label-change vertices (so |X| <= 2);  also recorded: |X| = 2.
 Shape lemmas for the degenerate cases (S-ford, S-diamond):
   ford     (a parent is a line): T_0 is a q x q block of squares; T_1^+- are q1 x q1 blocks at two opposite corners,
@@ -127,6 +127,9 @@ def run(K):
         if any(not pinchfree_disc(Tp) for (lab, sg, Tp) in subs): fails.append(("H0", tag)); continue
         T1 = {sg: Tp for (lab, sg, Tp) in subs if lab == 1}
         c1 = nd.P[0][0]; c4 = 2 * sum(p[0] for p in nd.P) - nd.c
+        if len(T1) == 2 and frozenset((-q[0], -q[1]) for q in T1["+"]) != T1["-"]:
+            fails.append(("rho T_1^+ != T_1^-", tag)); continue
+        if len(T1) == 2: st["rho T_1^+ = T_1^- checked"] += 1
         Q = (T1["+"] & T1["-"]) if len(T1) == 2 else frozenset()
         own = Counter(q for (lab, sg, Tp) in subs for q in Tp)
         if {q for q, n in own.items() if n > 1} != set(Q): fails.append(("H2", tag)); continue
@@ -148,9 +151,6 @@ def run(K):
         if len(ch) != 2: fails.append(("S1 + edges not one arc", tag, len(ch))); continue
         a, b = ch
         if (a[0] + b[0], a[1] + b[1]) != (0, 0): fails.append(("S2 not a rho-orbit", tag))
-        inQ = G.interior_boundary(Q)[0]
-        if not ((0, 0) in inQ or (0, 0) in Q or any((0, 0) == ((s[0] + t[0]) // 2, (s[1] + t[1]) // 2) for s in Q for t in Q)):
-            fails.append(("S2 centre not in int Q", tag))
         Z = G.interior_boundary(T0)[0]
         Fs = set()
         for (l_, s_, Tp) in subs: Fs |= G.interior_boundary(Tp)[0]

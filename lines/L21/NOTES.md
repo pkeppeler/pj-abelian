@@ -39,3 +39,13 @@ outside the repo (not committed).
 - Checked what L21 uses: P1, P2, Lemma L use no Laplacian property. Single-tile G4/G5 (referee 8 + P1) need only
   the lower bound Lap >= 3 - k - 1[cent] at W points, plus the sec. 9 restriction (ambient Lap = copy pattern).
   Neither the upper bound nor exact value is used. Sections added to P1 and P3 write-ups.
+
+### Referee 9 (audit of P1, docs/referee_9.md): verdict PASS; fixes F1-F7 applied
+- F1/F2: Ford shape lemma rewritten orientation-free from Lemma 5.1 (axis-parallel orthogonal vectors), no use of
+  Annals' p.fordlattice proof (which has a sign typo: v_13 = +q_1) or of the sec. 5 symmetry reduction. Diamond
+  orientations other than Annals' stay [cited] + [cert].
+- F3: T1 for unit/Ford/diamond C_1, C_4 from the shape lemmas; ρT_1^+ = T_1^- via uniqueness of tiles up to
+  translation. F4: c.isolatetwin's exception is vacuous in the general case. F6: "Either works" removed; Annals'
+  inference in c.applytop is a fixable slip. F7: one-line justifications added.
+- F5: dropped the vacuous "centre in int Q" test; both certificates now assert ρT_1^+ = T_1^- directly. Rerun to
+  1500: counts unchanged (see logs).
