@@ -1,0 +1,14 @@
+   FD split step on the tower (phi) False | R higher | LS True 25616
+   FD split step on the tower (phi) False | R none (exits outside every ancestor) | LS True 41872
+   FD split step on the tower (phi) False | R parent | LS True 51680
+   FD split step on the tower (phi) True | R higher | LS False 2296
+   FD split step on the tower (phi) True | R higher | LS True 23480
+   FD split step on the tower (phi) True | R none (exits outside every ancestor) | LS False 9040
+   FD split step on the tower (phi) True | R none (exits outside every ancestor) | LS True 8736
+   SUMMARY phi False | LS True 119168
+   SUMMARY phi True | LS False 11336
+   SUMMARY phi True | LS True 32216
+LS failure ('LS failure with phi', (28, (49, 20)), 'x', (-3, 2), 'P', (4, (7, 4)), 2, 'chain', [((9, (17, 6)), 1), ((28, (49, 20)), 0)], 'vals', (-1, 1))
+LS failure ('LS failure with phi', (28, (49, 20)), 'x', (-3, 2), 'P', (1, (1, 0)), 3, 'chain', [((4, (7, 4)), 2), ((9, (17, 6)), 1), ((28, (49, 20)), 0)], 'vals', (-1, 1))
+LS failure ('LS failure with phi', (28, (49, 20)), 'x', (-3, 1), 'P', (1, (1, 0)), 3, 'chain', [((4, (7, 4)), 2), ((9, (17, 6)), 1), ((28, (49, 20)), 0)], 'vals', (-1, 1))
+K = 300 DMAX = 3 time 39.7s

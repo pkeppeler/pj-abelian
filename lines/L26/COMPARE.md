@@ -28,12 +28,12 @@ label (or a refereed project result); **[conjecture]** = not proved.
 - It does give an exact identity (F0) that removes most of SE and part of SG:
   - SE is a statement about the values Lap g(x), plus a local sign at the remaining "two-exit" points.
   - At the unknown points U + Λ, SE is the same statement as (LB), not an independent input.
-- What remains is a **sign** statement: u_P >= 0 at a neighbour one step off T(P). The obstruction to it is concrete
-  (sec. 4.2). The same local data (integer values, the zero set, the Laplacians of g and of G_P, the flux identity) occur:
-  - at SG corners, where the values are (0, 0);
-  - at interior seam corners of the same shape, where they are (-1, +1).
-  The only difference is whether x lies on the web of C0 or on an interior seam. That is chain/quasi-periodicity
-  information, not comparison information.
+- What remains is a **sign** statement (LS): u_P >= 0 at a neighbour one step off T(P).
+- **LS is pinned down (sec. 6).** It holds at every two-exit configuration without an "FD split step" on P's
+  ancestor chain at x: 119,168 of 119,168 to c = 300, 0 conflicts. Every failure (11,336) has such a step.
+- **Under that predicate, LS follows from SG and MT0** [proved reduction]. So the analytic core is SG (+ MT0) alone.
+- **Obstruction (sec. 4.2).** At a split seam end of a Ford tile, the local data a comparison argument sees match an
+  SG configuration, yet the values are (-1, +1). So the sign needs genericity, which comparison does not see.
 
 ## 1. Setup
 
@@ -174,7 +174,7 @@ The other two kinds:
 
 So SG reduces to one sign: u_S >= 0 at the exits outside T.
 
-### 3.5 SG at generic and at Ford/Diamond tiles: where genericity enters
+### 3.4 SG at generic and at Ford/Diamond tiles: where genericity enters
 
 `cmp_sg.py 300` (log `cmp_sg_300.log`) runs F0 on every SG configuration of every tile T_C with 1 < c <= 300,
 **FD tiles included**. W holds for FD circles (Lemmas 4.2, 4.6 + FD-ID), so F0 applies there too.
@@ -194,7 +194,7 @@ F0 holds at all 25,544 configurations, FD included.
 What this shows:
 - **One-owner clause, one exit: [proved]** at every tile (sec. 3.3). Genericity is not needed.
 - **One-owner clause, corner:** it holds at FD tiles too. A proof of the corner case must NOT use genericity. The
-  obstruction of sec. 4.2 (the depth-2 sibling twin) is what it must get past.
+  obstruction of sec. 4.2 is what it must get past.
 - **Split clause.** Let z_in be the exit inside T: the first vertex of ∂T past the seam end, in T(S') \ T(S).
   - F0 gives u_S(y) = -u_S(z_in), and u_S(z_in) = G_S(z_in) - G_S'(z_in), a pair difference of the two subtiles
     of T at a point of T. So **the split clause ⟺ G_S(z_in) = G_S'(z_in)** [proved equivalence].
@@ -203,7 +203,7 @@ What this shows:
   - Given MT0 (u_S >= 0 on T), the split clause ⟺ u_S(z_in) <= 0, an upper bound on a pair difference at one
     boundary point. Genericity must enter here and nowhere else in SG.
 
-### 3.4 The integer maximum principle
+### 3.5 The integer maximum principle
 
 **Lemma C [cited, lines/L16/NOTES.md sec. 4.4, proved there].** For finite Y with outer vertex boundary ∂Y: if
 2 + Lap v <= 3 on Y and o is recurrent on Y (no nonempty A ⊂ Y with 2 + Lap o(p) < deg_A(p) for all p ∈ A), then
@@ -291,39 +291,37 @@ E-down moves MT0 to ∂T0 ∪ U and cannot move it further:
   - (ii) u_P = 0 on T(P);
   - (iii) Lap g and Lap G_P off U + Λ (so also F0);
   - (iv) recurrence, i.e. Prop. E.
-- **Explicit configuration [cert] (`cmp_cousin.py`, GHOST lines).** Take C0 = (28, 49+20i) and x = (3, 0) (L24
-  coordinates). Here x is interior to T0, inside the C = 9 subtile S9 = (9, 17+6i), where:
-  - P is the depth-2 unit piece (1, 1) owning the SW square at x;
-  - a C = 4 sibling piece owns the other three squares.
+- **Explicit configuration [cert] (`cmp_cousin.py`, GHOST lines; checked directly).** Take C0 = (28, 49+20i) and
+  x = (3, 0) (L24 coordinates).
+  - x ∈ ∂T0: T0 owns the NW and SW squares at x. Both lie in the depth-1 subtile S9 = (9, 17+6i), a **Ford** circle.
+  - S9's decomposition splits them: a C = 4 piece owns NW, the unit piece P = (1, 1) owns SW. So x is a split seam
+    end on ∂S9 = ∂T0.
+  - P's two exits are x + e1 = (4, 0), outside T0, and x + e2 = (3, 1), in the C = 4 piece.
   At this x:
-  - Lap g(x) = 1 (x is a k = 2 point of S9's own decomposition);
-  - Lap G_P(x) = 1;
-  - u_P = 0 at x, x - e1 and x - e2 (T(P));
-  - u_P at the two exits x + e1, x + e2 is **{-1, +1}**.
-  This is exactly the local picture of an SG corner: S owns one square at x ∈ ∂T, Lap g(x) = Lap G_S(x) = 1, two
-  exits, sum 0. At the SG corners the values are (0, 0) (2,944 of 2,944 to c = 150).
-- Counts:
-  - "one-square corner of a piece at a point with Lap g = 1": depth-2 pieces give (-1, +1) at 912 points and (0, 0) at
-    7,504 (c <= 150);
-  - every depth-0 and depth-1 corner gives (0, 0).
-- Both functions satisfy (i)-(iv). Prop. E holds for every u_P, and E1 finds no finite level-set components for any
-  of them.
-- **Conclusion.** No argument built only from (i)-(iv) at and around x can prove SG at corners, or (LS) at two-exit
-  seam ends. It would prove the false (0, 0) at the depth-2 configuration too.
+  - Lap g(x) = 1 (web) and Lap G_P(x) = 1;
+  - u_P = 0 on T(P);
+  - u_P at the two exits is **(-1 outside T0, +1 inside)**.
+  Every local datum (i)-(iii) is that of a generic SG split or corner configuration, where the values are 0
+  (2,944 of 2,944 one-square corners at depth 0-1 to c = 150, and all 1,152 generic splits to c = 300).
+- Counts: one-square corners at points with Lap g = 1 give (-1, +1) at 912 points (all at depth 2) and (0, 0) at
+  7,504 depth-2 points (c <= 150). Every depth-0 and depth-1 corner gives (0, 0).
+- Both kinds of functions satisfy (i)-(iv). Prop. E holds for every u_P, and E1 finds no finite level-set component
+  for any of them.
+- **Conclusion.** No argument built only from (i)-(iv) at and around x can prove SG at corners/splits, or (LS) at
+  two-exit seam ends. It would also prove the false value 0 at the configuration above.
 
-What separates the two configurations is not analytic:
-- at an SG corner, the other three squares belong to a **different tile** across the web, and g is glued across it
-  by quasi-periodicity (Lemma 10.1);
-- in the counterexample they belong to a **sibling** inside the same tile.
+What separates the two configurations is not analytic. The ancestor at which x is a split seam end is a Ford/Diamond
+tile in the counterexample, and generic at the SG configurations. This is L24's FD failure of SG's split clause
+(-1 for one of the two subtiles), transported down one level. Sec. 6 certifies that it is the only source of
+failure.
 
-A proof of the sign must therefore use cross-tile information, through Lemma 10.1, (M)-type chains or boundary
-strings. That is exactly the configuration where L24's induction stalls (LAP.md sec. 8, "a seam of one tile ending
-where an adjacent tile sits").
+A proof of the sign must therefore use the genericity of the tile whose decomposition splits at x. In practice that
+means its explicit structure: L24's symbolic FD table, or the Annals gluing with non-FD parents. The Laplacian
+cannot see it.
 
-The same split appears in L24's own data:
-- F holds for L/R/S pairs and fails for cousin pairs (`pairsall_200.log`);
-- MT0 holds at depth 1 and fails at depth 2 (`mt0deep_100.log`).
-The sign is a property of the hierarchy level and the adjacency type, invisible to the Laplacian.
+(Correction to the first version of this section, af578a5: there the configuration was described as an interior
+seam point with a sibling owning three squares. A direct check shows x is on ∂T0 and the decisive feature is the
+Ford split one level down.)
 
 ### 4.3 Why the maximum principle cannot pin 0 versus 1
 
@@ -349,22 +347,89 @@ So comparison is circular here in the precise sense that every fence passes thro
 2. **SG needs only its two-exit cases** (corner and split), and those are the same sign. One-exit SG is [proved].
 3. **MT0 reduces to ∂T0 ∪ U** (c4 = 0, given R, K2). On ∂T0 it is again the split-SG sign.
 
-So the analytic core of H(c), as far as comparison can see, is **one sign statement: u_P >= 0 at a neighbour one step
-off T(P), at points where T(P) has a convex corner (two exits).** It holds for depth-0 and depth-1 pieces and fails
-for depth-2 pieces inside a tile (sec. 4.2). Its proof needs cross-tile (quasi-periodicity / chain) information.
+So the analytic core of H(c), as far as comparison can see, is **one sign statement, LS: u_P >= 0 at the exits of a
+two-exit point.**
+- Sec. 6 reduces LS (off FD split steps) to SG + MT0 on the ancestor chain.
+- The core is therefore SG on generic tiles plus MT0, with the FD steps handled by L24's explicit table.
 
 Inputs used above: W(C0) and W(C') (given (M), FD-ID); K2 (chain existence, L25); IH (R12 F10); Def. 9.3 restriction
 [cited, `d.O0`]; Lemma 10.1 [cited, `l.periodic`]; L21's Mass Lemma (H connected) [cited, refereed R12 sec. 1.8];
 Lemma C (L16) [proved there]; R(C) [cert] / [conjecture].
 
-## 6. Files
+## 6. LS pinned down: the separating predicate and the reduction to SG + MT0
+
+**Configurations.** P is a piece of depth >= 1 (to depth 3, around T0, generic C0). x ∈ T(P) has exactly two exits
+(neighbours of x not in T(P)). LS(P, x) means u_P >= 0 at both exits. This class contains the SG corners and splits,
+the SE two-exit points, and the sec. 4.2 configuration.
+
+**Predicate φ(P, x) (local: it reads only the squares at x, the exits, and the ancestor chain of P).** Let
+P = Q_0, Q_1, Q_2, ... be the ancestors, up to the level-0 tile, stopping below the first ancestor whose footprint
+contains both exits. φ holds iff some step Q_j → Q_{j+1} in this range is an **FD split step**:
+- Q_{j+1}'s circle is Ford or Diamond;
+- Q_j owns only part of Q_{j+1}'s squares at x;
+- some exit lies outside T(Q_{j+1}).
+
+**[cert]** `cmp_ls.py 300 3` (log `cmp_ls_300.log`; also 150):
+
+| φ | LS holds | LS fails |
+|---|---|---|
+| false | 119,168 | **0** |
+| true | 32,216 | 11,336 |
+
+So ¬φ ⟹ LS with no conflict. φ is necessary for failure but not sufficient. At an FD split only one of the two
+subtiles gets -1 (L24), and which one is a property of the explicit FD odometer, not of ownership. The separating
+data are local: radius 1 around x, plus the chain of ancestors at x. So this is **not** the unbounded-radius negative
+that killed the automata.
+
+**Proposition LS-red [proved].** Let P, x be as above with ¬φ(P, x), and z an exit. Let Q_m be the first ancestor
+with z ∈ T(Q_m) (or the level-0 tile if none). Assume:
+- SG (both clauses) for each generic tile Q_{j+1}, j < m - 1, and the one-owner clause for FD ones;
+- MT0 for the circle of Q_m.
+Then u_P(z) >= 0.
+
+*Proof.*
+1. Telescope:
+   u_P(z) = Σ_{j=0}^{m-2} (G_{Q_j} - G_{Q_{j+1}})(z) + (G_{Q_{m-1}} - G_{Q_m})(z) + u_{Q_m}(z).
+2. The last term is 0:
+   - if z ∈ T(Q_m), because G_{Q_m} = g on T(Q_m);
+   - if Q_m is a level-0 tile, because G = g on all of Z^2 for level-0 tiles (Lemma 10.1).
+3. The terms j <= m - 2 vanish. For such j, z ∉ T(Q_{j+1}) and x ∈ ∂T(Q_{j+1}), and Q_j is a subtile of Q_{j+1}
+   owning some of its squares at x. This is an SG configuration for the tile Q_{j+1}: Q_j and Q_{j+1} carry their
+   global extensions G by affine transport of the canonical tile and its subodometer. So the term is 0:
+   - by SG's one-owner clause if Q_j owns all of Q_{j+1}'s squares at x;
+   - by its split clause otherwise. Then Q_{j+1} is generic by ¬φ, since an FD split step needs an exit outside
+     T(Q_{j+1}), and z is one.
+4. The term j = m - 1 is >= 0. z ∈ T(Q_m), Q_{m-1} is a subtile of Q_m, and MT0 for Q_m's circle, transported, gives
+   G_{Q_{m-1}} >= G_{Q_m} on T(Q_m).
+   - When Q_m is the level-0 tile, j = m - 1 is either this MT0 step (z ∈ T0) or another SG step (z outside every
+     ancestor); either way it is >= 0. ∎
+
+**Consequences.**
+- **SE two-exit [reduced].** At seam ends with ¬φ, SE-i and SE-ii follow from F0, the Lap g values, SG and MT0.
+- **With sec. 3.2, SE is no longer an input of H(c).** It is a consequence of SG + MT0 + Lemma 10.3 values, except at
+  configurations with an FD split step. There the deviation is shifted by L24's explicit FD ε (L21's tower lemma
+  says the same from the decomposition side).
+- **Circularity.** At the top step (Q_m or Q_{j+1} a level-0 tile T0 + λ), LS for pieces of C0 uses SG and MT0 for
+  C0 itself, not only for smaller circles. So H(c) must carry SG and MT0 at the current circle, proved before SE is
+  used.
+
+**Item 2 (prove LS under the predicate).** LS-red is the proof modulo SG and MT0. Comparison adds nothing beyond it:
+- Prop. E (no finite level-set components) **is** proved from recurrence via Lemma C (sec. 3.5, E-up/E-down; both
+  directions for pair differences). So E1/E2 are consequences of R(C), as asked.
+- But E is satisfied equally by the failing FD configurations (sec. 4.2). So it cannot force the sign once φ is
+  false. ¬φ is a statement about which ancestors are FD, which no Laplacian-level identity encodes.
+- What remains is SG on generic tiles (the split clause genuinely needs genericity, sec. 3.4) and MT0 (reduced to
+  ∂T0 ∪ U by E-down, and on ∂T0 to the split sign).
+
+## 7. Files
 
 | file | what | log |
 |---|---|---|
 | `cmp_test.py K [MARG]` | N1 superharmonicity, N2 recurrence (patterns, g on int T0), N3 sign/size of u_S on T0, ∂T0, U and one step outside, N4 superlevel component of the junction exit | `cmp_test_300.log`, `cmp_test_600.log` |
 | `cmp_extremum.py K [MARG]` | E1 finite level-set components of u_S, E2 of G_S - G_S', T1 tightness on ∂T0 and at U | `cmp_extremum_300.log` |
 | `cmp_flux.py K [DMAX]` | Lemma F0 at every seam end of L24's `seamend.py` enumeration and every SG configuration of `sginherit.py`; tables of sec. 3.2-3.3 | `cmp_flux_300.log` |
-| `cmp_sg.py K` | F0 at every SG configuration, generic and FD tiles (sec. 3.5) | `cmp_sg_300.log` |
+| `cmp_sg.py K` | F0 at every SG configuration, generic and FD tiles (sec. 3.4) | `cmp_sg_300.log` |
+| `cmp_ls.py K [DMAX]` | LS at every two-exit configuration; the predicate φ (FD split step on the ancestor chain); sec. 6 | `cmp_ls_300.log` |
 | `cmp_recur.py K` | the naive "isolated defects" criterion for R(C) (fails: P = -2 occurs, adjacent P <= 0 points everywhere) | `cmp_recur_300.log` |
 | `cmp_cousin.py K [DMAX]` | GHOST: u_P at the two exits of one-square corners (the sec. 4.2 configuration); pair table for cousins | `cmp_cousin_150.log` |
 
