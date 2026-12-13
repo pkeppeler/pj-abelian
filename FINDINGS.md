@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 23:22Z (L23 41c8b2e, L24 f87d46b merged at 03ec227)
+
+- **Second SLOPE proof, coverage gate (L23 11.27).** The 1,760 chain terminals (944 Q copy, 816 big parent) fall into 600 distinct cases. A new gate fails the run if any terminal of L23's own 12,304 chains has no enumerated case; at 1500 it passes.
+- **Case constancy as consumed by 11.27:** proved for the Q-copy class, and for the big-parent class once R25 passes L24 9f4d1da.
+- **FD-ID wording propagated (L24 f87d46b, R27 FIX 2/3).** LAP 13 now says "harmonic integer quadratic + integer affine", and the cert flags on FD-ID are removed. L24's status line wrongly says "R27 PASS WITH FIX" when R27 is only halfway through, so it is being corrected. L27 CH.md and L26 COMPARE.md get the same citation update.
+
 ## 2026-12-13 23:21Z (L24 9f4d1da, R25 ede2ac6 merged at cfcaa1a)
 
 - **Lemma 10.4: PASS (R25 referee_26 sec. 9).** All fixes are closed and dcz3 reruns byte-identical. R25's mutants M1-M7 are caught; M8 is an equivalent mutant. Status: proved, given the cited Diamond model and the LAP 8.5 transfer.
