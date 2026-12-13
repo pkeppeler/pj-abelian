@@ -1,0 +1,13 @@
+   ('opposite-sign', 'L* pair exists') 504
+   ('opposite-sign', 'L* pair exists', 'circle c=1') 144
+   ('opposite-sign', 'L* pair exists', 'circle c=16') 48
+   ('opposite-sign', 'L* pair exists', 'circle c=25') 64
+   ('opposite-sign', 'L* pair exists', 'circle c=36') 24
+   ('opposite-sign', 'L* pair exists', 'circle c=4') 64
+   ('opposite-sign', 'L* pair exists', 'circle c=49') 48
+   ('opposite-sign', 'L* pair exists', 'circle c=64') 16
+   ('opposite-sign', 'L* pair exists', 'circle c=81') 16
+   ('opposite-sign', 'L* pair exists', 'circle c=9') 80
+   ('opposite-sign', 'no L* pair') 4
+   ('same-sign', 'no L* pair') 508
+RESULT PASS
