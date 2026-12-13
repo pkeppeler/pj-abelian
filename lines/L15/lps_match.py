@@ -37,7 +37,7 @@ def classify(A):
         a, c, b = C[0][0], C[0][1], C[1][1]
         if b == 0 and a > 0 and (1 / a).denominator == 1:
             q2 = int(1 / a); q = int(round(q2 ** 0.5))
-            if q * q == q2 and (c * q).denominator == 1:
+            if q * q == q2 and (c * q).denominator == 1 and __import__("math").gcd(int(c * q), q) == 1:
                 out.append(("ford", (int(c * q), q), M))
         for k in range(1, 60):
             if (a, c, b) == (Fr(k, 2 * (k + 1)), Fr(1, 2), Fr(1 - k, 2 * k)):
@@ -152,7 +152,19 @@ def main():
         if not cls:
             continue
         seen[P.A] = True
-        y0, x0 = P.seed
+        # compare on the torus: the patch's own periodic Laplacian pattern (from its fundamental box at the seed)
+        la, lb, ld = P.lat
+        sy, sx = P.seed
+        pat = {}
+        for i_ in range(la):
+            for j_ in range(ld):
+                r_, c_ = sy + i_, sx + j_
+                q_ = r_ % la; kk = (r_ - q_) // la
+                pat[(q_, (c_ - kk * lb) % ld)] = e(r_, c_)
+        def eP(r_, c_, la=la, lb=lb, ld=ld, pat=pat):
+            q_ = r_ % la; kk = (r_ - q_) // la
+            return pat[(q_, (c_ - kk * lb) % ld)]
+        y0, x0 = 0, 0
         found = None
         for kind, param, M in cls:
             if kind == "ford":
@@ -174,7 +186,7 @@ def main():
             for s in shifts:
                 def eo(x):
                     v = M @ np.array([x[0] + s[0], x[1] + s[1]])
-                    return e(y0 + int(v[1]), x0 + int(v[0]))
+                    return eP(y0 + int(v[1]), x0 + int(v[0]))
                 if all(eo(x) == eL[x] for x in box):
                     found = (kind, param, M.tolist(), s); break
             if found: break

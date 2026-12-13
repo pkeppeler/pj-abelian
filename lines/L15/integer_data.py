@@ -85,7 +85,8 @@ def collect(Ws, smin):
 def main():
     Ws = [int(x) for x in sys.argv[1].split(",")]; smin = int(sys.argv[2]) if len(sys.argv) > 2 else 2000
     rows = collect(Ws, smin)
-    with open(os.path.join(HERE, "results", "integer_data.csv"), "w", newline="") as f:
+    import gzip
+    with gzip.open(os.path.join(HERE, "results", "integer_data.csv.gz"), "wt", newline="") as f:
         w = csv.writer(f)
         w.writerow(["W", "piece", "patch_id", "cells_quarter", "A", "beta_x", "beta_y", "gamma", "dbeta_x", "dbeta_y", "shift_x", "shift_y", "xi", "eta"])
         for r in rows:

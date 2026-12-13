@@ -122,7 +122,8 @@ def main():
         A = [Fr(x) for x in k]
         byab[(A[0], A[1], A[2] - (A[2].numerator // A[2].denominator))].add(v["canon"])
     print("Hessian classes mod c -> c+1:", len(byab), " with >1 distinct canonical pattern:", sum(1 for s in byab.values() if len(s) > 1))
-    with open(os.path.join(HERE, "results", "patterns.json"), "w") as f:
+    import gzip
+    with gzip.open(os.path.join(HERE, "results", "patterns.json.gz"), "wt") as f:
         json.dump(dict(widths=Ws, stats=dict(stats), catalogue=sorted(cat.values(), key=lambda v: -v["cells"])), f, indent=0)
 
 
