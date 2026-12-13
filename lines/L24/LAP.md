@@ -577,20 +577,29 @@ list above. [cert] `fdtable.py 400`. ∎
 in the sec. 4 normalisation. They are statements about the sec. 9-10 objects (g_C, T_0, the Def. 9.3 subtiles and their
 global extensions G_S). The transfer has three steps.
 
-1. *Orbit [cited].* Every Ford or Diamond circle C of the sec. 9-10 construction is σ(C°), where:
-   - C° is a base circle: the Ford circle C_pq of Lemma 4.1, or the Diamond circle C_k of Lemma 4.5;
-   - σ is a word in the four band-packing symmetries of sec. 5.3 (z ↦ -z, z ↦ z̄, z ↦ z + 2c, z ↦ z + 2ci).
+1. *Orbit [cited].* Every Ford or Diamond circle C of the sec. 9-10 construction is σ(C°), where C° is a base
+   circle (the Ford circle C_pq of Lemma 4.1, or the Diamond circle C_k of Lemma 4.5) and σ is a word in sec. 5.3
+   symmetries. **Which symmetries are used (R14 sec. 11 (b)):**
+   - *Diamond: only ρ: z ↦ -z and the shifts z ↦ z + 2c, z ↦ z + 2ci.* Conjugation is not needed. The two Diamond
+     chains are related by ρ plus a shift. Example, c = 12: -(17 + 12i) + 24 + 24i = 7 + 12i, i.e. ρ then the shift
+     by 2c(1 + i). The equivariance of Def. 9.3 under ρ is L23 REPORT 10.4: T_{ρC} = i T_C, and h_{ρC} = h_C ∘ R^{-1}
+     with R the 90-degree rotation. Its sketch is [proved], with one item listed there as not written: the forest of
+     B_{-1} is the image of B_0's with the same base data up to sign. The shifts add the harmonic h_w.
+   - *Ford:* the Ford shape lemma is orientation-free (L21 P1, F1/F2: proved from Def. 7.1 and Lemma 5.1). For the
+     odometer transfer, I have not checked here whether ρ and the shifts reach every Ford circle from the Lemma 4.1
+     circles C_pq (0 < p < q). If conjugation z ↦ z̄ is needed for some Ford circles, the Ford transfer inherits L23
+     10.4's gap: the equivariance under conjugation is not written. The Diamond transfer does not use conjugation.
 
-   Annals uses this when it "extends the results of sec. 4 to the orbit" (sec. 5.3) and again when it "rotates the
-   parents and possibly conjugates" at the start of the sec. 9 induction. It is asserted there, not proved.
-   [cert] L23 (every Ford/Diamond patch matches Lemma 4.1/4.6 up to symmetry, 725/725) and L21 P1 (Diamond circles
-   in non-Annals orientations: [cited] + [cert] to 1500).
+   Annals uses this reduction when it "extends the results of sec. 4 to the orbit" (sec. 5.3) and again when it
+   "rotates the parents and possibly conjugates" at the start of the sec. 9 induction. It is asserted there, not
+   proved. [cert] L23 (every Ford/Diamond patch matches Lemma 4.1/4.6 up to symmetry, 725/725) and L21 P1 (Diamond
+   circles in non-Annals orientations: [cited] + [cert] to 1500).
 2. *Equivariance [cited] and FD-ID [cited, implicit; cert].*
    - Each generator σ comes with a symmetry R_σ of the square grid. R_σ is linear, maps Z^2 to Z^2 and unit squares
      to unit squares.
    - It also comes with one integer quadratic h_σ, the same for every circle:
      - shifts: h_σ = h_w of sec. 5.3, since A_{σC} - A_C = [[a, b], [b, -a]] does not depend on c;
-     - reflections: h_σ = 0.
+     - ρ: h_σ = 0, with R_σ the 90-degree rotation (L23 10.4).
    - With these, σ carries the construction of C onto that of σC:
      - T(σC) = R_σ T(C) + s;
      - the subtiles of σC are the images of the subtiles of C, with parents σ(C_i);
@@ -665,21 +674,28 @@ Proof. Work in the sec. 4 normalisation. The computations are in `diamondsg.py` 
   - the exit direction;
   - x1 mod 2 and k mod 2;
   - for both evaluations: the rule index, the sign of z1, and the parity of z1 - z2.
-- *Each key is a polynomial identity.*
-  - Within a key, x2 = k ± (r + k - |x1|) with the signs fixed, so x, y and every evaluation point z are affine in
-    (x1, k).
-  - The closed form |z1|(|z1|-1)/2 - ⌊(z1 - z2)^2/4⌋ then has a fixed sign and parity, so it is a polynomial.
-  - The rule terms a(k)·z + b(k) have degree <= 2.
-  - For a diamond owner the affine terms are the constants above, so dev = G_S(y) - g_k(y) has total degree <= 2 in
-    (x1, k).
-  - For a unit owner, the fitted slope is a difference of g_k values (degree <= 2 in k), multiplied by y, so dev has
-    degree <= 3.
-  - On the parity sublattice x1 = 2m + e1, k = 2n + e2, a polynomial of degree d in (x1, k) is a polynomial of
-    degree d in (m, n).
+- *Each key is a polynomial identity: degree bookkeeping (R14 sec. 11 (a)).* Write dev = G_S(y) - g_k(y), where
+  G_S(y) = f_S(y - t_S) + al_S·y + b_S. Each term, as a function of (x1, k) on one key:
+  1. *Positions.* x2 = k ± (r + k - |x1|) with the signs fixed, so x, y and every evaluation point z are affine in
+     (x1, k): degree 1.
+  2. *Closed form.* At z, |z1|(|z1|-1)/2 - ⌊(z1 - z2)^2/4⌋ has a fixed sign of z1 and a fixed parity of z1 - z2. It
+     is therefore (|z1|^2 - |z1|)/2 - ((z1 - z2)^2 - par)/4: degree 2.
+  3. *Rule term.* g(z + v) = g(z) + a(k)·z + b(k), with a(k) of degree 1 and b(k) of degree 2, so a(k)·z + b(k) has
+     degree 2. This covers both g_k(y) and f_S(y - t_S) (rules of T_{k-1}).
+  4. *Owner's fitted affine part (al_S, b_S).*
+     - Diamond owners: al_S, b_S are the constants (0, 0, 0) for D_lo and (1, -1, 1) for D_hi (the identities
+       above), so al_S·y + b_S has degree 1.
+     - Unit owners: the fit points are the vertices of the unit square, affine in k (lower-left corners (k-1, k),
+       (k-1, k-1), (-k, k), (-k, k-1)), with fixed sign of x1 and fixed x1 - x2. So al_S = differences of
+       g_k - f_U at those points has degree 2 in k, and b_S = (value) - al_S·p0 has degree 3. Then al_S·y has degree 3.
+  5. Total: dev has degree <= 2 on diamond-owned keys and <= 3 on unit-owned keys. A polynomial of degree d in
+     (x1, k) is a polynomial of degree d in (m, n) on the parity sublattice x1 = 2m + e1, k = 2n + e2. On a 1-D key
+     (x1 = αk + β) it is a polynomial of degree <= d in n alone.
+  This bookkeeping is the one place the degree bounds are stated; the vanishing step uses exactly these.
 - *Vanishing.*
   - 2-D keys: all 32 are diamond-owned, and dev = 0 on a 3x3 grid of (m, n) (`diamondsg.py`, exact). So dev ≡ 0.
-  - 1-D keys: x1 = αk + β at every occurrence, for all k [machine-proved: P6], and dev = 0 at >= 4 values of n. So
-    dev ≡ 0.
+  - 1-D keys: x1 = αk + β at every occurrence, for all k [machine-proved: P6], and dev = 0 at >= 4 values of n
+    (degree <= 3 suffices for unit owners; diamond-owned 1-D keys need only 3). So dev ≡ 0.
   - Early keys (120, seen only at k <= 7): they occur at no k >= 8 [machine-proved: P5], and every occurrence was
     computed exactly.
 - *Completeness of the key list [machine-proved: P4].* For every k >= 2, every (corner, exit) pair, and every owner,
