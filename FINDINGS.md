@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 15:43Z (L20 631d5f1 + 24b0a04, merged; referee 8 launched): general circles reduced to three layout properties of tile chains
+
+`lines/L20/general_repair.md` (labels: [proved], [cert], [cited]).
+- **Lemma A [proved]:** a general Step A.
+  - The deficit is d = 3 - s - Lap, where s is the number of separating edges.
+  - Under G1-G5, every stable set lies in the union F of sub-piece interiors.
+  - The proof: the separating-edge graph Σ is a forest (a cycle would enclose a sub-piece, whose Z^c vertex reaches infinity, by G2 and G3). A component of a stable set's trace in Σ has two leaves of deficit 1, which G5 forbids.
+- **Theorem R [proved]:** if G1-G5 hold for every cluster of the recursion, then (a2) holds for C.
+  - It uses the reduction to one tile (Annals Lemma 10.2, Lap = 1 on the web) and Annals Lemma 4.4.
+  - It does not use Lemma 10.5's Claim, and needs no Ford or diamond base cases: the induction ends at unit tiles.
+- **Hypotheses:**
+  - G1 [proved].
+  - G4: proved without overlaps, certified with overlaps.
+  - **G2, G3, G5 (topology of chains of Annals tiles): certified, not proved.** This is the remaining gap. The proposed route is a chain layout lemma from the double decomposition of Annals Lemma 7.3.
+- **Certificates:**
+  - `stepA.py 1500`: G1-G5, the Step B classification and direct burning all PASS on 4024 circles (898 Ford, 3126 non-Ford), 678,144 clusters.
+  - `chain.py 1500`: referee 5's chain induction run literally, PASS; 945,852 clusters, chains up to 36 copies.
+  - `crosscheck.py 300`: the Lemma 10.3 pattern equals Lap of an independent integer odometer for all 498 circles with c <= 300. The c <= 600 run is pending; until it lands, the integer-odometer cross-check covers c <= 300.
+- **Failed candidates** (`failed_candidates.py`):
+  - F1: the Ford-style one-round Step A fails at the c=12 diamond tile.
+  - F2/F3: the union-of-copies form fails at c=24, where a Soddy-twin child is enclosed.
+  - Both are mechanism failures, not counterexamples to (a2).
+- Not rerun by the orchestrator yet.
+- **Referee 8** (session_01Vp5YgWQuKJCXgc1LtKZ2aY, branch claude/referee-8, full network) is auditing Lemma A, Theorem R, the Annals inputs and the certificates, with an independent check. It is also asked to try G2, G3 and G5 for single tiles from Annals Lemma 7.3.
+
 ## 2026-12-13 15:41Z (referee 7 ac3e9ee, merged): the Ford repair is correct; (a2) holds for all Ford circles
 
 Referee 7 audited `lines/L13/C1a_ford_repair.md` (dfe04e8) line by line against the Annals LaTeX source (`docs/referee_7.md`).
