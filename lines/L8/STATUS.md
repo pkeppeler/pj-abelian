@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 837 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3780 shard theorems: 3560 generated test instances (3513 at M4 plus 47 for per-triangle avoidance), the 9 pieces, the S1-S4 relations, covering and assembly (shards, separate CI job `instances`). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 882 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3899 shard theorems: 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering and the two assemblies (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -10,6 +10,9 @@ https://github.com/pkeppeler/pj-abelian/actions/runs/49001691537 (commit 2d64445
 
 Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
 statement carries an explicit hypothesis that is not proved here.
+
+**L28 certificates** (`SandpileL8/L28Certs.lean`, default target): source `lines/L28/lean/L28Certs.lean` at commit
+1b67278 (data to W = 3002), compiled unchanged; details and checks in `L28CERTS.md`.
 
 Local setup note: the GitHub API is gated in this session, so elan cannot resolve toolchains itself. The
 Lean v4.21.0 release tarball was downloaded directly and linked with `elan toolchain link`. CI uses plain elan.
@@ -298,7 +301,48 @@ definitions of the objects (`zY`, `hexY` = L10 Thm 5's hexagon, the containers, 
 `unit_rho`; it does not include the identification of `InU` with the polygon's interior ("valid fan ⇒ winding 1", the
 note below) nor the paper step from S1-S4 to contact injectivity (II). Axioms: `[propext, Classical.choice, Quot.sound]`.
 
-### Note: the winding lemma (requested by the orchestrator; NOT formalised)
+### Lemma Y (ii)/(iii) on the real set (`YWedge.lean`, `YLemmaY.lean`, `YLBridge.lean`, `YL/`, `YLAssemble.lean`): proved
+
+**`lemmaYTheorem : LemmaYTheorem` states:** for every `r > 0`, `0 < q < 1` with `RealParam r q` there are fan choices
+(the same as for `yStrictTheorem`) such that `YStrict` holds **and** `LemmaY` holds: `U_L ⊆ U_P`, `U_R ⊆ U_P`,
+`conv(hexY) ⊆ U_P` (ii), and `U_L`, `U_R`, `conv(hexY)` have pairwise disjoint interiors (iii); `U_*` is `InU` of the
+fan, `conv(hexY)` is Mathlib's `convexHull` of the six vertices of the fill hexagon `Z`. Hypotheses: none beyond
+`RealParam`; same object definitions as `yStrictTheorem`. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+**How (no winding number, no angles).**
+* `fan_cover` (`YWedge.lean`): for a strictly positive fan with strictly positive wrap, every point is in `U`, or in a
+  closed sector strictly beyond its outer edge (`E_i`), or in the closed exterior wedge `W`. Key step `not_all_pos`:
+  cyclically positive directions are not contained in an open half-plane `{d | cross(u, d) > 0}`, since
+  `dot(u, d)/cross(u, d)` strictly decreases along the cycle. This is the covering half of the winding lemma; the
+  disjointness half (W1) and the three-arc test are not used.
+* `subset_InU_of_certs`: a convex piece with a witness point `c`, separated from every closed `E_i` and from `W` by a
+  line functional `≥ 0` on the piece and `> 0` at `c`, lies in `U` (points near `c` avoid all regions, so are in `U` by
+  `fan_cover`; `U` is closed, `isClosed_InU`). `lf_nonpos_E/W`: the script's region certificates (vertex plus
+  recession-direction inequalities, `cands_region` "d" tests) bound the functional on the whole closed region.
+* Pieces are `Hull τ` (intersection of the closed half-planes of line functionals nonnegative on the vertex list `τ`;
+  contains `convexHull` and every fan triangle on `τ`); the witness is the centroid of a strictly oriented vertex triple
+  and `lf_pos_c3` (Cramer) gives `f(c) > 0` from the vertex inequalities once the line has two distinct points.
+* (iii): two pieces on opposite closed sides of a line through two distinct points; the union of all pairwise
+  intersections lies in finitely many lines, closed with empty interior (`interior_iUnion_empty`), hence
+  `interior U_A ∩ interior U_B = ∅` (`interior_inter_empty_of_sep`, `fans_disjoint`, `piece_fan_disjoint`).
+* Distinct line points: every certificate line is an edge of a strictly oriented triangle (child fan triangle, or a
+  parent region's boundary, both from strict fan validity) or an edge of `Z`. For `Z`: 54 new strict test instances
+  `orient(Z_i, Z_(i+1), Z_(i+2)) < 0` on all 9 pieces (`YT/TZ*.lean`, `tools/checker/m5_zstrict.py`); `Z` is strictly
+  convex (clockwise) on every piece, so `Λ_Y ≠ 0` there.
+
+**Certificates used.** All 1210 Lemma Y relations that `ystrict_proof.py` re-certifies on the real pieces: 798
+containment (660 half-plane, 138 edge-line; no "line through two arbitrary named points" fallback) and 412
+disjointness (all edge-of-piece lines); 3 relations are split into dyadic boxes (case split on `s`, `w` in the
+generated proof). Every test is an existing kernel-checked instance (`YT/`). Generated by
+`tools/checker/m5_ly_emit.py` (`YL/L*.lean`, `ly*_ii_*`, `ly*_iii_*`) and `m5_ly_assemble.py` (`YLAssemble.lean`).
+
+### Note: the winding lemma (superseded: only the covering half is needed, proved without angles in `YWedge.lean`)
+
+**W1 (winding number exactly 1, i.e. the sectors have disjoint interiors) is NOT formalised and is not needed for
+Lemma Y (ii)/(iii)**: containment uses only the covering half (`fan_cover`), disjointness only separating lines. The
+nondegeneracy of each piece `τ` is an explicit hypothesis of `sepCert_of` (`0 < orient p q r` for a vertex triple of
+`τ`), discharged per piece and per parameter point by strict kernel tests (child fan triangles: the fan-validity
+instances; `Z`: `YT/TZ*.lean`). The text below is the original analysis, kept for the record.
 
 **Statement needed.** For a fan `(v; V_0, ..., V_m)` with every `orient(v, V_i, V_(i+1)) > 0`, `orient(v, V_m, V_0) > 0`
 and the three-arc test: (W1) the closed sectors `C_i = {x : orient(v, V_i, x) ≥ 0, orient(v, V_(i+1), x) ≤ 0}` and the
