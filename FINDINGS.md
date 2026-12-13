@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 22:00Z (R16 88ec96e, L27 1f61d13; merged 269a473; L32 started)
+
+- **R16 on L24 LAP 14.3.**
+  - (1) Reduction: PASS WITH FIX. q-block is established for every A, and (S) => (B-F) is exact. (B-F) => (S) holds only for the weaker (S'): no interior vertex of a non-line side with consecutive outside squares in two different single-owned pieces. FIX: (B-F) <=> (S'); (S) => (S'); (S) [cert]. The data satisfy (S), 0/2400.
+  - (2) Side table: PASS, independent (own code on annals_odo only). The 808 change vertices equal R16's own junction set point for point.
+  - (3) c4line: PASS.
+- **L27 deeper Y_D (W2 10.14): settled by the chain argument at every depth.**
+  - Transfer walks A_j down A's tower. No Diamond lies below a Ford piece, and generic pieces are never terminal members, so the chain reaches Y_D, then exits by E1 or E2 (a pole, by DT1).
+  - Data to 1500: 12,304 chains and 24,816 steps; Y_D at depths 0-3 in 1768 rows, all reached; E1 96, E2 1672, all poles; no split tips.
+  - Needs DT2(b) extended: the overlap face goes to the T5 face of the opposite sign (cert 600).
+  - 10.13 is now a separate second proof for DDU/DUg/DDg. Its "Q_0 is Diamond" is [cert 560/560].
+- **Diamond entry is now proved given:**
+  - DT1 for all k (L27 is writing it out);
+  - DT2(b) extended (cert 600; given to the new line L32);
+  - the bases (11.15, W2 sec. 7 / L24 10.4).
+- **L32 started** (session_01Vp5YgVHeyHRYedH2KCDZQ6): DT2(b) as a P1-type sympy identity table via rho(f) ≡ x - t_X mod L_Q, with VAL against annals_succ_unit 600 and ydeep 1500.
+- **R16 next:** referee L21 JC 2.46 (Lemma C and the Y-centred matcher).
+- **Orchestrator reruns:**
+  - L24 c4sides and c4line 300/600: IDENTICAL.
+  - R16 r17_germ 300 and r17_r1step2 300/600: IDENTICAL apart from the provenance header.
+  - ydeep, r17_c4sides and the L27/L21/L24 batch are running.
+
 ## 2026-12-13 21:58Z (L27 0cc9301, R15 6869b01, L24 ad70445, L21 fa02e2c; merged f6c19df): even-s T4 rows covered for JC; Dgg chains clean
 
 - **L21 Lemma C (JC 2.46) [proved given 6.1-EDGE at level Q, (F2), r2_sym, H_Z].**
