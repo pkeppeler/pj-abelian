@@ -18,6 +18,9 @@ Status after referee_24 (R23):
   - Every component of {F_v < U*} reaches the sink (Lemma 6).
   - The Dhar peel takes any admissible grid to U* (Lemma 7).
   - The least solution is unique (Corollary 5), so integer data are outputs of least action, not inputs.
+* **[cert] W = 600, identity-free (sec. 3f):** continuum map + patterns from LPS's construction + the proved start
+  u_R + a fixed rule (K = 3, delta = 3, block = 32). The pre-peel least solution is the identity on every cell. The only
+  identity-informed input is L14's continuum constants.
 * **[cert] W = 600:** domains from the continuum, K = 2, delta = 3. The least solution, from the proved bound u_R, is
   the identity on every cell, and all 29 sub-patches come out with exact (beta, gamma). Reproduced from a clean copy.
   K and delta were chosen with U* in view.
@@ -508,7 +511,7 @@ Reading:
 * Next variant [planned]: generated slopes plus their M_A neighbours within one step, which should cover the splits
   at a small fraction of the window's cost.
 
-## 3e. Pattern catalogue from LPS's construction (`gen_catalog.py`, `PREREG_catalog.md`, `results/gen_catalog_*.txt`) [cert]
+## 3e. Patterns from LPS's construction (`gen_catalog.py`, `PREREG_catalog.md`, `results/gen_catalog_*.txt`) [cert]
 
 * Generator: L23's annals_odo.py (Def. 9.3 odometers plus global_check), read-only, with its own checks passing.
 * Comparison: the sandpile Laplacian pattern on Z^2 / Lambda, generated vs the data catalogue's integer function,
@@ -521,10 +524,19 @@ Reading:
 | W = 7801 (used at 4800), K = 400 | 468 | 468 | identity (or -identity) | 43.23% | 43.97% | 11.70% | 0.956% | 0.110% | 0.032% |
 
 Percentages are shares of all patch cells (W = 7801: 17.78M).
+* **Scope (referee_24 sec. 11):**
+  - In this table the Hessian LIST comes from the data catalogue; only the PATTERNS come from the construction.
+  - The compared share is the circle share only: 22.6% (600) and 43.2% (7801). Unit circles and the band (77.4% /
+    55.7%) are integer quadratics and were never compared.
+  - Curvature-4 patterns are fixed by the lattice once their multiset is given, so they match by construction: 4 of
+    9 rows at 600, and 22 of 468 rows (about 26% of the circle cell weight) at 7801. The real evidence therefore
+    covers about 74% of the circle cells at 7801.
+  - The identity-free run below takes the list from the continuum as well.
 * **SUCCESS at both catalogues:** every circle Hessian matches exactly, in one common orientation.
   - Mirror Hessians (b, a, c) are reached through the swap X <-> Y, because annals_odo enumerates one side.
   - Integer-Hessian pieces (unit circles, band) are exact quadratics and trivially generated.
-* **Generated: 98.90% of patch cells at 7801 (100% at 600).**
+* **Patterns available from the construction for 98.90% of patch cells at 7801 (100% at 600).** Of this, 43.2% / 22.6%
+  are compared circle patterns, and the rest are integer quadratics.
 * **Still from data:**
   - tangency-point Hessians (radius 0, e.g. (1, 1, -7/11), (0, 2, -7/12); 0.956%), whose patterns are not unique (L15);
   - non-circle "other" Hessians (0.110%, e.g. (5/4, 143/192, -7/16));
@@ -563,6 +575,32 @@ Percentages are shares of all patch cells (W = 7801: 17.78M).
 * So the three contacts of the Farey child are carried by different sub-patches, offset by an integer (21) in the
   constant, and a generator that asks one version for all three conditions finds none.
 * This is the same phenomenon as the missing split versions on the side wall.
+
+## 3f. Identity-free run (`idfree.py`, `PREREG_idfree.md`, `results/idfree_runs.jsonl`) [cert, W = 600]
+
+What goes in:
+* No identity, no segmentation and no V before the solve.
+* Hessian list: the continuum map's pieces (>= 200 cells), each Hessian rationalized and checked exact.
+* Patterns and integer functions: from LPS's construction (gencat: annals_odo for circles, integer quadratics).
+* Bounds by a rule fixed beforehand: K = 3, delta = 3, block = 32.
+* Start: the proved lower bound floor(u_R) - 1.
+* The one identity-informed input left is L14's continuum BASE/fill constants (see PREREG_idfree.md).
+
+Result:
+* All 48 continuum Hessians were generated (39 circles, 9 integer quadratics), so 48 pieces have domains.
+* 49,826 versions, 6.27M version values; 54.4% free cells.
+* **The PRE-PEEL least solution equals U* (brute-force identity) on all 135,000 quarter cells.** The peel did nothing
+  (0 rounds).
+* Pre-registered success: MET.
+* Cost: 192,081,414 worklist pops and a 31.7 s solve, against 225,527,416 pops and about 11 s for the tuned run. The
+  catalogue takes 3.5 s.
+
+Cost at 4800 with the proved start:
+* From u_R the gap U* - u_R is about 0.1 L^2, about 2e6 per cell. From V it is at most about 0.28 L, about 1.3e3.
+* The bulk passes and worklist work grow with that gap, so the identity-free 4800 run would be roughly 10^2-10^3 times
+  the 2.4 h V-start run. That is not feasible here.
+* What would make it feasible is a PROVABLE lower bound close to U*, e.g. a certified subsolution built from the
+  continuum. Not available yet.
 
 ## 4. Answer to the first question, and what extra information is needed
 

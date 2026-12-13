@@ -15,11 +15,19 @@ import segment as S
 sys.path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../L15"))
 from inspect_patches import lps_lattice_hnf
 
-W = int(sys.argv[1]); K = int(sys.argv[3]); OUT = sys.argv[4]
-spec = importlib.util.spec_from_file_location("ao", sys.argv[2]); ao = importlib.util.module_from_spec(spec)
-sys.argv = [sys.argv[0]]; spec.loader.exec_module(ao)
+ao = quads = None; K = None; units = {}; stats = __import__("collections").Counter(); built = {}; keys = {}
 t0 = time.time()
-quads = ao.enumerate_quads(K); units = {}; stats = __import__("collections").Counter(); built = {}
+
+
+def init(annals_path, K_):
+    """load L23's annals_odo.py (read-only) and enumerate the band packing's circles up to curvature K_."""
+    global ao, quads, K
+    K = K_
+    spec = importlib.util.spec_from_file_location("ao", annals_path); ao = importlib.util.module_from_spec(spec)
+    argv = sys.argv; sys.argv = [argv[0]]; spec.loader.exec_module(ao); sys.argv = argv
+    quads = ao.enumerate_quads(K)
+    keys.clear()
+    for C in quads: keys.setdefault((C[0], C[1][0]), []).append(C)
 def get(C):
     if C[0] == 0: return None
     if C[0] == 1:
@@ -36,10 +44,6 @@ def odo(C):
     lap, g = ao.global_check(q, stats, fd)
     built[C] = (dict(q.h), q.nb)
     return built[C]
-keys = {}
-for C in quads: keys.setdefault((C[0], C[1][0]), []).append(C)
-
-
 def extend(h, nb, box):
     """values of the global odometer on every point of box (set), from T0 values h and the 6 translations nb."""
     g = dict(h); todo = list(h)
@@ -103,6 +107,8 @@ def generate(A):
 
 
 if __name__ == "__main__":
+    W = int(sys.argv[1]); OUT = sys.argv[4]
+    init(sys.argv[2], int(sys.argv[3]))
     pats = segmentation(W)["pats"]
     As = sorted({tuple(P.A) for P in pats}, key=lambda A: (A[0] + A[1], A))
     out = {}; report = []
