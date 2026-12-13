@@ -1672,3 +1672,45 @@ symbolically for a Farey triple; that looks routine but is not done.
 - Slot 1 ⟹ c4 = 0 [proved].
 - c4 = 0 [proved by z3, given L1-L3 (cert)].
 - c4 > 0 [cert only]; AFF per series does not close it (unbounded series count); the open lemma is stated above.
+
+### 2.42 L1-L3 derived from L23's Ford frame equivariance: c4 = 0 proved outright (orchestrator suggestion 1)
+
+`c4z_derive.py` (log `c4z_derive.log`, RESULT PASS) is a sympy script. It copies five helpers from L23's
+`annals_fordframe.py` at 93a6d88 and marks them in the file; nothing in lines/L23 is modified.
+
+**Setting [proved by construction].**
+- A c4 = 0 circle X is the child of a Ford circle C (size n = q1 + q2, q1 > q2 >= 1, line L) that replaces C's line
+  slot.
+- My stored slots are annals_odo's `enumerate_quads` slots, because L24's build_all calls it. A child of rotation r
+  has parents (C, A[1], A[2]) and vectors (b21 - i b32, b32, b13 + i b32).
+
+**STORED.** A Ford circle's stored slot 1 holds its larger Ford parent.
+- For q >= 4 this is FE's CL premise, L23 11.16 [cited, proved there].
+- For q = 3 it is the finite base [cert]. Data: "P1 den = max" holds for 568/568 blocks.
+- So only two role placements occur: line in slot 2 (FE class "mirror") or line in slot 3 ("cw").
+
+**Checks.** Each one runs for L = (±1, 0) and both placements. C's vectors come from FE: g_C(p54(q1, q2)).
+- **(L1) [proved, 4 cases].** X's six Def. 7.1 pieces are placed at s (v_kj - i v_kj)/2. Under one D4 map g_X they
+  equal the canonical boxes of c4z3.py, with a = X's slot-2 size and b = X's slot-3 size.
+  - g_X = z for L = (1,0) and g_X = -iz for L = (-1,0). These are exactly the two D4 classes the data showed (0 and
+    3).
+  - The six squares fill the tile: total area 2(n² + a² + b²) = c(X) by Descartes with c4 = 0 [proved].
+- **(L2) [proved, 12 cases].** Take any Ford block B with the same line, own sizes r1 > r2, and either stored
+  placement. Apply g_X to B's signed level-2 pieces. The result is fcz3's layout mapped by the transpose (line in
+  B's slot 2) or by z -> iz (line in slot 3), with {E1, E3} one sign. This includes B = C (T1).
+- **(L3) [proved, combinatorial, 8 cases].**
+  - T1: C's line is in slot 3 iff a > b.
+  - T2/T3 with m > o: B is the parent of C's quadruple, and C replaced B's (m - o)-parent. B's line is in slot 3 iff
+    o < m - o (B in X's slot 2), or iff o > m - o (B in slot 3). Checked for both placements of B and both orders of
+    o and m - o.
+- **Not covered by FE.** These remain [cert, finite]:
+  - Ford blocks of size 2, which have c = 4 (FE needs c > 4). Their layout is four unit squares, D4-symmetric
+    (c4z_layout: all four D4 matches).
+  - The q = 3 base of STORED.
+
+**Consequence.** Item 4 on c4 = 0 (sec. 2.41: BF, JUN, CEN) is [proved], given:
+- L23 11.16 FE (proved there), and through it Def. 7.1 / Lemma 5.1;
+- two finite base checks (size-2 blocks, and q = 3 for STORED).
+
+c4z_layout.py stays as corroboration, and its rules agree with the derivation. The c4z3.py header now records the
+fcz3 provenance: L24 28bcd18.

@@ -1,5 +1,9 @@
 r"""L21 c4z3.py (JC.md sec. 2.41): item 4, the (B) base clauses for the c4 = 0 family, machine-proved with z3 for all
-a, b >= 1 (a != b), in the style of L24's fcz3.py (whose block layout is copied, not imported).
+a, b >= 1 (a != b), in the style of L24's fcz3.py (whose block layout is copied, not imported; copied from
+lines/L24/fcz3.py at L24 commit 28bcd18).
+INPUTS L1-L3 below: [proved] in c4z_derive.py (JC.md sec. 2.42) from L23's Ford frame equivariance (REPORT 11.16,
+proved there), for Ford blocks of size >= 3; size-2 Ford blocks (q1 = q2 = 1, D4-symmetric layout) and the stored-slot
+base q = 3 are finite [cert]. They were first certified on data (c4z_layout.py, kept as corroboration).
 
 INPUT LAYOUT (canonical frame; [cert] 108/108 c4 = 0 circles to 600, see sec. 2.41 and c4z_layout data): X generic with
 c4(X) = 0 has parents of denominators n = a + b (slot 1), a (slot 2), b (slot 3) (Farey triple, b or a may be 1 = unit).
