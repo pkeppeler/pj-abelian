@@ -244,7 +244,9 @@ The R-step case analysis also shows why decomposing the member with FEWER square
 A unit pair that is admissible is L\* (S needs a parent relation, R needs c > 1), so DIAG' ends at an L\* pair or at
 the stop rule. Termination: c(A) + c(B) drops at each step.
 
-[cert] `k2proof.py 1500` logs every step by case and kind of D (log `k2proof_1500.log`, "DIAG case" lines).
+[cert] `k2proof.py 1500` (clean rerun of ef52455, PASS, 135,032 K2 points) logs every step by case and kind of D:
+E1 generic 80,368 / Ford 54,952 / Diamond 152; E2 generic 2,738 / Ford 5,244; SPLIT Diamond 1,054 / Ford 3,176 /
+**generic 0**. All SPLIT steps at Ford pieces were admissible (the (DF) certificate).
 
 ## 3. K2
 
@@ -355,8 +357,9 @@ proper pieces of tiles of T0 + Lambda containing x, covers Nbar(x), with x on a 
 No DIAG, no Lemma 9.6, no BS, no (DF). The previous route (sec. 4.1 of the earlier version: 3-1 points via BS + DIAG)
 is superseded; Lemma BS (proved, sec. 6 of the file history) is kept below only as a fact about tiles.
 
-**Certificate.** `mproof.py 1500` (log `mproof_1500.log`) follows this section literally on all 3076 generic circles
-<= 1500 and all ∂T0 vertices: at every seam point the bordering squares lie in string pieces of one L\*-class and
+**Certificate.** Rerun from a clean `git archive` of ef52455. `mproof.py 1500` (log `mproof_1500.log`, PASS) follows
+this section literally on all 3076 generic circles <= 1500 and all 459,792 ∂T0 vertices: 2-2 seam points 203,696
+(c_i > 1) + 30,856 (c_i = 1); 3-1 seam points 162,288 + 44,496; triple points 18,456. At all of them: at every seam point the bordering squares lie in string pieces of one L\*-class and
 include an opposite pair; at every triple point a non-unit direction gives a diagonal string pair. `u_check.py 1500`
 checks the c_i = 1 bordering statement along whole seams (1184 seams, 55,472 squares). `strings.py 600` records the
 stronger "ALL" form.
