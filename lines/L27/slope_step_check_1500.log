@@ -1,0 +1,33 @@
+   ('circle-circle', "E'") 7612
+   ('circle-circle', '5.1a') 7612
+   ('circle-circle', '5.1b') 7612
+   ('circle-circle', '5.1d') 7612
+   ('circle-circle', 'pairs') 7612
+   ('circle-line', "E'") 824
+   ('circle-line', '5.1a') 824
+   ('circle-line', '5.1b') 824
+   ('circle-line', '5.1d') 824
+   ('circle-line', 'pairs') 824
+   ('circle-unit', "E'") 1306
+   ('circle-unit', '5.1a') 1306
+   ('circle-unit', '5.1b') 1306
+   ('circle-unit', '5.1d') 1306
+   ('circle-unit', 'pairs') 1306
+   ('unit-circle', "E'") 1306
+   ('unit-circle', '5.1a') 1306
+   ('unit-circle', '5.1b') 1306
+   ('unit-circle', '5.1d') 1306
+   ('unit-circle', 'pairs') 1306
+   ('unit-line', "E'") 74
+   ('unit-line', '5.1a') 74
+   ('unit-line', '5.1b') 74
+   ('unit-line', '5.1d') 74
+   ('unit-line', 'pairs') 74
+   ('unit-unit step vectors', (-1, -1)) 26
+   ('unit-unit step vectors', (1, -1)) 26
+   ('unit-unit', "E'") 52
+   ('unit-unit', '5.1a') 52
+   ('unit-unit', '5.1b') 52
+   ('unit-unit', '5.1d') 52
+   ('unit-unit', 'pairs') 52
+RESULT PASS
