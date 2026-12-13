@@ -14,12 +14,12 @@ For each L in {(1,0), (-1,0)} and each of those 2 placements of C's Annals roles
 vi0 = g_C(p54(q1, q2)) in those roles):
  (L1) X's six level-1 pieces at Def. 7.1 offsets s (v_kj - i v_kj)/2 (sizes n, and C's other two parents) equal, after
       ONE D4 map g_X, the canonical boxes of c4z3.py (a = X slot-2 size, b = slot-3 size).  [sympy identities]
- (L2) every Ford block B of X (C itself; or a Ford parent of C with ANY stored role placement, own sizes r1 > r2, same
+ (L2) every Ford block B of X (C itself; or a Ford parent of C in either of the two STORED placements (line in slot 2 or 3), own sizes r1 > r2, same
       L): g_X applied to B's own Def. 7.1 level-2 pieces (signed) is fcz3's layout mapped by the transpose if B's line
       is in B's stored slot 2, by the quarter turn z -> i z if in slot 3, with {E1, E3} one sign.  [sympy identities]
  (L3) T1: C's line is in slot 3 iff a > b. T2/T3 with m > o: B (the q1-circle of C) is the parent of C's quadruple, C
       replaced B's (m - o)-parent; B's line is in slot 3 iff o < m - o (B in X's slot 2) or o > m - o (B in slot 3).
-      [combinatorial: all role placements of B, both orders of o, m - o]
+      [combinatorial: both STORED placements of B, both orders of o, m - o]
 Usage: python3 c4z_derive.py"""
 import itertools, sympy as sp
 
