@@ -4,6 +4,42 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:12Z (L24 28bcd18, L26 27ab3d2/d38568e, L30 7c5d7e0; merged b334a81): (B) Ford clause corrected; (P) PASS to 600; rim failures ~L^1.72
+
+**L24: a correction.** The base clause of LAP Theorem 10.3 as first stated, "(B) A Ford => x is a same-sign seam end of A", is
+**false**. To c = 600 there are 216 junction towers with A Ford where x lies on A's boundary but the split comes one level
+down, at a Ford child. Fix: **Lemma 10.5 (Ford continuation)** [machine-proved, fcz3.py, z3, all q1, q2 >= 1]. Lemma 4.1's
+blocks have F's orientation. At a non-corner vertex of a line-facing (bottom/top) side, either x is the same-sign seam end, or
+one block owns both squares and x is a non-corner vertex of that block's own line-facing side. Induction on q ends in a
+same-sign split. New (B) Ford clause: x is a non-corner vertex of a line-facing side of A. (P)(ii)'s Ford clause can be
+weakened the same way. Tower census to 600: A Ford 1,024 split at A, plus 216 Ford-Ford; A Diamond 288 (Diamond runs of 1-7,
+then a Ford split). Centres: every centre A (216 to 600) is Ford and splits at A itself, same-sign.
+- Orchestrator clean-copy rerun: fcz3.py log identical.
+
+**L26: (P) certificate.** p_cert.py implements L21's exact (P) statement on the L21/L27/L24 engines, read-only.
+- c <= 300: 496 base, 336 distinct Omega points; generic 16, Ford split 272 (all same-sign), Diamond one-owner 48. PASS.
+- c <= 600: 1832 base, 1080 points, 360 circles; generic 192, Ford split 736, Diamond one-owner 152; (W2) unique k
+  everywhere; 0 failures. PASS. [cert]
+- Diamond chains end at a same-sign Ford split after 0-2 further Diamond steps (Ford 88, D->F 40, D->D->F 24 to 600); they
+  never reach a generic piece or a unit circle. Agrees with L24 Lemma 10.4.
+- Orchestrator clean-copy reruns, K = 300 and 600: identical apart from timings. 1500 is running on L26.
+- d38568e: DF.md JC status wording as L21 asked.
+
+**L30: min-of-pieces barrier at W = 3001.** piece_barrier.py now uses exact integers per crop.
+- Lap w > 3 at 64,299 / 51,147 / 50,518 / 48,276 cells for r = 0/2/5/10 on L29's 315 true patches (75.6% owned). That is
+  1.9% of the quarter, versus 3.0% at W = 600.
+- In absolute count 4054 -> 64299 for L = 601 -> 3002, i.e. ~L^1.72. **The rim between exact pieces and the residue is not
+  an O(L) error set** at these widths [measured, two widths].
+- At r = 0 every violation touches an unowned cell. Dilating pushes extended pieces below U* (up to 134k cells at r = 10).
+- The axis point is owned by P0 at 3001, and the readout gives c <= 2045 = true c. The value at the axis is never the
+  problem; gluing across the residue is.
+- Orchestrator rerun at W = 600: built v600.bin with hs.c (certified, c = 409, 63 s); piece_barrier 0,5,10 reproduces the
+  WINDOW.md table exactly (4054/3883/3664; readout 694/409/409). The W = 3001 rows are NOT reproduced (they need v3001.bin
+  from a long solve).
+- Asked for a third width: L29's 4800 owner npz is already in lines/L29/data (de4b58b).
+
+**Relays:** the corrected (B) to L21 (for (T7)'s base) and L26 (to add (B) to p_cert and compare the 216 count).
+
 ## 2026-12-13 20:08Z (L24 4e06acc, L21 dff634d, L27 48cb3d4, L26 a160cf9, L31 a9711d7, L29 de4b58b, P1 aa15614): (N1) reduced to (P) + base; (P) reduced to (T7) inside Lemma 7.3's induction
 
 - **L24 (4e06acc), LAP 10.4, Theorem 10.3: (P) + base (B) => (FS) => (N1).** (W2) is used only at level 0.
