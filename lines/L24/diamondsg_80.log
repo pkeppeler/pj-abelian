@@ -1,0 +1,5 @@
+checks: {'dev = 0': 25912}
+keys: 280 {'1-D keys': 248, 'keys seen only at k <= 40 (checked, no grid needed for k > KMAX/2)': 120, '2-D keys': 32}  last new key first appears at k = 11
+keys without grid: 0 ; early keys' last k: 7
+failures: 0 []
+RESULT PASS  KMAX = 80
