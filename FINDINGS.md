@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 14:48Z (librarian 59e117e, merged): kink-line directions in the literature
+
+- **Lattice rule** (Caracciolo-Paoletti-Sportiello, EPL 2010, arXiv 1002.3974, p. 3; Paoletti's thesis, sec. 5.4): in a recurrent background with translation lattice V, a string of momentum k exists, and is unique, iff k is a primitive vector of V.
+  - With LPS's L_A = {v : A v in Z^2}, the prediction is that kink directions are the primitive vectors of L_A.
+  - No direction is preferred: E = |k|^2.
+- **Caveats:**
+  - CPS's V is the minimal period lattice; LPS prove only that L_C is *a* period lattice.
+  - Movability is proved only on the constant-3 background (Kalinin-Shkolnikov, CMP 2020, Thm 1).
+  - Pegden-Smart give no direction rule.
+- **Cusp linear part:** no result in the literature. The librarian suggests that L18's ±1-2 ambiguity may be the coset freedom Z^2/L_C.
+- Both tests were sent to L15.
+
 ## 2026-12-13 14:47Z (L8 efcb133, CI 49122033668 green; L9 cd9d18a; both merged)
 
 **PROOF.md now states the main theorem in two halves** (L9 cd9d18a):
