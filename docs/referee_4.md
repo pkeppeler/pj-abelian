@@ -233,3 +233,114 @@ Nothing missing beyond the B1 fix and C2's explicit hypothesis.
 2. Sec. 0: add the chord-rule hypothesis to Theorem F (C2).
 3. Fix the LPS numbering (C1), add the Claim misprint (C7), and state the arc definition in sec. 7 (C3).
 4. Optionally strengthen the scripts' corner check to the oriented angle (C5).
+
+---
+
+# Addendum (orchestrator's follow-up): `C1f_full_measure.md` and `C1a_hessians.md` at fd397f2
+
+Audited at fd397f2, the commit named by the orchestrator. I also read the later L13 follow-up `C1a_followup.md`
+(ad774f6) because it changes the classification of one item. Annals source: arXiv 1309.3267, current version (p. 1
+dated May 22, 2014; sha256 in `analysis/referee4/rerun_l13.log`; not committed). Its numbering is Lemma 4.1, Lemma 4.2,
+Prop. 4.3 and Lemma 4.4 in sec. 4.2, and Lemma 10.5. This matches the md.
+
+## Summary
+
+| # | class | where | finding |
+|---|---|---|---|
+| A-cit | **A (cited input, not an L13 error)** | Annals Prop. 4.3 Claim, and Lemma 10.5 through its Case 1 | The Claim is **false as stated**. I re-verified the q = 3 counterexample mechanically, including every hypothesis. Lemma 10.5 (all circles) uses the same scheme with the Ford/Diamond Claims as base case. So the published proof of maximality, i.e. of (a2), has a gap with no evident fix. In PROOF.md this affects (a2) only, hence only the **lower bound** h_inf >= h, for circles not covered by certificates. L13 already reports this in ad774f6; I confirm it. |
+| B-a | B | `C1a_hessians.md` sec. 3 (fd397f2) | It calls Cases 2-3 a "presentation gap". That understates it (see A-cit). It is superseded by ad774f6, so update the fd397f2 text or point to the follow-up. |
+| C-a1 | C | `C1f_full_measure.md`, table rows 7, 9, 10 | LPS v2 numbering is off by one throughout: Obs. 6.4 -> 6.5, Obs. 6.5 -> 6.6, Prop. 4.4 -> 4.5, Lemma 6.3 -> 6.4. Same as C1 above. |
+| C-a2 | C | `C1f_full_measure.md` row 10 | "the apex of the three sides is X_0 rather than the centroid" is misleading. **X_0 is the centroid of (y_1, y_2, y_3)**: mu_s is proportional to \|e_s\|/t_s = 2R_T/(lambda P), the same for every s. This agrees with LPS Lemma 6.1. Checked numerically to 1e-15 (float error grows only at extreme radius ratios). |
+| C-b1 | C | `C1a_hessians.md` sec. 2 | "Gamma_3 = Gamma_Annals + I": only the inclusion "contains" is shown. The other direction (one-sided versus two-sided witnesses) is not argued. It is not needed, because (a2) is argued directly with one-sided witnesses. Say "contains" or prove equality. |
+| C-b2 | C | `ford_odometer_cert.py` docstring | It cites "Lemma 4.3", "Lemma 4.4" and "Prop. 4.5" for what the arXiv text numbers Lemma 4.1, Lemma 4.2 and Prop. 4.3. The md is right. |
+| C-b3 | C | Annals Prop. 4.3 Case 3 | "at least two neighbors not in Y and thus Delta 1_Y(x) < -2" should be "<= -2", which is enough. The "at least two" is not justified either (the same diagonal issue as Case 2). |
+
+## (a) `C1f_full_measure.md`
+
+* **LPS sec. 7.2 line by line**: I checked each row against the v2 text.
+  * Row 1 (Prop. 7.6) OK.
+  * Row 2 (convex boundary of Z, asserted) OK.
+  * Row 3 ("Yt = B \ St", B undefined) confirmed.
+  * Row 4 (finite-level structure asserted) confirmed: "Yt is a disjoint union of some open sets Rℓ bordered by three
+    pairwise intersecting Apollonian triangles".
+  * Rows 5, 6 OK.
+  * Row 7: LPS write "Observations 6.5, 6.6, and 7.6 now imply that area of each △i is universally bounded relative to
+    the area of △0". Obs. 6.5 rests on "part 4 of Proposition 4.5" and Obs. 6.6 on Prop. 4.5 (1). Prop. 4.5 has no
+    proof ("whose proofs are rather straightforward"). The point that Obs. 6.5 concerns the vertex triangle of one
+    Apollonian triangle, not the contact triangle △0, is fair: LPS need the separately asserted "∠xs xt xu > π/4" for
+    △0.
+  * Row 8 confirmed (no argument given).
+  * Row 11: the 4/21 remark is confirmed unproved.
+  * Row 12: "µ(Yt) = (1 − κ)^{t−1} µ(Y1)" is confirmed as a typo for "<=".
+* **Classification "structure right, claim true; unproved inputs bypassed by exact identities"**: agreed.
+* **Identities**: area(Delta_s)/area(T) = k_s/k_0, area(V)/area(T) = 4/21 and kappa = 4k_0/(3(7k_0 + 3 sum k)) > 2/15.
+  All verified by hand and at 50 digits, area(V) and area(gap) directly from de Rham polygons (sec. 2 above,
+  `indep_identities.py`).
+* **Ford-root value**: k_0 = 4(q_a^2 + q_a q_b + q_b^2) = 2(k_1 + k_2 + k_3), so kappa_root = 8/51. Correct; my anchor
+  gives 0.156862745 = 8/51.
+
+**Verdict (a): sound. No A or B; C-a1 and C-a2 only.**
+
+## (b) `C1a_hessians.md` and `ford_odometer_cert.py`
+
+**Normalisation.**
+* Annals (1.3): A_C = (1/2)[[r + x1, x2], [x2, r − x1]] = M(x1, x2, r). So m(C) = M(x1, x2, r + 2) = A_C + I, with the
+  same circle. Confirmed by hand, and exactly in `annals_ford_check.py` for all 490 Ford circles.
+* e(x) = x1(x1 − 1)/2 + x2(x2 − 1)/2 is integer-valued, has Lap e = 2 and Hessian I.
+* (a1): g_C + e is a two-sided Gamma_3 witness. Correct.
+* (a2) from maximality with one-sided witnesses: I checked every step.
+  * g_C − q_{A_C} is linear plus L_C-periodic. Use the cocycle with x in L: it is additive on L.
+  * So w − e − g_C >= (eps/2)|x|^2 − o(|x|^2) − O(|x|), which is bounded below and unbounded.
+  * Adding an integer constant then contradicts maximality.
+* **Correct.** See C-b1 on the set-equality wording.
+
+**Claimed Annals defects.**
+* **Prop. 4.3 reduction.** The printed line is "If X̃ is the complement of any connected component of X^C, then
+  ∆1_X̃ ≤ ∆1_X".
+  * It is **false pointwise**. At a point of X next to a removed component, the left side is larger. Example in the
+    script: q = 8, X^C = {(3,3), (5,5)}, z = (5,4): ∆1_X̃(z) = 0 > −1 = ∆1_X(z).
+  * L13's repair is correct. On K, the neighbours of K lie in K or X, so ∆1_K = ∆1_{X^C} there. Off K,
+    ∆(g − 1_K) <= ∆g <= 1. X̃ is still infinite and connected, because every component of X^C borders X.
+  * I checked the repaired implication on all 1 + 2 point configurations in a 6 x 6 window of g_{3,8}.
+  * **Misstatement, claim true: agreed (C for Annals).**
+* **The Claim, Cases 2-3.**
+  * The "presentation gap" is real. ∂Y uses |x − y| < 2, so a point whose only outside neighbour is diagonal has
+    ∆1_Y(x) = 0, and Case 2's "∆(g − 1_Y)(x) > 1" fails. C-b3 is the off-by-one in Case 3.
+  * But the defect is worse. **The Claim is false as stated.** Take p/q = 1/3 and Y = {(2,2), (3,2), (3,3), (2,3)}.
+    The script checks every hypothesis mechanically: subset of [0,3]^2, simply connected, meets [1,2]^2, part outside
+    [1,2]^2 connected, meets only E_2. Yet ∆g(2,2) − ∆1_Y(2,2) = −2 − (−2) = 0, which is not > 1.
+  * Lemma 10.5, for all circles, says "by the proofs of Proposition 4.3 and Proposition 4.7, we may assume that C is
+    neither a Ford nor a Diamond circle". Its Case 1 then appeals to "the corresponding results for Ford and Diamond
+    circles in Proposition 4.3 and Proposition 4.7", and its Case 2 has the same ∂Y issue.
+  * So the published maximality proof is incomplete for every circle. The statement actually used (finite rigidity
+    for Y inside the tile interior) is not refuted, and is certified where checked.
+  * **A, against the cited input (A-cit), and B against fd397f2's wording (B-a).** L13's ad774f6 already reaches this
+    conclusion.
+
+**Certificate (`ford_odometer_cert.py 40`, 490 Ford circles).**
+* Rerun from `git archive fd397f2` with the log deleted first: exit 0 in 118 s, log **byte-identical**.
+* I read the script. It builds the tile from Lemma 4.1's five prescriptions and asserts consistency. It extends by the
+  cocycle with g|_L = q_A + lambda.v. The fundamental domain [0, q−1]^2 of L = <(0,q), (q,q1)> is correct.
+* Lap g <= 1 is checked on [−1, q]^2, which suffices because Lap g is L-periodic. Lap = 1 is checked on the tile
+  boundary.
+* Rigidity is computed as the greatest valid Y in [1, q−1]^2 by peeling violators. This is valid because valid sets
+  are closed under union. It covers **all** subsets of the interior, which is what the moreover clause needs.
+  * The web of translated tile boundaries is connected and carries Lap = 1, so X^C avoids it.
+  * Each component of X^C then lies in one translated interior.
+  * Annals Lemma 4.4 (rigidity implies maximality): I read its proof, and it is complete.
+* Witnesses: P_c = A_pq + I and top wall = A_pq + diag(0, 2), with Lap <= 3 checked on a period. Y_c and the left wall
+  are coordinate swaps, and integer shifts p -> p + q add x1 x2. All correct.
+* **Independent reimplementation** (`annals_ford_check.py`, written from the Annals text). It extends the tile by BFS
+  with Lemma 4.1's three translation rules rather than a cocycle formula, and checks the cocycle exactly on lattice
+  vectors. It also verifies Lemma 4.2's "moreover" clause (Lap = 1, 0, −2 on 2, 3, 4 of the ∂E_i) at every interior
+  point. **490 out of 490 PASS.**
+* Mutations:
+  * peeling with Lap g − 1 leaves a nonempty set for 45 of the 46 circles with q <= 12 (the exception is q = 1, whose
+    interior is empty), so the check fails as required;
+  * the same mutation in L13's script also fails (`mutate_l13.log`).
+
+**Verdict (b).**
+* The normalisation, the (a2)-from-maximality argument, the reduction repair and the q <= 40 certificate are sound.
+* The C1(a) status in PROOF.md must reflect A-cit: (a2) for Ford circles with q > 40 (or 64 after ad774f6) and for all
+  uncertified gasket circles rests on a published proof that is invalid as written.
+* That conditions the **lower bound** of the Main Theorem only. The upper bound needs only (a1).

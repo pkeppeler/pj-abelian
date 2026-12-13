@@ -1,0 +1,6 @@
+annals_ford_check: Q = 40, 490 Ford circles; mutation = False; tiles with nonempty peel residue: 0
+D1: at z=(5, 4) (in X, next to the removed component {(5, 5)}): Lap 1_X~ = 0 > Lap 1_X = -1  -> printed inequality false: True
+D1 repair (Lap(g+1_X) <= 1 implies Lap(g+1_X~) <= 1) on all tested pairs: True
+D2: q=3 counterexample: Lap g(2,2) = -2, Lap 1_Y(2,2) = -2, difference 0 (Claim needs > 1): Claim false: True
+D2: Claim hypotheses for Y: {'subset': True, 'simply_connected': True, 'meets_interior': True, 'outer_connected': True, 'at_most_one_E': True}
+RESULT: PASS
