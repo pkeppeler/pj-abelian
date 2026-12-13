@@ -139,7 +139,7 @@ does not work:
 So the operative condition is the square split, not the circle.
 
 **A single adjacency lemma needs an anchor.** "A boundary piece and the piece across are left-lattice adjacent"
-is false as a statement about arbitrary boundary points (sec. 2.3). It stays false at triple points of A''s own
+is false as a statement about arbitrary boundary points (sec. 2.3). It stays false at triple points at the level of A'
 level: the split child has no chain partner at 4,816 of 7,520 such points (c <= 150). Both JC and CC hold at
 triple points of the **top** tile: T0's k = 3 point for JC, and the corner of T against its world for CC. Each
 descends along one side only.
