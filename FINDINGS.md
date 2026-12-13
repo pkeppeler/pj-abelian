@@ -4,6 +4,107 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:28Z (L23 a8062d4, M13): Lemma 9.6 reconciled; existence back to BLOCKING, narrowly
+
+- **L25 was right, and L23's earlier "9.6 (symbolic)" overstated it** (REPORT 10.10).
+  - The statement of 9.6 has no hypothesis excluding Ford/Diamond circles.
+  - Its proof uses Lemma 7.3's generic structure, and 7.3's proof sets FD aside. So the published proof covers generic
+    circles only.
+  - L23's symbolic work proves only the 12 R_s^t placements and the 18 figure-touching T-R pairs, at generic circles.
+    The completeness of the pair list rests on Lemma 7.3 T6, which is cited and [cert] by annals_fig.
+  - Corrected status: generic 9.6 is [cert] to 1500, plus proved given cited T6. All 36,912 R and 55,368 S pairs pass.
+- **Failures to 1500:** 7,392, all at Ford/Diamond circles.
+  - 7,184 are corner-only contacts at Ford circles. They are **harmless [proved]**: Def. 9.1 compatibility is vacuous
+    on one point, and the edge-contact pieces already pin the offset constants along the shared path.
+  - 208 are edge contacts between unit tiles of the two different unit circles, at circles with two unit parents:
+    4 per circle, at 50 Diamonds and the two c = 4 Fords. No L/S relation connects them, but they are compatible
+    [cert].
+- **Where 9.6 is used:**
+  - otileR's induction, hence 9.8, 9.10 and USES row 15. The recursion does reach FD pieces.
+  - Annals' 10.2 proof (already broken).
+  - L25's DIAG / (DF) inside K2.
+- **Row 15 is back to BLOCKING, but narrowly.** The gap is the compatibility of the 208-pair family: the Diamonds,
+  symbolically in k from the explicit sec. 4 odometers, and two explicit c = 4 Fords. L23 is doing it next.
+  R14's "no mathematical step open" predates this finding.
+- Orchestrator rerun of annals_96fd.py 1500 (independent of L25's code): IDENTICAL.
+- Earlier reruns, all IDENTICAL: jc_check 300 (L21), cmp_ch2 300 (L26), corner_check 300 (L27).
+
+## 2026-12-13 18:25Z (R14 addendum 35db189; L27 de96692; L21 3c139ea; L26 eeaceef + aba8dbc; L24 64b0172): existence refereed with no mathematical step open; the chain statements share one adjacency fact
+
+**Existence (USES row 15): OK WITH FIXES for every circle** (R14 addendum, docs/referee_14.md secs. 6 and 8).
+- L23 10.8 (unit circles): PASS.
+  - The 4-grid touching graph at c = 1 is confirmed against the LaTeX: sec. 7, Thm 7.4's "except when C has radius 1",
+    l.1767, l.267.
+  - The hand counterexample is confirmed, and G1 is R14's own fix.
+  - G1 is forced, not just sufficient: 1 - i is not a parent vector.
+- L23 10.9 (string pair at c = 1): PASS WITH FIX.
+  - R14-7: step 5 needs the path to be induced. Thm 7.4 only gives "simple"; a one-line proof is supplied.
+  - With two substitutions it also covers c_i > 1. That repairs Annals' l.1999 sentence, which silently needs the
+    same steps.
+- Pending write-ups only, with no mathematical step open:
+  - R14-2/3/4 (in 10.7);
+  - R14-5 (left-lattice adjacency for unit odometers, definitional);
+  - R14-7;
+  - R14-8 (a wording fix).
+  L23 owns them.
+- So existence of the integer tile odometers for every circle is refereed. It rests on cited Thm 7.4, Lemma 5.1
+  and forest uniqueness, once the write-ups land.
+
+**The chain statements look like one fact.** Three lines found the same shape independently:
+- L27 CORNER.md (de96692): the corner clause of SG follows from the induction hypothesis plus (CC). (CC) is CH at
+  corners: a piece R in S's tower and a piece P across x that are left-lattice adjacent.
+  - [cert] corner_check 300: all 5,552 corners.
+  - The chain circle is always a parent C_i, with one left-lattice or unit step.
+  - L27: strings plus touching force the lattice half. The slope half is the content of Annals Lemma 9.6 for
+    boundary pairs, the paper's unwritten hand check.
+- L21 JC.md (3c139ea), an independent (JC) certificate: 104/104 centre and 1,152/1,152 junction pairs.
+  - The witness is always one Lemma 0 step, Q = P ± v_i, with chain length 2.
+  - P's depth below A is unbounded (1 to 6), so a proof needs a descent.
+- L26 cmp_ch2 (aba8dbc), an independent CH certificate built from pure L*-links, with no odometer values: all 15,072
+  configurations, 0 disagreements with cmp_sgm.
+- Working hypothesis: CH, JC and CC all follow from a descent plus one adjacency lemma ("the parent-circle boundary
+  tile on the tower and the tile across are LEFT-lattice adjacent").
+  - L23 is stating exactly what of 9.6 is proved (its USES says "symbolic"; L25 says false at Ford, [cert] at
+    generic).
+  - L27 attempts the symbolic offset computation.
+  - L21 builds the JC descent around it.
+- L24 REPAIR_SUMMARY.md (64b0172) now reads: Lemma 10.3 follows by induction from (M), K2, (JC), CH, all certified and
+  partly proved, with no analytic statement remaining, pending R13.
+- L26 (eeaceef): NK4 is cited as L21 Lemma 4T [proved, R12]. Lemma 9.6 enters only through K2's proof.
+
+## 2026-12-13 18:24Z (R14 d7e5bd6 final; L26 9db5545 + f17d251 + 68d1c22; L24 d24e228 + 19797f8; L21 9d939f0): referee passes the Lemma 8.1 repair for c_i > 1; induction scheme written
+
+- **R14 (docs/referee_14.md).**
+  - L27 STRINGS.md: PASS, every item. The only fix is scope, R14-1: the transfer to Annals tilings needs c > 1.
+  - L23 10.6 step 2 and M10: PASS, with three one-line fixes (R14-2 to R14-4) to be written in.
+  - **Lemma 8.1 is proved for every c_i > 1.**
+  - All four Annals invocations of 8.1 (l.1746, 1748, 1947, 1972), and the indirect uses in 9.8-9.10, are covered.
+  - R14 found the c_i = 1 defect independently and proposed the same fix as L23 10.8. It is used infinitely often, so
+    no finite base check can replace it.
+  - Still to write: R14-5 (left-lattice adjacency for unit odometers) and R14-6 (Lemma 8.2 at c = 1).
+  - R14 forked before L23's 10.8-10.9, so it lists S1 at c_i = 1 as [cert]. It is now reviewing 10.9's proof in an
+    addendum.
+  - Own machine check (no imports from lines/), all PASS to 1500:
+    - 9,742/9,742 concatenations for c_i > 1;
+    - 1,432/1,432 at c_i = 1 under the lattice reading;
+    - downstream geometry on 11,174 instances.
+    Orchestrator rerun IDENTICAL.
+- **Induction scheme for Lemma 10.3** (L26 COMPARE.md 10-11, L24 LAP 8.8, both aligned).
+  - IND(C) = (I1) Lap g_C = P_C + (I2) SG(C).
+  - At stage C, Lap g_C is computed from:
+    - W, given (M)(C);
+    - K2(C);
+    - JC(C) + N <= 1 + the 8.8 telescoping over circles < c;
+    - the Mass Lemma.
+    SG(C) follows from CH(C) + SG-CH over circles < c.
+  - SG(C) and Lemma 10.3(C) are not used at stage C. F0 for level-0 tiles is not needed.
+  - Open inputs are combinatorial only: (M), K2, JC, CH. NK4 is [proved] (L21 Lemma 4T, R12 PASS).
+  - Lemma 9.6 enters only through K2's proof (DIAG), at generic tiles.
+  - SG-CH and the scheme are proved but not yet refereed (R13).
+- L24 REPAIR_SUMMARY.md (19797f8) is being revised to this structure.
+- L21's independent UL certificate (ul_check 300): UL1 8.2M cases, UL2 201M cases, all PASS. This is the value at
+  junctions too. UL2 is no longer on the main route.
+
 ## 2026-12-13 18:21Z (L26 e62817b + 0a97b75, L24 805e715, L25 13db1b7, L27 99a6e88 + 6585e3f, L14 through 59aaea9; R14 interim): the Lemma 10.3 repair has no analytic statement left; two giant identities verified
 
 **The Laplacian rule (Lemma 10.3) now reduces to induction plus chain combinatorics.**

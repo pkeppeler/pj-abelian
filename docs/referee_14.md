@@ -7,6 +7,9 @@ Objects:
 
 All at `origin/claude/sleepy-newton-ik980m` 0141a77.
 
+Addendum (sec. 8, at fdf7d54): L23 REPORT 10.8 (M11, c_i = 1) and 10.9 (M12, the l.stringpair step). L23 found the
+c_i = 1 defect independently and gives the same fix as my R14-1. 10.9 settles R14-6. Sec. 6 is updated to match.
+
 Source: Levine-Pegden-Smart, arXiv 1309.3267 ("Annals"), current e-print, `gamma.tex`, fetched into a scratch directory
 outside the repo. Only labels, line numbers of `gamma.tex` and short phrases are quoted here.
 
@@ -43,7 +46,7 @@ and `r14_strings_1500.log`.
      P of C. For c > 1 this is literally Annals' touching (Thm 7.4). For c = 1 it adds the diagonal ±(1+i).
    - Under this reading, Lemma 8.1 at c_i = 1 is [proved] by the same chain, with BASE taken at the semi-proper
      quadruple. It is [cert] on all 1,432 instances, and so is the downstream geometry that 9.8 uses.
-   - Two small definitional items remain outside 8.1 proper (sec. 4).
+   - Two small items remained outside 8.1 proper (sec. 4). L23 10.9 has since closed one (R14-6); R14-5 is still open (sec. 6, sec. 8).
 3. L27 STRINGS.md: **every item PASSES**. Its only limitation is scope: it is a theorem about the triangular graph G,
    and it transfers to an Annals tiling only where the touching graph is G.
 
@@ -200,7 +203,9 @@ Self-test: the counterexample A=(0,0), B=(-1,1), M=(0,-1) is reproduced. RESULT 
 The 9,742 count equals L23's `annals_s81_inst.py` and `annals_crit3.py` count. 1,432 + 898 = 2,330, twice which is
 L23's 4,660 "skip_ci<=1" directions.
 
-## 6. Status of USES row 15 as I see it
+## 6. Status of USES row 15 as I see it (updated after the addendum, sec. 8)
+
+The package is L27 STRINGS.md together with L23 REPORT 10.6 step 2 and 10.7-10.9.
 
 **Proved:**
 - Lemma 8.1 offsets (sign typo, L23 9.4; re-derived here).
@@ -210,31 +215,35 @@ L23's 4,660 "skip_ci<=1" directions.
   - Lemma 5.1 (e.lattice, Annals' proof);
   - the forest structure of semi-proper quadruples (Annals sec. 5).
   Annals' Pick argument is no longer used anywhere.
-- Lemma 8.1 at c_i = 1, **under the corrected definition R14-1**.
+- Lemma 8.1 at c_i = 1, under the corrected definition: G1 strings (= R14-1, L23 10.8).
+- The 9.8 step "T_0 ∩ T_0^i equals the intersection of the interiors" (S1):
+  - at c_i = 1: L23 10.9, PASS with FIX R14-7;
+  - at c_i > 1: the same argument with two substitutions (sec. 8.2).
 - From L23: 9.6 (symbolic), 9.7 all i given 8.1, DEC and "string tiles are proper ancestors" given 8.1, the 9.10 gaps.
 
 **Cert only:**
-- S1 (seam = meet of the string interiors) in 9.8's main part: Annals' 8.2 argument, outline-correct for c > 1,
-  plus [cert] here on 11,174 instances to 1500.
-- At c_i = 1: S1 and Lemma 8.2 (R14-6) [cert] only.
+- The facts behind R14-7 (P is an induced simple path), [cert] in L23's SP check. My S1 check (seam = meet of the
+  interiors) holds on all 11,174 instances to 1500.
 - The existence conclusion itself: [cert] 1500 (annals_odo E96, L101).
 
 **Cited:**
-- Thm 7.4 / Lemma 6.1 (row 10, proof correct with fixable gaps);
+- Thm 7.4 / Lemma 6.1 / Lemma 7.3 T4 (row 10, proof correct with fixable gaps). This includes "the seam is a simple
+  path between the two triple points".
 - Lemma 5.1;
 - forest uniqueness;
 - the FD dismissals (c_i = 0 in 9.8; Ford and diamond circles in 9.10, row 16).
 
-**Verdict:** row 15 is no longer blocked by Lemma 8.1 for c_i > 1. It is **not yet OK for every circle**. The c_i = 1
-case is a genuine defect in Annals: its definition makes 8.1 and 9.7 false there, and the case is used. Closing it
-needs:
-- R14-1 (definition);
-- R14-5 (left-lattice adjacency for unit odometers);
-- R14-6 (8.2 at c = 1).
-All three are routine, and all are [cert] to 1500.
+**Open (definitional, small): R14-5.** "Left-lattice adjacent" (l.1855) is defined only for circles with a proper
+quadruple. 9.8's slope argument at c_i = 1 needs it for unit-circle odometers, i.e. the semi-proper base data
+v = (1, i, -1-i) and the corresponding a-vectors. Neither 10.8 nor 10.9 writes this.
 
-Suggested row 15 text: "8.1 [proved] for c_i > 1 (L27 + M10); c_i = 1 needs the lattice-adjacency reading of
-strings (R14-1) plus R14-5/6, [cert] 1500; S1 [cert]".
+**Verdict:** as a package, row 15 is **OK WITH FIXES** for every circle. The fixes are R14-2, R14-3, R14-4, R14-5 and
+R14-7, all write-ups of a sentence or a definition. No mathematical step remains open. The c_i = 1 case is a genuine
+Annals defect (8.1 and 9.7 are false as written there, and the case is used), now repaired by G1 strings.
+
+Suggested row 15 text: "OK with fixes. 8.1: [proved] for c_i > 1 (L27 + M10) and for c_i = 1 with G1 strings
+(REPORT 10.8); the l.stringpair/S1 step [proved] (10.9; c_i > 1 by the same argument); pending write-ups R14-2/3/4/5/7;
+[cert] 1500 (R14: 11,174 instances)".
 
 ## 7. Proposed fixes, collected (for the owners; I edit no line files)
 
@@ -247,10 +256,68 @@ strings (R14-1) plus R14-5/6, [cert] 1500; S1 [cert]".
 - **R14-4 (L23 10.7).** Non-adjacency of R_i^± follows from (CROSS) (sec. 2). It upgrades `annals_s81.py`'s [cert] to
   [proved].
 - **R14-5 (L23, sec. 9).** Extend "left-lattice adjacent" to c = 1 tile odometers, using semi-proper data.
-- **R14-6 (L23, 8.2).** Write the c = 1 case of 8.2 under R14-1.
+- **R14-6 (L23, 8.2).** Write the c = 1 case of 8.2 under R14-1. **Done by L23 10.9** (sec. 8.2).
+- **R14-7 (L23 10.9 step 5).** State and justify that P = foot(T_0) ∩ foot(T_0^i) is an *induced* path: no grid
+  edge joins two non-consecutive P-vertices. A walk between the endpoints covers V(P) only then. Thm 7.4 gives "simple
+  path", not induced. It is [cert] (SP) and implied by my S1 check, but needs a sentence: a chord uv together with the
+  P-arc from u to v would enclose squares. Since T_0 and T_0^i are disks with disjoint interiors, those squares are in
+  neither tile while their boundary lies in the seam, which is impossible.
+- **R14-8 (L23 10.8, wording).**
+  - "Lemma 9.10's base case ... four unit-circle tiles" is Lemma 10.2 (l.web, l.2135), not 9.10 (l.hasodom).
+  - "The child replacing (1, 1+2i) ... is not in the forest": it is in the semi-proper forest. It is just not a
+    proper instance. Its descendants are covered by the second base case (by translation).
+  - Say that G1 (diagonal +(1+i)), not G1' (diagonal +(1-i)), is forced. 9.8's slope argument needs every string
+    step to be ±v(C_i, C_i^n), and 1-i is not a parent vector of a unit circle. G1' passing the planar cert does not
+    make it a valid alternative.
 - **Extend M10's scope line** from "c_i > 1" to "c_i >= 1 (semi-proper Q_i for c_i = 1)". The BASE algebra is generic.
 - Nits:
   - Annals l.1900 R_i^3 sign typo (aside, sec. 3).
   - ALPHA's wording "vectors of the other two parents in the C_i lattice": lattice vectors, not necessarily parent
     vectors.
   - Annals' uniqueness claim (l.1714) needs "simple".
+
+## 8. Addendum: L23 REPORT 10.8 (M11) and 10.9 (M12)
+
+### 8.1 10.8: Lemma 8.1 at c_i = 1
+
+| Claim | Verdict | Notes |
+|---|---|---|
+| 8.1, 9.7 and 9.8 are invoked at c_i = 1, infinitely often | PASS | This is my sec. 4, found independently. Same count (1,432 to 1500). My 9.6 trace adds that the case is reached from general circles (C_i = (28, 7+36i)). Citation slip: the "four unit tiles" base case is Lemma 10.2 (l.web, l.2135), not 9.10 (R14-8). |
+| Annals' touching graph at c = 1 is the 4-grid | PASS | Checked against the LaTeX: the touch definition at the start of sec. 7 ("simple path of Z^2 with at least two vertices"); Thm 7.4 "except when C has radius 1, each tile borders exactly 6"; l.stringpair proof l.1767 "triangular ... unless c_0 = 1"; and "regular tiling" (l.267) includes the square tiling. My tiles give {±1, ±i} geometrically. |
+| Hand counterexample C0 = (4, 1+4i), C_i = (1,1), A = 0, M = (0,1), B = (1,2) | PASS | By hand, h(P) = y - 2x. A's only admissible neighbour is (0,1) (h = 1, witness (1,1) with h = -1). (-1,0) has h = 2 and no 4-neighbour with h < 0. From (0,1): (0,2) has h = 2 and no witness, and (-1,1) has h = 3. B - (0,1) = 1+i is not a 4-step. cr(d, M) = 1. It is the first LIT failure of my script. |
+| King-graph strings are not unique | unverified | Not needed. |
+| Fix: G1 strings, edges ±1, ±i, ±(1+i) | PASS | Equals my R14-1 (±v(P, C) with e = vi0(base) = (-1-i, 1, i)), i.e. my "LAT" reading. |
+| "That is all 9.8's slope argument uses" | **PASS WITH FIX** | The argument needs (a) consecutive string tiles to differ by ±v(C_i, C_i^n), and (b) the touching cross pairs (R^l, S^m) (edge-sharing, hence 4-grid ⊂ G1). G1 gives (a) exactly. It also needs "respects" (left-lattice adjacency) for unit-circle odometers, which Annals does not define (R14-5). G1' (diagonal 1-i) would break (a) (R14-8). |
+| L27 + Pick wedge apply verbatim | PASS | G1 is the standard normal form E. |
+| Base case C_i = (1,1), centre of the base quadruple | PASS | BASE is generic, e = (-1-i, 1, i), det(e_1, e_2) = 1 > 0 (gives the sign, R14-2). |
+| Base case C_i = (1, 1+2i), slot 0 of the base quadruple: (a, b) = (-1, i) | PASS | By hand: alpha = -v21 = -1, beta = i v13 = -i, so (a, b) = (-1, i). In G1's cyclic order 1, 1+i, i, -1, -1-i, -i, the vectors i and -1 are consecutive. This equals BASE's value (-e_1, e_2) for the semi-proper child of Q_(1,1+2i) replacing its upper parent, which is my MOVE-path argument (sec. 2). Wording nit on "not in the forest" (R14-8). |
+| Cert | PASS (independent) | My check: G1 strings unique, concatenation, UNI on 1,432/1,432 (`c_i=1[*]/LAT`, `9.8geom c_i=1/LAT`). I did not rerun `annals_s81_c1.py`; the orchestrator reports an identical rerun. |
+
+### 8.2 10.9: the l.stringpair / S1 step of Lemma 9.8
+
+| Step | Verdict | Notes |
+|---|---|---|
+| 1. Reflection | PASS | D_{B,A}(sigma x) = cross(A-B, A-x) = D_{A,B}(x). So sigma maps strings A→B to strings B→A, and (U) gives S = sigma(R). T_0 = 2 cent T_0 - T_0 gives sigma(T_0) = T_0 + v_i0. |
+| 2. IN, hence W ⊆ P | PASS | Given 9.7's induction with G1 strings (DEC is generic, L23 9.4). [cert] here: int(rrr) ⊆ T_0 and int(sss) ⊆ T_0 + v_i0 on 11,174/11,174. |
+| 3. Face walk | PASS | Checked by hand: d primitive, faces {s_x, s_{x+1}, s_{x+1+i}} and {s_x, s_{x+i}, s_{x+1+i}} share exactly the vertex x+1+i, and for each pair in a face the shared edge or corner contains rho. The ends of a crossed edge are interior tiles of R and S by (F) applied to (A, B) and to (B, A), since D_{B,A} = -D_{A,B}. |
+| 4. a, b are P's endpoints | PASS | Collinear case: the four squares at a would all be in T_0 ∪ T_0^i, but R^- ∉. Perpendicular case: a pinch at a, impossible in a closed disk. a ≠ b since \|d\|^2 = c_0 + 1 >= 5. Shorter alternative: a = rho(F^0) is a common vertex of R^-, T_0 and T_0^i. If the seam is a path between the two triple points (Annals l.1999, from Lemma 7.3), then a is that endpoint by "touching triple = exactly one common boundary vertex". |
+| 5. Covering | **PASS WITH FIX (R14-7)** | Needs P *induced*, which Thm 7.4 ("simple path") does not literally give. [cert]; one-sentence proof proposed in sec. 7. |
+
+**Does 10.9 cover c_i > 1 verbatim?** No, but it does after two substitutions. Both are available in Annals.
+- Step 3: rho(F^j) and rho(F^{j+1}) lie on ∂U ∩ ∂U', a simple path (touching) inside foot(U) ∩ foot(U') ⊆ W, rather
+  than on one grid edge. This is exactly Annals' l.stringpair argument.
+- Step 4, a ≠ b: if a = b, then R^-, R^+, U and U' would be four distinct C_i tiles at one vertex. That is excluded
+  for c_i > 1 (T3 / "no vertex in 4 tiles", Annals l.1999). The pinch argument is unchanged (R^- touches T_0 and
+  T_0^i: T4 / l.1999).
+
+Steps 1, 2 and 5 are unchanged. So I agree with L23's remark. Annals' sentence "so T_0 ∩ T_0^i equals the
+intersection of the interiors" (l.1999) silently uses the endpoint identification (step 4) and the induced-path
+covering (step 5) for every c_i. My S1 cert covers c_i > 1 directly: 9,742/9,742 seams equal the meet of the
+interiors.
+
+### 8.3 Effect
+
+- R14-6 is closed by 10.9.
+- R14-1 is adopted by L23 as G1 strings.
+- Still pending as write-ups: R14-2, R14-3, R14-4 (10.7), R14-5 (unit-odometer left-lattice adjacency), R14-7
+  (induced seam) and R14-8 (wording).
