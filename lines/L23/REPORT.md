@@ -3085,7 +3085,7 @@ rest have unit C.) So LAT and SLOPE follow from Lemma 5.2 once that step is prov
     and the same on every cell. On an open cell (2-dimensional) the numeric identity E = ±v(L, C) holds on an open
     set, so INDEP makes it formal. Being formal, it then holds on the rays as well.
 - **Conclusion.** Δcent and ±v(L, C) are the same formal combination, so by TWIN, Δslope = ±a(L, C) = ±a_{L0}(C) =
-  A_C(±v_{L0}(C)) = A_C Δcent (Lemma 5.2 [cited]; [cert] L101 to 1500). LAT: Δcent = ±v_{L0}(C) ∈ Λ_C. For a unit C
+  A_C(±v_{L0}(C)) = A_C Δcent (a = A v: display e.ai0vi0 in Lemma 5.2's proof, c0 > 1, corrected a-base; units via 10.15(1); [cert] L101 to 1500). LAT: Δcent = ±v_{L0}(C) ∈ Λ_C. For a unit C
   (q2 = 1, Diamond), use a(P, C) = A_C v(P, C) for P in {lines, U}, REPORT 10.15(1) after R18-1, instead of Lemma 5.2.
 
 **Status of (EF-4) after M62.**
@@ -3182,6 +3182,18 @@ such that
 - the Def. 9.3 subodometers of h_C are the images of the sec. 4 pieces (E_i; the two C_{k-1} copies and the unit
   squares) under x -> R x + t.
 
+**Uniformity over the hierarchy (M77, R27 referee_28 FIX 1).** For each frame class, (R, H) is common to C and to
+every circle of C's Def. 9.3 hierarchy, its pieces at all depths and unit circles included. That is,
+A_{C'} = R A_{C'*} Rᵀ + H for every such C'. The proof gives this:
+- part A holds for every (c, w), units included;
+- step 5 transports whole hierarchies.
+
+LAP 8.5 step 3 and L27 CH 7.2 need this uniformity. The representation is not unique:
+- a left-line Ford circle in period n can be read with C* = C, H = 0, or as a period translate with H = nJ;
+- a unit circle is both left-line and right-line.
+
+A consumer must use ONE representation for a whole hierarchy.
+
 In the base frame, Q is integer affine. In general Q is a harmonic quadratic plus an affine function. That is all the
 consumers use:
 - Lap Q = tr H = 0, so Lap g_C = Lap g* transported (W, the FD base of LAP 6.1);
@@ -3210,8 +3222,14 @@ quadratic plus affine".
    - A_{ρC} - R A_C Rᵀ = H_ρ = [[1, 1], [1, -1]], for every (c, w);
    - the vertical period gives A' - A = J;
    - both H are constant, integer and traceless.
-   With v' = R v (R19 referee_20 sec. 6 for ρ; REPORT 11.16 FE) and Lemma 5.2 (a_i0 = A v_i0 [cited]), this gives
-   a' = R a + H R v. That is R19's formula a' = εi(a - (1 + i) conj v) (part D: H_ρ(w) = (1 + i) conj w). For the
+   With v' = R v (**R18, docs/referee_19.md sec. 6**, `analysis/referee_19/r19_rho_step.py`, by induction on the
+   forest from the two c = 4 roots; REPORT 11.16 FE; M77 FIX 5, earlier miscited as "R19 referee_20 sec. 6") and
+   a = A v, this gives a' = R a + H R v. That is R18's formula a' = εi(a - (1 + i) conj v) (part D: H_ρ(w) = (1 + i)
+   conj w).
+   - Where a = A v comes from (M77, R27 NIT 2): it is display e.ai0vi0 in the PROOF of Lemma 5.2, for proper
+     quadruples with c0 > 1, and only with the corrected a-base below.
+   - For unit children (pair vectors (P, U), P a line or the other unit) it is REPORT 10.15(1) after R18-1, or L27
+     UPRIME sec. 5, not Lemma 5.2. For the
    period it is REPORT 10.15(1).
 5. *Transported tile odometers, by induction on curvature.* x -> h_C(R^{-1}(x - s)) + Q_H(x) is a Def. 9.3 tile
    odometer of ρC (resp. of the translate). Here Q_H(x) = (xᵀ H x + diag(H)·x)/2 is integer-valued.
@@ -3248,10 +3266,20 @@ RESULT FAIL. The period shift J is covered symbolically only (A part, 10.15(1));
   - REPORT 9.6 / 9.7 (R18);
   - the cited Annals statements: Lemma 9.2, the uniqueness sentence after Lemma 9.5, Lemma 10.1, the translation rules
     of Lemmas 4.1 / 4.5, Lemma 5.2;
-  - R19's v-transport for ρ (11.16 FE);
+  - R18's v-transport for ρ (docs/referee_19.md sec. 6; 11.16 FE);
+  - **two base errata (M77, R27 FIX 4):**
+    - (E1) Def. 9.3's unit base value is Im z = (A_C)_12, not the printed Im(z)/2 (REPORT sec. 2). Step 5's unit case
+      is false with the printed value: the transported mixed difference is 1 - Im(z)/2, and the required one is
+      (1 - Im z)/2 (R27 `r28_paper_checks.py` P5).
+    - (E2) The base a-vectors are those forced by Lemma 5.1(d), not the printed a32 = 1, a21 = z, a13 = -1-z
+      (REPORT sec. 2; annals_odo docstring).
+  - Lemma 10.1's gluing family is in its PROOF (R27 NIT 1). Lemma 5.2's a = A v is in its proof, for c0 > 1 (NIT 2,
+    as above);
   - 10.15(1) for the period.
 - Not refereed.
-- It replaces "[cited, implicit] + [cert]" in R12 F4, LAP 2 / 6.1 / 8.5 and PROOFMAP N8.
+- It replaces "[cited, implicit] + [cert]" in R12 F4, LAP 2 / 6.1 / 8.5 and PROOFMAP N8. Refereeing: R27
+  (docs/referee_28.md): items 1-2 PASS WITH FIX, FIX 1, 4, 5 applied here (M77); FIX 2 (LAP 13) and the other lines'
+  status lines of FIX 3 are L24 / L26 / L27's files; items 3-5 in progress.
 
 ### 11.27 M73: (EF-4) SLOPE at post-Diamond Ford splits, by the FD-ID closed-form route [proved given FD-ID (under referee)] (`annals_ef4_pdslope.py 1500`, log `annals_ef4_pdslope_1500.log`; mutant `annals_ef4_pdslope_mut_600.log`)
 Independent of L27's τ + AFF route, which was not read (orchestrator's instruction).
@@ -3328,14 +3356,15 @@ correspondingly weaker on those rows.
 pieces (S_i, the partner and its depth) for all k, and positions affine in k.
 - Q-copy classes: this is L24 14.9 items 4-5's case constancy (ef4lift, z3 over k), proved for all k for the Q-copy
   class (under R25). The Q-copy SLOPE label is therefore "[proved given FD-ID (R27) and the Q-copy tile part (R25)]".
-- Big-parent classes: the corresponding constancy is ⚠CERT to 1500 (R25's extended check). L24 is proving it. The
-  big-parent SLOPE label inherits it: "[proved given FD-ID; case constancy ⚠CERT ≤ 1500, proof in progress (L24)]".
+- Big-parent classes: the corresponding constancy was ⚠CERT to 1500 (R25's extended check). L24 5f646bf now proves it
+  for all k (24 patterns, z3 over k), under R25's closing check (M77 update). The big-parent SLOPE label is therefore
+  "[proved given FD-ID (R27) and the big-parent tile part (L24 5f646bf, under R25)]".
 - SIGNGATE (sign stability of the L1 variables) is this script's own check. It is proved from the affinity, given the
   above.
 
 **Status.** (EF-4) SLOPE at post-Diamond splits:
 - Q-copy case: **[proved given FD-ID (under referee R27)]**.
-- Big-parent case: **[proved given FD-ID and the big-parent tile part (⚠CERT, proof in progress)]**., plus the other inputs
+- Big-parent case: **[proved given FD-ID and the big-parent tile part (L24 5f646bf, under R25)]**., plus the other inputs
 above. LAT is trivial (units, Λ = Z²). Together with N23b's tile part (under R25), post-Diamond (EF-4) is complete
 modulo those referees. This is a second route to L27's; the two have not been compared.
 

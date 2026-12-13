@@ -13,7 +13,7 @@ SYMBOLIC part (sympy, all parameters):
       90-degree rotation: A_{rho C} - R A_C R^T = [[1, 1], [1, -1]];
       the vertical period (w' = w + 2 c i): A' - A = [[0, 1], [1, 0]] = J (REPORT 10.15(1)).
       Mutant (gate): w' = c(2 + 2i) + w gives a non-constant difference.
-  D   R19's data transport for rho, a' = eps i (a - (1 + i) conj v), v' = eps i v (referee_20 sec. 6; REPORT 9.6
+  D   R18's data transport for rho, a' = eps i (a - (1 + i) conj v), v' = eps i v (docs/referee_19.md sec. 6; REPORT 9.6
       "Frames"), is the case R = eps i, H = H_rho of E. And a = A v implies a' = A' v' for any (R, H) of A.
 
 NUMERICAL gate (exact integers): for every Ford or Diamond circle C with c <= K in annals_odo's tree (both lines, both
@@ -70,7 +70,7 @@ def symbolic():
     print("A  period 2i: A' - A =", d_per.tolist(), "PASS" if ok_per else "FAIL")
     print("A  mutant w' = c(2+2i) + w: difference depends on w:", "yes (mutant caught)" if mut_dead else "NO (gate dead)")
     ok &= ok_rho and ok_per and mut_dead
-    # D: R19's formula = (R = eps i, H_rho)
+    # D: R18's formula = (R = eps i, H_rho)
     vx, vy, ax, ay = sp.symbols('vx vy ax ay', real=True)
     vz = vx + sp.I * vy; az = ax + sp.I * ay
     for e in (1, -1):
@@ -78,7 +78,7 @@ def symbolic():
         R = e * sp.I; Rv = R * vz
         HRv = (1 + sp.I) * sp.conjugate(Rv)                 # H_rho(w) = (1 + i) conj(w) = [[1,1],[1,-1]]
         good = sp.simplify(sp.expand(ap - (R * az + HRv))) == 0
-        print("D  R19 rho data transport (eps = %+d) = (R = eps i, H_rho):" % e, "PASS" if good else "FAIL")
+        print("D  R18 rho data transport (eps = %+d) = (R = eps i, H_rho):" % e, "PASS" if good else "FAIL")
         ok &= good
     # H_rho as a matrix
     wx, wy = sp.symbols('wx wy', real=True)
