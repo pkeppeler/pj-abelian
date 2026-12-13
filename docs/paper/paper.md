@@ -1,10 +1,9 @@
----
-title: "The sandpile identity on a rectangle switches from a pillar to a band at aspect ratio 1.3627941399..."
-status: "DRAFT (line P1). Not submitted, not posted, not reviewed by any human. See Appendix B."
-date: 2026-12-13
----
 
 # The sandpile identity on a rectangle switches from a pillar to a band at aspect ratio 1.3627941399...
+
+*Notation: displayed formulas are LaTeX; inline formulas are in ASCII (tau, beta, lambda, mu for the Greek
+letters, Lap for the discrete Laplacian, <= for less or equal, int for an integral). Converting the inline formulas is
+a pending editorial task.*
 
 *Draft. Written by a Claude session from the repository's notes. Every status label below is taken from the
 repository's line notes and referee reports; where those disagree, the weaker claim is used and the conflict is
@@ -16,7 +15,7 @@ On a W x H rectangle of Z^2 with a sink around its boundary, the identity elemen
 block of 2s at its centre. As the rectangle is made taller, the block narrows into a vertical pillar, vanishes, and
 reappears as a full-width band. We give a closed form for the aspect ratio at which the band first appears:
 
-    2h = (tau^2 + 2 tau - 1)/(tau^2 + 1) = 1.3627941399...,
+$$2h=\frac{\tau^2+2\tau-1}{\tau^2+1}=1.3627941399\ldots,$$
 
 the real root of 13x^3 + 23x^2 - 21x - 47, where tau = 1.7148059167... is the real root of 2t^3 - t^2 - 3t - 2.
 We prove in Lean, with no hypotheses, that for every width the band first appears at height exactly 2c(W) + 3, where
@@ -81,7 +80,7 @@ read.
 
 Let tau = 1.7148059167... be the real root of 2t^3 - t^2 - 3t - 2, and
 
-    h = (tau^2 + 2 tau - 1)/(2(1 + tau^2)) = 0.6813970699...,    2h = 1.3627941399...,
+$$h=\frac{\tau^2+2\tau-1}{2(1+\tau^2)}=0.6813970699\ldots,\qquad 2h=1.3627941399\ldots,$$
 
 so 2h is the real root of 13x^3 + 23x^2 - 21x - 47. Our results, with their status (Section 2 has the precise
 statements):
@@ -132,7 +131,7 @@ cited proofs that do not seem to work as written; Appendix B describes how the w
 Let G = {1, ..., W} x {1, ..., H}. For f : Z^2 -> Z write Lap f(p) = sum over the four neighbours q of p of
 (f(q) - f(p)). Let
 
-    U* = the least integer function with U* = 0 off G and Lap U* <= 3 on G.
+$$U^*=\text{the least integer function with } U^*=0 \text{ off } G \text{ and } \Delta U^*\le 3 \text{ on } G.$$
 
 It exists because the admissible set is nonempty (the zero function), bounded below, and closed under pointwise
 minimum. Then e = Lap U* restricted to G is the identity of the sandpile group of G (Theorem 4.1 below; Lean
@@ -142,7 +141,7 @@ and bottom rows.
 **The half-strip problem.** Let v_inf be the least integer function v >= 0 on {1, ..., W} x {1, 2, ...} with
 Lap v <= 1 there, with v(x, 0) = x(W + 1 - x) on row 0 and v = 0 on the columns x = 0 and x = W + 1. Let
 
-    c(W) = the index of the last nonzero row of v_inf.
+$$c(W)=\text{the index of the last nonzero row of } v_\infty.$$
 
 (Lean `capC`, `vinf`, `HalfAdm` in `lines/L8/SandpileL8/Switch.lean`.) The caps of the identity have c(W) + 1 rows
 once the band exists (Theorem 4.1).
@@ -170,8 +169,7 @@ Together, (A1) and (A2) are the two halves of [LPS-Ann, Thm 1.2] (stated as Thm 
 
 Let tau = 1.7148059167... be the real root of 2t^3 - t^2 - 3t - 2 and
 
-    beta = (1 + 2 tau - tau^2)/(2(1 + tau^2)) = 0.1889392312...,
-    h    = (tau^2 + 2 tau - 1)/(2(1 + tau^2)) = 0.6813970699....
+$$\beta=\frac{1+2\tau-\tau^2}{2(1+\tau^2)}=0.1889392312\ldots,\qquad h=\frac{\tau^2+2\tau-1}{2(1+\tau^2)}=0.6813970699\ldots$$
 
 Then h^2 + beta^2 = 1/2, and 2h = 1.3627941399... is the real root of 13x^3 + 23x^2 - 21x - 47 (Lean `ratio_cubic`,
 `h_sq_add_beta_sq`).
@@ -194,7 +192,7 @@ topological assembly of Section 4.4 (Lemma G). Then:
 1. (A1) implies h_inf <= h, that is, lim H_switch(W)/W <= 2h.
 2. (A1) and (A2) together imply h_inf = h, that is,
 
-        lim_{W -> inf} H_switch(W)/W = 2h = 1.3627941399...,      lim c(W)/W = h.
+$$\lim_{W\to\infty}\frac{H_{\rm switch}(W)}{W}=2h=1.3627941399\ldots,\qquad \lim_{W\to\infty}\frac{c(W)}{W}=h.$$
 
 Theorem 3.2 is the statement that the switch happens at the closed form. Everything that is not unconditional in it is
 named: the trust base (cited results, certificates, topology) and the hypotheses (A1), (A2).
@@ -306,7 +304,7 @@ from one tangency point of the unit circle at (1, 0) to the other.
 
 The relevant pieces near the top-left corner are two Ford families. For a rational c = p/k <= 0,
 
-    P_c has Hessian H(c) + e1 e1^T / k^2,     Y_c has Hessian H(c) + e2 e2^T / k^2,
+$$D^2P_c=H(c)+\frac{e_1e_1^{T}}{k^2},\qquad D^2Y_c=H(c)+\frac{e_2e_2^{T}}{k^2},$$
 
 the Ford circles tangent to the line x = 0 at (0, 2c) from the right and from the left. For k = 1 these are the unit
 pieces P_n = (2, 1, n) along the side wall and Y_n = (1, 2, n) along the top wall. The lines x = 0, x = 2 and x = -2
@@ -340,7 +338,7 @@ Define the seam S(c) as the critical point of P_c - Y_c.
 **Lemma 3.2 [proved given S2(a); `lines/L7/derivation.md` Lemma 3].** P_c and Y_c agree to first order somewhere iff
 there is a quadratic q_c with Hessian H(c) such that
 
-    P_c = q_c + (xi - S_xi(c))^2 / (2k^2),     Y_c = q_c + (eta - S_eta(c))^2 / (2k^2).
+$$P_c=q_c+\frac{(\xi-S_\xi(c))^2}{2k^2},\qquad Y_c=q_c+\frac{(\eta-S_\eta(c))^2}{2k^2}.$$
 
 So every Ford piece is determined by the seam point S(c) and one quadratic q_c touching u to first order at S(c).
 
@@ -351,7 +349,7 @@ D = b - a = 1/(k_a k_b), m = J(w_a - w_b)/D and C = (rho_b - rho_a)/D - m_xi m_e
 
 **Lemma 3.3 (Farey law) [proved given S2(b); Lean `farey_gap`].** The first-order gap between P_a and P_b vanishes iff
 
-    k_b^2 (m_xi - S_xi(a))^2 - k_a^2 (m_xi - S_xi(b))^2 = 2 k_a k_b C,
+$$k_b^2\,(m_\xi-S_\xi(a))^2-k_a^2\,(m_\xi-S_\xi(b))^2=2k_ak_b\,C,$$
 
 and likewise in eta for Y_a, Y_b. (An earlier hand version had the opposite overall sign; it was found by the Lean
 formalisation and is immaterial, since only gap = 0 is used.)
@@ -359,13 +357,13 @@ formalisation and is immaterial, since only gap = 0 is used.)
 **Lemma 3.4 (envelope) [derived given S2, S3].** Under localisation, the additive quantities D m and
 D(m_xi m_eta + C) become Riemann sums, and in the limit
 
-    w(c) = -J int_{-inf}^c S,     rho(c) = int_{-inf}^c S_xi S_eta,
+$$w(c)=-J\int_{-\infty}^{c}S,\qquad \rho(c)=\int_{-\infty}^{c}S_\xi\,S_\eta,$$
 
 that is, d grad u(S) = H(c) dS along the seam. Only int S and int S_xi S_eta enter.
 
 **Lemma 3.5 (wall law) [derived given S2(c)].** P_n reaches the left wall with u = 0 and C^1 contact iff
 
-    int S_xi S_eta = (1/2)((int S_xi)^2 - S_xi^2)     at c = n,
+$$\int_{-\infty}^{n}S_\xi S_\eta=\tfrac12\Big(\Big(\int_{-\infty}^{n}S_\xi\Big)^2-S_\xi(n)^2\Big),$$
 
 and the same with eta for Y_n and the top wall. At c = 0, P_0 = xi(xi - 1) + (1/2)(eta - h)^2 with h = int S_xi(0),
 so h is the cap height, and the wall law at 0 reads h^2 + beta^2 = 1/2 with beta = S_eta(0).
@@ -384,12 +382,12 @@ v_X = r(t^2 - 1)/(2(t + r)^2).
 0.1998 in `lines/L3c/prove_unique.py`, 3/8 per variable in Lean].** If both children of a Farey interval carry shapes
 t_L, t_R and the parent law holds, then the parent's shape is
 
-    t = F(t_L, t_R),     F(a, b) = (5ab + 2a + 2b + 2)/(2ab + 2a + 2b + 1),
+$$t=F(t_L,t_R),\qquad F(a,b)=\frac{5ab+2a+2b+2}{2ab+2a+2b+1},$$
 
 independent of r. F is a contraction on [1, inf)^2, so every infinite Farey tree has the same constant shape, the
 fixed point of F(t, t) = t:
 
-    2 tau^3 - tau^2 - 3 tau - 2 = 0,     tau = 1.714805916733986...
+$$2\tau^3-\tau^2-3\tau-2=0,\qquad \tau=1.714805916733986\ldots$$
 
 With constant tau, mediant additivity fixes the split ratio
 sigma_X(r) = tau^2 (r + tau + 1)/((r + tau)(tau^2 + tau + 1)), and the second-moment residual is proportional to
@@ -400,11 +398,11 @@ sigma_X(r) = tau^2 (r + tau + 1)/((r + tau)(tau^2 + tau + 1)), and the second-mo
 **Proposition 3.8 [proved given the laws; Lean `wall_recursion`, `wall_unique`, `levels_eq_lam`].** Subtracting
 consecutive wall laws gives the level recursion ell_{n-1} = psi(ell_n) with
 
-    psi(l) = (3 tau + 2)/(7 tau + 3 - (2 tau - 1) l),
+$$\psi(l)=\frac{3\tau+2}{7\tau+3-(2\tau-1)\,l},$$
 
 a Mobius contraction of [0, 1]. Its fixed point is
 
-    lambda = tau^2/(tau^2 + tau + 1) = 0.5199592250...,  the real root of 7l^3 - 10l^2 + 11l - 4,
+$$\lambda=\frac{\tau^2}{\tau^2+\tau+1}=0.5199592250\ldots,\quad\text{the real root of } 7l^3-10l^2+11l-4,$$
 
 so X(c - 1) = lambda X(c) at every level, and int X = tau X at every integer. The cross wall law then gives
 tau int Y = Y, so the antisymmetric mode decays by mu = 1/(tau^2 + tau + 1) = 0.1768232388 per level (under S5;
@@ -417,8 +415,7 @@ solutions.
 The centre conditions S_xi(0) = 1/2 and int S_eta(0) = 1/2, together with int X = tau X(0) and tau int Y = Y(0), give
 X(0) + Y(0) = 1 and (tau X(0) - Y(0)/tau)/2 = 1/2, hence
 
-    beta = (1 + 2 tau - tau^2)/(2(1 + tau^2)) = 0.1889392312...   (root of 104x^3 + 60x^2 + 22x - 7),
-    h    = (tau^2 + 2 tau - 1)/(2(1 + tau^2)) = 0.6813970699...,
+$$\beta=\frac{1+2\tau-\tau^2}{2(1+\tau^2)}=0.1889392312\ldots\ \ (\text{root of } 104x^3+60x^2+22x-7),\qquad h=\frac{\tau^2+2\tau-1}{2(1+\tau^2)}=0.6813970699\ldots,$$
 
 h^2 + beta^2 = 1/2 identically in tau, and 2h = 1.3627941399 is the real root of 13x^3 + 23x^2 - 21x - 47.
 X(0) = (tau + 1)/(tau^2 + 1).
@@ -427,7 +424,7 @@ X(0) = (tau + 1)/(tau^2 + 1).
 
 On a Farey interval inside [-n-1, -n] reached from the unit interval by l left and r right Stern-Brocot steps,
 
-    dX = X(0) lambda^n (1 - lambda) lambda^l mu^r (k_b + tau k_a)/(tau + 1),
+$$dX=X(0)\,\lambda^n(1-\lambda)\,\lambda^{l}\mu^{r}\,\frac{k_b+\tau k_a}{\tau+1},$$
 
 and dY is the mirror image with lambda and mu exchanged [checked on 24,573 intervals to 43 digits]. Each coordinate
 of the seam is the arclength of a convex de Rham curve (line L12, `FINDINGS.md` 2026-12-12 21:46Z). LPS's Apollonian curves appear to be the symmetric
@@ -622,7 +619,7 @@ identities via Theorem 1).
 Since c(W) + 1 is the cap, one tall run per width measures the switch. Fitting cap = h L + const on the widths
 W >= 840 gives (30 widths from 840 to 16800, `lines/L1/fits.txt`)
 
-    2h_fit = 1.362823 +- 0.000035 (straight line),   1.362795 +- 0.000057 (with a 1/W term),
+$$2h_{\rm fit}=1.362823\pm0.000035\ \text{(straight line)},\qquad 1.362795\pm0.000057\ \text{(with a } 1/W \text{ term)},$$
 
 against the closed form 1.3627941. Line L1's preferred fit (cap = hL + c + d/L, W >= 2000, 25 widths) gives
 1.36280 +- 0.00006. The residual c(W) - h(W + 1) stays in [-1.28, 0.09] for every certified W >= 200 and has no visible
@@ -652,9 +649,9 @@ not a proved bound. L16's certified table later showed offsets as low as -0.28, 
 
 **Resolution.** The same rule applied to other values of h gives the same predictions over a whole interval. The cap
 13084 at W = 19200 is predicted for h in [0.681374, 0.681429], and 16355 at W = 24000 for h in [0.681391, 0.681435].
-Both together allow h in
+Both together allow
 
-    [0.681391, 0.681429],   total width 3.8 x 10^-5,
+$$h\in[0.681391,\ 0.681429],\qquad\text{total width } 3.8\times10^{-5},$$
 
 which contains the closed form h = 0.6813971 and also, for example, h = 0.681425, the slope of a straight-line fit to
 the ten caps at W = 840..7200 that was used before the closed form was known. (This computation is ours, in P1; the
@@ -755,8 +752,8 @@ session re-derived the counterexample, usually with independent code.
 ### A.1 Prop. 4.3, Claim (and the base case of Lemma 10.5): maximality
 
 *What the proof does.* The Claim is the induction step in the maximality proof for Ford circles. Its Case 4 applies
-the induction hypothesis to Y ∩ E_2 without checking that the hypotheses hold there. Lemma 10.5, which proves
-maximality for general circles, uses the Ford and diamond Claims as its base case and recurses into T_1^± in the same
+the induction hypothesis to Y intersect E_2 without checking that the hypotheses hold there. Lemma 10.5, which proves
+maximality for general circles, uses the Ford and diamond Claims as its base case and recurses into T_1^+ and T_1^- in the same
 way.
 
 *Counterexample.* p/q = 1/3, g(x) = ceil(x_1 x_2 / 3), Y = {(2,2), (3,2), (3,3), (2,3)}. At (2,2),
