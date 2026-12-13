@@ -2266,11 +2266,11 @@ This section stands alone (L23 PROOFMAP open question 5). Earlier sections are c
 | base (B), centre: CEN [N22] | JC 2.41-2.42, 2.53 (c4z3, c4z_derive) | [proved given L23 11.16 FE and L27 CH Fact 1] (the size-2 base is not an input of CEN) | FE: R19 PASS WITH FIX; CEN: R22 PASS WITH FIX (referee_23 sec. 10), fixes applied (2.53) |
 | (EF-4) [N23]: tile part | L23 11.21 (a)-(d) | [proved] | R21 PASS WITH FIX (applied) |
 | (EF-4): lattice and slope | L23 11.24; slopes along the trace L27 SINST | LAT [proved]; SLOPE [proved] at the centre, [proved given SINST] at Ford, Diamond and ROOT4 terminals | R20 (referee_21 sec. 15); SINST: R22 PASS WITH FIX |
-| (EF-4) at post-Diamond c = 4 splits (below a Diamond pole, not a chain terminal) | PCHAIN 6 A4 | **OPEN** as proof (L24); [cert] to 600 via `f1_ef4.py` (DF words, both partners) | — |
+| (EF-4) at post-Diamond c = 4 splits (below a Diamond pole, not a chain terminal) | PCHAIN 6 A4; L24 76452fd | tile part: claimed [proved] for all k >= 2 by L24 (76452fd), **under R25**; slope part: L27's, open. [cert] to 600 via `f1_ef4.py` (DF words, both partners) | tile: R25 refereeing |
 | L steps [N24] | JC 2.16 (L23 annals_96sym engine) | [proved] generic; at Ford A' given L23 9.6 | 9.6: R18 PASS WITH FIX |
 
-**Status of (JC).** [proved] given the table, except for **one open input**: (EF-4) at post-Diamond c = 4 splits
-(L24). Unrefereed inputs:
+**Status of (JC).** [proved] given the table, except for **one open input**: (EF-4) at post-Diamond c = 4 splits.
+Its tile part is claimed by L24 (76452fd, all k >= 2, under R25); its slope part is L27's and open. Unrefereed inputs:
 - L24 Lemma 10.4 (R25 refereeing);
 - L23 11.20 (R20 refereeing);
 - (JC) as a whole: this section, for the fresh referee.
