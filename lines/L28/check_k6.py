@@ -19,7 +19,7 @@ from common import load_c, H_ENC, sign_lin, rank_mod_p
 
 c = load_c(); Wmax = max(c)
 W0 = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-B = int(sys.argv[2]) if len(sys.argv) > 2 else 2
+KB = int(sys.argv[2]) if len(sys.argv) > 2 else 2
 Ws = list(range(W0, Wmax + 1))
 lo, hi = H_ENC
 fl = {}
@@ -40,13 +40,13 @@ for W in Ws: base[W] = c[W] - fl[W]; rk[W] = rank[W]
 def designs():
     out = []
     for K in range(2, 12):
-        n1 = (Wmax + 1) // B ** K - 1        # need B^k n + r <= Wmax for n <= n1, all k <= K, r < B^k
+        n1 = (Wmax + 1) // KB ** K - 1        # need B^k n + r <= Wmax for n <= n1, all k <= K, r < B^k
         if n1 < 2: break
         nlo = max(1, -(-W0 // 1))           # n >= 1 and 2^k n + r >= W0 (checked below)
         idx = [];
         for k in range(K + 1):
-            for r in range(B ** k):
-                row = [B ** k * n + r for n in range(1, n1 + 1)]
+            for r in range(KB ** k):
+                row = [KB ** k * n + r for n in range(1, n1 + 1)]
                 if row[0] >= W0: idx.append(row)
         out.append((K, n1, np.array(idx)))
     return out
@@ -65,7 +65,7 @@ for K, n1, idx in designs():
 amax = max(len(set((base - (rk < j))[W0:].tolist())) for j in range(len(Ws) + 1))
 import math
 tmin = next(t for t in range(1, 1000) if amax ** t >= best_auto[0])
-print('(a) RESULT (base %d): for every real b, the kernel' % B + ' of e = c - floor(hW+b) on [%d, %d] has >= %d elements: no lsd-first'
+print('(a) RESULT (base %d): for every real b, the kernel' % KB + ' of e = c - floor(hW+b) on [%d, %d] has >= %d elements: no lsd-first'
       ' DFAO with < %d states; e takes <= %d values for every b, so no msd-first DFAO with < %d states'
       % (W0, Wmax, best_auto[0], best_auto[0], amax, tmin))
 best_reg = None
@@ -74,4 +74,4 @@ for K, n1, idx in designs():
     r = rank_mod_p(M)
     print('  (b) depth K=%d, %d x %d kernel matrix of c: rank mod p = %d' % (K, M.shape[0], M.shape[1], r))
     if best_reg is None or r > best_reg: best_reg = r
-print('(b) RESULT (base %d): c restricted to [%d, %d] is not %d-regular with a kernel module of rank < %d' % (B, W0, Wmax, B, best_reg))
+print('(b) RESULT (base %d): c restricted to [%d, %d] is not %d-regular with a kernel module of rank < %d' % (KB, W0, Wmax, KB, best_reg))
