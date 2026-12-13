@@ -1597,9 +1597,9 @@ the side wall's contribution.
   carry no formula, so the argument is no longer about the contact laws.
 - **The 2 isolated wall records.**
   - #1: A = (2, 0, 0), β = (-4801, 0), 784,801 cells, rows 3272-3599. This is the band piece U* = X(X - L) of the
-    half-strip, v = 0, and it is not a ladder level. It touches the wall identically: F(0, Y) = 0 for all Y. It has no
-    zero saddle with the ladder because its Hessian difference with every wall record is degenerate in the needed
-    way, so it is a separate base case.
+    half-strip, v = 0, and it is not a ladder level. It touches the wall identically: F(0, Y) = 0 for all Y. In the data it
+    has no zero envelope saddle with any wall record. I did not analyse why: its transition to P_0 is the band
+    boundary row c, not a saddle contact. So it is a separate base case.
   - #470: A = (2, 1, -5), the ladder level P_5. It is small (608 cells, rows 80-106, X <= 51), near the top-left
     corner. Its neighbours P_4 and P_6 near the corner are absent from the records: L29's segmentation keeps only
     seeds >= 40 cells and periods <= 12. So it is isolated by missing data, not by a different mechanism. It touches
