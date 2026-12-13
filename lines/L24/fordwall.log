@@ -1,0 +1,4 @@
+Part 1 (symbolic corner/endpoint identities): True
+Part 2: Lemma A and the minimiser set on 490 Ford circles q <= 40: violations 0
+Part 3 (R1') identity on side-wall records x 7 beta_Y shifts: 630 checks, failures 0
+RESULT PASS

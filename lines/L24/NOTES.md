@@ -192,3 +192,4 @@ thickweb, sginherit and pairs 1500 are still running. ulcheck 300 done.
 - LAP 12: L31 shift table. offsetmech.py (mechanism 294/294), diamondp.py (p = LPS periodic part), shiftcircles.py; Diamond conjecture (k-1)/(8(k+1)); no curvature-only closed form.
 - R15 fixes applied: SS-1 (9.6D clause), SS-2 (transfer), SS-3 (c = 4 exhaustive), SS-4 (sssym docstring), LE-1 (lesym = proof of record), LE-2 (c = 4 proved), DS-1 (dsz3 D0 no pinch point), DS-2, (W2) citation L27 a749e2b.
 - LAP 12 update: Diamond shift confirmed out of sample at k = 5 (shiftoos.py); excess law 292/294 (shiftlaw.py); L31 window (-3/2,1/2) cut the k = 5 contacts (s = 389/720).
+- LAP 13: Ford dominance Lemma A (induction, sympy corners), Corollary B (minimisers x1 in qZ), Thm 13.1 R1' <=> wall touching (identity 1/8), Thm 13.2 line agreement => zero saddle; fordwall.py, fordline.py.
