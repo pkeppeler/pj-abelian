@@ -1,0 +1,3 @@
+# measure_lean.py vs L1 measure.py on exact U (big/U{W}.int64). At 16800 the differing fields are the S(-1)/S(-2) pairings and P1..Y2 fits only (tie among exact fits); n=0 fields agree to ~1e-15.
+W=9600: 115 values; all integer/str fields identical: True; max rel diff of float fields 9.91e-01; max abs diff 9.83e-08 at /pieces/Y2/periodic_amp_lattice; beta_fit L1 0.18878241849807442 lean 0.1887824184980743
+W=16800: 123 values; all integer/str fields identical: False; max rel diff of float fields 3.73e+291; max abs diff 4.00e+00 at /S_lattice(-2)[1]; beta_fit L1 0.188887566216298 lean 0.18888756621629854
