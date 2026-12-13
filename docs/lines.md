@@ -57,6 +57,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
+| R28 | (pending) | claude/referee-28 | referee_29: L27 PCHAIN sec. 9, post-Diamond SLOPE |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | referee_28: L23 FD-ID (REPORT 11.26), full-network env, checks Annals citations at source; started |
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | referee_27: L21 JC 2.52 consolidated (JC), plus Thm 10.1 step 1 and LAP 8.7 N <= 1 (added after R25 sec. 6) |
 | R25 | session_01Vp5YgWZmsEwXTRNEWGHARA | claude/referee-25 | 10.4 PASS WITH FIX (6290faa); Thm 10.3 + 14.9 (ee304ad): 10.3 route to (N1) is a type mismatch, superseded; 14.9 scope FAIL as written (big parent), fix found; next: 14.10 + big-parent extension |
@@ -628,6 +629,25 @@ of linear forms are used, and the citations (dt2b_sym, refereed by R21; L32 for 
 mirror proof). Rerun sinst_check from a clean copy; mutate.
 
 Deliverable: docs/referee_23.md, and analysis/referee_23/.
+
+## R28: referee for L27 PCHAIN sec. 9, the post-Diamond SLOPE  (branch `claude/referee-28`)
+
+L27 PCHAIN sec. 9 (344b6c5) claims the last open cell of (EF-4): at every post-Diamond c = 4 split, slope(P_i) -
+slope(S_i) = A_C(e_i), with C = C(S_i) a unit circle. Status: [proved for 2 <= k <= 26]; for k > 26, proved given
+L24's case constancy (LAP 14.10, under R25). Part A (postdiam_slope.py) is a formal forest built on annals_odo's
+successor rule: it checks F = e and tau(F) = A_C(e) for both roles of the two-square member (Q copy and parent
+D_{k-1}). For all k it argues that tau(F) is quadratic in k and constant at 25 points. Part B (postdiam_chain.py) is a
+certificate on the actual pieces: 1,760 splits, 3,520 partners. R28 referees:
+1. the claim against what (EF-4), JC 2.27 and PCHAIN sec. 8 consume;
+2. part A: that the formal forest is the construction (its gates), that the instance enumeration covers both roles
+   and every pattern, and that the F = e, tau(F) = A_C(e) check proves the slope identity;
+3. the all-k step: is F really quadratic in k (N^2 = 0, rotation 0 at every chain step), and what exactly does it
+   need from case constancy;
+4. inputs: SINST H_n at Diamond-centred terminals, Lemma T, L24 10.4, LAP 14.10;
+5. both scripts: rerun from a clean copy, gates, the three mutants, and one mutant of R28's own.
+L23 is proving the same cell by a different route (FD-ID with the g_k closed form). R28 does not read L23's version.
+
+Deliverable: docs/referee_29.md, and analysis/referee_29/.
 
 ## R27: referee for L23 FD-ID, the Ford/Diamond identification (REPORT 11.26)  (branch `claude/referee-27`)
 
