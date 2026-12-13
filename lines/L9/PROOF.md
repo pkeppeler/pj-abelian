@@ -63,7 +63,11 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
     - Not needed for (a2): Lap g_C <= 1, the equality case of Lemma 10.3, Lemma 4.4, and the infinite-X reductions.
     - Status of the cited inputs (L23 line-check, unrefereed):
       - Lemma 10.1 is correct.
-      - Lap = 1 on the web: correct with a fixable gap in Lemma 9.5's "Moreover" clause.
+      - Lap = 1 on the web: the published proof rests on the "Moreover" clause of Lemma 9.8 [l.otile].
+        - That clause is false as stated at seam ends, and true with the hypothesis N(x) in T0 u T0' ([cert] 1500).
+        - The published one-sentence justification does not prove it; the missing step is a "diagonal lemma"
+          (S2), `lines/L23/REPORT.md` sec. 3.3.
+        - L24's Theorem W re-proves the web statement given (M).
       - Lemma 9.6's adjacency claims are certified to c <= 1500.
       - Lemma 7.3 and Thm 7.4 are being checked.
     - **The weak point:** the published proof of item 5 is reported invalid (L23; referee 10 auditing). L24 is

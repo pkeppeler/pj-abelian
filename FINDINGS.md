@@ -4,6 +4,37 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 17:10Z (L23 d79637d, merged): the Annals clause behind "Lap = 1 on the web" is false as stated and unproved as amended
+
+L23 line-checked (M), the "Moreover" clause of Annals Lemma 9.8 [l.otile]. This is the clause that both the published
+web statement and L24's Theorem W rest on (`lines/L23/REPORT.md` sec. 3.3).
+- **Numbering correction.** In this paper, claims and remarks share the theorem counter. L23's earlier "Lemma 9.5
+  Moreover" (in my 16:35Z entry) is Lemma 9.8; its "Lemma 9.6" is 9.10; c.isolatetwin is Claim 7.9.
+- **(M) as stated: false.**
+  - At the two ends of every seam T0 n T0', N(x) is not inside T0 u T0': 12,504 points to 1500.
+  - Smallest: diamond c = 12, w = 17+12i, x = (2,-1).
+- **(M) with the hypothesis N(x) in T0 u T0': true to 1500 [cert].** It holds at all 429,764 seam points, even in a
+  strong form: two C_i string tiles, one per side, with squares on a common diagonal at x.
+- **The published one-sentence justification does not prove it.**
+  - It would need every square at x to lie in a string tile. That fails at 26,464 points (19,872 in general tiles).
+  - Smallest general case: c = 28, w = 49+20i, x = (-1,-2).
+  - A diagonal string pair still exists at every such point, so the amended (M) survives, but nothing in the paper
+    shows it.
+- **What a proof needs.**
+  - (S1), the seam as an intersection of string interiors: correct in outline.
+  - (S3), touching cross pairs are left-lattice adjacent: checked line by line, correct given Lemma 9.7.
+  - (S2), the missing step, a "diagonal lemma": at each seam point some touching string pair has squares on a common
+    diagonal at x.
+  - Lemma 9.7: the i = 1 and i = 3 cases are correct. The i = 2 case and "interior string tiles are proper ancestors"
+    are only asserted, so they stay [cited] (consistent to 1500).
+- **Consequences.**
+  - L24's Theorem W needs a separate argument at seam ends (triple points: pick the pair whose union contains N(x)),
+    plus (S2).
+  - L24's K2 (interior k = 2 points) needs the same diagonal lemma. So (S2) is the common core of W and K2. Assigned
+    to L24; referee 12 has been told.
+  - Updated list of what Lemma 10.3 still needs: (S2), which gives W and K2; and the junction lower bound (L21).
+- **Rerun from a clean copy:** `annals_moreover.py 1500` (updated script): running; result to follow.
+
 ## 2026-12-13 17:04Z (L21 d2d7b8c, merged): the Mass Lemma is proved; only two local bounds and (M) remain for Lemma 10.3
 
 - **Mass Lemma [proved, given cited Lemma 7.3 T1, c.isolatetwin, c.applytop and the refereed P1]**
