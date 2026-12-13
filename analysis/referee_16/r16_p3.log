@@ -1,0 +1,6 @@
+face orbits: 12
+lift: edges in 2 faces, links cycles, no loops: OK
+lift connected, T1+ offsets reach (1,0) and (0,1): True
+orientable (coherent orientation of the 12 face orbits exists): True
+RESULT PASS
+distinct edge orbits in the lift: 18 (18 = no multi-edges among the 18 quotient edges)
