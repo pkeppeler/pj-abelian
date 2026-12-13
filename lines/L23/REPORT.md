@@ -1694,6 +1694,30 @@ checked against). All 12 face orbits have a source:
   - Also, the script's generic test demands Annals' slot order, so some generic Q are wrongly reported as terminal.
     Ford/Diamond terminality must be decided by the circle type.
   - These are fixes to the matcher, not to the mathematics.
+- **Matcher, second pass (M31) [cert to 600, partial].**
+  - Method: for each rotation r, d = 2x - X_c is rotated by i^r. A face f of G(Q) is accepted when both hold:
+    - the doubled offset is in L_Q (the inL test);
+    - each of the 4 squares at x lands, in Q's frame, in a Q-tile of f's source triple. A square owned by X must land
+      inside Q (T/Q/S pieces). A square owned by another piece must land outside Q's T-pieces (R pieces, or nothing).
+  - Results, K = 600:
+    - Self-test [PASS]: the two non-overlap junction faces (T1+,T2+,T3-) and (T1-,T2-,T3+) realise the P2 triples
+      (Q2+,T2+,T3-) and (S2-,T2-,T3+) at every generic circle, 210/210 each. L21 reported 208/208; their bound differs.
+    - The rotation is now unique in every matched row. r - s takes only these values per source face:
+      - r - s = 2 for the T1-face pairs and (T2+,T2-,T3±);
+      - r - s = 3 for the two T5 faces;
+      - r - s = 0 for the T-only faces with a generic Q.
+    - Ambiguous: 26 + 26 rows, both at the T4 faces (T1+,T1-@(1,1),T2±) with a two-square member. Three faces fit
+      there, at r - s = 0, 1, 3.
+    - Per-face outcome counts: matched (12 face-rows), mirror (Q generic but not in Annals' slot order), Ford/Diamond
+      terminal. No face is unmatched.
+  - **Red flag, not yet resolved.** Every successor lands in one of only two face orbits of G(Q):
+    - (T1+,T1-@(1,1),T2-);
+    - (T2+,T2-@(-1,0),T3-).
+    The 26/64 split follows the circle Q, not the source face. So the criterion above is a containment test: a
+    necessary condition, not face identity. Face identity needs the full triple to correspond: each member of the
+    instance maps to the matching member of f, piece by piece. Until that check is added, read the "successor map"
+    lines in the log as candidates, not as the map.
+  - Mirror Q (not in slot order) are still skipped. They need the slot permutation applied to the FACES table.
 
 **Open: P.threes paths and "W_T simple".**
 - P.threes needs, for each edge orbit, a touching pair of pieces whose common path contains both adjacent rho's.
