@@ -2566,7 +2566,39 @@ piece T_i^σ translated by an L_Q vector.
 - The matcher (11.7 M29-M32): [cert], not refereed as such.
 - σ / mirror (11.11): R16.
 
-**Status of (R2) (M48):** [cert to 600].
+**The even-s T4 family (M49).**
+- *One-level identities fail* (`annals_r2_nest.py`, log `annals_r2_nest.log`, a recorded negative).
+  - The data give six patterns, three per parity of s and swapped by σ. For i = 1, 2, 3: Y = T_Q ± v_i0, and the
+    cell at x is T3∓ ∓ v02, T1∓ ± (v01 + v02), T2∓ ∓ v01 respectively.
+  - The C2/C3 cells are not double-decomposition pieces of Y. The C1 cell's own pieces match Y's pieces only in part
+    (2 of 6).
+  - So the nesting c ⊆ Y does not close at one level by identities. It holds on the data, but it straddles deeper.
+- *Rotated complex K' (`annals_r2_rot.py 600`, log `annals_r2_rot_600.log`).* Let K' be Q's L-cell complex rotated by
+  90 degrees about cent(T_Q). Then:
+  - X is a union of K'-cells (T2);
+  - Y = T_Q + i^s v with s even is a union of K'-cells, since i^s v ∈ Λ = iL;
+  - Z is a K'-cell, because the placement at s, rotated back, is the placement at s-1, an L-cell by input (a);
+  - K' satisfies (F2), being a rotated copy of a dual complex.
+  So Proposition A in K' gives x = ρ'(f') for a face f' of the rotated figure. Its triple is a T4/T5 triple (by T2),
+  nested one to one in X, Y, Z.
+- Data, c <= 600: 3,092 of the 3,400 even-s rows satisfy the hypotheses (all three are unions of tilde K'-cells, 3
+  cells at x). The other 308 (s = 0) hit the tilde subtlety in K', the rotated Q4^- part.
+- **Caveat: this is a weak form.** K'-cells inside Y are *rotated* Q-pieces, not Y's own Def. 9.3 subtiles, because
+  Def. 7.1 is not rotation-invariant. So for even s this proves that a T4/T5-shaped successor triple exists at x,
+  nested in X, Y, Z. It does not prove that the CANONICAL successor (Def. 9.3 subtiles; L21 JC.md 2.33's U, V', W')
+  nests. The canonical form for even-s rows remains [cert to 600] (`annals_succ.py`). Whether the weak form suffices
+  for the Laplacian argument (subodometers are Def. 9.3 pieces) is for L21 to judge.
+
+**Status of (R2) (M49):** [cert to 600]. Rows at c <= 600, generic Q, --unit:
+
+| rows | status |
+|---|---|
+| 2,228 (T5 and odd-s T4, away from the overlap) | **canonical (R2) [proved]**: Proposition A in the L-complex, plus input (a) |
+| 3,092 (even-s T4) | **weak (R2) [proved]**: Proposition A in K'. Canonical form [cert] |
+| 656 (348 overlap-adjacent in L, 308 in K') | open: the tilde/Q4^- part, L+ argument at level Q |
+| Ford/Diamond terminal (EF-4) | open |
+
+Previous status line, superseded:
 - [Proved] for the T5 and odd-s T4 families away from the overlap: Proposition A + input (a), 2,228/6,560 rows.
 - Open:
   - the overlap-adjacent rows (348; L+ at level Q);
@@ -2634,6 +2666,8 @@ piece T_i^σ translated by an L_Q vector.
 | `annals_rho.py K [--down] [--mirror] [--unit]`, `annals_rho_600.log`, `annals_rho_down_600.log`, `annals_rho_mirror_600.log`, `annals_rho_mirror_unit_600.log` | P4 vertex positions: rho(F) per circle and face orbit (machine-readable), uniqueness checked | 600: 1 min |
 | `annals_t12.py`, `annals_t12.log` | M33: SYM (R-offsets rotate under x i, exact) and RING (cluster neighbours in G = the 12 R's), closing the T1 (i=1) and T2 gaps of sec. 5.3 | seconds |
 | `annals_mirror_sym.py`, `annals_mirror_sym.log` | M34: P1/P2 symbolic under the mirror genealogy (v23 = -i v32), relabelled figure; control | seconds |
+| `annals_r2_rot.py K`, `annals_r2_rot_600.log` | M49: (R2) even-s T4 via the rotated complex K' (weak form) | 600: 10 min |
+| `annals_r2_nest.py`, `annals_r2_nest.log` | M49: one-level nesting identities for even-s T4: recorded NEGATIVE (straddles deeper) | seconds |
 | `annals_r2_sym.py`, `annals_r2_sym.log` | M48: (R2) input (a): every T4/T5 parent-tile placement = Def. 7.1 piece + integer L-combination (24 exact identities) | seconds |
 | `annals_r2.py K`, `annals_r2_600.log` | M46: (R2) source-triple structure in Q's L-cell complex: families, parent tile = L-cell, even-s T4 nesting patterns | 600: 10 min |
 | `annals_fordframe.py K`, `annals_fordframe_1500.log` | M44: Ford frame equivariance (FE): class law CL by successor rule (24 cases, sympy), EQ (12 cases), VAL 896 circles in 4 classes | 1500: 1 min |
