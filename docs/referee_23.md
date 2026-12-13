@@ -213,3 +213,32 @@ changes. Add to `bad`: any "nest sub: target is" key other than "a T_Q copy", an
 5. Citations: R21 status; mirror Q via R21 1.6 and `r23_formal_step.py` (L32 independent); credit 11.23; cite 11.20
    for one unit parent.
 6. `sinst_check.py`: gate the T_Q-copy claim and chain termination.
+
+## 8. Fix check: L27 87185d1 (logs dcc5492, merged at f7c553e)
+
+Method: I read the SINST.md and sinst_check.py diffs against a809d25. I ran `r23_fixcheck.sh` (log
+`r23_fixcheck_300.log`) on a clean archive of f7c553e, with the bytecode cache off. It runs sinst_check at 300, the
+built-in `--mutant-SM3/SM4` flags, and two sed mutants of the same gates written independently of L27's flags.
+
+| fix (sec. 7) | status | reason |
+|---|---|---|
+| 1. Mirror base | CLOSED | Sec. 2 base now splits Annals q (C2's quadruple, v32, a32) and mirror q (stored C3's quadruple, v(C2, C3) = -i v32, slope +i a32 = tau(-i v32); P2m, 11.11(a), 11.20). This matches `r23_base_centre` and `r23_formal_step`. |
+| 2. Match => successor, inputs | CLOSED | R21 1.4 steps 1-3 are written into the step. P4 and Lemma 7.3 T4/T5 at Q (IH) are in the theorem's input list. |
+| 3. Member defined by the identity | CLOSED | The step defines each successor member as the piece named by "member + lambda = target (or its Def. 9.3 child with that label)", and states that no uniqueness of square containment is used. |
+| 4. Pair vectors in (T2) | CLOSED | Added to Lemma T with the six relations as I gave them. The unused a-flip bullet is kept and marked as such, which is fine. |
+| 5. Citations | CLOSED | dt2b_sym now reads R21 PASS WITH FIX; mirror Q cites R21 1.6 and `r23_formal_step`, with L32 independent; 11.20 for one unit parent; 11.23 credited. Nit: "(F2)" dropped from the canonical (R2) input list. L32 lists it as an input of Prop. A, so restore it unless the drop is deliberate. |
+| 6. Gates | CLOSED | RESULT now requires chains terminal = chains started (> 0), and sub nestings into a T_Q copy > 0 with 0 elsewhere. |
+
+Reruns (clean f7c553e, K = 300):
+- baseline: RESULT PASS, log byte-identical to the committed one; gates 1,152 / 1,152 terminal, 384 T_Q-copy subs,
+  0 other.
+- built-in `--mutant-SM3` and `--mutant-SM4`: RESULT FAIL, logs byte-identical to the committed ones (SM3: 0 T_Q-copy,
+  384 other; SM4: 960 / 1,152 terminal).
+- independent sed mutants of the same two sites: RESULT FAIL, same counts. So the gates do not depend on L27's flags.
+
+Not covered by this check: the new sec. 4 (S-trace, Lemma F) and the `--mutant-R` control. They were added after my
+review and are outside these fixes. One remark on a first read: Lemma F's R-tile bullet uses the a-side flip
+(a_0k = -i a_k0). Since 11.23 *defines* the R figure slope with that a_0k, this is consistent, but it is the first place
+where that bullet of (T1) is used for an a-quantity. My sec. 1 remark ("never used") applies to secs. 0-2 only.
+
+**Verdict on the fixes: all six CLOSED.** SINST secs. 0-2 now stand at PASS, with one nit ((F2) in the input list).

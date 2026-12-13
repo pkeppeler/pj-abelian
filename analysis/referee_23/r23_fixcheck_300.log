@@ -1,0 +1,23 @@
+== baseline 300
+byte-identical to committed log
+GATE every chain terminal: True 1152 / 1152
+GATE every sub nesting into a T_Q copy (and some occur): True 384 other 0
+RESULT PASS
+== built-in --mutant-SM3
+byte-identical to committed log
+GATE every chain terminal: True 1152 / 1152
+GATE every sub nesting into a T_Q copy (and some occur): False 0 other 384
+RESULT FAIL
+== built-in --mutant-SM4
+byte-identical to committed log
+GATE every chain terminal: False 960 / 1152
+GATE every sub nesting into a T_Q copy (and some occur): True 384 other 0
+RESULT FAIL
+== independent sed mutant x3 (sites: 1)
+GATE every chain terminal: True 1152 / 1152
+GATE every sub nesting into a T_Q copy (and some occur): False 0 other 384
+RESULT FAIL
+== independent sed mutant x4 (sites: 1)
+GATE every chain terminal: False 960 / 1152
+GATE every sub nesting into a T_Q copy (and some occur): True 384 other 0
+RESULT FAIL
