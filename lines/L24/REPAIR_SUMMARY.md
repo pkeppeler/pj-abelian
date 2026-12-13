@@ -52,8 +52,10 @@ sec. 11; it is well founded, since stage C uses SG only for smaller circles, and
   - The (B-F, c4 > 0) base clause: [proved] in Cases I and II-D, and [proved given PCHAIN steps 1-2] in Case II-g
     (LAP 14.7, 14.7a).
   - LAP sec. 10 itself has no referee report (PROOFMAP open question 6).
-- (EF-4) tile part at post-Diamond Ford splits: [proved for all k] (LAP 14.9). Together with L23 11.21 (a)-(d), the
-  (EF-4) tile part holds at every terminal kind on junction chains.
+- (EF-4) tile part at post-Diamond Ford splits (LAP 14.9): [proved for k ≤ 26] by exhaustive enumeration. For all k
+  it is [cert]: the affine lift's positions are proved affine, but its per-pattern case constancy is certified only
+  to k = 26. R25 will referee it. Together with L23 11.21 (a)-(d), this covers every terminal kind on junction
+  chains.
 - The (LB) deduction from (JC) [LAP 8.8]. The counting closure [LAP 6.1; refereed R12].
 
 **Chain-existence inputs: status per L23 PROOFMAP (2f79ec4, nodes N10-N23).** None of these is open as a statement
@@ -68,7 +70,8 @@ any more. What remains is referee coverage and the listed conditional inputs.
 - CH(C) (N16): [proved given (LS), (END), (PA), (U')] (L27 CH.md). R15 item 4 PASS; CH sec. 2 audited in R13 sec. 9.
 - (JC) (N20): [proved given (P), (B), (EF-4), Lemma 0, L steps] (L21 JC 2.2, 2.27, 2.34, 2.51).
   - (P) is PCHAIN (N21): R24 pending, with two citation gaps flagged in PROOFMAP sec. 3.
-  - (EF-4) (N23): tile part proved (L23 11.21; post-Diamond splits: LAP 14.9); LAT proved; SLOPE proved given SINST.
+  - (EF-4) (N23): tile part proved (L23 11.21). At post-Diamond splits (LAP 14.9) it is proved for k ≤ 26 and
+    [cert] beyond. LAT proved; SLOPE proved given SINST.
   - (JC) as a consolidated statement has no referee report of its own (PROOFMAP open question 5).
 - Certified only, on the main line (PROOFMAP sec. 3.1): FD-ID (N8). Off the main line: (R1) / (R1-base) [cert to 600].
 
@@ -98,5 +101,6 @@ R12); the sec. 5.3 orbit statement and the equivariance of the construction unde
   - FD-ID (cited, implicit in Annals; ⚠CERT);
   - PCHAIN (R24 pending, two citation gaps);
   - referee coverage of (JC) as a whole, of LAP sec. 10, and of CEN at the c4 = 0 centre;
-  - SINST for the (EF-4) slopes along traces.
+  - SINST for the (EF-4) slopes along traces;
+  - the all-k lift of post-Diamond (EF-4) (case constancy [cert k ≤ 26], LAP 14.9).
 - No analytic statement remains. Status lines refreshed against L23 PROOFMAP 2f79ec4 (2026-12-13).**

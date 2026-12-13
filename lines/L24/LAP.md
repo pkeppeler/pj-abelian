@@ -2267,8 +2267,10 @@ L32); canonical (R2) on T4 odd-s / T5 even-s rows (L23 11.18 / 11.20). R24 is re
 - 11.21(b) covers only the c = 12 centres with U = the c = 4 Ford tile. The case here (U a Diamond copy, Q = D_k, any
   k) is not in 11.21.
 
-**2. Result: (EF-4) tile part holds at every post-Diamond split, for every Diamond D_k (k ≥ 2), on both Diamond
-chains. [proved, given AFF (L23 10.12), Lemma 10.4 and Def. 7.1; finite pattern table plus affine lift.]**
+**2. Result: (EF-4) tile part holds at every post-Diamond split.**
+- **[proved] for 2 ≤ k ≤ 26 (c ≤ 1,500), both chains, by exhaustive enumeration.** Each Diamond Q is one finite
+  configuration, and every T4/T5 instance pattern at Q is checked.
+- **All k: the affine lift is [cert k ≤ 26].** See the answer to the orchestrator/R25 question below.
 - *Instances* (`ef4diam.py K`). Every T4/T5 pattern at Q (all slots, s = 0..3, members placed exactly at the
   instance offsets) whose two-square member is a Q copy is enumerated. U's tower is descended and the partners are
   searched in the other two members' hierarchies.
@@ -2289,7 +2291,24 @@ chains. [proved, given AFF (L23 10.12), Lemma 10.4 and Def. 7.1; finite pattern 
     same pole type of the same T_1 layout, with the chain's two unit circles fixed along the chain), so it is
     independent of k.
   - Each pattern is checked at 24 values k ≥ 3, plus k = 2 separately, where the big parent is the c = 4 Ford tile.
-    So every pattern holds for all k.
+  - **What is proved and what is observed in the lift** (answer to the orchestrator, for R25):
+    - *Affinity of the positions [proved].*
+      - Member placements relative to Q's centroid are linear in Q's v (instance offsets i^s v_i0 etc.). Def. 7.1/9.3
+        piece placements are linear in (v, a), and v, a are affine in k along a Diamond chain (L23 10.12 AFF,
+        [proved]). So every member and depth-1 piece centroid is affine in k.
+      - The pole of a Diamond copy is its centroid ± k e, with e the copy's split axis. That axis is constant along
+        the chain, by Lemma 4.5's shape (L23 9.7 identification, as used in L23 10.12 SHAPE) and the constant split
+        axis (L27 W2 SPLIT / Lemma 10.4). So the candidate x's and the squares s_i, s_i' are affine in k.
+    - *Constancy of the case choice per pattern [cert k ≤ 26].* The lift also needs, for each pattern:
+      - which pole of U is the triple point x;
+      - which members own which of the four squares;
+      - that the partner is the same member or piece for all k.
+
+      These are observed constant over k = 2..26 (3..26 for the c = 4-parent-free patterns). They are not derived. A
+      proof would need fixed-sign margins for the triple-point and ownership inequalities, as in L23 10.12's SEP. Not
+      done.
+    - So: **post-Diamond (EF-4) tile part [proved k ≤ 26; all k: cert, with the lift's affinity proved and its case
+      constancy certified to k = 26].**
   - Side fact [cert to k = 11, c ≤ 300; `ucol.py` in scratch, not committed]: inside each D_k the bottom unit circle
     is (x + y) mod 2. It is consistent with the above and not used.
 - *Scope control.* The off-parity patterns (T4 even s, T5 odd s) never occur on chains (DT2(b)). There x is a tip,
@@ -2308,8 +2327,12 @@ chains. [proved, given AFF (L23 10.12), Lemma 10.4 and Def. 7.1; finite pattern 
     even s: 640 at c > 12), all c = 4 same-sign, all with both partners. Every gate PASSES, pchain_check's own
     included. RESULT PASS.
 
-**4. Status.** (EF-4) tile part at post-Diamond Ford splits: **[proved for all k]**, given AFF (L23 10.12), Lemma 10.4
-(z3), Def. 7.1, L23 11.22 (members are actual pieces), and DT2(b)/DT1 for the scope. With L23 11.21 (a), (b), (c), (d),
+**4. Status.** (EF-4) tile part at post-Diamond Ford splits:
+- **[proved for 2 ≤ k ≤ 26]**, by exhaustive enumeration;
+- **[cert] for k > 26**: the lift's affinity is proved (AFF L23 10.12, Def. 7.1, SHAPE/SPLIT), and its per-pattern
+  case constancy is certified to k = 26.
+
+Also used: Lemma 10.4 (z3), L23 11.22 (members are actual pieces), and DT2(b)/DT1 for the scope. With L23 11.21 (a), (b), (c), (d),
 this covers the (EF-4) tile part at every terminal kind on junction chains. The slope part is still open (11.22).
 
 ## 11. What fails (smallest counterexamples)
