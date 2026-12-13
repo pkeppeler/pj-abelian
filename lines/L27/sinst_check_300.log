@@ -1,5 +1,10 @@
    ('NEG control (un-conjugated i^s) holds', 's%2', 0, True) 192
    ('NEG control (un-conjugated i^s) holds', 's%2', 1, False) 1152
+   ('S-trace member types', ('Q', 'S', 'T'), True) 576
+   ('S-trace member types', ('Q', 'T'), True) 288
+   ('S-trace member types', ('R', 'T'), True) 192
+   ('S-trace member types', ('S', 'T'), True) 288
+   ('S-trace: actual - figure slope constant over the source triple', True) 1344
    ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'FD/other', True) 960
    ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'annalsQ', True) 96
    ('SI slope offsets = twin offsets', 'T4', 's%2', 1, 'mirrorQ', True) 96

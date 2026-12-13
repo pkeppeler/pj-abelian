@@ -12,10 +12,14 @@ At every level the source triple (X centre, Y, Z) is a Lemma 7.3 instance for Q 
        i.e. the image of the position offsets  i^s v_i0, i^s (v_i0 + i v_i0)/2, i^s (v_j0 - i v_j0)/2  under the
        conjugate-linear twin map tau: v_xy -> a_xy, c -> conj(c)  (L23 annals_96sym's L / R / S relations).
   (NEG) control: the same check with the UN-conjugated rotation i^s fails wherever s is odd (shows the test bites).
-Usage: python3 sinst_check.py K"""
+  (S-trace) (L23 11.23): at every level, slope(actual member) - figure slope(member) is the same constant for the
+       three members, where figure slopes are Annals' (T: Def. 9.3; R_i^t: T piece +- a_0k / a_0j, a_0m = -i a_m0;
+       Q/S: Def. 9.3 inside T1+-).
+--mutant-R: R-tile figure slopes with a_0k = +i a_k0 (must make S-trace fail at R levels).
+Usage: python3 sinst_check.py K [--mutant-R]"""
 import sys, os
 _h = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(_h, "..", "L23"))
-K = int(sys.argv[1]); sys.argv = ["x", "--unit"]
+K = int(sys.argv[1]); MUTR = "--mutant-R" in sys.argv; sys.argv = ["x", "--unit"]
 import annals_succ as S, annals_odo as AO
 from annals_odo import ga, gs, gi, gk, verts_of
 from fractions import Fraction as Fr
@@ -47,6 +51,30 @@ def main():
         for _ in range(s_): r = mul(r, base)
         return r
     half = lambda z: (Fr(z[0], 2), Fr(z[1], 2))
+    FSC = {}
+    def figslopes(qq):
+        """Annals figure slopes of G(qq)'s pieces (L23 REPORT 11.23): T_i^+- by Def. 9.3; R_i^t = the T piece's slope
+        +- a_0k / a_0j with a_0m = -i a_m0; Q/S = Def. 9.3 inside T1+-.  Absolute (canonical S of each circle + al)."""
+        if qq.C in FSC: return FSC[qq.C]
+        vs_, as2 = AO.vi0(qq); a0 = {m + 1: ((-as2[m][1], as2[m][0]) if MUTR else (as2[m][1], -as2[m][0])) for m in range(3)}   # -i * a_m0 (mutant: +i)
+        sub_ = {u["lab"]: u for u in qq.subs}; F = {}
+        for i in (1, 2, 3):
+            for sg in "+-":
+                u = sub_[(i, sg)]
+                if u["deg"]: continue
+                Su = get(u["C"]).S; F["T%d%s" % (i, sg)] = (Su[0] + u["al"][0], Su[1] + u["al"][1])
+        for (i, j, k) in S.R.ROT:
+            for nm, base, w in (("R%d0" % i, "T%d+" % i, a0[k]), ("R%d1" % i, "T%d+" % i, (-a0[j][0], -a0[j][1])),
+                                ("R%d2" % i, "T%d-" % i, (-a0[k][0], -a0[k][1])), ("R%d3" % i, "T%d-" % i, a0[j])):
+                if base in F: F[nm] = (F[base][0] + w[0], F[base][1] + w[1])
+        Q1 = quads[qq.P[0]]; C4 = [P for P in Q1.P if P not in qq.P][0]; idx = {C4: 4, qq.P[1]: 2, qq.P[2]: 3}
+        for sgT, pre in (("+", "Q"), ("-", "S")):
+            t1 = sub_[(1, sgT)]
+            for u in Q1.subs:
+                if u["deg"]: continue
+                Su = get(u["C"]).S
+                F["%s%d%s" % (pre, idx[u["C"]], u["lab"][1])] = (Su[0] + u["al"][0] + t1["al"][0], Su[1] + u["al"][1] + t1["al"][1])
+        FSC[qq.C] = F; return F
     st = Counter(); ex = []
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
         if not (S.generic(q) or S.mirror(q)): continue
@@ -68,6 +96,12 @@ def main():
                 # consistency: actual pieces = the configuration's member squares (moved to T0's frame)
                 okid = all(frozenset((a + cum[0], b + cum[1]) for (a, b) in T[n]) == sqs(act[n]) for n in src)
                 st[("actual member = configuration member (squares)", okid)] += 1
+                # (S-trace): actual slope - figure slope is the same constant for the three members of the level
+                Fq = figslopes(cur_q)
+                offs = {(slope(act[n])[0] - Fq[n][0], slope(act[n])[1] - Fq[n][1]) for n in src}
+                st[("S-trace: actual - figure slope constant over the source triple", len(offs) == 1)] += 1
+                rk = tuple(sorted({n[0] for n in src}))
+                st[("S-trace member types", rk, len(offs) == 1)] += 1
                 piece = lambda m: (META[m][0], (META[m][1].D[0] + 2 * META[m][2][0], META[m][1].D[1] + 2 * META[m][2][1]))
                 kind, ix, D0, s_ = S.instance([piece(m) for m in src], quads)
                 Q = quads[D0]; vs, as_ = AO.vi0(Q)
@@ -139,6 +173,8 @@ def main():
     bad = [k for k in st if (k[0] == "SI slope offsets = twin offsets" and k[-1] is False) or (k[0] != "NEG control (un-conjugated i^s) holds" and k[-1] is False)]
     neg_bites = any(k[0] == "NEG control (un-conjugated i^s) holds" and k[2] == 1 and k[3] is False for k in st)
     print("NEG control bites at odd s:", neg_bites)
+    if MUTR:
+        print("MUTANT (R-tile figure slope with a_0k = +i a_k0): S-trace failures:", sum(v for k, v in st.items() if k[0] == "S-trace: actual - figure slope constant over the source triple" and k[1] is False))
     print("RESULT", "PASS" if not bad and "UNMATCHED" not in st and neg_bites else "FAIL")
 
 if __name__ == "__main__":

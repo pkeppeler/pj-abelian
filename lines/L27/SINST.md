@@ -134,3 +134,48 @@ parent), tracking all three members as actual pieces: circle, translation, and s
 - **Every "sub" nesting is into a T_Q copy** (the centre X, or Y of a T4): 18,832 / 18,832 to 1500. None goes into a
   parent tile. So the step in sec. 2 only ever uses Def. 9.3 offsets of Q_j itself. This matches dt2b_sym's
   symbolic nestings for the needed types.
+
+## 4. (S-trace): actual members carry the figure slopes (L23 REPORT 11.23) [proved, given sec. 2]
+
+**Statement (11.23).** L23 certifies (S-inst), LAT and SLOPE at the terminal faces with Annals' **figure** slopes of
+G(q):
+- T_i^±: Def. 9.3, ±(a_kj + i a_kj)/2;
+- R_i^t: the T piece's slope ± a_0k (or a_0j), with a_0m = -i a_m0;
+- Q/S pieces and subtiles of members: Def. 9.3 inside the piece.
+
+(S-trace) is the missing link: along the trace, each level's actual members carry these figure slopes, up to one
+additive constant per level. That is, there is c_j with
+
+    slope_actual(n) = figslope_{q_j}(n) + c_j   for the three source members n of F_j.
+
+**Lemma F (figure slopes are twins) [proved].** For every piece n of G(q)'s figure,
+
+    figslope(n) - slope(h0) = τ(figpos(n) - cent(T0))
+
+as forms in 𝓜(q):
+- T pieces: (T3).
+- R tiles: the translation ±v_0k carries slope ±a_0k, and τ(v_0k) = τ(i v_k0) = -i a_k0 = a_0k by (T1). This is Lemma
+  9.6's first statement (R_s^t is subtile-lattice adjacent to h0; L23 REPORT 9.3 [proved] for the 12 placements),
+  read through τ.
+- Q/S: (T3) inside T1±, with Q1's vectors from (T2).
+
+**Theorem (S-trace).**
+- By sec. 2 (H_j), the actual differences are slope_act(n) - slope_act(X) = τ(instance offset of n).
+- By P1/P2, the same instance offset equals figpos(n) - figpos(X), as an identity of forms.
+- So by Lemma F, slope_act(n) - slope_act(X) = figslope(n) - figslope(X) for all three members.
+- Put c_j = slope_act(X) - figslope(X). ∎
+
+The same holds for Def. 9.3 subtiles of members, such as the terminal partner "owner's subtile", since (T3) applies
+to actual and figure pieces alike.
+
+**Consequence.** With (S-trace), L23's figure-slope certificates (11.23: (S-inst) at 8,920 terminal faces, and
+LAT/SLOPE at 10,816 split children) apply to the actual pieces of C0's hierarchy. Within the trace, sec. 2 already
+proves (S-inst) for actual slopes directly. The (EF-4) slope clause still needs (S-id), L23's half.
+
+**Certificate** (`sinst_check.py`, now with an (S-trace) check).
+- At every level, slope_act(n) - figslope(n) is the same for the three members. Figure slopes are computed exactly
+  as 11.23 assigns them.
+- Member types along the chains: {T, Q, S}, {T, Q}, {T, S}, and {T, R} (the T5-face levels, with R tiles).
+- Mutant `--mutant-R` (R-tile figure slope with a_0k = +i a_k0): (S-trace) fails at every R level (192 / 192 at 300),
+  RESULT FAIL. The check has teeth exactly where Lemma 9.6 enters.
+- Counts are in the logs (300, 600, 1500; mutant 300, 600).
