@@ -15,6 +15,8 @@ VAL), v(C3,C2) = v32, both triples are EXACT T5 instances (up to the rotation i^
 is the youngest of C2, C3, C4: C4 if c4 > c2, c3; else the younger of C2, C3. Ties (c3 = c4 = 1, Diamond Q1) use
 only the centre's relations and are covered. (An earlier M35 run negated the reverse vectors instead of applying
 5.1(c); its "mixed flips" were that artefact.)
+M42 (referee_17 FIXes): SYM imposes the T5 ROTATION pair of the centre quadruple (successor rule l.847; see sym()); the
+data loop counts the (R) centre quadruples that are Ford/Diamond, i.e. that use the sec. 4 base directly.
 Usage: python3 annals_79.py K"""
 import sys
 K = int(sys.argv[1]); sys.argv = sys.argv[:1] + ['--unit']
@@ -36,8 +38,15 @@ def sym():
     known = {(2, 4): S96.vadd(V[(2, 1)], sc(I, V[(3, 2)])), (4, 3): S96.vadd(V[(1, 3)], sc(S96.gq(0, -1), V[(3, 2)])), (3, 2): V[(3, 2)]}
     cases = {"A c4>c2>c3": {(4, 2), (4, 3), (2, 3)}, "A c2>c4>c3": {(2, 4), (4, 3), (2, 3)}, "A c2>c3>c4": {(2, 4), (3, 4), (2, 3)},
              "M c4>c3>c2": {(4, 2), (4, 3), (3, 2)}, "M c3>c4>c2": {(3, 4), (4, 2), (3, 2)}, "M c3>c2>c4": {(3, 4), (2, 4), (3, 2)}}
+    # M42 (R16 FIX 4): T5 (l.1475) is stated for (i, j, k) a ROTATION of the centre quadruple's clockwise parent order.
+    # The centre Y is the youngest of C2, C3, C4 (child = larger curvature, l.840). By the successor rule (l.847) Y's
+    # parent order is Q1's (C4, C2, C3) with Y's third parent X in Y's slot, so the rotation pair (i, j) is:
+    #   Y = C4: (C2, C3);   Y = C2: (C3, C4);   Y = C3: (C4, C2).   Only that ordered pair is accepted.
+    ROTPAIR = {"A c4>c2>c3": (4, (2, 3)), "A c2>c4>c3": (2, (3, 4)), "A c2>c3>c4": (2, (3, 4)),
+               "M c4>c3>c2": (4, (2, 3)), "M c3>c4>c2": (3, (4, 2)), "M c3>c2>c4": (3, (4, 2))}
     ok = True
     for name, cp in cases.items():
+        centre, rpair = ROTPAIR[name]
         v = {}
         for (a, b), w in known.items():
             v[(a, b)] = w
@@ -46,11 +55,11 @@ def sym():
             hit = None
             for (X, Y, Z) in itertools.permutations(t):
                 (cX, oX), (cY, oY), (cZ, oZ) = pc[X], pc[Y], pc[Z]; dY, dZ = sub(oY, oX), sub(oZ, oX); D0 = cX
-                pars = [P for P in (2, 3, 4) if (D0, P) in cp]
+                pars = [P for P in (2, 3, 4) if (D0, P) in cp] if D0 == centre else []
                 for s_ in range(4):
                     for Di in pars:
                         for Dj in pars:
-                            if Dj == Di or cY != Di or cZ != Dj: continue
+                            if (Di, Dj) != rpair or cY != Di or cZ != Dj: continue
                             if dY == rot(s_, sc(H, S96.vadd(v[(Di, D0)], v[(D0, Di)]))) and dZ == rot(s_, sc(H, sub(v[(Dj, D0)], v[(D0, Dj)]))):
                                 hit = hit or ("T5 centre C%d, parents C%d, C%d, s=%d" % (D0, Di, Dj, s_))
             print("SYM %-12s %s -> %s" % (name, t, hit or "NO INSTANCE"))
@@ -72,6 +81,11 @@ for q in quads.values():
     T,_=S.config(q,quads); m=S.mren if S.mirror(q) else (lambda n:n)
     if "Q4-" not in T: st["no Q4 (c4 = 0 or degenerate)"]+=1; continue
     Q4=T["Q4-"]; V4=verts_of(Q4)
+    # FIX 5: is the (R) centre quadruple (youngest Y of C2, C3, C4; child = larger curvature, l.840) Ford/Diamond?
+    QA=quads[q.P[0]]; C4=[P for P in QA.P if P not in q.P][0]
+    Y=max((q.P[1], q.P[2], C4), key=lambda P: P[0])
+    QY=quads[Y]; fd=any(p[0]==0 for p in QY.P) or sum(1 for p in QY.P if p[0]==1)>=2
+    st[("(R) centre quadruple", "orient M" if S.mirror(q) else "orient A", "Ford/Diamond (sec. 4 base)" if fd else "generic (IH)")]+=1
     for tri in (("Q2+","S3-","S4+"),("Q3+","S2-","S4+")):
         A,B,C=(T[m(n)] if n[1]!="4" else T[n] for n in tri)
         disj = not (A&B or A&C or B&C)
