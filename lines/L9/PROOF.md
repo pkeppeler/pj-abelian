@@ -15,8 +15,17 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
   (a1).
 * Lower bound h_inf >= h: additionally needs C1(a)(a2) (maximality) for **every** circle of the band packing. The
   published proof of (a2) (LPS Annals Prop. 4.3 Claim, Lemma 10.5) has a gap: L13 `C1a_followup.md` (ad774f6),
-  confirmed by referee 4 (`docs/referee_4.md` addendum, 293d115 / 9ef9116). (a2) is certified only for finitely many
-  circles. Referee 5's check (versions, errata, possible repair) is **pending**. See sec. 0 and sec. 6, C1(a).
+  confirmed by referees 4 and 5. Status of the repair (orchestrator update, 2026-12-13):
+  * **Ford circles, all q: proved.** Referee 5's chain induction, written out in `lines/L13/C1a_ford_repair.md`, and
+    audited PASS by referee 7 (`docs/referee_7.md`, ac3e9ee). Inputs: Annals Lemma 4.1, the boundary clause of
+    Lemma 4.2, Lemma 4.4 and the two fixed reductions.
+  * **Diamond circles, all k: proved, not yet refereed** (`analysis/diamond_orch/DIAMOND.md`, 5b4cb5b). A direct
+    extremal argument on the explicit interior Laplacian, as Annals Prop. 4.7 indicates. The web clause of Lemma 4.6
+    is certified for k <= 200.
+  * **All other circles: open.** L20 (`lines/L20/general_repair.md`) proves a general Step A (Lemma A) and reduces
+    (a2) to three layout properties of chains of Annals tiles (G2, G3, G5). These are certified for every circle with
+    c <= 1500 and unproved in general.
+  See sec. 0 and sec. 6, C1(a).
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -46,8 +55,9 @@ packing-circle Hessian m(C) lies in Gamma (Annals Thm 1.2, existence part). It d
 in int Gamma, then h_inf >= h. Hence H_switch(W)/W -> 2h and cap_rows(W)/W -> h.
 * Status of (a2). The published proof (LPS Annals Prop. 4.3 Claim, used as the base case of Lemma 10.5) has a gap. The
   Claim is false as stated at q = 3: L13 `lines/L13/C1a_followup.md` (ad774f6), re-verified mechanically, hypotheses
-  included, by referee 4 (`docs/referee_4.md` addendum, 293d115 / 9ef9116; class A against cited input C1(a)(a2)).
-  Referee 5's check of versions, errata and a possible repair is **pending**.
+  included, by referee 4 (`docs/referee_4.md` addendum, 293d115 / 9ef9116) and referee 5 (no erratum in v1-v4).
+  Repaired since: Ford circles all q (refereed, R7), diamond circles all k (unrefereed); the remaining circles are
+  open (L20). See the status list at the top of this file.
 * What is certified. L13's exact certificates (ad774f6) cover (a2) for Ford circles with q <= 64 (1260 circles) and
   gasket circles of curvature <= 150 (51 up to symmetry). Referee 5 audits these scripts; referee 4 did not. By
   lower_bound_finitary.md sec. 3, no finite certified set gives h_inf >= h.
