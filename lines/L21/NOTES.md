@@ -32,4 +32,4 @@ outside the repo (not committed).
 - Lemma L: with K2 + IP, W of a chain is the disjoint union of the single-tile W_l, separation/deficits are local,
   no Σ-edge joins copies. So Σ is a forest and G4, G5 hold for chains; Lemma A' (Σ forest in place of G2, G3) gives
   Lemma A's conclusion. G2/G3 for chains and L20's (L1)-(L3) are not proved and not needed.
-- [cert] `p3_check.py 300` both backends PASS; 1500 run in progress (logs to be committed).
+- [cert] `p3_check.py 1500 gtiles|ref8`: PASS, 50,828 chain clusters, 1,095,988 W points, both backends agree.

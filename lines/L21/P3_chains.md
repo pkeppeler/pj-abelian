@@ -87,8 +87,8 @@ Remarks.
 
 | script | backend | range | what | log |
 |---|---|---|---|---|
-| `p3_check.py 1500 gtiles --log` | `lines/L20/gtiles.py` | all 4024 circles, every chain cluster (k >= 2) of the recursion | (ii)-(v) of Lemma L | `p3_check_gtiles_1500.log` |
-| `p3_check.py 1500 ref8 --log` | `analysis/referee_8/ref8_tiles.py` | same | same | `p3_check_ref8_1500.log` |
+| `p3_check.py 1500 gtiles --log` | `lines/L20/gtiles.py` | all 4024 circles, every chain cluster (k >= 2) of the recursion | (ii)-(v) of Lemma L: PASS, 50,828 chain clusters, 1,095,988 W points | `p3_check_gtiles_1500.log` |
+| `p3_check.py 1500 ref8 --log` | `analysis/referee_8/ref8_tiles.py` | same | same: PASS, identical counts | `p3_check_ref8_1500.log` |
 
 The chain recursion is the one of `p2_check.py` (which checks K1, K2, K3, IP and the groups on the same clusters).
 G1-G5 for every cluster, in L20's original form (with G2, G3 for chains), remain [cert] by L20 `stepA.py 1500` and
