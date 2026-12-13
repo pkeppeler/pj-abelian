@@ -170,10 +170,12 @@ burning; and the full Theorem R recursion with my own G1-G5.
 |---|---|---|---|---|
 | `ref8_tiles.py 300 300` | 498 | 16,746 | 498 / 498 | PASS |
 | `ref8_tiles.py 600 600` | 1,228 | 84,300 | 1,228 / 1,228 | PASS |
-| `ref8_tiles.py 1500 0` | see log | see log | - | see log |
+| `ref8_tiles.py 1500 0` | 4,024 | 678,144 | - | PASS |
 
 At c <= 300 my counts equal stepA's exactly: clusters 16,746, deficit-1 points 44,446, groups of size 2: 4,666, of
-size >= 3: 2,760, single clusters 6,254 without overlap and 3,066 with. 1,228 circles at c <= 600 matches sec. 6.2.
+size >= 3: 2,760, single clusters 6,254 without overlap and 3,066 with. At c <= 1500 they equal the committed
+`stepA.log` exactly: 678,144 clusters, 1,765,000 deficit-1 points, 196,488 groups of size 2, 102,676 of size >= 3,
+single clusters 249,068 without overlap and 129,912 with (7 min 47 s). 1,228 circles at c <= 600 matches sec. 6.2.
 
 **Consequence.** The pattern equals Lap of an integer superharmonic representative for every circle with c <= 600,
 by a second implementation. Together with the tiling check, (R_T) by burning, web connectivity and Lemma 4.4, this
@@ -222,7 +224,7 @@ only), since such a vertex would cut off a bounded component of the complement.
     Geometrically, X = ∂T_1^+ ∩ ∂T_1^- ∩ foot(Q) ∩ int T_0: the two points where the seams
     ∂Q_2^+ ∩ ∂S_3^- and ∂Q_3^+ ∩ ∂S_2^- of T6 run into Q. I could not derive "exactly two" from the quoted
     statements alone. It needs the double-decomposition picture (Annals Fig. `f.doubledecomp`).
-  - [cert] by `ref8_tiles.py`, for every single-copy cluster to c <= 600 (my run to 1500: see log): without overlap
+  - [cert] by `ref8_tiles.py`, for every single-copy cluster to c <= 1500 (378,980 single-copy clusters): without overlap
     the d = 1 set is within {c_0}; with overlap it equals W ∩ foot(Q), has exactly 2 points forming one ρ-orbit, and
     c_0 is neither in W nor the midpoint of a Σ-edge. These verify each step of the argument above separately.
 
@@ -270,4 +272,4 @@ layout needs an Annals-sec.-7-sized topological argument.
 |---|---|
 | `analysis/referee_8/lemmaA_synthetic.py`, `.log` | Lemma A stress test, necessity of G2-G5 |
 | `analysis/referee_8/ref8_tiles.py` | independent tiles, pattern, odometer, burning, G1-G5, single-tile G5 anatomy |
-| `analysis/referee_8/ref8_tiles_300.log`, `_600.log`, `_1500.log` | runs (K, KODO) = (300, 300), (600, 600), (1500, 0) |
+| `analysis/referee_8/ref8_tiles_300.log`, `_600.log`, `_1500.log` | runs (K, KODO) = (300, 300), (600, 600), (1500, 0); all PASS |
