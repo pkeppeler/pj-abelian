@@ -459,7 +459,8 @@ dev(A^m) := G_{A^m}(y) - g(y).
   meeting the seam B | C), then dev(A) = dev(A_j) + ε for j = 1, 2, with ε ∈ {0, 1}, and ε is given by a table
   (below).
 
-**SE-inh is a special case of SG [proved].** SG (sec. 8) is a statement about one tile T, a point x ∈ ∂T, y ∈ N(x)
+**SE-inh is a special case of SG [proved].** (SG's one-owner clause itself is proved by L26 from W whenever x has a
+single outside neighbour: lines/L26/COMPARE.md sec. 3.5, 933677f.) SG (sec. 8) is a statement about one tile T, a point x ∈ ∂T, y ∈ N(x)
 \ T, and a subtile S of T owning T's squares at x: G_S(y) = G_T(y). Take T = A and S = A'. Then x ∈ ∂T(A), because
 B's and C's squares at x are not in A, and y ∉ T(A). Both G_A and G_{A'} are images, under the same affine transport,
 of g_{C_A} and of the global extension of the corresponding subtile of the canonical tile T_{C_A}. So SG for the
