@@ -498,7 +498,7 @@ replaced by the direct certificate of sec. 3, which does not use them.
 | sec. 4 odometers are Def. 9.3 tile odometers | asserted (Lemma 9.10, after Def. 7.1, proofs of 9.8 and 10.3), never proved | - | **Ford: [proved]** (sec. 9.6; Prop. 5.4 erratum a30 = -p). **Diamond:** piece structure [proved], slope offsets [cert] k <= 26; identification [cert] via Liouville (sec. 9.6) |
 | Props. 4.3, 4.7 (maximality) | 4.3's Claim false (L13); 4.7 sketch | replaced by Lemma BR' (R8b), L13, DIAMOND.md | not needed |
 
-### 9.3 Lemma 9.6's "checked by hand" [proved, symbolic] (`annals_96sym.py`, log `annals_96sym.log`)
+### 9.3 Lemma 9.6's "checked by hand" [proved, symbolic, for the touching pairs of the figure at generic circles; scope corrected in sec. 10.10] (`annals_96sym.py`, log `annals_96sym.log`)
 - The basis is v21, v32 (and a21, a32) with Gaussian-rational coefficients, using only Lemma 5.1 (a), (b), (c). The
   flip is v(child, parent) = i v(parent, child), with the paper's normalisation C3 parent of C2 parent of C1. Under
   these:
@@ -789,7 +789,7 @@ concatenation at T_i^-". It splits into two planar lemmas about one lattice and 
 - **Clean negative so far:** no single invariant fixes the crossing edge for i = 2, 3, so there is no uniform
   one-line proof. The structure is a finite case analysis over tangency orders.
 
-**Status of row 15 (existence), for general c (as of M8): BLOCKING** until (F), (S81c) and (CROSS) are proved. *Update M12: all three are proved ((CROSS) sec. 10.7; (F), (S81c) by L27), the c_i = 1 case is fixed (secs. 10.8-10.9), and row 15 is PROVED pending referee R14.* All three are
+**Status of row 15 (existence), for general c (as of M8): BLOCKING** until (F), (S81c) and (CROSS) are proved. *Update M12: all three are proved ((CROSS) sec. 10.7; (F), (S81c) by L27), and the c_i = 1 case is fixed (secs. 10.8-10.9). Update M13: Lemma 9.6, which otileR uses, is false at Ford/Diamond pieces; row 15 is BLOCKING again, narrowly (sec. 10.10).* All three are
 [cert]: (F) and (S81c) on the standard lattice to size 12-14, and (CROSS) and INST on every instance to c = 1500.
 Annals' own argument for Lemma 8.1 is invalid (sec. 10.3).
 
@@ -1013,6 +1013,74 @@ and (a, b) = (alpha, -beta).
   for c_i > 1 as well. For c_i > 1 the same argument works with the triangular tiling of C_i: R^- lies in a C_i tile
   touching both T0 and T0^i, and the pinch argument is unchanged. I have not run a separate cert for c_i > 1.
 
+### 10.10 M13: Lemma 9.6 versus L25's Ford/Diamond counterexample (`annals_96fd.py 1500`, log `annals_96fd_1500.log`)
+**(a) The statement, from the LaTeX.**
+- l.induct-adjacency has two parts:
+  - (R) If h, h0 are right-lattice adjacent, then any subodometer of h intersecting h0 is subtile-lattice adjacent
+    to h0.
+  - (S) If h is subtile-lattice adjacent to h0, then for any subodometer h_i^+- of h0 intersecting h, the pair is L,
+    or h S h_i^+-, or h_i^+- S h.
+- No hypothesis excludes Ford or Diamond circles. "Intersecting" is not defined; the natural reading is that the
+  footprints share a vertex.
+- The proof uses the R_i^t of e.leftdecomp, T4, Lemma 6.1 and Fig. f.righttile. That is, it uses Lemma 7.3's
+  generic tile structure, whose proof explicitly sets Ford/Diamond aside ("we have already addressed the case of Ford
+  circles and diamond circles"). So the proof covers generic circles only, while the statement claims all circles.
+- **L25's counterexample is confirmed independently:**
+  - Setup: C0 = (4, 1+4i), T0 = the 2 x 2 block [-1,1] x [0,2], right-lattice neighbour along v_01.
+  - Its unit subodometer (1,-), of the circle (1,1), meets T0 at one vertex.
+  - Its centroid offset matches none of the four S rotations, so the statement fails even before slopes are compared.
+  - The subodometers of that neighbour sharing an edge with T0 are S-adjacent.
+
+**(b) What my symbolic proof (sec. 9.3) covers.**
+- At generic circles (Annals' normalisation C3 ∈ parents(C2), C2 ∈ parents(C1), no line, at most one unit), it
+  covers the 12 placements R_s^t (S-adjacent to h0) and the 18 T-R pairs drawn as touching in Fig. f.righttile
+  (L or S). These are identities, valid for every such circle.
+- It does not cover:
+  1. completeness of the pair list, i.e. that every subodometer meeting the partner is one of the figure's touching
+     pairs. That is T6 of Lemma 7.3, which is [cert] (`annals_fig.py`, figure = real layout to 1500) and proof-read
+     (sec. 5), not proved here;
+  2. corner-only contacts;
+  3. Ford and Diamond circles.
+- So USES' "9.6 proved (symbolic)" overstated it. Corrected: generic 9.6 is [cert] to 1500 (`annals_96fd.py`: 36,912 R
+  pairs and 55,368 S pairs, all satisfying the conclusion, matching L25). The figure-pair identities are [proved]. A
+  full proof needs the T6 layout for all generic circles. Note that at generic circles every contact to 1500 is an
+  edge contact, so (2) does not arise there.
+
+**(c) Does the failure matter? Classification of every 9.6 pair to 1500** (contact type, and compatibility in the sense
+of Def. 9.1):
+| part | kind | conclusion of 9.6 | contact | compatible | count |
+|---|---|---|---|---|---|
+| R | Ford | fails | corner (one vertex) | yes | 3,592 |
+| S | Ford | fails | corner | yes | 3,592 |
+| S | Ford (c = 4 only) | fails | **edge** | yes | 8 |
+| S | Diamond | fails | **edge** | yes | 200 |
+| all other | all | holds | edge or corner | yes | 109,840 |
+- 208 edge-contact failures in total: exactly 4 per circle with two unit parents (50 Diamonds and the two c = 4 Ford
+  circles to 1500). Each is a pair of unit tiles of the two different unit circles (1,1) and (1,1+2i), which no L/S
+  relation can connect.
+- **Where 9.6 is used:**
+  - otileR (9.9), by induction: the compatibility of R- and S-adjacent pairs is reduced to smaller pairs. 9.6 is the
+    reduction step.
+  - Hence 9.8, through the well-definedness of f_0^i ("inductive application of otileR"), and 9.10 (row 15).
+  - Annals' proof of 10.2 (already broken; L25's DIAG) and L25's (DF) gap.
+  - The recursion reaches Ford and Diamond pieces for every circle with such ancestors. So yes, row 15 is affected.
+- **Corner-only failures are harmless [proved].**
+  - The partners touch (R-pairs: T0, T0 + v_0i, from 90-degree symmetry and Lemma 7.3; S-pairs: ttouch1 and its
+    rotations), so T(h) ∩ T(h0) is a simple path P with >= 2 vertices.
+  - Every vertex of P lies on a P-edge. The square on the decomposed side of that edge lies in a subodometer with
+    EDGE contact containing the edge.
+  - So the edge-contact subodometers cover P, consecutive P-edges share a vertex, and the offset constants they give
+    agree. A subodometer meeting the partner in one vertex adds no condition: Def. 9.1 is vacuous on a single point.
+  - Hence otileR's induction needs 9.6 only for edge-contact subodometers.
+- **What remains (gap, narrow).** The 208 edge-contact failures: unit-unit pairs at circles with two unit parents.
+  - All are compatible [cert to 1500], so otileR's conclusion holds there.
+  - The induction cannot reach them through L/S relations, so a proof must check them directly.
+  - For Diamonds this is an infinite family. The route is the explicit diamond odometers of sec. 4 (identified with
+    Def. 9.3 in sec. 9.7), a finite symbolic computation in k of the same kind as `annals_diamond_krule2.py`. The
+    c = 4 Ford cases are two explicit circles (8 pairs, cert).
+- **Status:** row 15 goes back from "PROVED pending R14" to BLOCKING, narrowly: Diamond unit-unit compatibility, plus
+  the T6 layout for generic 9.6. Everything else in row 15 stands.
+
 ## 8. Impact on the project
 
 - **c <= 1500.** Everything the general-circle proof cites from Annals secs. 5-10 is now [cert] for all 4024
@@ -1058,6 +1126,7 @@ and (a, b) = (alpha, -beta).
 | `annals_crit3.py K`, `annals_crit3_1500.log` | L27's exact criterion 3 on all instances | 1500: 5 s |
 | `annals_s81_c1.py K`, `annals_s81_c1_1500.log` | Lemma 8.1 for c_i = 1: no 4-grid string (literal statement false); G1 fix: uniqueness, concatenation, UNI | 1500: 5 s |
 | `annals_stringpair_c1.py K`, `annals_stringpair_c1_1500.log` | l.stringpair step of 9.8 for c_i = 1 with G1 strings: RS, IN, SP, ENDP, SUB, NB | 1500: 20 s |
+| `annals_96fd.py K`, `annals_96fd_1500.log` | Lemma 9.6 pairs by kind, conclusion, contact type, compatibility (L25's counterexample, independent code) | 1500: 1 min |
 | `s81_check.py N T`, `s81_check.log` | S81 on the standard triangular lattice: Annals' form false, corrected form cert | seconds |
 | `annals_s81_inst.py K`, `annals_s81_inst_1500.log` | Lemma 8.1 instances: T_i^- on the string, concatenation, all circles to 1500 | 1 s |
 | `s81_fringe.py N`, `s81_fringe.log` | (F) left-fringe characterisation of strings, standard lattice | seconds |
