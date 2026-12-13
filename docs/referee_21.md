@@ -487,3 +487,18 @@ c = 12 quadruples mod the period; diamond_term and r21_dt1_real). NIT: add G1.
   - Chain steps take positions from the relabelled source triples and the matcher's ρ, as in `annals_succ`.
   - DT2(b)'s face table (`dt2b_sym.py` T5_FACES, 10.16) is in Annals labels. It is out of my scope (R21), but any
     mirror use of it must read labels, not offsets.
+
+## 12c. 10.17 (L27's mirror-offset consumer check, 4015a40, at head a994d09): **PASS**
+
+- `mirror_face_check.py 1500` rerun (clean archive a994d09): IDENTICAL.
+  - Annals order: 6,152/6,152 filtered faces have ρ at a T0 junction, and each circle has exactly 4 junctions, each
+    hit once (1,538/1,538).
+  - Mirror order: the same counts.
+- Mutant: filter weakened to "the first face tile is at @0" (`mirror_face_check_600_mutant.log`). RESULT FAIL, with
+  3,360 filtered faces off-junction per orientation at c <= 600.
+- The argument is right. M is injective and fixes (0,0), so the all-@0 faces are the same set under either reading.
+  This agrees with my sec. 12b inspection and with `r21_faces.py`: the real mirror faces are the (φ, M)-images.
+- L27's remark on 10.16 is also right: the two T5 faces are fixed by (φ, M). (T1+, T2+@(1,1), T3+@(0,1)) goes to
+  (T1+, T3+@(0,1), T2+@(1,1)), the same face; the minus face likewise. So DT2(b)'s labels survive at mirror Q. That
+  is consistent with r21_faces, where face = (φ, M)-image 5,040/5,040.
+- Withdrawing the "labels kept" citation in favour of L32 is a choice for L27 and R21. It is outside my scope.
