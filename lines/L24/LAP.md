@@ -396,7 +396,8 @@ Steps of H(c) → H(c'), c' the next curvature, and their status:
 - F's bound |D| <= 1 at uncovered edges: open (no inductive argument yet; [cert]).
 - SE-i, SE-ii for circle c': OPEN. This is the core. Both routes attack it: L24 by boundary strings / the diagonal
   lemma, L21 by descent.
-- SG for circle c': OPEN ([cert], c <= 300). It is not a consequence of chain existence or of F on smaller pairs:
+- SG for circle c': OPEN ([cert], c <= 300; generic tiles to c <= 1500: `sginherit_1500.log`, 350,248 one-owner
+  and 12,304 split configurations, all deviation 0). It is not a consequence of chain existence or of F on smaller pairs:
   at about half of the SG configurations neither S's own chain nor any L/R/S pair (S, B') across a covered edge reaches
   the outside neighbour (`sgchain.py 150`, log `sgchain_150.log`).
 Uses: H(all c) gives (LB) at junctions and at c4 = 0 centres (SE-i, case (a)/(c)), hence L21's K3 face. (LB) at
@@ -737,7 +738,29 @@ sec. 8.7 are not needed at all on this route. (Data: N_{A→P} = 1 at every case
 Lemma 10.3 says.)
 
 **Status.** (A2) ⟸ (A1) + FD-SG + (JC). The analytic core is (A1) alone; (JC) joins K2 and (M) as a chain-existence
-statement (L25's domain).
+statement (assigned to L21).
+
+**Induction scheme (for R13; well-foundedness in one place).** Induction on the curvature c, over all circles of B.
+At stage C (generic, c > 1) the following are assumed for every circle C' with c' < c: Lap g_{C'} = P_{C'} on Z^2
+(Lemma 10.3 and the k <= 1 rule), W(C'), and SG(C') (both clauses, generic C') or FD-SG(C') (FD C'). The following
+are used for C itself, and are NOT consequences of the induction:
+- (M)(C) and K2(C): chain existence [cert; L25];
+- (JC)(C): junction chain existence [cert; L21];
+- the Mass Lemma [proved, L21] and the sec. 9 restriction [cited];
+- the FD base (Lemmas 4.1, 4.2, 4.5, 4.6, FD-ID) [cited/proved] for FD circles.
+Proved at stage C:
+1. W(C) from (M)(C) and W(C') for the chain circles C' < C (sec. 2).
+2. Lap g_C = 1 at k = 2 points from K2(C), Lemma 2, W(C') (sec. 2).
+3. (LB) at the junctions and the c4 = 0 centre from (JC)(C) and the sec. 8.8 telescoping. **Every SG instance that
+   telescoping uses is SG(C_l) for the circle C_l of a piece T^l on A's tower, and A is a level-1 subtile of T0. So
+   c_l <= c_A < c.** No SG(C) is used. FD-SG is proved outright (sec. 8.5). N <= 1 is tile geometry.
+4. Lap g_C = P_C on Z^2 from 1-3, the restriction and the induction hypothesis on interior-to-subtile points, and the
+   Mass Lemma (sec. 6.1).
+5. SG(C) for generic C: OPEN, (A1). It is needed only at later stages (for circles C'' > c). Per L26, SG(C) ⟸
+   Lemma 10.3(C) + the two-exit clauses (corner sign (a) and split equality (b)), so the scheme is
+   Lemma 10.3(C) ⇐ [SG(C' < C), (M), K2, (JC), Mass, W(C)];  SG(C) ⇐ [Lemma 10.3(C), (a)(C), (b)(C)].
+   It is well founded: stage C uses SG only below C.
+
 
 ## 9. What fails (smallest counterexamples)
 

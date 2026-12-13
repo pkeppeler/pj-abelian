@@ -130,12 +130,14 @@ Keys tried, and how many keys conflict (two values of D):
 | tower labels (i, ±) only, complete paths | 660 of 37,700 conflict | 3,480 of 189,840 |
 | labels + per-level order type of (c_1, c_2, c_3), c_4 = 0 flag, FD/unit kind; complete paths | 636 of 43,164 | 3,912 of 277,688 |
 | the above + unit circles z_U, z_V | - | 3,488 |
-| labels + exact curvatures along both paths (no positions) | - | 4,216 |
+| labels + exact curvatures c only, along both paths (no w, hence no positions or orientation) | - | 4,216 |
 | labels + types + **orientation flags** (w_1 > c, w_2 > c for each circle on both paths); complete paths | 0 of 44,896 | **0 of 295,184** |
-| exact circles along both paths | 0 | 0 |
+| exact circles (c, w) along both paths, i.e. curvature AND position, hence orientation | 0 | 0 |
 
 Finding 1: **orientation is the missing ingredient.** The combinatorial type of the towers (labels, order types,
-curvatures) does not determine D. The smallest conflict is C_0 = (28, 7+20i) against its mirror image
+and even the exact curvatures c of all circles involved) does not determine D. The exact circles (c, w) do, and so
+do the order types plus the orientation flags of w. So the deciding extra information is orientation, not metric
+size. The smallest conflict is C_0 = (28, 7+20i) against its mirror image
 (28, 49+36i) at mirrored points, D = +1 against -1. With each circle's orientation class (on which side of the band
 its centre lies, in both coordinates), complete towers determine D. The sign of D is orientation-dependent, which is
 consistent with D being a difference of two explicit unit quadratics whose twist and frame depend on the circles'
@@ -186,3 +188,14 @@ too few points to call it bounded, and the key count keeps growing about twofold
 honest reading is "not shown to stabilise". If the d = 5 window held for all c, the remaining infinity would be the
 number of orientation-decorated label words of length 5, which is finite. Then a finite table would exist in
 principle. That is the one hopeful sign, and it is worth one more data point (c <= 600) before anyone builds on it.
+
+## 8. Independent certificate of L24's Unit Lemma (LAP.md sec. 8.6) [cert c <= 300]
+
+`ul_check.py 300` (log `ul_check_300.log`, 5 min). No L23/L24 code: ref8 tiles, referee 10 odometer, and my own
+hierarchy of T_0 and its six neighbours down to unit pieces. N_{T→U} is implemented from LAP 8.6's wording: Ford levels
+whose squares at x lie in exactly two subtiles of the same sign. x ranges over foot(T_0); generic circles only.
+Counts are over all (T, U, x, y) and (seam end, U, V) combinations, every unit U and V, which is why they are larger
+than L24's.
+- **UL1: PASS.** 8,208,640 cases: N = 0 at 7,377,440, N = 1 at 831,200. G_T(y) - G_U(y) = N every time.
+- **UL2: PASS.** Away from the junctions: 201,090,008 cases, value 0 at 90,482,048 and value 1 at 110,607,960. At
+  junctions and c_4 = 0 centres: 21,248 cases, value 1 every time. The value always equals dev(A).
