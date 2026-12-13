@@ -71,6 +71,11 @@ def main():
         WY = full_world(q, (0, 0), (0, 0), 0)
         roots = [i for i, p in enumerate(WY) if p["depth"] == 0]
         bpts = set(v for s_ in S for v in verts_of([s_]))
+        subC = [i_ for i_, p_ in enumerate(WY) if p_["pid"] == 0]
+        osub = lambda s_: [i_ for i_ in subC if s_ in WY[i_]["sq"]]
+        def seam_end(v_):
+            ins_ = [s2_ for s2_ in sqs_at(v_) if s2_ in S]
+            return len({tuple(osub(s2_)) for s2_ in ins_}) >= 2
         for w in bpts:
             if pattern(w, S) != "2-adjacent (straight)": continue
             out = [s_ for s_ in sqs_at(w) if s_ not in S]
@@ -80,6 +85,14 @@ def main():
             Jw = J.get(kw[0], set())
             cc = [ga(w, d) for d in N4 if pattern(ga(w, d), S) == "1" and sum(s_ in S for s_ in sqs_at(w) if s_ in sqs_at(ga(w, d))) == 1]
             st[("straight two-tile w, #adjacent convex corners", len(cc), "#of them in J_{k(w)}", sum(c_ in Jw for c_ in cc), "w in J_{k(w)}", w in Jw)] += 1
+            # germ test (step 3): w straight, c an adjacent convex corner in J_{k(w)}, neither w nor c a seam end of
+            # T_C's level-1 tiling (and c's square in the subtile holding w's two squares).
+            for c_ in cc:
+                if c_ not in Jw: continue
+                sub_c = osub([s_ for s_ in sqs_at(c_) if s_ in S][0]); sub_w = {tuple(osub(s_)) for s_ in sqs_at(w) if s_ in S}
+                same = len(sub_w) == 1 and tuple(sub_c) in sub_w
+                st[("GERM: convex-corner joint c in J_{k(w)}, straight nbr w", "w seam end", seam_end(w), "c seam end", seam_end(c_), "c,w squares in one subtile", same, "w in J_{k(w)}", w in Jw)] += 1
+
         for r in A:
             p = pattern(r, S); st[("arc end", p)] += 1
             if p.startswith("2-adj") and len(bad) < 20: bad.append(("arc end", C, r))
