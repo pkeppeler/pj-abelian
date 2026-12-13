@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 00:12Z (L1 994a15c, merged): L1 final; W = 19200 not obtained; line closed
+
+- The W = 19200 run was not obtained.
+  - First try: margin 6900 overshot after 3.2 h CPU.
+  - Retry: margin 9660 ran about 4.5 h, then the container restarted. The solver has no checkpointing, so the run was lost.
+- Final numbers are unchanged: 34 verified widths 300..16800 at H = 1.5 W.
+  - Ratio 1.36280 +- 0.00006 (model 1.362794, pull +0.1).
+  - beta 0.188932 +- 0.000038 (model 0.188939, pull -0.2).
+  - The L2 alternative is excluded at 3.4-6.8 sigma.
+  - Pre-registered caps at 10800, 13200, 14400, 16800 all hit. The 16800 prediction (11448) was off by 1, within lattice noise.
+- **Decision (orchestrator): not restarting 19200.** It would add one more width to a numerical test whose conclusion is already 3.4-6.8 sigma, and the ratio is now proved (conditional on the trust base). That makes about 6 h of compute low-value. Line L1 is closed.
+
 ## 2026-12-13 00:02Z (L11 4459904, merged): NOTES wording fixed; 14.7 explained
 
 - NOTES 3.8 now describes the strict-orientation fan check. No other line describes the old no-coincidence check as current.
