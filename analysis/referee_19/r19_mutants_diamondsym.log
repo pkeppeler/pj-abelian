@@ -1,0 +1,18 @@
+== diamondsym (annals_diamond_sym.py 12)
+CAUGHT   S1 wrong floor parity: floor(t^2/4) = (t^2 + [t odd])/4 in the symbolic closed form
+         | Lemma 4.6 boundary clause, per signature: 64 FAIL
+         | Lemma 4.5 consistency per signature: 20 FAIL
+         | RESULT FAIL
+CAUGHT   S2 wrong Lemma 4.5 rule G3 a-vector (0,-k) -> (1,-k), numeric and symbolic
+         | Lemma 4.6 boundary clause, per signature: 16 FAIL
+         | Lemma 4.5 consistency on T_k n (T_k - v), k <= 12: 154 FAIL ; overlap signatures: 26 ; largest k with a new one: 4
+         | Lemma 4.5 consistency per signature: 164 FAIL
+         | RESULT FAIL
+CAUGHT   S3 wrong boundary family: s = 1 equation read as |x1| + |x2-k| = k + 2s
+         | Lemma 4.6 boundary clause, per signature: 16 FAIL
+         | RESULT FAIL
+MISSED   S4 DROPPED CASE: boundary points with s = 1 skipped in the enumeration
+         | RESULT PASS
+CAUGHT   S5 DROPPED CASE: one neighbour direction (0,-1) not summed in the symbolic Laplacian
+         | Lemma 4.6 boundary clause, per signature: 58 FAIL
+         | RESULT FAIL

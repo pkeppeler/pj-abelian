@@ -1,0 +1,26 @@
+== diamondid (annals_diamondid_sym.py )
+CAUGHT   D1 wrong centroid: unit (k-1,k) moved to (k,k)
+         | unit (k-1,k) NO MATCH (C_1) (k + 1/2 + I/2, k/2 + I*k/2)
+         | RESULT FAIL
+CAUGHT   D2 wrong slot: unit (k-1,k) (mixed difference 1, circle (1,1+2i)) declared C2
+         | unit (k-1,k) NO MATCH (C_2) (k - 1/2 + I/2, k/2 + I*k/2 - 1/2 - I/2)
+         | RESULT FAIL
+CAUGHT   D3 wrong offset: C_{k-1} copy at T_{k-1}+(0,1) instead of +(0,2)
+         | C_{k-1} on T_{k-1}+(0,2) NO MATCH (C_3) (0, 1/2 - I/2)
+         | RESULT FAIL
+CAUGHT   D4 wrong slope: T_{k-1}+(0,2) piece without the x1 - x2 + 1 affine term
+         | C_{k-1} on T_{k-1}+(0,2) NO MATCH (C_3) (I, -1/2 + I/2)
+         | RESULT FAIL
+CAUGHT   D5 wrong Prop 5.5 data (v20, v30 changed, sum still 0)
+         | C_{k-1} on T_{k-1} NO MATCH (C_3) (-I, -1/2 + I/2)
+         | C_{k-1} on T_{k-1}+(0,2) NO MATCH (C_3) (I, 1/2 - I/2)
+         | unit (k-1,k) NO MATCH (C_1) (k - 1/2 + I/2, k/2 + I*k/2 - 1/2 - I/2)
+         | unit (-k,k-1) NO MATCH (C_1) (-k + 1/2 - I/2, -k/2 - I*k/2 + 1/2 + I/2)
+CAUGHT   D6 orientation-reversed frame: Lemma 5.1(b) with +i
+         | AssertionError
+MISSED   D7 DROPPED CASE: unit (-k,k) removed
+         | RESULT PASS: the six diamond pieces satisfy Def. 9.3's centroid and slope conditions identically in k
+CAUGHT   D8 wrong base value: slope of unit squares from f'(a) = a for all a (drops the a < 0 branch)
+         | unit (-k,k-1) NO MATCH (C_1) (-k + 1/2 - I/2, -k/2 - I*k/2 - 1/2 + I/2)
+         | unit (-k,k) NO MATCH (C_2) (-k + 1/2 + I/2, -k/2 - I*k/2)
+         | RESULT FAIL

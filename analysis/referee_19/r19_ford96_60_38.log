@@ -1,0 +1,12 @@
+S1    PASS Prop 5.4 satisfies Lemma 5.1(d) with a30 = -p; printed a30 = -p i violates it: True
+S2    PASS parent vectors: third (b) True, (d) True, (e) chirality True; v21 = -q1 + I*q2, v32 = -I*q2, v13 = q1
+S3    PASS T_3^+- footprints = [(q2, q1 + q2), (q1, 0)] (q1, q2 >= 1 integers: lattice points of [0,q]^2)
+S4    PASS E -> T bijective: E1=T_1^+, E2=T_1^-, E3=T_2^+, E4=T_2^-
+S4c   PASS control, orientation-reversed (b): matches {'E1': [], 'E2': [], 'E3': [], 'E4': []} (expected: not a bijection)
+N1    PASS Lemma 4.1 prescriptions consistent and covering for 1103 reduced p/q, q <= 60
+N2    PASS square coverage / overlap only in the larger-curvature pair: 1101 circles, 0 bad
+N3    PASS measured centroid+slope of each E_i = Def 9.3 target, bijective; slope(g) = p(1+i)/2; unit pieces mixed difference = p_i (236 unit pieces): 1101 circles, 0 bad
+N4    PASS T_3^+- footprints in [0,q]^2: 2202, 0 bad
+N5    PASS own forest vs Prop 5.4 (a30 = -p), Prop 5.4's parent order is the clockwise one: 449 circles, 0 bad, common sign counts {-1: 449}
+N5r   PASS right-line Ford circles rho(C): v' = eps*i*v and a' = eps*i*(a - (1+i) conj v), same slots: 449, 0 bad, eps*i counts {'(-0-1j)': 449}
+RESULT PASS
