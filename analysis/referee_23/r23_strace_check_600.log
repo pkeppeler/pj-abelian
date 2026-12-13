@@ -1,0 +1,45 @@
+== baseline 600
+byte-identical to committed log
+   ('S-trace member types', ('Q', 'S', 'T'), True) 1680
+   ('S-trace member types', ('Q', 'T'), True) 840
+   ('S-trace member types', ('R', 'T'), True) 1696
+   ('S-trace member types', ('S', 'T'), True) 840
+   ('S-trace: actual - figure slope constant over the source triple', True) 5056
+GATE every chain terminal: True 3360 / 3360
+GATE every sub nesting into a T_Q copy (and some occur): True 2864 other 0
+RESULT PASS
+== built-in --mutant-R 600
+Files m.log and sinst_check_mutR_600.log differ
+   ('S-trace member types', ('Q', 'S', 'T'), True) 1680
+   ('S-trace member types', ('Q', 'T'), True) 840
+   ('S-trace member types', ('R', 'T'), False) 1696
+   ('S-trace member types', ('S', 'T'), True) 840
+   ('S-trace: actual - figure slope constant over the source triple', False) 1696
+   ('S-trace: actual - figure slope constant over the source triple', True) 3360
+MUTANT (R-tile figure slope with a_0k = +i a_k0): S-trace failures: 1696
+RESULT FAIL
+== ST1: R_i0 figure slope with a_0j in place of a_0k
+   ('S-trace member types', ('Q', 'S', 'T'), True) 1680
+   ('S-trace member types', ('Q', 'T'), True) 840
+   ('S-trace member types', ('R', 'T'), False) 848
+   ('S-trace member types', ('R', 'T'), True) 848
+   ('S-trace member types', ('S', 'T'), True) 840
+   ('S-trace: actual - figure slope constant over the source triple', False) 848
+   ('S-trace: actual - figure slope constant over the source triple', True) 4208
+RESULT FAIL
+== ST2: Q/S figure slope without the T1+- shift (hits level-0 rows)
+   ('S-trace member types', ('Q', 'S', 'T'), False) 1680
+   ('S-trace member types', ('Q', 'T'), False) 840
+   ('S-trace member types', ('R', 'T'), True) 1696
+   ('S-trace member types', ('S', 'T'), True) 840
+   ('S-trace: actual - figure slope constant over the source triple', False) 2520
+   ('S-trace: actual - figure slope constant over the source triple', True) 2536
+RESULT FAIL
+== ST3: R members' offset perturbed by 1 (gate reachability)
+   ('S-trace member types', ('Q', 'S', 'T'), True) 1680
+   ('S-trace member types', ('Q', 'T'), True) 840
+   ('S-trace member types', ('R', 'T'), False) 1696
+   ('S-trace member types', ('S', 'T'), True) 840
+   ('S-trace: actual - figure slope constant over the source triple', False) 1696
+   ('S-trace: actual - figure slope constant over the source triple', True) 3360
+RESULT FAIL
