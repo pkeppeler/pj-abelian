@@ -50,7 +50,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R11 | session_01Vp5YgX9tU3shUnm63n3QJM | claude/referee-11 | CLOSED (3a31fe3): P2 PASS WITH FIXES, P3 PASS, chain PASS WITH FIXES; no fatal error; (a2) needs only the lower bound of Lemma 10.3 plus Lap >= 1 on the web; independent recursion to 1500 |
 | R12 | session_01Vp5YgXWNWaqNRVzRFXGuUC | claude/referee-12 | CLOSED. 310b925 + addenda 040df37, d845ff5: no FAIL. Theorem W PASS; sec. 6.2 PASS as reduction; ref12_seam 1500 PASS; Lemma 4T PASS, Cor. 1 FIX (argument supplied), Cor. 2 PASS, so (*) proved given cited 6.1 + c.applytop. Open list: (M) [needs S2], K2, junction bound |
 | R13 | session_01Vp5YgUXriqV342Le7UxbHS | claude/referee-13 | RUNNING: audit of FD-SG, transports (SE-inh/SE-cross = SG), F0 + corollaries, tower lemma, (LB)-at-U chain and circularity |
-| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | RUNNING: referee of the Lemma 8.1 repair (L27 STRINGS.md + L23 REPORT 10.6 step 2, 10.7); invocation list; own machine check to c >= 600 |
+| R14 | session_01Vp5YgUmPZAfRY1KMJm7UbZ | claude/referee-14 | FINAL (d7e5bd6): 8.1 PROVED for c_i > 1 (fixes R14-2..4 to write); c_i = 1 real defect, fix R14-1 + R14-5/6; own check PASS to 1500. Addendum: review L23 10.8-10.9 |
 
 ---
 

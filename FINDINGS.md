@@ -4,6 +4,39 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 18:24Z (R14 d7e5bd6 final; L26 9db5545 + f17d251 + 68d1c22; L24 d24e228 + 19797f8; L21 9d939f0): referee passes the Lemma 8.1 repair for c_i > 1; induction scheme written
+
+- **R14 (docs/referee_14.md).**
+  - L27 STRINGS.md: PASS, every item. The only fix is scope, R14-1: the transfer to Annals tilings needs c > 1.
+  - L23 10.6 step 2 and M10: PASS, with three one-line fixes (R14-2 to R14-4) to be written in.
+  - **Lemma 8.1 is proved for every c_i > 1.**
+  - All four Annals invocations of 8.1 (l.1746, 1748, 1947, 1972), and the indirect uses in 9.8-9.10, are covered.
+  - R14 found the c_i = 1 defect independently and proposed the same fix as L23 10.8. It is used infinitely often, so
+    no finite base check can replace it.
+  - Still to write: R14-5 (left-lattice adjacency for unit odometers) and R14-6 (Lemma 8.2 at c = 1).
+  - R14 forked before L23's 10.8-10.9, so it lists S1 at c_i = 1 as [cert]. It is now reviewing 10.9's proof in an
+    addendum.
+  - Own machine check (no imports from lines/), all PASS to 1500:
+    - 9,742/9,742 concatenations for c_i > 1;
+    - 1,432/1,432 at c_i = 1 under the lattice reading;
+    - downstream geometry on 11,174 instances.
+    Orchestrator rerun IDENTICAL.
+- **Induction scheme for Lemma 10.3** (L26 COMPARE.md 10-11, L24 LAP 8.8, both aligned).
+  - IND(C) = (I1) Lap g_C = P_C + (I2) SG(C).
+  - At stage C, Lap g_C is computed from:
+    - W, given (M)(C);
+    - K2(C);
+    - JC(C) + N <= 1 + the 8.8 telescoping over circles < c;
+    - the Mass Lemma.
+    SG(C) follows from CH(C) + SG-CH over circles < c.
+  - SG(C) and Lemma 10.3(C) are not used at stage C. F0 for level-0 tiles is not needed.
+  - Open inputs are combinatorial only: (M), K2, JC, CH. NK4 is [proved] (L21 Lemma 4T, R12 PASS).
+  - Lemma 9.6 enters only through K2's proof (DIAG), at generic tiles.
+  - SG-CH and the scheme are proved but not yet refereed (R13).
+- L24 REPAIR_SUMMARY.md (19797f8) is being revised to this structure.
+- L21's independent UL certificate (ul_check 300): UL1 8.2M cases, UL2 201M cases, all PASS. This is the value at
+  junctions too. UL2 is no longer on the main route.
+
 ## 2026-12-13 18:21Z (L26 e62817b + 0a97b75, L24 805e715, L25 13db1b7, L27 99a6e88 + 6585e3f, L14 through 59aaea9; R14 interim): the Lemma 10.3 repair has no analytic statement left; two giant identities verified
 
 **The Laplacian rule (Lemma 10.3) now reduces to induction plus chain combinatorics.**
