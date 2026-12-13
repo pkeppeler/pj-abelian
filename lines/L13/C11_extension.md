@@ -530,3 +530,33 @@ Residual risk: **low**. The places a referee should push: (i) Lemma K2's closedn
 perpendicularity relations to the limit, and that B'_u is continuous near omega*); (ii) T1's local convexity at the
 corners and T2's use of the theta-curve theorem; (iii) Step 2 of Theorem E (finite crossings, the filler bound only on
 cl g); (iv) that every circle of the recursion lies in the root interstice (Lemma B).
+
+----------------------------------------------------------------------------------------------------------------------
+
+## 10. Relation to the Whitney-Glaeser extension route (orchestrator / librarian suggestion)
+
+The suggested route was: verify the Whitney-Glaeser C^{1,1} condition for the 1-jet (u, Du) on the union of filled
+pieces, then cite an explicit extension theorem (Wells, J. Diff. Geom. 8 (1973); Le Gruyer, GAFA 19 (2009);
+Azagra-Le Gruyer-Mudarra, arXiv 1706.02235, 1706.01721).
+* **The condition is exactly Theorem E (E2).** On S* (the pieces of all levels plus dR):
+  |Du(x) - Du(y)| <= L|x - y| and |u(y) - u(x) - Du(x).(y - x)| <= (L/2)|x - y|^2. This is the Whitney-Glaeser C^{1,1}
+  condition with constant L = 1 + rho/2. Le Gruyer's 2009 condition (the minimal constant Gamma(f, G)) is implied, up to
+  a factor at most 2 or so, by these two inequalities; I did not compute the optimal constant, since it is not needed.
+* **The hard part is the same in both routes.** It is checking the inequalities for pairs x, y in *different* pieces,
+  across infinitely many pieces and the residual set. Piecewise Hessian bounds give this only along paths inside the
+  filled set, which is not path-connected through interiors. Step 2 of Theorem E does it with the fillers f_g on the
+  level-k gaps, which make U_k C^{1,1} on the whole convex region. An extension theorem does not replace that step; it
+  only takes over the final extension.
+* **The extension theorem is not needed.** S* is dense in cl R (Proposition M), so the jet extends uniquely by
+  continuity (Step 4), and the extension is *the* limit object, not some C^{1,1} function. If S* were not dense, a
+  Whitney extension would still give a C^{1,1} function, but its Hessian off S* would be uncontrolled. That would break
+  "D^2 u in dGamma a.e.", which needs full measure anyway.
+* **What PROOF.md 4.4 / 4.6 need beyond "some C^{1,1} extension":**
+  * (1) Du Lipschitz on the gap: gives "no Cantor part" (Rademacher: the distributional Hessian is the bounded a.e.
+    Hessian);
+  * (2) D^2 u = m(C) a.e.: needs the pieces to have full measure (Proposition M, kappa = 2/15);
+  * (3) first-order matching on the arcs (F1);
+  * (4) u = the given quadratics on the pieces.
+  Theorem F gives all four. A Whitney extension alone gives only (1), and (4) on S*.
+So the librarian's route and Theorem F agree. The cited extension theorems are a valid optional substitute for Step 4
+only, and Step 4 is two lines.
