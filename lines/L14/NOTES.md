@@ -169,6 +169,10 @@ Copy of lines/L1/qid.c (L1's file unchanged) with:
 | 0.8 x env | 7.8e9 + 1.9e9 untopplings | 122 | 137 s | 1.9x faster |
 | 1.0 x env | 6.0e9 | 354 | 242 s | 1.1x |
 
+  19200 (0.8 x env5, out of sample: env5 contains no 19200; margin 0): overshoot max 21 cells, so 21 peel passes.
+  1.54e11 topplings + 1.0e9 untopplings, 2570 s (sharing the machine with the 28800 run), vs plain V 3.11e11 / 5357 s.
+  2.0x fewer topplings; identical to the margin-0 identity.
+
   So the best scale stays around 0.6-0.8. The gain of peeling is safety: an overshooting seed costs extra passes
   instead of a lost run.
 
@@ -202,6 +206,41 @@ Topplings are the machine-independent measure. The evaluator's fixed cost (about
   then L1's unmodified `qid` on U0 = U: burning test PASS, identical output.
 * 19200: the centre column has a long non-P0 dyy = 1 segment between the contact (row 3625) and the P0 run (from row 8221),
   as L1 saw at 14400. beta_crease equals the exact contact S_eta(0) here.
+
+## 7. The generator: guarantees and cost curve
+
+**What is guaranteed [proved].** The output of `seed.py` + `qidc.c` with peeling (`QID_PEEL` > 0) is the identity of the
+W x H sandpile group whenever the run ends with "VERIFIED IDENTITY", for ANY integer seed U0.
+* The final configuration is Lap(U) for an integer U that is 0 off the grid, hence equivalent to 0 in the group; the
+  burning test certifies it recurrent; the recurrent element equivalent to 0 is the identity.
+* This holds whatever U0 is; the seed affects only the running time.
+* With peeling, every run terminates with a PASS: toppling makes U admissible (U >= U*), and each peel pass lowers
+  max(U - U*) by >= 1 while keeping U admissible (sec. 3.1). So the seed need not be a lower bound, no margin is needed,
+  and no run is ever lost to an overshoot.
+* Cost bound: topplings <= sum(U* - U0)+ (the undershoot), plus at most max(U0 - U*)+ peel passes of about one toppling
+  per cell each.
+* Memory is the limit on board size: about 21 B per quarter cell, plus the Python seed builder (about 10 B/cell).
+  15 GB allows about 33600 x 50400. L1's measure.py needs about 12 GB at 28800.
+
+**Cost curve [measured]** (1 core; seed = evaluator V plus correction; topplings are machine-independent):
+
+| W | quarter cells | L1 doubling (topplings, all tries) | V seed, margin 0 | V + 0.6 env, margin 0.02 L | V + 0.8 env + peeling | seed build |
+|---|---|---|---|---|---|---|
+| 4800 | 8.6e6 | 1.05e10 | 5.2e9 | - | - | 304 s |
+| 9600 | 3.5e7 | 1.43e11 | 2.70e10 | - | 9.7e9 (incl. 1.9e9 peel; 137 s) | 260 s |
+| 16800 | 1.06e8 | 5.10e11 | 1.76e11 | 1.29e11 (LOO) | - | 346 s |
+| 19200 | 1.38e8 | > 8.5e11 (failed try only) | 3.11e11 | - | 1.55e11 (2570 s, shared) | 345 s |
+| 24000 | 2.16e8 | - | - | 3.13e11 | - | 391 s |
+| 28800 | 3.11e8 | - | - | see sec. 5 | - | 418 s |
+
+* Mean odometer / L: 0.126, 0.081, 0.099, 0.117 (plain V); 0.073 (16800, LOO corrected), 0.060 (24000 corrected),
+  0.058 (19200, 0.8 env + peel).
+* So the cost is about c x L x (quarter cells) = c x W^3 / 4 topplings, with c about 0.06-0.12. For comparison,
+  L1's doubling is about 0.25-0.3 W^3/4, and a single pass over the grid is W^2 / 4.
+* At about 8e7 topplings/s alone, that is roughly 2.5 h at 28800 and 4 h at 33600. 33600 has not been run; it needs a
+  memory-lean measure.py.
+* The W^3 law is the floor for any seed with an O(L) error, so it holds for every continuum seed. A cheaper generator
+  needs the O(L) lattice term (sec. 2) predicted per piece. Nothing in hand predicts it.
 
 ## 6. Files
 
