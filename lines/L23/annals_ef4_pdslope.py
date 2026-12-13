@@ -10,7 +10,9 @@ Independent of L27's tau + AFF route (not read). Consumes:
   - AFF (REPORT 10.12): a Diamond chain's vectors are affine in k;
   - Lemma 5.2 / annals_odo.AC for the unit circles' A_C.
 
-Statement checked. At every post-Diamond split (Q = D_k a Diamond centre, U a Q copy owning two squares at x, in-scope
+M74 extension (R25 referee_26): U = A_n is a Q copy OR the big parent D_{k-1} (c = 4 Ford tile at k = 2); both cases
+are enumerated and reported separately.
+Statement checked. At every post-Diamond split (Q = D_k a Diamond centre, U a Q copy or the big parent owning two squares at x, in-scope
 row T4 s odd / T5 s even), with S_i the split child owning s_i (a unit, r_i = 1), e_i = s_i' - s_i and P_i the partner
 (the piece of the same circle at S_i + e_i, an actual piece of the owner of s_i'):
     slope(P_i) - slope(S_i) = A_C e_i,   C = C(S_i) = C(P_i).
@@ -164,7 +166,8 @@ def main():
             (x,) = tuple(com)
             sq4 = ((x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1))
             two = [m for m in M if sum(s_ in m["sq"] for s_ in sq4) == 2]
-            if len(two) != 1 or two[0]["C"] != Q.C: continue
+            if len(two) != 1 or two[0]["C"][0] <= 1: continue
+            ucase = "Q copy" if two[0]["C"] == Q.C else "big parent"
             U = two[0]; others = [m for m in M if m is not U]
             s12 = [s_ for s_ in sq4 if s_ in U["sq"]]
             cur = U
@@ -174,7 +177,7 @@ def main():
                 if own[0][0]["C"] == own[1][0]["C"] and own[0][0]["t"] == own[1][0]["t"]: cur = own[0][0]; continue
                 break
             if cur is None: st["tower: no unique owner (!)"] += 1; fails.append((Q.C, kind)); continue
-            st["post-Diamond splits checked"] += 1
+            st["post-Diamond splits checked"] += 1; st["splits, U = %s" % ucase] += 1
             FbU = Ffun(U["C"], U["t"]); FU = FbU[0]; gU = avg_grad(FU, sorted(U["sq"]))
             for i_, si in enumerate(s12):
                 Si = own[i_][0]
@@ -189,18 +192,18 @@ def main():
                     slP = W["sl"]; how = "unit member itself"; aP = []
                 else:
                     pl = [p for p in pieces(W) if p["C"] == Si["C"] and p["t"] == tgt_t and sp_ in p["sq"]]
-                    if not pl: st["partner not at depth <= 1 (!)"] += 1; fails.append((Q.C, kind, x)); continue
+                    if not pl: st["partner not at depth <= 1 (!) [%s]" % ucase] += 1; fails.append((Q.C, kind, x)); continue
                     FbW = Ffun(W["C"], W["t"]); FW = FbW[0]; gW = avg_grad(FW, sorted(W["sq"]))
                     aP = [frame_a(FbW, q_) for q_ in sorted(pl[0]["sq"])]; gP = avg_grad(FW, sorted(pl[0]["sq"]))
                     slP = (W["sl"][0] + gP[0] - gW[0], W["sl"][1] + gP[1] - gW[1]); how = "level-1 unit piece of a %s" % W["kind"]
                 want = Av(AC(Si["C"]), (r * e[0], r * e[1]))
                 res = (slP[0] - slS[0] - want[0], slP[1] - slS[1] - want[1])
                 good = res == (0, 0)
-                st["SLOPE %s (%s): %s" % (kind[0] + (" s odd" if kind[1] % 2 else " s even"), how, "PASS" if good else "FAIL (!)")] += 1
+                st["U %s | SLOPE %s (%s): %s" % (ucase, kind[0] + (" s odd" if kind[1] % 2 else " s even"), how, "PASS" if good else "FAIL (!)")] += 1
                 if not good: fails.append((Q.C, kind, x, res))
                 anc = Q.C
                 while anc[0] != 4: anc = [p for p in quads[anc].P if p[0] > 1][0]
-                cls = (anc, kind, M.index(U), i_, k % 2)
+                cls = (anc, kind, M.index(U), i_, k % 2, ucase)
                 CLS[cls][k] = good
                 SIGN[cls][k] = tuple([frame_a(FbU, si)] + aP)   # L1 sign-case variables (Annals-frame a) of S_i and P
     for kk, v in sorted(st.items()): print("#", kk, v)

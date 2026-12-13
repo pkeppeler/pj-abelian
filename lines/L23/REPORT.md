@@ -3302,7 +3302,23 @@ Mutant (r off by one, A_C (2e)): FAIL, 270 of 360 checks at 600. The 90 survivor
 the unit circle's A_C = [[1, 0], [0, 0]] annihilates the vertical e, so no r can be detected; the check is
 correspondingly weaker on those rows.
 
-**Status.** (EF-4) SLOPE at post-Diamond splits: **[proved given FD-ID (under referee R27)]**, plus the other inputs
+**Scope (M74, R25 referee_26), extended in M75.**
+- As first committed, 11.27 covered only the Q-copy case, U = A_n a Q copy (L24 14.9 / ef4diam's case).
+- In 816 of the 1,760 post-Diamond terminals at 1500 (all 640 T5 included), A_n is the big Diamond parent D_{k-1}.
+- **M75 extends the script to that case.** U may be the big-parent member (the c = 4 Ford tile at k = 2). Its slope
+  pieces come from its own FD-ID function, by the same route.
+- Results at 1500:
+  - big-parent case: 300 splits, 600 SLOPE checks, all PASS (T4 s odd 200; T5 s even 400). All partners are at depth
+    <= 1: the unit member, or a level-1 unit piece of a Q copy;
+  - Q-copy case: unchanged, 300 / 600;
+  - LIFTGATE: 96 classes; SIGNGATE PASS;
+  - mutant: 540 of 720 checks FAIL at 600 (the survivors have A_C e = 0).
+- The big-parent lift consumes the big-parent tile part's case constancy and affine positions. That is ⚠CERT to 1500
+  (R25), with a proof in progress (L24).
+
+**Status.** (EF-4) SLOPE at post-Diamond splits:
+- Q-copy case: **[proved given FD-ID (under referee R27)]**.
+- Big-parent case: **[proved given FD-ID and the big-parent tile part (⚠CERT, proof in progress)]**., plus the other inputs
 above. LAT is trivial (units, Λ = Z²). Together with N23b's tile part (under R25), post-Diamond (EF-4) is complete
 modulo those referees. This is a second route to L27's; the two have not been compared.
 
