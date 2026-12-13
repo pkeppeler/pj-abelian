@@ -1,0 +1,18 @@
+ref11_chains.py: backend ref8_tiles.build only, 4024 circles with 1 < c <= 1500, 207 s
+  IP: overlapping non-consecutive pairs: 329204
+  SEAM: chain clusters with such points: 43492
+  SEAM: points of int(union) outside every int V_l: 189384
+  W points in chain clusters: 2265204
+  chain clusters (k>=2): 299164
+  chains with shared type 1: 187308
+  chains with shared type 2: 55928
+  chains with shared type 3: 55928
+  clusters: 678144
+  clusters k=1: 378980
+  clusters k=2: 196488
+  clusters k=3: 54222
+  clusters k=4: 21528
+  clusters k=5+: 26926
+  deficit-1 points: 1765000
+  groups with empty F (dropped): 3425380
+RESULT: PASS

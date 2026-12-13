@@ -1,0 +1,38 @@
+mutation_test.py K=300 backend=gtiles
+  M1 target: circle (25, (1, 10)), piece ((9, (1, 6)), (-2, -2)), added square (0, 4)
+  M1c target: circle (60, (49, 60)), piece ((24, (17, 24)), (0, -4)), adds U_2-U_1 (12 squares), creating 1 new int V_0 points inside F_2
+  M2/M3 target: circle (16, (1, 8)), U_0 ((9, (1, 6)), (-1, -1)), U_1 ((9, (1, 6)), (1, 1)), added square (-1, 3), D_0 ((4, (1, 4)), (0, 0))
+  M0 control                   p2_check  rc=0 passes  OK  RESULT: PASS
+  M0 control                   p3_check  rc=0 passes  OK  RESULT: PASS
+  M1 IP                        p2_check  rc=1 detected  OK    FAIL IP: 8 |   FAIL K3 sign/type alternation: 6 |   FAIL K2 consecutive overlap is not one shared sub-piece: 6 | RESULT: FAIL
+  M1 IP                        p3_check  rc=0 (n/a: no vertex-level effect expected)  RESULT: PASS
+  M1b IP (all of U_2-U_1)      p2_check  rc=1 detected  OK    FAIL IP: 19 |   FAIL K3 sign/type alternation: 6 |   FAIL K2 consecutive overlap is not one shared sub-piece: 6 | RESULT: FAIL
+  M1b IP (all of U_2-U_1)      p3_check  rc=0 (n/a: no vertex-level effect expected)  RESULT: PASS
+  M1c IP, vertex-visible       p2_check  rc=1 detected  OK    FAIL IP: 7 |   FAIL K1 T1+ cap T1- is not a common sub-piece: 1 |   FAIL K3 sign/type alternation: 3 |   FAIL K2 consecutive overlap is not one shared sub-piece: 3 |   FAIL GR groups differ from the prediction: 1 | RESULT: FAIL
+  M1c IP, vertex-visible       p3_check  rc=1 detected  OK    FAIL L-ii: 4 | RESULT: FAIL
+  M2 K2                        p2_check  rc=1 detected  OK    FAIL K1 T1+ cap T1- is not a common sub-piece: 1 |   FAIL K3 sign/type alternation: 17 |   FAIL K2 consecutive overlap is not one shared sub-piece: 17 |   FAIL GR groups differ from the prediction: 3 | RESULT: FAIL
+  M2 K2                        p3_check  rc=0 (n/a: no vertex-level effect expected)  RESULT: PASS
+  M2b K2 (all of U_1)          p2_check  rc=1 detected  OK    FAIL K1 T1+ cap T1- is not a common sub-piece: 1 |   FAIL K3 sign/type alternation: 17 |   FAIL K2 consecutive overlap is not one shared sub-piece: 17 |   FAIL GR groups differ from the prediction: 3 | RESULT: FAIL
+  M2b K2 (all of U_1)          p3_check  rc=1 detected  OK    FAIL L-ii: 10 | RESULT: FAIL
+  M3 drop D_0 from Sub(U_1)    p2_check  rc=1 detected  OK    FAIL K1 T1+ cap T1- is not a common sub-piece: 1 |   FAIL K3 sign/type alternation: 10 |   FAIL K2 consecutive overlap is not one shared sub-piece: 10 |   FAIL GR groups differ from the prediction: 10 | RESULT: FAIL
+  M3 drop D_0 from Sub(U_1)    p3_check  rc=1 detected  OK    FAIL L-ii: 10 | RESULT: FAIL
+RESULT: all mutations behave as expected
+mutation_test.py K=300 backend=ref8
+  M1 target: circle (25, (1, 10)), piece ((9, (1, 6)), (-1, -1)), added square (0, 2)
+  M1c target: circle (60, (49, 60)), piece ((24, (17, 24)), (0, -2)), adds U_2-U_1 (12 squares), creating 1 new int V_0 points inside F_2
+  M2/M3 target: circle (16, (1, 8)), U_0 ((9, (1, 6)), (-1, -1)), U_1 ((9, (1, 6)), (0, 0)), added square (-1, 1), D_0 ((4, (1, 4)), (0, 0))
+  M0 control                   p2_check  rc=0 passes  OK  RESULT: PASS
+  M0 control                   p3_check  rc=0 passes  OK  RESULT: PASS
+  M1 IP                        p2_check  rc=1 detected  OK    FAIL IP: 15 |   FAIL K3 sign/type alternation: 13 |   FAIL K2 consecutive overlap is not one shared sub-piece: 13 | RESULT: FAIL
+  M1 IP                        p3_check  rc=0 (n/a: no vertex-level effect expected)  RESULT: PASS
+  M1b IP (all of U_2-U_1)      p2_check  rc=1 detected  OK    FAIL IP: 35 |   FAIL K3 sign/type alternation: 13 |   FAIL K2 consecutive overlap is not one shared sub-piece: 13 | RESULT: FAIL
+  M1b IP (all of U_2-U_1)      p3_check  rc=0 (n/a: no vertex-level effect expected)  RESULT: PASS
+  M1c IP, vertex-visible       p2_check  rc=1 detected  OK    FAIL IP: 7 |   FAIL K1 T1+ cap T1- is not a common sub-piece: 1 |   FAIL K3 sign/type alternation: 3 |   FAIL K2 consecutive overlap is not one shared sub-piece: 3 |   FAIL GR groups differ from the prediction: 1 | RESULT: FAIL
+  M1c IP, vertex-visible       p3_check  rc=1 detected  OK    FAIL L-ii: 4 | RESULT: FAIL
+  M2 K2                        p2_check  rc=1 detected  OK    FAIL K1 T1+ cap T1- is not a common sub-piece: 1 |   FAIL K3 sign/type alternation: 31 |   FAIL K2 consecutive overlap is not one shared sub-piece: 31 |   FAIL GR groups differ from the prediction: 3 | RESULT: FAIL
+  M2 K2                        p3_check  rc=0 (n/a: no vertex-level effect expected)  RESULT: PASS
+  M2b K2 (all of U_1)          p2_check  rc=1 detected  OK    FAIL K1 T1+ cap T1- is not a common sub-piece: 1 |   FAIL K3 sign/type alternation: 31 |   FAIL K2 consecutive overlap is not one shared sub-piece: 31 |   FAIL GR groups differ from the prediction: 3 | RESULT: FAIL
+  M2b K2 (all of U_1)          p3_check  rc=1 detected  OK    FAIL L-ii: 18 | RESULT: FAIL
+  M3 drop D_0 from Sub(U_1)    p2_check  rc=1 detected  OK    FAIL K1 T1+ cap T1- is not a common sub-piece: 1 |   FAIL K3 sign/type alternation: 18 |   FAIL K2 consecutive overlap is not one shared sub-piece: 18 |   FAIL GR groups differ from the prediction: 22 | RESULT: FAIL
+  M3 drop D_0 from Sub(U_1)    p3_check  rc=1 detected  OK    FAIL L-ii: 18 | RESULT: FAIL
+RESULT: all mutations behave as expected
