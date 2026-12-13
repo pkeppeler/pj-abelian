@@ -1,0 +1,28 @@
+('DDU', 'A = T1 Diamond: one source member holds both A-squares and is a Def. 9.3 piece of A', True) 88
+('DDU', 'A', 'T1', 'D', 'A NOT in source triple') 88
+('DDU', 'A', 'T2', 'D', 'A in source triple') 44
+('DDU', 'A', 'T3', 'D', 'A in source triple') 44
+('DDg', 'A', 'T1', 'g', 'A NOT in source triple') 88
+('DDg', 'A', 'T2', 'D', 'A in source triple') 44
+('DDg', 'A', 'T3', 'D', 'A in source triple') 44
+('DFU', 'A = T1 Diamond: one source member holds both A-squares and is a Def. 9.3 piece of A', True) 8
+('DFU', 'A', 'T1', 'D', 'A NOT in source triple') 8
+('DFU', 'A', 'T2', 'F', 'A in source triple') 4
+('DFU', 'A', 'T3', 'F', 'A in source triple') 4
+('DFg', 'A', 'T1', 'g', 'A NOT in source triple') 64
+('DFg', 'A', 'T2', 'F', 'A in source triple') 32
+('DFg', 'A', 'T3', 'F', 'A in source triple') 32
+('DUg', 'A', 'T1', 'g', 'A NOT in source triple') 384
+('DUg', 'A', 'T2', 'D', 'A in source triple') 192
+('DUg', 'A', 'T3', 'D', 'A in source triple') 192
+('Dgg', 'A', 'T1', 'g', 'A NOT in source triple') 336
+('Dgg', 'A', 'T2', 'D', 'A in source triple') 48
+('Dgg', 'A', 'T2', 'g', 'A in source triple') 120
+('Dgg', 'A', 'T3', 'D', 'A in source triple') 48
+('Dgg', 'A', 'T3', 'g', 'A in source triple') 120
+# Diamond two-square A at junctions: 752; not a member of the source triple: 96
+EX ((33, (17, 30)), 'T1+@0 T2+@0 T3-@0', 'T1+', ('Q3+', 'T3+', 'T2-'))
+EX ((33, (17, 30)), 'T1-@0 T2-@0 T3+@0', 'T1-', ('S3-', 'T3-', 'T2+'))
+EX ((33, (17, 36)), 'T1+@0 T2+@0 T3-@0', 'T1+', ('Q2+', 'T2+', 'T3-'))
+EX ((33, (17, 36)), 'T1-@0 T2-@0 T3+@0', 'T1-', ('S2-', 'T2-', 'T3+'))
+EX ((33, (49, 30)), 'T1+@0 T2+@0 T3-@0', 'T1+', ('Q2+', 'T2+', 'T3-'))

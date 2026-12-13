@@ -1,3 +1,4 @@
   ('pred is X.P[0]', True, 'pred past chain start (pred.P[0] not in {A,Y})', False) 248
   ('pred is X.P[0]', True, 'pred past chain start (pred.P[0] not in {A,Y})', True) 352
-  ('v(X), a(X) = identity-rotation step of pred', True) 352
+  ('v(X), a(X) = identity-rotation step of pred', False, 'pred past chain start', False) 248
+  ('v(X), a(X) = identity-rotation step of pred', True, 'pred past chain start', True) 352

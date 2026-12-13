@@ -45,9 +45,16 @@ def main():
             SA = set(A["sq"])
             adj = {ga(s, d) for s in SA for d in N4} - SA
             for s in adj:
-                if s not in TX: continue
-                o = [p for p in pcs if s in p["sq"]]
-                if len(o) != 1: st[(yt, "X-level owner count", len(o))] += 1; continue
+                if s not in TX:
+                    # ring square outside T_X: find X's world translate holding it, then its level-1 piece
+                    rts = [p for p in W if p["depth"] == 0 and s in p["sq"]]
+                    if len(rts) != 1: st[(yt, "OUT square: world-translate owner count", len(rts))] += 1; continue
+                    R = rts[0]
+                    o = [p for p in W if p["depth"] == 1 and p["pid"] == W.index(R) and s in p["sq"]]
+                    tag = "OUT (in X+lambda)"
+                else:
+                    o = [p for p in pcs if s in p["sq"]]; tag = "IN T_X"
+                if len(o) != 1: st[(yt, tag, "level-1 owner count", len(o))] += 1; continue
                 P = o[0]; depth = 1
                 while ctype(P["C"]) == "g":
                     o2 = [p for p in subs_of(P) if s in p["sq"]]
@@ -56,8 +63,8 @@ def main():
                 if P is None: st[(yt, "descent: no unique subtile owner")] += 1; continue
                 C_ = P["C"]
                 rel = "A" if C_ == Ac else ("pred (explicit)" if C_ == pred else "Y" if C_ == Y else ("parent of Y" if C_ in Yp else ("parent of A" if C_ in Ap else "other " + ctype(C_))))
-                st[(yt, "terminal explicit tile", rel)] += 1
-                st[(yt, "depth below X", depth)] += 1
+                st[(yt, tag, "terminal explicit tile", rel)] += 1
+                st[(yt, tag, "depth below X", depth)] += 1
                 if rel.startswith("other") and len(ex) < 8: ex.append((q.C, Ac, Y, s, C_, depth))
     for k, v in sorted(st.items(), key=str): print(" ", k, v)
     for e in ex: print("  other:", e)

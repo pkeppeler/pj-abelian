@@ -1882,7 +1882,12 @@ record the owners of the outside squares (X-level pieces, or "out" when outside 
 - A is a q-block. So a vertex where A owns exactly two squares is an interior vertex of one side of A.
 - It is a k = 3 junction with A as the two-square owner iff its two outside squares lie in T_X and belong to two
   different X-pieces, that is, iff the owner sequence along that side changes there.
-- Hence **(B-F, c4 > 0) ⟺ (S): no non-line side of A meets two different pieces of X.**
+- Hence **(B-F, c4 > 0) ⟺ (S'): no interior vertex of a non-line side of A has its two outside squares in two
+  different single-owned pieces of X.** (R16 FIX, referee_17 sec. 16.) A junction needs all four squares single-owned.
+- (S): *no non-line side of A meets two different pieces of X.* (S) ⟹ (S') [proved], but not conversely: a side
+  reading P, out, Q, or a change through a T1± overlap square, violates (S) without being a junction.
+- (S) itself is [cert]: 0 of 2,400 non-line sides at 600. The z3 target is (S'), since that is what (B-F) needs;
+  (S) is encoded only if it costs nothing extra.
 
 **What sits across x [cert to 600, `c4line.py`].** For each of the 808 junctions, take the depth-2 tile (inside the
 X-piece) owning each outside square.
@@ -1959,7 +1964,7 @@ X-piece) owning each outside square.
     of Y (or of one of Y's parents), at a position α + kβ.
   - c4line [cert] confirms (I_k) at the two squares across each junction x (A-copies shifted by e, Y-copies, Y's
     parents). Along whole sides it is **untested**; that is the next check.
-- *Claim (S_k).* Let N = (0, q) and S = (0, −1) be the non-line outward directions. For each of A's two non-line
+- *Claim (S'_k)* (the z3 target; (S_k), the stronger form, only if free). Let N = (0, q) and S = (0, −1) be the non-line outward directions. For each of A's two non-line
   sides, the outside squares across it meet at most one level-1 piece of X_k.
 - *z3 form.* Given (I_k) with explicit (α, β) forms, (S_k) is a universally quantified statement over integers
   (q1 > q2 ≥ 1, Y-data, k ≥ 1, side position 0 ≤ i < q): the two pieces covering consecutive side squares i, i + 1
@@ -2003,11 +2008,18 @@ the enumeration recursion, with no square roots.
 
   with (v21, v32, v13), (a21, a32, a13) the rotated data of C0 (Prop. 5.4 successor; Lemma 5.1(b)).
 - Take a chain X_0, X_1, X_2, … on {A, Y}: X_{k+1} has parents X_k, A, Y. X_{k+1} is the child of X_k that replaces
-  X_{k−1}. Since X_k.P = (X_{k−1}, A', Y') with {A', Y'} = {A, Y}, the replaced parent is X_k.P[0]. So for k ≥ 1
-  the rotation is the identity, and X_{k+1}.P = (X_k, A', Y') with the same (A', Y').
+  X_{k−1}. The rotation used is the identity exactly when X_k.P[0] = X_{k−1}.
+  - **(R16 FIX, referee_17 sec. 18.)** The first version claimed this for k ≥ 1. That is false at k = 1: X_1.P[0] is
+    A or Y whenever X_0 is not X_1's youngest parent (R16: 156 of 272 chains at 600).
+  - For k ≥ 2, X_k is created as the child of X_{k−1} replacing X_{k−2}, so X_k.P = (X_{k−1}, A', Y'), and every
+    later step uses the identity rotation (R16: 236/236).
+  - So: **AFF holds for k ≥ 2 with base X_2, and for k ≥ 1 when X_0 is younger than A and Y.** In the (S') z3
+    statement, k = 1 is a separate finite case in the other chains.
 - Hence v32 = v(Y', A') and a32 are constant along the chain, and
-  - v21(k) = v21(1) − (k − 1) i v32 and v13(k) = v13(1) + (k − 1) i v32;
-  - a21(k) = a21(1) + (k − 1) i a32 and a13(k) = a13(1) − (k − 1) i a32.
+  - v21(k) = v21(2) − (k − 2) i v32 and v13(k) = v13(2) + (k − 2) i v32;
+  - a21(k) = a21(2) + (k − 2) i a32 and a13(k) = a13(2) − (k − 2) i a32
+
+  (for k ≥ 2; base X_1 when X_0 is younger than A and Y).
 
   These are exactly affine in k, by induction.
 - vi0 (annals_odo.vi0) is linear in v. Def. 7.1's piece placements (cent(T_i^±) − cent(T0) = ±(v − iv)/2, and the
@@ -2015,9 +2027,13 @@ the enumeration recursion, with no square roots.
 - All quantities live in the one global frame of the enumeration. That is why c4chain found every X_k frame equal to
   A's up to translation.
 - This replaces the square-root sketch of 14.4 (i). c4chain [cert] is consistent with it.
-- Control (`c4aff.py`, `c4aff_600.log`): at all 600 c4 > 0 circles with a chain pred, pred = X.P[0]. In the 352 where
-  pred is past the chain start, v(X) and a(X) equal the identity-rotation step of pred's data exactly.
-- *Symbolic (α, β).* With v(1) the X_1 data: α_P = (placement at k = 1) and β_P = (linear form in i·v32, i·a32 from
+- Control (`c4aff.py`, `c4aff_600.log`, rerun after R16 to include the chain start), over (X, A) pairs at 600 with a
+  chain pred, pred = X.P[0] in all 600 cases:
+  - pred past the chain start (pred.P[0] ∉ {A, Y}): the identity-rotation step holds exactly in 352/352;
+  - pred = chain start (pred.P[0] ∈ {A, Y}): it fails in 248/248.
+
+  This agrees with R16's count by chains (156 non-identity first steps).
+- *Symbolic (α, β).* With v(2) the X_2 data: α_P = (placement at k = 2) and β_P = (linear form in i·v32, i·a32 from
   Def. 7.1). Explicit per piece; they are not yet expressed in (q1, q2, Y-data). That last translation is the open
   part.
 
@@ -2046,6 +2062,39 @@ the enumeration recursion, with no square roots.
 **P4 status (for 14.4 (iii)).** The 368 unit-parent and 24 mirror non-terminal steps rely on P4 at those Q. L23
 REPORT 11.20 (M56, 723ff41) claims P4 at mirror and unit-parent Q. R15 passed it on a first read, and R20 is
 refereeing it in full. Cited with that status: route (b)'s trace rows are covered once R20 confirms.
+
+### 14.6 (EXCL): data, and why it is the real obstacle for route (a) (`c4excl.py`, `c4ik.py` OUT lines; logs at 300 and 600)
+**(EXCL) itself [cert to 600].**
+- Setting: Y ∈ {U, F, D}. For every W-copy inside an X-level pred piece (pred's level-1 subtiles whose circle is not
+  A and not Y, i.e. copies of the chain's X_{k−2}), take the L∞ gap in squares to A's block.
+- The minimum is 2 (gap 1 would mean touching): 784 instances at gap 2, all with Y = U. So no W-copy square is edge-
+  or corner-adjacent to A. 3,680 W-copies at 600.
+
+**A coarse containment bound does not prove it.**
+- *Centroid box:* the box of half-width equal to T_W's exact L∞ radius about W's centroid. It overlaps A's
+  1-neighbourhood in **144 cases** (Y = U; margins 0 and −1, at c_W from 33 up to 369, with no sign of the margin
+  growing). So no box bound, however proved, gives (EXCL).
+- *Octagon hull* (L∞ radii per axis plus the L1 radius, exact, about the centroid): disjoint from A's open
+  1-neighbourhood in all 3,680 cases [cert]. So (EXCL) would follow from a **metric shape lemma**: T_C lies in the
+  octagon about cent(T_C) with radii given by explicit functions of the quadruple data.
+  - Observed: L∞ radius / √c ∈ [0.539, 0.651] for generic W.
+  - Such a lemma is not in any line's files.
+  - The naive induction over Def. 7.1 (R(C) ≤ max_i |offset_i| + R(P_i)) loses too much along a chain: it grows
+    quadratically in k, against a true growth that is linear.
+
+**Covering the whole ring by explicit tiles (to get (EXCL) from tile disjointness) does not close either.**
+- Inside T_X, ring squares are covered by explicit A-/Y-copies at depth ≤ 2 (14.5).
+- Outside T_X (in X's world translates X + λ), the explicit tile is reached only at depth 1 to 9 at 600, growing with
+  c: 1–5 for Y = D, 1–6 for F, 1–9 for U. Mixed terminals: A, Y, parents of A, other F/D.
+- Not a finite-type cover.
+
+**Status of route (a) for Y ∈ {U, F, D}.**
+- AFF [proved], (I_k) inside T_X [cert, depth ≤ 2], (S) [cert], (S') ⟸ (S) [proved].
+- The z3 statement of (S') needs (EXCL). (EXCL) is [cert] but needs either a metric octagon lemma for generic tiles
+  (new, plausibly provable by a sharper Descartes inequality in the Def. 7.1 induction, not attempted) or an
+  unbounded-depth cover.
+- **So route (a) is not finite type with present tools. The single missing ingredient is (EXCL), equivalently a
+  metric tile-shape lemma.**
 
 ## 11. What fails (smallest counterexamples)
 

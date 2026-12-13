@@ -1,16 +1,54 @@
-  ('D', 'depth below X', 1) 32
-  ('D', 'depth below X', 2) 32
-  ('D', 'terminal explicit tile', 'Y') 64
-  ('F', 'depth below X', 1) 400
-  ('F', 'depth below X', 2) 608
-  ('F', 'terminal explicit tile', 'A') 208
-  ('F', 'terminal explicit tile', 'Y') 800
-  ('U', 'depth below X', 1) 208
-  ('U', 'depth below X', 2) 880
-  ('U', 'terminal explicit tile', 'A') 704
-  ('U', 'terminal explicit tile', 'Y') 360
-  ('U', 'terminal explicit tile', 'pred (explicit)') 24
-  ('g', 'depth below X', 2) 112
-  ('g', 'depth below X', 3) 112
-  ('g', 'terminal explicit tile', 'A') 80
-  ('g', 'terminal explicit tile', 'parent of Y') 144
+  ('D', 'IN T_X', 'depth below X', 1) 32
+  ('D', 'IN T_X', 'depth below X', 2) 32
+  ('D', 'IN T_X', 'terminal explicit tile', 'Y') 64
+  ('D', 'OUT (in X+lambda)', 'depth below X', 1) 8
+  ('D', 'OUT (in X+lambda)', 'depth below X', 2) 32
+  ('D', 'OUT (in X+lambda)', 'depth below X', 3) 24
+  ('D', 'OUT (in X+lambda)', 'terminal explicit tile', 'A') 32
+  ('D', 'OUT (in X+lambda)', 'terminal explicit tile', 'Y') 32
+  ('F', 'IN T_X', 'depth below X', 1) 400
+  ('F', 'IN T_X', 'depth below X', 2) 608
+  ('F', 'IN T_X', 'terminal explicit tile', 'A') 208
+  ('F', 'IN T_X', 'terminal explicit tile', 'Y') 800
+  ('F', 'OUT (in X+lambda)', 'depth below X', 1) 168
+  ('F', 'OUT (in X+lambda)', 'depth below X', 2) 624
+  ('F', 'OUT (in X+lambda)', 'depth below X', 3) 160
+  ('F', 'OUT (in X+lambda)', 'depth below X', 4) 56
+  ('F', 'OUT (in X+lambda)', 'terminal explicit tile', 'A') 720
+  ('F', 'OUT (in X+lambda)', 'terminal explicit tile', 'Y') 144
+  ('F', 'OUT (in X+lambda)', 'terminal explicit tile', 'other F') 136
+  ('F', 'OUT (in X+lambda)', 'terminal explicit tile', 'parent of A') 8
+  ('U', 'IN T_X', 'depth below X', 1) 208
+  ('U', 'IN T_X', 'depth below X', 2) 880
+  ('U', 'IN T_X', 'terminal explicit tile', 'A') 704
+  ('U', 'IN T_X', 'terminal explicit tile', 'Y') 360
+  ('U', 'IN T_X', 'terminal explicit tile', 'pred (explicit)') 24
+  ('U', 'OUT (in X+lambda)', 'depth below X', 1) 64
+  ('U', 'OUT (in X+lambda)', 'depth below X', 2) 528
+  ('U', 'OUT (in X+lambda)', 'depth below X', 3) 216
+  ('U', 'OUT (in X+lambda)', 'depth below X', 4) 152
+  ('U', 'OUT (in X+lambda)', 'depth below X', 5) 64
+  ('U', 'OUT (in X+lambda)', 'depth below X', 6) 64
+  ('U', 'OUT (in X+lambda)', 'terminal explicit tile', 'A') 552
+  ('U', 'OUT (in X+lambda)', 'terminal explicit tile', 'Y') 56
+  ('U', 'OUT (in X+lambda)', 'terminal explicit tile', 'other D') 120
+  ('U', 'OUT (in X+lambda)', 'terminal explicit tile', 'other F') 224
+  ('U', 'OUT (in X+lambda)', 'terminal explicit tile', 'parent of A') 112
+  ('U', 'OUT (in X+lambda)', 'terminal explicit tile', 'pred (explicit)') 24
+  ('g', 'IN T_X', 'depth below X', 2) 112
+  ('g', 'IN T_X', 'depth below X', 3) 112
+  ('g', 'IN T_X', 'terminal explicit tile', 'A') 80
+  ('g', 'IN T_X', 'terminal explicit tile', 'parent of Y') 144
+  ('g', 'OUT (in X+lambda)', 'depth below X', 1) 40
+  ('g', 'OUT (in X+lambda)', 'depth below X', 2) 40
+  ('g', 'OUT (in X+lambda)', 'depth below X', 3) 144
+  ('g', 'OUT (in X+lambda)', 'terminal explicit tile', 'A') 176
+  ('g', 'OUT (in X+lambda)', 'terminal explicit tile', 'parent of Y') 48
+  other: ((57, (97, 42)), (4, (7, 4)), (1, (1, 0)), (0, 6), (9, (17, 6)), 2)
+  other: ((57, (97, 42)), (4, (7, 4)), (1, (1, 0)), (-1, 6), (9, (17, 6)), 2)
+  other: ((57, (97, 42)), (4, (7, 4)), (1, (1, 0)), (-4, -4), (9, (17, 6)), 2)
+  other: ((57, (97, 42)), (4, (7, 4)), (1, (1, 0)), (-3, -4), (9, (17, 6)), 2)
+  other: ((57, (97, 72)), (4, (7, 4)), (1, (1, 2)), (0, -7), (9, (17, 12)), 2)
+  other: ((57, (97, 72)), (4, (7, 4)), (1, (1, 2)), (-1, -7), (9, (17, 12)), 2)
+  other: ((57, (97, 72)), (4, (7, 4)), (1, (1, 2)), (-4, 3), (9, (17, 12)), 2)
+  other: ((57, (97, 72)), (4, (7, 4)), (1, (1, 2)), (-3, 3), (9, (17, 12)), 2)
