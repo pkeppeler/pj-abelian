@@ -1,0 +1,22 @@
+FAIL partner missing (4, (1, 4)) ('T4', 0, 0)
+FAIL partner missing (4, (1, 4)) ('T4', 0, 2)
+FAIL partner missing (4, (1, 4)) ('T5', 1, 2, 0)
+FAIL partner missing (4, (1, 4)) ('T4', 2, 0)
+FAIL partner missing (4, (1, 4)) ('T4', 2, 2)
+FAIL partner missing (4, (1, 4)) ('T5', 3, 2, 0)
+FAIL partner missing (4, (7, 4)) ('T4', 0, 0)
+FAIL partner missing (4, (7, 4)) ('T4', 0, 1)
+FAIL partner missing (4, (7, 4)) ('T5', 1, 0, 1)
+FAIL partner missing (4, (7, 4)) ('T4', 2, 0)
+FAIL partner missing (4, (7, 4)) ('T4', 2, 1)
+FAIL partner missing (4, (7, 4)) ('T5', 3, 0, 1)
+roots: [((4, (1, 4)), [1, 0, 1]), ((4, (7, 4)), [1, 1, 0])]
+   ('U kind', 'Q copy') 24
+   ('partner MISSING',) 16
+   ('partner exists', 'piece of a member') 8
+   line member: excluded 40
+   no unique common vertex (out of scope) 8
+   opposite-sign split 12
+   same-sign split 12
+GATE non-vacuity (2 roots, touching instances, same-sign splits examined): True
+RESULT FAIL

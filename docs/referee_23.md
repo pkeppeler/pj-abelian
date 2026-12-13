@@ -443,3 +443,42 @@ is the intended reading: ROOT4 is a base case of the same construction.
 **For ISSUES I10:** the ROOT4 base (T3-T5 at the two c0 = 4 roots, every rotation, EDGE sense) is now independently
 confirmed. T1/T2 at c = 4 (the 2 x 2 tile is a disc and 90-degree symmetric) are trivial and were not part of the
 question.
+
+## 12. ROOT4 centres: L23 11.21(d), the (EF-4) tile part at the c0 = 4 roots, and the base it rests on
+
+**Verdict: PASS** for the tile part and for the base. The slope part (LAT/SLOPE given (S-inst)) was not re-derived
+here.
+
+**The base it rests on.** T3-T5 at the two roots is sec. 11 (independent, 24/24/24, controls bite). T1/T2 at c = 4
+(the 2 x 2 tile is a disc, 90-degree symmetric) are immediate.
+
+**Independent check of 11.21(d)** (`r23_root4_ef4.py`, logs `r23_root4_ef4.log` and `r23_root4_ef4_mut.log`). I
+wrote it before reading `annals_ef4_root4.py`; it reads only annals_odo's tiles, v_i0 and Def. 9.3 children.
+- Instances from the real tiles at both roots: T4 (s, i) and T5 (s, i, j) for all ordered i != j and s = 0..3. As
+  in 11.21, the line is excluded as a member.
+- x is the unique vertex common to the three members, the pattern at x must be 2-1-1, and U is the two-square member.
+- A split means U's two squares at x lie in two different Def. 9.3 children of U; same-sign means equal signs.
+- Partner (my operational reading of 11.21's "the owner itself or one of its Def. 9.3 pieces"): a piece with the split
+  child's circle, among the other two members and their Def. 9.3 children, owning an outside square at x that is
+  edge-adjacent to the child's square.
+
+| outcome | count | L23 11.21(d) log |
+|---|---|---|
+| line member, excluded | 40 | (not counted) |
+| no unique common vertex (out of scope) | 8 | 8 |
+| U is a Q copy | 24 / 24 (never a parent tile) | 24 |
+| opposite-sign split | 12 | 12 |
+| same-sign split | 12 | 12 |
+| partners at the 12 same-sign splits | 24 / 24 exist: 16 the unit member itself, 8 a Def. 9.3 piece of the other Q copy | 16 unit itself, 8 piece of the Q copy |
+
+- Gate: 2 roots found, touching instances present, and at least one same-sign split examined. PASS.
+- Mutant `--mut-orient` (U's Def. 9.3 children reflected across the diagonal through T_Q's centre, a wrong
+  orientation of the c = 4 base): 16 of 24 partners go missing at 12 combinations, RESULT FAIL. A wrong base is caught.
+- After my run I read L23's script: its partner notion is the same ("owner itself or one of its Def. 9.3 pieces"),
+  and every count agrees. R21's `r22_ef4_c4ford.py` is a third, data-side check (288 c = 4 faces at 600).
+
+**Remarks.**
+- "Other translates by J-invariance (10.15(1))" is the only step outside the finite check. It is the same translation
+  invariance used for T3-T5 in sec. 11.
+- The orchestrator's message named `analysis/referee_22/`, which is R21's directory. I kept to this report's
+  directory, `analysis/referee_23/`, per the brief.
