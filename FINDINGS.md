@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 19:04Z (orchestrator): new phase; L28-L31 launched; T6 to L23; README replaces the artifact
+
+* User's rule for this phase: break every wall; something counts as impossible only with a machine proof.
+  Consequence recorded in docs/lines.md: "no formula for c(W)" is not a theorem (c is computable), so any
+  impossibility claim must name a class of formulas or local rules and carry an exact-arithmetic exclusion
+  certificate, with its data dependency stated.
+* Launched (briefs in docs/lines.md under "L28-L31"):
+  L28 formula classes for c(W) (Beatty, residue-class Beatty, polynomials, periodic corrections, linear
+  recurrences, 2-automatic, cut-and-project, local recursions; plus local-rule radius certificates for the grid
+  data), each fitted or excluded; L29 exact grid from piece-level equations (monotone system on piece integers,
+  U = min over local pieces); L30 window theorem |c - hL| <= C or O(log L) via confined-error barriers and
+  L16's reduction lemma; L31 exact c(W) in polylog(W) via a recursion for the defect-line crossings.
+* L23 assigned the self-proof of Annals Lemma 7.3 T6. L16 asked to commit its contiguous c(W) table.
+  Librarian asked to verify and digest a batch of papers for the new lines (docs/library/WALLS.md).
+* L8 f20c5e2 merged on green CI run 49146149130 (97/108 relation pieces).
+* README.md rewritten as the canonical write-up (figures in docs/img/; cap chart regenerated with all 40
+  verified widths by analysis/readme_cap_chart.py, exact limit h instead of the old fit). The HTML artifact is
+  superseded.
+
 ## 2026-12-13 18:57Z (L21 632cdc2, L23 M18 1ba52f1; reruns): set check, (UA) consolidation, Ford-seam lemma
 
 * L21 632cdc2 (merged 03ad6aa). Set check: every (U') use in CH up to 300 is a split-child pair, of two kinds.
