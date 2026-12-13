@@ -1,0 +1,10 @@
+# run with L21_DIR = git archive of lines/ at ae0587d (L27 builders, L21 joint sets); claims of L24 5283a39 (LAP 14.1-14.2)
+('dT_A-neighbour j', 'joint', 'E') 736
+('dT_A-neighbour j', 'joint', 'K') 1168
+('dT_A-neighbour j', 'joint', 'O') 336
+('dT_A-neighbour j', 'not a joint', 'K') 120
+('dT_A-neighbour j', 'not a joint', 'OTHER(nA=2, tiles=2, ovl=0)') 1304
+('generic base state', 'junction') 1832
+('state skipped: A not generic',) 1744
+failures: 0 []
+# RESULT PASS

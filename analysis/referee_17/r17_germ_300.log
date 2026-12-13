@@ -1,0 +1,7 @@
+# run with L21_DIR = git archive of lines/ at ae0587d (L27 builders, L21 joint sets); claims of L24 5283a39 (LAP 14.1-14.2)
+('GERM (level 1)', 'w in J_{k(w)}', False) 3096
+('GERM (level 1)', 'w in J_{k(w)}', True) 1056
+('LEVEL-2 signature', 'w seam L2', False, 'c seam L2', False, 'one L2 subtile', True, 'w in J', False) 2448
+('LEVEL-2 signature', 'w seam L2', False, 'c seam L2', False, 'one L2 subtile', True, 'w in J', True) 560
+('LEVEL-2 signature', 'w seam L2', True, 'c seam L2', False, 'one L2 subtile', False, 'w in J', False) 648
+('LEVEL-2 signature', 'w seam L2', True, 'c seam L2', False, 'one L2 subtile', False, 'w in J', True) 496
