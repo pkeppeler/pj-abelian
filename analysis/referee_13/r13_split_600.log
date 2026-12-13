@@ -1,0 +1,12 @@
+   U tuples 3576
+   split level A' = Ford; dev(P_i) = 0; dev(A) - dev(P_i) = 1 7152
+   split-child branches 7152
+   step Diamond one-owner, 1 exit(s): change 0 1048
+   step Ford one-owner, 1 exit(s): change 0 216
+   step Ford split: change -1 7152
+   step generic one-owner, 1 exit(s): change 0 2432
+K = 600 bad: 0 time 62.8s
+
+real	1m4.590s
+user	1m4.094s
+sys	0m0.230s
