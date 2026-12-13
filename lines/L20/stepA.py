@@ -1,8 +1,10 @@
-"""L20 step 3: check the hypotheses G1-G5 of Lemma A (lines/L20/general_repair.md sec. 2) and the Step B
+"""L20 step 3: check the hypotheses G0-G5 of Lemma A (lines/L20/general_repair.md sec. 2) and the Step B
 classification (sec. 4) on every cluster of every circle of B with 1 < c <= K.
 
 Clusters: start with {T_C}; the children of a cluster are the classes of its sub-pieces (non-degenerate subtiles of
-its copies, Definition 7.1, deduplicated) under "share a square", keeping those whose circle has c > 1.
+its copies, Definition 7.1, deduplicated) under "share a square", keeping those whose circle has c > 1. This is the same as keeping the
+groups with nonempty F_G (Theorem R): the only dropped groups are unit squares, and every tile with c > 1 has c >= 4
+and an interior point.
 For a cluster: Z = union of the copies' interiors, F = union of the sub-pieces' interiors, W = Z - F; an edge is
 separating if no sub-piece contains both squares along it; s(y) = number of separating edges at y;
 d(y) = 3 - s(y) - Lap g(y); Sigma = graph on W of separating edges.
@@ -11,8 +13,9 @@ d(y) = 3 - s(y) - Lap g(y); Sigma = graph on W of separating edges.
   G3  every sub-piece has a footprint vertex outside Z;
   G4  d <= 1 on W;
   G5  every component of Sigma has at most one point with d = 1.
-Also checked: Sigma is a forest (a consequence of G1-G3), Dhar burning of Z with F frozen leaves exactly F (control),
-plain burning of int T_C (finite rigidity), Lap of each copy's own pattern equals Lap g_C on the copy interior
+G0 (sub-pieces edge-connected) is asserted by gtiles.build_all, which checks that every tile is a disc.
+Also checked: Sigma is a forest (a consequence of G0-G3); Lemma A's conclusion (Dhar burning of Z with F frozen leaves
+exactly F); (R_T) itself (plain burning of int T_C); Lap of each copy's own pattern equals Lap g_C on the copy interior
 (via the recursion), every multi-piece group is one circle with arithmetic offsets, consecutive copies overlap in
 exactly one shared sub-piece, and the Step B classification table.
 Usage: python3 stepA.py K [--log]     exit status nonzero on any failure.
@@ -32,17 +35,6 @@ def subpieces(nodes, piece):
     C, d = piece
     if C[0] <= 1: return []
     return [(P, (d[0] + dP[0], d[1] + dP[1])) for (P, dP, Tp, sg, lab) in nodes[C].subs if Tp is not None]
-
-def is_pinchfree_disc(T):
-    if not G.is_disc(T): return False
-    cnt = {}
-    for s in T:
-        for v in G.corners(s): cnt[v] = cnt.get(v, 0) + 1
-    for v, k in cnt.items():
-        if k == 2:
-            a = (v[0] + 1, v[1] + 1) in T; c = (v[0] - 1, v[1] - 1) in T
-            if a == c: return False      # the two squares are diagonal
-    return True
 
 def dhar(region, lap, frozen):
     unb = set(region); ch = True
@@ -139,8 +131,8 @@ def analyse(nodes, cluster, lap, fails, stats, C):
     stats["deficit-1 points"] += sum(1 for x in W if d[x] == 1)
     if maxdef > 1:
         fails.append(("G5 two deficit points in one separating tree", tag, maxdef))
-    # control: actual burning
-    if dhar(Z, lap, F) != F: fails.append(("control: W does not burn", tag)); return []
+    # Lemma A's conclusion, checked directly: with F frozen and Z^c burnt, Dhar burning leaves exactly F
+    if dhar(Z, lap, F) != F: fails.append(("Lemma A conclusion fails: W does not burn", tag)); return []
     out = []
     for g, idx in groups.items():
         pcs = [sub[i] for i in idx]
@@ -183,7 +175,7 @@ def run(K):
     for C in sorted(nodes):
         nd = nodes[C]; lap = G.periodic_lap(nd)
         # (S*) at the top: int T_C burns from dT_C (plain finite rigidity)
-        if dhar(set(nd.lap), lap, set()): fails.append(("plain burning", C))
+        if dhar(set(nd.lap), lap, set()): fails.append(("(R_T) fails: plain burning of int T_C leaves points", C))
         clusters = [[(C, (0, 0))]]
         while clusters:
             nxt = []

@@ -9,8 +9,11 @@ Independent implementation of Annals (LPS, arXiv 1309.3267 v4):
         cent(T_i^+-) - cent(T_0) = +-(1/2)(v_kj - i v_kj),  (i,j,k) a rotation of (1,2,3).
     Lines have degenerate (empty) tiles whose footprint is the single point at that centroid; curvature-1 circles have a
     single square. We build T_0 directly from this formula (it is equivalent to the Lemma 7.2 construction).
-  * Lemma 10.3 (interior Laplacian): for x in T_0 minus dT_0 on k >= 2 subtile boundaries, Lap g = 3 - k - 1[x = cent];
-    otherwise x is interior to a subtile and Lap g(x) is that subtile's pattern; Lap g = 1 on dT_0 (Lemma 10.2).
+  * Lemma 10.3 (interior Laplacian): for x in T_0 minus dT_0 on k >= 2 subtile boundaries, Lap g = 3 - k - 1[x = cent].
+    Otherwise (k <= 1) x is interior to a subtile and Lap g(x) is that subtile's pattern. That rule is not Lemma 10.3:
+    it is the sec. 9 subodometer restriction (g_C is, up to an affine term, the subtile odometer on each subtile).
+    k counts only non-degenerate subtiles; degenerate ones (lines: one-point footprints) are ignored.
+    Lap g = 1 on dT_0 (Lemma 10.2).
 
 Coordinates: everything is stored DOUBLED (integer 2x), so that square centres and tile centroids (which may be
 half-integers) are integers. A square is stored by its doubled centre; its corners are centre +-1 +-1i.
