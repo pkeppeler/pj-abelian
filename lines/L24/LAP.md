@@ -1167,6 +1167,88 @@ the Diamond exclusion given (W2), and the C_1-entry case of TR. Open: (NG-a), (N
 (W2). [cert] (N1) itself to c = 1500 (`junit_1500.log`), and (FS) with TT and TR to c = 600 (`nfs_600.log`).
 No counterexample was found.
 
+### 10.4 Theorem 10.3: (P) ⟹ (N1)
+
+**L21's (P)** (JC.md 2.24, 083a6e0). For generic C and (x, k) ∈ Ω(C):
+- (i) one C_i string tile U of T_C owns both squares at x;
+- (ii) if C_i is generic, (x_U, k_U) ∈ Ω(C_i); if C_i is Ford, x_U is a same-sign seam end of U; if C_i is
+  Diamond, x_U is a one-owner point and the descent continues.
+
+Here Ω(C) is the set of canonical positions (x, k) at which a T0 junction occurs with A of circle C, x being a
+two-tile point of A's world with neighbour index k. Ω is built from junctions with A generic only.
+
+**Lemma 10.4 (Diamond continuation) [machine-proved, `dcz3.py`, log `dcz3.log`; z3, all k >= 2, sec. 4 frame].**
+- DC1: the boundary vertices of T_k with exactly two squares of T_k are the tips (±k, k) and the poles (0, 0),
+  (0, 2k).
+- DC2: at a pole both squares lie in one diamond piece (D_lo at (0, 0), D_hi at (0, 2k)), and the pole of T_k is the
+  pole of that T_{k-1}. So a pole is never a seam end, and the tower descends through diamonds, pole to pole, down
+  to T_1.
+- DC3: T_1 is the c = 4 Ford tile. Its poles are two-tile points of its world, and its other two side midpoints are
+  triple points. By `fordiface.py` (c = 4: the opposite-sign ends are the triple points), the poles are its same-sign
+  seam ends.
+- Hence: if a Diamond piece owns both of A's squares at a non-tip two-square boundary vertex, the tower ends with a
+  same-sign split at a c = 4 Ford piece. (DS) excludes the tips. Mutants: swapping the pole owners is sat, and at
+  k = 1 the non-pole midpoints are triple.
+
+So (P)'s Diamond clause "one-owner, and the descent continues" is **automatically** completed. It needs no extra
+hypothesis: one-owner at a two-square boundary vertex forces a pole (DC1), and a pole descends to a same-sign end
+(DC2-3).
+
+**Theorem 10.3 [proved].** Assume (P), and the base clause (B):
+
+> (B) at every T0 junction, and at the c4 = 0 centre for each of its two A's:
+> - if A is generic, (x, k) ∈ Ω(C_A) (in particular x is a two-tile point of A's world: (W2) at level 0 only);
+> - if A is Ford, x is a same-sign seam end of A;
+> - if A is Diamond, x is not a tip.
+
+Then (FS) holds, hence (N1) (Theorem 10.1). (W2) is not used below level 0.
+
+*Proof.*
+- Follow A's tower. Let Y be a generic level owning both squares, with (x_Y, k) ∈ Ω(C_Y) (by (B) at Y = A).
+- By (P)(i) a C_i string tile U owns both squares. U is a piece of Y's hierarchy on A's tower.
+- Every tower level from Y down to, but excluding, U has U below it. By L21's one-piece lemma (JC.md 2.22 [proved]:
+  if a piece Z ≠ Y of Y's hierarchy owns both squares, x is not a seam end of Y), none of these levels splits,
+  whatever its kind.
+- At U:
+  - C_i generic: (x_U, k_U) ∈ Ω(C_i) by (P)(ii); repeat. Curvature strictly decreases, so this terminates.
+  - C_i Ford: x_U is a same-sign seam end of U by (P)(ii). U is the split level, a same-sign Ford split.
+  - C_i Diamond: x_U is one-owner by (P)(ii). Lemma 10.4 finishes with a same-sign split at a c = 4 Ford piece.
+- If A itself is Ford or Diamond, (B) and Lemma 10.4 give the same conclusion at once.
+- In every case the unique split level (Theorem 10.1, step 1) is a same-sign Ford seam end, so N = 1. ∎
+
+**The three checks asked for.**
+- **(a) Centres.** Ω is built from T0 junctions with A generic, so (P) has no centre base and no Ford/Diamond-A base.
+  That is why (B) is stated separately.
+  - Junctions with A Ford or Diamond: (B) clauses 2-3 [cert: every such tower in `nfs_600.log` splits same-sign].
+  - Centres: to c = 300 every centre A (104 towers) is Ford and splits at A itself, same-sign. So the centres need
+    only (B) clause 2. c <= 600: see `nfs_600.log` (216 centre towers, all same-sign Ford splits).
+  - If (P) is to carry the centres, Ω(C) must be enlarged by the centre positions (x = cent T0, k) with A of circle
+    C, and (P) checked there. Otherwise (B) at centres stays a separate [cert] input.
+- **(b) Seam end vs "one C_i tile owns both".**
+  - "One C_i tile owns both" implies no seam end at that level and every level above it: this is the one-piece
+    lemma.
+  - The converse fails: L21 `gs2_check` finds 1,848 two-tile points where two different C_i tiles own the squares
+    and Y still does not split. That direction is not needed: (P)(i) is used only as a sufficient condition.
+  - Conversely, a seam end at x forces "no single tile owns both" (same lemma, contrapositive). So (P)(i) at a
+    generic level is exactly what excludes a generic split, i.e. (NG-a).
+- **(c) Tower levels vs string steps.** They are NOT one to one.
+  - A string step goes from Y to U, the first tower piece of the direction circle C_i. It is unique, because the
+    circles of descendants have strictly smaller curvature, so no C_i piece lies inside another.
+  - The tower levels strictly between Y and U are skipped. In `nfs.py`'s transition table (TR) these are the "kept"
+    transitions (child circle ≠ interface parent, interface parent unchanged): 392 to c = 600. The "entered"
+    transitions (child circle = interface parent: 3,304) are exactly the string steps.
+  - The skipped levels are covered by the one-piece lemma, since U lies below them.
+  - The interface parent P_l of `nfs.py` is L21's direction circle C_i. TR's "kept" rule is the statement that the
+    direction does not change until the tower enters C_i.
+
+**Comparison with (NG).**
+- (P)(i) at generic levels ⟹ (NG-a).
+- (P)(ii) Ford ⟹ (NG-b): same-sign ⟺ line neighbour by `fordiface.py`.
+- (P)(ii) Diamond ⟹ no Diamond split, by Lemma 10.4. This needs neither (W2) nor (DS) below level 0.
+
+So, given (P) and (B), the open combinatorial content for (N1) is (P) itself plus the base (B). (B) is local to T0's
+junctions and centre.
+
 ## 11. What fails (smallest counterexamples)
 
 - Annals Lemma 10.2, right/subtile half: false; L23, c = 12. Not re-derived here.
