@@ -2132,9 +2132,13 @@ to 600]. L23 is used read-only at 8870f90.
     member.
   - Gates: an independent control at 60 random (q1, q2) must show 0 violations and be non-vacuous; a mutant with the
     parities swapped must be detected. RESULT is FAIL unless every gate passes.
-  - **Status at this commit: the cell run passed (24/24 genuine configurations). The gated run (control plus mutant)
-    is still in progress; its log is committed when it finishes. Until then (PAR)-Ford is [proved modulo the pending
-    gate].**
+  - **Gated run: RESULT PASS** (`fordt4s.log`).
+    - Cell claim: 24/24 genuine configurations.
+    - Control: 0 violations in 1,440 evaluations at 60 random (q1, q2). Every configuration shows a single class at all
+      60 points, consistent with its single cell.
+    - Mutant (parities swapped): detected in 1,440/1,440.
+
+    **(PAR) at Ford Q: [proved].**
 - *D_2 (c = 12), both copies* (`dterm.py`, `dterm_600.log`): all T4/T5 patterns, all slots and s are enumerated
   exhaustively at Q. The configuration depends only on (Q, kind, slots, s), so this finite check is a proof for these
   two circles. Diamonds with c > 12 have no Ford parent, so there is nothing to check.

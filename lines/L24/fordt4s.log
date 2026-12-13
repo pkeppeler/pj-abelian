@@ -1,0 +1,134 @@
+  ('CLAIM (T4: line-facing <=> t odd; T5: line-facing <=> t even)', True) 24
+  ('CONTROL random points: claim violations', 0, 'of', 1440) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 1), 0, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 1), 1, ('line',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 1), 2, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 1), 3, ('line',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 2), 0, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 2), 1, ('line',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 2), 2, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 2), 3, ('line',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 3), 0, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 3), 1, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 3), 2, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T4', 3), 3, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 1, 2), 0, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 1, 2), 1, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 1, 2), 2, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 1, 2), 3, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 1, 3), 0, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 1, 3), 1, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 1, 3), 2, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 1, 3), 3, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 2, 1), 0, ('line',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 2, 1), 1, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 2, 1), 2, ('line',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 2, 1), 3, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 2, 3), 0, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 2, 3), 1, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 2, 3), 2, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 2, 3), 3, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 3, 1), 0, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 3, 1), 1, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 3, 1), 2, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 3, 1), 3, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 3, 2), 0, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 3, 2), 1, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 3, 2), 2, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', -1, ('T5', 3, 2), 3, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 1), 0, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 1), 1, ('line',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 1), 2, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 1), 3, ('line',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 2), 0, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 2), 1, ('line',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 2), 2, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 2), 3, ('line',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 3), 0, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 3), 1, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 3), 2, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T4', 3), 3, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 1, 2), 0, ('line',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 1, 2), 1, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 1, 2), 2, ('line',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 1, 2), 3, ('nonline',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 1, 3), 0, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 1, 3), 1, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 1, 3), 2, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 1, 3), 3, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 2, 1), 0, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 2, 1), 1, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 2, 1), 2, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 2, 1), 3, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 2, 3), 0, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 2, 3), 1, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 2, 3), 2, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 2, 3), 3, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 3, 1), 0, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 3, 1), 1, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 3, 1), 2, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 3, 1), 3, ('no F-copy two-square member',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 3, 2), 0, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 3, 2), 1, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 3, 2), 2, ('not a triple',)) 1
+  ('CONTROL random points: classes seen for', 1, ('T5', 3, 2), 3, ('not a triple',)) 1
+  ('MUTANT (parities swapped) violations (must be > 0)', 1440) 1
+  ('configurations (sigma, i, t)',) 72
+  ('sigma', -1, 'T4', 't parity', 'even', 'side of the two-square F-copy', 'NON-line (horizontal side)') 4
+  ('sigma', -1, 'T4', 't parity', 'odd', 'side of the two-square F-copy', 'line-facing (vertical side)') 4
+  ('sigma', -1, 'T5', 't parity', 'even', 'side of the two-square F-copy', 'line-facing (vertical side)') 2
+  ('sigma', -1, 'T5', 't parity', 'odd', 'side of the two-square F-copy', 'NON-line (horizontal side)') 2
+  ('sigma', -1, 'i', ('T4', 3), 't', 0, 'two-square member', (), 'counts', (('F', 1), ('Fcopy', 1), ('tile', 0))) 1
+  ('sigma', -1, 'i', ('T4', 3), 't', 1, 'two-square member', (), 'counts', (('F', 1), ('Fcopy', 1), ('tile', 0))) 1
+  ('sigma', -1, 'i', ('T4', 3), 't', 2, 'two-square member', (), 'counts', (('F', 1), ('Fcopy', 1), ('tile', 0))) 1
+  ('sigma', -1, 'i', ('T4', 3), 't', 3, 'two-square member', (), 'counts', (('F', 1), ('Fcopy', 1), ('tile', 0))) 1
+  ('sigma', -1, 'i', ('T5', 1, 2), 't', 0, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 1, 2), 't', 1, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 1, 2), 't', 2, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 1, 2), 't', 3, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 1, 3), 't', 0, 'two-square member', (), 'counts', (('F', 1), ('tile', 1), ('tile2', 0))) 1
+  ('sigma', -1, 'i', ('T5', 1, 3), 't', 1, 'two-square member', (), 'counts', (('F', 1), ('tile', 1), ('tile2', 0))) 1
+  ('sigma', -1, 'i', ('T5', 1, 3), 't', 2, 'two-square member', (), 'counts', (('F', 1), ('tile', 1), ('tile2', 0))) 1
+  ('sigma', -1, 'i', ('T5', 1, 3), 't', 3, 'two-square member', (), 'counts', (('F', 1), ('tile', 1), ('tile2', 0))) 1
+  ('sigma', -1, 'i', ('T5', 2, 3), 't', 0, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 2, 3), 't', 1, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 2, 3), 't', 2, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 2, 3), 't', 3, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 3, 1), 't', 0, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 3, 1), 't', 1, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 3, 1), 't', 2, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 3, 1), 't', 3, 'NOT a T4 triple in cell') 1
+  ('sigma', -1, 'i', ('T5', 3, 2), 't', 0, 'two-square member', (), 'counts', (('F', 1), ('tile', 0), ('tile2', 1))) 1
+  ('sigma', -1, 'i', ('T5', 3, 2), 't', 1, 'two-square member', (), 'counts', (('F', 1), ('tile', 0), ('tile2', 1))) 1
+  ('sigma', -1, 'i', ('T5', 3, 2), 't', 2, 'two-square member', (), 'counts', (('F', 1), ('tile', 0), ('tile2', 1))) 1
+  ('sigma', -1, 'i', ('T5', 3, 2), 't', 3, 'two-square member', (), 'counts', (('F', 1), ('tile', 0), ('tile2', 1))) 1
+  ('sigma', 1, 'T4', 't parity', 'even', 'side of the two-square F-copy', 'NON-line (horizontal side)') 4
+  ('sigma', 1, 'T4', 't parity', 'odd', 'side of the two-square F-copy', 'line-facing (vertical side)') 4
+  ('sigma', 1, 'T5', 't parity', 'even', 'side of the two-square F-copy', 'line-facing (vertical side)') 2
+  ('sigma', 1, 'T5', 't parity', 'odd', 'side of the two-square F-copy', 'NON-line (horizontal side)') 2
+  ('sigma', 1, 'i', ('T4', 3), 't', 0, 'two-square member', (), 'counts', (('F', 1), ('Fcopy', 1), ('tile', 0))) 1
+  ('sigma', 1, 'i', ('T4', 3), 't', 1, 'two-square member', (), 'counts', (('F', 1), ('Fcopy', 1), ('tile', 0))) 1
+  ('sigma', 1, 'i', ('T4', 3), 't', 2, 'two-square member', (), 'counts', (('F', 1), ('Fcopy', 1), ('tile', 0))) 1
+  ('sigma', 1, 'i', ('T4', 3), 't', 3, 'two-square member', (), 'counts', (('F', 1), ('Fcopy', 1), ('tile', 0))) 1
+  ('sigma', 1, 'i', ('T5', 1, 3), 't', 0, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 1, 3), 't', 1, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 1, 3), 't', 2, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 1, 3), 't', 3, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 2, 1), 't', 0, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 2, 1), 't', 1, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 2, 1), 't', 2, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 2, 1), 't', 3, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 2, 3), 't', 0, 'two-square member', (), 'counts', (('F', 1), ('tile', 1), ('tile2', 0))) 1
+  ('sigma', 1, 'i', ('T5', 2, 3), 't', 1, 'two-square member', (), 'counts', (('F', 1), ('tile', 1), ('tile2', 0))) 1
+  ('sigma', 1, 'i', ('T5', 2, 3), 't', 2, 'two-square member', (), 'counts', (('F', 1), ('tile', 1), ('tile2', 0))) 1
+  ('sigma', 1, 'i', ('T5', 2, 3), 't', 3, 'two-square member', (), 'counts', (('F', 1), ('tile', 1), ('tile2', 0))) 1
+  ('sigma', 1, 'i', ('T5', 3, 1), 't', 0, 'two-square member', (), 'counts', (('F', 1), ('tile', 0), ('tile2', 1))) 1
+  ('sigma', 1, 'i', ('T5', 3, 1), 't', 1, 'two-square member', (), 'counts', (('F', 1), ('tile', 0), ('tile2', 1))) 1
+  ('sigma', 1, 'i', ('T5', 3, 1), 't', 2, 'two-square member', (), 'counts', (('F', 1), ('tile', 0), ('tile2', 1))) 1
+  ('sigma', 1, 'i', ('T5', 3, 1), 't', 3, 'two-square member', (), 'counts', (('F', 1), ('tile', 0), ('tile2', 1))) 1
+  ('sigma', 1, 'i', ('T5', 3, 2), 't', 0, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 3, 2), 't', 1, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 3, 2), 't', 2, 'NOT a T4 triple in cell') 1
+  ('sigma', 1, 'i', ('T5', 3, 2), 't', 3, 'NOT a T4 triple in cell') 1
+  GATES: control clean & non-vacuous, mutant detected: [True, True] ; cell claim non-vacuous: True
+RESULT PASS
