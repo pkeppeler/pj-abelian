@@ -97,7 +97,7 @@ the first class, because junction faces are odd-s T4 (P2) and T5 faces are even-
 | (EF-4) tile part at the terminal | L23 11.21 (proved) | unchanged; now reached with the parity fixed by DT2 |
 
 **Inputs (all cited, with status).**
-- Canonical (R2) on T4 odd-s / T5 even-s rows: Prop. A + input (a) + Lemma B + 6.1-EDGE (L23; R15 PASS).
+- Canonical (R2) on T4 odd-s / T5 even-s rows: Prop. A + input (a) + Lemma B + 6.1-EDGE + (F2) (L23; R15 PASS).
 - P1/P2/P4 at Annals, mirror and unit-parent Q (L23 11.5, 11.7, 11.20).
 - DT2(b) (10.16 + R21; L32).
 - DT1 (10.15, R20 PASS).
@@ -198,6 +198,16 @@ Sec. 1 is left as first written, so the diff is visible. Three corrections:
 - Along a chain this is not circular. The row of step j is fixed by the face label F_j, and DT2(b) (proved; sec. 1
   step 2 coverage) fixes the labels inductively: junction face, then T5 faces.
 - So every step's row is T4 with odd s or T5 with even s. Canonical (R2) is proved on exactly those rows, by Prop. A +
-  input (a) + Lemma B + 6.1-EDGE (R15), and that is the instance of (R2) the transfer lemma consumes.
+  input (a) + Lemma B + 6.1-EDGE + (F2) (R15), and that is the instance of (R2) the transfer lemma consumes.
 - Step 1 should be read with this explicit: "the transfer at step j uses canonical (R2) on step j's row, which is
   T4-odd or T5-even by DT2(b) applied to F_j".
+
+**A4. (EF-4) at post-Diamond Ford splits (R21's question).**
+- (P) needs only the split itself. At a Diamond-centred terminal with A_n a Diamond at a pole, the descent below A_n
+  is L24 Lemma 10.4 (proved): the pole descends to a same-sign split of a c = 4 Ford block.
+- JC also needs the (EF-4) partners at that split. That split is not a chain terminal: the chain stopped at the Diamond
+  Q above it. So 11.21 does not apply. 11.21 (b) covers only the c = 12 centres, i.e. the case of A2 where A_n itself
+  is the c = 4 Ford.
+- **Status: (EF-4) at post-Diamond c = 4 splits is OPEN as proof.** L24 owns it, building on Lemma 10.4. It is [cert]
+  via L21's f1_ef4 (DF words, both partners) to 600. PCHAIN will cite L24's result when it lands.
+- A3's (R2) input list also includes (F2) (Prop. A uses it), as in the inputs paragraph above (corrected).

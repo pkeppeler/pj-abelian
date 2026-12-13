@@ -134,7 +134,8 @@ identity at level q_n, so H_n holds by the same step. Beyond that, 11.21's partn
 
 **Theorem (S-inst) [proved, given]:**
 - P1/P2 (L23 11.5; P2m 11.11(a) and 11.20 at mirror and unit-parent q);
-- canonical (R2) (Prop. A + input (a) + Lemma B + 6.1-EDGE, R15 PASS);
+- canonical (R2) (Prop. A + input (a) + Lemma B + 6.1-EDGE + (F2), R15 PASS; (F2) independently checked by R15 sec. 10).
+  Restored after R22's nit: the drop was not deliberate. Prop. A uses (F2): x lies in exactly three cells;
 - P4 (ρ distinct mod L_Q) and Lemma 7.3 T4/T5 at Q (induction hypothesis), for the match => successor step;
 - the nesting identity tables: dt2b_sym for Annals Q (R21 PASS WITH FIX); R21 1.6 and R22's r23_formal_step for mirror
   Q;
