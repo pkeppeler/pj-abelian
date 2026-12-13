@@ -85,17 +85,58 @@ def main():
             ins = instance([piece(n) for n in src], quads)
             if ins is None: st["source not an instance (!)"] += 1; print("SUCC", q.C, face, "NO INSTANCE"); continue
             kind, ix, D0, s_ = ins; Xc = piece(src[ix])[1]; Q = quads[D0]
-            y = gs(gk(2, x), Xc)
-            for _ in range((4 - s_) % 4): y = gi(y)
-            if not generic(Q):
-                tag = "TERMINAL (Q = %s is %s)" % (D0, "not normalised/generic")
-                succ = tag + "; R-tile partners: %s" % [n for n in src if n.startswith("R")]
+            fd = any(p[0] == 0 for p in Q.P) or sum(1 for p in Q.P if p[0] == 1) >= 2
+            if fd:
+                succ = "TERMINAL (Q = %s is %s); R-tile partners: %s" % (D0, "Ford" if any(p[0] == 0 for p in Q.P) else "Diamond", [n for n in src if n.startswith("R")])
+            elif not generic(Q):
+                succ = "Q NOT IN ANNALS SLOT ORDER (mirror/unit case, not handled)"
             else:
                 tab = rho_table(Q, quads)
-                m = [f for f, off in tab.items() if off == y]
-                succ = ("face %s of G(Q)" % m[0]) if len(m) == 1 else ("NO MATCH (y=%s)" % (y,) if not m else "AMBIGUOUS %s" % m)
-            st[(face, kind, "terminal" if "TERMINAL" in succ else ("matched" if succ.startswith("face") else "unmatched"))] += 1
-            st[("succ", face, succ.split(";")[0] if "TERMINAL" not in succ else "TERMINAL")] += 1
+                vq, _ = AO.vi0(Q); L1, L2 = gi(vq[0]), gi(vq[1])          # L_Q = span(v_0i), undoubled
+                det = L1[0] * L2[1] - L1[1] * L2[0]
+                def inL(w):    # w doubled; is w/2 in L_Q (w even, coordinates integral)?
+                    if w[0] % 2 or w[1] % 2: return False
+                    u = (w[0] // 2, w[1] // 2)
+                    return (u[0] * L2[1] - u[1] * L2[0]) % det == 0 and (L1[0] * u[1] - L1[1] * u[0]) % det == 0
+                d = gs(gk(2, x), Xc)
+                TQ, MQ = config(Q, quads)
+                srcmap = dict(R.FACES)
+                sqs_x = [(x[0], x[1]), (x[0] - 1, x[1]), (x[0] - 1, x[1] - 1), (x[0], x[1] - 1)]
+                Xname = src[ix]
+                gown = {}
+                for sq_ in sqs_x:
+                    o = [n for n in src if sq_ in T[n]]
+                    gown[sq_] = "X" if Xname in o else ("other" if o else "none")
+                good = []
+                for r_ in range(4):
+                    y = d
+                    for _ in range(r_): y = gi(y)
+                    for f, off in tab.items():
+                        w = gs(y, off)
+                        if not inL(w): continue
+                        lam2 = w            # doubled lattice shift
+                        ok = True
+                        for sq_ in sqs_x:
+                            c = (2 * sq_[0] + 1 - Xc[0], 2 * sq_[1] + 1 - Xc[1])
+                            for _ in range(r_): c = gi(c)
+                            c = (c[0] + Q.D[0] - lam2[0], c[1] + Q.D[1] - lam2[1])
+                            if c[0] % 2 == 0 or c[1] % 2 == 0: ok = False; break
+                            sqQ = ((c[0] - 1) // 2, (c[1] - 1) // 2)
+                            o = [n for n in srcmap[f] if sqQ in TQ[n]]
+                            inside = any(n[0] in "TQS" for n in o); outside = any(n[0] == "R" for n in o)
+                            if gown[sq_] == "X" and not inside: ok = False; break
+                            if gown[sq_] == "other" and not outside and not (o and not inside): ok = False; break
+                        if ok: good.append(((r_ - s_) % 4, f))
+                rel_r = {}
+                for k_, f in good: rel_r.setdefault(k_, []).append(f)
+                succ = ("successor face %s (rotation r-s=%d)" % (good[0][1], good[0][0]) if len(set(good)) == 1 else
+                        ("AMBIGUOUS %s" % sorted(set(good)) if good else "NO MATCH"))
+                for k_, m in rel_r.items(): st[("rotation r-s", k_)] += 1
+            st[(face, kind, "terminal" if "TERMINAL" in succ else ("matched" if succ.startswith("successor") else ("ambiguous" if succ.startswith("AMB") else ("mirror" if "NOT IN" in succ else "unmatched"))))] += 1
+            if succ.startswith("successor"): st[("successor map", face, succ)] += 1
+            JX = {"T1+@0 T2+@0 T3-@0": ["Q2+", "T2+", "T3-"], "T1-@0 T2-@0 T3+@0": ["S2-", "T2-", "T3+"]}
+            if face in JX:
+                st[("SELFTEST junction face -> P2 triple", face, "PASS" if sorted(src) == sorted(JX[face]) else "FAIL")] += 1
             print("SUCC %d %s | %s | %s | %s centre %s s=%d | %s | two-square member %s" % (q.C[0], q.C[1], face, " ".join(src), kind, src[ix], s_, succ, two))
     # canonicity of the overlap-face successor
     for q in sorted(quads.values(), key=lambda q: q.C[0]):
