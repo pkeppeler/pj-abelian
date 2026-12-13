@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 16:23Z (L21 eeabcc7, merged): the recursion only produces chains (unrefereed)
+
+L21 milestone 2 (`lines/L21/P2_stepB.md`). **Theorem P2 [proved, given (K1)]:** every cluster of Theorem R's
+recursion is a chain U_0..U_{k-1} of one circle, with three properties:
+- (K2) consecutive copies overlap in exactly one shared sub-piece D_j;
+- (K3) D_j = T_τ^σ(U_j) = T_τ^{-σ}(U_{j+1}), so the offsets are arithmetic;
+- (IP) the interval property, U_a ∩ U_b ⊂ U_c for a < c < b.
+
+The groups are exactly L20's sec. 4 table.
+- **The only input is (K1)** (in a single tile only T_1^± overlap, in exactly the C_4 piece). It is [cited] from the
+  proof of Annals Lemma 7.3 for general circles, and [proved] for Ford and diamond circles from the P1 shape lemmas.
+- **(IP) is the new ingredient.** It controls non-consecutive overlaps (Ford staircases) and propagates to the child
+  chain in two lines.
+- **[cert]** `p2_check.py 1500`, gtiles and ref8 backends: PASS, 54,852 chain clusters, 210,668 non-consecutive
+  overlapping copy pairs.
+- **Orchestrator rerun.** At c <= 300 both backends PASS (5,320 non-consecutive pairs). The c <= 1500 reruns are
+  running.
+
+L21 expects P3 (G0-G5 for chains) to follow almost directly. With (K2) and (IP), a chain's W should be the disjoint
+union of its copies' single-tile W's, with single-tile deficits and no Σ-edge between copies. So Σ is a disjoint union
+of single-tile forests, and Lemma A for chains reduces to single-tile G1-G5, which are complete via P1 and referee 8.
+L21 has checked this to c <= 300 and is running c <= 1500. **If this holds, (a2) for every circle reduces to cited
+Annals inputs** (the Lemma 7.3 proof claims, Thm 7.4, Lemma 10.1, the Lemma 10.3 pattern), which L23 is
+line-checking and L24 is repairing. A referee will audit P2 and P3 together once P3 is committed.
+
 ## 2026-12-13 16:22Z (L23 bf3f212, merged): Annals Lemma 10.2 reported false, Lemma 10.3's proof reported invalid
 
 L23's milestone 1 (`lines/L23/`), unrefereed.
