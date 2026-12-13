@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 13:43Z (orchestrator): five lines launched toward the exact finite grid (L14-L18)
+
+- **The user's question:** why not solve exactly for the finite grid (boundary rounding, fractal regions, patch patterns, general regime), in parallel, and prove the exact switch row for a given W?
+- **Assessment:** this is open research. No exact description of any sandpile identity on a rectangle is known.
+  - Footholds: LPS Annals gives exact periodic patterns for every Apollonian Hessian; L1 sees structured one-row defect lines and exact half-integer contacts.
+  - Obstacles:
+    - exactness is global, because U* is the least solution and the integer data of all pieces are coupled;
+    - the fractal fills reach the cell scale;
+    - c(W) - h(W+1) is not a constant-offset floor (span 1.04 cells at 4800..4804).
+- **Data note:** the brief's "plateau at exactly 41/60 for W <= 720" is not a separate phenomenon. Those caps (205, 246, 287, 410, 492 at W = 300, 360, 420, 600, 720) all lie within [-0.12, 0.71] of h(W+1). They are the same O(1) offset, at widths that are multiples of 60.
+- **Lines launched:**
+  - L14, continuum-seeded generator: session_01Vp5YgYHqiwkmWpdbwRJp7H.
+  - L15, exact patch structure: session_01Vp5YgUpBjmpQdngQQqQLR2, full network.
+  - L16, exact switch row: session_01Vp5YgXZnQ7iNrGPzgixUDy. Task 1 makes the switch row for the 34 verified widths computer-proved, after checking the cap extraction against the Lean c(W).
+  - L17, square/pillar regime from first principles: session_01Vp5YgVyoiBthBDNEjPzoJq.
+  - L18, fractal residue and locality: session_01Vp5YgUVowEqZWwviXkDMG3.
+
 ## 2026-12-13 13:26Z (orchestrator): L8 checker approved; L13 citation hardening launched
 
 - **User approved L8's verified reflective checker.**

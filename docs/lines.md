@@ -26,11 +26,11 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L12 | session_01Vp5YgUuCcmDxeM9HcMsMsW | claude/line-L12-apollonian | DONE (f698569 merged): relabelled vs de Rham 1947/1959; seam results (secs. 4-5) "derived here", family not found in literature |
 | L12-lit | session_01Vp5YgVUHw4KDeq759rxedR | claude/line-L12-lit | DONE (9e58055 merged): main result not found in print; Apollonian curve facts known (de Rham 1947/1959, Baake-Coons, Protasov); seam family a+b+sqrt(ab)=1 not found |
 | L13 | session_01Vp5YgULz8KKWD2xB7nPoCH | claude/line-L13-citations | running: citation hardening C1-C3 (brief below) |
-| L14 | (starting) | claude/line-L14-generator | continuum-seeded exact generator |
-| L15 | (starting) | claude/line-L15-patches | exact patch structure (patterns, integer data, defect lines) |
-| L16 | (starting) | claude/line-L16-switchrow | exact switch row / cap sequence c(W) |
-| L17 | (starting) | claude/line-L17-square | square and pillar regime from first principles |
-| L18 | (starting) | claude/line-L18-fractal | fractal regions at finite W, residue locality |
+| L14 | session_01Vp5YgYHqiwkmWpdbwRJp7H | claude/line-L14-generator | continuum-seeded exact generator (running) |
+| L15 | session_01Vp5YgUpBjmpQdngQQqQLR2 | claude/line-L15-patches | exact patch structure (patterns, integer data, defect lines) (running) |
+| L16 | session_01Vp5YgXZnQ7iNrGPzgixUDy | claude/line-L16-switchrow | exact switch row / cap sequence c(W) (running) |
+| L17 | session_01Vp5YgVyoiBthBDNEjPzoJq | claude/line-L17-square | square and pillar regime from first principles (running) |
+| L18 | session_01Vp5YgUVowEqZWwviXkDMG3 | claude/line-L18-fractal | fractal regions at finite W, residue locality (running) |
 
 ---
 
