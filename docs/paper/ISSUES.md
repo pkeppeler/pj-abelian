@@ -417,3 +417,77 @@ its Ford and Diamond base cases written and refereed (9.7 proof refereed; rotate
 symbolic identities, signed form by a second referee), small write-up fixes being applied. Three certified statements
 remain: (R1) first level; (R2) third-type successor statement plus (EF-4) first clause; Ford base case with c4 > 0.
 P1 did not read the W2.md, SINST.md or the R20/R21 reports; status follows the README and the orchestrator.
+
+## I10. Paper vs L23's proof map (`lines/L23/PROOFMAP.md`, merged at fc3d413)
+
+Read-only comparison requested by the orchestrator (2026-12-13 ~23:00Z). No status claim in the paper has been
+changed for this item; the paper will follow the README when it changes. "Paper > map" means the paper claims more
+than the map supports (to fix first); "paper < map" means the paper is weaker than the map (harmless, update later).
+Paper row numbers refer to the status table in sec. 2.4 at commit 3f2e077.
+
+**Paper > map (the paper overstates or omits a dependency)**
+
+1. **FD-ID [N8] is missing from the paper.** Map: the FD base of 10.3 (Lap g = P at Ford/Diamond circles) needs that
+   the sec. 9-10 odometer equals the sec. 4 odometer up to affine terms; status "cited (implicit) + ⚠CERT" (per
+   circle, L23 / R12); consumers N0 and N17; open question 8, "no owner named". Paper: row 26 says the 10.3 re-proof is
+   proved "given rows 28, 29, 31, the Lemma 7.3 re-proof and cited Annals statements", which hides a certified-only,
+   implicitly-cited input on the main line. Neither Theorem 3's hypotheses nor Appendix A mention it. Suggest a status
+   row "FD-ID: [cited, implicit in LPS-Ann] + [computer-certified per circle]" and a line in Theorem 3's dependency
+   list. Also: the map's N8 cites Annals Lemmas 4.1, 4.2, 4.5, 4.6 as inputs of 10.3; the paper lists 4.1 and 4.2 only
+   as inputs of (A2) (row 21).
+2. **LAP sec. 10 / Lemma 10.4 and (N1) [N14] have no referee report.** Map: (N1) is "P|N21, N22" via LAP 10.1 and
+   LAP 10.4 Thm 10.3; "no referee report covers LAP sec. 10" (open question 6); PCHAIN [N21] also consumes "L24 10.4".
+   Paper: row 27 lists (N1) among statements that are "[proved here] or follow from rows 28-31", and does not list
+   it among those still under referee audit.
+3. **(JC) [N20] as a whole has no referee report.** Map: "— as a whole" (open question 5); it rests on PCHAIN [N21]
+   (R24 pending) and JC 2.50-2.51 (R21 pending). Paper: JC is no longer named; row 27 says the generic half of (EF) and
+   (W2) are proved or follow, without saying that the route through which they are no longer needed is unrefereed.
+4. **CEN at the $c_4=0$ centre [N22] is not refereed as such.** Map: open question 7 (R19 checked only L21's copies of
+   FE). Paper: row 31 says "centre [proved here]" with no referee caveat.
+5. **The L32 proof of DT2(b) is not refereed.** Map: L32 NOTES (DT2(b) for all generic circles, and the mirror-Q case
+   it covers) is "awaiting referee" (open question 4; scope edge N21 <- DT2(b) at mirror Q). Paper: row 30 says the
+   face-transition table "has two independently written proofs that agree case by case (L27, L32)" right after
+   "refereed (R15, R20, R21)", which reads as if both proofs were refereed.
+6. **T6 edge-sense lift at Ford awaits a one-line confirmation.** Map N34: "EDGE: P (lifted per orchestrator M60, R19
+   to confirm)"; open question 10. Paper: rows 25 and 32 state it as proved without the pending confirmation.
+7. **SG's one-owner clause at Diamond corners [N17] is unreconciled.** Map: R13 sec. 9.6 lists it as ⚠CERT k <= 150,
+   LAP 8.5 / REPAIR_SUMMARY claim it proved (z3 key-list completeness); open question 9 (L24). Paper: row 26 says "no
+   analytic step open (R13)" and does not mention this clause. (Consumer: N15 at Diamond levels, not N4.)
+8. **ROOT4 base [N33] is checked only by the referee who wrote it.** Map: the $c_0=4$ roots (two units and a line) are a
+   finite base of the 7.3 induction; "P (finite, two quadruples)", referee column "R20 (it is R20's own check)". Paper:
+   row 32 does not mention ROOT4; the scope edge N30 IH <- N31 (Ford base proved for c > 4 only; c2 = 4 in 72/420
+   cases at 600) is covered only by it.
+9. **PCHAIN fixes pending (relevant once the paper cites PCHAIN).** Map sec. 3.2 and open question 2: ROOT4 terminals
+   (480 of 8,832 at 1500) need L23 11.21 (d); Diamond-centred terminals where U is the $c=4$ Ford parent of the $c=12$
+   Diamond (1,712 of 3,472 at 1500) need L23 11.21 (b); PCHAIN's parity Remark is wrong at $c=4$ (opposite-sign, not
+   one-owner). Paper: PCHAIN is not cited (per orchestrator), so no change yet; when it is, these must be stated.
+10. **Lemma 10.5 for general circles is mapped from summaries only.** Map N40 and open question 12: the map relies on
+    README / docs/lines.md, not on L20/L21's P1-P3 files. Paper rows 23-24 rest on the same refereed P1-P3 files
+    (R8, R9, R11) and say the same thing; flagged only because neither document has re-read those files since the
+    10.3 re-proof changed shape.
+
+**Paper < map (the paper is weaker; update when the README changes)**
+
+11. **(M) [N10], (SS), (LE), (DF-a) are now refereed.** Map: (M) R15 PASS WITH FIXES (sec. 5); (SS), (LE) R15 PASS WITH
+    FIXES; (DF-a) R15 sec. 9. Paper row 27 still lists them as "still under referee audit".
+12. **Canonical (R2) on T5 / odd-s T4 [N26] at every generic Q.** Map: "P at every generic Q (Annals, mirror, one unit
+    parent)", R15 PASS, R20 PASS WITH FIX applied. Paper row 29 matches in substance; the earlier I8 scope caveat
+    ("given P4, cert 600" at one-unit-parent and mirror) is superseded per the map.
+13. **(EF-4) clause 1 [N23].** Map: "P|N21" (from PCHAIN (F') plus L23 11.25). Paper row 29: clause 1 "[computer-certified]
+    only". The paper is weaker, correctly so while PCHAIN is unrefereed.
+14. **(R1) / (R1-base) and the even-s T4 rows (third junction type).** Map sec. 3.3, route A: if PCHAIN holds, junction
+    chains never use even-s T4 rows (0/12,304 even-s steps, cert <= 1500), so neither (R1-base) nor canonical (R2) on
+    even-s rows is on the critical path (open question 13). Paper rows 28, 29 keep both as open and load-bearing. Correct
+    until R24/R21 report. Route B (even-s) needs third-member actuality, which the map says is open (L32 NL).
+15. **1500-range certificates are corroboration, not inputs.** Map 3.1: pchain_check, annals_ef4_trace, annals_ef4_slope2,
+    sinst_check corroborate proved nodes. The paper cites none of them, so no change; noted so that later edits do not
+    present them as inputs.
+
+**Agreements worth recording.** K2 [N12] P given cited + (DF-b), R15 PASS WITH NITS (paper row 27 consistent); Lemma 9.6
+false at Ford tiles, replaced there by (DF) (paper A.6 and row 25 consistent); the Lemma 7.3 package N27-N32 matches
+paper row 32 apart from items 6 and 8; Diamond base N32 "P given 9.7", 9.7 refereed by R18 (paper row 32 consistent).
+
+**Scope edges in the map that the paper does not mention and should, when it next describes the 7.3/10.3 re-proof:**
+mirror offsets ("G_m = phi(G)" false for 8 of 12 faces; covered by (phi, M), R20); N24 at Ford A' (engine identities
+for a proper quadruple, used with C3 the line; covered by L23 9.6, R18); N23 <- SINST at the c4 = 0 centre (not needed
+there). None of these changes a status label; each is a place a referee had to supply a covering argument.
