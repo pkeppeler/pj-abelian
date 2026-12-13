@@ -1,6 +1,3 @@
 # logs of runs still in progress (removed from this list when the run finishes and its log is committed)
-thick_1500.log
-thickweb_1500.log
 __pycache__/
-pairs_d2_1500.log
 pinclosure_4800.log
