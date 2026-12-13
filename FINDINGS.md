@@ -4,6 +4,40 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-13 20:01Z (L26 94f93e9, L21 083a6e0, L29 66e210a, L30 131e7bc, P1 1eff340, L8): (DF-a) vacuous beyond c = 4; Omega(C); binding cells
+
+- **L26 (ea84765, 94f93e9), (DF-a)** [proved, mod the cited completeness of the corner-pattern list (T6 / L23 10.13
+  COMP)].
+  - Every corner-only Ford S-pattern at c > 4 is one of 8 noREL patterns, which are exactly the (DF-b) corner
+    configurations.
+  - c = 4 is a finite table.
+  - So (DF) = (DF-b) + finite, and (DF-b) <=> (N1).
+  - DIAG makes Ford SPLIT steps only at c = 4 (220 to c = 300).
+  - Clean rerun: dfa_check 150 and cmp_split 300 identical.
+- **L21 (5056954, 083a6e0).** (EF) is restated as a stand-alone <= statement for generic X, and the (SO) iff is
+  marked superseded. The Diamond exclusion now cites (DS) [proved]; (W2) is its only [cert] input.
+  - JC.md 2.24: a purely symbolic (F1-base) does not fit the centroid/slope engines.
+  - New object Omega(C): the canonical JC positions per circle, 336 points over 116 circles [cert c <= 300].
+    It is closed under the descent: generic 32/32, Ford seam end 408/408, Diamond one-owner 56/56.
+  - So (F1) becomes an induction (P) over circles, with no reference to X.
+  - Open: an intrinsic, vertex-level description of Omega(C) from Def 7.1.
+  - Decision: L21 does the vertex-level proof; L26 certifies (P) to c = 1500 in parallel. Clean rerun: f1_omega 300
+    identical.
+- **L29 (66e210a), binding cells** [cert, W = 300, 600]. Minimality does NOT pick one member of L31's per-level
+  family.
+  - Several members coexist as sub-patches, separated by tie lines. For example, P_1 at 600 has four.
+  - Absent members, at their least constant, touch U* only at 1-268 isolated cells.
+  - Ford gap pieces are never the binding constraint inside a ladder domain.
+  - The free-cell split at 4800 is 35.2% in total: 21.0% residue, 10.0% small true patches, 4.1% erosion band.
+- **L30 (d6ea871, d7c5df1, 131e7bc).** R14 fix applied. Min-of-pieces barrier on L29's W = 600 records: the axis
+  value is in exact piece data (c <= 409 = true c after dilation r >= 3). But no dilation gives an admissible
+  barrier: 3,881 to 6,321 rim failures next to the residue, which is 58% of the quarter. Larger-W records requested
+  from L29.
+- **L8.** Milestone 1 green (c8e3e4c, merged). yStrictTheorem has been assembled in YAssemble.lean (7e06e6d); CI is
+  running. STATUS.md says 808 theorems, AxiomCheck.lean has 816 entries; L8 is regenerating the count.
+- **P1 (1eff340).** The status table is synced; the paper cites analysis/h_interval.py. H3 (is JC, hence (EF) and
+  (W2), load-bearing for DF-N?) has been put to L21 and L26. H4 (the README open list) is fixed.
+
 ## 2026-12-13 19:58Z (orchestrator): Le Borgne-Rossin journal version read; reruns; R14 sec. 14; L25 Diamond DIAG; L27 (W2) negative
 
 - **Le Borgne-Rossin, Discrete Math. 256 (2002)**, PDF supplied by the user. Notes are in
