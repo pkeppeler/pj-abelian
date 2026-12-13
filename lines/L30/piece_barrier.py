@@ -13,7 +13,7 @@ Test: Lap w <= 3 at every quarter cell, with the grid's mirror symmetry for neig
 * how many of them touch an unowned cell (owner -1);
 * min(w - U*);
 * w - v at the axis point (xc, y1 = floor(0.45 L)), and the readout bound on c.
-usage: python3 piece_barrier.py pieces.json owner.npz v<W>.bin [r1,r2,...]
+usage: python3 piece_barrier.py pieces.json owner.npz v<W>.bin [r1,r2,...] [save_violations.npy]
 """
 import sys, json, math
 from fractions import Fraction as Fr
@@ -92,3 +92,4 @@ for r in rs:
           f'of which next to an unowned cell: {int((bad & touch).sum())}; min(w-U*)={int(exc.min())}, '
           f'cells with w<U*: {int((exc < 0).sum())}; axis: w-v = {vax - vtrue}; readout c <= {y1 - 1 + k} (true {c})'
           + ('  [VALID upper barrier]' if nb == 0 else ''), flush=True)
+    if len(sys.argv) > 5: np.save(sys.argv[5].replace('.npy', f'_r{r}.npy'), bad)
