@@ -335,6 +335,7 @@ cross-check.
 
 **Net status of the cell, restated.**
 - 2 <= k <= 26, both classes: **[proved]**, as before.
-- k > 26, both classes: **[proved given LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS WITH FIX), with 10.4's F4(ii)
+- k > 26, both classes: **[proved given LAP 14.10 (R25 PASS) and Lemma 10.4 (R25 PASS after its fixes closed,
+  referee_26 sec. 9, ede2ac6), with 10.4's F4(ii)
   resting on LAP 8.5 G_{D_lo} + FD-ID (R27 PASS WITH FIX)]**, plus the shared inputs SHAPE, AFF, 11.22 and DT1/DT2(b).
 - With the citation fixes, sec. 9's claim **[proved for all k >= 2]** is justified, at the same footing as the tile part.
