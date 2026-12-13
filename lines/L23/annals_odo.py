@@ -39,6 +39,7 @@ Checks (each exits nonzero on failure):
   SUP   Lap g <= 1 everywhere; sum of Lap g over a period = 1 (= c tr A_C).
   DEG   alternative convention (counting a degenerate subtile whose footprint point is x) breaks L103 somewhere.
 Usage: python3 annals_odo.py K [--compare-gtiles]
+Lattice used for translates: Lambda = span(v_i0) (the global odometer's periodicity lattice, Lemma 10.1).
 """
 import sys, time
 from fractions import Fraction as Fr

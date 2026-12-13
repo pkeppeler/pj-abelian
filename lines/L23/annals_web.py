@@ -26,6 +26,7 @@ PF103: at every interior x of T0 with k >= 2, x != cent, classify the level-1 su
 Output (exit 0; the script reports, it does not assert): LEMMA 10.2 AS STATED is FALSE (counterexamples counted and
 the first ones printed); LEMMA 10.2* (the "1" half alone, and the L case) PASS/FAIL; the PF103 counts; FIX.
 Usage: python3 annals_web.py K
+Lattice used for translates: Lambda = span(v_i0) (the six left-lattice neighbours of T0).
 """
 import sys, time
 from collections import Counter
