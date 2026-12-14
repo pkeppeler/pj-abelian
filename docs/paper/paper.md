@@ -768,7 +768,8 @@ by two independent programs.
 *What we could not follow.* As written, the second clause of Lemma 10.2 fails at the diamond circle of curvature 12
 ($w=17+12i$, at $x=(-1,-1)$, with the pair $h^1=T_1^+$, a $2\times2$ block, and $h^2=T_3^-=\{(-1,-2)\}$: the clause
 predicts 0, the value is 1; `lines/L23/REPORT.md` sec. 4), and the proof of Lemma 10.3 cites it. Further case-level
-issues in that proof were found by our own implementation and have not been independently rechecked.
+issues in that proof were found by our own implementation and rechecked by hand, on small circles (curvature 28, 33
+and 52), by a separate AI referee session, not by a human (`docs/referee_10.md`).
 
 *Our replacement proof.* An induction over circles plus chain statements; audited twice, no analytic step open. Three
 combinatorial statements are open, (R1) at the first level, (R2) at its third junction type and one clause of its

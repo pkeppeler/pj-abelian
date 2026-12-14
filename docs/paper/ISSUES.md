@@ -503,7 +503,7 @@ unit-parent sentence in the proof of 10.2, Claim 7.6's ill-posed triple part, th
 the per-item referee confirmation notes. They remain recorded in `lines/L23/REPORT.md`, `lines/L25/CHAINS.md` and
 ISSUES F3, F8, F9.
 
-**J3 (M). README says further case-level issues in the proof of 10.3 "have not been independently rechecked";
+**[RESOLVED by the user's decision: README bb333a5 now says the further 10.3 issues were rechecked by hand on curvature 28, 33, 52 by a separate AI referee session (referee 10), not by a human; paper A.2 matches] J3 (M). README says further case-level issues in the proof of 10.3 "have not been independently rechecked";
 referee 10 marked them CONFIRMED.** `docs/referee_10.md:24-29` lists (B)(a), (B)(b), (B)(c) and the c_4 sub-case as
 "CONFIRMED". R10 reran L23's scripts (object: L23's `annals_odo.py`, `annals_web.py`), so "not independently
 rechecked" presumably means "not by independent code". Paper follows the README (weaker).
