@@ -85,8 +85,16 @@ Negative, each must FAIL at the stated check:
 | N5 | as N4 on a size where e - beta has a negative cell | check 1 |
 | N6 | truncated or over-long V or E file | size check |
 
-Scale: L34 will supply (V, E) pairs produced by `qid34` at 4800 x 7200 and 9600 x 14400, and the stored identities
-in `lines/L14/data/` at 19200 to 33600 with their V once rerun. Report time and peak memory on each.
+Scale: produce (V, E) pairs yourself by running the solver as a black box (building and running it is allowed;
+reading `qid34.c` is not):
+
+    gcc -O3 -march=native -o $SCRATCH/qid34 lines/L34/qid34.c
+    L14_SCRATCH=$SCRATCH python lines/L34/mkseed.py 4800 $SCRATCH/U0.int64     # about 5 minutes
+    $SCRATCH/qid34 4800 7200 $SCRATCH/U0.int64 $SCRATCH/e.raw $SCRATCH/V.int64  # V = out.U, E = out.raw
+
+Do this at 4800 x 7200 and 9600 x 14400 at least, and compare E with the stored identities in `lines/L14/data/`
+where one exists (19200 x 28800 takes about 1.5 hours of solver time; optional). Report time and peak memory on each.
+Keep all generated files outside the repository.
 
 ## 6. Deliverables
 
