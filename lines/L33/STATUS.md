@@ -18,6 +18,7 @@ Build: `lake build` in this directory. Axioms: `lake env lean AxiomCheck.lean` (
 | C4: Lemma G | `L33.LemmaG.lemmaG` (LemmaG.lean); parts `LemmaGInit.init`, `LemmaGStep.step`, `LemmaG.side`, `nested_cover`, `nested_disjoint` | **proved** |
 | 11.4 corner sector | topology: `L33.corner_sectors`, `L33.two_arc_sectors`, core `L33.Win2.sides` (CornerSectors.lean). Inside: `L33.corner_inside`, `L33.corner_inside_cone` (CornerCone.lean, HexCone.lean). Hexagon cones: `hex_cone_am/_mb`, `hexY_cone_am/_mb`, `hex_corners_open`. Composed at all four corners: `L33.fill_corner_am`, `fill_corner_mb`, `fillY_corner_am`, `fillY_corner_mb` | **proved**, given LPS Thm 7.1 (F ⊆ Z) and LPS Thm 5.5 (C¹ tangent rays) as named inputs |
 | `hfillD` (N 11.4, child-cusp) | `L33.LemmaT.hfillD_cone_P`, `hfillD_cone_Y`, core `hfillD_of_corner`, `corner_third`, `two_arc_third` (FillD.lean, CornerSectors.lean) | **proved** for the child-cusp pattern (P side, walls, Y side with same-sign Λ_Y); the Y-side parent-cusp pattern stays hand |
+| group D placements | `L33.LemmaT.hA12_P`/`_Y`; `L33.LemmaGStep.stepHyps_Y`/`_P`; `L33.LemmaGInit.hband_of_wall`, `hseam_of_axis`, `hY0_of_region`, `hP0_of_region` (PlacementT.lean); generic `arc_inside_above/below/left/right`, `subset_inside_above/below`, `isPreconnected_between` (Placement.lean) | **proved** from local graph pictures (named geometric inputs) |
 
 Definitions: `L33.inside K := filledHull K \ K` (HOL Light's `inside` for compact `K`: the union of the bounded
 components of `Kᶜ`), `L33.outside K := (filledHull K)ᶜ`. TauCeti's `filledHull K` is
@@ -280,6 +281,29 @@ Not covered: the Y-side parent-cusp pattern (Q crosses 1, N l. 947-958). There a
 ray, so `E1` is tangent to a boundary ray of `D`'s corner rather than strictly inside a sector. That case stays hand,
 via `theta_cusp` and the cusp separation `s₁`, `s₂` (group A).
 
+### Group D placements (`PlacementT.lean`; N 9.2, N 11.3)
+
+Common form. Near a point `s`, the Jordan curve `J` is a graph:
+- `hgraph`: `J ∩ box = graph of f`, or `ξ = g(η)` for a vertical wall or axis;
+- `hside`: `J` lies, over the strip of the box, on one closed side of that graph.
+
+An arc leaving `s` that lies on the same closed side (`h6`, `h7`, `h8`) and whose relative interior misses `J` (proved
+from the plane graph) then has its relative interior inside `J`. The far point `q` and its ray, the "local sides", and
+the "connected, disjoint from J, so inside" step are proved.
+
+| item | Lean | geometric inputs (named) | hand source | strength |
+|---|---|---|---|---|
+| `lemmaT` `hA1`, `hA2` | `LemmaT.hA12_P`, `hA12_Y` (box at `S(m)`) | `hgraph`: near S(m), J_ab is the seam graph alone (Theorem 1; the Gammas are compact and miss the seam). `hside`: J_ab in the closed P (Y) side over the strip. `h6`, `h7`: A1, A2 in the closed P (Y) side ((G2c-side)(2): they lie in P-side hexagons). `hs`: S(m) in the box | N 9.2, "A1, A2 inside J_ab" | = (NOTES argues at a seam point S(c), c ≠ m, then moves along the seam; the Lean box sits at S(m) itself, which needs the same graph picture there) |
+| step `ha`, `hb`, `hc` | `LemmaGStep.stepHyps_Y` (seam box at S(n), top-wall box at (w_n, 0)); `stepHyps_P` (seam box at S(n), left-wall box) | `hgraph`, `hside` for `R_{n+1}` at both points (Theorem 1, (G2c-side)(2), (B1): the region lies between wall and seam); `h6`, `h8`: cuts (a), (c) on the closed Y (P) side; `h7`: cut (b) in `{η ≥ 0}` (`{ξ ≥ 0}`) ((B1), (beta3)) | N 11.3 Step 2, "(a) leaves S(n) into the Y side; (b) leaves (w_n, 0) into η > 0" (referee 3a 1.2), and (c) | = |
+| init `hband` | `LemmaGInit.hband_of_wall` (box at (0, h)) | `∂Q` near (0, h) is the left wall; `∂Q` and the line η = h lie in `{ξ ≥ 0}` | N 11.3 Step 0 (elementary) | = |
+| init `hseam` | `LemmaGInit.hseam_of_axis` (box at S(0)) | the cap near S(0) is the axis ξ = 1/2; the cap and the seam lie in `{ξ ≤ 1/2}` (Theorem 1) | (E3), "interior in int C" | weaker ((E3) gives the whole interior; Lean needs only the local picture at S(0)) |
+| init `hY0`, `hP0` | `LemmaGInit.hY0_of_region`, `hP0_of_region` | the open Y (P) side of the cap `U = between 0 1/2 l u` misses `C_Y` (`C_P`) (`hUC`: the cap's edges are the wall, the axis, the seam and η = h); a box at a seam point with the graph picture; `hUb`: `U` meets that box on its side; `hchain`: the chain meets `U` ((G2c-side)(2), (beta3)) | N 11.3 Step 2 start / Step 4 | = |
+
+The chains of `Y_0`, `P_0` start at corners of the cap (`S(0)`, `(1/2, 0)`, `(0, h)`). There the graph form does not
+apply: at `(1/2, 0)` the chain is even tangent to the axis (N 3.1 (e)). So these two use the region `U` instead.
+`isPreconnected_between` proves that `U` is connected. That `U` is inside the cap comes from the graph picture at an
+interior seam point.
+
 ### `LemmaGInit.init` (C4, N 11.3 Steps 0, 1)
 
 | hypothesis | stands for | hand proof | strength |
@@ -470,6 +494,33 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
 - The fill region (parabola, `1+i → 3+i → 2i → 0`) lies in the closed quadrant `K = Cone 0 1 i`.
 - `two_arc_third` / `corner_third` hold on the same instance (`D` with faces inside and outside, third arc `E1`).
 
+**Group D placements** (hand):
+- Generic `arc_inside_above`:
+  - `J` is the square boundary `(0,0), (2,0), (2,2), (0,2)`, the box is `(1/2, 3/2) × (-1/2, 1/2)`, and `f = 0`.
+  - `A` is the segment `1 → 1 + i`.
+  - `below`, `left` and `right` are the reflections and rotations of this instance.
+- `hA12_P`: the `hfillD` instance above. The seam is `im = -2`, so `f = -2`; the box is `(1.5, 2.5) × (-2.5, -1.5)`
+  around `S(m) = 2 - 2i`.
+  - J_ab meets the box only in the seam.
+  - J_ab, A1 and A2 lie in `{im ≥ -2}`.
+  - `hA12_Y` is the reflection `z ↦ conj z` of this instance.
+- `stepHyps_Y`:
+  - Corner `0`. Top wall `[0, 3]` on `η = 0`, with `w_n = 1.5` and `w_{n+1} = 3`.
+  - The seam is `η = ξ`, with `S(n) = 1 + i` and `S(n+1) = 2 + 2i`, and `z_{n,n+1} = 2.5 + i`.
+  - The Gammas are `3 → 2.5 + i → 2 + 2i`.
+  - The cuts are (a) `2.5 + i → 1 + i`, (b) `2.5 + i → 1.5`, and (c) `1 + i → 0.8 + 0.3i → 1.5`. All lie in
+    `0 ≤ η ≤ ξ`.
+  - Boxes: `(0.8, 1.2) × (0.7, 1.3)` with `f(ξ) = ξ`, and `(1.3, 1.7) × (-0.2, 0.2)` with `g = 0`.
+  - `stepHyps_P` is the swap `ξ ↔ η` of this instance: the left wall, the region above the seam.
+- `hband_of_wall`, `hseam_of_axis`:
+  - `Q = [0, 1/2] × [0, 3/4]`, `h = 1/2`. The seam is `η = ξ/2` from `0` to `S(0) = 1/2 + i/4`.
+  - Boxes: `(-0.1, 0.1) × (0.4, 0.6)` with `g = 0`, and `(0.4, 0.6) × (0.2, 0.3)` with `g = 1/2`.
+- `hY0_of_region`, `hP0_of_region`, on the same instance:
+  - `U_Y = between 0 (1/2) 0 (ξ/2)` and `U_P = between 0 (1/2) (ξ/2) (1/2)`.
+  - The chains are `S(0) → 0.4 + 0.1i → 1/2` and `S(0) → 0.3 + 0.4i → i/2`. Their middle vertices lie in `U_Y` and
+    `U_P`.
+  - The box is at the seam point `1/4 + i/8`: `(0.2, 0.3) × (0.05, 0.2)`.
+
 **`init`, `crosscutChain`, `PlaneGraph` lemmas**: covered by the instances above.
 
 ## Local picture as a graph (N 9.2), and the C1 → plane-graph interface
@@ -574,14 +625,14 @@ What has no Lean proof inside L33. Items are named by ledger table and row; the 
 - `cover_limit_G3` `hG3`.
 - `lemmaG` `hYball`, `hPball`, `hεY`, `hεP`.
 
-**D. "Meets inside" placements** (each discharged by hand from a Lean tool; the composition is not done in Lean):
-- `lemmaT` `hA1`, `hA2`: via `meets_inside_of_graph(_mirror)`. Their inputs ("J ∩ box = graph", "no points of J on
-  q's ray") are (G2c-side)(2) / Theorem 1 facts.
-- `lemmaT` `hfillD`: **composed in Lean** for the child-cusp pattern (`hfillD_cone_P`, `hfillD_cone_Y`), from groups
-  A (C¹ tangents, LPS 7.1) and B, plus `hA1`, `hA2`. Still hand: the Y-side parent-cusp pattern (via `theta_cusp`,
-  `s₁`, `s₂`).
-- `init` `hband`, `hseam`, `hY0`, `hP0` and `step` `ha`, `hb`, `hc`: local-sides arguments at boundary points
-  (`meets_inside_of_local_sides`), each with (E3), (B1) or (beta3) geometry as input.
+**D. "Meets inside" placements.** All composed in Lean (`PlacementT.lean`, `FillD.lean`) down to local geometric
+inputs:
+- `hA1`, `hA2`, `ha`, `hb`, `hc`, `hband`, `hseam`: the graph picture at one boundary point, plus side conditions.
+- `hY0`, `hP0`: the open side region of the cap, plus a graph picture at a seam point.
+- `hfillD`: groups A and B (child-cusp only).
+
+The geometric inputs are: Theorem 1 (the seam is a graph), (G2c-side)(2) (hexagons on their side), (B1), (beta3),
+(E3) (the side of the seam). Still hand: `hfillD` in the Y-side parent-cusp pattern.
 
 **E. Bookkeeping, definitional, "added".**
 - `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`, `hQ`.

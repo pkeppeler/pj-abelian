@@ -25,3 +25,5 @@ import L33Topology.CornerSectors
 import L33Topology.CornerCone
 import L33Topology.HexCone
 import L33Topology.FillD
+import L33Topology.Placement
+import L33Topology.PlacementT
