@@ -845,6 +845,13 @@ What the c(W) recursion can and cannot take from this.
   - So a polylog recursion would need a cheap surrogate for the fill's off-axis decay of D, and none has been
     found. Every u-free proxy tried so far fails on 1 of 2 or 3 widths: the Y0 column range, v's Y/P transition
     row, the plateau length, and the two local frames.
+- Follow-up, the c-only route (PREREG_CSEP.md, `ctable.py`, `csep.py`):
+  - The ambiguity in c at the top step is always two consecutive values: {c - 1, c} in 606 widths, {c, c + 1} in
+    85, out of 691 [cert, ctable].
+  - A P0-P1 zero-saddle separator was fixed before any evaluation. Calibration: 237 right, 0 wrong of 321.
+    Pre-registered holdout: 278 right, 0 wrong of 370, 92 undecided. PASS.
+  - With the widths where c is already pinned, c is decided in 1675 of 1851 tested widths with none wrong. This
+    uses level-1 cells extracted from v_inf, so it is a level-1 -> level-0 step, not a from-scratch value.
 
 ## 3. Recursion tests
 

@@ -1,0 +1,2 @@
+holdout: {'right': 278, 'undecided (0 kept)': 92}; wrong at W []
+   per survivor (c' - c, passes): {(-1, False): 487, (0, False): 412, (0, True): 278, (1, False): 66}
