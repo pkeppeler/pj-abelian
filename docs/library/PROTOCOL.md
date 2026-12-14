@@ -1,0 +1,123 @@
+# PROTOCOL: standing search protocol for library requests
+
+Librarian note, 2026-12-14. Part 1 is a post-mortem of why the sweeps missed Trellis. Part 2 is the protocol every future library request follows unless the request says otherwise.
+
+## 1. Post-mortem: why the sweeps missed Trellis
+
+### What existed and when
+
+- `github.com/wpegden/superharmonic` was last pushed 2026-11-10 (GitHub search metadata).
+- It is linked from the "Trellis" nav item on https://www.math.cmu.edu/~wes/.
+- The Trellis system paper is arXiv 2606.09674.
+- So it was public before this project's first sweep on 2026-12-12.
+
+### What my searches actually covered (reconstructed from this session's tool log)
+
+- **57 WebSearch queries, all topical.** They covered de Rham / Apollonian curves / Stern / Minkowski ?, sandpile identities, Paoletti, Marguin, Sportiello, Berend–Frougny, records and complexity. Two queries were about Lean tooling: "Lean 4 Mathlib Jordan curve theorem formalization polygon 2025 2026" and the theta-curve query.
+- **No query** ever asked "has LPS / GAFA / Pegden–Smart been formalized?" Before 2026-12-14 (after the user's email), **no query** combined an author name with Lean, formalization or GitHub.
+- **Fetched hosts** (count = commands that touched each):
+  - arXiv: about 54.
+  - Metadata APIs: OpenAlex 10, Crossref 3, HAL API 2, Semantic Scholar 4 (all 429 or failed).
+  - Primary sources: e-periodica / GDZ (de Rham), mathnet.ru, eudml, zbMATH, journal pages.
+  - Lean: Loogle 6. This searches Mathlib names only.
+  - Code: a handful of GitHub README reads, reached by following web-search hits (jordan_pick, alok/JordanCurveTheorem, TuriMath, LeanCert).
+  - Isabelle: isa-afp.org 3.
+- **Never consulted before 2026-12-14:**
+  - Pegden's homepage. The first fetch of `math.cmu.edu/~wes/` was during the TRELLIS request itself.
+  - Any author homepage or CV, for Levine, Pegden or Smart.
+  - **GitHub repository search** by keyword or by user.
+  - Lean Zulip, Reservoir, blueprint lists, Mathlib PRs.
+  - "Cited by" lists. Semantic Scholar rate-limited, and I did not fall back to OpenAlex `cites:` for 1309.3267.
+
+### What would have caught it (tested today)
+
+| check | result |
+|---|---|
+| General web search: `"integer superharmonic" Lean formalization` | **missed** (no hit) |
+| General web search: `Levine Pegden Smart Apollonian ... formalized Lean Trellis` | **missed**: "no source on a Lean formalization ... or on a tool called Trellis" |
+| `gh api search/repositories q=superharmonic` | **hit, rank 1**: `wpegden/superharmonic`, "Lean formalization of The Apollonian structure of integer superharmonic matrices of Levine, Pegden, and Smart" |
+| `gh api search/repositories q=user:wpegden` | **hit**. It lists 12 repos, including the Trellis projects `superharmonic`, `spgt` (Strong Perfect Graph Theorem), `goldberg_seymour`, `twobites` and `trellis` |
+| Pegden homepage nav bar | **hit** ("Trellis") |
+
+**Root cause.**
+1. The web search engine behind WebSearch does not index fresh GitHub repos or small personal pages well.
+2. My briefs were topical ("find literature on X"), and I read "formalization" as tooling (JCT, Bernstein), not "is *this paper* formalized?".
+3. I never ran the cheap, high-yield checks: author homepages, then GitHub search by title keyword and by author handle.
+4. The cost of the miss: a full, sorry-free Lean proof of the main cited theorem was unknown for two days.
+
+**Same failure, caught today.** The same `q=superharmonic` search also returns **`nitromannitol/f-lattice-lean`**, "Lean 4 formalization of Integer superharmonic matrices on the F-lattice" (arXiv 2110.07556), pushed 2026-12-13. A topical web search would not have found it either. It is outside this session's GitHub scope, so I have read only the search metadata. It is followed up in `FORMALIZATIONS.md`, section 2.
+
+## 2. Standing protocol
+
+Every library request runs the checklist below, in this order, unless the request narrows it. Every report ends with a **"Sources checked"** block listing each source and query actually run, with the outcome (hit / no hit / blocked). "Not found" is only claimed for sources in that block.
+
+### 2.0 Identify the targets
+
+- For each cited work, list:
+  - title keywords (2 to 3 distinctive words, e.g. "superharmonic", "Apollonian", "sandpile");
+  - arXiv id and DOI;
+  - every author and their known students and coauthors;
+  - their GitHub/GitLab handles, found from homepages or from a GitHub search.
+- Always ask both questions:
+  - (a) What literature exists on X?
+  - (b) **Is X (or the paper citing it) formalized, implemented, or computed somewhere?**
+
+### 2.1 Papers
+
+- arXiv: the abs page, all versions, the listing by author name, and full-text search of recent listings.
+- The journal page (version of record, errata).
+- **Cited-by:**
+  - OpenAlex `filter=cites:<W-id>`, the primary route; no key needed.
+  - Semantic Scholar `/citations`, with a retry after 429.
+  - Google Scholar "cited by", via the web search engine, if reachable.
+  - Crossref `is-referenced-by` counts.
+- Theses: HAL / theses.fr, ProQuest snippets, university repositories, and Reed / students' pages.
+- Talks and slides: speaker homepages, institute video archives (ICERM, IAS, MSRI/SLMath, Oberwolfach reports, BIRS), YouTube.
+
+### 2.2 People
+
+- The homepage, CV and "software / projects" page of each author **and** of known students, postdocs and frequent coauthors. Read the nav bar and any links named "code", "projects", "Lean" or "formalization".
+- GitHub/GitLab: `search/users`, then `search/repositories q=user:<handle>`. Read repo descriptions and push dates.
+
+### 2.3 Code
+
+- `gh api -X GET search/repositories -f q=<title keyword>`. Also with `language:lean`, with `topic:lean4`, and with "formalization", "blueprint", "autoformalization" and "trellis".
+- `gh api -X GET search/code -f q=<distinctive identifier>`, e.g. a theorem name, "sandpile", "Dhar".
+- GitLab search, via the web search engine with `site:gitlab.com`.
+- Software Heritage (archive.softwareheritage.org) for deleted or moved repos, if reachable.
+
+### 2.4 Lean
+
+- Mathlib: Loogle by name and type, and the mathlib4 docs search.
+- **Mathlib PRs and issues**: `gh api search/issues q=repo:leanprover-community/mathlib4 <keyword>`. This needs mathlib4 in scope; otherwise use web search with `site:github.com/leanprover-community/mathlib4`.
+- **Lean Zulip archive**: `site:leanprover-community.github.io/archive <keyword>`, plus `leanprover.zulipchat.com` public streams if reachable.
+- **Reservoir** (reservoir.lean-lang.org), the Lean package registry: search by keyword.
+- Blueprint project lists: the leanblueprint "projects using blueprint" list, the Lean community "projects" page, the Lean FRO and lean-lang.org showcase, and lean-eval problem pages.
+- Indexes: LeanDojo / Lean benchmarks, the Trellis project list on Pegden's site, and Harmonic / DeepMind / other autoformalization releases from 2025–2026.
+
+### 2.5 Other provers
+
+- Isabelle AFP (isa-afp.org search and topic index).
+- HOL Light (its `Multivariate/` and `100/` directories, and Flyspeck).
+- Mizar MML (mizar.org/library abstracts).
+- Coq/Rocq: coq-community, MathComp and extensions, the Coq package index (opam), and the Rocq platform.
+- Metamath (set.mm search).
+- Also: Freek Wiedijk's "Formalizing 100 Theorems" list, which records JCT and similar per system.
+
+### 2.6 Informal sources
+
+- MathOverflow / Math.SE; blogs (author blogs, Tao, Gil Kalai, Xena, Lean community blog); YouTube; Hacker News.
+- News from 2025–2026: AI-for-math announcements and autoformalization projects.
+
+### 2.7 Recency
+
+- Run at least one query per target restricted to **2025–2026**, e.g. "<keyword> 2026" and "<keyword> Lean 2026".
+- Check arXiv listings from the last 12 months.
+- Re-check GitHub push dates. A repo pushed in the last week counts as live news (e.g. `f-lattice-lean`).
+
+### 2.8 Reporting rules
+
+- Mark each fact **verified** (read in the source itself), **snippet** (search-result text only), **not found** (searched, sources listed) or **blocked** (source unreachable; name it).
+- Give a direct link and, for code, the pinned commit, toolchain and license.
+- Do not build or run downloaded code; read and grep it only.
+- Flag anything outside the session's GitHub scope as "metadata only".
