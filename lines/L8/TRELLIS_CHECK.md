@@ -10,10 +10,10 @@ cited; references are to Lean nodes or arXiv v4.
 
 | task | status |
 |---|---|
-| (1) build at the pin | **NOT DONE, blocked.** Installing the v4.33.0 toolchain in this session (release download from GitHub, needed to build their code) was denied by this session's permission policy. The user's earlier approval covered elan and our own lines/L8 build only. Awaiting the user's decision; nothing was worked around. |
-| (2) `#print axioms` on the 5 roots and mapped nodes | **NOT DONE** (needs (1)). Their README's claim (`[propext, Classical.choice, Quot.sound]` for the 5 roots) is **not reproduced**. |
-| (3) statement mapping | **DONE, static** (source read, nothing built or run). Below. |
-| (4) CI workflow `lean-trellis.yml` | **NOT ADDED.** Building their code on a GitHub runner is the same action by another route, so it waits for the same user decision. |
+| (1) build at the pin | **DONE.** Toolchain `leanprover/lean4:v4.33.0` from the official release (approved by the user 2026-12-14). `lake exe cache get`: Mathlib cache, 8690 files, 1 min 23 s. `lake build`: **success, 4544 jobs, 0 errors** (warnings only, e.g. unused simp arguments), wall 28 min 36 s on 4 cores (user 99 min 42 s, sys 7 min 54 s), in an isolated scratch directory outside the repository. |
+| (2) `#print axioms` | **DONE.** The 5 roots (`IntegerSuperharmonicCharacterization`, `BandOdometerTheorem`, `IntegralityTiling`, `LambdaTiling`, `BandLatticeEquality`) and all 32 mapped theorem nodes named below: every one `[propext, Classical.choice, Quot.sound]`. Also every one of the 949 `theorem`/`lemma` declarations in `Tablet/`: 941 `[propext, Classical.choice, Quot.sound]`, 7 `[propext, Quot.sound]`, 1 no axioms; **0 `sorryAx`, 0 other axioms**. The README's root-axiom claim is reproduced. |
+| (3) statement mapping | **DONE, by reading** (verdicts below are about statements; their proofs are kernel-checked by (1)/(2)). |
+| (4) CI workflow `lean-trellis.yml` | **NOT ADDED yet**: building their code on a GitHub runner needs its own user approval (asked). Local build time (29 min on 4 cores) fits the 6 h job limit. |
 
 Static escape-hatch grep over all 1232 `Tablet/*.lean` (ours, reproducing the librarian's): 0 hits for `sorry`,
 `axiom ` declarations, `native_decide`, `implemented_by`, `unsafe`, `ofReduceBool`; the 6 `extern` hits are ordinary
@@ -50,8 +50,8 @@ circle or per occurrence); (3) the sign convention of the sec. 5 base a-vectors 
 10.2-remark / 10.3 / 10.5 nodes for our own g_C, our tile odometers must meet `TileOdometer` (or transfer from their
 canonical g by `TileOdometerTranslationUniqueness`).
 
-**None of these verdicts is a verified citation until (1) and (2) are done**: the statements are read, not yet
-kernel-checked by us.
+Since (1) and (2) are done, the statements below are kernel-checked by us at the pin with standard axioms only;
+the verdicts (EXACT / STRONGER / ...) are our reading of those statements against our uses.
 
 ---
 
