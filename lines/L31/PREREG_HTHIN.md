@@ -54,3 +54,18 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
   the segmentation. Any reformulation that excludes the axis would be a new hypothesis and needs its own
   pre-registration.
 * The run continues to the pre-registered stop, for descriptive data; the verdict above does not change.
+
+## Part 2 final (run stopped at the target: 5 independent thin widths)
+
+| W | thin candidate | h | B_h cells | v_inf patches met (>= 1% of B) | one-patch |
+|---|---|---|---|---|---|
+| 1036 | (194, 0, 706) | 2 | 202 | 2 (1): 200 + 2 centre-column cells | no |
+| 1060 | (198, 0, 723); also (199, 0, 722), h = 3 | 2 | see log | 1 | yes (both) |
+| 1098 | see log | 2 | 238 | 1 | yes |
+| 1190 | (223, 0, 811) | 2 | 114 | 2 (2) | no |
+| 1192 | (224, 0, 812) | 2 | 290 | 1 | yes |
+
+* Outcome: H_thin FAILS (2 of 5 thin widths are multi-patch). At W = 1190 both patches hold >= 1% of B, so that
+  failure is not confined to the centre columns.
+* Budget note: hs.c `scale` takes about 2 s per width (certified), so the 4 h hs.c budget never bound; the run
+  covered the first 9 widths of the fixed order. The fat cases there have h in 19..23 and above (see log).

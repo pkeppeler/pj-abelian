@@ -7,3 +7,42 @@ W=1036 (194, 0, 706): h = 2
    [hs.c time used 0.00 h; independent thin events (widths) so far 1: [1036]]
 W=1060 (198, 0, 723): h = 2
 W=1060 (199, 0, 722): h = 3
+   patches of v_inf meeting it: 1 (of 155 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+   band h = 2; band removable set: 222 cells in 1 components
+   largest component of the band removable set B: 222 cells, rows 199..200, columns 475..586 (scaled rows 0.188..0.189, columns 0.448..0.553)
+   patches of v_inf meeting it: 1 (of 155 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+   H_thin record: h = 2, thin = True, one-patch = True
+   patches of v_inf meeting it: 1 (of 155 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+   band h = 3; band removable set: 570 cells in 1 components
+   largest component of the band removable set B: 570 cells, rows 196..200, columns 472..589 (scaled rows 0.185..0.189, columns 0.445..0.556)
+   patches of v_inf meeting it: 1 (of 155 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+   H_thin record: h = 3, thin = True, one-patch = True
+   [hs.c time used 0.00 h; independent thin events (widths) so far 2: [1036, 1060]]
+W=1084 (203, 0, 739): h = 19
+   [hs.c time used 0.00 h; independent thin events (widths) so far 2: [1036, 1060]]
+W=1098 (206, 0, 748): h = 2
+   patches of v_inf meeting it: 3 (of 151 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 0 in 0 components (largest 0)
+   band h = 2; band removable set: 238 cells in 1 components
+   largest component of the band removable set B: 238 cells, rows 207..208, columns 490..609 (scaled rows 0.189..0.189, columns 0.446..0.555)
+   patches of v_inf meeting it: 1 (of 151 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+   H_thin record: h = 2, thin = True, one-patch = True
+   [hs.c time used 0.00 h; independent thin events (widths) so far 3: [1036, 1060, 1098]]
+W=1106 (207, 0, 754): h = 23
+   [hs.c time used 0.00 h; independent thin events (widths) so far 3: [1036, 1060, 1098]]
+W=1114 (209, 0, 759): h = 19
+   [hs.c time used 0.00 h; independent thin events (widths) so far 3: [1036, 1060, 1098]]
+W=1190 (223, 0, 811): h = 2
+   patches of v_inf meeting it: 2 (of 198 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 82 in 8 components (largest 15)
+   band h = 2; band removable set: 114 cells in 1 components
+   largest component of the band removable set B: 114 cells, rows 224..225, columns 567..624 (scaled rows 0.188..0.189, columns 0.476..0.524)
+   patches of v_inf meeting it: 2 (of 198 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 0 in 0 components (largest 0)
+   H_thin record: h = 2, thin = True, one-patch = False
+   [hs.c time used 0.00 h; independent thin events (widths) so far 4: [1036, 1060, 1098, 1190]]
+W=1192 (224, 0, 812): h = 2
+   patches of v_inf meeting it: 3 (of 192 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 0 in 0 components (largest 0)
+   band h = 2; band removable set: 290 cells in 1 components
+   largest component of the band removable set B: 290 cells, rows 225..226, columns 524..669 (scaled rows 0.189..0.190, columns 0.440..0.561)
+   patches of v_inf meeting it: 1 (of 192 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+   H_thin record: h = 2, thin = True, one-patch = True
+   [hs.c time used 0.00 h; independent thin events (widths) so far 5: [1036, 1060, 1098, 1190, 1192]]
+STOP: 5 independent thin events [1036, 1060, 1098, 1190, 1192]; hs.c time 0.00 h; target reached
