@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 18:48Z (L33 279f6e4 merged at 3e0e5da)
+- CI lean-l33 49361802121 on 279f6e4 passed: 401 declared, 160 listed, standard axioms only, TauCeti 36c3a6a, no escape hatches. The "declared/listed" step shows 156 because it compares short names after the last dot; the full-name axiom check covers all 160.
+- L33's fixes for R30 sec. 15 are in 7e9a7c1 (pushing now):
+  - cover_limit_wall plus the wall-chain diam/contacts/concat theorems, with a new wall hstruct input;
+  - A.6 extended to wall chains;
+  - STATUS corrections.
+- R30 sec. 16 checks only those pieces.
+
 ## 2026-12-14 18:45Z (R30 sec. 15 on L33 279f6e4, merged; rerun rr143)
 - L33 pushed 279f6e4 (five commits on top of c83abe7): the Y side and a generic Frame, chains, walls (g3_ball_wall at 99/35 Dw, a valid upper bound for 2 sqrt 2 since 9801 > 9800), and CornerBall. Together they compose lemmaG's hYball/hPball from the named inputs A.7 (scaling) and A.8 (structural). CI 49361802121 is in progress; R30's local build was green with 160/160 on the standard axioms. Not merged until CI is green.
 - R30 sec. 15 (2ccd128) found everything faithful:
