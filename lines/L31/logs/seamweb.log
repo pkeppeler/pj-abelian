@@ -1,0 +1,9 @@
+W=606: N=303; off-pattern positions 145 in 50 runs; claim holds for 2/50 = 4.0%; {'fail: unsegmented cell': 48, 'ok: one Ford/Farey piece': 2}
+   diagonal cells unsegmented: 227/302; labels met on the diagonal: [('unseg', 227), (('P', 0, 1), 42), (('P', 2, 3), 16), (('P', 1, 1), 10), (('P', 2, 1), 4), (('P', 3, 1), 3)]
+W=1000: N=500; off-pattern positions 242 in 84 runs; claim holds for 13/84 = 15.5%; {'fail: unsegmented cell': 69, 'ok: one Ford/Farey piece': 13, 'fail: patch of another form': 2}
+   diagonal cells unsegmented: 294/499; labels met on the diagonal: [('unseg', 294), (('P', 0, 1), 82), (('P', 1, 2), 34), (('P', 1, 1), 29), (('P', 2, 3), 27), (('P', 3, 2), 13), (None, 10), (('P', 2, 1), 6), (('P', 3, 1), 4)]
+   other-form Hessians met (v_xx, v_yy, v_xy): [(('-2/3', '3/4', '-1/2'), 2)]
+W=1500: N=750; off-pattern positions 359 in 127 runs; claim holds for 32/127 = 25.2%; {'fail: unsegmented cell': 85, 'ok: one Ford/Farey piece': 32, 'fail: patch of another form': 10}
+   diagonal cells unsegmented: 334/749; labels met on the diagonal: [('unseg', 334), (('P', 0, 1), 123), (None, 80), (('P', 1, 2), 56), (('P', 2, 3), 42), (('P', 3, 2), 36), (('P', 1, 1), 31), (('P', 5, 3), 21), (('P', 3, 4), 13), (('P', 2, 1), 10), (('P', 3, 1), 3)]
+   other-form Hessians met (v_xx, v_yy, v_xy): [(('-8/9', '73/81', '-17/27'), 7), (('-8/11', '25/33', '-5/11'), 2), (('-2/3', '3/4', '-1/2'), 1)]
+total: {'fail: unsegmented cell': 202, 'ok: one Ford/Farey piece': 47, 'fail: patch of another form': 12}
