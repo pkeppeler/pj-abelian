@@ -1,0 +1,8 @@
+  PASS  hA1, hA2 (A1, A2 meet inside J_ab)
+  PASS  hfillA (inside F misses A1, A2)
+  PASS  tangent data at z_am: A1, A3 along u = 1; a's fill arc along w = i; a's chain arc along -w
+  PASS  hK: the closed fill lies in Cone 0 1 i = closed first quadrant (all boundary vertices)
+  PASS  conclusion hfillD: (0.2, 0.5) is in inside F and inside D
+  PASS  E1 relint is outside D (relint_E1_outside_D)
+  PASS  convex sector at z_am (direction 1+i) is inside D and inside F
+SEC 12 WITNESS CHECKS

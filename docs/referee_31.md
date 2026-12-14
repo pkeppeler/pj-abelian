@@ -842,3 +842,134 @@ STATUS uses A = [-0.9i, 0], which meets the box at -0.6i above f(0) = -1, as it 
 | 2(c) square, hexagon witnesses | valid; H(r) convex (strictly for r > 0) |
 | 2(d) uncomposed corners | safe: I composed all three in Lean |
 | 3 `meets_inside_of_graph_mirror` | faithful to the P-side use; witness valid (Lean) |
+
+## 12. L33 01727ae: corner compositions, "Hypothesis-only items" (A-E), and `hfillD` in Lean (FillD.lean)
+
+Object: L33 01727ae (commits f45dc5f, 6892150, 01727ae on top of 1912ce9).
+
+**Build.** All L33Topology sources at 01727ae, on my 499bfb6 base (pins unchanged): "Build completed successfully
+(10953 jobs)". `lake env lean AxiomCheck.lean`: 92 reports, all `[propext, Classical.choice, Quot.sound]`
+(analysis/referee_31/l33_01727ae_build.log, l33_01727ae_axioms.txt). CI run 49351718418 not consulted.
+
+### 12.1 Corner compositions (f45dc5f): identical to R31's, and the Y-side swap is right
+
+`fill_corner_mb`, `fillY_corner_am`, `fillY_corner_mb` (HexCone.lean) have the same statements and proof terms as
+`R31.fill_corner_mb`, `R31.fillY_corner_am`, `R31.fillY_corner_mb` (sec. 11.2 (d)).
+
+**The Y-side label swap** (c₀ = a's arc at z_am, c₀ = m's arc at z_mb; the P side has c₀ = m's arc at z_am, c₀ = b's
+arc at z_mb):
+* `Cone z u w` is the cone from `u` counterclockwise to `w`, and `corner_inside_cone` needs `cross u w > 0` with c₀
+  tangent to u.
+* The Y frame is `swapC` (ξ ↔ η), a reflection, so `cross (swapC x) (swapC y) = -cross x y`. The counterclockwise
+  order of the two corner rays therefore reverses: from ρ_m to ρ_a on the P side, from ρ_a to ρ_m on the Y side
+  (`hex_corners_open` .2.2.1 is `cross (swap c_a - swap z_am) (swap c_m - swap z_am) > 0`).
+* The arc tangent to the ρ_a ray is a's arc (N 9.1: "a's two arcs leave z_am ... along l_a"), and the arc tangent to
+  ρ_m is m's. So c₀ = a's arc at z_am on the Y side, and likewise c₀ = m's arc at z_mb.
+
+The sector (ρ_a, ρ_m) of N 11.4 is the same set in both frames; only the labelling of which arc comes first changes.
+**Correct.**
+
+### 12.2 `hfillD` composed (FillD.lean)
+
+`hfillD_cone_P` / `_Y` conclude exactly `lemmaT`'s hypothesis `(inside F ∩ inside D).Nonempty`, from `hA1`, `hA2`,
+injective paths γA, γa, γc, c₈ with ranges E6, E0, E1, E8 ∪ E5, and C1Start data:
+* A1 and A3 along the cone edge u (P side; w on the Y side), i.e. m has a cusp;
+* a's fill arc along w (u on the Y side);
+* a's chain arc along -(its tangent), i.e. a is smooth;
+* `huw`, and `hF`/`hK`: the fill lies in a set inside the corner cone.
+
+**(a) Faithfulness; the reading "sector next to α₂(a) belongs to int J_am" as "E1 outside D".**
+* **N 11.4 l. 938-944 argues:** the chain fill lies in int J_am, so the sector next to α₂(a) on the ρ_m side is in
+  int J_am. The sector (ρ_a, ρ_m) is on the other side of A1, hence in D or int J_mb, and int J_mb is excluded at
+  z_mb.
+* **The Lean argument:**
+  - D's boundary has a corner at z_am with arcs A1 (ρ_m) and E0 (ρ_a).
+  - E1's relative interior lies on J_ab, while D ⊆ `filledHull J_ab` (`D_subset_filledHull`, from hA1, hA2). The
+    inside of D is open and inside `filledHull (filledHull J_ab) = filledHull J_ab`, so it cannot contain a point of
+    J_ab (every point of J_ab is in the closure of the outside). Hence E1 \ {ends} ⊆ outside D
+    (`relint_E1_outside_D`).
+  - E1 leaves along -ρ_a, strictly outside the closed corner cone. In `corner_third` that is the strict condition
+    `cross vA (-k va) = -k cross vA va < 0`.
+  - So the reflex side of D's corner is outside D and the convex sector (ρ_a, ρ_m) is inside D (`two_arc_third`).
+  - The fill's corner is the same sector (`corner_inside_cone`); a common point gives `hfillD`.
+* **Is the reading right?** As a reading of N's words, not literally: N places the ρ_m-side sector next to α₂(a) in
+  int J_am, and Lean places it (together with the half-plane across ρ_a) outside D. As an argument it is **correct
+  and implies N's conclusion with fewer inputs**. Near z_am on the P side the three sectors are: (ρ_a, ρ_m), the fill
+  corner, in D; (ρ_m, -ρ_a), the chain fill, in int J_am; and (-ρ_a, ρ_a), outside J_ab. The last two make up D's
+  reflex side, and both are outside D. So "E1 outside D" is exactly the statement that D's reflex side is outside D.
+  The Lean route needs neither "the chain fill lies in int J_am" (9.2's step at node [a, m], the source of referee
+  3a's B3) nor the separate exclusion of int J_mb at z_mb, because it locates D directly. **Faithful**; the ledger
+  sentence "This is N 11.4's ... in the form 'outside D'" should say it is an alternative route to N's conclusion,
+  not a restatement.
+* **Hidden hand step.** γc (range E1 = Γ_a^(m)) and c₈ (range E8 ∪ E5) must be paths that are C¹ at z_am.
+  `concat_isArc` / `concat_arc` return an arc with no derivative information. So C1Start for the chain path needs a
+  hand reparametrisation: a C¹ parametrisation of the first fill arc, then the rest (note N2, sec. 4). Correct, but
+  not Lean-closed; see 12.3.
+
+**(b) Satisfiability.** L33's witness (STATUS l. 455-470), checked in exact arithmetic
+(analysis/referee_31/witness_check_sec12.py; parabola as an inscribed polyline):
+* setup: z_ab = 2i, z_am = 0, z_mb = 3+i, S(a) = -2i, S(m) = 2-2i, S(b) = 4-2i; A1 = 0 → 1 → 2-2i; A3 = parabola
+  t + t²i, then 1+i → 3+i;
+* all `PlaneGraph` conditions, hA1, hA2, hfillA;
+* tangent data at 0 (A1, A3 along 1; E0 along i; E1 along -i);
+* the closed fill lies in Cone 0 1 i (the first quadrant);
+* consistency of the conclusions: (0.2, 0.5) ∈ inside F ∩ inside D; E1's relint outside D; the convex sector inside
+  both F and D near 0.
+
+C1Start for the parabola and segments is argued: derivative 1 + 2ti, continuous at 0. **Valid.**
+
+**(c) The excluded case.** In the Y-side parent-cusp pattern (N l. 947-958), a's two arcs leave z_am along the same
+ray ρ_a, m is smooth, and A1 leaves along -ρ_m. `hfillD_cone_*` cannot be instantiated there. Their hypotheses force
+the child-cusp pattern: `dA` and `d₈` put A1 and A3 on the same ray, and `dc` puts E1 on the ray opposite E0's. That
+is false in the parent-cusp pattern, and in `corner_third` the third ray would lie on the boundary of the closed cone
+rather than strictly outside. So the scope is enforced by the hypotheses, not just by the docstring.
+
+The statement "stays hand, via `theta_cusp` and `s₁`, `s₂`" is right with one precision. The local topology
+(`theta_cusp`) is a Lean theorem. What stays hand is:
+* composing it into `hfillD` (the analogue of `hfillD_of_corner` with `theta_cusp`'s faces);
+* the input `s₁`, `s₂` (see 12.3, item A.4).
+
+### 12.3 "Hypothesis-only items" (A-E): mislabels
+
+1. **A.4 "Parent-cusp separation" is not an external LPS fact.** It is NOTES' own argument (N 11.4 l. 949-951: each
+   of α₁(a), α₂(a) lies in its outer triangle, which has a side on l_a, and by strict convexity meets l_a only at z).
+   Only strict convexity is LPS (Thm 5.5, hardened by L12 Thm 4(a), docs/citations_hardening.md C1(b)). The rest is
+   our geometry, with the same status as 9.2's hexagon-to-fill step. "Numerical evidence only (referee 3a test E)" is
+   also inaccurate: NOTES gives the argument above, and test E checks it numerically. Move it to "own hand-proved
+   claims", citing N l. 949-951 and referee 3a sec. 2.3.
+2. **A.2 "C¹ tangent rays [LPS Thm 5.5 + L10 Thm 5]" mixes the two kinds.** C¹ (and C1Start) is LPS (hardened by L12).
+   The *rays* are our claims: the orientation toward the apex (N 9.1, from each arc lying in its outer triangle), and
+   the child-/parent-cusp patterns (smooth vs cusp: which arcs share a ray and which are opposite, N 9.1 from Theorem
+   5). These are exactly the tangent data `dA`, `d₈`, `da`, `dc` of `hfillD_cone_*` and `e₁`, `e₂` of `theta_cusp`.
+   Split the item: "C¹ arcs: LPS Thm 5.5 / L12" and "tangent rays and their pattern: N 9.1, (H-L'), own".
+3. **A.1 and A.3: LPS statements whose published proofs are incomplete, so our own proofs carry them.**
+   docs/citations_hardening.md:
+   * C1(b): Thm 5.5 "depends on Thm 5.4, which uses unproved Prop. 4.5"; cross-linked to L12.
+   * C1(d): Thm 7.1 "topology asserted, not argued"; "new proof" in L13, Prop. K.
+
+   The labels "[LPS Thm 5.5 / Def 5.6]" and "F ⊆ Z [LPS Thm 7.1, L8 (E3)]" should add "proof: L12 / L13 (LPS's is
+   incomplete)". The reader of A otherwise believes these are published, refereed facts.
+4. **D.2 "`hfillD`: composed in Lean ... from groups A and B, plus hA1, hA2"** omits one hand step: the C1Start
+   parametrisations of the chain paths γc (E1 = Γ_a^(m)) and c₈ (A3 then α₁(b)). Lean's C1 output (`concat_isArc`)
+   has no derivative information (12.2 (a), note N2). The same applies to every use of `theta_*` / `theta_cusp` /
+   corner theorems with a chain arc as one of the arcs. Add it to D or E as "parametrisation: hand".
+5. **B.4 "`step` `strip` [(B1)]" under "certified in L11 / (G2c-side)":** (B1) is L10's own exact algebra (N 11.1,
+   "[proved]", l. 813-817), not an L11 certificate. Minor; relabel as "L10 11.1, proved".
+6. **E.3 "`lemmaT` `G.arc 2, 3` (Theorem 1: the seam is simple)" under "bookkeeping, definitional":** this is a
+   theorem (L10 Thm 1 (c)-(d), the seam is a 1-Lipschitz graph), hand-proved and partly in L8. It is not bookkeeping.
+   Minor; relabel as "hand-proved, L10 Thm 1".
+
+I found no item listed as an own claim that is really external.
+
+"Fully closed in Lean, given the inputs above" is accurate for the five listed items, once item 4 is added to the
+inputs.
+
+### 12.4 Summary
+
+| item | verdict |
+|---|---|
+| f45dc5f corner compositions | identical to R31's; Y-side label swap correct (swap reverses orientation; a's arc is the ρ_a arc) |
+| (a) FillD faithfulness | faithful; "E1 outside D" is a valid alternative route to N 11.4's conclusion (needs fewer inputs); hidden hand step: C1Start of chain paths |
+| (b) FillD witness | valid (exact check) |
+| (c) excluded parent-cusp case | correctly excluded, enforced by the hypotheses; `theta_cusp` is Lean, the composition and `s₁`/`s₂` are hand |
+| A-E labels | 2 substantive mislabels (A.4 own claim filed as LPS; A.2 mixes LPS C¹ with own ray data), 1 missing hand step (D.2 parametrisation), 3 minor (A.1/A.3 provenance, B.4, E.3) |
