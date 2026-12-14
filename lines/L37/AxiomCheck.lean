@@ -24,3 +24,12 @@ import L37LPS
 #print axioms L37.closure_gamma3_downClosed
 #print axioms L37.gammaSubTarget_upClosed
 #print axioms L37.hessMat_isSymm_of_diff
+-- band packing membership: Ford circles
+#print axioms L37.ford_mem
+#print axioms L37.ford_mem_bandPacking
+#print axioms L37.ford_C1a
+#print axioms L37.ford_soddy
+#print axioms L37.unit_soddy
+#print axioms L37.unit_mem
+#print axioms L37.farey_split
+#print axioms L37.sphere_inter_sphere

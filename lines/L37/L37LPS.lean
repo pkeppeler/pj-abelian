@@ -5,3 +5,5 @@ import L37LPS.Prop28Aux
 import L37LPS.Prop28
 import L37LPS.Prop28Main
 import L37LPS.Prop28Gamma
+import L37LPS.Ford
+import L37LPS.FordC1a

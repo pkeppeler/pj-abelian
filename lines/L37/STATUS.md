@@ -34,6 +34,14 @@ LPS Annals = Levine-Pegden-Smart, "The Apollonian structure of integer superharm
 | `prop28_key`, `second_order_of_isLocalMin`, `volume_image_null` | the steps of LPS's proof (below) | none |
 | `gamma3_downClosed`, `closure_gamma3_downClosed` | (G1) for Γ₃ and its closure | none |
 
+| `ford_mem`, `ford_mem_bandPacking` | For `k : ℤ`, `q : ℕ`, `q ≥ 1`, `gcd(p, q) = 1`: `fordR (2k) 1 p q ∈ B_k` and `fordR (2k+2) (−1) p q ∈ B_k`. Here `fordR L s p q = circ (L + s/q², 2p/q) (1/q²)` is the Ford circle tangent to `x = L` at `(L, 2p/q)` from side `s` | none |
+| `ford_C1a` | (a1) and (a2) for those Ford circles: `mC (2k + 1/q², 2p/q) (1/q²)` and `mC (2k + 2 − 1/q², 2p/q) (1/q²)` are in `Gamma3` and not in `symInterior Gamma3` | `AnnalsThm12` |
+| `ford_soddy`, `unit_soddy`, `unit_mem`, `farey_split`, `sphere_inter_sphere`, `tangentAt_*` | Proof steps. The mediant Ford circle is a Soddy circle of (line, Farey neighbours). The unit circles `(2k+1, 2n)` are reached from the generator. Every reduced `p/q` with `q ≥ 2` splits as a mediant (Bezout) | none |
+
+`ford_mem` is a non-vacuity check on `bandPacking`. Starting from the generating triple, the `IsSoddy`
+constructor produces every Ford circle of the strip, and each step comes with an explicit witness of all six
+tangency points.
+
 **Definitions used by Prop. 2.8** (`Prop28.lean`). A referee must check these against L9 NOTES 2.1, and L35 should adopt
 or match them.
 - `hessMat f x i j = D²f(x)(e i, e j)`, `e = (1, I)`.
