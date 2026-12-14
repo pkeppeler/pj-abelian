@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:09Z (L33 de72397 and dd57731 merged; R30 sec. 19; rerun rr147)
+- CI 49375207445 on de72397 passed (553 declared, 234 listed); merged at a83007c. CI 49378155042 on dd57731 passed (564 declared, 244 listed, standard axioms only); merged.
+- R30 sec. 19 (9c4a8cf):
+  - The sec. 18 fixes are confirmed. warc_off_wseg, wallB1 and wallOffWall prove exactly the dropped (b) fields, and every former use now goes through them. So three certificate inputs left the trust base.
+  - stepGraph_ball (A.8 for the built step graphs) is correct, with exact epsY k <= 5.04 lam^k on the real configuration.
+  - QSeamBound.fle is faithful to (E3), weaker than it, and satisfiable. epsY_tendsto uses only the A.7 decay hypotheses.
+  - hYball, like hYO, matches once G0.v 0 = 0.
+- Rerun rr147 of witness_check_sec19.py: identical, 5 PASS.
+- Remaining in the modelling package: the P-side parametrized-wall refactor, G0, the matches, hQ and lemmaG_Q. The README waits for the full package.
+
 ## 2026-12-14 19:48Z (container restart; c(3500) spot check stopped)
 - **The container restarted at about 19:40Z.** It killed rr131, my from-scratch recomputation of c(3500) with hs.c through verify_data.sh, after about 5 h with no output. hs scan writes nothing until it finishes, so nothing was saved. It also stopped my CI waiter, which I restarted.
 - This was the third failed attempt at this spot check: a 7000 s timeout, the 14:42Z restart, and now this. I am **not** restarting it as-is. c(W) for W = 3003..3500 remains L28's own computation. Its 203-width overlap (2800..3002) with earlier rows agrees, and my reruns at smaller widths matched. But I have not reproduced c(3500) itself, and no claim should say I have.
