@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 10:41Z (L31 00cf183, merged): roof vs plateau in deficit-row terms
+
+- [measured; W = 1716 and 2254 thin, 1268 fat; two off-axis columns each] Inside v's Y0 region, v has dyy = 2 on rows b onward; u has dyy (1, 1) on rows (b, b+1) when thin and (1, 2) when fat. Thin = a double deficit line off the axis, fat = a single one.
+- [proved, bookkeeping] where v has no defect, dyy(u - v) = n_u - n_v, so a double line turns the +1 slope into -1 (roof) and a single one into 0 (plateau). The split happens within about 5 columns of the axis.
+- Ruled out: the axis plateau length does not decide thin vs fat (2254 thin with 373 rows, 1268 fat with 158).
+- Exploratory only (cases already seen): for L = pd_cand - b < 0, h >= -L-1 in 11/11, equality in 6.
+- B's ends: no candidate computable from v alone was found; nothing is pre-registered; the roof-end idea is kept as a consistency check, not a prediction.
+- Open: why the least fill puts 1 or 2 deficit rows there.
+
 ## 2026-12-14 10:38Z (L31 4c34f5d, merged): pre-registered column prediction FAILS
 
 - Prediction (abfd977, merged on integration before the run): a thin band B spans the central (-1, 2, 0) patch's columns over rows b and b+1.
