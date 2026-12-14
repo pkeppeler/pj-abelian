@@ -7,10 +7,13 @@ line's session, 2026-12-14). This line writes only under `lines/L34/`. L1 and L1
 
 * `qid34.c`: L14's `qidc.c` plus a built-in certificate, a streamed seed, a 2-byte burning test and wider indices.
   Byte-identical to L14 `qidc` on every test so far, at about half the peak memory (sec. 2).
+* Exploratory checks on the c(W) word are in (sec. 6): no sign of a substitution with a small inflation factor; no
+  power at eps.
 * Open measurements (running, not yet in these notes): synchronous-sweep counts at 14400 to 24000; contention of
-  several serial solvers on one box; cost of stepping c(W) to c(W+1); exploratory checks on the c(W) word.
-* Not started: tiled multicore toppler, 16-bit layout, streamed seed builder, verifier spec for a referee session,
-  pre-registration for the self-similarity test.
+  several serial solvers on one box; cost of stepping c(W) to c(W+1).
+* Written, waiting for a referee session: `VERIFIER_SPEC.md`.
+* Not started: tiled multicore toppler, 16-bit layout, streamed seed builder, pre-registration for the
+  self-similarity test.
 
 ## 1. Decisions [decided]
 
@@ -114,3 +117,36 @@ A scratch OpenMP sweep toppler, byte-identical to `qidc` in final configuration 
 * With a base of 200 or more the window sits near W = 94,000 to 100,000. From scratch that is 100,000 to 200,000
   core-hours. It is feasible only if a W to W+1 step (L16 Lemma M) is far cheaper than a fresh solve.
 * The half-strip route (`lines/L16/hs.c`) needs about 0.34 W^2 cells against 0.375 W^2 for the quarter grid.
+
+## 6. Exploratory checks on the c(W) word [post hoc, not pre-registered; files in `prior/`]
+
+Question: is a substitution with inflation in K = Q(tau) plausible enough to pay for the window test of sec. 5?
+
+* **Arithmetic [PARI, bnfcertify].** K has one real place, discriminant -431, class number 1, unit rank 1.
+  eps = 470.9172 has minimal polynomial x^3 - 471 x^2 + 39 x - 1 and conjugate modulus 0.0461.
+  * O_K has 909 Pisot integers below 3000 and **30 below 100**, none of them a unit. The smallest is 2 tau + 1 =
+    4.4296 (norm 4). 25 of the 30 are units outside the primes above 2 and 7.
+  * tau and lambda are ratios of Pisot integers: 7.5959 = tau (2 tau + 1), 13.0255 = lambda pi_7 with pi_7 = 25.051.
+  * No earlier line tested non-unit Pisot inflation factors: L31 RECURSION 3.5 covered lambda, mu, tau and their
+    inverses, 2 tau and the powers of eps; L28 K7 covered tau, 1/lambda and eps.
+* **Factor complexity [measured, W in 200..3800].** p(n) for u: 5, 11, 19, 31, 47, 65, 87, 119 at n = 2, 4, ..., 16
+  (trustworthy to n of about 12). A quadratic fits (rms 1.2), a line does not (rms 8.7). Polygon codings of the
+  (h, beta) torus rotation behave the same way; Tribonacci and a substitution with inflation 2 tau + 1 stay linear.
+* **Repetition [measured].** The longest repeated factor of u has length 142 (at W = 848 and 1234). Only 3.8% of
+  factors of length 100 recur, and none of length 200. Polygon torus nulls recur more (63% at length 100), the
+  substitution words almost always.
+* **Dilation scan [measured].** For s from 1.2 to 700: do two base positions with the same local context give the
+  same block near s times their position? No signal at any Pisot integer of K, at 1/lambda or at 1/lambda^2. The
+  calibration substitutions give z-scores of +44 to +118 at their inflation factors.
+  * Power: a substitution with inflation up to about 40 and letters fixed by a context of radius up to 6 would be
+    unmissable; from 45 to 135 only a strong exact effect would show; above about 210 nothing would.
+  * The peaks u does have sit at Moebius images of h, (a + b h)/(3 - 4 h), and at odd integers. Rotation nulls show
+    the same peaks. That is the known rotation-plus-parity structure, not self-similarity.
+* **At eps.** The seven level-1 slots in W <= 3800 share no long block beyond chance (longest common factor 59 for
+  same-letter pairs, 62 for different-letter pairs, 65.5 for random controls). Only an exact few-letter block
+  substitution acting on u itself would have shown.
+* **Reading [inferred].** u looks like a coding of the rotation by h with parity plus defects that do not recur. The
+  prior for a substitution with a small inflation factor in K is down sharply. For eps it is unchanged: these data
+  cannot see it. A substitution on a large alphabet could also mimic quadratic complexity at n <= 16.
+* **Data point to recheck.** c(3118) = 2124 and c(3119) = 2126 in `lines/L28/data/c_W.tsv`: the only increment of 2
+  in 1..3800. L16 reported increments of 0 or 1 on 1..3000. An independent solve is running.

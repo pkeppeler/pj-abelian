@@ -1,0 +1,24 @@
+chance calibration (tolerance 0.0006 relative): fraction of random s in [2,20] having a relation s(c+dh)=a+bh with max|coef| <= H*:  H*<=1: 0.002 H*<=2: 0.013 H*<=3: 0.061 H*<=4: 0.165 H*<=5: 0.367 H*<=6: 0.543
+u: refined peaks (mean T over valid m, 9-point smoothed), background median T, mean S_same, and the lowest-height relation within tolerance
+   s =   9.60924  T = +0.0409 (background +0.0035; S_same 0.166)   (4 + -2 h)/(3 + -4 h) = 9.61040  height 4
+   s =   4.96775  T = +0.0309 (background +0.0002; S_same 0.165)   (0 + 2 h)/(3 + -4 h) = 4.96624  height 4
+   s =   5.96590  T = +0.0304 (background +0.0018; S_same 0.170)   (3 + -2 h)/(3 + -4 h) = 5.96624  height 4
+   s =  19.56069  T = +0.0516 (background +0.0032; S_same 0.159)   none with |coef| <= 8
+   s =   3.64488  T = +0.0293 (background -0.0002; S_same 0.169)   (1 + 0 h)/(3 + -4 h) = 3.64416  height 4
+   s =   7.20034  T = +0.0302 (background +0.0135; S_same 0.175)   (-5 + -8 h)/(4 + -8 h) = 7.20186  height 8
+   s =   2.32234  T = +0.0290 (background +0.0003; S_same 0.160)   (2 + -2 h)/(3 + -4 h) = 2.32208  height 4
+   s =  11.30698  T = +0.0372 (background +0.0157; S_same 0.175)   none with |coef| <= 8
+   s =  12.25935  T = +0.0321 (background +0.0056; S_same 0.169)   (2 + 2 h)/(3 + -4 h) = 12.25456  height 4
+   s =   4.10308  T = +0.0211 (background +0.0103; S_same 0.170)   (1 + -2 h)/(4 + -6 h) = 4.10482  height 6
+sturm: refined peaks (mean T over valid m, 9-point smoothed), background median T, mean S_same, and the lowest-height relation within tolerance
+   s =   7.20804  T = +0.1198 (background +0.0525; S_same 0.036)   (-1 + 1 h)/(2 + -3 h) = 7.20964  height 3
+   s =  15.42164  T = +0.1170 (background +0.0508; S_same 0.038)   (0 + -1 h)/(2 + -3 h) = 15.41929  height 3
+   s =  29.83542  T = +0.1267 (background +0.0524; S_same 0.039)   (-2 + 1 h)/(2 + -3 h) = 29.83858  height 3
+   s =   8.21069  T = +0.0726 (background +0.0316; S_same 0.078)   (1 + -2 h)/(2 + -3 h) = 8.20964  height 3
+   s =  14.41652  T = +0.0704 (background +0.0272; S_same 0.074)   (-2 + 2 h)/(2 + -3 h) = 14.41929  height 3
+torusA: refined peaks (mean T over valid m, 9-point smoothed), background median T, mean S_same, and the lowest-height relation within tolerance
+   s =   7.21220  T = +0.0518 (background +0.0105; S_same 0.160)   (-1 + 1 h)/(2 + -3 h) = 7.20964  height 3
+   s =  15.41754  T = +0.0617 (background +0.0159; S_same 0.126)   (0 + -1 h)/(2 + -3 h) = 15.41929  height 3
+   s =  14.42012  T = +0.0533 (background +0.0131; S_same 0.159)   (-2 + 2 h)/(2 + -3 h) = 14.41929  height 3
+   s =  11.49987  T = +0.0523 (background +0.0210; S_same 0.151)   (-4 + -1 h)/(3 + -5 h) = 11.50262  height 5
+   s =   4.70814  T = +0.0289 (background -0.0002; S_same 0.170)   (3 + 0 h)/(2 + -2 h) = 4.70805  height 3

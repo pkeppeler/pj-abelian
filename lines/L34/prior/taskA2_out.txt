@@ -1,0 +1,75 @@
+PARI stack size set to 400000000 bytes, maximum size set to 400003072
+pi_a = 123.9920650572  minpoly x^3 - 124*x^2 + x - 2  norm 2  = 11/2*x^2 + 27/2*x + 13
+pi_b = 45.67253382386  minpoly x^3 - 46*x^2 + 15*x - 2  norm 2  = 2*x^2 + 5*x + 5
+pi_c = 78.31953123340  minpoly x^3 - 78*x^2 - 25*x - 2  norm 2  = 7/2*x^2 + 17/2*x + 8
+pi_7 = 25.05107282866  minpoly x^3 - 25*x^2 - x - 7  norm 7  = x^2 + 3*x + 3
+pi_7' = 131.5879896381  minpoly x^3 - 131*x^2 - 77*x - 49  norm 49  = 6*x^2 + 14*x + 13
+
+S-units below 140 in generators:
+     4.42961  (p_b^2)  = eps^-1 pi_b^2
+     7.59592  (p_b p_c)  = eps^-1 pi_b pi_c
+     8.59592  (p_a^3)  = eps^-2 pi_a^3
+    12.02554  (p_a p_b)  = eps^-1 pi_a pi_b
+    13.02554  (p_c^2)  = eps^-1 pi_c^2
+    19.62146  (p_b^4)  = eps^-2 pi_b^4
+    20.62146  (p_a p_c)  = eps^-1 pi_a pi_c
+    25.05107  (q7)  = pi_7
+    32.64700  (p_a^2)  = eps^-1 pi_a^2
+    33.64700  (p_b^3 p_c)  = eps^-2 pi_b^3 pi_c
+    38.07661  (p_a^3 p_b^2)  = eps^-3 pi_a^3 pi_b^2
+    41.24292  (p_a^2 p_b p_c^2)  = eps^-3 pi_a^2 pi_b pi_c^2
+    44.67253  (p_a p_c^4)  = eps^-3 pi_a pi_c^4
+    45.67253  (p_b)  = pi_b
+    53.26846  (p_a p_b^3)  = eps^-2 pi_a pi_b^3
+    57.69807  (p_b^2 p_c^2)  = eps^-2 pi_b^2 pi_c^2
+    65.29399  (p_a^3 p_b p_c)  = eps^-3 pi_a^3 pi_b pi_c
+    70.72361  (p_a^2 p_c^3)  = eps^-3 pi_a^2 pi_c^3
+    73.88992  (p_a^6)  = eps^-4 pi_a^6
+    78.31953  (p_c)  = pi_c
+    79.31953  (p_a^2 p_b q7)  = eps^-2 pi_a^2 pi_b pi_7
+    85.91546  (p_a p_c^2 q7)  = eps^-2 pi_a pi_c^2 pi_7
+    86.91546  (p_b^6)  = eps^-3 pi_b^6
+    91.34507  (p_a p_b^2 p_c)  = eps^-2 pi_a pi_b^2 pi_c
+    98.94099  (p_b p_c^3)  = eps^-2 pi_b pi_c^3
+   103.37060  (p_a^4 p_b)  = eps^-3 pi_a^4 pi_b
+   104.37060  (p_c q7^2)  = eps^-1 pi_c pi_7^2
+   110.96653  (p_b^2 q7)  = eps^-1 pi_b^2 pi_7
+   111.96653  (p_a^3 p_c^2)  = eps^-3 pi_a^3 pi_c^2
+   123.99207  (p_a)  = pi_a
+   131.58799  (q7')  = pi_7'
+   136.01760  (p_a^2 p_c q7)  = eps^-2 pi_a^2 pi_c pi_7
+
+identities (PARI exact, 1 = true):
+  pi_c == tau*pi_b                                        1
+  pi_a*pi_b*pi_c == 2*eps^2                               1
+  pi_7*pi_7' == 7*eps                                     1
+  alpha(4.4296)  == mu*pi_7   (= pi_b^2/eps)              1
+  alpha(7.5959)  == tau*mu*pi_7 (= pi_b pi_c/eps)         1
+  alpha(13.0255) == lambda*pi_7 (= pi_c^2/eps)            1
+  alpha(4.4296)*eps == pi_b^2                             1
+  alpha(12.0255) == alpha(13.0255) - 1                    1
+  alpha(8.5959) == alpha(7.5959) + 1                      1
+  alpha(4.4296) == sigma + 1 = 2 tau + 1                  1
+  alpha(7.5959) == tau*(2 tau+1)                          1
+  alpha(13.0255) == tau^2*(2 tau+1)                       1
+  pi_7 == (2 tau+1)*K, K = tau^2+tau+1                    1
+  1/lambda = 1.92322772988453921701574821053344676156083483379503892066455  1/lambda^2 = 3.69880490099683814088768080279894229618715805318686915674970  1/mu = K = 5.65536524879987421996633482593963845338872216527227271077361
+  2tau+1 minpoly x^3 - 4*x^2 - x - 4  conj modulus 0.950270309610694455531978619365575724786848484531890358691520
+
+integer multiples n*g^k (g = 1/lambda, tau, K=1/mu, 1/tau, lambda, mu), k=1..12: Pisot-integer possible iff the least n making it integral has n*|conj(g)|^k < 1
+  1/lambda  k=1:n=4,n|conj|=3.816 k=2:n=16,n|conj|=14.559 k=3:n=64,n|conj|=55.551 k=4:n=256,n|conj|=211.96 k=5:n=1024,n|conj|=808.757 k=6:n=4096,n|conj|=3085.901  any Pisot for k<=12: False
+  tau       k=1:n=2,n|conj|=1.527 k=2:n=4,n|conj|=2.333 k=3:n=8,n|conj|=3.563 k=4:n=16,n|conj|=5.441 k=5:n=32,n|conj|=8.31 k=6:n=64,n|conj|=12.692  any Pisot for k<=12: False
+  K=1/mu    k=1:n=4,n|conj|=2.225 k=2:n=16,n|conj|=4.951 k=3:n=64,n|conj|=11.017 k=4:n=256,n|conj|=24.513 k=5:n=1024,n|conj|=54.544 k=6:n=4096,n|conj|=121.365  any Pisot for k<=12: False
+  tau^2     k=1:n=4,n|conj|=2.333 k=2:n=16,n|conj|=5.441 k=3:n=64,n|conj|=12.692 k=4:n=256,n|conj|=29.606 k=5:n=1024,n|conj|=69.06 k=6:n=4096,n|conj|=161.091  any Pisot for k<=12: False
+  K/tau     k=1:n=2,n|conj|=1.457 k=2:n=4,n|conj|=2.123 k=3:n=8,n|conj|=3.092 k=4:n=16,n|conj|=4.505 k=5:n=32,n|conj|=6.563 k=6:n=64,n|conj|=9.562  any Pisot for k<=12: False
+  1/tau     k=1:n=2,n|conj|=2.619 k=2:n=4,n|conj|=6.859 k=3:n=8,n|conj|=17.964 k=4:n=16,n|conj|=47.049 k=5:n=32,n|conj|=123.222 k=6:n=64,n|conj|=322.719  any Pisot for k<=12: False
+  lambda    k=1:n=7,n|conj|=7.338 k=2:n=49,n|conj|=53.85 k=3:n=343,n|conj|=395.169 k=4:n=2401,n|conj|=2899.863 k=5:n=16807,n|conj|=21280.012 k=6:n=117649,n|conj|=156158.716  any Pisot for k<=12: False
+  mu        k=1:n=7,n|conj|=12.584 k=2:n=49,n|conj|=158.35 k=3:n=343,n|conj|=1992.636 k=4:n=2401,n|conj|=25074.794 k=5:n=16807,n|conj|=315534.409 k=6:n=117649,n|conj|=3970599.381  any Pisot for k<=12: False
+
+h = 0.681397069933024073611074178235159288760685852888043388257850  beta = 0.188939231200641599306489832987328469685331685286514036800044  beta^2+h^2 = 1/2
+M = Z+Zh+Zbeta: multiplier order O(M) has index 8 in O_K; HNF basis (zk coords, columns): [1, 0, 0; 0, 4, 0; 0, 0, 2]
+   Pisot integers inside O(M): {100: '2/30', 700: '23/208', 3000: '113/909'}  those < 140: [65.294, 66.294, 116.3961, 131.588, 132.588]
+   eps in O(M): 0  2tau in O(M): 0
+M2 = Z/2+Zh+Zbeta: multiplier order O(M) has index 4 in O_K; HNF basis (zk coords, columns): [1, 0, 0; 0, 2, 0; 0, 0, 2]
+   Pisot integers inside O(M): {100: '6/30', 700: '48/208', 3000: '227/909'}  those < 140: [25.0511, 41.2429, 65.294, 66.294, 90.3451, 91.3451, 116.3961, 131.588, 132.588]
+   eps in O(M): 1  2tau in O(M): 0
