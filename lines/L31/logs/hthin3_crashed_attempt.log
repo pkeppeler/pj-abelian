@@ -1,0 +1,16 @@
+W=1268 (238, 0, 864): h = 14 (fat); B = 1962 cells, rows 239..252; patches meeting B 3, unsegmented cells 168; single formula fits all of B: False
+   [wall 0.02 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 1]]
+W=1324 (249, 0, 902): h = 48 (fat); B = 13314 cells, rows 226..297; patches meeting B 15, unsegmented cells 6068; single formula fits all of B: False
+   [wall 0.05 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 2]]
+W=1338 (251, 0, 912): h = 37 (fat); B = 7130 cells, rows 230..288; patches meeting B 12, unsegmented cells 2610; single formula fits all of B: False
+   [wall 0.07 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 3]]
+W=1362 (256, 0, 928): h = 34 (fat); B = 5658 cells, rows 257..290; patches meeting B 3, unsegmented cells 1962; single formula fits all of B: False
+   [wall 0.10 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 4]]
+W=1376 (258, 0, 938): h = 56 (fat); B = 13036 cells, rows 235..314; patches meeting B 18, unsegmented cells 5968; single formula fits all of B: False
+   [wall 0.13 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 5]]
+W=1386 (260, 0, 945): h = 5 (fat); B = 814 cells, rows 261..265; patches meeting B 1, unsegmented cells 6; single formula fits all of B: False
+Traceback (most recent call last):
+  File "/home/user/pj-abelian/lines/L31/hthin3_run.py", line 43, in <module>
+    ow,PAT=seg; ys,xs=np.nonzero(B); ids=ow[B]; met=[int(k) for k in np.unique(ids[ids>=0])]
+                                         ~~^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 954 but size of corresponding boolean axis is 953
