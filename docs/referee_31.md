@@ -23,7 +23,7 @@ lines/L10/NOTES.md on this branch.
 `lemmaT`, `init` and `step` exactly, and 4/4 mutants are caught (sec. 5). The three fixes are to STATUS.md's claims and
 ledger, not to the Lean.
 
-Build: see sec. 6.
+Build: reproduced from a clean copy from source here (52 min, 39/39 standard axioms) and confirmed by CI run 49320276688 for 499bfb6; sec. 6.
 
 ## 1. Definitions (brief item 3)
 
@@ -276,7 +276,12 @@ matching: true set equalities).
 `MATHLIB_CACHE_BASE_URL=https://lakecache.blob.core.windows.net` the Azure mirror serves 0 of the files for Mathlib
 a7bad5ae. The Lean v4.37.0-rc2 toolchain came from the GitHub release tarball (release.lean-lang.org is refused). A
 clean copy (`git archive 499bfb6 lines/L33`, manifest byte-identical to 499bfb6, pins resolved to the two SHAs above) is
-building Mathlib + TauCeti from source on 4 cores, capped at 75 min. Result: pending at the time of this commit; recorded in a follow-up commit.
+building Mathlib + TauCeti from source on 4 cores, capped at 75 min. Result: **success**, 15:25:08-16:17:25 UTC (52 min, under the
+cap): "Build completed successfully (10937 jobs)", BUILD_EXIT=0, all 17 L33Topology modules built; then
+`lake env lean AxiomCheck.lean`: 39/39 `[propext, Classical.choice, Quot.sound]`, AXIOM_EXIT=0, identical to CI and to the
+committed lines/L33/axioms.txt. Log (progress lines dropped): analysis/referee_31/local_build_499bfb6.log. So the build
+check was done both ways: reproduced from source here, and the CI run for the exact SHA is cited above. (The 6 extra
+jobs versus CI are the cache-tool executable that lake builds here.)
 
 Escape-hatch scan over lines/L33/L33Topology at 499bfb6 (`sorry`, `axiom`, `native_decide`, `implemented_by`, `unsafe`,
 `ofReduceBool`, `opaque`, `@[extern`): 0 hits. AxiomCheck.lean lists every top theorem named in the brief (B, C1-C4,

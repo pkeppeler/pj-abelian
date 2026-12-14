@@ -1,0 +1,48 @@
+Mon Dec 14 15:25:08 UTC 2026
+a7bad5ae42e320dcf36ebf887120108d5239c727
+36c3a6a1a733119b5df3dc6028e26d69ecca6a8c
+MANIFEST_UNCHANGED
+Build completed successfully (10937 jobs).
+BUILD_EXIT=0
+Mon Dec 14 16:17:25 UTC 2026
+'L33.theta_curve_inside_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.crosscut_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.isCrosscut_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.local_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.subset_inside_or_subset_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.notMem_filledHull_of_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.meets_inside_of_local_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.eq_inside_of_frontier_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.injective_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.injective_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.concat_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaT.jordan_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaT.lemmaT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.PlaneGraph.crosscut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.crosscut_split_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.radial_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.SectorData.sector_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.SectorData.sector_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.SectorData.sector_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.three_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.theta_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.theta_sectors_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.theta_sectors_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.PlaneGraph.crosscutChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaGStep.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaGInit.init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.nested_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.nested_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaG.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaG.lemmaG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.filledHull_frontier_of_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.filledHull_frontier_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaG.lemmaG_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.depth_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.cover_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.cover_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.cover_limit_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.cells_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM_EXIT=0
+Mon Dec 14 16:17:27 UTC 2026
