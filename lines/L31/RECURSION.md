@@ -944,6 +944,21 @@ Step 1 conjecture S-web [conjecture; stated before any check]:
   patch of another form, or non-neighbour labels counts against it. The claim holds if 100% of runs satisfy it.
   If the share is below 90% in any width, step 1 fails and the route stops (orchestrator's rule: stop early).
 - Script `seamweb.py`, log logs/seamweb.log.
+- Result: step 1 FAILS by its stated scoring, so the route stops here [measured, logs/seamweb.log].
+  - The claim holds for 2/50 runs (606), 13/84 (1000) and 32/127 (1500), i.e. 4-25%, far below the 90% bar.
+  - Main cause, a measurement limit: 45-75% of the diagonal cells are unsegmented (227/302, 294/499, 334/749).
+    The exact segmentation (minseed 40, period <= 12) does not resolve the small, high-q pieces near the seam.
+  - Not only a measurement limit: even among runs whose cells are all segmented, some meet patches outside the
+    three Ford/Farey forms (12 runs). Examples of v-Hessians: (-2/3, 3/4, -1/2), (-8/9, 73/81, -17/27) and
+    (-8/11, 25/33, -5/11); in U, add (2, 0, 0). These are seam pieces of the kind listed in 2.4 ((37/36, 1, -1/6)
+    etc.), not Ford pieces. So "every off-pattern run is one Ford piece or a Farey-neighbour junction" is false
+    on the segmented part.
+  - Positive by-product: the labelled pieces on the diagonal are all P-Ford (p/q = 0/1, 1/2, 1/1, 2/3, 3/2, 5/3,
+    3/4, ...). So the lattice diagonal runs on the P side of the seam at these widths.
+  - Consequence: steps 2-3 (crossing sequence vs S(c), closed-form identity) were not run. A web-term closed form
+    along the seam would first need (i) a segmentation that resolves high-q pieces, and (ii) a catalogue of the
+    non-Ford seam pieces with their own quadratics. Both are outside this time box.
+
 
 ### 2.9 Closing summary of the L31 line (top step and recursion)
 
