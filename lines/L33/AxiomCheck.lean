@@ -194,3 +194,38 @@ import L33Topology
 #print axioms L33.Wall.wall_chain_diam
 #print axioms L33.Wall.wall_chain_contacts
 #print axioms L33.Wall.wall_concat_arc_chain
+-- (B1) strip form and StepHyps.strip; the positive-distance fact behind the box pictures
+#print axioms L33.Wall.xiStar_strict
+#print axioms L33.Wall.whex_strip
+#print axioms L33.Wall.subtree_strip
+#print axioms L33.Wall.strip_of_B1
+#print axioms L33.local_piece
+#print axioms L33.box_sub_ball
+#print axioms L33.hgraph_of_local
+-- the graph of a continuous function is an arc (lemmaT G.arc 2, 3)
+#print axioms L33.isArc_graph
+-- A.2 ray orientation from the corner cone
+#print axioms L33.cross_tangent_nonneg
+#print axioms L33.tangent_toward_apex
+-- left wall (swapH transport of the wall consumers)
+#print axioms L33.Wall.cover_limit_wall_left
+#print axioms L33.Wall.wall_concat_arc_chain_left
+-- A.2 child-cusp / parent-cusp pattern (N 9.1)
+#print axioms L33.child_rays_left
+#print axioms L33.child_rays_right
+#print axioms L33.pattern_left
+#print axioms L33.pattern_right
+#print axioms L33.pattern_sign
+#print axioms L33.Contact.mu_mul
+#print axioms L33.Contact.mu_eq_inv
+#print axioms L33.Contact.lam_eq
+#print axioms L33.Contact.lam_mem
+#print axioms L33.Contact.Q_left
+#print axioms L33.Contact.Q_right
+#print axioms L33.Contact.Q_node
+#print axioms L33.Contact.lam_ratio
+#print axioms L33.Contact.rho0_eq
+#print axioms L33.Contact.rho0_mem
+#print axioms L33.Contact.unit_rho
+#print axioms L33.Contact.pow_two_mul_ge
+#print axioms L33.Contact.lamY_ne_zero
