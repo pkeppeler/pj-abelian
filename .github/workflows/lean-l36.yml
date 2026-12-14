@@ -19,7 +19,7 @@ on:
     branches: ["claude/sleepy-newton-ik980m", "claude/line-L36-identification"]
     # Markdown-only changes (STATUS, NOTES) do not start a build: with cancel-in-progress, a docs push would
     # otherwise cancel the Lean build of the commit before it.
-    paths: ["lines/L36/**", "!lines/L36/**/*.md", ".github/workflows/lean-l36.yml", ".github/scripts/lean_axiom_check.sh"]
+    paths: ["lines/L36/**", "!lines/L36/**/*.md", "lines/L33/**", "!lines/L33/**/*.md", "lines/L35/**", "!lines/L35/**/*.md", ".github/workflows/lean-l36.yml", ".github/scripts/lean_axiom_check.sh"]
   workflow_dispatch:
 
 permissions:
@@ -81,6 +81,18 @@ jobs:
           [ "$t" = "$TAUCETI_PIN" ] || { echo "TauCeti is not at the pin"; exit 1; }
           [ "$m" = "$MATHLIB_PIN" ] || { echo "Mathlib is not at TauCeti's pin"; exit 1; }
           diff .lake/packages/TauCeti/lean-toolchain lean-toolchain
+
+      # L36 requires ../L33 by path, and will require ../L35 (and so viscosity_solns). When viscosity_solns is
+      # among the fetched packages, check its pin and apply L35's guarded one-token fix (lines/L35/ci/patch_vst.sh).
+      - name: viscosity_solns pin and guarded fix (only if L36 depends on it)
+        run: |
+          if [ -d .lake/packages/viscosity_solns ]; then
+            v=$(git -C .lake/packages/viscosity_solns rev-parse HEAD)
+            [ "$v" = "e34fe7ee502d572c7d2933209c46212e4652af89" ] || { echo "viscosity_solns is not at the pin"; exit 1; }
+            bash ../L35/ci/patch_vst.sh
+          else
+            echo "no viscosity_solns dependency yet"
+          fi
 
       - name: Fetch Mathlib cache
         run: lake exe cache get

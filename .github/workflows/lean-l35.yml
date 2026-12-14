@@ -57,7 +57,7 @@ jobs:
       # also fails the axiom check below, because `#print axioms` cannot elaborate it.
       - name: Every theorem in AxiomCheck.lean is declared
         run: |
-          grep -hoE "^[[:space:]]*(private )?(theorem|lemma) [A-Za-z0-9_'.]+" $(find L35Convergence -name '*.lean') \
+          grep -hoE "^[[:space:]]*(private )?(theorem|lemma) [A-Za-z0-9_'.]+" $(find L35Convergence SandpileA -name '*.lean') \
             | awk '{print $NF}' | sed 's/.*\.//' | sort -u > /tmp/declared.txt
           grep -oE "#print axioms (L35|SandpileL8)\.[A-Za-z0-9_'.]+" AxiomCheck.lean | sed 's/.*\.//' | sort -u > /tmp/listed.txt
           echo "declared: $(wc -l < /tmp/declared.txt), listed: $(wc -l < /tmp/listed.txt)"
@@ -65,10 +65,10 @@ jobs:
           if [ -n "$missing" ]; then echo "listed but not declared:"; echo "$missing"; exit 1; fi
           [ -s /tmp/listed.txt ] || { echo "AxiomCheck.lean lists no theorems"; exit 1; }
 
-      - name: Escape-hatch scan (L35 sources)
+      - name: Escape-hatch scan (L35 sources, including the Step A library SandpileA)
         run: |
           if grep -nE "\bsorry\b|^[[:space:]]*axiom[[:space:]]|native_decide|implemented_by|\bunsafe\b|ofReduceBool" \
-               L35Convergence.lean $(find L35Convergence -name '*.lean'); then
+               L35Convergence.lean SandpileA.lean $(find L35Convergence SandpileA -name '*.lean'); then
             echo "escape hatch found in lines/L35"; exit 1
           fi
           echo "L35: no escape hatches"

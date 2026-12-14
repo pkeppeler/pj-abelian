@@ -4,6 +4,54 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:58Z (R32 992b302; RV1 cb471e2): referee reports on the Lean analytic core and on the verifier
+
+- **R32 Parts 2-3, no class A.**
+  - L37: AnnalsThm12 is FAITHFUL to Annals v4 Thm 1.2, and implied clause by clause by Trellis's
+    BandOdometerTheorem @ 45094b2 (read-only). bandPacking is faithful to Annals sec. 1.1; IsSoddy admits exactly
+    the two Soddy circles. B3/B4 (closed by R32 in Lean): bridges between L37's symmetric Gamma3/symInterior and
+    L35's Gamma3/interior, zero_mem_symInterior (C1a2 not vacuous), and C1a1_L35/C1a2_L35.
+  - **B2 (open):** nobody has proved that L37's band circles are exactly Trellis's BandCircle, on paper or in
+    Lean. TRELLIS_CHECK sec. 1.2 relies on it by reading. R32 sees no reason to doubt it. R32's preferred fix (a
+    verbatim port of Trellis definitions) would vendor outside code, so instead:
+    - L37 writes our own Mathlib-only BandCC.lean (curvature-centre encoding) and restates AnnalsThm12 over it;
+    - L8 proves Trellis.BandCircle <-> BandCC at Trellis's pin from an identical copy;
+    - CI diffs the two copies.
+    README trust base now names this link as by reading only. PROOF.md sec. 0 gets a dated note that (a2) is now
+    cited via Trellis.
+  - L36: the 12 ports have identical statements, and A1-A3 are FAITHFUL. A5 needs a 3-line connecting lemma (C7).
+- **RV1 report (docs/referee_V1.md, merged at d7f1a84).** Verifier correct, with the theorem's sources made
+  exact: HLMPPW 0801.3306 Lemma 2.13/2.15, Cor. 2.16, Lemma 4.1. Uniqueness is also in Lean
+  (Grid.sandpile_identity). 95,940 tests, 25/25 mutants caught, no disagreement with the solver. F1: the quarter
+  files (V, E) do not determine H when the middle is a band of 2s (W x H and W x (H-1) both pass), so every
+  result record states W and H. This is true mathematics, not a verifier fault. Orchestrator full rerun (tests,
+  solver agreement, mutants) in progress.
+
+## 2026-12-14 20:53Z (orchestrator rr149/rr150; R32 8142379; L35 50b2871; L36 260f361; L37 5b03cba)
+
+- **RV1's independent verifier works on a real board.** Test suite rerun from a clean copy: 95,912 cases in 18
+  groups, 0 failures (1.5 min). Then at 4800 x 7200:
+  - the potential V was regenerated from scratch (L14 seed, 6 min; qid34, 44 s);
+  - the identity it produced equals the stored lines/L1/data/w4800_h7200.q.2bit.xz cell for cell;
+  - RV1's `verify` PASSes on V with the STORED file as E (checks size, 0..3, e = Lap V, burning test), in
+    0.56 s. sha256(V) = d5e66ab9...2306.
+  This makes "stable + recurrent + Lap V = e" checkable without trusting the solver. RV1's written report is
+  still pending, and the README will not call new sizes "verified" until it is in. A 28800 x 43200 run (rr150,
+  about 3 h) is in progress.
+- **R32 Part 1 (L35 definitions at b872f84): no class A, FAITHFUL.** Gamma3/IsWitness, hess, IsVisc*, un/Hn/rect
+  match PROOF.md, L9 NOTES and CIL. B1 (missing negative witnesses) was closed by R32 in
+  analysis/referee_32/R32NegWitness.lean, and independently by L35 in 50b2871. The vst statements match CIL
+  Thm 3.2 and sec. 2, and the one-token patch cannot change any statement. The Step A port statements are
+  identical to L8's. Minor: IsVisc* do not require Omega open (all uses are rect).
+- **L35 50b2871: comparison principle (PROOF 2.6) proved in Lean, no hypotheses**, plus uniqueness. It goes
+  through a bridge operator to vst's challenge_ishii_lemma, with its own penalisation lemma (CIL Lemma 3.1). The
+  guarded patch script is in. Step A is its own library, SandpileA.
+- **L36 260f361:** L10 Thm 1 (b)-(d) proved in L33's tree model. This discharges L33's SeamInput fields. Also:
+  corner-ray integration (PROOF 4.5 step 2), and the second-order condition at a local max for Lemma V.
+  Planned input H-J (Jensen) is dropped, since vst proves it.
+- **L37 5b03cba:** both Ford circles at every 2p/q are in the Annals band packing (Farey induction), with C1(a)
+  for them and m(C) in closed form.
+
 ## 2026-12-14 20:45Z (L34 40a487f; L37 fc26afb; L35 b872f84; L36 eecdcbf; R32 started)
 
 - **L34 stage-2 pre-registration** for the table extension 4301..4800 (committed 20:44:20Z, merged at 80f7370

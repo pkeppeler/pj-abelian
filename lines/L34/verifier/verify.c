@@ -24,8 +24,9 @@
  * Output: one line on stdout, "PASS ..." or "FAIL ...", with the sha256 of both input files.
  * Exit status: 0 PASS, 1 FAIL, 2 usage or I/O or internal error (also printed as FAIL).
  *
- * Memory: 1 byte per quarter cell + 8 bytes per queue entry (default Wq Hq / 16 + 65536 entries)
- *         + 4 rows of int64. V is streamed with a three-row window.
+ * Memory: 1 byte per quarter cell, plus two frontier arrays of QUEUE_ENTRIES 8-byte indices each
+ *         (default Wq Hq / 32 + 4096 entries, i.e. 0.5 byte per cell reserved; only the part in use is
+ *         touched), plus 4 rows of int64 and two 1 MiB read buffers. V is streamed with a three-row window.
  *
  * Compile-time test variants (the production binary is built with neither):
  *   -DLAP_DUMP   after the size checks, write (Lap V) on the quarter as int64 to stdout and exit.
@@ -419,12 +420,13 @@ short_file:
 #define E_OF(s) ((s) & 3u)
 #define CNT_OF(s) (((s) >> 2) & 7u)
 
-static uint64_t *queue, qcap, qhead, qcount, qmax, nburnt, nrounds;
+static uint64_t *fcur, *fnext;      /* breadth-first frontiers: cells burnt in this level / in the next */
+static uint64_t qcap, ncur, nnext, qmax, nburnt, nrounds, nlevels;
 static int overflow;
 
 /*
- * Quarter cell j loses d unburnt full-grid neighbours. If it can now burn, burn it and queue it;
- * if the queue is full, leave it for the next scan.
+ * Quarter cell j loses d unburnt full-grid neighbours. If it can now burn, burn it and put it on the next
+ * frontier; if that frontier is full, leave it unburnt for the scan in burn() to find.
  */
 static inline void relax(uint64_t j, unsigned d)
 {
@@ -433,13 +435,11 @@ static inline void relax(uint64_t j, unsigned d)
     c -= d;
     s = (s & ~0x1cu) | (c << 2);
     if (!(s & BURNT) && c <= E_OF(s)) {
-        if (qcount < qcap) {
+        if (nnext < qcap) {
             s |= BURNT;
             nburnt++;
-            uint64_t t = qhead + qcount;
-            if (t >= qcap) t -= qcap;
-            queue[t] = j;
-            if (++qcount > qmax) qmax = qcount;
+            fnext[nnext++] = j;
+            if (nnext > qmax) qmax = nnext;
         } else {
             overflow = 1;
         }
@@ -473,18 +473,24 @@ static uint64_t burn(void)
             if ((s & BURNT) || CNT_OF(s) > E_OF(s)) continue;
             st[i] = (uint8_t)(s | BURNT);
             nburnt++;
-            queue[qhead] = i;      /* the queue is empty here and qcap >= 1 */
-            qcount = 1;
+            fcur[0] = i;           /* both frontiers are empty here and qcap >= 1 */
+            ncur = 1;
             if (qmax < 1) qmax = 1;
-            while (qcount) {
-                uint64_t p = queue[qhead];
-                if (++qhead == qcap) qhead = 0;
-                qcount--;
-                uint64_t x = p % Wq, y = p / Wq;
-                if (x > 0) relax(p - 1, 1);
-                if (x + 1 < Wq) relax(p + 1, (wodd && x + 2 == Wq) ? 2 : 1);
-                if (y > 0) relax(p - Wq, 1);
-                if (y + 1 < Hq) relax(p + Wq, (hodd && y + 2 == Hq) ? 2 : 1);
+            while (ncur) {
+                nnext = 0;
+                for (uint64_t k = 0; k < ncur; k++) {
+                    uint64_t p = fcur[k];
+                    uint64_t x = p % Wq, y = p / Wq;
+                    if (x > 0) relax(p - 1, 1);
+                    if (x + 1 < Wq) relax(p + 1, (wodd && x + 2 == Wq) ? 2 : 1);
+                    if (y > 0) relax(p - Wq, 1);
+                    if (y + 1 < Hq) relax(p + Wq, (hodd && y + 2 == Hq) ? 2 : 1);
+                }
+                uint64_t *t = fcur;
+                fcur = fnext;
+                fnext = t;
+                ncur = nnext;
+                nlevels++;
             }
         }
     } while (overflow);
@@ -573,15 +579,17 @@ int main(int argc, char **argv)
     double t2 = now();
 
     /* check 3 */
-    qcap = qwant ? qwant : N / 16 + 65536;
+    qcap = qwant ? qwant : N / 32 + 4096;
     if (qcap > N) qcap = N;
-    if (!(queue = malloc(qcap * 8))) finish(2, "error=out_of_memory(queue)");
+    fcur = malloc(qcap * 8);
+    fnext = malloc(qcap * 8);
+    if (!fcur || !fnext) finish(2, "error=out_of_memory(frontier)");
     uint64_t nb = burn();
     double t3 = now();
     if (verbose)
         fprintf(stderr, "quarter %" PRIu64 " x %" PRIu64 " = %" PRIu64 " cells; load E + check 1: %.2f s; check 2: %.2f s; "
-                "check 3: %.2f s; queue capacity %" PRIu64 ", max used %" PRIu64 ", scan rounds %" PRIu64 "\n",
-                Wq, Hq, N, t1 - t0, t2 - t1, t3 - t2, qcap, qmax, nrounds);
+                "check 3: %.2f s; frontier capacity %" PRIu64 ", max used %" PRIu64 ", levels %" PRIu64 ", scan rounds %" PRIu64 "\n",
+                Wq, Hq, N, t1 - t0, t2 - t1, t3 - t2, qcap, qmax, nlevels, nrounds);
 #ifdef BURN_ONLY
     {
         uint64_t i = 0;
