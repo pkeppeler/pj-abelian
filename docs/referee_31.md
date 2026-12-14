@@ -1101,3 +1101,136 @@ inputs. It belongs there.
 | 2. `stepHyps_Y/_P`, `hband_of_wall`, `hseam_of_axis`, `hY0/hP0_of_region` | faithful; all satisfiable (exact instances); `hc` via S(n) and the region forms are valid alternative routes |
 | 3. `exists_C1_chain` | gives `C1Start` along the same ray (2v); instantiation routine |
 | 4. A-E relabels | all six sec. 12 points fixed; add the positive-distance fact to D's listed inputs |
+
+## 14. L33 c83abe7: (G3) P side (G3.lean, Contact.lean), `hstruct` (A.5), parent-cusp `hfillD` (FillDCusp.lean)
+
+Object: L33 c83abe7 (commits e391140, 4ac5ac4, c83abe7 on top of 8091859).
+
+**Build.** All L33Topology sources at c83abe7, on my 499bfb6 base: "Build completed successfully (10965 jobs)".
+`AxiomCheck.lean`: 131 reports, all `[propext, Classical.choice, Quot.sound]` (analysis/referee_31/l33_c83abe7_build.log,
+l33_c83abe7_axioms.txt). CI run 49358636665 not consulted.
+
+### 14.1 Priority 1: is the real τ configuration a witness for `cover_limit_tau`? Yes (P side), given L11; STATUS's "numerical (G2)" is out of date
+
+`cover_limit_tau` (G3.lean:286-306) takes the hypotheses of `cover_limit` (`hG : ∀ σ, NodeHyps (G σ)`, `hL`, `hR`,
+`hseam`), plus `Valid root` and `hstruct`. Item by item for the real P-side gap G(a, b) at t = τ:
+* **`G σ` as a plane graph (arc, v_inj, meet).**
+  - Arcs: A.1 (LPS Thm 5.5, carried by L12/L13) and C1 (`concat_isArc`) for the chains.
+  - `meet`: closed fills of different nodes meet only at shared contacts. This is L11 NOTES sec. 2.5 **[proved]**,
+    exact modulo the cubic for τ (Bernstein + arb, 704 cells, all s ∈ (0, 1), every depth): (1a) hexagons without a
+    shared contact are disjoint; (1b) parent and child hexagons meet only on their common tangent line; (2) every
+    hexagon lies in the open P side.
+  - L10 9.2's strict-convexity step turns hexagons into closed fills (LPS strict convexity, our argument, proved by
+    hand). Chains add only their accumulation points S(x), which by (2) are on no fill.
+  - `v_inj`: contacts are not seam points, by (2). Distinct Farey pairs give distinct contacts by (1a): a contact lies
+    in the hexagons of its two fills.
+* **`hA1`, `hA2`**: `hA12_P` at S(m) (sec. 13.1). Inputs: Theorem 1, (2), and the positive distance.
+* **`hfillA`**: (G2c) as above, with int fill = `inside F` (A.1).
+* **`hfillD`**: `hfillD_cone_P`. The P side is always child-cusp (N 9.1: positive scale factors). Inputs: A.2 (C¹ and
+  the rays), A.3 (F ⊆ Z), `hex_cone_am`, `exists_C1_chain`.
+* **`hL`, `hR`, `hseam`**: definitions of J_σ (E group). **`Valid root`**: r = 1, dX₀, dY₀ > 0 for a unit interval
+  (L10 Thm 1 (b)).
+* **`hstruct`**: A.5 (14.3).
+
+So the real configuration satisfies every hypothesis, given these named inputs:
+* A.1-A.3;
+* L11 sec. 2.5 (computer-assisted, in the trust base, not Lean);
+* L10 Theorem 1 and Theorem 2 (the latter now re-proved in Lean as `contact_triangle_tau`, 14.4);
+* the hand steps 9.2 (hexagon → fill) and the NodeHyps assembly from the Lean wrappers.
+
+**Answer: no residual gap beyond those named inputs and hand compositions.** STATUS's witness paragraph (l. 800-806)
+says the NodeHyps "rest on (G2), which is numerical only: L10 sec. 6.2, delta_check.py, depth 12". That is wrong for
+the P side. (G2c-side)(1a)(1b)(2) for the P-side hexagons is L11 Theorem P / sec. 2.5, proved at every depth; L10 6.2
+is the older numerical check. It should cite L11 NOTES 2.5 and say "computer-assisted, exact".
+
+What is true: there is no checked *toy* instance. The similar-triangle tree fails `hstruct` for τ-hexagons, and I did
+not try to build a τ-contact polygon instance. Its closed-meet condition would need the triangle version of L11
+(Theorem P, interior-disjointness only) plus an argument for triangles sharing a contact. The real configuration is
+the witness, at the trust level of L11.
+
+Y side and walls: `cover_limit_tau` is P side only. The Y side would use L11 3.7 (interior-disjointness certified)
+with the fill-level (1a)/(1b) via (II) (3.8) and (2) via 4.2, which is a slightly different certificate chain.
+STATUS lists it as not done.
+
+### 14.2 Priority 2: `g3_ball` constants: correct, and nothing is dropped
+
+All bounds are Lean theorems with exact rationals; I checked how they compose against NOTES:
+* `contact_close`: |z_ab - S(a)| ≤ (29/20)(dX + dY) for 1 < t ≤ 43/25. τ ∈ (1.7148059167, 1.7148059168) by `tau_mem`
+  (the cubic, `norm_num`), so τ < 43/25 = 1.72. This is NOTES 7.4 (G3)'s per-node contact bound. NOTES' "contacts
+  within 2.17 (dX + dY) of S(a)" is for subtree contacts; Lean splits it as 29/20 (own S) + 17/24 (own S within the
+  root's seam rectangle) = 2.158 ≤ 2.17.
+* `seamRect_close`: seam points of the node are within (17/24)(dX + dY) of S(a), since 17/24 ≥ 1/√2 and S = ((X+Y)/2,
+  (X-Y)/2) with X, Y in their increment boxes.
+* `hex_close` + `hexP_norm_le`: the hexagon z + s H(r) lies within |z_mb - z_am| of z. All six vertices of H(r) have
+  norm ≤ |hexP 4 - hexP 2| (proved). That is N 8.1's "hexagons within diam(T) of their z_ab", with a triangle side in
+  place of diam(T).
+* `side_close`: |z_mb - z_am| ≤ (259/120)(dX + dY). Proof: z_am is the left child's contact, within (29/20)(dX_L + dY_L)
+  of S(a); z_mb is the right child's contact, within (29/20)(dX_R + dY_R) of S(m); |S(m) - S(a)| ≤ (17/24)(dX + dY);
+  and dX_L + dX_R = dX, dY_L + dY_R = dY (`sX`, `1 - sX`). So (29/20 + 17/24)(dX + dY) = (174 + 85)/120 = 259/120.
+  NOTES 8.2's 4.34 = 2 × 2.17 bounds each contact by the parent's full increments, which counts dX + dY twice. Lean's
+  use of the children's split increments is legitimate.
+* `g3_ball`: a descendant's hexagon point w satisfies |w - S(σ)| ≤ |w - z_d| + |z_d - S_d| + |S_d - S(σ)|
+  ≤ (259/120 + 29/20)(dX_d + dY_d) + (17/24)(dX_σ + dY_σ) ≤ (259 + 174 + 85)/120 (dX_σ + dY_σ) = 259/60. This uses
+  dX_d + dY_d ≤ dX_σ + dY_σ (`node_valid_sub`).
+
+NOTES' 6.51 = 2.17 + 4.34; the exact route gives 4.32. **Right; nothing dropped**: both the fills (via hexagons) and the
+seam piece (17/24 < 259/60) are covered, which is what N 8.2's "G(a, b) lies in the disc" needs.
+
+### 14.3 Priority 3: `hstruct` (A.5): faithful, and correctly an input
+
+`hstruct : ∀ σ, J G σ ⊆ (⋃ q, hex (gNode τ (σ.reverse ++ q) root)) ∪ seamRect (gNode τ σ.reverse root)`.
+* Faithful to N 7.4 (i)-(iii). J_σ = Γ_a^(b) ∪ Γ_b^(a) ∪ S([a_σ, b_σ]).
+  - Γ_a^(b)'s fills fill(a, d_{j+1}, d_j) with d₁ = b, d₂ = m, ... are σ's own fill (q = []), then the left child's
+    ([a, m]), then the left-left child's, and so on: all in σ's subtree. Likewise Γ_b^(a).
+  - The fills lie in their hexagons (A.3), and each hexagon is z + cΛ_P H(r) at the node's positional data (L10 Thms
+    2 and 5, now Lean: `contact_triangle_tau`, `children_contacts`).
+  - The closure points S(a_σ), S(b_σ) and the seam piece lie in the seam rectangle by monotonicity of X and Y
+    (Theorem 1).
+  - The positional data of the real node is `gNode τ` of the root's (N 1.1 mediant rule; `tri_gNode` links it to
+    `sbNode`).
+* Correctly labelled an input. `G σ` is an abstract plane graph, so the link between its edges and the real fills
+  cannot be a Lean theorem without formalising the fills. It is weaker than "J_σ ⊆ subtree fills ∪ seam piece"
+  (hexagons and the rectangle are larger), so not stronger than the hand facts. The "=" in the ledger row (it splits
+  (G3) into its two ingredients) is fair.
+
+### 14.4 Priority 5: re-proved L8 pieces: identical by name
+
+`L33.Contact` (Contact.lean) has 45 declarations. Each is present in lines/L8/SandpileL8/Algebra.lean or Contact.lean
+under the same name, with an identical statement (text up to `:=`, whitespace-normalised; my comparison script found
+45 same, 0 different, 0 missing). That includes `tau`, `tau_mem`, `zPx`, `zPy`, `cT`, `lamP`, the `E_*` identities and
+`contact_triangle_tau`. Seam.lean was checked in sec. 11.1 (8/8).
+
+### 14.5 Priority 4: `hfillD_cusp_cone` (parent-cusp): faithful; witness valid
+
+* Statement (FillDCusp.lean:466-), N 11.4 l. 947-958:
+  - tangents at z_am: A1 = E6 along -(kA vm) (m smooth, A1 on -ρ_m); α₁(a) = E0 along va (ρ_a); α₂(a) = E1 along
+    kc va (same ray, a has a cusp); A3 = c₈ along k₈ vm (ρ_m);
+  - `sE`, `s₂`: near z_am, E0 is on ρ_m's side of l_a and E1 on the other (the local A.4, N l. 949-951);
+  - `hF`, `hK`: the fill lies in its corner cone (`hexY_cone_am`, either orientation via `hor`).
+* The route (as in sec. 12, valid in every pattern): E1 lies outside D (`relint_E1_outside_D`). D's corner at z_am has
+  the rays ρ_a (E0) and -ρ_m (A1). E1 hugs ρ_a from the side opposite ρ_m, i.e. inside the convex sector (-ρ_m, ρ_a),
+  so that sector is outside D and the reflex sector is inside D (`corner_cusp`, cusp windows). The fill corner
+  (ρ_a, ρ_m) lies in the reflex sector, so `hfillD`.
+* N's cyclic order: ρ_a; fill sector; ρ_m; m's patch half-plane; -ρ_m (A1); chain-fill sector = int J_am; back to ρ_a.
+  The Lean picture is the same: the small sector is int J_am plus nothing else, and it is outside D. **Faithful.**
+  This closes the last pattern of `hfillD`, given A.4 (ours) and A.2/A.3.
+* Witness (STATUS l. 541-559), checked exactly (analysis/referee_31/witness_check_sec14.py; parabolas x ± x²i as
+  inscribed polylines):
+  - all `PlaneGraph` conditions, hA1, hA2, hfillA;
+  - tangent data (E0 and E1 along 1; A1 along -i; A3 along i);
+  - sE/s₂ within 1/2 of 0;
+  - the fill lies in the closed first quadrant;
+  - the conclusions: (1/2, 1) is in inside F ∩ inside D; E1 is outside D; the reflex direction and the fill corner
+    near 0 are inside D.
+
+  **Valid.**
+
+### 14.6 Summary
+
+| item | verdict |
+|---|---|
+| 1. `cover_limit_tau` joint satisfiability | the real P-side τ configuration is a witness given A.1-A.3, A.5, L11 sec. 2.5 [proved, computer-assisted], L10 Thms 1-2 and the 9.2 hand step; STATUS's "(G2) numerical only (L10 6.2)" is wrong for the P side and should cite L11 2.5 |
+| 2. `g3_ball` constants | correct: 259/60 = 259/120 + 29/20 + 17/24; the improvement over 6.51 comes from using the children's split increments, nothing dropped; τ ≤ 43/25 holds |
+| 3. `hstruct` (A.5) | faithful to N 7.4 (i)-(iii) with A.3; correctly an input; not stronger than the hand facts |
+| 4. `hfillD_cusp_cone` | faithful to N 11.4 l. 947-958; witness valid (exact) |
+| 5. re-proved L8 pieces | identical by name (Contact 45/45, Seam 8/8) |
