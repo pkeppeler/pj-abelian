@@ -1,0 +1,11 @@
+W=1716: truth b=324 yd=210 pd=453; candidate pd=339; axis plateau predicted rows 324..339 height 114; axis u-v max rows [324 339]
+   x=859 (xc-0): u-v rows 321..329: [111, 112, 113, 114, 114, 114, 114, 114, 114]; u patch at (b,x) Hessian ('-1', '2', '0'); v patch ('-1', '2', '0')
+   x=839 (xc-20): u-v rows 321..329: [111, 112, 113, 114, 114, 113, 112, 111, 111]; u patch at (b,x) Hessian ('-1', '2', '0'); v patch ('-1', '2', '0')
+   x=809 (xc-50): u-v rows 321..329: [111, 112, 113, 114, 114, 113, 112, 111, 110]; u patch at (b,x) Hessian ('-1', '2', '0'); v patch ('-1', '2', '0')
+   x=779 (xc-80): u-v rows 321..329: [111, 112, 113, 114, 114, 113, 112, 111, 110]; u patch at (b,x) Hessian ('-1', '2', '0'); v patch ('-1', '2', '0')
+W=1268: truth b=239 yd=145 pd=490; candidate pd=396; axis plateau predicted rows 239..396 height 94; axis u-v max rows [239 396]
+   x=635 (xc-0): u-v rows 236..244: [91, 92, 93, 94, 94, 94, 94, 94, 94]; u patch at (b,x) Hessian ('-1', '2', '0'); v patch ('-1', '2', '0')
+   x=615 (xc-20): u-v rows 236..244: [91, 92, 93, 94, 94, 94, 94, 94, 94]; u patch at (b,x) Hessian ('-1', '2', '0'); v patch ('-1', '2', '0')
+   x=585 (xc-50): u-v rows 236..244: [91, 92, 93, 94, 94, 94, 94, 94, 94]; u patch at (b,x) Hessian ('-1', '2', '0'); v patch ('-1', '2', '0')
+   x=555 (xc-80): u-v rows 236..244: [91, 92, 93, 94, 94, 94, 94, 94, 94]; u patch at (b,x) Hessian ('-1', '2', '0'); v patch ('-1', '2', '0')
+
