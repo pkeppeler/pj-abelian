@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 06:01Z (orchestrator): rerun queue A stopped at its time limit; status of clean-copy reruns
+
+- Queue A (rr97 to rr115) finished; it was stopped by the 2 h background limit during rr116. Nothing in it is lost: rr116 to rr120 are rerunning as queue B; rr113 (c(W) at 3500), rr122 (L26 K = 1000) and r15_unitU 1500 are still to run.
+- Every committed log in rr97 to rr115 reproduced, except for setup errors of mine, now redone:
+  - test_peel (L29) and gen_catalog 600 (L29): my scratch copy lacked the sandpile and solver folders. Redone: both pass, gen_catalog identical.
+  - r26_mutants (referee 26 on L24 dcz3): I passed the wrong scratch path. Redone: identical.
+  - missing_circles (L32): **a reproducibility gap in the repo, not a result change.** The script reads gencat_7801.txt from the same folder as L29's patch files, but the repo keeps them in data/ and results/. The documented command fails on a clean checkout; with the file copied next to the data the log is identical. Sent to L32 to fix.
+- Benign differences: r27_junction_scope logs carry an extra "exit=N" line from the original wrapper; ef4diam mutants at 551dc9c print RESULT FAIL but exit 0 (fixed in later commits, where they exit 1, as rr112 confirms).
+
 ## 2026-12-14 05:51Z (L29 fb983dc, merged): pre-registered W = 4800 certified-start run lost, no result
 
 - The container was reclaimed at about 04:24Z while the L29 session was idle; the process died with it (no traceback, no OOM). Recorded in lines/L29/results/idfree4800_attempt1.txt.
