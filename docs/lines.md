@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | yTree discharged (c6ea1a2, CI 49310978982 green, merged); checker scope in README; next: wall-side hypotheses wTree/wBelow |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | baa00ce merged (fdef8ca): top-wall hypotheses discharged, non-vacuity table. Feasibility 1610f53: seam theorems are uniqueness statements. Now: Lean witness W (closed form satisfies the laws), then yAbove, lTree/lLeft, wRootOff |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | PROOF.md two halves applied (cd9d18a merged): upper complete on trust base (a1 only); lower conditional on (a2) all circles |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
@@ -68,7 +68,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | 131df0f (prereg d81be0e): H_least refuted (phases pointwise incomparable; majority has larger mean excess 39/39); boundary layer special: 0/38 at 4800, 2/102 at 7801 (exactly the failures), conditional on a post-hoc corrected control (gate C mis-specified); standing by |
-| L33 | session_01Vp5YgXQkg9QrXoAtAqzi4t | claude/line-L33-topology | 55 top theorems on green CI (0029f77, merged 27cb29c): C1-C4, T(iv), cusp case (restated, Lean witness), patch closures, graph sides, C1 interface. R30: faithful, 49/49 then all satisfiable; graph lemma needs P-side mirror. Next: F2 radius (a549b75 local), 11.4 corner sector |
+| L33 | session_01Vp5YgXQkg9QrXoAtAqzi4t | claude/line-L33-topology | 114 top theorems on green CI (8091859, merged 987220a): Lemmas T and G with placements, 11.4 corner sector, hfillD (child-cusp), depth radius from (G3), patch closures, cusp case. R30 secs. 7-13: faithful, all satisfiable. Next: parent-cusp hfillD (e391140 local), then (G3) bounds (P side first) |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | Appendix A and all mentions aligned with README wording (d44b70e, 21 pp); README inconsistencies J3-J5 queued for the README refresh; standing by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | PAUSED (210cada, PIECES.md sec. 6): exact at 300/600; 4800 certified counts; 7801 P2 failed, error grows with W; free input is piece geometry (versions, domains), no candidate law |

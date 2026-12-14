@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 18:18Z (L33 8091859 merged at 987220a; R30 6b77251): group D placements in Lean
+
+* CI run 49355017011 on 8091859: success. 287 declared, 114 listed, no escape hatches, TauCeti 36c3a6a, 10959 jobs,
+  all 114 on standard axioms. Scope clean. Merged by exact SHA.
+* R30 sec. 13: the S(m) box is sound and hgraph holds at S(m) in the real configuration (N 7.4 (iii)); a negative
+  control at S(a) fails as it should. All group D wrappers FAITHFUL and SATISFIABLE (exact instances on the sec. 9
+  toys); stepHyps' hc goes via E8 at S(n) and hY0/hP0 use a region form, both valid alternatives. exists_C1_chain
+  gives the same ray. Rerun rr141: IDENTICAL, 9 PASS, 0 fail.
+* README: the topology bullet, the L33 row and the open-items entry are rewritten for 114 theorems, with the hand
+  inputs grouped (cited LPS facts, our geometric facts, our certified combinatorics) and pointing to STATUS
+  "Hypothesis-only items". Parent-cusp hfillD (e391140) is done locally and awaiting CI; (G3) is being formalized.
+
 ## 2026-12-14 18:18Z (L8 baa00ce merged at fdef8ca; L8 1610f53 feasibility): seam theorems are uniqueness statements
 
 * CI run 49341155657 on baa00ce: success, 4/4 jobs. Scope clean (lines/L8). Merged by exact SHA. 8e49891 discharges
