@@ -156,3 +156,21 @@ import L33Topology
 #print axioms L33.G3.side_close
 #print axioms L33.G3.g3_ball
 #print axioms L33.G3.cover_limit_tau
+-- L10 Theorem 2 Y side (re-proved from L8 ContactY.lean); (G3) generic frame and Y side
+#print axioms L33.Contact.contact_defects_Y
+#print axioms L33.Contact.contact_triangle_Y_tau
+#print axioms L33.G3.Frame.hex_close
+#print axioms L33.G3.Frame.side_close
+#print axioms L33.G3.Frame.g3_ball
+#print axioms L33.G3.Frame.cover_limit
+#print axioms L33.G3.frameP_good
+#print axioms L33.G3.contact_close_Y
+#print axioms L33.G3.children_contacts_Y
+#print axioms L33.G3.frameY_good
+#print axioms L33.G3.g3_ball_Y
+#print axioms L33.G3.cover_limit_tau_Y
+-- (G3) into concat_arc: chain diameters and contact convergence
+#print axioms L33.G3.node_sum_le
+#print axioms L33.G3.Frame.chain_diam
+#print axioms L33.G3.Frame.chain_contacts
+#print axioms L33.G3.Frame.concat_arc_chain
