@@ -1,0 +1,25 @@
+1. dyy (= n_j) of v and u on rows b-3..b+14 at columns xc-k (digit per row; - means negative)
+W=1716 (thin) candidate (323, 0, 1169), b=324
+  xc-  0: dyy v 222211111111111111  dyy u 222111111111111111  rows with u-v = column max: 324..339
+  xc-  1: dyy v 222211111111111111  dyy u 222111111111111111  rows with u-v = column max: 324..339
+  xc-  5: dyy v 222221101111120111  dyy u 222111111111111111  rows with u-v = column max: 324..325
+  xc- 20: dyy v 222222201111121011  dyy u 222112211111012111  rows with u-v = column max: 324..325
+  xc- 60: dyy v 222222222222211102  dyy u 222112222222221011  rows with u-v = column max: 324..325
+  xc-100: dyy v 222222222222222222  dyy u 222222222112222222  rows with u-v = column max: 330..331
+W=2254 (thin) candidate (424, 0, 1536), b=425
+  xc-  0: dyy v 222211111111111111  dyy u 222111111111111111  rows with u-v = column max: 425..797
+  xc-  1: dyy v 222211111111111111  dyy u 222111111111111111  rows with u-v = column max: 425..797
+  xc-  5: dyy v 222221110111121101  dyy u 222112110111112101  rows with u-v = column max: 425..426
+  xc- 20: dyy v 222222210111112101  dyy u 222112220111111201  rows with u-v = column max: 425..426
+  xc- 60: dyy v 222222222222211011  dyy u 222112222222221011  rows with u-v = column max: 425..426
+  xc-100: dyy v 222222222222222222  dyy u 222112222222222222  rows with u-v = column max: 425..426
+W=1268 (fat) candidate (238, 0, 864), b=239
+  xc-  0: dyy v 222211111111111111  dyy u 222111111111111111  rows with u-v = column max: 239..396
+  xc-  1: dyy v 222211111111111111  dyy u 222111111111111111  rows with u-v = column max: 239..396
+  xc-  5: dyy v 222221110111211011  dyy u 222121101111210111  rows with u-v = column max: 239..243
+  xc- 20: dyy v 222222211101121110  dyy u 222122211011121101  rows with u-v = column max: 239..245
+  xc- 60: dyy v 222222222222221111  dyy u 222122222222221110  rows with u-v = column max: 239..253
+  xc-100: dyy v 222222222222222222  dyy u 222222222222222112  rows with u-v = column max: 251..252
+2. v only: r(k) - b, r(k) = first row >= b with dyy v < 2 at column xc-k; value at B's end column
+  W=2254: b=425, B columns 1015..1240 (xc=1128); r-b at x0: 21, at x0-1: 21; half-width/b = 0.266
+  W=2448: b=462, B columns 1087..1362 (xc=1225); r-b at x0: 25, at x0-1: 26; half-width/b = 0.299
