@@ -1,5 +1,11 @@
 # Hardening the cited inputs C1-C3 of lines/L9/PROOF.md (line L13)
 
+> **Note (2026-12-14).** This is L13's working document, kept as written. Where it says an Annals statement is
+> "false" or a proof "invalid" or "broken", read it as: an intermediate statement or proof step that we could not
+> follow as written. No theorem of the paper is in question. The authors have since confirmed real issues with the
+> base cases and one aspect of the adjacency rule, and their Lean formalization, Trellis, contains the corrected
+> proof. We now cite Trellis for the Annals results (README, Proof status). The README's wording is the current one.
+
 Branch `claude/line-L13-citations`. Details, proofs and scripts in `lines/L13/`:
 `C11_extension.md` (C1(e), with C1(d), C1(f) as by-products), `C1f_full_measure.md`, `C1a_hessians.md`,
 `C1a_followup.md` (supersedes parts of `C1a_hessians.md`), `C1bd_C2_C3.md`. All scripts exit nonzero on failure, and all logs are committed.

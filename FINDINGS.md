@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 13:13Z (P1 e19e2f5 merged): paper follows the README refresh; wording fixes from P1's review
+
+P1 brought docs/paper/ in line with fd7de31 (22 pp):
+- Theorem 3 is now stated "given the trust base", and (A1)/(A2) hold via Trellis.
+- Status-table row 20a covers Trellis plus the bridge. Rows 21 to 34 are marked as the second route, not needed.
+- The GAFA rows record their replacements.
+- Appendices A and B follow the README.
+- J4, J5 and K2 are resolved.
+
+Acted on P1's new README items:
+- L2 (overstatement): the README no longer says the Annals results are machine-checked without qualification. It now says the proofs are machine-checked as stated in Trellis, and that only Trellis's five main statements were human-approved (per its formalization.yaml). Its intermediate definitions, and the match to our statements, were checked by reading.
+- L3: the README makes no claim that the bridge covers our own g_C (that identification is certified to 1500 only), so no change.
+- L4: docs/citations_hardening.md still says "false" and "broken". I added a dated note at its top giving the current reading (statements and steps we could not follow, no theorem in question, authors' confirmation, Trellis now cited). The document itself is unchanged.
+- L5 and L6: minor, no change.
+
 ## 2026-12-14 13:11Z (L21 ab588df, L23 0aa1fe2, L24 edb210f, L27 aa0a2b9 merged): Annals re-proof lines paused
 
 Each line committed a consistent state, put a dated STATUS paragraph at the top of its main notes file, and stopped. None had background jobs running. Status files: lines/L21/JC.md, lines/L23/REPORT.md, lines/L24/LAP.md, lines/L27/W2.md.

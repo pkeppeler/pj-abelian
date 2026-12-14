@@ -26,14 +26,18 @@ five kinds of support (details in [Proof status](#proof-status)):
   - the switch-height theorem;
   - the seam algebra, with the seam laws as hypotheses;
   - the seam certificate instances and the cross-family contact checks;
-  - the cited results of Levine, Pegden and Smart's Annals paper, through the authors' own Lean formalization
-    (Trellis) plus 42 bridge theorems that derive the forms we use. A weekly GitHub workflow builds all of it from
-    scratch and checks that only Lean's three standard axioms are used. Its first run passed on 14 Dec 2026.
+  - the proofs of the cited results of Levine, Pegden and Smart's Annals paper, as they are stated in the authors'
+    own Lean formalization (Trellis), plus 42 bridge theorems that derive from them the forms we use. A weekly GitHub
+    workflow builds all of it from scratch and checks that only Lean's three standard axioms are used. Its first run
+    passed on 14 Dec 2026. Per Trellis's own metadata, only its five main statements were fixed and approved by a
+    human before the proofs. Its intermediate definitions, and the match between its statements and ours, were
+    checked by reading (see "Checked by reading" below).
 - **Certified by computer in exact arithmetic (Python):** the remaining seam inequalities.
 - **Written by hand and checked only by AI referee sessions:** the analytic core (the rescaled potentials converge
   to the continuum solution, and that solution is the one we build) and the topology of the tiling assembly. Lean's
   library has no Jordan curve theorem, which the topology needs.
-- **Checked by reading:** that each Lean statement says what our written proof uses it for.
+- **Checked by reading:** that each Lean statement, including the Trellis definitions it uses, says what our
+  written proof uses it for (`lines/L8/TRELLIS_CHECK.md`, audited by a referee session).
 - **Cited textbook results:** the Crandall, Ishii and Lions comparison lemmas, and one fact from geometric measure
   theory, which also has an elementary replacement.
 
