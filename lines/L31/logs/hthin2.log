@@ -1,0 +1,9 @@
+W=1036 (194, 0, 706): h = 2
+   patches of v_inf meeting it: 2 (of 155 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 0 in 0 components (largest 0)
+   band h = 2; band removable set: 202 cells in 1 components
+   largest component of the band removable set B: 202 cells, rows 195..196, columns 468..569 (scaled rows 0.188..0.189, columns 0.452..0.549)
+   patches of v_inf meeting it: 2 (of 155 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+   H_thin record: h = 2, thin = True, one-patch = False
+   [hs.c time used 0.00 h; independent thin events (widths) so far 1: [1036]]
+W=1060 (198, 0, 723): h = 2
+W=1060 (199, 0, 722): h = 3

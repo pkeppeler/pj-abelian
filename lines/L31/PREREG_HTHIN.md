@@ -43,3 +43,14 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
 * Criterion: H_thin fails if any thin event needs more than one patch. If the budget runs out short of 5, the number
   found is reported as falling short.
 * Log: `logs/hthin2.log`.
+
+## Part 2 result so far: H_thin FAILS (first new thin event)
+
+* W = 1036, candidate (194, 0, 706): h = 2; B_h = 202 cells, rows 195..196, columns 468..569, no unsegmented cells.
+  It meets 2 segmented v_inf patches: 200 cells in one, 2 cells in another (row 196, columns 518..519, the two
+  centre columns x = W/2, W/2 + 1). By the pre-registered criterion (all segmented cells in one patch) this thin
+  event is multi-patch, so H_thin fails.
+* Not counted, only noted: the 2 extra cells sit exactly on the mirror axis, so the failure may be a seam artefact of
+  the segmentation. Any reformulation that excludes the axis would be a new hypothesis and needs its own
+  pre-registration.
+* The run continues to the pre-registered stop, for descriptive data; the verdict above does not change.
