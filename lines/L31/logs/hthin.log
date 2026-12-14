@@ -23,3 +23,194 @@ W=1092 candidate (205, 0, 744): max(u - v) = 48, min 0
       patches of v_inf meeting it: 15 (of 140 in the strip); patches with >= 1% of its cells: 9; unsegmented cells 14228 in 44 components (largest 2911)
     H_thin record: h = 113, thin = False, one-patch = False
 W=1170 candidate (220, 0, 797): max(u - v) = 1, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 70538 cells, rows 147..389, columns 247..924 (scaled rows 0.126..0.332, columns 0.211..0.790)
+      patches of v_inf meeting it: 21 (of 192 in the strip); patches with >= 1% of its cells: 16; unsegmented cells 40447 in 61 components (largest 5202)
+    band h = 41; band removable set: 16990 cells in 1 components
+    largest component of the band removable set B: 16990 cells, rows 179..261, columns 252..919 (scaled rows 0.153..0.223, columns 0.215..0.785)
+      patches of v_inf meeting it: 14 (of 192 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 6384 in 58 components (largest 1416)
+    H_thin record: h = 41, thin = False, one-patch = False
+W=1230 candidate (231, 0, 838): max(u - v) = 18, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 11846 cells, rows 210..349, columns 443..788 (scaled rows 0.171..0.284, columns 0.360..0.641)
+      patches of v_inf meeting it: 9 (of 195 in the strip); patches with >= 1% of its cells: 9; unsegmented cells 4234 in 36 components (largest 1017)
+    band h = 33; band removable set: 8496 cells in 1 components
+    largest component of the band removable set B: 8496 cells, rows 210..264, columns 443..788 (scaled rows 0.171..0.215, columns 0.360..0.641)
+      patches of v_inf meeting it: 9 (of 195 in the strip); patches with >= 1% of its cells: 5; unsegmented cells 3466 in 30 components (largest 807)
+    H_thin record: h = 33, thin = False, one-patch = False
+W=1300 candidate (244, 0, 886): max(u - v) = 88, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 36396 cells, rows 245..568, columns 533..768 (scaled rows 0.188..0.437, columns 0.410..0.591)
+      patches of v_inf meeting it: 11 (of 181 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 3151 in 71 components (largest 1151)
+    band h = 22; band removable set: 2932 cells in 1 components
+    largest component of the band removable set B: 2932 cells, rows 245..266, columns 533..768 (scaled rows 0.188..0.205, columns 0.410..0.591)
+      patches of v_inf meeting it: 6 (of 181 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 316 in 26 components (largest 29)
+    H_thin record: h = 22, thin = False, one-patch = False
+W=1384 candidate (260, 0, 943): max(u - v) = 15, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 18914 cells, rows 237..465, columns 499..886 (scaled rows 0.171..0.336, columns 0.361..0.640)
+      patches of v_inf meeting it: 11 (of 198 in the strip); patches with >= 1% of its cells: 7; unsegmented cells 6410 in 64 components (largest 1326)
+    band h = 39; band removable set: 9886 cells in 1 components
+    largest component of the band removable set B: 9886 cells, rows 237..299, columns 499..886 (scaled rows 0.171..0.216, columns 0.361..0.640)
+      patches of v_inf meeting it: 7 (of 198 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 5102 in 26 components (largest 1111)
+    H_thin record: h = 39, thin = False, one-patch = False
+W=1460 candidate (274, 0, 995): max(u - v) = 103, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 16064 cells, rows 275..551, columns 593..868 (scaled rows 0.188..0.377, columns 0.406..0.595)
+      patches of v_inf meeting it: 4 (of 260 in the strip); patches with >= 1% of its cells: 2; unsegmented cells 2082 in 62 components (largest 806)
+    band h = 27; band removable set: 4704 cells in 1 components
+    largest component of the band removable set B: 4704 cells, rows 275..301, columns 593..868 (scaled rows 0.188..0.206, columns 0.406..0.595)
+      patches of v_inf meeting it: 4 (of 260 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 1284 in 30 components (largest 502)
+    H_thin record: h = 27, thin = False, one-patch = False
+W=1500 candidate (282, 0, 1022): max(u - v) = 1, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 43816 cells, rows 257..464, columns 543..958 (scaled rows 0.171..0.309, columns 0.362..0.639)
+      patches of v_inf meeting it: 16 (of 296 in the strip); patches with >= 1% of its cells: 14; unsegmented cells 21652 in 25 components (largest 5914)
+    band h = 48; band removable set: 13416 cells in 1 components
+    largest component of the band removable set B: 13416 cells, rows 257..330, columns 543..958 (scaled rows 0.171..0.220, columns 0.362..0.639)
+      patches of v_inf meeting it: 11 (of 296 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 6910 in 30 components (largest 2319)
+    H_thin record: h = 48, thin = False, one-patch = False
+W=1554 candidate (292, 0, 1059): max(u - v) = 93, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 22552 cells, rows 293..602, columns 669..886 (scaled rows 0.189..0.387, columns 0.431..0.570)
+      patches of v_inf meeting it: 7 (of 318 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 2456 in 33 components (largest 515)
+    band h = 10; band removable set: 1826 cells in 1 components
+    largest component of the band removable set B: 1826 cells, rows 293..302, columns 669..886 (scaled rows 0.189..0.194, columns 0.431..0.570)
+      patches of v_inf meeting it: 2 (of 318 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 154 in 14 components (largest 21)
+    H_thin record: h = 10, thin = False, one-patch = False
+W=1632 candidate (307, 0, 1112): max(u - v) = 4, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 178922 cells, rows 280..690, columns 461..1172 (scaled rows 0.172..0.423, columns 0.282..0.718)
+      patches of v_inf meeting it: 45 (of 270 in the strip); patches with >= 1% of its cells: 13; unsegmented cells 67574 in 113 components (largest 20782)
+    band h = 97; band removable set: 26978 cells in 1 components
+    largest component of the band removable set B: 26978 cells, rows 280..404, columns 528..1105 (scaled rows 0.172..0.248, columns 0.324..0.677)
+      patches of v_inf meeting it: 13 (of 270 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 16504 in 54 components (largest 6022)
+    H_thin record: h = 97, thin = False, one-patch = False
+W=1694 candidate (319, 0, 1154): max(u - v) = 80, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 52530 cells, rows 143..375, columns 374..1321 (scaled rows 0.084..0.221, columns 0.221..0.780)
+      patches of v_inf meeting it: 28 (of 336 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 1716 in 200 components (largest 426)
+    band h = 52; band removable set: 7966 cells in 1 components
+    largest component of the band removable set B: 7966 cells, rows 320..371, columns 646..1049 (scaled rows 0.189..0.219, columns 0.381..0.619)
+      patches of v_inf meeting it: 7 (of 336 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 1684 in 64 components (largest 225)
+    H_thin record: h = 52, thin = False, one-patch = False
+W=1794 candidate (337, 0, 1223): max(u - v) = 82, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 8586 cells, rows 336..385, columns 645..1150 (scaled rows 0.187..0.215, columns 0.360..0.641)
+      patches of v_inf meeting it: 7 (of 366 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 758 in 72 components (largest 48)
+    band h = 48; band removable set: 16726 cells in 1 components
+    largest component of the band removable set B: 16726 cells, rows 306..385, columns 594..1201 (scaled rows 0.171..0.215, columns 0.331..0.669)
+      patches of v_inf meeting it: 19 (of 366 in the strip); patches with >= 1% of its cells: 11; unsegmented cells 4794 in 104 components (largest 650)
+    H_thin record: h = 48, thin = False, one-patch = False
+W=1794 candidate (338, 0, 1222): max(u - v) = 5, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 131718 cells, rows 209..430, columns 376..1419 (scaled rows 0.116..0.240, columns 0.210..0.791)
+      patches of v_inf meeting it: 51 (of 366 in the strip); patches with >= 1% of its cells: 19; unsegmented cells 28860 in 190 components (largest 3532)
+    band h = 77; band removable set: 70416 cells in 1 components
+    largest component of the band removable set B: 70416 cells, rows 261..411, columns 376..1419 (scaled rows 0.145..0.229, columns 0.210..0.791)
+      patches of v_inf meeting it: 25 (of 366 in the strip); patches with >= 1% of its cells: 10; unsegmented cells 14844 in 78 components (largest 2761)
+    H_thin record: h = 77, thin = False, one-patch = False
+W=1870 candidate (352, 0, 1274): max(u - v) = 85, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 4824 cells, rows 353..419, columns 773..1098 (scaled rows 0.189..0.224, columns 0.413..0.587)
+      patches of v_inf meeting it: 3 (of 394 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 220 in 44 components (largest 21)
+    band h = 27; band removable set: 5008 cells in 1 components
+    largest component of the band removable set B: 5008 cells, rows 353..379, columns 773..1098 (scaled rows 0.189..0.203, columns 0.413..0.587)
+      patches of v_inf meeting it: 1 (of 394 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 602 in 48 components (largest 64)
+    H_thin record: h = 27, thin = False, one-patch = False
+W=1932 candidate (363, 0, 1317): max(u - v) = 78, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 357004 cells, rows 364..1165, columns 420..1513 (scaled rows 0.188..0.603, columns 0.217..0.783)
+      patches of v_inf meeting it: 35 (of 424 in the strip); patches with >= 1% of its cells: 4; unsegmented cells 33198 in 202 components (largest 9112)
+    band h = 36; band removable set: 8524 cells in 1 components
+    largest component of the band removable set B: 8524 cells, rows 364..399, columns 784..1149 (scaled rows 0.188..0.207, columns 0.406..0.595)
+      patches of v_inf meeting it: 4 (of 424 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 2792 in 32 components (largest 1088)
+    H_thin record: h = 36, thin = False, one-patch = False
+W=1994 candidate (375, 0, 1359): max(u - v) = 32, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 211038 cells, rows 374..974, columns 717..1278 (scaled rows 0.188..0.488, columns 0.360..0.641)
+      patches of v_inf meeting it: 33 (of 420 in the strip); patches with >= 1% of its cells: 6; unsegmented cells 46292 in 91 components (largest 9625)
+    band h = 58; band removable set: 26010 cells in 1 components
+    largest component of the band removable set B: 26010 cells, rows 340..433, columns 665..1330 (scaled rows 0.171..0.217, columns 0.334..0.667)
+      patches of v_inf meeting it: 20 (of 420 in the strip); patches with >= 1% of its cells: 11; unsegmented cells 11040 in 70 components (largest 1858)
+    H_thin record: h = 58, thin = False, one-patch = False
+W=2002 candidate (377, 0, 1364): max(u - v) = 10, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 74204 cells, rows 169..566, columns 581..1422 (scaled rows 0.084..0.283, columns 0.290..0.710)
+      patches of v_inf meeting it: 18 (of 441 in the strip); patches with >= 1% of its cells: 11; unsegmented cells 14034 in 107 components (largest 2094)
+    band h = 208; band removable set: 230922 cells in 1 components
+    largest component of the band removable set B: 230922 cells, rows 169..585, columns 426..1577 (scaled rows 0.084..0.292, columns 0.213..0.788)
+      patches of v_inf meeting it: 73 (of 441 in the strip); patches with >= 1% of its cells: 13; unsegmented cells 93151 in 180 components (largest 17714)
+    H_thin record: h = 208, thin = False, one-patch = False
+W=2008 candidate (378, 0, 1368): max(u - v) = 126, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 580 cells, rows 376..379, columns 931..1078 (scaled rows 0.187..0.189, columns 0.464..0.537)
+      patches of v_inf meeting it: 1 (of 454 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+    band h = 2; band removable set: 580 cells in 1 components
+    largest component of the band removable set B: 580 cells, rows 376..379, columns 931..1078 (scaled rows 0.187..0.189, columns 0.464..0.537)
+      patches of v_inf meeting it: 1 (of 454 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+    H_thin record: h = 2, thin = True, one-patch = True
+W=2008 candidate (377, 0, 1369): max(u - v) = 128, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 294 cells, rows 378..379, columns 931..1078 (scaled rows 0.188..0.189, columns 0.464..0.537)
+      patches of v_inf meeting it: 1 (of 454 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+    band h = 2; band removable set: 294 cells in 1 components
+    largest component of the band removable set B: 294 cells, rows 378..379, columns 931..1078 (scaled rows 0.188..0.189, columns 0.464..0.537)
+      patches of v_inf meeting it: 1 (of 454 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 0 in 0 components (largest 0)
+    H_thin record: h = 2, thin = True, one-patch = True
+W=2080 candidate (392, 0, 1417): max(u - v) = 78, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 5432 cells, rows 393..461, columns 870..1211 (scaled rows 0.189..0.222, columns 0.418..0.582)
+      patches of v_inf meeting it: 7 (of 372 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 448 in 39 components (largest 130)
+    band h = 25; band removable set: 5264 cells in 1 components
+    largest component of the band removable set B: 5264 cells, rows 393..417, columns 870..1211 (scaled rows 0.189..0.200, columns 0.418..0.582)
+      patches of v_inf meeting it: 5 (of 372 in the strip); patches with >= 1% of its cells: 3; unsegmented cells 394 in 36 components (largest 30)
+    H_thin record: h = 25, thin = False, one-patch = False
+W=2170 candidate (408, 0, 1479): max(u - v) = 159, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 204924 cells, rows 409..1066, columns 802..1369 (scaled rows 0.188..0.491, columns 0.370..0.631)
+      patches of v_inf meeting it: 37 (of 472 in the strip); patches with >= 1% of its cells: 4; unsegmented cells 26121 in 222 components (largest 3975)
+    band h = 46; band removable set: 10212 cells in 1 components
+    largest component of the band removable set B: 10212 cells, rows 409..454, columns 869..1302 (scaled rows 0.188..0.209, columns 0.400..0.600)
+      patches of v_inf meeting it: 10 (of 472 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 2318 in 38 components (largest 723)
+    H_thin record: h = 46, thin = False, one-patch = False
+W=2234 candidate (421, 0, 1522): max(u - v) = 45, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 18308 cells, rows 420..552, columns 805..1430 (scaled rows 0.188..0.247, columns 0.360..0.640)
+      patches of v_inf meeting it: 22 (of 442 in the strip); patches with >= 1% of its cells: 8; unsegmented cells 3820 in 54 components (largest 869)
+    band h = 70; band removable set: 30456 cells in 1 components
+    largest component of the band removable set B: 30456 cells, rows 384..491, columns 763..1472 (scaled rows 0.172..0.220, columns 0.342..0.659)
+      patches of v_inf meeting it: 23 (of 442 in the strip); patches with >= 1% of its cells: 9; unsegmented cells 12726 in 78 components (largest 2074)
+    H_thin record: h = 70, thin = False, one-patch = False
+W=2310 candidate (435, 0, 1574): max(u - v) = 90, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 18128 cells, rows 434..750, columns 868..1443 (scaled rows 0.188..0.325, columns 0.376..0.625)
+      patches of v_inf meeting it: 15 (of 492 in the strip); patches with >= 1% of its cells: 6; unsegmented cells 3380 in 64 components (largest 847)
+    band h = 64; band removable set: 28950 cells in 1 components
+    largest component of the band removable set B: 28950 cells, rows 396..499, columns 832..1479 (scaled rows 0.171..0.216, columns 0.360..0.640)
+      patches of v_inf meeting it: 22 (of 492 in the strip); patches with >= 1% of its cells: 15; unsegmented cells 7544 in 104 components (largest 1270)
+    H_thin record: h = 64, thin = False, one-patch = False
+W=2410 candidate (454, 0, 1642): max(u - v) = 29, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 201078 cells, rows 395..757, columns 667..1744 (scaled rows 0.164..0.314, columns 0.277..0.724)
+      patches of v_inf meeting it: 54 (of 506 in the strip); patches with >= 1% of its cells: 19; unsegmented cells 85159 in 268 components (largest 20514)
+    band h = 84; band removable set: 47236 cells in 1 components
+    largest component of the band removable set B: 47236 cells, rows 394..538, columns 657..1754 (scaled rows 0.163..0.223, columns 0.273..0.728)
+      patches of v_inf meeting it: 40 (of 506 in the strip); patches with >= 1% of its cells: 11; unsegmented cells 15696 in 228 components (largest 1437)
+    H_thin record: h = 84, thin = False, one-patch = False
+W=2502 candidate (471, 0, 1705): max(u - v) = 131, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 73390 cells, rows 472..975, columns 977..1526 (scaled rows 0.189..0.390, columns 0.390..0.610)
+      patches of v_inf meeting it: 18 (of 481 in the strip); patches with >= 1% of its cells: 4; unsegmented cells 9102 in 86 components (largest 3606)
+    band h = 65; band removable set: 19376 cells in 1 components
+    largest component of the band removable set B: 19376 cells, rows 472..536, columns 977..1526 (scaled rows 0.189..0.214, columns 0.390..0.610)
+      patches of v_inf meeting it: 12 (of 481 in the strip); patches with >= 1% of its cells: 7; unsegmented cells 3578 in 48 components (largest 652)
+    H_thin record: h = 65, thin = False, one-patch = False
+W=2950 candidate (556, 0, 2010): max(u - v) = 163, min 0
+    top level set: 1 component(s); largest component removable as a whole: True
+    top level set component T: 30940 cells, rows 557..848, columns 1232..1719 (scaled rows 0.189..0.287, columns 0.418..0.583)
+      patches of v_inf meeting it: 16 (of 602 in the strip); patches with >= 1% of its cells: 5; unsegmented cells 6755 in 59 components (largest 2702)
+    band h = 36; band removable set: 11382 cells in 1 components
+    largest component of the band removable set B: 11382 cells, rows 557..592, columns 1232..1719 (scaled rows 0.189..0.201, columns 0.418..0.583)
+      patches of v_inf meeting it: 12 (of 602 in the strip); patches with >= 1% of its cells: 1; unsegmented cells 1981 in 32 components (largest 676)
+    H_thin record: h = 36, thin = False, one-patch = False
