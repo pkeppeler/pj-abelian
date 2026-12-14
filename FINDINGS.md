@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 18:01Z (L33 01727ae merged at 1bc7299; R30 f3e5095): corner compositions, inventory, hfillD
+
+* CI run 49351718418 on 01727ae: success. 257 declared, 92 listed, no escape hatches, TauCeti 36c3a6a, 10953 jobs,
+  all 92 on standard axioms. Scope clean. Merged by exact SHA.
+* Contents: f45dc5f (fill_corner_mb, fillY_corner_am/_mb), 6892150 (STATUS "Hypothesis-only items" A-E), 01727ae
+  (FillD.lean: two_arc_third, corner_third, jordan_D, D_subset_filledHull, relint_E1_outside_D, hfillD_of_corner,
+  hfillD_cone_P/_Y).
+* R30 sec. 12 (f3e5095): compositions identical to R30's own; Y-side label swap correct (swapC is a reflection).
+  hfillD FAITHFUL by an alternative route ("E1 outside D" instead of the theta-curve at z_am), with fewer inputs;
+  witness valid; the parent-cusp exclusion is enforced by the hypotheses. Label errors in the A-E inventory: A.4
+  (cusp separation) is our own argument, not LPS; A.2 mixed LPS C^1 with our ray data; D.2 omitted the C1Start
+  hand step for chain arcs. Rerun rr140: IDENTICAL, 7 PASS, 0 fail.
+* L33 fixed all five (d295dd9, local) and proved the chain-arc C1 step in Lean (ChainC1.lean: C1Start.trans,
+  exists_C1_chain), so a chain arc inherits its tangent ray from its first fill arc.
+* L33 group D placements composed (776ae30, local): Placement.lean, PlacementT.lean (hA12_P/_Y, stepHyps_Y/_P,
+  hband_of_wall, hseam_of_axis "weaker", hY0/hP0_of_region). Deviation from NOTES: the Lean box for hA1/hA2 sits at
+  S(m), not S(c) with c != m. I asked whether J has arcs through S(m) besides the seam; L33's answer (8091859): J_ab
+  = E0..E5 meets S(m) only in the seam, A1/A2 are the arcs being placed, the other arcs are at positive distance.
+  R30 checks it in sec. 13. Batch (776ae30, d295dd9, 8091859) pushing now.
+
 ## 2026-12-14 17:45Z (L33 1912ce9 merged at ca0e72d; R30 e7e7034): depth radius from (G3), 11.4 corner sector
 
 * CI run 49347926126 on 1912ce9: success. 241 declared, 80 listed, no escape hatches, TauCeti 36c3a6a, 10951 jobs,
