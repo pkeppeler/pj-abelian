@@ -1,5 +1,38 @@
 # L24: the Laplacian of the Annals odometer at subtile junctions (repair of Annals Lemmas 10.2-10.3)
 
+**STATUS (2026-12-14): line PAUSED.** The authors' Lean formalization (Trellis), together with L8's 42 bridge theorems,
+now covers every Annals statement the project's proof uses. Both are built and axiom-checked by a weekly GitHub workflow
+(first run passed 2026-12-14). This re-proof is kept as an independent second route and can be resumed if one is
+wanted. Where L24's items stand:
+- **Proved and refereed (PASS / PASS WITH FIX, fixes applied):**
+  - FD-SG and the Diamond-corner one-owner clause (8.5; R13, R14);
+  - (LE), (SS), (DS) (9, 9.1, 9.2; R15);
+  - Theorem 10.1 step 1 and the 8.7 N ≤ 1 bound (R26);
+  - Lemma 10.4 + 10.4a, Diamond continuation (R25);
+  - the post-Diamond (EF-4) tile part, all k ≥ 2 (14.9, 14.10; R25 PASS);
+  - (R1-base) steps 2–3, data and negatives (14.1, 14.2; R16).
+  - All are conditional on the cited inputs named in each section: FD-ID (L23 11.26, R27), AFF, SHAPE, L23 11.22,
+    DT1/DT2(b), PCHAIN.
+- **Proved, no referee report:**
+  - Lemma 10.5 (Ford continuation);
+  - (B-F, c4 > 0) by route (b): Cases I and II-D outright, Case II-g given PCHAIN steps 1–2 (14.7, 14.7a);
+  - the terminal parity law (PAR) (14.7);
+  - AFF along {A, Y} chains (14.5; R16 checked the k ≥ 2 fix only).
+- **Superseded but correct:** Theorem 10.3, as a route to (N1). The route is now Theorem 10.1 step 1 + PCHAIN + CEN
+  (R25).
+- **Certified only:** (R1-base) itself (to 600, via L21/L26; off the critical path by PCHAIN); the shift laws and Ford
+  wall laws of 12–13 (to 4800).
+- **Open / unfinished:**
+  - the (EF-4) slope part (as at every terminal; L23 11.22 / SINST);
+  - route (a) for (B-F), blocked at (EXCL) (14.6);
+  - the metric shape lemma OCT, probe on hold, verdict "unclear" (14.8);
+  - (T_k) wall touching, Ford–Ford contacts and the wall deficit (13.13; parked);
+  - the Diamond shift law at k = 6 (12.3; untested).
+- **Referee items still open for L24:** none pending on the path. Theorem 10.1 step 2 (fordiface) was read by R25 (PASS).
+  The route-(b) sections 14.4–14.8 have no referee report.
+- No background jobs are running. Every log cited above is committed.
+
+
 Source: Levine-Pegden-Smart, arXiv 1309.3267 v4 ("Annals"), read from the arXiv LaTeX (not committed). Numbering is
 counted from the source (theorem counters shared within a section, definitions included); the LaTeX label is given
 too. Sec. 9: Def. 9.1 [d.comp], Lemma 9.2 [l.gluing], Def. 9.3 [d.O0] (tile odometer, subodometers), Lemma 9.4
