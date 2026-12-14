@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 01:18Z (L32 131df0f, prereg d81be0e): phase mechanism not found; boundary layer is special
+
+- **H_least refuted.** For |P| = 2 Hessians, the two phases are pointwise incomparable in excess over the obstacle at every width (1830, 2124 and 2044 pairs). The pre-registered secondary statistic goes the other way: the realized majority class has the LARGER mean excess, in 39/39 cases. Why the majority phase is realized remains open.
+- **The 7801 boundary layer is special, not generic.** Local-versus-periodic differences occur on 0/38 tangency patches at 4800 and 2/102 at 7801, and those 2 are exactly the known failures. The comparison circles show 0/20.
+  - Caveat: L32's control gate (C) was mis-specified. It required differences at distance >= 2, but one failure's differing cells are at distance 1.
+  - The control's intent is met, since both failures are detected. Still, "special, not generic" stands only conditional on a control corrected after the fact.
+- L32 is standing by.
+
 ## 2026-12-14 01:11Z (L32 af457f5): the 7801 tangency failures are a real boundary layer
 
 - **Both failing patches are tangency points of two packing circles** (id 936: circles 84 and 204; id 916: circles 24 and 184; det = c1 + c2).
