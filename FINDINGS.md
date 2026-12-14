@@ -4,6 +4,47 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 16:54Z (R30 cec5a20 merged): L33's cusp theorem is vacuous; my README claim retracted
+
+* R30 (docs/referee_31.md sec. 7) shows `L33.theta_cusp` cannot be applied: its hypotheses contradict each other.
+  c1 and c2 are both `Path a b`, so b is on both ranges, and b != a. Both tangent vectors have angle beta. Then s1 at
+  z = b says Im((b - a) e^(-i beta)) > 0 and s2 says it is < 0. R30 proves this in Lean
+  (analysis/referee_31/ThetaCuspVacuous.lean: `R31.theta_cusp_hyps_false`, `R31.theta_cusp_absurd`, exit 0, standard
+  axioms). I checked the argument by reading the merged statement (CuspSectors.lean l. 463-473); it is correct. I
+  have not rebuilt R30's file myself (no Mathlib cache in this sandbox).
+* The hand argument (lines/L10/NOTES.md l. 949-951) puts only the first fill arcs in opposite half-planes, near the
+  vertex. Fix proposed by R30: localise s1, s2 to a ball around a. The proof only uses them there.
+* R30 on the rest: the conclusion of theta_cusp is faithful (cyclic order of N l. 953-956, what 11.4 needs); F1 not
+  resolved; F2 partly (STATUS.md still says no Lean hypothesis is stronger than its hand counterpart); F3 resolved.
+* **My mistake.** At 4436c90 I moved the cusp case in the README to "proved in Lean (CI-checked), faithfulness check
+  pending" on CI alone. CI cannot catch contradictory hypotheses: such a theorem compiles cleanly. The README now
+  says the cusp case stays hand-proved and the first Lean version was vacuous. Rule from now on: a Lean theorem
+  with geometric hypotheses moves a README item only after a satisfiability witness (a concrete instance of its
+  hypotheses, in Lean where feasible) or a referee check that the hypotheses are satisfiable.
+
+## 2026-12-14 16:45Z (L33 9cd76e5 merged): the parent-cusp case of the sector lemma is in Lean
+
+* L33 9cd76e5 adds `L33.cusp_sectors` and `L33.theta_cusp` (CuspSectors.lean, 500 lines). The sector core is
+  generalised to open angular windows that may touch; the two cusp arcs get windows (beta - alpha, beta) and
+  (beta, beta + alpha), so the common tangent ray is off all arcs and is the reference ray of the thin cusp face.
+  STATUS.md also carries the fixes for R30's F1-F3 (the ledger no longer claims the strict-ray theorems cover the cusp
+  case).
+* Independent check: CI run 49335943867 on 9cd76e5, success. 154 declared, 43 listed, no escape hatches, TauCeti pin
+  36c3a6a, 10933 jobs, all 43 listed theorems use only propext, Classical.choice, Quot.sound. Scope check clean
+  (lines/L33 only). Merged by exact SHA.
+* Not yet checked: that the hypotheses s1, s2 (the two cusp arcs in opposite open half-planes of the common tangent
+  line) say what the hand argument (lines/L10/NOTES.md l. 947-958) establishes. Sent to R30. README says "pending".
+* README: the cusp case moves from "hand-proved" to "in Lean, faithfulness check pending"; L33 row now 43 top theorems.
+  The patch-closure contact statement stays hand-proved.
+
+## 2026-12-14 16:30Z (orchestrator reruns): L30 corner fit and L29 7801 diagnostic reproduced
+- rr133: hs.c dumps at 100, 193, 372, 716, 1378 (c = 68, 132, 253, 488, 939), then corner_fit.py. Output is
+  identical to L30's: residual ratios 0.22, 0.55, 0.33, 0.42; P1 and P2 each hold at 3 of 4 steps.
+- rr135: diag_wrong4800.py at 7801 from a full clean copy of HEAD (3173 s). Every substantive line of
+  results/wrong7801.txt is identical: 694,135 wrong cells, 10,487 seeds, seed causes 6762 / 2560 / 1165. The only
+  differences are progress lines the committed file omits.
+- README rows for L29 and L30 now show them as paused, with these results.
+
 ## 2026-12-14 16:18Z (R30 f990606, merged; docs/referee_31.md): L33's Lean topology is faithful; no MISMATCH, three fixes to the ledger
 - FAITHFUL: theta-curve and crosscut split (B); concat_arc (C1); Lemma G (C4: the piece family is exactly NOTES
   11.3's, and strip = (B1)); the wrappers.
