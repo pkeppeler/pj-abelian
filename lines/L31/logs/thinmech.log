@@ -1,0 +1,4 @@
+W=1716 cand (323, 0, 1169): truth (b, yd) = (324, 210), b - yd = 114; band h = 2 (thin); max(u - v) = 114
+   axis u - v: 0 at y <= yd? True; increments from y = 208 to 326: [0, 0, 0, 1, 1, 1] ... [1, 1, 1, 1, 0, 0]
+   axis maximum 114 on rows 324..339 (16 rows); Lap v there [0, 1], Lap u [-1, 0]
+   rows [324, 325]: u - v = max on columns 771..946 (176 wide, contiguous True); slack 1 - Lap u at the ends [2, 2, 1, 1]; interior slack [1]
