@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 01:04Z (L32 f7c589c, L31 0377659, L23 64f9ab7 + caf15a8, R27 9a8c8c9; reruns rr86-rr92, rr121, rr123)
+
+- **L32's obstacle construction FAILS its tangency test at W = 7801 on 2 of 102 patches.**
+  - The two patches are id 936, A = (25/24, 23/24, -19/24), and id 916, A = (35/26, 17/26, -27/52).
+  - They are the only 2 of 1,192 Hessians whose fitted periodic Laplacian leaves [0,3].
+  - The disagreement is confined to cells 2-3 steps from an unowned cell; every cell at distance >= 4 matches. It is open whether those cells are not least, or whether segmentation put transition cells into the patch.
+  - Everywhere else T and W pass on every patch at 3001, 4800 and 7801. L32 also closed its own gap: it had tested only the largest patch per Hessian, and now reruns all 211 records.
+  - The cap deviation is argued inert: every tested phase converged, and the iteration is monotone and deterministic.
+  - The |P| = 2 phase choice: a majority-gamma rule read off 3001 held out 13/13 at 4800 and 15/15 at 7801. It is empirical, with no mechanism.
+- **L31: the cap's top level set meets 15-33 patches for W >= 1000, while the strip grows from 133 to 602** [measured, lower bounds, 9 cases]. This is the first sign that a small piece-level argument might exist. It is still a conjecture.
+- **11.27 gate (L23 M82/M83, R27 sec. 13): NIT 7 CLOSED.**
+  - Geometry is now computed from the square sets, independently of the key, and the zeroT mutant FAILS for the right reason.
+  - R27 is retired. L23 has no open referee items.
+  - The unit-parity rule is an origin convention: it holds in each Diamond's own sec. 4 frame and reverses for odd t1+t2. It is not an inconsistency.
+- **My reruns** (resumed as a tracked task, which keeps the container alive):
+  - rr121 and rr123 (L23 M81/M82: 1500 plus 3 mutants each) are all IDENTICAL, and my key-coarsening mutant FAILS.
+  - rr86-rr92: 47 logs IDENTICAL and 3 explained differences:
+    - r17_chain_600.log has a hand-added header line;
+    - dt2b_cmp.log prints its scratch path (same blob hash);
+    - R22's mutation script archives the repo's current HEAD, so 2 of its sed patterns no longer match current sources. Rerun from a checkout of ef38f6e, its log is IDENTICAL.
+
 ## 2026-12-14 00:04Z (orchestrator): container restart lost the rerun queue; R27 sec. 12; first rerun results
 
 - **The container restarted at about 23:55Z.** It killed the 28800 x 43200 rerun (the solve was about 55 min in) and every queued rerun holder, rr86 to rr120. None of those reruns had started, since all were waiting on the 28800 run. Nothing committed was affected. I relaunched everything as one ordered queue: the light reruns rr86-rr120 first, then the 28800 rerun from scratch, then the long c(W) check at 3500 and the L26 K = 1000 rerun. Every claim that waits on those reruns stays "not yet rerun by me".
