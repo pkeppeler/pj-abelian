@@ -42,11 +42,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Names are compared on their last component, since sources use nested namespaces (L33.LemmaT.lemmaT is
+      # declared as `theorem lemmaT` inside `namespace L33.LemmaT`). A listed name that does not exist at all
+      # also fails the axiom check below, because `#print axioms` cannot elaborate it.
       - name: Every theorem in AxiomCheck.lean is declared
         run: |
           grep -hoE "^[[:space:]]*(private )?(theorem|lemma) [A-Za-z0-9_'.]+" L33Topology/*.lean \
-            | awk '{print $NF}' | sort -u > /tmp/declared.txt
-          grep -oE "#print axioms L33\.[A-Za-z0-9_'.]+" AxiomCheck.lean | sed 's/.*L33\.//' | sort -u > /tmp/listed.txt
+            | awk '{print $NF}' | sed 's/.*\.//' | sort -u > /tmp/declared.txt
+          grep -oE "#print axioms L33\.[A-Za-z0-9_'.]+" AxiomCheck.lean | sed 's/.*\.//' | sort -u > /tmp/listed.txt
           echo "declared: $(wc -l < /tmp/declared.txt), listed: $(wc -l < /tmp/listed.txt)"
           missing=$(comm -13 /tmp/declared.txt /tmp/listed.txt)
           if [ -n "$missing" ]; then echo "listed but not declared:"; echo "$missing"; exit 1; fi

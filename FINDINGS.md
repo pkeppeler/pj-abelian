@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:05Z (orchestrator): lean-l33 CI run 2 failed on my own check, not on L33
+- Run 49316916856 (on 539d8b6) failed at "Every theorem in AxiomCheck.lean is declared". My check compared
+  full dotted names from AxiomCheck.lean with bare declaration names, so theorems in nested namespaces
+  (`L33.LemmaT.lemmaT`, `PlaneGraph.crosscut`, `SectorData.sector_one`, ...) looked undeclared. The build and
+  axiom steps did not run. Fixed: compare last components. A nonexistent name still fails the axiom step.
+  Rerun on the fix decides C2/C3.
+
 ## 2026-12-14 15:04Z (L33 93286f2 C2 and 8e0aca6 C3, merged; lean-l33 CI first run green)
 - **CI:** the first lean-l33 run (49312461011, on 72e207b) passed in 16 min. TauCeti and Mathlib were at the
   pins. `lake exe cache get` worked on the GitHub runner, which the sandbox could not do. The build had 10907
