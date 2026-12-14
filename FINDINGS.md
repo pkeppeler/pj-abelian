@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 08:04Z (L31 9286aa0, merged): pre-registered H_thin' result: not refuted, control separates, SHORT of target
+
+- Criterion fixed in advance (278b190): every thin event (h <= 3) has one segmented patch whose exact formula holds on all of B_h; same check on fat cases as a control; widths from position 10 of hthin2_order.txt; target 8 thin widths or 4 h.
+- **Result: 3 of 3 thin widths single-formula (W = 1716, 1892, 1930; all h = 2, two rows just above b, inside one patch of Hessian (-1, 2, 0)); 0 of 39 fat cases single-formula. Stopped on the wall limit with 3 of the 8 required: SHORT.**
+- Attempt record: a first run crashed at W = 1386 after 0.16 h (segmentation cache shared between two strip heights at one width). Fixed in 933c0a5 without changing the criterion; the rerun reproduced the crashed run's 6 finished cases exactly; the crashed time counted against the budget. Both logs are committed.
+- Caveat (mine): the control shows the criterion can fail, so the 3/3 is not vacuous. It does not show that thinness causes the single-formula property; fat bands are larger (h 5 to 244, median 30) and meet more patches, so part of the separation may be size alone.
+- Not counted: part 2's 5 thin widths also pass under the exact-fit reading (8 overall), but they were not tested under a criterion fixed in advance.
+
 ## 2026-12-14 07:32Z (L14 8d4084b, merged): 33600 x 50400 rechecked with L1's solver
 
 - Same seed recipe rebuilt from scratch, solved with L1's unmodified qid (not L14's qidc). Burning test PASS: verified identity. 1,055,973,474,302 topplings, the same count as the first run; solver wall 15,964 s.
