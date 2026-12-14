@@ -41,3 +41,5 @@ import SandpileL8.YL.L35
 import SandpileL8.YLAssemble
 import SandpileL8.YTree
 import SandpileL8.YCrossTree
+import SandpileL8.YFaithL10
+import SandpileL8.YFill
