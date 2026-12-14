@@ -1,0 +1,39 @@
+W=1986 (374, 0, 1353): h = 39 (fat)
+   [wall 0.04 h; thin widths 0: []; matches 0, mismatches 0]
+W=2016 (379, 0, 1374): h = 102 (fat)
+   [wall 0.09 h; thin widths 0: []; matches 0, mismatches 0]
+W=2040 (384, 0, 1390): h = 14 (fat)
+   [wall 0.15 h; thin widths 0: []; matches 0, mismatches 0]
+W=2078 (391, 0, 1416): h = 4 (fat)
+   [wall 0.18 h; thin widths 0: []; matches 0, mismatches 0]
+W=2110 (397, 0, 1438): h = 56 (fat)
+   [wall 0.22 h; thin widths 0: []; matches 0, mismatches 0]
+W=2132 (401, 0, 1453): h = 31 (fat)
+   [wall 0.28 h; thin widths 0: []; matches 0, mismatches 0]
+W=2140 (403, 0, 1458): h = 41 (fat)
+   [wall 0.33 h; thin widths 0: []; matches 0, mismatches 0]
+W=2172 (409, 0, 1480): h = 59 (fat)
+   [wall 0.39 h; thin widths 0: []; matches 0, mismatches 0]
+W=2186 (411, 0, 1490): h = 35 (fat)
+   [wall 0.45 h; thin widths 0: []; matches 0, mismatches 0]
+W=2196 (414, 0, 1496): h = 71 (fat)
+   [wall 0.51 h; thin widths 0: []; matches 0, mismatches 0]
+W=2254 (424, 0, 1536): h = 2 (thin); candidate is (b_true - 1, 0): True; B rows 425..426, columns (1015, 1240); predicted central-Y0 columns (937, 1318); patch at (b_true, xc): 8 ('-1', '2', '0'); MATCH False
+   [wall 0.85 h; thin widths 1: [2254]; matches 0, mismatches 1]
+W=2270 (427, 0, 1547): h = 60 (fat)
+   [wall 0.93 h; thin widths 1: [2254]; matches 0, mismatches 1]
+W=2296 (432, 0, 1565): h = 13 (fat)
+   [wall 1.01 h; thin widths 1: [2254]; matches 0, mismatches 1]
+W=2332 (439, 0, 1589): h = 70 (fat)
+   [wall 1.10 h; thin widths 1: [2254]; matches 0, mismatches 1]
+W=2386 (449, 0, 1626): h = 23 (fat)
+   [wall 1.18 h; thin widths 1: [2254]; matches 0, mismatches 1]
+W=2412 (454, 0, 1644): h = 251 (fat)
+   [wall 1.28 h; thin widths 1: [2254]; matches 0, mismatches 1]
+W=2448 (461, 0, 1668): h = 2 (thin); candidate is (b_true - 1, 0): True; B rows 462..463, columns (1087, 1362); predicted central-Y0 columns (1017, 1432); patch at (b_true, xc): 7 ('-1', '2', '0'); MATCH False
+   [wall 1.76 h; thin widths 2: [2254, 2448]; matches 0, mismatches 2]
+W=2456 (462, 0, 1674): h = 64 (fat)
+   [wall 1.86 h; thin widths 2: [2254, 2448]; matches 0, mismatches 2]
+W=2464 (464, 0, 1679): h = 48 (fat)
+   [wall 1.95 h; thin widths 2: [2254, 2448]; matches 0, mismatches 2]
+STOPPED by hand at wall 1.95 h after W=2464: outcome already decided (2 mismatches; one mismatch fails).

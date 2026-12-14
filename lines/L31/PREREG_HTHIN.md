@@ -153,3 +153,17 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
 * Scoring: exact equality of the two column ranges, per thin event; reported with both ranges. One mismatch is a
   failure of the prediction.
 * Script `colpredict_run.py`, log `logs/colpredict.log`. The count of part 3 stays frozen; this is a separate test.
+
+## Part 5 result: FAIL (logs/colpredict.log)
+
+* 19 widths tested (positions 43 to 61), 2 thin, 17 fat. Both thin events mismatch, so the prediction fails.
+  * W = 2254: B is rows 425..426, columns 1015..1240 (226 wide). Predicted central-Y0 range is 937..1318 (382 wide).
+  * W = 2448: B is rows 462..463, columns 1087..1362 (276 wide). Predicted central-Y0 range is 1017..1432 (416 wide).
+* What survives [measured, 2 cases, not pre-registered]: B is strictly inside the central Y0 slice and centred on the
+  axis (B centres 1127.5 and 1224.5; xc = 1128 and 1225). So B is a centred sub-interval of central Y0, not all of it.
+  That fits part 3 (single formula) but means some other rule sets where B ends.
+* Stop: the run was stopped by hand at 1.95 h, after W = 2464. That is earlier than the pre-registered stop (3 thin
+  widths or 4 h). It was stopped because the result was already decided: one mismatch fails the prediction, and there
+  were two. Stopping early can only cost thin events, and none of them could change a FAIL.
+* Next (not yet pre-registered): what sets B's ends. One candidate is the off-axis column where u - v stops being a
+  roof (thinmech2). I'll state it before testing it.
