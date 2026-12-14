@@ -44,8 +44,10 @@ five kinds of support (details in [Proof status](#proof-status)):
   rests on.
 - **Topology of the tiling assembly, in Lean:** Lemmas T and G, the steps that assemble the pieces into the whole
   quadrant, are proved in Lean from those geometric facts, which enter as explicitly named hypotheses (line L33).
-  It builds on the TauCeti library's Jordan curve and crosscut theorems. A referee is checking that the Lean
-  statements match the hand proofs.
+  It builds on the TauCeti library's Jordan curve and crosscut theorems. A referee session (R30,
+  `docs/referee_31.md`) found the statements faithful to the hand proofs. There are two exceptions, which
+  stay hand-proved: the parent-cusp case of the sector lemma (two arcs leaving a vertex along the same ray),
+  and the statement that patch closures meet only at contacts.
 - **Checked by reading:** that each Lean statement, including the Trellis definitions it uses, says what our
   written proof uses it for (`lines/L8/TRELLIS_CHECK.md`, audited by a referee session).
 - **Cited textbook results:** the Crandall, Ishii and Lions comparison lemmas, and one fact from geometric measure
@@ -159,7 +161,7 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L29 | Exact grid from piece-level equations: integer data per piece, then U = min over pieces | Exact at W = 300 and 600 (equal to the brute-force identity). At W = 4800 the equations leave 42,358 wrong cells, fixed only by a final relaxation step. Nearly all come from point-sized "tangency" patches (a + b = 2) that finite grids have and the continuum lacks. Their share of the board grows with W: 0.57%, 0.67% and 0.74% at 3001, 4800 and 7801. 89% of the cells where errors start lie within 32 cells of one. So no rule built from the continuum alone can fix it; what is missing is a finite-size law for these patches. Now: a diagnostic at 7801 with predictions committed before the run. Running |
 | L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | One-point readout proved: an O(L)-accurate barrier at one axis point would give an O(1) window. The slope that fixes c sits in a 2.1-cell window around its continuum value at every measured width (200 to 4830). Certified per width (exact rational LP duals at 600, 3001 and 4800): no barrier made of one global quadratic plus a bounded periodic part works, so pieces with domains are needed. Now: repairing the domain-glued barrier by the smallest admissible raise. Running |
 | L14 | Seeded solver at larger sizes | 28800 × 43200 (cap 19625) and 33600 × 50400 (cap 22896), both as pre-registered, both reproduced independently from a clean copy, byte for byte. The 33600 file is stored in two parts (`lines/L14/data/README.md`) |
-| L33 | Lean: the topology of the tiling assembly (Lemmas T and G) on the TauCeti library | Proved in Lean from named geometric hypotheses: the theta-curve theorem, Lemma T (i)-(iv), the three-sector lemma and Lemma G for the rectangle. 39 top theorems, standard axioms, CI-checked. Referee R30 is checking the statements against the hand proofs |
+| L33 | Lean: the topology of the tiling assembly (Lemmas T and G) on the TauCeti library | Proved in Lean from named geometric hypotheses: the theta-curve theorem, Lemma T (i)-(iv), the three-sector lemma and Lemma G for the rectangle. 39 top theorems, standard axioms, CI-checked. Referee R30: faithful, except the parent-cusp case of the sector lemma and one contact statement, which stay hand-proved |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what | Running |
 | Librarian | Full-network session that finds and digests papers, code and formalizations (`docs/library/`) | Found the Lean formalizations now used: Trellis (the Annals results) and TauCeti (Jordan curve, crosscuts). For the analytic core, an outside Lean library covers viscosity-solution basics (semijets, Ishii's lemma, Jensen's lemma), but nothing formalizes the LPS Apollonian paper or Pegden-Smart convergence (`docs/library/FORMALIZATIONS.md`) |
 | L21, L23, L24 to L27 | Our own re-proof of the Annals lemmas 7.3 and 10.3 | No longer needed now that Trellis is cited. Being wound down with their current work committed; see [our own re-proof](#our-own-re-proof-of-the-annals-lemmas) |
@@ -590,9 +592,9 @@ Every outside effort we have found (other agent projects, solvers, papers, Lean 
 * **Human review.** No human expert has read any of this. The paper draft (`docs/paper/`) is meant to make that
   possible.
 * **The hand-written parts in Lean.**
-  - The tiling topology is in Lean as a deduction from named geometric hypotheses (L33). Open: a referee check
-    that the Lean statements match the hand proofs (R30, running), and the geometric facts themselves, which
-    remain hand-proved.
+  - The tiling topology is in Lean as a deduction from named geometric hypotheses (L33), checked as faithful by
+    a referee session (R30). Still hand-proved: the geometric facts themselves, the parent-cusp case of the
+    sector lemma, and the patch-closure contact statement.
   - The analytic core (links 3 to 5) needs viscosity-solution theory. Mathlib lacks it; an outside Lean library
     covers the basics (`docs/library/FORMALIZATIONS.md` sec. 2), but the LPS Apollonian results and Pegden-Smart
     convergence have no formalization anywhere we found. This is the larger gap.

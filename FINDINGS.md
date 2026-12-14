@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 16:18Z (R30 f990606, merged; docs/referee_31.md): L33's Lean topology is faithful; no MISMATCH, three fixes to the ledger
+- FAITHFUL: theta-curve and crosscut split (B); concat_arc (C1); Lemma G (C4: the piece family is exactly NOTES
+  11.3's, and strip = (B1)); the wrappers.
+- FAITHFUL WITH FIX:
+  - C2 (lemmaT): a ledger fix only. R30 checked G.meet pair by pair: 36, 78 and 45 pairs.
+  - C3 (three_sectors), F1: correct for distinct rays. NOTES 11.4's Y-side parent-cusp case (NOTES l. 947-958;
+    34 of 254 nodes in referee 3a test E) has two arcs on the same ray, which C3's strictly ordered angles
+    exclude. So hfillD at those nodes still rests on the hand half-plane argument, and STATUS.md overclaims
+    that C3 covers 11.4.
+  - T(iv), F2: hball needs one radius per depth. That is stronger than the hand text, but derivable from the
+    Farey width bound, uniform continuity and (G3). The ledger says "weaker"; it should say "stronger, derived".
+  - T(iv), F3: PROOF.md l. 394's "patch closures meet only at contacts" is not stated in Lean (it needs
+    cross-node meets) and stays hand-proved.
+  - Minor: the Y_0 cut uses 0 < xi < 1/2, which (G2c-side)(2) leaves implicit on the Y side.
+- Non-vacuity: exact-rational polygonal toys satisfy every hypothesis of the LemmaT, Init and Step graphs, area
+  additivity holds exactly, and 4/4 mutants are caught. My rerun of toy_configs.py from a clean copy is
+  identical.
+- Build: R30 rebuilt from source (52 min, 10,937 jobs, 39/39 standard axioms) and matched CI run 49320276688.
+- Consequence for the README: the Lean topology covers Lemmas T and G except the parent-cusp case of the sector
+  lemma and the patch-closure contact statement, which stay hand-proved. Fixes go to L33.
+
 ## 2026-12-14 15:45Z (L8 c6ea1a2, CI 49310978982 green 4/4, merged by exact SHA): CrossHyp.yTree discharged
 - The Y contacts of I_n are now range (zcY (rtN n)), the contacts of L8's own Y tree with normalised root rtN n.
   rtN_real shows the root is real at level -n. zcY_unitRoot gives the placed tree's contacts node by node; this

@@ -58,7 +58,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
 | R29 | session_01Vp5YgXgXhj9nG2h6Q2bHEv | claude/referee-29 | DONE (d9b2677, 2e5d7b7; referee_30 secs. 1-8): bridge FAITHFUL; transfer MISMATCH resolved by Own.lean; A2 FAITHFUL; paper.md band-packing wording fix sent to P1. Retired |
-| R30 | session_01Vp5YgULphdSmrXZApaWZYq | claude/referee-30 | running: L33 Lean statements vs NOTES 7.4/9.2/11.3/11.4 (at 499bfb6) |
+| R30 | session_01Vp5YgULphdSmrXZApaWZYq | claude/referee-30 | DONE (f990606, docs/referee_31.md): no MISMATCH; FAITHFUL B, C1, C4, wrappers; WITH FIX C2 (ledger), C3 (F1 parent-cusp case not covered), T(iv) (F2 hball stronger-but-derived, F3 patch-closure contacts not in Lean) |
 | R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | DONE (c40b90b, 034a554, f8bc4b0, 5ac6d86 final): post-Diamond SLOPE [proved for all k >= 2]; parent-class patterns = LAP 14.10 parent class. Retired |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | DONE: FD-ID PASS (sec. 10), NIT 5 closed (11.1); 11.27 (c) CLOSED (sec. 11), NIT 6-7 closed (secs. 12-13, 9a8c8c9); unit parity = origin convention. Retired |
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | DONE (ae43e57): JC 2.54 F1-F9 closed, Cor. 2.54.1 PASS, 10 reruns identical, all mutants FAIL. Retired |
