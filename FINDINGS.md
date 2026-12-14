@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 13:21Z (librarian d5285c5): formalization status of the other cited results
+
+docs/library/FORMALIZATIONS.md sec. 2. Mathlib has none of these. Outside Mathlib, per the librarian (repos cloned
+and grepped, not built):
+- Viscosity solutions (CIL): willmfeldman/viscosity-solution-theory (v4.36, Apache, about 44k lines, no sorry):
+  semijets, Jensen's lemma, comparison, Ishii's lemma. CIL Lemma 3.1 not found by grep.
+- Eilenberg's inequality (Federer 2.10.25, trust-base item C3): TauCeti Coarea/Eilenberg.lean, with a non-sharp
+  constant. Our use (paper sec. on Theorem 3: almost every line meets N', which lies on countably many rectifiable
+  curves, only countably often) needs a finite constant, not the sharp one, so the non-sharp version is enough. This
+  is my reading of the paper's chain, not a checked formal statement match.
+- LPS GAFA (Prop. 2.8 and the C^{1,1} items): not formalized anywhere found. Ours to do if we want it.
+- Pegden-Smart 1105.0111: partial. nitromannitol/Random-Abelian-Sandpile has the regularity estimates under random
+  high density only; the deterministic single-source case we cite is not covered.
+- de Rham curves / Minkowski ?: not formalized in any system found.
+- Sandpile basics: nitromannitol/laplacian-growth-lean (v4.32.0, Apache) formalizes Bou-Rabee-Levine-Peres Vol. I,
+  including Dhar's burning test with a sink (isRecurrent_iff_burn), least action and the sandpile group. That is the
+  exact criterion our solver uses to certify an identity, so a machine-checked identity checker could be built on it.
+- f-lattice-lean (Bou-Rabee) is fully formalized but has no license: reference only.
+- New lead for the solver-records question: Bou-Rabee's "Dynamic Dimensional Reduction" sandpile code; the librarian
+  is chasing it.
+
 ## 2026-12-14 13:18Z (librarian 6af82d2, L14 261b8a0; L33 launched): Lean topology search, and a port line
 
 - Librarian Part B (docs/library/FORMALIZATIONS.md sec. 1): six sorry-free Lean proofs of the Jordan curve theorem
