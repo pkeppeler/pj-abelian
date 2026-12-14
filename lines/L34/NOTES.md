@@ -9,8 +9,9 @@ line's session, 2026-12-14). This line writes only under `lines/L34/`. L1 and L1
   Byte-identical to L14 `qidc` on every test so far, at about half the peak memory (sec. 2).
 * Exploratory checks on the c(W) word are in (sec. 6): no sign of a substitution with a small inflation factor; no
   power at eps.
+* A W to W+1 step for c(W) costs as much as a fresh solve (sec. 5.1), so the contiguous-window test fails its cost gate.
 * Open measurements (running, not yet in these notes): synchronous-sweep counts at 14400 to 24000; contention of
-  several serial solvers on one box; cost of stepping c(W) to c(W+1).
+  several serial solvers on one box.
 * Written, waiting for a referee session: `VERIFIER_SPEC.md`.
 * Not started: tiled multicore toppler, 16-bit layout, streamed seed builder, pre-registration for the
   self-similarity test.
@@ -118,6 +119,29 @@ A scratch OpenMP sweep toppler, byte-identical to `qidc` in final configuration 
   core-hours. It is feasible only if a W to W+1 step (L16 Lemma M) is far cheaper than a fresh solve.
 * The half-strip route (`lines/L16/hs.c`) needs about 0.34 W^2 cells against 0.375 W^2 for the quarter grid.
 
+### 5.1 Cost of a W to W+1 step [measured 600 to 4800, one thread; scratch copy of `hs.c` with counters]
+
+`hs scan` carries only the previous solution: guess v(x) = max(v_W(x), v_W(x-1)) (Lemma M), legal topplings, certificate.
+
+| W | fresh, `scale` guess from W/2 | scan step, mean (min to max) | topplings per step | step / fresh |
+|---|---|---|---|---|
+| 600 | 0.18 s | 0.143 s (0.10 to 0.18) | 1.95e7 = 0.085 L^3 | 0.78 |
+| 1200 | 2.9 s | 1.13 s (0.43 to 1.56) | 1.51e8 = 0.085 L^3 | 0.39 |
+| 2400 | 39 s | 11.1 s (4.6 to 16.6) | 1.22e9 = 0.087 L^3 | 0.28 |
+| 4800 | 291 s | 107.5 s (42 to 161) | 9.44e9 = 0.085 L^3 | 0.37 |
+
+* A step costs 0.0857 W^3.000 topplings (se of the exponent 0.007). All 1,290 c values produced match the tables.
+* Why there is no saving: the toppling count is sum v(W+1) minus sum of the guess, whatever the solver. sum v =
+  0.0350 L^4, so it grows by 0.140 L^3 per width, and the shifted guess recovers only 0.054 L^3 of that. Linear
+  extrapolation from two widths leaves a signed residual of 0.02 to 0.08 L^3.
+* [extrapolated] At W = 94,000 a step is 7.1e13 topplings, 140 to 415 CPU-hours, against about 100 for a fresh
+  quarter-grid solve with the L14 seed. 1,000 consecutive widths cost at least 100,000 core-hours either way.
+* `hs.c` limits: 17 to 21 B/cell with no mirror symmetry; int32 cell indices overflow near W = 53,500; int32 v
+  overflows near W = 92,680.
+* **Consequence.** The contiguous-window test costs thousands of dollars at a base of 200 and several hundred at a
+  base of 100. The gate of sec. 1 fails on cost. Recommendation to the owner: shelve it and record the unit-eps class
+  as untestable at reasonable cost with present methods.
+
 ## 6. Exploratory checks on the c(W) word [post hoc, not pre-registered; files in `prior/`]
 
 Question: is a substitution with inflation in K = Q(tau) plausible enough to pay for the window test of sec. 5?
@@ -148,5 +172,9 @@ Question: is a substitution with inflation in K = Q(tau) plausible enough to pay
 * **Reading [inferred].** u looks like a coding of the rotation by h with parity plus defects that do not recur. The
   prior for a substitution with a small inflation factor in K is down sharply. For eps it is unchanged: these data
   cannot see it. A substitution on a large alphabet could also mimic quadratic complexity at n <= 16.
-* **Data point to recheck.** c(3118) = 2124 and c(3119) = 2126 in `lines/L28/data/c_W.tsv`: the only increment of 2
-  in 1..3800. L16 reported increments of 0 or 1 on 1..3000. An independent solve is running.
+* **The increment of 2 at W = 3119 is real [measured, certified by `hs.c`].** c(3117..3120) = 2124, 2124, 2126, 2126
+  from fresh solves seeded from W = 1200 and again from W = 2400 with the unmodified repo binary, and from scan steps
+  seeded at 3116; solutions byte-identical across routes; a separately written admissibility-plus-burning checker
+  passes all four. c never takes the value 2125. So "increments are 0 or 1" (L16 NOTES sec. 5, true on 1..3000) fails
+  at 3119, and `lines/L16/build_table.py` line 38, which asserts it, aborts on this pair. For the orchestrator: check
+  any argument that assumes u(W) is in {0, 1}.
