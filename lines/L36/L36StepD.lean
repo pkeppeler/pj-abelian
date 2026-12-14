@@ -5,6 +5,8 @@ import L36StepD.LemmaB1
 import L36StepD.CornerRay
 import L36StepD.SecondOrder
 import L36StepD.SeamGraph
+import L36StepD.C1Glue
+import L36StepD.Regularity
 import L36StepD.L8.Algebra
 import L36StepD.L8.Seam
 import L36StepD.L8.Tree

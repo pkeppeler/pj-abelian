@@ -23,6 +23,17 @@ import L36StepD
 #print axioms L36.ray_bound
 #print axioms L36.integral_one_sub_log_le
 #print axioms L36.ray_bound_log
+-- A7 C1 gluing (P2)
+#print axioms L36.segment_ftc_e
+#print axioms L36.segment_ftc_f
+#print axioms L36.hasFDerivAt_of_off_thin
+-- A8 regularity part of Theorem I (P2 + P4 + P5 => C^{1,1}_loc)
+#print axioms L36.coord_decomp
+#print axioms L36.pgram_eq_closedBall
+#print axioms L36.lines_of_curves
+#print axioms L36.volume_curve_eq_zero
+#print axioms L36.ae_mem_pieces
+#print axioms L36.regularity
 -- B0 second-order condition (L9 NOTES 4.1)
 #print axioms L36.hess_nonpos_of_isLocalMax
 -- C2 seam graph, L10 Thm 1 (b)-(d); L33 SeamInput
