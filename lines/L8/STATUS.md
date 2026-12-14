@@ -40,9 +40,54 @@ hypotheses, so **the theorem says nothing if one of them is false**; (d) arbitra
 | `yAll_II`, `yAll_fills`, `l10_II`, `l10_fills`, `crossFamily_certs` | (a) | no hypotheses beyond the index ranges |
 | `fill_level` | (c) | `FillRed o F` (LPS Thm 7.1 + the fill reduction) for the actual LPS fills is not proved; it is consistent (`F = ∅` satisfies it), but if it fails for the real fills the theorem does not apply to them |
 | `crossFamily_contacts_YW`, `crossFamily_contacts0_YW` (L11 4.5) | (c) | open: `CrossHypPL` (P tree, left-wall tree, `pRight`, `lLeft`), `yAbove`, `wRootOff`. `yAbove` and `wRootOff` are statements about the concrete Lean Y and wall trees; if either is false the theorem is vacuous. `yTree`, `wTree`, `wBelow`, `wRoot_h`, `wInRoot` are proved (b) |
-| seam: `law_param`, `node_equation`, `tree_unique`, `wall_recursion`, `levels_eq_lam`, `IX_eq_tau`, `switch_ratio_of_walls`, `switch_ratio_of_seam`, `centre_closure`, `centre_wall` | (c) | hypotheses are the seam / wall laws and centre conditions (Phase C table); that the τ-model satisfies them is not proved in Lean |
+| seam centre: `switch_ratio_of_seam`, `centre_closure` | (b) | the construction meets every hypothesis: `IX0_eq`, `IY0_eq`, `centre_conditions`; composed with no hypotheses in `switch_ratio_of_construction` (unit-interval moments are the closed forms by definition, see the feasibility note) |
+| `tree_unique` | (b) | `t ≡ tau` satisfies `t = F(t_L, t_R)`, `t ≥ 1` (`F_tau`) |
+| seam / wall laws: `law_param`, `node_equation`, `tree_of_intervals`, `wall_recursion`, `levels_eq_lam`, `IX_eq_tau`, `switch_ratio_of_walls`, `mu_of_cross`, `centre_wall` | (c) | uniqueness theorems over candidate data; that the τ-model values satisfy their hypotheses is not yet proved in Lean (it is a list of Q(τ) identities, see the feasibility note below) |
 | `L28Certs` | (d) | `c : ℕ → ℤ` arbitrary; satisfiable by the tabulated function (`L28CERTS.md`) |
 | Trellis bridge (`TrellisBridge/`) | see `TRELLIS_CHECK.md` sec. 8.3 | undischarged hypotheses are listed there |
+
+## Feasibility note: moving the seam row of the non-vacuity table to (b)
+
+**What the seam theorems are.** Every Phase C seam theorem is a uniqueness (rigidity) statement over *candidate*
+data: arbitrary reals `A1, V` per interval (`law_param`), arbitrary `tL, tR, σ` (`node_equation`), an arbitrary tree
+function `t` (`tree_unique`), arbitrary sequences `X, I, J, ell` (`wall_recursion` and its corollaries). None is a
+statement about one explicit object. So "(b)" has two separate meanings, and they have very different costs:
+* **W (witness):** plug in the τ-model's closed-form values and prove the hypotheses. This makes each theorem
+  non-vacuous and shows the τ-model is a solution. It does not show the values are the integrals of an actual curve.
+* **E (meaning):** the closed-form values are the moments/integrals of the explicit limit seam. This is one input
+  shared by every row: L10 sec. 2.0's Riemann-sum limit (`Construction.lean` and `YFaithL10.lean` call it E1). Today
+  the unit-interval moments are *definitions* (`unitIntX`, `unitIntY`, `FD`'s `I`), with mediant additivity proved
+  (`tree_of_intervals`, `integral_consistent`).
+* Neither W nor E says the *sandpile's* seam obeys the laws. That is the physics input of the headline result, outside
+  Lean in any form; the uniqueness theorems are exactly what turns it into the value of the ratio.
+
+Ranked by cost (W unless stated):
+
+| law / hypothesis (theorems) | reduces to, for the closed form | already in L8 | cost |
+|---|---|---|---|
+| centre conditions (`centre_closure`, `switch_ratio_of_seam`) | geometric series + Q(τ) identity | **done**: `IX0_eq`, `IY0_eq`, `centre_conditions`, `switch_ratio_of_construction` | 0 |
+| tree fixed point (`tree_unique`) | `F(τ, τ) = τ`, Q(τ) | **done**: `F_tau` | 0 |
+| interval law (H1) (`law_param`, `tree_of_intervals`) | `A1 = τ/(τ+r)`, `V = r(τ²-1)/(2(τ+r)²)`: rational identity in `r, τ` (no cubic) plus the ranges | `child_L`, `child_R`, `sigma_closed` | < 1 h |
+| node law (`node_equation`) | parent law at `tL = tR = τ`, `σ = sX(r, τ)`: rational identity in `r`, uses the cubic | `sigma_closed` (same `linear_combination`), `sX_tau` | 1-2 h |
+| wall laws (`wall_recursion`, `levels_eq_lam`, `IX_eq_tau`) | witness `X_n = X0 λ^n`, `ell ≡ λ`, `I_n = τ X_n`, `J_n = (I_n² - X_n²)/2`; `hI` ⇔ `a1W(λ) = τ(1-λ)`, `hJ` ⇔ a quadratic identity in Q(τ) | `psi_lam`, `wall_key`, `GW`, `lam_mul_K`, `lam_ratio_eq` | 2-3 h |
+| cross wall, Y mode (`cross_wall_IY`, `mu_of_cross`, `switch_ratio_of_walls`) | `I_Y = Y/τ`, `Y_{n+1} = μ Y_n`: Q(τ) identities | `mu_mul`, `mu_ratio_eq`, `IY0_eq` | 1-2 h |
+| `centre_wall` | `R := (Ixi² - 1/4)/2` with the construction's values; second law ⇔ `h² + β² = 1/2` | `h_sq_add_beta_sq` | < 1 h |
+| **E for the wall rows**: `I_n`, `J_n` as `tsum`s of the construction's unit-interval integrals for all `n`, and `hI`, `hJ`, `hwall` for them | geometric series in λ, μ (exact) | `IX0` (`n = 0` only), `unitIntX`, `unitIntY` | 0.5-1 day |
+| **E itself** (E1): closed-form unit-interval moments = integrals of the limit profile | analytic: a continuous seam as the limit of the Farey tree (uniform convergence from `node_bounds`), Riemann sums over the tree, `intervalIntegral` | `node_bounds` (`κ^d` increments), `seam_tau`, `children_add`, `FD`/`fdNode` | 1-2 weeks; Mathlib has the integrals, not the self-similar curve |
+
+Conclusion: all W items together are about one day (mostly Q(τ) and rational identities, the same kind as
+`sigma_closed`), after which every seam row is (b) in the witness sense. E is the one analytic gap, shared by all rows.
+
+**Lower priority, the L11 4.5 (c) items:**
+* `yAbove` (Y contacts of `I_n` have `η ≥ Dw_(m-1)`): all Y contacts are in the root container hull (`zc_desc`,
+  `Uset_sub_hull`), so this is 8 vertex signs of `YP e`, or the exact identity `S_η(m) = Dw_(m-1)` plus the bottom edge;
+  kernel-checkable like `XFamCert`. A few hours.
+* `wRootOff`: the root contact of the wall node `[m-1, m]` equals the Y root contact of `I_(n+1)`, and L8's `yAll_II`
+  already says contacts of different intervals differ. It needs the two normalisations (`n`, `n+1`) put in one frame
+  (`zcY_unitRoot`, `oN`) and the identity `wC (rtW' e) =` that contact. About half a day.
+* `CrossHypPL`: left wall = coordinate swap of the top wall, so `lTree`, `lLeft` reuse `XFamW` (hours). `pTree`,
+  `pRight` need the P-side tree with Minkowski containers and a Lemma WZ analogue for the X and Y pentagons
+  (`pside_proof.py`, `alphaP_proof.py`, about the size of `CertPilot`) plus a hull-of-Minkowski-sum lemma: 1-3 days.
 
 ## Phase A (`SandpileL8/Algebra.lean`): unconditional, all proved
 
