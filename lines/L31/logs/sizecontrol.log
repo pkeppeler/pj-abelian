@@ -1,0 +1,27 @@
+W=1716 (323, 0, 1169): h = 2; B = 354 cells, rows 324..325, columns 770..947; single formula: True (Hessian ('-1', '2', '0'))
+  window s = -178 (columns 592..769): patches 4 [('-1', '2', '-1'), ('-1', '2', '0'), ('-13/8', '5/3', '-1/2')], unsegmented 69; single formula: False
+  window s = -356 (columns 414..591): patches 5 [('-1', '1', '-4/5'), ('-1', '10/9', '-2/3'), ('-1', '17/16', '-3/4'), ('-1', '26/25', '-4/5')], unsegmented 155; single formula: False
+  window s = -534 (columns 236..413): patches 7 [('-1', '1', '-4/5'), ('-1', '80/81', '-7/9'), ('-2/3', '3/4', '-3/2'), ('-24/25', '1', '-4/5'), ('-3/4', '1', '-3/2'), ('0', '1', '-1')], unsegmented 121; single formula: False
+  window s = -712 (columns 58..235): patches 4 [('-3/4', '1', '-3/2'), ('0', '1', '-2'), ('0', '1/9', '-5/3')], unsegmented 140; single formula: False
+  window s = +178 (columns 948..1125): patches 4 [('-1', '2', '0'), ('-1', '2', '1'), ('-13/8', '5/3', '1/2')], unsegmented 69; single formula: False
+  window s = +356 (columns 1126..1303): patches 5 [('-1', '1', '4/5'), ('-1', '10/9', '2/3'), ('-1', '17/16', '3/4'), ('-1', '26/25', '4/5')], unsegmented 155; single formula: False
+  window s = +534 (columns 1304..1481): patches 7 [('-1', '1', '4/5'), ('-1', '80/81', '7/9'), ('-2/3', '3/4', '3/2'), ('-24/25', '1', '4/5'), ('-3/4', '1', '3/2'), ('0', '1', '1')], unsegmented 121; single formula: False
+  window s = +712 (columns 1482..1659): patches 4 [('-3/4', '1', '3/2'), ('0', '1', '2'), ('0', '1/9', '5/3')], unsegmented 140; single formula: False
+  W=1716: windows single-formula 0 / 8
+W=1892 (356, 0, 1289): h = 2; B = 426 cells, rows 357..358, columns 840..1053; single formula: True (Hessian ('-1', '2', '0'))
+  window s = -214 (columns 626..839): patches 5 [('-1', '2', '-1'), ('-1', '2', '0'), ('-13/8', '5/3', '-1/2')], unsegmented 100; single formula: False
+  window s = -428 (columns 412..625): patches 2 [('-1', '17/16', '-3/4'), ('-1', '80/81', '-7/9')], unsegmented 351; single formula: False
+  window s = -642 (columns 198..411): patches 7 [('-3/4', '1', '-3/2'), ('0', '1', '-1'), ('0', '1', '-2')], unsegmented 49; single formula: False
+  window s = +214 (columns 1054..1267): patches 5 [('-1', '2', '0'), ('-1', '2', '1'), ('-13/8', '5/3', '1/2')], unsegmented 100; single formula: False
+  window s = +428 (columns 1268..1481): patches 3 [('-1', '17/16', '3/4'), ('-1', '80/81', '7/9')], unsegmented 317; single formula: False
+  window s = +642 (columns 1482..1695): patches 7 [('-3/4', '1', '3/2'), ('0', '1', '1'), ('0', '1', '2')], unsegmented 49; single formula: False
+  W=1892: windows single-formula 0 / 6
+W=1930 (363, 0, 1315): h = 2; B = 462 cells, rows 364..365, columns 850..1081; single formula: True (Hessian ('-1', '2', '0'))
+  window s = -232 (columns 618..849): patches 8 [('-1', '10/9', '-2/3'), ('-1', '2', '-1'), ('-1', '2', '0'), ('-13/8', '5/3', '-1/2')], unsegmented 86; single formula: False
+  window s = -464 (columns 386..617): patches 3 [('-1', '17/16', '-3/4'), ('0', '1', '-1')], unsegmented 333; single formula: False
+  window s = -696 (columns 154..385): patches 4 [('-3/4', '1', '-3/2'), ('0', '1', '-1'), ('0', '1', '-2')], unsegmented 58; single formula: False
+  window s = +232 (columns 1082..1313): patches 8 [('-1', '10/9', '2/3'), ('-1', '2', '0'), ('-1', '2', '1'), ('-13/8', '5/3', '1/2')], unsegmented 86; single formula: False
+  window s = +464 (columns 1314..1545): patches 4 [('-1', '17/16', '3/4'), ('-24/25', '1', '4/5'), ('0', '1', '1')], unsegmented 288; single formula: False
+  window s = +696 (columns 1546..1777): patches 4 [('-3/4', '1', '3/2'), ('0', '1', '1'), ('0', '1', '2')], unsegmented 58; single formula: False
+  W=1930: windows single-formula 0 / 6
+OVERALL: windows single-formula 0 / 20 (0%)

@@ -633,6 +633,28 @@ piece).
         on 27 yd = 0 cases with W in 1000..2950. Result: thin & one-patch 2, thin & multi 0, fat & one-patch 0,
         fat & multi 25. Supported by the stated criterion, but both thin cases are at W = 2008 (one independent event).
         Fat h: 10..208, median 48.
+      - **Mechanism of thin refutations** [proved lemma + measured profile] (`thinmech.py`, logs/thinmech.log; 8
+        cases: 4 thin, 4 fat).
+        - Lemma [proved, from the removability criterion]: a two-row strip S (rows r, r + 1) is removable from u iff
+          every cell has u >= 1, every interior cell has Lap u <= 0 (one neighbour outside S), and every end cell has
+          Lap u <= -1 (two neighbours outside).
+        - Axis profile [measured, 8/8]: on the axis u - v = 0 for y <= yd(true), then rises by exactly +1 per row from
+          yd. When the rise is uninterrupted up to b (6/8), max(u - v) = b - yd: this is the observed "max excess =
+          b - yd" law. At W = 1000 and 2008 the rise stops short (24 of 44, 126 of 129).
+        - Thin (W = 1716, 1892, 1930): at rows b(true), b(true) + 1 the excess is maximal on a contiguous run of
+          columns, and on that run Lap v = 1 (the central Y0 piece, Hessian (-1, 2, 0)) while Lap u = 0. So the
+          interior slack 1 - Lap u is exactly 1 everywhere and the ends have slack 2: by the lemma the strip is
+          removable, giving h = 2 and a single formula (Y0's) on all of B.
+        - Fat (W = 1268, 1386, 1324, 1000): the same two-row run contains interior cells with slack 0 (Lap u = 1),
+          i.e. u is not in the dyy-deficient state there; another piece crosses the ridge, the two-row strip is not
+          removable, and the refutation needs more rows. (W = 2008 is thin but also has some slack-0 cells; its B is a
+          shorter run inside the ridge.)
+        - Size-matched control (PREREG_HTHIN.md part 4): 0/20 same-shape windows beside B are single-formula; B is the
+          two-row slice of the central Y0 piece.
+        - Open: B's horizontal extent. It is not given by the extracted Y0-Y1 zero-saddle lines (vertical line
+          x = 680 at W = 1716, but B spans 770..947), so the boundary of the central Y0 piece at rows b, b + 1 is set
+          by cells the extraction does not store. Also open: why u has dyy one less than v exactly along the ridge
+          (u's own piece there), which is what a derivation from u's completion would have to show.
       - Piece count of the refutation, first proxy (logs/axisfill_1000_pieces.log): the LARGEST removable set (whole
         domain) is 346532 cells for (187, 0) and 47560 for (188, 0). Constant-Hessian components on it: 172k and 31k,
         almost all tiny (the Ford mosaics), 238 and 102 of area >= 8. This proxy does not count L29 pieces (a Ford
