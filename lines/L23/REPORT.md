@@ -17,6 +17,35 @@ Lemma 9.8 `l.otile`, Lemma 9.10 `l.hasodom`, Lemma 10.1 `l.periodic`, Lemma 10.2
 Labels: **[proved]** proof written here; **[cert]** exact computation, with script, range and log;
 **[cited]** taken from Annals without a complete check here.
 
+## STATUS (2026-12-14, M85): line paused
+
+**Paused.** The re-proof of the Annals lemmas is off the critical path. The authors' Lean formalization (Trellis) plus
+L8's 42 bridge theorems cover every Annals statement our proof uses (README fd7de31; weekly build and axiom check,
+first run passed, run 49285120764). This file stays as an independent second route, in the state below. No work is
+in progress: every script, log and section is committed, and no background jobs are running.
+
+- **Proved and refereed (PASS, or PASS WITH FIX with the fixes applied):**
+  - FD-ID (11.26; R27 PASS, FIX 1-7 applied; NIT 5 M80).
+  - Post-Diamond (EF-4) SLOPE, both cases (11.27; R27 PASS WITH FIX, FIX 8 / NIT 4 applied M79; coverage gate
+    NIT 6-7 M81-M83, closed by R27 secs. 11-13).
+  - Ford/Diamond base of Lemma 7.3 (11.14-11.16; R16, R19).
+  - Lemma 9.6 / 9.7 parts (R18), the 8.1 package with c_i = 1 under δ (10.7, 10.8, 10.15; R14, R17).
+  - Lemma 6.1-EDGE and T6 (11.8-11.10; R16).
+  - (EF-4) tile part (11.21; R21 PASS WITH FIX, applied M65).
+  - (EF-4) LAT and SLOPE at Ford, Diamond and ROOT4 terminals (11.22-11.24; R20 PASS WITH FIX, applied M66), given
+    (S-inst), which L27's SINST proves (R22 PASS WITH FIX; PROOFMAP N23).
+  - Canonical (R2) on all T5 and odd-s T4 rows (11.18 / 11.20; R15).
+- **Certified only [cert], no proof here:** the Lemma 10.3 statement to c = 1500 (sec. 0 item 3: the published proof
+  is invalid and I have no general repair); canonical (R2) on even-s T4 rows to 600 (off the path: DT2(b) parity,
+  only odd-s T4 and even-s T5 are reached); 11.23's figure-slope check (corroboration).
+- **Recorded failures, not repaired:** Lemma 10.2 as stated (sec. 4.1); T6 in the vertex sense at the 4 Ford corners
+  (11.14; the edge sense is proved and is the one used).
+- **Open L23 referee items:** none. R27 closed NIT 7 in sec. 13 (9a8c8c9). The M84 text fixes from L8's Trellis
+  reconcile (9d36e57) have not been refereed.
+- **Open items on the 10.3 path held by other lines (PROOFMAP sec. 0):** d (Lemma 10.4 fixes; L24 / R25), e (JC 2.52;
+  R26), h (PCHAIN citation fixes; L27), i (LAP Thm 10.1; R26).
+- **Unanswered:** the orchestrator's ROOT4 scope question (c = 4 terminals), deferred by the orchestrator.
+
 ## 0. Summary
 
 1. **The conclusions hold on every real tile up to c = 1500** [cert]. `annals_odo.py` is a third implementation
