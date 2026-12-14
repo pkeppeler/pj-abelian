@@ -71,7 +71,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | 4800 generated-catalogue solve done (5110c47): pre-peel 51,824 wrong cells (excess 0..+10), peel to 0 wrong, 470/563 sub-patches; now: 4800 identity-free run per prereg bb9fa1f (started 01:53Z) |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | H_thin' (pre-registered exact fit): thin 3/3 single-formula, fat control 0/39; SHORT of target 8 (wall limit); 9286aa0 |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | H_thin': thin 3/3, fat 0/39, size-matched 0/20 (not a size effect); SHORT of target 8; conditional mechanism (two-row ridge in central Y0, slack 1), dyy deficit and column range open; 93eded2 |
 
 ---
 

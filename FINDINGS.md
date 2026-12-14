@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 08:34Z (L31 93eded2, merged): H_thin' size control and a conditional mechanism
+
+- **Size-matched control** (pre-registered f907c09, committed 28 min before the result): 0 of 20 same-shape two-row windows, at the same rows but other columns of the same 3 widths, are single-formula. Those windows leave the central Y0 piece (Hessian (-1, 2, 0)) for its neighbours and then Ford webs. So the single-formula property is not a size effect: it says the thin band is the two-row slice of central Y0.
+- **Mechanism, conditional** (RECURSION 2.7; thinmech.py, 8 cases, 4 thin and 4 fat):
+  - [proved lemma] a two-row strip is removable from u iff u >= 1 on it, Lap u <= 0 at interior cells and Lap u <= -1 at its end cells;
+  - [measured 8/8] on the axis, u - v is 0 up to row yd and rises by exactly 1 per row from there (the earlier "max excess = b - yd" law where the rise reaches b, 6 of 8);
+  - thin cases: at rows b, b+1 the excess is maximal on a contiguous run inside central Y0 with Lap v = 1, Lap u = 0, so slack 1 inside and 2 at the ends, and the lemma gives h = 2;
+  - fat cases: the same run has slack-0 cells where a second piece crosses the ridge.
+  - Net: a thin event happens iff u's ridge at rows b, b+1 stays one short in dyy along a capped run inside central Y0.
+- **Open:** why u's dyy is exactly one less than v's along the ridge (which piece u is in there); and the column range of B, which the stored Y0/Y1 saddle lines do not predict (x = 680 vs B at 770 to 947 at W = 1716).
+
 ## 2026-12-14 08:22Z (R29 d9b2677, docs/referee_30.md, merged): Lean bridge read for faithfulness
 
 - Read-only review of lines/L8/TrellisBridge at 6305851 (includes L8's new Canonical.lean, not yet reported to me) against Trellis at 45094b2 and our USES rows. No Lean built.
