@@ -21,6 +21,29 @@ statement carries an explicit hypothesis that is not proved here.
 Local setup note: the GitHub API is gated in this session, so elan cannot resolve toolchains itself. The
 Lean v4.21.0 release tarball was downloaded directly and linked with `elan toolchain link`. CI uses plain elan.
 
+## Non-vacuity of the headline theorems
+
+A theorem whose hypotheses contradict each other is true and useless, and CI cannot see that. For each theorem the
+README relies on, how its hypotheses are known to be satisfiable: (a) no hypotheses left beyond ranges every instance
+meets; (b) the hypotheses are statements about the concrete τ-model, proved in Lean (theorems named); (c) open
+hypotheses, so **the theorem says nothing if one of them is false**; (d) arbitrary data.
+
+| theorem(s) | class | why |
+|---|---|---|
+| grid: `identity_char`, `identity_unique`, `sandpile_identity`, `burns_iff_fscFree`, `e_equiv_zero`, `band_of_twos_iff` | (a) | only `W, H` (with `1 ≤ W, H` where stated); `Ustar` is a definition (`Ustar_isLeast`) |
+| `least_action` | (a) | hypothesis `IsLeast {o \| OdoAdm …} o` is met by `exists_least_odo` whenever the class is nonempty |
+| `burns_iff_odometer_one` | (a) | hypothesis: `s` stable on the grid (e.g. `s = 0`, or `s = e` by `e_nonneg`, `e_le_three`) |
+| `band_rows` / `band_rows'` | (a) | `hB` is discharged by `Ustar_ge_B` (`band_rows'`); `YbOK W yb ∧ 2 yb ≤ H` has a witness for every `W ≥ 0` (`exists_yb_sqrt2`) once `H` is large |
+| switch height: `switch_iff`, `band_row_iff`, `sum_formula`, `no_band_row`, `e_values`, `cap_lt_sqrt2` | (a) | only `W, H ≥ 1` and the stated range of `H`; `capC` is a definition (`cap_spec`) |
+| Bernstein-checker instances (`YT/`, `YL/`, `YCrossT`, `XFamCert`, `CertPilot.wz_*`) | (a) | each is an unconditional sign statement on a box; mutants (`XFam.fl*`, `pt*`, `wroot_mut`) show the checks are not trivially true |
+| `yStrictTheorem`, `lemmaYTheorem`, `cover` | (b) | antecedent `RealParam r q` (L10 Thm 4) holds at every node of every unit-interval tree (`unitRoot_real`, `node_real`; used by `nodeFacts`) |
+| `yAll_II`, `yAll_fills`, `l10_II`, `l10_fills`, `crossFamily_certs` | (a) | no hypotheses beyond the index ranges |
+| `fill_level` | (c) | `FillRed o F` (LPS Thm 7.1 + the fill reduction) for the actual LPS fills is not proved; it is consistent (`F = ∅` satisfies it), but if it fails for the real fills the theorem does not apply to them |
+| `crossFamily_contacts_YW`, `crossFamily_contacts0_YW` (L11 4.5) | (c) | open: `CrossHypPL` (P tree, left-wall tree, `pRight`, `lLeft`), `yAbove`, `wRootOff`. `yAbove` and `wRootOff` are statements about the concrete Lean Y and wall trees; if either is false the theorem is vacuous. `yTree`, `wTree`, `wBelow`, `wRoot_h`, `wInRoot` are proved (b) |
+| seam: `law_param`, `node_equation`, `tree_unique`, `wall_recursion`, `levels_eq_lam`, `IX_eq_tau`, `switch_ratio_of_walls`, `switch_ratio_of_seam`, `centre_closure`, `centre_wall` | (c) | hypotheses are the seam / wall laws and centre conditions (Phase C table); that the τ-model satisfies them is not proved in Lean |
+| `L28Certs` | (d) | `c : ℕ → ℤ` arbitrary; satisfiable by the tabulated function (`L28CERTS.md`) |
+| Trellis bridge (`TrellisBridge/`) | see `TRELLIS_CHECK.md` sec. 8.3 | undischarged hypotheses are listed there |
+
 ## Phase A (`SandpileL8/Algebra.lean`): unconditional, all proved
 
 | theorem | content |
