@@ -52,9 +52,15 @@ five kinds of support (details in [Proof status](#proof-status)):
   boundary curves meet. What enters as named hypotheses is listed in `lines/L33/STATUS.md` ("Hypothesis-only
   items"):
   - facts cited from the Annals paper: the arcs are C¹ (LPS Thm 5.5) and the fills lie in their hexagons (Thm 7.1);
-  - our own geometric facts: the tangent-ray data, the cusp separation, the (G3) diameter bounds (the P side is in
-    Lean; the wall and corner parts are written and under check), and that the relevant curves are graphs near the placement points;
+  - our own geometric facts: the tangent-ray data, the cusp separation, the inputs to the (G3) diameter bounds (the
+    bounds themselves are now in Lean, see below), and that the relevant curves are graphs near the placement points;
   - our certified combinatorics: which arcs meet where, including that patch boundary curves meet only at contacts.
+
+  The (G3) diameter bounds are now proved in Lean as well, for the P and Y sides of the seam, the top wall and the
+  corner balls of Lemma G, from named inputs (the scaling bounds, the structural description of each step, and that
+  chains lie in their hexagons). R30 checked these inputs against the hand proof and against the real configuration (for the wall
+  chains, numerically to depth 40 of the wall tree).
+  The left-wall copies follow by mirror symmetry; they are written and under check.
 
   A referee session (R30, `docs/referee_31.md`) checked each statement against the hand proof. Three steps take a
   different route from the hand proof, and R30 judged all three valid. R30 also found an explicit instance satisfying
@@ -175,7 +181,7 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L29 | Exact grid from piece-level equations: integer data per piece, then U = min over pieces | Paused (`lines/L29/PIECES.md` sec. 6). Exact at W = 300 and 600 (equal to the brute-force identity). At W = 4800 the equations leave 42,358 wrong cells (0.49% of the quarter), fixed only by a final relaxation step; at W = 7801 they leave 694,135 (3.0%). The error grows faster than W. A pre-registered explanation (tangency-point patches, which finite grids have and the continuum lacks) held at 4800 but failed at 7801: only 33.5% of error sources lie near such patches, against 80% predicted. The missing input is the finite-size piece geometry (which patch versions exist and where their domains stop), and there is no candidate law for it. Both results reproduced from a clean copy |
 | L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | Paused (`lines/L30/WINDOW.md` sec. 13). Proved: one-point readout lemmas, and an upper bound on c from any pointwise potential error that needs no extra hypothesis. Certified dead ends: barriers without domains (exact LP duals at 600, 3001, 4800); the explicit fallback filler plus least-action repair (off by order L² at the axis, W = 600); corner renormalisation (mismatch grows like L^1.6); the level-by-level ladder sum (an exact telescoping identity, nothing to contract). Every route reduces to one integer per corner level that only global minimality fixes; L31 proved that no local law does. Key results reproduced from a clean copy |
 | L14 | Seeded solver at larger sizes | 28800 × 43200 (cap 19625) and 33600 × 50400 (cap 22896), both as pre-registered, both reproduced independently from a clean copy, byte for byte. The 33600 file is stored in two parts (`lines/L14/data/README.md`) |
-| L33 | Lean: the topology of the tiling assembly (Lemmas T and G) on the TauCeti library | Proved in Lean from named hypotheses: the theta-curve and sector lemmas, Lemma T (i)-(iv), Lemma G, the placement steps, the 11.4 corner sector, the fill-placement step, patch closures. 114 top theorems, standard axioms, CI-checked. Referee R30: faithful (three steps by alternative routes, judged valid), every theorem has satisfiable hypotheses. Hand inputs listed in its STATUS |
+| L33 | Lean: the topology of the tiling assembly (Lemmas T and G) on the TauCeti library | Proved in Lean from named hypotheses: the theta-curve and sector lemmas, Lemma T (i)-(iv), Lemma G, the placement steps, the 11.4 corner sector, the fill-placement step (both cusp patterns), patch closures, and the (G3) diameter bounds (seam P and Y sides, top wall, corner balls). 164 top theorems, standard axioms, CI-checked. Referee R30: faithful (three steps by alternative routes, judged valid), every theorem has satisfiable hypotheses. Hand inputs and a discharge plan in its STATUS |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what | Running |
 | Librarian | Full-network session that finds and digests papers, code and formalizations (`docs/library/`) | Found the Lean formalizations now used: Trellis (the Annals results) and TauCeti (Jordan curve, crosscuts). For the analytic core, an outside Lean library covers viscosity-solution basics (semijets, Ishii's lemma, Jensen's lemma), but nothing formalizes the LPS Apollonian paper or Pegden-Smart convergence (`docs/library/FORMALIZATIONS.md`) |
 | L21, L23, L24 to L27 | Our own re-proof of the Annals lemmas 7.3 and 10.3 | No longer needed now that Trellis is cited. Being wound down with their current work committed; see [our own re-proof](#our-own-re-proof-of-the-annals-lemmas) |
@@ -608,7 +614,8 @@ Every outside effort we have found (other agent projects, solvers, papers, Lean 
 * **The hand-written parts in Lean.**
   - The tiling topology is in Lean as a deduction from named geometric hypotheses (L33), checked as faithful by
     a referee session (R30). Still hand-proved: the geometric facts listed in `lines/L33/STATUS.md`, including
-    that patch boundary curves meet only at contacts. The (G3) diameter bounds are being formalized.
+    that patch boundary curves meet only at contacts. The (G3) diameter bounds are in Lean from named inputs;
+    a plan for turning the remaining inputs into theorems is in `lines/L33/STATUS.md` ("Discharge plan").
   - The analytic core (links 3 to 5) needs viscosity-solution theory. Mathlib lacks it; an outside Lean library
     covers the basics (`docs/library/FORMALIZATIONS.md` sec. 2), but the LPS Apollonian results and Pegden-Smart
     convergence have no formalization anywhere we found. This is the larger gap.

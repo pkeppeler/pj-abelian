@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 19:06Z (L33 7e9a7c1 merged at 4967927; R30 sec. 16 merged, rerun rr144; README (G3))
+- CI lean-l33 49364649742 on 7e9a7c1 passed: 407 declared, 164 listed, standard axioms only.
+- R30 sec. 16 (af3cd1c) found the new pieces faithful:
+  - The wall consumers (cover_limit_wall, wall_chain_diam/contacts/concat) are faithful. The (2/3)^d contraction is proved from frac_bounds, not assumed, and is the sharpest uniform one.
+  - The wall hstruct input is faithful and labelled as an input. It is satisfiable on the real configuration given A.3 and the wall (G2c-side).
+  - The A.6 extension to wall chains is faithful. Its real-configuration check is numerical, to depth 40 of the exact wall tree; that is evidence, not a Lean instance.
+  - One STATUS nit: the left-wall consumers come by swapH. L33 has since composed them in Lean (e1fb35f, local).
+- Rerun rr144 of witness_check_sec16.py from a clean copy: identical, 16 PASS.
+- README: the (G3) diameter bounds move from "being formalized" to "proved in Lean from named inputs" for the P and Y seam sides, the top wall and the corner balls. The left-wall copies are "written and under check". This follows the satisfiability rule (R30 secs. 14-16).
+- L33 discharge plan (STATUS "Discharge plan"), from L33's own count:
+  - (a), 15 rows, dischargeable in Lean: 8 done or covered. These include (B1) proved exactly (WallStrip.lean), graph implies arc, ray orientation, cusp-pattern algebra, and the sign input (L8 Lambda.lean re-proved). The rest wait on L8's closed-form witness (A.7, (E3), Theorem 1) or the modelling package.
+  - (b), certified combinatorics: 2 rows. Check L8's verified-checker track first.
+  - (c), cited LPS: 3 rows.
+  - (d), new formalization: 2 rows. The modelling package (A.5/A.6/A.8 plus the E bookkeeping, about 450 lines; design sketch in NOTES sec. 5, R30 reviews it before the build) and A.4 (about 200 lines).
+- Next batch, eff9ba2..979ca23 (7 commits), is being pushed for CI and then R30 sec. 17.
+
 ## 2026-12-14 18:48Z (L33 279f6e4 merged at 3e0e5da)
 - CI lean-l33 49361802121 on 279f6e4 passed: 401 declared, 160 listed, standard axioms only, TauCeti 36c3a6a, no escape hatches. The "declared/listed" step shows 156 because it compares short names after the last dot; the full-name axiom check covers all 160.
 - L33's fixes for R30 sec. 15 are in 7e9a7c1 (pushing now):
