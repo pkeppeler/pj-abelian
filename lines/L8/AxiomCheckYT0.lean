@@ -1573,6 +1573,17 @@ import SandpileL8.YTShard0
 #print axioms SandpileL8.YT.isClosed_ZY
 #print axioms SandpileL8.YT.not_interior_of_meet
 #print axioms SandpileL8.YT.fill_level
+#print axioms SandpileL8.XFam.cn_mod
+#print axioms SandpileL8.XFam.inU_oct
+#print axioms SandpileL8.XFam.fR_eval
+#print axioms SandpileL8.XFam.fanP_zero
+#print axioms SandpileL8.XFam.fanP_m1
+#print axioms SandpileL8.XFam.fanP_one
+#print axioms SandpileL8.XFam.topWall_m1_root
+#print axioms SandpileL8.XFam.fan_sep
+#print axioms SandpileL8.XFam.topWall_m1_L
+#print axioms SandpileL8.XFam.topWall_m1_R
+#print axioms SandpileL8.XFam.crossFamily_certs
 #print axioms SandpileL8.YT.piece0_ok
 #print axioms SandpileL8.YT.piece21_ok
 #print axioms SandpileL8.YT.piece23_ok
