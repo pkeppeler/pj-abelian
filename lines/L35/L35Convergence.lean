@@ -8,3 +8,7 @@ import L35Convergence.Bridge
 import L35Convergence.NonVacuityNeg
 import L35Convergence.Penalization
 import L35Convergence.Comparison
+import L35Convergence.Barriers
+import L35Convergence.HalfRelaxed
+import L35Convergence.LemmaL
+import L35Convergence.Taylor

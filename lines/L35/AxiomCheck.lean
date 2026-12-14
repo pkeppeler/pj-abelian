@@ -28,6 +28,8 @@ import L35Convergence
 -- non-vacuity instances
 #print axioms L35.isViscSuper_qf_diag21
 #print axioms L35.isViscSub_qf_threeHalves
+#print axioms L35.isViscSub_qf_diag21
+#print axioms L35.isViscSol_qf_diag21
 #print axioms L35.isViscSuper_zero
 #print axioms L35.isViscSub_barrier
 #print axioms L35.barrier_le_zero
@@ -50,3 +52,19 @@ import L35Convergence
 #print axioms L35.trace_le_of_mem_closure
 #print axioms L35.not_isViscSub_zero
 #print axioms L35.not_isViscSuper_qf_three
+-- barriers 2.2, half-relaxed limits
+#print axioms L35.Ustar_transpose
+#print axioms L35.phiy_le
+#print axioms L35.un_bounds
+#print axioms L35.un_ge_lowB
+#print axioms L35.uUp_usc
+#print axioms L35.uLo_lsc
+#print axioms L35.uLo_le_uUp
+#print axioms L35.barrier_le_uLo
+#print axioms L35.uLo_boundary
+#print axioms L35.uUp_boundary
+-- Lemma L 2.3
+#print axioms L35.lemmaL
+-- Taylor along segments
+#print axioms L35.taylor_lower
+#print axioms L35.taylor_upper

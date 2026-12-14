@@ -182,3 +182,18 @@ theorem barrier_eq_zero_of_boundary {ρ : ℝ} (hρ : 0 < ρ) {z : P2}
     exact le_max_of_le_right (by rw [this]; ring_nf; rfl)
 
 end L35
+
+namespace L35
+
+/-- `q_{diag(2,1)}` is a subsolution too (trace 3), hence a solution: `IsViscSol` is inhabited. -/
+theorem isViscSub_qf_diag21 (Ω : Set P2) : IsViscSub Ω (qf diag21) := by
+  refine ⟨(contDiff_qf _).continuous.upperSemicontinuous.upperSemicontinuousOn _, ?_⟩
+  intro x₀ _ φ hφ hmax
+  have h := qle_hess_of_isLocalMax (contDiff_qf _) hφ hmax
+  rw [hess_qf _ diag21_isHermitian] at h
+  exact not_mem_interior_of_qle (by simp [diag21]; norm_num) h
+
+theorem isViscSol_qf_diag21 (Ω : Set P2) : IsViscSol Ω (qf diag21) :=
+  ⟨(contDiff_qf _).continuous.continuousOn, isViscSuper_qf_diag21 Ω, isViscSub_qf_diag21 Ω⟩
+
+end L35

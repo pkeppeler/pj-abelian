@@ -62,6 +62,9 @@ grid's top row); `Mat2 = Matrix (Fin 2) (Fin 2) ℝ`, entrywise topology, not as
 | n = W + 1, H_n = ceil(ρn) - 1, u_n(ζ) = n⁻² U*(round(nζ)) | `Hn ρ n = ⌈ρ n⌉ - 1`; `un ρ n z = Ustar (n - 1) (Hn ρ n) (round (n z₀)) (round (n z₁)) / n²` (Mathlib `round` = round half up) |
 
 Notes for the referee on the definitions:
+- `IsViscSuper Ω`, `IsViscSub Ω` do not themselves require `Ω` open (R32 C1). Every theorem that uses them for a
+  conclusion assumes `IsOpen Ω` (`comparison`, the bridge lemmas) or is stated on `rect ρ`, which is open
+  (`isOpen_rect`). `isViscSol_qf_diag21`: `q_{diag(2,1)}` is a solution on every Ω, so `IsViscSol` is inhabited.
 - Test functions are global C² (`ContDiff ℝ 2`) and "touching" is a local min / max of `u - φ` in the whole plane at an
   interior point (so it is the same as within Ω). This is the PROOF.md wording. Equivalence with the semijet
   formulation (CIL sec. 2) will come from the viscosity library's
