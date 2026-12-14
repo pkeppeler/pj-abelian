@@ -286,3 +286,113 @@ jobs versus CI are the cache-tool executable that lake builds here.)
 Escape-hatch scan over lines/L33/L33Topology at 499bfb6 (`sorry`, `axiom`, `native_decide`, `implemented_by`, `unsafe`,
 `ofReduceBool`, `opaque`, `@[extern`): 0 hits. AxiomCheck.lean lists every top theorem named in the brief (B, C1-C4,
 T (iv), wrappers), 39 entries.
+
+## 7. Follow-up: the cusp case (L33 9cd76e5, CuspSectors.lean) and the STATUS fixes for F1-F3
+
+Asked by the orchestrator after L33 commit 9cd76e5 (claude/line-L33-topology; CI run 49335943867, success, 43 listed
+theorems). Read: `git show 9cd76e5:lines/L33/L33Topology/CuspSectors.lean` (500 lines, sha256 e625baa1...) and the
+STATUS.md diff 499bfb6..9cd76e5. Below, "C.lean:n" is CuspSectors.lean at 9cd76e5.
+
+### Verdicts
+
+| item | verdict |
+|---|---|
+| 1. `theta_cusp` hypotheses against N l. 947-958 | **stronger**, and unsatisfiable: `s₁`, `s₂` are global and contradict each other at the shared endpoint `b`. **MISMATCH**: `theta_cusp` is vacuously true (Lean proof below). |
+| 1'. `theta_cusp` conclusion against what 11.4 uses | **faithful**: right face assignment, enough for 11.4, once the hypotheses are fixed |
+| 1''. `cusp_sectors` (general form) | cannot be applied to 11.4's theta-curve for the same reason. Not shown vacuous in general. |
+| 2. F1 resolved in STATUS.md | **not resolved** (it rests on the vacuous theorem) |
+| 2. F2 resolved | **partly resolved**: new ledger row and derivation are correct; STATUS.md:279 still says "No Lean hypothesis is stronger than its hand counterpart" |
+| 2. F3 resolved | **resolved** |
+| 3. Non-vacuity of `theta_cusp` | **vacuous**: its hypotheses imply `False`, proved in Lean |
+
+### 7.1 `theta_cusp` is vacuous
+
+`theta_cusp` (C.lean:463-480) takes `c₁ c₂ c : Path a b` (one common endpoint `b`), `e₁ : v₁ = ‖v₁‖ * exp (β * I)`,
+`e₂ : v₂ = ‖v₂‖ * exp (β * I)` (same angle), and
+```
+(s₁ : ∀ z ∈ range c₁, z ≠ a → 0 < ((z - a) / v₁).im)
+(s₂ : ∀ z ∈ range c₂, z ≠ a → ((z - a) / v₂).im < 0)
+```
+Take z = b. It is in both ranges, and b ≠ a by injectivity. Since v₂ = (‖v₂‖/‖v₁‖) v₁ with a positive real factor,
+Im((b - a)/v₂) and Im((b - a)/v₁) have the same sign, so s₁ and s₂ contradict each other. The theorem's hypotheses
+can never all hold. It is true for that reason alone, and it says nothing about cusps.
+
+Machine check: analysis/referee_31/ThetaCuspVacuous.lean. It was compiled against CuspSectors.lean at 9cd76e5, built
+on the 499bfb6 base from sec. 6 (CuspSectors imports only ThreeSectors, which is unchanged; `lake build
+L33Topology.CuspSectors` succeeded). It proves:
+* `R31.theta_cusp_hyps_false`: `Injective c₁`, `v₁ ≠ 0`, `v₂ ≠ 0`, `e₁`, `e₂`, `s₁`, `s₂` ⊢ `False`;
+* `R31.theta_cusp_absurd`: under `theta_cusp`'s full binder list (copied from the `#check` output, which is in the
+  log), the common tangent ray lies in the *inside* of c₁ ∪ c₂. That is the opposite of `theta_cusp`'s first
+  conclusion, so both hold vacuously.
+
+Result (analysis/referee_31/ThetaCuspVacuous.out): exit 0, 0 errors; both
+`[propext, Classical.choice, Quot.sound]`. The 13 warnings are all "variable not referenced": the contradiction uses
+none of the theta, C1, `hin` or angle-order hypotheses.
+
+Why CI cannot catch this: a theorem with contradictory hypotheses compiles, and its axiom check is clean.
+
+### 7.2 What the hand proof gives, and the fix
+
+N l. 949-951: "each arc lies in its outer triangle, which has a side on l_a, and by strict convexity it meets l_a only
+at z; so alpha_1(a) and alpha_2(a) lie in opposite open half-planes of l_a". That claim is about the two *fill arcs*
+alpha_1(a), alpha_2(a). In the theta-curve of 11.4 at z = z_am (J_ab cut by A1, vertices z_am and S(m)), the cusp arcs
+are the whole paths:
+* c₁ or c₂ = Gamma_a^(m) ∪ S([a, m]), which starts with alpha_2(a);
+* the other = alpha_1(a) ∪ alpha_1(b) ∪ Gamma_b^(m) ∪ S([m, b]).
+
+Both end at S(m). Nothing in NOTES puts these whole paths in half-planes, and at S(m) they cannot both be. So `s₁`,
+`s₂` are **stronger** than the hand fact.
+
+The proof uses `s0`/`s1` only at points within the radius R of the vertex (C.lean:345-369: every use carries `hzr` or
+`hxr : ‖z - a‖ < R`). **Fix:** state them locally, for example
+`s₁ : ∃ ρ > 0, ∀ z ∈ range c₁, z ≠ a → ‖z - a‖ < ρ → 0 < ((z - a) / v₁).im`, and shrink R to below ρ. The hand
+proof implies this local form: the rest of each path (after its first fill arc) is compact and misses z_am, so a
+small ball around z_am meets the path only in alpha_2(a) (resp. alpha_1(a)), and N l. 949-951 applies. With that
+change I expect the row to be "=". The ledger row (STATUS.md at 9cd76e5, C3 table, "`s₁`, `s₂` ... | = ") should then
+cite N l. 949-951 together with that compactness step.
+
+The same applies to `cusp_sectors` (C.lean:388-400). There the arcs may have different endpoints `b i`, so the
+contradiction is not automatic. But to apply it to 11.4 one needs either:
+* the theta-curve with c₀, c₁ sharing their far endpoint, where s0/s1 contradict exactly as above; or
+* truncated arcs, where `Fcover` fails: points of the cut-off parts are in no face.
+
+So `cusp_sectors` cannot be applied to 11.4 either until s0/s1 are local.
+
+### 7.3 Conclusion of `theta_cusp` against 11.4 (faithful)
+
+Read with local half-plane hypotheses, the conclusion is right and is what 11.4 uses. In 11.4's Y parent-cusp picture,
+let c₁ be the cusp arc on the left of ρ_a, c₂ the one on the right, and c = A1, which lies inside J_ab = c₁ ∪ c₂
+(that is `hin`), with angle β₃ = β ± π/2 normalised into (β, β + 2π). Then the conclusions read:
+* the ray ρ_a lies in outside J_ab. This is the thin cusp region, consistent with N 9.2 l. 692-694 ("the complement of
+  the thin cusp region is the inside");
+* one sector between ρ_a and A1 lies in int J_am (bounded by Gamma_a^(m) and A1, containing the chain fill);
+* the other lies in the face J' (bounded by alpha_1(a)'s path and A1). That face contains the fill(a, m, b) corner
+  sector (between ρ_a and ρ_m, on alpha_1(a)'s side of l_a) and the half-plane of m's patch.
+
+This is the cyclic order of N l. 953-956. It gives "the sector of fill(a, m, b) is not in int J_am and not outside
+J_ab". With the same argument at z_mb, and (A)/(H-L') for a direction inside the fill corner, it gives `hfillD`. The
+labelling (which cusp arc is c₁) is fixed by the half-planes, so either orientation is covered. So the conclusion is
+faithful. Only the hypotheses fail.
+
+### 7.4 STATUS.md fixes for F1-F3 (at 9cd76e5)
+
+* **F1: not resolved.** STATUS.md now states the cusp case is covered by `theta_cusp` ("**proved** (both cases)" in
+  the summary table; new "C3, cusp case" section). That rests on a vacuous theorem (7.1). The `hfillD` ledger row
+  (STATUS.md:221) still cites only "N 11.4 (uses C3 plus (H-L'))". It should name `theta_cusp` once that is fixed,
+  and until then it should say that the parent-cusp nodes are hand-only.
+* **F2: partly resolved.** The `hball` row is now "**stronger** ... derived by hand below". The derivation section is
+  correct: denominator sum ≥ q + q' + d, width ≤ 1/(q + q' + d - 1), uniform continuity, (G3), and the seam modulus.
+  But STATUS.md:279 still reads "No Lean hypothesis is stronger than its hand counterpart", which now contradicts the
+  ledger. The 7.1 finding makes it false a second time (`s₁`, `s₂`).
+* **F3: resolved.** The new section states that Lean has the open part (Jordan insides, `cells_disjoint`) and that
+  "closures meet only at contacts" stays hand-proved (N 9.2, 7.4). That is accurate.
+* The added note on the Y side's implicit 0 < ξ < 1/2 (init ledger row) matches sec. 3 of this report.
+
+### 7.5 Scope of this check
+
+* I did not re-run CI 49335943867's build; I compiled only CuspSectors.lean and my test on the 499bfb6 base.
+  The diff 499bfb6..9cd76e5 in lines/L33 touches only CuspSectors.lean, L33Topology.lean, AxiomCheck.lean, STATUS.md
+  and axioms.txt, so the base is the same.
+* I did not try to repair the Lean.
+
+No toy instance is needed for 7.1: the Lean proof shows no instance exists.
