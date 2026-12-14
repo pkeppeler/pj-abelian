@@ -359,6 +359,20 @@ Findings:
   count becomes o(L^2) relative to a growing set of resolved pieces is open; a third width (L29 can emit 4800 or 7801)
   would give a slope.
 
+## 7. Next steps
+0. Route (b), the s0 ladder sum: pre-registered test DONE (PREREG_ladder.md). The sum telescopes exactly
+   (2019/2019; s0 = b_0 + 1 always), so it neither accumulates nor contracts. The s0 bound is equivalent to
+   bounding one level's wall row b_K to O(1), which is the same free-integer problem at every level (L31 2.4c).
+   Measured: the b_k residual spreads are below 2 at every level k = 1..5. Route stopped.
+1. Corner pieces (4.1): pre-registered test DONE (PREREG_corner.md). The mismatch is not a fixed quadratic plus O(1):
+   the fit residual on the 0.1 L box grows from 2.2 to 68 along the chain. Route stopped.
+   Disclosure: the quadratic fit (P1) was not run before the pre-registration; P2's max|D| had already been
+   reported in sec. 4.1, so P2 was not a real prediction.
+2. Min-of-pieces upper barrier at a certified W with true piece data (L29's piece generator, or a half-strip
+   segmentation): resolve pieces above a relative size, fill smaller gaps by min of parents, find where gluing fails.
+3. The seam at S(0): extract the discrete seam pieces near (xc, beta L) across W (with L31) and test whether a
+   finite-type local barrier exists at each scale.
+
 ## 8. The Y0-P0 rung at S(0): what it forces on (b, yd)
 
 Task from the orchestrator (with L31 45a9a98): which constraints does the rung put on Y0's block end b and Y-defect
@@ -529,19 +543,63 @@ What this rules out, and what it does not:
   values are O(L^2) too high pays Theta(L^2) at the axis. A usable filler must be within O(L) of v on the residue
   itself. That is again the generator problem.
 
-## 7. Next steps
-0. Route (b), the s0 ladder sum: pre-registered test DONE (PREREG_ladder.md). The sum telescopes exactly
-   (2019/2019; s0 = b_0 + 1 always), so it neither accumulates nor contracts. The s0 bound is equivalent to
-   bounding one level's wall row b_K to O(1), which is the same free-integer problem at every level (L31 2.4c).
-   Measured: the b_k residual spreads are below 2 at every level k = 1..5. Route stopped.
-1. Corner pieces (4.1): pre-registered test DONE (PREREG_corner.md). The mismatch is not a fixed quadratic plus O(1):
-   the fit residual on the 0.1 L box grows from 2.2 to 68 along the chain. Route stopped.
-   Disclosure: the quadratic fit (P1) was not run before the pre-registration; P2's max|D| had already been
-   reported in sec. 4.1, so P2 was not a real prediction.
-2. Min-of-pieces upper barrier at a certified W with true piece data (L29's piece generator, or a half-strip
-   segmentation): resolve pieces above a relative size, fill smaller gaps by min of parents, find where gluing fails.
-3. The seam at S(0): extract the discrete seam pieces near (xc, beta L) across W (with L31) and test whether a
-   finite-type local barrier exists at each scale.
+## 12. Sharper translation of a sup-norm rate into a window [proved]
+
+Everything about Pegden-Smart Thm 22 itself (its setting, eps-approximation, why route A fails) is in L16 NOTES 4.5.
+That route stays closed by the user's rule; no hypothesis work is done here. This section only sharpens the
+translation step, using Theorem 6 (sec. 1.3).
+
+**Corollary 12.1 [proved].** Let L = W + 1, y1 = floor(0.45 L), a = hL - y1, Q(y) = (hL - y)^2/2. Suppose
+|v(xc, y1) - Q(y1)| <= E at the single axis point (xc, y1). This holds, for example, whenever sup |U* - L^2 u-bar(./L)| <= E
+and u-bar = Q on the lower axis.
+* Upper side, unconditional: c <= hL + E/a + 1.
+* Lower side, given (N2') at y1: if E <= a^2/2 then c >= hL - 3/2 - 2E/a.
+* Proof: Theorem 6. The upper half uses only the readout c <= y1 - 1 + k(v(xc, y1)) (Cor. 5) and k(V) <= sqrt(2V) + 1.
+  The lower half uses T(c + 1 - y1) >= v(xc, y1) from (N2').
+* With E = K L^(2 - eps/8) (Thm 22's form) and a ~ 0.23 L: c - hL <= 4.4 K L^(1 - eps/8) + 1 and
+  c - hL >= -(8.7 K L^(1 - eps/8) + 3/2).
+  - The upper side needs nothing beyond the rate and u-bar = Q on the axis.
+  - The lower side additionally needs (N2') at y1 (measured on every certified W, sec. 2; not proved).
+  - Compared with L16 4.5: L16 had n^(1 - eps/8) only with the full (N2), and n^(1 - eps/16) without it. Here the
+    upper side needs no (N2) at all, and the lower side needs only (N2'), which allows any number of defect rows.
+* Inputs still required, unchanged from L16 4.5: (i) a sup-norm rate (Thm 22's eps-approximation hypothesis is open,
+  and its natural proof fails for gamma < 1); (ii) u-bar = Q on the lower axis (PROOF.md's conditional limit
+  identification, C1(a2)). The resulting window is vacuous at every computable size (L16 4.5, item 4).
+
+## 13. Status at pause (2026-12-14)
+
+L30 is paused at the orchestrator's request.
+
+**Certified walls** (exact computations; each states its class):
+* Sec. 3: deficit-type fillers (Lap <= 0 on the residue R_l) cost c_+ - c = 0.27-0.33 |R_l| / L, per W in 200..800. All-W
+  growth ~L^0.28 is measured, not proved.
+* Sec. 6: min-of-pieces barriers from exact piece data at W = 600, 3001, 4800 are not admissible. The rim violations
+  scale like L^1.71 and track the residue area.
+* Sec. 10: no min of globally defined quadratic + bounded-periodic pieces is within O(L) of U* at the axis. The error is
+  >= 0.0086 L^2 (Y0 point) and >= 0.0048 L^2 (P0 point) at 600 / 3001 / 4800, by exact LP duals. So domains are
+  unavoidable.
+* Sec. 11: the explicit filler "fallback + least-action repair" is off by Theta(L^2) at the axis (W = 600). The
+  domain class itself contains v_inf, so it is not obstructed.
+* Corner route (PREREG_corner.md) and ladder route (PREREG_ladder.md): tested against pre-registered predictions and
+  stopped. The corner mismatch is a continuum-size mode. The s0 ladder sum is an exact telescoping identity, so it
+  neither accumulates nor contracts.
+
+**Proved:**
+* Lemmas 1, 1b (monotone in x and y); 2-4 (restriction, non-expansiveness, downward propagation).
+* Cor. 5 (c + 1 = min_y m(y); half of (N2) free).
+* Theorem 6 and Cor. 12.1 (one-point barrier accuracy E gives a window O(1 + E/L); upper side unconditional, lower
+  side needs only (N2')).
+* The barrier calculus (min/max of pieces, generalised Lemma C).
+* Prop. 7 (increment step for odd W, conditional on two local inequalities).
+* The rung lemma (the Y0-P0 zero saddle is automatic on the axis).
+
+**Open:**
+* An O(1) or O(log L) window for all W.
+* Every route tried reduces to ONE integer per ladder level (Y0's top slope s0 = b_0 + 1, equivalently any single
+  level's wall row), fixed by global minimality. L31 2.4c proves that no local law fixes it.
+* Measured: that integer's residual spread is below 2 at every level, and c - hL stays in [-1.28, 0.13] for W >= 200.
+* Missing object: an explicit residue filler within O(L) of v that glues (sec. 6, 11), or any other non-local
+  handle on the per-level integer.
 
 ## Files
 * `hsk.c`: exact least function with per-cell constraint shift, certified (generalised peeling lemma).
