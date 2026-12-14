@@ -10,7 +10,8 @@ graph of a function continuous on `(x₁, x₂)` and with values in `(y₁, y₂
 hypothesis becomes "`J` meets the box exactly in the graph of `f`".
 
 * `L33.isPreconnected_above`, `L33.isPreconnected_below`.
-* `L33.meets_inside_of_graph`: placement by a graph and an upward vertical ray.
+* `L33.meets_inside_of_graph`: placement by a graph and an upward vertical ray (Y side).
+* `L33.meets_inside_of_graph_mirror`: the same with a downward ray (P side; NOTES' "above" is smaller `η`).
 -/
 
 open Set Function TauCeti
@@ -154,5 +155,71 @@ theorem meets_inside_of_graph {J A : Set ℂ} (hJ : IsJordanCurve J) (hx : x₁ 
         linarith [h'.2]
   exact meets_inside_of_local_sides hJ hx₀J isOpen_box hx₀box hsplit
     (isPreconnected_above hf hfa hfb) (isPreconnected_below hf hfa hfb) ⟨hq, hqa⟩ hR hqR hRJ hRu hA
+
+/-- **Placement by a graph and a vertical ray, mirrored** (NOTES 9.2, P side). In `lemmaG_Q`'s coordinates
+(`re = ξ`, `im = η`) the P side is `{η > f(ξ)}`, and NOTES' "above" means smaller `η`. So on the P side the far
+point `q` is below the graph with a downward ray, and `A` meets the box above the graph. `meets_inside_of_graph`
+is the Y-side orientation. -/
+theorem meets_inside_of_graph_mirror {J A : Set ℂ} (hJ : IsJordanCurve J) (hx : x₁ < x₂)
+    (hf : ContinuousOn f (Ioo x₁ x₂)) (hfa : ∀ x ∈ Ioo x₁ x₂, y₁ < f x)
+    (hfb : ∀ x ∈ Ioo x₁ x₂, f x < y₂)
+    (hgraph : J ∩ box x₁ x₂ y₁ y₂ = {z ∈ box x₁ x₂ y₁ y₂ | z.im = f z.re})
+    {q : ℂ} (hq : q ∈ box x₁ x₂ y₁ y₂) (hqb : q.im < f q.re)
+    (hray : ∀ z ∈ J, z.re = q.re → q.im < z.im)
+    (hA : (A ∩ {z ∈ box x₁ x₂ y₁ y₂ | f z.re < z.im}).Nonempty) :
+    (A ∩ inside J).Nonempty := by
+  set m := (x₁ + x₂) / 2
+  have hm : m ∈ Ioo x₁ x₂ := ⟨by simp only [m]; linarith, by simp only [m]; linarith⟩
+  set x₀ : ℂ := (m : ℂ) + (f m : ℂ) * Complex.I
+  have hx₀box : x₀ ∈ box x₁ x₂ y₁ y₂ :=
+    ⟨by simpa [x₀] using hm, by simpa [x₀] using ⟨hfa m hm, hfb m hm⟩⟩
+  have hx₀J : x₀ ∈ J := by
+    have : x₀ ∈ {z ∈ box x₁ x₂ y₁ y₂ | z.im = f z.re} := ⟨hx₀box, by simp [x₀]⟩
+    rw [← hgraph] at this; exact this.1
+  set R : Set ℂ := (fun t : ℝ => q - (t : ℂ) * Complex.I) '' Ici 0
+  have hR : IsPreconnected R := isPreconnected_Ici.image _ (by fun_prop)
+  have hqR : q ∈ R := ⟨0, mem_Ici.mpr le_rfl, by simp⟩
+  have hRJ : Disjoint R J := by
+    rw [disjoint_left]
+    rintro _ ⟨t, ht, rfl⟩ hJt
+    have := hray _ hJt (by simp)
+    simp at this
+    linarith [show (0 : ℝ) ≤ t from ht]
+  have hRu : ¬ Bornology.IsBounded R := by
+    intro hb
+    obtain ⟨r, hr⟩ := (Metric.isBounded_iff_subset_closedBall 0).mp hb
+    have hmem : q - ((‖q‖ + |r| + 1 : ℝ) : ℂ) * Complex.I ∈ R :=
+      ⟨‖q‖ + |r| + 1, by simp only [mem_Ici]; positivity, rfl⟩
+    have h1 := hr hmem
+    rw [Metric.mem_closedBall, dist_zero_right] at h1
+    have h2 : ‖((‖q‖ + |r| + 1 : ℝ) : ℂ) * Complex.I‖ ≤ ‖q - ((‖q‖ + |r| + 1 : ℝ) : ℂ) * Complex.I‖ + ‖q‖ := by
+      have := norm_sub_le q (q - ((‖q‖ + |r| + 1 : ℝ) : ℂ) * Complex.I)
+      simp at this ⊢; linarith
+    have h3 : ‖((‖q‖ + |r| + 1 : ℝ) : ℂ) * Complex.I‖ = ‖q‖ + |r| + 1 := by
+      rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
+        abs_of_nonneg (by positivity)]
+    linarith [norm_nonneg q, le_abs_self r]
+  have hsplit : box x₁ x₂ y₁ y₂ \ J =
+      {z ∈ box x₁ x₂ y₁ y₂ | z.im < f z.re} ∪ {z ∈ box x₁ x₂ y₁ y₂ | f z.re < z.im} := by
+    ext z
+    constructor
+    · rintro ⟨hz, hzJ⟩
+      rcases lt_trichotomy (f z.re) z.im with h | h | h
+      · exact Or.inr ⟨hz, h⟩
+      · exfalso
+        have : z ∈ {z ∈ box x₁ x₂ y₁ y₂ | z.im = f z.re} := ⟨hz, h.symm⟩
+        rw [← hgraph] at this; exact hzJ this.1
+      · exact Or.inl ⟨hz, h⟩
+    · rintro (⟨hz, h⟩ | ⟨hz, h⟩)
+      · refine ⟨hz, fun hzJ => ?_⟩
+        have h' : z ∈ J ∩ box x₁ x₂ y₁ y₂ := ⟨hzJ, hz⟩
+        rw [hgraph] at h'
+        linarith [h'.2]
+      · refine ⟨hz, fun hzJ => ?_⟩
+        have h' : z ∈ J ∩ box x₁ x₂ y₁ y₂ := ⟨hzJ, hz⟩
+        rw [hgraph] at h'
+        linarith [h'.2]
+  exact meets_inside_of_local_sides hJ hx₀J isOpen_box hx₀box hsplit
+    (isPreconnected_below hf hfa hfb) (isPreconnected_above hf hfa hfb) ⟨hq, hqb⟩ hR hqR hRJ hRu hA
 
 end L33

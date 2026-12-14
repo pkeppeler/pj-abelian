@@ -426,15 +426,27 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
 - `L33.isPreconnected_above`, `isPreconnected_below` (GraphSides.lean): in an open box, the parts strictly above and
   strictly below the graph of a function continuous on the base interval, with values inside the box, are
   preconnected.
-- `L33.meets_inside_of_graph` replaces the abstract local-sides hypotheses of `meets_inside_of_local_sides` with what
-  N 9.2 states:
-  - "near x0, J_ab is the graph alone": `J ∩ box = graph of f`;
-  - "above the graph there are no P-side points" (the vertical segment / ray): every point of `J` with the same real
-    part as `q` lies below `q`;
-  - A meets the part of the box below the graph.
+- `L33.meets_inside_of_graph` and `L33.meets_inside_of_graph_mirror` replace the abstract local-sides hypotheses of
+  `meets_inside_of_local_sides` with what N 9.2 states.
+  - **Orientation** (correction, referee R30 sec. 10). An earlier version of this paragraph glossed N 9.2's "above"
+    as larger `im`, which reverses NOTES' convention without saying so. In NOTES, "above" means smaller `η`, and the P
+    side is `{η > f(ξ)}` (N 9.2 (2)). In `lemmaG_Q`'s coordinates (`re = ξ`, `im = η`):
+    - P side: `meets_inside_of_graph_mirror`. `q` is at `im < f` with a downward ray, and A (e.g. A1) meets the box
+      at `im > f`.
+    - Y side: `meets_inside_of_graph`, the mirror image: `q` at `im > f`, upward ray, A at `im < f`.
+  - The shared hypotheses are:
+    - "near x0, J_ab is the graph alone": `J ∩ box = graph of f`;
+    - "above the graph there are no P-side points" (N 9.2's vertical segment, extended to a ray): every point of `J`
+      with the same real part as `q` lies strictly on the side of `q` away from the ray (`q.im < z.im` in the mirror
+      version, `z.im < q.im` in the Y-side one);
+    - A meets the part of the box on the other side of the graph from `q`.
 
-  Conclusion: A meets the inside of `J`. Witness: `J` the unit circle, box `(-1/2, 1/2) × (1/2, 3/2)`,
-  `f(x) = √(1 - x²)`, `q = 1.2i`, `A = [0, 0.9i]`.
+  Conclusion: A meets the inside of `J`. Witnesses:
+  - Y-side form: `J` the unit circle, box `(-1/2, 1/2) × (1/2, 3/2)`, `f(x) = √(1 - x²)`, `q = 1.2i`, `A = [0, 0.9i]`.
+  - Mirror form: `J` the unit circle, box `(-1/2, 1/2) × (-3/2, -1/2)`, `f(x) = -√(1 - x²)`, `q = -1.2i`,
+    `A = [-0.9i, 0]`. Points of the circle with real part `0` are `±i`, both with `im > -1.2`. `A` meets the box
+    at `-0.6i`, above `f(0) = -1`.
+  - A machine-checked witness for the original form is R31's `graph_witness`.
 - `L33.concat_isArc` (Interface.lean): the C1 hypotheses give `IsArc (insert q (⋃ n, range (γ n))) (p 0) q`. This is
   exactly the edge form `G.arc i` used for the chains in `LemmaT`, `LemmaGStep` and `LemmaGInit`.
 

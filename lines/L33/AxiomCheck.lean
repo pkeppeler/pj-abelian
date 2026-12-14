@@ -70,6 +70,7 @@ import L33Topology
 #print axioms L33.isPreconnected_above
 #print axioms L33.isPreconnected_below
 #print axioms L33.meets_inside_of_graph
+#print axioms L33.meets_inside_of_graph_mirror
 #print axioms L33.concat_isArc
 -- L10 Theorem 1 (a), (b) finite depth, re-proved from L8 SeamCurve.lean; Lemma T (iv) from per-node (G3)
 #print axioms L33.Seam.seam_bounds
