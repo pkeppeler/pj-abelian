@@ -315,6 +315,12 @@ three facts.
 A later continuum-seeded solver (line L14) reaches 28800 × 43200: 5.4·10¹¹ topplings and about 2.4 hours on one
 core. Regenerated from a clean copy of the repository, it matched the stored identity byte for byte.
 
+Prior work on fast identities: the doubling seed is not new. A 2026 blog post by Eavan computes square identities
+up to 16384 × 16384 the same way: upscale the half-size identity, solve the Poisson equation, round, then burn
+until recurrent. Fish's 2017 Reed thesis already seeded with a fitted polynomial approximation of the toppling counts. What we did not
+find elsewhere is a seed taken from the continuum solution. Sources and the other records we found are in
+[`docs/library/IDENTITY_RECORDS.md`](docs/library/IDENTITY_RECORDS.md).
+
 ## The pillar and the band never coexist
 
 The pillar loses about 1.15 columns and gains about 1.57 rows per extra row of height, and dies within about

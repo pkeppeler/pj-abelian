@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 12:50Z (librarian 93a92b5 merged): identity size records and prior art for the fast solver
+
+The user asked whether we have the fastest simulator. The librarian's extended search is in docs/library/IDENTITY_RECORDS.md (line-verified against sources by the librarian; I confirmed by web search only that the Eavan post exists under that title).
+- Largest identity found elsewhere: 16384 x 16384 (2.7e8 cells), Eavan's blog, 2026-03-08, "just under an hour" on an 8-core laptop CPU, power-of-2 sizes only. Before that, 10000 x 10000 (Wellons 2020, difference method, 10 days) and 4000 x 4000 (Fish 2017, GPU). Everything in papers is at most 511 x 511. Ours (28800 x 43200, 33600 x 50400) have 4.6x and 6.3x more cells.
+- Correction to what I told the user earlier today: the doubling seed (half-size identity, Poisson solve, round, burn) is published, in that blog post (not peer-reviewed). Fish 2017 seeded with a fitted polynomial odometer. Not found anywhere: a seed from the continuum solution, a least-action correction applied to BTW identities, a W^3 cost analysis. So the generic W^4 to W^3 improvement is not ours; the continuum seed (2 to 5x fewer topplings than doubling) may be.
+- The librarian's per-core comparison (about 40 core-hours at 28800 by W^3 scaling of Eavan's run, against our 2.3) is an estimate from unreported scaling. Not a benchmark.
+- Single-source record: 2^30 chips (Pegden's page, method not stated).
+- Complexity: sandpile prediction is P-complete for d >= 3 (Moore-Nilsson 1999). In 2D it is P-complete for radius >= 2 and at large enough scale (Nguyen-Perrot 2018). It is open for the classic radius-1 von Neumann and Moore neighbourhoods as of 2026. These are parallel-complexity results (NC vs P) and say nothing against fast sequential algorithms.
+- README: added a prior-work paragraph to the solver section crediting Eavan and Fish. No record claim added.
+
 ## 2026-12-14 11:12Z (L29 1e60475 merged): the 4800 error clusters come from pieces the continuum lacks, not misplaced boundaries
 
 L29 compared U* against the continuum map Hessian by Hessian at W = 3001, 4800 and 7801 (lines/L29/PIECES.md sec. 3j; results/chain_geom.txt, chain_ab2.txt, chain_ab2_near4800.txt). Line-reported, labelled [cert] by L29. I have not rerun these: they need L29's cached continuum and segmentation pickles, which would mean regenerating the maps at all three widths.
