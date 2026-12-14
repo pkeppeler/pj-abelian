@@ -142,3 +142,137 @@ theorem band_no_strictly_larger (C : BandCircle) :
     have : (1 : ℝ) ≤ t := by linarith [Nat.cast_nonneg (α := ℝ) N]
     nlinarith
   nlinarith
+
+/-! ## LEMMA_BR's Corollary: (A2) in the paper's form
+
+Source lines matched (integration branch at 4daec7a):
+* docs/paper/paper.md l.158-168: "Let Γ₃ be the set of real symmetric 2×2 matrices A for which there is an
+  integer function w on ℤ² with Δw ≤ 3 and w(x) ≥ x·Ax/2 − o(|x|²)." … "m(C) denotes the corresponding matrix"
+  (triple (a,b,c) ↦ circle with centre (a−b, 2c), radius a+b−2) … "(A2) Maximality. For every circle C of the
+  band packing, m(C) is not in the interior of Γ₃."
+* analysis/recurrence/LEMMA_BR.md, Corollary: "m(C) = A_C + I is not in int Γ₃", via f = w − e,
+  e(x) = x₁(x₁−1)/2 + x₂(x₂−1)/2.
+
+`Gamma3` below is the paper's Γ₃ verbatim, with o(|x|²) in Trellis's ε–R form. `mC C = CircleMatrix C + 1`,
+and `mC_circle` checks it against the paper's (a,b,c) ↦ circle map. "Interior" is the interior inside the
+space of symmetric matrices (Γ₃ ⊆ S², so its interior in all 2×2 matrices is empty):
+m ∉ int Γ₃ means no open U ∋ m has U ∩ S² ⊆ Γ₃.
+-/
+
+/-- The paper's Γ₃. -/
+def Gamma3 : Set (Matrix (Fin 2) (Fin 2) ℝ) :=
+  {A | A.IsSymm ∧ ∃ w : IntegerLatticeFunction, (∀ x, FourNeighborLaplacian w x ≤ 3) ∧
+    ∀ ε : ℝ, 0 < ε → ∃ R : ℝ, ∀ x : GaussianInt, R ≤ (x.re : ℝ) ^ 2 + (x.im : ℝ) ^ 2 →
+      LatticeQuadraticForm A x - ε * ((x.re : ℝ) ^ 2 + (x.im : ℝ) ^ 2) ≤ (w x : ℝ)}
+
+/-- The paper's m(C): the apex matrix `A_C + I`. -/
+noncomputable def mC (C : BandCircle) : Matrix (Fin 2) (Fin 2) ℝ := CircleMatrix C + 1
+
+/-- `mC C`, read as the triple (a, b, c) = (m₁₁, m₂₂, m₁₂), maps to C under the paper's convention:
+centre (a − b, 2c), radius a + b − 2. -/
+theorem mC_circle (C : BandCircle) :
+    mC C 0 0 - mC C 1 1 = (BandCircleEuclideanData C).center.re ∧
+    2 * mC C 0 1 = (BandCircleEuclideanData C).center.im ∧
+    mC C 0 0 + mC C 1 1 - 2 = (BandCircleEuclideanData C).radius := by
+  have h00 : mC C 0 0 = CircleMatrix C 0 0 + 1 := by
+    simp only [mC, Matrix.add_apply, Matrix.one_apply_eq]
+  have h11 : mC C 1 1 = CircleMatrix C 1 1 + 1 := by
+    simp only [mC, Matrix.add_apply, Matrix.one_apply_eq]
+  have h01 : mC C 0 1 = CircleMatrix C 0 1 := by
+    simp [mC, Matrix.add_apply, Matrix.one_apply_ne]
+  rw [h00, h11, h01]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [CircleMatrix] <;> ring
+
+/-- `e(x) = x₁(x₁−1)/2 + x₂(x₂−1)/2` (integer valued). -/
+def eShift (x : GaussianInt) : ℤ := x.re * (x.re - 1) / 2 + x.im * (x.im - 1) / 2
+
+theorem two_eShift (x : GaussianInt) :
+    2 * eShift x = x.re * (x.re - 1) + x.im * (x.im - 1) := by
+  have h1 : (2 : ℤ) ∣ x.re * (x.re - 1) := by
+    have := Int.even_mul_pred_self x.re; exact even_iff_two_dvd.mp this
+  have h2 : (2 : ℤ) ∣ x.im * (x.im - 1) := by
+    have := Int.even_mul_pred_self x.im; exact even_iff_two_dvd.mp this
+  simp only [eShift, mul_add, Int.mul_ediv_cancel' h1, Int.mul_ediv_cancel' h2]
+
+theorem lap_eShift (x : GaussianInt) : FourNeighborLaplacian eShift x = 2 := by
+  have a := two_eShift (x + 1)
+  have b := two_eShift (x - 1)
+  have c := two_eShift (x + ⟨0, 1⟩)
+  have d := two_eShift (x - ⟨0, 1⟩)
+  have e0 := two_eShift x
+  simp only [Zsqrtd.re_add, Zsqrtd.im_add, Zsqrtd.re_sub, Zsqrtd.im_sub, Zsqrtd.re_one,
+    Zsqrtd.im_one] at a b c d
+  have h : 2 * FourNeighborLaplacian eShift x = 4 := by
+    simp only [FourNeighborLaplacian]
+    linear_combination a + b + c + d - 4 * e0
+  omega
+
+/-- **LEMMA_BR Corollary, δ form.** For every band circle and every δ > 0, `m(C) + δI ∉ Γ₃`. -/
+theorem mC_add_not_mem_Gamma3 (C : BandCircle) (δ : ℝ) (hδ : 0 < δ) :
+    mC C + δ • (1 : Matrix (Fin 2) (Fin 2) ℝ) ∉ Gamma3 := by
+  rintro ⟨-, w, hw, hgrow⟩
+  obtain ⟨g, -, -, hno⟩ := band_no_strictly_larger C
+  apply hno δ hδ (fun x => w x - eShift x)
+  · intro x
+    have : FourNeighborLaplacian (fun x => w x - eShift x) x =
+        FourNeighborLaplacian w x - FourNeighborLaplacian eShift x := by
+      simp only [FourNeighborLaplacian]; ring
+    rw [this, lap_eShift]; linarith [hw x]
+  · intro ε hε
+    obtain ⟨R, hR⟩ := hgrow (ε / 2) (by linarith)
+    refine ⟨max R (4 / ε ^ 2), fun x hx => ?_⟩
+    have hx1 := hR x (le_trans (le_max_left _ _) hx)
+    have hx2 : 4 / ε ^ 2 ≤ (x.re : ℝ) ^ 2 + (x.im : ℝ) ^ 2 := le_trans (le_max_right _ _) hx
+    have hq : LatticeQuadraticForm (mC C + δ • (1 : Matrix (Fin 2) (Fin 2) ℝ)) x =
+        LatticeQuadraticForm (CircleMatrix C + δ • (1 : Matrix (Fin 2) (Fin 2) ℝ)) x +
+          1 / 2 * ((x.re : ℝ) ^ 2 + (x.im : ℝ) ^ 2) := by
+      have e1 : mC C + δ • (1 : Matrix (Fin 2) (Fin 2) ℝ) =
+          (CircleMatrix C + δ • (1 : Matrix (Fin 2) (Fin 2) ℝ)) + (1 : ℝ) • 1 := by
+        simp only [mC, one_smul]; abel
+      rw [e1, quadForm_add_smul_one]
+    rw [hq] at hx1
+    have he : ((eShift x : ℤ) : ℝ) =
+        ((x.re : ℝ) ^ 2 + (x.im : ℝ) ^ 2) / 2 - ((x.re : ℝ) + x.im) / 2 := by
+      have := two_eShift x
+      have : (2 : ℝ) * (eShift x : ℝ) = (x.re : ℝ) * (x.re - 1) + (x.im : ℝ) * (x.im - 1) := by
+        exact_mod_cast this
+      linarith
+    push_cast
+    rw [he]
+    -- -t ≤ (ε/4) t² + 1/ε
+    have ab : ∀ t : ℝ, -t ≤ ε / 4 * t ^ 2 + 1 / ε := by
+      intro t
+      have : 0 ≤ ε / 4 * (t + 2 / ε) ^ 2 := by positivity
+      have e : ε / 4 * (t + 2 / ε) ^ 2 = ε / 4 * t ^ 2 + t + 1 / ε := by
+        field_simp; ring
+      linarith
+    have a1 := ab (x.re : ℝ)
+    have a2 := ab (x.im : ℝ)
+    have hεn : 1 / ε ≤ ε / 4 * ((x.re : ℝ) ^ 2 + (x.im : ℝ) ^ 2) := by
+      have := mul_le_mul_of_nonneg_left hx2 (by linarith : (0 : ℝ) ≤ ε / 4)
+      calc 1 / ε = ε / 4 * (4 / ε ^ 2) := by field_simp
+        _ ≤ _ := this
+    nlinarith
+
+/-- **(A2), the paper's statement:** for every band circle `C`, `m(C)` is not in the interior of
+`Γ₃` (interior relative to the symmetric matrices). -/
+theorem A2 (C : BandCircle) :
+    ¬ ∃ U : Set (Matrix (Fin 2) (Fin 2) ℝ), IsOpen U ∧ mC C ∈ U ∧
+      ∀ A ∈ U, A.IsSymm → A ∈ Gamma3 := by
+  rintro ⟨U, hU, hm, hsub⟩
+  obtain ⟨g, hrep, -, -⟩ := band_no_strictly_larger C
+  have hsymA : (CircleMatrix C).IsSymm := hrep.1
+  have hcont : Continuous (fun t : ℝ => mC C + t • (1 : Matrix (Fin 2) (Fin 2) ℝ)) :=
+    continuous_const.add (continuous_id.smul continuous_const)
+  have hpre : (fun t : ℝ => mC C + t • (1 : Matrix (Fin 2) (Fin 2) ℝ)) ⁻¹' U ∈ nhds (0 : ℝ) := by
+    apply hcont.continuousAt.preimage_mem_nhds
+    simpa using hU.mem_nhds hm
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hpre
+  have hmem : mC C + (ε / 2) • (1 : Matrix (Fin 2) (Fin 2) ℝ) ∈ U := by
+    apply hball
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (by linarith)]
+    linarith
+  apply mC_add_not_mem_Gamma3 C (ε / 2) (by linarith)
+  apply hsub _ hmem
+  exact (hsymA.add Matrix.isSymm_one).add (Matrix.isSymm_one.smul _)
+
