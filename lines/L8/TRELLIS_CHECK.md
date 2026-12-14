@@ -1124,3 +1124,63 @@ not read. No direct DiamondTile argument and no use of our row 8 was needed.
   ordered general regime (`P4339_T1_PrecursorSupportGeometry`). The count bound does not need it in the Ford or Diamond
   regimes.
 
+## 8. Complete bridge theorem table, with canonical instances (for the referee)
+
+All theorems are in `TrellisBridge/TrellisBridge/*.lean`, namespace `L8Bridge`. They are compiled only in the L8 session
+(Lean v4.33.0, Mathlib db584cd, Trellis pin 45094b2) and are not in CI. `AxiomCheck.lean` lists all 32. Every
+theorem depends on exactly [propext, Classical.choice, Quot.sound], except `lap_translate_affine`, which depends on
+[propext, Quot.sound]. No file contains `sorry`.
+
+Notation:
+- "canonical data of C" means `(T, h, g)` from Trellis's `BandPeriodicOdometer C`.
+- "cocycle" means: for every v ∈ Λ_C there is an a with A_C v = a and g(x+v) = g x + ⟨x, a⟩ + g v.
+- k(x) = #{(i,s) : x ∈ ∂S_{i,s}}, the number of subtile boundaries through x.
+- "interior" means a footprint vertex of T that is not a boundary footprint vertex.
+
+### 8.1 Main statements
+
+| theorem | file | Lean statement, in words | replaces | canonical instance |
+|---|---|---|---|---|
+| `ford_maximality_fform P` | Bridge | for every f ≥ FordOdometer P with Δf ≤ 1, f - FordOdometer P is bounded | Annals Prop. 4.3 f-form, Ford circles | none needed: no hypotheses beyond P |
+| `diamond_maximality_fform K` | Bridge | the same for DiamondOdometer K | Prop. 4.3 f-form, Diamond circles | none needed |
+| `web_lap_eq_one C T h g …` | Bridge | if T is a band prototile of C, h a `TileOdometer` on T, g extends h, and g is a cocycle, then Δg = 1 on ∂(T + v) for every v ∈ Λ_C | USES row 13 (remark after Lemma 10.2) | `canonical_web` |
+| `web_lap_ge_one` | Bridge | the same with Δg ≥ 1 | USES row 13, the form our chain cites | `canonical_web` (its = 1 implies ≥ 1) |
+| `canonical_web C` | Bridge | every band circle C has canonical data, satisfying all hypotheses of `web_lap_eq_one`, with Δg = 1 on the web | row 13 for every band circle | is the canonical instance |
+| `interior_lower_bound …` | Bridge | for T with a `TileOdometer` and any decomposition data (q, S, hs) with the occurrence, cell-union, sub-odometer and restriction hypotheses: at interior x with k ∈ {2,3,4}, Δg(x) ≥ 3 - k - 1[x = centroid] | USES row 12, k ≤ 4 | via `canonical_interior_lower_bound` |
+| `interior_count_le_four …` | InteriorCount | the same hypotheses without hs and hsub: k(x) ≤ 4 at every interior x | Annals' implicit k ≤ 4 in Lemma 10.3; our row 8's use for k ≥ 5 | via `canonical_interior_lower_bound` |
+| `interior_lower_bound_all …` | InteriorCount | the hypotheses of `interior_lower_bound`, with k ≥ 2 in place of k ∈ {2,3,4}: same bound | **USES row 12, every k ≥ 2** | `canonical_interior_lower_bound` |
+| `canonical_interior_lower_bound C` | Canonical | for every band circle C, the canonical data satisfies the base hypotheses, and either (a) or (b) holds. (a) there are (q, S, hs) with q proper, q 0 = C, and every hypothesis of `interior_lower_bound_all` discharged, and the bound holds at every interior x with k ≥ 2. (b) c ≤ 1 and T has no interior footprint vertex. | **row 12 for every band circle** (Trellis's g) | is the canonical instance |
+| `canonical_decomposes C (1 < c) T h hodo` | Canonical | if c > 1, every `TileOdometer` of C comes from a proper quadruple q with q 0 = C, so case (a) above applies | non-vacuity of (a) for c > 1 | n/a |
+| `maximality_fform C T h g …` | Bridge | if T is a lattice prototile, h is a `TileOdometer` with domain = footprint, g extends h, T + Λ_C tiles exactly, g is a superharmonic representative, and g is a cocycle: every f ≥ g with Δf ≤ 1 has f - g bounded | Annals Lemma 10.5, f-form | `canonical_maximality_instance` for c > 1. For c = 1 there is none, because the c = 1 lattice-tile and tiling facts are proved inline in `BandOdometerTheorem` and not exported as a node. `canonical_maximality` gives the conclusion for every c. |
+| `canonical_maximality C` | Bridge | for every band circle there is a superharmonic representative g that is an Λ^int-cocycle and is maximal in the f-form | Lemma 10.5 / Thm 1.2 existence, every band circle | is an instance (`BandOdometerTheorem`) |
+| `canonical_maximality_instance C (1 < c)` | Canonical | the canonical data satisfies every hypothesis of `maximality_fform` (lattice tile, domain, exact tiling, representative, cocycle, weak cocycle) and its conclusion | Lemma 10.5, c > 1, all hypotheses discharged | is the canonical instance |
+| `extension_unique` | Unique | two g's extending the same h (domain = footprint of T), both weak Λ_C-cocycles, with T + Λ_C covering ℤ²: they differ by a constant | reconcile item 4 (our g_C vs Trellis's g) | n/a (uniqueness) |
+| `odometer_unique_affine` | Unique | any two `TileOdometer`s of C with cocycle extensions (the first with domain = footprint and exact tiling): g₁(x) = g₂(x - u) + ⟨a, x⟩ + c | item 4 | n/a |
+| `lap_eq_canonical` | Unique | any such g₁ has Δg₁(x) = Δg(x - u) for the canonical g, and Δg₁ = 1 on the u-translate of the web | row 13 for our g_C, given its hypotheses | n/a |
+| `lower_bound_transfer` | Unique | for c > 1 and any g₁ with the hypotheses of `odometer_unique_affine`: there are canonical decomposition data (q, T, S) and u with Δg₁(x + u) ≥ 3 - k - 1[cent] at interior x, k ∈ {2,3,4} | row 12 for our g_C, k ≤ 4 | hypotheses satisfiable by `canonical_transfer_instance` |
+| `lower_bound_transfer_all` | InteriorCount | the same with k ≥ 2 | **row 12 for our g_C, every k ≥ 2** | `canonical_transfer_instance` |
+| `canonical_transfer_instance C (1 < c)` | Canonical | the canonical data satisfies every hypothesis of `lower_bound_transfer(_all)` with g₁ = g | non-vacuity | is the canonical instance |
+
+### 8.2 Helpers
+
+| theorem | file | statement |
+|---|---|---|
+| `weakCocycle_of_cocycle`, `cocycle_vec_eq`, `covers_of_tiling` | Unique | cocycle ⇒ weak cocycle; the vector a is determined by v; an exact tiling covers every cell |
+| `lap_translate_affine` | Unique | Δ(g(· - u) + affine)(x) = Δg(x - u) |
+| `footprint_incident_cell`, `boundary_incident_cell` | InteriorCount | a footprint (resp. boundary) vertex of a nonempty tile has an incident cell in the tile |
+| `interior_all_incident` | InteriorCount | an interior footprint vertex has all 4 incident cells in the tile |
+| `diamond_cell_re` | InteriorCount | cells of `DiamondCellDomain m` have re ∈ [-m, m-1] |
+| `general_descent_count_le_one`, `general_count_le_four`, `diamond_count_le_four` | InteriorCount | the regime cases of `interior_count_le_four` (sec. 7.3) |
+| `tileOdometer_domain` | Canonical | every `TileOdometer` has domain = footprint of its tile (induction) |
+| `no_interior_of_card_le_one` | Canonical | a tile with at most one cell has no interior footprint vertex |
+
+### 8.3 Hypotheses not discharged for some circles
+
+- **c ≤ 1, all row 12 theorems.** The unit and line tiles have no interior footprint vertex
+  (`no_interior_of_card_le_one`, and the line tile's footprint = boundary = {anchor}). Row 12 is therefore vacuous
+  there for geometric reasons; no hypothesis fails.
+- **c = 1, `maximality_fform`.** As stated in the table: the conclusion is still covered by `canonical_maximality`.
+- **c = 1, `lower_bound_transfer(_all)`.** These need c > 1 by hypothesis, and row 12 is vacuous for c = 1 anyway.
+- **Our g_C.** Every theorem above is about Trellis's `TileOdometer`. Applying the transfer theorems to our g_C needs
+  our recursive tile odometers to be `TileOdometer`s, which is checked to c = 1500 only (sec. 6, item 4).
+

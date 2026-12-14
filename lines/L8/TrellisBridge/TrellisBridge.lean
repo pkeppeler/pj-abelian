@@ -1,3 +1,4 @@
 import TrellisBridge.Bridge
 import TrellisBridge.Unique
 import TrellisBridge.InteriorCount
+import TrellisBridge.Canonical
