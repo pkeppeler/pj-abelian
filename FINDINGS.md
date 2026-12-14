@@ -4,6 +4,18 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 03:19Z (L31 d5f3e51, 6eed236, 88e7952): H_thin supported by the first test, refuted by the pre-registered stronger one
+
+- First test (27 records, W 1000..2950): thin and one-patch 2, fat and one-patch 0/25. The two thin cases were a
+  single event (W = 2008, same band), so only the fat side was informative.
+- Stronger test, pre-registered before running (6eed236): at least 5 independent thin events, a fixed width order,
+  a 4 h budget, and failure if any thin event needs more than one patch. The first width, W = 1036, gave a thin event
+  (194,0,706) with h = 2 whose band meets two v_inf patches: 200 cells in one and 2 in the other. H_thin FAILS as
+  pre-registered.
+- The 2 extra cells are the two centre columns (W/2, W/2+1), so they may be a segmentation seam on the mirror axis.
+  Testing that would be a new hypothesis needing its own pre-registration; it is not claimed. The run continues to
+  its stop for descriptive data only.
+
 ## 2026-12-14 02:54Z (L14 3a326c4): 33600 x 50400 identity, pre-registered cap and crease row both hit
 
 - Burning-test PASS in L14's own run. Cost: 1.056e12 topplings, 16,378 s for the solver plus 426 s to build the seed;
