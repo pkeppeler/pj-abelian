@@ -112,20 +112,24 @@ appears at height exactly \(2c(W)+3\), where \(c(W)\) is the last
 nonzero row of an explicit half-strip problem. We prove (with a written
 proof that cites the Crandall-Ishii-Lions comparison lemmas) that
 \(c(W)/W\) converges, so the switch ratio exists. We prove that it
-equals \(2h\) conditionally on the two halves of Levine, Pegden and
-Smart's theorem that the maximal integer superharmonic Hessians are the
-circles of the Apollonian band packing. We could not follow some
-intermediate steps of the published proofs as written (no theorem of
-that paper is in question); our replacement proofs are complete except
-for three combinatorial statements that are checked by computer (to
-curvature 600) but not yet fully proved, and referee audits of some
-recent proofs. The constant comes from a self-similar corner: a seam
-between two Ford families of Apollonian pieces obeys exact local laws on
-the Farey tree, one shape number survives as the fixed point of an
-explicit contraction, and a centre closure gives \(h\). Verified
-identities up to \(24000\times36000\) agree with the closed form, but we
-show that the large-grid data pin \(h\) only to an interval of width
-about \(4\times10^{-5}\).
+equals \(2h\), using Levine, Pegden and Smart's characterisation of
+integer superharmonic matrices by the Apollonian band packing, which we
+cite through the authors' own Lean formalization (Trellis) and 42 bridge
+theorems of ours, built and axiom-checked by a weekly CI job; that each
+Lean statement says what our proof uses is checked by reading. The rest
+of the identification rests on exact-arithmetic certificates and on a
+hand-written analytic core and topological assembly checked only by AI
+referee sessions. We could not follow some intermediate steps of the
+published proofs as written (no theorem of that paper is in question);
+our own replacement proofs are kept as an independent second route. The
+constant comes from a self-similar corner: a seam between two Ford
+families of Apollonian pieces obeys exact local laws on the Farey tree,
+one shape number survives as the fixed point of an explicit contraction,
+and a centre closure gives \(h\). Verified identities up to
+\(28800\times43200\) agree with the closed form; we show that the
+large-grid data pin \(h\) only to an interval of width about
+\(4\times10^{-5}\), and that the \(W=28800\) cap separates the closed
+form from an older fitted value by one integer.
 
 \textbf{Contents.} 1 Introduction. 2 Setting and main theorem (with
 status table). 3 Derivation of the closed form. 4 The proof: switch
@@ -231,16 +235,16 @@ their status (Section 2 has the precise statements):
   Crandall-Ishii-Lions{]}. \(c(W)/W\) converges, so the switch ratio
   \(\lim H_{\mathrm{switch}}(W)/W\) exists.
 \item
-  \textbf{Its value} {[}conditional{]}. If every circle of the
-  Apollonian band packing satisfies the existence half (A1) of
-  {[}LPS-Ann, Thm 1.2{]}, the switch ratio is at most \(2h\). If in
-  addition every circle satisfies the maximality half (A2), it equals
-  \(2h\). The status of (A1) and (A2) is the subject of Section 2.4 and
-  Appendix A: both are published theorems, but we could not follow some
-  intermediate steps of their proofs as written, and our replacement
-  proofs leave three combinatorial statements open (Section 2.4, rows
-  28, 29, 31; each computer-certified to curvature 600). Several of the
-  newest replacement proofs are not yet refereed.
+  \textbf{Its value} {[}given the trust base{]}. The switch ratio equals
+  \(2h\). The proof uses the two halves (A1), (A2) of {[}LPS-Ann, Thm
+  1.2{]}, which we cite through the authors' Lean formalization Trellis
+  plus 42 bridge theorems (Lean, checked weekly in CI; statement
+  matching by reading). The rest rests on the trust base of Section 2.3:
+  exact-arithmetic certificates, a hand-written topological assembly,
+  and the hand-written analytic core. We could not follow some
+  intermediate steps of the published proofs of {[}LPS-Ann{]} as written
+  (Appendix A); our own replacement proofs are kept as an independent
+  second route, with a few statements still only computer-certified.
 \item
   \textbf{The derivation} (Section 3). The constant comes from a
   self-similar corner. The seam between two Ford families of Apollonian
@@ -250,12 +254,14 @@ their status (Section 2 has the precise statements):
   \(\lambda=\tau^2/(\tau^2+\tau+1)\); a centre closure gives \(h\).
 \item
   \textbf{Evidence} (Section 5). Verified identities up to
-  \(24000\times36000\) agree with the closed form. Of the cap
+  \(28800\times43200\) agree with the closed form. Of the cap
   predictions written down before the corresponding results were known,
   all but one were exact and that one was off by one row; several were
   committed after the run had started. We are explicit about what this
-  evidence can and cannot distinguish: the large-grid caps pin \(h\)
-  only to an interval of width about \(4\times10^{-5}\).
+  evidence can and cannot distinguish: the caps at \(W=19200\) and 24000
+  pin \(h\) only to an interval of width about \(4\times10^{-5}\); the
+  \(W=28800\) cap, pre-registered, separates the closed form from an
+  older fitted value by one integer.
 \end{enumerate}
 
 \hypertarget{what-this-paper-does-not-claim}{%
@@ -265,10 +271,11 @@ claim}\label{what-this-paper-does-not-claim}}
 \begin{itemize}
 \tightlist
 \item
-  It does not claim an unconditional proof of the value \(2h\).
-  Hypotheses (A1) and (A2) are cited published results whose proofs
-  contain steps we could not follow as written; our replacement proofs
-  are not finished.
+  It does not claim an unconditional proof of the value \(2h\). The
+  proof rests on the trust base of Section 2.3: in particular the
+  hand-written analytic core and topology have been checked only by AI
+  referee sessions, and the match between the Lean statements of Trellis
+  and the statements we use is checked by reading, not by machine.
 \item
   It does not claim human review. ``Refereed'' in this paper means
   checked by a separate Claude session acting as a referee (Appendix B).
@@ -399,11 +406,26 @@ has exactly \(c(W)+1\) rows. Moreover \(c(W)<(W+1)/\sqrt2+1\).
 input (numerically \(h_L\) is about 0.6708; this value is measured, not
 certified).
 
-\textbf{Theorem 3 (the value; conditional).} Assume the cited results
-C1(b)-(f) of {[}LPS-GAFA{]}, C2 of {[}CIL92{]} and C3 (Eilenberg's
-inequality, {[}Fed69, 2.10.25{]}), the exact-arithmetic certificates of
-Section 4.4, and the hand-written topological assembly of Section 4.4
-(Lemma G). Then:
+\textbf{Trust base.} (a) Cited results: {[}LPS-Ann{]}, covered by the
+authors' Lean formalization Trellis (built at commit 45094b2, Lean
+v4.33.0) through 42 bridge theorems of ours, both built and
+axiom-checked from scratch by a weekly CI workflow
+(\texttt{.github/workflows/lean-trellis.yml}, first run 49285120764
+passed on 14 Dec 2026), with the statement matching checked by reading
+in \texttt{lines/L8/TRELLIS\_CHECK.md} and audited by a referee session
+(R29); {[}LPS-GAFA{]}, every statement of which we used is re-proved
+here or replaced (line L13, \texttt{docs/citations\_hardening.md}), by
+hand, and refereed; the Crandall-Ishii-Lions comparison lemmas
+{[}CIL92{]}; and one fact from geometric measure theory, {[}Fed69,
+2.10.25{]}, which also has an elementary replacement. (b)
+Exact-arithmetic Python certificates (Section 4.4), a part of them also
+in Lean. (c) The hand-written topology of the tiling assembly (Lemma G,
+Section 4.4), refereed; Lean's library has no Jordan curve theorem,
+which it needs, and a search for an existing formalization is under way.
+(d) Steps B and C (links 3 and 4), written and refereed.
+
+\textbf{Theorem 3 (the value; given the trust base).} Assume (a)-(d).
+Then:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -412,51 +434,40 @@ Section 4.4, and the hand-written topological assembly of Section 4.4
   (A1) implies \(h_\infty\le h\), that is,
   \(\lim H_{\mathrm{switch}}(W)/W\le2h\).
 \item
-  (A1) and (A2) together imply \(h_\infty=h\), that is,
+  (A1) and (A2) together imply \(h_\infty=h\).
+\item
+  (A1) and (A2) hold for every circle of the band packing (Trellis,
+  through the bridge; status table row 20a). Hence
 \end{enumerate}
 
 \[\lim_{W\to\infty}\frac{H_{\mathrm{switch}}(W)}{W}=2h=1.3627941399\ldots,\qquad \lim_{W\to\infty}\frac{c(W)}{W}=h.\]
 
-Theorem 3.2 is the statement that the switch happens at the closed form.
-Everything that is not unconditional in it is named: the trust base
-(cited results, certificates, topology) and the hypotheses (A1), (A2).
+What this is conditional on, exactly: the trust base (a)-(d). In (a),
+the part about {[}LPS-Ann{]} is machine-checked except for the statement
+matching, which is by reading. Parts 1 and 2 are proved here given
+(b)-(d) and the cited results other than {[}LPS-Ann{]}; part 3 is the
+citation.
 
 \textbf{Status of (A1) and (A2) (details in Section 2.4 and Appendix
-A).} Both are published {[}LPS-Ann{]}. The published route to (A1) goes
-through {[}LPS-Ann, Lemma 10.3{]}, whose proof cites a clause of Lemma
-10.2 that, as written, fails at the diamond circle of curvature 12; and
-the Claim in Prop. 4.3, the base of the published proof of (A2), as
-written fails for a 4-cell set at denominator 3 (Appendix A). Our
-replacement proofs prove:
-
-\begin{itemize}
-\tightlist
-\item
-  (A2) for every Ford circle and every diamond circle, using only the
-  growth Lemma 4.1 and the boundary clause of Lemma 4.2 of {[}LPS-Ann{]}
-  {[}proved here, given cited X; refereed{]};
-\item
-  (A2) for every other circle, given cited {[}LPS-Ann{]} inputs that
-  include the lower half of the Lemma 10.3 pattern {[}proved here, given
-  cited X; refereed{]};
-\item
-  (A1) and the lower half of Lemma 10.3 for every circle, given three
-  statements that are computer-certified but not yet fully proved: (R1)
-  at the first level, (R2) for its third junction type and one clause of
-  its Ford/Diamond end case, and the Ford base case with \(c_4>0\) (rows
-  28, 29, 31). The re-proof of {[}LPS-Ann, Lemma 7.3{]}, including its
-  base cases, is written and refereed (row 32). Several recent proofs
-  used here are still under referee audit (rows 27, 29).
-\end{itemize}
-
-Both (A1) and the needed half of Lemma 10.3 are computer-certified for
-every circle of curvature at most 1500 by three independent
-implementations; (A2) is certified for every circle of curvature at most
-600 by two independent programs. So both inequalities of Theorem 3 rest,
-beyond the trust base, on the same unfinished replacement proof. Citing
-the authors' Lean formalization, Trellis, should make our re-proof and
-its open statements unnecessary, once we have built it and matched its
-statements to the ones we use.
+A).} Both are published {[}LPS-Ann{]} and now cited through Trellis. We
+could not follow some intermediate steps of the published proofs as
+written: the published route to (A1) goes through {[}LPS-Ann, Lemma
+10.3{]}, whose proof cites a clause of Lemma 10.2 that, as written,
+fails at the diamond circle of curvature 12; and the Claim in Prop. 4.3,
+the base of the published proof of (A2), as written fails for a 4-cell
+set at denominator 3 (Appendix A). Before we knew of Trellis we wrote
+our own replacement proofs. They are no longer on the critical path and
+are kept as an independent second route (status table rows 21-34). On
+that route: (A2) is proved for every Ford and diamond circle, and for
+every other circle given the lower half of Lemma 10.3; Lemma 10.3 is
+proved apart from four statements that are computer-certified but not
+fully proved ((R1) at the first level, (R2) for its third junction type
+and one clause of its end case, the Ford base case with \(c_4>0\), and
+FD-ID, the identification of the sec.~9-10 odometers of Ford and diamond
+circles with those of sec.~4); and the re-proof of Lemma 7.3 is written
+and refereed. Independently of both routes, (A1) and the needed half of
+Lemma 10.3 are computer-certified for every circle of curvature at most
+1500 by three implementations, and (A2) to curvature 600 by two.
 
 \textbf{Corollary (square regime; derived, not proved).} Under the
 derivation of Section 3.10, on square grids the central block of 2s has
@@ -540,10 +551,14 @@ Farey triangle & {[}Lean{]} \texttt{Lambda.lean}, \texttt{Hexagon.lean},
 13 & \(C^1\) at every Farey and wall contact; corners; P6 & {[}proved
 here{]} & \texttt{lines/L9/PROOF.md} 4.2, 4.5 \\
 14 & Matching LPS's gap fill to the constructed outer pieces & {[}proved
-here, given cited LPS-GAFA Lemma 7.5, Thm 7.2{]} &
+here{]}, using {[}LPS-GAFA{]} Lemma 7.5 and Thm 7.2, both re-proved or
+replaced (L13, \texttt{docs/citations\_hardening.md}) &
 \texttt{lines/L9/PROOF.md} 4.4 \\
-15 & \(C^{1,1}\) of each gap fill; fill has full measure & {[}cited{]}
-LPS-GAFA Thm 7.2 (one-sentence proof there), Sec. 7.2 & \\
+15 & \(C^{1,1}\) of each gap fill; fill has full measure & {[}proved
+here{]} (L13 Theorem F, \texttt{lines/L13/C11\_extension.md}, ref. R4;
+full measure with exact constants,
+\texttt{lines/L13/C1f\_full\_measure.md}); {[}LPS-GAFA{]} Thm 7.2 and
+sec.~7.2 are no longer cited & \texttt{docs/citations\_hardening.md} \\
 16 & Disjointness of wall, seam-P and seam-Y hexagons; contact
 injectivity; side conditions (ledger rows FI-\emph{, FII-}, S-\emph{,
 G-a}, G-b3*, G-gY) & {[}computer-certified:
@@ -554,12 +569,27 @@ etc., all depths by tree self-similarity{]}; FI-W also {[}Lean{]}
 {[}proved here{]} (hand-written topology, no Jordan curve theorem in
 Mathlib); ref. R3a & \texttt{lines/L10/NOTES.md} 7.4, 9.2, 11.3-11.5 \\
 18 & Identification criterion (Theorem I): P1-P6 imply \(u^*=u\) &
-{[}proved here, given cited CIL92, LPS-GAFA Prop. 2.8, Fed69 2.10.25{]};
-ref. R2 & \texttt{lines/L9/NOTES.md} 4.0-4.13 \\
-19 & Eilenberg's inequality & {[}cited{]}; not checked against Federer's
-text & ISSUES D4 \\
+{[}proved here, given cited CIL92 and Fed69 2.10.25{]} (LPS-GAFA Prop.
+2.8 replaced by a proof via Jensen's lemma); ref. R2 &
+\texttt{lines/L9/NOTES.md} 4.0-4.13 \\
+19 & Eilenberg's inequality & {[}cited{]} {[}Fed69, 2.10.25{]}, not
+checked against Federer's text; an elementary replacement (Banach
+indicatrix) is given in \texttt{lines/L13/C1bd\_C2\_C3.md} & ISSUES
+D4 \\
 20 & Monotone-limit form of the lower bound & {[}proved here, given LPS
 geometry{]} & \texttt{lines/L9/lower\_bound\_finitary.md} \\
+20a & \textbf{(A1) and (A2) for every circle of the band packing}
+({[}LPS-Ann{]} Thms 1.1, 1.2) & {[}Lean, cited{]}: Trellis
+\texttt{IntegerSuperharmonicCharacterization} and
+\texttt{BandOdometerTheorem} at commit 45094b2, plus 42 bridge theorems
+(L8) for the forms we use (Prop. 4.3, the remark after Lemma 10.2, Lemma
+10.5, the lower bound of Lemma 10.3 for every \(k\)); weekly CI
+\texttt{lean-trellis.yml}, first run 49285120764 passed on 14 Dec 2026,
+standard axioms only; statement matching \textbf{by reading}
+(\texttt{lines/L8/TRELLIS\_CHECK.md}), audited by R29 &
+\texttt{lines/L8/TRELLIS\_CHECK.md} \\
+& \textbf{\emph{Second route: our own re-proof of the {[}LPS-Ann{]}
+lemmas (rows 21-34). Not needed for Theorem 3.}} & & \\
 21 & (A2) for Ford circles, all \(q\) & {[}proved here, given cited
 LPS-Ann Lemma 4.1, boundary clause of 4.2{]}; ref. R7 &
 \texttt{lines/L13/C1a\_ford\_repair.md} \\
@@ -581,9 +611,12 @@ Annals Lemmas 8.1, 9.6) & {[}proved here, given the Lemma 7.3 re-proof
 base table) and L23 9.7{]}; ref. R14 & \texttt{lines/L27/STRINGS.md},
 \texttt{lines/L23/REPORT.md} 10.6-10.13 \\
 26 & Lemma 10.3 pattern (both halves) for every circle: re-proof by
-induction over circles & {[}proved here, given rows 28, 29, 31, the
-Lemma 7.3 re-proof (row 32) and cited Annals statements{]}; no analytic
-step open (R13); ref. R12, R13, R14 & \texttt{lines/L24/LAP.md},
+induction over circles & {[}proved here, given rows 28, 29, 31, FD-ID
+(the sec.~9-10 odometer of a Ford or diamond circle equals the sec.~4
+one up to affine terms; used without separate proof in {[}LPS-Ann{]};
+{[}computer-certified: all 948 such circles, \(c\le1500\){]}), the Lemma
+7.3 re-proof (row 32) and cited Annals statements{]}; no analytic step
+open (R13); ref. R12, R13, R14 & \texttt{lines/L24/LAP.md},
 \texttt{lines/L25/CHAINS.md}, \texttt{lines/L26},
 \texttt{lines/L21/JC.md}, \texttt{lines/L27} \\
 27 & Earlier chain statements: (U'), (M), K2, (DF) with (DF-a), (N1),
@@ -655,13 +688,11 @@ derived from measured structure; algebra {[}proved here{]}; not a
 theorem & \texttt{lines/L7/derivation.md} sec.~7 \\
 \end{longtable}
 
-What would make Theorem 3.2 unconditional, given the trust base: proofs
-of the certified parts of rows 28, 29 and 31 for all curvatures,
-completion of the referee audits in rows 27, 29 and 32, and then (A1),
-(A2) follow from rows 21-26 and 32. Citing the authors' Lean
-formalization, Trellis, should make our re-proof and its open statements
-unnecessary, once we have built it and matched its statements to the
-ones we use.
+Rows 21-34 are the second route (our own re-proof of the {[}LPS-Ann{]}
+lemmas). Theorem 3 does not depend on them; they would matter only if
+the citation of Trellis (row 20a) were withdrawn. On that route the
+remaining items are the certified parts of rows 26 (FD-ID), 28, 29 and
+31, and the referee audits in rows 27, 29 and 32.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1157,9 +1188,10 @@ every Farey triangle & {[}Lean{]} (\texttt{Hexagon.lean},
 \texttt{Hexagon2.lean}) \\
 Matching LPS's gap fill to our outer pieces & {[}proved here, given
 cited C1(d),(e){]} (\texttt{lines/L9/PROOF.md} 4.4) \\
-\(C^{1,1}\) of each gap fill & {[}cited{]} LPS-GAFA Thm 7.2, whose proof
-there is one sentence \\
-Fill has full measure & {[}cited{]} LPS-GAFA sec.~7.2 \\
+\(C^{1,1}\) of each gap fill & {[}proved here{]} (L13 Theorem F,
+refereed by R4 after one fix); {[}LPS-GAFA{]} Thm 7.2 no longer cited \\
+Fill has full measure & {[}proved here{]} with exact constants (L13);
+{[}LPS-GAFA{]} sec.~7.2 no longer cited \\
 Disjointness of wall, seam-P and seam-Y hexagons, contact injectivity
 (rows FI-\emph{, FII-}, S-\emph{, G-a}, G-b3*, G-gY) &
 {[}computer-certified{]} exact rationals, \(\mathbb{Q}(\tau)\), interval
@@ -1172,10 +1204,10 @@ hand-written topology, refereed (R3a); not formalisable without a Jordan
 curve theorem \\
 Corners: \(Du^*\) bounded, \(u^*\to0\) & {[}proved here{]} (Hessian
 growth \(C(1+\ln 1/r)\), integrated along rays) \\
-P3 for packing circles: Hessian in \(\overline{\Gamma}_3\) & (A1)
-below \\
+P3 for packing circles: Hessian in \(\overline{\Gamma}_3\) & (A1);
+{[}Lean, cited{]} via Trellis (status table row 20a) \\
 P3 for packing circles: Hessian not in \(\operatorname{int}\Gamma_3\) &
-(A2) below \\
+(A2); {[}Lean, cited{]} via Trellis (status table row 20a) \\
 \end{longtable}
 
 \textbf{Which half uses what.} The inequality \(u\le u^*\) needs only
@@ -1220,11 +1252,11 @@ way}\label{unconditional-bounds-along-the-way}}
 \hypertarget{evidence}{%
 \subsection{5. Evidence}\label{evidence}}
 
-The theorem is conditional, so the numerical evidence matters. This
-section says what was measured, how, and what the measurements can and
-cannot distinguish. Fit errors below are ordinary least-squares standard
-errors from residual scatter, with lattice quantisation treated as
-noise; they are not rigorous bounds.
+The proof rests on a trust base that no human has reviewed, so the
+numerical evidence matters. This section says what was measured, how,
+and what the measurements can and cannot distinguish. Fit errors below
+are ordinary least-squares standard errors from residual scatter, with
+lattice quantisation treated as noise; they are not rigorous bounds.
 
 \hypertarget{exact-identities-and-exact-cw}{%
 \subsubsection{\texorpdfstring{5.1 Exact identities and exact
@@ -1241,7 +1273,7 @@ solution at half the width, and topples legally. By least action no cell
 topples more than \(U^*-U_0\) times, so the process ends exactly at
 \(e\); an overshooting guess is caught by the burning test (it rejected
 six during this work). Identities have been verified this way on grids
-up to \(24000\times36000\). Brute force at \(4800\times7200\) would take
+up to \(28800\times43200\). Brute force at \(4800\times7200\) would take
 an estimated 17 days; the seeded solver takes 10 minutes.
 
 \textbf{Exact \(c(W)\).} By Theorem 1 the switch at width \(W\) is
@@ -1318,7 +1350,7 @@ before run finished \\
 19200 & 13084 & 13084 & committed 33 minutes after the solver started \\
 24000 & 16355 & 16355 & committed 13 s after the run was launched;
 result 85 minutes later \\
-28800 & 19625 & pending & \\
+28800 & 19625 & 19625 & clean: committed before the run \\
 \end{longtable}
 
 The large-width predictions (L14) use the rule ``the unique integer in
@@ -1339,15 +1371,18 @@ which contains the closed form \(h=0.6813971\) and also, for example,
 \(h=0.681425\), the slope of a straight-line fit to the ten caps at
 \(W=840,\dots,7200\) that was used before the closed form was known.
 (Computation: \texttt{analysis/h\_interval.py}, exact rationals; log
-\texttt{analysis/h\_interval.log}.) The pending 28800 run separates
-these two values under the same rule: 19625 for the closed form, 19626
-for 0.681425.
+\texttt{analysis/h\_interval.log}.) The 28800 run separates these two
+values under the same rule (19625 for the closed form, 19626 for
+0.681425); its cap is 19625, as the closed form predicts. That is one
+discriminating integer, consistent with the cubic but not by itself a
+proof of it.
 
-So the large-grid caps confirm \(h\) to about 6 significant digits. They
-do not single out the cubic among nearby algebraic numbers. The evidence
-specific to the closed form is the derivation itself, and the separately
-measured quantities in Section 5.4, which test other consequences of the
-same \(\tau\).
+So the large-grid caps confirm \(h\) to about 6 significant digits, and
+the 28800 cap excludes the older fit 0.681425. They do not single out
+the cubic among nearby algebraic numbers. The evidence specific to the
+closed form is the derivation itself, and the separately measured
+quantities in Section 5.4, which test other consequences of the same
+\(\tau\).
 
 \hypertarget{other-measured-constants}{%
 \subsubsection{5.4 Other measured
@@ -1463,17 +1498,16 @@ reconstruction from the model alone matches the verified identity at
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Finish the re-proof of {[}LPS-Ann, Lemma 10.3{]}.} Prove the
-  three certified statements: (R1) at the first level (row 28, owner
-  L24), the successor statement of (R2)`s third junction type and the
-  first clause of its end case (row 29, owner L23), and the Ford base
-  case with \(c_4>0\) (row 31, owner L21). Finish the referee audits of
-  rows 27 and 29. Citing the authors' Lean formalization, Trellis,
-  should make this item unnecessary, once we have built it and matched
-  its statements to the ones we use.
+  \textbf{Statement matching for Trellis by machine.} The {[}LPS-Ann{]}
+  results are cited through Trellis and 42 bridge theorems,
+  machine-checked; that their statements mean what our written proof
+  uses is checked by reading (\texttt{lines/L8/TRELLIS\_CHECK.md}).
+  Closing this gap needs the analytic core in Lean.
 \item
-  \textbf{Lemma 7.3.} The re-proof is written and refereed; small
-  write-up fixes are being applied (row 32).
+  \textbf{The second route (optional).} Our own re-proof of the
+  {[}LPS-Ann{]} lemmas is no longer needed. Finishing it would give an
+  independent check: the certified parts of rows 26 (FD-ID), 28, 29 and
+  31, and the referee audits of rows 27, 29 and 32.
 \item
   \textbf{Derive the structural hypotheses.} The derivation in Section 3
   rests on S1-S5. The proof avoids them by construction, but a direct
@@ -1482,10 +1516,11 @@ reconstruction from the model alone matches the verified identity at
   The needed statement is an extension of {[}LPS-GAFA, Cor. 1.4{]} to
   curvilinear triangles with one side on a line of the packing.
 \item
-  \textbf{Formalisation.} Moving the seam-side certificates into Lean
-  needs a verified polynomial checker (in progress); the topological
-  assembly needs a Jordan curve theorem in Mathlib; the analytic core
-  (Steps B-D) is not formalised.
+  \textbf{Formalisation.} Moving the remaining seam-side certificates
+  into Lean needs a verified polynomial checker (in progress); the
+  topological assembly needs a Jordan curve theorem, which Mathlib does
+  not have (a search for an existing formalization is under way); the
+  analytic core (Steps B-D) is not formalised.
 \item
   \textbf{The exact switch row for every width.} \(c(W)\) is certified
   for each computed width only. Is there a formula, or an algorithm
@@ -1525,12 +1560,25 @@ sessions only, with no human review. We wrote to the authors on 13 Dec
 cases and with one aspect of the adjacency rule, and that the authors
 have a complete Lean formalization of the paper, Trellis (linked from
 his website), which includes a detailed natural-language version of the
-corrected proof. We will cite Trellis in place of our replacement proofs
-once we have built it and matched its statements to the ones we use;
-until then the replacement proofs stand. Numbering is that of
-arXiv:1309.3267v4; we have not compared the published Annals text.
-Hand-checkable versions of the smallest examples, with standalone
-scripts, are in \texttt{docs/annals\_minimal\_checks.md}.
+corrected proof. We built Trellis at commit 45094b2 (Lean v4.33.0): it
+compiles with no \texttt{sorry}, and every result we map uses only
+Lean's standard axioms. The matching of its statements to the ones we
+use is recorded in \texttt{lines/L8/TRELLIS\_CHECK.md}. Four convention
+items (string offsets in Lemma 8.1, the unit-string diagonal rule, a
+sign convention for base vectors, and the transfer to our tile
+odometers) are reconciled: all four are conventions, and no statement we
+use changes. We also wrote 42 Lean theorems that derive the forms we use
+from Trellis's results: Prop. 4.3 in our form, the remark after Lemma
+10.2, Lemma 10.5, and the lower bound of Lemma 10.3 for every
+multiplicity \(k\). A weekly CI workflow builds Trellis at the audited
+commit and then these bridge theorems, from scratch, and checks the
+axioms; its first run passed on 14 Dec 2026. So we now cite Trellis for
+these statements. The items below record what we could not follow in the
+paper and our own replacement proofs, which are no longer needed.
+Numbering is that of arXiv:1309.3267v4; we have not compared the
+published Annals text. Hand-checkable versions of the smallest examples,
+with standalone scripts, are in
+\texttt{docs/annals\_minimal\_checks.md}.
 
 \hypertarget{a.1-prop.-4.3-claim-and-lemma-10.5-which-uses-the-same-scheme}{%
 \subsubsection{A.1 Prop. 4.3, Claim (and Lemma 10.5, which uses the same
@@ -1549,9 +1597,8 @@ scheme. (Re-derived by referees 4 and 5.)
 \emph{Our replacement proof.} Proved for Ford circles
 (\texttt{lines/L13/C1a\_ford\_repair.md}, refereed) and diamond circles
 (refereed); for all other circles proved given cited lemmas that include
-the lower half of Lemma 10.3, which is itself being re-proved (A.2), so
-the lower bound of Theorem 3 shares the open statements of A.2.
-Certified to curvature 600 by two independent programs.
+the lower half of Lemma 10.3, which is itself re-proved (A.2). Certified
+to curvature 600 by two independent programs. Now covered by Trellis.
 
 \hypertarget{a.2-lemma-10.2-second-clause-and-lemma-10.3-laplacian-rule-inside-a-tile}{%
 \subsubsection{A.2 Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian
@@ -1572,8 +1619,9 @@ and 52), by a separate AI referee session, not by a human
 statements; audited twice, no analytic step open. Three combinatorial
 statements are open, (R1) at the first level, (R2) at its third junction
 type and one clause of its Ford end case (EF-4), and the Ford base case
-with \(c_4>0\), certified to curvature 600 (status table rows 28, 29,
-31).
+with \(c_4>0\), certified to curvature 600, plus the Ford and diamond
+identification it uses (FD-ID), certified to curvature 1500 (status
+table rows 26, 28, 29, 31). Now covered by Trellis.
 
 \hypertarget{a.3-smaller-items-conventions-likely-misprints-and-degenerate-cases}{%
 \subsubsection{A.3 Smaller items: conventions, likely misprints and
@@ -1586,7 +1634,9 @@ cases}\label{a.3-smaller-items-conventions-likely-misprints-and-degenerate-cases
   \textbf{Lemma 6.1} (criterion for a tiling, used in 7.3): needs paths
   along square edges instead of the induced subgraph. That version holds
   in all 1,624 test configurations, and the real tiles never meet the
-  difference (checked to curvature 1500).
+  difference (checked to curvature 1500). Our proof of the edge version
+  is written and refereed as part of the 7.3 re-proof. Trellis makes the
+  same correction.
 \item
   \textbf{Lemma 8.1} (string concatenation): the unit-parent case needs
   diagonal steps, and one area step in the proof needs an extra
@@ -1597,7 +1647,9 @@ cases}\label{a.3-smaller-items-conventions-likely-misprints-and-degenerate-cases
   uses the generic picture, and corner contacts at Ford tiles need
   separate treatment (smallest case \(C_0=(4,1+4i)\)). The form our
   proof uses is proved for every circle, given Lemma 7.3 (re-proved
-  here) and Lemma 9.7.
+  here, with its Ford and diamond base cases) and Lemma 9.7, whose proof
+  a referee has passed with write-up fixes, now applied. Trellis handles
+  the corner contacts too.
 \item
   \textbf{Def. 9.3, unit-circle base value}: printed as
   \(\operatorname{Im}(z)/2\); the lattice gives
@@ -1664,19 +1716,22 @@ produced}\label{appendix-b.-how-this-work-was-produced}}
   the same kind but not in Lean; their checks run inside the producing
   programs.
 \item
-  \textbf{Lean.} Lean 4 with Mathlib (pinned toolchain v4.21.0): over
-  800 theorems and lemmas in the default target (808 according to
-  \texttt{lines/L8/STATUS.md}, which is being regenerated; the current
-  axiom-check file lists 814) plus 3513 generated certificate instances,
-  with only the standard axioms (\texttt{propext},
-  \texttt{Classical.choice}, \texttt{Quot.sound}), no \texttt{sorry}, no
-  \texttt{native\_decide}, checked by CI. Scope: the switch-height
-  theorem and the identity characterisation (no hypotheses); the seam
-  algebra (with the seam laws as hypotheses); the centre closure for the
-  construction; the hexagon, chord-rule and \(\Lambda_Y\) lemmas; one
-  certificate (Lemma WZ) and test instances of others. Not in Lean: the
-  analytic core (Steps B-D), the topology, most certificates, and our
-  re-proof of the cited Annals lemmas.
+  \textbf{Lean.} Lean 4 with Mathlib: about 1,230 hand-written theorems
+  and lemmas plus 3,785 generated certificate instances, with only the
+  standard axioms (\texttt{propext}, \texttt{Classical.choice},
+  \texttt{Quot.sound}), no \texttt{sorry}, no \texttt{native\_decide},
+  checked by CI on every change. A separate weekly CI job builds the
+  authors' Trellis formalization of {[}LPS-Ann{]} from scratch at a
+  pinned commit, with our 42 bridge theorems, scans both code bases for
+  proof-skipping shortcuts and checks the axioms; its first run passed
+  on 14 Dec 2026. Scope: the switch-height theorem and the identity
+  characterisation (no hypotheses); the seam algebra (with the seam laws
+  as hypotheses); the seam certificates and the cross-family contact
+  checks; the hexagon, chord-rule and \(\Lambda_Y\) lemmas; and the
+  cited {[}LPS-Ann{]} results via Trellis. Not in Lean: the analytic
+  core (Steps B-D), the topology, the remaining certificates, the
+  statement matching to Trellis (by reading), and our own re-proof of
+  the cited Annals lemmas.
 \item
   \textbf{Numerics.} Identities are verified by a checker independent of
   how they were computed (Section 5.1). Fits are plain least squares;
