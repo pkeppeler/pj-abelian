@@ -1584,6 +1584,16 @@ import SandpileL8.YTShard0
 #print axioms SandpileL8.XFam.topWall_m1_L
 #print axioms SandpileL8.XFam.topWall_m1_R
 #print axioms SandpileL8.XFam.crossFamily_certs
+#print axioms SandpileL8.XFam.side_eq
+#print axioms SandpileL8.XFam.hull_side_pos
+#print axioms SandpileL8.XFam.hull_side_neg
+#print axioms SandpileL8.XFam.hull2_side_neg
+#print axioms SandpileL8.XFam.same_node
+#print axioms SandpileL8.XFam.adj_top
+#print axioms SandpileL8.XFam.adj_left
+#print axioms SandpileL8.XFam.same_left
+#print axioms SandpileL8.XFam.crossFamily_contacts
+#print axioms SandpileL8.XFam.crossFamily_contacts0
 #print axioms SandpileL8.YT.piece0_ok
 #print axioms SandpileL8.YT.piece21_ok
 #print axioms SandpileL8.YT.piece23_ok
