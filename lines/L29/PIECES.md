@@ -705,6 +705,44 @@ Measured [cert], W = 600 (EXPLORATORY: this floor(V) test was not pre-registered
   certificate) and `preppeel_wrong_cells` (a typo). idfree.py now writes `final_unburnt` and `prepeel_wrong_cells`.
   Only the labels changed.
 
+## 3i. Where the 42,358 pre-peel wrong cells at W = 4800 are (`diag_wrong4800.py`, `diag_clusters4800.py`, `results/wrong4800*.{txt,npz}`)
+
+Method: the least solution is unique (Corollary 5), and Kleene iteration from any lower bound reaches it (Theorem 4).
+U* with c_v = max_D(U* - F_v) is such a lower bound. So the 3g system was rebuilt and solved from U*. This
+DIAGNOSTIC reads the identity before the solve; it is not an identity-free run.
+* Check [cert]: it gives exactly the same 42,358 wrong cells as the pre-registered run, in 8.9M pops (841 s, versus
+  16,587 s from the certified start).
+* Seeds: Theorem 3 criterion failures, i.e. domain cells that no version touches at c_v = max_D(U* - F_v). There are 1432.
+  Every wrong cell is a seed or is raised from one: 84 of the 85 components contain a seed, and the seedless one has
+  3 cells. Excess falls off from the seeds outward (mean +5.9 in the inner quarter of the largest component, +2.3 in the
+  outer quarter). 10,609 wrong cells are in version domains and 31,749 in free cells.
+* Two clusters hold 99.5% of the wrong cells [cert]:
+  1. 31,117 cells, excess up to +11, 1267 seeds, bbox y 729-984, x 994-1198. This is a mirror-symmetric chain of circle
+     pieces with Hessians (n^2+1)/n^2 on the diagonal and c = -(n-1)/n: (26/25, 1, -4/5), (37/36, 1, -5/6),
+     (50/49, 1, -6/7), (122/121, 1, -9/11), (197/196, 1, -11/14) and their transposes, which tend to (1, 1, -1).
+     - The big pieces of the chain (2.5k to 7k cells, just above minpiece 1600) are almost entirely wrong, e.g. 3000 of
+       3018 cells.
+     - The continuum has 1438 pieces in the bbox, against 15 true patches; 38% of the bbox is web (no true patch),
+       against 22% over the whole quarter.
+  2. 11,013 cells, excess up to +5, 48 seeds, bbox y 220-352, x 493-646. A second accumulation, around (1/3, 7/4, -5/2)
+     and (3/8, 5/3, -5/2), with many small pieces of large denominator (73, 217, 265). The bbox is 42% web. All 48
+     seeds are on web cells.
+  - The remaining 228 wrong cells are 83 specks of 1 to 43 cells, all with excess +1.
+* What the seeds are [cert, against L15's segmentation of U*]:
+  - 1215 of 1432 (85%) sit on cells that U* has as web: the continuum domain asserts a piece where U* has no patch;
+  - 194 sit in a true patch with a different Hessian (the domain leaks across a true boundary);
+  - 23 sit in a true patch with the domain's own Hessian (a version is missing: K window, split or pattern).
+  So the dominant defect is geometric, not a missing catalogue entry or version. Near the two accumulation chains the
+  continuum pieces cover web cells of U*. Whether that is displacement or overshoot of the pieces is not yet
+  determined: in cluster 1 the true (1, 37/36, -5/6) patch has 5148 cells inside the component, more than the
+  continuum piece's 2958.
+* Excess pattern: a single raised plateau per cluster, peaking at the seeds. It is not a junction-rounding defect;
+  the seeds are mostly continuum-interior cells (937 of 1432 have a single piece id within radius 4).
+* A naive identity-free predictor fails [measured]: flagging blocks by the number of continuum pieces they contain
+  catches all seeds only when it also flags 26 to 34% of the big-piece cells (B = 32, threshold 8; B = 64, threshold
+  16 to 32). Freeing cells never breaks exactness (Theorem 3 checks only non-free cells), but freeing a third of the
+  domains gives up the piece data that is the point of the system.
+
 ## 3h. Catalogue keys: XY and diag(1, -1) equivalences (L32's remark)
 
 * Adding the integer harmonic quadratics X Y (c -> c + 1) or (X(X-1) - Y(Y-1))/2 (A -> A + diag(1, -1)) changes the
