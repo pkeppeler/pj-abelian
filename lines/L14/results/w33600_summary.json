@@ -1,0 +1,21 @@
+{
+ "W": 33600,
+ "H": 50400,
+ "quarter": [
+  25200,
+  16800
+ ],
+ "file": "w33600_h50400.q.2bit.xz (NOT committed: 6,128,536 B > 5 MB)",
+ "file_sha256": "b3723c01ef21bb9188628d60ebeadadd7e7b251fe19662720db75984c721f6f8",
+ "quarter_raw_uint8_rowmajor_sha256": "a0674f484b2512e1fd15f4ba2e6674e0934a7d935fc65100e8cca08c41b31a8b",
+ "quarter_value_counts": [
+  49143897,
+  11360643,
+  95818966,
+  267036494
+ ],
+ "quarter_sum": 1004108057,
+ "cap": 22896,
+ "crease_last_Y0_row": 6346,
+ "crease_first_P0_row": 13434
+}

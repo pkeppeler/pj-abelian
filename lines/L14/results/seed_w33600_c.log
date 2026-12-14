@@ -1,0 +1,24 @@
+=== seed.py W=33600 margin=672 corr=results/env5.npy:0.6 fill=None tag=_c 2026-12-13 21:50:40Z
+fills: 11421 trees, 371181 gaps (71s); fill failures 0
+=== relaunch after seed-builder OOM (polygon rasterisation now in row strips) ===
+=== seed.py W=33600 margin=672 corr=results/env5.npy:0.6 fill=None tag=_c 2026-12-13 22:09:04Z
+fills: 11421 trees, 371181 gaps (81s); fill failures 0
+polys rasterised 35s
+fills rasterised 320s
+uncovered cells set to the band bound: 34
+seed ready 426s
+33600x50400 (quarter 16800x25200): start had 1076989 negative cells; 1055973474302 topplings; odometer min 0 mean 2494.3 max 7191791; final range [0,3]; burning test PASS => VERIFIED IDENTITY; cpu 16206.6s wall 16376s
+checkpoint: 76383123714 topplings
+checkpoint: 139961405078 topplings
+checkpoint: 205265386246 topplings
+checkpoint: 280951935096 topplings
+checkpoint: 357442278764 topplings
+checkpoint: 434266651508 topplings
+checkpoint: 517322007230 topplings
+checkpoint: 592208662250 topplings
+checkpoint: 673625796223 topplings
+checkpoint: 752126297627 topplings
+checkpoint: 834266184279 topplings
+checkpoint: 918986277965 topplings
+checkpoint: 1000213530361 topplings
+{"W": 33600, "H": 50400, "margin": 672.0, "corr": "results/env5.npy:0.6", "tag": "_c", "verified": true, "seed_seconds": 426.03995656967163, "qidc_wall": 16378.347766399384, "topplings": 1055973474302, "odo_mean": 2494.3, "odo_max": 7191791, "odo_min": 0, "peels": 0, "cpu": 16206.6, "seed_minus_U": {"max": 0, "mean": -2494.2684105772864, "min": -7191791}, "measure_script": "measure_lean.py", "measure": {"W": 33600, "H": 50400, "cap": 22896, "crease_first_P0_row": 13434, "crease_last_Y0_row": 6346, "beta_crease": 0.1889080682122556, "S(0)": [0.5000000000000008, 0.1889080682122557], "gap_lattice(0)": -8.304251960106201e-07, "S_lattice(0)": [16799.500000000025, 6346.500000000004], "S(-1)": [0.2065563524895081, 0.15158775036457267], "gap_lattice(-1)": 3.9170999811821705e-08, "S_lattice(-1)": [6939.499999999962, 5092.500000000006], "S(-2)": [0.09807743817148293, 0.08825630189577685], "gap_lattice(-2)": 2.2156096768561652e-08, "S_lattice(-2)": [3294.4999999999977, 2964.499999999998], "beta_fit": 0.1889080682122557, "y0_fit": 0.6813934109103865, "y0^2+beta^2": 0.4999832386677771, "ratio_cap": 1.3628571428571428}, "maxrss_self_MB": 11838.41015625, "maxrss_children_MB": 9423.203125}

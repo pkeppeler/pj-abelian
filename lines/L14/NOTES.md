@@ -29,12 +29,13 @@ widths named), **[conjecture]**.
   * Best simple correction: + 0.6 x (pointwise minimum of E/L over the other widths) x L, with margin 0.02 L.
     * Leave-one-out over 5 widths, it never overshoots: worst residual -0.0154 L, at 9600.
     * At 16800 it cuts the topplings by a further 1.37x (4.0x vs L1 in total) and PASSES.
-* **New identities** [certified]: W = 19200 (cap 13084, beta 0.188870), W = 24000 (cap 16355, beta 0.188888) and
-  W = 28800 (cap 19625, beta 0.188934), at H = 1.5 W. 24000 and 28800 used the corrected seed, which did not overshoot
+* **New identities** [certified]: W = 19200 (cap 13084, beta 0.188870), W = 24000 (cap 16355, beta 0.188888) ,
+  W = 28800 (cap 19625, beta 0.188934) and W = 33600 (cap 22896, beta 0.188908), at H = 1.5 W. 24000 and 28800 used the corrected seed, which did not overshoot
   (max(U0 - U) = 0 at 28800): mean odometer 0.060 L and 0.061 L.
-  * All three caps equal the pre-registered predictions (`PREDICTIONS.md`; 24000 and 28800 are the clean ones).
-    cap - h(W+1) = +0.50, +0.79, +0.09, inside L1's band [-0.12, 0.93]. (beta_model - beta)(W+1) = +1.32, +1.23, +0.13
-    cells, inside L1's [-0.3, 1.8]. No drift: consistent with the proved h and beta, and not a new test of them at this
+  * All four caps equal the pre-registered predictions (`PREDICTIONS.md`; 24000, 28800, 33600 are the clean ones).
+    cap - h(W+1) = +0.50, +0.79, +0.09, +0.38, inside L1's band [-0.12, 0.93]. (beta_model - beta)(W+1) = +1.32, +1.23,
+    +0.13, +1.04 cells, inside L1's [-0.3, 1.8]. At 33600 the crease row (6346) was also pre-registered, and it hit the
+    narrow three-width prediction. No drift: consistent with the proved h and beta, and not a new test of them at this
     precision.
 * **Verdict on "how far can the grid come from the equations".**
   * The continuum solution is a safe seed with zero margin, worth a constant factor of about 3 (up to about 4 with the
@@ -206,6 +207,7 @@ Topplings are the machine-independent measure. The evaluator's fixed cost (about
 | 19200 x 28800 | 13084 (pred. 13084) | +0.50 | 0.188870 | +1.32 | yes, gap 2.7e-7 lattice, S_lattice(0) = (9599.5, 3625.5) | 2.4 MB |
 | 24000 x 36000 | 16355 (pred. 16355) | +0.79 | 0.188888 | +1.23 | yes, gap -5.0e-7 lattice, S_lattice(0) = (11999.5, 4532.5) | 3.5 MB |
 | 28800 x 43200 | 19625 (pred. 19625) | +0.09 | 0.188934 | +0.13 | yes, gap -3.5e-8 lattice, S_lattice(0) = (14398.5, 5440.5) | 4.7 MB |
+| 33600 x 50400 | 22896 (pred. 22896) | +0.38 | 0.188908 | +1.04 (y = 6346, pred. 6346) | yes, gap -8.3e-7 lattice, S_lattice(0) = (16799.5, 6346.5) | 6.1 MB, not committed |
 
 * Model values: h = 0.681397, beta = 0.188939. L1's bands: cap offset [-0.12, 0.93]; beta offset [-0.3, 1.8].
 * 19200 and 24000 independently re-verified from the stored file: exact U by quarter Poisson + rint (Lap U == e checked exactly),
@@ -221,6 +223,13 @@ Topplings are the machine-independent measure. The evaluator's fixed cost (about
   * At 16800 the S(-1), S(-2) pairings differ: several P1/Y1 (P2/Y2) components fit their pieces exactly
     (|gap| about 1e-8 lattice), and L1's "smallest |gap|" rule picks among them by rounding. So S(-1), S(-2) from either
     script locate *a* contact, not a canonical one. Only the n = 0 quantities are quoted above.
+* 33600 [certified by qidc's burning test]: corrected seed (0.6 env5, margin 672 = 0.02 L), no overshoot
+  (max(U0 - U) = 0). 1.056e12 topplings, 16378 s solver wall alone, seed build 426 s (peak 7.5 GB); solver peak 9.4 GB.
+  The .q.2bit.xz is 6,128,536 B > 5 MB, so it is NOT in the repo. `results/w33600_summary.json` has its sha256
+  (b3723c01...c721f6f8), the sha256 of the raw quarter, value counts and sum. The xz round-trips to the solver output.
+  The independent check done at 28800 (L1's unmodified qid on U0 = U) is not yet done here: seed.py deleted U after
+  measuring. Independent rerun in progress: same seed recipe, L1's unmodified `qid` as the solver, `--compare` against
+  the stored file (tag `_l1qid` in `seed_runs.jsonl`).
 * 28800: the centre column again has a long non-P0 dyy = 1 segment (rows 5441-7677); beta_crease equals S_eta(0).
 * 19200: the centre column has a long non-P0 dyy = 1 segment between the contact (row 3625) and the P0 run (from row 8221),
   as L1 saw at 14400. beta_crease equals the exact contact S_eta(0) here.
@@ -237,6 +246,9 @@ W x H sandpile group whenever the run ends with "VERIFIED IDENTITY", for ANY int
   and no run is ever lost to an overshoot.
 * Cost bound: topplings <= sum(U* - U0)+ (the undershoot), plus at most max(U0 - U*)+ peel passes of about one toppling
   per cell each.
+* 33600, first try: the seed builder was OOM-killed (about 14 GB) while rasterising the big polygon pieces, whose
+  bbox-sized float64 temporaries span most of the quarter. Those polygons are now rasterised in 512-row strips
+  (`ueval.rasterize`; V and K bit-identical to the old code at 4800). Seed-builder peak at 33600: 7.5 GB.
 * Memory is the limit on board size: about 21 B per quarter cell, plus the Python seed builder (about 10 B/cell).
   15 GB allows about 33600 x 50400. L1's measure.py needs about 14 GB at 28800 and was OOM-killed there;
   `measure_lean.py` needs 10.7 GB.
@@ -251,14 +263,18 @@ W x H sandpile group whenever the run ends with "VERIFIED IDENTITY", for ANY int
 | 19200 | 1.38e8 | > 8.5e11 (failed try only) | 3.11e11 | - | 1.55e11 (2570 s, shared) | 345 s |
 | 24000 | 2.16e8 | - | - | 3.13e11 | - | 391 s |
 | 28800 | 3.11e8 | - | - | 5.44e11 (8126 s alone) | - | 418 s |
+| 33600 | 4.23e8 | - | - | 1.056e12 (16378 s alone) | - | 426 s |
 
 * Mean odometer / L: 0.126, 0.081, 0.099, 0.117 (plain V); 0.073 (16800, LOO corrected), 0.060 (24000 corrected),
   0.061 (28800 corrected), 0.058 (19200, 0.8 env + peel).
-* Corrected runs: 3.13e11 at 24000 and 5.44e11 at 28800; ratio 1.74 vs (28800/24000)^3 = 1.73.
+* Corrected runs: 3.13e11 at 24000, 5.44e11 at 28800, 1.056e12 at 33600. Ratios 1.74 and 1.94 vs W^3 ratios 1.73 and
+  1.59: 33600 cost more than W^3 (mean odometer 0.074 L vs 0.061 L at 28800). The odometer is the O(L) lattice term,
+  whose amplitude is erratic in W (sec. 2), so the per-width constant moves by about +-20%.
 * So the cost is about c x L x (quarter cells) = c x W^3 / 4 topplings, with c about 0.06-0.12. For comparison,
   L1's doubling is about 0.25-0.3 W^3/4, and a single pass over the grid is W^2 / 4.
-* Measured: 28800 took 2.3 h of solver time alone (6.7e7 topplings/s). Extrapolated: about 4 h at 33600, which has
-  not been run (U, U0 and the checkpoint would need about 11 GB of disk-backed int64 plus the solver's ~7 GB RAM).
+* Measured: 28800 took 2.3 h of solver time alone (6.7e7 topplings/s), 33600 took 4.5 h (6.4e7/s). Peak RAM at 33600:
+  9.4 GB solver, 11.8 GB lean measure. [extrapolated] 38400 would need about 12 GB for the solver, and the lean measure would not fit
+  in 15 GB without further work.
 * The W^3 law is the floor for any seed with an O(L) error, so it holds for every continuum seed. A cheaper generator
   needs the O(L) lattice term (sec. 2) predicted per piece. Nothing in hand predicts it.
 
