@@ -85,7 +85,22 @@ Proof of (a1): Thm 1.2's g is a two-sided representative of A_C with Δg ≤ 1; 
 |---|---|---|---|
 | `AnnalsThm12` | `C1a.lean` | LPS Annals v4 **Thm 1.2** (existence, periodicity (1.5) on L_C (1.4), maximality); representative = (1.2) | Clause by clause the printed statement. Kernel-checked in Trellis (`wpegden/superharmonic` @ 45094b2, v4.33.0) as root `BandOdometerTheorem` (L8 TRELLIS_CHECK sec. 1.2: EXACT; CI `lean-trellis.yml`). Satisfiable because it is a theorem there, **provided our `bandPacking` is the band packing** (no extra circles): see referee item R1. |
 
+| `GAFA_Thm_5_5` | `GAFADefs.lean` | LPS GAFA v2 **Thm 5.5** (tangent line at `γ(α)` at angle `α/2`; the "in particular convex" sentence is not included) | Faithful to the printed text, given Def. 5.1 (`IsApCurve`). Satisfiable: a ∀-statement over curves, true for LPS's curves. Non-vacuity of `IsApCurve` (that it has instances) is pending (R4) |
+| `GAFA_Thm_7_1` | `GAFADefs.lean` | LPS GAFA v2 **Thm 7.1** (existence of the triangulation; closure convex) | Faithful given Defs 5.6-5.8 (`IsApTri`, `IsDegTri`, `IsApTriangulation`). Satisfiability rests on the definitions being exactly LPS's (R3, R4). An over-constrained definition would make this ∃-statement false; see R3 |
+| `GAFA_Thm_7_2` | `GAFADefs.lean` | LPS GAFA v2 **Thm 7.2** (piecewise quadratic `C^{1,1}` `u` on `S̄`, `D²u = m(C)` on `int T_C`) | READING: "piecewise quadratic, Hessian `m(C)` on `int T_C`" means `u` equals a quadratic with Hessian matrix `mC` on `interior (T C)`. `C^{1,1}(S̄)` is `IsC11On u (closure S)`. **Main risk (NOTES): LPS's proof of `C^{1,1}` is one sentence** |
+| `GAFA_Sec_7_2` | `GAFADefs.lean` | LPS GAFA v2 **sec. 7.2** ("S is a full-measure subset of its convex closure Z") | `volume (closure S \ S) = 0`, literal |
+
 ## Referee items (statement matching)
+
+- **R3 (Defs 5.6-5.8: `IsApTri`, `IsDegTri`, `IsApTriangulation`).** Check each clause against the GAFA v2 text.
+  - The vertex pattern of the three degenerate triangles is not stated separately. It is forced by the tangency
+    clause, which is Remark 5.9's form of "boundary curves meet at right angles".
+  - "Region enclosed by" is TauCeti's `filledHull`, a closed set.
+  - The successor is the smallest circle externally tangent to all three (`IsSucc`).
+  - Def. 5.1 (`IsApCurve`) requires `|α(C₂) − α(C₁)| < π`, so the angle lift is the interstice arc.
+- **R4 (non-vacuity of the GAFA definitions).** Planned: show that the sec. 6 recursion curve
+  (`apCurve`, proved to be an arc) satisfies `IsApCurve` (needs LPS Lemma 4.3, the median rule). That gives
+  instances of Def. 5.1 and, with the fill recursion, of Defs 5.6-5.8.
 
 - **R1 (band packing).** `bandPacking` must contain exactly the circles of Annals sec. 1.1's B. An extra circle would make
   `AnnalsThm12` stronger than its source. Checks: `Tangent` = "distinct, meet in exactly one point, or are parallel

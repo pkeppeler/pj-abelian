@@ -9,3 +9,4 @@ import L37LPS.Ford
 import L37LPS.FordC1a
 import L37LPS.ApCurve
 import L37LPS.ApArc
+import L37LPS.GAFADefs
