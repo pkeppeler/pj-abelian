@@ -36,3 +36,4 @@ import L33Topology.WallG3
 import L33Topology.CornerBall
 import L33Topology.WallStrip
 import L33Topology.BoxPicture
+import L33Topology.GraphArc

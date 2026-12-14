@@ -202,3 +202,5 @@ import L33Topology
 #print axioms L33.local_piece
 #print axioms L33.box_sub_ball
 #print axioms L33.hgraph_of_local
+-- the graph of a continuous function is an arc (lemmaT G.arc 2, 3)
+#print axioms L33.isArc_graph

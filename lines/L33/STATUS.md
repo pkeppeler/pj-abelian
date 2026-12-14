@@ -802,10 +802,10 @@ Sizes are rough line estimates.
 | D: (E3) (the seam strictly inside `(0, h)`) | (a) | exact algebra from the seam closed form (N 11.1 (E3)) once L8's witness lands | ~80 |
 | E `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`; `cover_limit` `hL`, `hR`, `hseam` | (a) | definitional once the graphs are built from one edge family (the A.5 package) | inside the A.5 package |
 | E `lemmaG` `hQ` | (a) | `filledHull_frontier_Q` already gives `Q`; `hQ` is the identification of the seven edges with `frontier Q` for concrete segments | ~40 |
-| E `lemmaT` `G.arc 1, 4, 6, 7` | (a) | `concat_isArc` with A.6 / `exists_C1_chain` | ~50 |
-| `lemmaT` `G.arc 2, 3` (seam pieces simple) | (a) | the graph of a continuous function is an arc; Theorem 1 | ~40 |
+| E `lemmaT` `G.arc 1, 4, 6, 7` | (a) **covered** | already the conclusion of `concat_isArc` (Interface.lean) under the C1 hypotheses; nothing further to compose | — |
+| `lemmaT` `G.arc 2, 3` (seam pieces simple) | (a) **done** | `isArc_graph` (GraphArc.lean): the graph of a function continuous on `[x₁, x₂]` is an arc; remaining input: Theorem 1 (the seam piece is such a graph) | done |
 
-Counts: (a) 13 rows, 2 of them done; (b) 2 rows; (c) 3 rows; (d) 2 rows (A.4, and the A.5/A.6/A.8 modelling package).
+Counts: (a) 13 rows, 4 of them done or covered; (b) 2 rows; (c) 3 rows; (d) 2 rows (A.4, and the A.5/A.6/A.8 modelling package).
 
 Proposed order:
 1. Cheap (a) items now: (B1)'s strip form and `strip`; the positive-distance box lemma; the seam pieces simple (`G.arc 2, 3`); `hQ`; the A.2 ray orientation.
