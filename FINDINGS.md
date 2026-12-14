@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 11:04Z (L31 fadeea8, 5adc52c, merged): web terms along the seam, step 1 FAILS
+
+- Step-1 conjecture stated before checking (fadeea8; widths 606, 1000, 1500; 90% bar): every off-pattern run on the diagonal is one Ford piece or a junction of two Farey neighbours.
+- **FAILS** [measured]: it holds for 2 of 50, 13 of 84 and 32 of 127 runs (4 to 25%). Two causes:
+  - Resolution limit: 45 to 75% of the diagonal cells are unsegmented, because the exact segmentation does not resolve small high-q pieces near the seam.
+  - Genuine: 12 fully segmented runs meet non-Ford seam pieces, e.g. v-Hessians (-2/3, 3/4, -1/2), (-8/9, 73/81, -17/27), (-8/11, 25/33, -5/11), of the same kind as section 2.4's (37/36, 1, -1/6). So the claim is false on the resolved part too.
+- By-product: every labelled diagonal piece is P-Ford (0/1, 1/2, 1/1, 2/3, 3/2, 5/3, 3/4, ...), so the lattice diagonal runs on the P side of the seam.
+- Steps 2 and 3 not run. Restarting this route needs a segmentation that resolves high-q pieces and a catalogue of the non-Ford seam pieces with their quadratics (RECURSION 2.8b). L31 stays closed.
+
 ## 2026-12-14 11:02Z (L31 7f987c6, 1e8cc9b, merged): seam-sum conjecture FALSE as stated; L31 closed
 
 - Conjecture stated before checking (7f987c6): the level-0 axis identity transported to the seam. The level-k mirror is the swap of corner coordinates, with fixed line the diagonal (i, i), where v's second difference is 1 - 2k on both Y_k and P_k. If that second difference ran in ordered blocks with at most 2 defects per boundary, a telescoping identity would give one global equation in the levels' seam crossings.
