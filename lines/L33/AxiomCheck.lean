@@ -22,3 +22,12 @@ import L33Topology
 #print axioms L33.LemmaT.lemmaT
 #print axioms L33.PlaneGraph.crosscut
 #print axioms L33.crosscut_split_set
+-- C3 (sec. 11.4: three C^1 arcs at a theta vertex)
+#print axioms L33.radial_control
+#print axioms L33.SectorData.sector_zero
+#print axioms L33.SectorData.sector_one
+#print axioms L33.SectorData.sector_two
+#print axioms L33.three_sectors
+#print axioms L33.theta_faces
+#print axioms L33.theta_sectors_A
+#print axioms L33.theta_sectors_B

@@ -14,7 +14,7 @@ Build: `lake build` in this directory. Axioms: `lake env lean AxiomCheck.lean` (
 | tool: gluing arcs | `L33.injective_trans`, `injective_symm` (Arcs.lean) | proved |
 | C1: Lemma T (i) | `L33.concat_arc` (Concat.lean) | **proved** |
 | C2: Lemma T (ii)-(iii) | `L33.LemmaT.jordan_J`, `L33.LemmaT.lemmaT` (LemmaT.lean), tools `PlaneGraph.crosscut`, `meets_inside_of_local_sides` | **proved** |
-| C3: three C^1 arcs at a vertex | | open |
+| C3: three C^1 arcs at a vertex | `L33.three_sectors`, `L33.theta_sectors_A`, `L33.theta_sectors_B` (ThreeSectors.lean; core in Sectors.lean, Radial.lean) | **proved** |
 | C4: Lemma G | | open |
 
 Definitions: `L33.inside K := filledHull K \ K` (HOL Light's `inside` for compact `K`: the union of the bounded
@@ -90,3 +90,32 @@ Placement lemma `L33.meets_inside_of_local_sides` (NOTES 9.2, "A1, A2 inside J_a
 Conclusion: `A` meets the inside of `J`. The proof uses `local_sides`: the two local sides lie in different components.
 
 Not formalized from 7.4: (iv) (iteration to depth d, intersection over d). The brief's C2 is (ii)-(iii).
+
+## C3. Three C¹ arcs at a vertex of a theta-curve, NOTES sec. 11.4
+
+NOTES 11.4: "if three arcs leave a vertex of a theta-curve with distinct tangent rays, the three faces near the vertex
+are the three sectors."
+
+| NOTES | Lean `L33.theta_sectors_A` / `_B` (ThreeSectors.lean) |
+|---|---|
+| a theta-curve: three arcs from the vertex `a` to `b`, pairwise meeting only at `a, b` | `c₁ c₂ c : Path a b` injective, `range c₁ ∩ range c₂ = range c₁ ∩ range c = range c₂ ∩ range c = {a, b}`, `c` meets the inside of `c₁ ∪ c₂` (which arc crosses is a label choice) |
+| its three faces | `outside (c₁ ∪ c₂)`, `inside (c₁ ∪ c)`, `inside (c₂ ∪ c)`; `L33.theta_faces` proves they are open, pairwise disjoint, miss the arcs, cover the complement, and each arc lies in the closure of the two faces it bounds |
+| C¹ arcs with tangent rays at the vertex | `C1Start cᵢ vᵢ`: `cᵢ.extend` has right derivative `vᵢ ≠ 0` at 0, a derivative on `(0, δ)` continuous at `0⁺` |
+| distinct tangent rays | `vᵢ = ‖vᵢ‖ e^{i βᵢ}` with the three angles strictly increasing within one turn: `β₁ < β₂ < β < β₁ + 2π` (order A) or `β₁ < β < β₂ < β₁ + 2π` (order B); every configuration of distinct rays is one of these after adding multiples of 2π |
+| "near the vertex the three faces are the three sectors" | for each sector, each direction `φ` strictly inside it: `∃ r > 0, ∀ t ∈ (0, r), polar a t φ ∈` the face bounded by the two arcs that bound the sector (the outside of `c₁ ∪ c₂` for the sector between `c₁` and `c₂`) |
+
+The general form `L33.three_sectors` takes three C¹ arcs and any three faces with the face properties listed above.
+
+Proof outline (Sectors.lean, Radial.lean):
+- `radial_control`: near `a`, each arc stays in the window `|arg ((z-a)/vᵢ)| < α`, and each circle `‖z-a‖ = ρ < r`
+  meets it exactly once, because `‖γ(t)-a‖²` is strictly increasing on `[0, t₁]`.
+- A point off the arcs at radius `ρ < r` is joined along its circle, without crossing an arc, to the radial segment of
+  its gap (`ray_subset_of_mem`).
+- Each arc touches the two faces it bounds (closure), and these faces must contain the rays of the two gaps next to
+  it. Comparing arcs `0` and `1` gives the sector of gap `0` (`sector_zero`); relabelling cyclically (`rot`) gives the
+  other two gaps.
+
+How 11.4 uses it: the corner of fill(a, m, b) at `z` is a right-angle sector between the tangent rays, so a direction
+`φ` strictly inside it has `polar z t φ ∈ int fill(a, m, b)` for small `t`. That step is the geometric input (A)/(H-L'),
+not part of C3. C3 then puts those points in the stated face, and connectedness of int fill (missing the arcs) puts
+all of int fill there.
