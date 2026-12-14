@@ -48,13 +48,12 @@ five kinds of support (details in [Proof status](#proof-status)):
 - **Topology of the tiling assembly, in Lean:** Lemmas T and G, the steps that assemble the pieces into the whole
   quadrant, are proved in Lean (line L33), building on the TauCeti library's Jordan curve and crosscut theorems.
   This covers the theta-curve and sector lemmas (including the parent-cusp case), the placement steps of Lemmas T
-  and G, the corner sector of 11.4, the fill-placement step (except its parent-cusp pattern, which is done and
-  awaiting CI), the depth radius of Lemma T (iv), and the statement that patch closures meet only where their
+  and G, the corner sector of 11.4, the fill-placement step (both cusp patterns), the depth radius of Lemma T (iv), and the statement that patch closures meet only where their
   boundary curves meet. What enters as named hypotheses is listed in `lines/L33/STATUS.md` ("Hypothesis-only
   items"):
   - facts cited from the Annals paper: the arcs are C¹ (LPS Thm 5.5) and the fills lie in their hexagons (Thm 7.1);
-  - our own geometric facts: the tangent-ray data, the cusp separation, the (G3) diameter bounds (being
-    formalized), and that the relevant curves are graphs near the placement points;
+  - our own geometric facts: the tangent-ray data, the cusp separation, the (G3) diameter bounds (the P side is in
+    Lean; the wall and corner parts are written and under check), and that the relevant curves are graphs near the placement points;
   - our certified combinatorics: which arcs meet where, including that patch boundary curves meet only at contacts.
 
   A referee session (R30, `docs/referee_31.md`) checked each statement against the hand proof. Three steps take a
