@@ -4,6 +4,30 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 13:11Z (L21 ab588df, L23 0aa1fe2, L24 edb210f, L27 aa0a2b9 merged): Annals re-proof lines paused
+
+Each line committed a consistent state, put a dated STATUS paragraph at the top of its main notes file, and stopped. None had background jobs running. Status files: lines/L21/JC.md, lines/L23/REPORT.md, lines/L24/LAP.md, lines/L27/W2.md.
+
+Line-reported state at the pause:
+- **L21.**
+  - (JC) [N20] is proved given its table (R26 PASS). Ownership at junctions is certified only.
+  - The c4 = 0 base is proved given FE.
+  - (R1) is certified to 600; (B-F, c4 > 0) is open, certified 808/808.
+  - The even-s (R2) successor is certified to 1500.
+  - No open referee items.
+- **L23.**
+  - Proved and refereed: FD-ID, 11.27, the Ford/Diamond base, 9.6/9.7, the 8.1 package, 6.1-EDGE/T6, (EF-4) tile/LAT/SLOPE, and canonical (R2) on T5 and odd-s T4.
+  - Certified only: the Lemma 10.3 statement to 1500 (still no general proof here) and even-s T4.
+  - M84 is unrefereed.
+- **L24.**
+  - Proved and refereed: FD-SG, the Diamond corners, (LE)/(SS)/(DS), Lemmas 10.4/10.4a, and the post-Diamond (EF-4) tile part.
+  - Proved, not refereed: Lemma 10.5, (B-F, c4 > 0) route (b), PAR, and AFF on {A, Y} chains.
+  - Certified only: (R1-base).
+  - Unrefereed: 14.4 to 14.8.
+- **L27.** The only open referee item is R28's addendum on PCHAIN sec. 9 (the k > 26 label). (R1-base) Route A was sketched but not attempted.
+
+So our own Lemma 10.3 re-proof stops short of a general proof. That is fine, because Trellis is now cited for it. The README's "Our own re-proof" section matches these states.
+
 ## 2026-12-14 13:11Z (librarian 24a24ea merged): why the literature sweeps missed Trellis; standing search protocol
 
 Post-mortem, reconstructed by the librarian from its tool log:
