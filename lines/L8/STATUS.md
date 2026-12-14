@@ -39,7 +39,7 @@ hypotheses, so **the theorem says nothing if one of them is false**; (d) arbitra
 | `yStrictTheorem`, `lemmaYTheorem`, `cover` | (b) | antecedent `RealParam r q` (L10 Thm 4) holds at every node of every unit-interval tree (`unitRoot_real`, `node_real`; used by `nodeFacts`) |
 | `yAll_II`, `yAll_fills`, `l10_II`, `l10_fills`, `crossFamily_certs` | (a) | no hypotheses beyond the index ranges |
 | `fill_level` | (c) | `FillRed o F` (LPS Thm 7.1 + the fill reduction) for the actual LPS fills is not proved; it is consistent (`F = ∅` satisfies it), but if it fails for the real fills the theorem does not apply to them |
-| `crossFamily_contacts_YW`, `crossFamily_contacts0_YW` (L11 4.5) | (c) | open: `CrossHypPL` (P tree, left-wall tree, `pRight`, `lLeft`), `yAbove`, `wRootOff`. `yAbove` and `wRootOff` are statements about the concrete Lean Y and wall trees; if either is false the theorem is vacuous. `yTree`, `wTree`, `wBelow`, `wRoot_h`, `wInRoot` are proved (b) |
+| `crossFamily_contacts_all n` (L11 4.5, every `n`) | (c) | open: only `pTree` and `pRight`, both about the seam-P contact set `CP`, which is still an arbitrary set here (no Lean P tree yet). They are consistent (`CP = ∅` meets both), so the theorem is not vacuous; it says nothing about the real P contacts until the P tree is in Lean. Everything else (`yTree`, `wTree`, `wBelow`, `wRoot_h`, `wInRoot`, `yAbove`, `lTree`, `lLeft`, `wRootOff`) is proved for the Lean trees |
 | seam centre: `switch_ratio_of_seam`, `centre_closure` | (b) | the construction meets every hypothesis: `IX0_eq`, `IY0_eq`, `centre_conditions`; composed with no hypotheses in `switch_ratio_of_construction` (unit-interval moments are the closed forms by definition, see the feasibility note) |
 | `tree_unique` | (b) | `t ≡ tau` satisfies `t = F(t_L, t_R)`, `t ≥ 1` (`F_tau`) |
 | interval law: `law_param`, `tree_of_intervals` | (b) | the closed form (`A1c`, `Vc`, `σc`) meets every hypothesis on the whole Calkin-Wilf tree: `law_c`, `hm1_c`, `hm2_c`; applied: `law_param_applies` (`t = τ`), `tree_of_intervals_applies` (`SeamWitness.lean`) |
@@ -583,11 +583,13 @@ convex hulls of their vertex lists (they contain the fan unions `U`). **hyp** fi
 |---|---|---|
 | `yTree` | every Y contact is the root contact or lies in a child container's hull | **proved** for L8's Y tree, `yTree_holds` (`XFamY.lean`) |
 | `wTree` | every top-wall contact is the root contact (`= zYe e`) or lies in a child container's hull | **proved**, `wTree_holds` (`XFamW.lean`) |
-| `pTree`, `lTree` | every P / left-wall contact is the node's root contact or lies in one of its two child containers | `alphaP_proof.py`, `wall_hex_proof.py` |
-| `yAbove` | Y contacts of `I_n` have `η ≥ Dw_(m-1)` | 4.3, `alpha_proof.py` |
+| `lTree` | every left-wall contact is the root contact (`= zPe e`) or in a child container hull | **proved**, `lTree_holds` (`XFamL.lean`) |
+| `pTree` | every P contact is the node's root contact or lies in one of its two child containers | open: `alphaP_proof.py`, `pside_proof.py` |
+| `yAbove` | Y contacts of `I_n` have `η ≥ Dw_(m-1)` | **proved**, `yAbove_holds` (`XFamA.lean`) |
 | `wRoot_h`, `wBelow` | the root contact `wr` of `[m-1, m]` has height `Dw_(m-1)`; non-root ones are at most their child container's height | **proved**, `wBelow_holds` (`XFamW.lean`) |
-| `wRootOff` | `wr` is not a Y contact of `I_n` | `alpha_proof.py` + `yunit_contacts.py` (L8: `zc_cone`, `crossU` for the second half) |
-| `pRight`, `lLeft` | P contacts have `ξ ≥ S_ξ(m)`, left-wall contacts of `[m-1, m]` have `ξ ≤ Dv_(m-1)` | 4.3, `alphaP_proof.py` |
+| `wRootOff` | `wr` is not a Y contact of `I_n` | **proved**, `wRootOff_holds` (`XFamR.lean`) |
+| `lLeft` | left-wall contacts of `[m-1, m]` have `ξ ≤ Dv_(m-1)` | **proved**, `lLeft_holds` (`XFamL.lean`) |
+| `pRight` | P contacts have `ξ ≥ S_ξ(m)` | open: 4.3, `alphaP_proof.py` |
 | `yTree0` (`CrossHyp0`, `n = 0`) | non-root Y contacts in the children's `U` (L8's fans) | **proved**, `yTree0_holds` (`XFamY.lean`) |
 | `wInRoot` (`CrossHyp0`, `n = 0`) | top-wall contacts in the root wall hull | **proved**, `wInRoot_holds` (`XFamW.lean`) |
 
@@ -611,6 +613,17 @@ nesting (`childL_hull`, `childR_hull`) and `wc_desc` (every contact of a subtree
 in `e`, `wroot_chk`; mutant `wroot_mut`). **`crossFamily_contacts_YW`** (`n ≥ 1`) and **`crossFamily_contacts0_YW`**
 (`n = 0`): 4.5 for L8's Y tree and the Lean top-wall trees (`CWe`, `CWe'`); remaining hypotheses `CrossHypPL` (`pTree`,
 `lTree`, `pRight`, `lLeft`), `yAbove`, `wRootOff`.
+
+**`yAbove`, `lTree`, `lLeft`, `wRootOff` discharged (`XFamA.lean`, `XFamL.lean`, `XFamR.lean`, shard 0).**
+* `yAbove_holds`: all Y contacts are in `conv(YP e)` (`zc_in_YP`); every vertex of `YP e` has `η ≥ Dw_(m-1)` (8 kernel
+  checks per case, `above1_ok`, `above2_ok`; mutant `yAbove_mut`).
+* Left wall = top-wall tree swapped (`swap_hull`, root `rtL e`); `lroot_eq_zP`: its root contact is `zPe e` (identity
+  in `e`, `lroot_chk`, mutant `lroot_mut`); `lTree_holds`, `lLeft_holds` (from `wc_desc`, `wK_height`, `Dv_pos`).
+* `wRootOff_holds`: `wroot_next` (identity in `e`, `wnext_chk`, mutant `wnext_mut`) says the root contact of the wall
+  node `[m-1, m]` is `λ ·` the Y root contact of `I_(n+1)` in its normalisation (`e ↦ e/τ²`, `eN_succ`). With the
+  placement `o₀ = S(-1)` both normalisations are the absolute frame scaled by `λ^(-n)` (`oN_scale`, `zc_rootN`), so it
+  is L8's `zcY (rootN o₀ (n+1)) []`, which differs from every contact of `I_n` by `yAll_II`.
+* **`crossFamily_contacts_all n`**: 4.5 for every `n` with only `pTree`, `pRight` (about `CP`) as hypotheses.
 
 Proved inputs used: `topWall_side`, `topWall_m1_L`, `topWall_m1_R`, `LeftWallSide` (`leftWall_side1/2`), `wallStep`.
 
