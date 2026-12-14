@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 14:52Z (L29 747bd60, merged): 7801 diagnostic attempt 1 failed on a bug; rerun
+- diag_wrong4800.py set H = 3W/2 = 11701, but the stored 7801 identity is at H = 11702. The lookup missed, and
+  the script fell back to cell-level brute force for U*, which had not finished after 3 h 10 min. L29 stopped it
+  at 3 h 41 min. No seed cells were computed, so the pre-registered P1/P2 are untested, not failed.
+- Fix: H now comes from the stored identity (unchanged at 600 and 4800). Attempt 2 started 14:52Z with the same
+  rule, predictions and command; hard stop 17:52Z.
+
 ## 2026-12-14 14:43Z (L33 af58898, merged d9b3803): Lean topology base chosen; theta-curve theorem and C1 proved
 - Base: TauCeti @36c3a6a (Lean v4.37.0-rc2, Mathlib a7bad5ae), a pinned lake dependency, nothing vendored.
   At that commit TauCeti already proves the crosscut decomposition for general injective crosscuts of a
