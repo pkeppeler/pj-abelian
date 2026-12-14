@@ -269,9 +269,10 @@ computer-certified for every circle of curvature at most 1500 by three implement
 two.
 
 **Square regime.** On square grids the central block of 2s has side $(1-1/\tau)W+o(W)=0.4168436\,W+o(W)$. This value
-was announced by Sportiello [Spo15], and Kalinin [Kal26] has posted a proof (not refereed) that claims to be
-unconditional. Here it is conditional: with the convergence step of Section 4.2 the limit exists, and it equals
-$1-1/\tau$ conditional on maximality; the pillar-regime constants of Section 3.10 are derived from measured structure,
+was announced by Sportiello [Spo15], and Kalinin [Kal26] has posted a proof (not refereed) by another route.
+Here, with the convergence step of Section 4.2 the limit exists, and it equals $1-1/\tau$ given the same trust base as
+the main result (`lines/L19/THEOREM.md`, Theorem K2 via Theorem R1); the maximality input it needed is now cited
+through Trellis; the pillar-regime constants of Section 3.10 are derived from measured structure,
 not proved.
 
 ### 2.4 Status of every ingredient
@@ -322,7 +323,7 @@ re-proving; **[open]**; **[measured]** numerical only. "Ref." names the Claude r
 | 33 | LPS-Ann Lemma 6.1 (used in 7.3) | as written, needs paths along square edges instead of the induced subgraph (Appendix A.3); the edge form the argument needs is [proved here] within the Lemma 7.3 re-proof (row 32) | `lines/L23/REPORT.md` 11.6 |
 | 34 | (A1) and the Lemma 10.3 statement for every circle of curvature $\le1500$ | [computer-certified: three implementations, L20 `gtiles.py`, referee 8/10 torus toppling, L23 literal construction] | `lines/L9/PROOF.md` header |
 | 35 | Closed forms of $\lambda$, $\mu$, $\beta$, $h$ and the cubic | [Lean] (algebra) | `Algebra.lean`, `Seam.lean` |
-| 36 | Square-regime constants (square side $1-1/\tau$, pillar slopes) | square side: announced [Spo15], proof posted [Kal26] (not refereed); here conditional on maximality. Pillar slopes: derived from measured structure; algebra [proved here]; not a theorem | `lines/L7/derivation.md` sec. 7 |
+| 36 | Square-regime constants (square side $1-1/\tau$, pillar slopes) | square side: announced [Spo15], proof posted [Kal26] (not refereed, by another route); here given the same trust base as Theorem 3 (`lines/L19/THEOREM.md`, Theorem K2 via R1). Pillar slopes: derived from measured structure; algebra [proved here]; not a theorem | `lines/L7/derivation.md` sec. 7 |
 
 Rows 21-34 are the second route (our own re-proof of the [LPS-Ann] lemmas). Theorem 3 does not depend on them; they would matter only if the citation of Trellis (row 20a) were withdrawn. On that route the remaining items are the certified parts of rows 26 (FD-ID), 28, 29 and 31, and the referee audits in rows 27, 29 and 32.
 

@@ -533,10 +533,12 @@ Lemma 10.3 are computer-certified for every circle of curvature at most
 \textbf{Square regime.} On square grids the central block of 2s has side
 \((1-1/\tau)W+o(W)=0.4168436\,W+o(W)\). This value was announced by
 Sportiello {[}Spo15{]}, and Kalinin {[}Kal26{]} has posted a proof (not
-refereed) that claims to be unconditional. Here it is conditional: with
-the convergence step of Section 4.2 the limit exists, and it equals
-\(1-1/\tau\) conditional on maximality; the pillar-regime constants of
-Section 3.10 are derived from measured structure, not proved.
+refereed) by another route. Here, with the convergence step of Section
+4.2 the limit exists, and it equals \(1-1/\tau\) given the same trust
+base as the main result (\texttt{lines/L19/THEOREM.md}, Theorem K2 via
+Theorem R1); the maximality input it needed is now cited through
+Trellis; the pillar-regime constants of Section 3.10 are derived from
+measured structure, not proved.
 
 \hypertarget{status-of-every-ingredient}{%
 \subsubsection{2.4 Status of every
@@ -748,9 +750,10 @@ cubic & {[}Lean{]} (algebra) & \texttt{Algebra.lean},
 \texttt{Seam.lean} \\
 36 & Square-regime constants (square side \(1-1/\tau\), pillar slopes) &
 square side: announced {[}Spo15{]}, proof posted {[}Kal26{]} (not
-refereed); here conditional on maximality. Pillar slopes: derived from
-measured structure; algebra {[}proved here{]}; not a theorem &
-\texttt{lines/L7/derivation.md} sec.~7 \\
+refereed, by another route); here given the same trust base as Theorem 3
+(\texttt{lines/L19/THEOREM.md}, Theorem K2 via R1). Pillar slopes:
+derived from measured structure; algebra {[}proved here{]}; not a
+theorem & \texttt{lines/L7/derivation.md} sec.~7 \\
 \end{longtable}
 
 Rows 21-34 are the second route (our own re-proof of the {[}LPS-Ann{]}

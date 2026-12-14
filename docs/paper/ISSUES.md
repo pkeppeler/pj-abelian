@@ -616,7 +616,7 @@ the cap in closed form; noted once in sec. 1.2.
 (README: "we could not reach the ICERM site ourselves, and Kalinin quotes the same value"). The paper's reference list
 marks them as read by the project's librarian.
 
-**N4 (M). "Conditional on maximality" for the square limit.** The paper now follows the README ("the limit exists, and
+**[RESOLVED, orchestrator 14:26Z: L19 Theorem K2 depends on Theorem R1, which needs the whole trust base incl. C1(a) (a1) and (a2), not maximality alone; with (A1)/(A2) cited through Trellis the right statement is "given the same trust base as the main result" (README Kaiser bullet). Paper sec. 2.3 and row 36 updated] N4 (M). "Conditional on maximality" for the square limit.** The paper now follows the README ("the limit exists, and
 it equals 1 - 1/tau conditional on maximality"). With maximality now cited through Trellis (row 20a), this conditional
 may be dischargeable; neither the README nor the paper says so yet. Flag for the next README refresh.
 
