@@ -3,10 +3,12 @@ For each missing circle M (from L29's gencat_7801.txt): (M1) membership in the b
 (a) annals_odo at K = 2000, both sides, all vertical images; (b) a packing circle whose open disk meets M's interior
 (contains it, internally tangent, or crossing), which proves M is not a packing circle. (M2) under internal tangency,
 the T2 identity test against the containing circle C's pattern (gated as in noncircle.py).
-Usage: python3 missing_circles.py DATA_DIR ANNALS_DIR"""
+Usage: python3 missing_circles.py DATA_DIR ANNALS_DIR [GENCAT]
+  DATA_DIR = lines/L29/data; GENCAT defaults to DATA_DIR/../results/gencat_7801.txt (lines/L29/results)."""
 import sys, os, json, math
 from fractions import Fraction as Fr
 DATA, ANN = sys.argv[1], sys.argv[2]
+GENCAT = sys.argv[3] if len(sys.argv) > 3 else os.path.join(DATA, "..", "results", "gencat_7801.txt")
 sys.argv = ["x", DATA, ANN, "7801", "4800", "3001"]
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "noncircle.py")).read()
 exec(src[:src.index("# ---------------- run")])
@@ -16,7 +18,7 @@ SET = set()
 for c0, (w1, w2) in qbig:
     for sg in (1, -1): SET.add((c0, sg * w1, w2 % (2 * c0)))
 print("# annals_odo K=%d: %d circles (one side), %d with mirror" % (Kbig, len(qbig), len(SET)))
-miss = [e for e in (json.loads(l) for l in open(os.path.join(DATA, "gencat_7801.txt"))) if "A" in e and "circle not in annals" in e.get("status", "")]
+miss = [e for e in (json.loads(l) for l in open(GENCAT)) if "A" in e and "circle not in annals" in e.get("status", "")]
 print("# missing circles listed by L29:", len(miss))
 res = []
 for e in miss:
