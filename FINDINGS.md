@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 11:00Z (L31 0b2e72f, cb8fb1c, 92d0646, 9942232, merged): c-only route closed at level 0
+
+- **Level-0 diagnosis recorded:** chain laws alone cannot pin a level (2.4b certified, 2.4c proved); level 0 worked because the axis column must sum to g(xc), a non-local identity, with one chain law cutting the finite set.
+- **Rule 2 (tangent partner cell for pd' > 0), written before evaluation (0b2e72f), with a fresh holdout planned (W = 2965..3164, to be generated only after merge): STOPPED at calibration** (cb8fb1c): 612 right, **1 wrong (W = 588)**, 78 undecided. The tangent cell is usually the true partner (c passes 1,140 of 1,179), but 58 c-1 and 33 c+1 survivors also pass. As registered, no holdout was run and no fresh data generated. I reran the calibration from a clean copy: identical. Rule 1 (holdout PASS, 90.5% pinned, 0 wrong) stands.
+- **Level-1 sum identity, conjectured before checking (92d0646): FALSE** as a consistency check on 85 widths (9942232). The column through the P1-Y1 rung saddle crosses a median of 242 rows outside Y1/P1 (about 20% of the column), against 1 on the level-0 axis. The axis is special because the mirror puts the Y0-P0 rung on it and nothing else reaches it; a level-1 analogue would have to follow a curve inside Y1/P1, not a grid column. Not attempted.
+- Push order checked: each rule was pushed before its evaluation.
+- **Status:** L31's top-step line stops here. c is pinned from level-1 data in 90.5% of tested widths; no recursion below level 1 found.
+
 ## 2026-12-14 10:54Z (R29 2e5d7b7, referee_30 sec. 8, merged): bridge deltas read; MISMATCH resolved
 
 - **Own.lean: MISMATCH RESOLVED.** own_interior_lower_bound gives row 12 at the interior points of any TileOdometer's own tile T1 (FAITHFUL WITH NOTE: the decomposition S is the one inside the TileOdometer witness; that it matches our six pieces holds by construction or up to a label permutation, which R29's numerics to 1500 cover). own_web_lap_eq_one gives row 13 (FAITHFUL WITH NOTE). The exported link T1.cells = (T2 + u).cells is correct.
