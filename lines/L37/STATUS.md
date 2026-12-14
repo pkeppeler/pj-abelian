@@ -28,6 +28,36 @@ LPS Annals = Levine-Pegden-Smart, "The Apollonian structure of integer superharm
 | `mC_add_not_mem_Gamma3` | `δ > 0 → mC c r + δI ∉ Gamma3` | `AnnalsThm12` |
 | `no_strictly_larger` | no `f`, `lap4 f ≤ 1`, grows at least like `q_{A_C + δI}` | `AnnalsThm12` |
 | `lap4_eShift`, `qf_add_smul_one`, `mC_circle`, `mC_isSymm` | helpers | none |
+| **`gafa_prop_2_8`** | **C1(c), LPS GAFA Prop. 2.8 for Γ₃.** `U` open, `u` differentiable on `U` with `fderiv u` Lipschitz on `U`, and for a.e. `x ∈ U`: `fderiv u` differentiable at `x`, `hessMat u x ∈ closure Gamma3`, `hessMat u x ∉ symInterior Gamma3`. Then `ViscSuper (closure Gamma3) U u ∧ ViscSub (symInterior Gamma3)ᶜ U u` | none |
+| `prop28_super` | generic: `G` closed, `DownClosed G`, `D²u ∈ G` a.e. ⇒ `ViscSuper G U u` | none |
+| `prop28_sub` | generic: `H` closed, `UpClosed H`, `D²u ∈ H` a.e. ⇒ `ViscSub H U u` (from `prop28_super` applied to `-u`) | none |
+| `prop28_key`, `second_order_of_isLocalMin`, `volume_image_null` | the steps of LPS's proof (below) | none |
+| `gamma3_downClosed`, `closure_gamma3_downClosed` | (G1) for Γ₃ and its closure | none |
+
+**Definitions used by Prop. 2.8** (`Prop28.lean`). A referee must check these against L9 NOTES 2.1, and L35 should adopt
+or match them.
+- `hessMat f x i j = D²f(x)(e i, e j)`, `e = (1, I)`.
+- `QLe B A`: `vᵀBv ≤ vᵀAv` for all `v`.
+- `ViscSuper G U u`: for every `x₀ ∈ U` and every `C²` function `φ` with `φ x₀ = u x₀` and `φ ≤ u` near `x₀`,
+  `hessMat φ x₀ ∈ G`.
+- `ViscSub H U u`: the same with `u ≤ ψ` near `x₀`, concluding `hessMat ψ x₀ ∈ H`.
+- L9's supersolution is `ViscSuper (closure Gamma3)`; its subsolution is `ViscSub (symInterior Gamma3)ᶜ`.
+- `C^{1,1}(U)` is read as: differentiable on `U`, with `fderiv` Lipschitz on `U`. "`D²u(x)` exists" is read as:
+  `fderiv u` is differentiable at `x`.
+
+**Proof (LPS's, with `φ − (ε/2)|x − x₀|²` in place of their quadratic approximation).**
+- Shrink to a ball `B̄(x₀, ρ)` on which `φ ≤ u` and `Dφ` is Lipschitz.
+- For `|p| < ερ/2`, the tilted function `u − φ + (ε/2)|x − x₀|² − ⟨p, x − x₀⟩` has its minimum on `B̄` inside the open
+  ball. At such a minimiser `y`, `p = F(y) := ∇u(y) − ∇φ(y) + ε(y − x₀)`.
+- `F` is Lipschitz, so the minimisers form a set `A` with `B(0, ερ/2) ⊆ F(A)`. A Lipschitz image of a null set is
+  null (via `μHE[2] = volume`), so `A` has positive measure and contains a point `y` where `D²u(y)` exists and lies
+  in `G`.
+- At `y`, the second-order condition at a minimum gives `D²φ(y) − εI ≤ D²u(y)`. `G` is downward closed, so
+  `D²φ(y) − εI ∈ G`.
+- Let `ρ → 0` (`D²φ` is continuous, `G` is closed), then `ε → 0`.
+- Subsolution half: apply the supersolution half to `−u` with `{−A : A ∈ H}`. For Γ₃, take `H` = the symmetric
+  matrices outside the open set `gammaOpenCore`. It is closed and upward closed, and on symmetric matrices "∉ H"
+  is the same as "∈ symInterior Gamma3".
 
 Proof of (a1): Thm 1.2's g is a two-sided representative of A_C with Δg ≤ 1; `g + e`, `e(x) = x₁(x₁−1)/2 + x₂(x₂−1)/2`
 (Δe = 2, e = ½|x|² − (x₁+x₂)/2) witnesses A_C + I in Γ₃. Proof of (a2): the L8 bridge's (`A2.lean`), ported.

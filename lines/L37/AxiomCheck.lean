@@ -13,3 +13,14 @@ import L37LPS
 #print axioms L37.qf_add_smul_one
 #print axioms L37.mC_circle
 #print axioms L37.mC_isSymm
+-- C1(c): LPS GAFA Prop. 2.8 (proved; no named inputs)
+#print axioms L37.gafa_prop_2_8
+#print axioms L37.prop28_super
+#print axioms L37.prop28_sub
+#print axioms L37.prop28_key
+#print axioms L37.second_order_of_isLocalMin
+#print axioms L37.volume_image_null
+#print axioms L37.gamma3_downClosed
+#print axioms L37.closure_gamma3_downClosed
+#print axioms L37.gammaSubTarget_upClosed
+#print axioms L37.hessMat_isSymm_of_diff
