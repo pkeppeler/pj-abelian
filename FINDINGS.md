@@ -4,6 +4,34 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 13:15Z (orchestrator): 33600 x 50400 reproduced independently, byte for byte; file committed in two parts; hero updated
+
+My rerun, rr129:
+- Source: a clean copy at 539e88c, running L14's seed.py 33600 --margin 672 --corr results/env5.npy:0.6 --lean with qidc.
+- Burning test passed (verified: true). 1,055,973,474,302 topplings, the same count as both of L14's runs. Seed never above U (seed_minus_U max 0).
+- Time and memory: solver wall 17,945 s, seed 618 s, peak total RSS 10.5 GB. The machine was shared with another job.
+- Output: xz sha256 b3723c01...c721f6f8 and raw-quarter sha256 a0674f48...41b31a8b, both equal to lines/L14/results/w33600_summary.json. Value counts [49143897, 11360643, 95818966, 267036494] and sum 1004108057 also equal. cap 22896, beta_crease 0.188908.
+- Pre-registration: b2307e1 was committed at 21:50:28Z, 12 s before L14's run started (21:50:40Z). So 33600 is a clean pre-registration, if a narrow one.
+
+The file goes in as two parts, per the user's decision:
+- lines/L14/data/w33600_h50400.q.2bit.xz.part00 and .part01, 3,064,268 B each;
+- a SHA256SUMS file for the whole file and both parts;
+- lines/L14/data/README.md, with the cat command to reassemble and a list of every L14 identity.
+
+New check, analysis/predictions/h_interval.py with its output committed. It intersects the h-intervals allowed by the seven correctly predicted caps under L1's band [-0.12, 0.93] (13200 excluded):
+- up to 24000: [0.6813922, 0.6814193];
+- adding 28800: [0.6813922, 0.6814041], width 1.2e-5;
+- adding 33600: no change;
+- the cubic's h = 0.6813971 is inside every one.
+The older fit 0.681425 predicts 19626 at 28800 and 22897 at 33600; the observed caps are 19625 and 22896.
+
+The README's old figure, [0.681391, 0.681429], was stale; I could not reconstruct how it was computed, so it is replaced by the scripted one.
+
+README updated:
+- hero image is now the 33600 x 50400 identity (render_hero.py at 1200 px, Lanczos to 900 x 1350);
+- the intro now says up to 33600 and eight predictions;
+- evidence paragraph, measured-switch row, prediction record, solver table and L14 row updated.
+
 ## 2026-12-14 13:13Z (P1 e19e2f5 merged): paper follows the README refresh; wording fixes from P1's review
 
 P1 brought docs/paper/ in line with fd7de31 (22 pp):

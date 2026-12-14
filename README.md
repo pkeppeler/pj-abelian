@@ -3,7 +3,7 @@
 > **Disclaimer.** Hobby project by a non-mathematician. Nearly all the work, including every "referee" check,
 > was done by Claude (AI) sessions. Nothing here has been reviewed by a human expert.
 
-<img src="docs/img/hero.webp" alt="The identity of the sandpile group on a 28800 by 43200 grid: fractal lobes and cream triangles above and below a solid teal band across the middle" width="360" align="right">
+<img src="docs/img/hero.webp" alt="The identity of the sandpile group on a 33600 by 50400 grid: fractal lobes and cream triangles above and below a solid teal band across the middle" width="360" align="right">
 
 On a W × H grid with a sink around its edge, the identity element of the abelian sandpile group has a solid
 block of 2s at its centre. Stretch the grid and the block turns into a thin vertical pillar, pinches off, and
@@ -15,10 +15,11 @@ This repository derives it. The switch ratio is
 
   **2h = (τ² + 2τ − 1)/(τ² + 1) = 1.3627941399…**, the real root of **13x³ + 23x² − 21x − 47**,
 
-where τ = 1.7148059167 is the real root of 2t³ − t² − 3t − 2. Verified identities on grids up to 28800 × 43200
-agree with it. Of seven cap predictions, six were exact and one (W = 13200) was off by one row; three of the seven
-were committed only after their runs had started. The W = 28800 prediction was committed before its run and is
-the first that tells the cubic apart from an older fitted value (details [below](#verified-widths-put-the-switch-at-136279)).
+where τ = 1.7148059167 is the real root of 2t³ − t² − 3t − 2. Verified identities on grids up to 33600 × 50400
+agree with it. Of eight cap predictions, seven were exact and one (W = 13200) was off by one row; three of the eight
+were committed only after their runs had started. The W = 28800 and 33600 predictions were committed before their
+runs, and 28800 is the first that tells the cubic apart from an older fitted value (details
+[below](#verified-widths-put-the-switch-at-136279)).
 
 **How solid this is.** The proof is not complete, and no human expert has reviewed any of it. Its parts rest on
 five kinds of support (details in [Proof status](#proof-status)):
@@ -44,10 +45,14 @@ five kinds of support (details in [Proof status](#proof-status)):
 Before we knew of Trellis we re-proved the cited Annals lemmas ourselves. That re-proof is no longer needed. It is
 kept as an independent second route, and its state is recorded [under Proof status](#our-own-re-proof-of-the-annals-lemmas).
 
-**Evidence beyond the proof.** The large-grid predictions test "closed form plus an empirical offset band", which
-pins h only to an interval of width about 4·10⁻⁵, [0.681391, 0.681429]. The earlier fitted value 0.681425 predicts
-the same caps at 19200 and 24000. The W = 28800 run separates the two: its cap is 19625, as the cubic predicts,
-not 19626. That is one discriminating integer, consistent with the cubic but not by itself proof of it. The rest of
+**Evidence beyond the proof.** The large-grid predictions test "closed form plus an empirical offset band". Read
+through that band, the caps at the seven widths predicted correctly pin h to [0.681392, 0.681404], an interval of
+width about 1.2·10⁻⁵ that contains the cubic's h = 0.6813971 (`analysis/predictions/h_interval.py`). The band is
+empirical, and the miss at W = 13200 shows it is slightly too narrow. The W = 28800 run more than halves the
+interval. Before it, the earlier fitted value 0.681425 predicted the same caps at 19200 and 24000. At 28800 it
+predicts 19626, and the cap is 19625, as the cubic predicts. At 33600 it predicts 22897, and the cap is 22896, again
+as the cubic predicts, though given 28800 this adds no new constraint. These are discriminating integers,
+consistent with the cubic but not by themselves proof of it. The rest of
 the evidence is the derivation, plus separately measured quantities that fit the same τ:
 - β: L1's preferred fit is 0.188932 ± 0.000038, a pull of −0.2; pulls range from −1.8 to +1.5 across fits;
 - τ from 43 large verified central squares: 1.71473 ± 0.0002, given the pillar-regime relation;
@@ -63,7 +68,7 @@ the exact switch row for every width, and the exact grid from equations rather t
 | | |
 |---|---|
 | Switch ratio, exact | **1.3627941399**, root of 13x³ + 23x² − 21x − 47 |
-| Switch ratio, measured | 1.36280 ± 0.00006 (L1's preferred fit, 25 widths ≥ 2000); caps at W = 19200 and 24000 predicted exactly, within an offset band that does not by itself single out the cubic; at W = 28800 the pre-registered 19625 (cubic) came out, not 19626 (older fit) |
+| Switch ratio, measured | 1.36280 ± 0.00006 (L1's preferred fit, 25 widths ≥ 2000); caps at W = 19200 and 24000 predicted exactly, within an offset band that does not by itself single out the cubic; at W = 28800 and 33600 the pre-registered 19625 and 22896 (cubic) came out, not 19626 and 22897 (older fit) |
 | Switch height | **H = 2c + 3 = 2·cap + 1**, where c is the half-strip row defined below and cap = c + 1; proved in Lean from the definition of the identity, for every width |
 | Lean | about 1,230 hand-written theorems and lemmas plus 3,785 generated certificate instances, standard axioms only, checked by CI on every change; a weekly CI job also builds the authors' Trellis formalization with our 42 bridge theorems. Scope: the switch-height theorem, the seam algebra (with the seam laws as hypotheses), the seam certificates, and the cited Annals results via Trellis. The analytic core and the tiling topology are hand-written, not in Lean |
 | Square regime | central square side → 1 − 1/τ = 0.4168436 |
@@ -144,7 +149,7 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L8 | Lean: the verified certificate checker, and the bridge to Trellis | Proved in Lean: the seam certificates S1 to S4 on all 108 relation pieces, Lemma Y (ii)/(iii), and the cross-family contact checks at every level (two short glue steps not yet formalised). The 42 bridge theorems to Trellis are built and axiom-checked weekly in GitHub CI. Now: the conditional theorem that combines the cross-family checks. Running |
 | L29 | Exact grid from piece-level equations: integer data per piece, then U = min over pieces | Exact at W = 300 and 600 (equal to the brute-force identity). At W = 4800 the equations leave 42,358 wrong cells, fixed only by a final relaxation step. Nearly all come from point-sized "tangency" patches (a + b = 2) that finite grids have and the continuum lacks. Their share of the board grows with W: 0.57%, 0.67% and 0.74% at 3001, 4800 and 7801. 89% of the cells where errors start lie within 32 cells of one. So no rule built from the continuum alone can fix it; what is missing is a finite-size law for these patches. Now: a diagnostic at 7801 with predictions committed before the run. Running |
 | L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | One-point readout proved: an O(L)-accurate barrier at one axis point would give an O(1) window. The slope that fixes c sits in a 2.1-cell window around its continuum value at every measured width (200 to 4830). Certified per width (exact rational LP duals at 600, 3001 and 4800): no barrier made of one global quadratic plus a bounded periodic part works, so pieces with domains are needed. Now: repairing the domain-glued barrier by the smallest admissible raise. Running |
-| L14 | Seeded solver at larger sizes | 28800 × 43200 verified (cap 19625 as pre-registered) and reproduced independently from a clean copy. 33600 × 50400 solved (cap 22896 as pre-registered) and re-solved with L1's unmodified solver, byte-identical; my own reproduction is finishing |
+| L14 | Seeded solver at larger sizes | 28800 × 43200 (cap 19625) and 33600 × 50400 (cap 22896), both as pre-registered, both reproduced independently from a clean copy, byte for byte. The 33600 file is stored in two parts (`lines/L14/data/README.md`) |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what | Running |
 | Librarian | Full-network session that finds and digests papers, code and formalizations (`docs/library/`) | Now searching for existing formalizations of what Lean's library lacks: the Jordan curve theorem, viscosity solutions |
 | L21, L23, L24 to L27 | Our own re-proof of the Annals lemmas 7.3 and 10.3 | No longer needed now that Trellis is cited. Being wound down with their current work committed; see [our own re-proof](#our-own-re-proof-of-the-annals-lemmas) |
@@ -320,10 +325,10 @@ widths (W = 500 gives 0.684), not a separate regime. Larger widths settle onto t
 Cap predictions and how they came out: 7360 (W = 10800) and 11449 (16800) exact; 8996 (13200), measured 8995,
 off by one row; 9813 (14400), 13084 (19200) and 16355 (24000) exact, but each of these three was committed
 after its run had started, so they are not clean pre-registrations; 19625 (28800) exact, committed about 1.5 hours
-before its run started. All
+before its run started; 22896 (33600) exact, committed 12 seconds before its run started. All
 use the closed form plus an empirical offset band fitted on earlier widths, and L16 later found the true
 offsets slightly wider than that band, so a miss by one is expected occasionally. The 28800 run is the
-first that separates the cubic from the older fitted value (0.681425 predicts 19626). Every stored identity
+first that separates the cubic from the older fitted value (0.681425 predicts 19626); 33600 agrees (it predicts 22897). Every stored identity
 was re-verified independently.
 
 ## A fast solver whose every answer is checked
@@ -350,14 +355,15 @@ three facts.
 | 7200 × 10800 | about 3 months | 21 min | |
 | 16800 × 25200 | about 7 years | | 2.9× fewer topplings than doubling, 2.3× faster on the clock |
 | 28800 × 43200 | about 60 years | | 2.4 h, 5.4·10¹¹ topplings |
-| 33600 × 50400 | about 115 years | | 4.7 h, 1.06·10¹² topplings, 9.4 GB peak memory (L14's run; my own reproduction is finishing) |
+| 33600 × 50400 | about 115 years | | 4.7 h, 1.06·10¹² topplings, 9.4 GB peak memory; reproduced independently, byte for byte |
 
 All times are on one CPU core. Brute-force times beyond 600 × 900 are extrapolated from that run as W⁴. The
 continuum-seed times include building the seed. A blank cell means not run.
 
 The continuum seed (line L14) evaluates our continuum solution on every cell. That guess has never been above the
 true potential at any width tested. The 28800 × 43200 identity, regenerated from a clean copy of the repository,
-matched the stored one byte for byte. The remaining work still grows like W³. The guess is off by a lattice-rounding
+matched the stored one byte for byte, and so did an independent rerun at 33600 × 50400 (same toppling count). The
+remaining work still grows like W³. The guess is off by a lattice-rounding
 term of order W per cell, and nobody can yet predict that term piece by piece. Predicting it is the same problem as
 computing the grid from equations (goal 3 above). The practical limit is memory, not time: about 9.4 GB at width
 33600.

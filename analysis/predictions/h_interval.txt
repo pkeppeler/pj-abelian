@@ -1,0 +1,7 @@
+up to 24000  h in [0.6813922, 0.6814193], width 2.72e-05, contains cubic h 0.6813971: True
+plus 28800   h in [0.6813922, 0.6814041], width 1.19e-05, contains cubic h 0.6813971: True
+plus 33600   h in [0.6813922, 0.6814041], width 1.19e-05, contains cubic h 0.6813971: True
+28800 cubic predicts [19625] observed 19625
+28800 old fit predicts [19626] observed 19625
+33600 cubic predicts [22896] observed 22896
+33600 old fit predicts [22897] observed 22896
