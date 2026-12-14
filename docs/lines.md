@@ -17,7 +17,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L6 | session_01Vp5YgTgohp2ud5y2M7YZci | claude/line-L6-bounds | DONE (8c91bc1): tiling numerically complete; P_{-1/2} overlay within 4 cells at both W; summary in NOTES sec. 0 |
 | L7 | session_01Vp5YgWyQvUyFYkuvQBiBY9 | claude/line-L7-derivation | DONE: lines/L7/derivation.md (H0-H5; seam laws reduced to contact graph) |
 | L4 | local agent | (orchestrator) | DONE: docs/literature.md |
-| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | Trellis check started (build at pin 45094b2, axioms, map Annals statements we cite onto Trellis nodes); F1-F4 faithfulness paused behind it |
+| L8 | session_01Vp5YgW1ySDMmFQDeQkU2ZC | claude/line-L8-lean | F1-F4 faithfulness proved, fill level given FillRed (2097fff, CI 49193949572 green); Trellis: static mapping done (all cited Annals statements covered exactly or stronger, 5 items to reconcile), build running after user approved toolchain; weekly Trellis workflow awaits approval |
 | L9 | session_01Vp5YgV5Vk4u7VvXkfKdQfT | claude/line-L9-transfer | PROOF.md two halves applied (cd9d18a merged): upper complete on trust base (a1 only); lower conditional on (a2) all circles |
 | L10 | session_01Vp5YgTk8sjzBw6Fu6aNqPr | claude/line-L10-seam-fill | DONE (611f26e merged): construction, S1-S4 statement, Lemma G/T fixes refereed (3a) |
 | L11 | session_01Vp5YgVWTAjAxS2f89hHi43 | claude/line-L11-containment | DONE (251745f merged): strict fans + Lemma Y on real pieces; orchestrator clean rerun identical |
