@@ -54,3 +54,8 @@ import TrellisBridge.A2
 -- A2.lean
 #print axioms L8Bridge.quadForm_add_smul_one
 #print axioms L8Bridge.band_no_strictly_larger
+#print axioms L8Bridge.mC_circle
+#print axioms L8Bridge.two_eShift
+#print axioms L8Bridge.lap_eShift
+#print axioms L8Bridge.mC_add_not_mem_Gamma3
+#print axioms L8Bridge.A2

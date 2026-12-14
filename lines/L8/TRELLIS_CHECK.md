@@ -1164,6 +1164,13 @@ Notation:
 | `lower_bound_transfer` | Unique | for c > 1 and any g₁ with the hypotheses of `odometer_unique_affine`: there are canonical decomposition data (q, T, S) and u with T₁.cells = (T + u).cells and Δg₁(x + u) ≥ 3 - k - 1[cent T] at interior x of T, k ∈ {2,3,4} counted on S | comparison only; row 12 at our tile is `own_interior_lower_bound` | hypotheses satisfiable by `canonical_transfer_instance` |
 | `lower_bound_transfer_all` | InteriorCount | the same with k ≥ 2 | comparison only (see `own_interior_lower_bound`) | `canonical_transfer_instance` |
 | `canonical_transfer_instance C (1 < c)` | Canonical | the canonical data satisfies every hypothesis of `lower_bound_transfer(_all)` with g₁ = g | non-vacuity | is the canonical instance |
+| `own_interior_lower_bound C T₁ h₁ g₁` | Own | for any `TileOdometer` (T₁, h₁) of C and any g₁ extending h₁, one of two cases holds. (a) h₁ is a decomposition of T₁ into six occurrences S i s, with sub-odometers extended by g₁, and Δg₁(x) ≥ 3 - k - 1[x = centroid T₁] at every interior x of T₁ with k ≥ 2, where k is counted on these S i s. (b) c ≤ 1 and T₁ has no interior vertex. | **USES row 12 for our g_C at our tile, every k ≥ 2** (premise: h_0 is a `TileOdometer`, sec. 10) | `canonical_interior_lower_bound` (same proof, canonical input) |
+| `own_web_lap_eq_one C T₁ h₁ g₁` | Own | for any `TileOdometer` (T₁, h₁) of C and any g₁ extending h₁ with the weak Λ_C-cocycle: Δg₁ = 1 on ∂(T₁ + v), v ∈ Λ_C | **USES row 13 for our g_C on our web** (same premise) | `canonical_web` |
+| `band_no_strictly_larger C` | A2 | Take Trellis's g from the root `BandOdometerTheorem C`: a superharmonic representative of A_C and a cocycle on L_C. For every δ > 0, no f : ℤ² → ℤ has both Δf ≤ 1 and f ≥ ½xᵀ(A_C + δI)x − o(\|x\|²). | conclusion of Lemma BR' (LEMMA_BR.md), every band circle, no Lemma 10.3 input | is an instance (root theorem) |
+| `Gamma3`, `mC` (defs) | A2 | Γ₃ = {A symmetric : ∃ w : ℤ² → ℤ, Δw ≤ 3, w ≥ ½xᵀAx − o(\|x\|²)}; m(C) = A_C + I | paper.md l.158-164, LEMMA_BR Corollary (m(C) = A_C + I) | n/a |
+| `mC_circle C` | A2 | m(C), read as the triple (a, b, c) = (m₁₁, m₂₂, m₁₂), has centre (a − b, 2c) = Trellis's centre of C and radius a + b − 2 = Trellis's radius of C | paper.md l.159-164 convention for m(C) | n/a |
+| `mC_add_not_mem_Gamma3 C δ` | A2 | for every band circle and every δ > 0, m(C) + δI ∉ Γ₃ | LEMMA_BR.md Corollary (l.40-44), its δ form | n/a |
+| `A2 C` | A2 | **for every band circle C, there is no open U ∋ m(C) with U ∩ {symmetric} ⊆ Γ₃**, i.e. m(C) ∉ int Γ₃, with the interior taken in the symmetric matrices | **paper.md (A2), l.168: "For every circle C of the band packing, m(C) is not in the interior of Γ₃."** | n/a |
 
 ### 8.2 Helpers
 
@@ -1177,6 +1184,9 @@ Notation:
 | `general_descent_count_le_one`, `general_count_le_four`, `diamond_count_le_four` | InteriorCount | the regime cases of `interior_count_le_four` (sec. 7.3) |
 | `tileOdometer_domain` | Canonical | every `TileOdometer` has domain = footprint of its tile (induction) |
 | `no_interior_of_card_le_one` | Canonical | a tile with at most one cell has no interior footprint vertex |
+| `strong_cocycle_of_weak` | Own | weak cocycle ⇒ g − g(0) satisfies Trellis's strong cocycle |
+| `quadForm_add_smul_one` | A2 | ½xᵀ(A + δI)x = ½xᵀAx + (δ/2)\|x\|² |
+| `eShift`, `two_eShift`, `lap_eShift` | A2 | e(x) = x₁(x₁−1)/2 + x₂(x₂−1)/2 (integer valued), 2e = x₁(x₁−1) + x₂(x₂−1), Δe = 2 |
 
 ### 8.3 Hypotheses not discharged for some circles
 
@@ -1199,29 +1209,74 @@ Referee R29 (docs/referee_30.md on the integration branch, read at 5ce47fc) foun
   canonical subtiles.
 - **(ii) Direct route (the one to cite).** File `Own.lean`:
 
-| theorem | statement | replaces |
-|---|---|---|
-| `own_interior_lower_bound C T₁ h₁ g₁` | for any `TileOdometer` (T₁, h₁) of C and any g₁ extending h₁, one of two cases holds. (a) h₁ is a decomposition of T₁ into six occurrences S i s, with sub-odometers extended by g₁, and Δg₁(x) ≥ 3 - k - 1[x = centroid T₁] at every interior x of T₁ with k ≥ 2, where k is counted on *these* S i s. (b) c ≤ 1 and T₁ has no interior vertex. No cocycle, domain or tiling hypothesis. | **USES row 12 for our g_C at our tile, every k ≥ 2** |
-| `own_web_lap_eq_one C T₁ h₁ g₁` | for any `TileOdometer` (T₁, h₁) of C and any g₁ extending h₁ with the weak Λ_C-cocycle: Δg₁ = 1 on ∂(T₁ + v) for every v ∈ Λ_C | **USES row 13 for our g_C on our web** |
-| `strong_cocycle_of_weak` | if g is a weak cocycle, then g - g(0) satisfies Trellis's strong cocycle | normalisation g_C(0) = 0 (R29 sec. 2) |
+Theorems `own_interior_lower_bound`, `own_web_lap_eq_one` and `strong_cocycle_of_weak`. Their statements are in sec. 8 (the single theorem table).
 
 The only remaining premise for our g_C is that our recursive odometer h_0 is a `TileOdometer` of C (built by
 `decompose` from our six subtiles). It is checked to c = 1500, not proved (sec. 6, item 4).
 
 **(A2), optional item from R29 sec. 3.7: PROVED** (`A2.lean`).
 
-| theorem | statement | replaces |
-|---|---|---|
-| `quadForm_add_smul_one` | ½xᵀ(A + δI)x = ½xᵀAx + (δ/2)\|x\|² | algebra |
-| `band_no_strictly_larger C` | Take Trellis's g from the root `BandOdometerTheorem C`: a superharmonic representative of A_C and a cocycle on L_C. For every δ > 0, no f : ℤ² → ℤ has both Δf ≤ 1 and f(x) ≥ ½xᵀ(A_C + δI)x − o(\|x\|²). Here o(\|x\|²) is in Trellis's ε–R form. | the conclusion of our Lemma BR' with g = Trellis's g, hence (A2) for **every** band circle with no input from Lemma 10.3 |
+Theorems `quadForm_add_smul_one` and `band_no_strictly_larger`. Their statements are in sec. 8.
 
 Proof (R29's three lines):
 - g's growth clause gives g ≤ ½xᵀA_Cx + o(\|x\|²), so f − g ≥ (δ/4)\|x\|² outside a ball.
 - Inside the ball (a finite box) f − g is bounded below, so f + M ≥ g for some M.
 - The f-form maximality makes f + M − g bounded. This contradicts the growth along the real axis.
 
-The step from this statement to (A2) itself is LEMMA_BR.md's Corollary. It is unchanged and not in Lean.
+The step from this statement to (A2) itself is LEMMA_BR.md's Corollary. *Now in Lean too (sec. 10): `A2`.*
 
-All 37 bridge theorems (`AxiomCheck.lean`): [propext, Classical.choice, Quot.sound], except `lap_translate_affine`
+At ec2aa34, all 37 bridge theorems (`AxiomCheck.lean`): [propext, Classical.choice, Quot.sound], except `lap_translate_affine`
 [propext, Quot.sound]. No `sorry`. Locally compiled only, not in CI.
+
+## 10. (A2) in the paper's form, and the TileOdometer premise for our h_0
+
+### 10.1 LEMMA_BR Corollary ⇒ (A2): **PROVED** (`A2.lean`)
+
+Source lines matched (integration branch at 4daec7a):
+- **docs/paper/paper.md l.158-159 (Γ₃):** "the set of real symmetric 2×2 matrices A for which there is an integer
+  function w on ℤ² with Δw ≤ 3 and w(x) ≥ x·Ax/2 − o(\|x\|²)."
+- **docs/paper/paper.md l.159-164 (m(C)):** the triple (a,b,c) = (A₁₁, A₂₂, A₁₂) maps to the circle with centre
+  (a−b, 2c) and radius a+b−2, and m(C) is "the corresponding matrix".
+- **docs/paper/paper.md l.168 ((A2)):** "For every circle C of the band packing, m(C) is not in the interior of Γ₃."
+- **analysis/recurrence/LEMMA_BR.md l.40-44 (Corollary):** "m(C) = A_C + I is not in int Γ₃", proved by
+  f = w − e, e(x) = x₁(x₁−1)/2 + x₂(x₂−1)/2.
+
+How the Lean statement matches:
+- **Γ₃:** `Gamma3` transcribes it, with o(\|x\|²) in Trellis's ε–R form, exactly as `QuadraticGrowthAtInfinity` writes it.
+- **m(C):** `mC C = CircleMatrix C + 1`. `mC_circle` checks it against the paper's convention: centre and radius
+  equal Trellis's `BandCircleEuclideanData C`.
+- **"Interior":** taken in the space of symmetric matrices. Γ₃ consists of symmetric matrices, so its interior among all
+  2×2 matrices is empty and that reading would make (A2) trivial. `A2` states: no open U ∋ m(C) has U ∩ S² ⊆ Γ₃.
+- **"Circle of the band packing":** Trellis's `BandCircle`. That this is the paper's band packing is the Thm 1.1/1.2
+  mapping of sec. 1 (EXACT there), not re-proved here.
+
+**Proof.**
+- `mC_add_not_mem_Gamma3`: a witness w for m(C) + δI gives f = w − e, with Δf ≤ 1 and
+  f ≥ ½xᵀ(A_C + δI)x − o(\|x\|²). The linear term −(x₁+x₂)/2 is absorbed by −t ≤ (ε/4)t² + 1/ε.
+  This contradicts `band_no_strictly_larger`.
+- `A2`: t ↦ m(C) + tI is continuous, so U contains some m(C) + δI with δ > 0. That matrix is symmetric because A_C is
+  (`IntegerSuperharmonicRepresentative`).
+
+**Inputs.** Only Trellis's root `BandOdometerTheorem`. No Lemma 10.3, no stable-set argument, and nothing about our g_C.
+This proves (A2) for every band circle, conditional only on the trust base of Trellis's root statement. Compiled only in
+this session.
+
+### 10.2 "h_0 is a TileOdometer of C" for all c: **not provable in Lean as things stand; the gap is a code-correctness statement**
+
+- **What Trellis proves for its own construction:**
+  - `TileOdometerExists C` builds a `TileOdometer` for every band circle by recursive gluing, the formal version of
+    Annals Lemma 9.10.
+  - `TileOdometerReindexedDecomposition` exports the decomposition clauses for c > 1.
+  - `TileOdometerTranslationUniqueness` shows any two `TileOdometer`s of C agree up to translation and an affine term.
+- **What our h_0 is:** the output of `lines/L23/annals_odo.py`. It has no Lean definition, so no Lean theorem can say
+  anything about it.
+- **The reduction:** "h_0 is a `TileOdometer`" is equivalent to "annals_odo's gluing satisfies the `decompose` clauses
+  (cells, footprints, centroids, domain, values, compatibility, slopes) at every level, with the Ford/Diamond/unit/line
+  bases". By uniqueness, that is the same as "annals_odo computes `TileOdometerExists`'s object up to translation and
+  affine".
+- **Gap, one line:** annals_odo.py has no Lean definition, so the premise is a correctness statement about our code. It
+  is checked clause by clause to c = 1500 (`tools/trellis_recon/tocheck.py`) and is not otherwise provable without
+  porting the recursion to Lean.
+- **Effect:** none if we cite Trellis's g throughout, which `canonical_*`, `band_no_strictly_larger` and `A2` do.
+  Porting the recursion would be a multi-day job. It is not attempted.
 
