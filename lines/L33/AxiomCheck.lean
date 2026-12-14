@@ -12,6 +12,7 @@ import L33Topology
 #print axioms L33.subset_inside_or_subset_outside
 #print axioms L33.notMem_filledHull_of_unbounded
 #print axioms L33.meets_inside_of_local_sides
+#print axioms L33.eq_inside_of_frontier_eq
 -- arcs
 #print axioms L33.injective_trans
 #print axioms L33.injective_symm

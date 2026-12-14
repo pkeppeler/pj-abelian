@@ -80,7 +80,7 @@ each edge an arc between its two vertices, two distinct edges meeting only in co
 | "A3 lies in D" | proved from `hfillD`, `hfillA` (inside F ⊆ inside D, then A3 ⊆ closure (inside F)) |
 | (iii) the interior of J_ab is the disjoint union of int fill(a,m,b), int P_m patch, int G(a,m), int G(m,b), and A1, A2, A3 minus endpoints | `inside J_ab = inside J_am ∪ inside J_mb ∪ inside F ∪ inside P ∪ relint A1 ∪ relint A2 ∪ relint A3`, the seven sets `Pairwise` disjoint; `J_am = G.EU {6,2,1}`, `J_mb = G.EU {7,3,4}`, `F`, `P = G.EU {8,7,6}` all Jordan curves |
 | "the P_m patch is the Jordan domain bounded by A1 ∪ A2 ∪ A3"; G(a,m) := int J_am | these are definitions in NOTES, so `inside P`, `inside J_am` are them |
-| int fill(a,m,b) | `inside F`. Identifying it with the topological interior of the closed fill needs (A): the fill is compact with frontier F. Then TauCeti `IsJordanCurve.eq_filledHull_sdiff_of_isOpen_of_isBounded` gives int fill = inside F. Not stated as a separate theorem yet |
+| int fill(a,m,b) | `inside F`. `L33.eq_inside_of_frontier_eq`: a bounded open set with frontier `F` is `inside F`. So int fill = inside F once (A) gives that the fill's interior is bounded with frontier the three arcs |
 
 Placement lemma `L33.meets_inside_of_local_sides` (NOTES 9.2, "A1, A2 inside J_ab"). Hypotheses, all geometric:
 - an open `N ∋ x₀ ∈ J` with `N \ J = N₁ ∪ N₂`, both preconnected ("near x0, J_ab is the graph alone");
