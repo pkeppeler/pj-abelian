@@ -19,7 +19,7 @@ if not os.path.exists(hs): subprocess.run(['gcc','-O3','-march=native','-o',hs,o
 seed=os.path.join(D,'v1000.bin')
 if not os.path.exists(seed):
     subprocess.run([hs,'scan','1','1000','0.75',os.path.join(D,'seed.tsv'),D],check=True,env=dict(os.environ,HS_DUMP='1000'),stdout=subprocess.DEVNULL)
-T0=time.time(); WALL=4*3600; thin_widths=[]; tally={'thin':[0,0],'fat':[0,0]}   # [single-formula, not]
+T0=time.time()-float(os.environ.get('HTHIN_WALL_OFFSET','0')); WALL=4*3600; thin_widths=[]; tally={'thin':[0,0],'fat':[0,0]}   # [single-formula, not]
 order=open(os.path.join(here,'logs','hthin2_order.txt')).read().split('\n')
 for line in order[9:]:
     if not line.strip(): continue
@@ -39,8 +39,8 @@ for line in order[9:]:
         if r is None: print(f'W={W} {c}: no band refutation found; skipped',flush=True); continue
         h=r[0]; A=np.zeros(U.shape,bool); A[max(1,c[0]-h):c[0]+h+1,:]=True; B=P.prune(U,A)
         lab,nb=P.ndimage.label(B); sz=np.bincount(lab.ravel()); sz[0]=0; B=lab==np.argmax(sz)
-        if seg is None: seg=segment_full(V)
-        ow,PAT=seg; ys,xs=np.nonzero(B); ids=ow[B]; met=[int(k) for k in np.unique(ids[ids>=0])]
+        if seg is None or seg[2]!=V.shape: seg=segment_full(V)+(V.shape,)
+        ow,PAT=seg[0],seg[1]; ys,xs=np.nonzero(B); ids=ow[B]; met=[int(k) for k in np.unique(ids[ids>=0])]
         fit=[k for k in met if all(fits(V,PAT[k],ys,xs))]
         kind='thin' if h<=3 else 'fat'; one=bool(fit)
         tally[kind][0 if one else 1]+=1
