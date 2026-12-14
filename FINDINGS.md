@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 13:18Z (librarian 6af82d2, L14 261b8a0; L33 launched): Lean topology search, and a port line
+
+- Librarian Part B (docs/library/FORMALIZATIONS.md sec. 1): six sorry-free Lean proofs of the Jordan curve theorem
+  exist (jordan_pick, alok/JordanCurveTheorem, epfl-lara HOL Light to Lean, schoenflies-lean, TauCeti, TuriMath; the
+  last has no license). None was built by the librarian; it cloned and grepped them. Mathlib still has none (issue
+  #35222 open).
+- The lemma our Lemmas G and T actually need, the theta-curve / cross-cut lemma for a general arc, is in HOL Light
+  (THETA_CURVE_INSIDE_CASES plus SPLIT_INSIDE_SIMPLE_CLOSED_CURVE, about 380 lines, from JANISZEWSKI) and Isabelle,
+  and in Lean only for polygonal cross-cuts (schoenflies-lean crosscut_theorem). So option 2 (find one) covers the JCT
+  and option 3 (do it ourselves) is reduced to a port of the theta lemma, not a JCT from scratch.
+- Librarian estimate, not checked: 1.5k to 4k Lean lines on TauCeti, 2.5k to 6k on schoenflies-lean or jordan_pick.
+- L33 launched (brief in docs/lines.md): phase A picks the base and pin by building candidates; B ports the theta lemma;
+  C formalizes the topological layer of Lemmas G and T with the geometric facts as explicit hypotheses. If C lands,
+  trust-base item (c) shrinks to statement matching by reading.
+- L14 261b8a0: NOTES now point to the committed 33600 parts. L14 is idle.
+
 ## 2026-12-14 13:15Z (orchestrator): 33600 x 50400 reproduced independently, byte for byte; file committed in two parts; hero updated
 
 My rerun, rr129:

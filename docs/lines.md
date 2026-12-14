@@ -67,6 +67,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | 131df0f (prereg d81be0e): H_least refuted (phases pointwise incomparable; majority has larger mean excess 39/39); boundary layer special: 0/38 at 4800, 2/102 at 7801 (exactly the failures), conditional on a post-hoc corrected control (gate C mis-specified); standing by |
+| L33 | (launching) | claude/line-L33-topology | phase A: pick the Lean JCT base and pin |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | Appendix A and all mentions aligned with README wording (d44b70e, 21 pp); README inconsistencies J3-J5 queued for the README refresh; standing by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | chain analysis 1e60475: no continuum-only domain law; 4800 clusters come from tangency-point (a+b=2) patches U* has and the continuum lacks (0.57/0.67/0.74% of cells at 3001/4800/7801; 89% of seeds within 32 cells). 7801 seed diagnostic running, P1/P2 pre-stated |
@@ -604,6 +605,47 @@ script from a clean copy, mutates inputs, and states exactly what each proves fo
 and what is cited or certified only.
 
 Deliverable: docs/referee_19.md, and analysis/referee_19/ for scripts and logs.
+
+## L33: Lean topology: Jordan curve, theta-curve, and the tiling layer of Lemmas G and T  (branch `claude/line-L33-topology`, environment "pj-abelian (Lean)")
+
+Why: trust-base item (c), the hand-written topology, is the one layer of the proof that is neither geometry nor
+computation and is not in Lean. Mathlib has no Jordan curve theorem. The librarian (docs/library/FORMALIZATIONS.md
+sec. 1, 6af82d2) found six sorry-free Lean proofs of the JCT. The cross-cut (theta-curve) lemma for a general arc is
+formalized only in HOL Light (Multivariate/moretop.ml: THETA_CURVE_INSIDE_CASES, SPLIT_INSIDE_SIMPLE_CLOSED_CURVE,
+lines 7475-7851, from JANISZEWSKI) and Isabelle (HOL-Analysis/Jordan_Curve.thy: split_inside_simple_closed_curve).
+schoenflies-lean has it for polygonal cross-cuts only.
+
+Scope: the topological inferences, not the geometry. The geometric inputs ((A), (G2c), (G2c-side), (B1), (B2), (B4),
+(E3), (beta3), (alpha_Y), (gamma_Y), G3, Theorem 1 of lines/L10/NOTES.md) enter as explicit Lean hypotheses on
+abstract arcs and stay where they are in the trust base. What becomes machine-checked is the step from those facts to
+"these regions are Jordan domains that tile Q".
+
+Phases:
+- A (time box 1 day): build the candidate bases at their own pins: TauCeti @36c3a6a (Janiszewski and JCT on C) and
+  schoenflies-lean @05a43d2 (v4.32.2, closest to the Trellis pin). Check whether epfl-lara's HOL Light to Lean
+  translation already has, or can produce, moretop.ml's Janiszewski and theta lemmas. Pick a base and a pin and say
+  why. Prefer the Trellis pin (v4.33.0, Mathlib db584cd) or newer; do not back-port to L8's v4.21. Use libraries as
+  pinned lake dependencies, not vendored copies. If a port of library code is unavoidable, keep it in its own
+  directory with the license file and attribution, and record what was changed. TuriMath has no license: reference only.
+- B: the theta-curve theorem for general arcs in the HOL Light / Isabelle form (attribution in comments), plus our
+  corollary: an arc across a Jordan domain, endpoints on the curve and relative interior in the open domain, splits it
+  into exactly two Jordan domains bounded by the arc and the two complementary boundary arcs.
+- C, from lines/L10/NOTES.md:
+  - C1 (Lemma T (i), sec. 7.4): a countable concatenation of arcs, consecutive ones meeting in one point,
+    non-consecutive ones disjoint, diameters to 0, converging to a point on none of them, is a simple arc.
+  - C2 (Lemma T (ii)-(iii), sec. 7.4 / 9.2): J_ab is a Jordan curve, and the cuts A1, A2, A3 give the stated
+    decomposition of its interior.
+  - C3 (sec. 11.4): three C^1 arcs leaving a vertex of a theta-curve with distinct tangent rays: near the vertex the
+    three faces are the three sectors.
+  - C4 (Lemma G, sec. 11.3, Steps 0-4, including the nested regions shrinking to the corner): Q minus the corner is the
+    union of the closures of the listed regions, with pairwise disjoint interiors, each a Jordan domain.
+  For each C item, a table matches the Lean statement to the NOTES statement and names each hypothesis by its NOTES
+  label (matching by reading, as for the Trellis bridge).
+
+Rules: no sorry, no axiom declarations, no native_decide, implemented_by, unsafe or ofReduceBool; `#print axioms` on
+every top theorem gives at most propext, Classical.choice, Quot.sound; clean build with `lake exe cache get`. If a step
+cannot be stated without the geometry, say exactly what is missing (walls rule: a "cannot" needs a checkable reason).
+Write only lines/L33/. The orchestrator adds the CI workflow once phase A fixes the pin.
 
 ## L32: DT2(b), the label automaton of the (R2) successor  (branch `claude/line-L32-dt2b`)
 
