@@ -16,6 +16,9 @@ reappears as a full-width band. We give a closed form for the aspect ratio at wh
 $$2h=\frac{\tau^2+2\tau-1}{\tau^2+1}=1.3627941399\ldots,$$
 
 the real root of $13x^3+23x^2-21x-47$, where $\tau=1.7148059167\ldots$ is the real root of $2t^3-t^2-3t-2$.
+This cubic is not new: with $d=1/\tau$ it is $d(d+\tfrac12)(d+1)=1$, which Sportiello announced in 2015 for the central
+square of the square grid and Kalinin proved for the square in 2026. Our contribution is its role in rectangles (the
+cap, the switch ratio and the seam), the proof route, the Lean switch-height theorem, and the solver and data.
 We prove in Lean, with no hypotheses, that for every width the band first appears at height exactly $2c(W)+3$, where
 $c(W)$ is the last nonzero row of an explicit half-strip problem. We prove (with a written proof that cites the
 Crandall-Ishii-Lions comparison lemmas) that $c(W)/W$ converges, so the switch ratio exists. We prove that it equals $2h$,
@@ -70,8 +73,19 @@ first appears.
   exact recursive formulas are known only for a directed variant [Pao12, CPS08].
 - Levine, Pegden and Smart [LPS-GAFA, LPS-Ann] proved that the maximal integer superharmonic matrices are indexed by
   the circles of the Apollonian band packing and related sandpile scaling limits to this structure. Pegden and Smart
-  [PS13] proved convergence of the sandpile with cutoff 2 and mention [PS20] an unpublished ansatz of Sportiello for
+  [PS13] proved convergence of the sandpile with cutoff 2 and mention [PS20] an unpublished ansatz of Sportiello (see [Spo15] below) for
   the identity on the square.
+- Sportiello [Spo15], in a 2015 ICERM workshop abstract, announced that the central square of the square grid sits at
+  distance $d=0.58315637\ldots$ from the boundary, the only real root of $d(d+\tfrac12)(d+1)=1$, and that all limit
+  coordinates of the patch vertices lie in that cubic field. With $d=1/\tau$ this is our cubic
+  ($2d^3+3d^2+d-2=0$ becomes $2\tau^3-\tau^2-3\tau-2=0$), and $1-d=1-1/\tau$ is the square's side. No full write-up was
+  published as far as we found. (The abstract gives the field discriminant as $-413$; the cubic's discriminant is
+  $-431$, so that is probably a typo.)
+- Kalinin [Kal26], in a paper posted on 10 December 2026 on his website (not on arXiv, not peer-reviewed, developed
+  with ChatGPT and OpenAI Codex per the paper), proves that the side of the central square divided by the side of
+  the grid tends to $1-d=0.4168436263$, confirming Sportiello, using affine symmetries of the band packing, the
+  Apollonian triangulation of [LPS-GAFA] and Kaiser's rigidity estimate. It treats the square only: no rectangles,
+  cap or switch.
 - Kaiser [Kai26] proved that even square grids have a central square of 2s of positive relative size, and left the
   limit open.
 - Melchionna [Mel22] treated the identity on ellipses in the same framework.
@@ -89,10 +103,14 @@ first appears.
   identities for every $N\le320$ and some larger sizes, found a central square of side about $0.417N$, and observed
   patch Hessians on the band packing.
 
-So the numerical values of the cap ($h\approx0.6814$), the corner ratio and the square side were known before this
-work. What we have not found elsewhere is the cubic, the closed form of the switch ratio, the proof, and the seed
-taken from the continuum solution. A search of the 54 arXiv papers citing [LPS-Ann] found no statement of the switch
-ratio or its cubic; since [Mar97] was not available to us, the claim is only that we did not find it in what we read.
+So the cubic was known (Sportiello, Kalinin), and the numerical values of the cap ($h\approx0.6814$), the corner ratio
+and the square side were known (Le Borgne-Rossin, rooikappie) before this work. Sportiello's value combined with
+rooikappie's exact relation $x^*=(2-s^2)/(2(2-2s+s^2))$ already gives the cap in closed form, though we have not found
+that combination written anywhere. What we have not found stated elsewhere is the cubic's role in rectangles (the
+cap, the switch ratio and the seam), the proof of the switch ratio, and the seed taken from the continuum solution. A
+search of the 54 arXiv papers citing [LPS-Ann] found no statement of the switch ratio; it also found no statement of
+the cubic, but only because it searched for the forms we had ($\tau$, $h$, $2h$), not for $d=1/\tau$. Since [Mar97]
+was not available to us, the claim is only that we did not find these in what we read.
 
 ### 1.3 Results
 
@@ -100,7 +118,8 @@ Let $\tau=1.7148059167\ldots$ be the real root of $2t^3-t^2-3t-2$, and
 
 $$h=\frac{\tau^2+2\tau-1}{2(1+\tau^2)}=0.6813970699\ldots,\qquad 2h=1.3627941399\ldots,$$
 
-so $2h$ is the real root of $13x^3+23x^2-21x-47$. Our results, with their status (Section 2 has the precise
+so $2h$ is the real root of $13x^3+23x^2-21x-47$. The cubic for $\tau$ is Sportiello's [Spo15]; we reach it by a different
+route, as the fixed point of the shape map of the seam's Farey tree on rectangles. Our results, with their status (Section 2 has the precise
 statements):
 
 1. **Exact switch height** [Lean, no hypotheses]. For every width $W$, the band of 2s first appears at height exactly
@@ -249,9 +268,11 @@ Lemma 7.3 is written and refereed. Independently of both routes, (A1) and the ne
 computer-certified for every circle of curvature at most 1500 by three implementations, and (A2) to curvature 600 by
 two.
 
-**Corollary (square regime; derived, not proved).** Under the derivation of Section 3.10, on square grids the central
-block of 2s has side $(1-1/\tau)W+o(W)=0.4168436\,W+o(W)$. This answers the limit Kaiser [Kai26] left open,
-conditionally on the structural hypotheses of that section; we do not claim it as a theorem.
+**Square regime.** On square grids the central block of 2s has side $(1-1/\tau)W+o(W)=0.4168436\,W+o(W)$. This value
+was announced by Sportiello [Spo15], and Kalinin [Kal26] has posted a proof (not refereed) that claims to be
+unconditional. Here it is conditional: with the convergence step of Section 4.2 the limit exists, and it equals
+$1-1/\tau$ conditional on maximality; the pillar-regime constants of Section 3.10 are derived from measured structure,
+not proved.
 
 ### 2.4 Status of every ingredient
 
@@ -301,7 +322,7 @@ re-proving; **[open]**; **[measured]** numerical only. "Ref." names the Claude r
 | 33 | LPS-Ann Lemma 6.1 (used in 7.3) | as written, needs paths along square edges instead of the induced subgraph (Appendix A.3); the edge form the argument needs is [proved here] within the Lemma 7.3 re-proof (row 32) | `lines/L23/REPORT.md` 11.6 |
 | 34 | (A1) and the Lemma 10.3 statement for every circle of curvature $\le1500$ | [computer-certified: three implementations, L20 `gtiles.py`, referee 8/10 torus toppling, L23 literal construction] | `lines/L9/PROOF.md` header |
 | 35 | Closed forms of $\lambda$, $\mu$, $\beta$, $h$ and the cubic | [Lean] (algebra) | `Algebra.lean`, `Seam.lean` |
-| 36 | Square-regime constants (square side $1-1/\tau$, pillar slopes) | derived from measured structure; algebra [proved here]; not a theorem | `lines/L7/derivation.md` sec. 7 |
+| 36 | Square-regime constants (square side $1-1/\tau$, pillar slopes) | square side: announced [Spo15], proof posted [Kal26] (not refereed); here conditional on maximality. Pillar slopes: derived from measured structure; algebra [proved here]; not a theorem | `lines/L7/derivation.md` sec. 7 |
 
 Rows 21-34 are the second route (our own re-proof of the [LPS-Ann] lemmas). Theorem 3 does not depend on them; they would matter only if the citation of Trellis (row 20a) were withdrawn. On that route the remaining items are the certified parts of rows 26 (FD-ID), 28, 29 and 31, and the referee audits in rows 27, 29 and 32.
 
@@ -471,6 +492,9 @@ here is only the identification; whether it counts as the closed form they asked
 regularity facts we use about such curves (for instance curvature zero almost everywhere) are de Rham's [deR59].
 
 ### 3.10 The square regime
+
+The square's side $1-1/\tau$ and the cubic itself are Sportiello's [Spo15]; Kalinin [Kal26] has posted a proof for the
+square. What follows is our route to them from the seam family, extended to the pillar.
 
 The same $\tau$ governs the square and pillar regime (`lines/L7/derivation.md` sec. 7; derived, not a theorem). If the
 pillar is the piece $(1,1,0)$ with neighbours pinned at the wall midpoints, the same seam family with the centre
@@ -782,8 +806,9 @@ to $O(1)$-cell defects (line L6).
    the widths computed. Simple formula classes (Beatty sequences, low-degree polynomials, linear recurrences of
    bounded order and others) have been excluded by certificate on $W\le2963$; this is work in progress elsewhere in the
    project and not part of this paper's claims.
-6. **The square regime as a theorem.** The pillar-regime constants (Section 3.10) are derived from measured structure.
-   A proof would give the limit of the central square, open in [Kai26].
+6. **The pillar regime as a theorem.** The pillar-regime constants (Section 3.10) are derived from measured structure.
+   The square's limit $1-1/\tau$ itself was announced by Sportiello [Spo15] and has a posted proof by Kalinin [Kal26];
+   the pillar slopes and the pillar's death at $2h$ have no proof.
 7. **De Rham.** Whether de Rham's 1957 paper on two-map curves already contains the seam's curve family; we have not
    been able to read it.
 
@@ -911,6 +936,9 @@ Second-hand attributions are marked.
 - [Dhar] D. Dhar, Self-organized critical state of sandpile automaton models, Phys. Rev. Lett. 64 (1990). (Cited for
   the definition of the model only; not read, and not needed: the burning-test characterisation is proved in Lean.)
 - [Fed69] H. Federer, Geometric Measure Theory, Springer, 1969, 2.10.25. (Not read; used through secondary sources.)
+- [Kal26] Kalinin, The limiting central square of the sandpile identity, posted 10 December 2026 on the author's
+  website (GitHub kilin-math/kilin-math.github.io at 23c2561, assets/sandpile_central_square_simplified.pdf). Not
+  peer-reviewed. (Read by the project's librarian.)
 - [Kai26] R. Kaiser, On the central square of constant height of the identity sandpile in square boxes with wired
   boundary conditions, arXiv:2612.11003 (2026). Preprint.
 - [LBR-HAL] Y. Le Borgne, D. Rossin, Identité du groupe du tas de sable sur des grilles rectangulaires, HAL
@@ -932,6 +960,8 @@ Second-hand attributions are marked.
   maintainer Dirk Lucas; MIT / CC-BY. Not peer-reviewed.
 - [PS13] W. Pegden, C. K. Smart, Convergence of the Abelian sandpile, Duke Math. J. 162 (2013) 627-642.
   arXiv:1105.0111.
+- [Spo15] A. Sportiello, The limit shape of the Abelian Sandpile identity, workshop abstract, ICERM, 2015. (Abstract
+  read by the project's librarian; Kalinin quotes the same value.)
 - [PS20] W. Pegden, C. K. Smart, Stability of patterns in the Abelian sandpile, Ann. Henri Poincaré 21 (2020).
   arXiv:1708.09432.
 - [BR24] A. Bou-Rabee, Integer superharmonic matrices on the F-lattice, Adv. Math. 436 (2024). arXiv:2110.07556. (Sections 1-2 read; source of the finite-set reduction
