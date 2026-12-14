@@ -428,6 +428,15 @@ def test_sizes_and_formats():
                            ("+1 byte", vb + b"\0"), ("+8 bytes", vb + bytes(8)), ("+1 row", vb + vb[:8 * Wq])):
             expect([W, H, write("f.Vbad", data), good_raw], 1, "check=size file=V", f"N6 V {name} {W}x{H}")
             expect([W, H, write("f.Vbad", data), good_xz], 1, "check=size file=V", f"N6 V {name} {W}x{H} xz")
+        # N6 through a pipe: no file size to look at, so the stream length itself is checked
+        for name, data, want_rc, sub in (("exact", vb, 0, "PASS"), ("-1 byte", vb[:-1], 1, "check=size file=V"),
+                                         ("+1 byte", vb + b"\0", 1, "check=size file=V"), ("empty", b"", 1, "check=size file=V")):
+            r = subprocess.run([VERIFY, str(W), str(H), "/dev/stdin", good_raw], input=data, capture_output=True)
+            out = r.stdout.decode().strip()
+            n += 1
+            if r.returncode != want_rc or sub not in out or hashlib.sha256(data).hexdigest() not in out:
+                bad += 1
+                fail_notes.append(f"N6 V pipe {name} {W}x{H}: rc {r.returncode} '{out}'")
         # N6: E raw truncated or over-long
         raw = bytes(cells)
         for name, data in (("-1", raw[:-1]), ("empty", b""), ("+1 zero", raw + b"\0"), ("+1 row", raw + raw[:Wq]), ("+1 bad", raw + b"\x09")):
