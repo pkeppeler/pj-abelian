@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:34Z (L8 69af88c; L37 ec004fc): seam witness in Lean; C1(a) from one named input
+
+- **L8 69af88c**, CI green 4/4 (run 49368726409), merged at 00297e5. It contains 8475c46, 3457656 and af161a5.
+  8475c46 alone was never green: its build was killed at 13 GB by `field_simp` in hm2_c. 69af88c re-proves hm2_c
+  with the reflective kernel checker (with a mutant).
+  - `SeamWitness.lean`: the closed-form tau data satisfy every seam-law hypothesis (interval, node, tree, wall,
+    centre, switch ratio, cross wall, mu), and each theorem is applied to it. Non-vacuity rows are now (b). The one
+    remaining strong-sense gap is E1: the closed-form unit-interval moments are integrals of an actual limit curve.
+  - 4.5 items yAbove, lTree, lLeft and wRootOff are discharged. crossFamily_contacts_all holds for every n, with
+    only pTree/pRight on an arbitrary set CP left (CP = empty satisfies them).
+  - `WallSums.lean`: the wall law for the construction's own infinite sums, every n.
+  - README updated: the "in progress" note on the closed-form check now says done, with E1 open.
+  - 5a15f74 (Scaling.lean, exact constants for L33's (G3) inputs) is pending CI.
+- **L37 ec004fc** (not merged yet; CI workflow lean-l37.yml added at b618be9). C1a1 (m(C) in Gamma3) and C1a2
+  (m(C) not in the symmetric-relative interior of Gamma3) are proved for every circle of the band packing. The
+  band packing is defined literally as in Annals sec. 1.1. The one named input is `AnnalsThm12` (a Prop
+  hypothesis, matched to Trellis's BandOdometerTheorem). L37 found a vacuity trap: Gamma3's interior in the full
+  matrix space is empty, so any "not in interior Gamma3" clause must use the interior relative to the symmetric
+  matrices. Relayed to L35 and L36.
+
 ## 2026-12-14 20:32Z (librarian 6c94480): LPS Thm 7.2 C^{1,1}: published proof incomplete; our own Theorem F covers it
 
 - docs/library/THM72_C11.md (merged at d76d4ec). No complete published proof of the C^{1,1} extension in LPS GAFA
