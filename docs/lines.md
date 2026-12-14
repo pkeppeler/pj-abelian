@@ -70,7 +70,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | 4800 generated-catalogue solve done (5110c47): pre-peel 51,824 wrong cells (excess 0..+10), peel to 0 wrong, 470/563 sub-patches; now: 4800 identity-free run per prereg bb9fa1f (started 01:53Z) |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law on touching records (58ee3cd); piece counts on T: 15-33 for W >= 1000 while strip grows 133 -> 602 patches (0377659, lower bounds, 9 cases); H_thin run at W=2008 |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | H_thin supported by the pre-registered criterion (d5f3e51): thin and one-patch 2, thin and multi-patch 0, fat and one-patch 0, fat and multi-patch 25 over 27 records, W 1000..2950; the 2 thin cases are one event at W=2008, so the informative half is the fat side (0/25 one-patch) |
 
 ---
 
