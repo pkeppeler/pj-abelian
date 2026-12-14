@@ -42,6 +42,15 @@ LPS Annals = Levine-Pegden-Smart, "The Apollonian structure of integer superharm
 constructor produces every Ford circle of the strip, and each step comes with an explicit witness of all six
 tangency points.
 
+| `stdCurve`, `stdCurve_fixed`, `stdCurve_left/right` | The standard curve of LPS GAFA sec. 6's recursion. It is the unique fixed point (Banach) of the self-similarity operator: left child `(p₁, c₁ = (2p₁+c)/3, s = (p₁+p₂+c)/3)`, right child `(s, c₂ = (2p₂+c)/3, p₂)`. Coordinates relative to the control triangle, where both child maps are `11/12`-contractions | none |
+| `stdCurve_mem_Tri`, `stdCurve_injective` | It lies in the closed control triangle and is injective | none |
+| `apCurve_isArc`, `apCurve_mem_convexHull`, `apCurve_zero/one` | The curve `apCurve a c b` of a control triangle (endpoints `a, b`, tangent intersection `c`) is an arc from `a` to `b` (L33's `IsArc`, restated verbatim) when `a, b, c` are not collinear. It lies in `conv {a, b, c}` | none |
+
+LPS GAFA sec. 6 says that Def. 5.1's Apollonian curve with endpoints `p₁, p₂` and endpoint-tangent intersection
+`c` is the curve of this recursion. That identification (via Lemma 4.3 and Thm 5.5) is **not yet formalized**.
+Until it is, `apCurve` serves as the circle-free definition, and the identification is a statement to be named
+(planned `GAFA_sec6_curve`).
+
 **Definitions used by Prop. 2.8** (`Prop28.lean`). A referee must check these against L9 NOTES 2.1, and L35 should adopt
 or match them.
 - `hessMat f x i j = D²f(x)(e i, e j)`, `e = (1, I)`.

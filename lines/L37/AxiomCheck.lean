@@ -33,3 +33,11 @@ import L37LPS
 #print axioms L37.unit_mem
 #print axioms L37.farey_split
 #print axioms L37.sphere_inter_sphere
+-- Apollonian curves (LPS GAFA sec. 6 recursion): standard curve, arcs
+#print axioms L37.stdCurve_fixed
+#print axioms L37.stdCurve_mem_Tri
+#print axioms L37.stdCurve_injective
+#print axioms L37.apCurve_isArc
+#print axioms L37.apCurve_mem_convexHull
+#print axioms L37.apCurve_zero
+#print axioms L37.apCurve_one
