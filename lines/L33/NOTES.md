@@ -211,3 +211,32 @@ already proved in L8. Re-proved at this pin ((a), done): about 200 lines includi
 4. Wall version, and the Lemma G `init`/`step` assembly with `*match`, `hYO`, `hPO`, A.8, `hQ`: ~150.
 
 Total ~450, a bit above the earlier ~300-400 estimate, because the Lemma G assembly is included.
+
+### 5.6 Status of the package and the plan for the rest of step 4 (written after step 4 (iv) part 1)
+
+Built (see STATUS): steps 1-3 (`gapGraph`, `cover_limit_pkg`), step 4 (i) (wall chains), step 4 (iii) (`stepGraph`, Y
+side, with `stepGraph_match` = `hYmatch` and `stepGraph_v0` = `hYO`), step 4 (iv) part 1 (`stepGraph_ball` = `hYball`,
+`epsY_tendsto`).
+
+Still to do, in order:
+1. **P side step graphs.** `stepGraph` hard-codes the top wall as `graphOn (fun _ => 0)` (η = 0) and uses (E3) "`f > 0`
+   for `ξ > 0`" to separate seam and wall. The P side has the left wall `ξ = 0`, so the seam is not a graph over the
+   wall's coordinate, and the P picture is not the `swapH` image of a Y picture (the seam is not symmetric). Plan:
+   generalize `QData` / `basePart` by a wall parametrization `wl : ℝ → ℂ` (`t ↦ (t, 0)` or `(0, t)`), with
+   "seam ∩ wall = corner" and the wall-point order as fields of `QUnits` instead of derived from (E3). The P side then
+   reuses `stepE_meet` and the rest unchanged, with `frameP` units and the left-wall units given by `swapH` of wall units
+   (`LeftWall.lean` already transports the wall chains). About 150 lines of refactor.
+2. **`G₀`** (`LemmaGInit`, 9 vertices, 13 edges): `∂Q` segments (top wall `[0, 1/2]`, axis pieces, `η = 3/4`, left
+   wall pieces), the line `η = h`, the seam from the corner to `S(0)`, and the `Y_0`, `P_0` chains (`Γ^S_{Y_0}(-1)` =
+   seam chain `true` of `U 0` reversed, `Γ^W_{Y_0}(-1)` = wall chain `true` of `W 0`; P side the same with `frameP` and
+   the left wall). Its `meet` needs one more (b) field: seam-Y material and seam-P material are on opposite sides of the
+   seam (N 11.3 Step 1: "all seam-Y and top-wall material lies in C_Y and all seam-P and left-wall material in C_P",
+   (G2c-side)(2) + (beta3)), and (a) facts for the segments (`w_0 = 1/2` (E1), `v_0 = h` (E2), `S(0) = (1/2, β)` on the
+   axis, the seam below `η = h` (E3)). About 300 lines (78 edge pairs, same bookkeeping style as `stepE_meet`).
+3. **`hY0match`, `hP0match`**: `(GY 0).EU {0,…,5} = G₀.EU {0, 8, 9, 10}` from `graphOn_union` on the wall and the seam
+   (`w_0 = 1/2`, the seam from the corner to `S(0)` = over `[0, S_ξ(-1)]` ∪ over `[S_ξ(-1), S_ξ(0)]`). About 40 lines.
+4. **`hQ`**: the seven `∂Q` edges of `G₀` as explicit segments, `EU {0,…,6} = frontier Q` (`filledHull_frontier_Q`).
+   About 40 lines.
+5. Assemble `lemmaG_Q` for the built graphs: inputs = the Props (per-unit (c)/(b), `QPairs` (b), `QUnits` (A.7, (a),
+   contact identification), `QSeamBound` (a)), the A.7 decay, and the placements (`StepHyps.ha/hb/hc`, `strip` via
+   `strip_of_B1`, `init`'s `hband`/`hseam`/`hY0`/`hP0`).
