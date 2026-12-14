@@ -861,7 +861,26 @@ What the c(W) recursion can and cannot take from this.
       R = g(xc) - MY, and the slope identity b + c' - [yd > 0] - [pd' > 0] = -1 - s0). That is a global
       axis-sum identity, and one chain law (P0-P1) then cuts the finite set.
     - So what decides c is the axis-sum identity plus one chain law. A recursion one level down needs a level-1
-      sum identity. The conjecture for that is stated before testing (below, when written).
+      sum identity. The conjecture for that is stated before testing (below).
+  - Conjecture L1-sum [conjecture; stated before any test; to be checked on existing widths as a CONSISTENCY
+    CHECK, not a prediction]:
+    - Setting. At level 0, the P0-Y0 rung saddle lies on the centre column, at row b + 1/2 (top_step). That column
+      meets only Y0 (n_j = dyy = 2) and P0 (n_j = 1), apart from the defect rows yd and pd. And
+      g(xc) = v(xc, 0) = sum_j j n_j, which is the axis-sum identity.
+    - Conjecture. Let x1 be the column of the P1-Y1 rung saddle (exact rational saddle of the stored tangent
+      cells, rounded to the nearest column). Then column x1 of v_inf, from row 1 to the top of the support,
+      meets only Y1 and P1:
+      - dyy = 2 on rows 1..b1 and dyy = 1 on rows b1 + 1..c1;
+      - except at most 2 defect rows (one in each block), where c1 is the last nonzero row of the column and b1
+        the last row of the 2-block.
+    - If true, g(x1) = sum_j j n_j(x1) is a level-1 axis-sum identity, i.e. one global equation in (b1, yd1, pd1,
+      c1) of the same form as level 0's. It would be the extra equation that 2.4b/2.4c say the local laws lack.
+    - Ways it can fail (each would be reported as such):
+      - the column crosses other pieces, i.e. dyy outside {1, 2} on more than 2 rows: Ford webs between Y1 and P1,
+        or Y0/P0 near the top;
+      - the 2-block and 1-block are not contiguous.
+    - Check: `l1sum.py`, on every width whose v_inf dump is in hand, reporting per width the dyy multiset along
+      column x1 and the count of rows outside the pattern.
 
 ## 3. Recursion tests
 
