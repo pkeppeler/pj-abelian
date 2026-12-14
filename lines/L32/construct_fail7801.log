@@ -1,0 +1,6 @@
+id 916 A ('35/26', '17/26', '-27/52') owned 1831 interior 1377 residues covered 200 / 208 Lap values {1: 306, 3: 715, 2: 176, 0: 180}
+   |P| 21 min mismatches on interior owned cells: 28
+   best alignment mismatch distances to unowned: [(2, 20), (3, 8)]  all interior dist: [(2, 378), (3, 287), (4, 228), (5, 157), (6, 125), (7, 93)]
+id 936 A ('25/24', '23/24', '-19/24') owned 3000 interior 2519 residues covered 285 / 288 Lap values {2: 1298, 3: 838, 0: 383}
+   |P| 30 min mismatches on interior owned cells: 6
+   best alignment mismatch distances to unowned: [(2, 6)]  all interior dist: [(2, 440), (3, 326), (4, 279), (5, 236), (6, 214), (7, 203)]
