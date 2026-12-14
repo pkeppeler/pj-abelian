@@ -1,0 +1,8 @@
+== mode extracted: {'skipped': 1054, 'tested': 1851, 'truth survives': 1806, 'widths with a wrong survivor': 1206, 'c pinned (all survivors have c)': 1160}
+   wrong survivors by c' - c: {-1: 875, 0: 1389, 1: 100} (total 2364)
+   c-ambiguous or c-wrong widths: 691; by (set of c' - c among survivors, truth survives): {((-1, 0), False): 7, ((-1, 0), True): 599, ((0, 1), False): 3, ((0, 1), True): 82}
+   W range of these: 67..2961; first 8: [67, 70, 83, 86, 92, 99, 105, 108]
+== mode blind: {'tested': 2751, 'truth survives': 1921, 'widths with a wrong survivor': 1592, 'c pinned (all survivors have c)': 1098, 'skipped': 154}
+   wrong survivors by c' - c: {-1: 1064, 0: 2795, 1: 557} (total 4416)
+   c-ambiguous or c-wrong widths: 1653; by (set of c' - c among survivors, truth survives): {((), False): 626, ((-1,), False): 1, ((-1, 0), False): 23, ((-1, 0), True): 621, ((-1, 0, 1), False): 1, ((-1, 0, 1), True): 1, ((0, 1), False): 62, ((0, 1), True): 290, ((1,), False): 28}
+   W range of these: 66..2964; first 8: [66, 69, 70, 76, 77, 82, 83, 88]
