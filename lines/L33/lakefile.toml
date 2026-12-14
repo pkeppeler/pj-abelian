@@ -1,0 +1,16 @@
+name = "L33Topology"
+defaultTargets = ["L33Topology"]
+
+# TauCeti (Apache-2.0, https://github.com/TauCetiProject/TauCeti) pinned at the commit chosen in
+# phase A (PHASE_A.md). Mathlib and the other transitive dependencies come from TauCeti's own
+# lake-manifest.json at that commit (Mathlib a7bad5ae42e320dcf36ebf887120108d5239c727).
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "36c3a6a1a733119b5df3dc6028e26d69ecca6a8c"
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "L33Topology"
