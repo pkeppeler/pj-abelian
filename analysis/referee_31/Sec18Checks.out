@@ -1,0 +1,22 @@
+Sec18Checks.lean:12:0: warning: Definition `side_pkg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'R31.side_pkg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@R31.side_pkg : ∀ {Q : QData} (hq : QUnits Q) (hc : ∀ (k : ℕ), FillLPS Q.F (Q.U k) (Q.SF k))
+  (hb : ∀ (k : ℕ), FillPairs Q.F (Q.U k) (Q.SF k)) (hs : ∀ (k : ℕ), SeamInput (Q.U k) (Q.SF k))
+  (wc : ∀ (k : ℕ), WFillLPS (Q.W k) (Q.WF k)) (wb : ∀ (k : ℕ), WFillPairs (Q.W k) (Q.WF k)) (hp : QPairs Q)
+  (hF : Q.F.Good),
+  (∀ (k : ℕ), LemmaG.StepHyps (stepGraph hq hc hb hs wc wb hp hF k)) →
+    ∀ {ε : ℕ → ℝ},
+      (∀ (k : ℕ), (stepGraph hq hc hb hs wc wb hp hF k).EU {0, 1, 2, 3, 4, 5} ⊆ closedBall 0 (ε k)) →
+        Tendsto ε atTop (𝓝 0) →
+          (∀ (k : ℕ) (j : Fin 3), TauCeti.IsJordanCurve (LemmaG.stepPiece (stepGraph hq hc hb hs wc wb hp hF k) j)) ∧
+            TauCeti.filledHull ((stepGraph hq hc hb hs wc wb hp hF 0).EU {0, 1, 2, 3, 4, 5}) =
+                insert 0 (⋃ k, ⋃ j, TauCeti.filledHull (LemmaG.stepPiece (stepGraph hq hc hb hs wc wb hp hF k) j)) ∧
+              (∀ (k : ℕ) (j : Fin 3),
+                  inside (LemmaG.stepPiece (stepGraph hq hc hb hs wc wb hp hF k) j) ⊆
+                    inside ((stepGraph hq hc hb hs wc wb hp hF 0).EU {0, 1, 2, 3, 4, 5})) ∧
+                ∀ (k : ℕ) (j : Fin 3) (k' : ℕ) (j' : Fin 3),
+                  (k, j) ≠ (k', j') →
+                    Disjoint (inside (LemmaG.stepPiece (stepGraph hq hc hb hs wc wb hp hF k) j))
+                      (inside (LemmaG.stepPiece (stepGraph hq hc hb hs wc wb hp hF k') j'))
