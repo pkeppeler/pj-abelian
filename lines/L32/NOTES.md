@@ -768,9 +768,43 @@ P(A) under translation and the 8 symmetries, on every patch of the class.
   H_maj**. All unpaired twins are majority too.
 - Caveat: equivalence under the harmonic shift lets a few Hessians pair with two partners (e.g. (0, 199/100, -3/10) at
   3001 sits on side +1 in one pair and -1 in another). Irrelevant to the verdict, since every member is majority.
+- Process note: the side test's results came 41 s after its prereg commit (63be871). It is a cheap test, but the
+  short interval is stated here.
 - **Verdict:** position (side of the mirror line) does not select the phase; the majority class is chosen on both
   sides. Why the majority gamma class is the realized one remains unexplained. (It is consistent with the data being
   the least solution of its own phase, 39/39, sec. 10.4; the own phase simply always falls in the majority class.)
+
+### 10.9 H_least: is the realized phase the lower one? (pre-registered: `PREREG_last.md` (1), d81be0e; `excess_cmp.py`)
+
+- N1 (excess over the obstacle, e_gamma = u - Q): every majority-minority pair is **incomparable** pointwise, at all
+  widths (1830 / 2124 / 2044 pairs; 11 / 13 / 15 Hessians). Rule read off 3001: incomparable; held out 4800, 7801:
+  incomparable.
+- N2 (gamma + w_gamma, same affine part): every pair is comparable, but only because least solutions are monotone in
+  gamma (gate (C): 1384/1384 consecutive pairs). The N2 order is the gamma order and carries no further information.
+  Both directions occur within almost every Hessian, so per Hessian it is incomparable; 2 Hessians at 4800 and 1 at 7801
+  are "reverse" (every minority gamma below every majority gamma). Verdict: incomparable at every width.
+- **H_least is not supported**: the realized phase is not the pointwise-lower one in either normalization.
+- Pre-registered secondary statistic: the majority class has the LARGER mean excess in 39/39 Hessians (e.g. 1.094 vs
+  0.762). Reported, not used for a verdict; it points the opposite way to H_least. The majority mechanism remains open.
+
+### 10.10 Boundary-layer scope (pre-registered: `PREREG_last.md` (2), d81be0e; `boundary_scope.py`)
+
+| | tangency patches | constructible | U* - u'' != 0 | identical | too thin (no deep cell) |
+|---|---|---|---|---|---|
+| 4800 | 38 | 38 | 0 | 38 | 0 |
+| 7801 | 102 | 101 | 2 (ids 936, 916) | 99 | 1 (id 577, 0 deep cells; Lap matches on all interior cells) |
+| circles, 10 largest per width | 20 | 20 | 0 | 20 | 0 |
+
+- **Outcome S "special"** at both widths (0/38, 2/102, far below half). The only patches with any U* - u'' != 0 are
+  exactly the 2 T-failures; no passing patch has a hidden layer (a difference invisible to the Laplacian test).
+- **Gates: `# GATES FAIL`, stated plainly.** (M) passed 10/10 (a (1,0)-shifted phase never fits the deep cells).
+  (C) as written failed: it required nonzero U* - u'' at dist >= 2 for both known failures, but id 936's 3 differing
+  cells are at dist 1 (916 has 4 at dist 2). The gate was mis-specified: a value difference at dist 1 produces the
+  Laplacian mismatch at its dist-2 neighbour, so "T-visible" means a Laplacian mismatch at dist >= 2, not a value
+  difference there. The positive control's intent (the analysis detects the known failures) is met: both show
+  nonzero U* - u'' (3, 16 cells) and Laplacian mismatches at dist >= 2 (6, 28). Because the pre-registered gate failed,
+  the S verdict is reported as conditional on this post-hoc corrected control. The same mis-specification affects the
+  "only at dist 1 / at dist >= 2" split in the log (936 counted as dist-1-only although it is T-visible).
 
 ### 10.6 Not done
 
@@ -797,3 +831,4 @@ P(A) under translation and the 8 symmetries, on every patch of the class.
   fixed version.
 - `PREREG_construct.md`, `construct.py` (logs `construct_3001.log`, `construct_4800.log`, `construct_7801.log`), `construct_allpatches.py` (log `construct_allpatches.log`), `construct_gate.py` (logs `construct_gate_{3001,4800,7801}.log`), `construct_missing.py` (log `construct_missing.log`), `twin_phases.py` (logs `twin_phases_{3001,4800,7801}.log`), `construct_fail7801.py` (log `construct_fail7801.log`): sec. 10.
 - `PREREG_local.md`, `local_fail7801.py` (log `local_fail7801.log`): sec. 10.7. `PREREG_side.md`, `twin_side.py` (log `twin_side.log`): sec. 10.8.
+- `PREREG_last.md`, `excess_cmp.py` (log `excess_cmp.log`): sec. 10.9. `boundary_scope.py` (log `boundary_scope.log`): sec. 10.10.

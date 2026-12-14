@@ -1,0 +1,51 @@
+W=3001 A=(1/7,311/168,-9/14) det=168 gammas maj/min 31/1 data=[0] maj=0 | N1 {'incomparable': 31} | N2 {'maj<=min': 10, 'min<=maj': 21} | mean excess maj 1.0942 min 0.7624
+W=3001 A=(3/11,151/88,-28/11) det=88 gammas maj/min 23/1 data=[0] maj=0 | N1 {'incomparable': 23} | N2 {'maj<=min': 7, 'min<=maj': 16} | mean excess maj 1.0164 min 0.6676
+W=3001 A=(1,99/100,-7/10) det=100 gammas maj/min 27/6 data=[0] maj=0 | N1 {'incomparable': 162} | N2 {'maj<=min': 96, 'min<=maj': 66} | mean excess maj 0.9642 min 0.6817
+W=3001 A=(0,287/144,-7/12) det=144 gammas maj/min 22/6 data=[1] maj=1 | N1 {'incomparable': 132} | N2 {'min<=maj': 22, 'maj<=min': 110} | mean excess maj 0.9878 min 0.7396
+W=3001 A=(0,241/121,-7/11) det=121 gammas maj/min 48/8 data=[1] maj=1 | N1 {'incomparable': 384} | N2 {'min<=maj': 48, 'maj<=min': 336} | mean excess maj 0.9840 min 0.6777
+W=3001 A=(0,241/121,-8/11) det=121 gammas maj/min 48/8 data=[1] maj=1 | N1 {'incomparable': 384} | N2 {'min<=maj': 48, 'maj<=min': 336} | mean excess maj 0.9840 min 0.7107
+W=3001 A=(0,199/100,-3/10) det=100 gammas maj/min 27/6 data=[1] maj=1 | N1 {'incomparable': 162} | N2 {'min<=maj': 27, 'maj<=min': 135} | mean excess maj 0.9642 min 0.6817
+W=3001 A=(0,199/100,-7/10) det=100 gammas maj/min 27/6 data=[1] maj=1 | N1 {'incomparable': 162} | N2 {'min<=maj': 27, 'maj<=min': 135} | mean excess maj 0.9642 min 0.6817
+W=3001 A=(0,161/81,-4/9) det=81 gammas maj/min 26/5 data=[1] maj=1 | N1 {'incomparable': 130} | N2 {'min<=maj': 26, 'maj<=min': 104} | mean excess maj 0.9657 min 0.6362
+W=3001 A=(0,161/81,-2/9) det=81 gammas maj/min 26/5 data=[1] maj=1 | N1 {'incomparable': 130} | N2 {'min<=maj': 26, 'maj<=min': 104} | mean excess maj 0.9657 min 0.7103
+W=3001 A=(0,161/81,-7/9) det=81 gammas maj/min 26/5 data=[1] maj=1 | N1 {'incomparable': 130} | N2 {'min<=maj': 26, 'maj<=min': 104} | mean excess maj 0.9657 min 0.7103
+W=3001 N1: pairs {'incomparable': 1830} ; Hessians {'incomparable': 11} -> incomparable
+W=3001 N2: pairs {'maj<=min': 1477, 'min<=maj': 353} ; Hessians {'incomparable': 11} -> incomparable
+W=3001 secondary (pre-registered): maj mean excess < min mean excess in 0 of 11 Hessians
+W=4800 A=(0,287/144,-19/12) det=144 gammas maj/min 22/6 data=[1] maj=1 | N1 {'incomparable': 132} | N2 {'min<=maj': 22, 'maj<=min': 110} | mean excess maj 0.9878 min 0.7396
+W=4800 A=(1,120/121,-18/11) det=121 gammas maj/min 48/8 data=[0] maj=0 | N1 {'incomparable': 384} | N2 {'maj<=min': 360, 'min<=maj': 24} | mean excess maj 0.9840 min 0.6777
+W=4800 A=(0,241/121,-19/11) det=121 gammas maj/min 48/8 data=[1] maj=1 | N1 {'incomparable': 384} | N2 {'min<=maj': 48, 'maj<=min': 336} | mean excess maj 0.9840 min 0.7107
+W=4800 A=(8/7,143/168,-23/14) det=168 gammas maj/min 31/1 data=[1] maj=1 | N1 {'incomparable': 31} | N2 {'min<=maj': 31} | mean excess maj 1.0942 min 0.7624
+W=4800 A=(1/7,311/168,-23/14) det=168 gammas maj/min 31/1 data=[0] maj=0 | N1 {'incomparable': 31} | N2 {'maj<=min': 10, 'min<=maj': 21} | mean excess maj 1.0942 min 0.7624
+W=4800 A=(0,161/81,-11/9) det=81 gammas maj/min 26/5 data=[1] maj=1 | N1 {'incomparable': 130} | N2 {'min<=maj': 26, 'maj<=min': 104} | mean excess maj 0.9657 min 0.7103
+W=4800 A=(0,161/81,-16/9) det=81 gammas maj/min 26/5 data=[1] maj=1 | N1 {'incomparable': 130} | N2 {'min<=maj': 26, 'maj<=min': 104} | mean excess maj 0.9657 min 0.7103
+W=4800 A=(0,241/121,-18/11) det=121 gammas maj/min 48/8 data=[1] maj=1 | N1 {'incomparable': 384} | N2 {'min<=maj': 48, 'maj<=min': 336} | mean excess maj 0.9840 min 0.6777
+W=4800 A=(0,199/100,-13/10) det=100 gammas maj/min 27/6 data=[1] maj=1 | N1 {'incomparable': 162} | N2 {'min<=maj': 27, 'maj<=min': 135} | mean excess maj 0.9642 min 0.6817
+W=4800 A=(0,199/100,-17/10) det=100 gammas maj/min 27/6 data=[1] maj=1 | N1 {'incomparable': 162} | N2 {'min<=maj': 27, 'maj<=min': 135} | mean excess maj 0.9642 min 0.6817
+W=4800 A=(0,161/81,-13/9) det=81 gammas maj/min 26/5 data=[1] maj=1 | N1 {'incomparable': 130} | N2 {'min<=maj': 26, 'maj<=min': 104} | mean excess maj 0.9657 min 0.6362
+W=4800 A=(14/11,63/88,-27/11) det=88 gammas maj/min 23/1 data=[1] maj=1 | N1 {'incomparable': 23} | N2 {'min<=maj': 23} | mean excess maj 1.0164 min 0.6676
+W=4800 A=(23/13,35/156,-15/26) det=156 gammas maj/min 41/1 data=[0] maj=0 | N1 {'incomparable': 41} | N2 {'maj<=min': 20, 'min<=maj': 21} | mean excess maj 1.1337 min 0.7217
+W=4800 N1: pairs {'incomparable': 2124} ; Hessians {'incomparable': 13} -> incomparable
+W=4800 N2: pairs {'min<=maj': 370, 'maj<=min': 1754} ; Hessians {'incomparable': 11, 'reverse': 2} -> incomparable
+W=4800 secondary (pre-registered): maj mean excess < min mean excess in 0 of 13 Hessians
+W=7801 A=(5/4,143/192,-7/16) det=192 gammas maj/min 44/2 data=[1] maj=1 | N1 {'incomparable': 88} | N2 {'min<=maj': 44, 'maj<=min': 44} | mean excess maj 1.0805 min 0.7856
+W=7801 A=(1/4,335/192,-7/16) det=192 gammas maj/min 44/2 data=[0] maj=0 | N1 {'incomparable': 88} | N2 {'maj<=min': 70, 'min<=maj': 18} | mean excess maj 1.0805 min 0.7856
+W=7801 A=(8/7,143/168,-5/14) det=168 gammas maj/min 31/1 data=[1] maj=1 | N1 {'incomparable': 31} | N2 {'min<=maj': 31} | mean excess maj 1.0942 min 0.7624
+W=7801 A=(1/7,311/168,-5/14) det=168 gammas maj/min 31/1 data=[0] maj=0 | N1 {'incomparable': 31} | N2 {'maj<=min': 10, 'min<=maj': 21} | mean excess maj 1.0942 min 0.7624
+W=7801 A=(1/7,311/168,-9/14) det=168 gammas maj/min 31/1 data=[0] maj=0 | N1 {'incomparable': 31} | N2 {'maj<=min': 10, 'min<=maj': 21} | mean excess maj 1.0942 min 0.7624
+W=7801 A=(0,287/144,-31/12) det=144 gammas maj/min 22/6 data=[1] maj=1 | N1 {'incomparable': 132} | N2 {'min<=maj': 22, 'maj<=min': 110} | mean excess maj 0.9878 min 0.7396
+W=7801 A=(0,241/121,-29/11) det=121 gammas maj/min 48/8 data=[1] maj=1 | N1 {'incomparable': 384} | N2 {'min<=maj': 48, 'maj<=min': 336} | mean excess maj 0.9840 min 0.6777
+W=7801 A=(1,80/81,-22/9) det=81 gammas maj/min 26/5 data=[0] maj=0 | N1 {'incomparable': 130} | N2 {'maj<=min': 75, 'min<=maj': 55} | mean excess maj 0.9657 min 0.6362
+W=7801 A=(0,241/121,-30/11) det=121 gammas maj/min 48/8 data=[1] maj=1 | N1 {'incomparable': 384} | N2 {'min<=maj': 48, 'maj<=min': 336} | mean excess maj 0.9840 min 0.7107
+W=7801 A=(0,199/100,-23/10) det=100 gammas maj/min 27/6 data=[1] maj=1 | N1 {'incomparable': 162} | N2 {'min<=maj': 27, 'maj<=min': 135} | mean excess maj 0.9642 min 0.6817
+W=7801 A=(0,199/100,-27/10) det=100 gammas maj/min 27/6 data=[1] maj=1 | N1 {'incomparable': 162} | N2 {'min<=maj': 27, 'maj<=min': 135} | mean excess maj 0.9642 min 0.6817
+W=7801 A=(0,161/81,-22/9) det=81 gammas maj/min 26/5 data=[1] maj=1 | N1 {'incomparable': 130} | N2 {'min<=maj': 26, 'maj<=min': 104} | mean excess maj 0.9657 min 0.6362
+W=7801 A=(0,161/81,-20/9) det=81 gammas maj/min 26/5 data=[1] maj=1 | N1 {'incomparable': 130} | N2 {'min<=maj': 26, 'maj<=min': 104} | mean excess maj 0.9657 min 0.7103
+W=7801 A=(0,161/81,-25/9) det=81 gammas maj/min 26/5 data=[1] maj=1 | N1 {'incomparable': 130} | N2 {'min<=maj': 26, 'maj<=min': 104} | mean excess maj 0.9657 min 0.7103
+W=7801 A=(1/7,311/168,-37/14) det=168 gammas maj/min 31/1 data=[0] maj=0 | N1 {'incomparable': 31} | N2 {'maj<=min': 10, 'min<=maj': 21} | mean excess maj 1.0942 min 0.7624
+W=7801 N1: pairs {'incomparable': 2044} ; Hessians {'incomparable': 15} -> incomparable
+W=7801 N2: pairs {'min<=maj': 461, 'maj<=min': 1583} ; Hessians {'incomparable': 14, 'reverse': 1} -> incomparable
+W=7801 secondary (pre-registered): maj mean excess < min mean excess in 0 of 15 Hessians
+(C) comparator control: monotone in gamma on 1384 / 1384 consecutive pairs -> True
+# N1 rule read off 3001: incomparable ; held out 4800: incomparable, 7801: incomparable
+# N2 rule read off 3001: incomparable ; held out 4800: incomparable, 7801: incomparable

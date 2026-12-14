@@ -1,0 +1,180 @@
+W=4800 U* from lines/L1/data/w4800_h7200.q.2bit.xz
+  W=4800 tangency id=338 A=(14/11,8/11,-5/11) cells=3080 deep=1808 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=317 A=(1,1,-7/11) cells=2834 deep=1819 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=387 A=(9/10,11/10,-19/30) cells=2482 deep=1460 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=410 A=(17/18,19/18,-13/18) cells=1996 deep=1258 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=363 A=(1,1,-3/7) cells=1989 deep=1216 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=415 A=(19/18,17/18,-5/18) cells=1988 deep=1258 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=384 A=(1/20,39/20,-2/5) cells=1954 deep=1209 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=441 A=(1/20,39/20,-3/5) cells=1952 deep=1209 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=406 A=(1,1,-5/11) cells=1935 deep=1220 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=304 A=(1/9,17/9,-2/3) cells=1908 deep=1145 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=358 A=(1/9,17/9,-1/3) cells=1908 deep=1145 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=505 A=(1,1,-8/11) cells=1825 deep=999 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=400 A=(1,1,-4/11) cells=1819 deep=939 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=457 A=(1,1,-2/9) cells=1751 deep=948 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=499 A=(19/11,3/11,-28/11) cells=1638 deep=940 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=501 A=(19/11,3/11,-27/11) cells=1638 deep=940 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=380 A=(1,1,-13/8) cells=1634 deep=1021 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=397 A=(0,2,-3/8) cells=1530 deep=989 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=398 A=(0,2,-5/8) cells=1530 deep=989 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=533 A=(33/37,41/37,-24/37) cells=1353 deep=661 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=509 A=(19/18,17/18,-7/18) cells=1315 deep=797 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=442 A=(1,1,-6/11) cells=1286 deep=827 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=462 A=(0,2,-2/7) cells=1188 deep=713 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=465 A=(0,2,-5/7) cells=1188 deep=713 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=463 A=(0,2,-3/7) cells=1177 deep=711 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=464 A=(0,2,-4/7) cells=1177 deep=711 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=388 A=(3/8,13/8,-1/2) cells=1178 deep=746 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=544 A=(16/17,18/17,-59/34) cells=1126 deep=713 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=510 A=(1,1,-5/9) cells=1110 deep=588 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=528 A=(1,1,-2/11) cells=1045 deep=551 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=453 A=(1,1,-7/8) cells=1029 deep=564 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=526 A=(4/15,26/15,-38/15) cells=1029 deep=540 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=450 A=(1,1,-16/9) cells=1023 deep=487 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=540 A=(1,1,-1/8) cells=919 deep=500 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=378 A=(1,1,-3/5) cells=852 deep=407 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=541 A=(1,1,-6/7) cells=792 deep=438 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=517 A=(1,1,-13/7) cells=787 deep=400 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 tangency id=522 A=(2/3,4/3,-3/2) cells=577 deep=294 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+W=4800 tangency: 38 patches; constructible 38; U*-u'' != 0 somewhere: 0; only at dist 1: 0; at dist >= 2: 0; identical: 38; not constructible / too thin: 0 / 0
+  W=4800 circle id=4 A=(2,1/4,-1/2) cells=290405 deep=281254 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=9 A=(7/4,1/3,-1/2) cells=102820 deep=96868 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=11 A=(2,1/9,-2/3) cells=76951 deep=72264 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=12 A=(2,1/9,-1/3) cells=76951 deep=72264 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=14 A=(2,1/4,-3/2) cells=60386 deep=56297 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=16 A=(5/4,1,-1/2) cells=51052 deep=46642 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=18 A=(5/4,1,-1/2) cells=46779 deep=42940 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=17 A=(5/4,1,-1/2) cells=46320 deep=42722 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=19 A=(10/9,1,-2/3) cells=36721 deep=34015 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=20 A=(10/9,1,-1/3) cells=34650 deep=32141 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+W=4800 circle: 10 patches; constructible 10; U*-u'' != 0 somewhere: 0; only at dist 1: 0; at dist >= 2: 0; identical: 10; not constructible / too thin: 0 / 0
+  (M) W=4800 id=338 shifted by (1,0): not constructible -> True
+  (M) W=4800 id=317 shifted by (1,0): not constructible -> True
+  (M) W=4800 id=387 shifted by (1,0): not constructible -> True
+  (M) W=4800 id=410 shifted by (1,0): not constructible -> True
+  (M) W=4800 id=363 shifted by (1,0): not constructible -> True
+W=7801 U* from lines/L1/data/w7801_h11702.q.2bit.xz
+  W=7801 tangency id=668 A=(37/40,43/40,-29/40) cells=4725 deep=3197 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=662 A=(1,1,-7/11) cells=3880 deep=2292 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=500 A=(19/18,17/18,-13/18) cells=3847 deep=2707 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=446 A=(177/101,25/101,-48/101) cells=3607 deep=1765 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=548 A=(17/18,19/18,-13/18) cells=3249 deep=2224 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=498 A=(19/18,17/18,-5/18) cells=3243 deep=2224 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=382 A=(19/10,1/10,-19/30) cells=3208 deep=1702 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=477 A=(19/10,1/10,-11/30) cells=3208 deep=1702 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=936 A=(25/24,23/24,-19/24) cells=3000 deep=1753 Lap-mismatch(dist>=2)=6 | U*-u'' != 0 on 3 cells, (dist,sign): [((1, 1), 3)], max 1
+  W=7801 tangency id=649 A=(1,1,-4/11) cells=2795 deep=1633 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=666 A=(1,1,-18/11) cells=2734 deep=1733 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=563 A=(9/10,11/10,-19/30) cells=2695 deep=1797 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=430 A=(3/11,19/11,-16/11) cells=2558 deep=1641 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=433 A=(3/11,19/11,-17/11) cells=2558 deep=1641 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=455 A=(30/17,4/17,-15/34) cells=2461 deep=1040 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=664 A=(1,1,-7/9) cells=2448 deep=1388 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=590 A=(1,1,-5/11) cells=2408 deep=1592 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=344 A=(10/9,8/9,-2/3) cells=2404 deep=1233 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=468 A=(33/17,1/17,-25/34) cells=2328 deep=1411 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=530 A=(1,1,-1/7) cells=2258 deep=1423 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=762 A=(1,1,-19/11) cells=2163 deep=1282 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=556 A=(1,1,-11/6) cells=2109 deep=1352 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=692 A=(1/18,35/18,-7/18) cells=2103 deep=1297 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=697 A=(1/18,35/18,-11/18) cells=2103 deep=1297 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=906 A=(11/10,9/10,-49/30) cells=2078 deep=1377 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=833 A=(1,1,-8/11) cells=2029 deep=1164 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=634 A=(1,1,-2/11) cells=2020 deep=1202 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=613 A=(0,2,-7/12) cells=1957 deep=1248 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=616 A=(0,2,-5/12) cells=1957 deep=1248 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=698 A=(1/18,35/18,-13/18) cells=2003 deep=1258 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=701 A=(1/18,35/18,-5/18) cells=2003 deep=1258 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=902 A=(1,1,-3/11) cells=1973 deep=1000 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=890 A=(1,1,-2/9) cells=1959 deep=985 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=648 A=(1/20,39/20,-7/5) cells=1951 deep=1209 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=745 A=(1/20,39/20,-8/5) cells=1951 deep=1209 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=533 A=(10/9,8/9,-5/3) cells=1902 deep=1145 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=535 A=(1/9,17/9,-5/3) cells=1898 deep=1145 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=619 A=(1/9,17/9,-4/3) cells=1898 deep=1145 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=916 A=(35/26,17/26,-27/52) cells=1831 deep=712 Lap-mismatch(dist>=2)=28 | U*-u'' != 0 on 16 cells, (dist,sign): [((1, 1), 12), ((2, 1), 4)], max 1
+  W=7801 tangency id=799 A=(23/24,25/24,-5/24) cells=1823 deep=1035 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=669 A=(1,1,-16/9) cells=1767 deep=1023 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=729 A=(9/10,11/10,-49/30) cells=1724 deep=1062 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=651 A=(0,2,-3/11) cells=1656 deep=1005 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=653 A=(0,2,-8/11) cells=1656 deep=1005 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=652 A=(0,2,-7/11) cells=1653 deep=1011 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=654 A=(0,2,-4/11) cells=1653 deep=1011 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=827 A=(26/15,4/15,-38/15) cells=1614 deep=1062 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=760 A=(1,1,-4/9) cells=1613 deep=959 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=631 A=(8/9,10/9,-5/3) cells=1586 deep=928 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=675 A=(0,2,-11/8) cells=1530 deep=989 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=676 A=(0,2,-13/8) cells=1530 deep=989 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=708 A=(0,2,-3/10) cells=1388 deep=793 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=709 A=(0,2,-7/10) cells=1388 deep=793 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=841 A=(19/11,3/11,-5/11) cells=1413 deep=658 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=527 A=(1,1,-3/5) cells=1405 deep=755 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=561 A=(1,1,-2/3) cells=1383 deep=817 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=887 A=(1,1,-2/5) cells=1340 deep=645 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=818 A=(19/11,3/11,-6/11) cells=1336 deep=658 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=782 A=(14/11,8/11,-27/11) cells=1331 deep=797 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=830 A=(14/11,8/11,-28/11) cells=1331 deep=797 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=858 A=(1,1,-7/11) cells=1299 deep=660 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=886 A=(1,1,-4/11) cells=1299 deep=660 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=855 A=(1,1,-12/7) cells=1285 deep=637 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=774 A=(1,1,-8/9) cells=1248 deep=734 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=593 A=(198/101,4/101,-61/101) cells=1231 deep=191 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=581 A=(7/5,3/5,-1/2) cells=1220 deep=746 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=768 A=(0,2,-9/7) cells=1188 deep=713 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=771 A=(0,2,-12/7) cells=1188 deep=713 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=769 A=(0,2,-10/7) cells=1177 deep=711 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=770 A=(0,2,-11/7) cells=1177 deep=711 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=895 A=(11/15,19/15,-23/15) cells=1165 deep=738 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=814 A=(1,1,-3/7) cells=1153 deep=642 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=933 A=(19/11,3/11,-5/11) cells=1134 deep=628 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=777 A=(0,2,-2/9) cells=1088 deep=599 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=780 A=(0,2,-7/9) cells=1088 deep=599 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=778 A=(0,2,-4/9) cells=1068 deep=600 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=779 A=(0,2,-5/9) cells=1068 deep=600 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=934 A=(19/11,3/11,-6/11) cells=1096 deep=599 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=720 A=(11/10,9/10,-19/30) cells=1086 deep=176 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=713 A=(1,1,-8/5) cells=1025 deep=552 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=705 A=(1,1,-7/5) cells=1015 deep=572 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=819 A=(10/9,8/9,-4/3) cells=1006 deep=494 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=910 A=(1,1,-15/8) cells=984 deep=545 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=891 A=(1,1,-29/11) cells=980 deep=505 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=783 A=(2/3,4/3,-3/2) cells=916 deep=534 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=579 A=(1,1,-1/4) cells=907 deep=306 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=869 A=(1,1,-20/7) cells=896 deep=500 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=657 A=(2/5,8/5,-1/2) cells=870 deep=494 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=888 A=(70/37,4/37,-98/37) cells=844 deep=373 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=938 A=(10/9,8/9,-8/3) cells=833 deep=339 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=868 A=(65/37,9/37,-91/37) cells=831 deep=287 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=604 A=(33/17,1/17,-9/34) cells=824 deep=48 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=866 A=(4/3,2/3,-5/2) cells=704 deep=374 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=577 A=(177/101,25/101,-53/101) too few deep cells (deep 0, interior Lap mismatches 0)
+  W=7801 tangency id=670 A=(1/4,7/4,-5/2) cells=670 deep=356 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=735 A=(1/3,5/3,-3/2) cells=609 deep=255 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=922 A=(2,0,-13/5) cells=570 deep=196 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=876 A=(2/3,4/3,-5/2) cells=578 deep=294 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=877 A=(1,1,-3/8) cells=473 deep=161 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=905 A=(19/11,3/11,-5/11) cells=458 deep=142 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=913 A=(19/11,3/11,-6/11) cells=364 deep=113 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=907 A=(1,1,-22/9) cells=329 deep=94 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+W=7801 tangency: 102 patches; constructible 101; U*-u'' != 0 somewhere: 2; only at dist 1: 1; at dist >= 2: 1; identical: 99; not constructible / too thin: 0 / 1
+  W=7801 circle id=7 A=(5/4,1,-1/2) cells=328686 deep=319958 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=10 A=(1/4,2,-1/2) cells=261605 deep=252943 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=11 A=(2,1/4,-1/2) cells=256221 deep=246007 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=13 A=(2,1/4,-1/2) cells=254518 deep=243410 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=12 A=(2,1/4,-1/2) cells=254360 deep=244175 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=15 A=(10/9,1,-2/3) cells=131074 deep=125548 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=16 A=(7/4,1/3,-1/2) cells=116839 deep=111826 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=17 A=(1/4,2,-3/2) cells=110433 deep=104870 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=18 A=(1/3,7/4,-1/2) cells=93344 deep=87708 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=21 A=(58/33,3/11,-5/11) cells=88194 deep=82314 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+W=7801 circle: 10 patches; constructible 10; U*-u'' != 0 somewhere: 0; only at dist 1: 0; at dist >= 2: 0; identical: 10; not constructible / too thin: 0 / 0
+  (M) W=7801 id=668 shifted by (1,0): not constructible -> True
+  (M) W=7801 id=662 shifted by (1,0): not constructible -> True
+  (M) W=7801 id=500 shifted by (1,0): not constructible -> True
+  (M) W=7801 id=446 shifted by (1,0): not constructible -> True
+  (M) W=7801 id=548 shifted by (1,0): not constructible -> True
+(C) known failures 936, 916 nonzero at dist >= 2: False ; (M) mutant fits fail: True
+# GATES FAIL
+# W=4800 tangency: 0/38 with U*-u'' != 0 (0%) -> S special
+# W=7801 tangency: 2/102 with U*-u'' != 0 (2%) -> S special
