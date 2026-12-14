@@ -136,3 +136,23 @@ import L33Topology
 #print axioms L33.extend_trans_of_le
 #print axioms L33.C1Start.trans
 #print axioms L33.exists_C1_chain
+-- hfillD, Y-side parent-cusp pattern
+#print axioms L33.exists_win2_gen
+#print axioms L33.Win2.ray_of_point
+#print axioms L33.corner_cusp
+#print axioms L33.LemmaT.hfillD_cusp_of_corner
+#print axioms L33.LemmaT.hfillD_cusp_cone
+-- tau and L10 Theorem 2, re-proved from L8 Algebra.lean / Contact.lean
+#print axioms L33.Contact.tau_mem
+#print axioms L33.Contact.tau_unique
+#print axioms L33.Contact.contact_defects
+#print axioms L33.Contact.contact_triangle_tau
+-- (G3), P side
+#print axioms L33.G3.node_valid_sub
+#print axioms L33.G3.seamRect_close
+#print axioms L33.G3.contact_close
+#print axioms L33.G3.children_contacts
+#print axioms L33.G3.hex_close
+#print axioms L33.G3.side_close
+#print axioms L33.G3.g3_ball
+#print axioms L33.G3.cover_limit_tau
