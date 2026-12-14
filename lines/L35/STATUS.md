@@ -32,6 +32,11 @@ None so far. No theorem in L35 takes an unproved named input.
 | trace bound | `L35.trace_le_of_mem_Gamma3`: `A ∈ Γ₃ → A₀₀ + A₁₁ ≤ 3`; `L35.trace_lt_of_mem_interior`: `X ∈ int Γ₃ → tr X < 3`; `L35.Gamma3_ne_univ` | proved |
 | second-order touching | `L35.qf_hess_nonneg_of_isLocalMin`, `L35.qle_hess_of_isLocalMax`, `L35.hess_quadraticModel` | proved (uses the viscosity library's semijet lemmas) |
 | non-vacuity | `isViscSuper_qf_diag21`, `isViscSub_qf_threeHalves`, `isViscSuper_zero`, `isViscSub_barrier`, `barrier_le_zero`, `barrier_eq_zero_of_boundary`, `closure_rect` | proved |
+| (G1) for the closure | `L35.closure_Gamma3_downward` | proved |
+| (G2) cl Γ₃ - εI ⊆ int Γ₃ | `L35.sub_smul_one_mem_interior` | proved |
+| bridge to CIL's operator form | `L35.G0`, `L35.Gop ε` (`G₀(X) = dist(X, (int Γ₃)ᶜ) - dist(X, cl Γ₃)` on the symmetric part, shifted by εI); `G0_nonneg_iff` (≥ 0 iff ∈ cl Γ₃), `G0_nonpos_iff` (≤ 0 iff ∉ int Γ₃); `IsViscSub.toViscositySubsolution`, `IsViscSuper.toViscositySupersolution_sub` (u - ε\|z\|²/2 is a semijet supersolution of `Gop ε`) | proved; the test-function → semijet step is the library's `ViscositySubsolution.of_smoothTestFunctionSubsolution` (CIL sec. 2) |
+| penalisation (the use of CIL Lemma 3.1 in 2.6) | `L35.exists_interior_doubled_max`: K compact, Ω ⊆ K open, w usc, v lsc on K, w - v ≥ M at a point of K, w - v < M on K \ Ω ⇒ ∃ α > 0 and a maximiser of w(x) - v(y) - (α/2)\|x - y\|² over K × K with x, y ∈ Ω | proved here (not taken from CIL) |
+| **comparison 2.6** | `L35.comparison`: Ω open bounded, `IsViscSub Ω w`, `IsViscSuper Ω v`, `w ≤ v` on `cl Ω \ Ω` ⇒ `w ≤ v` on `cl Ω`. `L35.viscSol_unique` | **proved**. CIL Thm 3.2 enters as the library's proved `Comparator.challenge_ishii_lemma` (no hypothesis) |
 
 ## Definitions (`L35Convergence/Defs.lean`), against PROOF.md sec. 2 / NOTES 2.1-2.2
 

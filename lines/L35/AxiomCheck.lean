@@ -33,3 +33,14 @@ import L35Convergence
 #print axioms L35.barrier_le_zero
 #print axioms L35.barrier_eq_zero_of_boundary
 #print axioms L35.closure_rect
+-- (G2), bridge to the viscosity library
+#print axioms L35.closure_Gamma3_downward
+#print axioms L35.sub_smul_one_mem_interior
+#print axioms L35.G0_nonneg_iff
+#print axioms L35.G0_nonpos_iff
+#print axioms L35.IsViscSub.toViscositySubsolution
+#print axioms L35.IsViscSuper.toViscositySupersolution_sub
+-- penalisation (CIL Lemma 3.1 use) and comparison 2.6
+#print axioms L35.exists_interior_doubled_max
+#print axioms L35.comparison
+#print axioms L35.viscSol_unique
