@@ -684,6 +684,13 @@ LPS's own proofs of A.1 and A.3 are incomplete; L12/L13 carry them (docs/citatio
     range, and has `C1Start (2 v)` (the same ray). So a chain arc's C¹ start reduces to its first fill arc's (A.2
     external part) plus the meeting condition (B).
 - A.3 (external): F ⊆ Z [LPS Thm 7.1, L8 (E3); L12/L13]: `fill_corner_*` / `hfillD_cone_*` `hF`.
+- A.6 (chains in hexagons): the `n`-th arc of a chain lies in the hexagon of the `n`-th chain node, and the
+  junctions are those nodes' contacts. `Frame.concat_arc_chain`'s `hhex` and node sequence `nodes` (with
+  `n ≤ depth`, constant seam endpoint) record this.
+  - Sources: N 7.4 (i) (the chain of `x`: `d_1 = y`, `d_{j+1} = x ⊕ d_j`; `α_j` is the arc of fill`(x, d_j, ·)`
+    between `z_{x d_j}` and `z_{x d_{j+1}}`, a node of depth `≥ j` below `[x, y]`), and LPS Thm 7.1 (fills in their
+    hexagons, A.3).
+  - In Lean the chain's arcs are abstract paths, so this link is an input. The chain theorem is only as good as it.
 - A.4 (ours): the parent-cusp separation, `theta_cusp` / `cusp_sectors` `s₁`, `s₂`. N 11.4 l. 949-951 argues it:
   each arc lies in its outer triangle, which has a side on `l_a`, and by strict convexity it meets `l_a` only at `z`.
   Only the strict convexity comes from LPS (Apollonian curves). Referee 3a's test E checks the conclusion
@@ -803,35 +810,17 @@ Ledger: `cover_limit_tau`.
 
 Witnesses:
 - `g3_ball` and the lemmas before it have no geometric hypotheses (only `Valid root`), so they need none.
-- For `cover_limit_tau`, the joint witness is the **τ-contact instance**: the real tree with each fill replaced by
-  its contact triangle `T`. Edges are triangle sides; chains are polygons through the chain contacts, closed by their
-  seam limit points; the seam pieces are the actual seam arcs.
-  - `hstruct` holds:
-    - `T` is the convex hull of three vertices of `Z`, so `T ⊆ Z`;
-    - polygon segments are sides of chain triangles;
-    - seam arcs lie in the seam rectangles, by monotonicity of X and Y.
-  - `NodeHyps` (correction: an earlier wording called (G2) "numerical only"). They rest on **L11's (G2), proved by
-    exact computer-assisted certificates**: P side lines/L11/NOTES.md sec. 2, including the LPS hexagons in 2.5; Y side
-    sec. 3, hexagon interior-disjointness 3.7. `delta_check.py` is only the older numerical check. In detail:
-    - Plane graph (`G.arc`, `G.meet`): closed triangles of distinct nodes meet only at shared contacts. By L11 2.5
-      (1a), hexagons without a shared contact are disjoint. By (1b), parent and child hexagons meet only on their
-      common tangent line `l` through `z`. Since `T ⊆ Z` and `T`'s other two vertices are not on `l` (they are
-      vertices of `Z` off the edge `Z ∩ l = [z, apex]`), `T ∩ l = {z}`.
-    - Placements `hA1`, `hA2`: L11 2.5 (2), triangles in the open P side, then `hA12_P`.
-    - `hfillA`: from the meeting statement above.
-    - `hfillD`: **not checked**. The composed theorems `hfillD_cone_*` do not apply as stated. Their tangent
-      hypotheses put the fill arcs on the apex rays, but the triangle's sides at `z_am` point at `z_ab` and `z_mb`,
-      and a's first chain segment points at the next chain contact, not along `-ρ_a`. The generic `corner_third`
-      route needs, at `z_am`:
-      - D's two corner segments: A1's first segment and the side `z_am z_ab`;
-      - a's first chain segment strictly inside D's other sector.
-      This is a finite angle check at each node, which I have not done.
-  - Residual:
-    - This instance is checked by hand on top of L11's certificates (Python plus exact arithmetic modulo the cubic),
-      not by a Lean instance.
-    - The meeting step for triangles (`T ∩ l = {z}`) is the elementary argument above, not one of L11's printed items.
-    - The `hfillD` angle check above is open, so the joint witness is **not complete**. Everything except `hfillD`
-      in the instance rests on L11's (G2) proof. Referee R30 is checking this independently.
+- For `cover_limit_tau` there is **no checked toy instance**. The real P-side τ configuration is the witness
+  (referee R30 sec. 14, a50be04). Its hypotheses are met in that configuration, with no residual beyond the named
+  inputs:
+  - A.1-A.3 and A.5;
+  - L11 2.5 ((G2) for the LPS hexagons, proved by exact certificates);
+  - L10 Theorems 1-2 and the N 9.2 strict-convexity step;
+  - assembling `NodeHyps` from the wrappers. `hfillD` comes from `hfillD_cone_P`, since the P side is always
+    child-cusp.
+
+  The earlier concern (the fills replaced by contact triangles do not satisfy `hfillD_cone_*`'s tangent hypotheses)
+  applies to that toy instance only, not to the real configuration.
 
 ### (G3), Y side and chains (`ContactY.lean`, `G3.lean`)
 
