@@ -70,7 +70,8 @@ theorem continuous_concatR : Continuous (concatR γ) := by
   · have hn1 : 1 ≤ n := by
       have : (1 : ℝ) ≤ n := heq ▸ hs
       exact_mod_cast this
-    obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    obtain ⟨m, hm⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    rw [hm] at heq
     refine continuousAt_iff_continuous_left_right.mpr ⟨?_, ?_⟩
     · refine ((continuous_seg γ m).continuousWithinAt).congr_of_eventuallyEq ?_ ?_
       · filter_upwards [Ioc_mem_nhdsLE (show s - 1 < s by linarith)] with u hu
@@ -82,15 +83,18 @@ theorem continuous_concatR : Continuous (concatR γ) := by
         · push_cast at heq; linarith
     · refine ((continuous_seg γ (m + 1)).continuousWithinAt).congr_of_eventuallyEq ?_ ?_
       · filter_upwards [Ico_mem_nhdsGE (show s < s + 1 by linarith)] with u hu
-        exact concatR_eq_seg γ (heq ▸ hu.1) (by rw [← heq]; linarith [hu.2])
-      · exact concatR_eq_seg γ heq.le (by rw [← heq]; linarith)
+        refine concatR_eq_seg γ ?_ ?_
+        · rw [heq]; exact hu.1
+        · rw [heq]; linarith [hu.2]
+      · exact concatR_eq_seg γ heq.le (by rw [← heq]; push_cast; linarith)
 
 /-- For `s ≥ 0`, `concatR γ s` is the value of the `⌊s⌋₊`-th arc at the parameter `s - ⌊s⌋₊`,
 which lies in `[0, 1)`. -/
 theorem concatR_eq_apply {s : ℝ} (hs : 0 ≤ s) :
     concatR γ s = γ ⌊s⌋₊ ⟨s - ⌊s⌋₊, sub_nonneg.mpr (Nat.floor_le hs),
       (sub_lt_iff_lt_add'.mpr (Nat.lt_floor_add_one s)).le⟩ := by
-  rw [concatR, seg, Path.extend_extends]
+  rw [concatR, seg]
+  exact Path.extend_extends' _ ⟨_, _⟩
 
 theorem concatR_mem_range {s : ℝ} (hs : 0 ≤ s) : concatR γ s ∈ range (γ ⌊s⌋₊) := by
   rw [concatR_eq_apply γ hs]; exact mem_range_self _
@@ -123,16 +127,13 @@ theorem injOn_concatR (hinj : ∀ n, Injective (γ n))
         have : s < n + 1 := Nat.lt_floor_add_one s
         linarith
     · rw [hv, hv'] at heq
-      have h3 : (⌊s⌋₊ : ℕ) = ⌊s'⌋₊ := hEq
-      have hs3 : γ n = γ n' ∧ True := ⟨by rw [hEq], trivial⟩
-      clear hs3
-      -- transport along `n = n'`
-      revert heq
-      generalize hm : ⌊s'⌋₊ = m at *
-      subst h3
-      intro heq
-      have := congrArg Subtype.val (hinj _ heq)
+      have key2 : ∀ (m m' : ℕ) (hmm : m = m') (u u' : unitInterval),
+          γ m u = γ m' u' → (u : ℝ) = u' := by
+        rintro m m' rfl u u' h
+        exact congrArg Subtype.val (hinj m h)
+      have := key2 _ _ hEq _ _ heq
       simp only at this
+      have e : (⌊s⌋₊ : ℝ) = ⌊s'⌋₊ := by exact_mod_cast hEq
       linarith
   intro s hs s' hs' heq
   rcases le_total ⌊s⌋₊ ⌊s'⌋₊ with h | h
@@ -142,9 +143,14 @@ theorem injOn_concatR (hinj : ∀ n, Injective (γ n))
 /-- The concatenation on `[0, ∞)` covers every arc. -/
 theorem range_subset_image_concatR (n : ℕ) : range (γ n) ⊆ concatR γ '' Ici 0 := by
   rintro _ ⟨u, rfl⟩
-  refine ⟨n + u, by positivity, ?_⟩
-  rw [concatR_eq_seg γ (by linarith [u.2.1]) (by linarith [u.2.2]), seg]
-  simp [Path.extend_extends]
+  refine ⟨n + u, ?_, ?_⟩
+  · show (0:ℝ) ≤ n + u
+    have := u.2.1
+    positivity
+  · rw [concatR_eq_seg γ (by linarith [u.2.1]) (by linarith [u.2.2]), seg]
+    have : (n : ℝ) + u - n = u := by ring
+    rw [this]
+    exact Path.extend_extends' _ u
 
 theorem image_concatR_subset : concatR γ '' Ici 0 ⊆ ⋃ n, range (γ n) := by
   rintro _ ⟨s, hs, rfl⟩
@@ -185,41 +191,40 @@ noncomputable def concatFun (q : X) (t : unitInterval) : X :=
 variable {q : X}
 
 theorem concatFun_lt {t : unitInterval} (ht : (t : ℝ) < 1) :
-    concatFun (γ := γ) q t = concatR γ (stretch t) := if_pos ht
+    concatFun (γ := γ) q t = concatR γ (stretch t) := by simp only [concatFun, ht, ite_true]
 
 theorem continuous_concatFun (hdiam : Tendsto (fun n => diam (range (γ n))) atTop (𝓝 0))
     (hp : Tendsto p atTop (𝓝 q)) : Continuous (concatFun (γ := γ) q) := by
   refine continuous_iff_continuousAt.mpr fun t => ?_
-  rcases lt_or_eq_of_le (unitInterval.le_one' t) with ht | ht
+  rcases lt_or_eq_of_le (t.2.2) with ht | ht
   · -- away from `1`: a composition of continuous maps
     have hopen : IsOpen {u : unitInterval | (u : ℝ) < 1} :=
-      isOpen_lt continuous_subtype_val continuous_const
+      isOpen_lt continuous_subtypeVal continuous_const
     have hc : ContinuousAt (fun u : unitInterval => concatR γ (stretch u)) t := by
       refine (continuous_concatR γ).continuousAt.comp ?_
-      refine ContinuousAt.div continuous_subtype_val.continuousAt
-        (continuous_const.sub continuous_subtype_val).continuousAt ?_
-      have : (t : ℝ) < 1 := ht
-      linarith
+      refine ContinuousAt.div continuous_subtypeVal.continuousAt
+        (continuous_const.sub continuous_subtypeVal).continuousAt ?_
+      exact sub_ne_zero.mpr (ne_of_lt ht).symm
     refine hc.congr ?_
     filter_upwards [hopen.mem_nhds ht] with u hu
     exact (concatFun_lt hu).symm
   · -- at `1`: the tail estimate
     have ht1 : t = 1 := Subtype.ext ht
     subst ht1
-    have hval : concatFun (γ := γ) q 1 = q := if_neg (by simp)
+    have hval : concatFun (γ := γ) q 1 = q := by simp [concatFun]
     rw [ContinuousAt, hval, Metric.tendsto_nhds]
     intro ε hε
     have hd := (Metric.tendsto_nhds.mp hdiam) (ε / 2) (by linarith)
     have hpq := (Metric.tendsto_nhds.mp hp) (ε / 2) (by linarith)
     obtain ⟨N, hN⟩ := (hd.and hpq).exists_forall_of_atTop
     have hmem : {u : unitInterval | (N : ℝ) / (N + 1) < u} ∈ 𝓝 (1 : unitInterval) := by
-      refine (isOpen_lt continuous_const continuous_subtype_val).mem_nhds ?_
+      refine (isOpen_lt continuous_const continuous_subtypeVal).mem_nhds ?_
       show (N : ℝ) / (N + 1) < 1
       rw [div_lt_one (by positivity)]; linarith
     filter_upwards [hmem] with u hu
-    rcases lt_or_eq_of_le (unitInterval.le_one' u) with hu1 | hu1
+    rcases lt_or_eq_of_le (u.2.2) with hu1 | hu1
     · rw [concatFun_lt hu1]
-      have hs0 : 0 ≤ stretch u := stretch_nonneg (unitInterval.nonneg' u) hu1
+      have hs0 : 0 ≤ stretch u := stretch_nonneg (u.2.1) hu1
       have hNs : (N : ℝ) < stretch u := lt_stretch (Nat.cast_nonneg N) hu hu1
       set k := ⌊stretch u⌋₊ with hk
       have hNk : N ≤ k := Nat.le_floor hNs.le
@@ -252,35 +257,35 @@ theorem concat_arc (hinj : ∀ n, Injective (γ n))
   have h0 : concatFun (γ := γ) q 0 = p 0 := by
     rw [concatFun_lt (by simp)]
     simp [stretch, concatR_eq_seg_zero γ (show (0 : ℝ) ≤ 1 by norm_num), seg]
-  have h1 : concatFun (γ := γ) q 1 = q := if_neg (by simp)
+  have h1 : concatFun (γ := γ) q 1 = q := by simp [concatFun]
   let Γ : Path (p 0) q := ⟨⟨concatFun (γ := γ) q, hcont⟩, h0, h1⟩
   have hΓ : ∀ t, Γ t = concatFun (γ := γ) q t := fun _ => rfl
   have hinjΓ : Injective Γ := by
     intro t t' h
     rw [hΓ, hΓ] at h
-    rcases lt_or_eq_of_le (unitInterval.le_one' t) with ht | ht <;>
-      rcases lt_or_eq_of_le (unitInterval.le_one' t') with ht' | ht'
+    rcases lt_or_eq_of_le (t.2.2) with ht | ht <;>
+      rcases lt_or_eq_of_le (t'.2.2) with ht' | ht'
     · rw [concatFun_lt ht, concatFun_lt ht'] at h
       have hs := injOn_concatR hinj hcons hfar
-        (mem_Ici.mpr (stretch_nonneg (unitInterval.nonneg' t) ht))
-        (mem_Ici.mpr (stretch_nonneg (unitInterval.nonneg' t') ht')) h
-      exact Subtype.ext (stretch_injOn ⟨unitInterval.nonneg' t, ht⟩
-        ⟨unitInterval.nonneg' t', ht'⟩ hs)
+        (mem_Ici.mpr (stretch_nonneg (t.2.1) ht))
+        (mem_Ici.mpr (stretch_nonneg (t'.2.1) ht')) h
+      exact Subtype.ext (stretch_injOn ⟨t.2.1, ht⟩
+        ⟨t'.2.1, ht'⟩ hs)
     · exfalso
       rw [concatFun_lt ht, show t' = 1 from Subtype.ext ht', h1] at h
-      exact hq _ (h ▸ concatR_mem_range γ (stretch_nonneg (unitInterval.nonneg' t) ht))
+      exact hq _ (h ▸ concatR_mem_range γ (stretch_nonneg (t.2.1) ht))
     · exfalso
       rw [concatFun_lt ht', show t = 1 from Subtype.ext ht, h1] at h
-      exact hq _ (h ▸ concatR_mem_range γ (stretch_nonneg (unitInterval.nonneg' t') ht'))
+      exact hq _ (h ▸ concatR_mem_range γ (stretch_nonneg (t'.2.1) ht'))
     · exact Subtype.ext (ht.trans ht'.symm)
   have hrange : range Γ = insert q (⋃ n, range (γ n)) := by
     apply Subset.antisymm
     · rintro _ ⟨t, rfl⟩
       rw [hΓ]
-      rcases lt_or_eq_of_le (unitInterval.le_one' t) with ht | ht
+      rcases lt_or_eq_of_le (t.2.2) with ht | ht
       · rw [concatFun_lt ht]
         exact Or.inr (image_concatR_subset
-          ⟨_, mem_Ici.mpr (stretch_nonneg (unitInterval.nonneg' t) ht), rfl⟩)
+          ⟨_, mem_Ici.mpr (stretch_nonneg (t.2.1) ht), rfl⟩)
       · rw [show t = 1 from Subtype.ext ht, h1]; exact Or.inl rfl
     · rintro x (rfl | hx)
       · exact ⟨1, h1⟩

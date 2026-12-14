@@ -31,12 +31,12 @@ theorem injective_trans {x y z : X} {γ : Path x y} {δ : Path y z} (hγ : Injec
   split_ifs at hst with hs ht ht
   · have h : (2 : ℝ) * s = 2 * t := congrArg Subtype.val (hγ hst)
     exact Subtype.ext (show (s : ℝ) = (t : ℝ) by linarith)
-  · have hy : γ ⟨2 * s, _⟩ = y := hmeet ⟨mem_range_self _, hst ▸ mem_range_self _⟩
+  · have hy : γ ⟨2 * s, _⟩ = y := hmeet ⟨mem_range_self _, by rw [hst]; exact mem_range_self _⟩
     have h1 : (2 : ℝ) * s = 1 := congrArg Subtype.val (hγ (hy.trans γ.target.symm))
     have h2 : δ ⟨2 * t - 1, _⟩ = y := hst ▸ hy
     have h3 : (2 : ℝ) * t - 1 = 0 := congrArg Subtype.val (hδ (h2.trans δ.source.symm))
     exact Subtype.ext (show (s : ℝ) = (t : ℝ) by linarith)
-  · have hy : γ ⟨2 * t, _⟩ = y := hmeet ⟨mem_range_self _, hst.symm ▸ mem_range_self _⟩
+  · have hy : γ ⟨2 * t, _⟩ = y := hmeet ⟨mem_range_self _, by rw [← hst]; exact mem_range_self _⟩
     have h1 : (2 : ℝ) * t = 1 := congrArg Subtype.val (hγ (hy.trans γ.target.symm))
     have h2 : δ ⟨2 * s - 1, _⟩ = y := hst.symm ▸ hy
     have h3 : (2 : ℝ) * s - 1 = 0 := congrArg Subtype.val (hδ (h2.trans δ.source.symm))

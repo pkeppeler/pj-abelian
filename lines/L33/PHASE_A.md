@@ -52,4 +52,15 @@ Costs and risks, stated plainly:
 
 All in a scratch directory outside the repository, 4 cores, 15 GB RAM.
 
-(filled in below from the logs)
+| step | command | result |
+|---|---|---|
+| toolchains | `release.lean-lang.org` refused (403); tarballs from `github.com/leanprover/lean4/releases/download/v4.37.0-rc2/` and `.../v4.32.2/`, unpacked into `~/.elan/toolchains/leanprover--lean4---<tag>` | `lean --version`: 4.37.0-rc2 (commit 97c12b4b), 4.32.2 (commit f3b06c70) |
+| schoenflies-lean Mathlib cache | `lake exe cache get` (Mathlib v4.32.2 reads `lakecache.blob.core.windows.net`) | 8639 files, **1 min 28 s**, 0 failures |
+| TauCeti Mathlib cache | `lake exe cache get` (reads `cache.mathlib.org`) | **refused by proxy (403)**; with `MATHLIB_CACHE_GET_URL=https://lakecache.blob.core.windows.net/mathlib4`: 9187/9187 files not found |
+| TauCeti crosscut closure from source | `lake build TauCeti.Analysis.Complex.Conformal.PrimeEnd.Crosscut.Decomposition TauCeti.Analysis.Complex.PlaneSeparation.Basic` | **success, 10900 jobs, 0 errors, wall 53 min 3 s** (user 185 min, sys 21 min), 13:34-14:27 UTC |
+| lines/L33 on that base | `lake build` in lines/L33 (packages hard-linked from the scratch build; `lake-manifest.json` pins identical to TauCeti's) | **success, 10907 jobs, 0 warnings, 0 errors**; our 5 files compile in about 1 min |
+| axioms | `lake env lean AxiomCheck.lean` | all 9 top theorems `[propext, Classical.choice, Quot.sound]` |
+| schoenflies-lean | `lake build Schoenflies.JordanClosed` | see SCHOENFLIES line below |
+
+For CI: `lake exe cache get` in lines/L33 should fetch Mathlib a7bad5ae from cache.mathlib.org on a GitHub runner; the
+TauCeti part (a few hundred modules in our closure) is built from source. Not verified from this sandbox.

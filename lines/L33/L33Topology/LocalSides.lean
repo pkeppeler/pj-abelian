@@ -19,17 +19,17 @@ open Set Function TauCeti
 namespace L33
 
 /-- The outside of a Jordan curve, `(filledHull J)ᶜ`. -/
-def outside (K : Set ℂ) : Set ℂ := (filledHull K)ᶜ
+noncomputable def outside (K : Set ℂ) : Set ℂ := (filledHull K)ᶜ
 
 theorem isOpen_outside {J : Set ℂ} (hJ : IsJordanCurve J) : IsOpen (outside J) :=
   hJ.isClosed.isClosed_filledHull.isOpen_compl
 
 theorem disjoint_inside_outside (K : Set ℂ) : Disjoint (inside K) (outside K) :=
-  disjoint_compl_right.mono_left diff_subset
+  disjoint_compl_right.mono_left sdiff_subset
 
 theorem compl_eq_inside_union_outside (K : Set ℂ) : Kᶜ = inside K ∪ outside K := by
   ext p
-  simp only [mem_compl_iff, mem_union, inside, outside, mem_diff]
+  simp only [mem_compl_iff, mem_union, inside, outside, mem_sdiff]
   constructor
   · intro hp
     by_cases h : p ∈ filledHull K
@@ -44,14 +44,14 @@ theorem notMem_filledHull_of_unbounded {J S : Set ℂ} {p : ℂ} (hS : IsPreconn
     (hSJ : Disjoint S J) (hSu : ¬ Bornology.IsBounded S) : p ∉ filledHull J := by
   intro hpJ
   have hsub : S ⊆ connectedComponentIn Jᶜ p :=
-    hS.subset_connectedComponentIn hp (disjoint_iff_subset_compl_right.mp hSJ)
-  exact hSu (hpJ.subset hsub)
+    hS.subset_connectedComponentIn hp (subset_compl_iff_disjoint_right.mpr hSJ)
+  exact hSu ((mem_filledHull_iff.mp hpJ).subset hsub)
 
 /-- A preconnected set missing a Jordan curve lies inside it or outside it. -/
 theorem subset_inside_or_subset_outside {J S : Set ℂ} (hJ : IsJordanCurve J)
     (hS : IsPreconnected S) (hSJ : Disjoint S J) : S ⊆ inside J ∨ S ⊆ outside J := by
   have hsub : S ⊆ inside J ∪ outside J :=
-    (compl_eq_inside_union_outside J) ▸ disjoint_iff_subset_compl_right.mp hSJ
+    (compl_eq_inside_union_outside J) ▸ subset_compl_iff_disjoint_right.mpr hSJ
   rcases S.eq_empty_or_nonempty with rfl | ⟨p, hp⟩
   · exact Or.inl (empty_subset _)
   rcases hsub hp with h | h
@@ -83,15 +83,21 @@ theorem local_sides {J N N₁ N₂ : Set ℂ} (hJ : IsJordanCurve J) {x₀ : ℂ
     (h₂ : IsPreconnected N₂) :
     (N₁ ⊆ inside J ∧ N₂ ⊆ outside J) ∨ (N₂ ⊆ inside J ∧ N₁ ⊆ outside J) := by
   have hN₁J : Disjoint N₁ J := by
-    rw [disjoint_iff_subset_compl_right]
-    exact fun p hp => ((hsplit.symm ▸ Or.inl hp : p ∈ N \ J)).2
+    rw [← subset_compl_iff_disjoint_right]
+    intro p hp
+    have : p ∈ N \ J := by rw [hsplit]; exact Or.inl hp
+    exact this.2
   have hN₂J : Disjoint N₂ J := by
-    rw [disjoint_iff_subset_compl_right]
-    exact fun p hp => ((hsplit.symm ▸ Or.inr hp : p ∈ N \ J)).2
+    rw [← subset_compl_iff_disjoint_right]
+    intro p hp
+    have : p ∈ N \ J := by rw [hsplit]; exact Or.inr hp
+    exact this.2
   -- the inside and the outside both meet `N₁ ∪ N₂`
   have hmeet : ∀ W : Set ℂ, (N ∩ W).Nonempty → Disjoint W J → (W ∩ (N₁ ∪ N₂)).Nonempty := by
     rintro W ⟨y, hyN, hyW⟩ hWJ
-    exact ⟨y, hyW, hsplit ▸ ⟨hyN, hWJ.notMem_of_mem_left hyW⟩⟩
+    have : y ∈ N \ J := ⟨hyN, hWJ.notMem_of_mem_left hyW⟩
+    rw [hsplit] at this
+    exact ⟨y, hyW, this⟩
   obtain ⟨y, hyI, hy⟩ := hmeet _ (inside_inter_nonempty hJ hx hN hxN) (disjoint_inside J)
   obtain ⟨w, hwO, hw⟩ := hmeet _ (outside_inter_nonempty hJ hx hN hxN)
     (disjoint_compl_left.mono_right subset_filledHull)

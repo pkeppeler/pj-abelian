@@ -29,7 +29,7 @@ open Set Function TauCeti
 namespace L33
 
 /-- HOL Light's `inside`: the union of the bounded components of the complement. -/
-def inside (K : Set ℂ) : Set ℂ := filledHull K \ K
+noncomputable def inside (K : Set ℂ) : Set ℂ := filledHull K \ K
 
 theorem inside_def (K : Set ℂ) : inside K = filledHull K \ K := rfl
 
@@ -38,7 +38,7 @@ theorem isOpen_inside {K : Set ℂ} (hK : IsClosed K) : IsOpen (inside K) :=
 
 theorem isBounded_inside {K : Set ℂ} (hK : Bornology.IsBounded K) :
     Bornology.IsBounded (inside K) :=
-  (isBounded_filledHull.mpr hK).subset diff_subset
+  (isBounded_filledHull.mpr hK).subset sdiff_subset
 
 theorem disjoint_inside (K : Set ℂ) : Disjoint (inside K) K :=
   disjoint_sdiff_left
@@ -63,9 +63,9 @@ theorem image_Ioo_eq {a b : ℂ} {c : Path a b} (hc : Injective c) :
     exact ⟨mem_range_self t, by simp [h1, h2]⟩
   · rintro ⟨⟨t, rfl⟩, hp⟩
     refine ⟨t, ⟨?_, ?_⟩, rfl⟩
-    · refine lt_of_le_of_ne (unitInterval.nonneg' t) fun h => hp ?_
+    · refine lt_of_le_of_ne (t.2.1) fun h => hp ?_
       left; rw [← h]; exact c.source
-    · refine lt_of_le_of_ne (unitInterval.le_one' t) fun h => hp ?_
+    · refine lt_of_le_of_ne (t.2.2) fun h => hp ?_
       right; rw [h]; exact c.target
 
 /-- A connected set that misses a Jordan curve and meets its inside lies in its inside. -/
@@ -74,7 +74,7 @@ theorem subset_inside_of_isPreconnected {J S : Set ℂ} (hJ : IsJordanCurve J)
     S ⊆ inside J := by
   have hcl : IsClosed (filledHull J) := hJ.isClosed.isClosed_filledHull
   refine hS.subset_left_of_subset_union (isOpen_inside hJ.isClosed) hcl.isOpen_compl
-    (disjoint_compl_right.mono_left diff_subset) ?_ hSin
+    (disjoint_compl_right.mono_left sdiff_subset) ?_ hSin
   intro p hp
   by_cases h : p ∈ filledHull J
   · exact Or.inl ⟨h, hSJ.notMem_of_mem_left hp⟩
@@ -86,7 +86,7 @@ theorem isCrosscut_inside {J : Set ℂ} (hJ : IsJordanCurve J) {a b : ℂ} {c : 
     (hc : Injective c) (ha : a ∈ J) (hb : b ∈ J) (hcJ : Disjoint (range c \ {a, b}) J)
     (hin : (range c ∩ inside J).Nonempty) : c.IsCrosscut (inside J) := by
   have hfr : frontier (inside J) = J := hJ.frontier_filledHull_sdiff
-  refine ⟨hc, hfr ▸ ha, hfr ▸ hb, ?_⟩
+  refine ⟨hc, by rw [hfr]; exact ha, by rw [hfr]; exact hb, ?_⟩
   have hsub : c '' Ioo (0 : unitInterval) 1 ⊆ inside J := by
     rw [image_Ioo_eq hc] at *
     refine subset_inside_of_isPreconnected hJ ?_ hcJ ?_
@@ -123,9 +123,9 @@ theorem theta_curve_inside_cases {a b : ℂ} {c₁ c₂ c : Path a b}
   have hfr : frontier (inside J) = J := hJ.frontier_filledHull_sdiff
   have hUo : IsOpen (inside J) := isOpen_inside hJ.isClosed
   have hUb : Bornology.IsBounded (inside J) := isBounded_inside hJ.isCompact.isBounded
-  have hUJ : IsJordanCurve (frontier (inside J)) := hfr ▸ hJ
+  have hUJ : IsJordanCurve (frontier (inside J)) := by rw [hfr]; exact hJ
   obtain ⟨hdisj, hunion⟩ := hcut.disjoint_and_union_filledHull_sdiff hUo hUb hUJ h₁ h₂
-    (hfr ▸ subset_union_left) (hfr ▸ subset_union_right) h₁₂
+    (by rw [hfr]; exact subset_union_left) (by rw [hfr]; exact subset_union_right) h₁₂
   have e₁ : range c₁ ∪ range c = range c ∪ range c₁ := union_comm _ _
   have e₂ : range c₂ ∪ range c = range c ∪ range c₂ := union_comm _ _
   refine ⟨by rw [inside, inside, e₁, e₂]; exact hdisj, ?_⟩
@@ -180,13 +180,14 @@ theorem crosscut_split {a b : ℂ} {α β τ : Path a b} (hα : Injective α) (h
   have hfr : frontier (inside J) = J := hJ.frontier_filledHull_sdiff
   have hUo : IsOpen (inside J) := isOpen_inside hJ.isClosed
   have hUb : Bornology.IsBounded (inside J) := isBounded_inside hJ.isCompact.isBounded
-  have hUJ : IsJordanCurve (frontier (inside J)) := hfr ▸ hJ
+  have hUJ : IsJordanCurve (frontier (inside J)) := by rw [hfr]; exact hJ
   have hcut : τ.IsCrosscut (inside J) := by
-    refine ⟨hτ, hfr ▸ Or.inl α.source_mem_range, hfr ▸ Or.inl α.target_mem_range, ?_⟩
+    refine ⟨hτ, by rw [hfr]; exact Or.inl α.source_mem_range,
+      by rw [hfr]; exact Or.inl α.target_mem_range, ?_⟩
     intro t ht
     exact hτin ((image_Ioo_eq hτ).subset ⟨t, ht, rfl⟩)
-  have hαf : range α ⊆ frontier (inside J) := hfr ▸ subset_union_left
-  have hβf : range β ⊆ frontier (inside J) := hfr ▸ subset_union_right
+  have hαf : range α ⊆ frontier (inside J) := by rw [hfr]; exact subset_union_left
+  have hβf : range β ⊆ frontier (inside J) := by rw [hfr]; exact subset_union_right
   have hJα := hcut.isJordanCurve_range_union_range hUo hα hαf
   have hJβ := hcut.isJordanCurve_range_union_range hUo hβ hβf
   obtain ⟨hdisj, hunion⟩ := hcut.disjoint_and_union_filledHull_sdiff hUo hUb hUJ hα hβ hαf hβf hαβ
