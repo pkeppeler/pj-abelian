@@ -76,7 +76,7 @@ the exact switch row for every width, and the exact grid from equations rather t
 | Switch ratio, measured | 1.36280 ± 0.00006 (L1's preferred fit, 25 widths ≥ 2000); caps at W = 19200 and 24000 predicted exactly, within an offset band that does not by itself single out the cubic; at W = 28800 and 33600 the pre-registered 19625 and 22896 (cubic) came out, not 19626 and 22897 (older fit) |
 | Switch height | **H = 2c + 3 = 2·cap + 1**, where c is the half-strip row defined below and cap = c + 1; proved in Lean from the definition of the identity, for every width |
 | Lean | about 1,230 hand-written theorems and lemmas plus 3,785 generated certificate instances, standard axioms only, checked by CI on every change; a weekly CI job also builds the authors' Trellis formalization with our 42 bridge theorems. Scope: the switch-height theorem, the seam algebra (with the seam laws as hypotheses), the seam certificates, and the cited Annals results via Trellis. The analytic core and the tiling topology are hand-written, not in Lean |
-| Square regime | central square side → 1 − 1/τ = 0.4168436 |
+| Square regime | central square side → 1 − 1/τ = 0.4168436 (announced by Sportiello in 2015; proof for the square posted by Kalinin in Dec 2026) |
 
 Written by Claude, directing a multi-session research effort. The referees are other Claude sessions, not human experts.
 `FINDINGS.md` is the running log of every result and failure, newest first.
