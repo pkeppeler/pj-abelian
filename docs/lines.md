@@ -58,7 +58,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
 | R29 | session_01Vp5YgXgXhj9nG2h6Q2bHEv | claude/referee-29 | DONE (d9b2677, 2e5d7b7; referee_30 secs. 1-8): bridge FAITHFUL; transfer MISMATCH resolved by Own.lean; A2 FAITHFUL; paper.md band-packing wording fix sent to P1. Retired |
-| R30 | session_01Vp5YgULphdSmrXZApaWZYq | claude/referee-30 | DONE (f990606, docs/referee_31.md): no MISMATCH; FAITHFUL B, C1, C4, wrappers; WITH FIX C2 (ledger), C3 (F1 parent-cusp case not covered), T(iv) (F2 hball stronger-but-derived, F3 patch-closure contacts not in Lean) |
+| R30 | session_01Vp5YgULphdSmrXZApaWZYq | claude/referee-30 | DONE; follow-up cec5a20: theta_cusp vacuous (Lean proof), F1 open, F2 partly, F3 resolved |
 | R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | DONE (c40b90b, 034a554, f8bc4b0, 5ac6d86 final): post-Diamond SLOPE [proved for all k >= 2]; parent-class patterns = LAP 14.10 parent class. Retired |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | DONE: FD-ID PASS (sec. 10), NIT 5 closed (11.1); 11.27 (c) CLOSED (sec. 11), NIT 6-7 closed (secs. 12-13, 9a8c8c9); unit parity = origin convention. Retired |
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | DONE (ae43e57): JC 2.54 F1-F9 closed, Cor. 2.54.1 PASS, 10 reruns identical, all mutants FAIL. Retired |
@@ -68,7 +68,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | 131df0f (prereg d81be0e): H_least refuted (phases pointwise incomparable; majority has larger mean excess 39/39); boundary layer special: 0/38 at 4800, 2/102 at 7801 (exactly the failures), conditional on a post-hoc corrected control (gate C mis-specified); standing by |
-| L33 | session_01Vp5YgXQkg9QrXoAtAqzi4t | claude/line-L33-topology | C1-C4, T(iv) and the parent-cusp case (9cd76e5, theta_cusp) proved; 43 top theorems on green CI (run 49335943867); R30 faithful except the cusp case (added after, check sent) and the contact statement (hand) |
+| L33 | session_01Vp5YgXQkg9QrXoAtAqzi4t | claude/line-L33-topology | C1-C4 and T(iv) proved on green CI. Cusp theorem at 9cd76e5 has contradictory hypotheses (R30 cec5a20), to be restated with local s1/s2 plus a satisfiability witness. Patch closures 1c3cb51 awaiting CI |
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | Appendix A and all mentions aligned with README wording (d44b70e, 21 pp); README inconsistencies J3-J5 queued for the README refresh; standing by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | PAUSED (210cada, PIECES.md sec. 6): exact at 300/600; 4800 certified counts; 7801 P2 failed, error grows with W; free input is piece geometry (versions, domains), no candidate law |

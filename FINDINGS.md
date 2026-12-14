@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 16:54Z (R30 cec5a20 merged): L33's cusp theorem is vacuous; my README claim retracted
+
+* R30 (docs/referee_31.md sec. 7) shows `L33.theta_cusp` cannot be applied: its hypotheses contradict each other.
+  c1 and c2 are both `Path a b`, so b is on both ranges, and b != a. Both tangent vectors have angle beta. Then s1 at
+  z = b says Im((b - a) e^(-i beta)) > 0 and s2 says it is < 0. R30 proves this in Lean
+  (analysis/referee_31/ThetaCuspVacuous.lean: `R31.theta_cusp_hyps_false`, `R31.theta_cusp_absurd`, exit 0, standard
+  axioms). I checked the argument by reading the merged statement (CuspSectors.lean l. 463-473); it is correct. I
+  have not rebuilt R30's file myself (no Mathlib cache in this sandbox).
+* The hand argument (lines/L10/NOTES.md l. 949-951) puts only the first fill arcs in opposite half-planes, near the
+  vertex. Fix proposed by R30: localise s1, s2 to a ball around a. The proof only uses them there.
+* R30 on the rest: the conclusion of theta_cusp is faithful (cyclic order of N l. 953-956, what 11.4 needs); F1 not
+  resolved; F2 partly (STATUS.md still says no Lean hypothesis is stronger than its hand counterpart); F3 resolved.
+* **My mistake.** At 4436c90 I moved the cusp case in the README to "proved in Lean (CI-checked), faithfulness check
+  pending" on CI alone. CI cannot catch contradictory hypotheses: such a theorem compiles cleanly. The README now
+  says the cusp case stays hand-proved and the first Lean version was vacuous. Rule from now on: a Lean theorem
+  with geometric hypotheses moves a README item only after a satisfiability witness (a concrete instance of its
+  hypotheses, in Lean where feasible) or a referee check that the hypotheses are satisfiable.
+
 ## 2026-12-14 16:45Z (L33 9cd76e5 merged): the parent-cusp case of the sector lemma is in Lean
 
 * L33 9cd76e5 adds `L33.cusp_sectors` and `L33.theta_cusp` (CuspSectors.lean, 500 lines). The sector core is
