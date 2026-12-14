@@ -216,3 +216,16 @@ import L33Topology
 #print axioms L33.pattern_left
 #print axioms L33.pattern_right
 #print axioms L33.pattern_sign
+#print axioms L33.Contact.mu_mul
+#print axioms L33.Contact.mu_eq_inv
+#print axioms L33.Contact.lam_eq
+#print axioms L33.Contact.lam_mem
+#print axioms L33.Contact.Q_left
+#print axioms L33.Contact.Q_right
+#print axioms L33.Contact.Q_node
+#print axioms L33.Contact.lam_ratio
+#print axioms L33.Contact.rho0_eq
+#print axioms L33.Contact.rho0_mem
+#print axioms L33.Contact.unit_rho
+#print axioms L33.Contact.pow_two_mul_ge
+#print axioms L33.Contact.lamY_ne_zero

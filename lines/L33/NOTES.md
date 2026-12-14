@@ -180,25 +180,28 @@ seam statement stay. Each of these is local to one or two fills, or to the seam.
   - Per-fill: the segments are injective and meet only at the corners, since the triangle is nondegenerate (`T(r)`
     is acute, `T_angles`). Its filled hull is the closed triangle, which lies in `hex σ`, since its vertices are
     vertices of `Z` (`children_contacts`).
-  - Pairs: closed triangles of distinct nodes meet only at shared contacts. L11 2.4 proves this for triangles
-    (certificate, Theorem P / Y), and the `T ∩ l = {z}` step is elementary.
+  - Pairs **(b)**: closed triangles of distinct nodes meet only at shared contacts. L11 2.4 proves this for
+    triangles (certificate, Theorem P / Y), and the `T ∩ l = {z}` step is elementary. These are inputs of type
+    (b), not a Lean instance.
   - Seam: Theorem 1.
 
-  The pair statements in this instance rest on L11's certificates, not on a Lean instance. A fully Lean-checked
+  So this instance is Lean-checkable for the per-fill and seam parts only. The pair statements rest on L11's
+  certificates: they stay labelled (b) and are not a Lean instance. A fully Lean-checked
   infinite instance needs (G2) at all depths, i.e. the (b) replay.
 - C¹ tangent hypotheses are not part of this package. They enter only `hfillD_*`, whose witness stays the real
   configuration (R30 sec. 14).
 
 ### 5.4 The cusp-pattern sign input (sign of `Λ_Y`)
 
-L8 already has it in Lean: `lines/L8/SandpileL8/Lambda.lean`.
+L8 already has it in Lean: `lines/L8/SandpileL8/Lambda.lean`. **Now re-proved here** as
+`L33Topology/Lambda.lean` (L8 names kept, `namespace L33.Contact`; see STATUS).
 - `Q_left`, `Q_right`, `Q_node` give `Q(node) = Q(root) τ^{2(#right − #left)}`.
 - `lam_ratio`: `Λ_Y = dX (rτ+1)(1 − Q)`.
 - `rho0_eq`, `rho0_mem`, `unit_rho`, `lamY_ne_zero`.
 
 So the sign of `Λ_Y` at every node, and hence `pattern_sign`'s case (`s s' > 0` or `< 0`), is exact algebra on τ
-already proved in L8. Re-proving `Lambda.lean` at this pin is (a), about 150 lines. Not part of the modelling package;
-can be done before it.
+already proved in L8. Re-proved at this pin ((a), done): about 200 lines including the corner constants
+`lam`, `mu` it needs. Not part of the modelling package.
 
 ### 5.5 Size and order
 
