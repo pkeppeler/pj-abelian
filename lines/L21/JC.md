@@ -1,5 +1,22 @@
 # (JC) junction chain: L21 independent certificate and structure
 
+**STATUS (2026-12-14): line paused.** The authors' Lean formalization (Trellis), with L8's 42 bridge theorems, now
+covers every Annals statement the proof uses (README fd7de31). This re-proof is kept as an independent second route
+and can be resumed if one is wanted. Where L21's items stand:
+- **(JC) [N20]: [proved] given its input table** (secs. 2.52, 2.54, 2.55). Referee R26 PASS (referee_27 sec. 9).
+  One item is only [cert]: unambiguous ownership at junctions (R26's `r27_junction_scope.py`).
+- **c4 = 0 base clauses** (BF, JUN, CEN; secs. 2.41, 2.42, 2.53): [proved] given L23 11.16 FE. JUN also needs the
+  trivial size-2 base. CEN: R22 PASS WITH FIX, applied. L1-L3: R16/R19 checks, applied.
+- **σ mirror relabelling** (sec. 2.38): [proved], R16 PASS.
+- **Off the critical path** (not used by (JC)):
+  - (R1) / (R1-base): [cert to 600] (2.32, 2.35);
+  - (B-F, c4 > 0): open as proof, [cert 808/808 to 600] (2.44);
+  - even-s T4 (R2): Lemma C' [proved], the JC successor [cert to 1500] (2.46-2.49);
+  - reachability (2.50 B): [proved], R21 PASS. It is why those rows are off the path.
+- **Open referee items on L21's sections: none.** The last open item on an input is R27 sec. 11's closing note on
+  L23 11.27, which is L23's.
+- **Work in progress: none.** All scripts are gated and their logs are current, and no background jobs are running.
+
 Statement (L24 LAP.md sec. 8.8). At a junction x (k = 3 point of W of T0), and at the centre when c4 = 0,
 let A be the level-1 subtile owning two squares at x (at the centre: each of T1+ and T1-), y a neighbour
 of x outside T(A), e = y - x. Then some piece P strictly below A on A's tower at x, with x - e in T(P) and
