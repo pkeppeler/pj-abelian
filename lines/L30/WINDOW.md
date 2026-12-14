@@ -495,6 +495,40 @@ The orchestrator's split. (1) How far is L29's proved lower bound u_R below U*? 
   (Lap >= 1 in v terms) subsolutions lose a constant fraction of L^2. Lower barriers need recurrent patterns with
   s < 3, i.e. the generalised Lemma C with LPS pieces and their own gluing (max-of-pieces).
 
+## 11. Least-action repair of the piece barrier (orchestrator's test) [cert at W = 600]
+
+`repair.py` with hsk.c in obstacle mode (HSK_OBSTACLE=1: legal topplings from the obstacle, which give the least
+admissible v >= obstacle by the least action principle; admissibility is checked exactly).
+* Case A: obstacle = the sec. 6 barrier w_r as built. Unowned cells carry the fallback U = 0, i.e. v = g(X).
+* Case B: obstacle = w_r on owned cells only; the residue is left free.
+
+Results at W = 600, r = 5 (r = 5 is the smallest dilation at which the axis point is covered at 600):
+* Case A [cert]: the repaired w' has support depth c(w') = 706 (true c = 409).
+  - The raise covers 166,706 cells, 62% of the box; the maximum raise is 76,173.
+  - At (xc, b/2) in Y0: w' - v = 25,513 = 42.5 L = 0.071 L^2.
+  - At (xc, 0.45 L) in P0: w' - v = 70,808 = 117.8 L = 0.196 L^2.
+  - Readout bound: c <= 671, true 409.
+  - So the repair spreads to Theta(L^2) at the axis, as expected. The axis point had zero error before the repair;
+    the raise reaching it is entirely the effect of the fallback values on the residue.
+* Case B [proved + cert]: the least admissible function above the exact records on their owned cells is v_inf
+  itself, because v_inf is admissible and lies above that obstacle, and nothing admissible lies below v_inf.
+  So the repair is exact: w' - v = 0 everywhere, and the readout gives c <= 409.
+  (Checked at W = 600, r = 0: certified, c(w') = 409.) A filler exists, but it is the least-action solve of the residue,
+  not an explicit construction.
+* W = 3001 (r = 0, axis owned by P0, barrier exact there) was started twice. The first attempt failed on a path
+  bug; the second hit the 2 h background cap and was stopped unfinished. **Not run to completion; no result.**
+
+What this rules out, and what it does not:
+* Ruled out [cert at W = 600]: the explicit filler "fallback U = 0 on the residue, then least-action repair". Its
+  error at the axis is Theta(L^2).
+* Not ruled out: domain-based barriers as such. Case B shows the class contains v_inf itself, so no obstruction
+  exists inside the domain class. The only open question is whether an EXPLICIT residue filler, one that can be written down and analysed for all
+  W, glues within O(L) at the axis. Sec. 10's certified wall applies only to barriers without domains.
+* Mechanism, heuristic: a least admissible majorant of scattered high values is pulled up over a wide region, the way
+  a superharmonic majorant of a point obstacle decays only through the Green's function. So any filler whose residue
+  values are O(L^2) too high pays Theta(L^2) at the axis. A usable filler must be within O(L) of v on the residue
+  itself. That is again the generator problem.
+
 ## 7. Next steps
 1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
    fixed affine/defect correction that can be added exactly.
@@ -512,4 +546,5 @@ The orchestrator's split. (1) How far is L29's proved lower bound u_R below U*? 
 * `piece_barrier.py`: sec. 6 (needs L29's piece json + owner npz and v<W>.bin from hs.c).
 * `rung_check.py`: sec. 8 (needs lines/L16/cW.tsv; optional --dump W:v.bin for widths outside the table).
 * `global_records.py`: sec. 10 (2) and (1); `single_piece_lp.py W H y0 U*(p0) Kp`: sec. 10 (3), exact LP dual.
+* `repair.py`: sec. 11 (needs a barrier saved by piece_barrier.py and hsk.c built from this directory).
 * `fold_check.py`: sec. 5 (no args: W = 3..149 by itself).

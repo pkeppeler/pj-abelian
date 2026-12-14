@@ -92,4 +92,5 @@ for r in rs:
           f'of which next to an unowned cell: {int((bad & touch).sum())}; min(w-U*)={int(exc.min())}, '
           f'cells with w<U*: {int((exc < 0).sum())}; axis: w-v = {vax - vtrue}; readout c <= {y1 - 1 + k} (true {c})'
           + ('  [VALID upper barrier]' if nb == 0 else ''), flush=True)
-    if len(sys.argv) > 5: np.save(sys.argv[5].replace('.npy', f'_r{r}.npy'), bad)
+    if len(sys.argv) > 5:
+        np.save(sys.argv[5].replace('.npy', f'_r{r}.npy'), bad); np.save(sys.argv[5].replace('.npy', f'_w_r{r}.npy'), w)
