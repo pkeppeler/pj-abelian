@@ -1842,3 +1842,85 @@ as "contact identification". Accurate.
 | 3. wiring | A.4 enters only under `s s' < 0`; `s, s' ≠ 0` from `lamY_ne_zero` under hypotheses that hold on every unit-interval tree (`unit_rho`) |
 | 4. STATUS | states the contact identification and its use by the witness |
 | build | local de72397 green, 234/234 standard axioms; CI 49375207445 unconfirmed |
+
+## 19. L33 dd57731: sec. 18 fixes; A.8 for the built step graphs
+
+Head dd57731 is three commits on de72397 (merged at a83007c): 72077c5 (PackageBall.lean), b01856b (NOTES only; not
+read), and dd57731 (the fixes).
+
+**Build.** I rebuilt dd57731 locally from source: `lake build` passed (10999 jobs). `AxiomCheck.lean` prints 244
+lines, all `[propext, Classical.choice, Quot.sound]` (analysis/referee_31/l33_dd57731_build.log,
+l33_dd57731_axioms.txt). CI run 49378155042 was `in_progress` when I checked, so CI is **unconfirmed**.
+
+Script: analysis/referee_31/witness_check_sec19.py, using the helper qtau.py. Expected output: 5 PASS lines, then
+`ALL SEC19 CHECKS PASS`.
+
+### 19.1 The sec. 18 fixes (dd57731)
+
+**The dropped fields are proved, with exactly the old statements.**
+
+| dropped field | old statement | new theorem | same statement? |
+|---|---|---|---|
+| `WFillPairs.wall` | `∀ a, Disjoint (Fl.arc a) (wseg root)` | `warc_off_wseg (hroot) (hc : WFillLPS root Fl) (a) : Disjoint (Fl.arc a) (wseg root)` (PackageWall.lean:78) | yes; the new premises are `Valid root` and `WFillLPS`, which every use already has |
+| `QPairs.wallB1` | `∀ k k' a a', k ≠ k' → Disjoint ((Q.WF k).arc a) ((Q.WF k').arc a')` | `wallB1 hq wc k k' a a' h` (PackageStep.lean:138) | yes; premises `QUnits`, `WFillLPS` |
+| `QPairs.wallOffWall` | `∀ k a, Disjoint ((Q.WF k).arc a) (wallAll Q)` | `wallOffWall wc hW k a` (:152) | yes; premises `WFillLPS`, `Valid (W k)` |
+
+The proofs are the ones I suggested:
+* `warc_im_pos` (:69): `whex_strip` gives `im ≥ Dw/3 > 0`, and `wseg`, `wallAll` are subsets of `{im = 0}`.
+* `warc_re` (:132): `subtree_strip` puts unit `k`'s arcs in the open strip `(w_{a,k}, w_{b,k})`.
+* `W_order` (:123): `w_{b,k+m+1} ≤ w_{a,k}` by `adjW` and `Valid`. Different units therefore have disjoint open
+  strips.
+
+None of these assumes anything beyond `WFillLPS.hex` and `QUnits`.
+
+**Every former use goes through the theorems.** The three fields no longer exist, so any leftover use would fail to
+compile. The build passes, and `git grep` finds no `hb.wall`, `hp.wallB1` or `hp.wallOffWall`. The call sites are
+`wchain_isArc` (`hqγ` via `warc_off_wseg`), `Mat_inter` (two `wallB1` uses), `Mat_off` (two `wallOffWall` uses),
+`stepE_meet` and `stepV_inj` (which now take `hq`, `wc`). The trust base shrinks by three fields, as STATUS says.
+
+**Relabels.**
+* `QUnits.zid` now reads "(a), exact algebra ... exact in `Q(τ)` (R30 sec. 18) ... (L10 Thm 2 + Thm 3 / 6.6). To
+  discharge from L8's closed form, with A.7". Correct.
+* `FillPairs` / `WFillPairs` `meet` now read "(b) + LPS + hand ... **not pure (b)** ... the N 9.2 strict-convexity
+  step, which is LPS (strict convexity of the arcs) plus our hand argument, not a certificate". Correct.
+* `hYO` now reads: "`stepGraph_v0`: vertex 0 of every step graph is `0`. **`hYO` is not yet discharged**: it needs
+  `G₀.v 0 = 0`". Correct.
+
+### 19.2 A.8 for the built step graphs (72077c5, PackageBall.lean)
+
+**`stepGraph_ball`** (:62) proves `(stepGraph k).EU {0,…,5} ⊆ closedBall 0 (epsY k)`, with
+`epsY k = 2 S_ξ(n+1) + (259/60)(dX + dY)(U k) + 3 w_{n+1}` (:27). I checked each piece of `R_{n+1}`'s boundary:
+
+| edge | bound used | ≤ `epsY`? |
+|---|---|---|
+| wall `[0, w_n]`, `[w_n, w_{n+1}]` | `‖p‖ ≤ ξ ≤ w_{n+1}` | yes |
+| `Γ^W_{Y_{n+1}}(n)` (wall chain `true` of `W k`, closure point `(w_{n+1}, 0)` included) | `g3_ball_wall` about `(w_n, 0)`: `‖p‖ ≤ w_n + (99/35)(w_{n+1} - w_n) ≤ (99/35) w_{n+1} ≤ 3 w_{n+1}` (`w_n ≥ 0`, `99/35 > 1`) | yes |
+| `Γ^S_{Y_{n+1}}(n)` (seam chain `true` of `U k`, closure point `S(n+1)` in `seamRect`) | `Frame.g3_ball` about `S(n)`, radius `(259/60)(dX + dY)`; `‖S(n)‖ ≤ 2 S_ξ(n) ≤ 2 S_ξ(n+1)` (`S_norm`, :55) | yes |
+| seam over `[S(n), S(n+1)]` and `[0, S(n)]` | `‖p‖ ≤ ξ + f ξ ≤ 2ξ ≤ 2 S_ξ(n+1)` (`seam_norm`, :41, using `0 ≤ f` from (E3)/`f0`, and `f ξ ≤ ξ`) | yes |
+
+The bound is correct, and it is the step-graph form of N 11.3 Step 3: the wall segment plus the chains, sized by the
+unit's increments.
+
+**Shape.** It is exactly lemmaG's `hYball` shape, `(GY k).EU {0,1,2,3,4,5} ⊆ closedBall (G₀.v 0) (εY k)`, with
+centre `0`. As with `hYO`, it matches once `G₀.v 0 = 0`. On the real configuration, `epsY k = λ^k A + μ^k B` with
+`A, B > 0` (exact in `Q(τ)`, script 3-4). So `0 < epsY k ≤ (A + B) λ^k`, with `A + B ≈ 5.03`, consistent with the
+sec. 15 radius `(1 + 259/60) λ^k ≈ 5.32 λ^k`.
+
+**`QSeamBound.fle`** (:23): `∀ ξ, 0 ≤ ξ → ξ ≤ S_ξ(0) → f ξ ≤ ξ`.
+* Faithful. On the seam, `ξ = S_ξ = (X + Y)/2` and `f(ξ) = S_η = (X - Y)/2` (N 11.1 (E3): "S_eta = (X - Y)/2"), so
+  `f ξ ≤ ξ` iff `Y ≥ 0`.
+* Satisfiable on the real configuration: `Y > 0` on the seam (`Y0 > 0`, script 2), and `f(0) = 0` at the corner.
+* Labelled (a) with source (E3). Correct, and no stronger than (E3). In fact it is weaker: (E3) gives `S_η ≤ X/2`.
+
+**`epsY_tendsto`** (:132) has hypotheses `hS : S_ξ(n+1) → 0`, `hD : dX + dY → 0`, `hw : w_{n+1} → 0`, nothing else.
+The proof is limit arithmetic only (`const_mul`, `add`). So it uses only the A.7 decay facts, stated as hypotheses.
+They hold on the real configuration (`λ^k`, `μ^k` with `0 < μ < λ < 1`, script 1). STATUS labels them A.7 (L8 closed
+form, pending). Correct.
+
+### 19.3 Summary
+
+| item | verdict |
+|---|---|
+| 1. sec. 18 fixes | `warc_off_wseg`, `wallB1`, `wallOffWall` prove exactly the dropped field statements from `WFillLPS.hex` + `whex_strip` / `subtree_strip` + `adjW`; all former uses go through them (fields gone, build green); `zid` (a), `FillPairs.meet` "(b) + LPS + hand" and the `hYO` status read correctly |
+| 2. A.8 for step graphs | `stepGraph_ball` correct (each edge bounded as tabulated); shape is `hYball` with centre `0` (matches once `G₀.v 0 = 0`); `QSeamBound.fle` faithful to (E3), satisfiable, (a); `epsY_tendsto` uses only the A.7 decay hypotheses; on the real configuration `epsY k ≤ 5.04 λ^k` (exact positivity of the two modes) |
+| build | local dd57731 green, 244/244 standard axioms; CI 49378155042 unconfirmed |

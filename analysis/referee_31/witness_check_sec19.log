@@ -1,0 +1,7 @@
+PASS 1 0 < mu < lam < 1
+PASS 2 X0 > 0, Y0 > 0 (so fle: S_eta <= S_xi on the seam)
+PASS 3 epsY = lam^k A + mu^k B with A > 0, B > 0
+PASS 4 decomposition agrees with the definition at k = 0 (exact)
+PASS 5 w_0 = (tau X0 - Y0/tau)/2 = 1/2 exactly (E1), consistent with the closed forms
+     A + B (the constant C in epsY k <= C lam^k) ~ 5.032920
+ALL SEC19 CHECKS PASS
