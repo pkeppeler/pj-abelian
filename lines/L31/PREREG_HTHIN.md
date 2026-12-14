@@ -28,3 +28,29 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
   the same band (rows 376..379) and the same v_inf patch. So there is effectively one independent thin event. The fat
   side (25 cases, 24 widths) is the informative half: no fat refutation fits in one patch.
 * Fat h in this population: 10..208 (median 48).
+
+## Part 2: stronger test (pre-registered before any run; orchestrator's terms)
+
+* Target: at least 5 independent thin events (h <= 3) at W >= 1000. Counted conservatively as one event per width
+  (two thin candidates at one width count once).
+* Search order, fixed now: `logs/hthin2_order.txt`, all W >= 1000 from the earlier above-truth scan that are not in
+  `logs/hthin_cases.txt`, with their yd = 0 candidates. First the 92 widths whose true defect gap (b - yd)/b >= 0.2
+  (every thin case seen so far had this), in increasing W; then the other 93, in increasing W.
+* Procedure: `hthin2_run.py`. Per width: v_inf by hs.c `scale` from the certified W = 1000 seed (certified as usual);
+  band h for every candidate; each thin case is segmented and gets the one-patch verdict of part 1 (largest component
+  of B_h in one segmented v_inf patch, unsegmented share < 10%).
+* Stop: at 5 independent thin events, or when the hs.c time (the `scale` runs, timed) reaches 4 h.
+* Criterion: H_thin fails if any thin event needs more than one patch. If the budget runs out short of 5, the number
+  found is reported as falling short.
+* Log: `logs/hthin2.log`.
+
+## Part 2 result so far: H_thin FAILS (first new thin event)
+
+* W = 1036, candidate (194, 0, 706): h = 2; B_h = 202 cells, rows 195..196, columns 468..569, no unsegmented cells.
+  It meets 2 segmented v_inf patches: 200 cells in one, 2 cells in another (row 196, columns 518..519, the two
+  centre columns x = W/2, W/2 + 1). By the pre-registered criterion (all segmented cells in one patch) this thin
+  event is multi-patch, so H_thin fails.
+* Not counted, only noted: the 2 extra cells sit exactly on the mirror axis, so the failure may be a seam artefact of
+  the segmentation. Any reformulation that excludes the axis would be a new hypothesis and needs its own
+  pre-registration.
+* The run continues to the pre-registered stop, for descriptive data; the verdict above does not change.
