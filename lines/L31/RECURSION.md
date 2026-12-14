@@ -770,6 +770,82 @@ piece).
 * The below-cell is the cell that makes the Y0-Y1 and Y0-P0 contacts (sec. 2.3). So yd, like everything else, is set
   by the contact network.
 
+### 2.8 The top step, consolidated: why wrong survivors fail, and what decides thin vs fat
+
+This section collects the material spread across 2.7 into one argument, labelled as it goes. Notation:
+- v = v_inf, the truth, with (b, yd, pd, c), and xc = W/2 + 1 (W even).
+- A wrong survivor has candidate (b - 1, 0, c'), i.e. no Y defect, and u is its completion: the candidate's axis
+  column (from L16's n_j pattern) plus the least fill of the half strip.
+- D = u - v. A set A is removable from u iff u >= 1 on A and slack = 1 - Lap u >= the number of neighbours outside A
+  at every cell of A.
+
+1. Why u must be refuted globally [proved + cert].
+   - Every passing completion is >= v. The least passing axis column is the truth (proved). It is checked
+     95/95 on even W in 60..600 [cert].
+   - A wrong survivor that passes is excluded only because it is not least, i.e. by a removable set of u. The top
+     level set of D is always removable [proved].
+   - Local laws cannot do this. The all-W theorem (2.4c) [proved, sympy] leaves one free integer per mirror level.
+2. The axis trapezoid [proved identity].
+   - On the axis both columns are built from n_j, so dyy D = n_j(cand) - n_j(true): +1 at yd, -1 at b, -1 at
+     pd_cand, +1 at pd_true. The identity pd_cand = pd_true - (b - yd) holds.
+   - So D on the axis is 0 up to yd, rises +1 per row to b, is flat on [b, pd_cand], then falls -1 per row. Its
+     maximum is b - yd when pd_cand >= b.
+   - Checked at W = 1716 and 1268 (plateau rows and height equal to the computed ones).
+3. Bookkeeping off the axis [proved identity].
+   - Where v has no defect row in a window of a column, dyy D = n_u - n_v row by row.
+   - Inside v's central Y0 piece v has n = 2. So each row where u has n = 1 (a deficit row) lowers the vertical
+     slope of D by 1.
+   - Starting from slope +1 below b: two deficit rows at (b, b + 1) give a roof (slope -1 above); one gives a
+     plateau (slope 0).
+4. The strip lemma [proved].
+   - A two-row strip S is removable iff u >= 1 on S, Lap u <= 0 at its interior cells and Lap u <= -1 at its two
+     end cells.
+5. The conditional thin theorem [proved, given its hypothesis].
+   - Hypothesis: on rows b, b + 1 over a run of columns x0..x1, v is in the central Y0 piece (Lap v = 1), u has
+     a double deficit row (Lap u = 0), u >= 1, and the end cells have Lap u <= -1.
+   - Then by 4 the strip is removable. So the band test (rows [b' - h, b' + h], b' = b - 1 the candidate's own b)
+     refutes u at h = 2, and the refutation lies inside one piece, Y0, by construction.
+   - What is not proved is the hypothesis itself. That is the open "why" below.
+6. Measured: double vs single deficit row [measured, `offaxis_nj.py`, 3 widths x columns xc-20, xc-60].
+   - Thin (W = 1716, 2254): u has n = (1, 1) on (b, b + 1).
+   - Fat (W = 1268): u has n = (1, 2).
+   - The split is already present 5 columns from the axis. The axis plateau length pd_cand - b does not decide it
+     (2254 thin with 373 rows, 1268 fat with 158).
+   - Thin = the hypothesis of 5 holds on the run. Fat = some interior cell has slack 0 and the refutation needs
+     more rows (h from 4 to 251 on the table).
+7. Pre-registered outcomes (PREREG_HTHIN.md).
+   - H_thin (part 1): supported, 2/0/0/25, but both thin cases are one event (W = 2008).
+   - H_thin by patch labels (part 2): FAIL as scored. Both failures were tie-cell artefacts (axischeck); the
+     score stands as recorded.
+   - H_thin' exact formula (part 3): SHORT. 3 of the 8 target thin widths in the 4 h wall (1716, 1892, 1930).
+     All 3 are single-formula, against 0/39 fat.
+   - Size control (part 4): 0/20 same-shape windows beside B are single-formula. So B is the two-row slice of
+     central Y0, not a generic small strip.
+   - Column prediction (part 5): FAIL 0/2 (W = 2254, 2448). B is a centred proper sub-interval of central Y0,
+     not its full column range. The run was stopped by hand once the result was decided.
+8. Negative: the choice is not local for u-free frames [cert window solves, measured reading; `localwindow.py`].
+   - Window: columns xc-R..xc-1 by rows b-R..b+R, with the candidate's axis column on its axis side.
+   - Frame v_inf gives the double row at every large R and is wrong for 1268 at every R <= 200. Frame "v +
+     trapezoid sideways" gives the single row and is wrong for 2254 at every R <= 400. The control frame u
+     reproduces u exactly.
+   - So what decides it is D on the frame, i.e. how far off the axis the excess survives. That is a property of
+     the whole fill. This is evidence of non-locality for these frames, not a proof that no local rule exists.
+
+What the c(W) recursion can and cannot take from this.
+- Can:
+  - At the top step the survivors are decided by global minimality. The exact selector "least passing axis
+    column" [proved] costs Theta(W^2).
+  - Thin refutations are single-piece events (5) whose cause is a double deficit row in Y0. When they happen,
+    the decision is visible in two rows.
+  - c = 2W + 2a1 + b1 [proved from R1 + R2] holds at every level, so only the free integers matter.
+- Cannot:
+  - Nothing here computes the free integer at the top step in polylog time.
+  - Thin vs fat, and B's extent, depend on D on a frame of size of order b.
+  - The fat refutations meet 4-15 substantial pieces at band height up to about 0.1 W.
+  - So a polylog recursion would need a cheap surrogate for the fill's off-axis decay of D, and none has been
+    found. Every u-free proxy tried so far fails on 1 of 2 or 3 widths: the Y0 column range, v's Y/P transition
+    row, the plateau length, and the two local frames.
+
 ## 3. Recursion tests
 
 ### 3.1 Linear correlation with W' = round(lambda W) [measured, W 300..1210]
