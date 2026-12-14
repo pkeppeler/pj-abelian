@@ -1,0 +1,27 @@
+U* loaded from lines/L1/data/w7801_h11702.q.2bit.xz shape (5851, 3901)
+== (C) control: true-environment local solve on the 3 largest passing tangency patches at 7801
+  id=668 A=(37/40,43/40,-29/40) cells=4725 iters=732  L_U* == U* on Omega: True
+  id=662 A=(1,1,-7/11) cells=3880 iters=345  L_U* == U* on Omega: True
+  id=500 A=(19/18,17/18,-13/18) cells=3847 iters=683  L_U* == U* on Omega: True
+== id=936 A=(25/24,23/24,-19/24) det=288 cells=3000
+  (T) true environment: L_U* == U* on Omega: True (cells differing 0, iters 378) -> O1 boundary layer
+  (M) mutant Lap<=2, true environment: L != U* on Omega: True (cells differing 2995)
+  best phase: beta=(0,0) gamma=0 sym=((1, 0), (0, 1)) shift=(-283,-276) interior mismatches=6 (deep: 0)
+  (R) mismatch residues 2, of which seen at deep cells: 0 -> True; residues seen at deep cells 266 / 288
+  u'' fit on 1753 deep cells exact: True (coef ['0', '0', '-2533', '-2764', '2322441'])
+  (P) periodic environment: L_u'' == u'' on Omega: True (cells differing 0, iters 380)
+  (N) L_U* vs L_u'' differ on 3 Omega cells (u'' vs U* differ on 3 Omega cells) -> True
+  U* - u'' on Omega, nonzero (distance, sign): count [((1, 1), 3)] ; max |diff| 1
+== id=916 A=(35/26,17/26,-27/52) det=208 cells=1831
+  (T) true environment: L_U* == U* on Omega: True (cells differing 0, iters 167) -> O1 boundary layer
+  (M) mutant Lap<=2, true environment: L != U* on Omega: True (cells differing 1822)
+  best phase: beta=(0,0) gamma=0 sym=((1, 0), (0, 1)) shift=(-207,-206) interior mismatches=28 (deep: 0)
+  (R) mismatch residues 7, of which seen at deep cells: 0 -> True; residues seen at deep cells 164 / 208
+  u'' fit on 712 deep cells exact: True (coef ['0', '0', '-3776', '-2474', '3206973'])
+  (P) periodic environment: L_u'' == u'' on Omega: True (cells differing 0, iters 176)
+  (N) L_U* vs L_u'' differ on 16 Omega cells (u'' vs U* differ on 16 Omega cells) -> True
+  U* - u'' on Omega, nonzero (distance, sign): count [((1, 1), 12), ((2, 1), 4)] ; max |diff| 1
+== gates: (C) True  (M) True  (N) True
+# GATES PASS
+# id=936 (T) O1  (P) True  (R) True
+# id=916 (T) O1  (P) True  (R) True
