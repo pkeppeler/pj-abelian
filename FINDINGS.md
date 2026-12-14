@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 13:50Z (L8 3c09a7a, CI 49285827880 green 4/4): L11 4.5 cross-family contacts as a conditional theorem
+
+lines/L8/SandpileL8/XFamAsm.lean: crossFamily_contacts (n >= 1) and crossFamily_contacts0 (n = 0) prove, for arbitrary
+contact sets, CY n CW subset {z}, CY n CW' empty, CL n CP subset {z_P}, CP n CL' empty, from named hypotheses (fields of
+CrossHyp: tree nesting yTree/wTree/pTree/lTree, yAbove, wall heights, wRootOff, pRight/lLeft; CrossHyp0 adds yTree0 and
+wInRoot). Standard three axioms (AxiomCheckYT0). lines/L8/STATUS.md maps each field to its L11 source. So the inference
+in L11 4.5 is machine-checked; the hypotheses stay where they were (L11 certificates and hand proofs). Merged by exact
+SHA on green CI. The docs-only follow-ups 71db845 and b0716c0 wait for their own runs.
+
 ## 2026-12-14 13:28Z (librarian 37824df; orchestrator check): prior art from another Claude-agent project
 
 The librarian found rooikappie/abelian-sandpile-identity (teams of Claude agents, 23 to 29 November 2026, maintainer
