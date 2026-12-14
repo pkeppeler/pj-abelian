@@ -1067,3 +1067,47 @@ the LPS wall contacts is the wall contact identification, `wall_contact` / `wall
 
 Witness: the real wall configuration (LPS wall fills, L11 wall certificates), as for `wall_concat_arc_chain`.
 AxiomCheck: 5 entries added (223 total).
+
+## Modelling package, step 4 (iii): the Lemma G step graphs, Y side (`PackageStep.lean`)
+
+Unit data `QData`: seam unit roots `U k : St` (frame `F`), top-wall unit roots `W k : WSt`, seam and wall fill
+families `SF k`, `WF k`, one seam function `f`; step `k` is `n = -(k+1)`.
+
+**`stepGraph … k : PlaneGraph LemmaGStep.src LemmaGStep.tgt`**, built: vertices `corner = 0`, `(w_n, 0) = wA (W k)`,
+`(w_{n+1}, 0) = wB (W k)`, `z_{n,n+1} = F.zf (U k)`, `S(n+1) = Sb (U k)`, `S(n) = S (U k)`, `z_{n-1,n} = F.zf (U (k+1))`.
+Edges: `E0`, `E1` wall segments `[0, w_n]`, `[w_n, w_{n+1}]`; `E2 = Γ^W_{Y_{n+1}}(n)` (`wchainSet true []` of `W k`);
+`E3 = Γ^S_{Y_{n+1}}(n)` (`chainSet true []` of `U k`); `E4`, `E5` the seam over `[S(n), S(n+1)]` and `[0, S(n)]`;
+`E6` cut (a) (`chainSet false []` of `U k`); `E7` cut (b) (`wchainSet false []` of `W k`); `E8`, `E9` cut (c)
+(`chainSet true []` of `U (k+1)`, `wchainSet true []` of `W (k+1)`).
+- `arc`: `stepE_arc` (`chain_isArc`, `wchain_isArc`, `isArc_graph`, `isArc_seg`).
+- `meet`: `stepE_meet`. Each edge is chain arcs (`arcPart`, tree `tr i`) plus a base part on the seam or the wall
+  (`basePart`, `stepE_decomp`). Same tree, opposite directions: only the root contact (`same_tree`, from the per-unit
+  Props). Different trees: `Mat_inter` (the `QPairs` fields below). Arcs vs bases: `Mat_off`. Bases: `base_meet`
+  (intervals along `ξ` on the seam or the wall; seam against wall only at the corner by (E3)). The finite tables
+  (`tr`, `bk`, `blo`, `bhi`, `tv_shared`, `base_pairs`, `base_cross`) are checked by `decide`.
+- `v_inj`: `stepV_inj`.
+- **`stepGraph_match`** (`hYmatch` as a theorem): `(stepGraph (k+1)).EU {0,…,5} = (stepGraph k).EU {0, 5, 8, 9}`.
+  `stepGraph_v0` (`hYO`): vertex 0 is the corner.
+
+Inputs, as named Props (plus the per-unit `FillLPS`, `FillPairs`, `SeamInput`, `WFillLPS`, `WFillPairs`):
+
+| Prop / field | tag | statement | source |
+|---|---|---|---|
+| `QUnits.adjS`, `.adjW` | A.7 | `Sb (U (k+1)) = S (U k)`, `wb (W (k+1)) = wa (W k)` (consecutive units share `S(n)`, `(w_n, 0)`) | A.7, L8 closed form `X_n = X0 λ^n` (pending) |
+| `QUnits.zid` | contact identification | `wz (W k) = F.zf (U k)`: seam-Y and top-wall families have the same contact `z^Y_{n,n+1}` | N 11.1 (B4): "both families use the same circles for `Y_n`, `Y_{n+1}`" |
+| `QUnits.hU`, `.hW`, `.wpos`, `.Spos`, `.sf` | (a) | valid units, `w_n > 0`, `S_ξ(n) > 0`, one seam `f` | 6.6, L10 Thm 1 |
+| `QUnits.cont`, `.f0`, `.E3` | (a) | `f` continuous on `[0, S_ξ(0)]`, `f 0 = 0`, `f > 0` on `(0, S_ξ(0)]` | L10 Thm 1, (E3) |
+| `QPairs.gammaY` | (b) | seam fills of different units are disjoint | (gamma_Y), N 11.2 / L11 |
+| `QPairs.wallB1` | (b) | wall fills of different units are disjoint | (B1): disjoint open strips |
+| `QPairs.alphaSame` | (b) | seam and wall fills of one unit meet only at `z_{n,n+1}` | (alpha_Y) with N 9.2 |
+| `QPairs.alphaDiff` | (b) | seam and wall fills of different units are disjoint | (alpha_Y), N 11.2 |
+| `QPairs.seamOffWall` | (b) | seam fills miss the top wall | (E3), (beta3) |
+| `QPairs.wallOffSeam` | (b) | wall fills miss the seam | (beta3), (B1) |
+| `QPairs.seamOffSeam` | (b) | seam fills miss the whole seam | (G2c-side)(2), L10 (G2) |
+| `QPairs.wallOffWall` | (b) | wall fills miss the whole top wall | (B1) (`η ≥ Dw/3`) |
+
+Not yet: the `StepHyps` placements (`ha`, `hb`, `hc`, and `strip` via `strip_of_B1`) stay inputs; the P side (left wall
+by `swapH`, `frameP`), `G₀` with `hY0match`/`hP0match`, `hYball`/`hPball` (A.8) and `hQ` are step 4 (iv).
+
+Witness: the real configuration (LPS fills of the four families per unit, L11's certificates for the pair Props, L10
+Theorem 1 and (E3) for the seam, and the unit structure of 6.6 / A.7). AxiomCheck: 11 entries added (234 total).

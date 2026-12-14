@@ -258,3 +258,14 @@ import L33Topology
 #print axioms L33.Pkg.wqpt_mem_wseg
 #print axioms L33.Pkg.wchainSet_cons
 #print axioms L33.Pkg.wchain_isArc
+#print axioms L33.Pkg.Sb_U_le
+#print axioms L33.Pkg.wb_W_le
+#print axioms L33.Pkg.stepE_arc
+#print axioms L33.Pkg.stepE_decomp
+#print axioms L33.Pkg.same_tree
+#print axioms L33.Pkg.Mat_inter
+#print axioms L33.Pkg.Mat_off
+#print axioms L33.Pkg.base_meet
+#print axioms L33.Pkg.stepE_meet
+#print axioms L33.Pkg.stepV_inj
+#print axioms L33.Pkg.stepGraph_match
