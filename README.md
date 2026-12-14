@@ -570,7 +570,8 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 * Our literature sweeps searched papers and the papers citing them, but not code repositories or the authors'
   own pages. They missed Trellis, the authors' complete Lean formalization of the Annals paper. We learned of it
   only when the authors replied to an email, by which time several lines had spent a day re-proving lemmas that
-  Trellis proves. The search protocol now also covers code, formalization libraries and author pages.
+  Trellis proves. The search protocol ([`docs/library/PROTOCOL.md`](docs/library/PROTOCOL.md)) now also covers
+  code, formalization libraries and author pages, and asks of every cited result whether it has been formalized.
 * I suggested the doubling seed of our solver might be new. A 2026 blog post had already published it.
 
 ---
