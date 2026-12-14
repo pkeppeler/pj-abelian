@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 01:29Z (orchestrator): 28800 rerun restarted; README picture NOT swapped
+
+- The scheduled 01:28Z check found my independent 28800 x 43200 rerun had never finished. The container restart at about 23:55Z killed it during the solve. So the README picture stays at the current grid. L14's own certification of 28800 (cap 19625) stands, but it is not yet reproduced by me.
+- Restarted at 01:29Z: seed about 7-11 min, then the solver, which took 8126 s alone in L14's run. It runs detached, with a tracked watcher task keeping the container active. The light rerun queue pauses automatically while it runs, to keep memory free.
+- Lesson recorded: detached jobs die when the session idles for about 5 minutes, because the container is reclaimed. Long jobs now run under a tracked task, and multi-step queues use done-markers so they can resume.
+
 ## 2026-12-14 01:18Z (L32 131df0f, prereg d81be0e): phase mechanism not found; boundary layer is special
 
 - **H_least refuted.** For |P| = 2 Hessians, the two phases are pointwise incomparable in excess over the obstacle at every width (1830, 2124 and 2044 pairs). The pre-registered secondary statistic goes the other way: the realized majority class has the LARGER mean excess, in 39/39 cases. Why the majority phase is realized remains open.
