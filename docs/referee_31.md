@@ -973,3 +973,131 @@ inputs.
 | (b) FillD witness | valid (exact check) |
 | (c) excluded parent-cusp case | correctly excluded, enforced by the hypotheses; `theta_cusp` is Lean, the composition and `s₁`/`s₂` are hand |
 | A-E labels | 2 substantive mislabels (A.4 own claim filed as LPS; A.2 mixes LPS C¹ with own ray data), 1 missing hand step (D.2 parametrisation), 3 minor (A.1/A.3 provenance, B.4, E.3) |
+
+## 13. L33 8091859: group D placements (Placement.lean, PlacementT.lean), ChainC1.lean, A-E relabels
+
+Object: L33 8091859 (commits 776ae30, d295dd9, 8091859 on top of 01727ae).
+
+**Build.** All L33Topology sources at 8091859, on my 499bfb6 base: "Build completed successfully (10959 jobs)".
+`AxiomCheck.lean`: 114 reports, all `[propext, Classical.choice, Quot.sound]` (analysis/referee_31/l33_8091859_build.log,
+l33_8091859_axioms.txt). CI run 49355017011 not consulted.
+
+**The common core** (Placement.lean:25-102), `subset_inside_above/below` and `arc_inside_above/below`.
+* Hypotheses:
+  - `hgraph`: J ∩ box = graph of a continuous f, with values inside the box;
+  - `hside`: every point of J whose ξ is in the box's strip lies on one closed side of the graph, globally in η;
+  - for an arc A: its relative interior misses J, its start point s is in the box, and its points over the strip are
+    on the same closed side.
+* Proof: the far point q is built on the other side inside the box. `hside` makes the ray from q away from the graph
+  miss J (the mirror or original form of `meets_inside_of_graph`, sec. 10-11). A's relative interior has points near
+  s in the box (`relint_meets_open`). They are not on the graph (it is J there), so they are strictly on J's side,
+  hence inside.
+* "Above" = J ⊆ {f ≤ im} uses `meets_inside_of_graph_mirror` (q below, downward ray); "below" uses the original.
+  The orientations match the sec. 10/11 convention.
+* Vertical graphs (walls, axis) go through `swapH` (ξ ↔ η, an isometric homeomorphism), with
+  `swapH_image_inside : swapH '' inside J = inside (swapH '' J)`. That is the conj-transport lemma requested in
+  sec. 10, in its swap form.
+
+`hside` replaces `meets_inside_of_graph`'s ray hypothesis by a cleaner, still global, condition. In every use below it
+is a global fact in the hand proof as well (a whole side of the seam or wall).
+
+### 13.1 The box at S(m) for `hA12_P` / `hA12_Y` (priority 1): sound; `hgraph` holds at S(m) in the real configuration
+
+* **The J of `hA1`/`hA2` is J_ab = E0 ∪ ... ∪ E5**, as in `lemmaT`: α₁(a), Γ_a^(m), S([a, m]), S([m, b]), Γ_b^(m),
+  α₁(b). It is not the theta-curve J_ab ∪ A1 of the later C3 step. A1, A2 are the arcs being placed (`(e6 G)`,
+  `(e7 G)`, which start at v 4 = S(m)), not parts of J. So the arcs ending at S(m) that the orchestrator asked about
+  (A1, and the theta arcs, which reach S(m) only through the seam pieces) do not enter `hgraph`.
+* **Positive distance.** Γ_a^(m) is the closure of a union of fill arcs, each in a P-side hexagon, so each lies in
+  the open P side at positive distance from the seam ((G2c-side)(2)). Its only accumulation point is S(a) (C1,
+  `concat_arc`). So Γ_a^(m) is compact, meets the seam only at S(a), and misses S(m) (S(m) ≠ S(a) by `v_inj`). The
+  same holds for Γ_b^(m), and α₁(a), α₁(b) lie in the hexagon of fill(a, m, b). So d := dist(S(m), E0 ∪ E1 ∪ E4 ∪
+  E5) > 0. N 7.4 (iii) says this itself: "near S(m) the curve J_ab is the seam alone (the Gammas stay at positive
+  distance from S(m))" (N l. 563-564).
+* **Graph.** By Theorem 1 (d) the seam is the graph of a 1-Lipschitz f over [0, 1/2], with ξ(S(a)) < ξ(S(m)) <
+  ξ(S(b)). Take a box of half-width w and half-height 2w with 2√5 w < d and [ξ(S(m)) ± w] ⊂ (ξ(S(a)), ξ(S(b))).
+  Then J_ab ∩ box = seam ∩ box = graph of f over the strip, and f stays within the box height (Lipschitz). So
+  **`hgraph` is true at S(m)**. STATUS's argument (l. 303-318) is this one; the only implicit point is height > width
+  for the Lipschitz bound, which its step 3 covers by choosing the η-range.
+* **Side conditions.** `hside` (J_ab over the strip in {f ≤ η}): true, since J_ab ⊆ closed P side ((G2c-side)(2), seam
+  on the graph). `h6`, `h7` (A1, A2 over the strip in {f ≤ η}): true for the same reason (A1, A2 are chains of P-side
+  fills plus S(m)). The Y-side forms have the opposite inequality, since the Y side is {η ≤ f}.
+* **Why NOTES used S(c), c ≠ m.** NOTES needed a point where it could draw the vertical segment and then argued along
+  the seam to reach A1. With J = J_ab, S(m) is such a point, because nothing of J_ab but the seam is near it. The
+  Lean route is a legitimate shortcut, not an inapplicable one.
+* **Control.** At S(a) a Gamma reaches the seam, and `hgraph` fails for every box. witness_check_sec13.py checks
+  exactly this as a negative control on the triangle toy: `hgraph` holds at S(m) and fails at S(a).
+
+### 13.2 The other group D wrappers (priority 2): faithful and satisfiable
+
+Satisfiability: every wrapper below is instantiated on the sec. 9 toys and all its hypotheses and its conclusion are
+checked exactly (analysis/referee_31/witness_check_sec13.py; `hgraph` by clipping every segment of J to the box). All
+pass.
+
+* **`stepHyps_Y` / `stepHyps_P`** (PlacementT.lean:68-128; N 11.3 Step 2 / Step 4). They give `ha`, `hb`, `hc`.
+  - Box 1 at S(n): R_{n+1}'s only piece through S(n) is the seam (E4 ∪ E5). Y_{n+1}'s chains end at z_{n,n+1},
+    S(n+1), (w_{n+1}, 0) and stay away, and the wall is at η = 0 < f(ξ(S(n))) by (E3). Cuts (a) = E6 and the seam half
+    of (c) = E8 leave S(n) on the Y side (resp. P side): (G2c-side)(2).
+  - Box 2 at (w_n, 0) (P: at (0, v_n)): R_{n+1} there is the wall alone, and cut (b) = E7 lies in {η ≥ 0} (P:
+    {ξ ≥ 0}), (B1).
+  - `hc` is obtained from E8 at S(n), not from the wall half at (w_n, 0) as in N 11.3's B1 fix. That is a valid
+    alternative: `hc` is only "meets inside R_{n+1}", and the "enters R'', not G^Y or G_W" part is proved in `step`
+    from `strip`, unchanged. **Faithful.**
+* **`hband_of_wall`** (Step 0). Box at (0, h): ∂Q there is the left wall alone; ∂Q and the line η = h lie in {ξ ≥ 0}.
+  **Faithful** ("weaker", meets).
+* **`hseam_of_axis`** ("the topological half of (E3)"). Box at S(0): the cap C there is the axis ξ = 1/2 alone (E1 ∪
+  E2 meet at S(0)); C and the seam lie in {ξ ≤ 1/2}. The conclusion "the seam meets the inside of C" is `init`'s
+  `hseam`. The rest of (E3) (0 < η < h on the seam, walls met only at the corner) is in `G₀.meet` (group B), and
+  ξ ≤ 1/2 on the seam is Theorem 1. So "weaker" is the right label: the hypothesis is the local picture at S(0), and
+  the analytic content of (E3) stays in group B. **Faithful.**
+* **`hY0_of_region` / `hP0_of_region`** (Step 2 start / Step 4 start). These avoid any local analysis at the cap
+  corners (1/2, 0) and (0, h), where the chains end, and where the wall chain is tangent to the axis. U is the open
+  region between two graphs: {0 < ξ < 1/2, 0 < η < f} for Y; {0 < ξ < 1/2, f < η < h} for P.
+  - U is preconnected (`isPreconnected_between`) and misses C_Y (resp. C_P): its boundary is wall, axis, seam (resp.
+    seam, axis, η = h, left wall).
+  - U meets a box at an interior seam point on the correct side.
+  - The chain meets U by (G2c-side)(2), (B1), (B2), (beta3).
+
+  So U ⊆ inside, and the chain meets the inside. The hypotheses are global properties of explicit regions, all true.
+  **Faithful**, and more robust than a corner argument would be.
+
+### 13.3 `exists_C1_chain` (priority 3): yes, same ray
+
+`C1Start.trans : C1Start γ v → C1Start (γ.trans δ) (2 • v)` (on [0, 1/2], `γ.trans δ` is γ(2t)), and
+`exists_C1_chain`: injective γ with `C1Start γ v`, and an arc R from γ's end meeting `range γ` only at the junction,
+give an injective path with range `range γ ∪ R` and `C1Start (2 • v)`.
+* 2v is a positive multiple of v: the same ray, and the same angle in the `v = ‖v‖ e^{iβ}` form of `theta_*`,
+  `cusp`. In the `k • u` form (`hfillD_cone_*`, `corner_inside_cone`) take k' = 2k > 0.
+* Use for E1 = Γ_a^(m): γ = α₂(a) (`C1Start` from A.2), R = the rest of the chain (an `IsArc` from `concat_isArc` on
+  the shifted sequence). hm holds by `hcons`/`hfar`/`hq` (consecutive arcs share only the junction, later ones are
+  disjoint from α₂(a), and S(a) is on no fill).
+* Use for c₈ = A3 then α₁(b): R = α₁(b) reversed, meeting A3 only at z_mb (A).
+* Theta arcs (chain then seam): apply it twice.
+
+**Answer: yes.** The instantiation (choosing γ, R and proving hm from the C1 hypotheses) is a short composition that is
+not written in Lean, but contains no geometric content. "No longer a hand step" in STATUS D is accurate in substance.
+"Derived in Lean; instantiation routine" would be precise.
+
+### 13.4 A-E relabels (priority 4): match sec. 12
+
+| sec. 12 item | STATUS at 8091859 |
+|---|---|
+| 1: A.4 is ours | A.4 "(ours)", with N l. 949-951, LPS only for strict convexity, test E as a numerical check: **fixed** |
+| 2: A.2 mixes LPS C¹ with our ray data | split into "(external) C¹ at the ends" and "(ours) the ray data, orientation, cusp patterns": **fixed** |
+| 3: provenance of A.1, A.3 | "LPS's own proofs of A.1 and A.3 are incomplete; L12/L13 carry them": **fixed** |
+| 4: chain-arc parametrisation | now `exists_C1_chain` (13.3): **resolved** |
+| 5: B.4 (B1) | "L10 sec. 11.1's own exact algebra (not L11)": **fixed** |
+| 6: E.3 seam pieces | moved out of bookkeeping as "L10 Theorem 1": **fixed** |
+
+New text in D ("All composed in Lean ... down to local geometric inputs"; inputs listed as Theorem 1, (G2c-side)(2),
+(B1), (beta3), (E3)) matches 13.1-13.2. One precision: the "graph picture at one boundary point" also needs the
+positive-distance fact of 13.1. That fact comes from C1 plus (G2c-side)(2) and is not separately listed among D's
+inputs. It belongs there.
+
+### 13.5 Summary
+
+| item | verdict |
+|---|---|
+| 1. box at S(m) (`hA12_P/_Y`) | sound; `hgraph` true at S(m) (J = J_ab; only the seam passes S(m); the rest is at positive distance); negative control at S(a) fails as it should |
+| 2. `stepHyps_Y/_P`, `hband_of_wall`, `hseam_of_axis`, `hY0/hP0_of_region` | faithful; all satisfiable (exact instances); `hc` via S(n) and the region forms are valid alternative routes |
+| 3. `exists_C1_chain` | gives `C1Start` along the same ray (2v); instantiation routine |
+| 4. A-E relabels | all six sec. 12 points fixed; add the positive-distance fact to D's listed inputs |
