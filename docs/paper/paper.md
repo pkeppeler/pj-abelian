@@ -27,9 +27,9 @@ assembly checked only by AI referee sessions. We could not follow some intermedi
 as written (no theorem of that paper is in question); our own replacement proofs are kept as an independent second
 route. The constant comes from a self-similar corner: a seam between two Ford families
 of Apollonian pieces obeys exact local laws on the Farey tree, one shape number survives as the fixed point of an
-explicit contraction, and a centre closure gives $h$. Verified identities up to $28800\times43200$ agree with the closed form;
-we show that the large-grid data pin $h$ only to an interval of width about $4\times10^{-5}$, and that the $W=28800$ cap
-separates the closed form from an older fitted value by one integer.
+explicit contraction, and a centre closure gives $h$. Verified identities up to $33600\times50400$ agree with the closed form;
+read through an empirical offset band, the large-grid caps pin $h$ only to an interval of width about $1.2\times10^{-5}$,
+and the pre-registered $W=28800$ cap separates the closed form from an older fitted value by one integer.
 
 **Contents.** 1 Introduction. 2 Setting and main theorem (with status table). 3 Derivation of the closed form.
 4 The proof: switch height, scaling limit, identification. 5 Evidence. 6 Open problems. Appendix A: proof steps in the cited
@@ -75,9 +75,24 @@ first appears.
 - Kaiser [Kai26] proved that even square grids have a central square of 2s of positive relative size, and left the
   limit open.
 - Melchionna [Mel22] treated the identity on ellipses in the same framework.
+- The rooikappie project [Rooi26] (23 to 29 November 2026, teams of Claude agents, not peer-reviewed), which predates
+  this work, measured three of our constants numerically: the square side, slope 0.416842 over 135 certified sizes up
+  to $n=32768$; the corner ratio $\lambda=0.5200\pm0.0001$, with a computer-verified patch model admitting
+  $\lambda\in[0.51993,0.519996]$; and a "half-strip end zone" $x^*=0.68142\pm0.0001$ on 551 rectangles, which is our cap
+  (their end-zone widths equal our caps on all 548 widths the two datasets share). It derived exact relations among
+  them, $s=1-k$ with $k=(3\lambda-1)/(2(1-\lambda))$, $x^*=(2-s^2)/(2(2-2s+s^2))$ and $x^{*2}+X^2=\tfrac12$ (our
+  $h^2+\beta^2=\tfrac12$), and lists the exact value of $\lambda$ as open; it states no cubic and no switch ratio. Our
+  closed forms satisfy all three relations: the first holds exactly when $\tau$ solves our cubic, the second for every
+  $\tau$ (`analysis/prior_art/rooikappie_check.py`). It also certified square identities up to $32768\times32768$
+  with a warm start of the same kind as ours.
+- The errata-sandpile project [Errata26] (October to November 2026, also by a Claude agent) computed exact square
+  identities for every $N\le320$ and some larger sizes, found a central square of side about $0.417N$, and observed
+  patch Hessians on the band packing.
 
-A search of the 54 arXiv papers citing [LPS-Ann] found no statement of the switch ratio, its cubic, or the cap
-constant. Since [Mar97] was not available to us, the claim is only that we did not find it in what we read.
+So the numerical values of the cap ($h\approx0.6814$), the corner ratio and the square side were known before this
+work. What we have not found elsewhere is the cubic, the closed form of the switch ratio, the proof, and the seed
+taken from the continuum solution. A search of the 54 arXiv papers citing [LPS-Ann] found no statement of the switch
+ratio or its cubic; since [Mar97] was not available to us, the claim is only that we did not find it in what we read.
 
 ### 1.3 Results
 
@@ -102,11 +117,12 @@ statements):
    of Apollonian pieces satisfies a system of exact local laws indexed by the Farey tree; in rotated coordinates one
    shape number survives, the fixed point $\tau$ of an explicit contraction; the corner ratio is
    $\lambda=\tau^2/(\tau^2+\tau+1)$; a centre closure gives $h$.
-5. **Evidence** (Section 5). Verified identities up to $28800\times43200$ agree with the closed form. Of the cap
+5. **Evidence** (Section 5). Verified identities up to $33600\times50400$ agree with the closed form. Of the cap
    predictions written down before the corresponding results were known, all but one were exact and that one was off
    by one row; several were committed after the run had started. We are explicit about what this evidence can and
-   cannot distinguish: the caps at $W=19200$ and 24000 pin $h$ only to an interval of width about $4\times10^{-5}$;
-   the $W=28800$ cap, pre-registered, separates the closed form from an older fitted value by one integer.
+   cannot distinguish: the correctly predicted caps pin $h$ only to an interval of width about $1.2\times10^{-5}$ (about
+   $4\times10^{-5}$ from the caps at $W=19200$ and 24000 alone); the pre-registered $W=28800$ cap separates the closed
+   form from an older fitted value by one integer.
 
 ### 1.4 What this paper does not claim
 
@@ -116,7 +132,7 @@ statements):
 - It does not claim human review. "Refereed" in this paper means checked by a separate Claude session acting as a
   referee (Appendix B). Those sessions can share blind spots with the sessions that wrote the proofs.
 - It does not claim that the numerics single out the cubic. They are consistent with it, and they exclude the main
-  alternative value of one measured parameter, but values of $h$ within about $4\times10^{-5}$ predict the same large-grid caps.
+  alternative value of one measured parameter, but values of $h$ within an interval of width about $1.2\times10^{-5}$ predict the same large-grid caps.
 - It makes no claim about the theorems of [LPS-Ann]: the items in Appendix A are about intermediate steps of proofs.
   We wrote to the authors on 13 Dec 2026; Wesley Pegden replied that there are real issues with the base cases and
   with one aspect of the adjacency rule, and that the authors have a complete Lean formalization of the paper,
@@ -622,7 +638,10 @@ recurrent configuration, so a configuration passing these checks is the identity
 a fast heuristic solver be used safely: it starts from an integer guess $U_0\le U^*$ built from a smoothed, rescaled
 solution at half the width, and topples legally. By least action no cell topples more than $U^*-U_0$ times, so the
 process ends exactly at $e$; an overshooting guess is caught by the burning test (it rejected six during this work).
-Identities have been verified this way on grids up to $28800\times43200$. Brute force at $4800\times7200$ would take an
+Identities have been verified this way on grids up to $33600\times50400$. These have more cells than any other we know
+of ($1.24\times10^9$ and $1.69\times10^9$) but a shorter side than the $32768\times32768$ squares of [Rooi26].
+Seeding from a half-size identity is not new (it is used in [Rooi26] and elsewhere); what we have not found elsewhere
+is a seed taken from the continuum solution. Brute force at $4800\times7200$ would take an
 estimated 17 days; the seeded solver takes 10 minutes.
 
 **Exact $c(W)$.** By Theorem 1 the switch at width $W$ is determined by $c(W)$, which is a half-strip problem with no $H$ in
@@ -663,7 +682,8 @@ run.
 | 16800 | 11449 | 11449 | before run finished |
 | 19200 | 13084 | 13084 | committed 33 minutes after the solver started |
 | 24000 | 16355 | 16355 | committed 13 s after the run was launched; result 85 minutes later |
-| 28800 | 19625 | 19625 | clean: committed before the run |
+| 28800 | 19625 | 19625 | clean: committed about 1.5 hours before the run started |
+| 33600 | 22896 | 22896 | clean: committed 12 s before the run started |
 
 The large-width predictions (L14) use the rule "the unique integer in $h(W+1)+[-0.12,0.93]$", where the band is
 the empirical cap offset range over L1's 34 widths. They therefore test the closed form plus an empirical $O(1)$ offset,
@@ -677,11 +697,15 @@ $$h\in[0.681391,\ 0.681429],\qquad\text{total width } 3.8\times10^{-5},$$
 
 which contains the closed form $h=0.6813971$ and also, for example, $h=0.681425$, the slope of a straight-line fit to
 the ten caps at $W=840,\dots,7200$ that was used before the closed form was known. (Computation: `analysis/h_interval.py`, exact
-rationals; log `analysis/h_interval.log`.) The 28800 run separates these two
-values under the same rule (19625 for the closed form, 19626 for 0.681425); its cap is 19625, as the closed form
-predicts. That is one discriminating integer, consistent with the cubic but not by itself a proof of it.
+rationals.) Using all seven correctly predicted widths from 10800 up, the same rule allows $h\in[0.6813922,0.6814193]$
+up to $W=24000$ (width $2.7\times10^{-5}$), and $h\in[0.6813922,0.6814041]$ (width $1.2\times10^{-5}$) once 28800 is
+added; 33600 adds no further constraint (`analysis/predictions/h_interval.py`). The 28800 run separates the closed
+form from 0.681425 under this rule (19625 versus 19626); its cap is 19625, and at 33600 the cap is 22896, again as the
+closed form predicts (0.681425 gives 22897). These are discriminating integers, consistent with the cubic but not by
+themselves a proof of it. The band is empirical, and the miss at 13200 shows it is slightly too narrow.
 
-So the large-grid caps confirm $h$ to about 6 significant digits, and the 28800 cap excludes the older fit 0.681425. They do not single out the cubic among nearby
+So the large-grid caps confirm $h$ to about 6 significant digits, and the 28800 cap excludes the older fit 0.681425
+under the band rule. They do not single out the cubic among nearby
 algebraic numbers. The evidence specific to the closed form is the derivation itself, and the separately measured
 quantities in Section 5.4, which test other consequences of the same $\tau$.
 
@@ -694,6 +718,8 @@ with fit residual about $10^{-8}$), and extrapolated in $1/L$.
 |---|---|---|---|---|
 | $\beta=S_\eta(0)$ | 0.1889392 | $0.188932\pm0.000038$ (pull $-0.2$) | $W\ge2000$, 22 widths, exact contacts only | `lines/L1/NOTES.md`, `pulls.py` |
 | corner ratio $\lambda$ | 0.5199592 | $0.519987\pm0.00014$ | 12 widths, $W\ge600$ | `lines/L3c/NOTES.md` |
+| corner ratio $\lambda$, **their data** | 0.5199592 | $0.5200\pm0.0001$; model window $[0.51993,0.519996]$ | [Rooi26] | [Rooi26] |
+| square side slope $1-1/\tau$, **their data, out of sample for us** | 0.4168436 | free slope 0.4168424 (differs by $1.2\times10^{-6}$); with the slope fixed, residual trend $-1.2\times10^{-6}$ per unit $n$ | 135 certified squares, $n=1000,\dots,32768$ [Rooi26] | `analysis/prior_art/rooikappie_check.txt` |
 | mode ratio $\mu/\lambda$ | 0.3400714 | $0.3411\pm0.0021$ | same | same |
 | $\tau$ from square grids, as $1/(2x_0)$ | 1.7148059 | $1.71473\pm0.0002$ ($x_0=0.291591\pm0.000031$) | 43 squares, $W=1000,\dots,8000$ | `lines/L5/NOTES.md` |
 | pillar width slope | $-1.1489811$ | $-1.150$, $-1.149$ | $W=600$, 1200 | `lines/L7/derivation.md` sec. 8 |
@@ -898,8 +924,12 @@ Second-hand attributions are marked.
 - [Mar97] O. Marguin, PhD thesis, Université Claude Bernard Lyon 1, 1997. (Not obtained; cited via [LBR02].)
 - [Mel22] A. Melchionna, The sandpile identity element on an ellipse, Discrete Contin. Dyn. Syst. 42 (2022)
   3709-3732. arXiv:2007.05792.
+- [Errata26] ikorfale/errata-sandpile, GitHub repository (October to November 2026), by a Claude agent. Not
+  peer-reviewed.
 - [Pao12] G. Paoletti, Deterministic Abelian Sandpile Models and Patterns, PhD thesis, Univ. Pisa, 2012 (Springer
   Theses, 2014).
+- [Rooi26] rooikappie/abelian-sandpile-identity, GitHub repository (23 to 29 November 2026), teams of Claude agents,
+  maintainer Dirk Lucas; MIT / CC-BY. Not peer-reviewed.
 - [PS13] W. Pegden, C. K. Smart, Convergence of the Abelian sandpile, Duke Math. J. 162 (2013) 627-642.
   arXiv:1105.0111.
 - [PS20] W. Pegden, C. K. Smart, Stability of patterns in the Abelian sandpile, Ann. Henri Poincaré 21 (2020).
