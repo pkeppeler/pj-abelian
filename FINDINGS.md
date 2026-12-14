@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:04Z (L33 93286f2 C2 and 8e0aca6 C3, merged; lean-l33 CI first run green)
+- **CI:** the first lean-l33 run (49312461011, on 72e207b) passed in 16 min. TauCeti and Mathlib were at the
+  pins. `lake exe cache get` worked on the GitHub runner, which the sandbox could not do. The build had 10907
+  jobs; 9 listed theorems gave 9 axiom reports, all [propext, Classical.choice, Quot.sound]; 0 escape hatches.
+  This independently reproduces L33's phase A, theta-curve and C1 claims.
+- **C2 (Lemma T (ii)-(iii), line-reported, CI pending on this merge):** a plane-graph layer `L33.PlaneGraph`
+  (6 vertices, 9 arcs; two distinct edges meet only at common endpoints, the (A)+(G2c) content).
+  `L33.LemmaT.jordan_J` (J_ab is a Jordan curve) and `L33.LemmaT.lemmaT` (inside J_ab is the disjoint union of
+  the insides of J_am, J_mb, F, P and the relative interiors of A1-A3). Hypotheses: hA1, hA2 (A1, A2 meet
+  inside J_ab, discharged from NOTES 9.2's local data by `L33.meets_inside_of_local_sides`); hfillA; hfillD.
+  Proved, not assumed: A2 lies in J' (referee 3a B2's placement) and A3 lies in D. Still a hypothesis:
+  int fill = inside F, which needs (A) "fill compact with frontier F" and is then one TauCeti lemma.
+- **C3 (NOTES 11.4, line-reported, CI pending):** `L33.theta_sectors_A/_B`, `L33.three_sectors`,
+  `L33.theta_faces`. Three arcs that are C^1 at a vertex (a weaker condition, C1Start: a nonzero right
+  derivative at 0 and a derivative continuous at 0+) cut a small disc into three sectors, one per face. The
+  geometric input that a point of int fill lies in the corner's sector comes from (A)/(H-L'), not from C3.
+- L33 reports 22 top theorems, standard axioms, 0 escape hatches. Next: C4 (Lemma G).
+
 ## 2026-12-14 14:52Z (L29 747bd60, merged): 7801 diagnostic attempt 1 failed on a bug; rerun
 - diag_wrong4800.py set H = 3W/2 = 11701, but the stored 7801 identity is at H = 11702. The lookup missed, and
   the script fell back to cell-level brute force for U*, which had not finished after 3 h 10 min. L29 stopped it
