@@ -178,3 +178,50 @@ Question: is a substitution with inflation in K = Q(tau) plausible enough to pay
   passes all four. c never takes the value 2125. So "increments are 0 or 1" (L16 NOTES sec. 5, true on 1..3000) fails
   at 3119, and `lines/L16/build_table.py` line 38, which asserts it, aborts on this pair. For the orchestrator: check
   any argument that assumes u(W) is in {0, 1}.
+
+## 7. Cloud account and spend cap [read on vendor pages 2026-12-14 unless marked]
+
+No session holds a cloud credential. The owner launches from a template written here; the
+instance uses a role limited to its own bucket and terminates itself. (This replaces decision
+Q4; the owner agreed in Q31.) [decided]
+
+Capping, AWS:
+
+- Accounts made through the new sign-up flow ("Sign up for AWS (new)", September 2026, still
+  rolling out) organise resources into projects. On the Paid plan a project can carry a monthly
+  spend limit (minimum $20). At the limit AWS pauses the project and stops its resources; data is
+  kept 90 days. Source: docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html
+- The managed policy on those accounts denies Spot on both plans. Spot needs "advanced
+  features", and activating them removes the spend limit and cannot be reversed. So the choice
+  is capped On-Demand or uncapped Spot.
+  Source: .../accounts/latest/reference/scps-and-rcps-for-projects.html, activate-advanced-features.html
+- Not documented: how quickly the pause follows the limit, whether overshoot is billed, and
+  whether the limit counts usage before or after credits.
+- Free plan: never charged, closes when the $100 to $200 of credits run out or after 6 months.
+  Whether it can launch a 64 GB instance is not verified on a primary page; forum reports say no.
+- Classic accounts have no enforced cap. Budgets data refreshes about three times a day.
+- Region is assigned by country (us-east-2 for a US address).
+- Default quotas: 5 vCPUs On-Demand standard, 5 vCPUs Spot standard, per region. A 2xlarge
+  needs 8, a 4xlarge 16. Approval time for a new account is not documented.
+
+Prices, us-east-2 On-Demand, AWS price list published 2026-12-11:
+
+| instance | vCPU / GB | $/h | 110 h |
+|---|---|---|---|
+| r7i.2xlarge | 8 / 64 | 0.5292 | $58 |
+| r7i.4xlarge | 16 / 128 | 1.0584 | $116 |
+| r8g.2xlarge (ARM) | 8 / 64 | 0.4713 | $52 |
+| r6a.2xlarge | 8 / 64 | 0.4536 | $50 |
+
+gp3 disk $0.08 per GB-month (250 GB for 110 h is about $3). Spot for the same shapes was
+$0.15 to $0.21/h (64 GB) and $0.30 to $0.46/h (128 GB) on a third-party tracker the same day.
+
+Prepaid alternative: Runpod CPU pods, 8 vCPU / 64 GB at $0.44/h, 16 / 128 at $0.88/h. Balance
+is prepaid, billed every 5 minutes, pods stop at $0. A pod without a network volume loses its
+data at that point.
+
+Consequence for phase 1 [extrapolated]: the earlier figure of $20 to $35 assumed Spot. Under a
+spend limit the run is On-Demand: about $55 to $65 on a 64 GB instance for about 110 h, before
+the $100 sign-up credit. Memory on 64 GB: 94,200 (about 36 GB) and 47,000 (about 9 GB) run
+together, then 67,200 (about 19 GB) takes the freed core. The seed for 94,200 (about 33 GB in the
+Python builder) must be built before the solves start.

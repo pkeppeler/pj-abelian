@@ -4,6 +4,110 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:45Z (L34 40a487f; L37 fc26afb; L35 b872f84; L36 eecdcbf; R32 started)
+
+- **L34 stage-2 pre-registration** for the table extension 4301..4800 (committed 20:44:20Z, merged at 80f7370
+  before any stage-2 output was opened). It predicts four things, trained on 200..3800 only: H1, a sum rule;
+  H2, c errors at least 5x fewer than L16's rule P1; H3, a spectral line at f = 0.291102; H4, the step alphabet
+  of b. Exact side facts (checked twice on 1..3800): R = T(c+1) - pdef and MY = T(b) - ydef, with
+  R + MY = g(xc). On 200..3800, the increment of 2 in c occurs exactly where b drops by 2, only at W = 3119.
+- **L37 fc26afb:** LPS GAFA Prop. 2.8 is proved in Lean with no named inputs, both halves (sub via -u). Not
+  merged yet (waiting on CI).
+- **L35 b872f84:** definitions landed: Gamma3 on all of Mat2, hess, IsViscSuper/Sub/Sol, un, Hn, rect. Positive
+  non-vacuity witnesses are proved; negative ones are requested. The Step A port is in, with statements
+  unchanged. CI workflow lean-l35.yml at dc4fa86, with pins for viscosity_solns and Aleksandrov and the guarded
+  patch step.
+- **L36 eecdcbf:** A1, A2 (Lemma R), A3 (from TauCeti's Eilenberg) and A5 are proved. 12 L8 construction files
+  are re-checked at the pin and become the shared SandpileL8 port. CI workflow lean-l36.yml at cebe058.
+- One Gamma3 across L35-L37 (L35's, canonical), with bridge lemmas from L37's symmetric-only form.
+- **R32 started** (session_01Vp5YgY8KE7iPeh7Zsu8cGC): statement faithfulness and non-vacuity of these
+  definitions, the vst statements relied on, AnnalsThm12 vs Trellis, and the port diffs.
+
+## 2026-12-14 20:44Z (orchestrator rerun rr148): L31 piece-level test reproduced
+
+- piecerefute.py and piecerefute_extra.py, rerun from a clean copy of 2d1a475: both logs IDENTICAL (5 min).
+  README L31 bullet updated with the NO result, scoped to W = 600 and 1000.
+
+## 2026-12-14 20:34Z (L8 69af88c; L37 ec004fc): seam witness in Lean; C1(a) from one named input
+
+- **L8 69af88c**, CI green 4/4 (run 49368726409), merged at 00297e5. It contains 8475c46, 3457656 and af161a5.
+  8475c46 alone was never green: its build was killed at 13 GB by `field_simp` in hm2_c. 69af88c re-proves hm2_c
+  with the reflective kernel checker (with a mutant).
+  - `SeamWitness.lean`: the closed-form tau data satisfy every seam-law hypothesis (interval, node, tree, wall,
+    centre, switch ratio, cross wall, mu), and each theorem is applied to it. Non-vacuity rows are now (b). The one
+    remaining strong-sense gap is E1: the closed-form unit-interval moments are integrals of an actual limit curve.
+  - 4.5 items yAbove, lTree, lLeft and wRootOff are discharged. crossFamily_contacts_all holds for every n, with
+    only pTree/pRight on an arbitrary set CP left (CP = empty satisfies them).
+  - `WallSums.lean`: the wall law for the construction's own infinite sums, every n.
+  - README updated: the "in progress" note on the closed-form check now says done, with E1 open.
+  - 5a15f74 (Scaling.lean, exact constants for L33's (G3) inputs) is pending CI.
+- **L37 ec004fc** (not merged yet; CI workflow lean-l37.yml added at b618be9). C1a1 (m(C) in Gamma3) and C1a2
+  (m(C) not in the symmetric-relative interior of Gamma3) are proved for every circle of the band packing. The
+  band packing is defined literally as in Annals sec. 1.1. The one named input is `AnnalsThm12` (a Prop
+  hypothesis, matched to Trellis's BandOdometerTheorem). L37 found a vacuity trap: Gamma3's interior in the full
+  matrix space is empty, so any "not in interior Gamma3" clause must use the interior relative to the symmetric
+  matrices. Relayed to L35 and L36.
+
+## 2026-12-14 20:32Z (librarian 6c94480): LPS Thm 7.2 C^{1,1}: published proof incomplete; our own Theorem F covers it
+
+- docs/library/THM72_C11.md (merged at d76d4ec). No complete published proof of the C^{1,1} extension in LPS GAFA
+  Thm 7.2 exists. arXiv v2 gives it in one sentence. Levine's hosted version (probably the GAFA text) adds only:
+  the A_k lie in a compact set, so the u_k are "uniformly C^{1,1}". That does not follow, because S_k is not
+  convex. No erratum was found; the Springer version was not read. Kalinin 2026 and Pegden-Smart 2017 (Thm 15)
+  take it as given.
+- **This confirms a gap we had already closed.** citations_hardening.md row C1(e) flagged it, and line L13 wrote
+  a complete replacement: Theorem F, `lines/L13/C11_extension.md`. Referee 4 found no A findings and one B (corner
+  orientation in T1), which has been fixed. The idea avoids non-convexity entirely. Each level-k gap is filled with
+  a function that is C^{1,1} on all of R^2: Q_g + (1/2) sum a_s (d_s^+)^2. So U_k is defined on the whole convex
+  region cl R, and Lipschitz bounds follow along straight segments, with L = 1 + rho/2 uniform in k. Our upper
+  half uses Theorem F, not LPS's sentence. No change to any README claim.
+- My mistake: I briefed L37 and the librarian without pointing them to Theorem F, so both spent effort
+  rediscovering the gap. Both are now redirected. L37's Lean item 4 will formalize Theorem F instead of LPS 7.2.
+  L36's hold on Lemma V is lifted.
+
+## 2026-12-14 20:31Z (L31 97fde4e; L35 status 1; RV1 a3d5c15): piece-level refutation NO; viscosity library builds at our pin
+
+- **L31, pre-registered piece-level refutation test (fixed at 3090a20 before any run): NO** at W = 600 and 1000, in
+  both piece models and at both grains. Wrong above-truth candidates are never refuted by removing whole v_inf piece
+  domains: the largest removable union of whole domains is empty in every case. The smallest case (W = 600,
+  (111, 0, 409)) is refuted by 2734 cells, 2486 of them residue or crease cells, plus a 124-cell slice of P0. So
+  the "remove whole pieces" form of a piece-level c(W) algorithm has no support. Not tested: domains from the
+  candidate's own segmentation, and certificates that replace a piece instead of lowering it. Merged at 2d1a475.
+  Rerun from a clean copy in progress.
+- **L35:** the willmfeldman viscosity library (Apache-2.0, e34fe7e) builds at our shared pin (Lean v4.37.0-rc2,
+  TauCeti 36c3a6a, Mathlib a7bad5ae) with a one-token fix in one module. With the fix, `challenge_ishii_lemma` uses
+  only the standard axioms. It covers what C2 (CIL Thm 3.2, sub/super equivalences) needs. CIL Lemma 3.1 is not in
+  it; L35 will prove it. Decision: no fork; CI applies the fix with a guarded script that checks the file hash,
+  changes exactly one line, and logs the diff. The upstream fix is noted in docs/RELATED_EFFORTS.md for the user.
+  L35 owns the Step A port at this pin; L36 will require it by path. L35's estimate is 6.5-7k Lean lines.
+- **RV1:** independent identity verifier code (lines/L34/verifier) merged at d46d0fc. Report pending. Orchestrator
+  is running its test suite from a clean copy.
+
+## 2026-12-14 20:29Z (orchestrator): L37 plan confirmed; Thm 7.2 C^{1,1} flagged
+
+- L37's plan: C1(a) becomes one named hypothesis, `Annals_Thm_1_2`, matched by statement to Trellis's
+  `BandOdometerTheorem`. C1a1 and C1a2 are proved from it at our pin by porting the bridge's A2.lean
+  (TRELLIS_CHECK sec. 8-9; lean-trellis CI green at 28e09f8). The hand repairs (L13, DIAMOND, L20-L23) are not
+  formalized: they would be a weaker route to the same statement. Confirmed, and the brief in docs/lines.md is
+  revised to match. The README L37 row is corrected ("and our repairs" dropped).
+- README check: the maximality text in "Our own re-proof" describes the independent route only. The main
+  route cites Trellis (README sec. on Trellis). No inconsistency found.
+- **Main risk found by L37:** LPS GAFA Thm 7.2 asserts u is C^{1,1} on each fill, with a one-sentence proof.
+  S_k is not convex, so bounded Hessians on the pieces do not obviously give a uniform Lipschitz bound on Du_k.
+  L36's Lemma V (the upper half) needs this. L37 will write a full proof, or the exact point where it fails, in
+  NOTES early. The librarian is searching for a published proof (docs/library/THM72_C11.md). Until one of the two
+  reports, treat the C^{1,1} claim as cited, not checked.
+
+## 2026-12-14 20:21Z (L35-L37 launched: the analytic core in Lean)
+- The user asked for all of the analytic core in Lean ("do them all in lean"). Briefs are in docs/lines.md under "Lean analytic core: L35, L36, L37".
+  - L35, session_01Vp5YgWDM3fz8zi51UeEB23: Steps B and C plus C2 (CIL Lemma 3.1, Thm 3.2). It owns the shared viscosity definitions.
+  - L36, session_01Vp5YgXXTW26GG5zRcHpdER: Step D.
+  - L37, session_01Vp5YgY64ZLFZPXoYzzkkKC: C1, the LPS GAFA results plus Annals C1(a).
+- All three run in the full-network environment, so they can read arXiv directly and fetch the Mathlib cache. All use L33's pin (Lean v4.37.0-rc2, TauCeti 36c3a6a), so they can import each other and L33 by path.
+- Correction to my earlier size estimate to the user. Link 3 (Step B) is our own proof (L9 NOTES sec. 2) and cites only C2, not Pegden-Smart's paper, so formalizing it is smaller than the 10-25k lines I quoted for "Pegden-Smart convergence". The large item is L37 (LPS GAFA).
+- Planned end state: one Lean theorem H_switch(W)/W -> 2h whose only remaining inputs are the Python certificates (trust-base item (b)). That needs a final integration step at one pin. L8 is at Lean v4.21 and the Trellis bridge at v4.33, so their statements are re-proved or matched by name, as L33 did.
+- A referee for these lines (statements, definitions, non-vacuity) starts once the first definitions are pushed. The viscosity definitions are the highest-risk item for vacuity.
+
 ## 2026-12-14 20:18Z (L34 solver-scaling line: report merged at 7dd386a; two corrections)
 - The user started L34 in a separate chat from docs/SOLVER_SCALING.md (session session_01Vp5YgVKqCNbu7i9oWs3FQ2, branch claude/wizardly-bohr-u8x2z6, writes only lines/L34/). L34 started referee RV1 (session session_01Vp5YgVtKoaQy5fgVQZYq3Y). RV1 writes an independent identity verifier from lines/L34/VERIFIER_SPEC.md without reading the solver. Merged L34 at 7dd386a (scope lines/L34 only).
 - **Correction 1, data.** c(3118) = 2124 and c(3119) = 2126, an increment of 2. L34 certified it with fresh hs.c solves from two different starts and a separately written checker. Our own lines/L28/data/c_W.tsv has had this since L28 computed 3003..3500, and I confirmed it there. Nobody had noticed.

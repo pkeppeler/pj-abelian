@@ -155,3 +155,9 @@ For any "not in Mathlib" item, a candidate library counts as surveyed only after
 - reading the `## Main results` docstring of every file that matches.
 
 A README or a top-level directory summary is not enough. The first FORMALIZATIONS survey stopped at TauCeti's `PlaneSeparation/` and missed `Conformal/PrimeEnd/Crosscut/Decomposition.lean`, which already proves the general cross-cut decomposition. That cost a planned ~380-line port.
+
+### 2.11 Check for an existing project replacement first (added 2026-12-14)
+
+Before searching for a proof of a cited claim:
+- read `docs/citations_hardening.md` and the line files it points to (for example `lines/L13/`);
+- state in the report whether the project already has a replacement, and where.

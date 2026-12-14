@@ -1,0 +1,6 @@
+W=600 (111, 0, 409) model L29: unowned cells free -> largest removable union 162 cells (R has 2734); equal to R: False; of it in owned domains 0 cells, rows 112..171, cols 294..307; domains R cuts: 2
+   cut record 2: Hessian U (a,b,c) ['2', '1', '0'], 124 of 3521 cells in R
+   cut record 2 (mirror): Hessian U (a,b,c) ['2', '1', '0'], 124 of 3521 cells in R
+W=600 (111, 0, 409) model seg: unowned cells free -> largest removable union 0 cells (R has 2734); equal to R: False; of it in owned domains 0 cells, empty; domains R cuts: 2
+W=1000 (188, 0, 681) model seg: unowned cells free -> largest removable union 0 cells (R has 47560); equal to R: False; of it in owned domains 0 cells, empty; domains R cuts: 26
+W=1000 (187, 0, 682) model seg: unowned cells free -> largest removable union 0 cells (R has 346532); equal to R: False; of it in owned domains 0 cells, empty; domains R cuts: 30

@@ -47,3 +47,6 @@ import SandpileL8.XFamFan
 import SandpileL8.XFamAsm
 import SandpileL8.XFamY
 import SandpileL8.XFamW
+import SandpileL8.XFamA
+import SandpileL8.XFamL
+import SandpileL8.XFamR

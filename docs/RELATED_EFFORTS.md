@@ -153,7 +153,11 @@ README's proof-status section).
 ### 2.6 Later, once L33 has results
 
 - **TauCeti / Lean Zulip:** offer the theta-curve (cross-cut) lemma for general arcs upstream.
-- **willmfeldman/viscosity-solution-theory:** offer CIL Lemma 3.1 if it is missing.
+- **willmfeldman/viscosity-solution-theory:** offer CIL Lemma 3.1 if it is missing. Also worth mentioning: at Mathlib
+  a7bad5ae (after the 2026-11-12 change that gave `ContinuousLinearMap.smulRightL` two more explicit scalar arguments),
+  e34fe7e fails in exactly one module, `.../Aleksandrov/Basic/Core/JetsAndFTC.lean` line 92, and builds with a
+  one-token fix. Our CI applies that fix with a guarded script (`lines/L35/ci/patch_vst.sh`). An upstream fix would
+  let us drop the script. Found by L35, 2026-12-14.
 - **Mathlib issue #35222:** report a working Jordan curve theorem base, if L33's choice proves sound.
 
 ### 2.7 Low priority
