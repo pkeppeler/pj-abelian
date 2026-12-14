@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 04:16Z (L8 9c77b15): Trellis builds, standard axioms only; statement mapping by reading
+
+- wpegden/superharmonic @ 45094b2 (Lean v4.33.0, Mathlib db584cd), built in L8's container: lake build ok, 4544
+  jobs, 0 errors, 28 min 36 s on 4 cores. #print axioms: the 5 roots and all 32 mapped nodes use [propext,
+  Classical.choice, Quot.sound]. Over all 949 theorems: 941 use those three, 7 use [propext, Quot.sound], 1 uses
+  none, 0 use sorryAx. Not reproduced in my container (no Lean toolchain or Mathlib cache access here).
+- Mapping (by reading; lines/L8/TRELLIS_CHECK.md): Thm 1.1, 1.2, 1.3/7.4, 10.6 and Lemma 10.5 EXACT; the remark after
+  10.2 (our blocking row 13) STRONGER (PeriodicBoundaryWebLaplacian, every BandCircle, no extra hypothesis); the
+  10.3 lower bound (blocking row 12) STRONGER for k in {2,3,4} (exact values), silent for k >= 5, which needs
+  cell-disjointness (our row 8); Prop 4.3 in rigidity form, our f-form a short corollary. Their deviations match our
+  findings (edge adjacency in 6.1/T6, corner contacts in 9.6, the 10.2 second clause, Def 9.3 base value Im z).
+- Four items to reconcile before citing: Lemma 8.1 offsets; unit-string diagonal rule vs our per-circle delta;
+  base a-vector sign (theirs = -ours); our g_C must meet TileOdometer, or transfer via
+  TileOdometerTranslationUniqueness.
+- README updated: "How solid this is", the Proof status lead, and "What is still open" now say Trellis is built
+  with standard axioms and covers our cited statements by reading, with four convention items open.
+
 ## 2026-12-14 03:56Z (orchestrator rerun): 28800 x 43200 reproduced byte for byte; README images updated
 
 - Clean-copy rerun of L14's 28800 recipe (git archive d1a0d53; seed margin 576, env5 correction 0.6): burning test

@@ -22,9 +22,12 @@ the first that tells the cubic apart from an older fitted value (details [below]
 
 **How solid this is.** The proof is not complete. It is conditional on an explicit trust base. Beyond the
 range checked by computer, both the upper and the lower bound rest on four statements in our re-proof of a cited
-lemma (Annals 10.3) that are certified by computer but not yet fully proved. The paper's authors tell us they have
-a complete Lean formalization with a corrected proof (Trellis, see [Proof status](#proof-status)); once we have
-built it and matched its statements to ours, it should replace our re-proof and these four statements:
+lemma (Annals 10.3) that are certified by computer but not yet fully proved. The paper's authors have a complete
+Lean formalization with a corrected proof (Trellis, see [Proof status](#proof-status)). We built it at a pinned
+commit: its main theorems, and the 32 intermediate results we map onto the Annals statements we cite, use only
+Lean's three standard axioms. By our reading every statement we cite is covered, exactly or in a stronger form,
+including the two behind these four statements. Once four small convention items are reconciled, it should replace
+our re-proof and these four statements:
 - (R1), that a junction point of the parent level never reappears as a junction point inside a child tile's own
   triangulation. This is now proved to follow from its first-level case, which is certified (1832/1832 base
   states to curvature 600);
@@ -195,8 +198,11 @@ tested. What follows is about intermediate statements and steps inside proofs. T
 Claude (AI) sessions only, with no human review. We wrote to the authors on 13 Dec 2026. Wesley Pegden replied
 that there are real issues with the base cases and with one aspect of the adjacency rule, and that the authors
 have a complete Lean formalization of the paper, Trellis (linked from his website), which includes a detailed
-natural-language version of the corrected proof. We will cite Trellis in place of our replacement proofs below
-once we have built it and matched its statements to the ones we use; until then the table stands. Numbering is that
+natural-language version of the corrected proof. We built Trellis at commit 45094b2 (Lean v4.33.0): it compiles with no
+`sorry`, and every result we map uses only Lean's standard axioms. The matching of its statements to the ones we
+use is by reading, recorded in [`lines/L8/TRELLIS_CHECK.md`](lines/L8/TRELLIS_CHECK.md), with four convention items
+still to reconcile (string offsets in Lemma 8.1, the unit-string diagonal rule, a sign convention for base vectors,
+and transfer to our tile odometers). Until those are done the table stands. Numbering is that
 of arXiv:1309.3267v4; we have not compared the published Annals text. Hand-checkable versions of the smallest
 examples, with standalone scripts, are in [`docs/annals_minimal_checks.md`](docs/annals_minimal_checks.md).
 
@@ -461,7 +467,8 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 ## What is still open
 
 * **Four certified statements** in our re-proof of the Annals Laplacian lemma. Citing the authors' Lean
-  formalization, Trellis, should make them unnecessary; building it and matching its statements to ours is under way.
+  formalization, Trellis, should make them unnecessary: it builds with standard axioms only and, by our reading,
+  covers the statements behind them; four convention items remain to reconcile.
   They are: the Ford and Diamond identification
   above (certified to curvature 1500, proof in progress); (R1) at the first level; (R2) at the
   successor statement of its third junction type (two routes under way: one reduces it exactly to a single
