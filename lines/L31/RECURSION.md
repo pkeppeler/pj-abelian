@@ -881,6 +881,18 @@ What the c(W) recursion can and cannot take from this.
       - the 2-block and 1-block are not contiguous.
     - Check: `l1sum.py`, on every width whose v_inf dump is in hand, reporting per width the dyy multiset along
       column x1 and the count of rows outside the pattern.
+    - Result: FALSE as stated [measured consistency check, `l1sum.py`, logs/l1sum.log, 85 widths with dumps,
+      W 606..2950].
+      - Level 1, 430 saddle columns: rows with dyy outside {1, 2} number 82..401, median 242, about 20% of the
+        column. The column runs up to the top row of the whole support (e.g. 681 at W = 1000) and crosses many
+        pieces, not just Y1 and P1.
+      - Level-0 control, 166 columns: the rung saddle sits 3.5 columns off the axis (e.g. x = 497.5 at W = 1000).
+        Off-pattern rows there number 1..6, median 1. My strict pattern test also rejects these columns, because
+        of a few alternating rows next to row 0, but the contrast with level 1 (1 vs 242) is the point.
+      - Reading: the centre column is special because the mirror symmetry puts the Y0-P0 rung on it, and no
+        other piece reaches it. Off the axis every column crosses the deeper ladder and the webs, so the axis-sum
+        identity has no column analogue at level 1. A level-1 sum identity would have to run along a curve that
+        stays inside Y1 and P1 (if one exists), not along a grid column. Not attempted.
 
 ## 3. Recursion tests
 
