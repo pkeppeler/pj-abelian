@@ -150,6 +150,46 @@ theorem relint_subset_inside {S : Finset (Fin nE)} {i : Fin nE} {x y : Fin nV}
   rintro (rfl | rfl)
   exacts [hpin.2 hx, hpin.2 hy]
 
+/-- **Cross-cut step by a chain of edges.** The Jordan curve `EU S₁ ∪ EU S₂` cut by the chain
+`EU S₀` (an arc from `x` to `y`) whose relative interior lies inside. -/
+theorem crosscutChain {S₀ S₁ S₂ : Finset (Fin nE)} {x y : Fin nV}
+    (hA : IsArc (G.EU S₁) (G.v x) (G.v y)) (hB : IsArc (G.EU S₂) (G.v x) (G.v y))
+    (hT : IsArc (G.EU S₀) (G.v x) (G.v y)) (h12 : Disjoint S₁ S₂)
+    (hV : VS src tgt S₁ ∩ VS src tgt S₂ ⊆ {x, y})
+    (hTin : G.EU S₀ \ {G.v x, G.v y} ⊆ inside (G.EU (S₁ ∪ S₂))) :
+    IsJordanCurve (G.EU (S₀ ∪ S₁)) ∧ IsJordanCurve (G.EU (S₀ ∪ S₂)) ∧
+      Disjoint (inside (G.EU (S₀ ∪ S₁))) (inside (G.EU (S₀ ∪ S₂))) ∧
+      inside (G.EU (S₀ ∪ S₁)) ∪ inside (G.EU (S₀ ∪ S₂)) ∪ (G.EU S₀ \ {G.v x, G.v y}) =
+        inside (G.EU (S₁ ∪ S₂)) ∧
+      filledHull (G.EU (S₀ ∪ S₁)) ∪ filledHull (G.EU (S₀ ∪ S₂)) = filledHull (G.EU (S₁ ∪ S₂)) ∧
+      filledHull (G.EU (S₀ ∪ S₁)) ∩ G.EU (S₁ ∪ S₂) = G.EU S₁ ∧
+      filledHull (G.EU (S₀ ∪ S₂)) ∩ G.EU (S₁ ∪ S₂) = G.EU S₂ := by
+  have hAB : G.EU S₁ ∩ G.EU S₂ ⊆ {G.v x, G.v y} := by
+    have := G.inter_EU_subset_of_disjoint h12 hV
+    simpa using this
+  rw [G.EU_union] at hTin
+  obtain ⟨h1, h2, h3, h4, h5, -, h7, h8⟩ := crosscut_split_set hA hB hAB hT hTin
+  rw [G.EU_union, G.EU_union, G.EU_union]
+  exact ⟨h1, h2, h3, h4, h5, h7, h8⟩
+
+/-- A chain meeting the inside of a Jordan curve made of other edges, sharing only its endpoints
+with it, has its whole relative interior inside. -/
+theorem relintChain_subset_inside {S S₀ : Finset (Fin nE)} {x y : Fin nV}
+    (hJ : IsJordanCurve (G.EU S)) (hT : IsArc (G.EU S₀) (G.v x) (G.v y)) (hdis : Disjoint S₀ S)
+    (hV : VS src tgt S₀ ∩ VS src tgt S ⊆ {x, y}) (hx : G.v x ∈ G.EU S) (hy : G.v y ∈ G.EU S)
+    (hmeet : (G.EU S₀ ∩ inside (G.EU S)).Nonempty) :
+    G.EU S₀ \ {G.v x, G.v y} ⊆ inside (G.EU S) := by
+  have hd : Disjoint (G.EU S₀ \ {G.v x, G.v y}) (G.EU S) := by
+    rw [disjoint_left]
+    rintro p ⟨hp0, hpxy⟩ hpS
+    have := G.inter_EU_subset_of_disjoint hdis hV ⟨hp0, hpS⟩
+    apply hpxy; simpa using this
+  refine subset_inside_of_isPreconnected hJ hT.isPreconnected_relint hd ?_
+  obtain ⟨p, hp, hpin⟩ := hmeet
+  refine ⟨p, ⟨hp, ?_⟩, hpin⟩
+  rintro (rfl | rfl)
+  exacts [hpin.2 hx, hpin.2 hy]
+
 end PlaneGraph
 
 end L33

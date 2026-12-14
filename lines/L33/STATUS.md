@@ -15,7 +15,7 @@ Build: `lake build` in this directory. Axioms: `lake env lean AxiomCheck.lean` (
 | C1: Lemma T (i) | `L33.concat_arc` (Concat.lean) | **proved** |
 | C2: Lemma T (ii)-(iii) | `L33.LemmaT.jordan_J`, `L33.LemmaT.lemmaT` (LemmaT.lean), tools `PlaneGraph.crosscut`, `meets_inside_of_local_sides` | **proved** |
 | C3: three C^1 arcs at a vertex | `L33.three_sectors`, `L33.theta_sectors_A`, `L33.theta_sectors_B` (ThreeSectors.lean; core in Sectors.lean, Radial.lean) | **proved** |
-| C4: Lemma G | | open |
+| C4: Lemma G | `L33.LemmaG.lemmaG` (LemmaG.lean); parts `LemmaGInit.init`, `LemmaGStep.step`, `LemmaG.side`, `nested_cover`, `nested_disjoint` | **proved** |
 
 Definitions: `L33.inside K := filledHull K \ K` (HOL Light's `inside` for compact `K`: the union of the bounded
 components of `Kᶜ`), `L33.outside K := (filledHull K)ᶜ`. TauCeti's `filledHull K` is
@@ -119,3 +119,34 @@ How 11.4 uses it: the corner of fill(a, m, b) at `z` is a right-angle sector bet
 `φ` strictly inside it has `polar z t φ ∈ int fill(a, m, b)` for small `t`. That step is the geometric input (A)/(H-L'),
 not part of C3. C3 then puts those points in the stated face, and connectedness of int fill (missing the arcs) puts
 all of int fill there.
+
+## C4. Lemma G, NOTES sec. 11.3, Steps 0-4
+
+Three plane graphs (numbering in the file headers):
+- `LemmaGInit` (9 vertices, 13 edges): `∂Q` (top wall, axis, the side η = 3/4, left wall), the line η = h, the seam,
+  and the chains of `Y_0` and `P_0`.
+- `LemmaGStep` (7 vertices, 10 edges): one step `R_{n+1} → G^Y(n,n+1), G_W(n,n+1), Y_n, R_n`. The P side uses the same
+  graph with the left wall: `G^P(n,n+1), G^L(n,n+1), P_n`.
+- `LemmaG.lemmaG`: `G₀` initial, and sequences `GY k`, `GP k` (`k = 0, 1, ...` is `n = -1, -2, ...`).
+
+| NOTES 11.3 | Lean |
+|---|---|
+| each chain is a simple arc (Lemma T (i) for seam chains, "the same proof for wall chains", (G2c-side), (B1)) | edges of the plane graphs are arcs (`PlaneGraph.arc`); C1 `concat_arc` supplies them |
+| "the two chains of a cut meet only at their common point" ((alpha_Y), 11.2, (B1), (E3), (beta3)); "not meeting the current boundary except at the endpoints" ((gamma_Y), (B1), (alpha_Y), (G2c-side)(1), (E3)) | `PlaneGraph.meet` (two distinct edges meet only in common endpoints) and `v_inj` |
+| Step 0: η = h is a cross-cut of Q | `init` hypothesis `hband`: the line meets the inside of `∂Q` |
+| Step 1: (E3) "the seam ... with interior in int C" | `hseam`: the seam meets the inside of the cap `C` |
+| Step 2 start: the cut of `Y_0` against the axis; Step 4 start: the cut of `P_0` against the axis and the line η = h | `hY0`, `hP0`: the chains meet the insides of `C_Y`, `C_P` |
+| Step 2, "(a) leaves S(n) ... ; (b) leaves (w_n, 0) ...", precise version (referee 3a 1.2) | `StepHyps.ha`, `.hb`: cuts (a), (b) meet the inside of `R_{n+1}` (by local sides: `meets_inside_of_local_sides`) |
+| cut (c), referee 3a B1 fix: "G_W(n,n+1) ... lies in the strip w_n ≤ ξ ≤ w_{n+1}; the wall part of (c) lies in w_{n-1} < ξ < w_n" (B1) | `StepHyps.hc`: (c) meets the inside of `R_{n+1}`; `StepHyps.strip`: the curve of `G_W` lies in a closed convex `Sg` that the wall chain of (c) minus `(w_n, 0)` misses |
+| "the closure of G^Y(n,n+1) misses (w_n, 0)" | proved (the closed hull of `G^Y` meets `∂R_{n+1}` only in `Γ^S_{Y_{n+1}}(n) ∪ S([n,n+1])`) |
+| "(b) enters the rest, not G^Y"; "(c) enters R''" | proved in `step` |
+| "the theta-curve theorem gives each piece as a Jordan domain bounded by the arcs listed" | `step`, `init`: the curves are Jordan; closed hulls split, insides disjoint |
+| the regions of consecutive steps fit together (R_n is the next step's R_{n+1}; the wall [0, w_n] is [0, w_{n-1}] ∪ [w_{n-1}, w_n], the seam likewise) | `hYmatch`, `hPmatch`, `hY0match`, `hP0match`: equalities of the boundary curves as sets; `hYO`, `hPO`: vertex 0 is the corner |
+| Step 3: "R_n lies in the disc of radius C lam^{-n} about the corner" (G3, B1) | `hYball`, `hPball` with radii `εY k, εP k → 0` |
+| "the intersection of all R_n is the corner point, and Q minus the corner is covered" | `nested_cover` |
+| conclusion: Q is the union of the closures of the listed regions and the corner; interiors pairwise disjoint; each closed region bounded by a Jordan curve | `filledHull ∂Q = insert corner (⋃ π, filledHull (curve π))`; `Pairwise (Disjoint on inside ∘ curve)`; `∀ π, IsJordanCurve (curve π)`, over `π : Piece` = band, `Y_0`, `P_0`, `ystep k j`, `pstep k j` |
+| Q = [0, 1/2] × [0, 3/4] | `filledHull ∂Q` with `∂Q` the curve of `G₀`. For the convex rectangle this is Q itself (convexity plus TauCeti's JCT API); that wrapper is **not** stated |
+| "Inside each gap, Lemma T gives the tiling into fills, Ford patches and subgaps" | separate: C2 |
+
+The NOTES Remark after Step 4 (two-sided corner localisation) is marked "not proved and not used" there, and is not
+formalized here.
