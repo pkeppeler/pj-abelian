@@ -14,3 +14,21 @@ Predictions (committed before the fits are run):
 * P2: max |D| / L'^2 on the box lies in [5e-5, 2e-4] at every step (a continuum-size mode, as in sec. 4.1).
 * Decision rule: if P1 holds at >= 3 of 4 steps, the corner-renormalisation route does not give an explicit filler
   with O(1) correction, and I stop it. If P1 fails at >= 2 steps, I pursue an explicit quadratic + defect correction.
+
+## Result (computed after the commit above, `corner_fit.py d 100,193,372,716,1378`) [cert: exact D; fit in floats]
+
+| step | box side | max abs D | / L'^2 | quadratic-fit max residual | / max abs D | P1 | P2 |
+|---|---|---|---|---|---|---|---|
+| 100 -> 193 | 19 | 10 | 2.66e-4 | 2.2 | 0.22 | fails | fails |
+| 193 -> 372 | 37 | 10 | 7.19e-5 | 5.5 | 0.55 | holds | holds |
+| 372 -> 716 | 71 | 51 | 9.92e-5 | 16.8 | 0.33 | holds | holds |
+| 716 -> 1378 | 137 | 162 | 8.52e-5 | 68.1 | 0.42 | holds | holds |
+
+* P1 holds at 3/4 steps; it fails only at the smallest step (box of 19 cells). P2 holds at 3/4, and its failure is
+  also at the smallest step.
+* The quadratic-fit residual grows: 2.2, 5.5, 16.8, 68.1, about L^1.6 over the last three steps. It is neither O(1)
+  nor O(L).
+* **Decision (by the pre-registered rule): the corner-renormalisation route does not give an explicit corner filler
+  with an O(1) correction. Stopped.** The corner mismatch is a continuum-size mode (about 1e-4 L^2 on the 0.1 L box)
+  that a fixed quadratic cannot absorb. It is the anisotropic Y mode of L9 (mu/lam per level), which shrinks only
+  geometrically in depth, not to O(1) at any fixed relative scale.

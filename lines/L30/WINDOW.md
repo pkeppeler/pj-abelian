@@ -530,8 +530,8 @@ What this rules out, and what it does not:
   itself. That is again the generator problem.
 
 ## 7. Next steps
-1. Corner pieces (4.1): how s0 and the D-range scale with W along W -> W/lambda, and whether the error is a
-   fixed affine/defect correction that can be added exactly.
+1. Corner pieces (4.1): pre-registered test DONE (PREREG_corner.md). The mismatch is not a fixed quadratic plus O(1):
+   the fit residual on the 0.1 L box grows from 2.2 to 68 along the chain. Route stopped.
 2. Min-of-pieces upper barrier at a certified W with true piece data (L29's piece generator, or a half-strip
    segmentation): resolve pieces above a relative size, fill smaller gaps by min of parents, find where gluing fails.
 3. The seam at S(0): extract the discrete seam pieces near (xc, beta L) across W (with L31) and test whether a
