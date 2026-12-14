@@ -676,6 +676,20 @@ piece).
           has the second 2 at b + 1. So the split is set within a few columns of the axis. The axis plateau length
           pd_cand - b does not decide it (2254 is thin with plateau 373 rows; 1268 fat with 158).
           Still not derived: why the least fill puts one or two deficit rows there.
+        - Is the choice local? (`localwindow.py`, logs/localwindow.log; orchestrator's route) [cert, exact window
+          solves]: the window is columns xc-R..xc-1 by rows b-R..b+R. Its axis side is the candidate's column (known
+          from n_j). The other three sides use one of two u-free frames: A = v_inf, or B = v_inf + the axis trapezoid
+          copied sideways along each row. The window is solved exactly with cstrip, and the deficit rows are read at
+          (b, b+1) in column xc-5. A control frame C = u reproduces u exactly at every R, so the solver and the window
+          set-up are right.
+          - Frame A (u - v forced to 0 at distance R) gives the double row. It is right for 1716 (R >= 32) and 2254
+            (R >= 192), but wrong for the fat 1268 at every R up to 200, which is the largest R allowed by b = 239.
+          - Frame B (the plateau forced sideways at distance R) gives the single row. It is right for 1268 at every
+            R, and for 1716 at R >= 32, but wrong for 2254 at every R up to 400.
+          - Reading: within these windows each frame imposes its own answer, so the choice is not decided by any
+            u-free local data tested, up to R of order b. What decides it is u - v on the window frame, i.e. how far
+            off the axis the candidate's excess survives. That is set by the whole fill. Nothing was pre-registered,
+            because the step-1 match never happened.
         - B's horizontal extent: part 5 of PREREG_HTHIN.md (B = central Y0's column range) FAILED, 0/2: B is a
           centred proper sub-interval. Exploratory, from v alone: the first row above b where v's dyy drops below 2
           is a smooth function of the column offset with no feature at B's ends (r - b = 21 at W = 2254, 25 at

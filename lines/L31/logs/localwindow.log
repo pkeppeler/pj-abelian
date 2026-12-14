@@ -1,0 +1,24 @@
+W=1716 (thin, want (1, 1)) R=  8: A (1, 1) ok; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=1716 (thin, want (1, 1)) R= 16: A (1, 0) WRONG; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=1716 (thin, want (1, 1)) R= 32: A (1, 1) ok; B (1, 1) ok; control C (1, 1) reproduces u: True
+W=1716 (thin, want (1, 1)) R= 64: A (1, 1) ok; B (1, 1) ok; control C (1, 1) reproduces u: True
+W=1716 (thin, want (1, 1)) R=128: A (1, 1) ok; B (1, 1) ok; control C (1, 1) reproduces u: True
+W=1716 (thin, want (1, 1)) R=192: A (1, 1) ok; B (1, 1) ok; control C (1, 1) reproduces u: True
+W=1716 (thin, want (1, 1)) R=256: A (1, 1) ok; B (1, 1) ok; control C (1, 1) reproduces u: True
+W=2254 (thin, want (1, 1)) R=  8: A (1, 0) WRONG; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=2254 (thin, want (1, 1)) R= 16: A (0, 1) WRONG; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=2254 (thin, want (1, 1)) R= 32: A (2, 1) WRONG; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=2254 (thin, want (1, 1)) R= 64: A (2, 1) WRONG; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=2254 (thin, want (1, 1)) R=128: A (2, 1) WRONG; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=2254 (thin, want (1, 1)) R=192: A (1, 1) ok; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=2254 (thin, want (1, 1)) R=256: A (1, 1) ok; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=2254 (thin, want (1, 1)) R=320: A (1, 1) ok; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=2254 (thin, want (1, 1)) R=400: A (1, 1) ok; B (1, 2) WRONG; control C (1, 1) reproduces u: True
+W=1268 (fat, want (1, 2)) R=  8: A (1, 0) WRONG; B (1, 2) ok; control C (1, 2) reproduces u: True
+W=1268 (fat, want (1, 2)) R= 16: A (1, 1) WRONG; B (1, 2) ok; control C (1, 2) reproduces u: True
+W=1268 (fat, want (1, 2)) R= 32: A (2, 0) WRONG; B (1, 2) ok; control C (1, 2) reproduces u: True
+W=1268 (fat, want (1, 2)) R= 64: A (2, 1) WRONG; B (1, 2) ok; control C (1, 2) reproduces u: True
+W=1268 (fat, want (1, 2)) R=128: A (1, 1) WRONG; B (1, 2) ok; control C (1, 2) reproduces u: True
+W=1268 (fat, want (1, 2)) R=200: A (1, 1) WRONG; B (1, 2) ok; control C (1, 2) reproduces u: True
+frame A: wrong at the largest R tried for W in [1268]
+frame B: wrong at the largest R tried for W in [2254]
