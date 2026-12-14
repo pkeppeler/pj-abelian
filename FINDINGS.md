@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 10:54Z (R29 2e5d7b7, referee_30 sec. 8, merged): bridge deltas read; MISMATCH resolved
+
+- **Own.lean: MISMATCH RESOLVED.** own_interior_lower_bound gives row 12 at the interior points of any TileOdometer's own tile T1 (FAITHFUL WITH NOTE: the decomposition S is the one inside the TileOdometer witness; that it matches our six pieces holds by construction or up to a label permutation, which R29's numerics to 1500 cover). own_web_lap_eq_one gives row 13 (FAITHFUL WITH NOTE). The exported link T1.cells = (T2 + u).cells is correct.
+- **A2.lean: FAITHFUL** (A2 FAITHFUL WITH NOTE). Gamma3 matches paper.md verbatim and is not degenerate. band_no_strictly_larger is Lemma BR''s conclusion word for word. The step to (A2) is exactly LEMMA_BR's Corollary. Interior within symmetric matrices is the meaning our proof uses. (A2) for every band circle now rests only on Trellis's root BandOdometerTheorem, once the build is reproduced outside L8.
+- **Wording fix found in our paper:** paper.md l.161-164 defines the band packing without the line x = 0, which literally misses circles tangent to it, such as (4, 1 + 4i). Our code and Trellis include it. Sent to P1.
+- TRELLIS_CHECK sec. 8: 6 rows spot-checked, accurate; header count stale (37, now 42). The 42 theorem names equal AxiomCheck's 42 lines.
+- Not checked by R29: compilation, and the Trellis nodes TRELLIS_CHECK 10.2 cites for its own TileOdometer existence.
+
 ## 2026-12-14 10:51Z (L8 4196d0f, merged; CI 49255215051 green on lines/L8 targets): (A2) proved from a Trellis root; h_0 premise not provable as is
 
 - **(A2) in Lean (A2.lean), compiled in the L8 session only:** for every band circle C, m(C) = CircleMatrix C + 1 is not in the interior of Gamma3, following LEMMA_BR's Corollary (m(C) + delta I not in Gamma3 for every delta > 0). Only input: Trellis's root BandOdometerTheorem. No Lemma 10.3 input and nothing about our g_C. mC_circle checks m(C) has centre (a - b, 2c) and radius a + b - 2, as in Trellis's BandCircleEuclideanData.
