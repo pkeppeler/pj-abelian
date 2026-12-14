@@ -1,0 +1,101 @@
+# Weekly independent build of the authors' Lean formalization of Levine-Pegden-Smart (Trellis, package `tablet`,
+# https://github.com/wpegden/superharmonic) at the audited pin, together with L8's bridge (lines/L8/TrellisBridge).
+# Fails if:
+#  - the pinned commits of Trellis or Mathlib cannot be fetched or resolve to anything else;
+#  - Trellis or the bridge fails to build;
+#  - any of Trellis's five root theorems, or any bridge theorem, depends on sorry or on an axiom outside
+#    propext, Classical.choice, Quot.sound (native_decide would show up as Lean.ofReduceBool);
+#  - a bridge theorem is missing from lines/L8/TrellisBridge/AxiomCheck.lean;
+#  - an escape hatch (sorry, axiom declaration, native_decide, implemented_by, unsafe, ofReduceBool) appears in
+#    the bridge sources or in Trellis's Tablet/ sources.
+# No Trellis code is stored in this repository: it is fetched at the pin on each run.
+name: Lean Trellis + bridge (weekly)
+
+on:
+  schedule:
+    - cron: "41 4 * * 1"   # Mondays 04:41 UTC
+  push:
+    paths: ["lines/L8/TrellisBridge/**", ".github/workflows/lean-trellis.yml", ".github/scripts/lean_axiom_check.sh"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TRELLIS_PIN: 45094b210503f117502dec51caf737e96da221f8
+  MATHLIB_PIN: db584cd6d46c92f209a44c0f1c829460d327499d
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+        working-directory: lines/L8/TrellisBridge
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Every bridge theorem is in AxiomCheck.lean
+        run: |
+          grep -hoE "^[[:space:]]*(private )?(theorem|lemma) [A-Za-z0-9_'.]+" TrellisBridge/*.lean \
+            | awk '{print $NF}' | sort > /tmp/declared.txt
+          grep -oE "#print axioms L8Bridge\.[A-Za-z0-9_'.]+" AxiomCheck.lean | sed 's/.*L8Bridge\.//' | sort > /tmp/listed.txt
+          echo "declared: $(wc -l < /tmp/declared.txt), listed: $(wc -l < /tmp/listed.txt)"
+          diff /tmp/declared.txt /tmp/listed.txt
+
+      - name: Escape-hatch scan (bridge sources)
+        run: |
+          if grep -nE "\bsorry\b|^[[:space:]]*axiom[[:space:]]|native_decide|implemented_by|\bunsafe\b|ofReduceBool" \
+               TrellisBridge.lean TrellisBridge/*.lean; then
+            echo "escape hatch found in the bridge"; exit 1
+          fi
+          echo "bridge: no escape hatches"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Resolve dependencies and check the pins
+        run: |
+          lake update
+          t=$(git -C .lake/packages/tablet rev-parse HEAD)
+          m=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "tablet $t"; echo "mathlib $m"
+          [ "$t" = "$TRELLIS_PIN" ] || { echo "Trellis is not at the audited pin"; exit 1; }
+          [ "$m" = "$MATHLIB_PIN" ] || { echo "Mathlib is not at Trellis's pin"; exit 1; }
+          diff .lake/packages/tablet/lean-toolchain lean-toolchain
+
+      - name: Escape-hatch scan (Trellis Tablet/ sources)
+        run: |
+          n=$(ls .lake/packages/tablet/Tablet/*.lean | wc -l); echo "Tablet files: $n"
+          if grep -nE "\bsorry\b|^[[:space:]]*axiom[[:space:]]|native_decide|implemented_by|\bunsafe\b|ofReduceBool" \
+               .lake/packages/tablet/Tablet/*.lean; then
+            echo "escape hatch found in Trellis"; exit 1
+          fi
+          echo "Trellis: no escape hatches"
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Build all of Trellis
+        run: lake build Tablet
+
+      - name: Build the bridge
+        run: lake build
+
+      - name: Axiom check (Trellis roots)
+        run: |
+          {
+            echo "import Tablet"
+            for r in IntegerSuperharmonicCharacterization BandOdometerTheorem IntegralityTiling LambdaTiling BandLatticeEquality; do
+              echo "#print axioms $r"
+            done
+          } > /tmp/TrellisRoots.lean
+          cp /tmp/TrellisRoots.lean TrellisRootsCI.lean
+          bash "$GITHUB_WORKSPACE/.github/scripts/lean_axiom_check.sh" TrellisRootsCI.lean
+
+      - name: Axiom check (bridge)
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/lean_axiom_check.sh" AxiomCheck.lean
