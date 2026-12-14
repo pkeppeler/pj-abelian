@@ -132,3 +132,7 @@ import L33Topology
 #print axioms L33.LemmaGInit.hseam_of_axis
 #print axioms L33.LemmaGInit.hY0_of_region
 #print axioms L33.LemmaGInit.hP0_of_region
+-- C1 start of chain arcs
+#print axioms L33.extend_trans_of_le
+#print axioms L33.C1Start.trans
+#print axioms L33.exists_C1_chain

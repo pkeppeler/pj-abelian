@@ -256,22 +256,23 @@ toward `c_b`, `c₁` is m's arc toward `c_m`), and `fillY_corner_am` (`c₀` a's
 
 ### `LemmaT.hfillD_cone_P` / `_Y`, `hfillD_of_corner` (`hfillD`, N 11.4 l. 937-944, child-cusp)
 
-Conclusion: `lemmaT`'s hypothesis `hfillD` (inside F meets inside D) exactly.
+Conclusion: `lemmaT`'s hypothesis `hfillD` (inside F meets inside D) exactly. The route is an alternative to N 11.4's argument (E1 outside D, instead of the theta-curve at `z_am`); same conclusion. The chain arcs' `C1Start` (`dc`, `d₈`) comes from `exists_C1_chain` (ChainC1.lean).
 
 | hypothesis | stands for | hand proof | strength |
 |---|---|---|---|
 | `hA1`, `hA2` | A1, A2 inside J_ab | as for `lemmaT` (the same hypotheses) | weaker (meets) |
 | `γA`, `γa`, `γc`, `c₈`: injective paths from `z_am` with ranges `E6`, `E0`, `E1`, `E8 ∪ E5` | A1, a's fill arc α₁(a), a's chain arc α₂(a), m's fill arc A3 followed by α₁(b), as simple arcs | (A); `c₈` by `concat_isArc` | = |
-| `dA`, `d₈`: C¹ with tangents positive multiples of the cone edge `u` (P) / `w` (Y) | "A1 = m's chain arc, ray ρ_m (the same ray as m's arc of fill(a, m, b): m's cusp)" | (H-L'), N 9.1; LPS Thm 5.5 (group A) | = |
-| `da`, `dc`: tangents `ka w` and `-(kc ka w)` (P; `u` on the Y side) | "α₁(a) tangent ray ρ_a; α₂(a) ray -ρ_a (a is smooth through z)" | (H-L'), N 9.1; LPS Thm 5.5 | = |
+| `dA`, `d₈`: C¹ with tangents positive multiples of the cone edge `u` (P) / `w` (Y). `d₈` is for the chain arc A3 + α₁(b); `exists_C1_chain` gives it from A3's `C1Start` | "A1 = m's chain arc, ray ρ_m (the same ray as m's arc of fill(a, m, b): m's cusp)" | (H-L'), N 9.1; LPS Thm 5.5 (group A) | = |
+| `da`, `dc`: tangents `ka w` and `-(kc ka w)` (P; `u` on the Y side). `dc` is for a's chain arc; `exists_C1_chain` gives it from its first fill arc's `C1Start` | "α₁(a) tangent ray ρ_a; α₂(a) ray -ρ_a (a is smooth through z)" | (H-L'), N 9.1; LPS Thm 5.5 | = |
 | `huw : 0 < cross u w` | the fill corner is convex (right angle) | `hex_corners_open` | = |
 | `hF : filledHull F ⊆ K`, `hK : K ⊆ Cone z_am u w` | F ⊆ Z, Z in its corner cone | LPS Thm 7.1 (input), and `hex_cone_am` (P side, walls) / `hexY_cone_am` (Y side), proved | = |
 
 What the proof uses beyond these hypotheses, all proved in Lean:
 - `D` is a Jordan curve (`jordan_D`, from the plane graph).
 - `D` lies in the closed hull of `J_ab` (`D_subset_filledHull`, from `hA1`, `hA2`), so a's chain arc `E1` lies outside
-  `D` (`relint_E1_outside_D`, with `filledHull_filledHull_subset`). This is N 11.4's "the sector next to α₂(a)
-  belongs to int J_am", in the form "outside D".
+  `D` (`relint_E1_outside_D`, with `filledHull_filledHull_subset`). This is an **alternative route** to N 11.4's
+  conclusion. NOTES argues that "the sector next to α₂(a) belongs to int J_am", via the theta-curve at `z_am`; Lean
+  uses "E1 is outside D" instead, and needs no theta-curve.
 - `E1` leaves into the reflex sector of `D`'s corner, so the convex sector `(ρ_a, ρ_m)` is the inside of `D` near
   `z_am` (`two_arc_third`; only `D`'s two corner arcs need radial control, `two_arc_sectors` now asks for the face
   cover only near the corner).
@@ -602,23 +603,35 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
 
 What has no Lean proof inside L33. Items are named by ledger table and row; the cited source carries each.
 
-**A. External LPS facts (stay inputs).**
-- (A) simple arcs and Jordan fills [LPS Thm 5.5 / Def 5.6]:
+**A. Inputs about the fills: external (LPS, carried by L12/L13) and our own.**
+
+LPS's own proofs of A.1 and A.3 are incomplete; L12/L13 carry them (docs/citations_hardening.md C1(b), C1(d)).
+- A.1 (external): simple arcs and Jordan fills [LPS Thm 5.5 / Def 5.6; L12/L13]:
   - `concat_arc` `hinj`;
   - `lemmaT` `G.arc 0, 5, 8`;
   - corner theorems: `c₀ c₁` injective, `range ∩ = {a, b}`.
-- C¹ tangent rays [LPS Thm 5.5 + L10 Thm 5; the apex lines are re-proved from L8]:
-  - `three_sectors` / `theta_*` `C1Start cᵢ vᵢ`;
-  - corner theorems: `C1Start` with `hv₀`, `hv₁` (the rays point at the apexes).
-- F ⊆ Z [LPS Thm 7.1, L8 (E3)]: `fill_corner_*` `hF`.
-- Parent-cusp separation [N 11.4 l. 950-953, strict convexity]: `theta_cusp` / `cusp_sectors` `s₁`, `s₂`. Numerical
-  evidence only (referee 3a test E).
+- A.2 C¹ tangent rays, in two parts:
+  - (external) the fill arcs are C¹ at their ends [LPS Thm 5.5; L12]: the `C1Start` of each fill arc.
+  - (ours) the ray data: which ray each arc leaves along, oriented toward the apex; the child-cusp and parent-cusp
+    patterns [N 9.1, from L10 Thm 5; the apex lines `apex_*` are re-proved from L8]. These are the tangent vectors
+    in `C1Start` (`hv₀`, `hv₁`, `dA`, `da`, `dc`, `d₈`, the `vᵢ` of `three_sectors` / `theta_*`).
+  - Chain arcs (a fill arc followed by the rest of the chain) need their own `C1Start` (`γc` for E1 and `c₈` in
+    `hfillD_cone_*`; the chain arcs in `theta_*` / corner uses). `concat_isArc` gives no derivative information, but
+    `L33.exists_C1_chain` (ChainC1.lean) derives it. If the first piece is an injective path with `C1Start γ v` and
+    the rest is an arc meeting it only at the junction, the glued path `γ.trans δ` is injective, has the union as
+    range, and has `C1Start (2 v)` (the same ray). So a chain arc's C¹ start reduces to its first fill arc's (A.2
+    external part) plus the meeting condition (B).
+- A.3 (external): F ⊆ Z [LPS Thm 7.1, L8 (E3); L12/L13]: `fill_corner_*` / `hfillD_cone_*` `hF`.
+- A.4 (ours): the parent-cusp separation, `theta_cusp` / `cusp_sectors` `s₁`, `s₂`. N 11.4 l. 949-951 argues it:
+  each arc lies in its outer triangle, which has a side on `l_a`, and by strict convexity it meets `l_a` only at `z`.
+  Only the strict convexity comes from LPS (Apollonian curves). Referee 3a's test E checks the conclusion
+  numerically.
 
-**B. Combinatorics certified in L11 / (G2c-side).**
+**B. Combinatorics certified in L11 / (G2c-side), and L10's own algebra.**
 - `concat_arc` `hcons`, `hfar`, `hq`.
 - `lemmaT` `G.meet`, `G.v_inj`, `hfillA`.
 - `init` / `step` `G₀.meet`, `G₀.v_inj`, `G.meet`, `G.v_inj`.
-- `step` `strip` [(B1)].
+- `step` `strip`: (B1), which is L10 sec. 11.1's own exact algebra (not L11).
 
 **C. (G3) diameter bounds** (a separate hand input; formalizing it is 300-500 lines of explicit geometry, deferred):
 - `concat_arc` `hdiam`, `hp`.
@@ -629,7 +642,8 @@ What has no Lean proof inside L33. Items are named by ledger table and row; the 
 inputs:
 - `hA1`, `hA2`, `ha`, `hb`, `hc`, `hband`, `hseam`: the graph picture at one boundary point, plus side conditions.
 - `hY0`, `hP0`: the open side region of the cap, plus a graph picture at a seam point.
-- `hfillD`: groups A and B (child-cusp only).
+- `hfillD`: groups A and B (child-cusp only). The chain arcs' `C1Start` (`γc`, `c₈`) is no longer a hand step:
+  `exists_C1_chain` derives it from the first fill arc's `C1Start` and the meeting condition.
 
 The geometric inputs are: Theorem 1 (the seam is a graph), (G2c-side)(2) (hexagons on their side), (B1), (beta3),
 (E3) (the side of the seam). Still hand: `hfillD` in the Y-side parent-cusp pattern.
@@ -637,7 +651,9 @@ The geometric inputs are: Theorem 1 (the seam is a graph), (G2c-side)(2) (hexago
 **E. Bookkeeping, definitional, "added".**
 - `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`, `hQ`.
 - `cover_limit` `hL`, `hR`, `hseam`.
-- `lemmaT` `G.arc 1, 4, 6, 7` (from C1) and `G.arc 2, 3` (Theorem 1: the seam is simple).
+- `lemmaT` `G.arc 1, 4, 6, 7` (from C1).
+
+`lemmaT` `G.arc 2, 3` (the seam pieces are simple) are not bookkeeping: they are L10 Theorem 1.
 
 Fully closed in Lean, given the inputs above:
 - the theta-curve theorem;
@@ -645,3 +661,13 @@ Fully closed in Lean, given the inputs above:
 - T(iv) given (G3);
 - the patch closures;
 - the corner sector, given LPS 5.5 and LPS 7.1.
+
+## C¹ start of chain arcs (`ChainC1.lean`)
+
+- `L33.extend_trans_of_le`: `(γ.trans δ).extend t = γ.extend (2t)` for `t ≤ 1/2`.
+- `L33.C1Start.trans`: `C1Start γ v → C1Start (γ.trans δ) (2 • v)`.
+- `L33.exists_C1_chain`: an injective path `γ` with `C1Start γ v`, plus an arc from its end that meets it only at
+  the junction, gives an injective path for the union with `C1Start (2 • v)`.
+  - Use: every chain arc that enters a corner or theta theorem gets its `C1Start` from its first fill arc's.
+  - Hypotheses: injectivity and `C1Start` of the first piece (A.1, A.2), and the meeting condition (B).
+  - Witness: `γ` the segment `0 → 1`, `R` the segment `1 → 1 + i`.
