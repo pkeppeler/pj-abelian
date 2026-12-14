@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 11:12Z (L29 1e60475 merged): the 4800 error clusters come from pieces the continuum lacks, not misplaced boundaries
+
+L29 compared U* against the continuum map Hessian by Hessian at W = 3001, 4800 and 7801 (lines/L29/PIECES.md sec. 3j; results/chain_geom.txt, chain_ab2.txt, chain_ab2_near4800.txt). Line-reported, labelled [cert] by L29. I have not rerun these: they need L29's cached continuum and segmentation pickles, which would mean regenerating the maps at all three widths.
+
+- Some chain circles of the continuum have no true patch at all. For example (50/49, 1, -6/7) covers 2476 continuum cells at 4800 and is absent from U*. Size alone does not decide it: chain member n = 11, with 905 cells, does exist.
+- U* breaks the chain's mirror symmetry: for n >= 7 it keeps mostly one orientation.
+- True patches are often larger than their continuum counterpart, and split. For example (1, 65/64, -7/8) at 7801 has 1954 true cells against 44 in the continuum.
+- U* has patches with a + b = 2 that the continuum lacks. These are gencat's radius-0 "tangency point" class: a circle of radius a + b - 2 = 0.
+  - Outside the band (2,0,0) they cover 19,180 / 57,734 / 170,018 cells of the quarter at 3001 / 4800 / 7801. That is 0.57% / 0.67% / 0.74%, a share that grows with W.
+  - In the continuum they cover tens of cells.
+- At 4800, 89.3% of the criterion seeds lie within 32 cells of a true tangency-point patch, against 2.6% of big-piece cells.
+
+Reading: the continuum gives tangency points zero area, while the finite grid replaces chain circles it cannot resolve with tangency-point patches. So there is no continuum-only rule for where patches end. A fix would need a finite-W law for where tangency patches appear, how big they are and what their patterns look like. gencat cannot generate those patterns, because they are not circles. Not attempted. L29 labels as [conjecture] that (1,1,-6/7) and (1,1,-7/8) at 4800 match chain members n = 7 and 8; (1,1,-7/9) at 7801 does not fit that form.
+
+Next: L29 dropped the full 7801 rule run, since there is no rule to pre-register. It is running a cheaper diagnostic instead: the 7801 seed distribution with the current rule, solved from U*. Its predictions were committed in 1e60475 (11:10:49Z) before the run:
+- (P1) seeds and pre-peel wrong cells are both nonzero;
+- (P2) at least 80% of seeds lie within 32 cells of a tangency-point patch, against under 10% of big-piece cells.
+Budget 1 to 2 h, hard stop at 4 h.
+
+Status of the "exact grid from equations" wall: still open. The obstacle is now named: a finite-size law for tangency-point patches. It is not a boundary-tuning problem.
+
 ## 2026-12-14 11:07Z (L29 c05753c, merged): where the W = 4800 pre-peel errors are
 
 - Diagnostic, reads the identity: the same system solved from U* reproduces exactly the 42,358 wrong cells [cert]. 1,432 seed cells fail the Theorem-3 criterion; every wrong cell is a seed or raised from one; excess decays outward from the seeds.
