@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:25Z (L30 525a529 pre-registration, f0ad9a2 result, merged): corner renormalisation gives no explicit filler; stopped
+- Question: along W -> W/lambda (chain 100, 193, 372, 716, 1378), is the corner mismatch
+  D = v_W + x(W'-W) - xy - v_W' a fixed quadratic correction plus O(1)?
+- P1 (negative) held at 3 of 4 steps. On the 0.1 L' corner box, a 6-term quadratic fit leaves max residual
+  0.22, 0.55, 0.33, 0.42 of max|D|. The residual grows like about L^1.6 (2.2, 5.5, 16.8, 68.1).
+- P2 also held at 3 of 4: max|D| is about 1e-4 L'^2, a continuum-size mode, which L30 identifies with L9's
+  anisotropic Y mode.
+- By the pre-registered rule the route stops.
+- Caveat: the pre-registration and the result were committed 20 s apart. I asked L30 to state in WINDOW.md
+  whether any fit of D was run before 525a529. My own rerun of corner_fit.py from a clean copy is running (rr133).
+- Next for L30: route (b), the s0 ladder sum through L31's depth >= 3 map. It must deal with the free integer
+  per level that L31 measured.
+
 ## 2026-12-14 15:23Z (L30 8f2dbe7, merged): least-action repair of the piece barrier; the explicit fallback filler fails at W = 600
 - WINDOW.md sec. 11. Case A takes the sec. 6 barrier (r = 5) with the fallback U = 0 on unowned cells, then
   applies the least admissible majorant (hsk.c, obstacle mode).
