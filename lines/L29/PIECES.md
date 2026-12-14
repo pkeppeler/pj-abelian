@@ -680,6 +680,31 @@ Measured [cert], W = 600 (EXPLORATORY: this floor(V) test was not pre-registered
   repair costs O(rounds x cells), and the solve should then cost about as much as the V-start run. A 4800 run with
   this start will be pre-registered before it is run.
 
+**W = 4800, pre-registered (`PREREG_idfree4800.md`, `results/idfree_runs.jsonl` W = 4800 row) [cert].**
+"No identity data consumed at solve time; settings tuned on earlier identities."
+* Status vs pre-registration: MATCHES. The largest per-piece pair count was 63,848,568, and no piece exceeded 1e9 pairs.
+  So the cap raised to 1e10 after registration skipped nothing that a 1e9 cap would have kept, and changed nothing.
+* Attempt 1 was lost when the container was reclaimed mid-solve (`results/idfree4800_attempt1.txt`). It was repeated
+  unchanged, and the repeat was announced in advance. The build, repair and violation sequence are identical in both
+  attempts (the run is deterministic).
+* System: 274 continuum pieces of at least 1600 cells, with all 274 Hessians generated (261 circles, 13 integer
+  quadratics). 6,425,223 versions, 2.19e9 pairs, free fraction 0.344.
+* Part (1), PASS: the repair to recurrence terminates in 774 rounds (36,155,178 cell-units lowered, 387 s). The gap to
+  U* is mean 608.3, max 1336, about 8.8x the W = 600 mean (W ratio 8).
+* Part (2), FAIL, as predicted in the pre-registration: the pre-peel least solution differs from U* on 42,358 cells, with
+  excess between 0 and +11. It is never below U*, as Lemma 2 requires.
+* Peel: 11 rounds, 157,120 cell-lowerings, ending with 0 wrong cells. So U* is recovered from the system plus the peel,
+  with no identity read before the comparison. As always, the peel is Lemma 7, not evidence about the pieces.
+* Cost [measured]: solve 16,587 s (1.634e9 pops), wall 17,748 s. That is 1.65x the V-start solve, against the
+  pre-registration's estimate of about 1x. Memory: system "used" peaked at 2.94 GB. On top of that, the 8.2 GB
+  disk-backed version file is mmapped and served from page cache (lsys4 RSS about 9.2 GB).
+* For comparison, the V-start runs at K = 2.5 had 51,127 (data catalogue) and 51,824 (generated catalogue) pre-peel
+  wrong cells. This run differs from those in K (3 vs 2.5), minpiece and catalogue at once, so the difference is not
+  attributed to any single setting.
+* Field names: the committed row says `initially_unburnt` (it is the unburnt count AFTER repair, 0 = the recurrence
+  certificate) and `preppeel_wrong_cells` (a typo). idfree.py now writes `final_unburnt` and `prepeel_wrong_cells`.
+  Only the labels changed.
+
 ## 3h. Catalogue keys: XY and diag(1, -1) equivalences (L32's remark)
 
 * Adding the integer harmonic quadratics X Y (c -> c + 1) or (X(X-1) - Y(Y-1))/2 (A -> A + diag(1, -1)) changes the
