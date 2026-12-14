@@ -128,7 +128,6 @@ But each arc lies in its outer triangle, which has a side on l_a, and by strict 
 |---|---|
 | α₁(a), α₂(a) leave z along the same ray ρ_a | `c₁, c₂` with `C1Start` and tangent vectors `v₁ = ‖v₁‖e^{iβ}`, `v₂ = ‖v₂‖e^{iβ}` (same angle) |
 | "lie in opposite open half-planes of l_a" | `s₁ : ∃ ρ₁ > 0, ∀ z ∈ range c₁, z ≠ a → ‖z-a‖ < ρ₁ → 0 < Im((z-a)/v₁)`, `s₂` likewise with `Im < 0`, i.e. near `a` only |
-
 | the third arc (A1 along -ρ_m, or m's fill arc along ρ_m) | `c` with tangent angle `β₃`, `β < β₃ < β + 2π` |
 | "fixes the cyclic order" and the faces near z | the common tangent ray lies in the cusp face (outside of `c₁ ∪ c₂` in `theta_cusp`); directions in `(β, β₃)` lie in the face between `c₁` and `c`; directions in `(β₃, β + 2π)` in the face between `c` and `c₂` |
 
