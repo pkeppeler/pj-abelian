@@ -52,6 +52,17 @@ hypotheses, so **the theorem says nothing if one of them is false**; (d) arbitra
 | `L28Certs` | (d) | `c : ℕ → ℤ` arbitrary; satisfiable by the tabulated function (`L28CERTS.md`) |
 | Trellis bridge (`TrellisBridge/`) | see `TRELLIS_CHECK.md` sec. 8.3 | undischarged hypotheses are listed there |
 
+## Closed-form scaling for L33 (`Scaling.lean`, default target)
+
+Stated with exact constants so L33 can match them by statement. `X(-k) = Xw k = X0 λ^k`, `Y(-k) = Ys k = Y0 μ^k`,
+`w_k = wTouch k = (τ X(-k) - Y(-k)/τ)/2`, `Dw_k = DwT k = w_k - w_(k+1)`.
+* `unit_scaling k`: `dX_k = X0 λ^k (1-λ)`, `dY_k = Y0 μ^k (1-μ)`, `Y(-k) ≤ Y0 μ^(k-1)` for `k ≥ 1`, and
+  `dX_k + dY_k ≤ (X0 (1-λ) + Y0 (1-μ)) λ^k`.
+* `wall_scaling k`: closed form of `Dw_k`; `Dw_k ≤ C0 λ^k`, `C0 = τ X0 (1-λ)/2`; `c0 λ^k ≤ Dw_k` with
+  `c0 = τ(τ+1)/((τ²+1)(τ²+τ+1)) > 0` (`gap_pos`: `τ X0 (1-λ) - Y0 (1-μ)/τ = 2 c0`); `Dw_k > 0`.
+These are statements about the closed-form data (the same data as the wall-law witness); identifying them with the
+limit seam is input E1.
+
 ## Feasibility note: moving the seam row of the non-vacuity table to (b)
 
 **What the seam theorems are.** Every Phase C seam theorem is a uniqueness (rigidity) statement over *candidate*

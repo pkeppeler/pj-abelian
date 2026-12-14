@@ -398,6 +398,11 @@ import SandpileL8
 #print axioms SandpileL8.Grid.e_fscFree
 #print axioms SandpileL8.Grid.identity_unique
 #print axioms SandpileL8.Grid.identity_char
+#print axioms SandpileL8.Y0_pos
+#print axioms SandpileL8.mu_le_lam
+#print axioms SandpileL8.unit_scaling
+#print axioms SandpileL8.gap_pos
+#print axioms SandpileL8.wall_scaling
 #print axioms SandpileL8.eq_zero_of_abs_le_pow
 #print axioms SandpileL8.X_family_law
 #print axioms SandpileL8.Y_family_law
