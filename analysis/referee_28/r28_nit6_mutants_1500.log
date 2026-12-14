@@ -1,0 +1,15 @@
+== weak
+# COVERAGE KEY DOES NOT CARRY THE GEOMETRY (!) 600
+# COVERAGE covered: chain post-Diamond terminals, U = Q copy 944
+# COVERAGE covered: chain post-Diamond terminals, U = big parent 816
+# COVERAGE key left inverse: decode(key) = (members with translations, x, U with translation) on every enumerated split and every chain terminal: False (732 failures)
+# COVERAGE key injective: False (600 keys = 600 splits checked required; 0 keys seen twice; 0 chain geometries matched to a key of another geometry; 300 distinct (Q, member-geometry) pairs)
+# COVERAGE: 1760 chain terminals (with multiplicity) map to 600 distinct enumerated cases: FAIL
+# RESULT FAIL (600)
+== zeroT
+# COVERAGE covered: chain post-Diamond terminals, U = Q copy 944
+# COVERAGE covered: chain post-Diamond terminals, U = big parent 816
+# COVERAGE key left inverse: decode(key) = (members with translations, x, U with translation) on every enumerated split and every chain terminal: True (0 failures)
+# COVERAGE key injective: True (600 keys = 600 splits checked required; 0 keys seen twice; 0 chain geometries matched to a key of another geometry; 300 distinct (Q, member-geometry) pairs)
+# COVERAGE: 1760 chain terminals (with multiplicity) map to 600 distinct enumerated cases: PASS
+# RESULT PASS

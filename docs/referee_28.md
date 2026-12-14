@@ -658,3 +658,62 @@ That matches L23's "20 Diamond and 62 Ford".
 
 **NIT 5: CLOSED.** All of FIX 1-8 and NIT 5 are now applied. NIT 6 (vacuous injectivity line in
 `annals_ef4_pdslope.py`) is the only open item, and it is cosmetic.
+
+## 12. NIT 6 (L23 M81, e7621e4)
+
+At my check, e7621e4 is on `claude/line-L23-annals`. It is not yet in the merged head I fetched
+(`claude/sleepy-newton-ik980m` at 94c25f8). I checked it from a `git archive e7621e4` copy.
+
+**Reruns.**
+- `annals_ef4_pdslope.py 1500`: exit 0, IDENTICAL.
+- `--mutant 600`: exit 1, IDENTICAL.
+- `--mutweakkey 1500`: exit 1, IDENTICAL.
+
+**My "weak" mutant** (sec. 11: the pre-M79 key on both sides, applied by string replacement independently of L23's
+flag): **now FAILS**. The decoder rejects all 600 enumerated keys and 132 chain keys (732), and injectivity is reported
+False. This is the same result as `--mutweakkey`. (`r28_nit6_mutants_1500.log`, `r28_nit6_mutants.diff`.)
+
+**Is the decoder a genuine left inverse, or a tautology?**
+- It reads only from the key: `decode(key) = key[3:6]` if well formed. So it does not read the geometry from
+  elsewhere. Good.
+- But the "g" it is compared with is not computed independently.
+  - On the enumerated side, `geo = gkey` is the key expression itself, captured before `--mutweakkey` overwrites it.
+  - On the chain side, `geo_c = key`, likewise.
+- So decode(key(g)) = g holds by definition for whatever expression builds the key. The check catches a key whose
+  *shape* differs from the geometry tuple (the old key: wrong length and types), or a key mutated after `geo` was
+  taken. It does not catch a lossy key of the *same* shape.
+- Mutant `zeroT` shows this: every translation is replaced by (0, 0), consistently on both sides, in the one
+  expression that builds key and geo. Result: **RESULT PASS**.
+  - "left inverse: True (0 failures)";
+  - "injective: True";
+  - "600 keys = 600 splits, 0 seen twice";
+  - but only "300 distinct (Q, member-geometry) pairs".
+- zeroT stays injective on the data, through s, x and U's circle. So no data-level count can see it, as with the old key
+  at c ≤ 1500.
+
+**Does (a) compare independently recomputed geometry?**
+- No. (a) tests `GEO[key] != geo_c`.
+- With the real key, GEO[key] = key and geo_c = key. So (a) fires only if two different keys are equal, which is
+  impossible.
+- (a) is live only under `--mutweakkey`, where the key is overwritten after geo is taken.
+- The chain-side geometry *is* computed independently of the enumerated side (from META, Tm and `instance()`), but
+  only through the key itself. The real independent comparison is the key match, and the frame mutants of sec. 11
+  show that it is a genuine geometric match.
+
+**Assessment.**
+- (c) stays **CLOSED**, for the reasons of sec. 11: the key carries the full relative geometry by construction (code
+  read), and the two sides use one frame (frame/xshift/enumnoT mutants lose all 1,760).
+- M81's gate now rejects the specific pre-M79 key. It cannot certify "injective by construction". No data gate can,
+  and the decoder's reference is the key itself.
+- **NIT 7 (optional, cosmetic).** To make (a) meaningful, compute the geometry on each side from the *square sets*,
+  independently of the key:
+  - enumerated side: frozenset((circle, squares relative to X)) from the placed tiles;
+  - chain side: the same from Tm[n].
+  - Then assert equality for every matched terminal.
+
+  That certifies "every terminal is geometrically one of the enumerated cases" directly, whatever the key. It would
+  make the injectivity and decoder lines unnecessary. Otherwise, reword the decoder line as "the key has the
+  geometric shape", not "left inverse".
+
+**NIT 6: resolved as to the reported vacuity of the old gate (the weak key now fails). NIT 7 records the remaining
+cosmetic point. Nothing changes for 11.27's verdict (sec. 8: PASS WITH FIX, FIX 8 closed).**
