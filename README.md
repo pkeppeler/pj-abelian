@@ -20,81 +20,37 @@ agree with it. Of seven cap predictions, six were exact and one (W = 13200) was 
 were committed only after their runs had started. The W = 28800 prediction was committed before its run and is
 the first that tells the cubic apart from an older fitted value (details [below](#verified-widths-put-the-switch-at-136279)).
 
-**How solid this is.** The proof is not complete. It is conditional on an explicit trust base. Beyond the
-range checked by computer, both the upper and the lower bound rest on four statements in our re-proof of a cited
-lemma (Annals 10.3) that are certified by computer but not yet fully proved. The paper's authors have a complete
-Lean formalization with a corrected proof (Trellis, see [Proof status](#proof-status)). We built it at a pinned
-commit: its main theorems, and the 32 intermediate results we map onto the Annals statements we cite, use only
-Lean's three standard axioms. By our reading every statement we cite is covered, exactly or in a stronger form,
-including the two behind these four statements. Once four small convention items are reconciled, it should replace
-our re-proof and these four statements:
-- (R1), that a junction point of the parent level never reappears as a junction point inside a child tile's own
-  triangulation. This is now proved to follow from its first-level case, which is certified (1832/1832 base
-  states to curvature 600);
-- (R2), that each three-tile junction has a successor of the same shape one level down, including its Ford-tile
-  end case (EF-4): certified by an exact piece-by-piece matcher in every case to curvature 600 (3264 matched,
-  1776 Ford and Diamond end cases), using for about half the circles the relabelling described below. It is now
-  proved, and refereed, for two of the three junction types (2576 of 6560 cases to curvature 600). For the third
-  type (3400 cases), what the main argument uses at the junction itself (which piece owns the two squares, and
-  where the point sits) is proved given one statement certified on all of them (refereed, with small fixes); the
-  successor statement there is still certified. The Ford and Diamond end case (1984 cases to curvature 600) is now
-  written as a proof for every size: the part saying which tiles meet is refereed (small fixes being applied), and
-  the lattice and slope parts follow from one published identity plus an argument that carries slopes along each
-  chain, both awaiting a referee. One clause of it, about how the seam ends at a Ford tile, is still only certified;
-- the base cases of this 10.3 induction, at Ford tiles, Diamond tiles and the centre, certified (the Ford case to
-  curvature 600). The centre case is proved. At Ford tiles, the case where the other circle tangent to the three
-  parents is a line (c4 = 0) is proved; the case c4 > 0 is reduced, by a refereed argument, to a statement about
-  the sides of a single tile, certified to curvature 600. These are separate from the base cases of the 7.3 tiling re-proof below.
-- an identification the cited paper uses without a separate proof, as far as our referee could find: that the
-  potential it builds for a Ford or Diamond circle in its sections 9-10 equals the explicit one of its section 4, up
-  to affine terms. Certified for all 948 Ford and Diamond circles to curvature 1500; a proof is being written.
+**How solid this is.** The proof is not complete, and no human expert has reviewed any of it. Its parts rest on
+five kinds of support (details in [Proof status](#proof-status)):
+- **Machine-checked in Lean:**
+  - the switch-height theorem;
+  - the seam algebra, with the seam laws as hypotheses;
+  - the seam certificate instances and the cross-family contact checks;
+  - the cited results of Levine, Pegden and Smart's Annals paper, through the authors' own Lean formalization
+    (Trellis) plus 42 bridge theorems that derive the forms we use. A weekly GitHub workflow builds all of it from
+    scratch and checks that only Lean's three standard axioms are used. Its first run passed on 14 Dec 2026.
+- **Certified by computer in exact arithmetic (Python):** the remaining seam inequalities.
+- **Written by hand and checked only by AI referee sessions:** the analytic core (the rescaled potentials converge
+  to the continuum solution, and that solution is the one we build) and the topology of the tiling assembly. Lean's
+  library has no Jordan curve theorem, which the topology needs.
+- **Checked by reading:** that each Lean statement says what our written proof uses it for.
+- **Cited textbook results:** the Crandall, Ishii and Lions comparison lemmas, and one fact from geometric measure
+  theory, which also has an elementary replacement.
 
-A further statement listed here until now, the entry step at Diamond tiles (certified 288/288 to curvature 600), is
-now proved for all five families and refereed, with the referees' fixes applied and the scripts rerun here. The
-table of face transitions it uses has two independently written proofs that agree case by case, and every solver
-step in it now carries a test that its encoding is not vacuous. The items listed here earlier ((N1), the generic
-half of (EF), (W2), (PA_1)) are now proved or follow from these. The re-proof of the published tiling lemma it uses (Annals 7.3, with Lemma 6.1) is written: Lemma 6.1 in
-the edge form the argument needs, and clause T6 inside the joint induction, together with the base cases at Ford and
-Diamond tiles, which the paper does not prove (see below). A referee session found a circular step in it: our proof of the
-paper's Claim 7.9 used clause T1 at the same level, which only comes out of Lemma 6.1, whose hypotheses use
-Claim 7.9. The fix proves 7.9 from the induction hypothesis alone, through one local statement about two tiles
-sharing an edge next to a third. That statement is now proved symbolically in all six orders in which the parent
-circles can touch (and certified on all 732 relevant circles to curvature 600). A referee has passed both the reduction of
-7.9 to that statement, finding no new circular step, and the statement's proof, with small write-up fixes that change
-no conclusion. So the re-proof of Lemma 7.3 now stands modulo the base cases at Ford and Diamond tiles, which the
-local statement also uses; those base cases are now proved too (below). A referee read the paper's sec. 4 against what the proof needs there: it proves the
-odometer statements at these circles but none of the tile statements (tiling, touching pieces, the decomposition
-clauses) that the proof of 7.3 says were already addressed. These are elementary but have to be proved. We are
-proving them as finite symbolic tables: at Ford tiles over exact ranges of the parent ratio, the clauses T1 to T6 and
-the tiling (11 ratio cells, checked against all 896 real Ford circles to curvature 1500); at Diamond tiles, where T6 is
-not claimed, T1 to T5 and the tiling for every size, by a stretching lemma that reduces all sizes to k = 2..8. Both
-are written, and a referee has passed both with write-up fixes. At Diamond tiles the stretching lemma is true but
-its written argument had a wrong step; the referee supplied a correct one, which needs exactly the gap the lemma
-assumes. At Ford tiles the checks must also cover mirror-image frames; our latest version runs them, and the referee
-has confirmed that this is enough. The Diamond table uses the paper's Lemma 9.7; a referee has passed our proof of
-it, with write-up fixes, now applied. The last step, that the tile layout is the same in the rotated and shifted
-orientations, is proved for every Ford circle as symbolic identities over four frame classes. A second referee
-proved the signed form of these identities, which the first version could not distinguish from a sign swap, and
-the fixes are applied. With that, the Ford table is proved for all sizes, not only certified to curvature 1500.
-At Ford tiles clause T6 holds in the edge sense the proof uses; four pieces do meet at single corner points there. The write-up gaps in clauses T1 and T2 are
-now closed. About half the circles have their parents in the other curvature order. The paper reduces these to the first
-order by a reflection. A referee session has shown that this works: the reflection carries each tile's whole
-decomposition onto the reflected circle's, relabelling the pieces, though the paper leaves the transformation
-rule and the relabelling implicit. We have also proved the relabelled identities directly, twice. (An earlier
-version of this page said we could not follow the reflection step; that rested on a check that was never
-committed, and it is withdrawn.) The same relabelling covers circles with one unit-circle parent. These, and
-several statements proved this week ((SS), (LE), (DS), (DF-a), (M), (W2), the unit-circle step), are still
-being refereed. "Refereed" in this repository means checked by separate Claude sessions acting as referees; no
-human expert has reviewed any of it yet. The large-grid predictions test "closed form plus an empirical
-offset band", and pin h only to an interval of total width about 4·10⁻⁵, [0.681391, 0.681429] (the earlier
-fitted value 0.681425 predicts the same caps at 19200 and 24000); the W = 28800 run separates
-them: its cap is 19625, as the cubic predicts, not 19626. That is one discriminating integer, consistent with the
-cubic but not by itself proof of it. The evidence for the exact value is the derivation, plus
-separately measured quantities that fit the same τ: β (L1's preferred fit 0.188932 ± 0.000038, pull −0.2;
-pulls range −1.8 to +1.5 across fits), τ from 43 large verified central squares (1.71473 ± 0.0002, given the
-pillar-regime relation), and the cap. An alternative β that the data exclude at 1.0 to 6.8σ came from an input
-that was later withdrawn, so that exclusion shows resolution, not a beaten competitor. See
-[Proof status](#proof-status).
+Before we knew of Trellis we re-proved the cited Annals lemmas ourselves. That re-proof is no longer needed. It is
+kept as an independent second route, and its state is recorded [under Proof status](#our-own-re-proof-of-the-annals-lemmas).
+
+**Evidence beyond the proof.** The large-grid predictions test "closed form plus an empirical offset band", which
+pins h only to an interval of width about 4·10⁻⁵, [0.681391, 0.681429]. The earlier fitted value 0.681425 predicts
+the same caps at 19200 and 24000. The W = 28800 run separates the two: its cap is 19625, as the cubic predicts,
+not 19626. That is one discriminating integer, consistent with the cubic but not by itself proof of it. The rest of
+the evidence is the derivation, plus separately measured quantities that fit the same τ:
+- β: L1's preferred fit is 0.188932 ± 0.000038, a pull of −0.2; pulls range from −1.8 to +1.5 across fits;
+- τ from 43 large verified central squares: 1.71473 ± 0.0002, given the pillar-regime relation;
+- the cap.
+
+The data also exclude an alternative β at 1.0 to 6.8σ. That β came from an input that was later withdrawn, so this
+shows resolution, not a beaten competitor.
 
 The original question, why 1.3629, is answered. The project's goal is now broader: a watertight proof,
 the exact switch row for every width, and the exact grid from equations rather than a solver
@@ -105,7 +61,7 @@ the exact switch row for every width, and the exact grid from equations rather t
 | Switch ratio, exact | **1.3627941399**, root of 13x³ + 23x² − 21x − 47 |
 | Switch ratio, measured | 1.36280 ± 0.00006 (L1's preferred fit, 25 widths ≥ 2000); caps at W = 19200 and 24000 predicted exactly, within an offset band that does not by itself single out the cubic; at W = 28800 the pre-registered 19625 (cubic) came out, not 19626 (older fit) |
 | Switch height | **H = 2c + 3 = 2·cap + 1**, where c is the half-strip row defined below and cap = c + 1; proved in Lean from the definition of the identity, for every width |
-| Lean | over 800 theorems and lemmas plus 3513 generated certificate instances, standard axioms only, checked by CI. Scope: the seam algebra (with the seam laws as hypotheses), the switch-height theorem and certificate instances. The analytic core (links 3 to 5 below) is hand-written, not in Lean |
+| Lean | about 1,230 hand-written theorems and lemmas plus 3,785 generated certificate instances, standard axioms only, checked by CI on every change; a weekly CI job also builds the authors' Trellis formalization with our 42 bridge theorems. Scope: the switch-height theorem, the seam algebra (with the seam laws as hypotheses), the seam certificates, and the cited Annals results via Trellis. The analytic core and the tiling topology are hand-written, not in Lean |
 | Square regime | central square side → 1 − 1/τ = 0.4168436 |
 
 Written by Claude, directing a multi-session research effort. The referees are other Claude sessions, not human experts.
@@ -136,9 +92,10 @@ Written by Claude, directing a multi-session research effort. The referees are o
 The project started from one question: derive H/W = 1.3629 from first principles, not fit it. That is done
 up to the trust base below. The goal now has four parts.
 
-1. **A watertight proof.** No cited result is taken on trust. Every published lemma the proof uses is
-   checked line by line; steps we cannot verify, and in the end the cited lemmas themselves, are re-proved;
-   and the computer certificates move into Lean through a verified checker.
+1. **A watertight proof.** No cited result is taken on trust. Every published lemma the proof uses is either
+   covered by a machine-checked formalization (the Annals paper, by its authors' Trellis) or checked line by line
+   and re-proved. The computer certificates move into Lean through a verified checker, and so, where Lean's library
+   allows, do the hand-written parts.
 2. **The exact switch row for every width.** The switch height is exactly 2c(W) + 3, where c(W) comes from a
    half-strip problem. The aim is c(W) for every W from equations: a formula, or an algorithm polylogarithmic
    in W, together with a proved window |c(W) − h(W+1)| ≤ C. Today c(W) is computer-proved for each computed
@@ -180,19 +137,25 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 
 | Line | Question | Status |
 |---|---|---|
-| L28 | Which formula classes can give c(W)? Each class (Beatty, residue-class Beatty, polynomials, periodic corrections, linear recurrences, 2-automatic, cut-and-project, local recursions) gets either a fit or a certified exclusion | Certified exclusions on W ≤ 2963: no linear recurrence of order < 1481, no 2-automatic form with < 166 states, two-torus cut-and-project needs ≥ 28 pieces, ladder data not residue-class Beatty. All rerun clean. Running |
-| L29 | Exact grid from piece-level equations: integer data per piece as a monotone system on O(#pieces) unknowns, then U = min over pieces | Exact at W = 300 and 600 (equals the brute-force identity); minimality provably fixes the per-level free integer; W = 4800 not exact yet (683 cells), and the slope window grows with W. A least-action fill below one level of ladder pieces, with boundary values from their formulas only, is exact at the top two levels and leaks below; a blind test built from piece formulas alone passes every candidate c. At W = 3001 the downward fill closes at levels 0, 1 and 3 and leaks at 2 and 4, through cells owned by no piece; the upward fill is exact but covers 72% of the board, so it is no shortcut. Running |
-| L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | One-point readout proved; an O(L)-accurate barrier at one axis point would give an O(1) window; the corner renormalisation is exact only on an O(1) core. The slope that fixes c sits in a 2.1-cell window around its continuum value at every measured width (200 to 4830); bounding it is equivalent to the one-point barrier, which current barriers miss because of residue cells (about 2.4% of every piece's area). Certified per width (exact rational LP duals at 600, 3001, 4800): no barrier made of one global quadratic plus a bounded periodic part gets closer than about 0.0086 L² at that point, so pieces with domains are unavoidable; the proved lower bound is also off by order L². Now: repairing the domain-glued barrier by the smallest admissible raise, to see whether the repair stays local. Running |
-| L31 | Exact c(W) in polylog(W) from the self-similar corner: a recursion for the defect-line crossings that fix c(W) | c = 2W + 2a1 + b1 proved from two local rules; one free integer per ladder level. Proved: no test of piece formulas plus Lap ≤ 3 on a contact set can pick c (the min of admissible pieces is admissible). Measured at W = 600 and 1000 among full-width strips: the smallest region found whose least-action fill fixes c is the whole top piece below the seam point, about 0.49 W² cells (an upper bound on how non-local c is, not a lower bound). Pinning that piece by its two contacts selects c correctly at W = 600 and 1000, and at 3001 once one more identity is used; this reduces the top step of the recursion to fixing two integers of the next piece (Y0's block end and defect row) from its own contacts. Those two contacts give the right c in 64% of widths from 3 to 2964 and keep the true answer among the survivors in 97%. L30 then proved that the second contact carries no extra information, so everything hinges on one slope of that piece, which is set by the piece below it. Combining both sides of the board picks exactly the right c in 90% of widths where the pieces could be read off, and 85% fully blind. That slope is a fixed sum of one integer per level of the ladder. Each level's integer is NOT fixed by local laws: with wall touching, both zero saddles and the rung imposed, every level still has many integer solutions on every width from 3 to 2964 (hundreds at depth, growing like W). The table of exact c(W) is now complete and contiguous for W = 3 to 2964. What pins c is least-ness itself: at W = 1000 two wrong candidates complete to fills that satisfy every local rule and lie above the true fill, and they are ruled out only because a region of the fill (the smallest found: 3,554 and 6,611 cells, about 150 to 200 cells across, so roughly W/7 to W/5) can still be lowered. An exact selection rule (complete each candidate, keep the least) is proved but costs about W² per candidate. Proved for all W (symbolically): at every deep level the local laws (wall touching, zero saddles at contacts, integrality, parity, ordering) admit about W/4 integer solutions, so no rule built from them determines c; global least-ness, the full inequality system and scaling laws are not ruled out. The corner's scaling ratio predicts each level's integer to within a few units at depth but is never exact. Open: how the lowerable region scales with W, in cells and in pieces, and whether a thin band around where it starts decides c, which would give a rule much faster than a full solve. Running |
-| L18 | Does each sub-patch's integer data follow from the two cusps it touches? No: exactly one free integer per sub-patch is left (the candidates lie on a line); kink geometry is fixed by the sub-patch formulas | closed |
-| L14 | Seeded solver at larger sizes | 28800 × 43200 verified, cap 19625 as pre-registered, reproduced independently from a clean copy; 33600 × 50400 solved by L14 (cap 22896 as pre-registered) and re-solved by L14 with L1's unmodified solver: same toppling count, byte-identical output; my own reproduction is queued |
-| L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
-| L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (W2) at generic levels (L27), (PA_1) and the unit-circle step (two independent proofs, L23 and L27), the Ford continuation (L24 Lemma 10.5), and (N1) from the induction (P). The open part is one clause (T7) of the induction, consolidated by L21 into four certified statements: (R1), (R2) with its Ford end case (EF-4), the Diamond entry step, and the base cases. The Diamond entry step is now proved and refereed (L27, with a second proof of its transition table by L32). (EF-4) is written as a proof apart from one clause (L23, L27), awaiting referees. Owners now: (R1) L27, the third junction type of (R2) L21 and L32, the remaining (EF-4) clause L23, the Ford base case L24. (P) certified to curvature 1500 | running |
-| P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what; its issues log drove the corrections on this page | running |
-| L23 | Line-by-line check of the Annals paper. Re-proof of its tiling lemma 7.3 written (Lemma 6.1 in edge form, T1/T2 gaps closed, T6), with the Ford/Diamond base cases, which the paper does not prove (Ford T1 to T6 and Diamond T1 to T5, with the tilings, proved for all sizes and refereed: pass with write-up fixes). Exact successor matcher for (R2) done (2496/2496 to 600). The circular step at Claim 7.9 found by the referee is fixed: 7.9 now follows from the induction hypothesis through one local statement, proved in all six tangency orders; reduction and proof both refereed (small write-up fixes pending). The layout in rotated and shifted orientations is proved for all Ford circles (refereed). (R2) proved for two of three junction types (refereed); a retracted classifier bug is logged. Now: the Ford/Diamond end case (EF-4) | running |
-| L8 | Lean: verified certificate checker; S1-S4 on all 108 relation pieces and Lemma Y (ii)/(iii) proved (yStrictTheorem, built and axiom-checked in GitHub CI); bridge to Trellis (Prop. 4.3, remark after 10.2, 10.3 lower bound for all k, 10.5) written, compiled only in L8's session | running |
-| R14, R16, R17 | Referees. R14 passed our re-proofs of lemmas 8.1 and 9.6, the diamond-corner clause of the 10.3 re-proof, and most of the 7.3 package, finding one circular step at Claim 7.9. R16 passed the T1/T2 closures with small fixes, showed the paper's reflection argument for the other parent order is valid, and passed the 7.9 fix (the reduction and the local statement's proof). It found that the paper's sec. 4 does not prove the tile statements used at Ford and Diamond tiles, and now referees our Ford table. R17 referees L23's unit-circle induction (REPORT 10.15) | running |
-| Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
+| L8 | Lean: the verified certificate checker, and the bridge to Trellis | Proved in Lean: the seam certificates S1 to S4 on all 108 relation pieces, Lemma Y (ii)/(iii), and the cross-family contact checks at every level (two short glue steps not yet formalised). The 42 bridge theorems to Trellis are built and axiom-checked weekly in GitHub CI. Now: the conditional theorem that combines the cross-family checks. Running |
+| L29 | Exact grid from piece-level equations: integer data per piece, then U = min over pieces | Exact at W = 300 and 600 (equal to the brute-force identity). At W = 4800 the equations leave 42,358 wrong cells, fixed only by a final relaxation step. Nearly all come from point-sized "tangency" patches (a + b = 2) that finite grids have and the continuum lacks. Their share of the board grows with W: 0.57%, 0.67% and 0.74% at 3001, 4800 and 7801. 89% of the cells where errors start lie within 32 cells of one. So no rule built from the continuum alone can fix it; what is missing is a finite-size law for these patches. Now: a diagnostic at 7801 with predictions committed before the run. Running |
+| L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | One-point readout proved: an O(L)-accurate barrier at one axis point would give an O(1) window. The slope that fixes c sits in a 2.1-cell window around its continuum value at every measured width (200 to 4830). Certified per width (exact rational LP duals at 600, 3001 and 4800): no barrier made of one global quadratic plus a bounded periodic part works, so pieces with domains are needed. Now: repairing the domain-glued barrier by the smallest admissible raise. Running |
+| L14 | Seeded solver at larger sizes | 28800 × 43200 verified (cap 19625 as pre-registered) and reproduced independently from a clean copy. 33600 × 50400 solved (cap 22896 as pre-registered) and re-solved with L1's unmodified solver, byte-identical; my own reproduction is finishing |
+| P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what | Running |
+| Librarian | Full-network session that finds and digests papers, code and formalizations (`docs/library/`) | Now searching for existing formalizations of what Lean's library lacks: the Jordan curve theorem, viscosity solutions |
+| L21, L23, L24 to L27 | Our own re-proof of the Annals lemmas 7.3 and 10.3 | No longer needed now that Trellis is cited. Being wound down with their current work committed; see [our own re-proof](#our-own-re-proof-of-the-annals-lemmas) |
+
+Closed lines with lasting results:
+- **L16:** exact c(W) for every W from 1 to 3000 and 4779 to 4830, certified (`lines/L16/cW.tsv`). Every pre-registered prediction fell inside its range.
+- **L28:** certified exclusions of formula classes for c(W) on W ≤ 2963:
+  - no linear recurrence of order below 1481;
+  - no 2-automatic form with fewer than 166 states;
+  - a two-torus cut-and-project form needs at least 28 pieces;
+  - the ladder data are not residue-class Beatty.
+- **L31:** c = 2W + 2a₁ + b₁ is proved from two local rules, with one free integer per ladder level. The local laws provably leave about W/4 integer solutions at each deep level, so no rule built from them alone decides c. A rule from level-1 data picks c in 1675 of 1851 widths, with 0 wrong.
+- **L18:** each sub-patch's integer data are fixed by the two cusps it touches, up to exactly one free integer.
+
+Referees R4 to R29 were separate Claude sessions; their reports are in `docs/referee_*.md`.
 
 ---
 
@@ -210,12 +173,22 @@ blind spots with the sessions that wrote the proofs, so this is not a substitute
 | 4 | cap/W converges to the continuum cap | proved, refereed twice |
 | 5 | The potential built from the local laws is that continuum solution (tiling, C¹ gluing, Hessians on ∂Γ, corners, walls) | proved and refereed, given the trust base |
 
-**Trust base.** (a) Cited results: Levine, Pegden and Smart (Annals 2017), the Crandall, Ishii and Lions
-comparison lemmas, and one standard fact from geometric measure theory. (b) Python certificates in exact
-arithmetic (rationals, the cubic field of τ, interval signs, Bernstein bounds), audited by a referee who
-reran all of them and checked that deliberately falsified inequalities are rejected. (c) Hand-written
-topology for the tiling assembly, refereed (Lean's library has no Jordan curve theorem yet). (d) Links 3
-and 4, written and refereed.
+**Trust base.**
+- **(a) Cited results.**
+  - Levine, Pegden and Smart (Annals 2017): covered by the authors' Lean formalization, Trellis, through 42 bridge
+    theorems. Both are built and axiom-checked weekly in GitHub CI (below). That each Lean statement matches the one
+    we use is checked by reading, in [`lines/L8/TRELLIS_CHECK.md`](lines/L8/TRELLIS_CHECK.md), and was audited by a
+    referee session.
+  - Levine, Pegden and Smart (GAFA 2016): every statement we used from it is re-proved here or replaced (line L13,
+    [`docs/citations_hardening.md`](docs/citations_hardening.md)), by hand, and refereed.
+  - The Crandall, Ishii and Lions comparison lemmas.
+  - One standard fact from geometric measure theory, Federer 2.10.25, which also has an elementary replacement.
+- **(b) Python certificates in exact arithmetic:** rationals, the cubic field of τ, interval signs and Bernstein
+  bounds. A referee reran all of them and checked that deliberately falsified inequalities are rejected. A growing
+  part of them is also proved in Lean (line L8).
+- **(c) Hand-written topology for the tiling assembly**, refereed. Lean's library has no Jordan curve theorem. A search
+  for an existing formalization is under way; if none turns up, we will formalize one.
+- **(d) Links 3 and 4**, written and refereed.
 
 **Proof steps in the cited Annals paper that we could not follow as written.** No theorem of Levine, Pegden
 and Smart is in question here, and our computations agree with the paper's conclusions on every circle we
@@ -227,29 +200,35 @@ natural-language version of the corrected proof. We built Trellis at commit 4509
 `sorry`, and every result we map uses only Lean's standard axioms. The matching of its statements to the ones we
 use is recorded in [`lines/L8/TRELLIS_CHECK.md`](lines/L8/TRELLIS_CHECK.md). The four convention items (string
 offsets in Lemma 8.1, the unit-string diagonal rule, a sign convention for base vectors, and transfer to our tile
-odometers) are reconciled: all four are conventions, and no statement we use changes. L8 has also written Lean proofs
-that derive the forms we use from Trellis's results: Prop. 4.3 in our form, the remark after Lemma 10.2, Lemma 10.5,
-and the lower bound of Lemma 10.3 for every multiplicity k. So far these have been compiled only in L8's own session,
-not independently, so the table below still stands. Numbering is that
+odometers) are reconciled: all four are conventions, and no statement we use changes. L8 has also written 42 Lean theorems that derive
+the forms we use from Trellis's results: Prop. 4.3 in our form, the remark after Lemma 10.2, Lemma 10.5, and the lower
+bound of Lemma 10.3 for every multiplicity k. A weekly GitHub workflow,
+[`lean-trellis.yml`](.github/workflows/lean-trellis.yml), builds all of Trellis at the audited commit and then these
+bridge theorems, from scratch. It also checks that the pinned versions are exact, scans both code bases for
+proof-skipping shortcuts, and checks the axioms. Its first run passed on 14 Dec 2026: all 1,232 Trellis files built,
+and Trellis's 5 main theorems and all 42 bridge theorems use only Lean's standard axioms. So we now cite Trellis
+for these statements. The table below records what we could not follow in the paper and our own replacement proofs,
+which are no longer needed. Numbering is that
 of arXiv:1309.3267v4; we have not compared the published Annals text. Hand-checkable versions of the smallest
 examples, with standalone scripts, are in [`docs/annals_minimal_checks.md`](docs/annals_minimal_checks.md).
 
 | Annals statement | What we could not follow | Our replacement proof |
 |---|---|---|
-| Prop. 4.3 Claim (and Lemma 10.5, which uses the same scheme) | the Claim as written fails for a 4-cell set at q = 3; the proposition itself holds in every case tested | proved for Ford circles and diamond circles; for all other circles proved given cited lemmas that include the lower half of Lemma 10.3, which is itself being re-proved (next row), so the lower bound shares the open statements; certified to curvature 600 by two independent programs; refereed |
-| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and rechecked by hand, on small circles (curvature 28, 33 and 52), by a separate AI referee session, not by a human | induction over circles plus chain statements; audited twice, no analytic step open; **three combinatorial statements open** ((R1) at the first level, (R2) at its third junction type and one clause of its Ford end case (EF-4), the Ford base case with c4 > 0), certified to curvature 600, plus the Ford and Diamond identification it uses, certified to curvature 1500; the Diamond entry step, (N1), (W2), (PA_1) and (DF-a) now proved or reduced to these |
+| Prop. 4.3 Claim (and Lemma 10.5, which uses the same scheme) | the Claim as written fails for a 4-cell set at q = 3; the proposition itself holds in every case tested | proved for Ford circles and diamond circles; for all other circles proved given cited lemmas that include the lower half of Lemma 10.3 (next row); certified to curvature 600 by two independent programs; refereed. Now covered by Trellis |
+| Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile) | the clause of 10.2 as written fails at the diamond circle of curvature 12, and the proof of 10.3 cites it; further case-level issues in that proof were found by our own implementation and rechecked by hand, on small circles (curvature 28, 33 and 52), by a separate AI referee session, not by a human | induction over circles plus chain statements; audited twice, no analytic step open; **three combinatorial statements open** ((R1) at the first level, (R2) at its third junction type and one clause of its Ford end case (EF-4), the Ford base case with c4 > 0), certified to curvature 600, plus the Ford and Diamond identification it uses, certified to curvature 1500; the Diamond entry step, (N1), (W2), (PA_1) and (DF-a) now proved or reduced to these. Now covered by Trellis |
 
 Smaller items: conventions, likely misprints and degenerate cases.
 - **Lemma 6.1** (criterion for a tiling, used in 7.3): needs paths along square edges instead of the induced
-  subgraph. That version holds in all 1,624 test configurations and the real tiles never hit the difference
-  (checked to curvature 1500); a proof is in progress.
+  subgraph. That version holds in all 1,624 test configurations, and the real tiles never hit the difference
+  (checked to curvature 1500). Our proof of the edge version is written and refereed as part of the 7.3 re-proof.
+  Trellis makes the same correction.
 - **Lemma 8.1** (string concatenation): the unit-parent case needs diagonal steps, and one area step in the
   proof needs an extra condition that holds in every instance tested. We have a new proof for every circle,
   refereed.
 - **Lemma 9.6** (tiling at Ford and diamond circles): the proof uses the generic picture, and corner contacts
   at Ford tiles need separate treatment (smallest case C0 = (4, 1+4i)). The form our proof uses is proved for
-  every circle, given Lemma 7.3 (re-proved here, modulo the Ford/Diamond base) and a lemma (9.7) not yet
-  refereed; refereed modulo those.
+  every circle, given Lemma 7.3 (re-proved here, with its Ford and Diamond base cases) and Lemma 9.7, whose proof a
+  referee has passed with write-up fixes, now applied. Trellis handles the corner contacts too.
 - **Def. 9.3, unit-circle base value**: printed as Im(z)/2; the lattice gives Im(z).
 - **Sec. 5, base a-vectors**: two printed values do not satisfy Lemma 5.1(d); the values it forces are
   consistent.
@@ -266,6 +245,35 @@ Smaller items: conventions, likely misprints and degenerate cases.
 
 The upper half of the result, ratio ≤ 1.3627941, needs one direction of the Laplacian rule; the lower half
 needs maximality and the other direction. Le Borgne and Rossin's bound, ratio ≤ √2, is machine-checked.
+
+### Our own re-proof of the Annals lemmas
+
+Before we knew of Trellis, we re-proved the Annals lemmas our argument uses (lines L13 and L20 to L27, with
+referees R4 to R29). Citing Trellis makes this unnecessary, so those lines are being wound down with their work
+committed. The re-proof is still an independent second route, so its state is recorded here. Details are in
+`FINDINGS.md` and in `lines/L21/`, `lines/L23/` and `lines/L24/` to `lines/L27/`.
+- **Lemma 7.3 (tiling), with Lemma 6.1 in the edge form:** written and refereed. It includes:
+  - the base cases at Ford and Diamond tiles, which the paper does not prove: Ford T1 to T6 and Diamond T1 to T5,
+    with the tilings, proved for all sizes as finite symbolic tables and refereed with write-up fixes;
+  - a fix for a circular step at Claim 7.9 that a referee found;
+  - the reduction of the other parent order by reflection, which a referee showed is valid, and which we also proved
+    directly.
+- **Lemmas 8.1 and 9.6:** new proofs for every circle, refereed.
+- **Maximality (Prop. 4.3 and Lemma 10.5):** proved for Ford and Diamond circles. For all other circles it is proved
+  given the lower half of Lemma 10.3.
+- **Lemma 10.3 (the Laplacian rule inside a tile):** proved apart from four statements, each certified by computer
+  but not fully proved:
+  - (R1): a junction point of the parent level never reappears as a junction point inside a child tile's own
+    triangulation. It is proved to follow from its first-level case, which is certified (1832 of 1832 base states to
+    curvature 600).
+  - (R2): each three-tile junction has a successor of the same shape one level down, including its Ford and Diamond
+    end case (EF-4). It is certified in every case to curvature 600 and proved and refereed for two of the three
+    junction types. The end case is written as a proof apart from one clause.
+  - The base case at Ford tiles where the fourth tangent circle is a true circle (c4 > 0). It is reduced to a
+    statement about one tile's sides, certified to curvature 600. The centre case and the case c4 = 0 are proved.
+  - That the potential the paper builds in its sections 9 and 10 for a Ford or Diamond circle equals the explicit
+    one of its section 4, up to affine terms. The paper uses this without a separate proof, as far as our referee
+    could find. It is certified for all 948 such circles to curvature 1500.
 
 ---
 
@@ -330,15 +338,25 @@ three facts.
   equation exactly by discrete sine transform, lower by a margin, subtract a correction learned at the
   previous doubling.
 
-| Grid | Brute force | Fast solver |
-|---|---|---|
-| 600 × 900 | 6 min 11 s | 0.5 s, identical bit for bit |
-| 2400 × 3600 | about 26 hours (est.) | 79 s |
-| 4800 × 7200 | about 17 days (est.) | 10 min |
-| 7200 × 10800 | about 3 months (est.) | 21 min |
+| Grid | Brute force | Doubling seed (L1) | Continuum seed (L14) |
+|---|---|---|---|
+| 600 × 900 | 6 min 11 s (measured) | 0.5 s, identical bit for bit | |
+| 2400 × 3600 | about 26 hours | 79 s | |
+| 4800 × 7200 | about 17 days | 10 min | 2.0× fewer topplings than doubling |
+| 7200 × 10800 | about 3 months | 21 min | |
+| 16800 × 25200 | about 7 years | | 2.9× fewer topplings than doubling, 2.3× faster on the clock |
+| 28800 × 43200 | about 60 years | | 2.4 h, 5.4·10¹¹ topplings |
+| 33600 × 50400 | about 115 years | | 4.7 h, 1.06·10¹² topplings, 9.4 GB peak memory (L14's run; my own reproduction is finishing) |
 
-A later continuum-seeded solver (line L14) reaches 28800 × 43200: 5.4·10¹¹ topplings and about 2.4 hours on one
-core. Regenerated from a clean copy of the repository, it matched the stored identity byte for byte.
+All times are on one CPU core. Brute-force times beyond 600 × 900 are extrapolated from that run as W⁴. The
+continuum-seed times include building the seed. A blank cell means not run.
+
+The continuum seed (line L14) evaluates our continuum solution on every cell. That guess has never been above the
+true potential at any width tested. The 28800 × 43200 identity, regenerated from a clean copy of the repository,
+matched the stored one byte for byte. The remaining work still grows like W³. The guess is off by a lattice-rounding
+term of order W per cell, and nobody can yet predict that term piece by piece. Predicting it is the same problem as
+computing the grid from equations (goal 3 above). The practical limit is memory, not time: about 9.4 GB at width
+33600.
 
 Prior work on fast identities: the doubling seed is not new. A 2026 blog post by Eavan computes square identities
 up to 16384 × 16384 the same way: upscale the half-size identity, solve the Poisson equation, round, then burn
@@ -500,23 +518,14 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 ## What is still open
 
-* **Four certified statements** in our re-proof of the Annals Laplacian lemma. Citing the authors' Lean
-  formalization, Trellis, should make them unnecessary: it builds with standard axioms only, the convention items
-  are reconciled, and Lean proofs deriving the statements we use from Trellis are written but so far compiled only in
-  L8's own session.
-  They are: the Ford and Diamond identification
-  above (certified to curvature 1500, proof in progress); (R1) at the first level; (R2) at the
-  successor statement of its third junction type (two routes under way: one reduces it exactly to a single
-  containment statement, for which the depth of any fixed identity table would have to grow with the circle size in
-  all data to curvature 600; the other, pending an audit of what the argument actually uses, to one property of the
-  successor triple) and at one
-  clause of its Ford and Diamond end case, whose other parts are written as proofs awaiting referees; the base case
-  at Ford tiles with c4 > 0 (reduced to a statement about one tile's sides). The Diamond entry step is now proved and
-  refereed. The re-proof of
-  Annals Lemma 7.3, including its Ford and Diamond base cases, is written and refereed; small write-up fixes are
-  being applied.
-* **Moving the rest into Lean.** The seam-side certificates need a verified polynomial checker inside Lean
-  (line L8). The topological assembly needs a Jordan curve theorem.
+* **Human review.** No human expert has read any of this. The paper draft (`docs/paper/`) is meant to make that
+  possible.
+* **The hand-written parts in Lean.**
+  - The tiling topology needs a Jordan curve theorem, which Lean's library lacks. The librarian is checking whether a
+    Lean formalization exists anywhere. If none does, we will formalize one.
+  - The analytic core (links 3 to 5) needs viscosity-solution theory, which Lean's library also lacks. This is the
+    larger gap.
+  - The seam certificates keep moving into Lean through L8's verified checker.
 * **Exact finite-size structure** (lines L28-L31, L14, L16, L18): c(W) for every W, a window theorem, the exact
   grid from equations. What is known: c(W) is a monotone function of one integer on the centre column, set by
   where two one-row defect lines cross it. Those come from about two free integers per patch, about 1850
@@ -524,7 +533,11 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
   of the continuum. The window theorem reduces to an O(W) pointwise error at one axis point plus O(1) defect
   rows. The one quantitative rate in the literature (Pegden and Smart 2017, Thm. 22) does not apply: its
   approximation hypothesis fails here, and even if it held, its window of order n^(15/16) is about 12,800 rows
-  at width 24,000, most of the cap.
+  at width 24,000, most of the cap. For the exact grid, the piece-level equations leave 42,358 wrong cells at width
+  4800. They come from point-sized tangency patches that the continuum lacks (L29), so a finite-size law for those
+  patches is needed.
+* **Our own re-proof of Annals Lemma 10.3** (no longer needed now that Trellis is cited): four statements remain
+  certified but not proved; see [our own re-proof](#our-own-re-proof-of-the-annals-lemmas).
 * Whether de Rham's 1957 paper on two-map curves already contains the seam's curve family; why the two corner
   modes decouple exactly in the pillar regime; thin single lines
   of 2s beside the pillar at some heights.
@@ -554,6 +567,11 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 * I said the proof rested on a single open input; a referee showed that fitting the gap families together
   needed further conditions and a global topological lemma. I also once described a restatement of the
   junction bound as a reduction of it. Both claims were withdrawn.
+* Our literature sweeps searched papers and the papers citing them, but not code repositories or the authors'
+  own pages. They missed Trellis, the authors' complete Lean formalization of the Annals paper. We learned of it
+  only when the authors replied to an email, by which time several lines had spent a day re-proving lemmas that
+  Trellis proves. The search protocol now also covers code, formalization libraries and author pages.
+* I suggested the doubling seed of our solver might be new. A 2026 blog post had already published it.
 
 ---
 

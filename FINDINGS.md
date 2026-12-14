@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 13:09Z (orchestrator): Trellis weekly CI green; README refresh
+
+First run of .github/workflows/lean-trellis.yml (run 49285120764, head 3b2dab2) passed. From its log:
+- pins exact (tablet 45094b2, mathlib db584cd);
+- no escape hatches in the bridge or in the 1232 Tablet files;
+- lake build Tablet: 4544 jobs; the bridge then built;
+- axiom check: the 5 Trellis roots and all 42 bridge theorems use the standard axioms only (lap_translate_affine uses [propext, Quot.sound]);
+- 42 declared = 42 listed in AxiomCheck.lean.
+The build of Tablet took 38 min on the GitHub runner.
+
+Consequence: we now cite Trellis plus the bridge for the Annals statements our proof uses. The four certified statements of our own 10.3 re-proof are off the critical path. Statement matching is still by reading (L8 TRELLIS_CHECK, audited by R29). The LPS GAFA items were already re-proved or replaced by L13. Remaining trust base: Python certificates (part in Lean), hand-written topology (needs a Jordan curve theorem), links 3 to 5 (AI-refereed), CIL and Federer.
+
+README refreshed (user asked how much needed it: about half). Changes:
+- headline status rewritten as five kinds of support;
+- re-proof narrative condensed into a new subsection "Our own re-proof of the Annals lemmas";
+- research-lines table rebuilt (running lines only, plus closed lines with lasting results);
+- trust base and Trellis paragraph rewritten;
+- P1's README items J4 (Lemma 6.1) and J5 (Lemma 9.7) fixed;
+- solver table rebuilt with doubling vs continuum seed and the large sizes (33600 attributed to L14 until my reproduction finishes);
+- open items rewritten (human review, Lean gaps, tangency patches);
+- two mistakes added (missed Trellis; the doubling seed was not new).
+Pre-refresh copy kept in scratch.
+
+The 10.3 re-proof lines (L21, L23, L24 to L27) are being wound down with their work committed.
+
 ## 2026-12-14 12:55Z (user): future north-star goals recorded
 
 At the user's request the README now lists three future goals, to start after the current four:
