@@ -768,6 +768,8 @@ P(A) under translation and the 8 symmetries, on every patch of the class.
   H_maj**. All unpaired twins are majority too.
 - Caveat: equivalence under the harmonic shift lets a few Hessians pair with two partners (e.g. (0, 199/100, -3/10) at
   3001 sits on side +1 in one pair and -1 in another). Irrelevant to the verdict, since every member is majority.
+- Process note: the side test's results came 41 s after its prereg commit (63be871). It is a cheap test, but the
+  short interval is stated here.
 - **Verdict:** position (side of the mirror line) does not select the phase; the majority class is chosen on both
   sides. Why the majority gamma class is the realized one remains unexplained. (It is consistent with the data being
   the least solution of its own phase, 39/39, sec. 10.4; the own phase simply always falls in the majority class.)
