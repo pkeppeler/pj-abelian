@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 14:32Z (librarian 64f84ba): equivalent-form search finds nothing more
+
+The librarian searched every constant in equivalent forms (reciprocals, 1 - x, rescaled and monic polynomials, the
+minimal polynomials of lambda, 2h, beta, mu), on OEIS (no hits), GitHub code search (no outside hits for any
+polynomial form) and the web. No written source has the rectangle cap h or the switch ratio 2h in closed form;
+rooikappie's measurement is the only value found. Sportiello's patch-vertex coordinates are not written anywhere
+found (talk video only, no slides; none of his 44 arXiv papers). Kalinin's manuscript is also on HAL
+(hal-05902751v1, 13 Dec 2026), not on arXiv, no journal version, and nothing on rectangles in his papers or blog.
+PROTOCOL.md sec. 2.9 records the equivalent-forms rule.
+
 ## 2026-12-14 14:24Z (librarian 106abd6; orchestrator check): the cubic is Sportiello's (2015); Kalinin posted a proof for the square
 
 - Sportiello, ICERM "Limit Shapes" workshop abstract (Apr 2015): the square identity's central square sits at
