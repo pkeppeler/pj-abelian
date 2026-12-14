@@ -607,11 +607,28 @@ piece).
         - Verdict [measured]: on this sample the top step is local in height (h = O(log W) is consistent, but 7 large
           widths cannot distinguish it from O(1) or slow growth) and Theta(W) in width.
       - **Piece count of T with L29's exact segmentation** (`piececount.py`, logs/piececount.log; seg29 / L15
-        segment.py, run on the strip without the quarter extension). Patches of v_inf meeting T: 606: 4 of 49;
-        1000: 15 and 15 of 133; 1500: 16 of 296; 1994: 33 of 420. Patches covering >= 1% of T: 4, 15, 11, 14, 6.
-        25-50% of T's cells are unsegmented (patches below minseed 40, defect lines), so these are lower bounds. The
-        total grows roughly like the strip's own patch count (about W^1.6-1.7 here), so this is not evidence of a polylog
-        piece count; the number of substantial patches stays about 5-15.
+        segment.py, run on the strip without the quarter extension). Patches of v_inf meeting T (of all patches in the
+        strip), and those covering >= 1% of T:
+
+        | W | wrong | T cells | patches meeting T | >= 1% of T | patches in strip | unsegmented share of T |
+        |---|---|---|---|---|---|---|
+        | 606 | (113, 0) | 6506 | 4 | 4 | 49 | 38% |
+        | 1000 | (188, 0) | 13222 | 15 | 15 | 133 | 14% |
+        | 1000 | (187, 0) | 7108 | 15 | 11 | 133 | 19% |
+        | 1500 | (282, 0) | 43816 | 16 | 14 | 296 | 49% |
+        | 1994 | (375, 0) | 211038 | 33 | 6 | 420 | 22% |
+        | 2008 | (378, 0) | 580 | 1 | 1 | 454 | 0% |
+        | 2008 | (377, 0) | 294 | 1 | 1 | 454 | 0% |
+        | 2502 | (471, 0) | 73390 | 18 | 4 | 481 | 12% |
+        | 2950 | (556, 0) | 30940 | 16 | 5 | 602 | 22% |
+
+        - For W >= 1000 the number of v_inf patches meeting T stays at 15-33 (1 for the thin strips) while the strip's
+          own patch count grows from 133 to 602. The substantial ones (>= 1% of T) number 4-15. On these 9 cases the
+          refutation meets a bounded-looking number of pieces [measured], not a growing share.
+        - Caveat: segmented patches only (minseed 40, period <= 12); 0-49% of T is unsegmented, in up to ~90 small
+          components. So the counts are lower bounds on the pieces involved, and 9 cases cannot distinguish O(1) from
+          O(log W).
+        - The W = 2008 thin strips lie in exactly ONE patch with no unsegmented cells: a single-piece event.
       - Piece count of the refutation, first proxy (logs/axisfill_1000_pieces.log): the LARGEST removable set (whole
         domain) is 346532 cells for (187, 0) and 47560 for (188, 0). Constant-Hessian components on it: 172k and 31k,
         almost all tiny (the Ford mosaics), 238 and 102 of area >= 8. This proxy does not count L29 pieces (a Ford
