@@ -4,6 +4,23 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:32Z (librarian 6c94480): LPS Thm 7.2 C^{1,1}: published proof incomplete; our own Theorem F covers it
+
+- docs/library/THM72_C11.md (merged at d76d4ec). No complete published proof of the C^{1,1} extension in LPS GAFA
+  Thm 7.2 exists. arXiv v2 gives it in one sentence. Levine's hosted version (probably the GAFA text) adds only:
+  the A_k lie in a compact set, so the u_k are "uniformly C^{1,1}". That does not follow, because S_k is not
+  convex. No erratum was found; the Springer version was not read. Kalinin 2026 and Pegden-Smart 2017 (Thm 15)
+  take it as given.
+- **This confirms a gap we had already closed.** citations_hardening.md row C1(e) flagged it, and line L13 wrote
+  a complete replacement: Theorem F, `lines/L13/C11_extension.md`. Referee 4 found no A findings and one B (corner
+  orientation in T1), which has been fixed. The idea avoids non-convexity entirely. Each level-k gap is filled with
+  a function that is C^{1,1} on all of R^2: Q_g + (1/2) sum a_s (d_s^+)^2. So U_k is defined on the whole convex
+  region cl R, and Lipschitz bounds follow along straight segments, with L = 1 + rho/2 uniform in k. Our upper
+  half uses Theorem F, not LPS's sentence. No change to any README claim.
+- My mistake: I briefed L37 and the librarian without pointing them to Theorem F, so both spent effort
+  rediscovering the gap. Both are now redirected. L37's Lean item 4 will formalize Theorem F instead of LPS 7.2.
+  L36's hold on Lemma V is lifted.
+
 ## 2026-12-14 20:31Z (L31 97fde4e; L35 status 1; RV1 a3d5c15): piece-level refutation NO; viscosity library builds at our pin
 
 - **L31, pre-registered piece-level refutation test (fixed at 3090a20 before any run): NO** at W = 600 and 1000, in
