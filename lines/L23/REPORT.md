@@ -570,7 +570,9 @@ replaced by the direct certificate of sec. 3, which does not use them.
 ### 9.4 Lemma 8.1 offsets, Lemma 9.7 for all i, string tiles are proper ancestors [proved, symbolic] (`annals_strings_sym.py`)
 - **e.rioffset has a sign typo.** cent(T_i^-) - cent(R_i^-) = **+v_ji**, not -v_ji. This holds symbolically for
   i = 1, 2, 3, and numerically on all circles c <= 200.
-  - cent(R_i^+) - cent(T_i^-) = v_ki is as printed, up to the common sign of the pair (v, a).
+  - cent(R_i^+) - cent(T_i^-) = v_ki is as printed, up to the common sign of the pair (v, a). Precisely (M84, L8
+    TRELLIS_CHECK sec. 6 item 1, `o81sign.py` rerun on this file's scripts): it is i·v_ik, i.e. -v_ki for i = 1 and
+    +v_ki for i = 2, 3 (genealogy sign), with slope offset i·a_ik; this is Trellis's form.
   - Slopes match.
   - Also in the statement of Lemma 9.7 the slope offset of h_{R_i^+-} is printed as (v_i0 +- v_0i)/2. It should be
     (a_i0 +- a_0i)/2. Typo.
@@ -593,6 +595,11 @@ replaced by the direct certificate of sec. 3, which does not use them.
     the left fringe.
   - I have not written this. It is a planar statement about the triangular lattice, independent of the circles.
   - Status [cited, plausible]; its consequences are [cert] to 1500 (the (M) string check, 429,764 seam points).
+  - **Superseded (M84 note, L8 TRELLIS_CHECK sec. 6 item 2).** Do not cite this bullet. The Annals reduction is wrong
+    (10.3); the concatenation is proved in 10.7 (c_i > 1) and 10.8 / 10.15 (c_i = 1). At c_i = 1 the "independent of
+    the circles" sentence is false: the diagonal δ of the unit string graph is chosen per occurrence (10.15 (2)-(3)),
+    as L8's witness at root (4, 1+4i) shows. Equivalent external citation: Trellis `BoundaryStringConcatenation`
+    (`horientation` hypotheses) + `UnitOccurrenceOrientationUnique`.
 
 ### 9.6 Sec. 4 odometers are Def. 9.3 tile odometers (referee 12 F4)
 LAP's Theorem W and its sec. 6 reduction apply Lemmas 4.2 and 4.6, which are about the sec. 4 functions g_pq and g_k,
