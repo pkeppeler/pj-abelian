@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:21Z (L35-L37 launched: the analytic core in Lean)
+- The user asked for all of the analytic core in Lean ("do them all in lean"). Briefs are in docs/lines.md under "Lean analytic core: L35, L36, L37".
+  - L35, session_01Vp5YgWDM3fz8zi51UeEB23: Steps B and C plus C2 (CIL Lemma 3.1, Thm 3.2). It owns the shared viscosity definitions.
+  - L36, session_01Vp5YgXXTW26GG5zRcHpdER: Step D.
+  - L37, session_01Vp5YgY64ZLFZPXoYzzkkKC: C1, the LPS GAFA results plus Annals C1(a).
+- All three run in the full-network environment, so they can read arXiv directly and fetch the Mathlib cache. All use L33's pin (Lean v4.37.0-rc2, TauCeti 36c3a6a), so they can import each other and L33 by path.
+- Correction to my earlier size estimate to the user. Link 3 (Step B) is our own proof (L9 NOTES sec. 2) and cites only C2, not Pegden-Smart's paper, so formalizing it is smaller than the 10-25k lines I quoted for "Pegden-Smart convergence". The large item is L37 (LPS GAFA).
+- Planned end state: one Lean theorem H_switch(W)/W -> 2h whose only remaining inputs are the Python certificates (trust-base item (b)). That needs a final integration step at one pin. L8 is at Lean v4.21 and the Trellis bridge at v4.33, so their statements are re-proved or matched by name, as L33 did.
+- A referee for these lines (statements, definitions, non-vacuity) starts once the first definitions are pushed. The viscosity definitions are the highest-risk item for vacuity.
+
 ## 2026-12-14 20:18Z (L34 solver-scaling line: report merged at 7dd386a; two corrections)
 - The user started L34 in a separate chat from docs/SOLVER_SCALING.md (session session_01Vp5YgVKqCNbu7i9oWs3FQ2, branch claude/wizardly-bohr-u8x2z6, writes only lines/L34/). L34 started referee RV1 (session session_01Vp5YgVtKoaQy5fgVQZYq3Y). RV1 writes an independent identity verifier from lines/L34/VERIFIER_SPEC.md without reading the solver. Merged L34 at 7dd386a (scope lines/L34 only).
 - **Correction 1, data.** c(3118) = 2124 and c(3119) = 2126, an increment of 2. L34 certified it with fresh hs.c solves from two different starts and a separately written checker. Our own lines/L28/data/c_W.tsv has had this since L28 computed 3003..3500, and I confirmed it there. Nobody had noticed.
