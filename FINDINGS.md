@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 10:51Z (L8 4196d0f, merged; CI 49255215051 green on lines/L8 targets): (A2) proved from a Trellis root; h_0 premise not provable as is
+
+- **(A2) in Lean (A2.lean), compiled in the L8 session only:** for every band circle C, m(C) = CircleMatrix C + 1 is not in the interior of Gamma3, following LEMMA_BR's Corollary (m(C) + delta I not in Gamma3 for every delta > 0). Only input: Trellis's root BandOdometerTheorem. No Lemma 10.3 input and nothing about our g_C. mC_circle checks m(C) has centre (a - b, 2c) and radius a + b - 2, as in Trellis's BandCircleEuclideanData.
+  - Interpretive choice, flagged: "interior" is taken within symmetric matrices, since Gamma3 contains only symmetric matrices and its interior in all 2x2 matrices is empty (which would make (A2) vacuous).
+  - Not re-proved: that Trellis's band circles are the paper's band packing (statement mapping, TRELLIS_CHECK sec. 1).
+- **"Our h_0 is a Trellis TileOdometer" for all c: not provable in Lean as things stand.** h_0 exists only as annals_odo.py, so this is a code-correctness claim, checked to c = 1500. Porting the recursion is multi-day; not started. Moot if we cite Trellis's g, which the canonical theorems and (A2) do.
+- Bridge now 42 theorems on the standard axioms, no sorry, no native_decide. TRELLIS_CHECK sec. 8 is the single theorem table.
+
 ## 2026-12-14 10:48Z (L29 5ffee69, merged): pre-registered W = 4800 certified-start run, attempt 2
 
 - Label as registered: "no identity data consumed at solve time; settings tuned on earlier identities". Attempt 2 is the identical command after attempt 1 was lost to container reclaim; the two agree up to where attempt 1 died.
