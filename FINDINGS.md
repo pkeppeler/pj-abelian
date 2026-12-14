@@ -4,6 +4,11 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 18:34Z (L33 c83abe7 merged at 5a3cd22)
+- CI lean-l33 49358636665 on c83abe7 passed: 348 declared, 131 listed, all on propext / Classical.choice / Quot.sound, TauCeti 36c3a6a, no escape hatches.
+- Contents: the (G3) P side (tau and L10 Theorem 2 re-proved from L8's statements, positional tree, exact bounds, g3_ball at 259/60, cover_limit_tau) and hfillD in the Y-side parent-cusp pattern. R30 sec. 14 had already checked this batch: the real P-side configuration witnesses cover_limit_tau, 259/60 is correct, hstruct and hfillD_cusp_cone are faithful, and Contact.lean matches L8 45/45. My rerun of R30's sec. 14 script (rr142) was identical.
+- L33 has five more commits waiting (wall side at (99/35)Dw, chains, CornerBall). They complete (G3) given the named inputs A.6 to A.8. They go to R30 (sec. 15) after their CI run. The README is unchanged until then.
+
 ## 2026-12-14 18:18Z (L33 8091859 merged at 987220a; R30 6b77251): group D placements in Lean
 
 * CI run 49355017011 on 8091859: success. 287 declared, 114 listed, no escape hatches, TauCeti 36c3a6a, 10959 jobs,
