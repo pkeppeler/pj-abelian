@@ -1,0 +1,23 @@
+# Attempt 1 of the pre-registered W=4800 certified-start run (PREREG_idfree4800.md). LOST, no result.
+# Started 2026-12-14 01:53 UTC. The container was reclaimed at about 04:24 UTC (session idle) and the process died with it.
+# No traceback and no out-of-memory error (system used about 2 GB, 12 GB available). The run is repeated unchanged.
+{"stage": "built", "versions": 6425223, "pairs": 2186254602, "pieces": 274, "max_piece_pairs": 63848568, "pieces_over_1e9_pairs": 0, "pieces_too_many_pairs": 0, "seconds": 773.6}
+{"stage": "start ready", "cert": {"repair_rounds": 774, "repair_lowered": 36155178, "initially_unburnt": 0, "cert_seconds": 361.1}, "seconds": 1136.3}
+bulk pass 1: violations 225384
+bulk pass 101: violations 192172
+bulk pass 201: violations 155445
+bulk pass 301: violations 125018
+bulk pass 401: violations 104836
+bulk pass 501: violations 180992
+bulk pass 601: violations 173463
+bulk pass 701: violations 156563
+bulk pass 801: violations 108433
+bulk pass 901: violations 109422
+bulk pass 1001: violations 88171
+bulk pass 1101: violations 71347
+bulk pass 1201: violations 51469
+bulk pass 1301: violations 126869
+bulk pass 1401: violations 121937
+bulk pass 1501: violations 115104
+bulk pass 1601: violations 119781
+bulk pass 1675: violations 109134
