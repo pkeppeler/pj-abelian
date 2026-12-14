@@ -32,6 +32,9 @@ vector recursion run from Trellis's base; the opposite dictionary is a mutant th
 
 ## 1. Verdicts
 
+*Update (follow-up read, sec. 8): at L8 4196d0f the MISMATCH below is resolved, by `Own.lean` and the exported
+tile link; (A2) is now in Lean (`A2.lean`). The table below is the verdict at 6305851.*
+
 | bridge theorem | replaces (our use) | verdict |
 |---|---|---|
 | `interior_lower_bound_all` | USES row 12 (Lemma 10.3 lower bound, every k ≥ 2), at any g extending a `TileOdometer` with its decomposition | **FAITHFUL WITH NOTE** |
@@ -321,3 +324,131 @@ at interior points, so the Trellis convention and ours cannot disagree there.
 2. Write the three-line f-form ⇒ Lemma BR' conclusion step (3.7) where (A2) cites Trellis; with it, (A2) for every
    circle rests on a human-approved Trellis root and no longer needs the lower half of Lemma 10.3.
 3. Keep "locally compiled only" on every bridge claim until a second session or CI builds it.
+
+---
+
+## 8. Follow-up read: L8 up to 4196d0f (Own.lean, A2.lean, TRELLIS_CHECK secs. 8-10)
+
+**Read.** Integration branch `claude/sleepy-newton-ik980m` at fcf9b4d, which contains L8 up to 4196d0f (also the head
+of `claude/line-L8-lean`). Deltas from 6305851 only: `Own.lean` (new), `A2.lean` (new), `Unique.lean` and
+`InteriorCount.lean` (conclusions extended), TRELLIS_CHECK secs. 8-10. Same rules as before: read only, no Lean built.
+
+### 8.1 Verdicts on the deltas
+
+| theorem | our use | verdict |
+|---|---|---|
+| `own_interior_lower_bound` | USES row 12 at any `TileOdometer`'s own tile, every k ≥ 2 | **FAITHFUL WITH NOTE** |
+| `own_web_lap_eq_one` | USES row 13 on the web of any `TileOdometer`'s own tiling | **FAITHFUL WITH NOTE** |
+| `strong_cocycle_of_weak` | g − g(0) satisfies the strong cocycle | FAITHFUL |
+| `odometer_unique_affine` (extended) | uniqueness up to translation, now with T₁.cells = (T₂ + u).cells and the empty-tile anchor clause | FAITHFUL |
+| `lap_eq_canonical`, `lower_bound_transfer(_all)` (extended) | comparison of our g with Trellis's g | FAITHFUL WITH NOTE (relabelled "comparison only"; no longer claimed for rows 12/13) |
+| `band_no_strictly_larger` | conclusion of Lemma BR', every band circle | **FAITHFUL** |
+| `Gamma3`, `mC` (defs), `mC_circle` | paper.md Γ₃ and m(C) | **FAITHFUL** |
+| `mC_add_not_mem_Gamma3` | LEMMA_BR.md Corollary (its δ form) | **FAITHFUL** |
+| `A2` | paper.md (A2) | **FAITHFUL WITH NOTE** |
+| `quadForm_add_smul_one`, `eShift`, `two_eShift`, `lap_eShift` | helpers | FAITHFUL |
+
+**My MISMATCH (sec. 3.5) is resolved.** No VACUITY RISK in the deltas.
+
+### 8.2 Own.lean (ec2aa34)
+
+- **`own_interior_lower_bound C T₁ h₁ g₁`.** Hypotheses: (T₁, h₁) is a `TileOdometer` of C and g₁ extends h₁; nothing
+  else, no cocycle, domain or tiling hypothesis. Conclusion, one of two cases:
+  - (a) there are q (proper, q 0 = C), occurrences S i s of T₁ whose cells union to T₁'s, sub-odometers hs i s that
+    g₁ extends, and Δg₁(x) ≥ 3 − k − 1[x = centroid T₁] at every interior footprint vertex x **of T₁** with k ≥ 2,
+    **k counted on these S**;
+  - (b) c ≤ 1 and T₁ has no interior footprint vertex.
+
+  This is row 12 at T₁ itself, as claimed: the points, the centroid and the tile are T₁'s; there is no translation.
+  - **Note 1 (whose subtiles).** S is existential: it is the decomposition carried by the `TileOdometer` witness
+    (the proof does `cases` on it). For "k counted on *our* six subtiles" one needs our subtiles to be these S. That
+    holds by construction if the witness that h_0 is a `TileOdometer` is built by `decompose` from our six pieces (the
+    route TRELLIS_CHECK 10.2 describes). It also holds for any witness, because an occurrence of a given (q, i, s) is
+    fixed by its centroid (`BandPrototileCentroidUnique`, cells and anchor), and a circle with c > 1 has one parent
+    triple, so another witness can only permute labels, which does not change k. Neither fact is in the statement.
+    Numerically, my sec. 5 check (OCC, K) already shows that our six pieces satisfy the occurrence clauses with
+    Trellis's vectors and give the same k at every interior vertex, to c = 1500.
+  - **Note 2 (premise).** "h_0 is a `TileOdometer`" remains a statement about our Python construction. It is
+    checked to c = 1500 (L8 tocheck.py; my OCC, SLOPE, CELL and DOM checks at the top level), not proved.
+    TRELLIS_CHECK 10.2 states this correctly. It is not needed if the chain cites Trellis's g throughout.
+- **`own_web_lap_eq_one C T₁ h₁ g₁`.** Hypotheses: `TileOdometer C T₁ h₁`, g₁ extends h₁, the weak Λ_C cocycle.
+  Conclusion: Δg₁ = 1 at every boundary footprint vertex of T₁ + v, v ∈ Λ_C. That is row 13 on our own web
+  ∂T₁ + Λ_C. The `BandPrototile` hypothesis of `web_lap_eq_one` is discharged by `TileOdometerBandPrototile`, and the
+  g(0) = 0 normalisation of sec. 2 by `strong_cocycle_of_weak` (Δ ignores the constant). Same Note 2.
+- **`strong_cocycle_of_weak`.** From g(x+v) = g(x) + ⟨x, a⟩ + K, put x = 0: K = g(v) − g(0); then g − g(0)
+  satisfies the strong form. Correct.
+- **Exported link (Unique.lean).** `odometer_unique_affine` now concludes T₁.cells = (TileTranslation T₂ u).cells and,
+  if T₁ is empty, T₁.anchor = (T₂ + u).anchor, with the same u as in g₁(x) = g₂(x − u) + affine. The direction is
+  right (from `TileOdometerTranslationUniqueness` with T = T₁, U = T₂). `lap_eq_canonical`, `lower_bound_transfer`
+  and `lower_bound_transfer_all` export T₁.cells = (T + u).cells. So a point x interior to the canonical T gives
+  x + u interior to T₁, and Δg₁(x + u) is now located on our tile. k there is still counted on the canonical S, not on
+  S + u; that S + u equals our subtiles is again the centroid-uniqueness fact of Note 1, not stated. TRELLIS_CHECK
+  now calls these "comparison only" and points rows 12 and 13 to Own.lean, which is the right reading.
+
+### 8.3 A2.lean (ec2aa34, 4196d0f)
+
+- **`band_no_strictly_larger C`.** For Trellis's g from the root `BandOdometerTheorem C` (superharmonic representative
+  of A_C, cocycle on L_C), for every δ > 0 there is no f : ℤ² → ℤ with Δf ≤ 1 and
+  f(x) ≥ ½xᵀ(A_C + δI)x − ε|x|² for |x|² ≥ R(ε), every ε > 0. This is the conclusion of Lemma BR' (LEMMA_BR.md
+  l.27-29) word for word, one-sided growth included, for Trellis's g in place of g_C.
+- **`Gamma3`.** Symmetric A with some w : ℤ² → ℤ, Δw ≤ 3 and w(x) ≥ ½xᵀAx − ε|x|² outside a ball, every ε. Verbatim
+  paper.md l.158-159 and LEMMA_BR.md l.24, with o(|x|²) in the same ε-R form as Trellis's `QuadraticGrowthAtInfinity`.
+  Not trivially small: I ∈ Γ₃ (w = e), and for the unit circle C = (1, 1), m(C) = diag(2, 1) ∈ Γ₃
+  (w = e + x₁(x₁−1)/2, Δw = 3), so (A2) is a real boundary statement there, not vacuous.
+- **`mC` and `mC_circle`.** m(C) = A_C + I (LEMMA_BR.md l.40-41). I redid `mC_circle` by hand: with
+  A_C = ½[[r + x₁, x₂],[x₂, r − x₁]], the triple (a, b, c) = (A₁₁ + 1, A₂₂ + 1, A₁₂) gives a − b = x₁, 2c = x₂,
+  a + b − 2 = r, which is paper.md's map (centre (a − b, 2c), radius a + b − 2) sending m(C) to C. Correct.
+- **`mC_add_not_mem_Gamma3`.** A witness w for m(C) + δI gives f = w − e with Δf = Δw − 2 ≤ 1 and
+  f ≥ ½xᵀ(A_C + δI)x − o(|x|²), the linear term −(x₁ + x₂)/2 absorbed into ε. This is exactly LEMMA_BR's
+  Corollary proof (l.42-44: "f = w − e … contradicts Lemma BR'"), with `band_no_strictly_larger` in the role of
+  Lemma BR'. **The step from `band_no_strictly_larger` to (A2) is what the Corollary does.** The Corollary itself
+  only proves "m(C) + δI ∉ Γ₃ for all δ > 0" and calls that "not in int Γ₃". `A2` adds the last topological step.
+- **`A2 C`.** No open U ⊆ M₂(ℝ) with m(C) ∈ U and U ∩ {symmetric} ⊆ Γ₃. That is "m(C) ∉ interior of Γ₃ in the
+  subspace topology of the symmetric matrices S²". Proof: t ↦ m(C) + tI is continuous, so U contains some
+  m(C) + δI, which is symmetric, contradiction.
+  - **Is relative interior our meaning? Yes.** Γ₃ ⊆ S² by definition (paper.md l.158: "real symmetric 2×2 matrices"),
+    so its interior in all of M₂(ℝ) is empty, and that reading would make (A2) say nothing. Everywhere our proof uses
+    int Γ₃ it compares symmetric matrices. Lines/L9/PROOF.md l.235-240: the viscosity sub/supersolution tests
+    "D²φ not in int Γ₃", with D²φ a Hessian, and (G2) "cl Γ₃ − εI inside int Γ₃". The Corollary's own proof shows
+    the δI direction only, which is a statement in S². So the S²-relative reading is the one used.
+  - **Note 1 (which circles).** `A2` is for every Trellis `BandCircle`: positive curvature, in some
+    `SemiProperQuadruple` with base z ∈ ℤ[i], so the 2ℤ[i]-periodic family of bands [2 Re z, 2 Re z + 2]. paper.md
+    l.161-164 defines the packing as "the strip between x = −2 and x = 2 generated by the unit circles centred at
+    (±1, 2n) together with those lines". Read literally, that list omits the line x = 0, so the region between the two
+    columns of unit circles is a curvilinear quadrilateral (corners (0,0), (1,1), (0,2), (−1,1)), and circles such as
+    Trellis's (4, 1+4i) (centre (1/4, 1), radius 1/4, tangent to x = 0) would not be generated. Our own construction
+    (annals_odo base ((1,1),(1,1+2i),(0,1),(0,−1))) and Trellis both include x = 0. Our circles are all band circles
+    (sec. 2), so `A2` covers them. This is a wording fix for paper.md (add "and the line x = 0", i.e. the union of the
+    bands [−2, 0] and [0, 2]); it does not affect the Lean. TRELLIS_CHECK 10.1 correctly says the identification of
+    `BandCircle` with the paper's packing is not re-proved there.
+  - **Note 2 (what it replaces).** LEMMA_BR's Corollary is conditional ("if g_C satisfies the hypotheses of Lemma
+    BR'"), and those hypotheses (no finite stable set for Δg_C) are what P1-P3 prove, using the lower half of
+    Lemma 10.3. `A2` uses only the root `BandOdometerTheorem` and nothing about g_C. So, granting Trellis's root (a
+    human-approved statement, kernel-checked proof) and the local-only build, (A2) for every band circle no longer
+    depends on Lemma 10.3, row 12 or row 13. paper.md's status text for (A2) should say so once the build is
+    reproduced outside L8's session.
+
+### 8.4 TRELLIS_CHECK sec. 8 spot check (6 rows against the Lean at fcf9b4d)
+
+| row | Lean | table accurate? |
+|---|---|---|
+| `own_interior_lower_bound` | Own.lean l.24-40 | yes: hypotheses (TileOdometer, extension only), cases (a)/(b), k on "these S i s", centroid of T₁ |
+| `own_web_lap_eq_one` | Own.lean l.86-91 | yes: weak cocycle, Δg₁ = 1 on ∂(T₁ + v), v ∈ Λ_C |
+| `odometer_unique_affine` | Unique.lean l.137-150 | yes, including the anchor clause |
+| `lower_bound_transfer` | Unique.lean l.211-228 | yes: T₁.cells = (T + u).cells, k ∈ {2,3,4} counted on the canonical S |
+| `band_no_strictly_larger` | A2.lean l.33-44 | yes: root g, representative of A_C, L_C cocycle, one-sided growth |
+| `A2` | A2.lean l.259-261 | yes: interior relative to the symmetric matrices |
+
+One stale count: the sec. 8 header says `AxiomCheck.lean` lists "37 after sec. 9". At fcf9b4d the bridge has **42**
+theorems/lemmas (sec. 10 added `mC_circle`, `two_eShift`, `lap_eShift`, `mC_add_not_mem_Gamma3`, `A2`), and I checked
+by script that the 42 names declared with `theorem`/`lemma` in `TrellisBridge/*.lean` are exactly the 42
+`#print axioms` lines in `AxiomCheck.lean`. Four `def`s (`WeakCocycle`, `Gamma3`, `mC`, `eShift`) are not listed, as
+expected. No `sorry`, `admit` or `native_decide` in the bridge files (grep). I did not run `#print axioms`.
+
+### 8.5 Not checked in this follow-up
+
+- Compilation and proofs of Own.lean and A2.lean (as before, nothing built).
+- TRELLIS_CHECK 10.2's claims about `TileOdometerExists` and `TileOdometerReindexedDecomposition` (I did not open
+  those nodes); they are not used by any bridge statement.
+- No new numerics: the deltas are statement-level, and the sec. 5 run already covers the occurrence and k data that
+  Own.lean's Note 1 relies on.
