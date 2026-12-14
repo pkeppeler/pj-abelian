@@ -42,7 +42,12 @@ hypotheses, so **the theorem says nothing if one of them is false**; (d) arbitra
 | `crossFamily_contacts_YW`, `crossFamily_contacts0_YW` (L11 4.5) | (c) | open: `CrossHypPL` (P tree, left-wall tree, `pRight`, `lLeft`), `yAbove`, `wRootOff`. `yAbove` and `wRootOff` are statements about the concrete Lean Y and wall trees; if either is false the theorem is vacuous. `yTree`, `wTree`, `wBelow`, `wRoot_h`, `wInRoot` are proved (b) |
 | seam centre: `switch_ratio_of_seam`, `centre_closure` | (b) | the construction meets every hypothesis: `IX0_eq`, `IY0_eq`, `centre_conditions`; composed with no hypotheses in `switch_ratio_of_construction` (unit-interval moments are the closed forms by definition, see the feasibility note) |
 | `tree_unique` | (b) | `t ≡ tau` satisfies `t = F(t_L, t_R)`, `t ≥ 1` (`F_tau`) |
-| seam / wall laws: `law_param`, `node_equation`, `tree_of_intervals`, `wall_recursion`, `levels_eq_lam`, `IX_eq_tau`, `switch_ratio_of_walls`, `mu_of_cross`, `centre_wall` | (c) | uniqueness theorems over candidate data; that the τ-model values satisfy their hypotheses is not yet proved in Lean (it is a list of Q(τ) identities, see the feasibility note below) |
+| interval law: `law_param`, `tree_of_intervals` | (b) | the closed form (`A1c`, `Vc`, `σc`) meets every hypothesis on the whole Calkin-Wilf tree: `law_c`, `hm1_c`, `hm2_c`; applied: `law_param_applies` (`t = τ`), `tree_of_intervals_applies` (`SeamWitness.lean`) |
+| node law: `node_equation` | (b) | `node_equation_hyps` (`tL = tR = τ`, `σ = σc r`); applied: `node_equation_applies` |
+| wall laws: `wall_recursion`, `levels_eq_lam`, `IX_eq_tau` | (b) | `X_n = X0 λ^n`, `ell ≡ λ`, `I_n = τ X_n`, `J_n = (I_n² - X_n²)/2` meet all six hypotheses (`wall_hyps`, from `a1W_lam`, `a2W_lam`); applied: `wall_applies` |
+| `switch_ratio_of_walls`, `cross_wall_IY`, `mu_of_cross` | (b) | all hypotheses discharged for the closed form: `switch_ratio_of_walls_applies`, `cross_wall_IY_applies`, `mu_of_cross_applies` |
+| `centre_wall` | (b) | `centre_wall_applies` (`R = (h² - 1/4)/2`, from `h_sq_add_beta_sq`) |
+| all seam rows above, in the strong sense "the τ-model's moments are integrals of an actual curve" | (c) | input E1 (the closed-form unit-interval moments are definitions; see the feasibility note) |
 | `L28Certs` | (d) | `c : ℕ → ℤ` arbitrary; satisfiable by the tabulated function (`L28CERTS.md`) |
 | Trellis bridge (`TrellisBridge/`) | see `TRELLIS_CHECK.md` sec. 8.3 | undischarged hypotheses are listed there |
 
@@ -77,6 +82,10 @@ Ranked by cost (W unless stated):
 
 Conclusion: all W items together are about one day (mostly Q(τ) and rational identities, the same kind as
 `sigma_closed`), after which every seam row is (b) in the witness sense. E is the one analytic gap, shared by all rows.
+
+**W done (`SeamWitness.lean`, default target):** every row above except E. Two identities needed the cubic
+(`hm2_c`: the numerator is `r τ (r+1)(τ+1)(rτ+r+τ)² · (2τ³-τ²-3τ-2)`; `a2W_lam`: `-τ(τ+1)(2τ³-τ²-3τ-2)`); the rest
+are rational identities. Build cost about 5 min (mostly `hm2_c`).
 
 **Lower priority, the L11 4.5 (c) items:**
 * `yAbove` (Y contacts of `I_n` have `η ≥ Dw_(m-1)`): all Y contacts are in the root container hull (`zc_desc`,
