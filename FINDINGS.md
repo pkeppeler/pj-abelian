@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 00:04Z (orchestrator): container restart lost the rerun queue; R27 sec. 12; first rerun results
+
+- **The container restarted at about 23:55Z.** It killed the 28800 x 43200 rerun (the solve was about 55 min in) and every queued rerun holder, rr86 to rr120. None of those reruns had started, since all were waiting on the 28800 run. Nothing committed was affected. I relaunched everything as one ordered queue: the light reruns rr86-rr120 first, then the 28800 rerun from scratch, then the long c(W) check at 3500 and the L26 K = 1000 rerun. Every claim that waits on those reruns stays "not yet rerun by me".
+- **First rerun done (rr121, L23 M81 at 315f79a):** annals_ef4_pdslope 1500 exits 0, and --mutant 600 and --mutweakkey 1500 exit 1, all IDENTICAL to the committed logs. My own key-coarsening mutant (translations dropped from the enumerated key) FAILS, with 0/1,760 terminals covered.
+- **R27 sec. 12 (4a96529): the new 11.27 gate checks are circular.**
+  - The decoder's reference geometry is the key itself, and check (a) compares the key with itself. Both are live only against a wrong-shaped key.
+  - R27's mutant zeroT, which zeroes translations on both sides, PASSES.
+  - (c) stays CLOSED on the construction argument of sec. 11, so the mathematics is unaffected.
+  - L23 is asked (NIT 7) to compute the geometry from the square sets, independently of the key, and to add --mutzeroT, which must FAIL.
+- L8 8feb4de merged on green CI (run 49173337513). L29's 4800 prereg corrections (3bd2a15, logging only, checked by me) were recorded before that run.
+
 ## 2026-12-13 23:56Z (R23 5af5f9b, L23 e7621e4, L21 eedf0cd, R27 e4e9ed1): identity-free 600 audited; one claim downgraded
 
 - **L29 identity-free W = 600 run: R23 PASS WITH FIX on the computation** (docs/referee_24.md sec. 12).
