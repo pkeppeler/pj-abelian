@@ -1246,7 +1246,7 @@ Head 279f6e4 (claude/line-L33-topology), five commits on c83abe7: 5e3f75a, bb30b
 `in_progress`, so CI is **unconfirmed**. The verdicts below rest on the local build only.
 
 Scripts (each has a fixed expected last line):
-* analysis/referee_31/witness_check_sec15.py: 31 PASS, then `ALL SEC15 CHECKS PASS`.
+* analysis/referee_31/witness_check_sec15.py: 30 PASS (corrected in sec. 16; the log has 30 PASS lines plus the summary line), then `ALL SEC15 CHECKS PASS`.
 * analysis/referee_31/compare_l8.py: `ALL SAME-NAME STATEMENTS IDENTICAL`.
 * analysis/referee_31/Sec15Checks.lean: compiles with no errors, and its three `#print axioms` lines show only the
   standard axioms (Sec15Checks.out).
@@ -1461,3 +1461,130 @@ wording of the indexing and cite Theorem 1 and A.6 for the wall family.
 | 4. Y side, chains | ContactY identical (27/27); Frame refactor meaning-preserving (34/34 same statements, `hex` equal by `rfl`); `g3_ball_Y` faithful; chain lemmas faithful; A.6 faithful (seam chains); satisfiable via the real configuration, proxy polyline evidence only |
 | 5. STATUS | "(B1) ... equivalent containment" inaccurate (Lean has the weaker ball form; the strip stays an input); "(G2) rests on L11's certified result" correct (add L11 3.8, 4.2 for the Y side); the open angle check is a bookkeeping note about a toy instance, already superseded |
 | build | local 279f6e4 build green, 160/160 standard axioms; CI 49361802121 in progress at writing, unconfirmed |
+
+## 16. L33 7e9a7c1: wall consumers, wall inputs, STATUS fixes
+
+Head 7e9a7c1 is one commit on 279f6e4 (merged at 3e0e5da; its CI run 49361802121 passed, per the orchestrator). It
+changes WallG3.lean (+101 lines), STATUS.md, AxiomCheck.lean and axioms.txt.
+
+**Build.** I rebuilt 7e9a7c1 locally from source: `lake build` passed (10971 jobs). `AxiomCheck.lean` prints 164
+lines, all `[propext, Classical.choice, Quot.sound]`, including the four new wall theorems at lines 161-164
+(analysis/referee_31/l33_7e9a7c1_build.log, l33_7e9a7c1_axioms.txt). CI is **unconfirmed** until the orchestrator
+reports it.
+
+Script: analysis/referee_31/witness_check_sec16.py. Expected output: 16 PASS lines, then `ALL SEC16 CHECKS PASS`.
+
+Count correction for sec. 15: witness_check_sec15.log has 30 PASS lines, not 31, plus the summary line. Nothing
+depends on the count.
+
+### 16.1 Wall consumers (WallG3.lean:311-409)
+
+**Contraction (2/3)^d: proved, and the right constant.**
+* `wNode_Dw_le` (WallG3.lean:199) is a theorem with no hypothesis beyond `Valid`.
+  - It rests on `frac_bounds`, `sW(r) = (2+r)/(3(1+r)) ∈ [1/3, 2/3]` for `r ≥ 0`, and on `wStep_valid`: each child's
+    `Dw` is `sW·Dw` or `(1 - sW)·Dw`.
+  - This is N 3.1 (b), (d): "sW(r) = (2 + r)/(3(1 + r)) in (1/3, 2/3)"; "Touch increments contract by max(sW, 1 - sW)
+    < 2/3 per level".
+* Script A1-A4: the two bounds are linear identities in `r`, and the exact wall tree satisfies `Dw ≤ (2/3)^d Dw₀` at
+  every node to depth 10.
+* `2/3` is the best uniform constant: `sW(1/1000) > 0.666`, and `sW → 2/3` as `r → 0` along a chain (N 3.1 (e)). No
+  smaller ratio is available, and none is claimed.
+
+**`cover_limit_wall` (:320).** It is `LemmaTIter.cover_limit` with:
+* centres `c σ = wA (wNode σ.reverse root)` and `ε d = (99/35)(2/3)^d Dw₀`;
+* `hball` from `g3_ball_wall` plus `wNode_Dw_le`, with `σ.reverse.length = σ.length`.
+
+`cover_limit` (LemmaTIter.lean:167) asks for exactly a per-depth radius `ε σ.length → 0`, which this supplies.
+Faithful to N 11.3 ("Inside each gap, Lemma T (sec. 7.4/9.2) gives the tiling") and N 3.2 ("the same structure as
+sec. 2.4; the wall is a straight 'seam'"). The wall segment `wseg` takes the role of the seam rectangle. `hseam` (the
+gap curve meets the root's edges 2, 3) is unchanged from the seam version: in the wall picture, edges 2, 3 are the
+root's wall segment.
+
+**`wall_chain_diam` (:345), `wall_chain_contacts` (:369), `wall_concat_arc_chain` (:397).**
+* `hdiam`: `whex ⊆ closedBall (wz) ((99/70) Dw)` (`whex_close`), so `diam ≤ 2·(99/70)(2/3)^n Dw₀` once
+  `n ≤ depth`.
+* `hp`: `q = wA` or `wB` of the node lies in `wbox` (`wA_mem`, or the explicit corner `(w_b, 0)`). So does `wz`
+  (`wz_mem`). Then `wbox_close` gives `|wz - q| ≤ (99/70)(2/3)^n Dw₀`.
+* The constant endpoint is right: `wStep … true` keeps `w_b`, and `false` keeps `w_a`.
+* `concat_arc` receives `hinj`, `hcons`, `hfar`, `hqγ` unchanged.
+* Faithful to N 11.3 Step 2, "Simplicity: ... the same proof for wall chains, using (G2c-side) of the wall family and
+  the box bound (B1) for diameters, which go to 0 at the touch". Lean uses the box for the contacts and the ball
+  form for the hexagons, which is enough here. The (B1) strip form is not needed.
+
+**Verdict: FAITHFUL; (2/3)^d is proved (not assumed) and sharp as a uniform constant.**
+
+### 16.2 The wall `hstruct` (A.5's wall analogue)
+
+Statement (`cover_limit_wall`):
+`J G σ ⊆ (⋃ q, whex (wNode (σ.reverse ++ q) root)) ∪ wseg (wNode σ.reverse root)`.
+
+* **Faithful.** The edges of a wall-gap graph are fill arcs of subtree wall nodes, chains of such arcs, and wall
+  pieces `[w_a, w_b] × {0}`. A chain's closure adds only touches `(w_x, 0)` with `x` in the node's interval, which are
+  in `wseg`. Fills lie in their `whex` by A.3 (LPS 7.1 for the wall family, with L10 Theorem 5 in the wall frame).
+  This is A.5's argument with the seam rectangle replaced by the wall segment, and the wall segment is exactly the
+  wall gap's "seam" (N 3.2).
+* **Labelled as an input:** yes ("Input `hstruct` (wall analogue of A.5)", STATUS wall-consumers section). It cites
+  N 11.3 / L10 3.1 and A.3. Correct: the graphs are abstract in Lean.
+* **Satisfiable on the real configuration:**
+  - The real wall gaps (`G_W(n, n+1)` and their subgaps) satisfy it given A.3.
+  - The other hypotheses (`NodeHyps`, `hL`, `hR`, `hseam`) are those of `cover_limit_tau` with the wall family's
+    (G2c-side) in group B. For the walls, that is L11's (alpha)/(beta3) wall items together with L10 Theorem 3's
+    branch selection.
+  - I did not re-audit the wall side's `NodeHyps` sources beyond the ledger rows already reviewed in secs. 8-13. So
+    the joint satisfiability is "on the same terms as the seam version", as STATUS says, not separately checked.
+
+**Verdict: FAITHFUL, correctly an input, satisfiable on the real configuration given A.3 and the wall (G2c-side).**
+
+### 16.3 A.6 extended to wall chains
+
+STATUS A.6 adds: "the `n`-th arc of a wall chain lies in the wall hexagon `whex` of the `n`-th wall node, and the
+junctions are those nodes' wall contacts `wz`, with constant wall endpoint `(w, 0)`".
+
+* **Faithful.** `Γ^W_{Y_n}(n ± 1)` is the chain of `Y_n` in the wall family on the wall Farey tree (N 11 notation,
+  N 3.1). As in N 7.4 (i), its `j`-th arc is a fill arc of the node `[d_j, n]` (or `[n, d_j]`) between that node's
+  contact (vertex 0) and its child's contact. By `children_wz`, the child's contact is vertex 2 or 4 of
+  `wz + wsc·H(r)`. The depth is `≥ j`, and the touch `(w_n, 0)` is the constant endpoint.
+* **Correctly an input:** yes. A.8 now inherits it ("A.3 and A.6 for the chains"), which closes my sec. 15.1 citation
+  point.
+* **Satisfiable.** The wall tree is τ-free and rational, so I checked the real wall tree exactly (script B1-B6). For
+  both chains of the unit wall node `(1, 1, 0, 1)` (toward `w_b` with nodes `true^n`, and toward `w_a` with nodes
+  `false^n`), with arcs taken as segments between consecutive contacts:
+  - each segment lies in its node's `whex`: the child contact is vertex 4 (resp. 2), exactly;
+  - `hq` holds;
+  - `hcons` and `hfar` hold to depth 40;
+  - `q` lies on no segment;
+  - the `hp` bound `|wz_n - q| ≤ (99/70)(2/3)^n Dw₀` holds.
+
+  The polyline is not the real fill arc, and depth 40 is not all `n`. This is evidence of joint satisfiability, not a
+  Lean instance.
+
+**One remaining point (minor, bookkeeping).** The new consumers are stated in the top-wall frame. The left wall
+(`G^L` gaps, `P_n`'s wall chains) needs the `swapH` transport:
+* For the gaps, `LemmaTIter.cover_limit` with centres `swapH (wA …)` and `swap_ball` (CornerBall.lean:81) gives it
+  directly. It is a one-line corollary, but it is not in Lean.
+* For the chains, apply `wall_concat_arc_chain` to `swapH ∘ γ` and map back (`swapH` is a homeomorphism, so
+  injectivity, range and closure transfer).
+
+STATUS l. 880-881 says the left wall's bound is "the same statement in swapped coordinates (not written separately)".
+That is accurate for the bound. It should also say it for the two new consumers. This is not a mathematical gap.
+
+### 16.4 STATUS spot-check (7e9a7c1)
+
+| sec. 15 item | 7e9a7c1 text | status |
+|---|---|---|
+| A.7 indexing | "Lemma G step `k` uses the unit interval `[-k-1, -k]`, and Lean's centres are its left ends (`S (sr k)`, `wA (wr k)`)"; `\|S(-k-1) - O\|`, `Dw_k = w_{-k} - w_{-k-1}`, `\|(w_{-k-1}, 0) - O\|`; "uses L10 Theorem 1" | fixed |
+| A.6 for wall chains / A.8 citation | new wall-chain bullet under A.6; A.8 cites "A.3 and A.6 for the chains" | fixed |
+| (B1) wording | "Lean has only the weaker ball form ... (B1)'s strip form ... is not proved in Lean. It remains an input, used through `LemmaG.StepHyps.strip`" | fixed |
+| (G2) Y sources | "Y side: L11 3.7 interior-disjointness, 3.8 contact injectivity, 4.2 (2)" | fixed |
+| removed item | the "earlier concern ... toy instance" sentence is gone; no "angle check" text remains (grep) | fixed |
+| "walls: done" (W1) | now "the bound `g3_ball_wall` ... and its consumers: `cover_limit_wall`; `wall_chain_*`, `wall_concat_arc_chain`; `CornerBall`. Inputs: the wall `hstruct` ... and A.6 (wall chains)" | fixed |
+
+### 16.5 Summary
+
+| item | verdict |
+|---|---|
+| 1. wall consumers | faithful to N 11.3 / L10 3.1-3.2; `(2/3)^d` proved by `wNode_Dw_le` from `sW ∈ [1/3, 2/3]`, sharp as a uniform constant; radii and bounds correct |
+| 2. wall `hstruct` | faithful (A.5 with `wseg` for the seam rectangle), correctly an input, satisfiable on the real configuration given A.3 and the wall (G2c-side) |
+| 3. A.6 for wall chains | faithful to N 7.4 (i) on the wall tree, correctly an input; exact real-wall-tree polyline evidence to depth 40 |
+| 4. STATUS | all sec. 15 items read as requested; remaining nit: say that the left-wall consumers are also the `swapH` transport |
+| build | local 7e9a7c1 green, 164/164 standard axioms; CI unconfirmed |
