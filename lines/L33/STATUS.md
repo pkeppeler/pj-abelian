@@ -297,13 +297,23 @@ stronger than NOTES' per-node (G3). It follows by hand:
    `ε d := 6.51 w_d + ω_S(1/(q + q' + d - 1)) → 0`.
 Formalizing this needs the Farey tree and the seam parametrisation, which are outside L33's topological scope.
 
-### Stated in PROOF.md but not in Lean: patch closures meet only at contacts (referee R30, F3)
+### Patch closures meet only at contacts (PROOF.md l. 394; referee R30, F3)
 
-PROOF.md l. 394 (checking Cor. 1.4 of LPS) uses: "U_i connected open sets whose closures meet pairwise in single
-points (the contacts)". Lean has the open part:
-- each patch is the inside of a Jordan curve (connected, `IsJordanCurve.isConnected_filledHull_sdiff`);
-- the insides of all cells are pairwise disjoint (`LemmaT.lemmaT`, `LemmaTIter.cells_disjoint`).
-It does **not** state that the closures of two patches meet only at contacts. In the tree model that would need a
-cross-node meet hypothesis: the plane graphs of different nodes meet only at shared vertices. The closed statement
-remains **hand-proved**: N 9.2 (closed fills meet only at shared contacts, from (G2c-side) and strict convexity) and
-N 7.4 (iii)/(iv).
+PROOF.md l. 394 (checking LPS Cor. 1.4) uses: "U_i connected open sets whose closures meet pairwise in single points (the
+contacts)". In Lean (PatchClosures.lean):
+- `L33.closure_inside_inter`: for two Jordan curves with disjoint insides,
+  `closure (inside J) ∩ closure (inside J') = J ∩ J'`. The proof: a point of either open inside has a neighbourhood
+  missing the other inside, so it cannot lie in the other closure.
+- `LemmaTIter.patch_closures_inter` (and `fill_closures_inter`): in the tree of Lemma T (iv), the closed patches of
+  two different nodes meet exactly where their boundary curves meet. The open insides are disjoint by
+  `cells_disjoint`.
+- `LemmaTIter.patch_closures_inter_subset`: if the two boundary curves meet only in a set `K` (the contacts), so do the
+  closed patches.
+
+What stays a hypothesis: the boundary curves of two patches meet only at contacts (`hmeet`). Patch boundaries consist
+of fill arcs and seam pieces. Closed fills meet only at shared contacts by (G2c-side) and the strict-convexity step,
+N 9.2, so this is the arc-level datum (A) + (G2c-side), the same kind as `PlaneGraph.meet` inside one node. The tree
+model has no global plane graph across nodes, so it enters per pair as `hmeet`.
+
+Patches outside one subtree (the Ford patches Y_n, P_n of Lemma G): `LemmaG.lemmaG` gives pairwise disjoint insides of
+all pieces, so `closure_inside_inter` applies to them the same way.
