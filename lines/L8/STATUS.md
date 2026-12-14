@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 1003 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3967 shard theorems: 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies, the tree theorems (`YTree.lean`) and the cross-interval assembly (`YCrossTree.lean`) and the L10 faithfulness theorems (`YFaithL10.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 1003 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3976 shard theorems: 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies, the tree theorems (`YTree.lean`) and the cross-interval assembly (`YCrossTree.lean`) the L10 faithfulness theorems (`YFaithL10.lean`) and the fill-level theorem (`YFill.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -433,6 +433,22 @@ L10's construction in Lean: `FD` (`p_a/k_a`, `p_b/k_b`, `X, Y` at both ends, `I_
 
 Not L10 objects: the containers `contY`, fans and `U = InU` are proof devices whose only role is `Z ⊆ U` (Lemma Y (ii))
 and the cone/nesting arguments; they need no faithfulness.
+
+### Fill-level (1a)/(1b), Y side, all unit intervals `n ≥ 0`, from the fill reduction (`YFill.lean`): proved, hyp `FillRed`
+
+**Scope in one line: `fill_level` proves "fills of distinct nodes meet only at points that are contacts of both"
+for every pair of nodes of all unit intervals `n ≥ 0`, ASSUMING `FillRed` (each fill lies in its hexagon `Z` and meets
+`∂Z` only at its three contacts; LPS Thm 7.1 plus L10 8 / L11 3.8, a statement about LPS's fills, not formalised).
+Cross-family contacts and `n < 0` are not covered.**
+
+* `FillRed o F : Prop` (**hyp**): `∀ n p, F n p ⊆ ZY (rootN o n) p ∧ F n p ∩ frontier (ZY …) ⊆ contacts (rootN o n) p`,
+  `contacts rt p = {zcY rt p, zcY rt (p ++ [false]), zcY rt (p ++ [true])}` (`z_ab, z_am, z_mb`).
+* **`fill_level (hF : FillRed o F) (h : (n, p) ≠ (m, p')) : F n p ∩ F m p' ⊆ contacts … p ∩ contacts … p'`**. With
+  `yAll_II` the right side is at most the one shared contact (e.g. parent/child).
+* Proof: a common point not on `∂Z` of one hexagon would be interior to it and, by `yAll_fills` and
+  `contacts_closure`, give interior points of both hexagons. `contacts_closure`: the contact triangle of a real node is
+  strictly oriented (`contact_orient`: `orient = scY² (4r² + 4r + 4)`, `scY ≠ 0` since `Q = ρ0 τ^(2j) ≠ 1`,
+  `rho_pow_ne_one`, `lam_ratio`), so every contact is in the closure of the hexagon's interior.
 
 ### Note: the winding lemma (superseded: only the covering half is needed, proved without angles in `YWedge.lean`)
 
