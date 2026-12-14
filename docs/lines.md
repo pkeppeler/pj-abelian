@@ -72,7 +72,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | Appendix A and all mentions aligned with README wording (d44b70e, 21 pp); README inconsistencies J3-J5 queued for the README refresh; standing by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | chain analysis 1e60475: no continuum-only domain law; 4800 clusters come from tangency-point (a+b=2) patches U* has and the continuum lacks (0.57/0.67/0.74% of cells at 3001/4800/7801; 89% of seeds within 32 cells). 7801 seed diagnostic running, P1/P2 pre-stated |
-| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
+| L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | sec. 11 (8f2dbe7): explicit fallback filler + least-action repair costs Theta(L^2) at the axis (W=600); exact repair = v_inf; 3001 not completed; open: explicit residue filler within O(L) |
 | L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | CLOSED (1e8cc9b, RECURSION 2.9): rule 1 pins c from level-1 data 1675/1851, 0 wrong; rule 2, level-1 column sum, seam sum all negative; open routes: web-free path or closed-form web terms along the seam. Standing by |
 
 ---

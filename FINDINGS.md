@@ -4,6 +4,22 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:23Z (L30 8f2dbe7, merged): least-action repair of the piece barrier; the explicit fallback filler fails at W = 600
+- WINDOW.md sec. 11. Case A takes the sec. 6 barrier (r = 5) with the fallback U = 0 on unowned cells, then
+  applies the least admissible majorant (hsk.c, obstacle mode).
+  - The raise covers 62% of the box. At the axis it is 25,513 = 0.071 L^2 at (xc, b/2) and 70,808 = 0.196 L^2
+    at (xc, 0.45 L).
+  - The readout gives c <= 671 against the true 409.
+  - The axis error was 0 before the repair, so all of it comes from the fallback values on the residue.
+- Case B uses obstacle = the exact records on owned cells only. The repair returns v_inf exactly. This is
+  proved: v_inf is admissible and lies above that obstacle.
+- Rules out (at W = 600 only): the explicit filler "fallback + least-action repair". Does not rule out domain
+  barriers as such. The open object is an explicit residue filler within O(L) of v on the residue, which is the
+  generator problem again.
+- W = 3001 was not completed: one path bug, then the 2 h cap. No result.
+- My rerun from a clean copy of HEAD: hs.c gives c(600) = 409, and piece_barrier r = 5 matches the WINDOW sec. 6
+  row (3883 cells with Lap > 3, axis w - v = 0, readout 409). Repair case A is running (rr132).
+
 ## 2026-12-14 15:14Z (L33 d40aaae, merged): C4 = Lemma G in Lean; all four topology items and phase B done (line-reported, CI pending)
 - `L33.LemmaG.lemmaG`: filledHull(boundary of Q) = {corner} union, over all pieces, filledHull(piece curve). The
   pieces are B, Y_0, P_0 and, at every step n = -1, -2, ..., G^Y, G_W, Y_n and G^P, G^L, P_n. Every piece curve
