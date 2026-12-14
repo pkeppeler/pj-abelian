@@ -504,12 +504,22 @@ convex hulls of their vertex lists (they contain the fan unions `U`). **hyp** fi
 
 | field | statement | L11 source |
 |---|---|---|
-| `yTree`, `wTree`, `pTree`, `lTree` | every contact is the node's root contact or lies in one of its two child containers | 3.8 / Lemma Y (ii) (Y; proved in L8 for `U`, not yet transported to this normalisation), `wall_hex_proof.py`, `alphaP_proof.py` |
+| `yTree` | every Y contact is the root contact or lies in a child container's hull | **proved** for L8's Y tree, `yTree_holds` (`XFamY.lean`) |
+| `wTree`, `pTree`, `lTree` | every wall / P contact is the node's root contact or lies in one of its two child containers | `wall_hex_proof.py`, `alphaP_proof.py` |
 | `yAbove` | Y contacts of `I_n` have `η ≥ Dw_(m-1)` | 4.3, `alpha_proof.py` |
 | `wRoot_h`, `wBelow` | the root contact `wr` of `[m-1, m]` has height `Dw_(m-1)`; non-root ones are at most their child container's height | sec. 1.5, `wall_hex_proof.py` |
 | `wRootOff` | `wr` is not a Y contact of `I_n` | `alpha_proof.py` + `yunit_contacts.py` (L8: `zc_cone`, `crossU` for the second half) |
 | `pRight`, `lLeft` | P contacts have `ξ ≥ S_ξ(m)`, left-wall contacts of `[m-1, m]` have `ξ ≤ Dv_(m-1)` | 4.3, `alphaP_proof.py` |
-| `yTree0`, `wInRoot` (`CrossHyp0`, `n = 0`) | non-root Y contacts in the children's `U` (L8's fans); top-wall contacts in the root wall hull | Lemma Y (ii); `wall_hex_proof.py` |
+| `yTree0` (`CrossHyp0`, `n = 0`) | non-root Y contacts in the children's `U` (L8's fans) | **proved**, `yTree0_holds` (`XFamY.lean`) |
+| `wInRoot` (`CrossHyp0`, `n = 0`) | top-wall contacts in the root wall hull | `wall_hex_proof.py` |
+
+**`yTree` discharged (`XFamY.lean`, shard 0).** The seam-Y contacts of `I_n` are `range (zcY (rtN n))`, L8's Y tree with
+the normalised root `rtN n = (1, dXe, dYe (eN n), Sa (eN n))`. `rtN_real`: it is real at level `-n` (same `dY/dX` as
+`unitRoot n`). `zcY_unitRoot`: L8's placed tree `unitRoot n O'` has contacts `O' - lam^n Sa + lam^n ·` of these, node by
+node (`stepY_aff`, `nodeY_aff`, `zcY_aff`). `yTree_holds n` and `yTree0_holds` follow from L8's Lemma Y nesting
+(`zc_desc`) and `Uset_sub_hull` (a fan union lies in its container's vertex hull). `CrossHypRest` is `CrossHyp` without
+`yTree`; **`crossFamily_contacts_Y`** (`n ≥ 1`) and **`crossFamily_contacts0_Y`** (`n = 0`, extra hypothesis only
+`wInRoot`) state 4.5 for these actual Y contacts. No new hypothesis was needed.
 
 Proved inputs used: `topWall_side`, `topWall_m1_L`, `topWall_m1_R`, `LeftWallSide` (`leftWall_side1/2`), `wallStep`.
 
