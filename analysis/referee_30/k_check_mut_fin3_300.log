@@ -1,0 +1,11 @@
+K = 300 mutant = fin3 circles: 498
+Trellis-k histogram at interior vertices: {'k0': 54582, 'k1': 10078, 'k2': 6282, 'k3': 616}
+centre points by k: {'cent_k2': 2}
+web points (boundary footprint vertices of T0): 29008
+slope clauses checked (positive-curvature pieces): 2608
+failures by check: {'K': 1908, 'TAB': 994, 'BOUND': 994, 'MORE': 914}
+  first K ((4, (1, 4)), (0, 1), 2, 4)
+  first TAB ((4, (1, 4)), (0, 1), 2, True, -2)
+  first BOUND ((4, (1, 4)), (0, 1))
+  first MORE ((12, (17, 12)), (0, 0))
+RESULT FAIL

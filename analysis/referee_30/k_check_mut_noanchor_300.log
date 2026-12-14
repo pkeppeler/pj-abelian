@@ -1,0 +1,7 @@
+K = 300 mutant = noanchor circles: 498
+Trellis-k histogram at interior vertices: {'k0': 54582, 'k1': 9164, 'k2': 6242, 'k3': 1528, 'k4': 42}
+centre points by k: {'cent_k2': 54, 'cent_k4': 2}
+web points (boundary footprint vertices of T0): 29008
+slope clauses checked (positive-curvature pieces): 2608
+failures by check: {}
+RESULT PASS

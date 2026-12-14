@@ -1,0 +1,10 @@
+K = 300 mutant = edge circles: 498
+Trellis-k histogram at interior vertices: {'k0': 6832}
+centre points by k: {}
+web points (boundary footprint vertices of T0): 93734
+slope clauses checked (positive-curvature pieces): 2608
+failures by check: {'INT': 498, 'K': 6832, 'WEB': 51154}
+  first INT ((4, (1, 4)),)
+  first K ((4, (1, 4)), (-1, 0), 0, 1)
+  first WEB ((4, (1, 4)), (0, 1))
+RESULT FAIL
