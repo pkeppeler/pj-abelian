@@ -787,6 +787,13 @@ Predictions:
 * (P2) at least 80% of seeds are within 32 cells of a true tangency-point patch, against under 10% of big-piece cells.
 Both outcomes will be reported. Budget: about 1 to 2 h; it is stopped and reported if it exceeds 4 h.
 
+*Attempt 1 (stopped, my bug).* `diag_wrong4800.py` set H = 3W/2 = 11701, but the stored 7801 identity is at
+H = 11702 (`lines/L1/data/w7801_h11702.q.2bit.xz`). The identity lookup missed, and the script fell back to
+computing U* by cell-level brute force (`solver/brute 7801 11701`). The build finished in 1870 s; the brute force then ran
+for 3 h 10 min without finishing, and I stopped it at 3 h 41 min total. No seeds were computed, so P1/P2 are untested by
+this attempt. Fix: the script now takes H from the stored identity when one exists (unchanged at 600 and 4800).
+Attempt 2 started at 14:52 UTC on 2026-12-14 with the same rule, predictions and command, and a fresh 3 h hard stop.
+
 ## 3h. Catalogue keys: XY and diag(1, -1) equivalences (L32's remark)
 
 * Adding the integer harmonic quadratics X Y (c -> c + 1) or (X(X-1) - Y(Y-1))/2 (A -> A + diag(1, -1)) changes the
