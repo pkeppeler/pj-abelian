@@ -717,3 +717,75 @@ False. This is the same result as `--mutweakkey`. (`r28_nit6_mutants_1500.log`, 
 
 **NIT 6: resolved as to the reported vacuity of the old gate (the weak key now fails). NIT 7 records the remaining
 cosmetic point. Nothing changes for 11.27's verdict (sec. 8: PASS WITH FIX, FIX 8 closed).**
+
+## 13. NIT 7 (L23 M82, 64f9ab7; checked at merged head 81d6053+)
+
+**Reruns** (clean `git archive` of the merged head).
+- `annals_ef4_pdslope.py 1500`: exit 0.
+- `--mutant 600`: exit 1.
+- `--mutweakkey 1500`: exit 1.
+- `--mutzeroT 1500`: exit 1.
+- All four are IDENTICAL to their committed logs.
+
+**(1) Is the gate now non-circular for translations, x and U?** Yes.
+- `sq_geometry` takes the three pieces' **square sets** (enumerated: the placed tiles' `sq`; chain: `Tm[n]`) and their
+  recorded circles. It computes, without reading the key:
+  - each translation as min(piece squares) − min(canonical tile squares), relative to X;
+  - x as the unique common vertex;
+  - U as the piece owning 2 of the 4 squares at x.
+- decode(key) is compared with that. So the reference no longer *is* the key.
+- My own zeroT mutant (sec. 12) zeroes the translations in the one expression that builds the key on both sides. It
+  was the case that passed M81. Against M82 it **FAILS for the right reason**:
+  - decode ≠ square geometry on all 600 enumerated keys and 132 chain keys (732);
+  - "injective: False".
+
+  This is the same as L23's `--mutzeroT`. Square-geometry recovery succeeds everywhere (0 failures), so the mutant is
+  not caught by some other accident.
+
+**The stated limit is right, and it is harmless.**
+- Squares do not name the circle: 1,600 of 1,600 tile shapes are shared by ≥ 2 circles, e.g. ρ/conjugate partners.
+- So the circle comes from each piece's own record, shape-checked, and which unit a one-square piece is cannot be read
+  off.
+- That is not a gap for (c). Coverage needs "same configuration". The circles on both sides come from the same forest
+  records, and translations, x and U are now independently recomputed.
+
+**(1): PASS. NIT 7: CLOSED.**
+
+**(2) The a − b parity rule for unit labels: a frame (origin) convention, not an inconsistency.**
+
+Algebra.
+- Translating a square by t changes a − b by t1 − t2, which has the parity of t1 + t2.
+- A 90° rotation, (a, b) ↦ (−b−1, a), changes a − b by a + b + 1 ≡ (a − b) + 1 (mod 2). So it flips the parity.
+- ρ swaps the two unit circles of the gap (it maps 1 ↔ 1 + 2i in period 0).
+
+So the rule "a − b odd ⟺ the UPPER unit of the gap, (1, 1 + 2(n+1)i) in period n (so (1, 1+2i) in period 0)":
+- holds in Annals' sec. 4 frame (T_k centred at (0, k)), which is 9.6/9.7's statement;
+- holds in any placement whose translation t from that frame (after R) has **t1 + t2 even**. On the ρ chain the
+  rotation's parity flip and ρ's unit swap cancel;
+- fails, with the labels exactly reversed, when t1 + t2 is odd.
+
+Check with my independent builder (`r28_unit_parity.py`, log `r28_unit_parity_1500.log`).
+- All 600 Diamond unit pieces (both chains, periods −1..1, c ≤ 1500), pulled back to C*'s sec. 4 frame by the
+  label-fixed (R, t): rule holds **600/600**.
+- In my builder's absolute frame every Diamond tile happens to sit at t1 + t2 even. The rule then holds with the actual
+  circles on both chains (the table's right-chain "fails" line is the pulled-back label, i.e. the swap).
+
+**Which origin makes it hold.** Each Diamond's own sec. 4 frame, i.e. FD-ID's x with y = R x + t, or any frame
+translated from it by an even-parity vector.
+- In `annals_ef4_pdslope.py`'s frame, pieces sit inside instance members placed at Q-vector offsets. For D_k,
+  v_10 = (k+1, k) and v_20 = (−k−1, k) have **odd** coordinate sum. Pieces inside such a member, or reached through
+  descendants at odd offsets, have the labels reversed.
+- Also, many one-square pieces there are Ford units (E-blocks of the c = 4 tile, unit members). 9.6/9.7's Diamond
+  rule says nothing about those.
+- Both effects explain why a blanket absolute-frame parity test fails (L23's 300).
+
+**No inconsistency between the two scripts.**
+- `annals_fdid.py` (M80) applies the rule in C*'s frame, where it is right. Its clause (P) compares against the actual
+  Def. 9.3 build and passes 948/948, and my independent check agrees.
+- `annals_ef4_pdslope.py` never derives unit labels from parity. It uses the forest records.
+
+If L23 wants a unit-label check in pdslope, it should apply the rule after pulling each Diamond's unit back to that
+Diamond's own sec. 4 frame, i.e. after subtracting the Diamond tile's placement and applying R⁻¹. It should not be
+applied in absolute coordinates.
+
+**(2): convention, resolved. No defect.**
