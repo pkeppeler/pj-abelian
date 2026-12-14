@@ -396,3 +396,128 @@ faithful. Only the hypotheses fail.
 * I did not try to repair the Lean.
 
 No toy instance is needed for 7.1: the Lean proof shows no instance exists.
+
+## 8. Vacuity audit of all L33 top theorems (L33 at 1c3cb51)
+
+Asked by the orchestrator after sec. 7. Object: the 49 theorems listed in lines/L33/AxiomCheck.lean at
+1c3cb51c3e65708858c2495cc986f431064b8775. Since 9cd76e5 the only Lean change is the new PatchClosures.lean
+(`closure_inside_inter`, `patch_jordan`, `fill_jordan`, `patch_closures_inter`, `patch_closures_inter_subset`,
+`fill_closures_inter`). CuspSectors.lean is byte-identical to 9cd76e5 (`git diff --quiet`).
+
+Method. Each theorem gets one of three verdicts:
+* **SATISFIABLE**: an explicit instance exists, either built and checked in exact rational arithmetic
+  (analysis/referee_31/toy_configs.py, vacuity_toys.py, logs alongside) or obvious (named below);
+* **VACUOUS**: `False` is derivable from the hypotheses (Lean proof);
+* **UNCLEAR**: neither settled.
+
+The infinite families need infinite instances, and those are built by self-similarity:
+* the Lemma T tree is the **Sierpinski triangle**: G(b::σ) = F_σ(f_b(G_root)), f_L, f_R the half-scale homotheties
+  about S(a) = 0 and S(b) = 1;
+* Lemma G uses step graphs GY k = λ^k HY, GP k = μ^k HP, scaled about the corner.
+
+Similarities of ℂ preserve injectivity, Jordan curves, `inside`/`outside`, `closure` and the plane-graph incidence. So
+checking the root (resp. k = 0) and the self-similarity identities (hL, hR, hmatch as exact set equalities) covers
+every node (every k). The scripts also sample the conclusions on random points (cover and disjointness) as a sanity
+check of the instances, and run 4 negative controls on the set-equality and placement checkers (all fail as they
+must). `python3 -I analysis/referee_31/vacuity_toys.py`: exit 0, "ALL VACUITY TOYS PASS".
+
+C1Start for the theta toy is argued, not checked by script: each path is piecewise affine with an affine first piece,
+so `extend` has a constant derivative on [0, δ).
+
+### Result
+
+| # | theorem | verdict | instance / reason |
+|---|---|---|---|
+| 1 | `theta_curve_inside_cases` | SATISFIABLE | theta toy A (c₁ via i, c₂ via -i, c = [-1, 1]) |
+| 2 | `crosscut_split` | SATISFIABLE | toy A: α = c₁, β = c₂, τ = c |
+| 3 | `isCrosscut_inside` | SATISFIABLE | toy A |
+| 4 | `local_sides` | SATISFIABLE | J unit circle, x₀ = 1, N a small disc, N₁/N₂ its outer/inner part |
+| 5 | `subset_inside_or_subset_outside` | SATISFIABLE | J unit circle, S = ∅ or a small disc at 0 |
+| 6 | `notMem_filledHull_of_unbounded` | SATISFIABLE | J unit circle, S = {‖z‖ ≥ 2} |
+| 7 | `meets_inside_of_local_sides` | SATISFIABLE | #4 plus R = [q, ∞) radially outward, A a segment into the disc |
+| 8 | `eq_inside_of_frontier_eq` | SATISFIABLE | U open unit disc, F unit circle |
+| 9 | `injective_trans` | SATISFIABLE | two segments meeting at an endpoint |
+| 10 | `injective_symm` | SATISFIABLE | a segment |
+| 11 | `concat_arc` | SATISFIABLE | γ n = [2^-n, 2^-(n+1)] ⊂ ℝ, q = 0 |
+| 12 | `LemmaT.jordan_J` | SATISFIABLE | toy_configs.py LemmaT graph; Sierpinski root |
+| 13 | `LemmaT.lemmaT` | SATISFIABLE | same, all four placements checked |
+| 14 | `PlaneGraph.crosscut` | SATISFIABLE | steps of #13 (LemmaT graph, A1 cut) |
+| 15 | `crosscut_split_set` | SATISFIABLE | toy A |
+| 16 | `radial_control` | SATISFIABLE | a straight segment, γ' constant ≠ 0 |
+| 17-19 | `SectorData.sector_zero/one/two` | SATISFIABLE | `exists_sectorData` applied to toy A (all fields are local, within r) |
+| 20 | `three_sectors` | SATISFIABLE | toy A with F = the three faces (`theta_faces`) |
+| 21 | `theta_faces` | SATISFIABLE | toy A |
+| 22 | `theta_sectors_A` | SATISFIABLE | toy A, (c₁, c₂, c) at angles π/4, 7π/4, 2π; the script checks all three face assignments by ray casting |
+| 23 | `theta_sectors_B` | SATISFIABLE | toy A with c₁, c₂ swapped |
+| 24 | `PlaneGraph.crosscutChain` | SATISFIABLE | steps of #26 |
+| 25 | `LemmaGStep.step` | SATISFIABLE | toy_configs.py Step graph; HY, HP in vacuity_toys.py |
+| 26 | `LemmaGInit.init` | SATISFIABLE | toy_configs.py Init graph; G0 in vacuity_toys.py |
+| 27 | `nested_cover` | SATISFIABLE | self-similar Lemma G toy C (R k = λ^k R 0 → corner) |
+| 28 | `nested_disjoint` | SATISFIABLE | toy C |
+| 29 | `LemmaG.side` | SATISFIABLE | toy C, Y and P sides |
+| 30 | `LemmaG.lemmaG` | SATISFIABLE | toy C: G0, GY k = (1/2)^k HY, GP k = (1/2)^k HP; hY0match, hP0match, hmatch exact |
+| 31 | `filledHull_frontier_of_convex` | SATISFIABLE | K = Q |
+| 32 | `filledHull_frontier_Q` | no hypotheses | |
+| 33 | `LemmaG.lemmaG_Q` | SATISFIABLE | toy C, with hQ checked exactly |
+| 34-39 | `LemmaTIter.node`, `depth_disjoint`, `cover_depth`, `cover_limit`, `cover_limit_closed`, `cells_disjoint` | SATISFIABLE | Sierpinski tree B: NodeHyps at the root, hL/hR exact, hball radius 2·2^-d, hseam; cover_depth at d = 3 sampled |
+| 40 | `WinData.sectors` | SATISFIABLE | a `WinData` from toy A with the strict windows (β_i - α, β_i + α); all fields are local |
+| 41 | `exists_cuspData` | UNCLEAR (I believe vacuous) | see 8.2 |
+| 42 | `cusp_sectors` | UNCLEAR (I believe vacuous) | see 8.2 |
+| 43 | `theta_cusp` | **VACUOUS** | sec. 7.1, Lean proof (analysis/referee_31/ThetaCuspVacuous.lean); file unchanged at 1c3cb51 |
+| 44 | `closure_inside_inter` | SATISFIABLE | two disjoint circles; or two cells of the Sierpinski tree |
+| 45-46 | `LemmaTIter.patch_jordan`, `fill_jordan` | SATISFIABLE | Sierpinski tree |
+| 47-49 | `patch_closures_inter`, `patch_closures_inter_subset`, `fill_closures_inter` | SATISFIABLE | Sierpinski tree (for `_subset`, K := the curve intersection) |
+
+46 SATISFIABLE (one of them, #32, has no hypotheses), 1 VACUOUS, 2 UNCLEAR. Every theorem the README relies on is
+SATISFIABLE: theta_curve_inside_cases, crosscut_split, lemmaT / jordan_J, three_sectors / theta_sectors_A/B /
+theta_faces, lemmaG / lemmaG_Q, the LemmaTIter cover_* and cells_disjoint, and the three new closure theorems. The
+vacuous one and the two unclear ones are all in the cusp file.
+
+### 8.1 Hypotheses over a whole path range when the hand argument is local
+
+Grep of all L33Topology files at 1c3cb51 for `∀ z ∈ range`, `∀ x ∈ range`, `∀ z ∈ C`. Every structure field and
+helper over `C i` or `range` (`SectorData`, `WinData`, `radial_control`, `exists_sectorData`) carries `‖z - a‖ < r`,
+i.e. it is local. The global ones:
+* `adj` in `three_sectors` / `cusp_sectors`: a face property, discharged globally by `theta_faces` for a theta-curve.
+  Correctly global.
+* `s0`/`s1` (`exists_cuspData`, `cusp_sectors`) and `s₁`/`s₂` (`theta_cusp`): global where NOTES is local. This is the
+  sec. 7 defect, and the only instance.
+
+Other global hypotheses are global in the hand proof as well:
+* `PlaneGraph.meet` ((G2c-side), closed fills);
+* `concat_arc`'s `hq` ("S(x) is on no fill");
+* `StepHyps.strip` ((B1) on whole fills);
+* `meets_inside_of_local_sides`' `hRJ` (the vertical ray misses J_ab).
+
+### 8.2 `cusp_sectors`, `exists_cuspData`: why UNCLEAR rather than SATISFIABLE
+
+Unlike `theta_cusp`, these allow different far endpoints `b i`, so sec. 7.1's one-line contradiction does not apply.
+A hand sketch that they are vacuous all the same, with s0/s1 global:
+* c₀ \ {a} and c₁ \ {a} lie in disjoint open half-planes, so c₀ ∩ c₁ = {a}.
+* `adj` requires every non-vertex point of c_i to lie in the closure of exactly the two faces F i, F (i-1), along the
+  whole arc. Then no arc can end freely: near a free end the two sides are one complementary component. Nor can an
+  arc be crossed, or have another arc attached to its relative interior, because the faces along it would change.
+* So each b_i lies on another arc's end. b₀ ∉ c₁ and b₁ ∉ c₀ (half-planes), hence b₀, b₁ ∈ c₂, and b₀ ≠ b₁ (else
+  sec. 7.1's contradiction). c₂ has one far end, so one of b₀, b₁ is in c₂'s relative interior. That contradicts the
+  previous point.
+
+The sketch uses local-component facts about general arcs that I have not written out rigorously, and I did not
+formalise it. Either way the practical point stands:
+* in 11.4's use the two cusp arcs share their far endpoint, which is sec. 7.1's contradiction;
+* truncating the arcs breaks `Fcover`.
+
+So these two theorems cannot be applied to N 11.4 with s0/s1 global. The fix in sec. 7.2 (localise s0/s1, the proof
+only uses them inside radius R) removes the problem for all three cusp theorems.
+
+### 8.3 STATUS.md at 1c3cb51 (observation, outside the audit)
+
+STATUS.md at 1c3cb51 still presents `theta_cusp` / `cusp_sectors` as covering the parent-cusp case (l. 17, 127-132,
+230) with no mention that the current statement is vacuous. l. 279 still reads "No Lean hypothesis is stronger than
+its hand counterpart". The orchestrator reports the README is corrected; STATUS.md is not yet.
+
+### 8.4 Limits of this audit
+
+* SATISFIABLE is established by toy instances checked in exact arithmetic plus the similarity argument, not by Lean
+  instances. The C1Start part of toy A is argued, not machine-checked.
+* I did not rebuild 1c3cb51: its CI was still running when I started. The new PatchClosures theorems were read, not
+  compiled here.
