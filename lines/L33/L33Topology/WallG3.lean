@@ -1,4 +1,5 @@
 import L33Topology.G3
+import L33Topology.Concat
 
 /-!
 # (G3) for the walls (lines/L10/NOTES.md sec. 3.1, 8.2, 11.1 (B1))
@@ -306,5 +307,105 @@ theorem g3_ball_wall {root : WSt} (hroot : root.Valid) (p : List Bool) :
     have := wbox_close hw' (wA_mem hn)
     rw [mem_closedBall, dist_eq_norm]
     linarith
+
+/-! ## Consumers: wall gaps (Lemma T (iv)) and wall chains (`concat_arc`) -/
+
+theorem pow_mul_le {d : ℕ} {D₀ x : ℝ} (hx : x ≤ (2 / 3) ^ d * D₀) :
+    99 / 35 * x ≤ 99 / 35 * ((2 / 3) ^ d * D₀) := by linarith
+
+open LemmaTIter LemmaT in
+/-- **Lemma T (iv) for the wall gaps, with (G3) proved.** `LemmaTIter.cover_limit` for the wall family: the gap curve
+of node `σ` lies in its subtree's wall hexagons and its wall segment (`hstruct`, the wall analogue of A.5). The radius
+`(99/35) (2/3)^d Dw₀` comes from `g3_ball_wall` and `wNode_Dw_le`. -/
+theorem cover_limit_wall {G : List Bool → PlaneGraph LemmaT.src LemmaT.tgt} (hG : ∀ σ, NodeHyps (G σ))
+    (hL : ∀ σ, (G (false :: σ)).EU {0, 1, 2, 3, 4, 5} = (G σ).EU {6, 2, 1})
+    (hR : ∀ σ, (G (true :: σ)).EU {0, 1, 2, 3, 4, 5} = (G σ).EU {7, 3, 4})
+    {root : WSt} (hroot : root.Valid)
+    (hstruct : ∀ σ, J G σ ⊆ (⋃ q, whex (wNode (σ.reverse ++ q) root)) ∪ wseg (wNode σ.reverse root))
+    (hseam : ∀ σ, (J G σ ∩ (G []).EU {2, 3}).Nonempty) :
+    inside (J G []) = ⋃ σ, cells G σ := by
+  refine cover_limit hG hL hR (ε := fun d => 99 / 35 * ((2 / 3) ^ d * (root.wb - root.wa))) ?_
+    (fun σ => wA (wNode σ.reverse root)) (fun σ => ?_) hseam
+  · have := ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2 / 3)
+      (by norm_num : (2 / 3 : ℝ) < 1)).mul_const (root.wb - root.wa)).const_mul (99 / 35)
+    simpa using this
+  · obtain ⟨hh, hs⟩ := g3_ball_wall hroot σ.reverse
+    have hD := wNode_Dw_le hroot σ.reverse
+    rw [List.length_reverse] at hD
+    have hrad := closedBall_subset_closedBall (x := wA (wNode σ.reverse root)) (pow_mul_le hD)
+    exact (hstruct σ).trans (union_subset (iUnion_subset fun q => (hh q).trans hrad) (hs.trans hrad))
+
+/-- The wall point `(w_b, 0)`. -/
+def wB (s : WSt) : ℂ := ⟨s.wb, 0⟩
+
+theorem whex_subset_ball {s : WSt} (hs : s.Valid) : whex s ⊆ closedBall (wz s) (99 / 70 * (s.wb - s.wa)) :=
+  fun p hp => by rw [mem_closedBall, dist_eq_norm]; exact whex_close hs hp
+
+/-- **`hdiam` for a wall chain.** -/
+theorem wall_chain_diam {root : WSt} (hroot : root.Valid) (nodes : ℕ → List Bool)
+    (hlen : ∀ n, n ≤ (nodes n).length) {A : ℕ → Set ℂ} (hA : ∀ n, A n ⊆ whex (wNode (nodes n) root)) :
+    Filter.Tendsto (fun n => diam (A n)) Filter.atTop (nhds 0) := by
+  have hD0 : 0 ≤ root.wb - root.wa := by linarith [hroot.2.2]
+  have hb : ∀ n, diam (A n) ≤ 2 * (99 / 70) * ((2 / 3) ^ n * (root.wb - root.wa)) := by
+    intro n
+    obtain ⟨hv, -⟩ := wNode_valid (nodes n) root hroot
+    have hsub := (hA n).trans (whex_subset_ball hv)
+    have hR : 0 ≤ 99 / 70 * ((wNode (nodes n) root).wb - (wNode (nodes n) root).wa) := by
+      have := hv.2.2; nlinarith
+    have h1 := (diam_mono hsub isBounded_closedBall).trans (diam_closedBall hR)
+    have h2 := wNode_Dw_le hroot (nodes n)
+    have h3 : (2 / 3 : ℝ) ^ (nodes n).length ≤ (2 / 3) ^ n :=
+      pow_le_pow_of_le_one (by norm_num) (by norm_num) (hlen n)
+    have h5 := mul_le_mul_of_nonneg_right h3 hD0
+    nlinarith
+  have h0 : Filter.Tendsto (fun n : ℕ => 2 * (99 / 70) * ((2 / 3) ^ n * (root.wb - root.wa)))
+      Filter.atTop (nhds 0) := by
+    have := ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2 / 3)
+      (by norm_num : (2 / 3 : ℝ) < 1)).mul_const (root.wb - root.wa)).const_mul (2 * (99 / 70))
+    simpa using this
+  exact squeeze_zero (fun n => diam_nonneg) hb h0
+
+/-- **`hp` for a wall chain.** Junctions are the nodes' contacts, with common left (or right) wall point `q`. -/
+theorem wall_chain_contacts {root : WSt} (hroot : root.Valid) (nodes : ℕ → List Bool)
+    (hlen : ∀ n, n ≤ (nodes n).length) {q : ℂ}
+    (hq : ∀ n, wA (wNode (nodes n) root) = q ∨ wB (wNode (nodes n) root) = q) :
+    Filter.Tendsto (fun n => wz (wNode (nodes n) root)) Filter.atTop (nhds q) := by
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have hD0 : 0 ≤ root.wb - root.wa := by linarith [hroot.2.2]
+  have hb : ∀ n, ‖wz (wNode (nodes n) root) - q‖ ≤ 99 / 70 * ((2 / 3) ^ n * (root.wb - root.wa)) := by
+    intro n
+    set s := wNode (nodes n) root
+    obtain ⟨hv, -⟩ := wNode_valid (nodes n) root hroot
+    have hqb : q ∈ wbox s := by
+      rcases hq n with h | h
+      · rw [← h]; exact wA_mem hv
+      · rw [← h]; exact ⟨⟨hv.2.2.le, le_rfl⟩, ⟨le_rfl, by show (0 : ℝ) ≤ s.wb - s.wa; linarith [hv.2.2]⟩⟩
+    have h1 := wbox_close (wz_mem hv) hqb
+    have h2 := wNode_Dw_le hroot (nodes n)
+    have h3 : (2 / 3 : ℝ) ^ (nodes n).length ≤ (2 / 3) ^ n :=
+      pow_le_pow_of_le_one (by norm_num) (by norm_num) (hlen n)
+    have h5 := mul_le_mul_of_nonneg_right h3 hD0
+    nlinarith
+  have h0 : Filter.Tendsto (fun n : ℕ => 99 / 70 * ((2 / 3) ^ n * (root.wb - root.wa)))
+      Filter.atTop (nhds 0) := by
+    have := ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2 / 3)
+      (by norm_num : (2 / 3 : ℝ) < 1)).mul_const (root.wb - root.wa)).const_mul (99 / 70)
+    simpa using this
+  exact squeeze_zero (fun n => norm_nonneg _) hb h0
+
+/-- **`concat_arc` for a wall chain**, with `hdiam` and `hp` from the wall (G3). -/
+theorem wall_concat_arc_chain {root : WSt} (hroot : root.Valid) (nodes : ℕ → List Bool)
+    (hlen : ∀ n, n ≤ (nodes n).length) {q : ℂ}
+    (hq : ∀ n, wA (wNode (nodes n) root) = q ∨ wB (wNode (nodes n) root) = q)
+    {γ : ∀ n, Path (wz (wNode (nodes n) root)) (wz (wNode (nodes (n + 1)) root))}
+    (hinj : ∀ n, Injective (γ n))
+    (hcons : ∀ n, range (γ n) ∩ range (γ (n + 1)) = {wz (wNode (nodes (n + 1)) root)})
+    (hfar : ∀ m n, m + 2 ≤ n → Disjoint (range (γ m)) (range (γ n)))
+    (hhex : ∀ n, range (γ n) ⊆ whex (wNode (nodes n) root)) (hqγ : ∀ n, q ∉ range (γ n)) :
+    ∃ Γ : Path (wz (wNode (nodes 0) root)) q, Injective Γ ∧
+      range Γ = insert q (⋃ n, range (γ n)) ∧
+      closure (⋃ n, range (γ n)) = insert q (⋃ n, range (γ n)) :=
+  L33.concat_arc (p := fun n => wz (wNode (nodes n) root)) hinj hcons hfar
+    (wall_chain_diam hroot nodes hlen hhex) (wall_chain_contacts hroot nodes hlen hq) hqγ
 
 end L33.Wall

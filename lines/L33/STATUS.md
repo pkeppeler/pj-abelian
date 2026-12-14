@@ -691,10 +691,18 @@ LPS's own proofs of A.1 and A.3 are incomplete; L12/L13 carry them (docs/citatio
     between `z_{x d_j}` and `z_{x d_{j+1}}`, a node of depth `≥ j` below `[x, y]`), and LPS Thm 7.1 (fills in their
     hexagons, A.3).
   - In Lean the chain's arcs are abstract paths, so this link is an input. The chain theorem is only as good as it.
-- A.7 (unit-interval scaling; to be matched with L8's Lean closed form, which L8 is building now). For the depth-`k`
-  unit interval (`n = -k`):
-  - seam increments `dX_k + dY_k ≤ C₀ λ^k` and seam point `|S(n) - O| ≤ C₀ λ^k`;
-  - wall `Dw_k ≤ C₀ λ^k` and wall point `|(w_n, 0) - O| ≤ C₀ λ^k`.
+  - **Wall chains** (used by A.8 and `wall_concat_arc_chain`): the same statement for a wall family. The `n`-th arc
+    of a wall chain lies in the wall hexagon `whex` of the `n`-th wall node, and the junctions are those nodes' wall
+    contacts `wz`, with constant wall endpoint `(w, 0)`.
+    - Sources: N 11.3 (wall chains `Γ^W` are chains of wall-family fills, defined as in N 7.4 (i) on the wall's Farey
+      tree, L10 3.1), LPS Thm 7.1 for the wall fills (A.3), and the wall frame of L10 Theorem 5 (`wall_tangentDir`).
+    - Satisfiable in the real configuration on the same terms as the seam version.
+- A.7 (unit-interval scaling; to be matched with L8's Lean closed form, which L8 is building now). Lemma G step `k`
+  uses the unit interval `[-k-1, -k]`, and Lean's centres are its left ends (`S (sr k)`, `wA (wr k)`):
+  - seam increments `dX_k + dY_k ≤ C₀ λ^k` and seam point `|S(-k-1) - O| ≤ C₀ λ^k`;
+  - wall `Dw_k = w_{-k} - w_{-k-1} ≤ C₀ λ^k` and wall point `|(w_{-k-1}, 0) - O| ≤ C₀ λ^k`.
+  The seam part of the small ball (the seam from the corner to `S(-k)`) uses L10 Theorem 1 (the seam is a monotone
+  graph through these points).
   Sources: N 11.1 (E3) (`X(n) = X0 λ^k`, `Y ≤ Y0 μ^{k-1}`), L10 3.1 / 6.6, and the L8 closed form (L8's wall-law
   witness `X_n = X0 λ^n`, `ℓ ≡ λ`, `I_n = τ X_n`). Once L8's theorem lands at its pin, this becomes a re-proof or
   statement-matching task, not new geometry.
@@ -722,7 +730,11 @@ The chain rows `concat_arc` `hdiam`, `hp` are composed by `Frame.chain_diam`, `F
 
 Remaining for C:
 - the structural input `hstruct` (A.5 below);
-- the walls: **done** (`WallG3.lean`, `g3_ball_wall`, constant `99/35 ≥ 2√2`), see below;
+- the walls: the bound `g3_ball_wall` (constant `99/35 ≥ 2√2`) and its consumers:
+  - `cover_limit_wall`: Lemma T (iv) for the wall gaps `G_W`;
+  - `wall_chain_diam`, `wall_chain_contacts`, `wall_concat_arc_chain`: wall chains in `concat_arc`;
+  - `CornerBall`.
+  Inputs: the wall `hstruct` (A.5's wall analogue) and A.6 (wall chains). See below;
 - `lemmaG` `hYball`, `hPball`: **composed** (`CornerBall.lean`, `hYball_of_scaling`, `hPball_of_scaling`) from the
   scaling inputs A.7 and the structural input A.8 below.
 
@@ -824,13 +836,11 @@ Witnesses:
   (referee R30 sec. 14, a50be04). Its hypotheses are met in that configuration, with no residual beyond the named
   inputs:
   - A.1-A.3 and A.5;
-  - L11 2.5 ((G2) for the LPS hexagons, proved by exact certificates);
+  - L11 2.5 ((G2) for the LPS hexagons, proved by exact certificates; Y side: L11 3.7 interior-disjointness, 3.8
+    contact injectivity, 4.2 (2));
   - L10 Theorems 1-2 and the N 9.2 strict-convexity step;
   - assembling `NodeHyps` from the wrappers. `hfillD` comes from `hfillD_cone_P`, since the P side is always
     child-cusp.
-
-  The earlier concern (the fills replaced by contact triangles do not satisfy `hfillD_cone_*`'s tangent hypotheses)
-  applies to that toy instance only, not to the real configuration.
 
 ### (G3), Y side and chains (`ContactY.lean`, `G3.lean`)
 
@@ -880,10 +890,25 @@ Witnesses:
   the `swapH` image of the wall family (`swap_ball`; `swapH` is an isometry) and P-side seam (`g3_ball`). Their
   conclusions are exactly `lemmaG`'s `hYball` / `hPball` and `hεY` / `hεP`.
 - Inputs: A.7 (scaling) and A.8 (structural).
-- (B1) wording: (B1) is exact algebra (L10 11.1, [proved]: `H(r)`'s offsets in the wall frame). Lean has the
-  equivalent containment (`wall_triangle` plus the box `[w_a, w_b] × [0, Dw]`). The `lemmaG_checks.py` line
+- (B1) wording: (B1) is exact algebra (L10 11.1, [proved]: `H(r)`'s offsets in the wall frame). Lean has only the
+  weaker ball form: `g3_ball_wall`, from `wall_triangle` and the box `[w_a, w_b] × [0, Dw]`. (B1)'s strip form,
+  "top-wall hexagons of `[c, c']` lie in `(w_c, w_c') × [Dw/3, Dw]`", is not proved in Lean. It remains an input,
+  used through `LemmaG.StepHyps.strip`. The `lemmaG_checks.py` line
   "left-wall box bound true for n = -1..-11" is a numerical confirmation, not a proof step, and nothing here rests on
   it.
 - Witness: the hypotheses are containments and scalar bounds. Take `R k = {O}` (in the small ball) with any valid
   `wr`, `sr` scaled by `ℓ^k` (e.g. `w_a = 0`, `w_b = ℓ^k`, `X, Y` increments `ℓ^k/2`, positions `0`, `O = 0`,
   `C₀ = 2`). For `lemmaG` itself, the real configuration with A.7 and A.8.
+
+### Wall consumers (`WallG3.lean`, after referee R30 sec. 15 W1)
+
+- `cover_limit_wall`: `LemmaTIter.cover_limit` for the wall gaps. Radius `(99/35)(2/3)^d Dw₀`, from `g3_ball_wall`
+  and `wNode_Dw_le`.
+  - Input `hstruct` (wall analogue of A.5): the gap curve of wall node `σ` lies in its subtree's wall hexagons and
+    its wall segment. Sources: N 11.3 / L10 3.1 (wall gaps are tiled as seam gaps, with the wall in the seam's role),
+    A.3 for the wall fills.
+- `wall_chain_diam`, `wall_chain_contacts`, `wall_concat_arc_chain`: the wall chains' `hdiam` (`≤ 2·(99/70)(2/3)^n
+  Dw₀`) and `hp` (junction contacts within `(99/70)(2/3)^n Dw₀` of the constant wall endpoint, both points in the
+  node's box). Input: A.6 for wall chains.
+- No geometric hypotheses beyond `Valid root` and the containments. The real configuration witnesses them, as for
+  the seam versions.

@@ -189,3 +189,8 @@ import L33Topology
 #print axioms L33.Corner.hYball_of_scaling
 #print axioms L33.Corner.swap_ball
 #print axioms L33.Corner.hPball_of_scaling
+-- wall consumers: wall gaps (Lemma T (iv)) and wall chains (concat_arc)
+#print axioms L33.Wall.cover_limit_wall
+#print axioms L33.Wall.wall_chain_diam
+#print axioms L33.Wall.wall_chain_contacts
+#print axioms L33.Wall.wall_concat_arc_chain
