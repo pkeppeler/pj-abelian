@@ -168,8 +168,11 @@ These come after the four goals above. None has a research line yet.
 3. **How far the fast solver can go.** An engineering project, with cloud compute or a GPU port of the seeded
    solver. The binding constraint today is memory, not time: width 38400 needs about 12 GB for the solver, and
    the measurement step needs rework to fit. Work grows like W³ topplings. Bigger grids add little to the
-   mathematics, with one exception: the one class of formula for c(W) that line L28 could not test (self-similarity
-   under the unit ε ≈ 470.9 of Q(τ)) needs c at widths about 471 times a base width. A brief for this project is in
+   mathematics. The one class of formula for c(W) that line L28 could not test (self-similarity under the unit
+   ε ≈ 470.9 of Q(τ)) would need about 1,000 to 2,000 consecutive widths near 471 times a base width, at least
+   100,000 core-hours; it is shelved. Line L34 runs this project (`lines/L34/NOTES.md`). It plans verified identities
+   at 47,000, 67,200 and about 94,200 on CPU, each checked by an independently written verifier, and no GPU port:
+   L34 measured 22 to 280 cell updates per toppling for parallel sweeps, against about 1 for the serial solver. The original brief is
    [`docs/SOLVER_SCALING.md`](docs/SOLVER_SCALING.md).
 
 ### Research lines now running
@@ -375,10 +378,13 @@ three facts.
 * **The identity is the Laplacian of an integer potential.** There is a unique integer U, zero on the sink,
   with e = ΔU. Start from ΔU₀ for any integer guess U₀ ≤ U and topple legally (negative cells wait). By least
   action no cell topples more than U − U₀ times, and toppling cannot stop early, so it ends exactly at e.
-* **A wrong guess cannot sneak through.** The result is always in the class of the empty grid. If it is
-  stable, nonnegative and passes Dhar's burning test, it is recurrent, and each class has exactly one
-  recurrent configuration. So a passing result is the identity, whatever the guess. A bad guess only costs
-  time; the burning test rejected six overshooting guesses during this work.
+* **A wrong guess cannot sneak through.** The result is in the class of the empty grid by construction: it is
+  ΔU₀ minus legal topplings. If it is stable, nonnegative and passes Dhar's burning test, it is recurrent, and
+  each class has exactly one recurrent configuration. So a passing result is the identity, whatever the guess. A
+  bad guess only costs time; the burning test rejected six overshooting guesses during this work. One caveat: the
+  burning test checks recurrence, not the class. A bug in the toppling loop that lost chips could still pass it.
+  Line L34's solver closes this with a direct check that the result equals Δ(U₀ + odometer) (not yet rerun by
+  the orchestrator).
 * **The guess comes from the identity at half the width**: stretch its smoothed density, solve the Poisson
   equation exactly by discrete sine transform, lower by a margin, subtract a correction learned at the
   previous doubling.

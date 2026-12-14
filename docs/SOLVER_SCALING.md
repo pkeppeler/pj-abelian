@@ -1,5 +1,10 @@
 # Solver scaling: brief for a separate project chat
 
+> **Superseded in part (2026-12-14).** Line L34 runs this project; its live record is `lines/L34/NOTES.md`. Changes
+> since this brief: one identity at 471,000 ("Tier C") is dropped; the size table here ignores the 2^31 cell-index
+> limit (L34's `qid34.c` widens indices to about W = 107,000); no GPU port; new sizes are accepted by an independent
+> verifier (`lines/L34/VERIFIER_SPEC.md`) instead of a second identical run.
+
 This is future goal 3 in the README ("How far the fast solver can go"). It is written to be pasted into a new chat
 that will make the infrastructure decisions. Everything here comes from this repository; numbers marked
 "extrapolated" are not measured.

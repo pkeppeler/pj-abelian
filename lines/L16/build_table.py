@@ -35,7 +35,8 @@ for f in seams:
         sm[W] = (sum(two), b, yd[0] if yd else 0, pd[0] if pd else 0, v1 - v0)
 Ws = sorted(c)
 for a, b in zip(Ws, Ws[1:]):
-    if b == a + 1: assert c[b] - c[a] in (0, 1), (a, b)
+    # Increments are 0 or 1 on 1..3000 but not always: c(3119) - c(3118) = 2 (L34). Only monotonicity is checked.
+    if b == a + 1: assert c[b] - c[a] >= 0, (a, b)
 with open(out, 'w') as o:
     o.write('# exact c(W) = last nonzero row of v_inf (Lean capC), H_switch = 2c+3; every row certified by hs.c '
             '(git blob 4d8b637 of lines/L16/hs.c, built gcc -O3 -march=native). Seam columns: see build_table.py; "-" = no record.\n')

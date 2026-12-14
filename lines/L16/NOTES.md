@@ -290,7 +290,8 @@ Files:
   scans, using git blob 4d8b637 of `hs.c` built with gcc -O3 -march=native; a rebuild is byte-identical to the binary
   that ran.
 * Every row is certified (least admissible by the peeling test, row D = 0). Rows for the same W from different runs
-  agree. Increments are 0 or 1 everywhere.
+  agree. Increments are 0 or 1 on 1..3000. (Not beyond: c(3118) = 2124 and c(3119) = 2126, an increment of 2,
+  found by L34 and already present in L28's data/c_W.tsv; note added by the orchestrator.)
 * The 4779..4830 window was seeded by a scaled solve at W = 4779 (1975 s, 261 descents), then a monotone scan.
 
 **Pre-registration v1** (`prereg_v1.tsv`, committed in 3762434 before any of these W were computed; scored by

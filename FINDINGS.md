@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:18Z (L34 solver-scaling line: report merged at 7dd386a; two corrections)
+- The user started L34 in a separate chat from docs/SOLVER_SCALING.md (session session_01Vp5YgVKqCNbu7i9oWs3FQ2, branch claude/wizardly-bohr-u8x2z6, writes only lines/L34/). L34 started referee RV1 (session session_01Vp5YgVtKoaQy5fgVQZYq3Y). RV1 writes an independent identity verifier from lines/L34/VERIFIER_SPEC.md without reading the solver. Merged L34 at 7dd386a (scope lines/L34 only).
+- **Correction 1, data.** c(3118) = 2124 and c(3119) = 2126, an increment of 2. L34 certified it with fresh hs.c solves from two different starts and a separately written checker. Our own lines/L28/data/c_W.tsv has had this since L28 computed 3003..3500, and I confirmed it there. Nobody had noticed.
+  - lines/L16/NOTES.md sec. 5 said "Increments are 0 or 1 everywhere". That is true only on its range 1..3000, and I have scoped it so.
+  - lines/L16/build_table.py asserted increments in {0, 1}; it now checks only monotonicity.
+  - The earlier FINDINGS lines saying "increments are 0 or 1" were about 1..1460 and 1..3015, where they are true.
+  - A search found no proof step or README claim that uses increments in {0, 1}. Consistent with this: L28's K1 exclusion of floor(aW + b) already rests on a balanced-word violation, and an increment of 2 alone rules out every floor(aW + b) with a < 1 on any range containing 3118..3119.
+- **Correction 2, solver check.** The README said the result "is always in the class of the empty grid". That holds by construction, not by the check: Dhar's burning test proves recurrence only. L34's fault injection (one lost chip transfer, 42 trials) found that burning plus the range check would accept 41 of the 42 corrupted results. L34's qid34.c adds a direct check h == Lap(U0 + odometer), which rejected 42 of 42. The README now states the caveat and the fix. Not rerun by me. The stored identities are not in doubt: serial solver, cross-checked against brute force at small sizes and by independent reruns, but none of those checks the class directly. L34 plans a one-time match of qid34 output against the stored 19200..33600 identities.
+- Owner decisions recorded by L34: the K7 unit-eps self-similarity test is shelved. A sharp test needs 1,000 to 2,000 consecutive widths near 471 x base, and a W to W+1 step costs 0.0857 W^3 topplings, about the same as a fresh solve, so at least 100,000 core-hours. No GPU port (measured 22 to 280 cell updates per toppling for synchronous sweeps). Phase 1 plans 47,000 / 67,200 / ~94,200 on CPU within $100. README future goal 3 and the docs/SOLVER_SCALING.md header are updated to match.
+- L34's exploratory word checks (post hoc, not pre-registered; lines/L34/prior/) found no substitution structure: no signal at any of the 30 non-unit Pisot integers of O_K below 100 or at 1/lambda, 1/lambda^2; factor complexity is quadratic-like. Logged as exploratory only.
+
 ## 2026-12-14 20:09Z (L33 de72397 and dd57731 merged; R30 sec. 19; rerun rr147)
 - CI 49375207445 on de72397 passed (553 declared, 234 listed); merged at a83007c. CI 49378155042 on dd57731 passed (564 declared, 244 listed, standard axioms only); merged.
 - R30 sec. 19 (9c4a8cf):
