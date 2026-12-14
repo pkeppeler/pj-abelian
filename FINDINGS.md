@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 08:48Z (L31 0f03521, merged): thin-event mechanism sharpened; one earlier claim corrected
+
+- [proved identity] On the axis, u - v is a trapezoid fixed by the n_j differences (0; +1 per row on [yd, b]; flat on [b, pd_cand]; -1 per row back to 0, with pd_cand = pd_true - (b - yd)). Exact at W = 1716 (rows 324 to 339, height 114) and W = 1268 (rows 239 to 396, height 94).
+- **Correction (L31's own):** u's ridge is not in a different piece. u's own segmentation puts it in a patch with the same Hessian (-1, 2, 0) as v, so u = v + (affine in y) on each side, and the "dyy deficit" is a kink of u - v.
+- [measured] Off the axis: in the thin case (1716) u - v is an integer roof, +1 per row up to b, flat on b and b+1, -1 per row after; so Lap u = Lap v - 1 = 0 on the ridge, slack 1, strip removable. In the fat case (1268) the axis plateau is carried sideways, slack 0, not removable.
+- [proved, conditional] Given the roof over a capped run inside central Y0, the event is thin with h = 2 and one formula.
+- **Open:** why the least fill picks the roof at 1716 and the sideways plateau at 1268. The column prediction (pre-registered abfd977) is running.
+
 ## 2026-12-14 08:34Z (L31 93eded2, merged): H_thin' size control and a conditional mechanism
 
 - **Size-matched control** (pre-registered f907c09, committed 28 min before the result): 0 of 20 same-shape two-row windows, at the same rows but other columns of the same 3 widths, are single-formula. Those windows leave the central Y0 piece (Hessian (-1, 2, 0)) for its neighbours and then Ford webs. So the single-formula property is not a size effect: it says the thin band is the two-row slice of central Y0.
