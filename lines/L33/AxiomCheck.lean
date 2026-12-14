@@ -269,3 +269,13 @@ import L33Topology
 #print axioms L33.Pkg.stepE_meet
 #print axioms L33.Pkg.stepV_inj
 #print axioms L33.Pkg.stepGraph_match
+#print axioms L33.Pkg.seam_norm
+#print axioms L33.Pkg.S_norm
+#print axioms L33.Pkg.stepGraph_ball
+#print axioms L33.Pkg.epsY_tendsto
+#print axioms L33.Pkg.warc_im_pos
+#print axioms L33.Pkg.warc_off_wseg
+#print axioms L33.Pkg.W_order
+#print axioms L33.Pkg.warc_re
+#print axioms L33.Pkg.wallB1
+#print axioms L33.Pkg.wallOffWall

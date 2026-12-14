@@ -987,7 +987,7 @@ inputs; it is used by the **real-configuration witness** below, which takes each
 | Prop | tag | fields | source |
 |---|---|---|---|
 | `FillLPS F root Fl` | (c) | `arc`: each `Fl.arc a` is an arc from `zc (lsrc a)` to `zc (ltgt a)`; `meet`: two arcs of one fill meet only at their shared contacts; `hex`: each arc lies in its node's hexagon `F.hexF (nd σ)` | LPS Thm 5.5 / Def 5.6 (A.1), Thm 7.1 (A.3); L12/L13 |
-| `FillPairs F root Fl` | (b) | `meet`: arcs of distinct nodes meet only at shared contact labels; `zc_inj`: distinct nodes have distinct contacts; `seam`: no arc meets the seam over the root range | L11 2.5, 3.7-3.8, 4.1-4.2 (certificates) with the N 9.2 strict-convexity step; L10 (G2) "do not meet the seam"; `zc_inj`: a point of the packing lies on at most two disks, and distinct nodes have distinct pairs `(a_σ, b_σ)` |
+| `FillPairs F root Fl` | (b) + LPS + hand (`meet`) | `meet`: arcs of distinct nodes meet only at shared contact labels (**not pure (b)**: L11's certificates give it for the closed hexagons / contact triangles; passing to the fills uses the N 9.2 strict-convexity step, which is LPS (strict convexity of the arcs) plus our hand argument, not a certificate); `zc_inj`: distinct nodes have distinct contacts; `seam`: no arc meets the seam over the root range | L11 2.5, 3.7-3.8, 4.1-4.2 (certificates) with the N 9.2 strict-convexity step; L10 (G2) "do not meet the seam"; `zc_inj`: a point of the packing lies on at most two disks, and distinct nodes have distinct pairs `(a_σ, b_σ)` |
 | `SeamInput root Fl` | (a) | `cont`: `f` continuous on the root range; `onS`, `onSb`: every `S(nd σ)`, `Sb(nd σ)` is on the graph of `f`; `rect`: over a node's range the graph lies in the node's seam rectangle | L10 Theorem 1 ((a) once matched with L8 `SeamCurve`) |
 
 **Theorems** (all use only the three Props, plus `F.Good` and `Valid root`, which are proved for `frameP`/`frameY` and
@@ -1059,7 +1059,9 @@ the LPS wall contacts is the wall contact identification, `wall_contact` / `wall
 | Prop | tag | fields | source |
 |---|---|---|---|
 | `WFillLPS root Fl` | (c) | `arc`, same-fill `meet`, `hex` (`⊆ whex (wnd σ)`) | LPS 5.5 / 7.1 for the wall family |
-| `WFillPairs root Fl` | (b) | distinct-node `meet`; `zc_inj`; `wall`: no wall arc meets the wall segment `wseg root` | L11 (G2c-side) for the wall family; `wall`: (B1) (wall hexagons in `η ≥ Dw/3 > 0`, with `whex_strip`), and LPS 7.1 |
+| `WFillPairs root Fl` | (b) + LPS + hand (`meet`) | distinct-node `meet` (with the N 9.2 strict-convexity step, as for `FillPairs`); `zc_inj` | L11 (G2c-side) for the wall family |
+
+After R30 sec. 18: the former field `WFillPairs.wall` is **proved** (`warc_off_wseg`, `warc_im_pos`: from `WFillLPS.hex` and `whex_strip`, wall hexagons lie in `η ≥ Dw/3 > 0`) and dropped.
 
 - **`wchain_isArc`**: the wall chain `wchainSet d β` (the `d`-arms of `d^j :: β`) is an arc from `wzc β` to `(w_a, 0)`
   (`d = false`) or `(w_b, 0)` (`d = true`) of node `β` (`wqpt`, constant along the chain: `wqpt_rep`). Uses
@@ -1087,27 +1089,54 @@ Edges: `E0`, `E1` wall segments `[0, w_n]`, `[w_n, w_{n+1}]`; `E2 = Γ^W_{Y_{n+1
   (`tr`, `bk`, `blo`, `bhi`, `tv_shared`, `base_pairs`, `base_cross`) are checked by `decide`.
 - `v_inj`: `stepV_inj`.
 - **`stepGraph_match`** (`hYmatch` as a theorem): `(stepGraph (k+1)).EU {0,…,5} = (stepGraph k).EU {0, 5, 8, 9}`.
-  `stepGraph_v0` (`hYO`): vertex 0 is the corner.
+  `stepGraph_v0`: vertex 0 of every step graph is `0`. **`hYO` is not yet discharged**: it needs `G₀.v 0 = 0`, which waits
+  for `G₀` (step 4 (iv)). (Corrected after R30 sec. 18.)
 
 Inputs, as named Props (plus the per-unit `FillLPS`, `FillPairs`, `SeamInput`, `WFillLPS`, `WFillPairs`):
 
 | Prop / field | tag | statement | source |
 |---|---|---|---|
 | `QUnits.adjS`, `.adjW` | A.7 | `Sb (U (k+1)) = S (U k)`, `wb (W (k+1)) = wa (W k)` (consecutive units share `S(n)`, `(w_n, 0)`) | A.7, L8 closed form `X_n = X0 λ^n` (pending) |
-| `QUnits.zid` | contact identification | `wz (W k) = F.zf (U k)`: seam-Y and top-wall families have the same contact `z^Y_{n,n+1}` | N 11.1 (B4): "both families use the same circles for `Y_n`, `Y_{n+1}`" |
+| `QUnits.zid` | (a), exact algebra | `wz (W k) = F.zf (U k)`: the top-wall contact of `[n, n+1]` equals the seam-Y contact `z^Y_{n,n+1}` | exact in `Q(τ)` (R30 sec. 18): `zY` of `[n, n+1]` is `((w_n + w_{n+1})/2, w_{n+1} − w_n)`, for the `λ^k` and `μ^k` parts separately (L10 Thm 2 + Thm 3 / 6.6). To discharge from L8's closed form, with A.7 |
 | `QUnits.hU`, `.hW`, `.wpos`, `.Spos`, `.sf` | (a) | valid units, `w_n > 0`, `S_ξ(n) > 0`, one seam `f` | 6.6, L10 Thm 1 |
 | `QUnits.cont`, `.f0`, `.E3` | (a) | `f` continuous on `[0, S_ξ(0)]`, `f 0 = 0`, `f > 0` on `(0, S_ξ(0)]` | L10 Thm 1, (E3) |
 | `QPairs.gammaY` | (b) | seam fills of different units are disjoint | (gamma_Y), N 11.2 / L11 |
-| `QPairs.wallB1` | (b) | wall fills of different units are disjoint | (B1): disjoint open strips |
 | `QPairs.alphaSame` | (b) | seam and wall fills of one unit meet only at `z_{n,n+1}` | (alpha_Y) with N 9.2 |
 | `QPairs.alphaDiff` | (b) | seam and wall fills of different units are disjoint | (alpha_Y), N 11.2 |
 | `QPairs.seamOffWall` | (b) | seam fills miss the top wall | (E3), (beta3) |
 | `QPairs.wallOffSeam` | (b) | wall fills miss the seam | (beta3), (B1) |
 | `QPairs.seamOffSeam` | (b) | seam fills miss the whole seam | (G2c-side)(2), L10 (G2) |
-| `QPairs.wallOffWall` | (b) | wall fills miss the whole top wall | (B1) (`η ≥ Dw/3`) |
 
 Not yet: the `StepHyps` placements (`ha`, `hb`, `hc`, and `strip` via `strip_of_B1`) stay inputs; the P side (left wall
 by `swapH`, `frameP`), `G₀` with `hY0match`/`hP0match`, `hYball`/`hPball` (A.8) and `hQ` are step 4 (iv).
 
 Witness: the real configuration (LPS fills of the four families per unit, L11's certificates for the pair Props, L10
 Theorem 1 and (E3) for the seam, and the unit structure of 6.6 / A.7). AxiomCheck: 11 entries added (234 total).
+
+## Modelling package, step 4 (iv) part 1: A.8 for the step graphs (`PackageBall.lean`)
+
+- **`stepGraph_ball`** (`hYball` as a theorem for the built graphs): `(stepGraph k).EU {0,…,5} ⊆ closedBall 0 (epsY k)`,
+  `epsY k = 2 S_ξ(n+1) + (259/60)(dX + dY)(U k) + 3 w_{n+1}`. Wall segments: `|p| ≤ w_{n+1}`. Wall chain: wall (G3) ball
+  (`g3_ball_wall`). Seam chain: (G3) ball (`Frame.g3_ball`) about `S(n)`, with `|S(n)| ≤ 2 S_ξ(n)` (`S_norm`). Seam over
+  `[0, S_ξ(n+1)]`: `|p| ≤ 2ξ` (`seam_norm`).
+- **`epsY_tendsto`**: `epsY k → 0` given that `S_ξ(n+1)`, `dX + dY` of `U k`, and `w_{n+1}` tend to `0`.
+
+| input | tag | statement | source |
+|---|---|---|---|
+| `QSeamBound.fle` | (a) | `f ξ ≤ ξ` on `[0, S_ξ(0)]` | (E3): `S_η = (X − Y)/2 ≤ (X + Y)/2 = S_ξ` (`Y ≥ 0`) |
+| `epsY_tendsto` hypotheses | A.7 | unit sizes tend to `0` | L8 closed form (`X_n = X0 λ^n`, `Y_n` with `μ^n`), pending |
+
+Witness: the real configuration, as for `stepGraph`. AxiomCheck: 4 entries added (238 total). Remaining in step 4
+(iv): `G₀` with `hY0match`/`hP0match`, the P side (left wall via `swapH`), and `hQ`.
+
+### R30 sec. 18 fixes (`PackageWall.lean`, `PackageStep.lean`)
+
+- Over-assumed fields removed and proved from `WFillLPS.hex` with `whex_strip` / `subtree_strip` ((B1) is exact
+  algebra): `WFillPairs.wall` → `warc_off_wseg`; `QPairs.wallOffWall` → `wallOffWall`; `QPairs.wallB1` → `wallB1`
+  (wall hexagons of unit `k` lie in the open strip `(w_{n}, w_{n+1})` in `ξ` (`warc_re`), and these strips are ordered
+  along the units, `W_order`). The trust base shrinks by three fields.
+- `QUnits.zid` relabelled (a), exact algebra (Thm 2 + Thm 3 / 6.6), to be discharged from L8's closed form; the B4
+  prose citation is dropped.
+- `FillPairs.meet` / `WFillPairs.meet`: labelled "(b) + LPS + hand", since the N 9.2 strict-convexity step is LPS plus
+  our hand argument, not a certificate.
+- `hYO`: not discharged yet (needs `G₀.v 0 = 0`); the step-graph text is corrected.
