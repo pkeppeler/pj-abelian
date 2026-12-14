@@ -84,3 +84,16 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
   formula fits it. With "one patch's exact formula holds on every cell of B" all 5 thin events here are single-piece.
 * The recorded outcome stays FAIL. A re-test with the exact-fit criterion needs a new pre-registration and widths not
   yet examined (the first 9 widths of logs/hthin2_order.txt are used).
+
+## Part 3: exact-fit re-test H_thin' with a fat control (pre-registered before any run; orchestrator's terms)
+
+* Criterion H_thin': for every thin event (h <= 3), a single patch's exact formula holds on every cell of B_h (the
+  largest component of the band removable set at the minimal h). "Single patch" ranges over the segmented patches of
+  v_inf meeting B_h; the formula test is exact (L15 segment.eval_F, as in axischeck.py). H_thin' fails if any thin
+  event has no single formula fitting all of B_h.
+* Widths: logs/hthin2_order.txt from position 10 on (positions 1..9 were used in part 2), in that order.
+* Target: >= 8 independent thin widths (one per width). Stop at the target or after 4 h of wall time, whichever first.
+* Control (so the test is two-sided): the same exact-fit check on every fat case (h > 3) in those widths. Reported:
+  the number of fat B_h that one formula fits. If fat bands also fit one formula, H_thin' does not separate thin from
+  fat, and that will be said plainly.
+* Procedure: `hthin3_run.py`; log `logs/hthin3.log`.
