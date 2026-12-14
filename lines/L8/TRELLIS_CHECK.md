@@ -1033,3 +1033,70 @@ occurrence, and it matches the witness below.
   row 8.
 - **Prop. 4.3 f-form and Lemma 10.5:** in Lean.
 - **Caveat on all of the above:** "locally checked only" until a CI job builds Trellis.
+
+## 7. Uniqueness lemma (item 4) and the cell-disjointness search (orchestrator task after b556428)
+
+### 7.1 Same tile odometer + same Lambda-cocycle ⇒ same g up to affine: **PROVED** (locally, `TrellisBridge/TrellisBridge/Unique.lean`)
+
+| theorem (`L8Bridge.`) | statement | axioms |
+|---|---|---|
+| `extension_unique` | two g extending the same h (domain = footprint of T), both weak Lambda_C-cocycles (g(x+v) = g x + ⟨x, a_v⟩ + K_v, A_C v = a_v), with T + Lambda_C covering Z²: g₁ = g₂ + const | standard 3 |
+| `odometer_unique_affine` | (T₁,h₁,g₁), (T₂,h₂,g₂) any two `TileOdometer`s of one band circle with cocycle extensions, T₁ + Lambda_C an exact tiling: g₁ x = g₂(x - u) + ⟨a, x⟩ + c (via `TileOdometerTranslationUniqueness`) | standard 3 |
+| `lap_translate_affine` | Lap(g(· - u) + affine)(x) = Lap g(x - u) | propext, Quot.sound |
+| `lap_eq_canonical` | **row 13 for our g:** any such g₁ has Lap g₁(x) = Lap g(x - u) for Trellis's canonical g, and Lap g₁ = 1 on the u-translate of the web | standard 3 |
+| `lower_bound_transfer` | **row 12 (k ∈ {2,3,4}) for our g, c > 1:** Lap g₁(x + u) ≥ 3 - k - 1[cent] at interior points of the canonical tile, k counted over its six occurrences (decomposition data from the canonical `TileOdometer.decompose`) | standard 3 |
+| helpers `weakCocycle_of_cocycle`, `cocycle_vec_eq`, `covers_of_tiling` | | standard 3 |
+
+**Proof idea.**
+- d = g₁ - g₂ is constant on the footprint of T.
+- d(y + v) = d(y) + D_v for v ∈ Λ_C, since the cocycle vectors agree (both equal A_C v).
+- Every cell x lies in some T + v, so x, x+1 and x+i are all corners of that translate. Hence d(x+1) = d(x) = d(x+i), and
+  d is constant.
+- This needs no adjacency or generation facts about Λ_C.
+
+**What our g_C must satisfy to inherit rows 12 and 13:** extend some Trellis `TileOdometer` of C (with domain =
+footprint), have T + Λ_C an exact tiling, and satisfy the Λ_C-cocycle.
+- Our tile odometers meet `TileOdometer` clause by clause to c ≤ 1500 (sec. 6, item 4).
+- For general c, the identification of our recursive construction with a `TileOdometer` is the remaining
+  statement-level match. It is checked to 1500, not proved.
+
+### 7.2 Cell-disjointness of the six subtile occurrences (needed to exclude k ≥ 5): **PARTIALLY FOUND, not proved in the bridge**
+
+Searches run over Trellis's 1232 `Tablet/*.lean` at the pin, on theorem *statements* (text from `theorem` to `:= by`):
+1. Statements mentioning `BandSubtileOccurrence` and `Disjoint` or a count bound: **none**.
+2. Statements with an intersection of the two paired occurrences (`(P 0 true).cells ∩`, etc.): one hit,
+   `P4339_T1_PrecursorSupportGeometry`.
+3. Statements mentioning `TileArea` (19 nodes, read): `BandModifiedOrbitArea` and `BandModifiedCellPartition` give
+   area counting and a unique-owner partition for the *periodic* modified interpretation. They do not apply directly
+   to the six occurrences.
+4. The interior-point geometry nodes used by `BandOdometerInteriorTable` (`P4120_T1_RootNormalization`,
+   `P4120_T1_FordGeometry`, `P4120_T1_DiamondGeometry`, `P4120_T1_GeneralDescent`): read in full.
+
+Findings:
+- **Reduction exists.** `P4120_T1_RootNormalization` maps every interior point of every proper quadruple to one of three
+  cases, preserving k, the centroid flag and Lap:
+  - a Ford root with q > 1;
+  - a Diamond root with k > 1;
+  - an ordered general configuration (`BandOrderedGeneralConfiguration`).
+- **Ford: k ≤ 4 is in Trellis.** `P4120_T1_FordGeometry` gives k = `FordBoundaryMultiplicity P y`, the cardinality of a
+  filter of `Fin 4`, so k ≤ 4. Its hypotheses are T = FordTile + u plus the occurrence hypotheses.
+- **Ordered general: disjointness is in Trellis.**
+  - `P4339_T1_PrecursorSupportGeometry` gives `Disjoint (cert.P i s).cells (cert.P j t).cells` for (i,s) ≠ (j,t),
+    not both i = j = 0, and `(cert.P 0 true).cells ∩ (cert.P 0 false).cells = cert.O.cells`.
+  - Any occurrence family S has `(S i s).cells = (cert.P i s).cells`, by `BandPrototileCentroidUnique`. The occurrence
+    hypothesis fixes the centroid.
+  - A certificate exists by `BandOrderedGeneralLayout`. Its smaller-circle hypotheses are discharged by
+    `BandTileSimultaneousInduction`, as in Trellis's own proof of `BandOdometerInteriorTable`.
+  - With one further planar lemma, this would give k ≤ 1 outside {2,3,4} in this case. The lemma: a footprint vertex not
+    on the tile boundary has all four incident cells in the tile.
+- **Diamond (k > 1): not found.** `P4120_T1_DiamondGeometry` gives k ≠ 3 and the k = 2 and k = 4 data, but no bound and
+  no disjointness.
+
+**Status.** Row 8 stays ours for now.
+- A Lean proof of the k ≥ 5 exclusion along the route above needs:
+  - the normalization;
+  - Ford (direct);
+  - the general case (certificate + transfer + the planar lemma);
+  - Diamond, which has no Trellis input.
+- Diamond would still rest on our row 8, or on a direct DiamondTile argument.
+- Not attempted in this round.
