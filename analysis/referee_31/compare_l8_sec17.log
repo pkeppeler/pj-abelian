@@ -1,0 +1,19 @@
+lines/L33/L33Topology/ContactY.lean vs lines/L8/SandpileL8/ContactY.lean: first decls 27, second decls 27, same 27, different 0, first-only 0
+  first-only: -
+  second-only: -
+lines/L33/L33Topology/WallG3.lean vs lines/L8/SandpileL8/Wall.lean: first decls 39, second decls 7, same 7, different 0, first-only 32
+  first-only: WSt, Valid, wm, wStep, wNode, wNode_append, frac_bounds, wStep_valid, wNode_valid, wNode_Dw_le, wz, wA, wbox, xiStar_mem, wz_mem, wA_mem, wbox_mono, wbox_close, child_wz_mem, wsc, whex, children_wz, whex_close, wseg, g3_ball_wall, pow_mul_le, cover_limit_wall, wB, whex_subset_ball, wall_chain_diam, wall_chain_contacts, wall_concat_arc_chain
+  second-only: -
+lines/L33/L33Topology/Lambda.lean vs lines/L8/SandpileL8/Lambda.lean: first decls 19, second decls 13, same 13, different 0, first-only 6
+  first-only: lam, mu, mu_mul, mu_eq_inv, lam_eq, lam_mem
+  second-only: -
+lines/L33/L33Topology/Lambda.lean vs lines/L8/SandpileL8/Algebra.lean: first decls 19, second decls 52, same 4, different 0, first-only 15
+  first-only: lam_eq, lam_mem, Qf, Q_left, Q_right, Qs, Q_node, lam_ratio, X0c, rho0, rho0_eq, rho0_mem, unit_rho, pow_two_mul_ge, lamY_ne_zero
+  second-only: pT, pT_neg_of_le_one, pT_sub, pT_factor_pos, pT_mono, pT_strictMono, one_lt_of_pT_eq_zero, tau_existsUnique, tau, tau_root, tau_root', tau_unique, one_lt_tau, lt_tau_of, tau_lt_of, tau_mem, ratio, ratio_poly, ratio_cubic, gR, gR_mono, one_lt_ratio, ratio_mem, beta, hcap, beta_poly, beta_cubic, sum_sq_identity, h_sq_add_beta_sq_general, h_sq_add_beta_sq, ratio_eq_two_h, ratio_eq_two_sqrt, lam_cubic, mu_cubic, lam_wall, F, F_diag_fixed_iff, F_tau, pillarXL, pillarYT, pillarWidth, pillarHeight, pillar_wall, pillar_square, pillar_width_linear, pillar_height_linear, pillar_death, pillar_death_tau
+lines/L33/L33Topology/Lambda.lean vs lines/L8/SandpileL8/SeamCurve.lean: first decls 19, second decls 21, same 1, different 0, first-only 18
+  first-only: lam, mu, mu_mul, mu_eq_inv, lam_mem, Qf, Q_left, Q_right, Qs, Q_node, lam_ratio, X0c, rho0, rho0_eq, rho0_mem, unit_rho, pow_two_mul_ge, lamY_ne_zero
+  second-only: Kt, sX, sY, kap, Kt_pos, one_sub_sX, one_sub_sY, kap_sub_sX, kap_sub_one_sub_sY, kap_sub_one_sub_sX, kap_sub_sY, seam_bounds, kap_tau, sX_tau, sbStep, sbNode, node_bounds, children_add, dS_eta_lt, seam_tau
+lines/L33/L33Topology/Lambda.lean vs lines/L8/SandpileL8/Seam.lean: first decls 19, second decls 60, same 1, different 0, first-only 18
+  first-only: lam, mu, mu_mul, mu_eq_inv, lam_eq, Qf, Q_left, Q_right, Qs, Q_node, lam_ratio, X0c, rho0, rho0_eq, rho0_mem, unit_rho, pow_two_mul_ge, lamY_ne_zero
+  second-only: eq_zero_of_abs_le_pow, thX, vX, thY, vY, X_family_law, Y_family_law, cross_law, thY_mirror, F_symm, F_sub_left, F_lip_left, F_lip, F_lt, tree_unique, law_param, a1L, m2L, a1R, m2R, nodeP1, nodeP2, a1L_eq, a1R_eq, nodeF1, nodeE, nodeN, nodeA, nodeB, nodeP1_frac, nodeP2_frac, law_abstract, node_law_factor, nodeE_pos, nodeP1_at, node_equation, psi, psi_den_ge, psi_sub, psi_lip, psi_lam, a1W, a2W, GW, wall_key, GW_mul, GA_mul, a1W_pos, wall_recursion, wall_unique, levels_eq_lam, IX_eq_tau, sigma_closed, cross_wall_IY, mu_of_cross, centre_closure, centre_wall, switch_ratio_of_seam, switch_ratio_of_walls
+ALL SAME-NAME STATEMENTS IDENTICAL

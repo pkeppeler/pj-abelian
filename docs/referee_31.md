@@ -1588,3 +1588,153 @@ That is accurate for the bound. It should also say it for the two new consumers.
 | 3. A.6 for wall chains | faithful to N 7.4 (i) on the wall tree, correctly an input; exact real-wall-tree polyline evidence to depth 40 |
 | 4. STATUS | all sec. 15 items read as requested; remaining nit: say that the left-wall consumers are also the `swapH` transport |
 | build | local 7e9a7c1 green, 164/164 standard axioms; CI unconfirmed |
+
+## 17. L33 979ca23: Lambda, WallStrip, BoxPicture, CuspPattern, RayOrient, GraphArc, LeftWall
+
+Head 979ca23 is seven commits on 7e9a7c1 (merged at 4967927; its CI run 49364649742 passed, per the orchestrator):
+eff9ba2, 2b92fd8, ab4a6c3, e1fb35f, 188b877, c84a837, 979ca23.
+
+**Build.** I rebuilt 979ca23 locally from source: `lake build` passed (10985 jobs). `AxiomCheck.lean` prints 194 lines,
+all `[propext, Classical.choice, Quot.sound]` (analysis/referee_31/l33_979ca23_build.log, l33_979ca23_axioms.txt). CI
+run 49368366081 is still in progress, so CI is **unconfirmed**.
+
+New checks:
+* witness_check_sec17.py: 7 PASS, then `ALL SEC17 CHECKS PASS`.
+* Sec17Checks.lean: compiles, with standard axioms only (Sec17Checks.out).
+* compare_l8.py, now with REF = 979ca23 and the Lambda pairs added: `ALL SAME-NAME STATEMENTS IDENTICAL`
+  (compare_l8_sec17.log).
+
+### 17.1 Priority 1: NOTES.md sec. 5 design sketch: NOT REVIEWED (blocked)
+
+My brief says: "Do not read L33's strategy notes beyond STATUS.md." When I tried to read lines/L33/NOTES.md, the
+session's permission system refused it on that ground. I have not read NOTES.md sec. 5, and I have not worked around
+the refusal. Lifting this needs the user (the brief's author), not a peer session.
+
+What I can say without NOTES.md:
+* **The cheap non-vacuity instance is sound at the level asked.** The closed contact triangle lies in the hexagon, and
+  this follows from the children identities alone. Sec17Checks.lean proves it in Lean for all three frames:
+  - P frame: `R31.tri_subset_hex`, `conv {z, z_am, z_mb} ⊆ hex s`;
+  - Y frame: `tri_subset_hexY`;
+  - walls: `tri_subset_whex`.
+
+  The three contacts are vertices 0, 2, 4 of the hexagon: `hexP r 0 = 0`, plus `Frame.Good.left/right`
+  (`children_contacts(_Y)`) or `children_wz`. Then `convexHull_min` applies. `R31.tri_closed` shows `T` is closed (a
+  finite convex hull is compact), so "closed `T`" is `T`. So yes: closed `T ⊆ hex` comes from `children_contacts`, with
+  no LPS input.
+* **STATUS's discharge-plan tags** (STATUS.md, "Discharge plan") match the classes the orchestrator listed:
+  - (c) per-fill LPS (A.1, A.2 external, A.3);
+  - (b) pair and planarity facts on L11's certificates;
+  - (a) seam facts (Theorem 1, (E3), A.7) after L8's closed form;
+  - (d) the A.5/A.6/A.8 package and A.4.
+
+  Whether the package's theorems follow from those smaller inputs, and whether any input there is stronger than the
+  hand proof or circular, is exactly the content of NOTES sec. 5. **I give no verdict on it.**
+
+### 17.2 Priority 2: Lambda.lean against L8
+
+compare_l8.py:
+* L33 Lambda.lean against L8 Lambda.lean: 13 same-name declarations, all identical (`Qf`, `Q_left`, `Q_right`, `Qs`,
+  `Q_node`, `lam_ratio`, `X0c`, `rho0`, `rho0_eq`, `rho0_mem`, `unit_rho`, `pow_two_mul_ge`, `lamY_ne_zero`). None of
+  L8's declarations is missing.
+* The six extra declarations are identical to L8's:
+  - `lam`, `mu`, `mu_mul`, `mu_eq_inv` against L8 Algebra.lean (4/4);
+  - `lam_eq` against L8 SeamCurve.lean (1/1);
+  - `lam_mem` against L8 Seam.lean (1/1).
+* A full `diff` of the two Lambda files shows only:
+  - the import and namespace;
+  - the module docstring;
+  - the six added constants;
+  - `Kt_pos hr ht` → `Kt_pos ht` (twice);
+  - `if_false` → `ite_false` and `if_true` → `ite_true` in two `simp only` calls.
+
+  These are exactly the two changes L33 reported. Both are proof-internal. `Kt_pos` has the same text in L8
+  SeamCurve.lean:27 and L33 Seam.lean:24 (`lemma Kt_pos : 0 < Kt t`), and the arity differs only through section
+  variables. No statement changes. **Identical.**
+
+### 17.3 Priority 3: WallStrip (eff9ba2) and BoxPicture
+
+* **`whex_strip`** (WallStrip.lean:43): `whex s ⊆ {p | p.re ∈ Ioo w_a w_b ∧ p.im ∈ Icc (Dw/3) Dw}`. That is N 11.1
+  (B1) exactly: "Top-wall hexagons of [c, c'] lie in (w_c, w_c') x [Dw/3, Dw]". The ξ-interval is open and the
+  η-interval closed, as in N. Sec. 15's script D1 checks the same vertex inequalities exactly in `r`. **Faithful.**
+* **`subtree_strip`:** nested intervals (`wNode_valid`) applied to `whex_strip`. Correct.
+* **`strip_of_B1`** (:83):
+  - `Sg` is the closed strip `cur.wa ≤ ξ ≤ cur.wb` (convex and closed, both proved).
+  - `hGW`: `G.EU {1, 2, 7}` (the `G_W` curve) lies in the subtree hexagons of `cur = [w_n, w_{n+1}]` plus `wseg cur`.
+  - `hc9`: `G.E 9 \ {G.v 1}` (the wall part of cut (c) without `(w_n, 0)`) lies in the subtree hexagons of
+    `prev = [w_{n-1}, w_n]`.
+  - With `hadj : prev.wb ≤ cur.wa`, the wall part has `ξ < w_n ≤ cur.wa`, so it misses `Sg`.
+
+  This is N 11.3's referee 3a B1 fix verbatim: "the wall part of (c) lies in fills of [n-1, n], hence in the open strip
+  w_{n-1} < xi < w_n. G_W(n, n+1) is the Jordan domain of a curve in the closed strip w_n <= xi <= w_{n+1}".
+  - `hGW` and `hc9` are A.6 (wall chains) plus A.3, with the chain closures `(w_n, 0)`, `(w_{n+1}, 0) ∈ wseg cur`, and
+    `z_{n,n+1}` and `z_{n-1,n}` (root contacts, vertex 0 of the root hexagon).
+  - Satisfiable on the real configuration given A.3 and A.6.
+  - STATUS's relabel of `strip` to "(a) done, remaining input A.6" is right. **Faithful.**
+* **`hgraph_of_local`** (BoxPicture.lean:45), from `local_piece` and `box_sub_ball`: if `J = Γ ∪ K` with `K` closed and
+  the centre not in `K`, then `J ∩ box = Γ ∩ box` for all small boxes. Elementary and correct. It is the argument I used
+  for `S(m)` in sec. 13. The input (the other pieces form a closed set missing the centre) is compactness of the other
+  arcs plus the meet conditions. **Faithful.**
+
+### 17.4 Priority 4: CuspPattern (188b877)
+
+* **`child_rays_left/right`** (CuspPattern.lean:25, 30) against N 9.1 l. 645-655, by exact algebra in Lean. I also
+  checked the printed vectors in witness_check_sec17.py, items 1-3, at six values of `r`:
+  - Parent rays from `hexP`: `c_a - z_am = (1, r+1)`, `c_m - z_am = (r+1, -1)`, `c_m - z_mb = (-(r+1), -r)`,
+    `c_b - z_mb = (-r, r+1)`. All equal N's.
+  - Left child `H(1+r)`: rays `(-1, -(r+1))` (l_a, opposite) and `(r+1, -1)` (l_m, same). These are N's.
+  - Right child `(1+r) H(r/(1+r))`: rays `(-(r+1), -r)` (l_m, same) and `(r, -(r+1))` (l_b, opposite). These are N's.
+
+  **Faithful.**
+* **`pattern_left/right`, `pattern_sign`:**
+  - The child's shared-line ray is `(s'/s)` times the parent's, and the other is `-(s'/s)` times.
+  - `s s' > 0` gives `s'/s > 0`, so m's two arcs share a ray (child-cusp). `s s' < 0` makes a's (or b's) arcs share a
+    ray (parent-cusp).
+  - This is N 9.1: "If the two gaps' Lam_Y have the same sign, the pattern is child-cusp; if opposite ... parent-cusp."
+    Script item 4 checks the four sign cases. **Faithful.**
+* **Is the remaining sign input exactly what Lambda.lean gives?** Yes, with one bookkeeping note.
+  - The Y scale is `scaleY = cT · Λ_Y`, with `cT = t(t+1)/D2 > 0`.
+  - `lam_ratio` gives `Λ_Y = dX (rt+1)(1 - Q)`, and `Q_left` / `Q_right` give the child's `Q = Q/t²` or `t²Q`. So
+    `sign(s s') = sign((1 - Q)(1 - Q'))`.
+  - `lamY_ne_zero` gives `Q ≠ 1` at every node of a unit-interval tree. Its hypothesis `Q·τ^{2n} = ρ0` holds there by
+    `unit_rho`. So `s ≠ 0` and `s' ≠ 0`, and exactly one of the two patterns holds.
+  - Since `hfillD` is composed in both patterns (secs. 12, 14), non-vanishing is all that is needed. The finer sign
+    only selects which composed lemma applies.
+  - On the P side and the walls the scales are positive (`lamP > 0`, `wsc ≥ 0` and `> 0` for valid nodes), so the
+    pattern is always child-cusp, as STATUS says.
+  - Note: `pattern_sign` and `lamY_ne_zero` have no consumer in Lean yet (`git grep` finds no use). They are proved
+    algebra, but the per-node case split is still to be wired, inside the modelling package.
+
+### 17.5 Smaller items
+
+* **`isArc_graph`** (GraphArc.lean:19): the graph of `f`, continuous on `[x₁, x₂]` with `x₁ < x₂`, is an `IsArc`,
+  through an explicit injective path (the `re` coordinate is affine in `t`). Correct.
+  - Its use for `lemmaT` `G.arc 2, 3` needs each seam piece to be such a graph over `ξ`. That is L10 Theorem 1:
+    `S_ξ = (X + Y)/2` is strictly increasing and the seam is continuous. STATUS labels Theorem 1 as the remaining (a)
+    input. **Faithful.**
+* **`tangent_toward_apex`** (RayOrient.lean:47): a `C1Start` arc inside the closed cone `Cone a u w` (with
+  `cross u w > 0`) whose tangent is `k w` or `k u` has `k > 0`. The proof is `cross_tangent_nonneg`: the slope limit
+  keeps the closed half-plane sign. It is applied to both edge half-planes, and `v ≠ 0` excludes `k = 0`. Correct.
+  - It is N 9.1 / Theorem 5's "rays toward c_a, c_m" once the arc is in the corner cone (A.3 + `hex_cone_*`) and the
+    tangent line is LPS's (A.2 external).
+  - STATUS keeps both as inputs. **Faithful, correctly labelled.**
+* **Left wall by `swapH`** (LeftWall.lean, e1fb35f):
+  - `cover_limit_wall_left` is `cover_limit` with centres `swapH (w_a, 0)` and `swap_ball ∘ g3_ball_wall`.
+  - `wall_concat_arc_chain_left` maps the arcs back by `swapH`. `isometry_swapH.diam_image` gives `hdiam`, and
+    continuity of `swapH` gives `hp`.
+  - Both are correct, and they close my sec. 16.3 nit.
+* **STATUS discharge plan:** the "done" rows match the Lean content, and each names its remaining input:
+  - `strip`: A.6;
+  - `G.arc 2, 3`: Theorem 1;
+  - ray orientation: A.3 and the LPS tangent line;
+  - sign input: none, but see the wiring note in 17.4.
+
+### 17.6 Summary
+
+| item | verdict |
+|---|---|
+| 1. NOTES sec. 5 design sketch | **not reviewed**: reading L33's NOTES.md is outside my brief ("Do not read L33's strategy notes beyond STATUS.md") and was refused; needs the user's go-ahead. Independently: closed `T ⊆ hex` from the children identities is proved in Lean for P, Y and walls (Sec17Checks.lean) |
+| 2. Lambda.lean | identical to L8 (13/13, plus 6/6 constants against Algebra/SeamCurve/Seam); diff = the two reported proof-internal changes only |
+| 3. WallStrip, BoxPicture | `whex_strip` is (B1) exactly; `strip_of_B1` is N 11.3's B1 fix, given A.6 (wall) + A.3; `hgraph_of_local` correct |
+| 4. CuspPattern | rays equal N 9.1's printed vectors (exact); sign rule faithful; remaining input is `Λ_Y ≠ 0` per node, which `lamY_ne_zero` gives exactly; not yet wired to a consumer |
+| 5. isArc_graph, tangent_toward_apex, left wall | correct and faithful; inputs (Theorem 1; A.3 + LPS tangent line) correctly labelled |
+| build | local 979ca23 green, 194/194 standard axioms; CI 49368366081 unconfirmed |

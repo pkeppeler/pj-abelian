@@ -1,0 +1,4 @@
+'R31.tri_subset_hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R31.tri_subset_hexY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R31.tri_subset_whex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R31.tri_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
