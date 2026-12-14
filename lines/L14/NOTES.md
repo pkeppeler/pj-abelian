@@ -227,9 +227,12 @@ Topplings are the machine-independent measure. The evaluator's fixed cost (about
   (max(U0 - U) = 0). 1.056e12 topplings, 16378 s solver wall alone, seed build 426 s (peak 7.5 GB); solver peak 9.4 GB.
   The .q.2bit.xz is 6,128,536 B > 5 MB, so it is NOT in the repo. `results/w33600_summary.json` has its sha256
   (b3723c01...c721f6f8), the sha256 of the raw quarter, value counts and sum. The xz round-trips to the solver output.
-  The independent check done at 28800 (L1's unmodified qid on U0 = U) is not yet done here: seed.py deleted U after
-  measuring. Independent rerun in progress: same seed recipe, L1's unmodified `qid` as the solver, `--compare` against
-  the stored file (tag `_l1qid` in `seed_runs.jsonl`).
+  Independent rerun [certified by L1's unmodified `qid`]: same seed recipe from scratch, L1's `qid` (freshly compiled) as
+  the solver, tag `_l1qid` in `seed_runs.jsonl`. Burning test PASS, 1055973474302 topplings (identical count), 15964 s
+  solver wall, cpu 15794 s. `--compare` against the stored .q.2bit.xz: cell-for-cell True. Its raw output is
+  byte-identical to the first run's (sha256 a0674f48...41b31a8b both). cap 22896, y = 6346, same measure values.
+  The stored xz (b3723c01...c721f6f8) is still only in scratch; two parts under 5 MB that concatenate to the same
+  sha256 exist, but committing them awaits the human owner's decision on the 5 MB rule.
 * 28800: the centre column again has a long non-P0 dyy = 1 segment (rows 5441-7677); beta_crease equals S_eta(0).
 * 19200: the centre column has a long non-P0 dyy = 1 segment between the contact (row 3625) and the P0 run (from row 8221),
   as L1 saw at 14400. beta_crease equals the exact contact S_eta(0) here.
