@@ -34,3 +34,5 @@ import L33Topology.ContactY
 import L33Topology.G3
 import L33Topology.WallG3
 import L33Topology.CornerBall
+import L33Topology.WallStrip
+import L33Topology.BoxPicture

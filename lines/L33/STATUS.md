@@ -718,7 +718,7 @@ LPS's own proofs of A.1 and A.3 are incomplete; L12/L13 carry them (docs/citatio
 - `concat_arc` `hcons`, `hfar`, `hq`.
 - `lemmaT` `G.meet`, `G.v_inj`, `hfillA`.
 - `init` / `step` `G₀.meet`, `G₀.v_inj`, `G.meet`, `G.v_inj`.
-- `step` `strip`: (B1), which is L10 sec. 11.1's own exact algebra (not L11).
+- `step` `strip`: (B1), which is L10 sec. 11.1's own exact algebra (not L11). Now proved: `strip_of_B1`, given A.6 for the wall chains.
 
 **C. (G3) diameter bounds.** Proved for the seam gaps on both sides (`G3.lean`), with exact rational constants:
 - P side: `g3_ball`, `cover_limit_tau`; Y side: `g3_ball_Y`, `cover_limit_tau_Y`;
@@ -773,6 +773,46 @@ The geometric inputs are:
 - `lemmaT` `G.arc 1, 4, 6, 7` (from C1).
 
 `lemmaT` `G.arc 2, 3` (the seam pieces are simple) are not bookkeeping: they are L10 Theorem 1.
+
+## Discharge plan
+
+Tags:
+- **(a)**: dischargeable in Lean from what is proved, or from L8's closed-form witness once it lands;
+- **(b)**: certified combinatorics that a Lean-checked certificate could replace;
+- **(c)**: a cited external result, which stays cited;
+- **(d)**: a geometric fact from our hand proof that needs real new formalization.
+
+Sizes are rough line estimates.
+
+| item | tag | how | size |
+|---|---|---|---|
+| A.1 simple arcs, Jordan fills | (c) | LPS Thm 5.5 / Def 5.6 (L12/L13 carry the proofs) | — |
+| A.2 external: fill arcs C¹ at the ends | (c) | LPS Thm 5.5 (L12) | — |
+| A.2 ours: ray orientation (toward the apex) | (a) | a C¹ arc staying in the closed corner cone, with tangent on the line through the apex, has its tangent pointing into the cone; from A.3 + `hex_cone_*` + the apex lines (`apex_*`) | ~80 |
+| A.2 ours: child/parent-cusp pattern (which arcs share a ray) | (a) | sign of `Λ_Y` per gap pair, plus `apexY_*`, `hex_cone_*` (N 9.1); exact algebra | ~100 |
+| A.3 F ⊆ Z | (c) | LPS Thm 7.1 (L12/L13) | — |
+| A.4 parent-cusp separation `s₁`, `s₂` | (d) | outer triangles with a side on `l_a` (explicit), plus strict convexity of the arcs (LPS, (c)) | ~200 |
+| A.5 `hstruct` (seam and wall), A.6 chains in hexagons, A.8 Step 3 boundary | (d) | model `G σ` concretely from a fill family (each fill a Jordan curve in its hexagon, A.1/A.3) and the chain recursion of N 7.4 (i); then the containments are by construction | ~300-400 (one package) |
+| A.7 unit-interval scaling | (a) | statement matching with L8's closed-form witness (`X_n = X0 λ^n`, `I_n = τ X_n`) once it lands | ~60-100 |
+| B `concat_arc` `hcons`, `hfar`, `hq`; `lemmaT` `G.meet`, `G.v_inj`, `hfillA`; `init`/`step` `meet`, `v_inj` | (b) | L11's certificates (2.5, 3.7-3.8, 4.1-4.5; Bernstein + arb, exact modulo the cubic), plus the N 9.2 strict-convexity step "closed fills meet only at shared contacts" ((c) for strict convexity, (a) for the rest) | certificate replay: large (L11 scale); the 9.2 step ~100 |
+| B `step` `strip` ((B1)) | (a) **done** | `Wall.whex_strip` ((B1) exactly: `(w_a, w_b) × [Dw/3, Dw]`), `subtree_strip`, `strip_of_B1` (WallStrip.lean); remaining input: the wall-chain containments (A.6) | done |
+| D: Theorem 1 (the seam is a monotone graph) | (a) | from L8's seam results (`SeamCurve`, Theorem 1 (a)-(c)) once matched at this pin | ~100 |
+| D: (G2c-side)(2), (beta3) | (b) | L11 2.5, 4.1, 4.2 | as B |
+| D: the positive-distance fact behind the box pictures | (a) **done** | `local_piece`, `box_sub_ball`, `hgraph_of_local` (BoxPicture.lean): `hgraph` for `J = Γ ∪ K` reduces to the graph piece `Γ` once `K` is closed and misses the centre | done |
+| D: (E3) (the seam strictly inside `(0, h)`) | (a) | exact algebra from the seam closed form (N 11.1 (E3)) once L8's witness lands | ~80 |
+| E `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`; `cover_limit` `hL`, `hR`, `hseam` | (a) | definitional once the graphs are built from one edge family (the A.5 package) | inside the A.5 package |
+| E `lemmaG` `hQ` | (a) | `filledHull_frontier_Q` already gives `Q`; `hQ` is the identification of the seven edges with `frontier Q` for concrete segments | ~40 |
+| E `lemmaT` `G.arc 1, 4, 6, 7` | (a) | `concat_isArc` with A.6 / `exists_C1_chain` | ~50 |
+| `lemmaT` `G.arc 2, 3` (seam pieces simple) | (a) | the graph of a continuous function is an arc; Theorem 1 | ~40 |
+
+Counts: (a) 13 rows, 2 of them done; (b) 2 rows; (c) 3 rows; (d) 2 rows (A.4, and the A.5/A.6/A.8 modelling package).
+
+Proposed order:
+1. Cheap (a) items now: (B1)'s strip form and `strip`; the positive-distance box lemma; the seam pieces simple (`G.arc 2, 3`); `hQ`; the A.2 ray orientation.
+2. A.7 and (E3) as soon as L8's closed form lands.
+3. The A.5/A.6/A.8 modelling package (one coherent construction; it also discharges the E bookkeeping).
+4. A.4 (outer triangles).
+5. (b): replay L11's certificates in Lean only if wanted; they are large.
 
 Fully closed in Lean, given the inputs above:
 - (G3) on the P side, given A.3 and A.5 (`cover_limit_tau`);
@@ -891,9 +931,9 @@ Witnesses:
   conclusions are exactly `lemmaG`'s `hYball` / `hPball` and `hεY` / `hεP`.
 - Inputs: A.7 (scaling) and A.8 (structural).
 - (B1) wording: (B1) is exact algebra (L10 11.1, [proved]: `H(r)`'s offsets in the wall frame). Lean has only the
-  weaker ball form: `g3_ball_wall`, from `wall_triangle` and the box `[w_a, w_b] × [0, Dw]`. (B1)'s strip form,
-  "top-wall hexagons of `[c, c']` lie in `(w_c, w_c') × [Dw/3, Dw]`", is not proved in Lean. It remains an input,
-  used through `LemmaG.StepHyps.strip`. The `lemmaG_checks.py` line
+  weaker ball form: `g3_ball_wall`, from `wall_triangle` and the box `[w_a, w_b] × [0, Dw]`. Update: (B1)'s strip
+  form is now proved (`Wall.whex_strip`, WallStrip.lean), and `LemmaG.StepHyps.strip` follows from it
+  (`strip_of_B1`), given the wall-chain containments (A.6). The `lemmaG_checks.py` line
   "left-wall box bound true for n = -1..-11" is a numerical confirmation, not a proof step, and nothing here rests on
   it.
 - Witness: the hypotheses are containments and scalar bounds. Take `R k = {O}` (in the small ball) with any valid

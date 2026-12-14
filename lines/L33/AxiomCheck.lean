@@ -194,3 +194,11 @@ import L33Topology
 #print axioms L33.Wall.wall_chain_diam
 #print axioms L33.Wall.wall_chain_contacts
 #print axioms L33.Wall.wall_concat_arc_chain
+-- (B1) strip form and StepHyps.strip; the positive-distance fact behind the box pictures
+#print axioms L33.Wall.xiStar_strict
+#print axioms L33.Wall.whex_strip
+#print axioms L33.Wall.subtree_strip
+#print axioms L33.Wall.strip_of_B1
+#print axioms L33.local_piece
+#print axioms L33.box_sub_ball
+#print axioms L33.hgraph_of_local
