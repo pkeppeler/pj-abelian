@@ -1,0 +1,67 @@
+W = 7801: least solution (from U*, Theorem 4) wrong on 694135 cells; pre-registered run: None. MATCH
+excess histogram: {1: 218960, 2: 54859, 3: 81437, 4: 90677, 5: 29239, 6: 26726, 7: 24127, 8: 23724, 9: 90328, 10: 7372, 11: 7329, 12: 8186, 13: 4855, 14: 4294, 15: 3897, 16: 3719, 17: 3965, 18: 3286, 19: 3136, 20: 2214, 21: 924, 22: 370, 23: 503, 24: 1, 25: 2, 26: 1, 28: 1, 29: 1, 32: 1, 38: 1}
+wrong cells in version domains: 261736, in free cells: 432399
+criterion seeds (domain cells no version touches at c_v = max_D(U* - F_v)): 10487
+
+components (4-connected): 281; with a seed: 281; seedless: 0 (cells in seedless comps: 0)
+size quantiles (50/90/99/max): [2, 2, 56312] 244883
+largest 15 components: size, max excess, seeds, bbox (y0,y1,x0,x1), dominant continuum pid
+  244883  +23   1313  (3666,4253,2071,2789)  pid 2670 (55202)
+  232692  +38   5801  (1187,1792,1614,2257)  pid 1777 (23603)
+  162629  + 9    618  (1531,1993,2145,2925)  pid 1775 (19631)
+   29733  +13   2002  (1474,1696,3668,3898)  pid 1896 (3883)
+   23487  + 3     65  (1784,2004,1044,1246)  pid 42854 (7112)
+      38  + 1     38  (1217,1225,1921,1950)  pid 523 (38)
+      38  + 1     38  (1201,1209,1857,1886)  pid 523 (38)
+      38  + 1     38  (1185,1193,1793,1822)  pid 523 (38)
+      38  + 1     38  (1209,1217,1889,1918)  pid 523 (38)
+      38  + 1     38  (1225,1233,1953,1982)  pid 523 (38)
+      38  + 1     38  (1193,1201,1825,1854)  pid 523 (38)
+      37  + 1     33  (1233,1241,1985,2013)  pid 523 (37)
+       9  + 1      9  (1183,1185,1784,1790)  pid 523 (9)
+       4  + 1      4  (841,843,1844,1845)  pid 50533 (4)
+       4  + 1      4  (1101,1104,907,907)  pid 88898 (4)
+
+continuum piece class (big = >= minpiece, modelled; small = < minpiece, left free):
+  wrong: {'no_piece': 0, 'small_piece': 376375, 'big_piece': 317760}
+  seeds: {'no_piece': 0, 'small_piece': 0, 'big_piece': 10487}
+  all cells: {'no_piece': 2, 'small_piece': 6385359, 'big_piece': 16439390}
+
+distance to nearest continuum piece boundary, bins [0, 1, 2, 4, 8, 16, 32, 64]+:
+  wrong: [187200, 150097, 84909, 81717, 79536, 64795, 41266, 4615]
+  seeds: [0, 0, 1815, 4029, 3845, 708, 16, 74]
+  all:   [3033622, 2481604, 1384377, 1391073, 1614653, 1895805, 2190438, 8833179]
+domain cells: distance to the nearest free cell; free cells: distance to the nearest domain cell; bins [0, 1, 2, 4, 8, 16, 32, 64]
+  wrong in domains: [0, 21771, 31036, 47220, 62042, 58120, 37740, 3807]
+  wrong in free:    [0, 23620, 40837, 71736, 110366, 138896, 46944, 0]
+  seeds:            [0, 1298, 2293, 3492, 2939, 388, 3, 74]
+  all domain cells: [0, 329783, 527496, 898041, 1434202, 1934428, 2389808, 8147553]
+  all free cells:   [0, 338319, 587912, 1064333, 1850208, 2349136, 947095, 26437]
+distinct continuum pids within radius 4 (1 = interior, 2 = edge, 3+ = junction):
+  wrong: {1: 252959, 2: 28998, 3: 44761, 4: 367417}
+  seeds: {1: 7745, 2: 1121, 3: 1028, 4: 593}
+  random 20000 cells: {1: 13597, 2: 397, 3: 644, 4: 5362}
+
+top 12 big continuum pieces by wrong cells: pid, Hessian, piece cells, wrong, seeds, wrong in its domain/free
+   2670  A=(5/3,3/8,-1/2)    55208   55202      0  51299/3903
+   1777  A=(1,17/16,-3/4)    35309   23603     61  22327/1276
+   1775  A=(1,10/9,-2/3)    53443   19631      3  17693/1938
+   1773  A=(1,5/4,-1/2)    41698   19228      8  17783/1445
+   1778  A=(26/25,1,-4/5)    18608   18602      0  16226/2376
+   1779  A=(1,26/25,-4/5)    16860   10562     28  9174/1388
+   8353  A=(122/73,25/73,-35/73)    18720   10150      0  8885/1265
+   8352  A=(13/8,2/5,-1/2)    10275    9106      0  7586/1520
+   1780  A=(37/36,1,-5/6)     7978    7544    243  5828/1716
+  42854  A=(5/3,3/8,-3/2)    11150    7112      0  6256/856
+   1781  A=(1,37/36,-5/6)     7810    6897    159  5314/1583
+  81604  A=(22/21,27/28,-11/14)     6489    6473      0  5254/1219
+
+true segmentation of U* (seg29, L15) at the cells:
+  wrong: {'web (no true patch)': 342163, 'patch<minpiece, A NOT modelled': 18316, 'patch>=minpiece, A modelled': 285553, 'patch<minpiece, A modelled': 13141, 'patch>=minpiece, A NOT modelled': 34962}
+  seeds: {'web (no true patch)': 6762, 'patch<minpiece, A NOT modelled': 1570, 'patch>=minpiece, A modelled': 1544, 'patch<minpiece, A modelled': 538, 'patch>=minpiece, A NOT modelled': 73}
+  random: {'web (no true patch)': 4534, 'patch<minpiece, A NOT modelled': 320, 'patch>=minpiece, A modelled': 14808, 'patch>=minpiece, A NOT modelled': 248, 'patch<minpiece, A modelled': 90}
+
+seed diagnosis: {'owner = web': 6762, 'owner A != domain piece A (domain leaks into another true patch)': 2560, 'owner A == domain piece A (missing version: K window / split / pattern)': 1165}
+distance of wrong cells to the nearest seed, bins [0, 1, 2, 4, 8, 16, 32, 64] : [10487, 5219, 8429, 17636, 35319, 70471, 133709, 412865]
+
+seconds 2505
