@@ -961,7 +961,8 @@ of the Annals paper, Lean v4.33.0) is already bridged by L8 (`lines/L8/TrellisBr
    without the Prop. 4.3 Claim. C1a1 and C1a2 are then proved at our pin by porting the bridge's own proofs
    (`lines/L8/TrellisBridge/A2.lean`, project code). The hand repairs (L13, DIAMOND, L20/L23) are not formalized:
    they would be a weaker route to the same statement.
-4. **Main risk: the C^{1,1} claim in Thm 7.2.** It has a one-sentence proof, and the upper half depends on it
-   through Lemma V. Write a complete proof, or a precise failure point, in NOTES early. The librarian is searching
-   for a published proof (`docs/library/THM72_C11.md`).
+4. **The C^{1,1} fill: formalize our Theorem F, not LPS Thm 7.2.** LPS prove the C^{1,1} claim in one sentence,
+   and no complete published proof exists (`docs/library/THM72_C11.md`). Our own refereed replacement is Theorem F,
+   `lines/L13/C11_extension.md` (referee 4). It fills each gap with a globally C^{1,1} function and uses the
+   convexity of cl R. Formalize Theorem F and its inputs (sec. 9 there). Lemma V (L36) uses it.
 Work in the order that unblocks L36 fastest. Report a size estimate per item after the first week of work.
