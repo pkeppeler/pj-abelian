@@ -1,0 +1,4 @@
+*.npz
+*.npy
+l31_sets.json
+__pycache__/

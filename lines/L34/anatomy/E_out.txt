@@ -1,0 +1,35 @@
+calibration blocks [A, A+499], training <= A-501:
+A         mean0      sd0    mean1      sd1 sd_fixed   out045    out06  wrongP1   wrongT     P_xi P_xi_eta    P_p1a   null95   null99  nullmax   db_out       u2
+ 1301    -1.499    0.162   -2.008    0.178    0.171        3        3       19       20   13.939   10.043    3.800    3.319    6.059   11.219        0        0
+ 1551    -1.524    0.149   -2.022    0.173    0.161        3        1       26       20   18.573   12.267    4.430    3.007    5.197   10.934        0        0
+ 1801    -1.535    0.159   -2.017    0.163    0.162        2        0       27       22   14.390   10.049    7.859    2.976    5.072   13.538        0        0
+ 2051    -1.533    0.157   -2.028    0.152    0.155        0        0       24       15   10.827    7.030   10.430    4.081    9.233   10.840        0        0
+ 2301    -1.529    0.162   -2.017    0.151    0.157        1        0       24       16   12.923    9.087   10.366    3.139    5.925    8.377        0        0
+ 2551    -1.516    0.159   -2.018    0.160    0.159        1        0       28       20    9.252    8.507   11.458    3.180    9.295   11.927        0        0
+ 2801    -1.513    0.153   -2.003    0.161    0.158        0        0       33       23   13.265    9.560    8.844    4.274   12.262   19.000        1        1
+ 3051    -1.513    0.158   -2.005    0.151    0.155        0        0       30       16   10.528    7.388    4.015    2.935    6.747   10.603        1        1
+ 3301    -1.530    0.155   -2.021    0.153    0.154        0        0       23       13   10.486    6.749    4.138    2.697    6.505    8.984        0        0
+summary over 9 (overlapping) blocks:
+   mean0: min -1.535 median -1.524 max -1.499
+   sd0: min 0.149 median 0.158 max 0.162
+   mean1: min -2.028 median -2.017 max -2.003
+   sd1: min 0.151 median 0.160 max 0.178
+   sd_fixed: min 0.154 median 0.158 max 0.171
+   out045: min 0.000 median 1.000 max 3.000
+   out06: min 0.000 median 0.000 max 3.000
+   wrongP1: min 19.000 median 26.000 max 33.000
+   wrongT: min 13.000 median 20.000 max 23.000
+   P_xi: min 9.252 median 12.923 max 18.573
+   P_xi_eta: min 6.749 median 9.087 max 12.267
+   P_p1a: min 3.800 median 7.859 max 11.458
+   null95: min 2.697 median 3.139 max 4.274
+   null99: min 5.072 median 6.505 max 12.262
+   nullmax: min 8.377 median 10.934 max 19.000
+   db_out: min 0.000 median 0.000 max 1.000
+   u2: min 0.000 median 0.000 max 1.000
+   wrongP1 - wrongT: -1 6 5 9 8 8 10 14 10
+
+H1 null (b~ and c drawn independently from their own same-parity marginals, i.e. no sum rule): sd of Sigma = 0.472 (range over 200 shuffles 0.462..0.484); observed 0.165
+   Sigma with c replaced by P1 (same MY): sd even 0.288 odd 0.295; |centred| > 0.45: 184 of 3601 (true: 27)
+   on W >= 1300: centred Sigma (Sigma + [W odd]/2 + 1.52): mean 0.0029 sd 0.1603; |.| > 0.45: 6 (0.0024); > 0.60: 3; extremes -0.842, 0.654 at W = 1559, 1316
+   by parity on W >= 1300: even mean -1.5210, odd mean -2.0131
