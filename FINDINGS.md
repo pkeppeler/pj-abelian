@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 10:48Z (L29 5ffee69, merged): pre-registered W = 4800 certified-start run, attempt 2
+
+- Label as registered: "no identity data consumed at solve time; settings tuned on earlier identities". Attempt 2 is the identical command after attempt 1 was lost to container reclaim; the two agree up to where attempt 1 died.
+- Pre-registration: MATCHES (max_piece_pairs 63,848,568; 0 pieces over 1e9).
+- System: 274 pieces, all Hessians generated (261 circles, 13 integer quadratics), 6.43M versions, 2.19e9 pairs.
+- **Part (1) PASS [cert]:** repair to recurrence terminates (774 rounds); gap to U*: mean 608.3, max 1,336.
+- **Part (2) FAIL [cert], as predicted:** the pre-peel least solution is wrong on 42,358 cells (excess 0 to +11, never below U*). The Dhar peel (Lemma 7, proved) then reaches U* in 11 rounds, 0 wrong cells.
+- Cost: solve 16,587 s, 1.65x the V-start solve (the registration estimated about 1x). Memory: about 3 GB used plus an 8.2 GB mmapped version file.
+- Not attributable: earlier V-start runs had about 51k pre-peel wrong cells, but they differ in K, minpiece and catalogue at once.
+- Log labels fixed (initially_unburnt -> final_unburnt; preppeel typo); values unchanged.
+
 ## 2026-12-14 10:48Z (L31 3aea784, 269598c, 338c0e6, merged): c pinned from level-1 data in 90.5% of widths, 0 wrong
 
 - **Reframing:** the recursion needs c(W), not the full survivor (b, yd). Clean table (extracted mode, 1,851 widths W >= 60): 691 widths are c-ambiguous, always two consecutive values ({c-1, c} in 606, {c, c+1} in 85); the truth survives in 681.
