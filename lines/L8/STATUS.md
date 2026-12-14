@@ -460,6 +460,42 @@ Cross-family contacts and `n < 0` are not covered.**
   strictly oriented (`contact_orient`: `orient = scY² (4r² + 4r + 4)`, `scY ≠ 0` since `Q = ρ0 τ^(2j) ≠ 1`,
   `rho_pow_ne_one`, `lam_ratio`), so every contact is in the closure of the hexagon's interior.
 
+### Cross-family contact certificates, L11 sec. 4.5 (`XSign.lean`, `XFam.lean`, `XFamCert.lean`, `XFamFan.lean`): certificates proved; assembly not done
+
+**Scope in one line: every check of `lines/L11/crosscontacts.py` (log f49074c) is kernel-checked for Lean
+definitions of the objects it uses, for every unit interval `n ≥ 0`. NOT included: the wall trees (top, left) and the P
+tree as Lean trees; "containers of different families meet only on the separating lines" (L11 4.3, `alpha_proof.py`,
+`alphaP_proof.py`); "wall contacts lie strictly inside the open strips of their nodes" (`wall_hex_proof.py` (v)); the
+faithfulness of the wall and P objects to L10; the assembly into "contacts of different families coincide only at the
+shared `z_(n,n+1)`".**
+
+* `XSign.lean`: `posRE e` (strict sign of a reified expression on the unit box): every divisor strictly signed, and
+  `N · D > 0` for `(N, D) = RE.norm e`; bisection trees found by a search (`findCert`) and re-checked by the existing
+  `checkTree`, so soundness (`posRE_sound`) rests on `checkTree_sound` only. `nnRE` (`XFamCert.lean`): non-strict,
+  allowing an exactly zero numerator.
+* `XFam.lean`: the objects, same text as `crosscontacts.py`, in its normalisation of `I_n` (divided by `lam^n`, parameter
+  `e = (mu/lam)^n = tau^(-2n)`, `eN`, `mu_div_lam`): top-wall heptagon `wCont` (L11 sec. 1.5), P container `pCont`
+  (Minkowski sum of the X and Y pentagons, 49 vertices), left wall (`swap` of the heptagon), positions `wvP`, `vvP`, the
+  child split `sW`; the seam Y containers are L8's own `contY`, `contL`, `contR` at `r = 1`. Each object has a reified
+  mirror and an evaluation lemma (`evalP_*`).
+
+| theorem | content (L11 4.5 bullet) | range | status |
+|---|---|---|---|
+| `topWall_side` | (Y m, wall m), `(1,1)` line `l` through `z = zYe e`: both top-wall child containers strictly on the wall side, both Y child containers strictly on the seam side (30 vertex signs) | `0 < e ≤ tau^-2` (`n ≥ 1`) | proved |
+| `topWall_m1_root`, `topWall_m1_L`, `topWall_m1_R` (`XFamFan`) | same pair at `n = 0` (`e = 1`): the Y root's `U` (L8's fan `fanP 0`) misses both wall child hulls; each Y child's `U` (`fanP (-1)`, `fanP 1`) misses the wall root hull; one strict separating line per fan triangle, through Y-root vertices (`chkRoot_ok`, `chkYL_ok`, `chkYR_ok`) | `e = 1` | proved |
+| `LeftWallSide`, `leftWall_side1`, `leftWall_side2` | (P m, left wall m), line `l` through `zPe e`: both left-wall child containers strictly on the wall side, both P child containers (49 vertices each) strictly on the seam side; (P m, left wall m-1): `Dv_(m-1) < S_ξ(m)`; and `Dw_(m-1) > 0` | `e = 1` and `0 < e ≤ tau^-2` | proved |
+| `wallStep` | (Y m, wall m-1): child wall heights `sW Dw`, `(1 - sW) Dw` are `< Dw_(m-1)` (`sW 1 = 1/2`) | both | proved |
+| `crossFamily_certs n` (`XFamFan`) | all of the above at `e = eN n`, every `n : ℕ` | all `n` | proved |
+
+The script's fan for `n = 0` is its own first valid centre. Here the fans are L8's (`fanP`), the ones `yAll_II` uses,
+and the separators were re-found for them (`tools/checker/m7_xfam_sep.py`; listed in `sepYL`, `sepYR`). The `(Y m, wall m-1)` root
+contact fact ("`z_(m-1,m)` is the root Y contact of `I_(m-1)`, strictly outside `U(I_m)`") is the script's citation of
+`alpha_proof.py` and `yunit_contacts.py`; the second half is L8's `zc_cone` plus `crossU` (`YCrossGeo.lean`), the first
+half is not formalised. Transport from the script's normalisation to L8's placement `rootN o n` is a positive homothety
+(`lam^n`) plus a translation, under which all these signs are invariant; it is not stated as a Lean theorem.
+`XFamFan.lean` imports `YTree`, so it is built and axiom-checked in the `instances` job (shard 0); the rest is in the
+default target.
+
 ### Note: the winding lemma (superseded: only the covering half is needed, proved without angles in `YWedge.lean`)
 
 **W1 (winding number exactly 1, i.e. the sectors have disjoint interiors) is NOT formalised and is not needed for
