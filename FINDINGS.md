@@ -4,6 +4,28 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:14Z (L33 d40aaae, merged): C4 = Lemma G in Lean; all four topology items and phase B done (line-reported, CI pending)
+- `L33.LemmaG.lemmaG`: filledHull(boundary of Q) = {corner} union, over all pieces, filledHull(piece curve). The
+  pieces are B, Y_0, P_0 and, at every step n = -1, -2, ..., G^Y, G_W, Y_n and G^P, G^L, P_n. Every piece curve
+  is a Jordan curve, and the insides are pairwise disjoint. Built from LemmaGInit.init (Steps 0-1; 9 vertices,
+  13 edges), LemmaGStep.step (one induction step, cuts (a)-(c); 7 vertices, 10 edges), nested_cover /
+  nested_disjoint (Step 3) and LemmaG.side.
+- Hypotheses, by NOTES label:
+  - the plane-graph condition, which is (A)+(G2c-side)+(alpha_Y)+(gamma_Y)+(B1)+(E3)+(beta3);
+  - hband (Step 0) and hseam ((E3), Step 1);
+  - hY0, hP0, and per step ha, hb, hc, each derivable through `meets_inside_of_local_sides`;
+  - StepHyps.strip (referee 3a's B1 fix);
+  - curve-matching bookkeeping;
+  - corner balls with radii -> 0 (G3, B1).
+- Proved, not assumed: closure(G^Y) misses (w_n, 0); cut (b) enters the rest, not G^Y; cut (c) enters R''.
+- Small items left (L33's list): (i) int fill = inside F from (A); (ii) filledHull(boundary of Q) = Q for the
+  rectangle; (iii) Lemma T (iv), the depth-d iteration.
+- Scope of what this changes: the topology of the tiling assembly is now machine-checked as a deduction from
+  explicitly named geometric facts. Those facts ((A), (G2c), (E3), (B1), ...) remain hand-proved and refereed;
+  the Lean layer does not prove them.
+- L33 reports 29 top theorems, 2997 lines, standard axioms. The pre-push check here: 29 listed, all declared,
+  0 escape hatches. The CI run on this merge decides.
+
 ## 2026-12-14 15:05Z (orchestrator): lean-l33 CI run 2 failed on my own check, not on L33
 - Run 49316916856 (on 539d8b6) failed at "Every theorem in AxiomCheck.lean is declared". My check compared
   full dotted names from AxiomCheck.lean with bare declaration names, so theorems in nested namespaces
