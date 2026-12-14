@@ -8,10 +8,10 @@ Librarian note, 2026-12-14. This follows `PROTOCOL.md`. Every repository below w
 
 - **We do not need to formalize the Jordan curve theorem (JCT) ourselves.** At least six independent, sorry-free Lean 4 proofs of the general (continuous) JCT exist, all Apache-2.0 except TuriMath. Two of them also prove Schoenflies.
 - **Arc non-separation** is proved in five of them.
-- **The gap is the theta-curve / cross-cut lemma for a *general* arc.**
-  - The only Lean cross-cut theorem (`schoenflies-lean`) requires the cross-cut to be **polygonal**. Our cross-cuts are circle arcs and de Rham curves.
-  - Isabelle and HOL Light have exactly the general statement (`split_inside_simple_closed_curve` / `SPLIT_INSIDE_SIMPLE_CLOSED_CURVE`), proved from Janiszewski's theorem plus the JCT. TauCeti already has both of those in Lean.
-  - So the gap is a port of about 380 HOL Light lines. That is not a from-scratch JCT.
+- **CORRECTION (2026-12-14): there is no theta-curve gap.**
+  - **TauCeti @ `36c3a6a` already proves the cross-cut decomposition for *general* injective cross-cuts of a bounded Jordan domain**, in `TauCeti/Analysis/Complex/Conformal/PrimeEnd/Crosscut/Decomposition.lean`. Found by L33; re-verified by me from the source at that commit. Details in §1a below.
+  - The earlier text said "only polygonal cross-cuts in Lean" and planned a ~380-line HOL Light port. That was wrong. I surveyed TauCeti only at the level of `PlaneSeparation/` and `Topology/JordanCurve/` and never opened `Conformal/PrimeEnd/`.
+  - The port is unnecessary. HOL Light and Isabelle (`SPLIT_INSIDE_SIMPLE_CLOSED_CURVE` / `split_inside_simple_closed_curve`) remain as cross-checks only.
 - **Mathlib itself still has no JCT.** Issue #35222 "Jordan Curve Theorem (JCT)" is open (2026-02-13). PR #36770 "invariance of domain via Brouwer's fixed point theorem" is open (2026-03-17). Both are metadata only, since mathlib4 is outside this session's GitHub API scope.
 
 ### What our assembly needs, and where it already exists
@@ -20,7 +20,7 @@ Librarian note, 2026-12-14. This follows `PROTOCOL.md`. Every repository below w
 |---|---|---|
 | JCT for a continuous injective loop: two components, bounded inside, frontier = curve | jordan_pick; alok; epfl HOLLight-Lean; TuriMath; schoenflies-lean; TauCeti; MovingSofa (wraps jordan_pick) | HOL Light `JORDAN_CURVE_THEOREM` (paths.ml); Isabelle `Jordan_curve`, `Jordan_inside_outside`; Mizar `JORDAN` (Korniłowicz 2005); Hales, HOL Light `Jordan/` |
 | An arc does not separate the plane | jordan_pick `arc_not_separates`; schoenflies-lean `arc_complement`; TauCeti `Path.isConnected_compl_range_of_injective`; epfl `simple_arc_conn_complement`; TuriMath `Proof/Arc.lean` | HOL Light `PATH_CONNECTED_ARC_COMPLEMENT` / `CONNECTED_ARC_COMPLEMENT` (degree.ml) |
-| Theta-curve / cross-cut: an arc across a Jordan domain, endpoints on the boundary, splits it into exactly two Jordan domains | **only polygonal cross-cuts**: schoenflies-lean `crosscut_theorem` | **general arcs**: HOL Light `THETA_CURVE_INSIDE_CASES` + `SPLIT_INSIDE_SIMPLE_CLOSED_CURVE` (moretop.ml); Isabelle `split_inside_simple_closed_curve` (HOL-Analysis/Jordan_Curve.thy) |
+| Theta-curve / cross-cut: an arc across a Jordan domain, endpoints on the boundary, splits it into exactly two Jordan domains | **general injective cross-cuts: TauCeti `Path.IsCrosscut.disjoint_and_union_filledHull_sdiff`, `filledHull_union_filledHull_eq_closure`, `filledHull_inter_filledHull_eq_range`, `connectedComponentIn_eq_filledHull_sdiff`** (§1a); polygonal only: schoenflies-lean `crosscut_theorem` | **general arcs**: HOL Light `THETA_CURVE_INSIDE_CASES` + `SPLIT_INSIDE_SIMPLE_CLOSED_CURVE` (moretop.ml); Isabelle `split_inside_simple_closed_curve` (HOL-Analysis/Jordan_Curve.thy) |
 | Janiszewski (the tool for the theta lemma) | TauCeti `janiszewski` (and a second Janiszewski theorem) | HOL Light `JANISZEWSKI`, `_GEN`, `_CONNECTED`, `_DUAL`; Isabelle `Janiszewski`, `_weak`, `_connected` |
 | Schoenflies / Carathéodory (optional, stronger) | schoenflies-lean `jordan_schoenflies_of_homeomorph`; TauCeti `Homeomorph.exists_homeomorph_sphere_eq`, `exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier` | not found in HOL Light (`grep SCHOENFLIES`: 0 hits) |
 | Our curves (circle arcs, segments, de Rham curves) are Jordan curves | **project-side**: we must prove that each concatenated parametrization is continuous and injective | n/a |
@@ -33,7 +33,7 @@ Librarian note, 2026-12-14. This follows `PROTOCOL.md`. Every repository below w
 | [alok/JordanCurveTheorem](https://github.com/alok/JordanCurveTheorem) @ `36864fb` (2026-11-04) | v4.35.0 / v4.35.0 (`56a00585`) | `Reeken.jordanCurveTheorem` (Kanovei–Reeken nonstandard proof). Strongest statement: inside and outside nonempty, open, path-connected; inside bounded and **simply connected**; frontier of each = curve | 0 real (13 in `Verification/*Challenge.lean`); 0 axiom declarations; CI runs Comparator, Nanoda and `leanchecker --fresh` | Apache-2.0; active | About 35k lines, including vendored nonstandard-analysis foundations. Heavy dependency for us. |
 | [epfl-lara/jordan-curve-theorem](https://github.com/epfl-lara/jordan-curve-theorem) @ `e442525` (2026-06-26) | `HOLLight-Lean`: v4.29.0 / `8a178386`. `Mizar-Lean`: v4.30.0-rc2 / `a7c945e0` | HOL Light→Lean: `jordan_curve_theorem` (A, B open, connected, disjoint, `A ∪ B ∪ C = univ`) and `simple_arc_conn_complement`. Mizar→Lean: Korniłowicz's proof. Also HOL Light→Agda. Paper: [arXiv 2607.01734](https://arxiv.org/abs/2607.01734) | HOLLight-Lean 0. Mizar-Lean 1 (`scc_empty_interior`, defined but referenced nowhere else) | Apache-2.0; one commit, June 2026 | About 30.6k lines (HOL Light route), 13k (Mizar route). Grid/rectagon proof; not a good base for arcs. |
 | [alonamaloh/schoenflies-lean](https://github.com/alonamaloh/schoenflies-lean) @ `05a43d2` (2026-08-06) + blueprint [alonamaloh/jordan-schoenflies](https://github.com/alonamaloh/jordan-schoenflies) (TeX, CC-BY-4.0) | **v4.32.2** / `905b9581` | `jordan_curve_theorem : IsJordanCurve C → IsSeparating C` (inside and outside connected, frontier of each = C); `arc_complement`; **`crosscut_theorem`** (polygonal P: `inside C \ P = inside (A₁ ∪ P) ∪ inside (A₂ ∪ P)`, disjoint, nonempty, exactly these two components, `closure (inside (Aᵢ ∪ P)) ∩ C = Aᵢ`); `jordan_schoenflies_of_homeomorph` | 0 real; the `axiom` hit is in prose; `formalization.yaml` sorry_count 0 | Apache-2.0; Aug 2026; human-directed, written by Claude agents | About 77k lines. **Closest to the Trellis pin** (v4.32.2 vs v4.33.0). Its cross-cut statement is the shape we want, but `IsCrosscut.polygonal` is a hypothesis. |
-| [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) @ `36c3a6a` (2026-12-14) | v4.37.0-rc2 / `a7bad5ae` | On ℂ: `IsJordanCurve.natCard_connectedComponents_compl_eq_two`, `frontier_connectedComponentIn`, `filledHull` inside/outside API, `Path.isConnected_compl_range_of_injective` (arc non-separation), `IsJordanCurve.isConnected_compl_of_ne` (proper subcontinuum), **`janiszewski`**, Carathéodory for Jordan domains, Schoenflies with prescribed boundary map. `HasJordanSeparation` class with instances for ℂ, `EuclideanSpace ℝ (Fin 2)` and the sphere | 0 real in the whole library (6 hits are prose) | Apache-2.0. **Actively maintained** (pushed today), incubated by the Lean FRO and the Mathlib Initiative. AI-written, human-reviewed roadmap. | A large library (1.1 GB checkout). The JCT import chain pulls in `AlgebraicTopology.Singular.JordanBrouwer`, so extracting a subset is non-trivial. Best long-term dependency if we move to a recent toolchain. |
+| [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) @ `36c3a6a` (2026-12-14) | v4.37.0-rc2 / `a7bad5ae` | On ℂ: `IsJordanCurve.natCard_connectedComponents_compl_eq_two`, `frontier_connectedComponentIn`, `filledHull` inside/outside API, `Path.isConnected_compl_range_of_injective` (arc non-separation), `IsJordanCurve.isConnected_compl_of_ne` (proper subcontinuum), **`janiszewski`**, Carathéodory for Jordan domains, Schoenflies with prescribed boundary map. `HasJordanSeparation` class with instances for ℂ, `EuclideanSpace ℝ (Fin 2)` and the sphere. **Also, missed in the first survey: general cross-cut decomposition (`PrimeEnd/Crosscut/Decomposition.lean`), at most / exactly two sides of a cross-cut, prime ends, and the Jordan-curve-from-two-arcs gluing (§1a).** | 0 real in the whole library (6 hits are prose) | Apache-2.0. **Actively maintained** (pushed today), incubated by the Lean FRO and the Mathlib Initiative. AI-written, human-reviewed roadmap. | A large library (1.1 GB checkout). The JCT import chain pulls in `AlgebraicTopology.Singular.JordanBrouwer`, so extracting a subset is non-trivial. Best long-term dependency if we move to a recent toolchain. |
 | [TuriMath/jordan-curve-theorem](https://github.com/TuriMath/jordan-curve-theorem) @ `7036580` (2026-12-02) | v4.36.0 / `fc4f59e5` | Statement A: two components, U bounded with `frontier U = C`, V unbounded, every path from U to V meets C. Proof via Maehara with a 2D Poincaré–Miranda crossing lemma, plus `Proof/Arc.lean` (arc non-separation) | 0 | **No LICENSE file**, so all rights reserved. Do not copy. AI-agent lab. | Only about 2.1k lines. The most compact proof, usable as a reading reference only. |
 | [deancureton/MovingSofa](https://github.com/deancureton/MovingSofa) @ `4d55691` (2026-09-21) | v4.35.0-rc1 | `MovingSofa.jordan_separation` (bounded/unbounded, frontiers, components), built on jordan_pick and TauCeti | 3 hits, not inspected | Apache-2.0 | Consumer, not a source. |
 | [kim-em/isoperimetric](https://github.com/kim-em/isoperimetric) @ `919aa52` (2026-10-13) | v4.35.0-rc1 / `c32e1ec0` | Isoperimetric inequality for rectifiable Jordan curves, via MovingSofa's Jordan API | 0 | Apache-2.0 | Consumer. |
@@ -75,7 +75,65 @@ This is exactly our cross-cut lemma, for arbitrary arcs.
   - **jordan_pick (v4.35.0):** two versions *down*. Moderate (a few days to two weeks). Risk: lemmas it uses may not exist yet at `db584cd`.
   - **TauCeti (v4.37.0-rc2):** four versions down, and a large dependency closure. Heavy unless we follow TauCeti's toolchain instead.
 
-### The theta-curve gap: best reference and an honest size estimate
+### 1a. TauCeti at `36c3a6a`: what bears on Lemmas T and G (file-level survey, verified 2026-12-14)
+
+All files below are Apache-2.0 and Lean v4.37.0-rc2 / Mathlib `a7bad5ae`. The library has 0 real `sorry` (all 6 hits are prose). Everything is stated on ℂ; `HasJordanSeparation` transfers to `EuclideanSpace ℝ (Fin 2)`.
+
+**Cross-cuts** (`Conformal/PrimeEnd/Crosscut/`, about 1.25k lines):
+- **`Basic.lean`** (252 lines): `Path.IsCrosscut γ U := Injective γ ∧ x ∈ frontier U ∧ y ∈ frontier U ∧ MapsTo γ (Ioo 0 1) U`. Also `range_inter_frontier`, `range_inter_range_eq_pair`, `range_subset_closure`, `symm`.
+- **`Decomposition.lean`** (444 lines). Hypotheses throughout: `hUo : IsOpen U`, `hUb : IsBounded U`, `hUJ : IsJordanCurve (frontier U)`, and injective frontier paths α, β between the endpoints with `range α ∩ range β = {x, y}`.
+  - `isJordanCurve_range_union_range`: `range τ ∪ range α` is a Jordan curve.
+  - `filledHull_range_union_range_subset_closure` and `filledHull_sdiff_subset`: each hull ⊆ closure U, and each inside ⊆ U \ range τ.
+  - `filledHull_range_union_range_inter_frontier`: `filledHull (range τ ∪ range α) ∩ frontier U = range α`.
+  - `connectedComponentIn_eq_filledHull_sdiff`: each inside is a full component of `U \ range τ`.
+  - **`disjoint_and_union_filledHull_sdiff`**: the two insides are disjoint and their union is `U \ range τ`. This is the theta-curve lemma.
+  - **`filledHull_union_filledHull_eq_closure`** and **`filledHull_inter_filledHull_eq_range`**: the closed cells cover `closure U` and meet exactly in `range τ`.
+  - `exists_filledHull_union_filledHull_eq_closure`: existence of the boundary arcs. `…_eq_closedBall`: the disc case.
+  - `eq_filledHull_and_eq_filledHull_or_of_union_eq_closure` and `exists_eq_filledHull_of_union_eq_closure`: uniqueness, i.e. the two hulls are the only such pieces.
+  - The docstring cites Pommerenke ch. 2 and Newman ch. V, and says "Schoenflies identifies each cell with a closed disc".
+- **`TwoSides.lean`** (154 lines): `enatCard_connectedComponents_sdiff_range_le_two` (a cross-cut of a connected open set leaves at most two components) and `natCard_connectedComponents_sdiff_range_eq_two` (exactly two for simply connected U).
+- **`SimplyConnected.lean`** (123 lines): `not_isPreconnected_sdiff_range` (a cross-cut of a simply connected open set disconnects it) and `exists_separatesIn`.
+- **`Separation.lean`** (99 lines): the `Path.SeparatesIn` API. **`Chord.lean`** (180 lines): chords of the unit disc.
+
+**Prime ends** (`Conformal/PrimeEnd/`, about 1.7k lines):
+- `Basic.lean`: null chains and prime ends.
+- `Compactification.lean`: the prime-end compactification with Carathéodory's topology.
+- `Impression.lean`: impressions.
+- `UnitDisc.lean`: the prime ends of the disc are the circle points.
+- `JordanDomain.lean`: the prime ends of a Jordan domain are the circle points, via Carathéodory.
+- `Transport.lean`: transport along maps injective on the closure.
+
+**Carathéodory and boundary behaviour** (`Conformal/`):
+- **`Caratheodory.lean`**: `exists_continuousOn_closedBall_eqOn_iff_locallyConnectedSpace_frontier` (continuous extension iff the frontier is locally connected) and `exists_continuousOn_closedBall_bijOn_ball_of_isJordanCurve_frontier` (the homeomorphic extension for Jordan domains).
+- `BoundaryCorrespondence.lean`: `image_frontier_eq_frontier_image`, `bijOn_closure_closure_image`, `bijOn_sphere_frontier`.
+- `LocallyConnectedBoundary.lean`: local and uniform local connectedness of image frontiers.
+- `Jordan/Approach.lean`: `exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier`.
+- `Jordan/Schoenflies.lean`: Schoenflies with a prescribed boundary map.
+- `Conformal/Crosscut/*.lean` and `ShortCrosscut.lean`: *circular* cross-cuts of a disc and their conformal images (Wolff's lemma, finite-length image cross-cuts end in two points and close to arcs, small Jordan curves through image cross-cuts). This is the machinery behind Carathéodory, not a general cross-cut API.
+
+**Plane separation** (`Analysis/Complex/PlaneSeparation/`, about 2.8k lines):
+- `JordanCurve.lean`: JCT; `Path.isConnected_compl_range_of_injective` (an arc does not separate); `IsJordanCurve.isConnected_compl_of_ne` (a proper subcontinuum does not separate); `frontier_connectedComponentIn`.
+- `Inside.lean`: the `filledHull` inside/outside API and `natCard_connectedComponents_compl_eq_two`.
+- `Basic.lean`: `janiszewski` and Janiszewski's second theorem.
+- `LocalSeparation.lean`: `IsJordanCurve.mem_filledHull_iff_notMem_filledHull_of_locally_eq_line`, i.e. sides across a locally straight piece of the curve. Useful at segment pieces.
+- `RiemannSphere.lean`: the JCT on `OnePoint ℂ`.
+- `Sides.lean`: the `HasJordanSeparation` instances.
+
+**Building Jordan curves from arcs** (`Topology/JordanCurve/Path.lean`):
+- `isJordanCurve_range_union_range_of_inter_eq_pair`: two injective paths meeting only at their endpoints form a Jordan curve.
+- `IsJordanCurve.exists_injective_path_range_union_eq_and_inter_eq_pair`: every Jordan curve splits into two such arcs at any two points.
+
+These are the gluing steps our circle-arc / segment / de Rham curves need.
+
+**Mapping to Lemmas T and G** (my reading of the names above; L33 holds the details):
+- **JCT:** `PlaneSeparation/JordanCurve` + `Inside`.
+- **Arc non-separation:** `Path.isConnected_compl_range_of_injective`.
+- **Theta / cross-cut:** `PrimeEnd/Crosscut/Decomposition`.
+- **Gluing arcs into Jordan curves:** `Topology/JordanCurve/Path`.
+- **Carathéodory / Schoenflies, if a lemma needs a disc model:** `Conformal/Caratheodory`, `Jordan/Schoenflies`.
+- **Still project-side:** that each of our pieces is an injective `Path`, and the hypotheses `IsJordanCurve (frontier U)` and `IsBounded U`.
+
+### The theta-curve gap: best reference and an honest size estimate (SUPERSEDED by §1a; kept for the record)
 
 **Best reference: HOL Light `THETA_CURVE_INSIDE_CASES` + `SPLIT_INSIDE_SIMPLE_CLOSED_CURVE`.** It is about 376 lines of tactic proof (Isabelle's port is 234 lines). Its only inputs are:
 - the JCT in inside/outside form;
@@ -83,7 +141,7 @@ This is exactly our cross-cut lemma, for arbitrary arcs.
 - arc non-separation;
 - elementary connectedness facts.
 
-**Route A (recommended): on top of TauCeti's ℂ API.** TauCeti provides `janiszewski`, JCT/`filledHull` and arc non-separation, so the port is close to line-by-line.
+**Route A (superseded: TauCeti already has the result, §1a). On top of TauCeti's ℂ API.** TauCeti provides `janiszewski`, JCT/`filledHull` and arc non-separation, so the port is close to line-by-line.
 - My estimate: **1,500 to 4,000 Lean lines**, or roughly 1 to 3 weeks of agent-assisted work. The big multiplier is HOL Light's `inside`/`outside` set algebra, which must be restated through `filledHull` and `connectedComponentIn`.
 - Then derive our stated form, "an arc across a Jordan domain splits it into exactly two Jordan domains", from it plus the JCT for each new loop. That adds another 300 to 800 lines.
 
