@@ -4,6 +4,11 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 19:48Z (container restart; c(3500) spot check stopped)
+- **The container restarted at about 19:40Z.** It killed rr131, my from-scratch recomputation of c(3500) with hs.c through verify_data.sh, after about 5 h with no output. hs scan writes nothing until it finishes, so nothing was saved. It also stopped my CI waiter, which I restarted.
+- This was the third failed attempt at this spot check: a 7000 s timeout, the 14:42Z restart, and now this. I am **not** restarting it as-is. c(W) for W = 3003..3500 remains L28's own computation. Its 203-width overlap (2800..3002) with earlier rows agrees, and my reruns at smaller widths matched. But I have not reproduced c(3500) itself, and no claim should say I have.
+- To be redone only with checkpointing (hs scan emitting completed heights as it goes) or as part of the solver-scaling project (docs/SOLVER_SCALING.md).
+
 ## 2026-12-14 19:46Z (R30 sec. 18 on L33 de72397, the modelling package; merged; rerun rr146)
 - L33 de72397 adds:
   - package steps 1-3;
