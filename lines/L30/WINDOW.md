@@ -530,6 +530,10 @@ What this rules out, and what it does not:
   itself. That is again the generator problem.
 
 ## 7. Next steps
+0. Route (b), the s0 ladder sum: pre-registered test DONE (PREREG_ladder.md). The sum telescopes exactly
+   (2019/2019; s0 = b_0 + 1 always), so it neither accumulates nor contracts. The s0 bound is equivalent to
+   bounding one level's wall row b_K to O(1), which is the same free-integer problem at every level (L31 2.4c).
+   Measured: the b_k residual spreads are below 2 at every level k = 1..5. Route stopped.
 1. Corner pieces (4.1): pre-registered test DONE (PREREG_corner.md). The mismatch is not a fixed quadratic plus O(1):
    the fit residual on the 0.1 L box grows from 2.2 to 68 along the chain. Route stopped.
    Disclosure: the quadratic fit (P1) was not run before the pre-registration; P2's max|D| had already been
