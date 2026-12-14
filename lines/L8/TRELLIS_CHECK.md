@@ -33,7 +33,7 @@ were human-approved before proof work; intermediate nodes (and definitions such 
 | Prop. 4.3 | `FordExceptionalMaximality`, `DiamondExceptionalMaximality` | DIFFERENT SHAPE | rigidity form ("only X = ℤ²"); the f-form is a short corollary, no single node |
 | remark after Lemma 10.2 (USES row 13, BLOCKING for us) | `PeriodicBoundaryWebLaplacian` | STRONGER (Δg = 1 on the web, every BandCircle, no (M)/N̄ hypothesis) | would close row 13 |
 | Lemma 10.2, 2nd clause | `OdometerWeb` | DIFFERENT SHAPE (corrected: subtile case Δg = 1 − 1_{U_R}) | matches our Appendix A.2 finding; not used by us |
-| Lemma 10.3 lower bound (USES row 12, BLOCKING for us) | `BandOdometerInteriorTable` | STRONGER for k ∈ {2,3,4} (exact values) | silent for k ≥ 5 (needs cell-disjointness, our row 8) |
+| Lemma 10.3 lower bound (USES row 12, BLOCKING for us) | `BandOdometerInteriorTable` | STRONGER for k ∈ {2,3,4} (exact values) | silent for k ≥ 5; **k ≤ 4 proved in the bridge (sec. 7.3)**, so every k ≥ 2 is covered |
 | Lemma 10.1 | `BandPeriodicOdometer`, `CircleMatrixIncomingVector`, `TilingLatticeCocycleExtension` | EXACT / STRONGER | Λ-periodicity of Δg is a one-line consequence |
 | Lemma 6.1 | `FinitePatchTopology` (deviation 1) | DIFFERENT SHAPE, = our fix (edges) | |
 | Lemma 7.3 T1–T6 | `BandTileSimultaneousInduction`, `FordBaseT6`, `TileT1`–`T5` | T1–T5 EXACT; T6 = our edge reading | c.applytop, c.isolatetwin, "five tilde tiles" have no counterpart nodes |
@@ -904,7 +904,7 @@ theorem VectorDeterminant (q : Fin 4 → CircleCoordinates)
 3. **Sec. 5 base a-vectors.** Trellis's values are the negatives of ours under naive index matching. Most likely a
    convention difference; both satisfy a = A_C v.
 4. **Lemma 10.3 bound.** Trellis's table is silent for k >= 5. Make sure our k <= 4, or the cell-disjointness of distinct
-   subtiles, is cited.
+   subtiles, is cited. *Resolved:* k <= 4 is proved (sec. 7.3).
 5. **Hypotheses for our own g_C.** Using Trellis's 10.2-remark, 10.3 and 10.5 for our g_C requires our tile odometers to
    satisfy Trellis's `TileOdometer` (Def. 9.3 with base Im z and Trellis's centroid/slope sign conventions; cf. item 1),
    plus `GlobalOdometerExtends` and the Lambda cocycle.
@@ -923,16 +923,13 @@ been exercised. Each theorem only applies Trellis nodes; nothing is copied.
 | `ford_maximality_fform`, `diamond_maximality_fform` | Prop. 4.3 f-form | `Ford/DiamondExceptionalMaximality` + periods from `Ford/DiamondLaplacianTable` + `SufficientBoundedMaximality` | standard 3 |
 | `web_lap_eq_one`, `web_lap_ge_one`, `canonical_web` | remark after 10.2 (USES row 13): Lap g = 1 (>= 1) on the web; existence for every band circle | `PeriodicBoundaryWebLaplacian`, `BandPeriodicOdometer` | standard 3 |
 | `interior_lower_bound` | Lemma 10.3 lower bound (USES row 12), k in {2,3,4}: Lap g >= 3 - k - 1[cent] | `BandOdometerInteriorTable` | standard 3 |
+| `interior_count_le_four`, `interior_lower_bound_all`, `lower_bound_transfer_all` | **row 12 for every k >= 2** (k <= 4 at every interior point; sec. 7.3) | `P4120_T1_RootNormalization` + Ford/Diamond/general nodes, sec. 7.3 | standard 3 |
 | `maximality_fform`, `canonical_maximality` | Lemma 10.5, f-form | `BandOdometerMaximality`, `BandOdometerTheorem` | standard 3 |
 
 "standard 3" = `[propext, Classical.choice, Quot.sound]` (`#print axioms`, `TrellisBridge/AxiomCheck.lean`).
 
-**k >= 5 is not closed in Lean.** No Trellis statement gives cell-disjointness of the six `BandSubtileOccurrence`s
-(searched every theorem statement mentioning `BandSubtileOccurrence` for `Disjoint`/count bounds: none).
-`AffineTriangularNoFourfoldCellOwners` is about periodic tile complexes (no vertex in four tiles of T + Lambda), not about
-subtiles of one tile; `BandOriginalPairSeparation` and `BandOrderedGeneralSubtileCanonicalSeparation` give disjointness only
-for their periodic interpretations under partition hypotheses. So the k >= 5 exclusion rests on our USES row 8
-("subtiles overlap only in Q").
+**k >= 5 is closed in Lean** (sec. 7.3, `InteriorCount.lean`). The earlier note here ("no Trellis statement gives
+cell-disjointness") was superseded by the sec. 7.2 search, which found it in `P4339_T1_PrecursorSupportGeometry`.
 
 **Scope caveat.** The hypothesis-form theorems apply to *Trellis's* `TileOdometer`; using them for our g_C needs
 reconcile item 4 below (sec. 4/6).
@@ -1030,7 +1027,7 @@ occurrence, and it matches the witness below.
 **What this changes for our chain (USES rows):**
 - **Row 13 (web):** closed in Lean (`L8Bridge.canonical_web`) for Trellis's g, every band circle.
 - **Row 12 (10.3 lower bound):** closed in Lean for k ∈ {2,3,4} (`L8Bridge.interior_lower_bound`). k ≥ 5 rests on
-  row 8.
+  row 8. *Update (sec. 7.3):* k ≤ 4 is proved, so row 12 holds for every k ≥ 2 (`interior_lower_bound_all`).
 - **Prop. 4.3 f-form and Lemma 10.5:** in Lean.
 - **Caveat on all of the above:** "locally checked only" until a CI job builds Trellis.
 
@@ -1092,11 +1089,38 @@ Findings:
 - **Diamond (k > 1): not found.** `P4120_T1_DiamondGeometry` gives k ≠ 3 and the k = 2 and k = 4 data, but no bound and
   no disjointness.
 
-**Status.** Row 8 stays ours for now.
-- A Lean proof of the k ≥ 5 exclusion along the route above needs:
-  - the normalization;
-  - Ford (direct);
-  - the general case (certificate + transfer + the planar lemma);
-  - Diamond, which has no Trellis input.
-- Diamond would still rest on our row 8, or on a direct DiamondTile argument.
-- Not attempted in this round.
+**Status (superseded by sec. 7.3).** The search above set the route; sec. 7.3 carries it out, including Diamond.
+
+### 7.3 k ≤ 4 at every interior point; row 12 for every k ≥ 2: **PROVED** (locally, `TrellisBridge/TrellisBridge/InteriorCount.lean`)
+
+Orchestrator task after 7a3991b. All theorems `[propext, Classical.choice, Quot.sound]` (`AxiomCheck.lean`), no `sorry`.
+Compiled locally against the pin (Lean v4.33.0, Mathlib db584cd); not in CI (workflow not approved).
+
+| theorem (`L8Bridge.`) | statement | from |
+|---|---|---|
+| `footprint_incident_cell`, `boundary_incident_cell` | a footprint (resp. boundary) vertex of a nonempty tile has one of its 4 incident cells in the tile | definitions of `FootprintVertices`, `BoundaryFootprintEdges` |
+| `interior_all_incident` | **planar lemma:** a footprint vertex not on the boundary has all 4 incident cells in the tile | `P3161_T2_IncidentBoundary` |
+| `diamond_cell_re` | every cell of `DiamondCellDomain m` has re in [-m, m-1] | definition |
+| `general_descent_count_le_one` | ordered general: x interior to `cert.P i s` ⇒ at most one parent has x on its boundary (only (0, !s) can) | planar lemma + disjointness clause of `P4339_T1_PrecursorSupportGeometry`; nonempty parents from `LatticeTileGridStructure` |
+| `general_count_le_four` | ordered general regime: k ≤ 4 | `BandOrderedGeneralLayout` (side conditions discharged by `BandTileSimultaneousInduction`, as in Trellis's proof of `BandOdometerInteriorTable`), occurrence ↔ parent transfer by `BandPrototileCentroidUnique`, `P4120_T1_GeneralDescent` |
+| `diamond_count_le_four` | Diamond regime (K > 1): k ≤ 4 | `P4194_T1_DiamondBoundaryLedger`: im ≠ m ⇒ k ≤ 1; on im = m, k = 0 / 2 / 4 for \|re\| ≤ m-3 / = m-2 / = m-1, and `diamond_cell_re` on the incident cells y, y-1 rules out \|re\| ≥ m |
+| `interior_count_le_four` | **every proper band tile, every interior footprint vertex: k ≤ 4** | `P4120_T1_RootNormalization` (k preserved); Ford: k = `FordBoundaryMultiplicity` = a filter of `Fin 4` (`P4120_T1_FordGeometry`) |
+| `interior_lower_bound_all` | **row 12, every k ≥ 2:** Lap g ≥ 3 - k - 1[cent] | `interior_count_le_four` + `interior_lower_bound` |
+| `lower_bound_transfer_all` | row 12, every k ≥ 2, for any g₁ extending a `TileOdometer` of C (c > 1) with the Λ_C-cocycle | as `lower_bound_transfer` (sec. 7.1) |
+
+**Diamond search (as asked):** files matching `*Diamond*{Geometry,Multiplicity,Boundary}*` at the pin are
+`DiamondOpposingBoundaryStarLocalization`, `DiamondTileGeometry`, `P4120_T1_DiamondGeometry`,
+`P4194_T1_DiamondBoundaryLedger`, `P4261_T2_DiamondBoundary`, `P4564_T2_DiamondGeometry`,
+`P5491_T1_DiamondParentBoundary`, `P5491_T1_DiamondRightBoundary`. `P4194_T1_DiamondBoundaryLedger` (used internally
+by `P4120_T1_DiamondGeometry`, whose statement drops its `k ≤ 1` and `k = 0` clauses) is the one needed; the others were
+not read. No direct DiamondTile argument and no use of our row 8 was needed.
+
+**Consequences.**
+- USES row 12 for Trellis's `TileOdometer`s holds for every k ≥ 2, with no input from our row 8 ("subtiles overlap only in
+  Q"). Row 8 is no longer needed for the k ≥ 5 exclusion on the Trellis side.
+- For our g_C the same holds through `lower_bound_transfer_all`, with the same scope caveat as sec. 7.1: our recursive
+  construction is identified with a `TileOdometer` to c = 1500 (checked), not for all c.
+- Row 8 as a statement about *cells* (all six occurrences disjoint except the (0,±) pair) is proved here only in the
+  ordered general regime (`P4339_T1_PrecursorSupportGeometry`). The count bound does not need it in the Ford or Diamond
+  regimes.
+
