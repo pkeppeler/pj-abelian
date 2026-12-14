@@ -1603,6 +1603,9 @@ New checks:
 * Sec17Checks.lean: compiles, with standard axioms only (Sec17Checks.out).
 * compare_l8.py, now with REF = 979ca23 and the Lambda pairs added: `ALL SAME-NAME STATEMENTS IDENTICAL`
   (compare_l8_sec17.log).
+* Provenance: compare_l8.log (secs. 15-16) was made by the 2ccd128 version of analysis/referee_31/compare_l8.py.
+  compare_l8_sec17.log is from the e2a5564 version, frozen as compare_l8_sec17.py. From now on each section gets its own script file
+  (compare_l8_secNN.py).
 
 ### 17.1 Priority 1: NOTES.md sec. 5 design sketch: NOT REVIEWED (blocked)
 
