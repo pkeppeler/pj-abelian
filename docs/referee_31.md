@@ -598,3 +598,114 @@ sec. 8.1 scan applies again: no remaining hypothesis quantifies over a whole pat
 
 Nit: the "Correction" paragraph in STATUS.md (l. 132) is inserted between rows of the cusp table. In rendered markdown
 it splits the table, so the last two rows ("the third arc", "fixes the cyclic order") render as stray text.
+
+## 10. L33 98b83f6: GraphSides (meets_inside_of_graph), Interface (concat_isArc), CuspWitness
+
+Object: L33 98b83f6589c7d1b372cfb0bc8ded236c7e676c0a (which includes 33bd209), files GraphSides.lean, Interface.lean,
+CuspWitness.lean. The later commits 0ab1d96 and e3a35aa change only STATUS.md. CuspSectors.lean is byte-identical to
+37067bb.
+
+**Build.** The three files compiled here on the 499bfb6 base with the 37067bb CuspSectors.lean: "Build completed
+successfully". `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for `CuspWitness.theta_cusp_hyps`,
+`theta_cusp_applies`, `isPreconnected_above`, `isPreconnected_below`, `meets_inside_of_graph` and `concat_isArc`
+(analysis/referee_31/l33_98b83f6_newfiles.log). CI run 49343895972 for 98b83f6 reports conclusion "cancelled"; I did
+not look for a later run.
+
+### 10.1 (a) `meets_inside_of_graph` (GraphSides.lean:96-103): satisfiable; faithful for one orientation only, FIX for the other
+
+**Statement.**
+* `J` is a Jordan curve.
+* f is continuous on (x₁, x₂) with values in (y₁, y₂).
+* `hgraph : J ∩ box = {z ∈ box | z.im = f z.re}`.
+* q in the box with `f q.re < q.im`.
+* `hray : ∀ z ∈ J, z.re = q.re → z.im < q.im` (the upward vertical ray from q misses J).
+* `hA`: A meets the part of the box with `z.im < f z.re`.
+
+Conclusion: A meets `inside J`.
+
+The proof builds the upward ray and applies `meets_inside_of_local_sides`. Its two preconnectedness hypotheses are
+now proved (`isPreconnected_above/below`, the image of a product of intervals under a continuous map). So the abstract
+"local sides" hypothesis is replaced by the concrete "J is the graph of f in a box". That is a real improvement: it
+is the form in which N 9.2 states the fact ("near x0, J_ab is the graph alone", N l. 683-684).
+
+**Hypotheses vs N 9.2.**
+* `hgraph`: near any seam point of S([a, b]) other than S(a), S(b) (in particular at S(m), see N3 in sec. 4), the
+  Gammas are at positive distance and the seam is a 1-Lipschitz graph (Theorem 1). A box of half-width w and
+  half-height > w + ε about that point meets J_ab exactly in the graph. Implied.
+* `hray`: "above the graph there are no P-side points" plus J_ab ⊆ closed P side (N l. 681-683). Implied.
+* `hA`: "A1 and A2 leave S(m) into the P side" (N l. 686). Implied.
+
+**Orientation (FIX).** N 9.2 says: "Take p just below a seam point S(c) ... and q far above it ... above the graph
+there are no P-side points", with the P side {η > f(ξ)} (N l. 668). So in NOTES' picture "above" is *smaller* η: η
+increases downward, as in "Below it is B = [0, 1/2] × [h, 3/4]", N l. 878. In the coordinates of `lemmaG_Q`
+(`Q = Icc 0 (1/2) ×ℂ Icc 0 (3/4)`, so `re = ξ`, `im = η`):
+* **P side:** A1, A2 are on the side `im > f` and q on the side `im < f`, with the ray going toward decreasing `im`.
+  That is the mirror image of the Lean statement, which needs `q.im > f q.re`, an increasing-`im` ray, and A with
+  `im < f`. `meets_inside_of_graph` does not apply as stated.
+* **Y side** ("the same with the vertical segment going downward", N l. 695): the cuts lie in {η < f} and the ray goes
+  toward increasing η. That matches the Lean statement.
+
+Lemma T is abstract, so one could run the P side in coordinates z = ξ - iη. But combining its output with Lemma G's
+(which fixes `re = ξ, im = η` in `lemmaG_Q`) then needs `inside (conj '' K) = conj '' inside K`, and L33 has no such
+lemma. **Fix:** add the mirrored statement (q below the graph, downward ray, A above), or a conjugation-transport
+lemma for `inside`. Both are short: conj is an isometry, so it maps the complementary components of K to those of
+conj '' K and preserves boundedness. STATUS.md l. 397's gloss "above the graph there are no P-side points" ↦ "every
+point of J with the same real part as q lies below q" silently reverses NOTES' orientation for the P side and should
+say which side it covers.
+
+**Satisfiable: machine-checked.** analysis/referee_31/GraphWitness.lean proves `R31.graph_witness` by applying
+`L33.meets_inside_of_graph` to the STATUS witness, with every hypothesis discharged in Lean:
+* J = `Metric.sphere 0 1` (Jordan by TauCeti `isJordanCurve_sphere`);
+* box (-1/2, 1/2) × (1/2, 3/2), f x = √(1 - x²) (`hgraph` proved as a set equality);
+* q = 6/5 i; A = {4/5 i}.
+
+Result: exit 0, `[propext, Classical.choice, Quot.sound]` (GraphWitness.out). STATUS's witness uses A = [0, 0.9i];
+that is also fine.
+
+### 10.2 (b) `concat_isArc` (Interface.lean): the interface is real
+
+`concat_isArc {p : ℕ → ℂ} {γ : ∀ n, Path (p n) (p (n + 1))} {q : ℂ} (hinj) (hcons) (hfar) (hdiam) (hp) (hq) :
+IsArc (insert q (⋃ n, range (γ n))) (p 0) q`.
+* The six hypotheses are textually those of `concat_arc` (Concat.lean:249-254), specialised from a metric space X to
+  ℂ. That is the only space the plane graphs use, so nothing is added or dropped.
+* The conclusion is `IsArc E x y` with E the chain set, x = p 0 (the first contact z_xy) and y = q (S(x) or the wall
+  touch). That is the form of `PlaneGraph.arc i : IsArc (E i) (v (src i)) (v (tgt i))`.
+* Chains oriented the other way in the graphs (A1 = E6: S(m) → z_am in LemmaT; E8, E9 in LemmaGStep) need
+  `IsArc.symm`, which exists (IsArc.lean:33).
+* If an edge is defined as NOTES' closure of the union (N l. 544), `concat_arc`'s third conjunct
+  (closure = insert q ⋃) rewrites it. `concat_isArc` drops that conjunct, so a user with that definition calls
+  `concat_arc` once.
+
+Verdict: the C1 hypotheses are exactly the interface's hypotheses, and the output is the `G.arc` form.
+
+### 10.3 (c) `CuspWitness.theta_cusp_hyps` against `theta_cusp` at 37067bb: complete
+
+* **`theta_cusp_applies` settles it.** It is proved by `exact theta_cusp (β := 0) (β₃ := Real.pi) h₁ h₂ hc h₁₂ h₁c
+  h₂c hin d₁ d₂ d n₁ n₁ n e₁ e₁ e s₁ s₂ o1 o2`, using the components of `theta_cusp_hyps`. Because it applies
+  `L33.theta_cusp` itself, Lean checks that every binder of `theta_cusp` is supplied at the right type, so no hypothesis
+  can have been dropped or weakened. It compiles here (10, Build), and its `#check` (in the log) shows the instantiated
+  conclusion.
+* **Conjunct-by-conjunct reading against CuspSectors.lean:471-482 at 37067bb.** Instance: a = 0, b = -1, c₁ = arc 1,
+  c₂ = arc (-1), c = seg 0 (-1), v₁ = v₂ = 4, v₃ = -1, β = 0, β₃ = π.
+  - Injectivity: 3 conjuncts.
+  - Pairwise intersections = {0, -1} = {a, b}: 3.
+  - `hin`, witnessed by -1/2 ∈ inside via an explicit bounded open S with frontier ⊆ c₁ ∪ c₂.
+  - `C1Start` with 4, 4, -1. The parabola is traversed on [0, 1/4] at speed 4, so `extend` has derivative 4 at 0.
+  - `v ≠ 0` for 4 and -1. `n₁` is used twice, legitimately, since v₁ = v₂.
+  - `e₁` at angle 0, also used twice; `e` at angle π.
+  - s₁, s₂ with ρ = 1/2 and `Im((z - 0)/4)` of the right sign.
+  - `0 < π < 0 + 2π`.
+
+  Nothing is missing.
+* Note: the Lean instance has b = -1 and the parabola ending at 1 ± i. That differs from STATUS's hand witness
+  (b = -4, sec. 9.1), and it does not need to match.
+
+### 10.4 Summary
+
+| item | verdict |
+|---|---|
+| (a) `meets_inside_of_graph`: hypotheses implied by N 9.2 | yes |
+| (a) satisfiable | yes, Lean instance `R31.graph_witness` |
+| (a) faithful to N 9.2's use | **FAITHFUL WITH FIX**: Y side as stated; P side (in `lemmaG_Q`'s coordinates) needs the mirrored statement or a conj-transport lemma for `inside` |
+| (b) `concat_isArc` | **FAITHFUL**: exactly the C1 hypotheses, output is the `G.arc` form |
+| (c) `theta_cusp_hyps` / `theta_cusp_applies` | **complete**: `theta_cusp` applied to it in Lean, no hypothesis dropped or weakened |
