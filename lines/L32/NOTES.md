@@ -596,6 +596,9 @@ Other: 18 Hessians, 19,564 cells (0.110%).
 
 ### 9.4 Circle Hessians missing from annals_odo (pre-registered: addendum A, 6075d27) (`missing_circles.py`, log `missing_circles.log`)
 
+Run from `lines/L32` on a clean checkout: `python3 missing_circles.py ../L29/data ../L23` (gencat is read from
+`../L29/results/gencat_7801.txt`; optional 3rd argument overrides it). Log reproduced byte-identically this way.
+
 L29's `gencat_7801.txt` lists 6 (not 9): curvatures 36, 48, 50, 60, 78, 102, with 708 to 1,183 cells each, 5,645 cells
 in total.
 
@@ -728,6 +731,9 @@ P(A) under translation and the 8 symmetries, on every patch of the class.
   in the held-out set; the majority rule is untested on them.
 
 ### 10.5 Internally-tangent family: the 6 missing circles and the 57/2 Hessian (`construct_missing.py`)
+
+Run from `lines/L32`: `python3 construct_missing.py ../L29/data` (gencat from `../L29/results/gencat_7801.txt`;
+optional 2nd argument overrides it). Log reproduced byte-identically from a clean layout.
 
 - 6/6 missing circles at 7801 are in P(A) (single patch each): (1, 49/48, -7/4) |P| = 2, (1, 37/36, -1/3) |P| = 2,
   (1, 51/50, -12/5), (1/51, 203/102, -22/51), (33/26, 29/39, -19/13), (2/3, 27/20, -1/2), each |P| = 1.
