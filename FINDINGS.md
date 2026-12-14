@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 19:29Z (L33 979ca23 merged at 118f74f; modelling package in progress)
+- CI lean-l33 49368366081 on 979ca23 passed: 441 declared, 194 listed, standard axioms only. R30 sec. 17 had checked the batch.
+- README: the left-wall (G3) copies and (B1) are now stated as in Lean.
+- Modelling package, local at L33 and not yet pushed:
+  - Steps 1-3 (803cdbe): chain_isArc (A.6 as a theorem), gapGraph as a PlaneGraph, gap_hL/hR/hstruct/hseam, and cover_limit_pkg (Lemma T (iv) for the built graphs). These rest on three named inputs: FillLPS (c), FillPairs (b) and SeamInput (a).
+  - Sign wiring (4bb9bbb): hfillD_Y_split/hfillD_Y_node. The fill step now splits on the proved sign, and A.4 is needed only in the parent-cusp branch.
+  - Step 4, the Lemma G assembly, was re-estimated at 500-700 lines (was about 150). The new cross-family and cross-unit pair facts become separate (b) inputs, each with its source.
+
 ## 2026-12-14 19:11Z (R30 sec. 17 on L33 979ca23, merged; rerun rr145; design-review decision)
 - R30 sec. 17 (e2a5564), scope L33 979ca23. CI 49368366081 is still in progress.
   - Lambda.lean (the sign input) is identical to L8: 13/13, plus 6/6 corner constants.

@@ -60,7 +60,8 @@ five kinds of support (details in [Proof status](#proof-status)):
   corner balls of Lemma G, from named inputs (the scaling bounds, the structural description of each step, and that
   chains lie in their hexagons). R30 checked these inputs against the hand proof and against the real configuration (for the wall
   chains, numerically to depth 40 of the wall tree).
-  The left-wall copies follow by mirror symmetry; they are written and under check.
+  The left-wall copies follow by mirror symmetry and are in Lean too, as is the wall strip bound (B1) of the hand
+  proof, which was an input before.
 
   A referee session (R30, `docs/referee_31.md`) checked each statement against the hand proof. Three steps take a
   different route from the hand proof, and R30 judged all three valid. R30 also found an explicit instance satisfying
