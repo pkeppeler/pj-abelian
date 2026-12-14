@@ -71,3 +71,9 @@ import L33Topology
 #print axioms L33.isPreconnected_below
 #print axioms L33.meets_inside_of_graph
 #print axioms L33.concat_isArc
+-- L10 Theorem 1 (a), (b) finite depth, re-proved from L8 SeamCurve.lean; Lemma T (iv) from per-node (G3)
+#print axioms L33.Seam.seam_bounds
+#print axioms L33.Seam.node_bounds
+#print axioms L33.Seam.kap_nonneg
+#print axioms L33.Seam.kap_lt_one
+#print axioms L33.LemmaTIter.cover_limit_G3

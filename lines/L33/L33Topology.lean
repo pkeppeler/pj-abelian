@@ -19,3 +19,5 @@ import L33Topology.PatchClosures
 import L33Topology.CuspWitness
 import L33Topology.GraphSides
 import L33Topology.Interface
+import L33Topology.Seam
+import L33Topology.UniformRadius

@@ -266,7 +266,7 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 |---|---|---|---|
 | `hG` (C2 hypotheses at every node) | (iii) at every node | as for `lemmaT` | = |
 | `hL`, `hR` | child gap boundaries are J_am, J_mb | definition of G(a,m), G(m,b) | **added** bookkeeping |
-| `hball`, `hε` | (G3) at depth d | N 7.4 (G3), 8.2, plus the derivation below | **stronger**: one radius `ε d` for all nodes of depth `d`, uniformly. NOTES states (G3) per node. Derived by hand below (referee R30 F2); not in Lean |
+| `hball`, `hε` (in `cover_limit`) | (G3) at depth d | N 7.4 (G3), 8.2 | **stronger** (uniform per depth). Superseded by `cover_limit_G3`, whose hypothesis `hG3` is NOTES' per-node (G3): `J_σ ⊆ closedBall (c σ) (C (dX_σ + dY_σ))`, with the increments of L10's tree (`Seam.sbNode`) | `hG3`: **=** |
 | `hseam` (each gap curve meets the root seam S([a,b])) | S(a_σ) ∈ J_σ | definition of J_σ | **added** (implicit in NOTES) |
 
 ### Places where a hypothesis was added that NOTES does not state
@@ -278,7 +278,7 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 5. Lemma T (iv): `hL`/`hR` (bookkeeping) and `hseam` (each gap boundary contains a seam point).
 6. C3 `three_sectors` (the general form only): the face properties, discharged for theta-curves by `theta_faces`.
 
-One Lean hypothesis is stronger than its hand counterpart: `hball` in `LemmaTIter.cover_limit` (one radius per depth). It is derived by hand in the section on the uniform depth radius below (referee R30, F2). All other rows are "=", "weaker" or "added". The "meets" placements (`hA1`, `hA2`, `hfillD`, `hband`,
+One Lean hypothesis was stronger than its hand counterpart: `hball` in `LemmaTIter.cover_limit` (one radius per depth). It is now derived in Lean (`LemmaTIter.cover_limit_G3`) from NOTES' per-node (G3) and L10 Thm 1 (b) (`Seam.node_bounds`), so the top theorem to cite is `cover_limit_G3`, whose hypotheses are all "=", "weaker" or "added". All other rows are "=", "weaker" or "added". The "meets" placements (`hA1`, `hA2`, `hfillD`, `hband`,
 `hseam`, `hY0`, `hP0`, `ha`, `hb`, `hc`) are weaker than the NOTES "lies inside" claims; Lean derives the full
 placement from them.
 
@@ -403,3 +403,28 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
   `f(x) = √(1 - x²)`, `q = 1.2i`, `A = [0, 0.9i]`.
 - `L33.concat_isArc` (Interface.lean): the C1 hypotheses give `IsArc (insert q (⋃ n, range (γ n))) (p 0) q`. This is
   exactly the edge form `G.arc i` used for the chains in `LemmaT`, `LemmaGStep` and `LemmaGInit`.
+
+## Lemma T (iv) with per-node (G3) (`UniformRadius.lean`, `Seam.lean`)
+
+- `L33.Seam.seam_bounds`, `Seam.sbStep`, `Seam.sbNode`, `Seam.node_bounds`, with defs `Kt`, `sX`, `sY`, `kap`:
+  **re-proved from L8** `lines/L8/SandpileL8/SeamCurve.lean`. They are L10 Thm 1 (a) and Thm 1 (b) at finite depth.
+  Names and statements are identical to L8's theorems of the same names; L8's proofs compile at L33's pin with only
+  lint fixes (`omit hr in` for `Kt_pos`, `ite_true`/`ite_false`).
+- `Seam.kap_nonneg`, `Seam.kap_lt_one`: `0 ≤ κ < 1` for `t > 1` (new).
+- **`LemmaTIter.cover_limit_G3`**: the conclusion of `cover_limit` (open root gap = union of all cells).
+  - Hypothesis `hG3`, NOTES' (G3) per node: `J_σ ⊆ closedBall (c σ) (C (dX_σ + dY_σ))`, with `(dX_σ, dY_σ)` the
+    increments of L10's tree at `σ` (`sbNode t σ.reverse (r₀, x₀, y₀)`; `σ.reverse` because L33's children are `b :: σ`
+    while `sbNode` reads the path from the root). NOTES' constant is `C = 6.51` for the subtree, plus `1` for the seam
+    piece (STATUS F2 derivation, step 3).
+  - The uniform radius is derived: `ε d = C κ^d (x₀ + y₀) → 0`.
+  - (G3) itself stays the hand input (N 7.4 l. 538, N 8.2).
+- **Witness** (hand): the similar-triangle tree.
+  - Root: the triangle `(S(a), S(b), z_ab)` with base on the real axis.
+  - At node `σ` with ratio `s = sX(r_σ, t)`: `S(m) = S(a) + s (S(b) - S(a))`, `z_am = S(a) + s (z_ab - S(a))`,
+    `z_mb = S(b) + (1 - s)(z_ab - S(b))`, all nine edges straight.
+  - The children are the triangles `(S(a), S(m), z_am)` and `(S(m), S(b), z_mb)`, similar to the parent with ratios
+    `s` and `1 - s`. So `hL`, `hR` hold: Γ, α are collinear subdivisions.
+  - The C2 hypotheses hold as in the `lemmaT` witness (convex position).
+  - `J_σ` is similar to the root with ratio `dX_σ / x₀` (the base lengths follow the X increments). So `hG3` holds with
+    `C = diam(root) / x₀` and `c σ = S(a_σ)`.
+  - `hseam`: each base lies on the real axis, the root seam.

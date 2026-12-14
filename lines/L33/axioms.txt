@@ -53,3 +53,8 @@
 'L33.isPreconnected_below' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.meets_inside_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.concat_isArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Seam.seam_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Seam.node_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Seam.kap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Seam.kap_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.cover_limit_G3' depends on axioms: [propext, Classical.choice, Quot.sound]
