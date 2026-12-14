@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 10:44Z (L31 e8f728d, merged): local-window route NEGATIVE: thin vs fat is not decided locally
+
+- Exact window solves (cstrip) around (xc, b), columns xc-R..xc-1 by rows b-R..b+R, axis side fixed by the candidate column, outer frame either A = v_inf or B = v_inf plus the axis trapezoid carried sideways. Control C (frame = u) reproduces u exactly at every R.
+- Frame A always gives the double deficit row (thin), frame B always the single (fat). A is wrong for 1268 at every R up to 200 (the largest b allows); B is wrong for 2254 at every R up to 400. No frame computed without u matches all three widths at any R.
+- Reading: the answer is set by u - v on the window's frame, i.e. how far off the axis the candidate's excess survives, which depends on the whole fill. **Evidence that thin vs fat is non-local, for these frames; not a proof that no local rule exists.** Nothing was pre-registered (step 1 never matched).
+
 ## 2026-12-14 10:41Z (L31 00cf183, merged): roof vs plateau in deficit-row terms
 
 - [measured; W = 1716 and 2254 thin, 1268 fat; two off-axis columns each] Inside v's Y0 region, v has dyy = 2 on rows b onward; u has dyy (1, 1) on rows (b, b+1) when thin and (1, 2) when fat. Thin = a double deficit line off the axis, fat = a single one.
