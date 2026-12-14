@@ -327,21 +327,16 @@ hypotheses, here is a concrete instance with every hypothesis checked by hand. A
 would need explicit piecewise C¹ paths and a proof that a point lies inside a non-convex Jordan curve (local sides plus
 an unbounded ray). I estimate several hundred lines, so these are hand instances.
 
-**`theta_cusp` / `cusp_sectors`** (`a = 0`, `b = -4`, `β = 0`, `β₃ = π`):
-- `c₁`: `t ↦ t + i t²` on `[0, 1]` (from `0` to `1 + i`), then segments `1 + i → 1 + 2i → -4 + 2i → -4`.
-- `c₂ = conj ∘ c₁` (from `0` to `-4`).
-- `c`: the segment `0 → -4`.
-- Injective: each piece is injective, consecutive pieces meet only at the junction, and non-consecutive pieces are
-  disjoint (the parabola piece has `0 ≤ Re ≤ 1`, `Im ≤ 1`).
-- Pairwise intersections `= {0, -4}`: `c₁ \ {0, -4}` lies in `Im > 0`, `c₂ \ {0, -4}` in `Im < 0`, and `c` on the real
-  axis.
-- `C1Start`: `c₁'(0) = 1`, and the derivative `1 + 2it` is continuous at `0`; likewise `c₂`, `c` (`c'(0) = -4`).
-- `v₁ = v₂ = 1 = e^{i0}`, `v₃ = -4 = 4e^{iπ}`, so `0 < π < 2π`.
-- `s₁`, `s₂` with `ρ = 1/2`: points of `c₁` within `1/2` of `0` are on the parabola with `t > 0`, `Im = t² > 0`; mirror
-  for `c₂`.
-- `hin`: `-2 ∈ c`, and `-2` is inside `c₁ ∪ c₂`. The upward ray from `-2` meets `c₁ ∪ c₂` once, crossing transversally
-  at `-2 + 2i`; by `local_sides` plus that ray (unbounded beyond), the points just below `-2 + 2i` are inside, and the
-  segment from there down to `-2` misses the curve.
+**`theta_cusp` / `cusp_sectors`: Lean witness** (CuspWitness.lean, `L33.CuspWitness.theta_cusp_hyps` and
+`theta_cusp_applies`, both in AxiomCheck). Instance: `a = 0`, `b = -1`.
+- `c₁ = arc 1`: the parabola `s ↦ s + s² i` from `0` to `1 + i`, then segments `1 + i → -1 + i → -1`.
+- `c₂ = arc (-1)`: the mirror image.
+- `c`: the segment `0 → -1`.
+- Tangents `v₁ = v₂ = 4` (angle `0`; the parabola runs at speed 4 on `[0, 1/4]`) and `v₃ = -1` (angle `π`); `ρ = 1/2`.
+- Insideness of `-1/2` comes from the explicit open region `S = {-1 < re, |im| < 1, re·|re| < |im|}`: it is bounded,
+  its frontier lies in `c₁ ∪ c₂`, and TauCeti's `subset_filledHull_of_frontier_subset` applies.
+- `theta_cusp_hyps` proves every hypothesis of `theta_cusp` for this instance. `theta_cusp_applies` is `theta_cusp`
+  applied to it, so the statement is not vacuous.
 
 **`theta_sectors_A`/`_B`, `three_sectors`, `theta_curve_inside_cases`, `crosscut_split`**:
 - `c₁`: upper semicircle of `|z - 1| = 1` from `0` to `2`, tangent `i` (angle `π/2`).

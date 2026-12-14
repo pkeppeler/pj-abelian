@@ -63,3 +63,6 @@ import L33Topology
 #print axioms L33.LemmaTIter.patch_closures_inter
 #print axioms L33.LemmaTIter.patch_closures_inter_subset
 #print axioms L33.LemmaTIter.fill_closures_inter
+-- satisfiability witness for theta_cusp
+#print axioms L33.CuspWitness.theta_cusp_hyps
+#print axioms L33.CuspWitness.theta_cusp_applies
