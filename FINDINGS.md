@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 14:43Z (L33 af58898, merged d9b3803): Lean topology base chosen; theta-curve theorem and C1 proved
+- Base: TauCeti @36c3a6a (Lean v4.37.0-rc2, Mathlib a7bad5ae), a pinned lake dependency, nothing vendored.
+  At that commit TauCeti already proves the crosscut decomposition for general injective crosscuts of a
+  bounded Jordan domain (`Path.IsCrosscut.disjoint_and_union_filledHull_sdiff` and three companions), so the
+  planned ~380-line HOL Light port is not needed. The librarian's FORMALIZATIONS survey listed only
+  Janiszewski/JCT for TauCeti and missed this.
+- Proved (9 top theorems in lines/L33/AxiomCheck.lean, L33's report: standard axioms only, 0 escape hatches):
+  `L33.theta_curve_inside_cases` (HOL Light SPLIT_INSIDE_SIMPLE_CLOSED_CURVE in the same shape, proved via
+  TauCeti rather than ported), `L33.crosscut_split` (an arc across a Jordan domain splits it into two Jordan
+  domains, "exactly two" as components), `L33.concat_arc` (C1 = Lemma T (i), in any metric space), and the
+  local-sides tools for C2/C4.
+- Note from L33: C1 needs p_n -> q as its own hypothesis; "diameters -> 0" alone does not give it. NOTES 7.4
+  gets it from (G3)'s localisation at S(x), so nothing changes in the argument, but the Lean statement carries
+  it explicitly.
+- Build: TauCeti's Mathlib cache is not reachable from the sandbox, so L33 built from source (10900 jobs,
+  53 min, 0 errors). New CI workflow .github/workflows/lean-l33.yml (pins checked, declared-vs-listed,
+  escape-hatch scan, `lake exe cache get`, build, transitive axiom check). Whether the cache works on GitHub
+  runners is checked by its first run, not assumed.
+- Still open in L33: C2 (Lemma T (ii)-(iii)), C3 (three C^1 arcs at a vertex), C4 (Lemma G).
+
 ## 2026-12-14 14:32Z (librarian 64f84ba): equivalent-form search finds nothing more
 
 The librarian searched every constant in equivalent forms (reciprocals, 1 - x, rescaled and monic polynomials, the
