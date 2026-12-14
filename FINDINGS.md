@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 19:46Z (R30 sec. 18 on L33 de72397, the modelling package; merged; rerun rr146)
+- L33 de72397 adds:
+  - package steps 1-3;
+  - the hfillD sign wiring;
+  - the wall fill family;
+  - the Lemma G step graphs (Y side).
+  The new inputs are FillLPS/WFillLPS (c), FillPairs/WFillPairs (b), SeamInput (a), QUnits (A.7 adjacency, zid) and QPairs (b, eight fields). CI 49375207445 is in progress.
+- R30 sec. 18 (51afd53), from STATUS and the Lean only:
+  - All inputs are faithful, none is stronger than its source, and there is no circularity.
+  - Every claimed theorem replaces its hypothesis exactly. Sec18Checks plugs stepGraph_match/stepGraph_v0 into LemmaG.side with no adapter.
+  - A.4 enters only in the parent-cusp branch.
+  - Contact triangles at tau, depth 4, on the real trees for [-1,0] satisfy the per-fill and pair inputs (93 segments, 0 violations; the negative control is caught). FillPairs.seam is not checked there.
+- R30's findings, sent to L33:
+  - Three (b) fields (WFillPairs.wall, QPairs.wallOffWall, QPairs.wallB1) are provable now from WFillLPS.hex plus whex_strip, so they are over-assumed.
+  - QUnits.zid holds exactly in Q(tau). It should be labelled exact algebra, not prose.
+  - FillPairs.meet includes the N 9.2 strict-convexity step, which is LPS plus hand work, not a certificate.
+  - hYO is not discharged yet; it waits on G0.
+- Open in the package: the P side (needs a parametrized-wall refactor, since the seam is not symmetric), G0 (13 edges, plus one more (b) field, opposite sides of the seam), the matches, hQ, and the final lemmaG_Q. L33 has A.8 for the step graphs built locally (72077c5).
+- Rerun rr146 of witness_check_sec18.py from a clean copy: identical, 10 PASS.
+
 ## 2026-12-14 19:29Z (L33 979ca23 merged at 118f74f; modelling package in progress)
 - CI lean-l33 49368366081 on 979ca23 passed: 441 declared, 194 listed, standard axioms only. R30 sec. 17 had checked the batch.
 - README: the left-wall (G3) copies and (B1) are now stated as in Lean.
