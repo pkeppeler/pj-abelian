@@ -61,11 +61,26 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
 |---|---|---|---|---|---|
 | 1036 | (194, 0, 706) | 2 | 202 | 2 (1): 200 + 2 centre-column cells | no |
 | 1060 | (198, 0, 723); also (199, 0, 722), h = 3 | 2 | see log | 1 | yes (both) |
-| 1098 | see log | 2 | 238 | 1 | yes |
-| 1190 | (223, 0, 811) | 2 | 114 | 2 (2) | no |
+| 1098 | (206, 0, 748) | 2 | 238 | 1 | yes |
+| 1190 | (223, 0, 811) | 2 | 114 | 2 (2): 112 + 2 cells | no |
 | 1192 | (224, 0, 812) | 2 | 290 | 1 | yes |
 
-* Outcome: H_thin FAILS (2 of 5 thin widths are multi-patch). At W = 1190 both patches hold >= 1% of B, so that
-  failure is not confined to the centre columns.
+* Outcome: H_thin FAILS (2 of 5 thin widths are multi-patch by the pre-registered owner-label count).
+  (An earlier note here said both W = 1190 patches hold a real share; that was a misreading: the split is 112 + 2
+  cells, and 2/114 = 1.75% passes the 1% filter.)
 * Budget note: hs.c `scale` takes about 2 s per width (certified), so the 4 h hs.c budget never bound; the run
-  covered the first 9 widths of the fixed order. The fat cases there have h in 19..23 and above (see log).
+  covered the first 9 widths of the fixed order. The fat cases there have h = 19, 23, 19.
+
+## Measurement defect found after the run (`axischeck.py`, logs/axischeck.log) [cert at W = 1036, 1190]
+
+* Both multi-patch verdicts are labelling artefacts of the segmentation, not second pieces:
+  - W = 1036: B = 202 cells, owners 200 (Hessian (-1, 2, 0)) + 2 (Hessian (0, 1, 0)). The (-1, 2, 0) patch's exact
+    formula holds on all 202 cells; the 2 cells (row 196, columns 518..519) also fit the (0, 1, 0) formula. They
+    are tie cells on a kink line, given to the first (largest) patch whose formula fits.
+  - W = 1190: B = 114 cells, owners 112 + 2, same Hessians; the (-1, 2, 0) formula holds on all 114.
+  - The segmenter does not otherwise split the centre columns: at W = 1000, 1060, 1500, 2008, in 657..1242 rows each
+    where columns W/2 - 1 and W/2 + 2 share a patch, the centre columns never carry another label.
+* Defect in the pre-registered criterion: it counted owner labels, and a tie cell belongs to every patch whose
+  formula fits it. With "one patch's exact formula holds on every cell of B" all 5 thin events here are single-piece.
+* The recorded outcome stays FAIL. A re-test with the exact-fit criterion needs a new pre-registration and widths not
+  yet examined (the first 9 widths of logs/hthin2_order.txt are used).

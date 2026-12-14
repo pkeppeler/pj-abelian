@@ -7,3 +7,11 @@ W=1036: owner of the 2 cells [1, 1]; owner of the 200-cell part (e.g. (195,540))
   row 196, columns 500..539: patch 6 formula holds ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
 W=1000: rows where columns W/2-1 and W/2+2 share a patch: 657; of these, centre columns owned by another label: 0; and there the neighbours' formula fits the centre cells exactly: 0
 W=1060: rows where columns W/2-1 and W/2+2 share a patch: 675; of these, centre columns owned by another label: 0; and there the neighbours' formula fits the centre cells exactly: 0
+W=1500: rows where columns W/2-1 and W/2+2 share a patch: 874; of these, centre columns owned by another label: 0; and there the neighbours' formula fits the centre cells exactly: 0
+W=2008: rows where columns W/2-1 and W/2+2 share a patch: 1242; of these, centre columns owned by another label: 0; and there the neighbours' formula fits the centre cells exactly: 0
+W=1036 (194, 0, 706): h = 2, B = 202 cells; owners {1: 2, 6: 200}
+  patch 1 Hessian ('0', '1', '0'): its formula holds on 4/202 cells of B; fails at e.g. [(195, 469), (195, 470), (195, 471), (195, 472)]
+  patch 6 Hessian ('-1', '2', '0'): its formula holds on 202/202 cells of B (ALL)
+W=1190 (223, 0, 811): h = 2, B = 114 cells; owners {3: 2, 4: 112}
+  patch 3 Hessian ('0', '1', '0'): its formula holds on 4/114 cells of B; fails at e.g. [(224, 568), (224, 569), (224, 570), (224, 571)]
+  patch 4 Hessian ('-1', '2', '0'): its formula holds on 114/114 cells of B (ALL)
