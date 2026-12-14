@@ -158,3 +158,23 @@ W=7801 U* from lines/L1/data/w7801_h11702.q.2bit.xz
   W=7801 tangency id=913 A=(19/11,3/11,-6/11) cells=364 deep=113 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
   W=7801 tangency id=907 A=(1,1,-22/9) cells=329 deep=94 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
 W=7801 tangency: 102 patches; constructible 101; U*-u'' != 0 somewhere: 2; only at dist 1: 1; at dist >= 2: 1; identical: 99; not constructible / too thin: 0 / 1
+  W=7801 circle id=7 A=(5/4,1,-1/2) cells=328686 deep=319958 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=10 A=(1/4,2,-1/2) cells=261605 deep=252943 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=11 A=(2,1/4,-1/2) cells=256221 deep=246007 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=13 A=(2,1/4,-1/2) cells=254518 deep=243410 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=12 A=(2,1/4,-1/2) cells=254360 deep=244175 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=15 A=(10/9,1,-2/3) cells=131074 deep=125548 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=16 A=(7/4,1/3,-1/2) cells=116839 deep=111826 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=17 A=(1/4,2,-3/2) cells=110433 deep=104870 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=18 A=(1/3,7/4,-1/2) cells=93344 deep=87708 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 circle id=21 A=(58/33,3/11,-5/11) cells=88194 deep=82314 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+W=7801 circle: 10 patches; constructible 10; U*-u'' != 0 somewhere: 0; only at dist 1: 0; at dist >= 2: 0; identical: 10; not constructible / too thin: 0 / 0
+  (M) W=7801 id=668 shifted by (1,0): not constructible -> True
+  (M) W=7801 id=662 shifted by (1,0): not constructible -> True
+  (M) W=7801 id=500 shifted by (1,0): not constructible -> True
+  (M) W=7801 id=446 shifted by (1,0): not constructible -> True
+  (M) W=7801 id=548 shifted by (1,0): not constructible -> True
+(C) known failures 936, 916 nonzero at dist >= 2: False ; (M) mutant fits fail: True
+# GATES FAIL
+# W=4800 tangency: 0/38 with U*-u'' != 0 (0%) -> S special
+# W=7801 tangency: 2/102 with U*-u'' != 0 (2%) -> S special
