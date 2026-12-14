@@ -63,7 +63,7 @@ if START == "cert":
     un0, _, _, rounds, lowered, o = burn(Sy0, o, repair=True)
     assert burn(Sy0, o)[0] == 0          # recurrent => o <= U* (Lemma C): a proved lower bound
     lb = o
-    cert_info = dict(repair_rounds=rounds, repair_lowered=lowered, initially_unburnt=un0, cert_seconds=round(time.time() - tc, 1))
+    cert_info = dict(repair_rounds=rounds, repair_lowered=lowered, final_unburnt=un0, cert_seconds=round(time.time() - tc, 1))
 t1 = time.time()
 print(json.dumps(dict(stage="start ready", cert=cert_info, seconds=round(time.time() - t0, 1))), flush=True)
 k, g, it = Sy.solve_c(Sy.kmax(lb), lb, kernel=KERNEL)
@@ -82,7 +82,7 @@ res = dict(W=W, H=H, kernel=KERNEL, wall_seconds=round(time.time() - t0, 1), rul
            pieces_over_1e9_pairs=st["pieces_over_1e9_pairs"], maxpairs_cap=10 ** 10, versions=int(Sy.nv), pairs=Sy.npairs, dom_cells=int(dom.sum()),
            free_frac=round(float(Sy.R.mean()), 4), pops=int(it), solve_seconds=round(t_solve, 1), catalogue_seconds=round(t_cat, 1),
            identity_source=src,
-           preppeel_wrong_cells=int((G != Uf).sum()), prepeel_max_excess=int((G - Uf).max()), prepeel_min_excess=int((G - Uf).min()),
+           prepeel_wrong_cells=int((G != Uf).sum()), prepeel_max_excess=int((G - Uf).max()), prepeel_min_excess=int((G - Uf).min()),
            start_gap_mean=round(float((Uf - lb).mean()), 1), start_gap_max=int((Uf - lb).max()),
            peel_rounds=prounds, peel_cells_lowered=plowered, postpeel_wrong_cells=int((G2 != Uf).sum()))
 print(json.dumps(res))
