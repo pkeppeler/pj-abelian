@@ -19,6 +19,28 @@ import L36StepD
 -- A5 Lemma B1 (L9 NOTES 4.12)
 #print axioms L36.lemmaB1
 #print axioms L36.lemmaB1_continuousOn
+-- A6 corner rays (PROOF.md 4.5 step 2)
+#print axioms L36.ray_bound
+#print axioms L36.integral_one_sub_log_le
+#print axioms L36.ray_bound_log
+-- B0 second-order condition (L9 NOTES 4.1)
+#print axioms L36.hess_nonpos_of_isLocalMax
+-- C2 seam graph, L10 Thm 1 (b)-(d); L33 SeamInput
+#print axioms L36.SeamGraph.comonoX
+#print axioms L36.SeamGraph.comonoY
+#print axioms L36.SeamGraph.Xh_pt
+#print axioms L36.SeamGraph.Xh_bracket
+#print axioms L36.SeamGraph.descendR
+#print axioms L36.SeamGraph.descendL
+#print axioms L36.SeamGraph.shrink
+#print axioms L36.SeamGraph.Xh_continuousOn
+#print axioms L36.SeamGraph.seamF_continuousOn
+#print axioms L36.SeamGraph.seamF_pt
+#print axioms L36.SeamGraph.seam_XY_bracket
+#print axioms L36.SeamGraph.Yh_le_pt
+#print axioms L36.SeamGraph.Yh_mono
+#print axioms L36.SeamGraph.seamF_lipschitz
+#print axioms L36.SeamGraph.seamInput_fields
 -- L8 port (lines/L8/SandpileL8 at v4.21, re-checked at this pin; names and statements unchanged)
 -- Algebra
 #print axioms SandpileL8.tau_existsUnique

@@ -2,6 +2,9 @@ import L36StepD.OneDim
 import L36StepD.LemmaR
 import L36StepD.Eilenberg
 import L36StepD.LemmaB1
+import L36StepD.CornerRay
+import L36StepD.SecondOrder
+import L36StepD.SeamGraph
 import L36StepD.L8.Algebra
 import L36StepD.L8.Seam
 import L36StepD.L8.Tree

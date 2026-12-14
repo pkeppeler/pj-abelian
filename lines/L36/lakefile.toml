@@ -8,6 +8,11 @@ name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "36c3a6a1a733119b5df3dc6028e26d69ecca6a8c"
 
+# L33's topology layer, imported by path (same pin), as the brief asks.
+[[require]]
+name = "L33Topology"
+path = "../L33"
+
 [leanOptions]
 autoImplicit = false
 

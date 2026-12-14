@@ -20,6 +20,8 @@ Source of truth: `lines/L9/PROOF.md` sec. 4 (Theorem I, P1-P6, 4.3-4.6), `lines/
 | A2 Lemma R | L9 NOTES 4.3 (statement quoted in `LemmaR.lean`) | `L36.lemmaR_pg`; one-dimensional step `L36.segment_bound`; a.e. line to every line `L36.forall_of_ae_of_closed`; hypothesis (i) in the NOTES form gives the local form `L36.hloc_of_pieces` | **proved** |
 | A3 C3 applied | PROOF.md 4.1 step 1: "P5 + Eilenberg's inequality (Federer 2.10.25): a.e. line meets N' cap K countably" | `L36.ae_countable_line`, `L36.ae_countable_line_restrict` | **proved**, from TauCeti |
 | A5 Lemma B1 | L9 NOTES 4.12 (Lipschitz route) | `L36.lemmaB1`, `L36.lemmaB1_continuousOn`; `L36.lipschitzOnWith_of_deriv_bound` (Mathlib restated) | **proved** |
+| A6 corner rays | PROOF.md 4.5 step 2 (quoted in `CornerRay.lean`) | `L36.ray_bound` (Dini bound with continuous variable constant β ⟹ `‖g r0 - g ρ‖ ≤ ∫_ρ^{r0} β`), `L36.integral_one_sub_log_le`, `L36.ray_bound_log` (β = C(1 - log t): `‖g r0 - g ρ‖ ≤ C r0 (2 - log r0)` uniformly in ρ ∈ (0, r0], r0 ≤ 1) | **proved** |
+| B0 second-order condition | L9 NOTES 4.1: "At that local max, D^2u(x) <= D^2phi(x)" | `L36.hess_nonpos_of_isLocalMax`: `g` differentiable near `x`, local max at `x`, `Dg` differentiable at `x` with derivative `H` ⟹ `H h h ≤ 0` (only `C^{1}` near `x` and a derivative of `Dg` at `x` are assumed, as at a Rademacher point of a `C^{1,1}` function) | **proved** |
 
 Statement details a referee must check:
 
@@ -45,6 +47,28 @@ Statement details a referee must check:
   `S ∪ B`. In the application `S = Q ∩ Ω`, `D` = the wall touches (dense in the walls, L10 6.6), `B` = the walls
   and corner, where u* is defined as 0.
 
+### Layer C: the seam (L10 Theorem 1 (b)-(d)) in L33's model; discharges L33's `SeamInput`
+
+`L36StepD/SeamGraph.lean`, namespace `L36.SeamGraph`. Uses L33 (`lakefile.toml` requires `../L33` by path; the
+manifest's git pins are unchanged). The tree model is L33's (`L33.G3`): node state `St = (Xa, Ya, r, dX, dY)`,
+`gStep t s false/true` = the children `[a, m]`, `[m, b]` with the mediant rule `sX`, `sY`, `gNode t p` = node at path
+`p`, `Valid s := 0 < r ∧ 0 < dX ∧ 0 < dY`. Everything holds for any `t > 1` and any valid root.
+
+| L10 NOTES 1.2 | Lean | status |
+|---|---|---|
+| (b)-(c) at the Farey points: X and Y increase together | `comonoX`, `comonoY` (endpoints of all nodes: `X < X' ⟹ Y ≤ Y'` and `Y < Y' ⟹ X ≤ X'`) | **proved** |
+| definition of the seam over ξ | `seamF t root ξ := X̂(ξ) - ξ`, `X̂(ξ) := sSup {X(P) : P a node endpoint, ξ(P) ≤ ξ}` (`Xh`); a definition, not an input | def |
+| X̂ at the Farey points | `Xh_pt`: `X̂(ξ(P)) = X(P)` | **proved** |
+| (b) continuity | `Xh_continuousOn`, `seamF_continuousOn` on `[ξ(a), ξ(b)]` (half-open descent `descendR`/`descendL` + `shrink`: `dX, dY ≤ κ^d ·` root's, from L33 `node_bounds`) | **proved** |
+| (c)-(d) the seam point over ξ is in every node rectangle containing ξ | `seam_XY_bracket` | **proved** |
+| (c) Y also increasing along the seam | `Yh_le_pt`, `Yh_mono` (`Yh ξ = 2ξ - X̂ ξ`) | **proved** |
+| (d) 1-Lipschitz graph | `seamF_lipschitz`: `|f(ξ') - f(ξ)| ≤ |ξ' - ξ|` (non-strict form; the strict form and "meets steep lines once" are not needed: A3 needs only Lipschitz curves) | **proved** |
+| L33 `Package.SeamInput` fields `cont`, `onS`, `onSb`, `rect` | `seamInput_fields`: the four fields verbatim, for `Fl.f := seamF t root` | **proved** |
+
+Consequence for L33: `SeamInput root Fl` (L33's tag (a), source L10 Theorem 1) holds for any fill family whose seam
+function is `seamF t root`; it no longer needs to be an input. The statement is about L33's own `St`/`gNode`/`S`/`Sb`/
+`seamRect`/`graphOn`, imported, not restated.
+
 ### Layer C: the L8 construction algebra, re-checked at this pin
 
 `L36StepD/L8/*.lean` are lines/L8/SandpileL8/{Algebra, Seam, Tree, SeamCurve, Contact, ContactY, Lambda, Construction,
@@ -64,9 +88,11 @@ H-f `C1f_Sec7_2`, possibly H-J `CIL_LemmaA3` (Jensen), plus L33's modelling-pack
 
 ## Not done yet
 
-* A6 (PROOF.md 4.5 step 2, ray integration at the corners).
 * Lemma S (L9 NOTES 4.13) is planned to be avoided: on Ω the axis pieces P0, Y0 and the band are symmetric
   quadratics, so reflected they are single pieces with no interface on the axes (NOTES 4.13, "sufficient piece
   condition"); only the point S(0) needs a separate C¹ argument.
-* Layer B (needs L35's Γ_3 and viscosity definitions), layer C beyond L8 (seam extension to real c, exact moments,
+* Layer B: Lemma V (needs L35's Γ₃, `IsViscSuper`/`IsViscSub`, and willmfeldman's Jensen lemma
+  `JensenContactSetPositiveMeasureOnClosedBallTheorem.proof`, which L35 imports; so the Jensen input H-J of the plan
+  is not needed). Waiting for L35's merge into the integration branch.
+* Layer C: layer C beyond L8 (seam extension to real c, exact moments,
   piece Hessians as band-packing circles), layer D (assembly, P1-P6, top theorems).
