@@ -12,3 +12,5 @@ import L33Topology.LemmaGStep
 import L33Topology.Nested
 import L33Topology.LemmaGInit
 import L33Topology.LemmaG
+import L33Topology.Rectangle
+import L33Topology.LemmaTIter

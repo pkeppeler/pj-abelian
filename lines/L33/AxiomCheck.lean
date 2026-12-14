@@ -12,6 +12,7 @@ import L33Topology
 #print axioms L33.subset_inside_or_subset_outside
 #print axioms L33.notMem_filledHull_of_unbounded
 #print axioms L33.meets_inside_of_local_sides
+#print axioms L33.eq_inside_of_frontier_eq
 -- arcs
 #print axioms L33.injective_trans
 #print axioms L33.injective_symm
@@ -39,3 +40,14 @@ import L33Topology
 #print axioms L33.nested_disjoint
 #print axioms L33.LemmaG.side
 #print axioms L33.LemmaG.lemmaG
+-- the quadrant Q
+#print axioms L33.filledHull_frontier_of_convex
+#print axioms L33.filledHull_frontier_Q
+#print axioms L33.LemmaG.lemmaG_Q
+-- Lemma T (iv)
+#print axioms L33.LemmaTIter.node
+#print axioms L33.LemmaTIter.depth_disjoint
+#print axioms L33.LemmaTIter.cover_depth
+#print axioms L33.LemmaTIter.cover_limit
+#print axioms L33.LemmaTIter.cover_limit_closed
+#print axioms L33.LemmaTIter.cells_disjoint

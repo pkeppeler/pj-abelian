@@ -128,4 +128,12 @@ theorem meets_inside_of_local_sides {J N N₁ N₂ R A : Set ℂ} (hJ : IsJordan
   · obtain ⟨p, hpA, hp⟩ := hA
     exact ⟨p, hpA, hin hp⟩
 
+/-- **A Jordan domain is the inside of its boundary.** A bounded open set whose frontier is the
+Jordan curve `F` is `inside F`. Used as: int fill(a, m, b) = `inside F` once (A) gives that the
+fill's interior is bounded with frontier the three arcs. -/
+theorem eq_inside_of_frontier_eq {U F : Set ℂ} (hF : IsJordanCurve F) (hUo : IsOpen U)
+    (hUb : Bornology.IsBounded U) (hfr : frontier U = F) : U = inside F := by
+  subst hfr
+  exact hF.eq_filledHull_sdiff_of_isOpen_of_isBounded hUo hUb
+
 end L33
