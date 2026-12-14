@@ -1,0 +1,4 @@
+STAR (C*'s sec. 4 frame, circles pulled back by rho on the right chain): rule holds: {True: 600}
+ABS ('left', 't1+t2 even', 'ABS rule holds') 300
+ABS ('right', 't1+t2 even', 'ABS rule fails') 300
+RESULT PASS
