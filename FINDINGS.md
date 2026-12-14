@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 05:30Z (L8 3361d95, merged; CI 49212303706 green on lines/L8 targets): Trellis bridge and reconcile
+
+- **Bridge** (lines/L8/TrellisBridge/, separate lake project requiring Trellis at 45094b2, Lean 4.33.0). 8 theorems, all on [propext, Classical.choice, Quot.sound], **compiled locally in the L8 session only**: the bridge is not in CI (needs the Trellis-building workflow, not yet approved) and I have not compiled it here (this environment cannot reach the Mathlib cache).
+  - Prop 4.3 f-form (Ford and Diamond) from Trellis's rigidity nodes.
+  - Remark after 10.2 (our USES row 13): every band circle, for Trellis's canonical g.
+  - Lemma 10.3 lower bound (row 12) for k in {2,3,4} only.
+  - Lemma 10.5.
+- **Not closed: k >= 5 in 10.3.** No Trellis statement gives cell-disjointness of the six subtile occurrences, so k >= 5 still rests on our USES row 8.
+- **Reconcile, all four items** (TRELLIS_CHECK sec. 6, scripts in lines/L8/tools/trellis_recon):
+  1. Lemma 8.1 offsets: convention only. Our L23 USES sec. 3 text is stale (still has the paper's -v_ji) and misdescribes annals_fig.py. Sent to L23.
+  2. Unit-string diagonal: no conflict with anything we assert, but REPORT 9.5(a)'s "planar lemma [cited]" is wrong for c_i = 1; the orientation is per occurrence. Row 15 should cite Trellis's BoundaryStringConcatenation + UnitOccurrenceOrientationUnique. Not blocking.
+  3. Base a-vectors: ours = -Trellis's on every quadruple; only swaps T+/T- labels, which are existential. No statement changes.
+  4. TileOdometer: we cite Trellis's canonical g for all c; our h_0 meets TileOdometer clause by clause to c <= 1500 (0 failures, 4,024 circles) as a cross-check. "Same tile odometer => same g up to affine" is not written; needed only if we insist on our own g_C.
+- **Effect:** rows 13, 10.5 and Prop 4.3 move from "our re-proof" to "Trellis + Lean bridge" once the bridge is checked independently. Row 12 moves for k <= 4. Row 8 stays ours.
+
 ## 2026-12-14 04:16Z (L8 9c77b15): Trellis builds, standard axioms only; statement mapping by reading
 
 - wpegden/superharmonic @ 45094b2 (Lean v4.33.0, Mathlib db584cd), built in L8's container: lake build ok, 4544
