@@ -650,6 +650,98 @@ several patches carry the SAME Laplacian pattern up to translation.
 - **Both remain walls** (data-sourced patterns) until an odometer construction for degenerate and twin data exists. The
   structural identification says exactly WHAT has to be constructed.
 
+## 10. Obstacle construction of tangency points, twins and the internally-tangent family (pre-registered: `PREREG_construct.md`, 168e292)
+
+Construction (`construct.py`): for A, u_{beta,gamma} = least integer u with Lap u <= 3 and u >= q_A + beta.x + gamma,
+solved on the torus Z^2/Lambda_A by Kleene iteration (L29 Thm 4). P(A) = set of Laplacian patterns over all phases
+(beta classes mod Z^2 + A Z^2, gamma over the thresholds {frac(-Q_0)}). Success = the data Laplacian equals a member of
+P(A) under translation and the 8 symmetries, on every patch of the class.
+
+### 10.1 Deviation from the pre-registration: the divergence cap
+
+- **Stated as reported to the orchestrator:** the divergence cap was lowered from 10^6 to 20*det + 100, for speed. The
+  max w over all converged solutions was 23/8 (3001: 22/9, 4800: 23/8; at 7801 it is 28/9).
+- **Why it cannot change any outcome.** (i) Every tested phase of every tangency / twin / other / missing-circle Hessian
+  at 3001, 4800 and 7801 converged (`diverge=0` on every row of `construct_*.log`, `construct_missing.log`). The Kleene
+  iteration is deterministic and monotone (w only increases), so a converged run never came near the cap (max w <= 28/9
+  vs cap >= 20*det + 100 >= 120), and any cap >= max w, 10^6 included, yields the identical w and hence the identical
+  pattern. No phase was cut off, so no member of P(A) is hidden; this covers the 11 |P| = 2 Hessians at 3001. (ii) Mutant runs
+  (Lap <= 2) cannot be affected either. For the 5 control circles (r > 0, tr A > 2) they diverge under any cap: over a
+  period sum Lap w = 0, but a solution needs Lap w <= 2 - tr A < 0 everywhere. For the per-Hessian mutant (M') on
+  tangency points (2 - tr A = 0) and twins (2 - tr A > 0) divergence is not guaranteed, and does not matter: any mutant
+  pattern has Lap u <= 2 everywhere, and every tested data pattern contains the value 3 (checked: 211/211 records), so (M') can never match under any
+  cap.
+
+### 10.2 Results (pre-registered tests T and W)
+
+| | 3001 | 4800 | 7801 |
+|---|---|---|---|
+| (C) control, circle Hessians | 10/10, all \|P\| = 1 | 20/20, all \|P\| = 1 | 10/10, all \|P\| = 1 |
+| (M) mutant Lap <= 2 | 0/5 | 0/5 | 0/5 |
+| **T tangency** (every patch) | **19/19 PASS**, 19,180 cells (0.750%) | **38/38 PASS**, 57,734 (0.852%) | **100/102 FAIL**: 165,187 / 170,018 cells (0.929% of 0.956%) |
+| **W twins** (every patch) | **19/19 PASS**, 15,670 (0.613%) | **14/14 PASS**, 13,628 (0.201%) | **17/17 PASS**, 18,660 (0.105%) |
+| other | - | (1/19, 113/57, -24/19): in P(A), 709 cells | (20/19, 56/57, -24/19): in P(A), 904 cells |
+
+- `construct.py` tested only the largest patch per Hessian; that does not meet "every patch", so
+  `construct_allpatches.py` reruns every record. At 3001 / 4800 every Hessian has one patch; at 7801 ten more tangency
+  patches (of multi-patch Hessians) are tested and all ten match. Cell totals now equal the pre-registered ones.
+- **T fails at 7801 on 2 Hessians**, ids 936 A = (25/24, 23/24, -19/24) (det 288, 3000 cells) and 916 A = (35/26,
+  17/26, -27/52) (det 208, 1831 cells). Reported as FAIL; the pre-registered claim "every tangency Hessian's data pattern
+  is in P(A_t)" is false at 7801.
+- **Exploratory diagnosis of the 2 failures** (`construct_fail7801.py`, post hoc, not a rescue of the verdict):
+  - These are the only 2 of 1,192 Hessians (219 + 370 + 603 at 3001 / 4800 / 7801) whose fitted F has a periodic
+    Laplacian outside [0, 3] (values -1 and 4). L29's fit is exact on owned cells, so the extension off the patch is
+    unconstrained there.
+  - On owned cells whose 4 neighbours are owned (Laplacian is true data), values are in 0..3 and cover 285/288 resp.
+    200/208 residues. The best phase and alignment still differ on 6 resp. 28 such cells, all at taxicab distance 2-3
+    from an unowned cell; every cell at distance >= 4 matches. So the disagreement is a boundary layer of the patch,
+    not the deep interior. Whether those patches are non-least near their boundary (environment-forced) or segmentation
+    assigned transitional cells to them is not determined.
+- Coverage of the pre-registered classes: tangency 0.750% / 0.852% / 0.929% (of 0.956%), twins 0.613% / 0.201% / 0.105%
+  of owned cells at 3001 / 4800 / 7801.
+
+### 10.3 Gates (V) and (M') (`construct_gate.py`)
+
+- (V): for each tested Hessian, up to 6 other catalogue Hessians of equal det that are not equivalent (harmonic shift
+  a -> a + n, c -> c + m with a + b fixed, plus reflection c -> -c and transposition a <-> b) are constructed; the data
+  pattern must be in none of their P. (M'): the per-Hessian mutant (RHS_CAP = 2) must not construct the data pattern.
+- First version missed reflection / transposition in the equivalence and showed false V hits for mirror pairs such as
+  (2, 0, -5/12) vs (2, 0, -7/12); fixed (7b7dbf6) and rerun.
+- Result: `# GATES PASS` at 3001, 4800, 7801. V hits 0 and M' 0 in every class. (V) had at least one equal-det
+  comparator for 16/19 tangency and 13/19 twins at 3001, 32/38 and 14/14 at 4800, 83/96 and 17/17 at 7801, 1/1 other at
+  7801; the rest have no equal-det non-equivalent Hessian in the catalogue, so (V) is vacuous for them (stated, not
+  hidden).
+
+### 10.4 Phase selection when |P(A)| = 2 (`twin_phases.py`)
+
+- Every |P| = 2 case among tangency / twin / other is a twin: 11 at 3001, 13 at 4800, 15 at 7801. Tangency points and the
+  two "other" Hessians have |P| = 1 everywhere.
+- **beta class:** always exactly 1 class mod Z^2 + A Z^2. It cannot distinguish the matching phase.
+- **gamma threshold:** the two patterns split the gamma thresholds unevenly (e.g. 31 : 1, 8 : 48). Rule read off 3001
+  (11/11): the data pattern is the majority gamma-class. **Held out:** 13/13 at 4800, 15/15 at 7801. Tested, but with no
+  mechanism; ties never occurred.
+- **Data's own phase:** with beta_data and gamma* = gamma_data + min p (the obstacle touching the data), the least
+  solution equals the data pattern in 39/39 cases. Consistent with the data being the least solution of its own obstacle,
+  which is what the construction assumes; it does not say why that phase is the majority one.
+- **Position relative to the neighbouring circles: not done.** No result; not claimed.
+- Two missing circles at 7801, (1, 49/48, -7/4) and (1, 37/36, -1/3), also have |P| = 2 (both constructed). They are not
+  in the held-out set; the majority rule is untested on them.
+
+### 10.5 Internally-tangent family: the 6 missing circles and the 57/2 Hessian (`construct_missing.py`)
+
+- 6/6 missing circles at 7801 are in P(A) (single patch each): (1, 49/48, -7/4) |P| = 2, (1, 37/36, -1/3) |P| = 2,
+  (1, 51/50, -12/5), (1/51, 203/102, -22/51), (33/26, 29/39, -19/13), (2/3, 27/20, -1/2), each |P| = 1.
+- 57/2 Hessian: (1/19, 113/57, -24/19) at 4800 (709 cells) and (20/19, 56/57, -24/19) at 7801 (904 cells) are in P(A),
+  |P| = 1. **Reported as unexplained, as pre-registered:** the construction reproduces the pattern from A, but why this A
+  occurs (it is not a packing circle, twin or tangency point) is not explained.
+- (V) / (M') were not run on the 6 missing circles separately (they are circles and outside the gate script's classes).
+
+### 10.6 Not done
+
+- L15's 27 non-unique patches (priority 4): patterns.json.gz stores one canonical pattern per Hessian, so the competing
+  patterns are not available without resegmentation, which was ruled out. Not cheap; not done.
+- Neighbour-circle position for phase selection (10.4).
+
 ## 8. Files
 
 - `dt2b_sym.py`, `dt2b_sym.log`: the identity tables (S), (L), (C). `# RESULT PASS`, 73 checks. It runs in about 1.5 s
@@ -667,3 +759,4 @@ several patches carry the SAME Laplacian pattern up to translation.
 - A bug fixed during the VAL: `annals_succ` reads `--unit` at import, and dt2b_sym imports it first, so the flag is
   now set explicitly. Without this, one-unit-parent Q were wrongly reported as out of scope. The logs are from the
   fixed version.
+- `PREREG_construct.md`, `construct.py` (logs `construct_3001.log`, `construct_4800.log`, `construct_7801.log`), `construct_allpatches.py` (log `construct_allpatches.log`), `construct_gate.py` (logs `construct_gate_{3001,4800,7801}.log`), `construct_missing.py` (log `construct_missing.log`), `twin_phases.py` (logs `twin_phases_{3001,4800,7801}.log`), `construct_fail7801.py` (log `construct_fail7801.log`): sec. 10.

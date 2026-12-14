@@ -1,0 +1,21 @@
+W=3001 tangency: patches 19/19 in P(A); cells 19180/19180 (0.750% / 0.750% of owned cells); patches of multi-patch Hessians: 0 ok, 0 not
+W=3001 twin: patches 19/19 in P(A); cells 15670/15670 (0.613% / 0.613% of owned cells); patches of multi-patch Hessians: 0 ok, 0 not
+W=4800 tangency: patches 38/38 in P(A); cells 57734/57734 (0.852% / 0.852% of owned cells); patches of multi-patch Hessians: 0 ok, 0 not
+W=4800 twin: patches 14/14 in P(A); cells 13628/13628 (0.201% / 0.201% of owned cells); patches of multi-patch Hessians: 0 ok, 0 not
+W=4800 other: patches 1/1 in P(A); cells 709/709 (0.010% / 0.010% of owned cells); patches of multi-patch Hessians: 0 ok, 0 not
+W=7801 tangency id=662 A=(1,1,-7/11) cells=3880 patches_of_A=2 -> match
+W=7801 tangency id=936 A=(25/24,23/24,-19/24) cells=3000 patches_of_A=1 -> NOT in P(A)
+W=7801 tangency id=649 A=(1,1,-4/11) cells=2795 patches_of_A=2 -> match
+W=7801 tangency id=916 A=(35/26,17/26,-27/52) cells=1831 patches_of_A=1 -> NOT in P(A)
+W=7801 tangency id=841 A=(19/11,3/11,-5/11) cells=1413 patches_of_A=3 -> match
+W=7801 tangency id=818 A=(19/11,3/11,-6/11) cells=1336 patches_of_A=3 -> match
+W=7801 tangency id=858 A=(1,1,-7/11) cells=1299 patches_of_A=2 -> match
+W=7801 tangency id=886 A=(1,1,-4/11) cells=1299 patches_of_A=2 -> match
+W=7801 tangency id=933 A=(19/11,3/11,-5/11) cells=1134 patches_of_A=3 -> match
+W=7801 tangency id=934 A=(19/11,3/11,-6/11) cells=1096 patches_of_A=3 -> match
+W=7801 tangency id=905 A=(19/11,3/11,-5/11) cells=458 patches_of_A=3 -> match
+W=7801 tangency id=913 A=(19/11,3/11,-6/11) cells=364 patches_of_A=3 -> match
+W=7801 tangency: patches 100/102 in P(A); cells 165187/170018 (0.929% / 0.956% of owned cells); patches of multi-patch Hessians: 10 ok, 0 not
+W=7801 twin: patches 17/17 in P(A); cells 18660/18660 (0.105% / 0.105% of owned cells); patches of multi-patch Hessians: 0 ok, 0 not
+W=7801 other: patches 1/1 in P(A); cells 904/904 (0.005% / 0.005% of owned cells); patches of multi-patch Hessians: 0 ok, 0 not
+# done
