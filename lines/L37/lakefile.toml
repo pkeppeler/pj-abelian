@@ -1,0 +1,15 @@
+name = "L37LPS"
+defaultTargets = ["L37LPS"]
+
+# Same pin as lines/L33 (TauCeti, Apache-2.0, at 36c3a6a; Mathlib a7bad5ae transitively), so L35/L36/L37 and
+# L33 can import each other by path.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "36c3a6a1a733119b5df3dc6028e26d69ecca6a8c"
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "L37LPS"
