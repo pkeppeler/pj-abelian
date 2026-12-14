@@ -723,7 +723,7 @@ P(A) under translation and the 8 symmetries, on every patch of the class.
 - **Data's own phase:** with beta_data and gamma* = gamma_data + min p (the obstacle touching the data), the least
   solution equals the data pattern in 39/39 cases. Consistent with the data being the least solution of its own obstacle,
   which is what the construction assumes; it does not say why that phase is the majority one.
-- **Position relative to the neighbouring circles: not done.** No result; not claimed.
+- **Position relative to the neighbouring circles:** see 10.8 (does not select).
 - Two missing circles at 7801, (1, 49/48, -7/4) and (1, 37/36, -1/3), also have |P| = 2 (both constructed). They are not
   in the held-out set; the majority rule is untested on them.
 
@@ -736,11 +736,47 @@ P(A) under translation and the 8 symmetries, on every patch of the class.
   occurs (it is not a packing circle, twin or tangency point) is not explained.
 - (V) / (M') were not run on the 6 missing circles separately (they are circles and outside the gate script's classes).
 
+### 10.7 The 2 failures at 7801 decided: a real boundary layer (pre-registered: `PREREG_local.md`, 142ef00; `local_fail7801.py`)
+
+- Classification: both are tangency points of two packing circles (L32 sec. 9 / L29 catalogue): id 936
+  (25/24, 23/24, -19/24) = tangency of circles 84 and 204, id 916 (35/26, 17/26, -27/52) = tangency of 24 and 184;
+  det = c1 + c2 in both. Distance to the nearest packing circle: 0 (the point lies on both tangent circles).
+- Local least solve on Omega = owned cells, with U* (L29 `common29.load_identity(7801)`, read-only) as the Dirichlet
+  environment: L_U* = U* on every cell of Omega for both patches, including the 6 + 28 mismatch cells -> **O1**. As
+  pre-stated, this was forced by theory (U* globally least; min of two Lap <= 3 functions is Lap <= 3), so it is a
+  consistency check.
+- Discriminating parts:
+  - (R) the torus residues of the mismatch cells (2 resp. 7) occur at no deep cell (distance >= 4); deep cells see only
+    266/288 resp. 164/208 residues. The patches are too thin to contain every residue in their interior.
+  - (P) with the transported best-phase periodic least solution u'' as environment (exact harmonic/affine fit on 1753
+    resp. 712 deep cells), the same local solve returns u'' exactly.
+  - U* - u'' = +1 on 3 resp. 16 cells of Omega, all at distance 1-2 from an unowned cell; 0 elsewhere.
+- Gates: (C) 3/3 passing tangency patches reproduced; (M) Lap <= 2 changes 2995 resp. 1822 cells; (N) L_U* and L_u''
+  differ on 3 resp. 16 cells. `# GATES PASS`.
+- **Verdict:** the disagreeing cells are genuinely in the patch (the patch formula holds there, and they are least for
+  their true local problem). The surroundings raise them by 1 relative to the periodic least solution. The periodic
+  construction is what is wrong on these cells; T as stated fails for these 2 patches. Not a segmentation artefact.
+
+### 10.8 |P| = 2 phase choice vs position (pre-registered: `PREREG_side.md`, 63be871; `twin_side.py`)
+
+- Parent circles are not a usable reference (descriptive): parent patches lie hundreds to thousands of cells from the
+  twin, and at 3001 most twins have no parent patch. Twins do come in mirror pairs (A, reflection A') placed on either
+  side of a line; side S = sign of the displacement from the partner.
+- 3001: 5 of 11 in pairs; both sides take the majority class -> rule H_maj (H_pos refuted at 3001).
+- Held out: 4800 (4 of 13 paired) and 7801 (8 of 15 paired): both sides present (N1), no ties (N2), equal threshold
+  splits within each pair (N3, the reflection maps phases to phases), data = majority on both sides -> **PASS for
+  H_maj**. All unpaired twins are majority too.
+- Caveat: equivalence under the harmonic shift lets a few Hessians pair with two partners (e.g. (0, 199/100, -3/10) at
+  3001 sits on side +1 in one pair and -1 in another). Irrelevant to the verdict, since every member is majority.
+- **Verdict:** position (side of the mirror line) does not select the phase; the majority class is chosen on both
+  sides. Why the majority gamma class is the realized one remains unexplained. (It is consistent with the data being
+  the least solution of its own phase, 39/39, sec. 10.4; the own phase simply always falls in the majority class.)
+
 ### 10.6 Not done
 
 - L15's 27 non-unique patches (priority 4): patterns.json.gz stores one canonical pattern per Hessian, so the competing
   patterns are not available without resegmentation, which was ruled out. Not cheap; not done.
-- Neighbour-circle position for phase selection (10.4).
+- Neighbour-circle position for phase selection: done in 10.8 (side of the mirror line; position does not select).
 
 ## 8. Files
 
@@ -760,3 +796,4 @@ P(A) under translation and the 8 symmetries, on every patch of the class.
   now set explicitly. Without this, one-unit-parent Q were wrongly reported as out of scope. The logs are from the
   fixed version.
 - `PREREG_construct.md`, `construct.py` (logs `construct_3001.log`, `construct_4800.log`, `construct_7801.log`), `construct_allpatches.py` (log `construct_allpatches.log`), `construct_gate.py` (logs `construct_gate_{3001,4800,7801}.log`), `construct_missing.py` (log `construct_missing.log`), `twin_phases.py` (logs `twin_phases_{3001,4800,7801}.log`), `construct_fail7801.py` (log `construct_fail7801.log`): sec. 10.
+- `PREREG_local.md`, `local_fail7801.py` (log `local_fail7801.log`): sec. 10.7. `PREREG_side.md`, `twin_side.py` (log `twin_side.log`): sec. 10.8.
