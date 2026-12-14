@@ -136,3 +136,9 @@ import L33Topology
 #print axioms L33.extend_trans_of_le
 #print axioms L33.C1Start.trans
 #print axioms L33.exists_C1_chain
+-- hfillD, Y-side parent-cusp pattern
+#print axioms L33.exists_win2_gen
+#print axioms L33.Win2.ray_of_point
+#print axioms L33.corner_cusp
+#print axioms L33.LemmaT.hfillD_cusp_of_corner
+#print axioms L33.LemmaT.hfillD_cusp_cone

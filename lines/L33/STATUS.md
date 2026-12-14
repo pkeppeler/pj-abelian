@@ -17,7 +17,7 @@ Build: `lake build` in this directory. Axioms: `lake env lean AxiomCheck.lean` (
 | C3: three C^1 arcs at a vertex | distinct rays: `L33.three_sectors`, `L33.theta_sectors_A`, `L33.theta_sectors_B` (ThreeSectors.lean; core in Sectors.lean, Radial.lean). Parent-cusp case (two arcs on one ray): `L33.cusp_sectors`, `L33.theta_cusp` (CuspSectors.lean) | **proved** (both cases) |
 | C4: Lemma G | `L33.LemmaG.lemmaG` (LemmaG.lean); parts `LemmaGInit.init`, `LemmaGStep.step`, `LemmaG.side`, `nested_cover`, `nested_disjoint` | **proved** |
 | 11.4 corner sector | topology: `L33.corner_sectors`, `L33.two_arc_sectors`, core `L33.Win2.sides` (CornerSectors.lean). Inside: `L33.corner_inside`, `L33.corner_inside_cone` (CornerCone.lean, HexCone.lean). Hexagon cones: `hex_cone_am/_mb`, `hexY_cone_am/_mb`, `hex_corners_open`. Composed at all four corners: `L33.fill_corner_am`, `fill_corner_mb`, `fillY_corner_am`, `fillY_corner_mb` | **proved**, given LPS Thm 7.1 (F ⊆ Z) and LPS Thm 5.5 (C¹ tangent rays) as named inputs |
-| `hfillD` (N 11.4, child-cusp) | `L33.LemmaT.hfillD_cone_P`, `hfillD_cone_Y`, core `hfillD_of_corner`, `corner_third`, `two_arc_third` (FillD.lean, CornerSectors.lean) | **proved** for the child-cusp pattern (P side, walls, Y side with same-sign Λ_Y); the Y-side parent-cusp pattern stays hand |
+| `hfillD` (N 11.4, child-cusp) | `L33.LemmaT.hfillD_cone_P`, `hfillD_cone_Y`, core `hfillD_of_corner`, `corner_third`, `two_arc_third` (FillD.lean, CornerSectors.lean) | **proved** in all patterns: child-cusp (P side, walls, Y side with same-sign Λ_Y) and the Y-side parent-cusp pattern (`hfillD_cusp_cone`, FillDCusp.lean) |
 | group D placements | `L33.LemmaT.hA12_P`/`_Y`; `L33.LemmaGStep.stepHyps_Y`/`_P`; `L33.LemmaGInit.hband_of_wall`, `hseam_of_axis`, `hY0_of_region`, `hP0_of_region` (PlacementT.lean); generic `arc_inside_above/below/left/right`, `subset_inside_above/below`, `isPreconnected_between` (Placement.lean) | **proved** from local graph pictures (named geometric inputs) |
 
 Definitions: `L33.inside K := filledHull K \ K` (HOL Light's `inside` for compact `K`: the union of the bounded
@@ -329,6 +329,25 @@ apply: at `(1/2, 0)` the chain is even tangent to the axis (N 3.1 (e)). So these
 `isPreconnected_between` proves that `U` is connected. That `U` is inside the cap comes from the graph picture at an
 interior seam point.
 
+### `LemmaT.hfillD_cusp_cone`, `hfillD_cusp_of_corner`, `corner_cusp` (`hfillD`, Y-side parent-cusp, N 11.4 l. 947-958)
+
+The route is the same as the child-cusp case (E1 outside D; this alternative route does not need a different argument
+for the cusp). Only the windows change:
+- `D`'s corner at `z_am` has the rays `ρ_a` (E0) and `-ρ_m` (A1). The fill and m's patch lie in the reflex sector
+  through `ρ_m`.
+- E1 is tangent to `ρ_a` (a has a cusp) but lies on the other side of `l_a` (`s₂`), so its points near `z_am` lie
+  strictly inside `D`'s other sector. E0's window is the one-sided cusp window on the fill's side (`sE`).
+- `corner_cusp` treats both orientations (`cross va vm > 0` or `< 0`) through `exists_win2_gen` (windows `(β, β + α)` /
+  `(β - α, β)` from the half-plane conditions) and `Win2.ray_of_point`.
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| `hA1`, `hA2`, paths and ranges | as in `hfillD_cone_P` | as there | as there |
+| `dA : C1Start γA (-(kA vm))`, `d₈ : C1Start c₈ (k₈ vm)` | "m's arcs leave along ρ_m (fill(a, m, b)) and -ρ_m (chain fill), so m is smooth. A1 is m's chain arc, along -ρ_m" | N 11.4 l. 953-954; (H-L') N 9.1; C¹ from LPS 5.5 (A.2), `c₈` via `exists_C1_chain` | = |
+| `da : C1Start γa va`, `dc : C1Start γc (kc va)` | "a's arcs of both fills leave z along the same ray ρ_a (a has a cusp)" | N 11.4 l. 948-949; `γc` via `exists_C1_chain` | = |
+| `sE`, `s₂`: near `z_am`, `E0` on the `vm` side of `l_a`, `E1` on the other side | "α₁(a) and α₂(a) lie in opposite open half-planes of l_a"; α₁(a) on the fill's side | N 11.4 l. 949-951 (A.4: outer triangle with a side on l_a, plus strict convexity) | = (local, which is all NOTES uses) |
+| `huw`, `hor`, `hF`, `hK` | fill corner = cone at `z_am` spanned by the apex rays, in either orientation; F ⊆ Z | `hexY_cone_am`, `hex_corners_open` (proved); LPS Thm 7.1 (A.3) | = |
+
 ### `LemmaGInit.init` (C4, N 11.3 Steps 0, 1)
 
 | hypothesis | stands for | hand proof | strength |
@@ -519,6 +538,25 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
 - The fill region (parabola, `1+i → 3+i → 2i → 0`) lies in the closed quadrant `K = Cone 0 1 i`.
 - `two_arc_third` / `corner_third` hold on the same instance (`D` with faces inside and outside, third arc `E1`).
 
+**`hfillD_cusp_cone`, `corner_cusp`** (hand). Instance:
+- Vertices: `z_am = 0`, `z_ab = 2 + i`, `z_mb = 2i`, `S(a) = 1 - 3i`, `S(m) = -1 - 3i`, `S(b) = -3 - 3i`.
+- Edges:
+  - `E0` (from `z_ab`): segment `2 + i → 1 + i`, then the parabola `x + x² i` back to `0`.
+  - `E1`: the parabola `x - x² i` from `0` to `1 - i`, then the segment to `1 - 3i`.
+  - Seam: `1 - 3i → -1 - 3i → -3 - 3i`.
+  - `E4`: `-3 - 3i → -3 + 2i → 2i`. `E5`: `2 + i → 2i`.
+  - `E6` (A1): `-1 - 3i → -i → 0`, arriving along `+i`, i.e. leaving `0` along `-i`.
+  - `E7` (A2): `-1 - 3i → -2 - 2i → -2 + i → 2i`. `E8` (A3): `0 → 2i`.
+- Tangents at `0`: `va = 1` (E0 and E1, a cusp), `vm = i`. A1 is along `-i = -(1)·vm`, A3 along `vm`. `cross 1 i = 1`.
+- E0 has `im > 0` and E1 has `im < 0` near `0` (`sE`, `s₂`).
+- Distinct edges meet only at common endpoints, checked piece by piece:
+  - the parabolas meet the axes only at `0`;
+  - `E6`'s pieces have `re ≤ 0`;
+  - `E7` runs left of `re = -1` until its last segment, which has `im < 2` before `2i`.
+- `K` = the closed first quadrant = `Cone 0 1 i`, which contains the fill (parabola, `1+i → 2+i → 2i → 0`).
+- `D` (`0 → E0 → z_ab → E5 → 2i → E7 → S(m) → E6 → 0`) contains the fill and the region left of `E8`. `E1` (fourth
+  quadrant) is outside it.
+
 **Group D placements** (hand):
 - Generic `arc_inside_above`:
   - `J` is the square boundary `(0,0), (2,0), (2,2), (0,2)`, the box is `(1/2, 3/2) × (-1/2, 1/2)`, and `f = 0`.
@@ -666,11 +704,12 @@ LPS's own proofs of A.1 and A.3 are incomplete; L12/L13 carry them (docs/citatio
 inputs:
 - `hA1`, `hA2`, `ha`, `hb`, `hc`, `hband`, `hseam`: the graph picture at one boundary point, plus side conditions.
 - `hY0`, `hP0`: the open side region of the cap, plus a graph picture at a seam point.
-- `hfillD`: groups A and B (child-cusp only). The chain arcs' `C1Start` (`γc`, `c₈`) is no longer a hand step:
+- `hfillD`: groups A and B (child-cusp: `hfillD_cone_P` / `_Y`; parent-cusp: `hfillD_cusp_cone`). The chain arcs' `C1Start` (`γc`, `c₈`) is no longer a hand step:
   `exists_C1_chain` derives it from the first fill arc's `C1Start` and the meeting condition.
 
 The geometric inputs are: Theorem 1 (the seam is a graph), (G2c-side)(2) (hexagons on their side), (B1), (beta3),
-(E3) (the side of the seam). Still hand: `hfillD` in the Y-side parent-cusp pattern.
+(E3) (the side of the seam). `hfillD` is now composed in every pattern, including the Y-side parent-cusp one
+(`hfillD_cusp_cone`, with `s₁`, `s₂` from A.4).
 
 **E. Bookkeeping, definitional, "added".**
 - `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`, `hQ`.
