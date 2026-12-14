@@ -165,7 +165,7 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (W2) at generic levels (L27), (PA_1) and the unit-circle step (two independent proofs, L23 and L27), the Ford continuation (L24 Lemma 10.5), and (N1) from the induction (P). The open part is one clause (T7) of the induction, consolidated by L21 into four certified statements: (R1), (R2) with its Ford end case (EF-4), the Diamond entry step, and the base cases. The Diamond entry step is now proved and refereed (L27, with a second proof of its transition table by L32). (EF-4) is written as a proof apart from one clause (L23, L27), awaiting referees. Owners now: (R1) L27, the third junction type of (R2) L21 and L32, the remaining (EF-4) clause L23, the Ford base case L24. (P) certified to curvature 1500 | running |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what; its issues log drove the corrections on this page | running |
 | L23 | Line-by-line check of the Annals paper. Re-proof of its tiling lemma 7.3 written (Lemma 6.1 in edge form, T1/T2 gaps closed, T6), with the Ford/Diamond base cases, which the paper does not prove (Ford T1 to T6 and Diamond T1 to T5, with the tilings, proved for all sizes and refereed: pass with write-up fixes). Exact successor matcher for (R2) done (2496/2496 to 600). The circular step at Claim 7.9 found by the referee is fixed: 7.9 now follows from the induction hypothesis through one local statement, proved in all six tangency orders; reduction and proof both refereed (small write-up fixes pending). The layout in rotated and shifted orientations is proved for all Ford circles (refereed). (R2) proved for two of three junction types (refereed); a retracted classifier bug is logged. Now: the Ford/Diamond end case (EF-4) | running |
-| L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated | running |
+| L8 | Lean: verified certificate checker; 97 of 108 relation pieces stated; bridge to Trellis (Prop. 4.3, remark after 10.2, 10.3 lower bound for all k, 10.5) written, compiled only in L8's session | running |
 | R14, R16, R17 | Referees. R14 passed our re-proofs of lemmas 8.1 and 9.6, the diamond-corner clause of the 10.3 re-proof, and most of the 7.3 package, finding one circular step at Claim 7.9. R16 passed the T1/T2 closures with small fixes, showed the paper's reflection argument for the other parent order is valid, and passed the 7.9 fix (the reduction and the local statement's proof). It found that the paper's sec. 4 does not prove the tile statements used at Ford and Diamond tiles, and now referees our Ford table. R17 referees L23's unit-circle induction (REPORT 10.15) | running |
 | Librarian | Full-network session that fetches and digests papers for the other lines (`docs/library/`) | on call |
 
@@ -200,9 +200,12 @@ that there are real issues with the base cases and with one aspect of the adjace
 have a complete Lean formalization of the paper, Trellis (linked from his website), which includes a detailed
 natural-language version of the corrected proof. We built Trellis at commit 45094b2 (Lean v4.33.0): it compiles with no
 `sorry`, and every result we map uses only Lean's standard axioms. The matching of its statements to the ones we
-use is by reading, recorded in [`lines/L8/TRELLIS_CHECK.md`](lines/L8/TRELLIS_CHECK.md), with four convention items
-still to reconcile (string offsets in Lemma 8.1, the unit-string diagonal rule, a sign convention for base vectors,
-and transfer to our tile odometers). Until those are done the table stands. Numbering is that
+use is recorded in [`lines/L8/TRELLIS_CHECK.md`](lines/L8/TRELLIS_CHECK.md). The four convention items (string
+offsets in Lemma 8.1, the unit-string diagonal rule, a sign convention for base vectors, and transfer to our tile
+odometers) are reconciled: all four are conventions, and no statement we use changes. L8 has also written Lean proofs
+that derive the forms we use from Trellis's results: Prop. 4.3 in our form, the remark after Lemma 10.2, Lemma 10.5,
+and the lower bound of Lemma 10.3 for every multiplicity k. So far these have been compiled only in L8's own session,
+not independently, so the table below still stands. Numbering is that
 of arXiv:1309.3267v4; we have not compared the published Annals text. Hand-checkable versions of the smallest
 examples, with standalone scripts, are in [`docs/annals_minimal_checks.md`](docs/annals_minimal_checks.md).
 
@@ -467,8 +470,9 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 ## What is still open
 
 * **Four certified statements** in our re-proof of the Annals Laplacian lemma. Citing the authors' Lean
-  formalization, Trellis, should make them unnecessary: it builds with standard axioms only and, by our reading,
-  covers the statements behind them; four convention items remain to reconcile.
+  formalization, Trellis, should make them unnecessary: it builds with standard axioms only, the convention items
+  are reconciled, and Lean proofs deriving the statements we use from Trellis are written but so far compiled only in
+  L8's own session.
   They are: the Ford and Diamond identification
   above (certified to curvature 1500, proof in progress); (R1) at the first level; (R2) at the
   successor statement of its third junction type (two routes under way: one reduces it exactly to a single

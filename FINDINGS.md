@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 08:08Z (L8 bdc371c, merged; CI 49231129765 green on lines/L8 targets): 10.3 lower bound for all k in the bridge
+
+- TrellisBridge/InteriorCount.lean, no sorry, 10 theorems on the standard three axioms; **compiled locally in the L8 session only**.
+  - Ordered general case: planar lemma (interior footprint vertex has all 4 incident cells in the tile, via P3161_T2_IncidentBoundary), at most one parent on the boundary in the GeneralDescent alternative (P4339 disjointness), k <= 4.
+  - Diamond K > 1: from P4194_T1_DiamondBoundaryLedger (P4120's statement drops the clauses needed) plus a new lemma that cells of DiamondCellDomain m have re in [-m, m-1].
+  - Assembly by P4120_T1_RootNormalization: interior_count_le_four for every proper band tile; interior_lower_bound_all (row 12, every k >= 2); lower_bound_transfer_all for any g extending a TileOdometer with the Lambda cocycle.
+- Consequence if the bridge holds: the k >= 5 exclusion no longer uses our USES row 8, and row 12 is Trellis plus bridge for Trellis's canonical g. Our own g_C matches a TileOdometer only to c = 1500 (certified), so the clean route is to cite Trellis's g throughout.
+- **Not yet done:** an independent compile (the Trellis CI workflow awaits the user; I cannot build here, no Mathlib cache host); a canonical instance of interior_lower_bound_all for every band circle (as canonical_web does for row 13), which also shows its hypotheses are jointly satisfiable; a statement-faithfulness read by someone other than L8.
+- README: Trellis paragraphs and L8 row updated as status attributed to L8; the proof-status table is unchanged.
+
 ## 2026-12-14 08:04Z (L31 9286aa0, merged): pre-registered H_thin' result: not refuted, control separates, SHORT of target
 
 - Criterion fixed in advance (278b190): every thin event (h <= 3) has one segmented patch whose exact formula holds on all of B_h; same check on fat cases as a control; widths from position 10 of hthin2_order.txt; target 8 thin widths or 4 h.
