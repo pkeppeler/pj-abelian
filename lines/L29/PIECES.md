@@ -883,3 +883,44 @@ certified-start run at 7801 with the current rule would be expected to fail part
   - `python3 crit_stream.py 4800 --K 2.5 --delta 3 --block 32`. The 4800 segmentation and continuum map take about
     6 min the first time.
   - Dependencies: numpy, scipy, scikit-image; gcc.
+
+## 6. Status, 2026-12-14 (line paused)
+
+Paused at the orchestrator's option: neither target below has a concrete first test that I trust. Nothing is running.
+
+**Exact [cert].**
+* W = 300 and 600, oracle domains (true patches, closed and eroded 1-2 cells): the least solution is U* on every cell
+  (sec. 2).
+* W = 600, continuum domains, generated catalogue, no identity data at solve time (settings tuned on earlier
+  identities): the least solution from the proved start is U* on every cell (sec. 3f).
+
+**Certified counts [cert], W = 4800.**
+* Pre-registered certified-start run (sec. 3g, `results/idfree_runs.jsonl`): the start is certified below U* by
+  recurrence; the least solution is wrong on 42,358 cells pre-peel (excess up to +11); the peel then gives U*.
+* Diagnosis (sec. 3i): 1,432 criterion seeds. Two chain clusters hold 99.5% of the wrong cells.
+* Full gencat solve: 51,824 wrong cells, max +10. Data-catalogue run: 51,127 wrong cells, max +10.
+
+**What failed.**
+* [cert] min-of-pieces needs cell-precise domains (dilation certificate, sec. 2); envelope hooks cannot fix c
+  (sec. 3b); generated versions miss split sub-patches (sec. 3d).
+* [measured] No continuum-only domain law found (sec. 3j). At finite W, U* has tangency-point (a+b = 2) patches of
+  area 0.57-0.74% of the quarter. The continuum gives them essentially zero area, and the generated catalogue cannot
+  make them.
+* [measured] Pre-registered 7801 fallback: P1 holds, **P2 fails**. 33.5% of seeds are near tangency patches;
+  80% was predicted, and 89% was seen at 4800.
+* [measured] The error grows faster than W: 0.49% of the quarter wrong at 4800, 3.0% at 7801. The domain-leak and
+  missing-version shares of seeds grow (14 -> 24%, 1.6 -> 11%). Whole continuum pieces become wrong by propagation
+  alone.
+
+**The reduction point (orchestrator, from L30 WINDOW.md sec. 13 and L31 2.4c, not checked here).** c(W) carries one
+global-minimality integer per corner level, and no local law fixes it. The exact grid determines c(W). So "the exact
+grid from equations alone" is at least as hard as exact c(W).
+
+How this sits with L29 [proved, sec. 1, Corollary 5]:
+* In the piece system, the integer data (all c_v, hence c(W)) are outputs of least action. Given correct domains and
+  versions, no integer is free. Least action is global, so this does not contradict "no local law".
+* The free input in L29 is therefore not a list of integers. It is the geometry: which versions exist (tangency-point
+  patches, split sub-patches) and where the domains stop (cell-precise, sec. 2).
+* The 7801 data say this geometric input is not a small correction to the continuum map. It grows with W.
+* A reduction of type (i) in this system would have to bound that geometric input by a short per-level list. I do not
+  have a candidate list. That is the open problem this line leaves.
