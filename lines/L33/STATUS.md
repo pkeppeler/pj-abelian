@@ -300,6 +300,30 @@ the "connected, disjoint from J, so inside" step are proved.
 | init `hseam` | `LemmaGInit.hseam_of_axis` (box at S(0)) | the cap near S(0) is the axis ξ = 1/2; the cap and the seam lie in `{ξ ≤ 1/2}` (Theorem 1) | (E3), "interior in int C" | weaker ((E3) gives the whole interior; Lean needs only the local picture at S(0)) |
 | init `hY0`, `hP0` | `LemmaGInit.hY0_of_region`, `hP0_of_region` | the open Y (P) side of the cap `U = between 0 1/2 l u` misses `C_Y` (`C_P`) (`hUC`: the cap's edges are the wall, the axis, the seam and η = h); a box at a seam point with the graph picture; `hUb`: `U` meets that box on its side; `hchain`: the chain meets `U` ((G2c-side)(2), (beta3)) | N 11.3 Step 2 start / Step 4 | = |
 
+**Is the box at S(m) usable for `hA12_P` / `hA12_Y`?** Yes. The `J` there is `J_ab = E0 ∪ ... ∪ E5`. A1, A2 and the
+other arcs at `z_am` are not part of it, and the only pieces of `J_ab` through `S(m)` are the two seam pieces
+`S([a, m])`, `S([m, b])`. In detail:
+- The pieces of `J_ab` are `α₁(a)`, `Γ_a^{(m)}`, `S([a, m])`, `S([m, b])`, `Γ_b^{(m)}` and `α₁(b)`.
+- The pieces at `z_am` that end at `S(m)`, i.e. A1 = Γ_m^{(a)}, and similarly A2 at `z_mb`, are the arcs placed by
+  `hA1`, `hA2`, not parts of `J`.
+- The theta arcs of the later cuts (`Γ_a^{(m)} ∪ S([a, m])`, `α₁(a) ∪ ... ∪ S([m, b])`) reach `S(m)` only through
+  the seam pieces, which are the graph.
+
+Argument for `hgraph` at `S(m)`:
+1. `α₁(a)`, `Γ_a^{(m)}`, `Γ_b^{(m)}`, `α₁(b)` are compact and miss `S(m)`. They meet the seam at most at `S(a)`,
+   `S(b)`, `z`-points off the seam, by (G2c-side)(2) and `G.meet`, and `S(m) ≠ S(a), S(b)` (`v_inj`). So they have
+   positive distance `d` from `S(m)`.
+2. By Theorem 1, the seam `S([a, b])` is the graph of the continuous `f` over `[ξ(S(a)), ξ(S(b))]`, and
+   `ξ(S(a)) < ξ(S(m)) < ξ(S(b))`.
+3. Take a box around `S(m)` of diameter `< d`, with `ξ`-range inside `(ξ(S(a)), ξ(S(b)))` and `η`-range containing
+   `f` of that `ξ`-range (continuity of `f`). Then `J_ab ∩ box = seam ∩ box = graph of f in the box`.
+
+`hside` (`J_ab` in the closed P side over the strip) is global and is N 9.2's "J_ab lies in the closed P side". `h6`,
+`h7` are "A1, A2 lie in P-side hexagons", closed, with `S(m)` on the graph. So NOTES' choice of `S(c)` with `c ≠ m` is
+not needed for the Lean form. It moves the comparison point off the endpoints of A1, A2, which matters for NOTES' vertical
+segment argument but not here: the Lean arc lemma uses the box only to find points of A1 just above the graph, and the
+far point `q` is constructed inside the proof.
+
 The chains of `Y_0`, `P_0` start at corners of the cap (`S(0)`, `(1/2, 0)`, `(0, h)`). There the graph form does not
 apply: at `(1/2, 0)` the chain is even tangent to the axis (N 3.1 (e)). So these two use the region `U` instead.
 `isPreconnected_between` proves that `U` is connected. That `U` is inside the cap comes from the graph picture at an
