@@ -16,7 +16,7 @@ Build: `lake build` in this directory. Axioms: `lake env lean AxiomCheck.lean` (
 | C2: Lemma T (ii)-(iii) | `L33.LemmaT.jordan_J`, `L33.LemmaT.lemmaT` (LemmaT.lean), tools `PlaneGraph.crosscut`, `meets_inside_of_local_sides` | **proved** |
 | C3: three C^1 arcs at a vertex | distinct rays: `L33.three_sectors`, `L33.theta_sectors_A`, `L33.theta_sectors_B` (ThreeSectors.lean; core in Sectors.lean, Radial.lean). Parent-cusp case (two arcs on one ray): `L33.cusp_sectors`, `L33.theta_cusp` (CuspSectors.lean) | **proved** (both cases) |
 | C4: Lemma G | `L33.LemmaG.lemmaG` (LemmaG.lean); parts `LemmaGInit.init`, `LemmaGStep.step`, `LemmaG.side`, `nested_cover`, `nested_disjoint` | **proved** |
-| 11.4 corner sector | topology: `L33.corner_sectors`, `L33.two_arc_sectors`, core `L33.Win2.sides` (CornerSectors.lean). Inside: `L33.corner_inside`, `L33.corner_inside_cone` (CornerCone.lean, HexCone.lean). Hexagon cones: `hex_cone_am/_mb`, `hexY_cone_am/_mb`, `hex_corners_open`. Composed at z_am: `L33.fill_corner_am` | **proved**, given LPS Thm 7.1 (F ⊆ Z) and LPS Thm 5.5 (C¹ tangent rays) as named inputs |
+| 11.4 corner sector | topology: `L33.corner_sectors`, `L33.two_arc_sectors`, core `L33.Win2.sides` (CornerSectors.lean). Inside: `L33.corner_inside`, `L33.corner_inside_cone` (CornerCone.lean, HexCone.lean). Hexagon cones: `hex_cone_am/_mb`, `hexY_cone_am/_mb`, `hex_corners_open`. Composed at all four corners: `L33.fill_corner_am`, `fill_corner_mb`, `fillY_corner_am`, `fillY_corner_mb` | **proved**, given LPS Thm 7.1 (F ⊆ Z) and LPS Thm 5.5 (C¹ tangent rays) as named inputs |
 
 Definitions: `L33.inside K := filledHull K \ K` (HOL Light's `inside` for compact `K`: the union of the bounded
 components of `Kᶜ`), `L33.outside K := (filledHull K)ᶜ`. TauCeti's `filledHull K` is
@@ -247,8 +247,10 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 
 Conclusion of `fill_corner_am`: every direction `p (c_m - z) + q (c_a - z)`, `p, q > 0`, points into the inside of the
 fill near `z = z_am`. This is N 11.4's "The fill(a, m, b) corner is the sector (ρ_a, ρ_m)", in the form used by C3 and
-`hfillD`. The `z_mb` corner and the Y side are the same composition, `corner_inside_cone` with `hex_cone_mb`,
-`hexY_cone_am`, `hexY_cone_mb` and `hex_corners_open`; only z_am is composed in Lean.
+`hfillD`. The other three corners are composed in Lean as well: `fill_corner_mb` (P side and walls; `c₀` is b's arc
+toward `c_b`, `c₁` is m's arc toward `c_m`), and `fillY_corner_am` (`c₀` a's arc, `c₁` m's arc) and `fillY_corner_mb`
+(`c₀` m's arc, `c₁` b's arc) on the Y side. The Y orientation is reversed because of the coordinate swap, and
+`corner_inside_cone` checks it: it needs `cross u w > 0`, which `hex_corners_open` proves for each corner.
 
 ### `LemmaGInit.init` (C4, N 11.3 Steps 0, 1)
 
@@ -411,6 +413,9 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
   - `cross 1 i = 1 > 0`. The filled hull is the closed square (`filledHull_frontier_of_convex`), which lies in
     `{Im w ≥ 0} = {cross 1 w ≥ 0}`.
   - `two_arc_sectors` / `corner_sectors` hold on the same instance with `β₀ = 0`, `β₁ = π/2`, faces inside and outside.
+- `fill_corner_mb`, `fillY_corner_am`, `fillY_corner_mb`: the same hexagon, with the arcs split at `z_mb` (`c₀`: `z_mb → c_b → (0,0)`;
+  `c₁`: `z_mb → c_m → z_am → c_a → (0,0)`). For the Y side, take the image under `swapC` and swap the arc labels as
+  in the theorem statements.
 - `fill_corner_am`, `corner_inside_cone`: `r = 1`, `s = 1`, `z₀ = 0`, `K` = the hexagon `(0,0), (-1,-1), (-2,-3), (0,-4),
   (2,-3), (1,-1)`, which is convex.
   - The fill is the hexagon itself, `a = z_am = (-2,-3)`, `b = (0,0)`.

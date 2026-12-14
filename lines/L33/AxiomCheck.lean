@@ -85,6 +85,9 @@ import L33Topology
 #print axioms L33.corner_inside
 #print axioms L33.corner_inside_cone
 #print axioms L33.fill_corner_am
+#print axioms L33.fill_corner_mb
+#print axioms L33.fillY_corner_am
+#print axioms L33.fillY_corner_mb
 -- hexagon corner cones (new) and apex facts re-proved from L8 Hexagon.lean / Hexagon2.lean
 #print axioms L33.hex_cone_am
 #print axioms L33.hex_cone_mb
