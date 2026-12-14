@@ -1,6 +1,8 @@
 import SandpileL8.Tree
 import SandpileL8.Construction
 import SandpileL8.SeamCurve
+import SandpileL8.XSign
+import SandpileL8.Checker.RENotation
 
 /-!
 # L8: the closed-form τ data satisfy the hypotheses of the Phase C seam theorems (witnesses, "W")
@@ -58,23 +60,67 @@ theorem hm1_c {r : ℝ} (hr : 0 < r) :
   field_simp
   ring
 
+/-! ### The second-moment node identity, by the kernel checker
+
+`hm2_c` is a rational identity in `r` and `τ` that needs the cubic. A direct `field_simp; ring` proof peaks at
+about 13 GB of memory, so it is checked instead by the reflective checker (`Checker/`): with `r = w/(1-w)`,
+`w ∈ (0,1)`, the difference is reified, its numerator in `Z[σ][w]` is the zero polynomial (`P2.isZeroP`, exact,
+reduction modulo the cubic built in), and every divisor has a certified constant sign on the open box. -/
+
+open Checker in
+def zeroChk (e : RE) : Bool :=
+  (RE.divs e).all (dsgn 8 false false true true) && P2.isZeroP (RE.norm e).1
+
+open Checker in
+theorem zeroChk_sound {e : RE} (h : zeroChk e = true) {w : ℝ} (hw0 : 0 < w) (hw1 : w < 1) :
+    RE.eval 0 w e = 0 := by
+  unfold zeroChk at h
+  rw [Bool.and_eq_true, List.all_eq_true] at h
+  obtain ⟨hd, hz⟩ := h
+  obtain ⟨-, he⟩ := RE.norm_sound 0 w e (fun d hd' => dsgn_sound (hd d hd') le_rfl zero_le_one hw0.le hw1.le
+    (by simp) (by simp) (fun _ => hw0.ne') (fun _ => hw1.ne))
+  rw [he, P2.isZeroP_sound _ hz 0 w, zero_div]
+
+open Checker in
+def A1cR (r : RE) : RE := RE.tau / (RE.tau + r)
+open Checker in
+def VcR (r : RE) : RE := r * (RE.tau ^ 2 - 1) / (2 * (RE.tau + r) ^ 2)
+open Checker in
+def σcR (r : RE) : RE := RE.tau ^ 2 * (r + RE.tau + 1) / ((r + RE.tau) * (RE.tau ^ 2 + RE.tau + 1))
+open Checker in
+def hm2R (r : RE) : RE :=
+  VcR r + A1cR r ^ 2 - (r / (1 + r) * σcR r ^ 2 * (VcR (1 + r) + A1cR (1 + r) ^ 2)
+      + 1 / (1 + r) * (σcR r ^ 2 + 2 * σcR r * (1 - σcR r) * A1cR (r / (1 + r))
+        + (1 - σcR r) ^ 2 * (VcR (r / (1 + r)) + A1cR (r / (1 + r)) ^ 2)))
+open Checker in
+def rW : RE := RE.w / (1 - RE.w)
+
+set_option maxRecDepth 100000 in
+theorem hm2_chk : zeroChk (hm2R rW) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Mutant: with `σ` replaced by `1/2` the identity check computes `false`. -/
+theorem hm2_mut : zeroChk (VcR rW + A1cR rW ^ 2 - (rW / (1 + rW) * (1 / 2) ^ 2 * (VcR (1 + rW) + A1cR (1 + rW) ^ 2)
+    + 1 / (1 + rW) * ((1 / 2) ^ 2 + 2 * (1 / 2) * (1 - 1 / 2) * A1cR (rW / (1 + rW))
+      + (1 - 1 / 2) ^ 2 * (VcR (rW / (1 + rW)) + A1cR (rW / (1 + rW)) ^ 2)))) = false := by decide +kernel
+
 theorem hm2_c {r : ℝ} (hr : 0 < r) :
     Vc r + A1c r ^ 2 = r / (1 + r) * σc r ^ 2 * (Vc (1 + r) + A1c (1 + r) ^ 2)
       + 1 / (1 + r) * (σc r ^ 2 + 2 * σc r * (1 - σc r) * A1c (r / (1 + r))
         + (1 - σc r) ^ 2 * (Vc (r / (1 + r)) + A1c (r / (1 + r)) ^ 2)) := by
-  have ht := tau_pos
-  have hK : 0 < tau ^ 2 + tau + 1 := by positivity
-  have h1 : 0 < r * tau + r + tau := by positivity
-  rw [← sub_eq_zero]
-  have key : Vc r + A1c r ^ 2 - (r / (1 + r) * σc r ^ 2 * (Vc (1 + r) + A1c (1 + r) ^ 2)
-      + 1 / (1 + r) * (σc r ^ 2 + 2 * σc r * (1 - σc r) * A1c (r / (1 + r))
-        + (1 - σc r) ^ 2 * (Vc (r / (1 + r)) + A1c (r / (1 + r)) ^ 2)))
-      = r * tau * (r + 1) * (tau + 1) * (r * tau + r + tau) ^ 2 * (2 * tau ^ 3 - tau ^ 2 - 3 * tau - 2)
-        / (2 * (r + 1) * (r + tau) ^ 2 * (tau ^ 2 + tau + 1) ^ 2 * (r * tau + r + tau) ^ 2) := by
-    unfold A1c Vc σc
-    field_simp
-    ring
-  rw [key, tau_root']; simp
+  obtain ⟨w, hw⟩ : ∃ w : ℝ, w = r / (1 + r) := ⟨_, rfl⟩
+  have hw0 : 0 < w := by rw [hw]; positivity
+  have hw1 : w < 1 := by rw [hw, div_lt_one (by linarith)]; linarith
+  have hrw : w / (1 - w) = r := by rw [hw]; field_simp
+  have h := zeroChk_sound hm2_chk hw0 hw1
+  have ev : ∀ x : Checker.RE, Checker.RE.eval 0 w (A1cR x) = A1c (Checker.RE.eval 0 w x) ∧
+      Checker.RE.eval 0 w (VcR x) = Vc (Checker.RE.eval 0 w x) ∧
+      Checker.RE.eval 0 w (σcR x) = σc (Checker.RE.eval 0 w x) := fun x => by
+    refine ⟨?_, ?_, ?_⟩ <;> simp [A1cR, A1c, VcR, Vc, σcR, σc]
+  have er : Checker.RE.eval 0 w rW = r := by simp [rW, hrw]
+  simp only [hm2R, Checker.RE.eval_sub', Checker.RE.eval_add', Checker.RE.eval_mul', Checker.RE.eval_div',
+    Checker.RE.eval_pow', (ev _).1, (ev _).2.1, (ev _).2.2, er, Checker.RE.eval_one', Checker.RE.eval_ofNat'] at h
+  linarith
 
 /-! ## `node_equation` applied to the closed form (`tL = tR = τ`, `σ = σc r`) -/
 

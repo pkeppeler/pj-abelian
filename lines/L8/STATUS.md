@@ -86,7 +86,9 @@ Conclusion: all W items together are about one day (mostly Q(τ) and rational id
 
 **W done (`SeamWitness.lean`, default target):** every row above except E. Two identities needed the cubic
 (`hm2_c`: the numerator is `r τ (r+1)(τ+1)(rτ+r+τ)² · (2τ³-τ²-3τ-2)`; `a2W_lam`: `-τ(τ+1)(2τ³-τ²-3τ-2)`); the rest
-are rational identities. Build cost about 5 min (mostly `hm2_c`).
+are rational identities. `hm2_c` is checked by the reflective checker (`hm2_chk`: with `r = w/(1-w)` the reified
+difference has numerator exactly 0 in `Z[σ][w]`; mutant `hm2_mut`), because a `field_simp; ring` proof peaked at about
+13 GB and killed a CI runner. Build cost now about 15 s.
 
 **E for the wall rows done (`WallSums.lean`):** `unitIntX2` (unit-interval integral of `X²`, same closed-form status as
 `unitIntX`), `IXs n`, `JXs n` as `tsum`s for every `n` (`IXs_zero : IXs 0 = IX0`), closed forms `IXs_closed`,

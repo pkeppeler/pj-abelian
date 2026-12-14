@@ -460,6 +460,9 @@ import SandpileL8
 #print axioms SandpileL8.Vc_nonneg
 #print axioms SandpileL8.law_param_applies
 #print axioms SandpileL8.hm1_c
+#print axioms SandpileL8.zeroChk_sound
+#print axioms SandpileL8.hm2_chk
+#print axioms SandpileL8.hm2_mut
 #print axioms SandpileL8.hm2_c
 #print axioms SandpileL8.a1L_tau
 #print axioms SandpileL8.a1R_tau
