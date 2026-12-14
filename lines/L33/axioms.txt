@@ -212,3 +212,7 @@
 'L33.Pkg.gap_hstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.Pkg.gap_hseam' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.Pkg.cover_limit_pkg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.pattern_left_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.scaleY_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaT.hfillD_Y_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaT.hfillD_Y_node' depends on axioms: [propext, Classical.choice, Quot.sound]

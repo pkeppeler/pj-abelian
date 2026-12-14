@@ -1022,3 +1022,30 @@ contact-triangle instance would still rest on L11's certificates for them (NOTES
 
 AxiomCheck: 20 entries added (214 total). Step 4 (wall version, A.8, the Lemma G `init`/`step` assembly with
 `*match`, `hYO`, `hPO`, `hQ`) is not done yet.
+
+## Y-side `hfillD` case split wired to the sign input (`CuspSplit.lean`; R30 sec. 17 follow-up 1)
+
+`pattern_sign` and `lamY_ne_zero` now have a Lean consumer:
+
+- `pattern_left_Y`: `pattern_left` after `swapC`. The child's rays at `z_am` are `-(s'/s)` (toward `c_a'`) and `(s'/s)`
+  (toward `c_b'`) times the parent's rays `u` (toward `c_a`), `w` (toward `c_m`).
+- `scaleY_ne_zero`: on the tree of a unit interval (`root.r = 1`, `Q · τ^{2n} = ρ0`, as `unit_rho` gives on
+  `[-n-1, -n]`), `scaleY (nd σ) = cT · Λ_Y ≠ 0` at every node (`lamY_ne_zero`; `cT > 0` since `D2 > 0`).
+- **`hfillD_Y_split`**: given the tangent rule at `z_am` in hexagon terms (`γa ∥ ka u`, `c₈ ∥ k₈ w`, chain arcs
+  `γA`, `γc` along the child's rays scaled by `s'`), `s ≠ 0`, `s' ≠ 0`, F ⊆ Z, `hA1`, `hA2`, and A.4 (`s₁`, `s₂`)
+  **only under `s s' < 0`**: `hfillD` holds. Case split: `s s' > 0` → `hfillD_cone_Y` (child-cusp); `s s' < 0` →
+  `hfillD_cusp_cone` (parent-cusp), via `pattern_sign`.
+- **`hfillD_Y_node`**: the same at node `σ` of a unit-interval tree with `s = scaleY (nd σ)`, `s' = scaleY (nd
+  (false :: σ))`. `s, s' ≠ 0` are discharged by `scaleY_ne_zero`, so the only sign-dependent input left is A.4 in the
+  parent-cusp case.
+
+| hypothesis | NOTES | source | match |
+|---|---|---|---|
+| `da`, `d₈`, `dA`, `dc` (tangent vectors as positive multiples of hexagon rays) | N 9.1: arcs leave the contacts along the apex lines | LPS Thm 5.5 tangent rule (A.2 external) with ray orientation (`tangent_toward_apex`, A.2 ours) | = |
+| `hF`, `hK` | F ⊆ Z, Z in its corner cone | LPS Thm 7.1 (A.3); `hexY_cone_am` | = |
+| `hA1`, `hA2` | group D placements | `PlacementT` wrappers | = |
+| `hA4` (only when `s s' < 0`) | N 11.4 l. 949-951 | A.4 (ours, (d)) | = |
+
+Witness: the real configuration at a Y node, as for `hfillD_cone_Y` and `hfillD_cusp_cone` (both cases occur: the
+child-cusp case wherever `Q` stays on one side of 1, and the parent-cusp case where it crosses 1). AxiomCheck: 4
+entries added (218 total).

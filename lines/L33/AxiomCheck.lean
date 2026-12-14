@@ -249,3 +249,7 @@ import L33Topology
 #print axioms L33.Pkg.gap_hstruct
 #print axioms L33.Pkg.gap_hseam
 #print axioms L33.Pkg.cover_limit_pkg
+#print axioms L33.pattern_left_Y
+#print axioms L33.scaleY_ne_zero
+#print axioms L33.LemmaT.hfillD_Y_split
+#print axioms L33.LemmaT.hfillD_Y_node
