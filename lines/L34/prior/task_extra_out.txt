@@ -1,0 +1,34 @@
+(a) p(n) fits on n = 1..16 (and 1..12): residual rms of the best linear a n + b and quadratic a n^2 + b n + c fits; quadratic coefficient
+  u (factors without the letter 2)   p = [2, 3, 5, 7, 9, 13, 18, 23, 29, 37, 45, 53, 63, 73, 86, 103]
+                                     n<=16: rms lin   8.71 quad  1.16 a2 = 0.457 | n<=12: rms lin  4.34 quad  0.41 a2 = 0.410 | first diffs [1, 2, 2, 2, 4, 5, 5, 6, 8, 8, 8, 10, 10, 13, 17]
+  u (all)                            p = [3, 5, 8, 11, 14, 19, 25, 31, 38, 47, 56, 65, 76, 87, 101, 119]
+                                     n<=16: rms lin   8.71 quad  1.16 a2 = 0.457 | n<=12: rms lin  4.34 quad  0.41 a2 = 0.410 | first diffs [2, 3, 3, 3, 5, 6, 6, 7, 9, 9, 9, 11, 11, 14, 18]
+  k                                  p = [3, 6, 9, 14, 20, 26, 37, 50, 63, 80, 100, 120, 143, 172, 201, 234]
+                                     n<=16: rms lin  21.15 quad  1.86 a2 = 1.115 | n<=12: rms lin 10.49 quad  1.12 a2 = 0.989 | first diffs [3, 3, 5, 6, 6, 11, 13, 13, 17, 20, 20, 23, 29, 29, 33]
+  null sturm                         p = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+                                     n<=16: rms lin   0.00 quad  0.00 a2 = 0.000 | n<=12: rms lin  0.00 quad  0.00 a2 = 0.000 | first diffs [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  null torusA                        p = [2, 3, 5, 7, 9, 11, 14, 17, 21, 25, 29, 33, 38, 43, 49, 58]
+                                     n<=16: rms lin   3.58 quad  0.69 a2 = 0.186 | n<=12: rms lin  1.73 quad  0.26 a2 = 0.162 | first diffs [1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6, 9]
+  null torusB                        p = [2, 4, 7, 11, 15, 23, 31, 39, 49, 61, 76, 93, 112, 130, 148, 166]
+                                     n<=16: rms lin  13.74 quad  1.45 a2 = 0.723 | n<=12: rms lin  7.48 quad  0.98 a2 = 0.704 | first diffs [2, 3, 4, 4, 8, 8, 8, 10, 12, 15, 17, 19, 18, 18, 18]
+  null torusC                        p = [3, 5, 8, 11, 15, 19, 24, 29, 35, 41, 47, 53, 60, 67, 75, 90]
+                                     n<=16: rms lin   4.68 quad  1.31 a2 = 0.238 | n<=12: rms lin  2.31 quad  0.33 a2 = 0.216 | first diffs [2, 3, 3, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7, 8, 15]
+  null torusA_k                      p = [3, 5, 7, 11, 15, 19, 25, 33, 41, 50, 61, 72, 83, 97, 111, 126]
+                                     n<=16: rms lin   9.38 quad  0.46 a2 = 0.496 | n<=12: rms lin  5.33 quad  0.48 a2 = 0.503 | first diffs [2, 2, 4, 4, 4, 6, 8, 8, 9, 11, 11, 11, 14, 14, 15]
+  calib trib_bin                     p = [2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+                                     n<=16: rms lin   1.15 quad  0.30 a2 = 0.059 | n<=12: rms lin  0.79 quad  0.29 a2 = 0.070 | first diffs [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2]
+  calib subK_bin                     p = [2, 3, 5, 7, 9, 12, 15, 18, 20, 22, 24, 26, 28, 30, 32, 34]
+                                     n<=16: rms lin   0.68 quad  0.63 a2 = -0.014 | n<=12: rms lin  0.65 quad  0.64 a2 = 0.014 | first diffs [1, 2, 2, 2, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2]
+
+(b) s = eps = 470.917. Level-1 supertile slots inside the data: positions n = 1..7 map to [eps n, eps (n+1)) = 470..941, 941..1412, 1412..1883, 1883..2354, 2354..2825, 2825..3296, 3296..3767
+    base letters u(1..8) (c(0) := 0): 01101110   k(1..8): -1 -1 0 -1 -1 0 0 -1
+    longest common factor between slots i and j at relative alignment |d| <= 40 (rows/cols n = 1..7; under an exact letter-to-block substitution acting on u, same-letter slots would share ~hundreds):
+     n=1 (u=0):    .   51   93   55   48   42   54
+     n=2 (u=1):    .    .   58   65   64   67   55
+     n=3 (u=1):    .    .    .   51   70   70   54
+     n=4 (u=0):    .    .    .    .   58   95   64
+     n=5 (u=1):    .    .    .    .    .   49   63
+     n=6 (u=1):    .    .    .    .    .    .   48
+     n=7 (u=1):    .    .    .    .    .    .    .
+    same base letter: 11 pairs, LCF mean 59.4 max 70; different letter: 10 pairs, mean 62.1 max 95
+    control (random pairs of 471-windows, same alignment freedom, 264 pairs): LCF mean 65.5, q95 86, max 95
