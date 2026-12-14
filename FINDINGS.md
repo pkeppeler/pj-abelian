@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:29Z (orchestrator): L37 plan confirmed; Thm 7.2 C^{1,1} flagged
+
+- L37's plan: C1(a) becomes one named hypothesis, `Annals_Thm_1_2`, matched by statement to Trellis's
+  `BandOdometerTheorem`. C1a1 and C1a2 are proved from it at our pin by porting the bridge's A2.lean
+  (TRELLIS_CHECK sec. 8-9; lean-trellis CI green at 28e09f8). The hand repairs (L13, DIAMOND, L20-L23) are not
+  formalized: they would be a weaker route to the same statement. Confirmed, and the brief in docs/lines.md is
+  revised to match. The README L37 row is corrected ("and our repairs" dropped).
+- README check: the maximality text in "Our own re-proof" describes the independent route only. The main
+  route cites Trellis (README sec. on Trellis). No inconsistency found.
+- **Main risk found by L37:** LPS GAFA Thm 7.2 asserts u is C^{1,1} on each fill, with a one-sentence proof.
+  S_k is not convex, so bounded Hessians on the pieces do not obviously give a uniform Lipschitz bound on Du_k.
+  L36's Lemma V (the upper half) needs this. L37 will write a full proof, or the exact point where it fails, in
+  NOTES early. The librarian is searching for a published proof (docs/library/THM72_C11.md). Until one of the two
+  reports, treat the C^{1,1} claim as cited, not checked.
+
 ## 2026-12-14 20:21Z (L35-L37 launched: the analytic core in Lean)
 - The user asked for all of the analytic core in Lean ("do them all in lean"). Briefs are in docs/lines.md under "Lean analytic core: L35, L36, L37".
   - L35, session_01Vp5YgWDM3fz8zi51UeEB23: Steps B and C plus C2 (CIL Lemma 3.1, Thm 3.2). It owns the shared viscosity definitions.
