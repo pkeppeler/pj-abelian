@@ -1,0 +1,40 @@
+PASS A0 tau enclosure brackets the root of 2t^3 - t^2 - 3t - 2
+PASS A1 X0 decreasing on the enclosure
+PASS A2 0 < mu < lam < 1
+PASS A3 lam = tau^2/K matches l10core's cubic 7x^3-10x^2+11x-4 (sign change on [lam_lo, lam_hi] widened by 1e-12)
+     wall point |(w_{-k-1},0)| <= tau X0 lam/2: 0.307139
+PASS A4 wall point |(w_{-k-1},0)| <= tau X0 lam/2 <= C0 = 1 (squared items against 1)
+     wall Dw_k <= tau X0 (1-lam)/2: 0.283559
+PASS A4 wall Dw_k <= tau X0 (1-lam)/2 <= C0 = 1 (squared items against 1)
+     seam |S(sr k)|^2 <= (X0^2 lam^2 + Y0^2 mu^2)/2 [sq]: 0.065674
+PASS A4 seam |S(sr k)|^2 <= (X0^2 lam^2 + Y0^2 mu^2)/2 [sq] <= C0 = 1 (squared items against 1)
+     seam dX + dY <= X0 (1-lam) + Y0 (1-mu): 0.586777
+PASS A4 seam dX + dY <= X0 (1-lam) + Y0 (1-mu) <= C0 = 1 (squared items against 1)
+     small ball: top wall segment [0, w_{-k}] <= tau X0/2: 0.590699
+PASS A4 small ball: top wall segment [0, w_{-k}] <= tau X0/2 <= C0 = 1 (squared items against 1)
+     small ball: seam to S(-k), |S|^2 <= (X0^2+Y0^2)/2 [sq]: 0.285698
+PASS A4 small ball: seam to S(-k), |S|^2 <= (X0^2+Y0^2)/2 [sq] <= C0 = 1 (squared items against 1)
+     left wall point v_{-k-1} <= (tau X0 lam + Y0 mu/tau)/2: 0.323177
+PASS A4 left wall point v_{-k-1} <= (tau X0 lam + Y0 mu/tau)/2 <= C0 = 1 (squared items against 1)
+     left wall Dv_k <= (tau X0 (1-lam) + Y0 (1-mu)/tau)/2: 0.358220
+PASS A4 left wall Dv_k <= (tau X0 (1-lam) + Y0 (1-mu)/tau)/2 <= C0 = 1 (squared items against 1)
+     small ball: left wall segment [0, v_{-k}] <= (tau X0 + Y0/tau)/2: 0.681397
+PASS A4 small ball: left wall segment [0, v_{-k}] <= (tau X0 + Y0/tau)/2 <= C0 = 1 (squared items against 1)
+PASS A5 touches positive: w_{-k} >= (tau X0 - Y0/tau) lam^k / 2 > 0
+PASS A6 Dw_k > 0: tau dX > dY/tau on every unit interval, i.e. tau^2 X0 (1-lam) > Y0 (1-mu) (k = 0 worst, mu < lam)
+PASS A7 Corner.ball_of_scaling radius at C0 = 1: (1 + 259/60) lam^k, k = 0 value < 5.32
+PASS B1 (99/35)^2 = 9801/1225 > 8, so 99/35 > 2 sqrt 2
+PASS B2 (99/70)^2 = 9801/4900 >= 2, so 99/70 >= sqrt 2 (direction used in wbox_close)
+PASS B3 relative slack of 99/35 over 2 sqrt 2 is below 1e-4 (9801 vs 9800)
+PASS B4 1 + 99/35 <= 1 + 259/60 (the wall family fits ball_of_scaling's radius)
+PASS C1 arcs nondegenerate (junctions distinct)
+PASS C2 hq: every node keeps the left seam point S = q
+PASS C3 hcons: consecutive segments meet only at the junction (not collinear-overlapping)
+PASS C4 hfar: segments m, n with n >= m + 2 are disjoint (n < 40)
+PASS C5 hq-gamma: q is on no segment
+PASS C6 contacts approach q geometrically: |z_n - q|^2 strictly decreasing and |z_40 - q|^2 < 1e-12
+PASS A8 (E1): w_0 = (tau X0 - Y0/tau)/2 encloses 1/2
+PASS A9 left touches match L6/N 3.1 printed values P_0 = 0.681397, P_-1 = 0.323177 (to 1e-6)
+PASS D0 H(r) offsets transcribed as in HexCone.hexP
+PASS D1 (B1): every vertex of whex lies in (w_a, w_b) x [Dw/3, Dw] for all r > 0 (so the hexagon does: convex)
+ALL SEC15 CHECKS PASS

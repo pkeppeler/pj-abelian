@@ -1,0 +1,3 @@
+'R31.hex_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R31.toyY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R31.toyP' depends on axioms: [propext, Classical.choice, Quot.sound]

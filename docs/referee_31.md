@@ -1234,3 +1234,230 @@ under the same name, with an identical statement (text up to `:=`, whitespace-no
 | 3. `hstruct` (A.5) | faithful to N 7.4 (i)-(iii) with A.3; correctly an input; not stronger than the hand facts |
 | 4. `hfillD_cusp_cone` | faithful to N 11.4 l. 947-958; witness valid (exact) |
 | 5. re-proved L8 pieces | identical by name (Contact 45/45, Seam 8/8) |
+
+## 15. L33 279f6e4: Lemma G Step 3 (A.7, A.8, CornerBall), walls, Y side and chains, STATUS edits
+
+Head 279f6e4 (claude/line-L33-topology), five commits on c83abe7: 5e3f75a, bb30be6, b153580, 0e83be7, 279f6e4.
+
+**Build.** Local from-source build at 279f6e4 (same toolchain and Mathlib/TauCeti pins as before): `lake build` passed
+(10971 jobs), and `AxiomCheck.lean` prints 160 lines, all `[propext, Classical.choice, Quot.sound]`. This includes
+`Corner.*`, `Wall.g3_ball_wall`, `G3.g3_ball_Y` and `G3.Frame.concat_arc_chain`
+(analysis/referee_31/l33_279f6e4_build.log, l33_279f6e4_axioms.txt). When I checked, CI run 49361802121 was still
+`in_progress`, so CI is **unconfirmed**. The verdicts below rest on the local build only.
+
+Scripts (each has a fixed expected last line):
+* analysis/referee_31/witness_check_sec15.py: 31 PASS, then `ALL SEC15 CHECKS PASS`.
+* analysis/referee_31/compare_l8.py: `ALL SAME-NAME STATEMENTS IDENTICAL`.
+* analysis/referee_31/Sec15Checks.lean: compiles with no errors, and its three `#print axioms` lines show only the
+  standard axioms (Sec15Checks.out).
+
+### 15.1 Priority 1: inputs A.7 (scaling) and A.8 (structural)
+
+STATUS l. 694-703. Lean consumers: CornerBall.lean:66 `hYball_of_scaling` (`hwpt`, `hDw`, `hspt`, `hdXY`,
+`hstruct`) and :89 `hPball_of_scaling`.
+
+**Indexing first.** lemmaG's step `k` is the region `R_{-k}`. Check: `(GY 0).EU {0..5} = G₀.EU {0, 8, 9, 10}`
+(LemmaG.lean:131), which is `C_Y` after `Y_0` is cut off. Its boundary is the top wall `[0, w_{-k}]`, the two chains of
+`Y_{-k}` toward `-k-1`, and the seam from `S(-k)` to the corner (N 11.3 Step 2, "Given R_{n+1}, bounded by ...").
+Those chains lie in the hexagons of the unit interval **[-k-1, -k]**. So the real roots are:
+* seam: `sr k = (Xa, Ya, r, dX, dY) = (X(-k-1), Y(-k-1), 1, X(-k) - X(-k-1), Y(-k) - Y(-k-1))`;
+* top wall: `wr k = (1, 1, w_{-k-1}, w_{-k})`;
+* left wall: `(1, 1, v_{-k-1}, v_{-k})`.
+
+**(a) True with the cited sources, with `C₀ = 1` and `ℓ = λ`.** Closed forms (l10core.py:3, N 11.1 (E1), N 3.1, N 6.6):
+`X(-k) = X0 λ^k`, `Y(-k) = Y0 μ^k`, `w_n = (τX(n) - Y(n)/τ)/2`, `v_n = (τX(n) + Y(n)/τ)/2`. Each quantity in A.7 is
+`aλ^k + bμ^k` with `a, b ≥ 0` (or the square root of a sum of squares of such terms). Since `0 < μ < λ < 1`, each is
+`≤ (a + b) λ^k`. witness_check_sec15.py A0-A9 certifies `a + b ≤ 1` for all nine items. It uses exact rational
+arithmetic on a `2^-60`-refined subinterval of Lean's `tau_mem` enclosure.
+
+| item | constant `a + b` (float) |
+|---|---|
+| wall point `w_{-k-1}` | 0.3071 |
+| `Dw_k` | 0.2836 |
+| `\|S(sr k)\|` (squared) | 0.0657 |
+| `dX + dY` | 0.5868 |
+| top-wall segment `[0, w_{-k}]` | 0.5907 |
+| seam to `S(-k)` (squared) | 0.2857 |
+| left-wall point `v_{-k-1}` | 0.3232 |
+| `Dv_k` | 0.3582 |
+| left-wall segment `[0, v_{-k}]` | 0.6814 |
+
+Cross-checks: `w_0` encloses 1/2 (E1), and `v_0 = 0.681397`, `v_{-1} = 0.323177` match N 3.1's printed L6 touches.
+`Valid (wr k)` (`w_{-k-1} < w_{-k}`) holds by A6 of the script (N 6.6).
+
+Two wording nits in A.7 (STATUS l. 694-699). Neither changes the truth of the statement.
+* "the depth-`k` unit interval (`n = -k`)" with "`|S(n) - O|`" and "`|(w_n, 0) - O|`" points at the interval's
+  right end. Lean's `hspt` / `hwpt` are at the root's left end, `S(sr k) = S(-k-1)` and `(w_{-k-1}, 0)`. Both
+  versions hold. STATUS should name the interval `[-k-1, -k]` and the left endpoint.
+* "`Y ≤ Y0 μ^{k-1}`" quotes E3's bound on `[n, n+1]`. The exact value is `Y(-k) = Y0 μ^k`, and only `μ < λ` is used.
+
+The seam part of A.8's small ball ("its seam from the corner") needs `|S(c)| ≤ |S(-k)|` for `c ≤ -k`. That is
+`|S|² = (X² + Y²)/2` together with the monotonicity of X and Y (L10 Theorem 1). A.8 should cite Theorem 1 for it.
+
+**(b) No stronger than the hand proof.** N 11.3 Step 3 (l. 917-920) says: "R_n lies in the disc of radius C lam^{-n}
+about the corner: its boundary is the wall segment [0, w_n] plus chains of Y_n of size O(lam^{-n}) (G3 and B1 scale
+with the unit interval's increments, lam^{-n} X0 and mu^{-n} Y0)." A.7 is the scaling clause, made explicit. A.8 is
+the boundary description: chains in their family's hexagons (A.3 + A.6), with closure points `S(-k)`, `(w_{-k}, 0)`
+and the root contact `z_{-k-1,-k}`, which is hexagon vertex 0. Both are equal to the hand facts, not stronger.
+
+One gap in A.8's citation. "A.6 for the chains" covers only seam chains: A.6 is stated through
+`Frame.concat_arc_chain`, and `Frame` is built on the seam tree `St`. A.8 also needs the wall chains `Γ^W` to lie in
+the hexagons `whex` of the wall tree. That is the same fact (LPS 7.1 for the wall family, with N 3.1 (c)), but it
+should be named, either as A.6 for the wall family or inside A.8.
+
+**(c) The real configuration is a witness.** Take:
+* `O = G₀.v 0` (the corner), `ℓ = λ`, `C₀ = 1`;
+* `wr`, `sr` as above;
+* `R k = (GY k).EU {0..5}` (resp. `GP`).
+
+Then A.7 gives `hwpt`, `hDw`, `hspt`, `hdXY`, and A.8 gives `hstruct`. `hYball_of_scaling` returns
+`R k ⊆ closedBall O ((1 + 259/60) λ^k)` and the limit `→ 0`. These are exactly lemmaG's `hYball` and `hεY`
+(LemmaG.lean:137, 139), with `εY k = (1 + 259/60) λ^k`. The P side is the same. **No mismatch.**
+
+L33's correction (hYball bounds the curve) checks out. lemmaG's `hYball` bounds `(GY k).EU {0..5}`, which is the
+curve. `side` passes it straight to `nested_cover`, and the step from the region to the curve happens inside that
+call: Nested.lean:17-20 `filledHull_subset_closedBall` proves
+`filledHull K ⊆ closedConvexHull K ⊆ closedBall O ε`, and nested_cover uses it at Nested.lean:47. No extra
+`filledHull` hypothesis is needed, and none is hidden.
+
+**Verdict: A.7, A.8 FAITHFUL, correctly labelled as inputs, true on the real configuration (`C₀ = 1`).** Fix the
+wording of the indexing and cite Theorem 1 and A.6 for the wall family.
+
+### 15.2 Priority 2: CornerBall.lean
+
+* `ball_of_scaling` (CornerBall.lean:32):
+  - wall points satisfy `‖p - O‖ ≤ (99/35) D + ‖a - O‖ ≤ (1 + 99/35) C₀ℓ^k`;
+  - seam points satisfy `≤ (1 + 259/60) C₀ℓ^k`;
+  - `1 + 99/35 = 134/35 ≤ 319/60` (script B4), so the single radius `(1 + 259/60) C₀ ℓ^k` covers both.
+  - The limit is `tendsto_pow_atTop_nhds_zero_of_lt_one` scaled by a constant, with hypotheses `0 ≤ ℓ < 1`, which hold
+    for `ℓ = λ`. Correct.
+* `hYball_of_scaling` (:66) uses the top wall `whex (wNode q (wr k))` with `g3_ball_wall (hw k) []`, and the seam
+  `hexY (gNode tau q (sr k))` with `g3_ball_Y`. These are the right families: the Y side borders the top wall, N 11.3
+  Step 1.
+* `hPball_of_scaling` (:89), the left wall as `swapH '' whex`:
+  - `swapH` is `x + iy ↦ y + ix` (Placement.lean:112; `swapH_re = im`, `swapH_im = re`): a reflection in the diagonal,
+    with no sign change.
+  - The image of the top-wall box `(w_c, w_c') × [Dw/3, Dw]` in (ξ, η) is `[Dv/3, Dv] × (v_c, v_c')`, which is N 11.1
+    (B1)'s mirror "(0, Dv] x (v_c, v_c') in (xi, eta)".
+  - The centre `swapH (w_a, 0) = (0, v_a)` is the left-wall touch.
+  - The rays match N 11.1 (B4): "left-wall hexagon ... z + (Dv/6) swap(H(1))", and `swap(z + sH) = swap z + s swap H`.
+  - The isometry step `swap_ball` (:81) uses `isometry_swapH`.
+  - **No orientation or sign slip.**
+* Satisfiable: Sec15Checks.lean `R31.toyY`, `R31.toyP` instantiate both wrappers with STATUS's toy witness
+  (`O = 0`, `ℓ = 1/2`, `C₀ = 2`, `R k = {0}`, wall node `(1, 1, 0, ℓ^k)`, seam node `(0, 0, 1, ℓ^k/2, ℓ^k/2)`). Both
+  compile with standard axioms. The real instance is 15.1 (c).
+
+**Verdict: FAITHFUL; radius correct and → 0; left wall correct.**
+
+### 15.3 Priority 3: walls (0e83be7)
+
+* **Re-proof of L8 Wall.lean:** `Wp`, `wall_form`, `xiStar`, `wall_contact`, `wall_child`, `wall_triangle`,
+  `wall_branch`. All 7 L8 declarations are present with identical statements (compare_l8.py: same 7, different 0,
+  L8-only none).
+* **Wall tree:**
+  - `wStep` (WallG3.lean:150) gives `false ↦ (k_a, k_a + k_b, w_a, w_m)` and `true ↦ (k_a + k_b, k_b, w_m, w_b)`.
+  - `WSt.wm = w_a + (2 + r)/(3(1 + r)) Dw` with `r = k_b/k_a`, which is N 3.1 (b) `sW(r)`. `wall_child` proves this
+    from the contact equations.
+  - Contraction: `frac_bounds` gives `sW ∈ [1/3, 2/3]`, so `wNode_Dw_le` gives `Dw ≤ (2/3)^d Dw₀`. That is N 3.1 (d),
+    "contract by max(sW, 1 - sW) < 2/3".
+  - `children_wz` (:253) proves that the children's contacts are vertices 2 and 4 of `wz + Dw/(3(1+r)) hexP r`. So the
+    wall frame is the seam frame's `T(r)`, not mirrored.
+  - `whex` is N 11.1 (B1)'s `Z = z_ab + Dw/(3(1+r)) H(r)`. Script D1 checks exactly in `r` that its six vertices lie
+    in `(w_a, w_b) × [Dw/3, Dw]`, which is (B1).
+* **99/35:** `(99/35)² = 9801/1225 > 8 = (2√2)²`, with slack exactly `1/1225` (script B1, B3). In the box lemma,
+  `wbox_close` (:231) proves `‖p - q‖ ≤ (99/70) Dw` through `norm_le_of_sq`, from
+  `‖p - q‖² ≤ 2 Dw² ≤ (9801/4900) Dw²`. That is the right direction (an upper bound on a norm by a constant
+  `≥ √2`), and Lean checks it, so a wrong direction could not compile. `g3_ball_wall` (:286) adds two such bounds:
+  `(99/70)(Dw' + Dw) ≤ (99/35) Dw`. It is used only as an upper radius (CornerBall). **Valid, used in the right
+  direction.**
+* `g3_ball_wall` is faithful to N 8.2 l. 638-640, "the subtree hexagons lie within 2 sqrt2 Dw = 2.83 Dw of (w_a, 0)".
+* **Finding W1 (bookkeeping, not a mathematical gap).** STATUS says "the walls: **done**". But the wall (G3) bound is
+  composed into only one consumer, the corner balls. Two other consumers have no Lean lemma:
+  - the wall-gap tiling: Lemma T (iv) for `G_W(n, n+1)`, i.e. a `cover_limit` with `ε d = (99/35)(2/3)^d Dw₀`;
+  - the wall chains `Γ^W`: `concat_arc`'s `hdiam`, `hp`, the analogue of `Frame.chain_diam` / `chain_contacts`.
+
+  `Frame` is built on the seam `St`, and `WSt` is not a `Frame`, so the seam lemmas do not cover the walls (`git grep`
+  finds no `cover_limit` or `chain_*` use of `WSt`). Both are short from `wNode_Dw_le`, `whex_close` and `wz_mem`:
+  `wz = (ξ*, Dw)` with `ξ* ∈ [w_a, w_b]`, and `Dw → 0` along a chain toward a touch. Until then, the ledger rows for
+  wall chains and wall gaps should read "input (G3, wall)" or "not composed", not "done".
+
+**Verdict: FAITHFUL (re-proof identical, tree and constant correct); STATUS overstates the walls (W1).**
+
+### 15.4 Priority 4: Y side and chains (bb30be6)
+
+* **ContactY versus L8:** 27 declarations in L33, 27 in L8, all same name and identical statement (compare_l8.py),
+  as in 14.4.
+* **Frame refactor, P side:**
+  - Every declaration name of the c83abe7 G3.lean is still present at 279f6e4, with an identical statement (34 same,
+    0 different, none missing). That includes `hex`, `scale`, `children_contacts`, `hexP_norm_le`, `hex_close`,
+    `side_close`, `g3_ball`, `cover_limit_tau`.
+  - `hex`'s body changed text (`frameP.hexF s`), but Sec15Checks `R31.hex_unchanged` proves by `rfl` that it equals
+    the c83abe7 definition `convexHull ℝ (range fun i => z tau s + (scale s : ℂ) * hexP s.r i)`.
+  - **No P-side statement changed meaning.**
+* **Y frame:** `frameY = ⟨zY tau, c Λ_Y, swapC ∘ hexP⟩`, i.e. N 11.1 (B4)'s "Seam-Y hexagon: z + c Lam_Y swap(H(1))"
+  for general `r`, with `Λ_Y` of either sign. `frameY_good` is proved:
+  - `contact_close_Y` with `29/20`;
+  - the children identities from `contact_triangle_Y_tau`;
+  - the vertex bound for `swapC ∘ hexP`.
+
+  So `g3_ball_Y` has no hypothesis beyond `Valid root`. It is faithful.
+* **Chain lemmas** `Frame.chain_diam` (G3.lean:492), `chain_contacts` (:521), `concat_arc_chain` (:555):
+  - The bounds `2 · (259/120) κ^n (dX₀ + dY₀)` and `(29/20 + 17/24) κ^n (dX₀ + dY₀)` follow from `hex_subset_ball`,
+    `node_sum_le` and `kap_pow_le`, using `n ≤ depth`.
+  - The constant seam endpoint is right: `gStep … false` keeps `(Xa, Ya)`, and `true` keeps `(Xa + dX, Ya + dY)`.
+  - `concat_arc_chain` passes `hinj`, `hcons`, `hfar`, `hqγ` through unchanged to `concat_arc` (C1, audited in
+    sec. 1-6).
+  - **Faithful.**
+* **A.6** (STATUS l. 686-692) matches N 7.4 (i): "`d_1 = y`, `d_{j+1} = x ⊕ d_j`; `α_j` is the arc of fill`(x, d_j, ·)`
+  between `z_{x d_j}` and `z_{x d_{j+1}}`".
+  - The node `[x, d_j]` has `z_{x d_j}` as vertex 0 and its child contact `z_{x d_{j+1}}` as vertex 2 or 4.
+  - So the `n`-th arc lies in the `n`-th node's hexagon (LPS 7.1), at depth `≥ n`, with junctions at those contacts.
+  - Correctly an input: the Lean arcs are abstract.
+  - Caveat: as stated, A.6 is only for seam chains. See 15.1 and W1 for the wall chains.
+* **Satisfiable:**
+  - The real configuration is the witness. `hinj`, `hcons` and `hfar` are Lemma T (i) (group B), and `hhex` is A.6.
+  - Supporting evidence (script C1-C6): the polyline through the P-side chain contacts toward the left end of a unit
+    interval. It is exact, but at the rational proxy `t = 12/7`, since Lean's `Frame` fixes `t = τ`.
+  - The segments are triangle sides, so `hhex` holds by `children_contacts`.
+  - Checked to depth 40: consecutive segments are not collinear, segments two or more apart are disjoint, `q` is on
+    no segment, and `|z_n - q|` is strictly decreasing.
+  - This is not an instance at `τ` and not a proof for all `n`. I report it as evidence only.
+
+**Verdict: FAITHFUL; Frame refactor meaning-preserving; ContactY identical; A.6 faithful for seam chains.**
+
+### 15.5 Priority 5: STATUS edits (5e3f75a, b153580)
+
+* **(B1) wording** (STATUS l. 883-886):
+  - "(B1) is exact algebra (L10 11.1, [proved])": correct. Script D1 re-derives it from `hexP` exactly.
+  - "Lean has the equivalent containment (`wall_triangle` plus the box `[w_a, w_b] × [0, Dw]`)": **not accurate.**
+    Lean has the contacts in the box (`wz_mem`, `child_wz_mem`) and the hexagon within `(99/70) Dw` of its contact
+    (`whex_close`). That suffices for the ball bound, but it does not imply the hexagon lies in the open strip
+    `w_a < ξ < w_b`.
+  - (B1)'s strip form is what `StepHyps.strip` needs (STATUS l. 368, 713), and there it is still an input.
+  - Suggested wording: "Lean proves the weaker ball form; (B1)'s strip form stays an input for `strip`."
+  - "The lemmaG_checks.py line ... is a numerical confirmation, not a proof step": correct.
+* **"(G2) rests on L11's certified result":** correct, and consistent with 14.1.
+  - P side: L11 NOTES 2.5 is marked "[proved]".
+  - Y side: L11 NOTES 3.7 is "[certified: interior-disjointness ...]", with fill-level (1a)/(1b) via 3.8 and (2) via
+    4.2.
+  - STATUS cites 3.7 for the Y side. It should also cite 3.8 and 4.2, which carry the fill-level and placement items.
+    Minor.
+* **The open "hfillD angle check in the triangle instance":** a **bookkeeping note, not a gap.**
+  - It concerned a toy joint witness for `cover_limit_tau`: fills replaced by contact triangles. The triangle sides do
+    not leave `z_am` along the apex rays, so `hfillD_cone_*`'s tangent hypotheses fail for that instance only.
+  - The real configuration is the witness (14.1, where `hfillD` comes from `hfillD_cone_P`), so the theorem's
+    satisfiability does not depend on the toy.
+  - b153580 replaced the paragraph accordingly. At 279f6e4 only the one-sentence remark at l. 832 remains, and it is
+    accurate.
+  - The angle check would matter only if someone wanted a checked toy instance. Nothing in the proof chain needs it.
+
+### 15.6 Summary
+
+| item | verdict |
+|---|---|
+| 1. A.7, A.8 | faithful to N 11.3 Step 3 and 11.1 (E1)/(E3), 3.1, 6.6; correctly inputs; true on the real configuration with `C₀ = 1`, `ℓ = λ` (exact); the real configuration is a witness for `hYball`/`hPball`/`hε*` with `ε k = (1 + 259/60) λ^k`; the region containment is inside `nested_cover` (Nested.lean:17-20), no extra step. Nits: index the interval as `[-k-1, -k]` with left-end centres; cite Theorem 1 for the seam part; A.6 must also cover wall chains |
+| 2. CornerBall | faithful; radius `(1 + 259/60) C₀ ℓ^k` dominates the wall part (`1 + 99/35`) and → 0; left wall = `swapH` image, no sign slip; toy instances compile (Sec15Checks) |
+| 3. walls | L8 Wall.lean re-proof identical (7/7); tree, `sW`, `T(r)` frame correct; `99/35 > 2√2` (9801 > 9800) and used as an upper radius, enforced by Lean; W1: the wall-gap `cover_limit` and the wall-chain `hdiam`/`hp` are not composed, so "walls: done" overstates |
+| 4. Y side, chains | ContactY identical (27/27); Frame refactor meaning-preserving (34/34 same statements, `hex` equal by `rfl`); `g3_ball_Y` faithful; chain lemmas faithful; A.6 faithful (seam chains); satisfiable via the real configuration, proxy polyline evidence only |
+| 5. STATUS | "(B1) ... equivalent containment" inaccurate (Lean has the weaker ball form; the strip stays an input); "(G2) rests on L11's certified result" correct (add L11 3.8, 4.2 for the Y side); the open angle check is a bookkeeping note about a toy instance, already superseded |
+| build | local 279f6e4 build green, 160/160 standard axioms; CI 49361802121 in progress at writing, unconfirmed |
