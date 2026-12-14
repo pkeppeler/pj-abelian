@@ -695,10 +695,26 @@ LPS's own proofs of A.1 and A.3 are incomplete; L12/L13 carry them (docs/citatio
 - `init` / `step` `G₀.meet`, `G₀.v_inj`, `G.meet`, `G.v_inj`.
 - `step` `strip`: (B1), which is L10 sec. 11.1's own exact algebra (not L11).
 
-**C. (G3) diameter bounds** (a separate hand input; formalizing it is 300-500 lines of explicit geometry, deferred):
-- `concat_arc` `hdiam`, `hp`.
-- `cover_limit_G3` `hG3`.
-- `lemmaG` `hYball`, `hPball`, `hεY`, `hεP`.
+**C. (G3) diameter bounds.** P side **proved** (`G3.lean`): `g3_ball`, `cover_limit_tau`, with exact rational
+constants. Remaining for C:
+- the structural input `hstruct` (A.5 below);
+- the Y side and the walls (not yet done; same steps in the swapped frame).
+
+The other C rows (`concat_arc` `hdiam`, `hp`; `lemmaG` `hYball`, `hPball`) follow from the same bound for the chains
+and the Lemma G regions, but are not yet composed.
+
+**A.5 (structural; construction of the curves).** `cover_limit_tau`'s `hstruct`: the gap curve `J_σ` lies in the
+union of the hexagons of `σ`'s subtree and `σ`'s seam rectangle. It holds because each edge of `G σ` is one of three
+kinds:
+- a fill arc of a subtree node;
+- a chain, which is the closure of fill arcs of subtree nodes (N 7.4 (i): chain fills `fill(x, d_j, ·)` belong to the
+  subtree of `[a, b]`; the closure adds seam points);
+- a seam piece `S([a_σ, b_σ])`.
+
+The fills lie in their hexagons by LPS Thm 7.1 (A.3). Seam points `S(c)`, `c ∈ [a_σ, b_σ]`, have `X(c) ∈ [Xa, Xa+dX]`
+and `Y(c) ∈ [Ya, Ya+dY]`, by monotonicity of X and Y (L10 Theorem 1). Each node's data `(Xa, Ya, r, dX, dY)` is
+`gNode τ` of the root's: L10 sec. 2.1 and Theorem 1 (the mediant rules `sX`, `sY`). In Lean `G σ` is an abstract
+plane graph, so this link between its edges and the fills is an input.
 
 **D. "Meets inside" placements.** All composed in Lean (`PlacementT.lean`, `FillD.lean`) down to local geometric
 inputs:
@@ -724,6 +740,7 @@ The geometric inputs are:
 `lemmaT` `G.arc 2, 3` (the seam pieces are simple) are not bookkeeping: they are L10 Theorem 1.
 
 Fully closed in Lean, given the inputs above:
+- (G3) on the P side, given A.3 and A.5 (`cover_limit_tau`);
 - the theta-curve theorem;
 - the C1-C4 topology;
 - T(iv) given (G3);
@@ -739,3 +756,52 @@ Fully closed in Lean, given the inputs above:
   - Use: every chain arc that enters a corner or theta theorem gets its `C1Start` from its first fill arc's.
   - Hypotheses: injectivity and `C1Start` of the first piece (A.1, A.2), and the meeting condition (B).
   - Witness: `γ` the segment `0 → 1`, `R` the segment `1 → 1 + i`.
+
+## (G3), P side (`Contact.lean`, `G3.lean`)
+
+**Re-proved from L8** (marked in the file header): `tau`, `tau_mem` (`1.7148059167 < τ < 1.7148059168`), the cubic
+facts (L8 `Algebra.lean`), the contact formula, and `contact_triangle_tau` (L10 Theorem 2, L8 `Contact.lean`). The
+only change: L8's `simp` argument lists carry arguments unused at this Mathlib pin, so `Contact.lean` sets
+`linter.unusedSimpArgs false`.
+
+New:
+- `G3.St`, `gStep`, `gNode`: the positional tree `(Xa, Ya, r, dX, dY)`.
+  - `tri_gNode` identifies its `(r, dX, dY)` part with `Seam.sbNode`.
+  - `node_valid_sub`: data stay positive, and each descendant's X- and Y-intervals lie inside the ancestor's.
+- `seamRect_close`: seam points of a node lie within `(17/24)(dX + dY)` of `S(a)`. Exact: the squared distance is at
+  most `(dX² + dY²)/2`, and `17/24 ≥ 1/√2`.
+- `contact_close`: the contact lies within `(29/20)(dX + dY)` of `S(a)`.
+  - The τ-range needed is `1 < t ≤ 43/25`, and `τ < 1.7148059168 < 43/25` (`tau_le`).
+  - The coefficient inequalities: `cx, cy ∈ [0, 1/2]`; `0 ≤ ex = (rt+t+1)/(2(t+r)) ≤ (1+t)/2` (from `1 ≤ r + t²`);
+    `0 ≤ ey = (r+t-1)/(2(1+rt)) ≤ t/2` (from `r - 1 ≤ rt²`). These are N 7.4's `(rτ+1)/(τ+r) ≤ τ`,
+    `(r+τ)/(1+rτ) ≤ τ`.
+  - Then `1/4 + (1+t)²/4 ≤ (29/20)²` for `t ≤ 43/25`.
+- `children_contacts`: L10 Theorem 2 in complex form. The children's contacts are `z + s·hexP 2` and `z + s·hexP 4`.
+- `hex_close`: every vertex of `H(r)` has norm at most `|hexP 4 - hexP 2| = √(5r²+6r+5)` (squared checks). So the
+  hexagon lies within `|z_mb - z_am|` of `z_ab`.
+- `side_close`: `|z_mb - z_am| ≤ (29/20 + 17/24)(dX + dY) = (259/120)(dX + dY)`. The children's increments add up
+  to the parent's.
+- **`g3_ball`**: for every node `σ` and descendant `σ'`, `hex σ' ⊆ closedBall (S σ) ((259/60)(dX_σ + dY_σ))`, and
+  `seamRect σ ⊆` the same ball. `259/60 ≈ 4.32` is below N 8.2's 6.51; the exact route avoids NOTES' double count.
+  `cover_limit_G3` accepts any `C`, so the ledger row is "=" with a better constant.
+- **`cover_limit_tau`**: `cover_limit_G3` at `t = τ` with `hG3` discharged by `g3_ball`. The new hypothesis is
+  `hstruct` (A.5).
+
+Ledger: `cover_limit_tau`.
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| `hG`, `hL`, `hR`, `hseam` | as in `cover_limit_G3` | as there | as there |
+| `hroot : Valid root` | the root interval has `r > 0`, `dX, dY > 0` | L10 sec. 2.1 | = |
+| `hstruct` | each gap curve lies in its subtree's fills and its seam piece; fills ⊆ hexagons | N 7.4 (i)-(iii) definitions, LPS Thm 7.1 (A.3), L10 Theorem 1 (A.5) | = (it replaces (G3) by its two ingredients) |
+
+Witnesses:
+- `g3_ball` and the lemmas before it have no geometric hypotheses (only `Valid root`), so they need none.
+- For `cover_limit_tau` I have **no checked joint witness**. `cover_limit_G3`'s similar-triangle tree satisfies
+  `hG3`, but not `hstruct` for the τ-hexagons. An instance built from the τ-contacts (fills replaced by their contact
+  triangles, chains by polygons through the chain contacts, straight seam pieces) satisfies `hstruct`. Its
+  `NodeHyps` (planarity) rest on (G2), which is numerical only: L10 sec. 6.2, `delta_check.py`, depth 12, 0
+  overlaps.
+- So the joint satisfiability of `cover_limit_tau` is supported by the real configuration, not by a checked instance.
+  The global-vs-local risk is low, because `hstruct` is a containment and every other hypothesis is unchanged from
+  `cover_limit_G3`.

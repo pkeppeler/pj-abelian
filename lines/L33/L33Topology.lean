@@ -29,3 +29,5 @@ import L33Topology.Placement
 import L33Topology.PlacementT
 import L33Topology.ChainC1
 import L33Topology.FillDCusp
+import L33Topology.Contact
+import L33Topology.G3
