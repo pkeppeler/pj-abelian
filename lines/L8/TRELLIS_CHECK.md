@@ -939,14 +939,23 @@ reconcile item 4 below (sec. 4/6).
 
 ## 6. Reconcile items: verdicts (supersedes the open items of secs. 1.14, 1.15 and 4)
 
-Scripts and logs: `tools/trellis_recon/` (run against lines/L23; reproduced in this session). Note: "REPORT 10.7 /
-10.8 / 10.15" and "per-circle δ" in the earlier text were dangling: L23/REPORT.md has no sec. 10.x, and no project file
-defines a unit-string δ. The relevant sections are REPORT 2, 9.4, 9.5 and USES rows 15, sec. 3.
+Scripts and logs: `tools/trellis_recon/` (run against lines/L23; reproduced in this session).
+
+**Correction (orchestrator review, after merging integration at 1e47718).** An earlier version of this section said
+"REPORT 10.7 / 10.8 / 10.15 and the per-circle δ are dangling". That was wrong. REPORT 10.3 (S81), 10.7 (M10), 10.8 (M11)
+and 10.15 (M24) exist, and 10.15 (2)-(3) defines δ = ±v(U, C_i) by the unit circle's **role** in C0's gap. That is per
+occurrence, and it matches the witness below.
+- **Cause of the miss:** the reconcile search (grep over `lines/L23/REPORT.md` and `USES.md`) ran on the working tree of
+  `claude/line-L8-lean`. That tree still had the L23 files from an old merge (REPORT.md at 05a6de8, 593 lines; 3545 lines
+  on the integration branch).
+- **Rule from now on:** before auditing another line's files, run `git fetch` and fast-forward to the integration branch
+  (or read through `git show origin/claude/sleepy-newton-ik980m:<path>`), and record the commit read.
+- **What was stale in L23:** the M6 bullet in REPORT 9.4. L23 has since marked it superseded (9d36e57).
 
 | item | verdict | one-line reason |
 |---|---|---|
 | 1. Lemma 8.1 offsets | **CONVENTION ONLY** (plus offset); **our USES sec. 3 text is stale** (minus offset) | Trellis's i·v_ik and +v_ji are exactly what our symbolic computation gives; USES l.91 still has the paper's -v_ji typo |
-| 2. unit-string diagonal | **no conflict with anything we assert; our [cited] planar step is wrong for c_i = 1** | we never had a per-circle rule; the witness confirms the choice must be per occurrence |
+| 2. unit-string diagonal | **AGREES**: our δ (REPORT 10.15) is per occurrence (role in C0's gap), like Trellis's `UnitOccurrenceOrientation` | the witness confirms the choice must be per occurrence; only the superseded M6 text in REPORT 9.4/9.5 treated 8.1 at c_i = 1 as a pure planar lemma |
 | 3. sec. 5 base a-vectors | **CONVENTION ONLY**: (v, a)_ours = -(v, a)_Trellis, same indices | the global sign flip only swaps the T_i^+ / T_i^- labels |
 | 4. TileOdometer transfer | **route chosen: cite Trellis's canonical g**; our h_0 meets `TileOdometer` clause by clause to c <= 1500 | general c is Trellis's `BandPeriodicOdometer`; transfer by `TileOdometerTranslationUniqueness` |
 
@@ -959,7 +968,7 @@ defines a unit-string δ. The relevant sections are REPORT 2, 9.4, 9.5 and USES 
   - Against v_ki, the plus offset is +v_ki for i = 2, 3 and -v_ki for i = 1.
   - This is the genealogy sign: v(child, parent) = i·v(parent, child), the same rule as Trellis `RecursiveVectorSystem`.
   - REPORT 9.4 ("v_ki up to the common sign", "+v_ji, typo e.rioffset") and USES row 15 are right.
-- **Fixes for L23 (not edited by L8):**
+- **Fixes for L23 (not edited by L8; L23 has applied them, 9d36e57):**
   - USES sec. 3, l.91, still reads "v_ki ... -v_ji ... they agree". This is pre-M6 text that inherited the paper's typo.
     It should read "+v_ji; i·v_ik (= ±v_ki by genealogy)".
   - USES also says `annals_fig.py` builds its R tiles "from these formulas". It does not: it uses the e.leftdecomp shifts
@@ -968,19 +977,22 @@ defines a unit-string δ. The relevant sections are REPORT 2, 9.4, 9.5 and USES 
 **2. Unit strings.**
 - **Trellis:** `UnitOccurrenceOrientation` is a relation on an occurrence (q, i, side), not on a circle.
   `UnitOccurrenceOrientationUnique` gives existence and uniqueness.
-- **Ours:** we have no per-circle rule.
+- **Ours:** REPORT 10.15 (M24) (2)-(3): the string graph of a unit circle C_i is the grid plus ±δ, with δ = ±v(U, C_i),
+  where U is the other unit circle bounding C0's gap. "Lower/upper" is the **role** of C_i in that gap (δ = 1+i or
+  1-i), and each unit circle plays both roles.
+  - So δ is per occurrence, not per circle.
+  - Lemma 8.1 at c_i = 1 under δ is [proved], with [cert] on 1,432 instances to 1500 (REPORT 10.15 (3)); see also 10.8 (M11).
   - `annals_odo.py` glues the six subodometers directly and never builds strings.
-  - `annals_strings_sym.py` and `annals_96sym.py` are chart-free identities.
 - **Witness** (`witness.py`, root (4,1+4i)):
   - our string steps give a diagonal in E_+ for the U_0 string ((0,1), then (1,1));
   - they give E_- for the U_i string ((1,-1), then (0,-1));
   - the other diagonal would pass through the sibling's square.
   - Since the v's do not depend on z, the same circle (1,1+2i) plays U_0 in another root, so a per-circle rule fails.
     That half is inferred, not run.
-- **Consequence:** REPORT 9.5(a) cites "8.1 concatenation, planar lemma [cited]". As a pure planar lemma this is wrong
-  for c_i = 1, because unit tiles form a square grid and the triangulating chart must be chosen per occurrence.
-  - Row 15 should cite `BoundaryStringConcatenation` (its `horientation` hypotheses) together with
-    `UnitOccurrenceOrientationUnique`.
+- **Consequence:** none for our current record. The pure-planar reading of 8.1 at c_i = 1 was in REPORT 9.4/9.5's M6 text,
+  which 10.8/10.15 already corrected. That text is now marked superseded.
+  - Trellis's `BoundaryStringConcatenation` (`horientation` hypotheses) + `UnitOccurrenceOrientationUnique` is an
+    independent Lean proof of the same corrected form.
   - Row 15 is not blocking, and existence for all c is Trellis's `BandPeriodicOdometer` anyway (item 4).
 
 **3. Base a-vectors.**
@@ -1021,3 +1033,70 @@ defines a unit-string δ. The relevant sections are REPORT 2, 9.4, 9.5 and USES 
   row 8.
 - **Prop. 4.3 f-form and Lemma 10.5:** in Lean.
 - **Caveat on all of the above:** "locally checked only" until a CI job builds Trellis.
+
+## 7. Uniqueness lemma (item 4) and the cell-disjointness search (orchestrator task after b556428)
+
+### 7.1 Same tile odometer + same Lambda-cocycle ⇒ same g up to affine: **PROVED** (locally, `TrellisBridge/TrellisBridge/Unique.lean`)
+
+| theorem (`L8Bridge.`) | statement | axioms |
+|---|---|---|
+| `extension_unique` | two g extending the same h (domain = footprint of T), both weak Lambda_C-cocycles (g(x+v) = g x + ⟨x, a_v⟩ + K_v, A_C v = a_v), with T + Lambda_C covering Z²: g₁ = g₂ + const | standard 3 |
+| `odometer_unique_affine` | (T₁,h₁,g₁), (T₂,h₂,g₂) any two `TileOdometer`s of one band circle with cocycle extensions, T₁ + Lambda_C an exact tiling: g₁ x = g₂(x - u) + ⟨a, x⟩ + c (via `TileOdometerTranslationUniqueness`) | standard 3 |
+| `lap_translate_affine` | Lap(g(· - u) + affine)(x) = Lap g(x - u) | propext, Quot.sound |
+| `lap_eq_canonical` | **row 13 for our g:** any such g₁ has Lap g₁(x) = Lap g(x - u) for Trellis's canonical g, and Lap g₁ = 1 on the u-translate of the web | standard 3 |
+| `lower_bound_transfer` | **row 12 (k ∈ {2,3,4}) for our g, c > 1:** Lap g₁(x + u) ≥ 3 - k - 1[cent] at interior points of the canonical tile, k counted over its six occurrences (decomposition data from the canonical `TileOdometer.decompose`) | standard 3 |
+| helpers `weakCocycle_of_cocycle`, `cocycle_vec_eq`, `covers_of_tiling` | | standard 3 |
+
+**Proof idea.**
+- d = g₁ - g₂ is constant on the footprint of T.
+- d(y + v) = d(y) + D_v for v ∈ Λ_C, since the cocycle vectors agree (both equal A_C v).
+- Every cell x lies in some T + v, so x, x+1 and x+i are all corners of that translate. Hence d(x+1) = d(x) = d(x+i), and
+  d is constant.
+- This needs no adjacency or generation facts about Λ_C.
+
+**What our g_C must satisfy to inherit rows 12 and 13:** extend some Trellis `TileOdometer` of C (with domain =
+footprint), have T + Λ_C an exact tiling, and satisfy the Λ_C-cocycle.
+- Our tile odometers meet `TileOdometer` clause by clause to c ≤ 1500 (sec. 6, item 4).
+- For general c, the identification of our recursive construction with a `TileOdometer` is the remaining
+  statement-level match. It is checked to 1500, not proved.
+
+### 7.2 Cell-disjointness of the six subtile occurrences (needed to exclude k ≥ 5): **PARTIALLY FOUND, not proved in the bridge**
+
+Searches run over Trellis's 1232 `Tablet/*.lean` at the pin, on theorem *statements* (text from `theorem` to `:= by`):
+1. Statements mentioning `BandSubtileOccurrence` and `Disjoint` or a count bound: **none**.
+2. Statements with an intersection of the two paired occurrences (`(P 0 true).cells ∩`, etc.): one hit,
+   `P4339_T1_PrecursorSupportGeometry`.
+3. Statements mentioning `TileArea` (19 nodes, read): `BandModifiedOrbitArea` and `BandModifiedCellPartition` give
+   area counting and a unique-owner partition for the *periodic* modified interpretation. They do not apply directly
+   to the six occurrences.
+4. The interior-point geometry nodes used by `BandOdometerInteriorTable` (`P4120_T1_RootNormalization`,
+   `P4120_T1_FordGeometry`, `P4120_T1_DiamondGeometry`, `P4120_T1_GeneralDescent`): read in full.
+
+Findings:
+- **Reduction exists.** `P4120_T1_RootNormalization` maps every interior point of every proper quadruple to one of three
+  cases, preserving k, the centroid flag and Lap:
+  - a Ford root with q > 1;
+  - a Diamond root with k > 1;
+  - an ordered general configuration (`BandOrderedGeneralConfiguration`).
+- **Ford: k ≤ 4 is in Trellis.** `P4120_T1_FordGeometry` gives k = `FordBoundaryMultiplicity P y`, the cardinality of a
+  filter of `Fin 4`, so k ≤ 4. Its hypotheses are T = FordTile + u plus the occurrence hypotheses.
+- **Ordered general: disjointness is in Trellis.**
+  - `P4339_T1_PrecursorSupportGeometry` gives `Disjoint (cert.P i s).cells (cert.P j t).cells` for (i,s) ≠ (j,t),
+    not both i = j = 0, and `(cert.P 0 true).cells ∩ (cert.P 0 false).cells = cert.O.cells`.
+  - Any occurrence family S has `(S i s).cells = (cert.P i s).cells`, by `BandPrototileCentroidUnique`. The occurrence
+    hypothesis fixes the centroid.
+  - A certificate exists by `BandOrderedGeneralLayout`. Its smaller-circle hypotheses are discharged by
+    `BandTileSimultaneousInduction`, as in Trellis's own proof of `BandOdometerInteriorTable`.
+  - With one further planar lemma, this would give k ≤ 1 outside {2,3,4} in this case. The lemma: a footprint vertex not
+    on the tile boundary has all four incident cells in the tile.
+- **Diamond (k > 1): not found.** `P4120_T1_DiamondGeometry` gives k ≠ 3 and the k = 2 and k = 4 data, but no bound and
+  no disjointness.
+
+**Status.** Row 8 stays ours for now.
+- A Lean proof of the k ≥ 5 exclusion along the route above needs:
+  - the normalization;
+  - Ford (direct);
+  - the general case (certificate + transfer + the planar lemma);
+  - Diamond, which has no Trellis input.
+- Diamond would still rest on our row 8, or on a direct DiamondTile argument.
+- Not attempted in this round.
