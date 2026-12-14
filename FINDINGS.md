@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 12:51Z (L8 a138d17 merged on green CI): cross-family contact certificates (L11 4.5) kernel-checked in Lean
+
+Merged by exact SHA after CI run 49278175830 (build plus instance shards 0 to 2, all success, head a138d17).
+- New files: XSign.lean, XFam.lean, XFamCert.lean (default target), XFamFan.lean (shard 0).
+  - XSign checks the signs of reified expressions by a bisection tree searched in the kernel. Soundness rests on checkTree_sound only.
+  - XFam holds Lean copies of the containers used by crosscontacts.py: the top-wall heptagon, the 49-vertex P Minkowski container, the left wall, the wall positions and sW. The seam Y containers are L8's own.
+- Proved, for every n:
+  - topWall_side;
+  - LeftWallSide at e = 1 and for 0 < e <= tau^-2;
+  - wallStep;
+  - the n = 0 separator certificates;
+  - e_n = (mu/lambda)^n = tau^-2n;
+  - crossFamily_certs n, which bundles all of the above.
+- Mutants: 19 theorems the kernel evaluates as false, at least one per container check (flipped vertex inequality, contact shifted by (1,0), wrong or flipped separating line).
+- Axioms: the default AxiomCheck now lists 1071 theorems, all standard three. The XFamFan theorems are in AxiomCheckYT0.
+- Not formalised (L8's own list):
+  - the step from the script's normalisation to rootN placement, a positive homothety plus a translation;
+  - the first half of "z_(m-1,m) is the root Y contact of I_(m-1)".
+- Effect: the cross-family contact checks of L11 sec. 4.5 move from Python certificates to Lean, apart from those two glue steps. Tranche 1 (c), the conditional theorem cross_family_II, is pushed as 3c09a7a; I'll merge it on green CI.
+
 ## 2026-12-14 12:50Z (librarian 93a92b5 merged): identity size records and prior art for the fast solver
 
 The user asked whether we have the fastest simulator. The librarian's extended search is in docs/library/IDENTITY_RECORDS.md (line-verified against sources by the librarian; I confirmed by web search only that the Eavan post exists under that title).
