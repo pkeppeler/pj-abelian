@@ -1,5 +1,6 @@
 import L33Topology.Package
 import L33Topology.WallG3
+import L33Topology.WallStrip
 
 /-!
 # The modelling package, step 4 (i): wall fill family and wall chains
@@ -14,8 +15,8 @@ Inputs, as named Props:
 * `WFillLPS` (c): each wall arc is an arc between its contacts; arcs of one fill meet only at shared contacts; each arc
   lies in its node's hexagon `whex` (LPS 5.5 / 7.1 for the wall family).
 * `WFillPairs` (b): arcs of distinct wall nodes meet only at shared contacts; distinct wall nodes have distinct
-  contacts; no wall arc meets the wall segment (L11 (G2c-side) for the wall family; (B1): wall hexagons lie in
-  `η ≥ Dw/3 > 0`).
+  contacts (L11 (G2c-side) for the wall family). That no wall arc meets the wall segment is **proved**
+  (`warc_off_wseg`, from `WFillLPS.hex` and `whex_strip`: wall hexagons lie in `η ≥ Dw/3 > 0`).
 
 **`wchain_isArc`**: a wall chain (`d`-arms of the nodes `d^j :: β`) is an arc from `wzc β` to `(w_a, 0)` (`d = false`)
 or `(w_b, 0)` (`d = true`).
@@ -58,12 +59,25 @@ structure WFillLPS : Prop where
 structure WFillPairs : Prop where
   meet : ∀ a a' : Lab, a.1 ≠ a'.1 → Fl.arc a ∩ Fl.arc a' ⊆ wzc root '' (ends a ∩ ends a')
   zc_inj : Injective (wzc root)
-  wall : ∀ a : Lab, Disjoint (Fl.arc a) (wseg root)
 
 end winputs
 
 section wchain
 variable {root : WSt} {Fl : Fills}
+
+/-- Wall arcs lie strictly above the wall line (`whex_strip`, (B1) as exact algebra). -/
+theorem warc_im_pos (hroot : root.Valid) (hc : WFillLPS root Fl) (a : Lab) {p : ℂ} (hp : p ∈ Fl.arc a) :
+    0 < p.im := by
+  have hv := (wnd_valid root hroot a.1).1
+  obtain ⟨-, h, -⟩ := whex_strip hv (hc.hex a hp)
+  have := hv.2.2
+  have : 0 < ((wnd root a.1).wb - (wnd root a.1).wa) / 3 := by linarith
+  linarith
+
+/-- **No wall arc meets the wall segment** (proved; formerly an input). -/
+theorem warc_off_wseg (hroot : root.Valid) (hc : WFillLPS root Fl) (a : Lab) :
+    Disjoint (Fl.arc a) (wseg root) :=
+  Set.disjoint_left.mpr fun _ hp hw => (warc_im_pos hroot hc a hp).ne' hw.2
 
 theorem warc_meet (hc : WFillLPS root Fl) (hb : WFillPairs root Fl) {a a' : Lab} (h : a ≠ a') :
     Fl.arc a ∩ Fl.arc a' ⊆ wzc root '' (ends a ∩ ends a') := by
@@ -173,7 +187,7 @@ theorem wchain_isArc (hroot : root.Valid) (hc : WFillLPS root Fl) (hb : WFillPai
     rw [hrng]; exact hc.hex (clab d β n)
   have hqγ : ∀ n, wqpt root d β ∉ range (γ n) := fun n h => by
     rw [hrng] at h
-    exact disjoint_left.mp (hb.wall _) h (wqpt_mem_wseg hroot d β)
+    exact disjoint_left.mp (warc_off_wseg hroot hc _) h (wqpt_mem_wseg hroot d β)
   obtain ⟨Γ, hΓi, hΓr, -⟩ := wall_concat_arc_chain hroot (fun n => (List.replicate n d ++ β).reverse)
     (fun n => by simp) hq hγi hcons hfar hhex hqγ
   have e : insert (wqpt root d β) (⋃ n, range (γ n)) = wchainSet Fl root d β := by

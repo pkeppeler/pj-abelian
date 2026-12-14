@@ -20,9 +20,10 @@ Inputs (besides the per-unit Props of steps 1 and 4 (i)):
   seam-Y and top-wall families have the same contact at `z_{n,n+1}`, one continuous seam `f` with `f 0 = 0`, (E3)
   `f > 0` on `(0, S(0)]`, and positivity of `w_n`, `S(n)`.
 * `QPairs` (b), each field a named cross-family or cross-unit statement: (gamma_Y) seam fills of different units are
-  disjoint; (B1) wall fills of different units are disjoint; (alpha_Y) seam and wall fills meet only at the shared
-  contact of their own unit; (E3)/(beta3) seam fills miss the top wall and wall fills miss the seam; (G2c-side)(2)
-  fills miss their own base curve over the whole range.
+  disjoint; (alpha_Y) seam and wall fills meet only at the shared contact of their own unit; (E3)/(beta3) seam fills
+  miss the top wall and wall fills miss the seam; (G2c-side)(2) seam fills miss the whole seam.
+* Proved, not assumed ((B1) is exact algebra, `whex_strip`): wall fills of different units are disjoint (`wallB1`),
+  and wall fills miss the top wall (`wallOffWall`).
 -/
 
 open Set Function
@@ -67,8 +68,6 @@ structure QUnits : Prop where
 structure QPairs : Prop where
   /-- (gamma_Y), L10 11.2 / L11. -/
   gammaY : ∀ k k' a a', k ≠ k' → Disjoint ((Q.SF k).arc a) ((Q.SF k').arc a')
-  /-- (B1): wall hexagons of different units lie in disjoint open strips. -/
-  wallB1 : ∀ k k' a a', k ≠ k' → Disjoint ((Q.WF k).arc a) ((Q.WF k').arc a')
   /-- (alpha_Y) with N 9.2: the pair at `z_{n,n+1}` meets only there. -/
   alphaSame : ∀ k a a', (Q.SF k).arc a ∩ (Q.WF k).arc a' ⊆ {Q.F.zf (Q.U k)}
   /-- (alpha_Y): seam-Y and top-wall fills of different units are disjoint. -/
@@ -79,8 +78,6 @@ structure QPairs : Prop where
   wallOffSeam : ∀ k a, Disjoint ((Q.WF k).arc a) (seamAll Q)
   /-- (G2c-side)(2): seam fills miss the whole seam. -/
   seamOffSeam : ∀ k a, Disjoint ((Q.SF k).arc a) (seamAll Q)
-  /-- (B1): wall fills miss the whole top wall. -/
-  wallOffWall : ∀ k a, Disjoint ((Q.WF k).arc a) (wallAll Q)
 
 /-- Vertices of step `k`. -/
 noncomputable def stepV (k : ℕ) : Fin 7 → ℂ :=
@@ -115,6 +112,47 @@ theorem wb_W_le : ∀ k, (Q.W k).wb ≤ (Q.W 0).wb
     exact (hq.hW k).2.2.le.trans (wb_W_le k)
 
 end mono
+
+
+/-! ## (B1) facts proved from `WFillLPS.hex` (formerly `QPairs` fields) -/
+
+section wallfacts
+variable {Q : QData} (hq : QUnits Q) (wc : ∀ k, WFillLPS (Q.W k) (Q.WF k))
+include hq
+
+theorem W_order : ∀ k m, (Q.W (k + m + 1)).wb ≤ (Q.W k).wa
+  | k, 0 => (hq.adjW k).le
+  | k, m + 1 => by
+    have := W_order k m
+    have h2 := (hq.hW (k + m + 1)).2.2
+    have h3 : (Q.W (k + (m + 1) + 1)).wb = (Q.W (k + m + 1)).wa := hq.adjW (k + m + 1)
+    linarith
+
+include wc in
+theorem warc_re (k : ℕ) (a : Lab) {p : ℂ} (hp : p ∈ (Q.WF k).arc a) :
+    (Q.W k).wa < p.re ∧ p.re < (Q.W k).wb :=
+  subtree_strip (hq.hW k) a.1.reverse ((wc k).hex a hp)
+
+include wc in
+/-- (B1) **proved**: wall fills of different units are disjoint (disjoint open strips). -/
+theorem wallB1 (k k' : ℕ) (a a' : Lab) (h : k ≠ k') : Disjoint ((Q.WF k).arc a) ((Q.WF k').arc a') := by
+  rw [Set.disjoint_left]
+  intro p h1 h2
+  have r1 := warc_re hq wc k a h1
+  have r2 := warc_re hq wc k' a' h2
+  rcases Nat.lt_or_gt_of_ne h with hk | hk
+  · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt hk
+    have := W_order hq k m; linarith
+  · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt hk
+    have := W_order hq k' m; linarith
+
+omit hq in
+include wc in
+/-- (B1) **proved**: wall fills miss the top wall (`η ≥ Dw/3 > 0`). -/
+theorem wallOffWall (hW : ∀ k, (Q.W k).Valid) (k : ℕ) (a : Lab) : Disjoint ((Q.WF k).arc a) (wallAll Q) :=
+  Set.disjoint_left.mpr fun _ hp hw => (warc_im_pos (hW k) (wc k) a hp).ne' hw.2
+
+end wallfacts
 
 /-! ## Arcs -/
 
@@ -349,7 +387,7 @@ theorem arcPart_sub (k : ℕ) (i : Fin 10) : arcPart Q k i ⊆ Mat Q k (tr i) :=
   · exact iUnion_subset fun j => subset_iUnion (fun a => (famF Q k (tr i)).arc a) _
   · exact empty_subset _
 
-include hp in
+include hq wc hp in
 /-- Different trees meet only at a shared root contact (alpha_Y), else not at all (gamma_Y, B1). -/
 theorem Mat_inter (k : ℕ) {t t' : Fin 5} (h : t ≠ t') (ht : t < 4) (ht' : t' < 4) :
     Mat Q k t ∩ Mat Q k t' ⊆ if tv t = tv t' then {stepV Q k (tv t)} else ∅ := by
@@ -365,15 +403,15 @@ theorem Mat_inter (k : ℕ) {t t' : Fin 5} (h : t ≠ t') (ht : t < 4) (ht' : t'
   · exact Set.disjoint_left.mp (hp.alphaDiff k (k + 1) a a' nk) ha ha'
   · exact hp.alphaSame k a' a ⟨ha', ha⟩
   · exact Set.disjoint_left.mp (hp.alphaDiff (k + 1) k a' a nk.symm) ha' ha
-  · exact Set.disjoint_left.mp (hp.wallB1 k (k + 1) a a' nk) ha ha'
+  · exact Set.disjoint_left.mp (wallB1 hq wc k (k + 1) a a' nk) ha ha'
   · exact Set.disjoint_left.mp (hp.gammaY (k + 1) k a a' nk.symm) ha ha'
   · exact Set.disjoint_left.mp (hp.alphaDiff (k + 1) k a a' nk.symm) ha ha'
   · exact hp.alphaSame (k + 1) a a' ⟨ha, ha'⟩
   · exact Set.disjoint_left.mp (hp.alphaDiff k (k + 1) a' a nk) ha' ha
-  · exact Set.disjoint_left.mp (hp.wallB1 (k + 1) k a a' nk.symm) ha ha'
+  · exact Set.disjoint_left.mp (wallB1 hq wc (k + 1) k a a' nk.symm) ha ha'
   · exact hp.alphaSame (k + 1) a' a ⟨ha', ha⟩
 
-include hp in
+include hq wc hp in
 theorem Mat_off (k : ℕ) (t : Fin 5) : Disjoint (Mat Q k t) (seamAll Q ∪ wallAll Q) := by
   unfold Mat
   split_ifs with ht
@@ -381,9 +419,9 @@ theorem Mat_off (k : ℕ) (t : Fin 5) : Disjoint (Mat Q k t) (seamAll Q ∪ wall
     intro a
     fin_cases t <;> simp only [famF] <;> rw [disjoint_union_right]
     · exact ⟨hp.seamOffSeam k a, hp.seamOffWall k a⟩
-    · exact ⟨hp.wallOffSeam k a, hp.wallOffWall k a⟩
+    · exact ⟨hp.wallOffSeam k a, wallOffWall wc hq.hW k a⟩
     · exact ⟨hp.seamOffSeam (k + 1) a, hp.seamOffWall (k + 1) a⟩
-    · exact ⟨hp.wallOffSeam (k + 1) a, hp.wallOffWall (k + 1) a⟩
+    · exact ⟨hp.wallOffSeam (k + 1) a, wallOffWall wc hq.hW (k + 1) a⟩
     · exact absurd ht (by decide)
   · simp
 
@@ -532,15 +570,15 @@ theorem stepE_meet (k : ℕ) {i j : Fin 10} (hij : i ≠ j) :
     · have := same_tree hq hc hb wc wb k hij ht he ⟨h1, h2⟩
       rw [mem_singleton_iff] at this; subst this
       exact ⟨_, tv_shared i j hij ht ht' (by simp [tmeet, ht, ht', he]), rfl⟩
-    · have := Mat_inter hp k he ht ht' ⟨arcPart_sub k i h1, arcPart_sub k j h2⟩
+    · have := Mat_inter hq wc hp k he ht ht' ⟨arcPart_sub k i h1, arcPart_sub k j h2⟩
       split_ifs at this with hv
       · rw [mem_singleton_iff] at this; subst this
         exact ⟨_, tv_shared i j hij ht ht' (by simp [tmeet, ht, ht', hv]), rfl⟩
       · exact this.elim
   · exact absurd (basePart_sub hq k j h2)
-      (Set.disjoint_left.mp (Mat_off hp k (tr i)) (arcPart_sub k i h1))
+      (Set.disjoint_left.mp (Mat_off hq wc hp k (tr i)) (arcPart_sub k i h1))
   · exact absurd (basePart_sub hq k i h1)
-      (Set.disjoint_left.mp (Mat_off hp k (tr j)) (arcPart_sub k j h2))
+      (Set.disjoint_left.mp (Mat_off hq wc hp k (tr j)) (arcPart_sub k j h2))
   · exact base_meet hq hs k hij ⟨h1, h2⟩
 
 end graph
@@ -553,7 +591,7 @@ variable {Q : QData} (hq : QUnits Q)
   (wc : ∀ k, WFillLPS (Q.W k) (Q.WF k)) (wb : ∀ k, WFillPairs (Q.W k) (Q.WF k))
   (hp : QPairs Q) (hF : Q.F.Good)
 
-include hq hc hs hp in
+include hq hc hs wc hp in
 theorem stepV_inj (k : ℕ) : Injective (stepV Q k) := by
   set B := seamAll Q ∪ wallAll Q
   have bS : ∀ m, stepV Q k (bv true m) ∈ B := fun m => by
@@ -573,10 +611,10 @@ theorem stepV_inj (k : ℕ) : Injective (stepV Q k) := by
   have c6 : stepV Q k 6 ∈ Mat Q k 2 := by
     simp only [Mat, if_pos (show (2 : Fin 5) < 4 by decide)]
     exact mem_iUnion.mpr ⟨([], some false), (hc (k + 1)).arc ([], some false) |>.left_mem⟩
-  have n3 : stepV Q k 3 ∉ B := fun h => Set.disjoint_left.mp (Mat_off hp k 0) c3 h
-  have n6 : stepV Q k 6 ∉ B := fun h => Set.disjoint_left.mp (Mat_off hp k 2) c6 h
+  have n3 : stepV Q k 3 ∉ B := fun h => Set.disjoint_left.mp (Mat_off hq wc hp k 0) c3 h
+  have n6 : stepV Q k 6 ∉ B := fun h => Set.disjoint_left.mp (Mat_off hq wc hp k 2) c6 h
   have n36 : stepV Q k 3 ≠ stepV Q k 6 := fun h => by
-    have := Mat_inter hp k (t := 0) (t' := 2) (by decide) (by decide) (by decide) ⟨c3, h ▸ c6⟩
+    have := Mat_inter hq wc hp k (t := 0) (t' := 2) (by decide) (by decide) (by decide) ⟨c3, h ▸ c6⟩
     simp [tv] at this
   -- coordinates of the base vertices
   have hw := hq.wpos k
@@ -609,7 +647,7 @@ theorem stepV_inj (k : ℕ) : Injective (stepV Q k) := by
 noncomputable def stepGraph (k : ℕ) : PlaneGraph LemmaGStep.src LemmaGStep.tgt where
   v := stepV Q k
   E := stepE Q k
-  v_inj := stepV_inj hq hc hs hp k
+  v_inj := stepV_inj hq hc hs wc hp k
   arc := stepE_arc hq hc hb hs wc wb hF k
   meet := fun _ _ hij => stepE_meet hq hc hb hs wc wb hp k hij
 
