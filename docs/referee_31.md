@@ -709,3 +709,136 @@ Verdict: the C1 hypotheses are exactly the interface's hypotheses, and the outpu
 | (a) faithful to N 9.2's use | **FAITHFUL WITH FIX**: Y side as stated; P side (in `lemmaG_Q`'s coordinates) needs the mirrored statement or a conj-transport lemma for `inside` |
 | (b) `concat_isArc` | **FAITHFUL**: exactly the C1 hypotheses, output is the `G.arc` form |
 | (c) `theta_cusp_hyps` / `theta_cusp_applies` | **complete**: `theta_cusp` applied to it in Lean, no hypothesis dropped or weakened |
+
+## 11. L33 1912ce9: per-node (G3) (F2), the 11.4 corner sector, and the mirror placement
+
+Object: L33 1912ce93140cce8804323afa6ab088a988402255, commits a549b75 (Seam.lean, UniformRadius.lean), c818a6a
+(CornerSectors.lean, CornerCone.lean, HexCone.lean) and 2d270d8 (GraphSides.lean, mirror). lakefile, manifest and
+toolchain are identical to 499bfb6.
+
+**Build.**
+* I replaced the L33Topology sources in my 499bfb6 build with those of 1912ce9 and ran `lake build`: "Build completed
+  successfully (10951 jobs)". `lake env lean AxiomCheck.lean` gives 80 reports, all `[propext, Classical.choice,
+  Quot.sound]`. Files: analysis/referee_31/l33_1912ce9_build.log, l33_1912ce9_axioms.txt.
+* CI run 49347926126 for 1912ce9 was still in progress when I checked.
+* My own Lean checks (analysis/referee_31/Sec11Checks.lean, output Sec11Checks.out) compile against that build with
+  standard axioms.
+
+### 11.1 F2: Seam.lean and `cover_limit_G3`
+
+**(a) Statements vs L8.** I compared the declarations of `Kt`, `sX`, `sY`, `kap`, `seam_bounds`, `sbStep`, `sbNode`,
+`node_bounds` in lines/L33/L33Topology/Seam.lean (1912ce9) with lines/L8/SandpileL8/SeamCurve.lean on this branch,
+text up to `:=` with whitespace normalised. All eight are **identical**. The only difference in the surrounding text
+is `omit hr in` before the helper `Kt_pos`: variable hygiene, which does not change any of the eight statements. The
+new `kap_nonneg`, `kap_lt_one` (0 ≤ κ < 1 for t > 1) are elementary and correct.
+
+**(b) `hG3` is per-node (G3).** `cover_limit_G3` (UniformRadius.lean) takes
+`hG3 : ∀ σ, J G σ ⊆ closedBall (c σ) (C * (dX_σ + dY_σ))`, with `(dX_σ, dY_σ) = (sbNode t σ.reverse (r₀, x₀, y₀)).2`,
+and `1 < t`, `0 < r₀, x₀, y₀`, `0 ≤ C`.
+* The increments are L10's. N 1.1 (l. 16-26): X(m) - X(a) = sX(r)(X(b) - X(a)); [a, m] has r_L = 1 + r and [m, b]
+  has r_R = r/(1 + r). `sbStep`: `false` (= L33's `false :: σ` = [a, m]) gives (1 + r, sX·dX, sY·dY); `true` gives
+  (r/(1 + r), (1 - sX)·dX, (1 - sY)·dY). These match, including which child is which. `σ.reverse` is right: L33
+  prepends children (`b :: σ`) while `sbNode` folds from the root.
+* The radius is N 8.2's (G3): "G(a, b) lies in the disc of radius 6.51 (dX + dY) about S(a)" (N l. 636-637). Since
+  J_σ ⊆ cl G(a_σ, b_σ), C = 6.51 and c σ = S(a_σ) give `hG3` directly. STATUS adds 1 for the seam piece, which is
+  harmless and not needed.
+* The derived radius ε d = C κ^d (x₀ + y₀) uses `node_bounds` (L10 Thm 1 (b)).
+
+So the hball row is now **"="**. The only hand inputs are (G3) itself and the identification of the tree increments
+with N 1.1's rule, which is the definition of the seam.
+
+**(c) Satisfiable.** I checked L33's similar-triangle witness (STATUS l. 467-476) in exact arithmetic
+(analysis/referee_31/witness_check_sec11.py, item 1). Setup: t = 12/7, root (0, 1, 1/2 - i), r₀ = 1, x₀ = 1,
+y₀ = 1/2, the actual `sX`, `sY`. On 60 random nodes up to depth 9:
+* NodeHyps (all `PlaneGraph` conditions, hA1, hA2, hfillA, hfillD);
+* J_σ = the node triangle;
+* the base lies on the root seam with length exactly dX_σ;
+* `hG3` with C = diam(root)/x₀;
+* hL, hR as exact set identities.
+
+Why it works: each child is the image of the parent under the homothety about S(a) with ratio s = sX(r), or about
+S(b) with ratio 1 - s. (z_ab, z_am, S(m), z_mb) is a parallelogram, cut by A3 into fill and patch. **Valid.**
+
+### 11.2 The 11.4 corner sector
+
+**(a) Faithfulness to the `hfillD` use.**
+* `fill_corner_am` (HexCone.lean:308-321) concludes: for p, q > 0, z_am + t (p (c_m - z_am) + q (c_a - z_am)) ∈
+  `inside (range c₀ ∪ range c₁)` for small t > 0.
+* N 11.4 (l. 937-939): "The fill(a, m, b) corner is the sector (rho_a, rho_m)", with rho_a, rho_m the rays from z_am
+  toward c_a, c_m (N 9.1). With int fill = `inside` of its boundary curve (sec. 1), the Lean conclusion is exactly
+  "every direction strictly inside the corner sector points into int fill near z_am". That is the geometric input
+  that C3 (`theta_sectors_A/B`, `theta_cusp`) consumes to put int fill in face D.
+* Vertex data: `hexP r` = {(0,0), c_a = (-1,-r), z_am = (-2,-(2r+1)), c_m = (r-1,-2(r+1)), z_mb = (2r,-(r+2)),
+  c_b = (r,-1)}. Its edges give c_a - z_am = (1, r+1) and c_m - z_am = (r+1, -1), which is N 9.1 l. 645-646; r = 1
+  gives H(1) of N 11.1 (B4).
+* `hex_cone_*` hold for every real scale s (the cross products scale by s²). So the point reflection Λ_Y < 0 is
+  covered, as N 9.1 needs on the Y side.
+* The chain C3 + corner → `hfillD` is still assembled by hand (note N1, sec. 4). Every link is now a Lean theorem.
+
+**(b) The named LPS inputs.**
+* **`hF : filledHull (range c₀ ∪ range c₁) ⊆ convexHull ℝ (hexagon)`.** LPS Thm 7.1 / Def. 5.7, as checked by referee
+  C1 (docs/referee_C1.md, item (d)): "Z = cl S is the hexagon ... The newly filled set R = Z minus [the outer
+  triangles], bounded by three arcs." So the closed fill, which is `filledHull` of its boundary curve, lies in Z.
+  Z ⊆ convexHull of its six vertices always, and here Z is convex: I checked H(r) for r ∈ {1/2, 1, 2, 5}, all six
+  turns positive; H(0) has one straight angle, and r = k_b/k_a > 0 in every use. So `hF` is implied by LPS, **never
+  stronger**. docs/citations_hardening.md C1(d) records that LPS assert this topology without argument, and that L13
+  hardens it (Prop. K). That is where the input really comes from.
+* **`C1Start c₀ v₀`, `C1Start c₁ v₁` with `v₀ = k₀ (c_m - z)`, `v₁ = k₁ (c_a - z)`, `k₀, k₁ > 0`.** LPS Thm 5.5 gives
+  C¹ Apollonian arcs; citations_hardening C1(b) cross-links C¹ and strict convexity to L12 Thm 4(a). C1Start is
+  one-sided C¹ at the corner for some parametrisation; an arc-length parametrisation of a C¹ regular arc gives it. The
+  tangent *lines* at the contacts are the common tangent lines of the circles. That the arcs leave *toward* the apexes
+  (rays, not lines) is NOTES' N 9.1 reading: each arc lies in its outer triangle, whose vertex at z is the apex
+  direction. STATUS lists that orientation as part of the input. **Not stronger** than what NOTES attributes to LPS.
+  As before (sec. 9), I cannot check against LPS's own text beyond what the repo's referee reports quote.
+* `hr`, `hs`, `z₀`: Theorem 5's frame (fill hexagon = z_ab + s H(r), s = c Λ). Hand bridge, "=".
+
+**(c) Satisfiable.** witness_check_sec11.py, items 2-3:
+* unit square for `corner_inside`: cross(1, i) = 1 > 0; the closed square is in {Im w ≥ 0}; d = 1+i satisfies both
+  cross conditions, and t d is inside;
+* H(1) for `fill_corner_am` / `corner_inside_cone`: c₀ = z_am → c_m → z_mb → c_b → 0 and c₁ = z_am → c_a → 0 are
+  simple and meet only at z_am and 0; v₀ = (2, -1) = c_m - z_am, v₁ = (1, 2) = c_a - z_am; `hF` with equality
+  (convex); the direction (3, 1) points inside.
+
+C1Start for the piecewise-linear paths is argued: the first piece is affine. **Valid.** `two_arc_sectors` /
+`corner_sectors` on the square (β₀ = 0, β₁ = π/2) were not checked separately. They are the same configuration, and
+`corner_inside` is proved from them.
+
+**(d) The uncomposed z_mb and Y-side corners: safe, and now composed.** analysis/referee_31/Sec11Checks.lean proves
+three corollaries, each `corner_inside_cone` with the matching cone lemma and component of `hex_corners_open`:
+* `R31.fill_corner_mb`: `hex_cone_mb`, `.2.1`;
+* `R31.fillY_corner_am`: `hexY_cone_am`, `.2.2.1`;
+* `R31.fillY_corner_mb`: `hexY_cone_mb`, `.2.2.2`.
+
+All three compile on the first try with standard axioms (Sec11Checks.out), so the edge orders of the cones match the
+cross-product components and the claim "the same one-line composition" is correct. L33 may copy these if it wants
+them in its tree.
+
+### 11.3 `meets_inside_of_graph_mirror` (2d270d8)
+
+**Statement.** As `meets_inside_of_graph` but with `hqb : q.im < f q.re`, `hray : ∀ z ∈ J, z.re = q.re → q.im <
+z.im` (the downward ray from q misses J), `hA` meeting `{f z.re < z.im}`, and the ray `q - t i`.
+
+**Faithful to the P-side use.** In `lemmaG_Q`'s coordinates the P side is {η > f}, so A1, A2 meet the box at
+im > f. N 9.2's q "far above" is at smaller η, i.e. im < f, with J_ab ⊆ closed P side lying strictly above q on q's
+vertical line. That is exactly this statement, so it resolves the sec. 10 FIX. STATUS's orientation paragraph (l. 431-
+441) now states the convention correctly.
+
+**Witness valid, machine-checked.** `R31.graph_witness_mirror` (Sec11Checks.lean) applies the theorem to L33's mirror
+witness with every hypothesis discharged:
+* unit circle; box (-1/2, 1/2) × (-3/2, -1/2); f x = -√(1 - x²);
+* q = -6/5 i; A = {-3/5 i}.
+
+STATUS uses A = [-0.9i, 0], which meets the box at -0.6i above f(0) = -1, as it says.
+
+### 11.4 Summary
+
+| item | verdict |
+|---|---|
+| 1(a) Seam.lean statements vs L8 | identical (8/8) |
+| 1(b) `hG3` = per-node (G3) | yes: N 1.1 increments, N 8.2 radius, child convention and `σ.reverse` correct; hball row is "=" |
+| 1(c) similar-triangle witness | valid (60 nodes to depth 9, exact) |
+| 2(a) corner sector vs 11.4 / `hfillD` | faithful |
+| 2(b) LPS inputs `hF`, `C1Start` + `hv₀/hv₁` | not stronger than LPS (Thm 7.1 as checked by referee C1; Thm 5.5 C¹ plus N 9.1's ray orientation) |
+| 2(c) square, hexagon witnesses | valid; H(r) convex (strictly for r > 0) |
+| 2(d) uncomposed corners | safe: I composed all three in Lean |
+| 3 `meets_inside_of_graph_mirror` | faithful to the P-side use; witness valid (Lean) |
