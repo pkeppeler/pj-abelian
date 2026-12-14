@@ -1,0 +1,62 @@
+# Excerpt of GitHub Actions job 151761506729, run 49320276688 (https://github.com/pkeppeler/pj-abelian/actions/runs/49320276688), head_sha 499bfb69d78e0c3495c880b60fce37ab674d86e4, fetched by R30 with gh api .../actions/jobs/151761506729/logs
+TauCeti 36c3a6a1a733119b5df3dc6028e26d69ecca6a8c
+mathlib a7bad5ae42e320dcf36ebf887120108d5239c727
+✔ [10897/10931] Built L33Topology.Theta (2.5s)
+✔ [10899/10931] Built L33Topology.Concat (3.1s)
+✔ [10901/10931] Built L33Topology.LocalSides (1.7s)
+✔ [10903/10931] Built L33Topology.Radial (2.8s)
+✔ [10905/10931] Built L33Topology.Nested (1.9s)
+✔ [10907/10931] Built L33Topology.Arcs (2.1s)
+✔ [10909/10931] Built L33Topology.IsArc (1.9s)
+✔ [10911/10931] Built L33Topology.Sectors (4.0s)
+✔ [10913/10931] Built L33Topology.PlaneGraph (2.0s)
+✔ [10915/10931] Built L33Topology.LemmaGStep (5.6s)
+✔ [10917/10931] Built L33Topology.ThreeSectors (7.3s)
+✔ [10919/10931] Built L33Topology.LemmaGInit (7.5s)
+✔ [10921/10931] Built L33Topology.LemmaT (9.2s)
+✔ [10923/10931] Built L33Topology.LemmaTIter (2.3s)
+✔ [10925/10931] Built L33Topology.LemmaG (4.7s)
+✔ [10927/10931] Built L33Topology.Rectangle (1.5s)
+✔ [10929/10931] Built L33Topology (1.4s)
+Build completed successfully (10931 jobs).
+'L33.theta_curve_inside_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.crosscut_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.isCrosscut_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.local_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.subset_inside_or_subset_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.notMem_filledHull_of_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.meets_inside_of_local_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.eq_inside_of_frontier_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.injective_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.injective_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.concat_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaT.jordan_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaT.lemmaT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.PlaneGraph.crosscut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.crosscut_split_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.radial_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.SectorData.sector_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.SectorData.sector_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.SectorData.sector_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.three_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.theta_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.theta_sectors_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.theta_sectors_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.PlaneGraph.crosscutChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaGStep.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaGInit.init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.nested_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.nested_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaG.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaG.lemmaG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.filledHull_frontier_of_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.filledHull_frontier_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaG.lemmaG_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.depth_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.cover_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.cover_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.cover_limit_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.LemmaTIter.cells_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorems listed: 39, axiom reports: 39
+OK: all 39 listed theorems use only propext, Classical.choice, Quot.sound.

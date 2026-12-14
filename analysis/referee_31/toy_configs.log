@@ -1,0 +1,46 @@
+LemmaT (C2)
+  PASS  hA1: E6 meets inside J_ab
+  PASS  hA2: E7 meets inside J_ab
+  PASS  hfillA: inside F misses E6, E7
+  PASS  hfillD: inside F meets inside D (grid search)
+  PASS  conclusion check: area J_ab = 25 = sum of J_am, J_mb, F, P = 25
+LemmaGInit (C4 Steps 0-1)
+  PASS  hband
+  PASS  hseam
+  PASS  hY0
+  PASS  hP0
+  PASS  conclusion check: area Q = 3/8 = sum of B, Y_0, P_0, R^Y_0, R^P_0 = 3/8
+LemmaGStep (C4 Step 2)
+  PASS  ha
+  PASS  hb
+  PASS  hc
+  PASS  strip: G_W curve in Sg
+  PASS  strip: E9 minus (w_n,0) misses Sg
+  PASS  conclusion check: area R_(n+1) = 7/100 = sum of G^Y, G_W, Y_n, R_n = 7/100
+ALL TOY HYPOTHESES SATISFIED
+
+Negative controls (each must report at least one FAIL):
+LemmaT (C2) mutant A2_outside
+  PASS  hA1: E6 meets inside J_ab
+  FAIL  hA2: E7 meets inside J_ab
+  PASS  hfillA: inside F misses E6, E7
+  PASS  hfillD: inside F meets inside D (grid search)
+LemmaT (C2) mutant A1_outside
+  FAIL  hA1: E6 meets inside J_ab
+  PASS  hA2: E7 meets inside J_ab
+  PASS  hfillA: inside F misses E6, E7
+  PASS  hfillD: inside F meets inside D (grid search)
+LemmaGInit (C4 Steps 0-1) mutant Y0_on_P_side
+  [Init] meet FAIL for edges 8,9: ('pt', (Fraction(13, 36), Fraction(31, 180)))
+  PASS  hband
+  PASS  hseam
+  PASS  hY0
+  PASS  hP0
+LemmaGStep (C4 Step 2) mutant wall_chain_in_strip
+  [Step] meet FAIL for edges 7,9: ('pt', (Fraction(61, 300), Fraction(1, 100)))
+  PASS  ha
+  PASS  hb
+  PASS  hc
+  PASS  strip: G_W curve in Sg
+  FAIL  strip: E9 minus (w_n,0) misses Sg
+mutants caught: 4/4
