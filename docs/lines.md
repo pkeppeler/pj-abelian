@@ -70,7 +70,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | R23 fixes CLOSED (4afb0a7); now: 4800 generated-catalogue solve, then 4800 identity-free run per prereg bb9fa1f, reporting max per-piece pairs vs the 1e9 cap |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law holds on touching records (58ee3cd); H_thin pre-registered on B_h, W >= 1000 |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | top-wall law on touching records (58ee3cd); piece counts on T: 15-33 for W >= 1000 while strip grows 133 -> 602 patches (0377659, lower bounds, 9 cases); H_thin run at W=2008 |
 
 ---
 
