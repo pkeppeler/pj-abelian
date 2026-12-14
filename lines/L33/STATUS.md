@@ -1049,3 +1049,21 @@ AxiomCheck: 20 entries added (214 total). Step 4 (wall version, A.8, the Lemma G
 Witness: the real configuration at a Y node, as for `hfillD_cone_Y` and `hfillD_cusp_cone` (both cases occur: the
 child-cusp case wherever `Q` stays on one side of 1, and the parent-cusp case where it crosses 1). AxiomCheck: 4
 entries added (218 total).
+
+## Modelling package, step 4 (i): wall fills and wall chains (`PackageWall.lean`)
+
+The wall copy of step 1. Wall node state `wnd σ = wNode σ.reverse root`, contact `wzc σ = wz (wnd σ)`; the fill of a
+wall node is indexed by the node with corners `wzc σ`, `wzc (false :: σ)`, `wzc (true :: σ)` (definition; that these are
+the LPS wall contacts is the wall contact identification, `wall_contact` / `wall_child`, used by the witness).
+
+| Prop | tag | fields | source |
+|---|---|---|---|
+| `WFillLPS root Fl` | (c) | `arc`, same-fill `meet`, `hex` (`⊆ whex (wnd σ)`) | LPS 5.5 / 7.1 for the wall family |
+| `WFillPairs root Fl` | (b) | distinct-node `meet`; `zc_inj`; `wall`: no wall arc meets the wall segment `wseg root` | L11 (G2c-side) for the wall family; `wall`: (B1) (wall hexagons in `η ≥ Dw/3 > 0`, with `whex_strip`), and LPS 7.1 |
+
+- **`wchain_isArc`**: the wall chain `wchainSet d β` (the `d`-arms of `d^j :: β`) is an arc from `wzc β` to `(w_a, 0)`
+  (`d = false`) or `(w_b, 0)` (`d = true`) of node `β` (`wqpt`, constant along the chain: `wqpt_rep`). Uses
+  `wall_concat_arc_chain` (wall (G3)). `wchainSet_cons`: chain = first arc ∪ shifted chain.
+
+Witness: the real wall configuration (LPS wall fills, L11 wall certificates), as for `wall_concat_arc_chain`.
+AxiomCheck: 5 entries added (223 total).

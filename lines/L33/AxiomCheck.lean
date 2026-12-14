@@ -253,3 +253,8 @@ import L33Topology
 #print axioms L33.scaleY_ne_zero
 #print axioms L33.LemmaT.hfillD_Y_split
 #print axioms L33.LemmaT.hfillD_Y_node
+#print axioms L33.Pkg.warc_meet
+#print axioms L33.Pkg.wqpt_rep
+#print axioms L33.Pkg.wqpt_mem_wseg
+#print axioms L33.Pkg.wchainSet_cons
+#print axioms L33.Pkg.wchain_isArc
