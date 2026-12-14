@@ -4,6 +4,15 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 10:48Z (L31 3aea784, 269598c, 338c0e6, merged): c pinned from level-1 data in 90.5% of widths, 0 wrong
+
+- **Reframing:** the recursion needs c(W), not the full survivor (b, yd). Clean table (extracted mode, 1,851 widths W >= 60): 691 widths are c-ambiguous, always two consecutive values ({c-1, c} in 606, {c, c+1} in 85); the truth survives in 681.
+- **Separator, fixed before evaluation (3aea784):** a survivor's P0 rung cell must have an exact zero saddle with a stored P1 cell; keep the c' values that pass and decide only if exactly one remains.
+- Calibration (W < 1480, 321 widths): 237 right, 0 wrong, 84 undecided. **Holdout (W >= 1480, 370 widths, pre-registered in 269598c): 278 right, 0 wrong, 92 undecided: PASS.** Across all survivors: c-1 passes 1 of 874, c+1 passes 0 of 100, c passes 518 of 1,179. Overall c is pinned in 1,675 of 1,851 tested widths (90.5%), none wrong.
+- **I reran calibration and holdout from a clean copy: both identical.** GitHub's push log shows the pre-registration pushed at 10:46:55Z and the holdout result at 10:47:14Z, so the order holds; the gap is 19 s, so independence rests on the holdout widths not having been scored before, which the push log cannot show.
+- **Scope:** the P1 cells come from v_inf, i.e. from the computed solution (extract.py on hs.c's output). So this is a consistency relation between level 0 and level 1 of the true solution, a recursion step, not c computed from equations alone. Prior stated by L31 before the run: about 25% that a c-only separator exists.
+- Open: the 176 undecided widths (the true c' fails the test); whether P1 is fixed from P2/Y2 the same way, which would make it an actual recursion.
+
 ## 2026-12-14 10:44Z (L31 e8f728d, merged): local-window route NEGATIVE: thin vs fat is not decided locally
 
 - Exact window solves (cstrip) around (xc, b), columns xc-R..xc-1 by rows b-R..b+R, axis side fixed by the candidate column, outer frame either A = v_inf or B = v_inf plus the axis trapezoid carried sideways. Control C (frame = u) reproduces u exactly at every R.
