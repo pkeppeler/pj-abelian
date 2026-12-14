@@ -149,7 +149,9 @@ These come after the four goals above. None has a research line yet.
 3. **How far the fast solver can go.** An engineering project, with cloud compute or a GPU port of the seeded
    solver. The binding constraint today is memory, not time: width 38400 needs about 12 GB for the solver, and
    the measurement step needs rework to fit. Work grows like W³ topplings. Bigger grids add little to the
-   mathematics, so this is for its own sake.
+   mathematics, with one exception: the one class of formula for c(W) that line L28 could not test (self-similarity
+   under the unit ε ≈ 470.9 of Q(τ)) needs c at widths about 471 times a base width. A brief for this project is in
+   [`docs/SOLVER_SCALING.md`](docs/SOLVER_SCALING.md).
 
 ### Research lines now running
 
