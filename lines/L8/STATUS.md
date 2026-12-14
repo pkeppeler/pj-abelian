@@ -2,11 +2,15 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 1003 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3979 shard theorems: 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies, the tree theorems (`YTree.lean`) and the cross-interval assembly (`YCrossTree.lean`) the L10 faithfulness theorems (`YFaithL10.lean`) and the fill-level theorem (`YFill.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 1090 theorems/lemmas of the default target (1071 before the 19 cross-family mutants `XFam.fl*`/`XFam.pt*`, which are theorems that a mutated check computes `false`) (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 4000 shard theorems (shard 0: 1610, including the 21 `XFamFan`/`XFamAsm` theorems): 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies, the tree theorems (`YTree.lean`) and the cross-interval assembly (`YCrossTree.lean`) the L10 faithfulness theorems (`YFaithL10.lean`) and the fill-level theorem (`YFill.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001691537 (commit 2d64445, 103 theorems).
+
+**Trellis bridge** (`TrellisBridge/`, separate Lake project, Lean v4.33.0, Trellis pin 45094b2): 42 theorems, not in the
+default target; built and axiom-checked by `.github/workflows/lean-trellis.yml` (weekly, on bridge pushes, on demand); first green run
+https://github.com/pkeppeler/pj-abelian/actions/runs/49285120764. Details: `TRELLIS_CHECK.md` secs. 5-10.
 
 Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
 statement carries an explicit hypothesis that is not proved here.
