@@ -1,0 +1,4 @@
+'R31.graph_witness_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R31.fill_corner_mb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R31.fillY_corner_am' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R31.fillY_corner_mb' depends on axioms: [propext, Classical.choice, Quot.sound]
