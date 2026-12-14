@@ -554,7 +554,15 @@ Percentages are shares of all patch cells (W = 7801: 17.78M).
   - W = 4800 with the generated 7801 catalogue, criterion run (`results/crit_stream_gencat_4800.jsonl`):
     - catalogue: 483 of 603 Hessians generated, 120 from data;
     - result identical to the 7801 data catalogue: 1228 failing cells, 476 sub-patches, 6778647 sub-patch cells;
-    - the full solve (about 2.4 h) was not rerun.
+    - full solve, run afterwards (`exp_cont.py 4800 ... --kernel lsys4 --disk --skipcrit --start V --catW 7801
+      --gencat ...`, the W = 4800 row with `"gencat"` in `results/cont_runs_new.jsonl`) [cert]:
+      - pre-peel least solution wrong on 51824 cells, excess between 0 and +10 (never below U*);
+      - peel: 10 rounds, 123332 cell-lowerings, then 0 wrong cells;
+      - 470/563 sub-patches determined (6767188 sub-patch cells); 1633180436 pops;
+      - 10032 s wall; peak RSS 10.98 GB [measured] (ps sampled every 30 s).
+    - That run is NOT a like-for-like check against the 51127-cell run in sec. 3: that one used the W = 4800 data
+      catalogue (its own identity), this one the generated 7801 catalogue. The like-for-like comparison
+      (7801 data vs generated 7801) is the criterion run above, which is identical.
   - From data at 7801 (`results/gencat_7801.txt`):
     - 96 tangency-point Hessians (radius 0);
     - 18 non-circle "other" Hessians (radius < 0, e.g. (0, 161/81, -25/9));
