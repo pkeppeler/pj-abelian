@@ -142,3 +142,14 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
 * Reading fixed in advance: few windows are single-formula, so the single-formula property is specific to where thin
   events occur. It is not a property of every small two-row strip near b. On these 3 widths, B is the two-row slice
   of the central Y0 piece (Hessian (-1, 2, 0)): every neighbouring window of the same shape leaves it.
+
+## Part 5: column-range prediction for thin events (pre-registered before computing; orchestrator's request)
+
+* Prediction (one line): for every thin event (h <= 3) with candidate (b_true - 1, 0, c), the columns of B_h equal the
+  column range, intersected over rows b_true and b_true + 1, of v_inf's segmented patch with Hessian (-1, 2, 0) that
+  contains the axis cell (b_true, W/2 + 1).
+* Widths: logs/hthin2_order.txt from position 43 on (positions 10..42 were used in part 3), in that order.
+* Target: 3 independent thin widths. Stop at the target or after 4 h of wall time. Fat cases get only h (no test).
+* Scoring: exact equality of the two column ranges, per thin event; reported with both ranges. One mismatch is a
+  failure of the prediction.
+* Script `colpredict_run.py`, log `logs/colpredict.log`. The count of part 3 stays frozen; this is a separate test.
