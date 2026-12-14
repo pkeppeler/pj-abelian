@@ -707,8 +707,13 @@ inputs:
 - `hfillD`: groups A and B (child-cusp: `hfillD_cone_P` / `_Y`; parent-cusp: `hfillD_cusp_cone`). The chain arcs' `C1Start` (`γc`, `c₈`) is no longer a hand step:
   `exists_C1_chain` derives it from the first fill arc's `C1Start` and the meeting condition.
 
-The geometric inputs are: Theorem 1 (the seam is a graph), (G2c-side)(2) (hexagons on their side), (B1), (beta3),
-(E3) (the side of the seam). `hfillD` is now composed in every pattern, including the Y-side parent-cusp one
+The geometric inputs are:
+- Theorem 1 (the seam is a graph);
+- (G2c-side)(2) (hexagons on their side);
+- the positive-distance fact behind each box picture: the other pieces of `J` are compact (C1, via `concat_arc`) and
+  miss the box's centre point ((G2c-side)(2): fills meet the seam only at their seam contacts), so a small box sees
+  only the graph (worked out for `S(m)` above, and checked by referee R30 sec. 13);
+- (B1), (beta3), (E3) (the side of the seam). `hfillD` is now composed in every pattern, including the Y-side parent-cusp one
 (`hfillD_cusp_cone`, with `s₁`, `s₂` from A.4).
 
 **E. Bookkeeping, definitional, "added".**
