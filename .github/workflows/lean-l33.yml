@@ -16,7 +16,9 @@ on:
     # Only the integration branch and L33's own branch: other line branches pick up these files when they
     # merge the integration branch, and must not each start a build.
     branches: ["claude/sleepy-newton-ik980m", "claude/line-L33-topology"]
-    paths: ["lines/L33/**", ".github/workflows/lean-l33.yml", ".github/scripts/lean_axiom_check.sh"]
+    # Markdown-only changes (STATUS, NOTES) do not start a build: with cancel-in-progress, a docs push would
+    # otherwise cancel the Lean build of the commit before it.
+    paths: ["lines/L33/**", "!lines/L33/**/*.md", ".github/workflows/lean-l33.yml", ".github/scripts/lean_axiom_check.sh"]
   workflow_dispatch:
 
 permissions:
