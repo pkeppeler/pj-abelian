@@ -17,3 +17,5 @@ import L33Topology.LemmaTIter
 import L33Topology.CuspSectors
 import L33Topology.PatchClosures
 import L33Topology.CuspWitness
+import L33Topology.GraphSides
+import L33Topology.Interface

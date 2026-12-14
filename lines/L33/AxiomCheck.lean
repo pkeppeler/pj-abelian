@@ -66,3 +66,8 @@ import L33Topology
 -- satisfiability witness for theta_cusp
 #print axioms L33.CuspWitness.theta_cusp_hyps
 #print axioms L33.CuspWitness.theta_cusp_applies
+-- graph sides (N 9.2 local picture) and the C1 interface
+#print axioms L33.isPreconnected_above
+#print axioms L33.isPreconnected_below
+#print axioms L33.meets_inside_of_graph
+#print axioms L33.concat_isArc

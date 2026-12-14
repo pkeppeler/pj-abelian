@@ -49,3 +49,7 @@
 'L33.LemmaTIter.fill_closures_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.CuspWitness.theta_cusp_hyps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.CuspWitness.theta_cusp_applies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.isPreconnected_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.isPreconnected_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.meets_inside_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.concat_isArc' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -386,3 +386,20 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
   - Balls: radius `3 · 2^{-k}`.
 
 **`init`, `crosscutChain`, `PlaneGraph` lemmas**: covered by the instances above.
+
+## Local picture as a graph (N 9.2), and the C1 → plane-graph interface
+
+- `L33.isPreconnected_above`, `isPreconnected_below` (GraphSides.lean): in an open box, the parts strictly above and
+  strictly below the graph of a function continuous on the base interval, with values inside the box, are
+  preconnected.
+- `L33.meets_inside_of_graph` replaces the abstract local-sides hypotheses of `meets_inside_of_local_sides` with what
+  N 9.2 states:
+  - "near x0, J_ab is the graph alone": `J ∩ box = graph of f`;
+  - "above the graph there are no P-side points" (the vertical segment / ray): every point of `J` with the same real
+    part as `q` lies below `q`;
+  - A meets the part of the box below the graph.
+
+  Conclusion: A meets the inside of `J`. Witness: `J` the unit circle, box `(-1/2, 1/2) × (1/2, 3/2)`,
+  `f(x) = √(1 - x²)`, `q = 1.2i`, `A = [0, 0.9i]`.
+- `L33.concat_isArc` (Interface.lean): the C1 hypotheses give `IsArc (insert q (⋃ n, range (γ n))) (p 0) q`. This is
+  exactly the edge form `G.arc i` used for the chains in `LemmaT`, `LemmaGStep` and `LemmaGInit`.
