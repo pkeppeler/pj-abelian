@@ -792,7 +792,7 @@ Sizes are rough line estimates.
 | A.1 simple arcs, Jordan fills | (c) | LPS Thm 5.5 / Def 5.6 (L12/L13 carry the proofs) | — |
 | A.2 external: fill arcs C¹ at the ends | (c) | LPS Thm 5.5 (L12) | — |
 | A.2 ours: ray orientation (toward the apex) | (a) **done** | `tangent_toward_apex` (RayOrient.lean): an arc in `Cone a u w` with tangent `k w` (or `k u`) has `k > 0`. With A.3 + `hex_cone_*` this fixes the orientation; the tangent line itself is the LPS rule with the apex lines `apex_*` (A.2 external) | done |
-| A.2 ours: child/parent-cusp pattern (which arcs share a ray) | (a) | sign of `Λ_Y` per gap pair, plus `apexY_*`, `hex_cone_*` (N 9.1); exact algebra | ~100 |
+| A.2 ours: child/parent-cusp pattern (which arcs share a ray) | (a) **done** | `child_rays_left/right`, `pattern_left/right`, `pattern_sign` (CuspPattern.lean): the chain fill's rays at `z_am` (`z_mb`) are `∓(s'/s)` times the parent's, so `s s' > 0` gives child-cusp and `s s' < 0` parent-cusp; the Y side by the linear `swapC`. Remaining input: the sign of each scale (P side and walls: positive; Y side: the sign of `Λ_Y`, N 9.1 / L10 Theorem 4) | done |
 | A.3 F ⊆ Z | (c) | LPS Thm 7.1 (L12/L13) | — |
 | A.4 parent-cusp separation `s₁`, `s₂` | (d) | outer triangles with a side on `l_a` (explicit), plus strict convexity of the arcs (LPS, (c)) | ~200 |
 | A.5 `hstruct` (seam and wall), A.6 chains in hexagons, A.8 Step 3 boundary | (d) | model `G σ` concretely from a fill family (each fill a Jordan curve in its hexagon, A.1/A.3) and the chain recursion of N 7.4 (i); then the containments are by construction | ~300-400 (one package) |
@@ -809,7 +809,7 @@ Sizes are rough line estimates.
 | left-wall consumers (`G^L` gaps, `P_n` wall chains) | (a) **done** | `swapH` transport: `cover_limit_wall_left`, `wall_concat_arc_chain_left` (LeftWall.lean) | done |
 | `lemmaT` `G.arc 2, 3` (seam pieces simple) | (a) **done** | `isArc_graph` (GraphArc.lean): the graph of a function continuous on `[x₁, x₂]` is an arc; remaining input: Theorem 1 (the seam piece is such a graph) | done |
 
-Counts: (a) 14 rows, 6 of them done or covered; (b) 2 rows; (c) 3 rows; (d) 2 rows (A.4, and the A.5/A.6/A.8 modelling package).
+Counts: (a) 14 rows, 7 of them done or covered; (b) 2 rows; (c) 3 rows; (d) 2 rows (A.4, and the A.5/A.6/A.8 modelling package).
 
 Proposed order:
 1. Cheap (a) items now: (B1)'s strip form and `strip`; the positive-distance box lemma; the seam pieces simple (`G.arc 2, 3`); `hQ`; the A.2 ray orientation.

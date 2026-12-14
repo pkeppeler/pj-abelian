@@ -174,3 +174,8 @@
 'L33.tangent_toward_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.Wall.cover_limit_wall_left' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.Wall.wall_concat_arc_chain_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.child_rays_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.child_rays_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.pattern_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.pattern_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.pattern_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

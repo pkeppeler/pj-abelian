@@ -210,3 +210,9 @@ import L33Topology
 -- left wall (swapH transport of the wall consumers)
 #print axioms L33.Wall.cover_limit_wall_left
 #print axioms L33.Wall.wall_concat_arc_chain_left
+-- A.2 child-cusp / parent-cusp pattern (N 9.1)
+#print axioms L33.child_rays_left
+#print axioms L33.child_rays_right
+#print axioms L33.pattern_left
+#print axioms L33.pattern_right
+#print axioms L33.pattern_sign
