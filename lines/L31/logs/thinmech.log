@@ -2,3 +2,31 @@ W=1716 cand (323, 0, 1169): truth (b, yd) = (324, 210), b - yd = 114; band h = 2
    axis u - v: 0 at y <= yd? True; increments from y = 208 to 326: [0, 0, 0, 1, 1, 1] ... [1, 1, 1, 1, 0, 0]
    axis maximum 114 on rows 324..339 (16 rows); Lap v there [0, 1], Lap u [-1, 0]
    rows [324, 325]: u - v = max on columns 771..946 (176 wide, contiguous True); slack 1 - Lap u at the ends [2, 2, 1, 1]; interior slack [1]
+W=1892 cand (356, 0, 1289): truth (b, yd) = (357, 239), b - yd = 118; band h = 2 (thin); max(u - v) = 118
+   axis u - v: 0 at y <= yd? True; increments from y = 237 to 359: [0, 0, 0, 1, 1, 1] ... [1, 1, 1, 1, 0, 0]
+   axis maximum 118 on rows 357..379 (23 rows); Lap v there [0, 1], Lap u [-1, 0]
+   rows [357, 358]: u - v = max on columns 841..1052 (212 wide, contiguous True); slack 1 - Lap u at the ends [2, 2, 1, 1]; interior slack [1]
+W=1930 cand (363, 0, 1315): truth (b, yd) = (364, 271), b - yd = 93; band h = 2 (thin); max(u - v) = 93
+   axis u - v: 0 at y <= yd? True; increments from y = 269 to 366: [0, 0, 0, 1, 1, 1] ... [1, 1, 1, 1, 0, 0]
+   axis maximum 93 on rows 364..462 (99 rows); Lap v there [0, 1], Lap u [-1, 0]
+   rows [364, 365]: u - v = max on columns 851..1080 (230 wide, contiguous True); slack 1 - Lap u at the ends [2, 2, 1, 1]; interior slack [1]
+W=2008 cand (378, 0, 1368): truth (b, yd) = (379, 250), b - yd = 129; band h = 2 (thin); max(u - v) = 126
+   axis u - v: 0 at y <= yd? True; increments from y = 248 to 381: [0, 0, 0, 1, 1, 1] ... [1, 0, 0, 0, -1, -1]
+   axis maximum 126 on rows 376..379 (4 rows); Lap v there [1], Lap u [0, 1]
+   rows [376, 377]: u - v = max on columns 934..1075 (142 wide, contiguous True); slack 1 - Lap u at the ends [2, 2, 0, 0]; interior slack [0, 1]
+W=1268 cand (238, 0, 864): truth (b, yd) = (239, 145), b - yd = 94; band h = 14 (fat); max(u - v) = 94
+   axis u - v: 0 at y <= yd? True; increments from y = 143 to 241: [0, 0, 0, 1, 1, 1] ... [1, 1, 1, 1, 0, 0]
+   axis maximum 94 on rows 239..396 (158 rows); Lap v there [0, 1], Lap u [-1, 0]
+   rows [239, 240]: u - v = max on columns 547..722 (176 wide, contiguous True); slack 1 - Lap u at the ends [2, 2, 0, 0]; interior slack [0, 1]
+W=1386 cand (260, 0, 945): truth (b, yd) = (262, 181), b - yd = 81; band h = 5 (fat); max(u - v) = 80
+   axis u - v: 0 at y <= yd? True; increments from y = 179 to 264: [0, 0, 0, 1, 1, 1] ... [1, 1, 1, 0, -1, -1]
+   axis maximum 80 on rows 261..262 (2 rows); Lap v there [1], Lap u [0]
+   rows [261, 262]: u - v = max on columns 610..777 (168 wide, contiguous True); slack 1 - Lap u at the ends [2, 2, 0, 0]; interior slack [0, 1]
+W=1324 cand (249, 0, 902): truth (b, yd) = (250, 184), b - yd = 66; band h = 48 (fat); max(u - v) = 66
+   axis u - v: 0 at y <= yd? True; increments from y = 182 to 252: [0, 0, 0, 1, 1, 1] ... [1, 1, 1, 1, 0, 0]
+   axis maximum 66 on rows 250..375 (126 rows); Lap v there [0, 1], Lap u [-1, 0]
+   rows [250, 251]: u - v = max on columns 477..848 (372 wide, contiguous False); slack 1 - Lap u at the ends [1, 1, 3, 3]; interior slack [0, 1, 2, 3]
+W=1000 cand (188, 0, 681): truth (b, yd) = (189, 145), b - yd = 44; band h = 56 (fat); max(u - v) = 24
+   axis u - v: 0 at y <= yd? True; increments from y = 143 to 191: [0, 0, 0, 1, 1, 1] ... [0, 0, 0, 0, -1, -1]
+   axis maximum 24 on rows 169..189 (21 rows); Lap v there [1], Lap u [0, 1]
+   rows [169, 170]: u - v = max on columns 299..702 (404 wide, contiguous False); slack 1 - Lap u at the ends [1, 1, 3, 3]; interior slack [0, 1, 2, 3]

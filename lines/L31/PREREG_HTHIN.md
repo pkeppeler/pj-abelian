@@ -134,3 +134,11 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
   strips near b sit inside one patch", and that will be said plainly. If few are, the single-formula property is
   specific to where thin events occur.
 * Script `sizecontrol.py`, log `logs/sizecontrol.log`.
+
+## Part 4 result: size-matched control (logs/sizecontrol.log)
+
+* 0 / 20 same-shape windows are single-formula (W = 1716: 0/8, 1892: 0/6, 1930: 0/6). The windows next to B run into
+  the Y_{+-1} pieces (Hessian (-1, 2, -+1)) and the (-13/8, 5/3, -+1/2) pieces; further out, the Ford webs.
+* Reading fixed in advance: few windows are single-formula, so the single-formula property is specific to where thin
+  events occur. It is not a property of every small two-row strip near b. On these 3 widths, B is the two-row slice
+  of the central Y0 piece (Hessian (-1, 2, 0)): every neighbouring window of the same shape leaves it.
