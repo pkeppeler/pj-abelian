@@ -245,6 +245,39 @@ theorem hull_neg {n : ℕ} {W : Fin n → Pt} {a b : Pt} {sg : ℝ} (hW : ∀ j,
   intro y hy
   exact convexHull_min (by rintro _ ⟨j, rfl⟩; exact hW j) hc hy
 
+/-! ## Mutants: each container check fails when one inequality is flipped or one object is perturbed
+
+Every theorem below is a check of the same shape as one above, run on a mutated input, and the kernel computes `false`.
+Flipped (`fl*`): the sign test of one vertex with the opposite inequality. Perturbed (`pt*`): the same inequality as the
+real check, but at a moved point (contact shifted by `(1, 0)` or a vertex replaced), or with a wrong separating line. -/
+
+def shiftR (p : RP) : RP := (p.1 + 1, p.2)
+
+-- top wall vs Y, case 2
+theorem flWL : C2 (sideR (zYeR e2) (WLR e2 0)) = false := by decide +kernel
+theorem flWR : C2 (sideR (zYeR e2) (WRR e2 0)) = false := by decide +kernel
+theorem flYL : C2 (-(sideR (zYeR e2) (YLR e2 0))) = false := by decide +kernel
+theorem flYR : C2 (-(sideR (zYeR e2) (YRR e2 0))) = false := by decide +kernel
+theorem ptWL : C2 (-(sideR (shiftR (zYeR e2)) (WLR e2 0))) = false := by decide +kernel
+theorem ptYL : C2 (sideR (zYeR e2) (shiftR (YLR e2 0))) = false := by decide +kernel
+-- left wall vs P, cases 1 and 2
+theorem flLWL2 : C2 (-(sideR (zPeR e2) (LWLR e2 0))) = false := by decide +kernel
+theorem flLWR2 : C2 (-(sideR (zPeR e2) (LWRR e2 0))) = false := by decide +kernel
+theorem flPL2 : C2 (sideR (zPeR e2) (PLR e2 0 0)) = false := by decide +kernel
+theorem flPR2 : C2 (sideR (zPeR e2) (PRR e2 0 0)) = false := by decide +kernel
+theorem flSa2 : C2 (-((SaR e2).1 - (vvPR e2 1 - vvPR e2 2))) = false := by decide +kernel
+theorem flDw2 : C2 (-(wvPR e2 1 - wvPR e2 2)) = false := by decide +kernel
+theorem flLWL1 : C1 (-(sideR (zPeR e1) (LWLR e1 0))) = false := by decide +kernel
+theorem flPL1 : C1 (sideR (zPeR e1) (PLR e1 0 0)) = false := by decide +kernel
+theorem ptPL2 : C2 (-(sideR (shiftR (zPeR e2)) (PLR e2 0 0))) = false := by decide +kernel
+theorem ptLWL2 : C2 (sideR (zPeR e2) (shiftR (shiftR (LWLR e2 0)))) = false := by decide +kernel
+-- m = -1 separations: wrong lines
+theorem flRoot : (List.finRange 7).all (fun j => C1 (-(fR (0, 1, -1) (WLR e1 j)))) = false := by decide +kernel
+theorem ptYL1 : chkFan (YLR e1) 5 (WPR e1) [(0, 1, 1), (1, 3, -1), (1, 3, -1), (2, 3, -1), (2, 3, -1), (2, 3, -1)]
+    = false := by decide +kernel
+theorem ptYR1 : chkFan (YRR e1) 1 (WPR e1) [(0, 3, -1), (0, 3, -1), (3, 5, 1), (3, 4, 1), (3, 4, 1), (0, 3, -1)]
+    = false := by decide +kernel
+
 /-! ## The parameter of unit interval `n` and the bundled statement -/
 
 /-- The parameter of the unit interval `I_n = [-n-1, -n]` (`m = -n-1`): `e_n = (mu/lam)^n = tau^(-2n)`. -/

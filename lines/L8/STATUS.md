@@ -493,6 +493,9 @@ contact fact ("`z_(m-1,m)` is the root Y contact of `I_(m-1)`, strictly outside 
 `alpha_proof.py` and `yunit_contacts.py`; the second half is L8's `zc_cone` plus `crossU` (`YCrossGeo.lean`), the first
 half is not formalised. Transport from the script's normalisation to L8's placement `rootN o n` is a positive homothety
 (`lam^n`) plus a translation, under which all these signs are invariant; it is not stated as a Lean theorem.
+Mutants (`XFamCert.lean`, 19 theorems `fl*`, `pt*`): for every container check, the same check with one inequality
+flipped, or with a moved contact/vertex, or with a wrong separating line, is computed `false` by the kernel, so none of
+the checks is vacuous.
 `XFamFan.lean` imports `YTree`, so it is built and axiom-checked in the `instances` job (shard 0); the rest is in the
 default target.
 
