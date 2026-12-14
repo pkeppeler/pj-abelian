@@ -1,0 +1,10 @@
+lines/L33/L33Topology/ContactY.lean vs lines/L8/SandpileL8/ContactY.lean: first decls 27, second decls 27, same 27, different 0, first-only 0
+  first-only: -
+  second-only: -
+lines/L33/L33Topology/WallG3.lean vs lines/L8/SandpileL8/Wall.lean: first decls 32, second decls 7, same 7, different 0, first-only 25
+  first-only: WSt, Valid, wm, wStep, wNode, wNode_append, frac_bounds, wStep_valid, wNode_valid, wNode_Dw_le, wz, wA, wbox, xiStar_mem, wz_mem, wA_mem, wbox_mono, wbox_close, child_wz_mem, wsc, whex, children_wz, whex_close, wseg, g3_ball_wall
+  second-only: -
+lines/L33/L33Topology/G3.lean vs OLD:lines/L33/L33Topology/G3.lean: first decls 62, second decls 34, same 34, different 0, first-only 28
+  first-only: Frame, hexF, Good, cover_limit, norm_le_norm_of_sq, frameP, frameP_good, zY, scaleY, frameY, hexY, fx_eq, gx_eq, fy_eq, gy_eq, contact_close_Y, children_contacts_Y, swapC_norm_le, frameY_good, g3_ball_Y, cover_limit_tau_Y, hex_subset_ball, node_sum_le, kap_pow_le, chain_diam, Sb, chain_contacts, concat_arc_chain
+  second-only: -
+ALL SAME-NAME STATEMENTS IDENTICAL
