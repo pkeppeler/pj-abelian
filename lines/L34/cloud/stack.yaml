@@ -1,0 +1,146 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Sandpile identity phase-1 run (line L34). One On-Demand instance that builds the seeds, solves, verifies with the
+  independent verifier, copies results to a private bucket, and terminates itself. No inbound ports, no access keys.
+
+Parameters:
+  GitRef:
+    Type: String
+    AllowedPattern: '^[0-9a-f]{40}$'
+    Description: Full commit hash of the repository to run (given in the runbook).
+  RepoUrl:
+    Type: String
+    Default: https://github.com/pkeppeler/pj-abelian.git
+  Widths:
+    Type: String
+    Default: '47000 67200 94200'
+    AllowedPattern: '^[0-9]+( [0-9]+)*$'
+    Description: Even widths, space separated. H = 3W/2.
+  InstanceType:
+    Type: String
+    Default: r7i.2xlarge
+    AllowedValues: [r7i.2xlarge, r7i.4xlarge, r6i.2xlarge, r6i.4xlarge, m7i.xlarge, t3.medium]
+    Description: r7i.2xlarge (8 vCPU, 64 GiB) for the real run; t3.medium for the smoke test.
+  VolumeGiB:
+    Type: Number
+    Default: 300
+    MinValue: 30
+    MaxValue: 500
+  MaxHours:
+    Type: Number
+    Default: 170
+    MinValue: 1
+    MaxValue: 200
+    Description: Hard limit on running hours. The instance terminates itself when it is reached, finished or not.
+  ImageId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Resources:
+  Results:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: results-bucket-only
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject, s3:AbortMultipartUpload]
+                Resource: !Sub ${Results.Arn}/*
+              - Effect: Allow
+                Action: [s3:ListBucket, s3:ListBucketMultipartUploads]
+                Resource: !GetAtt Results.Arn
+
+  Profile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref Role]
+
+  NoInbound:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Sandpile run - no inbound rules, outbound only
+
+  Runner:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref Profile
+      SecurityGroupIds: [!GetAtt NoInbound.GroupId]
+      InstanceInitiatedShutdownBehavior: terminate
+      MetadataOptions: {HttpTokens: required}
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: {VolumeType: gp3, VolumeSize: !Ref VolumeGiB, Throughput: 250, DeleteOnTermination: true, Encrypted: true}
+      Tags:
+        - {Key: Name, Value: sandpile-phase1}
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          # First boot only: install tools, fetch the pinned commit, install the job as a service.
+          exec > /var/log/sandpile-setup.log 2>&1
+          set -x
+          cat > /etc/sandpile.env <<ENV
+          BUCKET=s3://${Results}/run
+          WIDTHS="${Widths}"
+          MAX_HOURS=${MaxHours}
+          GIT_REF=${GitRef}
+          REPO_URL=${RepoUrl}
+          ENV
+          dnf install -y gcc git xz python3.11 python3.11-pip
+          python3.11 -m venv /opt/venv
+          /opt/venv/bin/pip install --quiet numpy scipy
+          git init -q /opt/repo && cd /opt/repo
+          git remote add origin ${RepoUrl}
+          git fetch -q --depth 1 origin ${GitRef} && git checkout -q FETCH_HEAD
+          [ "$(git rev-parse HEAD)" = "${GitRef}" ] || { echo "commit mismatch"; shutdown -h now; }
+          install -m 755 lines/L34/cloud/run.sh /opt/run.sh
+          cat > /etc/systemd/system/sandpile.service <<UNIT
+          [Unit]
+          Description=Sandpile phase-1 job
+          After=network-online.target
+          Wants=network-online.target
+          [Service]
+          Type=simple
+          EnvironmentFile=/etc/sandpile.env
+          ExecStart=/opt/run.sh
+          Restart=no
+          [Install]
+          WantedBy=multi-user.target
+          UNIT
+          systemctl daemon-reload
+          systemctl enable --now sandpile.service
+
+Outputs:
+  Bucket:
+    Value: !Ref Results
+    Description: Results bucket (kept when the stack is deleted).
+  StatusCommand:
+    Value: !Sub aws s3 cp s3://${Results}/run/status.txt -
+    Description: Paste into CloudShell to read the job status.
+  InstanceId:
+    Value: !Ref Runner
