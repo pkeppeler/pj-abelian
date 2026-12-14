@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 11:07Z (L29 c05753c, merged): where the W = 4800 pre-peel errors are
+
+- Diagnostic, reads the identity: the same system solved from U* reproduces exactly the 42,358 wrong cells [cert]. 1,432 seed cells fail the Theorem-3 criterion; every wrong cell is a seed or raised from one; excess decays outward from the seeds.
+- **99.5% of the wrong cells sit in two clusters** [cert]:
+  - 31,117 cells (up to +11, 1,267 seeds) on a mirror-symmetric chain of circle pieces with Hessians ((n^2 + 1)/n^2, 1, -(n - 1)/n), n = 5, 6, 7, 11, 14, and transposes, accumulating at (1, 1, -1);
+  - 11,013 cells (up to +5, 48 seeds) around (1/3, 7/4, -5/2) / (3/8, 5/3, -5/2), with large-denominator small pieces;
+  - the rest is 83 specks of +1 (228 cells).
+- Against L15's segmentation of U*, the seeds are 85% on web cells (the continuum asserts a piece where U* has no patch), 14% domain leaks into a neighbouring patch, 1.6% a missing version. So the defect is geometric: continuum domains near accumulation chains. Not the catalogue, the K window or junction rounding.
+- A naive identity-free fix (flag dense blocks) catches all seeds only by freeing 26 to 34% of big-piece cells [measured]: rejected.
+- Next (approved): measure each chain piece's continuum region against its true patch at 3001, 4800 and 7801 and look for a law; if one appears, tune it on 3001/4800 and pre-register an out-of-sample test at 7801.
+
 ## 2026-12-14 11:04Z (L31 fadeea8, 5adc52c, merged): web terms along the seam, step 1 FAILS
 
 - Step-1 conjecture stated before checking (fadeea8; widths 606, 1000, 1500; 90% bar): every off-pattern run on the diagonal is one Ford piece or a junction of two Farey neighbours.
