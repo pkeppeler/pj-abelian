@@ -13,7 +13,7 @@ Build: `lake build` in this directory. Axioms: `lake env lean AxiomCheck.lean` (
 | tool: local sides | `L33.local_sides`, `subset_inside_or_subset_outside`, `notMem_filledHull_of_unbounded` (LocalSides.lean) | proved |
 | tool: gluing arcs | `L33.injective_trans`, `injective_symm` (Arcs.lean) | proved |
 | C1: Lemma T (i) | `L33.concat_arc` (Concat.lean) | **proved** |
-| C2: Lemma T (ii)-(iii) | | open |
+| C2: Lemma T (ii)-(iii) | `L33.LemmaT.jordan_J`, `L33.LemmaT.lemmaT` (LemmaT.lean), tools `PlaneGraph.crosscut`, `meets_inside_of_local_sides` | **proved** |
 | C3: three C^1 arcs at a vertex | | open |
 | C4: Lemma G | | open |
 
@@ -59,3 +59,34 @@ is such a component.
 Note on the hypothesis "→ S(x)": NOTES derives it from (G3), which bounds every fill of the subtree by
 6.51 (dX + dY) of S(x). The Lean hypotheses (`hdiam`, `hp`) are exactly what the proof uses. What the NOTES
 calls "diameters to 0" alone would not give convergence of the endpoints; it is (G3)'s localisation at S(x) that does.
+
+## C2. Lemma T (ii)-(iii), NOTES sec. 7.4 with the sec. 9.2 / 11.4 placements
+
+Setting (LemmaT.lean): a plane graph `G : PlaneGraph LemmaT.src LemmaT.tgt` with 6 vertices and 9 edges (numbering in
+the file header: `v 0..5 = z_ab, z_am, z_mb, S(a), S(m), S(b)`; `E 0..8 = alpha_1(a), Gamma_a^(m), S([a,m]), S([m,b]),
+Gamma_b^(m), alpha_1(b), A1, A2, A3`). `G.EU S` is the union of the edges in `S`. A `PlaneGraph` is: distinct vertices,
+each edge an arc between its two vertices, two distinct edges meeting only in common endpoints.
+
+| NOTES 7.4 / 9.2 / 11.4 | Lean |
+|---|---|
+| (i) for the chains: Gamma_a^(m), Gamma_b^(m), Gamma_m^(a) = A1, Gamma_m^(b) = A2 are simple arcs | `G.arc 1, 4, 6, 7` (supplied by C1 `concat_arc`) |
+| (A): alpha_1(a), alpha_1(b), A3 are simple arcs (Apollonian curves); S([a,b]) simple (Theorem 1) | `G.arc 0, 5, 8` and `G.arc 2, 3` |
+| (A) + (G2c): "the two Gammas share only fill(a,m,b), whose a- and b-arcs meet only at z_ab"; "the other fills ... have no common contacts"; "the Gammas meet the seam only at S(a), S(b)"; cut arcs' "relative interiors are disjoint from J_ab and from each other"; "A1, A2 meet only at S(m)" | `G.meet` (two distinct edges meet only in common endpoints) and `G.v_inj` (the six points distinct) |
+| (ii) J_ab is a Jordan curve | `jordan_J : IsJordanCurve (G.EU {0,1,2,3,4,5})` |
+| 9.2: "A1 and A2 lie inside" J_ab | hypotheses `hA1`, `hA2`: `(G.E 6 ∩ inside J_ab).Nonempty`, same for `E 7`. Discharged from the local picture by `meets_inside_of_local_sides` (see below) |
+| 7.4 (iii), "placement of A2, referee 3a B2": A2 lies in J' | proved inside `lemmaT` (z_mb is not in the closed hull of J_am, because that hull meets J_ab only in the arc z_am → S(a) → S(m)) |
+| (A) + (G2c): int fill(a,m,b) misses A1, A2 | hypothesis `hfillA : Disjoint (inside F) (G.E 6 ∪ G.E 7)`, `F = G.EU {8,5,0}` |
+| 11.4: int fill(a,m,b) lies in D | hypothesis `hfillD : (inside F ∩ inside D).Nonempty`, `D = G.EU {7,6,0,5}` |
+| "A3 lies in D" | proved from `hfillD`, `hfillA` (inside F ⊆ inside D, then A3 ⊆ closure (inside F)) |
+| (iii) the interior of J_ab is the disjoint union of int fill(a,m,b), int P_m patch, int G(a,m), int G(m,b), and A1, A2, A3 minus endpoints | `inside J_ab = inside J_am ∪ inside J_mb ∪ inside F ∪ inside P ∪ relint A1 ∪ relint A2 ∪ relint A3`, the seven sets `Pairwise` disjoint; `J_am = G.EU {6,2,1}`, `J_mb = G.EU {7,3,4}`, `F`, `P = G.EU {8,7,6}` all Jordan curves |
+| "the P_m patch is the Jordan domain bounded by A1 ∪ A2 ∪ A3"; G(a,m) := int J_am | these are definitions in NOTES, so `inside P`, `inside J_am` are them |
+| int fill(a,m,b) | `inside F`. Identifying it with the topological interior of the closed fill needs (A): the fill is compact with frontier F. Then TauCeti `IsJordanCurve.eq_filledHull_sdiff_of_isOpen_of_isBounded` gives int fill = inside F. Not stated as a separate theorem yet |
+
+Placement lemma `L33.meets_inside_of_local_sides` (NOTES 9.2, "A1, A2 inside J_ab"). Hypotheses, all geometric:
+- an open `N ∋ x₀ ∈ J` with `N \ J = N₁ ∪ N₂`, both preconnected ("near x0, J_ab is the graph alone");
+- a point `q ∈ N₁` on a connected unbounded set `R` missing `J` ("the vertical segment [p, q] meets J_ab only at x0",
+  extended upward: "above the graph there are no P-side points");
+- `A` meets `N₂` ("A1, A2 leave S(m) into the P side").
+Conclusion: `A` meets the inside of `J`. The proof uses `local_sides`: the two local sides lie in different components.
+
+Not formalized from 7.4: (iv) (iteration to depth d, intersection over d). The brief's C2 is (ii)-(iii).

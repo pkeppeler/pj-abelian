@@ -11,8 +11,14 @@ import L33Topology
 #print axioms L33.local_sides
 #print axioms L33.subset_inside_or_subset_outside
 #print axioms L33.notMem_filledHull_of_unbounded
+#print axioms L33.meets_inside_of_local_sides
 -- arcs
 #print axioms L33.injective_trans
 #print axioms L33.injective_symm
 -- C1 (Lemma T (i))
 #print axioms L33.concat_arc
+-- C2 (Lemma T (ii)-(iii))
+#print axioms L33.LemmaT.jordan_J
+#print axioms L33.LemmaT.lemmaT
+#print axioms L33.PlaneGraph.crosscut
+#print axioms L33.crosscut_split_set
