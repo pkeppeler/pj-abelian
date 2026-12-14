@@ -910,3 +910,29 @@ theorem VectorDeterminant (q : Fin 4 → CircleCoordinates)
    plus `GlobalOdometerExtends` and the Lambda cocycle.
    - The simpler route: cite the statements for Trellis's canonical g (BandPeriodicOdometer). Then transfer to our g_C by
      TileOdometerTranslationUniqueness, or argue directly in Trellis's objects.
+
+## 5. Machine-checked bridge (`TrellisBridge/`, locally checked only)
+
+`TrellisBridge/` is a separate Lake project (`require tablet` at the pin, Lean v4.33.0). It is **not** in lines/L8's
+default target or CI: the Trellis build on a GitHub runner still waits on the user's approval. It was compiled locally
+with `lean` against the pinned clone's build (the same oleans as task (1)); the `git` require in its lakefile has not
+been exercised. Each theorem only applies Trellis nodes; nothing is copied.
+
+| bridge theorem (`L8Bridge.`) | our use | proved from | axioms |
+|---|---|---|---|
+| `ford_maximality_fform`, `diamond_maximality_fform` | Prop. 4.3 f-form | `Ford/DiamondExceptionalMaximality` + periods from `Ford/DiamondLaplacianTable` + `SufficientBoundedMaximality` | standard 3 |
+| `web_lap_eq_one`, `web_lap_ge_one`, `canonical_web` | remark after 10.2 (USES row 13): Lap g = 1 (>= 1) on the web; existence for every band circle | `PeriodicBoundaryWebLaplacian`, `BandPeriodicOdometer` | standard 3 |
+| `interior_lower_bound` | Lemma 10.3 lower bound (USES row 12), k in {2,3,4}: Lap g >= 3 - k - 1[cent] | `BandOdometerInteriorTable` | standard 3 |
+| `maximality_fform`, `canonical_maximality` | Lemma 10.5, f-form | `BandOdometerMaximality`, `BandOdometerTheorem` | standard 3 |
+
+"standard 3" = `[propext, Classical.choice, Quot.sound]` (`#print axioms`, `TrellisBridge/AxiomCheck.lean`).
+
+**k >= 5 is not closed in Lean.** No Trellis statement gives cell-disjointness of the six `BandSubtileOccurrence`s
+(searched every theorem statement mentioning `BandSubtileOccurrence` for `Disjoint`/count bounds: none).
+`AffineTriangularNoFourfoldCellOwners` is about periodic tile complexes (no vertex in four tiles of T + Lambda), not about
+subtiles of one tile; `BandOriginalPairSeparation` and `BandOrderedGeneralSubtileCanonicalSeparation` give disjointness only
+for their periodic interpretations under partition hypotheses. So the k >= 5 exclusion rests on our USES row 8
+("subtiles overlap only in Q").
+
+**Scope caveat.** The hypothesis-form theorems apply to *Trellis's* `TileOdometer`; using them for our g_C needs
+reconcile item 4 below (sec. 4/6).
