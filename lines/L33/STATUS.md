@@ -795,7 +795,7 @@ Sizes are rough line estimates.
 | A.2 ours: child/parent-cusp pattern (which arcs share a ray) | (a) **done** | `child_rays_left/right`, `pattern_left/right`, `pattern_sign` (CuspPattern.lean): the chain fill's rays at `z_am` (`z_mb`) are `∓(s'/s)` times the parent's, so `s s' > 0` gives child-cusp and `s s' < 0` parent-cusp; the Y side by the linear `swapC`. Remaining input: the sign of each scale (P side and walls: positive; Y side: the sign of `Λ_Y`, N 9.1 / L10 Theorem 4, now re-proved as `lam_ratio` + `Q_node` + `lamY_ne_zero`, see the sign-input row; the per-node readout `sign Λ_Y = sign (1 − Q)` is `lam_ratio` directly) | done |
 | A.3 F ⊆ Z | (c) | LPS Thm 7.1 (L12/L13) | — |
 | A.4 parent-cusp separation `s₁`, `s₂` | (d) | outer triangles with a side on `l_a` (explicit), plus strict convexity of the arcs (LPS, (c)) | ~200 |
-| A.5 `hstruct` (seam and wall), A.6 chains in hexagons, A.8 Step 3 boundary | (d) | model `G σ` concretely from a fill family (each fill a Jordan curve in its hexagon, A.1/A.3) and the chain recursion of N 7.4 (i); then the containments are by construction | ~300-400 (one package) |
+| A.5 `hstruct` (seam and wall), A.6 chains in hexagons, A.8 Step 3 boundary | (d) **seam side done** (package steps 1-3) | seam side: `gapGraph`, `gap_hstruct`, `chain_isArc`, `cover_limit_pkg` (Package*.lean, see "Modelling package" below); remaining: wall version, A.8 and the Lemma G assembly (step 4) | step 4 open |
 | A.7 unit-interval scaling | (a) | statement matching with L8's closed-form witness (`X_n = X0 λ^n`, `I_n = τ X_n`) once it lands | ~60-100 |
 | B `concat_arc` `hcons`, `hfar`, `hq`; `lemmaT` `G.meet`, `G.v_inj`, `hfillA`; `init`/`step` `meet`, `v_inj` | (b) | L11's certificates (2.5, 3.7-3.8, 4.1-4.5; Bernstein + arb, exact modulo the cubic), plus the N 9.2 strict-convexity step "closed fills meet only at shared contacts" ((c) for strict convexity, (a) for the rest) | certificate replay: large (L11 scale); the 9.2 step ~100 |
 | B `step` `strip` ((B1)) | (a) **done** | `Wall.whex_strip` ((B1) exactly: `(w_a, w_b) × [Dw/3, Dw]`), `subtree_strip`, `strip_of_B1` (WallStrip.lean); remaining input: the wall-chain containments (A.6) | done |
@@ -803,7 +803,7 @@ Sizes are rough line estimates.
 | D: (G2c-side)(2), (beta3) | (b) | L11 2.5, 4.1, 4.2 | as B |
 | D: the positive-distance fact behind the box pictures | (a) **done** | `local_piece`, `box_sub_ball`, `hgraph_of_local` (BoxPicture.lean): `hgraph` for `J = Γ ∪ K` reduces to the graph piece `Γ` once `K` is closed and misses the centre | done |
 | D: (E3) (the seam strictly inside `(0, h)`) | (a) | exact algebra from the seam closed form (N 11.1 (E3)) once L8's witness lands | ~80 |
-| E `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`; `cover_limit` `hL`, `hR`, `hseam` | (a) | definitional once the graphs are built from one edge family (the A.5 package) | inside the A.5 package |
+| E `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`; `cover_limit` `hL`, `hR`, `hseam` | (a) `hL`, `hR`, `hseam` **done** | `gap_hL`, `gap_hR`, `gap_hseam` (PackageCover.lean); the Lemma G ones are step 4 | Lemma G part open |
 | E `lemmaG` `hQ` | (a) | `filledHull_frontier_Q` already gives `Q`; `hQ` is the identification of the seven edges with `frontier Q` for concrete segments | ~40 |
 | E `lemmaT` `G.arc 1, 4, 6, 7` | (a) **covered** | already the conclusion of `concat_isArc` (Interface.lean) under the C1 hypotheses; nothing further to compose | — |
 | A.2 sign input: sign of `Λ_Y` at every node (N 9.1, L10 Thm 4) | (a) **done** | re-proved from L8 `Lambda.lean` with L8 names (Lambda.lean): `Q_left`, `Q_right`, `Q_node`, `lam_ratio`, `rho0_eq`, `rho0_mem`, `unit_rho`, **`lamY_ne_zero`**; corner constants `lam`, `mu`, `mu_mul`, `mu_eq_inv`, `lam_eq`, `lam_mem` from L8 `Algebra`/`SeamCurve`/`Seam` | done |
@@ -969,3 +969,56 @@ Witnesses:
 - Changes from L8: `Kt_pos hr ht` → `Kt_pos ht` (L33's `Kt_pos` omits `hr`); `if_false`/`if_true` → `ite_false`/
   `ite_true` (deprecations at this pin). No other edits.
 - No geometric hypotheses (pure algebra on τ), so no witness is needed. AxiomCheck: 13 entries added (194 total).
+
+## Modelling package, steps 1-3 (`Package.lean`, `PackageGraph.lean`, `PackageCover.lean`; NOTES sec. 5)
+
+The gap graphs `G σ` of Lemma T are now **built** from a fill family and the seam, rather than taken as abstract plane
+graphs. Generic frame `F` (P side `frameP`, Y side `frameY`), root state `root`, node state `nd σ = gNode τ σ.reverse
+root`, contact `zc σ = F.zf (nd σ)`.
+
+**Definition, not input: the fill corners are the node contacts.** `Fills.arc (σ, k)` is indexed by the node, with
+endpoints `zc σ`, `zc (false :: σ)`, `zc (true :: σ)` (`lsrc`, `ltgt`). That the LPS fill of the triple `(a_σ, m_σ,
+b_σ)` has exactly these three points as corners is the **contact identification** (L10 Theorem 2 with L10 sec. 2.1 /
+L7 Lemma 4: the LPS contact of `P_a, P_b` is the formula `zP`, Y side `zY`). It no longer appears among the theorems'
+inputs; it is used by the **real-configuration witness** below, which takes each LPS fill as the fill of its node.
+
+**Inputs, as three separately named Props** (each a field-by-field statement R30 can check):
+
+| Prop | tag | fields | source |
+|---|---|---|---|
+| `FillLPS F root Fl` | (c) | `arc`: each `Fl.arc a` is an arc from `zc (lsrc a)` to `zc (ltgt a)`; `meet`: two arcs of one fill meet only at their shared contacts; `hex`: each arc lies in its node's hexagon `F.hexF (nd σ)` | LPS Thm 5.5 / Def 5.6 (A.1), Thm 7.1 (A.3); L12/L13 |
+| `FillPairs F root Fl` | (b) | `meet`: arcs of distinct nodes meet only at shared contact labels; `zc_inj`: distinct nodes have distinct contacts; `seam`: no arc meets the seam over the root range | L11 2.5, 3.7-3.8, 4.1-4.2 (certificates) with the N 9.2 strict-convexity step; L10 (G2) "do not meet the seam"; `zc_inj`: a point of the packing lies on at most two disks, and distinct nodes have distinct pairs `(a_σ, b_σ)` |
+| `SeamInput root Fl` | (a) | `cont`: `f` continuous on the root range; `onS`, `onSb`: every `S(nd σ)`, `Sb(nd σ)` is on the graph of `f`; `rect`: over a node's range the graph lies in the node's seam rectangle | L10 Theorem 1 ((a) once matched with L8 `SeamCurve`) |
+
+**Theorems** (all use only the three Props, plus `F.Good` and `Valid root`, which are proved for `frameP`/`frameY` and
+hold for unit-interval roots):
+
+- `chain_isArc` (A.6 as a theorem): the chain `chainSet d β = insert (qpt d β) (⋃ j, arc (d^j :: β, d-arm))` is an arc
+  from `zc β` to its seam endpoint (`S` for `d = false`, `Sb` for `d = true`). `hcons`, `hfar` from the pair Props via
+  label lengths; `hhex` from `FillLPS.hex`; `hdiam`, `hp` from (G3) (`Frame.concat_arc_chain`).
+- `gapGraph … σ : PlaneGraph LemmaT.src LemmaT.tgt`: vertices `zc σ, zc (false::σ), zc (true::σ), S(a), S(m), S(b)`;
+  edges `E0` a-arm, `E1 = Γ_a^{(m)}`, `E2`, `E3` the seam over `[S(a), S(m)]`, `[S(m), S(b)]`, `E4 = Γ_b^{(m)}`, `E5`
+  b-arm, `E6 = A1`, `E7 = A2`, `E8` m-arc. `arc`: `EE_arc` (`chain_isArc`, `isArc_graph`, `FillLPS.arc`); `v_inj`:
+  `vv_inj`; `meet`: `EE_meet`. `meet` is reduced to the arc-pair statements by bookkeeping: each edge is its arcs
+  (labels `AA i`) plus a seam piece (`PP i`, `EE_decomp`); distinct edges have disjoint arc labels (`AA_disjoint`),
+  their common contact labels are shared vertices (`Labs_inter`, `CC_sub`, checked by `decide`), and their seam
+  pieces meet only in a shared seam vertex (`PP_inter`, `seam_pairs` by `decide`, plus `S(a) < S(m) < S(b)` in `ξ`,
+  `xK_lt`).
+- `gap_hL`, `gap_hR` (E, as theorems): `J (false :: σ) = (G σ).EU {6, 2, 1}`, `J (true :: σ) = (G σ).EU {7, 3, 4}`,
+  from `chainSet_cons` and `graphOn_union`.
+- `gap_hstruct` (A.5 as a theorem, seam side): `J σ ⊆ (⋃ q, F.hexF (gNode τ (σ.reverse ++ q) root)) ∪ seamRect σ`.
+- `gap_hseam`: `J σ` meets the root seam arc at `S(a_σ)`.
+- **`cover_limit_pkg`**: Lemma T (iv) for the built graphs. Remaining inputs: the three Props and `NodeHyps` at every
+  node (the group D placements `hA1`, `hA2`, `hfillA`, `hfillD`, unchanged).
+
+Not in this package: C¹ data at the corners (A.2 external) enters only `hfillD_*`, unchanged.
+
+**Satisfiability witness (hand level).** The real configuration: `Fl.arc (σ, k)` the three boundary arcs of the LPS
+fill of node `σ`'s triple (corners at the node contacts by the contact identification above), `Fl.f` the seam function
+of L10 Theorem 1. Then `FillLPS` is LPS 5.5 / 7.1 (L12/L13), `FillPairs` is L11's certificates with N 9.2, `SeamInput`
+is L10 Theorem 1. This is the witness R30 accepted for `cover_limit_tau` (sec. 14), now with the contact identification
+stated as part of it. As before there is no Lean-checked instance: the pair statements are (b), and a cheap
+contact-triangle instance would still rest on L11's certificates for them (NOTES 5.3).
+
+AxiomCheck: 20 entries added (214 total). Step 4 (wall version, A.8, the Lemma G `init`/`step` assembly with
+`*match`, `hYO`, `hPO`, `hQ`) is not done yet.
