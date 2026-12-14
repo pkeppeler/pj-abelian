@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:31Z (L31 97fde4e; L35 status 1; RV1 a3d5c15): piece-level refutation NO; viscosity library builds at our pin
+
+- **L31, pre-registered piece-level refutation test (fixed at 3090a20 before any run): NO** at W = 600 and 1000, in
+  both piece models and at both grains. Wrong above-truth candidates are never refuted by removing whole v_inf piece
+  domains: the largest removable union of whole domains is empty in every case. The smallest case (W = 600,
+  (111, 0, 409)) is refuted by 2734 cells, 2486 of them residue or crease cells, plus a 124-cell slice of P0. So
+  the "remove whole pieces" form of a piece-level c(W) algorithm has no support. Not tested: domains from the
+  candidate's own segmentation, and certificates that replace a piece instead of lowering it. Merged at 2d1a475.
+  Rerun from a clean copy in progress.
+- **L35:** the willmfeldman viscosity library (Apache-2.0, e34fe7e) builds at our shared pin (Lean v4.37.0-rc2,
+  TauCeti 36c3a6a, Mathlib a7bad5ae) with a one-token fix in one module. With the fix, `challenge_ishii_lemma` uses
+  only the standard axioms. It covers what C2 (CIL Thm 3.2, sub/super equivalences) needs. CIL Lemma 3.1 is not in
+  it; L35 will prove it. Decision: no fork; CI applies the fix with a guarded script that checks the file hash,
+  changes exactly one line, and logs the diff. The upstream fix is noted in docs/RELATED_EFFORTS.md for the user.
+  L35 owns the Step A port at this pin; L36 will require it by path. L35's estimate is 6.5-7k Lean lines.
+- **RV1:** independent identity verifier code (lines/L34/verifier) merged at d46d0fc. Report pending. Orchestrator
+  is running its test suite from a clean copy.
+
 ## 2026-12-14 20:29Z (orchestrator): L37 plan confirmed; Thm 7.2 C^{1,1} flagged
 
 - L37's plan: C1(a) becomes one named hypothesis, `Annals_Thm_1_2`, matched by statement to Trellis's
