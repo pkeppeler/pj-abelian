@@ -390,9 +390,7 @@ superseded by 2228 of 6560 (L23 M48, 48080e5): 348 overlap rows are not covered 
 
 **I5 (C). T6 and mirror frames (orchestrator 21:32Z).** Mirror-image Ford frames: refereed PASS (referee 17 sec. 12,
 5441699; L23 M45). T6: R16's audit found no use of the point (vertex) reading at Ford circles with q2 >= 2; in the edge
-sense T6 is proved within the Ford base table. Paper: row 25 and row 32 updated. Appendix A.6's repair line still says
-"the T6 pair-list completeness [cited; certified]"; left unchanged because Appendix A's wording on T6 waits on the
-user's decision. Update it together with that decision.
+sense T6 is proved within the Ford base table. Paper: row 25 and row 32 updated. [Superseded 2026-12-14: Appendix A rewritten to the README wording at the user's decision; the old A.6 line is gone, and T6 now appears as the README's smaller item.]
 
 **I6 (M). (R2) count corrected again (orchestrator 21:45Z; L23 M51, 2361ec0).** The 348 "overlap-adjacent" rows of I4
 were a classifier bug and are retracted, so 2228 is wrong. At c <= 600: 2576 rows (T5 and odd-s T4) proved given IH,
@@ -491,3 +489,30 @@ paper row 32 apart from items 6 and 8; Diamond base N32 "P given 9.7", 9.7 refer
 mirror offsets ("G_m = phi(G)" false for 8 of 12 faces; covered by (phi, M), R20); N24 at Ford A' (engine identities
 for a proper quadruple, used with C3 the line; covered by L23 9.6, R18); N23 <- SINST at the c4 = 0 centre (not needed
 there). None of these changes a status label; each is a place a referee had to supply a covering argument.
+
+## J. Appendix A aligned with the README (user decision, orchestrator 2026-12-14 01:36Z)
+
+**J1 (M). Wording change only.** Appendix A retitled "Proof steps in the cited Annals paper that we could not follow as
+written", with the README's lead paragraph, two substantive items (Prop. 4.3 Claim with Lemma 10.5; Lemma 10.2 second
+clause with Lemma 10.3) and the README's list of smaller items. Elsewhere "false / do not work as written / repair"
+for the Annals paper replaced by "as written, fails for ..." / "could not follow" / "replacement proof". Earlier
+ISSUES entries (D-F sections) keep their original wording as a historical log.
+
+**J2 (C). Dropped from Appendix A** (not in the README's list): the "Lap = 1 on the web" clause (M) of Lemma 9.8, the
+unit-parent sentence in the proof of 10.2, Claim 7.6's ill-posed triple part, the old A.9 misprints in [LPS-GAFA], and
+the per-item referee confirmation notes. They remain recorded in `lines/L23/REPORT.md`, `lines/L25/CHAINS.md` and
+ISSUES F3, F8, F9.
+
+**J3 (M). README says further case-level issues in the proof of 10.3 "have not been independently rechecked";
+referee 10 marked them CONFIRMED.** `docs/referee_10.md:24-29` lists (B)(a), (B)(b), (B)(c) and the c_4 sub-case as
+"CONFIRMED". R10 reran L23's scripts (object: L23's `annals_odo.py`, `annals_web.py`), so "not independently
+rechecked" presumably means "not by independent code". Paper follows the README (weaker).
+
+**J4 (M). README is internally inconsistent on Lemma 6.1's edge version.** Smaller-items list: "a proof is in
+progress"; "How solid this is": the 7.3 re-proof, with Lemma 6.1 in the edge form, is written and refereed. The paper's
+Appendix A.3 omits the proof-status clause and points to status table rows 32-33, which follow "How solid". Suggest
+updating the README's Lemma 6.1 bullet.
+
+**J5 (C). README's Lemma 9.6 bullet says Lemma 9.7 is "not yet refereed"**, while "How solid this is" says a referee
+has passed our proof of 9.7 (referee_19, R18). The paper's A.3 bullet says "given Lemma 7.3 (re-proved here) and
+Lemma 9.7" without a referee claim either way.

@@ -20,8 +20,8 @@ We prove in Lean, with no hypotheses, that for every width the band first appear
 $c(W)$ is the last nonzero row of an explicit half-strip problem. We prove (with a written proof that cites the
 Crandall-Ishii-Lions comparison lemmas) that $c(W)/W$ converges, so the switch ratio exists. We prove that it equals $2h$
 conditionally on the two halves of Levine, Pegden and Smart's theorem that the maximal integer superharmonic Hessians
-are the circles of the Apollonian band packing. As far as we can tell, several of the published proofs behind that
-theorem do not work as written. We give small counterexamples and repairs; the repairs are complete except for three
+are the circles of the Apollonian band packing. We could not follow some intermediate steps of the published proofs
+as written (no theorem of that paper is in question); our replacement proofs are complete except for three
 combinatorial statements that are checked by computer (to curvature 600) but not yet fully proved, and referee
 audits of some recent proofs. The constant comes from a self-similar corner: a seam between two Ford families
 of Apollonian pieces obeys exact local laws on the Farey tree, one shape number survives as the fixed point of an
@@ -29,8 +29,8 @@ explicit contraction, and a centre closure gives $h$. Verified identities up to 
 but we show that the large-grid data pin $h$ only to an interval of width about $4\times10^{-5}$.
 
 **Contents.** 1 Introduction. 2 Setting and main theorem (with status table). 3 Derivation of the closed form.
-4 The proof: switch height, scaling limit, identification. 5 Evidence. 6 Open problems. Appendix A: cited proofs that
-do not seem to work as written. Appendix B: how this work was produced. References.
+4 The proof: switch height, scaling limit, identification. 5 Evidence. 6 Open problems. Appendix A: proof steps in the cited
+Annals paper that we could not follow as written. Appendix B: how this work was produced. References.
 
 ---
 
@@ -92,9 +92,9 @@ statements):
 3. **Its value** [conditional]. If every circle of the Apollonian band packing satisfies the existence half (A1) of
    [LPS-Ann, Thm 1.2], the switch ratio is at most $2h$. If in addition every circle satisfies the maximality half (A2),
    it equals $2h$. The status of (A1) and (A2) is the subject of Section 2.4 and Appendix A: both are published
-   theorems, but as far as we can tell several of the published proofs do not work as written, and our repairs leave
+   theorems, but we could not follow some intermediate steps of their proofs as written, and our replacement proofs leave
    three combinatorial statements open (Section 2.4, rows 28, 29, 31; each computer-certified to curvature 600).
-   Several of the newest repair proofs are not yet refereed.
+   Several of the newest replacement proofs are not yet refereed.
 4. **The derivation** (Section 3). The constant comes from a self-similar corner. The seam between two Ford families
    of Apollonian pieces satisfies a system of exact local laws indexed by the Farey tree; in rotated coordinates one
    shape number survives, the fixed point $\tau$ of an explicit contraction; the corner ratio is
@@ -107,20 +107,20 @@ statements):
 ### 1.4 What this paper does not claim
 
 - It does not claim an unconditional proof of the value $2h$. Hypotheses (A1) and (A2) are cited published results
-  whose proofs, as far as we can tell, need repair; the repair is not finished.
+  whose proofs contain steps we could not follow as written; our replacement proofs are not finished.
 - It does not claim human review. "Refereed" in this paper means checked by a separate Claude session acting as a
   referee (Appendix B). Those sessions can share blind spots with the sessions that wrote the proofs.
 - It does not claim that the numerics single out the cubic. They are consistent with it, and they exclude the main
   alternative value of one measured parameter, but values of $h$ within about $4\times10^{-5}$ predict the same large-grid caps.
-- It makes no claim about the authors of [LPS-Ann]: the problems reported in Appendix A are about proofs, not about
-  the truth of the theorems, and none has been confirmed by the authors or any other human expert.
+- It makes no claim about the theorems of [LPS-Ann]: the items in Appendix A are about intermediate steps of proofs.
+  The authors have not been contacted yet, and no human expert has checked these items.
 
 ### 1.5 Organisation
 
 Section 2 sets up notation and states the main theorem with a status table for every ingredient. Section 3 gives the
 derivation of the closed form. Section 4 is the proof architecture: the Lean switch-height theorem, the scaling limit,
-and the identification of the limit. Section 5 is the evidence. Section 6 lists open problems. Appendix A records the
-cited proofs that do not seem to work as written; Appendix B describes how the work was produced.
+and the identification of the limit. Section 5 is the evidence. Section 6 lists open problems. Appendix A lists the proof
+steps in the cited Annals paper that we could not follow as written; Appendix B describes how the work was produced.
 
 ---
 
@@ -197,10 +197,10 @@ $$\lim_{W\to\infty}\frac{H_{\mathrm{switch}}(W)}{W}=2h=1.3627941399\ldots,\qquad
 Theorem 3.2 is the statement that the switch happens at the closed form. Everything that is not unconditional in it is
 named: the trust base (cited results, certificates, topology) and the hypotheses (A1), (A2).
 
-**Status of (A1) and (A2) (details in Section 2.4 and Appendix A).** Both are published [LPS-Ann]. As far as we can
-tell, the published route to (A1) goes through [LPS-Ann, Lemma 10.3], whose proof fails in three of its four cases,
-and the published proof of (A2) has a gap at its base case ([LPS-Ann, Prop. 4.3 Claim], false as stated at
-denominator 3). Our repairs prove:
+**Status of (A1) and (A2) (details in Section 2.4 and Appendix A).** Both are published [LPS-Ann]. The published
+route to (A1) goes through [LPS-Ann, Lemma 10.3], whose proof cites a clause of Lemma 10.2 that, as written, fails at
+the diamond circle of curvature 12; and the Claim in Prop. 4.3, the base of the published proof of (A2), as written
+fails for a 4-cell set at denominator 3 (Appendix A). Our replacement proofs prove:
 
 - (A2) for every Ford circle and every diamond circle, using only the growth Lemma 4.1 and the boundary clause of
   Lemma 4.2 of [LPS-Ann] [proved here, given cited X; refereed];
@@ -214,7 +214,7 @@ denominator 3). Our repairs prove:
 
 Both (A1) and the needed half of Lemma 10.3 are computer-certified for every circle of curvature at most 1500 by
 three independent implementations; (A2) is certified for every circle of curvature at most 600 by two independent
-programs. So both inequalities of Theorem 3 rest, beyond the trust base, on the same unfinished repair.
+programs. So both inequalities of Theorem 3 rest, beyond the trust base, on the same unfinished replacement proof.
 
 **Corollary (square regime; derived, not proved).** Under the derivation of Section 3.10, on square grids the central
 block of 2s has side $(1-1/\tau)W+o(W)=0.4168436\,W+o(W)$. This answers the limit Kaiser [Kai26] left open,
@@ -255,7 +255,7 @@ re-proving; **[open]**; **[measured]** numerical only. "Ref." names the Claude r
 | 22 | (A2) for diamond circles, all $k$ | [proved here]; ref. R7 part D | `analysis/diamond_orch/DIAMOND.md` |
 | 23 | (A2) for all other circles | [proved here, given cited LPS-Ann Def. 7.1, Lemmas 7.2, 7.3, Thm 7.4, sec. 9 restriction, Lemma 10.1, existence of $g_C$, **lower half of Lemma 10.3**, $\Delta\ge1$ on the web]; ref. R8, R9, R11; Lemma 4.4 replaced by Lemma BR' (ref. R8b) | `lines/L20/general_repair.md`, `lines/L21/P1-P3` |
 | 24 | (A2) for every circle of curvature $\le600$ | [computer-certified: L20 `crosscheck.py` and referee 8's independent code, $c\le600$]; to $c\le1500$ given the 10.3 pattern | ISSUES F10 |
-| 25 | Tile odometers exist for every circle (repaired Annals Lemmas 8.1, 9.6) | [proved here, given the Lemma 7.3 re-proof (row 32; T6 in the edge sense the proof uses is proved within the Ford base table) and L23 9.7]; ref. R14 | `lines/L27/STRINGS.md`, `lines/L23/REPORT.md` 10.6-10.13 |
+| 25 | Tile odometers exist for every circle (our proofs in place of Annals Lemmas 8.1, 9.6) | [proved here, given the Lemma 7.3 re-proof (row 32; T6 in the edge sense the proof uses is proved within the Ford base table) and L23 9.7]; ref. R14 | `lines/L27/STRINGS.md`, `lines/L23/REPORT.md` 10.6-10.13 |
 | 26 | Lemma 10.3 pattern (both halves) for every circle: re-proof by induction over circles | [proved here, given rows 28, 29, 31, the Lemma 7.3 re-proof (row 32) and cited Annals statements]; no analytic step open (R13); ref. R12, R13, R14 | `lines/L24/LAP.md`, `lines/L25/CHAINS.md`, `lines/L26`, `lines/L21/JC.md`, `lines/L27` |
 | 27 | Earlier chain statements: (U'), (M), K2, (DF) with (DF-a), (N1), the generic half of (EF), (W2), (PA_1), (SS), (LE), (DS) | [proved here] or follow from rows 28-31; (SS), (LE), (DS), (DF-a), (M), (W2) and the unit-circle step are **still under referee audit** | README 8ba3aea, `lines/L21`, `lines/L24`-`L27` |
 | 28 | (R1): a junction point of the parent level never reappears as a junction point inside a child tile's own triangulation | general (R1) [proved here, given its first-level case]; first-level case **[open]**, [computer-certified: 1832/1832 base states, $c\le600$]; owner L24 | `lines/L24` |
@@ -263,7 +263,7 @@ re-proving; **[open]**; **[measured]** numerical only. "Ref." names the Claude r
 | 30 | The entry step at Diamond tiles | [proved here] for all five families, refereed (R15, R20, R21; fixes applied, scripts rerun); the face-transition table it uses has two independently written proofs that agree case by case (L27, L32; 36/36). Earlier [computer-certified: 288/288, $c\le600$] | `lines/L27/W2.md` |
 | 31 | Base cases of the 10.3 induction: Ford tiles, Diamond tiles, centre | centre [proved here]; Ford with $c_4=0$ [proved here]; Ford with $c_4>0$ **[open]**, reduced by a refereed argument to a statement about the sides of a single tile, [computer-certified: $c\le600$]; owner L21. (Separate from the 7.3 base cases of row 32.) | `lines/L21` |
 | 32 | LPS-Ann Lemma 7.3 (with T6), re-proved | [proved here], refereed, small write-up fixes being applied: Lemma 6.1 in edge form and T6 (edge sense) inside a joint induction. The circular step found in the proof of Claim 7.9 is fixed through a local statement about two tiles sharing an edge next to a third, [proved here] symbolically in all six tangency orders; reduction and proof refereed PASS. Base cases (not proved in [LPS-Ann], whose sec. 4 proves the odometer statements there, not the tile statements), now [proved here]: Ford tiles by finite symbolic tables over 11 ratio cells plus symbolic identities for the rotated and shifted orientations over four frame classes (signed form proved by a second referee), so for all sizes; Diamond tiles for every size by a stretching lemma reducing to $k=2,\dots,8$ (written argument corrected by the referee), using our refereed proof of Annals Lemma 9.7. Mirror-image Ford frames covered (refereed). The reflection reduction to the first curvature order is refereed as valid, and the relabelled identities are proved directly | `lines/L23/REPORT.md` 11, README d1cf4d6 |
-| 33 | LPS-Ann Lemma 6.1 (used in 7.3) | false as literally stated (Appendix A.7); the edge form the argument needs is [proved here] within the Lemma 7.3 re-proof (row 32) | `lines/L23/REPORT.md` 11.6 |
+| 33 | LPS-Ann Lemma 6.1 (used in 7.3) | as written, needs paths along square edges instead of the induced subgraph (Appendix A.3); the edge form the argument needs is [proved here] within the Lemma 7.3 re-proof (row 32) | `lines/L23/REPORT.md` 11.6 |
 | 34 | (A1) and the Lemma 10.3 statement for every circle of curvature $\le1500$ | [computer-certified: three implementations, L20 `gtiles.py`, referee 8/10 torus toppling, L23 literal construction] | `lines/L9/PROOF.md` header |
 | 35 | Closed forms of $\lambda$, $\mu$, $\beta$, $h$ and the cubic | [Lean] (algebra) | `Algebra.lean`, `Seam.lean` |
 | 36 | Square-regime constants (square side $1-1/\tau$, pillar slopes) | derived from measured structure; algebra [proved here]; not a theorem | `lines/L7/derivation.md` sec. 7 |
@@ -742,156 +742,58 @@ to $O(1)$-cell defects (line L6).
 
 ---
 
-## Appendix A. Cited proofs that do not seem to work as written
+## Appendix A. Proof steps in the cited Annals paper that we could not follow as written
 
-The proof of Theorem 3 cites [LPS-Ann]. Line-by-line checks of the parts we use found the problems below. We state
-them as carefully as we can. As far as we can tell the published proofs do not work as written at these points; we
-may be wrong, and **none of these findings has been confirmed by the authors or by any other human expert**. In every
-case the statement we need appears to be true, and a repair is given or in progress. These are claims about proofs,
-not about the truth of the main theorems of [LPS-Ann].
+No theorem of Levine, Pegden and Smart [LPS-Ann] is in question here, and our computations agree with the paper's
+conclusions on every circle we tested. What follows is about intermediate statements and steps inside proofs. These
+items were found and checked by Claude (AI) sessions only, with no human review, and the authors have not been
+contacted yet. Numbering is that of arXiv:1309.3267v4; we have not compared the published Annals text. Hand-checkable
+versions of the smallest examples, with standalone scripts, are in `docs/annals_minimal_checks.md`.
 
-Numbering follows arXiv 1309.3267v4; the published numbering may differ. "Confirmed" means a separate Claude referee
-session re-derived the counterexample, usually with independent code.
+### A.1 Prop. 4.3, Claim (and Lemma 10.5, which uses the same scheme)
 
-### A.1 Prop. 4.3, Claim (and the base case of Lemma 10.5): maximality
+*What we could not follow.* The Claim is the induction step in the maximality proof for Ford circles; its Case 4
+applies the induction hypothesis to $Y\cap E_2$. As written, the Claim fails for a 4-cell set at $q=3$: with
+$p/q=1/3$, $g(x)=\lceil x_1x_2/3\rceil$ and $Y=\{(2,2),(3,2),(3,3),(2,3)\}$, at $(2,2)$ we have $\Delta g=-2$ and
+$\Delta 1_Y=-2$, so the difference is 0 rather than $>1$ (`lines/L13/C1a_followup.md`). The proposition itself holds
+in every case tested. Lemma 10.5, for general circles, uses the same scheme. (Re-derived by referees 4 and 5.)
 
-*What the proof does.* The Claim is the induction step in the maximality proof for Ford circles. Its Case 4 applies
-the induction hypothesis to $Y\cap E_2$ without checking that the hypotheses hold there. Lemma 10.5, which proves
-maximality for general circles, uses the Ford and diamond Claims as its base case and recurses into $T_1^+$ and $T_1^-$ in the same
-way.
+*Our replacement proof.* Proved for Ford circles (`lines/L13/C1a_ford_repair.md`, refereed) and diamond circles
+(refereed); for all other circles proved given cited lemmas that include the lower half of Lemma 10.3, which is itself
+being re-proved (A.2), so the lower bound of Theorem 3 shares the open statements of A.2. Certified to curvature 600
+by two independent programs.
 
-*Counterexample.* $p/q=1/3$, $g(x)=\lceil x_1x_2/3\rceil$, $Y=\{(2,2),(3,2),(3,3),(2,3)\}$. At $(2,2)$,
-$\Delta g=-2$ and $\Delta 1_Y=-2$, so the difference is 0 and not $>1$ as the Claim requires. There are 859 such
-configurations with $q<22$ (`lines/L13/C1a_followup.md`).
+### A.2 Lemma 10.2 (second clause) and Lemma 10.3 (Laplacian rule inside a tile)
 
-*Confirmed.* Referee 4 (rederived mechanically with hypotheses, `docs/referee_4.md`); referee 5 ("a genuine
-counterexample"; no erratum in arXiv v1-v4, `docs/referee_5.md`). Referee 8b found that arXiv v1 Prop. 2.3 also fails,
-at $p/q=1/4$ with $X=\{(2,1),(2,2),(3,2)\}$.
+*What we could not follow.* As written, the second clause of Lemma 10.2 fails at the diamond circle of curvature 12
+($w=17+12i$, at $x=(-1,-1)$, with the pair $h^1=T_1^+$, a $2\times2$ block, and $h^2=T_3^-=\{(-1,-2)\}$: the clause
+predicts 0, the value is 1; `lines/L23/REPORT.md` sec. 4), and the proof of Lemma 10.3 cites it. Further case-level
+issues in that proof were found by our own implementation and have not been independently rechecked.
 
-*Repair.* Ford circles, all $q$: a chain induction (referee 5's idea, written out in `lines/L13/C1a_ford_repair.md`)
-[proved, given Annals Lemma 4.1 and the boundary clause of 4.2; PASS by referee 7]. Diamond circles, all $k$: a direct
-extremal argument [proved; PASS by referee 7 part D]. Other circles: Lemma A and Theorem R (`lines/L20`) plus the
-chain lemmas P1-P3 (`lines/L21`) [proved given cited Annals inputs, including the lower half of Lemma 10.3; referees
-8, 9, 11, PASS or PASS WITH FIXES]. A finite-set reduction after Bou-Rabee (Lemma BR') removes Annals Lemma 4.4 from
-the argument [referee 8b, PASS WITH FIX]. Certified for every circle with $c\le600$ by two independent programs.
+*Our replacement proof.* An induction over circles plus chain statements; audited twice, no analytic step open. Three
+combinatorial statements are open, (R1) at the first level, (R2) at its third junction type and one clause of its
+Ford end case (EF-4), and the Ford base case with $c_4>0$, certified to curvature 600 (status table rows 28, 29, 31).
 
-### A.2 Lemma 10.2 (false as stated) and the proof of Lemma 10.3 (Laplacian rule inside a tile)
+### A.3 Smaller items: conventions, likely misprints and degenerate cases
 
-*What fails.* Lemma 10.2 says $\Delta h(x)=0$ when a square at $x$ is uncovered; the induction step claims a certain
-condition is "unchanged". The proof of Lemma 10.3 fails in three of its four cases: at $k=3$ there is no
-subtile-lattice-adjacent covering pair; at same-sign $k=2$ the pair is called adjacent "by Def. 9.3 and T6", which is
-not so; at $k=2$ on the common boundary of $T_1^+$ and $T_1^-$ the covering pair misses a square.
-
-*Counterexamples.* Lemma 10.2: the diamond circle $c=12$, $w=17+12i$, at $x=(-1,-1)$ with the pair
-$h^1=T_1^+$ (a $2\times2$ block), $h^2=T_3^-=\{(-1,-2)\}$: the lemma predicts 0, the true value is 1; an interior example
-is $c=28$, $w=49+20i$, $x=(1,2)$; 127,440 failures up to curvature 1500, 46,688 of them interior. Proof of 10.3:
-$c=28$, $w=49+20i$, $x=(0,0)$; $c=52$, $w=97+28i$, $x=(0,4)$; $c=33$, $w=49+36i$, $x=(0,-2)$
-(`lines/L23/REPORT.md` secs. 3-4).
-
-*Confirmed.* Referee 10: all items CONFIRMED (`docs/referee_10.md`).
-
-*Repair.* An induction over circles with chain statements (`lines/L24/LAP.md`, `lines/L25/CHAINS.md`,
-`lines/L26/DF.md`, `lines/L21/JC.md`, `lines/L27/CH.md`). Referee 12: no FAIL; referee 13: PASS WITH FIXES and no
-analytic statement open; referee 14: several components PASS. **Open:** three computer-certified statements, (R1) at the first
-level, (R2) for its third junction type and the first clause of its end case, and the Ford base case with $c_4>0$
-(status table rows 28, 29, 31); the Diamond entry step is proved and refereed; the earlier chain statements are
-proved or follow, several still under referee audit. The statement of Lemma 10.3 itself is certified for every circle with
-$c\le1500$ by three independent implementations.
-
-### A.3 The clause "$\Delta=1$ on the web" (via the "Moreover" clause (M) of Lemma 9.8)
-
-*What fails.* The one-sentence justification ("$c_i>1$ implies no vertex lies in four tiles") does not prove (M), and
-(M) as stated is false at seam ends.
-
-*Counterexamples.* (M) false: diamond $c=12$, $w=17+12i$, $x=(2,-1)$ (12,504 such points to curvature 1500).
-Justification insufficient: $c=28$, $w=49+20i$, $x=(-1,-2)$ (`lines/L23/REPORT.md` sec. 3).
-
-*Confirmed.* Not separately confirmed by a referee; referee 12 treats (M) with the added hypothesis as a certified
-input.
-
-*Repair.* (M) in chain form is [proved, given cited Annals statements] at every web point, with no open input
-(`lines/L25/CHAINS.md`, L25 ledger 6ecf45f). An earlier version rested on (U') and (DF) in the unit-parent direction.
-
-### A.4 A sentence in the proof of Lemma 10.2 at unit parents
-
-*What fails.* The sentence saying that $x$ and its neighbours lie in four cyclically left-lattice-adjacent unit
-odometers fails at 3-1 points with $c_i=1$: 4,904 cases up to curvature 600 (`lines/L25/CHAINS.md`). The repository
-gives no single minimal configuration.
-
-*Confirmed.* Not separately confirmed.
-
-*Repair.* Replaced by (U'), which now has two proofs under referee audit (status table row 27); certified to
-curvature 1500.
-
-### A.5 Lemma 8.1 (string concatenation)
-
-*What fails.* The Pick-type area step ("fails only if the triangle contains another centre") is false. At unit
-circles ($c_i=1$) the touching graph is the square grid and no string exists, so the lemma is false there. A
-non-adjacency hypothesis is missing.
-
-*Counterexamples.* Pick step: $A=(0,0)$, $B=(-1,1)$, $M=(0,-1)$ (2,172 of 2,534 instances fail). Unit circles:
-$C_0=(4,1+4i)$, $C_i=(1,1)$, $A=0$, $M=(0,1)$, $B=(1,2)$ (1,432 instances to curvature 1500)
-(`lines/L23/REPORT.md` 10.6-10.7).
-
-*Confirmed.* Referee 14 found the unit-circle case independently; the smallest case reached from a general circle is
-at $C_i=(28,7+36i)$.
-
-*Repair.* New proof for $c_i>1$ and a diagonal-step fix at unit circles (`lines/L27/STRINGS.md`) [proved; PASS by
-referee 14, after one replaced step].
-
-### A.6 Lemma 9.6 (adjacency in the induction)
-
-*What fails.* The statement has no exclusion of Ford and diamond circles, but the proof uses the generic structure of
-Lemma 7.3, and the statement is false at Ford tiles.
-
-*Counterexample.* $C_0=(4,1+4i)$, $T_0=[-1,1]\times[0,2]$: the unit subodometer $(1,-)$ of the right neighbour meets
-$T_0$ at the single vertex $(1,2)$ and matches none of the allowed rotations. Up to curvature 1500 there are 3,592 and
-3,800 failures of the two forms (`lines/L23/REPORT.md` 10.8, `lines/L25/CHAINS.md`).
-
-*Confirmed.* Referee 14 sec. 10 passes the repair; the counterexample is consistent with its checks.
-
-*Repair.* Lemma 9.6 in the form the existence proof uses: proved at diamond circles, at Ford circles with $c>4$ given
-the T6 pair-list completeness [cited; certified], and at Ford circles with a unit parent without T6 [proved; PASS by
-referee 14, modulo the cited completeness and L23's Lemma 9.7, which that referee did not check]. Referee 14
-(sec. 14) later found that the base case of the repair's own step L23 10.8 is false as stated; the induction (M10) now
-starts one level down. The $1-i$ slope step of L23 10.11 is certified only.
-
-### A.7 Lemma 6.1 (combinatorial criterion for a tiling, used in Lemma 7.3)
-
-*What fails.* Under the paper's own convention that footprint intersections are induced subgraphs, a phantom square
-inside a notch satisfies the hypotheses.
-
-*Counterexample.* The U-pentomino $T=\{(0,0),(0,1),(1,0),(2,0),(2,1)\}$ with lattice generated by $(-1,-2)$ and
-$(-2,1)$: all four hypotheses hold, because the induced footprint closes the notch, but $T$ and $T+(2,-1)$ share the
-square $(2,0)$. An exhaustive search finds 4,734 such configurations with at most 8 squares (`lines/L23/REPORT.md`
-11.6, `lemma61_harness`).
-
-*Confirmed.* Not by a referee; the search was rerun from a clean copy with identical output.
-
-*Repair.* The version with paths along shared square edges (EDGE) holds in all 1,624 test configurations, and the
-real tiles of the packing never meet the defect (certified to curvature 1500). A proof of an EDGE form with an added
-simplicity hypothesis is sketched, not written [open].
-
-### A.8 Lemma 7.3 (the tiling lemma, "T6") and Claim 7.6
-
-*What fails.* T6 is stated only for $c_1\ge c_2>1$, which misses Ford circles with a unit parent (144 of them up to
-curvature 1500). Claim 7.6 (double decomposition) is ill-posed in its triple part when $C_4$ is the youngest parent of
-$C_1$ (816 triples, smallest curvature 96); it holds for triples with no overlapping pair, which covers every use in the
-proof of Lemma 7.3. Otherwise the proof is correct with fixable gaps (`lines/L23/REPORT.md` secs. 5, 11).
-
-*Confirmed.* The scope point is not separately confirmed; referee 14 passes T6 "as cited".
-
-*Repair.* A self-contained re-proof of Lemma 7.3 (with Lemma 6.1 in edge form and T6 inside a joint induction) is
-written and refereed, with small write-up fixes being applied. Its base cases at Ford and Diamond tiles are not proved
-in [LPS-Ann], whose sec. 4 proves the odometer statements there rather than the tile statements; they are now proved
-(finite symbolic tables and symbolic identities, refereed). A circular step found by a referee in the re-proof of
-Claim 7.9 is fixed and the fix is refereed. Details: status table row 32.
-
-### A.9 Minor misprints
-
-Base a-vectors (correct values $a_{32}=-1$, $a_{21}=1+z+i$, $a_{13}=-z-i$); the base value in Def. 9.3 should be
-$\operatorname{Im}(z)$, not $\operatorname{Im}(z)/2$ (both confirmed by referee 10). In [LPS-GAFA]: printed constants of Lemma 7.4 are inconsistent; in
-Sec. 2.2, $A^-$ should read $A-(\operatorname{tr}A-2)I$; the Ford formula in Sec. 4 is rotated. None of these affects our use.
+- **Lemma 6.1** (criterion for a tiling, used in 7.3): needs paths along square edges instead of the induced
+  subgraph. That version holds in all 1,624 test configurations, and the real tiles never meet the difference
+  (checked to curvature 1500).
+- **Lemma 8.1** (string concatenation): the unit-parent case needs diagonal steps, and one area step in the proof
+  needs an extra condition that holds in every instance tested. We have a new proof for every circle, refereed.
+- **Lemma 9.6** (tiling at Ford and diamond circles): the proof uses the generic picture, and corner contacts at Ford
+  tiles need separate treatment (smallest case $C_0=(4,1+4i)$). The form our proof uses is proved for every circle,
+  given Lemma 7.3 (re-proved here) and Lemma 9.7.
+- **Def. 9.3, unit-circle base value**: printed as $\operatorname{Im}(z)/2$; the lattice gives $\operatorname{Im}(z)$.
+- **Sec. 5, base a-vectors**: two printed values do not satisfy Lemma 5.1(d); the values it forces are consistent.
+- **Lemma 7.3 at Ford and diamond circles**: the proof says these cases were addressed earlier, but sec. 4 proves the
+  odometer statements there, not the tile statements 7.3 needs (tiling, touching pieces, decomposition). They are
+  elementary; we have written them as finite tables (status table row 32).
+- **Lemma 7.3, clause T6 at Ford circles**: read with "intersects" meaning sharing a point, as the paper's
+  definitions give, the first clause does not hold at Ford circles with $q_2\ge2$, which its hypothesis covers; it
+  fails at exactly four single corner points (in all 752 such circles to curvature 1500, and, by a referee's
+  argument, at every such circle). Read as sharing an edge, it holds there for every size. A line-by-line audit of
+  every use, in the paper's proofs and in ours, found none that needs the point reading at these circles.
 
 ---
 
@@ -905,7 +807,7 @@ Sec. 2.2, $A^-$ should read $A-(\operatorname{tr}A-2)I$; the Ford formula in Sec
   errors: to reread proofs, rerun code, and check that deliberately falsified inputs are rejected. Fourteen such
   reports are in `docs/referee_*.md`. Referees can share blind spots with the sessions whose work they check, and
   sometimes did miss things later found by others (for example, the referee who checked the LPS citations did not
-  line-check the Annals maximality proof, and its gap was found later by another line). They are not a substitute for human review.
+  line-check the Annals maximality proof, and the step we could not follow there was found later by another line). They are not a substitute for human review.
 - **No human review.** No human expert has checked any proof, certificate or counterexample in this paper.
 - **Certificates.** Every computer certificate uses exact arithmetic: rationals, exact arithmetic in $\mathbb{Q}(\tau)$, interval
   arithmetic with verified signs, and Bernstein-basis positivity. Each certificate in the Step D ledger was rerun from
@@ -918,7 +820,7 @@ Sec. 2.2, $A^-$ should read $A-(\operatorname{tr}A-2)I$; the Ford formula in Sec
   `native_decide`, checked by CI. Scope: the switch-height theorem and the identity characterisation (no
   hypotheses); the seam algebra (with the seam laws as hypotheses); the centre closure for the construction; the
   hexagon, chord-rule and $\Lambda_Y$ lemmas; one certificate (Lemma WZ) and test instances of others. Not in Lean: the
-  analytic core (Steps B-D), the topology, most certificates, and the Annals repair.
+  analytic core (Steps B-D), the topology, most certificates, and our re-proof of the cited Annals lemmas.
 - **Numerics.** Identities are verified by a checker independent of how they were computed (Section 5.1). Fits are
   plain least squares; pre-registration timings are in Section 5.3.
 - **Mistakes on record.** The repository's log (`FINDINGS.md`) keeps every withdrawn claim, including two wrong
