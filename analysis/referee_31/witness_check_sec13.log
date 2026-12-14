@@ -1,0 +1,13 @@
+1. hA12_P / hA12_Y (LemmaT triangle; mirror for Y)
+  PASS  hA12_P: hgraph at S(m), hside, h6, h7, hs, and conclusion
+  PASS  hA12_Y: hgraph at S(m), hside, h6, h7, hs, and conclusion
+2. stepHyps_Y / stepHyps_P (Lemma G templates, seam y = x)
+  PASS  stepHyps_Y: box 1 at S(n) = 1+i (graph y = x, Y side y <= x), box 2 at (w_n, 0) = 1 (wall y = 0); conclusion
+  PASS  stepHyps_P: box 1 at S(n) (P side y >= x), box 2 at v1 = 1.5i on the wall x = 0; conclusion
+3. hband_of_wall, hseam_of_axis, hY0_of_region, hP0_of_region (Init graph)
+  PASS  hband_of_wall: box at (0, h) = 3i, wall x = 0, dQ and the line in x >= 0; conclusion
+  PASS  hseam_of_axis: box at S(0) = 2+2i, axis x = 2, C and the seam in x <= 2; conclusion
+  PASS  hY0_of_region: U = {0 < x < 2, 0 < y < x}; hUC, hUb at 1+0.9i, hchain; conclusion
+  PASS  hP0_of_region: U = {0 < x < 2, x < y < 3}; hUC, hUb at 1+1.1i, hchain; conclusion
+  PASS  control: hgraph at S(a) (a Gamma reaches the seam there) returns False
+ALL SEC 13 WRAPPER INSTANCES CHECK

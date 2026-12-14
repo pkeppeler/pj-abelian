@@ -4,6 +4,152 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 18:01Z (L33 01727ae merged at 1bc7299; R30 f3e5095): corner compositions, inventory, hfillD
+
+* CI run 49351718418 on 01727ae: success. 257 declared, 92 listed, no escape hatches, TauCeti 36c3a6a, 10953 jobs,
+  all 92 on standard axioms. Scope clean. Merged by exact SHA.
+* Contents: f45dc5f (fill_corner_mb, fillY_corner_am/_mb), 6892150 (STATUS "Hypothesis-only items" A-E), 01727ae
+  (FillD.lean: two_arc_third, corner_third, jordan_D, D_subset_filledHull, relint_E1_outside_D, hfillD_of_corner,
+  hfillD_cone_P/_Y).
+* R30 sec. 12 (f3e5095): compositions identical to R30's own; Y-side label swap correct (swapC is a reflection).
+  hfillD FAITHFUL by an alternative route ("E1 outside D" instead of the theta-curve at z_am), with fewer inputs;
+  witness valid; the parent-cusp exclusion is enforced by the hypotheses. Label errors in the A-E inventory: A.4
+  (cusp separation) is our own argument, not LPS; A.2 mixed LPS C^1 with our ray data; D.2 omitted the C1Start
+  hand step for chain arcs. Rerun rr140: IDENTICAL, 7 PASS, 0 fail.
+* L33 fixed all five (d295dd9, local) and proved the chain-arc C1 step in Lean (ChainC1.lean: C1Start.trans,
+  exists_C1_chain), so a chain arc inherits its tangent ray from its first fill arc.
+* L33 group D placements composed (776ae30, local): Placement.lean, PlacementT.lean (hA12_P/_Y, stepHyps_Y/_P,
+  hband_of_wall, hseam_of_axis "weaker", hY0/hP0_of_region). Deviation from NOTES: the Lean box for hA1/hA2 sits at
+  S(m), not S(c) with c != m. I asked whether J has arcs through S(m) besides the seam; L33's answer (8091859): J_ab
+  = E0..E5 meets S(m) only in the seam, A1/A2 are the arcs being placed, the other arcs are at positive distance.
+  R30 checks it in sec. 13. Batch (776ae30, d295dd9, 8091859) pushing now.
+
+## 2026-12-14 17:45Z (L33 1912ce9 merged at ca0e72d; R30 e7e7034): depth radius from (G3), 11.4 corner sector
+
+* CI run 49347926126 on 1912ce9: success. 241 declared, 80 listed, no escape hatches, TauCeti 36c3a6a, 10951 jobs,
+  all 80 on standard axioms. Scope clean. Merged by exact SHA.
+* Contents: a549b75 F2 (Seam.lean re-proves L8 SeamCurve's seam_bounds, sbStep, sbNode, node_bounds;
+  UniformRadius.lean: cover_limit_G3 with per-node (G3) as hypothesis); c818a6a 11.4 corner sector (CornerSectors,
+  CornerCone, HexCone; apex facts re-proved from L8); 2d270d8 meets_inside_of_graph_mirror (P side).
+* R30 sec. 11 (e7e7034): Seam.lean identical to L8 (8/8 definitions and theorems); hG3 is per-node (G3), so the
+  hball ledger row is now "=" (no Lean hypothesis stronger than its hand counterpart remains in the ledger);
+  similar-triangle witness valid (60 nodes, depth 9, exact). Corner sector FAITHFUL to 11.4; hF (LPS 7.1) and
+  C1Start + hv0/hv1 (LPS 5.5) not stronger than LPS as quoted in the repo's referee reports. Mirror lemma FAITHFUL,
+  Lean witness R31.graph_witness_mirror. R30 also composed the three uncomposed corners in Lean (R31.*). Rerun rr139
+  of witness_check_sec11.py: IDENTICAL, all pass. R30 built 1912ce9 independently: 80/80 standard axioms.
+* L33 has hfillD composed (FillD.lean, 92 theorems locally) on top of f45dc5f (corner compositions, STATUS
+  "Hypothesis-only items" A-E), pushing now. Not covered by it: the Y-side parent-cusp pattern, which stays hand via
+  theta_cusp.
+* L33's push of f45dc5f was refused by its own session's permission layer (it would have cancelled this run). It
+  waited rather than work around the refusal; no user action needed.
+
+## 2026-12-14 17:27Z (L33 0029f77 merged at 27cb29c; R30 2764693, 5c6dd9e): cusp case and patch closures in Lean
+
+* CI run 49344375756 on 0029f77: success. 187 declared, 55 listed, no escape hatches, TauCeti 36c3a6a, 10941 jobs,
+  all 55 on propext, Classical.choice, Quot.sound. Scope clean (lines/L33 only). Merged by exact SHA. The runs on
+  1c3cb51, 37067bb, 33bd209, 98b83f6, 0ab1d96 and e3a35aa were all cancelled by later pushes (cancel-in-progress);
+  f86d4f1 stops markdown-only changes from starting builds.
+* Contents since 9cd76e5: local s1/s2 in theta_cusp, cusp_sectors and exists_cuspData (37067bb); patch closures
+  (closure_inside_inter, patch_closures_inter, fill_closures_inter, patch_closures_inter_subset; 1c3cb51); Lean
+  witness CuspWitness.theta_cusp_hyps / theta_cusp_applies (33bd209); GraphSides (isPreconnected_above/below,
+  meets_inside_of_graph) and Interface (concat_isArc) (98b83f6); STATUS fixes (0ab1d96, e3a35aa); feasibility read on
+  the non-topology inputs (0029f77, NOTES.md).
+* R30 sec. 9 (2764693): fixed theta_cusp FAITHFUL and NON-VACUOUS; F1, F2 resolved; 49/49 satisfiable at 37067bb;
+  every STATUS hand witness valid (one wrong convexity justification, since fixed). Rerun rr138 of witness_check.py:
+  IDENTICAL, 33 PASS.
+* R30 sec. 10 (5c6dd9e): concat_isArc FAITHFUL; theta_cusp_hyps COMPLETE (theta_cusp_applies applies the theorem
+  itself, so Lean guarantees nothing was dropped); meets_inside_of_graph SATISFIABLE (Lean witness R31.graph_witness,
+  standard axioms by R30's build) but stated in one orientation: it covers the Y side only, and the P side needs a
+  mirrored form. Sent to L33. I did not rebuild R30's Lean files (no Mathlib cache in this sandbox).
+* README: the cusp case moves to Lean (faithful, Lean witness). The patch-closure statement moves to Lean as a
+  reduction to "patch boundary curves meet only at contacts", which stays hand-proved. L33 row: 55 top theorems.
+* My slip: I told L33 0029f77 was merged before the merge ran (it failed for an unfetched commit; message sent in
+  parallel). Corrected to L33 after merging at 27cb29c and checking origin.
+* L33 next (approved): F2 uniform depth radius from L8's seam_bounds (a549b75, local), then the 11.4 corner sector,
+  plus the mirrored graph lemma. Arc-level hmeet deferred; the 9.2 strict-convexity step stays an LPS input.
+
+## 2026-12-14 17:00Z (R30 83ff785 merged; L33 37067bb): vacuity audit of L33
+
+* R30 (docs/referee_31.md sec. 8) audited all 49 listed L33 theorems at 1c3cb51 for satisfiable hypotheses:
+  46 SATISFIABLE (filledHull_frontier_Q has none), 1 VACUOUS (theta_cusp, proved in Lean, sec. 7), 2 UNCLEAR
+  (cusp_sectors, exists_cuspData: R30 believes vacuous by a non-rigorous sketch; unusable for 11.4 either way).
+* Every theorem the README relies on is SATISFIABLE: theta_curve_inside_cases, crosscut_split, lemmaT/jordan_J,
+  three_sectors/theta_sectors_A/B/theta_faces, lemmaG/lemmaG_Q, LemmaTIter cover_*/cells_disjoint, and the new
+  closure_inside_inter/patch_closures_inter/fill_closures_inter. Instances in exact rational arithmetic: a
+  theta-curve toy (face assignments by ray casting), a Sierpinski-triangle tree (LemmaTIter, PatchClosures), a
+  self-similar Lemma G (every init/step hypothesis exact; cover and disjointness sampled at 1500 points); 4 negative
+  controls fail as they must. C1Start for the theta toy is argued, not machine-checked.
+* Whole-range scan: only the cusp half-plane hypotheses were global where the hand proof is local.
+* Rerun (rr137, clean copy of 83ff785): vacuity_toys.py output IDENTICAL to the committed log, ALL VACUITY TOYS PASS,
+  4 s.
+* L33 37067bb (pushed after R30's audit) localises s1/s2 in exists_cuspData, cusp_sectors and theta_cusp, adds a
+  STATUS "Satisfiability witnesses" section, and fixes the F1/F2 ledger text. CI run 49341673359 building. R30 asked
+  to re-audit the fixed cusp theorems at 37067bb; L33 asked for a Lean witness for theta_cusp.
+* README: unchanged. The cusp case and the patch-closure statement stay hand-proved until 37067bb is green, R30
+  passes the fixed cusp theorems, and the theta_cusp Lean witness exists.
+
+## 2026-12-14 16:54Z (R30 cec5a20 merged): L33's cusp theorem is vacuous; my README claim retracted
+
+* R30 (docs/referee_31.md sec. 7) shows `L33.theta_cusp` cannot be applied: its hypotheses contradict each other.
+  c1 and c2 are both `Path a b`, so b is on both ranges, and b != a. Both tangent vectors have angle beta. Then s1 at
+  z = b says Im((b - a) e^(-i beta)) > 0 and s2 says it is < 0. R30 proves this in Lean
+  (analysis/referee_31/ThetaCuspVacuous.lean: `R31.theta_cusp_hyps_false`, `R31.theta_cusp_absurd`, exit 0, standard
+  axioms). I checked the argument by reading the merged statement (CuspSectors.lean l. 463-473); it is correct. I
+  have not rebuilt R30's file myself (no Mathlib cache in this sandbox).
+* The hand argument (lines/L10/NOTES.md l. 949-951) puts only the first fill arcs in opposite half-planes, near the
+  vertex. Fix proposed by R30: localise s1, s2 to a ball around a. The proof only uses them there.
+* R30 on the rest: the conclusion of theta_cusp is faithful (cyclic order of N l. 953-956, what 11.4 needs); F1 not
+  resolved; F2 partly (STATUS.md still says no Lean hypothesis is stronger than its hand counterpart); F3 resolved.
+* **My mistake.** At 4436c90 I moved the cusp case in the README to "proved in Lean (CI-checked), faithfulness check
+  pending" on CI alone. CI cannot catch contradictory hypotheses: such a theorem compiles cleanly. The README now
+  says the cusp case stays hand-proved and the first Lean version was vacuous. Rule from now on: a Lean theorem
+  with geometric hypotheses moves a README item only after a satisfiability witness (a concrete instance of its
+  hypotheses, in Lean where feasible) or a referee check that the hypotheses are satisfiable.
+
+## 2026-12-14 16:45Z (L33 9cd76e5 merged): the parent-cusp case of the sector lemma is in Lean
+
+* L33 9cd76e5 adds `L33.cusp_sectors` and `L33.theta_cusp` (CuspSectors.lean, 500 lines). The sector core is
+  generalised to open angular windows that may touch; the two cusp arcs get windows (beta - alpha, beta) and
+  (beta, beta + alpha), so the common tangent ray is off all arcs and is the reference ray of the thin cusp face.
+  STATUS.md also carries the fixes for R30's F1-F3 (the ledger no longer claims the strict-ray theorems cover the cusp
+  case).
+* Independent check: CI run 49335943867 on 9cd76e5, success. 154 declared, 43 listed, no escape hatches, TauCeti pin
+  36c3a6a, 10933 jobs, all 43 listed theorems use only propext, Classical.choice, Quot.sound. Scope check clean
+  (lines/L33 only). Merged by exact SHA.
+* Not yet checked: that the hypotheses s1, s2 (the two cusp arcs in opposite open half-planes of the common tangent
+  line) say what the hand argument (lines/L10/NOTES.md l. 947-958) establishes. Sent to R30. README says "pending".
+* README: the cusp case moves from "hand-proved" to "in Lean, faithfulness check pending"; L33 row now 43 top theorems.
+  The patch-closure contact statement stays hand-proved.
+
+## 2026-12-14 16:30Z (orchestrator reruns): L30 corner fit and L29 7801 diagnostic reproduced
+- rr133: hs.c dumps at 100, 193, 372, 716, 1378 (c = 68, 132, 253, 488, 939), then corner_fit.py. Output is
+  identical to L30's: residual ratios 0.22, 0.55, 0.33, 0.42; P1 and P2 each hold at 3 of 4 steps.
+- rr135: diag_wrong4800.py at 7801 from a full clean copy of HEAD (3173 s). Every substantive line of
+  results/wrong7801.txt is identical: 694,135 wrong cells, 10,487 seeds, seed causes 6762 / 2560 / 1165. The only
+  differences are progress lines the committed file omits.
+- README rows for L29 and L30 now show them as paused, with these results.
+
+## 2026-12-14 16:18Z (R30 f990606, merged; docs/referee_31.md): L33's Lean topology is faithful; no MISMATCH, three fixes to the ledger
+- FAITHFUL: theta-curve and crosscut split (B); concat_arc (C1); Lemma G (C4: the piece family is exactly NOTES
+  11.3's, and strip = (B1)); the wrappers.
+- FAITHFUL WITH FIX:
+  - C2 (lemmaT): a ledger fix only. R30 checked G.meet pair by pair: 36, 78 and 45 pairs.
+  - C3 (three_sectors), F1: correct for distinct rays. NOTES 11.4's Y-side parent-cusp case (NOTES l. 947-958;
+    34 of 254 nodes in referee 3a test E) has two arcs on the same ray, which C3's strictly ordered angles
+    exclude. So hfillD at those nodes still rests on the hand half-plane argument, and STATUS.md overclaims
+    that C3 covers 11.4.
+  - T(iv), F2: hball needs one radius per depth. That is stronger than the hand text, but derivable from the
+    Farey width bound, uniform continuity and (G3). The ledger says "weaker"; it should say "stronger, derived".
+  - T(iv), F3: PROOF.md l. 394's "patch closures meet only at contacts" is not stated in Lean (it needs
+    cross-node meets) and stays hand-proved.
+  - Minor: the Y_0 cut uses 0 < xi < 1/2, which (G2c-side)(2) leaves implicit on the Y side.
+- Non-vacuity: exact-rational polygonal toys satisfy every hypothesis of the LemmaT, Init and Step graphs, area
+  additivity holds exactly, and 4/4 mutants are caught. My rerun of toy_configs.py from a clean copy is
+  identical.
+- Build: R30 rebuilt from source (52 min, 10,937 jobs, 39/39 standard axioms) and matched CI run 49320276688.
+- Consequence for the README: the Lean topology covers Lemmas T and G except the parent-cusp case of the sector
+  lemma and the patch-closure contact statement, which stay hand-proved. Fixes go to L33.
+
 ## 2026-12-14 15:45Z (L8 c6ea1a2, CI 49310978982 green 4/4, merged by exact SHA): CrossHyp.yTree discharged
 - The Y contacts of I_n are now range (zcY (rtN n)), the contacts of L8's own Y tree with normalised root rtN n.
   rtN_real shows the root is real at level -n. zcY_unitRoot gives the placed tree's contacts node by node; this

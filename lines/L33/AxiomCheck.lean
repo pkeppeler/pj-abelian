@@ -51,3 +51,64 @@ import L33Topology
 #print axioms L33.LemmaTIter.cover_limit
 #print axioms L33.LemmaTIter.cover_limit_closed
 #print axioms L33.LemmaTIter.cells_disjoint
+-- C3, cusp case (N 11.4, Y side parent-cusp)
+#print axioms L33.WinData.sectors
+#print axioms L33.exists_cuspData
+#print axioms L33.cusp_sectors
+#print axioms L33.theta_cusp
+-- closures of patches (PROOF.md l. 394)
+#print axioms L33.closure_inside_inter
+#print axioms L33.LemmaTIter.patch_jordan
+#print axioms L33.LemmaTIter.fill_jordan
+#print axioms L33.LemmaTIter.patch_closures_inter
+#print axioms L33.LemmaTIter.patch_closures_inter_subset
+#print axioms L33.LemmaTIter.fill_closures_inter
+-- satisfiability witness for theta_cusp
+#print axioms L33.CuspWitness.theta_cusp_hyps
+#print axioms L33.CuspWitness.theta_cusp_applies
+-- graph sides (N 9.2 local picture) and the C1 interface
+#print axioms L33.isPreconnected_above
+#print axioms L33.isPreconnected_below
+#print axioms L33.meets_inside_of_graph
+#print axioms L33.meets_inside_of_graph_mirror
+#print axioms L33.concat_isArc
+-- L10 Theorem 1 (a), (b) finite depth, re-proved from L8 SeamCurve.lean; Lemma T (iv) from per-node (G3)
+#print axioms L33.Seam.seam_bounds
+#print axioms L33.Seam.node_bounds
+#print axioms L33.Seam.kap_nonneg
+#print axioms L33.Seam.kap_lt_one
+#print axioms L33.LemmaTIter.cover_limit_G3
+-- 11.4 corner sector: two-arc corner lemma (topology) and which sector is the inside
+#print axioms L33.Win2.sides
+#print axioms L33.two_arc_sectors
+#print axioms L33.corner_sectors
+#print axioms L33.corner_inside
+#print axioms L33.corner_inside_cone
+#print axioms L33.fill_corner_am
+#print axioms L33.fill_corner_mb
+#print axioms L33.fillY_corner_am
+#print axioms L33.fillY_corner_mb
+-- hexagon corner cones (new) and apex facts re-proved from L8 Hexagon.lean / Hexagon2.lean
+#print axioms L33.hex_cone_am
+#print axioms L33.hex_cone_mb
+#print axioms L33.hexY_cone_am
+#print axioms L33.hexY_cone_mb
+#print axioms L33.hex_corners_open
+#print axioms L33.Hex.halfDir_ford
+#print axioms L33.Hex.apex_a
+#print axioms L33.Hex.apex_m
+#print axioms L33.Hex.apex_b
+#print axioms L33.Hex.right_angles
+#print axioms L33.Hex.apexY_a
+#print axioms L33.Hex.apexY_m
+#print axioms L33.Hex.apexY_b
+-- hfillD composed (N 11.4, child-cusp pattern)
+#print axioms L33.filledHull_filledHull_subset
+#print axioms L33.two_arc_third
+#print axioms L33.corner_third
+#print axioms L33.LemmaT.jordan_D
+#print axioms L33.LemmaT.D_subset_filledHull
+#print axioms L33.LemmaT.relint_E1_outside_D
+#print axioms L33.LemmaT.hfillD_of_corner
+#print axioms L33.LemmaT.hfillD_cone_P
+#print axioms L33.LemmaT.hfillD_cone_Y

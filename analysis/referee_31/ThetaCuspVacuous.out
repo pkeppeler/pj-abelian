@@ -1,0 +1,109 @@
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:39:25: warning: Variable name `h₂` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h₂
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:39:45: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:40:5: warning: Variable name `h₁₂` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h₁₂
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:40:42: warning: Variable name `h₁c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h₁c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:41:5: warning: Variable name `h₂c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h₂c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:42:5: warning: Variable name `hin` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hin
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:43:5: warning: Variable name `d₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:43:30: warning: Variable name `d₂` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d₂
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:43:55: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:44:33: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:45:67: warning: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:48:5: warning: Variable name `o1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _o1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/claude-0/s/623056370999/scratchpad/tcv.lean:48:19: warning: Variable name `o2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _o2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'R31.theta_cusp_hyps_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R31.theta_cusp_absurd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@L33.theta_cusp : ∀ {a : ℂ} (β β₃ : ℝ) {b : ℂ} {c₁ c₂ c : Path a b} {v₁ v₂ v₃ : ℂ},
+  Injective ⇑c₁ →
+    Injective ⇑c₂ →
+      Injective ⇑c →
+        range ⇑c₁ ∩ range ⇑c₂ = {a, b} →
+          range ⇑c₁ ∩ range ⇑c = {a, b} →
+            range ⇑c₂ ∩ range ⇑c = {a, b} →
+              (range ⇑c ∩ L33.inside (range ⇑c₁ ∪ range ⇑c₂)).Nonempty →
+                L33.C1Start c₁ v₁ →
+                  L33.C1Start c₂ v₂ →
+                    L33.C1Start c v₃ →
+                      v₁ ≠ 0 →
+                        v₂ ≠ 0 →
+                          v₃ ≠ 0 →
+                            v₁ = ↑‖v₁‖ * cexp (↑β * I) →
+                              v₂ = ↑‖v₂‖ * cexp (↑β * I) →
+                                v₃ = ↑‖v₃‖ * cexp (↑β₃ * I) →
+                                  (∀ z ∈ range ⇑c₁, z ≠ a → 0 < ((z - a) / v₁).im) →
+                                    (∀ z ∈ range ⇑c₂, z ≠ a → ((z - a) / v₂).im < 0) →
+                                      β < β₃ →
+                                        β₃ < β + 2 * Real.pi →
+                                          (∃ r > 0,
+                                              ∀ t ∈ Ioo 0 r, L33.polar a t β ∈ L33.outside (range ⇑c₁ ∪ range ⇑c₂)) ∧
+                                            (∀ φ ∈ Ioo β β₃,
+                                                ∃ r > 0,
+                                                  ∀ t ∈ Ioo 0 r, L33.polar a t φ ∈ L33.inside (range ⇑c₁ ∪ range ⇑c)) ∧
+                                              ∀ φ ∈ Ioo β₃ (β + 2 * Real.pi),
+                                                ∃ r > 0,
+                                                  ∀ t ∈ Ioo 0 r, L33.polar a t φ ∈ L33.inside (range ⇑c₂ ∪ range ⇑c)

@@ -1,0 +1,17 @@
+1. cover_limit_G3: similar-triangle tree (t = 12/7, root r0 = 1, x0 = 1, y0 = 1/2)
+  PASS  60 random nodes (depth <= 9): NodeHyps, J = node triangle, base = dX_sigma on the seam, hG3 with C = diam(root)/x0
+  PASS  hL, hR at the root: child triangles = J_am, J_mb
+2. corner_inside witness: unit square, a = 0, b = 1+i, c0 = 0->1->1+i (v0 = 1), c1 = 0->i->1+i (v1 = i)
+  PASS  cross(v0, v1) = 1 > 0
+  PASS  closed square in {cross(1, w) >= 0} = {Im w >= 0}
+  PASS  d = 1+i: cross(v0, d) > 0, cross(d, v1) > 0, and t d is inside for t = 1/100
+3. fill_corner_am / corner_inside_cone witness: hexagon H(r), corner z_am
+  PASS  H(0) convex, not strictly (turns [0, 1]: one straight angle)
+  PASS  H(1/2) strictly convex (all six turns positive)
+  PASS  H(1) strictly convex (all six turns positive)
+  PASS  H(2) strictly convex (all six turns positive)
+  PASS  H(5) strictly convex (all six turns positive)
+  PASS  r = 1: c0 (z_am -> c_m -> z_mb -> c_b -> 0) and c1 (z_am -> c_a -> 0) simple, meeting only at z_am and 0
+  PASS  v0 = c_m - z_am = (2,-1), v1 = c_a - z_am = (1,2) (k0 = k1 = 1)
+  PASS  direction (c_m - z) + (c_a - z) = (3, 1) points inside near z_am
+ALL SEC 11 WITNESSES CHECK

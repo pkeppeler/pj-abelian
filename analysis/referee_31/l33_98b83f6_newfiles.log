@@ -1,0 +1,19 @@
+Build completed successfully (10920 jobs).
+'L33.CuspWitness.theta_cusp_hyps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.CuspWitness.theta_cusp_applies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.isPreconnected_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.isPreconnected_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.meets_inside_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.concat_isArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+L33.CuspWitness.theta_cusp_applies : (∃ r > 0,
+    ∀ t ∈ Set.Ioo 0 r,
+      L33.polar 0 t 0 ∈ L33.outside (Set.range ⇑(L33.CuspWitness.arc 1) ∪ Set.range ⇑(L33.CuspWitness.arc (-1)))) ∧
+  (∀ φ ∈ Set.Ioo 0 Real.pi,
+      ∃ r > 0,
+        ∀ t ∈ Set.Ioo 0 r,
+          L33.polar 0 t φ ∈ L33.inside (Set.range ⇑(L33.CuspWitness.arc 1) ∪ Set.range ⇑(L33.CuspWitness.seg 0 (-1)))) ∧
+    ∀ φ ∈ Set.Ioo Real.pi (0 + 2 * Real.pi),
+      ∃ r > 0,
+        ∀ t ∈ Set.Ioo 0 r,
+          L33.polar 0 t φ ∈ L33.inside (Set.range ⇑(L33.CuspWitness.arc (-1)) ∪ Set.range ⇑(L33.CuspWitness.seg 0 (-1)))
+DONE

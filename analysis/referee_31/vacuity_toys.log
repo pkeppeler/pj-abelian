@@ -1,0 +1,50 @@
+A. theta-curve (theta_curve_inside_cases, crosscut_split, theta_faces, three_sectors, theta_sectors_A/B)
+  PASS  three arcs, pairwise meeting exactly in {a, b}
+  PASS  hin: c meets inside(c1 u c2)
+  PASS  theta_sectors_A conclusion 1: direction pi (between c1 and c2) is outside(c1 u c2)
+  PASS  theta_sectors_A conclusion 2: direction between c2 and c (angle -pi/8 ~ (1,-1/3)) is in inside(c2 u c)
+  PASS  theta_sectors_A conclusion 3: direction between c and c1 ((1,1/3)) is in inside(c1 u c)
+  (C1Start: each path is piecewise affine with an affine first piece, so extend is C^1 on [0, delta)
+   with nonzero derivative: one-sided C^1 holds. Order B is the same toy with c1, c2 swapped.)
+B. Sierpinski tree (LemmaTIter: node, depth_disjoint, cover_depth, cover_limit(_closed), cells_disjoint;
+   PatchClosures: patch_jordan, fill_jordan, patch/fill_closures_inter(_subset))
+  PASS  hA1
+  PASS  hA2
+  PASS  hfillA
+  PASS  hfillD
+  PASS  hL (root): f_L(J_root) = J_am = E6 u E2 u E1 as sets
+  PASS  hR (root): f_R(J_root) = J_mb = E7 u E3 u E4 as sets
+  G(b::s) := F_s(f_b(G_root)) with F_s the composite similarity; then hL, hR at every node are the
+  F_s-images of the root identities, and NodeHyps at every node is the F_s-image of the root's.
+  PASS  hball: J_root in the closed ball of radius 2 about S(a); so J_s in radius 2 * 2^-d about F_s(S(a))
+  PASS  hseam: J_s contains S(a_s), a point of the root seam [0, 1] (F_s maps [0,1] into [0,1])
+  PASS  cover_depth d=3 + disjointness on 744 random interior points: exactly one piece each
+C. Lemma G (init, step, side, lemmaG, lemmaG_Q, nested_cover, nested_disjoint), self-similar
+  PASS  HY: ha
+  PASS  HY: hb
+  PASS  HY: hc
+  PASS  HY: strip, G_W curve in the closed strip
+  PASS  HY: strip, E9 minus v1 misses it
+  PASS  HY: hmatch, f(R_(k+1)) = R_k i.e. f(E0..E5) = E0 u E5 u E8 u E9 as sets
+  PASS  HP: ha
+  PASS  HP: hb
+  PASS  HP: hc
+  PASS  HP: strip, G_W curve in the closed strip
+  PASS  HP: strip, E9 minus v1 misses it
+  PASS  HP: hmatch, f(R_(k+1)) = R_k i.e. f(E0..E5) = E0 u E5 u E8 u E9 as sets
+  PASS  G0: hband
+  PASS  G0: hseam
+  PASS  G0: hY0
+  PASS  G0: hP0
+  PASS  hY0match: R curve of GY 0 = G0.EU {0,8,9,10}
+  PASS  hP0match: R curve of GP 0 = G0.EU {6,8,11,12}
+  PASS  hYO, hPO: vertex 0 is the corner 0 (fixed by the scalings)
+  PASS  hYball/hPball: R_k = lam^k R_0 lies in the closed ball of radius lam^k about 0
+  PASS  hQ: G0.EU {0..6} = frontier Q, Q = [0,1/2] x [0,3/4]
+  PASS  lemmaG cover + disjointness on 1500 random points of int Q (off curves): exactly one piece or tail
+Negative controls (each must FAIL):
+  PASS  control 0 returns False
+  PASS  control 1 returns False
+  PASS  control 2 returns False
+  PASS  control 3 returns False
+ALL VACUITY TOYS PASS
