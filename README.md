@@ -48,7 +48,10 @@ five kinds of support (details in [Proof status](#proof-status)):
   `docs/referee_31.md`) found the statements faithful to the hand proofs, with two exceptions, which stay
   hand-proved: the parent-cusp case of the sector lemma (two arcs leaving a vertex along the same ray), and the
   statement that patch closures meet only at contacts. A first Lean version of the cusp case compiled, but R30
-  showed its hypotheses contradict each other, so it proves nothing; it is being restated.
+  showed its hypotheses contradict each other, so it proves nothing; it is being restated. A follow-up audit (R30)
+  found an explicit instance satisfying the hypotheses of every other Lean topology theorem used here, so none of
+  them is vacuous in that way (instances checked in exact arithmetic and rerun; one smoothness condition argued by
+  hand).
 - **Checked by reading:** that each Lean statement, including the Trellis definitions it uses, says what our
   written proof uses it for (`lines/L8/TRELLIS_CHECK.md`, audited by a referee session).
 - **Cited textbook results:** the Crandall, Ishii and Lions comparison lemmas, and one fact from geometric measure
