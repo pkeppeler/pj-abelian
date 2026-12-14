@@ -146,3 +146,12 @@ Our cubic was announced by Sportiello in 2015 as "the only real root of x(x+1/2)
   - MathOverflow;
   - conference abstract archives (ICERM, Oberwolfach, BIRS) and talk pages of known players.
 - **Record what was searched**, as in §2.8.
+
+### 2.10 Survey candidate libraries to the file level (lesson from TauCeti, added 2026-12-14)
+
+For any "not in Mathlib" item, a candidate library counts as surveyed only after:
+- listing its whole source tree (`find … -name '*.lean'`);
+- grepping the full tree for the item's key nouns. For the cross-cut case: crosscut, theta, Janiszewski, separat, filledHull, frontier;
+- reading the `## Main results` docstring of every file that matches.
+
+A README or a top-level directory summary is not enough. The first FORMALIZATIONS survey stopped at TauCeti's `PlaneSeparation/` and missed `Conformal/PrimeEnd/Crosscut/Decomposition.lean`, which already proves the general cross-cut decomposition. That cost a planned ~380-line port.
