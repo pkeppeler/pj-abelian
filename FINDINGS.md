@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 07:32Z (L14 8d4084b, merged): 33600 x 50400 rechecked with L1's solver
+
+- Same seed recipe rebuilt from scratch, solved with L1's unmodified qid (not L14's qidc). Burning test PASS: verified identity. 1,055,973,474,302 topplings, the same count as the first run; solver wall 15,964 s.
+- Raw quarter output byte-identical to the first run (sha256 a0674f48...), cell-for-cell equal to the stored .q.2bit.xz (sha256 b3723c01...). Cap 22896, crease row 6346, beta_crease 0.188908, unchanged.
+- Independence: a second solver implementation, but the same session, seed code and machine type. My own reproduction from a clean copy (L14's qidc path, compared by sha256 since the file is not in the repo) is queued after the current reruns; L14's notes put the solver peak at 9.4 GB, which fits here.
+- The 6.13 MB file is still not in the repo; storage awaits the user's decision. Its sha256 values are committed (lines/L14/results/w33600_summary.json).
+- Hero image: not changed. It changes only after my own reproduction passes.
+
 ## 2026-12-14 06:51Z (L8 b76b579, merged; CI 49220907484 green on lines/L8 targets): uniqueness lemma; k >= 5 search
 
 - **Correction of L8's earlier note** (b556428): the "REPORT 10.x is missing" claim came from a stale copy of lines/L23/REPORT.md on L8's branch (593 lines vs 3,545 on integration). Item 2 is now AGREES: delta = +-v(U, C_i) chosen by role, per occurrence, as in Trellis. L8 now reads other lines' files from the integration branch and records the commit.
