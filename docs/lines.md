@@ -66,7 +66,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R21 | session_01Vp5YgYMGLuJdyiSezTc7KK | claude/referee-21 | 2.49 (09c825e), 2.50 (1058083): B PASS [proved]; A PASS WITH FIX, row 10 open. Retired |
 | R20 | session_01Vp5YgXEL6vD3wfkLHTm7Lw | claude/referee-20 | referee_21 complete (591e41a, 247cdf8): 2.47 PASS WITH FIX, 11.22-11.24 PASS WITH FIX. Retired |
 | L32 | session_01Vp5YgVHeyHRYedH2KCDZQ6 | claude/line-L32-dt2b | 131df0f (prereg d81be0e): H_least refuted (phases pointwise incomparable; majority has larger mean excess 39/39); boundary layer special: 0/38 at 4800, 2/102 at 7801 (exactly the failures), conditional on a post-hoc corrected control (gate C mis-specified); standing by |
-| P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | draft done (4a51fc7); now: align Appendix A and all mentions with README's 'could not follow as written' wording (user decision 01:3xZ); statuses no higher than README |
+| P1 | session_01Vp5YgVm2GgyXycUJtPFQwq | claude/line-P1-paper | Appendix A and all mentions aligned with README wording (d44b70e, 21 pp); README inconsistencies J3-J5 queued for the README refresh; standing by |
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | R23 fixes CLOSED (4afb0a7); now: 4800 generated-catalogue solve, then 4800 identity-free run per prereg bb9fa1f, reporting max per-piece pairs vs the 1e9 cap |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
