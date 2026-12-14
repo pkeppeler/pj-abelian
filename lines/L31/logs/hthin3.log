@@ -1,0 +1,76 @@
+W=1268 (238, 0, 864): h = 14 (fat); B = 1962 cells, rows 239..252; patches meeting B 3, unsegmented cells 168; single formula fits all of B: False
+   [wall 0.18 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 1]]
+W=1324 (249, 0, 902): h = 48 (fat); B = 13314 cells, rows 226..297; patches meeting B 15, unsegmented cells 6068; single formula fits all of B: False
+   [wall 0.20 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 2]]
+W=1338 (251, 0, 912): h = 37 (fat); B = 7130 cells, rows 230..288; patches meeting B 12, unsegmented cells 2610; single formula fits all of B: False
+   [wall 0.23 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 3]]
+W=1362 (256, 0, 928): h = 34 (fat); B = 5658 cells, rows 257..290; patches meeting B 3, unsegmented cells 1962; single formula fits all of B: False
+   [wall 0.25 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 4]]
+W=1376 (258, 0, 938): h = 56 (fat); B = 13036 cells, rows 235..314; patches meeting B 18, unsegmented cells 5968; single formula fits all of B: False
+   [wall 0.28 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 5]]
+W=1386 (260, 0, 945): h = 5 (fat); B = 814 cells, rows 261..265; patches meeting B 1, unsegmented cells 6; single formula fits all of B: False
+W=1386 (261, 0, 944): h = 27 (fat); B = 5688 cells, rows 234..283; patches meeting B 1, unsegmented cells 794; single formula fits all of B: False
+   [wall 0.34 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 7]]
+W=1408 (264, 0, 960): h = 20 (fat); B = 3112 cells, rows 265..284; patches meeting B 1, unsegmented cells 474; single formula fits all of B: False
+W=1408 (265, 0, 959): h = 60 (fat); B = 13186 cells, rows 205..303; patches meeting B 3, unsegmented cells 2042; single formula fits all of B: False
+   [wall 0.39 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 9]]
+W=1438 (270, 0, 980): h = 34 (fat); B = 5404 cells, rows 271..304; patches meeting B 4, unsegmented cells 1484; single formula fits all of B: False
+   [wall 0.44 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 10]]
+W=1446 (271, 0, 986): h = 16 (fat); B = 2468 cells, rows 272..287; patches meeting B 3, unsegmented cells 150; single formula fits all of B: False
+W=1446 (272, 0, 985): h = 15 (fat); B = 3428 cells, rows 267..287; patches meeting B 3, unsegmented cells 150; single formula fits all of B: False
+   [wall 0.54 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 12]]
+W=1524 (286, 0, 1039): h = 41 (fat); B = 6668 cells, rows 287..327; patches meeting B 5, unsegmented cells 1862; single formula fits all of B: False
+W=1524 (287, 0, 1038): h = 244 (fat); B = 193566 cells, rows 43..443; patches meeting B 34, unsegmented cells 68987; single formula fits all of B: False
+   [wall 0.75 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 14]]
+W=1538 (289, 0, 1048): h = 30 (fat); B = 5182 cells, rows 290..319; patches meeting B 7, unsegmented cells 1280; single formula fits all of B: False
+   [wall 0.81 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 15]]
+W=1562 (293, 0, 1065): h = 26 (fat); B = 4374 cells, rows 294..319; patches meeting B 3, unsegmented cells 752; single formula fits all of B: False
+W=1562 (294, 0, 1064): h = 26 (fat); B = 9710 cells, rows 268..320; patches meeting B 3, unsegmented cells 754; single formula fits all of B: False
+   [wall 0.92 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 17]]
+W=1592 (299, 0, 1085): h = 26 (fat); B = 4444 cells, rows 300..325; patches meeting B 2, unsegmented cells 878; single formula fits all of B: False
+   [wall 0.99 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 18]]
+W=1654 (311, 0, 1127): h = 7 (fat); B = 1350 cells, rows 312..318; patches meeting B 1, unsegmented cells 40; single formula fits all of B: False
+   [wall 1.06 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 19]]
+W=1656 (311, 0, 1129): h = 50 (fat); B = 8318 cells, rows 312..361; patches meeting B 9, unsegmented cells 2314; single formula fits all of B: False
+W=1656 (312, 0, 1128): h = 49 (fat); B = 11266 cells, rows 301..361; patches meeting B 9, unsegmented cells 2314; single formula fits all of B: False
+   [wall 1.22 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 21]]
+W=1670 (314, 0, 1138): h = 91 (fat); B = 47494 cells, rows 285..405; patches meeting B 28, unsegmented cells 20836; single formula fits all of B: False
+   [wall 1.32 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 22]]
+W=1678 (315, 0, 1144): h = 7 (fat); B = 1374 cells, rows 316..322; patches meeting B 1, unsegmented cells 36; single formula fits all of B: False
+W=1678 (316, 0, 1143): h = 50 (fat); B = 14160 cells, rows 266..349; patches meeting B 5, unsegmented cells 1020; single formula fits all of B: False
+   [wall 1.49 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 24]]
+W=1692 (318, 0, 1153): h = 17 (fat); B = 3346 cells, rows 319..335; patches meeting B 2, unsegmented cells 574; single formula fits all of B: False
+   [wall 1.58 h; thin widths 0: []; tally thin (fit, no) [0, 0], fat (fit, no) [0, 25]]
+W=1716 (323, 0, 1169): h = 2 (thin); B = 354 cells, rows 324..325; patches meeting B 1, unsegmented cells 0; single formula fits all of B: True (patch 5, Hessian ('-1', '2', '0'))
+   [wall 1.66 h; thin widths 1: [1716]; tally thin (fit, no) [1, 0], fat (fit, no) [0, 25]]
+W=1724 (324, 0, 1175): h = 18 (fat); B = 3604 cells, rows 325..342; patches meeting B 2, unsegmented cells 652; single formula fits all of B: False
+   [wall 1.74 h; thin widths 1: [1716]; tally thin (fit, no) [1, 0], fat (fit, no) [0, 26]]
+W=1768 (332, 0, 1205): h = 17 (fat); B = 3274 cells, rows 333..349; patches meeting B 4, unsegmented cells 340; single formula fits all of B: False
+   [wall 1.84 h; thin widths 1: [1716]; tally thin (fit, no) [1, 0], fat (fit, no) [0, 27]]
+W=1846 (347, 0, 1258): h = 9 (fat); B = 1938 cells, rows 348..356; patches meeting B 4, unsegmented cells 104; single formula fits all of B: False
+   [wall 1.95 h; thin widths 1: [1716]; tally thin (fit, no) [1, 0], fat (fit, no) [0, 28]]
+W=1854 (348, 0, 1264): h = 24 (fat); B = 4578 cells, rows 349..372; patches meeting B 7, unsegmented cells 340; single formula fits all of B: False
+W=1854 (349, 0, 1263): h = 57 (fat); B = 35158 cells, rows 299..406; patches meeting B 17, unsegmented cells 5382; single formula fits all of B: False
+   [wall 2.17 h; thin widths 1: [1716]; tally thin (fit, no) [1, 0], fat (fit, no) [0, 30]]
+W=1862 (350, 0, 1269): h = 107 (fat); B = 51630 cells, rows 319..457; patches meeting B 27, unsegmented cells 24002; single formula fits all of B: False
+   [wall 2.31 h; thin widths 1: [1716]; tally thin (fit, no) [1, 0], fat (fit, no) [0, 31]]
+W=1884 (354, 0, 1284): h = 44 (fat); B = 9804 cells, rows 355..398; patches meeting B 4, unsegmented cells 2062; single formula fits all of B: False
+   [wall 2.47 h; thin widths 1: [1716]; tally thin (fit, no) [1, 0], fat (fit, no) [0, 32]]
+W=1892 (356, 0, 1289): h = 2 (thin); B = 426 cells, rows 357..358; patches meeting B 1, unsegmented cells 0; single formula fits all of B: True (patch 3, Hessian ('-1', '2', '0'))
+   [wall 2.61 h; thin widths 2: [1716, 1892]; tally thin (fit, no) [2, 0], fat (fit, no) [0, 32]]
+W=1894 (356, 0, 1291): h = 16 (fat); B = 3262 cells, rows 357..372; patches meeting B 4, unsegmented cells 224; single formula fits all of B: False
+   [wall 2.76 h; thin widths 2: [1716, 1892]; tally thin (fit, no) [2, 0], fat (fit, no) [0, 33]]
+W=1916 (360, 0, 1306): h = 31 (fat); B = 6028 cells, rows 361..391; patches meeting B 2, unsegmented cells 1014; single formula fits all of B: False
+   [wall 2.92 h; thin widths 2: [1716, 1892]; tally thin (fit, no) [2, 0], fat (fit, no) [0, 34]]
+W=1924 (362, 0, 1311): h = 31 (fat); B = 6032 cells, rows 363..393; patches meeting B 3, unsegmented cells 946; single formula fits all of B: False
+   [wall 3.09 h; thin widths 2: [1716, 1892]; tally thin (fit, no) [2, 0], fat (fit, no) [0, 35]]
+W=1930 (363, 0, 1315): h = 2 (thin); B = 462 cells, rows 364..365; patches meeting B 1, unsegmented cells 0; single formula fits all of B: True (patch 5, Hessian ('-1', '2', '0'))
+   [wall 3.25 h; thin widths 3: [1716, 1892, 1930]; tally thin (fit, no) [3, 0], fat (fit, no) [0, 35]]
+W=1962 (369, 0, 1337): h = 30 (fat); B = 5898 cells, rows 370..399; patches meeting B 4, unsegmented cells 806; single formula fits all of B: False
+   [wall 3.46 h; thin widths 3: [1716, 1892, 1930]; tally thin (fit, no) [3, 0], fat (fit, no) [0, 36]]
+W=1970 (370, 0, 1343): h = 19 (fat); B = 4134 cells, rows 371..389; patches meeting B 3, unsegmented cells 454; single formula fits all of B: False
+W=1970 (371, 0, 1342): h = 79 (fat); B = 32832 cells, rows 292..440; patches meeting B 8, unsegmented cells 3977; single formula fits all of B: False
+   [wall 3.88 h; thin widths 3: [1716, 1892, 1930]; tally thin (fit, no) [3, 0], fat (fit, no) [0, 38]]
+W=1978 (372, 0, 1348): h = 60 (fat); B = 19260 cells, rows 339..432; patches meeting B 18, unsegmented cells 4940; single formula fits all of B: False
+   [wall 4.14 h; thin widths 3: [1716, 1892, 1930]; tally thin (fit, no) [3, 0], fat (fit, no) [0, 39]]
+STOP: thin widths 3 [1716, 1892, 1930]; wall 4.14 h; thin single-formula 3, not 0; fat single-formula 0, not 39; SHORT of the target 8

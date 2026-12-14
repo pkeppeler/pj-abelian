@@ -97,3 +97,26 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
   the number of fat B_h that one formula fits. If fat bands also fit one formula, H_thin' does not separate thin from
   fat, and that will be said plainly.
 * Procedure: `hthin3_run.py`; log `logs/hthin3.log`.
+
+## Part 3 result (logs/hthin3.log)
+
+* Attempt record: a first run crashed at W = 1386 after 0.16 h (a caching bug: two candidates at one width with
+  different strip heights shared one segmentation; logs/hthin3_crashed_attempt.log). It was fixed in 933c0a5
+  without changing the criterion and rerun from position 10. The crashed run's time was carried into the wall budget.
+  The 6 cases the crashed run finished were reproduced exactly by the rerun.
+* STOP on the wall limit (4.14 h incl. the crashed attempt; the last width overran the 4 h check), SHORT of the
+  target: 3 independent thin widths of the 8 required.
+
+|  | single exact formula fits all of B_h | no single formula |
+|---|---|---|
+| thin (h <= 3) | 3 | 0 |
+| fat (h > 3), control | 0 | 39 |
+
+* Thin events: W = 1716 (323, 0, 1169), 1892 (356, 0, 1289), 1930 (363, 0, 1315). All h = 2, B_h = 354, 426, 462
+  cells in two rows just above b, each inside one patch of Hessian (-1, 2, 0) with no unsegmented cells.
+* Control: no fat band fits a single formula (h from 5 to 244, median 30). In 5 fat cases B_h meets only one
+  segmented patch, but that patch's formula still fails on B_h's unsegmented cells.
+* Verdict: H_thin' is not refuted (3/3 thin single-formula), and the control separates (0/39 fat). But the target of
+  8 thin widths was not met. With part 2 (5 thin widths, all single-formula under the exact-fit reading), that makes
+  8 thin widths at W >= 1000 overall that are single-formula. Only part 3's 3 were tested under a criterion fixed in
+  advance, so the pre-registered evidence is 3, SHORT.
