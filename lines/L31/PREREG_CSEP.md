@@ -53,3 +53,18 @@ Scoring per width: right / wrong / undecided against the true c.
 - The test and the decision rule are exactly as above (`csep.py holdout`, unchanged from the calibration commit).
 - Pass: 0 wrong decisions; one wrong decision fails it.
 - Also reported: the decided fraction. The expectation from calibration is about 74%, stated, not scored.
+
+## Holdout result: PASS (logs/csep_holdout.log)
+
+- 370 widths: right 278, wrong 0, undecided 92 (all with none kept). 75% decided, against about 74% expected.
+- Per survivor: c' = c: 278 pass, 412 fail. c' = c - 1: 0 of 487 pass. c' = c + 1: 0 of 66 pass.
+- Combined with the widths where all survivors already share c (1160 of 1851 tested, extracted mode), c is pinned
+  in 1160 + 237 + 278 = 1675 of 1851 tested widths (90.5%) [cert per width, exact rationals; measured coverage].
+  None of these is wrong.
+- Against the prior (25% that a cheap c-only separator exists): a separator exists and passed 0/370 wrong, but
+  with a scope limit. It uses level-1 cells extracted from v_inf (P1, plus Y1 via top_step). So it moves the top
+  step's c to level-1 data; it does not compute c from scratch.
+- Open:
+  1. The 176 undecided widths (84 + 92). In nearly all of them the true c' fails the test, so the stored P1 cell
+     is not the true P0 cell's partner, or P0's cell is not of the constructed form.
+  2. Whether P1 itself can come from level 2 the same way, which is where a recursion would start.
