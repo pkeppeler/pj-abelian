@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 17:45Z (L33 1912ce9 merged at ca0e72d; R30 e7e7034): depth radius from (G3), 11.4 corner sector
+
+* CI run 49347926126 on 1912ce9: success. 241 declared, 80 listed, no escape hatches, TauCeti 36c3a6a, 10951 jobs,
+  all 80 on standard axioms. Scope clean. Merged by exact SHA.
+* Contents: a549b75 F2 (Seam.lean re-proves L8 SeamCurve's seam_bounds, sbStep, sbNode, node_bounds;
+  UniformRadius.lean: cover_limit_G3 with per-node (G3) as hypothesis); c818a6a 11.4 corner sector (CornerSectors,
+  CornerCone, HexCone; apex facts re-proved from L8); 2d270d8 meets_inside_of_graph_mirror (P side).
+* R30 sec. 11 (e7e7034): Seam.lean identical to L8 (8/8 definitions and theorems); hG3 is per-node (G3), so the
+  hball ledger row is now "=" (no Lean hypothesis stronger than its hand counterpart remains in the ledger);
+  similar-triangle witness valid (60 nodes, depth 9, exact). Corner sector FAITHFUL to 11.4; hF (LPS 7.1) and
+  C1Start + hv0/hv1 (LPS 5.5) not stronger than LPS as quoted in the repo's referee reports. Mirror lemma FAITHFUL,
+  Lean witness R31.graph_witness_mirror. R30 also composed the three uncomposed corners in Lean (R31.*). Rerun rr139
+  of witness_check_sec11.py: IDENTICAL, all pass. R30 built 1912ce9 independently: 80/80 standard axioms.
+* L33 has hfillD composed (FillD.lean, 92 theorems locally) on top of f45dc5f (corner compositions, STATUS
+  "Hypothesis-only items" A-E), pushing now. Not covered by it: the Y-side parent-cusp pattern, which stays hand via
+  theta_cusp.
+* L33's push of f45dc5f was refused by its own session's permission layer (it would have cancelled this run). It
+  waited rather than work around the refusal; no user action needed.
+
 ## 2026-12-14 17:27Z (L33 0029f77 merged at 27cb29c; R30 2764693, 5c6dd9e): cusp case and patch closures in Lean
 
 * CI run 49344375756 on 0029f77: success. 187 declared, 55 listed, no escape hatches, TauCeti 36c3a6a, 10941 jobs,
