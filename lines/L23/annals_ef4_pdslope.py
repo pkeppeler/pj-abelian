@@ -37,14 +37,16 @@ s, member circles and translations relative to the centre copy, x, U), to an enu
 Gates (exit 1 on any failure):
   - non-vacuity (splits and partners counted; every pattern class present);
   - mutant --mutant: r off by one, A_C (2 e). Must FAIL.
-  - mutant --mutweakkey (M81, R27 NIT 6): the pre-M79 key on both sides. Must FAIL (keys seen twice; keys != splits).
-Usage: python3 annals_ef4_pdslope.py K [--mutant | --mutweakkey]"""
+  - mutant --mutweakkey (M81, R27 NIT 6): the pre-M79 key on both sides. Must FAIL (decode != square geometry).
+  - mutant --mutzeroT (M82, R27 NIT 7): translations zeroed in the key on both sides. Must FAIL (decode != square geometry).
+Usage: python3 annals_ef4_pdslope.py K [--mutant | --mutweakkey | --mutzeroT]"""
 import sys
 from fractions import Fraction as Fr
 from collections import Counter, defaultdict
 import sympy as sp
 
 MUT = "--mutant" in sys.argv
+MUTZERO = "--mutzeroT" in sys.argv     # M82 (R27 NIT 7): translations zeroed in the key on both sides; must FAIL
 MUTWEAK = "--mutweakkey" in sys.argv   # M81 (R27 NIT 6): the pre-M79 key on both sides; the injectivity gate must FAIL
 
 def lemma_L1():
@@ -148,7 +150,7 @@ def main():
         return k
     def decode(key):
         """M81 (R27 NIT 6): the fixed left inverse of the geometric key: reads (members {(circle, translation)}, x, (U circle,
-        U translation)) back off the key. decode(key(g)) = g on every case means the key is injective BY CONSTRUCTION,
+        U translation)) back off the key; M82: compared with the KEY-INDEPENDENT square geometry (sq_geometry),
         not merely on the data (the pre-M79 key is injective on the data to c <= 1500, R27 sec. 8.3, but has no left
         inverse: it drops the translations, x and the T5 parent order)."""
         try:
@@ -157,6 +159,43 @@ def main():
             return (mem, x_, U_) if ok_ else None
         except Exception:
             return None
+    # M82 (R27 NIT 7): KEY-INDEPENDENT geometry of an instance, from its square sets (circles: the pieces own records, shape-checked).
+    #  - circle of a piece: squares do NOT determine it (every tile shape to c <= 1500 is shared by >= 2 circles of the
+    #    same c; printed below), so the circle is the piece's OWN record (enumerated tile / META of the chain config),
+    #    never read from the key, and it is checked against the squares: the squares must be that circle's tile shape;
+    #    a one-square piece must be recorded as a unit (which unit is not checkable from one square: the a - b parity
+    #    rule of REPORT 9.6 is frame-dependent and does not hold uniformly in this script's absolute frame);
+    #  - translation: (min square of the piece) - (min square of the circle's tile at translation 0), taken relative
+    #    to the centre copy X;
+    #  - x: the unique common vertex of the three square sets; U: the piece with exactly 2 of the 4 squares at x.
+    SHAPE = {}
+    def _norm(sq):
+        m = min(sq); return frozenset((a - m[0], b - m[1]) for a, b in sq), m
+    for C_ in list(quads):
+        if C_[0] <= 1: continue
+        sh, m = _norm(get(C_).sq); SHAPE.setdefault(sh, []).append((C_, m))
+    st0 = Counter(len(v) for v in SHAPE.values())
+    print("# NIT7 shape table (c > 1): %d tile shapes, %d of them shared by two or more circles (so squares alone do not"
+          " name the circle)" % (len(SHAPE), sum(1 for v in SHAPE.values() if len(v) > 1)))
+    def sq_circle(sq, C_):
+        sh, m = _norm(sq)
+        if len(sq) == 1:
+            if C_[0] != 1: return None                   # a one-square piece must be recorded as a unit
+        elif C_ not in [c_ for c_, _ in SHAPE.get(sh, [])]: return None                  # squares = C's tile shape
+        m0 = min(get(C_).sq); return C_, (m[0] - m0[0], m[1] - m0[1])                    # translation from squares
+    def sq_geometry(sqsets, circs, ix):
+        ids = [sq_circle(frozenset(q_), c_) for q_, c_ in zip(sqsets, circs)]
+        if any(i_ is None for i_ in ids): return None
+        tX = ids[ix][1]; rel = lambda t_: (t_[0] - tX[0], t_[1] - tX[1])
+        com = set.intersection(*[verts_of(set(q_)) for q_ in sqsets])
+        if len(com) != 1: return None
+        (x_,) = tuple(com)
+        sq4 = ((x_[0], x_[1]), (x_[0] - 1, x_[1]), (x_[0] - 1, x_[1] - 1), (x_[0], x_[1] - 1))
+        two_ = [n for n, q_ in enumerate(sqsets) if sum(s_ in q_ for s_ in sq4) == 2]
+        if len(two_) != 1: return None
+        return (frozenset((C_, rel(t_)) for C_, t_ in ids), rel(x_), (ids[two_[0]][0], rel(ids[two_[0]][1])))
+    def zeroT(key):
+        return key[:3] + (frozenset((c_, (0, 0)) for c_, _ in key[3]), key[4], (key[5][0], (0, 0)))
     st = Counter(); fails = []; CLS = defaultdict(dict); SIGN = defaultdict(dict); ENUM = {}; GEO = {}
     for Q in sorted(quads.values(), key=lambda q: q.C[0]):
         if not isdiam(Q.C): continue
@@ -191,11 +230,13 @@ def main():
             # M79 (R27 FIX 8): GEOMETRIC key: (Q, kind, s, members {(circle, translation rel. to X)}, x rel. to X,
             # U (circle, translation)); X is the centre copy at translation (0, 0) here
             gkey = (Q.C, kind[0], kind[1], frozenset((m["C"], m["t"]) for m in M), x, (two[0]["C"], two[0]["t"]))
-            geo = gkey                                                     # the full relative geometry (never mutated)
+            geo = sq_geometry([m["sq"] for m in M], [m["C"] for m in M], 0)                     # M82: from the squares alone (X = M[0])
+            if geo is None: st["NIT7 GEOMETRY NOT RECOVERABLE FROM SQUARES (!)"] += 1; fails.append(("no sq geometry", gkey))
+            if MUTZERO: gkey = zeroT(gkey)
             if MUTWEAK: gkey = (Q.C, kind[0], kind[1], tuple(sorted(m["C"] for m in M)), two[0]["C"])
             # M81 (R27 NIT 6): ANY key seen twice is a failure, whatever its label
             if gkey in ENUM: st["COVERAGE KEY NOT INJECTIVE (!)"] += 1; fails.append(("dup key", gkey))
-            if decode(gkey) != geo[3:]: st["COVERAGE KEY DOES NOT CARRY THE GEOMETRY (!)"] += 1; fails.append(("no left inverse", gkey))
+            if decode(gkey) != geo: st["COVERAGE KEY DOES NOT CARRY THE GEOMETRY (!)"] += 1; fails.append(("no left inverse", gkey))
             ENUM[gkey] = kind; GEO[gkey] = geo
             U = two[0]; others = [m for m in M if m is not U]
             s12 = [s_ for s_ in sq4 if s_ in U["sq"]]
@@ -259,7 +300,7 @@ def main():
     # chains, counted with multiplicity) is one of the enumerated (Q, kind, s, member circles, U circle) cases.
     import annals_ef4_trace as TR
     import annals_succ as S
-    cov = Counter(); miss = Counter(); keyclash = set(); noinv = set()
+    cov = Counter(); miss = Counter(); keyclash = set(); noinv = set(); nogeo = set()
     for q in TR.quads.values():
         if not (S.generic(q) or S.mirror(q)): continue
         for face in TR.bases(q):
@@ -279,9 +320,11 @@ def main():
             rel = lambda t_: (t_[0] - tX[0], t_[1] - tX[1])
             twoN = [n for n in src if sum(s2 in Tm[n] for s2 in sq4) == 2][0]
             key = (D0, kd, s_, frozenset((META[n][0], rel(META[n][2])) for n in src), rel(xx), (META[twoN][0], rel(META[twoN][2])))
-            geo_c = key
+            geo_c = sq_geometry([Tm[n] for n in src], [META[n][0] for n in src], ix)                  # M82: from the squares alone
+            if geo_c is None: nogeo.add((D0, cur)); continue
+            if MUTZERO: key = zeroT(key)
             if MUTWEAK: key = (D0, kd, s_, tuple(sorted(META[n][0] for n in src)), twoC)
-            if decode(key) != geo_c[3:]: noinv.add(key)
+            if decode(key) != geo_c: noinv.add(key)
             # M81 (R27 NIT 6): the matched enumerated case must have the chain terminal's geometry (key -> geometry is a
             # function on BOTH sides), else one key stands for two geometries
             if key in ENUM and GEO[key] != geo_c: keyclash.add((key, geo_c)); continue
@@ -297,7 +340,9 @@ def main():
     nninv = st.get("COVERAGE KEY DOES NOT CARRY THE GEOMETRY (!)", 0) + len(noinv)
     print("# COVERAGE key left inverse: decode(key) = (members with translations, x, U with translation) on every enumerated"
           " split and every chain terminal: %s (%d failures)" % (nninv == 0, nninv))
-    inj = len(ENUM) == st["post-Diamond splits checked"] and ndup == 0 and not keyclash and nninv == 0
+    nng = st.get("NIT7 GEOMETRY NOT RECOVERABLE FROM SQUARES (!)", 0) + len(nogeo)
+    print("# NIT7 square geometry recovered on every enumerated split and chain terminal: %s (%d failures)" % (nng == 0, nng))
+    inj = len(ENUM) == st["post-Diamond splits checked"] and ndup == 0 and not keyclash and nninv == 0 and nng == 0
     print("# COVERAGE key injective: %s (%d keys = %d splits checked required; %d keys seen twice; %d chain geometries"
           " matched to a key of another geometry; %d distinct (Q, member-geometry) pairs)"
           % (inj, len(ENUM), st["post-Diamond splits checked"], ndup, len(keyclash), len(geoms)))

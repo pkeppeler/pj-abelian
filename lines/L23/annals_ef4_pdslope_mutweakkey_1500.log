@@ -7,6 +7,7 @@ L1 case a <=-1, a-b even: avg grad = (a/2 + b/2 + 1, a/2 - b/2), degree 1
    exact formula ((a+b)/2, (a-b)/2) + (1,0)[a <= -1]: True
 L1 case a <=-1, a-b odd: avg grad = (a/2 + b/2 + 1, a/2 - b/2), degree 1
 L1: PASS
+# NIT7 shape table (c > 1): 1600 tile shapes, 1600 of them shared by two or more circles (so squares alone do not name the circle)
 # COVERAGE KEY DOES NOT CARRY THE GEOMETRY (!) 600
 # U Q copy | SLOPE T4 s odd (level-1 unit piece of a Q copy): PASS 200
 # U Q copy | SLOPE T4 s odd (unit member itself): PASS 200
@@ -22,6 +23,7 @@ L1: PASS
 # COVERAGE covered: chain post-Diamond terminals, U = Q copy 944
 # COVERAGE covered: chain post-Diamond terminals, U = big parent 816
 # COVERAGE key left inverse: decode(key) = (members with translations, x, U with translation) on every enumerated split and every chain terminal: False (732 failures)
+# NIT7 square geometry recovered on every enumerated split and chain terminal: True (0 failures)
 # COVERAGE key injective: False (600 keys = 600 splits checked required; 0 keys seen twice; 0 chain geometries matched to a key of another geometry; 300 distinct (Q, member-geometry) pairs)
 # COVERAGE: 1760 chain terminals (with multiplicity) map to 600 distinct enumerated cases: FAIL
 # non-vacuity: False (splits 600, classes 96)
