@@ -521,3 +521,80 @@ its hand counterpart". The orchestrator reports the README is corrected; STATUS.
   instances. The C1Start part of toy A is argued, not machine-checked.
 * I did not rebuild 1c3cb51: its CI was still running when I started. The new PatchClosures theorems were read, not
   compiled here.
+
+## 9. Re-audit at L33 37067bb: the localised cusp theorems, F1/F2, and STATUS.md's satisfiability witnesses
+
+Asked by the orchestrator: audit 37067bb9620ee6a7beca4d90b4c5d779542e42de instead of 1c3cb51. Since 1c3cb51 the
+lines/L33 changes are CuspSectors.lean (the localisation) and STATUS.md. All other Lean files are unchanged, so the
+sec. 8 verdicts carry over for every theorem outside CuspSectors.lean.
+
+**Build.** CuspSectors.lean at 37067bb (sha256 b33ed540...) compiled here on the 499bfb6 base: "Build completed
+successfully". `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for `WinData.sectors`,
+`exists_cuspData`, `cusp_sectors` and `theta_cusp`. CI run 49341673359 for 37067bb was still in progress when I
+checked; I did not wait for it.
+
+### 9.1 The fixed `theta_cusp`: faithful and non-vacuous
+
+* **The change.** `s₁ : ∃ ρ₁ > 0, ∀ z ∈ range c₁, z ≠ a → ‖z - a‖ < ρ₁ → 0 < ((z - a) / v₁).im`, `s₂` likewise. The
+  same change is made in `cusp_sectors` and `exists_cuspData`, whose proof sets `R := min (min (r 0) (min (r 1) (r 2)))
+  (min ρ₀ ρ₁)` and uses s0/s1 only below R. This is exactly the fix proposed in sec. 7.2.
+* **Faithful (weaker, implied by the hand proof).** NOTES l. 949-951 put the two *fill arcs* alpha_1(a), alpha_2(a) in
+  opposite open half-planes of l_a. In 11.4's theta-curve at z_am, each cusp arc is a fill arc followed by a compact
+  remainder that misses z_am. So a small ball about z_am meets each path only in its fill arc, which is the local
+  form. The ledger row (STATUS.md, C3 table: "weaker (local; ...)") is right. The conclusion is unchanged and was
+  already faithful (sec. 7.3).
+* **Non-vacuous.** L33's hand witness is checked in analysis/referee_31/witness_check.py, item 1, exact arithmetic.
+  - Setup: a = 0, b = -4; c₁ = t + i t² on [0, 1], then 1+i → 1+2i → -4+2i → -4; c₂ = conj c₁; c = [0, -4];
+    β = 0, β₃ = π, ρ = 1/2. The parabola is replaced by an inscribed polyline with vertices on it; every property
+    checked is stable under that replacement.
+  - Hypotheses: all three paths simple; pairwise intersections exactly {0, -4}; s₁, s₂ within ρ = 1/2; `hin` (-2 is
+    inside c₁ ∪ c₂).
+  - Conclusions, checked as a sanity test of the instance: the tangent ray β = 0 is outside c₁ ∪ c₂ (the cusp face);
+    direction π/2 is inside c₁ ∪ c; direction 3π/2 is inside c₂ ∪ c.
+  - Not checked by script, argued: C1Start. Parametrise c₁ with the parabola on [0, 1/4] as 4t + 16it², so `extend`
+    has derivative 4 + 32it on [0, 1/4), continuous at 0⁺, equal to v₁ = 4 (angle 0) at 0. Likewise c₂, and c with
+    v₃ = -4 (angle π). Injectivity of the concatenated paths follows from simplicity of the polylines' curves.
+  - The same instance with F = the three theta faces (`theta_faces`) and all b i = -4 satisfies `cusp_sectors` and
+    `exists_cuspData` (any 0 < α < 1 with 3α < π).
+* **The old Lean file.** `R31.theta_cusp_hyps_false` (analysis/referee_31/ThetaCuspVacuous.lean) is a standalone
+  statement and remains true. It no longer applies to `L33.theta_cusp`, whose binders changed. `R31.theta_cusp_absurd`
+  copied the 9cd76e5 binders and documents that version only.
+
+### 9.2 F1, F2
+
+* **F1: resolved.**
+  - The C3 summary row and the "C3, cusp case" section now state the cusp case is covered by `theta_cusp`, which is
+    non-vacuous.
+  - The `hfillD` ledger row cites `theta_sectors_A/_B` for distinct rays and `theta_cusp` for the parent-cusp case
+    (N l. 947-958).
+  - The 9cd76e5 error is recorded in a correction paragraph.
+  - What remains hand-side is what sec. 4 already recorded as notes: choosing C¹-at-start parametrisations of the
+    theta arcs (N2), and the corner-sector input (A)/(H-L'). Neither is part of F1.
+* **F2: resolved.** STATUS.md l. 281 now reads "One Lean hypothesis is stronger than its hand counterpart: `hball` in
+  `LemmaTIter.cover_limit` ... derived by hand". That matches sec. 3: I found no other "stronger" row. The localised
+  cusp rows are "weaker".
+* **F3:** resolved since 1c3cb51; unchanged.
+
+### 9.3 The "Satisfiability witnesses" section (STATUS.md l. 323-): each witness
+
+| witness | for | verdict | check |
+|---|---|---|---|
+| parabola / segments, a = 0, b = -4 | `theta_cusp`, `cusp_sectors` | **valid** | witness_check.py item 1; C1Start argued (9.1) |
+| semicircles of \|z - 1\| = 1 and [0, 2] | `theta_sectors_A/_B`, `three_sectors`, `theta_curve_inside_cases`, `crosscut_split` | **valid** | item 2: simplicity, intersections {0, 2}, `hin`; the three face assignments of `theta_sectors_A` by ray casting. Order A as stated; `_B` by swapping c₁, c₂ (not written out in STATUS, trivial) |
+| γ n = [2^-n, 2^-(n+1)], q = 0 | `concat_arc` | **valid** | item 3 (n < 12) plus the obvious hdiam, hp, hq |
+| unit circle, N = B(1, 1/2) | `local_sides`, `meets_inside_of_local_sides` | **valid, with a wrong reason** | STATUS says N₁ = N ∩ {\|z\| > 1}, N₂ = N ∩ {\|z\| < 1} are "both convex, hence connected". N₂ is convex. N₁ is **not**: 9/10 ± 9i/20 are in N₁ and their midpoint 9/10 is not (item 4). N₁ is still preconnected: in polar coordinates about 0 it is {r e^{iθ} : θ in an interval, r in an interval depending continuously on θ}. Fix the wording. |
+| triangle (2i, -2, 2) subdivided at midpoints | `LemmaT.lemmaT` | **valid** | item 5: all `PlaneGraph` conditions, `hA1`, `hA2`, `hfillA`, `hfillD` |
+| its self-similar tree (ratio 1/2 about S(a), S(b)) | `LemmaTIter.cover_limit`, `patch_closures_inter_subset` | **valid** | item 5: hL, hR exact; the quoted shared point -1/2 + i/2 is a vertex of the left child's patch and lies on the root patch's edge A1. STATUS calls it "a shared vertex z"; it is a vertex of one patch only. With K = all contact points the hypothesis `hmeet` holds as claimed. Same construction as my Sierpinski toy (sec. 8). |
+| Y and P templates, Init graph, scaling (x, y) ↦ (x/4, 3y/16) | `LemmaGStep.step`, `LemmaG.lemmaG`, `lemmaG_Q` | **valid** | item 6: both templates' `PlaneGraph` conditions, ha/hb/hc, strip, hmatch under ×1/2, ball radius 3 at k = 0; Init graph, hband/hseam/hY0/hP0, hY0match/hP0match, hQ after the stated affine map (affine maps preserve every hypothesis) |
+| "covered by the instances above" | `init`, `crosscutChain`, `PlaneGraph` lemmas | **valid** | the Init graph of item 6 and the steps of item 5/6 |
+
+`python3 -I analysis/referee_31/witness_check.py`: exit 0, "ALL WITNESSES CHECK".
+
+### 9.4 Updated vacuity count at 37067bb
+
+The 49 theorems: **49 SATISFIABLE** (one, `filledHull_frontier_Q`, has no hypotheses), 0 VACUOUS, 0 UNCLEAR.
+`theta_cusp`, `cusp_sectors` and `exists_cuspData` move from VACUOUS / UNCLEAR (sec. 8) to SATISFIABLE by 9.1. The
+sec. 8.1 scan applies again: no remaining hypothesis quantifies over a whole path where the hand argument is local.
+
+Nit: the "Correction" paragraph in STATUS.md (l. 132) is inserted between rows of the cusp table. In rendered markdown
+it splits the table, so the last two rows ("the third arc", "fixes the cyclic order") render as stray text.
