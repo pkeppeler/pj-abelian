@@ -893,6 +893,27 @@ What the c(W) recursion can and cannot take from this.
         other piece reaches it. Off the axis every column crosses the deeper ladder and the webs, so the axis-sum
         identity has no column analogue at level 1. A level-1 sum identity would have to run along a curve that
         stays inside Y1 and P1 (if one exists), not along a grid column. Not attempted.
+  - Conjecture S-sum (the seam analogue) [conjecture; stated before any check; checked as a CONSISTENCY CHECK on
+    the dumps in hand, not a prediction; time-boxed]:
+    - Transport of the level-0 proof. Level 0 is the line fixed by the mirror x -> W + 1 - x (the axis). Along it
+      dyy takes one value per piece (Y0: 2, P0: 1) with isolated defect rows, and the telescoping identity
+      f(0) = sum_{i=1}^{N-1} i Delta^2 f(i) - (N - 1) f(N) + N f(N - 1) turns the boundary data into one global
+      equation. At level k, the mirror is the swap of L29's corner coordinates. U = X(X - L) + v has Hessians
+      Y_k = (1, 2, -k) and P_k = (2, 1, -k), which the swap exchanges, and its fixed line is the seam through the
+      corner.
+    - Along the lattice diagonal z_i = (x, y) = (i, i) from the corner (v = 0 there), the second difference of v is
+      Delta^2 = d^T H d - (X(X - L) part) = 1 - 2k on BOTH Y_k and P_k: -1 at level 1, -3 at level 2, ..., and 1 at
+      level 0. So along the seam the pieces of a level cannot be told apart, but the levels can.
+    - Conjecture: for i from 1 up to min(xc - 1, c), the sequence Delta^2 v(i, i) consists of contiguous blocks with
+      values 1 - 2k, with k decreasing outward (deep levels near the corner, level 0 last). Apart from the blocks
+      there are at most 2 defect positions per block boundary (the analogue of yd and pd) and possibly a web zone
+      at the corner end.
+    - If true, the telescoping identity on this path is one global equation in the block boundaries i_k (the
+      seam crossings of the levels) and the defect positions. That is the level-transported axis-sum identity.
+    - Fails if the diagonal sees values outside {1 - 2k} on long stretches (webs or Ford pieces on the seam), or if
+      blocks of different k interleave.
+    - Check: `seamsum.py` (run-lengths of Delta^2 v along (i, i), counts of off-pattern positions, and a numerical
+      check of the telescoping identity as a sanity test).
 
 ## 3. Recursion tests
 
