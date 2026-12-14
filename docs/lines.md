@@ -606,6 +606,44 @@ and what is cited or certified only.
 
 Deliverable: docs/referee_19.md, and analysis/referee_19/ for scripts and logs.
 
+## R30: referee for L33, Lean statements of the tiling topology against the hand proofs  (branch `claude/referee-30`)
+
+L33 (lines/L33, at 499bfb6 on claude/line-L33-topology) has proved in Lean, on TauCeti @36c3a6a:
+- the theta-curve theorem and crosscut split;
+- C1 (Lemma T (i), `concat_arc`);
+- C2 (Lemma T (ii)-(iii), `LemmaT.lemmaT`, `jordan_J`);
+- C3 (sectors, `three_sectors`, `theta_sectors_A/B`, `theta_faces`);
+- C4 (Lemma G, `LemmaG.lemmaG`, `lemmaG_Q`, `LemmaGInit.init`, `LemmaGStep.step`);
+- Lemma T (iv) (`LemmaTIter.cover_depth`, `cover_limit`, `cover_limit_closed`);
+- wrappers (`eq_inside_of_frontier_eq`, `filledHull_frontier_Q`).
+
+Each theorem takes the geometric facts as explicit hypotheses. The hand proofs are lines/L10/NOTES.md secs.
+7.4, 9.2, 11.3 and 11.4, with the referee 3a fixes (B1, B2) and lines/L11. CI checks that the Lean compiles and
+uses standard axioms only. Nothing checks that the statements say what the hand proofs use them for. R30 does that.
+1. **Conclusions.** For each top theorem: does the Lean conclusion say what NOTES (and PROOF.md row T, NOTES 4.2
+   rows 2c and 3'') consume? Check in particular:
+   - Lean's `inside` = filledHull K minus K, against NOTES' "inside";
+   - "pairwise disjoint" and "cover" as stated;
+   - that Lemma G's piece family is the family NOTES 11.3 builds (B, Y_0, P_0, and per step G^Y, G_W, Y_n,
+     G^P, G^L, P_n);
+   - that `cover_limit_closed` is the "every point of cl G(a,b) is in an open fill, open patch, on an arc or on
+     the seam" that row T uses.
+2. **Hypotheses.** Audit the ledger (lines/L33/STATUS.md, "Hypothesis ledger") row by row against the Lean
+   source, not against the ledger's own wording:
+   - is the Lean hypothesis implied by the hand-proved fact it cites, at the cited place;
+   - is any Lean hypothesis stronger than what the hand proof establishes;
+   - is any hypothesis vacuous or unsatisfiable (instantiate one or two on a toy configuration if needed).
+   Check the added hypotheses (C1 p_n -> q, v_inj, curve-matching bookkeeping, hQ, hseam in T(iv), the face
+   properties in `three_sectors`): is each really derivable where the ledger says it is?
+3. **Definitions.** `IsArc`, `PlaneGraph`, C1Start (the weak C^1 condition), the Piece type, and the List Bool
+   node tree of T(iv). Does each capture the object NOTES means? Could a definition make a theorem trivially true?
+4. **Build.** Reproduce the axiom check from a clean copy if your environment allows (Mathlib cache via
+   `lake exe cache get`; the sandbox may need a from-source TauCeti build, about 1 h). Otherwise cite the CI run
+   URL for the exact SHA you read.
+Verdict per theorem: FAITHFUL / FAITHFUL WITH FIX / MISMATCH, each with the exact Lean line and NOTES line.
+
+Deliverable: docs/referee_31.md and analysis/referee_31/ (if any scripts). Write nothing else.
+
 ## L33: Lean topology: Jordan curve, theta-curve, and the tiling layer of Lemmas G and T  (branch `claude/line-L33-topology`, environment "pj-abelian (Lean)")
 
 Why: trust-base item (c), the hand-written topology, is the one layer of the proof that is neither geometry nor
