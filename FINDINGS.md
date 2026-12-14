@@ -15,6 +15,9 @@ earlier hand-written times ran up to 34 min ahead of the commit).
 - The 2 extra cells are the two centre columns (W/2, W/2+1), so they may be a segmentation seam on the mirror axis.
   Testing that would be a new hypothesis needing its own pre-registration; it is not claimed. The run continues to
   its stop for descriptive data only.
+- Final (e1cc1fe): 5 independent thin widths among the first 9 widths of the fixed order. W = 1036 and W = 1190 are multi-patch;
+  W = 1060, 1098 and 1192 are one-patch. At W = 1190 both patches hold at least 1% of the band, away from the axis, so the
+  axis question cannot rescue H_thin. Refuted.
 
 ## 2026-12-14 02:54Z (L14 3a326c4): 33600 x 50400 identity, pre-registered cap and crease row both hit
 

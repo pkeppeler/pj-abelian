@@ -70,7 +70,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | 4800 generated-catalogue solve done (5110c47): pre-peel 51,824 wrong cells (excess 0..+10), peel to 0 wrong, 470/563 sub-patches; now: 4800 identity-free run per prereg bb9fa1f (started 01:53Z) |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | H_thin FAILS by the pre-registered stronger test (6eed236 prereg, 88e7952 result): first new thin event W=1036 (194,0,706), h=2, meets 2 v_inf patches (200 + 2 cells; the 2 sit on the mirror axis, a possible segmentation seam, not claimed); run continuing to its stop for descriptive data |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | H_thin FAILS (e1cc1fe): 5 independent thin widths, 2 multi-patch (W=1036 centre-column split; W=1190 split with both patches >= 1% of the band, not axis-confined); axis check running |
 
 ---
 
