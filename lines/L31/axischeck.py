@@ -55,3 +55,20 @@ for W2,c2 in ((1000,681),(1060,723),(1500,1022),(2008,1368)):
     refit=[y for y in split if all(fits(V2,PAT2[ow2[y,a-1]],[y,y],[a,b2]))]
     print(f'W={W2}: rows where columns W/2-1 and W/2+2 share a patch: {len(rows)}; of these, centre columns owned by another'
           f' label: {len(split)}; and there the neighbours\' formula fits the centre cells exactly: {len(refit)}')
+# 3. For each multi-patch thin event: does ONE patch's exact formula hold on every cell of the band set B?
+#    (the segmenter assigns a cell where several formulas hold to the first, i.e. largest, patch: tie cells on kink lines)
+import bandtest
+for W3,c3 in ((1036,(194,0,706)),(1190,(223,0,811))):
+    f=os.path.join(D,f'v{W3}.bin'); wd=tempfile.mkdtemp()
+    subprocess.run([sys.executable,os.path.join(here,'axisfill.py'),str(W3),f]+[str(t) for t in c3],check=True,capture_output=True,
+                   env=dict(os.environ,AXISFILL_QUICK='1',AXISFILL_DUMP=wd))
+    z=np.load(os.path.join(wd,f'cand_{W3}_{c3[0]}_{c3[1]}_{c3[2]}.npz')); U3,V3=z['U'],z['V']
+    h=bandtest.minh(U3,c3[0],U3.shape[0])[0]
+    A=np.zeros(U3.shape,bool); A[c3[0]-h:c3[0]+h+1,:]=True; B=P.prune(U3,A)
+    lab,nb=P.ndimage.label(B); sz=np.bincount(lab.ravel()); sz[0]=0; B=lab==np.argmax(sz)
+    ow3,PAT3=segment_full(V3); ys,xs=np.nonzero(B); ids=ow3[B]
+    print(f'W={W3} {c3}: h = {h}, B = {int(B.sum())} cells; owners {dict(zip(*[t.tolist() for t in np.unique(ids,return_counts=True)]))}')
+    for k in np.unique(ids[ids>=0]):
+        ok=fits(V3,PAT3[k],ys,xs); A_,beta,gamma,p,lat=PAT3[k]
+        bad=[(int(y),int(x)) for y,x,t in zip(ys,xs,ok) if not t]
+        print(f'  patch {k} Hessian {tuple(str(t) for t in A_)}: its formula holds on {sum(ok)}/{len(ok)} cells of B'+(f'; fails at e.g. {bad[:4]}' if bad else ' (ALL)'))
