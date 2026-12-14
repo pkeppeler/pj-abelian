@@ -12,7 +12,7 @@ cited; references are to Lean nodes or arXiv v4.
 |---|---|
 | (1) build at the pin | **DONE.** Toolchain `leanprover/lean4:v4.33.0` from the official release (approved by the user 2026-12-14). `lake exe cache get`: Mathlib cache, 8690 files, 1 min 23 s. `lake build`: **success, 4544 jobs, 0 errors** (warnings only, e.g. unused simp arguments), wall 28 min 36 s on 4 cores (user 99 min 42 s, sys 7 min 54 s), in an isolated scratch directory outside the repository. |
 | (2) `#print axioms` | **DONE.** The 5 roots (`IntegerSuperharmonicCharacterization`, `BandOdometerTheorem`, `IntegralityTiling`, `LambdaTiling`, `BandLatticeEquality`) and all 32 mapped theorem nodes named below: every one `[propext, Classical.choice, Quot.sound]`. Also every one of the 949 `theorem`/`lemma` declarations in `Tablet/`: 941 `[propext, Classical.choice, Quot.sound]`, 7 `[propext, Quot.sound]`, 1 no axioms; **0 `sorryAx`, 0 other axioms**. The README's root-axiom claim is reproduced. |
-| (3) statement mapping | **DONE, by reading** (verdicts below are about statements; their proofs are kernel-checked by (1)/(2)). |
+| (3) statement mapping | **DONE, by reading; reconcile items settled in sec. 6; bridge theorems in sec. 5** (verdicts below are about statements; their proofs are kernel-checked by (1)/(2)). |
 | (4) CI workflow `lean-trellis.yml` | **NOT ADDED yet**: building their code on a GitHub runner needs its own user approval (asked). Local build time (29 min on 4 cores) fits the 6 h job limit. |
 
 Static escape-hatch grep over all 1232 `Tablet/*.lean` (ours, reproducing the librarian's): 0 hits for `sorry`,
@@ -910,3 +910,114 @@ theorem VectorDeterminant (q : Fin 4 → CircleCoordinates)
    plus `GlobalOdometerExtends` and the Lambda cocycle.
    - The simpler route: cite the statements for Trellis's canonical g (BandPeriodicOdometer). Then transfer to our g_C by
      TileOdometerTranslationUniqueness, or argue directly in Trellis's objects.
+
+## 5. Machine-checked bridge (`TrellisBridge/`, locally checked only)
+
+`TrellisBridge/` is a separate Lake project (`require tablet` at the pin, Lean v4.33.0). It is **not** in lines/L8's
+default target or CI: the Trellis build on a GitHub runner still waits on the user's approval. It was compiled locally
+with `lean` against the pinned clone's build (the same oleans as task (1)); the `git` require in its lakefile has not
+been exercised. Each theorem only applies Trellis nodes; nothing is copied.
+
+| bridge theorem (`L8Bridge.`) | our use | proved from | axioms |
+|---|---|---|---|
+| `ford_maximality_fform`, `diamond_maximality_fform` | Prop. 4.3 f-form | `Ford/DiamondExceptionalMaximality` + periods from `Ford/DiamondLaplacianTable` + `SufficientBoundedMaximality` | standard 3 |
+| `web_lap_eq_one`, `web_lap_ge_one`, `canonical_web` | remark after 10.2 (USES row 13): Lap g = 1 (>= 1) on the web; existence for every band circle | `PeriodicBoundaryWebLaplacian`, `BandPeriodicOdometer` | standard 3 |
+| `interior_lower_bound` | Lemma 10.3 lower bound (USES row 12), k in {2,3,4}: Lap g >= 3 - k - 1[cent] | `BandOdometerInteriorTable` | standard 3 |
+| `maximality_fform`, `canonical_maximality` | Lemma 10.5, f-form | `BandOdometerMaximality`, `BandOdometerTheorem` | standard 3 |
+
+"standard 3" = `[propext, Classical.choice, Quot.sound]` (`#print axioms`, `TrellisBridge/AxiomCheck.lean`).
+
+**k >= 5 is not closed in Lean.** No Trellis statement gives cell-disjointness of the six `BandSubtileOccurrence`s
+(searched every theorem statement mentioning `BandSubtileOccurrence` for `Disjoint`/count bounds: none).
+`AffineTriangularNoFourfoldCellOwners` is about periodic tile complexes (no vertex in four tiles of T + Lambda), not about
+subtiles of one tile; `BandOriginalPairSeparation` and `BandOrderedGeneralSubtileCanonicalSeparation` give disjointness only
+for their periodic interpretations under partition hypotheses. So the k >= 5 exclusion rests on our USES row 8
+("subtiles overlap only in Q").
+
+**Scope caveat.** The hypothesis-form theorems apply to *Trellis's* `TileOdometer`; using them for our g_C needs
+reconcile item 4 below (sec. 4/6).
+
+## 6. Reconcile items: verdicts (supersedes the open items of secs. 1.14, 1.15 and 4)
+
+Scripts and logs: `tools/trellis_recon/` (run against lines/L23; reproduced in this session). Note: "REPORT 10.7 /
+10.8 / 10.15" and "per-circle δ" in the earlier text were dangling: L23/REPORT.md has no sec. 10.x, and no project file
+defines a unit-string δ. The relevant sections are REPORT 2, 9.4, 9.5 and USES rows 15, sec. 3.
+
+| item | verdict | one-line reason |
+|---|---|---|
+| 1. Lemma 8.1 offsets | **CONVENTION ONLY** (plus offset); **our USES sec. 3 text is stale** (minus offset) | Trellis's i·v_ik and +v_ji are exactly what our symbolic computation gives; USES l.91 still has the paper's -v_ji typo |
+| 2. unit-string diagonal | **no conflict with anything we assert; our [cited] planar step is wrong for c_i = 1** | we never had a per-circle rule; the witness confirms the choice must be per occurrence |
+| 3. sec. 5 base a-vectors | **CONVENTION ONLY**: (v, a)_ours = -(v, a)_Trellis, same indices | the global sign flip only swaps the T_i^+ / T_i^- labels |
+| 4. TileOdometer transfer | **route chosen: cite Trellis's canonical g**; our h_0 meets `TileOdometer` clause by clause to c <= 1500 | general c is Trellis's `BandPeriodicOdometer`; transfer by `TileOdometerTranslationUniqueness` |
+
+**1. Offsets.**
+- **Trellis** (`BoundaryStringConcatenation`), with `i : Fin 3` = paper index i+1, `q 0` = C_0 and `BandVectors.1 X Y` = v_XY:
+  - cent(R_i^+) - cent(T_i^-) = i·v_ik;
+  - cent(T_i^-) - cent(R_i^-) = v_ji.
+- **Hypotheses:** its `hminus`, `hRminus` and `hRplus` are literally ours (`endpoints()` in L23 `annals_strings_sym.py`).
+- **Our basis** (`o81sign.py`, L23 `annals_96sym.py`) gives exactly these for i = 1, 2, 3.
+  - Against v_ki, the plus offset is +v_ki for i = 2, 3 and -v_ki for i = 1.
+  - This is the genealogy sign: v(child, parent) = i·v(parent, child), the same rule as Trellis `RecursiveVectorSystem`.
+  - REPORT 9.4 ("v_ki up to the common sign", "+v_ji, typo e.rioffset") and USES row 15 are right.
+- **Fixes for L23 (not edited by L8):**
+  - USES sec. 3, l.91, still reads "v_ki ... -v_ji ... they agree". This is pre-M6 text that inherited the paper's typo.
+    It should read "+v_ji; i·v_ik (= ±v_ki by genealogy)".
+  - USES also says `annals_fig.py` builds its R tiles "from these formulas". It does not: it uses the e.leftdecomp shifts
+    by v_i0 (annals_fig.py l.32-37).
+
+**2. Unit strings.**
+- **Trellis:** `UnitOccurrenceOrientation` is a relation on an occurrence (q, i, side), not on a circle.
+  `UnitOccurrenceOrientationUnique` gives existence and uniqueness.
+- **Ours:** we have no per-circle rule.
+  - `annals_odo.py` glues the six subodometers directly and never builds strings.
+  - `annals_strings_sym.py` and `annals_96sym.py` are chart-free identities.
+- **Witness** (`witness.py`, root (4,1+4i)):
+  - our string steps give a diagonal in E_+ for the U_0 string ((0,1), then (1,1));
+  - they give E_- for the U_i string ((1,-1), then (0,-1));
+  - the other diagonal would pass through the sibling's square.
+  - Since the v's do not depend on z, the same circle (1,1+2i) plays U_0 in another root, so a per-circle rule fails.
+    That half is inferred, not run.
+- **Consequence:** REPORT 9.5(a) cites "8.1 concatenation, planar lemma [cited]". As a pure planar lemma this is wrong
+  for c_i = 1, because unit tiles form a square grid and the triangulating chart must be chosen per occurrence.
+  - Row 15 should cite `BoundaryStringConcatenation` (its `horientation` hypotheses) together with
+    `UnitOccurrenceOrientationUnique`.
+  - Row 15 is not blocking, and existence for all c is Trellis's `BandPeriodicOdometer` anyway (item 4).
+
+**3. Base a-vectors.**
+- **Same base and indices.** Our `annals_odo.py` base ((1,1+2z),(1,1+2z+2i),(0,1),(0,-1)) is literally Trellis's `q 0..3`.
+- **The values are exact negatives:**
+  - ours: v21 = 1, v32 = 0, v13 = -1; a21 = 1+z+i, a32 = -1, a13 = -z-i;
+  - Trellis: v(q2,q1) = -1, v(q3,q2) = 0, v(q1,q3) = 1; a = -1-z-i, 1, z+i.
+- **The negation propagates:** our quadruple moves are exactly Trellis's `rotate` and `successor`, and the recursions and
+  reversal rule are the same linear maps, so the sign flip holds on every quadruple.
+- **Effect on what we use:**
+  - a = A_C v: linear, so it still holds.
+  - Lemma 5.1(d) and the determinant: quadratic, so unchanged.
+  - Lambda_C: unchanged.
+  - Def. 9.3 base Im z: independent of v.
+  - Centroid and slope offsets ±½(v - iv), ±½(a + ia): they flip together, which swaps the labels T_i^+ and T_i^-. The
+    labels are existential in `TileOdometer.decompose`.
+- **No statement of ours changes.**
+
+**4. TileOdometer transfer.**
+- **Uniqueness** (`TileOdometerTranslationUniqueness`, verbatim core): for `0 < C.1`, two `TileOdometer C` pairs (T, h)
+  and (U, g) give a unique u with T.cells = (U + u).cells and h(x) = g(x - u) + affine on the domain.
+- **Our h_0 against `TileOdometer (q 0) T_0 h_0`** (dictionary: piece i ↔ our idx i+1; `S i true` ↔ our (i+1, −)):
+  - unit clause: our `unit_quad` is `CurvatureOneOdometer z`;
+  - cells, footprint, and equal values: by construction and gluing;
+  - centroid, line-point and slope clauses: `tocheck.py`, **0 failures over 4,024 circles (one vertical period), c ≤ 1500,
+    1,796 line pieces**.
+- **For all c:** we cite Trellis's canonical (T, h, g) from `BandPeriodicOdometer`, so the bridge's hypothesis forms
+  apply to it.
+- **Our g_C is a cross-check to 1500.** Lap is affine-invariant, so the web, 10.3 and 10.5 statements transfer to any g
+  that equals Trellis's g up to translation plus affine.
+- **Not written:** "same tile odometer + same Lambda-cocycle ⇒ same g up to affine". This is a short argument using
+  T_0 + Lambda covering Z² and `GlobalOdometerExtends`. It is needed only if we insist on our own g_C rather than
+  Trellis's.
+
+**What this changes for our chain (USES rows):**
+- **Row 13 (web):** closed in Lean (`L8Bridge.canonical_web`) for Trellis's g, every band circle.
+- **Row 12 (10.3 lower bound):** closed in Lean for k ∈ {2,3,4} (`L8Bridge.interior_lower_bound`). k ≥ 5 rests on
+  row 8.
+- **Prop. 4.3 f-form and Lemma 10.5:** in Lean.
+- **Caveat on all of the above:** "locally checked only" until a CI job builds Trellis.

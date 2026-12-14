@@ -1,0 +1,3 @@
+1 R+-T- == +v_ki: False  == -v_ki: True  == i*v_ik (Trellis): True | T- - R- == v_ji (Trellis): True | slope R+-T- == i? a: True
+2 R+-T- == +v_ki: True  == -v_ki: False  == i*v_ik (Trellis): True | T- - R- == v_ji (Trellis): True | slope R+-T- == i? a: True
+3 R+-T- == +v_ki: True  == -v_ki: False  == i*v_ik (Trellis): True | T- - R- == v_ji (Trellis): True | slope R+-T- == i? a: True
