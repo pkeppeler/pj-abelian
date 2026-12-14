@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 03:56Z (orchestrator rerun): 28800 x 43200 reproduced byte for byte; README images updated
+
+- Clean-copy rerun of L14's 28800 recipe (git archive d1a0d53; seed margin 576, env5 correction 0.6): burning test
+  PASS, 5.44e11 topplings, solver wall 8024 s plus 476 s seed, peak RSS 11.1 GB. The regenerated quarter file is
+  byte-identical to lines/L14/data/w28800_h43200.q.2bit.xz (cmp), and the cell-for-cell compare is True.
+- Cap 19625, pre-registered in L14 PREDICTIONS.md at 16:46Z on 13 Dec (e924a7a); L14's run started at 18:12Z
+  (results/seed_w28800_c.log), so this is a clean pre-registration. The older fitted h = 0.681425 predicts 19626.
+  One discriminating integer: consistent with the cubic, not by itself proof of it.
+- README: hero image now the 28800 x 43200 identity; new corner comparison (4800 vs 28800, same relative corner)
+  and a ten-frame zoom strip (each frame 1/lambda) in the Apollonian section; verified range, prediction record
+  (seven predictions, six exact) and the L14 row updated. 33600 is not in the README until its recheck and my
+  reproduction.
+
 ## 2026-12-14 03:19Z (L31 d5f3e51, 6eed236, 88e7952): H_thin supported by the first test, refuted by the pre-registered stronger one
 
 - First test (27 records, W 1000..2950): thin and one-patch 2, fat and one-patch 0/25. The two thin cases were a

@@ -3,7 +3,7 @@
 > **Disclaimer.** Hobby project by a non-mathematician. Nearly all the work, including every "referee" check,
 > was done by Claude (AI) sessions. Nothing here has been reviewed by a human expert.
 
-<img src="docs/img/hero.webp" alt="The identity of the sandpile group on a 4800 by 7200 grid: fractal lobes and cream triangles above and below a solid teal band across the middle" width="360" align="right">
+<img src="docs/img/hero.webp" alt="The identity of the sandpile group on a 28800 by 43200 grid: fractal lobes and cream triangles above and below a solid teal band across the middle" width="360" align="right">
 
 On a W × H grid with a sink around its edge, the identity element of the abelian sandpile group has a solid
 block of 2s at its centre. Stretch the grid and the block turns into a thin vertical pillar, pinches off, and
@@ -15,9 +15,10 @@ This repository derives it. The switch ratio is
 
   **2h = (τ² + 2τ − 1)/(τ² + 1) = 1.3627941399…**, the real root of **13x³ + 23x² − 21x − 47**,
 
-where τ = 1.7148059167 is the real root of 2t³ − t² − 3t − 2. Verified identities on grids up to 24000 × 36000
-agree with it. Of six cap predictions, five were exact and one (W = 13200) was off by one row; three of the six
-were committed only after their runs had started (details [below](#verified-widths-put-the-switch-at-136279)).
+where τ = 1.7148059167 is the real root of 2t³ − t² − 3t − 2. Verified identities on grids up to 28800 × 43200
+agree with it. Of seven cap predictions, six were exact and one (W = 13200) was off by one row; three of the seven
+were committed only after their runs had started. The W = 28800 prediction was committed before its run and is
+the first that tells the cubic apart from an older fitted value (details [below](#verified-widths-put-the-switch-at-136279)).
 
 **How solid this is.** The proof is not complete. It is conditional on an explicit trust base. Beyond the
 range checked by computer, both the upper and the lower bound rest on four statements in our re-proof of a cited
@@ -83,8 +84,9 @@ several statements proved this week ((SS), (LE), (DS), (DF-a), (M), (W2), the un
 being refereed. "Refereed" in this repository means checked by separate Claude sessions acting as referees; no
 human expert has reviewed any of it yet. The large-grid predictions test "closed form plus an empirical
 offset band", and pin h only to an interval of total width about 4·10⁻⁵, [0.681391, 0.681429] (the earlier
-fitted value 0.681425 predicts the same caps at 19200 and 24000); the pending W = 28800 run does separate
-them (19625 for the cubic, 19626 for 0.681425). The evidence for the exact value is the derivation, plus
+fitted value 0.681425 predicts the same caps at 19200 and 24000); the W = 28800 run separates
+them: its cap is 19625, as the cubic predicts, not 19626. That is one discriminating integer, consistent with the
+cubic but not by itself proof of it. The evidence for the exact value is the derivation, plus
 separately measured quantities that fit the same τ: β (L1's preferred fit 0.188932 ± 0.000038, pull −0.2;
 pulls range −1.8 to +1.5 across fits), τ from 43 large verified central squares (1.71473 ± 0.0002, given the
 pillar-regime relation), and the cap. An alternative β that the data exclude at 1.0 to 6.8σ came from an input
@@ -98,7 +100,7 @@ the exact switch row for every width, and the exact grid from equations rather t
 | | |
 |---|---|
 | Switch ratio, exact | **1.3627941399**, root of 13x³ + 23x² − 21x − 47 |
-| Switch ratio, measured | 1.36280 ± 0.00006 (L1's preferred fit, 25 widths ≥ 2000); caps at W = 19200 and 24000 predicted exactly, within an offset band that does not by itself single out the cubic |
+| Switch ratio, measured | 1.36280 ± 0.00006 (L1's preferred fit, 25 widths ≥ 2000); caps at W = 19200 and 24000 predicted exactly, within an offset band that does not by itself single out the cubic; at W = 28800 the pre-registered 19625 (cubic) came out, not 19626 (older fit) |
 | Switch height | **H = 2c + 3 = 2·cap + 1**, where c is the half-strip row defined below and cap = c + 1; proved in Lean from the definition of the identity, for every width |
 | Lean | over 800 theorems and lemmas plus 3513 generated certificate instances, standard axioms only, checked by CI. Scope: the seam algebra (with the seam laws as hypotheses), the switch-height theorem and certificate instances. The analytic core (links 3 to 5 below) is hand-written, not in Lean |
 | Square regime | central square side → 1 − 1/τ = 0.4168436 |
@@ -155,7 +157,7 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | One-point readout proved; an O(L)-accurate barrier at one axis point would give an O(1) window; the corner renormalisation is exact only on an O(1) core. The slope that fixes c sits in a 2.1-cell window around its continuum value at every measured width (200 to 4830); bounding it is equivalent to the one-point barrier, which current barriers miss because of residue cells (about 2.4% of every piece's area). Certified per width (exact rational LP duals at 600, 3001, 4800): no barrier made of one global quadratic plus a bounded periodic part gets closer than about 0.0086 L² at that point, so pieces with domains are unavoidable; the proved lower bound is also off by order L². Now: repairing the domain-glued barrier by the smallest admissible raise, to see whether the repair stays local. Running |
 | L31 | Exact c(W) in polylog(W) from the self-similar corner: a recursion for the defect-line crossings that fix c(W) | c = 2W + 2a1 + b1 proved from two local rules; one free integer per ladder level. Proved: no test of piece formulas plus Lap ≤ 3 on a contact set can pick c (the min of admissible pieces is admissible). Measured at W = 600 and 1000 among full-width strips: the smallest region found whose least-action fill fixes c is the whole top piece below the seam point, about 0.49 W² cells (an upper bound on how non-local c is, not a lower bound). Pinning that piece by its two contacts selects c correctly at W = 600 and 1000, and at 3001 once one more identity is used; this reduces the top step of the recursion to fixing two integers of the next piece (Y0's block end and defect row) from its own contacts. Those two contacts give the right c in 64% of widths from 3 to 2964 and keep the true answer among the survivors in 97%. L30 then proved that the second contact carries no extra information, so everything hinges on one slope of that piece, which is set by the piece below it. Combining both sides of the board picks exactly the right c in 90% of widths where the pieces could be read off, and 85% fully blind. That slope is a fixed sum of one integer per level of the ladder. Each level's integer is NOT fixed by local laws: with wall touching, both zero saddles and the rung imposed, every level still has many integer solutions on every width from 3 to 2964 (hundreds at depth, growing like W). The table of exact c(W) is now complete and contiguous for W = 3 to 2964. What pins c is least-ness itself: at W = 1000 two wrong candidates complete to fills that satisfy every local rule and lie above the true fill, and they are ruled out only because a region of the fill (the smallest found: 3,554 and 6,611 cells, about 150 to 200 cells across, so roughly W/7 to W/5) can still be lowered. An exact selection rule (complete each candidate, keep the least) is proved but costs about W² per candidate. Proved for all W (symbolically): at every deep level the local laws (wall touching, zero saddles at contacts, integrality, parity, ordering) admit about W/4 integer solutions, so no rule built from them determines c; global least-ness, the full inequality system and scaling laws are not ruled out. The corner's scaling ratio predicts each level's integer to within a few units at depth but is never exact. Open: how the lowerable region scales with W, in cells and in pieces, and whether a thin band around where it starts decides c, which would give a rule much faster than a full solve. Running |
 | L18 | Does each sub-patch's integer data follow from the two cusps it touches? No: exactly one free integer per sub-patch is left (the candidates lie on a line); kink geometry is fixed by the sub-patch formulas | closed |
-| L14 | Seeded solver at larger sizes; 28800 × 43200 running (predicted cap 19625) | running |
+| L14 | Seeded solver at larger sizes | 28800 × 43200 verified, cap 19625 as pre-registered, reproduced independently from a clean copy; 33600 × 50400 solved by L14 (cap 22896 as pre-registered), independent recheck running |
 | L16 | Exact c(W) for every W from 1 to 3000 and 4779 to 4830 (certified table `lines/L16/cW.tsv`); pre-registered predictions all inside their ranges; window theorem reduced to one axis point | closed |
 | L21, L24-L27 | Re-proof of the Annals Laplacian lemma (10.3). Proved since the last update: (W2) at generic levels (L27), (PA_1) and the unit-circle step (two independent proofs, L23 and L27), the Ford continuation (L24 Lemma 10.5), and (N1) from the induction (P). The open part is one clause (T7) of the induction, consolidated by L21 into four certified statements: (R1), (R2) with its Ford end case (EF-4), the Diamond entry step, and the base cases. The Diamond entry step is now proved and refereed (L27, with a second proof of its transition table by L32). (EF-4) is written as a proof apart from one clause (L23, L27), awaiting referees. Owners now: (R1) L27, the third junction type of (R2) L21 and L32, the remaining (EF-4) clause L23, the Ford base case L24. (P) certified to curvature 1500 | running |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what; its issues log drove the corrections on this page | running |
@@ -271,10 +273,11 @@ widths (W = 500 gives 0.684), not a separate regime. Larger widths settle onto t
 
 Cap predictions and how they came out: 7360 (W = 10800) and 11449 (16800) exact; 8996 (13200), measured 8995,
 off by one row; 9813 (14400), 13084 (19200) and 16355 (24000) exact, but each of these three was committed
-after its run had started, so they are not clean pre-registrations. All
+after its run had started, so they are not clean pre-registrations; 19625 (28800) exact, committed about 1.5 hours
+before its run started. All
 use the closed form plus an empirical offset band fitted on earlier widths, and L16 later found the true
-offsets slightly wider than that band, so a miss by one is expected occasionally. The pending 28800 run
-(predicted 19625) is the first that separates the cubic from the older fitted value. Every stored identity
+offsets slightly wider than that band, so a miss by one is expected occasionally. The 28800 run is the
+first that separates the cubic from the older fitted value (0.681425 predicts 19626). Every stored identity
 was re-verified independently.
 
 ## A fast solver whose every answer is checked
@@ -300,7 +303,8 @@ three facts.
 | 4800 × 7200 | about 17 days (est.) | 10 min |
 | 7200 × 10800 | about 3 months (est.) | 21 min |
 
-A later continuum-seeded solver (line L14) reaches 24000 × 36000.
+A later continuum-seeded solver (line L14) reaches 28800 × 43200: 5.4·10¹¹ topplings and about 2.4 hours on one
+core. Regenerated from a clean copy of the repository, it matched the stored identity byte for byte.
 
 ## The pillar and the band never coexist
 
@@ -358,6 +362,18 @@ In this picture the transition is simple. The big cream region at the centre is 
 Every region of 2s is a circle of radius zero, a point where a unit circle touches a wall of the packing: the
 pillar is (0, 0), the band is (2, 0). At the critical ratio the centre's crease jumps from one tangency point
 of the same circle to the other.
+
+The picture does not change as the grid grows. The same corner of a six-times-wider grid shows the same
+pieces, only finer, and zooming into one corner by the corner ratio 1/λ ≈ 1.93 repeats the same
+shapes until single cells show.
+
+![The top-left corner, one eighth of the width, of the 4800 x 7200 and 28800 x 43200 identities](docs/img/corner-4800-vs-28800.png)
+*The top-left corner, one eighth of the width, of the 4800 × 7200 identity (left, one pixel per cell) and the
+28800 × 43200 identity (right, 6 × 6 cells per pixel). Generated by `analysis/figures/render_corner.py`.*
+
+![Ten successive zooms into the corner of the 28800 x 43200 identity](docs/img/zoom-28800.webp)
+*Successive zooms into the top-left corner of the 28800 × 43200 identity, each by 1/λ, from 7200 cells across
+down to 20. Generated by `analysis/figures/render_zoom.py`.*
 
 ## The derivation: the cap is one curve
 
