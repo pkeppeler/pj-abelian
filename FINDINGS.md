@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:32Z (orchestrator): my mistake; route (c) withdrawn
+- I sent L30 to the Pegden-Smart Thm 22 route without re-reading L16 NOTES 4.5 (50d3096). That note had
+  already worked the route out, and L30's brief says not to retry it. L30 refused and pointed this out.
+- What L16 4.5 already established:
+  - The setting fits: constant 3, zero exterior data.
+  - The translation gives O(n^{1-eps/8}) with (N2) and O(n^{1-eps/16}) without it.
+  - Eps-approximation route A fails for every eps > 0, given gamma < 1 (measured about 0.16 to 0.28).
+  - Route B needs three unproved inputs.
+  - Even if proved, the bound is vacuous at every computable size.
+- L30 adds only the sharper translation from its Theorem 6 (upper side unconditional), then pauses.
+
 ## 2026-12-14 15:31Z (L30 0555e1a, 9791fd4, merged): route (b) stops; the s0 ladder sum is an exact telescoping identity
 - Ordering: pre-registration eb4a29b 15:25:57Z, then the script-only commit 0555e1a 15:26:26Z, then the run.
 - Results: Q1 holds (a_k residual spreads 5.53, 5.76, 5.20, 3.55, 3.34 at k = 1..5); Q2 holds (s0 spread 1.98);
