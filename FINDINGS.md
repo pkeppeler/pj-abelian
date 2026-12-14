@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 06:51Z (L8 b76b579, merged; CI 49220907484 green on lines/L8 targets): uniqueness lemma; k >= 5 search
+
+- **Correction of L8's earlier note** (b556428): the "REPORT 10.x is missing" claim came from a stale copy of lines/L23/REPORT.md on L8's branch (593 lines vs 3,545 on integration). Item 2 is now AGREES: delta = +-v(U, C_i) chosen by role, per occurrence, as in Trellis. L8 now reads other lines' files from the integration branch and records the commit.
+- **Uniqueness lemma, in Lean** (TrellisBridge/Unique.lean: extension_unique, odometer_unique_affine, lap_eq_canonical, lower_bound_transfer; standard axioms). Compiled locally in the L8 session only, like the rest of the bridge; no CI until the Trellis workflow is approved. Content: any g that extends a Trellis TileOdometer and satisfies the Lambda_C cocycle equals Trellis's g up to translation plus affine, so it inherits row 13 (Lap = 1 on the web) and row 12 (10.3 lower bound) for k <= 4, c > 1.
+  - For our own g_C the premise "extends a TileOdometer" is checked to c = 1500 (tocheck, which I reproduced), not proved for all c. Citing Trellis's g directly avoids needing it.
+- **k >= 5 (row 8): still ours.** Search in TRELLIS_CHECK sec. 7.2:
+  - Trellis reduces interior points to three cases (P4120_T1_RootNormalization): Ford q > 1, Diamond k > 1, ordered general.
+  - Ford: proved in Trellis (P4120_T1_FordGeometry, multiplicity <= 4).
+  - Ordered general: partial. Cell-disjointness is there (P4339_T1_PrecursorSupportGeometry via BandPrototileCentroidUnique); missing a planar lemma (an interior footprint vertex has all 4 incident cells in the tile) and the assembly.
+  - Diamond: not found.
+
 ## 2026-12-14 06:01Z (orchestrator): rerun queue A stopped at its time limit; status of clean-copy reruns
 
 - Queue A (rr97 to rr115) finished; it was stopped by the 2 h background limit during rr116. Nothing in it is lost. Queue B (rr116 to rr120: L21 JC 2.54/2.55 gates, referee 27 mutants, L23 M79/M80 pdslope and fdid with mutants) finished: every real check IDENTICAL, every mutant killed (exit 1 / RESULT FAIL as expected); rr113 (c(W) at 3500), rr122 (L26 K = 1000) and r15_unitU 1500 are still to run.
