@@ -31,3 +31,11 @@ import L33Topology
 #print axioms L33.theta_faces
 #print axioms L33.theta_sectors_A
 #print axioms L33.theta_sectors_B
+-- C4 (Lemma G)
+#print axioms L33.PlaneGraph.crosscutChain
+#print axioms L33.LemmaGStep.step
+#print axioms L33.LemmaGInit.init
+#print axioms L33.nested_cover
+#print axioms L33.nested_disjoint
+#print axioms L33.LemmaG.side
+#print axioms L33.LemmaG.lemmaG

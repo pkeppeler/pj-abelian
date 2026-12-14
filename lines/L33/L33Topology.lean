@@ -9,3 +9,6 @@ import L33Topology.Radial
 import L33Topology.Sectors
 import L33Topology.ThreeSectors
 import L33Topology.LemmaGStep
+import L33Topology.Nested
+import L33Topology.LemmaGInit
+import L33Topology.LemmaG
