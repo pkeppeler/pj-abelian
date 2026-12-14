@@ -733,8 +733,11 @@ Remaining for C:
 - the walls: the bound `g3_ball_wall` (constant `99/35 ≥ 2√2`) and its consumers:
   - `cover_limit_wall`: Lemma T (iv) for the wall gaps `G_W`;
   - `wall_chain_diam`, `wall_chain_contacts`, `wall_concat_arc_chain`: wall chains in `concat_arc`;
-  - `CornerBall`.
-  Inputs: the wall `hstruct` (A.5's wall analogue) and A.6 (wall chains). See below;
+  - `CornerBall`;
+  - left wall (`G^L` gaps, `P_n` wall chains) by `swapH` transport: `cover_limit_wall_left` (centres
+    `swapH (w_a, 0)`, `swap_ball`) and `wall_concat_arc_chain_left` (arcs in `swapH '' whex`, diameters invariant
+    under the isometry, contacts through `swapH`'s continuity) (LeftWall.lean).
+  Inputs: the wall `hstruct` (A.5's wall analogue) and A.6 (wall chains), mirrored for the left wall. See below;
 - `lemmaG` `hYball`, `hPball`: **composed** (`CornerBall.lean`, `hYball_of_scaling`, `hPball_of_scaling`) from the
   scaling inputs A.7 and the structural input A.8 below.
 
@@ -803,16 +806,18 @@ Sizes are rough line estimates.
 | E `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`; `cover_limit` `hL`, `hR`, `hseam` | (a) | definitional once the graphs are built from one edge family (the A.5 package) | inside the A.5 package |
 | E `lemmaG` `hQ` | (a) | `filledHull_frontier_Q` already gives `Q`; `hQ` is the identification of the seven edges with `frontier Q` for concrete segments | ~40 |
 | E `lemmaT` `G.arc 1, 4, 6, 7` | (a) **covered** | already the conclusion of `concat_isArc` (Interface.lean) under the C1 hypotheses; nothing further to compose | — |
+| left-wall consumers (`G^L` gaps, `P_n` wall chains) | (a) **done** | `swapH` transport: `cover_limit_wall_left`, `wall_concat_arc_chain_left` (LeftWall.lean) | done |
 | `lemmaT` `G.arc 2, 3` (seam pieces simple) | (a) **done** | `isArc_graph` (GraphArc.lean): the graph of a function continuous on `[x₁, x₂]` is an arc; remaining input: Theorem 1 (the seam piece is such a graph) | done |
 
-Counts: (a) 13 rows, 5 of them done or covered; (b) 2 rows; (c) 3 rows; (d) 2 rows (A.4, and the A.5/A.6/A.8 modelling package).
+Counts: (a) 14 rows, 6 of them done or covered; (b) 2 rows; (c) 3 rows; (d) 2 rows (A.4, and the A.5/A.6/A.8 modelling package).
 
 Proposed order:
 1. Cheap (a) items now: (B1)'s strip form and `strip`; the positive-distance box lemma; the seam pieces simple (`G.arc 2, 3`); `hQ`; the A.2 ray orientation.
 2. A.7 and (E3) as soon as L8's closed form lands.
 3. The A.5/A.6/A.8 modelling package (one coherent construction; it also discharges the E bookkeeping).
 4. A.4 (outer triangles).
-5. (b): replay L11's certificates in Lean only if wanted; they are large.
+5. (b): replay L11's certificates in Lean only if wanted; they are large. Before scoping it, check what L8's
+   verified-checker track already covers (lines/L8/STATUS.md).
 
 Fully closed in Lean, given the inputs above:
 - (G3) on the P side, given A.3 and A.5 (`cover_limit_tau`);

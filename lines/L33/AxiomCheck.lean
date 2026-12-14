@@ -207,3 +207,6 @@ import L33Topology
 -- A.2 ray orientation from the corner cone
 #print axioms L33.cross_tangent_nonneg
 #print axioms L33.tangent_toward_apex
+-- left wall (swapH transport of the wall consumers)
+#print axioms L33.Wall.cover_limit_wall_left
+#print axioms L33.Wall.wall_concat_arc_chain_left
