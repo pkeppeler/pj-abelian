@@ -184,3 +184,8 @@ import L33Topology
 #print axioms L33.Wall.children_wz
 #print axioms L33.Wall.whex_close
 #print axioms L33.Wall.g3_ball_wall
+-- Lemma G Step 3 (corner balls) from the scaling inputs
+#print axioms L33.Corner.ball_of_scaling
+#print axioms L33.Corner.hYball_of_scaling
+#print axioms L33.Corner.swap_ball
+#print axioms L33.Corner.hPball_of_scaling

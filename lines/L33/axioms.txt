@@ -154,3 +154,7 @@
 'L33.Wall.children_wz' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.Wall.whex_close' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.Wall.g3_ball_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Corner.ball_of_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Corner.hYball_of_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Corner.swap_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Corner.hPball_of_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]

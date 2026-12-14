@@ -691,6 +691,16 @@ LPS's own proofs of A.1 and A.3 are incomplete; L12/L13 carry them (docs/citatio
     between `z_{x d_j}` and `z_{x d_{j+1}}`, a node of depth `≥ j` below `[x, y]`), and LPS Thm 7.1 (fills in their
     hexagons, A.3).
   - In Lean the chain's arcs are abstract paths, so this link is an input. The chain theorem is only as good as it.
+- A.7 (unit-interval scaling; to be matched with L8's Lean closed form, which L8 is building now). For the depth-`k`
+  unit interval (`n = -k`):
+  - seam increments `dX_k + dY_k ≤ C₀ λ^k` and seam point `|S(n) - O| ≤ C₀ λ^k`;
+  - wall `Dw_k ≤ C₀ λ^k` and wall point `|(w_n, 0) - O| ≤ C₀ λ^k`.
+  Sources: N 11.1 (E3) (`X(n) = X0 λ^k`, `Y ≤ Y0 μ^{k-1}`), L10 3.1 / 6.6, and the L8 closed form (L8's wall-law
+  witness `X_n = X0 λ^n`, `ℓ ≡ λ`, `I_n = τ X_n`). Once L8's theorem lands at its pin, this becomes a re-proof or
+  statement-matching task, not new geometry.
+- A.8 (structural, Lemma G Step 3): the step-`k` boundary curve lies in `closedBall O (C₀ λ^k)` (its wall segment
+  `[0, w]` and its seam from the corner) together with the unit interval's wall and seam hexagons (N 11.3 Step 3's
+  description of `∂R_n`, with A.3 and A.6 for the chains).
 - A.4 (ours): the parent-cusp separation, `theta_cusp` / `cusp_sectors` `s₁`, `s₂`. N 11.4 l. 949-951 argues it:
   each arc lies in its outer triangle, which has a side on `l_a`, and by strict convexity it meets `l_a` only at `z`.
   Only the strict convexity comes from LPS (Apollonian curves). Referee 3a's test E checks the conclusion
@@ -713,8 +723,8 @@ The chain rows `concat_arc` `hdiam`, `hp` are composed by `Frame.chain_diam`, `F
 Remaining for C:
 - the structural input `hstruct` (A.5 below);
 - the walls: **done** (`WallG3.lean`, `g3_ball_wall`, constant `99/35 ≥ 2√2`), see below;
-- `lemmaG` `hYball`, `hPball` (the Lemma G regions near the corner need the wall family and the (B1) scaling of unit
-  intervals). Not yet done.
+- `lemmaG` `hYball`, `hPball`: **composed** (`CornerBall.lean`, `hYball_of_scaling`, `hPball_of_scaling`) from the
+  scaling inputs A.7 and the structural input A.8 below.
 
 **A.5 (structural; construction of the curves).** `cover_limit_tau`'s `hstruct`: the gap curve `J_σ` lies in the
 union of the hexagons of `σ`'s subtree and `σ`'s seam rectangle. It holds because each edge of `G σ` is one of three
@@ -860,3 +870,20 @@ Witnesses:
 - The left wall is the `ξ ↔ η` mirror (N 11.1 (B1)). Its bound is the same statement in swapped coordinates (not
   written separately; `swapH` is an isometry).
 - No geometric hypotheses beyond `Valid root`, so no witness is needed.
+
+### Lemma G Step 3, corner balls (`CornerBall.lean`)
+
+- `Corner.ball_of_scaling`: a metric composition. If the curve lies in `closedBall O (C₀ ℓ^k)` plus hexagon families
+  within `(99/35) D k` of wall points and `(259/60) E k` of seam points, and all of these are `≤ C₀ ℓ^k` with
+  `0 ≤ ℓ < 1`, then the curve lies in `closedBall O ((1 + 259/60) C₀ ℓ^k)`, and the radii tend to `0`.
+- `hYball_of_scaling`: top wall (`g3_ball_wall`) and Y-side seam (`g3_ball_Y`). `hPball_of_scaling`: left wall as
+  the `swapH` image of the wall family (`swap_ball`; `swapH` is an isometry) and P-side seam (`g3_ball`). Their
+  conclusions are exactly `lemmaG`'s `hYball` / `hPball` and `hεY` / `hεP`.
+- Inputs: A.7 (scaling) and A.8 (structural).
+- (B1) wording: (B1) is exact algebra (L10 11.1, [proved]: `H(r)`'s offsets in the wall frame). Lean has the
+  equivalent containment (`wall_triangle` plus the box `[w_a, w_b] × [0, Dw]`). The `lemmaG_checks.py` line
+  "left-wall box bound true for n = -1..-11" is a numerical confirmation, not a proof step, and nothing here rests on
+  it.
+- Witness: the hypotheses are containments and scalar bounds. Take `R k = {O}` (in the small ball) with any valid
+  `wr`, `sr` scaled by `ℓ^k` (e.g. `w_a = 0`, `w_b = ℓ^k`, `X, Y` increments `ℓ^k/2`, positions `0`, `O = 0`,
+  `C₀ = 2`). For `lemmaG` itself, the real configuration with A.7 and A.8.
