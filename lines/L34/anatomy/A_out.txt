@@ -1,0 +1,48 @@
+exact relations, violations on W = 1..3800:
+   T(c) < R <= T(c+1): 0
+   R = T(c+1) - pdef: 0
+   MY = T(b) - ydef (b integer): 0
+   R + MY = g(xc): 0
+   0 <= ydef < b or (b=0): 0
+   pdef = 0 or b < pdef <= c: 0
+   c = min{n: T(n) >= R} - 1: 0
+pdef = 0 (R = T(c+1) exactly) at W = [1, 4, 10, 11, 17, 27, 64, 71, 240, 297, 312, 422, 545, 582, 655, 1006, 1239, 1537, 1559]
+pdef - b minimum over W>=3 with pdef>0: 1  count pdef = b+1: 15 (W>=200)
+increments of c on 2..3800: {1: 2587, 0: 1211, 2: 1}
+
+margins on 200..3800: R - T(c) = c + 1 - pdef; as a fraction of c+1 (= fractional part of triroot(R), to O(1/c)):
+   hist of (R - T(c))/(c+1), 20 bins on [0,1]: [173, 177, 202, 195, 199, 221, 252, 254, 274, 299, 233, 290, 327, 338, 156, 0, 0, 0, 0, 11]
+   max over pdef>0: 0.7227  (1 - beta/h = 0.7227);  values in (0.74, 1): 0;  exactly 1 (pdef = 0): 11
+
+R = (hL)^2/2 + r(W);  exactly 2R + 1/4 = (hL + s)^2 so r = hL*s + s^2/2 - 1/8, s = triroot(R) + 1/2 - hL
+   parity 0: r = 0.1649 L + -10.9 + resid; resid/L sd 0.0690, range [-0.203,0.155];  s mean 0.2290 sd 0.1018 range [-0.072,0.464]
+   parity 1: r = 0.2938 L + -11.7 + resid; resid/L sd 0.0691, range [-0.228,0.163];  s mean 0.4175 sd 0.1021 range [0.091,0.653]
+differences of R (200..3800):
+   R(W)-R(W-1): 1714 distinct values in 3600 terms; value/L in [0.122,0.877], sd 0.164
+   R(W)-R(W-2): 2273 distinct values in 3599 terms; value/L in [0.751,1.188], sd 0.110
+   R(W)-2R(W-1)+R(W-2): 1955 distinct values in 3599 terms; value/L in [-0.620,0.755], sd 0.310
+   R(W)-2R(W-2)+R(W-4): 1515 distinct values in 3597 terms; value/L in [-0.387,0.430], sd 0.194
+   MY(W)-MY(W-2): 1051 distinct values in 3599 terms; value/L in [-0.188,0.248], sd 0.110
+   for comparison: c(W)-c(W-1) takes 3 values; c(W)-c(W-2): 2 values
+   s(W)-s(W-1): sd 0.241 range [-0.502,0.606];  s(W)-s(W-2): sd 0.162 range [-0.260,0.381]
+
+s against the P1 phase x = ((hL - a_par + 1/2) mod 1) - 1/2  (a = 0.20 even, 0.01 odd):
+   parity 0, P1-correct widths: s = 0.3773 + (-0.3094) * x_after_step, resid sd 0.0434  (-beta/h = -0.2773)
+   parity 1, P1-correct widths: s = 0.5644 + (-0.3054) * x_after_step, resid sd 0.0447  (-beta/h = -0.2773)
+
+sum rule: Sigma = triroot(MY) + c + 1/2 - (h+beta)L   [exactly: s = triroot(R)+1/2-hL and t = triroot(MY)+1/2-beta L lie on the circle (hL+s)^2 + (beta L+t)^2 = L^2/2 + [W odd]/2; Sigma = t + delta]
+   parity 0: mean -1.5051 sd 0.1652; quantiles 0/0.5/2.5/50/97.5/99.5/100%: -2.372 -1.900 -1.810 -1.510 -1.178 -1.110 -0.866
+        W 200..1099: mean -1.4676 sd 0.1789 min -2.372 max -1.003
+        W 1100..1999: mean -1.5055 sd 0.1604 min -1.936 max -0.866
+        W 2000..2899: mean -1.5283 sd 0.1596 min -1.920 max -1.114
+        W 2900..3799: mean -1.5192 sd 0.1545 min -1.880 max -1.079
+   parity 1: mean -1.9983 sd 0.1687; quantiles 0/0.5/2.5/50/97.5/99.5/100%: -2.988 -2.408 -2.306 -2.002 -1.674 -1.547 -1.443
+        W 200..1099: mean -1.9520 sd 0.1754 min -2.825 max -1.483
+        W 1100..1999: mean -2.0100 sd 0.1788 min -2.988 max -1.539
+        W 2000..2899: mean -2.0169 sd 0.1568 min -2.390 max -1.443
+        W 2900..3799: mean -2.0142 sd 0.1537 min -2.422 max -1.622
+   variance of Sigma (parity means removed) explained by: [ydef>0] x parity: 0.004;  20 phi-bins x parity: 0.126;  20 psi-bins x parity: 0.028;  20 bins of {(h+beta)L} x parity: 0.224; 12x12 (phi,psi) bins x parity: 0.408 (in-sample, 288 cells)
+   leave-one-out 12-NN on the (phi,psi) torus, same parity: residual sd 0.1360 vs 0.1670  -> explained 0.336
+   parity 0: share with ydef > 0 by {(h+beta)L} in 10 bins: 0.09 0.34 0.68 0.89 1.00 0.98 0.86 0.58 0.35 0.13
+   parity 1: share with ydef > 0 by {(h+beta)L} in 10 bins: 0.96 0.87 0.58 0.31 0.12 0.11 0.35 0.67 0.89 0.97
+   ydef = 0 and pdef > 0 (1483 widths): Sigma = (b + c) + 1/2 - (h+beta)L exactly, b + c - floor((h+beta)L) in {(0, -1): 374, (1, -2): 745, (0, -2): 361, (1, -1): 3}

@@ -1,0 +1,107 @@
+# Independent check of L35's Lean layer (lines/L35): Steps A-C of the convergence argument (viscosity definitions,
+# Step A at this pin, convergence of the rescaled potentials, cap convergence). Built on TauCeti (Apache-2.0,
+# https://github.com/TauCetiProject/TauCeti) at the same pin as lines/L33, and on willmfeldman's
+# viscosity-solution-theory (Apache-2.0) with its aleksandrov-differentiability dependency, at the pins in
+# lines/L35/lake-manifest.json. No outside code is stored in this repository: lake fetches it at the pins on each
+# run. At our Mathlib pin one module of viscosity_solns needs a one-token signature fix; the guarded script
+# lines/L35/ci/patch_vst.sh applies it after the fetch (it checks the file's hash first, changes exactly one line,
+# and prints the diff).
+# Fails if:
+#  - TauCeti, Mathlib, viscosity_solns or AleksandrovDifferentiability resolve to anything other than the pins;
+#  - the viscosity_solns patch script fails (file not as expected, or not exactly one line changed);
+#  - lines/L35 fails to build;
+#  - a theorem listed in AxiomCheck.lean is not declared in L35Convergence/;
+#  - any listed theorem depends on sorry or on an axiom outside propext, Classical.choice, Quot.sound
+#    (the check is transitive, so it covers every TauCeti and Mathlib lemma the theorems use);
+#  - an escape hatch (sorry, axiom declaration, native_decide, implemented_by, unsafe, ofReduceBool) appears in
+#    the L35 sources.
+name: Lean L35 convergence
+
+on:
+  push:
+    # Only the integration branch and L35's own branch: other line branches pick up these files when they
+    # merge the integration branch, and must not each start a build.
+    branches: ["claude/sleepy-newton-ik980m", "claude/line-L35-convergence"]
+    # Markdown-only changes (STATUS, NOTES) do not start a build: with cancel-in-progress, a docs push would
+    # otherwise cancel the Lean build of the commit before it.
+    paths: ["lines/L35/**", "!lines/L35/**/*.md", ".github/workflows/lean-l35.yml", ".github/scripts/lean_axiom_check.sh"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch supersedes a running check.
+concurrency:
+  group: lean-l35-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TAUCETI_PIN: 36c3a6a1a733119b5df3dc6028e26d69ecca6a8c
+  MATHLIB_PIN: a7bad5ae42e320dcf36ebf887120108d5239c727
+  VST_PIN: e34fe7ee502d572c7d2933209c46212e4652af89
+  ALEK_PIN: 058378f1033dfd842b52b611497996fc92b28a2f
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+        working-directory: lines/L35
+    steps:
+      - uses: actions/checkout@v4
+
+      # Names are compared on their last component, since sources use namespaces (`namespace L35`; the Step A
+      # port keeps L8's `namespace SandpileL8...`). A listed name that does not exist at all
+      # also fails the axiom check below, because `#print axioms` cannot elaborate it.
+      - name: Every theorem in AxiomCheck.lean is declared
+        run: |
+          grep -hoE "^[[:space:]]*(private )?(theorem|lemma) [A-Za-z0-9_'.]+" $(find L35Convergence SandpileA -name '*.lean') \
+            | awk '{print $NF}' | sed 's/.*\.//' | sort -u > /tmp/declared.txt
+          grep -oE "#print axioms (L35|SandpileL8)\.[A-Za-z0-9_'.]+" AxiomCheck.lean | sed 's/.*\.//' | sort -u > /tmp/listed.txt
+          echo "declared: $(wc -l < /tmp/declared.txt), listed: $(wc -l < /tmp/listed.txt)"
+          missing=$(comm -13 /tmp/declared.txt /tmp/listed.txt)
+          if [ -n "$missing" ]; then echo "listed but not declared:"; echo "$missing"; exit 1; fi
+          [ -s /tmp/listed.txt ] || { echo "AxiomCheck.lean lists no theorems"; exit 1; }
+
+      - name: Escape-hatch scan (L35 sources, including the Step A library SandpileA)
+        run: |
+          if grep -nE "\bsorry\b|^[[:space:]]*axiom[[:space:]]|native_decide|implemented_by|\bunsafe\b|ofReduceBool" \
+               L35Convergence.lean SandpileA.lean $(find L35Convergence SandpileA -name '*.lean'); then
+            echo "escape hatch found in lines/L35"; exit 1
+          fi
+          echo "L35: no escape hatches"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch dependencies at the manifest pins
+        run: |
+          lake env true
+          t=$(git -C .lake/packages/TauCeti rev-parse HEAD)
+          m=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "TauCeti $t"; echo "mathlib $m"
+          [ "$t" = "$TAUCETI_PIN" ] || { echo "TauCeti is not at the pin"; exit 1; }
+          [ "$m" = "$MATHLIB_PIN" ] || { echo "Mathlib is not at TauCeti's pin"; exit 1; }
+          v=$(git -C .lake/packages/viscosity_solns rev-parse HEAD)
+          a=$(git -C .lake/packages/AleksandrovDifferentiability rev-parse HEAD)
+          echo "viscosity_solns $v"; echo "AleksandrovDifferentiability $a"
+          [ "$v" = "$VST_PIN" ] || { echo "viscosity_solns is not at the pin"; exit 1; }
+          [ "$a" = "$ALEK_PIN" ] || { echo "AleksandrovDifferentiability is not at the pin"; exit 1; }
+          diff .lake/packages/TauCeti/lean-toolchain lean-toolchain
+
+      - name: Apply the guarded viscosity_solns compatibility fix
+        run: bash ci/patch_vst.sh
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Build lines/L35
+        run: lake build
+
+      - name: Axiom check
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/lean_axiom_check.sh" AxiomCheck.lean

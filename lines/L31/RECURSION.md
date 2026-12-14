@@ -960,6 +960,81 @@ Step 1 conjecture S-web [conjecture; stated before any check]:
     non-Ford seam pieces with their own quadratics. Both are outside this time box.
 
 
+### 2.8c Piece-level refutation test (sec. 4 item 0; orchestrator's task). Test fixed here before any run.
+
+Question: can the minimality refutation of every above-truth candidate be certified by a removable set that is a
+union of whole piece domains?
+
+Candidates (u = the candidate's completion, exactly as axisfill/selectfill: the candidate's axis column from L16's
+pattern, the least fill of the left half by cstrip, mirrored):
+- W = 1000: the two above-truth top_step survivors (188, 0, 681) and (187, 0, 682). The truth is (189, 145, 681).
+- W = 600: top_step has a unique survivor there (the truth, (112, 0, 409)), so there is no above-truth survivor.
+  To make W = 600 non-vacuous, test the natural above-truth alternatives of the same kind as every wrong survivor in
+  the table: (b, 0, c') for b = 111, 110, 109, with c' = least n with T(n) >= R minus 1 (top_step's rule). A
+  candidate is included only if its completion PASSES (Lap <= 1 on the axis, mirror identity) and is >= v_inf
+  pointwise, i.e. it is above the truth and only minimality excludes it. Failing candidates are listed and
+  skipped.
+
+Piece domains (domains of v_inf's pieces, i.e. the truth's piece model, as in L29):
+- W = 600, model L29: the records of lines/L29/data/w600_owner.npz (L29 branch, commit 210cada). Domain = the
+  owned cells of one record. Quarter (row, col) maps to strip cell (y, x) = (row + 1, col + 1). The script asserts
+  this mapping by checking every record's exact formula against X(X - L) + v_inf on its owned cells. The right half
+  gets the mirror images as separate domains (x -> W + 1 - x).
+- W = 600 and 1000, model seg: L15/L29's exact segmentation (piececount.segment, minseed 40, period <= 12) of
+  v_inf's strip. Domain = one patch's owned cells, on the full strip.
+- In both models a domain is also tested at the finer grain of its 4-connected components ("components" variant).
+  Cells owned by no domain (residue, creases, small or long-period pieces) can never be in a union of domains.
+
+Removable (same test as sec. 2.7): A is removable from u iff u >= 1 on A and, for every cell of A,
+slack = 1 - Lap u >= the number of its 4-neighbours outside A. Removable sets are closed under union, so the
+largest removable union of domains is found by pruning at domain granularity:
+- start from all domains;
+- repeatedly drop every domain that contains a violating cell (u < 1, or slack < neighbours outside the current
+  union);
+- the fixpoint is the largest removable union of domains (possibly empty).
+- The cell-level largest removable set R (pruning by cells) is also reported, with how many domains it covers fully
+  and partly, and how many unowned cells it uses.
+
+Criterion, per candidate and model:
+- PASS iff the largest removable union of domains is nonempty. The answer is YES for a width iff every included
+  candidate passes in the stated model.
+- On a NO, report the smallest failing case: the candidate with the smallest R, its R (cells, rows x cols), and the
+  domains R cuts.
+- Expected outputs are fixed by the committed log. Script `piecerefute.py`, log logs/piecerefute.log.
+- Scope: two widths, these candidates, these two domain models. Neither answer proves a wall in general.
+
+Result: NO at both widths, in every model and at both grains [cert: exact integer completions and pruning;
+`piecerefute.py`, logs/piecerefute.log, about 1.5 min].
+- Inclusion:
+  - W = 600: (111, 0, 409) passes and is above the truth (it has the true c). (110, 0, 409) and (109, 0, 410) fail
+    the axis test and are not included.
+  - W = 1000: both survivors are included.
+  - The L29 mapping was checked exactly on 48046 quarter cells.
+- Largest removable union of whole domains: EMPTY for every included candidate, in model L29 (W = 600, 90 records
+  / 212 components) and in model seg (W = 600, 54 / 55; W = 1000, 133 / 163).
+- What the cell-level refutation R looks like:
+  - W = 600 (111, 0, 409): 2734 cells, rows 112..184, columns 263..338. It uses 2486 unowned cells (L29) and
+    cuts 2 domains (L29 record 2 and its mirror: U-Hessian (2, 1, 0), i.e. P0; 124 of its 3521 cells), with 0
+    domains whole.
+  - W = 1000 (188, 0, 681): 47560 cells, 21778 unowned, 3 domains whole, 26 cut.
+  - W = 1000 (187, 0, 682): 346532 cells, 87004 unowned, 40 domains whole (50 components), 30 cut.
+- Smallest failing case: W = 600, (111, 0, 409). Its refutation is mostly residue/crease cells that belong to no
+  piece domain, plus a 124-cell slice of P0 (and its mirror). No piece is removed whole.
+- Exploratory follow-up, not part of the fixed test (`piecerefute_extra.py`, logs/piecerefute_extra.log): even
+  when every unowned cell may join freely as its own singleton, the largest removable union is empty in model seg
+  at both widths. In model L29 at 600 it is 162 cells, all unowned (rows 112..171, columns 294..307 around the
+  axis), with 0 domain cells. So the refuting sets cut through pieces. They are not unions of whole pieces even
+  modulo the unowned residue.
+- Scope and reading:
+  - For these widths, candidates and v_inf piece models, minimality is not certified at piece granularity. The
+    refutation lives on the residue/crease cells and on partial slices of pieces. So the piece-level algorithm of
+    sec. 4 item 0, in this form (remove whole v_inf pieces), does not exist here.
+  - Not tested: domains taken from the CANDIDATE's own piece model (u's segmentation), or certificates with
+    lowered pieces (a piece replaced by a different quadratic rather than lowered by 1). Neither answer proves a
+    wall in general.
+  - No cost estimate is given, since the answer is no.
+
+
 ### 2.9 Closing summary of the L31 line (top step and recursion)
 
 What is established:

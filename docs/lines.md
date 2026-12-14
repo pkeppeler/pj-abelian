@@ -59,8 +59,12 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
 | R29 | session_01Vp5YgXgXhj9nG2h6Q2bHEv | claude/referee-29 | DONE (d9b2677, 2e5d7b7; referee_30 secs. 1-8): bridge FAITHFUL; transfer MISMATCH resolved by Own.lean; A2 FAITHFUL; paper.md band-packing wording fix sent to P1. Retired |
 | R30 | session_01Vp5YgULphdSmrXZApaWZYq | claude/referee-30 | DONE; follow-up cec5a20: theta_cusp vacuous (Lean proof), F1 open, F2 partly, F3 resolved |
-| L34 | session_01Vp5YgVKqCNbu7i9oWs3FQ2 | claude/wizardly-bohr-u8x2z6 | Solver scaling (separate project chat started by the user; writes lines/L34/). qid34.c = L14 qidc + built-in class certificate h == Lap(U0 + odometer), half the memory, indices to W ~107,000. Found c(3119) - c(3118) = 2. K7 eps test shelved (>= 100,000 core-hours). No GPU port. Plans 47,000 / 67,200 / ~94,200 on CPU, $100. Merged 7dd386a |
-| RV1 | session_01Vp5YgVtKoaQy5fgVQZYq3Y | claude/referee-v1-verifier | Referee started by L34: independent identity verifier written from lines/L34/VERIFIER_SPEC.md without reading the solver; report docs/referee_V1.md, code lines/L34/verifier/ |
+| R32 | session_01Vp5YgY8KE7iPeh7Zsu8cGC | claude/referee-32 | Started 2026-12-14 20:42Z: statement faithfulness and non-vacuity of the Lean analytic core. Part 1 L35 definitions (b872f84), Part 2 L37 C1(a) (ec004fc), Part 3 L36 ports (eecdcbf). Report docs/referee_32.md |
+| L34 | session_01Vp5YgVKqCNbu7i9oWs3FQ2 | claude/wizardly-bohr-u8x2z6 | Solver scaling (separate project chat started by the user; writes lines/L34/). qid34.c = L14 qidc + built-in class certificate h == Lap(U0 + odometer), half the memory, indices to W ~107,000. Found c(3119) - c(3118) = 2. K7 eps test shelved (>= 100,000 core-hours). No GPU port. Plans 47,000 / 67,200 / ~94,200 on CPU, $100. Merged 7dd386a; also owns the certified c(W) table extension 3800 -> 4800 (pre-registered, PREREG_table.md) and an anatomy of exceptions (3119 jump, L31's 176 undecided widths) |
+| RV1 | session_01Vp5YgVtKoaQy5fgVQZYq3Y | claude/referee-v1-verifier | REPORT IN (cb471e2, merged d7f1a84): verifier correct; 95,940 tests, 25/25 mutants caught, no disagreement with qid34 (1,500 small runs, 4800, 9600); 19200 pending. F1: (V, E) does not determine H when the middle is a band of 2s (W x H and W x (H-1) share the quarter), so records state W and H. Orchestrator: tests rerun 0 failures; stored 4800 identity PASS; full rerun incl. mutants in progress |
+| L35 | session_01Vp5YgWDM3fz8zi51UeEB23 | claude/line-L35-convergence | Lean: Steps B and C (convergence, cap convergence) and CIL Lemma 3.1 / Thm 3.2; owns the shared viscosity definitions. Launched 20:21Z, full-network env |
+| L36 | session_01Vp5YgXXTW26GG5zRcHpdER | claude/line-L36-identification | Lean: Step D (u = u*, top = h), on L33 topology and L35 definitions, LPS as named inputs until L37. Launched 20:21Z |
+| L37 | session_01Vp5YgY64ZLFZPXoYzzkkKC | claude/line-L37-lps | Lean: C1, the LPS GAFA results we cite (Thm 5.5, Prop 2.8, Defs 5.6-5.8, Thm 7.1, Sec 7.2, Thm 7.2) and Annals C1(a) via Trellis plus our (a2) repairs. Launched 20:21Z |
 | R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | DONE (c40b90b, 034a554, f8bc4b0, 5ac6d86 final): post-Diamond SLOPE [proved for all k >= 2]; parent-class patterns = LAP 14.10 parent class. Retired |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | DONE: FD-ID PASS (sec. 10), NIT 5 closed (11.1); 11.27 (c) CLOSED (sec. 11), NIT 6-7 closed (secs. 12-13, 9a8c8c9); unit parity = origin convention. Retired |
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | DONE (ae43e57): JC 2.54 F1-F9 closed, Cor. 2.54.1 PASS, 10 reruns identical, all mutants FAIL. Retired |
@@ -75,7 +79,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | PAUSED (210cada, PIECES.md sec. 6): exact at 300/600; 4800 certified counts; 7801 P2 failed, error grows with W; free input is piece geometry (versions, domains), no candidate law |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | PAUSED (9083f3c, WINDOW.md sec. 13): certified walls secs. 3, 6, 10, 11 + corner/ladder tests; proved Thm 6, Cor. 12.1; open: one global-minimality integer per level (L31 2.4c: no local law fixes it) |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | CLOSED (1e8cc9b, RECURSION 2.9): rule 1 pins c from level-1 data 1675/1851, 0 wrong; rule 2, level-1 column sum, seam sum all negative; open routes: web-free path or closed-form web terms along the seam. Standing by |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | CLOSED again 2026-12-14 after one scoped test (pre-registered 3090a20, result 97fde4e, RECURSION 2.8c): NO at W = 600 and 1000. Minimality refutations are never unions of whole piece domains; they cut pieces and use residue cells. Earlier: CLOSED (1e8cc9b, RECURSION 2.9) |
 
 ---
 
@@ -953,8 +957,13 @@ of the Annals paper, Lean v4.33.0) is already bridged by L8 (`lines/L8/TrellisBr
    - Defs. 5.6-5.8, Thm 7.1 and Sec. 7.2;
    - Thm 7.2 (the C^{1,1} extension; LPS give a one-sentence proof). For Thm 7.2, PROOF.md 4.4 and 4.6 have a
      self-contained route for exactly our use. Prefer that if it is smaller.
-3. **C1(a) from Annals:** (a1) existence through Trellis, at its pin, by statement matching to the bridge. (a2)
-   maximality: the published proof has a gap (FINDINGS; README "Proof steps in the cited Annals paper"). Formalize our
-   repairs (L13 Ford, `analysis/diamond_orch/DIAMOND.md`, the L20/L23 general repair) as far as they go, and say
-   exactly what remains.
+3. **C1(a) from Annals** (revised after L37's plan, 20:27Z): one named hypothesis `Annals_Thm_1_2`, restated over our
+   own types and matched by statement to Trellis's `BandOdometerTheorem`. Trellis proves its maximality clause
+   without the Prop. 4.3 Claim. C1a1 and C1a2 are then proved at our pin by porting the bridge's own proofs
+   (`lines/L8/TrellisBridge/A2.lean`, project code). The hand repairs (L13, DIAMOND, L20/L23) are not formalized:
+   they would be a weaker route to the same statement.
+4. **The C^{1,1} fill: formalize our Theorem F, not LPS Thm 7.2.** LPS prove the C^{1,1} claim in one sentence,
+   and no complete published proof exists (`docs/library/THM72_C11.md`). Our own refereed replacement is Theorem F,
+   `lines/L13/C11_extension.md` (referee 4). It fills each gap with a globally C^{1,1} function and uses the
+   convexity of cl R. Formalize Theorem F and its inputs (sec. 9 there). Lemma V (L36) uses it.
 Work in the order that unblocks L36 fastest. Report a size estimate per item after the first week of work.

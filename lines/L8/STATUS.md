@@ -39,10 +39,72 @@ hypotheses, so **the theorem says nothing if one of them is false**; (d) arbitra
 | `yStrictTheorem`, `lemmaYTheorem`, `cover` | (b) | antecedent `RealParam r q` (L10 Thm 4) holds at every node of every unit-interval tree (`unitRoot_real`, `node_real`; used by `nodeFacts`) |
 | `yAll_II`, `yAll_fills`, `l10_II`, `l10_fills`, `crossFamily_certs` | (a) | no hypotheses beyond the index ranges |
 | `fill_level` | (c) | `FillRed o F` (LPS Thm 7.1 + the fill reduction) for the actual LPS fills is not proved; it is consistent (`F = ∅` satisfies it), but if it fails for the real fills the theorem does not apply to them |
-| `crossFamily_contacts_YW`, `crossFamily_contacts0_YW` (L11 4.5) | (c) | open: `CrossHypPL` (P tree, left-wall tree, `pRight`, `lLeft`), `yAbove`, `wRootOff`. `yAbove` and `wRootOff` are statements about the concrete Lean Y and wall trees; if either is false the theorem is vacuous. `yTree`, `wTree`, `wBelow`, `wRoot_h`, `wInRoot` are proved (b) |
-| seam: `law_param`, `node_equation`, `tree_unique`, `wall_recursion`, `levels_eq_lam`, `IX_eq_tau`, `switch_ratio_of_walls`, `switch_ratio_of_seam`, `centre_closure`, `centre_wall` | (c) | hypotheses are the seam / wall laws and centre conditions (Phase C table); that the τ-model satisfies them is not proved in Lean |
+| `crossFamily_contacts_all n` (L11 4.5, every `n`) | (c) | open: only `pTree` and `pRight`, both about the seam-P contact set `CP`, which is still an arbitrary set here (no Lean P tree yet). They are consistent (`CP = ∅` meets both), so the theorem is not vacuous; it says nothing about the real P contacts until the P tree is in Lean. Everything else (`yTree`, `wTree`, `wBelow`, `wRoot_h`, `wInRoot`, `yAbove`, `lTree`, `lLeft`, `wRootOff`) is proved for the Lean trees |
+| seam centre: `switch_ratio_of_seam`, `centre_closure` | (b) | the construction meets every hypothesis: `IX0_eq`, `IY0_eq`, `centre_conditions`; composed with no hypotheses in `switch_ratio_of_construction` (unit-interval moments are the closed forms by definition, see the feasibility note) |
+| `tree_unique` | (b) | `t ≡ tau` satisfies `t = F(t_L, t_R)`, `t ≥ 1` (`F_tau`) |
+| interval law: `law_param`, `tree_of_intervals` | (b) | the closed form (`A1c`, `Vc`, `σc`) meets every hypothesis on the whole Calkin-Wilf tree: `law_c`, `hm1_c`, `hm2_c`; applied: `law_param_applies` (`t = τ`), `tree_of_intervals_applies` (`SeamWitness.lean`) |
+| node law: `node_equation` | (b) | `node_equation_hyps` (`tL = tR = τ`, `σ = σc r`); applied: `node_equation_applies` |
+| wall laws: `wall_recursion`, `levels_eq_lam`, `IX_eq_tau` | (b) | `X_n = X0 λ^n`, `ell ≡ λ`, `I_n = τ X_n`, `J_n = (I_n² - X_n²)/2` meet all six hypotheses (`wall_hyps`, from `a1W_lam`, `a2W_lam`); applied: `wall_applies` |
+| `switch_ratio_of_walls`, `cross_wall_IY`, `mu_of_cross` | (b) | all hypotheses discharged for the closed form: `switch_ratio_of_walls_applies`, `cross_wall_IY_applies`, `mu_of_cross_applies` |
+| `centre_wall` | (b) | `centre_wall_applies` (`R = (h² - 1/4)/2`, from `h_sq_add_beta_sq`) |
+| wall rows for the construction's own sums | (b) | `IXs n`, `JXs n` = infinite sums of the construction's unit-interval integrals of `X`, `X²` meet all `wall_recursion` hypotheses, wall law included (`wall_sums_hyps`); applied: `wall_sums_applies` (`I_X(-n) = τ X(-n)`, every `n`) (`WallSums.lean`) |
+| all seam rows above, in the strong sense "the τ-model's moments are integrals of an actual curve" | (c) | input E1 (the closed-form unit-interval moments are definitions; see the feasibility note) |
 | `L28Certs` | (d) | `c : ℕ → ℤ` arbitrary; satisfiable by the tabulated function (`L28CERTS.md`) |
 | Trellis bridge (`TrellisBridge/`) | see `TRELLIS_CHECK.md` sec. 8.3 | undischarged hypotheses are listed there |
+
+## Feasibility note: moving the seam row of the non-vacuity table to (b)
+
+**What the seam theorems are.** Every Phase C seam theorem is a uniqueness (rigidity) statement over *candidate*
+data: arbitrary reals `A1, V` per interval (`law_param`), arbitrary `tL, tR, σ` (`node_equation`), an arbitrary tree
+function `t` (`tree_unique`), arbitrary sequences `X, I, J, ell` (`wall_recursion` and its corollaries). None is a
+statement about one explicit object. So "(b)" has two separate meanings, and they have very different costs:
+* **W (witness):** plug in the τ-model's closed-form values and prove the hypotheses. This makes each theorem
+  non-vacuous and shows the τ-model is a solution. It does not show the values are the integrals of an actual curve.
+* **E (meaning):** the closed-form values are the moments/integrals of the explicit limit seam. This is one input
+  shared by every row: L10 sec. 2.0's Riemann-sum limit (`Construction.lean` and `YFaithL10.lean` call it E1). Today
+  the unit-interval moments are *definitions* (`unitIntX`, `unitIntY`, `FD`'s `I`), with mediant additivity proved
+  (`tree_of_intervals`, `integral_consistent`).
+* Neither W nor E says the *sandpile's* seam obeys the laws. That is the physics input of the headline result, outside
+  Lean in any form; the uniqueness theorems are exactly what turns it into the value of the ratio.
+
+Ranked by cost (W unless stated):
+
+| law / hypothesis (theorems) | reduces to, for the closed form | already in L8 | cost |
+|---|---|---|---|
+| centre conditions (`centre_closure`, `switch_ratio_of_seam`) | geometric series + Q(τ) identity | **done**: `IX0_eq`, `IY0_eq`, `centre_conditions`, `switch_ratio_of_construction` | 0 |
+| tree fixed point (`tree_unique`) | `F(τ, τ) = τ`, Q(τ) | **done**: `F_tau` | 0 |
+| interval law (H1) (`law_param`, `tree_of_intervals`) | `A1 = τ/(τ+r)`, `V = r(τ²-1)/(2(τ+r)²)`: rational identity in `r, τ` (no cubic) plus the ranges | `child_L`, `child_R`, `sigma_closed` | < 1 h |
+| node law (`node_equation`) | parent law at `tL = tR = τ`, `σ = sX(r, τ)`: rational identity in `r`, uses the cubic | `sigma_closed` (same `linear_combination`), `sX_tau` | 1-2 h |
+| wall laws (`wall_recursion`, `levels_eq_lam`, `IX_eq_tau`) | witness `X_n = X0 λ^n`, `ell ≡ λ`, `I_n = τ X_n`, `J_n = (I_n² - X_n²)/2`; `hI` ⇔ `a1W(λ) = τ(1-λ)`, `hJ` ⇔ a quadratic identity in Q(τ) | `psi_lam`, `wall_key`, `GW`, `lam_mul_K`, `lam_ratio_eq` | 2-3 h |
+| cross wall, Y mode (`cross_wall_IY`, `mu_of_cross`, `switch_ratio_of_walls`) | `I_Y = Y/τ`, `Y_{n+1} = μ Y_n`: Q(τ) identities | `mu_mul`, `mu_ratio_eq`, `IY0_eq` | 1-2 h |
+| `centre_wall` | `R := (Ixi² - 1/4)/2` with the construction's values; second law ⇔ `h² + β² = 1/2` | `h_sq_add_beta_sq` | < 1 h |
+| **E for the wall rows**: `I_n`, `J_n` as `tsum`s of the construction's unit-interval integrals for all `n`, and `hI`, `hJ`, `hwall` for them | geometric series in λ, μ (exact) | `IX0` (`n = 0` only), `unitIntX`, `unitIntY` | 0.5-1 day |
+| **E itself** (E1): closed-form unit-interval moments = integrals of the limit profile | analytic: a continuous seam as the limit of the Farey tree (uniform convergence from `node_bounds`), Riemann sums over the tree, `intervalIntegral` | `node_bounds` (`κ^d` increments), `seam_tau`, `children_add`, `FD`/`fdNode` | 1-2 weeks; Mathlib has the integrals, not the self-similar curve |
+
+Conclusion: all W items together are about one day (mostly Q(τ) and rational identities, the same kind as
+`sigma_closed`), after which every seam row is (b) in the witness sense. E is the one analytic gap, shared by all rows.
+
+**W done (`SeamWitness.lean`, default target):** every row above except E. Two identities needed the cubic
+(`hm2_c`: the numerator is `r τ (r+1)(τ+1)(rτ+r+τ)² · (2τ³-τ²-3τ-2)`; `a2W_lam`: `-τ(τ+1)(2τ³-τ²-3τ-2)`); the rest
+are rational identities. `hm2_c` is checked by the reflective checker (`hm2_chk`: with `r = w/(1-w)` the reified
+difference has numerator exactly 0 in `Z[σ][w]`; mutant `hm2_mut`), because a `field_simp; ring` proof peaked at about
+13 GB and killed a CI runner. Build cost now about 15 s.
+
+**E for the wall rows done (`WallSums.lean`):** `unitIntX2` (unit-interval integral of `X²`, same closed-form status as
+`unitIntX`), `IXs n`, `JXs n` as `tsum`s for every `n` (`IXs_zero : IXs 0 = IX0`), closed forms `IXs_closed`,
+`JXs_closed`, and `wall_sums_hyps` / `wall_sums_applies`. What remains of E is E1 itself (closed-form unit-interval
+moments = integrals of the limit profile).
+
+**Lower priority, the L11 4.5 (c) items:**
+* `yAbove` (Y contacts of `I_n` have `η ≥ Dw_(m-1)`): all Y contacts are in the root container hull (`zc_desc`,
+  `Uset_sub_hull`), so this is 8 vertex signs of `YP e`, or the exact identity `S_η(m) = Dw_(m-1)` plus the bottom edge;
+  kernel-checkable like `XFamCert`. A few hours.
+* `wRootOff`: the root contact of the wall node `[m-1, m]` equals the Y root contact of `I_(n+1)`, and L8's `yAll_II`
+  already says contacts of different intervals differ. It needs the two normalisations (`n`, `n+1`) put in one frame
+  (`zcY_unitRoot`, `oN`) and the identity `wC (rtW' e) =` that contact. About half a day.
+* `CrossHypPL`: left wall = coordinate swap of the top wall, so `lTree`, `lLeft` reuse `XFamW` (hours). `pTree`,
+  `pRight` need the P-side tree with Minkowski containers and a Lemma WZ analogue for the X and Y pentagons
+  (`pside_proof.py`, `alphaP_proof.py`, about the size of `CertPilot`) plus a hull-of-Minkowski-sum lemma: 1-3 days.
 
 ## Phase A (`SandpileL8/Algebra.lean`): unconditional, all proved
 
@@ -529,11 +591,13 @@ convex hulls of their vertex lists (they contain the fan unions `U`). **hyp** fi
 |---|---|---|
 | `yTree` | every Y contact is the root contact or lies in a child container's hull | **proved** for L8's Y tree, `yTree_holds` (`XFamY.lean`) |
 | `wTree` | every top-wall contact is the root contact (`= zYe e`) or lies in a child container's hull | **proved**, `wTree_holds` (`XFamW.lean`) |
-| `pTree`, `lTree` | every P / left-wall contact is the node's root contact or lies in one of its two child containers | `alphaP_proof.py`, `wall_hex_proof.py` |
-| `yAbove` | Y contacts of `I_n` have `η ≥ Dw_(m-1)` | 4.3, `alpha_proof.py` |
+| `lTree` | every left-wall contact is the root contact (`= zPe e`) or in a child container hull | **proved**, `lTree_holds` (`XFamL.lean`) |
+| `pTree` | every P contact is the node's root contact or lies in one of its two child containers | open: `alphaP_proof.py`, `pside_proof.py` |
+| `yAbove` | Y contacts of `I_n` have `η ≥ Dw_(m-1)` | **proved**, `yAbove_holds` (`XFamA.lean`) |
 | `wRoot_h`, `wBelow` | the root contact `wr` of `[m-1, m]` has height `Dw_(m-1)`; non-root ones are at most their child container's height | **proved**, `wBelow_holds` (`XFamW.lean`) |
-| `wRootOff` | `wr` is not a Y contact of `I_n` | `alpha_proof.py` + `yunit_contacts.py` (L8: `zc_cone`, `crossU` for the second half) |
-| `pRight`, `lLeft` | P contacts have `ξ ≥ S_ξ(m)`, left-wall contacts of `[m-1, m]` have `ξ ≤ Dv_(m-1)` | 4.3, `alphaP_proof.py` |
+| `wRootOff` | `wr` is not a Y contact of `I_n` | **proved**, `wRootOff_holds` (`XFamR.lean`) |
+| `lLeft` | left-wall contacts of `[m-1, m]` have `ξ ≤ Dv_(m-1)` | **proved**, `lLeft_holds` (`XFamL.lean`) |
+| `pRight` | P contacts have `ξ ≥ S_ξ(m)` | open: 4.3, `alphaP_proof.py` |
 | `yTree0` (`CrossHyp0`, `n = 0`) | non-root Y contacts in the children's `U` (L8's fans) | **proved**, `yTree0_holds` (`XFamY.lean`) |
 | `wInRoot` (`CrossHyp0`, `n = 0`) | top-wall contacts in the root wall hull | **proved**, `wInRoot_holds` (`XFamW.lean`) |
 
@@ -557,6 +621,17 @@ nesting (`childL_hull`, `childR_hull`) and `wc_desc` (every contact of a subtree
 in `e`, `wroot_chk`; mutant `wroot_mut`). **`crossFamily_contacts_YW`** (`n ≥ 1`) and **`crossFamily_contacts0_YW`**
 (`n = 0`): 4.5 for L8's Y tree and the Lean top-wall trees (`CWe`, `CWe'`); remaining hypotheses `CrossHypPL` (`pTree`,
 `lTree`, `pRight`, `lLeft`), `yAbove`, `wRootOff`.
+
+**`yAbove`, `lTree`, `lLeft`, `wRootOff` discharged (`XFamA.lean`, `XFamL.lean`, `XFamR.lean`, shard 0).**
+* `yAbove_holds`: all Y contacts are in `conv(YP e)` (`zc_in_YP`); every vertex of `YP e` has `η ≥ Dw_(m-1)` (8 kernel
+  checks per case, `above1_ok`, `above2_ok`; mutant `yAbove_mut`).
+* Left wall = top-wall tree swapped (`swap_hull`, root `rtL e`); `lroot_eq_zP`: its root contact is `zPe e` (identity
+  in `e`, `lroot_chk`, mutant `lroot_mut`); `lTree_holds`, `lLeft_holds` (from `wc_desc`, `wK_height`, `Dv_pos`).
+* `wRootOff_holds`: `wroot_next` (identity in `e`, `wnext_chk`, mutant `wnext_mut`) says the root contact of the wall
+  node `[m-1, m]` is `λ ·` the Y root contact of `I_(n+1)` in its normalisation (`e ↦ e/τ²`, `eN_succ`). With the
+  placement `o₀ = S(-1)` both normalisations are the absolute frame scaled by `λ^(-n)` (`oN_scale`, `zc_rootN`), so it
+  is L8's `zcY (rootN o₀ (n+1)) []`, which differs from every contact of `I_n` by `yAll_II`.
+* **`crossFamily_contacts_all n`**: 4.5 for every `n` with only `pTree`, `pRight` (about `CP`) as hypotheses.
 
 Proved inputs used: `topWall_side`, `topWall_m1_L`, `topWall_m1_R`, `LeftWallSide` (`leftWall_side1/2`), `wallStep`.
 

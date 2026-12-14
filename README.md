@@ -31,8 +31,10 @@ five kinds of support (details in [Proof status](#proof-status)):
 - **Machine-checked in Lean:**
   - the switch-height theorem;
   - the seam algebra, with the seam laws as hypotheses. These are uniqueness statements: if the laws hold, the
-    closed form follows. A Lean check that the closed form actually satisfies every law is in progress (L8), and
-    that the sandpile's own seam obeys the laws is part of the hand proof (link 5). L8's non-vacuity table
+    closed form follows. Lean also checks that the closed form satisfies every law (L8, `SeamWitness.lean`), with
+    one caveat. There, the closed form's unit-interval moments are definitions; that they are integrals of an
+    actual limit curve (input E1) is not yet in Lean. That the sandpile's own seam obeys the laws is part of the
+    hand proof (link 5). L8's non-vacuity table
     (`lines/L8/STATUS.md`) says, theorem by theorem, how each hypothesis list is known to be satisfiable;
   - the seam certificate instances and the cross-family contact checks;
   - the proofs of the cited results of Levine, Pegden and Smart's Annals paper, as they are stated in the authors'
@@ -186,6 +188,9 @@ Each line is a separate cloud session with its own branch; briefs are in `docs/l
 | L30 | A window theorem \|c(W) − h(W+1)\| ≤ C (or O(log W)) for all W, via explicit integer barriers | Paused (`lines/L30/WINDOW.md` sec. 13). Proved: one-point readout lemmas, and an upper bound on c from any pointwise potential error that needs no extra hypothesis. Certified dead ends: barriers without domains (exact LP duals at 600, 3001, 4800); the explicit fallback filler plus least-action repair (off by order L² at the axis, W = 600); corner renormalisation (mismatch grows like L^1.6); the level-by-level ladder sum (an exact telescoping identity, nothing to contract). Every route reduces to one integer per corner level that only global minimality fixes; L31 proved that no local law does. Key results reproduced from a clean copy |
 | L14 | Seeded solver at larger sizes | 28800 × 43200 (cap 19625) and 33600 × 50400 (cap 22896), both as pre-registered, both reproduced independently from a clean copy, byte for byte. The 33600 file is stored in two parts (`lines/L14/data/README.md`) |
 | L33 | Lean: the topology of the tiling assembly (Lemmas T and G) on the TauCeti library | Proved in Lean from named hypotheses: the theta-curve and sector lemmas, Lemma T (i)-(iv), Lemma G, the placement steps, the 11.4 corner sector, the fill-placement step (both cusp patterns), patch closures, and the (G3) diameter bounds (seam P and Y sides, top wall, corner balls). 164 top theorems, standard axioms, CI-checked. Referee R30: faithful (three steps by alternative routes, judged valid), every theorem has satisfiable hypotheses. Hand inputs and a discharge plan in its STATUS |
+| L35 | Lean: links 3 and 4 (our convergence and cap-convergence proof, with the two Crandall-Ishii-Lions results it cites) | Started 2026-12-14 |
+| L36 | Lean: link 5's analytic part (the built potential is the viscosity solution; top of the cap = h) | Started 2026-12-14 |
+| L37 | Lean: the Levine-Pegden-Smart results we cite (Apollonian curves, fills, the C^{1,1} extension; Annals maximality as one named hypothesis matched to Trellis's main theorem) | Started 2026-12-14 |
 | P1 | Paper draft (`docs/paper/`) that states exactly what is proved and on what | Running |
 | Librarian | Full-network session that finds and digests papers, code and formalizations (`docs/library/`) | Found the Lean formalizations now used: Trellis (the Annals results) and TauCeti (Jordan curve, crosscuts). For the analytic core, an outside Lean library covers viscosity-solution basics (semijets, Ishii's lemma, Jensen's lemma), but nothing formalizes the LPS Apollonian paper or Pegden-Smart convergence (`docs/library/FORMALIZATIONS.md`) |
 | L21, L23, L24 to L27 | Our own re-proof of the Annals lemmas 7.3 and 10.3 | No longer needed now that Trellis is cited. Being wound down with their current work committed; see [our own re-proof](#our-own-re-proof-of-the-annals-lemmas) |
@@ -197,7 +202,7 @@ Closed lines with lasting results:
   - no 2-automatic form with fewer than 166 states;
   - a two-torus cut-and-project form needs at least 28 pieces;
   - the ladder data are not residue-class Beatty.
-- **L31:** c = 2W + 2a₁ + b₁ is proved from two local rules, with one free integer per ladder level. The local laws provably leave about W/4 integer solutions at each deep level, so no rule built from them alone decides c. A rule from level-1 data picks c in 1675 of 1851 widths, with 0 wrong.
+- **L31:** c = 2W + 2a₁ + b₁ is proved from two local rules, with one free integer per ladder level. The local laws provably leave about W/4 integer solutions at each deep level, so no rule built from them alone decides c. A rule from level-1 data picks c in 1675 of 1851 widths, with 0 wrong. A pre-registered test (W = 600 and 1000) found that wrong candidates are never ruled out by removing whole pieces: every refutation cuts through pieces and uses leftover crease cells. So a piece-by-piece algorithm for c(W), in that form, does not exist at those widths.
 - **L18:** each sub-patch's integer data are fixed by the two cusps it touches, up to exactly one free integer.
 
 Referees R4 to R29 were separate Claude sessions; their reports are in `docs/referee_*.md`.
@@ -212,7 +217,7 @@ blind spots with the sessions that wrote the proofs, so this is not a substitute
 
 | Link | Statement | Status |
 |---|---|---|
-| 1 | Local laws on the seam give the closed form (Farey shape uniqueness, corner ratio λ, centre closure, the cubic) | **Lean**; the seam laws are hypotheses there (a uniqueness statement; the Lean check that the closed form satisfies them is in progress) |
+| 1 | Local laws on the seam give the closed form (Farey shape uniqueness, corner ratio λ, centre closure, the cubic) | **Lean**; the seam laws are hypotheses there (a uniqueness statement). Lean also shows the closed form satisfies them all (`SeamWitness.lean`), with its unit-interval moments as definitions (E1 open) |
 | 2 | Switch height = 2c + 3, for every width | **Lean**, from the definition of the identity, no hypotheses |
 | 3 | Rescaled potentials converge to the viscosity solution of D²u ∈ ∂Γ | proved, refereed twice |
 | 4 | cap/W converges to the continuum cap | proved, refereed twice |
@@ -624,8 +629,10 @@ Every outside effort we have found (other agent projects, solvers, papers, Lean 
     that patch boundary curves meet only at contacts. The (G3) diameter bounds are in Lean from named inputs;
     a plan for turning the remaining inputs into theorems is in `lines/L33/STATUS.md` ("Discharge plan").
   - The analytic core (links 3 to 5) needs viscosity-solution theory. Mathlib lacks it; an outside Lean library
-    covers the basics (`docs/library/FORMALIZATIONS.md` sec. 2), but the LPS Apollonian results and Pegden-Smart
-    convergence have no formalization anywhere we found. This is the larger gap.
+    covers the basics (`docs/library/FORMALIZATIONS.md` sec. 2). The LPS Apollonian results have no formalization
+    anywhere we found. This is the larger gap. Links 3 and 4 rest on our own convergence proof, which cites only
+    two results of Crandall, Ishii and Lions, not on Pegden and Smart's paper. Three lines started on 2026-12-14
+    to put all of it in Lean: L35 (links 3 and 4), L36 (link 5's analytic part) and L37 (the LPS results we cite).
   - The seam certificates keep moving into Lean through L8's verified checker.
 * **Exact finite-size structure** (lines L28-L31, L14, L16, L18): c(W) for every W, a window theorem, the exact
   grid from equations. What is known: c(W) is a monotone function of one integer on the centre column, set by
