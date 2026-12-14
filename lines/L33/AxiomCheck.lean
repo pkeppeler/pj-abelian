@@ -51,3 +51,8 @@ import L33Topology
 #print axioms L33.LemmaTIter.cover_limit
 #print axioms L33.LemmaTIter.cover_limit_closed
 #print axioms L33.LemmaTIter.cells_disjoint
+-- C3, cusp case (N 11.4, Y side parent-cusp)
+#print axioms L33.WinData.sectors
+#print axioms L33.exists_cuspData
+#print axioms L33.cusp_sectors
+#print axioms L33.theta_cusp

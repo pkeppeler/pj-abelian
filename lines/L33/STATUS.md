@@ -14,7 +14,7 @@ Build: `lake build` in this directory. Axioms: `lake env lean AxiomCheck.lean` (
 | tool: gluing arcs | `L33.injective_trans`, `injective_symm` (Arcs.lean) | proved |
 | C1: Lemma T (i) | `L33.concat_arc` (Concat.lean) | **proved** |
 | C2: Lemma T (ii)-(iii) | `L33.LemmaT.jordan_J`, `L33.LemmaT.lemmaT` (LemmaT.lean), tools `PlaneGraph.crosscut`, `meets_inside_of_local_sides` | **proved** |
-| C3: three C^1 arcs at a vertex | `L33.three_sectors`, `L33.theta_sectors_A`, `L33.theta_sectors_B` (ThreeSectors.lean; core in Sectors.lean, Radial.lean) | **proved** |
+| C3: three C^1 arcs at a vertex | distinct rays: `L33.three_sectors`, `L33.theta_sectors_A`, `L33.theta_sectors_B` (ThreeSectors.lean; core in Sectors.lean, Radial.lean). Parent-cusp case (two arcs on one ray): `L33.cusp_sectors`, `L33.theta_cusp` (CuspSectors.lean) | **proved** (both cases) |
 | C4: Lemma G | `L33.LemmaG.lemmaG` (LemmaG.lean); parts `LemmaGInit.init`, `LemmaGStep.step`, `LemmaG.side`, `nested_cover`, `nested_disjoint` | **proved** |
 
 Definitions: `L33.inside K := filledHull K \ K` (HOL Light's `inside` for compact `K`: the union of the bounded
@@ -94,7 +94,10 @@ Conclusion: `A` meets the inside of `J`. The proof uses `local_sides`: the two l
 ## C3. Three C¹ arcs at a vertex of a theta-curve, NOTES sec. 11.4
 
 NOTES 11.4: "if three arcs leave a vertex of a theta-curve with distinct tangent rays, the three faces near the vertex
-are the three sectors."
+are the three sectors." NOTES applies this at z_am on the P side, the top wall, and the Y side with equal signs. The
+Y-side parent-cusp case (N l. 947-958) has two arcs along the same ray `ρ_a`. It is covered separately: see "C3, cusp case"
+below. (Referee R30, docs/referee_31.md F1, found that an earlier version of this file claimed the cusp case
+under `theta_sectors_A/B`. That claim was wrong; it is corrected here.)
 
 | NOTES | Lean `L33.theta_sectors_A` / `_B` (ThreeSectors.lean) |
 |---|---|
@@ -114,6 +117,24 @@ Proof outline (Sectors.lean, Radial.lean):
 - Each arc touches the two faces it bounds (closure), and these faces must contain the rays of the two gaps next to
   it. Comparing arcs `0` and `1` gives the sector of gap `0` (`sector_zero`); relabelling cyclically (`rot`) gives the
   other two gaps.
+
+### C3, cusp case (N 11.4, Y side, Q crosses 1, l. 947-958)
+
+NOTES: "a's arcs of both fills leave z along the same ray ρ_a (a has a cusp). Tangent rays alone do not fix their order.
+But each arc lies in its outer triangle, which has a side on l_a, and by strict convexity it meets l_a only at z; so
+α₁(a) and α₂(a) lie in opposite open half-planes of l_a ..., which fixes the cyclic order."
+
+| NOTES | Lean `L33.theta_cusp` / `L33.cusp_sectors` (CuspSectors.lean) |
+|---|---|
+| α₁(a), α₂(a) leave z along the same ray ρ_a | `c₁, c₂` with `C1Start` and tangent vectors `v₁ = ‖v₁‖e^{iβ}`, `v₂ = ‖v₂‖e^{iβ}` (same angle) |
+| "lie in opposite open half-planes of l_a" | `s₁ : ∀ z ∈ range c₁, z ≠ a → 0 < Im((z-a)/v₁)`, `s₂ : ∀ z ∈ range c₂, z ≠ a → Im((z-a)/v₂) < 0` |
+| the third arc (A1 along -ρ_m, or m's fill arc along ρ_m) | `c` with tangent angle `β₃`, `β < β₃ < β + 2π` |
+| "fixes the cyclic order" and the faces near z | the common tangent ray lies in the cusp face (outside of `c₁ ∪ c₂` in `theta_cusp`); directions in `(β, β₃)` lie in the face between `c₁` and `c`; directions in `(β₃, β + 2π)` in the face between `c` and `c₂` |
+
+Proof: the sector core is generalised to open angular windows `(lo i, hi i)` that may touch (`WinData`). With the
+half-planes, the two cusp arcs have windows `(β - α, β)` and `(β, β + α)`, which meet at `β`. The common tangent ray
+is then off all arcs and serves as the reference ray of the thin cusp face. After that the combinatorics is the same
+as in the strict case (`WinData.sectors`). The strict case is the special case of windows `β i ± α`.
 
 How 11.4 uses it: the corner of fill(a, m, b) at `z` is a right-angle sector between the tangent rays, so a direction
 `φ` strictly inside it has `polar z t φ ∈ int fill(a, m, b)` for small `t`. That step is the geometric input (A)/(H-L'),
@@ -205,7 +226,8 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 |---|---|---|---|
 | theta hypotheses (`h₁ h₂ hc`, pairwise intersections `{a,b}`, `hin`) | "a vertex of a theta-curve" | the theta-curve at z_am in N 11.4: J_am with a's chain arc and A1, (G2c-side) | = |
 | `C1Start cᵢ vᵢ`, `vᵢ ≠ 0` | "C^1 arcs" with tangent rays | Apollonian arcs are C^1 with nonzero tangent (A), (H-L') rays N 9.1; chain arcs at z start with a fill arc | weaker (only right-C^1 at the vertex) |
-| ordered angles `β₁ < β₂ < β < β₁ + 2π` (or B) | "distinct tangent rays" | rays explicit in N 9.1 (Theorem 5) | = (every configuration of distinct rays has one of the two orders) |
+| ordered angles `β₁ < β₂ < β < β₁ + 2π` (or B) | "distinct tangent rays" | rays explicit in N 9.1 (Theorem 5) | = for distinct rays. The parent-cusp case (two equal rays) is **not** covered by these theorems; see `theta_cusp` |
+| `theta_cusp`, `cusp_sectors`: equal angles `β` for `c₁, c₂`; `s₁`, `s₂` (opposite open half-planes of the common tangent line) | parent-cusp case: "α₁(a) and α₂(a) lie in opposite open half-planes of l_a" | N 11.4 l. 950-953 (each arc in its outer triangle, which has a side on l_a; strict convexity); numerical check: referee 3a test E | = |
 | `three_sectors` only: `Fopen, Fdisj, Fmiss, Fcover, adj` | "the three faces" | proved for theta-curves by `theta_faces` | — (no hand counterpart; discharged in Lean) |
 
 ### `LemmaGInit.init` (C4, N 11.3 Steps 0, 1)
@@ -216,7 +238,7 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 | `G₀.meet`, `G₀.v_inj` | the cuts meet the boundary only at their endpoints | (E3), (B1), (B2), (beta3), (G2c-side)(2), N 11.1; L11 4.1, 4.3 | = (v_inj **added**, implicit) |
 | `hband` | "η = h is a cross-cut of Q" | elementary; "every piece region lies in {η < h}" (B1), (B2), (E3) | weaker (meets) |
 | `hseam` | (E3) "interior in int C" | (E3), N 11.1 | weaker (meets) |
-| `hY0`, `hP0` | Y_0, P_0 cut off "against the axis" | N 11.3 Step 2 start / Step 4; side placement (G2c-side)(2), (beta3) | weaker (meets) |
+| `hY0`, `hP0` | Y_0, P_0 cut off "against the axis" | N 11.3 Step 2 start / Step 4; side placement (G2c-side)(2), (beta3) | weaker (meets). Note (referee R30): on the Y side the placement of Y_0's chains uses 0 < ξ < 1/2 (the chains stay off the axis ξ = 1/2 except at S(0) and (1/2, 0)). (G2c-side)(2) states this for the P side and for the walls but leaves it implicit for the Y side |
 
 ### `LemmaGStep.step`, via `LemmaG.StepHyps` (C4, N 11.3 Step 2)
 
@@ -242,7 +264,7 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 |---|---|---|---|
 | `hG` (C2 hypotheses at every node) | (iii) at every node | as for `lemmaT` | = |
 | `hL`, `hR` | child gap boundaries are J_am, J_mb | definition of G(a,m), G(m,b) | **added** bookkeeping |
-| `hball`, `hε` | (G3) at depth d | N 7.4 (G3), 8.2 | weaker (any radii → 0) |
+| `hball`, `hε` | (G3) at depth d | N 7.4 (G3), 8.2, plus the derivation below | **stronger**: one radius `ε d` for all nodes of depth `d`, uniformly. NOTES states (G3) per node. Derived by hand below (referee R30 F2); not in Lean |
 | `hseam` (each gap curve meets the root seam S([a,b])) | S(a_σ) ∈ J_σ | definition of J_σ | **added** (implicit in NOTES) |
 
 ### Places where a hypothesis was added that NOTES does not state
@@ -257,3 +279,31 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 No Lean hypothesis is stronger than its hand counterpart. The "meets" placements (`hA1`, `hA2`, `hfillD`, `hband`,
 `hseam`, `hY0`, `hP0`, `ha`, `hb`, `hc`) are weaker than the NOTES "lies inside" claims; Lean derives the full
 placement from them.
+
+### Derivation of the uniform depth radius in `LemmaTIter.cover_limit` (referee R30, F2)
+
+`hball` asks for `J_σ ⊆ closedBall (c σ) (ε |σ|)` with `ε d → 0`, one radius for every node of depth `d`. This is
+stronger than NOTES' per-node (G3). It follows by hand:
+1. Width. A node of depth `d` below `[a, b] = [p/q, p'/q']` is a Farey interval `[p_σ/q_σ, p'_σ/q'_σ]` with
+   `q_σ + q'_σ ≥ q + q' + d`: each mediant step replaces one endpoint by the mediant, so the denominator sum grows by
+   at least 1. Its width is `1/(q_σ q'_σ) ≤ 1/(q_σ + q'_σ - 1) ≤ 1/(q + q' + d - 1)`.
+2. Increments. `X` and `Y` (N 1.1) are continuous on the compact `[a, b]`, hence uniformly continuous with moduli
+   `ω_X`, `ω_Y`. So `dX_σ + dY_σ ≤ ω(1/(q + q' + d - 1)) =: w_d → 0`, with `ω = ω_X + ω_Y`.
+3. Localisation. By (G3) (N 7.4, constant from N 8.2), all fills of the subtree of `σ` lie within `6.51 (dX_σ + dY_σ)`
+   of `S(a_σ)`. Hence the chains `Γ` of `J_σ`, which are closures of unions of arcs of those fills (C1), lie there too.
+   The seam piece `S([a_σ, b_σ])` lies within `ω_S(1/(q + q' + d - 1))` of `S(a_σ)`, with `ω_S` the modulus of
+   continuity of `S` (Theorem 1).
+4. So `J_σ ⊆ closedBall (S(a_σ)) (6.51 w_d + ω_S(1/(q + q' + d - 1)))`. Take `c σ := S(a_σ)` and
+   `ε d := 6.51 w_d + ω_S(1/(q + q' + d - 1)) → 0`.
+Formalizing this needs the Farey tree and the seam parametrisation, which are outside L33's topological scope.
+
+### Stated in PROOF.md but not in Lean: patch closures meet only at contacts (referee R30, F3)
+
+PROOF.md l. 394 (checking Cor. 1.4 of LPS) uses: "U_i connected open sets whose closures meet pairwise in single
+points (the contacts)". Lean has the open part:
+- each patch is the inside of a Jordan curve (connected, `IsJordanCurve.isConnected_filledHull_sdiff`);
+- the insides of all cells are pairwise disjoint (`LemmaT.lemmaT`, `LemmaTIter.cells_disjoint`).
+It does **not** state that the closures of two patches meet only at contacts. In the tree model that would need a
+cross-node meet hypothesis: the plane graphs of different nodes meet only at shared vertices. The closed statement
+remains **hand-proved**: N 9.2 (closed fills meet only at shared contacts, from (G2c-side) and strict convexity) and
+N 7.4 (iii)/(iv).
