@@ -3403,9 +3403,14 @@ correspondingly weaker on those rows.
     - Circles: squares do not name the circle. Every one of the 1,600 tile shapes (c > 1, c ≤ 1500) is shared by two
       or more circles of the same c (printed in the log). So the circle is the piece's own record (the enumerated
       tile; the chain configuration's META), never read from the key, and is checked against the squares: they must
-      be that circle's tile shape, and a one-square piece must be recorded as a unit. Which unit cannot be checked
-      from one square in this script's frame: REPORT 9.6's a − b parity rule is frame-dependent and fails here if
-      imposed (tested; not used).
+      be that circle's tile shape, and a one-square piece must be recorded as a unit. Which unit is not checked from
+      the square. REPORT 9.6's rule (a − b odd iff the upper unit) holds in each Diamond's own sec. 4 frame (T_k
+      centred at (0, k)) and in any placement with t1 + t2 even, and reverses when t1 + t2 is odd. pdslope places
+      pieces at offsets such as (k+1, k), and many of its one-square pieces are Ford units, where 9.6 / 9.7 say
+      nothing (R27 sec. 13, 9a8c8c9). Imposed naively in pdslope's absolute coordinates, it gives 300 failures, as
+      it should. A parity check here would first have to pull each Diamond unit back to its own sec. 4 frame, and
+      coverage does not need it: labels come from the forest records. annals_fdid applies the rule in the C* frame,
+      where it is correct.
   - Checks, each failing the run:
     - len(ENUM) = the number of splits checked (600 = 600), and no key seen twice, whatever its label;
     - geometry(enumerated case) = geometry(chain terminal) for every chain terminal its key matches;

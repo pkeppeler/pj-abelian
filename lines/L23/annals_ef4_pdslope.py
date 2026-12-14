@@ -163,8 +163,9 @@ def main():
     #  - circle of a piece: squares do NOT determine it (every tile shape to c <= 1500 is shared by >= 2 circles of the
     #    same c; printed below), so the circle is the piece's OWN record (enumerated tile / META of the chain config),
     #    never read from the key, and it is checked against the squares: the squares must be that circle's tile shape;
-    #    a one-square piece must be recorded as a unit (which unit is not checkable from one square: the a - b parity
-    #    rule of REPORT 9.6 is frame-dependent and does not hold uniformly in this script's absolute frame);
+    #    a one-square piece must be recorded as a unit (which unit is not checked: REPORT 9.6's a - b parity rule holds
+    #    in each Diamond's own sec. 4 frame and reverses for placements with t1 + t2 odd; Ford units are outside it;
+    #    R27 sec. 13. Labels here come from the forest records);
     #  - translation: (min square of the piece) - (min square of the circle's tile at translation 0), taken relative
     #    to the centre copy X;
     #  - x: the unique common vertex of the three square sets; U: the piece with exactly 2 of the 4 squares at x.
