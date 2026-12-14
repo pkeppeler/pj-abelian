@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:26Z (L30 eb4a29b, merged): disclosure on the corner pre-registration; route (b) pre-registered
+- Disclosure (PREREG_corner.md, WINDOW.md sec. 7):
+  - P1 (the quadratic fit) had not been run before 525a529.
+  - P2's quantity (max|D| about 1e-4 L^2) was already in sec. 4.1 (66d12b8), so P2 was not a genuine prediction.
+  - L30 had seen D's sign pattern at 400 -> 770.
+  So the stop decision rests on P1 alone, which held at 3 of 4 steps.
+- Route (b), pre-registered before computing: L31's s0 sum telescopes. Wherever the chain laws hold, s0 equals
+  the K = 1 expression for every K, so "contraction" is the wrong notion. Predictions: Q1, per-level spreads
+  >= 3; Q2, s0 spread <= 3; Q3, the identity is exact. If they hold, route (b) reduces exactly to the single free
+  integer at level 1 and stops there.
+
 ## 2026-12-14 15:25Z (L30 525a529 pre-registration, f0ad9a2 result, merged): corner renormalisation gives no explicit filler; stopped
 - Question: along W -> W/lambda (chain 100, 193, 372, 716, 1378), is the corner mismatch
   D = v_W + x(W'-W) - xy - v_W' a fixed quadratic correction plus O(1)?
