@@ -78,7 +78,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | PAUSED (210cada, PIECES.md sec. 6): exact at 300/600; 4800 certified counts; 7801 P2 failed, error grows with W; free input is piece geometry (versions, domains), no candidate law |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | PAUSED (9083f3c, WINDOW.md sec. 13): certified walls secs. 3, 6, 10, 11 + corner/ladder tests; proved Thm 6, Cor. 12.1; open: one global-minimality integer per level (L31 2.4c: no local law fixes it) |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | REOPENED 2026-12-14 for one scoped test: RECURSION sec. 4 step 0 (can a union of whole L29 piece domains certify the minimality refutation of every above-truth survivor? W = 600, 1000; criterion pre-committed). Earlier: CLOSED (1e8cc9b, RECURSION 2.9) |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | CLOSED again 2026-12-14 after one scoped test (pre-registered 3090a20, result 97fde4e, RECURSION 2.8c): NO at W = 600 and 1000. Minimality refutations are never unions of whole piece domains; they cut pieces and use residue cells. Earlier: CLOSED (1e8cc9b, RECURSION 2.9) |
 
 ---
 
