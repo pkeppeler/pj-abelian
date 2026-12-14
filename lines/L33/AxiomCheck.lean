@@ -40,3 +40,14 @@ import L33Topology
 #print axioms L33.nested_disjoint
 #print axioms L33.LemmaG.side
 #print axioms L33.LemmaG.lemmaG
+-- the quadrant Q
+#print axioms L33.filledHull_frontier_of_convex
+#print axioms L33.filledHull_frontier_Q
+#print axioms L33.LemmaG.lemmaG_Q
+-- Lemma T (iv)
+#print axioms L33.LemmaTIter.node
+#print axioms L33.LemmaTIter.depth_disjoint
+#print axioms L33.LemmaTIter.cover_depth
+#print axioms L33.LemmaTIter.cover_limit
+#print axioms L33.LemmaTIter.cover_limit_closed
+#print axioms L33.LemmaTIter.cells_disjoint

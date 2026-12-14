@@ -89,7 +89,7 @@ Placement lemma `L33.meets_inside_of_local_sides` (NOTES 9.2, "A1, A2 inside J_a
 - `A` meets `N₂` ("A1, A2 leave S(m) into the P side").
 Conclusion: `A` meets the inside of `J`. The proof uses `local_sides`: the two local sides lie in different components.
 
-Not formalized from 7.4: (iv) (iteration to depth d, intersection over d). The brief's C2 is (ii)-(iii).
+7.4 (iv) is formalized in LemmaTIter.lean; see the section on Lemma T (iv) below.
 
 ## C3. Three C¹ arcs at a vertex of a theta-curve, NOTES sec. 11.4
 
@@ -145,8 +145,24 @@ Three plane graphs (numbering in the file headers):
 | Step 3: "R_n lies in the disc of radius C lam^{-n} about the corner" (G3, B1) | `hYball`, `hPball` with radii `εY k, εP k → 0` |
 | "the intersection of all R_n is the corner point, and Q minus the corner is covered" | `nested_cover` |
 | conclusion: Q is the union of the closures of the listed regions and the corner; interiors pairwise disjoint; each closed region bounded by a Jordan curve | `filledHull ∂Q = insert corner (⋃ π, filledHull (curve π))`; `Pairwise (Disjoint on inside ∘ curve)`; `∀ π, IsJordanCurve (curve π)`, over `π : Piece` = band, `Y_0`, `P_0`, `ystep k j`, `pstep k j` |
-| Q = [0, 1/2] × [0, 3/4] | `filledHull ∂Q` with `∂Q` the curve of `G₀`. For the convex rectangle this is Q itself (convexity plus TauCeti's JCT API); that wrapper is **not** stated |
+| Q = [0, 1/2] × [0, 3/4] | `L33.LemmaG.lemmaG_Q` (Rectangle.lean): with `hQ : ∂Q-curve of G₀ = frontier Q`, `Q = insert corner (⋃ π, filledHull (curve π))`. Uses `filledHull_frontier_of_convex` (closed bounded convex K = filledHull (frontier K)) and `filledHull_frontier_Q` |
 | "Inside each gap, Lemma T gives the tiling into fills, Ford patches and subgaps" | separate: C2 |
 
 The NOTES Remark after Step 4 (two-sided corner localisation) is marked "not proved and not used" there, and is not
 formalized here.
+
+## Lemma T (iv), NOTES sec. 7.4 (iv): iterating (iii) over the Farey tree
+
+Who uses it: (G4), the tiling statement, is consumed in NOTES sec. 4.2 row 2c (C¹ across the seam) and row 3''
+(|N'| = 0: the residual after depth d lies in the depth-d gaps). It is also consumed by PROOF.md row T and the
+"patches" discussion at PROOF.md l. 395. (iv) is what turns the node-wise (iii) into the statement about all of
+G(a, b), so it is used and is formalized.
+
+| NOTES 7.4 (iv) | Lean (LemmaTIter.lean) |
+|---|---|
+| the subtree of [a, b] | nodes `σ : List Bool`; children `false :: σ` ([a, m]) and `true :: σ` ([m, b]) |
+| (iii) at every node | `NodeHyps (G σ)`: the four C2 hypotheses at every node |
+| the child gaps G(a, m), G(m, b) are bounded by J_am, J_mb | `hL`, `hR`: the child's J curve equals the parent's J_am, J_mb (equalities of sets) |
+| "the depth-d residual ... is contained in the countable union of the arcs" (finite depth) | `cover_depth d`: inside J_root = cells of depth `< d` ∪ insides of depth-`d` gaps; `depth_disjoint`: depth-`d` gaps pairwise disjoint |
+| "intersecting over d with (G3)" | `cover_limit`: hypotheses: depth-`d` gap curves lie in balls of radius `ε d → 0` (G3), and every gap curve meets the root seam arc S([a, b]) (at S(a_σ), by definition of the node's gap) |
+| "every point of cl G(a, b) is in an open fill, an open patch, on an arc, or on the seam" | `cover_limit_closed`: filledHull J_root = J_root ∪ ⋃ σ, cells σ; `cells_disjoint`: cells of different nodes are disjoint |
