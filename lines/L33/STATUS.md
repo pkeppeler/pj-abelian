@@ -127,7 +127,9 @@ But each arc lies in its outer triangle, which has a side on l_a, and by strict 
 | NOTES | Lean `L33.theta_cusp` / `L33.cusp_sectors` (CuspSectors.lean) |
 |---|---|
 | α₁(a), α₂(a) leave z along the same ray ρ_a | `c₁, c₂` with `C1Start` and tangent vectors `v₁ = ‖v₁‖e^{iβ}`, `v₂ = ‖v₂‖e^{iβ}` (same angle) |
-| "lie in opposite open half-planes of l_a" | `s₁ : ∀ z ∈ range c₁, z ≠ a → 0 < Im((z-a)/v₁)`, `s₂ : ∀ z ∈ range c₂, z ≠ a → Im((z-a)/v₂) < 0` |
+| "lie in opposite open half-planes of l_a" | `s₁ : ∃ ρ₁ > 0, ∀ z ∈ range c₁, z ≠ a → ‖z-a‖ < ρ₁ → 0 < Im((z-a)/v₁)`, `s₂` likewise with `Im < 0`, i.e. near `a` only |
+
+**Correction (referee R30, docs/referee_31.md sec. 7).** The version at 9cd76e5 stated `s₁`, `s₂` globally, for all `z ≠ a` on the arcs. In `theta_cusp` both arcs end at `b`, so `z = b` gives `Im((b-a)e^{-iβ}) > 0` and `< 0` at once: the hypotheses were contradictory and the theorem vacuous (R30's Lean proof of `False`: analysis/referee_31/ThetaCuspVacuous.lean). The proof only uses `s₁`, `s₂` within radius `R` of `a`, so they are now localised to a ball (`exists_cuspData` shrinks `R` to the ball). `cusp_sectors` is fixed the same way. A satisfiability witness is in the section "Satisfiability witnesses" below.
 | the third arc (A1 along -ρ_m, or m's fill arc along ρ_m) | `c` with tangent angle `β₃`, `β < β₃ < β + 2π` |
 | "fixes the cyclic order" and the faces near z | the common tangent ray lies in the cusp face (outside of `c₁ ∪ c₂` in `theta_cusp`); directions in `(β, β₃)` lie in the face between `c₁` and `c`; directions in `(β₃, β + 2π)` in the face between `c` and `c₂` |
 
@@ -218,7 +220,7 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 | `G.v_inj` (six points distinct) | z_ab, z_am, z_mb, S(a), S(m), S(b) distinct | contacts are not seam points ((G2c-side)(2)); distinct Farey pairs give distinct contacts (L11 3.8 (II), 4.5) | **added** (implicit in NOTES) |
 | `hA1`, `hA2`: A1, A2 meet inside J_ab | "A1, A2 inside" | N 9.2 (vertical segment and local sides); `meets_inside_of_local_sides` turns the local data into this | weaker (meets, not "lies in") |
 | `hfillA`: inside F misses A1 ∪ A2 | "int fill(a,m,b) ... misses J_ab, A1, A2 (G2c)" | (G2c) / (G2c-side), N 7.4 (iii) | = |
-| `hfillD`: inside F meets inside D | "int fill(a,m,b) is in D" | N 11.4 (uses C3 plus (H-L'), N 9.1) | weaker (meets, not "in") |
+| `hfillD`: inside F meets inside D | "int fill(a,m,b) is in D" | N 11.4: uses C3 (`theta_sectors_A`/`_B` for distinct rays; `theta_cusp` for the Y-side parent-cusp case, N l. 947-958) plus (H-L'), N 9.1; the corner-sector input (A) | weaker (meets, not "in") |
 
 ### `three_sectors`, `theta_sectors_A`/`_B` (C3, N 11.4)
 
@@ -227,7 +229,7 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 | theta hypotheses (`h₁ h₂ hc`, pairwise intersections `{a,b}`, `hin`) | "a vertex of a theta-curve" | the theta-curve at z_am in N 11.4: J_am with a's chain arc and A1, (G2c-side) | = |
 | `C1Start cᵢ vᵢ`, `vᵢ ≠ 0` | "C^1 arcs" with tangent rays | Apollonian arcs are C^1 with nonzero tangent (A), (H-L') rays N 9.1; chain arcs at z start with a fill arc | weaker (only right-C^1 at the vertex) |
 | ordered angles `β₁ < β₂ < β < β₁ + 2π` (or B) | "distinct tangent rays" | rays explicit in N 9.1 (Theorem 5) | = for distinct rays. The parent-cusp case (two equal rays) is **not** covered by these theorems; see `theta_cusp` |
-| `theta_cusp`, `cusp_sectors`: equal angles `β` for `c₁, c₂`; `s₁`, `s₂` (opposite open half-planes of the common tangent line) | parent-cusp case: "α₁(a) and α₂(a) lie in opposite open half-planes of l_a" | N 11.4 l. 950-953 (each arc in its outer triangle, which has a side on l_a; strict convexity); numerical check: referee 3a test E | = |
+| `theta_cusp`, `cusp_sectors`: equal angles `β` for `c₁, c₂`; `s₁`, `s₂` (opposite open half-planes of the common tangent line, within some radius of `a`) | parent-cusp case: "α₁(a) and α₂(a) lie in opposite open half-planes of l_a" | N 11.4 l. 950-953 (each arc in its outer triangle, which has a side on l_a; strict convexity); numerical check: referee 3a test E | weaker (local; NOTES' statement is global for the two fill arcs, which do not share a far endpoint) |
 | `three_sectors` only: `Fopen, Fdisj, Fmiss, Fcover, adj` | "the three faces" | proved for theta-curves by `theta_faces` | — (no hand counterpart; discharged in Lean) |
 
 ### `LemmaGInit.init` (C4, N 11.3 Steps 0, 1)
@@ -276,7 +278,7 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 5. Lemma T (iv): `hL`/`hR` (bookkeeping) and `hseam` (each gap boundary contains a seam point).
 6. C3 `three_sectors` (the general form only): the face properties, discharged for theta-curves by `theta_faces`.
 
-No Lean hypothesis is stronger than its hand counterpart. The "meets" placements (`hA1`, `hA2`, `hfillD`, `hband`,
+One Lean hypothesis is stronger than its hand counterpart: `hball` in `LemmaTIter.cover_limit` (one radius per depth). It is derived by hand in the section on the uniform depth radius below (referee R30, F2). All other rows are "=", "weaker" or "added". The "meets" placements (`hA1`, `hA2`, `hfillD`, `hband`,
 `hseam`, `hY0`, `hP0`, `ha`, `hb`, `hc`) are weaker than the NOTES "lies inside" claims; Lean derives the full
 placement from them.
 
@@ -317,3 +319,75 @@ model has no global plane graph across nodes, so it enters per pair as `hmeet`.
 
 Patches outside one subtree (the Ford patches Y_n, P_n of Lemma G): `LemmaG.lemmaG` gives pairwise disjoint insides of
 all pieces, so `closure_inside_inter` applies to them the same way.
+
+## Satisfiability witnesses (rule: every top theorem with geometric hypotheses)
+
+CI cannot detect contradictory hypotheses; the 9cd76e5 `theta_cusp` was an example. For each top theorem with geometric
+hypotheses, here is a concrete instance with every hypothesis checked by hand. A Lean witness for the cusp theorem
+would need explicit piecewise C¹ paths and a proof that a point lies inside a non-convex Jordan curve (local sides plus
+an unbounded ray). I estimate several hundred lines, so these are hand instances.
+
+**`theta_cusp` / `cusp_sectors`** (`a = 0`, `b = -4`, `β = 0`, `β₃ = π`):
+- `c₁`: `t ↦ t + i t²` on `[0, 1]` (from `0` to `1 + i`), then segments `1 + i → 1 + 2i → -4 + 2i → -4`.
+- `c₂ = conj ∘ c₁` (from `0` to `-4`).
+- `c`: the segment `0 → -4`.
+- Injective: each piece is injective, consecutive pieces meet only at the junction, and non-consecutive pieces are
+  disjoint (the parabola piece has `0 ≤ Re ≤ 1`, `Im ≤ 1`).
+- Pairwise intersections `= {0, -4}`: `c₁ \ {0, -4}` lies in `Im > 0`, `c₂ \ {0, -4}` in `Im < 0`, and `c` on the real
+  axis.
+- `C1Start`: `c₁'(0) = 1`, and the derivative `1 + 2it` is continuous at `0`; likewise `c₂`, `c` (`c'(0) = -4`).
+- `v₁ = v₂ = 1 = e^{i0}`, `v₃ = -4 = 4e^{iπ}`, so `0 < π < 2π`.
+- `s₁`, `s₂` with `ρ = 1/2`: points of `c₁` within `1/2` of `0` are on the parabola with `t > 0`, `Im = t² > 0`; mirror
+  for `c₂`.
+- `hin`: `-2 ∈ c`, and `-2` is inside `c₁ ∪ c₂`. The upward ray from `-2` meets `c₁ ∪ c₂` once, crossing transversally
+  at `-2 + 2i`; by `local_sides` plus that ray (unbounded beyond), the points just below `-2 + 2i` are inside, and the
+  segment from there down to `-2` misses the curve.
+
+**`theta_sectors_A`/`_B`, `three_sectors`, `theta_curve_inside_cases`, `crosscut_split`**:
+- `c₁`: upper semicircle of `|z - 1| = 1` from `0` to `2`, tangent `i` (angle `π/2`).
+- `c₂`: lower semicircle, tangent `-i` (angle `-π/2 ≡ 3π/2`).
+- `c`: the segment `[0, 2]`, tangent `1` (angle `0`). It is inside the circle.
+- Pairwise intersections `{0, 2}`, all C¹. Angles `β₁ = π/2`, `β₂ = 3π/2`, `β = 2π` (the direction `1`) satisfy order A: `π/2 < 3π/2 < 2π < 5π/2`.
+
+**`concat_arc`**: `γ n` the segment from `2^{-n}` to `2^{-n-1}`, `q = 0`.
+
+**`local_sides`, `meets_inside_of_local_sides`**: `J` the unit circle, `x₀ = 1`, `N` the disc of radius `1/2` about `1`,
+`N₁ = N ∩ {|z| > 1}`, `N₂ = N ∩ {|z| < 1}` (both convex, hence connected), `q = 1.2`, `R = [1.2, ∞)`, `A = [0, 1]`.
+
+**`LemmaT.lemmaT`** (polygonal):
+- `z_ab = 2i`, `z_am = -1 + i`, `z_mb = 1 + i`, `S(a) = -2`, `S(m) = 0`, `S(b) = 2`.
+- All nine edges are straight segments. They triangulate the triangle `(2i, -2, 2)`, and distinct segments meet only
+  at common endpoints.
+- `hA1`, `hA2`: the open segments from `0` to `±1 + i` lie in the open triangle.
+- `hfillA`: inside `F` is the open triangle `(2i, -1+i, 1+i)`, in `Im > 1`; A1, A2 lie in `Im ≤ 1`.
+- `hfillD`: inside `F ⊆` inside `D`, the quadrilateral `(0, 1+i, 2i, -1+i)`.
+
+**`LemmaTIter.cover_limit`, `patch_closures_inter_subset`**:
+- The self-similar version of the previous instance. The children of a node are the scaled copies (ratio `1/2`) on
+  `[S(a), S(m)]` and `[S(m), S(b)]`.
+- `hL`, `hR`: each child's `J` is the parent's `J_am` / `J_mb`, since the child's `α₁ ∪ Γ` pieces are collinear
+  subdivisions of the parent's segments.
+- Diameters `4 · 2^{-d}`. Every gap curve contains its base on the real axis (the root seam).
+- `hmeet` with `K` = all contact points `z`: two patch triangles of different nodes meet at most at a shared vertex
+  `z` (for example, the root patch and its left child's patch share `z_mb' = -1/2 + i/2`).
+
+**`LemmaGStep.step`, `LemmaG.lemmaG`, `lemmaG_Q`** (self-similar polygonal model, scaled by `(x, y) ↦ (x/4, 3y/16)`
+for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
+- Y template (step k is this scaled by `2^{-k}`): corner `0`, `w_n' = 1`, `w_{n+1}' = 2`, `z = 1.8 + i`,
+  `S(n+1) = 2 + 2i`, `S(n) = 1 + i`, `z' = 0.9 + 0.5i`, all edges straight.
+  - Strip `Sg = {1 ≤ x ≤ 2}`: contains the triangle `(1, 2, 1.8+i)`; the segment `(0.9+0.5i, 1]` has `x < 1` except
+    at `1`.
+  - `z/2 = z'`, `S(n+1)/2 = S(n)`, `w_{n+1}'/2 = w_n'`, so `hYmatch` holds.
+  - Every non-wall edge lies strictly below the diagonal `y = x` except at the seam points.
+- P template: corner `0`, `w_n' = 1.5i`, `w_{n+1}' = 3i`, `z = 1 + 2.7i`, `S(n+1) = 2 + 2i`, `S(n) = 1 + i`,
+  `z' = 0.5 + 1.35i`. Strip `{1.5 ≤ y ≤ 3}`. Every non-wall edge lies strictly above the diagonal except at seam
+  points.
+- Initial graph: `A = 2`, `S(0) = 2 + 2i`, `(1/2, h) ↦ 2 + 3i`, `(1/2, 3/4) ↦ 2 + 4i`, `(0, 3/4) ↦ 4i`,
+  `(0, h) ↦ 3i`, `z^Y = 1.8 + i`, `z^P = 1 + 2.7i`; the seam is the diagonal `0 → 2+2i`.
+  - `hY0match`: `[0, 2] ∪ [2, 1.8+i] ∪ [1.8+i, 2+2i] ∪ diag` is step 0's Y curve.
+  - `hP0match` likewise.
+  - The placement hypotheses (`hband`, `hseam`, `hY0`, `hP0`, `ha`, `hb`, `hc`) hold because each cut's open segments
+    lie in the open polygon it cuts.
+  - Balls: radius `3 · 2^{-k}`.
+
+**`init`, `crosscutChain`, `PlaneGraph` lemmas**: covered by the instances above.
