@@ -1,0 +1,8 @@
+  PASS  hA1, hA2
+  PASS  hfillA
+  PASS  tangents at 0: E0 and E1 along 1 (cusp), A1 along -i, A3 along i
+  PASS  sE, s2: E0 has im > 0 and E1 im < 0 near 0 (all vertices within 1/2 of 0)
+  PASS  hK: the fill lies in Cone 0 1 i (closed first quadrant)
+  PASS  conclusion hfillD: (1/2, 1) in inside F and inside D
+  PASS  E1 relint outside D; reflex sector inside D near 0 (direction -1+i... (-1/100, 1/100)) and fill corner (1/100, 1/50) inside D
+SEC 14 WITNESS CHECKS
