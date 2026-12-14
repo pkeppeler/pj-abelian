@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:53Z (orchestrator rr149/rr150; R32 8142379; L35 50b2871; L36 260f361; L37 5b03cba)
+
+- **RV1's independent verifier works on a real board.** Test suite rerun from a clean copy: 95,912 cases in 18
+  groups, 0 failures (1.5 min). Then at 4800 x 7200:
+  - the potential V was regenerated from scratch (L14 seed, 6 min; qid34, 44 s);
+  - the identity it produced equals the stored lines/L1/data/w4800_h7200.q.2bit.xz cell for cell;
+  - RV1's `verify` PASSes on V with the STORED file as E (checks size, 0..3, e = Lap V, burning test), in
+    0.56 s. sha256(V) = d5e66ab9...2306.
+  This makes "stable + recurrent + Lap V = e" checkable without trusting the solver. RV1's written report is
+  still pending, and the README will not call new sizes "verified" until it is in. A 28800 x 43200 run (rr150,
+  about 3 h) is in progress.
+- **R32 Part 1 (L35 definitions at b872f84): no class A, FAITHFUL.** Gamma3/IsWitness, hess, IsVisc*, un/Hn/rect
+  match PROOF.md, L9 NOTES and CIL. B1 (missing negative witnesses) was closed by R32 in
+  analysis/referee_32/R32NegWitness.lean, and independently by L35 in 50b2871. The vst statements match CIL
+  Thm 3.2 and sec. 2, and the one-token patch cannot change any statement. The Step A port statements are
+  identical to L8's. Minor: IsVisc* do not require Omega open (all uses are rect).
+- **L35 50b2871: comparison principle (PROOF 2.6) proved in Lean, no hypotheses**, plus uniqueness. It goes
+  through a bridge operator to vst's challenge_ishii_lemma, with its own penalisation lemma (CIL Lemma 3.1). The
+  guarded patch script is in. Step A is its own library, SandpileA.
+- **L36 260f361:** L10 Thm 1 (b)-(d) proved in L33's tree model. This discharges L33's SeamInput fields. Also:
+  corner-ray integration (PROOF 4.5 step 2), and the second-order condition at a local max for Lemma V.
+  Planned input H-J (Jensen) is dropped, since vst proves it.
+- **L37 5b03cba:** both Ford circles at every 2p/q are in the Annals band packing (Farey induction), with C1(a)
+  for them and m(C) in closed form.
+
 ## 2026-12-14 20:45Z (L34 40a487f; L37 fc26afb; L35 b872f84; L36 eecdcbf; R32 started)
 
 - **L34 stage-2 pre-registration** for the table extension 4301..4800 (committed 20:44:20Z, merged at 80f7370
