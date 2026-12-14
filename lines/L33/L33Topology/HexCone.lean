@@ -318,4 +318,55 @@ theorem fill_corner_am {r s : ℝ} (hr : 0 ≤ r) (hs : s ≠ 0) (z₀ : ℂ) {b
   corner_inside_cone h₀ h₁ h₀₁ d₀ d₁ l₀ l₁ hv₀ hv₁ (hex_corners_open s hr hs).1 hF
     (hex_cone_am s z₀ hr) hp hq
 
+/-- **11.4 corner sector at `z_mb`, P side and walls.** `c₀` is `b`'s arc (tangent a positive multiple of
+`c_b - z_mb`), `c₁` is `m`'s arc (tangent a positive multiple of `c_m - z_mb`). -/
+theorem fill_corner_mb {r s : ℝ} (hr : 0 ≤ r) (hs : s ≠ 0) (z₀ : ℂ) {b : ℂ}
+    {c₀ c₁ : Path (z₀ + s * hexP r 4) b} {v₀ v₁ : ℂ}
+    (h₀ : Injective c₀) (h₁ : Injective c₁) (h₀₁ : range c₀ ∩ range c₁ = {z₀ + s * hexP r 4, b})
+    (d₀ : C1Start c₀ v₀) (d₁ : C1Start c₁ v₁) {k₀ k₁ : ℝ} (l₀ : 0 < k₀) (l₁ : 0 < k₁)
+    (hv₀ : v₀ = k₀ * (s * (hexP r 5 - hexP r 4))) (hv₁ : v₁ = k₁ * (s * (hexP r 3 - hexP r 4)))
+    (hF : filledHull (range c₀ ∪ range c₁) ⊆ convexHull ℝ (range fun i => z₀ + s * hexP r i))
+    {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
+    ∃ ρ > (0 : ℝ), ∀ t ∈ Ioo (0 : ℝ) ρ, z₀ + s * hexP r 4 +
+      (t : ℂ) * (p * (s * (hexP r 5 - hexP r 4)) + q * (s * (hexP r 3 - hexP r 4))) ∈
+        inside (range c₀ ∪ range c₁) :=
+  corner_inside_cone h₀ h₁ h₀₁ d₀ d₁ l₀ l₁ hv₀ hv₁ (hex_corners_open s hr hs).2.1 hF
+    (hex_cone_mb s z₀ hr) hp hq
+
+/-- **11.4 corner sector at `z_am`, Y side** (swapped coordinates, any sign of the scale). `c₀` is `a`'s arc
+(tangent a positive multiple of `swap c_a - swap z_am`), `c₁` is `m`'s arc (`swap c_m - swap z_am`). -/
+theorem fillY_corner_am {r s : ℝ} (hr : 0 ≤ r) (hs : s ≠ 0) (z₀ : ℂ) {b : ℂ}
+    {c₀ c₁ : Path (z₀ + s * swapC (hexP r 2)) b} {v₀ v₁ : ℂ}
+    (h₀ : Injective c₀) (h₁ : Injective c₁)
+    (h₀₁ : range c₀ ∩ range c₁ = {z₀ + s * swapC (hexP r 2), b})
+    (d₀ : C1Start c₀ v₀) (d₁ : C1Start c₁ v₁) {k₀ k₁ : ℝ} (l₀ : 0 < k₀) (l₁ : 0 < k₁)
+    (hv₀ : v₀ = k₀ * (s * (swapC (hexP r 1) - swapC (hexP r 2))))
+    (hv₁ : v₁ = k₁ * (s * (swapC (hexP r 3) - swapC (hexP r 2))))
+    (hF : filledHull (range c₀ ∪ range c₁) ⊆
+      convexHull ℝ (range fun i => z₀ + s * swapC (hexP r i)))
+    {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
+    ∃ ρ > (0 : ℝ), ∀ t ∈ Ioo (0 : ℝ) ρ, z₀ + s * swapC (hexP r 2) +
+      (t : ℂ) * (p * (s * (swapC (hexP r 1) - swapC (hexP r 2))) +
+        q * (s * (swapC (hexP r 3) - swapC (hexP r 2)))) ∈ inside (range c₀ ∪ range c₁) :=
+  corner_inside_cone h₀ h₁ h₀₁ d₀ d₁ l₀ l₁ hv₀ hv₁ (hex_corners_open s hr hs).2.2.1 hF
+    (hexY_cone_am s z₀ hr) hp hq
+
+/-- **11.4 corner sector at `z_mb`, Y side.** `c₀` is `m`'s arc (`swap c_m - swap z_mb`), `c₁` is `b`'s arc
+(`swap c_b - swap z_mb`). -/
+theorem fillY_corner_mb {r s : ℝ} (hr : 0 ≤ r) (hs : s ≠ 0) (z₀ : ℂ) {b : ℂ}
+    {c₀ c₁ : Path (z₀ + s * swapC (hexP r 4)) b} {v₀ v₁ : ℂ}
+    (h₀ : Injective c₀) (h₁ : Injective c₁)
+    (h₀₁ : range c₀ ∩ range c₁ = {z₀ + s * swapC (hexP r 4), b})
+    (d₀ : C1Start c₀ v₀) (d₁ : C1Start c₁ v₁) {k₀ k₁ : ℝ} (l₀ : 0 < k₀) (l₁ : 0 < k₁)
+    (hv₀ : v₀ = k₀ * (s * (swapC (hexP r 3) - swapC (hexP r 4))))
+    (hv₁ : v₁ = k₁ * (s * (swapC (hexP r 5) - swapC (hexP r 4))))
+    (hF : filledHull (range c₀ ∪ range c₁) ⊆
+      convexHull ℝ (range fun i => z₀ + s * swapC (hexP r i)))
+    {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
+    ∃ ρ > (0 : ℝ), ∀ t ∈ Ioo (0 : ℝ) ρ, z₀ + s * swapC (hexP r 4) +
+      (t : ℂ) * (p * (s * (swapC (hexP r 3) - swapC (hexP r 4))) +
+        q * (s * (swapC (hexP r 5) - swapC (hexP r 4)))) ∈ inside (range c₀ ∪ range c₁) :=
+  corner_inside_cone h₀ h₁ h₀₁ d₀ d₁ l₀ l₁ hv₀ hv₁ (hex_corners_open s hr hs).2.2.2 hF
+    (hexY_cone_mb s z₀ hr) hp hq
+
 end L33
