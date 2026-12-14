@@ -797,11 +797,32 @@ Ledger: `cover_limit_tau`.
 
 Witnesses:
 - `g3_ball` and the lemmas before it have no geometric hypotheses (only `Valid root`), so they need none.
-- For `cover_limit_tau` I have **no checked joint witness**. `cover_limit_G3`'s similar-triangle tree satisfies
-  `hG3`, but not `hstruct` for the τ-hexagons. An instance built from the τ-contacts (fills replaced by their contact
-  triangles, chains by polygons through the chain contacts, straight seam pieces) satisfies `hstruct`. Its
-  `NodeHyps` (planarity) rest on (G2), which is numerical only: L10 sec. 6.2, `delta_check.py`, depth 12, 0
-  overlaps.
-- So the joint satisfiability of `cover_limit_tau` is supported by the real configuration, not by a checked instance.
-  The global-vs-local risk is low, because `hstruct` is a containment and every other hypothesis is unchanged from
-  `cover_limit_G3`.
+- For `cover_limit_tau`, the joint witness is the **τ-contact instance**: the real tree with each fill replaced by
+  its contact triangle `T`. Edges are triangle sides; chains are polygons through the chain contacts, closed by their
+  seam limit points; the seam pieces are the actual seam arcs.
+  - `hstruct` holds:
+    - `T` is the convex hull of three vertices of `Z`, so `T ⊆ Z`;
+    - polygon segments are sides of chain triangles;
+    - seam arcs lie in the seam rectangles, by monotonicity of X and Y.
+  - `NodeHyps` (correction: an earlier wording called (G2) "numerical only"). They rest on **L11's (G2), proved by
+    exact computer-assisted certificates**: P side lines/L11/NOTES.md sec. 2, including the LPS hexagons in 2.5; Y side
+    sec. 3, hexagon interior-disjointness 3.7. `delta_check.py` is only the older numerical check. In detail:
+    - Plane graph (`G.arc`, `G.meet`): closed triangles of distinct nodes meet only at shared contacts. By L11 2.5
+      (1a), hexagons without a shared contact are disjoint. By (1b), parent and child hexagons meet only on their
+      common tangent line `l` through `z`. Since `T ⊆ Z` and `T`'s other two vertices are not on `l` (they are
+      vertices of `Z` off the edge `Z ∩ l = [z, apex]`), `T ∩ l = {z}`.
+    - Placements `hA1`, `hA2`: L11 2.5 (2), triangles in the open P side, then `hA12_P`.
+    - `hfillA`: from the meeting statement above.
+    - `hfillD`: **not checked**. The composed theorems `hfillD_cone_*` do not apply as stated. Their tangent
+      hypotheses put the fill arcs on the apex rays, but the triangle's sides at `z_am` point at `z_ab` and `z_mb`,
+      and a's first chain segment points at the next chain contact, not along `-ρ_a`. The generic `corner_third`
+      route needs, at `z_am`:
+      - D's two corner segments: A1's first segment and the side `z_am z_ab`;
+      - a's first chain segment strictly inside D's other sector.
+      This is a finite angle check at each node, which I have not done.
+  - Residual:
+    - This instance is checked by hand on top of L11's certificates (Python plus exact arithmetic modulo the cubic),
+      not by a Lean instance.
+    - The meeting step for triangles (`T ∩ l = {z}`) is the elementary argument above, not one of L11's printed items.
+    - The `hfillD` angle check above is open, so the joint witness is **not complete**. Everything except `hfillD`
+      in the instance rests on L11's (G2) proof. Referee R30 is checking this independently.
