@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:45Z (L8 c6ea1a2, CI 49310978982 green 4/4, merged by exact SHA): CrossHyp.yTree discharged
+- The Y contacts of I_n are now range (zcY (rtN n)), the contacts of L8's own Y tree with normalised root rtN n.
+  rtN_real shows the root is real at level -n. zcY_unitRoot gives the placed tree's contacts node by node; this
+  closes the normalisation glue step on the Y side only.
+- yTree_holds and yTree0_holds follow from Lemma Y nesting (zc_desc) plus one new lemma, Uset_sub_hull.
+- crossFamily_contacts_Y / _0_Y state 4.5 for these actual contacts, under CrossHypRest (CrossHyp without yTree).
+  At n = 0 the only extra hypothesis left is wInRoot.
+- 18 new theorems, standard axioms. No new geometric hypothesis.
+- Checker scope, in L8's words (now in the README L8 row): a verified Bernstein sign checker over Z[tau] runs in the
+  kernel and checks 3513 ystrict instances, the 1210 Lemma Y relations and the 4.5 cross-family checks in CI. It
+  does not compute the identity at a concrete W x H; the grid-side identity theorems are proved for all W x H.
+- L8 offered a Lean-checked concrete identity (W, H in the low hundreds; unmeasured estimate: minutes of kernel
+  time). Not on the critical path; deferred. Next: the wall-side hypotheses (wTree, wBelow).
+
 ## 2026-12-14 15:37Z (L29 1806666, merged): 7801 seed diagnostic; P1 holds, P2 fails; the piece rule degrades faster than W
 - Pre-peel wrong cells: 694,135 at 7801 (3.0% of the quarter) against 42,358 at 4800 (0.49%). Max excess +38
   against +11. Seeds: 10,487 against 1,432.
