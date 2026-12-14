@@ -4,6 +4,167 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:14Z (L33 d40aaae, merged): C4 = Lemma G in Lean; all four topology items and phase B done (line-reported, CI pending)
+- `L33.LemmaG.lemmaG`: filledHull(boundary of Q) = {corner} union, over all pieces, filledHull(piece curve). The
+  pieces are B, Y_0, P_0 and, at every step n = -1, -2, ..., G^Y, G_W, Y_n and G^P, G^L, P_n. Every piece curve
+  is a Jordan curve, and the insides are pairwise disjoint. Built from LemmaGInit.init (Steps 0-1; 9 vertices,
+  13 edges), LemmaGStep.step (one induction step, cuts (a)-(c); 7 vertices, 10 edges), nested_cover /
+  nested_disjoint (Step 3) and LemmaG.side.
+- Hypotheses, by NOTES label:
+  - the plane-graph condition, which is (A)+(G2c-side)+(alpha_Y)+(gamma_Y)+(B1)+(E3)+(beta3);
+  - hband (Step 0) and hseam ((E3), Step 1);
+  - hY0, hP0, and per step ha, hb, hc, each derivable through `meets_inside_of_local_sides`;
+  - StepHyps.strip (referee 3a's B1 fix);
+  - curve-matching bookkeeping;
+  - corner balls with radii -> 0 (G3, B1).
+- Proved, not assumed: closure(G^Y) misses (w_n, 0); cut (b) enters the rest, not G^Y; cut (c) enters R''.
+- Small items left (L33's list): (i) int fill = inside F from (A); (ii) filledHull(boundary of Q) = Q for the
+  rectangle; (iii) Lemma T (iv), the depth-d iteration.
+- Scope of what this changes: the topology of the tiling assembly is now machine-checked as a deduction from
+  explicitly named geometric facts. Those facts ((A), (G2c), (E3), (B1), ...) remain hand-proved and refereed;
+  the Lean layer does not prove them.
+- L33 reports 29 top theorems, 2997 lines, standard axioms. The pre-push check here: 29 listed, all declared,
+  0 escape hatches. The CI run on this merge decides.
+
+## 2026-12-14 15:05Z (orchestrator): lean-l33 CI run 2 failed on my own check, not on L33
+- Run 49316916856 (on 539d8b6) failed at "Every theorem in AxiomCheck.lean is declared". My check compared
+  full dotted names from AxiomCheck.lean with bare declaration names, so theorems in nested namespaces
+  (`L33.LemmaT.lemmaT`, `PlaneGraph.crosscut`, `SectorData.sector_one`, ...) looked undeclared. The build and
+  axiom steps did not run. Fixed: compare last components. A nonexistent name still fails the axiom step.
+  Rerun on the fix decides C2/C3.
+
+## 2026-12-14 15:04Z (L33 93286f2 C2 and 8e0aca6 C3, merged; lean-l33 CI first run green)
+- **CI:** the first lean-l33 run (49312461011, on 72e207b) passed in 16 min. TauCeti and Mathlib were at the
+  pins. `lake exe cache get` worked on the GitHub runner, which the sandbox could not do. The build had 10907
+  jobs; 9 listed theorems gave 9 axiom reports, all [propext, Classical.choice, Quot.sound]; 0 escape hatches.
+  This independently reproduces L33's phase A, theta-curve and C1 claims.
+- **C2 (Lemma T (ii)-(iii), line-reported, CI pending on this merge):** a plane-graph layer `L33.PlaneGraph`
+  (6 vertices, 9 arcs; two distinct edges meet only at common endpoints, the (A)+(G2c) content).
+  `L33.LemmaT.jordan_J` (J_ab is a Jordan curve) and `L33.LemmaT.lemmaT` (inside J_ab is the disjoint union of
+  the insides of J_am, J_mb, F, P and the relative interiors of A1-A3). Hypotheses: hA1, hA2 (A1, A2 meet
+  inside J_ab, discharged from NOTES 9.2's local data by `L33.meets_inside_of_local_sides`); hfillA; hfillD.
+  Proved, not assumed: A2 lies in J' (referee 3a B2's placement) and A3 lies in D. Still a hypothesis:
+  int fill = inside F, which needs (A) "fill compact with frontier F" and is then one TauCeti lemma.
+- **C3 (NOTES 11.4, line-reported, CI pending):** `L33.theta_sectors_A/_B`, `L33.three_sectors`,
+  `L33.theta_faces`. Three arcs that are C^1 at a vertex (a weaker condition, C1Start: a nonzero right
+  derivative at 0 and a derivative continuous at 0+) cut a small disc into three sectors, one per face. The
+  geometric input that a point of int fill lies in the corner's sector comes from (A)/(H-L'), not from C3.
+- L33 reports 22 top theorems, standard axioms, 0 escape hatches. Next: C4 (Lemma G).
+
+## 2026-12-14 14:52Z (L29 747bd60, merged): 7801 diagnostic attempt 1 failed on a bug; rerun
+- diag_wrong4800.py set H = 3W/2 = 11701, but the stored 7801 identity is at H = 11702. The lookup missed, and
+  the script fell back to cell-level brute force for U*, which had not finished after 3 h 10 min. L29 stopped it
+  at 3 h 41 min. No seed cells were computed, so the pre-registered P1/P2 are untested, not failed.
+- Fix: H now comes from the stored identity (unchanged at 600 and 4800). Attempt 2 started 14:52Z with the same
+  rule, predictions and command; hard stop 17:52Z.
+
+## 2026-12-14 14:43Z (L33 af58898, merged d9b3803): Lean topology base chosen; theta-curve theorem and C1 proved
+- Base: TauCeti @36c3a6a (Lean v4.37.0-rc2, Mathlib a7bad5ae), a pinned lake dependency, nothing vendored.
+  At that commit TauCeti already proves the crosscut decomposition for general injective crosscuts of a
+  bounded Jordan domain (`Path.IsCrosscut.disjoint_and_union_filledHull_sdiff` and three companions), so the
+  planned ~380-line HOL Light port is not needed. The librarian's FORMALIZATIONS survey listed only
+  Janiszewski/JCT for TauCeti and missed this.
+- Proved (9 top theorems in lines/L33/AxiomCheck.lean, L33's report: standard axioms only, 0 escape hatches):
+  `L33.theta_curve_inside_cases` (HOL Light SPLIT_INSIDE_SIMPLE_CLOSED_CURVE in the same shape, proved via
+  TauCeti rather than ported), `L33.crosscut_split` (an arc across a Jordan domain splits it into two Jordan
+  domains, "exactly two" as components), `L33.concat_arc` (C1 = Lemma T (i), in any metric space), and the
+  local-sides tools for C2/C4.
+- Note from L33: C1 needs p_n -> q as its own hypothesis; "diameters -> 0" alone does not give it. NOTES 7.4
+  gets it from (G3)'s localisation at S(x), so nothing changes in the argument, but the Lean statement carries
+  it explicitly.
+- Build: TauCeti's Mathlib cache is not reachable from the sandbox, so L33 built from source (10900 jobs,
+  53 min, 0 errors). New CI workflow .github/workflows/lean-l33.yml (pins checked, declared-vs-listed,
+  escape-hatch scan, `lake exe cache get`, build, transitive axiom check). Whether the cache works on GitHub
+  runners is checked by its first run, not assumed.
+- Still open in L33: C2 (Lemma T (ii)-(iii)), C3 (three C^1 arcs at a vertex), C4 (Lemma G).
+
+## 2026-12-14 14:32Z (librarian 64f84ba): equivalent-form search finds nothing more
+
+The librarian searched every constant in equivalent forms (reciprocals, 1 - x, rescaled and monic polynomials, the
+minimal polynomials of lambda, 2h, beta, mu), on OEIS (no hits), GitHub code search (no outside hits for any
+polynomial form) and the web. No written source has the rectangle cap h or the switch ratio 2h in closed form;
+rooikappie's measurement is the only value found. Sportiello's patch-vertex coordinates are not written anywhere
+found (talk video only, no slides; none of his 44 arXiv papers). Kalinin's manuscript is also on HAL
+(hal-05902751v1, 13 Dec 2026), not on arXiv, no journal version, and nothing on rectangles in his papers or blog.
+PROTOCOL.md sec. 2.9 records the equivalent-forms rule.
+
+## 2026-12-14 14:24Z (librarian 106abd6; orchestrator check): the cubic is Sportiello's (2015); Kalinin posted a proof for the square
+
+- Sportiello, ICERM "Limit Shapes" workshop abstract (Apr 2015): the square identity's central square sits at
+  distance d = 0.58315637... from the boundary, the real root of d(d + 1/2)(d + 1) = 1, and all patch vertex
+  coordinates lie in that cubic field. With d = 1/tau this is exactly our cubic (sympy: 2d^3 + 3d^2 + d - 2 with
+  d = 1/t, times -t^3, is 2t^3 - t^2 - 3t - 2). Both have discriminant -431; the abstract's -413 is probably a typo.
+  The librarian read the abstract PDF; app.icerm.brown.edu is blocked for this session. Kalinin quotes the same value.
+- Kalinin, "The limiting central square of the sandpile identity", posted 10 Dec 2026 on his website
+  (kilin-math/kilin-math.github.io @23c2561; I fetched and read the PDF text): Theorem 1, lim b_m/m = 1 - d, with
+  the continuum potential on the central square; method: affine symmetries of the band packing, LPS GAFA
+  triangulation, Kaiser's rigidity. Developed with ChatGPT/Codex; arXiv moderators rejected it (per his blog); not
+  peer-reviewed. Square only: no rectangle, strip, cap or switch (grep).
+- Consequence: the cubic and the square constant are prior art. What we have not found stated elsewhere: the
+  cubic's role in rectangles (cap h, switch ratio 2h, seam, corner ratio as derived from the seam), our proof
+  route, the Lean switch-height theorem, the continuum seed, and grids with more cells. Combining Sportiello's value
+  with rooikappie's relation x*(s) gives the cap; we found that combination nowhere, but it is a two-line step.
+- Why we missed it: every search used the forms we had (tau, h, 2h, 0.6814, 1.3628), never d = 1/tau or 0.5831.
+  Logged as a mistake in the README; the librarian adds "search equivalent forms" to PROTOCOL.md.
+- README intro, the cubic section, prior work, and mistakes corrected. docs/RELATED_EFFORTS.md: Sportiello and
+  Kalinin added; Kalinin is now the top contact (human, same cubic by another route, square only).
+
+## 2026-12-14 13:50Z (L8 3c09a7a, CI 49285827880 green 4/4): L11 4.5 cross-family contacts as a conditional theorem
+
+lines/L8/SandpileL8/XFamAsm.lean: crossFamily_contacts (n >= 1) and crossFamily_contacts0 (n = 0) prove, for arbitrary
+contact sets, CY n CW subset {z}, CY n CW' empty, CL n CP subset {z_P}, CP n CL' empty, from named hypotheses (fields of
+CrossHyp: tree nesting yTree/wTree/pTree/lTree, yAbove, wall heights, wRootOff, pRight/lLeft; CrossHyp0 adds yTree0 and
+wInRoot). Standard three axioms (AxiomCheckYT0). lines/L8/STATUS.md maps each field to its L11 source. So the inference
+in L11 4.5 is machine-checked; the hypotheses stay where they were (L11 certificates and hand proofs). Merged by exact
+SHA on green CI. The docs-only follow-ups 71db845 and b0716c0 wait for their own runs.
+
+## 2026-12-14 13:28Z (librarian 37824df; orchestrator check): prior art from another Claude-agent project
+
+The librarian found rooikappie/abelian-sandpile-identity (teams of Claude agents, 23 to 29 November 2026, maintainer
+Dirk Lucas, MIT code / CC-BY data, not peer-reviewed). This repository started on 12 December, so it is prior art.
+I fetched it at 717cac5 (tag v1.0) and checked it myself (analysis/prior_art/rooikappie_check.py and .txt):
+- Same constants, measured before us: square-side slope 0.416842 (135 certified sizes to n = 32768); corner ratio
+  lambda = 0.5200 +- 0.0001 with a computer-verified model window [0.51993, 0.519996]; half-strip end zone
+  x* = 0.68142 +- 0.0001 on 551 rectangles.
+- x* is our cap: their end-zone widths equal our caps (c + 1 in lines/L28/data/c_W.tsv) on all 548 shared widths,
+  cell for cell. Their three larger widths (4096, 6144, 8192) lie inside our cap window.
+- Their exact relations agree with our closed forms: k = (3 lam - 1)/(2(1 - lam)) equals 1 - s = 1/tau exactly when
+  tau solves our cubic (the difference's numerator is the cubic); x*(s) = h for every tau; their mu equals
+  1/(tau^2+tau+1) modulo the cubic; x*^2 + X^2 = 1/2 is our h^2 + beta^2 = 1/2.
+- They list "lambda exactly" as open and state no cubic and no switch ratio (grep). So the numerical constants are
+  theirs first; the cubic, the proof and the switch ratio are not in their repository.
+- Their square sides, an independent dataset we never used, fit our slope 1 - 1/tau with residual trend -1.2e-6 per
+  unit n; the free slope differs from 1 - 1/tau by 1.2e-6. Not a test of the proof, but a clean out-of-sample check
+  of the closed form for s.
+- Records: they certified 32768 x 32768 (1.07e9 cells) with the same kind of warm start (bilinear upscaling, two-sided
+  relaxation, burning test, independent re-check). Largest side we know of; ours have more cells, shorter sides.
+  A continuum seed is still not found elsewhere.
+- They link a second agent project, ikorfale/errata-sandpile (Oct to Nov 2026): exact squares N <= 320 and some
+  larger, side about 0.417N, patch Hessians on the band packing. No rectangles or caps.
+- README "What was already known" and the solver prior-work paragraph now say all of this. Our first literature
+  searches missed both projects (GitHub repositories, not papers), the same failure mode as the Trellis miss.
+
+## 2026-12-14 13:21Z (librarian d5285c5): formalization status of the other cited results
+
+docs/library/FORMALIZATIONS.md sec. 2. Mathlib has none of these. Outside Mathlib, per the librarian (repos cloned
+and grepped, not built):
+- Viscosity solutions (CIL): willmfeldman/viscosity-solution-theory (v4.36, Apache, about 44k lines, no sorry):
+  semijets, Jensen's lemma, comparison, Ishii's lemma. CIL Lemma 3.1 not found by grep.
+- Eilenberg's inequality (Federer 2.10.25, trust-base item C3): TauCeti Coarea/Eilenberg.lean, with a non-sharp
+  constant. Our use (paper sec. on Theorem 3: almost every line meets N', which lies on countably many rectifiable
+  curves, only countably often) needs a finite constant, not the sharp one, so the non-sharp version is enough. This
+  is my reading of the paper's chain, not a checked formal statement match.
+- LPS GAFA (Prop. 2.8 and the C^{1,1} items): not formalized anywhere found. Ours to do if we want it.
+- Pegden-Smart 1105.0111: partial. nitromannitol/Random-Abelian-Sandpile has the regularity estimates under random
+  high density only; the deterministic single-source case we cite is not covered.
+- de Rham curves / Minkowski ?: not formalized in any system found.
+- Sandpile basics: nitromannitol/laplacian-growth-lean (v4.32.0, Apache) formalizes Bou-Rabee-Levine-Peres Vol. I,
+  including Dhar's burning test with a sink (isRecurrent_iff_burn), least action and the sandpile group. That is the
+  exact criterion our solver uses to certify an identity, so a machine-checked identity checker could be built on it.
+- f-lattice-lean (Bou-Rabee) is fully formalized but has no license: reference only.
+- New lead for the solver-records question: Bou-Rabee's "Dynamic Dimensional Reduction" sandpile code; the librarian
+  is chasing it.
+
 ## 2026-12-14 13:18Z (librarian 6af82d2, L14 261b8a0; L33 launched): Lean topology search, and a port line
 
 - Librarian Part B (docs/library/FORMALIZATIONS.md sec. 1): six sorry-free Lean proofs of the Jordan curve theorem

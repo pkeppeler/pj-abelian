@@ -578,3 +578,47 @@ P1 did not recount.
 **L6 (C). 28800 timing.** The paper marks 28800 as "clean: committed before the run", from README fd7de31 ("committed
 before its run") and the earlier helper's check (prediction e924a7a at 16:46Z; `results/seed_w28800_c.log` started
 18:12Z). The result itself (19625) is taken from the README; P1 did not open the result log.
+
+## M. Prior art: rooikappie and errata-sandpile (orchestrator 2026-12-14 13:28Z; README 0895015)
+
+**M1 (S). Novelty corrected.** The numerical cap ($x^* = 0.68142 \pm 0.0001$, equal to our caps on all 548 shared widths),
+the corner ratio ($\lambda = 0.5200 \pm 0.0001$) and the square-side slope (0.416842) were measured first by the
+rooikappie project (23-29 Nov 2026), which also has exact relations among them (consistent with ours; it states no
+cubic and no switch ratio). Paper sec. 1.2 now cites [Rooi26] and [Errata26] and says that what we have not found
+elsewhere is the cubic, the closed-form switch ratio, the proof and the continuum seed. Sec. 5.1: record wording
+(more cells, shorter side than their 32768 squares; seeding from a half-size identity not new). Sec. 5.4: their
+lambda and their square sides added as "their data", the latter out of sample for us
+(`analysis/prior_art/rooikappie_check.txt`). P1 did not read the rooikappie repository itself; facts are from the
+README and the orchestrator's check script.
+
+**M2 (C). Reference-list rule.** The paper's reference list says it cites only works the project read. [Rooi26] and
+[Errata26] were read by the librarian/orchestrator (`docs/library/IDENTITY_RECORDS.md`, the check script), not by P1.
+
+**M3 (M). Evidence section caught up with README 0895015.** README now has verified identities to 33600 x 50400, eight
+predictions (33600: 22896, committed 12 s before its run), and a seven-width interval [0.681392, 0.681404], width
+1.2e-5 (`analysis/predictions/h_interval.py`). Paper abstract, sec. 1.3 item 5, 1.4, 5.1 and 5.3 updated. The paper
+keeps the two-width interval (width 3.8e-5) as well, to show where the old "4e-5" came from.
+
+## N. The cubic is Sportiello's (orchestrator 2026-12-14 14:24Z; README f74b101)
+
+**N1 (S). Novelty corrected again.** Sportiello's 2015 ICERM abstract gives the square's central distance
+$d = 0.58315637\ldots$ as the real root of $d(d+1/2)(d+1) = 1$; with $d = 1/\tau$ this is our $2\tau^3-\tau^2-3\tau-2=0$.
+Kalinin posted a proof for the square on 10 Dec 2026 (not on arXiv, not refereed, square only). The paper's abstract,
+sec. 1.2, sec. 1.3, sec. 2.3 (square regime), sec. 3.10, row 36, sec. 6 item 6 and the references now say so. What
+remains ours, as far as we found: the cubic's role in rectangles (cap, switch ratio, seam), the proof route, the Lean
+switch-height theorem, the solver and the data. The combination "Sportiello's value + rooikappie's x*(s)" already gives
+the cap in closed form; noted once in sec. 1.2.
+
+**N2 (M). Discriminant.** The abstract's field discriminant is quoted (via the librarian) as -413; the cubic's is -431
+(also `FINDINGS` L28 entry: "Q(tau) has discriminant -431", PARI bnfcertify). Paper calls it "probably a typo".
+
+**N3 (M). Second-hand sources.** P1 did not read the ICERM abstract or Kalinin's PDF; both were read by the librarian
+(README: "we could not reach the ICERM site ourselves, and Kalinin quotes the same value"). The paper's reference list
+marks them as read by the project's librarian.
+
+**[RESOLVED, orchestrator 14:26Z: L19 Theorem K2 depends on Theorem R1, which needs the whole trust base incl. C1(a) (a1) and (a2), not maximality alone; with (A1)/(A2) cited through Trellis the right statement is "given the same trust base as the main result" (README Kaiser bullet). Paper sec. 2.3 and row 36 updated] N4 (M). "Conditional on maximality" for the square limit.** The paper now follows the README ("the limit exists, and
+it equals 1 - 1/tau conditional on maximality"). With maximality now cited through Trellis (row 20a), this conditional
+may be dischargeable; neither the README nor the paper says so yet. Flag for the next README refresh.
+
+**N5 (C). Earlier novelty language.** The paper no longer says the closed form or cubic is new. The 0.681425 / switch
+ratio closed form (13x^3 + 23x^2 - 21x - 47) is not claimed in [Spo15] or [Kal26] as far as the README reports.

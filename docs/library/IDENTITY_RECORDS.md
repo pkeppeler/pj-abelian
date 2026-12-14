@@ -2,7 +2,13 @@
 
 Librarian note, 2026-12-14. Every fact below was checked against the linked source and is marked **verified** (read in the source itself) or **not found** / **not verified**. No PDFs or full texts are committed. Search used WebSearch (extended mode) plus direct reads of the primary pages and PDFs.
 
-Bottom line, up front:
+> **Update 2026-12-14 (§5 below), which supersedes parts of the bottom line:**
+> - A certified **32768 × 32768** identity (1.07e9 cells) exists: `rooikappie/abelian-sandpile-identity`, by Claude agents, 23–29 Nov 2026.
+> - Its solver is essentially our method: warm start from the potential of the previous certified size, bidirectional relaxation, then the burning test.
+> - Its measured half-strip end-zone constant **x\* = 0.68142 ± 0.0001** is our cap ≈ 0.6814W. The repository has no closed form; deriving λ exactly is its open problem #1.
+> - Bou-Rabee's "Dynamic dimensional reduction" code is not an identity record.
+
+Bottom line, up front (as first written; see the update above):
 - **Size.** The largest square-grid identity I could find anywhere is **16384 × 16384 (2.7e8 cells)**, from a blog post dated 2026-03-08. Our 28800 × 43200 (1.24e9 cells) and 33600 × 50400 (1.69e9 cells) are about 4.6× and 6.3× more cells. I found nothing larger.
 - **Method: largely published, though not in a peer-reviewed venue.** The same blog post computes the n × n identity by:
   1. upscaling the n/2 identity;
@@ -96,3 +102,91 @@ Other leads from the request:
   - Nothing proved rules out a fast sequential algorithm. All of these results concern parallel complexity, NC vs P.
   - No known lower bound beats linear time for sequential identity computation.
   - So a W³ (or better) sequential algorithm conflicts with no theorem.
+
+## 5. Follow-up (2026-12-14): Bou-Rabee's code, and a newer record that changes the picture
+
+### 5.1 Bou-Rabee, "Dynamic dimensional reduction in the Abelian sandpile" (DDR)
+
+**Sources (all verified):**
+- Paper: [arXiv 2009.05968](https://arxiv.org/abs/2009.05968) v2 (29 Dec 2021); CMP 390 (2022) 933–958, doi 10.1007/s00220-022-04322-z. Read from the arXiv source; the code ships in the arXiv upload.
+- Code: [nitromannitol/arbitrarydim_sandpiles](https://github.com/nitromannitol/arbitrarydim_sandpiles) @ `339abc2` (2026-11-11). Julia 1.5+, CPU, plus CUDA via CUDA.jl.
+- Superseded 2D OpenCL code: [nitromannitol/sandpiles](https://github.com/nitromannitol/sandpiles) @ `ae5f5b7` (Julia 0.5/0.6, deprecated).
+- Lean formalization of the paper: [nitromannitol/Dynamic-Dimensional-Reduction](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction) @ `93f9348` (2026-12-10).
+
+**What it computes.**
+- The **stabilization of the constant sandpile s₀ ≡ 2d (+k) on the cube**, by parallel toppling, not the identity.
+- It works on the sorted fundamental domain `{M ≥ x₁ ≥ … ≥ x_d ≥ 1}` (the 1/(2^d d!) symmetry reduction). The paper: "improves space complexity by a factor of d^d" for large d.
+- Its seed is the cold start s₀ itself. No warm start, no odometer approximation.
+- Output is exact by construction (stabilization). There is no recurrence or burning certificate, and none is needed for a stabilization.
+
+**Largest size reported.**
+- 3D cube, N = 2¹¹ = 2048, s₀ ≡ 7 (paper Fig. 3; `main.tex`: "$N=2^{11}$").
+- 2D, N = 200, s₀ ≡ 4 (Figs. 1–2).
+- Figure set: hypercubes of size 2^kk for d = 2…6.
+- **No runtime or hardware is reported**, in the paper or the README.
+
+**Verdict.** It neither beats nor matches our doubling seed or our continuum seed. It is a different problem (constant-start stabilization, not the identity) solved by plain parallel toppling with symmetry reduction. The relevant idea is the symmetry reduction, which our quarter-grid computation already uses in 2D.
+
+**Bou-Rabee's other papers, 2024–2026** (arXiv author query; the listing mixes in N. Bou-Rabee's MCMC papers):
+- The sandpile papers are 2610.13940 (2D avalanches are finite), 2609.02829 (divisible-sandpile explosion; Fig. 1 is a 256 × 256 box), 2604.13968 (divisible sandpiles via RWRS), plus 2102.04422 and 1909.07849.
+- None reports a large identity computation (grep for identity / simulation / grid sizes).
+- His ~25 Lean repos (`FORMALIZATIONS.md` §2) are formalizations, not computations.
+
+### 5.2 `rooikappie/abelian-sandpile-identity`: certified to n = 32768, same method as ours
+
+**Source.** [rooikappie/abelian-sandpile-identity](https://github.com/rooikappie/abelian-sandpile-identity) @ `717cac5` (2026-11-29).
+- Code is MIT; text and data are CC BY 4.0.
+- "Work by teams of Claude agents (Anthropic), 23–29 November 2026, coordinated by one Claude chat; maintainer: Dirk Lucas. Computationally certified, not peer-reviewed."
+- Raw identities (several GB) are not included; they regenerate with `code/solver`.
+- Everything below is verified from the README, `docs/WRITEUP.md`, `STATUS.md`, `data/certs_pc.txt`, `code/solver/qs.c` and `notes/`.
+
+**Sizes.**
+- Certified squares at n = 16384, 20480, 24576, 28672, **32768** (1.07e9 cells).
+- Also every even n ≤ 1104, 34 sizes in 12000–19840, rectangles a × b with a ≤ 8192 (b up to 19800), and L- and plus-shaped domains to N = 4096.
+- Comparison with ours: by cell count, our 28800 × 43200 (1.24e9) and 33600 × 50400 (1.69e9) are larger. By side, their 32768 exceeds our 28800 width, though not our 33600.
+- **Order of priority** (my reading): their certified 32768² (2026-11-28) predates our runs, as far as I know our dates.
+
+**Method** (`qs.c` header, verbatim in substance):
+1. `z = L v0` from a **warm-start guess v0**: bilinear interpolation of the previous certified size's quarter potential, scaled by (a+1)²/(a_old+1)². Otherwise a cold start via `stab(6 − stab(6))`.
+2. **Bidirectional relaxation** to a stable z, toppling both up (z ≥ 4) and down (z < 0). This is the two-sided least-action correction.
+3. **Burning loop**: z += β, stabilize, and stop when every site toppled exactly once and z returned to itself. The header says: "burning test passed ⇒ z is stable, recurrent and in the class of 0 ⇒ z IS the identity (certified)".
+
+They run on the quarter grid using both mirror symmetries, and also check `L v = e` exactly. Large sizes are re-certified by an independent full-grid checker, `burnfull.c` (`certs_pc.txt`: "qs=ok burnfull=ok").
+
+**Compared with our seeds:**
+- **Doubling seed:** theirs is the same idea. They upscale the previous *potential* directly; Eavan's blog solves Poisson for it. Both are published before us. Their two-sided relaxation is the least-action correction we use.
+- **Continuum seed:** **not used** by them (warm start or cold start only). Still not found anywhere.
+
+**Runtimes and hardware** (verified, partial):
+- n = 4096: 49 s; n = 8192: 896 s (about 15 min); n = 10240: 796 s. These are "warm start chain 1024→2048→4096→8192", on a sandbox with "Only 2 CPU cores shared by everyone".
+- The 16384–32768 chain ran on "Dirk's PC" (hardware not stated). Completion stamps: 24576 at 2026-11-28 01:05, 28672 at 11:39, 32768 at 15:12. That implies roughly 10.5 h for 28672 and 3.5 h for 32768, *including* the `burnfull` re-check. My inference, not stated.
+- A cold 24576 attempt was killed at burn round ~2000 of an estimated >20000 (`certs_pc.txt`). So the warm start is what made the large sizes feasible.
+
+**Why this matters beyond records** (flag for the orchestrator and the L-lines):
+- **Cap constant.** Their half-strip end zone is x\* = (2 − s²)/(2(2 − 2s + s²)), "exact (patch algebra)". Measured x\* = 0.68142 ± 0.0001 on 551 certified rectangles (a ≤ 8192); notes fit 0.681392 ± 0.000036 (a ≥ 512). **This is our cap ≈ 0.6814W.**
+- **Mapping our closed form into their parameters** (my arithmetic). Our h = (τ²+2τ−1)/(2(τ²+1)) = 0.6813970699 (τ = 1.714805917, the real root of 2t³−t²−3t−2). Their exact relations then give:
+  - s = 0.41684363, against their fitted central-square slope **0.416842**;
+  - k = 1 − s = 0.58315637;
+  - λ = (2k+1)/(2k+3) = **0.51995923**, inside their rigorously verified depth-3 window **[0.51993, 0.519996]** and next to their depth-4 witness at **0.51996**.
+- **What they lack.** No closed form for λ, s or x\*. `STATUS.md` "Open 1: **λ exactly** (windows appear to close near 0.51996): derive it". They refuted 11/16, (1+√3)/4, √119/16 for x\* and 13/25 for λ. A grep for "cubic", "1.3627", "0.68139", "algebraic" and "minimal polynomial" finds no cubic.
+- **Upshot.** The numeric constant (cap and switch, in their variables) is prior art from Nov 2026. Our **closed form** via τ appears to be new and would answer their open problem 1, if our h is their x\* (same geometry: the end zone of the half-strip/rectangle). The L-lines should confirm that identification.
+- **Other overlaps:** Ford-patch Hessians [[1,τ],[τ,1+1/q²]] on certified data to n = 32768; the 1995 odd/even cross relation; the CPS filling-number correction (1/6 → (s²−2s+2)/8).
+
+### 5.3 Other identity repositories found in the same sweep (metadata and README only)
+
+- [u1630022/sandpile-identity](https://github.com/u1630022/sandpile-identity) @ `911c919` (2026-03-08): Eavan's multigrid code (§1). No license file.
+- [souldeux/sandpile-identity](https://github.com/souldeux/sandpile-identity) @ `f08808c` (2026-09-29): numpy and JS explorer. Largest is **1024 × 1024**, "193 billion topples, 26 min", side 428. Not a record.
+- [yspennstate/sandpile-odd-square-identities](https://github.com/yspennstate/sandpile-odd-square-identities) @ `873d811` (2026-12-09), Y. Shmalo. A proof that u_{2c+1} is u_{2c} with its central row and column duplicated, i.e. the DRSV 1995 cross relation, which rooikappie reduced to one lemma. Small certificates only. Relevant to any odd/even size step in our pipeline.
+- [ikorfale/errata-sandpile](https://github.com/ikorfale/errata-sandpile): N ≤ 1024 (§1, not verified).
+
+### 5.4 Who cites Eavan's post
+
+- Web search (extended) found only the Hacker News thread ([item 47300343](https://news.ycombinator.com/item?id=47300343), 2026-03-08), a HN-blogs newsletter and HN summary aggregators.
+- GitHub code search for `eavan.blog`, `big-identity-sandpiles` and `u1630022` found only link aggregators and HN archives, plus this repo.
+- **No paper or repository citing it was found.** rooikappie's write-up does not cite it either (grep "eavan": 0), so the two warm-start methods look independent.
+
+**Sources checked for §5.**
+- arXiv source of 2009.05968; arXiv API author query `au:"Bou-Rabee"`; PDFs (text-grepped, not committed) of 2610.13940, 2609.02829 and 2604.13968.
+- Fresh clones of the 3 nitromannitol computation repos and the 4 identity repos above.
+- GitHub repo search "sandpile identity"; code search as listed; web search "Biggest Identity Sandpiles" OR "eavan.blog".
+- **Not reached:** the HN thread contents, and rooikappie's raw run logs (`weekend/run/logs/*`, not in the repo).

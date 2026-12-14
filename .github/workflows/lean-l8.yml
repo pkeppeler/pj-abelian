@@ -6,6 +6,9 @@ name: Lean proofs (lines/L8)
 
 on:
   push:
+    # Only the integration branch and L8's own branch: other line branches pick up these files when they
+    # merge the integration branch, and must not each start a build.
+    branches: ["claude/sleepy-newton-ik980m", "claude/line-L8-lean"]
     paths: ["lines/L8/**", ".github/workflows/lean-l8.yml", ".github/scripts/lean_axiom_check.sh"]
   pull_request:
     paths: ["lines/L8/**", ".github/workflows/lean-l8.yml", ".github/scripts/lean_axiom_check.sh"]
@@ -13,6 +16,11 @@ on:
 
 permissions:
   contents: read
+
+# A newer push to the same branch supersedes a running check.
+concurrency:
+  group: lean-l8-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:

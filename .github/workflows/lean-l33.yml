@@ -1,0 +1,89 @@
+# Independent check of L33's Lean topology layer (lines/L33): the Jordan-curve and crosscut facts behind
+# Lemmas T and G, built on TauCeti (Apache-2.0, https://github.com/TauCetiProject/TauCeti) at the pin chosen in
+# lines/L33/PHASE_A.md. No TauCeti code is stored in this repository: lake fetches it at the pin on each run.
+# Fails if:
+#  - TauCeti or Mathlib resolve to anything other than the pins in lake-manifest.json;
+#  - lines/L33 fails to build;
+#  - a theorem listed in AxiomCheck.lean is not declared in L33Topology/;
+#  - any listed theorem depends on sorry or on an axiom outside propext, Classical.choice, Quot.sound
+#    (the check is transitive, so it covers every TauCeti and Mathlib lemma the theorems use);
+#  - an escape hatch (sorry, axiom declaration, native_decide, implemented_by, unsafe, ofReduceBool) appears in
+#    the L33 sources.
+name: Lean L33 topology
+
+on:
+  push:
+    # Only the integration branch and L33's own branch: other line branches pick up these files when they
+    # merge the integration branch, and must not each start a build.
+    branches: ["claude/sleepy-newton-ik980m", "claude/line-L33-topology"]
+    paths: ["lines/L33/**", ".github/workflows/lean-l33.yml", ".github/scripts/lean_axiom_check.sh"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch supersedes a running check.
+concurrency:
+  group: lean-l33-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TAUCETI_PIN: 36c3a6a1a733119b5df3dc6028e26d69ecca6a8c
+  MATHLIB_PIN: a7bad5ae42e320dcf36ebf887120108d5239c727
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+        working-directory: lines/L33
+    steps:
+      - uses: actions/checkout@v4
+
+      # Names are compared on their last component, since sources use nested namespaces (L33.LemmaT.lemmaT is
+      # declared as `theorem lemmaT` inside `namespace L33.LemmaT`). A listed name that does not exist at all
+      # also fails the axiom check below, because `#print axioms` cannot elaborate it.
+      - name: Every theorem in AxiomCheck.lean is declared
+        run: |
+          grep -hoE "^[[:space:]]*(private )?(theorem|lemma) [A-Za-z0-9_'.]+" L33Topology/*.lean \
+            | awk '{print $NF}' | sed 's/.*\.//' | sort -u > /tmp/declared.txt
+          grep -oE "#print axioms L33\.[A-Za-z0-9_'.]+" AxiomCheck.lean | sed 's/.*\.//' | sort -u > /tmp/listed.txt
+          echo "declared: $(wc -l < /tmp/declared.txt), listed: $(wc -l < /tmp/listed.txt)"
+          missing=$(comm -13 /tmp/declared.txt /tmp/listed.txt)
+          if [ -n "$missing" ]; then echo "listed but not declared:"; echo "$missing"; exit 1; fi
+          [ -s /tmp/listed.txt ] || { echo "AxiomCheck.lean lists no theorems"; exit 1; }
+
+      - name: Escape-hatch scan (L33 sources)
+        run: |
+          if grep -nE "\bsorry\b|^[[:space:]]*axiom[[:space:]]|native_decide|implemented_by|\bunsafe\b|ofReduceBool" \
+               L33Topology.lean L33Topology/*.lean; then
+            echo "escape hatch found in lines/L33"; exit 1
+          fi
+          echo "L33: no escape hatches"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch dependencies at the manifest pins
+        run: |
+          lake env true
+          t=$(git -C .lake/packages/TauCeti rev-parse HEAD)
+          m=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "TauCeti $t"; echo "mathlib $m"
+          [ "$t" = "$TAUCETI_PIN" ] || { echo "TauCeti is not at the pin"; exit 1; }
+          [ "$m" = "$MATHLIB_PIN" ] || { echo "Mathlib is not at TauCeti's pin"; exit 1; }
+          diff .lake/packages/TauCeti/lean-toolchain lean-toolchain
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Build lines/L33
+        run: lake build
+
+      - name: Axiom check
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/lean_axiom_check.sh" AxiomCheck.lean

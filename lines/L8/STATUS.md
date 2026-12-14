@@ -2,11 +2,15 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 1003 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3979 shard theorems: 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies, the tree theorems (`YTree.lean`) and the cross-interval assembly (`YCrossTree.lean`) the L10 faithfulness theorems (`YFaithL10.lean`) and the fill-level theorem (`YFill.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 1090 theorems/lemmas of the default target (1071 before the 19 cross-family mutants `XFam.fl*`/`XFam.pt*`, which are theorems that a mutated check computes `false`) (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 4000 shard theorems (shard 0: 1610, including the 21 `XFamFan`/`XFamAsm` theorems): 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies, the tree theorems (`YTree.lean`) and the cross-interval assembly (`YCrossTree.lean`) the L10 faithfulness theorems (`YFaithL10.lean`) and the fill-level theorem (`YFill.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001691537 (commit 2d64445, 103 theorems).
+
+**Trellis bridge** (`TrellisBridge/`, separate Lake project, Lean v4.33.0, Trellis pin 45094b2): 42 theorems, not in the
+default target; built and axiom-checked by `.github/workflows/lean-trellis.yml` (weekly, on bridge pushes, on demand); first green run
+https://github.com/pkeppeler/pj-abelian/actions/runs/49285120764. Details: `TRELLIS_CHECK.md` secs. 5-10.
 
 Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
 statement carries an explicit hypothesis that is not proved here.
@@ -460,14 +464,14 @@ Cross-family contacts and `n < 0` are not covered.**
   strictly oriented (`contact_orient`: `orient = scY² (4r² + 4r + 4)`, `scY ≠ 0` since `Q = ρ0 τ^(2j) ≠ 1`,
   `rho_pow_ne_one`, `lam_ratio`), so every contact is in the closure of the hexagon's interior.
 
-### Cross-family contact certificates, L11 sec. 4.5 (`XSign.lean`, `XFam.lean`, `XFamCert.lean`, `XFamFan.lean`): certificates proved; assembly not done
+### Cross-family contact certificates, L11 sec. 4.5 (`XSign.lean`, `XFam.lean`, `XFamCert.lean`, `XFamFan.lean`, `XFamAsm.lean`): certificates proved; 4.5 proved from named hypotheses
 
 **Scope in one line: every check of `lines/L11/crosscontacts.py` (log f49074c) is kernel-checked for Lean
 definitions of the objects it uses, for every unit interval `n ≥ 0`. NOT included: the wall trees (top, left) and the P
 tree as Lean trees; "containers of different families meet only on the separating lines" (L11 4.3, `alpha_proof.py`,
 `alphaP_proof.py`); "wall contacts lie strictly inside the open strips of their nodes" (`wall_hex_proof.py` (v)); the
-faithfulness of the wall and P objects to L10; the assembly into "contacts of different families coincide only at the
-shared `z_(n,n+1)`".**
+faithfulness of the wall and P objects to L10. The assembly into "contacts of different families coincide only at the
+shared `z_(n,n+1)`" is proved from these as named hypotheses (`CrossHyp`, `CrossHyp0`, below).**
 
 * `XSign.lean`: `posRE e` (strict sign of a reified expression on the unit box): every divisor strictly signed, and
   `N · D > 0` for `(N, D) = RE.norm e`; bisection trees found by a search (`findCert`) and re-checked by the existing
@@ -493,6 +497,22 @@ contact fact ("`z_(m-1,m)` is the root Y contact of `I_(m-1)`, strictly outside 
 `alpha_proof.py` and `yunit_contacts.py`; the second half is L8's `zc_cone` plus `crossU` (`YCrossGeo.lean`), the first
 half is not formalised. Transport from the script's normalisation to L8's placement `rootN o n` is a positive homothety
 (`lam^n`) plus a translation, under which all these signs are invariant; it is not stated as a Lean theorem.
+**4.5 as a conditional theorem (`XFamAsm.lean`, shard 0).** `crossFamily_contacts` (`n ≥ 1`) and `crossFamily_contacts0`
+(`n = 0`): for arbitrary contact sets `CY` (seam Y of `I_n`), `CW`, `CW'` (top wall nodes `[m, m+1]`, `[m-1, m]`), `CP`
+(seam P), `CL`, `CL'` (left wall nodes), `CY ∩ CW ⊆ {z}`, `CY ∩ CW' = ∅`, `CL ∩ CP ⊆ {z_P}`, `CP ∩ CL' = ∅`. Containers are
+convex hulls of their vertex lists (they contain the fan unions `U`). **hyp** fields of `CrossHyp e wr ...`:
+
+| field | statement | L11 source |
+|---|---|---|
+| `yTree`, `wTree`, `pTree`, `lTree` | every contact is the node's root contact or lies in one of its two child containers | 3.8 / Lemma Y (ii) (Y; proved in L8 for `U`, not yet transported to this normalisation), `wall_hex_proof.py`, `alphaP_proof.py` |
+| `yAbove` | Y contacts of `I_n` have `η ≥ Dw_(m-1)` | 4.3, `alpha_proof.py` |
+| `wRoot_h`, `wBelow` | the root contact `wr` of `[m-1, m]` has height `Dw_(m-1)`; non-root ones are at most their child container's height | sec. 1.5, `wall_hex_proof.py` |
+| `wRootOff` | `wr` is not a Y contact of `I_n` | `alpha_proof.py` + `yunit_contacts.py` (L8: `zc_cone`, `crossU` for the second half) |
+| `pRight`, `lLeft` | P contacts have `ξ ≥ S_ξ(m)`, left-wall contacts of `[m-1, m]` have `ξ ≤ Dv_(m-1)` | 4.3, `alphaP_proof.py` |
+| `yTree0`, `wInRoot` (`CrossHyp0`, `n = 0`) | non-root Y contacts in the children's `U` (L8's fans); top-wall contacts in the root wall hull | Lemma Y (ii); `wall_hex_proof.py` |
+
+Proved inputs used: `topWall_side`, `topWall_m1_L`, `topWall_m1_R`, `LeftWallSide` (`leftWall_side1/2`), `wallStep`.
+
 Mutants (`XFamCert.lean`, 19 theorems `fl*`, `pt*`): for every container check, the same check with one inequality
 flipped, or with a moved contact/vertex, or with a wrong separating line, is computed `false` by the kernel, so none of
 the checks is vacuous.

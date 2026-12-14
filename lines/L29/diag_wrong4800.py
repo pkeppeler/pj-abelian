@@ -15,13 +15,15 @@ from fractions import Fraction as Fr
 from collections import Counter
 import numpy as np
 from scipy.ndimage import label, distance_transform_edt, binary_dilation
-from common29 import qdims, load_identity, SCR
+from common29 import qdims, load_identity, find_file, SCR
 from cont29 import continuum
 import gencat
 from exp_cont import build
 from prep import segmentation
 
-annals = sys.argv[1]; W = int(sys.argv[2]) if len(sys.argv) > 2 else 4800; H = 3 * W // 2
+annals = sys.argv[1]; W = int(sys.argv[2]) if len(sys.argv) > 2 else 4800
+# use the height of the stored verified identity when one exists (7801 is stored at H=11702, not 3W//2)
+_f, _Hf = find_file(W); H = _Hf if _f is not None else 3 * W // 2
 K, DELTA, BLOCK, MINPIECE = 3.0, 3, 32, W // 3          # = idfree.py's rule
 EXPECT = {4800: 42358, 600: 0}.get(W)
 t0 = time.time()
