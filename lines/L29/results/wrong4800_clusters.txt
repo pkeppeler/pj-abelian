@@ -1,0 +1,40 @@
+== comp size 31117 bbox y729-984 x994-1198 seeds 1267
+  pid 1756 A=(37/36,1,-5/6) cells 3018 wrong 3000 big
+  pid 1757 A=(1,37/36,-5/6) cells 2958 wrong 2950 big
+  pid 1758 A=(50/49,1,-6/7) cells 2476 wrong 2419 big
+  pid 1759 A=(1,50/49,-6/7) cells 2499 wrong 2385 big
+  pid 1754 A=(26/25,1,-4/5) cells 7049 wrong 2141 big
+  pid 1761 A=(1,122/121,-9/11) cells 905 wrong 904 small
+  pid 1760 A=(122/121,1,-9/11) cells 892 wrong 892 small
+  pid 1765 A=(1,197/196,-11/14) cells 1337 wrong 867 small
+  pid 1764 A=(197/196,1,-11/14) cells 1294 wrong 824 small
+  pid 95742 A=(121/124,32/31,-51/62) cells 910 wrong 390 small
+  pid 103882 A=(44/43,169/172,-73/86) cells 359 wrong 355 small
+  pid 103994 A=(169/172,44/43,-73/86) cells 350 wrong 346 small
+  pid 94605 A=(32/31,121/124,-51/62) cells 948 wrong 337 small
+  pid 95744 A=(361/369,42/41,-101/123) cells 311 wrong 264 small
+  owner web frac 0.454  true patches: [((('1', '37/36', '-5/6'),), 5148), ((('37/36', '1', '-5/6'),), 4206), ((('26/25', '1', '-4/5'),), 3063), ((('1', '50/49', '-6/7'),), 1541), ((('1', '122/121', '-9/11'),), 1211), ((('1', '1', '-7/8'),), 1029)]
+  true patches intersecting bbox: 15 web frac in bbox 0.383
+  continuum pieces in bbox: 1438 of which >=1600 cells: 9
+  excess by radius-from-centroid quartile: [5.9, 4.2, 2.9, 2.3]
+  seed owners: Counter({'web': 1050, 'patch': 217})
+== comp size 11013 bbox y220-352 x493-646 seeds 48
+  pid 71773 A=(1/3,7/4,-5/2) cells 4068 wrong 2770 big
+  pid 71775 A=(3/8,5/3,-5/2) cells 913 wrong 910 small
+  pid 71779 A=(25/88,19/11,-27/11) cells 381 wrong 350 small
+  pid 72395 A=(25/88,19/11,-28/11) cells 384 wrong 346 small
+  pid 72112 A=(25/73,122/73,-181/73) cells 321 wrong 321 small
+  pid 72113 A=(25/73,122/73,-184/73) cells 317 wrong 304 small
+  pid 1060 A=(1,2,-2) cells 98065 wrong 177 big
+  pid 72111 A=(2/5,13/8,-5/2) cells 182 wrong 173 small
+  pid 72221 A=(73/217,362/217,-540/217) cells 113 wrong 113 small
+  pid 72116 A=(73/217,362/217,-545/217) cells 112 wrong 112 small
+  pid 71782 A=(73/265,458/265,-652/265) cells 135 wrong 103 small
+  pid 72222 A=(8/23,305/184,-57/23) cells 99 wrong 99 small
+  pid 72115 A=(8/23,305/184,-58/23) cells 96 wrong 93 small
+  pid 71780 A=(49/169,290/169,-415/169) cells 92 wrong 90 small
+  owner web frac 0.504  true patches: [((('1/3', '7/4', '-5/2'),), 3455), ((('3/8', '5/3', '-5/2'),), 1859), ((('4/15', '26/15', '-38/15'),), 144)]
+  true patches intersecting bbox: 10 web frac in bbox 0.418
+  continuum pieces in bbox: 610 of which >=1600 cells: 3
+  excess by radius-from-centroid quartile: [4.8, 3.8, 2.9, 1.6]
+  seed owners: Counter({'web': 48})
