@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 16:30Z (orchestrator reruns): L30 corner fit and L29 7801 diagnostic reproduced
+- rr133: hs.c dumps at 100, 193, 372, 716, 1378 (c = 68, 132, 253, 488, 939), then corner_fit.py. Output is
+  identical to L30's: residual ratios 0.22, 0.55, 0.33, 0.42; P1 and P2 each hold at 3 of 4 steps.
+- rr135: diag_wrong4800.py at 7801 from a full clean copy of HEAD (3173 s). Every substantive line of
+  results/wrong7801.txt is identical: 694,135 wrong cells, 10,487 seeds, seed causes 6762 / 2560 / 1165. The only
+  differences are progress lines the committed file omits.
+- README rows for L29 and L30 now show them as paused, with these results.
+
 ## 2026-12-14 16:18Z (R30 f990606, merged; docs/referee_31.md): L33's Lean topology is faithful; no MISMATCH, three fixes to the ledger
 - FAITHFUL: theta-curve and crosscut split (B); concat_arc (C1); Lemma G (C4: the piece family is exactly NOTES
   11.3's, and strip = (B1)); the wrappers.
