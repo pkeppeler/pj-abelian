@@ -82,7 +82,7 @@ All Lean below is compiled only in the L8 session (v4.33.0, Trellis pin 45094b2)
 
 ## 2026-12-14 06:01Z (orchestrator): rerun queue A stopped at its time limit; status of clean-copy reruns
 
-- Queue A (rr97 to rr115) finished; it was stopped by the 2 h background limit during rr116. Nothing in it is lost. Queue B (rr116 to rr120: L21 JC 2.54/2.55 gates, referee 27 mutants, L23 M79/M80 pdslope and fdid with mutants) finished: every real check IDENTICAL, every mutant killed (exit 1 / RESULT FAIL as expected); rr113 (c(W) at 3500), rr122 (L26 K = 1000) and r15_unitU 1500 are still to run.
+- Queue A (rr97 to rr115) finished; it was stopped by the 2 h background limit during rr116. Nothing in it is lost. Queue B (rr116 to rr120: L21 JC 2.54/2.55 gates, referee 27 mutants, L23 M79/M80 pdslope and fdid with mutants) finished: every real check IDENTICAL, every mutant killed (exit 1 / RESULT FAIL as expected); rr113 (c(W) at 3500 from scratch with hs.c) did NOT finish: killed at its 4 h limit with no output, so no verdict; relaunched with a 12 h limit alongside the 33600 reproduction. rr122 (L26 K = 1000) and r15_unitU 1500 run after the 33600 reproduction (memory).
 - Every committed log in rr97 to rr115 reproduced, except for setup errors of mine, now redone:
   - test_peel (L29) and gen_catalog 600 (L29): my scratch copy lacked the sandpile and solver folders. Redone: both pass, gen_catalog identical.
   - r26_mutants (referee 26 on L24 dcz3): I passed the wrong scratch path. Redone: identical.
