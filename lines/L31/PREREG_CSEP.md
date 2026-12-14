@@ -35,3 +35,21 @@ Scoring per width: right / wrong / undecided against the true c.
   the clean negative and is not pre-registered.
 - Otherwise a holdout pre-registration follows, appended here before it runs: the 370 widths with W >= 1480, fixed
   count, one wrong decision fails it.
+
+## Calibration result (logs/csep_calib.log, `csep.py calib`)
+
+- 321 widths: right 237, wrong 0, undecided 84 (83 with none kept, 1 with both kept). 74% decided.
+- Per survivor (c' - c, passes):
+  - c' = c: 240 pass, 249 fail.
+  - c' = c - 1: 1 pass, 387 fail.
+  - c' = c + 1: 0 pass, 34 fail.
+- Stop rule not triggered.
+- Caveat on what the test uses: the stored P1 cells are extracted from v_inf. This is the same status as top_step's
+  extracted mode, which uses Y1 from v_inf. So this is a level-1 -> level-0 inference, not a from-scratch computation.
+
+## Holdout pre-registration (appended before running)
+
+- Widths: the 370 widths of data/ctable_extracted.tsv with W >= 1480, all of them.
+- The test and the decision rule are exactly as above (`csep.py holdout`, unchanged from the calibration commit).
+- Pass: 0 wrong decisions; one wrong decision fails it.
+- Also reported: the decided fraction. The expectation from calibration is about 74%, stated, not scored.
