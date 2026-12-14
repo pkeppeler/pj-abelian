@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 1003 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3976 shard theorems: 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies, the tree theorems (`YTree.lean`) and the cross-interval assembly (`YCrossTree.lean`) the L10 faithfulness theorems (`YFaithL10.lean`) and the fill-level theorem (`YFill.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 1003 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3979 shard theorems: 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies, the tree theorems (`YTree.lean`) and the cross-interval assembly (`YCrossTree.lean`) the L10 faithfulness theorems (`YFaithL10.lean`) and the fill-level theorem (`YFill.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -431,8 +431,18 @@ L10's construction in Lean: `FD` (`p_a/k_a`, `p_b/k_b`, `X, Y` at both ends, `I_
 | `hexY_child_contacts` | child contacts are hexagon vertices 2, 4 | proved earlier (`YSide.lean`) |
 | `contact_triangle_Y_tau`, `unit_rho`, `sX_tau` | contact triangle shape; `Q` on unit intervals; the mediant rule is `tree_of_intervals`' | proved earlier |
 
-Not L10 objects: the containers `contY`, fans and `U = InU` are proof devices whose only role is `Z ⊆ U` (Lemma Y (ii))
-and the cone/nesting arguments; they need no faithfulness.
+| **`l10_II`**, **`l10_fills`**, `ZL_eq` | the chain with no gap: for L10's own objects (critical points of `Y_a - Y_b`; hexagons `ZL` with LPS-tangent apexes), distinct Farey intervals `(n, p) ≠ (m, p')` of all unit intervals `n, m ≥ 0` have distinct contacts and interior-disjoint hexagons | proved, new |
+
+Parameter range: F1-F4 hold at every node of every unit interval `n ≥ 0` (all addresses `p`), i.e. exactly the nodes
+of `yAll_II`/`yAll_fills`; the latter are proved for every base point, in particular `S(-1)`. The certificates'
+ranges are not a separate restriction: the per-node certificates cover the whole real set (`RealParam`, which every
+node satisfies, `node_real`), and the cross-interval tests cover `q ≤ 15/32`, `q ≤ 1/4`, `q ∈ [1/8, 1/4]`, which contain
+the actual `q_n = dY_n/(dX_n + dY_n)` of L10's roots (`qA`, `qB`, `qC`). So: L10 objects = Lean objects at these
+nodes (F1-F4), and the Lean objects satisfy (II) and interior-disjointness there.
+
+Not L10 objects: the containers `contY`, fans and `U = InU` are proof devices. Their only roles are `Z ⊆ U` (Lemma Y
+(ii), part of `NF`, proved at every node for `ZY`, which IS the F4-faithful hexagon by `ZL_eq`) and the cone/nesting
+arguments. So they need no faithfulness; the dependency is exactly that `Z ⊆ U` is proved for the hexagon of F4.
 
 ### Fill-level (1a)/(1b), Y side, all unit intervals `n ≥ 0`, from the fill reduction (`YFill.lean`): proved, hyp `FillRed`
 

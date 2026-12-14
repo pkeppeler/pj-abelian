@@ -377,4 +377,32 @@ theorem hexagon_faithful_node (n : ℕ) (IX0 IY0 : ℝ) (p : List Bool) :
   simp only [H, rt, node_faithful n IX0 IY0 p]
   exact hexagon_faithful (fd_inv n IX0 IY0 p)
 
+/-! ## The chain: L10's contacts and hexagons satisfy (II) and interior-disjointness -/
+
+/-- L10's hexagon of the Farey interval at address `p` in `I_n` (vertices on LPS's tangent lines by F4). -/
+noncomputable def ZL (n : ℕ) (IX0 IY0 : ℝ) (p : List Bool) : Set Pt :=
+  let d := fdNode n IX0 IY0 p
+  convexHull ℝ (Set.range (hexY tau d.r d.dX d.dY (Spt d.Xa d.Ya)))
+
+theorem ZL_eq (n : ℕ) (IX0 IY0 : ℝ) (p : List Bool) :
+    ZL n IX0 IY0 p = ZY (rootN (Spt (X0c * lam) ((1 - X0c) * mu)) n) p := by
+  simp only [ZL, ZY, node_faithful n IX0 IY0 p, FD.toNode]
+
+/-- **(II) for L10's construction**: for distinct Farey intervals `(n, p) ≠ (m, p')` of the unit intervals `n, m ≥ 0`,
+the critical points of `Y_a - Y_b` (L10's contacts) are distinct. -/
+theorem l10_II (IX0 IY0 IX0' IY0' : ℝ) (n m : ℕ) (p p' : List Bool) (h : (n, p) ≠ (m, p')) (Ra Rb Ra' Rb' : ℝ)
+    (z z' : Pt)
+    (hz : (((fdNode n IX0 IY0 p).pieceA Ra).sub ((fdNode n IX0 IY0 p).pieceB Rb)).grad z = (0, 0))
+    (hz' : (((fdNode m IX0' IY0' p').pieceA Ra').sub ((fdNode m IX0' IY0' p').pieceB Rb')).grad z' = (0, 0)) :
+    z ≠ z' := by
+  rw [contact_faithful] at hz hz'
+  rw [hz, hz']
+  exact yAll_II _ n m p p' h
+
+/-- **Interior-disjointness for L10's hexagons**, all Farey intervals of all unit intervals `n ≥ 0`. -/
+theorem l10_fills (IX0 IY0 IX0' IY0' : ℝ) (n m : ℕ) (p p' : List Bool) (h : (n, p) ≠ (m, p')) :
+    interior (ZL n IX0 IY0 p) ∩ interior (ZL m IX0' IY0' p') = ∅ := by
+  rw [ZL_eq, ZL_eq]
+  exact yAll_fills _ n m p p' h
+
 end SandpileL8.YT

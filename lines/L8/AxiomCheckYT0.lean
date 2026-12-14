@@ -1561,6 +1561,9 @@ import SandpileL8.YTShard0
 #print axioms SandpileL8.YT.farey_m
 #print axioms SandpileL8.YT.hexagon_faithful
 #print axioms SandpileL8.YT.hexagon_faithful_node
+#print axioms SandpileL8.YT.ZL_eq
+#print axioms SandpileL8.YT.l10_II
+#print axioms SandpileL8.YT.l10_fills
 #print axioms SandpileL8.YT.rho_pow_ne_one
 #print axioms SandpileL8.YT.scY_ne
 #print axioms SandpileL8.YT.contact_orient
