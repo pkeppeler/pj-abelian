@@ -68,3 +68,41 @@ Scoring per width: right / wrong / undecided against the true c.
   1. The 176 undecided widths (84 + 92). In nearly all of them the true c' fails the test, so the stored P1 cell
      is not the true P0 cell's partner, or P0's cell is not of the constructed form.
   2. Whether P1 itself can come from level 2 the same way, which is where a recursion would start.
+
+# Part 2: the pd' > 0 partner form (written before evaluating it on any width)
+
+Diagnosis of the 176 undecided widths (exploratory, from the table):
+- All 176 have pd > 0.
+- In 167 of them a stored P0 cell other than the constructed upper cell chains to P1.
+- On the calibration range, the stored P0 cells that chain to P1 when pd > 0 most often have the tangent form
+  (-(W+1), -(c+1), T(c+1)), with e = T(-b): 1284 such cell pairs, against 345 for the upper cell.
+
+## Rule 2 (fixed here)
+
+For a survivor (b, yd, c'), compute pd' = T(c'+1) - R as before. Try these candidate P0 cells, in this order:
+1. if pd' = 0: the tangent cell (-(W+1), -(c'+1), T(c'+1));
+   if pd' > 0: the upper cell (-(W+1), -c', T(c'+1) - pd');
+2. if pd' > 0: also the tangent cell (-(W+1), -(c'+1), T(c'+1)).
+
+The survivor passes if any tried cell has an exact zero saddle with a stored P1 cell. The pairing uses
+quad('P', 0, .) and quad('P', 1, .), exactly as in part 1. No stored P0 cell is used: the candidate cells are
+built from the survivor alone.
+
+The decision rule is unchanged: keep the c' with a passing survivor; decide iff exactly one c' is kept. Score right,
+wrong or undecided. Script: `csep.py` with mode `calib2` / `holdout2` (rule 2), added in the same commit as this text.
+
+## Calibration set (existing widths, named)
+
+All 691 widths listed in data/ctable_extracted.tsv (committed at 3aea784), W 67..2961. This includes the 321 + 370
+widths scored under rule 1. Stop rule: any wrong decision, or fewer decided than rule 1 (515), means report it and
+do not run a holdout.
+
+## Holdout plan (fresh widths; no data exists yet)
+
+- Widths W = 2965..3164 (200 widths, outside feats' range 3..2964). They will be generated with run_range.sh only
+  after the orchestrator has merged this commit into integration.
+- Cost estimate: about 40 min wall time on 4 cores, as 4 chunks of 50 with one seeded scale each. Timing check: an
+  existing chunk 2961..2964 reproduced its feats exactly, in 7.7 min including a 6 min seed.
+- Holdout set: the fresh widths whose extracted-mode survivors disagree on c (ctable rule). Expected about 45 of
+  the 200.
+- Pass: 0 wrong decisions under rule 2; one wrong fails it. The decided fraction is reported.

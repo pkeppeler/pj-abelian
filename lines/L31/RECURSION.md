@@ -852,6 +852,16 @@ What the c(W) recursion can and cannot take from this.
     Pre-registered holdout: 278 right, 0 wrong of 370, 92 undecided. PASS.
   - With the widths where c is already pinned, c is decided in 1675 of 1851 tested widths with none wrong. This
     uses level-1 cells extracted from v_inf, so it is a level-1 -> level-0 step, not a from-scratch value.
+  - Why level 0 is decidable and level 1 is not, by the same means [proved/cert by citation]:
+    - The P1-P2 (and Y1-Y2) chain zero saddle is one of the laws in 2.4b. With wall touch, both chains and the rung,
+      level k given level k+1 still has 4-5 survivors on average at k = 1, never one [cert], and Theta(W) at
+      mirror levels for every W [proved, 2.4c]. So "P1 from P2 by chain laws" cannot pin P1, and it was not tested
+      again.
+    - Level 0's candidates come from somewhere else: the centre column. L16's n_j pattern sums to g(xc) (c' from
+      R = g(xc) - MY, and the slope identity b + c' - [yd > 0] - [pd' > 0] = -1 - s0). That is a global
+      axis-sum identity, and one chain law (P0-P1) then cuts the finite set.
+    - So what decides c is the axis-sum identity plus one chain law. A recursion one level down needs a level-1
+      sum identity. The conjecture for that is stated before testing (below, when written).
 
 ## 3. Recursion tests
 
