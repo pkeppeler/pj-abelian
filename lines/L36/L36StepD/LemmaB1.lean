@@ -49,6 +49,31 @@ theorem lemmaB1 {S D B : Set V} {u : V → ℝ} {G : ℝ≥0} (hu : LipschitzOnW
   · rw [dist_comm, dist_comm x]; exact key y hy x hx
   · rw [hB0 x hx, hB0 y hy, dist_self]; positivity
 
+/-- **R32 C7: the NOTES' hypothesis shape.** NOTES 4.12 assumes `u` Lipschitz on `S` and `u → 0` at the points of
+`D` (from inside `S`). If moreover `u = 0` on `D` (u* is defined as `0` on the walls), then `u` is Lipschitz on
+`S ∪ D`, which is `lemmaB1`'s hypothesis. -/
+theorem lipschitzOnWith_union_of_tendsto {S D : Set V} {u : V → ℝ} {G : ℝ≥0} (hu : LipschitzOnWith G u S)
+    (hD : D ⊆ closure S) (hD0 : ∀ x ∈ D, u x = 0) (hlim : ∀ d ∈ D, Tendsto u (𝓝[S] d) (𝓝 0)) :
+    LipschitzOnWith G u (S ∪ D) := by
+  have key : ∀ s ∈ S, ∀ d ∈ D, dist (u s) (u d) ≤ G * dist s d := by
+    intro s hs d hd
+    haveI : (𝓝[S] d).NeBot := mem_closure_iff_nhdsWithin_neBot.1 (hD hd)
+    have h1 : Tendsto (fun x => dist (u s) (u x)) (𝓝[S] d) (𝓝 (dist (u s) 0)) :=
+      tendsto_const_nhds.dist (hlim d hd)
+    have h2 : Tendsto (fun x => (G : ℝ) * dist s x) (𝓝[S] d) (𝓝 (G * dist s d)) :=
+      ((tendsto_const_nhds.dist tendsto_id).mono_left nhdsWithin_le_nhds).const_mul _
+    have hle : ∀ᶠ x in 𝓝[S] d, dist (u s) (u x) ≤ G * dist s x := by
+      filter_upwards [self_mem_nhdsWithin] with x hx
+      exact hu.dist_le_mul s hs x hx
+    rw [hD0 d hd]
+    exact le_of_tendsto_of_tendsto h1 h2 hle
+  refine LipschitzOnWith.of_dist_le_mul fun x hx y hy => ?_
+  rcases hx with hx | hx <;> rcases hy with hy | hy
+  · exact hu.dist_le_mul x hx y hy
+  · exact key x hx y hy
+  · rw [dist_comm, dist_comm x]; exact key y hy x hx
+  · rw [hD0 x hx, hD0 y hy, dist_self]; positivity
+
 /-- Consequence: continuity on `S ∪ B`, in particular on `closure S` when `closure S ⊆ S ∪ B`. -/
 theorem lemmaB1_continuousOn {S D B : Set V} {u : V → ℝ} {G : ℝ≥0} (hu : LipschitzOnWith G u (S ∪ D))
     (hD0 : ∀ x ∈ D, u x = 0) (hB : B ⊆ closure D) (hB0 : ∀ x ∈ B, u x = 0) (hSB : closure S ⊆ S ∪ B) :
