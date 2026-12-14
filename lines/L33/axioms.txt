@@ -232,3 +232,7 @@
 'L33.Pkg.stepE_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.Pkg.stepV_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.Pkg.stepGraph_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Pkg.seam_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Pkg.S_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Pkg.stepGraph_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.Pkg.epsY_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]

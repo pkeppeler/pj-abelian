@@ -1111,3 +1111,19 @@ by `swapH`, `frameP`), `G₀` with `hY0match`/`hP0match`, `hYball`/`hPball` (A.8
 
 Witness: the real configuration (LPS fills of the four families per unit, L11's certificates for the pair Props, L10
 Theorem 1 and (E3) for the seam, and the unit structure of 6.6 / A.7). AxiomCheck: 11 entries added (234 total).
+
+## Modelling package, step 4 (iv) part 1: A.8 for the step graphs (`PackageBall.lean`)
+
+- **`stepGraph_ball`** (`hYball` as a theorem for the built graphs): `(stepGraph k).EU {0,…,5} ⊆ closedBall 0 (epsY k)`,
+  `epsY k = 2 S_ξ(n+1) + (259/60)(dX + dY)(U k) + 3 w_{n+1}`. Wall segments: `|p| ≤ w_{n+1}`. Wall chain: wall (G3) ball
+  (`g3_ball_wall`). Seam chain: (G3) ball (`Frame.g3_ball`) about `S(n)`, with `|S(n)| ≤ 2 S_ξ(n)` (`S_norm`). Seam over
+  `[0, S_ξ(n+1)]`: `|p| ≤ 2ξ` (`seam_norm`).
+- **`epsY_tendsto`**: `epsY k → 0` given that `S_ξ(n+1)`, `dX + dY` of `U k`, and `w_{n+1}` tend to `0`.
+
+| input | tag | statement | source |
+|---|---|---|---|
+| `QSeamBound.fle` | (a) | `f ξ ≤ ξ` on `[0, S_ξ(0)]` | (E3): `S_η = (X − Y)/2 ≤ (X + Y)/2 = S_ξ` (`Y ≥ 0`) |
+| `epsY_tendsto` hypotheses | A.7 | unit sizes tend to `0` | L8 closed form (`X_n = X0 λ^n`, `Y_n` with `μ^n`), pending |
+
+Witness: the real configuration, as for `stepGraph`. AxiomCheck: 4 entries added (238 total). Remaining in step 4
+(iv): `G₀` with `hY0match`/`hP0match`, the P side (left wall via `swapH`), and `hQ`.
