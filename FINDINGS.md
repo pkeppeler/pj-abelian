@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 16:45Z (L33 9cd76e5 merged): the parent-cusp case of the sector lemma is in Lean
+
+* L33 9cd76e5 adds `L33.cusp_sectors` and `L33.theta_cusp` (CuspSectors.lean, 500 lines). The sector core is
+  generalised to open angular windows that may touch; the two cusp arcs get windows (beta - alpha, beta) and
+  (beta, beta + alpha), so the common tangent ray is off all arcs and is the reference ray of the thin cusp face.
+  STATUS.md also carries the fixes for R30's F1-F3 (the ledger no longer claims the strict-ray theorems cover the cusp
+  case).
+* Independent check: CI run 49335943867 on 9cd76e5, success. 154 declared, 43 listed, no escape hatches, TauCeti pin
+  36c3a6a, 10933 jobs, all 43 listed theorems use only propext, Classical.choice, Quot.sound. Scope check clean
+  (lines/L33 only). Merged by exact SHA.
+* Not yet checked: that the hypotheses s1, s2 (the two cusp arcs in opposite open half-planes of the common tangent
+  line) say what the hand argument (lines/L10/NOTES.md l. 947-958) establishes. Sent to R30. README says "pending".
+* README: the cusp case moves from "hand-proved" to "in Lean, faithfulness check pending"; L33 row now 43 top theorems.
+  The patch-closure contact statement stays hand-proved.
+
 ## 2026-12-14 16:30Z (orchestrator reruns): L30 corner fit and L29 7801 diagnostic reproduced
 - rr133: hs.c dumps at 100, 193, 372, 716, 1378 (c = 68, 132, 253, 488, 939), then corner_fit.py. Output is
   identical to L30's: residual ratios 0.22, 0.55, 0.33, 0.42; P1 and P2 each hold at 3 of 4 steps.
