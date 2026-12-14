@@ -853,3 +853,108 @@ are covered by nothing. R19 referees both items in full (PASS / FIX / FAIL per i
 a clean copy, mutates inputs, and states what is proved for all q and what is cited or certified only.
 
 Deliverable: docs/referee_20.md, and analysis/referee_20/ for scripts and logs.
+
+## Lean analytic core: L35, L36, L37 (the user asked for all of it in Lean, 2026-12-14)
+
+Goal: replace trust-base items (a) C1-C3 and (d) Steps B and C, plus the hand-written analytic part of Step D, with
+Lean. The end state is one Lean theorem, H_switch(W)/W -> 2h, whose only remaining inputs are the Python certificates
+(trust-base item (b)) and nothing hand-written. Map: `lines/L9/PROOF.md` secs. 0.1, 2-4 and 6; `docs/library/FORMALIZATIONS.md`
+sec. 2; `docs/citations_hardening.md`.
+
+### Shared rules (all three lines)
+
+- **Toolchain.** Use L33's pin (Lean v4.37.0-rc2, TauCeti `36c3a6a1a733119b5df3dc6028e26d69ecca6a8c`, Mathlib through
+  TauCeti), so the lines can import each other and L33 by path later. Depend on outside Lean code only as a Lake `require`
+  pinned to a commit, after checking its license (Apache/MIT/BSD only). Never copy outside code or text into the repo.
+  A repo with no license file is a reading reference only.
+- **Layout and CI.** Same as `lines/L33`: `lakefile.toml`, `lean-toolchain`, a root module, and `AxiomCheck.lean` with
+  `#print axioms` for every top theorem. CI (added by the orchestrator when you report your pin) rejects:
+  - sorry, `axiom` declarations, native_decide, implemented_by, unsafe and ofReduceBool;
+  - any axiom other than propext, Classical.choice and Quot.sound.
+- **Inputs.** A result you have not proved yet enters as a hypothesis: a named `Prop` or structure field, cited to its
+  exact source (paper, theorem number, arXiv version). Never as an `axiom`. Each named input must be:
+  - (i) faithful to its source;
+  - (ii) no stronger than the source;
+  - (iii) satisfiable. Give a witness or an explicit instance, or say why it is the real object.
+  Theorems with contradictory hypotheses are the main known failure mode (L33's vacuous cusp theorem, FINDINGS
+  2026-12-14). Definitions get the same scrutiny: a wrong viscosity definition can make every theorem trivially true.
+- **Statement matching.** Where you re-prove an L8 or L33 result, keep its name and statement text, so a referee
+  script can compare them (as L33 did with L8).
+- **Writes.** Only `lines/LXX/`. Status in `lines/LXX/STATUS.md` with two lists: proved, and hypothesis-only items
+  with sources. Notes in `lines/LXX/NOTES.md`. A referee reads only STATUS and the Lean, never NOTES, so put every
+  statement a referee must check in STATUS.
+- **Pushes.** Each push to your branch starts a CI build, and a new push cancels the one running. Batch commits and
+  push at most about every 30 minutes, or when the orchestrator asks.
+- **Papers.** These sessions have full network access. Read arXiv and other sources directly; ask the librarian
+  (session in docs/lines.md) for hard-to-find items. Never commit full texts or PDFs. Short quoted theorem statements
+  are fine.
+- **Reporting.** Message the orchestrator at milestones: your pin, the first CI-ready push, each proved block, and
+  any statement you find false or stronger than its source. Send a commit hash only after the commit returns.
+  Contact no one outside the project.
+
+## L35: Steps B and C in Lean (convergence and cap convergence; CIL)  (branch `claude/line-L35-convergence`)
+
+Source of truth: `lines/L9/NOTES.md` secs. 2 and 3 and `lines/L9/PROOF.md` secs. 2-3. Our proof, not Pegden-Smart's
+paper, is what gets formalized. It cites only C2 (Crandall-Ishii-Lions 1992: Lemma 3.1, Theorem 3.2, and the sec. 2
+equivalence of test-function and semijet definitions).
+1. **Definitions (do these first and tell the orchestrator, because L36 builds on them):**
+   - Gamma_3, as in PROOF.md sec. 2;
+   - viscosity sub- and supersolutions of D^2 u in dGamma_3 on Omega = (0,1) x (0, rho), test-function form,
+     usc/lsc envelopes;
+   - the rescaled potentials u_n(zeta) = n^-2 Ustar(round(n zeta)).
+   Give non-vacuity instances: a nontrivial supersolution and a subsolution, and the zero boundary problem having
+   some candidate.
+2. **C2.** First try willmfeldman/viscosity-solution-theory @ e34fe7e (Apache-2.0, Lean v4.36.0) as a Lake `require`
+   at our pin. If it does not build there, prove exactly the forms we use: Lemma 3.1, the quadratic-penalty case of
+   Thm 3.2, and the sec. 2 equivalence. The librarian estimated Lemma 3.1 at 200-500 lines.
+3. **Step B:**
+   - (G1), (G2);
+   - the barriers (2.2);
+   - Lemma L (2.3, compactness through integrality);
+   - u_* is a supersolution (2.4) and u^* a subsolution (2.5);
+   - comparison (2.6);
+   - uniform convergence (T1);
+   - the half-strip version (2.7).
+4. **Step C:** Lemma 3.1 (barrier below a row), liminf and limsup, and c(W)/W -> h_inf.
+5. **Combination with Step A.** Re-prove L8's Step A statements by name at this pin (`sum_formula`, `cap_lt_sqrt2`,
+   the switch = 2c + 3 theorem), or match them by statement. Then H_switch(W)/W -> 2 h_inf.
+
+End state: a Lean theorem that H_switch(W)/W converges to 2 h_inf, with h_inf the top of the unique viscosity solution.
+It should have no hypotheses at all.
+
+## L36: Step D in Lean (identification u = u*, and top(u* - b) = h)  (branch `claude/line-L36-identification`)
+
+Source: `lines/L9/PROOF.md` sec. 4 (4.1 Theorem I and its criterion, 4.2 P1-P6 for L10's construction, 4.3-4.6), with
+`lines/L10/NOTES.md` for the construction, and L11 for certified facts (as named (b) inputs).
+- Imports: L35's definitions, and L33's topology (Lemmas T and G, the modelling package), both by path once merged
+  on `claude/sleepy-newton-ik980m`. Merge that branch into yours to get them. Until L35's definitions land, start
+  with the parts that do not need them:
+  - the closed-form potential u* built from the patches;
+  - C¹ gluing;
+  - Hessians on dGamma;
+  - corners;
+  - walls.
+- LPS GAFA results (C1(b)-(e): Thm 5.5, Prop. 2.8, Defs 5.6-5.8, Thm 7.1, Sec. 7.2, Thm 7.2) and Annals C1(a) enter
+  as named hypotheses until L37 proves them. Give each a name L37 can match: L37 will prove exactly those statements.
+- C3 (Federer 2.10.25, Eilenberg) comes from TauCeti. Check that its constant is enough for our use (FORMALIZATIONS
+  sec. 2 item 2).
+- **Order:** the upper half first. Its only C1(a) input is (a1), existence. The lower half is stated conditionally on
+  (a2) for every circle, exactly as in PROOF.md sec. 0.
+
+## L37: C1 in Lean (the LPS results we cite)  (branch `claude/line-L37-lps`)
+
+Source: LPS GAFA (arXiv 1208.4839v2) and LPS Annals (arXiv 1309.3267v4). Their uses are listed in `lines/L9/PROOF.md`
+sec. 6 C1(a)-(e) and `docs/referee_C1.md`. Trellis (`wpegden/superharmonic` @ 45094b2, the authors' Lean formalization
+of the Annals paper, Lean v4.33.0) is already bridged by L8 (`lines/L8/TrellisBridge`, `lines/L8/TRELLIS_CHECK.md`).
+1. Agree statement names with L36 first: L36 will take your statements as hypotheses.
+2. **C1(b)-(e) from GAFA:**
+   - Thm 5.5 (Apollonian curves are strictly convex);
+   - Prop. 2.8 (C^{1,1} with D^2 u in dGamma a.e. implies the viscosity sense);
+   - Defs. 5.6-5.8, Thm 7.1 and Sec. 7.2;
+   - Thm 7.2 (the C^{1,1} extension; LPS give a one-sentence proof). For Thm 7.2, PROOF.md 4.4 and 4.6 have a
+     self-contained route for exactly our use. Prefer that if it is smaller.
+3. **C1(a) from Annals:** (a1) existence through Trellis, at its pin, by statement matching to the bridge. (a2)
+   maximality: the published proof has a gap (FINDINGS; README "Proof steps in the cited Annals paper"). Formalize our
+   repairs (L13 Ford, `analysis/diamond_orch/DIAMOND.md`, the L20/L23 general repair) as far as they go, and say
+   exactly what remains.
+Work in the order that unblocks L36 fastest. Report a size estimate per item after the first week of work.
