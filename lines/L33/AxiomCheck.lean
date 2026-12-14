@@ -102,3 +102,13 @@ import L33Topology
 #print axioms L33.Hex.apexY_a
 #print axioms L33.Hex.apexY_m
 #print axioms L33.Hex.apexY_b
+-- hfillD composed (N 11.4, child-cusp pattern)
+#print axioms L33.filledHull_filledHull_subset
+#print axioms L33.two_arc_third
+#print axioms L33.corner_third
+#print axioms L33.LemmaT.jordan_D
+#print axioms L33.LemmaT.D_subset_filledHull
+#print axioms L33.LemmaT.relint_E1_outside_D
+#print axioms L33.LemmaT.hfillD_of_corner
+#print axioms L33.LemmaT.hfillD_cone_P
+#print axioms L33.LemmaT.hfillD_cone_Y

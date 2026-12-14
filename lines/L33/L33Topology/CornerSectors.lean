@@ -46,7 +46,7 @@ structure Win2 (a : ℂ) where
   disj : Disjoint F₀ F₁
   miss₀ : Disjoint (F₀ ∪ F₁) C₀
   miss₁ : Disjoint (F₀ ∪ F₁) C₁
-  cover : ∀ z, z ∉ C₀ → z ∉ C₁ → z ∈ F₀ ∨ z ∈ F₁
+  cover : ∀ z, ‖z - a‖ < r → z ∉ C₀ → z ∉ C₁ → z ∈ F₀ ∨ z ∈ F₁
   adj : ∀ x ∈ C₀, x ≠ a → ‖x - a‖ < r → x ∈ closure F₀ ∧ x ∈ closure F₁
   loc : ∀ x ∈ C₀, x ≠ a → ‖x - a‖ < r → ∃ ε > 0, ∀ y, dist y x < ε →
     y ≠ a ∧ ‖y - a‖ < r ∧ ∃ θ ∈ Ioo (hi₁ - 2 * Real.pi) lo₁, y = polar a ‖y - a‖ θ
@@ -83,10 +83,10 @@ theorem isPreconnected_ray (τ : ℝ) : IsPreconnected (D.ray τ) :=
 theorem ray_nonempty (τ : ℝ) : (D.ray τ).Nonempty :=
   ⟨_, D.r / 2, ⟨by linarith [D.hr], by linarith [D.hr]⟩, rfl⟩
 
-theorem subset_face_of_mem {T : Set ℂ} (hT : IsPreconnected T)
+theorem subset_face_of_mem {T : Set ℂ} (hT : IsPreconnected T) (hTr : ∀ z ∈ T, ‖z - a‖ < D.r)
     (hoff : ∀ z ∈ T, z ∉ D.C₀ ∧ z ∉ D.C₁) {F : Set ℂ} (hF : F = D.F₀ ∨ F = D.F₁) {y : ℂ}
     (hyT : y ∈ T) (hyF : y ∈ F) : T ⊆ F := by
-  have hcov : T ⊆ D.F₀ ∪ D.F₁ := fun z hz => D.cover z (hoff z hz).1 (hoff z hz).2
+  have hcov : T ⊆ D.F₀ ∪ D.F₁ := fun z hz => D.cover z (hTr z hz) (hoff z hz).1 (hoff z hz).2
   rcases hT.subset_or_subset D.open₀ D.open₁ D.disj hcov with h | h <;> rcases hF with rfl | rfl
   · exact h
   · exact absurd (h hyT) (D.disj.notMem_of_mem_right hyF)
@@ -146,7 +146,11 @@ theorem walk {ρ ψ₀ ψ₁ L U θ τ : ℝ} (hρ : ρ ∈ Ioo 0 D.r)
     exact D.gap_off hρ.1 u₀ u₁ o1 o2 hLU (ordConnected_Ioo.uIcc_subset hθ hτ hθ')
   have hmeet : polar a ρ τ ∈ S ∩ D.ray τ := ⟨⟨τ, right_mem_uIcc, rfl⟩, ⟨ρ, hρ, rfl⟩⟩
   have hT : IsPreconnected (S ∪ D.ray τ) := hS.union _ hmeet.1 hmeet.2 (D.isPreconnected_ray τ)
-  exact subset_union_right.trans (D.subset_face_of_mem hT
+  have hTr : ∀ z ∈ S ∪ D.ray τ, ‖z - a‖ < D.r := by
+    rintro _ (⟨θ', -, rfl⟩ | ⟨t, ht, rfl⟩)
+    · rw [norm_polar_sub a hρ.1.le]; exact hρ.2
+    · rw [norm_polar_sub a ht.1.le]; exact ht.2
+  exact subset_union_right.trans (D.subset_face_of_mem hT hTr
     (fun z hz => hz.elim (hSoff z) (hray z)) hF (Or.inl ⟨θ, left_mem_uIcc, rfl⟩) hk)
 
 /-- A face touching arc `0` contains one of the two target rays. -/
@@ -207,7 +211,7 @@ theorem exists_win2 (h₀ : Injective c₀) (h₁ : Injective c₁) (n₀ : v₀
     {α : ℝ} (hα : 0 < α) (hα1 : α < 1) (g1 : 3 * α < β₁ - β₀) (g2 : 3 * α < β₀ + 2 * Real.pi - β₁)
     (open₀ : IsOpen F₀) (open₁ : IsOpen F₁) (disj : Disjoint F₀ F₁)
     (miss₀ : Disjoint (F₀ ∪ F₁) (range c₀)) (miss₁ : Disjoint (F₀ ∪ F₁) (range c₁))
-    (cover : ∀ z, z ∉ range c₀ → z ∉ range c₁ → z ∈ F₀ ∨ z ∈ F₁)
+    (cover : ∃ ρ > 0, ∀ z, ‖z - a‖ < ρ → z ∉ range c₀ → z ∉ range c₁ → z ∈ F₀ ∨ z ∈ F₁)
     (adj : ∀ x ∈ range c₀, x ≠ a → x ∈ closure F₀ ∧ x ∈ closure F₁) :
     ∃ D : Win2 a, D.lo₀ = β₀ - α ∧ D.hi₀ = β₀ + α ∧ D.lo₁ = β₁ - α ∧ D.hi₁ = β₁ + α ∧
       D.F₀ = F₀ ∧ D.F₁ = F₁ := by
@@ -223,10 +227,12 @@ theorem exists_win2 (h₀ : Injective c₀) (h₁ : Injective c₁) (n₀ : v₀
     rwa [h0] at h
   obtain ⟨r₀, hr₀, w₀, x₀, u₀⟩ := rc c₀ v₀ h₀ n₀ d₀
   obtain ⟨r₁, hr₁, w₁, x₁, u₁⟩ := rc c₁ v₁ h₁ n₁ d₁
-  set R := min r₀ r₁
-  have hR0 : R ≤ r₀ := min_le_left _ _
-  have hR1 : R ≤ r₁ := min_le_right _ _
-  have hRpos : 0 < R := lt_min hr₀ hr₁
+  obtain ⟨ρc, hρc, cover⟩ := cover
+  set R := min (min r₀ r₁) ρc
+  have hR0 : R ≤ r₀ := (min_le_left _ _).trans (min_le_left _ _)
+  have hR1 : R ≤ r₁ := (min_le_left _ _).trans (min_le_right _ _)
+  have hRc : R ≤ ρc := min_le_right _ _
+  have hRpos : 0 < R := lt_min (lt_min hr₀ hr₁) hρc
   refine ⟨{
     C₀ := range c₀, C₁ := range c₁, lo₀ := β₀ - α, hi₀ := β₀ + α, lo₁ := β₁ - α, hi₁ := β₁ + α,
     r := R, F₀ := F₀, F₁ := F₁, hr := hRpos,
@@ -236,7 +242,8 @@ theorem exists_win2 (h₀ : Injective c₀) (h₁ : Injective c₁) (n₀ : v₀
     ex₁ := fun ρ hρ => x₁ ρ ⟨hρ.1, lt_of_lt_of_le hρ.2 hR1⟩,
     uniq₀ := fun z hz z' hz' hzr => u₀ z hz z' hz' (lt_of_lt_of_le hzr hR0),
     uniq₁ := fun z hz z' hz' hzr => u₁ z hz z' hz' (lt_of_lt_of_le hzr hR1),
-    open₀ := open₀, open₁ := open₁, disj := disj, miss₀ := miss₀, miss₁ := miss₁, cover := cover,
+    open₀ := open₀, open₁ := open₁, disj := disj, miss₀ := miss₀, miss₁ := miss₁,
+    cover := fun z hz => cover z (lt_of_lt_of_le hz hRc),
     adj := fun x hx hxa _ => adj x hx hxa, loc := fun x hx hxa hxr => ?_ },
     rfl, rfl, rfl, rfl, rfl, rfl⟩
   · have h := w₀ z hz hza (lt_of_lt_of_le hzr hR0)
@@ -257,7 +264,7 @@ theorem two_arc_sectors (h₀ : Injective c₀) (h₁ : Injective c₁) (n₀ : 
     (e₀ : v₀ = ‖v₀‖ * exp (β₀ * I)) (e₁ : v₁ = ‖v₁‖ * exp (β₁ * I))
     (open₀ : IsOpen F₀) (open₁ : IsOpen F₁) (disj : Disjoint F₀ F₁)
     (miss₀ : Disjoint (F₀ ∪ F₁) (range c₀)) (miss₁ : Disjoint (F₀ ∪ F₁) (range c₁))
-    (cover : ∀ z, z ∉ range c₀ → z ∉ range c₁ → z ∈ F₀ ∨ z ∈ F₁)
+    (cover : ∃ ρ > 0, ∀ z, ‖z - a‖ < ρ → z ∉ range c₀ → z ∉ range c₁ → z ∈ F₀ ∨ z ∈ F₁)
     (adj : ∀ x ∈ range c₀, x ≠ a → x ∈ closure F₀ ∧ x ∈ closure F₁)
     {φ₀ φ₁ : ℝ} (hφ₀ : φ₀ ∈ Ioo β₀ β₁) (hφ₁ : φ₁ ∈ Ioo β₁ (β₀ + 2 * Real.pi)) :
     ∃ r > 0, (∀ t ∈ Ioo 0 r, polar a t φ₀ ∈ F₀ ∧ polar a t φ₁ ∈ F₁) ∨
@@ -281,6 +288,79 @@ theorem two_arc_sectors (h₀ : Injective c₀) (h₁ : Injective c₁) (n₀ : 
   rcases D.sides t0 t1 with ⟨k0, k1⟩ | ⟨k0, k1⟩
   · exact Or.inl fun t ht => ⟨hF₀ ▸ k0 ⟨t, ht, rfl⟩, hF₁ ▸ k1 ⟨t, ht, rfl⟩⟩
   · exact Or.inr fun t ht => ⟨hF₁ ▸ k0 ⟨t, ht, rfl⟩, hF₀ ▸ k1 ⟨t, ht, rfl⟩⟩
+
+/-- Radial control for one C¹ arc, at window `α`. -/
+theorem radial_window {b : ℂ} (c : Path a b) (v : ℂ) (hinj : Injective c) (hv0 : v ≠ 0)
+    (hC1 : C1Start c v) {α : ℝ} (hα : 0 < α) : ∃ r > 0,
+      (∀ z ∈ range c, z ≠ a → ‖z - a‖ < r → |arg ((z - a) / v)| < α) ∧
+      (∀ ρ ∈ Ioo 0 r, ∃ z ∈ range c, ‖z - a‖ = ρ) := by
+  obtain ⟨γ', δ, hδ, h0, hd0, hd, hc⟩ := hC1
+  rw [← h0] at hd0
+  have h := radial_control hinj hδ hd0 hd hc (by rw [h0]; exact hv0) hα
+  rw [h0] at h
+  obtain ⟨r, hr, h1, h2, -⟩ := h
+  exact ⟨r, hr, h1, h2⟩
+
+/-- **Two arcs and a witness arc.** In the setting of `two_arc_sectors`, a third C¹ arc `c₂` leaves `a` strictly
+inside the sector `(β₁, β₀ + 2π)` and lies, near `a`, in the face `F₁`. Then the other sector `(β₀, β₁)` lies near `a`
+in `F₀`. -/
+theorem two_arc_third (h₀ : Injective c₀) (h₁ : Injective c₁) (n₀ : v₀ ≠ 0) (n₁ : v₁ ≠ 0)
+    (d₀ : C1Start c₀ v₀) (d₁ : C1Start c₁ v₁)
+    (e₀ : v₀ = ‖v₀‖ * exp (β₀ * I)) (e₁ : v₁ = ‖v₁‖ * exp (β₁ * I))
+    (open₀ : IsOpen F₀) (open₁ : IsOpen F₁) (disj : Disjoint F₀ F₁)
+    (miss₀ : Disjoint (F₀ ∪ F₁) (range c₀)) (miss₁ : Disjoint (F₀ ∪ F₁) (range c₁))
+    (cover : ∃ ρ > 0, ∀ z, ‖z - a‖ < ρ → z ∉ range c₀ → z ∉ range c₁ → z ∈ F₀ ∨ z ∈ F₁)
+    (adj : ∀ x ∈ range c₀, x ≠ a → x ∈ closure F₀ ∧ x ∈ closure F₁)
+    {b₂ : ℂ} (c₂ : Path a b₂) {v₂ : ℂ} {β₂ : ℝ} (h₂ : Injective c₂) (n₂ : v₂ ≠ 0)
+    (d₂ : C1Start c₂ v₂) (e₂ : v₂ = ‖v₂‖ * exp (β₂ * I)) (hβ₂ : β₂ ∈ Ioo β₁ (β₀ + 2 * Real.pi))
+    (side₂ : ∃ ρ > 0, ∀ x ∈ range c₂, x ≠ a → ‖x - a‖ < ρ → x ∈ F₁)
+    {φ : ℝ} (hφ : φ ∈ Ioo β₀ β₁) :
+    ∃ r > 0, ∀ t ∈ Ioo 0 r, polar a t φ ∈ F₀ := by
+  set m := min (min (φ - β₀) (β₁ - φ)) (min (β₂ - β₁) (β₀ + 2 * Real.pi - β₂))
+  have hm : 0 < m := lt_min (lt_min (by linarith [hφ.1]) (by linarith [hφ.2]))
+    (lt_min (by linarith [hβ₂.1]) (by linarith [hβ₂.2]))
+  have m1 : m ≤ φ - β₀ := (min_le_left _ _).trans (min_le_left _ _)
+  have m2 : m ≤ β₁ - φ := (min_le_left _ _).trans (min_le_right _ _)
+  have m3 : m ≤ β₂ - β₁ := (min_le_right _ _).trans (min_le_left _ _)
+  have m4 : m ≤ β₀ + 2 * Real.pi - β₂ := (min_le_right _ _).trans (min_le_right _ _)
+  set α := min (m / 4) (1 / 2)
+  have hα : 0 < α := lt_min (by positivity) (by norm_num)
+  have hle : α ≤ m / 4 := min_le_left _ _
+  have hα1 : α < 1 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
+  obtain ⟨D, hlo₀, hhi₀, hlo₁, hhi₁, hF₀, hF₁⟩ := exists_win2 c₀ c₁ v₀ v₁ β₀ β₁ F₀ F₁ h₀ h₁ n₀ n₁
+    d₀ d₁ e₀ e₁ hα hα1 (by linarith) (by linarith) open₀ open₁ disj miss₀ miss₁ cover adj
+  have t0 : φ ∈ Icc D.hi₀ D.lo₁ := by rw [hhi₀, hlo₁]; constructor <;> linarith
+  obtain ⟨r₂, hr₂, w₂, x₂⟩ := radial_window c₂ v₂ h₂ n₂ d₂ hα
+  obtain ⟨ρ₂, hρ₂, s₂⟩ := side₂
+  have hDr := D.hr
+  set ρ' := min (min D.r r₂) ρ₂ / 2
+  have hρ'0 : 0 < ρ' := by positivity
+  have hρ'1 : ρ' < D.r := by
+    have := (min_le_left _ _).trans (min_le_left (D.r) r₂) |>.trans_lt' (show ρ' < min (min D.r r₂) ρ₂ by
+      simp only [ρ']; linarith [lt_min (lt_min hDr hr₂) hρ₂])
+    exact this
+  have hρ'2 : ρ' < r₂ := by
+    have h := lt_min (lt_min hDr hr₂) hρ₂
+    have : ρ' < min (min D.r r₂) ρ₂ := by simp only [ρ']; linarith
+    exact this.trans_le ((min_le_left _ _).trans (min_le_right _ _))
+  have hρ'3 : ρ' < ρ₂ := by
+    have h := lt_min (lt_min hDr hr₂) hρ₂
+    have : ρ' < min (min D.r r₂) ρ₂ := by simp only [ρ']; linarith
+    exact this.trans_le (min_le_right _ _)
+  obtain ⟨x, hx, hxn⟩ := x₂ ρ' ⟨hρ'0, hρ'2⟩
+  have hxa : x ≠ a := by intro h; rw [h, sub_self, norm_zero] at hxn; linarith
+  have hw := w₂ x hx hxa (by rw [hxn]; exact hρ'2)
+  have hxp := eq_polar_of_dir (a := a) (z := x) e₂ n₂
+  rw [hxn] at hxp
+  set θ := β₂ + arg ((x - a) / v₂)
+  have t1 : θ ∈ Icc D.hi₁ (D.lo₀ + 2 * Real.pi) := by
+    rw [hhi₁, hlo₀]; constructor <;> linarith [(abs_lt.mp hw).1, (abs_lt.mp hw).2]
+  have hxF₁ := s₂ x hx hxa (by rw [hxn]; exact hρ'3)
+  rcases D.sides t0 t1 with ⟨k0, -⟩ | ⟨-, k1⟩
+  · exact ⟨D.r, D.hr, fun t ht => hF₀ ▸ k0 ⟨t, ht, rfl⟩⟩
+  · exfalso
+    have : x ∈ F₀ := by rw [hxp, ← hF₀]; exact k1 ⟨ρ', ⟨hρ'0, hρ'1⟩, rfl⟩
+    exact disj.notMem_of_mem_left this hxF₁
 
 end two
 
@@ -307,7 +387,7 @@ theorem corner_sectors {a b : ℂ} {c₀ c₁ : Path a b} {v₀ v₁ : ℂ} {β�
     (isOpen_inside hJ.isClosed) (isOpen_outside hJ) hIO
     (disjoint_union_left.mpr ⟨mI.mono_right subset_union_left, mO.mono_right subset_union_left⟩)
     (disjoint_union_left.mpr ⟨mI.mono_right subset_union_right, mO.mono_right subset_union_right⟩)
-    (fun z hz₀ hz₁ => ?_) (fun x hx _ => ?_) hφ₀ hφ₁
+    ⟨1, one_pos, fun z _ hz₀ hz₁ => ?_⟩ (fun x hx _ => ?_) hφ₀ hφ₁
   · have : z ∈ inside (range c₀ ∪ range c₁) ∪ outside (range c₀ ∪ range c₁) := by
       rw [← compl_eq_inside_union_outside]; rintro (h | h) <;> contradiction
     exact this
