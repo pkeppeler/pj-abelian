@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 13:11Z (librarian 24a24ea merged): why the literature sweeps missed Trellis; standing search protocol
+
+Post-mortem, reconstructed by the librarian from its tool log:
+- All 57 earlier web searches were topical. None asked whether LPS, GAFA or Pegden-Smart had been formalized.
+- Author homepages, GitHub search by keyword or user, the Lean Zulip, Reservoir and blueprint lists were never checked.
+- When Semantic Scholar rate-limited, no fallback (OpenAlex) was used for "cited by".
+- Today, two general web searches for an LPS Lean formalization both miss Trellis. GitHub repository search finds it first for "superharmonic", and user:wpegden lists it among 12 repos, including other Trellis projects.
+- Root cause: topical briefs, a web engine that does not index fresh GitHub repos, and cheap author and GitHub checks never run.
+
+docs/library/PROTOCOL.md now fixes this for every request. Its 8 steps include asking "is it formalized?" for every target, gh code and repo search, the Lean sources (Loogle, mathlib4 PRs, Zulip, Reservoir, blueprints), other provers, an explicit 2025-26 pass, and a mandatory "sources checked" block in each report.
+
+New lead, not yet verified: nitromannitol/f-lattice-lean, "Lean 4 formalization of integer superharmonic matrices on the F-lattice" (arXiv 2110.07556), pushed 2026-12-13. It is outside the librarian's GitHub scope, so only its metadata has been seen; the librarian will follow it up in Part C.
+
+README mistakes bullet now links the protocol.
+
 ## 2026-12-14 13:09Z (orchestrator): Trellis weekly CI green; README refresh
 
 First run of .github/workflows/lean-trellis.yml (run 49285120764, head 3b2dab2) passed. From its log:
