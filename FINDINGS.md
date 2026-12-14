@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 02:21Z (orchestrator): authors' reply; switching the Annals citation to Trellis
+
+- The user wrote to Levine, Pegden and Smart on 13 Dec 2026 with the two minimal examples
+  (docs/annals_minimal_checks.md). Wesley Pegden replied on 14 Dec that there are real issues with the base
+  cases and with one aspect of the adjacency rule, and that the authors have a complete Lean formalization of
+  the paper, Trellis (linked from his website), with a detailed natural-language corrected proof. The user
+  approved stating this in the README.
+- Plan (user decision): cite Trellis in place of our re-proof of the Annals steps. Order: librarian locates and
+  pins Trellis and records its statements (no build); L8 builds it in the isolated Lean environment, runs the
+  axiom check, and maps its theorems onto the statements our chain cites. Until that mapping is done, our
+  replacement proofs and the four certified statements stay as the trust base.
+- README updated: "How solid this is", the Proof status lead, "What is still open", and the mistakes list.
+  The paper (docs/paper) still says the authors have not been contacted; P1 to mirror.
+
 ## 2026-12-14 01:29Z (orchestrator): 28800 rerun restarted; README picture NOT swapped
 
 - The scheduled 01:28Z check found my independent 28800 x 43200 rerun had never finished. The container restart at about 23:55Z killed it during the solve. So the README picture stays at the current grid. L14's own certification of 28800 (cap 19625) stands, but it is not yet reproduced by me.

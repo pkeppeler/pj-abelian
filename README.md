@@ -21,7 +21,9 @@ were committed only after their runs had started (details [below](#verified-widt
 
 **How solid this is.** The proof is not complete. It is conditional on an explicit trust base. Beyond the
 range checked by computer, both the upper and the lower bound rest on four statements in our re-proof of a cited
-lemma (Annals 10.3) that are certified by computer but not yet fully proved:
+lemma (Annals 10.3) that are certified by computer but not yet fully proved. The paper's authors tell us they have
+a complete Lean formalization with a corrected proof (Trellis, see [Proof status](#proof-status)); once we have
+built it and matched its statements to ours, it should replace our re-proof and these four statements:
 - (R1), that a junction point of the parent level never reappears as a junction point inside a child tile's own
   triangulation. This is now proved to follow from its first-level case, which is certified (1832/1832 base
   states to curvature 600);
@@ -188,7 +190,11 @@ and 4, written and refereed.
 **Proof steps in the cited Annals paper that we could not follow as written.** No theorem of Levine, Pegden
 and Smart is in question here, and our computations agree with the paper's conclusions on every circle we
 tested. What follows is about intermediate statements and steps inside proofs. These were found and checked by
-Claude (AI) sessions only, with no human review, and the authors have not been contacted yet. Numbering is that
+Claude (AI) sessions only, with no human review. We wrote to the authors on 13 Dec 2026. Wesley Pegden replied
+that there are real issues with the base cases and with one aspect of the adjacency rule, and that the authors
+have a complete Lean formalization of the paper, Trellis (linked from his website), which includes a detailed
+natural-language version of the corrected proof. We will cite Trellis in place of our replacement proofs below
+once we have built it and matched its statements to the ones we use; until then the table stands. Numbering is that
 of arXiv:1309.3267v4; we have not compared the published Annals text. Hand-checkable versions of the smallest
 examples, with standalone scripts, are in [`docs/annals_minimal_checks.md`](docs/annals_minimal_checks.md).
 
@@ -438,7 +444,9 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 
 ## What is still open
 
-* **Four certified statements** in our re-proof of the Annals Laplacian lemma: the Ford and Diamond identification
+* **Four certified statements** in our re-proof of the Annals Laplacian lemma. Citing the authors' Lean
+  formalization, Trellis, should make them unnecessary; building it and matching its statements to ours is under way.
+  They are: the Ford and Diamond identification
   above (certified to curvature 1500, proof in progress); (R1) at the first level; (R2) at the
   successor statement of its third junction type (two routes under way: one reduces it exactly to a single
   containment statement, for which the depth of any fixed identity table would have to grow with the circle size in
@@ -483,7 +491,8 @@ ratio, its cubic or the cap constant. Paper digests are in `docs/library/` and `
 * I counted the Annals maximality theorem as solid because it is published, and did not check its proof. A
   line-by-line check found a counterexample to one intermediate claim in that proof, and gaps in further proof
   steps elsewhere in the paper. None of this puts a theorem of the paper in question (see
-  [Proof status](#proof-status)).
+  [Proof status](#proof-status)). The authors have since told us there are real issues with the base cases and one
+  aspect of the adjacency rule, and that their Lean formalization, Trellis, contains the corrected proof.
 * I said the proof rested on a single open input; a referee showed that fitting the gap families together
   needed further conditions and a global topological lemma. I also once described a restatement of the
   junction bound as a reduction of it. Both claims were withdrawn.
