@@ -651,6 +651,21 @@ piece).
           shorter run inside the ridge.)
         - Size-matched control (PREREG_HTHIN.md part 4): 0/20 same-shape windows beside B are single-formula; B is the
           two-row slice of the central Y0 piece.
+        - Axis profile [proved identity]: the axis columns are built from n_j = dyy on the axis, so u - v on the axis
+          has second difference n_j(cand) - n_j(true): +1 at yd, -1 at b, -1 at pd_cand, +1 at pd_true, where
+          pd_cand = pd_true - (b - yd) is an identity. With u - v = 0 at both ends this forces a trapezoid: 0 up to
+          yd, +1 per row on [yd, b], flat on [b, pd_cand], -1 per row on [pd_cand, pd_true]. The "dyy deficit" at row b
+          is exactly the candidate's Y0 block ending one row early (n_b = 1 vs 2). Checked: W = 1716 predicted plateau
+          rows 324..339 at height 114 = computed; W = 1268 rows 239..396 at 94 = computed.
+        - Off the axis (`thinmech2.py`, logs/thinmech2.log) [measured]: u's own patch at the ridge has the SAME
+          Hessian (-1, 2, 0) as v's: u = v + (affine in y) on each side, and the ridge is a kink of u - v, not a new
+          piece. Thin (W = 1716, columns xc - 20, - 50, - 80): u - v is a roof, +1 per row up to b, flat on b and
+          b + 1, then -1 per row; so d^2(u - v)/dy^2 = -1 on both ridge rows, Lap u = Lap v - 1 = 0, slack 1, and the
+          strip is removable by the lemma. Fat (W = 1268, same offsets): above b, u - v stays on the axis plateau
+          (94, 94, ...): dyy(u - v) = 0 at b + 1, slack 0, not removable.
+        - So the thin/fat split is whether, next to the axis, the least fill turns u - v down immediately above
+          b + 1 (roof) or carries the axis plateau sideways. A two-row ridge is what an integer roof with slopes +1
+          and -1 has. Not derived: which one the fill chooses, i.e. why the roof forms at 1716 and not at 1268.
         - Open: B's horizontal extent. It is not given by the extracted Y0-Y1 zero-saddle lines (vertical line
           x = 680 at W = 1716, but B spans 770..947), so the boundary of the central Y0 piece at rows b, b + 1 is set
           by cells the extraction does not store. Also open: why u has dyy one less than v exactly along the ridge
