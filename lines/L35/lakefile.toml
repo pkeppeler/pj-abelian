@@ -1,0 +1,21 @@
+name = "L35Convergence"
+defaultTargets = ["L35Convergence"]
+
+# viscosity-solution-theory (Apache-2.0, https://github.com/willmfeldman/viscosity-solution-theory), release 0.5.0.
+[[require]]
+name = "viscosity_solns"
+git = "https://github.com/willmfeldman/viscosity-solution-theory"
+rev = "e34fe7ee502d572c7d2933209c46212e4652af89"
+
+# TauCeti (Apache-2.0, https://github.com/TauCetiProject/TauCeti), same pin as lines/L33 (PHASE_A.md there).
+# Mathlib comes from TauCeti's manifest at that commit (Mathlib a7bad5ae42e320dcf36ebf887120108d5239c727).
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "36c3a6a1a733119b5df3dc6028e26d69ecca6a8c"
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "L35Convergence"
