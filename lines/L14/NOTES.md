@@ -207,7 +207,7 @@ Topplings are the machine-independent measure. The evaluator's fixed cost (about
 | 19200 x 28800 | 13084 (pred. 13084) | +0.50 | 0.188870 | +1.32 | yes, gap 2.7e-7 lattice, S_lattice(0) = (9599.5, 3625.5) | 2.4 MB |
 | 24000 x 36000 | 16355 (pred. 16355) | +0.79 | 0.188888 | +1.23 | yes, gap -5.0e-7 lattice, S_lattice(0) = (11999.5, 4532.5) | 3.5 MB |
 | 28800 x 43200 | 19625 (pred. 19625) | +0.09 | 0.188934 | +0.13 | yes, gap -3.5e-8 lattice, S_lattice(0) = (14398.5, 5440.5) | 4.7 MB |
-| 33600 x 50400 | 22896 (pred. 22896) | +0.38 | 0.188908 | +1.04 (y = 6346, pred. 6346) | yes, gap -8.3e-7 lattice, S_lattice(0) = (16799.5, 6346.5) | 6.1 MB, not committed |
+| 33600 x 50400 | 22896 (pred. 22896) | +0.38 | 0.188908 | +1.04 (y = 6346, pred. 6346) | yes, gap -8.3e-7 lattice, S_lattice(0) = (16799.5, 6346.5) | `data/w33600_h50400.q.2bit.xz.part00` + `.part01` (6.1 MB, 2 parts) |
 
 * Model values: h = 0.681397, beta = 0.188939. L1's bands: cap offset [-0.12, 0.93]; beta offset [-0.3, 1.8].
 * 19200 and 24000 independently re-verified from the stored file: exact U by quarter Poisson + rint (Lap U == e checked exactly),
@@ -225,14 +225,15 @@ Topplings are the machine-independent measure. The evaluator's fixed cost (about
     script locate *a* contact, not a canonical one. Only the n = 0 quantities are quoted above.
 * 33600 [certified by qidc's burning test]: corrected seed (0.6 env5, margin 672 = 0.02 L), no overshoot
   (max(U0 - U) = 0). 1.056e12 topplings, 16378 s solver wall alone, seed build 426 s (peak 7.5 GB); solver peak 9.4 GB.
-  The .q.2bit.xz is 6,128,536 B > 5 MB, so it is NOT in the repo. `results/w33600_summary.json` has its sha256
+  The .q.2bit.xz is 6,128,536 B > 5 MB, so it is in the repo as two parts, `data/w33600_h50400.q.2bit.xz.part00` and
+  `.part01` (reassembly and `sha256sum -c` in `data/README.md`). `results/w33600_summary.json` has its sha256
   (b3723c01...c721f6f8), the sha256 of the raw quarter, value counts and sum. The xz round-trips to the solver output.
   Independent rerun [certified by L1's unmodified `qid`]: same seed recipe from scratch, L1's `qid` (freshly compiled) as
   the solver, tag `_l1qid` in `seed_runs.jsonl`. Burning test PASS, 1055973474302 topplings (identical count), 15964 s
   solver wall, cpu 15794 s. `--compare` against the stored .q.2bit.xz: cell-for-cell True. Its raw output is
   byte-identical to the first run's (sha256 a0674f48...41b31a8b both). cap 22896, y = 6346, same measure values.
-  The stored xz (b3723c01...c721f6f8) is still only in scratch; two parts under 5 MB that concatenate to the same
-  sha256 exist, but committing them awaits the human owner's decision on the 5 MB rule.
+  A third, independent rerun by the orchestrator (clean copy at 539e88c, qidc) was byte-identical too. The parts
+  were committed by the orchestrator at 73bfff6; their concatenation has sha256 b3723c01...c721f6f8 (checked here).
 * 28800: the centre column again has a long non-P0 dyy = 1 segment (rows 5441-7677); beta_crease equals S_eta(0).
 * 19200: the centre column has a long non-P0 dyy = 1 segment between the contact (row 3625) and the P0 run (from row 8221),
   as L1 saw at 14400. beta_crease equals the exact contact S_eta(0) here.
