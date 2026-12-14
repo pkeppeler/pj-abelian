@@ -960,6 +960,49 @@ Step 1 conjecture S-web [conjecture; stated before any check]:
     non-Ford seam pieces with their own quadratics. Both are outside this time box.
 
 
+### 2.8c Piece-level refutation test (sec. 4 item 0; orchestrator's task). Test fixed here before any run.
+
+Question: can the minimality refutation of every above-truth candidate be certified by a removable set that is a
+union of whole piece domains?
+
+Candidates (u = the candidate's completion, exactly as axisfill/selectfill: the candidate's axis column from L16's
+pattern, the least fill of the left half by cstrip, mirrored):
+- W = 1000: the two above-truth top_step survivors (188, 0, 681) and (187, 0, 682). The truth is (189, 145, 681).
+- W = 600: top_step has a unique survivor there (the truth, (112, 0, 409)), so there is no above-truth survivor.
+  To make W = 600 non-vacuous, test the natural above-truth alternatives of the same kind as every wrong survivor in
+  the table: (b, 0, c') for b = 111, 110, 109, with c' = least n with T(n) >= R minus 1 (top_step's rule). A
+  candidate is included only if its completion PASSES (Lap <= 1 on the axis, mirror identity) and is >= v_inf
+  pointwise, i.e. it is above the truth and only minimality excludes it. Failing candidates are listed and
+  skipped.
+
+Piece domains (domains of v_inf's pieces, i.e. the truth's piece model, as in L29):
+- W = 600, model L29: the records of lines/L29/data/w600_owner.npz (L29 branch, commit 210cada). Domain = the
+  owned cells of one record. Quarter (row, col) maps to strip cell (y, x) = (row + 1, col + 1). The script asserts
+  this mapping by checking every record's exact formula against X(X - L) + v_inf on its owned cells. The right half
+  gets the mirror images as separate domains (x -> W + 1 - x).
+- W = 600 and 1000, model seg: L15/L29's exact segmentation (piececount.segment, minseed 40, period <= 12) of
+  v_inf's strip. Domain = one patch's owned cells, on the full strip.
+- In both models a domain is also tested at the finer grain of its 4-connected components ("components" variant).
+  Cells owned by no domain (residue, creases, small or long-period pieces) can never be in a union of domains.
+
+Removable (same test as sec. 2.7): A is removable from u iff u >= 1 on A and, for every cell of A,
+slack = 1 - Lap u >= the number of its 4-neighbours outside A. Removable sets are closed under union, so the
+largest removable union of domains is found by pruning at domain granularity:
+- start from all domains;
+- repeatedly drop every domain that contains a violating cell (u < 1, or slack < neighbours outside the current
+  union);
+- the fixpoint is the largest removable union of domains (possibly empty).
+- The cell-level largest removable set R (pruning by cells) is also reported, with how many domains it covers fully
+  and partly, and how many unowned cells it uses.
+
+Criterion, per candidate and model:
+- PASS iff the largest removable union of domains is nonempty. The answer is YES for a width iff every included
+  candidate passes in the stated model.
+- On a NO, report the smallest failing case: the candidate with the smallest R, its R (cells, rows x cols), and the
+  domains R cuts.
+- Expected outputs are fixed by the committed log. Script `piecerefute.py`, log logs/piecerefute.log.
+- Scope: two widths, these candidates, these two domain models. Neither answer proves a wall in general.
+
 ### 2.9 Closing summary of the L31 line (top step and recursion)
 
 What is established:
