@@ -545,8 +545,9 @@ on rectangles. Kalinin's 2026 proof for the square uses affine symmetries of the
   OpenAI Codex, per the paper; his blog says arXiv's moderators rejected it; not peer-reviewed. Square only: it
   does not treat rectangles, the cap or the switch.
 * **Kaiser (2026)** proved that even square grids have a central square of 2s of positive relative size and
-  left the limit open. With the convergence step proved here, the limit exists, and it equals 1 − 1/τ
-  conditional on maximality. Kalinin's paper (above) claims an unconditional proof of the same limit.
+  left the limit open. With the convergence step proved here, the limit exists, and it equals 1 − 1/τ given the
+  same trust base as the main result (`lines/L19/THEOREM.md`, Theorem K2 via Theorem R1). The maximality input it
+  needed is now cited through Trellis. Kalinin's paper (above) claims a proof of the same limit by another route.
 * **Melchionna (2020)** treated the identity on ellipses with the same setup.
 * **The rooikappie project (23 to 29 November 2026,
   [rooikappie/abelian-sandpile-identity](https://github.com/rooikappie/abelian-sandpile-identity), teams of Claude

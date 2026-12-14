@@ -49,7 +49,7 @@ Our continuum seed (L14) has not been found elsewhere.
 | Marguin (thesis, Lyon 1997) | conjectured the band for p/q ≥ 1.369 | not read |
 | **Sportiello, ICERM "Limit Shapes" workshop abstract (Apr 2015)** | the limit shape of the square identity: the central square at distance d = 0.58315637… from the boundary, the real root of d(d + ½)(d + 1) = 1; all patch vertex coordinates in that cubic field; never written up as far as anyone found | **our cubic** (d = 1/τ). Prior art for the cubic and the square constant. Read by the librarian; ICERM blocked for the orchestrator; Kalinin quotes the same value |
 | **Kalinin, "The limiting central square of the sandpile identity" (posted 10 Dec 2026, [kilin-math/kilin-math.github.io](https://github.com/kilin-math/kilin-math.github.io) @23c2561, assets/sandpile_central_square_simplified.pdf)** | proof that the central square's side ratio tends to 1 − d; continuum potential on the square; uses LPS GAFA triangulation and Kaiser's rigidity; developed with ChatGPT/Codex; arXiv moderators rejected it (his blog); not peer-reviewed | same cubic, square only; no rectangles, cap or switch. Checked by the orchestrator (PDF text) |
-| Kaiser ([2612.11003](https://arxiv.org/abs/2612.11003), Dec 2026) | central square of positive relative size on even squares; the limit left open; cites Sportiello's announcement as unproved | Kalinin claims the limit; ours is 1 − 1/τ conditional on maximality |
+| Kaiser ([2612.11003](https://arxiv.org/abs/2612.11003), Dec 2026) | central square of positive relative size on even squares; the limit left open; cites Sportiello's announcement as unproved | Kalinin claims the limit; ours is 1 − 1/τ given our trust base |
 | Kaiser, Sava-Huss, Überbacher ([2603.12006](https://arxiv.org/abs/2603.12006)) | identity on Sierpinski gasket graphs | low |
 | Shmalo, [yspennstate/sandpile-odd-square-identities](https://github.com/yspennstate/sandpile-odd-square-identities) (Dec 2026) | proof of the 1995 odd/even cross relation (odd side = even side with central row and column duplicated) | rooikappie reduced the same relation to one lemma |
 | Caracciolo, Paoletti, Sportiello ([0809.3416](https://arxiv.org/abs/0809.3416)); Dartois, Magnien (2003); Melchionna ([2007.05792](https://arxiv.org/abs/2007.05792)) | central square descriptions; ellipses | background |
@@ -82,7 +82,7 @@ README's proof-status section).
 - **Channel:** the contact on his website (kilin-math.github.io) or GitHub.
 - **Why:** he proved the square case of the same cubic by a different route. Our work is the rectangle: the cap, the
   switch ratio 1.3627941 and the seam, with a proof conditional on an explicit trust base. His construction might
-  close our conditional square step, and ours might extend his to rectangles. He is also the most direct route to
+  shorten our square step, and ours might extend his to rectangles. He is also the most direct route to
   the human review we lack.
 - **We offer:** the rectangle constants in his field Q(d); certified identities up to 33600 × 50400 with pre-registered
   cap predictions; the Lean theorem that the band first appears at height exactly 2c(W) + 3; the Trellis bridge.
@@ -96,8 +96,8 @@ README's proof-status section).
   > cubic, with d = 1/τ, from the rectangle side: on a W × H grid the band of 2s first appears at aspect ratio
   > 2h = (τ² + 2τ − 1)/(τ² + 1) = 1.3627941, and the frozen caps tend to hW with h = 0.6813971. Our cap
   > predictions at W = 28800 and 33600 were committed before the runs and came out exact. Our proof is conditional
-  > on an explicit list of inputs, and the square step is conditional on a maximality statement your construction
-  > may settle. Would you be interested in comparing routes, or in telling us where our argument is weakest?
+  > on an explicit list of inputs, and our square step goes through the same list; your construction
+  > may give a shorter route. Would you be interested in comparing routes, or in telling us where our argument is weakest?
 
 ### 2.2 rooikappie project (highest overlap among agent projects)
 
