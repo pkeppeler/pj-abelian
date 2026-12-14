@@ -100,3 +100,111 @@ since L8's proofs are explicit algebra and `nlinarith`), or citing L8 by stateme
    derives `hball`. The ledger row becomes "=".
 2. 11.4: the two-arc corner lemma (topology); then the Z-corner cone from the explicit apexes; inputs `F ⊆ Z` and C¹
    tangents.
+
+## 5. Design sketch: the (d) modelling package (A.5, A.6, A.8, E bookkeeping, hQ)
+
+Goal: build the gap curves `G σ` concretely from a family of fills and the seam, instead of taking them as abstract
+plane graphs. The containment inputs (A.5, A.6, A.8) and the bookkeeping equalities (E) then become theorems, and the
+remaining inputs are statements about single fills or pairs of fills, which are smaller and closer to LPS and L11.
+
+### 5.1 Concrete objects
+
+Notation: nodes `σ : List Bool` in L33's cons convention. The positional tree is `G3.gNode τ σ.reverse root`, with
+contact `z σ`, seam point `S σ` and hexagon `hex σ`, all already in Lean.
+
+- **Fill family** `Fl`. For each node `σ`, three injective paths:
+  - `Fl.a σ : Path (z σ) (z (false :: σ))`: a's arc of `fill(a, m, b)`, from `z_ab` to `z_am`;
+  - `Fl.m σ : Path (z (false :: σ)) (z (true :: σ))`: m's arc, from `z_am` to `z_mb`;
+  - `Fl.b σ : Path (z σ) (z (true :: σ))`: b's arc, from `z_ab` to `z_mb`.
+
+  Using `z (false :: σ)` and `z (true :: σ)` as the other contacts is L10 Theorem 2 together with L10 sec. 2.1 / L7
+  Lemma 4 (the LPS contact of `P_a, P_b` is the formula `zP`). It is a definition here: the fill of node `σ` is
+  indexed by the node and has the node's three contacts as its corners.
+- **Seam** `sm`: a continuous `f` on `[ξ(S root_a), ξ(S root_b)]`, with `S σ = (ξ, f ξ)` for every node `σ`
+  (L10 Theorem 1).
+- **Chains** (N 7.4 (i)). For node `σ` and its left child `[a, m]`, `Γ_a^{(m)}` is the chain of a's arcs of the nodes
+  `false^j :: false :: σ`, `j ≥ 0`. These are the nodes `[a, d_j]` with `d_1 = m`, `d_{j+1} = a ⊕ d_j`.
+  - Arc `j` is `Fl.a (false^j :: false :: σ)`. Junctions are `z (false^j :: false :: σ)`. The left seam point is
+    constant, `S σ`.
+  - The other chains in the same way: `Γ_b^{(m)}` uses `true^j :: true :: σ` with `Fl.b`; `A1 = Γ_m^{(a)}` uses
+    `true^j :: false :: σ` with `Fl.b` (m plays b); `A2 = Γ_m^{(b)}` uses `false^j :: true :: σ` with `Fl.a`.
+  - Each chain is an arc by `Frame.concat_arc_chain` (`hdiam`, `hp` already proved). Its set is
+    `insert (seam endpoint) (⋃ j, arc j)`.
+- **`G σ`** (LemmaT's graph). Vertices: `z σ`, `z_am`, `z_mb`, `S(a)`, `S(m)`, `S(b)`. Edges:
+  - `E0 = Fl.a σ`, `E5 = Fl.b σ`, `E8 = Fl.m σ`;
+  - `E1 = Γ_a^{(m)}`, `E4 = Γ_b^{(m)}`, `E6 = A1`, `E7 = A2`;
+  - `E2`, `E3` = the seam graph over `[ξ S(a), ξ S(m)]` and `[ξ S(m), ξ S(b)]` (`isArc_graph`).
+- **Wall version** (for A.8 and the wall `hstruct`): the same construction on the wall tree `WSt`, with `wz`, `whex`
+  and the wall segment in place of the seam. Then `init`/`step` graphs of Lemma G are assembled from one unit
+  interval's seam chains and wall chains.
+- **`hQ`**: `G₀`'s seven boundary edges as explicit segments of `∂[0, 1/2] × [0, 3/4]`, so that `EU = frontier Q`
+  (`filledHull_frontier_Q` exists).
+
+### 5.2 What becomes a theorem, and what stays an input
+
+Become theorems:
+- **A.6** (seam and wall chains): each chain arc is a fill arc of a deeper node, hence `⊆ hex` by A.3. Junctions are
+  node contacts by construction.
+- **A.5** `hstruct`: every edge of `G σ` is a fill arc of a subtree node, a chain of such arcs plus a seam point, or
+  a seam piece. Fill arcs lie in `hex` (A.3). Seam pieces and seam points lie in `seamRect`, by the seam input below.
+- **E bookkeeping** `hL`, `hR` (`J (false :: σ) = (G σ).EU {6, 2, 1}`). The child's edges are the parent chain's first
+  arc and remainder, the halves of the parent's seam piece, and the first arc and remainder of `A1`. So the equality is
+  "chain = first arc ∪ shifted chain" plus "graph over `[x₁, x₃]` = graph over `[x₁, x₂]` ∪ over `[x₂, x₃]`".
+  `cover_limit`'s `hseam` holds since `S(a_σ)` lies on the root seam. Lemma G's `*match`, `hYO`, `hPO` are the same
+  kind of union identities for the unit-interval assembly.
+- **A.8** (Step 3 curve in the small ball plus hexagons): by construction of the step-`k` curve from wall segment,
+  seam and chains.
+- **hQ**: explicit segments.
+
+Remaining inputs, smaller than before:
+- (c) LPS, per fill:
+  - `Fl.a σ`, `Fl.m σ`, `Fl.b σ` injective, pairwise meeting only at the three contacts (A.1);
+  - the fill's filled hull `⊆ hex σ` (A.3);
+  - C¹ at the corners (A.2 external).
+- (b) pairs of fills (L11 2.5, 3.7-3.8, 4.1-4.2, with the N 9.2 strict-convexity step): arcs of distinct fills meet
+  only at shared contacts, and no fill meets the seam except at seam contacts. These give `G.meet`, `hcons`, `hfar`,
+  `hq`, `v_inj`.
+- Seam (L10 Theorem 1; (a) once matched with L8's `SeamCurve` / closed form): `f` continuous, `S σ = (ξ, f ξ)`, and
+  the seam over the node's `ξ`-range lies in `seamRect σ` (X and Y monotone).
+- The placements (`hA1`, `hA2`, ...) stay as they are: group D wrappers with their local inputs.
+
+Net: A.5, A.6, A.8, E and hQ leave the input list. The per-fill LPS statements, the pairwise (G2) statements and the
+seam statement stay. Each of these is local to one or two fills, or to the seam.
+
+### 5.3 Non-vacuity plan
+
+- **Real configuration** (primary): LPS fills (L12/L13 carry LPS 5.5 / 7.1), L11's certificates for the pair
+  statements, Theorem 1 for the seam. This is the same witness R30 accepted for `cover_limit_tau` (sec. 14).
+- **Cheap explicit instance** for the new per-fill and pair hypotheses (they do not involve tangents): each fill is
+  its contact triangle, i.e. three straight segments between the node's contacts.
+  - Per-fill: the segments are injective and meet only at the corners, since the triangle is nondegenerate (`T(r)`
+    is acute, `T_angles`). Its filled hull is the closed triangle, which lies in `hex σ`, since its vertices are
+    vertices of `Z` (`children_contacts`).
+  - Pairs: closed triangles of distinct nodes meet only at shared contacts. L11 2.4 proves this for triangles
+    (certificate, Theorem P / Y), and the `T ∩ l = {z}` step is elementary.
+  - Seam: Theorem 1.
+
+  The pair statements in this instance rest on L11's certificates, not on a Lean instance. A fully Lean-checked
+  infinite instance needs (G2) at all depths, i.e. the (b) replay.
+- C¹ tangent hypotheses are not part of this package. They enter only `hfillD_*`, whose witness stays the real
+  configuration (R30 sec. 14).
+
+### 5.4 The cusp-pattern sign input (sign of `Λ_Y`)
+
+L8 already has it in Lean: `lines/L8/SandpileL8/Lambda.lean`.
+- `Q_left`, `Q_right`, `Q_node` give `Q(node) = Q(root) τ^{2(#right − #left)}`.
+- `lam_ratio`: `Λ_Y = dX (rτ+1)(1 − Q)`.
+- `rho0_eq`, `rho0_mem`, `unit_rho`, `lamY_ne_zero`.
+
+So the sign of `Λ_Y` at every node, and hence `pattern_sign`'s case (`s s' > 0` or `< 0`), is exact algebra on τ
+already proved in L8. Re-proving `Lambda.lean` at this pin is (a), about 150 lines. Not part of the modelling package;
+can be done before it.
+
+### 5.5 Size and order
+
+1. Fill family and chain definitions, chain arcs (reusing `Frame.concat_arc_chain`): ~100.
+2. `G σ` assembly and its `PlaneGraph` proof from the pair inputs: ~120.
+3. `hstruct` (A.5), `hL`/`hR`/`hseam`: ~100 (union identities for chains and graphs).
+4. Wall version, and the Lemma G `init`/`step` assembly with `*match`, `hYO`, `hPO`, A.8, `hQ`: ~150.
+
+Total ~450, a bit above the earlier ~300-400 estimate, because the Lemma G assembly is included.
