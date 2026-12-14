@@ -120,3 +120,17 @@ excluded: at W <= 400 the segmentation finds only 1-20 patches.
   8 thin widths was not met. With part 2 (5 thin widths, all single-formula under the exact-fit reading), that makes
   8 thin widths at W >= 1000 overall that are single-formula. Only part 3's 3 were tested under a criterion fixed in
   advance, so the pre-registered evidence is 3, SHORT.
+
+## Part 4: size-matched control (pre-registered before running; orchestrator's request)
+
+* For each of the 3 part-3 thin events (W = 1716, 1892, 1930), let B = B_h (two rows r, r + 1 just above b; columns
+  x0..x1; mask M). Windows: the same mask M translated horizontally by s = +-k (x1 - x0 + 1), k = 1, 2, ..., kept
+  while the translate lies inside columns 1..W. So the windows have the same cell count and two-row shape, sit in the
+  same rows just above b, and are disjoint from B and from each other.
+* For each window: the segmented v_inf patches meeting it, and whether one patch's exact formula holds on every cell
+  (same test as part 3).
+* Report: number of windows single-formula / total, per width and overall, with the patch Hessians.
+* Reading fixed in advance: if most windows (> 50%) are single-formula, H_thin' says little beyond "small two-row
+  strips near b sit inside one patch", and that will be said plainly. If few are, the single-formula property is
+  specific to where thin events occur.
+* Script `sizecontrol.py`, log `logs/sizecontrol.log`.
