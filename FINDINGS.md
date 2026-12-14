@@ -4,6 +4,19 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 02:54Z (L14 3a326c4): 33600 x 50400 identity, pre-registered cap and crease row both hit
+
+- Burning-test PASS in L14's own run. Cost: 1.056e12 topplings, 16,378 s for the solver plus 426 s to build the seed;
+  no overshoot (max(U0 - U) = 0).
+- Pre-registered cap 22896: hit (cap - h(W+1) = +0.38). Crease row 6346: hit; L1's band allowed {6346, 6347}.
+  (beta_model - beta)(W+1) = +1.04, inside the pre-registered [-0.3, 1.8].
+- The identity file is 6.13 MB, over the 5 MB limit, so it is not committed yet; its sha256 is in
+  lines/L14/results/w33600_summary.json.
+- Caveats: the first launch OOM'd in the seed builder, fixed by rasterising in row strips (69ef4d9, bit-identical
+  at 4800). Cost broke the W^3 trend (ratio 1.94 vs 1.59 predicted from 28800). Not independently rechecked yet: L14
+  is running L1's unmodified qid on the same seed with --compare, ETA ~07:30Z.
+- README unchanged until that recheck and my own reproduction. My 28800 rerun is still solving.
+
 ## 2026-12-14 02:21Z (orchestrator): authors' reply; switching the Annals citation to Trellis
 
 - The user wrote to Levine, Pegden and Smart on 13 Dec 2026 with the two minimal examples
