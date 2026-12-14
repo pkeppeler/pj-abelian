@@ -30,3 +30,10 @@ Run in this directory, in order (`REPO` = repository root; `ys_base2.py` / `ys_m
    criterion) -> `m4_inst.pkl`, `m4_pieces2.pkl`.
 5. `m4_emit.py [chunk]`: writes `YT/Piece*.lean` (piece data and `pieceOK`), `YT/T*.lean` (one theorem per instance,
    `testP_of` / `testN_of` + `decide +kernel`) and `YT.lean`.
+
+## (b) cross-interval sign tests (`SandpileL8/YCrossT.lean`)
+
+* `m6_cross.py`: the 31 tests of `YCrossGeo.lean` (cone functionals `η`, `ξ + η` of container/hexagon vertices at
+  `r = 1`), polynomials exactly as `YCross.lean` builds them (`half`, `lin`, with the role forms parsed from
+  `YPoints.lean`), `w`-split certificate trees with `lchk.py`; writes `YCrossT.lean`. Run from `lines/L8`:
+  `python3 tools/checker/m6_cross.py`. Self-contained (no pickles).

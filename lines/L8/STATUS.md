@@ -2,7 +2,7 @@
 
 Toolchain pinned: `leanprover/lean4:v4.21.0`, Mathlib tag `v4.21.0` (`lakefile.toml`, `lake-manifest.json`).
 Build: `lake exe cache get && lake build` (green locally, 2026-12-12). Axiom check: `lake env lean AxiomCheck.lean`
-lists all 908 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3936 shard theorems: 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies and the tree theorems (`YTree.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
+lists all 1003 theorems/lemmas of the default target (regenerate with `./gen_axiomcheck.sh`); `AxiomCheckYT{0,1,2}.lean` list the 3950 shard theorems: 3614 generated test instances (3513 at M4, 47 for per-triangle avoidance, 54 strict `Z` orientations), the 9 pieces, the S1-S4 and Lemma Y relation/piece theorems, covering, the two assemblies, the tree theorems (`YTree.lean`) and the cross-interval assembly (`YCrossTree.lean`) (shards, separate CI job `instances`; shard 0 imports `YLAssemble`, hence builds every instance, about 95 min). Every one reports `[propext, Classical.choice, Quot.sound]`, or a subset.
 No `sorry`, no `native_decide`, no extra axioms. CI (`.github/workflows/lean-l8.yml`) re-checks this on GitHub:
 first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646 (commit 081aee8, 91 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
@@ -363,10 +363,49 @@ invariant). The tree argument (`list_cases` on two paths): ancestor/descendant b
 `interior U_L ∩ U_R = ∅` (Lemma Y (iii) with `U = closure (interior U)` for strict fans,
 `InU_subset_closure_interior`). Fills: Lemma Y (ii) nesting `Z ⊆ U` and (iii). No new kernel certificates.
 
-**Still assumed / not covered here:** (1) different unit intervals, `n ≠ n'` (task (b): yside_hex Part 4 cone
-nesting and `yunit_contacts.py`); (2) cross-family contacts (L11 sec. 4.5); (3) the fill reduction "fills meet ∂Z
+**Still assumed / not covered here:** (1) different unit intervals, `n ≠ n'`: now covered by the next section
+(`yAll_II`, `yAll_fills`); (2) cross-family contacts (L11 sec. 4.5); (3) the fill reduction "fills meet ∂Z
 only at their contacts", which turns (II) plus interior-disjointness into fill-level (1a)/(1b) (a paper argument
 about the sandpile fills, not about these objects); (4) faithfulness of the objects to L10 (as for `yStrictTheorem`).
+
+### (II) and interior-disjoint fills across all unit intervals `n ≥ 0`, Y side (`YCross.lean`, `YCrossT.lean`, `YCrossGeo.lean`, `YCrossTree.lean`): proved
+
+**Scope in one line: `yAll_II`, `yAll_fills` (and `yCross_II`, `yCross_fills` for `n ≠ m`) cover every pair of
+nodes of the Y-side trees of all unit intervals `[-n-1, -n]`, `n ≥ 0`, placed consistently. They do NOT include:
+(1) the fill reduction (fills meet ∂Z only at contacts), (2) cross-family contacts (L11 sec. 4.5), (3) faithfulness of
+the objects to L10, (4) intervals with `n < 0` (yside_hex Part 4 treats `n ≥ 0` only; not formalised here).**
+
+**Statements (machine-checked end to end, axioms `[propext, Classical.choice, Quot.sound]`):**
+* Roots `rootN o n = unitRoot n (oN o n)`: `oN o 0 = o = S(-1)`, `oN o (n+1) = oN o n - Sp(dX_(n+1), dY_(n+1))`, so
+  `S(b)` of `I_(n+1)` is `S(a)` of `I_n` (`oN_six`).
+* `yAll_II o n m p p' : (n, p) ≠ (m, p') → zcY (rootN o n) p ≠ zcY (rootN o m) p'`.
+* `yAll_fills o n m p p' : (n, p) ≠ (m, p') → interior (ZY (rootN o n) p) ∩ interior (ZY (rootN o m) p') = ∅`.
+  Same interval: `yUnit_II`/`yUnit_fills`; different intervals: `yCross_II`/`yCross_fills`.
+
+**Proof structure** (yside_hex Part 4, but per triangle, so no polygon/Jordan step). `C = {η > 0, ξ + η > 0}`,
+`coneO o = o + C`, `coneK o` its closure. (a) `crossA`: every container vertex of `I_n` is in `coneK (S(-n-1))`, so
+every fan triangle and `U(I_n)` is (`fan_coneK`), and `interior U(I_n) ⊆ coneO (S(-n-1))` (`interior_coneK`).
+Contacts (`zc_cone`): the root contacts `z_ab, z_am, z_mb` (hexagon vertices 0, 2, 4) are in `coneO (S(-n-1))`; the
+deeper ones are interior to `U(I_n)` (`zc_deep`). (b) `crossB`: each fan triangle of `U(I_(n+1))` has its three
+vertices in `{η ≤ η(S(-n-1))}` or all in `{ξ + η ≤ (ξ+η)(S(-n-1))}` (`OutTri`, `fan6_out`, `fan55_out`, `fan5_out`
+for the fans `fanP (-(n+1))`: `(none, 6)` at `j ≤ -3`, `(some 5, 5)` at `j = -2`, `(none, 5)` at `j = -1`), so
+`U(I_(n+1))` misses `coneO (S(-n-1))`. This replaces the script's edge certificate "no edge meets C, hence (simple
+polygon) no point does", which would need a boundary argument. (c) `coneO_step`: `S(-n-1) - S(-n-2) ∈ C` (`dY < dX`),
+so the open cones increase with `n` and `U(I_m)` misses `coneO (S(-n-1))` for every `m > n` (`crossU`).
+Line choice per triangle (all three vertices on the SAME closed outer side; vertices `C i` of `I_(n+1)`'s container,
+`C 6 = S(-n-1)`): fan `(none, 6)` (`j ≤ -3`): `(6,7,0)`, `(6,0,1)`, `(6,1,2)` by `ξ + η`; `(6,2,3)`, `(6,3,4)`, `(6,4,5)`
+by `η`. Fan `(some 5, 5)` (`j = -2`): its five triangles are the first five of `(none, 6)`, same lines. Fan
+`(none, 5)` (`j = -1`): `(5,6,7)`, `(5,7,0)` by `ξ + η` (needs `C 5` on that side, which holds for `q ≥ 0.0823`; this
+fan occurs only at `q = q_1`, and `qC` proves `q_1 ≥ 1/8`); `(5,0,1)`, `(5,1,2)`, `(5,2,3)`, `(5,3,4)` by `η`.
+Boundary contact: `U(I_m)` is only shown to miss the OPEN cone and `U(I_n)` lies in the CLOSED cone, so the two
+may touch along the cone boundary. The statements proved are exactly what this gives: disjoint interiors of fills,
+and distinct contacts (every contact of `I_n` is in the open cone, strictly).
+Vertex signs: 31 kernel-checked tests (`YCrossT.lean`, generated by `tools/checker/m6_cross.py`), each the sign of
+`ℓ(a) - ℓ(c)` for `ℓ ∈ {η, ξ + η}` and two roles of `YPoints.lean` at `r = 1` (`s = 1/2` collapsed, `half`), with
+`q = (c/d) w` (`lin`), one Bernstein leaf each (the forms are linear in `q` at `r = 1`). Soundness `LP_sound`,
+`LN_sound` (`YCross.lean`). Ranges: (a) and contacts on `0 < q ≤ 15/32`, (b) on `0 < q ≤ 1/4`, the one extra vertex of
+the `j = -1` fan on `1/8 ≤ q ≤ 1/4`; `qA` (`q_n ≤ 15/32`), `qB` (`q_n ≤ 1/4`, `n ≥ 1`), `qC` (`q_1 ≥ 1/8`) are proved
+from `tau_mem` (`lam_b`, `mu_b`, `X0_b`, `μ^n ≤ λ^n`).
 
 ### Note: the winding lemma (superseded: only the covering half is needed, proved without angles in `YWedge.lean`)
 

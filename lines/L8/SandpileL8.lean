@@ -33,3 +33,6 @@ import SandpileL8.YLemmaY
 import SandpileL8.YLBridge
 import SandpileL8.YAffine
 import SandpileL8.L28Certs
+import SandpileL8.YCross
+import SandpileL8.YCrossT
+import SandpileL8.YCrossGeo
