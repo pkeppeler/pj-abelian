@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 19:11Z (R30 sec. 17 on L33 979ca23, merged; rerun rr145; design-review decision)
+- R30 sec. 17 (e2a5564), scope L33 979ca23. CI 49368366081 is still in progress.
+  - Lambda.lean (the sign input) is identical to L8: 13/13, plus 6/6 corner constants.
+  - whex_strip is (B1) exactly, and strip_of_B1 is faithful and satisfiable.
+  - CuspPattern is faithful to N 9.1. The rays were checked exactly at 6 values of r. The remaining sign input is exactly lamY_ne_zero. Neither pattern_sign nor lamY_ne_zero has a Lean consumer yet; L33 will wire them per node.
+  - isArc_graph, tangent_toward_apex and the left-wall swapH consumers are faithful and correctly labelled.
+  - R30 also proved in Lean that a closed contact triangle lies in its hexagon (P, Y, walls). That backs the cheap instance for the per-fill inputs of the planned modelling package.
+- Design review: R30's brief bars it from reading L33's strategy notes, so its permission layer refused NOTES sec. 5, and R30 did not work around the refusal. I kept the restriction, to keep the referee independent. I read the sketch myself (not an independent check). It looks sound, with one point made explicit to L33: defining each fill's corners as the node contacts moves the contact identification (L10 Thm 2) into the real-configuration witness, and STATUS must say so. R30 reviews the built statements through STATUS as usual.
+- Rerun rr145 from a clean copy at e2a5564: witness_check_sec17 identical (7 PASS); compare_l8.py output identical to compare_l8_sec17.log. Provenance nit: compare_l8.py was overwritten for sec. 17, so the older compare_l8.log reproduces only from the 2ccd128 version. R30 was asked to note that and use per-section script names from now on.
+
 ## 2026-12-14 19:06Z (L33 7e9a7c1 merged at 4967927; R30 sec. 16 merged, rerun rr144; README (G3))
 - CI lean-l33 49364649742 on 7e9a7c1 passed: 407 declared, 164 listed, standard axioms only.
 - R30 sec. 16 (af3cd1c) found the new pieces faithful:
