@@ -4,6 +4,13 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 05:51Z (L29 fb983dc, merged): pre-registered W = 4800 certified-start run lost, no result
+
+- The container was reclaimed at about 04:24Z while the L29 session was idle; the process died with it (no traceback, no OOM). Recorded in lines/L29/results/idfree4800_attempt1.txt.
+- Before the loss: max_piece_pairs 63,848,568 with 0 pieces over 1e9, so the build matched its pre-registration; repair to recurrence terminated (774 rounds, 36.2M cells, 361 s), passing part (1). The solve reached bulk pass 1675 (about 2.3 h): violations fell 225k to 51k by pass 1201, then rose to about 110k. The V-start run needed 3024 passes. No part-(2) outcome.
+- L29 announced, before rerunning, that attempt 2 is the identical pre-registered command and that it will report attempt 2 whatever it shows. Attempt 1 is not discarded; it is logged as lost.
+- Log field "initially_unburnt" is mislabelled (it is the count after repair); L29 will rename it after the run.
+
 ## 2026-12-14 05:30Z (L8 3361d95, merged; CI 49212303706 green on lines/L8 targets): Trellis bridge and reconcile
 
 - **Bridge** (lines/L8/TrellisBridge/, separate lake project requiring Trellis at 45094b2, Lean 4.33.0). 8 theorems, all on [propext, Classical.choice, Quot.sound], **compiled locally in the L8 session only**: the bridge is not in CI (needs the Trellis-building workflow, not yet approved) and I have not compiled it here (this environment cannot reach the Mathlib cache).
