@@ -743,6 +743,50 @@ DIAGNOSTIC reads the identity before the solve; it is not an identity-free run.
   16 to 32). Freeing cells never breaks exactness (Theorem 3 checks only non-free cells), but freeing a third of the
   domains gives up the piece data that is the point of the system.
 
+## 3j. Mechanism behind the 4800 clusters: tangency-point patches the continuum does not have (`chain_geom.py`, `chain_ab2.py`, `chain_ab2_near.py`)
+
+Question from sec. 3i: why do the continuum domains near the two accumulation chains cover web cells of U*? Is there a
+law in n or curvature that could give an identity-free domain rule?
+* Per-Hessian comparison of continuum region and true patch, in both cluster ROIs at W = 3001, 4800 and 7801
+  (`results/chain_geom.txt`) [cert, against L15's segmentation]. The cause is not a shift or overshoot of matching
+  pieces: near the chain the two sets of pieces disagree.
+  - Many chain circles of the continuum have no true patch at all. At 4800: (50/49, 1, -6/7), 2476 continuum cells;
+    (197/196, 1, -11/14) and its transpose; (82/81, 1, -7/9). Size alone does not decide it: (1, 122/121, -9/11) with
+    905 continuum cells exists (1211 true cells).
+  - The mirror symmetry of the continuum chain is broken in U*. For n >= 7 the true chain keeps mostly the
+    (1, (n^2+1)/n^2) orientation. At 7801: n = 7, 8, 9, 11 in that orientation, (50/49, 1, -6/7) absent.
+  - Where both exist, the true patch is often larger than the continuum region and split into several components,
+    e.g. (1, 65/64, -7/8) at 7801: 1954 true cells against 44 continuum cells.
+  - U* has patches whose Hessians the continuum does not have at all, with a + b = 2: (1, 1, -6/7) and (1, 1, -7/8) at
+    4800; (1, 1, -7/9), (1, 1, -8/9), (25/24, 23/24, -19/24) and others at 7801; (4/15, 26/15, -38/15) in chain 2.
+* a + b = 2 is exactly gencat's "tangency point (radius 0)" class (c0 = 1/(a + b - 2) is infinite). Over the whole
+  quarter (`results/chain_ab2.txt`) [cert]:
+  - U* has tangency-point patches other than the band (2,0,0) on 0.57% (3001), 0.67% (4800) and 0.74% (7801) of the
+    quarter, a share growing with W;
+  - the continuum has essentially none: tens of cells, against 19k, 58k and 170k.
+  The continuum gives tangency points zero area, but at finite W the grid gives them patches.
+* The seeds sit at those patches [cert] (`results/chain_ab2_near4800.txt`):
+  - 89% of the 1432 seeds are within 32 cells of a true tangency-point patch (6.7% inside one);
+  - only 2.6% of all big-piece cells are that close.
+* Conclusion. The defect is not a misplaced boundary that an erosion law could fix. Near accumulation chains, the
+  finite-W grid replaces circles that are too small for the lattice with tangency-point patches, which the continuum
+  map lacks and gencat cannot generate (no circle). That fits the resolvability idea in spirit: the chain stops being
+  resolvable on the lattice. But the replacement structure is new pieces, not a cut-off of old ones.
+  - No domain rule stated in continuum terms alone was found [measured: none tested beyond sec. 3i's density rule].
+  - A fix needs (a) a finite-W law for where tangency-point patches appear and how large they are, and (b) their
+    patterns. Not attempted here.
+  - Observed but unproven [conjecture]: (1, 1, -6/7) and (1, 1, -7/8) at 4800 match chain members n = 7, 8, as if
+    each unresolved chain circle n were replaced by a tangency patch (1, 1, -(n-1)/n). At 7801, (1, 1, -7/9) does not
+    fit this form.
+
+**Fallback run at 7801, stated before running.** Seed distribution with the current rule (the 3g system:
+K = 3, delta = 3, block = 32, minpiece = W/3, generated catalogue), solved from U* as in sec. 3i. It is a diagnostic
+and reads the identity. Command: `python diag_wrong4800.py ANNALS 7801`, then `python chain_ab2_near.py 7801`.
+Predictions:
+* (P1) seeds and pre-peel wrong cells are nonzero;
+* (P2) at least 80% of seeds are within 32 cells of a true tangency-point patch, against under 10% of big-piece cells.
+Both outcomes will be reported. Budget: about 1 to 2 h; it is stopped and reported if it exceeds 4 h.
+
 ## 3h. Catalogue keys: XY and diag(1, -1) equivalences (L32's remark)
 
 * Adding the integer harmonic quadratics X Y (c -> c + 1) or (X(X-1) - Y(Y-1))/2 (A -> A + diag(1, -1)) changes the
