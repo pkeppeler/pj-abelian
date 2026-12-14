@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 09:28Z (L8 6305851 + ec2aa34, merged; CI 49241881540 and 49244239502 green on lines/L8 targets): canonical instances, R29 fix, (A2)
+
+All Lean below is compiled only in the L8 session (v4.33.0, Trellis pin 45094b2). 37 bridge theorems, all on the standard axioms (lap_translate_affine on two of them), no sorry.
+- **Canonical instances (6305851, the version R29 read):** canonical_interior_lower_bound covers every band circle: for c > 1, Trellis's canonical (T, h, g) decomposes with every hypothesis of interior_lower_bound_all discharged and row 12 holds for every k >= 2; for c <= 1 there is no interior vertex. canonical_maximality_instance (c > 1) and canonical_transfer_instance discharge the hypotheses of maximality_fform and the transfer theorems. So none of the bridge theorems is vacuous.
+- **R29 MISMATCH fixed both ways (ec2aa34):**
+  - (i) odometer_unique_affine and the transfer theorems now also conclude T1.cells = (T + u).cells; relabelled as comparison statements.
+  - (ii) own_interior_lower_bound / own_web_lap_eq_one: for ANY TileOdometer (T1, h1) of C and any g1 extending it, row 12 holds at T1's own interior vertices with k counted on its own decomposition (no cocycle or tiling hypothesis), and row 13 holds given the weak Lambda cocycle (strong_cocycle_of_weak converts). The remaining premise for **our** g_C is that our h_0 is a TileOdometer, certified to c = 1500 only.
+- **(A2) from a root statement (A2.lean):** band_no_strictly_larger: for every band circle and delta > 0, no integer f has Lap f <= 1 and f >= (1/2) x^T (A_C + delta I) x - o(|x|^2); this is Lemma BR''s conclusion from Trellis's root BandOdometerTheorem, with no Lemma 10.3 input. The last step, LEMMA_BR's Corollary to (A2), is ours and not in Lean.
+- R29's MISMATCH is resolved in substance; a re-read of ec2aa34 by a referee is not yet done.
+
 ## 2026-12-14 08:48Z (L31 0f03521, merged): thin-event mechanism sharpened; one earlier claim corrected
 
 - [proved identity] On the axis, u - v is a trapezoid fixed by the n_j differences (0; +1 per row on [yd, b]; flat on [b, pd_cand]; -1 per row back to 0, with pd_cand = pd_true - (b - yd)). Exact at W = 1716 (rows 324 to 339, height 114) and W = 1268 (rows 239 to 396, height 94).
