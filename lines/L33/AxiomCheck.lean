@@ -11,8 +11,23 @@ import L33Topology
 #print axioms L33.local_sides
 #print axioms L33.subset_inside_or_subset_outside
 #print axioms L33.notMem_filledHull_of_unbounded
+#print axioms L33.meets_inside_of_local_sides
 -- arcs
 #print axioms L33.injective_trans
 #print axioms L33.injective_symm
 -- C1 (Lemma T (i))
 #print axioms L33.concat_arc
+-- C2 (Lemma T (ii)-(iii))
+#print axioms L33.LemmaT.jordan_J
+#print axioms L33.LemmaT.lemmaT
+#print axioms L33.PlaneGraph.crosscut
+#print axioms L33.crosscut_split_set
+-- C3 (sec. 11.4: three C^1 arcs at a theta vertex)
+#print axioms L33.radial_control
+#print axioms L33.SectorData.sector_zero
+#print axioms L33.SectorData.sector_one
+#print axioms L33.SectorData.sector_two
+#print axioms L33.three_sectors
+#print axioms L33.theta_faces
+#print axioms L33.theta_sectors_A
+#print axioms L33.theta_sectors_B

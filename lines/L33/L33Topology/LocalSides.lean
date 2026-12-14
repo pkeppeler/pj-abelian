@@ -113,4 +113,19 @@ theorem local_sides {J N N₁ N₂ : Set ℂ} (hJ : IsJordanCurve J) {x₀ : ℂ
     rcases hy with hy | hy
     exacts [hIO.notMem_of_mem_left hyI (hA hy), hIO.notMem_of_mem_left hyI (hB hy)]
 
+/-- **Placement by local sides** (NOTES sec. 9.2, "A1 and A2 inside J_ab"). Near a point `x₀` of a
+Jordan curve `J` the complement splits into two connected pieces `N₁` (the side above the seam)
+and `N₂` (below). A point `q ∈ N₁` lies on a connected unbounded set missing `J` (the vertical
+ray upward). Then every set meeting `N₂` meets the inside of `J`. -/
+theorem meets_inside_of_local_sides {J N N₁ N₂ R A : Set ℂ} (hJ : IsJordanCurve J) {x₀ q : ℂ}
+    (hx : x₀ ∈ J) (hN : IsOpen N) (hxN : x₀ ∈ N) (hsplit : N \ J = N₁ ∪ N₂)
+    (h₁ : IsPreconnected N₁) (h₂ : IsPreconnected N₂) (hq : q ∈ N₁) (hR : IsPreconnected R)
+    (hqR : q ∈ R) (hRJ : Disjoint R J) (hRu : ¬ Bornology.IsBounded R)
+    (hA : (A ∩ N₂).Nonempty) : (A ∩ inside J).Nonempty := by
+  have hqout : q ∉ filledHull J := notMem_filledHull_of_unbounded hR hqR hRJ hRu
+  rcases local_sides hJ hx hN hxN hsplit h₁ h₂ with ⟨hin, -⟩ | ⟨hin, -⟩
+  · exact absurd (hin hq).1 hqout
+  · obtain ⟨p, hpA, hp⟩ := hA
+    exact ⟨p, hpA, hin hp⟩
+
 end L33
