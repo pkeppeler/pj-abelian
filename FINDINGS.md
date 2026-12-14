@@ -4,6 +4,31 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 17:27Z (L33 0029f77 merged at 27cb29c; R30 2764693, 5c6dd9e): cusp case and patch closures in Lean
+
+* CI run 49344375756 on 0029f77: success. 187 declared, 55 listed, no escape hatches, TauCeti 36c3a6a, 10941 jobs,
+  all 55 on propext, Classical.choice, Quot.sound. Scope clean (lines/L33 only). Merged by exact SHA. The runs on
+  1c3cb51, 37067bb, 33bd209, 98b83f6, 0ab1d96 and e3a35aa were all cancelled by later pushes (cancel-in-progress);
+  f86d4f1 stops markdown-only changes from starting builds.
+* Contents since 9cd76e5: local s1/s2 in theta_cusp, cusp_sectors and exists_cuspData (37067bb); patch closures
+  (closure_inside_inter, patch_closures_inter, fill_closures_inter, patch_closures_inter_subset; 1c3cb51); Lean
+  witness CuspWitness.theta_cusp_hyps / theta_cusp_applies (33bd209); GraphSides (isPreconnected_above/below,
+  meets_inside_of_graph) and Interface (concat_isArc) (98b83f6); STATUS fixes (0ab1d96, e3a35aa); feasibility read on
+  the non-topology inputs (0029f77, NOTES.md).
+* R30 sec. 9 (2764693): fixed theta_cusp FAITHFUL and NON-VACUOUS; F1, F2 resolved; 49/49 satisfiable at 37067bb;
+  every STATUS hand witness valid (one wrong convexity justification, since fixed). Rerun rr138 of witness_check.py:
+  IDENTICAL, 33 PASS.
+* R30 sec. 10 (5c6dd9e): concat_isArc FAITHFUL; theta_cusp_hyps COMPLETE (theta_cusp_applies applies the theorem
+  itself, so Lean guarantees nothing was dropped); meets_inside_of_graph SATISFIABLE (Lean witness R31.graph_witness,
+  standard axioms by R30's build) but stated in one orientation: it covers the Y side only, and the P side needs a
+  mirrored form. Sent to L33. I did not rebuild R30's Lean files (no Mathlib cache in this sandbox).
+* README: the cusp case moves to Lean (faithful, Lean witness). The patch-closure statement moves to Lean as a
+  reduction to "patch boundary curves meet only at contacts", which stays hand-proved. L33 row: 55 top theorems.
+* My slip: I told L33 0029f77 was merged before the merge ran (it failed for an unfetched commit; message sent in
+  parallel). Corrected to L33 after merging at 27cb29c and checking origin.
+* L33 next (approved): F2 uniform depth radius from L8's seam_bounds (a549b75, local), then the 11.4 corner sector,
+  plus the mirrored graph lemma. Arc-level hmeet deferred; the 9.2 strict-convexity step stays an LPS input.
+
 ## 2026-12-14 17:00Z (R30 83ff785 merged; L33 37067bb): vacuity audit of L33
 
 * R30 (docs/referee_31.md sec. 8) audited all 49 listed L33 theorems at 1c3cb51 for satisfiable hypotheses:
