@@ -44,3 +44,9 @@ import L35Convergence
 #print axioms L35.exists_interior_doubled_max
 #print axioms L35.comparison
 #print axioms L35.viscSol_unique
+-- negative non-vacuity
+#print axioms L35.one_mem_Gamma3
+#print axioms L35.zero_mem_interior_Gamma3
+#print axioms L35.trace_le_of_mem_closure
+#print axioms L35.not_isViscSub_zero
+#print axioms L35.not_isViscSuper_qf_three

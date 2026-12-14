@@ -1,4 +1,4 @@
-import L35Convergence.StepA.Identity
+import SandpileA.Identity
 
 /-!
 # L8 Phase B: T4, the exact switch theorem (lines/L9/NOTES.md secs. 1.2-1.4)

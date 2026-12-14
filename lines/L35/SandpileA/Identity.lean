@@ -1,4 +1,4 @@
-import L35Convergence.StepA.Grid
+import SandpileA.Grid
 
 /-!
 # L8 Phase B: Le Borgne-Rossin `Ustar ≥ B` (lines/L9/NOTES.md sec. 1.1)

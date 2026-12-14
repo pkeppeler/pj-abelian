@@ -1,5 +1,5 @@
-import L35Convergence.StepA.Recurrent
-import L35Convergence.StepA.Switch
+import SandpileA.Recurrent
+import SandpileA.Switch
 
 /-!
 # L8 Phase B: tier 2, Dhar's burning test

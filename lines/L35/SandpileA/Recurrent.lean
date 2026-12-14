@@ -1,4 +1,4 @@
-import L35Convergence.StepA.Identity
+import SandpileA.Identity
 
 /-!
 # L8 Phase B: `e = Lap Ustar` is the identity (tier 1)

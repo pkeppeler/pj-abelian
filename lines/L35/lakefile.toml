@@ -1,5 +1,5 @@
 name = "L35Convergence"
-defaultTargets = ["L35Convergence"]
+defaultTargets = ["SandpileA", "L35Convergence"]
 
 # viscosity-solution-theory (Apache-2.0, https://github.com/willmfeldman/viscosity-solution-theory), release 0.5.0.
 [[require]]
@@ -16,6 +16,11 @@ rev = "36c3a6a1a733119b5df3dc6028e26d69ecca6a8c"
 
 [leanOptions]
 autoImplicit = false
+
+# Step A (L8's Grid, Identity, Switch, Recurrent, Burning, LeastAction) at this pin, statements and names
+# unchanged (namespace SandpileL8.Grid). Its own library so that L36 can require it by path.
+[[lean_lib]]
+name = "SandpileA"
 
 [[lean_lib]]
 name = "L35Convergence"

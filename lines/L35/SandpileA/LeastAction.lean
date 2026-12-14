@@ -1,4 +1,4 @@
-import L35Convergence.StepA.Burning
+import SandpileA.Burning
 
 /-!
 # L8 Phase B: least action and the burning test as "stabilisation topples every site once"
