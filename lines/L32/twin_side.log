@@ -1,0 +1,24 @@
+W=3001 |P|=2 Hessians 11 (kinds ['twin']), ties 0, in mirror pairs 5, unpaired 6
+  pair A=(0,161/81,-2/9) side +1 maj split [5, 26] | A'=(0,161/81,-7/9) side -1 maj split [5, 26] | axis col | N3 True
+  pair A=(0,199/100,-3/10) side +1 maj split [6, 27] | A'=(0,199/100,-7/10) side -1 maj split [6, 27] | axis col | N3 True
+  pair A=(0,199/100,-3/10) side -1 maj split [6, 27] | A'=(1,99/100,-7/10) side +1 maj split [6, 27] | axis row | N3 True
+  side +1: ['maj', 'maj', 'maj'] ; side -1: ['maj', 'maj', 'maj'] ; unpaired labels: ['maj', 'maj', 'maj', 'maj', 'maj', 'maj']
+  gates: N1 (both sides present) True, N2 ties excluded 0, N3 equal splits across pairs True
+  RULE read off 3001: H_maj
+W=4800 |P|=2 Hessians 13 (kinds ['twin']), ties 0, in mirror pairs 4, unpaired 9
+  pair A=(0,161/81,-11/9) side +1 maj split [5, 26] | A'=(0,161/81,-16/9) side -1 maj split [5, 26] | axis col | N3 True
+  pair A=(0,199/100,-13/10) side +1 maj split [6, 27] | A'=(0,199/100,-17/10) side -1 maj split [6, 27] | axis col | N3 True
+  side +1: ['maj', 'maj'] ; side -1: ['maj', 'maj'] ; unpaired labels: ['maj', 'maj', 'maj', 'maj', 'maj', 'maj', 'maj', 'maj', 'maj']
+  gates: N1 (both sides present) True, N2 ties excluded 0, N3 equal splits across pairs True
+  HELD OUT: consistent with H_maj -> PASS
+W=7801 |P|=2 Hessians 15 (kinds ['twin']), ties 0, in mirror pairs 8, unpaired 7
+  pair A=(0,161/81,-20/9) side +1 maj split [5, 26] | A'=(0,161/81,-25/9) side -1 maj split [5, 26] | axis col | N3 True
+  pair A=(0,199/100,-23/10) side +1 maj split [6, 27] | A'=(0,199/100,-27/10) side -1 maj split [6, 27] | axis col | N3 True
+  pair A=(1/7,311/168,-37/14) side -1 maj split [1, 31] | A'=(1/7,311/168,-5/14) side +1 maj split [1, 31] | axis col | N3 True
+  pair A=(1/7,311/168,-37/14) side -1 maj split [1, 31] | A'=(8/7,143/168,-5/14) side +1 maj split [1, 31] | axis col | N3 True
+  pair A=(1/7,311/168,-5/14) side +1 maj split [1, 31] | A'=(1/7,311/168,-9/14) side -1 maj split [1, 31] | axis col | N3 True
+  pair A=(1/7,311/168,-9/14) side -1 maj split [1, 31] | A'=(8/7,143/168,-5/14) side +1 maj split [1, 31] | axis row | N3 True
+  side +1: ['maj', 'maj', 'maj', 'maj', 'maj', 'maj'] ; side -1: ['maj', 'maj', 'maj', 'maj', 'maj', 'maj'] ; unpaired labels: ['maj', 'maj', 'maj', 'maj', 'maj', 'maj', 'maj']
+  gates: N1 (both sides present) True, N2 ties excluded 0, N3 equal splits across pairs True
+  HELD OUT: consistent with H_maj -> PASS
+# rule H_maj; held-out PASS
