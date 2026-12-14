@@ -4,6 +4,21 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:31Z (L30 0555e1a, 9791fd4, merged): route (b) stops; the s0 ladder sum is an exact telescoping identity
+- Ordering: pre-registration eb4a29b 15:25:57Z, then the script-only commit 0555e1a 15:26:26Z, then the run.
+- Results: Q1 holds (a_k residual spreads 5.53, 5.76, 5.20, 3.55, 3.34 at k = 1..5); Q2 holds (s0 spread 1.98);
+  Q3 holds (2019/2019 exact where the chain laws reach depth K; s0 = b_0 + 1 at 1462/1462 widths).
+- Unregistered observation: the wall-contact rows b_k have spread < 2 at every level. The free digit sits in the
+  abscissa a_k and moves to the next level's b through the chain law.
+- Consequence: |s0 - s0_cont| <= C is equivalent to bounding one level's wall row, at any level the chain laws
+  reach. L31 2.4c (sympy) proves no local law pins it. That is a proved wall for local laws, not for the window
+  problem.
+- My rerun of ladder_sum.py from a clean copy of HEAD reproduces every number above.
+- L30's next route: (c), a power-saving window |c(W) - h(W+1)| <= C W^{1-delta} through Pegden-Smart Thm 22
+  (docs/library/PS_THM22.md). This is proof work: a translation lemma, the hypothesis check (cutoff 3 and
+  exterior data, Laplacian constants, eps-approximation from the band packing), and an outcome stated as
+  proved, conditional or open.
+
 ## 2026-12-14 15:26Z (L30 eb4a29b, merged): disclosure on the corner pre-registration; route (b) pre-registered
 - Disclosure (PREREG_corner.md, WINDOW.md sec. 7):
   - P1 (the quadratic fit) had not been run before 525a529.
