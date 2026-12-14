@@ -500,3 +500,50 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
 - **Named LPS inputs**, which stay hypotheses:
   - LPS Thm 7.1 (`F ⊆ Z`; `hF`);
   - LPS Thm 5.5 (C¹ arcs, with tangent rays pointing at the apexes; `C1Start` with `hv₀`, `hv₁`).
+
+## Hypothesis-only items (N 9.2, 11.4, Lemma T, Lemma G)
+
+What has no Lean proof inside L33. Items are named by ledger table and row; the cited source carries each.
+
+**A. External LPS facts (stay inputs).**
+- (A) simple arcs and Jordan fills [LPS Thm 5.5 / Def 5.6]:
+  - `concat_arc` `hinj`;
+  - `lemmaT` `G.arc 0, 5, 8`;
+  - corner theorems: `c₀ c₁` injective, `range ∩ = {a, b}`.
+- C¹ tangent rays [LPS Thm 5.5 + L10 Thm 5; the apex lines are re-proved from L8]:
+  - `three_sectors` / `theta_*` `C1Start cᵢ vᵢ`;
+  - corner theorems: `C1Start` with `hv₀`, `hv₁` (the rays point at the apexes).
+- F ⊆ Z [LPS Thm 7.1, L8 (E3)]: `fill_corner_*` `hF`.
+- Parent-cusp separation [N 11.4 l. 950-953, strict convexity]: `theta_cusp` / `cusp_sectors` `s₁`, `s₂`. Numerical
+  evidence only (referee 3a test E).
+
+**B. Combinatorics certified in L11 / (G2c-side).**
+- `concat_arc` `hcons`, `hfar`, `hq`.
+- `lemmaT` `G.meet`, `G.v_inj`, `hfillA`.
+- `init` / `step` `G₀.meet`, `G₀.v_inj`, `G.meet`, `G.v_inj`.
+- `step` `strip` [(B1)].
+
+**C. (G3) diameter bounds** (a separate hand input; formalizing it is 300-500 lines of explicit geometry, deferred):
+- `concat_arc` `hdiam`, `hp`.
+- `cover_limit_G3` `hG3`.
+- `lemmaG` `hYball`, `hPball`, `hεY`, `hεP`.
+
+**D. "Meets inside" placements** (each discharged by hand from a Lean tool; the composition is not done in Lean):
+- `lemmaT` `hA1`, `hA2`: via `meets_inside_of_graph(_mirror)`. Their inputs ("J ∩ box = graph", "no points of J on
+  q's ray") are (G2c-side)(2) / Theorem 1 facts.
+- `lemmaT` `hfillD`: by hand, from `theta_sectors_A`/`_B` or `theta_cusp` at z_am plus `fill_corner_*` (both in
+  Lean). The theta-curve instance at z_am is not yet composed in Lean.
+- `init` `hband`, `hseam`, `hY0`, `hP0` and `step` `ha`, `hb`, `hc`: local-sides arguments at boundary points
+  (`meets_inside_of_local_sides`), each with (E3), (B1) or (beta3) geometry as input.
+
+**E. Bookkeeping, definitional, "added".**
+- `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`, `hQ`.
+- `cover_limit` `hL`, `hR`, `hseam`.
+- `lemmaT` `G.arc 1, 4, 6, 7` (from C1) and `G.arc 2, 3` (Theorem 1: the seam is simple).
+
+Fully closed in Lean, given the inputs above:
+- the theta-curve theorem;
+- the C1-C4 topology;
+- T(iv) given (G3);
+- the patch closures;
+- the corner sector, given LPS 5.5 and LPS 7.1.
