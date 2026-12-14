@@ -112,3 +112,27 @@ import L33Topology
 #print axioms L33.LemmaT.hfillD_of_corner
 #print axioms L33.LemmaT.hfillD_cone_P
 #print axioms L33.LemmaT.hfillD_cone_Y
+-- group D placements composed (N 9.2, N 11.3)
+#print axioms L33.subset_inside_above
+#print axioms L33.subset_inside_below
+#print axioms L33.arc_inside_above
+#print axioms L33.arc_inside_below
+#print axioms L33.arc_inside_right
+#print axioms L33.arc_inside_left
+#print axioms L33.swapH_image_inside
+#print axioms L33.isPreconnected_between
+#print axioms L33.LemmaT.hA12_P
+#print axioms L33.LemmaT.hA12_Y
+#print axioms L33.LemmaGStep.stepHyps_Y
+#print axioms L33.LemmaGStep.stepHyps_P
+#print axioms L33.LemmaGInit.jordan_C
+#print axioms L33.LemmaGInit.jordan_CY
+#print axioms L33.LemmaGInit.jordan_CP
+#print axioms L33.LemmaGInit.hband_of_wall
+#print axioms L33.LemmaGInit.hseam_of_axis
+#print axioms L33.LemmaGInit.hY0_of_region
+#print axioms L33.LemmaGInit.hP0_of_region
+-- C1 start of chain arcs
+#print axioms L33.extend_trans_of_le
+#print axioms L33.C1Start.trans
+#print axioms L33.exists_C1_chain

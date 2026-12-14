@@ -18,6 +18,7 @@ Build: `lake build` in this directory. Axioms: `lake env lean AxiomCheck.lean` (
 | C4: Lemma G | `L33.LemmaG.lemmaG` (LemmaG.lean); parts `LemmaGInit.init`, `LemmaGStep.step`, `LemmaG.side`, `nested_cover`, `nested_disjoint` | **proved** |
 | 11.4 corner sector | topology: `L33.corner_sectors`, `L33.two_arc_sectors`, core `L33.Win2.sides` (CornerSectors.lean). Inside: `L33.corner_inside`, `L33.corner_inside_cone` (CornerCone.lean, HexCone.lean). Hexagon cones: `hex_cone_am/_mb`, `hexY_cone_am/_mb`, `hex_corners_open`. Composed at all four corners: `L33.fill_corner_am`, `fill_corner_mb`, `fillY_corner_am`, `fillY_corner_mb` | **proved**, given LPS Thm 7.1 (F ⊆ Z) and LPS Thm 5.5 (C¹ tangent rays) as named inputs |
 | `hfillD` (N 11.4, child-cusp) | `L33.LemmaT.hfillD_cone_P`, `hfillD_cone_Y`, core `hfillD_of_corner`, `corner_third`, `two_arc_third` (FillD.lean, CornerSectors.lean) | **proved** for the child-cusp pattern (P side, walls, Y side with same-sign Λ_Y); the Y-side parent-cusp pattern stays hand |
+| group D placements | `L33.LemmaT.hA12_P`/`_Y`; `L33.LemmaGStep.stepHyps_Y`/`_P`; `L33.LemmaGInit.hband_of_wall`, `hseam_of_axis`, `hY0_of_region`, `hP0_of_region` (PlacementT.lean); generic `arc_inside_above/below/left/right`, `subset_inside_above/below`, `isPreconnected_between` (Placement.lean) | **proved** from local graph pictures (named geometric inputs) |
 
 Definitions: `L33.inside K := filledHull K \ K` (HOL Light's `inside` for compact `K`: the union of the bounded
 components of `Kᶜ`), `L33.outside K := (filledHull K)ᶜ`. TauCeti's `filledHull K` is
@@ -255,22 +256,23 @@ toward `c_b`, `c₁` is m's arc toward `c_m`), and `fillY_corner_am` (`c₀` a's
 
 ### `LemmaT.hfillD_cone_P` / `_Y`, `hfillD_of_corner` (`hfillD`, N 11.4 l. 937-944, child-cusp)
 
-Conclusion: `lemmaT`'s hypothesis `hfillD` (inside F meets inside D) exactly.
+Conclusion: `lemmaT`'s hypothesis `hfillD` (inside F meets inside D) exactly. The route is an alternative to N 11.4's argument (E1 outside D, instead of the theta-curve at `z_am`); same conclusion. The chain arcs' `C1Start` (`dc`, `d₈`) comes from `exists_C1_chain` (ChainC1.lean).
 
 | hypothesis | stands for | hand proof | strength |
 |---|---|---|---|
 | `hA1`, `hA2` | A1, A2 inside J_ab | as for `lemmaT` (the same hypotheses) | weaker (meets) |
 | `γA`, `γa`, `γc`, `c₈`: injective paths from `z_am` with ranges `E6`, `E0`, `E1`, `E8 ∪ E5` | A1, a's fill arc α₁(a), a's chain arc α₂(a), m's fill arc A3 followed by α₁(b), as simple arcs | (A); `c₈` by `concat_isArc` | = |
-| `dA`, `d₈`: C¹ with tangents positive multiples of the cone edge `u` (P) / `w` (Y) | "A1 = m's chain arc, ray ρ_m (the same ray as m's arc of fill(a, m, b): m's cusp)" | (H-L'), N 9.1; LPS Thm 5.5 (group A) | = |
-| `da`, `dc`: tangents `ka w` and `-(kc ka w)` (P; `u` on the Y side) | "α₁(a) tangent ray ρ_a; α₂(a) ray -ρ_a (a is smooth through z)" | (H-L'), N 9.1; LPS Thm 5.5 | = |
+| `dA`, `d₈`: C¹ with tangents positive multiples of the cone edge `u` (P) / `w` (Y). `d₈` is for the chain arc A3 + α₁(b); `exists_C1_chain` gives it from A3's `C1Start` | "A1 = m's chain arc, ray ρ_m (the same ray as m's arc of fill(a, m, b): m's cusp)" | (H-L'), N 9.1; LPS Thm 5.5 (group A) | = |
+| `da`, `dc`: tangents `ka w` and `-(kc ka w)` (P; `u` on the Y side). `dc` is for a's chain arc; `exists_C1_chain` gives it from its first fill arc's `C1Start` | "α₁(a) tangent ray ρ_a; α₂(a) ray -ρ_a (a is smooth through z)" | (H-L'), N 9.1; LPS Thm 5.5 | = |
 | `huw : 0 < cross u w` | the fill corner is convex (right angle) | `hex_corners_open` | = |
 | `hF : filledHull F ⊆ K`, `hK : K ⊆ Cone z_am u w` | F ⊆ Z, Z in its corner cone | LPS Thm 7.1 (input), and `hex_cone_am` (P side, walls) / `hexY_cone_am` (Y side), proved | = |
 
 What the proof uses beyond these hypotheses, all proved in Lean:
 - `D` is a Jordan curve (`jordan_D`, from the plane graph).
 - `D` lies in the closed hull of `J_ab` (`D_subset_filledHull`, from `hA1`, `hA2`), so a's chain arc `E1` lies outside
-  `D` (`relint_E1_outside_D`, with `filledHull_filledHull_subset`). This is N 11.4's "the sector next to α₂(a)
-  belongs to int J_am", in the form "outside D".
+  `D` (`relint_E1_outside_D`, with `filledHull_filledHull_subset`). This is an **alternative route** to N 11.4's
+  conclusion. NOTES argues that "the sector next to α₂(a) belongs to int J_am", via the theta-curve at `z_am`; Lean
+  uses "E1 is outside D" instead, and needs no theta-curve.
 - `E1` leaves into the reflex sector of `D`'s corner, so the convex sector `(ρ_a, ρ_m)` is the inside of `D` near
   `z_am` (`two_arc_third`; only `D`'s two corner arcs need radial control, `two_arc_sectors` now asks for the face
   cover only near the corner).
@@ -279,6 +281,53 @@ What the proof uses beyond these hypotheses, all proved in Lean:
 Not covered: the Y-side parent-cusp pattern (Q crosses 1, N l. 947-958). There a's two arcs leave `z_am` on the same
 ray, so `E1` is tangent to a boundary ray of `D`'s corner rather than strictly inside a sector. That case stays hand,
 via `theta_cusp` and the cusp separation `s₁`, `s₂` (group A).
+
+### Group D placements (`PlacementT.lean`; N 9.2, N 11.3)
+
+Common form. Near a point `s`, the Jordan curve `J` is a graph:
+- `hgraph`: `J ∩ box = graph of f`, or `ξ = g(η)` for a vertical wall or axis;
+- `hside`: `J` lies, over the strip of the box, on one closed side of that graph.
+
+An arc leaving `s` that lies on the same closed side (`h6`, `h7`, `h8`) and whose relative interior misses `J` (proved
+from the plane graph) then has its relative interior inside `J`. The far point `q` and its ray, the "local sides", and
+the "connected, disjoint from J, so inside" step are proved.
+
+| item | Lean | geometric inputs (named) | hand source | strength |
+|---|---|---|---|---|
+| `lemmaT` `hA1`, `hA2` | `LemmaT.hA12_P`, `hA12_Y` (box at `S(m)`) | `hgraph`: near S(m), J_ab is the seam graph alone (Theorem 1; the Gammas are compact and miss the seam). `hside`: J_ab in the closed P (Y) side over the strip. `h6`, `h7`: A1, A2 in the closed P (Y) side ((G2c-side)(2): they lie in P-side hexagons). `hs`: S(m) in the box | N 9.2, "A1, A2 inside J_ab" | = (NOTES argues at a seam point S(c), c ≠ m, then moves along the seam; the Lean box sits at S(m) itself, which needs the same graph picture there) |
+| step `ha`, `hb`, `hc` | `LemmaGStep.stepHyps_Y` (seam box at S(n), top-wall box at (w_n, 0)); `stepHyps_P` (seam box at S(n), left-wall box) | `hgraph`, `hside` for `R_{n+1}` at both points (Theorem 1, (G2c-side)(2), (B1): the region lies between wall and seam); `h6`, `h8`: cuts (a), (c) on the closed Y (P) side; `h7`: cut (b) in `{η ≥ 0}` (`{ξ ≥ 0}`) ((B1), (beta3)) | N 11.3 Step 2, "(a) leaves S(n) into the Y side; (b) leaves (w_n, 0) into η > 0" (referee 3a 1.2), and (c) | = |
+| init `hband` | `LemmaGInit.hband_of_wall` (box at (0, h)) | `∂Q` near (0, h) is the left wall; `∂Q` and the line η = h lie in `{ξ ≥ 0}` | N 11.3 Step 0 (elementary) | = |
+| init `hseam` | `LemmaGInit.hseam_of_axis` (box at S(0)) | the cap near S(0) is the axis ξ = 1/2; the cap and the seam lie in `{ξ ≤ 1/2}` (Theorem 1) | (E3), "interior in int C" | weaker ((E3) gives the whole interior; Lean needs only the local picture at S(0)) |
+| init `hY0`, `hP0` | `LemmaGInit.hY0_of_region`, `hP0_of_region` | the open Y (P) side of the cap `U = between 0 1/2 l u` misses `C_Y` (`C_P`) (`hUC`: the cap's edges are the wall, the axis, the seam and η = h); a box at a seam point with the graph picture; `hUb`: `U` meets that box on its side; `hchain`: the chain meets `U` ((G2c-side)(2), (beta3)) | N 11.3 Step 2 start / Step 4 | = |
+
+**Is the box at S(m) usable for `hA12_P` / `hA12_Y`?** Yes. The `J` there is `J_ab = E0 ∪ ... ∪ E5`. A1, A2 and the
+other arcs at `z_am` are not part of it, and the only pieces of `J_ab` through `S(m)` are the two seam pieces
+`S([a, m])`, `S([m, b])`. In detail:
+- The pieces of `J_ab` are `α₁(a)`, `Γ_a^{(m)}`, `S([a, m])`, `S([m, b])`, `Γ_b^{(m)}` and `α₁(b)`.
+- The pieces at `z_am` that end at `S(m)`, i.e. A1 = Γ_m^{(a)}, and similarly A2 at `z_mb`, are the arcs placed by
+  `hA1`, `hA2`, not parts of `J`.
+- The theta arcs of the later cuts (`Γ_a^{(m)} ∪ S([a, m])`, `α₁(a) ∪ ... ∪ S([m, b])`) reach `S(m)` only through
+  the seam pieces, which are the graph.
+
+Argument for `hgraph` at `S(m)`:
+1. `α₁(a)`, `Γ_a^{(m)}`, `Γ_b^{(m)}`, `α₁(b)` are compact and miss `S(m)`. They meet the seam at most at `S(a)`,
+   `S(b)`, `z`-points off the seam, by (G2c-side)(2) and `G.meet`, and `S(m) ≠ S(a), S(b)` (`v_inj`). So they have
+   positive distance `d` from `S(m)`.
+2. By Theorem 1, the seam `S([a, b])` is the graph of the continuous `f` over `[ξ(S(a)), ξ(S(b))]`, and
+   `ξ(S(a)) < ξ(S(m)) < ξ(S(b))`.
+3. Take a box around `S(m)` of diameter `< d`, with `ξ`-range inside `(ξ(S(a)), ξ(S(b)))` and `η`-range containing
+   `f` of that `ξ`-range (continuity of `f`). Then `J_ab ∩ box = seam ∩ box = graph of f in the box`.
+
+`hside` (`J_ab` in the closed P side over the strip) is global and is N 9.2's "J_ab lies in the closed P side". `h6`,
+`h7` are "A1, A2 lie in P-side hexagons", closed, with `S(m)` on the graph. So NOTES' choice of `S(c)` with `c ≠ m` is
+not needed for the Lean form. It moves the comparison point off the endpoints of A1, A2, which matters for NOTES' vertical
+segment argument but not here: the Lean arc lemma uses the box only to find points of A1 just above the graph, and the
+far point `q` is constructed inside the proof.
+
+The chains of `Y_0`, `P_0` start at corners of the cap (`S(0)`, `(1/2, 0)`, `(0, h)`). There the graph form does not
+apply: at `(1/2, 0)` the chain is even tangent to the axis (N 3.1 (e)). So these two use the region `U` instead.
+`isPreconnected_between` proves that `U` is connected. That `U` is inside the cap comes from the graph picture at an
+interior seam point.
 
 ### `LemmaGInit.init` (C4, N 11.3 Steps 0, 1)
 
@@ -470,6 +519,33 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
 - The fill region (parabola, `1+i → 3+i → 2i → 0`) lies in the closed quadrant `K = Cone 0 1 i`.
 - `two_arc_third` / `corner_third` hold on the same instance (`D` with faces inside and outside, third arc `E1`).
 
+**Group D placements** (hand):
+- Generic `arc_inside_above`:
+  - `J` is the square boundary `(0,0), (2,0), (2,2), (0,2)`, the box is `(1/2, 3/2) × (-1/2, 1/2)`, and `f = 0`.
+  - `A` is the segment `1 → 1 + i`.
+  - `below`, `left` and `right` are the reflections and rotations of this instance.
+- `hA12_P`: the `hfillD` instance above. The seam is `im = -2`, so `f = -2`; the box is `(1.5, 2.5) × (-2.5, -1.5)`
+  around `S(m) = 2 - 2i`.
+  - J_ab meets the box only in the seam.
+  - J_ab, A1 and A2 lie in `{im ≥ -2}`.
+  - `hA12_Y` is the reflection `z ↦ conj z` of this instance.
+- `stepHyps_Y`:
+  - Corner `0`. Top wall `[0, 3]` on `η = 0`, with `w_n = 1.5` and `w_{n+1} = 3`.
+  - The seam is `η = ξ`, with `S(n) = 1 + i` and `S(n+1) = 2 + 2i`, and `z_{n,n+1} = 2.5 + i`.
+  - The Gammas are `3 → 2.5 + i → 2 + 2i`.
+  - The cuts are (a) `2.5 + i → 1 + i`, (b) `2.5 + i → 1.5`, and (c) `1 + i → 0.8 + 0.3i → 1.5`. All lie in
+    `0 ≤ η ≤ ξ`.
+  - Boxes: `(0.8, 1.2) × (0.7, 1.3)` with `f(ξ) = ξ`, and `(1.3, 1.7) × (-0.2, 0.2)` with `g = 0`.
+  - `stepHyps_P` is the swap `ξ ↔ η` of this instance: the left wall, the region above the seam.
+- `hband_of_wall`, `hseam_of_axis`:
+  - `Q = [0, 1/2] × [0, 3/4]`, `h = 1/2`. The seam is `η = ξ/2` from `0` to `S(0) = 1/2 + i/4`.
+  - Boxes: `(-0.1, 0.1) × (0.4, 0.6)` with `g = 0`, and `(0.4, 0.6) × (0.2, 0.3)` with `g = 1/2`.
+- `hY0_of_region`, `hP0_of_region`, on the same instance:
+  - `U_Y = between 0 (1/2) 0 (ξ/2)` and `U_P = between 0 (1/2) (ξ/2) (1/2)`.
+  - The chains are `S(0) → 0.4 + 0.1i → 1/2` and `S(0) → 0.3 + 0.4i → i/2`. Their middle vertices lie in `U_Y` and
+    `U_P`.
+  - The box is at the seam point `1/4 + i/8`: `(0.2, 0.3) × (0.05, 0.2)`.
+
 **`init`, `crosscutChain`, `PlaneGraph` lemmas**: covered by the instances above.
 
 ## Local picture as a graph (N 9.2), and the C1 → plane-graph interface
@@ -551,42 +627,57 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
 
 What has no Lean proof inside L33. Items are named by ledger table and row; the cited source carries each.
 
-**A. External LPS facts (stay inputs).**
-- (A) simple arcs and Jordan fills [LPS Thm 5.5 / Def 5.6]:
+**A. Inputs about the fills: external (LPS, carried by L12/L13) and our own.**
+
+LPS's own proofs of A.1 and A.3 are incomplete; L12/L13 carry them (docs/citations_hardening.md C1(b), C1(d)).
+- A.1 (external): simple arcs and Jordan fills [LPS Thm 5.5 / Def 5.6; L12/L13]:
   - `concat_arc` `hinj`;
   - `lemmaT` `G.arc 0, 5, 8`;
   - corner theorems: `c₀ c₁` injective, `range ∩ = {a, b}`.
-- C¹ tangent rays [LPS Thm 5.5 + L10 Thm 5; the apex lines are re-proved from L8]:
-  - `three_sectors` / `theta_*` `C1Start cᵢ vᵢ`;
-  - corner theorems: `C1Start` with `hv₀`, `hv₁` (the rays point at the apexes).
-- F ⊆ Z [LPS Thm 7.1, L8 (E3)]: `fill_corner_*` `hF`.
-- Parent-cusp separation [N 11.4 l. 950-953, strict convexity]: `theta_cusp` / `cusp_sectors` `s₁`, `s₂`. Numerical
-  evidence only (referee 3a test E).
+- A.2 C¹ tangent rays, in two parts:
+  - (external) the fill arcs are C¹ at their ends [LPS Thm 5.5; L12]: the `C1Start` of each fill arc.
+  - (ours) the ray data: which ray each arc leaves along, oriented toward the apex; the child-cusp and parent-cusp
+    patterns [N 9.1, from L10 Thm 5; the apex lines `apex_*` are re-proved from L8]. These are the tangent vectors
+    in `C1Start` (`hv₀`, `hv₁`, `dA`, `da`, `dc`, `d₈`, the `vᵢ` of `three_sectors` / `theta_*`).
+  - Chain arcs (a fill arc followed by the rest of the chain) need their own `C1Start` (`γc` for E1 and `c₈` in
+    `hfillD_cone_*`; the chain arcs in `theta_*` / corner uses). `concat_isArc` gives no derivative information, but
+    `L33.exists_C1_chain` (ChainC1.lean) derives it. If the first piece is an injective path with `C1Start γ v` and
+    the rest is an arc meeting it only at the junction, the glued path `γ.trans δ` is injective, has the union as
+    range, and has `C1Start (2 v)` (the same ray). So a chain arc's C¹ start reduces to its first fill arc's (A.2
+    external part) plus the meeting condition (B).
+- A.3 (external): F ⊆ Z [LPS Thm 7.1, L8 (E3); L12/L13]: `fill_corner_*` / `hfillD_cone_*` `hF`.
+- A.4 (ours): the parent-cusp separation, `theta_cusp` / `cusp_sectors` `s₁`, `s₂`. N 11.4 l. 949-951 argues it:
+  each arc lies in its outer triangle, which has a side on `l_a`, and by strict convexity it meets `l_a` only at `z`.
+  Only the strict convexity comes from LPS (Apollonian curves). Referee 3a's test E checks the conclusion
+  numerically.
 
-**B. Combinatorics certified in L11 / (G2c-side).**
+**B. Combinatorics certified in L11 / (G2c-side), and L10's own algebra.**
 - `concat_arc` `hcons`, `hfar`, `hq`.
 - `lemmaT` `G.meet`, `G.v_inj`, `hfillA`.
 - `init` / `step` `G₀.meet`, `G₀.v_inj`, `G.meet`, `G.v_inj`.
-- `step` `strip` [(B1)].
+- `step` `strip`: (B1), which is L10 sec. 11.1's own exact algebra (not L11).
 
 **C. (G3) diameter bounds** (a separate hand input; formalizing it is 300-500 lines of explicit geometry, deferred):
 - `concat_arc` `hdiam`, `hp`.
 - `cover_limit_G3` `hG3`.
 - `lemmaG` `hYball`, `hPball`, `hεY`, `hεP`.
 
-**D. "Meets inside" placements** (each discharged by hand from a Lean tool; the composition is not done in Lean):
-- `lemmaT` `hA1`, `hA2`: via `meets_inside_of_graph(_mirror)`. Their inputs ("J ∩ box = graph", "no points of J on
-  q's ray") are (G2c-side)(2) / Theorem 1 facts.
-- `lemmaT` `hfillD`: **composed in Lean** for the child-cusp pattern (`hfillD_cone_P`, `hfillD_cone_Y`), from groups
-  A (C¹ tangents, LPS 7.1) and B, plus `hA1`, `hA2`. Still hand: the Y-side parent-cusp pattern (via `theta_cusp`,
-  `s₁`, `s₂`).
-- `init` `hband`, `hseam`, `hY0`, `hP0` and `step` `ha`, `hb`, `hc`: local-sides arguments at boundary points
-  (`meets_inside_of_local_sides`), each with (E3), (B1) or (beta3) geometry as input.
+**D. "Meets inside" placements.** All composed in Lean (`PlacementT.lean`, `FillD.lean`) down to local geometric
+inputs:
+- `hA1`, `hA2`, `ha`, `hb`, `hc`, `hband`, `hseam`: the graph picture at one boundary point, plus side conditions.
+- `hY0`, `hP0`: the open side region of the cap, plus a graph picture at a seam point.
+- `hfillD`: groups A and B (child-cusp only). The chain arcs' `C1Start` (`γc`, `c₈`) is no longer a hand step:
+  `exists_C1_chain` derives it from the first fill arc's `C1Start` and the meeting condition.
+
+The geometric inputs are: Theorem 1 (the seam is a graph), (G2c-side)(2) (hexagons on their side), (B1), (beta3),
+(E3) (the side of the seam). Still hand: `hfillD` in the Y-side parent-cusp pattern.
 
 **E. Bookkeeping, definitional, "added".**
 - `lemmaG` `hY0match`, `hP0match`, `hYmatch`, `hPmatch`, `hYO`, `hPO`, `hQ`.
 - `cover_limit` `hL`, `hR`, `hseam`.
-- `lemmaT` `G.arc 1, 4, 6, 7` (from C1) and `G.arc 2, 3` (Theorem 1: the seam is simple).
+- `lemmaT` `G.arc 1, 4, 6, 7` (from C1).
+
+`lemmaT` `G.arc 2, 3` (the seam pieces are simple) are not bookkeeping: they are L10 Theorem 1.
 
 Fully closed in Lean, given the inputs above:
 - the theta-curve theorem;
@@ -594,3 +685,13 @@ Fully closed in Lean, given the inputs above:
 - T(iv) given (G3);
 - the patch closures;
 - the corner sector, given LPS 5.5 and LPS 7.1.
+
+## C¹ start of chain arcs (`ChainC1.lean`)
+
+- `L33.extend_trans_of_le`: `(γ.trans δ).extend t = γ.extend (2t)` for `t ≤ 1/2`.
+- `L33.C1Start.trans`: `C1Start γ v → C1Start (γ.trans δ) (2 • v)`.
+- `L33.exists_C1_chain`: an injective path `γ` with `C1Start γ v`, plus an arc from its end that meets it only at
+  the junction, gives an injective path for the union with `C1Start (2 • v)`.
+  - Use: every chain arc that enters a corner or theta theorem gets its `C1Start` from its first fill arc's.
+  - Hypotheses: injectivity and `C1Start` of the first piece (A.1, A.2), and the meeting condition (B).
+  - Witness: `γ` the segment `0 → 1`, `R` the segment `1 → 1 + i`.
