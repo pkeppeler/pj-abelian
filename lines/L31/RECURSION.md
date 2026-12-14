@@ -852,6 +852,47 @@ What the c(W) recursion can and cannot take from this.
     Pre-registered holdout: 278 right, 0 wrong of 370, 92 undecided. PASS.
   - With the widths where c is already pinned, c is decided in 1675 of 1851 tested widths with none wrong. This
     uses level-1 cells extracted from v_inf, so it is a level-1 -> level-0 step, not a from-scratch value.
+  - Why level 0 is decidable and level 1 is not, by the same means [proved/cert by citation]:
+    - The P1-P2 (and Y1-Y2) chain zero saddle is one of the laws in 2.4b. With wall touch, both chains and the rung,
+      level k given level k+1 still has 4-5 survivors on average at k = 1, never one [cert], and Theta(W) at
+      mirror levels for every W [proved, 2.4c]. So "P1 from P2 by chain laws" cannot pin P1, and it was not tested
+      again.
+    - Level 0's candidates come from somewhere else: the centre column. L16's n_j pattern sums to g(xc) (c' from
+      R = g(xc) - MY, and the slope identity b + c' - [yd > 0] - [pd' > 0] = -1 - s0). That is a global
+      axis-sum identity, and one chain law (P0-P1) then cuts the finite set.
+    - So what decides c is the axis-sum identity plus one chain law. A recursion one level down needs a level-1
+      sum identity. The conjecture for that is stated before testing (below).
+  - Conjecture L1-sum [conjecture; stated before any test; to be checked on existing widths as a CONSISTENCY
+    CHECK, not a prediction]:
+    - Setting. At level 0, the P0-Y0 rung saddle lies on the centre column, at row b + 1/2 (top_step). That column
+      meets only Y0 (n_j = dyy = 2) and P0 (n_j = 1), apart from the defect rows yd and pd. And
+      g(xc) = v(xc, 0) = sum_j j n_j, which is the axis-sum identity.
+    - Conjecture. Let x1 be the column of the P1-Y1 rung saddle (exact rational saddle of the stored tangent
+      cells, rounded to the nearest column). Then column x1 of v_inf, from row 1 to the top of the support,
+      meets only Y1 and P1:
+      - dyy = 2 on rows 1..b1 and dyy = 1 on rows b1 + 1..c1;
+      - except at most 2 defect rows (one in each block), where c1 is the last nonzero row of the column and b1
+        the last row of the 2-block.
+    - If true, g(x1) = sum_j j n_j(x1) is a level-1 axis-sum identity, i.e. one global equation in (b1, yd1, pd1,
+      c1) of the same form as level 0's. It would be the extra equation that 2.4b/2.4c say the local laws lack.
+    - Ways it can fail (each would be reported as such):
+      - the column crosses other pieces, i.e. dyy outside {1, 2} on more than 2 rows: Ford webs between Y1 and P1,
+        or Y0/P0 near the top;
+      - the 2-block and 1-block are not contiguous.
+    - Check: `l1sum.py`, on every width whose v_inf dump is in hand, reporting per width the dyy multiset along
+      column x1 and the count of rows outside the pattern.
+    - Result: FALSE as stated [measured consistency check, `l1sum.py`, logs/l1sum.log, 85 widths with dumps,
+      W 606..2950].
+      - Level 1, 430 saddle columns: rows with dyy outside {1, 2} number 82..401, median 242, about 20% of the
+        column. The column runs up to the top row of the whole support (e.g. 681 at W = 1000) and crosses many
+        pieces, not just Y1 and P1.
+      - Level-0 control, 166 columns: the rung saddle sits 3.5 columns off the axis (e.g. x = 497.5 at W = 1000).
+        Off-pattern rows there number 1..6, median 1. My strict pattern test also rejects these columns, because
+        of a few alternating rows next to row 0, but the contrast with level 1 (1 vs 242) is the point.
+      - Reading: the centre column is special because the mirror symmetry puts the Y0-P0 rung on it, and no
+        other piece reaches it. Off the axis every column crosses the deeper ladder and the webs, so the axis-sum
+        identity has no column analogue at level 1. A level-1 sum identity would have to run along a curve that
+        stays inside Y1 and P1 (if one exists), not along a grid column. Not attempted.
 
 ## 3. Recursion tests
 

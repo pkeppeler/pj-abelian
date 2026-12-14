@@ -1,0 +1,2 @@
+calib2: {'right': 612, 'undecided (0 kept)': 8, 'undecided (2 kept)': 70, 'wrong': 1}; wrong at W [588]
+   per survivor (c' - c, passes): {(-1, False): 817, (-1, True): 58, (0, False): 39, (0, True): 1140, (1, False): 67, (1, True): 33}
