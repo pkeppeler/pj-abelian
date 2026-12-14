@@ -19,6 +19,7 @@ import L36StepD
 -- A5 Lemma B1 (L9 NOTES 4.12)
 #print axioms L36.lemmaB1
 #print axioms L36.lemmaB1_continuousOn
+#print axioms L36.lipschitzOnWith_union_of_tendsto
 -- A6 corner rays (PROOF.md 4.5 step 2)
 #print axioms L36.ray_bound
 #print axioms L36.integral_one_sub_log_le

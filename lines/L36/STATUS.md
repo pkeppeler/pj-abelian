@@ -21,6 +21,8 @@ Source of truth: `lines/L9/PROOF.md` sec. 4 (Theorem I, P1-P6, 4.3-4.6), `lines/
 | A3 C3 applied | PROOF.md 4.1 step 1: "P5 + Eilenberg's inequality (Federer 2.10.25): a.e. line meets N' cap K countably" | `L36.ae_countable_line`, `L36.ae_countable_line_restrict` | **proved**, from TauCeti |
 | A5 Lemma B1 | L9 NOTES 4.12 (Lipschitz route) | `L36.lemmaB1`, `L36.lemmaB1_continuousOn`; `L36.lipschitzOnWith_of_deriv_bound` (Mathlib restated) | **proved** |
 | A6 corner rays | PROOF.md 4.5 step 2 (quoted in `CornerRay.lean`) | `L36.ray_bound` (Dini bound with continuous variable constant β ⟹ `‖g r0 - g ρ‖ ≤ ∫_ρ^{r0} β`), `L36.integral_one_sub_log_le`, `L36.ray_bound_log` (β = C(1 - log t): `‖g r0 - g ρ‖ ≤ C r0 (2 - log r0)` uniformly in ρ ∈ (0, r0], r0 ≤ 1) | **proved** |
+| A7 C¹ gluing (P2) | L10 NOTES 2.4 "Du* extends continuously to the seam", 3.2; used to pass from piecewise C¹ data plus one continuous gradient field to u* ∈ C¹ | `L36.hasFDerivAt_of_off_thin`; FTC on every segment `L36.segment_ftc_e`, `L36.segment_ftc_f` (Mathlib FTC off a countable set, then a.e. line → every line by continuity) | **proved** |
+| A8 regularity part of Theorem I | L9 NOTES 4.0 proof: "P5 and Lemma R (any two directions) with P4 and P2 give u* in C^{1,1}_loc on the open quadrant" | `L36.regularity` (on `P2 = Fin 2 → ℝ`, L35's plane, sup norm, coordinate directions); `L36.ae_mem_pieces` and `L36.volume_curve_eq_zero` (the residual is Lebesgue-null); helpers `coord_decomp`, `pgram_eq_closedBall`, `lines_of_curves` | **proved** |
 | B0 second-order condition | L9 NOTES 4.1: "At that local max, D^2u(x) <= D^2phi(x)" | `L36.hess_nonpos_of_isLocalMax`: `g` differentiable near `x`, local max at `x`, `Dg` differentiable at `x` with derivative `H` ⟹ `H h h ≤ 0` (only `C^{1}` near `x` and a derivative of `Dg` at `x` are assumed, as at a Rademacher point of a `C^{1,1}` function) | **proved** |
 
 Statement details a referee must check:
@@ -43,9 +45,21 @@ Statement details a referee must check:
   TauCeti `LipschitzOnWith.ae_hausdorffMeasure_inter_preimage_lt_top` with `t = 0` (counting measure). TauCeti's
   constant is `μ (ball 0 1)`, not Federer's sharp constant; only a.e. finiteness is used, so the constant does not
   matter (FORMALIZATIONS sec. 2 item 2: answered).
+* `regularity` (A8). Hypotheses: `Ω` open; `u`, `G` continuous on `Ω`; pieces `D i ⊆ Ω` open with
+  `HasFDerivAt u (G x) x` on each piece; for each compact `K ⊆ Ω` a `C ≥ 0` with `‖G x - G y‖ ≤ C ‖x - y‖` whenever
+  `segment x y ⊆ D i ∩ K` (NOTES Lemma R (i), i.e. P4 on the pieces); `Ω \ ⋃ D i ⊆ ⋃ n, γ n '' [0, 1]` with `γ n`
+  Lipschitz (P5). Conclusions: `HasFDerivAt u (G x) x` at every `x ∈ Ω`, and `G` Lipschitz on a closed ball around
+  every point (`u ∈ C^{1,1}_loc`). The directions are the coordinate axes: A3 gives a.e.-line countability in every
+  direction for Lipschitz curves, so NOTES' steep directions (needed there for "the seam meets each line once") are
+  not needed. This also answers R32 C6: the parameter-form bound of `lemmaR_pg` is converted to `LipschitzOnWith`
+  inside `regularity` (constant `2C`, from `|h 0| + |h 1| ≤ 2‖h‖`).
+* R32 C5 (`hlocE` at boundary points of the parallelogram): in `regularity` the parallelogram of radius `r` sits
+  inside a ball of radius `2r` in `Ω`, which is the compact `K` of (i); `hloc_of_pieces` then supplies `hlocE`,
+  `hlocF` at every point of the smaller parallelogram off `N`, boundary points included.
 * `lemmaB1`. `u` `G`-Lipschitz on `S ∪ D`, `u = 0` on `D`, `B ⊆ closure D`, `u = 0` on `B` ⟹ `u` `G`-Lipschitz on
   `S ∪ B`. In the application `S = Q ∩ Ω`, `D` = the wall touches (dense in the walls, L10 6.6), `B` = the walls
-  and corner, where u* is defined as 0.
+  and corner, where u* is defined as 0. R32 C7: `L36.lipschitzOnWith_union_of_tendsto` takes NOTES' hypothesis shape
+  (`u` Lipschitz on `S`, `u → 0` at the points of `D ⊆ closure S`, `u = 0` on `D`) and gives `lemmaB1`'s.
 
 ### Layer C: the seam (L10 Theorem 1 (b)-(d)) in L33's model; discharges L33's `SeamInput`
 
@@ -82,9 +96,13 @@ All 111 theorems are in `AxiomCheck.lean`.
 
 ## Hypothesis-only items (named inputs, with sources)
 
-None yet in the Lean: no theorem proved so far takes a named external input. The planned list (sent to the
-orchestrator with the plan) is H-a1 `C1a_a1`, H-a2 `C1a_a2` (lower half only), H-b `C1b_Thm5_5`, H-e `C1e_Thm7_2`,
-H-f `C1f_Sec7_2`, possibly H-J `CIL_LemmaA3` (Jensen), plus L33's modelling-package Props passed through.
+None yet in the Lean: no theorem proved so far takes a named external input. Planned, after the agreement with L37
+(docs/lines.md, L37 brief): C1(a) enters as L37's single named input `AnnalsThm12` (Trellis `BandOdometerTheorem`
+restated), through L37's theorems `C1a1` (upper half) and `C1a2` (lower half), combined with L35's Γ₃ by R32's bridge
+(`analysis/referee_32/R32Bridge.lean`: `C1a1_L35`, `C1a2_L35`). The fill enters through L37's Theorem F (L13
+C11_extension.md) and GAFA Thm 5.5 / Defs 5.6-5.8 / Thm 7.1 / Sec. 7.2 statements, by L37's names. Jensen's lemma is
+not an input: willmfeldman's library proves it (`JensenContactSetPositiveMeasureOnClosedBallTheorem.proof`).
+L33's modelling-package Props are passed through.
 
 ## Not done yet
 
