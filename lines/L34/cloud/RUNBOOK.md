@@ -63,13 +63,28 @@ toppling count per cell has varied by about 20% between sizes. A plausible range
 Memory plan on 64 GiB at 12 bytes per quarter cell: 94,200 needs 37 GiB and 67,200 needs 19 GiB, so they start
 together; 47,000 (9 GiB) starts when 67,200 finishes.
 
-## Before the real run
+## Order of runs
 
-- [ ] Smoke test below passed.
-- [ ] `mkseed_strips.py` equal to `mkseed.py` byte for byte at 2400, 4800, 9600 (2400 done).
-- [ ] `qid34` equal to the stored identities at 19200 and above.
-- [ ] The pinned commit contains `lines/L34/verifier/` (referee branch merged) and this directory.
-- [ ] Peak memory of `mkseed_strips.py` and `qid34` at 33600 measured, and the plan above re-checked.
+1. **Smoke test** (below): widths 1200 and 600 on a small instance. Proves the account, template, role, checkout,
+   upload and self-termination. A few cents.
+2. **Rehearsal**: widths 24000 and 19200 on the real instance type, about 3 hours, about $2. It measures what the
+   development container cannot: solver speed on this machine, peak memory, and the slowdown from two solves
+   running together. Its results must equal the stored identities:
+
+   | Grid | sha256 of the decoded quarter (`sha256_quarter_raw` in the result record) | c |
+   |---|---|---|
+   | 19200 x 28800 | cc26f4e4697f7d7acbdc9a79a366372131ceafa47fee1572ec8575b40a220a0b | 13083 |
+   | 24000 x 36000 | 1c11ef456189f4da71d7b2cefa52b92c753d4fad8594709e7d896ea71706bd53 | 16354 |
+
+   (hashes computed from `lines/L14/data/`; c is that README's "Cap" minus 1.)
+3. **Real run**, with the estimate above replaced by one based on the rehearsal's measured speed and memory.
+
+A wrong result cannot pass: every width is accepted only after the independent verifier's PASS. What the first two
+steps protect is money, not correctness (a run that dies after 100 hours).
+
+Checks that are not required before step 1 and are replaced or covered by step 2: `qid34` against the stored
+identities at 19200 and above; peak memory at scale. `mkseed_strips.py` equals `mkseed.py` byte for byte at 2400
+and 4800 (9600 not finished); a seed difference could cost toppling time but cannot change a verified result.
 
 ## Smoke test (about 20 minutes, a few cents)
 
@@ -90,6 +105,11 @@ from the EC2 console. Clean up:
     aws cloudformation delete-stack --stack-name sandpile-smoke
 
 The smoke bucket is kept by design; empty and remove it by hand from the S3 console once its contents were checked.
+
+## Rehearsal
+
+Same two commands with `--stack-name sandpile-rehearsal` and
+`--parameter-overrides GitRef=COMMIT Widths="24000 19200" VolumeGiB=60 MaxHours=8`.
 
 ## Real run
 

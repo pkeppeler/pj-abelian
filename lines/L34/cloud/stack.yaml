@@ -106,6 +106,7 @@ Resources:
           set -x
           cat > /etc/sandpile.env <<ENV
           BUCKET=s3://${Results}/run
+          AWS_DEFAULT_REGION=${AWS::Region}
           WIDTHS="${Widths}"
           MAX_HOURS=${MaxHours}
           GIT_REF=${GitRef}
