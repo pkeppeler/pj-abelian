@@ -16,8 +16,14 @@ earlier hand-written times ran up to 34 min ahead of the commit).
   Testing that would be a new hypothesis needing its own pre-registration; it is not claimed. The run continues to
   its stop for descriptive data only.
 - Final (e1cc1fe): 5 independent thin widths among the first 9 widths of the fixed order. W = 1036 and W = 1190 are multi-patch;
-  W = 1060, 1098 and 1192 are one-patch. At W = 1190 both patches hold at least 1% of the band, away from the axis, so the
-  axis question cannot rescue H_thin. Refuted.
+  W = 1060, 1098 and 1192 are one-patch.
+- Correction (525ac46): both multi-patch verdicts are labelling artefacts [cert]. At W = 1036 (200 + 2 cells) and at
+  W = 1190 (112 + 2 cells, not 'both patches a real share' as first reported), the large patch's exact formula holds on
+  every cell of the band. The 2 extra cells are tie cells on a kink line that also fit a second formula, and the
+  segmenter gives a tie cell one owner label. The pre-registered criterion counted owner labels; that is a
+  measurement defect. Under "one patch's exact formula holds on every cell of B", all 5 thin events are single-piece.
+  The recorded outcome stays FAIL. A re-test with the exact-fit criterion needs its own pre-registration on
+  unexamined widths.
 
 ## 2026-12-14 02:54Z (L14 3a326c4): 33600 x 50400 identity, pre-registered cap and crease row both hit
 

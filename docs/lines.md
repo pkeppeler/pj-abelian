@@ -70,7 +70,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | L28 | session_01Vp5YgWjvp1MBqv1hEnNrv2 | claude/line-L28-classes | DONE: CLASSES.md final (8e12bbb); P = 982 open; idle |
 | L29 | session_01Vp5YgX6UpQZzmobwi4GdvV | claude/line-L29-pieces | 4800 generated-catalogue solve done (5110c47): pre-peel 51,824 wrong cells (excess 0..+10), peel to 0 wrong, 470/563 sub-patches; now: 4800 identity-free run per prereg bb9fa1f (started 01:53Z) |
 | L30 | session_01Vp5YgXTtgsd6ZGVDHwqSJH | claude/line-L30-window | K_glob LP exclusion per W [cert]; barriers Theta(L^2) without domains (81dbf80); now: least-action repair of domain-glued barrier |
-| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | H_thin FAILS (e1cc1fe): 5 independent thin widths, 2 multi-patch (W=1036 centre-column split; W=1190 split with both patches >= 1% of the band, not axis-confined); axis check running |
+| L31 | session_01Vp5YgVRG8HqCdgaXxw48Yq | claude/line-L31-recursion | H_thin recorded FAIL (e1cc1fe), but both multi-patch verdicts are labelling artefacts (525ac46: tie cells on a kink line; the exact formula of one patch holds on every cell at W=1036 and 1190); exact-fit re-test to be pre-registered on unexamined widths |
 
 ---
 
