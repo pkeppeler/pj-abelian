@@ -666,10 +666,21 @@ piece).
         - So the thin/fat split is whether, next to the axis, the least fill turns u - v down immediately above
           b + 1 (roof) or carries the axis plateau sideways. A two-row ridge is what an integer roof with slopes +1
           and -1 has. Not derived: which one the fill chooses, i.e. why the roof forms at 1716 and not at 1268.
-        - Open: B's horizontal extent. It is not given by the extracted Y0-Y1 zero-saddle lines (vertical line
-          x = 680 at W = 1716, but B spans 770..947), so the boundary of the central Y0 piece at rows b, b + 1 is set
-          by cells the extraction does not store. Also open: why u has dyy one less than v exactly along the ridge
-          (u's own piece there), which is what a derivation from u's completion would have to show.
+        - In n_j terms (`offaxis_nj.py`, logs/offaxis_nj.log) [measured, 3 widths x 3 off-axis columns]: inside v's
+          Y0 region off the axis, v has dyy = 2 on rows b..b+5 or more. There, u has dyy = (1, 1) on rows (b, b + 1)
+          in the thin cases (W = 1716, 2254, at xc - 20 and xc - 60) and (1, 2) in the fat case (W = 1268, same
+          columns). So thin = u carries a DOUBLE deficit line (two rows with n = 1 where v has 2) off the axis; fat =
+          a SINGLE one. Bookkeeping [proved identity]: where v has no defect in the window, dyy(u - v) = n_u - n_v, so a
+          double line turns the +1 slope of u - v into -1 (roof), a single one into 0 (plateau). Next to the axis
+          (xc - 5) the thin u still copies the candidate's axis column (2 2 2 1 1 1 ...), while the fat u already
+          has the second 2 at b + 1. So the split is set within a few columns of the axis. The axis plateau length
+          pd_cand - b does not decide it (2254 is thin with plateau 373 rows; 1268 fat with 158).
+          Still not derived: why the least fill puts one or two deficit rows there.
+        - B's horizontal extent: part 5 of PREREG_HTHIN.md (B = central Y0's column range) FAILED, 0/2: B is a
+          centred proper sub-interval. Exploratory, from v alone: the first row above b where v's dyy drops below 2
+          is a smooth function of the column offset with no feature at B's ends (r - b = 21 at W = 2254, 25 at
+          2448), and B's half-width / b is 0.266 and 0.299. No v-only candidate for B's ends yet; nothing
+          pre-registered.
       - Piece count of the refutation, first proxy (logs/axisfill_1000_pieces.log): the LARGEST removable set (whole
         domain) is 346532 cells for (187, 0) and 47560 for (188, 0). Constant-Hessian components on it: 172k and 31k,
         almost all tiny (the Ford mosaics), 238 and 102 of area >= 8. This proxy does not count L29 pieces (a Ford
