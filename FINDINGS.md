@@ -4,6 +4,27 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 14:24Z (librarian 106abd6; orchestrator check): the cubic is Sportiello's (2015); Kalinin posted a proof for the square
+
+- Sportiello, ICERM "Limit Shapes" workshop abstract (Apr 2015): the square identity's central square sits at
+  distance d = 0.58315637... from the boundary, the real root of d(d + 1/2)(d + 1) = 1, and all patch vertex
+  coordinates lie in that cubic field. With d = 1/tau this is exactly our cubic (sympy: 2d^3 + 3d^2 + d - 2 with
+  d = 1/t, times -t^3, is 2t^3 - t^2 - 3t - 2). Both have discriminant -431; the abstract's -413 is probably a typo.
+  The librarian read the abstract PDF; app.icerm.brown.edu is blocked for this session. Kalinin quotes the same value.
+- Kalinin, "The limiting central square of the sandpile identity", posted 10 Dec 2026 on his website
+  (kilin-math/kilin-math.github.io @23c2561; I fetched and read the PDF text): Theorem 1, lim b_m/m = 1 - d, with
+  the continuum potential on the central square; method: affine symmetries of the band packing, LPS GAFA
+  triangulation, Kaiser's rigidity. Developed with ChatGPT/Codex; arXiv moderators rejected it (per his blog); not
+  peer-reviewed. Square only: no rectangle, strip, cap or switch (grep).
+- Consequence: the cubic and the square constant are prior art. What we have not found stated elsewhere: the
+  cubic's role in rectangles (cap h, switch ratio 2h, seam, corner ratio as derived from the seam), our proof
+  route, the Lean switch-height theorem, the continuum seed, and grids with more cells. Combining Sportiello's value
+  with rooikappie's relation x*(s) gives the cap; we found that combination nowhere, but it is a two-line step.
+- Why we missed it: every search used the forms we had (tau, h, 2h, 0.6814, 1.3628), never d = 1/tau or 0.5831.
+  Logged as a mistake in the README; the librarian adds "search equivalent forms" to PROTOCOL.md.
+- README intro, the cubic section, prior work, and mistakes corrected. docs/RELATED_EFFORTS.md: Sportiello and
+  Kalinin added; Kalinin is now the top contact (human, same cubic by another route, square only).
+
 ## 2026-12-14 13:50Z (L8 3c09a7a, CI 49285827880 green 4/4): L11 4.5 cross-family contacts as a conditional theorem
 
 lines/L8/SandpileL8/XFamAsm.lean: crossFamily_contacts (n >= 1) and crossFamily_contacts0 (n = 0) prove, for arbitrary

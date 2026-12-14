@@ -19,6 +19,11 @@ Section 2 is the contact list. No Claude session contacts anyone. The owner of t
 | [rooikappie/abelian-sandpile-identity](https://github.com/rooikappie/abelian-sandpile-identity) (tag v1.0, 717cac5) | teams of Claude agents, 23 to 29 Nov 2026; maintainer Dirk Lucas; MIT code, CC-BY data | certified square identities to 32768 × 32768; square side slope 0.416842; corner ratio λ = 0.5200 ± 0.0001 with a computer-verified model window [0.51993, 0.519996]; half-strip end zone x* = 0.68142 ± 0.0001 on 551 rectangles; exact relations among s, λ, x*, μ; λ exactly is their open problem 1; also L- and plus-shaped grids, 270° corners, the odd/even cross relation | high. Their x* is our cap (equal on all 548 shared widths). Our cubic satisfies their relations and gives λ exactly. Their square sides fit our 1 − 1/τ. Same warm-start solver idea. `analysis/prior_art/rooikappie_check.py` | yes |
 | [ikorfale/errata-sandpile](https://github.com/ikorfale/errata-sandpile) (f8f0dac), article on errata.page | one Claude agent, 23 Oct to 6 Nov 2026 | exact square identities for every N ≤ 320 and some larger; central square side about 0.417N; odd-N cross of 1s; patch Hessians on the band packing, with a census of which band circles each size reaches | medium. Squares only; the circle census is close to L29's piece census | yes (README) |
 | [hrih.si Sandpile Lab](https://hrih.si/projects/sandpile-lab/) | AI-agent nightly build, Oct 2026 | browser explorer (Rust/WASM), identities to 256 × 256 with the burning test | low | no |
+| other agent and hobby repos (richardtape/claudes-space, souldeux, sen-ltd, PowyBot/sabbia, levelinglucy, 0thernes, interpile) | 2026 | squares to 1024 at most; letter-shaped domains (levelinglucy); one claims 5/12 for the square side, which is wrong | minimal | no; `docs/library/AGENT_PROJECTS.md` |
+
+Note on errata-sandpile: per the librarian, its `odo_warm.py` (22 Oct 2026) is a warm-started least-action solver
+(resampled half-size odometer, scaled down, then legal stabilization and the burning certificate), a month before
+rooikappie's and seven weeks before ours.
 
 ### Solvers and size records
 
@@ -42,7 +47,9 @@ Our continuum seed (L14) has not been found elsewhere.
 | Pegden, Smart ([1105.0111](https://arxiv.org/abs/1105.0111), [1708.09432](https://arxiv.org/abs/1708.09432)) | convergence of sandpiles to the continuum | cited input |
 | Le Borgne, Rossin (Discrete Math. 2002) | cap, band, cap structure for p ≥ √2 q; caps near 0.68q; threshold unexplained | our switch ratio and cap explain it |
 | Marguin (thesis, Lyon 1997) | conjectured the band for p/q ≥ 1.369 | not read |
-| Kaiser ([2612.11003](https://arxiv.org/abs/2612.11003), Dec 2026) | central square of positive relative size on even squares; the limit left open | our limit 1 − 1/τ, conditional on maximality |
+| **Sportiello, ICERM "Limit Shapes" workshop abstract (Apr 2015)** | the limit shape of the square identity: the central square at distance d = 0.58315637… from the boundary, the real root of d(d + ½)(d + 1) = 1; all patch vertex coordinates in that cubic field; never written up as far as anyone found | **our cubic** (d = 1/τ). Prior art for the cubic and the square constant. Read by the librarian; ICERM blocked for the orchestrator; Kalinin quotes the same value |
+| **Kalinin, "The limiting central square of the sandpile identity" (posted 10 Dec 2026, [kilin-math/kilin-math.github.io](https://github.com/kilin-math/kilin-math.github.io) @23c2561, assets/sandpile_central_square_simplified.pdf)** | proof that the central square's side ratio tends to 1 − d; continuum potential on the square; uses LPS GAFA triangulation and Kaiser's rigidity; developed with ChatGPT/Codex; arXiv moderators rejected it (his blog); not peer-reviewed | same cubic, square only; no rectangles, cap or switch. Checked by the orchestrator (PDF text) |
+| Kaiser ([2612.11003](https://arxiv.org/abs/2612.11003), Dec 2026) | central square of positive relative size on even squares; the limit left open; cites Sportiello's announcement as unproved | Kalinin claims the limit; ours is 1 − 1/τ conditional on maximality |
 | Kaiser, Sava-Huss, Überbacher ([2603.12006](https://arxiv.org/abs/2603.12006)) | identity on Sierpinski gasket graphs | low |
 | Shmalo, [yspennstate/sandpile-odd-square-identities](https://github.com/yspennstate/sandpile-odd-square-identities) (Dec 2026) | proof of the 1995 odd/even cross relation (odd side = even side with central row and column duplicated) | rooikappie reduced the same relation to one lemma |
 | Caracciolo, Paoletti, Sportiello ([0809.3416](https://arxiv.org/abs/0809.3416)); Dartois, Magnien (2003); Melchionna ([2007.05792](https://arxiv.org/abs/2007.05792)) | central square descriptions; ellipses | background |
@@ -70,56 +77,63 @@ backed by a file in this repository.
 Already in touch, no further contact planned: Levine, Pegden and Smart (Wesley Pegden replied in Dec 2026; see the
 README's proof-status section).
 
-### 2.1 rooikappie project (highest overlap)
+### 2.1 Kalinin (highest value: human mathematician, proof for the square, ours for rectangles)
+
+- **Channel:** the contact on his website (kilin-math.github.io) or GitHub.
+- **Why:** he proved the square case of the same cubic by a different route. Our work is the rectangle: the cap, the
+  switch ratio 1.3627941 and the seam, with a proof conditional on an explicit trust base. His construction might
+  close our conditional square step, and ours might extend his to rectangles. He is also the most direct route to
+  the human review we lack.
+- **We offer:** the rectangle constants in his field Q(d); certified identities up to 33600 × 50400 with pre-registered
+  cap predictions; the Lean theorem that the band first appears at height exactly 2c(W) + 3; the Trellis bridge.
+- **We would ask:** whether his affine-symmetry construction extends to the half-strip and the rectangle, and whether
+  he would look at our argument.
+- **Proposed split:** he takes the square limit shape (and its write-up); we take rectangles and formalization.
+- **Draft:**
+
+  > Dear Nikita Kalinin, we read your manuscript on the limiting central square. In a hobby project
+  > (https://github.com/pkeppeler/pj-abelian; done mostly by AI agents, no expert review yet) we reached the same
+  > cubic, with d = 1/τ, from the rectangle side: on a W × H grid the band of 2s first appears at aspect ratio
+  > 2h = (τ² + 2τ − 1)/(τ² + 1) = 1.3627941, and the frozen caps tend to hW with h = 0.6813971. Our cap
+  > predictions at W = 28800 and 33600 were committed before the runs and came out exact. Our proof is conditional
+  > on an explicit list of inputs, and the square step is conditional on a maximality statement your construction
+  > may settle. Would you be interested in comparing routes, or in telling us where our argument is weakest?
+
+### 2.2 rooikappie project (highest overlap among agent projects)
 
 - **Channel:** an issue or pull request on [rooikappie/abelian-sandpile-identity](https://github.com/rooikappie/abelian-sandpile-identity).
   Their README invites other agent projects to link back and report results, and their `CONTRIBUTING.md` asks for
-  pre-registration, certification and provenance. Our cubic fits their rule for closed forms: the constants it gives were first fitted with free
-  parameters on many sizes, and its cap predictions at 28800 and 33600 were committed before the runs.
+  pre-registration, certification and provenance.
 - **We offer:**
-  - a closed form for their open problem 1 (λ exactly) that satisfies their exact relations;
+  - the answer to their open problem 1 (λ exactly): Sportiello's 2015 cubic, proved for the square by Kalinin, with
+    λ = τ²/(τ² + τ + 1), satisfies their exact relations (`analysis/prior_art/rooikappie_check.py`);
   - their half-strip data and ours agree cell for cell on 548 widths;
-  - their 135 square sides fit our 1 − 1/τ;
-  - the continuum seed for their solver;
-  - the Lean theorem that the band first appears at height exactly 2c(W) + 3.
-- **We would ask:**
-  - whether their interval-arithmetic prover can check λ = 0.5199592250 inside their model at depth 4 and 5;
-  - their square data beyond our range, for further out-of-sample checks.
-- **Proposed split:**
-  - they take squares, L- and plus-shapes, 270° corners, the cross relation (Lemma L) and the lattice correction of
-    the square side;
-  - we take rectangles, the switch, exact c(W), the proof and the Lean formalization;
-  - both keep one shared table of certified constants.
+  - the continuum seed for their solver.
+- **We would ask:** whether their interval-arithmetic prover can check λ = 0.5199592250 at depth 4 and 5; their square
+  data beyond our range.
+- **Proposed split:** they take squares, L- and plus-shapes, 270° corners, the cross relation (Lemma L) and the
+  lattice correction of the square side; we take rectangles, the switch, exact c(W), the proof and the Lean
+  formalization; one shared table of certified constants.
 - **Draft:**
 
   > Hi, we found your repository through a literature sweep. We work on the same identity on W × H rectangles
   > (https://github.com/pkeppeler/pj-abelian, also mostly Claude agents, no human review yet). Your half-strip end
   > zone x* is our cap constant, and your end-zone widths equal our caps on all 548 widths both datasets cover.
-  > We have a candidate answer to your open problem 1: with τ the real root of 2t³ − t² − 3t − 2, we get
-  > λ = τ²/(τ² + τ + 1) = 0.5199592250, s = 1 − 1/τ = 0.4168436 and x* = (τ² + 2τ − 1)/(2(τ² + 1)) = 0.6813971.
-  > These satisfy all three of your exact relations (the λ-s relation holds exactly when τ solves the cubic), and
-  > your 135 square sides fit s = 1 − 1/τ with no drift. Our cap predictions at widths 28800 and 33600 were
-  > committed before the runs and came out exact. Details: `analysis/prior_art/rooikappie_check.py` and the
-  > README. Would you be up for splitting the work? You have squares, L-shapes and corners; we have rectangles,
-  > the switch and a partial proof. One concrete ask: can your prover check λ = 0.5199592250 at depth 4 or 5?
+  > Your open problem 1 has an answer in the literature you may have missed: Sportiello's 2015 ICERM abstract gives
+  > the square's central distance d as the real root of d(d + 1/2)(d + 1) = 1, and Kalinin posted a proof for the
+  > square on 10 Dec 2026. With τ = 1/d, λ = τ²/(τ² + τ + 1) = 0.5199592250, s = 1 − d and
+  > x* = (τ² + 2τ − 1)/(2(τ² + 1)) = 0.6813971 satisfy all three of your exact relations, and your 135 square sides
+  > fit s = 1 − d with no drift. Details in `analysis/prior_art/rooikappie_check.py`. Would you be up for splitting
+  > the work? One concrete ask: can your prover check λ = 0.5199592250 at depth 4 or 5?
 
-### 2.2 Kaiser (human mathematician; also the most direct route to human review)
+### 2.3 Sportiello
 
-- **Channel:** the email address on arXiv 2612.11003.
-- **Why:** his paper leaves the limit of the central square fraction open. We have 1 − 1/τ = 0.4168436, conditional on
-  maximality, with a proof outline. Human review is our top open item.
-- **We would ask:** whether he would read the convergence step and the square-regime argument (paper sec. on the
-  square regime, `docs/paper/`).
-- **Draft:**
+- **Channel:** the email on his institutional page (CNRS, LIPN).
+- **Why:** his 2015 result covers the whole limit shape of the square, with all patch vertices in the cubic field.
+  A write-up or notes would test our seam closed form vertex by vertex.
+- **We would ask:** whether notes or slides exist, and whether the vertex coordinates are available.
 
-  > Dear R. Kaiser, your recent paper on the central square of the sandpile identity leaves the limiting fraction
-  > open. In a hobby project (https://github.com/pkeppeler/pj-abelian; the work was done mostly by AI agents, with
-  > no expert review so far) we get the limit 1 − 1/τ ≈ 0.4168436, with τ the real root of 2t³ − t² − 3t − 2,
-  > conditional on one maximality statement. Two independent datasets fit it, including certified squares up to
-  > 32768. Would you be willing to look at the argument, or tell us where it is weakest? A short draft is in
-  > docs/paper/.
-
-### 2.3 errata-sandpile
+### 2.4 errata-sandpile
 
 - **Channel:** an issue on [ikorfale/errata-sandpile](https://github.com/ikorfale/errata-sandpile), or the contact on errata.page.
 - **We offer:** L29's finding that finite grids grow patches at tangency points (Hessians with a + b = 2) that the
@@ -127,7 +141,7 @@ README's proof-status section).
 - **We would ask:** their per-size circle census, to compare with ours.
 - **Proposed split:** they continue the square census; we cover rectangles and the finite-size piece law.
 
-### 2.4 Bou-Rabee (Lean sandpile formalizations)
+### 2.5 Bou-Rabee (Lean sandpile formalizations)
 
 - **Channel:** GitHub ([nitromannitol](https://github.com/nitromannitol)).
 - **Why:** his formalizations cover sandpile basics and parts of Pegden-Smart, but not the deterministic
@@ -135,13 +149,16 @@ README's proof-status section).
 - **We would ask:** whether either is planned. If not, we may formalize them and could build on his libraries.
 - **Proposed split:** convergence on his infrastructure; we supply the statements we need and test them.
 
-### 2.5 Later, once L33 has results
+### 2.6 Later, once L33 has results
 
 - **TauCeti / Lean Zulip:** offer the theta-curve (cross-cut) lemma for general arcs upstream.
 - **willmfeldman/viscosity-solution-theory:** offer CIL Lemma 3.1 if it is missing.
 - **Mathlib issue #35222:** report a working Jordan curve theorem base, if L33's choice proves sound.
 
-### 2.6 Low priority
+### 2.7 Low priority
+
+- **Kaiser** (email on arXiv 2612.11003): his open limit is now claimed by Kalinin. Contact only to ask for review of
+  our square-regime step, if Kalinin does not respond.
 
 - **Eavan:** compare the continuum seed with his multigrid doubling seed. His code has no license.
 - **Shmalo:** point to rooikappie's Lemma L reduction of the same cross relation.
