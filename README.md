@@ -228,7 +228,8 @@ blind spots with the sessions that wrote the proofs, so this is not a substitute
   - Levine, Pegden and Smart (Annals 2017): covered by the authors' Lean formalization, Trellis, through 42 bridge
     theorems. Both are built and axiom-checked weekly in GitHub CI (below). That each Lean statement matches the one
     we use is checked by reading, in [`lines/L8/TRELLIS_CHECK.md`](lines/L8/TRELLIS_CHECK.md), and was audited by a
-    referee session.
+    referee session. One link is by reading only: that the band circles we use are exactly Trellis's band circles
+    (referee R32, finding B2). A Lean proof of that identification is in progress (lines L37 and L8).
   - Levine, Pegden and Smart (GAFA 2016): every statement we used from it is re-proved here or replaced (line L13,
     [`docs/citations_hardening.md`](docs/citations_hardening.md)), by hand, and refereed.
   - The Crandall, Ishii and Lions comparison lemmas.

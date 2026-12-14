@@ -24,6 +24,10 @@ conditional on the trust base of sec. 0.1, not "proved" unconditionally.
     construction.
   - L24 is repairing it: R2 for (a1) and R3 for (a2).
   - Until then, the upper bound is complete except for (a1) at c > 1500.
+* [Orchestrator note, 2026-12-14: the trust-base status of (a2) has changed since this was written. (a2) for every
+  band circle is now cited from the authors' Lean formalization of the Annals paper (Trellis), through the bridge in
+  `lines/L8/TRELLIS_CHECK.md` (A2.lean) and L37's `C1a2`. See the README trust base. The hand route below is kept as
+  an independent second route. Open link: that our band circles are exactly Trellis's (docs/referee_32.md, B2).]
 * Lower bound h_inf >= h: additionally needs C1(a)(a2) (maximality) for **every** circle of the band packing. The
   published proof of (a2) (LPS Annals Prop. 4.3 Claim, Lemma 10.5) has a gap: L13 `C1a_followup.md` (ad774f6),
   confirmed by referees 4 and 5. Status of the repair (orchestrator update, 2026-12-13):

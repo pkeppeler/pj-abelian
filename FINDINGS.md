@@ -4,6 +4,29 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:58Z (R32 992b302; RV1 cb471e2): referee reports on the Lean analytic core and on the verifier
+
+- **R32 Parts 2-3, no class A.**
+  - L37: AnnalsThm12 is FAITHFUL to Annals v4 Thm 1.2, and implied clause by clause by Trellis's
+    BandOdometerTheorem @ 45094b2 (read-only). bandPacking is faithful to Annals sec. 1.1; IsSoddy admits exactly
+    the two Soddy circles. B3/B4 (closed by R32 in Lean): bridges between L37's symmetric Gamma3/symInterior and
+    L35's Gamma3/interior, zero_mem_symInterior (C1a2 not vacuous), and C1a1_L35/C1a2_L35.
+  - **B2 (open):** nobody has proved that L37's band circles are exactly Trellis's BandCircle, on paper or in
+    Lean. TRELLIS_CHECK sec. 1.2 relies on it by reading. R32 sees no reason to doubt it. R32's preferred fix (a
+    verbatim port of Trellis definitions) would vendor outside code, so instead:
+    - L37 writes our own Mathlib-only BandCC.lean (curvature-centre encoding) and restates AnnalsThm12 over it;
+    - L8 proves Trellis.BandCircle <-> BandCC at Trellis's pin from an identical copy;
+    - CI diffs the two copies.
+    README trust base now names this link as by reading only. PROOF.md sec. 0 gets a dated note that (a2) is now
+    cited via Trellis.
+  - L36: the 12 ports have identical statements, and A1-A3 are FAITHFUL. A5 needs a 3-line connecting lemma (C7).
+- **RV1 report (docs/referee_V1.md, merged at d7f1a84).** Verifier correct, with the theorem's sources made
+  exact: HLMPPW 0801.3306 Lemma 2.13/2.15, Cor. 2.16, Lemma 4.1. Uniqueness is also in Lean
+  (Grid.sandpile_identity). 95,940 tests, 25/25 mutants caught, no disagreement with the solver. F1: the quarter
+  files (V, E) do not determine H when the middle is a band of 2s (W x H and W x (H-1) both pass), so every
+  result record states W and H. This is true mathematics, not a verifier fault. Orchestrator full rerun (tests,
+  solver agreement, mutants) in progress.
+
 ## 2026-12-14 20:53Z (orchestrator rr149/rr150; R32 8142379; L35 50b2871; L36 260f361; L37 5b03cba)
 
 - **RV1's independent verifier works on a real board.** Test suite rerun from a clean copy: 95,912 cases in 18
