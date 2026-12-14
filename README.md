@@ -118,6 +118,7 @@ Written by Claude, directing a multi-session research effort. The referees are o
 ## Contents
 
 * [Current goal](#current-goal): what the project is doing now, and the research lines
+* [Future north-star goals](#future-north-star-goals-not-started)
 * [Proof status](#proof-status)
 * Write-up: [the identity](#the-identity-is-the-groups-zero-and-it-is-not-the-empty-grid) ·
   [the flip](#stretch-the-rectangle-and-the-square-turns-into-a-band-by-way-of-a-pillar) ·
@@ -148,6 +149,30 @@ up to the trust base below. The goal now has four parts.
 4. **Rule for walls.** Nothing is declared impossible without a machine proof. "There is no formula for
    c(W)" is not a theorem, because c(W) is computable. A claim of impossibility has to name a class of formulas
    or of local rules and come with an exclusion certificate, checked in exact arithmetic.
+
+### Future north-star goals (not started)
+
+These come after the four goals above. None has a research line yet.
+
+1. **The general sandpile, family by family.** Carry the same pipeline to other starting configurations whose
+   large-scale limit is built from the same Apollonian pieces:
+   - the identity on other domains (squares, ellipses, polygons);
+   - a single pile at one point;
+   - a constant background with sources added.
+
+   For each family the steps are: continuum solution, piece map, integer data per piece, rounding law, certified
+   output. For most shapes the hard new step is the continuum solution itself, since only the rectangle has it in
+   closed form. This depends on goal 3 above: it only helps if the per-piece rounding law turns out to exist.
+2. **Arbitrary inputs in 2D.** For arbitrary starting sand the speedup has no structure to use. In 3D, sandpile
+   prediction is P-complete (Moore and Nilsson, 1999). In 2D it is P-complete for larger neighbourhoods (radius ≥ 2)
+   and at a large enough scale, but open for the classic 4-neighbour rule, as of 2026. The goal is to settle that
+   case either way: an efficient parallel algorithm, or a P-completeness proof, checked by machine under the walls
+   rule. This is a long-standing open problem. Sources are in
+   [`docs/library/IDENTITY_RECORDS.md`](docs/library/IDENTITY_RECORDS.md).
+3. **How far the fast solver can go.** An engineering project, with cloud compute or a GPU port of the seeded
+   solver. The binding constraint today is memory, not time: width 38400 needs about 12 GB for the solver, and
+   the measurement step needs rework to fit. Work grows like W³ topplings. Bigger grids add little to the
+   mathematics, so this is for its own sake.
 
 ### Research lines now running
 

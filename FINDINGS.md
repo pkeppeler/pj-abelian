@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 12:55Z (user): future north-star goals recorded
+
+At the user's request the README now lists three future goals, to start after the current four:
+1. the general sandpile, family by family;
+2. arbitrary inputs in 2D, i.e. the open complexity of 2D sandpile prediction for the 4-neighbour rule;
+3. an engineering project to scale the fast solver on cloud compute or a GPU.
+No research lines have been started for them.
+
 ## 2026-12-14 12:51Z (L8 a138d17 merged on green CI): cross-family contact certificates (L11 4.5) kernel-checked in Lean
 
 Merged by exact SHA after CI run 49278175830 (build plus instance shards 0 to 2, all success, head a138d17).
