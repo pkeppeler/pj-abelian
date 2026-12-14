@@ -629,6 +629,10 @@ piece).
           components. So the counts are lower bounds on the pieces involved, and 9 cases cannot distinguish O(1) from
           O(log W).
         - The W = 2008 thin strips lie in exactly ONE patch with no unsegmented cells: a single-piece event.
+      - **Pre-registered test H_thin** (PREREG_HTHIN.md, logs/hthin.log): band refutation B_h in one patch iff h <= 3,
+        on 27 yd = 0 cases with W in 1000..2950. Result: thin & one-patch 2, thin & multi 0, fat & one-patch 0,
+        fat & multi 25. Supported by the stated criterion, but both thin cases are at W = 2008 (one independent event).
+        Fat h: 10..208, median 48.
       - Piece count of the refutation, first proxy (logs/axisfill_1000_pieces.log): the LARGEST removable set (whole
         domain) is 346532 cells for (187, 0) and 47560 for (188, 0). Constant-Hessian components on it: 172k and 31k,
         almost all tiny (the Ford mosaics), 238 and 102 of area >= 8. This proxy does not count L29 pieces (a Ford
