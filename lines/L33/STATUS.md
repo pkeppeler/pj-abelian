@@ -712,7 +712,7 @@ The chain rows `concat_arc` `hdiam`, `hp` are composed by `Frame.chain_diam`, `F
 
 Remaining for C:
 - the structural input `hstruct` (A.5 below);
-- the walls (L10 sec. 3.1 wall recursion, N 8.2's `2.83 Dw`);
+- the walls: **done** (`WallG3.lean`, `g3_ball_wall`, constant `99/35 ≥ 2√2`), see below;
 - `lemmaG` `hYball`, `hPball` (the Lemma G regions near the corner need the wall family and the (B1) scaling of unit
   intervals). Not yet done.
 
@@ -843,3 +843,20 @@ Witnesses:
   - Witnesses: these lemmas have no geometric hypotheses beyond `Valid root` and containments. The containment
     hypotheses are satisfied by the τ-contact triangle instance (chain segments are triangle sides, triangles ⊆
     hexagons).
+
+### (G3) for the walls (`WallG3.lean`)
+
+- **Re-proved from L8** `Wall.lean` (all of it): `Wp`, `wall_form`, `xiStar`, `wall_contact`, `wall_child`,
+  `wall_triangle` (L10 Theorem 3: the wall contact triangle is `Dw/(3(1+r)) T(r)`), `wall_branch`.
+- New:
+  - The wall tree `WSt` (`k_a, k_b, w_a, w_b`), children from `wall_child`.
+  - `wNode_valid`: intervals nest, and `Dw` shrinks by at most `2/3` per step, since the mediant fraction
+    `(2+r)/(3(1+r))` lies in `[1/3, 2/3]`. Hence `wNode_Dw_le`: `Dw ≤ (2/3)^d Dw₀`.
+  - The contact `wz = (ξ*, Dw)` and both children's contacts lie in the box `[w_a, w_b] × [0, Dw]`.
+  - `wbox_close`: two box points are within `(99/70) Dw` (`√2 ≤ 99/70`).
+  - `whex_close`: the hexagon lies within `|z_mb - z_am| ≤ (99/70) Dw` of `z`.
+  - **`g3_ball_wall`**: subtree hexagons and the wall segment of a node lie in `closedBall (w_a, 0) ((99/35) Dw)`.
+    This is N 8.2's `2√2 Dw = 2.83 Dw` exactly, as a rational bound.
+- The left wall is the `ξ ↔ η` mirror (N 11.1 (B1)). Its bound is the same statement in swapped coordinates (not
+  written separately; `swapH` is an isometry).
+- No geometric hypotheses beyond `Valid root`, so no witness is needed.

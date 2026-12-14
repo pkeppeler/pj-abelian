@@ -174,3 +174,13 @@ import L33Topology
 #print axioms L33.G3.Frame.chain_diam
 #print axioms L33.G3.Frame.chain_contacts
 #print axioms L33.G3.Frame.concat_arc_chain
+-- walls: L10 Theorem 3 re-proved from L8 Wall.lean; (G3) for the walls
+#print axioms L33.Wall.wall_contact
+#print axioms L33.Wall.wall_child
+#print axioms L33.Wall.wall_triangle
+#print axioms L33.Wall.wall_branch
+#print axioms L33.Wall.wNode_valid
+#print axioms L33.Wall.wNode_Dw_le
+#print axioms L33.Wall.children_wz
+#print axioms L33.Wall.whex_close
+#print axioms L33.Wall.g3_ball_wall
