@@ -516,3 +516,21 @@ updating the README's Lemma 6.1 bullet.
 **J5 (C). README's Lemma 9.6 bullet says Lemma 9.7 is "not yet refereed"**, while "How solid this is" says a referee
 has passed our proof of 9.7 (referee_19, R18). The paper's A.3 bullet says "given Lemma 7.3 (re-proved here) and
 Lemma 9.7" without a referee claim either way.
+
+## K. Authors' reply and Trellis (orchestrator 2026-12-14 02:21Z, README a733849)
+
+**K1 (C). Mirrored.** Sec. 1.4 and the Appendix A lead now report, in the README's wording, that the authors were
+written to on 13 Dec 2026 and that Wesley Pegden replied (real issues with the base cases and one aspect of the
+adjacency rule; a complete Lean formalization, Trellis, with a natural-language corrected proof). Plan sentence added
+to Appendix A; hedged "should make ... unnecessary" sentences added to sec. 2.3 (status of (A1), (A2)), the "what
+would make Theorem 3.2 unconditional" line, and sec. 6 item 1. No URL, no further quotation. "No human expert has
+checked these items" kept for our own checks.
+
+**K2 (M). README now counts four certified statements, the paper three.** README a733849 "How solid" and "What is still
+open": "four statements ... certified by computer but not yet fully proved", and the list now begins with "the Ford
+and Diamond identification steps" (FD-ID, cf. I10 item 1). The paper still says three (rows 28, 29, 31) and has no
+FD-ID row. Not changed here, per the orchestrator's instruction to wait for the status update; this is the FD-ID row
+and Theorem 3 line already planned under I10.
+
+**K3 (C). Cleanup.** A stray fragment ("of rows 32-33, and then (A1), (A2) follow from rows 21-26.") left by an earlier
+replacement after the "what would make Theorem 3.2 unconditional" line in sec. 2.4 was removed.

@@ -113,7 +113,10 @@ statements):
 - It does not claim that the numerics single out the cubic. They are consistent with it, and they exclude the main
   alternative value of one measured parameter, but values of $h$ within about $4\times10^{-5}$ predict the same large-grid caps.
 - It makes no claim about the theorems of [LPS-Ann]: the items in Appendix A are about intermediate steps of proofs.
-  The authors have not been contacted yet, and no human expert has checked these items.
+  We wrote to the authors on 13 Dec 2026; Wesley Pegden replied that there are real issues with the base cases and
+  with one aspect of the adjacency rule, and that the authors have a complete Lean formalization of the paper,
+  Trellis, which includes a detailed natural-language version of the corrected proof. No human expert has checked
+  these items.
 
 ### 1.5 Organisation
 
@@ -214,7 +217,7 @@ fails for a 4-cell set at denominator 3 (Appendix A). Our replacement proofs pro
 
 Both (A1) and the needed half of Lemma 10.3 are computer-certified for every circle of curvature at most 1500 by
 three independent implementations; (A2) is certified for every circle of curvature at most 600 by two independent
-programs. So both inequalities of Theorem 3 rest, beyond the trust base, on the same unfinished replacement proof.
+programs. So both inequalities of Theorem 3 rest, beyond the trust base, on the same unfinished replacement proof. Citing the authors' Lean formalization, Trellis, should make our re-proof and its open statements unnecessary, once we have built it and matched its statements to the ones we use.
 
 **Corollary (square regime; derived, not proved).** Under the derivation of Section 3.10, on square grids the central
 block of 2s has side $(1-1/\tau)W+o(W)=0.4168436\,W+o(W)$. This answers the limit Kaiser [Kai26] left open,
@@ -268,8 +271,7 @@ re-proving; **[open]**; **[measured]** numerical only. "Ref." names the Claude r
 | 35 | Closed forms of $\lambda$, $\mu$, $\beta$, $h$ and the cubic | [Lean] (algebra) | `Algebra.lean`, `Seam.lean` |
 | 36 | Square-regime constants (square side $1-1/\tau$, pillar slopes) | derived from measured structure; algebra [proved here]; not a theorem | `lines/L7/derivation.md` sec. 7 |
 
-What would make Theorem 3.2 unconditional, given the trust base: proofs of the certified parts of rows 28, 29 and 31 for all curvatures, completion of the referee audits in rows 27, 29 and 32, and then (A1), (A2) follow from rows 21-26 and 32.
-of rows 32-33, and then (A1), (A2) follow from rows 21-26.
+What would make Theorem 3.2 unconditional, given the trust base: proofs of the certified parts of rows 28, 29 and 31 for all curvatures, completion of the referee audits in rows 27, 29 and 32, and then (A1), (A2) follow from rows 21-26 and 32. Citing the authors' Lean formalization, Trellis, should make our re-proof and its open statements unnecessary, once we have built it and matched its statements to the ones we use.
 
 ---
 
@@ -720,7 +722,7 @@ to $O(1)$-cell defects (line L6).
 1. **Finish the re-proof of [LPS-Ann, Lemma 10.3].** Prove the three certified statements: (R1) at the first level
    (row 28, owner L24), the successor statement of (R2)'s third junction type and the first clause of its end case
    (row 29, owner L23), and the Ford base case with $c_4>0$ (row 31, owner L21). Finish the referee audits of rows 27
-   and 29.
+   and 29. Citing the authors' Lean formalization, Trellis, should make this item unnecessary, once we have built it and matched its statements to the ones we use.
 2. **Lemma 7.3.** The re-proof is written and refereed; small write-up fixes are being applied (row 32).
 3. **Derive the structural hypotheses.** The derivation in Section 3 rests on S1-S5. The proof avoids them by
    construction, but a direct proof that the tangency graph of the packing is the contact graph of the patches
@@ -746,8 +748,12 @@ to $O(1)$-cell defects (line L6).
 
 No theorem of Levine, Pegden and Smart [LPS-Ann] is in question here, and our computations agree with the paper's
 conclusions on every circle we tested. What follows is about intermediate statements and steps inside proofs. These
-items were found and checked by Claude (AI) sessions only, with no human review, and the authors have not been
-contacted yet. Numbering is that of arXiv:1309.3267v4; we have not compared the published Annals text. Hand-checkable
+items were found and checked by Claude (AI) sessions only, with no human review. We wrote to the authors on 13 Dec
+2026. Wesley Pegden replied that there are real issues with the base cases and with one aspect of the adjacency rule,
+and that the authors have a complete Lean formalization of the paper, Trellis (linked from his website), which
+includes a detailed natural-language version of the corrected proof. We will cite Trellis in place of our replacement
+proofs once we have built it and matched its statements to the ones we use; until then the replacement proofs stand.
+Numbering is that of arXiv:1309.3267v4; we have not compared the published Annals text. Hand-checkable
 versions of the smallest examples, with standalone scripts, are in `docs/annals_minimal_checks.md`.
 
 ### A.1 Prop. 4.3, Claim (and Lemma 10.5, which uses the same scheme)
