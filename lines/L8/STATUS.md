@@ -505,13 +505,14 @@ convex hulls of their vertex lists (they contain the fan unions `U`). **hyp** fi
 | field | statement | L11 source |
 |---|---|---|
 | `yTree` | every Y contact is the root contact or lies in a child container's hull | **proved** for L8's Y tree, `yTree_holds` (`XFamY.lean`) |
-| `wTree`, `pTree`, `lTree` | every wall / P contact is the node's root contact or lies in one of its two child containers | `wall_hex_proof.py`, `alphaP_proof.py` |
+| `wTree` | every top-wall contact is the root contact (`= zYe e`) or lies in a child container's hull | **proved**, `wTree_holds` (`XFamW.lean`) |
+| `pTree`, `lTree` | every P / left-wall contact is the node's root contact or lies in one of its two child containers | `alphaP_proof.py`, `wall_hex_proof.py` |
 | `yAbove` | Y contacts of `I_n` have `η ≥ Dw_(m-1)` | 4.3, `alpha_proof.py` |
-| `wRoot_h`, `wBelow` | the root contact `wr` of `[m-1, m]` has height `Dw_(m-1)`; non-root ones are at most their child container's height | sec. 1.5, `wall_hex_proof.py` |
+| `wRoot_h`, `wBelow` | the root contact `wr` of `[m-1, m]` has height `Dw_(m-1)`; non-root ones are at most their child container's height | **proved**, `wBelow_holds` (`XFamW.lean`) |
 | `wRootOff` | `wr` is not a Y contact of `I_n` | `alpha_proof.py` + `yunit_contacts.py` (L8: `zc_cone`, `crossU` for the second half) |
 | `pRight`, `lLeft` | P contacts have `ξ ≥ S_ξ(m)`, left-wall contacts of `[m-1, m]` have `ξ ≤ Dv_(m-1)` | 4.3, `alphaP_proof.py` |
 | `yTree0` (`CrossHyp0`, `n = 0`) | non-root Y contacts in the children's `U` (L8's fans) | **proved**, `yTree0_holds` (`XFamY.lean`) |
-| `wInRoot` (`CrossHyp0`, `n = 0`) | top-wall contacts in the root wall hull | `wall_hex_proof.py` |
+| `wInRoot` (`CrossHyp0`, `n = 0`) | top-wall contacts in the root wall hull | **proved**, `wInRoot_holds` (`XFamW.lean`) |
 
 **`yTree` discharged (`XFamY.lean`, shard 0).** The seam-Y contacts of `I_n` are `range (zcY (rtN n))`, L8's Y tree with
 the normalised root `rtN n = (1, dXe, dYe (eN n), Sa (eN n))`. `rtN_real`: it is real at level `-n` (same `dY/dX` as
@@ -520,6 +521,19 @@ node (`stepY_aff`, `nodeY_aff`, `zcY_aff`). `yTree_holds n` and `yTree0_holds` f
 (`zc_desc`) and `Uset_sub_hull` (a fan union lies in its container's vertex hull). `CrossHypRest` is `CrossHyp` without
 `yTree`; **`crossFamily_contacts_Y`** (`n ≥ 1`) and **`crossFamily_contacts0_Y`** (`n = 0`, extra hypothesis only
 `wInRoot`) state 4.5 for these actual Y contacts. No new hypothesis was needed.
+
+**Top-wall tree in Lean; `wTree`, `wRoot_h`, `wBelow`, `wInRoot` discharged (`XFamW.lean`, shard 0).** The wall tree:
+node `(s, w_a, Dw)`, children `(1/(2-s), w_a, Dw sW)`, `(s/(1+s), w_a + Dw sW, Dw (1-sW))`, `sW = (2-s)/3`; container
+`Pi_Z(s)` (`CertPilot.contW`) placed by `(x, y) ↦ (w_a + Dw x, Dw y)`, contact its vertex 4. New geometric facts, both
+proved: `in_tri` (barycentric coordinates) and `in_hept` (a point on the inner side of all seven edges of a heptagon whose
+fan triangles from vertex 0 have positive area is in its hull; fan areas of `Pi_Z(s)` are `s/3`, `2(s^2+3)/9`,
+`(s^2-s+1)/3`, `(s-1)^2/3`, `2(s-1)^2/9`). With Lemma WZ (ii) (`CertPilot.lemma_WZ`, already in L8) this gives hull
+nesting (`childL_hull`, `childR_hull`) and `wc_desc` (every contact of a subtree lies in its root's hull).
+`wNorm_eq`: XFam's wall heptagon is `Pi_Z(r/(1+r))`; `WP`, `WL`, `WR` are the root `(1/2, wvP e 1, Dw)` and its children.
+`wroot_eq_zY`: the top-wall root contact equals the seam-Y root contact `zYe e` for `0 < e ≤ 1` (kernel-checked identity
+in `e`, `wroot_chk`; mutant `wroot_mut`). **`crossFamily_contacts_YW`** (`n ≥ 1`) and **`crossFamily_contacts0_YW`**
+(`n = 0`): 4.5 for L8's Y tree and the Lean top-wall trees (`CWe`, `CWe'`); remaining hypotheses `CrossHypPL` (`pTree`,
+`lTree`, `pRight`, `lLeft`), `yAbove`, `wRootOff`.
 
 Proved inputs used: `topWall_side`, `topWall_m1_L`, `topWall_m1_R`, `LeftWallSide` (`leftWall_side1/2`), `wallStep`.
 
