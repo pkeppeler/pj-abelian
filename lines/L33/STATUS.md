@@ -166,3 +166,94 @@ G(a, b), so it is used and is formalized.
 | "the depth-d residual ... is contained in the countable union of the arcs" (finite depth) | `cover_depth d`: inside J_root = cells of depth `< d` ∪ insides of depth-`d` gaps; `depth_disjoint`: depth-`d` gaps pairwise disjoint |
 | "intersecting over d with (G3)" | `cover_limit`: hypotheses: depth-`d` gap curves lie in balls of radius `ε d → 0` (G3), and every gap curve meets the root seam arc S([a, b]) (at S(a_σ), by definition of the node's gap) |
 | "every point of cl G(a, b) is in an open fill, an open patch, on an arc, or on the seam" | `cover_limit_closed`: filledHull J_root = J_root ∪ ⋃ σ, cells σ; `cells_disjoint`: cells of different nodes are disjoint |
+
+## Hypothesis ledger (for a referee)
+
+One row per explicit hypothesis of each top theorem. "Hand proof" says where the fact is established. Abbreviations:
+N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean hypothesis with the hand statement:
+- **=** means equivalent;
+- **weaker** means the Lean hypothesis assumes less, so the hand statement implies it and the Lean theorem is at least as strong as needed;
+- **added** means NOTES does not state it.
+
+### `concat_arc` (C1, N 7.4 (i))
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| `hinj`: each `γ n` injective | alpha_j are simple arcs | (A): LPS Thm 5.5 / Def 5.6 [R]; N 7.4 (A) | = |
+| `hcons`: `range γn ∩ range γ(n+1) = {p(n+1)}` | "consecutive alpha_j share exactly z_{x d_{j+1}}" | (G2c) + (A), N 7.4 (i); closed-fill form from (G2c-side)(1b) and the strict-convexity step, N 9.2; (G2c-side) certified in L11 1.5, 2.5, 3.7-3.8 | = |
+| `hfar`: non-consecutive disjoint | "non-consecutive ... no common contact, hence disjoint" | (G2c-side)(1a), N 9.2; L11 as above | = |
+| `hdiam`: `diam → 0` | "alpha_j lies in a set of diameter ≤ 8.68 (dX_j + dY_j) → 0" | (G3), N 8.1-8.2 | weaker (no constant) |
+| `hp`: `p n → q` | contacts converge to S(x) | (G3): contacts within 2.17 (dX+dY) of S(a), N 7.4 | **added**: NOTES uses it without stating it (FINDINGS logs this) |
+| `hq`: `q ∉ range γn` | "S(x) is on no fill" | (G2c-side)(2), N 9.2 | = |
+
+### `LemmaT.lemmaT` and `LemmaT.jordan_J` (C2, N 7.4 (ii)-(iii), 9.2, 11.4)
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| `G.arc 1, 4, 6, 7` (chains are arcs) | Lemma T (i) for Gamma_a^(m), Gamma_b^(m), A1, A2 | C1 `concat_arc` | = |
+| `G.arc 0, 5, 8` | fill arcs alpha_1(a), alpha_1(b), A3 simple | (A), LPS [R] | = |
+| `G.arc 2, 3` | S([a,m]), S([m,b]) simple | Theorem 1, N 1.2 | = |
+| `G.meet` (distinct edges meet only at common endpoints) | "the two Gammas share only fill(a,m,b) ...", "other fills ... no common contacts", "Gammas meet the seam only at S(a), S(b)", "cut arcs' relative interiors disjoint from J_ab and from each other", "A1, A2 meet only at S(m)" | (A) + (G2c-side)(1a)(1b)(2), N 7.4 (ii)-(iii), N 9.2; L11 | = (one condition covering the NOTES sentences) |
+| `G.v_inj` (six points distinct) | z_ab, z_am, z_mb, S(a), S(m), S(b) distinct | contacts are not seam points ((G2c-side)(2)); distinct Farey pairs give distinct contacts (L11 3.8 (II), 4.5) | **added** (implicit in NOTES) |
+| `hA1`, `hA2`: A1, A2 meet inside J_ab | "A1, A2 inside" | N 9.2 (vertical segment and local sides); `meets_inside_of_local_sides` turns the local data into this | weaker (meets, not "lies in") |
+| `hfillA`: inside F misses A1 ∪ A2 | "int fill(a,m,b) ... misses J_ab, A1, A2 (G2c)" | (G2c) / (G2c-side), N 7.4 (iii) | = |
+| `hfillD`: inside F meets inside D | "int fill(a,m,b) is in D" | N 11.4 (uses C3 plus (H-L'), N 9.1) | weaker (meets, not "in") |
+
+### `three_sectors`, `theta_sectors_A`/`_B` (C3, N 11.4)
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| theta hypotheses (`h₁ h₂ hc`, pairwise intersections `{a,b}`, `hin`) | "a vertex of a theta-curve" | the theta-curve at z_am in N 11.4: J_am with a's chain arc and A1, (G2c-side) | = |
+| `C1Start cᵢ vᵢ`, `vᵢ ≠ 0` | "C^1 arcs" with tangent rays | Apollonian arcs are C^1 with nonzero tangent (A), (H-L') rays N 9.1; chain arcs at z start with a fill arc | weaker (only right-C^1 at the vertex) |
+| ordered angles `β₁ < β₂ < β < β₁ + 2π` (or B) | "distinct tangent rays" | rays explicit in N 9.1 (Theorem 5) | = (every configuration of distinct rays has one of the two orders) |
+| `three_sectors` only: `Fopen, Fdisj, Fmiss, Fcover, adj` | "the three faces" | proved for theta-curves by `theta_faces` | — (no hand counterpart; discharged in Lean) |
+
+### `LemmaGInit.init` (C4, N 11.3 Steps 0, 1)
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| `G₀.arc` | sides of Q and the line η = h are segments; seam simple; chains of Y_0, P_0 simple | segments: elementary; seam: (E3) + Theorem 1, N 11.1; chains: C1 with (G2c-side) and (B1)/(B2), N 11.3 Step 2 "Simplicity" | = |
+| `G₀.meet`, `G₀.v_inj` | the cuts meet the boundary only at their endpoints | (E3), (B1), (B2), (beta3), (G2c-side)(2), N 11.1; L11 4.1, 4.3 | = (v_inj **added**, implicit) |
+| `hband` | "η = h is a cross-cut of Q" | elementary; "every piece region lies in {η < h}" (B1), (B2), (E3) | weaker (meets) |
+| `hseam` | (E3) "interior in int C" | (E3), N 11.1 | weaker (meets) |
+| `hY0`, `hP0` | Y_0, P_0 cut off "against the axis" | N 11.3 Step 2 start / Step 4; side placement (G2c-side)(2), (beta3) | weaker (meets) |
+
+### `LemmaGStep.step`, via `LemmaG.StepHyps` (C4, N 11.3 Step 2)
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| `G.arc`, `G.meet`, `G.v_inj` | "Simplicity" and "not meeting the current boundary except at the endpoints" | (G2c-side), (alpha_Y), 11.2, (gamma_Y), (B1), (E3), (beta3); L11 3.7-3.8, 4.1-4.5 | = (v_inj **added**) |
+| `ha`, `hb` | "(a) leaves S(n) into the Y side; (b) leaves (w_n,0) into η > 0", precise version (referee 3a 1.2) | N 11.3, local sides at relative-interior boundary points | weaker (meets) |
+| `hc` | cut (c) enters the region | N 11.3 (referee 3a B1 fix) | weaker (meets); the step "enters R'', not G^Y or G_W" is proved in Lean |
+| `strip` (closed convex `Sg ⊇ ∂G_W`, wall chain of (c) minus (w_n,0) misses `Sg`) | "G_W(n,n+1) lies in w_n ≤ ξ ≤ w_{n+1}; the wall part of (c) lies in w_{n-1} < ξ < w_n" | (B1), N 11.1 | = |
+
+### `LemmaG.lemmaG`, `lemmaG_Q` (C4, N 11.3 Steps 2-4)
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| `hY0match`, `hP0match`, `hYmatch`, `hPmatch` | "what is left is R_n" and the next step starts from it: the wall [0,w_n] = [0,w_{n-1}] ∪ [w_{n-1},w_n], seam likewise, chains identical | definitions in N 11.3 | **added** bookkeeping (set equalities of curves) |
+| `hYO`, `hPO` | vertex 0 is the corner | definition | **added** bookkeeping |
+| `hYball`, `hPball`, `hεY`, `hεP` | "R_n lies in the disc of radius C lam^{-n} about the corner" | (G3), (B1) scaling, N 11.3 Step 3 | weaker (any radii → 0) |
+| `lemmaG_Q` only: `hQ` (the seven boundary edges form the frontier of Q) | Q = [0,1/2] × [0,3/4] is bounded by the walls, the axis and η = 3/4 | elementary | **added** (concrete identification) |
+
+### `LemmaTIter.cover_limit` (N 7.4 (iv))
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| `hG` (C2 hypotheses at every node) | (iii) at every node | as for `lemmaT` | = |
+| `hL`, `hR` | child gap boundaries are J_am, J_mb | definition of G(a,m), G(m,b) | **added** bookkeeping |
+| `hball`, `hε` | (G3) at depth d | N 7.4 (G3), 8.2 | weaker (any radii → 0) |
+| `hseam` (each gap curve meets the root seam S([a,b])) | S(a_σ) ∈ J_σ | definition of J_σ | **added** (implicit in NOTES) |
+
+### Places where a hypothesis was added that NOTES does not state
+
+1. C1: `p n → q` (NOTES derives it silently from (G3)).
+2. All plane graphs: `v_inj`, the vertices are distinct (implicit; follows from (G2c-side)(2) and contact injectivity (II), L11 3.8, 4.5).
+3. C4: the curve-matching equalities between consecutive steps and the corner identity (bookkeeping of NOTES' definitions).
+4. C4, `lemmaG_Q`: `hQ`, the boundary edges are the frontier of Q.
+5. Lemma T (iv): `hL`/`hR` (bookkeeping) and `hseam` (each gap boundary contains a seam point).
+6. C3 `three_sectors` (the general form only): the face properties, discharged for theta-curves by `theta_faces`.
+
+No Lean hypothesis is stronger than its hand counterpart. The "meets" placements (`hA1`, `hA2`, `hfillD`, `hband`,
+`hseam`, `hY0`, `hP0`, `ha`, `hb`, `hc`) are weaker than the NOTES "lies inside" claims; Lean derives the full
+placement from them.
