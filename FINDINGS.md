@@ -4,6 +4,12 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 11:02Z (L31 7f987c6, 1e8cc9b, merged): seam-sum conjecture FALSE as stated; L31 closed
+
+- Conjecture stated before checking (7f987c6): the level-0 axis identity transported to the seam. The level-k mirror is the swap of corner coordinates, with fixed line the diagonal (i, i), where v's second difference is 1 - 2k on both Y_k and P_k. If that second difference ran in ordered blocks with at most 2 defects per boundary, a telescoping identity would give one global equation in the levels' seam crossings.
+- **Consistency check on 86 widths: FALSE as stated.** The identity itself holds (it is an identity); but about half the path (median 49%) is off-pattern, in roughly 500 short runs where Ford/Farey web pieces sit on the seam. Long ordered blocks exist but cover only part of the path, so the identity carries about N/2 unknown web terms, not 2.
+- **L31 closed** (RECURSION 2.9 summarises what is established and the scope of each negative). Two open routes to a polylog c(W) remain: a summation path that avoids the webs at every level, or a closed form for the web contributions along the seam, with the tau seam theory as input.
+
 ## 2026-12-14 11:00Z (L31 0b2e72f, cb8fb1c, 92d0646, 9942232, merged): c-only route closed at level 0
 
 - **Level-0 diagnosis recorded:** chain laws alone cannot pin a level (2.4b certified, 2.4c proved); level 0 worked because the axis column must sum to g(xc), a non-local identity, with one chain law cutting the finite set.
