@@ -3,7 +3,8 @@ open Lake DSL
 
 -- L8 bridge to the Trellis formalization of LPS Annals (arXiv:1309.3267v4).
 -- Requires Trellis (package `tablet`) at the audited pin; Mathlib comes transitively from Trellis's manifest.
--- NOT part of lines/L8's default build or CI (see ../TRELLIS_CHECK.md): checked locally only.
+-- Not part of lines/L8's default build. Built in CI by .github/workflows/lean-trellis.yml (weekly, on pushes to
+-- lines/L8/TrellisBridge/**, and on demand), with Trellis at the pin; first green run 49285120764. See ../TRELLIS_CHECK.md.
 package «trellisBridge» where
   leanOptions := #[⟨`autoImplicit, false⟩]
 

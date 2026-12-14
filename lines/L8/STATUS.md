@@ -8,6 +8,10 @@ first green run https://github.com/pkeppeler/pj-abelian/actions/runs/48999684646
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001105985 (commit 0a7aafe, 97 theorems);
 https://github.com/pkeppeler/pj-abelian/actions/runs/49001691537 (commit 2d64445, 103 theorems).
 
+**Trellis bridge** (`TrellisBridge/`, separate Lake project, Lean v4.33.0, Trellis pin 45094b2): 42 theorems, not in the
+default target; built and axiom-checked by `.github/workflows/lean-trellis.yml` (weekly, on bridge pushes, on demand); first green run
+https://github.com/pkeppeler/pj-abelian/actions/runs/49285120764. Details: `TRELLIS_CHECK.md` secs. 5-10.
+
 Legend: **proved** = compiles; `#print axioms` shows only the standard three. **hyp** = the
 statement carries an explicit hypothesis that is not proved here.
 

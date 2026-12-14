@@ -13,7 +13,7 @@ cited; references are to Lean nodes or arXiv v4.
 | (1) build at the pin | **DONE.** Toolchain `leanprover/lean4:v4.33.0` from the official release (approved by the user 2026-12-14). `lake exe cache get`: Mathlib cache, 8690 files, 1 min 23 s. `lake build`: **success, 4544 jobs, 0 errors** (warnings only, e.g. unused simp arguments), wall 28 min 36 s on 4 cores (user 99 min 42 s, sys 7 min 54 s), in an isolated scratch directory outside the repository. |
 | (2) `#print axioms` | **DONE.** The 5 roots (`IntegerSuperharmonicCharacterization`, `BandOdometerTheorem`, `IntegralityTiling`, `LambdaTiling`, `BandLatticeEquality`) and all 32 mapped theorem nodes named below: every one `[propext, Classical.choice, Quot.sound]`. Also every one of the 949 `theorem`/`lemma` declarations in `Tablet/`: 941 `[propext, Classical.choice, Quot.sound]`, 7 `[propext, Quot.sound]`, 1 no axioms; **0 `sorryAx`, 0 other axioms**. The README's root-axiom claim is reproduced. |
 | (3) statement mapping | **DONE, by reading; reconcile items settled in sec. 6; bridge theorems in sec. 5** (verdicts below are about statements; their proofs are kernel-checked by (1)/(2)). |
-| (4) CI workflow `lean-trellis.yml` | **NOT ADDED yet**: building their code on a GitHub runner needs its own user approval (asked). Local build time (29 min on 4 cores) fits the 6 h job limit. |
+| (4) CI workflow `lean-trellis.yml` | **DONE**: `.github/workflows/lean-trellis.yml` (added by the orchestrator on the integration branch, 3b2dab2, after user approval). Runs Mondays 04:41 UTC, on pushes touching `lines/L8/TrellisBridge/**`, and on demand. It checks: Trellis = 45094b2 and Mathlib = db584cd exactly, toolchains match; no escape hatch (sorry, axiom, native_decide, implemented_by, unsafe, ofReduceBool) in the bridge or in the 1232 `Tablet/*.lean`; `lake build Tablet` then the bridge; Trellis's five roots and every bridge theorem use only propext, Classical.choice, Quot.sound; every declared bridge theorem is listed in `TrellisBridge/AxiomCheck.lean`. First green run: https://github.com/pkeppeler/pj-abelian/actions/runs/49285120764 (head 3b2dab2: 4544 Tablet jobs, 42 = 42 bridge theorems). |
 
 Static escape-hatch grep over all 1232 `Tablet/*.lean` (ours, reproducing the librarian's): 0 hits for `sorry`,
 `axiom ` declarations, `native_decide`, `implemented_by`, `unsafe`, `ofReduceBool`; the 6 `extern` hits are ordinary
@@ -911,12 +911,11 @@ theorem VectorDeterminant (q : Fin 4 → CircleCoordinates)
    - The simpler route: cite the statements for Trellis's canonical g (BandPeriodicOdometer). Then transfer to our g_C by
      TileOdometerTranslationUniqueness, or argue directly in Trellis's objects.
 
-## 5. Machine-checked bridge (`TrellisBridge/`, locally checked only)
+## 5. Machine-checked bridge (`TrellisBridge/`, in CI via `lean-trellis.yml`)
 
-`TrellisBridge/` is a separate Lake project (`require tablet` at the pin, Lean v4.33.0). It is **not** in lines/L8's
-default target or CI: the Trellis build on a GitHub runner still waits on the user's approval. It was compiled locally
-with `lean` against the pinned clone's build (the same oleans as task (1)); the `git` require in its lakefile has not
-been exercised. Each theorem only applies Trellis nodes; nothing is copied.
+`TrellisBridge/` is a separate Lake project (`require tablet` at the pin, Lean v4.33.0). It is not in lines/L8's
+default target; it is built and axiom-checked by `.github/workflows/lean-trellis.yml`, which fetches Trellis at the pin through the `git` require
+(first green run https://github.com/pkeppeler/pj-abelian/actions/runs/49285120764). It was first compiled locally with `lean` against the pinned clone's build. Each theorem only applies Trellis nodes; nothing is copied.
 
 | bridge theorem (`L8Bridge.`) | our use | proved from | axioms |
 |---|---|---|---|
@@ -1029,11 +1028,11 @@ occurrence, and it matches the witness below.
 - **Row 12 (10.3 lower bound):** closed in Lean for k ∈ {2,3,4} (`L8Bridge.interior_lower_bound`). k ≥ 5 rests on
   row 8. *Update (sec. 7.3):* k ≤ 4 is proved, so row 12 holds for every k ≥ 2 (`interior_lower_bound_all`).
 - **Prop. 4.3 f-form and Lemma 10.5:** in Lean.
-- **Caveat on all of the above:** "locally checked only" until a CI job builds Trellis.
+- CI: since run https://github.com/pkeppeler/pj-abelian/actions/runs/49285120764, everything in this section is built and axiom-checked by `.github/workflows/lean-trellis.yml`.
 
 ## 7. Uniqueness lemma (item 4) and the cell-disjointness search (orchestrator task after b556428)
 
-### 7.1 Same tile odometer + same Lambda-cocycle ⇒ same g up to affine: **PROVED** (locally, `TrellisBridge/TrellisBridge/Unique.lean`)
+### 7.1 Same tile odometer + same Lambda-cocycle ⇒ same g up to affine: **PROVED** (`TrellisBridge/TrellisBridge/Unique.lean`; CI: `lean-trellis.yml`)
 
 | theorem (`L8Bridge.`) | statement | axioms |
 |---|---|---|
@@ -1094,10 +1093,10 @@ Findings:
 
 **Status (superseded by sec. 7.3).** The search above set the route; sec. 7.3 carries it out, including Diamond.
 
-### 7.3 k ≤ 4 at every interior point; row 12 for every k ≥ 2: **PROVED** (locally, `TrellisBridge/TrellisBridge/InteriorCount.lean`)
+### 7.3 k ≤ 4 at every interior point; row 12 for every k ≥ 2: **PROVED** (`TrellisBridge/TrellisBridge/InteriorCount.lean`; CI: `lean-trellis.yml`)
 
 Orchestrator task after 7a3991b. All theorems `[propext, Classical.choice, Quot.sound]` (`AxiomCheck.lean`), no `sorry`.
-Compiled locally against the pin (Lean v4.33.0, Mathlib db584cd); not in CI (workflow not approved).
+Compiled against the pin (Lean v4.33.0, Mathlib db584cd), locally and in CI (`lean-trellis.yml`).
 
 | theorem (`L8Bridge.`) | statement | from |
 |---|---|---|
@@ -1130,8 +1129,9 @@ not read. No direct DiamondTile argument and no use of our row 8 was needed.
 
 ## 8. Complete bridge theorem table, with canonical instances (for the referee)
 
-All theorems are in `TrellisBridge/TrellisBridge/*.lean`, namespace `L8Bridge`. They are compiled only in the L8 session
-(Lean v4.33.0, Mathlib db584cd, Trellis pin 45094b2) and are not in CI. `AxiomCheck.lean` lists all of them (37 after sec. 9). Every
+All theorems are in `TrellisBridge/TrellisBridge/*.lean`, namespace `L8Bridge`. They are built and
+axiom-checked in CI by `.github/workflows/lean-trellis.yml` (Lean v4.33.0, Mathlib db584cd, Trellis pin 45094b2; first green run https://github.com/pkeppeler/pj-abelian/actions/runs/49285120764).
+`AxiomCheck.lean` lists all 42; the workflow fails if a declared theorem is missing from it. Every
 theorem depends on exactly [propext, Classical.choice, Quot.sound], except `lap_translate_affine`, which depends on
 [propext, Quot.sound]. No file contains `sorry`.
 
@@ -1226,7 +1226,7 @@ Proof (R29's three lines):
 The step from this statement to (A2) itself is LEMMA_BR.md's Corollary. *Now in Lean too (sec. 10): `A2`.*
 
 At ec2aa34, all 37 bridge theorems (`AxiomCheck.lean`): [propext, Classical.choice, Quot.sound], except `lap_translate_affine`
-[propext, Quot.sound]. No `sorry`. Locally compiled only, not in CI.
+[propext, Quot.sound]. No `sorry`. (Now in CI: `lean-trellis.yml`.)
 
 ## 10. (A2) in the paper's form, and the TileOdometer premise for our h_0
 
@@ -1258,8 +1258,8 @@ How the Lean statement matches:
   (`IntegerSuperharmonicRepresentative`).
 
 **Inputs.** Only Trellis's root `BandOdometerTheorem`. No Lemma 10.3, no stable-set argument, and nothing about our g_C.
-This proves (A2) for every band circle, conditional only on the trust base of Trellis's root statement. Compiled only in
-this session.
+This proves (A2) for every band circle, conditional only on the trust base of Trellis's root statement. Built and axiom-checked in
+CI by `.github/workflows/lean-trellis.yml` (run https://github.com/pkeppeler/pj-abelian/actions/runs/49285120764).
 
 ### 10.2 "h_0 is a TileOdometer of C" for all c: **not provable in Lean as things stand; the gap is a code-correctness statement**
 
