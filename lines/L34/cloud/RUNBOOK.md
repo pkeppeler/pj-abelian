@@ -1,7 +1,17 @@
 # Phase-1 cloud run: runbook (line L34)
 
-**Status: draft. Nothing here has been run on AWS yet.** `job.sh` is tested locally at small widths; the template
-passes `cfn-lint`; the first real test is the smoke test below.
+**Status: draft. Nothing here has been run on AWS yet.** The template passes `cfn-lint` for us-east-2; the first
+real test is the smoke test below.
+
+Local tests of `job.sh` [measured, development container, no bucket]:
+
+| Test | Result |
+|---|---|
+| Widths 1200 and 600 from an empty work directory (base solution built from scratch, numpy and scipy only) | both VERIFIED by qid34, PASS by the referee's verifier; c = 818 and 409, equal to the certified table |
+| Width 4800, solver killed with SIGKILL after its first checkpoint, job restarted | resumed; 4,119,959,465 topplings as in the uninterrupted run; sha256 of E and V equal to the L14 reference outputs and to the hashes in the referee's report; c = 3271, equal to the table |
+| Packed identity read back with `sandpile.core.load` | decodes to the same bytes |
+
+Compressed sizes at 4800: identity 0.25 MB, potential 14.7 MB (1.7 bytes per quarter cell, so about 6 GB at 94,200).
 
 What the owner launches, what it costs, and how it stops. No session holds an AWS credential (decision Q31): the
 owner pastes two commands into CloudShell; the instance has a role that can write to its own bucket and nothing else.

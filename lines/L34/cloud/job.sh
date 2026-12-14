@@ -110,7 +110,7 @@ PY
     for f in "$base.q.2bit.xz" "$base.V.int64.xz" solve.out solve.err verify.out record.json; do up "$d/$f" "w$W/$f"; done
     mv "$d/result.tmp" "$d/result.json"; up "$d/result.json" "w$W/result.json"
     rm -f "$d/V.int64" "$d/e.raw"
-    say "W=$W DONE cap $(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['cap'])" "$d/result.json")"
+    say "W=$W DONE c = $(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['c'])" "$d/result.json")"
   fi
 }
 
