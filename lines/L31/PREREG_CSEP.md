@@ -106,3 +106,18 @@ do not run a holdout.
 - Holdout set: the fresh widths whose extracted-mode survivors disagree on c (ctable rule). Expected about 45 of
   the 200.
 - Pass: 0 wrong decisions under rule 2; one wrong fails it. The decided fraction is reported.
+
+## Part 2 calibration result: STOP (logs/csep_calib2.log)
+
+- 691 widths: right 612, wrong 1 (W = 588), undecided 78 (70 with both c' kept, 8 with none).
+- Per survivor:
+  - c' = c: 1140 pass, 39 fail.
+  - c' = c - 1: 58 pass, 817 fail.
+  - c' = c + 1: 33 pass, 67 fail.
+- The stop rule (any wrong decision) is triggered. Rule 2 is not run on a holdout, and no fresh widths are
+  generated for it.
+- Reading: the tangent cell is the true partner far more often (c passes 1140/1179, against 518 under rule 1). But
+  it is also tangent-compatible for wrong survivors: 58 of the c-1 survivors and 33 of the c+1 survivors pass, which
+  makes two-kept widths and one wrong decision.
+- So the pd' > 0 partner form cannot be added in this unordered way. Rule 1 (part 1, holdout PASS) stands as the
+  separator.
