@@ -131,6 +131,18 @@ All repositories were fresh shallow clones, grepped only. Mathlib was checked vi
   - **No LICENSE file**, so all rights reserved. Reading reference only.
   - Its README says the statements follow a corrected "final edition" of the paper in `paper/`.
   - Cited in `WALLS.md` (F-lattice). Worth a line in any comparison with Trellis.
+  - **Coverage compared with Trellis and with our uses** (from `SOURCE-MAP.md` and grep):
+    - It is independent of Trellis. It never imports or mentions LPS, Apollonian or Pegden. Its own `Graph.lean` defines the oriented F-lattice `Site`, `laplacian` and `Superharmonic`.
+    - It proves nothing about the square-lattice Γ or the Apollonian packing. So it does not cover LPS GAFA or Annals content, and adds nothing to item 3.
+    - What it does have is a parallel toolkit for Farey-recursive tile odometers. That includes:
+      - Farey/rotation lattice lemmas (§3);
+      - tiling criteria (Prop 4.1), "almost square" tilings and pseudo-squares;
+      - boundary words and strings with offset constants (§5, Lemmas 5.1–5.5);
+      - gluing via `exists_compatible_iff_walkSum_eq_zero`;
+      - Section 6 base cases;
+      - extension to ℤ² (Thm 9.10).
+    - The boundary-string machinery is the closest Lean analogue to the string/kink and adjacency bookkeeping in Trellis's deviation (b) and our `KINKS.md`. It is a **reading reference only**: there is no license file, so its code cannot be reused.
+    - Pin: Lean v4.32.0, Mathlib `81a5d257`, one step from the Trellis pin.
 - `nitromannitol` (Bou-Rabee) has about 25 other Lean formalizations pushed in Dec 2026. Examples: `Exploding-Sandpiles` (Ann. Appl. Probab. 2024), `Divisible-Sandpile-*`, `finite-avalanche`, `Lattice-Probability`.
 - The same account has Julia sandpile code, `sandpiles` and `arbitrarydim_sandpiles` ("following the algorithm in 'Dynamic Dimensional Reduction'"). This is a lead **missed by `IDENTITY_RECORDS.md` §2 (fast sandpile computation)**; not yet read.
 
