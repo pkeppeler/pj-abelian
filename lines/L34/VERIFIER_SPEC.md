@@ -101,3 +101,22 @@ Keep all generated files outside the repository.
 Under the referee's own directory: the verifier source, a test script, and a report listing every check run, the
 proof obligations of sec. 3 item 2 and sec. 4, anything in this specification that was wrong or ambiguous, and any
 case where the verifier and the solver disagreed.
+
+## Addendum after referee RV1 (docs/referee_V1.md, commit cb471e2 on claude/referee-v1-verifier)
+
+The referee delivered `lines/L34/verifier/verify.c` and found the following in this specification. The text above
+is left as the referee read it; these corrections apply.
+
+* **F1: the pair (V, E) does not determine H.** The same two quarter files pass as W x H and as W x (H-1) when H
+  is even and the middle rows are a band of 2s (9600 x 14400 also passes as 9600 x 14399). Both are true
+  identities. L34 re-checked the statement on a small grid: the brute-force identities of 64 x 96 and 64 x 95 have
+  the same quarter. Consequence: every result record stores W and H next to the hashes, and a byte match against a
+  stored identity is evidence for the pair (W, H or H-1), not for H alone. Width parity is caught by check 2.
+* The burning test on the quarter needs multiplicities this text omits: a cell on an odd axis loses 2 when its
+  inner neighbour burns, and a cell on an even seam counts its own mirror image as unburnt. Proof in the report,
+  section 3.2.
+* Section 2, remark on beta: beta > 2 occurs only when W or H is 1, not 2.
+* N3 cannot be built on 1 x 2 and 2 x 1 (the identity is all 3). N4 exists on 58 of 164 tested sizes and not at
+  4800 or 9600; the referee added N4b and N10, which fail check 3 at every size. N5 applies to raw uint8 only.
+* Left open by this text and fixed by the referee: the size check for xz input (decoded length, zero padding bits,
+  xz exit status), a bound on V (|V| <= 2^60 - 1 is enforced), and the order of the size check and check 1.

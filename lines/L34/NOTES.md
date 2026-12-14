@@ -225,3 +225,17 @@ spend limit the run is On-Demand: about $55 to $65 on a 64 GB instance for about
 the $100 sign-up credit. Memory on 64 GB: 94,200 (about 36 GB) and 47,000 (about 9 GB) run
 together, then 67,200 (about 19 GB) takes the freed core. The seed for 94,200 (about 33 GB in the
 Python builder) must be built before the solves start.
+
+## 8. Independent verifier (referee RV1) [reported by the referee; F1 re-checked here on a small grid]
+
+Report `docs/referee_V1.md`, code `lines/L34/verifier/`, commit cb471e2 on `claude/referee-v1-verifier`. The referee
+did not read any solver source.
+
+- `verify W H V.int64 E` checks 0 <= e <= 3, e = Lap V, and recurrence. V is streamed; peak memory 1.09 bytes per
+  quarter cell at 9600 x 14400, 1.8 s.
+- 95,940 test cases, 0 failures; 25 of 25 mutants of the verifier caught; 1,500 small qid34 runs, 0 disagreements.
+- 4800 x 7200 and 9600 x 14400: qid34 VERIFIED and verifier PASS; the 4800 identity equals the stored one.
+  19200 x 28800 was still running when the report was written.
+- F1: (V, E) does not determine H (H and H-1 share the quarter when the middle is a band of 2s). Result records
+  must carry W and H. Other corrections to the specification are in the addendum of `VERIFIER_SPEC.md`.
+- The orchestrator reran the referee's test suite from a clean copy with 0 failures.
