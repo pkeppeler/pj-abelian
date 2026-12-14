@@ -170,3 +170,5 @@
 'L33.box_sub_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.hgraph_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
 'L33.isArc_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.cross_tangent_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L33.tangent_toward_apex' depends on axioms: [propext, Classical.choice, Quot.sound]

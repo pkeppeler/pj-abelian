@@ -204,3 +204,6 @@ import L33Topology
 #print axioms L33.hgraph_of_local
 -- the graph of a continuous function is an arc (lemmaT G.arc 2, 3)
 #print axioms L33.isArc_graph
+-- A.2 ray orientation from the corner cone
+#print axioms L33.cross_tangent_nonneg
+#print axioms L33.tangent_toward_apex
