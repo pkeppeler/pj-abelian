@@ -16,6 +16,7 @@ Build: `lake build` in this directory. Axioms: `lake env lean AxiomCheck.lean` (
 | C2: Lemma T (ii)-(iii) | `L33.LemmaT.jordan_J`, `L33.LemmaT.lemmaT` (LemmaT.lean), tools `PlaneGraph.crosscut`, `meets_inside_of_local_sides` | **proved** |
 | C3: three C^1 arcs at a vertex | distinct rays: `L33.three_sectors`, `L33.theta_sectors_A`, `L33.theta_sectors_B` (ThreeSectors.lean; core in Sectors.lean, Radial.lean). Parent-cusp case (two arcs on one ray): `L33.cusp_sectors`, `L33.theta_cusp` (CuspSectors.lean) | **proved** (both cases) |
 | C4: Lemma G | `L33.LemmaG.lemmaG` (LemmaG.lean); parts `LemmaGInit.init`, `LemmaGStep.step`, `LemmaG.side`, `nested_cover`, `nested_disjoint` | **proved** |
+| 11.4 corner sector | topology: `L33.corner_sectors`, `L33.two_arc_sectors`, core `L33.Win2.sides` (CornerSectors.lean). Inside: `L33.corner_inside`, `L33.corner_inside_cone` (CornerCone.lean, HexCone.lean). Hexagon cones: `hex_cone_am/_mb`, `hexY_cone_am/_mb`, `hex_corners_open`. Composed at z_am: `L33.fill_corner_am` | **proved**, given LPS Thm 7.1 (F ⊆ Z) and LPS Thm 5.5 (C¹ tangent rays) as named inputs |
 
 Definitions: `L33.inside K := filledHull K \ K` (HOL Light's `inside` for compact `K`: the union of the bounded
 components of `Kᶜ`), `L33.outside K := (filledHull K)ᶜ`. TauCeti's `filledHull K` is
@@ -220,7 +221,7 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 | `G.v_inj` (six points distinct) | z_ab, z_am, z_mb, S(a), S(m), S(b) distinct | contacts are not seam points ((G2c-side)(2)); distinct Farey pairs give distinct contacts (L11 3.8 (II), 4.5) | **added** (implicit in NOTES) |
 | `hA1`, `hA2`: A1, A2 meet inside J_ab | "A1, A2 inside" | N 9.2 (vertical segment and local sides); `meets_inside_of_local_sides` turns the local data into this | weaker (meets, not "lies in") |
 | `hfillA`: inside F misses A1 ∪ A2 | "int fill(a,m,b) ... misses J_ab, A1, A2 (G2c)" | (G2c) / (G2c-side), N 7.4 (iii) | = |
-| `hfillD`: inside F meets inside D | "int fill(a,m,b) is in D" | N 11.4: uses C3 (`theta_sectors_A`/`_B` for distinct rays; `theta_cusp` for the Y-side parent-cusp case, N l. 947-958) plus (H-L'), N 9.1; the corner-sector input (A) | weaker (meets, not "in") |
+| `hfillD`: inside F meets inside D | "int fill(a,m,b) is in D" | N 11.4: uses C3 (`theta_sectors_A`/`_B` for distinct rays; `theta_cusp` for the Y-side parent-cusp case, N l. 947-958) plus (H-L'), N 9.1; the corner-sector input (A), now `fill_corner_am` / `corner_inside_cone` given LPS Thm 7.1 and LPS Thm 5.5 (see the 11.4 corner sector ledger) | weaker (meets, not "in") |
 
 ### `three_sectors`, `theta_sectors_A`/`_B` (C3, N 11.4)
 
@@ -231,6 +232,23 @@ N = lines/L10/NOTES.md, L11 = lines/L11/NOTES.md. "Strength" compares the Lean h
 | ordered angles `β₁ < β₂ < β < β₁ + 2π` (or B) | "distinct tangent rays" | rays explicit in N 9.1 (Theorem 5) | = for distinct rays. The parent-cusp case (two equal rays) is **not** covered by these theorems; see `theta_cusp` |
 | `theta_cusp`, `cusp_sectors`: equal angles `β` for `c₁, c₂`; `s₁`, `s₂` (opposite open half-planes of the common tangent line, within some radius of `a`) | parent-cusp case: "α₁(a) and α₂(a) lie in opposite open half-planes of l_a" | N 11.4 l. 950-953 (each arc in its outer triangle, which has a side on l_a; strict convexity); numerical check: referee 3a test E | weaker (local; NOTES' statement is global for the two fill arcs, which do not share a far endpoint) |
 | `three_sectors` only: `Fopen, Fdisj, Fmiss, Fcover, adj` | "the three faces" | proved for theta-curves by `theta_faces` | — (no hand counterpart; discharged in Lean) |
+
+### `corner_sectors`, `corner_inside`, `corner_inside_cone`, `fill_corner_am` (11.4 corner sector)
+
+| hypothesis | stands for | hand proof | strength |
+|---|---|---|---|
+| `c₀ c₁ : Path a b` injective, `range c₀ ∩ range c₁ = {a, b}` | the boundary of fill(a, m, b) as two arcs from the corner `z` (m's arc, then the rest; a's arc, then the rest) | (A): fills are Jordan domains bounded by three Apollonian arcs; arcs concatenated by `concat_isArc` | = |
+| `C1Start c₀ v₀`, `C1Start c₁ v₁` with `v₀ = k₀ (c_m - z)`, `v₁ = k₁ (c_a - z)`, `k₀, k₁ > 0` | "the corner rays ρ_m, ρ_a point at the apexes" | **LPS input: LPS Thm 5.5 (C¹ arcs, tangent rule; L8 takes the rule as a definition)**, with L10 Theorem 5: the apexes lie on the tangent lines (`L33.Hex.apex_a`, `apex_m`, `apex_b`, Y side `apexY_*`, **re-proved from L8** Hexagon.lean / Hexagon2.lean). The ray orientation (towards the apex, not away) is part of the LPS input (N 9.1) | = |
+| `hF : filledHull (range c₀ ∪ range c₁) ⊆ convexHull (hexagon)` (`fill_corner_am`); `hF`, `hK` (`corner_inside_cone`) | "F ⊆ Z" | **LPS input: LPS Thm 7.1** (an acute gap's fill lies in its hexagon; L8's (E3)) | = |
+| `hZ : filledHull ⊆ {w : 0 ≤ cross v₀ (w - a)}` (`corner_inside`) | the fill is on one side of the tangent line `l_m` | from `hF` and `hex_cone_am` (Z lies in the corner cone; proved here) | weaker (half-plane, not cone) |
+| `0 < cross v₀ v₁` (`corner_inside`), `huw` (`corner_inside_cone`) | the corner is convex (right angle, N 9.1) | `hex_corners_open` (proved here, `s ≠ 0`) | = |
+| ordered angles `β₀, β₁` and `φ₀ ∈ (β₀, β₁)`, `φ₁ ∈ (β₁, β₀ + 2π)` (`corner_sectors`) | "two arcs leave z with distinct tangent rays" | as for C3 | = |
+| `hr : 0 ≤ r`, `hs : s ≠ 0`, `z₀` (`fill_corner_am`, hexagon lemmas) | Theorem 5's frame: `r = k_b/k_a`, scale `s = c Λ_P` (Λ_Y on the Y side, any sign), translation to `z_ab` | L10 Theorem 2 (L8 `Contact.lean`) | = |
+
+Conclusion of `fill_corner_am`: every direction `p (c_m - z) + q (c_a - z)`, `p, q > 0`, points into the inside of the
+fill near `z = z_am`. This is N 11.4's "The fill(a, m, b) corner is the sector (ρ_a, ρ_m)", in the form used by C3 and
+`hfillD`. The `z_mb` corner and the Y side are the same composition, `corner_inside_cone` with `hex_cone_mb`,
+`hexY_cone_am`, `hexY_cone_mb` and `hex_corners_open`; only z_am is composed in Lean.
 
 ### `LemmaGInit.init` (C4, N 11.3 Steps 0, 1)
 
@@ -385,6 +403,22 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
     lie in the open polygon it cuts.
   - Balls: radius `3 · 2^{-k}`.
 
+**`corner_sectors`, `two_arc_sectors`, `corner_inside`, `corner_inside_cone`, `fill_corner_am`** (hand):
+- `corner_inside`: the unit square, `a = 0`, `b = 1 + i`.
+  - `c₀`: segments `0 → 1 → 1 + i`, `v₀ = 1`. `c₁`: segments `0 → i → 1 + i`, `v₁ = i`.
+  - The arcs are injective, meet only at `0` and `1 + i`, and start with a straight segment, so `C1Start` holds with
+    constant `γ'`.
+  - `cross 1 i = 1 > 0`. The filled hull is the closed square (`filledHull_frontier_of_convex`), which lies in
+    `{Im w ≥ 0} = {cross 1 w ≥ 0}`.
+  - `two_arc_sectors` / `corner_sectors` hold on the same instance with `β₀ = 0`, `β₁ = π/2`, faces inside and outside.
+- `fill_corner_am`, `corner_inside_cone`: `r = 1`, `s = 1`, `z₀ = 0`, `K` = the hexagon `(0,0), (-1,-1), (-2,-3), (0,-4),
+  (2,-3), (1,-1)`, which is convex.
+  - The fill is the hexagon itself, `a = z_am = (-2,-3)`, `b = (0,0)`.
+  - `c₀` runs along the boundary `z_am → c_m → z_mb → c_b → (0,0)`, and `c₁` runs `z_am → c_a → (0,0)`.
+  - `v₀ = c_m - z_am`, `v₁ = c_a - z_am`, with `k₀ = k₁ = 1`.
+  - `hF` holds with equality (the filled hull of a convex polygon's boundary is the polygon).
+  - A global hypothesis, consistent here and in the real case, since `Z` is convex and contains `F`.
+
 **`init`, `crosscutChain`, `PlaneGraph` lemmas**: covered by the instances above.
 
 ## Local picture as a graph (N 9.2), and the C1 → plane-graph interface
@@ -428,3 +462,24 @@ for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
   - `J_σ` is similar to the root with ratio `dX_σ / x₀` (the base lengths follow the X increments). So `hG3` holds with
     `C = diam(root) / x₀` and `c σ = S(a_σ)`.
   - `hseam`: each base lies on the real axis, the root seam.
+
+## 11.4 corner sector (`CornerSectors.lean`, `CornerCone.lean`, `HexCone.lean`)
+
+- **Topology**: `L33.Win2` and `L33.Win2.sides`. This is the two-arc analogue of `WinData.sectors`: windows,
+  crossings, the walk along a circle, then out along a ray. Built from C¹ data by `exists_win2`; `two_arc_sectors` and
+  `corner_sectors` (inside and outside of `range c₀ ∪ range c₁`) follow.
+- **Which sector**: `corner_inside`. The reflex sector contains the direction at angle `β₀ + B/2 - π/2 + 2π`, which is
+  strictly right of `v₀`. If that direction pointed into the inside, the filled hull would leave the half-plane
+  `cross v₀ (w - a) ≥ 0`. So the convex sector is the inside.
+- **Cone of Z at the corner**: new algebra.
+  - `hexP r` holds the vertices of `H(r)`, and `Cone`, `convex_cone`, `hull_subset_cone` give the cone.
+  - `hex_cone_am`, `hex_cone_mb` (P side and walls) and `hexY_cone_am`, `hexY_cone_mb` (Y side, swapped coordinates)
+    are six vertex checks each, by `nlinarith`, valid for any real scale and `r ≥ 0`.
+  - `hex_corners_open` gives the cross products `s²((r+1)² + 1)` and `s²(r² + (r+1)²)`.
+- **Re-proved from L8**: `L33.Hex.halfDir_ford`, `apex_a`, `apex_m`, `apex_b`, `right_angles` (L8
+  `SandpileL8/Hexagon.lean`) and `apexY_a`, `apexY_m`, `apexY_b` (`Hexagon2.lean`). Same names and statements. The
+  only changes are two `linear_combination` coefficients, adapted to `field_simp`'s output at this pin. They identify the
+  cone edges `c_m - z`, `c_a - z` with the LPS tangent lines.
+- **Named LPS inputs**, which stay hypotheses:
+  - LPS Thm 7.1 (`F ⊆ Z`; `hF`);
+  - LPS Thm 5.5 (C¹ arcs, with tangent rays pointing at the apexes; `C1Start` with `hv₀`, `hv₁`).
