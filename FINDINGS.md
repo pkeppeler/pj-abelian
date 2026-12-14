@@ -6,7 +6,7 @@ earlier hand-written times ran up to 34 min ahead of the commit).
 
 ## 2026-12-14 06:01Z (orchestrator): rerun queue A stopped at its time limit; status of clean-copy reruns
 
-- Queue A (rr97 to rr115) finished; it was stopped by the 2 h background limit during rr116. Nothing in it is lost: rr116 to rr120 are rerunning as queue B; rr113 (c(W) at 3500), rr122 (L26 K = 1000) and r15_unitU 1500 are still to run.
+- Queue A (rr97 to rr115) finished; it was stopped by the 2 h background limit during rr116. Nothing in it is lost. Queue B (rr116 to rr120: L21 JC 2.54/2.55 gates, referee 27 mutants, L23 M79/M80 pdslope and fdid with mutants) finished: every real check IDENTICAL, every mutant killed (exit 1 / RESULT FAIL as expected); rr113 (c(W) at 3500), rr122 (L26 K = 1000) and r15_unitU 1500 are still to run.
 - Every committed log in rr97 to rr115 reproduced, except for setup errors of mine, now redone:
   - test_peel (L29) and gen_catalog 600 (L29): my scratch copy lacked the sandpile and solver folders. Redone: both pass, gen_catalog identical.
   - r26_mutants (referee 26 on L24 dcz3): I passed the wrong scratch path. Redone: identical.
