@@ -1003,6 +1003,38 @@ Criterion, per candidate and model:
 - Expected outputs are fixed by the committed log. Script `piecerefute.py`, log logs/piecerefute.log.
 - Scope: two widths, these candidates, these two domain models. Neither answer proves a wall in general.
 
+Result: NO at both widths, in every model and at both grains [cert: exact integer completions and pruning;
+`piecerefute.py`, logs/piecerefute.log, about 1.5 min].
+- Inclusion:
+  - W = 600: (111, 0, 409) passes and is above the truth (it has the true c). (110, 0, 409) and (109, 0, 410) fail
+    the axis test and are not included.
+  - W = 1000: both survivors are included.
+  - The L29 mapping was checked exactly on 48046 quarter cells.
+- Largest removable union of whole domains: EMPTY for every included candidate, in model L29 (W = 600, 90 records
+  / 212 components) and in model seg (W = 600, 54 / 55; W = 1000, 133 / 163).
+- What the cell-level refutation R looks like:
+  - W = 600 (111, 0, 409): 2734 cells, rows 112..184, columns 263..338. It uses 2486 unowned cells (L29) and
+    cuts 2 domains (L29 record 2 and its mirror: U-Hessian (2, 1, 0), i.e. P0; 124 of its 3521 cells), with 0
+    domains whole.
+  - W = 1000 (188, 0, 681): 47560 cells, 21778 unowned, 3 domains whole, 26 cut.
+  - W = 1000 (187, 0, 682): 346532 cells, 87004 unowned, 40 domains whole (50 components), 30 cut.
+- Smallest failing case: W = 600, (111, 0, 409). Its refutation is mostly residue/crease cells that belong to no
+  piece domain, plus a 124-cell slice of P0 (and its mirror). No piece is removed whole.
+- Exploratory follow-up, not part of the fixed test (`piecerefute_extra.py`, logs/piecerefute_extra.log): even
+  when every unowned cell may join freely as its own singleton, the largest removable union is empty in model seg
+  at both widths. In model L29 at 600 it is 162 cells, all unowned (rows 112..171, columns 294..307 around the
+  axis), with 0 domain cells. So the refuting sets cut through pieces. They are not unions of whole pieces even
+  modulo the unowned residue.
+- Scope and reading:
+  - For these widths, candidates and v_inf piece models, minimality is not certified at piece granularity. The
+    refutation lives on the residue/crease cells and on partial slices of pieces. So the piece-level algorithm of
+    sec. 4 item 0, in this form (remove whole v_inf pieces), does not exist here.
+  - Not tested: domains taken from the CANDIDATE's own piece model (u's segmentation), or certificates with
+    lowered pieces (a piece replaced by a different quadratic rather than lowered by 1). Neither answer proves a
+    wall in general.
+  - No cost estimate is given, since the answer is no.
+
+
 ### 2.9 Closing summary of the L31 line (top step and recursion)
 
 What is established:

@@ -1,0 +1,31 @@
+W=600 candidate (111, 0, 409): completion passes True; u - v_inf min 0 (above the truth: True)
+   cell-level largest removable set R: 2734 cells, rows 112..184, cols 263..338
+   L29 records: mapping checked exactly on 48046 quarter cells
+   model L29, record grain (90 domains): largest removable union of domains 0 cells in 0 domains, empty -> FAIL; R covers 0 domains fully, 2 partly, and uses 2486 unowned cells
+   model L29, component grain (212 domains): largest removable union of domains 0 cells in 0 domains, empty -> FAIL; R covers 0 domains fully, 2 partly, and uses 2486 unowned cells
+   model seg, record grain (54 domains): largest removable union of domains 0 cells in 0 domains, empty -> FAIL; R covers 0 domains fully, 2 partly, and uses 1708 unowned cells
+   model seg, component grain (55 domains): largest removable union of domains 0 cells in 0 domains, empty -> FAIL; R covers 0 domains fully, 2 partly, and uses 1708 unowned cells
+W=600 candidate (110, 0, 409): completion passes False; u - v_inf min 0 (above the truth: True)
+   not included (fails the inclusion rule)
+W=600 candidate (109, 0, 410): completion passes False; u - v_inf min 0 (above the truth: True)
+   not included (fails the inclusion rule)
+W=1000 candidate (188, 0, 681): completion passes True; u - v_inf min 0 (above the truth: True)
+   cell-level largest removable set R: 47560 cells, rows 161..343, cols 218..783
+   model seg, record grain (133 domains): largest removable union of domains 0 cells in 0 domains, empty -> FAIL; R covers 3 domains fully, 26 partly, and uses 21778 unowned cells
+   model seg, component grain (163 domains): largest removable union of domains 0 cells in 0 domains, empty -> FAIL; R covers 3 domains fully, 26 partly, and uses 21778 unowned cells
+W=1000 candidate (187, 0, 682): completion passes True; u - v_inf min 0 (above the truth: True)
+   cell-level largest removable set R: 346532 cells, rows 157..664, cols 37..964
+   model seg, record grain (133 domains): largest removable union of domains 0 cells in 0 domains, empty -> FAIL; R covers 40 domains fully, 30 partly, and uses 87004 unowned cells
+   model seg, component grain (163 domains): largest removable union of domains 0 cells in 0 domains, empty -> FAIL; R covers 50 domains fully, 30 partly, and uses 87004 unowned cells
+summary:
+   (600, (111, 0, 409), 'L29', 'record', 'FAIL', 2734)
+   (600, (111, 0, 409), 'L29', 'component', 'FAIL', 2734)
+   (600, (111, 0, 409), 'seg', 'record', 'FAIL', 2734)
+   (600, (111, 0, 409), 'seg', 'component', 'FAIL', 2734)
+   (1000, (188, 0, 681), 'seg', 'record', 'FAIL', 47560)
+   (1000, (188, 0, 681), 'seg', 'component', 'FAIL', 47560)
+   (1000, (187, 0, 682), 'seg', 'record', 'FAIL', 346532)
+   (1000, (187, 0, 682), 'seg', 'component', 'FAIL', 346532)
+  W=600 model L29 (component grain): NO (0/1 candidates pass)
+  W=600 model seg (component grain): NO (0/1 candidates pass)
+  W=1000 model seg (component grain): NO (0/2 candidates pass)
