@@ -956,8 +956,12 @@ of the Annals paper, Lean v4.33.0) is already bridged by L8 (`lines/L8/TrellisBr
    - Defs. 5.6-5.8, Thm 7.1 and Sec. 7.2;
    - Thm 7.2 (the C^{1,1} extension; LPS give a one-sentence proof). For Thm 7.2, PROOF.md 4.4 and 4.6 have a
      self-contained route for exactly our use. Prefer that if it is smaller.
-3. **C1(a) from Annals:** (a1) existence through Trellis, at its pin, by statement matching to the bridge. (a2)
-   maximality: the published proof has a gap (FINDINGS; README "Proof steps in the cited Annals paper"). Formalize our
-   repairs (L13 Ford, `analysis/diamond_orch/DIAMOND.md`, the L20/L23 general repair) as far as they go, and say
-   exactly what remains.
+3. **C1(a) from Annals** (revised after L37's plan, 20:27Z): one named hypothesis `Annals_Thm_1_2`, restated over our
+   own types and matched by statement to Trellis's `BandOdometerTheorem`. Trellis proves its maximality clause
+   without the Prop. 4.3 Claim. C1a1 and C1a2 are then proved at our pin by porting the bridge's own proofs
+   (`lines/L8/TrellisBridge/A2.lean`, project code). The hand repairs (L13, DIAMOND, L20/L23) are not formalized:
+   they would be a weaker route to the same statement.
+4. **Main risk: the C^{1,1} claim in Thm 7.2.** It has a one-sentence proof, and the upper half depends on it
+   through Lemma V. Write a complete proof, or a precise failure point, in NOTES early. The librarian is searching
+   for a published proof (`docs/library/THM72_C11.md`).
 Work in the order that unblocks L36 fastest. Report a size estimate per item after the first week of work.
