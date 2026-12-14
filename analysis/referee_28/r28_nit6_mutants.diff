@@ -1,0 +1,17 @@
+193c193
+<             gkey = (Q.C, kind[0], kind[1], frozenset((m["C"], m["t"]) for m in M), x, (two[0]["C"], two[0]["t"]))
+---
+>             gkey = (Q.C, kind[0], kind[1], frozenset((m["C"], (0, 0)) for m in M), x, (two[0]["C"], (0, 0)))
+281c281
+<             key = (D0, kd, s_, frozenset((META[n][0], rel(META[n][2])) for n in src), rel(xx), (META[twoN][0], rel(META[twoN][2])))
+---
+>             key = (D0, kd, s_, frozenset((META[n][0], (0, 0)) for n in src), rel(xx), (META[twoN][0], (0, 0)))
+
+193c193
+<             gkey = (Q.C, kind[0], kind[1], frozenset((m["C"], m["t"]) for m in M), x, (two[0]["C"], two[0]["t"]))
+---
+>             gkey = (Q.C, kind[0], kind[1], tuple(sorted(m["C"] for m in M)), two[0]["C"])
+281c281
+<             key = (D0, kd, s_, frozenset((META[n][0], rel(META[n][2])) for n in src), rel(xx), (META[twoN][0], rel(META[twoN][2])))
+---
+>             key = (D0, kd, s_, tuple(sorted(META[n][0] for n in src)), META[twoN][0])
