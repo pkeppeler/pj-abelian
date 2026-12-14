@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 18:45Z (R30 sec. 15 on L33 279f6e4, merged; rerun rr143)
+- L33 pushed 279f6e4 (five commits on top of c83abe7): the Y side and a generic Frame, chains, walls (g3_ball_wall at 99/35 Dw, a valid upper bound for 2 sqrt 2 since 9801 > 9800), and CornerBall. Together they compose lemmaG's hYball/hPball from the named inputs A.7 (scaling) and A.8 (structural). CI 49361802121 is in progress; R30's local build was green with 160/160 on the standard axioms. Not merged until CI is green.
+- R30 sec. 15 (2ccd128) found everything faithful:
+  - A.7/A.8 are faithful to N 11.3 Step 3 and correctly labelled as inputs. They are true on the real configuration with C0 = 1, l = lambda, which makes it a witness for hYball, hPball and heps.
+  - CornerBall: the left wall is the exact swapH mirror.
+  - Walls: identical to L8 Wall.lean (7/7).
+  - Y side: ContactY identical to L8 (27/27). The Frame refactor leaves all 34 old G3 statements unchanged.
+- R30 also found bookkeeping fixes, now sent to L33:
+  - W1: "walls: done" overstates. The cover_limit for the wall gaps and the wall-chain hdiam/hp are not composed yet.
+  - A.6 covers seam chains only, but A.8 also uses wall chains.
+  - An A.7 index slip in STATUS.
+  - (B1): only its weaker ball form is in Lean, so the strip form stays an input.
+  - Add the Y-side (G2) sources.
+  - Drop a superseded open item.
+- Rerun rr143 from a clean copy at 2ccd128:
+  - witness_check_sec15.py is identical, with 30 PASS checks plus the summary line. R30's "31 PASS" counted the summary line; nothing hinges on it.
+  - compare_l8.py is identical ("ALL SAME-NAME STATEMENTS IDENTICAL").
+  - The L8 ContactY.lean and Wall.lean it compares against match L8's current branch head.
+- README: no change yet. After CI is green and W1 is composed, (G3) moves to "in Lean given inputs A.6 to A.8".
+
 ## 2026-12-14 18:34Z (L33 c83abe7 merged at 5a3cd22)
 - CI lean-l33 49358636665 on c83abe7 passed: 348 declared, 131 listed, all on propext / Classical.choice / Quot.sound, TauCeti 36c3a6a, no escape hatches.
 - Contents: the (G3) P side (tau and L10 Theorem 2 re-proved from L8's statements, positional tree, exact bounds, g3_ball at 259/60, cover_limit_tau) and hfillD in the Y-side parent-cusp pattern. R30 sec. 14 had already checked this batch: the real P-side configuration witnesses cover_limit_tau, 259/60 is correct, hstruct and hfillD_cusp_cone are faithful, and Contact.lean matches L8 45/45. My rerun of R30's sec. 14 script (rr142) was identical.
