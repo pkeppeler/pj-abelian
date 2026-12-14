@@ -57,7 +57,7 @@ Common setup: `pip install numpy scipy matplotlib scikit-image mpmath && make -C
 | R18 | session_01Vp5YgXmxsGMwVeFmDMUzqj | claude/referee-18 | DONE (f1ce502): 9.6 PASS WITH FIX, 9.7 PASS WITH FIX, SHAPE chain y transport supplied; declined 11.16 (out of brief) |
 | R19 | session_01Vp5YgYFqBDh8ZNFVS1KnhX | claude/referee-19 | DONE (c0796d3, e12f16a): FE 11.16 + DD 11.14 PASS WITH FIX (applied in ef0bcec); confirms T6 Ford edge sense proved for all q |
 | R22 | session_01Vp5YgVpcocU5MwVQ9qYJdo | claude/referee-22 | ROOT4 base PASS, independent (517d62b). Retired |
-| R29 | session_01Vp5YgXgXhj9nG2h6Q2bHEv | claude/referee-29 | started: Lean bridge statement faithfulness and vacuity (docs/referee_30.md), read-only, own numerical k cross-check |
+| R29 | session_01Vp5YgXgXhj9nG2h6Q2bHEv | claude/referee-29 | DONE (d9b2677, referee_30): bridge FAITHFUL except transfer lemmas (MISMATCH, low: no link to our tile; sent to L8); no vacuity risk; own k check PASS to 1500, rerun by orchestrator. Retired |
 | R28 | session_01Vp5YgX2cuEadFYVSHdMnPv | claude/referee-28 | DONE (c40b90b, 034a554, f8bc4b0, 5ac6d86 final): post-Diamond SLOPE [proved for all k >= 2]; parent-class patterns = LAP 14.10 parent class. Retired |
 | R27 | session_01Vp5YgTzmh4gsGiH3ai61YN | claude/referee-27 | DONE: FD-ID PASS (sec. 10), NIT 5 closed (11.1); 11.27 (c) CLOSED (sec. 11), NIT 6-7 closed (secs. 12-13, 9a8c8c9); unit parity = origin convention. Retired |
 | R26 | session_01Vp5YgVHJeSkkkCfMDXF7xq | claude/referee-26 | DONE (ae43e57): JC 2.54 F1-F9 closed, Cor. 2.54.1 PASS, 10 reruns identical, all mutants FAIL. Retired |

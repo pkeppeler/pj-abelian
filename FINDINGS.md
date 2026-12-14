@@ -4,6 +4,16 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 08:22Z (R29 d9b2677, docs/referee_30.md, merged): Lean bridge read for faithfulness
+
+- Read-only review of lines/L8/TrellisBridge at 6305851 (includes L8's new Canonical.lean, not yet reported to me) against Trellis at 45094b2 and our USES rows. No Lean built.
+- **FAITHFUL (some with notes):** interior_lower_bound_all, interior_count_le_four, interior_lower_bound, canonical_interior_lower_bound, web_lap_eq_one/ge_one, canonical_web, canonical_maximality, maximality_fform, ford/diamond_maximality_fform, odometer_unique_affine, extension_unique. FordOdometer/DiamondOdometer match annals_fd.py sec. 4 line by line.
+- **No vacuity risk:** every hypothesis form has a canonical instance for c > 1; for c <= 1 the row 12 statements are empty (no interior vertex).
+- **MISMATCH (low):** lower_bound_transfer(_all) and lap_eq_canonical existentially quantify the translation u (and T, S) with no link to our tile, so they do not give rows 12/13 for **our** g_C. **This corrects my earlier entry** (L8 b76b579), which said any g extending a TileOdometer inherits rows 12/13 in the sense we need. They hold for Trellis's canonical g, which is what we plan to cite. Sent to L8 to fix the statements or weaken the claim.
+- Note: (A2) follows from canonical_maximality (a Trellis root statement) by a short step of ours (f-form => Lemma BR'), not yet in Lean; with it, (A2) no longer needs the 10.3 lower half.
+- **Numerics, reproduced by me:** R29's own Python reimplements Trellis's BoundaryFootprintVertices, k, centroid, occurrence offsets, slope clause and vector recursion, from the Lean source. PASS to c = 1500 (4,024 circles), k histogram identical to annals_odo's. I reran K = 600 (identical but for timing output) and all 7 mutants (6 FAIL as required, the equivalent mutant passes), each matching its committed log.
+- Not checked by R29: compilation, Trellis's internal layout helpers, and our odometers being TileOdometers beyond c = 1500.
+
 ## 2026-12-14 08:08Z (L8 bdc371c, merged; CI 49231129765 green on lines/L8 targets): 10.3 lower bound for all k in the bridge
 
 - TrellisBridge/InteriorCount.lean, no sorry, 10 theorems on the standard three axioms; **compiled locally in the L8 session only**.
