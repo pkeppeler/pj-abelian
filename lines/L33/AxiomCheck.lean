@@ -70,4 +70,32 @@ import L33Topology
 #print axioms L33.isPreconnected_above
 #print axioms L33.isPreconnected_below
 #print axioms L33.meets_inside_of_graph
+#print axioms L33.meets_inside_of_graph_mirror
 #print axioms L33.concat_isArc
+-- L10 Theorem 1 (a), (b) finite depth, re-proved from L8 SeamCurve.lean; Lemma T (iv) from per-node (G3)
+#print axioms L33.Seam.seam_bounds
+#print axioms L33.Seam.node_bounds
+#print axioms L33.Seam.kap_nonneg
+#print axioms L33.Seam.kap_lt_one
+#print axioms L33.LemmaTIter.cover_limit_G3
+-- 11.4 corner sector: two-arc corner lemma (topology) and which sector is the inside
+#print axioms L33.Win2.sides
+#print axioms L33.two_arc_sectors
+#print axioms L33.corner_sectors
+#print axioms L33.corner_inside
+#print axioms L33.corner_inside_cone
+#print axioms L33.fill_corner_am
+-- hexagon corner cones (new) and apex facts re-proved from L8 Hexagon.lean / Hexagon2.lean
+#print axioms L33.hex_cone_am
+#print axioms L33.hex_cone_mb
+#print axioms L33.hexY_cone_am
+#print axioms L33.hexY_cone_mb
+#print axioms L33.hex_corners_open
+#print axioms L33.Hex.halfDir_ford
+#print axioms L33.Hex.apex_a
+#print axioms L33.Hex.apex_m
+#print axioms L33.Hex.apex_b
+#print axioms L33.Hex.right_angles
+#print axioms L33.Hex.apexY_a
+#print axioms L33.Hex.apexY_m
+#print axioms L33.Hex.apexY_b
