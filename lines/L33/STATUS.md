@@ -129,9 +129,10 @@ But each arc lies in its outer triangle, which has a side on l_a, and by strict 
 | α₁(a), α₂(a) leave z along the same ray ρ_a | `c₁, c₂` with `C1Start` and tangent vectors `v₁ = ‖v₁‖e^{iβ}`, `v₂ = ‖v₂‖e^{iβ}` (same angle) |
 | "lie in opposite open half-planes of l_a" | `s₁ : ∃ ρ₁ > 0, ∀ z ∈ range c₁, z ≠ a → ‖z-a‖ < ρ₁ → 0 < Im((z-a)/v₁)`, `s₂` likewise with `Im < 0`, i.e. near `a` only |
 
-**Correction (referee R30, docs/referee_31.md sec. 7).** The version at 9cd76e5 stated `s₁`, `s₂` globally, for all `z ≠ a` on the arcs. In `theta_cusp` both arcs end at `b`, so `z = b` gives `Im((b-a)e^{-iβ}) > 0` and `< 0` at once: the hypotheses were contradictory and the theorem vacuous (R30's Lean proof of `False`: analysis/referee_31/ThetaCuspVacuous.lean). The proof only uses `s₁`, `s₂` within radius `R` of `a`, so they are now localised to a ball (`exists_cuspData` shrinks `R` to the ball). `cusp_sectors` is fixed the same way. A satisfiability witness is in the section "Satisfiability witnesses" below.
 | the third arc (A1 along -ρ_m, or m's fill arc along ρ_m) | `c` with tangent angle `β₃`, `β < β₃ < β + 2π` |
 | "fixes the cyclic order" and the faces near z | the common tangent ray lies in the cusp face (outside of `c₁ ∪ c₂` in `theta_cusp`); directions in `(β, β₃)` lie in the face between `c₁` and `c`; directions in `(β₃, β + 2π)` in the face between `c` and `c₂` |
+
+**Correction (referee R30, docs/referee_31.md sec. 7).** The version at 9cd76e5 stated `s₁`, `s₂` globally, for all `z ≠ a` on the arcs. In `theta_cusp` both arcs end at `b`, so `z = b` gives `Im((b-a)e^{-iβ}) > 0` and `< 0` at once: the hypotheses were contradictory and the theorem vacuous (R30's Lean proof of `False`: analysis/referee_31/ThetaCuspVacuous.lean). The proof only uses `s₁`, `s₂` within radius `R` of `a`, so they are now localised to a ball (`exists_cuspData` shrinks `R` to the ball). `cusp_sectors` is fixed the same way. A satisfiability witness is in the section "Satisfiability witnesses" below.
 
 Proof: the sector core is generalised to open angular windows `(lo i, hi i)` that may touch (`WinData`). With the
 half-planes, the two cusp arcs have windows `(β - α, β)` and `(β, β + α)`, which meet at `β`. The common tangent ray
@@ -342,12 +343,12 @@ an unbounded ray). I estimate several hundred lines, so these are hand instances
 - `c₁`: upper semicircle of `|z - 1| = 1` from `0` to `2`, tangent `i` (angle `π/2`).
 - `c₂`: lower semicircle, tangent `-i` (angle `-π/2 ≡ 3π/2`).
 - `c`: the segment `[0, 2]`, tangent `1` (angle `0`). It is inside the circle.
-- Pairwise intersections `{0, 2}`, all C¹. Angles `β₁ = π/2`, `β₂ = 3π/2`, `β = 2π` (the direction `1`) satisfy order A: `π/2 < 3π/2 < 2π < 5π/2`.
+- Pairwise intersections `{0, 2}`, all C¹. Angles `β₁ = π/2`, `β₂ = 3π/2`, `β = 2π` (the direction `1`) satisfy order A: `π/2 < 3π/2 < 2π < 5π/2`. For order B, swap the roles of `c₁` and `c₂`: `c₁` := the lower semicircle (angle `β₁ = -π/2`), `c₂` := the upper semicircle (angle `β₂ = π/2`), `c` the segment (angle `β = 0`). Then `-π/2 < 0 < π/2 < 3π/2`, and `c` still meets the inside of `c₁ ∪ c₂` (the same circle).
 
 **`concat_arc`**: `γ n` the segment from `2^{-n}` to `2^{-n-1}`, `q = 0`.
 
 **`local_sides`, `meets_inside_of_local_sides`**: `J` the unit circle, `x₀ = 1`, `N` the disc of radius `1/2` about `1`,
-`N₁ = N ∩ {|z| > 1}`, `N₂ = N ∩ {|z| < 1}` (both convex, hence connected), `q = 1.2`, `R = [1.2, ∞)`, `A = [0, 1]`.
+`N₁ = N ∩ {|z| > 1}`, `N₂ = N ∩ {|z| < 1}`. `N₂` is convex; `N₁` is not convex (`9/10 ± 9i/20 ∈ N₁` but their midpoint `9/10 ∉ N₁`, R30) but is connected (in polar coordinates about `0` it is the set of points with `1 < r` lying in the disc, an image of a connected set), which is all the lemma needs, `q = 1.2`, `R = [1.2, ∞)`, `A = [0, 1]`.
 
 **`LemmaT.lemmaT`** (polygonal):
 - `z_ab = 2i`, `z_am = -1 + i`, `z_mb = 1 + i`, `S(a) = -2`, `S(m) = 0`, `S(b) = 2`.
@@ -364,7 +365,7 @@ an unbounded ray). I estimate several hundred lines, so these are hand instances
   subdivisions of the parent's segments.
 - Diameters `4 · 2^{-d}`. Every gap curve contains its base on the real axis (the root seam).
 - `hmeet` with `K` = all contact points `z`: two patch triangles of different nodes meet at most at a shared vertex
-  `z` (for example, the root patch and its left child's patch share `z_mb' = -1/2 + i/2`).
+  `z` (for example, `-1/2 + i/2`, a vertex of the left child's patch, lies on an edge of the root patch, namely A1 = [0, -1+i]; it is a contact, as `hmeet` with `K` = contacts requires).
 
 **`LemmaGStep.step`, `LemmaG.lemmaG`, `lemmaG_Q`** (self-similar polygonal model, scaled by `(x, y) ↦ (x/4, 3y/16)`
 for `lemmaG_Q`; given here before scaling, with `Q = [0, 2] × [0, 4]`):
