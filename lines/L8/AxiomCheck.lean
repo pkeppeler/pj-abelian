@@ -527,6 +527,14 @@ import SandpileL8
 #print axioms SandpileL8.wall_child
 #print axioms SandpileL8.wall_triangle
 #print axioms SandpileL8.wall_branch
+#print axioms SandpileL8.IXs_zero
+#print axioms SandpileL8.unitIntX_w
+#print axioms SandpileL8.unitIntX2_w
+#print axioms SandpileL8.IXs_closed
+#print axioms SandpileL8.JXs_closed
+#print axioms SandpileL8.IXs_tau
+#print axioms SandpileL8.wall_sums_hyps
+#print axioms SandpileL8.wall_sums_applies
 #print axioms SandpileL8.XFam.eval_lxR
 #print axioms SandpileL8.XFam.evalP_HfR
 #print axioms SandpileL8.XFam.evalP_whpR

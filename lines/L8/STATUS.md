@@ -47,6 +47,7 @@ hypotheses, so **the theorem says nothing if one of them is false**; (d) arbitra
 | wall laws: `wall_recursion`, `levels_eq_lam`, `IX_eq_tau` | (b) | `X_n = X0 λ^n`, `ell ≡ λ`, `I_n = τ X_n`, `J_n = (I_n² - X_n²)/2` meet all six hypotheses (`wall_hyps`, from `a1W_lam`, `a2W_lam`); applied: `wall_applies` |
 | `switch_ratio_of_walls`, `cross_wall_IY`, `mu_of_cross` | (b) | all hypotheses discharged for the closed form: `switch_ratio_of_walls_applies`, `cross_wall_IY_applies`, `mu_of_cross_applies` |
 | `centre_wall` | (b) | `centre_wall_applies` (`R = (h² - 1/4)/2`, from `h_sq_add_beta_sq`) |
+| wall rows for the construction's own sums | (b) | `IXs n`, `JXs n` = infinite sums of the construction's unit-interval integrals of `X`, `X²` meet all `wall_recursion` hypotheses, wall law included (`wall_sums_hyps`); applied: `wall_sums_applies` (`I_X(-n) = τ X(-n)`, every `n`) (`WallSums.lean`) |
 | all seam rows above, in the strong sense "the τ-model's moments are integrals of an actual curve" | (c) | input E1 (the closed-form unit-interval moments are definitions; see the feasibility note) |
 | `L28Certs` | (d) | `c : ℕ → ℤ` arbitrary; satisfiable by the tabulated function (`L28CERTS.md`) |
 | Trellis bridge (`TrellisBridge/`) | see `TRELLIS_CHECK.md` sec. 8.3 | undischarged hypotheses are listed there |
@@ -86,6 +87,11 @@ Conclusion: all W items together are about one day (mostly Q(τ) and rational id
 **W done (`SeamWitness.lean`, default target):** every row above except E. Two identities needed the cubic
 (`hm2_c`: the numerator is `r τ (r+1)(τ+1)(rτ+r+τ)² · (2τ³-τ²-3τ-2)`; `a2W_lam`: `-τ(τ+1)(2τ³-τ²-3τ-2)`); the rest
 are rational identities. Build cost about 5 min (mostly `hm2_c`).
+
+**E for the wall rows done (`WallSums.lean`):** `unitIntX2` (unit-interval integral of `X²`, same closed-form status as
+`unitIntX`), `IXs n`, `JXs n` as `tsum`s for every `n` (`IXs_zero : IXs 0 = IX0`), closed forms `IXs_closed`,
+`JXs_closed`, and `wall_sums_hyps` / `wall_sums_applies`. What remains of E is E1 itself (closed-form unit-interval
+moments = integrals of the limit profile).
 
 **Lower priority, the L11 4.5 (c) items:**
 * `yAbove` (Y contacts of `I_n` have `η ≥ Dw_(m-1)`): all Y contacts are in the root container hull (`zc_desc`,
