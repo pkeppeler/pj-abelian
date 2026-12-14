@@ -24,3 +24,26 @@ Decision rule:
   <= C. That single-level integer is L31's free integer, which no local law fixes (2.4b, 2.4c). Then route (b) has no
   contraction mechanism to exploit, and I stop it.
 * If Q2 fails (s0's spread >= the per-level spreads), I report accumulation and stop as well.
+
+## Result (run at 15:30:17Z, `ladder_sum.py` on L31 data/table.tsv at the orchestrator head 0c63636+)
+1462 widths with W >= 200 and tangent Y cells at levels 0..5 (W = 527..2964).
+
+| level k | spread of a_k residual | spread of b_k residual |
+|---|---|---|
+| 1 | 5.53 | 1.91 |
+| 2 | 5.76 | 1.81 |
+| 3 | 5.20 | 1.74 |
+| 4 | 3.55 | 1.67 |
+| 5 | 3.34 | 1.66 |
+
+* Q1 holds: the a_k residual spreads are 3.3-5.8 at every level. These are L31's free digits.
+* Q2 holds: the s0 residual spread is 1.98, below every a_k spread.
+* Q3 holds: wherever the chain law holds down to level K (1108, 521, 229, 104, 57 widths for K = 1..5), the
+  telescoped value equals b_0 + 1 exactly (2019/2019). Also s0 = b_0 + 1 in 1462/1462: s0 is Y0's tangent row.
+* Unregistered, but worth recording: the b_k residuals (the wall-contact rows) have spread < 2 at EVERY level, while
+  the a_k (contact abscissae) wander by 3-6. The wall rows are pinned to O(1) at each level; the free digit sits in
+  the abscissa, which the chain law converts into the next level's b.
+* **Decision (pre-registered rule): route (b) stops.** The sum is an exact telescoping identity. It has no
+  accumulation and no contraction to exploit. The bound |s0 - s0_cont| <= C is equivalent to bounding ONE level's
+  wall row, |b_K - continuum| <= C, for any single K at which the chain laws hold. That is the same open
+  problem at every level, and L31 2.4c proves that no local law fixes it.
