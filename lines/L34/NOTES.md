@@ -183,7 +183,7 @@ Question: is a substitution with inflation in K = Q(tau) plausible enough to pay
 
 No session holds a cloud credential. The owner launches from a template written here; the
 instance uses a role limited to its own bucket and terminates itself. (This replaces decision
-Q4, pending the owner's answer to Q31.)
+Q4; the owner agreed in Q31.) [decided]
 
 Capping, AWS:
 
