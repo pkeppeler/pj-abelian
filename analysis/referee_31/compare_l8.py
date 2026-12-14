@@ -6,12 +6,15 @@ whitespace-normalised. Names are compared after stripping the namespace.
 """
 import re, subprocess, sys
 
-REF = "279f6e4"
+REF = "979ca23"
 PAIRS = [
     ("lines/L33/L33Topology/ContactY.lean", "lines/L8/SandpileL8/ContactY.lean"),
     ("lines/L33/L33Topology/WallG3.lean", "lines/L8/SandpileL8/Wall.lean"),
-    # Frame refactor: P-side G3 statements at 279f6e4 against c83abe7 (second path read at OLD)
-    ("lines/L33/L33Topology/G3.lean", "OLD:lines/L33/L33Topology/G3.lean"),
+    ("lines/L33/L33Topology/Lambda.lean", "lines/L8/SandpileL8/Lambda.lean"),
+    # corner constants re-proved inside Lambda.lean, from L8 Algebra / SeamCurve / Seam
+    ("lines/L33/L33Topology/Lambda.lean", "lines/L8/SandpileL8/Algebra.lean"),
+    ("lines/L33/L33Topology/Lambda.lean", "lines/L8/SandpileL8/SeamCurve.lean"),
+    ("lines/L33/L33Topology/Lambda.lean", "lines/L8/SandpileL8/Seam.lean"),
 ]
 OLD = "c83abe7"
 KW = r"(?:noncomputable\s+)?(?:private\s+)?(theorem|lemma|def|abbrev|structure)\s+([A-Za-z_][\w.'₀-₉]*)"

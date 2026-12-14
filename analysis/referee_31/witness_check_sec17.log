@@ -1,0 +1,8 @@
+PASS 1 hexP parent rays at z_am, z_mb equal N 9.1's printed vectors (6 values of r)
+PASS 2 left child H(1+r): rays to c_a', c_b' = N's (-1,-(r+1)) [opposite l_a] and (r+1,-1) [same l_m]
+PASS 3 right child (1+r) H(r/(1+r)): rays = N's (-(r+1),-r) [same l_m] and (r,-(r+1)) [opposite l_b]
+PASS 4 scales (2, 1/3): same ray for m (expected m: child-cusp)
+PASS 4 scales (-2, -1/3): same ray for m (expected m: child-cusp)
+PASS 4 scales (2, -1/3): same ray for a (expected a: parent-cusp)
+PASS 4 scales (-1, 5): same ray for a (expected a: parent-cusp)
+ALL SEC17 CHECKS PASS
