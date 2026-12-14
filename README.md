@@ -30,7 +30,10 @@ runs, and 28800 is the first that tells the cubic apart from an older fitted val
 five kinds of support (details in [Proof status](#proof-status)):
 - **Machine-checked in Lean:**
   - the switch-height theorem;
-  - the seam algebra, with the seam laws as hypotheses;
+  - the seam algebra, with the seam laws as hypotheses. These are uniqueness statements: if the laws hold, the
+    closed form follows. A Lean check that the closed form actually satisfies every law is in progress (L8), and
+    that the sandpile's own seam obeys the laws is part of the hand proof (link 5). L8's non-vacuity table
+    (`lines/L8/STATUS.md`) says, theorem by theorem, how each hypothesis list is known to be satisfiable;
   - the seam certificate instances and the cross-family contact checks;
   - the proofs of the cited results of Levine, Pegden and Smart's Annals paper, as they are stated in the authors'
     own Lean formalization (Trellis), plus 42 bridge theorems that derive from them the forms we use. A weekly GitHub
@@ -197,7 +200,7 @@ blind spots with the sessions that wrote the proofs, so this is not a substitute
 
 | Link | Statement | Status |
 |---|---|---|
-| 1 | Local laws on the seam give the closed form (Farey shape uniqueness, corner ratio λ, centre closure, the cubic) | **Lean**; the seam laws are hypotheses there |
+| 1 | Local laws on the seam give the closed form (Farey shape uniqueness, corner ratio λ, centre closure, the cubic) | **Lean**; the seam laws are hypotheses there (a uniqueness statement; the Lean check that the closed form satisfies them is in progress) |
 | 2 | Switch height = 2c + 3, for every width | **Lean**, from the definition of the identity, no hypotheses |
 | 3 | Rescaled potentials converge to the viscosity solution of D²u ∈ ∂Γ | proved, refereed twice |
 | 4 | cap/W converges to the continuum cap | proved, refereed twice |

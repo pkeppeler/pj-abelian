@@ -4,6 +4,24 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 18:18Z (L8 baa00ce merged at fdef8ca; L8 1610f53 feasibility): seam theorems are uniqueness statements
+
+* CI run 49341155657 on baa00ce: success, 4/4 jobs. Scope clean (lines/L8). Merged by exact SHA. 8e49891 discharges
+  the top-wall hypotheses wTree, wRoot_h, wBelow, wInRoot in Lean (XFamW.lean); baa00ce adds STATUS "Non-vacuity of
+  the headline theorems".
+* The table classifies the seam theorems (law_param, node_equation, tree_unique, wall_recursion, levels_eq_lam,
+  IX_eq_tau, switch_ratio_of_walls/_of_seam, centre_closure, centre_wall) as conditional: Lean does not show the
+  closed form satisfies the seam and wall laws. Grid, switch-height and certificate theorems are unconditional.
+* L8's feasibility read (1610f53, docs only, not yet merged): every seam theorem is a uniqueness statement over
+  candidate data, so non-vacuity means a witness (W: plug the closed form into the hypotheses, about a day of Q(tau)
+  identities) and, separately, that the closed-form moments are integrals of the limit seam (E). centre_closure /
+  switch_ratio_of_seam and tree_unique already have witnesses (IX0_eq, IY0_eq, centre_conditions, F_tau); the table
+  is corrected there. That the sandpile's own seam obeys the laws is the physics input and stays in the hand proof
+  (link 5) whatever Lean does.
+* README: the seam-algebra bullet and link 1 now say the theorems are uniqueness statements and that the Lean
+  witness is in progress. L8 told to do W (with "X applied to the closed form" theorems, as L33 did for
+  theta_cusp), then yAbove, lTree/lLeft, wRootOff, then E for the walls.
+
 ## 2026-12-14 18:01Z (L33 01727ae merged at 1bc7299; R30 f3e5095): corner compositions, inventory, hfillD
 
 * CI run 49351718418 on 01727ae: success. 257 declared, 92 listed, no escape hatches, TauCeti 36c3a6a, 10953 jobs,
