@@ -794,6 +794,39 @@ for 3 h 10 min without finishing, and I stopped it at 3 h 41 min total. No seeds
 this attempt. Fix: the script now takes H from the stored identity when one exists (unchanged at 600 and 4800).
 Attempt 2 started at 14:52 UTC on 2026-12-14 with the same rule, predictions and command, and a fresh 3 h hard stop.
 
+**Result (attempt 2, 42 min build+solve, 2505 s script) [measured]: P1 holds, P2 FAILS.**
+(`results/wrong7801.{txt,npz}`, `results/chain_ab2_near7801.txt`)
+
+| | W = 4800 | W = 7801 |
+|---|---|---|
+| pre-peel wrong cells | 42,358 (0.49% of the quarter) | 694,135 (3.0%) |
+| max excess | +11 | +38 |
+| criterion seeds | 1,432 | 10,487 |
+| seeds on web cells | 85% | 64% |
+| seeds within 32 cells of a true a+b=2 patch | 89% | **33.5%** (P2 needed >= 80%) |
+| big-piece cells within 32 cells | 2.6% | 3.3% |
+| seeds within 64 cells | 91% | 68% |
+
+* P1: seeds and wrong cells are nonzero. Holds.
+* P2: fails. Seeds remain about 10x enriched near tangency-point patches against big-piece cells (33.5% vs 3.3%),
+  but the 80% threshold is missed by a wide margin. The tangency-point mechanism of 3j is a large part of the error
+  at 4800, not the whole of it at 7801.
+* The error grows faster than W: wrong cells x16 for W x1.6, as a fraction of the quarter x6. So the current rule
+  (K = 3, delta = 3, block = 32, minpiece = W/3, gencat) degrades with W. It is not a fixed defect that shrinks
+  relative to the grid.
+* Five components hold 99.97% of the wrong cells. Two have a different signature from 4800: whole continuum pieces
+  are wrong on essentially every cell with zero seeds in them. Examples: pid 2670, A = (5/3, 3/8, -1/2), wrong on
+  55,202 of 55,208 cells; pid 1778, A = (26/25, 1, -4/5), wrong on 18,602 of 18,608. These are wrong because of
+  propagation from seeds elsewhere (sec. 1, Theorem 4: wrong cells are those whose c_v rose above max_D(U* - F_v)),
+  not because the piece itself is missing a version. The chain (1, (n²+1)/n², -(n-1)/n) is again the main site
+  (pids 1773-1781).
+* Seed diagnosis at 7801: web 6,762, domain leaks into another true patch 2,560, missing version 1,165.
+  At 4800 the shares were 85 / 14 / 1.6%; at 7801 they are 64 / 24 / 11%. The domain-leak and missing-version shares grow.
+
+Consequence for Tier 1: no continuum-only domain law was found (3j), and the defect grows with W. A full
+certified-start run at 7801 with the current rule would be expected to fail part (2) by a larger margin than at
+4800. I did not run it.
+
 ## 3h. Catalogue keys: XY and diag(1, -1) equivalences (L32's remark)
 
 * Adding the integer harmonic quadratics X Y (c -> c + 1) or (X(X-1) - Y(Y-1))/2 (A -> A + diag(1, -1)) changes the

@@ -1,0 +1,5 @@
+W = 7801: distance to nearest true a+b=2 patch (non-band); fractions per bin [0, 1, 8, 16, 32, 64, 128]
+  seeds:            [0.015, 0.038, 0.069, 0.213, 0.342, 0.265, 0.058]
+  wrong cells:      [0.033, 0.038, 0.039, 0.081, 0.148, 0.19, 0.471]
+  big-piece cells:  [0.003, 0.005, 0.007, 0.018, 0.05, 0.108, 0.808]
+  a+b=2 patch cells in the quarter: 170018
