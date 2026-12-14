@@ -4,6 +4,11 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:44Z (orchestrator rerun rr148): L31 piece-level test reproduced
+
+- piecerefute.py and piecerefute_extra.py, rerun from a clean copy of 2d1a475: both logs IDENTICAL (5 min).
+  README L31 bullet updated with the NO result, scoped to W = 600 and 1000.
+
 ## 2026-12-14 20:34Z (L8 69af88c; L37 ec004fc): seam witness in Lean; C1(a) from one named input
 
 - **L8 69af88c**, CI green 4/4 (run 49368726409), merged at 00297e5. It contains 8475c46, 3457656 and af161a5.

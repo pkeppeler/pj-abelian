@@ -202,7 +202,7 @@ Closed lines with lasting results:
   - no 2-automatic form with fewer than 166 states;
   - a two-torus cut-and-project form needs at least 28 pieces;
   - the ladder data are not residue-class Beatty.
-- **L31:** c = 2W + 2a₁ + b₁ is proved from two local rules, with one free integer per ladder level. The local laws provably leave about W/4 integer solutions at each deep level, so no rule built from them alone decides c. A rule from level-1 data picks c in 1675 of 1851 widths, with 0 wrong.
+- **L31:** c = 2W + 2a₁ + b₁ is proved from two local rules, with one free integer per ladder level. The local laws provably leave about W/4 integer solutions at each deep level, so no rule built from them alone decides c. A rule from level-1 data picks c in 1675 of 1851 widths, with 0 wrong. A pre-registered test (W = 600 and 1000) found that wrong candidates are never ruled out by removing whole pieces: every refutation cuts through pieces and uses leftover crease cells. So a piece-by-piece algorithm for c(W), in that form, does not exist at those widths.
 - **L18:** each sub-patch's integer data are fixed by the two cusps it touches, up to exactly one free integer.
 
 Referees R4 to R29 were separate Claude sessions; their reports are in `docs/referee_*.md`.
