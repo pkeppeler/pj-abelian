@@ -56,3 +56,18 @@ import L33Topology
 #print axioms L33.exists_cuspData
 #print axioms L33.cusp_sectors
 #print axioms L33.theta_cusp
+-- closures of patches (PROOF.md l. 394)
+#print axioms L33.closure_inside_inter
+#print axioms L33.LemmaTIter.patch_jordan
+#print axioms L33.LemmaTIter.fill_jordan
+#print axioms L33.LemmaTIter.patch_closures_inter
+#print axioms L33.LemmaTIter.patch_closures_inter_subset
+#print axioms L33.LemmaTIter.fill_closures_inter
+-- satisfiability witness for theta_cusp
+#print axioms L33.CuspWitness.theta_cusp_hyps
+#print axioms L33.CuspWitness.theta_cusp_applies
+-- graph sides (N 9.2 local picture) and the C1 interface
+#print axioms L33.isPreconnected_above
+#print axioms L33.isPreconnected_below
+#print axioms L33.meets_inside_of_graph
+#print axioms L33.concat_isArc

@@ -14,8 +14,10 @@ in the closed gap between consecutive windows lies, near `a`, in the face betwee
 The strict case of `three_sectors` is the special case of windows `β i ± α`. The cusp case has
 windows `(β - α, β)` and `(β, β + α)`, which touch at `β`, the common tangent.
 
-`L33.cusp_sectors`: two arcs `c₁, c₂` C¹ at `a` with the same tangent direction `v`, `c₁` in the
-open half-plane left of `v` and `c₂` in the one right of it, and a third C¹ arc `c₃` with a
+`L33.cusp_sectors`: two arcs `c₁, c₂` C¹ at `a` with the same tangent direction `v`, `c₁` near `a`
+in the open half-plane left of `v` and `c₂` near `a` in the one right of it (only near `a`: the arcs
+may share their far endpoint, so a global half-plane condition would be contradictory; an earlier
+version, 9cd76e5, stated it globally and was vacuous, referee R30), and a third C¹ arc `c₃` with a
 different tangent angle `β₃ ∈ (β, β + 2π)`. Then the rays strictly between `β` and `β₃` lie in the
 face between `c₁` and `c₃`, the rays strictly between `β₃` and `β + 2π` in the face between `c₃`
 and `c₂`, and the ray along the common tangent in the cusp face between `c₂` and `c₁`.
@@ -294,8 +296,8 @@ tangent angle `β`, arc `0` right of it and arc `1` left of it; arc `2` has angl
 theorem exists_cuspData (hinj : ∀ i, Injective (c i)) (hv0 : ∀ i, v i ≠ 0)
     (hC1 : ∀ i, C1Start (c i) (v i)) (e0 : v 0 = ‖v 0‖ * exp (β * I))
     (e1 : v 1 = ‖v 1‖ * exp (β * I)) (e2 : v 2 = ‖v 2‖ * exp (β₃ * I))
-    (s0 : ∀ z ∈ range (c 0), z ≠ a → ((z - a) / v 0).im < 0)
-    (s1 : ∀ z ∈ range (c 1), z ≠ a → 0 < ((z - a) / v 1).im)
+    (s0 : ∃ ρ₀ > 0, ∀ z ∈ range (c 0), z ≠ a → ‖z - a‖ < ρ₀ → ((z - a) / v 0).im < 0)
+    (s1 : ∃ ρ₁ > 0, ∀ z ∈ range (c 1), z ≠ a → ‖z - a‖ < ρ₁ → 0 < ((z - a) / v 1).im)
     {α : ℝ} (hα : 0 < α) (hα1 : α < 1) (g1 : 3 * α < β₃ - β) (g2 : 3 * α < β + 2 * Real.pi - β₃)
     (Fopen : ∀ k, IsOpen (F k)) (Fdisj : ∀ k l, k ≠ l → Disjoint (F k) (F l))
     (Fmiss : ∀ k i, Disjoint (F k) (range (c i)))
@@ -313,13 +315,19 @@ theorem exists_cuspData (hinj : ∀ i, Injective (c i)) (hv0 : ∀ i, v i ≠ 0)
     have h := radial_control (hinj i) hδ hd0 hd hc (by rw [h0]; exact hv0 i) hα
     rwa [h0] at h
   choose r hr hwin hex huniq using hrad
-  set R := min (r 0) (min (r 1) (r 2))
+  obtain ⟨ρ₀, hρ₀, s0⟩ := s0
+  obtain ⟨ρ₁, hρ₁, s1⟩ := s1
+  set R := min (min (r 0) (min (r 1) (r 2))) (min ρ₀ ρ₁)
   have hRle : ∀ i, R ≤ r i := by
-    intro i; fin_cases i
+    intro i
+    refine (min_le_left _ _).trans ?_
+    fin_cases i
     · exact min_le_left _ _
     · exact (min_le_right _ _).trans (min_le_left _ _)
     · exact (min_le_right _ _).trans (min_le_right _ _)
-  have hRpos : 0 < R := lt_min (hr 0) (lt_min (hr 1) (hr 2))
+  have hR0 : R ≤ ρ₀ := (min_le_right _ _).trans (min_le_left _ _)
+  have hR1 : R ≤ ρ₁ := (min_le_right _ _).trans (min_le_right _ _)
+  have hRpos : 0 < R := lt_min (lt_min (hr 0) (lt_min (hr 1) (hr 2))) (lt_min hρ₀ hρ₁)
   have hw : ∀ i, ∀ z ∈ range (c i), z ≠ a → ‖z - a‖ < R → |arg ((z - a) / v i)| < α :=
     fun i z hz hza hzr => hwin i z hz hza (lt_of_lt_of_le hzr (hRle i))
   have rep : ∀ i {γ : ℝ}, v i = ‖v i‖ * exp (γ * I) → ∀ z,
@@ -344,11 +352,11 @@ theorem exists_cuspData (hinj : ∀ i, Injective (c i)) (hv0 : ∀ i, v i ≠ 0)
   · intro i z hz hza hzr
     fin_cases i
     · have h : |arg ((z - a) / v 0)| < α := hw 0 z hz hza hzr
-      have hneg := arg_neg_iff.mpr (s0 z hz hza)
+      have hneg := arg_neg_iff.mpr (s0 z hz hza (lt_of_lt_of_le hzr hR0))
       show ∃ θ ∈ Ioo (β - α) β, z = polar a ‖z - a‖ θ
       exact ⟨_, ⟨by linarith [(abs_lt.mp h).1], by linarith⟩, rep 0 e0 z⟩
     · have h : |arg ((z - a) / v 1)| < α := hw 1 z hz hza hzr
-      have hpos := arg_pos_of_im_pos (s1 z hz hza)
+      have hpos := arg_pos_of_im_pos (s1 z hz hza (lt_of_lt_of_le hzr hR1))
       show ∃ θ ∈ Ioo β (β + α), z = polar a ‖z - a‖ θ
       exact ⟨_, ⟨by linarith, by linarith [(abs_lt.mp h).2]⟩, rep 1 e1 z⟩
     · have h : |arg ((z - a) / v 2)| < α := hw 2 z hz hza hzr
@@ -356,7 +364,7 @@ theorem exists_cuspData (hinj : ∀ i, Injective (c i)) (hv0 : ∀ i, v i ≠ 0)
       exact ⟨_, ⟨by linarith [(abs_lt.mp h).1], by linarith [(abs_lt.mp h).2]⟩, rep 2 e2 z⟩
   · intro x hx hxa hxr
     obtain ⟨ε, hε, h⟩ := loc_helper hxa hxr (hv0 0) hα (hw 0 x hx hxa hxr) (by linarith) o0
-      (s0 x hx hxa)
+      (s0 x hx hxa (lt_of_lt_of_le hxr hR0))
     refine ⟨ε, hε, fun y hy => ?_⟩
     obtain ⟨hya, hyr, hd, hyP⟩ := h y hy
     have hwx := hw 0 x hx hxa hxr
@@ -366,7 +374,7 @@ theorem exists_cuspData (hinj : ∀ i, Injective (c i)) (hv0 : ∀ i, v i ≠ 0)
     · simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]; linarith
   · intro x hx hxa hxr
     obtain ⟨ε, hε, h⟩ := loc_helper hxa hxr (hv0 1) hα (hw 1 x hx hxa hxr) (by linarith) o1
-      (s1 x hx hxa)
+      (s1 x hx hxa (lt_of_lt_of_le hxr hR1))
     refine ⟨ε, hε, fun y hy => ?_⟩
     obtain ⟨hya, hyr, hd, hyP⟩ := h y hy
     have hwx := hw 1 x hx hxa hxr
@@ -388,8 +396,8 @@ theorem exists_cuspData (hinj : ∀ i, Injective (c i)) (hv0 : ∀ i, v i ≠ 0)
 theorem cusp_sectors (hinj : ∀ i, Injective (c i)) (hv0 : ∀ i, v i ≠ 0)
     (hC1 : ∀ i, C1Start (c i) (v i)) (e0 : v 0 = ‖v 0‖ * exp (β * I))
     (e1 : v 1 = ‖v 1‖ * exp (β * I)) (e2 : v 2 = ‖v 2‖ * exp (β₃ * I))
-    (s0 : ∀ z ∈ range (c 0), z ≠ a → ((z - a) / v 0).im < 0)
-    (s1 : ∀ z ∈ range (c 1), z ≠ a → 0 < ((z - a) / v 1).im)
+    (s0 : ∃ ρ₀ > 0, ∀ z ∈ range (c 0), z ≠ a → ‖z - a‖ < ρ₀ → ((z - a) / v 0).im < 0)
+    (s1 : ∃ ρ₁ > 0, ∀ z ∈ range (c 1), z ≠ a → ‖z - a‖ < ρ₁ → 0 < ((z - a) / v 1).im)
     (o1 : β < β₃) (o2 : β₃ < β + 2 * Real.pi)
     (Fopen : ∀ k, IsOpen (F k)) (Fdisj : ∀ k l, k ≠ l → Disjoint (F k) (F l))
     (Fmiss : ∀ k i, Disjoint (F k) (range (c i)))
@@ -456,7 +464,7 @@ theorem cusp_sectors (hinj : ∀ i, Injective (c i)) (hv0 : ∀ i, v i ≠ 0)
     exact ⟨D.r, D.hr, fun t ht => hF ▸ k2 t ht⟩
 
 /-- **C3 for a theta-curve, cusp case.** `c₁, c₂` leave `a` along the same tangent direction `v`
-(`c₁` left of it, `c₂` right of it), `c` (the arc crossing the inside of `c₁ ∪ c₂`) at a different
+(near `a`: `c₁` left of it, `c₂` right of it), `c` (the arc crossing the inside of `c₁ ∪ c₂`) at a different
 angle `β₃ ∈ (β, β + 2π)`. Near `a`: the common tangent ray lies in the outside of `c₁ ∪ c₂` (the
 cusp face), the sector from `β` to `β₃` in the inside of `c₁ ∪ c`, and the sector from `β₃` to
 `β + 2π` in the inside of `c₂ ∪ c`. -/
@@ -468,8 +476,8 @@ theorem theta_cusp {b : ℂ} {c₁ c₂ c : Path a b} {v₁ v₂ v₃ : ℂ}
     (d₁ : C1Start c₁ v₁) (d₂ : C1Start c₂ v₂) (d : C1Start c v₃)
     (n₁ : v₁ ≠ 0) (n₂ : v₂ ≠ 0) (n : v₃ ≠ 0)
     (e₁ : v₁ = ‖v₁‖ * exp (β * I)) (e₂ : v₂ = ‖v₂‖ * exp (β * I)) (e : v₃ = ‖v₃‖ * exp (β₃ * I))
-    (s₁ : ∀ z ∈ range c₁, z ≠ a → 0 < ((z - a) / v₁).im)
-    (s₂ : ∀ z ∈ range c₂, z ≠ a → ((z - a) / v₂).im < 0)
+    (s₁ : ∃ ρ₁ > 0, ∀ z ∈ range c₁, z ≠ a → ‖z - a‖ < ρ₁ → 0 < ((z - a) / v₁).im)
+    (s₂ : ∃ ρ₂ > 0, ∀ z ∈ range c₂, z ≠ a → ‖z - a‖ < ρ₂ → ((z - a) / v₂).im < 0)
     (o1 : β < β₃) (o2 : β₃ < β + 2 * Real.pi) :
     (∃ r > 0, ∀ t ∈ Ioo 0 r, polar a t β ∈ outside (range c₁ ∪ range c₂)) ∧
       (∀ φ ∈ Ioo β β₃, ∃ r > 0, ∀ t ∈ Ioo 0 r, polar a t φ ∈ inside (range c₁ ∪ range c)) ∧
