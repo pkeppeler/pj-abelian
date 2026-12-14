@@ -53,6 +53,28 @@ import L36StepD
 #print axioms L36.SeamGraph.Yh_mono
 #print axioms L36.SeamGraph.seamF_lipschitz
 #print axioms L36.SeamGraph.seamInput_fields
+-- C3 exact seam moments (L10 NOTES 2.0)
+#print axioms L36.Moments.box
+#print axioms L36.Moments.minimal
+#print axioms L36.Moments.maximal
+#print axioms L36.Moments.mono_le
+#print axioms L36.Moments.prof_pt
+#print axioms L36.Moments.prof_mono
+#print axioms L36.Moments.prof_bracket
+#print axioms L36.Moments.F1_add
+#print axioms L36.Moments.integral_prof
+#print axioms L36.Moments.F2_add
+#print axioms L36.Moments.integral_prof_sq
+#print axioms L36.SeamMoments.splitOK_X
+#print axioms L36.SeamMoments.splitOK_Y
+#print axioms L36.SeamMoments.hadd_X
+#print axioms L36.SeamMoments.hadd_Y
+#print axioms L36.SeamMoments.hadd2_X_gen
+#print axioms L36.SeamMoments.hadd2_Y_gen
+#print axioms L36.SeamMoments.moment1_X
+#print axioms L36.SeamMoments.moment1_Y
+#print axioms L36.SeamMoments.moment2_X
+#print axioms L36.SeamMoments.moment2_Y
 -- L8 port (lines/L8/SandpileL8 at v4.21, re-checked at this pin; names and statements unchanged)
 -- Algebra
 #print axioms SandpileL8.tau_existsUnique

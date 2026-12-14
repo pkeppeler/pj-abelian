@@ -83,6 +83,30 @@ Consequence for L33: `SeamInput root Fl` (L33's tag (a), source L10 Theorem 1) h
 function is `seamF t root`; it no longer needs to be an input. The statement is about L33's own `St`/`gNode`/`S`/`Sb`/
 `seamRect`/`graphOn`, imported, not restated.
 
+### Layer C: exact seam moments (L10 NOTES 2.0)
+
+`L36StepD/Moments.lean` (generic), `L36StepD/SeamMoments.lean` (instantiated). L8's `Construction.lean` takes the
+unit-interval moments as the *definition* of the construction's integrals and says "The Riemann-sum limit is not
+[proved]". This closes that: the limit profile is defined and its moments are proved.
+
+Generic setting: a node `(c, ℓ, x, d, r)` (left end of the parameter interval, length, left value, increment, ratio);
+mediant split `[a, m] = (c, ℓ r/(1+r), x, σ(r) d, 1 + r)`, `[m, b] = (c + ℓ r/(1+r), ℓ/(1+r), x + σ(r) d,
+(1 - σ(r)) d, r/(1+r))` (lengths from `|[a, m]| = 1/(k_a k_m)`); `SplitOK σ κ`: `κ < 1`, `0 < σ r ≤ κ`, `1 - σ r ≤ κ`.
+
+| item | Lean | status |
+|---|---|---|
+| the profile, defined | `prof σ root c := sSup {x(P) : P a node endpoint, c(P) ≤ c}` | def |
+| it passes through every Farey endpoint, is monotone, and is bracketed on every node | `prof_pt`, `prof_mono`, `prof_bracket`; order of the endpoint data `mono_le` (with `minimal`, `maximal`, `box`) | **proved** |
+| mean of a node | `integral_prof`: `∫_c^{c+ℓ} prof = ℓ (x + θ(r) d)` given `0 ≤ θ ≤ 1` and the additivity identity `hadd` | **proved** |
+| second moment of a node | `integral_prof_sq`: `∫ prof² = ℓ ((x + θ d)² + v(r) d²)` given `x_root ≥ 0`, `0 ≤ v ≤ θ(1-θ)`, `hadd`, `hadd2` | **proved** |
+| X, Y means (any `t > 1`) | `moment1_X`, `moment1_Y` with L8's `sX`, `sY`, `thX`, `thY`; identities `hadd_X`, `hadd_Y` | **proved** |
+| X, Y second moments (at tau) | `moment2_X`, `moment2_Y` with `vX`, `vY`; the additivity defect is `r t (t+1) p(t) / (2 (r+t)² K²)` (`hadd2_X_gen`, `hadd2_Y_gen`, exact for every `t > 1`), zero at tau (`tau_root'`); `vX ≤ thX(1-thX)` needs `t² ≤ 2t + 1` (true at tau) | **proved** |
+
+Proof: the closed forms `F1`, `F2` are additive under the split (`F1_add`, `F2_add`); the integral is additive
+(adjacent intervals); both lie in `[ℓ x, ℓ (x+d)]` (resp. `[ℓ x², ℓ (x+d)²]`), so the error of a node is at most
+`ℓ d` (resp. `2 M ℓ d`); by induction it is at most `κ^k` times that for every `k`, hence 0. This is NOTES' Riemann
+sum argument with the error carried node by node.
+
 ### Layer C: the L8 construction algebra, re-checked at this pin
 
 `L36StepD/L8/*.lean` are lines/L8/SandpileL8/{Algebra, Seam, Tree, SeamCurve, Contact, ContactY, Lambda, Construction,
