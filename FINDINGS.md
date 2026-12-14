@@ -4,6 +4,17 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 01:11Z (L32 af457f5): the 7801 tangency failures are a real boundary layer
+
+- **Both failing patches are tangency points of two packing circles** (id 936: circles 84 and 204; id 916: circles 24 and 184; det = c1 + c2).
+- **Local least solve, pre-registered in 142ef00 before running:** with the true U* outside the patch, it equals U* on every owned cell. That outcome is forced by theory, so it is only a consistency check. The discriminating evidence:
+  - the mismatching cells have residues that never occur at deep cells;
+  - with the periodic best-phase solution u'' outside, the same solve returns u'' exactly;
+  - U* - u'' = +1 on 3 and 16 cells, all within 2 cells of the patch edge, and 0 elsewhere.
+  - Gates: 3/3 controls; the Lap <= 2 mutant changes thousands of cells.
+- **Verdict:** the surroundings raise those edge cells by 1 relative to the periodic least solution. So the obstacle construction's tangency claim (T), as stated, fails for these 2 patches at 7801: the periodic construction does not determine patch-edge cells at these tangency points.
+- **|P| = 2 phase choice (side test pre-registered in 63be871, results 41 s later in af457f5):** the side of the mirror line does NOT select the phase (H_pos refuted at 3001). The majority-class rule holds out at 4800 and 7801, with both sides present and no ties. Why the majority class is the realized one is open.
+
 ## 2026-12-14 01:04Z (L32 f7c589c, L31 0377659, L23 64f9ab7 + caf15a8, R27 9a8c8c9; reruns rr86-rr92, rr121, rr123)
 
 - **L32's obstacle construction FAILS its tangency test at W = 7801 on 2 of 102 patches.**
