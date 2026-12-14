@@ -15,11 +15,19 @@ on:
   schedule:
     - cron: "41 4 * * 1"   # Mondays 04:41 UTC
   push:
+    # Only the integration branch and L8's own branch: other line branches pick up these files when they
+    # merge the integration branch, and must not each start a build.
+    branches: ["claude/sleepy-newton-ik980m", "claude/line-L8-lean"]
     paths: ["lines/L8/TrellisBridge/**", ".github/workflows/lean-trellis.yml", ".github/scripts/lean_axiom_check.sh"]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# A newer push to the same branch supersedes a running check.
+concurrency:
+  group: lean-trellis-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   TRELLIS_PIN: 45094b210503f117502dec51caf737e96da221f8
