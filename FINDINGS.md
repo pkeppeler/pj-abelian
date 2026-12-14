@@ -4,6 +4,25 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 20:45Z (L34 40a487f; L37 fc26afb; L35 b872f84; L36 eecdcbf; R32 started)
+
+- **L34 stage-2 pre-registration** for the table extension 4301..4800 (committed 20:44:20Z, merged at 80f7370
+  before any stage-2 output was opened). It predicts four things, trained on 200..3800 only: H1, a sum rule;
+  H2, c errors at least 5x fewer than L16's rule P1; H3, a spectral line at f = 0.291102; H4, the step alphabet
+  of b. Exact side facts (checked twice on 1..3800): R = T(c+1) - pdef and MY = T(b) - ydef, with
+  R + MY = g(xc). On 200..3800, the increment of 2 in c occurs exactly where b drops by 2, only at W = 3119.
+- **L37 fc26afb:** LPS GAFA Prop. 2.8 is proved in Lean with no named inputs, both halves (sub via -u). Not
+  merged yet (waiting on CI).
+- **L35 b872f84:** definitions landed: Gamma3 on all of Mat2, hess, IsViscSuper/Sub/Sol, un, Hn, rect. Positive
+  non-vacuity witnesses are proved; negative ones are requested. The Step A port is in, with statements
+  unchanged. CI workflow lean-l35.yml at dc4fa86, with pins for viscosity_solns and Aleksandrov and the guarded
+  patch step.
+- **L36 eecdcbf:** A1, A2 (Lemma R), A3 (from TauCeti's Eilenberg) and A5 are proved. 12 L8 construction files
+  are re-checked at the pin and become the shared SandpileL8 port. CI workflow lean-l36.yml at cebe058.
+- One Gamma3 across L35-L37 (L35's, canonical), with bridge lemmas from L37's symmetric-only form.
+- **R32 started** (session_01Vp5YgY8KE7iPeh7Zsu8cGC): statement faithfulness and non-vacuity of these
+  definitions, the vst statements relied on, AnnalsThm12 vs Trellis, and the port diffs.
+
 ## 2026-12-14 20:44Z (orchestrator rerun rr148): L31 piece-level test reproduced
 
 - piecerefute.py and piecerefute_extra.py, rerun from a clean copy of 2d1a475: both logs IDENTICAL (5 min).
