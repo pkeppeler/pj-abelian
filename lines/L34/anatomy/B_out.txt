@@ -1,0 +1,58 @@
+E: 174 of 3601 (0.0483); errors c - P1: {1: 127, -1: 47}; by parity (even,odd): +1 64,63  -1 23,24
+signed P1 phase x of the exceptions: err=+1 in [-0.1375, -0.0011] (before the P1 step), err=-1 in [0.0000, 0.1064] (after it); |x| quantiles 50/90/100%: 0.032 0.080 0.137
+band -0.14 <= x < 0.11 holds 899 widths (0.250) and all 174 exceptions; exception rate inside 0.194
+exception rate by x (bins of 0.02, both parities):
+   [-0.14,-0.12):   2/ 72 = 0.03
+   [-0.12,-0.10):   4/ 72 = 0.06
+   [-0.10,-0.08):   9/ 72 = 0.12
+   [-0.08,-0.06):  22/ 72 = 0.31
+   [-0.06,-0.04):  22/ 71 = 0.31
+   [-0.04,-0.02):  30/ 72 = 0.42
+   [-0.02,+0.00):  38/ 73 = 0.52
+   [+0.00,+0.02):  18/ 72 = 0.25
+   [+0.02,+0.04):  15/ 70 = 0.21
+   [+0.04,+0.06):   7/ 72 = 0.10
+   [+0.06,+0.08):   5/ 74 = 0.07
+   [+0.08,+0.10):   1/ 72 = 0.01
+   [+0.10,+0.12):   1/ 71 = 0.01
+parity 0 err +1: n 64; delta in [-0.199,-0.069]; phi in [0.069,0.199]; psi circular hist (5 bins) [19, 11, 2, 9, 23]; ydef>0 share 0.39; (R-T(c))/(c+1) in [0.006,0.137]; Sigma-mean in [-0.305,0.137] mean -0.044
+parity 0 err -1: n 23; delta in [-1.277,-1.200]; phi in [0.200,0.277]; psi circular hist (5 bins) [4, 12, 6, 0, 1]; ydef>0 share 0.57; (R-T(c))/(c+1) in [0.680,1.000]; Sigma-mean in [-0.746,0.502] mean +0.175
+parity 1 err +1: n 63; delta in [-0.009,0.127]; phi in [0.001,0.999]; psi circular hist (5 bins) [5, 1, 20, 21, 16]; ydef>0 share 0.46; (R-T(c))/(c+1) in [0.001,0.120]; Sigma-mean in [-0.279,0.188] mean -0.053
+parity 1 err -1: n 24; delta in [-1.116,-1.010]; phi in [0.010,0.116]; psi circular hist (5 bins) [10, 3, 1, 1, 9]; ydef>0 share 0.50; (R-T(c))/(c+1) in [0.673,1.000]; Sigma-mean in [-0.705,0.555] mean +0.270
+gaps between consecutive exceptions: min 1, median 16, mean 20.8, max 110; most common: [(22, 33), (15, 17), (13, 17), (7, 16), (9, 16), (6, 14), (28, 8), (16, 8)]
+consecutive widths both in E: [(1596, 1597), (3118, 3119)] ; runs of length >= 3: none
+   for comparison, the pure rotation set {-0.035 <= x < 0.0135} (176 widths) has most common gaps [(22, 110), (15, 33), (7, 16), (35, 16)]
+   exceptions per 400 widths (+1/-1): 9/11 10/6 10/3 13/4 19/4 14/4 16/5 19/8 17/2
+exception rate by class: ydef=0: 0.0640 (95/1485); ydef>0: 0.0373 (79/2116)
+   inside the band: ydef=0: 0.235; ydef>0: 0.160
+margin rules (fl = (R - T(c))/(c+1)):
+   fl <= 0.05: 173 widths, contains 84/127 of the +1 exceptions; precision 0.486
+   fl <= 0.1: 350 widths, contains 116/127 of the +1 exceptions; precision 0.331
+   fl <= 0.14: 514 widths, contains 127/127 of the +1 exceptions; precision 0.247
+   fl >= 0.7 (pdef within 0.023(c+1) of its minimum b, or pdef = 0): 168 widths, contains 40/47 of the -1 exceptions; precision 0.238
+   fl >= 0.68 (pdef within 0.043(c+1) of its minimum b, or pdef = 0): 319 widths, contains 46/47 of the -1 exceptions; precision 0.144
+   fl >= 0.673 (pdef within 0.050(c+1) of its minimum b, or pdef = 0): 354 widths, contains 46/47 of the -1 exceptions; precision 0.130
+exact criterion err = +1 iff x' + l > 1, -1 iff x' + l <= 0 (x' = {hL - a}, l = s - 1/2 + a): mismatches with err: 10
+   l = s - 1/2 + a: even mean -0.071 sd 0.102, odd mean -0.073 sd 0.102
+inside the band, Sigma - parity mean (eta), by x sign and outcome:
+   x<0, P1 right (c not yet stepped): n 377 eta mean +0.144 sd 0.160 range [-0.990,0.507]
+   x<0, err +1 (stepped early): n 127 eta mean -0.049 sd 0.117 range [-0.305,0.188]
+   x>=0, P1 right (stepped): n 348 eta mean +0.040 sd 0.162 range [-0.398,0.474]
+   x>=0, err -1 (late): n 47 eta mean +0.223 sd 0.351 range [-0.746,0.555]
+   best linear cut on (x, eta) for x<0: misclassified 5 of 504 (exceptions there: 127);  rule: exception iff eta - (+2.75)x <= +0.217
+   best linear cut on (x, eta) for x>=0: misclassified 6 of 395 (exceptions there: 47);  rule: exception iff eta - (+2.50)x > +0.218
+
+L31 (W 200..2964): 2765 widths, 127 exceptions
+   L31 status skipped: 989 widths, 34 exceptions (rate 0.0344); in band: 250 widths, exception rate 0.136
+   L31 status pinned: 1110 widths, 16 exceptions (rate 0.0144); in band: 123 widths, exception rate 0.130
+   L31 status sep_right: 497 widths, 76 exceptions (rate 0.1529); in band: 262 widths, exception rate 0.290
+   L31 status undecided: 169 widths, 1 exceptions (rate 0.0059); in band: 55 widths, exception rate 0.018
+   tested 1776: exceptions 93; undecided holds 1 of them; share of undecided that are exceptions 0.006; share of tested exceptions that are undecided 0.011
+   c-ambiguous at the top step (666): |x| median 0.122; share inside the band 0.476; of band widths tested, share ambiguous 0.720 vs outside band 0.261
+   c = 2W + 2 a1 + b1 with the table's P1 cell: holds in 2390 of 2697 widths with a P1 cell; among exceptions with a P1 cell: 80 of 121; no P1 tangent cell: 68 widths, of which exceptions 6
+   P1_a: slope -0.497682; residual (rows) in band, x<0: err+1 mean +0.102 sd 0.265 (n 84) vs right -0.158 sd 0.306 (n 293); x>=0: err-1 -0.255 sd 0.323 (n 37) vs right +0.137 sd 0.280 (n 252)
+   P1_b: slope -0.323246; residual (rows) in band, x<0: err+1 mean +0.488 sd 1.180 (n 84) vs right -0.197 sd 0.709 (n 293); x>=0: err-1 -0.115 sd 0.665 (n 37) vs right +0.348 sd 1.082 (n 252)
+   Y1_a: slope -0.291132; residual (rows) in band, x<0: err+1 mean -0.103 sd 0.763 (n 86) vs right -0.063 sd 0.951 (n 277); x>=0: err-1 -0.249 sd 1.165 (n 34) vs right -0.109 sd 0.849 (n 261)
+   Y1_b: slope -0.474718; residual (rows) in band, x<0: err+1 mean +0.039 sd 0.282 (n 86) vs right -0.083 sd 0.323 (n 277); x>=0: err-1 -0.212 sd 0.390 (n 34) vs right -0.054 sd 0.337 (n 261)
+   P2_a: slope -0.254789; residual (rows) in band, x<0: err+1 mean +0.054 sd 0.315 (n 83) vs right -0.083 sd 0.340 (n 287); x>=0: err-1 -0.230 sd 0.353 (n 36) vs right +0.026 sd 0.315 (n 247)
+   Y2_a: slope -0.156932; residual (rows) in band, x<0: err+1 mean +0.135 sd 0.833 (n 83) vs right +0.044 sd 0.865 (n 270); x>=0: err-1 -0.181 sd 0.869 (n 30) vs right -0.034 sd 0.759 (n 251)
