@@ -121,3 +121,28 @@ Every library request runs the checklist below, in this order, unless the reques
 - Give a direct link and, for code, the pinned commit, toolchain and license.
 - Do not build or run downloaded code; read and grep it only.
 - Flag anything outside the session's GitHub scope as "metadata only".
+
+### 2.9 Constants: search every equivalent form (lesson from Sportiello 2015, added 2026-12-14)
+
+Our cubic was announced by Sportiello in 2015 as "the only real root of x(x+1/2)(x+1)=1" (0.58315637…). We searched only τ = 1.7148059 and 2h = 1.3627941, so we missed that it is the same number field (d = 1/τ). For every constant the project treats as its own, search **all** of the following before claiming novelty:
+
+- **Numeric transforms:** the value itself, its reciprocal, 1 − x, x/2 and 2x, 1/(1 − x). Use 6–8 significant digits, and also 10+ digit OEIS sequence form.
+- **Polynomial forms:** the minimal polynomial in every normalisation (monic, primitive integer, reversed / reciprocal polynomial, substitutions x → 1/x, 1 − x, 2x), written both as an expanded polynomial and as a product such as x(x+½)(x+1) = 1.
+- **The field discriminant** (here −431; note the 2015 abstract prints −413).
+- **Related constants of the same field.** Current list:
+  - d = 0.5831563737, with 2d³ + 3d² + d − 2;
+  - s = 1 − d = 0.4168436263;
+  - τ = 1/d = 1.7148059167, with 2t³ − t² − 3t − 2;
+  - λ = 0.5199592250, with 7λ³ − 10λ² + 11λ − 4;
+  - 2h = 1.3627941399, with 13x³ + 23x² − 21x − 47;
+  - x\* = h = 0.6813970699;
+  - X = 0.1889392312;
+  - μ = 0.1768232388.
+- **Venues:**
+  - arXiv full text (via web search and Google Scholar), plus arXiv author listings of the known players;
+  - GitHub code search (polynomial strings; bare decimals are swamped by data files, so pair them with a keyword);
+  - OEIS (`oeis.org/search?q=d,i,g,i,t,s`);
+  - HAL (`api.archives-ouvertes.fr`);
+  - MathOverflow;
+  - conference abstract archives (ICERM, Oberwolfach, BIRS) and talk pages of known players.
+- **Record what was searched**, as in §2.8.

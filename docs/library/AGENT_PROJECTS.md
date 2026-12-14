@@ -98,3 +98,75 @@ The columns are what each project computed or proved, its largest size, constant
   - the Lean Zulip and MathOverflow;
   - the 2015 talk video content.
 - **Not checked:** whether Kalinin's PDF is the same as the rejected arXiv submission, and whether he has posted elsewhere (journal, HAL).
+
+## 4. Follow-up (2026-12-14): equivalent-form search, Sportiello, Kalinin
+
+### 4.1 Constants searched (all forms: `PROTOCOL.md` §2.9)
+
+The relations were checked numerically. λ satisfies 7λ³ − 10λ² + 11λ − 4 = 0 to machine precision, and 2h satisfies 13x³ + 23x² − 21x − 47 = 0 to 1e−14.
+
+| constant | value | OEIS (10-digit seq.) | GitHub code search | other |
+|---|---|---|---|---|
+| d (Sportiello) | 0.583156373698 | **no results** | `"0.5831563"` 1512, `"0.583156"` 23104 hits, all unrelated data files (sampled) | **ICERM 2015 abstract**; Kalinin 2026 (HAL); Kaiser 2612.11003 cites the value only as "announced" |
+| s = 1 − d | 0.416843626301 | no results | `"0.4168436"` 1878, unrelated (sampled) | Kalinin 2026; rooikappie (as fit 0.416842); errata/souldeux/sen-ltd (≈ 0.417) |
+| τ = 1/d | 1.714805916734 | no results | `"1.7148059"` 604, `"1.714805"` 880, unrelated | none outside this repo |
+| λ | 0.519959225037 | no results | `"0.5199592"` 960, unrelated | rooikappie (window [0.51993, 0.519996]) |
+| x\* = h | 0.681397069933 | no results | `"0.6813970"` 383, `"0.681397"` 8600, unrelated | rooikappie (measured 0.68142 ± 1e−4; fit 0.681392) |
+| 2h | 1.362794139866 | no results | `"1.3627941"` 806, `"1.362794"` 9744, unrelated | none |
+| X | 0.188939231201 | no results | `"0.1889392"` 1876, unrelated | rooikappie relation x\*² + X² = ½ (no value) |
+| μ | 0.176823238819 | no results | `"0.1768232"` 771, unrelated | rooikappie μ ≈ 0.1764–0.1765 measured |
+
+**Polynomial strings** (GitHub code search):
+- `"2d^3+3d^2+d-2"`, `"2*d^3+3*d^2+d-2"`, `"2d^3 + 3d^2 + d - 2"`, `"x(x+1/2)(x+1)"`, `"y^3+3y^2+2y-8"`: 0 hits.
+- `"x(x + 1/2)(x + 1)"`: 1 hit (a fuzz-test JSON, unrelated).
+- `"2t^3-t^2-3t-2"`: only this repo, plus gabibertero/AM2, a calculus exercise where the polynomial is an integrand (coincidence, checked).
+- `"13x^3+23x^2"` and `"7l^3-10l^2"`: only this repo.
+- `sandpile 431 discriminant`: unrelated (SageMath bibliographies).
+
+**Web search:**
+- `"0.58315637" OR "0.4168436" OR "x(x+1/2)(x+1)=1" sandpile` returned nothing relevant.
+- MathOverflow `sandpile identity central square limit shape`: no MO thread.
+
+**Not reached:**
+- Google Scholar directly (only via the web search tool);
+- arXiv full-text search (no endpoint; arXiv listings used instead);
+- the ICERM video content. The ICERM w3 page lists the talk with a "Play" link only, with no slides; the video is not machine-readable here.
+
+### 4.2 Sportiello, 2015–2026
+
+- **ICERM w3 programme page** ([icerm.brown.edu/programs/sp-s15/w3](https://icerm.brown.edu/programs/sp-s15/w3)): lists "The limit shape of the Abelian Sandpile identity, Andrea Sportiello, April 14, 2015" with a video link. No slides are posted. Verified.
+- **Helsinki talk abstract** (mathstat.helsinki.fi/mathphys/sokal/abstracts/sportiello.html): **blocked** (503, upstream timeout), as in earlier rounds. rooikappie's notes quote it as saying the shape "was an open problem for decades" and that the talk presents its solution (second-hand).
+- **arXiv, all of Sportiello's 44 listed papers, 2003–2026:**
+  - The sandpile items are 0809.3416 (CPS 2008), 1002.3974, 1112.3491, 1207.5769, 1207.6074, 1508.06107 (CPS 2015, square-triangle tilings) and 2406.16418 (2024, polyominoes from boundary avalanches).
+  - **None** gives the limit shape, the patch coordinates, or rectangles/strips. Greps of 1508.06107 and 2406.16418 for identity, limit shape, rectang, strip, 0.583 and cubic found nothing relevant.
+  - CPS 2008 ref [13], "Pseudo-propagators and other geometric structures in the Abelian Sandpile, in preparation", never appeared on arXiv.
+- **Who cites the 2015 talk** (verified from local texts):
+  - Pegden–Smart 1708.09432 [17]: "The ansatz of Sportiello [17] can be used to adapt these methods to the square with cutoff 3, which yields the continuum limit of the sandpile identity on the square". Also §1: confirming "Sportiello's ansatz for the case where the cutoff is 3".
+  - Lang–Shkolnikov 1806.10823 [16].
+  - Kaiser 2612.11003 [Spo15].
+  - Kalinin 2026 [6].
+  - Levine's apollonian slides: "Sportiello 2015+".
+- **Patch-vertex coordinates of the square limit shape:** not found in any written source. Only the abstract's claim that they lie in the cubic field.
+- **Rectangles or strips by Sportiello or coauthors:** not found.
+
+### 4.3 Kalinin
+
+- **HAL:** [hal-05902751v1](https://hal.science/hal-05902751v1), "The limiting central square of the sandpile identity". Submitted 2026-12-13 05:58 UTC; domain math.CO; version 1; abstract identical to the PDF in his GitHub site. Verified via the HAL API.
+- **arXiv:** no version. The author query `au:Kalinin AND all:sandpile` lists his sandpile papers to 2611.38060 and 2611.38299, but not this one, consistent with the blog's report of moderator rejection.
+- **Journal:** none found.
+- **Related new papers by Kalinin** (arXiv API, verified):
+  - [2611.38060](https://arxiv.org/abs/2611.38060), "Straight boundary segments in the limiting shapes of Abelian sandpiles" (single source, h ≤ 2; the boundary has straight segments at the axis extremes).
+  - [2611.38299](https://arxiv.org/abs/2611.38299), Serrano–Shkolnikov–Varypaev–Kalinin–Lupercio, Monge–Ampère field.
+  - [2609.10625](https://arxiv.org/abs/2609.10625), 2-adic order of the all-ones class on the square.
+  - None treats the identity on rectangles.
+- **Rectangles or strips:**
+  - Blog repo `_posts/` (20 posts): the only sandpile posts are 2025-03-27-sand, 2026-09-01-gtiit-workshop and 2026-12-10. The only "rectangle" hit is an unrelated Aztec-diamond talk title.
+  - The manuscript grep, as before: no rectangle or strip.
+  - **Kalinin does not treat rectangles or strips.**
+
+**Paste line (update for RELATED_EFFORTS):** Kalinin manuscript is also on HAL, hal-05902751v1 (2026-12-13), not on arXiv. Kalinin's 2611.38060 (straight boundary segments, single source) is a related new paper.
+
+**Net effect on the novelty question:**
+- No written source anywhere has the rectangle / half-strip cap h = x\* in closed form, or its polynomial 13x³ + 23x² − 21x − 47 (for 2h).
+- The only numerical value is rooikappie's measurement.
+- Sportiello's abstract claims explicit coordinates for the **square** only.
