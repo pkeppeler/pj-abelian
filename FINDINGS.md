@@ -4,6 +4,20 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 15:37Z (L29 1806666, merged): 7801 seed diagnostic; P1 holds, P2 fails; the piece rule degrades faster than W
+- Pre-peel wrong cells: 694,135 at 7801 (3.0% of the quarter) against 42,358 at 4800 (0.49%). Max excess +38
+  against +11. Seeds: 10,487 against 1,432.
+- P2 FAILED: only 33.5% of seeds are within 32 cells of a true a+b=2 (tangency) patch. 80% was required; it was
+  89% at 4800. Seeds are still about 10x enriched there, but tangency patches no longer explain the error.
+- Seed causes, 4800 -> 7801: web 85% -> 64%, domain leak 14% -> 24%, missing version 1.6% -> 11%.
+- Whole continuum pieces go wrong with zero seeds inside them, because errors propagate. Examples:
+  (5/3, 3/8, -1/2) on 55,202 of 55,208 cells; (26/25, 1, -4/5) on 18,602 of 18,608.
+- Framing sent to L29: the exact grid determines c(W). So "exact grid from equations alone" is at least as hard
+  as exact c(W), which carries one global-minimality integer per level (L30 sec. 13; L31 2.4c, proved). Realistic
+  targets are a reduction (grid = equations + a short integer list per level) or a pre-registered finite-W piece
+  law. Otherwise pause with a dated status.
+- My rerun of the 7801 diagnostic from a clean copy is running (rr135).
+
 ## 2026-12-14 15:32Z (orchestrator): my mistake; route (c) withdrawn
 - I sent L30 to the Pegden-Smart Thm 22 route without re-reading L16 NOTES 4.5 (50d3096). That note had
   already worked the route out, and L30's brief says not to retry it. L30 refused and pointed this out.
