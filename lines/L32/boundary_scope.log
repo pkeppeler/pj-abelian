@@ -39,3 +39,25 @@ W=4800 U* from lines/L1/data/w4800_h7200.q.2bit.xz
   W=4800 tangency id=522 A=(2/3,4/3,-3/2) cells=577 deep=294 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
 W=4800 tangency: 38 patches; constructible 38; U*-u'' != 0 somewhere: 0; only at dist 1: 0; at dist >= 2: 0; identical: 38; not constructible / too thin: 0 / 0
   W=4800 circle id=4 A=(2,1/4,-1/2) cells=290405 deep=281254 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=9 A=(7/4,1/3,-1/2) cells=102820 deep=96868 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=11 A=(2,1/9,-2/3) cells=76951 deep=72264 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=12 A=(2,1/9,-1/3) cells=76951 deep=72264 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=14 A=(2,1/4,-3/2) cells=60386 deep=56297 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=16 A=(5/4,1,-1/2) cells=51052 deep=46642 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=18 A=(5/4,1,-1/2) cells=46779 deep=42940 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=17 A=(5/4,1,-1/2) cells=46320 deep=42722 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=19 A=(10/9,1,-2/3) cells=36721 deep=34015 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=4800 circle id=20 A=(10/9,1,-1/3) cells=34650 deep=32141 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+W=4800 circle: 10 patches; constructible 10; U*-u'' != 0 somewhere: 0; only at dist 1: 0; at dist >= 2: 0; identical: 10; not constructible / too thin: 0 / 0
+  (M) W=4800 id=338 shifted by (1,0): not constructible -> True
+  (M) W=4800 id=317 shifted by (1,0): not constructible -> True
+  (M) W=4800 id=387 shifted by (1,0): not constructible -> True
+  (M) W=4800 id=410 shifted by (1,0): not constructible -> True
+  (M) W=4800 id=363 shifted by (1,0): not constructible -> True
+W=7801 U* from lines/L1/data/w7801_h11702.q.2bit.xz
+  W=7801 tangency id=668 A=(37/40,43/40,-29/40) cells=4725 deep=3197 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=662 A=(1,1,-7/11) cells=3880 deep=2292 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=500 A=(19/18,17/18,-13/18) cells=3847 deep=2707 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=446 A=(177/101,25/101,-48/101) cells=3607 deep=1765 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=548 A=(17/18,19/18,-13/18) cells=3249 deep=2224 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
+  W=7801 tangency id=498 A=(19/18,17/18,-5/18) cells=3243 deep=2224 Lap-mismatch(dist>=2)=0 | U*-u'' != 0 on 0 cells, (dist,sign): [], max 0
