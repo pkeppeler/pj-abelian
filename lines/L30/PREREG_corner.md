@@ -32,3 +32,9 @@ Predictions (committed before the fits are run):
   with an O(1) correction. Stopped.** The corner mismatch is a continuum-size mode (about 1e-4 L^2 on the 0.1 L box)
   that a fixed quadratic cannot absorb. It is the anisotropic Y mode of L9 (mu/lam per level), which shrinks only
   geometrically in depth, not to O(1) at any fixed relative scale.
+
+## Disclosure: what was computed before the pre-registration commit 525a529
+* P1 (the quadratic fit) had not been run before 525a529.
+* P2's quantity was already known. WINDOW.md sec. 4.1 (commit 66d12b8) reports max |D| on the rho = 0.1 box along this
+  same chain: about 1e-4 L'^2. So P2 was not a genuine prediction. It should be read as a consistency check.
+* I had also seen the sign pattern of D at 400 -> 770 (sec. 4.1: a zero core, then + and - regions across a diagonal).

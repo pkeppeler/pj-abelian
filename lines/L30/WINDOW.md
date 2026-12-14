@@ -532,6 +532,8 @@ What this rules out, and what it does not:
 ## 7. Next steps
 1. Corner pieces (4.1): pre-registered test DONE (PREREG_corner.md). The mismatch is not a fixed quadratic plus O(1):
    the fit residual on the 0.1 L box grows from 2.2 to 68 along the chain. Route stopped.
+   Disclosure: the quadratic fit (P1) was not run before the pre-registration; P2's max|D| had already been
+   reported in sec. 4.1, so P2 was not a real prediction.
 2. Min-of-pieces upper barrier at a certified W with true piece data (L29's piece generator, or a half-strip
    segmentation): resolve pieces above a relative size, fill smaller gaps by min of parents, find where gluing fails.
 3. The seam at S(0): extract the discrete seam pieces near (xc, beta L) across W (with L31) and test whether a
