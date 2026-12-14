@@ -144,8 +144,11 @@ theorem odometer_unique_affine (C : BandCircle)
     (hc₂ : ∀ v, v ∈ TilingLattice C → ∃ a : GaussianInt,
       Matrix.mulVec (CircleMatrix C) ![(v.re : ℝ), (v.im : ℝ)] = ![(a.re : ℝ), (a.im : ℝ)] ∧
       ∀ x, g₂ (x + v) = g₂ x + x.re * a.re + x.im * a.im + g₂ v) :
-    ∃ (u a : GaussianInt) (c : ℤ), ∀ x, g₁ x = g₂ (x - u) + a.re * x.re + a.im * x.im + c := by
-  obtain ⟨u, ⟨-, -, a, b, hdomu, hval⟩, -⟩ :=
+    ∃ (u a : GaussianInt) (c : ℤ),
+      T₁.cells = (TileTranslation T₂ u).cells ∧
+      (T₁.cells = ∅ → T₁.anchor = (TileTranslation T₂ u).anchor) ∧
+      ∀ x, g₁ x = g₂ (x - u) + a.re * x.re + a.im * x.im + c := by
+  obtain ⟨u, ⟨hcellu, hanchu, a, b, hdomu, hval⟩, -⟩ :=
     TileOdometerTranslationUniqueness C.1.1 T₁ T₂ h₁ h₂ C.2 hodo₁ hodo₂
   set g' : IntegerLatticeFunction := fun x => g₂ (x - u) + a.re * x.re + a.im * x.im with hg'
   have hext' : GlobalOdometerExtends g' h₁ := by
@@ -163,7 +166,7 @@ theorem odometer_unique_affine (C : BandCircle)
     ring
   obtain ⟨c, hc⟩ := extension_unique C T₁ h₁ g₁ g' hdom₁ (covers_of_tiling C T₁ htile₁)
     hext₁ hext' hc₁ hcw
-  exact ⟨u, a, c, fun x => by rw [hc x]⟩
+  exact ⟨u, a, c, hcellu, hanchu, fun x => by rw [hc x]⟩
 
 /-- Affine terms and translations do not change the Laplacian. -/
 lemma lap_translate_affine (g : IntegerLatticeFunction) (u a : GaussianInt) (c : ℤ) (x : GaussianInt) :
@@ -186,17 +189,18 @@ theorem lap_eq_canonical (C : BandCircle)
     (hext₁ : GlobalOdometerExtends g₁ h₁) (hc₁ : WeakCocycle C g₁) :
     ∃ (T : ProtoTile) (h : PartialOdometer) (g : IntegerLatticeFunction) (u : GaussianInt),
       BandPrototile C.1.1 T ∧ TileOdometer C.1.1 T h ∧ GlobalOdometerExtends g h ∧
+      T₁.cells = (TileTranslation T u).cells ∧
       (∀ x, FourNeighborLaplacian g₁ x = FourNeighborLaplacian g (x - u)) ∧
       ∀ x, (∃ v, v ∈ TilingLattice C ∧
           x - u ∈ BoundaryFootprintVertices (TileTranslation T v)) →
         FourNeighborLaplacian g₁ x = 1 := by
   obtain ⟨T, h, g, hT, hodo, hext, hcoc, -⟩ := BandPeriodicOdometer C
-  obtain ⟨u, a, c, hu⟩ := odometer_unique_affine C T₁ T h₁ h g₁ g hodo₁ hodo hdom₁ htile₁
+  obtain ⟨u, a, c, hcellu, -, hu⟩ := odometer_unique_affine C T₁ T h₁ h g₁ g hodo₁ hodo hdom₁ htile₁
     hext₁ hext hc₁ hcoc
   have hfun : g₁ = fun y => g (y - u) + a.re * y.re + a.im * y.im + c := funext hu
   have hlap : ∀ x, FourNeighborLaplacian g₁ x = FourNeighborLaplacian g (x - u) := by
     intro x; rw [hfun]; exact lap_translate_affine g u a c x
-  refine ⟨T, h, g, u, hT, hodo, hext, hlap, fun x hx => ?_⟩
+  refine ⟨T, h, g, u, hT, hodo, hext, hcellu, hlap, fun x hx => ?_⟩
   rw [hlap]
   exact PeriodicBoundaryWebLaplacian C T h g hT hodo hext hcoc (x - u) hx
 
@@ -212,6 +216,7 @@ theorem lower_bound_transfer (C : BandCircle) (hC : 1 < C.1.1.1)
     (hext₁ : GlobalOdometerExtends g₁ h₁) (hc₁ : WeakCocycle C g₁) :
     ∃ (q : Fin 4 → CircleCoordinates) (T : ProtoTile) (S : Fin 3 → Bool → ProtoTile) (u : GaussianInt),
       ProperBandQuadruple q ∧ q 0 = C.1.1 ∧ BandPrototile (q 0) T ∧
+      T₁.cells = (TileTranslation T u).cells ∧
       (∀ i s, BandSubtileOccurrence q T i s (S i s)) ∧
       (∀ x, x ∈ T.cells ↔ ∃ i s, x ∈ (S i s).cells) ∧
       ∀ x, x ∈ FootprintVertices T → x ∉ BoundaryFootprintVertices T →
@@ -220,7 +225,7 @@ theorem lower_bound_transfer (C : BandCircle) (hC : 1 < C.1.1.1)
           (3 : ℤ) - k - (if GaussianRealPoint x = TileCentroid T then 1 else 0) ≤
             FourNeighborLaplacian g₁ (x + u) := by
   obtain ⟨T, h, g, hT, hodo, hext, hcoc, -⟩ := BandPeriodicOdometer C
-  obtain ⟨u, a, c, hu⟩ := odometer_unique_affine C T₁ T h₁ h g₁ g hodo₁ hodo hdom₁ htile₁
+  obtain ⟨u, a, c, hcellu, -, hu⟩ := odometer_unique_affine C T₁ T h₁ h g₁ g hodo₁ hodo hdom₁ htile₁
     hext₁ hext hc₁ hcoc
   have hfun : g₁ = fun y => g (y - u) + a.re * y.re + a.im * y.im + c := funext hu
   have hlap : ∀ x, FourNeighborLaplacian g₁ (x + u) = FourNeighborLaplacian g x := by
@@ -235,7 +240,7 @@ theorem lower_bound_transfer (C : BandCircle) (hC : 1 < C.1.1.1)
       ⟨TileOdometerBandPrototile _ _ _ (hsub i s), hfoot i s, hcentroid i s⟩
     have hrest : ∀ i s, GlobalOdometerExtends g (hs i s) := fun i s =>
       ⟨cg, fun x hx => by rw [hcg x ((hdom x).2 ⟨i, s, hx⟩), hvalue i s x hx]⟩
-    refine ⟨q, T, S, u, hq, rfl, hU, hS, hcells, fun x hx hxb => ?_⟩
+    refine ⟨q, T, S, u, hq, rfl, hU, hcellu, hS, hcells, fun x hx hxb => ?_⟩
     intro kk hk
     rw [hlap x]
     exact interior_lower_bound q hq T S h hs g hU (TileOdometer.decompose hq hU hsub hcells hfoot hcentroid hdom hvalue hcompat hslope) ⟨cg, hcg⟩ hS hcells hsub hrest

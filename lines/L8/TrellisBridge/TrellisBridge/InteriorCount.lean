@@ -359,6 +359,7 @@ theorem lower_bound_transfer_all (C : BandCircle) (hC : 1 < C.1.1.1)
     (hext₁ : GlobalOdometerExtends g₁ h₁) (hc₁ : WeakCocycle C g₁) :
     ∃ (q : Fin 4 → CircleCoordinates) (T : ProtoTile) (S : Fin 3 → Bool → ProtoTile) (u : GaussianInt),
       ProperBandQuadruple q ∧ q 0 = C.1.1 ∧ BandPrototile (q 0) T ∧
+      T₁.cells = (TileTranslation T u).cells ∧
       (∀ i s, BandSubtileOccurrence q T i s (S i s)) ∧
       (∀ x, x ∈ T.cells ↔ ∃ i s, x ∈ (S i s).cells) ∧
       ∀ x, x ∈ FootprintVertices T → x ∉ BoundaryFootprintVertices T →
@@ -367,7 +368,7 @@ theorem lower_bound_transfer_all (C : BandCircle) (hC : 1 < C.1.1.1)
           (3 : ℤ) - k - (if GaussianRealPoint x = TileCentroid T then 1 else 0) ≤
             FourNeighborLaplacian g₁ (x + u) := by
   obtain ⟨T, h, g, hT, hodo, hext, hcoc, -⟩ := BandPeriodicOdometer C
-  obtain ⟨u, a, c, hu⟩ := odometer_unique_affine C T₁ T h₁ h g₁ g hodo₁ hodo hdom₁ htile₁
+  obtain ⟨u, a, c, hcellu, -, hu⟩ := odometer_unique_affine C T₁ T h₁ h g₁ g hodo₁ hodo hdom₁ htile₁
     hext₁ hext hc₁ hcoc
   have hfun : g₁ = fun y => g (y - u) + a.re * y.re + a.im * y.im + c := funext hu
   have hlap : ∀ x, FourNeighborLaplacian g₁ (x + u) = FourNeighborLaplacian g x := by
@@ -382,7 +383,7 @@ theorem lower_bound_transfer_all (C : BandCircle) (hC : 1 < C.1.1.1)
       ⟨TileOdometerBandPrototile _ _ _ (hsub i s), hfoot i s, hcentroid i s⟩
     have hrest : ∀ i s, GlobalOdometerExtends g (hs i s) := fun i s =>
       ⟨cg, fun x hx => by rw [hcg x ((hdom x).2 ⟨i, s, hx⟩), hvalue i s x hx]⟩
-    refine ⟨q, T, S, u, hq, rfl, hU, hS, hcells, fun x hx hxb => ?_⟩
+    refine ⟨q, T, S, u, hq, rfl, hU, hcellu, hS, hcells, fun x hx hxb => ?_⟩
     intro kk hk
     rw [hlap x]
     exact interior_lower_bound_all q hq T S h hs g hU
