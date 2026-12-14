@@ -4,6 +4,14 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 10:38Z (L31 4c34f5d, merged): pre-registered column prediction FAILS
+
+- Prediction (abfd977, merged on integration before the run): a thin band B spans the central (-1, 2, 0) patch's columns over rows b and b+1.
+- 19 widths (positions 43 to 61): 2 thin, 17 fat. **Both thin cases mismatch: FAIL.** W = 2254: B 1015..1240 (226 wide) vs predicted 937..1318 (382); W = 2448: B 1087..1362 (276) vs 1017..1432 (416).
+- Run stopped by hand at 1.95 h, after the outcome was decided (one mismatch fails; there were two), before the pre-registered stop; recorded in PREREG_HTHIN.md and the log.
+- [measured, 2 cases, not pre-registered] B is a sub-interval of central Y0 centred on the axis. Something else sets its ends; L31's next candidate (to be pre-registered) is where u - v stops being a roof off the axis.
+- The axis trapezoid identity stands; why the fill picks a roof or a sideways plateau is still not derived.
+
 ## 2026-12-14 09:28Z (L8 6305851 + ec2aa34, merged; CI 49241881540 and 49244239502 green on lines/L8 targets): canonical instances, R29 fix, (A2)
 
 All Lean below is compiled only in the L8 session (v4.33.0, Trellis pin 45094b2). 37 bridge theorems, all on the standard axioms (lap_translate_affine on two of them), no sorry.
