@@ -1,0 +1,11 @@
+PASS A0 tau satisfies 2t^3 - t^2 - 3t - 2 = 0 in Q(tau)
+PASS A1 zid, X-part: zY = ((w_n + w_(n+1))/2, w_(n+1) - w_n) exactly
+PASS A1 zid, Y-part: zY = ((w_n + w_(n+1))/2, w_(n+1) - w_n) exactly
+PASS B1 P: FillLPS.arc/meet - every node triangle is nondegenerate (31 nodes)
+PASS B2 P: FillPairs.zc_inj - the 63 contacts are pairwise distinct
+PASS B3 P: FillPairs.meet - sides of distinct node triangles meet only at shared contact labels (93 segments, 0 violations; found 0)
+PASS B1 Y: FillLPS.arc/meet - every node triangle is nondegenerate (31 nodes)
+PASS B2 Y: FillPairs.zc_inj - the 63 contacts are pairwise distinct
+PASS B3 Y: FillPairs.meet - sides of distinct node triangles meet only at shared contact labels (93 segments, 0 violations; found 0)
+PASS B4 negative control: a moved contact produces violations
+ALL SEC18 CHECKS PASS

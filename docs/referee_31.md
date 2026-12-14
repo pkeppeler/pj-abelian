@@ -1741,3 +1741,104 @@ compare_l8.py:
 | 4. CuspPattern | rays equal N 9.1's printed vectors (exact); sign rule faithful; remaining input is `Λ_Y ≠ 0` per node, which `lamY_ne_zero` gives exactly; not yet wired to a consumer |
 | 5. isArc_graph, tangent_toward_apex, left wall | correct and faithful; inputs (Theorem 1; A.3 + LPS tangent line) correctly labelled |
 | build | local 979ca23 green, 194/194 standard axioms; CI 49368366081 unconfirmed |
+
+## 18. L33 de72397: the modelling package (A.5, A.6, E as theorems), the Y-side `hfillD` wiring
+
+Head de72397 is four commits on 979ca23 (merged at 118f74f): 803cdbe (package steps 1-3), 4bb9bbb (CuspSplit), 0053447
+(wall fills), de72397 (step graphs). New files: Package.lean, PackageGraph.lean, PackageCover.lean,
+PackageWall.lean, PackageStep.lean, CuspSplit.lean (+1,856 lines). As agreed, I read only STATUS.md and the Lean.
+
+**Build.** I rebuilt de72397 locally from source: `lake build` passed (10997 jobs). `AxiomCheck.lean` prints 234 lines,
+all `[propext, Classical.choice, Quot.sound]` (analysis/referee_31/l33_de72397_build.log, l33_de72397_axioms.txt). CI
+run 49375207445 was `in_progress` when I checked, so CI is **unconfirmed**.
+
+New checks (per-section names):
+* witness_check_sec18.py, which uses the helper qtau.py: exact arithmetic in `Q(τ)`, with signs certified by a
+  `2^-200` enclosure of `τ`. Expected output: 10 PASS lines, then `ALL SEC18 CHECKS PASS`.
+* Sec18Checks.lean: compiles with standard axioms. One linter warning: `def` for a Prop.
+
+### 18.1 Priority 1: the inputs, one by one
+
+The table gives, for each input: faithful? no stronger than the source? labelled right? satisfiable?
+
+| input (file:line) | content | verdict |
+|---|---|---|
+| `FillLPS` (c) (Package.lean:99) | `arc`: each fill arc is an arc between its two node contacts; `meet`: the three arcs of one fill meet only at shared corners; `hex`: each arc is in its node's hexagon | faithful to LPS 5.5 / Def 5.6 (A.1) and 7.1 (A.3), **given the contact identification** (the fill of node σ has corners `zc σ`, `zc (false::σ)`, `zc (true::σ)`). No stronger. Label right. Satisfiable: real configuration; cheap instance = contact triangles (`hex` is R31.tri_subset_hex / `tri_subset_hexY`, sec. 17; `arc`/`meet` = nondegenerate triangles, script B1) |
+| `FillPairs` (b) (:106) | `meet`: arcs of distinct nodes meet only at shared contact labels; `zc_inj`; `seam`: no arc meets the seam over the root range | faithful to L11 2.5 / 3.7-3.8 (hexagons of non-adjacent nodes disjoint; parent and child meet only on the common tangent line) **plus** the N 9.2 strict-convexity step (closed fills meet that line only at `z`), and (G2c-side)(2) for `seam`. No stronger. Label: "(b) with the N 9.2 step" is accurate, but note that the 9.2 step is LPS strict convexity ((c)) plus hand, not certificate. Satisfiable: real configuration. Contact triangles on the real τ-tree `[-1, 0]`, exactly at τ, depth 4, P and Y frames: `meet` and `zc_inj` hold (script B2, B3; 93 segments, 0 violations; the Y tree crosses `Q = 1` at depth 1, so parent-cusp pairs are included). The negative control (moved contact) is caught (B4). `seam` is not checked |
+| `SeamInput` (a) (:112) | `f` continuous on the root range; all `S`, `Sb` on its graph; graph over a node's range ⊆ the node's seam rectangle | faithful to L10 Theorem 1 (the seam is a monotone continuous graph over ξ; monotone X, Y give `rect`). No stronger. Label right ((a) after L8 SeamCurve) |
+| `WFillLPS` (c) (PackageWall.lean:51) | the wall copy of `FillLPS`, with `whex` | faithful (LPS 5.5 / 7.1 for the wall family, wall contact identification `wall_contact` / `wall_child`, Thm 3). Satisfiable: contact triangles (`R31.tri_subset_whex`, sec. 17) |
+| `WFillPairs` (b) (:58) | distinct-node `meet`; `zc_inj`; `wall`: no wall arc meets `wseg root` | `meet`, `zc_inj`: faithful (L11 (G2c-side) for the walls; the wall family is always child-cusp, `wsc > 0`). **`wall` is provable in Lean now**: `WFillLPS.hex` with `whex_strip` puts arcs in `im ≥ Dw/3 > 0`, and `wseg ⊆ {im = 0}`. It is labelled (b) but is (a)-dischargeable. Over-assumed, not stronger than true |
+| `QUnits` (PackageStep.lean:53) | `hU`, `hW`, `sf`, `adjS`, `adjW`, `zid`, `wpos`, `Spos`, `cont`, `f0`, `E3` | `adjS`, `adjW`: A.7 (`Sb(U(k+1)) = S(U k)`, `w_{b,k+1} = w_{a,k}`), true by the closed forms (sec. 15.1). `wpos`, `Spos`: 6.6, Thm 1. `cont`, `f0`, `E3`: Thm 1 and N 11.1 (E3). **`zid`** (`wz (W k) = F.zf (U k)`): **verified exactly** on the real configuration (script A1). In `Q(τ)` the seam-Y contact `zY` of `[n, n+1]` equals `((w_n + w_{n+1})/2, w_{n+1} - w_n)` with `w = (τX - Y/τ)/2`, separately for the λ^k and μ^k parts, hence for every `k`. STATUS cites N 11.1 (B4)'s prose ("same circles"); the identity is exact algebra from L10 Thm 2 (`zY`) and Thm 3 / 6.6 (the touches), and could be cited so, or proved in Lean once A.7 lands. No field is stronger than its source |
+| `QPairs` (b) (:67), `gammaY` | seam fills of different units disjoint | faithful to (gamma_Y), N 11.2 / L11. No stronger |
+| `QPairs.wallB1` | wall fills of different units disjoint | true, and **provable in Lean now**: `WFillLPS.hex` + `subtree_strip` put unit `k`'s arcs in the open strip `(w_{a,k}, w_{b,k})`, and `adjW` plus monotonicity makes these strips disjoint. Labelled (b) but (a)-dischargeable |
+| `QPairs.alphaSame` | seam and wall fills of one unit meet only at `z_{n,n+1}` | faithful to (alpha_Y) + N 11.2 ("closed hexagons of seam-Y vs top wall disjoint except the pair at z^Y_{n,n+1}"; "By the 9.2 strict-convexity step, closed FILLS of the pair ... meet only at z"). Quantified over all arcs of the unit, which is what (alpha_Y) gives. No stronger |
+| `QPairs.alphaDiff` | seam and wall fills of different units disjoint | faithful (alpha_Y), N 11.2 |
+| `QPairs.seamOffWall`, `wallOffSeam`, `seamOffSeam` | material off the other family's base curve / own base curve | faithful to (E3), (beta3), (G2c-side)(2), as N 11.3 Step 2 "Not meeting the current boundary" cites. No stronger |
+| `QPairs.wallOffWall` | wall fills miss the whole top wall | true, and **provable in Lean now** (`whex_strip`: `im ≥ Dw/3 > 0`). Labelled (b) but (a)-dischargeable |
+
+**Circularity.** None found. The package claims as theorems A.5, A.6 (by construction), `hL`, `hR`, `hseam` and the
+step-graph structure. None of the inputs restates one of these:
+* `FillLPS.hex` is A.3, not A.5. A.5 (`gap_hstruct`) is derived from it plus `SeamInput.rect`.
+* The pair Props are arc-level pair facts. Chain simplicity (`hcons`, `hfar`) is derived from them by label lengths,
+  which is the same route as the hand proof of Lemma T (i).
+
+One honest shift should be stated as such. "A.6 as a theorem" holds because the chain is now **defined** as the union
+of the node arcs (`chainSet`). The substantive identification, that the real chain `Γ` of N 7.4 (i) is that union, now
+lives in the witness, through the fill indexing and the contact identification. STATUS says the contact identification
+is used by the witness, not the theorems, which is correct. Nothing is hidden.
+
+**A.4 and the pair Props.** In the parent-cusp pattern (Y side, `Q` crossing 1), `FillPairs.meet` for the parent-child
+pair at `z_am` rests on the same ingredients as A.4: the line `l_a`, the two hexagons on opposite sides (L11 (1b)) and
+strict convexity. It is a meeting statement ("only at `z`"), not A.4's half-plane statement, so A.4 is not
+re-assumed. Note, though, that A.4 (d) and this part of `FillPairs` stand or fall together.
+
+### 18.2 Priority 2: do the claimed theorems replace the old hypotheses exactly?
+
+| theorem | replaces | exact? |
+|---|---|---|
+| `chain_isArc` (Package.lean) | A.6 / `concat_arc` for seam chains | yes: conclusion `IsArc (chainSet …) (zc β) (qpt d β)`, via `Frame.concat_arc_chain`, whose `hhex` is `FillLPS.hex`, and `hq` by `qpt_rep` |
+| `gapGraph` (PackageGraph.lean:424) | the abstract `G σ : PlaneGraph LemmaT.src LemmaT.tgt` with `arc`, `v_inj`, `meet` (group B) | yes: same type. I checked the edge table against N 7.4 / LemmaT's `src`/`tgt`: `E0` a-arm `z_ab → z_am`; `E1` = a's chain `false (false::σ)` to `S(a)`; `E2`, `E3` the seam; `E4` = b's chain to `S(b)`; `E5` b-arm; `E6` = m's chain `true (false::σ)` to `S(m)`; `E7` = m's chain `false (true::σ)` to `S(m)`; `E8` m-arc. All endpoints agree (`qpt`, `Sb_gStep_false`). `meet` by `decide` over finite tables (`CC_sub`, `seam_pairs`), compiled |
+| `gap_hL`, `gap_hR`, `gap_hstruct`, `gap_hseam` (PackageCover.lean:63-126) | `cover_limit_tau`'s `hL`, `hR`, `hstruct` (A.5), `hseam` | yes: `cover_limit_pkg` (:141) passes them unchanged to `Frame.cover_limit`, whose statement is the one audited in secs. 14-15; it compiles. Remaining input: `NodeHyps` (group D) at every node, as STATUS says |
+| `wchain_isArc` (PackageWall.lean:128) | A.6 (wall) / `wall_concat_arc_chain` | yes, the wall copy |
+| `stepGraph` (PackageStep.lean:609), `stepE_meet` (:521), `stepV_inj` (:557) | the abstract `GY k : PlaneGraph LemmaGStep.src LemmaGStep.tgt` and its `meet`, `v_inj` | yes: same type. The edges match N 11.3 Step 2 for `R_{n+1}`, `n = -(k+1)`. Wall `[0, w_n] ∪ [w_n, w_{n+1}]`; `Γ^W_{Y_{n+1}}(n)`, `Γ^S_{Y_{n+1}}(n)` (the `true` chains of unit `k`); seam pieces; cuts (a), (b) (the `false` chains of unit `k`); cut (c) (the `true` chains of unit `k+1`, joined at `z_{n-1,n}` by `zid` and at `S(n)`, `(w_n, 0)` by `adjS`, `adjW`) |
+| `stepGraph_match` (:627) | lemmaG's `hYmatch` | yes, literally the same statement. Sec18Checks.lean `R31.side_pkg` plugs `stepGraph_match` and `stepGraph_v0` into `LemmaG.side` with no adapter (`hO` with `O = 0`); it compiles |
+| `stepGraph_v0` (:616) | lemmaG's `hYO` | **not yet exactly.** `hYO` is `(GY k).v 0 = G₀.v 0`, and `stepGraph_v0` gives `= 0`. It closes once the built `G₀` has `v 0 = 0` (step 4 (iv), not done). STATUS lists `hYO` with the step-4 items; fine as bookkeeping, but it is not discharged yet |
+
+Scope (STATUS says this too): the step graphs are the Y side only. The P side (left wall by `swapH`, `frameP`), `G₀`
+with `hY0match` / `hP0match`, A.8 (`hYball` / `hPball`) and `hQ` are not built. `StepHyps` (`ha`, `hb`, `hc`, `strip`)
+are still inputs. `strip` could come from `strip_of_B1`, given the built wall chains.
+
+### 18.3 Priority 3: the wiring (CuspSplit.lean, 4bb9bbb)
+
+* `hfillD_Y_split` (:56): A.4 enters only as `hA4 : s * s' < 0 → (sE ∧ s₂)`, and it is used only in the
+  `hneg : s * s' < 0` branch (`obtain ⟨sE, s₂⟩ := hA4 hneg`, then `hfillD_cusp_cone`). The `s * s' > 0` branch calls
+  `hfillD_cone_Y` without it. `s * s' ≠ 0` comes from `hs`, `hs'`, so the split is exhaustive. **Confirmed.**
+* The ray algebra `pattern_left_Y` (:27) is `pattern_left` after `swapC`. It is proved by `field_simp; ring`, and
+  sec. 17 checked it against N 9.1.
+* `scaleY_ne_zero` (:37): `scaleY (nd σ) = cT · Λ_Y ≠ 0`, with `cT ≠ 0` (`D2 > 0`) and `Λ_Y ≠ 0` from
+  `lamY_ne_zero` at `σ.reverse`. Its hypotheses are `Valid root`, `root.r = 1` and `Qs(1, dX, dY) · τ^{2n} = ρ0`. On
+  the unit interval `[-n-1, -n]` these hold: `r = 1`, positive increments, and the `Q` relation is `unit_rho` (sec. 17;
+  `n ≥ 0` covers every unit). **Confirmed.**
+* `hfillD_Y_node` (:106) applies the split with `s = scaleY (nd σ)`, `s' = scaleY (nd (false :: σ))`, and
+  `(nd (false::σ)).r = 1 + r` (`gStep`). So the only sign-dependent input left is A.4 in the parent-cusp case, as
+  STATUS says.
+* Both branches occur on real trees. The root has `Q = ρ0 τ^{-2n} < 1`, and a right step multiplies by `τ²`, with
+  `ρ0 τ² > 1` (`rho0_mem`).
+
+### 18.4 Priority 4: STATUS on the contact identification
+
+Yes. The "Modelling package" section says: "**Definition, not input: the fill corners are the node contacts.** ... That
+the LPS fill of the triple ... has exactly these three points as corners is the **contact identification** (L10 Theorem
+2 with L10 sec. 2.1 / L7 Lemma 4 ...). It no longer appears among the theorems' inputs; it is used by the
+**real-configuration witness**". The wall section says the same for `wall_contact` / `wall_child`, and `zid` is listed
+as "contact identification". Accurate.
+
+### 18.5 Summary
+
+| item | verdict |
+|---|---|
+| 1. inputs | all faithful and no stronger than their sources. Three fields are labelled (b) but are now provable in Lean from `WFillLPS.hex` + `whex_strip` / `subtree_strip`: `WFillPairs.wall`, `QPairs.wallOffWall`, `QPairs.wallB1` (over-assumed; recommend discharging). `zid` verified exactly in `Q(τ)` for all `k`. `FillPairs.meet` includes the N 9.2 strict-convexity step (LPS + hand), not certificates alone. Contact-triangle instance of `FillLPS`/`FillPairs` (`meet`, `zc_inj`) holds exactly at τ to depth 4 on P and Y trees; `seam` not checked. No circularity; "A.6 as a theorem" is by construction, with the identification moved into the witness, as stated |
+| 2. theorems | `chain_isArc`, `gapGraph`, `gap_hL/hR/hstruct/hseam`, `cover_limit_pkg`, `wchain_isArc`, `stepGraph`, `stepE_meet`, `stepV_inj`, `stepGraph_match` replace their hypotheses exactly (`side_pkg` compiles); `hYO` is not yet discharged (`stepGraph_v0` gives `v 0 = 0`; needs `G₀.v 0 = 0`) |
+| 3. wiring | A.4 enters only under `s s' < 0`; `s, s' ≠ 0` from `lamY_ne_zero` under hypotheses that hold on every unit-interval tree (`unit_rho`) |
+| 4. STATUS | states the contact identification and its use by the witness |
+| build | local de72397 green, 234/234 standard axioms; CI 49375207445 unconfirmed |
