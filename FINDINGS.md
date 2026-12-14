@@ -4,6 +4,32 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 13:28Z (librarian 37824df; orchestrator check): prior art from another Claude-agent project
+
+The librarian found rooikappie/abelian-sandpile-identity (teams of Claude agents, 23 to 29 November 2026, maintainer
+Dirk Lucas, MIT code / CC-BY data, not peer-reviewed). This repository started on 12 December, so it is prior art.
+I fetched it at 717cac5 (tag v1.0) and checked it myself (analysis/prior_art/rooikappie_check.py and .txt):
+- Same constants, measured before us: square-side slope 0.416842 (135 certified sizes to n = 32768); corner ratio
+  lambda = 0.5200 +- 0.0001 with a computer-verified model window [0.51993, 0.519996]; half-strip end zone
+  x* = 0.68142 +- 0.0001 on 551 rectangles.
+- x* is our cap: their end-zone widths equal our caps (c + 1 in lines/L28/data/c_W.tsv) on all 548 shared widths,
+  cell for cell. Their three larger widths (4096, 6144, 8192) lie inside our cap window.
+- Their exact relations agree with our closed forms: k = (3 lam - 1)/(2(1 - lam)) equals 1 - s = 1/tau exactly when
+  tau solves our cubic (the difference's numerator is the cubic); x*(s) = h for every tau; their mu equals
+  1/(tau^2+tau+1) modulo the cubic; x*^2 + X^2 = 1/2 is our h^2 + beta^2 = 1/2.
+- They list "lambda exactly" as open and state no cubic and no switch ratio (grep). So the numerical constants are
+  theirs first; the cubic, the proof and the switch ratio are not in their repository.
+- Their square sides, an independent dataset we never used, fit our slope 1 - 1/tau with residual trend -1.2e-6 per
+  unit n; the free slope differs from 1 - 1/tau by 1.2e-6. Not a test of the proof, but a clean out-of-sample check
+  of the closed form for s.
+- Records: they certified 32768 x 32768 (1.07e9 cells) with the same kind of warm start (bilinear upscaling, two-sided
+  relaxation, burning test, independent re-check). Largest side we know of; ours have more cells, shorter sides.
+  A continuum seed is still not found elsewhere.
+- They link a second agent project, ikorfale/errata-sandpile (Oct to Nov 2026): exact squares N <= 320 and some
+  larger, side about 0.417N, patch Hessians on the band packing. No rectangles or caps.
+- README "What was already known" and the solver prior-work paragraph now say all of this. Our first literature
+  searches missed both projects (GitHub repositories, not papers), the same failure mode as the Trellis miss.
+
 ## 2026-12-14 13:21Z (librarian d5285c5): formalization status of the other cited results
 
 docs/library/FORMALIZATIONS.md sec. 2. Mathlib has none of these. Outside Mathlib, per the librarian (repos cloned
