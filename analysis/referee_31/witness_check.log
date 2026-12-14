@@ -1,0 +1,41 @@
+1. theta_cusp witness: a = 0, b = -4, c1 = t + i t^2 (t in [0,1]) then 1+i -> 1+2i -> -4+2i -> -4, c2 = conj c1, c = [0,-4]
+  PASS  c1, c2, c simple (injective)
+  PASS  pairwise intersections exactly {0, -4}
+  PASS  s1/s2 (rho = 1/2): points of c1 (c2) near 0, z != 0, have Im > 0 (< 0)
+  PASS  hin: -2 in c is inside c1 u c2
+  PASS  conclusion 1: tangent ray beta = 0 (point t) is outside c1 u c2 (the cusp face)
+  PASS  conclusion 2: direction pi/2 (point i t) is inside c1 u c
+  PASS  conclusion 3: direction 3pi/2 (point -i t) is inside c2 u c
+  PASS  control: b = -4 is on both arcs with Im 0 (global s1/s2 impossible)
+2. theta_sectors_A/B, three_sectors, theta_curve_inside_cases, crosscut_split witness
+  PASS  arcs simple, pairwise meeting exactly in {0, 2}
+  PASS  hin: the segment meets the inside of the circle
+  PASS  A.1: direction pi (between up and lo, ccw from pi/2) is outside(up u lo)
+  PASS  A.2: direction between lo and seg (7pi/4) is inside(lo u seg)
+  PASS  A.3: direction between seg and up (pi/4) is inside(up u seg)
+3. concat_arc witness: gamma n = [2^-n, 2^-(n+1)], q = 0
+  PASS  consecutive share exactly the junction, non-consecutive disjoint (n < 12)
+4. local_sides witness: N1 = B(1, 1/2) n {|z| > 1} (STATUS says 'both convex')
+  PASS  counterexample to convexity of N1: (Fraction(9, 10), Fraction(9, 20)), (Fraction(9, 10), Fraction(-9, 20)) in N1, midpoint (Fraction(9, 10), Fraction(0, 1)) not in N1
+  (N1 is still preconnected: it is the union over angles of radial intervals; the witness is valid, the stated reason is not)
+5. LemmaT.lemmaT witness: z_ab = 2i, z_am = -1+i, z_mb = 1+i, S(a) = -2, S(m) = 0, S(b) = 2, straight edges
+  PASS  hA1
+  PASS  hA2
+  PASS  hfillA
+  PASS  hfillD
+  PASS  hL: f_L(J_root) = E6 u E2 u E1
+  PASS  hR: f_R(J_root) = E7 u E3 u E4
+  PASS  STATUS example: root patch and left child's patch share -1/2 + i/2
+6. LemmaG / lemmaG_Q witness (self-similar polygonal model)
+  PASS  Y template: ha, hb, hc
+  PASS  Y template: strip
+  PASS  Y template: hmatch (scaling by 1/2)
+  PASS  Y template: ball radius 3 for k = 0
+  PASS  P template: ha, hb, hc
+  PASS  P template: strip
+  PASS  P template: hmatch (scaling by 1/2)
+  PASS  P template: ball radius 3 for k = 0
+  PASS  Init: hband, hseam, hY0, hP0
+  PASS  hY0match, hP0match
+  PASS  hQ after (x, y) -> (x/4, 3y/16)
+ALL WITNESSES CHECK

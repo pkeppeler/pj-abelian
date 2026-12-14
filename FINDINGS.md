@@ -4,6 +4,26 @@ Newest first. Every entry says what is measured, derived (with the argument) or 
 Times are UTC, taken from the commit that first added the entry (headings corrected at 16:59Z; some
 earlier hand-written times ran up to 34 min ahead of the commit).
 
+## 2026-12-14 17:00Z (R30 83ff785 merged; L33 37067bb): vacuity audit of L33
+
+* R30 (docs/referee_31.md sec. 8) audited all 49 listed L33 theorems at 1c3cb51 for satisfiable hypotheses:
+  46 SATISFIABLE (filledHull_frontier_Q has none), 1 VACUOUS (theta_cusp, proved in Lean, sec. 7), 2 UNCLEAR
+  (cusp_sectors, exists_cuspData: R30 believes vacuous by a non-rigorous sketch; unusable for 11.4 either way).
+* Every theorem the README relies on is SATISFIABLE: theta_curve_inside_cases, crosscut_split, lemmaT/jordan_J,
+  three_sectors/theta_sectors_A/B/theta_faces, lemmaG/lemmaG_Q, LemmaTIter cover_*/cells_disjoint, and the new
+  closure_inside_inter/patch_closures_inter/fill_closures_inter. Instances in exact rational arithmetic: a
+  theta-curve toy (face assignments by ray casting), a Sierpinski-triangle tree (LemmaTIter, PatchClosures), a
+  self-similar Lemma G (every init/step hypothesis exact; cover and disjointness sampled at 1500 points); 4 negative
+  controls fail as they must. C1Start for the theta toy is argued, not machine-checked.
+* Whole-range scan: only the cusp half-plane hypotheses were global where the hand proof is local.
+* Rerun (rr137, clean copy of 83ff785): vacuity_toys.py output IDENTICAL to the committed log, ALL VACUITY TOYS PASS,
+  4 s.
+* L33 37067bb (pushed after R30's audit) localises s1/s2 in exists_cuspData, cusp_sectors and theta_cusp, adds a
+  STATUS "Satisfiability witnesses" section, and fixes the F1/F2 ledger text. CI run 49341673359 building. R30 asked
+  to re-audit the fixed cusp theorems at 37067bb; L33 asked for a Lean witness for theta_cusp.
+* README: unchanged. The cusp case and the patch-closure statement stay hand-proved until 37067bb is green, R30
+  passes the fixed cusp theorems, and the theta_cusp Lean witness exists.
+
 ## 2026-12-14 16:54Z (R30 cec5a20 merged): L33's cusp theorem is vacuous; my README claim retracted
 
 * R30 (docs/referee_31.md sec. 7) shows `L33.theta_cusp` cannot be applied: its hypotheses contradict each other.
